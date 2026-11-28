@@ -7,7 +7,7 @@
  * - Saldırı ve hasar eki süresiz etkide zar olarak (`dice` saldırıya, `hitDie` isabete; sabit sayı da zar ifadesidir).
  */
 import { rebirthReplacesPhase } from './katalog109Ozel';
-import { gucOf } from './katalog109Data';
+import { gucKimligi, gucOf } from './katalog109Data';
 import { k109PhaseEvents } from './katalog109Faz';
 import { rollDice, rollTag, type Rng } from '../rules/dice';
 import type { Faz2Block } from '../data';
@@ -44,7 +44,7 @@ export function phaseChangedEvent(c: Combatant, f: Faz2Block, rng: Rng, /** Gör
     ...(nonEmpty(f.bagisiklikKaldir) ? { immunities: nonEmpty(f.bagisiklikKaldir) } : {}),
   };
   // Görev KATALOG-GUC-TAM (109+): katalog faz eklemeleri (auralar, süren etki alanları, saldırı tekrarı/sırası, ilk efsanevi).
-  const k = c.monsterId ? gucOf({ kuralSurumu: k109v }, c.monsterId)?.faz2 : undefined;
+  const k = gucKimligi(c) ? gucOf({ kuralSurumu: k109v }, gucKimligi(c))?.faz2 : undefined;
   if (k) {
     if (k.auralar?.length) fx.auras = k.auralar;
     Object.assign(fx, k.etki ?? {});

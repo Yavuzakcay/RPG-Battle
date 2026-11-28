@@ -13,7 +13,7 @@
  */
 import { distance, type Offset } from '../rules/hex';
 import { getMonster } from '../data';
-import { gucOf } from './katalog109Data';
+import { gucKimligi, gucOf } from './katalog109Data';
 import { katalog109On } from './katalog109Surum';
 import { combatantFromMonster } from './create';
 import { lateSummonEvents } from './monsterSetup';
@@ -23,8 +23,8 @@ import type { ActiveEffect, BattleEvent, BattleState, Combatant } from './types'
 
 interface Rebirth { radiusFt: number; dc: number; dice: string; type: string; healAllies: number; egg: string; hp: number; yenile?: string }
 interface SoulBond { sinif: string; radiusFt: number; pay: number }
-const rebirthOf = (s: BattleState, c: Combatant) => gucOf(s, c.monsterId)?.ozel?.rebirth as Rebirth | undefined;
-const bondOf = (s: Pick<BattleState, 'kuralSurumu'>, c: Combatant) => gucOf(s, c.monsterId)?.ozel?.soulBond as SoulBond | undefined;
+const rebirthOf = (s: BattleState, c: Combatant) => gucOf(s, gucKimligi(c))?.ozel?.rebirth as Rebirth | undefined;
+const bondOf = (s: Pick<BattleState, 'kuralSurumu'>, c: Combatant) => gucOf(s, gucKimligi(c))?.ozel?.soulBond as SoulBond | undefined;
 const near = (a: Combatant, b: Combatant, ft: number) => !!a.pos && !!b.pos && distance(a.pos, b.pos) * 5 <= ft;
 const MARK = 'k109:rebirth';
 
@@ -117,7 +117,7 @@ export function mountBondEvents(next: BattleState): BattleEvent[] {
   const out: BattleEvent[] = [];
   for (const r of Object.values(next.combatants)) {
     const mount = r.riding ? next.combatants[r.riding] : undefined;
-    const bag = mount ? gucOf(next, mount.monsterId)?.ozel?.binekBag as { name: string; etki: Record<string, unknown> } | undefined : undefined;
+    const bag = mount ? gucOf(next, gucKimligi(mount))?.ozel?.binekBag as { name: string; etki: Record<string, unknown> } | undefined : undefined;
     const want = mount && bag ? `k109:bag:${mount.id}` : undefined;
     for (const e of r.effects ?? []) if (e.id.startsWith('k109:bag:') && e.id !== want) out.push({ type: 'effect_ended', targetId: r.id, effectId: e.id, name: e.name, reason: 'expired' });
     if (want && bag && mount && !r.effects?.some((e) => e.id === want)) out.push({ type: 'effect_added', targetId: r.id, effect: { ...bag.etki, id: want, name: bag.name, sourceId: mount.id } as ActiveEffect });
