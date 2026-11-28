@@ -2,6 +2,14 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## DUSMAN-KAGIT-2B: katalog güçleri kâğıt bossta (2026-11-28; kural sürümü 110 ve kayıt sürümü 28 değişmedi)
+
+- `gucKimligi(c) = c.monsterId ?? c.katalogId` (`katalog109Data.ts`); 6 dosyada 10 katalog okuması buna geçti (aura/pasif, başlangıç etkileri, bağlı alanlar, Faz 2 eklemeleri ve tur başı çağrısı, LR temizliği, Rebirth, Soul Bond, binek bağı, yakalama sınırı) + efsanevi yamalar (`boss.ts`). Canavar yolu birebir aynı (canavar kimliği önce).
+- Katalog kimliği profilin `katalog` alanından **ayrı savaşçı alanına** (`Combatant.katalogId`) yalnız B kurulumunda yazılır: A ile kurulmuş (profilinde `katalog` olan) bir savaşçı eski kayıtta `katalogId` taşımaz, aynı çözülür. Bu yüzden sürüm gerekmedi.
+- Savaş başı katalog kurulumu canavarla tek işlev (`monsterAbilities.ts` `k109Setup`; canavar satırları aynı sırada, kâğıt boss yalnız bu geçiş + bağlı alanlar; SRD canavar yetenekleri yok).
+- Kapsam dışı (kullanıcı kararı): saldırı/yetenek adına bağlı `ekler`, `saveEk`, `hedefSayisi`, `alanBirak`, `yetenekler`, `yetenekEkle` (canavar saldırı ve yetenek adlarıyla anahtarlı; kâğıt silahlarına uymuyor). Yalnız dost katalog kaydı profile bağlanamaz (doğrulama).
+- Doğrulama: 26 katalog canavarı × 2 tohum savaş olay akışı hash'i B öncesi = sonrası; 3 tohum 109 = 110 = altın; `sim:boss` önce = sonra. Rapor `harita/belgeler/DUSMAN-KAGIT-2B.md`.
+
 ## DUSMAN-KAGIT-2 (A): boss profili kâğıt düşmanda (2026-11-28; kural sürümü 110 ve kayıt sürümü 28 değişmedi)
 
 - Kullanıcı kararı: iki aşama (A: katalog dışı her şey; B: `katalog-gucler.json` bağlantısı ayrı görev). Kural sürümü artmadı: profil yalnız yeni kurulan kâğıt bosslarda okunur, eski kayıt/replay ve canavar yolu aynı (3 tohum 109 = 110 = altın; `sim:boss` tablosu önce = sonra).
