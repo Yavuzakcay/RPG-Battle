@@ -15,7 +15,7 @@ import { featInfo, featureSummary, masteryDescription } from '../ui/descriptions
 import { allInvocations } from '../rules/invocations';
 import { spellRitual } from '../rules/spellComponents';
 import { actionGlyph, itemGlyphs, spellGlyphs } from '../ui/glyph/glyphs';
-import { t, type Lang } from '../i18n';
+import { getLang, t, type Lang } from '../i18n';
 import cfg from '../../data/dungeondex.json';
 import srdSpecies from '../../data/srd/species.json';
 import altSoyMetin from '../../data/alt-soy-metin.json';
@@ -286,7 +286,8 @@ export function buildDex(x: DexExtras): Record<DexCat, DexEntry[]> {
     const nm = displayName(s.name, c.id);
     return {
       cat: 'altsinif', id: s.id, name: nm.tr || nm.en || s.id, ...(nm.en && nm.en !== nm.tr ? { alt: nm.en } : {}),
-      header: `${c.name} · ${s.role?.tr ?? ''}`.replace(/ · $/, ''),
+      // DUNGEONDEX-DUZEN: rol satırı arayüz dilinde (EN arayüzde Türkçe rol yazıyordu; EN yoksa Türkçe).
+      header: `${c.name} · ${(getLang() === 'en' ? s.role?.en : undefined) ?? s.role?.tr ?? ''}`.replace(/ · $/, ''),
       summary: s.role ? { tr: s.role.tr, en: s.role.en } : undefined,
       facts: [],
       sections: [{ title: L.sec.features, rows: s.features.map((f) => ({

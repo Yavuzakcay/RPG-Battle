@@ -15,7 +15,7 @@ import {
 import { BookFrame, DexCover, PlateText, useCover } from '../dungeondex/book/Book';
 import { bookData } from '../dungeondex/book/kitapData';
 import { storedDexCover } from '../ui/dexCoverSetting';
-import { IconBook } from '../ui/icons';
+import { glyphPath, hasGlyph } from '../ui/glyph/glyphs';
 import { reducedMotion, useSpriteAnimSetting } from '../ui/effectsSetting';
 import { GlyphBadges, GlyphText } from '../ui/glyph/Glyph';
 import { altSinifProspektus, buyuProspektus, esyaProspektus, featProspektus, type ProSection } from '../dungeondex/prospektus';
@@ -176,10 +176,11 @@ export function Dungeondex(props: { onBack: () => void; /** Testler: hazır ek v
 
 /**
  * Vitrin penceresi: canavarda jeton; diğer kategorilerde görsel eşlemesi (`data/dungeondex-gorsel-esleme.json`, galeriyle
- * aynı çizim: büyüde efekt şeridi, eşya/feat/durumda glif, tür/sınıfta jeton). Eşleme galerinin tembel parçasıyla gelir.
+ * aynı çizim: büyüde efekt şeridi, eşya/durumda ikon, tür/sınıfta jeton). Eşleme galerinin tembel parçasıyla gelir.
+ * DUNGEONDEX-DUZEN: kayıt seçili değilken (İçindekiler ve kategori listesi) oyunun geniş logosu; görseli olmayan kayıtta
+ * (eşlemede `yedek`, eşleme yok ya da canavar jetonu açılmadı) her kategoride aynı yedek kart (`VitrineFallback`).
  */
 function Vitrine(props: { entry: DexEntry | null }) {
-  const L = t().dex;
   const e = props.entry;
   const [broken, setBroken] = useState<string | null>(null);
   const [gal, setGal] = useState<typeof import('../ui/galeri/Galeri') | null>(null);
@@ -191,14 +192,36 @@ function Vitrine(props: { entry: DexEntry | null }) {
     void import('../ui/galeri/Galeri').then((m) => { if (live) setGal(m); }).catch(() => {});
     return () => { live = false; };
   }, [want, gal]);
-  const src = e?.cat === 'canavar' ? (monsters.find((m) => m.id === e.id)?.avatar ?? `monsters/${e.id}.webp`) : null;
-  if (src && broken !== src) return <img src={`${BASE}${src}`} alt={e!.name} onError={() => setBroken(src)} />;
-  const rec = e && gal ? gal.dexRecord(e.cat, e.id) : null;
-  if (rec && gal) {
-    const animated = spriteAnim && !reducedMotion();
-    return <div className="ddk-vitrin-vis" role="img" aria-label={e!.name}><gal.Visual r={rec} animated={animated} /></div>;
+  if (!e) return <div className="ddk-vitrin-logo" data-testid="dex-vitrin-logo"><img src={`${BASE}logo/logo-masaustu.webp`} alt={APP_NAME} decoding="async" draggable={false} /></div>;
+  if (e.cat === 'canavar') {
+    const src = monsters.find((m) => m.id === e.id)?.avatar ?? `monsters/${e.id}.webp`;
+    return broken !== src ? <img src={`${BASE}${src}`} alt={e.name} onError={() => setBroken(src)} /> : <VitrineFallback entry={e} />;
   }
-  return <div className="ddk-vitrin-ph" aria-label={L.vitrine}><IconBook size={48} /><span>{e ? L.cat[e.cat] : L.toc}</span></div>;
+  if (!gal) return <div className="ddk-vitrin-vis" aria-hidden="true" />;
+  const rec = gal.dexRecord(e.cat, e.id);
+  if (!rec || rec.kaynak === 'yedek') return <VitrineFallback entry={e} fb={rec ? gal.fallbackOf(rec) : undefined} />;
+  const animated = spriteAnim && !reducedMotion();
+  return <div className="ddk-vitrin-vis" role="img" aria-label={e.name}><gal.Visual r={rec} animated={animated} /></div>;
+}
+
+/**
+ * Görseli olmayan kaydın tek yedeği (her kategoride aynı): ortak simge (glif) görseli varsa o (büyüde okul), yoksa
+ * eşlemenin yedek glifi (feat kategorisi, geçmiş, Invocation, Metamagic) çerçevede; altında tür etiketi ve "Önizleme yok".
+ */
+function VitrineFallback(props: { entry: DexEntry; fb?: { glyph: string; label: { tr: string; en: string } | null; glifAd: string | null } }) {
+  const L = t().dex;
+  const lang = useLang();
+  const fb = props.fb;
+  const label = fb?.label ? (lang === 'en' ? fb.label.en : fb.label.tr) : L.cat[props.entry.cat];
+  return (
+    <div className="ddk-vitrin-yedek" data-testid="dex-vitrin-yedek" role="img" aria-label={`${props.entry.name}: ${L.noPreview}`}>
+      <span className="ddk-yedek-ikon" aria-hidden="true">
+        {fb?.glifAd && hasGlyph(fb.glifAd) ? <img src={`${BASE}${glyphPath(fb.glifAd, true)}`} alt="" draggable={false} /> : <span>{fb?.glyph ?? '?'}</span>}
+      </span>
+      <strong>{label}</strong>
+      <small>{L.noPreview}</small>
+    </div>
+  );
 }
 
 function Filters(props: { filters: ReturnType<typeof dexFilters>; sel: Record<string, string>; onChange: (s: Record<string, string>) => void }) {

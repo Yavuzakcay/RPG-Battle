@@ -218,6 +218,45 @@ describe('Dungeondex: Sınıflar kategorisi (Görev DX-S)', () => {
   });
 });
 
+describe('DUNGEONDEX-DUZEN: vitrin logosu, tek yedek, EN rol satırı', () => {
+  it('kayıt seçili değilken vitrinde oyunun logosu (kitap simgesi yok); kategoride de', () => {
+    for (const v of [{ cat: null, id: null }, { cat: 'buyu', id: null }] as DexView[]) {
+      const m = html(v);
+      expect(m, JSON.stringify(v)).toContain('data-testid="dex-vitrin-logo"');
+      expect(m).toContain('logo/logo-masaustu.webp');
+      expect(m).toContain(`alt="${APP_NAME.replace('&', '&amp;')}"`);
+      expect(m).not.toContain('ddk-vitrin-ph');
+    }
+  });
+  it('yedek kayıtların hepsinde tür etiketi var; büyü okulunda glif görseli, diğerlerinde yedek glif', async () => {
+    const { dexRecord, fallbackOf } = await import('../ui/galeri/Galeri');
+    const { hasGlyph } = await import('../ui/glyph/glyphs');
+    let n = 0;
+    for (const c of DEX_CATS) for (const e of dex[c]) {
+      const r = dexRecord(c, e.id);
+      if (!r || r.kaynak !== 'yedek') continue;
+      n++;
+      const fb = fallbackOf(r);
+      expect(fb.label, `${c}/${e.id}`).not.toBeNull();
+      expect(fb.glyph, `${c}/${e.id}`).not.toBe('?');
+      if (c === 'buyu') expect(hasGlyph(fb.glifAd ?? ''), e.id).toBe(true);
+    }
+    expect(n).toBeGreaterThan(100);
+    const dl = fallbackOf(dexRecord('buyu', 'dancing-lights')!);
+    expect(dl).toMatchObject({ glifAd: 'illusion', label: { tr: 'Illusion', en: 'Illusion' } });
+  });
+  it('alt sınıf başlığındaki rol arayüz dilinde', () => {
+    setLang('en');
+    try {
+      const d = buildDex({ ...extras, mapNames: {} });
+      for (const c of classes) for (const s of subclassesOf(c.id)) {
+        const e = d.altsinif.find((x) => x.id === s.id)!;
+        if (s.role?.en) expect(e.header, s.id).toBe(`${c.name} · ${s.role.en}`);
+      }
+    } finally { setLang('tr'); dex = buildDex({ ...extras, mapNames: {} }); }
+  });
+});
+
 describe('Kitap kabuğu: prospektüs sağ sayfada, EN etiketleri', () => {
   it('büyü/eşya/feat kartında prospektüs bölümleri; EN arayüzde yalnız Türkçe satır yok, veri satırları İngilizce', () => {
     const tr = html({ cat: 'buyu', id: 'fireball' });

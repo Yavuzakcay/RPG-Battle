@@ -57,6 +57,17 @@ export function dexRecord(cat: string, id: string): GaleriRec | null {
   return E.kategoriler[cat]?.[id] ?? null;
 }
 
+/**
+ * Yedek kaydın (görsel yok) simgesi ve tür etiketi (DUNGEONDEX-DUZEN; Dungeondex vitrininin tek yedeği): `yedekler`
+ * tablosundaki glif ve ad; anahtarın ortak simge (glif) karşılığı varsa (büyü okulu, hasar türü…) onun adı da (`glif`).
+ */
+export function fallbackOf(r: GaleriRec): { glyph: string; label: { tr: string; en: string } | null; glifAd: string | null } {
+  const key = r.ref.startsWith('yedek:') ? r.ref.slice(6) : '';
+  const y = E.yedekler[key];
+  const glifAd = key.includes('-') ? key.slice(key.indexOf('-') + 1) : null;
+  return { glyph: r.glif ?? y?.glif ?? '?', label: y ? { tr: y.tr, en: y.en } : null, glifAd };
+}
+
 export function Visual({ r, animated }: { r: GaleriRec; animated: boolean }) {
   const sp = spriteOf(r);
   if (sp && sp.frames > 1) {

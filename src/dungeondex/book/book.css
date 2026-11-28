@@ -9,11 +9,14 @@
 .ddk-pagenav { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 4px 4px;
   background: linear-gradient(var(--ddk-sayfa, var(--ddk-krem)) 75%, transparent); }
 .ddk-duz .ddk-pagenav { --ddk-sayfa: var(--panel, #222); }
-.ddk-pagenav button { min-height: 44px; min-width: 44px; background: rgba(43, 43, 46, 0.92); color: var(--ddk-krem); border: 1px solid var(--ddk-bakir); border-radius: 10px; font-weight: 600; padding: 0 12px; }
+.ddk-pagenav button { white-space: nowrap; min-height: 44px; min-width: 44px; background: rgba(43, 43, 46, 0.92); color: var(--ddk-krem); border: 1px solid var(--ddk-bakir); border-radius: 10px; font-weight: 600; padding: 0 12px; }
 .ddk-img .ddk-page .ddk-pagenav button { color: var(--ddk-krem); }
 .ddk-pagenav button:hover:not(:disabled) { border-color: var(--ddk-bakir2); color: #fff; }
 .ddk-pagenav button:disabled { opacity: 0.4; }
 .ddk-nav { display: flex; gap: 6px; }
+/* Dar (mobil) çerçevede düğmeler tek satır kalır (DUNGEONDEX-DUZEN: "← Geri" ve "Lisans / Atıf" iki satıra kırılıyordu). */
+.ddk-mobil .ddk-pagenav, .ddk-duz .ddk-pagenav { gap: 4px; }
+.ddk-mobil .ddk-pagenav button { padding: 0 8px; font-size: 14px; }
 
 /* Kitap alanı: ekranın kalanı; görsel en-boy oranıyla sığar. */
 .ddk-book { position: relative; flex: 1 1 auto; min-height: 0; }
@@ -30,8 +33,17 @@
 .ddk-vitrin-vis .gal-img { max-width: 78cqmin; max-height: 78cqmin; width: 78cqmin; height: 78cqmin; object-fit: contain; }
 .ddk-vitrin-vis .gal-glyph { width: 46cqmin; height: 46cqmin; font-size: 26cqmin; border-width: 0.8cqmin; border-radius: 6cqmin; background: rgba(255, 255, 255, 0.04); }
 .ddk-vitrin-vis svg:not(.gal-fx) { max-width: 78cqmin; max-height: 78cqmin; }
-.ddk-vitrin-ph { display: grid; place-items: center; gap: 4px; color: var(--ddk-bakir2); opacity: 0.8; text-align: center; font-size: clamp(11px, 7cqmin, 20px); }
-.ddk-vitrin-ph svg { width: 34cqmin; height: 34cqmin; }
+/* DUNGEONDEX-DUZEN: kayıt seçili değilken oyunun geniş logosu (pikselli değil). */
+.ddk-vitrin-logo { display: grid; place-items: center; width: 100%; height: 100%; }
+.ddk-vitrin .ddk-vitrin-logo img { max-width: 90%; max-height: 80%; image-rendering: auto; filter: drop-shadow(0 0 3cqmin rgba(255, 90, 31, 0.3)); }
+/* Görseli olmayan kaydın tek yedeği (her kategoride aynı): çerçeveli simge + tür etiketi + "Önizleme yok". */
+.ddk-vitrin-yedek { display: grid; place-items: center; align-content: center; gap: 3cqmin; width: 100%; height: 100%; padding: 6%; box-sizing: border-box;
+  color: var(--ddk-krem); text-align: center; }
+.ddk-yedek-ikon { display: grid; place-items: center; width: 46cqmin; height: 46cqmin; border: 0.8cqmin solid var(--ddk-bakir); border-radius: 6cqmin;
+  background: rgba(255, 255, 255, 0.04); font-size: 26cqmin; line-height: 1; color: var(--ddk-krem); }
+.ddk-vitrin .ddk-yedek-ikon img { width: 80%; height: 80%; max-width: none; max-height: none; image-rendering: auto; filter: none; }
+.ddk-vitrin-yedek strong { font-size: clamp(12px, 7cqmin, 20px); font-weight: 600; }
+.ddk-vitrin-yedek small { font-size: clamp(11px, 5cqmin, 15px); color: var(--ddk-bakir2); opacity: 0.9; }
 .ddk-serit { display: flex; align-items: center; justify-content: center; gap: 0.6em; padding: 0 3%; overflow: hidden; container-type: size;
   color: var(--ddk-krem); font-size: clamp(11px, 42cqh, 22px); white-space: nowrap; }
 .ddk-serit { padding: 0 3%; }

@@ -2,6 +2,18 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## DUNGEONDEX-DUZEN: vitrin logosu, tek yedek, Invocation ve Metamagic ayrı kayıt türü (2026-11-28; yalnız arayüz ve görsel eşleme, kural/kayıt sürümü değişmedi)
+
+- **Denetim:** `harita/belgeler/DUNGEONDEX-DENETIM.md` (kategori başına tür, görsel, dil, glif, liste/gezinme, yerleşim, bağlantı; karar bekleyenler K1–K5).
+- **Vitrin, kayıt seçili değilken:** oyunun açık kanatlı geniş logosu (`public/logo/logo-masaustu.webp`, giriş ekranıyla aynı; alt metin `APP_NAME`),
+  geniş ve mobil çerçevede; İçindekiler'de ve kategori listesinde (eskiden kitap simgesi ve her yerde "İçindekiler"). Kare ikon değil:
+  vitrin penceresi geniş ve logo kanatlarıyla okunuyor.
+- **Görselsiz kaydın tek yedeği:** her kategoride aynı kart (`Dungeondex.tsx` `VitrineFallback`): çerçeveli simge + tür etiketi + "Önizleme yok".
+  Simge: ortak simge (glif) görseli varsa o (büyü okulu madalyonu), yoksa eşlemenin yedek glifi; etiket `yedekler` tablosundan (TR/EN;
+  çözücü `Galeri.tsx` `fallbackOf`). Eşleme kaydı yoksa ya da canavar jetonu açılmazsa da aynı kart. Çerçeveyi gizleyip metni genişletmek
+  seçilmedi: kitap tasarımında vitrin sabit kutu, boş kalınca çerçeve kırık görünür.
+- **EN alt sınıf başlığı** rolü arayüz dilinde yazar (EN yoksa Türkçe); mobil çerçevede gezinme düğmeleri tek satır.
+
 ## CELESTIAL-KANAT-IYILESME: Kırık Kanat uçuşu iyileşince melek kanadı ve renkli gövde (2026-11-23; yalnız görünüm, kural/kayıt sürümü değişmedi)
 
 - **Eşik veriden:** `data/celestial.json` `kirik-kanat.ucus.seviyeEsigi` (13; normal uçuş). Kodda sabit yok. `celestial.json` ana parçaya
