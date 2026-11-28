@@ -336,3 +336,36 @@ Belgeler her aşamada: bu dosya, `DECISIONS.md`, `CLAUDE.md`.
   girsin mi? Öneri: şimdilik hayır (yalnız istenen üç büyü), istenirse yalnız veri.
 - K2: Lay On Hands orta/ağır körlükte de 10/20 puanla kaldırsın mı (Restoring Touch'ın Blinded'ı 14. seviyede)? Öneri: evet (G8: şart yok).
 - K3: Savaş dışı (Serüven dışı) karakter listesinde de kamp tedavisi olsun mu? Öneri: hayır, yalnız Serüven kampı.
+
+## 12. S3-A sonucu (2026-11-28)
+
+**Dal:** `claude/entegrasyon-2026-11-28` (S1 + S2 + Heroic 112/30) dalıma birleştirildi; origin/birlesik'te S1/S2 hâlâ yok
+(birlesik 110/28). Sürüm açılmadı: kural kapısı `SAKATLIK_VERSION` (111), yeni olay `injury_healed` ve `drain_restored.keep`
+kayıt sürümü 29 içinde (`SAVE_VERSION` şu an 30, Heroic; ikisi de yayımlanmadı).
+
+**Ne yapıldı** (14 kod dosyası): eşleme veride (`sifa`, `yalnizTapinak`, `layOnHands` 5/10/20, `buyuKurali`; Wish yok, Heal ve
+Mass Heal var); Lay On Hands `use_feature.injury`; Lesser/Greater Restoration `choice: 'sakatlik:<id>'` (seçimsiz Lesser:
+durumu veren sakatlık ya da ilk uygun), döküm başına tek; Greater Restoration'ın HP/yetenek seçimleri sakatlık payını geri
+vermez; Heal/Mass Heal uyan bütün sakatlıkları kaldırır; S2-1 (kural kapalıyken mevcut sakatlık uygulanır, yenisi yok); kamp
+komutu `sakatlik_sifa` (büyü slotu ya da Lay On Hands havuzu; Regenerate yalnız burada); tapınak günü = uzun dinlenme
+(S2-2); kasabaya tapınak (S2-6); günlük satırı `injury_healed` (TR/EN). Ayrıntı `DECISIONS.md` SAKATLIK-S3-A.
+
+**Test sonuçları**
+- `src/battle/sakatlikS3.test.ts` 10/10 (S2-1, Lay On Hands 2, Lesser, Greater + pay, Heal, kâğıt düşman, kamp büyüsü, Regenerate,
+  kasaba tapınağı uzun dinlenme); `sakatlikS2` 8/8 (S2-1 beklentisi güncellendi), `sakatlik` (S1) 25/25.
+- İlgili mevcut testler: `src/journey`, `src/yerlesim`, `paladin`, `b98`, `k19tier4a`, `k19drain`, `k19spells`, `k59uyum`,
+  `sheetFoe`, `characterRest`, `b93cleric`, `log`, `s1`, `statusFx`: toplam 31 dosya, 327 test geçti. Typecheck temiz.
+- Regresyon (3 tohum): `sakatlikRegresyon` 110 = 111 = altın, ev kuralı açık çökmesiz; `entegrasyon112Regresyon`
+  110 = 111 = 112 = altın. Geçti.
+- `npm run build` geçti, ana parça 468,60 kB / 500 kB. `check:harita` 92/92, `check:ses` 15 kontrol 0 hata
+  (`PW_CHROMIUM=/opt/pw-browsers/chromium`). Tam `npm test` çalıştırılmadı.
+
+**S3-B arayüz yüzeyleri**
+1. `src/MapBattle.tsx`: büyü kartında hedefin uygun sakatlıkları seçim olarak (`choice: 'sakatlik:<id>'`; Lesser ve Greater
+   Restoration), Lay On Hands panelinde (satır ~729 `use_feature`) "Sakatlık kaldır" seçeneği ve maliyeti (`injury`).
+2. `src/screens/SeruvenScreen.tsx` parti çubuğu / kamp: üyenin sakatlığına "büyü / Lay On Hands uygula" (komut
+   `sakatlik_sifa`; şifacı ve yol seçimi, slot/havuz göstergesi, ölü üyede kapalı).
+3. `src/ui/SakatlikList.tsx`: satıra eylem yuvası; "İyileşir" satırı artık mekanik eşlemeden (`sifa`).
+4. `src/screens/YerlesimHub.tsx`: başlık "Tapınak" (S2 metni `templeTitle` "Şifa evi: …" → "Tapınak: …"), tedavi satırında
+   günlerin uzun dinlenme sayıldığı notu.
+5. Metinler `strings.ts`/`strings.en.ts` (`sakatlik` bloğu); tek ekran görüntüsü (kamp ekranında tedavi).
