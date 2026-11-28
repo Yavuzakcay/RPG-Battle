@@ -2,6 +2,14 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## DUSMAN-KAGIT-2 (A): boss profili kâğıt düşmanda (2026-11-28; kural sürümü 110 ve kayıt sürümü 28 değişmedi)
+
+- Kullanıcı kararı: iki aşama (A: katalog dışı her şey; B: `katalog-gucler.json` bağlantısı ayrı görev). Kural sürümü artmadı: profil yalnız yeni kurulan kâğıt bosslarda okunur, eski kayıt/replay ve canavar yolu aynı (3 tohum 109 = 110 = altın; `sim:boss` tablosu önce = sonra).
+- Profil kâğıtta (`CharacterSheet.bossProfili`) ve `data/kagit-dusmanlar.json` kaydında; kayıttaki `cr` profildekini ezer. Profil yalnız düşman tarafında uygulanır, partide yok sayılır (savaşçı profilsiz kâğıtla birebir aynı).
+- Mevcut altyapıya bağlandı, yeni mekanik yok: `legendaryOf` (canavar kaydı yoksa profil), `resources.legendaryResistance`, `Combatant.faz2`, `bossFlightMove` bayrağı, `boss-gorsel.json` görseli, Serüven CR'si. Geçersiz profil uygulanmaz (`bossProfilHatalari`).
+- Hex zırh tetiği genelleşti: profil `tetikler` ("yenildi" → eşya varyantı, depo anahtarı `varyant:<esya>=<varyant>`); `bossYenilince.boss` canavar kimliği yolu aynen. Kodda boss adına koşul yok (tarama testi `src/app/bossProfil.test.ts`).
+- ⚠ Biçimdeki (Polymorph/Wild Shape) kâğıt boss efsanevi eylem kullanmaz (canavar yolundaki Polymorph kuralı); efsanevi `strike` kâğıtta adsız (en iyi yakın dövüş silahı). Rapor `harita/belgeler/DUSMAN-KAGIT-2A.md`, şema `harita/belgeler/BOSS-PROFIL-SEMA.md`.
+
 ## DUSMAN-KAGIT-1: karakter kâğıdı düşman tarafında (2026-11-28; kural sürümü 110 ve kayıt sürümü 28 değişmedi)
 
 - `combatantFromSheet` `opts.side` (varsayılan parti, savaşçı aynen); `enemies` → `ownerId: null`. Savaşçıda yeni alan yok; kâğıt düşman yüklemle tanınır (`create.ts` `sheetFoe`: düşman, canavar kimliği yok, çağrı/masum/yönetilen değil, seviyeli).
