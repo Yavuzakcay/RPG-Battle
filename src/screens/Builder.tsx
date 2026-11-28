@@ -117,7 +117,7 @@ export function wizardSteps(sheet: CharacterSheet): BuilderStep[] {
   // Kuyruk KQ4 CK1: "Hikâye" adımı özetten (Kaydet ekranı) hemen önce; Alignment adımı yine en sonda.
   const all: BuilderStep[] = ['character', 'scores', 'skills', 'progress', 'equipment', 'spells', 'story', 'summary'];
   const list = caster ? all : all.filter((x) => x !== 'spells');
-  // Kuyruk K51: hizalanma ev kuralı açıkken son adım.
+  // Kuyruk K51: Alignment son adım (ALIGNMENT-HER-ZAMAN-ACIK: her zaman; yalnız oda kuralı kapatabilir).
   return alignmentEnabled() ? [...list, 'alignment'] : list;
 }
 

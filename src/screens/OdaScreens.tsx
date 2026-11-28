@@ -14,7 +14,7 @@ import { DICE_MODES, type DiceMode } from '../rules/manualDice';
 import { HP_VIS, setRoomOverlay, type HpVis, type RoomOverlay } from '../oda/active';
 import { overlayOf, rulesSummary, cleanName, ODA_AD_MAX, type AiDiff, type Oda, type OdaKurallar } from '../oda/model';
 import { createRoom, deleteRoom, isLocked, joinRoom, leaveRoom, loadRooms, renameRoom, saveRooms, unlockRoom, updateRoom } from '../oda/store';
-import { alignmentEnabled, journeyEnabled } from '../app/features';
+import { journeyEnabled } from '../app/features';
 import { storedCarryRule } from '../ui/carrySetting';
 import { loadSettings } from '../app/discovery';
 import { hasSavedBattle } from '../app/saveKey';
@@ -24,11 +24,11 @@ import { alignmentAutoOnly, alignmentMoralEnabled, alignmentRace } from '../app/
 import type { Session } from '../ui/session';
 import type { GoalsDraft } from '../oda/hedef';
 
-/** Yeni odanın kuralları: cihazın o anki genel değerlerinin kopyası (oda kaydı kendi kopyasını taşır). */
+/** Yeni odanın kuralları: cihazın o anki genel değerlerinin kopyası (oda kaydı kendi kopyasını taşır); Alignment açık başlar (ALIGNMENT-HER-ZAMAN-ACIK). */
 export function globalRules(): OdaKurallar {
   const pv = loadSettings();
   return {
-    tasima: storedCarryRule(), hizalanma: alignmentEnabled(), hizalanmaIrk: alignmentRace(),
+    tasima: storedCarryRule(), hizalanma: true, hizalanmaIrk: alignmentRace(),
     hizalanmaYalnizOtomatik: alignmentAutoOnly(), hizalanmaMoral: alignmentMoralEnabled(), kesif: pv.discovery, ipucu: pv.hints, yolculuk: journeyEnabled(),
   };
 }

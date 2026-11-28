@@ -2,6 +2,22 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ALIGNMENT-HER-ZAMAN-ACIK: Alignment anahtar beklemez (2026-11-28; yalnız arayüz ve varsayılan, kural/kayıt sürümü değişmedi)
+
+- **Kullanıcı kararı:** Alignment oluşturucuda her zaman çıkar, en son adım kalır (Özet'ten sonra). `alignmentEnabled()` cihazda
+  her zaman açık: kayıt yoksa da, eski `rpg-battle-deneysel.hizalanma: false` kaydında da. `characterHouseRules()` buna bağlı
+  (`hizalanma: true`); `hizalanmaMoral` varsayılanı değişmedi (kapalı).
+- **Oda:** oda kuralındaki Alignment anahtarı kalır; `DEFAULT_KURALLAR.hizalanma` ve `globalRules()` açık. Etkin odanın kuralı
+  açıkça kapalıysa o odada kapalı (Game Master seçimi). ⚠ Bu görevden önce kurulmuş odalar `hizalanma: false` kopyasını taşır;
+  o odalarda Game Master Oda ayarlarından açmalı (oda kaydı sürümüne dokunulmadı).
+- **Genel kip** (`RoomRules` değersiz; uygulamada çizilmiyor, yalnız testler): Alignment satırı "Açık" ve kilitli.
+- **Önerilen kare:** yeni öneri tablosu eklenmedi; var olan katkı tablosu (`data/hizalanma-baslangic.json`: sınıf, geçmiş, alt
+  sınıf, ırk/alt soy) zaten veride ve katkı dökümünün toplamı 9 kareden birini verir (`squareOf`). Yeni karakterde ve hizalanması
+  boş eski karakterde bu kare seçili gelir; kayıtta otomatik değer yazılır (`withAlignment`). Tabloda olmayan alt sınıf 0 katkı.
+  Eksik sayılmaz (`characterIssues` Alignment'a bakmaz).
+- Savaşta `houseRules.hizalanma: true` artık kurulumda yazılır; motor bu bayrağı okumaz (yalnız `alignmentMoralOn`, Moral bağı
+  kapalıyken etkisiz).
+
 ## CELESTIAL-KANAT-IYILESME: Kırık Kanat uçuşu iyileşince melek kanadı ve renkli gövde (2026-11-23; yalnız görünüm, kural/kayıt sürümü değişmedi)
 
 - **Eşik veriden:** `data/celestial.json` `kirik-kanat.ucus.seviyeEsigi` (13; normal uçuş). Kodda sabit yok. `celestial.json` ana parçaya

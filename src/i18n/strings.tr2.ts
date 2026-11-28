@@ -214,7 +214,7 @@ export const TR_EXTRA = {
   roomRules: {
     title: 'Oda kuralları', help: 'Oda kurarken seçilir. Her savaşta aynı kalır.',
     carry: 'Taşıma yükü', carryHelp: { off: 'Ağırlık gösterilir, sınır yok.', srd: 'Güç × 15 lb üstü taşınamaz.', tiered: 'Ağırlaştıkça yavaşlar.' } as Record<string, string>,
-    align: 'Alignment', alignHelp: 'Karakterin iyilik ve düzen eğilimi (ev kuralı).', alignRace: 'Irk ve kültür katkısı', alignAuto: 'Yalnız otomatik değişsin', alignMoral: 'Moral ile bağlantı',
+    align: 'Alignment', alignHelp: 'Karakterin iyilik ve düzen eğilimi. Varsayılan açık; bu odada kapatılabilir.', alignRace: 'Irk ve kültür katkısı', alignAuto: 'Yalnız otomatik değişsin', alignMoral: 'Moral ile bağlantı',
     discovery: 'Keşif modu', discoveryHelp: 'Tepkimeler ilk görülünce öğrenilir.', hints: 'İpucu rozetleri', hintsHelp: 'Bilinmeyen tepkime olabilecek hedefte "?" görünür.',
     journey: 'Yolculuk (deneme)', journeyHelp: 'Ana menüye deneme girişi ekler.',
   },

@@ -174,7 +174,7 @@ export const en: Strings = {
   roomRules: {
     title: 'Room rules', help: 'Chosen when you set up a room. Stays the same in every battle.',
     carry: 'Carrying load', carryHelp: { off: 'Weight is shown, no limit.', srd: 'Cannot carry over Strength × 15 lb.', tiered: 'You slow down as you get heavier.' } as Record<string, string>,
-    align: 'Alignment', alignHelp: 'A character\'s good/evil and law/chaos lean (house rule).', alignRace: 'Race and culture bonus', alignAuto: 'Automatic changes only', alignMoral: 'Link to Morale',
+    align: 'Alignment', alignHelp: 'A character\'s good/evil and law/chaos lean. On by default; can be turned off for this room.', alignRace: 'Race and culture bonus', alignAuto: 'Automatic changes only', alignMoral: 'Link to Morale',
     discovery: 'Discovery mode', discoveryHelp: 'Reactions are learned the first time you see them.', hints: 'Hint badges', hintsHelp: 'A "?" shows on targets that may react in an unknown way.',
     journey: 'Journey (trial)', journeyHelp: 'Adds a trial entry to the main menu.',
   },

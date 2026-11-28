@@ -69,7 +69,7 @@ export interface Oda {
 
 /** Oda kurallarının varsayılanı: cihazın o anki genel değerleri (çağıran verir; model saf kalır). */
 export const DEFAULT_KURALLAR: OdaKurallar = {
-  tasima: DEFAULT_CARRY_RULE, hizalanma: false, hizalanmaIrk: true, hizalanmaYalnizOtomatik: false, hizalanmaMoral: false,
+  tasima: DEFAULT_CARRY_RULE, hizalanma: true, hizalanmaIrk: true, hizalanmaYalnizOtomatik: false, hizalanmaMoral: false,
   kesif: true, ipucu: true, yolculuk: false,
 };
 

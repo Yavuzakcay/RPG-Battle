@@ -3,6 +3,7 @@
  * anahtarları ve varsayılanlar aynı (`app/features`, `carrySetting`, önizleme ayarı), yalnız yeri değişti.
  * Görev OD1: `value`/`onChange` verilirse (Oda kur) kurallar odanın kaydında düzenlenir, genel saklamaya yazılmaz;
  * verilmezse (Hızlı savaş yolu kalmadı; testler ve eski çağrılar) eski davranış: genel anahtarlara yazar/okur.
+ * ALIGNMENT-HER-ZAMAN-ACIK: cihazda Alignment her zaman açık; genel kipte anahtar açık ve kilitli, yalnız oda kapatabilir.
  */
 import { useState } from 'react';
 import { t } from '../../i18n';
@@ -32,7 +33,7 @@ export function RoomRules(props: { value?: OdaKurallar; onChange?: (k: OdaKurall
   return (
     <Fold title={R.title} help={R.help} className="room-rules-fold" open={v !== undefined}>
       <SegRow label={R.carry} help={R.carryHelp[cur.carry]} value={cur.carry} options={CARRY_RULES.map((r) => ({ value: r, label: K.rule[r] ?? r }))} onChange={(x) => { if (d) return; if (v) set({ tasima: x }); else { saveCarryRule(x); setCarry(x); } }} />
-      <OnOffRow label={R.align} help={R.alignHelp} value={cur.align.on} on={U.on} off={U.off} disabled={d} onChange={(x) => { if (v) set({ hizalanma: x }); else { setAlignmentEnabled(x); setAlign({ ...align, on: x }); } }} />
+      <OnOffRow label={R.align} help={R.alignHelp} value={cur.align.on} on={U.on} off={U.off} disabled={d || !v} onChange={(x) => { if (v) set({ hizalanma: x }); else { setAlignmentEnabled(x); setAlign({ ...align, on: x }); } }} />
       {cur.align.on && (
         <div className="set-sub">
           <OnOffRow label={R.alignRace} value={cur.align.race} on={U.on} off={U.off} disabled={d} onChange={(x) => { if (v) set({ hizalanmaIrk: x }); else { setAlignmentRace(x); setAlign({ ...align, race: x }); } }} />

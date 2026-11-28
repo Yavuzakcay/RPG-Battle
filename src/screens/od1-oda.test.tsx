@@ -86,7 +86,8 @@ describe('OD1 kural örtüsü (cihaz ayarına yazılmaz)', () => {
     expect(loadSettings()).toMatchObject({ discovery: false, hints: false });
     expect(enemyHpVis()).toBe('tam');
     setRoomOverlay(null);
-    expect(alignmentEnabled()).toBe(false);
+    // ALIGNMENT-HER-ZAMAN-ACIK: cihazda Alignment her zaman açık (eski "kapalı" kaydı okunmaz; yalnız oda kapatabilir).
+    expect(alignmentEnabled()).toBe(true);
     expect(storedCarryRule()).toBe('srd');
     expect(loadSettings()).toMatchObject({ discovery: true, hints: true });
     expect(localStorage.getItem('rpg-battle-deneysel')).toBe(JSON.stringify({ hizalanma: false }));
