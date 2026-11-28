@@ -1042,6 +1042,7 @@ export const en: Strings = {
     maxHpDrained: (name: string, n: number, label: string) => `${name}: ${label} reduces hit point maximum by ${n}`,
     abilityDrained: (name: string, ab: string, n: number, dies: boolean, label: string) => `${name}: ${label} reduces ${ab} by ${n}${dies ? ' (score 0: dies)' : ''}`,
     drainRestored: (name: string, what: string, label: string) => `${name}: ${label} removes the ${what} reduction`,
+    injuryHealed: (name: string, injury: string, label: string) => `${name}: ${label} heals the lasting injury ${injury}`,
     deathWard: (name: string) => `${name}: stays up with 1 HP instead of 0, the spell ends`,
     undeadFortitude: (nat: number, total: number, dc: number, ok: boolean) => `Undead Fortitude (roll ${nat}, total ${total} / DC ${dc}): ${ok ? 'stays up with 1 HP' : 'failed'}`,
     dying: 'dying, unconscious', instantDeath: 'died instantly',

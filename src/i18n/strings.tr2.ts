@@ -299,6 +299,7 @@ export const TR_EXTRA = {
     maxHpDrained: (name: string, n: number, label: string) => `${name}: ${label} HP maksimumunu ${n} azalttı`,
     abilityDrained: (name: string, ab: string, n: number, dies: boolean, label: string) => `${name}: ${label} ${ab} puanını ${n} azalttı${dies ? ' (puan 0: öldü)' : ''}`,
     drainRestored: (name: string, what: string, label: string) => `${name}: ${label} ${what} azalmasını kaldırdı`,
+    injuryHealed: (name: string, injury: string, label: string) => `${name}: ${label} ${injury} sakatlığını iyileştirdi`,
     deathWard: (name: string) => `${name}: 0 HP yerine 1 HP ile ayakta, büyü bitti`,
     undeadFortitude: (nat: number, total: number, dc: number, ok: boolean) => `Undead Fortitude (zar ${nat}, toplam ${total} / DC ${dc}): ${ok ? '1 HP ile ayakta' : 'başarısız'}`,
     dying: 'ölmekte, bilinci kapandı', instantDeath: 'anında öldü',

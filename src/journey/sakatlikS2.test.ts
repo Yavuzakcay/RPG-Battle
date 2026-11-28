@@ -54,7 +54,7 @@ const after = (ch: SavedCharacter, end: BattleState): SavedCharacter => applyBat
 const roundTrip = <T,>(x: T): T => JSON.parse(JSON.stringify(x)) as T;
 
 describe('SAKATLIK-S2: 3 savaşlık zincir', () => {
-  it('yazılır → kayıt/yükleme → dinlenme silmez → sonraki savaşta uygulanır → tekrar kademe +1 → kural kapalı savaşta etkisiz', () => {
+  it('yazılır → kayıt/yükleme → dinlenme silmez → sonraki savaşta uygulanır → tekrar kademe +1 → kural kapalı savaşta da uygulanır (S2-1)', () => {
     let ch = character();
     const full = fullStatus(ch.sheet).hp;
     // 1. savaş: Necrotic, artan %55 → hafif solgunluk (azami HP −%10).
@@ -80,10 +80,10 @@ describe('SAKATLIK-S2: 3 savaşlık zincir', () => {
     expect((b2.end.combatants.pc1 as Combatant).maxHp).toBe(full - l2);
     ch = roundTrip(after(ch, b2.end));
     expect(ch.status?.sakatliklar).toEqual([{ id: 'solgunluk', kademe: 'orta', tur: 'necrotic', hp: l2 }]);
-    // 3. savaş: hızlı savaş (ev kuralı kapalı, varsayılan): kayıt savaşçıda etkisiz, savaş sonunda aynen döner.
+    // 3. savaş: hızlı savaş (ev kuralı kapalı, varsayılan): S3-A (S2-1) kayıt uygulanır, yeni sakatlık işareti yok; aynen döner.
     ch = roundTrip({ ...ch, status: longRestStatus(ch.sheet, longRestStatus(ch.sheet, ch.status)) });
     const b3 = fight(ch);
-    expect(b3.start.maxHp).toBe(full);
+    expect(b3.start.maxHp).toBe(full - l2);
     expect(b3.start.sakatlikOn).toBeUndefined();
     ch = after(ch, b3.end);
     expect(ch.status?.sakatliklar).toEqual([{ id: 'solgunluk', kademe: 'orta', tur: 'necrotic', hp: l2 }]);

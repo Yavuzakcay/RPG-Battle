@@ -15,8 +15,8 @@ import type { CharacterSheet } from '../rules/stats';
 import { seferById, seferRoute } from './sefer';
 import { nextLevelXp } from './engine';
 import { combatantFromSheet } from '../battle/create';
-import { sakatlikTapinak } from '../battle/sakatlik';
-import { armor, monsters } from '../data';
+import { sakatlikAdaylari, sakatlikBuyuHepsi, sakatlikDurumdanKaldir, sakatlikLohMaliyet, sakatlikSifaOk, sakatlikTapinak } from '../battle/sakatlik';
+import { armor, monsters, spells } from '../data';
 import { classKit } from '../rules/classFeatures';
 import { eligibleForms, shapeLimits } from '../battle/druid';
 import { skillBonus, type Skill } from '../rules/skills';
@@ -156,6 +156,8 @@ export type SeruvenCommand =
   | { type: 'moral_dirilt'; memberId: string; yol: 'tapinak' | 'buyu' }
   /** Görev SAKATLIK-S2: tapınak/şifa evinde bir sakatlığın tedavisi (kademeye göre altın + gün; `data/sakatlik.json` `tapinak`). */
   | { type: 'sakatlik_tedavi'; memberId: string; id: string }
+  /** Görev SAKATLIK-S3-A: kampta bir üyenin sakatlığına büyü (`yol`: SRD büyü kimliği; slot harcanır) ya da Lay On Hands (`loh`; havuz). */
+  | { type: 'sakatlik_sifa'; memberId: string; id: string; casterId: string; yol: string }
   /**
    * Görev HEROIC-INSPIRATION-TAM (SRD 5.2.1 s. 7): Game Master üyeye Heroic Inspiration verir (olay, diyalog, iyi oyun); üyede
    * varsa `passTo` (hakkı olmayan üye) alır, yoksa yeni hak kaybolur (bir seferde en çok bir).
@@ -192,7 +194,9 @@ export type SeruvenEvent =
   /** Görev HEROIC-INSPIRATION-TAM: Heroic Inspiration (Game Master ya da düğüm ödülü); `lost`: üyede vardı, aktarılmadı. */
   | { type: 'seruven_ilham'; statuses: Record<string, CharacterStatus>; neden: 'gm' | 'odul'; from?: string; lost?: string }
   /** Görev SAKATLIK-S2: sakatlık tedavi edildi: üyenin yeni durumu, harcanan altın ve geçen gün (saat varsa 24 × gün eklenir, yoksa gün = dinlenme sayısı). */
-  | { type: 'seruven_tedavi'; memberId: string; id: string; status: CharacterStatus; gold: number; gun: number }
+  | { type: 'seruven_tedavi'; memberId: string; id: string; /** S3-A (S2-2): tedavi günleri gün başına uzun dinlenme; bütün partinin durumu. */ statuses: Record<string, CharacterStatus>; gold: number; gun: number }
+  /** Görev SAKATLIK-S3-A: kampta sakatlık kaldırıldı (büyü ya da Lay On Hands; hedefin ve şifacının yeni durumu). */
+  | { type: 'seruven_sifa'; memberId: string; ids: string[]; casterId: string; yol: string; statuses: Record<string, CharacterStatus> }
   | { type: 'seruven_leveled'; level: number; /** Görev MC5 (K12): çoklu sınıflı üyelerin seviye aldığı sınıf. */ classOf?: Record<string, string> }
   /** Görev WS92: üyenin Wild Shape biçim listesi değişti (`swap`: değişim, dinlenme sayısına bağlanır). */
   | { type: 'seruven_forms'; memberId: string; forms: string[]; swap: boolean }
@@ -411,6 +415,7 @@ export function executeSeruven(state: SeruvenState | null, cmd: SeruvenCommand):
         ...(o.kind === 'aktarildi' ? { from: o.from } : o.kind === 'kayboldu' ? { lost: o.from } : {}) }]);
     }
     case 'sakatlik_tedavi': return injuryTreat(state, cmd);
+    case 'sakatlik_sifa': return injuryCampHeal(state, cmd);
     case 'form_swap': return formSwap(state, cmd);
     case 'set_choices': return setChoices(state, cmd);
     case 'world_walk': case 'fast_travel': case 'world_check': {
@@ -473,8 +478,10 @@ function reduceBase(s: SeruvenState | null, e: SeruvenEvent): SeruvenState | nul
     case 'seruven_moral': return { ...s, party: s.party.map((m) => ({ ...m, status: e.statuses[m.id] ?? m.status })) };
     case 'seruven_dirildi': return { ...s, gold: s.gold - e.gold, party: s.party.map((m) => ({ ...m, status: e.statuses[m.id] ?? m.status })) };
     // Görev SAKATLIK-S2: zaman serüvenin mevcut saatinden (serbest gezintide `saat`), yoksa gün = uzun dinlenme sayısı (`rests`; Hapishane takvimi).
-    case 'seruven_tedavi': return { ...s, gold: s.gold - e.gold, party: s.party.map((m) => (m.id === e.memberId ? { ...m, status: e.status } : m)),
-      ...(s.saat !== undefined ? { saat: s.saat + 24 * e.gun } : { rests: (s.rests ?? 0) + e.gun }) };
+    // Görev SAKATLIK-S2/S3-A (S2-2): tedavi günleri gün başına uzun dinlenme (`rests`); serbest gezintide saat de 24 × gün ilerler.
+    case 'seruven_tedavi': return { ...s, gold: s.gold - e.gold, party: s.party.map((m) => ({ ...m, status: e.statuses[m.id] ?? m.status })),
+      rests: (s.rests ?? 0) + e.gun, ...(s.saat !== undefined ? { saat: s.saat + 24 * e.gun } : {}) };
+    case 'seruven_sifa': return { ...s, party: s.party.map((m) => ({ ...m, status: e.statuses[m.id] ?? m.status })) };
     case 'seruven_forms': return { ...s, party: s.party.map((m) => (m.id === e.memberId ? { ...m, sheet: { ...m.sheet, wildShapeForms: [...e.forms] } } : m)),
       ...(e.swap ? { formSwaps: { ...(s.formSwaps ?? {}), [e.memberId]: s.rests ?? 0 } } : {}) };
     case 'seruven_choices': {
@@ -813,10 +820,52 @@ function injuryTreat(state: SeruvenState, cmd: { memberId: string; id: string })
   if (!rec) return fail('Bu üyede bu sakatlık yok.');
   const cost = sakatlikTapinak(rec.kademe);
   if (state.gold < cost.altin) return fail(`Altın yetmiyor (${cost.altin} altın gerekir).`);
-  const left = (m.status.sakatliklar ?? []).filter((r) => r.id !== cmd.id);
-  const { sakatliklar: _s, ...rest } = m.status;
-  const status: CharacterStatus = { ...rest, ...(left.length ? { sakatliklar: left } : {}) };
-  return done(state, [{ type: 'seruven_tedavi', memberId: m.id, id: rec.id, status, gold: cost.altin, gun: cost.gun }]);
+  // Görev SAKATLIK-S3-A (S2-2): tedavi günleri gün başına uzun dinlenme (mevcut uzun dinlenme düzeneği); sonra sakatlık düşer.
+  const statuses: Record<string, CharacterStatus> = {};
+  for (const p of state.party) {
+    let st = p.status;
+    for (let d = 0; d < cost.gun; d++) st = longRestStatus(p.sheet, st, undefined, zeroHpRest(state));
+    statuses[p.id] = p.id === m.id ? sakatlikDurumdanKaldir(st, [rec.id]) : st;
+  }
+  return done(state, [{ type: 'seruven_tedavi', memberId: m.id, id: rec.id, statuses, gold: cost.altin, gun: cost.gun }]);
+}
+
+/**
+ * Görev SAKATLIK-S3-A: kampta sakatlık kaldırma. Büyü (`yol` SRD kimliği): şifacı büyüyü bilmeli/hazırlamalı ve büyünün
+ * seviyesinde ya da üstünde slotu olmalı (en düşüğü harcanır); Lay On Hands (`loh`): şifacının havuz kaynağı (sınıf
+ * özelliğinin `healPool` etkisi) maliyete yetmeli. Uygunluk ve maliyet `data/sakatlik.json`'dan; büyü kuralı `hepsi` ise hedefin
+ * bu büyüye uyan bütün sakatlıkları kalkar. Ölü üyeye ve ölü/0 HP şifacıyla olmaz.
+ */
+function injuryCampHeal(state: SeruvenState, cmd: { memberId: string; id: string; casterId: string; yol: string }): SeruvenResult {
+  const m = state.party.find((x) => x.id === cmd.memberId);
+  const c = state.party.find((x) => x.id === cmd.casterId);
+  if (!m || !c) return fail('Üye yok.');
+  if (m.status.dead) return fail('Ölü üye tedavi edilemez (önce diriltilmeli).');
+  if (c.status.dead || c.status.hp <= 0) return fail(`${c.name} şifa veremez (0 HP ya da ölü).`);
+  const rec = m.status.sakatliklar?.find((r) => r.id === cmd.id);
+  if (!rec) return fail('Bu üyede bu sakatlık yok.');
+  if (!sakatlikSifaOk(rec, cmd.yol)) return fail(cmd.yol === 'loh' ? 'Bu sakatlık Lay On Hands ile iyileşmez.' : 'Bu büyü bu sakatlığı iyileştirmez.');
+  let casterStatus: CharacterStatus = c.status;
+  let ids = [rec.id];
+  if (cmd.yol === 'loh') {
+    const res = classKit(c.sheet.classId, c.sheet.level, c.sheet.subclassId).usable.find((u) => u.effect.kind === 'healPool')?.resource;
+    if (!res) return fail(`${c.name} Lay On Hands kullanamaz.`);
+    const cost = sakatlikLohMaliyet(rec.kademe);
+    const left = c.status.resources[res] ?? 0;
+    if (left < cost) return fail(`Havuzda ${left} puan var (${cost} gerekir).`);
+    casterStatus = { ...c.status, resources: { ...c.status.resources, [res]: left - cost } };
+  } else {
+    const sp = spells.find((x) => x.id === cmd.yol);
+    if (!sp) return fail('Büyü bulunamadı.');
+    if (!c.sheet.spellNames?.includes(sp.name)) return fail(`${c.name} ${sp.name} büyüsünü bilmiyor.`);
+    const at = c.status.slots.findIndex((n, i) => i >= sp.level - 1 && n > 0);
+    if (at < 0) return fail(`${c.name}: ${sp.level}. seviye ya da üstü slot yok.`);
+    casterStatus = { ...c.status, slots: c.status.slots.map((n, i) => (i === at ? n - 1 : n)) };
+    if (sakatlikBuyuHepsi(sp.id)) ids = sakatlikAdaylari(m.status.sakatliklar, sp.id);
+  }
+  const statuses: Record<string, CharacterStatus> = { [c.id]: casterStatus };
+  statuses[m.id] = sakatlikDurumdanKaldir(m.id === c.id ? casterStatus : m.status, ids);
+  return done(state, [{ type: 'seruven_sifa', memberId: m.id, ids, casterId: c.id, yol: cmd.yol, statuses }]);
 }
 
 /** Kuyruk 36: düğüm haritasında kapı (0 tabanlı konum). */

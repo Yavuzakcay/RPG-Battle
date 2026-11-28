@@ -11,6 +11,8 @@
  * - `spellGlobe` / `antimagic` (Globe of Invulnerability, Antimagic Field: içerideki yaratıklar dışarıdan gelen büyüden
  *   etkilenmez; Antimagic içinde büyü yapılamaz).
  */
+import { sakatlikAdaylari, sakatlikBuyuHepsi } from './sakatlik';
+import { sakatlikSurumOn } from './sakatlikSurum';
 import { b94On } from './b94Surum';
 import { buyucu93On } from './buyucu93Surum';
 import { healBonus, healSelfAfter } from './cleric';
@@ -128,6 +130,15 @@ export function after69(before: BattleState, state: BattleState, actor: Combatan
   // Blessed Healer (başkası gerçekten iyileştiyse büyücüye) Mass Heal ve Power Word Heal yolunda da.
   const slotLv = buyucu93On(before) ? events.find((e): e is Extract<BattleEvent, { type: 'slot_spent' }> => e.type === 'slot_spent' && e.actorId === actor.id)?.level ?? null : null;
   if (m.massHeal) add(massHealEvents(cur, actor, m.massHeal, m.cures ?? [], spell, healBonus(actor, slotLv)));
+  // Görev SAKATLIK-S3-A (111+): Heal / Mass Heal iyileştirdiği yaratığın bu büyüye uyan sakatlıklarını kaldırır (eşleme ve
+  // `hepsi`/tek kuralı `data/sakatlik.json`; SRD: Blinded, Deafened, Poisoned birlikte biter).
+  if ((m.massHeal || (m.cures && m.kind === 'heal')) && sakatlikSurumOn(cur)) {
+    const healedIds = [...new Set(out.filter((e): e is Extract<BattleEvent, { type: 'healed' }> => e.type === 'healed' && e.label === spell.name).map((e) => e.targetId))];
+    for (const id of healedIds) {
+      const ids = sakatlikAdaylari(cur.combatants[id]?.sakatliklar, spell.id);
+      for (const inj of sakatlikBuyuHepsi(spell.id) ? ids : ids.slice(0, 1)) add([{ type: 'injury_healed', targetId: id, id: inj, label: spell.name }]);
+    }
+  }
   if (slotLv && (m.massHeal || m.powerWord === 'heal')) {
     const others = out.some((e) => e.type === 'healed' && e.targetId !== actor.id && e.amount > 0 && e.label === spell.name);
     const self = cur.combatants[actor.id];

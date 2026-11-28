@@ -1,4 +1,5 @@
 /** Olayları insanın okuyacağı satırlara çevirir (geçerli dilde; metinler src/i18n/strings.ts `log`). */
+import { sakatlikAd } from '../battle/sakatlik';
 import { featureName, groupName, heldItemName } from './heldItemName';
 import { leafGoals } from '../battle/goals';
 import { goalText } from './goalText';
@@ -167,6 +168,9 @@ export function describeEvent(event: BattleEvent, state: BattleState): string {
       return L.abilityDrained(n(event.targetId), event.ability.toUpperCase(), event.amount, event.dies, event.label);
     case 'drain_restored':
       return L.drainRestored(n(event.targetId), event.what === 'maxHp' ? 'HP' : event.what.toUpperCase(), event.label);
+    // Görev SAKATLIK-S3-A: kalıcı sakatlık kaldırıldı.
+    case 'injury_healed':
+      return L.injuryHealed(n(event.targetId), sakatlikAd(event.id, getLang() === 'en' ? 'en' : 'tr'), event.label);
     case 'trait_turn':
     case 'hit_die_spent':
       return '';

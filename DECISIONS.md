@@ -2,6 +2,17 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## SAKATLIK-S3-A: şifa yolları ve S2 kararları (2026-11-28; kural sürümü 111 kapısı, kayıt sürümü 29'a `injury_healed`; sürüm artmadı)
+
+- Dal: `claude/elegant-thompson-os0qhw`, entegrasyon dalı `claude/entegrasyon-2026-11-28` (S1 + S2 + Heroic 112/30) birleştirildi; birlesik'te S1/S2 yok. Yeni olay `injury_healed` ve `drain_restored.keep` kayıt sürümü 29 içinde (29 ve 30 henüz yayımlanmadı); davranış `sakatlikSurumOn` (111) kapısının arkasında, kayıt yalnız 111+ savaşta oluştuğu için eski kayıt/replay etkilenmez.
+- **Eşleme veride** (`data/sakatlik.json` kademede `sifa`, sakatlıkta `yalnizTapinak`, `layOnHands` 5/10/20, `buyuKurali`): Lesser Restoration körlük, sağırlık, hafif zehir izi; Greater Restoration solgunluk, iç kanama, zihin yarası, bütün zehir izi kademeleri; Heal ve Mass Heal körlük, sağırlık, zehir izi (K1; SRD birlikte bitirir: `hepsi`); Regenerate kırık bacak, yaralı kol (`hepsi`; veride savaş dışı, yalnız kamp); yara izi ve donuk uzuv yalnız tapınak. Wish yok. Kodda büyü/sakatlık adı koşulu yok.
+- **Lay On Hands** (`use_feature.injury`): havuzdan kademe maliyeti, HP vermez, Restoring Touch şartı yok (G8), yalnız tapınaklık sakatlıkta red.
+- **Büyüler**: Lesser/Greater Restoration `choice: 'sakatlik:<id>'`; seçimsiz Lesser, kaldırılacak durum bir sakatlığın süren etkisinden geliyorsa o sakatlığı, durum yoksa ilk uygun sakatlığı kaldırır (döküm başına tek). Greater Restoration'ın `gr-maxhp`/`gr-ability` seçimleri sakatlık payını geri vermez (`keep`; yalnız pay varsa seçim sunulmaz). Heal/Mass Heal iyileştirdiği hedefin uyan sakatlıklarını kaldırır (`spells69.ts`).
+- **S2-1**: 111+ savaşta kayıtlı sakatlıklar ev kuralı kapalıyken de uygulanır; yeni sakatlık yalnız kural açıkken (işaret `sakatlikOn`).
+- **Kamp** (`sakatlik_sifa` → `seruven_sifa`): büyüyü bilen (`spellNames`) diri, HP'si 0'dan büyük üye, büyü seviyesinde ya da üstünde en düşük slotu harcar; Lay On Hands sınıf özelliğinin `healPool` kaynağından. Ölü hedef red. Karakter listesinde yok (K3).
+- **Tapınak** (S2-2): tedavi günleri gün başına uzun dinlenme (bütün parti `longRestStatus`, 0 HP'de SRD/Kolay kipi), `rests += gün`, serbest gezintide saat de 24 × gün. Kasaba (`kasaba-ornek`, kopyalarıyla) tapınaklı (S2-6). Bedeller değişmedi (S2-7).
+- ⚠ Kampta Heal/Mass Heal da `hepsi` kuralıyla; çoklu sınıflı şifacıda Lay On Hands kaynağı ilk sınıfın kitinden aranır (`classKit`); Warlock Pact slotu kampta harcanmaz.
+
 ## ENTEGRASYON 2026-11-28: DUSMAN-KAGIT-1 + SAKATLIK-S1 + HEROIC-INSPIRATION-TAM (kural sürümü 112, kayıt sürümü 30)
 
 - Dal `claude/entegrasyon-2026-11-28` (birlesik `7a8c1182` üstüne sırayla). DUSMAN-KAGIT-2A dalı/commit'i uzakta yok; eklenmedi.

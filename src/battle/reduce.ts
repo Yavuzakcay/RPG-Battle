@@ -41,7 +41,7 @@ import { helpOnlySelf } from './genel96';
 import { te99On } from './te99Surum';
 import { karar101On } from './karar101Surum';
 import { syncKarar101 } from './karar101';
-import { sakatlikEffect, sakatlikPatch } from './sakatlik';
+import { sakatlikEffect, sakatlikKaldirPatch, sakatlikPatch } from './sakatlik';
 
 /** Yürüyüşün sonundaki düz koşuyu bulur; önceki koşu aynı yönde sürüyorsa üstüne ekler. */
 function runAfter(start: Offset, path: Offset[], before: Combatant['run']): Combatant['run'] {
@@ -1150,13 +1150,28 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
     case 'drain_restored': {
       const c = state.combatants[event.targetId];
       if (!c) throw new Error(`Savaşçı bulunamadı: ${event.targetId}`);
-      if (event.what === 'maxHp') return withCombatant(state, c.id, { maxHp: c.maxHp + (c.maxHpLoss ?? 0), maxHpLoss: undefined });
+      // Görev SAKATLIK-S3-A: `keep` sakatlığın payı (geri verilmez; olay yalnız 111+ savaşta bu alanla üretilir).
+      const keep = event.keep;
+      if (event.what === 'maxHp') {
+        const back = Math.max(0, (c.maxHpLoss ?? 0) - (keep?.amount ?? 0));
+        return withCombatant(state, c.id, { maxHp: c.maxHp + back, maxHpLoss: keep?.amount ? keep.amount : undefined });
+      }
       const loss = c.abilityLoss?.[event.what];
       if (!loss) return state;
       const ab = event.what;
       const rest = { ...c.abilityLoss }; delete rest[ab];
-      return withCombatant(state, c.id, { abilityLoss: Object.keys(rest).length ? rest : undefined,
-        modifiers: { ...c.modifiers, [ab]: c.modifiers[ab] - loss.mod }, saves: { ...c.saves, [ab]: c.saves[ab] - loss.mod } });
+      const keepMod = keep?.mod ?? 0;
+      return withCombatant(state, c.id, { abilityLoss: keep?.amount ? { ...rest, [ab]: { amount: keep.amount, mod: keepMod } } : Object.keys(rest).length ? rest : undefined,
+        modifiers: { ...c.modifiers, [ab]: c.modifiers[ab] - (loss.mod - keepMod) }, saves: { ...c.saves, [ab]: c.saves[ab] - (loss.mod - keepMod) } });
+    }
+    case 'injury_healed': {
+      // Görev SAKATLIK-S3-A: kayıt, azami HP/yetenek payı ve süren etki (verdiği durumlarla) kalkar.
+      const c = state.combatants[event.targetId];
+      if (!c) throw new Error(`Savaşçı bulunamadı: ${event.targetId}`);
+      let next = withCombatant(state, c.id, sakatlikKaldirPatch(c, event.id));
+      const fxId = `sakatlik:${event.id}`;
+      if (next.combatants[c.id]?.effects?.some((x) => x.id === fxId)) next = applyEvent(next, { type: 'effect_ended', targetId: c.id, effectId: fxId, name: fxId, reason: 'dispelled' });
+      return next;
     }
     case 'hit_die_spent': {
       const c = state.combatants[event.actorId];
