@@ -3,6 +3,8 @@
  * karakterler). Game Master (GmScreen.tsx) ve durum (StatusScreen.tsx) ayrı, tembel yüklenen parçalar. Tek cihaz: rol seçimi yalnızca hangi ekranın
  * açılacağını belirler; online sürüm sonra.
  */
+import { resourceLabel } from '../ui/classLabel';
+import { sheetClassName } from '../ui/classLabel';
 import { alignmentLongRest } from '../rules/alignmentRest';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { classes, races, weapons } from '../data';
@@ -12,7 +14,7 @@ import { storedCarryRule } from '../ui/carrySetting';
 import { sheetAvatar } from '../battle/avatar';
 import { newCharacter, characterProblems, type SavedCharacter } from '../rules/builder';
 import { deriveStats } from '../rules/stats';
-import { currentStatus, fontOfMagicStatus, fullStatus, isRested, longRestStatus, magicalCunningStatus, recoveryOptions, shortRestStatus } from '../rules/characterRest';
+import { currentStatus, defaultDiePlan, fontOfMagicStatus, fullStatus, hitDiceLeftBy, isRested, longRestStatus, magicalCunningStatus, recoveryOptions, shortRestStatus } from '../rules/characterRest';
 import { subclassMissing } from '../rules/subclasses';
 import { resourceDef } from '../rules/classFeatures';
 import { masteryOptions, masteryRight, masterySwapLimit, masterySwapProblem, masteryText, masteryWorks, weaponMasteryId } from '../rules/mastery';
@@ -193,7 +195,7 @@ function CharacterCard(props: { c: SavedCharacter; children?: React.ReactNode; r
       <CharacterFigure avatar={sheetAvatar(sheet)} size={48} title={sheet.name || t().common.unnamed} />
       <div>
         <strong>{sheet.name || t().common.unnamed}</strong>
-        <small>{t().player.cardTitle(raceName(sheet.raceId), className(sheet.classId), sheet.level)} · {line}</small>
+        <small>{t().player.cardTitle(raceName(sheet.raceId), sheetClassName(sheet), sheet.level)} · {line}</small>
         {lineageLine(sheet) && <small className="card-lineage">{lineageLine(sheet)}</small>}
         {/* Görev K5: kural açıkken yük eşiği aşıldıysa uyarı rozeti (eski kayıt açılır, engellenmez). */}
         {((lvl) => lvl !== 'ok' && <small className="carry-badge error">⚖ {t().carry.level[lvl]} ({carriedWeight(sheet)} lb)</small>)(carryLevel(sheet))}
@@ -217,6 +219,8 @@ export function RestPanel(props: { c: SavedCharacter; onUpdate: (c: SavedCharact
   const R = t().player.rest;
   const { sheet } = props.c;
   const [dice, setDice] = useState(1);
+  /** Görev SRD-TAMAMLAMA-2: çoklu sınıfta zar türü → adet (null: öneri, eski davranış: 1 zar büyük zardan). */
+  const [diePick, setDiePick] = useState<Partial<Record<6 | 8 | 10 | 12, number>> | null>(null);
   const [note, setNote] = useState<string | null>(null);
   // Görev B93: Arcane Recovery / Natural Recovery seçimi ('' otomatik, 'skip' kullanma, '3,2' slot seviyeleri).
   const [recoverPick, setRecoverPick] = useState<Record<string, string>>({});
@@ -227,14 +231,22 @@ export function RestPanel(props: { c: SavedCharacter; onUpdate: (c: SavedCharact
   try { s = currentStatus(sheet, props.c.status); full = fullStatus(sheet); } catch { return null; }
   const drillPanel = drills && <MasteryDrills c={props.c} before={drills} onUpdate={props.onUpdate} onDone={() => setDrills(null)} />;
   if (isRested(sheet, props.c.status)) return note || drillPanel ? <>{note && <small className="ok">{note}</small>}{drillPanel}</> : null;
+  // Görev KARAR104 (A4): likantrop laneti işareti; KARAR104-KALAN: savaşta dönüştüyse ayrı metin.
+  const curse = s.lanet?.likantrop;
+  const cursed = curse ? <small className="error">{(s.lanet?.donustu ? R.cursedTurned : R.cursed)(curse.charAt(0).toUpperCase() + curse.slice(1))}</small> : null;
   const left = sheet.level - s.hitDiceSpent;
+  // Görev SRD-TAMAMLAMA-2 (SRD 5.2.1 s. 25, s. 187): birden çok zar türü varsa harcanacak tür ve adet seçilir.
+  const leftBy = hitDiceLeftBy(sheet, props.c.status);
+  const plan = leftBy ? (diePick ?? defaultDiePlan(sheet, props.c.status, 1) ?? {}) : null;
+  const planTotal = plan ? Object.values(plan).reduce<number>((n, x) => n + (x ?? 0), 0) : 0;
   const resList = Object.entries(s.resources).filter(([id]) => (full.resources[id] ?? 0) > 0);
-  const res = plain(resList).map(([id, n]) => `${resourceDef(id)?.name ?? id} ${n}/${full.resources[id]}`).join(', ');
+  const res = plain(resList).map(([id, n]) => `${resourceLabel(id, resourceDef(id)?.name)} ${n}/${full.resources[id]}`).join(', ');
   const resIcons = iconed(resList);
   const slots = s.slots.map((n, i) => (full.slots[i] ? `${i + 1}: ${n}/${full.slots[i]}` : '')).filter(Boolean).join(' · ');
   return (
     <div className="rest-panel">
       <small>{R.status(s.hp, full.hp, left, sheet.level)}</small>
+      {cursed}
       {res && <small>{R.resources(res)}</small>}
       {/* Kuyruk E4c: ikonlu kaynaklar "ikon + sayı/üst sınır". */}
       {resIcons.length > 0 && <span className="res-chips">{resIcons.map(([id, n]) => <ResourceChip key={id} id={id} n={n} max={full.resources[id]} showName={sharedIcons(resIcons.map(([x]) => x)).has(id)} />)}</span>}
@@ -246,17 +258,32 @@ export function RestPanel(props: { c: SavedCharacter; onUpdate: (c: SavedCharact
         </>
       ) : (
         <div className="card-actions">
-          <label className="rest-dice">{R.dice}
-            <span className="stepper">
-              <button aria-label="−" disabled={dice <= 0} onClick={() => setDice(dice - 1)}>−</button>
-              <b>{Math.min(dice, left)}</b>
-              <button aria-label="+" disabled={dice >= left} onClick={() => setDice(dice + 1)}>+</button>
+          {leftBy && plan ? (
+            <span className="rest-dice-types" role="group" aria-label={R.diceByType}>
+              <small>{R.diceByType}</small>
+              {([12, 10, 8, 6] as const).filter((d) => leftBy[d] !== undefined).map((d) => (
+                <label key={d} className="rest-dice">d{d} · {R.diceLeft(leftBy[d] ?? 0)}
+                  <span className="stepper">
+                    <button aria-label={`d${d} −`} disabled={(plan[d] ?? 0) <= 0} onClick={() => setDiePick({ ...plan, [d]: (plan[d] ?? 0) - 1 })}>−</button>
+                    <b>{plan[d] ?? 0}</b>
+                    <button aria-label={`d${d} +`} disabled={(plan[d] ?? 0) >= (leftBy[d] ?? 0)} onClick={() => setDiePick({ ...plan, [d]: (plan[d] ?? 0) + 1 })}>+</button>
+                  </span>
+                </label>
+              ))}
             </span>
-          </label>
+          ) : (
+            <label className="rest-dice">{R.dice}
+              <span className="stepper">
+                <button aria-label="−" disabled={dice <= 0} onClick={() => setDice(dice - 1)}>−</button>
+                <b>{Math.min(dice, left)}</b>
+                <button aria-label="+" disabled={dice >= left} onClick={() => setDice(dice + 1)}>+</button>
+              </span>
+            </label>
+          )}
           {(['arcaneRecovery', 'naturalRecovery'] as const).map((id) => {
             const opts = recoveryOptions(sheet, props.c.status, id);
             if (!opts.length) return null;
-            return <label key={id} className="rest-recovery">{R.recovery(resourceDef(id)?.name ?? id)}
+            return <label key={id} className="rest-recovery">{R.recovery(resourceLabel(id, resourceDef(id)?.name))}
               <select value={recoverPick[id] ?? ''} onChange={(e: { target: { value: string } }) => setRecoverPick((m) => ({ ...m, [id]: e.target.value }))}>
                 <option value="">{R.recoveryAuto}</option>
                 <option value="skip">{R.recoverySkip}</option>
@@ -265,7 +292,8 @@ export function RestPanel(props: { c: SavedCharacter; onUpdate: (c: SavedCharact
           })}
           <button onClick={() => {
             const recover = Object.fromEntries(Object.entries(recoverPick).filter(([, v]) => v !== '').map(([k, v]) => [k, v === 'skip' ? null : v.split(',').map(Number)]));
-            const r = shortRestStatus(sheet, props.c.status, Math.min(dice, left), Math.random, recover);
+            const r = shortRestStatus(sheet, props.c.status, plan ? planTotal : Math.min(dice, left), Math.random, recover, plan ?? undefined);
+            setDiePick(null);
             setNote(R.shortDone(r.rolls.join(' + '), r.healed));
             props.onUpdate({ ...props.c, status: r.status });
           }} disabled={s.hp < 1} title={s.hp < 1 ? R.shortNeedsHp : undefined}>{R.short}</button>
@@ -288,7 +316,8 @@ export function RestPanel(props: { c: SavedCharacter; onUpdate: (c: SavedCharact
             return mc ? <button className="ghost" onClick={() => { setNote(R.cunningDone); props.onUpdate({ ...props.c, status: mc }); }}>{R.cunning}</button> : null;
           })()}
           <button onClick={() => {
-            setNote(R.longDone);
+            // Görev KARAR104 (A11): 0 HP'de uzun dinlenme başlamaz (SRD); karakter 1 HP ile kalkar.
+            setNote(s.hp <= 0 ? R.longFromZero : R.longDone);
             if (masteryRight(sheet)) setDrills(sheet.weaponMasteries ?? []);
             props.onUpdate(alignmentLongRest({ ...props.c, status: longRestStatus(sheet, props.c.status) }));
           }}>{R.long}</button>

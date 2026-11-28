@@ -866,7 +866,9 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
       const effects = [...(c.effects ?? []).filter((e) => e.id !== effect.id), effect];
       // Görev S1: etkinin verdiği durumlar (Invisibility → Invisible) etki sürdükçe.
       const grants = (effect.grants ?? []).filter((g) => !c.conditions.includes(g));
-      return withCombatant(state, c.id, { effects, ...(grants.length ? { conditions: [...c.conditions, ...grants] } : {}) });
+      // Görev KATALOG-GUC-TAM (109; Size Shift): boyut değişimi (alan yalnız 109 savaşında oluşur; hasar/saldırı değişmez).
+      const resized = effect.k109?.sizeTo ? { size: effect.k109.sizeTo } : {};
+      return withCombatant(state, c.id, { effects, ...resized, ...(grants.length ? { conditions: [...c.conditions, ...grants] } : {}) });
     }
     case 'effect_ended': {
       const c = state.combatants[event.targetId];
@@ -880,6 +882,25 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
       const c = state.combatants[event.targetId];
       if (!c) throw new Error(`Savaşçı bulunamadı: ${event.targetId}`);
       return withCombatant(state, c.id, { tempHp: Math.max(c.tempHp ?? 0, event.amount) });
+    }
+    case 'phase_changed': {
+      // Görev KATALOG-F0 (107+): yarı can fazı. Değerler olayda çözülmüş; geri dönmez (`faz: 2`).
+      const c = state.combatants[event.targetId];
+      if (!c) throw new Error(`Savaşçı bulunamadı: ${event.targetId}`);
+      const drop = (xs: string[], rm?: string[]) => (rm?.length ? xs.filter((x) => !rm.includes(x)) : xs);
+      return withCombatant(state, c.id, {
+        faz: 2,
+        ...(event.tempHp ? { tempHp: Math.max(c.tempHp ?? 0, event.tempHp) } : {}),
+        ...(event.effect ? { effects: [...(c.effects ?? []).filter((e) => e.id !== event.effect!.id), event.effect] } : {}),
+        ...(event.remove ? {
+          resistances: drop(c.resistances, event.remove.resistances),
+          vulnerabilities: drop(c.vulnerabilities, event.remove.vulnerabilities),
+          immunities: drop(c.immunities, event.remove.immunities),
+        } : {}),
+        ...(event.rechargeReset ? { rechargeUsed: [], abilityRecharge: [] } : {}),
+        ...(event.areaScale ? { areaScale: event.areaScale } : {}),
+        ...(event.legendaryExtra ? { legendaryExtra: event.legendaryExtra } : {}),
+      });
     }
     case 'hp_boosted': {
       const c = state.combatants[event.targetId];
@@ -1065,6 +1086,8 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
     case 'slot_spent': {
       const c = state.combatants[event.actorId];
       if (!c) throw new Error(`Savaşçı bulunamadı: ${event.actorId}`);
+      // Görev MC3: çoklu sınıfın ayrı Pact havuzu.
+      if (event.pact) return c.pactSlots ? withCombatant(state, event.actorId, { pactSlots: { ...c.pactSlots, left: event.remaining } }) : state;
       const slots = [...c.spellSlots];
       slots[event.level - 1] = event.remaining;
       return withCombatant(state, event.actorId, { spellSlots: slots });
@@ -1126,21 +1149,31 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
     }
     case 'hit_die_spent': {
       const c = state.combatants[event.actorId];
-      return c?.hitDice ? withCombatant(state, event.actorId, { hitDice: { ...c.hitDice, left: event.left } }) : state;
+      if (!c?.hitDice) return state;
+      // Görev MC4: çoklu sınıf havuzunda harcanan türden düşülür, sonraki zar kalanların en büyüğü.
+      if (c.hitDice.pool && event.die !== undefined) {
+        const pool = { ...c.hitDice.pool, [event.die]: Math.max(0, (c.hitDice.pool[event.die] ?? 0) - 1) };
+        const die = Math.max(0, ...Object.entries(pool).filter(([, n]) => (n as number) > 0).map(([d]) => Number(d))) || c.hitDice.die;
+        return withCombatant(state, event.actorId, { hitDice: { die, left: event.left, pool } });
+      }
+      return withCombatant(state, event.actorId, { hitDice: { ...c.hitDice, left: event.left } });
     }
     case 'healed': {
       const c = state.combatants[event.targetId];
       if (!c) throw new Error(`Savaşçı bulunamadı: ${event.targetId}`);
       // Kuyruk 19 (Swarm, Mucus Cloud): HP kazanamaz.
-      if ((c.effects?.some((e) => e.noHeal) || c.auraNoHeal) && event.targetHpAfter > c.hp) return state;
+      if ((c.effects?.some((e) => e.noHeal || e.k109?.sealed) || c.auraNoHeal) && event.targetHpAfter > c.hp) return state;
+      // Görev KATALOG-GUC-TAM (109; alanlar yalnız 109 savaşında oluşur): iyileşme çarpanı (Cerbones Faz 2 aurası, `k109.healMult`).
+      const healK = Math.min(c.auraHealMult ?? 1, ...(c.effects ?? []).map((e) => e.k109?.healMult ?? 1));
+      const hpTo = healK < 1 && event.targetHpAfter > c.hp ? c.hp + Math.floor((event.targetHpAfter - c.hp) * healK) : event.targetHpAfter;
       // 0 HP'deki karakter iyileşince ayağa kalkar.
-      if (c.hp === 0 && event.targetHpAfter > 0 && (c.life === 'dying' || c.life === 'stable')) {
+      if (c.hp === 0 && hpTo > 0 && (c.life === 'dying' || c.life === 'stable')) {
         return withCombatant(state, event.targetId, {
-          hp: event.targetHpAfter, life: 'alive', deathSaves: { successes: 0, failures: 0 },
+          hp: hpTo, life: 'alive', deathSaves: { successes: 0, failures: 0 },
           conditions: c.conditions.filter((x) => x !== 'Unconscious'),
         });
       }
-      return withCombatant(state, event.targetId, { hp: event.targetHpAfter });
+      return withCombatant(state, event.targetId, { hp: hpTo });
     }
     case 'death_save': {
       const c = state.combatants[event.actorId];
@@ -1387,6 +1420,8 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
       const k = `${event.hex.col},${event.hex.row}`;
       return state.map ? { ...state, map: { ...state.map, zones: (state.map.zones ?? []).map((z) => (z.id === event.zoneId ? { ...z, panelDamage: { ...z.panelDamage, [k]: (z.panelDamage?.[k] ?? 0) + event.amount } } : z)) } } : state;
     }
+    case 'zone_stage':
+      return state.map ? { ...state, map: { ...state.map, zones: (state.map.zones ?? []).map((z) => (z.id === event.zoneId ? { ...z, stage: event.stage } : z)) } } : state;
     case 'zone_dealt':
       return state.map ? { ...state, map: { ...state.map, zones: (state.map.zones ?? []).map((z) => (z.id === event.zoneId ? { ...z, dealt: (z.dealt ?? 0) + event.amount } : z)) } } : state;
     case 'zone_ended': {
@@ -1579,7 +1614,7 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
       let next = state;
       for (const id of event.ids) {
         const c = next.combatants[id];
-        if (c) next = withCombatant(next, id, { pos: null, offFloor: 'duzlem', floorPos: c.pos ?? undefined });
+        if (c) next = withCombatant(next, id, { pos: null, offFloor: event.floor ?? 'duzlem', floorPos: c.pos ?? undefined });
       }
       return next;
     }

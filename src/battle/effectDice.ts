@@ -2,6 +2,7 @@
  * Süren etkilerin zar eklentileri (Görev R2): savaşçının üzerindeki etkilerden saldırı, save ya da (beceri) kontrol
  * zarına eklenecek ±zarlar. Saf; zarlar `rules/attack.ts` `rollExtras` ile atılır.
  */
+import { resourceLevel } from './classLevel';
 import { exhaustionD20Penalty } from '../rules/exhaustion';
 import { moraleCheckDice, moraleSaveDice } from './morale';
 import { paketChances } from './paket/sans';
@@ -88,15 +89,19 @@ function secondChances(c: Combatant | undefined, on: 'attack' | 'save' | 'check'
   if (!traits?.length) return [...inspired, ...k18];
   const out: ExtraDie[] = [];
   if (traits.includes('stroke-of-luck') && resourceLeft(c, 'strokeOfLuck') > 0) {
-    out.push({ label: 'Stroke of Luck', die: '20', sign: 1, reroll: 'twenty', resource: 'strokeOfLuck', holderId: c.id });
+    // Görev KARAR104 (A5, 104+ `k104` işareti; SRD 5.2.1 "you can turn the roll into a 20"): kullanmadan önce sorulur (Sor/Her zaman/Asla).
+    out.push({ label: 'Stroke of Luck', die: '20', sign: 1, reroll: 'twenty', resource: 'strokeOfLuck', holderId: c.id, ...(c.k104 ? { ask: true, askTrigger: 'boon' as const } : {}) });
   }
   if (on === 'save' && traits.includes('indomitable') && resourceLeft(c, 'indomitable') > 0) {
     // Görev B95-B (97+): başarı imkânsızken seçilmez (kullanım harcanmaz; SRD 5.2.1 s. 48 "can").
-    out.push({ label: 'Indomitable', die: 'd20', sign: 1, reroll: 'd20', rerollBonus: c.level, resource: 'indomitable', holderId: c.id, ...(c.sinif97 ? { skipHopeless: true } : {}) });
+    out.push({ label: 'Indomitable', die: 'd20', sign: 1, reroll: 'd20', rerollBonus: resourceLevel(c, 'indomitable'), resource: 'indomitable', holderId: c.id, ...(c.sinif97 ? { skipHopeless: true } : {}) });
   }
   // Görev WARLOCK: Dark One's Own Luck (Fiend): başarısız kontrol ya da save'e 1d10; tutarsa kullanım harcanır.
   if (on !== 'attack' && traits.includes('dark-ones-own-luck') && resourceLeft(c, 'darkOnesLuck') > 0) {
-    out.push({ label: "Dark One's Own Luck", die: '1d10', sign: 1, reroll: 'onFail', resource: 'darkOnesLuck', holderId: c.id });
+    // Görev KARAR104-KALAN A6 (104+ `k104` işareti, SRD 5.2.1 s. 76 "you can … after seeing the roll"): sahibine sorulur (tetik
+    // `boon`, öneri kullan), eklenince harcanır (tutmasa da); 1d10 yetmeyecekse sunulmaz. 103: sorusuz, yalnız tutarsa harcanır.
+    out.push({ label: "Dark One's Own Luck", die: '1d10', sign: 1, reroll: 'onFail', resource: 'darkOnesLuck', holderId: c.id,
+      ...(c.k104 ? { ask: true, askTrigger: 'boon' as const, spendAlways: true, skipHopeless: true } : {}) });
   }
   // Kuyruk 19 (11–20): Peerless Skill (Lore 14): başarısız kontrol ya da saldırıya Bardic Inspiration zarı; yine başarısızsa harcanmaz.
   if (on !== 'save' && c.k19Traits && traits.includes('peerless-skill') && resourceLeft(c, 'bardicInspiration') > 0) {

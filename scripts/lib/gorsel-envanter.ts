@@ -10,7 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
-import { armor, classes, classData, items, monsters, races, spells, weapons } from '../../src/data';
+import { armor, classes, classData, isMagicItem, items, kadimMonsters, katalogMonsters, MUHUR_KAYNAK, monsters, races, spells, weapons } from '../../src/data';
 import type { Spell } from '../../src/data/types';
 import { buildDex, loadDexExtras, type DexCat } from '../../src/dungeondex/catalog';
 import { observeSpell } from '../../src/ui/fx/e2Verify';
@@ -166,12 +166,12 @@ export function itemRows(): GRow[] {
   const out: GRow[] = [];
   for (const it of items) {
     const kind = itemKind(it);
-    const magic = it.srd.startsWith('magic-items');
+    const magic = isMagicItem(it);
     const tier = itemTier(it);
     if (pub(`esya/${it.id}.webp`)) { out.push({ cat: 'esya', id: it.id, ad: it.name, kaynak: 'ikon', ref: `esya/${it.id}.webp`, durum: 'var', ...(magic ? { nadirlikRengi: NADIRLIK_RENKLERI[tier] } : {}), tur: magic ? `sihirli eşya (${tier})` : 'donanım' }); continue; }
     out.push({ cat: 'esya', id: it.id, ad: it.name, kaynak: 'yedek', ref: `yedek:esya-${kind}`, durum: 'yedek',
       ...(magic ? { nadirlikRengi: NADIRLIK_RENKLERI[tier] } : {}),
-      tur: magic ? `sihirli eşya (${tier})` : it.srd.startsWith('tools') ? 'alet' : 'donanım', eksik: `ikon yok (tür yedeği: ${kind})`, oneri: `public/esya/${it.id}.webp` });
+      tur: magic ? `sihirli eşya (${tier})` : it.srd?.startsWith('tools') ? 'alet' : 'donanım', eksik: `ikon yok (tür yedeği: ${kind})`, oneri: `public/esya/${it.id}.webp` });
   }
   const own = (id: string, ad: string, tur: string): boolean => (pub(`esya/${id}.webp`) ? (out.push({ cat: 'esya', id, ad, kaynak: 'ikon', ref: `esya/${id}.webp`, durum: 'var', tur }), true) : false);
   for (const w of weapons) if (!own(w.id, w.name, 'silah')) out.push({ cat: 'esya', id: w.id, ad: w.name, kaynak: 'yedek', ref: 'yedek:esya-silah', durum: 'yedek', tur: 'silah', eksik: 'ikon yok (tür yedeği: silah)', oneri: `public/esya/${w.id}.webp` });
@@ -187,6 +187,9 @@ export function itemRows(): GRow[] {
 
 // ───────────────────────── Canavarlar ─────────────────────────
 const SCALE = read<{ scale: Record<string, number>; race: Record<string, number> }>('data/token-sizes.json');
+/** Yeniden doğuş yumurtası → sahibi (`data/katalog-gucler.json` `ozel.rebirth.egg`). */
+const EGG_OF = new Map(Object.entries(read<{ canavarlar: Record<string, { ozel?: { rebirth?: { egg?: string } } }> }>('data/katalog-gucler.json').canavarlar)
+  .filter(([, g]) => g.ozel?.rebirth?.egg).map(([id, g]) => [g.ozel!.rebirth!.egg as string, id] as [string, string]).reverse());
 export interface MonsterInfo { sameAs: Map<string, string[]>; distinct: number; files: number; uyku: string[] }
 export async function monsterRows(): Promise<{ rows: GRow[]; info: MonsterInfo }> {
   const files = ls('public/monsters').filter((f) => f.endsWith('.webp'));
@@ -199,11 +202,16 @@ export async function monsterRows(): Promise<{ rows: GRow[]; info: MonsterInfo }
   for (const [id, h] of hash) byHash.set(h, [...(byHash.get(h) ?? []), id]);
   const sameAs = new Map<string, string[]>();
   for (const ids of byHash.values()) if (ids.length > 1) for (const id of ids) sameAs.set(id, ids.filter((x) => x !== id));
-  const rows = monsters.map((m): GRow => {
+  // KATALOG-F2: Dungeondex'teki kadim yaratıklar da (gizli varyantlar hariç); KATALOG-DEX-DENGE-HAZIRLIK: Mühür Ruhu da (30).
+  const gizli = new Set(read<{ dexGizli: string[] }>('data/canavarlar-kadim.json').dexGizli);
+  const rows = [...monsters, ...katalogMonsters.filter((m) => m.kaynak === MUHUR_KAYNAK), ...kadimMonsters().filter((m) => !gizli.has(m.id))].map((m): GRow => {
     const ref = (m.avatar ?? `monsters/${m.id}.webp`).replace(/^\//, '');
     const same = (sameAs.get(m.id) ?? []).filter((x) => !x.endsWith('-uyku'));
     const size = m.size ?? 'M';
     const base = { cat: 'canavar', id: m.id, ad: m.name, tur: `canavar ${size} (ölçek ${SCALE.scale[size] ?? 1})` };
+    // GECE-KATALOG-KALAN: yeniden doğuş yumurtası (Ember Egg) kendi yaratığına bağlı (Kozmik Anka); ayrı jeton eksiği sayılmaz.
+    // (Eşlemeye not yazılmaz: kadim üreticisi `katalog-f2-kadim.mjs` aynı satırı yazar.)
+    if (!pub(ref) && EGG_OF.has(m.id)) return { ...base, kaynak: 'yedek', ref: 'yedek:nesne', durum: 'yedek' };
     if (!pub(ref)) return { ...base, kaynak: 'yedek', ref: 'yedek:nesne', durum: 'yedek', eksik: 'jeton görseli yok', oneri: `public/monsters/${m.id}.webp` };
     return { ...base, kaynak: 'jeton', ref, durum: same.length ? 'genel' : 'var',
       ...(same.length ? { eksik: `kendi görseli yok (aynı görüntü: ${same.join(', ')})`, oneri: `public/monsters/${m.id}.webp`, not: `aynı görüntü: ${same.join(', ')}` } : {}) };

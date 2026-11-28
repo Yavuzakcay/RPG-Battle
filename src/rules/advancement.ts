@@ -12,6 +12,8 @@ import { ABILITIES, type Ability } from './abilities';
 import { classKit } from './classFeatures';
 import { originFeatOf, speciesFeatOf } from './backgrounds';
 import { I } from './issueText';
+import { classesOf, isMultiSheet as isMulticlass, mcImpl } from './mcHook';
+import type { ClassEntry } from './stats';
 
 export type Scores = Record<Ability, number>;
 
@@ -25,10 +27,13 @@ export interface Advancement {
   abilities?: Partial<Scores>;
   /** F1: Magic Initiate'in büyü listesi (cleric, druid, wizard); seçimler `sheet.magicInitiate[list]`. */
   list?: string;
+  /** Görev MC1: yuvanın sınıfı (çoklu sınıfta iki sınıfın aynı seviyeli yuvaları ayrılır); yoksa ilk sınıf. */
+  classId?: string;
 }
 
 export type SlotKind = 'asi' | 'epic' | 'style';
-export interface AdvancementSlot { level: number; kind: SlotKind; category: string }
+/** `classId`: Görev MC2, çoklu sınıfta yuvanın sınıfı (`sheetAdvancementSlots`); tek sınıfta yok. */
+export interface AdvancementSlot { level: number; kind: SlotKind; category: string; classId?: string }
 
 /** Sınıf ve seviyede açılan yuvalar (SRD tablosundaki ASI ve Epic Boon satırları, Fighting Style özelliği). */
 export function advancementSlots(classId: string, level: number, subclassId?: string): AdvancementSlot[] {
@@ -38,6 +43,14 @@ export function advancementSlots(classId: string, level: number, subclassId?: st
   for (const l of p.asiLevels) if (l <= level) out.push({ level: l, kind: 'asi', category: 'General' });
   for (const l of p.epicBoonLevels) if (l <= level) out.push({ level: l, kind: 'epic', category: 'Epic Boon' });
   return out.sort((a, b) => a.level - b.level || a.kind.localeCompare(b.kind));
+}
+
+/**
+ * Görev MC2: karakterin bütün seviye yuvaları. Tek sınıfta `advancementSlots` aynen. Çoklu sınıfta her sınıfın yuvaları
+ * kendi sınıf seviyesiyle ve `classId` ile (ASI 4, 8… sınıf seviyesi; iki sınıfın 4. seviye yuvaları ayrı).
+ */
+export function sheetAdvancementSlots(sheet: { classId: string; level: number; subclassId?: string; classes?: ClassEntry[] }): AdvancementSlot[] {
+  return isMulticlass(sheet) ? mcImpl().advancementSlots(sheet) : advancementSlots(sheet.classId, sheet.level, sheet.subclassId);
 }
 
 export const allFeats = (): SrdFeat[] => classData.feats;
@@ -62,6 +75,13 @@ function prereqLevel(f: SrdFeat): number {
   return m ? Number(m[1]) : 0;
 }
 
+/**
+ * Görev SRD-TAMAMLAMA-2: seviye ön koşulunun ("Level N+") sınandığı seviye. SRD'de karakter seviyesi: çoklu sınıfta toplam
+ * karakter seviyesi (`ctx.charLevel`; yuvanın hangi toplam seviyede alındığı kayıtta yok), tek sınıfta yuvanın seviyesi (yuva o
+ * karakter seviyesinde alındı; eskisi gibi). SRD 5.2.1 feat'lerinde sınıf seviyesi ön koşulu yok.
+ */
+export const prereqLevelAt = (slot: AdvancementSlot, ctx: Pick<FeatCtx, 'charLevel'>): number => ctx.charLevel ?? slot.level;
+
 /** Feat bu yuvaya ve karaktere uygun mu; uygunsa null, değilse nedeni. */
 export function featProblem(f: SrdFeat, slot: AdvancementSlot, ctx: FeatCtx): string | null {
   if (slot.kind === 'style' && f.category !== 'Fighting Style') return I().featNotStyle(f.name);
@@ -69,9 +89,13 @@ export function featProblem(f: SrdFeat, slot: AdvancementSlot, ctx: FeatCtx): st
   // feat'leri de (Magic Initiate, Skilled…) seviye yuvasına alınabilir. Görev TE99 (SRD 5.2.1 s. 87 "Fighting Style Feat
   // (Prerequisite: Fighting Style Feature)"): Fighting Style özelliği olan sınıf ASI/Epic yuvasında da alır.
   const style = f.category === 'Fighting Style' && !!ctx.hasStyle;
-  if (slot.kind === 'asi' && !['General', 'Origin'].includes(f.category) && !style) return I().featNotAsi(f.name);
+  const level = prereqLevelAt(slot, ctx);
+  // Görev SRD-TAMAMLAMA-2 (ASI "another feat of your choice for which you qualify"): seviye ön koşulu tutan Epic Boon ASI
+  // yuvasına da (çoklu sınıfta toplam 19+; tek sınıfta ASI yuvaları 19'un altında, değişmez).
+  const epic = f.category === 'Epic Boon' && prereqLevel(f) > 0 && prereqLevel(f) <= level;
+  if (slot.kind === 'asi' && !['General', 'Origin'].includes(f.category) && !style && !epic) return I().featNotAsi(f.name);
   if (slot.kind === 'epic' && !['Epic Boon', 'General', 'Origin'].includes(f.category) && !style) return I().featNotEpic(f.name);
-  if (prereqLevel(f) > slot.level) return I().featLevel(f.name, prereqLevel(f));
+  if (prereqLevel(f) > level) return I().featLevel(f.name, prereqLevel(f));
   const pre = f.prerequisite ?? '';
   const ab = /(Strength|Dexterity) or (Strength|Dexterity) (\d+)\+/.exec(pre);
   if (ab && Math.max(ctx.scores.str, ctx.scores.dex) < Number(ab[3])) return I().featAbility(f.name, ab[3] as string);
@@ -84,11 +108,27 @@ export function featProblem(f: SrdFeat, slot: AdvancementSlot, ctx: FeatCtx): st
  * Feat ön koşul bağlamı. `casterClass`: Spellcasting özelliği (Görev TE99: SRD 5.2.1 s. 24 çoklu sınıf "the Pact Magic feature
  * … and the Spellcasting feature": Pact Magic Spellcasting sayılmaz; `casterCtx`). `hasStyle`: Fighting Style özelliği.
  */
-export interface FeatCtx { scores: Scores; casterClass: boolean; hasStyle?: boolean }
+export interface FeatCtx { scores: Scores; casterClass: boolean; hasStyle?: boolean;
+  /** Görev SRD-TAMAMLAMA-2: çoklu sınıfta toplam karakter seviyesi (seviye ön koşulu; `prereqLevelAt`). Tek sınıfta yok. */
+  charLevel?: number }
 /** Görev TE99: sınıfın Spellcasting (Pact Magic değil) ve Fighting Style özellikleri. */
 export function casterCtx(classId: string, level: number, subclassId?: string): Pick<FeatCtx, 'casterClass' | 'hasStyle'> {
   const casting = getClass(classId).casting;
   return { casterClass: !!casting && casting.type !== 'pact', hasStyle: advancementSlots(classId, level, subclassId).some((s) => s.kind === 'style') };
+}
+/**
+ * Görev MC2: karakterin feat bağlamı. Tek sınıfta `casterCtx` aynen; çoklu sınıfta herhangi bir sınıfın Spellcasting'i ya da
+ * Fighting Style özelliği (sınıf seviyesiyle).
+ */
+export function sheetCasterCtx(sheet: { classId: string; level: number; subclassId?: string; classes?: ClassEntry[] }): Pick<FeatCtx, 'casterClass' | 'hasStyle'> {
+  return isMulticlass(sheet) ? mcImpl().casterCtx(sheet) : casterCtx(sheet.classId, sheet.level, sheet.subclassId);
+}
+/**
+ * Görev SRD-TAMAMLAMA-2: karakterin tam feat bağlamı; oluşturucunun feat listesi, ASI yuvaları ve sorun denetimi
+ * (`advancementProblems`) bunu kullanır. Çoklu sınıfta `charLevel` toplam seviye.
+ */
+export function sheetFeatCtx(sheet: { classId: string; level: number; subclassId?: string; classes?: ClassEntry[] }, scores: Scores): FeatCtx {
+  return { scores, ...sheetCasterCtx(sheet), ...(isMulticlass(sheet) ? { charLevel: sheet.level } : {}) };
 }
 export function featOptions(slot: AdvancementSlot, ctx: FeatCtx): SrdFeat[] {
   return allFeats().filter((f) => featProblem(f, slot, ctx) === null);
@@ -240,7 +280,7 @@ export function featEffects(featIds: string[]): {
 
 /** Seçimlerin kurala uygunluğu (oluşturucu): sorun listesi. Boş yuva sorun değildir. */
 export function advancementProblems(
-  sheet: { classId: string; level: number; subclassId?: string; originFeat?: string; backgroundId?: string; advancements?: Advancement[]; raceId?: string; speciesFeat?: string },
+  sheet: { classId: string; level: number; subclassId?: string; originFeat?: string; backgroundId?: string; advancements?: Advancement[]; raceId?: string; speciesFeat?: string; classes?: ClassEntry[] },
   ctx: FeatCtx,
 ): string[] {
   const out: string[] = [];
@@ -258,23 +298,27 @@ export function advancementProblems(
     else if (f.category !== 'Origin') out.push(I().originNot(f.name));
     else if (species === origin && !f.repeatable) out.push(I().featOnce(f.name));
   }
-  const slots = advancementSlots(sheet.classId, sheet.level, sheet.subclassId);
+  // Görev MC2: çoklu sınıfta yuva sınıfıyla eşleşir (`Advancement.classId`, yoksa ilk sınıf); tek sınıfta eskisi gibi.
+  const slots = sheetAdvancementSlots(sheet);
+  const slotKey = (s: AdvancementSlot) => `${s.classId ?? ''}${s.level}${s.kind}`;
+  const ofClass = (s: AdvancementSlot, a: Advancement) => !s.classId || s.classId === (a.classId ?? sheet.classId);
   const used = new Set<string>();
   const taken: string[] = [...(origin ? [origin] : []), ...(species ? [species] : [])];
   for (const a of sheet.advancements ?? []) {
-    const slot = slots.find((s) => s.level === a.level && !used.has(`${s.level}:${s.kind}`)
+    const slot = slots.find((s) => s.level === a.level && ofClass(s, a) && !used.has(slotKey(s))
       && (s.kind === 'style' ? isStyleChoice(a.featId) : true));
     // Yuvanın seçeneği (Blessed Warrior): yalnızca o sınıfın Fighting Style yuvasında.
     if (slotAlternativeById(a.featId)) {
-      const own = classKit(sheet.classId, sheet.level, sheet.subclassId).slotAlternatives.some((x) => x.id === a.featId && x.level === a.level);
+      const e = classesOf(sheet).find((x) => x.classId === (slot?.classId ?? sheet.classId)) ?? classesOf(sheet)[0]!;
+      const own = classKit(e.classId, e.level, e.subclassId).slotAlternatives.some((x) => x.id === a.featId && x.level === a.level);
       if (!slot || slot.kind !== 'style' || !own) { out.push(I().noSlotAlt(a.level, slotAlternativeById(a.featId)?.name ?? a.featId)); continue; }
-      used.add(`${slot.level}:${slot.kind}`);
+      used.add(slotKey(slot));
       continue;
     }
     const f = featById(a.featId);
     if (!f) { out.push(I().featUnknown(a.featId)); continue; }
     if (!slot) { out.push(I().noSlotAlt(a.level, f.name)); continue; }
-    used.add(`${slot.level}:${slot.kind}`);
+    used.add(slotKey(slot));
     const p = featProblem(f, slot, ctx);
     if (p) out.push(p);
     if (taken.includes(f.id) && !f.repeatable) out.push(I().featOnce(f.name));

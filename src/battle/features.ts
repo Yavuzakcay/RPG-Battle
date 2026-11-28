@@ -9,6 +9,8 @@
  * Haritasız savaşta konum yok: "yanında" ve "yayılımın içinde" aynı yükseklik bandı sayılır
  * (bkz. DECISIONS.md).
  */
+import { resourceLevel } from './classLevel';
+import { karar104On } from './karar104Surum';
 import { b98On } from './b98Surum';
 import { sinif97On } from './sinif97Surum';
 import { weapons as WEAPON_LIST } from '../data';
@@ -315,7 +317,7 @@ export function weaponAttackEvents(
   let bonus: ReturnType<typeof hitExtras> = result.hit
     ? hitExtras(state, actor, target, { mode, critical: result.critical, weapon: option, ...(opts.cunning ? { cunning: opts.cunning } : {}) }, rng)
     : { extras: [] as ExtraDamage[] };
-  if (result.hit && beast) bonus = { ...bonus, extras: [...bonus.extras, ...riderExtras(beast, { mode, critical: result.critical, actor, target }, rollTag(rng, { kind: 'damage', by: actor.id }))] };
+  if (result.hit && beast) bonus = { ...bonus, extras: [...bonus.extras, ...riderExtras(beast, { mode, critical: result.critical, actor, target, state }, rollTag(rng, { kind: 'damage', by: actor.id }))] };
   // Görev K3: Goliath Giant Ancestry (Fire's Burn, Frost's Chill, Hill's Tumble): isabette, turda bir kez.
   const giant = result.hit && rawDamage > 0 ? giantHit(state, actor, target, option, result.critical, rng) : null;
   if (giant) bonus = { ...bonus, extras: [...bonus.extras, ...(giant.extra ? [giant.extra] : [])], traitTurns: { ...bonus.traitTurns, ...giant.traitTurns } };
@@ -440,7 +442,7 @@ export function weaponAttackEvents(
         // Kuyruk K70 (sürüm 54): Beacon of Hope altında en yüksek değer (tek kural `healMax.ts`).
         const roll = beaconMax(state, a1, `1d${hd.die}`, BEACON_K70_VERSION) ?? rollDice(`1d${hd.die}`, rollTag(rng, { kind: 'heal', by: actor.id })).total;
         const amount = Math.max(0, roll + a1.modifiers.con);
-        extra.push({ type: 'hit_die_spent', actorId: actor.id, left: hd.left - 1 },
+        extra.push({ type: 'hit_die_spent', actorId: actor.id, left: hd.left - 1, ...(hd.pool ? { die: hd.die } : {}) },
           { type: 'healed', actorId: actor.id, targetId: actor.id, label: 'Lifedrinker (HP zarı)', amount, targetHpAfter: Math.min(a1.maxHp, a1.hp + amount) });
       }
     }
@@ -512,6 +514,8 @@ export function opportunityAttacks(
     const o = current.combatants[id];
     // Addled (Open Hand Technique; Görev P-Monk): sonraki turunun başına dek fırsat saldırısı yapamaz.
     if (!o || o.side === mover.side || o.civilian || !able(o) || o.economy.reaction || o.conditions.includes('Addled') || o.effects?.some((e) => e.noOpportunity)) continue;
+    // Görev KARAR104 (A2): yapışan, yapıştığı hedefle birlikte hareket eder (fırsat saldırısı yok).
+    if (mover.effects?.some((e) => e.attachedBy === o.id) && karar104On(current)) continue;
     const melee = meleeOf(o);
     if (!melee) continue;
     if (step) {
@@ -677,7 +681,7 @@ export function executeActionSurge(state: BattleState, actor: Combatant): Comman
 export function executeSecondWind(state: BattleState, actor: Combatant, rng: Rng): CommandResult {
   const left = resourceLeft(actor, 'secondWind');
   if (left <= 0) return fail('Second Wind kalmadı.');
-  const roll = { total: healRoll(state, actor, `1d10+${actor.level}`, rng, actor.id) };
+  const roll = { total: healRoll(state, actor, `1d10+${resourceLevel(actor, 'secondWind')}`, rng, actor.id) };
   const hpAfter = applyHealing(actor.hp, actor.maxHp, roll.total);
   const events: BattleEvent[] = [
     { type: 'feature_used', actorId: actor.id, feature: 'secondWind', remaining: left - 1 },
