@@ -16,21 +16,35 @@ export const itemVariants = (id: string): VariantDef | null => DEFS[id] ?? null;
 /** Varyant kuralı olan boss kimlikleri. */
 export const variantBosses = (): string[] => [...new Set(Object.values(DEFS).map((d) => d.bossYenilince?.boss).filter((x): x is string => !!x))];
 
-/** Görünen varyant: kuraldaki boss yenildiyse kuralın varyantı, yoksa varsayılan. */
+/**
+ * Görev DUSMAN-KAGIT-2 (A): boss profilinin genel tetiğiyle ("yenildi" → eşya varyantı) depoya yazılan anahtar. Canavar kimliği
+ * yerine eşya + varyant; boss adı gerekmez.
+ */
+export const variantKey = (esya: string, varyant: string): string => `varyant:${esya}=${varyant}`;
+
+/** Görünen varyant: kuraldaki boss yenildiyse kuralın varyantı, profil tetiğinin varyantı, yoksa varsayılan. */
 export function currentVariant(id: string, defeated: readonly string[]): string | null {
   const d = DEFS[id];
   if (!d) return null;
   const r = d.bossYenilince;
-  return r && defeated.includes(r.boss) && d.varyantlar[r.varyant] ? r.varyant : d.varsayilan;
+  if (r && defeated.includes(r.boss) && d.varyantlar[r.varyant]) return r.varyant;
+  const byTrigger = Object.keys(d.varyantlar).find((v) => defeated.includes(variantKey(id, v)));
+  return byTrigger ?? d.varsayilan;
 }
 
-/** Bitmiş savaşta yenilen kurallı bosslar (düşman tarafında, 0 HP ya da ölü; çağrılmış değil). */
+/**
+ * Bitmiş savaşta yenilen kurallı bosslar (düşman tarafında, 0 HP ya da ölü; çağrılmış değil): canavar kimliği (`bossYenilince`,
+ * eski yol aynen) ve boss profilinin "yenildi" tetikleri (`variantKey`; Görev DUSMAN-KAGIT-2 A).
+ */
 export function bossDefeatsIn(state: Pick<BattleState, 'status' | 'combatants'>): string[] {
   if (state.status !== 'finished') return [];
   const want = new Set(variantBosses());
-  return [...new Set(Object.values(state.combatants)
-    .filter((c) => c.side === 'enemies' && !c.summon && !!c.monsterId && want.has(c.monsterId) && (c.hp <= 0 || c.life === 'dead'))
-    .map((c) => c.monsterId as string))];
+  const beaten = Object.values(state.combatants).filter((c) => c.side === 'enemies' && !c.summon && (c.hp <= 0 || c.life === 'dead'));
+  return [...new Set([
+    ...beaten.filter((c) => !!c.monsterId && want.has(c.monsterId)).map((c) => c.monsterId as string),
+    ...beaten.flatMap((c) => (c.bossProfil?.tetikler ?? []).filter((t) => t.olay === 'yenildi' && DEFS[t.etki.esyaVaryant.esya]?.varyantlar[t.etki.esyaVaryant.varyant])
+      .map((t) => variantKey(t.etki.esyaVaryant.esya, t.etki.esyaVaryant.varyant))),
+  ])];
 }
 
 /** Depo: yenilen bosslar (bozuk/eksik veride boş liste). */

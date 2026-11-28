@@ -2,6 +2,28 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ENTEGRASYON 2026-11-28: DUSMAN-KAGIT-1 + SAKATLIK-S1 + HEROIC-INSPIRATION-TAM (kural sürümü 112, kayıt sürümü 30)
+
+- Dal `claude/entegrasyon-2026-11-28` (birlesik `7a8c1182` üstüne sırayla). DUSMAN-KAGIT-2A dalı/commit'i uzakta yok; eklenmedi.
+- **Sürüm çakışması (kullanıcı kararı):** SAKATLIK-S1 111 / kayıt 29 kalır (`sakatlikSurum.ts`); HEROIC-INSPIRATION-TAM 112 / kayıt 30'a taşındı (`heroic111Surum.ts` → `heroic112Surum.ts`, `HEROIC112_VERSION` 112, `heroic112On`, savaşçı işareti `hi111` → `hi112`, test `heroic112.test.ts`). ≤ 110 eski davranış, 111 yalnız sakatlık, 112 ikisi. Kayıt 3–30 yüklenir.
+- **Kâğıt düşman:** sakatlanmaz (`sakatlikAday` yalnız parti tarafı); Heroic Inspiration'da Heroic dalının kuralı aynen: kâğıttan gelen her savaşçı (`raceId`, canavar/çağrı/sivil değil; taraf bakılmaz) `hi112` alır, hakkı varsa (Human tam kopyası 1) kullanır; Game Master verişi/aktarma aynı taraf içinde.
+- Sürüm sayısını sabit yazan testler (`ruleVersion.test.ts`, `s1.test.ts`, `statusFx.test.ts`) güncel sürümü `CURRENT_RULES`/sürüm sabitinden okur: her yeni kural sürümünde aynı satırlar yeniden çakışıyordu.
+- Rapor `harita/belgeler/ENTEGRASYON.md`.
+## DUSMAN-KAGIT-2 (A): boss profili kâğıt düşmanda (2026-11-28; kural sürümü 110 ve kayıt sürümü 28 değişmedi)
+
+- Kullanıcı kararı: iki aşama (A: katalog dışı her şey; B: `katalog-gucler.json` bağlantısı ayrı görev). Kural sürümü artmadı: profil yalnız yeni kurulan kâğıt bosslarda okunur, eski kayıt/replay ve canavar yolu aynı (3 tohum 109 = 110 = altın; `sim:boss` tablosu önce = sonra).
+- Profil kâğıtta (`CharacterSheet.bossProfili`) ve `data/kagit-dusmanlar.json` kaydında; kayıttaki `cr` profildekini ezer. Profil yalnız düşman tarafında uygulanır, partide yok sayılır (savaşçı profilsiz kâğıtla birebir aynı).
+- Mevcut altyapıya bağlandı, yeni mekanik yok: `legendaryOf` (canavar kaydı yoksa profil), `resources.legendaryResistance`, `Combatant.faz2`, `bossFlightMove` bayrağı, `boss-gorsel.json` görseli, Serüven CR'si. Geçersiz profil uygulanmaz (`bossProfilHatalari`).
+- Hex zırh tetiği genelleşti: profil `tetikler` ("yenildi" → eşya varyantı, depo anahtarı `varyant:<esya>=<varyant>`); `bossYenilince.boss` canavar kimliği yolu aynen. Kodda boss adına koşul yok (tarama testi `src/app/bossProfil.test.ts`).
+- ⚠ Biçimdeki (Polymorph/Wild Shape) kâğıt boss efsanevi eylem kullanmaz (canavar yolundaki Polymorph kuralı); efsanevi `strike` kâğıtta adsız (en iyi yakın dövüş silahı). Rapor `harita/belgeler/DUSMAN-KAGIT-2A.md`, şema `harita/belgeler/BOSS-PROFIL-SEMA.md`.
+
+## DUSMAN-KAGIT-1: karakter kâğıdı düşman tarafında (2026-11-28; kural sürümü 110 ve kayıt sürümü 28 değişmedi)
+
+- `combatantFromSheet` `opts.side` (varsayılan parti, savaşçı aynen); `enemies` → `ownerId: null`. Savaşçıda yeni alan yok; kâğıt düşman yüklemle tanınır (`create.ts` `sheetFoe`: düşman, canavar kimliği yok, çağrı/masum/yönetilen değil, seviyeli).
+- Kural sürümü artmadı: eski kayıt/replay'de kâğıt düşman olamaz (önceden kurulamıyordu), yapay zekâ kapıları kâğıt düşman yokken eskisiyle aynı (3 tohum: 109 = 110 = altın).
+- Kâğıt düşman hep **tam kopya** (kayıtlı durum okunmaz), savaş sonu karaktere yazılmaz (`applyBattleResult` yalnız partiye bakar); aynı karakter aynı savaşta hem parti hem düşman olamaz (`planProblems`).
+- 0 HP'de canavar gibi düşer (ölüm save'i yok; SRD "Monsters and Death", Game Master'a bırakılan) — boss için ayrı karar bekliyor.
+- Serüven listesinde `kagit:<kimlik>` → `data/kagit-dusmanlar.json` (boş; ad/kimlik kodda yok). CR `estimateCr` ile (silah + cantrip ölçeği; slotlu büyüler yok, ⚠ büyücüde düşük). Rapor `harita/belgeler/DUSMAN-KAGIT-1.md`.
 ## SAKATLIK-S2: sakatlığın karakter, Serüven ve tapınak katmanı (2026-11-28; kural sürümü 111 ve kayıt sürümü 29 değişmedi, karakter kayıt sürümü 4 değişmedi)
 
 - Kaynak `harita/belgeler/SAKATLIK.md` §10. S1 birlesik'te değildi (birlesik 110'da); S2 S1 dalının üstünde.
@@ -21,6 +43,15 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **G2**: en çok 3; aynı sakatlık tekrarında kademe max(hesaplanan, önceki + 1), en çok ağır; liste doluyken yeni türde en hafif kaydın kademesi +1; değişmeyen kademe olay üretmez.
 - **G4**: çok türlü vuruşta baskın tür (`dominantType`, türe göre toplanan en büyük bileşen) dört ana yolda: silah saldırısı (`features.ts`), canavar saldırısı (`monsters.ts`), iki türlü save büyüsü ve büyü saldırısı (`spells.ts`); diğer yollar tek türlü. `damageEffects`'in 6. parametresi yalnız sakatlık türünü seçer.
 - Bilinen yaklaşıklar: yetenek düşüşü beceri/saldırı bonuslarına yansımaz (`ability_drained` ile aynı); savaşta Greater Restoration (`drain_restored`) sakatlığın azami HP/yetenek düşüşünü de geri verir ama kaydı silmez (S3'te eşlenecek).
+
+## HEROIC-INSPIRATION-TAM: Heroic Inspiration genel kural, kâğıtta kalıcı hak, Game Master verişi (2026-11-28; entegrasyonda kural sürümü 111 → 112, kayıt sürümü 29 → 30)
+
+- **Kaynak:** SRD 5.2.1 s. 7 "Heroic Inspiration" ve Sözlük (s. 182): GM ya da bir kural verir; hak varken yenisi gelirse partide hakkı olmayan bir oyuncu karakterine verilebilir, verilmezse kaybolur ("Only One at a Time"); Human Resourceful uzun dinlenme bitince; Champion Heroic Warrior "savaşta, turunu haksız başlatınca".
+- **Kâğıt (sürümsüz, savaş dışı):** tek kaynak kayıtlı durumda `resources.heroicInspiration` (Human'ın mevcut tür kaynağıyla aynı anahtar, eski kayıt aynen okunur). `currentStatus` hakkı her karakterde tutar (en çok 1; harcanmış 0 görünmez), dinlenmeler korur, `isRested` dinlenmenin vermediği hakkı "dinlenmemiş" saymaz, `applyBattleResult` savaşçıdaki değeri herkesin kâğıdına yazar (Heroic Warrior'ın savaşta verdiği hak da kalır). Yardımcı `src/rules/heroicInspiration.ts` (`grantHeroic`, `heroicPassTargets`).
+- **Savaş (112, tek sabit `src/battle/heroic112Surum.ts`; dalında 111 idi, SAKATLIK-S1 ile çakıştığı için entegrasyonda 112):** savaş başında kâğıttan gelen savaşçılara (`raceId` var, canavar/çağrı/sivil değil) `hi112` işareti; işaretli her savaşçı hakkı kullanır (111 ve altı: yalnız `resourceful`/`heroic-warrior` işaretiyle; eski kayıt/replay aynen). Game Master komutu `grant_inspiration` (çekmecede "✦ Ver"; hedefte hak varsa `passToId` aynı taraftaki işaretli ve hakkı olmayan bir dosta, yoksa olay `lost`), olay `inspiration_granted` (kayıt sürümü 30; 3–30 yüklenir). Oda: GM komutu.
+- **Serüven (sürümsüz):** Game Master komutu `ilham_ver` (Serüven kuralları paneli açıkken parti çubuğunda), düğüm ödülü `reward.ilham: true` (olay/ödül durağı: hakkı olmayan her canlı üyeye bir hak); olay `seruven_ilham`. Veride şimdilik bu ödülü taşıyan düğüm yok (içerik kararı kullanıcıda).
+- **⚠ Yaklaşık (değişmedi):** SRD "herhangi bir zarı hemen yeniden at" der; motor eskisi gibi yalnız **başarısız d20 Testinde** sorar (Sor/Her zaman/Asla, `boon` tetiği). Hasar zarları ve başarılı d20 kapsam dışı (önceki TE99 kararı).
+- **⚠ Aktarma kararı:** hak varken gelen yeni hakkı aktarmak SRD'de oyuncunun seçimi; arayüzde Game Master seçer (aktar/kaybolsun). Human'ın uzun dinlenmede hakkı varken kazandığı yeni hak aktarılmaz (kaybolur).
 
 ## GECE-KATALOG-KALAN: katalog ⚠ düzeltmeleri, kanca listesi 2. tur, motor yaklaşıkları, eşya görsel varyantı (2026-11-28; kural sürümü 109 → 110, kayıt sürümü 28 değişmedi)
 
@@ -2631,7 +2662,6 @@ Soru sorulmadı. EN arayüzde "Description available in Turkish only" notu yerin
 
 
 
-
 ## Dungeondex prospektüsü, Aşama 2: büyü, sınıf özelliği, feat, tür özelliği, alt sınıf (2026-11-20; yalnız arayüz)
 
 Soru sorulmadı. Aşama 1'in kurallarıyla (SRD'den Türkçe özet, sayı testi, ham metin yok). Belge `harita/belgeler/DUNGEONDEX-PROSPEKTUS.md`.
@@ -3281,7 +3311,6 @@ beyaz vurgu adayı yalnız burada; `bos`: maskesiz). Diğer jetonlara dokunulmad
 - **Sonraki adım:** matris düzeltmelerinden sonra `scripts/denge-turu.mjs` ile aynı ölçümleri yeniden çalıştır, tabanla karşılaştır, sonra en çok 3 düzeltme turu (yalnız düşman listesi / bölge çarpanı; `data/monsters.json` değişmez). DENGE.md "Canavar verisi ve yapay zekâ önerileri" listesi (Mage Cone of Cold, K8 kürsü, bölge hücre düzeltmesi, ara seviye çarpanları, `seferler.json` ve `ilk-gun.json` satır içi listeleri) o tura girdi.
 - Kural sürümü 82, kayıt sürümü ve `data/monsters.json` değişmedi. Koşucu `scripts/denge-turu.mjs` ve özetleyici `scripts/denge-turu-ozet.mjs` depoda kaldı (r1–r3 grupları geri alınan denemeleri yeniden üretir).
 
-
 ## Gladyatör sayfaları v2: 768 px hücre (Gemini için)
 
 - Çıktı `docs/sabah/gladyator-sayfa/v2/`: her cinsiyet 4 sayfa 1536×768 (Tiefling+Celestial, Dwarf+Elf, Gnome+Goliath, Halfling+Orc) + Dragonborn tek hücre 768×768 (macenta); `eslesme-v2.csv` (zemin, kaynak hücre, boyut, `ten_hex`). Üretici `scripts/gladyator-v2.py`. Mevcut dosyalara dokunulmadı.
@@ -3303,7 +3332,6 @@ beyaz vurgu adayı yalnız burada; `bos`: maskesiz). Diğer jetonlara dokunulmad
 - Zemin düz #00FF00; her hücrenin kendi zemin rengi kenardan örneklenip figür çıkarıldı (CSV `kaynak_zemin`), sayfada çizgi/ızgara yok. Hücre 640 px, figürün en uzun kenarı hücrenin %65'i, ortalı (her kenarda ≥ %17 boşluk).
 - Dragonborn 2 hücreli sayfa (erkek, kadın): "beyaz taban" beyaz gövdeli figür olarak okundu, Hızır sayfaları gibi macenta (#FF00FF) zemin (yeşilde beyaz/açık gövde halesi sorunlu).
 - Kaynak Goliath erkek hücresindeki küçük leke figür sayılmayıp atıldı.
-
 
 ## Fighter alt sınıfı "Champion / Şampiyon" → "Gladiator / Gladyatör" (yalnız görünen ad)
 
@@ -3696,7 +3724,6 @@ Görev metni "Düşman HP görünürlüğü yalnız savaş…" cümlesinde kesil
 - Izgara koyu (L<45) çizgi koşularından bulunur; bulunamazsa eşit bölme + uyarı. Zemin hücre başına kenar halkasından ölçülür (yeşil/macenta); kenardan bağlı bileşenle silinir (karakter içindeki yeşil/mor ayrıntı kalır), 2 geçişli hale temizliği + zemin sızıntısı bastırma. Ölçek hücre→tuval (`--tuval`, varsayılan 512), yatay ortalı, alta hizalı; B sayfasının 8. hücresi atlanır. Var olan dosya `--zorla` olmadan ezilmez; `--kuru` yazmadan rapor verir (hücre başına zemin, karakter boyu, kenar uzaklığı, kalan zemin pikseli, diğer sınıflarla yükseklik karşılaştırması).
 - Gerçek sayfalar bulutta yok; doğrulama yapay 4x2 sayfalarla (A: 8, B: 7 çıktı).
 - Sınıf düzenleri veriye taşındı: `data/karakter-kesim.json` (sınıf başına `sutun`/`satir`, `girdi`, `cikti`, `sayfalar` slug tabloları; boş hücre `null`). Wizard çıktısı `public/characters` aynı; ilk ek sınıf Barbarian: 3x3, tek sayfa, girdi `assets-ham` kökü `barbarian-<male|female|erkek|kadin>-<irk>.<png|jpg|webp>`, çıktı `public/Subclass/Barbarian/`. Kök klasörde sınıf adıyla başlayıp ayrıştırılamayan dosyalar `--kuru` raporunda uyarı olarak listelenir. Bir sınıf `--sinif` ile seçilir.
-
 
 ## 2026-11-19 — Kemik ve Obsidyen zar temaları kaldırıldı (yalnız veri/görünüm; kural, kayıt sürümü, motor değişmedi)
 - İç zemin (kenardan bağlı olmayan kapalı bölgeler: kol arası, yay içi…): kenar silmesinden sonra anahtar renge dar eşikle (PNG 40, JPG 75, RGB uzaklığı) uyan 4 komşu bileşenlerin hepsi silinir; bölge kenarında 1 geçişli sızıntı temizliği + yumuşak despill; kenardan kopuk 1–3 piksellik zemin renkli noktalar silinir. `--kuru` satırı: opak piksel, içte zemin pikseli (önce → sonra), izole nokta. Gerçek yeşil/macenta ayrıntılar (Phoenix taşı, Map şeridi) anahtardan farklı tonda olduğu için eşik dar; yerelde `--kuru` opak piksel sayılarıyla doğrulanır.
@@ -4163,7 +4190,6 @@ Yeni komut, olay, ilkel ya da ev kuralı yok; her mekanik değişiklik `k75On` (
 - **Yalnız fark:** taban türün bonusları tür seçiminde (tür kartı + "Irk özellikleri" paneli), alt soyun bonusları alt soy seçiminde gösterilir; alt soy metni taban türde zaten olan etkiyi tekrar etmez. 41 soyun taban türle karşılaştırması (`data/races.json`, `data/srd/species.json`): yalnız **Dwarf Tepe** (+1 HP/seviye; taban Dwarven Toughness) ve **Dwarf Yeraltı** (karanlık görüş 120 ft; taban Darkvision 120) tekrar ediyordu. İkisinin buff'ı BOŞ bırakıldı (yeni buff icat edilmedi; karar kullanıcıda), kartta yalnız debuff + "taban tür özellikleri geçerli" notu, kart özeti yalnız debuff + "taban özellikler geçerli". Diğer 39 soyda taban tekrarı yok (Gnome Yeraltı 120 ft taban 60 ft'in farkı; Orc Bataklık zehir direnci tabanda yok).
 - **Test:** `altSoy41.test.tsx` boş buff'lı alt soyları sabitler (`EMPTY_BUFF`) ve Dwarf kartında taban özelliklerin tabanda, farkın alt soyda göründüğünü denetler.
 
-
 ## 2026-11-12 — Kuyruk AS1a-2 İş 3: boyasız orijinal alt soylar (kural sürümü 68'de kalır)
 
 - **Karar (kullanıcı):** her ırkta (Dragonborn hariç; beyaz tabanı ayrı iş) en az bir alt soy boyasız ORİJİNAL jetonla gelir. 13 orijinal: Elf Wood-elf, Dwarf Tepe, Halfling İnce ve Kalın, Orc Orman, Celestial Parlayan Ruh (hale var), Human 4 kültürün hepsi, Tiefling Infernal, Gnome Rock, Goliath Hill. Liste tek yerde: `data/alt-soy-gorunum.json` `orijinal` (`isOriginalLineage`, `src/ui/lineageLook.ts`).
@@ -4173,7 +4199,6 @@ Yeni komut, olay, ilkel ya da ev kuralı yok; her mekanik değişiklik `k75On` (
 - **Test güncellemeleri (gerekçe):** `tint.test.ts` tablo denetimi "orijinal ⇔ null" oldu (eskiden yalnız Wood Elf). ΔE ≥ 15 denetimi korundu; Goliath Hill'in orijinal teni Cloud ve Stone boyamalarına yakın (Cloud/Hill ΔE 6,0–14,7, Hill/Stone 14,6–14,7) ve boyalılar değişmeyecek karardı, bu iki çift için alt sınır düşürüldü (`ORIGINAL_PAIR_MIN`: 5,5 ve 14). **Açık:** Hill ↔ Cloud ayrışması zayıf; Cloud/Stone boyaması değişirse istisna kalkar (karar kullanıcıda).
 - **Tiefling Kanatlı** orijinal/boyalı listelerinde yoktu: boyalı bırakıldı; Infernal orijinal olunca eski gül tinti (h345) ona ΔE 11'e düştüğü için tinti altın-zeytin yapıldı (h90, c40, dL+10; ΔE ≥ 15 geçer; ölçümü elle). Karar kullanıcıda.
 - **Görsel doğrulama:** `docs/alt-soy-dwarf.png` oluşturucu önizlemesi Dwarf Tepe (orijinal) ↔ Dağ ↔ Yeraltı yan yana. Kayıtlı karakterlerde yalnız görünüm değişir (Infernal, Rock, Hill); mekanik değişmez.
-
 
 ## 2026-11-12 — Kuyruk AS1a: 41 alt soy, mekaniksiz yarısı (kural sürümü ARTMAZ, 68'de kalır)
 
@@ -4187,7 +4212,6 @@ Yeni komut, olay, ilkel ya da ev kuralı yok; her mekanik değişiklik `k75On` (
 - **Testlerde güncelleme (gerekçe):** `data.test.ts` miraslı tür denetimi `lineageOptional` türlerde `defaultLineage` yok diye ayrıldı, Tiefling soyları `winged` içerir; `tint.test.ts` tint/maske tablosu denetimi `data/alt-soy-gorunum.json` `maskesizIrklar` (Dwarf, Halfling, Orc, Human) dışındaki ırklara uygulanır (bu ırkların ten maskesi yok; renk CSS filtresiyle).
 - **Görünüm** (`src/ui/lineageLook.ts`, `LookFrame.tsx`, `data/alt-soy-gorunum.json`; yalnız görsel): Tiefling Kanatlı ve Gnome Yeraltı `data/soy-renkleri.json` tint satırı (+ `npm run soy-maske` yalnız `data/soy-olcum.json` ölçümü yenilendi; ΔE ≥ 15 geçti; Goliath ölçümü yerel kafa kaplaması kaynağı olmadığı için eski değerinde bırakıldı, betiğin sildiği `public/characters/bas/*` geri alındı); Dwarf/Orc/Halfling/Human için CSS `filter`; Halfling İnce/Kalın en-boy oranı; üç kanat yuvası (Tiefling, Celestial Kırık Kanat, Dragonborn Draconic Flight; sprite yoksa efekt sistemindeki `efekt-kanat-seytan/melek/ates` şeridinin ilk karesi yer tutucu, Dragonborn yalnızca uçarken ve 5. seviyeden); Celestial: Parlayan Ruh haleli (varsayılan), Kırık Kanat halesiz (üst %9,5 kırpılır; hale 256 px çizimde satır 8–23) + kanat, Gece Gözyaşı halesiz + koyu filtre. Bağlandığı yerler: oluşturucu jeton önizlemesi ve karakter listesi kartı. **Savaş jetonuna bağlanmadı:** `Avatar` tipi `src/battle/types.ts`'te (savaş dosyası, yasak); AS1b/MB3 sonrası.
 - **Dragonborn beyaz tabanı** AS1a kapsamı dışı.
-
 
 ## 2026-11-12 — Kuyruk MB1: binek çekirdek SRD kuralları (kural sürümü 68)
 
@@ -4255,7 +4279,6 @@ Yeni komut, olay, ilkel ya da ev kuralı yok; her mekanik değişiklik `k75On` (
   - **Find Greater Steed** SRD 5.2.1'de yok (⚠): yalnız ek paket.
 - **Taban:** tam test (main f740c07) 375 dosya geçti + 1 atlandı, 4410 test geçti + 7 atlandı, 0 kırık (681 sn).
 
-
 ## 2026-11-11 — Kuyruk SU3: su dokusunun hex listesi mekanik sudan ayrıldı (yalnız görsel; kural sürümü 66, SAVE_VERSION, motor, YZ, harita `tiles`, replay değişmedi)
 
 - **Veri (`data/efekt-baglama.json` `su`):** `haric` (harita kimliği → `[sütun, satır]`, 1 tabanlı, harita JSON'u gibi; doku çizilmeyen `w`), `ekle` (doku çizilen sığ `n`), `ekleOpaklik` 0,7, `kiyiOpaklik` 0,5, `kenarYumusat` 1,5 (px). Adres biçimi belirsizdi; harita JSON'unun 1 tabanlı biçimi seçildi. Varyantlar aynı `tiles`'ı paylaştığı için harita kimliği yeterli.
@@ -4264,7 +4287,6 @@ Yeni komut, olay, ilkel ya da ev kuralı yok; her mekanik değişiklik `k75On` (
 - **Mekanik ayrımı testle sabit (`src/ui/fx/su3.test.ts`):** `haric` altıgeni `tiles`'ta `w`, `isWater`/`shoreDistances` su sayar, dokuda yok; `ekle` altıgeni mekanikte `n`; `battle/rules/map/app/sim` altında `waterHexes`/`fxPlan`/`efekt-baglama.json` içe aktarımı yok.
 - **Eski testler:** `fxPlan.e4b.test.ts` su testleri güncellendi (gerekçe: Heykel Gölü ve Vaha artık `ekle` ile sığ dalga içeriyor, liste sayısı `harf − haric + ekle`; derin `w` hâlâ yalnız havuz).
 - **Görüntü:** `docs/su3/su3-once-sonra.jpg` (Heykel Gölü, Vaha, Kale Önü; gerçek `FxGround` Vite sayfası, geçici harness depoya girmedi). Kale Önü hendeği duvar ve kara komşusu yüzünden bütünüyle kıyı sayılıp belirgin soluklaştı; ölçüte uygun, ama piksel maskesi (SU1 seçenek b) bu kuyrukta yok: kullanıcı karar verir.
-
 
 ## 2026-11-11 — Kuyruk SU1: Su hex denetimi (salt okuma; kural sürümü 66, SAVE_VERSION, veri, kod, görsel değişmedi)
 
@@ -4825,7 +4847,6 @@ Yeni komut, olay, ilkel ya da ev kuralı yok; her mekanik değişiklik `k75On` (
   - **Parti YZ'sinin süzülme düzeyi:** yakın dövüşe karşı fayda yok; yalnız yer etkisinden kaçınma için kullanılabilir.
   - **Düşman uçan menzilli YZ'si** yükselme kuralını kullanmıyor (K71c: yakın dövüş için hava yeri, menzilli şimdiki irtifasından). Yalnız parti.
 
-
 ## 2026-11-09 — Kuyruk U1a: uçuş ilkeli motor tarafı (süzülme, sabit hız, azami irtifa, seviye eşiği; kural sürümü 61)
 
 - **Sürüm:** `wip/u1a` (`wip/k72` 30ab3f2 üstüne). Kural sürümü 60 → 61.
@@ -4897,7 +4918,6 @@ Yeni komut, olay, ilkel ya da ev kuralı yok; her mekanik değişiklik `k75On` (
   - K73: parti dikey taktiği (süzülme ve uçuş kademeleriyle YZ).
   - Fly büyüsünün veri notu (`a8.sigmayan`) eskimiş.
   - `sim:k26`'ya `--kural-surumu` desteği.
-
 
 ## 2026-11-09 — Kuyruk K72: tavan bölgeleri, sur üstünde durma (K5), çok katlı bina (kural sürümü 60)
 
