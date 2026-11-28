@@ -1925,6 +1925,8 @@ function withMetamagic0(state: BattleState, actor: Combatant, cmd: Command, end:
  */
 function bossFlightMove(state: BattleState, actor: Combatant): Command | null {
   if (!globalRule(state, 'bossFlight') || !actor.pos || !state.map || !isAirborne(actor) || !legendaryOf(state, actor)) return null;
+  // Görev DUSMAN-KAGIT-2 (A): profilin YZ bayrağı (`yz.ucus: false` kapatır; canavar bosslarda profil yok).
+  if (actor.bossProfil?.yz?.ucus === false) return null;
   if (!actor.economy.action || actor.economy.attacksLeft > 0) return null;
   const ground = foesOf(state, actor).filter((f) => f.pos && !isAirborne(f));
   if (!ground.length) return null;

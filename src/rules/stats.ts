@@ -50,6 +50,11 @@ export interface CharacterSheet {
    * Taş ayrı bir kapsayıcı değil; takılınca etkisini yuvanın eşyasını giyene verir.
    */
   yuvalar?: Record<string, string[]>;
+  /**
+   * Görev DUSMAN-KAGIT-2 (A): isteğe bağlı boss profili (efsanevi eylemler, Legendary Resistance, Faz 2, YZ bayrakları,
+   * tetikler, görsel, CR). Yalnız kâğıt düşman tarafına konunca uygulanır; partide yok sayılır. Şema harita/belgeler/BOSS-PROFIL-SEMA.md.
+   */
+  bossProfili?: import('../battle/bossProfil').BossProfil;
   /** Bildiği veya hazırladığı büyüler (data/spells.json içindeki adlar). */
   spellNames?: string[];
   /** Görev K6: büyü kitabındaki seviyeli büyüler (Wizard); hazırlananlar kitaptan seçilir. Yoksa (eski kayıt) hazırlananlar kitapta sayılır. */
