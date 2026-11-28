@@ -38,6 +38,13 @@ const tr = {
     tools: 'Görünüm ve ses', actions: 'Ana menü',
     dex: 'Dungeondex', dexDesc: 'Büyü, eşya, canavar ve kural kayıtları (çevrimdışı)',
   },
+  /** Görev SAKATLIK-S2: kalıcı sakatlıklar (karakter kâğıdı, tapınak). */
+  sakatlik: {
+    title: 'Sakatlıklar', row: (ad: string, kademe: string, etki: string) => `${ad}: ${kademe}${etki ? ` (${etki})` : ''}`,
+    heal: (list: string) => `İyileşir: ${list}`, temple: 'tapınak', or: ' ya da ',
+    treat: (gold: number, days: number) => `Tedavi et (${gold} altın, ${days} gün)`,
+    templeTitle: 'Şifa evi: sakatlık tedavisi', memberRow: (name: string) => `${name}:`,
+  },
   sound: {
     button: 'Ses', title: 'Ses', channel: { master: 'Ana ses', ambient: 'Ortam', music: 'Müzik', effects: 'Efekt' } as Record<string, string>,
     mute: 'Kapat', unmute: 'Aç', hint: 'Ses tarayıcı izin verince hemen, vermezse ilk dokunuşta başlar. Ayarlar bu tarayıcıda hatırlanır.',

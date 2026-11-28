@@ -24,6 +24,8 @@ export function withStatus(c: Combatant, ch: Pick<SavedCharacter, 'sheet' | 'sta
     ...(s.lanet?.likantrop && !c.effects?.some((e) => e.lycanthropy) ? { effects: [...(c.effects ?? []), { id: 'likantropi', name: `Likantropi (${s.lanet.likantrop})`, sourceId: '', until: 1_000_000, lycanthropy: s.lanet.likantrop }] } : {}),
     // Kuyruk K48: kayıtlı Moral (savaş başında kural kapalıysa `withMorale` siler).
     ...(s.moral !== undefined ? { moral: s.moral } : {}),
+    // Görev SAKATLIK-S2: kayıtlı sakatlıklar savaşçıya (etkileri savaş başında `withSakatlikMarks`; kural kapalıyken etkisiz durur).
+    ...(s.sakatliklar?.length ? { sakatliklar: s.sakatliklar.map((r) => ({ ...r })) } : {}),
     // Kuyruk 19: savaşta harcanan HP zarı (Lifedrinker) kayıtlı durumdan.
     // Görev MC4: çoklu sınıf havuzu zar türü başına (`hitDiceSpentBy`).
     ...(c.hitDice ? { hitDice: c.hitDice.pool ? mcImpl().battleHitDice(ch.sheet, s) : { ...c.hitDice, left: Math.max(0, ch.sheet.level - s.hitDiceSpent) } } : {}),
@@ -90,6 +92,11 @@ export function applyBattleResult(characters: SavedCharacter[], state: BattleSta
         // KARAR104-KALAN: 0 HP'de canavara dönüşen (savaştan `likantrop` çekilmesi ya da savaşı bitiren düşüş) işaretlenir.
         const turned = !!kind && (c.offFloor === 'likantrop' || c.hp <= 0) ? { donustu: true as const } : {};
         return kind ? { lanet: { likantrop: kind, ...(prev.lanet?.donustu ? { donustu: true as const } : {}), ...turned } } : prev.lanet ? { lanet: { ...prev.lanet } } : {};
+      })(),
+      // Görev SAKATLIK-S2: savaşta yazılan sakatlıklar kalıcı (ölen, likantrop dönüşen dahil: G10, G11); savaşçıda kayıt yoksa önceki.
+      ...((): Partial<CharacterStatus> => {
+        const list = c.sakatliklar ?? prev.sakatliklar;
+        return list?.length ? { sakatliklar: list.map((r) => ({ ...r })) } : {};
       })(),
     };
     return { ...ch, status: next };

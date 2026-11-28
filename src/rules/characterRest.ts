@@ -5,6 +5,7 @@
  * uzun dinlenme her şeyi doldurur, harcanan HP zarlarının tamamını geri verir (SRD 5.2.1 s. 185 Long Rest; GENEL-SAVAS-DENETIM G5).
  * Saf fonksiyonlar; zar `rng` ile.
  */
+import type { SakatlikKaydi } from '../battle/sakatlik';
 import { gainedFeatures } from './classFeatures';
 import { lineageOf } from './lineage';
 import { featResources } from './backgrounds';
@@ -63,13 +64,26 @@ export interface CharacterStatus {
    * (biçim değişimi yok). Remove Curse ile kaldırma savaş dışı (Game Master).
    */
   lanet?: { likantrop: string; /** KARAR104-KALAN: savaşta 0 HP'de canavara dönüştü (Game Master'ın denetimine geçti). */ donustu?: true };
+  /**
+   * Görev SAKATLIK-S2 (ev kuralı `sakatlik`): kalıcı sakatlıklar (savaşta yazılır, `partyStatus.ts`; savaş başında savaşçıya
+   * uygulanır). Kısa/uzun dinlenme ve diriltme silmez; yalnız tapınak tedavisi (S3: büyüler). Yoksa yazılmaz (eski kayıt aynı).
+   */
+  sakatliklar?: SakatlikKaydi[];
 }
 
+/** Görev SAKATLIK-S2: sakatlıkların azami HP'den düşürdüğü toplam (dinlenme bu sınırın üstüne iyileştirmez). */
+export const sakatlikHp = (s: Pick<CharacterStatus, 'sakatliklar'> | undefined): number =>
+  (s?.sakatliklar ?? []).reduce((n, r) => n + (r.hp ?? 0), 0);
+const capHp = (hp: number, sheet: CharacterSheet, s: CharacterStatus): number =>
+  (s.sakatliklar?.length ? Math.min(hp, Math.max(1, fullStatus(sheet).hp - sakatlikHp(s))) : hp);
+
 /** Kuyruk K48: Moral alanları olduğu gibi taşınır (yoksa yazılmaz; eski kayıt aynı). */
-const moralPart = (s: CharacterStatus): Pick<CharacterStatus, 'moral' | 'moralOlum' | 'lanet'> =>
+const moralPart = (s: CharacterStatus): Pick<CharacterStatus, 'moral' | 'moralOlum' | 'lanet' | 'sakatliklar'> =>
   ({ ...(s.moral !== undefined ? { moral: s.moral } : {}), ...(s.moralOlum ? { moralOlum: true as const } : {}),
     // Görev KARAR104 (A4): lanet işareti dinlenmelerde kalır.
-    ...(s.lanet ? { lanet: { ...s.lanet } } : {}) });
+    ...(s.lanet ? { lanet: { ...s.lanet } } : {}),
+    // Görev SAKATLIK-S2: sakatlıklar dinlenmelerde kalır.
+    ...(s.sakatliklar?.length ? { sakatliklar: s.sakatliklar.map((r) => ({ ...r })) } : {}) });
 
 /** Görev MC2: çoklu sınıfın can zarı havuzu (zar türü → sayı; aynı türler birleşir). Tek sınıfta null. */
 export const hitDicePool = (sheet: CharacterSheet): Partial<Record<6 | 8 | 10 | 12, number>> | null =>
@@ -209,7 +223,7 @@ export function shortRestStatus(sheet: CharacterSheet, status: CharacterStatus |
   const max = fullStatus(sheet).resourceMax ?? fullStatus(sheet).resources;
   return {
     status: {
-      hp: r.state.hp, hitDiceSpent: sheet.level - r.state.hitDiceLeft, ...spentByPart(sheet, r.spentBy), slots: r.state.spellSlots, slotMax: s.slotMax ?? [], resourceMax: s.resourceMax ?? {}, hpMax: s.hpMax ?? r.state.hp,
+      hp: capHp(r.state.hp, sheet, s), hitDiceSpent: sheet.level - r.state.hitDiceLeft, ...spentByPart(sheet, r.spentBy), slots: r.state.spellSlots, slotMax: s.slotMax ?? [], resourceMax: s.resourceMax ?? {}, hpMax: s.hpMax ?? r.state.hp,
       // Görev MC3 (SRD 5.2.1 s. 70 Pact Magic: kısa ya da uzun dinlenmede dolar): ayrı Pact havuzu.
       ...pactFill(sheet, s),
       resources: rechargeItems(sheet, sorcerousRestoration(sheet, rechargeResources({ ...s.resources, ...(recovery.used ? { arcaneRecovery: 0 } : {}), ...(natural.used ? { naturalRecovery: 0 } : {}) },
@@ -307,7 +321,7 @@ export function longRestStatus(sheet: CharacterSheet, status: CharacterStatus | 
   if (s.hp <= 0 && zeroHp === 'srd') return { ...s, hp: 1 };
   const r = longRest(restState(sheet, s));
   return {
-    hp: r.hp, hitDiceSpent: sheet.level - r.hitDiceLeft, slots: r.spellSlots, slotMax: s.slotMax ?? [], resourceMax: s.resourceMax ?? {}, hpMax: s.hpMax ?? r.hp,
+    hp: capHp(r.hp, sheet, s), hitDiceSpent: sheet.level - r.hitDiceLeft, slots: r.spellSlots, slotMax: s.slotMax ?? [], resourceMax: s.resourceMax ?? {}, hpMax: s.hpMax ?? r.hp,
     // Görev MC3: ayrı Pact havuzu uzun dinlenmede dolar.
     ...pactFill(sheet, s),
     // Görev TE99: eşya yükleri "daily at dawn" kuralıyla (veride `recharge`; tek kullanımlık eşya dolmaz).

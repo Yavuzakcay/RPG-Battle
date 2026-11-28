@@ -118,6 +118,7 @@
    "tr": "Moral (hafif): karakter başına ikinci can havuzu; Serüven'de kayıp/kazanç, 0'da Moral ölümü (data/moral.json)",
    "en": "Morale (light): a second per-character pool; Adventure losses/gains, death at 0 (data/moral.json)"
   },
+  "sakatlik": {"default": true, "tr": "Sakatlık: 0 HP'ye düşüren hasarın artanı azami HP'nin yarısını aşarsa kalıcı yaralanma (ev kuralı; tapınakta tedavi)", "en": "Lasting injury: if the excess of the damage that drops you to 0 HP exceeds half your Hit Point maximum (house rule; treated at a temple)"},
   "moralTam": {
    "default": false,
    "tr": "Moral (tam): savaşa etkili (0'da Çökmüş, eşiklerde ceza, toparlama, zafer ödülü); Moral açıkken",

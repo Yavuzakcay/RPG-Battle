@@ -32,6 +32,8 @@ import { version as appVersion } from '../../package.json';
 import { LANGS, setLang, t, useLang } from '../i18n';
 import { APP_NAME } from '../app/appName';
 import { ResourceChip, iconed, plain, sharedIcons } from '../ui/ResourceChip';
+/** Görev SAKATLIK-S2: sakatlık listesi tembel parçada (tablo ana parçaya girmez). */
+const SakatlikList = lazy(() => import('../ui/SakatlikList'));
 
 /** Görev K5: kayıtlı karakterin yük durumu (Ayarlar'daki kurala göre; hesaplanamazsa sorun yok sayılır). */
 const carryLevel = (sheet: Parameters<typeof carryLoad>[0]): LoadLevel => { try { return carryLoad(sheet, storedCarryRule()).level; } catch { return 'ok'; } };
@@ -247,6 +249,8 @@ export function RestPanel(props: { c: SavedCharacter; onUpdate: (c: SavedCharact
     <div className="rest-panel">
       <small>{R.status(s.hp, full.hp, left, sheet.level)}</small>
       {cursed}
+      {/* Görev SAKATLIK-S2: kalıcı sakatlıklar (tembel parça). */}
+      {s.sakatliklar?.length ? <Suspense fallback={null}><SakatlikList list={s.sakatliklar} /></Suspense> : null}
       {res && <small>{R.resources(res)}</small>}
       {/* Kuyruk E4c: ikonlu kaynaklar "ikon + sayı/üst sınır". */}
       {resIcons.length > 0 && <span className="res-chips">{resIcons.map(([id, n]) => <ResourceChip key={id} id={id} n={n} max={full.resources[id]} showName={sharedIcons(resIcons.map(([x]) => x)).has(id)} />)}</span>}

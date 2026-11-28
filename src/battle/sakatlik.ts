@@ -43,11 +43,13 @@ export interface SakatlikOlayi {
   yetenek?: { ability: Ability; amount: number; modDelta: number };
 }
 
-interface KademeDef { tr: string; en: string; etki?: Partial<ActiveEffect>; azamiHpOran?: number; yetenek?: { yetenek?: string; yuksek?: string[]; miktar: number } }
+interface KademeDef { tr: string; en: string; etki?: Partial<ActiveEffect>; azamiHpOran?: number; yetenek?: { yetenek?: string; yuksek?: string[]; miktar: number };
+  /** Görev SAKATLIK-S2: etkinin metni ve iyileştirebilecek SRD büyüleri (yalnız gösterim; eşleme S3). */ aciklama?: { tr: string; en: string }; buyu?: string[] }
 interface SakatlikDef { tr: string; en: string; kademe: Record<SakatlikKademe, KademeDef> }
 const TABLO = data as unknown as {
   oran: number; kademeler: Array<{ id: SakatlikKademe; min: number }>; enCok: number; doluysa: string;
   turler: Record<string, string>; sakatliklar: Record<string, SakatlikDef>;
+  /** Görev SAKATLIK-S2: tapınak/şifa evi tedavisi kademe başına (altın, gün; TASLAK). */ tapinak: Record<SakatlikKademe, { altin: number; gun: number }>;
 };
 const SIRA: SakatlikKademe[] = TABLO.kademeler.map((k) => k.id);
 
@@ -62,8 +64,48 @@ export const sakatlikAday = (c: Combatant): boolean =>
 /** Savaş başı işareti (başlangıç olayındaki duruma girer; replay aynı). Kural kapalıysa durum aynen. */
 export function withSakatlikMarks(state: BattleState): BattleState {
   if (!sakatlikOn(state)) return state;
-  const combatants = Object.fromEntries(Object.entries(state.combatants).map(([k, c]) => [k, sakatlikAday(c) ? { ...c, sakatlikOn: true as const } : c]));
+  const combatants = Object.fromEntries(Object.entries(state.combatants).map(([k, c]) => [k, sakatlikAday(c) ? sakatlikStart({ ...c, sakatlikOn: true as const }) : c]));
   return { ...state, combatants };
+}
+
+/**
+ * Görev SAKATLIK-S2: karakterin kayıtlı sakatlıkları savaş başında (`withStatus` kayıtları savaşçıya koyar; yalnız kural açık ve
+ * 111+ savaşta işaretli savaşçıya): süren etki ve verdiği durumlar, azami HP düşüşü (`maxHpLoss`), yetenek düşüşü (`abilityLoss`,
+ * değiştirici, save). Kayıttaki değerler toplamdır; savaştaki yeni sakatlık ya da kademe artışı yalnız farkı ekler (`sakatlikFor`).
+ * Kural kapalıyken kayıtlar savaşçıda etkisiz durur ve savaş sonunda aynen karaktere döner.
+ */
+export function sakatlikStart(c: Combatant): Combatant {
+  const list = c.sakatliklar ?? [];
+  if (!list.length) return c;
+  let out: Combatant = { ...c };
+  for (const r of list) {
+    if (r.hp) {
+      const maxHp = Math.max(1, out.maxHp - r.hp);
+      out = { ...out, maxHp, hp: Math.min(out.hp, maxHp), maxHpLoss: (out.maxHpLoss ?? 0) + (out.maxHp - maxHp) };
+    }
+    if (r.yetenek && r.yetenek.ability in out.modifiers) {
+      const ab = r.yetenek.ability;
+      const prev = out.abilityLoss?.[ab] ?? { amount: 0, mod: 0 };
+      out = { ...out, abilityLoss: { ...out.abilityLoss, [ab]: { amount: prev.amount + r.yetenek.amount, mod: prev.mod + r.yetenek.mod } },
+        modifiers: { ...out.modifiers, [ab]: out.modifiers[ab] + r.yetenek.mod }, saves: { ...out.saves, [ab]: out.saves[ab] + r.yetenek.mod } };
+    }
+    const fx = sakatlikEffect(r.id, r.kademe);
+    if (fx) {
+      const grants = (fx.grants ?? []).filter((g) => !out.conditions.includes(g));
+      out = { ...out, effects: [...(out.effects ?? []).filter((e) => e.id !== fx.id), fx], ...(grants.length ? { conditions: [...out.conditions, ...grants] } : {}) };
+    }
+  }
+  return out;
+}
+
+/** Görev SAKATLIK-S2: tapınak/şifa evi tedavisinin bedeli (kademeye göre; veriden). */
+export const sakatlikTapinak = (kademe: SakatlikKademe): { altin: number; gun: number } => TABLO.tapinak[kademe];
+
+/** Görev SAKATLIK-S2: gösterim kaydı (ad, kademe adı, etki metni, iyileştirebilecek büyüler, tapınak bedeli). */
+export function sakatlikBilgi(r: Pick<SakatlikKaydi, 'id' | 'kademe'>, lang: 'tr' | 'en' = 'tr'): { ad: string; kademeAd: string; etki: string; buyu: string[]; tapinak: { altin: number; gun: number } } {
+  const def = TABLO.sakatliklar[r.id];
+  const k = def?.kademe[r.kademe];
+  return { ad: def?.[lang] ?? r.id, kademeAd: k?.[lang] ?? r.kademe, etki: k?.aciklama?.[lang] ?? '', buyu: [...(k?.buyu ?? [])], tapinak: TABLO.tapinak[r.kademe] };
 }
 
 /** Oranın kademesi (en büyük `min` ≤ oran); eşik altıysa null. */

@@ -8,6 +8,8 @@ import { YERLESIM, gorevById, gorunumFiltre, satisFiyati, yerlesimById, type Yer
 import { getLang, t } from '../i18n';
 import { STRINGS_TR } from '../i18n/strings';
 import { HAPIS, sucById } from '../journey/hapishane';
+import { sakatlikTapinak } from '../battle/sakatlik';
+import { sakatlikLines } from '../ui/SakatlikList';
 
 export const mapName = (y: Yerlesim, id: string, en: boolean): string => {
   const h = y.haritalar.find((x) => x.id === id);
@@ -36,7 +38,7 @@ export function YerlesimHub(props: { state: SeruvenState; run: (c: SeruvenComman
       {y.hub.han && <HubInn state={state} run={run} />}
       {y.hub.gorevler.length > 0 && <HubQuests state={state} run={run} onSuc={props.onSuc} />}
       {/* Kuyruk 36: tapınak hizmeti "Tasmayı çıkar" (altınla ya da hizmetle). */}
-      {y.hub.tapinak && state.tasma && <HubTemple state={state} run={run} />}
+      {y.hub.tapinak && <HubTemple state={state} run={run} />}
       <p><button type="button" className="ghost" onClick={() => run({ type: 'yerlesim_leave' })}>{S.hubLeave}</button></p>
       {props.error && <p className="error">{props.error}</p>}
     </section>
@@ -131,13 +133,27 @@ export function HubQuests(props: HubPartProps) {
 
 export function HubTemple({ state, run }: HubPartProps) {
   const S = t().seruven;
+  const K = t().sakatlik;
+  // Görev SAKATLIK-S2: şifa evi: diri üyelerin sakatlıkları, kademe başına altın + gün (`sakatlik_tedavi`; yetmezse motor nedenini söyler).
+  const hurt = state.party.filter((m) => !m.status.dead && m.status.sakatliklar?.length);
+  if (!state.tasma && !hurt.length) return null;
   return (
     <>
       <h4>{S.hubTemple}</h4>
-      <p>
+      {state.tasma && <p>
         <button type="button" disabled={state.gold < HAPIS.tasmaUcreti} onClick={() => run({ type: 'tasma_cikar', yol: 'altin' })}>{S.collarPay(HAPIS.tasmaUcreti)}</button>
         <button type="button" className="ghost" onClick={() => run({ type: 'tasma_cikar', yol: 'hizmet' })}>{S.collarServe}</button>
-      </p>
+      </p>}
+      {hurt.length > 0 && <>
+        <h5>{K.templeTitle}</h5>
+        <ul className="sakatlik-tedavi">
+          {hurt.flatMap((m) => (m.status.sakatliklar ?? []).map((r) => {
+            const cost = sakatlikTapinak(r.kademe);
+            return <li key={`${m.id}:${r.id}`}>{K.memberRow(m.name)} <small>{sakatlikLines(r).row}</small>{' '}
+              <button type="button" onClick={() => run({ type: 'sakatlik_tedavi', memberId: m.id, id: r.id })}>{K.treat(cost.altin, cost.gun)}</button></li>;
+          }))}
+        </ul>
+      </>}
     </>
   );
 }
