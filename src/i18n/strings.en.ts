@@ -457,6 +457,12 @@ export const en: Strings = {
       jetonYedek: (path: string, d: string) => `Warning: no token image, fallback archetype used (${path}).`,
     } as Record<string, (path: string, detail: string) => string>,
   },
+  sakatlik: {
+    title: 'Lasting injuries', row: (ad: string, kademe: string, etki: string) => `${ad}: ${kademe}${etki ? ` (${etki})` : ''}`,
+    heal: (list: string) => `Healed by: ${list}`, temple: 'a temple', or: ' or ',
+    treat: (gold: number, days: number) => `Treat (${gold} gold, ${days} days)`,
+    templeTitle: 'House of healing: injury treatment', memberRow: (name: string) => `${name}:`,
+  },
   sound: {
     button: 'Sound', title: 'Sound', channel: { master: 'Master', ambient: 'Ambience', music: 'Music', effects: 'Effects' } as Record<string, string>,
     mute: 'Mute', unmute: 'Unmute', hint: 'Sound starts right away when the browser allows it, otherwise on the first tap. Settings are remembered in this browser.',

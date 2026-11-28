@@ -1,6 +1,6 @@
 # SAKATLIK — kalıcı yaralanma (ev kuralı, Serüven)
 
-Durum: **S1 (motor) uygulandı** (kural sürümü 111, kayıt sürümü 29; bkz. §9). S2–S4 bekliyor. Kullanıcı kararı 2026-11-28 (mekanik donmasına bilinçli istisna); kararlar G1–G12 onaylandı (2026-11-28, §6'daki önerilerle; G6, G7 kullanıcı metniyle).
+Durum: **S1 (motor) ve S2 (karakter, Serüven, tapınak) uygulandı** (kural sürümü 111, kayıt sürümü 29; bkz. §9, §10). S3–S4 bekliyor. Kullanıcı kararı 2026-11-28 (mekanik donmasına bilinçli istisna); kararlar G1–G12 onaylandı (2026-11-28, §6'daki önerilerle; G6, G7 kullanıcı metniyle).
 Neden durduruldu: görev kuralı "15 dosyadan büyükse ya da motor çekirdeğine geniş dokunuyorsa DUR". Tam iş ≈35 dosya
 ve çekirdek (`damage-effects.ts`, `reduce.ts`, `types.ts`, `create.ts`, `battleSave.ts`) değişiyor. Aşağıda ≤15 dosyalık
 dört aşamaya bölünmüş plan, SRD okuması, taslak tablo ve KARAR GEREKİYOR listesi var. Hiçbir kod/veri değişmedi.
@@ -216,3 +216,62 @@ zaten başarısızdı (110 ve 28'e güncellenmemişlerdi).
   `statusFx`, `katalog110`, `te99` geçti (bayat üç beklenti düzeltildikten sonra).
 - `npm run typecheck`: temiz. `npm run build`: geçti; ana parça 463,83 kB / sınır 500 kB (sakatlık kodu savaş parçasında).
 - `check:harita`, `check:ses`: dokunulmadı. Tam `npm test`: çalıştırılmadı (hafif mod).
+
+## 10. S2 sonucu (2026-11-28)
+
+**Dal:** S1 birlesik'te değildi (origin/birlesik `7a8c1182`, kural sürümü 110); S2, S1'in dalı `claude/elegant-thompson-os0qhw`
+üstünde. Yeni sürüm numarası gerekmedi: kural sürümü 111, savaş kayıt sürümü 29, karakter kayıt sürümü 4 aynı.
+
+**Ne yapıldı**
+1. **Kalıcı liste** `CharacterStatus.sakatliklar` (isteğe bağlı; yoksa yazılmaz). `withStatus` kayıtları savaşçıya koyar,
+   `applyBattleResult` savaşçıdan karaktere yazar (ölen ve likantrop dönüşen dahil). Dinlenmeler (`moralPart`) taşır; kısa/uzun
+   dinlenme yaralı azami HP'nin üstüne iyileştirmez (`sakatlikHp`, `capHp`).
+2. **Savaş başı** `sakatlikStart` (`withSakatlikMarks` içinden; yalnız kural açık + 111+ + parti kâğıdı): süren etki ve verdiği
+   durum, `maxHpLoss`, `abilityLoss`. Kayıt değerleri toplam; S1'in sınırı, tekrar kuralı ve yalnız-fark kuralı karakter
+   düzeyinde de geçerli (testli).
+3. **G10/G11**: likantrop dönüşümünde liste yazılır; diriltme (`revivedStatus`, tapınak ya da büyü) listeyi taşır.
+4. **Serüven anahtarı** `sakatlik` (`data/seruven.json`, varsayılan açık; Serüven kuralları panelinden değişir), savaşlara
+   `seruvenHouse` (Moral + sakatlık). Hızlı savaş ve Game Master kurulumunda ev kuralı varsayılanı kapalı kaldı.
+5. **Tapınak tedavisi** `sakatlik_tedavi` → `seruven_tedavi`: tapınaklı yerleşim (şu an yalnız Beyaz Şehir `hub.tapinak`),
+   diri üye, yeterli altın; bedel `data/sakatlik.json` `tapinak` (TASLAK: hafif 50 altın / 1 gün, orta 150 / 3, ağır 300 / 7).
+   Zaman: serbest gezintide `saat += 24 × gün`, yoksa gün = uzun dinlenme sayısı (`rests += gün`). Ret nedenleri: tapınak yok,
+   üye yok, ölü üye, sakatlık yok, altın yetmiyor (gereken miktarla).
+6. **Gösterim**: karakter kâğıdında "Sakatlıklar" (`src/ui/SakatlikList.tsx`, tembel parça: ad, kademe, etki, nasıl iyileşir);
+   tapınakta üye başına tedavi satırları. Etki metni ve iyileştirebilecek büyüler veride (`aciklama`, `buyu`; yalnız gösterim).
+   Yara izi, donuk uzuv, iç kanama: yalnız tapınak. TR ve EN metin `t().sakatlik`.
+
+**Yapılmadı / sınırlar**
+- Büyü ve Lay On Hands ile kaldırma (S3); tam arayüz, günlük satırı, ölmekte uyarısı (S4).
+- Karakter kartının HP satırı (`HP a/b`) azami HP'yi sakatlıksız gösteriyor (S4 cilası).
+- Yetenek düşüşü savaş dışı kontrollere (Serüven beceri sınavı, `link_check`) yansımıyor.
+
+**KARAR GEREKİYOR**
+
+| # | Konu | Şimdiki davranış / öneri |
+|---|---|---|
+| S2-1 | Ev kuralı kapalı savaşta (hızlı savaş, Game Master varsayılanı) karakterin mevcut sakatlıkları | Etkisiz durur, kayıt korunur. Alternatif: sakatlık karakterin gerçeği sayılıp her savaşta uygulanır (yeni sakatlık yine yalnız kural açıkken) |
+| S2-2 | Tapınaktaki günler partiyi dinlendirir mi | Yalnız zaman ilerler (saat ya da `rests` sayacı); `rests` artınca biçim değişimi/seçim pencereleri ve Hapishane takvimi de ilerler. Alternatif: gün başına uzun dinlenme |
+| S2-3 | İç kanama (Force) yalnız tapınakta | Kullanıcı kararıyla öyle; ⚠ SRD Greater Restoration "Any reduction to the target's Hit Point maximum" bunu da kaldırırdı (S3'te kesinleşmeli) |
+| S2-4 | Hafif körlük/sağırlık (durum yok) ve ağır zehir izi (Poisoned + CON) hangi büyüyle | Hafif: yalnız tapınak (Lesser Restoration bir durum bitirir, burada durum yok). Ağır zehir: Greater Restoration listede, Poisoned için Lesser de gerekir mi S3 |
+| S2-5 | Ölü üye tedavisi | Reddedilir (önce diriltme) |
+| S2-6 | Tapınak yalnız `hub.tapinak` yerleşimde (Beyaz Şehir) | Kasaba "Demirci ve Tapınak" haritası var ama hub'da tapınak yok; eklenmesi tek satır veri |
+| S2-7 | Bedeller (altın, gün) | TASLAK, onay bekliyor |
+
+**Dosyalar** (kod 14, yeni 2): `data/sakatlik.json`, `data/seruven.json`, `src/rules/characterRest.ts`, `src/app/partyStatus.ts`,
+`src/battle/sakatlik.ts`, `src/app/seruvenBattle.ts`, `src/journey/seruven.ts`, `src/screens/{YerlesimHub,SehirGorunum,Screens}.tsx`,
+`src/ui/SakatlikList.tsx` (yeni), `src/i18n/strings.ts`, `src/i18n/strings.en.ts`, `src/journey/sakatlikS2.test.ts` (yeni);
+belgeler `DECISIONS.md`, `CLAUDE.md`, bu dosya.
+
+**Test sonuçları** (hafif doğrulama modu)
+- `src/journey/sakatlikS2.test.ts`: 8/8 geçti: 3 savaşlık zincir (Necrotic hafif yazılır → JSON kayıt/yükleme → uzun ve kısa
+  dinlenme silmez, uzun dinlenme yaralı azami HP'de durur → 2. savaş başında azami HP düşük, aynı tür kademe +1 ve yalnız fark →
+  3. savaş kural kapalı: etkisiz, kayıt aynen döner → kural açık yeni savaşta yine uygulanır → 110 savaşında uygulanmaz), orta
+  körlük savaş başında Blinded, likantrop dönüşümü + diriltme, kâğıt düşmandaki kayıt uygulanmaz, eski kayıt alan yazmaz,
+  Serüven varsayılanı açık/anahtarla kapalı, tapınak altın + gün (saat ve `rests`), dört ret durumu.
+- İlgili mevcut testler: `src/journey` (hepsi), `characterRest`, `src/yerlesim` (hepsi), `seruven-ui`, `k4`, `k5`, `k6`,
+  `sakatlik` (S1), `karar104`: 24 dosya, 211 test geçti.
+- `src/sim/sakatlikRegresyon.test.ts` (3 tohum): 110 = 111 = altın; ev kuralı açık Çöl/Kale çökmesiz. Geçti.
+- `npm run typecheck` temiz; `npm run build` geçti, ana parça 464,88 kB / 500 kB.
+- `npm run check:harita`: 92 denendi, 92 geçti. `npm run check:ses`: 15 kontrol, 0 hata. İkisi de bu ortamda varsayılan
+  Playwright tarayıcısını bulamadı; ortamın Chromium'uyla (`$env:PW_CHROMIUM` / `PW_CHROMIUM=/opt/pw-browsers/chromium`) çalıştı.
+- Tam `npm test`: çalıştırılmadı (hafif mod).

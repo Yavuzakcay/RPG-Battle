@@ -15,6 +15,7 @@ import type { CharacterSheet } from '../rules/stats';
 import { seferById, seferRoute } from './sefer';
 import { nextLevelXp } from './engine';
 import { combatantFromSheet } from '../battle/create';
+import { sakatlikTapinak } from '../battle/sakatlik';
 import { armor, monsters } from '../data';
 import { classKit } from '../rules/classFeatures';
 import { eligibleForms, shapeLimits } from '../battle/druid';
@@ -153,6 +154,8 @@ export type SeruvenCommand =
   | { type: 'tasma_cikar'; yol: 'altin' | 'hizmet' }
   /** Kuyruk K48: Moral: ölü üyeyi dirilt (yerleşim tapınağı altınla ya da partide diriltme büyüsü). */
   | { type: 'moral_dirilt'; memberId: string; yol: 'tapinak' | 'buyu' }
+  /** Görev SAKATLIK-S2: tapınak/şifa evinde bir sakatlığın tedavisi (kademeye göre altın + gün; `data/sakatlik.json` `tapinak`). */
+  | { type: 'sakatlik_tedavi'; memberId: string; id: string }
   /**
    * Görev HEROIC-INSPIRATION-TAM (SRD 5.2.1 s. 7): Game Master üyeye Heroic Inspiration verir (olay, diyalog, iyi oyun); üyede
    * varsa `passTo` (hakkı olmayan üye) alır, yoksa yeni hak kaybolur (bir seferde en çok bir).
@@ -188,6 +191,8 @@ export type SeruvenEvent =
   | { type: 'seruven_dirildi'; memberId: string; yol: 'tapinak' | 'buyu'; statuses: Record<string, CharacterStatus>; gold: number }
   /** Görev HEROIC-INSPIRATION-TAM: Heroic Inspiration (Game Master ya da düğüm ödülü); `lost`: üyede vardı, aktarılmadı. */
   | { type: 'seruven_ilham'; statuses: Record<string, CharacterStatus>; neden: 'gm' | 'odul'; from?: string; lost?: string }
+  /** Görev SAKATLIK-S2: sakatlık tedavi edildi: üyenin yeni durumu, harcanan altın ve geçen gün (saat varsa 24 × gün eklenir, yoksa gün = dinlenme sayısı). */
+  | { type: 'seruven_tedavi'; memberId: string; id: string; status: CharacterStatus; gold: number; gun: number }
   | { type: 'seruven_leveled'; level: number; /** Görev MC5 (K12): çoklu sınıflı üyelerin seviye aldığı sınıf. */ classOf?: Record<string, string> }
   /** Görev WS92: üyenin Wild Shape biçim listesi değişti (`swap`: değişim, dinlenme sayısına bağlanır). */
   | { type: 'seruven_forms'; memberId: string; forms: string[]; swap: boolean }
@@ -405,6 +410,7 @@ export function executeSeruven(state: SeruvenState | null, cmd: SeruvenCommand):
       return done(state, [{ type: 'seruven_ilham', neden: 'gm', statuses: r.statuses,
         ...(o.kind === 'aktarildi' ? { from: o.from } : o.kind === 'kayboldu' ? { lost: o.from } : {}) }]);
     }
+    case 'sakatlik_tedavi': return injuryTreat(state, cmd);
     case 'form_swap': return formSwap(state, cmd);
     case 'set_choices': return setChoices(state, cmd);
     case 'world_walk': case 'fast_travel': case 'world_check': {
@@ -466,6 +472,9 @@ function reduceBase(s: SeruvenState | null, e: SeruvenEvent): SeruvenState | nul
     case 'seruven_ilham': return { ...s, party: s.party.map((m) => ({ ...m, status: e.statuses[m.id] ?? m.status })) };
     case 'seruven_moral': return { ...s, party: s.party.map((m) => ({ ...m, status: e.statuses[m.id] ?? m.status })) };
     case 'seruven_dirildi': return { ...s, gold: s.gold - e.gold, party: s.party.map((m) => ({ ...m, status: e.statuses[m.id] ?? m.status })) };
+    // Görev SAKATLIK-S2: zaman serüvenin mevcut saatinden (serbest gezintide `saat`), yoksa gün = uzun dinlenme sayısı (`rests`; Hapishane takvimi).
+    case 'seruven_tedavi': return { ...s, gold: s.gold - e.gold, party: s.party.map((m) => (m.id === e.memberId ? { ...m, status: e.status } : m)),
+      ...(s.saat !== undefined ? { saat: s.saat + 24 * e.gun } : { rests: (s.rests ?? 0) + e.gun }) };
     case 'seruven_forms': return { ...s, party: s.party.map((m) => (m.id === e.memberId ? { ...m, sheet: { ...m.sheet, wildShapeForms: [...e.forms] } } : m)),
       ...(e.swap ? { formSwaps: { ...(s.formSwaps ?? {}), [e.memberId]: s.rests ?? 0 } } : {}) };
     case 'seruven_choices': {
@@ -788,6 +797,26 @@ function moralRevive(state: SeruvenState, cmd: { memberId: string; yol: 'tapinak
   slots[caster.level - 1] = Math.max(0, (slots[caster.level - 1] ?? 0) - 1);
   return done(state, [{ type: 'seruven_dirildi', memberId: m.id, yol: 'buyu', gold: caster.gold,
     statuses: { [m.id]: revivedStatus(m.status), [caster.member.id]: { ...caster.member.status, slots } } }]);
+}
+
+/**
+ * Görev SAKATLIK-S2: tapınak/şifa evi tedavisi. Yerleşimde tapınak olmalı (Moral diriltmesiyle aynı hizmet), üye sakatlıklı ve
+ * diri, altın yetmeli; bedel kademeden (`sakatlikTapinak`). Sakatlık listeden düşer (etkileri savaş başında kayıttan gelir).
+ */
+function injuryTreat(state: SeruvenState, cmd: { memberId: string; id: string }): SeruvenResult {
+  const y = state.yerlesim ? yerlesimById(state.yerlesim.id) : undefined;
+  if (!y?.hub.tapinak) return fail('Burada tapınak yok.');
+  const m = state.party.find((x) => x.id === cmd.memberId);
+  if (!m) return fail('Üye yok.');
+  if (m.status.dead) return fail('Ölü üye tedavi edilemez (önce diriltilmeli).');
+  const rec = m.status.sakatliklar?.find((r) => r.id === cmd.id);
+  if (!rec) return fail('Bu üyede bu sakatlık yok.');
+  const cost = sakatlikTapinak(rec.kademe);
+  if (state.gold < cost.altin) return fail(`Altın yetmiyor (${cost.altin} altın gerekir).`);
+  const left = (m.status.sakatliklar ?? []).filter((r) => r.id !== cmd.id);
+  const { sakatliklar: _s, ...rest } = m.status;
+  const status: CharacterStatus = { ...rest, ...(left.length ? { sakatliklar: left } : {}) };
+  return done(state, [{ type: 'seruven_tedavi', memberId: m.id, id: rec.id, status, gold: cost.altin, gun: cost.gun }]);
 }
 
 /** Kuyruk 36: düğüm haritasında kapı (0 tabanlı konum). */

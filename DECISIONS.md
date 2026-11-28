@@ -24,6 +24,14 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - Kâğıt düşman hep **tam kopya** (kayıtlı durum okunmaz), savaş sonu karaktere yazılmaz (`applyBattleResult` yalnız partiye bakar); aynı karakter aynı savaşta hem parti hem düşman olamaz (`planProblems`).
 - 0 HP'de canavar gibi düşer (ölüm save'i yok; SRD "Monsters and Death", Game Master'a bırakılan) — boss için ayrı karar bekliyor.
 - Serüven listesinde `kagit:<kimlik>` → `data/kagit-dusmanlar.json` (boş; ad/kimlik kodda yok). CR `estimateCr` ile (silah + cantrip ölçeği; slotlu büyüler yok, ⚠ büyücüde düşük). Rapor `harita/belgeler/DUSMAN-KAGIT-1.md`.
+## SAKATLIK-S2: sakatlığın karakter, Serüven ve tapınak katmanı (2026-11-28; kural sürümü 111 ve kayıt sürümü 29 değişmedi, karakter kayıt sürümü 4 değişmedi)
+
+- Kaynak `harita/belgeler/SAKATLIK.md` §10. S1 birlesik'te değildi (birlesik 110'da); S2 S1 dalının üstünde.
+- **Kalıcı liste** `CharacterStatus.sakatliklar` (isteğe bağlı; yoksa yazılmaz, eski kayıt aynen). Likantrop laneti yolu: `withStatus` kaydı savaşçıya koyar, `applyBattleResult` savaşçıdan yazar (ölen ve likantrop dönüşen dahil: G10, G11; `revivedStatus` zaten taşıyor). Dinlenmeler (`moralPart`) taşır; kısa/uzun dinlenme yaralı azami HP'nin (`sakatlikHp`) üstüne iyileştirmez.
+- **Savaş başı** (`sakatlik.ts` `sakatlikStart`, `withSakatlikMarks` içinden): yalnız kural açık ve 111+ savaşta, işaretli parti kâğıdında: süren etki + verdiği durum, `maxHpLoss`, `abilityLoss`. Kayıt değerleri toplam olduğundan S1'in tekrar/fark kuralı karakter düzeyinde de tutarlı. **Kural kapalı savaşta kayıtlar etkisiz durur** ve savaş sonunda aynen döner (KARAR GEREKİYOR S2-1).
+- **Serüven** anahtarı `sakatlik` (`data/seruven.json`, varsayılan açık; Serüven kuralları panelinden değişir); savaşlara `seruvenHouse` (Moral `moralHouse` + `sakatlik`). Hızlı savaş ve Game Master kurulumunda ev kuralı varsayılanı kapalı (S1).
+- **Tapınak** komutu `sakatlik_tedavi` → olay `seruven_tedavi`: yerleşimde tapınak (`hub.tapinak`, Moral diriltmesiyle aynı hizmet), diri üye, altın; bedel `data/sakatlik.json` `tapinak` (TASLAK 50/150/300 altın, 1/3/7 gün). Zaman mevcut düzenekten: serbest gezintide `saat += 24 × gün`, yoksa gün = uzun dinlenme sayısı (`rests += gün`, Hapishane takvimi). Parti dinlenmiş sayılmaz (KARAR GEREKİYOR S2-2).
+- **Gösterim** (S4'e kadar küçük): karakter kâğıdında `src/ui/SakatlikList.tsx` (tembel parça), tapınakta tedavi satırları; metin `t().sakatlik`, etki metni ve iyileştirebilecek büyüler veride (`aciklama`, `buyu`; yalnız gösterim, eşleme S3). Yara izi, donuk uzuv ve iç kanama (Force) yalnız tapınakta (kullanıcı kararı; ⚠ SRD Greater Restoration "Any reduction to the target's Hit Point maximum" iç kanamayı da kaldırırdı).
 
 ## SAKATLIK-S1: kalıcı yaralanma motoru (2026-11-28; kural sürümü 110 → 111, kayıt sürümü 28 → 29; ev kuralı `sakatlik`)
 
