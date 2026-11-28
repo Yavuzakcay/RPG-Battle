@@ -5,7 +5,7 @@ import mapBattleSrc from '../MapBattle.tsx?raw';
 import { BEAM_PRIORITY, ENGEL_SPRITES, MAX_ANIMATED, ROTATE_MS, STATUS_SPRITES, beamFor, filterStyle, loopEffectsFor, placeLoops, rotationIndex, tokenFilters } from './statusFx';
 import { EFFECT_SPRITES, spriteFor, statusIcons } from './damageFloats';
 import { mk, setup } from '../battle/fixtures';
-import { SAVE_VERSION, restoreSession } from '../app/battleSave';
+import { LOADABLE_VERSIONS, SAVE_VERSION, restoreSession } from '../app/battleSave';
 
 const effects = (spriteData as { effects: Record<string, { kind: string; loop: boolean; frames: number; size: number; file: string }> }).effects;
 const ids = (xs: Array<{ id: string }>) => xs.map((x) => x.id);
@@ -122,7 +122,10 @@ describe('jeton filtreleri', () => {
 
 describe('eski kayıtlar', () => {
   it('kayıt sürümü değişmedi (18); eski kayıttaki durumlar efekt ve filtreye dönüşür', () => {
-    expect(SAVE_VERSION).toBe(29); // SAKATLIK-S1 dying.injury 29 (KATALOG-F0 28); MC3 slot_spent.pact için 27 (KARAR104 26, KARAR101 25; Ready 24; Kuyruk 43: 22–23)
+    // Entegrasyon 2026-11-28: sayı sabit yazılmaz; güncel kayıt sürümü yüklenebilenlerin sonuncusu ve 3'ten beri hepsi yüklenir
+    // (30 HEROIC-INSPIRATION-TAM, 29 SAKATLIK-S1, 28 KATALOG-F0, 27 MC3, 26 KARAR104, 25 KARAR101, 24 Ready).
+    expect(LOADABLE_VERSIONS.at(-1)).toBe(SAVE_VERSION);
+    expect(LOADABLE_VERSIONS).toEqual(Array.from({ length: SAVE_VERSION - 2 }, (_, i) => i + 3));
     const state = setup('Düz', { A: { conditions: ['Paralyzed', 'Charmed'] }, B: { conditions: ['Petrified'] } });
     const r = restoreSession(JSON.stringify({ version: 12, savedAt: '', events: [{ type: 'battle_started', state }] }));
     expect(r.ok).toBe(true);

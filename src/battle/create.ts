@@ -37,6 +37,7 @@ import { GIANT_RESOURCE } from './giant';
 import { boonResources } from './boons';
 import { itemParts } from './itemEffects';
 import { speciesParts } from './species';
+import { heroic112On } from './heroic112Surum';
 import { celestialFeatures, withCelestial } from './celestial';
 import { withMorale } from './morale';
 import { karadulFeatures, withKaradul } from './karadul';
@@ -1023,7 +1024,10 @@ export function startBattle(
   const m83 = matrisOn(built);
   const g96 = genel96On(built);
   const t99 = te99On(built);
-  const final = m83 || g96 ? { ...built, combatants: Object.fromEntries(Object.entries(built.combatants).map(([k, c]) => [k, { ...c, ...(m83 ? { srd83: true as const } : {}), ...(g96 ? { srd96: true as const } : {}), ...(t99 ? { te99: true as const } : {}) }])) } : built;
+  // Görev HEROIC-INSPIRATION-TAM (112+): oyuncu karakterleri (kâğıttan; canavar ve çağrı değil) Heroic Inspiration'ı işaretsiz kullanır.
+  const h112 = heroic112On(built);
+  const final = m83 || g96 ? { ...built, combatants: Object.fromEntries(Object.entries(built.combatants).map(([k, c]) => [k, { ...c, ...(m83 ? { srd83: true as const } : {}), ...(g96 ? { srd96: true as const } : {}), ...(t99 ? { te99: true as const } : {}),
+    ...(h112 && c.raceId && !c.monsterId && !c.summon && !c.civilian ? { hi112: true as const } : {}) }])) } : built;
   // Görev SAKATLIK-S1 (111+, ev kuralı `sakatlik`): parti kâğıtlarına sakatlanabilir işareti (kapalıyken durum aynen).
   const marked = withSakatlikMarks(final);
   return { state: marked, events: [{ type: 'battle_started', state: marked }] };
