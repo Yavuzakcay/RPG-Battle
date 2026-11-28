@@ -1039,6 +1039,11 @@ export interface Combatant {
    */
   faz2?: import('../data').Faz2Block;
   faz?: 2;
+  /**
+   * Görev DUSMAN-KAGIT-2 (A): kâğıttan kurulan düşmanın boss profili (kâğıdın `bossProfili` kopyası; yalnız düşman tarafında).
+   * Efsanevi eylemler (`legendaryOf`), YZ bayrakları, tetikler, görsel ve CR buradan okunur (`bossProfil.ts`).
+   */
+  bossProfil?: import('./bossProfil').BossProfil;
   areaScale?: number;
   legendaryExtra?: number;
   /** Kuyruk 43: savaşta kullanılabilen sarf eşyaları (eşya kimliği → adet; iksirler). */

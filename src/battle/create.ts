@@ -9,6 +9,7 @@ import { TE99_VERSION, te99On } from './te99Surum';
 import { KARAR101_VERSION } from './karar101Surum';
 import { KAPSAM103_VERSION } from './kapsam103Surum';
 import { FAZ2_VERSION } from './faz2Surum';
+import { withBossProfil } from './bossProfil';
 import { STONE_ID } from './karar101';
 import srdSpells from '../../data/srd/spells.json';
 import { B94_VERSION } from './b94Surum';
@@ -185,10 +186,12 @@ export function combatantFromSheet(
   sheet: CharacterSheet,
   opts: { id: string; ownerId: string; height?: Height; carryRule?: CarryRule; side?: Side },
 ): Combatant {
-  const c = combatantFromSheetSide(sheet, opts);
+  const { bossProfili, ...plain } = sheet;
+  const c = combatantFromSheetSide(bossProfili ? plain : sheet, opts);
   // Görev DUSMAN-KAGIT-1: karakter kâğıdından düşman (Game Master'ın tarafı: sahibi yok, ölüm save'i yok, savaş sonu
   // karaktere yazılmaz). Varsayılan parti: savaşçı aynen.
-  return opts.side === 'enemies' ? { ...c, side: 'enemies', ownerId: null } : c;
+  // Görev DUSMAN-KAGIT-2 (A): boss profili yalnız düşman tarafında (partide yok sayılır; savaşçı profilsiz kâğıtla aynı).
+  return opts.side === 'enemies' ? withBossProfil({ ...c, side: 'enemies', ownerId: null }, bossProfili, defaultRuleVersion()) : c;
 }
 
 /**
