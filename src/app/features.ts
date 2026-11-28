@@ -47,11 +47,15 @@ export function setCelestialEnabled(on: boolean): void {
  * `imza` alanları artık okunmaz. Karakter ev kuralı varsayılanları (Game Master kurulumu ve yeni savaş): hizalanma.
  */
 export const characterHouseRules = (): Record<string, boolean> => ({
-  ...(read().hizalanma === true ? { hizalanma: true } : {}), ...(read().hizalanmaMoral === true ? { hizalanmaMoral: true } : {}),
+  ...(alignmentEnabled() ? { hizalanma: true } : {}), ...(read().hizalanmaMoral === true ? { hizalanmaMoral: true } : {}),
 });
 
-/** Kuyruk K51: hizalanma ev kuralı (Game Master; varsayılan kapalı; kapalıyken hiçbir yerde görünmez). */
-export const alignmentEnabled = (): boolean => read().hizalanma === true;
+/**
+ * Kuyruk K51: hizalanma ev kuralı. ALIGNMENT-HER-ZAMAN-ACIK: cihazda her zaman açık (kayıt yoksa da, eski kayıttaki
+ * `hizalanma: false` da açık sayılır); yalnız etkin odanın kuralı açıkça kapatabilir (oda ayarı, yeni odada açık).
+ */
+export const alignmentEnabled = (): boolean => roomOverlay()?.deneysel.hizalanma !== false;
+/** Eski cihaz anahtarı yine yazılır ama artık okunmaz (ALIGNMENT-HER-ZAMAN-ACIK); yalnız eski çağrılar ve testler. */
 export function setAlignmentEnabled(on: boolean): void {
   try { localStorage.setItem(KEY, JSON.stringify({ ...stored(), hizalanma: on })); } catch { /* depolama yok */ }
 }

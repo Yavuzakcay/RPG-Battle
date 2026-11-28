@@ -1,8 +1,13 @@
 /** Karakter formundan ve canavar şablonundan savaşçı oluşturma, savaşı başlatma. */
+import { socketParts } from '../rules/sockets';
+import { soulBondSetup } from './katalog109Ozel';
+import { KARAR104_VERSION } from './karar104Surum';
+import { bindableItem, boundWeaponId } from '../rules/itemBinding';
 import { SINIF97_VERSION } from './sinif97Surum';
 import { TE99_VERSION, te99On } from './te99Surum';
 import { KARAR101_VERSION } from './karar101Surum';
 import { KAPSAM103_VERSION } from './kapsam103Surum';
+import { FAZ2_VERSION } from './faz2Surum';
 import { STONE_ID } from './karar101';
 import srdSpells from '../../data/srd/spells.json';
 import { B94_VERSION } from './b94Surum';
@@ -35,7 +40,7 @@ import { celestialFeatures, withCelestial } from './celestial';
 import { withMorale } from './morale';
 import { karadulFeatures, withKaradul } from './karadul';
 import { imzaFeatures, imzaId, isImza, withImza } from './imza';
-import { itemBag, mergeBags, paketBag } from './paket/bag';
+import { itemBag, mergeBags, paketBag, type PaketBag } from './paket/bag';
 import { paketInitAdv, withPaket } from './paket/core';
 import { withMonsterTraits } from './monsterTraits';
 import { monsterPhase } from './phase';
@@ -57,6 +62,9 @@ import { environmentFor, getMap, resolveMapChoice } from '../map/maps';
 import { FRESH_ECONOMY, FRESH_MAP_STATUS, NO_RESOURCES, type ReactionSpec, type AttackOption, type UsableFeature, type Avatar, type BattleEvent, type BattleState, type ActiveEffect, type Combatant, type DragonWakeMode, type Goals, type GroupState, type MapState, type SleepGroup, type SpellZone, type SurfaceKind } from './types';
 import { civilianLook, defaultCivilianLook } from './civilianLooks';
 import { exhaustionD20Penalty } from '../rules/exhaustion';
+import { classesOf, isMultiSheet, keyClassOf, mcImpl, sheetClassLevel } from '../rules/mcHook';
+import { MC3_VERSION } from './mc3Surum';
+import { mcCombatant } from './mc3';
 
 /**
  * Karakterin tepkileri (Görev R1): sınıf özellikleri (veriden) ve bildiği tepki büyüleri (`mechanics.reaction`;
@@ -175,12 +183,34 @@ export function combatantFromSheet(
   sheet: CharacterSheet,
   opts: { id: string; ownerId: string; height?: Height; carryRule?: CarryRule },
 ): Combatant {
+  return withSockets(sheet, ((): Combatant => {
+    if (!isMultiSheet(sheet)) return combatantFromSheet0(sheet, opts);
+    // Görev MC3: kural sürümü 104 ve altında çoklu sınıflı sayfa MC öncesi gibi (ilk sınıf + toplam seviye); 105+ büyü parçaları.
+    if (defaultRuleVersion() < MC3_VERSION) { const { classes: _c, spellClass: _s, ...old } = sheet; return combatantFromSheet0(old, opts); }
+    return mcCombatant(combatantFromSheet0(sheet, opts), sheet);
+  })());
+}
+
+/** Görev KATALOG-GUC-TAM D: yuvadaki mühür taşlarının etkileri ve Hükümdar Vuruşu (yuva yoksa aynen). */
+function withSockets(sheet: CharacterSheet, c: Combatant): Combatant {
+  if (!sheet.yuvalar) return c;
+  const sk = socketParts(sheet);
+  if (!sk.effects.length && !sk.hits.length) return c;
+  return { ...c, effects: [...(c.effects ?? []), ...sk.effects.map((e) => ({ ...e, sourceId: c.id }) as unknown as ActiveEffect)],
+    ...(sk.hits.length ? { itemHits: [...(c.itemHits ?? []), ...sk.hits] } : {}) };
+}
+
+function combatantFromSheet0(
+  sheet: CharacterSheet,
+  opts: { id: string; ownerId: string; height?: Height; carryRule?: CarryRule },
+): Combatant {
   // Kuyruk AS1b: savaş sürümü < 71'de oluşan savaşçıda alt soy mekaniği kapalı (türetme `lineageEtki`).
   const c0 = combatantFromSheetBase(defaultRuleVersion() < ALT_SOY_VERSION ? { ...sheet, soyKapali: true } : sheet, opts);
   // Görev P7: eşya kancaları (eşyanın paket ilkelleri savaşçının paketine).
-  const ib = itemBag(activeItemNames(sheet));
+  const ib = itemBag(activeItemNames(sheet), defaultRuleVersion());
   const c = ib ? { ...c0, paket: mergeBags(c0.paket, ib.bag), resources: { ...c0.resources, ...ib.resources } } : c0;
-  const p = itemParts(activeItemNames(sheet), opts.id);
+  // Görev KARAR104 (A10): silah eşyasının bağlı silahı (yalnız 104+ savaşta kullanılır: `k104Alt`, `k104` işareti).
+  const p = itemParts(activeItemNames(sheet), opts.id, (n) => (bindableItem(n) ? boundWeaponId(sheet, n) : undefined));
   if (!p.effects.length && !p.hits.length && !p.weaponBonus && !p.spellBonus && !p.addSpells.length && !p.traits.length && !p.fallReduction && !p.noStealthDis && !p.rangedReduce) return c;
   const newSpells = p.addSpells.filter((n) => !c.spellNames.includes(n));
   return {
@@ -200,7 +230,11 @@ export function combatantFromSheet(
       // bonusu yalnız cephaneli silaha; 99 seçeneği `te99Alt` (savaş başında sürüme göre seçilir).
       const n99 = o.ammo ? Math.max(p.weaponBonusNoAmmo, p.ammoBonus) : p.weaponBonusNoAmmo;
       const alt = n99 > 0 ? withWeaponBonus(o, n99) : o;
-      return JSON.stringify(alt) === JSON.stringify(old) ? old : { ...old, te99Alt: alt };
+      // Görev KARAR104 (A10, 104+): silah eşyasının bonusu yalnız bağlı silaha (SRD "made with this magic weapon"); cephane TE99 gibi.
+      const n104 = Math.max(p.looseBonus, p.boundBonus[o.weaponId ?? ''] ?? 0, o.ammo ? p.ammoBonus : 0);
+      const k104 = n104 > 0 ? withWeaponBonus(o, n104) : o;
+      const base = JSON.stringify(alt) === JSON.stringify(old) ? old : { ...old, te99Alt: alt };
+      return JSON.stringify(k104) === JSON.stringify(base.te99Alt ?? base) ? base : { ...base, k104Alt: k104 };
     }) } : {}),
     ...(p.spellBonus && c.spellSaveDc !== null ? { spellSaveDc: c.spellSaveDc + p.spellBonus } : {}),
     ...(p.spellBonus && c.spellAttack !== null ? { spellAttack: c.spellAttack + p.spellBonus } : {}),
@@ -242,13 +276,20 @@ function combatantFromSheetBase(
   ];
   const race = getRace(sheet.raceId);
   const cls = getClass(sheet.classId);
-  const kit = classKit(sheet.classId, sheet.level, sheet.subclassId, sheet.featureChoices);
+  // Görev MC4 (kural sürümü 105; çoklu sınıflı sayfa buraya yalnız 105+ savaşta gelir): sınıf kiti, Invocation ve kaynaklar
+  // her sınıfın kendi seviyesiyle birleşik (`mcImpl.ts`); sınıfa bağlı başka parçalar sınıf görünümünden (`views`).
+  const multi = isMultiSheet(sheet);
+  const views: CharacterSheet[] = multi ? classesOf(sheet).map((e) => ({ ...sheet, classes: undefined, classId: e.classId, level: e.level, subclassId: e.subclassId })) : [sheet];
+  /** Özellik anahtarının sınıfının seviyesi (tek sınıfta karakter seviyesi). */
+  const lvlOf = (key: string | undefined): number => (multi && key ? sheetClassLevel(sheet, keyClassOf(key)) : sheet.level);
+  const kit = multi ? mcImpl().kit(sheet) : classKit(sheet.classId, sheet.level, sheet.subclassId, sheet.featureChoices);
   // Görev WARLOCK: Eldritch Invocations (veriden).
-  const inv = invocationKit(sheet.classId, sheet.level, sheet.invocations);
+  const inv = multi ? mcImpl().invocations(sheet) : invocationKit(sheet.classId, sheet.level, sheet.invocations);
   // Görev K3: soy (soy büyüleri, karanlık görüş, Giant Ancestry); kaynaklar soya göre.
   const lineage = lineageOf(sheet);
   // F1: feat kaynakları (Magic Initiate'in uzun dinlenmede bir kez slotsuz büyüsü) sınıf kaynaklarına eklenir.
-  const resources = { ...classResources(sheet.classId, sheet.level, d.modifiers, sheet.raceId, lineage?.id, sheet.subclassId), ...featResources(sheet) };
+  const resources = { ...(multi ? mcImpl().resources(sheet, d.modifiers, sheet.raceId, lineage?.id)
+    : classResources(sheet.classId, sheet.level, d.modifiers, sheet.raceId, lineage?.id, sheet.subclassId)), ...featResources(sheet) };
   // Kaynakla slotsuz yapılan büyü her zaman hazır (Favored Enemy → Hunter's Mark).
   const freeSpells = Object.keys(resources).map((id) => resourceDef(id)?.freeSpell).filter((x): x is string => !!x);
   // Her zaman hazır büyüler (Divine Smite, yemin büyüleri; Görev P-Paladin) seçilenlere eklenir.
@@ -265,11 +306,11 @@ function combatantFromSheetBase(
   // Kuyruk 19: Pact of the Tome ritüelleri (her zaman hazır).
   const known3 = [...known2, ...inv.rituals.filter((n) => !known2.includes(n))];
   // Kuyruk 19 (görev 3): Mystic Arcanum gibi bütün sınıf listesinden seçilen büyüler (seçilmezse savaşta işe yarayan ilk).
-  const known4 = [...known3, ...arcanumPicks(sheet).filter((n) => !known3.includes(n))];
+  const known4 = [...known3, ...views.flatMap(arcanumPicks).filter((n, i, a) => !known3.includes(n) && a.indexOf(n) === i)];
   // Görev B93: kitaptan seçilen her zaman hazır büyüler (Spell Mastery, Signature Spells; `spellPicks[].fromBook`).
-  const known5 = [...known4, ...bookPicks(sheet).filter((n) => !known4.includes(n))];
+  const known5 = [...known4, ...views.flatMap(bookPicks).filter((n, i, a) => !known4.includes(n) && a.indexOf(n) === i)];
   // Görev B93: Ritual Adept: kitaptaki SRD ritüel büyüleri hazırlanmadan, yalnız ritüel olarak (`ritualOnly`).
-  const ritualOnly = gainedFeatures(sheet.classId, sheet.level, sheet.subclassId).some((f) => f.mechanic?.ritualFromBook)
+  const ritualOnly = views.some((v) => gainedFeatures(v.classId, v.level, v.subclassId).some((f) => f.mechanic?.ritualFromBook))
     ? (sheet.spellbook ?? []).filter((n) => !known5.includes(n) && srdRitual(n)) : [];
   const known = [...known5, ...ritualOnly];
   // Soy büyülerinin yeteneği (SRD: INT, WIS ya da CHA, soy seçilirken): büyücü sınıfta sınıfın yeteneği, değilse en
@@ -339,7 +380,8 @@ function combatantFromSheetBase(
     // K13: Thirsting Blade yalnızca pact silahıyla (`economy.actionAttacks`).
     ...(inv.attacks > kit.attacksPerAction ? { pactAttacks: inv.attacks } : {}),
     // Kuyruk 19: savaşta HP zarı harcayan özellik (Lifedrinker) varsa HP zarı havuzu (dinlenme durumu `withStatus` ile).
-    ...(inv.traits.includes('lifedrinker') ? { hitDice: { die: cls.hitDie, left: sheet.level } } : {}),
+    // Görev MC4: çoklu sınıfta zar türü başına havuz (`hitDice.pool`; harcama büyük zardan).
+    ...(inv.traits.includes('lifedrinker') ? { hitDice: multi ? mcImpl().battleHitDice(sheet) : { die: cls.hitDie, left: sheet.level } } : {}),
     // Kuyruk 19: Witch Sight (SRD 5.2.1): 30 ft Truesight.
     ...(inv.traits.includes('witch-sight') ? { senses: { truesight: 30 } } : {}),
     bonusActions: kit.bonusActions,
@@ -351,7 +393,7 @@ function combatantFromSheetBase(
     ...(d.itemSaveBonus ? { itemSaveBonus: d.itemSaveBonus } : {}),
     skills: d.skills,
     // Görev TE99: alet yetkinliği (sınıf ve geçmiş verisinden; Thieves' Tools kilit açma).
-    ...((): Partial<Combatant> => { const t = [...new Set([...(cls.tools ?? []), ...(backgroundById(sheet.backgroundId)?.toolId ? [backgroundById(sheet.backgroundId)!.toolId!] : [])])]; return t.length ? { toolProfs: t } : {}; })(),
+    ...((): Partial<Combatant> => { const t = [...new Set([...(multi ? mcImpl().tools(sheet) : cls.tools ?? []), ...(backgroundById(sheet.backgroundId)?.toolId ? [backgroundById(sheet.backgroundId)!.toolId!] : [])])]; return t.length ? { toolProfs: t } : {}; })(),
     ...(d.jack ? { jack: d.jack } : {}),
     // Görev DRUID: bilinen Wild Shape biçimleri (seçilmediyse uygun bütün biçimler).
     ...(sheet.wildShapeForms?.length ? { wildShapeForms: sheet.wildShapeForms } : {}),
@@ -371,6 +413,12 @@ function combatantFromSheetBase(
     ...((): Partial<Combatant> => {
       const own = (sheet.itemNames ?? []).map((n) => items.find((i) => i.name === n)).filter((i) => i?.use);
       return own.length ? { consumables: Object.fromEntries(own.map((i) => [i!.id, 1])) } : {};
+    })(),
+    // Görev KATALOG-GUC-TAM (109): taşınan katalog eşyaları ve zırh yuvasına takılı mühür taşları (Seal Pull, Armor's Betrayal; yalnız veri).
+    ...((): Partial<Combatant> => {
+      const carried = [...new Set([...(sheet.itemNames ?? []).map((n) => items.find((i) => i.name === n)).filter((i) => i?.kaynak === 'katalog-1').map((i) => i!.id),
+        ...Object.values(sheet.yuvalar ?? {}).flat()])];
+      return carried.length ? { carried } : {};
     })(),
     ...((): Partial<Combatant> => {
       // Kuyruk 41b: Divine Intervention gibi listeli kaynak, bilinen uygun büyülere slotsuz kullanım bağlar (feat önce).
@@ -445,11 +493,12 @@ function combatantFromSheetBase(
     ...(kit.frenzy ? { frenzy: true } : {}),
     ...(kit.primalSkills.length > 0 ? { primalSkills: kit.primalSkills as Skill[] } : {}),
     // Savaşta kullanılan sınıf özellikleri (Lay On Hands, Sacred Weapon; veriden).
-    ...((): Partial<Combatant> => { const f = [...kit.usable, ...lineageFeatures(lineage), ...soyFeatures(sheet, d.speed), ...celestialFeatures(sheet.raceId, sheet.level, sheet.celestialAwakening), ...karadulFeatures(sheet), ...imzaFeatures(sheet), ...boonFeatures(featEffects(sheetFeats(sheet)).traits)]; return f.length > 0 ? { features: f } : {}; })(),
+    ...((): Partial<Combatant> => { const f = [...kit.usable, ...lineageFeatures(lineage), ...soyFeatures(sheet, d.speed), ...celestialFeatures(sheet.raceId, sheet.level, sheet.celestialAwakening), ...views.flatMap(karadulFeatures), ...views.flatMap(imzaFeatures), ...boonFeatures(featEffects(sheetFeats(sheet)).traits)]; return f.length > 0 ? { features: f } : {}; })(),
     // Kuyruk K50: imza alt sınıfı (pasifler ve saldırı kancası; kural kapalıysa `withImza` etkisiz bırakır).
-    ...(isImza(sheet.subclassId) && sheet.level >= 3 ? { imza: imzaId(sheet.subclassId) as string } : {}),
+    ...((): Partial<Combatant> => { const v = views.find((x) => isImza(x.subclassId) && x.level >= 3); return v ? { imza: imzaId(v.subclassId) as string } : {}; })(),
     // Görev P0: ek paket ilkelleri ve yaratıkları (veri savaşçıda; düğmeler/pasifler `withPaket`).
-    ...((): Partial<Combatant> => { const bag = paketBag(sheet); return bag ? { paket: bag } : {}; })(),
+    // Görev MC4: çoklu sınıfta her sınıfın paket alt sınıfı kendi seviyesiyle (torbalar birleşir).
+    ...((): Partial<Combatant> => { const bag = views.map((v) => paketBag(v)).reduce<PaketBag | undefined>((a, b) => (a && b ? mergeBags(a, b) : a ?? b), undefined); return bag ? { paket: bag } : {}; })(),
     // Kuyruk 19 (Irresistible Offense): artırılan skor (Overwhelming Strike).
     ...((): Partial<Combatant> => {
       const adv = (sheet.advancements ?? []).find((a) => a.featId === 'boon-of-irresistible-offense');
@@ -463,7 +512,7 @@ function combatantFromSheetBase(
     ...(kit.focusActions.length > 0 ? { focusActions: kit.focusActions } : {}),
     ...(kit.metabolism ? { metabolism: { ...kit.metabolism, max: resources[kit.metabolism.refill] ?? 0 } } : {}),
     ...(kit.deflect ? { deflect: {
-      dice: kit.deflect.dice, bonus: d.modifiers.dex + sheet.level, types: kit.deflect.types,
+      dice: kit.deflect.dice, bonus: d.modifiers.dex + lvlOf(kit.features.find((f) => f.mechanic?.deflect)?.key), types: kit.deflect.types,
       // Geri yöneltme: Focus, iki Martial Arts zarı + DEX, DEX save (DC 8 + WIS + yetkinlik; Monk DC'si).
       ...(kit.deflect.redirect && kit.martialArts ? { redirect: {
         resource: kit.deflect.redirect.resource, save: kit.deflect.redirect.save,
@@ -475,8 +524,11 @@ function combatantFromSheetBase(
     ...(kit.openHand.length > 0 ? { openHand: kit.openHand } : {}),
     // K11: sınıf büyüsü olarak seçilenler (sınıfın SRD listesinde; Innate Sorcery yalnızca bunlara).
     ...((): Partial<Combatant> => {
-      const code = cls.spellCode;
-      const own = code ? (sheet.spellNames ?? []).filter((n) => spells.find((x) => x.name === n)?.classes.includes(code)) : [];
+      // Görev MC4: çoklu sınıfta Innate Sorcery'yi veren sınıfın büyüleri (büyünün sınıf bağıyla, MC3 `spellClassOf`).
+      const innateCls = multi ? keyClassOf(kit.features.find((f) => f.key.endsWith(':innate-sorcery'))?.key ?? '') : sheet.classId;
+      const code = multi ? (innateCls ? getClass(innateCls).spellCode : undefined) : cls.spellCode;
+      const bound = multi ? mcImpl().spellClassMap(sheet) : {};
+      const own = code ? (sheet.spellNames ?? []).filter((n) => spells.find((x) => x.name === n)?.classes.includes(code) && (!multi || bound[n] === innateCls)) : [];
       // Görev B93 (SRD 5.2.1 s. 65; kullanıcı onayı, K11 sapması kalktı): sınıf/alt sınıf özelliğinin her zaman hazır
       // büyüleri (Draconic Spells) Sorcerer büyüsü sayılır; Innate Sorcery sürüm 93+'da bunlara da (`classSpellsAlways`).
       const always = code ? kit.alwaysPrepared.filter((n) => !own.includes(n)) : [];
@@ -542,8 +594,9 @@ export function combatantFromMonster(
 ): Combatant {
   const v = opts.kuralSurumu ?? defaultRuleVersion();
   const monster = monsterAt(monster0, v);
-  const type = creatureTypeAt(monster.id, v);
-  const swimFt = swimSpeedAt(monster.id, v);
+  // KATALOG-1 F: özgün katalog canavarında (SRD tablosunda yok) tür ve yüzme hızı kendi kaydından.
+  const type = creatureTypeAt(monster.id, v) ?? monster.creatureType;
+  const swimFt = swimSpeedAt(monster.id, v) ?? monster.swim;
   const mods = {} as Scores;
   for (const a of ABILITIES) mods[a as Ability] = abilityModifier(monster.abilities[a]);
   const who = { skills: monster.skills ?? {}, modifiers: mods };
@@ -591,6 +644,8 @@ export function combatantFromMonster(
     immunities: monster.immunities ?? [],
     vulnerabilities: monster.vulnerabilities ?? [],
     packTactics: monster.packTactics ?? false,
+    // Görev KATALOG-F0 (107+): yarı can fazı bloğu (kopya; replay veri dosyasından bağımsız).
+    ...(monster.faz2 && v >= FAZ2_VERSION ? { faz2: { ...monster.faz2 } } : {}),
     ...(monsterPhase(monster.traits) ? { phase: monsterPhase(monster.traits) } : {}),
     // Kuyruk 19: özel duyular (SRD; verideki "Duyu: Blindsight 30 ft…" notundan): görüş kuralları ve yapay zekâ.
     ...(monsterSenses(monster) ? { senses: monsterSenses(monster) } : {}),
@@ -867,11 +922,15 @@ export function startBattle(
   if (rules >= SINIF97_VERSION) participants = participants.map((p) => ({ ...p, sinif97: true }));
   // KAPSAM103 (103+): durum görmeyen sınıf yardımcıları (Empowered Evocation, Gift of the Depths) için savaşçı işareti.
   if (rules >= KAPSAM103_VERSION) participants = participants.map((p) => ({ ...p, k103: true }));
+  // Görev KATALOG-F0: 106 ve altı savaşta yarı can fazı bloğu taşınmaz (eski kurallar aynen).
+  if (rules < FAZ2_VERSION) participants = participants.map((p) => (p.faz2 ? (({ faz2: _f, ...rest }) => rest)(p) : p));
   // Görev TE99 (99+, SRD 5.2.1 s. 90 Two-Handed): kalkan takılıyken iki elli silah seçeneği saldırı listesinden çıkar
   // (yapay zekâ, fırsat saldırısı, Hazırla aynı listeden); arayüz nedeniyle gösterir (`shieldBlocked`).
   // Görev TE99: eşya bonusu bağı (`te99Alt`) sürüme göre; Javelin of Lightning (99+) Javelin seçeneğine Lightning türü.
-  participants = participants.map((p) => !p.weaponOptions.some((o) => o.te99Alt) ? p
-    : { ...p, weaponOptions: p.weaponOptions.map(({ te99Alt, ...o }) => (rules >= TE99_VERSION && te99Alt ? te99Alt : o)) });
+  // Görev KARAR104 (A10, 104+): silah eşyası bonusu yalnız bağlı silaha (`k104Alt`); isabet ekleri `k104` işaretiyle (`itemHitsFor`).
+  participants = participants.map((p) => !p.weaponOptions.some((o) => o.te99Alt || o.k104Alt) ? p
+    : { ...p, weaponOptions: p.weaponOptions.map(({ te99Alt, k104Alt, ...o }) => (rules >= KARAR104_VERSION && k104Alt ? k104Alt : rules >= TE99_VERSION && te99Alt ? te99Alt : o)) });
+  if (rules >= KARAR104_VERSION) participants = participants.map((p) => ({ ...p, k104: true }));
   // KARAR101: kalkan tak/çıkar yalnız 101+ savaşta (eski savaşta alan yok: durum eskisiyle aynı).
   if (rules < KARAR101_VERSION) participants = participants.map((p) => { if (p.shieldAc === undefined) return p; const { shieldAc: _s, ...rest } = p; return rest; });
   // KARAR101 (101+; SRD 5.2.1 s. 85 Stone's Endurance "When you take damage, you can take a Reaction"): her hasarda tepki
@@ -911,7 +970,8 @@ export function startBattle(
     return { ...p, initiative: d + p.initiativeBonus + soyInitMod(p, { kuralSurumu: rules, map }) - exhaustionD20Penalty(p.exhaustion) };
   });
   // Aynı toplamda, listede önce gelen önce oynar (sıralama kararlıdır).
-  const sorted = [...rolled].sort((a, b) => b.initiative - a.initiative);
+  // Görev KATALOG-GUC-TAM (109+): Hunter Soul Bond (bağlı yaratık Avcı'nın ardına).
+  const sorted = soulBondSetup({ kuralSurumu: rules }, [...rolled].sort((a, b) => b.initiative - a.initiative));
   const combatants: Record<string, Combatant> = {};
   for (const c of sorted) combatants[c.id] = c;
   const state: BattleState = {

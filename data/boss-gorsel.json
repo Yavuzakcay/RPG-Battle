@@ -1,0 +1,829 @@
+{
+  "_not": "BOSS-GORSEL-1: Mühür Ruhu yaratık görselleri; scripts/boss-gorsel.mjs üretir (kaynak depo dışı assets-ham/boss/), elle düzenlenmez. `dosya` public/ altındaki yol; görsel yoksa null (jeton yedek görünüme düşer). `olcek`: jeton görsel boyutu boss yüksekliğine göre (Sv.1 0.25, Sv.2 0.6, Sv.3 1); görsele gömülmez. `mucevher` (GORSEL-MUCEVHER-EJDERHA): 15 mücevher ejderhası (`hat`, `evre` 1 Yavru / 2 Genç / 3 Yetişkin, `kaynak` ham dosya); ölçek yok, jeton boyutu boyut sınıfından; scripts/katalog-f2-kadim.mjs `avatar` olarak bağlar. `kadim` (KATALOG-DEX-DENGE-HAZIRLIK): kadim yaratıklar, aynı biçim; `ortak` = görseli paylaşılan kaydın kimliği (ayrı dosya yok); `ayna`: kaynak yatay aynalandı (yan tabloda `yon: sol`). `ana` (BOSS-IMZA-GORSEL): üç ana boss (hex = Hex, Princeps Tenebrarum; tarvok = Dağezen Tarvok; mora = Al-İha Mora; adlar i18n `dex.pro.anaBoss`), `icBosluk` iç boşluk kipi (yok: yalnız kenardan; saf: kapalı alanda yalnız saf #FF00FF). Kontrol: harita/belgeler/BOSS-GORSEL-KONTROL.md.",
+  "olcek": {
+    "1": 0.25,
+    "2": 0.6,
+    "3": 1
+  },
+  "gorseller": {
+    "cim": {
+      "dosya": "boss/cim.webp",
+      "kademe": 1,
+      "cizgi": "ates",
+      "olcek": 0.25,
+      "boyut": [
+        504,
+        512
+      ],
+      "hamBoyut": [
+        1984,
+        2146
+      ],
+      "zemin": "#2f8052"
+    },
+    "cimbom": {
+      "dosya": "boss/cimbom.webp",
+      "kademe": 2,
+      "cizgi": "ates",
+      "olcek": 0.6,
+      "boyut": [
+        512,
+        455
+      ],
+      "hamBoyut": [
+        2120,
+        1984
+      ],
+      "zemin": "#fc05f7"
+    },
+    "cimbombom": {
+      "dosya": "boss/cimbombom.webp",
+      "kademe": 3,
+      "cizgi": "ates",
+      "olcek": 1,
+      "boyut": [
+        496,
+        512
+      ],
+      "hamBoyut": [
+        2048,
+        2048
+      ],
+      "zemin": "#fd01fd"
+    },
+    "doggie": {
+      "dosya": "boss/doggie.webp",
+      "kademe": 1,
+      "cizgi": "soguk",
+      "olcek": 0.25,
+      "boyut": [
+        499,
+        512
+      ],
+      "hamBoyut": [
+        1187,
+        1536
+      ],
+      "zemin": "#fc02f1"
+    },
+    "wolfie": {
+      "dosya": "boss/wolfie.webp",
+      "kademe": 2,
+      "cizgi": "soguk",
+      "olcek": 0.6,
+      "boyut": [
+        512,
+        466
+      ],
+      "hamBoyut": [
+        1583,
+        1536
+      ],
+      "zemin": "#fb03f1"
+    },
+    "wolfgang": {
+      "dosya": "boss/wolfgang.webp",
+      "kademe": 3,
+      "cizgi": "soguk",
+      "olcek": 1,
+      "boyut": [
+        512,
+        484
+      ],
+      "hamBoyut": [
+        2096,
+        2016
+      ],
+      "zemin": "#fb00fd"
+    },
+    "sparkle": {
+      "dosya": "boss/sparkle.webp",
+      "kademe": 1,
+      "cizgi": "yildirim",
+      "olcek": 0.25,
+      "boyut": [
+        512,
+        507
+      ],
+      "hamBoyut": [
+        1339,
+        1536
+      ],
+      "zemin": "#ea0ec1"
+    },
+    "thunderse": {
+      "dosya": "boss/thunderse.webp",
+      "kademe": 2,
+      "cizgi": "yildirim",
+      "olcek": 0.6,
+      "boyut": [
+        512,
+        506
+      ],
+      "hamBoyut": [
+        1471,
+        1536
+      ],
+      "zemin": "#e80fc1"
+    },
+    "stormer": {
+      "dosya": "boss/stormer.webp",
+      "kademe": 3,
+      "cizgi": "yildirim",
+      "olcek": 1,
+      "boyut": [
+        512,
+        512
+      ],
+      "hamBoyut": [
+        1330,
+        1251
+      ],
+      "zemin": "#fc00fc"
+    },
+    "twinkle": {
+      "dosya": "boss/twinkle.webp",
+      "kademe": 1,
+      "cizgi": "gurultu",
+      "olcek": 0.25,
+      "boyut": [
+        512,
+        479
+      ],
+      "hamBoyut": [
+        1306,
+        1792
+      ],
+      "zemin": "#fc00fb"
+    },
+    "gongi": {
+      "dosya": "boss/gongi.webp",
+      "kademe": 2,
+      "cizgi": "gurultu",
+      "olcek": 0.6,
+      "boyut": [
+        500,
+        512
+      ],
+      "hamBoyut": [
+        1402,
+        1792
+      ],
+      "zemin": "#fc03fb"
+    },
+    "gongar": {
+      "dosya": "boss/gongar.webp",
+      "kademe": 3,
+      "cizgi": "gurultu",
+      "olcek": 1,
+      "boyut": [
+        512,
+        494
+      ],
+      "hamBoyut": [
+        1359,
+        1251
+      ],
+      "zemin": "#fc00fc"
+    },
+    "hydrop": {
+      "dosya": "boss/hydrop.webp",
+      "kademe": 1,
+      "cizgi": "asit",
+      "olcek": 0.25,
+      "boyut": [
+        512,
+        484
+      ],
+      "hamBoyut": [
+        1322,
+        1536
+      ],
+      "zemin": "#fd01fd"
+    },
+    "hydras": {
+      "dosya": "boss/hydras.webp",
+      "kademe": 2,
+      "cizgi": "asit",
+      "olcek": 0.6,
+      "boyut": [
+        497,
+        512
+      ],
+      "hamBoyut": [
+        1532,
+        1536
+      ],
+      "zemin": "#fc03fc"
+    },
+    "hydraxe": {
+      "dosya": "boss/hydraxe.webp",
+      "kademe": 3,
+      "cizgi": "asit",
+      "olcek": 1,
+      "boyut": [
+        512,
+        511
+      ],
+      "hamBoyut": [
+        1511,
+        1472
+      ],
+      "zemin": "#f801fb"
+    },
+    "sporlet": {
+      "dosya": "boss/sporlet.webp",
+      "kademe": 1,
+      "cizgi": "zehir",
+      "olcek": 0.25,
+      "boyut": [
+        512,
+        355
+      ],
+      "hamBoyut": [
+        1492,
+        1536
+      ],
+      "zemin": "#fd01fd"
+    },
+    "mothcoon": {
+      "dosya": "boss/mothcoon.webp",
+      "kademe": 2,
+      "cizgi": "zehir",
+      "olcek": 0.6,
+      "boyut": [
+        363,
+        512
+      ],
+      "hamBoyut": [
+        1337,
+        1536
+      ],
+      "zemin": "#fc03fc"
+    },
+    "mothraq": {
+      "dosya": "boss/mothraq.webp",
+      "kademe": 3,
+      "cizgi": "zehir",
+      "olcek": 1,
+      "boyut": [
+        512,
+        484
+      ],
+      "hamBoyut": [
+        2016,
+        2142
+      ],
+      "zemin": "#fc02fd"
+    },
+    "lumbo": {
+      "dosya": "boss/lumbo.webp",
+      "kademe": 1,
+      "cizgi": "isilti",
+      "olcek": 0.25,
+      "boyut": [
+        458,
+        416
+      ],
+      "hamBoyut": [
+        2752,
+        1536
+      ],
+      "zemin": "#fb02fc"
+    },
+    "lighty": {
+      "dosya": "boss/lighty.webp",
+      "kademe": 2,
+      "cizgi": "isilti",
+      "olcek": 0.6,
+      "boyut": [
+        412,
+        441
+      ],
+      "hamBoyut": [
+        2752,
+        1536
+      ],
+      "zemin": "#fb02fd"
+    },
+    "lightaur": {
+      "dosya": "boss/lightaur.webp",
+      "kademe": 3,
+      "cizgi": "isilti",
+      "olcek": 1,
+      "boyut": [
+        491,
+        512
+      ],
+      "hamBoyut": [
+        1561,
+        1344
+      ],
+      "zemin": "#fc00fc"
+    },
+    "cerbit": {
+      "dosya": "boss/cerbit.webp",
+      "kademe": 1,
+      "cizgi": "nekrotik",
+      "olcek": 0.25,
+      "boyut": [
+        425,
+        512
+      ],
+      "hamBoyut": [
+        1312,
+        1536
+      ],
+      "zemin": "#fc00fd"
+    },
+    "cerbedo": {
+      "dosya": "boss/cerbedo.webp",
+      "kademe": 2,
+      "cizgi": "nekrotik",
+      "olcek": 0.6,
+      "boyut": [
+        477,
+        512
+      ],
+      "hamBoyut": [
+        1671,
+        1536
+      ],
+      "zemin": "#fe01fd"
+    },
+    "cerbones": {
+      "dosya": "boss/cerbones.webp",
+      "kademe": 3,
+      "cizgi": "nekrotik",
+      "olcek": 1,
+      "boyut": [
+        496,
+        512
+      ],
+      "hamBoyut": [
+        1610,
+        1344
+      ],
+      "zemin": "#fc03fc"
+    },
+    "mirit": {
+      "dosya": "boss/mirit.webp",
+      "kademe": 1,
+      "cizgi": "psisik",
+      "olcek": 0.25,
+      "boyut": [
+        380,
+        512
+      ],
+      "hamBoyut": [
+        941,
+        1248
+      ],
+      "zemin": "#fc01fc"
+    },
+    "mirath": {
+      "dosya": "boss/mirath.webp",
+      "kademe": 2,
+      "cizgi": "psisik",
+      "olcek": 0.6,
+      "boyut": [
+        295,
+        512
+      ],
+      "hamBoyut": [
+        1792,
+        2400
+      ],
+      "zemin": "#fb02fc"
+    },
+    "mirage": {
+      "dosya": "boss/mirage.webp",
+      "kademe": 3,
+      "cizgi": "psisik",
+      "olcek": 1,
+      "boyut": [
+        408,
+        512
+      ],
+      "hamBoyut": [
+        1792,
+        2400
+      ],
+      "zemin": "#fc01fc"
+    },
+    "kongcuk": {
+      "dosya": "boss/kongcuk.webp",
+      "kademe": 1,
+      "cizgi": "kuvvet",
+      "olcek": 0.25,
+      "boyut": [
+        396,
+        512
+      ],
+      "hamBoyut": [
+        1103,
+        1329
+      ],
+      "zemin": "#fb00fd"
+    },
+    "kongilla": {
+      "dosya": "boss/kongilla.webp",
+      "kademe": 2,
+      "cizgi": "kuvvet",
+      "olcek": 0.6,
+      "boyut": [
+        484,
+        512
+      ],
+      "hamBoyut": [
+        1499,
+        1689
+      ],
+      "zemin": "#fc01fe"
+    },
+    "kongark": {
+      "dosya": "boss/kongark.webp",
+      "kademe": 3,
+      "cizgi": "kuvvet",
+      "olcek": 1,
+      "boyut": [
+        512,
+        511
+      ],
+      "hamBoyut": [
+        2058,
+        2048
+      ],
+      "zemin": "#fd00fd"
+    }
+  },
+  "mucevher": {
+    "alphlet": {
+      "dosya": "boss/alphlet.webp",
+      "hat": "alpha",
+      "evre": 1,
+      "kaynak": "dragon-alpha-yavru.jpg",
+      "boyut": [
+        512,
+        402
+      ],
+      "hamBoyut": [
+        2048,
+        2048
+      ],
+      "zemin": "#42454c"
+    },
+    "alphyr": {
+      "dosya": "boss/alphyr.webp",
+      "hat": "alpha",
+      "evre": 2,
+      "kaynak": "dragon-alpha-genc.jpg",
+      "boyut": [
+        512,
+        394
+      ],
+      "hamBoyut": [
+        2048,
+        2048
+      ],
+      "zemin": "#45464a"
+    },
+    "alphadrake": {
+      "dosya": "boss/alphadrake.webp",
+      "hat": "alpha",
+      "evre": 3,
+      "kaynak": "dragon-alpha-adult-a.jpg",
+      "boyut": [
+        488,
+        512
+      ],
+      "hamBoyut": [
+        2048,
+        2048
+      ],
+      "zemin": "#43454c"
+    },
+    "omeglet": {
+      "dosya": "boss/omeglet.webp",
+      "hat": "omega",
+      "evre": 1,
+      "kaynak": "dragon-omega-yavru.jpg",
+      "boyut": [
+        512,
+        440
+      ],
+      "hamBoyut": [
+        2048,
+        2048
+      ],
+      "zemin": "#545354"
+    },
+    "omegyr": {
+      "dosya": "boss/omegyr.webp",
+      "hat": "omega",
+      "evre": 2,
+      "kaynak": "dragon-omega-genc.jpg",
+      "boyut": [
+        512,
+        469
+      ],
+      "hamBoyut": [
+        2048,
+        2048
+      ],
+      "zemin": "#4e4e4e"
+    },
+    "omegadrake": {
+      "dosya": "boss/omegadrake.webp",
+      "hat": "omega",
+      "evre": 3,
+      "kaynak": "dragon-omega-adult.jpg",
+      "boyut": [
+        512,
+        475
+      ],
+      "hamBoyut": [
+        2048,
+        2048
+      ],
+      "zemin": "#515051"
+    },
+    "deltlet": {
+      "dosya": "boss/deltlet.webp",
+      "hat": "delta",
+      "evre": 1,
+      "kaynak": "dragon-delta-yavru.jpg",
+      "boyut": [
+        512,
+        505
+      ],
+      "hamBoyut": [
+        2048,
+        2048
+      ],
+      "zemin": "#525151"
+    },
+    "deltyr": {
+      "dosya": "boss/deltyr.webp",
+      "hat": "delta",
+      "evre": 2,
+      "kaynak": "dragon-delta-genc.jpg",
+      "boyut": [
+        512,
+        498
+      ],
+      "hamBoyut": [
+        2048,
+        2048
+      ],
+      "zemin": "#4d4d4d"
+    },
+    "deltadrake": {
+      "dosya": "boss/deltadrake.webp",
+      "hat": "delta",
+      "evre": 3,
+      "kaynak": "dragon-delta-adult.jpg",
+      "boyut": [
+        512,
+        510
+      ],
+      "hamBoyut": [
+        2048,
+        2048
+      ],
+      "zemin": "#505050"
+    },
+    "sigmlet": {
+      "dosya": "boss/sigmlet.webp",
+      "hat": "sigma",
+      "evre": 1,
+      "kaynak": "dragon-sigma-yavru.jpg",
+      "boyut": [
+        512,
+        453
+      ],
+      "hamBoyut": [
+        2048,
+        2048
+      ],
+      "zemin": "#505050"
+    },
+    "sigmyr": {
+      "dosya": "boss/sigmyr.webp",
+      "hat": "sigma",
+      "evre": 2,
+      "kaynak": "dragon-sigma-genc.jpg",
+      "boyut": [
+        512,
+        473
+      ],
+      "hamBoyut": [
+        2048,
+        2048
+      ],
+      "zemin": "#4d4d4d"
+    },
+    "sigmadrake": {
+      "dosya": "boss/sigmadrake.webp",
+      "hat": "sigma",
+      "evre": 3,
+      "kaynak": "dragon-sigma-adult.jpg",
+      "boyut": [
+        512,
+        341
+      ],
+      "hamBoyut": [
+        2528,
+        1696
+      ],
+      "zemin": "#4c4c4b"
+    },
+    "gamlet": {
+      "dosya": "boss/gamlet.webp",
+      "hat": "gamma",
+      "evre": 1,
+      "kaynak": "dragon-gamma-yavru.jpg",
+      "boyut": [
+        512,
+        458
+      ],
+      "hamBoyut": [
+        2048,
+        2048
+      ],
+      "zemin": "#4f4e4f"
+    },
+    "gammyr": {
+      "dosya": "boss/gammyr.webp",
+      "hat": "gamma",
+      "evre": 2,
+      "kaynak": "dragon-gamma-genc.jpg",
+      "boyut": [
+        512,
+        483
+      ],
+      "hamBoyut": [
+        2048,
+        2048
+      ],
+      "zemin": "#525152"
+    },
+    "gammadrake": {
+      "dosya": "boss/gammadrake.webp",
+      "hat": "gamma",
+      "evre": 3,
+      "kaynak": "dragon-gamma-adult.jpg",
+      "boyut": [
+        512,
+        481
+      ],
+      "hamBoyut": [
+        2048,
+        2048
+      ],
+      "zemin": "#515151"
+    }
+  },
+  "kadim": {
+    "tutsak-dragon": {
+      "dosya": "boss/tutsak-dragon.webp",
+      "kaynak": "tutsak-dragon.jpg",
+      "boyut": [
+        512,
+        487
+      ],
+      "hamBoyut": [
+        2048,
+        2048
+      ],
+      "zemin": "#f200fe"
+    },
+    "dragon-of-hexonia-a": {
+      "dosya": "boss/dragon-of-hexonia-a.webp",
+      "kaynak": "dragon-of-hexonia-a.jpg",
+      "boyut": [
+        512,
+        309
+      ],
+      "hamBoyut": [
+        2720,
+        1568
+      ],
+      "zemin": "#fb03fd"
+    },
+    "dragon-of-hexonia-b": {
+      "dosya": "boss/dragon-of-hexonia-b.webp",
+      "kaynak": "dragon-of-hexonia-b.jpg",
+      "ayna": true,
+      "boyut": [
+        512,
+        309
+      ],
+      "hamBoyut": [
+        2624,
+        1632
+      ],
+      "zemin": "#fb02fc"
+    },
+    "kozmik-anka": {
+      "dosya": "boss/kozmik-anka.webp",
+      "kaynak": "kozmik-anka.jpg",
+      "boyut": [
+        512,
+        489
+      ],
+      "hamBoyut": [
+        2048,
+        2048
+      ],
+      "zemin": "#1fc624"
+    },
+    "kozmik-anka-savas": {
+      "dosya": "boss/kozmik-anka-savas.webp",
+      "kaynak": "kozmik-anka-savas.jpg",
+      "boyut": [
+        512,
+        297
+      ],
+      "hamBoyut": [
+        2752,
+        1536
+      ],
+      "zemin": "#14b91d"
+    },
+    "ocean-nightmare": {
+      "dosya": "boss/ocean-nightmare.webp",
+      "kaynak": "ocean-nightmare.jpg",
+      "boyut": [
+        512,
+        294
+      ],
+      "hamBoyut": [
+        2752,
+        1536
+      ],
+      "zemin": "#f802fc"
+    },
+    "titan-of-nightmare": {
+      "dosya": "boss/titan-of-nightmare.webp",
+      "kaynak": "titan-of-nightmare.jpg",
+      "boyut": [
+        512,
+        389
+      ],
+      "hamBoyut": [
+        2752,
+        1536
+      ],
+      "zemin": "#f802fc"
+    },
+    "ocean-nightmare-open-sea": {
+      "dosya": "boss/ocean-nightmare.webp",
+      "ortak": "ocean-nightmare"
+    }
+  },
+  "ana": {
+    "hex": {
+      "dosya": "boss/hex.webp",
+      "kaynak": "hex.jpg",
+      "icBosluk": "saf",
+      "boyut": [
+        511,
+        512
+      ],
+      "hamBoyut": [
+        2048,
+        2048
+      ],
+      "zemin": "#ea01fc"
+    },
+    "tarvok": {
+      "dosya": "boss/tarvok.webp",
+      "kaynak": "tarvok.jpg",
+      "icBosluk": "varsayilan",
+      "boyut": [
+        370,
+        512
+      ],
+      "hamBoyut": [
+        2048,
+        2048
+      ],
+      "zemin": "#fb01fd"
+    },
+    "mora": {
+      "dosya": "boss/mora.webp",
+      "kaynak": "mora.jpg",
+      "icBosluk": "saf+ton",
+      "boyut": [
+        377,
+        512
+      ],
+      "hamBoyut": [
+        2048,
+        2048
+      ],
+      "zemin": "#fd01fc"
+    }
+  }
+}

@@ -363,6 +363,8 @@ export interface SpellMechanics {
   m83?: Partial<SpellMechanics>;
   /** Gece kuyruğu Aşama 3 (kural sürümü 102, BUYU-TAM): SRD tam tarama düzeltmeleri (mekaniğin üstüne yazılır). */
   b102?: Partial<SpellMechanics>;
+  /** Görev KARAR104 (kural sürümü 104): bekleyen kararlar (Storm of Vengeance tur aşamaları); mekaniğin üstüne yazılır. */
+  k104?: Partial<SpellMechanics>;
   /** BUYU-TAM (102): çok hedefli iyileştirmede hedefler menzil içinde merkezli bu yarıçaplı kürede (Mass Cure Wounds 30 ft). */
   healSphereFt?: number;
   /** BUYU-TAM (102): büyünün menzili (ft) bu değerle değişir (Etherealness yukarı slot hedefleri "within 10 feet"). */
@@ -574,7 +576,27 @@ export interface SpellMechanics {
  * `turn` o turun sonuna dek, yoksa kalıcı Prone gibi), `dropConcentration`, `targets: enemies` (yalnızca büyücünün
  * düşmanları). `move`: sonraki turlarda alan taşınır (`spell_followup`; maliyet ve ft).
  */
+/**
+ * Görev KARAR104 (sürüm 104, A1 Storm of Vengeance): büyücünün sonraki turlarının başında alanın aşaması. `turn` 2 = yapımdan
+ * sonraki ilk tur başı; `through` varsa o tura dek her tur. Altındakilere save'li ya da save'siz hasar (`targets`: en çok bu kadar
+ * farklı yaratık, büyücünün düşmanlarından); `persist` aşamaya girilince büyü bitene dek alan kuralına eklenir.
+ */
+export interface ZoneStage {
+  turn: number;
+  through?: number;
+  save?: Ability;
+  damage: string;
+  damageType: string;
+  half?: boolean;
+  targets?: number;
+  persist?: Partial<Omit<ZoneSpec, 'stages' | 'castTrigger'>>;
+}
+
 export interface ZoneSpec {
+  /** Görev KARAR104 (sürüm 104): tur aşamaları (Storm of Vengeance); eski veride `true` yalnız işaretti (okunmaz). */
+  stages?: boolean | ZoneStage[];
+  /** Görev KARAR104 (sürüm 104): alandaki saldıranın ya da hedefin menzilli silah saldırısı yapılamaz (Storm of Vengeance 5–10. tur). */
+  noRangedWeapon?: boolean;
   /**
    * Mekanik matris B05 (sürüm 83+): yapım anı (`on: 'cast'`) tetiğinin farkları; alan kuralının üstüne yazılır. Wall of Thorns
    * yapımda Piercing (sonra Slashing), Storm of Vengeance yapımda CON save, 2d6 Thunder ve büyü süresince Deafened.
@@ -985,6 +1007,8 @@ export interface ItemEffects {
   saveBonus?: number;
   /** Zırhsız ve kalkansızken ek AC (Bracers of Defense gibi). */
   unarmoredAcBonus?: number;
+  /** Görev KATALOG-1 B: zırhsızken taban AC = bu + DEX (Mage Armor gibi; Unarmored Defense'le toplanmaz, yüksek olan; kalkan eklenir). */
+  unarmoredBase?: number;
   /** Skoru en az bu değere çeker (Gauntlets of Ogre Power gibi). */
   setAbility?: Partial<Record<Ability, number>>;
   /** Kuyruk 19: Armor +N (zırh giyiliyken) ve Shield +N (kalkan taşınırken). */
@@ -992,11 +1016,57 @@ export interface ItemEffects {
   shieldAcBonus?: number;
 }
 
+/**
+ * Görev KATALOG-1 (P0): özgün katalog eşyasının bir özelliği, PDF'teki metin ve sayılarla birebir. `durum` motorun bugünkü
+ * karşılığı (alt sınıf AS2 deseni): `calisir` veriden çalışır, `kismi` bir parçası çalışır, `planli`/`calismiyor` metin olarak
+ * kayıtta durur, savaşta etkisi yok. `not` hangi kancanın gerektiğini söyler.
+ */
+export type KatalogDurum = 'calisir' | 'kismi' | 'planli' | 'calismiyor';
+export interface KatalogOzellik { ad: string; metin: string; durum: KatalogDurum; not?: string }
+/** Görev KATALOG-1: özgün katalog eşyasının PDF'ten gelen bilgileri (Dungeondex prospektüsü ve oluşturucu için; savaş etkisi `Item` alanlarında). */
+export interface KatalogEsya {
+  /** Kaynak katalog ve sıra (`harita/belgeler/KATALOG-1-ENVANTER.md`): S1#1, S2#41, KY#3, ZK#5, GY#7, YT#9, TK#12, BOSS#… */
+  ref: string;
+  /** Türkçe ad (EN-AD `Item.name`). */
+  tr: string;
+  /** Görev BOSS-IMZA-GORSEL: değişmeden önceki EN ad (kayıt geçişi `data/esya-ad-degisim.json`). */
+  eskiAd?: string;
+  nadirlik: 'olagandisi' | 'nadir' | 'cokNadir' | 'efsanevi' | 'yadigar';
+  tur: 'silah' | 'zirh' | 'kalkan' | 'tuketilebilir' | 'aksesuar' | 'sihirli';
+  /** PDF başlığındaki sınıf/yuva ("Savaş silahı (yakın dövüş)", "başlık", "yüzük"…). */
+  yuva: string;
+  /** Uyum koşulu ("Büyücü", "Druid"); yoksa yalnız `Item.attunement`. */
+  uyumKosulu?: string;
+  /** GP; `null` = satılamaz / paha biçilemez. */
+  fiyatGp: number | null;
+  /** Bağlanan SRD silahı (`data/weapons.json` kimliği) ya da zırh adı; K11: SRD karşılığı yoksa en yakın SRD silahı. */
+  taban?: string;
+  /** K11: taban silahla istatistik farkı (motorda karşılığı yok; kanca). */
+  tabanFarki?: string;
+  hasar?: string;
+  ustalik?: string;
+  silahOzellikleri?: string[];
+  menzil?: string;
+  bonus?: string;
+  /** PDF "Ne işe yarar" paragrafı (birebir). */
+  ozet?: string;
+  ozellikler: KatalogOzellik[];
+  riskler?: string;
+  kimlerKullanamaz?: string;
+}
+
 export interface Item {
   /** Sabit kimlik (değişmez; Dungeondex vb. açıklamalar buna bağlanır). */
   id: string;
-  /** SRD 5.2.1 karşılığı: `<dosya>:<kimlik>` (data/srd/<dosya>.json). */
-  srd: string;
+  /**
+   * SRD 5.2.1 karşılığı: `<dosya>:<kimlik>` (data/srd/<dosya>.json). Görev KATALOG-1: özgün katalog eşyasında yok
+   * (`kaynak: 'katalog-1'`); sihirli eşya sorgusu `isMagicItem`.
+   */
+  srd?: string;
+  /** Görev KATALOG-1: SRD dışı özgün eşyanın kaynağı (`data/items-katalog.json`). */
+  kaynak?: 'katalog-1';
+  /** Görev KATALOG-1: PDF bilgileri (yalnız `kaynak: 'katalog-1'`). */
+  katalog?: KatalogEsya;
   name: string;
   attunement: boolean;
   /** Görev K5: ağırlık (lb); `weightApprox` SRD'de ağırlığı yazmayan eşyada varsayım (DECISIONS.md). */
@@ -1035,7 +1105,9 @@ export interface Item {
 export type ItemUse =
   | { kind: 'heal'; dice: string; action: 'bonus' | 'action'; reachFt: number }
   /** İçilen/uygulanan: kendine ya da 5 ft içindeki dosta süreli etki (iksirler, Antitoxin), geçici HP ya da hasar (Potion of Poison). */
-  | { kind: 'effect'; action: 'bonus' | 'action'; reachFt: number; rounds: number; effect?: Record<string, unknown>; tempHp?: string; damage?: string; damageType?: string; save?: { ability: 'con'; dc: number } }
+  | { kind: 'effect'; action: 'bonus' | 'action'; reachFt: number; rounds: number; effect?: Record<string, unknown>; tempHp?: string; damage?: string; damageType?: string; save?: { ability: 'con'; dc: number };
+    /** Görev SRD-TAMAMLAMA-1 (106+): bütün Exhaustion seviyelerini kaldırır (Potion of Vitality). */
+    cureExhaustion?: boolean }
   /** Fırlatılan (Attack eyleminde bir saldırının yerine): DEX save (DC 8 + DEX + PB ya da sabit), hasar, durum, yanma. */
   | { kind: 'throw'; rangeFt: number; save: 'dex' | 'str' | 'con'; dc?: number; damage?: string; damageType?: string; vs?: string[]; grants?: string[]; escapeDc?: number; burning?: string; radiusFt?: number }
   /** Silaha sürülen (Basic Poison): sonraki isabetlere ek hasar. */
@@ -1089,8 +1161,47 @@ export interface MonsterAttack {
 /** Yaratık boyutu (SRD 5.2.1): Tiny, Small, Medium, Large, Huge, Gargantuan. */
 export type CreatureSize = 'T' | 'S' | 'M' | 'L' | 'H' | 'G';
 
+/**
+ * Görev KATALOG-F0 (kural sürümü 107+): yarı can fazı (Faz 2) bloğu, canavar kaydında isteğe bağlı. Can ⌊maxHp × `esik`⌋'e
+ * inince komut sonunda bir kez (`phase_changed`). Doğrulama `src/rules/faz2Schema.ts`; tasarım harita/belgeler/KATALOG-F-TASARIM.md §3.
+ */
+export interface Faz2Block {
+  /** Eşik (0–1, varsayılan 0,5). */
+  esik?: number;
+  /** Geçici HP: sabit ya da zar ("4d10"); tetikte bir kez atılır. */
+  geciciCan?: number | string;
+  /** AC değişimi. */
+  ac?: number;
+  /** Saldırı zarına ek: sabit ("2") ya da zar ("1d4"). */
+  saldiri?: number | string;
+  /** İsabet başına ek hasar: sabit ya da zar; türü `hasarTuru` (yoksa saldırının türü). */
+  hasar?: number | string;
+  hasarTuru?: string;
+  direncEkle?: string[]; direncKaldir?: string[];
+  zayiflikEkle?: string[]; zayiflikKaldir?: string[];
+  bagisiklikEkle?: string[]; bagisiklikKaldir?: string[];
+  /** Recharge'lı saldırı ve yetenekler hemen dolar. */
+  nefesDoldur?: boolean;
+  /** Recharge'lı alan saldırılarının boy çarpanı (koni/çizgi uzunluğu, küre/yayılım yarıçapı; 5 ft'e aşağı). */
+  nefesAlan?: number;
+  /** Tur başına ek efsanevi eylem hakkı. */
+  efsaneviEk?: number;
+  /** Günlük ve kart metni. */
+  not?: { tr: string; en: string };
+}
+
 export interface Monster {
   id: string;
+  /** Görev KATALOG-F0: yarı can fazı (107+). */
+  faz2?: Faz2Block;
+  /**
+   * KATALOG-1 F: özgün katalog canavarı (`data/bosslar-muhur.json`; SRD tablosu `canavar-turleri.json`/`yuzme-hizi.json` dışında):
+   * yaratık türü ve yüzme hızı (ft) kendi kaydında; saldırı ekleri `riders` (anahtar saldırı adı, `attack-riders.json` biçimi).
+   */
+  creatureType?: string;
+  swim?: number;
+  kaynak?: string;
+  riders?: Record<string, unknown>;
   name: string;
   /** KAPSAM103 (kural sürümü 103+): SRD stat bloğundaki "Initiative +X" (`scripts/srd-canavar.mjs`; yoksa DEX değiştiricisi). */
   initiative?: number;
@@ -1107,6 +1218,8 @@ export interface Monster {
   fly?: number;
   /** `public/` altındaki jeton resmi; verilmezse `monsters/<id>.webp` (uyurken `<id>-uyku.webp`). */
   avatar?: string;
+  /** MUHUR-OLCEK: jetonun görsel ölçeği (boyut sınıfı yerine; `data/bosslar-muhur.json`, Mühür Ruhu kademe ölçeği). Yalnız görünüm. */
+  jetonOlcek?: number;
   abilities: Record<Ability, number>;
   /** Modifier'dan farklı olan save bonusları (stat bloğundaki SAVE sütunu). */
   saves?: Partial<Record<Ability, number>>;

@@ -4,7 +4,10 @@
  * (Volkan `lairEruption`): tur başında (inisiyatif 20) lav püskürmesi. Uçan boss yapay zekâsı `ai.ts`'te
  * (`bossFlightMove`). Hepsi Game Master anahtarı; eski savaşlar (sürüm < 11) birebir aynı.
  */
+import { k109Legendary } from './katalog109Data';
+import { k109LegendaryEvents } from './katalog109Leg';
 import { forcedMove, MOTION_VERSION } from './motion';
+import { dropEvents, handsOn, heldWeapons } from './heldItems';
 import { ruleVersion } from './ruleVersion';
 import data from '../../data/efsanevi.json';
 import { distance, sameHex, type Offset } from '../rules/hex';
@@ -34,7 +37,13 @@ import { formMonsterId } from './shapeMonsterCore';
 export { registerLegendaryCaster } from './castHook';
 
 export interface LegendaryAction {
-  id: string; tr: string; en: string; kind: 'strike' | 'rays' | 'command' | 'spell' | 'save' | 'teleport' | 'buff' | 'quake' | 'drain';
+  id: string; tr: string; en: string; kind: 'strike' | 'rays' | 'command' | 'spell' | 'save' | 'teleport' | 'buff' | 'quake' | 'drain'
+    /** Görev KATALOG-GUC-TAM (109; yalnız `data/katalog-gucler.json` eklemeleri): dost iyileştirme + durum silme, mühür, çekme. */
+    | 'heal' | 'seal' | 'pull';
+  /** Görev KATALOG-GUC-TAM (109): ışın hedefi en uzaktaki (`far`); save etkisinin süresi tur (`rounds`); silinen durumlar; çekme ft; taşıması gereken eşya. */
+  target?: 'far'; rounds?: number; cleanse?: string[]; pullFt?: number; needsItem?: string[];
+  /** GECE-KATALOG-KALAN (110): save eyleminde başarısız hedef bossa doğru N ft çekilir ve elindeki silahları düşürür. */
+  pull?: number; dropHeld?: boolean;
   /** Kuyruk 19 (SRD Legendary Actions; `scripts/k19-efsanevi.mjs`): ikinci saldırı seçeneği, ışınlanıp vuruş (Arcane Prowl), fırsat saldırısız yürüyüş. */
   alt?: string; teleportFt?: number; noOA?: boolean;
   /** Büyü (Spellcasting'den; seviye, DC, kendine, ardından yarım uçuş). */
@@ -67,12 +76,17 @@ export function legendaryOf(state: BattleState, c: Combatant): LegendarySpec | n
     const spec = DATA.monsters[id] as LegendarySpec;
     if (spec.k19 && !globalRule(state, 'srdK19')) return null;
     // KAPSAM103: sürümlü eylemler (Weight of Years 103+) eski savaşta yok.
-    return spec.actions.some((a) => a.surum) ? { ...spec, actions: spec.actions.filter((a) => !a.surum || ruleVersion(state) >= a.surum) } : spec;
+    const spec2 = spec.actions.some((a) => a.surum) ? { ...spec, actions: spec.actions.filter((a) => !a.surum || ruleVersion(state) >= a.surum) } : spec;
+    // Görev KATALOG-GUC-TAM (109+): katalog efsanevi yamaları ve eklemeleri.
+    const acts = k109Legendary(state, id, spec2.actions);
+    return acts === spec2.actions ? spec2 : { ...spec2, actions: acts };
   }
   if (state.map?.dragon?.id === c.id) return DATA.yuva;
   return null;
 }
-export const legendaryLeft = (c: Combatant, spec: LegendarySpec): number => c.legendaryLeft ?? spec.uses;
+/** Görev KATALOG-F0 (107+): tur başına hak = veri + Faz 2'nin ek hakkı (`legendaryExtra`). */
+export const legendaryUses = (c: Combatant, spec: LegendarySpec): number => spec.uses + (c.legendaryExtra ?? 0);
+export const legendaryLeft = (c: Combatant, spec: LegendarySpec): number => c.legendaryLeft ?? legendaryUses(c, spec);
 
 const awake = (c: Combatant) => c.hp > 0 && c.life !== 'dead' && !c.asleep && !c.unaware && !c.summon?.gone && !!c.pos && !isIncapacitated(c.conditions);
 const foesOf = (s: BattleState, c: Combatant) =>
@@ -93,7 +107,7 @@ export function legendaryRefreshEvents(state: BattleState, actorId: string): Bat
   const c = state.combatants[actorId];
   const spec = c ? legendaryOf(state, c) : null;
   if (!c || !spec || (c.legendaryLeft === undefined && !c.legendaryUsed?.length)) return [];
-  return [{ type: 'legendary_refresh', actorId, left: spec.uses }];
+  return [{ type: 'legendary_refresh', actorId, left: legendaryUses(c, spec) }];
 }
 
 /** Işın: büyü saldırısı (d20 + bonus, AC'ye karşı), isabette ateş hasarı. */
@@ -133,11 +147,14 @@ export function legendaryEvents(state: BattleState, endedId: string, rng: Rng): 
     let used: LegendaryAction | null = null;
     // Kuyruk 19: koruyucu eylem (Shimmering Shield) yalnızca yarı HP'nin altındaki dost varken ve önce denenir.
     const hurt = Object.values(cur.combatants).some((c) => c.side === b.side && c.hp > 0 && c.hp < c.maxHp / 2);
-    const order = spec.actions.filter((a) => a.kind !== 'buff' || hurt).sort((x, y) => Number(y.kind === 'buff') - Number(x.kind === 'buff'));
+    // Görev KATALOG-GUC-TAM (109+; Faz 2): öne çıkan efsanevi eylem önce denenir (`k109.legendFirst`).
+    const first = b.effects?.find((e) => e.k109?.legendFirst)?.k109?.legendFirst;
+    const order = spec.actions.filter((a) => a.kind !== 'buff' || hurt).sort((x, y) => Number(y.kind === 'buff') - Number(x.kind === 'buff') || Number(y.id === first) - Number(x.id === first));
     for (const a of order) {
       if (a.oncePerTurn && b.legendaryUsed?.includes(a.id)) continue;
       if (a.kind === 'rays') {
-        const t = foes.find((f) => distance(f.pos as Offset, b.pos as Offset) * 5 <= (a.rangeFt ?? 120) && canSee(cur, b, f));
+        const pool = a.target === 'far' ? [...foes].reverse() : foes;
+        const t = pool.find((f) => distance(f.pos as Offset, b.pos as Offset) * 5 <= (a.rangeFt ?? 120) && canSee(cur, b, f));
         if (!t) continue;
         done = rayEvents(cur, b, a, t, rng); used = a; break;
       }
@@ -337,6 +354,7 @@ export function k19Legendary(s: BattleState, b: Combatant, a: LegendaryAction, f
     }
     return out.length > moved.length ? out : [];
   }
+  if (a.kind === 'heal' || a.kind === 'seal' || a.kind === 'pull') return k109LegendaryEvents(s, b, a, foes, rng);
   if (a.kind === 'drain') {
     // Psychic Drain: Charmed ya da Grappled bir yaratık varsa 1d10 HP (Consume Memories).
     const has = Object.values(s.combatants).some((c) => c.side !== b.side && c.hp > 0 && (a.needs ?? []).some((n) => c.conditions.includes(n)));
@@ -419,13 +437,20 @@ export function legendarySave(s: BattleState, b: Combatant, a: LegendaryAction, 
     const t = s.combatants[e.targetId];
     if (!t || (a.skipTypes ?? []).includes(t.creatureType ?? '')) continue;
     if ((e.targetHpAfter ?? 1) <= 0) continue;
-    const until = a.minute ? s.round + 10 : s.round + 1;
+    const until = a.rounds ? s.round + a.rounds : a.minute ? s.round + 10 : s.round + 1;
     const fx: Partial<ActiveEffect> = { ...(a.effect ?? {}) };
     if (a.conditions?.length) fx.grants = a.conditions;
     if (a.banish) fx.banished = true as never;
     if (Object.keys(fx).length) out.push({ type: 'effect_added', targetId: t.id, effect: { id: `leg:${b.id}:${a.id}:${t.id}`, name: a.tr, sourceId: b.id, until, ...fx } as ActiveEffect });
     if (a.exhaustion) out.push({ type: 'exhaustion_changed', targetId: t.id, level: Math.min(6, (t.exhaustion ?? 0) + a.exhaustion), reason: a.tr });
     if (a.push && t.pos && b.pos) out.push(...pushAway(applyEvents(s, out), b, t, Math.floor(a.push / 5), rng));
+    // GECE-KATALOG-KALAN (110; yalnız `data/katalog-gucler.json` `s110` efsanevi eklemesi): başarısızda bossa doğru çekme ve
+    // elde tutulan silahları düşürme (Titan Dream Call; el modeli açıkken).
+    if (a.pull && t.pos && b.pos) out.push(...forcedMove(applyEvents(s, out), t.id, 'pull', a.pull, b.id, rng, { origin: b.pos }));
+    if (a.dropHeld && handsOn(s)) {
+      let st = applyEvents(s, out);
+      for (const w of heldWeapons(st.combatants[t.id] as Combatant)) { const evs = dropEvents(st, st.combatants[t.id] as Combatant, w, `${a.tr}: silahı düştü`, true); out.push(...evs); st = applyEvents(st, evs); }
+    }
   }
   if (a.moveAfter === 'full') out.push(...pounceMove({ ...applyEvents(s, out), combatants: { ...applyEvents(s, out).combatants, [b.id]: { ...b, movementUsed: -speedHexes(b) } } }, b, foes, rng));
   return out;

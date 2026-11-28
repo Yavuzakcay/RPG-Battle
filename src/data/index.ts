@@ -1,3 +1,4 @@
+import { setSocketImpl } from '../rules/socketHook';
 import racesJson from '../../data/races.json';
 import classesJson from '../../data/classes.json';
 import armorJson from '../../data/armor.json';
@@ -7,6 +8,7 @@ import environmentsJson from '../../data/environments.json';
 import spellSlotsJson from '../../data/spell-slots.json';
 import conditionsJson from '../../data/conditions.json';
 import { betimlemeOf, descriptionShown, type Lang, type SpellDescriptions } from './betimleme';
+import { setMcImpl } from '../rules/mcHook';
 import type {
   Armor, CharacterClass, ClassMechanics, ClassProgression, ConditionList, Environment, Item, Monster, Race, Spell, SpellSlotTables, SrdFeat, SrdMastery, SrdWeapon, SubclassDef, Weapon,
 } from './types';
@@ -27,12 +29,25 @@ export const weapons = weaponsJson as Weapon[];
  */
 export const spells: Spell[] = [];
 export const items = itemsJson as Item[];
+/**
+ * Görev KATALOG-1: sihirli eşya mı (SRD büyülü eşya kaydı ya da özgün katalog eşyası). `Item.srd` artık isteğe bağlı;
+ * `srd.startsWith('magic-items')` yerine bu sorgu kullanılır.
+ */
+export const isMagicItem = (i: Pick<Item, 'srd' | 'kaynak'>): boolean => !!i.srd?.startsWith('magic-items') || i.kaynak === 'katalog-1';
 export const environments = environmentsJson as Environment[];
 /**
  * Canavarlar (330 kayıt, ~480 KB) açılışta yüklenmez: `loadMonsters()` dinamik import ile doldurur.
  * Liste aynı dizi nesnesidir (yüklenince içi dolar); yüklenmeden `getMonster` "yüklenmedi" hatası verir.
  */
 export const monsters: Monster[] = [];
+/** KATALOG-1 F: özgün katalog canavarları (Mühür Ruhu bossları ve evrimleri; `data/bosslar-muhur.json`), `loadMonsters` doldurur. */
+export const katalogMonsters: Monster[] = [];
+/** KATALOG-F2: Kadim Yaratıklar ve mücevher ejderhaları (`data/canavarlar-kadim.json`), `katalogMonsters` içinde `kaynak: katalog-f2`. */
+export const KADIM_KAYNAK = 'katalog-f2';
+export const kadimMonsters = (): Monster[] => katalogMonsters.filter((m) => m.kaynak === KADIM_KAYNAK);
+/** KATALOG-1 F: Mühür Ruhu kayıtlarının `kaynak` değeri (`data/bosslar-muhur.json`); Dungeondex'te görünür (KATALOG-DEX-DENGE-HAZIRLIK). */
+export const MUHUR_KAYNAK = 'katalog-1';
+export const muhurMonsters = (): Monster[] => katalogMonsters.filter((m) => m.kaynak === MUHUR_KAYNAK);
 /**
  * Canavar saldırı ek etkileri (`data/attack-riders.json`, battle/riders.ts okur). Yalnızca canavarlarla
  * birlikte gerekir; aynı tembel yüklemede doldurulur.
@@ -43,10 +58,18 @@ export const monsterSpells: Record<string, unknown> = {};
 let monstersLoading: Promise<Monster[]> | null = null;
 export const monstersLoaded = () => monsters.length > 0;
 export function loadMonsters(): Promise<Monster[]> {
-  monstersLoading ??= Promise.all([import('../../data/monsters.json'), import('../../data/attack-riders.json'), import('../../data/canavar-buyuleri.json')]).then(([m, r, sp]) => {
+  monstersLoading ??= Promise.all([import('../../data/monsters.json'), import('../../data/attack-riders.json'), import('../../data/canavar-buyuleri.json'), import('../../data/bosslar-muhur.json'),
+    import('../../data/canavarlar-kadim.json')]).then(([m, r, sp, k, kd]) => {
     if (monsters.length === 0) monsters.push(...(m.default as Monster[]));
     Object.assign(monsterSpells, sp.default);
     Object.assign(attackRiders, (r.default as { attacks: Record<string, unknown> }).attacks);
+    // KATALOG-1 F: Mühür Ruhu katalog canavarları ayrı dizide (SRD listesi 330 kalır); saldırı ekleri ortak tabloya.
+    // KATALOG-F2: Kadim Yaratıklar ve mücevher ejderhaları da aynı dizide (`data/canavarlar-kadim.json`, `kaynak: katalog-f2`).
+    if (katalogMonsters.length === 0) {
+      const list = [...(k.default as unknown as { canavarlar: Monster[] }).canavarlar, ...(kd.default as unknown as { canavarlar: Monster[] }).canavarlar];
+      katalogMonsters.push(...list);
+      for (const c of list) for (const [atk, spec] of Object.entries(c.riders ?? {})) attackRiders[`${c.id}:${atk}`] = spec;
+    }
     return monsters;
   });
   return monstersLoading;
@@ -75,8 +98,9 @@ export const spellDescriptionShown = (id: string, lang: Lang): string | undefine
  */
 /** `buyuSecenek`: büyü seçeneğinin Game Master notu (anahtar `<büyü kimliği>/<seçenek>`; Control Water, sürüm 84). */
 /** `canavar`: Kuyruk A İş 4, canavar özellik/eylemi (anahtar `<canavar>/<tür>:<ad-slug>`, liste `data/canavar-ozellik.json`). */
-export type AciklamaTuru = 'buyu' | 'esya' | 'tur' | 'yetenek' | 'altsinif' | 'invocation' | 'buyuSecenek' | 'durum' | 'canavar';
-export const trDescriptions: Record<AciklamaTuru, Record<string, string>> = { buyu: {}, esya: {}, tur: {}, yetenek: {}, altsinif: {}, invocation: {}, buyuSecenek: {}, durum: {}, canavar: {} };
+/** `muhurTasi`: Görev MUHUR-TASI-PROSPEKTUS, Mühür taşının Dungeondex bilgi paragrafı (kimlik = eşya kimliği; yalnız Dungeondex prospektüsü). */
+export type AciklamaTuru = 'buyu' | 'esya' | 'tur' | 'yetenek' | 'altsinif' | 'invocation' | 'buyuSecenek' | 'durum' | 'canavar' | 'muhurTasi';
+export const trDescriptions: Record<AciklamaTuru, Record<string, string>> = { buyu: {}, esya: {}, tur: {}, yetenek: {}, altsinif: {}, invocation: {}, buyuSecenek: {}, durum: {}, canavar: {}, muhurTasi: {} };
 export const trAciklama = (tur: AciklamaTuru, id: string): string | undefined => trDescriptions[tur][id];
 /**
  * Paket (Serüven öncesi): canavar açıklamaları (≈215 kB) `data/aciklamalar-tr-canavar.json` ayrı tembel parçada; yalnız Dungeondex
@@ -94,7 +118,7 @@ export function loadMonsterDescriptions(): Promise<void> {
  * `node scripts/en-aciklama-uret.mjs`). `loadClassData` tembel parçayla doldurur; canavar özellikleri ayrı dosyada
  * (`data/aciklamalar-en-canavar.json`), yalnız Dungeondex `loadEnMonsterDescriptions` ile yükler. Kayıt yoksa undefined.
  */
-export const enDescriptions: Record<AciklamaTuru, Record<string, string>> = { buyu: {}, esya: {}, tur: {}, yetenek: {}, altsinif: {}, invocation: {}, buyuSecenek: {}, durum: {}, canavar: {} };
+export const enDescriptions: Record<AciklamaTuru, Record<string, string>> = { buyu: {}, esya: {}, tur: {}, yetenek: {}, altsinif: {}, invocation: {}, buyuSecenek: {}, durum: {}, canavar: {}, muhurTasi: {} };
 export const enAciklama = (tur: AciklamaTuru, id: string): string | undefined => enDescriptions[tur][id];
 /** Dile göre açıklama: tr → Türkçe, en → İngilizce (yoksa undefined; "yalnız Türkçe" notu arayüzün işi). */
 export const aciklamaOf = (tur: AciklamaTuru, id: string, lang: Lang): string | undefined => (lang === 'en' ? enAciklama(tur, id) : trAciklama(tur, id));
@@ -113,8 +137,14 @@ export function loadClassData(): Promise<void> {
     import('../../data/srd/weapons.json'), import('../../data/subclasses.json'), import('../../data/spells-45.json'),
     import('../../data/items-srd.json'), import('../../data/spells-69.json'), import('../../data/karadul.json'), import('../../data/imza.json'),
     import('../../data/spells.json'), import('../../data/buyu-betimleme.json'), import('../../data/aciklamalar-tr.json'),
-    import('../../data/aciklamalar-en.json'),
-  ]).then(([p, m, f, w, sc, s45, isrd, s69, kd, imza, s03, bet, atr, aen]) => {
+    import('../../data/aciklamalar-en.json'), import('../../data/items-katalog.json'),
+    // Görev MC3: çoklu sınıf hesapları ve `data/cok-sinif.json` tembel parçada (ana parça sınırı); tek sınıflı yol çağırmaz.
+    import('../rules/mcImpl'),
+    // Görev KATALOG-GUC-TAM D: mühür taşı yuva kuralı (tembel parça).
+    import('../rules/sockets'),
+  ]).then(([p, m, f, w, sc, s45, isrd, s69, kd, imza, s03, bet, atr, aen, ikat, mci, sock]) => {
+    setMcImpl(mci.MC_IMPL);
+    setSocketImpl({ isStone: sock.isStone, socketItemNames: sock.socketItemNames });
     if (classDataLoaded()) return;
     // Kuyruk B2: büyü betimlemeleri (yalnız görünüm; ana parçaya girmez, sınıf verisiyle tembel gelir).
     const { _aciklama: _a, ...descriptions } = bet.default as unknown as SpellDescriptions & { _aciklama?: unknown };
@@ -128,6 +158,9 @@ export function loadClassData(): Promise<void> {
     // Kuyruk 19 (görev 7): SRD'nin geri kalan eşyaları (ana parça sınırı; oluşturucu ve savaştan önce yüklenir).
     const moreItems = (isrd.default as unknown as Item[]).filter((x) => !items.some((y) => y.id === x.id));
     items.push(...moreItems);
+    // Görev KATALOG-1: Dice & Hex özgün eşya kataloğu (SRD dışı; `kaynak: 'katalog-1'`, PDF birebir; tembel, ana parçaya girmez).
+    const katalog = ((ikat.default as unknown as { esyalar: Item[] }).esyalar ?? []).filter((x) => !items.some((y) => y.id === x.id));
+    items.push(...katalog);
     // Kuyruk 40: 4.–5. seviye büyüler (yalnızca 7+ seviye karakterler; ana parça sınırı) sınıf verisiyle gelir.
     // Kuyruk 19 (görev 3): 6.–9. seviye büyüler (`data/spells-69.json`, scripts/k19-buyu-69.py).
     // Kuyruk K57: 0–3. seviye büyüler önce (sıra eskisi gibi: 0–3, 4–5, 6–9).
@@ -168,5 +201,5 @@ export const getClass = (id: string) => byId(classes, id, 'Sınıf');
 export const getEnvironment = (id: string) => byId(environments, id, 'Ortam');
 export const getMonster = (id: string) => {
   if (!monstersLoaded()) throw new Error('Canavar verisi henüz yüklenmedi (önce loadMonsters).');
-  return byId(monsters, id, 'Canavar');
+  return katalogMonsters.find((m) => m.id === id) ?? byId(monsters, id, 'Canavar');
 };

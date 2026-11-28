@@ -9,6 +9,11 @@
  * - Land's Aid (`landsAid` etkisi): 60 ft içinde 10 ft küre, seçilen yaratıklar CON save, Necrotic; bir dost iyileşir.
  * Saf.
  */
+import { featureLevel } from './classLevel';
+import { karar104On } from './karar104Surum';
+import { srd106On } from './srd106Surum';
+import { applyEvents } from './reduce';
+import { askChoice, askPicks } from '../rules/choice';
 import { b94On } from './b94Surum';
 import { healRoll } from './healMax';
 import { globalRule } from './ruleControl';
@@ -146,10 +151,10 @@ export function wildShapeProblem(state: BattleState, actor: Combatant, form: str
   if (form === undefined) return actor.shape ? null : 'Biçimde değilsin.';
   if (isIncapacitated(actor.conditions)) return 'Incapacitated iken biçim değiştirilemez.';
   if (f.resource && resourceLeft(actor, f.resource) <= 0) return `${f.name}: kullanım kalmadı.`;
-  const m = eligibleForms(monsters, f, actor.level, state.kuralSurumu ?? 1).find((x) => x.id === form);
+  const m = eligibleForms(monsters, f, featureLevel(actor, f.key), state.kuralSurumu ?? 1).find((x) => x.id === form);
   if (!m) return 'Bu biçim bu seviyede alınamaz.';
   // Kural sürümü 87: seviyede artık alınamayan ya da Beast olmayan seçili biçimler yok sayılır (kayıtta kalır).
-  const known = ws87On(state) ? validKnownForms(actor.wildShapeForms, f, actor.level, state.kuralSurumu ?? 1) : actor.wildShapeForms ?? [];
+  const known = ws87On(state) ? validKnownForms(actor.wildShapeForms, f, featureLevel(actor, f.key), state.kuralSurumu ?? 1) : actor.wildShapeForms ?? [];
   if (known.length && !known.includes(form)) return 'Bu biçim bilinen biçimlerin arasında değil.';
   return null;
 }
@@ -169,7 +174,7 @@ export function executeWildShape(state: BattleState, actor: Combatant, form: str
   const events: BattleEvent[] = [];
   if (f.resource) events.push({ type: 'feature_used', actorId: actor.id, feature: f.resource, remaining: resourceLeft(actor, f.resource) - 1 });
   events.push({ type: 'shape_changed', actorId: actor.id, stats });
-  events.push({ type: 'temp_hp', targetId: actor.id, amount: actor.level, label: f.name });
+  events.push({ type: 'temp_hp', targetId: actor.id, amount: featureLevel(actor, f.key), label: f.name });
   return finish(state, events);
 }
 
@@ -233,14 +238,17 @@ export function executeLandsAid(state: BattleState, actor: Combatant, f: UsableF
   if (why) return fail(why);
   const e = f.effect;
   if (e.kind !== 'landsAid') return fail('Land\'s Aid yok.');
-  const n = Object.entries(e.dice).filter(([l]) => actor.level >= Number(l)).reduce((m, [, v]) => Math.max(m, v), 0);
+  const n = Object.entries(e.dice).filter(([l]) => featureLevel(actor, f.key) >= Number(l)).reduce((m, [, v]) => Math.max(m, v), 0);
   const inside = (c: Combatant) => !state.map || (!!to && !!c.pos && distance(c.pos, to) * 5 <= e.radiusFt);
   const living = Object.values(state.combatants).filter((c) => c.hp > 0 && !c.civilian && !c.summon?.gone && inside(c));
   const events: BattleEvent[] = [];
   if (f.resource) events.push({ type: 'feature_used', actorId: actor.id, feature: f.resource, remaining: resourceLeft(actor, f.resource) - 1 });
   events.push({ type: 'spell_cast', actorId: actor.id, targetId: null, label: f.name, slotLevel: null, note: `10 ft küre, ${n}d6` });
   const dmg = rollDice(`${n}d6`, rollTag(rng, { kind: 'damage', by: actor.id }));
-  for (const t of living.filter((c) => c.side !== actor.side)) {
+  // Görev KARAR104 (A5, 104+; SRD "each creature of your choice"): save atacaklar sırayla sorulur; öneri düşmanlar (eski davranış).
+  const foes = living.filter((c) => c.side !== actor.side);
+  const picked = karar104On(state) ? new Set(askPicks(rng, { actorId: actor.id, label: `${f.name}: hedef`, options: living.map((c) => ({ id: c.id, label: c.name })), suggested: foes.map((c) => c.id), max: living.length })) : null;
+  for (const t of picked ? living.filter((c) => picked.has(c.id)) : foes) {
     const save = resolveSave({ extra: saveDice(t, 'con'), modifier: t.saves.con, dc: actor.spellSaveDc ?? 0, mode: saveMode('normal', t, 'con') }, rollTag(rng, { by: t.id }));
     const raw = save.success ? halfDamage(dmg.total) : dmg.total;
     const adj = adjustDamage(raw, 'necrotic', t);
@@ -253,7 +261,15 @@ export function executeLandsAid(state: BattleState, actor: Combatant, f: UsableF
   // Görev B94 (sürüm 94+, SRD 5.2.1 s. 46 "One creature of your choice in that area regains HP"): 0 HP'deki (ölmemiş) dost da
   // iyileşir ve ayağa kalkar; en yaralı (0 HP önce).
   const healable = b94On(state) ? Object.values(state.combatants).filter((c) => c.hp <= 0 && c.life !== 'dead' && !c.civilian && !c.summon?.gone && inside(c)) : [];
-  const ally = [...living, ...healable].filter((c) => c.side === actor.side && c.hp < c.maxHp).sort((a, b) => a.hp / a.maxHp - b.hp / b.maxHp)[0];
+  // Görev SRD-TAMAMLAMA-1 (106+; SRD 5.2.1 s. 46): iyileşme hasardan sonra; adaylar ve iyileşen can bu eylemin hasarından
+  // sonraki durumdan (hasarla ölen aday değil). 105 ve altı: eylem öncesi can (aynı yaratık hem hasar alıp hem iyileşirse hasar silinirdi).
+  const after = srd106On(state) ? applyEvents(state, events) : state;
+  const pool = [...living, ...healable].map((c) => after.combatants[c.id] ?? c).filter((c) => c.life !== 'dead');
+  const ally0 = pool.filter((c) => c.side === actor.side && c.hp < c.maxHp).sort((a, b) => a.hp / a.maxHp - b.hp / b.maxHp)[0];
+  // Görev KARAR104 (A5, 104+; "One creature of your choice in that area regains HP"): iyileşecek sorulur; öneri en yaralı dost.
+  const healCands = pool.filter((c) => c.hp < c.maxHp);
+  const healId = karar104On(state) ? askChoice(rng, { actorId: actor.id, label: `${f.name}: iyileşecek`, options: healCands.map((c) => ({ id: c.id, label: c.name })), suggested: ally0?.id ?? null }) : ally0?.id;
+  const ally = healCands.find((c) => c.id === healId);
   if (ally) {
     const heal = healRoll(state, ally, `${n}d6`, rng, actor.id);
     const after = applyHealing(ally.hp, ally.maxHp, heal);
@@ -272,9 +288,9 @@ export function evergreenEvents(c: Combatant): BattleEvent[] {
 /** Savaşta seçilebilen biçimler: bilinen biçimler (karakterde seçildiyse) ya da uygun olanlardan en yüksek CR'li ilk N. */
 export function availableForms(monsters: Monster[], c: Combatant, v?: number): Monster[] {
   const f = wildShapeFeature(c);
-  const lim = f ? shapeLimits(f, c.level) : null;
+  const lim = f ? shapeLimits(f, featureLevel(c, f.key)) : null;
   if (!f || !lim) return [];
-  const all = eligibleForms(monsters, f, c.level, v);
+  const all = eligibleForms(monsters, f, featureLevel(c, f.key), v);
   // Kural sürümü 87: geçersiz seçili biçimler sayılmaz; geçerli seçim kalmadıysa seçimsiz gibi en güçlüleri.
   const chosen = all.filter((m) => c.wildShapeForms?.includes(m.id));
   if (c.wildShapeForms?.length && (chosen.length || (v ?? CURRENT_RULES) < WS87_VERSION)) return chosen;

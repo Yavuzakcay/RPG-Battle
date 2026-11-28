@@ -4,7 +4,7 @@
  * sütun (liste ya da kart), geniş ekranda iki sütun (liste + kart).
  */
 import { useEffect, useMemo, useState } from 'react';
-import { loadMonsters, monsters } from '../data';
+import { katalogMonsters, loadMonsters, monsters } from '../data';
 import { t, useLang, type Lang } from '../i18n';
 import { APP_NAME } from '../app/appName';
 import notice from '../../NOTICE?raw';
@@ -21,6 +21,7 @@ import { GlyphBadges, GlyphText } from '../ui/glyph/Glyph';
 import { altSinifProspektus, buyuProspektus, esyaProspektus, featProspektus, type ProSection } from '../dungeondex/prospektus';
 import { subclassesOf } from '../rules/classFeatures';
 import { ProspektusSections } from '../dungeondex/prospektus/ProspektusSections';
+import { currentVariant, defeatedBosses, itemVariants } from '../app/itemVariant';
 import './dungeondex.css';
 
 const BASE = import.meta.env.BASE_URL;
@@ -194,9 +195,13 @@ function Vitrine(props: { entry: DexEntry | null }) {
   }, [want, gal]);
   if (!e) return <div className="ddk-vitrin-logo" data-testid="dex-vitrin-logo"><img src={`${BASE}logo/logo-masaustu.webp`} alt={APP_NAME} decoding="async" draggable={false} /></div>;
   if (e.cat === 'canavar') {
-    const src = monsters.find((m) => m.id === e.id)?.avatar ?? `monsters/${e.id}.webp`;
+    // Katalog canavarları (kadim yaratıklar, mücevher ejderhaları) da: jetonları `avatar` (ör. boss/<kimlik>.webp).
+    const src = (monsters.find((m) => m.id === e.id) ?? katalogMonsters.find((m) => m.id === e.id))?.avatar ?? `monsters/${e.id}.webp`;
     return broken !== src ? <img src={`${BASE}${src}`} alt={e.name} onError={() => setBroken(src)} /> : <VitrineFallback entry={e} />;
   }
+  // GECE-KATALOG-KALAN (yalnız görünüm): görsel varyantı olan eşyada seçici (varsayılan: boss yenildiyse kuraldaki varyant).
+  const vars = e.cat === 'esya' ? itemVariants(e.id) : null;
+  if (vars && Object.keys(vars.varyantlar).length > 1) return <VariantVitrine key={e.id} id={e.id} name={e.name} />;
   if (!gal) return <div className="ddk-vitrin-vis" aria-hidden="true" />;
   const rec = gal.dexRecord(e.cat, e.id);
   if (!rec || rec.kaynak === 'yedek') return <VitrineFallback entry={e} fb={rec ? gal.fallbackOf(rec) : undefined} />;
@@ -220,6 +225,24 @@ function VitrineFallback(props: { entry: DexEntry; fb?: { glyph: string; label: 
       </span>
       <strong>{label}</strong>
       <small>{L.noPreview}</small>
+    </div>
+  );
+}
+
+/** Görsel varyantlı eşyanın vitrini: seçili varyantın görseli ve altında varyant düğmeleri (TR/EN adlar `dex.pro.gorselVaryant`). */
+function VariantVitrine(props: { id: string; name: string }) {
+  const L = t().dex;
+  const defs = itemVariants(props.id) as NonNullable<ReturnType<typeof itemVariants>>;
+  const [pick, setPick] = useState<string>(() => currentVariant(props.id, defeatedBosses()) ?? defs.varsayilan);
+  const file = defs.varyantlar[pick] ?? defs.varyantlar[defs.varsayilan];
+  return (
+    <div className="ddk-vitrin-vis dex-variant" data-testid="dex-variant">
+      <img src={`${BASE}${file}`} alt={`${props.name}: ${L.pro.gorselVaryant[pick] ?? pick}`} />
+      <div className="dex-variant-pick" role="radiogroup" aria-label={L.variantPick}>
+        {Object.keys(defs.varyantlar).map((k) => (
+          <button key={k} type="button" role="radio" aria-checked={k === pick} className={k === pick ? 'on' : ''} onClick={() => setPick(k)}>{L.pro.gorselVaryant[k] ?? k}</button>
+        ))}
+      </div>
     </div>
   );
 }

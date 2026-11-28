@@ -2,15 +2,17 @@
  * Karakter formundan türetilen değerler: skorlar, AC, HP, hız, save'ler, büyü DC'si ve slotlar.
  * Saf fonksiyonlar: ekran veya depolama bilmez, aynı girdiye hep aynı sonucu verir.
  */
+import { socketImpl } from './socketHook';
 import { SHIELD, armor as armorList, getClass, getRace, items as itemList, spellSlots } from '../data';
 import { ABILITIES, abilityModifier, proficiencyBonus, type Ability } from './abilities';
 import { isSkill, SKILLS, skillTable, type Skill } from './skills';
-import { classKit, gainedFeatures, optionTraining, packTraining, speedBonus } from './classFeatures';
+import { classKit, gainedFeatures, optionTraining, packTraining, speedBonus, type ClassKit } from './classFeatures';
 import { applyIncreases, featEffects, sheetFeats, type Advancement } from './advancement';
 import { lineageEtki, raceSpeed } from './lineage';
 import { findSubclass } from './subclasses';
 import { bonusesOf, type MagicInitiatePick } from './backgrounds';
 import { I } from './issueText';
+import { classesOf, isMultiSheet, mcImpl } from './mcHook';
 
 export type Scores = Record<Ability, number>;
 
@@ -43,6 +45,11 @@ export interface CharacterSheet {
   shield: boolean;
   /** data/items.json içindeki item adları. */
   itemNames: string[];
+  /**
+   * Görev KATALOG-GUC-TAM: zırh/kalkan/cübbe yuvalarına takılı mühür taşları (eşya kimliği → takılı taş kimlikleri; `src/rules/sockets.ts`).
+   * Taş ayrı bir kapsayıcı değil; takılınca etkisini yuvanın eşyasını giyene verir.
+   */
+  yuvalar?: Record<string, string[]>;
   /** Bildiği veya hazırladığı büyüler (data/spells.json içindeki adlar). */
   spellNames?: string[];
   /** Görev K6: büyü kitabındaki seviyeli büyüler (Wizard); hazırlananlar kitaptan seçilir. Yoksa (eski kayıt) hazırlananlar kitapta sayılır. */
@@ -68,6 +75,11 @@ export interface CharacterSheet {
   weapons?: Array<{ name: string; enchant?: number }>;
   /** Yan eldeki Light silah (data/weapons.json adı; Görev P1): Light özelliğinin ek saldırısı. Kalkanla olmaz. */
   offHand?: string;
+  /**
+   * Görev KARAR104 (A10): silah olan büyülü eşyanın bağlı silahı (eşya adı → silah adı; `rules/itemBinding.ts`). Yoksa ana silah
+   * (sayfadaki ilk uygun silah). Savaşta 104+ eşyanın bonusu ve isabet eki yalnız bu silahla.
+   */
+  silahBagi?: Record<string, string>;
   /** Weapon Mastery: ustalığı kullanılan silahlar (data/weapons.json kimlikleri; sayı sınıf tablosundan). */
   weaponMasteries?: string[];
   /** Görev WARLOCK: seçilen Eldritch Invocations (`kimlik` ya da tekrarlanabilende `kimlik:Cantrip`) ve pact silahı. */
@@ -85,6 +97,29 @@ export interface CharacterSheet {
   lineageAbility?: 'int' | 'wis' | 'cha';
   /** Seviye yuvalarındaki seçimler: ASI ya da feat, Fighting Style, Epic Boon (bkz. `rules/advancement.ts`). */
   advancements?: Advancement[];
+  /**
+   * Görev MC1: çoklu sınıf (SRD 5.2.1 s. 24–26). Yalnız 2+ sınıfta yazılır; yoksa tek sınıf (`classId`, `level`,
+   * `subclassId`). Varken `classId`/`subclassId` ilk öğeninkiyle, `level` seviyelerin toplamıyla aynı tutulur
+   * (`syncClassFields`). Kod bu alanı doğrudan okumaz: `classesOf` (`rules/multiclass.ts`).
+   */
+  classes?: ClassEntry[];
+  /**
+   * Görev MC3 (SRD 5.2.1 s. 25 "Each spell you prepare is associated with one of your classes"): çoklu sınıfta hazırlanan
+   * büyünün sınıfı (büyü adı → sınıf). Yoksa büyü listesinde olduğu ilk büyücü sınıfa bağlanır. Tek sınıfta yazılmaz.
+   */
+  spellClass?: Record<string, string>;
+}
+
+/** Görev MC1: karakterin bir sınıfı ve o sınıftaki seviyesi. Sıra alınış sırası; ilk öğe başlangıç sınıfı. */
+export interface ClassEntry {
+  classId: string;
+  /** Bu sınıftaki seviye (≥ 1). */
+  level: number;
+  subclassId?: string;
+  /** Ek sınıfın SRD ilk seviye beceri seçimi (Bard serbest, Ranger/Rogue sınıf listesinden); `skills`'e de yazılır. */
+  ekBeceri?: Skill;
+  /** Ek sınıfın SRD ilk seviye Musical Instrument seçimi (Bard). */
+  ekCalgi?: string;
 }
 
 export interface DerivedStats {
@@ -117,6 +152,10 @@ export interface DerivedStats {
   spellAttack: number | null;
   /** 1.–9. seviye büyü slotları (9 elemanlı). */
   spellSlots: number[];
+  /** Görev MC3: çoklu sınıfta ayrı Pact Magic havuzu (Warlock'un yanında Spellcasting sınıfı varken; SRD 5.2.1 s. 26). */
+  pactSlots?: { level: number; count: number };
+  /** Görev MC3: çoklu sınıfta büyü yapabilen her sınıfın büyü DC'si ve saldırısı (o sınıfın büyü yeteneğiyle). */
+  spellByClass?: Record<string, { dc: number; attack: number; mod: number }>;
 }
 
 function findArmor(name: string) {
@@ -133,6 +172,16 @@ export function armorProficient(classId: string, type: 'none' | 'light' | 'mediu
     || (!!who && packTraining(classId, who).armor.includes(type));
 }
 
+/**
+ * Görev MC2: karakter bu zırh türünde (ya da kalkanda) eğitimli mi. Tek sınıfta `armorProficient` aynen. Çoklu sınıfta
+ * (SRD 5.2.1 s. 25 "Proficiencies"): ilk sınıfın bütün eğitimi; sonraki sınıflardan yalnız "As a Multiclass Character"
+ * kutusundakiler (`data/cok-sinif.json` `ek.zirh`) ve o sınıfın kazanılmış özelliklerinden gelenler (seçenekli özellik,
+ * paket `yetkinlik` ilkeli; sınıf seviyesiyle).
+ */
+export function sheetArmorProficient(sheet: Pick<CharacterSheet, 'classId' | 'level' | 'subclassId' | 'classes' | 'featureChoices'>, type: 'none' | 'light' | 'medium' | 'heavy' | 'shield' | undefined): boolean {
+  return isMultiSheet(sheet) ? mcImpl().armorProficient(sheet, type) : armorProficient(sheet.classId, type, sheet.featureChoices, sheet);
+}
+
 /** SRD 5.2.1 "Attunement": bir yaratık aynı anda en çok 3 eşyaya uyumlu olabilir. */
 export const MAX_ATTUNED = 3;
 
@@ -140,13 +189,18 @@ export const MAX_ATTUNED = 3;
  * Görev K4: etkisi uygulanan eşyalar. Uyum gerektirmeyenlerin hepsi; uyum gerektirenlerden listedeki ilk 3'ü (fazlası
  * oluşturucuda sorun sayılır, eski kayıtta etkisiz kalır).
  */
-export function activeItemNames(sheet: Pick<CharacterSheet, 'itemNames'>): string[] {
+export function activeItemNames(sheet: Pick<CharacterSheet, 'itemNames'> & Partial<Pick<CharacterSheet, 'yuvalar' | 'armorName' | 'shield'>>): string[] {
   let attuned = 0;
-  return sheet.itemNames.filter((n) => {
-    if (!itemList.find((i) => i.name === n)?.attunement) return true;
+  const base = sheet.itemNames.filter((n) => {
+    const it = itemList.find((i) => i.name === n);
+    // Görev KATALOG-GUC-TAM D: yuva sistemine kayıtlı mühür taşı gevşek taşınınca etkisiz (yalnız yuvada; `sockets.ts`).
+    if (it && socketImpl()?.isStone(it.id)) return false;
+    if (!it?.attunement) return true;
     attuned += 1;
     return attuned <= MAX_ATTUNED;
   });
+  const sock = sheet.yuvalar ? socketImpl()?.socketItemNames(sheet) ?? [] : [];
+  return sock.length ? [...base, ...sock.filter((n) => !base.includes(n))] : base;
 }
 
 function findItem(name: string) {
@@ -175,7 +229,9 @@ export function finalScores(sheet: CharacterSheet): Scores {
   // Seviye yuvalarındaki yetenek artışları (ASI +2/+1, feat'lerin +1'i; tavan feat'e göre).
   const s = applyIncreases(base, sheet.advancements);
   // Kuyruk 19: sınıf özelliğinden yetenek artışı (Primal Champion, Body and Mind: +4, en çok 25).
-  for (const b of classKit(sheet.classId, sheet.level, sheet.subclassId).scoreBonus) for (const a of b.abilities) s[a] = Math.max(s[a], Math.min(b.max, s[a] + b.value));
+  // Görev MC2: çoklu sınıfta her sınıfın kendi seviyesiyle.
+  const scoreBonus = isMultiSheet(sheet) ? mcImpl().scoreBonus(sheet) : classKit(sheet.classId, sheet.level, sheet.subclassId).scoreBonus;
+  for (const b of scoreBonus) for (const a of b.abilities) s[a] = Math.max(s[a], Math.min(b.max, s[a] + b.value));
   // "Skoru en az X yap" etkisi olan itemler (sınır 20'yi aşabilir).
   for (const name of activeItemNames(sheet)) {
     const set = findItem(name).effects.setAbility;
@@ -220,9 +276,35 @@ export function spellSlotsFor(classId: string, level: number): number[] {
   return slots;
 }
 
+/**
+ * Görev MC2: karakterin büyü slotları ve büyü yeteneği sınıfı (SRD 5.2.1 s. 25–26). Tek sınıfta `spellSlotsFor` aynen.
+ * Çoklu sınıfta: Spellcasting yalnız bir sınıftan geliyorsa o sınıfın kendi tablosu; iki ve daha çok Spellcasting sınıfında
+ * Multiclass Spellcaster tablosu (Bard/Cleric/Druid/Sorcerer/Wizard seviyelerinin tamamı + Paladin/Ranger seviyelerinin
+ * yarısı, yukarı yuvarlanır; tablo `spellSlots.full` ile aynı). Pact Magic Spellcasting sayılmaz: tek büyücü Warlock'sa
+ * onun Pact slotları bu dizide (tek sınıflı Warlock gibi); başka Spellcasting sınıfı varken Pact havuzu MC3'te ayrı gelir.
+ * Büyü yeteneği: ilk Spellcasting sınıfı (yoksa Pact sınıfı); sınıf başına yetenek MC3.
+ */
+export function sheetSpellcasting(sheet: Pick<CharacterSheet, 'classId' | 'level' | 'subclassId' | 'classes'>): { slots: number[]; castClass: string | null } {
+  if (!isMultiSheet(sheet)) return { slots: spellSlotsFor(sheet.classId, sheet.level), castClass: getClass(sheet.classId).casting ? sheet.classId : null };
+  const m = mcImpl().spellcasting(sheet);
+  return { slots: m.slots, castClass: m.castClass };
+}
+
 /** Kuyruk K48: alt sınıfın ek beceri yetkinlikleri (alt sınıf seviyesinden; Karadul: Persuasion, Deception). */
 function subclassSkills(sheet: CharacterSheet): Skill[] {
   const own = sheet.skills ?? [];
+  if (isMultiSheet(sheet)) {
+    // Görev MC5: çoklu sınıfta her sınıfın alt sınıf becerileri (o sınıfın seviyesiyle) ve ek sınıfın ilk seviye becerisi
+    // (SRD 5.2.1 s. 25 "As a Multiclass Character": Bard, Ranger, Rogue; `ClassEntry.ekBeceri`).
+    const extra: Skill[] = [];
+    classesOf(sheet).forEach((e, i) => {
+      const sub = e.subclassId && e.level >= 3 ? findSubclass(e.classId, e.subclassId) : undefined;
+      for (const s of sub?.ekBeceriler ?? []) if (isSkill(s)) extra.push(s);
+      if (i > 0 && e.ekBeceri && isSkill(e.ekBeceri)) extra.push(e.ekBeceri);
+    });
+    const add = [...new Set(extra)].filter((s) => !own.includes(s));
+    return add.length ? [...own, ...add] : own;
+  }
   const sub = sheet.subclassId && sheet.level >= 3 ? findSubclass(sheet.classId, sheet.subclassId) : undefined;
   const extra = (sub?.ekBeceriler ?? []).filter((s): s is Skill => isSkill(s) && !own.includes(s));
   return extra.length ? [...own, ...extra] : own;
@@ -281,14 +363,21 @@ export function deriveStats(sheet: CharacterSheet): DerivedStats {
 
   // AC (bileşenleriyle)
   const acParts: DerivedStats['acParts'] = [];
-  const kit = classKit(cls.id, level, sheet.subclassId, sheet.featureChoices);
+  // Görev MC2/MC3: çoklu sınıfın parçaları tembel modülden (`mcImpl().derive`; her sınıf kendi seviyesiyle); tek sınıfta
+  // `mv` yok ve hesap eskisiyle aynı.
+  const mv = isMultiSheet(sheet) ? mcImpl().derive(sheet, modifiers, ar.type) : null;
+  const kit = mv ? null : classKit(cls.id, level, sheet.subclassId, sheet.featureChoices);
   if (ar.type === 'none') {
-    acParts.push({ kind: 'base', value: 10 }, { kind: 'dex', value: modifiers.dex });
     // Unarmored Defense (veriden): yetenek değiştiricileri; bazı sınıflarda kalkanla geçmez.
-    const ud = kit.unarmoredDefense;
-    if (ud && (ud.shield || !sheet.shield)) {
-      for (const a of ud.abilities) if (a !== 'dex') acParts.push({ kind: a, value: modifiers[a] });
-    }
+    // Görev MC2 (SRD 5.2.1 s. 25 "Armor Class": aynı anda yalnız bir hesap; kullanıcı kararı K8): çoklu sınıfta
+    // geçerli zırhsız AC hesaplarından en yüksek olanı (eşitlikte sınıf sırasıyla ilki).
+    const ud = mv ? mv.ud : kit!.unarmoredDefense;
+    const udParts = ud && (ud.shield || !sheet.shield) ? ud.abilities.filter((a) => a !== 'dex').map((a) => ({ kind: a, value: modifiers[a] })) : [];
+    // Görev KATALOG-1 B: eşyanın zırhsız taban AC'si (`unarmoredBase` + DEX; Kör Nokta Cübbesi 15): Mage Armor gibi taban,
+    // Unarmored Defense'le toplanmaz, yüksek olan geçerli; kalkan üstüne eklenir.
+    const itemBase = Math.max(0, ...fx.map((e) => e.unarmoredBase ?? 0));
+    if (itemBase > 10 + udParts.reduce((n, p) => n + p.value, 0)) acParts.push({ kind: 'base', value: itemBase }, { kind: 'dex', value: modifiers.dex });
+    else acParts.push({ kind: 'base', value: 10 }, { kind: 'dex', value: modifiers.dex }, ...udParts);
     // Kuyruk AS1b: alt soyun zırhsız AC farkı (Saf Kent −1).
     const soyAc = lineageEtki(sheet)?.zirhsizAc;
     if (soyAc) acParts.push({ kind: 'feat', value: soyAc, name: 'Alt soy' });
@@ -298,7 +387,7 @@ export function deriveStats(sheet: CharacterSheet): DerivedStats {
     if (ar.type !== 'heavy') acParts.push({ kind: 'dex', value: dexPart });
   }
   // Görev K9d: kalkanın AC'si yalnızca eğitimle (SRD 5.2.1 Armor Training: Shield).
-  if (sheet.shield && armorProficient(cls.id, 'shield', sheet.featureChoices, sheet)) acParts.push({ kind: 'shield', value: SHIELD.baseAc });
+  if (sheet.shield && (mv ? mv.shieldTrained : armorProficient(cls.id, 'shield', sheet.featureChoices, sheet))) acParts.push({ kind: 'shield', value: SHIELD.baseAc });
   const feats = featEffects(sheetFeats(sheet));
   // Defense (Fighting Style): zırh giyerken +1.
   if (feats.armoredAcBonus && ar.type !== 'none') acParts.push({ kind: 'feat', value: feats.armoredAcBonus, name: 'Defense' });
@@ -317,12 +406,15 @@ export function deriveStats(sheet: CharacterSheet): DerivedStats {
   // HP
   const hd = cls.hitDie;
   const con = modifiers.con;
-  const maxHp =
-    Math.max(1, hd + con) +
+  // Görev MC2 (SRD 5.2.1 s. 25 "Hit Points and Hit Point Dice"): 1. seviye canı yalnız toplam seviye 1'de (ilk sınıf);
+  // sonraki her seviye o seviyenin sınıfının "1. seviye sonrası" değeri. Draconic Resilience o sınıfın seviyesiyle.
+  const maxHp = mv
+    ? mv.hp + (race.hpPerLevel ?? 0) * level
+    : Math.max(1, hd + con) +
     (level - 1) * Math.max(1, hd / 2 + 1 + con) +
     (race.hpPerLevel ?? 0) * level +
     // Görev SORCERER: Draconic Resilience (veriden: seviye başına +1).
-    kit.hpPerLevel * level;
+    kit!.hpPerLevel * level;
 
   // Hız; zırhın Güç şartı karşılanmazsa −10 ft (SRD 5.2.1 Armor: Strength).
   // Görev K3: soy hızı (Wood Elf 35 ft).
@@ -331,19 +423,28 @@ export function deriveStats(sheet: CharacterSheet): DerivedStats {
   // Kuyruk AS1b: Dağ alt soyu ağır zırhın Güç şartı hız cezasını yok sayar.
   if (armorStrengthShort !== undefined && !(ar.type === 'heavy' && lineageEtki(sheet)?.agirZirhHizCezasiYok)) speed -= 10;
   // Fast Movement, Unarmored Movement (veriden).
-  speed += speedBonus(cls.id, level, { type: ar.type, shield: sheet.shield }, sheet.subclassId);
+  // Görev MC2 (kullanıcı kararı K7): çoklu sınıfta hız bonusları (Fast Movement, Unarmored Movement) toplanır.
+  speed += mv ? mv.speed
+    : speedBonus(cls.id, level, { type: ar.type, shield: sheet.shield }, sheet.subclassId);
 
   // Save'ler
   const soyEtki = lineageEtki(sheet);
   const saveBonus = sum((e) => e.saveBonus);
+  // Görev MC2 (SRD 5.2.1 s. 25): temel kurtarma yetkinliği yalnız ilk sınıftan (ek sınıf kutularında kurtarma yok);
+  // özellikten gelen kurtarma yetkinliği (Slippery Mind, Disciplined Survivor…) her sınıfın kendi seviyesinden.
+  const kitSaves = mv ? mv.kitSaves : kit!.saveProficiencies;
   const saves = {} as Scores;
   for (const a of ABILITIES) {
-    saves[a] = modifiers[a] + saveBonus + (soyEtki?.kurtarma?.[a] ?? 0) + (cls.saves.includes(a) || kit.saveProficiencies.includes(a) ? prof : 0);
+    saves[a] = modifiers[a] + saveBonus + (soyEtki?.kurtarma?.[a] ?? 0) + (cls.saves.includes(a) || kitSaves.includes(a) ? prof : 0);
   }
 
-  const castMod = cls.casting ? modifiers[cls.casting.ability] : 0;
+  // Görev MC2/MC3: büyü yeteneği, slotlar ve ayrı Pact havuzu (tek sınıfta eskisiyle aynı: sınıfın kendisi).
+  const casting = mv ? mcImpl().spellcasting(sheet) : null;
+  const castCls = casting ? (casting.castClass ? getClass(casting.castClass) : null) : cls;
+  const castMod = castCls?.casting ? modifiers[castCls.casting.ability] : 0;
   // Görev BARD: Jack of All Trades (veriden: `stat: jackOfAllTrades`).
-  const jack = gainedFeatures(cls.id, level, sheet.subclassId).some((f) => f.mechanic?.stat === 'jackOfAllTrades' && f.mechanic.status !== 'none') ? Math.floor(prof / 2) : 0;
+  // Görev MC2: çoklu sınıfta herhangi bir sınıfın kazanılmış özelliğinden (sınıf seviyesiyle).
+  const jack = (mv ? mv.jack : gainedFeatures(cls.id, level, sheet.subclassId).some((f) => f.mechanic?.stat === 'jackOfAllTrades' && f.mechanic.status !== 'none')) ? Math.floor(prof / 2) : 0;
   return {
     scores,
     modifiers,
@@ -360,10 +461,11 @@ export function deriveStats(sheet: CharacterSheet): DerivedStats {
     jack,
     saves,
     ...(saveBonus ? { itemSaveBonus: saveBonus } : {}),
-    saveProficiencies: [...cls.saves, ...kit.saveProficiencies.filter((a) => !cls.saves.includes(a))],
+    saveProficiencies: [...cls.saves, ...kitSaves.filter((a) => !cls.saves.includes(a))],
     skills: withSoySkills(skillTable(modifiers, prof, subclassSkills(sheet), sheet.expertise ?? []), modifiers, jack, soyEtki?.beceri),
-    spellSaveDc: cls.casting ? 8 + prof + castMod : null,
-    spellAttack: cls.casting ? prof + castMod : null,
-    spellSlots: spellSlotsFor(cls.id, level),
+    spellSaveDc: castCls?.casting ? 8 + prof + castMod : null,
+    spellAttack: castCls?.casting ? prof + castMod : null,
+    spellSlots: casting ? casting.slots : spellSlotsFor(cls.id, level),
+    ...(casting ? mcImpl().spellExtras(casting, prof, modifiers) : {}),
   };
 }

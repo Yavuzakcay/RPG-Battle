@@ -8,6 +8,18 @@ import { trAciklama } from '../data';
 const OBJ_TR: Record<string, string> = { oilBarrel: 'yağ fıçısı', powderKeg: 'barut fıçısı', chest: 'sandık', table: 'masa', door: 'kapı', brazier: 'mangal' };
 
 export const TR_EXTRA = {
+  /** Görev MC2/MC3: çoklu sınıf oluşturucu sorunları (SRD 5.2.1 s. 24–26; yalnız tembel `rules/mcImpl.ts` okur, `IMc()`). */
+  mcIssues: {
+    mcSubclass: (cls: string, lvl: number) => `${cls} için alt sınıf seçilmeli (${cls} ${lvl}. seviyede).`,
+    mcTooMany: (max: number, n: number) => `En çok ${max} sınıf olabilir (${n} seçili).`,
+    mcDuplicate: (cls: string) => `${cls} iki kez seçilmiş.`,
+    mcLevel: (cls: string, lvl: number) => `${cls} seviyesi en az 1 olmalı (${lvl}).`,
+    mcTotal: (total: number, max: number) => `Toplam seviye en çok ${max} olabilir (${total}).`,
+    mcPrereq: (cls: string, abilities: string[], any: boolean) => `Çoklu sınıf ön koşulu: ${cls} için ${abilities.join(any ? ' ya da ' : ' ve ')} en az 13 olmalı.`,
+    mcSkill: (cls: string, skill: string) => `${cls} sınıfının ek becerisi kurala uymuyor: ${skill}.`,
+    mcSpellClass: (cls: string, text: string) => `${cls}: ${text}`,
+    mcSpellBind: (spell: string, cls: string) => `${spell} ${cls} listesinde değil (büyünün sınıfı).`,
+  },
   /** Hazırla (Ready) paneli (kural sürümü 90; `src/ui/ReadyPanel.tsx`). */
   readyUi: {
     menu: 'Hazırla', title: 'Hazırla (Ready)', trigger: 'Tetik', who: 'Kim tetikler', anyEnemy: 'Herhangi bir düşman',
@@ -19,6 +31,8 @@ export const TR_EXTRA = {
     concWarn: 'Büyüyü tutmak konsantrasyon ister; konsantrasyon bozulursa büyü etkisiz dağılır.',
     concEnds: (s: string) => `Şu anki konsantrasyonun (${s}) biter.`,
     noSpells: 'Hazırlanabilecek (eylem süreli) büyü yok.', target: 'Hedef salınırken seçilir.',
+    dash: 'Dash', disengage: 'Disengage', dodge: 'Kaçın', help: 'Yardım', hide: 'Gizlen', utilize: 'Nesne', object: 'Nesne', objectOption: (name: string, hex: string) => `${name} · ${hex}`, noObjects: 'Yanında kullanılacak nesne yok.',
+    disengageNote: 'Tepkiyle hareket edemediğin için çoğunlukla etkisizdir (SRD).',
   },
   /** SD8 (Ayarlar): sade Ayarlar ekranı, Gelişmiş katı ve Game Master kurulumundaki "Oda kuralları". */
   settingsUi: {
@@ -211,10 +225,55 @@ export const TR_EXTRA = {
     ruleOn: 'açık', ruleOff: 'kapalı', back: 'Odalar',
     codeNote: 'Oda koduyla katılma sonraki aşamada gelecek.',
   },
+  /** Görev ODA-1: çevrimiçi oda (O1: aynı tarayıcıdaki sekmeler; salt izleme). */
+  odaCevrimici: {
+    title: 'Çevrimiçi oda', help: 'Oyuncular oda koduyla katılır: aynı Wi-Fi\'daki telefonlar uygulamayı oda sunucusunun adresinden (npm run oda-sunucu) açar; sunucu yoksa aynı tarayıcının sekmeleri. Herkes kendi karakterini kendi sırasında oynar.',
+    open: 'Çevrimiçi aç', close: 'Çevrimiçi kapat', code: 'Oda kodu', opening: 'Açılıyor…', openFailed: 'Oda açılamadı.',
+    members: 'Katılanlar', noMembers: 'Henüz kimse katılmadı.', online: 'bağlı', offline: 'kopuk', watcher: 'izleyici',
+    copies: (n: number): string => `${n} karakter kopyası`, copyBadge: 'kopya',
+    joinTitle: 'Kodla katıl', joinHelp: 'Game Master\'ın ekranındaki 6 haneli kodu yaz.', yourName: 'Adın', namePlaceholder: 'Oyuncu',
+    join: 'Katıl', joining: 'Bağlanıyor…', badCode: 'Kod 6 haneli olmalı.', leave: 'Odadan ayrıl',
+    noRoom: 'Bu kodla açık oda bulunamadı.', codeTaken: 'Kod kullanımda.',
+    rejected: { surum: 'Sürüm uyuşmuyor: iki sekmeyi de yenile.', anahtar: 'Oturum anahtarı tutmadı: yeniden katıl.', dolu: 'Oda dolu.', kilitli: 'Oda kilitli.', kapali: 'Oda kapalı.', onay: 'Game Master katılımı reddetti.' } as Record<string, string>,
+    versionField: { protokol: 'protokol', uygulama: 'uygulama sürümü', kuralSurumu: 'kural sürümü' } as Record<string, string>,
+    connected: (code: string): string => `Bağlı: oda ${code}`, connecting: 'Bağlanıyor…', lost: 'Bağlantı koptu.', closed: 'Game Master odayı kapattı.',
+    stage: { lobi: 'Lobi', kurulum: 'Savaş kuruluyor', savas: 'Savaş sürüyor', bitti: 'Savaş bitti' } as Record<string, string>,
+    myChars: 'Karakterlerin', send: 'Kopya gönder', sent: 'Gönderildi', withdraw: 'Geri al',
+    charRejected: { gecersiz: 'Karakter kabul edilmedi (geçersiz).', dolu: 'Parti dolu.', kilitli: 'Savaş sürerken karakter gönderilemez.' } as Record<string, string>,
+    cmdRejected: { yetki: 'Bu savaşçıyı yönetemezsin.', izleyici: 'İzleyici komut gönderemez.', bekle: 'Şu an komut gönderilemez (Game Master bekliyor).', gecersiz: 'Komut reddedildi.' } as Record<string, string>,
+    remoteWait: (name: string): string => `${name} oyuncusunun cihazından bekleniyor. İstersen sen karar ver.`,
+    remoteFrom: 'Game Master istiyor',
+    transport: { 'yerel-ag': 'Yerel ağ', sekme: 'Bu tarayıcının sekmeleri', bellek: 'Bellek', supabase: 'İnternet' } as Record<string, string>,
+    playing: 'Oynuyorsun: kendi karakterini kendi sıranda yönet',
+    gmTrap: 'Bulunmamış tuzak (yalnız Game Master görür)',
+    /** Görev ODA-4 */
+    resultApplied: (name: string): string => `${name}: savaş sonucu (HP, kaynak, slot) karaktere yazıldı.`,
+    resultAsk: (name: string): string => `${name} kopyayı gönderdikten sonra değişti. Savaş sonucu (HP, kaynak, slot) uygulansın mı?`,
+    resultOverwrite: 'Üzerine yaz',
+    resultSkip: 'Atla',
+    reconnecting: 'Bağlantı koptu, yeniden bağlanılıyor…',
+    reconnectFailed: 'Bağlantı kurulamadı: odaya yeniden katıl.',
+    reload: 'Sayfayı yenile',
+    decideTitle: (ad: string, kim: string): string => `${ad} bağlı değil; sıra ${kim} karakterinde.`,
+    decide: { bekle: 'Bekle', yz: 'Yapay zekâ oynasın', gm: 'GM oynasın', atla: 'Turu atla' } as Record<string, string>,
+    waiting: (ad: string): string => `${ad} bekleniyor…`,
+    aiPlaying: (ad: string): string => `${ad} dönene dek yapay zekâ oynuyor.`,
+    offlineBadge: 'bağlı değil',
+    /** Görev ODA-5 */
+    approvalToggle: 'Katılım onayı iste',
+    joinRequests: 'Katılmak isteyenler',
+    accept: 'Kabul',
+    reject: 'Ret',
+    approvalWait: 'Game Master onayı bekleniyor…',
+    rateLimited: 'Çok fazla deneme: bir dakika bekleyip yeniden dene.',
+    joinUrl: 'Telefonlar uygulamayı bu adresten açsın (aynı Wi-Fi):',
+    notServer: 'Bu sayfa oda sunucusundan açılmadı: telefonlar bağlanamaz. Bilgisayarda npm run oda-sunucu çalıştır ve uygulamayı onun yazdığı adresten aç.',
+    watch: 'Savaşı izle', watching: 'İzliyorsun: Game Master\'ın savaşı (salt izleme)', leaveWatch: 'Lobiye dön',
+  },
   roomRules: {
     title: 'Oda kuralları', help: 'Oda kurarken seçilir. Her savaşta aynı kalır.',
     carry: 'Taşıma yükü', carryHelp: { off: 'Ağırlık gösterilir, sınır yok.', srd: 'Güç × 15 lb üstü taşınamaz.', tiered: 'Ağırlaştıkça yavaşlar.' } as Record<string, string>,
-    align: 'Alignment', alignHelp: 'Karakterin iyilik ve düzen eğilimi (ev kuralı).', alignRace: 'Irk ve kültür katkısı', alignAuto: 'Yalnız otomatik değişsin', alignMoral: 'Moral ile bağlantı',
+    align: 'Alignment', alignHelp: 'Karakterin iyilik ve düzen eğilimi. Varsayılan açık; bu odada kapatılabilir.', alignRace: 'Irk ve kültür katkısı', alignAuto: 'Yalnız otomatik değişsin', alignMoral: 'Moral ile bağlantı',
     discovery: 'Keşif modu', discoveryHelp: 'Tepkimeler ilk görülünce öğrenilir.', hints: 'İpucu rozetleri', hintsHelp: 'Bilinmeyen tepkime olabilecek hedefte "?" görünür.',
     journey: 'Yolculuk (deneme)', journeyHelp: 'Ana menüye deneme girişi ekler.',
   },
@@ -269,7 +328,8 @@ export const TR_EXTRA = {
     readyReleased: (a: string, trig: string) => `${a} hazırlanan eylemini kullanıyor (${trig}).`,
     readyLapsed: (a: string, why: string) => `${a}: hazırlık bitti (${why}).`,
     readyWhy: { turnStart: 'sonraki turu başladı', concentration: 'konsantrasyon bozuldu, tutulan büyü etkisiz dağıldı', incapacitated: 'etkisiz hâle geldi', died: 'düştü', gone: 'haritadan ayrıldı' } as Record<string, string>,
-    readyResp: { attack: (w: string) => `tek saldırı (${w})`, move: 'hareket', spell: (sp: string) => `büyü (${sp})` },
+    readyResp: { attack: (w: string) => `tek saldırı (${w})`, move: 'hareket', spell: (sp: string) => `büyü (${sp})`,
+      action: { dash: 'Dash', disengage: 'Disengage', dodge: 'Kaçın', help: 'Yardım', hide: 'Gizlen', utilize: 'nesne kullan' } as Record<string, string> },
     help: (reason: string, target: string) => `${reason}: ${target} hedefine karşı tarafının ilk saldırısı avantajlı.`,
     timerSave: (ab: string, dc: number) => `; her tur sonunda ${ab} DC ${dc} ile kurtulur`,
     timerTurn: (owner: string | null, start: boolean) => ` (${owner ?? 'kendi'} sonraki turunun ${start ? 'başına' : 'sonuna'} dek)`,
@@ -348,6 +408,7 @@ export const TR_EXTRA = {
     timeStop: (who: string, n: number) => `${who}: Time Stop — art arda ${n} tur.`,
     timeStopEnded: (who: string) => `${who}: Time Stop sona erdi.`,
     legendaryUsed: (who: string, what: string, left: number) => `Efsanevi eylem: ${who} — ${what} (kalan ${left}).`,
+    phaseChanged: (who: string, note: string | null) => (note ? `${who}: Faz 2 — ${note}` : `${who}: yarı canda Faz 2'ye geçti.`),
     shoveWhat: (push: boolean): string => (push ? '5 ft itme' : 'yere düşürme'),
     shoveAuto: 'otomatik başarısız', shoveRoll: (d20: string, total: number | null) => `zar ${d20}, toplam ${total ?? 0}`,
     shove: (a: string, b: string, what: string, ab: string, roll: string, dc: number, result: string) => `${a} → ${b}: itme (${what}). ${ab} kurtarma zarı ${roll} / DC ${dc}: ${result}.`,
@@ -402,6 +463,7 @@ export const TR_EXTRA = {
     zoneCreated: (who: string, spell: string, hexes: number) => `${who}: ${spell} alanı${hexes ? ` (${hexes} altıgen)` : ''} oluştu.`,
     floorChanged: (who: string, map: string) => `${who} merdivenden indi: parti öbür katta (${map}).`,
     zoneMoved: (spell: string) => `${spell} alanı taşındı.`,
+    zoneStage: (spell: string, stage: number) => `${spell}: fırtınanın ${stage}. turu.`,
     zoneEnded: (spell: string) => `${spell} alanı kalktı.`,
     area: (who: string, label: string, size: number, shape: string, names: string) => `${who}: ${label} — ${size} ft ${shape}; etkilenen: ${names || 'kimse'}.`,
     shapeName: { cone: 'koni', line: 'çizgi', sphere: 'küre', cube: 'küp', emanation: 'yayılım', cylinder: 'silindir', wall: 'duvar' } as Record<string, string>,
@@ -442,6 +504,8 @@ export const TR_EXTRA = {
     grappleEscape: (a: string, skill: string, d20: string, total: number, dc: number, ok: boolean) => `${a} kaçmaya çalıştı: ${skill} zar ${d20}, toplam ${total} / DC ${dc}: ${ok ? 'kurtuldu' : 'kurtulamadı'}.`,
   },
   battle: {
+    /** Görev OYUNCU-HEDEF-DOST: karşı taraf hedefi onayı (ikinci dokunuş). */
+    crossConfirm: { ally: 'Dost hedef: devam? Onaylamak için yeniden dokun.', foe: 'Düşman hedef: devam? Onaylamak için yeniden dokun.' },
     wake: {
       damage: 'Uyanır: herhangi bir hasar alırsa.',
       loud: (ft: number, list: string) => `Uyanır: ${ft} ft içinde gürültülü büyü/yetenek (${list}).`,
@@ -494,7 +558,7 @@ export const TR_EXTRA = {
       groups: { combat: 'Dövüş', heal: 'Şifa ve koruma', shape: 'Hayvan formu', slots: 'Slot yenile', summon: 'Büyü ve çağrılar', other: 'Diğer' } as Record<string, string>,
       noSpellsHere: 'Şu an yapabileceğin büyü yok.', noSpecialHere: 'Şu an yapabileceğin özel bir şey yok.',
       // Serüven öncesi: canavar yetenekleri (`monster_ability`; biçim, çağrı ve Game Master canavarı) Özel ▸ Dövüş'te.
-      mab: (name: string, opt?: string) => (opt ? `${name}: ${opt}` : name), mabOpt: { dash: 'Koş', disengage: 'Geri Çekil', hide: 'Gizlen' } as Record<string, string>,
+      mab: (name: string, opt?: string) => (opt ? `${name}: ${opt}` : name), mabOpt: { dash: 'Koş', disengage: 'Geri Çekil', hide: 'Gizlen', T: 'Minik', S: 'Küçük', M: 'Orta', L: 'Büyük', H: 'Dev', G: 'Devasa' } as Record<string, string>,
       mabNotReady: 'Kullanım hakkı yok ya da şarj olmadı.',
       floor: 'Merdivenden geç', steady: 'Steady Aim', horde: 'Horde Breaker', cunning: 'Cunning Strike',
       cunningName: { trip: 'Trip', withdraw: 'Withdraw', poison: 'Poison', daze: 'Daze', 'knock-out': 'Knock Out', obscure: 'Obscure' } as Record<string, string>,
@@ -502,7 +566,7 @@ export const TR_EXTRA = {
       choicePick: 'Seçim', tacticalPick: 'Tactical Master', tacticalOpt: { own: 'Silahın ustalığı', push: 'Push', sap: 'Sap', slow: 'Slow' } as Record<string, string>, pushPick: 'Push ustalığı', pushOpt: { auto: 'Son saldırıda it', push: 'Her isabette it', push5: 'Her isabette 5 ft it', skip: 'İtme' } as Record<string, string>,
       bonusStrike: 'Yumruk atışı', flurryStrike: (n: number) => `Flurry of Blows (${n})`, stunning: 'Stunning Strike', eldritchSmite: 'Eldritch Smite',
       shapeOn: (name: string, _cr: string) => `Wild Shape: ${name}`, shapeOff: (_name: string) => 'Normal hâle dön',
-      mount: 'Bineğe bin', dismount: 'Binekten in', natureMagician: (n: number, l: number) => `Nature Magician: ${l}. seviye slot (${n} hak)`, resurgeShape: 'Wild Resurgence: slot → Wild Shape', resurgeSlot: 'Wild Resurgence: Wild Shape → slot',
+      quiveringEnd: 'Quivering Palm: titreşimi bitir', mount: 'Bineğe bin', dismount: 'Binekten in', natureMagician: (n: number, l: number) => `Nature Magician: ${l}. seviye slot (${n} hak)`, resurgeShape: 'Wild Resurgence: slot → Wild Shape', resurgeSlot: 'Wild Resurgence: Wild Shape → slot',
       focusName: { 'flurry-of-blows': 'Flurry of Blows', 'patient-defense': 'Patient Defense', 'step-of-the-wind': 'Step of the Wind' } as Record<string, string>,
       fontToPoints: (l: number) => `Font of Magic: slot → Sorcery Point (${l}. sv)`, fontToSlot: (l: number) => `Font of Magic: Sorcery Point → slot (${l}. sv)`,
     },
@@ -551,6 +615,8 @@ export const TR_EXTRA = {
       info: (dc: number, n: number, fall: number) => `Atla: DC ${dc}, ${n} lav hex, doğal 1: %${fall} lava düşme · `, flyInfo: (n: number) => `Atla: ${n} lav hex, zarsız (uçuyor) · ` },
     affected: (list: string) => `Etkilenen: ${list || 'kimse'}`,
     slotPick: 'Slot:', slotLevel: (l: number, left: number) => `${l}. seviye (${left})`,
+    /** Görev MC3: çoklu sınıfın ayrı Pact havuzu. */
+    pactSlot: (level: number, left: number): string => `Pact ${level}. seviye (${left})`,
     freeCast: (name: string, left: number | null): string => (left === null ? `Slotsuz: ${name}` : `Slotsuz: ${name} (${left} hak)`),
     slotEffect: {
       level: (l: number): string => `${l}. seviye: `, base: 'Temel etki', noUpcast: 'Bu büyü yüksek slotla güçlenmez; en düşük slot yeterli', generic: 'yüksek slot etkisi uygulanır',
@@ -839,7 +905,7 @@ export const TR_EXTRA = {
       incapacitated: 'Etkisiz (Incapacitated): eylem, bonus eylem ve tepki yok; konsantrasyon kesilir',
       broken: 'Çökmüş (Moral 0): hareket ve eylem yok; ona saldırı avantajlı; bir dost toparlayabilir',
       bleeding: 'Kanıyor', restrained: 'Bağlandı (Restrained)', charmed: 'Büyülendi (Charmed)', frightened: 'Korkuyor (Frightened)',
-      exhaustion: (n: number) => `Bitkinlik ${n}`, flying: 'Uçuyor', mounted: 'Biniyor (bineğin üstünde)', ridden: 'Üstünde binici var', swallowed: (by: string) => `Yutuldu (${by} midesinde)`, swallowing: (who: string) => `Yuttu: ${who}`, hovering: 'Süzülüyor (yere değmez)', burrowed: 'Yer altında (kazarak): hedeflenemez', invisible: 'Görünmez (Invisible)', deafened: 'Sağır (Deafened)', readied: 'Hazır (Ready): tepkisini ayırdı' },
+      exhaustion: (n: number) => `Bitkinlik ${n}`, flying: 'Uçuyor', mounted: 'Biniyor (bineğin üstünde)', ridden: 'Üstünde binici var', swallowed: (by: string) => `Yutuldu (${by} midesinde)`, swallowing: (who: string) => `Yuttu: ${who}`, hovering: 'Süzülüyor (yere değmez)', burrowed: 'Yer altında (kazarak): hedeflenemez', invisible: 'Görünmez (Invisible)', deafened: 'Sağır (Deafened)', readied: 'Hazır (Ready): tepkisini ayırdı', phase2: 'Faz 2: yarı canda güçlendi' },
     outcome: { crit: 'Kritik', hit: 'İsabet', miss: 'Iska', saved: 'Kurtardı', failed: 'Kurtaramadı', resisted: 'Direndi', prone: 'Yere düştü',
       pushed: 'İtildi', escaped: 'Kurtuldu', stuck: 'Kurtulamadı', success: 'Başarılı', failure: 'Başarısız', jumped: 'Atladı', burned: 'Yandı', fell: 'Düştü' },
   },
@@ -847,7 +913,7 @@ export const TR_EXTRA = {
   /** Dungeondex (harita/belgeler/DUNGEONDEX-TASARIM.md; yalnız arayüz). */
   dex: {
     cover: { top: 'Dungeondex', tap: 'Dokun, aç', open: 'Dungeondex kapağı: dokun, aç', counts: (s: number, e: number, c: number) => `${s} büyü · ${e} eşya · ${c} canavar` },
-    toc: 'İçindekiler', prev: 'Önceki kayıt', next: 'Sonraki kayıt', vitrine: 'Vitrin', noPreview: 'Önizleme yok',
+    toc: 'İçindekiler', prev: 'Önceki kayıt', next: 'Sonraki kayıt', vitrine: 'Vitrin', noPreview: 'Önizleme yok', variantPick: 'Görünüm',
     title: 'Dungeondex', back: 'Geri', search: 'Ara (Türkçe ya da İngilizce ad)', categories: 'Kategoriler', loading: 'Yükleniyor…',
     error: 'Dungeondex verisi yüklenemedi.',
     cat: { buyu: 'Büyüler', esya: 'Eşyalar', canavar: 'Canavarlar', tur: 'Türler', altsoy: 'Alt soylar', sinif: 'Sınıflar', altsinif: 'Alt sınıflar', invocation: "Invocation'lar", metamagic: 'Metamagic', feat: "Feat'ler", gecmis: 'Geçmişler', durum: 'Durumlar' } as Record<string, string>,
@@ -877,6 +943,21 @@ export const TR_EXTRA = {
     status: { calisir: 'çalışır', kismi: 'kısmi', planli: 'planlı', hikaye: 'hikâye', calismiyor: 'çalışmıyor' } as Record<string, string>,
     noDesc: 'Türkçe açıklama henüz yok.',
     monsterSummary: (size: string, type: string, cr: string, ac: number, hp: number) => `${size} ${type}; CR ${cr}, AC ${ac}, ${hp} HP.`,
+    /** KATALOG-F2: katalog canavarının hız türleri ve haritadaki kaplaması (altıgen). */
+    speedKind: { fly: 'uçuş', swim: 'yüzme', climb: 'tırmanma', hover: 'süzülür' } as Record<string, string>, footprint: 'Kaplama', hexes: (n: number) => `${n} altıgen`,
+    /** KATALOG-DEX-DENGE-HAZIRLIK: katalog canavarı kartı (Mühür Ruhu evrim çizgisi, hasar bağışıklığı/zayıflık, eylem satırları, Faz 2). */
+    kat: {
+      evo: 'Evrim', sv: (n: number) => `Sv.${n}`, line: (dmg: string) => `${dmg} çizgisi`, immune: 'Hasar bağışıklığı', vuln: 'Zayıflık',
+      phase2: 'Faz 2 (yarı can)', melee: 'Yakın dövüş saldırısı', ranged: 'Menzilli saldırı', reach: (ft: number) => `erişim ${ft} ft`,
+      range: (ft: number) => `menzil ${ft} ft`, hit: 'İsabet', plus: ' + ', times: (n: number) => ` Turda ${n} kez (Multiattack).`,
+      save: (ab: string, dc: number) => `${ab} kurtarma zarı, DC ${dc}`, half: ' Başarıda yarısı.', recharge: (n: number) => ` Yeniden dolar: ${n}–6.`,
+      area: { cone: (ft: number) => `${ft} ft koni`, line: (ft: number, w: number) => `${ft} ft çizgi (${w} ft geniş)`, emanation: (ft: number) => `${ft} ft yayılım`,
+        sphere: (ft: number) => `${ft} ft yarıçaplı küre`, cube: (ft: number) => `${ft} ft küp` } as Record<string, (ft: number, w: number) => string>,
+      conds: (list: string) => ` Durum: ${list}.`, push: (ft: number) => ` ${ft} ft itme.`, pull: (range: number, ft: number) => `${range} ft içindeki hedefi ${ft} ft çeker.`,
+      rays: (n: number, ft: number) => `${n} ışın, menzil ${ft} ft`, strike: (name: string) => `${name} saldırısı.`, uses: (n: number) => ` Savaşta ${n} kez.`,
+      legendary: (n: number) => `Efsanevi eylem (turda ${n})`, weakLoss: (list: string) => `Zayıflık kalkar: ${list}.`, breathRefill: 'Nefes yeniden dolar.',
+      areaMul: (x: number) => `Nefes alanı ×${String(x).replace(".", ",")}.`, condImmune: 'Durum bağışıklığı',
+    },
     /** Dungeondex prospektüsü (harita/belgeler/DUNGEONDEX-PROSPEKTUS.md): bölüm başlıkları ve veriden üretilen satırlar. */
     pro: {
       sec: { ne: 'Ne işe yarar', nasil: 'Nasıl kullanılır', etken: 'Etken içerik', risk: 'Riskler', kimler: 'Kimler kullanamaz', maliyet: 'Maliyet ve ağırlık', durum: 'Oyundaki durum', malzeme: 'Malzeme ve bedel' } as Record<string, string>,
@@ -888,7 +969,20 @@ export const TR_EXTRA = {
       l: { damage: 'Hasar', twoHand: 'iki elle', range: 'Menzil', reach: 'Erişim', mastery: 'Ustalık', props: 'Özellikler', ac: 'AC', save: 'Kurtarma zarı',
         area: 'Alan', burning: 'Yanma', conditions: 'Durumlar', escape: 'Kurtulma', heal: 'İyileştirme', tempHp: 'Geçici HP', duration: 'Süre', coat: 'Silaha sürülür',
         bonus: 'Büyülü bonus', onHit: 'İsabette', spells: 'Yüklü büyüler', charges: 'Yük', attune: 'Uyum', cost: 'Maliyet', weight: 'Ağırlık', rarity: 'Nadirlik',
-        don: 'Giyme / çıkarma', strength: 'Güç şartı', stealth: 'Gizlen', category: 'Sınıf', reason: 'Not', diff: 'Oyunda farklı', fixedDc: 'Sabit DC', setAbility: 'Yetenek değeri' },
+        don: 'Giyme / çıkarma', strength: 'Güç şartı', stealth: 'Gizlen', category: 'Sınıf', reason: 'Not', diff: 'Oyunda farklı', fixedDc: 'Sabit DC', setAbility: 'Yetenek değeri',
+        base: 'Taban silah / zırh', baseDiff: 'Taban farkı (henüz oyunda yok)', attuneBy: 'Uyum koşulu', source: 'Kaynak', features: 'Çalışan / çalışmayan güç' },
+      katNadirlik: { olagandisi: 'Sıra Dışı', nadir: 'Nadir', cokNadir: 'Çok Nadir', efsanevi: 'Efsanevi', yadigar: 'Yadigâr' } as Record<string, string>,
+      katDurum: { calisir: 'çalışır', kismi: 'kısmen çalışır', planli: 'planlı (henüz oyunda yok)', calismiyor: 'çalışmıyor' } as Record<string, string>,
+      katKaynak: (ref: string) => `Dice & Hex özgün eşya kataloğu (${ref})`, priceless: 'Satılamaz / paha biçilemez',
+      // Görev MUHUR-TASI-PROSPEKTUS: Mühür taşı bilgi satırları (kademe PDF Kaltakkıran §4 tablosundan; ruh data/bosslar-muhur.json `ganimet`).
+      muhur: { kademe: 'Kademe', ruh: 'Mühür Ruhu', socket: 'Takılabilir', hosts: { zirh: 'zırh', kalkan: 'kalkan', cubbe: 'cübbe (nadir ve üstü)', ozel: "Hex'in Paladin Zırhı, Koruyucu Ejderha Mührü" } as Record<string, string>, tier: { 1: 'Seviye 1 · Çatlak Taş', 2: 'Seviye 2 · Uyanmış Taş', 3: 'Seviye 3 · Boss Taşı' } as Record<number, string> },
+      // Görev BOSS-IMZA-GORSEL: üç ana boss (görsel data/boss-gorsel.json `ana`) ve eşya görsel varyantları (data/esya-gorsel-varyant.json).
+      anaBoss: {
+        hex: { ad: 'Hex', unvan: 'Princeps Tenebrarum', tam: 'Hex, Princeps Tenebrarum' },
+        tarvok: { ad: 'Tarvok', unvan: 'Dağezen', tam: 'Dağezen Tarvok' },
+        mora: { ad: 'Mora', unvan: 'Al-İha', tam: 'Al-İha Mora' },
+      } as Record<string, { ad: string; unvan: string; tam: string }>,
+      gorselVaryant: { kapali: 'Kapalı', acik: 'Açık (uyanık)', hasarli: 'Hasarlı' } as Record<string, string>,
       v: {
         dexMod: 'DEX', dexMax: (n: number) => `DEX (en çok ${n})`, shield: (n: number) => `+${n} (kalkan)`,
         minutes: (a: number, b: number) => `${a} dk giyme, ${b} dk çıkarma`, stealthDis: 'Gizlen (Stealth) zarlarında dezavantaj',
@@ -978,6 +1072,8 @@ export const TR_EXTRA = {
       "Ejderhalar (kırmızı)": "Ejderhalar (kırmızı)",
       "Ejderha soyu": "Ejderha soyu",
       "Göksel varlıklar": "Göksel varlıklar",
+      "Kadim Yaratıklar": "Kadim Yaratıklar",
+      "Mühür Ruhu": "Mühür Ruhu",
     } as Record<string, string>,
   },
 };

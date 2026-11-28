@@ -2,6 +2,7 @@
  * İstekleri (komutları) doğrular ve çözümler: kim neyi yapabilir, zarlar, kurallar.
  * Sonuç olarak olaylar üretir. Bu kod "yetkili" tarafta (GM'in cihazı veya sunucu) çalışır.
  */
+import { resourceLevel } from './classLevel';
 import { executeJumpDown } from './drop';
 import { annotateSaveWhy } from './saveWhy';
 import { executeAirMove } from './airMove';
@@ -9,7 +10,7 @@ import { beadAfterEvents, beadTurnEndEvents, executeBeadTouch } from './bead';
 import { distance } from '../rules/hex';
 import { exhaustionGain } from './deathWard';
 import { commandEndHookEvents, turnStartHookEvents } from './turnHooks';
-import { auraTriggerEvents } from './auraCore';
+import { auraOwnerTurnEvents, auraTriggerEvents } from './auraCore';
 import { executeDismount, executeMount, riderCleanup } from './mounted';
 import { controlledCommandProblem, controlledMountOf, controlledNow, ridMountIds } from './binekMb2';
 import { binekMb2On } from './binekMb2Surum';
@@ -55,7 +56,7 @@ import {
 } from './features';
 import { executeMonsterAttack, executeMultiattack } from './monsters';
 import { executeJump, executeMove, executePlace, executeStartBattle } from './movement';
-import { executeHide, executeSearch, noticeEvents, revealEvent, attackRevealEvents } from './stealth';
+import { executeHide, executeSearch, noticeEvents, revealEvent, attackRevealEvents, supremeSneakEndEvents } from './stealth';
 import { executeDistract } from './distract';
 import { executeUseItem } from './items';
 import { executeSkillCheck } from './checks';
@@ -77,6 +78,8 @@ import { effectTurnEndEvents, effectTurnStartEvents } from './effects';
 import { soyTurnStartEvents } from './soyEtki';
 import { celestialTurnEndEvents, celestialTurnStartEvents } from './celestial';
 import { glideTurnEndEvents, glideTurnStartEvents } from './flightPrim';
+import { stormStageEvents } from './stormStage';
+import { detachSelfEvents } from './attach';
 import { casterEndZoneEvents, casterTurnZoneEvents, movableZoneOf, repelPushEvents, zoneDriftEnterEvents, zoneDriftEvents, zoneTurnEvents } from './zones';
 import { bondEvents, curseSpellEvents, sanctuaryCheck } from './wards';
 import { askChoice } from '../rules/choice';
@@ -87,7 +90,13 @@ import { executeVerticalMove } from './altitude';
 import './hiddenZones';
 // Kuyruk K73c: su altı nefes ve sudan çıkış (komut sonu kancası, sürüm 64+).
 import './underwater';
-import { executeDropItem, executePickUp } from './heldItems';
+// Görev KARAR104-KALAN: likantrop dönüşümü (komut sonu kancası, sürüm 104+).
+import './lycanthrope';
+// Görev KATALOG-F0: yarı can fazı (komut sonu kancası, sürüm 107+).
+import './faz2';
+import './katalog109';
+import './katalog109Alan';
+import { executeDropItem, executePickUp, unconsciousDropEvents } from './heldItems';
 import { allyStoredOwner } from './paket/p11cast';
 import { executeDropBlade } from './s2spells';
 import { spendSlot } from './slots';
@@ -113,6 +122,7 @@ import { caveDiscoveryEvents, executeForestUse, forestAfterEvents, forestRoundEv
 import { greaseAfterEvents } from './ignite';
 import { hexResolverOn, resolveCommandEffects } from './hexResolver';
 import { applyEvents, speedHexes } from './reduce';
+import { mcCastView } from './mc3';
 import { goalEvents } from './goals';
 import { executeRally, moraleAfterEvents, moraleStartEvents } from './morale';
 import { alarmEvents, executeAlarmGroup, formGroupsEvent, patrolEvents, patrolOf } from './alarm';
@@ -155,9 +165,9 @@ function startOfTurnEvents(c: Combatant, rng: Rng): BattleEvent[] {
     if (natural !== 20 && (natural === 1 || natural + bonus < 10) && c.sinif97 && c.traits?.includes('indomitable') && resourceLeft(c, 'indomitable') > 0) {
       const again = rollD20(dsMode, rollTag(rng, { kind: 'deathSave', by: c.id })).kept;
       const nat2 = survivor && again >= 18 ? 20 : again;
-      bonusDice = [{ label: 'Indomitable', die: 'd20', value: nat2 + c.level - natural, resource: 'indomitable', holderId: c.id }];
+      bonusDice = [{ label: 'Indomitable', die: 'd20', value: nat2 + resourceLevel(c, 'indomitable') - natural, resource: 'indomitable', holderId: c.id }];
       natural = nat2;
-      bonus += c.level;
+      bonus += resourceLevel(c, 'indomitable');
     }
     let successes = c.deathSaves.successes;
     let failures = c.deathSaves.failures;
@@ -201,6 +211,18 @@ function startOfTurnEvents(c: Combatant, rng: Rng): BattleEvent[] {
 
 /** Komutu çözer; komutu veren gizlenmişse ve komut onu ortaya çıkarıyorsa bunu da ekler. */
 export function execute(state: BattleState, cmd: Command, ctx: CommandContext, rng: Rng): CommandResult {
+  // Görev MC3 (kural sürümü 105): çoklu sınıflı büyücünün büyüsü kendi sınıfının DC/saldırısıyla ve (`pact`) ayrı Pact
+  // havuzundan: komut gölge durumda çalışır, olaylar gerçek duruma uygulanır (`mc3.ts`). Tek sınıfta doğrudan.
+  const mc = mcCastView(state, cmd);
+  if (!mc) return executeBase(state, cmd, ctx, rng);
+  if ('error' in mc) return fail(mc.error);
+  const r = executeBase(mc.state, cmd, ctx, rng);
+  if (!r.ok) return r;
+  const events = mc.mapEvents(r.events);
+  return { ok: true, events, state: applyEvents(state, events) };
+}
+
+function executeBase(state: BattleState, cmd: Command, ctx: CommandContext, rng: Rng): CommandResult {
   // Kuyruk S1: haritadan ayrılma, büyünün yapımıyla aynı yol (eylem, slot, hedef denetimi).
   // Hazırla (Ready): tutulan büyünün salınması yalnız motorun iç komutu (tepkiyle; `ready.ts`).
   if (cmd.type === 'cast_spell' && cmd.fromReady) return fail('Hazırlanan büyü yalnız tetikle salınır.');
@@ -327,6 +349,9 @@ export function execute(state: BattleState, cmd: Command, ctx: CommandContext, r
   // Kuyruk K48: Moral tam modu (dost düştü, korku; 0'da çökme, ≥ 1'de çökmenin bitmesi).
   const morale = moraleAfterEvents(state, next, events);
   if (morale.length) { next = applyEvents(next, morale); events = [...events, ...morale]; }
+  // Görev KARAR104-KALAN A7 (104+): bu komutta Unconscious olan elindekini düşürür.
+  const knocked = unconsciousDropEvents(state, next);
+  if (knocked.length) { next = applyEvents(next, knocked); events = [...events, ...knocked]; }
   const reveal = revealEvent(state, next, cmd);
   if (reveal) { next = applyEvents(next, [reveal]); events = [...events, reveal]; }
   // GENEL96 C12 (sürüm 96+): saldırı zarı atan başka gizlenmişler (bonus vuruş, tepki, Ready, takip saldırısı).
@@ -560,7 +585,7 @@ function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, r
     const steed = controlledMountOf(state, state.combatants[cmd.actorId]);
     if (steed && state.order[state.turnIndex] === cmd.actorId) return executeCommand(state, { ...cmd, actorId: steed.id }, ctx, rng);
   }
-  const outOfTurn0 = (cmd.type === 'cast_spell' && (isReactionSpell(cmd.spellName) || !!cmd.fromReady)) || cmd.type === 'initiative_swap';
+  const outOfTurn0 = (cmd.type === 'cast_spell' && (isReactionSpell(cmd.spellName) || !!cmd.fromReady)) || cmd.type === 'initiative_swap' || readyInner;
   // Kuyruk MB2 (74+): kontrollü binek binicisinin turunda, binicinin kararıyla oynar (yalnız hareket, Dash, Disengage, Dodge).
   const ctrl = controlledGate(state, cmd, ctx, outOfTurn0);
   if (ctrl && 'error' in ctrl) return fail(ctrl.error);
@@ -766,7 +791,7 @@ function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, r
   if (cmd.type === 'change_floor') return executeChangeFloor(state, actor, rng);
   if (cmd.type === 'stunning_strike') return executeStunningStrike(state, actor, cmd.targetId, rng);
   if (cmd.type === 'eldritch_smite') return executeEldritchSmite(state, actor, rng);
-  if (cmd.type === 'bonus_strike') return executeBonusStrike(state, actor, cmd.targetId, cmd.technique, rng);
+  if (cmd.type === 'bonus_strike') return executeBonusStrike(state, actor, cmd.targetId, cmd.technique, rng, !!cmd.crossSide);
   if (cmd.type === 'sphere_roll') return executeSphereRoll(state, actor, cmd.to);
   if (cmd.type === 'command_summons') return executeCommandSummons(state, actor);
   if (cmd.type === 'sphere_carry') return executeSphereCarry(state, actor, cmd.targetId, !!cmd.drop);
@@ -818,6 +843,15 @@ function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, r
     return finish(state, [...r.events, ...chain.events]);
   }
   if (cmd.type === 'dismount') return executeDismount(state, actor, cmd.to, cmd.toFt);
+  // Görev KARAR104 (sürüm 104, A2): yapışan kendi hareketiyle ayrılır (5 ft), sonra yürür/atlar.
+  if (cmd.type === 'move' || cmd.type === 'jump' || cmd.type === 'shift_move') {
+    const det = detachSelfEvents(state, actor);
+    if (typeof det === 'string') return fail(det);
+    if (det.length) {
+      const r = executeCommand(applyEvents(state, det), cmd, ctx, rng);
+      return r.ok ? { ok: true, state: r.state, events: [...det, ...r.events] } : r;
+    }
+  }
   // Kuyruk 19 (Mounted Combat): binici kendi yürümez; bineği taşır.
   if (actor.riding && (cmd.type === 'move' || cmd.type === 'jump' || cmd.type === 'shift_move')) return fail('Bineğin üstündesin: önce in (bineğin hareketiyle taşınırsın).');
   // Kuyruk MB1 (68+): binicinin kendi tırmanması, dikey hareketi ve aşağı atlaması da yok (bineğin irtifasını izler).
@@ -832,7 +866,7 @@ function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, r
   if (cmd.type === 'move') return cmd.toFt !== undefined ? executeAirMove(state, actor, cmd.to, cmd.toFt, rng) : executeMove(state, actor, cmd.to, rng);
   if (cmd.type === 'shift_move') return executeShiftMove(state, actor, cmd.to, rng);
   if (cmd.type === 'superior_defense') return executeSuperiorDefense(state, actor);
-  if (cmd.type === 'steed_action') return executeSteedAction(state, actor, cmd.kind, rng, cmd.targetId, cmd.to);
+  if (cmd.type === 'steed_action') return executeSteedAction(state, actor, cmd.kind, rng, cmd.targetId, cmd.to, !!cmd.crossSide);
   if (cmd.type === 'initiative_swap') return executeInitiativeSwap(state, actor, cmd.allyId);
   if (cmd.type === 'jump') return executeJump(state, actor, cmd.to, rng);
   if (cmd.type === 'climb') return executeClimb(state, actor, cmd.to, rng);
@@ -859,7 +893,7 @@ function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, r
   if (cmd.type === 'ready') return executeReady(state, actor, cmd);
   if (cmd.type === 'help') return executeHelp(state, actor, cmd.targetId, rng);
   if (cmd.type === 'distract') return executeDistract(state, actor, cmd.at);
-  if (cmd.type === 'use_item') return executeUseItem(state, actor, cmd.itemId, cmd.targetId, rng);
+  if (cmd.type === 'use_item') return executeUseItem(state, actor, cmd.itemId, cmd.targetId, rng, !!cmd.crossSide);
   if (cmd.type === 'moral_rally') return executeRally(state, cmd);
   if (cmd.type === 'dash') {
     const dashed: BattleEvent[] = [{ type: 'dashed', actorId: actor.id }];
@@ -944,7 +978,7 @@ function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, r
   if (cmd.type === 'familiar_strike') return executeFamiliarStrike(state, actor, cmd.targetId, rng);
   if (cmd.type === 'familiar_order') return executeFamiliarOrder(state, actor);
   if (cmd.type === 'gaze') return executeGaze(state, actor, cmd.targetId);
-  if (cmd.type === 'monster_ability') return executeMonsterAbility(state, actor, cmd.abilityId, cmd.targetId, cmd.targetHex, rng, cmd.option);
+  if (cmd.type === 'monster_ability') return executeMonsterAbility(state, actor, cmd.abilityId, cmd.targetId, cmd.targetHex, rng, cmd.option, !!cmd.crossSide);
   if (cmd.type === 'retreat') return fail('Bilinmeyen komut.');
   // Kuyruk S2 (sürüm 41): dikey hareket, eşya bırakma ve yerden alma.
   // Kuyruk K66a (sürüm 50): yarıktaki uçmayan yaratık tırmanır (çift maliyet; 0 ft'te bitişik zemine çıkış).
@@ -1016,6 +1050,8 @@ function turnEndChain(state: BattleState, id: string, rng: Rng, global: boolean)
   // Tur sonu harita etkileri (sıcak, soğuk, alevde bitirme) sırası biten için.
   const ending = turnEndMapEvents(cur, cur.combatants[id] as Combatant, rng);
   push(ending);
+  // Görev KARAR104-KALAN A6 (104+): Supreme Sneak siperi turun sonunda.
+  push(supremeSneakEndEvents(cur, id));
   // Turunu düşman yayılımında (Spirit Guardians) bitiren save yapar.
   const aura = auraTurnEndEvents(cur, cur.combatants[id] as Combatant, rng);
   push(aura);
@@ -1113,10 +1149,15 @@ function turnStartChain(state: BattleState, id: string, rng: Rng): { events: Bat
   // Kuyruk 19: büyücünün tur başı alanı (Faithful Hound ısırığı).
   const bite = casterTurnZoneEvents(cur, id, rng);
   push(bite);
+  // Görev KARAR104 (sürüm 104, A1): aşamalı alanların bu tur başındaki aşaması (Storm of Vengeance).
+  const stormStage = stormStageEvents(cur, id, rng);
+  push(stormStage);
   const zoneStart = zoneTurnEvents(cur, id, 'start', rng);
   push(zoneStart);
   const auraStart = auraTriggerEvents(cur, id, 'turnStart', rng);
   push(auraStart);
+  // GECE-KATALOG-KALAN (110; yalnız veride `ownerTurnStart` aura varken): sahibinin tur başında tek hedefli aura (Mirage Vesvese).
+  push(auraOwnerTurnEvents(cur, id, rng));
   // Kuyruk K54b: kayıtlı tur başı kancaları (imza: Arazi Okuma).
   const hooked = turnStartHookEvents(cur, id, rng, applyEvents);
   push(hooked);
@@ -1151,4 +1192,10 @@ function controlledGate(state: BattleState, cmd: Command, ctx: CommandContext, o
 }
 
 // Hazırla (Ready, sürüm 90): tutulan büyü salınırken iç komut (sıra ve eylem ekonomisi dışında; slot hazırlarken harcandı).
-registerReadyCast((s, cmd, rng) => executeCommand(s, cmd, { isGm: true, playerId: s.combatants[cmd.actorId]?.ownerId ?? null }, rng));
+/** Görev KARAR104-KALAN A9: Hazırla yanıtının iç komutu (eşzamanlı; yalnız salma sırasında doğru): sıra dışı çalışır. */
+let readyInner = false;
+registerReadyCast((s, cmd, rng) => {
+  const prev = readyInner;
+  readyInner = true;
+  try { return executeCommand(s, cmd, { isGm: true, playerId: s.combatants[(cmd as { actorId: string }).actorId]?.ownerId ?? null }, rng); } finally { readyInner = prev; }
+});

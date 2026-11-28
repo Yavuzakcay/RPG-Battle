@@ -5,6 +5,7 @@
  * karakter çekmecesi. Hareketli katman ve harita kuralları (Adım 8) henüz yok; animasyonlar
  * en sona bırakıldı (Adım 12).
  */
+import { resourceLabel } from './ui/classLabel';
 import { sinif97On } from './battle/sinif97Surum';
 import { karar101On } from './battle/karar101Surum';
 import { heldBy } from './battle/karar101';
@@ -23,7 +24,7 @@ const featHex = (f: UsableFeature | undefined): 'hex' | 'after' | null => (!f ? 
 import { needSensed } from './battle/imza54';
 import { changeFloorProblem, floorLinkOf } from './battle/floors';
 import { metamagicProblem, TRANSMUTE_TYPES } from './battle/sorcerer';
-import { overchannelProblem } from './battle/apex';
+import { overchannelProblem, palmEnding, quiveringOf } from './battle/apex';
 import { mountProblem } from './battle/mounted';
 import { dismountOptions } from './ui/dismountOptions';
 import { swallowedOnTop, swallowedStack } from './ui/swallowUi';
@@ -38,13 +39,14 @@ import { createPortal } from 'react-dom';
 import { SHEET_BAR_H, TOP_STRIP_H, isPortraitPhone, portraitScaleScreen, sheetOpenFor, sheetOpenHeight, stageBox } from './ui/battleLayout';
 import { droppableWeapons, groupName, heldItemName, isNaturalWeapon } from './ui/heldItemName';
 import type { Spell } from './data';
-import { resourceLeft, type AttackOption, type BattleState, type Combatant, type Command, type CunningOption } from './battle';
+import { resourceLeft, type AttackOption, type BattleEvent, type BattleState, type Combatant, type Command, type CunningOption } from './battle';
 import { resourceDef, resourceUsable } from './rules/classFeatures';
 import { pickerLevels, usesShown } from './ui/slotInfo';
 import { getMap, maps } from './map/maps';
 import { economyBlock, freeCastResource, preferBonus } from './battle/economy';
 import { readyOn } from './battle/readySurum';
 import { READY_DRAFT, ReadyPanel, type ReadyDraft } from './ui/ReadyPanel';
+import { HOSTILE_COMMANDS, crossProbe } from './ui/crossTarget';
 import { bodyAt, bodyOf, isMultiHex } from './battle/body';
 import { dimLightOn, optionalRules, ruleOf, stuckInBog } from './battle/maprules';
 import { standUpProblem } from './battle/grapple';
@@ -53,6 +55,7 @@ import { CUNNING, cunningOptions, hasTrait, usedThisTurn } from './battle/classT
 import { offhandProblem } from './battle/offhand';
 import { featureProblem } from './battle/divine';
 import { ilhamOf, inspirePayable } from './battle/bard';
+import { bossDefeatsIn, markBossesDefeated } from './app/itemVariant';
 import { loadSettings as loadPreviewSettings, loadStore as loadDiscovery, record as recordDiscovery, saveStore as saveDiscovery } from './app/discovery';
 import { focusActionProblem, stunningProblem } from './battle/martial';
 import { civiliansAlive, isTargetable } from './battle/common';
@@ -67,7 +70,10 @@ import { cloudBaseFt, cloudCastProblem, cloudPointProblem, cloudRing, stormSourc
 import { speedZero as hasSpeedZero } from './rules/conditions';
 import { distance, hexKey, sameHex, type Offset } from './rules/hex';
 import { SKILLS, SKILL_IDS, skillBonus } from './rules/skills';
-import { GM_CONTEXT, contextFor, dispatch, type Session } from './ui/session';
+import { GM_CONTEXT, contextFor, dispatch, setDispatchSink, type RemotePrompt, type Session, type SessionWatch } from './ui/session';
+import type { UzakKomut } from './room/host';
+import type { ReactionAnswer, ReactionRequest } from './rules/reactionChoice';
+import { isRecording } from './rules/manualDice';
 import { getLang, t, useLang } from './i18n';
 import { completeReason, reasonOr, reasonText } from './ui/reasons';
 /** Motor gerekçesi seçili dile (null kalır). */
@@ -122,7 +128,7 @@ import { activeTool, hexOwner, openGoalTool, toolbarShown, type ActiveTool, type
 import { hasSavedBattle, loadBattle, saveBattle } from './app/battleSave';
 import { ThemeButton } from './ui/theme';
 import { battleSummary } from './app/setup';
-import { autoplayEnemyTurns, autoplaySummonTurn } from './ui/autoplay';
+import { autoplayEnemyTurns, autoplayPartyTurn, autoplaySummonTurn } from './ui/autoplay';
 import { shiftHexes } from './battle/shift';
 import { brutalOptions, brutalReady, type BrutalBlow } from './battle/brutal';
 import { steedActions } from './battle/steed';
@@ -147,7 +153,7 @@ import { useEffectsDensity, useEffectsSetting, useSpriteAnimSetting } from './ui
 import { saveMapTint, storedMapTint } from './ui/mapTintSetting';
 import { RageFlames } from './ui/RageFlames';
 import { LOOP_SCALE, MAX_ANIMATED, ROTATE_MS, beamFor, limitBadges, filterStyle, loopEffectsFor, outlineColor, placeLoops, tokenFilters, type BeamKind } from './ui/statusFx';
-import { useDiceFlow } from './ui/diceFlow';
+import { useDiceFlow, type RemoteAsker } from './ui/diceFlow';
 import { DicePrompt } from './ui/DicePrompt';
 import { ReactionPrompt } from './ui/ReactionPrompt';
 import { reactionDecider, useReactionPolicies } from './ui/reactionSetting';
@@ -205,6 +211,9 @@ import { throwProblem } from './battle/objectMotion';
 import { concealed, objectShown } from './battle/hiddenObjects';
 import { OBJECTS, objectAt } from './battle/objectData';
 import { hideBlockReason, hideCover, hideZones, revealPuff, tokenView, viewerOf } from './ui/stealthView';
+import { setViewerHpVis } from './oda/active';
+import { useWakeLock } from './ui/wakeLock';
+import { IZLEYICI_GM, alanGorunur, gmTuzaklari, jetonGorunumu, nesneGorunumu, type Izleyici } from './room/view';
 import { MoralBar } from './ui/MoralBar';
 import { DamageChip, GlyphBadges, GlyphText } from './ui/glyph/Glyph';
 import { glyphLabel } from './ui/glyph/glyphs';
@@ -374,7 +383,7 @@ function Drawer(props: { c: Combatant; state: BattleState; onClose: () => void; 
       {c.concentration && <p>{D.concentration(c.concentration.spell)}</p>}
       {(plain(usableResources(c)).length > 0 || c.sneakAttackDice > 0) && (
         <p>{D.features([
-          ...plain(usableResources(c)).map(([id, n]) => `${resourceDef(id)?.name ?? id}${usesShown(n) === null ? '' : ` ${n}`}`),
+          ...plain(usableResources(c)).map(([id, n]) => `${resourceLabel(id, resourceDef(id)?.name)}${usesShown(n) === null ? '' : ` ${n}`}`),
           c.sneakAttackDice > 0 ? `Sneak Attack ${c.sneakAttackDice}d6` : '',
         ].filter(Boolean).join(' · '))}</p>
       )}
@@ -389,8 +398,14 @@ function Drawer(props: { c: Combatant; state: BattleState; onClose: () => void; 
 
 /** Kuyruk 43b: slot seçiminde 0 = Divine Intervention ile slotsuz (`cast_spell.free`). */
 const FREE_SLOT = 0;
-const slotFields = (slot: number | null): { slotLevel?: number; free?: true } =>
-  (slot === FREE_SLOT ? { free: true } : slot ? { slotLevel: slot } : {});
+/** Görev MC3: çoklu sınıfın ayrı Pact havuzu (`cast_spell.pact`; yuva seviyesi Pact seviyesi). */
+const PACT_SLOT = -1;
+const slotFields = (slot: number | null): { slotLevel?: number; free?: true; pact?: true } =>
+  (slot === FREE_SLOT ? { free: true } : slot === PACT_SLOT ? { pact: true } : slot ? { slotLevel: slot } : {});
+/** Seçilen slotun büyü seviyesi (Pact: havuzun seviyesi). */
+const pickedLevel = (a: Combatant | undefined, slot: number | null): number | null => (slot === PACT_SLOT ? a?.pactSlots?.level ?? null : slot);
+/** Görev MC3: bu büyü ayrı Pact havuzundan yapılabilir mi (havuzda yuva var, Pact seviyesi büyünün seviyesine yetiyor). */
+const pactUsable = (a: Combatant, spell: Spell): boolean => !!a.pactSlots && a.pactSlots.left > 0 && spell.level > 0 && a.pactSlots.level >= spell.level;
 
 /** Büyü komutuna seçilen slot seviyesi (seçilmediyse komut olduğu gibi: en düşük uygun slot). */
 const withSlot = (cmd: Command, slot: number | null): Command =>
@@ -456,7 +471,7 @@ function MetamagicPicker(props: { actor: Combatant; spell: Spell; value: string[
 
 /** SD7: slot seçicinin (düğmeler + etki satırları) balonda ayıracağı yükseklik; seçici yoksa 0. */
 const pickerHeight = (actor: Combatant, spell: Spell): number =>
-  spell.level > 0 && (slotChoices(actor, spell).length > 1 || !!freeCastResource(actor, spell.name, undefined, true)) ? 250 : 0;
+  spell.level > 0 && (slotChoices(actor, spell).length > 1 || !!freeCastResource(actor, spell.name, undefined, true) || pactUsable(actor, spell)) ? 250 : 0;
 
 /**
  * Slot seçimi (SD7): yalnız şu an kullanılabilen seviyeler (büyü seviyesi ve üstü, kalan slotu > 0), varsayılan en düşük; seçili düğme
@@ -469,10 +484,11 @@ function SlotPicker(props: { actor: Combatant; spell: Spell; value: number | nul
   const levels = pickerLevels(usable, props.spell);
   // Kuyruk 43b: Divine Intervention gibi listeli kaynak kaldıysa "slotsuz" seçeneği (slot kalmış olsa da).
   const freeId = props.spell.level > 0 ? freeCastResource(props.actor, props.spell.name, undefined, true) : null;
-  if (props.spell.level === 0 || (usable.length < 2 && !freeId)) return null;
-  const valid = props.value === FREE_SLOT ? !!freeId : props.value !== null && levels.includes(props.value);
-  const current = valid ? (props.value as number) : (levels[0] ?? FREE_SLOT);
-  const effLevel = current === FREE_SLOT ? props.spell.level : current;
+  const pact = pactUsable(props.actor, props.spell);
+  if (props.spell.level === 0 || (usable.length < 2 && !freeId && !pact)) return null;
+  const valid = props.value === FREE_SLOT ? !!freeId : props.value === PACT_SLOT ? pact : props.value !== null && levels.includes(props.value);
+  const current = valid ? (props.value as number) : (levels[0] ?? (pact ? PACT_SLOT : FREE_SLOT));
+  const effLevel = current === FREE_SLOT ? props.spell.level : current === PACT_SLOT ? props.actor.pactSlots!.level : current;
   return (
     <div className="slot-picker" role="radiogroup" aria-label={B.slotPick}>
       <small>{B.slotPick}</small>
@@ -480,6 +496,10 @@ function SlotPicker(props: { actor: Combatant; spell: Spell; value: number | nul
         <button key={l} role="radio" aria-checked={l === current} className={l === current ? 'on' : 'ghost'}
           onClick={() => props.onChange(l === levels[0] ? null : l)}>{B.slotLevel(l, props.actor.spellSlots[l - 1] ?? 0)}</button>
       ))}
+      {pact && (
+        <button role="radio" aria-checked={current === PACT_SLOT} className={current === PACT_SLOT ? 'on' : 'ghost'}
+          onClick={() => props.onChange(current === PACT_SLOT ? null : PACT_SLOT)}>{B.pactSlot(props.actor.pactSlots!.level, props.actor.pactSlots!.left)}</button>
+      )}
       {freeId && (
         <button role="radio" aria-checked={current === FREE_SLOT} className={current === FREE_SLOT ? 'on' : 'ghost'} title={B.freeCastInfo}
           onClick={() => props.onChange(current === FREE_SLOT ? null : FREE_SLOT)}>{B.freeCast(resourceDef(freeId)?.name ?? freeId, usesShown(resourceLeft(props.actor, freeId)))}</button>
@@ -521,7 +541,10 @@ const usableResources = (c: Combatant): Array<[string, number]> =>
   Object.entries(c.resources).filter(([id, n]) => n > 0 && resourceUsable(id));
 
 /** Haritalı savaş ekranı. `exitLabel` çıkış düğmesinin adı (kurulum ekranına dönüş). */
-export function Battle(props: { initial: Session; /** Görev OD1C: haritada tamamlanacak bekleyen hedefler içeren taslak. */ goalDraft?: GoalsDraft; mapFilter?: string; onExit: (final?: BattleState) => void; exitLabel?: string; restored?: boolean }) {
+export function Battle(props: { initial: Session; /** Görev OD1C: haritada tamamlanacak bekleyen hedefler içeren taslak. */ goalDraft?: GoalsDraft; mapFilter?: string; onExit: (final?: BattleState) => void; exitLabel?: string; restored?: boolean;
+  /** Görev ODA-1: salt izleme (çevrimiçi oda oyuncusu): oturum dışarıdan gelir; kayıt yok, dokunma kapalı. */ watch?: SessionWatch;
+  /** Görev ODA-1: olay günlüğü her değiştiğinde (çevrimiçi oda host'u yayar). */ onEvents?: (events: BattleEvent[]) => void;
+  /** Görev ODA-2: odadan kurulan savaş: çevrimiçi host varsa uzak oyuncu komutları ve zar/tepki istemleri bu ekrandan. */ odaId?: string }) {
   const stage = useStage();
   // Görev D: telefon dikey yerleşimi (üstte sıra şeridi, ortada harita, altta çekmece); yatay ve masaüstü aynı.
   const portrait = stage.portrait;
@@ -540,7 +563,92 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const isPlayer = (id: string) => { const c = session.state.combatants[id]; return !!c && c.side === 'party' && !c.civilian; };
   // Tepki ayarı (Görev R1): oyuncu karakterine sor / her zaman / asla; düşmanlar yapay zekâ / her zaman / asla.
   const [policies, cyclePolicy] = useReactionPolicies();
-  const dice = useDiceFlow<Session>(session.state.diceMode ?? 'auto', isPlayer, setSession, Math.random, reactionDecider(policies, isPlayer));
+  // Görev ODA-2: GM cihazında host köprüsü. Uzak oyuncunun komutu (yetkisi host'ta denetlenmiş) ekran boşken bu zar akışıyla
+  // çalışır; uzak oyuncunun karakterinin zar/tepki istemi onun cihazına gider (Game Master yine de karar verebilir).
+  const odaId = props.odaId;
+  const stateRef = useRef(session.state);
+  stateRef.current = session.state;
+  const [odaHost, setOdaHost] = useState(false);
+  const kopru = useRef<import('./screens/odaCanli').HostKoprusu | null>(null);
+  const odaMod = useRef<typeof import('./screens/odaCanli') | null>(null);
+  const [uzakKuyruk, setUzakKuyruk] = useState<UzakKomut[]>([]);
+  const aktifUzak = useRef<UzakKomut | null>(null);
+  useEffect(() => {
+    if (!odaId) return undefined;
+    let iptal = false;
+    void import('./screens/odaCanli').then((m) => {
+      if (iptal) return;
+      odaMod.current = m;
+      // Görev ODA-4: sayfa yenilendiyse önceki çevrimiçi oda aynı kodla, kayıtlı üyelerle geri açılır.
+      void m.hostDirilt(odaId).then(() => {
+        if (iptal) return;
+        kopru.current = m.hostSavasBagla(odaId, (u) => setUzakKuyruk((q) => [...q, u]), () => stateRef.current);
+        setOdaHost(!!kopru.current);
+      });
+    });
+    return () => { iptal = true; kopru.current?.kapat(); kopru.current = null; setOdaHost(false); };
+  }, [odaId]);
+  // Görev ODA-3: izleyici. Oyuncu cihazında izlemenin söylediği (kendi karakterleri), GM cihazında (çevrimiçi host) Game
+  // Master: her şeyi görür, düşman HP'si tam. Tek cihazda null: sıradan türeyen perde (`viewerOf`) aynen.
+  const iz: Izleyici | null = props.watch?.viewer?.() ?? (odaHost ? IZLEYICI_GM : null);
+  const gmAraclari = !props.watch;
+  // Görev ODA-4 (madde 2): çevrimiçi savaşta ekran kilitlenmesin (GM cihazı uyuyunca oda durur).
+  useWakeLock(odaHost || !!props.watch);
+  useEffect(() => {
+    if (!odaHost) return undefined;
+    setViewerHpVis('tam');
+    return () => setViewerHpVis(null);
+  }, [odaHost]);
+  const remoteAsker: RemoteAsker = {
+    dice: (r) => kopru.current?.remote.dice(r) ?? null,
+    reaction: (r) => kopru.current?.remote.reaction(r) ?? null,
+    close: (id) => kopru.current?.remote.close(id),
+  };
+  const localDecider = reactionDecider(policies, isPlayer);
+  const decider = (req: ReactionRequest) => (odaId && odaMod.current?.uzakSahipMi(odaId, stateRef.current, req.reactorId) ? 'ask' as const : localDecider(req));
+  const uzakBitti = (hata: string | null) => { const k = aktifUzak.current; if (!k) return; aktifUzak.current = null; kopru.current?.sonuc(k, hata); };
+  const dice = useDiceFlow<Session>(session.state.diceMode ?? 'auto', isPlayer, (s) => { uzakBitti(s.error); setSession(s); }, Math.random, decider, odaId ? remoteAsker : null);
+  useEffect(() => {
+    if (!uzakKuyruk.length || dice.pending || dice.reaction || aktifUzak.current) return;
+    const [k, ...kalan] = uzakKuyruk as [UzakKomut, ...UzakKomut[]];
+    setUzakKuyruk(kalan);
+    aktifUzak.current = k;
+    dice.play((rng) => dispatch(session, k.cmd, rng, k.ctx));
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [uzakKuyruk, dice.pending, dice.reaction, session]);
+  // Görev ODA-2: oyuncu cihazı. Kendi karakteri savaştaysa dokunma açık; komutlar host'a gider (`setDispatchSink`), durum
+  // host'un olaylarıyla değişir. Host'un zar/tepki istemleri bu cihazda sorulur (oyuncunun kendi tepki ayarıyla).
+  const watchCtl = !!props.watch?.control?.();
+  useEffect(() => {
+    const send = props.watch?.send;
+    if (!watchCtl || !send) return undefined;
+    setDispatchSink((c) => send(c));
+    return () => setDispatchSink(null);
+  }, [watchCtl, props.watch]);
+  const istemRef = useRef<RemotePrompt | null>(null);
+  const [istemler, setIstemler] = useState<RemotePrompt[]>([]);
+  const uzakFlow = useDiceFlow<unknown>('everyone', () => true, (v) => {
+    const p = istemRef.current;
+    istemRef.current = null;
+    if (p?.kind === 'dice') p.answer(Array.isArray(v) ? (v as number[]) : null);
+    else if (p?.kind === 'reaction') p.answer(v as ReactionAnswer);
+  }, Math.random, (req) => reactionDecider(policies, () => true)(req));
+  const uzakFlowRef = useRef(uzakFlow);
+  uzakFlowRef.current = uzakFlow;
+  useEffect(() => props.watch?.prompts?.((p) => {
+    if (p.kind === 'cancel' && istemRef.current?.id === p.id) { istemRef.current = null; uzakFlowRef.current.cancel(); return; }
+    setIstemler((q) => (p.kind === 'cancel' ? q.filter((x) => x.id !== p.id) : [...q, p]));
+  }), [props.watch]);
+  useEffect(() => {
+    if (istemRef.current || !istemler.length || uzakFlow.pending || uzakFlow.reaction) return;
+    const [p, ...kalan] = istemler as [RemotePrompt, ...RemotePrompt[]];
+    setIstemler(kalan);
+    if (p.kind === 'cancel') return;
+    istemRef.current = p;
+    if (p.kind === 'dice') uzakFlow.play((rng) => (isRecording(rng) ? rng.dice(p.request) : null));
+    else uzakFlow.play((rng) => (isRecording(rng) ? rng.react(p.request) : p.request.suggested));
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [istemler, uzakFlow.pending, uzakFlow.reaction]);
   // Zar animasyonu: yalnızca canlı zarlar (kayıttan yüklenen oturumun eski zarları oynamaz), sırayla.
   const [diceAnim, cycleDiceAnim] = useDiceAnimSetting();
   // SD9: tema atışa göre (`themeForRoll`: oyuncu seçimi, düşman canavar zarı, harita bölge zarı); tepsinin varsayılanı Klasik.
@@ -556,8 +664,13 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const seenDice = useRef(diceSeenAtStart(props.initial.events, props.restored === true));
   // Otomatik kayıt: her tur (round) sonunda ve savaş bitince (tek kayıt yuvası, olay günlüğü).
   useEffect(() => {
-    if (session.state.status !== 'setup') saveBattle(session);
+    if (session.state.status !== 'setup' && !props.watch) saveBattle(session);
   }, [session.state.round, session.state.status]);
+  // Görev ODA-1: çevrimiçi oda. İzleyen sekme host'tan gelen oturumu çizer; host sekmesi her yeni olayı yayar.
+  const watch = props.watch;
+  useEffect(() => (watch ? watch.subscribe((s) => setSession(s)) : undefined), [watch]);
+  const onEvents = props.onEvents;
+  useEffect(() => { onEvents?.(session.events); }, [session.events, onEvents]);
   const [mode, setMode] = useState<Mode>('idle');
   // Hazırla (Ready, sürüm 90): panel taslağı ve haritadan seçilen alan.
   const [readyDraft, setReadyDraft] = useState<ReadyDraft>(READY_DRAFT);
@@ -727,6 +840,15 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   // Eylem sonucu (✔ isabet / ✖ ıska, kurtarma…): ~1 sn, yalnızca canlı olaylar.
   const [outcomes, setOutcomes] = useState<Array<OutcomeMark & { id: number; delay: number }>>([]);
   const [toasts, setToasts] = useState<Array<{ id: number; text: string; error?: boolean; discovery?: boolean }>>([]);
+  // Görev OYUNCU-HEDEF-DOST: karşı taraf hedefi (dosta saldırı, düşmana yardım) ilk dokunuşta onay ister; ikinci dokunuş uygular.
+  const [crossArmed, setCrossArmed] = useState<string | null>(null);
+  const confirmCross = (key: string, kind: 'ally' | 'foe', go: () => void): void => {
+    if (crossArmed === key) { setCrossArmed(null); go(); return; }
+    setCrossArmed(key);
+    const item = { id: Math.random(), text: t().battle.crossConfirm[kind] };
+    setToasts((x) => [...x, item].slice(-3));
+    window.setTimeout(() => setToasts((x) => x.filter((y) => y !== item)), TOAST_MS);
+  };
   const pressTimer = useRef<number | null>(null);
   // Eylem düğmesi açıklaması: farede üzerine gelince, dokunmatikte uzun basınca (basış tıklama sayılmaz).
   const [tip, setTip] = useState<string | null>(null);
@@ -760,6 +882,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   useEffect(() => {
     const outcome = liveFinish(lastStatus.current, state);
     if (outcome) {
+      // GECE-KATALOG-KALAN (yalnız görünüm): görsel varyant kuralındaki boss yenildiyse (Hex → Hex'in Paladin Zırhı hasarlı).
+      markBossesDefeated(bossDefeatsIn(state));
       setEndFx(outcome);
       const plan = endVideoPlan(outcome, getLang(), { enabled: storedEndVideo(), reducedMotion: reduceMotion });
       playEndJingle(endKey.current, outcome, plan?.jingleMs);
@@ -842,6 +966,35 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   // Y2 G2: "Düşmanı oynat" düşman turlarını tek tek oynatır, aralarında bir çerçeve bırakır (yapay zekâ kararları arayüzü
   // uzun süre bloklamasın). Zar ya da tepki beklerken durur; zar istemi iptal edilince zincir de biter.
   const [enemyRun, setEnemyRun] = useState(0);
+  // Görev ODA-4: çevrimiçi odada bağlantısı kopan oyuncunun sırası. Game Master karar verir (bekle / yapay zekâ oynasın /
+  // GM oynasın / turu atla); "yapay zekâ" kararında tur `autoplayPartyTurn` ile oynanır (oyuncu dönünce sıradaki turdan
+  // itibaren kontrol ona geçer: host kararı sıra geçince kaldırır).
+  const [, setKararSurum] = useState(0);
+  useEffect(() => (odaHost ? kopru.current?.abone(() => setKararSurum((n) => n + 1)) : undefined), [odaHost]);
+  const kopuk = odaHost && active && actor && actor.side === 'party' && !actor.civilian ? kopru.current?.sahip(actor.ownerId) ?? null : null;
+  const yzSirasi = !!kopuk && kopru.current?.yz(actor?.ownerId) === true;
+  const yzDenenen = useRef<BattleState | null>(null);
+  useEffect(() => {
+    if (!yzSirasi || dice.pending || dice.reaction || aktifUzak.current || yzDenenen.current === session.state) return;
+    yzDenenen.current = session.state;
+    const timer = window.setTimeout(() => dice.play((rng) => autoplayPartyTurn(session, rng)), 0);
+    return () => window.clearTimeout(timer);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [yzSirasi, session, dice.pending, dice.reaction]);
+  const KC = t().odaCevrimici;
+  const kararBar = kopuk && !kopuk.bagli && kopuk.karar !== 'gm' && actor ? (
+    <div className="oda-izle-bar oda-karar kopuk" role="status" data-testid="oda-karar">
+      <span>{kopuk.karar === 'yz' ? KC.aiPlaying(kopuk.ad) : kopuk.karar === 'bekle' ? KC.waiting(kopuk.ad) : KC.decideTitle(kopuk.ad, actor.name)}</span>
+      {kopuk.karar !== 'yz' && (
+        <span className="oda-karar-btns">
+          {kopuk.karar !== 'bekle' && <button type="button" onClick={() => kopru.current?.karar(kopuk.istemciId, 'bekle')}>{KC.decide.bekle}</button>}
+          <button type="button" data-testid="oda-karar-yz" onClick={() => kopru.current?.karar(kopuk.istemciId, 'yz')}>{KC.decide.yz}</button>
+          <button type="button" onClick={() => kopru.current?.karar(kopuk.istemciId, 'gm')}>{KC.decide.gm}</button>
+          <button type="button" onClick={() => dice.play((rng) => dispatch(session, { type: 'end_turn', actorId: actor.id }, rng))}>{KC.decide.atla}</button>
+        </span>
+      )}
+    </div>
+  ) : null;
   useEffect(() => {
     if (!enemyRun || dice.pending || dice.reaction) return;
     if (!active || actor?.side !== 'enemies') { setEnemyRun(0); return; }
@@ -1043,7 +1196,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     if (mode === 'shove') {
       // İtilebilecek bitişik hedefler (motorda zarsız denenerek: yere düşürme her zaman denenebilir).
       return new Set(Object.values(state.combatants)
-        .filter((c) => c.side !== actor?.side && execute(state, { type: 'shove', actorId, targetId: c.id, effect: 'prone' }, contextFor(state, actorId), () => 0.5).ok)
+        .filter((c) => c.id !== actorId && !c.civilian && execute(state, { type: 'shove', actorId, targetId: c.id, effect: 'prone' }, contextFor(state, actorId), () => 0.5).ok)
         .map((c) => c.id));
     }
     if (mode === 'feature' && featureKey && actor) {
@@ -1055,7 +1208,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     if (mode === 'strike') {
       // Bonus eylemle Unarmed Strike ya da Flurry vuruşu: motorun kabul ettiği hedefler.
       return new Set(Object.values(state.combatants)
-        .filter((c) => c.side !== actor?.side && execute(state, { type: 'bonus_strike', actorId, targetId: c.id }, contextFor(state, actorId), () => 0.5).ok)
+        // Görev OYUNCU-HEDEF-DOST: dost da (onaylı, `crossSide`).
+        .filter((c) => c.id !== actorId && crossProbe(state, actorId, { type: 'bonus_strike', actorId, targetId: c.id }) !== null)
         .map((c) => c.id));
     }
     if (mode === 'horde' && actor) {
@@ -1067,13 +1221,13 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     if (mode === 'offhand') {
       // Yan el ek saldırısı: motorun kabul ettiği hedefler (zarsız denenerek).
       return new Set(Object.values(state.combatants)
-        .filter((c) => c.side !== actor?.side && execute(state, { type: 'offhand_attack', actorId, targetId: c.id }, contextFor(state, actorId), () => 0.5).ok)
+        .filter((c) => c.id !== actorId && !c.civilian && execute(state, { type: 'offhand_attack', actorId, targetId: c.id }, contextFor(state, actorId), () => 0.5).ok)
         .map((c) => c.id));
     }
     if (mode === 'item' && itemPick) {
       // Kuyruk 43: iksir: kendisi ya da erişimdeki dost (motorda denenerek).
       return new Set(Object.values(state.combatants)
-        .filter((c) => execute(state, { type: 'use_item', actorId, itemId: itemPick, targetId: c.id }, contextFor(state, actorId), () => 0.5).ok)
+        .filter((c) => crossProbe(state, actorId, { type: 'use_item', actorId, itemId: itemPick, targetId: c.id }) !== null)
         .map((c) => c.id));
     }
     if (mode === 'help') {
@@ -1090,7 +1244,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     }
     if (mode === 'steer' && actor && !steerableSummon(state, actor)?.summon?.hand) return new Set(ramTargets(state, actor).map((c) => c.id));
     if (mode === 'pick' && pickCmd) {
-      return new Set(Object.values(state.combatants).filter((c) => execute(state, pickCmd.make(c.id), contextFor(state, actorId), () => 0.5).ok).map((c) => c.id));
+      return new Set(Object.values(state.combatants).filter((c) => crossProbe(state, actorId, pickCmd.make(c.id)) !== null).map((c) => c.id));
     }
     if (mode === 'followup') {
       // Konsantrasyon büyüsünü sürdürme: motorun kabul ettiği hedefler (zar atılmadan denenir).
@@ -1264,6 +1418,17 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     return loc(mountProblem(state, actor, mounts[0]?.id ?? ''));
   }, [state, actor, mode]);
   const reset = () => { setDiMode(false); setDismountFt(null); setJumpAim(null); setMoveAim(null); setOriginId(null); setMode('idle'); setSpell(null); setAreaAct(null); setSlotPick(null); setMmPick([]); setTargetId(null); setAimHex(null); setAimPts([]); setGateAim(false); setMenuOpen(true); setMoveMenu(false); setSpellTab(null); setSpecialTab(null); };
+  /**
+   * Görev OYUNCU-HEDEF-DOST: komut olduğu gibi yapılabiliyorsa çalışır (hedef dost ve eylem zararlıysa onayla); yalnız `crossSide`
+   * ile yapılabiliyorsa (düşman için tanımlı eylem dosta, dost için tanımlı eylem düşmana) onaydan sonra bayrakla çalışır.
+   */
+  const runCross = (key: string, cmd: Command): void => {
+    const how = crossProbe(state, actorId, cmd);
+    const tid = (cmd as { targetId?: string }).targetId;
+    const ally = !!tid && tid !== actorId && state.combatants[tid]?.side === actor?.side;
+    if (!how || (how === 'plain' && !(ally && HOSTILE_COMMANDS.has(cmd.type)))) { run(cmd); return; }
+    confirmCross(key, ally ? 'ally' : 'foe', () => run(how === 'cross' ? { ...cmd, crossSide: true } as Command : cmd));
+  };
   const run = (cmd0: Command) => {
     const mm = mmPick.filter((x) => x !== 'overchannel' && x !== 'store');
     const cmd: Command = cmd0.type === 'cast_spell' && mmPick.length > 0
@@ -1355,7 +1520,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     }
     const obj0 = objectAt(state, h);
     const secretObj = !!obj0 && concealed(state, obj0);
-    const obj = obj0 && (!secretObj || showHidden) ? obj0 : null;
+    const obj = obj0 && (!secretObj || (iz ? iz.tur === 'gm' : showHidden)) ? obj0 : null;
     // A1: "Nesne fırlat": önce bitişik nesne, sonra hedef altıgen (motor geçerliliği vurgular).
     if (obj && active && actor && mode === 'throwObj') {
       const why0 = throwProblem(state, actor, obj);
@@ -1477,7 +1642,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     }
     // Etki büyüsü: hedef seçimi açılıp kapanır (kendisi de seçilebilir), en çok hedef sayısı kadar.
     if (mode === 'effect' && spell && glowing.has(c.id)) {
-      const max = effectTargetCount(spell, slotPick ?? spell.level);
+      const max = effectTargetCount(spell, pickedLevel(actor, slotPick) ?? spell.level);
       setPicked((p) => (p.includes(c.id) ? p.filter((x) => x !== c.id) : p.length < max ? [...p, c.id] : p));
       return;
     }
@@ -1489,13 +1654,13 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     if (mode === 'pull' && glowing.has(c.id)) run({ type: 'pull', actorId, targetId: c.id });
     if (mode === 'help' && glowing.has(c.id)) run({ type: 'help', actorId, targetId: c.id });
     if (mode === 'stabilize' && glowing.has(c.id)) run({ type: 'stabilize', actorId, targetId: c.id });
-    if (mode === 'item' && itemPick && glowing.has(c.id)) run({ type: 'use_item', actorId, itemId: itemPick, targetId: c.id });
+    if (mode === 'item' && itemPick && glowing.has(c.id)) runCross(`item:${c.id}`, { type: 'use_item', actorId, itemId: itemPick, targetId: c.id });
     // Görev B95-B (97+): yan el saldırısında da seçili Cunning Strike seçenekleri (motor eski sürümde yok sayar).
-    if (mode === 'offhand' && glowing.has(c.id)) run({ type: 'offhand_attack', actorId, targetId: c.id, ...(cunningPicks.length && sinif97On(state) ? { cunning: cunningPicks } : {}) });
+    if (mode === 'offhand' && glowing.has(c.id)) runCross(`offhand:${c.id}`, { type: 'offhand_attack', actorId, targetId: c.id, ...(cunningPicks.length && sinif97On(state) ? { cunning: cunningPicks } : {}) });
     if (mode === 'horde' && glowing.has(c.id)) { const option = hordeOption(c.id); if (option) run({ type: 'horde_breaker', actorId, targetId: c.id, option }); }
-    if (mode === 'strike' && glowing.has(c.id)) run({ type: 'bonus_strike', actorId, targetId: c.id, technique: 'topple' });
+    if (mode === 'strike' && glowing.has(c.id)) runCross(`strike:${c.id}`, { type: 'bonus_strike', actorId, targetId: c.id, technique: 'topple' });
     if (mode === 'followup' && glowing.has(c.id)) run({ type: 'spell_followup', actorId, targetId: c.id });
-    if (mode === 'pick' && pickCmd && glowing.has(c.id)) run(pickCmd.make(c.id));
+    if (mode === 'pick' && pickCmd && glowing.has(c.id)) runCross(`pick:${c.id}`, pickCmd.make(c.id));
     if (mode === 'steer' && glowing.has(c.id) && c.pos) run({ type: 'summon_move', actorId, to: c.pos, ramId: c.id });
     // A1: altıgen seçiminde (nesne fırlatma hedefi) vurgulu yaratık jetonuna dokunmak o altıgeni seçer.
     if (mode === 'pickHex' && pickHexCmd && c.pos && summonKeys.has(hexKey(c.pos))) run(pickHexCmd.make(c.pos));
@@ -1516,6 +1681,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
 
   const zoneKeys = useMemo(() => new Set(setup && selected ? placeHexes(state, selected).map(hexKey) : []), [state, setup, selected]);
   const marks = useMemo(() => mapMarks(state), [state]);
+  const gmTuzak = useMemo(() => (iz ? gmTuzaklari(state, iz) : []), [state, iz?.tur]);
   const gm = useMemo(() => gmMapActions(state), [state]);
   const areaKeys = new Set(area.map(hexKey));
   const summonKeys = useMemo(() => new Set(active && mode === 'summon' && spell ? summonHexes(state, actorId, spell, choicePick).map(hexKey)
@@ -1794,6 +1960,10 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
           : f.effect.kind === 'teleport' || f.effect.kind === 'landsAid' || f.effect.kind === 'blinkStep'
           ? (reset(), setFeatureKey(f.key), setMode('teleport'), setMenuOpen(false))
           : run({ type: 'use_feature', actorId, feature: f.key })) }))),
+    // Görev KARAR104-KALAN A6 (104+): bu tur Unarmed Strike isabeti varken de titreşimi bitirme (Attack'in bir saldırısı).
+    ...(actor.features ?? []).filter((f) => f.effect.kind === 'quiveringPalm' && palmEnding(state, 'end') && quiveringOf(state, actor).length > 0 && !!actor.economy.meleeHit)
+      .map((f) => ({ key: `${f.key}-end`, label: N.quiveringEnd, reason: why({ type: 'use_feature', actorId, feature: f.key, choice: 'end' }) ?? undefined,
+        act: () => run({ type: 'use_feature', actorId, feature: f.key, choice: 'end' }) })),
     // Kuyruk 19: Find Steed atının bonus eylemleri.
     ...steedActions(state, actor).map((k) => ({ key: `steed-${k}`, label: N.steed[k] ?? k, reason: actor.economy.bonus ? Y.steerBonus : undefined,
       act: () => { reset(); if (k === 'fey-step') { setPickHexCmd({ make: (h) => ({ type: 'steed_action', actorId, kind: k, to: h }) }); setMode('pickHex'); }
@@ -1886,11 +2056,18 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     ...abilitiesOf(state, actor).flatMap((a) => {
       const name = getLang() === 'en' ? a.en : a.tr;
       const foe = targetId && state.combatants[targetId]?.side !== actor.side ? targetId : undefined;
-      const opts: Array<string | undefined> = a.kind === 'grant' && (a.grant?.length ?? 0) > 1 ? a.grant ?? [] : [undefined];
+      // Görev OYUNCU-HEDEF-DOST: seçili dost hedef (kendisi değil) onaylı `crossSide` ile (yutma, çekme, hedefli yetenek).
+      const ally = !foe && targetId && targetId !== actorId && state.combatants[targetId]?.side === actor.side ? targetId : undefined;
+      // Görev KATALOG-GUC-TAM (109): Size Shift seçenekleri (şu anki boyut dışında).
+      const opts: Array<string | undefined> = a.kind === 'resize' ? ['T', 'S', 'M', 'L', 'H', 'G'].filter((x) => x !== actor.size)
+        : a.kind === 'grant' && (a.grant?.length ?? 0) > 1 ? a.grant ?? [] : [undefined];
       return opts.map((opt): Item => {
-        const cmd: Command = { type: 'monster_ability', actorId, abilityId: a.id, ...(foe ? { targetId: foe } : {}), ...(opt ? { option: opt } : {}) };
+        const plain: Command = { type: 'monster_ability', actorId, abilityId: a.id, ...(foe ? { targetId: foe } : {}), ...(opt ? { option: opt } : {}) };
+        const crossCmd: Command | null = ally ? { type: 'monster_ability', actorId, abilityId: a.id, targetId: ally, crossSide: true, ...(opt ? { option: opt } : {}) } : null;
+        const cmd = crossCmd && !why(crossCmd) ? crossCmd : plain;
         return { key: `mab-${a.id}${opt ? `-${opt}` : ''}`, label: N.mab(name, opt ? N.mabOpt[opt] ?? opt : undefined),
-          reason: !abilityReady(actor, a) ? N.mabNotReady : why(cmd) ?? undefined, ...(a.cost === 'bonus' ? { cost: 'bonus' as const } : {}), act: () => run(cmd) };
+          reason: !abilityReady(actor, a) ? N.mabNotReady : why(cmd) ?? undefined, ...(a.cost === 'bonus' ? { cost: 'bonus' as const } : {}),
+          act: () => (cmd === crossCmd ? confirmCross(`mab-${a.id}:${ally}`, 'ally', () => run(cmd)) : run(cmd)) };
       });
     }),
     { key: 'end', label: N.end, act: () => run({ type: 'end_turn', actorId }) },
@@ -1935,7 +2112,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     areas: t().area.pickHint,
     ready: t().readyUi.title, readyHex: t().readyUi.pickHint,
     pull: B.hint.pull, help: B.hint.help, stabilize: B.hint.stabilize, distract: B.hint.distract, item: B.hint.item, erupt: B.hint.erupt, offhand: B.hint.offhand, horde: B.hint.horde, feature: B.hint.feature, strike: B.hint.strike,
-    effect: spell ? t().effects.hint(spell.name, effectTargetCount(spell, slotPick ?? spell.level)) : '',
+    effect: spell ? t().effects.hint(spell.name, effectTargetCount(spell, pickedLevel(actor, slotPick) ?? spell.level)) : '',
     summon: spell ? t().summons.hint(spell.name) : '',
     teleport: spell ? B.hint.teleport(spell.name, spell.mechanics.teleport?.rangeFt ?? 0)
       : ((f) => (f?.effect.kind === 'teleport' ? B.hint.teleport(f.name, f.effect.rangeFt) : ''))((actor?.features ?? []).find((x) => x.key === featureKey)),
@@ -2044,6 +2221,11 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
             const c = hexCenter({ col: col ?? 0, row: row ?? 0 });
             return <text key={`t${key}`} x={c.x} y={c.y + 10} className="trap-mark">⚠</text>;
           })}
+          {/* Görev ODA-3: Game Master tuzak katmanı (çevrimiçi odada GM cihazı): bulunmamış tuzaklar soluk. */}
+          {gmTuzak.map((h) => {
+            const c = hexCenter(h);
+            return <text key={`gt${hexKey(h)}`} x={c.x} y={c.y + 10} className="trap-mark gm-trap"><title>{t().odaCevrimici.gmTrap}</title>⚠</text>;
+          })}
           {/* Görev B2: büyü alanları (kalıcı zemin, rüzgâr duvarı, yürüyen alanlar). Kuyruk 16 K16A: sprite'lı alanlar tek
               katmanda (tür önceliği, önbellekli taban); sprite'ı olmayanlar eskisi gibi renkli altıgen ve simge. */}
           {((zs) => {
@@ -2075,7 +2257,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                 })}
               </>
             );
-          })((state.map?.zones ?? []).filter((z) => zoneShownTo(state, z, 'party', showHiddenZones)))}
+          })((state.map?.zones ?? []).filter((z) => (iz ? alanGorunur(state, z, iz) : zoneShownTo(state, z, 'party', showHiddenZones))))}
           {/* Kuyruk K68b (sürüm 52): Call Lightning bulutunun sınırı (60 ft); nişanda büyücünün çevresinde önizleme. */}
           {((rings) => rings.map(({ id, hexes, base }) => (
             <g key={`cloud${id}`} className="cloud-ring" aria-hidden="true">
@@ -2101,7 +2283,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
             const c = hexCenter(ob.at);
             const def = OBJECTS[ob.kind];
             // Kuyruk 30 D1: bulunmamış gizli nesne oyuncuya çizilmez; Game Master görünümünde (gizlileri göster) soluk.
-            const shown = objectShown(state, ob, showHidden);
+            const shown = iz ? nesneGorunumu(state, ob, iz) : objectShown(state, ob, showHidden);
             if (shown === 'none') return null;
             const secret = shown === 'faded';
             return (
@@ -2130,7 +2312,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
             // Görünen jetonlar; ölçek boyut sınıfından (data/token-sizes.json), mekanik olarak tek altıgen.
             const shown = Object.values(state.combatants)
               .filter((c) => c.pos && c.life !== 'dead' && (c.hp > 0 || c.life !== 'alive' || c.regenPending))
-              .map((c) => ({ c, view: tokenView(state, c, showHidden) }))
+              .map((c) => ({ c, view: iz ? jetonGorunumu(c, iz) : tokenView(state, c, showHidden) }))
               .filter((x) => x.view !== 'invisible')
               .map((x) => ({ ...x, id: x.c.id, pos: x.c.pos as Offset, y: hexCenter(x.c.pos as Offset).y, scale: readableScale(tokenScale(x.c), readable) }));
             // Aşağıdaki jeton üstte; büyük jeton komşusundaki küçüğü örtmez (drawOrder).
@@ -2477,11 +2659,11 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
               if (!c || c.summon?.gone) return null;
               const out = c.life === 'dead' || (c.hp <= 0 && c.life === 'alive' && !c.regenPending);
               // Karşı tarafın gizli savaşçısı sıra şeridinde de belli olmasın.
-              if (tokenView(state, c, showHidden) === 'invisible') {
+              if ((iz ? jetonGorunumu(c, iz) : tokenView(state, c, showHidden)) === 'invisible') {
                 return <span key={id} role="listitem" className="strip-item unknown" aria-label="Bilinmeyen">?</span>;
               }
               return (
-                <button key={id} role="listitem" className={`strip-item${id === actorId && active ? ' now' : ''}${out ? ' out' : ''}${c.concentration ? ' conc' : ''}`}
+                <button key={id} role="listitem" className={`strip-item${id === actorId && active ? ' now' : ''}${out ? ' out' : ''}${c.concentration ? ' conc' : ''}${odaHost && c.side === 'party' && kopru.current?.sahip(c.ownerId)?.bagli === false ? ' kopuk' : ''}`}
                   onClick={() => setDrawerId(id)} aria-label={B.drawer.details(c.name)} title={c.concentration ? t().view.concentrating(c.concentration.spell) : c.name}>
                   {framedBadge(c, 30, <AvatarBadge avatar={c.avatar} size={30} ring={c.side === 'party' ? 'var(--party)' : 'var(--enemy)'} title={c.name} />)}
                   {c.concentration && <span className="strip-conc" aria-label={t().view.concentrating(c.concentration.spell)}>◎</span>}
@@ -2509,6 +2691,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
             {optionsOpen && (
               <div className="hud-pop">
                 <SoundPanel />
+                {/* Görev ODA-3: Game Master araçları, kayıt ve yükleme oyuncu cihazında yok. */}
+                {gmAraclari && (<>
                 {active && gm.triggers.includes('eruption') && <button onClick={() => { reset(); setMode('erupt'); setMenuOpen(false); setOptionsOpen(false); }}>{B.gm.erupt}</button>}
                 {active && gm.triggers.includes('lavaRise') && <button onClick={() => { run({ type: 'map_trigger', rule: 'lavaRise' }); setOptionsOpen(false); }}>{B.gm.lavaRise}</button>}
                 {active && gm.triggers.includes('avalanche') && <button onClick={() => { run({ type: 'map_trigger', rule: 'avalanche' }); setOptionsOpen(false); }}>{B.gm.avalanche}</button>}
@@ -2527,7 +2711,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                 {active && sleepingDragon(state) && (
                   <button onClick={() => { setConfirmWake(true); setOptionsOpen(false); }}>{B.gm.wake}</button>
                 )}
-                {viewerOf(state) === 'gm' && Object.values(state.combatants).some((c) => c.side === 'party' && c.hidden) && (
+                {!iz && viewerOf(state) === 'gm' && Object.values(state.combatants).some((c) => c.side === 'party' && c.hidden) && (
                   <button onClick={() => setShowHidden((v) => !v)}>{B.hiddenTokens(showHidden)}</button>
                 )}
                 <button onClick={() => { toast(saveBattle(session) ? B.saved : B.saveFailed); setOptionsOpen(false); }}>{B.save}</button>
@@ -2543,9 +2727,10 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                   } else toast(r.error);
                   setOptionsOpen(false);
                 }}>{B.load}</button>
+                </>)}
                 {active && <button onClick={() => { setShowZones((v) => !v); setOptionsOpen(false); }}>{t().view.zones(showZones)}</button>}
                 {active && <button onClick={() => { setHazardOn((v) => { try { localStorage.setItem('rpg-battle-tehlike', v ? '0' : '1'); } catch { /* yok */ } return !v; }); setOptionsOpen(false); }}>{t().view.hazard(hazardOn)}</button>}
-                {ruleVersion(state) >= 41 && <button onClick={() => { setShowHiddenZones((v) => !v); setOptionsOpen(false); }}>{t().view.hiddenZones(showHiddenZones)}</button>}
+                {gmAraclari && !iz && ruleVersion(state) >= 41 && <button onClick={() => { setShowHiddenZones((v) => !v); setOptionsOpen(false); }}>{t().view.hiddenZones(showHiddenZones)}</button>}
                 <ThemeButton className="" />
                 <button onClick={cycleDiceAnim}>{t().dice.anim.label(t().dice.anim[diceAnim])}</button>
                 
@@ -2829,7 +3014,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                 {choices.map((ch) => (
                   <div className="choice" key={ch.id}>
                     <div><span>{ch.label}</span><small>{ch.detail}</small></div>
-                    <button disabled={!ch.command} onClick={() => ch.command && run(withOrigin(withCunning(withSlot(withChoice(ch.command), slotPick))))}>{mode === 'spell' ? B.cast : B.hit}</button>
+                    <button disabled={!ch.command} onClick={() => { if (!ch.command) return; const go = () => run(withOrigin(withCunning(withSlot(withChoice(ch.command as Command), slotPick))));
+                      if (ch.cross) confirmCross(`${ch.id}:${target.id}`, ch.cross, go); else go(); }}>{mode === 'spell' ? B.cast : B.hit}</button>
                     {!ch.command && <Why msg={ch.detail || Y.noCommand} />}
                     {pvSet.on && ch.command && <Suspense fallback={null}><PreviewCard state={state} cmd={withOrigin(withCunning(withSlot(withChoice(ch.command), slotPick)))} ctx={contextFor(state, actorId)} disc={disc} settings={pvSet} /></Suspense>}
                   </div>
@@ -2887,7 +3073,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
 
           {active && actor && actorPx && mode === 'effect' && spell && (() => {
             const E = t().effects;
-            const max = effectTargetCount(spell, slotPick ?? spell.level);
+            const max = effectTargetCount(spell, pickedLevel(actor, slotPick) ?? spell.level);
             const opts = spell.mechanics.effect?.choices ?? [];
             const size = { w: 250, h: Math.min(box.h - 16, 110 + (opts.length ? 40 : 0) + pickerHeight(actor, spell)) };
             const at = bubbleAt(actorPx, size, box, tokenR + 8);
@@ -2904,8 +3090,13 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                   </label>
                 )}
                 <SpellOptions actor={actor} spell={spell} value={slotPick} onChange={setSlotPick} mm={mmPick} onMm={setMmPick} tm={tmPick} onTm={setTmPick} state={state} />
-                <button className="cta" disabled={picked.length === 0} onClick={() => run({ type: 'cast_spell', actorId, spellName: spell.name, targetIds: picked,
-                  ...(choicePick ? { choice: choicePick } : {}), ...slotFields(slotPick) })}>{E.cast}</button>
+                <button className="cta" disabled={picked.length === 0} onClick={() => {
+                  // Görev OYUNCU-HEDEF-DOST: seçilenlerden biri yalnız `crossSide` ile olabiliyorsa onaylı bayrakla.
+                  const cmd: Command = { type: 'cast_spell', actorId, spellName: spell.name, targetIds: picked, ...(choicePick ? { choice: choicePick } : {}), ...slotFields(slotPick) };
+                  const crossId = picked.find((id) => crossProbe(state, actorId, { type: 'cast_spell', actorId, spellName: spell.name, targetIds: [id], ...(choicePick ? { choice: choicePick } : {}) }) === 'cross');
+                  if (!crossId) { run(cmd); return; }
+                  confirmCross(`effect:${spell.name}:${picked.join(',')}`, state.combatants[crossId]?.side === actor.side ? 'ally' : 'foe', () => run({ ...cmd, crossSide: true } as Command));
+                }}>{E.cast}</button>
                 {picked.length === 0 && <Why msg={Y.pickTarget} />}
               </div>
             );
@@ -3683,12 +3874,23 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
           </>, ptPeek)}
 {inPt(<>
           {dice.reaction && (
-            <ReactionPrompt key={`${dice.reaction.reactorId}:${dice.reaction.trigger}:${session.events.length}`} request={dice.reaction} state={state} onAnswer={dice.answer} />
+            <ReactionPrompt key={`${dice.reaction.reactorId}:${dice.reaction.trigger}:${session.events.length}`} request={dice.reaction} state={state} onAnswer={dice.answer}
+              {...(dice.reactionRemote ? { note: t().odaCevrimici.remoteWait(state.combatants[dice.reaction.reactorId]?.name ?? '?') } : {})} />
           )}
           {dice.pending && (
             <DicePrompt key={dice.pending.step} request={dice.pending.request}
               whoName={dice.pending.request.by ? state.combatants[dice.pending.request.by]?.name ?? null : null}
-              onEnter={dice.enter} onAuto={dice.autoRoll} onCancel={() => { setEnemyRun(0); dice.cancel(); }} />
+              onEnter={dice.enter} onAuto={dice.autoRoll} onCancel={() => { setEnemyRun(0); dice.cancel(); uzakBitti(t().dice.cancel); }}
+              {...(dice.pending.remote ? { note: t().odaCevrimici.remoteWait(dice.pending.request.by ? state.combatants[dice.pending.request.by]?.name ?? '?' : '?') } : {})} />
+          )}
+          {uzakFlow.reaction && (
+            <ReactionPrompt key={`uzak:${istemRef.current?.id ?? ''}`} request={uzakFlow.reaction} state={state} onAnswer={uzakFlow.answer} note={t().odaCevrimici.remoteFrom} />
+          )}
+          {uzakFlow.pending && (
+            <DicePrompt key={`uzak:${istemRef.current?.id ?? ''}`} request={uzakFlow.pending.request} note={t().odaCevrimici.remoteFrom}
+              whoName={uzakFlow.pending.request.by ? state.combatants[uzakFlow.pending.request.by]?.name ?? null : null}
+              onEnter={uzakFlow.enter} onAuto={uzakFlow.autoRoll}
+              onCancel={() => { const p = istemRef.current; istemRef.current = null; uzakFlow.cancel(); if (p?.kind === 'dice') p.answer(null); }} />
           )}
           </>, ptBody)}
 
@@ -3702,9 +3904,18 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
         </div>
       </div>
   );
+  // Görev ODA-1: salt izlemede üst şerit (dokunma kapalı; yalnız çıkış).
+  const baglantiDurumu = props.watch?.connection?.() ?? 'bagli';
+  const watchBar = props.watch ? (
+    <div className={`oda-izle-bar${watchCtl ? ' playing' : ''}${baglantiDurumu !== 'bagli' ? ' kopuk' : ''}`} role="status" data-testid="oda-izle-bar">
+      <span>{baglantiDurumu === 'yeniden' ? t().odaCevrimici.reconnecting : baglantiDurumu === 'koptu' ? t().odaCevrimici.reconnectFailed : watchCtl ? t().odaCevrimici.playing : t().odaCevrimici.watching}</span>
+      <button type="button" onClick={() => props.onExit(session.state)}>{props.exitLabel ?? t().odaCevrimici.leaveWatch}</button>
+    </div>
+  ) : kararBar;
   if (!portrait) {
     return (
-      <div className="mb-screen">
+      <div className={`mb-screen${props.watch && !watchCtl ? ' watching' : ''}`}>
+        {watchBar}
         {stageNode}
         <p className="portrait-hint">{B.portrait}</p>
       </div>
@@ -3715,7 +3926,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const barLabel = setup ? B.hint.setup : mode === 'idle' && !moveAim && !jumpAim ? S.actions : modeHint[mode] || S.actions;
   const canCancel = mode !== 'idle' || !!moveAim || !!jumpAim;
   return (
-    <div className="mb-screen portrait">
+    <div className={`mb-screen portrait${props.watch && !watchCtl ? ' watching' : ''}`}>
+      {watchBar}
       <div className="pt-top" ref={setPtTop} />
       <div className="pt-map" ref={setPtMap}>{stageNode}</div>
       <div className={`pt-sheet${sheetOpen ? ' open' : ''}`} data-testid="sheet" role="region" aria-label={S.label}

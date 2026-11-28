@@ -24,7 +24,8 @@ describe('SD8 Ayarlar', () => {
     expect(html).not.toMatch(/<details[^>]* open/);
   });
   it('Oda kuralları: Game Master kurulumu ayarları eski saklama anahtarlarına yazar/okur', () => {
-    expect(alignmentEnabled()).toBe(false);
+    // ALIGNMENT-HER-ZAMAN-ACIK: kayıt yokken de açık; genel kipte anahtar açık ve kilitli.
+    expect(alignmentEnabled()).toBe(true);
     const html = renderToStaticMarkup(<RoomRules />);
     for (const s of ['Oda kuralları', 'Taşıma yükü', 'Alignment', 'Keşif modu', 'İpucu rozetleri', 'Yolculuk (deneme)']) expect(html).toContain(s);
     expect(html).not.toContain('Üst seviye'); // 2026-11-19: anahtar kalktı

@@ -10,20 +10,29 @@ import { lineageOf } from './lineage';
 import { featResources } from './backgrounds';
 import { itemResources, rechargeItems } from './itemCharges';
 import { getClass } from '../data';
-import type { Rng } from './dice';
+import { rollDice } from './dice';
 import { classResources, depotStart, rechargeResources, resourceDef } from './classFeatures';
 import { longRest, shortRest, type RestState } from './rest';
 import { MAX_EXHAUSTION, exhaustionAfterLongRest } from './exhaustion';
 import { deriveStats, type CharacterSheet } from './stats';
+import { classesOf, isMultiSheet, keyClassOf, mcImpl, sheetClassLevel } from './mcHook';
+import type { Rng } from './dice';
 
 export interface CharacterStatus {
   hp: number;
   /** Harcanan HP zarı sayısı (en çok seviye kadar). */
   hitDiceSpent: number;
+  /**
+   * Görev MC2 (SRD 5.2.1 s. 25 "Hit Point Dice"): çoklu sınıfta zar türü başına harcanan (farklı türler ayrı izlenir;
+   * toplamı `hitDiceSpent`). Tek sınıfta ve hiç harcanmamışsa yazılmaz.
+   */
+  hitDiceSpentBy?: Partial<Record<6 | 8 | 10 | 12, number>>;
   /** Sınıf kaynaklarının kalan kullanımları. */
   resources: Record<string, number>;
   /** Kalan büyü slotları (1.–9. seviye). */
   slots: number[];
+  /** Görev MC3: çoklu sınıfta ayrı Pact Magic havuzunda kalan yuva (SRD 5.2.1 s. 26). Tek sınıfta ve havuzsuzda yazılmaz. */
+  pactSlots?: number;
   /**
    * H-SLOT: kayıt anındaki en çok slotlar. Harcanan = `slotMax − slots`; seviye ya da sınıf değişince yeni tablodan
    * yalnızca harcanan düşer (kazanılan slotlar dolu gelir). Eski kayıtlarda yok: açılışta `repairSlots` tamamlar.
@@ -49,20 +58,74 @@ export interface CharacterStatus {
   moral?: number;
   /** Kuyruk K48: Moral 0'da savaş dışında öldü (diriltilince kalkar). */
   moralOlum?: true;
+  /**
+   * Görev KARAR104 (sürüm 104, A4): savaşta alınan lanet işareti (likantrop: canavar kimliği). Dinlenmeler kaldırmaz; yalnız işaret
+   * (biçim değişimi yok). Remove Curse ile kaldırma savaş dışı (Game Master).
+   */
+  lanet?: { likantrop: string; /** KARAR104-KALAN: savaşta 0 HP'de canavara dönüştü (Game Master'ın denetimine geçti). */ donustu?: true };
 }
 
 /** Kuyruk K48: Moral alanları olduğu gibi taşınır (yoksa yazılmaz; eski kayıt aynı). */
-const moralPart = (s: CharacterStatus): Pick<CharacterStatus, 'moral' | 'moralOlum'> =>
-  ({ ...(s.moral !== undefined ? { moral: s.moral } : {}), ...(s.moralOlum ? { moralOlum: true as const } : {}) });
+const moralPart = (s: CharacterStatus): Pick<CharacterStatus, 'moral' | 'moralOlum' | 'lanet'> =>
+  ({ ...(s.moral !== undefined ? { moral: s.moral } : {}), ...(s.moralOlum ? { moralOlum: true as const } : {}),
+    // Görev KARAR104 (A4): lanet işareti dinlenmelerde kalır.
+    ...(s.lanet ? { lanet: { ...s.lanet } } : {}) });
+
+/** Görev MC2: çoklu sınıfın can zarı havuzu (zar türü → sayı; aynı türler birleşir). Tek sınıfta null. */
+export const hitDicePool = (sheet: CharacterSheet): Partial<Record<6 | 8 | 10 | 12, number>> | null =>
+  (isMultiSheet(sheet) ? mcImpl().hitDicePool(sheet) : null);
+/**
+ * Görev SRD-TAMAMLAMA-2 (SRD 5.2.1 s. 25, s. 187): kısa dinlenmede zar türü seçimi yalnız birden çok zar türü olan çoklu sınıflı
+ * karakterde; zar türü → kalan. Tek sınıfta ya da tek türde (Fighter/Paladin) null.
+ */
+export function hitDiceLeftBy(sheet: CharacterSheet, status: CharacterStatus | undefined): Partial<Record<6 | 8 | 10 | 12, number>> | null {
+  const pool = hitDicePool(sheet);
+  if (!pool || Object.keys(pool).length < 2) return null;
+  return mcImpl().hitDiceLeftBy(sheet, currentStatus(sheet, status));
+}
+/** Görev SRD-TAMAMLAMA-2: `dice` zarlık öneri (eski davranış: büyük zardan), zar türü → adet; seçim yoksa null. */
+export function defaultDiePlan(sheet: CharacterSheet, status: CharacterStatus | undefined, dice: number): Partial<Record<6 | 8 | 10 | 12, number>> | null {
+  return hitDiceLeftBy(sheet, status) ? mcImpl().defaultDiePlan(sheet, currentStatus(sheet, status), dice) : null;
+}
+/** Görev MC2: harcanan zarlar havuza kırpılır; boşsa yazılmaz (alan yok = hiç harcanmamış). Tek sınıfta yok. */
+const spentByPart = (sheet: CharacterSheet, by: CharacterStatus['hitDiceSpentBy']): Pick<CharacterStatus, 'hitDiceSpentBy'> =>
+  (isMultiSheet(sheet) ? mcImpl().spentBy(sheet, by) : {});
+
+/** Görev MC3: ayrı Pact havuzu dinlenmede dolar (çoklu sınıf; havuz yoksa alan yazılmaz). */
+const pactFill = (sheet: CharacterSheet, s: CharacterStatus): Pick<CharacterStatus, 'pactSlots'> =>
+  (s.pactSlots === undefined ? {} : { pactSlots: fullStatus(sheet).pactSlots ?? s.pactSlots });
+
+/**
+ * Görev MC4: kaynağın sınıfının seviyesi (SRD 5.2.1 s. 25: sınıf özelliği o sınıfın seviyesiyle). Tek sınıfta karakter
+ * seviyesi; çoklu sınıfta kaynağı veren sınıfınki (K6 `kaynak@sınıf` ekinden ya da özellik anahtarının önekinden).
+ */
+export function resourceClassLevel(sheet: CharacterSheet, id: string): number {
+  if (!isMultiSheet(sheet)) return sheet.level;
+  if (id.includes('@')) return sheetClassLevel(sheet, keyClassOf(id));
+  const f = resourceDef(id)?.feature;
+  for (const k of f ? (Array.isArray(f) ? f : [f]) : []) { const l = sheetClassLevel(sheet, keyClassOf(k)); if (l > 0) return l; }
+  return sheet.level;
+}
+
+/** Görev MC4: kazanılmış sınıf özellikleri (çoklu sınıfta her sınıfınki kendi seviyesiyle). */
+const sheetFeatures = (sheet: CharacterSheet) => (isMultiSheet(sheet)
+  ? classesOf(sheet).flatMap((e) => gainedFeatures(e.classId, e.level, e.subclassId))
+  : gainedFeatures(sheet.classId, sheet.level, sheet.subclassId));
+
+/** Görev MC4: `rechargeResources`'ın sınıf seviyesi (yalnız çoklu sınıfta). */
+const levelOfFor = (sheet: CharacterSheet) => (isMultiSheet(sheet) ? (id: string) => resourceClassLevel(sheet, id) : undefined);
 
 /** Dinlenmiş (tam) durum. */
 export function fullStatus(sheet: CharacterSheet): CharacterStatus {
   const d = deriveStats(sheet);
   // F1: feat kaynakları (Magic Initiate) da uzun dinlenmede dolar.
   // Görev TE99: yüklü eşyaların yükü de durumda (SRD 5.2.1 s. 206 Charges; yenilenme `itemCharges.ts`).
-  const resources = { ...classResources(sheet.classId, sheet.level, d.modifiers, sheet.raceId, lineageOf(sheet)?.id, sheet.subclassId), ...featResources(sheet), ...itemResources(sheet) };
+  // Görev MC4: çoklu sınıfta sınıf başına, sınıf seviyesiyle (K6 `kaynak@sınıf`; savaşçıyla aynı işlev).
+  const resources = { ...(isMultiSheet(sheet) ? mcImpl().resources(sheet, d.modifiers, sheet.raceId, lineageOf(sheet)?.id)
+    : classResources(sheet.classId, sheet.level, d.modifiers, sheet.raceId, lineageOf(sheet)?.id, sheet.subclassId)), ...featResources(sheet), ...itemResources(sheet) };
   // Kuyruk P12: sayaç kaynağı (paket `yenilenme: depo`) dinlenmiş durumda başlangıç değerinde; en çok değer üst sınır.
-  return { hp: d.maxHp, hitDiceSpent: 0, resources: depotStart(resources), slots: [...d.spellSlots], slotMax: [...d.spellSlots], resourceMax: { ...resources }, hpMax: d.maxHp };
+  return { hp: d.maxHp, hitDiceSpent: 0, resources: depotStart(resources), slots: [...d.spellSlots], slotMax: [...d.spellSlots], resourceMax: { ...resources }, hpMax: d.maxHp,
+    ...(d.pactSlots ? { pactSlots: d.pactSlots.count } : {}) };
 }
 
 /** Kayıtlı durum ya da (yoksa) tam durum; seviye/sınıf değiştiyse en çok değerlere kırpılır. */
@@ -70,10 +133,13 @@ export function currentStatus(sheet: CharacterSheet, status?: CharacterStatus): 
   const full = fullStatus(sheet);
   if (!status) return full;
   const resources: Record<string, number> = {};
+  const first = classesOf(sheet)[0]?.classId;
   for (const [id, max] of Object.entries(full.resourceMax ?? full.resources)) {
-    const left = status.resources[id];
+    // Görev MC4 (K6): tek sınıftan çoklu sınıfa geçen kayıtta sınıfsız kimlik (`channelDivinity`) ilk sınıfın havuzu sayılır.
+    const old = status.resources[id] === undefined && id.includes('@') && keyClassOf(id) === first ? id.slice(0, id.indexOf('@')) : id;
+    const left = status.resources[old];
     // K10: en çok biliniyorsa yalnızca harcanan düşer; yeni kazanılan kaynak dolu gelir.
-    const spent = left === undefined ? 0 : status.resourceMax ? Math.max(0, (status.resourceMax[id] ?? left) - left) : null;
+    const spent = left === undefined ? 0 : status.resourceMax ? Math.max(0, (status.resourceMax[old] ?? left) - left) : null;
     // Kuyruk P12: yeni kazanılan sayaç kaynağı (`depot`) başlangıç değeriyle gelir (`full.resources`; diğerlerinde en çok değer).
     resources[id] = left === undefined ? (full.resources[id] ?? max) : spent === null ? Math.min(max, Math.max(0, left)) : Math.max(0, max - spent);
   }
@@ -84,6 +150,7 @@ export function currentStatus(sheet: CharacterSheet, status?: CharacterStatus): 
   return {
     hp,
     hitDiceSpent: Math.min(sheet.level, Math.max(0, status.hitDiceSpent)),
+    ...spentByPart(sheet, status.hitDiceSpentBy),
     resources,
     slots: pactShift(full.slots, status) ?? full.slots.map((n, i) => (status.slotMax
       // Görev B93: tablonun üstündeki yaratılmış slot (Font of Magic) uzun dinlenmeye dek kalır.
@@ -92,6 +159,8 @@ export function currentStatus(sheet: CharacterSheet, status?: CharacterStatus): 
     slotMax: full.slots,
     resourceMax: { ...(full.resourceMax ?? full.resources) },
     hpMax: full.hp,
+    // Görev MC3: ayrı Pact havuzu (çoklu sınıf); yoksa dolu.
+    ...(full.pactSlots !== undefined ? { pactSlots: Math.min(full.pactSlots, Math.max(0, status.pactSlots ?? full.pactSlots)) } : {}),
     ...(status.dead ? { dead: true } : {}),
     ...((status.exhaustion ?? 0) > 0 ? { exhaustion: Math.min(MAX_EXHAUSTION, status.exhaustion ?? 0) } : {}),
     ...(status.waits && Object.keys(status.waits).length ? { waits: { ...status.waits } } : {}),
@@ -109,19 +178,28 @@ function restState(sheet: CharacterSheet, s: CharacterStatus): RestState {
   return {
     hp: s.hp, maxHp: d.maxHp, level: sheet.level, hitDie: getClass(sheet.classId).hitDie,
     hitDiceLeft: sheet.level - s.hitDiceSpent, conMod: d.modifiers.con,
-    spellSlots: s.slots, maxSpellSlots: d.spellSlots, pactMagic: getClass(sheet.classId).casting?.type === 'pact',
+    spellSlots: s.slots, maxSpellSlots: d.spellSlots, pactMagic: pactArray(sheet),
   };
+}
+
+/**
+ * Slot dizisi Pact Magic mı (kısa dinlenmede dolar). Tek sınıfta sınıfın kendisi; Görev MC2: çoklu sınıfta dizi yalnız tek
+ * büyücü Warlock'sa Pact'tir (başka Spellcasting sınıfı varken Pact ayrı havuzda: `pactSlots`, MC3).
+ */
+function pactArray(sheet: CharacterSheet): boolean {
+  return isMultiSheet(sheet) ? mcImpl().pactArray(sheet) : getClass(sheet.classId).casting?.type === 'pact';
 }
 
 export interface RestResult { status: CharacterStatus; rolls: number[]; healed: number }
 
 /** Kısa dinlenme: `dice` kadar HP zarı (kalan kadar) harcanır; kısa dinlenmede yenilenen kaynaklar dolar. */
 export function shortRestStatus(sheet: CharacterSheet, status: CharacterStatus | undefined, dice: number, rng: Rng,
-  /** Görev B93: slot kurtarma seçimi (kaynak → slot seviyeleri; null: kullanma; yoksa otomatik, en yüksekten). */ recover?: Record<string, number[] | null>): RestResult {
+  /** Görev B93: slot kurtarma seçimi (kaynak → slot seviyeleri; null: kullanma; yoksa otomatik, en yüksekten). */ recover?: Record<string, number[] | null>,
+  /** Görev SRD-TAMAMLAMA-2: çoklu sınıfta harcanacak zar türü → adet (`dice` yerine); yoksa ya da tek sınıfta büyük zardan `dice` kadar. */ byDie?: Partial<Record<6 | 8 | 10 | 12, number>>): RestResult {
   const s = currentStatus(sheet, status);
   // GENEL-SAVAS-DENETIM G1 (SRD 5.2.1 s. 187): kısa dinlenmeye başlamak için en az 1 HP; 0 HP'de hiçbir kazanç yok.
   if (s.dead || s.hp < 1) return { status: s, rolls: [], healed: 0 };
-  const r0 = shortRest(restState(sheet, s), dice, rng);
+  const r0 = isMultiSheet(sheet) ? mcImpl().shortRest(sheet, s, restState(sheet, s), dice, rng, byDie) : { ...shortRest(restState(sheet, s), dice, rng), spentBy: undefined };
   // Görev WIZARD: Arcane Recovery (kaynak `arcaneRecovery`, uzun dinlenmede bir kez): toplamı seviyenin yarısını (yukarı)
   // aşmayan, 6. seviyenin altındaki slotlar en yüksekten başlayarak. Görev B93: oyuncu seçer ya da ertelerse kullanılmaz.
   const recovery = arcaneRecovery(sheet, s.resources, r0.state.spellSlots, 'arcaneRecovery', recover?.arcaneRecovery);
@@ -131,9 +209,11 @@ export function shortRestStatus(sheet: CharacterSheet, status: CharacterStatus |
   const max = fullStatus(sheet).resourceMax ?? fullStatus(sheet).resources;
   return {
     status: {
-      hp: r.state.hp, hitDiceSpent: sheet.level - r.state.hitDiceLeft, slots: r.state.spellSlots, slotMax: s.slotMax ?? [], resourceMax: s.resourceMax ?? {}, hpMax: s.hpMax ?? r.state.hp,
+      hp: r.state.hp, hitDiceSpent: sheet.level - r.state.hitDiceLeft, ...spentByPart(sheet, r.spentBy), slots: r.state.spellSlots, slotMax: s.slotMax ?? [], resourceMax: s.resourceMax ?? {}, hpMax: s.hpMax ?? r.state.hp,
+      // Görev MC3 (SRD 5.2.1 s. 70 Pact Magic: kısa ya da uzun dinlenmede dolar): ayrı Pact havuzu.
+      ...pactFill(sheet, s),
       resources: rechargeItems(sheet, sorcerousRestoration(sheet, rechargeResources({ ...s.resources, ...(recovery.used ? { arcaneRecovery: 0 } : {}), ...(natural.used ? { naturalRecovery: 0 } : {}) },
-        max, 'short', sheet.level), max), 'short', rng),
+        max, 'short', sheet.level, levelOfFor(sheet)), max), 'short', rng),
       // Kuyruk 18 H3: Tireless (Ranger 10): kısa dinlenme Exhaustion'ı 1 azaltır.
       ...(tirelessAfter(sheet, s.exhaustion) ? { exhaustion: tirelessAfter(sheet, s.exhaustion) } : {}),
       ...moralPart(s),
@@ -146,7 +226,7 @@ export function shortRestStatus(sheet: CharacterSheet, status: CharacterStatus |
 /** Kuyruk 18 H3: Tireless (Ranger 10, SRD 5.2.1): kısa dinlenmeden sonra Exhaustion bir azalır. */
 function tirelessAfter(sheet: CharacterSheet, exhaustion: number | undefined): number {
   const ex = exhaustion ?? 0;
-  return gainedFeatures(sheet.classId, sheet.level, sheet.subclassId).some((f) => f.key === 'ranger:tireless') ? Math.max(0, ex - 1) : ex;
+  return sheetFeatures(sheet).some((f) => f.key === 'ranger:tireless') ? Math.max(0, ex - 1) : ex;
 }
 
 /**
@@ -157,12 +237,19 @@ export function magicalCunningStatus(sheet: CharacterSheet, status: CharacterSta
   const s = currentStatus(sheet, status);
   const max = fullStatus(sheet).slots;
   if (s.dead || (s.resources.magicalCunning ?? 0) <= 0) return null;
+  const master = sheetFeatures(sheet).some((f) => f.key === 'warlock:eldritch-master');
+  // Görev MC4: çoklu sınıfta ayrı Pact havuzu (MC3) varsa Pact yuvaları oradan.
+  const pactMax = fullStatus(sheet).pactSlots;
+  if (pactMax !== undefined && s.pactSlots !== undefined) {
+    const spentP = pactMax - s.pactSlots;
+    if (spentP <= 0) return null;
+    return { ...s, pactSlots: s.pactSlots + (master ? spentP : Math.min(spentP, Math.ceil(pactMax / 2))), resources: { ...s.resources, magicalCunning: 0 } };
+  }
   const i = max.findIndex((n) => n > 0);
   const spent = i < 0 ? 0 : (max[i] ?? 0) - (s.slots[i] ?? 0);
   if (spent <= 0) return null;
   const slots = [...s.slots];
-  // Kuyruk 19 (11–20): Eldritch Master (Warlock 20): Magical Cunning bütün harcanmış Pact slotlarını geri verir.
-  const master = gainedFeatures(sheet.classId, sheet.level, sheet.subclassId).some((f) => f.key === 'warlock:eldritch-master');
+  // Kuyruk 19 (11–20): Eldritch Master (Warlock 20): Magical Cunning bütün harcanmış Pact slotlarını geri verir (yukarıda).
   // Görev B93 (SRD 5.2.1 s. 72): "expended Pact Magic spell slots … equal to no more than half your maximum (round up)":
   // harcananların en çok azami slotun yarısı (yukarı) kadarı (eskiden harcananın yarısı).
   slots[i] = (slots[i] ?? 0) + (master ? spent : Math.min(spent, Math.ceil((max[i] ?? 0) / 2)));
@@ -176,7 +263,7 @@ export function magicalCunningStatus(sheet: CharacterSheet, status: CharacterSta
 export function sorcerousRestoration(sheet: CharacterSheet, resources: Record<string, number>, max: Record<string, number>): Record<string, number> {
   const points = resources.sorceryPoints ?? 0;
   if ((resources.sorcerousRestoration ?? 0) <= 0 || points >= (max.sorceryPoints ?? 0)) return resources;
-  return { ...resources, sorcerousRestoration: 0, sorceryPoints: Math.min(max.sorceryPoints ?? 0, points + Math.floor(sheet.level / 2)) };
+  return { ...resources, sorcerousRestoration: 0, sorceryPoints: Math.min(max.sorceryPoints ?? 0, points + Math.floor(resourceClassLevel(sheet, 'sorcerousRestoration') / 2)) };
 }
 
 /** Görev WIZARD: Arcane Recovery'nin geri verdiği slotlar (kaynak yoksa ya da eksik slot yoksa aynı). */
@@ -184,7 +271,8 @@ export function arcaneRecovery(sheet: CharacterSheet, resources: Record<string, 
   pick?: number[] | null): { slots: number[]; used: boolean } {
   if ((resources[resource] ?? 0) <= 0 || pick === null) return { slots, used: false };
   const max = deriveStats(sheet).spellSlots;
-  let budget = Math.ceil(sheet.level / 2);
+  // Görev MC4: bütçe kaynağı veren sınıfın (Wizard; Natural Recovery'de Druid) seviyesinin yarısı.
+  let budget = Math.ceil(resourceClassLevel(sheet, resource) / 2);
   const out = [...slots];
   // Görev B93 (SRD 5.2.1 s. 78 "you can choose expended spell slots to recover"): seçilen seviyeler (bütçe, 6+ yok, eksik kadar).
   if (pick) {
@@ -202,16 +290,28 @@ export function arcaneRecovery(sheet: CharacterSheet, resources: Record<string, 
   return { slots: used ? out : slots, used };
 }
 
+/**
+ * Görev KARAR104 (A11, GENEL-SAVAS G6/D21; kullanıcı kararı): 0 HP'de uzun dinlenme. `srd` (Normal, varsayılan; SRD 5.2.1 s. 185 "To
+ * start a Long Rest, you must have at least 1 Hit Point", s. 18 Stabilizing "regains 1 Hit Point after 1d4 hours"): dinlenme başlamaz,
+ * karakter 1 HP ile kalkar, başka kazanç yok (sonraki uzun dinlenme tam). `ev` (Kolay ev kuralı, eski davranış): 0 HP'de de tam uzun
+ * dinlenme. Savaş dışı; kural sürümü gerektirmez.
+ */
+export type ZeroHpRest = 'srd' | 'ev';
+
 /** Uzun dinlenme: HP, slotlar ve bütün kaynaklar dolar; harcanan HP zarlarının tamamı geri gelir (SRD 5.2.1 s. 185). */
 export function longRestStatus(sheet: CharacterSheet, status: CharacterStatus | undefined,
-  /** Görev TE99: eşya yükünün zarlı yenilenmesi (yoksa durumdan tohumlu, tekrarlanabilir). */ rng?: Rng): CharacterStatus {
+  /** Görev TE99: eşya yükünün zarlı yenilenmesi (yoksa durumdan tohumlu, tekrarlanabilir). */ rng?: Rng,
+  /** Görev KARAR104 (A11): 0 HP'de uzun dinlenme kipi (varsayılan SRD). */ zeroHp: ZeroHpRest = 'srd'): CharacterStatus {
   const s = currentStatus(sheet, status);
   if (s.dead) return s;
+  if (s.hp <= 0 && zeroHp === 'srd') return { ...s, hp: 1 };
   const r = longRest(restState(sheet, s));
   return {
     hp: r.hp, hitDiceSpent: sheet.level - r.hitDiceLeft, slots: r.spellSlots, slotMax: s.slotMax ?? [], resourceMax: s.resourceMax ?? {}, hpMax: s.hpMax ?? r.hp,
+    // Görev MC3: ayrı Pact havuzu uzun dinlenmede dolar.
+    ...pactFill(sheet, s),
     // Görev TE99: eşya yükleri "daily at dawn" kuralıyla (veride `recharge`; tek kullanımlık eşya dolmaz).
-    ...waitedLongRest(rechargeItems(sheet, rechargeResources(s.resources, fullStatus(sheet).resourceMax ?? fullStatus(sheet).resources, 'long', sheet.level), 'long', rng), s.waits),
+    ...waitedLongRest(rechargeItems(sheet, rechargeResources(s.resources, fullStatus(sheet).resourceMax ?? fullStatus(sheet).resources, 'long', sheet.level, levelOfFor(sheet)), 'long', rng), s.waits),
     // Bitkinlik (SRD 5.2.1): uzun dinlenme 1 seviye azaltır.
     ...(exhaustionAfterLongRest(s.exhaustion) > 0 ? { exhaustion: exhaustionAfterLongRest(s.exhaustion) } : {}),
     ...moralPart(s),
@@ -287,7 +387,7 @@ export function recoveryOptions(sheet: CharacterSheet, status: CharacterStatus |
       walk(lv - 1, left - n * lv, [...have, ...Array(n).fill(lv)], m2);
     }
   };
-  walk(5, Math.ceil(sheet.level / 2), [], missing);
+  walk(5, Math.ceil(resourceClassLevel(sheet, resource) / 2), [], missing);
   return out;
 }
 
@@ -320,7 +420,17 @@ export function fontOfMagicStatus(sheet: CharacterSheet, status: CharacterStatus
     return { ...s, slots, resources: { ...s.resources, sorceryPoints: Math.min(max, points + level) } };
   }
   const row = resourceDef('sorceryPoints')?.slotCost?.[String(level)];
-  if (!row || sheet.level < row[1] || points < row[0]) return null;
+  if (!row || resourceClassLevel(sheet, 'sorceryPoints') < row[1] || points < row[0]) return null;
   const slots = [...s.slots]; slots[level - 1] = (slots[level - 1] ?? 0) + 1;
   return { ...s, slots, resources: { ...s.resources, sorceryPoints: points - row[0] } };
 }
+
+/**
+ * Görev KARAR104-KALAN (A11'in ⚠'si; SRD 5.2.1 s. 18 "A Stable creature … regains 1 Hit Point after 1d4 hours"): SRD kipindeki
+ * uzun dinlenmede 0 HP'de (ölü değil) biri varsa kalkış süresi 1d4 saat zamana eklenir. Yoksa 0 (eski davranış).
+ */
+export function zeroHpWakeHours(statuses: readonly CharacterStatus[], zeroHp: ZeroHpRest, rng: Rng): number {
+  if (zeroHp !== 'srd' || !statuses.some((s) => !s.dead && s.hp <= 0)) return 0;
+  return rollDice('1d4', rng).total;
+}
+

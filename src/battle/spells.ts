@@ -1,4 +1,5 @@
 /** Büyü yapma: slot harcama, saldırı ve save büyüleri, iyileştirme, durumlar. */
+import { featureLevel } from './classLevel';
 import { b94On } from './b94Surum';
 import { ws92On } from './ws92Surum';
 import { spellComponents } from '../rules/spellComponents';
@@ -57,7 +58,9 @@ import { concentrationEvent, spendSlot } from './slots';
 import { executeSummon } from './summons';
 import { castBarrier } from './castBarrier';
 import { teleportEvent, teleportProblem } from './teleport';
-import { askChoice } from '../rules/choice';
+import { askChoice, askPicks } from '../rules/choice';
+import { karar104On } from './karar104Surum';
+import { crossOk, needsWilling } from './crossSide';
 import { gap } from './body';
 import { altitudeOf, areaOriginFt, areaReachesAltitude, levitateRiseEvents } from './altitude';
 import { katmanOn } from './heights';
@@ -81,6 +84,7 @@ import { cantripBonus, healBonus, healDice, healSelfAfter } from './cleric';
 import { castWithMetamagic, empowerCount, empowerRolls, innateFor, POINTS } from './sorcerer';
 import { oneDieBonus, SKIP_ALL, usedOnce, type OnceSkip } from './oneDieBonus';
 import { buyucu93On } from './buyucu93Surum';
+import { outOfTimeSpellEvents } from './katalog110';
 import { counterspellCheck, cuttingWordsDamage, damagedReactions, hitReactions, hunterDefenseEvents, targetedReactions } from './reactions';
 import { resourceLeft } from './types';
 import { resourceDef } from '../rules/classFeatures';
@@ -145,7 +149,7 @@ const tierOf = (actor: Combatant) =>
   1 + (actor.level >= 5 ? 1 : 0) + (actor.level >= 11 ? 1 : 0) + (actor.level >= 17 ? 1 : 0);
 
 const SHAPE_NAME: Record<AreaShape, string> = {
-  sphere: 'küre', cube: 'küp', cone: 'koni', line: 'çizgi', emanation: 'yayılım', wall: 'duvar',
+  sphere: 'küre', cube: 'küp', cone: 'koni', line: 'çizgi', emanation: 'yayılım', wall: 'duvar', cylinder: 'silindir',
 };
 
 
@@ -232,7 +236,11 @@ function executeAreaCast(state: BattleState, actor: Combatant, cmd: CastCommand,
   const sculpt = (spell.school === 'Evocation' && !!actor.traits?.includes('sculpt-spells') ? 1 + spell.level : 0)
     // Görev SORCERER: Careful Spell: CHA değiştiricisi kadar (en az 1) yaratık save'i otomatik geçer ve yarı hasar almaz.
     + (actor.traits?.includes('mm-careful') ? Math.max(1, actor.modifiers.cha) : 0);
-  const spared = new Set(pick.reached.filter((x) => x.c.side === actor.side).slice(0, sculpt).map((x) => x.c.id));
+  // Görev KARAR104 (A5, 104+; SRD "choose a number of them"): korunacaklar sırayla sorulur; öneri alandaki dostlar (eski davranış).
+  const allyIds = pick.reached.filter((x) => x.c.side === actor.side).map((x) => x.c.id);
+  const spared = new Set(sculpt > 0 && karar104On(state)
+    ? askPicks(rng, { actorId: actor.id, label: `${spell.name}: korunacak`, options: pick.reached.map((x) => ({ id: x.c.id, label: x.c.name })), suggested: allyIds, max: sculpt })
+    : allyIds.slice(0, sculpt));
   // Kuyruk S2 (sürüm 41): alanın ulaşmadığı irtifadaki yaratık etkilenmez.
   // Kuyruk K68b (Call Lightning): yaratık seçilince nokta onun irtifasında; noktanın 5 ft içi (dikeyde de) etkilenir.
   const pointAlt = cloud && named ? altitudeOf(named) : pointFt;
@@ -630,6 +638,14 @@ function executeCastAt(state: BattleState, actor00: Combatant, cmd: CastCommand,
 }
 
 function executeCastWith(state: BattleState, actor: Combatant, cmd: CastCommand, spell: Spell, rng: Rng): CommandResult {
+  // GECE-KATALOG-KALAN (110+): Out-of-Time Storm doğrudan hedef alınan büyüyü (turda bir, saldırı iptaliyle ortak hak) boşa çıkarır.
+  const oot = outOfTimeSpellEvents(state, actor, [...(cmd.targetId ? [cmd.targetId] : []), ...(((cmd as { targetIds?: string[] }).targetIds) ?? [])], spell.name);
+  if (oot) {
+    const dry = castSpell(state, actor, cmd, spell, () => 0.5);
+    if (!dry.ok) return dry;
+    return finish(state, [...oot, { type: 'spell_cast', actorId: actor.id, targetId: cmd.targetId ?? null, label: spell.name, slotLevel: null,
+      note: 'Out-of-Time Storm ile iptal: büyü boşa gitti, slot harcanmadı.', countered: true as const }]);
+  }
   // Subtle Spell: bileşensiz büyü görülmez; Counterspell tetiklenmez.
   const watched = !cmd.metamagic?.includes('subtle') && Object.values(state.combatants).some((c) => c.side !== actor.side && c.reactions?.some((r) => r.kind === 'counterspell'))
     // Kuyruk P9: ek paket tepkisi `dusmanBuyuAtiyor` (büyü yapılırken kancası `registerCastHook`).
@@ -689,7 +705,7 @@ function stormBonusOn(state: BattleState, actor: Combatant, spell: Spell, repeat
 }
 
 /** Sonraki tamamlama blokları ve kural sürümleri (sırayla birleşir). */
-const LATER = [['a6', 35], ['a7', 36], ['a8', 37], ['s1', 40], ['s2', 41], ['g6', 43], ['k61', 44], ['k62', 46], ['k63', 47], ['k64', 48], ['k65', 49], ['k66', 50], ['k67', 51], ['k68', 52], ['k70', 54], ['y1', 55], ['k73c', 64], ['mb7', 70], ['m83', 83], ['b102', 102]] as const;
+const LATER = [['a6', 35], ['a7', 36], ['a8', 37], ['s1', 40], ['s2', 41], ['g6', 43], ['k61', 44], ['k62', 46], ['k63', 47], ['k64', 48], ['k65', 49], ['k66', 50], ['k67', 51], ['k68', 52], ['k70', 54], ['y1', 55], ['k73c', 64], ['mb7', 70], ['m83', 83], ['b102', 102], ['k104', 104]] as const;
 
 function castSpell(state: BattleState, actor: Combatant, cmd: CastCommand, spell0: Spell, rng: Rng, repeat = false): CommandResult {
   // Control Water girdabı (kural sürümü 84, anahtar `controlWaterWhirlpool`): hedef yaratığın altıgeninde girdap alanı
@@ -1087,11 +1103,16 @@ function castSpell(state: BattleState, actor: Combatant, cmd: CastCommand, spell
       const miss = !hit && (m.halfOnMiss || (v93 && !!m.damage && potentCantrip(actor, spell))) ? (() => {
         const d = rollDice(expr, rollTag(rng, { kind: 'damage', by: actor.id }));
         const once = onceLeft; onceLeft = 0;
-        const a = adjustDamage(Math.floor((d.total + once) / 2), m.damageType, profileIn(state, t, true, actor));
-        return { rolls: d.rolls, raw: Math.floor((d.total + once) / 2), amount: a.amount, note: a.note };
+        // Görev KARAR104-KALAN A6 (104+, SRD 5.2.1 s. 35 Cutting Words "makes a damage roll"): ıskada atılan hasar zarı da
+        // (Acid Arrow, Potent Cantrip); zar yarıya bölünmeden önce toplamdan düşer. 103: ıskada tetik yok.
+        const cw = karar104On(current) ? cuttingWordsDamage(hr?.events.length ? applyEvents(current, hr.events) : current, actor, d.total + once, [t], spell.name, rng) : null;
+        const sum = cw ? cw.total : d.total + once;
+        const a = adjustDamage(Math.floor(sum / 2), m.damageType, profileIn(state, t, true, actor));
+        return { rolls: d.rolls, raw: Math.floor(sum / 2), amount: a.amount, note: a.note, events: cw?.events ?? [] };
       })() : null;
       const total = hit ? hr?.damage ?? 0 : miss?.amount ?? 0;
       if (hr?.events.length) { events.push(...hr.events); current = applyEvents(current, hr.events); }
+      if (miss?.events.length) { events.push(...miss.events); current = applyEvents(current, miss.events); }
       const fx = damageEffects(t, total, m.damageType ?? '', hit && res.critical, rng);
       ev = {
         type: 'attack_resolved', actorId: actor.id, targetId: t.id, label: spell.name, mode,
@@ -1850,7 +1871,7 @@ function executeSmite(state: BattleState, actor: Combatant, cmd: CastCommand, sp
   // Kuyruk 19 (11–20): Smite of Protection (Devotion 15): Divine Smite'tan sonra Paladin ve aurasındaki dostlar sonraki
   // turunun başına dek yarım siperli.
   if (spell.id === 'divine-smite' && actor.traits?.includes('smite-of-protection') && globalRule(state, 'featuresK19')) {
-    const radius = (actor.level ?? 0) >= 18 ? 6 : 2;
+    const radius = featureLevel(actor, 'paladin:aura-of-protection') >= 18 ? 6 : 2;
     // Görev B94 (sürüm 94+, s. 57 "while in your Aura of Protection"): siper aurada kaldıkça (sonradan giren de alır,
     // çıkan kaybeder); Paladin'de tek etki `coverAura`, `cover.ts` `grantedHalfCover` okur.
     if (b94On(state)) {
@@ -1901,8 +1922,10 @@ function executeEffect(state: BattleState, actor: Combatant, cmd: CastCommand, s
     const t = state.combatants[id];
     if (!t) return fail('Hedef bulunamadı.');
     if (!isTargetable(t) || t.hp <= 0) return fail(`${t.name} ayakta değil.`);
-    if (spec.side === 'ally' && t.side !== actor.side) return fail(`${spell.name} yalnızca dostlara (ya da kendine).`);
-    if (spec.side === 'enemy' && t.side === actor.side) return fail(`${spell.name} yalnızca düşmanlara.`);
+    // Görev OYUNCU-HEDEF-DOST: onaylı karşı taraf hedefi (`crossSide`) taraf filtresini aşar; "willing" büyüler hariç.
+    const cross = crossOk(cmd) && !needsWilling(spell.name);
+    if (spec.side === 'ally' && t.side !== actor.side && !cross) return fail(`${spell.name} yalnızca dostlara (ya da kendine).`);
+    if (spec.side === 'enemy' && t.side === actor.side && !cross) return fail(`${spell.name} yalnızca düşmanlara.`);
     // Görev B3: yalnızca bu yaratık türleri (Charm Person: Humanoid; Animal Friendship: Beast); türsüz parti üyesi Humanoid.
     if (spec.onlyTypes && !spec.onlyTypes.includes(t.creatureType ?? 'humanoid')) return fail(`${spell.name} yalnızca: ${spec.onlyTypes.join(', ')}.`);
     // CILA: sözlü buyruk (Command, Suggestion) duyamayana (Deafened) işlemez.
@@ -2111,7 +2134,8 @@ function executeRestore(state: BattleState, actor: Combatant, cmd: CastCommand, 
   // GENEL96 D19 (sürüm 96+; SRD 5.2.1 s. 163 Spare the Dying "Choose a creature within range that has 0 Hit Points and
   // isn't dead"; "The range doubles when you reach levels 5 (30 feet), 11 (60 feet), and 17 (120 feet)"): herhangi bir yaratık.
   const spare96 = m.revive === 'stabilize' && genel96On(state);
-  if (!spare96 && (t.side !== actor.side || t.civilian && t.side !== 'party')) return fail(`${spell.name} yalnızca dostlara.`);
+  // Görev OYUNCU-HEDEF-DOST: onaylı karşı taraf hedefi (SRD "a creature").
+  if (!spare96 && !crossOk(cmd) && (t.side !== actor.side || t.civilian && t.side !== 'party')) return fail(`${spell.name} yalnızca dostlara.`);
   if (t.summon) return fail(`${spell.name} çağrılmış yaratığa yapılmaz.`);
   let ev: BattleEvent;
   if (m.kind === 'cure' && m.restoreChoices && globalRule(state, 'spellsK19')) {
@@ -2286,7 +2310,7 @@ function executeBuff(state: BattleState, actor: Combatant, cmd: CastCommand, spe
   if (m.ward || m.touchBuff) {
     const t = cmd.targetId ? state.combatants[cmd.targetId] : actor;
     if (!t) return fail('Hedef bulunamadı.');
-    if (t.side !== actor.side || !isTargetable(t) || t.hp <= 0) return fail('Yalnızca ayaktaki bir dosta (ya da kendine).');
+    if ((t.side !== actor.side && !(crossOk(cmd) && !needsWilling(spell0.name))) || !isTargetable(t) || t.hp <= 0) return fail('Yalnızca ayaktaki bir dosta (ya da kendine).');
     if (t.id !== actor.id) {
       const r = checkReach(state, actor, t, spellReach(spell, actor));
       if (!r.ok) return r;

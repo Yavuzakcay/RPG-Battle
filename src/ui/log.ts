@@ -266,7 +266,7 @@ export function describeEvent(event: BattleEvent, state: BattleState): string {
     case 'readied': {
       const r = event.readied.response;
       const resp = r.kind === 'attack' ? L.readyResp.attack(r.option?.label ?? state.combatants[event.actorId]?.attacks[r.attackIndex ?? 0]?.name ?? '?')
-        : r.kind === 'move' ? L.readyResp.move : L.readyResp.spell(r.spellName);
+        : r.kind === 'move' ? L.readyResp.move : r.kind === 'spell' ? L.readyResp.spell(r.spellName) : L.readyResp.action[r.kind] ?? r.kind;
       return L.readied(n(event.actorId), readyTriggerName(event.readied.trigger), resp);
     }
     case 'ready_released':
@@ -344,6 +344,8 @@ export function describeEvent(event: BattleEvent, state: BattleState): string {
       return L.legendaryUsed(n(event.actorId), event.name, event.left);
     case 'legendary_refresh':
       return '';
+    case 'phase_changed':
+      return L.phaseChanged(n(event.targetId), event.note ? event.note[getLang() === 'en' ? 'en' : 'tr'] : null);
     case 'shove_resolved': {
       const push = event.effect === 'push';
       const roll = event.natural === null ? L.shoveAuto : L.shoveRoll(event.d20.join(' / '), event.total);
@@ -403,6 +405,8 @@ export function describeEvent(event: BattleEvent, state: BattleState): string {
       return L.floorChanged(n(event.actorId), event.map.id);
     case 'zone_moved':
       return L.zoneMoved(event.hexes.length ? (state.map?.zones?.find((z) => z.id === event.zoneId)?.name ?? '') : '');
+    case 'zone_stage':
+      return L.zoneStage(state.map?.zones?.find((z) => z.id === event.zoneId)?.name ?? '', event.stage);
     case 'zone_dealt':
     case 'zone_panel_damaged':
     case 'zone_triggered':

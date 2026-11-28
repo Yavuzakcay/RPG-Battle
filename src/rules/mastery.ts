@@ -8,6 +8,7 @@ import { classData, getClass, weapons, type MasteryId, type MasteryMechanic, typ
 import { classKit, optionTraining, packTraining } from './classFeatures';
 import type { CharacterSheet } from './stats';
 import { I } from './issueText';
+import { isMultiSheet, mcImpl } from './mcHook';
 
 /** Sınıf bu silahta yetkin mi (Simple hep; Martial sınıfa ya da Finesse/Light özelliğine göre). */
 export function weaponProficient(classId: string, weapon: Weapon, choices?: Record<string, string>, who?: { subclassId?: string; level?: number }): boolean {
@@ -15,6 +16,15 @@ export function weaponProficient(classId: string, weapon: Weapon, choices?: Reco
   return weapon.category === 'simple' || cls.weaponProficiency === 'martial'
     || cls.martialWeaponProperties.some((p) => weapon[p]) || optionTraining(classId, choices).martialWeapons
     || (!!who && packTraining(classId, who).martialWeapons);
+}
+
+/**
+ * Görev MC2: karakter bu silahta yetkin mi. Tek sınıfta `weaponProficient` aynen. Çoklu sınıfta (SRD 5.2.1 s. 25): ilk
+ * sınıfın bütün silah yetkinliği; sonraki sınıflardan yalnız "As a Multiclass Character" kutusundaki Martial silahlar
+ * (`data/cok-sinif.json` `ek.silah`) ve o sınıfın kazanılmış özelliklerinden gelenler (seçenekli özellik, paket ilkeli).
+ */
+export function sheetWeaponProficient(sheet: Pick<CharacterSheet, 'classId' | 'level' | 'subclassId' | 'classes' | 'featureChoices'>, weapon: Weapon): boolean {
+  return isMultiSheet(sheet) ? mcImpl().weaponProficient(sheet, weapon) : weaponProficient(sheet.classId, weapon, sheet.featureChoices, sheet);
 }
 
 /** Silahın SRD ustalığı (silah kimliği `data/weapons.json` = `data/srd/weapons.json`). */
@@ -32,14 +42,17 @@ export const masteryWorks = (id: MasteryId): boolean => {
   return !!m && m.status !== 'missing';
 };
 
-/** Karakterin ustalık hakkı (sınıf ve seviyeden); yoksa null. */
-export const masteryRight = (sheet: CharacterSheet) => classKit(sheet.classId, sheet.level, sheet.subclassId).weaponMastery;
+/**
+ * Karakterin ustalık hakkı (sınıf ve seviyeden); yoksa null. Görev MC4 (K5, SRD'de açık değil): çoklu sınıfta tek havuz, hak
+ * sınıfların en yükseği; menzilli silah, yakın dövüş kısıtı olmayan bir hak veren sınıf varsa seçilebilir.
+ */
+export const masteryRight = (sheet: CharacterSheet) => (isMultiSheet(sheet) ? mcImpl().kit(sheet).weaponMastery : classKit(sheet.classId, sheet.level, sheet.subclassId).weaponMastery);
 
 /** Ustalık için seçilebilecek silahlar: yetkin olunan (ve sınıf kısıtı varsa yakın dövüş) silahlar. */
 export function masteryOptions(sheet: CharacterSheet): Weapon[] {
   const right = masteryRight(sheet);
   if (!right) return [];
-  return weapons.filter((w) => weaponProficient(sheet.classId, w, sheet.featureChoices, sheet) && (!right.melee || !w.ranged) && !!weaponMasteryId(w.id));
+  return weapons.filter((w) => sheetWeaponProficient(sheet, w) && (!right.melee || !w.ranged) && !!weaponMasteryId(w.id));
 }
 
 /** Seçim sorunları: hak yok, fazla seçim, uygun olmayan silah. Boşsa geçerli. */

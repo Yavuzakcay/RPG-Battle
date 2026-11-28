@@ -14,7 +14,7 @@
 import motion from '../../data/hareket.json';
 import { globalRule } from './ruleControl';
 import { ruleVersion } from './ruleVersion';
-import { MOTION_VERSION } from './motion';
+import { MOTION_VERSION, forcedMove } from './motion';
 import { auraDist } from './adjacency';
 import { damageEffect } from './maprules';
 import { saveDice } from './effectDice';
@@ -22,12 +22,16 @@ import { saveMode } from './durations';
 import { turnKey } from './economy';
 import { isIncapacitated } from '../rules/conditions';
 import { resolveSave } from '../rules/attack';
-import { rollTag, type Rng } from '../rules/dice';
+import { rollDie, rollTag, type Rng } from '../rules/dice';
 import type { Ability } from '../rules/abilities';
 import type { Offset } from '../rules/hex';
 import type { BattleEvent, BattleState, Combatant } from './types';
 
-export type AuraTrigger = 'turnStart' | 'turnEnd' | 'enter' | 'passive';
+/**
+ * GECE-KATALOG-KALAN (kural sürümü 110; yalnız `data/katalog-gucler.json` `s110`): `ownerTurnStart` sahibinin tur başında
+ * yarıçaptaki uygun yaratıklardan **birine** (rastgele) işler (Mirage Vesvese).
+ */
+export type AuraTrigger = 'turnStart' | 'turnEnd' | 'enter' | 'passive' | 'ownerTurnStart';
 export type AuraEffect =
   | { kind: 'damage'; dice: string; type: string; half?: boolean }
   | { kind: 'condition'; condition: string }
@@ -44,7 +48,15 @@ export type AuraEffect =
   | { kind: 'deathSaveAdv'; belowHalf?: boolean }
   | { kind: 'tempHp'; amount: number; belowHalf?: boolean }
   /** Kuyruk K54b: başarısız kurtulmada süren etki (`rounds` tur) ve isteğe bağlı hasar (Dunganga Çağrısı: Uykulu + 2d10). */
-  | { kind: 'effect'; effect: { name: string; icon?: string } & Record<string, unknown>; rounds: number; dice?: string; type?: string };
+  | { kind: 'effect'; effect: { name: string; icon?: string } & Record<string, unknown>; rounds: number; dice?: string; type?: string }
+  /**
+   * Görev KATALOG-GUC-TAM (sürüm 109; yalnız `data/katalog-gucler.json` canavar auralarında): başarısız save'de aura sahibine doğru
+   * çekme (`ft`; K53 zorla hareket) ve durum temizleme (`conditions`: Frightened, Invisible…; isteğe bağlı hasar zarı).
+   */
+  | { kind: 'pull'; ft: number }
+  /** Pasif: aldığı iyileşme bu katsayıyla (Cerbones Faz 2; en düşüğü). */
+  | { kind: 'healMult'; mult: number }
+  | { kind: 'cleanse'; conditions: string[]; dice?: string; type?: string };
 export interface AuraSpec {
   id: string;
   name: string;
@@ -57,6 +69,13 @@ export interface AuraSpec {
   cesaret?: number;
   /** Kuyruk K54b: yalnız bu durumdaki yaratıklar (Kâbus: Frightened). */
   requires?: string;
+  /** Görev KATALOG-GUC-TAM (109): yalnız bu eşyalardan birini taşıyanlar (`carried` önek; Armor's Betrayal). */
+  requiresItem?: string[];
+  /**
+   * GECE-KATALOG-KALAN (110): yalnız N turda bir işler (sahibine bağlı sayaç: ilk işlediği turdan sonra her N'inci tur; Kongark
+   * Boşluk Çekimi "her 2 turda bir"). Sayaç sahibin `traitTurns` alanında `aura-every:<id>` = `r<tur>`.
+   */
+  everyRounds?: number;
 }
 
 export const AURA = motion.aura;
@@ -86,7 +105,8 @@ const passes = (spec: AuraSpec, owner: Combatant, v: Combatant) =>
 export function aurasOn(state: BattleState, v: Combatant, at: Offset | null = v.pos): Array<{ owner: Combatant; spec: AuraSpec }> {
   if (!at || !auraCoreOn(state)) return [];
   const probe = at === v.pos ? v : { ...v, pos: at };
-  return activeAuras(state).filter(({ owner, spec }) => passes(spec, owner, v) && (!spec.requires || v.conditions.includes(spec.requires)) && auraDist(state, owner, probe) <= spec.radius);
+  return activeAuras(state).filter(({ owner, spec }) => passes(spec, owner, v) && (!spec.requires || v.conditions.includes(spec.requires))
+    && (!spec.requiresItem || !!v.carried?.some((x) => spec.requiresItem!.some((p) => x === p || x.startsWith(p)))) && auraDist(state, owner, probe) <= spec.radius);
 }
 
 /** Etki gücü (en güçlüsü seçimi için): hasarda ortalama zar, bonusta miktar, diğerlerinde 1. */
@@ -110,14 +130,15 @@ export function strongest(list: Array<{ owner: Combatant; spec: AuraSpec }>): Ar
 }
 
 /** Pasif aura alanları (syncAuras): save bonusu, durum bağışıklığı, can yenileyemez, ölüm save dezavantajı. */
-export function passiveAuraOf(state: BattleState, v: Combatant): { saveBonus: number; immune: string[]; noHeal: boolean; deathDis: boolean; deathAdv: boolean; resist: string[]; saveDis: boolean } {
+export function passiveAuraOf(state: BattleState, v: Combatant): { saveBonus: number; immune: string[]; noHeal: boolean; deathDis: boolean; deathAdv: boolean; resist: string[]; saveDis: boolean; healMult: number } {
   const list = strongest(aurasOn(state, v).filter((x) => x.spec.trigger === 'passive'));
-  const out = { saveBonus: 0, immune: [] as string[], noHeal: false, deathDis: false, deathAdv: false, resist: [] as string[], saveDis: false };
+  const out = { saveBonus: 0, immune: [] as string[], noHeal: false, deathDis: false, deathAdv: false, resist: [] as string[], saveDis: false, healMult: 1 };
   for (const { spec } of list) {
     const e = spec.effect;
     if (e.kind === 'saveBonus') out.saveBonus = Math.max(out.saveBonus, e.amount);
     else if (e.kind === 'conditionImmune') out.immune = [...new Set([...out.immune, ...e.conditions])];
     else if (e.kind === 'noHeal') out.noHeal = true;
+    else if (e.kind === 'healMult') out.healMult = Math.min(out.healMult, e.mult);
     else if (e.kind === 'resist') out.resist = [...new Set([...out.resist, ...e.types])];
     else if (e.kind === 'saveDis') out.saveDis = true;
     else if (e.kind === 'deathSaveDis') out.deathDis = true;
@@ -130,11 +151,32 @@ export function passiveAuraOf(state: BattleState, v: Combatant): { saveBonus: nu
 export function auraTriggerEvents(state: BattleState, victimId: string, trigger: 'turnStart' | 'turnEnd' | 'enter', rng: Rng, at?: Offset | null): BattleEvent[] {
   const v = state.combatants[victimId];
   if (!v || v.hp <= 0 || !auraCoreOn(state)) return [];
+  const out: BattleEvent[] = [];
+  for (const { owner, spec } of strongest(aurasOn(state, v, at ?? v.pos).filter((x) => x.spec.trigger === trigger))) out.push(...fireAura(state, owner, spec, v, rng));
+  return out;
+}
+
+/** Sayaçlı auranın (`everyRounds`) bu turda işleyip işlemeyeceği; işleyecekse sayacın olayı (ilk kez bu turda). */
+function everyGate(state: BattleState, owner: Combatant, spec: AuraSpec): BattleEvent[] | null {
+  if (!spec.everyRounds || spec.everyRounds <= 1) return [];
+  const mark = `aura-every:${spec.id}`;
+  const raw = owner.traitTurns?.[mark];
+  const last = raw ? Number(raw.slice(1)) : undefined;
+  if (last === state.round) return [];
+  if (last !== undefined && state.round - last < spec.everyRounds) return null;
+  return [{ type: 'trait_turn', actorId: owner.id, trait: mark, key: `r${state.round}` }];
+}
+
+/** Bir auranın bir yaratığa işlemesi: turda bir işareti, save, etki (tetikten bağımsız gövde). */
+function fireAura(state: BattleState, owner: Combatant, spec: AuraSpec, v: Combatant, rng: Rng): BattleEvent[] {
   const key = turnKey(state);
   const out: BattleEvent[] = [];
-  for (const { owner, spec } of strongest(aurasOn(state, v, at ?? v.pos).filter((x) => x.spec.trigger === trigger))) {
+  {
     const mark = `aura:${spec.id}:${owner.id}`;
-    if (v.traitTurns?.[mark] === key || hasResistImmunity(v, 'aura', spec.id, owner.id)) continue;
+    if (v.traitTurns?.[mark] === key || hasResistImmunity(v, 'aura', spec.id, owner.id)) return [];
+    const gate = everyGate(state, owner, spec);
+    if (!gate) return [];
+    out.push(...gate);
     out.push({ type: 'trait_turn', actorId: v.id, trait: mark, key });
     let failed = true;
     if (spec.save) {
@@ -158,7 +200,16 @@ export function auraTriggerEvents(state: BattleState, victimId: string, trigger:
     if (e.kind === 'effect' && failed) {
       if (e.dice) out.push(damageEffect(v, 'auraCore', spec.name, { dice: e.dice, type: e.type ?? '' }, rng));
       const id = `aura:${spec.id}:${owner.id}`;
-      out.push({ type: 'effect_added', targetId: v.id, effect: { ...e.effect, id, name: e.effect.name, sourceId: owner.id, until: state.round + e.rounds } as import('./types').ActiveEffect });
+      // Görev KATALOG-GUC-TAM (109): '$owner' değeri aura sahibinin kimliğine çözülür (attackDisVs, attackedAdvBy).
+      const fx = Object.fromEntries(Object.entries(e.effect).map(([k, x]) => [k, x === '$owner' ? owner.id : x]));
+      out.push({ type: 'effect_added', targetId: v.id, effect: { ...fx, id, name: e.effect.name, sourceId: owner.id, until: state.round + e.rounds } as import('./types').ActiveEffect });
+    }
+    if (e.kind === 'pull' && failed && owner.pos && v.pos && auraDist(state, owner, v) > 1) out.push(...forcedMove(state, v.id, 'pull', e.ft, owner.id, rng, { origin: owner.pos }));
+    if (e.kind === 'cleanse') {
+      const gone = e.conditions.filter((x) => v.conditions.includes(x));
+      for (const x of gone) out.push({ type: 'map_effect', rule: 'auraCore', targetId: v.id, text: `${spec.name}: ${x} silindi`, removeCondition: x });
+      for (const fx of v.effects ?? []) if (fx.grants?.some((g) => e.conditions.includes(g))) out.push({ type: 'effect_ended', targetId: v.id, effectId: fx.id, name: fx.name, reason: 'dispelled' });
+      if (e.dice && (gone.length || v.effects?.some((fx) => fx.grants?.some((g) => e.conditions.includes(g))))) out.push(damageEffect(v, 'auraCore', spec.name, { dice: e.dice, type: e.type ?? 'force' }, rng));
     }
     if (e.kind === 'condition' && failed && !v.conditions.includes(e.condition)) out.push({ type: 'map_effect', rule: 'auraCore', targetId: v.id, text: spec.name, addCondition: e.condition });
     // Kuyruk K54: tur başı Motivasyon (yalnız Moral tam modunda: savaşçıda moralMax) ve geçici can (yarı canın altındakilere).
@@ -168,6 +219,29 @@ export function auraTriggerEvents(state: BattleState, victimId: string, trigger:
       if (to !== now) out.push({ type: 'moral_changed', targetId: v.id, delta: to - now, moral: to, reason: 'toparlama', byId: owner.id });
     }
     if (e.kind === 'tempHp' && (!e.belowHalf || v.hp < v.maxHp / 2) && e.amount > (v.tempHp ?? 0)) out.push({ type: 'temp_hp', targetId: v.id, amount: e.amount, label: spec.name });
+  }
+  return out;
+}
+
+/**
+ * GECE-KATALOG-KALAN (110): sahibinin tur başı auraları (`ownerTurnStart`): yarıçaptaki uygun yaratıklardan biri rastgele seçilir
+ * (sıra kimliğe göre, zar `rollDie`), etki ona işler. Sahibi Incapacitated ya da düşmüşse işlemez.
+ */
+export function auraOwnerTurnEvents(state: BattleState, ownerId: string, rng: Rng): BattleEvent[] {
+  const owner = state.combatants[ownerId];
+  if (!owner || owner.hp <= 0 || !owner.pos || isIncapacitated(owner.conditions) || !auraCoreOn(state)) return [];
+  const key = turnKey(state);
+  const out: BattleEvent[] = [];
+  for (const e of owner.effects ?? []) for (const spec of [...(e.aura ? [e.aura] : []), ...(e.auras ?? [])]) {
+    if (spec.trigger !== 'ownerTurnStart') continue;
+    const pool = Object.values(state.combatants).filter((v) => v.hp > 0 && !!v.pos && !v.summon?.gone && !v.offFloor && passes(spec, owner, v)
+      && (!spec.requires || v.conditions.includes(spec.requires)) && auraDist(state, owner, v) <= spec.radius
+      && v.traitTurns?.[`aura:${spec.id}:${owner.id}`] !== key && !hasResistImmunity(v, 'aura', spec.id, owner.id)
+      && !(spec.effect.kind === 'condition' && v.conditions.includes(spec.effect.condition)))
+      .sort((a, b) => a.id.localeCompare(b.id));
+    if (!pool.length) continue;
+    const pick = (pool.length === 1 ? pool[0] : pool[rollDie(pool.length, rollTag(rng, { by: owner.id, kind: 'percent' })) - 1]) as Combatant;
+    out.push({ type: 'map_note', text: `${owner.name}: ${spec.name} → ${pick.name}` }, ...fireAura(state, owner, spec, pick, rng));
   }
   return out;
 }

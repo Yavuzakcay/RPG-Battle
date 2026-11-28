@@ -13,7 +13,12 @@ import {
 import { alignmentLongRest } from './alignmentRest';
 import backgrounds from '../../data/backgrounds.json';
 import { wizardSteps } from '../screens/Builder';
-import { setAlignmentEnabled } from '../app/features';
+import { alignmentEnabled, characterHouseRules, setAlignmentEnabled } from '../app/features';
+import { Builder } from '../screens/Builder';
+import { characterIssues } from './builder';
+import { globalRules } from '../screens/OdaScreens';
+import { DEFAULT_KURALLAR, newRoom, overlayOf } from '../oda/model';
+import { setRoomOverlay } from '../oda/active';
 import AlignmentBadge from '../ui/AlignmentBadge';
 
 // Test ortamında localStorage yok: basit bellek deposu.
@@ -21,7 +26,7 @@ const mem = new Map<string, string>();
 (globalThis as { localStorage?: unknown }).localStorage = { getItem: (k: string) => mem.get(k) ?? null, setItem: (k: string, v: string) => { mem.set(k, v); }, removeItem: (k: string) => { mem.delete(k); } };
 const sheet = (p: Record<string, string>) => ({ classId: 'fighter', raceId: 'human', ...p });
 const Z = '2026-11-05T10:00:00.000Z';
-afterEach(() => { try { localStorage.removeItem('rpg-battle-deneysel'); } catch { /* yok */ } });
+afterEach(() => { setRoomOverlay(null); try { localStorage.removeItem('rpg-battle-deneysel'); } catch { /* yok */ } });
 
 // SD12: tablo değerleri ×1 çarpanla sınanır (katkiCarpani yalnız yeni karakterlerin hesabını ölçekler); dağılım ve çarpan testleri aşağıda.
 describe('başlangıç hesabı', () => {
@@ -206,12 +211,34 @@ describe('günlük', () => {
   });
 });
 
-describe('kural kapalı / açık', () => {
-  it('oluşturucu adımı yalnız kural açıkken (son adım)', () => {
+describe('kural her zaman açık (ALIGNMENT-HER-ZAMAN-ACIK)', () => {
+  // Gerekçe: Alignment artık anahtar beklemiyor; eski "yalnız kural açıkken" varsayımı geçersiz.
+  it('oluşturucu adımı kayıt yokken de, eski "kapalı" kaydında da son adım', () => {
     const s = blankCharacter('x').sheet;
-    expect(wizardSteps(s)).not.toContain('alignment');
-    setAlignmentEnabled(true);
     expect(wizardSteps(s).at(-1)).toBe('alignment');
+    setAlignmentEnabled(false);
+    expect(alignmentEnabled()).toBe(true);
+    expect(wizardSteps(s).at(-1)).toBe('alignment');
+    expect(characterHouseRules().hizalanma).toBe(true);
+    expect(characterHouseRules().hizalanmaMoral).toBeUndefined(); // Moral bağının varsayılanı değişmedi
+  });
+  it('yalnız etkin odanın kuralı kapatabilir; yeni oda açık başlar', () => {
+    expect(DEFAULT_KURALLAR.hizalanma).toBe(true);
+    expect(globalRules().hizalanma).toBe(true);
+    setRoomOverlay(overlayOf(newRoom('a', 'A', 'now', { ...DEFAULT_KURALLAR, hizalanma: false })));
+    expect(alignmentEnabled()).toBe(false);
+    expect(wizardSteps(blankCharacter('x').sheet)).not.toContain('alignment');
+    setRoomOverlay(null);
+    expect(alignmentEnabled()).toBe(true);
+  });
+  it('Karakterlerim oluşturucusu: Alignment adımında önerilen kare seçili gelir; eksik sayılmaz', () => {
+    const c = blankCharacter('x');
+    const v = startValue(startContributions(c.sheet, true));
+    const sq = squareOf(v);
+    const html = renderToStaticMarkup(createElement(Builder, { initial: c, onSave: () => {}, onCancel: () => {}, step: 'alignment' }));
+    expect(html).toContain('align-picker');
+    expect(html).toMatch(new RegExp(`aria-checked="true"[^>]*data-kare="${sq.d}-${sq.g}"`));
+    expect(characterIssues(c).some((i) => (i.step as string) === 'alignment')).toBe(false);
   });
   it('kart etiketi: gizli işaretliyse çizilmez', () => {
     const a = newAlignment({ duzen: 20, iyilik: 20 }, 'otomatik');

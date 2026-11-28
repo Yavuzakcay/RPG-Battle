@@ -1,0 +1,8 @@
+{
+ "_aciklama": "Görsel galerisi testi (src/ui/galeri/galeri.test.tsx): ikonu henüz olmayan (Dungeondex eşlemesinde durum 'yedek') bilinen eşyalar. Bu listede olmayan hiçbir eşya ikonsuz olamaz (test kırılır). İkonu gelen eşya listeden çıkarılır; test listede kalıp ikon kazananı uyarıyla bildirir. KATALOG-1 birleşmesinden (bbbf1d62) beri.",
+ "gruplar": {
+  "Koruyucu Ejderha Mührü": [
+   "guardian-dragon-sigil"
+  ]
+ }
+}

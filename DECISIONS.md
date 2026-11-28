@@ -18,6 +18,1394 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   "Warlock · 2. seviyeden", "Sorcerer · 1 SP". Warlock/Sorcerer kartında yeni kategoriye bağlantı. Metamagic da ayrıldı: kullanıcının
   "Sınıf sekmesinde yalnız 12 sınıf" isteği ve aynı hata (sınıf seçeneği sınıf sayılıyordu). Görsel eşleme `npm run dd-gorsel` ile;
   bu ortama bağlı (yerel `icerik/` yok) alt sınıf notları ve sayımlar elle eski hâline bırakıldı (`DUNGEONDEX-DENETIM.md`).
+## ALIGNMENT-HER-ZAMAN-ACIK: Alignment anahtar beklemez (2026-11-28; yalnız arayüz ve varsayılan, kural/kayıt sürümü değişmedi)
+
+- **Kullanıcı kararı:** Alignment oluşturucuda her zaman çıkar, en son adım kalır (Özet'ten sonra). `alignmentEnabled()` cihazda
+  her zaman açık: kayıt yoksa da, eski `rpg-battle-deneysel.hizalanma: false` kaydında da. `characterHouseRules()` buna bağlı
+  (`hizalanma: true`); `hizalanmaMoral` varsayılanı değişmedi (kapalı).
+- **Oda:** oda kuralındaki Alignment anahtarı kalır; `DEFAULT_KURALLAR.hizalanma` ve `globalRules()` açık. Etkin odanın kuralı
+  açıkça kapalıysa o odada kapalı (Game Master seçimi). ⚠ Bu görevden önce kurulmuş odalar `hizalanma: false` kopyasını taşır;
+  o odalarda Game Master Oda ayarlarından açmalı (oda kaydı sürümüne dokunulmadı).
+- **Genel kip** (`RoomRules` değersiz; uygulamada çizilmiyor, yalnız testler): Alignment satırı "Açık" ve kilitli.
+- **Önerilen kare:** yeni öneri tablosu eklenmedi; var olan katkı tablosu (`data/hizalanma-baslangic.json`: sınıf, geçmiş, alt
+  sınıf, ırk/alt soy) zaten veride ve katkı dökümünün toplamı 9 kareden birini verir (`squareOf`). Yeni karakterde ve hizalanması
+  boş eski karakterde bu kare seçili gelir; kayıtta otomatik değer yazılır (`withAlignment`). Tabloda olmayan alt sınıf 0 katkı.
+  Eksik sayılmaz (`characterIssues` Alignment'a bakmaz).
+- Savaşta `houseRules.hizalanma: true` artık kurulumda yazılır; motor bu bayrağı okumaz (yalnız `alignmentMoralOn`, Moral bağı
+  kapalıyken etkisiz).
+## GECE-KATALOG-KALAN: katalog ⚠ düzeltmeleri, kanca listesi 2. tur, motor yaklaşıkları, eşya görsel varyantı (2026-11-28; kural sürümü 109 → 110, kayıt sürümü 28 değişmedi)
+
+- **Kural sürümü 110** (tek sabit `src/battle/katalog110Surum.ts` `KATALOG110_VERSION`, `katalog110On`): 109 savaşları kayıtla açılabildiği için 109'un davranışı değiştirilmedi; bütün davranış farkları 110'a bağlı. Veri katmanı `data/katalog-gucler.json` canavar kaydında `s110` (110+ savaşta kaydın üst anahtarlarının yerine geçer; `katalog109Data.ts` `gucOf`; üretici `python scripts/katalog-gucler.py`). Yeni olay türü yok (`trait_turn`, `map_note`, `spell_cast.countered`, `pushed`, `zone_created`… mevcut olaylar), bu yüzden kayıt sürümü 28 kaldı. Hızlı regresyon `src/sim/katalog110Regresyon.test.ts`: Çöl/Kale/Mağara/Orman 3 tohum, 109 = 110 = MC3 altını.
+- **⚠ düzeltmeleri (kullanıcı kararları):**
+  - Kongark Boşluk Çekimi **her 2 turda bir** (yeni aura alanı `everyRounds`; sayaç aura sahibinde `aura-every:<id>` = ilk işlediği tur; sonraki işleyiş en erken N tur sonra).
+  - Mirage Vesvese **her tur başında 60 ft içindeki rastgele bir parti üyesine** (yeni aura tetiği `ownerTurnStart`: sahibinin tur başında uygun yaratıklardan biri `rollDie` ile, kimliğe göre sıralı havuzdan; `auraCore.ts` `auraOwnerTurnEvents`, `commands.ts` tur başı).
+  - Lightaur Altın Yargı Sütunu **20 ft yarıçap** (109 verisi zaten böyleydi; karar onaylandı, davranış değişmedi).
+  - Hydraxe Sülfür Gölü / Erime Gölü **2d6 asit** (109 verisi zaten böyle). Kaynak PDF depoda yok (`assets-ham/` bulutta yok); depodaki PDF özeti (KATALOG-1-ENVANTER B17 "kalıcı asit yüzeyi", KATALOG-F-TASARIM §5.7) asit türüyle uyuşuyor, yüzey zarını vermiyor. ⚠ PDF'le zar karşılaştırması yerelde yapılmalı.
+  - Hunter Soul Bond: **Avcı = aynı taraftaki ilk Ranger** kalır (109 verisi; davranış değişmedi).
+- **Kanca listesi 2. tur** (`scripts/katalog-kanca-110.py` → `data/items-katalog.json` eşyada `paket.s110.ilkeller`; `paket/bag.ts` `itemBag(names, kuralSürümü)` yalnız 110+ savaşta ekler): 32 güç (30 eşya). Yeni ilkel koşulları (`paket/core.ts` `kosulOk`, şema `ilkelSema.ts` `KOSULLAR` + `KOSUL_ONEKLERI`): `yariCan` (canın yarısı ya da altı), `yarali`, `kalkansiz`, `hedefYariCan`, `hedefTamCan`, `kritik` (isabet kritik; `kosulOk` 6. parametre), `hedefOynamadi` (savaşın 1. turunda hedef henüz oynamadı), `hedefDurum:<A>/<B>`, `hedefTur:<a>/<b>`, `hedefBoyut:<boy>` (en az). Eşya yükleri `kaynak` ilkeliyle (kimlik = eşya kimliği, çakışmaz); ⚠ eşya yükü her savaş başında dolu (eşya paket kaynaklarında dinlenme takibi yok), "UD 1d2" yenilenme yerine tam. ⚠ "1 yük harcayarak" isabet eki (Şimşek Ucu, Işık İşareti) yük varken her isabette kendiliğinden harcanır (seçim yok). ⚠ Acı Yeri'nin ek 1d8'i kritikte SRD kuralıyla iki kat atılır. Bağlanmayanlar (hedef koşullu saldırı bonusu/avantajı, yüzey ve yıldırım zinciri tepkileri, çok parçalı alan aktifleri, konsantrasyon +3, yönlü itme, kanama/çürük) listede kaldı. Güç notları "GECE-KATALOG-KALAN (kural sürümü 110) ile bağlandı" ile başlar; tablo `KATALOG-1-KANCA-LISTESI.md` "2. tur".
+- **Motor yaklaşıkları (110):** Out-of-Time Storm düşmanın **doğrudan hedef aldığı** büyüyü turda bir iptal eder (saldırı iptaliyle ortak hak; Counterspell'in durdurması gibi eylem harcanır, slot harcanmaz; `katalog110.ts` `outOfTimeSpellEvents`, `spells.ts` `executeCastWith`); alan büyüsü kapsam dışı. Dokunaç yakalama sınırı (`yakalamaSiniri`: Ocean-Nightmare 8, Titan 12; `grapple.ts`). Kongark Taş Uyanışı düşük yerçekimi (faz etkisinde `k109.lowGravity` 5: ayaktayken her zorla hareket +5 ft, `motion.ts` `forcedMove`; ⚠ bossun kendi `pushAway` yolu bu girişten geçmez). Kadim Siege Monster (`kusatma` → iz `siege-monster`) ve "1 mil" Tremorsense (`duyular`; Truesight/Blindsight 109'da zaten `unsupported` duyu satırından okunuyordu, KATALOG-SIGMAYAN kaydı eskimişti). Titan Dream Call efsanevi eylemi (120 ft, DC 27 WIS; başarısızda 30 ft çekme + el modeli açıkken silah düşürme; `boss.ts` `legendarySave` `pull`/`dropHeld`; ⚠ "yaklaşır" zorla çekme olarak). Cimbombom Taş Uyanışı arena kenarı 3 tur alev (`faz2.yuzey.kenar`). Lightaur Taş Uyanışı harita parlak ışıkla dolar (bütün harita ışık alanı, savaş boyu). **Sığmayan** (KATALOG-SIGMAYAN.md): Stormer/Mothraq/Wolfgang Taş Uyanışı ayrıntıları (PDF zar/save/kapsam vermiyor; uydurulmadı), Sv.3 Savaş Sanatları (alan saldırılı eşya eylemi ilkeli yok), alan büyüsünde Out-of-Time iptali.
+- **Eşya görsel varyantı (yalnız görünüm, kural sürümü değişmedi):** Dungeondex eşya vitrininde varyant seçici (`data/esya-gorsel-varyant.json` 2+ varyant; varyantsız eşyada yok; TR/EN `dex.pro.gorselVaryant`, `dex.variantPick`). **Karar (kullanıcı): Hex boss ölünce** Hex'in Paladin Zırhı'nın görünen varyantı **hasarlı** (`bossYenilince: { boss: "hex", varyant: "hasarli" }`); öncesinde varsayılan (kapalı). Tetik canlı savaş bitişinde (`MapBattle` `liveFinish`): düşman tarafında 0 HP/ölü, çağrılmamış, `monsterId` kuraldaki boss → oyuncu profili başına `localStorage` `rpg-battle-boss-yenilgi` (`src/app/itemVariant.ts`). Savaş olayı ve kaydı değişmedi (kayıt sürümü kuralı gerekmedi). ⚠ "Envanter" ekranlarında eşya görseli bugün çizilmiyor; varyant yalnız Dungeondex'te görünür (`currentVariant` hazır).
+- **Yapılmadı (5b):** Game Master kurulumunda Mora, Tarvok ve Hex'in (seviye 20) seçilmesi. Depoda bu üç ana boss için savaş kaydı yok (yalnız görsel `public/boss/{hex,tarvok,mora}.webp`, ad ve anlatım); KATALOG-1 envanteri "K4: karakter kaydı MC sonrası ayrıca kurulur" diyor. Stat bloğu ya da karakter kâğıdı uydurulmadı; kullanıcı kararı gerekir (çoklu sınıf karakter kâğıdı mı, canavar stat bloğu mu; sınıf/alt sınıf/eşya). Hex'in canavar kimliği `hex` olunca 5c tetiği kendiliğinden çalışır.
+- **Binek DC'si (kullanıcı kararı):** mücevher binek bağında DC, SRD'nin kontrollü binek kuralındaki değeri kullanır (motorda MB1: isteği dışında hareket/Prone'da DEX 10); Taşıyıcı'nın niteliğine göre özel sayı yok. KATALOG-SIGMAYAN "Serüven'e ait" satırı kapandı.
+- **Serüven aşamasına ertelendi (kullanıcı kararı):** Ten Stones Resonance (On Taş Rezonansı), mücevher yumurta takipçisi, Ocean-Nightmare üç savaş zinciri (gemi → deniz → ada). Bu görevde dokunulmadı.
+- **Denetim (0):** KATALOG-1 H (10 bölge bossu) ayrı görev olarak yapılmadı; içeriği KATALOG-1 F Aşama 2'de Mühür Ruhu Sv.3 bossları olarak geldi (`data/bosslar-muhur.json`, 10 boss × 3 evre; B13–B22 ↔ Cimbombom…Kongark). Eski zırh adı "Kaltakkıran'ın Paladin" `src`/`data`'da yalnız izinli yerlerde: PDF başlığı alanları (`kaynak`/`pdf`/`bolum`), ad geçiş tablosu `data/esya-ad-degisim.json` ve onu sınayan test; görünen ad her yerde Hex'in Paladin Zırhı. `GORSEL-EKSIK.csv`'deki ember-egg jeton satırı kaldırıldı (üretici `gorsel-envanter.ts` yeniden doğuş yumurtasını `katalog-gucler` `rebirth.egg`'den atlar; CSV 268 → 267).
+- **Test (2):** `riders.test.ts` alphlet:Thunder Breath veri hatasıydı: kadim üreticisi `kısmen` nefes eklerine `unsupported` yazmıyordu (`katalog-f2-kadim.mjs` `ekEksik`); test değişmedi.
+
+## KATALOG-LA-SRD sonrası kullanıcı kararları (2026-11-28; yalnız belge: veri, kod, kural sürümü ve kayıt sürümü değişmedi)
+
+- **(1) Etkin CR:** Ocean-Nightmare ve tutsak-dragon etkin CR 28, yazılan 30 kalıyor; sorun olursa sonra zar ya da CR etiketiyle ayarlanır.
+- **(2) Efsanevi hak:** Yetişkin mücevher ejderhaları ve Ocean-Nightmare efsanevi hakkı 2'de kalıyor (SRD kalıbı 3 / Lair 4, motorda Lair ek hakkı yok).
+- **(3) Hexonia:** Hexonia'nın üç efsanevi eylemi de turda bir (`oncePerTurn`). Tekrar yok; bir turda en çok 3 eylem, 5 hakkın 2'si kullanılmıyor. Denge turunda simülasyonda ölçülecek (açık iş `harita/belgeler/DENGE.md`).
+
+## Görev BOSS-IMZA-GORSEL: ana boss ve imza eşya görselleri, Hex / Kaltakkıran ad birleştirmesi (2026-11-28; yalnız görsel ve veri; kural sürümü (109) ve kayıt sürümü (28) değişmedi)
+
+- **Adlar (kullanıcı kararı):** 3. ana boss **Hex, Princeps Tenebrarum** (erkek, Celestial, Kırık Kanat); imza kılıcın adı **Kaltakkıran** (tek kılıç; kapalı ve açık/uyanık mod). Bosslar: Hex, **Dağezen Tarvok** ("Dağ Ezen" yazımı birleşti), **Al-İha Mora**. Adlar i18n `dex.pro.anaBoss` (TR `strings.tr2.ts`, EN `strings.en.ts`; Dungeondex metinleri TR'de tembel parçada); EN Tarvok "Tarvok the Mountain-Crusher" (eşya adı Mountain-Crusher's'tan).
+- **Çakışan eski ad tek yerde birleşti:** PDF'te boss "Kaltakkıran", zırh "Kaltakkıran'ın Paladin Zırhı", kılıç "Çeneli Zincir Kılıcı"ydı. Kimlikler değişmedi (`kaltakkirans-paladin-armor`, `kaltakkirans-maw-chain-greatsword`, anlatım `kaltakkiran*`). Görünen ad: zırh "Hex's Paladin Armor" / "Hex'in Paladin Zırhı", kılıç "Kaltakkıran" (TR ve EN); eşyada `katalog.eskiAd`. Anlatım kaydı `kaltakkiran`: tr/en "Hex, Princeps Tenebrarum", `eskiAd` "Kaltakkıran", `gorsel` `boss/hex.webp`; paket adı "Hex'in Paladin Zırhı ve On Mühür Taşı Sistemi". Kişi olarak geçen "Kaltakkıran" metinlerde Hex'e (ünlü uyumlu ekle), "Çeneli Zincir Kılıcı" Kaltakkıran'a çevrildi: `items-katalog.json`, `katalog-anlatim.json`, `aciklamalar-{tr,en}*.json`, `canavarlar-kadim.json`, `scripts/en-aciklama/ceviri.json`, `scripts/katalog-f2-kadim.mjs`, `KATALOG-F2-OZELLIKLER.md` (kaynak; yeniden üretimde geri dönmesin). Sv.3 taş kademesi "Kaltakkıran Parçası" → **"Boss Taşı"** (PDF Bölüm 8 adı, EN "Boss Stone" ile aynı). **Değişmeyen:** PDF başlığı ve atıf alanları (`kaynak`, `bolum`, `pdf`, "PDF Kaltakkıran §4") belgenin kendi adı olduğu için; KATALOG-1 envanter/kanca/prospektüs belgeleri (geçmiş kaydı).
+- **Kayıt geçişi:** karakter eşyayı adıyla tutar; `data/esya-ad-degisim.json` + `src/rules/itemRename.ts` `migrateItemNames` açılışta `itemNames` ve `silahBagi` anahtarındaki eski adı yeniye çevirir (App eski kayıt zinciri; bildirim yok). Kayıtlı savaş/replay savaşçıda kopya taşıdığı için etkilenmez.
+- **Boss görselleri** (`scripts/boss-gorsel.mjs --grup ana` → `public/boss/{hex,tarvok,mora}.webp`, `data/boss-gorsel.json` `ana`): aynı hat (kenardan dolum, geçişte dekontaminasyon, 3 px despill, küçük pembe parça silme). İç boşluk kimlik başına: **Hex `saf`** (kapalı alanda yalnız saf #FF00FF'e uzaklığı < 48 ve ≥ 40 px bileşen: kanat–gövde ve kılıç–bacak arası cepler gider; alındaki yıldız (haresi 184,42,186, saf macentaya ≈107) ve zırh taşları kalır; renk tonu ölçütlü gölgeli boşluk geçişi kapalı, mor tonu yakalayabileceği için). **Mora `saf+ton`**: ayrıca gölgeli boşluk geçişi sıkı eşikle (R≈B ±40, min(R,B) − G tohum > 120, büyüme > 90, ≥ 130 tam saydam): fener kafesinin çubuk arası cepleri gölgeli saf macenta (215,30,212 → 172,13,167) ve gider; cam/teal alev (G yüksek) ve mor-mavi el alevi (|R − B| büyük) kalır. ⚠ Camın alt yanlarında cam içinden görünen ince pembe çizgiler camın parçası sayıldı, bırakıldı. Tarvok `tarvok.jpg` (yedek `tarvok-sert.jpg` bağlanmadı), varsayılan kip. Kontrol: `harita/belgeler/boss-gorsel-kontrol/sayfa-ana.jpg`, siyah/beyaz/gri zemin `ana-siyah-beyaz.jpg`.
+- **Eşya görselleri** (`npm run esya-ikon -- --manifest data/katalog-ikon-sayfalar.json`; sayfalar düzeltme sayfalarından önce): Kaltakkıran kapalı (varsayılan ikon) + açık (`<kimlik>/acik` → `kaltakkirans-maw-chain-greatsword--acik.webp`; zincir halkasının içi kapalı macenta, delik olarak silindi), Hex zırhı kapalı (varsayılan) + açık + hasarlı (`hex-zirh-hurda.jpg` → `--hasarli`); varyant verisi `data/esya-gorsel-varyant.json` (varsayılan + dosyalar; adlar `dex.pro.gorselVaryant`). Dungeondex bugün varsayılanı gösterir; varyant seçici arayüzü yok. `yumurtalar.jpg` iki hücre: **Mücevher Ejderha Yumurtası** (`mucevher-ejderha-yumurtasi`, "Gem Dragon Egg", BOSS#20; tek görsel, rengi ileride Alignment kararına göre) ve **Kor Yumurtası** (`kor-yumurtasi`, "Ember Egg", BOSS#21); kimlik = kullanıcının verdiği dosya adı (SRD dışı katalog kaydı, `kaynak: katalog-1`), güç uydurulmadı: hikâye eşyası, özellik `planli`, `offCombat`. Kadim yaratık Ember Egg'in kendi jeton görseli hâlâ yok (bağlanmadı). Ek olarak imza setleri bağlandı: `tarvok-set.jpg` (Zincirli Dikilitaş, Kaya Koşumu; üst siyah çerçeve ve ayraç `zeminBoya` ile zemine boyanır), `al-iha-mora-set.jpg` (Filakteri Sarkacı, Kör Nokta Cübbesi; ayraç ortada değil: `kolonSinir` 1304). Yeni manifest alanları `scripts/esya-ikon.mjs` `hucreler`/`sayfaIsle`. Altı boss imza eşyası `esya-ikonsuz-izin.json`'dan çıktı. Kontrol (siyah/beyaz/gri): `harita/belgeler/boss-gorsel-kontrol/imza-esya-siyah-beyaz.jpg`; kenarda macenta piksel 0.
+- **Bulunamayan:** `assets-ham/boss/mora-yansima.jpg` (Mora'nın yedeği) klasörde yok. Hex zırhı sayfaları `assets-ham/boss/` değil `assets-ham/esya/` altında; `al-iha-mora-set.jpg` ve `tarvok-set.jpg` de `esya/` altında.
+- **Testler:** `src/data/bossImzaGorsel.test.ts` (yeni); veriye bağlı değerler: `data.test.ts` eşya 766 → 768 ve `katalogG.test.ts` BOSS kimliği 37 → 39 (iki yumurta), `katalogG` Hex kaydının alanları (`eskiAd`, `gorsel`), `muhurTasi.test.ts` Sv.3 etiketi "Boss Taşı", `katalogB.test.ts` sayfa eşya adı "Kaltakkıran"; `esyaIkon.test.ts` katalog dosya adı varyant kimliğini `dosyaAdi` ile çevirir.
+- **Birlesik üstüne rebase (KATALOG-GUC-TAM, ODA-3–5 sonrası):** çakışmalar `data/items-katalog.json` (10 Sv.3 taşının "Temel etki" gücü: `durum`/`not` KATALOG-GUC-TAM'dan, metindeki zırh adı Hex'in Paladin Zırhı), `strings.tr2.ts`/`strings.en.ts` `dex.pro.muhur` (birlesik'in `socket`/`hosts` alanları kaldı; `hosts.ozel` zırh adı Hex, Sv.3 etiketi "Boss Taşı"). Otomatik birleşen yerlerde eski ad: `dungeondex-gorsel-esleme.json` iki `ad`, `src/rules/sockets.ts` ve `src/battle/types.ts` yorumları. Katalog 367 + 2 yumurta = 369 kayıt; birlesik içeriğinde ad dışı fark yok.
+
+## ODA-5: çevrimiçi oda O5 hazırlığı, katılım adresi, katılım onayı, aktarıcıda hız sınırı, Supabase yer tutucusu (2026-11-28; kural sürümü, kayıt sürümü, `ODA_SURUM` 2 ve `ODA_PROTOKOL` 1 değişmedi)
+
+- **Kapsam (kullanıcı kararı):** Supabase ve Google OAuth bu görevde yok; hesap bağlama sonraya. `src/room/adapters/supabase.ts` yalnız
+  yer tutucu: `SupabaseSecenek` (url, anon anahtar ortam ayarından, kanal öneki, parçalama eşiği), `supabaseBaglantisi()` tam
+  `RoomTransport` arayüzüyle döner ama `katil` `BaglantiHatasi('kapali')` fırlatır; `supabaseHazir = false`. SDK içe aktarılmaz;
+  uygulama bu dosyayı içe aktarmıyor (`baglantiSec('supabase')` eskisi gibi `kapali`). O5 planı dosyanın başında.
+- **Madde 6 (yerel ağda uygulama oda sunucusundan):** oda sunucusu (`scripts/oda-sunucu.ts`) ve geliştirme/önizleme sunucusu
+  (`vite.config.ts` `adresUcu`) `GET /oda/adres` → `{ adresler: ["http://<ip>:<port>"] }` (`aktariciNode.ts` `yerelAdresler`,
+  `adresYaniti`). GM lobisi yerel ağ bağlantısında bunu okuyup telefonlara `http://<ip>:<port>/?oda=<kod>` gösterir (seçilebilir metin;
+  QR terminalde kalır). Bağlantı sekmeye düştüyse ve sayfa http(s) ise "oda sunucusundan açılmadı" uyarısı. `?oda=<kod>` ile açılan
+  uygulama doğrudan "Odaya katıl"a gider, kod hazır (`App.tsx` ilk ekran, `OdaKodlaKatil`). APK cleartext izni ayrı karar (O1 kararı 6
+  aynen: telefonda tarayıcı).
+- **Madde 7 (katılım onayı):** `OdaHost.katilimOnayi` (varsayılan kapalı; lobide "Katılım onayı iste", sayfa başına, oda kaydına
+  yazılmaz): açıkken bilinmeyen `istemciId`'nin `katil`'i bekletilir, adaya `onay_bekle` (oyuncuda "Game Master onayı bekleniyor…"),
+  GM lobisinde "Katılmak isteyenler: Kabul / Ret"; ret `red{neden:'onay'}`. Anahtarıyla dönen eski üye onaysız; onay kapatılınca
+  bekleyenler kabul edilir. Savaş sürerken yeni katılan yalnız izleyici (O1'den beri). İnternet odasında (O5) varsayılan açık olacak.
+  Bilinen sınır: onay beklerken bağlantısı kopan adayı aktarıcı host'a bildirmez; GM sonradan kabul ederse üye bağlı görünür, ilk
+  mesajında düzelir.
+- **Madde 7 (hız sınırı, aktarıcı):** kaynak (node'da uzak IP; `AktariciSoket.kaynak`) başına son 60 sn'de en çok 20 oyuncu katılım
+  denemesi (6 haneli kodu tarayarak odaya düşmeyi yavaşlatır), fazlasına `{k:'hiz'}` + kapanış; istemcide `BaglantiHatasi('hiz')` ve "Çok
+  fazla deneme" iletisi. Oyuncu bağlantısı başına saniyede 60 mesaj (kova 180); taşan mesaj atılır, kovanın üç katı taşmada bağlantı
+  kapanır. Host bağlantısı sınırsız (komut başına yayın; düşen yayın boşluk açardı). Yeniden bağlanma aralığı bu yüzden 2 → 4 sn
+  (dakikada 15 deneme, 3 dakika).
+- **Protokol:** `onay_bekle`, `red.neden` `onay` eklendi; aynı build şartı sürdüğü için protokol sürümü 1 kaldı.
+- **Testler:** `src/room/o5.test.ts` (hız sınırı saatli, mesaj kovası, host sınırsız, katılım onayı kabul/ret/eski üye/kapatma, Supabase
+  yer tutucusu, yeni mesajlar). Ağ e2e O5 adımlarıyla: GM lobisinde `…/?oda=<kod>` katılım adresi, Bora bu adresten gelir (kod hazır).
+  Sekme e2e (O1) de geçti; geliştirme sunucusunda `/oda/adres` elle denendi.
+- **Ana parça:** 462,24 → 462,30 kB (`App.tsx` `?oda=` yönlendirmesi).
+
+## ODA-4: çevrimiçi oda O4, kopma/yeniden bağlanma, GM karar menüsü, Wake Lock, savaş sonucunun karaktere dönüşü (2026-11-28; kural sürümü 108, kayıt sürümü 28, `ODA_SURUM` 2 ve `ODA_PROTOKOL` 1 değişmedi)
+
+- **Eksik olayla yakalama:** `katil` yeniden girişte `sonSeq` + `donem` taşır; host aynı dönemdeyse yalnız eksik `olaylar` (eşitse `ozet`)
+  yollar, değilse tam `anlik` (O1'de her yeniden girişte tam anlıktı). `OdaIstemci.yenidenBaglan()` yeni bağlantıyla aynı kimlik ve
+  anahtarla katılır, durum ve günlük elde kalır (`IstemciSecenek.yeniBaglanti`).
+- **GM karar menüsü:** sıra bağlantısı kopan oyuncunun karakterine gelince GM'in savaş ekranında üst şerit: **Bekle** / **Yapay zekâ
+  oynasın** / **GM oynasın** / **Turu atla** (`end_turn`). Karar host'ta üye başına (`OdaHost.kararVer`, `uye_durumu.karar`,
+  `oda_durumu.uyeler[].karar`, `yzKarakterler`); "yapay zekâ"da tur `autoplayPartyTurn` (`ui/autoplay.ts`; çağrı yardımcısı da bunu
+  kullanır) ile oynanır ve oyuncunun komutları `bekle` ile reddedilir. Oyuncu dönünce `yz` o an oynanan turu bitirir, sıra başkasına
+  geçince kalkar (`kararlariGozden`); `bekle`/`gm` hemen kalkar. Açık zar/tepki istemleri O2'deki gibi: tepki 20 sn'de öneriyle, zar GM'in
+  cihazında; dönene yeniden gönderilir. Kopan oyuncunun karakteri sıra şeridinde soluk, kesik çerçeveli (`strip-item.kopuk`).
+- **Host diriltme:** etkin host her üye değişiminde `rpg-battle-oda-canli`'ye (localStorage) oda kimliği, kod ve üyelerin kimlik/ad/
+  anahtar/rol/kopya kimliklerini yazar (kopyaların kendisi oda kaydında, `Oda.cevrimici`; kayıt biçimi değişmedi). Sayfa yenilenip oda
+  lobisi ya da odanın savaş ekranı açılınca `hostDirilt` aynı kodla geri açar; üyeler kopuk başlar, anahtarıyla dönen kabul edilir.
+  Diriltilen host'un dönemi rastgele tabandan (`donemTabani`): eski istemci eksik-olay yoluna girmez, tam anlık alır (aynı kayıttan
+  kurulan günlüğün öncekiyle bit bit aynı olduğu garanti değil). "Çevrimiçi kapat" kaydı siler.
+- **İstemcide kendiliğinden yeniden bağlanma:** bağlantı kopunca (Wi-Fi, host sayfası yenilendi: aktarıcı `host_gitti`) 2 sn arayla en çok
+  90 deneme; oyuncu ekranında "Bağlantı koptu, yeniden bağlanılıyor…" (savaşta üst şerit, lobide satır), sonunda "odaya yeniden katıl".
+  GM odayı kapatırsa (`oda_kapandi`) ve aynı kimlik başka bağlantıya geçerse (`degisti`) denenmez. Oyuncu sayfasının kendisi yenilenirse
+  yeniden katılım elle (kimlik ve anahtar sekmede saklı, kod yazılınca anahtarla döner).
+- **Madde 2 (Wake Lock):** `ui/wakeLock.ts` `useWakeLock`: çevrimiçi savaş ekranında (GM host'u ya da oyuncu) `navigator.wakeLock`;
+  sekme görünür olunca yeniden istenir; API yoksa sessiz.
+- **Madde 3 (sürüm):** build kimliği eşitliği ve `ozet` hash denetimi O1'den beri; sürüm reddinde lobide "Sayfayı yenile" düğmesi.
+- **Madde 8 (savaş sonucu):** savaş bitince (`asama` → `bitti`) host her kopyanın yeni durumunu (`applyBattleResult` ile, enjekte
+  `sonuc`) sahibine `karakter_sonuc{karakterId, durum, kimlik}` ile yollar; kopuk üyeye döndüğünde bir kez. Oyuncu cihazı lobiye
+  dönünce uygular: kopya gönderildiğinden beri değişmemiş karaktere sorusuz (`OdaIstemci.gonderilen`: gönderilen kopyanın kanonik JSON'u;
+  GM tarafındaki `kopyaZamani` aynen tutuluyor), değiştiyse (ya da sayfa yenilendiği için gönderim bilinmiyorsa) "Üzerine yaz / Atla".
+  Yalnız savaşlar arası durum (`status`) yazılır. Savaş ortasında karakter eklenmez (O1'den beri kurulumda kilitli).
+- **Testler:** `src/room/reconnect.test.ts` (test 6: kopma + `yz` kararı + eksik olaylar + karar kalkması, `bekle`/`gm`, yanlış anahtar,
+  host diriltme, savaş sonucu ve kopuk üyeye geç teslim), `src/room/ws.test.ts` (gerçek aktarıcıda eksik-olay yeniden girişi ve diriltme).
+  Bellek hub'ı aynı kimlikli bağlı kaydı gönderen sayar (eski kopuk kayıt yeni bağlantının mesajını düşürüyordu; yalnız test bağdaştırıcısı).
+  Ağ e2e O4 adımıyla: Ada'nın cihazı kapanır, sırası gelince GM'de karar menüsü, "Yapay zekâ oynasın" turu oynar.
+- **Ana parça:** 462,27 → 462,24 kB.
+
+## ODA-3: çevrimiçi oda O3, görünüm süzgeci + tam yetki matrisi (2026-11-28; kural sürümü 108, kayıt sürümü 28, `ODA_SURUM` 2 ve `ODA_PROTOKOL` 1 değişmedi; motor `src/room/`'u içe aktarmaz)
+
+- **Karar (kullanıcı, 2026-11-28):** ODA-TASARIM §8'in sekiz maddesinde belgenin önerisi; madde 4 kalktı (aşağıda).
+- **Madde 1 (gizlilik):** görünüm süzgeci. Ham olaylar ve durum her cihazda aynı; süzme yalnız çizimde, saf `src/room/view.ts`
+  (`Izleyici` gm/oyuncu/izleyici, `jetonGorunumu`, `alanGorunur`, `nesneGorunumu`, `gmTuzaklari`, `hpGorunumu`, `olayiSuz`/`olaylariSuz`).
+  İzleyici cihaza sabit: oyuncu cihazında `SessionWatch.viewer` (oyuncu rolünde kendi karakter kopyaları = savaştaki `ownerId`'ler,
+  çağrılar dahil), çevrimiçi host'un savaş ekranında Game Master. Tek cihazda izleyici yok: `viewerOf` perdesi ve anahtarlar aynen.
+  - **Game Master** her şeyi görür: gizlenen düşman (örtüyle), partinin gizlenen jetonu (anahtarsız), bütün alanlar, bulunmamış nesne
+    soluk, **GM tuzak katmanı** (bulunmamış/tetiklenmemiş tuzak ve sarmaşık kapanı soluk ⚠; Bilinen eksikler satırı ağ için kapandı),
+    düşman HP'si tam (`setViewerHpVis('tam')`; kayda yazılan değer `savedHpVis`, izleyiciden bağımsız).
+  - **Oyuncu:** gizlenen düşman ve bulunmamış nesne/tuzak çizilmez; gizli alan yalnız kendi savaşçılarından biri biliyorsa
+    (`zoneKnownBy`: Spike Growth yalnız fark edenin oyuncusunda, Phantasmal Force yalnız hedefin oyuncusunda); izleyici rolünde parti
+    düzeyi (`zoneShownTo`). Düşman HP'si odanın kademesi (`oda_durumu.hpGorunurluk`; önceden oyuncu cihazında örtü yoktu, HP tam
+    görünüyordu).
+  - **Olay süzgeci** (yalnız oyuncu cihazının oturumunda: günlük, toast, zar tepsisi, hasar/patlama animasyonu; reducer, kayıt, replay ve
+    özet hash'i ham olaylarla): önce ve sonra gizli kalan karşı taraf yaratığın `moved`/`jumped`/`teleported`/`altitude_changed`'i,
+    karşı tarafın ve ortamın `check` zarları (Stealth, Algı), gizlenen yaratığın zarları, karşı tarafın `hide_attempted`/`skill_checked`'i,
+    `dragon_perception`/`rouse_roll`/`patrol_moved`, görülmeyen alanın `zone_created`/`zone_moved`/`zone_triggered`'i (kendi savaşçısını
+    vuran tetik görünür), HP kademesi tam değilken düşman can havuzu olayları. Açığa çıkan (grubun başında gizli, sonunda değil) yaratığın
+    hareketi görünür. `gmNote`/`sigmayan` notları büyü kartında kalır (ayrı olay değil; sınıflandırma ertelendi).
+  - **Oyuncu cihazında Game Master araçları yok:** seçenekler menüsünün harita tetikleri, kapı, yüzey/nesne aracı, alarm, ejderhayı
+    uyandır, gizli jeton/alan anahtarları, Kaydet/Yükle (`gmAraclari`); host zaten reddediyordu.
+- **Madde 4 (kullanıcı kararı):** 108 paket oyuna gömülecek, GM cihazında eksik paket sorunu yok. Sürüm el sıkışmasından `icerik` alanı ve
+  `icerikOzeti` kalktı (`SurumBilgisi` = protokol + build + kural sürümü; aynı build aynı içerik). Eski istemcinin fazladan `icerik`'i yok
+  sayılır; yeni istemci eski host'a `icerik`siz `katil` yollarsa o host mesajı bozuk sayar (iki uç zaten aynı build ister, protokol 1 kaldı).
+  Oda yolunda "içerik eksik" durumu yok; tek cihazdaki rozet (karakter listesi) aynen.
+- **Tam yetki matrisi** (`src/room/auth.test.ts`): kendi karakteri ve çağrısı, başkasının/düşmanın/masumun savaşçısı, actorId'li GM aracı,
+  actorId'siz ve `gm` bayraklı komut, izleyici, yapay zekâdaki karakter (`bekle`), savaş yokken, bilinmeyen savaşçı; host üstünden 20.
+  yetkisizde tek olay, başkasına sorulmuş zar/tepki cevabının yok sayılması. Kod değişmedi (O2'de yazılmıştı).
+- **Testler:** `src/room/view.test.ts` (test 9), `src/room/auth.test.ts` (test 3 tam); `protocol.test.ts`/`host.test.ts` içerik alanı
+  beklentileri çıktı. Ağ e2e (`scripts/oda-ag-e2e.ts`) O3 adımıyla: oyuncunun seçeneklerinde Kaydet yok, GM'de var.
+- **Ana parça:** 462,14 → 462,27 kB (`oda/active.ts`). `src/room/view.ts` savaş parçasında.
+
+## Görev KATALOG-GUC-TAM: katalog güçleri motorda, mühür taşı yuvaları (2026-11-28; kural sürümü 108 → 109, kayıt sürümü 28 değişmedi)
+
+- **Karar (kullanıcı):** KATALOG-SIGMAYAN.md'de "sığmayan" ve "yaklaşık" yazılan katalog güçleri motorda çalışsın; mekanik donmasına
+  bilinçli istisna (Faz 2 kararı gibi). Tek sabit `src/battle/katalog109Surum.ts` `KATALOG109_VERSION` (109). Yeni olay türü yok
+  (bütün ilkeller mevcut olaylarla: `effect_added`, `zone_created`, `summoned`, `hp_adjusted`, `trait_turn`, `pushed`…), bu yüzden
+  kayıt sürümü 28 kaldı. 108 ve altı: `data/katalog-gucler.json` hiç okunmaz (`gucOf` boş döner), eski kayıt/replay aynen.
+- **Veri tek dosyada:** `data/katalog-gucler.json` (canavar kimliğine göre; üretici `python scripts/katalog-gucler.py`, tek kaynak; değerler
+  KATALOG-F2-OZELLIKLER.md ve KATALOG-F-TASARIM.md §5). Kodda yaratık adıyla koşul yok; Rng enjeksiyonu ve Command → execute → Events
+  → reducer aynen. Mühür Ruhu/kadim üretici betikleri ve canavar verisi değişmedi (yamalar 109 katmanında birleşir).
+- **Ortak ilkeller (gruplar):**
+  1. **Canavar aurası** (`auraCore` girişi; savaş başında `k109:<id>` süren etkisi): tur başı/giriş save + süren etki (Non-Euclidean Aura
+     −1d6 + tepki yok + Cosmic Madness `madAlly`, Dread Tide −1d4), dost auraları (Ten Seals Core +6 save, korku/büyü bağışıklığı, tur
+     başı 50 geçici can), yeni aura türleri `pull` (çekme), `cleanse` (durum silme; Anka halesi), `healMult` (pasif iyileşme çarpanı,
+     Cerbones Faz 2), `requiresItem` (eşya taşıyana: Armor's Betrayal), `'$owner'` değeri (aura sahibinin kimliği).
+  2. **Saldırı eki:** katalog A2 ekleri (`ekler`, A2 biçimi; itme/çekme, aşındırma, yanma, Star Mark, Kıta Pençesi AC −3, 0 HP'de
+     atomlara ayrılma, yutma) + yeni A2 alanları `splash` (hedef çevresine savurma, Continent Tail) ve `dropConc`; direnç delme
+     (`k109.pierceResist`: türler, bağışıklığı dirence indirme ya da yok sayma; `profileIn` kaynağıyla, 109'da canavar saldırısının tek
+     hedef save ve isabet yolları da kaynağı geçirir), direnç kaybı (`noResist`), zorla harekete bağışıklık (`forcedImmune`, `forcedMove`
+     başı), yakın dövüşte karşı hasar (`meleeRetaliate`), Star Mark (Invisible düşer, konsantrasyon bonusu yok), iyileşme çarpanı ve
+     mühür (`healMult`, `sealed`; reducer `healed`), save yolunda ikinci hasar türü (`saveEk`; zar bir kez, başarıda yarı) ve tek hedefli
+     save saldırısının hedef sayısı (`hedefSayisi`; tek şarj).
+  3. **Canavar eylemi:** alan bırakma (`alanBirak`: komut sonu `area_used`'tan yüzey ya da kalıcı alan, süzülme `tasi`, karanlık silme),
+     yetenek yamaları/eklemeleri (`yetenekler`, `yetenekEkle`: önce çek sonra vur `pre`, Sülfür Tufanı 3 tur `rounds`, silindir alan,
+     Misty Step, Sahte Gölge), efsanevi yamaları (ışın `target: far`) ve yeni türler `heal` (Star Tear), `seal` (Seal-Melting Talon),
+     `pull` (Seal Pull, `needsItem`).
+  4. **Faz bloğu** (`faz2`, faz olayının ardından): auralar, süren etki alanları (`etki`), Multiattack tekrarı/sırası (`repeat`, `order`),
+     ilk efsanevi eylem (`legendFirst`), su altıgenlerine zorlu arazi, bossun çevresine yüzey/halka ve kalıcı alan, faz anında ve tur başı
+     çağırma (`turBasiCagir`). Mühür Ruhu Taş Uyanışı gmNot'ları veriye çevrildi (KATALOG-SIGMAYAN kalanlar).
+  5. **Hexonia:** Size Shift (`resize` yeteneği, maliyet `free`, turda 2; boyut `effect.k109.sizeTo` ile reducer'da; gövde `bodyFitProblem`
+     ile sığmalı), Kıta Ölçeği (sahibine bağlı alan: dosta yarım siper, düşmana zorlu arazi; yarıçap 2 sabit), yalnız dost
+     (`yalnizDost`: Game Master kurulumu `planProblems` reddeder), Out-of-Time Storm (ikinci oyun `secondInit` 15: Thief's Reflexes'in
+     yansıma yoluyla her tur; turda bir isabet iptali `negateOnce`, `registerAllyHit`), Spell-Reflecting Crystal Shell (save'i geçince
+     büyü atıcısına slotsuz yeniden yapılır), LR'nin etki silmesi (`lrCleanse`).
+  6. **Anka:** Rebirth from Ashes (0 HP'de bir kez Supernova + Ember Egg; yumurtanın turunda ayaktaysa 450 HP ile kalkış ve Celestial
+     Glide dolumu; kırılırsa ölü kalır; 109'da Faz 2'nin eski %5 yaklaşığı işlemez), Hunter Soul Bond (savaş başında Avcı = aynı
+     taraftaki ilk Ranger; sırada Avcı'nın ardı, Avcı'ya konsantrasyon avantajı, 60 ft içinde komut başına hasarın yarısını üstlenme).
+  7. **Mücevher binek bağı:** Genç ve Yetişkin eğitimli binek (kontrollü binek, MB2) + binene türüne direnç etkisi.
+  8. **Captive:** Groggy Veil (ilk 2 tur uçuş yarı `flyMult`, INT save dezavantajı; `baslangic`), Armor's Betrayal (Kaltakkıran zırhı
+     taşıyana aura: hız 0, ejderhaya dezavantaj, ejderhadan avantaj), Seal Pull. Karakterde taşınan katalog eşyaları `Combatant.carried`.
+- **Yorum seçimleri (⚠ PDF'te değer yok):** Lightaur "40 ft silindir" = yerde 20 ft yarıçap, 40 ft yükseklik; Hydraxe Sülfür Gölü ve
+  Erime Gölü 2d6 asit; sanat yüzeyleri (Cimbombom alev 2 tur, Wolfgang buz 3, Mothraq zehir 10, Stormer su 3); Kongark çekimi her tur
+  (PDF "her 2 turda"); Mirage Frightened aurası 60 ft içindeki herkese (PDF "bir oyuncuya"); Misty Step = 30 ft ışınlanma yeteneği
+  (en az 2 düşmanın yanına); Soul Bond Avcı'sı ilk Ranger; Out-of-Time yalnız saldırı iptali (büyü kancası hedef görmüyor).
+- **Serüven'e ait, sorulacak (motora girmedi):** Ten Stones Resonance, mücevher yumurta izleyicisi, Ocean-Nightmare'in üç faz zinciri ve
+  gemi nesnesi, Kaltakkıran parçalanınca taşların bölgeye düşmesi (yalnız veri alanı), Taşıyıcı'ya göre binek DC'si (KATALOG-SIGMAYAN
+  "Serüven'e ait").
+- **Mühür taşları = zırha takılan artifact (kullanıcı kararı):** `data/yuva-kurallari.json` + `src/rules/sockets.ts` (tembel; `loadClassData`
+  `setSocketImpl` ile kaydeder, ana parça sınırı). Taş ayrı kapsayıcı değil: yuvaya takılınca etkisini yuvanın eşyasını giyene verir;
+  **gevşek taşınan mühür taşı etkisiz** (eski "tılsım modu" kalktı; oluşturucu eşya listesinde taş yok, `katalogD.test` güncellendi).
+  Kurallar (PDF §6 + en basit tutarlı ek):
+  - Her zırh/kalkan/cübbe tek normal yuva (PDF "bir zırhta en fazla 1 normal soket"); giyilen SRD zırhı ve kalkanı kademe 1 yuva;
+    katalog zırhı/kalkanı nadir, çok nadir, efsanevi, yadigar nadirlikte kademe 2. Taş kademesi ≤ yuva kademesi.
+  - Sv.1 zırh ve kalkana (PDF: cübbeye takılmaz); Sv.2 kademe 2 zırh/kalkan/cübbeye; Sv.3 yalnız Kaltakkıran'ın Paladin Zırhı (10 yuva,
+    kalıcı kaynaşma: oluşturucu takılı taşı kilitler) ve Koruyucu Ejderha Mührü (10 yuva; boss ruhlarını, yani Seviye 3 taşları toplayan
+    artifact; kolye değil; ejder tasviri yok).
+  - Etkiler: Sv.1 türüne sabit −3 (yeni `DamageProfile.flat`, dirençten sonra, en az 0), Sv.2 eşya kaydının kendi etkisi (direnç + turda
+    bir +1d4), Sv.3 türüne bağışıklık; Kaltakkıran 5+ taşta AC +1 ve fiziksel direnç, 10 taşta AC +2 ve fiziksel bağışıklık, Hükümdar
+    Vuruşu (ilk taşın türü, 1d6/1d8/2d6; turda bir sınırı yok). Sv.3 Savaş Sanatları planlı (oyuncu eşya eylemi yolu yok).
+  - Oluşturucu: Ekipman adımında "Yuvalar" katı (yuva başına tek seçim kutusu, SD3 görünen seçenek sayısını artırmaz); Dungeondex taş
+    kartında "Takılabilir" satırı. Karakterde `yuvalar` (konak → taş kimlikleri); geçersiz taş sessizce düşer.
+- **Kanca listesi (bu turda 1 kanca):** sabit hasar azaltma (`flat`, `*` her tür) 6 zırhta bağlandı (ZK#17, #22, #23, #26, #28, #29);
+  "her darbede" yerine her hasar örneğinde (alan ve süregelen dahil) ⚠.
+- **Denge:** yalnız `node scripts/katalog-denge-tablo.mjs` (109 verisi: ikinci hasar türü, hedef sayısı, Faz 2 tekrarı ve hasarlı aurası
+  yarı ağırlıkla). Tablo içindeki kayıtlarda etkin CR değişmedi (Cimbombom 29, Captive 28, Ocean-Nightmare 28); tablo dışı Hexonia 522 →
+  596, Titan 188 → 222 tur hasarı. Düşman listesi/HP denemesi yapılmadı.
+## Görev KATALOG-LA-SRD: kadim ve mücevher efsanevi eylemleri SRD 5.2.1 kuralına (2026-11-27; motor, şema, kural sürümü (108) ve kayıt sürümü (28) değişmedi)
+
+- **Karar (kullanıcı):** bedelli efsanevi eylem mekaniği eklenmedi; SRD 5.2.1'e uyuldu ("The monster expends one use whenever it takes a Legendary Action"). Motor zaten her eylemde 1 hak düşüyordu (`src/battle/boss.ts`); değişen yalnız veri ve metin.
+- **Metin:** `scripts/katalog-f2-kadim.mjs` kart metinlerinden "Bedeli N puan." / "Costs N point(s)." kalktı (18 + 18; eylem adı ve etkisi aynı), `srd` notları "Efsanevi Eylem hakkı N/tur", Yetişkin evre metni "2 efsanevi eylem hakkı / 2 Legendary Action uses". `KATALOG-SIGMAYAN.md` puan bedeli satırı kapandı; `KATALOG-F2-OZELLIKLER.md` (tasarım kaynağı) değişmedi.
+- **Denge hak sayısıyla:** referans = kart bedelleriyle en güçlü tur (her eylem en çok bir kez, bedel toplamı ≤ hak); yeni = 1 hak = 1 eylem, tablo yöntemiyle (hak kadar en güçlü eylem, her biri bir kez). ±%15 için: Ocean-Nightmare (iki kayıt) 3 → 2 (74 = 74), Yetişkin mücevher 3 → 2 (alpha 156/144 +%8, omega 132/129 +%2, delta 152/138 +%10, sigma 123/115 +%7, gamma 170/167 +%2). Captive Dragon 3, Hexonia 5, Kozmik Anka 3, Titan 4 aynı (bedelli = bedelsiz). Hiçbir eylemin zarı azaltılmadı. Lair'de ek hak alanı motorda yok; eklenmedi.
+- **Etkin CR:** Ocean-Nightmare iki kayıtta 29 → 28 (yazılan 30, fark −2: ±1 dışında; saldırı CR'ı 27). Captive Dragon zaten 28 (−2), değişmedi. Mücevher Yetişkinler ±1 içinde (sigma 26 → 25 tam).
+- **Tablo:** `scripts/katalog-denge-tablo.mjs` "puan" yerine "hak" (sütun "efsanevi hak"), yöntem satırı SRD kuralını yazar; "bedelsiz okunursa" notu tabloda yoktu.
+- **Test:** `src/data/katalogF2.test.ts` Yetişkin `uses` beklentisi 3 → 2 (veriye bağlı değer).
+
+## Görev KATALOG-DENGE-DUZELT: Mücevher Genç ve Mühür Sv.2 (CR 9) denge düzeltmesi (2026-11-27; `data/monsters.json`, kural sürümü (108) ve kayıt sürümü (28) değişmedi)
+
+- **Yer:** değerler yalnız üretici betiklerde, JSON betikle yeniden üretildi: `scripts/katalog-f2-kadim.mjs` `GENC_DENGE`, `scripts/katalog-f-bosslar.mjs` `HP_DUZELT`.
+- **Mücevher Genç:** HP DMG bandının alt sınırına (sigmyr 296, omegyr 311, deltyr 326, alphyr 341, gammyr 356). Bite, Claw, Bite ek hasarı ve nefes zarları ortak bir `k` katsayısıyla büyütülür (0,01 adımla, 3 tur hasarı hedefe ≥ ulaşana dek; zar sayısı yuvarlanır, sabit ek aynı, Bite/Claw oranı korunur): hedef 3 tur hasarı CR 16: 99, 17: 105, 18: 111, 19: 117, 20: 123. AC, saldırı bonusu ve nefes DC'si aynı. Etkin CR beşinde de yazılan CR (gammyr savunma 21, saldırı 20).
+- **Mühür Sv.2 (CR 9):** kongilla, cerbedo, mirath, gongi yalnız HP 170 → 191 (DMG CR 9 alt sınırı). Lighty (CR 9, 170 HP) ve diğer Mühür kayıtları aynı. Etkin CR 7 → 8 (saldırı CR'ı 7 kaldı). K11 Sv.2 ölçümü önce/sonra DENGE.md'de (aralık %80–100 içinde).
+- **Tablo:** CR 30 kayıtları (tutsak-dragon, ocean-nightmare, ocean-nightmare-open-sea) zaten DMG CR 30 satırıyla karşılaştırılıyordu; "tablo dışı" yalnız CR > 30. Tablo yeniden üretildi.
+- **Efsanevi eylem bedeli: uygulanmadı.** Motor şeması (`src/battle/boss.ts` `LegendaryAction`) eylem başına bedel alanı taşımıyor; her kullanım 1 hak düşer (`legendary_used.left = legendaryLeft − 1`). Eksik alan: `LegendaryAction` üstünde eylem başına puan bedeli (ör. `cost`) ve onu düşen sayaç. Görev "yeni mekanik ekleme" dediğinden `data/efsanevi.json`'a dokunulmadı; kart metnindeki 1/2/3 puan yalnız görünüm.
+- **Testler:** `src/data/katalogF2.test.ts` Genç HP ve nefes zarı beklentileri yeni değerlere (veriye bağlı değer). Belgeler: `KATALOG-F2-PROSPEKTUS.md` Genç satırları, TR/EN canavar açıklamaları betikten.
+## EN-ACIKLAMA-YOL: `en-aciklama-uret` Windows yol hatası ve boş/eksik çıktı koruması (2026-11-27; veri, kural ve kayıt sürümü değişmedi)
+
+- **Windows yolu:** `scripts/en-aciklama-uret.mjs` alt betiği `new URL(...).pathname` ile çağırıyordu (Windows'ta `/D:/...`); artık
+  `fileURLToPath` + `node:path` (`HERE`, `ROOT`, `at()`); dosya okuma/yazmaları da aynı yoldan.
+- **Boş çıktı koruması:** kaynak JSON okunamazsa, canavar SRD metni üretilemez/boş gelirse ya da bir çıktının kayıt sayısı 0 ise betik
+  hata verip çıkar, hiçbir dosya yazılmaz (önce hepsi denetlenir, sonra yazılır).
+- **Canavar kimlikleri:** canavar TR açıklamaları `data/aciklamalar-tr-canavar.json`'a ayrıldığından beri betik kimlikleri eski
+  `aciklamalar-tr.json`'dan okuyup 0 canavar üretiyor ve **boş** `aciklamalar-en-canavar.json` yazıyordu (Linux'ta da); kimlikler yeni
+  dosyadan okunur.
+- **Düşme koruması (karar bekliyor):** mevcut çıktıda olup yeni çıktıda olmayan kayıt varsa betik yazmaz. Şu an çalıştırınca durur:
+  `aciklamalar-en-canavar.json`'daki 231 kayıt (KATALOG-F2'nin 24 kadim/mücevher canavarı, `scripts/katalog-f2-kadim.mjs` aynı dosyaya
+  ekler) SRD metninden üretilmediği için düşerdi (1549 → 1318). Seçenekler: (a) betik SRD dışı mevcut kayıtları korusun (öneri), (b)
+  katalog EN kayıtları ayrı dosyaya, (c) her çalıştırmadan sonra `katalog-f2-kadim.mjs`. Veri dosyaları bu görevde değişmedi; yalnız
+  alt betiğin yeniden ürettiği `data/canavar-ozellik.json` notu yeni TR canavar dosyasını gösteriyor.
+- **Karar (kullanıcı, 2026-11-28): (a) uygulandı.** Betik yalnız SRD kayıtlarını yeniler, SRD dışı mevcut kayıtları korur. Canavar
+  üretimi yalnız SRD'de olan canavarların anahtarlarıyla (`monsterSrd`; `_kaynak.canavar` 1318/0 eksik aynı kalır). Yazmadan önce
+  mevcut dosyayla birleştirilir: çakışan kimlikte yeni çıktı kazanır, yeni çıktıda olmayan SRD dışı kayıt (KATALOG-F2'nin 24 kadim/
+  mücevher canavarının 231 kaydı) aynen ve mevcut sırada kalır, yeni anahtar sona eklenir. Düşme koruması daraldı: yalnız SRD kaynaklı
+  bir kayıt (canavarı SRD'de olan ya da SRD metni hâlâ bulunan, elle çeviri olmayan) düşecekse durur, hiçbir dosya yazılmaz. Boş
+  kaynak/0 kayıt koruması aynı. Konsol: yenilenen SRD kaydı (1940) ve korunan SRD dışı kayıt (231). Çalıştırma sonucu
+  `aciklamalar-en-canavar.json` 1549 → 1549, veri dosyalarında fark yok; ikinci çalıştırma bit bit aynı.
+- **Aynı yol hatası (bilinçli olarak bırakıldı, 2026-11-28 kararı):** `scripts/sehir-gorunum.mjs:12`, `scripts/ses-yer-tutucu.mjs:11`; `scripts/harita-karo.mjs:21`
+  elle `/D:` düzeltmesiyle çalışıyor; `scripts/logo.ts:18`, `scripts/dungeondex-kitap.ts:14` `import.meta.dirname` yoksa aynı yedeğe düşer.
+
+## ODA-2: çevrimiçi oda O2, yerel ağ aktarıcısı + canlı savaşta oyuncu komutları (2026-11-27; kural sürümü 108, kayıt sürümü 28 ve `ODA_SURUM` 2 değişmedi)
+
+- **Aktarıcı:** saf çekirdek `src/room/aktarici.ts` (oda kodu → host + oyuncu bağlantıları, `kimden`'i aktarıcı yazar, oyun mantığı
+  yok), node bağlaması `src/room/aktariciNode.ts` (`ws` 8.18.3, yalnız dev bağımlılığı; ping ile kopma algısı). `npm run oda-sunucu`
+  (`scripts/oda-sunucu.ts`, vite-node; belgede `.mjs` yazıyordu, `src/room` TS çekirdeğini kullanmak için TS): tek portta (5180) `dist/`
+  + `/oda` WebSocket; açılışta yerel ağ adresleri ve QR (`qrcode-terminal` 0.12.0, dev). Aynı aktarıcı Vite eklentisiyle
+  `npm run dev -- --host` ve `npm run preview -- --host`'ta da (`vite.config.ts` `odaAktariciEklentisi`). İstemci bağdaştırıcısı
+  `src/room/adapters/websocket.ts` (`ws(s)://<host>/oda`). Bağlantı seçimi (`odaCanli.ts` `baglantiSec`): sayfa http(s) ise önce yerel ağ,
+  bağlanamazsa sekme (O1); ilk çalışan tür sayfa boyunca.
+- **Aynı kimlikle ikinci bağlantı (kullanıcı kararı):** her oyuncu bağlantısı önce aday; yalnız `katil` iletilir, aktarıcı zarfa bağlantı
+  kimliği `bag` yazar, host `kabul`/`red`'i aynı `bag` ile yanıtlar. Doğru anahtarla `kabul` → kimlik yeni bağlantıya bağlanır, eski
+  bağlantı `degisti` ile düşer; yanlış anahtar → `red` yalnız adaya, bağlantı kapanır, başkasının mesajını hiç almaz. `Zarf.bag` ve
+  `RoomTransport.gonder(m, kime, bag)` eklendi (bellek/sekme bağdaştırıcıları yok sayar).
+- **Oyuncu komutu:** oyuncu cihazında `dispatch` komutu çalıştırmaz, host'a yollar (`ui/session.ts` `setDispatchSink`; durum host'un
+  olaylarıyla değişir). Host yetkiyi kendi kurar (`src/room/auth.ts` `komutYetkisi`, §4.3): oyuncu rolü, savaş sürüyor, `actorId` var,
+  GM komutu değil (`skill_check`, `place`, `set_exhaustion`…, `gm: true`), savaşçının `ownerId`'si gönderenin kopyalarından (çağrılar
+  sahibinin `ownerId`'sini taşır), düşman/masum değil. Bağlam `{ playerId: ownerId, isGm: false }`; motorun `canControl`/sıra denetimi
+  ikinci kat. Yetkisiz → `komut_red{yetki}` (20. yetkisizde GM'e olay), istek kimliği çift gelirse bir kez. Geçen komut GM'in savaş
+  ekranında (`MapBattle` `odaId`, `hostSavasBagla`) ekran boşken GM'in zar akışıyla çalışır (tek yazıcı GM'in oturumu); hata
+  `komut_red{gecersiz, hata}`.
+- **Zar ve tepki istemleri:** zar akışına (`ui/diceFlow.ts`) `RemoteAsker` eklendi. Zar modu elle zar istediğinde (ya da tepki sorulacaksa)
+  savaşçının sahibi bağlı bir oyuncuysa istem onun cihazına gider (`zar_iste`/`tepki_sor`, ötekilere `bekleniyor`); GM'in isteminde
+  "oyuncunun cihazından bekleniyor" notu durur, GM yine girebilir/otomatik atabilir (uzak istem `istem_iptal` ile kalkar, geç cevap
+  uygulanmaz). Tepkide cevap gelmezse 20 sn sonra motorun önerisi. Uzak oyuncunun tepkisi GM'in tepki ayarına değil oyuncuya sorulur;
+  oyuncu cihazı kendi tepki ayarını uygular (Her zaman/Asla ise sormadan cevaplar). Kurulumdaki inisiyatif zarı (GmScreen) da aynı
+  yoldan; savaş ekranı açılmadan gelen istem lobide sorulur (açık istemler yeni aboneye yeniden verilir). Bağlantısı kopuk oyuncunun
+  istemi GM'in cihazında sorulur.
+- **Protokol:** `istem_iptal` eklendi; `zar_iste`/`tepki_sor` doğrulaması sıkılaştı. Protokol sürümü 1 kaldı (O1 yayımlanmadı, iki uç aynı
+  build ister).
+- **`@types/ws` → `@types/node`:** uygulama typecheck'ine node tipleri girdi; `src/ui/as1cGorunum.test.tsx`'teki artık gereksiz
+  `@ts-expect-error` yorumu kaldırıldı (test davranışı aynı).
+- **Sınırlar (O3/O4):** oyuncu cihazında GM düğmeleri (Düşmanı oynat, kurulum) görünür, host reddeder; gizli bilgi süzgeci yok (O1 kararı:
+  çizimde süzme O3). Host sayfası kapanırsa oda kapanır (diriltme O4). Kopan oyuncunun sırasında GM karar menüsü yok (O4); GM kendi
+  cihazından oynayabilir. Zar modu "herkes"te uzak komutun canavar zarları GM'in cihazında sorulur.
+- **Testler:** `src/room/ws.test.ts` (gerçek `ws` aktarıcısı, localhost: GM + 2 oyuncu bire bir replay ve tek cihaz eşitliği; yetkisiz komut
+  (başkasının karakteri, düşman, GM komutu, izleyici); ikinci bağlantı değiştirme ve yanlış anahtar; kopup geri gelme; uzak zar/tepki,
+  GM kapatma, tepki zaman aşımı). Uçtan uca `npx vite-node scripts/oda-ag-e2e.ts -- --ekran` (gerçek `oda-sunucu` + üç ayrı tarayıcı
+  bağlamı: kodla katılım, kopya, "yalnızca oyuncular" zar modunda inisiyatif zarları oyuncuların cihazında, oyuncunun kendi sırasında
+  "Turu bitir"i GM ve öbür oyuncuda, başkasının sırasındaki komut reddi; görüntü `docs/oda-2/oyuncu.png`). O1 e2e yeni yolla da geçiyor.
+- **Ana parça:** 462,12 → 462,14 kB (+0,02 kB: `App.tsx` `odaId`).
+
+## ODA-1: çevrimiçi oda O1, bağlantı arayüzü + oda kodu + sekmeler arası (2026-11-27; kural sürümü 108 ve kayıt sürümü 28 değişmedi; `ODA_SURUM` 1 → 2)
+
+- **Kod:** saf çekirdek `src/room/` (React/DOM/i18n yok): `transport.ts` (`RoomTransport`), `protocol.ts` (`OdaMesaji`, `ODA_PROTOKOL` 1,
+  `mesajMi`, 4 MB sınır, parçalama), `code.ts` (6 hane, 32 hane oturum anahtarı), `hash.ts` (kanonik JSON özeti), `surum.ts` (el sıkışması),
+  `host.ts` (`OdaHost`), `client.ts` (`OdaIstemci`), `adapters/memory.ts` (test), `adapters/broadcast.ts` (sekme). Ekran tarafı:
+  `src/screens/odaCanli.ts` (etkin host/istemci, izleme oturumu), `src/screens/OdaLobi.tsx` (GM "Çevrimiçi aç", oyuncu "Kodla katıl" + lobi).
+  Savaş ekranı iki isteğe bağlı prop alır: `onEvents` (oda savaşında host yayar) ve `watch` (salt izleme: kayıt yok, dokunma kapalı, üst şerit).
+- **Karar cevapları (kullanıcı):** 1 gizlilik çizimde süzülür (O3; sıkı mod sonra); 2 Wake Lock + odayı aynı kodla geri getirme O4'te
+  (O1'de kayıtlı kod varsa yine o denenir); **3 O1'e alındı:** katılımda protokol, build kimliği (`__APP_BUILD__`, `vite.config.ts` `define`:
+  sürüm + git kısa kimliği + build zamanı), kural sürümü (`defaultRuleVersion()`) ve dış içerik özeti (`icerikOzeti`: yüklü alt sınıf
+  tanımlarının kanonik özeti) eşit değilse `red{surum, ayrinti: alan}`; 4 paket JSON gönderilmez, aynı build + içerik şartı yeter;
+  5 `ws` yalnız dev bağımlılığı (O2); 6 APK'ya cleartext izni yok, telefonda tarayıcıdan test; 7 katılım onayı + hız sınırı O5'te;
+  8 savaş sonucu otomatik uygulanır, karakter arada değiştiyse sorulur (O2+; kopyada `kopyaZamani` şimdiden tutuluyor).
+- **Oturum anahtarı ilk sürümden:** host ilk `katil`'de üretir; bilinen `istemciId` yanlış ya da eksik anahtarla gelirse `red{anahtar}`.
+  Oyuncu sekmesi kimliği ve anahtarı `sessionStorage`'da (aynı tarayıcıdaki iki sekme iki istemci).
+- **Eşitleme:** `seq` = host günlüğündeki sıra; `donem` (yeni savaş/kayıttan yükleme günlüğü baştan kurunca artar) eklendi: dönemi farklı
+  `olaylar`/`ozet` istemcide uygulanmaz, tam anlık istenir (kayıp `anlik` sonrası eski duruma yeni olay uygulanmasın diye; belgede yoktu).
+  Host durumu olaylardan kendisi kurar (istemcilerle aynı reducer yolu), özet her 20 yayında. Günlük 2 MB'ı aşarsa `anlik` durum tabanı +
+  en çok 200 son olay. **Ölçüm:** 92 olaylık savaş 27,9 kB (`battle_started` 13,8 kB, sonrası ≈0,15 kB/olay); 2 MB ≈ 13 000 olay, eşik
+  pratikte aşılmıyor, eşik aynı kaldı.
+- **O1 sınırları:** oyuncu komut gönderemez (host `komut`'u `komut_red{izleyici}` ile çevirir; O2). İzleme ekranında radyal menü görünür ama
+  dokunma kapalı (günlük açılamaz). Kopan istemci yeniden girişte her zaman tam anlık alır (eksik-olay yolu O4). Karakter kopyası yalnız GM
+  lobisi (oda düzenleyicisi) açıkken ve savaş kurulmamışken kabul edilir; kopyalar GM'in karakter deposuna yazılmaz, oda kapanınca partiden
+  çıkar. Bellek hub'ında aynı kimlikli ikinci bağlantıya adresli mesaj en son katılana gider (aktarıcı kimliği bağlantıya eşler); O2
+  aktarıcısında aynı kimlikle ikinci bağlantı ayrıca ele alınmalı.
+- **Testler:** `src/room/protocol.test.ts`, `src/room/host.test.ts` (bellek hub + host + iki istemci: bire bir replay, yeni savaş dönemi,
+  düşen/çoğalan/geciken mesaj, geç katılan (tam günlük ve durum tabanı), özet tutmazlığı, kopma, yanlış anahtar, dört sürüm alanı, karakter
+  kopyası), `src/room/broadcast.test.ts` (node `BroadcastChannel`). Uçtan uca `node scripts/oda-sekme-e2e.mjs [--ekran]` (iki sekme; görüntü
+  `docs/oda-1/iki-sekme.png`). `od1-oda.test.tsx` beklenen `surum` 1 → 2 (veriye bağlı değer: oda kaydı sürümü).
+- **`check:ses` betiği:** savaşı kuran düğme `button.cta` yerine `[data-testid="map-start"]` ile seçilir (oda düzenleyicisindeki
+  "Çevrimiçi aç" da `cta` ve ondan önce geliyor; betik yanlış düğmeye tıklayıp zaman aşımına düşüyordu).
+- **Ana parça:** 461,46 → 462,12 kB (+0,66 kB; yalnız `App.tsx` yönlendirmesi, metinler tembel `strings.tr2.ts`); `src/room/` +
+  yapıştırıcı ayrı parça `odaCanli-*.js` 17 kB.
+
+## ODA-0: çevrimiçi oda sistemi tasarımı (2026-11-27; yalnız belge, kod/mekanik/kural sürümü/kayıt sürümü değişmedi)
+
+- Belge `harita/belgeler/ODA-TASARIM.md`. Yetkili taraf GM cihazı: oyuncu komut gönderir, yalnız host `execute` çalıştırır,
+  olaylar `seq` ile yayılır, her istemci kendi reducer'ıyla uygular; eşitleme tam olay günlüğü (büyükse durum + son olaylar),
+  yeniden bağlanma `istemciId` + host'un verdiği oturum anahtarıyla. Bağlantı arayüzü `RoomTransport` (bellek/test,
+  BroadcastChannel, yerel ağ WebSocket aktarıcısı `npm run oda-sunucu`, Supabase yer tutucu); kod `src/room/` (saf, tembel),
+  yerel oda kaydı `src/oda/` aynı kalır.
+- Kullanıcı kararlarına iki ek: (1) anonim kimliğe oturum anahtarı eklendi (yoksa başkası kopan oyuncunun yerine geçebilir);
+  (2) "her istemcide reducer" korundu ama gizli bilgi oyuncu cihazının belleğinde de durur; ilk sürümde gizlilik çizimde süzülür
+  (`src/room/view.ts`), host'un izdüşürdüğü sıkı mod karar bekliyor (belge §4.4, §8 madde 1).
+- Aşamalar O1–O5 ve karar bekleyen 8 madde belgede.
+
+## KATALOG-ON-HAZIRLIK: canavar saldırısı ek hasarı süren etki direncini uygular (2026-11-27; kural sürümü 108, kayıt sürümü 28 aynı)
+
+- **Sorun (tanı DENGE.md "Tanı: çok zor üç boss…"):** `src/battle/riders.ts` `riderExtras` ek hasarın (rider `extra`, `conditional`, hücum ekleri) direncini yalnız hedefin kalıcı `resistances/immunities/vulnerabilities` alanlarından okuyordu; süren etkiden gelen direnç (Protection from Energy, Absorb Elements, paket `direnc`, sim `sim:hazirlik`), aura direnci, Mind Blank'in hasar bağışıklığı, Petrified, Silence işlemiyordu. Aynı saldırının ana hasarı ve kurtarmalı hasar `profileIn` ile hesaplanıyordu.
+- **Karar (kullanıcı):** 108+ ek hasar kurtarmalı hasarla aynı tek yoldan: `profileIn(state, hedef, false, saldıran)` (`riderExtras` `ctx.state`; çağıranlar `monsters.ts` canavar saldırısı ve `features.ts` oyuncunun canavar biçimi/bineği saldırısı). İkinci bir direnç hesabı yok; kalıcı direnç ve süren etki `damageProfile` içinde kümede birleşir, tek kez yarılanır. Ana hasardaki büyüsüz saldırı direnci (`nonmagicalProfile`) ek hasara eklenmedi (107 de eklemiyordu; kurtarmalı yol da kullanmıyor).
+- **Sürüm kapısı:** tek sabit `src/battle/riderResist108Surum.ts` `RIDER_RESIST_VERSION` = 108, `riderResist108On`. 107 ve altı (eski kayıt, replay) yalnız kalıcı alanlar (eski davranış).
+- **Kayıt sürümü değişmedi (28):** olay biçimi aynı (`attack_resolved.extra[].applied` zaten vardı; yalnız değeri değişir), yeni olay ya da alan yok; eski kayıt kendi `kuralSurumu`'yla aynı oynar.
+- **Testler:** `src/battle/riderResist108.test.ts` (Protection from Energy altında ek hasar 108 yarım / 107 tam; aynı turda Fire Breath ve Rend ikisi de yarım; kalıcı + süren direnç tek kez; süren etki bağışıklığı), `src/battle/g6.test.ts` güncel sürüm 108 (veriye bağlı değer). Regresyon `src/sim/riderResist108Regresyon.test.ts`: 107 imzası MC3 altınıyla aynı, 108 de aynı (sim partilerinde ek hasara karşı süren etki direnci yok). K11 boss ölçümü 108 ile yinelenmedi (ayrı denge turu; DENGE.md notu).
+## Görev KATALOG-DEX-DENGE-HAZIRLIK: Mühür Ruhu Dungeondex'te, kadim görselleri, katalog denge tablosu (2026-11-27; canavar değerleri, kural sürümü (108) ve kayıt sürümü değişmedi)
+
+- **Dungeondex:** Mühür Ruhu'nun 30 kaydı listede ve vitrinde (önceden yalnız SRD + kadim; süzgeç `katalogDex` yalnız kadim yan tablosunu okuyordu).
+  Kart `catalog.ts` `muhurCard`: tür (`creatureType`), CR, AC, HP, hız, kaplama, hasar bağışıklığı/direnç/zayıflık (katalog canavarlarının
+  hepsinde yeni satırlar), evrim basamağı ve çizgi bağlantıları Sv.1 → Sv.2 → Sv.3, saldırılar + yetenekler + efsanevi eylemler (metin
+  veriden, arayüz dilinde), Faz 2 notu ve mekanik özeti, durum bağışıklığı (kayıttaki "Durum bağışıklığı:" notundan). Tema etiketi "Mühür
+  Ruhu" / "Seal Spirits". Efsanevi ve yetenek tabloları Dungeondex'e tembel yüklenir.
+- **Kapak sayısı:** `dex.canavar.length` = 330 SRD + 30 Mühür Ruhu + 22 kadim = **382** (önceki 352'de Mühür Ruhu yoktu). Sayıya bağlı
+  testler güncellendi (book, dungeondex, galeri, görsel eşlemesi; gerekçe: Mühür Ruhu Dungeondex'e girdi).
+- **Kadim görselleri:** aynı hat (`scripts/boss-gorsel.mjs --grup kadim`, `boss-gorsel.json` `kadim`; zeminler macenta/yeşil, eşik zemine
+  göre kendiliğinden; yarı saydam piksel %6–14): Captive Dragon, Dragon of Hexonia a/b, Kozmik Anka ve savaş varyantı, Ocean-Nightmare,
+  Titan of Nightmare. Ocean-Nightmare açık deniz fazı Ocean-Nightmare görselini paylaşır (`ortak`). Ember Egg görselsiz (yedek simge).
+  **Yön:** iki ham Hexonia görseli de sağa bakıyor; yan tablodaki `yon: "sol"` (b) için b yatay aynalandı (`ayna: true`), a kaynaktaki gibi.
+  Sprite kuralı (kaynak sağa bakar) korunur. Bağlama `katalog-f2-kadim.mjs` (`avatar`), Mühür Ruhu satırları `katalog-f-bosslar.mjs`
+  (Dungeondex görsel eşlemesi).
+- **Denge tablosu:** `scripts/katalog-denge-tablo.mjs` → `harita/belgeler/KATALOG-DENGE-TABLO.md` + `.csv` (54 satır). DMG değerleri
+  `data/dmg-cr-tablosu.json` (DMG 2014 "Monster Statistics by Challenge Rating", s. 274; LR etkin HP eki s. 280–281; savaş motoru kullanmaz).
+  Yöntem belgede: etkin HP (LR, Faz 2 geçici can), 3 tur hasarı (alan 2 hedef, efsanevi eylemler dahil), AC/bonus farkı 2 puanda 1 basamak.
+  CR 30 üstü (Hexonia a/b, Kozmik Anka ×2, Titan) tablo dışı; Captive Dragon ve Ocean-Nightmare kayıtları veride CR 30, tabloyla karşılaştırıldı.
+  Oyunun `data/cr-tahmini.json` tahmini CR 20 üstünde DMG'den sapar (HP 15, hasar 6 sabit adım); değiştirilmedi.
+
+## Görev GORSEL-MUCEVHER-EJDERHA: 15 mücevher ejderhası görseli bağlandı (2026-11-27; yalnız görsel, kural sürümü ve kayıt sürümü değişmedi)
+
+- **Hat:** Mühür Ruhu hattı (`scripts/boss-gorsel.mjs`) aynen: kaynak depo dışı `assets-ham/boss/dragon-<hat>-<yavru|genc|adult>.jpg`
+  → `public/boss/<kimlik>.webp` + `data/boss-gorsel.json` yeni `mucevher` bölümü (`hat`, `evre`, `kaynak`). Çalıştırma
+  `node scripts/boss-gorsel.mjs --kaynak <assets-ham/boss> --grup mucevher`; kısmi çalıştırma json'un, ölçüm dökümünün ve Mühür Ruhu
+  kontrol sayfalarının geri kalanını korur. Bağlama `scripts/katalog-f2-kadim.mjs`: kayıtta `avatar: "boss/<kimlik>.webp"` (savaş jetonu
+  `monsterAvatar`) ve Dungeondex eşlemesinde `kaynak: jeton`. Kimlikler veride vardı (`data/canavarlar-kadim.json` `hatlar`); yeni kimlik yok.
+- **Ölçek:** yazılmadı (`jetonOlcek` yok). Jeton boyutu boyut sınıfından (Yavru M 1×1, Genç L 2×2, Yetişkin H 3×3; `token-sizes.json`).
+- **Gri zemin:** ejderha görsellerinin zemini düz koyu gri (≈ #50). Renkli zemin eşiği (T0 28, T1 +55) gövdenin gri/koyu tonlarını ve
+  konturu yiyordu (piksellerin %27–36'sı yarı saydam, gri karın ve boynuzlar delik). Nötr zeminde dar eşik (T0 = max(10, 4 × gürültü),
+  T1 = T0 + 35) ve iç boşlukta en az 150 px / alanın %0,05'i; yarı saydam oran %5–11 (duman/kıvılcım). Renkli zemin yolu aynı.
+- **Dungeondex vitrini** canavarda yalnız SRD listesine bakıyordu; katalog canavarlarının `avatar`ı da okunur (`Dungeondex.tsx` `Vitrine`).
+  Mühür Ruhu Dungeondex'te olmadığından yalnız kadim kayıtları etkiler.
+- **Bağlanmayanlar:** `dragon-alpha-adult-b.jpg` yedek (Alfa Yetişkin `-a`). `dragon-of-hexonia-a/-b.jpg` bağlı değil (görsel ve `avatar`
+  yok, Dungeondex'te yedek glifi); değiştirilmedi. Diğer boss dosyalarına dokunulmadı.
+- **Test:** `src/data/bossGorsel.test.ts` (15 kimlik, kaynak eşlemesi, avatar/vitrin aynı dosya, ölçek yok); `katalogF2.test.ts`
+  "görsel alanı yok" beklentisi "görsel yalnız mücevher ejderhalarında" oldu (gerekçe: görseller geldi).
+
+## Görev KATALOG-F2-DUZELT: kadim yaratıklar ve mücevher ejderhaları onaylı belgeye göre (2026-11-27; kural sürümü (107) ve kayıt sürümü (28) değişmedi)
+
+Tek kaynak `harita/belgeler/KATALOG-F2-OZELLIKLER.md` (onaylı; PDF ile çelişirse belge kazanır; bu dala da eklendi). Aşağıdaki
+"Görev KATALOG-F2" kararlarından **Yıldız-Kâbusu kaydı, +550 Faz 2, "Continent Dragon"/"Jewel Dragon" adları, mücevher kimlikleri,
+Yavru türetmesi, Genç CR 15 ve mücevher Legendary Resistance'ı geçersizdir**; kalanlar (tek üretici, korumalı ad taraması, efsanevi
+puan bedeli yaklaşımı, büyüsüz bağışıklığın yazılmaması) sürer.
+
+- **Birleşme (kullanıcı onayı):** güncel `origin/birlesik` (Mühür Ruhu, `fc2822b4`) dala alındı. Çakışmalar: `src/data/index.ts`
+  (birlesik'in `katalogMonsters` yapısı esas; kadim kayıtlar aynı diziye `data/canavarlar-kadim.json`'dan, saldırı ekleri kayıtta
+  `riders`; `kadimMonsters()` = `kaynak: katalog-f2` süzgeci; önceki ayrı `kadimMonsters` dizisi ve `ekler` tablosu kalktı),
+  `data/efsanevi.json` (birlesik'in 10 Mühür Ruhu satırı + yeni kadim kimlikler; eski kadim kimlikleri taşınmadı),
+  `harita/belgeler/KATALOG-SIGMAYAN.md` (iki bölüm alt alta). Kadim kayıtlar Mühür Ruhu'nun katalog alanlarını kullanır:
+  `creatureType` (savaşta tür), `swim` (savaşta yüzme hızı), `kaynak`.
+- **24 kayıt:** `tutsak-dragon` (Captive Dragon, CR 30, Chaotic Neutral, 697 HP), `dragon-of-hexonia-a`/`-b` (CR 40, 2.500 HP sabit,
+  yalnız dost: Game Master seçicisinde ve simülasyonda yok; a sağa, b sola bakar, yan tabloda `yon`; b Dungeondex'te gizli varyant),
+  `kozmik-anka` ve `kozmik-anka-savas` (kullanıcı kararı: aynı değerler, `-savas` Dungeondex'te gizli savaş varyantı; Faz 2 +450),
+  `ember-egg` (kırılırsa Anka ölür: varsayılan karar, yazılı özellik), `ocean-nightmare` (Faz 1, 700 HP) ve `ocean-nightmare-open-sea`
+  (Faz 2, 600 HP) (kullanıcı kararı: iki kayıt; fazlar ayrı harita), `titan-of-nightmare` (CR 35, 1.150 HP tek çubuk; eski 550 HP
+  fazı kalktı: The Sleeper Awakens yarı canda bir kez, Faz 2 bloğu `esik: 0.5` yalnız günlük notu, ek can yok) + 15 mücevher.
+- **Mücevher ejderhaları:** kimlikler alphlet/alphyr/alphadrake, omeglet/…, deltlet/…, sigmlet/…, gamlet/gammyr/gammadrake; ad =
+  kimliğin büyük harfli hâli. CR/AC/HP/nefes DC ve zar belge §6 tablosundan (Yavru dahil, türetme yok). Hat tipi ve hızlar görev
+  metninden; tırmanma ve süzülme Monster alanı olmadığından yan tabloda (Dungeondex hız satırı gösterir, savaşta yok). Bite + 2 Claw
+  (Yetişkinde Tail) DMG CR tablosundan türetildi (prospektüste tablo). Yetişkin efsanevi: Tail, Body Sweep (kanatsız Alfa/Omega/Delta)
+  ya da Wing Buffet, Elemental Pulse. Legendary Resistance belgede yok, yazılmadı.
+- **Adlar:** "Sapphire Resonance" → **Alpha Resonance** (kullanıcı onayı). Açıklamalarda taş adı yok, hat rengi var. Alfa Yetişkin pasifinde
+  belgedeki "Far Realm" ifadesi aynen (SRD 5.2.1'de geçer). Yasaklı adlar: Thangorodrim, Zettaflare, Ancalagon, Placidusax, Bahamut,
+  Cthulhu, Yıldız-Kâbusu, bizim yaratık için "Kraken", D&D mücevher ejderhası ve taş adları, Jewel/Gem Dragon, Continent Dragon.
+- **Dungeondex:** 330 SRD + 22 kadim kayıt (gizli varyantlar hariç; Mühür Ruhu Dungeondex'e alınmadı, bu görevin kapsamı dışında).
+  Katalog kartında hız satırı uçuş/yüzme/tırmanma/süzülme, yeni "Kaplama" satırı altıgen sayısı (TR/EN metinler). Görsel yedek
+  satırları yeni kimliklerle (üretici yazar).
+- **Test değişiklikleri (gerekçe: kimlikler ve sayılar belgeye göre değişti; Mühür Ruhu ile aynı dizi):** `bosslarMuhur.test.ts`
+  `katalogMonsters` 30 → `kaynak: katalog-1` süzgeciyle 30; `dungeondex.test.tsx` ve `gorselEsleme.test.ts` sayı kadim görünen kayıtlardan;
+  `book.test.tsx` kapak "352 canavar", `galeri.test.tsx` 352; `canavarAciklama.test.ts` `kadimMonsters()`; `katalogF2.test.ts` yeniden
+  (belge sayıları, hızlar, yasaklı adlar, 19 altıgen sığma, yön/gizli varyant, SRD ve Mühür Ruhu araması); `katalogF2Duman.test.ts`
+  8 kayıt × 2 tohum (Hexonia yok). Eski ekran görüntüsü (eski adlı dosya) silindi; yeni dar ekran görüntüsü
+  `docs/gorev-katalog-f2/dungeondex-captive-dragon-dar.jpg` (hız ve Kaplama satırları).
+
+## Görev KATALOG-F2: Kadim Yaratıklar ve Mücevher Ejderhası verisi + Dungeondex açıklamaları (2026-11-27; kural sürümü (107) ve kayıt sürümü (28) değişmedi) — kısmen KATALOG-F2-DUZELT ile geçersiz
+
+Kaynak PDF (11 sayfa, depo dışı `docs/katalog/`). Tek üretici `node scripts/katalog-f2-kadim.mjs`; belgeler
+`harita/belgeler/KATALOG-F2-PROSPEKTUS.md` (kayıtlar, ad uyarlamaları, türetilen değerler) ve `KATALOG-SIGMAYAN.md` (sığmayanlar).
+
+- **Sayım:** görev metni 21 blok diyor; kayıt **20** (Kıta V1, Kıta V2, Kozmik Anka, Kor Yumurtası, Yıldız-Kâbusu + 5 hat × 3 evre).
+  Anka (+450) ve Yıldız-Kâbusu (+550) ikinci fazları ayrı stat bloğu değil; aynı kayıtta `faz2` bloğu.
+- **Dosya ve dizi:** `data/canavarlar-kadim.json` (Monster biçimi, yeni alan yok; yan tablolar `dex`, `yer`, `ozellikler`, `ekler`, `hatlar`).
+  `data/monsters.json` değişmedi. `loadMonsters()` aynı tembel yüklemede ayrı dizi `kadimMonsters` doldurur, saldırı eklerini `attackRiders`'a
+  ekler; `getMonster` SRD'de yoksa kadim diziye bakar. Game Master seçicisinde yok (SRD listesi 330 kalır); Dungeondex'te var
+  (`buildDex` iki diziyi birleştirir, yan tablolar SRD tablolarıyla aynı biçimde birleşir). Mühür Ruhu bossları için planlanan
+  `bosslar-muhur.json` henüz yok; KATALOG-F-TASARIM §1'in ek alanları (`kaynak`, `sinif`…) burada kullanılmadı (görev: yeni alan yok).
+- **Mücevher hatları (kullanıcı kararı):** Alfa = Safir (thunder), Omega = Yakut (necrotic), Delta = Zümrüt (psychic), Sigma = Altın (radiant),
+  Gamma = Gümüş (force). Nefes türü tek yerde: betikteki `HATLAR.<hat>.hasar` (Omega/Sigma/Gamma `oneri: true`); değiştirip betiği
+  çalıştırmak kaydı, bağışıklığı, nefes adını ve TR/EN açıklamaları günceller. PDF satırlarının sırası (Parlaklık, Nekrotik, Psişik,
+  Gök Gürültüsü, Güç) hatlara türüyle eşlendi; CR'ler PDF sırasıyla (Sigma 15/25 … Gamma 20/30).
+- **Adlar:** İngilizce ad "Jewel Dragon" + Yunan harfli hat (`young-alpha-jewel-dragon`): "Gem Dragon" ve "<taş> Dragon" D&D adı olduğundan
+  kullanılmadı; taş adı yalnız açıklamada ("Alfa hattı (Safir)"). Kraken özelliği "Safir Ejderhası Rezonansı" → Alpha Resonance; Alfa
+  pasifindeki "Far Realm" → "uzay kökenli (Aberration)". Korumalı ad listesi `src/data/katalogF2.test.ts` `PROTECTED`.
+- **Boyut:** Kıta V1 (19 altıgen), V2 ve Yıldız-Kâbusu Gargantuan (motorun en büyüğü 19 altıgen; PDF'in 37 ve 31'i geçerli değil).
+  V2 "5×5+" ile "7×7" çelişkisi: ikisi de 37 altıgen; 37 altıgen yarıçap 3 (genişlik 7) olduğundan **7×7** okundu. Anka "3×3 (7 altıgen)"
+  ve mücevher Yetişkin "Gargantuan 3×3" altıgen sayısına göre **Huge**; Genç Large, Yavru Medium.
+- **0 HP fazları (yaklaşık):** Anka ve Yıldız-Kâbusu'na mevcut Faz 2 bloğu **%5 can eşiğiyle** (Anka 450 geçici can + nefes dolar,
+  Yıldız-Kâbusu 550 geçici can). Süpernova, yumurta ile diriliş ve 2. faz arena değişimleri sığmayan.
+- **Yaklaşık bağlamalar (mevcut mekanik):** nefesler alanlı save saldırısı (Judgment ve Celestial Glide `targets: 'enemies'`), saldırı
+  ekleri (ek zar, Grappled + Restrained, Prone, Blinded/Stunned/Frightened/Paralyzed süreleri, `drainMax`), Legendary Resistance
+  `traits` metninden, efsanevi eylemler `data/efsanevi.json`'a 9 kayıt (puan bedelleri yok: `uses` = puan, pahalı eylem `oncePerTurn`;
+  mücevher Yetişkin'e PDF eylem vermediği için SRD kalıbı Pounce). Ezici Varlık ayrı eylem, alanı 60 ft (türetildi).
+  Ember Wingbeat'e DC 27 DEX kurtarma (türetildi). Büyüsüz fiziksel bağışıklık bağışıklık listesine yazılmadı (motorda karşılığı yok;
+  yazılsa büyülü silahlara da bağışık olurdu).
+- **Türetilen değerler** (SRD 5.2.1 ejderha kalıbı; prospektüste tablo): mücevher Rend, yetenek puanları, hız 40/uçuş 80, DEX/WIS
+  kurtarması, Perception/Stealth, kendi türüne bağışıklık, Recharge 5–6, yarı hasar, Yetişkin LR 3/gün; Yavru evresinin tamamı (CR 6–10,
+  AC = Genç − 2, HP = Genç / 2, 30 ft koni, zar = Genç − 3, DC = 8 + yeterlilik + CON). Kor Yumurtası CR 0, Medium.
+- **Görsel:** bağlama yok; `avatar` boş. Dungeondex görsel eşlemesine 20 satır "yedek" (`yedek:nesne`) eklendi; `scripts/lib/gorsel-envanter.ts`
+  `monsterRows` kadim diziyi de sayar (bu çalışma ağacında `icerik/` olmadığından `npm run dd-gorsel` çalıştırılmadı; satırlar üreticinin
+  biçiminde elle eklendi, `GORSEL-ENVANTER.md` sayıları bir sonraki tam çalıştırmada güncellenir). Dar ekran görüntüsü (375 px, Continent Dragon
+  kartı): `docs/gorev-katalog-f2/dungeondex-continent-dragon-dar.jpg`.
+- **Test değişiklikleri (gerekçe: Dungeondex canavar listesine 20 kadim kayıt eklendi; SRD listesi aynı):**
+  `canavarAciklama.test.ts` SRD listesi (330 / 1318) aynen, kadim liste ayrı (`canavarlar-kadim.json` `ozellikler`) ve sayısal tutarlılık
+  ikisinde; `dungeondex.test.tsx` 330 → 330 + 20, SRD kaydı denetimi kadim dışında; `book.test.tsx` kapak sayacı "330 canavar" → "350 canavar";
+  `gorselEsleme.test.ts` canavar eşlemesi `monsters.length` → `+ kadimMonsters.length`; `galeri.test.tsx` canavar sekmesi 330 → 350. Yeni: `src/data/katalogF2.test.ts` (şema, PDF
+  sayıları, hatlar, LR/efsanevi, TR/EN, korumalı adlar), `src/sim/katalogF2Duman.test.ts` (7 kayıt × 2 tohum, çökme yok).
+## BOSS-GORSEL-1: Mühür Ruhu görselleri — kapandı, görseller F Aşama 2'de bağlandı (2026-11-27; yalnız görünüm, kural ve kayıt sürümü değişmedi)
+
+- **Durum: kapandı.** İş `e5292d66`'da (birlesik'te); savaş jetonu bağlaması F Aşama 2'de (`b9d8eff1`: `scripts/katalog-f-bosslar.mjs` `data/boss-gorsel.json`'dan `gorsel` ve `avatar: "boss/<id>.webp"` yazar), kademe ölçeği jetona MUHUR-OLCEK'te bağlandı (aşağıda). Oturum arşivlendi; eski çalışma kopyasının `e5292d66` öncesi ara sürümü yerel `yedek/boss-gorsel-1-eski` dalında (itilmedi), boş `claude/boss-gorsel-1` dalı silindi.
+- **Görseller:** 30 ham görsel → `public/boss/<kimlik>.webp` (uzun kenar ≤ 512, kırpılmış) + `data/boss-gorsel.json` (dosya, kademe, çizgi, ölçek, zemin, kaynak). Üretici `scripts/boss-gorsel.mjs` (ham `assets-ham/boss`, depo dışı; ham dosyalar ezilmez). Zemin her görselde köşelerden örneklenir (çift doğrusal model: gradyan), macentada min(R, B) − G anahtarı, Cim'in yeşil zemininde renk uzaklığı; yalnız kenar bandında unmix ve renk düzeltmesi (erozyon yok); kopuk parça yalnız kırıntı boyunda ya da zemin tonundaysa silinir. Kontrol `harita/belgeler/BOSS-GORSEL-KONTROL.md`.
+- **Kuvvet çizgisinin adı:** Kongcuk → Kongilla → Kongark (ayrı kayıt aşağıda, "KATALOG-1 F: Kuvvet çizgisinin adı"). Tarihçe: eski kimlikler `darkit`/`darkath`/`darkape` yalnız bu satırda.
+- **Ölçek veride, görsele gömülmez:** Sv.1 0,25, Sv.2 0,6, Sv.3 1 (`olcek`). Dungeondex vitrini aynı dosyayı gösterebilir; Dungeondex arayüzü değişmedi. Ana parçaya veri girmez.
+- **MUHUR-OLCEK (jeton kademe ölçeği; yalnız görünüm, mekanik ve boyut sınıfı aynı):** `olcek` çizginin Sv.3 bossunun jetonuna göredir (`data/boss-gorsel.json` notu: "boss yüksekliğine göre"), yaratığın kendi boyut sınıfına göre değil. Üretici `jetonOlcek` = `token-sizes.json` `scale[<Sv.3 boyutu>]` × `olcek` yazar (Huge boss çizgisinde Sv.1 0,5, Sv.2 1,2; Mirage (Medium) çizgisinde 0,25 ve 0,6; Large Lightaur/Stormer çizgisinde 0,375 ve 0,9). `monsterAvatar` bunu `Avatar.scale`'e koyar, `tokenScale` boyut sınıfı yerine onu kullanır (oyuncu karakteri ırktan kalır); okunabilirlik alt sınırı (`minJetonPx` 18) aynen geçerli. Eski kayıtların jetonunda alan yok, boyut sınıfı ölçeği. Testler `src/data/bosslarMuhur.test.ts`, `src/ui/tokenSize.test.ts`; ekran `harita/belgeler/boss-gorsel-kontrol/jeton-olcek.jpg`.
+## Görev MUHUR-TASI-PROSPEKTUS: Mühür taşları Dungeondex'te bilgi olarak (2026-11-27; mekanik yok, kural ve kayıt sürümü değişmedi)
+
+Bağlam (kullanıcı): Mühür taşı, bir Mühür Ruhu'nun taşa hapsedilmiş hâlidir; hikâyesi Serüven'de. Şimdilik yalnız Dungeondex'te okunur bilgi.
+
+- **Durum:** 30 taş zaten katalog eşyası (`data/items-katalog.json`: 10 `cracked-elemental-stone-<tür>` BOSS#…, 10 `awakened-…`, 10 Sv.3 taşı) ve her biri tam bir Mühür Ruhu'nun ganimeti (`data/bosslar-muhur.json` `ganimet`, 30 ↔ 30). `data/katalog-anlatim.json`'da taş başına bilgi kaydı yoktu (yalnız `on-muhur` bağı ve `esyalar` listeleri); taşı ruhla ilişkilendiren metin de yoktu.
+- **Biçim (karar):** yeni veri dosyası açılmadı; ruh ve kademe tek kaynaktan, `bosslar-muhur.json` `ganimet`/`kademe` (yinelenmez). Paragraf açıklama yolunda yeni tür `muhurTasi` (kimlik = eşya kimliği): TR `data/aciklamalar-tr.json`, EN `scripts/en-aciklama/ceviri.json` `ceviri.muhurTasi` → `data/aciklamalar-en.json` (üreteç `KINDS`'e eklendi). `katalog-anlatim.json` 14 kayıtta kaldı (KATALOG-1 G testi aynen).
+- **Gösterim:** eşya prospektüsünün "Ne işe yarar" bölümünde PDF özetinin altında "Kademe", "Mühür Ruhu" (canavar adı) ve bilgi paragrafı (`src/dungeondex/prospektus/esya.ts` `muhurRuhu`). Mühür Ruhu Dungeondex canavar listesinde olmadığı için bağlantı yok.
+- **Metin (PDF'e sadık):** kademe etiketi ve "nereden bulunur" PDF §4 tablosundan (Sv.1 sandık/elit ganimet/şehir tüccarları, 3× Sv.1 → Sv.2; Sv.2 zindan ara boss'ları ya da 3× Sv.1 dövme; Sv.3 "Kaltakkıran Parçası", yalnız bölge bossu), Sv.3'te §6 girişi (zırh parçalanınca taş bölgeye düşer, bölge bossunu doğurur) ve bölge adı (`on-muhur.baglar.bolge`). "Hapsedilmiştir" cümlesi kullanıcının görev bağlamı (PDF'te yok). PDF'in §6 Faz 1 kimlik cümleleri alınmadı: eski boss tasarımını anlatıyor (ör. lav golemi; bugünkü Cimbombom aslan), yanıltır.
+- **EN:** kademe etiketleri Tier 1 · Cracked Stone / Tier 2 · Awakened Stone / Tier 3 · Boss Stone (Sv.3 için PDF Bölüm 8 "Boss Taşı"; "Kaltakkıran Parçası"nın EN adı yok, öneri). EN paragrafta Kaltakkıran ve bölge adları Türkçe özel ad olarak kalır (`aciklamalarEn.test.ts` `PROPER_NAMES` bunları `on-muhur` bağından okur).
+- **İkon:** 30 taşın hiçbirinin ikonu yok (`public/esya/` yok); hepsi zaten `data/esya-ikonsuz-izin.json`'da (Sv.1, Sv.2, Sv.3 grupları). Yeni ikon istenmedi.
+- **Kayıt açılmayan:** PDF'te her kademe için tek ortak metin var; ayrı ad/kademe yok. YT#… soket "mühür taşları" (ör. `umbral-sigil-stone`) Mühür Ruhu taşı değil, satır almaz.
+- **Üreteç notu:** `node scripts/en-aciklama-uret.mjs` Windows'ta canavar adımında (`srd-canavar-ozellik.mjs` alt süreci, `URL.pathname` yolu) kırılıyor; çıktı yalnız `muhurTasi` farkıyla alındı, canavar dosyaları değişmedi (önceden var olan sorun, bu görevde düzeltilmedi).
+- Testler: `src/dungeondex/prospektus/muhurTasi.test.ts` (30 ↔ 30, TR/EN dolu, kimlik eşlemesi, prospektüs satırları TR/EN, korumalı ad taraması temiz).
+
+## KATALOG-1 F: Kuvvet çizgisinin adı (2026-11-27; kural ve kayıt sürümü değişmedi)
+
+Kullanıcı kararı: Kuvvet çizgisi Kongcuk → Kongilla → Kongark (kimlikler `kongcuk`, `kongilla`, `kongark`; unvan "Kong of the Void" aynı). Tarihçe notu: önceki tasarım kimlikleri bu çizgi için başka adlardı; veri, belge, sim satırları ve testler yeni kimliklere geçirildi (`scripts/katalog-f-bosslar.mjs` yeniden üretir). Zehir bossu Mothraq (`mothraq`).
+## ESYA-IKON-ZEMIN-TEMIZLIK: eşya ikonlarında yeşil, macenta ve pembe zemin/hale temizliği (2026-11-27; yalnız görünüm, kural sürümü değişmedi)
+
+Sorun: bazı `public/esya` ikonlarında (ör. Amulet of Health, Periapt of Health) zincir/halka arası kapalı boşlukta yeşil zemin, kenarda
+sarı-yeşil ya da somon/pembe hale kalıyordu. Ölçüm: ham sayfada bu boşluklar saf zemin değil, altın/beyaz parıltıyla karışmış zemin
+(zemine RGB uzaklığı 58–140); eski delik kuralı (uzaklık < 55) onları tutmuyordu, eski despill (G ≤ max(R, B)) haleyi zeytin-sarı bırakıyordu.
+
+- **Anahtarlama renk bazlı (`scripts/esya-ikon.mjs` `anahtarla`):** taşkın dolguya bağlı olmayan, zemin tonlu kapalı bileşen, piksellerinin
+  %80'i (`boslukEslesme`) dış dolgunun hale renk kümesinde (kanal başına 16'lık kova, kovada ≥ 3 piksel) ise zemindir ve dış hale gibi
+  ayrışır (`kapaliBosluklar`). Kırpım kenarına değen, 6 px'ten küçük ya da kırpımın %20'sinden büyük bileşen değil. Zümrüt, yaprak,
+  zehir yeşili ve pembe/kırmızı taş dış halede olmayan renktedir: kalır (test). Riskli ikon için manifest `boslukKapali` (kapalı),
+  `boslukZorla` (eşik 0: kapalı her zemin tonlu bileşen; yalnız `ring-of-shooting-stars`, yüzük içi gölgeli yeşil), sayfa `boslukEslesme`.
+- **Yeşil kip:** dolgu sınırı 160 → 200 (`yesilUst`; parıltının parlak sarı-yeşil iç halkası), alfa uzaklık rampası ile fark matının
+  (1 − (G − max(R, B)) / (Zg − max(Zr, Zb))) küçüğü.
+- **Güçlü kenar despill'i:** anahtarlı her pikselde ve ona 2 px içindeki yeşil baskın pikselde G → (R + B) / 2 (eskiden yalnız
+  `tamDespill`); 6 px bantta eskisi gibi G ≤ max(R, B); 16 px içinde soluk (doygunluk < 0,35) yeşil baskın piksel de (R + B) / 2
+  (beyaz parıltının nane yeşili halesi). Sonuç: sarı-yeşil hale turuncu-altın ya da beyaz parıltı olur.
+- **Macenta kip:** anahtarlı ve 2 px bant pikselinde ton 290°–25° ve doygunluk ≤ 0,55 ise %75 griye çekilir (`pembeSondur`): beyaz/krem
+  parıltının şeftali-pembe kalıntısı söner; doygun kırmızı ateş parıltısı ve altın değişmez, banttaki olmayan pembe taş dokunulmaz.
+- **Kenar aşındırma:** saydama 1 ve 2 px uzaklıktaki görünen pikselin alfası × 0,35 ve × 0,7 (kaynak ölçeğinde; 256 px'te ≈ 1 px).
+- **Tarama (`scripts/katalog-ikon-kusur.mjs`):** bütün `public/esya` (256 + `kucuk/` 96) ve ayırt tabanları (`assets/esya-taban`),
+  ikonun kaynak sayfasının kipiyle: anahtar kalıntısı (bant dışı opak anahtar rengi bileşeni ≥ 12 px; eşik 40 px, 96 px'te alanla
+  ölçekli) ve kenar halesi (≤ 3 px bantta oran; eşik %10). Yeşil sayfada yalnız yeşil/sarı-yeşil, macentada yalnız macenta/pembe ölçülür
+  (meşru renk alarm vermez); ayırt çıktıları (hasar tonu) taranmaz. Gözle denetlenen meşru içerik manifest `zeminMesru` (gerekçeli;
+  16 kimlik: kırmızı-turuncu ateş/ışık parıltısı, mor asa gövdesi, pembe şişe camı). Rapor `harita/belgeler/KATALOG-IKON-KUSUR.md` sonu.
+  Seçenekler `--klasor`, `--json`, `--yazma-yok`.
+- **Sonuç:** önce kusurlu benzersiz ikon yeşil 115 (kalıntı 24, hale 108), macenta-pembe 27 (hale 27); dosya olarak 226 (256 + 96).
+  Yeniden kesimden sonra kusurlu 0, belirsiz 11 (eşiğin yarısı ile eşik arası). Eski katalog bölümü: kusurlu hücre 94 → 69 (somon 37 → 5;
+  kalan "leylak/pembe" mavi-mor parıltıların eski ölçüsü).
+- **Ham sayfa:** bütün sayfalar mevcut; manifest `duzeltme-09.jpg` bekliyor, yerelde `duzeltme-9.jpg` (eski ⚠). Kullanıcının
+  klasörüne dokunulmadı: yeniden kesim geçici bir kaynak klasöründe `duzeltme-09.jpg` kopyasıyla yapıldı, bu yüzden 6 kayıt eski görsele
+  dönmedi. `katalog-duzeltme-01…07` ertelendiği için yok (beklenen).
+- Kontrol sayfası `docs/sabah/esya-ikon-zemin/index.html` (142 kusurlu ikon, önce/sonra, beyaz/siyah/gri) ve `karsilastirma.png` depoya
+  katılmadı. Testler `src/dungeondex/esyaIkonMacenta.test.ts` (yeşil ve macenta kapalı boşluk, despill, zümrüt/pembe taş, pembe söndürme,
+  aşındırma), `src/dungeondex/katalogIkonKusur.test.ts` (kalıntı ve hale ölçüsü).
+
+## KATALOG-1 F / KATALOG-F0: yarı can fazı (Faz 2) motor kuralı — mekanik donmasına bilinçli istisna (2026-11-26; kural sürümü 107, kayıt sürümü 28)
+
+Kullanıcı kararı (2026-11-26): Serüven öncesi mekanik donmasına **bilinçli istisna** olarak, Mühür Ruhu bosslarının "%50 can Taş Uyanışı" fazı gerçek bir motor kuralı olacak.
+
+- İptal edilen yollar: "Game Master elle uygular", "mevcut efsanevi güçlendirme (`buff`) kullanılır" ve "zayıflık hiç kalkmaz".
+- Kural genel ve veriden okunur: canavar kaydında `faz2` bloğu, eşik varsayılan %50. Kodda boss adıyla koşul yazılmaz. Savaşta bir kez tetiklenir, geri dönmez.
+- Tasarım: `harita/belgeler/KATALOG-F-TASARIM.md` "Faz 2 mekaniği". Kural sürümü 107, kayıt sürümü 28 (yeni olay `phase_changed`).
+- Uygulama ayrı görev KATALOG-F0'da (kullanıcı K12: F0 → BOSS-GORSEL-1 → F Aşama 2). Kodlar:
+  - `src/battle/faz2Surum.ts`, `faz2.ts` (komut sonu kancası)
+  - `reduce.ts` `phase_changed`, `create.ts` kopyası
+  - `areaAttack.ts` `areaScale`, `boss.ts` `legendaryUses`, `ai.ts` aynı alan kaynağı
+  - şema `src/rules/faz2Schema.ts`
+- Sabit saldırı ve hasar eki için yeni alan gerekmedi: `dice.die` ve `hitDie` sabit sayıyı kabul ediyor (`parseDice`).
+- Regresyon: Çöl/Kale/Mağara/Orman 3 tohum, 106 = 107 = MC3 altını. Ana parça 460,93 kB (değişmedi).
+- `g6.test.ts` güncel sürüm beklentisi 104'te kalmıştı (106'da zaten kırmızıydı); 107'ye güncellendi.
+- `mc3.test.ts` kayıt sürümü beklentisi "27 ve üstü" oldu.
+
+## Görev KATALOG-1 G: Kaltakkıran anlatım verisi (2026-11-26; kural sürümü (106) ve kayıt sürümü (27) değişmedi)
+
+Kaynak: "Kaltakkıran'ın Paladin Zırhı ve On Mühür Taşı Sistemi" PDF'i. Yalnız veri: kod, kural ve savaş etkisi yok (K4, K14).
+Yeni dosya `data/katalog-anlatim.json`: 14 anlatım kaydı (`durum: anlatim`, `yer: seruven`): paket girişi, beş temel kural,
+Kaltakkıran (yalnız hikâye paragrafı), Yenilme Anahtarı (+ Bölüm 3B), Kararma Sayacı (artış tablosu + tek satır kural), Kararma
+eşikleri (5 aşama), Psikolojik İhanet (Üstün Varlık Çekimi), Kilit Kırılımı (100 Kararma), taş/soket sistemi (3 kademe tablosu),
+On Mühür (bölge ↔ Sv.3 taşı ↔ bölge bossu), iki final yolu (karşılaştırma tablosu), Yol A, Yol B, sistem özeti (9 motor modülü).
+
+- **Kullanıcı kararları (görev başında soruldu):** boss profilinden yalnız anlatım; kimlik alanı, Kırık Kanat Uyanışı, Çoklu Sınıf
+  Savaş Mimarisi ve Taktik Özet K4 karakter kaydına (MC sonrası). Bölüm 6'dan yalnız giriş paragrafı ve bölge–taş bağı; Faz 1/Faz 2
+  ve stat blokları H'ye. Bağdaki boss adları nihai adlar (sınıf **Mühür Ruhu / Seal Spirit**; Cimbombom (Sv.2 Cimbom, Sv.1 Cim), Wolfgang, Stormer, Gongar,
+  Hydraxe, Mothraq, Lightaur, Cerbones, Mirage, Kongark; unvanlar verildiği gibi), PDF adı yalnız `eskiAd`. Veri yeri planın
+  `aciklamalar-tr.json`'u değil ayrı dosya (o dosya SRD kimliğine bağlı, kısa/tek satır testli ve ana parçada). EN: metin yalnız
+  TR; ad Bölüm 8 modül kimliğinden (Corruption Track, Bond Sacrifice Ledger…), modülü olmayanda öneri (`enAdOneri: true`).
+  Işıltı taşı TR adı **Güneş Parçası (Işıltı)** (eşya kaydında `eskiTr: "Kör Güneş Parçası (Işıltı)"`; kimlik ve EN ad aynı).
+  Zehir bossunun adı telif nedeniyle **Mothraq** (kullanıcı düzeltmesi); "Kong" adının tescil riski kullanıcıya söylendi, aynen kaldı.
+- **Metin birebir:** paragraf, madde ve tablo hücreleri `pdftotext` ham ve `-table` çıktısından betikle kesildi; bağımsız denetim
+  172 metnin 147'sini ham metinde aynen, 20 tablo hücresini sıralı sözcük olarak buldu; 5 başlık üst üste basılı olduğu için altlıktan
+  ve harf kümesinden (7. bölüm başlığı). Oturum betikleri depoya girmedi.
+- **Tembel:** uygulama dosyayı içe aktarmıyor (Serüven/Dungeondex gösterimi ayrı iş); ana parça 459,74 kB (105 tabanında).
+- Testler: `src/battle/katalogG.test.ts` (kimlik, sayı, Kararma tablosunun tek satır kuralıyla tutarlılığı, bağın eşya kayıtlarıyla
+  eşleşmesi, eski boss adının yalnız `eskiAd`'da olması, Yol A ↔ Koruyucu Ejderha Mührü).
+
+## Görev SRD-TAMAMLAMA-2: kısa dinlenmede zar türü seçimi; feat seviye ön koşulu karakter seviyesiyle (2026-11-26; kural sürümü 106 ve kayıt sürümleri değişmedi)
+
+Kaynak `harita/belgeler/MC-SRD-DENETIM.md` satır 6 ve 32 (ikisi de "doğru" oldu). İkisi de savaş dışı: savaş durumu ve olaylar
+değişmedi (feat'ler savaşa yine `sheetFeats`'ten girer, geçerlilik denetimi yok), kural sürümü 106, savaş kaydı 27, karakter kaydı 4.
+
+- **Kısa dinlenme** (SRD 5.2.1 s. 25 "track them separately", s. 187): `shortRestStatus` isteğe bağlı `byDie` (zar türü → adet;
+  her tür kalanına kırpılır, büyük zar önce atılır), `hitDiceLeftBy` (yalnız birden çok zar türü olan çoklu sınıfta; tek sınıf ve
+  Fighter/Paladin gibi tek türde null), `defaultDiePlan` (öneri = eski davranış, büyük zardan). Karakterlerim `RestPanel`: o
+  karakterlerde tek sayaç yerine tür başına sayaç (başlangıç 1 zar büyük zardan: tek tıkla eskisi gibi). Game Master kurulumunda
+  kısa dinlenme yok (toplu uzun dinlenme); Serüven/yolculuk kısa dinlenme komutu (`short_rest.dice`) değişmedi, tür yine büyük zardan
+  (komut biçimi ve replay korunur; ayrı iş).
+- **Feat ön koşulu** (SRD "Level N+" karakter seviyesi): `prereqLevelAt(slot, ctx)` = çoklu sınıfta `ctx.charLevel` (toplam
+  karakter seviyesi; kayıtta seviye alma sırası olmadığından bugünkü toplam, kullanıcı kararı), tek sınıfta yuvanın seviyesi (eskisi
+  gibi; Fighter 20'nin 4. seviye yuvasına Epic Boon girmez). ASI yuvası SRD "another feat of your choice for which you qualify":
+  seviye ön koşulu tutan Epic Boon da (çoklu sınıfta toplam 19+; tek sınıfta ASI yuvaları 19'un altında). Ortak bağlam
+  `sheetFeatCtx(sheet, scores)`: oluşturucunun feat listesi ve ASI yuvaları (`Builder.tsx`) ile sorun denetimi (`builder.ts`
+  `advancementProblems`). SRD 5.2.1 feat'lerinde sınıf seviyesi ön koşulu yok (yalnız özellik: Spellcasting, Fighting Style).
+- Dokunulmayanlar (kararlı): AC en yüksek otomatik (K8), ön koşulun alındığı andaki puanla denetlenmemesi, sonraki tur DC'si / YZ Pact.
+- **Test.** `src/rules/srdTamamlama2.test.ts` (11: tür seçimi yalnız çoklu zar türünde, öneri = eski, küçük zar seçimi ve kırpma,
+  tek sınıfta `byDie` yok sayılır, türsüz eski harcanmış zar, `RestPanel` çizimi; feat: sınanan seviye toplam/yuva, toplam 20'de geç
+  ASI yuvasına Epic Boon, toplam 18'de red, tek sınıf Fighter 20 değişmedi, sorun denetimi; eski kayıt: sürüm 3 tek sınıflı ve sürüm 4
+  çoklu sınıflı karakter yüklenir ve dinlenir). MC2'nin 362 durumluk tek sınıf altını değişmeden geçti.
+- `src/battle/te99.test.ts` "içecek/yağ etkisi" sayısı 44 → 50 (gerekçe: KATALOG-1 E 6 `use.kind: effect` eşyası ekledi; test tabanda
+  zaten kırıktı, 50 eşyanın hepsi döngüden geçiyor).
+
+## Görev SRD-TAMAMLAMA-1: çoklu sınıf SRD denetimi ve küçük SRD düzeltmeleri (2026-11-26; kural sürümü 106, savaş kaydı değişmedi: 27)
+
+**Taban.** `origin/birlesik` `689cd8b4` (kural 105, savaş kaydı 27). Yeni mekanik yok; yalnız SRD 5.2.1 uyumu.
+
+**Aşama A (belge).** `harita/belgeler/MC-SRD-DENETIM.md`: SRD s. 24–26 ve 12 sınıfın "As a Multiclass Character" kutusu, MC1–MC7
+uygulamasıyla madde madde (35 satır: doğru 25, kısmi 6, eksik 0, doğrulanamadı 2, ev kuralı 2). Kesin davranış sapması yok;
+kısmiler (kısa dinlenmede zar türü seçimi, feat ön koşulu sınıf seviyesiyle, ön koşul son puanla, AC otomatik en yüksek, sonraki
+turlarda büyü DC'si, YZ Pact) seviye alma sırası, arayüz ya da önceki kararlara bağlı; tek yerde veriyle çözülmediği için Aşama B'ye
+alınmadı, kullanıcı kararına bırakıldı.
+
+**Aşama B (kural sürümü 106; `src/battle/srd106Surum.ts` `SRD106_VERSION`, `srd106On`; 105 ve altı aynen).**
+- **Preserve Life** (s. 38 "Choose Bloodied creatures … and divide those Hit Points among them"): aday her taraftan Bloodied
+  yaratık (sivil dahil, kaybolan çağrı hariç; 105'te yalnız dost taraf), sıra KARAR104'teki gibi sorulur, ardından yaratık başına
+  miktar (`askChoice`; seçenekler `preserveAmountOptions`: 12'ye dek her değer, üstünde 5'in katları ve üst sınır). Öneri ve
+  "seçme" cevabı üst sınır = eski otomatik dağıtım; öneri sırası yalnız dostlar. Kancasız Rng'de (YZ, sim) 106 = 105. Yalnız
+  düşman Bloodied iken de kullanılabilir (oyuncu seçimi).
+- **Land's Aid** (s. 46): iyileşecek yaratığın adayları ve canı bu eylemin hasarından sonraki durumdan (`applyEvents`); hasarla
+  ölen aday değil. 105'te aynı yaratık hem save atıp hem iyileşirse iyileşme eylem öncesi candan hesaplanıp hasarı siliyordu.
+  Varsayılan öneride (düşman save, dost iyileşir) değişiklik yok.
+- **Elixir of Health / Potion of Vitality** (s. 220, 236): `use.effect.cureOnCast` eşya yolunda da hemen kalkar
+  (`condition_changed`; büyü yolundaki `cureOnCast` gibi), yeni veri alanı `use.cureExhaustion` (Potion of Vitality) bütün
+  Exhaustion'ı kaldırır (`exhaustion_changed` 0). Yalnız `cureOnCast` taşıyan 1 turluk boş etki artık eklenmez. Durum listeleri
+  SRD metniyle doğrulandı: Elixir Blinded, Deafened, Paralyzed, Poisoned (+ "magical contagions": oyunda hastalık etkisi yok);
+  Vitality Poisoned + Exhaustion (24 saat HP zarı en yüksek: savaş dışı). Veri `data/items-srd.json` ve üretici
+  `scripts/k19-esyalar.py` birlikte. Yeni olay türü yok: savaş kaydı 27 kaldı.
+- Not: KATALOG-1 `strong-will-draught` (özgün) "durumlar anında kalkar" metni için artık `cureOnCast` verisi yeterli; SRD dışı
+  olduğundan bu görevde eklenmedi.
+
+**Test.** `src/battle/srd106.test.ts` (13: Preserve Life seçenekleri, 106 = 105 kancasız, miktar seçimi ve havuz paylaşımı, "seçme"
+üst sınır, 105'te miktar sorusu yok, Bloodied düşman, yalnız düşman Bloodied; Land's Aid 106 = 105 kancasız, aynı yaratık 105/106,
+tam canlı yaratık hasardan sonra aday; Elixir, Vitality ve dosta içirme 105/106, replay). `src/battle/ruleVersion.test.ts` güncel
+sürüm beklentisi 104 → 106 (gerekçe: test tabanda 105'te zaten kırıktı; sürüm artışının kendisi).
+
+**Regresyon.** `src/sim/srd106Regresyon.test.ts` (MC3 altını `mc3-altin.json`): 75 tek sınıflı savaşçı 106'da altınla aynı; 3 tohum
+Çöl/Kale/Mağara/Orman imzası 105 = altın ve 106 = altın (col `e8d6fb4912c2`, kale `da5306270263`, mağara `ff5e77e70717`, orman
+`84ae57801ea5`). Ana parça 459,74 kB (sınır 465).
+## Görev KATALOG-1 E: 45 özgün tüketilebilir (2026-11-26; kural sürümü ve kayıt sürümü değişmedi)
+
+Kaynak: Savaş Donanımları ve Tüketilebilirler Kataloğu #1–45 (`TK#`: 12 bomba/küre, 12 özel ok, 9 kaplama/zehir, 6 iksir, 5 eliksir,
+1 çay). Taban `origin/birlesik` `d565ab84` (kural 105, savaş kaydı 27). Kimlikler envanter önerisiyle aynı (EN-AD'dan kebab-case).
+
+- **Kullanıcı kararları (görev başında soruldu):** plan E satırında O7'yi (fırlatma/kaplama şeması, kural sürümü) sayıyor, 7. bölümün
+  son paragrafı O7'yi KATALOG-2'ye bırakıyordu → **O7 KATALOG-2'de**. Görev metni "O8'e göre kayıt alanı" diyordu, K12 "özel oklar ve
+  eliksirler yalnız veri" → **K12 geçerli**, O8 yapılmadı. Sonuç: savaş kodu, kural sürümü (105) ve kayıt sürümü (27) değişmedi.
+- **Metin birebir:** PDF `pdftotext -table` kipinde iki sütunlu tablo olarak okundu (ham ve `-layout` kipinde 20 parçada bölüm etiketleri
+  kayıyordu); 45 parçanın yedi bölümü de ham PDF metninde aynen geçiyor (betikle denetlendi). Güç olarak tek satır: "Nasıl kullanılır"
+  (tüketilebilirin mekaniği); "Ne işe yarar" `ozet`, riskler, kimler. Bombalarda `menzil` başlıktan; "Etken içerik" ve "Oyundaki durum"
+  A–D gibi kayda girmedi.
+- **Savaşa bağlananlar** (mevcut `use` yolları; hepsi `kismi`, eksik kısım notta): Ayaz Kaplama Yağı (`coat` +1d4 soğuk 5 tur; save'li
+  −10 ft hız ve su dondurma yok), Fiziksel/Büyü Zırhı İksiri (12 geçici can; "geçici can sürdükçe" −2 B/P/S ve büyü kurtarma avantajı
+  yok), Çevik Savuşturma (2 tur `attackedDis` + `noProvoke`; Dodge'un hız 0/Blinded koşulu bu etkide yok), Taş Deri (20 geçici can,
+  B/P/S direnci, Poisoned/Stunned bağışıklığı, yarı hız; Burning durum değil), Sağlam İrade (3 tur Frightened/Charmed/Blinded
+  bağışıklığı + 10 geçici can; anında temizleme yok), Zümrüt Çay (2 tur `extraBonus` 1 + 10 ft; serbest içme yok, bonus eylem harcar).
+  Ortak sapma: `use.effect` geçici canı kalıcı verir, "N tur boyunca" geçici can süre sonunda bitmez.
+- **Planlı (38):** 12 bomba (`use.throw` tek hedefe save, `radiusFt` motorda okunmuyor: alan, yüzey, çekme, süreli durum O7), 12 özel ok
+  (K12), 8 kaplama (Keskin Nişan Yağı: yalnız o silahın saldırısına +2 yolu yok; diğerleri isabet sonrası save'li etki), Melek Uykusu
+  (savaş içi kısa dinlenme), 5 eliksir (K12/O8). Bütünüyle çalışan parça yok.
+- **Bulgu (düzeltilmedi, kapsam dışı):** eşya `use.effect` içindeki `cureOnCast` yalnız büyü yolunda işleniyor (`spells.ts`); SRD
+  Elixir of Health ve Potion of Vitality'nin durum temizlemesi savaşta çalışmıyor. KATALOG-2 ya da ayrı görev.
+- Testler: eşya 721 → 766, görsel eşleme 771 → 816 (45 parçanın ikonu `public/esya/`'da zaten vardı, `kaynak: ikon`);
+  `src/battle/katalogE.test.ts`. Kanca listesi `KATALOG-1-KANCA-LISTESI.md` E bölümleriyle (7 kısmen, 38 planlı).
+## Görev MC7: çoklu sınıf simülasyon partisi `mc-karma` ve ilk denge ölçümü (2026-11-26; kural ve kayıt sürümü değişmedi)
+
+- **Parti planın MC7 satırındaki gibi** (`harita/belgeler/MULTICLASS-PLAN.md`): 4 kişi, Kaya Fighter (Champion) / Wizard,
+  Sena Paladin (Oath of Devotion) / Warlock, Ilgaz Rogue (Thief) / Ranger, Deniz Cleric (Life Domain) / Monk. 5. seviyede ilk sınıf
+  3 / ikinci 2, 9. seviyede 5 / 4 (ilk sınıf Extra Attack ya da 5. seviye özelliğini alır, ikinci sınıf 4. seviye ASI'sini ve 3.
+  seviye alt sınıfını). Standart dizi, ön koşullar karşılanır (s. 24), geçmişsiz (eski sim üyeleri gibi), köken feat'i var.
+- **Veri biçimi:** `data/sim-partiler.json` üyede `sheet.classes`; 9. seviye `levels.9` içinde `classes` dahil bütün seçimler.
+  `src/sim/balance.ts` `memberAt`: çoklu sınıflı üye yalnız verisi olan seviyede kurulur (5 ve 9); kesme yok (veri eksiksiz yazılır),
+  başka seviye istenirse hata. Tek sınıflı üyelerin yolu aynı.
+- **Eksiksizlik testi sınıf başına** (`src/sim/balance.test.ts`): ön koşul ve yetkinlik sorunları (`mcImpl().problems`), büyü bağı
+  ve sayısı (`spellProblems`), yuva sorunları; her sınıfın yuvası (Fighting Style, 4. seviye ASI) dolu; alt sınıf seviyesine gelen her
+  sınıfta alt sınıf; sınıf başına cantrip ve hazır büyü tablo kadar (her zaman hazırlar hariç), Warlock Invocation tablo kadar;
+  savaşçıda sınıf seviyeleri. Sena'nın Protection from Evil and Good'u iki listede, `spellClass` ile Warlock'a bağlı.
+- **Tek sınıf altınları:** MC2 ve MC3 "eski = yeni" özetleri tek sınıflı sim üyelerini sayar; çoklu sınıflı üyeler dışarıda (anahtar
+  sayısı aynı kaldı). MC3 3 tohumluk imza aynı.
+- **Ölçüm** (`harita/belgeler/DENGE.md` "Görev MC7"): 100 tohum, Çöl/Kale/Mağara/Orman. 5. seviye %2/%0/%13/%0, 9. seviye
+  %33/%2/%4/%1; sekiz satırın hepsi aralık dışı (aşağı). Düzeltme denemesi yapılmadı. 5. seviyede listeler 5 kişilik partiye göre
+  olduğundan boyut etkisi ayrılamıyor; 9. seviyede aynı listelerle tek sınıflı 4 kişilik partiler belirgin biçimde daha güçlü
+  (bölünmüş sınıflarda büyü düzeyi ve 9. seviye özellikleri yok). Tanı sayımında hata belirtisi yok. Yapay zekâ karar süresi normal.
+
+## Görev MC6: çoklu sınıflı karakterin jetonu (2026-11-26; kural ve kayıt sürümü değişmedi)
+
+- **Görünüm sınıfı planın K11'i** (varsayılan seçilmedi, planda yazılıydı): en yüksek seviyeli sınıf, eşitlikte ilk sınıf.
+  Tek yardımcı `src/battle/avatar.ts` `lookSheet`: tek sınıflı sayfayı aynen döner (aynı nesne), çoklu sınıfta `classId`,
+  `subclassId`, `level` görünüm sınıfınınki. `sheetAvatar` bununla çalışır; jetonun bütün yolları (karakter listesi, kâğıt,
+  oluşturucu, savaş `combatantFromSheet`, galeri) `sheetAvatar`'dan geçtiği için başka yere dokunulmadı.
+- **Eşikler görünüm sınıfının seviyesiyle:** Gariban (seviye < 3) ve alt sınıf jetonu, alt sınıfın ikinci formu (`formlar.esik`),
+  alt sınıf kanadı (`hasSubclassWing`) ve rozet etiketi (`CLASS_LABEL`). Örn. Fighter 2 / Wizard 1 (toplam 3) Gariban'da kalır;
+  Fighter 3 (Champion) / Wizard 4 (Evocation) Evocation jetonunu alır.
+- **Irka bağlı görünüm karakter seviyesiyle** (`look.level` toplam): Celestial uyanışı ve soy kanadının seviye eşiği sınıfa değil
+  karaktere bağlı.
+- **Mahkûm kıyafeti** (`prisonerOutfit`) sınıftan bağımsız (kostüm sınıfı veride); değişmedi. Özel avatar her şeyin önünde.
+- Oluşturucunun sınıf küçük resmi önyüklemesi çoklu sınıflı sayfada da sınıf başına (`classes` düşürülerek).
+- **Test** `src/battle/mc6Jeton.test.ts`: 9216 tek sınıflı jeton (ırk/soy × sınıf × cinsiyet × seviye 1/3/5/20 × alt sınıfsız/ilk
+  alt sınıf) MC6 öncesiyle aynı (özet `a2de287d`, `src/battle/mc6Ozet.ts`, `scripts/mc6-jeton-ozet.ts`), K11 seçimi, eşitlik,
+  Gariban eşiği, alt sınıf jetonu, Celestial seviyesi, özel avatar. Ana parça 459,74 kB.
+
+## Görev MC5: oluşturucudan çoklu sınıflı karakter; etiketler; Serüven seviye atlama (2026-11-26; kural ve kayıt sürümü değişmedi)
+
+**Birleştirme.** Başlarken `origin/birlesik` `304bcb60` (KARAR104-KALAN; kural 104, kayıt 26) merge edildi. Çakışma: `CLAUDE.md`
+kural sürümü satırı (105 MC3/MC4 + birlesik'in genişleyen 104 metni birlikte) ve `characterRest.ts` içe aktarma (`rollDice`).
+Sürümler aynı: kural 105, savaş kaydı 27. KARAR104-KALAN 104'ün davranışını değiştirdiği için MC3 altın imzası (taban
+`a50fd8ed`) artık tutmadı (3 tohum Çöl `94495b88faea` → `e8d6fb4912c2`); altın yeni tabanda (`304bcb60`) yeniden üretildi.
+
+**Sınıf sayısı sınırı (kullanıcı kararı 2026-11-26, K4'ün yinelenmesi).** Sınır zaten vardı: `MAX_CLASSES = 3`
+(`src/app/limits.ts`, Görev MC1); kural tarafında `multiclassProblems` (`cok`) ve `addClassProblems`, oluşturucu sorunu
+`characterIssues` ("En çok 3 sınıf olabilir (N seçili)."). MC5 arayüzü ekledi: 3 sınıfta "Sınıf ekle" seçicisi kapalı ve altında
+"En çok 3 sınıf alınabilir." (TR/EN). Toplam seviye `LEVEL_CAP` (20) sınırı zaten vardı (`toplam`); dokunulmadı, seçicide
+sınırı aşan sınıf soluk. Eski kayıtta 3'ten fazla sınıflı karakter açılır, türetilir, savaşa girer; yalnız Özet'te uyarı.
+
+**Oluşturucu (`src/screens/builder/Multiclass.tsx`, `Builder.tsx`).** Yeni karakter tek sınıfla başlar (akış aynı). Sınıf
+adımında "Sınıflar" paneli: "Sınıf ekle" (yeni sınıf 1. seviye; zaten olan, ön koşulu tutmayan ya da toplam 20'yi aşan sınıf
+soluk ve nedeni yazılı: "ön koşul: CHA en az 13"), çoklu sınıfta sınıf başına seviye ve alt sınıf (o sınıfın alt sınıf
+seviyesinden), ek sınıfın ilk seviye becerisi (Bard serbest, Ranger/Rogue sınıf listesinden) ve Bard çalgısı, sınıf çıkarma
+(tek sınıfa dönünce `classes` silinir: kayıt eskisiyle aynı). Çoklu sınıfta kimlik adımında seviye seçicisi yerine toplam,
+sınıf kartları gizli (ilk sınıf panelden), özellikler sınıf başına kendi seviyesiyle; seviye yuvaları sınıf başına
+(`sheetAdvancementSlots`, yeni seçimde `Advancement.classId`, sınıfsız eski seçim ilk sınıfın); büyü adımı sınıf başına bölüm
+(her bölüm o sınıfın tek sınıflı büyü adımı; seçilen büyü o sınıfa bağlanır `spellClass`, başka sınıftan seçilmişse taşınır).
+Ek sınıf becerisi yetkinliğe yazılır (`stats.ts` `subclassSkills`; çoklu sınıfta her sınıfın alt sınıf becerileri de kendi
+seviyesiyle). Plan "Yeni seviye: [sınıf ▾]" diyordu; sınıf başına seviye seçicisi aynı işi görür ve geri almayı kolaylaştırır.
+
+**Etiketler (`src/ui/classLabel.ts`).** Karakter kartı, Game Master ve oda listeleri, Özet ve karakter kâğıdı "Fighter 3 · Wizard 2";
+tek sınıfta eskisi gibi. Kâğıtta özellikler sınıf başına. MC4 kalanı: iki Channel Divinity havuzu sınıf etiketiyle
+("Channel Divinity (Paladin)"; kaynak çipi, durum satırı, dinlenme, günlük).
+
+**Serüven (K12).** `level_up` isteğe bağlı `classOf` (üye → sınıf); olay `seruven_leveled.classOf` taşır (replay güvenli).
+Çoklu sınıflı üye seviyeyi mevcut sınıflarından birinde alır (varsayılan ilk sınıfı; seviye atla düğmesinin yanında üye başına
+seçici); tek sınıflılar eskisi gibi. Yan (yeni) sınıf yalnız kutsal ayna yanında: koşulun girişi `yanSinifAcik` (ayna yok: kapalı,
+komut reddedilir).
+
+**Test.** `src/screens/mc5.test.tsx` (13: sabit 3, 3 sınıf kurulur, 4. sınıf kuralda ve arayüzde reddedilir, eski 4 sınıflı kayıt
+açılır/türetilir/savaşa girer ve uyarı, tek sınıf değişmez, sınıf çıkarma tek sınıfa katlanır, ön koşul nedeni, etiketler,
+Channel Divinity etiketi, ek beceri, büyü adımı, Serüven varsayılan/seçilen sınıf ve yan sınıf reddi). İlgili 43 test dosyası
+(317 test) geçti.
+
+**Paket.** Ana parça 459,21 kB (onaylı sınır 465; MC4'te 457,19). Panel stili `styles.css` (`.mc-panel`).
+
+**100 tohum hızlı regresyon (tek sınıflı standart parti, 5. seviye).** Birleşik ağaçta 104 ve 105 imzaları Çöl/Kale/Mağara/Orman'da
+birebir aynı ve yeni taban (`304bcb60`) 104 ile eşit: col `f607c1cb6866`, kale `1b329e2153bf`, mağara `70a19db3d4e6`, orman
+`f9ad38d667b0`. `a50fd8ed` tabanına göre dördü de değişti (KARAR104-KALAN'ın 104 davranışı; MC'yle ilgisi yok). Tarayıcı
+kontrolleri: check:harita 92/92, check:ses 15/15.
+
+**İkinci birleştirme (MC5 sonu).** `origin/birlesik` bu arada `729b3690`'a ilerledi (KATALOG-1 eşyaları ve ikonları,
+OYUNCU-HEDEF-DOST; kural ve kayıt sürümü değişmedi). MC dalına merge edildi; çakışmalar: `CLAUDE.md` (kural sürümü satırı +
+yeni OYUNCU-HEDEF-DOST maddesi), `src/data/index.ts` (tembel yükleme listesi: `items-katalog.json` ve `mcImpl` birlikte),
+`src/rules/stats.ts` (KATALOG-1 eşya zırhsız tabanı `unarmoredBase` ile MC2'nin en yüksek Unarmored Defense'i birlikte: çoklu
+sınıfta `mv.ud`). Altın testleri, MC1–MC5 ve KATALOG testleri geçti (14 dosya, 119 test); ana parça 459,58 kB; check:harita
+92/92, check:ses 15/15. Ardından MC dalı `birlesik`'e ileri sarıldı (force yok).
+
+## Görev MC4: çoklu sınıflı savaşçı sınıf başına; savaşta ve dinlenmede sınıf seviyesi (2026-11-26; kural sürümü 105, savaş kaydı 27)
+
+**Sürüm numaraları.** Başlarken `origin/birlesik` `a50fd8ed`'de (yeni commit yok; kural 104 KARAR104, kayıt 26). 105 MC3'le MC
+dalında, henüz yayımlanmadı ve birlesik'te başka iş 105'i almadı: MC4 de **105**'te (plan: "MC3'ün sürümü, araya başka sürüm
+girerse kendi sürümü"). Savaş kaydı **27** (MC3) MC4'ün olay ekini de taşır: `hit_die_spent.die` (isteğe bağlı; eski kayıt aynı
+okunur). Tek sınıflı savaşçı ve 104 ve altı değişmedi (104'te çoklu sınıflı sayfa MC öncesi gibi kurulur, `classLevels` yok).
+
+**Kurulum (`combatantFromSheet`, 105+ çoklu sınıf; `src/rules/mcImpl.ts`).** SRD 5.2.1 s. 25: sınıf özellikleri o sınıfın
+seviyesiyle.
+- Sınıf kiti her sınıfın kendi seviyesiyle çağrılır, birleştirilir (`kit`, `mergeKit`): Extra Attack yığılmaz (en yüksek; Fighter'ın
+  Two/Three Extra Attacks'ı kendi değeri), Sneak Attack, kaynaklar, eylemler, tepkiler, Martial Arts, Rage, Metamagic… kendi
+  sınıfının seviyesinden. Thirsting Blade Extra Attack varken ek saldırı vermez (`pactAttacks` yalnız `inv.attacks` > kitin
+  saldırı sayısıysa; SRD s. 25).
+- Invocation, Invocation veren sınıfın seviyesiyle (`invocations`); Pact silahı ve Martial Arts zarı silah seçeneklerinde de
+  (`weapons.ts`); silah yetkinliği MC2'nin sayfa yetkinliği (`sheetWeaponProficient`).
+- Kaynaklar sınıf başına (`resources`): sınıf kaynağı o sınıfın seviyesiyle; yetkinlik bonusuyla sayılan kaynak (Karadul) toplam
+  seviyeyle; tür/soy kaynağı karakter seviyesiyle. Karakter durumu aynı işlevden (`fullStatus`).
+- **K6** (Channel Divinity sınıfa özgü havuz): birden çok sınıfın verdiği kaynak (yalnız Channel Divinity: Cleric + Paladin)
+  sınıf ekli kimlikle ayrı havuz, `channelDivinity@cleric` / `channelDivinity@paladin` (`renames`); o sınıfın özellikleri kendi
+  havuzundan harcar (`renameKit`). Tanım, ad ve ikon sınıfsız kimlikten (`resourceDef`, `featureName`, `resourceIconOf`).
+  Çakışma yoksa kimlik sınıfsız kalır (Cleric + Fighter: `channelDivinity`). Tek sınıftan çoklu sınıfa geçen kayıtta sınıfsız
+  kimliğin durumu ilk sınıfın havuzu sayılır (`currentStatus`).
+- **K5** (Weapon Mastery, SRD'de açık değil): tek havuz, hak sınıfların en yükseği; menzilli silah, yakın dövüş kısıtı olmayan bir
+  hak veren sınıf varsa seçilebilir (`mergeKit`; `masteryRight` oluşturucu sorunlarında da). Uzun dinlenme değişim sayısı en yüksek
+  hakkı veren sınıfınki.
+- Sınıf görünümünden (`views`: ilk sınıf alanları o sınıfa çekilmiş sayfa): Mystic Arcanum ve kitaptan seçimler (`minClassLevel`
+  o sınıfın seviyesiyle), Ritual Adept, imza ve Karadul özellikleri, paket torbası (birden çok paket alt sınıfının torbası
+  birleşir), imza alt sınıfı.
+- Savaşçıda `classLevels` (sınıf ve alt sınıf kimliği → o sınıfın seviyesi; imza eski kimliği de). Alet yetkinliği ilk sınıfın +
+  sonrakilerin `ek.alet`'i (Rogue: Thieves' Tools). Innate Sorcery'nin "Sorcerer büyüleri": büyünün sınıf bağı (MC3) Innate
+  Sorcery'yi veren sınıfsa.
+- Lifedrinker HP zarı havuzu zar türü başına (`hitDice.pool`, `battleHitDice`; türü kayıtlı olmayan harcanmışlar büyük zardan),
+  harcama kalanların en büyüğünden (`hit_die_spent.die`), savaş sonu `hitDiceSpentBy`'a yazılır (`spentFromPool`). MC2/MC3'te
+  `applyBattleResult` çoklu sınıfın `hitDiceSpentBy`'ını düşürüyordu; artık taşınır.
+
+**Savaşta sınıf seviyesi (`src/battle/classLevel.ts`: `levelIn`, `featureLevel`, `resourceLevel`).** Sınıf, özellik ya da kaynak
+anahtarının önekinden (kodda sınıf adıyla koşul yok); tek sınıflı savaşçıda ve canavarda `level`. Second Wind, Indomitable (save ve
+ölüm save'i), Wild Shape (biçim sınırları, geçici HP), Land's Aid, Divine Spark, Preserve Life, Uncanny Metabolism, Relentless Rage,
+Brutal Strike (17), Font of Magic slot yaratma eşiği, Aura of Protection/Courage/Devotion ve Smite of Protection yarıçapı (18), Dark
+One's Blessing, Deflect Attacks, imza (`imzaLevel`), Karadul, paket `$lvl`/`$lvlYari`/`$lvl2`, seviye tabloları ve uçuş
+(`paketLevel`). Karakter seviyesinde kalanlar (SRD'ye göre doğru): cantrip ölçeklenmesi, Dragonborn nefesi, tür/soy özellikleri,
+Polymorph sınırı, yetkinlik bonusu.
+
+**Dinlenmede sınıf seviyesi (`characterRest.ts` `resourceClassLevel`).** Arcane Recovery (Wizard), Natural Recovery (Druid) bütçesi
+ve seçenekleri, Sorcerous Restoration, Font of Magic slot eşiği, kısa dinlenme `shortFrom` eşiği (`rechargeResources` `levelOf`),
+Tireless ve Eldritch Master her sınıfın özelliğinden; Magical Cunning ayrı Pact havuzu varsa onu doldurur.
+
+**⚠ Yaklaşık / kalan.** Paket ilkelinin sınıf kaynağı başvurusu `channelDivinity` Cleric + Paladin'de sınıfsız kimliği arar (havuz
+yok; paketlerde böyle başvuru yok). İki imza alt sınıfında yalnız ilki; iki paket alt sınıfında torba birleşir ama `altSinif` ilki
+(ikincinin `$lvl`'ı ilkinin sınıf seviyesi). Paket bineğinin `minSeviye`'si karakter seviyesi. Arayüzde iki Channel Divinity aynı
+adla görünür (sınıf etiketi MC5). Kalkanla/zırhla ilgili MC2 kuralları aynen.
+
+**Test.** `src/battle/mc4.test.ts` (14: Rogue 1 / Fighter 4 Sneak Attack 1d6 ve Fighter kaynakları, Extra Attack yığılmaz, 104
+kapısı, Thirsting Blade iki durum, K6 savaşçı/durum/eski kayıt/çakışmasız, K5 iki durum, yardımcılar, Arcane Recovery, Sorcerous
+Restoration, Lifedrinker havuzu ve durum aktarımı). MC2'nin 362 durumluk altını ve MC3 altınları (tek sınıflı savaşçılar 104 = 105,
+26/25 sürümlü kayıtlar, 3 tohum imzası) değişmeden geçti. İlgili 62 test dosyası (682 test) geçti.
+
+**100 tohum hızlı regresyon (tek sınıflı standart parti, 5. seviye).** Yeni kodda 104 ve 105 imzaları Çöl/Kale/Mağara/Orman'da
+birebir aynı ve MC3 altınının tabanıyla (`a50fd8ed`, 104) eşit: col `a2c8ab4ab4e4`, kale `37f46869188f`, mağara `f76f0164847e`,
+orman `d2cc7015ae54` (`scripts/mc3-imza.ts`, sürüm başına ≈ 34 dk). Ana parça 457,19 kB (onaylı sınır 465).
+
+## Görev MC3-BIRLESTIR: KARAR104'ün (birlesik `a50fd8ed`) MC dalına birleşmesi (2026-11-26; kural sürümü 105, savaş kaydı 27)
+
+**Sürüm numaraları.** `origin/birlesik` `a50fd8ed` (KARAR104 kodu, ESYA-IKON-AYIRT, KARAR104 kapanış belgeleri) merge edildi
+(rebase yok). Kural sürümü: **104 KARAR104**, **105 MC3**; `data/kural-surumu.json` `surum` 105, not satırı ikisini birlikte
+anlatır (105 MC3, ardından 104 KARAR104). Savaş kaydı: **26 KARAR104** (`zone_stage`), **27 MC3** (`slot_spent.pact`);
+`SAVE_VERSION` 27, `LOADABLE_VERSIONS` 3–27. Kayıt sürümünü sınayan testler (`statusFx`, `areaView`, `s1`, `g1`, `mc3`) 27'ye
+çekildi; gerekçe: MC3'ün olay biçimi KARAR104'ün 26'sının üstüne geldi. CLAUDE.md hafif doğrulama metni iki tarafta da aynıydı
+(değişmedi); kural sürümü ve kayıt sürümü satırları iki işi birlikte anlatır, karakter kayıt sürümü 4 (MC1) korundu.
+
+**Altın değerler yeniden üretildi** (`scripts/mc3-eski-yeni.ts`, MC3 öncesi taban artık `a50fd8ed`; `src/sim/mc3-altin.json`):
+- tek sınıflı 75 savaşçı: yeni kodda 104 ve 105, tabandaki 104 ile aynı; 103, tabandaki 103 ile aynı (ikisi de ilk altınla,
+  `f85717ea`, aynı: KARAR104 savaşçı kurulumunu değiştirmemiş);
+- taban ağacın savaş kaydı (sürüm 26, Çöl, 3 tur, 258 olay) yeni kodla aynı duruma oynar ve yüklenir; `f85717ea`'nın 25
+  sürümlü kaydı da (aynı olay günlüğü, oynatma özeti `68f4dc089a5a` değişmedi) yüklenir;
+- 103 = 104 eşitliği artık sınanmaz (104 KARAR104'ü içerir): test 104 = taban ve 105 = 104.
+- MC2'nin 362 durumluk altını (`cdc8c2a0`) yeniden üretilmeden geçti (KARAR104'ün sürümsüz A11'i, 0 HP uzun dinlenme, MC2
+  derlemindeki durumlara girmiyor).
+
+**100 tohum hızlı regresyon (Çöl/Kale/Mağara/Orman, 5. seviye standart parti).** Yeni kodda 104 ve 105 imzaları birebir aynı
+ve taban 104 ile aynı: col `a2c8ab4ab4e4`, kale `37f46869188f`, mağara `f76f0164847e`, orman `d2cc7015ae54`. İlk altına göre
+(103) yalnız Mağara değişti (`ec2eaaa685ef` → `f76f0164847e`; 3 tohumda `d5c57fa480a7` → `6a427db4ba8e`): KARAR104'ün davranışı
+(Mağara listesinde Darkmantle, A2 yapışma), MC3'le ilgisi yok; düzeltme yapılmadı.
+
+**Paket.** Ana parça 455,81 kB (bu iş için onaylı sınır 465 kB; `scripts/paket-siniri.mjs` sınırı 500).
+
+**Doğrulama.** typecheck, ilgili testler (MC1/MC2/MC3, regresyon 3 tohum, kayıt sürümü testleri, `karar104`, `battleSave`,
+`characterRest`), build, check:harita (92/92), check:ses (15/15). Tam `npm test` çalıştırılmadı (hafif doğrulama modu).
+
+## Görev MC3: ortak büyü yuvası, ayrı Pact havuzu, sınıf başına büyü; çoklu sınıf tembel parçada (2026-11-25; kural sürümü 105, savaş kaydı 27 (MC3-BIRLESTIR'de 26'dan))
+
+**Sürüm numaraları.** Başlarken `origin/birlesik` hâlâ `d8c8ef78`'deydi (yeni commit yok; zaten birleşmişti): kural sürümü 103,
+`SAVE_VERSION` 25; KARAR104 girmemiş. Karara göre (MC2 kaydı) MC3 **105**'i aldı, **104 KARAR104'e ayrılmış** boş kalır (85
+"boş" örneği gibi; sürüm denetimleri "≥ N" olduğundan aradaki boşluk bir şey değiştirmez). Savaş kaydı **26**: KARAR104 henüz
+yokken MC3'ün olay biçimi (`slot_spent.pact`) değişti; **KARAR104 savaş kaydını artırırsa 27'yi alır**. (MC3-BIRLESTIR: KARAR104
+26'yı aldı, MC3 27 oldu; altın değerler `a50fd8ed` tabanında yeniden üretildi, yukarıdaki kayıt.) KARAR104 birleşirken
+`data/kural-surumu.json` `surum` 105'te kalmalı (104 değil), not satırı ikisini birlikte anlatır.
+
+**Paket boyutu (kullanıcı şartı: ana parça ≤ 455 kB).** MC2'de ana parça 461,08 kB'tı. Çoklu sınıfın bütün hesapları ve
+`data/cok-sinif.json` tembel `src/rules/mcImpl.ts`'e taşındı; `loadClassData()` sınıf verisiyle birlikte yükleyip
+`src/rules/mcHook.ts`'e kaydeder (`setMcImpl`). Ana parçada yalnız kanca kaldı (`isMultiSheet`, `classesOf`, `mcImpl()`); tek
+sınıflı yol bu modülü hiç çağırmaz (`isMultiSheet` yanlışsa eski kod). Çoklu sınıf sorun metinleri TR'nin tembel bölümünde
+(`strings.tr2.ts` `mcIssues`) ve EN'de; yalnız tembel modül okur (`issueText.ts` `IMc()`). Sonuç **454,97 kB**.
+
+**Kural (sürümsüz, karakter tarafı).**
+- `DerivedStats.pactSlots`: Warlock'un yanında Spellcasting sınıfı varken ayrı Pact havuzu (SRD 5.2.1 s. 26); tek büyücü
+  Warlock'ta Pact yuvaları eskisi gibi dizide. `DerivedStats.spellByClass`: 2+ büyücü sınıfta sınıf başına DC/saldırı.
+- `CharacterStatus.pactSlots` (kalan): kısa ve uzun dinlenmede dolar (Pact Magic), Spellcasting yuvaları yalnız uzunda.
+- `CharacterSheet.spellClass`: hazırlanan büyünün sınıfı (SRD s. 25 "associated with one of your classes"); yoksa listesinde
+  olduğu ilk büyücü sınıf. Sınıf başına hazırlama (s. 25 "as if you were a single-classed member"): cantrip, hazır büyü ve
+  büyü kitabı sınırı her sınıfın kendi seviyesiyle; bağlı sınıfın listesinde olmayan büyü sorun (`issues` TR/EN `mcIssues`).
+
+**Savaş (kural sürümü 105).**
+- `combatantFromSheet`: 104 ve altında çoklu sınıflı sayfa `classes`/`spellClass` atılarak kurulur (ilk sınıf + toplam seviye:
+  MC öncesiyle bayt bayt aynı); 105'te `pactSlots {level, max, left}`, `spellByClass` (eşya büyü bonusu dahil), `spellClassOf`,
+  varsayılan büyü değiştiricisi ilk büyücü sınıftan (`src/battle/mc3.ts` `mcCombatant`).
+- `cast_spell` (`execute` girişi, `mcCastView`): büyünün sınıfı varsayılandan farklıysa ya da `pact: true` ise komut **gölge
+  durumda** yürür (yalnız büyücünün DC/saldırı/değiştiricisi ve `pact`'te yuva dizisi Pact havuzu); üretilen olaylar gerçek
+  duruma uygulanır, Pact harcaması `slot_spent.pact` (reducer havuzdan düşer). 43 yuva harcama çağrısı değişmedi. Pact yuvası
+  büyünün seviyesine yetmeli; yuva seviyesi Pact seviyesi (SRD: Pact yuvaları hep Pact seviyesinde).
+- ⚠ Yaklaşık: yapımdan sonraki turlarda büyücünün o anki DC'sini okuyan etkiler (ör. tekrar save'i büyücüden okuyanlar)
+  varsayılan sınıfın değerini görür; yapımda üretilen alan/etki kendi DC'sini taşıdığından çoğu büyü doğru.
+- Durum aktarımı (`withStatus`/`applyBattleResult`) Pact havuzunu taşır. Arayüz: yuva seçicide "Pact N. seviye (kalan)".
+- Yapay zekâ Pact havuzunu kullanmaz (çoklu sınıflı sim partisi MC7'de). Arcane Recovery, Sorcerous Restoration gibi sınıf
+  seviyesine bağlı dinlenme özellikleri hâlâ toplam seviyeyi okur: MC4 (savaşta ve dinlenmede sınıf seviyesi).
+
+**Test.** `src/battle/mc3.test.ts` (9: yuva/Pact/DC, dinlenme, hazırlama sorunları, 104/105 kurulum kapısı, Pact harcaması ve
+reddi, sınıfa göre DC; 104 savaşında bağ yok sayılır). "Eski = yeni" `src/sim/mc3Regresyon.test.ts`: altın değerler MC3 öncesi
+ağaçta (`f85717ea`) `scripts/mc3-eski-yeni.ts` ile üretildi (`src/sim/mc3-altin.json`): 75 tek sınıflı savaşçı 103/104/105'te
+aynı; MC3 öncesi savaş kaydı (sürüm 25, Çöl, 3 tur, 258 olay) yeni kodla aynı duruma oynar ve yüklenir; Çöl/Kale/Mağara/Orman
+imzası 3 tohumda 104 = MC3 öncesi (103) ve 105 = 104. MC2'nin 362 durumluk altın testi (`mc2.test.ts`) tembel parçaya
+taşımadan sonra da aynı.
+
+**100 tohum hızlı regresyon (tek sınıflı standart parti, 5. seviye).** MC3 öncesi ağaç (103) ve yeni kod 104 ile 105'te
+Çöl/Kale/Mağara/Orman imzaları dördünde de birebir aynı (col `a2c8ab4ab4e4`, kale `37f46869188f`, mağara `ec2eaaa685ef`,
+orman `d2cc7015ae54`; `scripts/mc3-imza.ts`, sürüm başına ≈ 39 dk). İmza altın dosyada (`imza["100"]`); testte
+`$env:MC3_TOHUM=100` ile denetlenir. Denge değişmediği için `DENGE.md`'ye satır eklenmedi.
+
+## Görev MC2: çoklu sınıf türetmesi; sürüm numarası ayrımı (2026-11-24; kural ve savaş kaydı sürümü değişmedi, karakter kayıt sürümü 4)
+
+**Sürüm numaraları (kullanıcı kararı, 2026-11-24).** Kural sürümü **104 KARAR104 işine** verildi. Çoklu sınıfın savaşa
+dokunan ilk adımı MC3 (büyü yuvası + ayrı Pact havuzu) **105'i alacak**; savaş kaydı sürümü de buna göre: KARAR104 savaş
+kaydını artırırsa o 26 olur ve MC3 27'yi alır, artırmazsa MC3 26. MC3 başlarken numaralar birlesik'in o günkü hâline
+bakılarak alınır (çakıştırılmaz). Bu notun yazıldığı an birlesik `d8c8ef78`: kural sürümü 103, `SAVE_VERSION` 25.
+`harita/belgeler/MULTICLASS-PLAN.md`'deki "kural 104 / savaş 26" yazımı bu kararla geçersiz.
+
+**MC2 (bu commit; SRD 5.2.1 s. 24–26).** Çoklu sınıflı karakterin türetmesi; tek sınıflı karakterde her sonuç MC2 öncesiyle
+aynı (test aşağıda). Savaş kurulumu (`combatantFromSheet`) ve sınıf başına büyü yeteneği/sayı sınırları kapsam dışı (MC3–MC4);
+çoklu sınıflı karakter oluşturucudan henüz kurulamıyor (MC5).
+
+- **Can:** 1. seviye canı yalnız ilk sınıfın 1. seviyesinde (tam zar + CON); sonraki her seviye o seviyenin sınıfının
+  "1. seviye sonrası" değeri (zar/2 + 1 + CON, en az 1). Draconic Resilience gibi seviye başı ekler o sınıfın seviyesiyle.
+- **Can zarı:** havuz zar türüne göre (`hitDicePool`; aynı türler birleşir), durumda `hitDiceSpentBy` (yalnız çoklu sınıfta,
+  harcanmışsa). Kısa dinlenmede zarlar **büyük zardan başlayarak** harcanır: SRD oyuncunun türü seçmesine izin verir, bu
+  yalnız varsayılan sıra; seçim arayüzü MC5. Tek sınıftan çoklu sınıfa geçen kayıtta türü bilinmeyen harcanmış zarlar
+  büyük zardan düşülür (havuz şişmez). Uzun dinlenme hepsini geri verir.
+- **Kurtarma yetkinliği:** temel kurtarmalar yalnız ilk sınıftan (ek sınıf kutularında kurtarma yok); özellikten gelenler
+  (Slippery Mind vb.) her sınıfın kendi seviyesinden.
+- **Zırh/silah eğitimi:** ilk sınıfın bütün eğitimi; sonraki sınıftan kutudakiler (`data/cok-sinif.json` `ek`) ve o sınıfın
+  kazanılmış özelliklerinden gelenler. SRD kutusu "Gain the <Class>'s level 1 features" dediği için 1. seviye seçenekli
+  özellikler de eğitim verir: ek sınıf Druid'de Primal Order Warden Medium zırh + Martial silah, Cleric'te Divine Order
+  Protector Heavy zırh getirir (SRD metniyle doğrulandı). İlk sınıfa özgü "Martial silahlardan Finesse/Light olanlar"
+  (Rogue'un çekirdek yetkinliği) ek sınıfa gelmez. Sarmalayıcılar `sheetArmorProficient` (`stats.ts`), `sheetWeaponProficient`
+  (`mastery.ts`); savaş içi çağrılar MC4'te.
+- **AC (K8):** geçerli zırhsız AC hesaplarından en yüksek olanı, eşitlikte sınıf sırasıyla ilki. **Hız (K7):** sınıfların hız
+  bonusları toplanır.
+- **Büyü yuvası (`sheetSpellcasting`):** Spellcasting tek sınıftan geliyorsa o sınıfın tablosu; iki ve daha çok Spellcasting
+  sınıfında Multiclass Spellcaster tablosu. Pact Magic Spellcasting sayılmaz: tek büyücü Warlock'sa onun Pact slotları dizide
+  (tek sınıflı Warlock gibi, kısa dinlenmede dolar); başka Spellcasting sınıfı varken Pact havuzu MC3'e kadar yok. Büyü
+  DC'si/saldırısı ilk Spellcasting sınıfının yeteneğiyle (sınıf başına yetenek MC3).
+- **Seviye yuvaları:** sınıf başına, sınıf seviyesiyle (`sheetAdvancementSlots`, yuvada `classId`); seçim yuvaya
+  `Advancement.classId` ile eşlenir (yoksa ilk sınıf). Aynı Fighting Style ikinci kez alınamaz (mevcut "bir kez" kuralı).
+  Feat bağlamı `sheetCasterCtx` (herhangi bir sınıfın Spellcasting'i ya da Fighting Style'ı).
+- **Oluşturucu denetimi (`characterIssues`):** ön koşul, en çok 3 sınıf, tekrar, toplam seviye, ek beceri listesi ve sınıf
+  başına alt sınıf (o sınıfın alt sınıf seviyesinde) TR/EN metinle (`issues.mc*`); Metamagic, Invocation ve uzmanlık o
+  özelliği veren sınıfın seviyesiyle; büyü listesi her sınıfın kendi seviyesiyle (sınıf başına sayı sınırları MC3).
+  `classScoped` çoklu sınıfta bütün sınıfların seçimlerini tutar.
+- **Test:** `src/rules/mc2.test.ts`. "Eski = yeni": 362 tek sınıflı durum (sim partilerinin bütün üyeleri 1, 3, 5, 11, 20 ve
+  her parti seviyesinde; örnek karakterler; 12 sınıf × 5 seviye yeni karakter) için türetme, skorlar, slotlar, tam/kısa/uzun
+  dinlenme durumu, seviye yuvaları ve sorunları, `classScoped`, ustalık seçenekleri ve `characterIssues` çıktılarının özeti
+  MC2 öncesi commit'te (`cdc8c2a0`) üretildi (`src/rules/fixtures/mc2-eski-yeni.json`, yardımcı `mc2EskiYeni.ts`, betik
+  `scripts/mc2-eski-yeni.ts`); bugünkü kod aynı özetleri veriyor. Ayrıca yeni sarmalayıcılar tek sınıfta eski işlevlerle
+  birebir, SRD örnekleri (Fighter 3 / Rogue 2 +3; Fighter 5 / Paladin 5 10d10; Cleric 5 / Paladin 5 5d8 + 5d10; Ranger 4 /
+  Sorcerer 3 → 5. seviye slotları).
+
+## Görev MC1: çoklu sınıf veri modeli ve çoklu sınıf kararları (2026-11-24, kullanıcı kararı; karakter kayıt sürümü 4, kural ve savaş kaydı sürümü değişmedi)
+
+Plan `harita/belgeler/MULTICLASS-PLAN.md` (MC1–MC8). SRD 5.2.1 çoklu sınıf kuralları (s. 24–26 ve sınıf sayfalarındaki
+"As a Multiclass Character" kutuları) oyuncu karakterine eklenir; SRD'de olmayan kural uydurulmaz.
+
+- **K1 seviye:** yan sınıf için seviye kısıtı yok (SRD'de yok); tek kısıt SRD ön koşulu: yeni sınıfın ve mevcut sınıfların
+  ana yeteneği ≥ 13 ("and" hepsi, "or" biri).
+- **K2 bedel:** motorda ek bedel yok. Serüven'de yan sınıf yalnız kutsal aynada açılır (hikâye kuralı).
+- **K3 açıklık:** Dice & Hex (Karakterlerim) çoklu sınıf her zaman açık, Ayarlar anahtarı yok; Serüven'de yalnız aynada.
+- **K4 sınır:** en çok 3 sınıf her yerde, tek sabit `MAX_CLASSES` (`src/app/limits.ts`). SRD'de sınır yok: ev kuralı.
+- **K5 Weapon Mastery: SRD'de açık değil** (birden çok sınıftan gelen hakkın ne olacağı metinde yazmıyor, s. 29, 48, 54,
+  58, 62). Karar: tek havuz; hak sayısı sınıfların en yükseği (toplanmaz); her silah, onu ustalık listesine alabilen bir
+  sınıfın kısıtına uymalı. Uygulama MC4.
+- **K6 Channel Divinity:** sınıfa özgü ayrı havuz (SRD "this class's Channel Divinity", s. 37, 54); kaynak kimliği sınıf
+  önekli (MC4).
+- **K7 hız:** Unarmored Movement + Fast Movement toplanır (SRD'de aksi yazmıyor).
+- **K8 AC:** birden çok AC hesabı varsa en yüksek olan otomatik (SRD s. 25: aynı anda yalnız biri); oyuncu seçimi yok.
+- **K9 kapsam:** ilk sürüm tam SRD (iki büyücü sınıf + Pact). MC1–MC2 önce doğrulanır, yuva + Pact (MC3) ayrı aşama;
+  büyü kısıtı yok.
+- **K10 paket alt sınıfları:** büyü yuvası katkısı şimdilik yok (SRD'de ve veride yok); sonra karar.
+- **K11 jeton:** görünüm sınıfı en yüksek seviyeli sınıf, eşitlikte ilk sınıf; Gariban/alt sınıf jeton eşiği görünüm
+  sınıfının seviyesine göre (MC6).
+- **K12 Serüven seviye atlama:** bekleyen seçim, varsayılan mevcut sınıfta devam; yan sınıf yalnız kutsal ayna yanındayken.
+- **K13 yeniden şekillenme:** ertelendi (MC8).
+
+**MC1 (bu commit):** `CharacterSheet.classes?: ClassEntry[]` (sınıf, sınıf seviyesi, alt sınıf, ek sınıfın SRD beceri/çalgı
+seçimi), `Advancement.classId?`, saf yardımcılar `src/rules/multiclass.ts` (`classesOf`, `classLevel`, `isMulticlass`,
+`totalLevel`, `syncClassFields`, `meetsPrimary`, `multiclassProblems`, `addClassProblems`; sorunlar yapılandırılmış, metin
+MC2'de), veri `data/cok-sinif.json` (ana yetenek, ek sınıf yetkinlikleri, yuva katkısı, SRD sayfası). Kural: `classes`
+yalnız 2+ sınıfta yazılır; varken `classId`/`subclassId` ilk öğeden, `level` toplamdan. Tek sınıflı karakter kaydı sürüm
+3'teki gibi yazılır (yalnız `surum` 4), eski kayıtlar göçsüz yüklenir (test `src/rules/multiclass.test.ts`). Hiçbir hesap
+henüz alanı okumuyor: davranış değişmedi. `src/screens/ck1.test.tsx` kayıt sürümü beklentisi 3 → 4 (sürüm artışı bu görevin
+kendisi).
+## Görev OYUNCU-HEDEF-DOST: oyuncu komutunda dost (ve düşman) hedefi, genel dost ateşi (2026-11-26; kural sürümü değişmedi, kayıt sürümü 26)
+
+- **İlke (kullanıcı kararı):** oyuncu/Game Master kontrolündeki eylemde SRD hedefi tarafla sınırlamıyorsa motor taraf filtresi
+  koymaz; sonucu kural verir. Yapay zekânın hedef seçimi aynen düşmanla sınırlı.
+- **Tek kapı:** komutta isteğe bağlı `crossSide: true` (`types.ts`; `cast_spell`, `monster_ability`, `use_feature`, `bonus_strike`,
+  `use_item`, `steed_action`). Yalnız arayüz, oyuncu onaylayınca verir; yapay zekâ ve simülasyon hiç vermez. Bayraksız komut
+  birebir eski yol: **kural sürümü artırılmadı** (yalnız daha önce reddedilen komutlar açıldı, mevcut hiçbir komutun sonucu
+  değişmedi; MC dalının 105'iyle çakışma yok). Yeni olay türü yok.
+- **Kaldırılan taraf filtreleri (bayrakla; 9 yer):** canavar yetenekleri `monsterAbilities.ts` hedef seçimi (`abilityEvents`: hedefli
+  strike/save/büyü yeteneği; `pull` Reel; büyü yeteneğinde "kendi tarafına save" engeli) ve Swallow (`swallowEvents`: yakaladığı dost
+  da; yutulan düşmanla birebir: Blinded + Restrained, tam siper, asit, kaçış/kusma kuralları), Monk bonus vuruşu (`martial.ts`),
+  fırlatılan eşya ve dosta/düşmana iksir (`items.ts`, SRD "administer it to another creature"), Fell Glare (`steed.ts`, "one creature"),
+  Bardic Inspiration (`bard.ts`, "another creature"), büyü verisindeki `side: ally|enemy` (`spells.ts`: Bane/Command/Charm Person
+  dosta; Bless/Aid/Shield of Faith/Magic Weapon düşmana), iyileştirme dışı onarım büyüleri (Lesser/Greater Restoration, Revivify).
+  Saldırı, Multiattack, yan el saldırısı, yakalama ve itme motorda zaten tarafsızdı (yalnız arayüz listesi süzüyordu).
+- **Tarafla sınırlı kalanlar (gerekçe):** "willing creature" isteyen 23 büyü (`data/dost-hedef.json` `rizali`: Guidance, Resistance,
+  Mage Armor, Barkskin, Haste, Fly, Heroism…; SRD metninden; rıza modeli yok), binme (`mounted.ts` "willing creature"), Alert
+  inisiyatif takası ("willing ally"), Pact of the Chain, Teleport/Dimension Door'un götürdükleri (istekli), Help (SRD "an enemy within
+  5 feet"), Ready tetiği (A24 bilinçli sapma: tetikleyen düşman), alan büyüleri ve canavar alanları (zaten herkesi vurur; dost ateşi
+  hesabı aynen), ev kuralları ve paket verisi (Karadul, Celestial Şifa Eli, Moral toparlama, imza ve paket `hedef: dusman|dost`
+  ilkelleri, Leash: hedef tanımı içeriğin kendisinde), harita kuralları (bataklıktan müttefik çekme, ejderha uyandırma).
+- **Arayüz:** hedef listeleri tarafsız (Saldır kipi `attackTargets`, bonus vuruş, yan el, itme, eşya, özellik seçimi `pick`, çoklu
+  hedef etki büyüsü `effectTargets`; motorda kuru çalıştırılarak, `ui/crossTarget.ts` `crossProbe`: düz ya da yalnız `crossSide` ile).
+  Onay: dosta zararlı tek hedefli eylem/büyü ya da yalnız bayrakla olan karşı taraf hedefi ilk dokunuşta "Dost hedef: devam?" /
+  "Düşman hedef: devam?" bildirimi, ikinci dokunuş uygular (`MapBattle.tsx` `confirmCross`; hedef balonu, seçim kipleri, canavar
+  yeteneği menüsü, etki büyüsü). Önizleme kartının dost ateşi işareti aynen. Alan büyülerinde değişiklik yok.
+- **Doğrulama:** `src/battle/oyuncuHedefDost.test.ts` (Giant Toad/Frog yutması dosta, asit, Blinded/Restrained, yapay zekâ yutmaz,
+  Wolf Bite Prone, Elephant Trample, Fire Breath alanı, eşya/büyü bayraksız red–onaylı kabul, Haste ve Help sınırlı, arayüz seçenekleri).
+## Görev KATALOG-1 D: 45 özgün yüzük/tılsım/mühür taşı + Kaltakkıran taşları ve Mühür (2026-11-26; kural sürümü ve kayıt sürümü değişmedi)
+
+Kaynak: Yüzük ve Tılsım Kataloğu #1–45 (`YT#`: 18 yüzük, 15 tılsım, 9 mühür taşı, 3 zanaat eklentisi); Kaltakkıran paketi: Çatlak Element
+Taşı (Sv.1) ve Uyanmış Element Taşı (Sv.2) on tür varyantıyla (`BOSS#7a–j`, `BOSS#8a–j`; ad "Cracked Elemental Stone (Fire)" / "Çatlak
+Element Taşı (Ateş)", metin PDF'teki ortak metin), on Sv.3 taşı (`BOSS#9–18`), Koruyucu Ejderha Mührü (`BOSS#19`). K7: Caustic Band →
+**Searing Acid Ring**, Callous Glow Ring → **Lightcall Ring**, Strange Conduit Ring → **Leaping Current Ring**.
+
+- **Metin birebir:** 76 kayıtta özet, 130 güç, riskler ve kimler ham PDF'te aynen (16 katalog parçasında risk/kimler satırı elle;
+  boss dosyasında bölümler sabit işaretlerle, ör. Sv.3 riski "Kararma Etkisi: …" sonrasından).
+- **K3 (mühür taşları yalnız tılsım modu):** katalog mühür taşlarında (YT#34–42) soket yok; taş taşınırken yalnız "Tılsım yuvası" etkisi
+  uygulanır, silah/zırh yuvası `planli` (notlu). Sv.1/Sv.2 da "Mühür taşı" başlıklı olduğu için tılsım modunda: Sv.2 türüne direnç +
+  turda bir silah isabetine 1d4 (paket `ekHasar` `turdaBir`) `calisir`; Sv.1'in türe sabit −3 azaltması motorda yok → `planli`.
+  Zanaat eklentileri (YT#43–45) yalnız veri.
+- **Sv.3 taşları:** PDF "Kaltakkıran'ın Paladin Zırhı'na kalıcı olarak kaynaşır. Zırh giyiliyken …": motor zırh bağını denetleyemediği için
+  (B-4 Çeneli Zincir Kılıcı ile aynı) bütün güçler `planli`; kaynaşma, Kararma ve İhanet G'de anlatım. ⚠ Kullanıcıya soruldu.
+- **Birebir mekanikler:** saldırı avantajı / kurtarma dezavantajı (paket `zarEtkisi`), silaha sabit +2 asit (`ekHasar` `zar: "2"`),
+  konsantrasyonda silaha 1d4 psişik (`ekHasar` `kosul: konsantrasyon`), CON 21 (`setAbility`, Amulet of Health yolu), kurtarma avantajı,
+  Blinded/Frightened bağışıklığı, direnç, 19–20 kritik (`kritikAralik`), en yüksek can +8 (`canArtisi`), +1 AC, tüm kurtarma +1,
+  karanlık görüş, Misty Step (KD yükü `kismi`).
+- Sayılar: 130 güç = 23 çalışır, 6 kısmen, 101 planlı. Bütünüyle çalışan: Yakıcı Asit Yüzüğü, Sıçrayan Akım Yüzüğü, Peri Duruşu Tılsımı,
+  Sv.2'nin on varyantı.
+- **Tek liste (B-4):** `harita/belgeler/KATALOG-1-KANCA-LISTESI.md`: A–D'nin 518 planlı/kısmi gücü kanca türüne göre (zırh bağı,
+  soket, sabit azaltma, kısa dinlenme, beceri, ışık, yükseklik, büyü bonusu, tetik, aktif güç, koşul).
+- Testler: eşya 645 → 721, görsel eşleme 695 → 771 (76 yedek ikon); `katalogB.test.ts` BOSS filtresi #1–6; `src/battle/katalogD.test.ts`.
+  İkon sayfası (`katalog-ikon-imza`) Sv.1/Sv.2 için şablon kimlik (`cracked-elemental-stone`, `awakened-elemental-stone`) kullanıyor;
+  varyant kimlikleri ikon işinde `ayniGorsel`'e eklenecek.
+
+## Görev KATALOG-1 C: 55 özgün giyilebilir (2026-11-26; kural sürümü ve kayıt sürümü değişmedi)
+
+Kaynak: Giyilebilir Kataloğu #1–50 (`GY#`: 13 başlık, 11 pelerin, 14 eldiven, 12 bot) ve Karanlık Yadigârlar başlıkları #45–48, #54
+(`KY#`). Tür `aksesuar` (oluşturucuda Aksesuar grubu). K7: Helldusk Gauntlets → **Blazing Fist Gauntlets**, Nightwalker Boots →
+**Darkstep Boots** (kimlik yeni addan; TR ad ve güçler aynı).
+
+- **Metin birebir** (A/B yöntemi): 55 parçada özet, 87 güç, riskler ve kimler kullanamaz ham PDF metninde aynen; etiket sütunu kaymış
+  16 parçada risk/kimler başlangıç satırı elle. İlk adsız paragraf "Temel etki" gücü.
+- **Birebir mekanikler:** başlıktaki "Ek AC" `effects.acBonus` (zırhsız da), direnç, Frightened/Stunned bağışıklığı, kritik
+  bağışıklığı (`noCrit`), tüm kurtarma +1 (`saveBonus`), tek yetenek kurtarma (`saveMod`), Poisoned/Paralyzed/Restrained'a karşı
+  avantaj (`saveAdvAgainst`), karanlık görüş 60, hız (`speedFt`), Ice Walk (`iceWalker`), inisiyatif +2 (paket), eşit büyü bonusu
+  (`bonus.spell`), DEX 18 (`setAbility`, Gauntlets of Ogre Power yolu), Unarmed Strike isabetine 1d8 kuvvet (`onHit.weaponId`),
+  2. seviye Misty Step (eşya büyüsü), "5 ft içinden yakın dövüşle isabet edene N hasar" karşılığı (`passive.retort`, Fire Shield yolu;
+  yakın dövüş isabeti hasar verince, 5 ft).
+- **B'ye ek:** aynı karşılık yolu B'nin iki gücüne de bağlandı (Kızgın Demir Plakası 1d4 ateş, Ebedi Fırtına Pul Zırhı 1d4 yıldırım;
+  ikisi `kismi`: tutuşturma ve su zinciri yok). B sayıları: 68 çalışır, 30 kısmen, 93 planlı.
+- **Planlı:** tetikli/koşullu güçlerin çoğu (verilen hasar türü, durum uygulama, ışık, Dash, iyileştirme, kanama, ilk turlar),
+  beceri bonusu, yetenek skoru +2 (en fazla 20), en yüksek can −10, tur başı zarla yenilenme (motorda `regen` sabit sayı), yalnız
+  saldırı ya da yalnız DC büyü bonusu, düşme hasarına direnç, KD (kısa dinlenme) yükü (motor eşya yükünü yalnız uzun dinlenmede
+  yeniler: Misty Step `kismi`), SRD'den farklı süreli büyü etkileri (10 tur See Invisibility / Water Walk).
+- Sayılar: 87 güç = 15 çalışır, 11 kısmen, 61 planlı. Bütünüyle çalışan: Düşünce Siperi Miğferi (GY#11), Asit Püskürten Pelerin (GY#17).
+- Testler: eşya 590 → 645, görsel eşleme 640 → 695 (55 yedek `esya-aksesuar` ikonu); `katalogB.test.ts` filtresi C'nin KY
+  başlıklarını dışlar; `src/battle/katalogC.test.ts`.
+
+## Görev KATALOG-1 B onayı: kullanıcı kararları (2026-11-26)
+
+- K8 kalkanları aynen: "+2 AC sağlar" sihirli +2, "Toplam +3 AC" sihirli +1 (kalkanın kendi +2'si üstüne).
+- Ad ile istatistik çelişirse istatistik esas (B'deki zırhlar; A'daki dört silah: Yakarış Uzun Yayı → Shortbow, Kızıl İğne Mızrağı →
+  Rapier, Işık Biriktiren Çift Mızrak → kesici, Yarık Çökerten Dev Kılıç → Maul; ad ve ikon aynı kalır). A'da zaten böyleydi; değişiklik yok.
+- Görünen ad her yerde "Kaltakkıran": `Kaltakkiran's Maw-Chain Greatsword` → `Kaltakkıran's Maw-Chain Greatsword` (kimlik
+  `kaltakkirans-maw-chain-greatsword` ve güçler aynı).
+- Çeneli Zincir Kılıcı'nın +3'ü planlı kalır. Motorun denetleyemediği güçlerin tek listesi D sonunda verilir.
+- Kör Nokta Cübbesi "temel AC 15 + DEX" taban AC'dir: yeni eşya alanı `effects.unarmoredBase` (zırhsızken taban = değer + DEX;
+  Mage Armor gibi; Unarmored Defense'le toplanmaz, yüksek olan geçerli; kalkan eklenir; `stats.ts`). Zırhsız ek (+5) kaldırıldı,
+  "Cübbe" gücü `calisir` (B sayıları: 68 çalışır, 28 kısmen, 95 planlı). Savaş AC'si karakter AC'sinden geldiği için kural sürümü yok.
+
+## Görev KATALOG-1 B: 60 özgün zırh, cübbe, kalkan + 6 boss imza eşyası (2026-11-26; kural sürümü ve kayıt sürümü değişmedi)
+
+Kaynak: Zırh Kataloğu #1–45 (`ZK#`), Karanlık Yadigârlar #36–44, #49–53, #55 (`KY#`; #45–48 ve #54 başlık, C'de), boss dosyaları:
+Mora'nın Filakteri Sarkacı ve Kör Nokta Cübbesi, Tarvok'un Zincirli Dikilitaşı ve Kaya Koşumu, Kaltakkıran'ın Paladin Zırhı ve Çeneli
+Zincir Kılıcı (`BOSS#1–6`, envanter 3.9 sırası; S1 kararı: üç imza silah zırh/koşum/cübbe eşleriyle B'de).
+
+- **Metin birebir** (A ile aynı yöntem): 66 eşyada özet, 191 güç, riskler ve kimler kullanamaz cümle cümle ham PDF metninde aynen
+  geçiyor. Riskler/kimler ayrımı `-layout` metninde satır başından (bölüm metni yeni satırda başlar); etiket sütunu kaymış 26 parçada
+  risk başlangıç satırı elle verildi. Zırhın ilk paragrafındaki AC/Stealth cümleleri "Zırh"/"Kalkan"/"Cübbe" gücü, kalanı "… ek etkisi".
+- **Zırh AC'si:** taban SRD zırhı türe, AC'ye ve Stealth'e göre (hafif: Leather 11, Studded 12; orta Stealth normal: Chain Shirt 13,
+  Breastplate 14; orta Stealth dezavantajlı: Half Plate 15; ağır: Chain Mail 16, Splint 17, Plate 18) + `effects.armorAcBonus` farkı.
+  Ad ile istatistik çelişirse istatistik esas (Shadowknight Half Plate → Breastplate + 2, Sparkmesh Chain Shirt → Breastplate,
+  Dwarven Anvil Splint → Plate, Moonshift Hide → Studded Leather, Briarwander Hide → Chain Shirt, Venomcarapace/Stormplate Scale →
+  Half Plate). "Tam DEX" (ZK#11, #15) ve "STR şartı/eğitim yok" (ZK#22) `tabanFarki`, "Zırh" gücü `kismi`. O3b zırh bağı yok:
+  sihirli ek her giyilen zırha eklenir (SRD Armor +N gibi).
+- **Kalkan (K8):** katalogdaki +N sihirli, kalkanın kendi +2'sine eklenir (`shieldAcBonus`); metin "Toplam +3 AC" diyen iki kalkanda
+  (Walking Bastion "temel +2 kalkan +1 büyülü", Spellmirror) sihirli +1. ⚠ "+2 AC sağlar" diyen 10 kalkanın kimler metni "Kalkan
+  eğitimi olmayan +2 AC bonusunu alamaz" (kalkanın kendi +2'si gibi okunuyor); K8'e göre sihirli +2 verildi, kullanıcıya soruldu.
+- **Cübbe:** zırhsız AC eki `unarmoredAcBonus` (zırhsız ve kalkansızken; Unarmored Defense/Mage Armor tabanıyla birleşir); kalkan
+  taşınırken ek düştüğü için "Cübbe" gücü `kismi`. Kör Nokta Cübbesi "temel AC 15 + DEX" = zırhsız 10 + DEX + 5 (Unarmored Defense
+  tabanıyla toplanır ⚠). Üstün Odak Cübbesi (ZK#34) AC'si yalnız konsantrasyonda: zırhsız eki yerine koşullu paket pasifi
+  (`zarEtkisi` `kosul: konsantrasyon`, +1 AC, bütün kurtarmalara +2).
+- **Birebir mekanikler:** direnç/bağışıklık/durum bağışıklığı (`passive.resist`, `immuneDamage`, `immune`), tüm kurtarma +N
+  (`effects.saveBonus`), tek yetenek kurtarma +N (`passive.saveMod`), kurtarma avantajı (`saveAdv`), büyülere karşı avantaj
+  (`saveAdvAgainst: ['spell']`, Magic Resistance yolu), Web Walker, hız +5 ft, DEX kontrolü avantajı (`checkAdv`), inisiyatif bonusu
+  ve avantajı (paket), büyü saldırısı + DC eşit bonus (`bonus.spell`), SRD büyüsü yapan güçler (Plant Growth 3. seviye, Warding Bond),
+  imza silahlarında bağlı taban silahta `bonus.weapon` + `onHit` (Sarkaç: Quarterstaff, +3, 2d6 psişik; Dikilitaş: Maul, +3, 1d8
+  gürültü).
+- **Planlı bırakılanlar:** sabit hasar azaltma ("tüm hasar −N", motorda yok; `reduce` turda bir), beceri düzeyinde bonus/avantaj
+  (Stealth, Perception, Persuasion, Nature), yalnız DC ya da yalnız saldırı büyü bonusu, Burning bağışıklığı, ışık/zemin/yükseklik
+  koşulları, yük harcayan özgün güçler, en yüksek can +10, kalkanla silah saldırısı (KY#36, en yakın SRD Rapier), Çeneli Zincir
+  Kılıcı'nın zırh bağı (bağ kontrol edilemediği için +3 ve üç fiziksel tür motora verilmedi; zırha kilitli, `attunement: false`).
+- Sayılar: 191 güç = 67 çalışır, 29 kısmen, 95 planlı. Bütünüyle çalışan: Üstün Odak Cübbesi (ZK#34), Güneş Siperi Kalkanı (ZK#42).
+- Testler: `data.test.ts` eşya sayısı 524 → 590, `gorselEsleme.test.ts` 574 → 640 (66 eşya, yedek tür ikonu `esya-zirh`/`esya-kalkan`/
+  `esya-silah`, elle eklendi), `katalogA.test.ts` A sayımı BOSS silahları hariç 125 ve bağ denetimi yalnız silahlarda;
+  `src/battle/katalogB.test.ts`. `esya-silah-bagi.json` +3 satır (imza silahları).
+
+## Görev KATALOG-1 A: 125 özgün silah (2026-11-26; kural sürümü ve kayıt sürümü değişmedi)
+
+Kaynak: Silahlar Cilt 1 (40), Cilt 2 (50), Karanlık Yadigârlar #1–35 (35). `data/items-katalog.json`, kimlik EN-AD'dan kebab-case;
+K7: Titanstring Longbow → **Giant-Sinew Longbow** (`giant-sinew-longbow`).
+
+- **Metin birebir.** PDF metni `pdftotext` ham ve `-layout` kiplerinden; "Ne işe yarar", güçler ("Ad: metin" bölümleri), riskler ve
+  kimler kullanamaz cümle cümle ham PDF metniyle karşılaştırıldı: 125 silahta 340 gücün, özetlerin ve risk/kimler cümlelerinin hepsi
+  ham metinde aynen geçiyor (sütun kırılmasıyla bölünen kelimeler ham metne göre birleştirildi; zar, DC, menzil, süre, yük olduğu gibi).
+- **Mekanik yalnız tam karşılığı olanda** (genel kural: motora uydurmak yok):
+  - büyülü bonus `bonus.weapon` ve başlıktaki koşulsuz ek hasar zarı `onHit`: bağlı taban silahta (KARAR104 A10; `esya-silah-bagi.json`'a
+    125 satır, taban = `katalog.taban`);
+  - birebir SRD büyüsü yapan güçler `spells` + `charges` + `recharge` + sabit `dc`/`attack` (Lightning Bolt, Hold Person,
+    Darkness/Moonbeam, Magic Missile, Thunderwave, Scorching Ray, Fireball, Protection from Energy, Bless, Acid Arrow);
+  - tam "+N büyü saldırısı ve DC" `bonus.spell`; kullanıcıya bağlı pasifler (direnç, karanlık görüş, Blinded bağışıklığı, ışık
+    `light`/`lightDim`, STR 19, inisiyatif `zarEtkisi.inisiyatifBonusu`).
+- **Planlı bırakılanlar** (metin kayıtta, `durum: planli`/`kismi`, `not` gerekçeli): silaha özgü olup motorda bütün saldırılara
+  yayılacak etkiler (19–20 kritik, koşullu avantaj), koşul/tetik kancası isteyenler (ışık, Hidden, hedef konsantrasyonu, verilen hasar
+  türü, iyileştirme…), SRD'den farklı büyü sürümleri (3 tur bonus eylemli Haste, 1–2. seviye Dispel, +3 sabit kontrol bonuslu Dispel),
+  eşya büyüsünde yük maliyeti > 1 (motor her yapımda 1 düşer: Blight 2 yük), sınırsız cantrip (eşya büyüsü yükten düşer), yalnız DC ya
+  da yalnız menzilli büyü saldırısı bonusu.
+- **K11:** SRD karşılığı olmayan silahlar en yakın SRD silahına bağlı, fark `katalog.tabanFarki` ve "Silah" gücü `kismi`: katana
+  (Finesse + Vex) → longsword, el/ayak sargısı → mace/flail, simya şişeleri → dart, Işık Biriktiren Çift Mızrak → longsword, Yarık
+  Çökerten Dev Kılıç → maul, Gök Yıldırımı Mızrağı → spear; toplam 20 silahta zar/özellik/ustalık/tür farkı.
+- Sayılar: 340 güç = 125 çalışır, 27 kısmen, 189 planlı. Bütünüyle çalışan silah 2 (Dev Özü Sopası, Asit Oku Asası); diğerlerinde
+  temel istatistik çalışır, en az bir güç planlı. Oluşturucuda katalog silahının işlemesi için taban silah da taşınmalı (bağ yoksa
+  bonus hiçbir silaha gitmez); taban silahı kendiliğinden ekleme (O3'ün oluşturucu kısmı) yapılmadı.
+- Testler: `data.test.ts` eşya sayısı 399 → 524, `gorselEsleme.test.ts` eşya eşlemesi 449 → 574 (125 katalog silahı; görsel
+  kayıtları yedek ikonla elle eklendi, `npm run dd-gorsel` worktree'de yerel `icerik/` olmadığından alt soy kayıtlarını da
+  değiştirdiği için çalıştırılıp geri alındı); `src/battle/katalogA.test.ts`.
+
+## Görev KATALOG-1 P0: özgün eşya kataloğu altyapısı (2026-11-26; kural sürümü ve kayıt sürümü değişmedi)
+
+Envanter ve kullanıcı kararları K1–K14: `harita/belgeler/KATALOG-1-ENVANTER.md`. Genel kural (kullanıcı): PDF'teki güçler birebir
+(metin, zar, DC, menzil, süre, yük); sadeleştirme, dengeleme, kırpma yok; motorda karşılığı olmayan güç metniyle kayıtta durur, durum
+etiketi `planli`/`calismiyor` alır; belirsiz yer tahminle doldurulmaz, sorulur.
+
+- `Item.srd` isteğe bağlı; özgün eşyada yok, `kaynak: 'katalog-1'` (özgün geçmişlerin `ozgun` deseni). Sihirli eşya sorgusu tek yerde
+  `isMagicItem` (`src/data/index.ts`); `srd.startsWith('magic-items')` çağrıları (Dungeondex, prospektüs, görsel envanter, ikon raporu,
+  testler) buna geçti. `scripts/esya-ikon.mjs` katalog eşyalarını SRD kimliksiz kayıt olarak okur.
+- PDF bilgisi `Item.katalog` (`KatalogEsya`): kaynak sırası (`ref`), TR ad, nadirlik (Yadigâr dahil; görünümde Efsanevi kademesi),
+  tür, yuva, uyum koşulu, fiyat (`null` = satılamaz), taban silah/zırh ve K11 farkı, hasar, ustalık, özellikler, "Ne işe yarar"
+  (`ozet`), riskler, kimler kullanamaz ve her güç için `ozellikler[]` (ad, PDF metni, durum, not). Savaş etkisi yine `Item`'ın
+  mevcut alanlarında (bonus, onHit, passive, paket, spells/charges/recharge, use); yeni savaş kodu yok.
+- Veri `data/items-katalog.json` (`esyalar`), `loadClassData` tembel yükler, `items`'a ekler (ana parça 453,85 kB / 500 kB).
+- `itemKind`/`itemTier` önce `katalog` alanına bakar. Dungeondex prospektüsü katalog eşyasında bölümleri `katalog`'dan kurar; her güç
+  "ad · durum" satırı, "Oyundaki durum" rozeti hepsi çalışırsa "Savaşta çalışır", bir kısmı "Kısmen", hiçbiri "Yalnız açıklama".
+- Test: `src/data/srdIds.test.ts` katalog kolu (kimlik biçimi ve tekilliği, EN-AD tekilliği (eşyalar adla bağlanır), `ref` biçimi,
+  enum'lar, yüklü büyü adı, silah eşyasında `esya-silah-bagi.json` satırı ve taban SRD silahı), `src/data/katalog.test.ts`.
+- Dungeondex kartında Türkçe açıklama yoksa PDF'in "Ne işe yarar" paragrafı (`desc.ui`; `Item.text` oluşturucu özetinin yedeği, ham metin sayılmaz). Prospektüs kapsamı `esyaIds().katalog` ayrı listede (SRD paragraf dosyası `data/prospektus/esya-sihirli.json` yalnız SRD eşyaları); A5 sınıflandırması ve SRD kimlik testi katalog eşyalarını saymaz (`loadClassData` onları `items.json` modül dizisine de ekler).
+- Planla fark: O12 (boss yükleyici iskeleti) F'ye kaldı; O3'ün "oluşturucu taban silahı ekler" kısmı A'da değerlendirilir.
+## Görev KATALOG-IKON-AKTAR-3: macenta cep ve komşu hücre taşması betikte (2026-11-26; yalnız görünüm, kural/kayıt sürümü yok)
+
+Kullanıcı kontakt görsellerini inceledi: 99 hücre yeniden üretilmeyecek; `katalog-duzeltme-01…07` manifestte `ertelendi: true`, belgede
+ERTELENDİ notu (kusur betiği işareti korur). İki betik iyileştirmesi (`scripts/esya-ikon.mjs`, yalnız macenta kipi; yeşil 550 ikon bayt
+bayt aynı):
+
+- **Komşu taşması** (`komsuTasmasi`, genel): komşunun ucu hücreye girer ya da kırpım payında durup bu hücrenin yarı saydam parıltısına
+  değer, tam kırpımda tek bileşen olur (zirh-03'te "küçük ayrı bileşen" kuralı hiç tetiklenmedi). Bağlantıyı yalnız opak gövde (α ≥ 250)
+  taşır: hücre içinde etiketlenen gövdeden sınıra değen ve en büyüğün %25'inden küçük olan atılır, korunan iç gövdeye opak yolla
+  ulaşamayan hücre dışı gövde atılır, aradaki yarı saydam pikseller en yakın gövdeye bölüştürülür. Atılan gövde yoksa hiçbir piksel
+  değişmez. Etki: zirh-03 #3, #6, #7, #10 (istenen) + kendiliğinden #1, #2, #12 ve yuzuk-01 #14.
+- **Kapalı macenta cep** (`macentaCepleri`, yalnız manifest `cepTemizle` kimlikleri): zeminin karartılmış tonu (O ≈ s·Z, artık ≤ 28,
+  G ≤ 0,25·min(R, B), s ≥ 0,12), kırpım kenarına değmeyen, 24 px ile kırpımın %4'ü arası bileşen saydam; 1 px geçiş artık ≤ 55.
+  Genel kural denendi, geri alındı: Gemini birçok eşyanın koyu dış çizgisini ve dış zemine açılan gölgeli aralıkları aynı tonla çizmiş;
+  "dış zeminden kopuk" şartı hedef cepleri (yay sarmalı, zincir halkası, ok gölgesi: hepsi dış zemine bağlı) dışarıda bırakıyor, genel
+  kural 300+ ikonun dış çizgisini yiyordu. Liste: yuzuk-02 #6, giyilebilir-04 #7, #8, tuketilebilir-02 #12, silah-03 #2, silah-02 #9,
+  #14, zirh-02 #8, bekleyen-01 #2 (`blazing-fist-gauntlets`; K7 adı KATALOG-1 birleşmesinden).
+- **Açık kalan**: subjugation-pendant halkaları arasındaki açık pembe bant (artık 70–110, zeminin karartılmışı değil: kurala göre nesne
+  rengi), harmonic-rapier tellerinin, springvault yaylarının ve sparkmesh alt kenarının açık pembe karışım pikselleri. ⚠ nightjudge,
+  gloomfang ve shadowpierce'in mor duman/sis parçaları zeminin tam karartılmış tonunda çizildiği için silindi (gri duman kalır); kullanıcı
+  "mor duman korunsun" dediyse bu üç kimlik `cepTemizle`'den çıkarılır.
+- Önce/sonra: `harita/belgeler/ESYA-IKON-KONTROL/katalog-cep-tasma-once-sonra.png` (13 hücre) ve `katalog-tasma-ek-once-sonra.png`
+  (kendiliğinden düzelen 4; klasör git dışı). Kusur raporu (`KATALOG-IKON-KUSUR.md`) yeni çıktılarla yeniden üretildi: kusurlu hücre 99 → 94, belirsiz satır 40 → 42.
+
+## Görev KATALOG-IKON-AKTAR-2: bütün katalog sayfaları, otomatik kusur taraması ve düzeltme sayfaları (2026-11-26; yalnız görünüm, kural/kayıt sürümü yok)
+
+- **23 sayfa içe aktarıldı**: 330 kimlik (323 hücre + 7 `ayniGorsel` kopyası), `public/esya` + `kucuk/`; ilk turun 59 ikonu bayt bayt aynı
+  çıktı. Boyut 6,53 MB (256 px ort. 16,0 KB, 96 px ort. 4,2 KB); `public/esya` toplam 15,57 MB.
+- **Hücre sayıları** (zeminden uzak piksel oranıyla otomatik): 22 sayfada manifestle aynı. tüketilebilir-02 13. hücre çay fincanı =
+  manifestin 13. öğesi `emerald-tea-brew` (uyuşmazlık yok). bekleyen-01'de Gemini 7 eşya çizdi: manifest 1–4, 6, 7 (hücre 5 kehribar taşlı
+  kemik yüzük yedek, `null`, sayfa `not`'unda).
+- **Kusur taraması** (`scripts/katalog-ikon-kusur.mjs`, hücreler gözle denetlenmedi): kenar bandında leylak/pembe (despill sonrası leylak
+  R ≈ G, B baskın; pembe somona döner), somon, bant dışı opak macenta cep, düşük alfalı sis, kaynak hücre kenarında zemin dışı piksel.
+  Eşiğin yarısı ile eşik arası "belirsiz". Sonuç `harita/belgeler/KATALOG-IKON-KUSUR.md`: 99 kusurlu hücre (116 satır), 40 belirsiz satır.
+  Kalibrasyon yalnız ilk turda yakın planla bakılan hücreler (buz/arşimag asası leylak, kutsal asa somon, yaylı bot cebi).
+- **Düzeltme sayfaları**: kusurlu 99 hücre `katalog-duzeltme-01…07` (manifest sonunda, sonraki sayfa ezer; öğede `eskiHucre`), promptlar
+  `harita/belgeler/KATALOG-IKON-DUZELTME.md`: ortak blok, "thin soft glow hugging its silhouette" satırı yerine dış parıltı/hale yasağı
+  (ışıltı yalnız silüetin içinde, zemin tek düz #FF00FF; iki satır çelişeceği için değiştirildi), hücre tarifleri eski `gorunum`.
+  Belirsizler sayfalara girmedi.
+
+## Görev KATALOG-IKON-AKTAR-1: katalog ikonlarının ilk içe aktarma turu (2026-11-26; yalnız görünüm, kural/kayıt sürümü yok)
+
+- **Katalog manifesti hedeftir** (`scripts/esya-ikon.mjs`, kullanıcı kararı): `--manifest <yol>` (varsayılan `data/esya-ikon-sayfalar.json`,
+  davranış aynı). `KATALOG_MANIFESTLER` (`data/katalog-ikon-sayfalar.json`) ve ana dışı `--manifest` kimlikleri oyun kaydı olmadan da
+  `public/esya/<kimlik>.webp` + `kucuk/` olarak yazılır; `ayniGorsel` hücresi bütün hedeflere aynı görseli kopyalar (renk ayırt sonra).
+  Kayıtsız (hiçbir manifestte hedefi olmayan) kimlik özette sayı değil tek tek uyarı.
+- **Silme**: tam çalıştırma, hiçbir manifestin (ana + katalog; bütün sayfalar var sayılarak, `beklenenDosyalar`) hedefi olmayan dosyaları
+  yalnız listeler; `--temizle` ile siler. Eskiden tam çalıştırma yazılmayan her dosyayı siliyordu (katalog dosyaları da giderdi).
+- **Ayırt aşaması** (ESYA-IKON-AYIRT) yalnız ana manifestle çalışır; katalog çalıştırmasında atlanır.
+- **Bekleyen yay**: `titanstring-longbow` → `giant-sinew-longbow` (katalog-1 `items-katalog.json` S1#40 "Dev Kirişli Yay", KATALOG-1 K7 ad
+  önerisi). Diğer beş bekleyen kimlik aynı.
+- **Macenta yaması** (Gemini'nin zemine yakın renkli dikdörtgenleri, silah-07 buz asası): macenta kipinde de yeşildeki uzaklık tabanı;
+  zemine uzaklığı 45'in altı tam saydam, 45–90 rampa (`macentaRampa`). Bağlantısız yama bileşeni bulunmadı (bileşen süzgeci zaten atıyor);
+  görünen dikdörtgenler parıltının düşük alfalı sisiydi. arti-1 bu kuralla yeniden üretildi (görsel aynı, soluk kuyruk kırpıldı).
+- **Denenip geri alınan**: izdüşüm tutmayan pikselde "en az alfa" (renk RGB küpünün sınırına uzatılır). Mavi/sarı parıltıyı düzeltiyor ama
+  beyazımsı haleyi turkuaza, +3 asa/kılıç ucunu yeşile çeviriyordu; fark matı kaldı.
+- **Açık (ilk tur raporu)**: yarı saydam parıltı macenta üstünde belirsiz (renk ile alfa ayrışmıyor): turkuaz/buz parıltısı leylak
+  (zirh-01 #12, silah-07 #3), altın hale somon (silah-07 #11), botların pembe halkası ve şimşek ışıltısı (giyilebilir-04 #5, #10),
+  kapalı küçük cepte gölgeli macenta (yay sarmalı, kayış arası, bot ağzı; giyilebilir-04 #7, #8, #10). Öneri: parıltılı eşyalarda Gemini'ye
+  "dış parıltı/hale yok, ışıltı yalnız silüetin içinde" ya da bu hücreleri yeniden üretmek.
+- Yeşil sayfalar: 39 sayfanın 550 ikonu (1100 dosya) önce/sonra bayt bayt aynı. Boyut: 59 ikon 1201,5 KB (256 px ort. 16,2 KB, 96 px
+  ort. 4,1 KB); 330 ikon ≈ 6,6 MB.
+
+## Görev ESYA-IKON-ARTI: +1/+2/+3 eşyaları Gemini ikon sayfasından; doğrulama modu daraldı (2026-11-26; yalnız görünüm, kural/kayıt sürümü yok)
+
+- **15 artı eşya** (Ammunition, Armor, Shield, Weapon, Wand of the War Mage × +1/+2/+3) artık üst kimliğin ikonunu paylaşmıyor:
+  `data/esya-ikon-sayfalar.json` son sayfası `arti-1.jpg` (5 × 3, satır = +N, Gemini çizimi; +1 sade, +2 mavi rünlü parıltı, +3 altın
+  süslemeli parıltı). Kimlikler oyun kayıtlarıyla birebir tuttu; `data/esya-ikon-ayirt.json`'da bunlara kural yok.
+- **Macenta zemin** (`scripts/esya-ikon.mjs` `zeminKipi`): köşeden okunan zemin `isMagenta` (`scripts/lib/madalyon.mjs`) ise macenta
+  kipi. Taşkın dolgu macenta fazlası (min(R, B) − G > 0) olan ve zemine uzaklığı < 200 pikselleri alır (koyu dış çizgi durdurur).
+  Alfa/renk yeşildeki uzaklık rampasıyla değil `macentaAyristir` ile: Gemini parıltısı tek renk + zemin karışımı olduğundan anahtarlı
+  piksel, anahtarlı bölgeden ≥ 3 px içerideki en yakın nesne pikselinin rengine izdüşürülür (alfa izdüşümden, renk parıltının kendisi);
+  izdüşüm tutmazsa (artık > 30) fark matı a = 1 − fazla/fazla(zemin). Bitişik 3 px'lik geçiş halkası yalnız izdüşüm tutarsa çözülür (dış
+  çizgi ve mor gövde gibi nesne renkleri olduğu gibi kalır). Despill (1, 0, 1) yönündeki fazlayı R ve B'den düşer. İlk deneme (yeşil kuralın
+  macenta aynası) +3'ün altın halesini somon-pembe bırakıyordu. Yeşil sayfalarda kod yolu değişmedi: 39 sayfanın 550 ikonu (256 + 96)
+  önce/sonra bayt bayt aynı.
+- **Hafif doğrulama modu güncellemesi** (kullanıcı kararı): her görevde typecheck + ilgili testler + build; `check:harita` yalnız harita
+  JSON'u/görseli/yükleyicisi ya da savaş çizim koduna, `check:ses` yalnız ses dosyası/motoru/`data/ses*.json`'a dokunan görevde; yalnız
+  ikon/görsel varlık/veri/doküman görevlerinde ikisi de çalıştırılmaz ve raporda "dokunulmadı" yazılır.
+
+## Görev KARAR104-KALAN: KARAR104'ün ertelenen ve ⚠ maddeleri (2026-11-26; kural sürümü 104'e eklendi, kayıt sürümü 26)
+
+- **Kural sürümü (kullanıcı kararı):** yeni sürüm açılmadı; düzeltmeler 104'e eklendi (104 çıkalı saatler oldu, 104'te kayıtlı
+  gerçek savaş yok). Her düzeltme `karar104On` ile kapılı; 103 ve altı aynen (`karar104.test.ts` her madde için 103 ↔ 104).
+- **A6 Cutting Words ıskada** (SRD 5.2.1 s. 35 "makes a damage roll"): ıskada da hasar zarı atan büyü saldırısında (Acid Arrow
+  `halfOnMiss`, Potent Cantrip) Bard'ın tepkisi `cuttingWordsDamage` ile; zar toplamdan yarıya bölünmeden önce düşer (`spells.ts`).
+  Silah saldırısında ıskada hasar zarı yok (Graze sabit değiştirici: zar değil). 103'te ıskada tetik yok.
+- **A6 Quivering Palm vazgeçme** (SRD 5.2.1 s. 52 "when you take the Attack action on your turn, you can forgo one of the attacks to
+  end the vibrations"): 104+ bitirmek Attack eyleminin bir saldırısı (`economy.ts`; kalan saldırı varsa ondan düşer, yoksa Attack
+  eylemi başlar ve kalanlar sürer). "Take an action" yolu bundan hep kötü olduğundan ayrı düğme yok. Aynı tur Unarmed Strike isabeti
+  varken komut kurar; bitirmek için `use_feature` `choice: 'end'` (`apex.ts` `palmEnding`; arayüzde "Quivering Palm: titreşimi
+  bitir"). 103: bitirmek eylem, isabet turunda bitirilemez. Yapay zekâ hâlâ kullanmaz (MONK-DENETIM D6).
+- **A6 Hurl Through Hell** (SRD 5.2.1 s. 76; alt sınıf dış pakette, kullanıcının kitapçık metninde slot yenilemesi yok, SRD esas
+  alındı): 104+ `apex.ts` `hurlEvents`: (1) "you can try": oyuncuya sorulur (`askChoice`, tetik `choice`; öneri kullanım varsa kullan
+  = eski otomatik davranış), (2) "Once per turn" (`traitTurns['hurl-through-hell']`), (3) kullanım yoksa Pact Magic slotu harcanıp
+  kullanım geri gelir ve harcanır (eylemsiz; öneri kullanmamak: sim ve "Sor" dışı ayarda eskisiyle aynı), (4) hedef "disappears":
+  Banishment'ın geçici çıkış etkisi (`banished` + `ethereal`, `grants: Incapacitated`, `endAfterSourceTurn`), Warlock'un sonraki
+  turunun sonunda biter ve hedef eski altıgenine ya da en yakın boş altıgene döner (reducer `unstack`). 103: her isabette sorusuz,
+  hedef yerinde Incapacitated, slot yenilemesi yok.
+- **A6 Holy Nimbus yenilenmesi:** B94'te zaten SRD 5.2.1 s. 57 ile aynı (kullanım yoksa 5. seviye slot eylemsiz harcanır, uzun
+  dinlenmede kullanım döner; slot savaş dışında harcanmaz ama sonuç aynı: kullanım yalnız savaşta işe yarar). Değişiklik yok.
+- **A6 Dark One's Own Luck** (SRD 5.2.1 s. 76 "you can use this feature to add 1d10 … after seeing the roll", kullanım eklenince
+  harcanır): 104+ (`k104` işareti) sahibine sorulur (tetik `boon`, öneri kullan), 1d10 tutmasa da kullanım gider (`ExtraDie.spendAlways`),
+  en iyi 10 bile yetmiyorsa hiç sunulmaz (`skipHopeless`, `onFail` zarında zarın en büyüğüyle). 103: sorusuz, yalnız tutarsa harcanır.
+- **A6 Supreme Sneak** (SRD 5.2.1 s. 64 "doesn't end that condition on you if you end the turn behind Three-Quarters Cover or Total
+  Cover"): 104+ Stealth Attack saldırı anında açığa çıkarmaz (`revealEvent` yerine işaret `traitTurns['supreme-sneak']`); Thief turunu
+  bitirirken görüş hattı olan her canlı düşmana göre ¾ ya da tam siperde değilse açığa çıkar (`stealth.ts` `supremeSneakEndEvents`,
+  tur sonu zinciri). ⚠ "Behind cover" kime göre yazmıyor: Hide'ın bütün düşmanlar yorumu (bilinçli sapma A17) alındı. Bulunan eski
+  hata: 96–103'te GENEL96 C12 `attackRevealEvents` Stealth Attack yapanı yine açığa çıkarıyordu (özellik fiilen işlemiyordu); 104'te
+  aynı komutun açığa çıkışı atlanır. 103 ve altı dokunulmadı (replay).
+- **A7 Unconscious eşya düşürme + yapay zekânın yerden alması** (SRD 5.2.1 s. 191 "You drop whatever you're holding"; GENEL-SAVAS
+  B40): 104+ komut içinde Unconscious olan (0 HP, Sleep, Knocking Out…) yaratık elindeki silahları altıgenine düşürür
+  (`heldItems.ts` `unconsciousDropEvents`, komut sonu; S2 el modelinin `item_dropped`'ı, bağlı silah da). Yapay zekâ ayılınca
+  kendi düşen silahını bitişikten ya da altıgeninden alır (`ownDroppedNear`, `ai.ts` `chooseCommand` turun başında; turda serbest
+  nesne etkileşimi). Canavarların silahı el modelinde değil (`weaponOptions` boş): düşürmez (stat bloğu saldırıları). Haritasız
+  savaşta ve savaşı bitiren düşüşte düşürmez. ⚠ Kalkan (giyilir) ve elde tutulan büyü etkileri (Flame Blade, Produce Flame) kapsam
+  dışı. 103: düşürmez. Sim etkisi: düşüp ayılan parti üyesi bir serbest etkileşimle silahını alır (hızlı regresyon DENGE.md).
+- **A8 Swarm varışta da paylaşır** (SRD 5.2.1 "The swarm can occupy another creature's space and vice versa": metin gönüllü hareketle
+  sınırlamıyor; SWARM95'in ⚠ kapsam dışı kısmı): 104+ ışınlanma (`teleport.ts` `teleportProblem`: Misty Step, Fey Step, Blink
+  Steps…), zorla hareket (`forced.ts` `pushOutcome`: itme/çekme, Repelling Blast, Thunderwave; tek ve çok altıgen) ve Game Master
+  yerleştirmesi (`movement.ts` `executePlace`) tek giriş `arrivalOccupant`'tan: sürü dolu altıgene, sürü olmayan yalnız sürülerin
+  altıgenine girer (`swarmShareOk` aynen). Çağırma varışı motorun seçtiği boş altıgen olduğu için değişmedi. 103: varışta sürünün
+  altıgeni dolu.
+- **A9 Ready yanıt listesi** (SRD 5.2.1 s. 186 "decide what … the action you will take", GENEL-SAVAS A23): 104+ yanıtlara Dash,
+  Disengage, Dodge, Help, Hide, Utilize eklendi (`data/hazirla.json` `yanitlar` `surum: 104`, `ready.ts` `readyResponsesFor`; tür
+  `ReadyResponse`). Salma eylemin kendi yürütücüsünden (eylem ekonomisi yok, tepki harcanır; iç komut sıra dışı çalışır,
+  `commands.ts` `readyInner`): Dodge Kaçın durumu, Hide Gizlen zarı, Help hedefi salınırken (Help'in geçerli hedefleri), Utilize
+  bitişik nesnenin varsayılan etkileşimi (SRD örneği kolu çekmek; arayüzde nesne seçimi, `objectCommand`). Dash: tepkide başkasının
+  turunda hareket hakkı olmadığından Dash'in verdiği ek hareket kadar (hız) yürür, "move" yanıtıyla aynı yol. Disengage SRD
+  metniyle eklendi; tepkide hareket olmadığından çoğunlukla etkisiz (panelde not). Kayıt sürümü 26 kaldı (yeni olay türü yok;
+  `readied.response` yeni türleri isteğe bağlı alanlarla taşır). Yapay zekâ Ready'yi hâlâ kullanmaz (A27, bu görevin listesinde
+  değildi). 103: yalnız saldırı, hareket, büyü.
+- **⚠ a Storm of Vengeance yıldırım hedefleri** (SRD 5.2.1 s. 165 "six different creatures or objects of your choice beneath the
+  cloud"; A1'in ⚠'si): 3. turda büyücüye sıralı çoklu seçimle sorulur (`stormStage.ts`, `askPicks`); adaylar bulutun altındaki bütün
+  yaratıklar (dost da), öneri eski otomatik seçim (büyücünün düşmanlarından merkeze en yakın altı). Kancasız Rng, yapay zekâ ve
+  "Her zaman/Asla" ayarında sonuç aynı (sim imzası değişmez). ⚠ Nesneler hâlâ hedef değil (canavar/nesne hasar yolu ayrı; asit
+  aşaması da nesnelere işlemez).
+- **⚠ b Cloaker paylaşılan hasarın türü** (SRD 5.2.1 s. 274 "the target takes the same amount of damage"; A2'nin ⚠'si): komutta
+  Cloaker'ın aldığı hasar olaylardaki tür parçalarına ayrılır (`attach.ts` `takenByType`: saldırı, save ve süren etki olayları ile
+  ek hasarları); hedef her parçayı o türle alır ve kendi direnç/bağışıklık/zayıflığı işler (`adjustDamage`; emme 0 sayılır). Türü
+  bulunamayan kalan türsüz. Yapışma yalnız 104'te olduğundan 103'te paylaşım hiç yok.
+- **⚠ c Darkmantle hızı** (SRD 5.2.1 s. 279 "Its Speed becomes 0, it can't benefit from any bonus to its Speed, and it moves with the
+  target … On its turn, the darkmantle can detach itself by using 5 feet of movement"): yapışınca Darkmantle'a `speedMult: 0` etkisi
+  (`attachHold`; veride `yapisma.speedZero`): hız 0, Dash eki de 0 (Dash anındaki hızdan, KARAR101). Ayrılma metindeki gibi kendi
+  turunda 5 ft hareketle (taban hızdan; hız 0 kuralı bağlıyken yürümeyi yasaklar, ayrılmayı değil); ayrılınca etki kalkar, kalan
+  hareket normal hızdan. Hedef kaçınca/ölünce de kalkar. Hedefle birlikte hareket A2'deki gibi. 103'te yapışma yok.
+- **⚠ d 0 HP'den kalkış saati** (SRD 5.2.1 s. 18 "regains 1 Hit Point after 1d4 hours"; A11'in ⚠'si; savaş dışı, sürümsüz): SRD
+  kipindeki uzun dinlenmede 0 HP'de (ölü değil) biri varsa 1d4 saat zamana eklenir (`characterRest.ts` `zeroHpWakeHours`). Yolculuk:
+  `long_rested.hour` + 8 + 1d4 (Normal/Zor; Kolay ev kuralında eklenmez), olayda `wakeHours`. Serüven: dinlenme düğümü, han ve
+  bozgunda yeniden deneme (Normal'de düşenler dahil) olaylarında `wakeHours`, reducer `saat`e ekler; zar Serüven tohumu + dinlenme
+  sayısından (Serüven komutları zarsız, replay aynı). Saat yalnız serbest gezintide (`saat`) tutulur: saatsiz eski kayıtta gün
+  dinlenme sayısından, eklenecek saat yok (değişmez). Alanlar isteğe bağlı: eski kayıtlar aynen yüklenir.
+- **⚠ e Likantrop laneti savaşta** (A4'ün ⚠'si; SRD 5.2.1 s. 339 Werewolf Bite, aynı metin Wererat/Wereboar/Weretiger/Werebear: "If
+  the cursed target drops to 0 Hit Points, it instead becomes a Werewolf under the GM's control and has 10 Hit Points"): SRD'de savaş
+  içi mekanik var, uygulandı (A4'teki "yalnız işaret" kullanıcı kararının yerine bu görevin "SRD'de savaşta mekaniği varsa uygula"
+  talimatı). 104+ komut sonu (`src/battle/lycanthrope.ts`): bu komutta 0 HP'ye düşen (ölmeyen) lanetli yaratık savaştan çekilir
+  (`retreated` + yeni isteğe bağlı alan `floor: 'likantrop'`; ölüm save'i atmaz, tarafını ayakta tutmaz) ve aynı altıgende Game
+  Master'ın tarafında laneti verenin stat bloğuyla 10 HP'li canavar girer (`H-likantrop`, savaş başındaki canavar kurulumu
+  `lateSummonEvents`; yapay zekâ oynatır). Savaş sonunda karaktere `lanet.donustu` (karakter listesinde "canavara dönüştü" notu);
+  lanet sonraki savaşlara karakter durumundan taşınır (`withStatus`). Kayıt sürümü 26 kaldı (yeni olay türü yok). ⚠ Kalanlar:
+  Shape-Shift (canavarın biçim değiştirme bonus eylemi) yalnız boyut/hız değiştirir, savaş istatistiğine etkisi olmadığından
+  (SRD "Its game statistics, other than its size, are the same") uygulanmadı; dönüşen karakterin Game Master'ın elinden kurtarılması
+  ve Remove Curse savaş dışı (Game Master kaydı siler); savaşı bitiren düşüşte yeni canavar gelmez, yalnız `donustu` yazılır.
+  103: yalnız işaret.
+## Görev ESYA-IKON-AYIRT: aynı ikonu paylaşan eşya varyantları ayrıştı (2026-11-26; yalnız görünüm, kural/kayıt sürümü yok)
+
+61 kayıt SRD üst kimliğinin tek ikonunu paylaşıyordu (Ammunition/Armor/Shield/Weapon/Wand of the War Mage +1/+2/+3, Armor/Potion/Ring of
+Resistance ×13, Armor of Vulnerability ×3, Crystal Ball ×4). `scripts/esya-ikon-ayirt.mjs` (veri `data/esya-ikon-ayirt.json`) taban
+ikondan 45 kayda ayrı dosya üretir; Crystal Ball kendi çizimiyle kalır (gerçek çizimli kayda dokunulmaz), üç türevi küre rengi + glif alır.
+
+- **+1/+2/+3 (15 kayıt) bu hatta yok** (kullanıcı kararı, aynı gün): ilk sürümdeki nadirlik renkli +N köşe rozeti kaldırıldı; ikonları
+  Gemini'den ayrı bir ikon sayfası olarak gelecek ve `data/esya-ikon-sayfalar.json` ile içe aktarılacak. O zamana dek üç kayıt yine
+  üst kimliğin ikonunu paylaşır (5 grup × 3).
+- **Resistance**: yalnız doygun pikseller (taş, iksir sıvısı, parıltı) hasar türü tonuna döner, metal/deri gövde kalır; köşede hasar
+  glifi (public/glif). 13 tonun bazıları yakın (necrotic/piercing/slashing grimsi, force/thunder mor-lacivert): ayırıcı asıl glif.
+- **Vulnerability**: kırmızımsı ton + glif + sol üstte kırmızı aşağı ok (Resistance'tan ayrışır).
+- **Crystal Ball türevleri**: Mind Reading pembe + psychic, Telepathy mor + enchantment, True Seeing altın + divination (göz) glifi
+  (görev önerisi "ışık" yerine göz: True Seeing görme büyüsü). Gerçek çizim gelirse `esya-ikon-sayfalar.json`'da kendi hücresi olur ve
+  betik o kaydı atlar.
+- **Taban yeri**: üst kimlik oyun kaydı olmadığından public/esya'da yok (ikon hattı yalnız oyun kayıtlarını yazar, artığı siler). Taban
+  `assets/esya-taban/` (256 + kucuk/96; depoda) — `npm run esya-ikon` yazar ve sonunda ayırt aşamasını çalıştırır; ayırt betiği tek başına
+  da çalışır (idempotent, ham sayfa gerekmez).
+- ⚠ Yerelde ham sayfa `assets-ham/esya/duzeltme-9.jpg` adında, manifest `duzeltme-09.jpg` bekliyor: tam `npm run esya-ikon` bu sayfayı
+  eksik sayıp 5 kaydı (healing iksirleri, spyglass) eski görsele döndürür ve `esyaIkon.test.ts` yerelde 449 ≠ 448 verir. Bu görevde
+  düzeltilmedi; o 10 dosya geri alındı.
+
+## Görev KARAR104: bekleyen kullanıcı kararları SRD 5.2.1'e göre (2026-11-24; kural sürümü 104 `KARAR104_VERSION`, kayıt sürümü 26)
+
+Kapsam kullanıcıyla bu oturumda belirlendi (yol haritası dosyası depoda yoktu); kaynak `harita/belgeler/GECE-KUYRUGU-RAPOR.md`
+"Karar gerekli" ve `harita/belgeler/EKSIK-TARAMA.md`. Tek sabit `src/battle/karar104Surum.ts` (`KARAR104_VERSION` 104, `karar104On`);
+103 ve altı (eski kayıt, replay) aynen. Testler `src/battle/karar104.test.ts` (103 ↔ 104 + replay). Sıra küçükten büyüğe, her madde ayrı
+commit: A1, A3, A4, A11, A2, A10, A5. Değişen eski testler: `ruleVersion.test.ts`, `g6.test.ts` (103 → 104); `SAVE_VERSION` 25 → 26
+(`s1`, `g1`, `areaView`, `statusFx`).
+
+- **Ertelendi (kullanıcı kararı, sonraki tura):** A6 SRD-12 sınıf özelliği sapmaları (Cutting Words ıskada, Quivering Palm vazgeçme,
+  Holy Nimbus/Hurl Through Hell yenilenme, Dark One's Own Luck zamanı, Supreme Sneak siper zamanı), A7 Unconscious eşya düşürme + yapay
+  zekânın yerden silah alması (GENEL-SAVAS B40), A8 Swarm'ın başka yaratığın altıgeninde durması (SWARM95), A9 Ready yanıt listesi
+  (Dash/Disengage/Dodge/Help/Hide/Utilize; GENEL-SAVAS A23). Çoklu sınıf kural sürümü 105'e (başka dal), bu göreve girmedi. **Hepsi KARAR104-KALAN'da
+  kapandı (aynı sürüm 104; yukarıdaki bölüm); A1, A2, A4 ve A11'in ⚠'leri de.**
+- **A1 Storm of Vengeance 2–10. tur aşamaları** (SRD 5.2.1 s. 165 "At the start of each of your later turns"): büyü verisinde `k104`
+  bloğu (`zone.stages`: tur, save, hasar, `targets`, `persist`), alan yapımda `stage: 1`, büyücünün her tur başında `zone_stage` olayı
+  (`src/battle/stormStage.ts`, `commands.ts` tur başı zinciri; kayıt sürümü 26). 2. tur 4d6 Acid, 3. tur altı yıldırım (DEX, 10d6
+  Lightning, yarı), 4. tur 2d6 Bludgeoning, 5–10. tur 1d6 Cold; 5. turdan sonra alan zorlu arazi, yoğun örtü ve menzilli silah
+  saldırısı yok (saldıran ya da hedef alandaysa otomatik ıska; `zones.ts` `stagedSpec`, `noRangedWeapon`). Hasar aşamada bir kez atılır.
+  ⚠ Yıldırımın altı hedefi oyuncuya sorulmuyor: büyücünün düşmanlarından merkeze en yakın altısı; nesneler (asit, yıldırım) hedef
+  değil; "strong wind" ayrıca uygulanmadı (menzilli silah saldırısı zaten yok). Yapı: 103'te yalnız yapım turu.
+- **A3 boğulma** (SRD 5.2.1 "is suffocating" + Rules Glossary Suffocation): süren etkide `noBreath` (`true`; Water Elemental Whelm
+  `unlessWater`: su soluyan etkilenmez). Rug of Smothering Smother ve Whelm etkisinde (`data/canavar-ekleri-a2.json` `effect.noBreath`),
+  Gelatinous Cube Engulf yutma yolunda (`swallow.noBreath`); Darkmantle örtmesi A2'de. Nefes sayacı su altıyla aynı yol
+  (`underwater.ts` `smothered` → `holdingBreath`: 1 + CON dakika tutar, sonra her tur sonu 1 Exhaustion; etki bitince nefes alır,
+  boğulmadan gelen Exhaustion gider). 103'te etki `noBreath` taşımaz.
+- **A4 likantrop laneti yalnız işaret** (kullanıcı kararı; SRD 5.2.1 Werewolf/Wererat/Wereboar/Weretiger/Werebear ısırığı, CON DC 11–14):
+  `data/canavar-ekleri-a2.json` `lanet` (5 saldırı, `surum` 104), `ridersA2.ts` `lycanthropyEvents`: Humanoid hedef (oyuncu karakteri
+  ya da Humanoid canavar; Beast biçimi değil) save'i başaramazsa süren etki `lycanthropy` (canavar kimliği), başarırsa o yaratığın
+  lanetine 24 saat bağışık. Savaş sonunda karaktere `CharacterStatus.lanet` (`partyStatus.ts`), dinlenmeler kaldırmaz
+  (`characterRest.ts` `moralPart`), karakter listesinde dinlenme panelinde "Lanetli" satırı. ⚠ 0 HP'de canavara dönüşme ve Game
+  Master'ın denetimine geçme yok (bilinçli); Remove Curse ile kaldırma savaş dışı (Game Master kaydı siler).
+- **A11 0 HP'de uzun dinlenme** (GENEL-SAVAS G6/D21; kullanıcı kararı: Normal SRD, Kolay ev kuralı; savaş dışı, sürümsüz):
+  `characterRest.ts` `longRestStatus(…, zeroHp)`: `srd` (varsayılan; SRD 5.2.1 s. 185 "at least 1 Hit Point", s. 18 stabil yaratık
+  1d4 saatte 1 HP) dinlenme başlamaz, karakter 1 HP ile kalkar, başka kazanç yok; `ev` eski davranış (tam). Nerede hangisi: karakter
+  listesi ve Game Master "Hepsini dinlendir" SRD (zorluk yok; listede "1d4 saat sonra 1 HP" notu); yolculuk zorluğa göre
+  (`data/yolculuk/ayarlar.json` `zeroHpLongRest`: Kolay ev, Normal/Zor SRD); Serüven dinlenme düğümü, han ve bozgunda yeniden deneme
+  yeni anahtar `kolayDinlenme` (varsayılan kapalı = SRD). Hapishane başarısızlığı (`dragBack`) sürüklenme saatlerinde önce uyanma
+  (1 HP) sonra uzun dinlenme: sonuç eskisiyle aynı. ⚠ 1d4 saatlik süre yolculuk saatine eklenmiyor; Serüven bozgun tekrarı Normal'de
+  düşenleri 1 HP ile yeniden savaşa sokar (`sim:zincir` ölçülmedi).
+- **A2 yapışma** (SRD 5.2.1 Stirge Proboscis s. 330, Darkmantle Crush s. 279, Cloaker Attach s. 274): yeni modül
+  `src/battle/attach.ts`, kural `data/canavar-ekleri-a2.json` `yapisma` (`surum` 104). Tek doğru kaynak hedefteki süren etki
+  (`attachedBy`); yapışan bağlıyken hedefe bitişik kalır (komut sonunda hedefin yanındaki en yakın boş altıgene `teleported`, yer
+  yoksa düşer), hedef yürürken yapışanın fırsat saldırısı yok (`features.ts`). Yapışan kendi yürüme/atlama komutuyla 5 ft harcayarak
+  ayrılır (`commands.ts` `detachSelfEvents`). Ayırma: hedef `escape` (Darkmantle DC 13, Cloaker DC 14 STR (Athletics); Stirge zarsız
+  `attachAuto`), Stirge ve Cloaker'da 5 ft içindeki dost `help` (`escapeCheck.allyHelp`, yapay zekâ da kullanır). Kısıtlar
+  (`monsters.ts` `attachBlock`): Stirge bağlıyken Proboscis yok, Cloaker Attach'ı başka hedefe yok, Darkmantle yalnız hedefe ve
+  avantajlı (`attachSources`). Stirge 2d4 Necrotic stirge'nin tur başında (`sourceTurnDamage`). Darkmantle avantajlı isabette
+  Medium ya da küçük hedefi örter: Blinded + nefes alamaz (A3 `noBreath`). Cloaker: hedef Blinded; cloaker bütün türlere dirençli
+  (yarı, aşağı) ve komut sonunda aldığı kadar hasar hedefe (`effect_tick`). ⚠ Paylaşılan hasar türsüz (hedefin direnci işlemez);
+  Darkmantle'ın "Speed 0, hız bonusu yok" kısmı ayrıca uygulanmadı (hareket ayrılma sayılır); yapışanın irtifası hedefi izlemez;
+  yapay zekâ bilerek ayrılmaz.
+- **A10 eşya ↔ silah bağı** (KARAR101 5e, TE99 K-D2; kullanıcı kararı: ana silah varsayılan, oyuncu isterse seçer; SRD 5.2.1 s. 253
+  "made with this magic weapon"): uygun silahlar `data/esya-silah-bagi.json` (36 silah eşyası; SRD tür satırından: liste, `any`,
+  `melee`; asalar Quarterstaff, Rod of Lordly Might Mace), karakterde yeni alan `CharacterSheet.silahBagi` (eşya adı → silah adı;
+  yoksa ana silah = sayfadaki ilk uygun silah; geçersiz seçim ana silaha düşer), modül `src/rules/itemBinding.ts`. Savaşta 104+:
+  eşyanın silah bonusu yalnız bağlı silah seçeneğine (`create.ts` `k104Alt`, savaş başında sürüme göre seçilir), isabet eki
+  (`onHit`) yalnız bağlı silahla (`itemHitsFor`, savaşçıda `k104` işareti). Uygun silah taşımayan karakterde eşyanın bonusu ve
+  eki işlemez (oluşturucuda uyarı). Oluşturucu donanım adımında bağlanan eşyanın altında "Bağlı silah" seçimi. Cephane
+  (Ammunition, +N, Slaying) ve Javelin of Lightning TE99 yolunda kaldı. 103 ve altı: bonus her silaha (eski davranış). ⚠ Aynı
+  silahın iki girdisi ayrılmaz (bağ silah adına); kayıt sürümü değişmedi (alan isteğe bağlı).
+- **A5 otomatik seçimler "Sor"a bağlı** (kullanıcı kararı: tepki ayarındaki Sor; kancasız Rng/simülasyon ve yapay zekâ bugünkü
+  otomatik seçimi önerir, imza değişmez): seçim istemi `askChoice` (tetik `choice`; "Her zaman"/"Asla" ayarında öneri) ve yeni sıralı
+  çoklu seçim `rules/choice.ts` `askPicks` (her adımda kalan adaylar, öneri sıradaki otomatik aday, "Seçme" bitirir). 104+:
+  Sculpt Spells (korunacak yaratıklar, `spells.ts`; Careful Spell aynı havuz), Preserve Life (iyileştirme sırası, `cleric.ts`),
+  Land's Aid (save atacaklar + iyileşecek tek yaratık, `druid.ts`), Superior Hunter's Prey (ikinci hedef, `classTraits.ts`),
+  Intimidating Presence (hedefler, `apex.ts`), Stroke of Luck (kullanmadan önce `boon` sorusu, `effectDice.ts`, `k104` işareti).
+  Zaten soran: Bardic Inspiration (98), Improve Fate, Peerless Aim, Heroic Inspiration (99). 103 ve altı: sorusuz eski yol.
+  ⚠ Çok hedefli seçimler sıralı istem (hedef başına bir soru); Land's Aid'de dost da seçilebilir (SRD "of your choice").
 
 ## CELESTIAL-KANAT-IYILESME: Kırık Kanat uçuşu iyileşince melek kanadı ve renkli gövde (2026-11-23; yalnız görünüm, kural/kayıt sürümü değişmedi)
 

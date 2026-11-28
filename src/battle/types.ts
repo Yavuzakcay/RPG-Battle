@@ -85,6 +85,8 @@ export interface ActiveEffect {
   aura?: import('./auraCore').AuraSpec;
   /** Kuyruk K54: birden çok aura (Son Ders: save bonusu + tur başı Motivasyon). */
   auras?: import('./auraCore').AuraSpec[];
+  /** Görev KATALOG-GUC-TAM (sürüm 109): katalog güçlerinin alanları (`katalog109.ts`). */
+  k109?: import('./katalog109Types').K109Fx;
   /** Kuyruk K54 (sürüm 25): hareketi fırsat saldırısı doğurmaz (Çevik Yaşlı). */
   noProvoke?: boolean;
   /** Kuyruk K54b (sürüm 27): zor zemin ve zemin (yüzey) hasarı yok sayılır (Kuşbakışı Plan; `groundWard.ts`). */
@@ -384,6 +386,22 @@ export interface ActiveEffect {
   attackAdv?: boolean;
   berserk?: boolean;
   swallowedBy?: string;
+  /**
+   * Görev KARAR104 (sürüm 104, A3): etki sürerken nefes alamaz (SRD 5.2.1 "is suffocating": Rug of Smothering Smother, Gelatinous
+   * Cube Engulf, Darkmantle örtmesi; `unlessWater` Water Elemental Whelm: su soluyan nefes alır). Nefes sayacı su altıyla aynı
+   * (`underwater.ts` `holdingBreath`).
+   */
+  noBreath?: true | 'unlessWater';
+  /** Görev KARAR104 (sürüm 104, A4): likantrop laneti (canavar kimliği: werewolf, wererat…); yalnız işaret, savaş sonunda karaktere `lanet`. */
+  lycanthropy?: string;
+  /** Görev KARAR104 (sürüm 104, A2): bu etki yapışmadır (yapışan yaratığın kimliği; `attach.ts`); `attachAuto` ayırma zarsız (Stirge). */
+  attachedBy?: string;
+  attachAuto?: boolean;
+  /** Görev KARAR104 (A2, Cloaker): yapışanın üstünde; aldığı hasar kadar bu hedef de hasar alır. */
+  attachShare?: string;
+  /** Görev KARAR104-KALAN (Darkmantle Crush "Its Speed becomes 0, it can't benefit from any bonus to its Speed"): yapışanın hız
+   * etkisi (`speedMult: 0`), değer hedefin kimliği; yapışma bitince ya da kendi 5 ft'iyle ayrılınca kalkar. */
+  attachHold?: string;
   /** Görev D1 (86+): `at` hasar yutanın tur başında (varsayılan) ya da sonunda; `disgorge` + `since` (Giant Frog): yutulduğu turdan sonraki ilk tur sonunda hasar, ölmezse kusulur. */
   swallow?: { dice: string; type: string; dice2?: string; type2?: string; escapeDamage: number; escapeDc: number; at?: 'start' | 'end'; disgorge?: boolean; since?: number;
     /** Görev WS92 (92+): yutulan midede (konum yutanınki, hücre kaplamaz, dışarıdan Total Cover). */
@@ -776,6 +794,8 @@ export interface Avatar {
   /** Görev P0: renk tonu kaydırma (derece; CSS hue-rotate) ve halka rengi (çizim anında; ek görsel yok). */
   hue?: number;
   ring?: string;
+  /** MUHUR-OLCEK: jetonun görsel ölçeği (boyut sınıfı ölçeğinin yerine; `Monster.jetonOlcek`). Yalnız çizim; mekanik tek altıgen. */
+  scale?: number;
 }
 
 /** Savaştaki bir yaratık (karakter veya düşman). */
@@ -784,7 +804,12 @@ export type ReadyResponse =
   | { kind: 'attack'; option?: AttackOption; attackIndex?: number; /** Görev B95-B (97+): hazırlanan saldırının Cunning Strike seçenekleri. */ cunning?: CunningOption[] }
   | { kind: 'move'; to: Offset }
   /** `slotLevel` hazırlarken harcanan slot (cantrip'te null). */
-  | { kind: 'spell'; spellName: string; slotLevel?: number | null };
+  | { kind: 'spell'; spellName: string; slotLevel?: number | null }
+  /** Görev KARAR104-KALAN A9 (104+, SRD 5.2.1 s. 186 "the action you will take"): Dash (hızın kadar hareket, `to`), Disengage,
+   * Dodge, Help (hedef salınırken), Hide, Utilize (nesne ve etkileşim). */
+  | { kind: 'dash'; to: Offset }
+  | { kind: 'disengage' } | { kind: 'dodge' } | { kind: 'help' } | { kind: 'hide' }
+  | { kind: 'utilize'; objectId: string; action: ObjectAction; to?: Offset };
 /** Kurulmuş hazırlık (`readied` olayı). Tutulan büyünün konsantrasyon adı `ready:<büyü>`. */
 export interface ReadiedAction { trigger: string; sourceId?: string; hex?: Offset; response: ReadyResponse; round: number }
 export interface Combatant {
@@ -809,6 +834,8 @@ export interface Combatant {
   sinif97?: boolean;
   /** KAPSAM103 (kural sürümü 103+): savaş başında konan işaret (Empowered Evocation Wizard büyüsü + INT, Gift of the Depths su soluma). */
   k103?: true;
+  /** Görev KARAR104 (104+): durum görmeyen yardımcılar için savaşçı işareti (eşya isabet ekinin bağlı silahı). */
+  k104?: true;
   /** Görev B94: yalnız savaş kurulumuna dek (startBattle siler): 93 ve altı savaşta geri eklenecek eski slotsuz büyüler. */
   freeSpellsPre94?: Record<string, string>;
   /** Kuyruk K50: imza alt sınıfı (`data/imza.json`; pasifler, saldırı kancası). */
@@ -820,6 +847,8 @@ export interface Combatant {
   /** Kuyruk K53 S5: pasif auralardan (syncAuras): durum bağışıklığı, can yenileyemez, ölüm save dezavantajı. */
   auraImmune?: string[];
   auraNoHeal?: true;
+  /** Görev KATALOG-GUC-TAM (109): pasif aura iyileşme çarpanı (`auraCore` `healMult`). */
+  auraHealMult?: number;
   auraDeathDis?: true;
   /** Kuyruk K54: aura ölüm save avantajı (Dar Gün Aurası). */
   auraDeathAdv?: true;
@@ -843,8 +872,11 @@ export interface Combatant {
   possessionImmune?: string[];
   /** Kuyruk 18 H3: Countercharm verebilecek (30 ft, tepkisi hazır) Bard'ın kimliği (reducer `syncAuras` yazar). */
   countercharmBy?: string;
-  /** Kuyruk 19: savaşta harcanabilen HP zarları (Lifedrinker); savaş sonu karaktere yazılır. */
-  hitDice?: { die: number; left: number };
+  /**
+   * Kuyruk 19: savaşta harcanabilen HP zarları (Lifedrinker); savaş sonu karaktere yazılır. Görev MC4: çoklu sınıfta zar türü
+   * başına kalan (`pool`; `die` kalanların en büyüğü, harcama ondan).
+   */
+  hitDice?: { die: number; left: number; pool?: Record<string, number> };
   /** Kuyruk 19: kalıcı azalmalar (canavar ek etkisi; Greater Restoration kaldırır): HP maksimumundan düşen. */
   maxHpLoss?: number;
   /** Kuyruk 19: Dominate: büyücünün tepkisi harcandı, yönetilen yaratık tepki veremez (türetilmiş). */
@@ -891,7 +923,7 @@ export interface Combatant {
   fateBy?: string;
   fateFoe?: string;
   /** Kuyruk 19 (SRD denetimi): eşya isabet ekleri, yüklü büyülerin DC/saldırısı (kaynak → değer), yalnızca eşyadan bilinen büyüler. */
-  itemHits?: Array<{ label: string; dice: string; type: string; vs?: string[]; ranged?: boolean; melee?: boolean; critOnly?: boolean; /** Görev TE99 */ ammo?: boolean; weaponId?: string; replaceType?: boolean }>;
+  itemHits?: Array<{ label: string; dice: string; type: string; vs?: string[]; ranged?: boolean; melee?: boolean; critOnly?: boolean; /** Görev TE99 */ ammo?: boolean; weaponId?: string; replaceType?: boolean; /** Görev KARAR104 (A10) */ bound?: string | null }>;
   itemCasts?: Record<string, { dc?: number; attack?: number }>;
   itemOnlySpells?: string[];
   itemTraits?: string[];
@@ -990,8 +1022,18 @@ export interface Combatant {
   monsterId?: string;
   /** Kuyruk 33: kalan efsanevi eylem kullanımı (yoksa tam) ve bu tur kullanılan tekrarlanmaz eylemler. */
   legendaryLeft?: number;
+  /**
+   * Görev KATALOG-F0 (107+): canavar kaydının yarı can fazı bloğu (oluşturulurken kopya; replay veri dosyasından bağımsız),
+   * geçildiyse `faz: 2` (geri dönmez), Faz 2'nin Recharge'lı alan çarpanı ve tur başına ek efsanevi eylem hakkı.
+   */
+  faz2?: import('../data').Faz2Block;
+  faz?: 2;
+  areaScale?: number;
+  legendaryExtra?: number;
   /** Kuyruk 43: savaşta kullanılabilen sarf eşyaları (eşya kimliği → adet; iksirler). */
   consumables?: Record<string, number>;
+  /** Görev KATALOG-GUC-TAM (109): taşınan katalog eşyalarının kimlikleri (Mühür taşı, Hex'in zırhı; Seal Pull, Armor's Betrayal). */
+  carried?: string[];
   /** Kuyruk 43: Legendary Resistance bu turlar arasında kullanıldı (kendi turunun başında kalkar). */
   lrLock?: boolean;
   /** Kuyruk 19 (srdK19): 30 ft içindeki Sphinx of Wonder'ın Burst of Ingenuity'si (reducer `syncAuras` yazar). */
@@ -1050,12 +1092,25 @@ export interface Combatant {
   /** Tırmanma kontrolü bonusu (STR veya DEX modifier'ının yükseği). */
   climbMod: number;
   spellSlots: number[];
+  /**
+   * Görev MC3 (kural sürümü 105; SRD 5.2.1 s. 26 Pact Magic): çoklu sınıfta ayrı Pact havuzu (Warlock'un yanında Spellcasting
+   * sınıfı varken). `cast_spell.pact` bu havuzdan harcar; olay `slot_spent.pact`. Tek sınıfta yok.
+   */
+  pactSlots?: { level: number; max: number; left: number };
+  /** Görev MC3: çoklu sınıfta sınıf başına büyü DC'si/saldırısı/değiştiricisi ve hazırlanan büyünün sınıfı. Tek sınıfta yok. */
+  spellByClass?: Record<string, { dc: number; attack: number; mod: number }>;
+  spellClassOf?: Record<string, string>;
   resistances: string[];
   immunities: string[];
   vulnerabilities: string[];
   packTactics: boolean;
   /** Karakter seviyesi (canavarlarda 0). */
   level: number;
+  /**
+   * Görev MC4 (kural sürümü 105): çoklu sınıflı oyuncu savaşçısında sınıf ve alt sınıf kimliği → o sınıfın seviyesi (sınıf
+   * özellikleri sınıf seviyesiyle; `classLevel.ts`). Tek sınıflı savaşçıda yok (`level` aynı şeydir).
+   */
+  classLevels?: Record<string, number>;
   /** Büyü yapma ability modifier'ı. */
   spellMod: number;
   spellSaveDc: number | null;
@@ -1427,6 +1482,8 @@ export interface SpellZone {
    * merkezden aşağı). Yoksa yerden tepeye (`zoneTopFt`).
    */
   air?: { loFt: number; hiFt: number };
+  /** Görev KARAR104 (sürüm 104): aşamalı alanın (`ZoneSpec.stages`) şu anki aşaması; yapımda 1, büyücünün her sonraki tur başında +1 (`zone_stage`). */
+  stage?: number;
 }
 
 /** Görev Y1: yüzey türleri (`src/battle/surfaces.ts`). */
@@ -1638,6 +1695,8 @@ export interface AttackOption {
   shieldBusy?: boolean;
   /** Görev TE99: kural sürümü 99+ savaşta bu seçeneğin yerine geçen seçenek (eşya bonusu bağı; savaş başında çözülür). */
   te99Alt?: AttackOption;
+  /** Görev KARAR104 (A10): 104+ savaşta seçilen seçenek (silah eşyası bonusu yalnız bağlı silaha). */
+  k104Alt?: AttackOption;
   loading?: boolean;
   ammo?: string;
   /** K13: Wild Shape biçiminin saldırısı (canavar kimliği ve saldırı adı): ek etkileri (rider, süreli etki) canavardaki gibi. */
@@ -1776,7 +1835,7 @@ export type Command =
   /** Kuyruk 19: Monk 18 Superior Defense (tur başında 3 Focus). */
   | { type: 'superior_defense'; actorId: string }
   /** Kuyruk 19: Find Steed atının bonus eylemleri (Fell Glare, Fey Step, Healing Touch). */
-  | { type: 'steed_action'; actorId: string; kind: 'fell-glare' | 'fey-step' | 'healing-touch'; targetId?: string; to?: Offset }
+  | { type: 'steed_action'; actorId: string; kind: 'fell-glare' | 'fey-step' | 'healing-touch'; targetId?: string; to?: Offset; /** Görev OYUNCU-HEDEF-DOST: oyuncunun onayladığı karşı taraf hedefi (taraf filtresi aşılır; yapay zekâ vermez). */ crossSide?: true }
   /** Kuyruk 19: Alert'in Initiative Swap'ı (sıra dışı). */
   | { type: 'initiative_swap'; actorId: string; allyId: string }
   /** Kuyruk 19: oyuncunun Grapple'ı (Attack eyleminde bir saldırının yerine). */
@@ -1803,8 +1862,11 @@ export type Command =
    */
   | {
       type: 'cast_spell'; actorId: string; spellName: string; targetId?: string; targetHex?: Offset; slotLevel?: number;
+      /** Görev MC3: yuvayı çoklu sınıfın ayrı Pact havuzundan harca (yuva seviyesi Pact seviyesi). */
+      pact?: true;
       /** Çok hedefli etki büyüsü (Bless, Bane, Heroism; Görev R2): hedefler (yoksa `targetId`). */
       targetIds?: string[];
+      /** Görev OYUNCU-HEDEF-DOST: oyuncunun onayladığı karşı taraf hedefi (taraf filtresi aşılır; yapay zekâ vermez). */ crossSide?: true;
       /** Kuyruk A8: birden çok merkezli alan (Meteor Swarm: dört nokta). Kuyruk S2: Wind Wall serbest duvar yolu. */
       targetHexes?: Offset[];
       /** Kuyruk P11 (paket `buyuSakla`): büyüyü yapmadan sakla (slot ve eylem harcanır; sonra `spell_followup` `choice: 'sakli'`). */
@@ -1876,7 +1938,7 @@ export type Command =
    */
   | { type: 'multiattack'; actorId: string; targetId: string; plan?: MultiStep[] }
   /** Kuyruk 19 (srdK19): SRD canavar yeteneği (`data/canavar-yetenekleri.json`); `option` Cunning Action/büyü seçimi. */
-  | { type: 'monster_ability'; actorId: string; abilityId: string; targetId?: string; targetHex?: Offset; option?: string }
+  | { type: 'monster_ability'; actorId: string; abilityId: string; targetId?: string; targetHex?: Offset; option?: string; /** Görev OYUNCU-HEDEF-DOST: oyuncunun onayladığı karşı taraf hedefi (taraf filtresi aşılır; yapay zekâ vermez). */ crossSide?: true }
   /**
    * İtme (Unarmed Strike'ın Shove seçeneği): Attack eylemindeki bir saldırının yerine. Hedef STR
    * ya da DEX save'i yapar; başarısızsa 5 ft itilir (`push`) ya da Prone olur (`prone`).
@@ -1901,7 +1963,7 @@ export type Command =
   /** Kuyruk 41b: Dikkat dağıt (eylem): `at` altıgenine ses; yakındaki uyanık düşmanların pasif Algısı düşer. */
   | { type: 'distract'; actorId: string; at: Offset }
   /** Kuyruk 43: sarf eşyası (iksir) kullan: kendine ya da erişimdeki dosta. */
-  | { type: 'use_item'; actorId: string; itemId: string; targetId: string }
+  | { type: 'use_item'; actorId: string; itemId: string; targetId: string; /** Görev OYUNCU-HEDEF-DOST: oyuncunun onayladığı karşı taraf hedefi (taraf filtresi aşılır; yapay zekâ vermez). */ crossSide?: true }
   /** Kuyruk K48: Moral tam modu: çökmüş dosta toparlama (eylem). */
   | { type: 'moral_rally'; actorId: string; targetId: string }
   /** Fighter: Action Surge (eylemini kullandıktan sonra bir eylem daha). */
@@ -1925,9 +1987,9 @@ export type Command =
   /** Görev DRUID: Wild Shape (bonus eylem; `form` yoksa biçimi bırak) ve Wild Resurgence (eylemsiz). */
   | { type: 'wild_shape'; actorId: string; form?: string }
   | { type: 'wild_resurgence'; actorId: string; mode: 'toShape' | 'toSlot' | 'magician'; /** Kuyruk 19: Nature Magician kullanım sayısı. */ uses?: number }
-  | { type: 'use_feature'; actorId: string; feature: string; targetId?: string; amount?: number; cure?: boolean; to?: Offset; choice?: string }
+  | { type: 'use_feature'; actorId: string; feature: string; targetId?: string; amount?: number; cure?: boolean; to?: Offset; choice?: string; /** Görev OYUNCU-HEDEF-DOST: oyuncunun onayladığı karşı taraf hedefi (taraf filtresi aşılır; yapay zekâ vermez). */ crossSide?: true }
   /** Bonus eylemle Unarmed Strike (Martial Arts) ya da Flurry of Blows'un vuruşu (Open Hand Technique seçimiyle). */
-  | { type: 'bonus_strike'; actorId: string; targetId: string; technique?: 'addle' | 'push' | 'topple' }
+  | { type: 'bonus_strike'; actorId: string; targetId: string; technique?: 'addle' | 'push' | 'topple'; /** Görev OYUNCU-HEDEF-DOST: oyuncunun onayladığı karşı taraf hedefi (taraf filtresi aşılır; yapay zekâ vermez). */ crossSide?: true }
   /** Focus ile bonus eylem (veriden: Flurry of Blows, Patient Defense, Step of the Wind). */
   | { type: 'focus_action'; actorId: string; action: string }
   /** Stunning Strike: bu tur Monk silahı ya da Unarmed Strike ile vurulan hedefe (eylemsiz, Focus harcar). */
@@ -2179,6 +2241,13 @@ export type BattleEvent =
   /** Kuyruk 33: boss bir efsanevi eylem kullandı (başka yaratığın turundan sonra) / turunun başında yenilendi. */
   | { type: 'legendary_used'; actorId: string; actionId: string; name: string; left: number }
   | { type: 'legendary_refresh'; actorId: string; left: number }
+  /**
+   * Görev KATALOG-F0 (107+, kayıt sürümü 28): yarı can fazı (Faz 2). Çözülmüş değerler (atılmış geçici HP dahil); reducer zar atmaz.
+   * `effect`: süresiz etki (AC, saldırı/hasar zarı, eklenen direnç/zayıflık/bağışıklık); `remove`: savaşçının temel dizilerinden çıkarılanlar.
+   */
+  | { type: 'phase_changed'; targetId: string; phase: 2; tempHp?: number; effect?: ActiveEffect;
+      remove?: { resistances?: string[]; vulnerabilities?: string[]; immunities?: string[] };
+      rechargeReset?: boolean; areaScale?: number; legendaryExtra?: number; note?: { tr: string; en: string } }
   | {
       type: 'map_effect'; rule: string; targetId: string; text: string;
       roll?: { label: string; dc: number; d20: number[]; natural: number; total: number; success: boolean; mode: RollMode };
@@ -2223,7 +2292,7 @@ export type BattleEvent =
     }
   /** Zorla hareket veya lav yükselmesi: HP 0, ölüm kurtarması yok. */
   | { type: 'fell_into_lava'; actorId: string; at: Offset }
-  | { type: 'slot_spent'; actorId: string; level: number; remaining: number }
+  | { type: 'slot_spent'; actorId: string; level: number; remaining: number; /** Görev MC3: ayrı Pact havuzundan (savaş kaydı 27). */ pact?: true }
   | {
       type: 'save_resolved';
       actorId: string;
@@ -2261,7 +2330,7 @@ export type BattleEvent =
     }
   | { type: 'healed'; actorId: string; targetId: string; label: string; amount: number; targetHpAfter: number; /** Kuyruk P11: iyileştirme zarları (ve paket değişikliği). */ rolls?: number[]; changed?: string }
   /** Kuyruk 19: savaşta HP zarı harcandı (Lifedrinker). */
-  | { type: 'hit_die_spent'; actorId: string; left: number }
+  | { type: 'hit_die_spent'; actorId: string; left: number; /** Görev MC4: çoklu sınıfta harcanan zarın türü (savaş kaydı 27). */ die?: number }
   /** Kuyruk 19: Animate Objects emri (bonus eylem; ekonomi `summonCommand`). */
   | { type: 'summons_commanded'; actorId: string }
   /** Kuyruk 19: savaştan çıkarıldı (kendi düzlemine sürgün). */
@@ -2367,6 +2436,8 @@ export type BattleEvent =
   | { type: 'zone_triggered'; zoneId: string; targetId: string; turn: string }
   /** Kuyruk 19: alanın verdiği hasar bütçeye yazılır (Guardian of Faith). */
   | { type: 'zone_dealt'; zoneId: string; amount: number }
+  /** Görev KARAR104 (sürüm 104, kayıt sürümü 26): aşamalı alan bir sonraki aşamaya geçti (Storm of Vengeance). */
+  | { type: 'zone_stage'; zoneId: string; stage: number }
   | { type: 'zone_panel_damaged'; zoneId: string; hex: Offset; amount: number }
   | { type: 'zone_ended'; zoneId: string; name: string; reason: 'expired' | 'concentration' | 'replaced' | 'dispelled' | 'reacted' | 'destroyed' }
   | { type: 'concentration_started'; actorId: string; spell: string; slotLevel: number; turn: string; targetId?: string; pos?: Offset }
@@ -2426,7 +2497,7 @@ export type BattleEvent =
   /** Kuyruk S2: gizli alan fark edildi (Spike Growth). */
   | { type: 'zone_spotted'; zoneId: string; by: string[] }
   /** Kuyruk S1: haritadan ayrılanlar (Plane Shift; `offFloor: 'duzlem'`, konum yok, sırada atlanır, tarafı ayakta tutmaz). */
-  | { type: 'retreated'; actorId: string; ids: string[]; label: string }
+  | { type: 'retreated'; actorId: string; ids: string[]; label: string; /** KARAR104-KALAN: çekilme yeri (yoksa `duzlem`; likantropi `likantrop`). */ floor?: string }
   /** Kuyruk K64a (sürüm 48): ele geçirme başladı (bedene etki, ele geçiren `offFloor: 'beden'`). */
   | { type: 'possessed'; possessorId: string; hostId: string; label: string; incap: boolean; until: number }
   /** Kuyruk K64a: ele geçirme bitti; ele geçiren `to` altıgeninde belirir, ev sahibi ona savaş sonuna dek bağışık. */
