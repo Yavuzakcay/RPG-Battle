@@ -12,13 +12,15 @@
  * - `tetikler`: genel tetik (olay, koşul, etki); şimdilik "yenildi" → eşya görsel varyantı (`app/itemVariant.ts`; yalnız görünüm).
  * - `gorsel`: `data/boss-gorsel.json` anahtarı (jeton görseli).
  * - `cr`: Serüven XP'si için elle CR (yoksa tahmin; `data/kagit-dusmanlar.json` kaydındaki `cr` bunu ezer).
- * - `katalog`: `data/katalog-gucler.json` canavar kaydı bağlantısı; **B aşamasına dek motor okumaz** (şemada tanımlı).
+ * - `katalog`: `data/katalog-gucler.json` canavar kaydı bağlantısı (Görev DUSMAN-KAGIT-2B): savaşçıya `katalogId`; güçler
+ *   `gucKimligi` ile (aura/pasif, Faz 2 eklemeleri, Rebirth, Soul Bond, LR temizliği, yakalama sınırı, efsanevi yamalar).
  */
 import gorselData from '../../data/boss-gorsel.json';
 import type { Faz2Block } from '../data';
 import { faz2Errors } from '../rules/faz2Schema';
 import type { LegendaryAction, LegendarySpec } from './boss';
 import { FAZ2_VERSION } from './faz2Surum';
+import { allGuc, allyOnlyMonster } from './katalog109Data';
 import type { Avatar, Combatant } from './types';
 
 /** Genel tetik: olay + (ayrılmış) koşul + etki. */
@@ -91,7 +93,10 @@ export function bossProfilHatalari(p: unknown, where = 'bossProfili'): string[] 
       if (!ev || typeof ev.esya !== 'string' || typeof ev.varyant !== 'string') out.push(`${w}.etki.esyaVaryant: { esya, varyant } olmalı`);
     });
   }
-  if (b.katalog !== undefined && typeof b.katalog !== 'string') out.push(`${where}.katalog: metin olmalı`);
+  if (b.katalog !== undefined) {
+    if (typeof b.katalog !== 'string' || !allGuc()[b.katalog]) out.push(`${where}.katalog: data/katalog-gucler.json'da olmayan kayıt "${String(b.katalog)}"`);
+    else if (allyOnlyMonster(b.katalog)) out.push(`${where}.katalog: yalnız dost kaydı düşman bossa bağlanamaz "${b.katalog}"`);
+  }
   if (b.gorsel !== undefined && (typeof b.gorsel !== 'string' || !bossGorsel(b.gorsel))) out.push(`${where}.gorsel: data/boss-gorsel.json'da olmayan anahtar "${String(b.gorsel)}"`);
   if (b.cr !== undefined && !(typeof b.cr === 'string' && CR_RE.test(b.cr))) out.push(`${where}.cr: CR basamağı olmalı ("1/2", "17"…)`);
   return out;
@@ -114,5 +119,7 @@ export function withBossProfil(c: Combatant, p: BossProfil | undefined, rules: n
     ...(avatar ? { avatar } : {}),
     ...(copy.lr ? { resources: { ...c.resources, legendaryResistance: copy.lr } } : {}),
     ...(copy.faz2 && rules >= FAZ2_VERSION ? { faz2: { ...copy.faz2 } } : {}),
+    // Görev DUSMAN-KAGIT-2B: katalog bağlantısı (güçler kural sürümü 109+'da `gucOf` ile; kurulum `monsterAbilitySetup`).
+    ...(copy.katalog ? { katalogId: copy.katalog } : {}),
   };
 }
