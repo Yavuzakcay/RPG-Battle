@@ -14,7 +14,7 @@ import { currentStop } from '../journey/engine';
 import type { JourneyCommand, JourneyState } from '../journey/types';
 import { applyBattleResult, withStatus } from './partyStatus';
 import { createMapBattle } from './setup';
-import { KAGIT_PREFIX, isKagitKey, kagitCr, kagitKaydi, sheetFoeCombatant } from './sheetFoe';
+import { KAGIT_PREFIX, isKagitKey, kagitCr, kagitKaydi, kagitSheet, sheetFoeCombatant } from './sheetFoe';
 import { crXp } from '../journey/encounter';
 import type { Session } from '../ui/session';
 
@@ -32,8 +32,8 @@ export function stopParticipants(j: JourneyState): { participants: Combatant[]; 
   for (const [id, n] of Object.entries(list)) {
     // Görev DUSMAN-KAGIT-1: `kagit:<kimlik>` anahtarı karakter kâğıdından düşman (`data/kagit-dusmanlar.json`; kayıt yoksa atlanır).
     if (isKagitKey(id)) {
-      const k = kagitKaydi(id);
-      for (let i = 1; k && i <= n; i++) foes.push(sheetFoeCombatant(k.sheet, { id: `${id.slice(KAGIT_PREFIX.length)}-${i}`, name: n > 1 ? `${k.sheet.name} ${i}` : k.sheet.name }));
+      const k = kagitSheet(id);
+      for (let i = 1; k && i <= n; i++) foes.push(sheetFoeCombatant(k, { id: `${id.slice(KAGIT_PREFIX.length)}-${i}`, name: n > 1 ? `${k.name} ${i}` : k.name }));
       continue;
     }
     for (let i = 1; i <= n; i++) foes.push(combatantFromMonster(getMonster(id), { id: `${id}-${i}`, name: n > 1 ? `${getMonster(id).name} ${i}` : getMonster(id).name }));
