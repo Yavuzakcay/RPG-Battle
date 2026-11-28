@@ -21,7 +21,7 @@ import srdSpecies from '../../data/srd/species.json';
 import altSoyMetin from '../../data/alt-soy-metin.json';
 import celestial from '../../data/celestial.json';
 
-export type DexCat = 'buyu' | 'esya' | 'canavar' | 'tur' | 'altsoy' | 'sinif' | 'altsinif' | 'feat' | 'gecmis' | 'durum';
+export type DexCat = 'buyu' | 'esya' | 'canavar' | 'tur' | 'altsoy' | 'sinif' | 'altsinif' | 'invocation' | 'metamagic' | 'feat' | 'gecmis' | 'durum';
 export const DEX_CATS = cfg.kategoriler as DexCat[];
 export const DEX_PAGE = cfg.sayfa;
 export const DEX_VISIBLE_FILTERS = cfg.gorunurSuzgec;
@@ -278,8 +278,8 @@ export function buildDex(x: DexExtras): Record<DexCat, DexEntry[]> {
     })),
   ];
 
-  // Sınıflar (Görev DX-S): 12 sınıf kartı + sınıf seçenekleri (Eldritch Invocation, Metamagic) aynı kategoride.
-  const sinif = buildClasses(x, en);
+  // Sınıflar (Görev DX-S): 12 sınıf kartı; sınıf seçenekleri (Eldritch Invocation, Metamagic) DUNGEONDEX-DUZEN'den beri kendi kategorilerinde.
+  const { sinif, invocation, metamagic } = buildClasses(x, en);
 
   // Alt sınıflar (yüklü olanların hepsi: oyunun kendi + dış paket).
   const altsinif: DexEntry[] = classes.flatMap((c) => subclassesOf(c.id).map((s: SubclassDef): DexEntry => {
@@ -343,7 +343,8 @@ export function buildDex(x: DexExtras): Record<DexCat, DexEntry[]> {
 
   const sortAll = (l: DexEntry[]) => l.sort((a, b) => a.sort.localeCompare(b.sort, 'en'));
   return { buyu: sortAll(buyu), esya: sortAll(esya), canavar: sortAll(canavar), tur: sortAll(tur), altsoy: sortAll(altsoy),
-    sinif: sortAll(sinif), altsinif: sortAll(altsinif), feat: sortAll(feat), gecmis: sortAll(gecmis), durum: sortAll(durum) };
+    sinif: sortAll(sinif), altsinif: sortAll(altsinif), invocation: sortAll(invocation), metamagic: sortAll(metamagic),
+    feat: sortAll(feat), gecmis: sortAll(gecmis), durum: sortAll(durum) };
 }
 
 /** Kategorinin süzgeçleri (yalnız veride değeri olanlar). */
@@ -359,7 +360,6 @@ export function dexFilters(cat: DexCat, list: DexEntry[]): DexFilter[] {
   if (cat === 'buyu') out.push(mk('level', L.filter.level, (v) => (v === '0' ? L.cantrip : L.level(Number(v))), num), mk('school', L.filter.school, (v) => v), mk('cls', L.filter.cls, className));
   if (cat === 'canavar') out.push(mk('cr', L.filter.cr, (v) => `CR ${v}`, (a, b) => cfg.crKademeleri.findIndex((k) => k.id === a) - cfg.crKademeleri.findIndex((k) => k.id === b)), mk('type', L.filter.type, cap));
   if (cat === 'esya') out.push(mk('kind', L.filter.kind, (v) => L.itemKind[v] ?? v));
-  if (cat === 'sinif') out.push(mk('kind', L.filter.classKind, (v) => L.classKind[v] ?? v, (a, b) => CLASS_KINDS.indexOf(a) - CLASS_KINDS.indexOf(b)));
   if (cat === 'altsinif') out.push(mk('cls', L.filter.cls, className));
   if (cat === 'altsoy') out.push(mk('species', L.filter.species, (v) => races.find((r) => r.id === v)?.name ?? v));
   if (cat === 'feat') out.push(mk('category', L.filter.category, (v) => L.featCat[v] ?? v));
@@ -375,17 +375,15 @@ export function dexSearch(list: DexEntry[], query: string, sel: Record<string, s
   });
 }
 
-/** Sınıf kategorisindeki kayıt türleri (süzgeç sırası). */
-export const CLASS_KINDS = ['class', 'invocation', 'metamagic'];
 const ABILITY_IDS: Record<string, string> = { strength: 'str', dexterity: 'dex', constitution: 'con', intelligence: 'int', wisdom: 'wis', charisma: 'cha' };
 
 /**
- * Görev DX-S: sınıf kartları ve sınıf seçenekleri. Kimlik = sınıf kimliği / Invocation kimliği / Metamagic kimliği
+ * Görev DX-S: sınıf kartları ve sınıf seçenekleri (DUNGEONDEX-DUZEN: üç ayrı kategori; Invocation ve Metamagic sınıf değil). Kimlik = sınıf kimliği / Invocation kimliği / Metamagic kimliği
  * (`data/class-features.json`). Özellik adı İngilizce (SRD tablosu `data/srd/progression.json`), Türkçe açıklama
  * oluşturucuyla aynı zincirden (`featureSummary`: `aciklamalar-tr.json` `yetenek`, yoksa `aciklamalar.json` `features.tr`);
  * yoksa "açıklama yok". SRD'nin İngilizce özellik metni kullanılmaz.
  */
-function buildClasses(x: DexExtras, en: (kind: string, id: string) => string | undefined): DexEntry[] {
+function buildClasses(x: DexExtras, en: (kind: string, id: string) => string | undefined): { sinif: DexEntry[]; invocation: DexEntry[]; metamagic: DexEntry[] } {
   const L = t().dex;
   const B = t().builder;
   const A = t().abilities;
@@ -415,8 +413,8 @@ function buildClasses(x: DexExtras, en: (kind: string, id: string) => string | u
       { cat: 'altsinif', filter: ['cls', c.id], label: L.subclassesOf(c.name) },
       ...(isCaster(c.id) ? [{ cat: 'buyu', filter: ['cls', c.id], label: L.spellsOf(c.name) } as DexLink] : []),
       ...(progFeatures.has('fighting-style') ? [{ cat: 'feat', filter: ['category', 'Fighting Style'], label: L.fightingStyles } as DexLink] : []),
-      ...(progFeatures.has('eldritch-invocations') ? [{ cat: 'sinif', filter: ['kind', 'invocation'], label: L.classKind.invocation ?? '' } as DexLink] : []),
-      ...(progFeatures.has('metamagic') ? [{ cat: 'sinif', filter: ['kind', 'metamagic'], label: L.classKind.metamagic ?? '' } as DexLink] : []),
+      ...(progFeatures.has('eldritch-invocations') ? [{ cat: 'invocation', label: L.cat.invocation ?? '' } as DexLink] : []),
+      ...(progFeatures.has('metamagic') ? [{ cat: 'metamagic', label: L.cat.metamagic ?? '' } as DexLink] : []),
       ...(progFeatures.has('epic-boon') ? [{ cat: 'feat', filter: ['category', 'Epic Boon'], label: L.featCat['Epic Boon'] ?? 'Epic Boon' } as DexLink] : []),
     ];
     return {
@@ -432,30 +430,32 @@ function buildClasses(x: DexExtras, en: (kind: string, id: string) => string | u
         ...(cx.casting ? [[L.fact.spellcasting, `${L.castingType[cx.casting.type] ?? cx.casting.type} · ${ab(cx.casting.ability)}`] as [string, string]] : []),
       ],
       sections: [{ title: L.sec.classFeatures, rows }, ...(options.length ? [{ title: L.sec.classOptions, rows: options }] : [])],
-      links, tags: [], f: { kind: 'class' }, sort: `0${c.name}`,
+      links, tags: [], f: { kind: 'class' }, sort: c.name,
     };
   });
   const warlock = classes.find((c) => c.id === 'warlock');
+  const invocation: DexEntry[] = [];
   for (const inv of allInvocations()) {
     const note = (inv as unknown as { note?: string }).note;
     const req = inv.requires ? allInvocations().find((v) => v.id === inv.requires) : undefined;
-    out.push({
-      cat: 'sinif', id: inv.id, name: inv.name, header: `${L.classKind.invocation} · ${warlock?.name ?? 'Warlock'} ${L.level(inv.minLevel)}`,
+    invocation.push({
+      cat: 'invocation', id: inv.id, name: inv.name, header: `${warlock?.name ?? 'Warlock'} · ${L.fromLevel(inv.minLevel)}`,
       desc: trAciklama('invocation', inv.id) ?? note ? { tr: trAciklama('invocation', inv.id) ?? note, en: en('invocation', inv.id) } : undefined,
       facts: [[L.fact.minLevel, L.level(inv.minLevel)], ...(inv.repeatable ? [[L.fact.repeatable, L.yes] as [string, string]] : [])],
-      sections: [], links: [{ cat: 'sinif', id: 'warlock', label: warlock?.name ?? 'Warlock' }, ...(req ? [{ cat: 'sinif', id: req.id, label: req.name } as DexLink] : [])],
-      tags: inv.status && inv.status !== 'ok' ? [B.legend[inv.status] ?? inv.status] : [], f: { kind: 'invocation' }, sort: `1${inv.name}`,
+      sections: [], links: [{ cat: 'sinif', id: 'warlock', label: warlock?.name ?? 'Warlock' }, ...(req ? [{ cat: 'invocation', id: req.id, label: req.name } as DexLink] : [])],
+      tags: inv.status && inv.status !== 'ok' ? [B.legend[inv.status] ?? inv.status] : [], f: { kind: 'invocation' }, sort: inv.name,
     });
   }
   const sorcerer = classes.find((c) => c.id === 'sorcerer');
   const mm = Object.values(classData.mechanics.features).find((m) => m.metamagic)?.metamagic;
+  const metamagic: DexEntry[] = [];
   for (const [id, cost] of Object.entries(mm?.costs ?? {})) {
-    out.push({
-      cat: 'sinif', id, name: B.metamagicName[id] ?? id, header: `${L.classKind.metamagic} · ${sorcerer?.name ?? 'Sorcerer'}`,
+    metamagic.push({
+      cat: 'metamagic', id, name: B.metamagicName[id] ?? id, header: `${sorcerer?.name ?? 'Sorcerer'} · ${B.metamagicCost(cost)}`,
       desc: B.metamagicInfo[id] ? { ui: B.metamagicInfo[id] } : undefined,
       facts: [[L.fact.cost, B.metamagicCost(cost)]], sections: [],
-      links: [{ cat: 'sinif', id: 'sorcerer', label: sorcerer?.name ?? 'Sorcerer' }], tags: [], f: { kind: 'metamagic' }, sort: `2${B.metamagicName[id] ?? id}`,
+      links: [{ cat: 'sinif', id: 'sorcerer', label: sorcerer?.name ?? 'Sorcerer' }], tags: [], f: { kind: 'metamagic' }, sort: B.metamagicName[id] ?? id,
     });
   }
-  return out;
+  return { sinif: out, invocation, metamagic };
 }

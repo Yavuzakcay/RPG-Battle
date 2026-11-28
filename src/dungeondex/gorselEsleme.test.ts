@@ -8,6 +8,7 @@ import { classData, items, loadMonsters, monsters, races, spells, weapons, armor
 import { subclassesOf } from '../rules/classFeatures';
 import { classes } from '../data';
 import { setLang } from '../i18n';
+import { allInvocations } from '../rules/invocations';
 import { buildDex, loadDexExtras, CONDITION_IDS, DEX_CATS, type DexCat, type DexEntry } from './catalog';
 import { FX, SIMGE } from '../ui/fx/fxPlan';
 import { STATUS_SPRITES } from '../ui/statusFx';
@@ -58,6 +59,10 @@ describe('Dungeondex görsel eşlemesi', () => {
     for (const r of races) for (const l of r.lineages ?? []) has('altsoy', `${r.id}/${l.id}`);
     for (const id of CONDITION_IDS) has('durum', id);
     for (const c of classes) has('sinif', c.id);
+    // DUNGEONDEX-DUZEN: Sınıflar yalnız 12 sınıf; Invocation ve Metamagic kendi kategorilerinde (yedek glif).
+    expect(Object.keys(E.kategoriler.sinif)).toHaveLength(classes.length);
+    for (const v of allInvocations()) expect(E.kategoriler.invocation[v.id]?.ref, v.id).toBe('yedek:invocation');
+    expect(Object.values(E.kategoriler.metamagic).every((r) => r.ref === 'yedek:metamagic')).toBe(true);
     for (const c of classes) for (const s of subclassesOf(c.id)) has('altsinif', s.id);
     expect(Object.keys(E.kategoriler.altsinif)).toHaveLength(120);
     expect(classData.feats.every((f) => E.kategoriler.feat[f.id])).toBe(true);

@@ -69,7 +69,7 @@ Büyü 339/339 (okul + Concentration/Ritual), eşya 175/449 (Attunement/Cursed),
 |---|---|---|
 | Sayfalama (40) | Büyü, eşya, canavar, alt soy, sınıf (50) "Daha fazla göster (N kaldı)"; alt soy 41'de "1 kaldı" | Sorun yok (alt soy için sayfa boyu önerisi: K4) |
 | Arama | ad ve ikinci ad (TR/EN), aksan duyarsız | Sorun yok |
-| Süzgeçler | büyü 3, canavar 2, eşya 1, alt sınıf 1, alt soy 1, feat 1; sınıf "Kayıt türü" (B'de kalktı, tek tür) | Sorun yok |
+| Süzgeçler | büyü 3, canavar 2, eşya 1, alt sınıf 1, alt soy 1, feat 1; sınıf "Kayıt türü" süzgeci B'de kalktı (tek tür) | Sorun yok |
 | Sıralama | kategori anahtarı (büyü seviye+ad, canavar CR+ad) | Sorun yok |
 | Önceki/sonraki | her kategoride ilk kayıttan ileri çalışıyor; uçta devre dışı | Sorun yok |
 | Lisans / Atıf | her görünümde, iki çerçevede | Sorun yok |
@@ -94,6 +94,7 @@ Kimlikli bağlantılar (büyü → durum, canavar → büyü/durum, tür ↔ alt
 - **K2 Feat kategori adları.** Süzgeç ve başlık "Köken / Genel / Dövüş tarzı / Destansı lütuf"; Fighter bağlantısı "Fighting Style feat'leri", eşleme yedek etiketi "Fighting Style / Epic Boon". Seçenekler: (a) kategori adları İngilizce kalır (Origin, General, Fighting Style, Epic Boon; SD4 feat adları gibi); (b) her yerde Türkçe ("Dövüş tarzı feat'leri").
 - **K3 Celestial Göksel Uyanış alt soylar listesinde.** Celestial'ın soyu yok; üç Uyanış seçeneği "Alt soylar"da "Celestial Göksel Uyanış · 3. seviyeden" başlığıyla. Seçenekler: (a) olduğu gibi (oluşturucuda da soy adımında); (b) yalnız Celestial tür kartında satır, alt soy listesinden çıkar; (c) "Alt soylar" adını "Alt soylar ve uyanışlar" yap.
 - **K4 Alt soy sayfa boyu.** 41 kayıtta "Daha fazla göster (1 kaldı)". Seçenek: sayfa boyunu kategori başına veriye almak (`data/dungeondex.json`) ya da olduğu gibi.
+- **K6 Bağlantı izi listede sıfırlanıyor.** Warlock → "Invocation'lar" → listeden bir kayıt → Geri, Geri: Warlock'a değil İçindekiler'e döner (listeden kayıt seçmek izi sıfırlar; önceden de böyleydi). Seçenekler: (a) olduğu gibi; (b) bağlantıyla açılan listede iz korunur.
 - **K5 Kayda özel görsel.** 179 görselsiz kayıt tek yedekle gösteriliyor; feat/geçmiş/Invocation/Metamagic için kategori resmi (ortak glif seti genişletmesi) ayrı görsel görevi.
 
 ## Bölme (15 dosya sınırı)
@@ -102,3 +103,10 @@ Dokunulan dosyalar 15'i aştığı için iş iki işleme bölündü:
 
 - **A** (vitrin ve küçük düzeltmeler): `src/screens/Dungeondex.tsx`, `src/dungeondex/book/book.css`, `src/ui/galeri/Galeri.tsx` (`fallbackOf`), `src/dungeondex/catalog.ts` (EN rol), `src/i18n/strings.tr2.ts`, `src/i18n/strings.en.ts`, `src/dungeondex/dungeondex.test.tsx`, bu belge, `DECISIONS.md`.
 - **B** (Invocation ve Metamagic ayrı kayıt türü): `data/dungeondex.json`, `src/dungeondex/catalog.ts`, `src/i18n/strings.tr2.ts`, `src/i18n/strings.en.ts`, `scripts/lib/gorsel-envanter.ts`, `scripts/dungeondex-gorsel-esleme.ts`, `scripts/lib/gorsel-belge.ts`, `data/dungeondex-gorsel-esleme.json` + `harita/belgeler/GORSEL-ENVANTER.md` (`npm run dd-gorsel` üretir), `src/ui/galeri/Galeri.tsx`, testler (`dungeondex.test.tsx`, `gorselEsleme.test.ts`, `galeri.test.tsx`), bu belge.
+
+## B sonrası (doğrulama)
+
+- Kategoriler 12: Sınıflar **12**, Invocation'lar **28** (EN "Eldritch Invocations"), Metamagic **10**; kimlikler aynı (SRD/veri kimliği), eşlemede `invocation`/`metamagic` kategorileri, galeride iki yeni sekme.
+- Warlock kartı → "Invocation'lar" listesine, Sorcerer → "Metamagic" listesine gider (tarayıcıda tıklandı: 28 kayıt); Invocation ön şartı Invocation kategorisinde; her Invocation/Metamagic sınıf kartına geri bağlantılı. Ölü bağlantı TR/EN 0.
+- Diğer sekmelerde yanlış türde kayıt kalmadı (test: hiçbir başka kategoride `invocation`/`metamagic` türü yok).
+- `npm run dd-gorsel` yeniden üretildi. Bu ortamda yerel `icerik/` olmadığı için üretici alt sınıf satırlarına "içerik bu ortamda yüklü değil" notu, belgeye "1287 kayıt" / "İçerik eksik 96/120" yazıyor: bu ortama bağlı satırlar önceki (yerel) hâlinde bırakıldı. Üreticinin getirdiği alt soy görünüm notları (ör. Crag/Undervault "soy rengi", Goliath Stone orijinal görünüm, `public/kanat/` 7 görsel) depodaki güncel veriyi yansıtıyor, olduğu gibi işlendi.

@@ -45,7 +45,7 @@ export const TR_EXTRA = {
     kaynak: { efekt: 'efekt', jeton: 'jeton', ikon: 'ikon', yedek: 'yedek glif' } as Record<string, string>,
     anim: (n: number) => `Aynı anda en çok ${n} animasyon`, still: 'Hareketi azalt ya da efekt animasyonu kapalı: animasyon yok',
     tabs: {
-      buyu: 'Büyü', esya: 'Eşya', canavar: 'Canavar', tur: 'Tür', altsoy: 'Alt soy', sinif: 'Sınıf', altsinif: 'Alt sınıf', feat: 'Feat', gecmis: 'Geçmiş',
+      buyu: 'Büyü', esya: 'Eşya', canavar: 'Canavar', tur: 'Tür', altsoy: 'Alt soy', sinif: 'Sınıf', altsinif: 'Alt sınıf', invocation: 'Invocation', metamagic: 'Metamagic', feat: 'Feat', gecmis: 'Geçmiş',
       durum: 'Durum', yuzey: 'Yüzey', nesne: 'Nesne', alan: 'Alan', zar: 'Zar', boyut: 'Boyut',
     } as Record<string, string>,
     size: {
@@ -850,7 +850,7 @@ export const TR_EXTRA = {
     toc: 'İçindekiler', prev: 'Önceki kayıt', next: 'Sonraki kayıt', vitrine: 'Vitrin', noPreview: 'Önizleme yok',
     title: 'Dungeondex', back: 'Geri', search: 'Ara (Türkçe ya da İngilizce ad)', categories: 'Kategoriler', loading: 'Yükleniyor…',
     error: 'Dungeondex verisi yüklenemedi.',
-    cat: { buyu: 'Büyüler', esya: 'Eşyalar', canavar: 'Canavarlar', tur: 'Türler', altsoy: 'Alt soylar', sinif: 'Sınıflar', altsinif: 'Alt sınıflar', feat: "Feat'ler", gecmis: 'Geçmişler', durum: 'Durumlar' } as Record<string, string>,
+    cat: { buyu: 'Büyüler', esya: 'Eşyalar', canavar: 'Canavarlar', tur: 'Türler', altsoy: 'Alt soylar', sinif: 'Sınıflar', altsinif: 'Alt sınıflar', invocation: "Invocation'lar", metamagic: 'Metamagic', feat: "Feat'ler", gecmis: 'Geçmişler', durum: 'Durumlar' } as Record<string, string>,
     license: 'Lisanslar ve atıf', licenseNav: 'Lisans / Atıf',
     licenseIntro: (app: string) => `${app}, aşağıdaki kaynaktan mekanik ve kural malzemesi içerir. Atıf metni NOTICE dosyasından olduğu gibi gösterilir:`,
     licenseNote: 'Kurallar Dungeons & Dragons 5. sürümünün SRD 5.2.1 metnine dayanır; D&D adı yalnız mekaniğin kaynağını belirtmek için anılır. Bu uygulama Wizards of the Coast ürünü değildir, onunla bağlantılı ya da onun onayladığı bir ürün değildir.',
@@ -935,7 +935,7 @@ export const TR_EXTRA = {
     species: 'Tür', background: 'Geçmiş', condition: 'Durum', original: 'Özgün', houseRule: 'Ev kuralı', story: 'Hikâye',
     women: 'yalnız kadın', men: 'yalnız erkek', lineageOf: (r: string) => `${r} alt soyu`, awakening: (lvl: number) => `Celestial Göksel Uyanış · ${lvl}. seviyeden`,
     spellsOf: (c: string) => `${c} büyüleri`, subclassesOf: (c: string) => `${c} alt sınıfları`, immuneTo: (c: string) => `Bağışık: ${c}`,
-    levelShort: (n: number) => `${n}. sv`,
+    levelShort: (n: number) => `${n}. sv`, fromLevel: (n: number) => `${n}. seviyeden`,
     /** Görev DX-S: Sınıflar kategorisi. */
     classKind: { class: 'Sınıf', invocation: 'Eldritch Invocation', metamagic: 'Metamagic' } as Record<string, string>,
     classSummary: (die: number, primary: string) => `Can zarı d${die}${primary ? `; birincil yetenek ${primary}` : ''}.`,

@@ -21,8 +21,8 @@ const cnt = (l: GRow[], d: string) => l.filter((r) => r.durum === d).length;
 const kay = (l: GRow[]) => ['efekt', 'jeton', 'ikon', 'yedek'].map((k) => `${k} ${l.filter((r) => r.kaynak === k).length}`).filter((x) => !x.endsWith(' 0')).join(', ');
 const list = (xs: string[], max = 40) => (xs.length ? `${xs.slice(0, max).map((x) => `\`${x}\``).join(', ')}${xs.length > max ? ` … (+${xs.length - max})` : ''}` : '—');
 
-const CAT_AD: Record<string, string> = { buyu: 'Büyü', esya: 'Eşya', canavar: 'Canavar', tur: 'Tür', altsoy: 'Alt soy', sinif: 'Sınıf (+ Invocation, Metamagic)', altsinif: 'Alt sınıf',
-  feat: 'Feat', gecmis: 'Geçmiş', durum: 'Durum', yuzey: 'Yüzey', nesne: 'Harita nesnesi', alan: 'Büyü alanı (savaşta)', zar: 'Zar teması' };
+const CAT_AD: Record<string, string> = { buyu: 'Büyü', esya: 'Eşya', canavar: 'Canavar', tur: 'Tür', altsoy: 'Alt soy', sinif: 'Sınıf', altsinif: 'Alt sınıf',
+  invocation: 'Eldritch Invocation', metamagic: 'Metamagic', feat: 'Feat', gecmis: 'Geçmiş', durum: 'Durum', yuzey: 'Yüzey', nesne: 'Harita nesnesi', alan: 'Büyü alanı (savaşta)', zar: 'Zar teması' };
 
 export interface BelgeIn {
   cats: Record<string, GRow[]>; ex: { yuzey: GRow[]; nesne: GRow[]; alan: GRow[]; zar: GRow[]; zarInfo: { tanimli: number; setli: number; hedef: number } };
@@ -141,7 +141,7 @@ export function belge(x: BelgeIn): string {
     `  - Kanat: \`data/kanat-esleme.json\` 3 slot (Tiefling Winged, Celestial Kırık Kanat 3+, Dragonborn 5+); Dragonborn kanat sürümü KW2: taban \`dragonborn.webp\` + zar + pençe katmanı, soy rengine göre palet; 4 jeton kendi çiziminde kanatlı (\`kanatsiz\`). \`public/kanat/\` ${ls('public/kanat').filter((f) => f.endsWith('.webp')).length} görsel; \`melek-acik.webp\` hiçbir slota bağlı değil (kullanılmayan).`,
     '  - Ayrıntı: aşağıdaki tablo (görünüm parçaları).', '',
     '| Alt soy | Durum | Görünüm |', '|---|---|---|', ...lin.map((r) => `| \`${r.id}\` | ${r.durum} | ${md(r.not ?? '')} |`), '',
-    `- **Sınıf:** 12/12 sınıf-genel jeton. Aynı Dungeondex kategorisindeki 28 Invocation ve 10 Metamagic görselsiz (glif; bkz. g).`,
+    `- **Sınıf:** 12/12 sınıf-genel jeton. Eldritch Invocation (28) ve Metamagic (10) DUNGEONDEX-DUZEN'den beri ayrı Dungeondex kategorisi, görselsiz (glif; bkz. g).`,
     `- **Alt sınıf:** ${x.sub.total} (jeton tabloları \`data/<sınıf>-jeton.json\`; Barış Alanı kaldırıldı, Birlik Manastırı hücresini paylaşırdı). **Gerçek jeton ${cnt(x.sub.rows, 'var')}/${x.sub.total}, yedek ${cnt(x.sub.rows, 'yedek')}**; her alt sınıfın kendi hücresi ve 10 tür × izinli cinsiyet jetonu var (cinsiyet kısıtı: Karadul yalnız kadın, İmparator yalnız erkek; ikinci form: Pehlivan 10+). **İçerik eksik ${x.sub.total - x.sub.loaded}/${x.sub.total}** bu ortamda (${x.icerik === 'icerik' ? 'yerel `icerik/`' : 'bulut: `icerik/` yok, fikstür 12 SRD + 12 bizim yüklü'}); tarayıcıda \`icerik/\` yoksa yalnız 12 bizim alt sınıf yüklenir (108/120 "içerik eksik"), jeton yine çözülür (jeton tablosu içerikten bağımsız).`, '');
 
   // ── (e) Durum, yüzey, nesne, alan, zar

@@ -51,7 +51,7 @@ export const en: Strings = {
     kaynak: { efekt: 'effect', jeton: 'token', ikon: 'icon', yedek: 'fallback glyph' },
     anim: (n: number) => `At most ${n} animations at once`, still: 'Reduce motion or effect animation is off: no animation',
     tabs: {
-      buyu: 'Spells', esya: 'Items', canavar: 'Monsters', tur: 'Species', altsoy: 'Lineages', sinif: 'Classes', altsinif: 'Subclasses', feat: 'Feats', gecmis: 'Backgrounds',
+      buyu: 'Spells', esya: 'Items', canavar: 'Monsters', tur: 'Species', altsoy: 'Lineages', sinif: 'Classes', altsinif: 'Subclasses', invocation: 'Invocations', metamagic: 'Metamagic', feat: 'Feats', gecmis: 'Backgrounds',
       durum: 'Conditions', yuzey: 'Surfaces', nesne: 'Objects', alan: 'Areas', zar: 'Dice', boyut: 'Size',
     },
     size: {
@@ -195,7 +195,7 @@ export const en: Strings = {
     toc: 'Contents', prev: 'Previous entry', next: 'Next entry', vitrine: 'Showcase', noPreview: 'No preview',
     title: 'Dungeondex', back: 'Back', search: 'Search (English or Turkish name)', categories: 'Categories', loading: 'Loading…',
     error: 'Could not load the Dungeondex data.',
-    cat: { buyu: 'Spells', esya: 'Items', canavar: 'Monsters', tur: 'Species', altsoy: 'Lineages', sinif: 'Classes', altsinif: 'Subclasses', feat: 'Feats', gecmis: 'Backgrounds', durum: 'Conditions' } as Record<string, string>,
+    cat: { buyu: 'Spells', esya: 'Items', canavar: 'Monsters', tur: 'Species', altsoy: 'Lineages', sinif: 'Classes', altsinif: 'Subclasses', invocation: 'Eldritch Invocations', metamagic: 'Metamagic', feat: 'Feats', gecmis: 'Backgrounds', durum: 'Conditions' } as Record<string, string>,
     license: 'Licenses and attribution', licenseNav: 'License / Credits',
     licenseIntro: (app: string) => `${app} includes rules material from the source below. The attribution text is shown as written in the NOTICE file:`,
     licenseNote: 'The rules are based on the SRD 5.2.1 text of the 5th edition of Dungeons & Dragons; the D&D name is mentioned only to state the source of the mechanics. This app is not a Wizards of the Coast product and is not affiliated with or endorsed by it.',
@@ -275,7 +275,7 @@ export const en: Strings = {
     species: 'Species', background: 'Background', condition: 'Condition', original: 'Original', houseRule: 'House rule', story: 'Story',
     women: 'women only', men: 'men only', lineageOf: (r: string) => `${r} lineage`, awakening: (lvl: number) => `Celestial Awakening · from level ${lvl}`,
     spellsOf: (c: string) => `${c} spells`, subclassesOf: (c: string) => `${c} subclasses`, immuneTo: (c: string) => `Immune: ${c}`,
-    levelShort: (n: number) => `L${n}`,
+    levelShort: (n: number) => `L${n}`, fromLevel: (n: number) => `from level ${n}`,
     classKind: { class: 'Class', invocation: 'Eldritch Invocation', metamagic: 'Metamagic' } as Record<string, string>,
     classSummary: (die: number, primary: string) => `Hit Point Die d${die}${primary ? `; primary ability ${primary}` : ''}.`,
     or: ' or ', and: ' and ', anySkill: 'any skill', none: 'none', noFeatureDesc: 'No description.',

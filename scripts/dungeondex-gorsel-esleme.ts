@@ -27,7 +27,7 @@ const ex = L.extraRows(sp.combat);
 const cfg = JSON.parse(fs.readFileSync(path.join(L.ROOT, 'data/dungeondex.json'), 'utf8')) as { durumlar: Array<{ id: string; ad: string }> };
 const cats: Record<string, L.GRow[]> = {
   buyu: sp.rows, esya: L.itemRows(), canavar: mo.rows, tur: L.speciesRows(), altsoy: L.lineageRows(),
-  sinif: L.classRows(dex.sinif), altsinif: sub.rows, feat: L.featRows(), gecmis: L.backgroundRows(dex.gecmis),
+  sinif: L.classRows(dex.sinif), altsinif: sub.rows, invocation: L.classRows(dex.invocation, 'invocation'), metamagic: L.classRows(dex.metamagic, 'metamagic'), feat: L.featRows(), gecmis: L.backgroundRows(dex.gecmis),
   durum: L.conditionRows(cfg.durumlar.map((d) => d.id), Object.fromEntries(cfg.durumlar.map((d) => [d.id, d.ad]))),
 };
 

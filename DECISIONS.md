@@ -13,6 +13,11 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   çözücü `Galeri.tsx` `fallbackOf`). Eşleme kaydı yoksa ya da canavar jetonu açılmazsa da aynı kart. Çerçeveyi gizleyip metni genişletmek
   seçilmedi: kitap tasarımında vitrin sabit kutu, boş kalınca çerçeve kırık görünür.
 - **EN alt sınıf başlığı** rolü arayüz dilinde yazar (EN yoksa Türkçe); mobil çerçevede gezinme düğmeleri tek satır.
+- **Invocation ve Metamagic ayrı kayıt türü** (B): kategoriler `invocation` (TR "Invocation'lar", EN "Eldritch Invocations") ve `metamagic`
+  (`data/dungeondex.json` sırası: Alt sınıflar'dan sonra); Sınıflar yalnız 12 sınıf, "Kayıt türü" süzgeci kalktı. Başlıkta tür tekrarlanmaz:
+  "Warlock · 2. seviyeden", "Sorcerer · 1 SP". Warlock/Sorcerer kartında yeni kategoriye bağlantı. Metamagic da ayrıldı: kullanıcının
+  "Sınıf sekmesinde yalnız 12 sınıf" isteği ve aynı hata (sınıf seçeneği sınıf sayılıyordu). Görsel eşleme `npm run dd-gorsel` ile;
+  bu ortama bağlı (yerel `icerik/` yok) alt sınıf notları ve sayımlar elle eski hâline bırakıldı (`DUNGEONDEX-DENETIM.md`).
 
 ## CELESTIAL-KANAT-IYILESME: Kırık Kanat uçuşu iyileşince melek kanadı ve renkli gövde (2026-11-23; yalnız görünüm, kural/kayıt sürümü değişmedi)
 

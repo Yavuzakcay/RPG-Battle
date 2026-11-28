@@ -10,7 +10,7 @@ import { subclassesOf } from '../rules/classFeatures';
 import { looksEnglish } from '../data/aciklamaDil';
 import { setLang, t } from '../i18n';
 import { APP_NAME } from '../app/appName';
-import { buildDex, dexFilters, dexSearch, loadDexExtras, shownText, CLASS_KINDS, CONDITION_IDS, DEX_CATS, DEX_VISIBLE_FILTERS, type DexCat, type DexEntry, type DexExtras } from './catalog';
+import { buildDex, dexFilters, dexSearch, loadDexExtras, shownText, CONDITION_IDS, DEX_CATS, DEX_VISIBLE_FILTERS, type DexCat, type DexEntry, type DexExtras } from './catalog';
 import { Dungeondex, type DexView } from '../screens/Dungeondex';
 import srdMonsters from '../../data/srd/monsters.json';
 import srdClasses from '../../data/srd/classes.json';
@@ -30,8 +30,8 @@ const html = (initial: DexView) => renderToStaticMarkup(<Dungeondex onBack={() =
 
 describe('Dungeondex kataloğu', () => {
   it('kategori sayıları ve kimlikler mevcut kayıtlarla aynı', () => {
-    // Görev DX-S: Sınıflar kategorisi eklendi (9 → 10).
-    expect(DEX_CATS).toHaveLength(10);
+    // Görev DX-S: Sınıflar kategorisi eklendi (9 → 10); DUNGEONDEX-DUZEN: Eldritch Invocation ve Metamagic ayrı kategori (10 → 12).
+    expect(DEX_CATS).toHaveLength(12);
     expect(dex.buyu.map((e) => e.id).sort()).toEqual(spells.map((s) => s.id).sort());
     expect(dex.buyu).toHaveLength(339);
     expect(dex.canavar).toHaveLength(330);
@@ -146,16 +146,21 @@ describe('Dungeondex ekranı', () => {
 
 describe('Dungeondex: Sınıflar kategorisi (Görev DX-S)', () => {
   beforeAll(() => { setLang('tr'); dex = buildDex({ ...extras, mapNames: {} }); });
-  const kind = (k: string) => dex.sinif.filter((e) => e.f.kind === k);
-  it('12 sınıf + Eldritch Invocation + Metamagic kayıtları; kimlikler veriden', () => {
-    expect(kind('class')).toHaveLength(12);
-    expect(kind('class').map((e) => e.id).sort()).toEqual(classes.map((c) => c.id).sort());
-    expect(kind('invocation').map((e) => e.id).sort()).toEqual(allInvocations().map((v) => v.id).sort());
+  const kind = (k: string) => (k === 'class' ? dex.sinif : k === 'invocation' ? dex.invocation : dex.metamagic).filter((e) => e.f.kind === k);
+  it('Sınıflar yalnız 12 sınıf; Eldritch Invocation ve Metamagic kendi kategorilerinde (DUNGEONDEX-DUZEN); kimlikler veriden', () => {
+    expect(dex.sinif).toHaveLength(12);
+    expect(dex.sinif.every((e) => e.f.kind === 'class')).toBe(true);
+    expect(dex.sinif.map((e) => e.id).sort()).toEqual(classes.map((c) => c.id).sort());
+    expect(dex.invocation.map((e) => e.id).sort()).toEqual(allInvocations().map((v) => v.id).sort());
     const mm = Object.values(classData.mechanics.features).find((m) => m.metamagic)?.metamagic;
-    expect(kind('metamagic').map((e) => e.id).sort()).toEqual(Object.keys(mm?.costs ?? {}).sort());
-    expect(dex.sinif).toHaveLength(12 + allInvocations().length + Object.keys(mm?.costs ?? {}).length);
-    expect(dexFilters('sinif', dex.sinif).map((f) => f.key)).toEqual(['kind']);
-    expect(dexFilters('sinif', dex.sinif)[0]!.options.map((o) => o.value)).toEqual(CLASS_KINDS);
+    expect(dex.metamagic.map((e) => e.id).sort()).toEqual(Object.keys(mm?.costs ?? {}).sort());
+    expect(dexFilters('sinif', dex.sinif)).toEqual([]);
+    // Başlıkta kayıt türü tekrarlanmaz (kategori ve plaka söyler); sınıf + seviye / bedel arayüz dilinde.
+    expect(dex.invocation.find((e) => e.id === 'devils-sight')!.header).toBe('Warlock · 2. seviyeden');
+    for (const e of dex.metamagic) expect(e.header, e.id).toMatch(/^Sorcerer · \d+ SP$/);
+    // Başka sınıf özelliği/alt tür yanlış sekmede değil: sınıf seçenekleri yalnız sınıf kartında satır.
+    for (const c of DEX_CATS) if (c !== 'invocation') expect(dex[c].some((e) => e.f.kind === 'invocation'), c).toBe(false);
+    for (const c of DEX_CATS) if (c !== 'metamagic') expect(dex[c].some((e) => e.f.kind === 'metamagic'), c).toBe(false);
   });
   it('sınıf kartı: zar, birincil yetenek, kurtarma, zırh/silah; seviye 1–20 özellikleri SRD tablosundan; bağlantılar', () => {
     const b = dex.sinif.find((e) => e.id === 'barbarian')!;
@@ -174,8 +179,11 @@ describe('Dungeondex: Sınıflar kategorisi (Görev DX-S)', () => {
     expect(dex.sinif.find((e) => e.id === 'wizard')!.links.some((l) => l.cat === 'buyu')).toBe(true);
     expect(b.links.some((l) => l.cat === 'buyu')).toBe(false);
     expect(dex.sinif.find((e) => e.id === 'fighter')!.links.some((l) => l.cat === 'feat' && l.filter?.[1] === 'Fighting Style')).toBe(true);
-    expect(dex.sinif.find((e) => e.id === 'warlock')!.links.some((l) => l.filter?.[1] === 'invocation')).toBe(true);
-    expect(dex.sinif.find((e) => e.id === 'sorcerer')!.links.some((l) => l.filter?.[1] === 'metamagic')).toBe(true);
+    // Warlock → Invocation'lar, Sorcerer → Metamagic (yeni kategorinin listesi); Invocation ön şartı Invocation kategorisinde.
+    expect(dex.sinif.find((e) => e.id === 'warlock')!.links.some((l) => l.cat === 'invocation' && !l.id && !l.filter)).toBe(true);
+    expect(dex.sinif.find((e) => e.id === 'sorcerer')!.links.some((l) => l.cat === 'metamagic' && !l.id && !l.filter)).toBe(true);
+    for (const e of dex.invocation) expect(e.links.some((l) => l.cat === 'sinif' && l.id === 'warlock'), e.id).toBe(true);
+    expect(dex.invocation.flatMap((e) => e.links).filter((l) => l.cat !== 'sinif').every((l) => l.cat === 'invocation')).toBe(true);
     // Bağlantılı alt sınıflar: süzgeç o sınıfın yüklü alt sınıflarının hepsini verir.
     expect(dexSearch(dex.altsinif, '', { cls: 'warlock' }).map((e) => e.id).sort()).toEqual(subclassesOf('warlock').map((s) => s.id).sort());
   });
@@ -196,10 +204,10 @@ describe('Dungeondex: Sınıflar kategorisi (Görev DX-S)', () => {
     const raw = (srdClasses.classes as Array<{ features: Array<{ text?: string }>; source: { page: number } }>).flatMap((c) => c.features.map((f) => f.text ?? ''))
       .filter((x) => x.length > 30).map((x) => x.slice(0, 40));
     // Görev EN-ACIKLAMA: `en` alanı SRD İngilizce metnini taşıyabilir (EN arayüz); Türkçe alanlarda ham metin yok.
-    const all = JSON.stringify(dex.sinif, (k, v) => (k === 'en' ? undefined : v));
+    const all = JSON.stringify([...dex.sinif, ...dex.invocation, ...dex.metamagic], (k, v) => (k === 'en' ? undefined : v));
     for (const r of raw) expect(all.includes(r), r).toBe(false);
     expect(all).not.toMatch(/"(page|source|srdPage)"/);
-    for (const e of dex.sinif) for (const d of [e.desc, e.summary, ...e.sections.flatMap((s) => s.rows.map((r) => r.text))]) {
+    for (const e of [...dex.sinif, ...dex.invocation, ...dex.metamagic]) for (const d of [e.desc, e.summary, ...e.sections.flatMap((s) => s.rows.map((r) => r.text))]) {
       if (d?.tr) expect(looksEnglish(d.tr), `${e.id} İngilizce`).toBe(false);
     }
     const m = html({ cat: 'sinif', id: 'barbarian' });

@@ -9,8 +9,11 @@ import { MAX_ANIMATED } from '../statusFx';
 import { setLang } from '../../i18n';
 
 describe('görsel galerisi', () => {
-  it('sekmeler: 10 Dungeondex kategorisi + yüzey, nesne, alan, zar, boyut', () => {
-    expect(GALERI_TABS).toHaveLength(15);
+  it('sekmeler: 12 Dungeondex kategorisi + yüzey, nesne, alan, zar, boyut', () => {
+    expect(GALERI_TABS).toHaveLength(17);
+    expect(tabRecords('sinif')).toHaveLength(12); // DUNGEONDEX-DUZEN: Invocation ve Metamagic ayrı sekme
+    expect(tabRecords('invocation')).toHaveLength(28);
+    expect(tabRecords('metamagic')).toHaveLength(10);
     expect(tabRecords('buyu')).toHaveLength(339);
     expect(tabRecords('esya')).toHaveLength(449);
     expect(tabRecords('canavar')).toHaveLength(330);

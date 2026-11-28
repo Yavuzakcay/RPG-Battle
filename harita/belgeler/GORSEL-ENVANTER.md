@@ -13,8 +13,10 @@
 | Canavar | 330 | 290 | 40 | 0 | jeton 330 |
 | Tür | 10 | 10 | 0 | 0 | jeton 10 |
 | Alt soy | 41 | 34 | 7 | 0 | jeton 41 |
-| Sınıf (+ Invocation, Metamagic) | 50 | 12 | 0 | 38 | jeton 12, yedek 38 |
+| Sınıf | 12 | 12 | 0 | 0 | jeton 12 |
 | Alt sınıf | 120 | 120 | 0 | 0 | jeton 120 |
+| Eldritch Invocation | 28 | 0 | 0 | 28 | yedek 28 |
+| Metamagic | 10 | 0 | 0 | 10 | yedek 10 |
 | Feat | 17 | 0 | 0 | 17 | yedek 17 |
 | Geçmiş | 12 | 0 | 0 | 12 | yedek 12 |
 | Durum | 15 | 15 | 0 | 0 | efekt 8, ikon 7 |
@@ -584,9 +586,9 @@ Jeton: `public/monsters/<kimlik>.webp` (256×256; `monsterAvatar`). **330/330 do
 ## (d) Tür (10), alt soy (41), sınıf (12), alt sınıf (120)
 
 - **Tür:** 10/10 jeton (`characters/<tür>-<male|female>-<sınıf>.webp`, 216 sınıf-genel jeton = 9 tür × 2 cinsiyet × 12 sınıf; Dragonborn'da sınıf-genel jeton yok (`data/jeton-genel.json`), temsilci Gariban; Gariban `-GR` 240). Eşlemede temsilci jeton erkek Fighter; ırk ölçeği `token-sizes.json` `race` (Halfling/Gnome 0,5 … Goliath 1,4).
-- **Alt soy:** 41 = 38 tür soyu + 3 Göksel Uyanış; ayrı jeton yok, görünüm ırk jetonuna katman (Kuyruk AS1c: `lineageLook`, `Avatar.look`). Kayda özel görünüm **34**, ırk tabanıyla aynı **7** (hepsi `alt-soy-gorunum.json` `orijinal: true` ya da bilinçli boyasız: `elf/wood-elf`, `gnome/forest-gnome`, `gnome/rock-gnome`, `halfling/slender`, `human/khadyrga`, `orc/wildwood`, `tiefling/infernal`).
+- **Alt soy:** 41 = 38 tür soyu + 3 Göksel Uyanış; ayrı jeton yok, görünüm ırk jetonuna katman (Kuyruk AS1c: `lineageLook`, `Avatar.look`). Kayda özel görünüm **34**, ırk tabanıyla aynı **7** (hepsi `alt-soy-gorunum.json` `orijinal: true` ya da bilinçli boyasız: `elf/wood-elf`, `gnome/forest-gnome`, `goliath/stone`, `halfling/slender`, `human/khadyrga`, `orc/wildwood`, `tiefling/infernal`).
   - Human ten tonları (AS1b/AS1c): 3 ton (Orijinal boyasız, Koyu, Altın), kültür eşlemesi Tenhausser → Koyu, Khadyrga → Orijinal, Saf Kent → Altın, Sur Dışı üçü (varsayılan Orijinal) + Sürgün; ten maskesi `public/characters/maske/human-*`.
-  - Kanat: `data/kanat-esleme.json` 3 slot (Tiefling Winged, Celestial Kırık Kanat 3+, Dragonborn 5+); Dragonborn kanat sürümü KW2: taban `dragonborn.webp` + zar + pençe katmanı, soy rengine göre palet; 4 jeton kendi çiziminde kanatlı (`kanatsiz`). `public/kanat/` 6 görsel; `melek-acik.webp` hiçbir slota bağlı değil (kullanılmayan).
+  - Kanat: `data/kanat-esleme.json` 3 slot (Tiefling Winged, Celestial Kırık Kanat 3+, Dragonborn 5+); Dragonborn kanat sürümü KW2: taban `dragonborn.webp` + zar + pençe katmanı, soy rengine göre palet; 4 jeton kendi çiziminde kanatlı (`kanatsiz`). `public/kanat/` 7 görsel; `melek-acik.webp` hiçbir slota bağlı değil (kullanılmayan).
   - Ayrıntı: aşağıdaki tablo (görünüm parçaları).
 
 | Alt soy | Durum | Görünüm |
@@ -601,20 +603,20 @@ Jeton: `public/monsters/<kimlik>.webp` (256×256; `monsterAvatar`). **330/330 do
 | `dragonborn/red` | var | soy rengi, kanat 5+. seviye |
 | `dragonborn/silver` | var | soy rengi, kanat 5+. seviye |
 | `dragonborn/white` | var | soy rengi, kanat 5+. seviye |
-| `dwarf/crag` | var | CSS filtresi |
+| `dwarf/crag` | var | soy rengi |
 | `dwarf/knoll` | var | oran 1.04×1 |
-| `dwarf/undervault` | var | CSS filtresi |
+| `dwarf/undervault` | var | soy rengi |
 | `elf/drow` | var | soy rengi |
 | `elf/high-elf` | var | soy rengi |
 | `elf/wood-elf` | genel | orijinal görünüm (ırk tabanı; kullanıcı kararı) |
 | `gnome/forest-gnome` | genel | orijinal görünüm (ırk tabanı; kullanıcı kararı) |
-| `gnome/rock-gnome` | genel | orijinal görünüm (ırk tabanı; kullanıcı kararı) |
+| `gnome/rock-gnome` | var | soy rengi |
 | `gnome/subterranean` | var | soy rengi |
 | `goliath/cloud` | var | soy rengi |
 | `goliath/fire` | var | soy rengi |
 | `goliath/frost` | var | soy rengi |
 | `goliath/hill` | var | soy rengi |
-| `goliath/stone` | var | soy rengi |
+| `goliath/stone` | genel | orijinal görünüm (ırk tabanı; kullanıcı kararı) |
 | `goliath/storm` | var | soy rengi |
 | `halfling/slender` | genel | orijinal görünüm (ırk tabanı; kullanıcı kararı) |
 | `halfling/sturdy` | var | oran 1.07×0.93 |
@@ -622,9 +624,9 @@ Jeton: `public/monsters/<kimlik>.webp` (256×256; `monsterAvatar`). **330/330 do
 | `human/khadyrga` | genel | orijinal görünüm (ırk tabanı; kullanıcı kararı) |
 | `human/pure-city` | var | ten tonu Altın |
 | `human/outwall` | var | ten tonu seçilebilir (Orijinal, Koyu, Altın) |
-| `orc/glacier` | var | CSS filtresi |
+| `orc/glacier` | var | soy rengi |
 | `orc/wildwood` | genel | orijinal görünüm (ırk tabanı; kullanıcı kararı) |
-| `orc/fen` | var | CSS filtresi |
+| `orc/fen` | var | soy rengi |
 | `tiefling/abyssal` | var | soy rengi |
 | `tiefling/chthonic` | var | soy rengi |
 | `tiefling/infernal` | genel | orijinal görünüm (ırk tabanı; kullanıcı kararı) |
@@ -633,7 +635,7 @@ Jeton: `public/monsters/<kimlik>.webp` (256×256; `monsterAvatar`). **330/330 do
 | `celestial/gece-gozyasi` | var | CSS filtresi |
 | `celestial/kirik-kanat` | var | kanat (celestial-kirik-kanat) |
 
-- **Sınıf:** 12/12 sınıf-genel jeton. Aynı Dungeondex kategorisindeki 28 Invocation ve 10 Metamagic görselsiz (glif; bkz. g).
+- **Sınıf:** 12/12 sınıf-genel jeton. Eldritch Invocation (28) ve Metamagic (10) DUNGEONDEX-DUZEN'den beri ayrı Dungeondex kategorisi, görselsiz (glif; bkz. g).
 - **Alt sınıf:** 120 (jeton tabloları `data/<sınıf>-jeton.json`; Barış Alanı kaldırıldı, Birlik Manastırı hücresini paylaşırdı). **Gerçek jeton 120/120, yedek 0**; her alt sınıfın kendi hücresi ve 10 tür × izinli cinsiyet jetonu var (cinsiyet kısıtı: Karadul yalnız kadın, İmparator yalnız erkek; ikinci form: Pehlivan 10+). **İçerik eksik 0/119** bu ortamda (bulut: `icerik/` yok, fikstür 12 SRD + 12 bizim yüklü); tarayıcıda `icerik/` yoksa yalnız 12 bizim alt sınıf yüklenir (108/120 "içerik eksik"), jeton yine çözülür (jeton tablosu içerikten bağımsız).
 
 ## (e) Durumlar, yüzeyler, nesneler, alanlar, zar temaları

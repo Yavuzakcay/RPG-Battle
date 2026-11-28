@@ -297,14 +297,15 @@ export function subclassRows(): { rows: GRow[]; loaded: number; total: number } 
   return { rows: rows.sort((a, b) => a.id.localeCompare(b.id)), loaded: rows.filter((r) => loaded.has(r.id)).length, total: rows.length };
 }
 
-export function classRows(dexSinif: Array<{ id: string; name: string; f: Record<string, string> }>): GRow[] {
-  return dexSinif.map((e): GRow => {
+/** Sınıf, Eldritch Invocation ve Metamagic (DUNGEONDEX-DUZEN: ayrı Dungeondex kategorileri; kategori = `cat`). */
+export function classRows(dexList: Array<{ id: string; name: string; f: Record<string, string> }>, cat: 'sinif' | 'invocation' | 'metamagic' = 'sinif'): GRow[] {
+  return dexList.map((e): GRow => {
     const kind = e.f.kind ?? 'class';
     if (kind === 'class') {
       const ref = `characters/human-male-${e.id}.webp`;
       return { cat: 'sinif', id: e.id, ad: e.name, kaynak: 'jeton', ref, durum: pub(ref) ? 'var' : 'yedek', gorunum: { raceId: 'human', classId: e.id, gender: 'erkek' }, tur: 'sınıf', not: 'sınıf-genel jeton (10 tür × 2 cinsiyet)' };
     }
-    return { cat: 'sinif', id: e.id, ad: e.name, kaynak: 'yedek', ref: `yedek:${kind}`, durum: 'yedek', tur: kind === 'invocation' ? 'Invocation' : 'Metamagic', not: 'kategori glifi yeterli (kayda özel resim gerekmez)' };
+    return { cat, id: e.id, ad: e.name, kaynak: 'yedek', ref: `yedek:${kind}`, durum: 'yedek', tur: kind === 'invocation' ? 'Invocation' : 'Metamagic', not: 'kategori glifi yeterli (kayda özel resim gerekmez)' };
   });
 }
 
