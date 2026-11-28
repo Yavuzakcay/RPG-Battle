@@ -67,3 +67,25 @@ Yüklenebilen: 3–30.
 | `npm run check:ses` (aynı) | 15 kontrol, 0 hata |
 
 Tam `npm test` çalıştırılmadı (hafif mod).
+
+## BIRLESTIR-2 (eksik commit'ler)
+
+| İş | Dalda var mıydı | Sonuç |
+|---|---|---|
+| DUSMAN-KAGIT-2A (`claude/inspiring-mendel-6qi1sm`; `0f859ec2`, `9221f9da`, `e3ec5f4e`, `c1257a2c`: `bossProfil`, `BOSS-PROFIL-SEMA.md`, `DUSMAN-KAGIT-2A.md`) | yok | eklendi, çakışmasız |
+| SAKATLIK-S2 (`claude/elegant-thompson-os0qhw`; `58fffce5` kod, `11a07178` rapor: `sakatlikS2.test.ts`, tapınak `sakatlik_tedavi`) | yok | eklendi; 3 çakışma |
+
+Çakışmalar: `src/journey/seruven.ts` (komut ve olay birlikleri: Heroic `ilham_ver`/`seruven_ilham` + S2 `sakatlik_tedavi`/`seruven_tedavi`, ikisi de tutuldu), `src/screens/Screens.tsx` (içe aktarmalar: `HeroicBadge`/`hasHeroic` + tembel `SakatlikList`), `CLAUDE.md` (kural sürümü satırının 111 sakatlık bölümü S2 metniyle; 112 Heroic aynen). `characterRest.ts` ve `partyStatus.ts` otomatik birleşti (Heroic hakkı ve S2 `sakatliklar` yan yana).
+
+Sürümler değişmedi: kural 111 (sakatlık) / 112 (Heroic), savaş kaydı 30, karakter kaydı 4. `entegrasyon112Regresyon.test.ts`'teki sabit `111` → `KATALOG110_VERSION + 1`; S2 ve 2A testleri sürümü zaten sabitten okuyor.
+
+| Doğrulama | Sonuç |
+|---|---|
+| typecheck | geçti |
+| İlgili testler (sakatlikS2, bossProfil, sakatlik, heroic112, heroicInspiration, heroicSeruven, sheetFoe, ruleVersion, s1, statusFx, areaView, battleSave, seruven, characterRest, multiclass, i18n, ck1) | 17 dosya, 158/158 geçti |
+| k59uyum (kural 1–112 × kayıt 3–30) + sakatlikRegresyon + entegrasyon112Regresyon (3 tohum, 110 = 111 = 112 = altın) | 35/35 geçti |
+| build | geçti; ana parça 468,60 kB / 500 kB |
+| check:harita (`PW_CHROMIUM`) | 92/92 geçti |
+| check:ses (`PW_CHROMIUM`) | 15 kontrol, 0 hata |
+
+Tam `npm test` çalıştırılmadı.
