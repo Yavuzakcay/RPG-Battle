@@ -406,3 +406,22 @@ düzeltmesinden sonra typecheck + 8 dosya 52 test yeniden geçti. Tam `npm test`
 - Hub `heal` satırı ("Tapınak: dinlen ve iyileş") yalnız han olan yerleşimlerde de "Tapınak" der.
 - `MapBattle` seçicilerinin (büyü kartı, Lay On Hands) statik çizim testi yok (iç kip durumu); yalnız kamp bölümü ve yardımcı test edildi.
 - Tam arayüz cilası (karakter kâğıdında tembel parça, simgeler) S4.
+
+### S4 sonucu (2026-11-29)
+
+Kural sürümü ve kayıt sürümü değişmedi; yeni mekanik/olay yok. Ayrıntı `DECISIONS.md` SAKATLIK-S4.
+
+| S4 maddesi | Durum |
+|---|---|
+| Çoklu sınıfta Lay On Hands | **tamam**: kamp birleşik sınıf kitinden (`sheetKit`); savaş zaten doğruydu, test eklendi |
+| Warlock Pact slotu kampta | **tamam**: ayrı Pact havuzu, yuva seviyesi ≥ büyü seviyesi; eşitlikte Pact (ONAY BEKLİYOR) |
+| Şehir görünümü "Tapınak" kalıcı | **tamam**: betik ham "Şifa evi/Şifa Evi"yi "Tapınak"/"Temple" yazar (`scripts/lib/sehir-ad.mjs`), test |
+| Tapınaksız yerleşimde "Tapınak" satırı | **tamam, ONAY BEKLİYOR**: Liman'a tapınak; şifa binası ve "Tapınak: dinlen" yalnız tapınaklı yerleşimde |
+| `MapBattle` seçicilerinin çizim testi | **tamam**: `src/ui/SakatlikPickers.tsx` + `src/ui/sakatlikPickers.test.tsx` |
+| Tam arayüz cilası (simgeler) | kalan |
+
+**Test sonuçları**: typecheck temiz; `src/journey/sakatlikS4.test.ts` 6/6 (düzeltmesiz kodda 4'ü kırılıyor),
+`src/ui/sakatlikPickers.test.tsx` 7/7; ilgili 18 dosya 129 test geçti (sakatlik, S2, S3, S3-B, src/yerlesim, moral, seruven,
+seruven-ui, birakDugmesi, dikeyYerlesim, readyPanel, src/i18n). `node scripts/sehir-gorunum.mjs --kuru` hatasız. Build geçti, ana parça
+470,26 kB / 500 kB. `check:harita` 92/92, `check:ses` 15 kontrol 0 hata (`PW_CHROMIUM=/opt/pw-browsers/chromium`). Tam `npm test`
+çalıştırılmadı.

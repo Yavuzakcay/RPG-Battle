@@ -1231,7 +1231,8 @@
    "hub": {
     "dukkan": true,
     "han": true,
-    "gorevler": []
+    "gorevler": [],
+    "tapinak": true
    },
    "haritalar": [
     {

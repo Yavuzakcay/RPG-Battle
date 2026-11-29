@@ -41,7 +41,8 @@ export function SehirGorunumEkrani(props: {
         {tg.hizmet === 'han' && <HubInn state={state} run={run} />}
         {tg.hizmet === 'sifa' && (
           <>
-            {y.hub.han && <p><button type="button" onClick={() => run({ type: 'inn_rest' })}>{C.heal}</button></p>}
+            {/* Görev SAKATLIK-S4: "Tapınak: dinlen" (han dinlenmesi) yalnız tapınağı da olan yerleşimde. */}
+            {y.hub.han && y.hub.tapinak && <p><button type="button" onClick={() => run({ type: 'inn_rest' })}>{C.heal}</button></p>}
             {y.hub.tapinak && <HubTemple state={state} run={run} />}
           </>
         )}

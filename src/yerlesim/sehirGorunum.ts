@@ -59,7 +59,8 @@ export function dugumHedefi(y: Yerlesim, n: Pick<SehirDugum, 'tr' | 'ev'>): Dugu
   const map = (h?: YerlesimHarita, yoksa: DugumHedefi = { tur: 'npc' }): DugumHedefi => (h ? { tur: 'harita', harita: h.id } : yoksa);
   switch (islev) {
     case 'han': return y.hub.han ? withMap('han', haritaBul(y, ['kasaba-han'])) : map(haritaBul(y, ['kasaba-han']));
-    case 'sifa': return y.hub.han || y.hub.tapinak ? withMap('sifa') : { tur: 'npc' };
+    // Görev SAKATLIK-S4: şifa binası yalnız tapınağı olan yerleşimde hizmet ("Tapınak" adı yalnız orada; han yetmez).
+    case 'sifa': return y.hub.tapinak ? withMap('sifa') : { tur: 'npc' };
     case 'dukkan': return y.hub.dukkan ? withMap('dukkan') : { tur: 'yakinda' };
     case 'gorev': return y.hub.gorevler.length ? withMap('gorev') : { tur: 'npc' };
     case 'kapi': return withMap('cikis', haritaBul(y, ['dis-kapi', 'kale-onu']));

@@ -473,7 +473,7 @@ export const en: Strings = {
     spellPick: 'Injury', spellAuto: 'Automatic', spellOption: (ad: string) => `Injury: ${ad}`,
     alsoHeals: (list: string) => `Also heals: ${list}`,
     campTitle: 'Healing at camp', campLoh: (cost: number) => `Lay On Hands (${cost} points)`,
-    campSpell: (spell: string, slot?: number) => (slot ? `${spell} (level ${slot} slot)` : spell),
+    campSpell: (spell: string, slot?: number, pact?: boolean) => (slot ? `${spell} (level ${slot} ${pact ? 'Pact slot' : 'slot'})` : spell),
     campBy: (caster: string, way: string) => `${caster}: ${way}`,
     deadNote: 'A dead member cannot be treated (revive first)', noHealer: 'No one at camp can heal this',
   },

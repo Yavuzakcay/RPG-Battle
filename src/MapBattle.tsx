@@ -91,7 +91,7 @@ import { castOrigins } from './battle/paket/p11cast';
 import { BOOK } from './battle/paket/p12core';
 import { CIVILIAN_LOOKS, displayName } from './battle/civilianLooks';
 import { execute } from './battle';
-import { sakatlikAd, sakatlikAdaylari, sakatlikBuyuHepsi, sakatlikLohMaliyet, sakatlikSifaOk } from './battle/sakatlik';
+import { LohInjuryPicker, SpellInjuryPicker } from './ui/SakatlikPickers';
 import { exploreReady, exploreView } from './battle/commands';
 import { pushOutcome, shoveDc, shoveHex } from './battle/forced';
 import { jumpTargets, lavaOver } from './battle/jumprisk';
@@ -2819,24 +2819,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
               {mode === 'feature' && actor && (() => {
                 const f = (actor.features ?? []).find((x) => x.key === featureKey);
                 if (f?.effect.kind !== 'healPool') return null;
-                const rows = Object.values(state.combatants).flatMap((c) => (c.life !== 'dead' ? (c.sakatliklar ?? []).map((r) => ({ c, r })) : []));
-                if (!rows.length) return null;
-                const K = t().sakatlik;
-                const lang = getLang() === 'en' ? 'en' : 'tr';
-                const pool = f.resource ? resourceLeft(actor, f.resource) : 0;
-                return (
-                  <div className="slot-picker" role="radiogroup" aria-label={K.lohPick}>
-                    <small>{K.lohPick}</small>
-                    <button type="button" role="radio" aria-checked={!lohInjury} className={!lohInjury ? 'on' : 'ghost'} onClick={() => setLohInjury(null)}>{K.lohHeal}</button>
-                    {rows.map(({ c, r }) => {
-                      const cost = sakatlikLohMaliyet(r.kademe);
-                      const why = !sakatlikSifaOk(r, 'loh') ? K.templeOnlyWhy : pool < cost ? K.lohPoor(pool, cost) : undefined;
-                      return <button key={`${c.id}:${r.id}`} type="button" role="radio" aria-checked={lohInjury === r.id} disabled={!!why} title={why}
-                        className={lohInjury === r.id ? 'on' : 'ghost'} onClick={() => setLohInjury(r.id)}>
-                        {K.lohOption(c.name, sakatlikAd(r.id, lang), cost)}{why === K.templeOnlyWhy ? ` · ${K.templeOnly}` : ''}</button>;
-                    })}
-                  </div>
-                );
+                return <LohInjuryPicker combatants={Object.values(state.combatants)} pool={f.resource ? resourceLeft(actor, f.resource) : 0} value={lohInjury} onPick={setLohInjury} />;
               })()}
               {mode === 'spell' && originChoices.length > 0 && (
                 <div className="slot-picker" role="radiogroup" aria-label={B.origin.label}>
@@ -3115,24 +3098,10 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                   </div>
                 )}
                 {/* Görev SAKATLIK-S3-B: hedefin bu büyüye uyan sakatlıkları (eşleme veride): tek kaldıran büyüde seçim, hepsini kaldıranda bilgi. */}
-                {mode === 'spell' && spell && (() => {
-                  const ids = sakatlikAdaylari(target.sakatliklar, spell.id);
-                  if (!ids.length) return null;
-                  const K = t().sakatlik;
-                  const lang = getLang() === 'en' ? 'en' : 'tr';
-                  if (sakatlikBuyuHepsi(spell.id)) return <small className="mute">{K.alsoHeals(ids.map((id) => sakatlikAd(id, lang)).join(', '))}</small>;
-                  const auto = spell.mechanics.conditionChoices?.[0] ?? spell.mechanics.restoreChoices?.[0] ?? null;
-                  return (
-                    <div className="slot-picker" role="radiogroup" aria-label={K.spellPick}>
-                      <small>{K.spellPick}</small>
-                      {[null, ...ids].map((id) => {
-                        const v = id ? `sakatlik:${id}` : auto;
-                        const on = id ? choicePick === v : !choicePick?.startsWith('sakatlik:');
-                        return <button key={id ?? 'auto'} type="button" role="radio" aria-checked={on} className={on ? 'on' : 'ghost'} onClick={() => setChoicePick(v)}>{id ? K.spellOption(sakatlikAd(id, lang)) : K.spellAuto}</button>;
-                      })}
-                    </div>
-                  );
-                })()}
+                {mode === 'spell' && spell && (
+                  <SpellInjuryPicker spellId={spell.id} list={target.sakatliklar} value={choicePick} onPick={setChoicePick}
+                    auto={spell.mechanics.conditionChoices?.[0] ?? spell.mechanics.restoreChoices?.[0] ?? null} />
+                )}
                 {mode === 'spell' && spell && actor && <SpellOptions actor={actor} spell={spell} value={slotPick} onChange={setSlotPick} mm={mmPick} onMm={setMmPick} tm={tmPick} onTm={setTmPick} state={state}
                   cmdFor={(slot) => { const c0 = choices.find((x) => x.command)?.command; return c0 ? withOrigin(withSlot(withChoice(c0), slot)) : null; }} />}
                 {mode === 'attack' && actor && actor.traits?.includes('brutal-strike') && globalRule(state, 'brutalStrike') && (
