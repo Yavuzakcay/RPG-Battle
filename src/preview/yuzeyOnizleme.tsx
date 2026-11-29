@@ -2,7 +2,9 @@
  * Görev YUZEY-HEX-1: yüzey katmanı kontrol ve başarım sayfası (yalnız geliştirme; `npm run dev` → /onizleme-yuzey.html;
  * build girdisi değil). Gerçek `SurfaceLayer` + `zoneLook` + savaş ızgarası geometrisiyle:
  * - varsayılan: 13×9 vitrinde su, buz, yağ, gres, alev, ağ (iç altıgenleri ve su↔buz sınırıyla), warning ve sis (ekran görüntüsü);
- * - `?harita=48x28`: başarım düzeni (her türden lekeler, haritanın ≈%45'i); `?anim=0` statik.
+ * - `?harita=48x28`: başarım düzeni (her türden lekeler, haritanın ≈%45'i); `?anim=0` statik;
+ * - `?kip=gecis` (Görev YUZEY-GECIS-SERITLERI): geçiş şeritleri, dört komşuluk yan yana (su|buz, su|yağ üstte; buz|gres,
+ *   yağ|gres altta); şerit dosyası yoksa o sınır genel maskeyle çizilir.
  * Ölçüm betiği `node scripts/yuzey-olcum.mjs` (kare süresi, görünen öğe sayısı).
  */
 import { useLayoutEffect, useState } from 'react';
@@ -45,6 +47,17 @@ function showcase(): Array<{ k: Kind; hexes: Offset[] }> {
   ];
 }
 
+/** Görev YUZEY-GECIS-SERITLERI: dört geçiş komşuluğu (her biri iki sütunluk iki blok; bloklar arasında bir sütun boşluk). */
+function transitions(): Array<{ k: Kind; hexes: Offset[] }> {
+  const box = (c0: number, c1: number, r0: number, r1: number) => allHexes(size).filter((h) => h.col >= c0 && h.col <= c1 && h.row >= r0 && h.row <= r1);
+  return [
+    { k: 'water', hexes: box(1, 2, 1, 3) }, { k: 'ice', hexes: box(3, 4, 1, 3) },
+    { k: 'water', hexes: box(7, 8, 1, 3) }, { k: 'oil', hexes: box(9, 10, 1, 3) },
+    { k: 'ice', hexes: box(1, 2, 5, 7) }, { k: 'grease', hexes: box(3, 4, 5, 7) },
+    { k: 'oil', hexes: box(7, 8, 5, 7) }, { k: 'grease', hexes: box(9, 10, 5, 7) },
+  ];
+}
+
 /** Başarım düzeni: deterministik lekeler (merkez + yarıçap), her türden. */
 function perfLayout(): Array<{ k: Kind; hexes: Offset[] }> {
   const kinds: Kind[] = ['water', 'ice', 'oil', 'fire', 'grease', 'web', 'fog', 'poison', 'steam', 'warning'];
@@ -77,7 +90,7 @@ function Page() {
   const [step, setStep] = useState(0);
   W_.__yuzeyDegistir = () => { W_.__t1 = performance.now(); setStep((n) => n + 1); };
   const world = worldOf(size);
-  const layout = !q.get('harita') ? showcase() : perfLayout();
+  const layout = q.get('kip') === 'gecis' ? transitions() : !q.get('harita') ? showcase() : perfLayout();
   const fireAt = layout.findIndex((z) => z.k === 'fire');
   if (step > 0 && fireAt >= 0) {
     const z = layout[fireAt]!;

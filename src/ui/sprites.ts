@@ -125,7 +125,14 @@ export function surfaceLayerOf(kind: string): SurfaceLayerKind {
   return KATMAN.gaz.includes(kind) ? 'gaz' : KATMAN.isaret.includes(kind) ? 'isaret' : 'zemin';
 }
 /** Geçiş, gaz ve işaret ayarları (`data/yuzey-gorunum.json`). */
-export const SURFACE_BLEND = (gorunum as unknown as { gecis: { genislik: number; gurultu: number; gurultuAdim: number; maskeOlcek: number; seritler: Record<string, string>; seritEn: number; seritBoy: number; seritOran: number; seritSonum: number } }).gecis;
+/**
+ * Görev YUZEY-GECIS-SERITLERI: geçiş şeridi tanımı (`gecis.seritler` değeri). Düz metin = yönlü, aynasız (eski biçim).
+ * `simetrik`: karışık şerit (iki yüz aynı karışım; çevrilmez, daha geniş yumuşak sönümle iki yana bindirilir), `ayna`: kenar
+ * boyunca döşemede eksen başına ayna (`'y'`: üst↔alt kenarı kesintisiz olmayan şerit).
+ */
+export type StripDef = string | { dosya: string; ayna?: Ayna; simetrik?: boolean };
+export const SURFACE_BLEND = (gorunum as unknown as { gecis: { genislik: number; gurultu: number; gurultuAdim: number; maskeOlcek: number; seritler: Record<string, StripDef>; seritsiz: string[]; seritEn: number; seritBoy: number; seritOran: number; seritSonum: number; seritSonumSimetrik: number } }).gecis;
+const stripFile = (d: StripDef) => (typeof d === 'string' ? d : d.dosya);
 export const SURFACE_GAS = (gorunum as unknown as { gaz: { kenarIc: number; kenarDis: number } }).gaz;
 export const SURFACE_MARK = (gorunum as unknown as { isaret: { olcek: number; bevel: number; karoOran: number } }).isaret;
 const DOKU_KARO = (gorunum as unknown as { dokuKaro: number }).dokuKaro;
@@ -185,12 +192,18 @@ export function overlayIndexOf(tex: SurfaceTexture | null, h: Offset, keys: Read
 /**
  * Görev YUZEY-HEX-1: özel geçiş şeridi (tür çifti, iki yönde aranır); sprite yoksa null (genel maske). `first`: şeridin sol
  * yüzünün (çiftin ilk) türü. YUZEY-HEX-2: `doku/<ad>` şeritleri doku listesinden (dikey şerit: sol ilk tür, sağ ikinci).
+ * Görev YUZEY-GECIS-SERITLERI: `a` çizen (kenarın sahibi) tür; şerit `a`'dan `b`'ye döner, yönlü şeritte altıgenler ters sırada
+ * komşuysa (`first !== a`) yatay çevrilir (`flip`); simetrik şerit hiç çevrilmez. `mirror`: kenar boyunca döşeme aynası.
  */
-export function transitionStrip(a: string, b: string, have: ReadonlySet<string> = HAVE, haveDoku: ReadonlySet<string> = HAVE_DOKU): { name: string; first: string } | null {
+export function transitionStrip(a: string, b: string, have: ReadonlySet<string> = HAVE, haveDoku: ReadonlySet<string> = HAVE_DOKU): { name: string; first: string; flip: boolean; mirror: Ayna; symmetric: boolean } | null {
   for (const [x, y] of [[a, b], [b, a]] as const) {
-    const raw = SURFACE_BLEND.seritler[`${x}|${y}`];
-    const name = !raw ? null : raw.startsWith('doku/') ? (haveDoku.has(raw) ? raw : null) : resolveSprite(raw, have);
-    if (name) return { name, first: x };
+    const def = SURFACE_BLEND.seritler[`${x}|${y}`];
+    if (!def) continue;
+    const raw = stripFile(def);
+    const name = raw.startsWith('doku/') ? (haveDoku.has(raw) ? raw : null) : resolveSprite(raw, have);
+    if (!name) continue;
+    const symmetric = typeof def !== 'string' && !!def.simetrik;
+    return { name, first: x, flip: !symmetric && x !== a, mirror: typeof def === 'string' ? false : def.ayna ?? false, symmetric };
   }
   return null;
 }
@@ -272,5 +285,5 @@ export function mappedSpriteNames(): string[] {
     ...Object.values(OBJECTS).flatMap((e) => [...(e.durumlar ?? []).flatMap((d) => e.sprites.map((v) => `${(typeof v === 'string' ? v : v.name).replace(/-1$/, '')}-${d}`)), ...(e.eski ?? [])]),
     ...Object.keys(E.efektler ?? {}), ...Object.values(E.efektIkonlari ?? {}),
     // Görev YUZEY-HEX-1: özel geçiş şeritleri (YUZEY-HEX-2: `doku/` şeritleri doku listesinde, burada değil).
-    ...Object.values(SURFACE_BLEND.seritler).filter((n) => !n.startsWith('doku/'))])].sort();
+    ...Object.values(SURFACE_BLEND.seritler).map(stripFile).filter((n) => !n.startsWith('doku/'))])].sort();
 }
