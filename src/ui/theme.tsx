@@ -48,7 +48,8 @@ export function useResolvedTheme(): 'light' | 'dark' {
   return theme;
 }
 
-export function useTheme(): [ThemeChoice, () => void] {
+/** Seçili tema; ikinci öğe sırayla değiştirir, üçüncüsü doğrudan seçer (Görev ARAYUZ-SADE-6: Ayarlar ▸ Genel). */
+export function useTheme(): [ThemeChoice, () => void, (c: ThemeChoice) => void] {
   const [choice, setChoice] = useState<ThemeChoice>(storedTheme);
   useEffect(() => {
     applyTheme(choice);
@@ -58,7 +59,7 @@ export function useTheme(): [ThemeChoice, () => void] {
       // Bellek yoksa seçim yalnızca bu oturumda geçerli.
     }
   }, [choice]);
-  return [choice, () => setChoice((c) => NEXT[c])];
+  return [choice, () => setChoice((c) => NEXT[c]), setChoice];
 }
 
 /** Temayı sırayla değiştiren düğme: otomatik → açık → koyu. */

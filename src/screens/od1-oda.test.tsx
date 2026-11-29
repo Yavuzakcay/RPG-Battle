@@ -98,8 +98,10 @@ describe('OD1 kural örtüsü (cihaz ayarına yazılmaz)', () => {
     setRoomOverlay(overlayOf({ ...r, ayarlar: { ...r.ayarlar, hpGorunurluk: 'gizli' } }));
     expect(enemyHpVis()).toBe('gizli');
   });
-  it('oda kural özeti beş satır (Üst seviye kalktı)', () => {
-    expect(rulesSummary(DEFAULT_KURALLAR).map((x) => x.id)).toEqual(['tasima', 'hizalanma', 'kesif', 'ipucu', 'yolculuk']);
+  // ARAYUZ-SADE-6: Yolculuk (deneme) oda kuralı değil, cihaz ayarı (Ayarlar ▸ Geliştirici): özette ve örtüde yok.
+  it('oda kural özeti dört satır (Üst seviye ve Yolculuk kalktı)', () => {
+    expect(rulesSummary(DEFAULT_KURALLAR).map((x) => x.id)).toEqual(['tasima', 'hizalanma', 'kesif', 'ipucu']);
+    expect(overlayOf(newRoom('a', 'A', 'now', { ...DEFAULT_KURALLAR, yolculuk: true })).deneysel).not.toHaveProperty('yolculuk');
   });
 });
 

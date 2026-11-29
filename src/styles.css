@@ -1553,6 +1553,13 @@ button.cta.soft { opacity: .65; }
 .set-fold > summary::before, .settings-advanced > summary::before, .rule-group > summary::before { content: '▸'; display: inline-block; width: 1.2em; }
 .set-fold[open] > summary::before, .settings-advanced[open] > summary::before, .rule-group[open] > summary::before { content: '▾'; }
 .set-fold > summary::-webkit-details-marker, .settings-advanced > summary::-webkit-details-marker { display: none; }
+/* Görev ARAYUZ-SADE-6: Ayarlar grupları (açık gruplarda başlık, katlı gruplarda summary; iç katlar girintili). */
+.settings .set-group > h2 { margin: 0 0 4px; font-size: 1.05rem; }
+.settings .set-group + .set-group { margin-top: 10px; }
+.settings .set-group > summary { font-size: 1.05rem; }
+.settings .set-subfold { margin: 6px 0 0 4px; }
+.settings .set-subfold > summary { min-height: 40px; font-weight: 600; }
+.settings-dev .dice-all-open { display: flex; align-items: center; gap: 8px; min-height: 44px; }
 .rule-group { margin: 6px 0 6px 10px; }
 .rule-group > summary { cursor: pointer; font-weight: 600; min-height: 36px; display: flex; align-items: center; list-style: none; }
 .gm-advanced { margin: 8px 0; }

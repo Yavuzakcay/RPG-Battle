@@ -2,6 +2,33 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ARAYUZ-SADE-6: Ayarlar sadeleştirmesi (2026-11-29; yalnız arayüz, kural/kayıt sürümü, saklama anahtarları ve kimlikler değişmedi)
+
+Plan `harita/belgeler/ARAYUZ-SADE-1.md` A1, A2, O4 (Yolculuk); sihirbaz, Oda lobisi, kart ve savaş ekranı bu görevde yok. Hiçbir ayar kalkmadı.
+
+- **Altı grup (A1):** açık **Genel** (Dil, Tema, Ses) ve **Animasyon** (Zar animasyonu, Büyü ve yüzey animasyonu, Hava ve ortam
+  efektleri); katlı **Savaş ekranı** (Hamle önizlemesi + girintili Ayrıntı, Açıklama simgeleri, Savaş sonu videosu, Keşif Defteri),
+  **Diğer ekranlar** (Kapak animasyonu, Şehir görünümü, Harita rengi), **Gelişmiş** (iç katlar Dış içerik, Keşif Defteri yedeği) ve
+  **Geliştirici** (Tüm zarlar açık, Görsel galerisi, Serüven ana menüde, Yolculuk). Hepsi varsayılan kapalı.
+- **Ayarlar'a eklenen iki satır:** Tema (Otomatik/Açık/Koyu; `useTheme` üçüncü öğe doğrudan seçim, anahtar `rpg-battle-theme`) ve Zar
+  animasyonu (Normal/Hızlı/Kapalı; `saveDiceAnim`, `useDiceAnimSetting` üçüncü öğe, anahtar `rpg-battle-dice-anim`). Savaş ≡ menüsündeki
+  döngülü düğmeler aynen.
+- **Adlar (A2):** "Efekt animasyonu" → "Büyü ve yüzey animasyonu", "Harita efektleri" → "Hava ve ortam efektleri" + açıklama (EN
+  "Spell & surface animation", "Weather & ambient effects"); savaş ≡ etiketleri bu görevde değişmedi.
+- **Yolculuk (deneme) (O4):** oda kurallarından kalktı, Ayarlar ▸ Geliştirici'de; cihaz ayarı `rpg-battle-deneysel.yolculuk` aynı.
+  Oda örtüsü (`overlayOf`) artık `yolculuk` taşımaz ve oda kural özeti (`rulesSummary`, Odaya katıl ekranı) dört satır; odanın kayıttaki
+  `yolculuk` alanı biçim aynı kalsın diye duruyor ama okunmuyor (ONAY BEKLİYOR: oda etkinken eskiden odanın değeri cihazınkini eziyordu;
+  "yalnız yer" için cihaz ayarı tek kaynak yapıldı).
+- **ONAY BEKLİYOR:** Ses grubu açık (4 kaydırıcı + 4 düğme) çünkü "ilk bakışta" istendi; tepki ayarları (oyuncu/düşman) Ayarlar'a
+  eklenmedi, yalnız savaş ≡ menüsünde; Keşif Defteri Savaş ekranı katında (eskiden açıktaydı, 1 → 2 tık).
+- Ölçüm (gerçek build): üst düzey 12 başlıksız satır + Gelişmiş → 6 grup (2 açık, 4 katlı); açıkta denetim ("Ana ekran" dahil) 31 → 25;
+  hepsi açık 41 → 51 (tema, zar ve iç kat başlıkları eklendi); sayfa 1211 → 1100 px (masaüstü), 1697 → 1362 px (telefon dikey). Tık:
+  zar hızı Ayarlar'da yoktu → 1, tema yoktu → 1, ses 0 → 0, Yolculuk 3 (Oda kur ▸ Oda ayarları ▸ Oda kuralları) → 2 (Geliştirici),
+  Serüven ana menüde 2 → 2, önizleme/video/Keşif Defteri 1 → 2. Ana parça 470,27 → 470,29 kB / 500 kB. Görüntüler
+  `docs/arayuz-sade/sade6-ayarlar-{masaustu,telefon}-once-sonra.webp`.
+- Beklentisi değişen testler: `src/screens/sd8-ayarlar.test.tsx` ("Efekt animasyonu" adı değişti; Yolculuk oda kurallarında değil),
+  `src/screens/od1-oda.test.tsx` (oda kural özeti beş → dört satır, örtüde `yolculuk` yok); yeni `src/screens/arayuzSade6.test.tsx`.
+
 ## ARAYUZ-SADE-5: savaş ekranı sadeleştirmesi (2026-11-29; yalnız arayüz, kural/kayıt sürümü, komutlar ve kimlikler değişmedi)
 
 Plan `harita/belgeler/ARAYUZ-SADE-1.md` B1–B4; sihirbaz, Oda lobisi, karakter kartı ve Ayarlar bu görevde yok. Hiçbir seçenek kalkmadı.

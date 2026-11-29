@@ -19,15 +19,21 @@ export function storedDiceAnim(): DiceAnimSpeed {
   }
 }
 
-/** Ayar: Normal → Hızlı → Kapalı (varsayılan Normal), bu cihazda hatırlanır. */
-export function useDiceAnimSetting(): [DiceAnimSpeed, () => void] {
+/** Görev ARAYUZ-SADE-6: seçimi doğrudan yazar (Ayarlar ▸ Animasyon; anahtar aynı). */
+export function saveDiceAnim(v: DiceAnimSpeed): void {
+  try { localStorage.setItem(KEY, v); } catch { /* yalnızca bu oturumda */ }
+}
+
+/** Ayar: Normal → Hızlı → Kapalı (varsayılan Normal), bu cihazda hatırlanır. Üçüncü öğe doğrudan seçim (Ayarlar). */
+export function useDiceAnimSetting(): [DiceAnimSpeed, () => void, (v: DiceAnimSpeed) => void] {
   const [speed, setSpeed] = useState<DiceAnimSpeed>(storedDiceAnim);
   const cycle = () => setSpeed((s) => {
     const n = NEXT[s];
-    try { localStorage.setItem(KEY, n); } catch { /* yalnızca bu oturumda */ }
+    saveDiceAnim(n);
     return n;
   });
-  return [speed, cycle];
+  const set = (v: DiceAnimSpeed) => { saveDiceAnim(v); setSpeed(v); };
+  return [speed, cycle, set];
 }
 
 /** Süreler (ms): dönme ve sonucu gösterme. Kapalıysa null; hareketi azaltmada dönme yok, yalnızca sonuç. */

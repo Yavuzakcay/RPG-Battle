@@ -152,7 +152,8 @@ function cevrimiciOf(v: unknown): CevrimiciGirdi[] {
 export function overlayOf(o: Oda): RoomOverlay {
   const k = o.ayarlar.kurallar;
   return {
-    deneysel: { hizalanma: k.hizalanma, hizalanmaIrk: k.hizalanmaIrk, hizalanmaYalnizOtomatik: k.hizalanmaYalnizOtomatik, hizalanmaMoral: k.hizalanmaMoral, yolculuk: k.yolculuk },
+    // Görev ARAYUZ-SADE-6: Yolculuk (deneme) artık cihaz ayarı (Ayarlar ▸ Geliştirici); odanın `yolculuk` alanı kayıtta kalır, örtüye girmez.
+    deneysel: { hizalanma: k.hizalanma, hizalanmaIrk: k.hizalanmaIrk, hizalanmaYalnizOtomatik: k.hizalanmaYalnizOtomatik, hizalanmaMoral: k.hizalanmaMoral },
     tasima: k.tasima, kesif: k.kesif, ipucu: k.ipucu, hp: o.ayarlar.hpGorunurluk,
   };
 }
@@ -161,6 +162,6 @@ export function overlayOf(o: Oda): RoomOverlay {
 export function rulesSummary(k: OdaKurallar): Array<{ id: keyof OdaKurallar; value: boolean | CarryRule }> {
   return [
     { id: 'tasima', value: k.tasima }, { id: 'hizalanma', value: k.hizalanma },
-    { id: 'kesif', value: k.kesif }, { id: 'ipucu', value: k.ipucu }, { id: 'yolculuk', value: k.yolculuk },
+    { id: 'kesif', value: k.kesif }, { id: 'ipucu', value: k.ipucu },
   ];
 }

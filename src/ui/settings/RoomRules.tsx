@@ -4,10 +4,11 @@
  * Görev OD1: `value`/`onChange` verilirse (Oda kur) kurallar odanın kaydında düzenlenir, genel saklamaya yazılmaz;
  * verilmezse (Hızlı savaş yolu kalmadı; testler ve eski çağrılar) eski davranış: genel anahtarlara yazar/okur.
  * ALIGNMENT-HER-ZAMAN-ACIK: cihazda Alignment her zaman açık; genel kipte anahtar açık ve kilitli, yalnız oda kapatabilir.
+ * Görev ARAYUZ-SADE-6: "Yolculuk (deneme)" anahtarı buradan Ayarlar ▸ Geliştirici'ye taşındı (cihaz ayarı `rpg-battle-deneysel.yolculuk`).
  */
 import { useState } from 'react';
 import { t } from '../../i18n';
-import { alignmentAutoOnly, alignmentEnabled, alignmentMoralEnabled, alignmentRace, journeyEnabled, setAlignmentAutoOnly, setAlignmentEnabled, setAlignmentMoralEnabled, setAlignmentRace, setJourneyEnabled } from '../../app/features';
+import { alignmentAutoOnly, alignmentEnabled, alignmentMoralEnabled, alignmentRace, setAlignmentAutoOnly, setAlignmentEnabled, setAlignmentMoralEnabled, setAlignmentRace } from '../../app/features';
 import { CARRY_RULES, type CarryRule } from '../../rules/carry';
 import { saveCarryRule, storedCarryRule } from '../carrySetting';
 import { loadSettings, saveSettings, type PreviewSettings } from '../../app/discovery';
@@ -19,7 +20,6 @@ export function RoomRules(props: { value?: OdaKurallar; onChange?: (k: OdaKurall
   const [carry, setCarry] = useState<CarryRule>(storedCarryRule);
   const [align, setAlign] = useState({ on: alignmentEnabled(), race: alignmentRace(), auto: alignmentAutoOnly(), moral: alignmentMoralEnabled() });
   const [pv, setPv] = useState<PreviewSettings>(loadSettings);
-  const [journey, setJourney] = useState(journeyEnabled);
   const setPvs = (p: Partial<PreviewSettings>) => { const n = { ...pv, ...p }; saveSettings(n); setPv(n); };
   const v = props.value;
   const set = (p: Partial<OdaKurallar>) => { if (v && props.onChange) props.onChange({ ...v, ...p }); };
@@ -27,7 +27,7 @@ export function RoomRules(props: { value?: OdaKurallar; onChange?: (k: OdaKurall
   const cur = {
     carry: v ? v.tasima : carry,
     align: v ? { on: v.hizalanma, race: v.hizalanmaIrk, auto: v.hizalanmaYalnizOtomatik, moral: v.hizalanmaMoral } : align,
-    discovery: v ? v.kesif : pv.discovery, hints: v ? v.ipucu : pv.hints, journey: v ? v.yolculuk : journey,
+    discovery: v ? v.kesif : pv.discovery, hints: v ? v.ipucu : pv.hints,
   };
   const d = props.disabled;
   return (
@@ -44,7 +44,6 @@ export function RoomRules(props: { value?: OdaKurallar; onChange?: (k: OdaKurall
       )}
       <OnOffRow label={R.discovery} help={R.discoveryHelp} value={cur.discovery} on={U.on} off={U.off} disabled={d} onChange={(x) => { if (v) set({ kesif: x }); else setPvs({ discovery: x }); }} />
       <OnOffRow label={R.hints} help={R.hintsHelp} value={cur.hints} on={U.on} off={U.off} disabled={d} onChange={(x) => { if (v) set({ ipucu: x }); else setPvs({ hints: x }); }} />
-      <OnOffRow label={R.journey} help={R.journeyHelp} value={cur.journey} on={U.on} off={U.off} disabled={d} onChange={(x) => { if (v) set({ yolculuk: x }); else { setJourneyEnabled(x); setJourney(x); } }} />
     </Fold>
   );
 }
