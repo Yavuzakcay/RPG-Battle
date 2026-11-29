@@ -1,5 +1,5 @@
 {
-  "_aciklama": "Kuyruk 43: boss savaşları dengesi (npm run sim:boss). Her boss: senaryo (data/sim-senaryolar.json), parti seviyesi, Normal ve Kolay düşman listeleri. Hedef Normal %45–65, Kolay %70–85. Savaş motoru kuralı değişmez; yalnızca liste/sayı.",
+  "_aciklama": "Kuyruk 43: boss savaşları dengesi (npm run sim:boss). Her boss: senaryo (data/sim-senaryolar.json), parti seviyesi, Normal ve Kolay düşman listeleri. Hedef Normal %45–65, Kolay %70–85. Savaş motoru kuralı değişmez; yalnızca liste/sayı. BOSS-ESYA-KANCA: düşman listesinde `kagit:<kimlik>` karakter kâğıdı boss (data/kagit-dusmanlar.json; sim yalnız ölçer); `--kural-surumu N` önce/sonra.",
   "bosslar": [
     {
       "id": "beyaz-sehir",
@@ -536,6 +536,42 @@
       "element": "cold",
       "cizgi": "soguk",
       "katalog": true
+    },
+    {
+      "id": "mora",
+      "ad": "Al-İha Mora (kâğıt boss, 1. ana boss)",
+      "senaryo": "col",
+      "seviye": 20,
+      "normal": {
+        "kagit:mora": 1
+      },
+      "kolay": {
+        "kagit:mora": 1
+      }
+    },
+    {
+      "id": "tarvok",
+      "ad": "Dağezen Tarvok (kâğıt boss, 2. ana boss)",
+      "senaryo": "col",
+      "seviye": 20,
+      "normal": {
+        "kagit:tarvok": 1
+      },
+      "kolay": {
+        "kagit:tarvok": 1
+      }
+    },
+    {
+      "id": "hex",
+      "ad": "Hex, Princeps Tenebrarum (kâğıt boss, 3. ana boss; yenilmez tasarım)",
+      "senaryo": "col",
+      "seviye": 20,
+      "normal": {
+        "kagit:hex": 1
+      },
+      "kolay": {
+        "kagit:hex": 1
+      }
     }
   ]
 }

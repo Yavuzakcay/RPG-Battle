@@ -1,0 +1,437 @@
+/**
+ * Görev BOSS-ESYA-KANCA (kural sürümü 113): katalog eşya kancalarının yorumlayıcısı (veri: eşyanın `paket.s113`; şema
+ * `content/ilkelSema.ts`). Yalnız 113+ savaşta (s113 ilkelleri yalnız 113+ kurulan savaşçıya yüklenir; ayrıca `bossEsya113On`).
+ * - `alanKurtulma`: koni/çizgi/yayılım/küre kurtulması (hasar bir kez, hedef başına kurtulma, dal, uyku, zemin).
+ * - `kaynakYenile` tetik `dusmanOlayi`: menzildeki koşullu düşman düşünce ya da kurtulmada doğal 1 atınca kaynak geri gelir.
+ * - `tepki` `hasarAlinca` + `yariya`: hasarı yarılar (her hasarda tepki yolu, `registerDamageReduceHook`), ardından ışınlanma
+ *   ve kâbus sureti (sahibinin sonraki tur başında patlar).
+ * - `tepki` `banaIsabet` + `iskalat` + `save` / `dusmanBuyuAtiyor` + `tekHedef`: saldıran/büyücü kurtulmayı geçemezse saldırı
+ *   ıskalar ya da büyü boşa gider; `sonraKayFt` kadar fırsat saldırısız uzaklaşma (zorla hareket girişi).
+ * - `gorunmezlik` `hasarlaAcilir`: hasar veren saldırı/büyüden sonra o turun sonunda biter.
+ * - `olumdenDon` `gecicCan`, `patlama`, `ekKaynak`.
+ * - `tasYankisi`: Stone's Endurance zarına ek + azaltılanın yarısı saldırgana.
+ * Saf; zar `rng` ile. Kancasız (s113'süz) savaşta olay üretmez.
+ */
+import { gap64 } from '../adjacency';
+import { bestAim, pickArea, type AreaTargetSpec } from '../areaAttack';
+import { BOSS_ESYA113_VERSION, bossEsya113On } from '../bossEsya113Surum';
+import { saveDamage } from '../classTraits';
+import { damageProfile as profileOf, isTargetable } from '../common';
+import { damageEffects } from '../damage-effects';
+import { registerDamageReduceHook } from '../damageReduceHook';
+import { saveMode } from '../durations';
+import { saveDice } from '../effectDice';
+import { damageEffect } from '../maprules';
+import { forcedMove, withArrival } from '../motion';
+import { canReact, damagedReactions, reactionUsed, registerAllyHit } from '../reactions';
+import { applyEvents } from '../reduce';
+import { registerSpellTargetHook } from '../spellTargetHook';
+import { teleportEvent, teleportProblem } from '../teleport';
+import { registerCommandEnd, registerTurnStart } from '../turnHooks';
+import { resolveSave } from '../../rules/attack';
+import { autoFailsStrDexSave } from '../../rules/conditions';
+import { adjustDamage } from '../../rules/damage';
+import { rollDice, rollTag, type Rng } from '../../rules/dice';
+import { askReaction } from '../../rules/reactionChoice';
+import { distance, isInside, type Offset } from '../../rules/hex';
+import type { Ability } from '../../rules/abilities';
+import type { ActiveEffect, BattleEvent, BattleState, Combatant, DamageEffect, SpellZone } from '../types';
+import { alive, canPay, costOf, dcOf, flatNum, formul, resKey, usedKey, val, type Ilkel, type PaketOzellik } from './core';
+
+type Ref = { feat: PaketOzellik; p: Ilkel; i: number };
+const refs = (c: Combatant | undefined, pred: (p: Ilkel) => boolean): Ref[] =>
+  (c?.paket?.ozellikler ?? []).flatMap((feat) => feat.ilkeller.map((p, i) => ({ feat, p, i })).filter((x) => pred(x.p)));
+const nameOf = (r: Ref) => (r.p.ad as string | undefined) ?? r.feat.ad;
+const foesOf = (state: BattleState, a: Combatant) => Object.values(state.combatants).filter((c) => alive(c) && c.side !== a.side && !c.civilian);
+const SHAPES: Record<string, Pick<AreaTargetSpec, 'shape' | 'origin'>> = {
+  koni: { shape: 'cone', origin: 'self' }, cizgi: { shape: 'line', origin: 'self' }, yayilim: { shape: 'emanation', origin: 'self' }, kure: { shape: 'sphere', origin: 'point' },
+};
+const untilRounds = (state: BattleState, n: unknown): Partial<ActiveEffect> => (n === 'kalici' ? {} : { until: state.round + (typeof n === 'number' ? n : 1) - 1 });
+
+/** Alanın tanımı (paket alanları). */
+export function areaSpecOf(p: Record<string, unknown>): AreaTargetSpec {
+  const sh = SHAPES[p.sekil as string] ?? SHAPES.yayilim!;
+  return { ...sh, sizeFt: Number(p.boyFt ?? 5), ...(p.sekil === 'cizgi' ? { widthFt: Number(p.genislikFt ?? 5) } : {}), targets: 'enemies' };
+}
+
+/** Düğme alanı altıgen ister mi (yayılım kendinden). */
+export const alanNeedsHex = (p: Ilkel): boolean => p.tur === 'alanKurtulma' && p.sekil !== 'yayilim';
+
+interface Hasar { zar: string; hasarTuru: string }
+interface DurumSure { durum: string; sure?: number | 'kalici' }
+
+/**
+ * `alanKurtulma` (düğme ya da `olumdenDon.patlama`). `to`: koni/çizgi yönü ya da küre merkezi (yoksa en çok düşmanı kapsayan
+ * nişan); `targetId`: `secilenCek` hedefi. Olaylar ya da sorun metni.
+ */
+export function alanKurtulmaRun(state: BattleState, a: Combatant, p: Record<string, unknown>, name: string, idBase: string, rng: Rng, to?: Offset, targetId?: string): BattleEvent[] | string {
+  if (!bossEsya113On(state)) return 'Bu güç bu savaşta yok.';
+  const spec = areaSpecOf(p);
+  const range = spec.origin === 'point' ? Number(p.menzilFt ?? 60) : 0;
+  let aim: Offset | null = null;
+  if (spec.shape !== 'emanation') {
+    aim = to ?? (targetId ? state.combatants[targetId]?.pos ?? null : null) ?? bestAim(state, a, spec, range)?.aim ?? null;
+    if (!aim) return 'Alanın yönünü seç.';
+  }
+  const pick = pickArea(state, a, spec, range, aim, name);
+  if ('ok' in pick && pick.ok === false) return (pick as { error: string }).error;
+  const area = pick as Exclude<typeof pick, { ok: false }>;
+  const save = p.save as Record<string, unknown>;
+  const ab = save.yetenek as Ability;
+  const dc = dcOf(save, a);
+  const half = save.yari === true;
+  const hasarlar = (p.hasarlar as Hasar[] | undefined) ?? [];
+  const dal = p.durumluysa as { durum: string; hasarlar?: Hasar[]; durumlar?: DurumSure[]; uyku?: Record<string, unknown> } | undefined;
+  const rollAll = (list: Hasar[]) => list.map((h) => ({ ...h, roll: rollDice(formul(h.zar, a), rollTag(rng, { kind: 'damage', by: a.id })) }));
+  const reached = area.reached.filter((x) => isTargetable(x.c));
+  const events: BattleEvent[] = [{ type: 'area_used', actorId: a.id, label: name, shape: spec.shape, sizeFt: spec.sizeFt, ...(spec.widthFt && spec.widthFt !== 5 ? { widthFt: spec.widthFt } : {}),
+    ...(aim ? { aim } : {}), hexes: area.hexes, targetIds: reached.map((x) => x.c.id), ...(hasarlar[0] ? { damageType: hasarlar[0].hasarTuru } : {}), dc }];
+  // Hasar zarı bir kez (SRD alan kuralı); dal ayrı atılır (yalnız dalda hedef varsa).
+  const main = reached.length ? rollAll(hasarlar) : [];
+  const branchOn = (t: Combatant) => !!dal && t.conditions.includes(dal.durum);
+  const branch = dal?.hasarlar && reached.some((x) => branchOn(x.c)) ? rollAll(dal.hasarlar) : null;
+  let cur = applyEvents(state, events);
+  for (const { c, cover } of reached) {
+    const t0 = cur.combatants[c.id];
+    if (!t0 || !isTargetable(t0)) continue;
+    const inBranch = branchOn(state.combatants[c.id] ?? t0);
+    const rolls = inBranch && branch ? branch : main;
+    const autoFail = (ab === 'str' || ab === 'dex') && autoFailsStrDexSave(t0.conditions);
+    const cov = ab === 'dex' ? cover : 0;
+    const mode = saveMode('normal', t0, ab, a, { ...(rolls[0] ? { damage: rolls[0].hasarTuru } : {}), genis: true });
+    const r = resolveSave({ extra: saveDice(t0, ab), modifier: t0.saves[ab] + cov, dc, mode, autoFail }, rollTag(rng, { by: t0.id }));
+    const local: BattleEvent[] = [];
+    const first = rolls[0];
+    const raw0 = first ? saveDamage(t0, ab, r.success, first.roll.total, half) : 0;
+    const adj0 = first && raw0 > 0 ? adjustDamage(raw0, first.hasarTuru, profileOf(t0)) : { amount: 0, note: null };
+    const fx = damageEffects(t0, adj0.amount, first?.hasarTuru ?? '', false, rng);
+    local.push({ type: 'save_resolved', actorId: a.id, targetId: t0.id, label: name, ability: ab, dc, mode, reasons: [],
+      d20: r.d20?.rolls ?? [], natural: r.d20?.kept ?? null, total: r.total, success: r.success, damageRolls: first?.roll.rolls ?? [], rawDamage: first?.roll.total ?? 0,
+      appliedDamage: adj0.amount, damageType: first?.hasarTuru ?? '', damageNote: adj0.note, targetHpAfter: fx.hpAfter, effects: fx.effects, conditionsAdded: [],
+      ...(cov === 2 || cov === 5 ? { cover: cov } : {}), ...(r.extra ? { bonusDice: r.extra } : {}) });
+    let s1 = applyEvents(cur, local);
+    // İkinci ve sonraki hasar türleri (aynı kurtulmayla; `map_effect`).
+    for (const h of rolls.slice(1)) {
+      const t1 = s1.combatants[t0.id] as Combatant;
+      if (t1.hp <= 0) break;
+      const raw = saveDamage(t1, ab, r.success, h.roll.total, half);
+      if (raw <= 0) continue;
+      const ev = damageEffect(t1, 'p113', `${name} (${h.hasarTuru})`, { dice: String(raw), type: h.hasarTuru }, () => 0);
+      local.push(ev);
+      s1 = applyEvents(s1, [ev]);
+    }
+    if (!r.success) {
+      const t1 = s1.combatants[t0.id] as Combatant;
+      const conds = inBranch ? dal?.durumlar ?? [] : (p.durumlar as DurumSure[] | undefined) ?? [];
+      const more: BattleEvent[] = [];
+      if (t1.hp > 0) {
+        for (const d of conds) more.push({ type: 'effect_added', targetId: t1.id, effect: { id: `${idBase}:${d.durum}:${t1.id}`, name, sourceId: a.id, grants: [d.durum], ...untilRounds(cur, d.sure) } as ActiveEffect });
+        if (inBranch && dal?.uyku) {
+          const u = dal.uyku;
+          more.push({ type: 'effect_added', targetId: t1.id, effect: { id: `${idBase}:uyku:${t1.id}`, name, sourceId: a.id, grants: ['Unconscious'], shakeable: true, icon: '☾',
+            ...(u.turBasiZar ? { ongoing: { dice: formul(u.turBasiZar, a), type: (u.turBasiHasarTuru as string | undefined) ?? 'psychic', save: 'wis', dc, noSave: true } } : {}),
+            ...(Array.isArray(u.uyandiranTurler) ? { breakOnDamageTypes: u.uyandiranTurler as string[] } : {}), ...untilRounds(cur, u.sure ?? 10) } as ActiveEffect });
+        }
+      }
+      s1 = applyEvents(s1, more);
+      local.push(...more);
+      const itme = p.itme as { yon: 'it' | 'cek'; mesafeFt: number } | undefined;
+      if (itme && a.pos && (s1.combatants[t0.id]?.hp ?? 0) > 0) {
+        const mv = forcedMove(s1, t0.id, itme.yon === 'it' ? 'push' : 'pull', itme.mesafeFt, a.id, rng, { origin: a.pos });
+        local.push(...mv);
+        s1 = applyEvents(s1, mv);
+      }
+      const t2 = s1.combatants[t0.id] as Combatant;
+      if (p.yereSer === true && t2.hp > 0 && !t2.conditions.includes('Prone')) {
+        const pr: BattleEvent = { type: 'condition_changed', targetId: t2.id, condition: 'Prone', present: true, reason: name, sourceId: a.id };
+        local.push(pr);
+        s1 = applyEvents(s1, [pr]);
+      }
+    }
+    events.push(...local);
+    cur = s1;
+    // Hasar alanın tepkisi (Hellish Rebuke; alan saldırısıyla aynı).
+    if ((cur.combatants[t0.id]?.hp ?? 0) < t0.hp) {
+      const back = damagedReactions(cur, t0.id, a.id, rng);
+      events.push(...back);
+      cur = applyEvents(cur, back);
+    }
+  }
+  // Seçilen hedef zincire dolanır: kurtulmadan bağımsız çekilir.
+  const pullFt = typeof p.secilenCek === 'number' ? p.secilenCek : 0;
+  if (pullFt > 0 && targetId && a.pos && reached.some((x) => x.c.id === targetId) && (cur.combatants[targetId]?.hp ?? 0) > 0) {
+    const mv = forcedMove(cur, targetId, 'pull', pullFt, a.id, rng, { origin: a.pos });
+    events.push(...mv);
+    cur = applyEvents(cur, mv);
+  }
+  const zemin = p.zemin as { sure: number | 'kalici'; kurtulmaZari?: { yetenek: Ability; zar: string } } | undefined;
+  if (zemin && area.hexes.length) {
+    const z = zemin.kurtulmaZari;
+    const neg = !!z && z.zar.startsWith('-');
+    const zone: SpellZone = { id: `${idBase}:zemin:${state.round}`, spellId: 'p113-zemin', name, casterId: a.id, side: a.side, dc, slotLevel: 0, hexes: area.hexes,
+      ...(zemin.sure === 'kalici' ? {} : { until: state.round + zemin.sure - 1 }),
+      ...(z ? { p113: { saveDice: { ability: z.yetenek, die: z.zar.replace(/^[+-]/, ''), sign: neg ? -1 : 1 } } } : {}) };
+    events.push({ type: 'zone_created', zone });
+  }
+  return events;
+}
+
+// ------------------------------------------------------------------ zemin eşitlemesi (Kâbus Sisi)
+
+const sisId = (z: SpellZone) => `p113sis:${z.id}`;
+function zoneSyncEvents(state: BattleState): BattleEvent[] {
+  if (!bossEsya113On(state)) return [];
+  const zones = (state.map?.zones ?? []).filter((z) => z.p113?.saveDice);
+  const out: BattleEvent[] = [];
+  for (const c of Object.values(state.combatants)) {
+    if (!c.pos || c.hp <= 0) continue;
+    for (const z of zones) {
+      const inside = z.hexes.some((h) => h.col === c.pos!.col && h.row === c.pos!.row);
+      const has = !!c.effects?.some((e) => e.id === sisId(z));
+      const d = z.p113!.saveDice!;
+      if (inside && !has) out.push({ type: 'effect_added', targetId: c.id, effect: { id: sisId(z), name: z.name, sourceId: z.casterId, icon: '☁', dice: { die: d.die, sign: d.sign, on: ['save'], ability: d.ability } } });
+      if (!inside && has) out.push({ type: 'effect_ended', targetId: c.id, effectId: sisId(z), name: z.name, reason: 'expired' });
+    }
+    // Biten alanın etkisi kalkar.
+    for (const e of c.effects ?? []) if (e.id.startsWith('p113sis:') && !zones.some((z) => sisId(z) === e.id)) out.push({ type: 'effect_ended', targetId: c.id, effectId: e.id, name: e.name, reason: 'expired' });
+  }
+  return out;
+}
+
+// ------------------------------------------------------------------ her hasarda yarılama (Gölge Kayması)
+
+registerDamageReduceHook((target, applied, rng) => {
+  if (applied <= 0 || !canReact(target)) return null;
+  for (const r of refs(target, (p) => p.tur === 'tepki' && p.olay === 'hasarAlinca' && p.etki === 'yariya')) {
+    if (!canPay(target, r.p)) continue;
+    const opt = { id: `p113:${usedKey(r.feat.key, r.i)}`, name: nameOf(r) };
+    const ans = askReaction(rng, { reactorId: target.id, trigger: 'damaged', info: { damage: applied, label: opt.name }, options: [opt], suggested: { option: opt.id } });
+    if (ans?.option !== opt.id) continue;
+    const k = costOf(target, r.p);
+    const amount = applied - Math.floor(applied / 2);
+    return { kind: 'stone_endurance', reactionId: opt.id, name: opt.name, roll: amount, amount, ...(k ? { resource: k.id } : {}) };
+  }
+  return null;
+});
+
+/** Olayın hedefi ve hasar etkileri (saldırı, kurtulma, harita hasarı). */
+function damageFx(e: BattleEvent): { targetId: string; sourceId?: string; effects: DamageEffect[] } | null {
+  if (e.type === 'attack_resolved' || e.type === 'save_resolved') return { targetId: e.targetId, sourceId: e.actorId, effects: e.effects ?? [] };
+  if (e.type === 'map_effect') return { targetId: e.targetId, effects: (e as { effects?: DamageEffect[] }).effects ?? [] };
+  return null;
+}
+
+/** Görüş hattındaki `ft` içinde düşmanlardan en uzak boş altıgen (ışınlanma girişiyle denetlenir). */
+function escapeHex(state: BattleState, c: Combatant, feet: number): Offset | null {
+  if (!state.map || !c.pos) return null;
+  const size = { cols: state.map.tiles[0]?.length ?? 0, rows: state.map.tiles.length };
+  const r = Math.floor(feet / 5);
+  const foes = foesOf(state, c).filter((f) => f.pos);
+  let best: { at: Offset; d: number } | null = null;
+  for (let row = c.pos.row - r - 1; row <= c.pos.row + r + 1; row++) for (let col = c.pos.col - r - 1; col <= c.pos.col + r + 1; col++) {
+    const at = { col, row };
+    if (!isInside(at, size) || distance(at, c.pos) > r || (col === c.pos.col && row === c.pos.row)) continue;
+    if (teleportProblem(state, c, at, { rangeFt: feet, sight: true })) continue;
+    const d = foes.length ? Math.min(...foes.map((f) => distance(at, f.pos as Offset))) : 0;
+    if (!best || d > best.d) best = { at, d };
+  }
+  return best?.at ?? null;
+}
+
+// ------------------------------------------------------------------ isabet: Kör Nokta Perdesi (banaIsabet + iskalat + save)
+
+/** Saldıranın kurtulması (`save_resolved`; hedef saldıran). */
+function saveVsEvent(g: Combatant, foe: Combatant, label: string, save: Record<string, unknown>, rng: Rng): { ev: BattleEvent; success: boolean } {
+  const ab = (save.yetenek ?? 'int') as Ability;
+  const dc = dcOf(save, g);
+  const mode = saveMode('normal', foe, ab, g, { genis: true });
+  const sv = resolveSave({ extra: saveDice(foe, ab), modifier: foe.saves[ab], dc, mode }, rollTag(rng, { by: foe.id }));
+  return { success: sv.success, ev: { type: 'save_resolved', actorId: g.id, targetId: foe.id, label, ability: ab, dc, mode, reasons: [], d20: sv.d20?.rolls ?? [], natural: sv.d20?.kept ?? null,
+    total: sv.total, success: sv.success, damageRolls: [], rawDamage: 0, appliedDamage: 0, damageType: '', damageNote: null, targetHpAfter: foe.hp, effects: [], conditionsAdded: [], ...(sv.extra ? { bonusDice: sv.extra } : {}) } };
+}
+
+/** Uzaklaşma: saldırgandan/büyücüden zorla hareketle (fırsat saldırısı yok). */
+const slideAway = (state: BattleState, g: Combatant, from: Combatant, feet: number, rng: Rng): BattleEvent[] =>
+  (feet > 0 && g.pos && from.pos ? forcedMove(state, g.id, 'push', feet, g.id, rng, { origin: from.pos }) : []);
+
+registerAllyHit((state, hit, rng) => {
+  if (!bossEsya113On(state)) return null;
+  const g = hit.target;
+  if (!canReact(g)) return null;
+  for (const r of refs(g, (p) => p.tur === 'tepki' && p.olay === 'banaIsabet' && p.etki === 'iskalat' && !!p.save)) {
+    if (!canPay(g, r.p)) continue;
+    const opt = { id: usedKey(r.feat.key, r.i), name: nameOf(r) };
+    const ans = askReaction(rng, { reactorId: g.id, trigger: 'ally', sourceId: hit.attacker.id, info: { label: hit.label, total: hit.total, ac: hit.ac, damage: hit.damage },
+      options: [opt], suggested: { option: opt.id } });
+    if (ans?.option !== opt.id) continue;
+    const k = costOf(g, r.p);
+    const events: BattleEvent[] = [reactionUsed(g, { ...opt, ...(k ? { resource: k.id } : {}) }, 'ally', hit.attacker.id)];
+    const sv = saveVsEvent(g, hit.attacker, opt.name, r.p.save as Record<string, unknown>, rng);
+    events.push(sv.ev);
+    if (sv.success) return { name: opt.name, events, damage: hit.damage };
+    events.push(...slideAway(applyEvents(state, events), g, hit.attacker, flatNum(val(r.p, 'sonraKayFt'), g), rng));
+    return { name: opt.name, events, damage: 0 };
+  }
+  return null;
+});
+
+// ------------------------------------------------------------------ büyü: tek hedefli büyüde Kör Nokta Perdesi
+
+registerSpellTargetHook((state, caster, targetIds, spellName, rng) => {
+  if (!bossEsya113On(state) || targetIds.length !== 1) return null;
+  const g = state.combatants[targetIds[0] as string];
+  if (!g || g.side === caster.side || !canReact(g)) return null;
+  for (const r of refs(g, (p) => p.tur === 'tepki' && p.olay === 'dusmanBuyuAtiyor' && p.etki === 'buyuIptal' && p.tekHedef === true)) {
+    if (!canPay(g, r.p)) continue;
+    const opt = { id: usedKey(r.feat.key, r.i), name: nameOf(r) };
+    const ans = askReaction(rng, { reactorId: g.id, trigger: 'cast', sourceId: caster.id, info: { spell: spellName }, options: [opt], suggested: { option: opt.id } });
+    if (ans?.option !== opt.id) continue;
+    const k = costOf(g, r.p);
+    const events: BattleEvent[] = [reactionUsed(g, { ...opt, ...(k ? { resource: k.id } : {}) }, 'cast', caster.id)];
+    if (r.p.save) {
+      const sv = saveVsEvent(g, caster, opt.name, r.p.save as Record<string, unknown>, rng);
+      events.push(sv.ev);
+      if (sv.success) return { countered: false, events };
+    }
+    events.push(...slideAway(applyEvents(state, events), g, caster, flatNum(val(r.p, 'sonraKayFt'), g), rng));
+    return { countered: true, events };
+  }
+  return null;
+});
+
+// ------------------------------------------------------------------ olumdenDon ekleri (Boş Filakterinin Yankısı)
+
+/** Ölümden dönüş kullanılınca: geçici can, kendinden patlama, ikinci kaynak (113+). */
+export function deathReturnExtras(state: BattleState, me: Combatant, feat: PaketOzellik, p: Ilkel, i: number, rng: Rng): BattleEvent[] {
+  if (!bossEsya113On(state)) return [];
+  const out: BattleEvent[] = [];
+  const name = (p.ad as string | undefined) ?? feat.ad;
+  const ek = p.ekKaynak as { id: string; maliyet?: number } | undefined;
+  if (ek) { const id = resKey(me, ek.id); out.push({ type: 'feature_used', actorId: me.id, feature: id, remaining: Math.max(0, (me.resources[id] ?? 0) - (ek.maliyet ?? 1)) }); }
+  if (p.gecicCan !== undefined) {
+    const n = Math.max(0, rollDice(formul(p.gecicCan, me), rollTag(rng, { by: me.id })).total);
+    if (n > 0) out.push({ type: 'temp_hp', targetId: me.id, amount: n, label: name });
+  }
+  if (p.patlama && typeof p.patlama === 'object') {
+    const s1 = applyEvents(state, out);
+    const r = alanKurtulmaRun(s1, s1.combatants[me.id] as Combatant, p.patlama as Record<string, unknown>, name, `p113:${feat.key}#${i}`, rng);
+    if (typeof r !== 'string') out.push(...r);
+  }
+  return out;
+}
+/** `olumdenDon.ekKaynak` ödenebilir mi. */
+export const ekKaynakOk = (c: Combatant, p: Ilkel): boolean => {
+  const ek = p.ekKaynak as { id: string; maliyet?: number } | undefined;
+  return !ek || (c.resources[resKey(c, ek.id)] ?? 0) >= (ek.maliyet ?? 1);
+};
+
+// ------------------------------------------------------------------ komut sonu
+
+registerCommandEnd((before, next, events0, cmd, rng) => {
+  if (!bossEsya113On(next)) return [];
+  const out: BattleEvent[] = [];
+  let cur = next;
+  const push = (evs: BattleEvent[]) => { if (evs.length) { out.push(...evs); cur = applyEvents(cur, evs); } };
+  const hasP113 = Object.values(next.combatants).some((c) => c.paket?.ozellikler.some((f) => f.ilkeller.some((p) => P113_TURLER.has(p.tur) || p.olay === 'hasarAlinca' || p.hasarlaAcilir || p.tetik === 'dusmanOlayi')));
+  // 1) Her hasarda tepkinin ardı (ışınlanma + suret) ve Kaya Yankısı (azaltılanın yarısı saldırgana).
+  if (hasP113) for (const e of events0) {
+    const d = damageFx(e);
+    if (!d) continue;
+    for (const fx of d.effects) {
+      if (fx.kind !== 'stone_endurance') continue;
+      const me = cur.combatants[d.targetId];
+      if (!me || me.hp <= 0) continue;
+      const tele = refs(me, (p) => p.tur === 'tepki' && p.olay === 'hasarAlinca').find((r) => `p113:${usedKey(r.feat.key, r.i)}` === fx.reactionId);
+      if (tele) {
+        const from = me.pos;
+        const feet = flatNum(val(tele.p, 'sonraIsinlanFt'), me);
+        const at = feet > 0 ? escapeHex(cur, me, feet) : null;
+        if (at) push(withArrival(cur, [], [teleportEvent(me, at, nameOf(tele))], rng));
+        const s = tele.p.suret as { save: Record<string, unknown>; zar: string; hasarTuru: string; durum?: string; sure?: number } | undefined;
+        if (s && from) push([{ type: 'effect_added', targetId: me.id, effect: { id: `p113suret:${me.id}:${cur.round}:${out.length}`, name: nameOf(tele), sourceId: me.id, icon: '◐',
+          p113: { suret: { at: from, ability: (s.save.yetenek as Ability) ?? 'wis', dc: dcOf(s.save, me), dice: formul(s.zar, me), type: s.hasarTuru, ...(s.durum ? { condition: s.durum } : {}), rounds: s.sure ?? 1, name: nameOf(tele) } } } as ActiveEffect }]);
+      }
+      const echo = refs(me, (p) => p.tur === 'tasYankisi')[0];
+      const src = d.sourceId ? cur.combatants[d.sourceId] : undefined;
+      if (echo && src && alive(src) && src.side !== me.side && fx.amount > 0 && gap64(cur, me, src) * 5 <= flatNum(val(echo.p, 'menzilFt'), me)) {
+        const n = Math.floor(fx.amount * Number(val(echo.p, 'oran') ?? 0.5));
+        if (n > 0) push([damageEffect(src, 'p113', nameOf(echo), { dice: String(n), type: val<string>(echo.p, 'hasarTuru') ?? 'thunder' }, () => 0)]);
+      }
+    }
+  }
+  // 2) Korku yükü: menzildeki koşullu düşman düştü ya da kurtulmada doğal 1 attı.
+  for (const owner of Object.values(cur.combatants)) {
+    if (!alive(owner) || owner.hp <= 0) continue;
+    for (const r of refs(owner, (p) => p.tur === 'kaynakYenile' && p.tetik === 'dusmanOlayi')) {
+      const olaylar = (val<string[]>(r.p, 'olaylar') ?? ['olum', 'kritikKurtulma']);
+      const feet = flatNum(val(r.p, 'menzilFt'), owner);
+      const cond = r.p.hedefDurum as string | undefined;
+      const near = (c: Combatant) => !!cur.map && !!owner.pos && !!c.pos ? gap64(cur, owner, c) * 5 <= feet : true;
+      let gain = 0;
+      if (olaylar.includes('olum')) for (const c of Object.values(before.combatants)) {
+        const now = cur.combatants[c.id];
+        if (c.side === owner.side || c.civilian || c.hp <= 0 || !now || now.hp > 0) continue;
+        if ((!cond || c.conditions.includes(cond)) && near(c)) gain++;
+      }
+      if (olaylar.includes('kritikKurtulma')) for (const e of events0) {
+        if (e.type !== 'save_resolved' || e.natural !== 1) continue;
+        const t = before.combatants[e.targetId] ?? cur.combatants[e.targetId];
+        if (!t || t.side === owner.side || t.civilian) continue;
+        if ((!cond || t.conditions.includes(cond)) && near(cur.combatants[e.targetId] ?? t)) gain++;
+      }
+      if (!gain) continue;
+      const ref = r.p.yenile as { id: string; maliyet?: number };
+      const id = resKey(owner, ref.id);
+      const cap = r.p.enCok !== undefined ? flatNum(r.p.enCok, owner) : owner.paket?.kaynakBas?.[id] ?? (owner.resources[id] ?? 0);
+      const nowRes = cur.combatants[owner.id]?.resources[id] ?? 0;
+      const to = Math.min(cap, nowRes + gain * (ref.maliyet ?? 1));
+      if (to > nowRes) push([{ type: 'feature_used', actorId: owner.id, feature: id, remaining: to }]);
+    }
+  }
+  // 3) Zihin Perdesi: hasar veren saldırı/büyüden sonra açılır, turun sonunda biter.
+  const actorId = (cmd as { actorId?: string }).actorId;
+  const actor = actorId ? cur.combatants[actorId] : undefined;
+  const perde = actor?.effects?.find((e) => e.p113?.perde);
+  if (actor && perde) {
+    const dealt = events0.some((e) => (e.type === 'attack_resolved' || e.type === 'save_resolved') && e.actorId === actor.id && e.targetId !== actor.id && e.appliedDamage > 0);
+    if (cmd.type === 'end_turn' && (perde.p113!.perde!.acilir || dealt)) push([{ type: 'effect_ended', targetId: actor.id, effectId: perde.id, name: perde.name, reason: 'expired' }]);
+    else if (dealt && !perde.p113!.perde!.acilir) push([{ type: 'effect_added', targetId: actor.id, effect: { ...perde, p113: { ...perde.p113, perde: { acilir: true } } } }]);
+  }
+  // 4) Kâbus Sisi.
+  push(zoneSyncEvents(cur));
+  return out;
+});
+const P113_TURLER = new Set(['alanKurtulma', 'tasYankisi']);
+
+// ------------------------------------------------------------------ tur başı: suret patlaması, sis
+
+registerTurnStart((state, id, rng) => {
+  if (!bossEsya113On(state)) return [];
+  const me = state.combatants[id];
+  const out: BattleEvent[] = [];
+  let cur = state;
+  for (const e of me?.effects?.filter((x) => x.p113?.suret) ?? []) {
+    const s = e.p113!.suret!;
+    for (const f of foesOf(cur, me as Combatant)) {
+      if (!f.pos || distance(f.pos, s.at) > 1) continue;
+      const t = cur.combatants[f.id] as Combatant;
+      const mode = saveMode('normal', t, s.ability, me, { damage: s.type, genis: true });
+      const sv = resolveSave({ extra: saveDice(t, s.ability), modifier: t.saves[s.ability], dc: s.dc, mode }, rollTag(rng, { by: t.id }));
+      const roll = sv.success ? { rolls: [] as number[], total: 0 } : rollDice(s.dice, rollTag(rng, { kind: 'damage', by: id }));
+      const adj = roll.total > 0 ? adjustDamage(roll.total, s.type, profileOf(t)) : { amount: 0, note: null };
+      const fx = damageEffects(t, adj.amount, s.type, false, rng);
+      const evs: BattleEvent[] = [{ type: 'save_resolved', actorId: id, targetId: t.id, label: s.name, ability: s.ability, dc: s.dc, mode, reasons: [], d20: sv.d20?.rolls ?? [],
+        natural: sv.d20?.kept ?? null, total: sv.total, success: sv.success, damageRolls: roll.rolls, rawDamage: roll.total, appliedDamage: adj.amount, damageType: s.type,
+        damageNote: adj.note, targetHpAfter: fx.hpAfter, effects: fx.effects, conditionsAdded: [], ...(sv.extra ? { bonusDice: sv.extra } : {}) }];
+      if (!sv.success && s.condition && fx.hpAfter > 0) evs.push({ type: 'effect_added', targetId: t.id, effect: { id: `${e.id}:${t.id}`, name: s.name, sourceId: id, grants: [s.condition], until: state.round + (s.rounds ?? 1) - 1 } as ActiveEffect });
+      out.push(...evs);
+      cur = applyEvents(cur, evs);
+    }
+    out.push({ type: 'effect_ended', targetId: id, effectId: e.id, name: e.name, reason: 'expired' });
+    cur = applyEvents(cur, [out[out.length - 1] as BattleEvent]);
+  }
+  out.push(...zoneSyncEvents(cur));
+  return out;
+});
+
+export { BOSS_ESYA113_VERSION };

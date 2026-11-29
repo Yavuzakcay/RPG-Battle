@@ -98,7 +98,8 @@ export interface ActiveEffect {
   /** A1: bu büyüye (SRD kimliği) karşı save'i başardı; büyü onu yeniden hedefleyemez (Eyebite `repeat.noRetarget`). */
   resisted?: string;
   concentration?: string;
-  dice?: { die: string; sign: 1 | -1; on: Array<'attack' | 'save' | 'check'>; skill?: string; single?: boolean };
+  dice?: { die: string; sign: 1 | -1; on: Array<'attack' | 'save' | 'check'>; skill?: string; single?: boolean;
+    /** Görev BOSS-ESYA-KANCA (113): yalnız bu yeteneğin kurtarma zarına (Kâbus Sisi: WIS). */ ability?: Ability };
   reduce?: { die: string; types: string[]; spent?: boolean };
   tempHp?: number;
   immune?: string[];
@@ -143,6 +144,14 @@ export interface ActiveEffect {
    * tarafı hasar verince (Charm Person, Animal Friendship; SRD 5.2.1); düşman, ortam ve harita hasarı bitirmez.
    */
   breakOnDamage?: boolean | 'casterSide';
+  /** Görev BOSS-ESYA-KANCA (113): yalnız bu türlerden hasar alınca biter (Kâbus Uykusu: fiziksel darbe; psişik tur hasarı uyandırmaz). */
+  breakOnDamageTypes?: string[];
+  /**
+   * Görev BOSS-ESYA-KANCA (113; `paket/p113.ts`): eşya kancalarının işaretleri. `perde`: hasar veren saldırı/büyüden sonra bu
+   * görünmezlik turun sonunda açılır (Zihin Perdesi; `acilir` işaretlendi); `suret`: sahibinin sonraki tur başında patlayan
+   * kâbus sureti (altıgen, kurtulma, hasar, durum).
+   */
+  p113?: { perde?: { acilir?: boolean }; suret?: { at: Offset; ability: Ability; dc: number; dice: string; type: string; condition?: string; rounds?: number; name: string } };
   /** Kuyruk 19: başka bir büyünün hedefi olunca biter (Modify Memory). */
   breakOnSpell?: boolean;
   /** Kuyruk 19: Staggering Blow: sonraki save dezavantajlı (save atılınca biter) ve fırsat saldırısı yapamaz. */
@@ -934,7 +943,8 @@ export interface Combatant {
   fateBy?: string;
   fateFoe?: string;
   /** Kuyruk 19 (SRD denetimi): eşya isabet ekleri, yüklü büyülerin DC/saldırısı (kaynak → değer), yalnızca eşyadan bilinen büyüler. */
-  itemHits?: Array<{ label: string; dice: string; type: string; vs?: string[]; ranged?: boolean; melee?: boolean; critOnly?: boolean; /** Görev TE99 */ ammo?: boolean; weaponId?: string; replaceType?: boolean; /** Görev KARAR104 (A10) */ bound?: string | null }>;
+  itemHits?: Array<{ label: string; dice: string; type: string; vs?: string[]; ranged?: boolean; melee?: boolean; critOnly?: boolean; /** Görev TE99 */ ammo?: boolean; weaponId?: string; replaceType?: boolean; /** Görev KARAR104 (A10) */ bound?: string | null;
+    /** Görev BOSS-ESYA-KANCA (113): turda bir (`traitTurns` anahtarı) ve seçilebilir türler (Hükümdar Vuruşu: kaynaşmış taşların türleri). */ turdaBir?: string; secim?: string[] }>;
   itemCasts?: Record<string, { dc?: number; attack?: number }>;
   itemOnlySpells?: string[];
   itemTraits?: string[];
@@ -1445,6 +1455,8 @@ export type ObjectAction = 'open' | 'close' | 'unlock' | 'tip' | 'knock' | 'take
  */
 export interface SpellZone {
   id: string;
+  /** Görev BOSS-ESYA-KANCA (113): alandakilerin kurtarma zarına ek (Kâbus Sisi: WIS −1d4; `paket/p113.ts` eşitler). */
+  p113?: { saveDice?: { ability: Ability; die: string; sign: 1 | -1 } };
   /** Görev B94 (A2, sürüm 94+): büyücü Incapacitated olunca ya da ölünce alan biter (Nature's Sanctuary; `sourceDown`). */
   endsIfCasterDown?: boolean;
   /** Görev B94 (A2, sürüm 94+): büyücü Incapacitated/0 HP iken alan tetiklenmez, ışığı ve yararı durur (Holy Nimbus). */

@@ -12,7 +12,9 @@ import type { ActiveEffect, AttackOption, Combatant } from './types';
 
 export type ItemHit = { label: string; dice: string; type: string; vs?: string[]; ranged?: boolean; melee?: boolean; critOnly?: boolean; ammo?: boolean; weaponId?: string; replaceType?: boolean;
   /** Görev KARAR104 (A10, 104+ `k104` işareti): eşyanın bağlı silahı (null: uygun silah yok, ek işlemez); yoksa eski davranış. */
-  bound?: string | null };
+  bound?: string | null;
+  /** Görev BOSS-ESYA-KANCA (113): turda bir (`traitTurns` anahtarı) ve seçilebilir hasar türleri (Hükümdar Vuruşu). */
+  turdaBir?: string; secim?: string[] };
 
 /** Bu saldırıya uygulanacak eşya isabet ekleri. */
 export function itemHitsFor(actor: Combatant, option: AttackOption, target: Combatant, natural20 = false): ItemHit[] {

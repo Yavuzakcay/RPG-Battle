@@ -20,6 +20,8 @@ import type { Faz2Block } from '../data';
 import { faz2Errors } from '../rules/faz2Schema';
 import type { LegendaryAction, LegendarySpec } from './boss';
 import { FAZ2_VERSION } from './faz2Surum';
+import { BOSS_ESYA113_VERSION } from './bossEsya113Surum';
+import { items } from '../data';
 import { allGuc, allyOnlyMonster } from './katalog109Data';
 import type { Avatar, Combatant } from './types';
 
@@ -37,7 +39,13 @@ export interface BossProfil {
   efsanevi?: LegendarySpec;
   lr?: number;
   faz2?: Faz2Block;
-  yz?: { ucus?: boolean };
+  /**
+   * YZ bayrakları. `ucus`: uçan boss hareketi. Görev BOSS-ESYA-KANCA (kural sürümü 113+; 112 ve altında okunmaz):
+   * `rol` YZ rolü (Game Master kurulumdaki rol seçimi önce), `kaynak` kaynak kullanımı (`carpan`: slot/kaynak maliyet
+   * cezasının çarpanı; `guclu`: `yuvaEnAz` ve üstü slotlu büyü yalnız `zaman` koşulunda harcanır: hep / yariCan / faz2),
+   * `esyaOnceligi`: imza eşyalarının kimlikleri (sırayla; düğmeleri aday kesiminde öne alınır ve puana ek alır).
+   */
+  yz?: { ucus?: boolean; rol?: BossYzRol; kaynak?: BossYzKaynak; esyaOnceligi?: string[] };
   tetikler?: BossTetik[];
   katalog?: string;
   gorsel?: string;
@@ -45,6 +53,35 @@ export interface BossProfil {
 }
 
 const KNOWN = new Set(['efsanevi', 'lr', 'faz2', 'yz', 'tetikler', 'katalog', 'gorsel', 'cr']);
+/** Görev BOSS-ESYA-KANCA (113): YZ rolleri (`ai/evaluate.ts` `AI_ROLES` ile aynı) ve kaynak kuralı. */
+export type BossYzRol = 'hasarci' | 'kontrolcu' | 'destek' | 'tank';
+export const BOSS_YZ_ROLLERI: readonly BossYzRol[] = ['hasarci', 'kontrolcu', 'destek', 'tank'];
+export interface BossYzKaynak { carpan?: number; guclu?: { yuvaEnAz: number; zaman: 'hep' | 'yariCan' | 'faz2' } }
+const ZAMANLAR = ['hep', 'yariCan', 'faz2'];
+function yzHatalari(y: Record<string, unknown>, where: string): string[] {
+  const out: string[] = [];
+  for (const [k, v] of Object.entries(y)) {
+    const w = `${where}.yz.${k}`;
+    if (k === 'ucus') { if (typeof v !== 'boolean') out.push(`${w}: true/false olmalı`); continue; }
+    if (k === 'rol') { if (!BOSS_YZ_ROLLERI.includes(v as BossYzRol)) out.push(`${w}: ${BOSS_YZ_ROLLERI.join(', ')} olmalı`); continue; }
+    if (k === 'kaynak') {
+      const x = v as Record<string, unknown> | null;
+      if (!x || typeof x !== 'object' || Array.isArray(x)) { out.push(`${w}: nesne olmalı`); continue; }
+      for (const kk of Object.keys(x)) if (kk !== 'carpan' && kk !== 'guclu') out.push(`${w}: bilinmeyen alan "${kk}"`);
+      if (x.carpan !== undefined && !(typeof x.carpan === 'number' && x.carpan >= 0 && x.carpan <= 3)) out.push(`${w}.carpan: 0–3 sayı olmalı`);
+      const g = x.guclu as Record<string, unknown> | undefined;
+      if (g !== undefined && (!g || typeof g !== 'object' || !Number.isInteger(g.yuvaEnAz) || (g.yuvaEnAz as number) < 1 || (g.yuvaEnAz as number) > 9
+        || !ZAMANLAR.includes(g.zaman as string) || Object.keys(g).some((kk) => kk !== 'yuvaEnAz' && kk !== 'zaman'))) out.push(`${w}.guclu: { yuvaEnAz: 1–9, zaman: ${ZAMANLAR.join(' | ')} } olmalı`);
+      continue;
+    }
+    if (k === 'esyaOnceligi') {
+      if (!Array.isArray(v) || !v.length || v.some((id) => typeof id !== 'string' || !items.some((i) => i.id === id))) out.push(`${w}: oyunun eşya kimliklerinden boş olmayan liste olmalı`);
+      continue;
+    }
+    out.push(`${w}: bilinmeyen alan`);
+  }
+  return out;
+}
 const KINDS = new Set<LegendaryAction['kind']>(['strike', 'rays', 'command', 'spell', 'save', 'teleport', 'buff', 'quake', 'drain', 'heal', 'seal', 'pull']);
 const CR_RE = /^(0|1\/8|1\/4|1\/2|[1-9]|[12]\d|30)$/;
 
@@ -81,7 +118,7 @@ export function bossProfilHatalari(p: unknown, where = 'bossProfili'): string[] 
   if (b.yz !== undefined) {
     const y = b.yz as Record<string, unknown> | null;
     if (!y || typeof y !== 'object' || Array.isArray(y)) out.push(`${where}.yz: nesne olmalı`);
-    else for (const [k, v] of Object.entries(y)) if (k !== 'ucus' || typeof v !== 'boolean') out.push(`${where}.yz.${k}: bilinmeyen ya da true/false değil`);
+    else out.push(...yzHatalari(y, where));
   }
   if (b.tetikler !== undefined) {
     if (!Array.isArray(b.tetikler)) out.push(`${where}.tetikler: liste olmalı`);
@@ -119,6 +156,8 @@ export function withBossProfil(c: Combatant, p: BossProfil | undefined, rules: n
     ...(avatar ? { avatar } : {}),
     ...(copy.lr ? { resources: { ...c.resources, legendaryResistance: copy.lr } } : {}),
     ...(copy.faz2 && rules >= FAZ2_VERSION ? { faz2: { ...copy.faz2 } } : {}),
+    // Görev BOSS-ESYA-KANCA (113+): YZ rolü (Game Master'ın sonradan seçtiği rol `set_ai_role` ile ezer).
+    ...(copy.yz?.rol && rules >= BOSS_ESYA113_VERSION && !c.aiRole ? { aiRole: copy.yz.rol } : {}),
     // Görev DUSMAN-KAGIT-2B: katalog bağlantısı (güçler kural sürümü 109+'da `gucOf` ile; kurulum `monsterAbilitySetup`).
     ...(copy.katalog ? { katalogId: copy.katalog } : {}),
   };

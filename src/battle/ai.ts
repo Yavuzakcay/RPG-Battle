@@ -123,7 +123,8 @@ import { IMZA_SPECS } from './imza';
 import { imzaHintCmds } from './imzaAi';
 import { GAZE_KEY, SPIDER_KEY } from './karadul';
 import { candidatesFor, registerAction, type AiHelpers, type Candidate } from './ai/actions';
-import { difficultyOf, evaluateCandidates, pickByDifficulty, roleOf } from './ai/evaluate';
+import { bossItemRank, difficultyOf, evaluateCandidates, pickByDifficulty, roleOf } from './ai/evaluate';
+import { bossEsya113On } from './bossEsya113Surum';
 import aiRoles from '../../data/yz-roller.json';
 import { bonusPoolCands } from './ai/behaviors';
 import { aiStats, previewCommand } from './ai/preview';
@@ -3550,11 +3551,24 @@ function spellKinds(actor: Combatant): { heal: number; control: number } {
 const MAX_CANDIDATES = 24;
 const LEGACY: Candidate['desc'] = { id: 'eski:zincir', kind: 'utility', note: 'Y1 öncesi kural zincirinin seçimi', gen: () => [] };
 
+/**
+ * Görev BOSS-ESYA-KANCA (113+): profilinde `yz.esyaOnceligi` olan bossun imza eşya düğmeleri aday kesiminden önce öne alınır
+ * (en çok `bossYz113.aday`; eşya sırasıyla). Profilsiz ya da 112 ve altı: sıra aynen.
+ */
+function bossFirst(state: BattleState, actor: Combatant, cands: Candidate[]): Candidate[] {
+  if (!actor.bossProfil?.yz?.esyaOnceligi?.length || !bossEsya113On(state)) return cands;
+  const max = (aiRoles as unknown as { bossYz113: { aday: number } }).bossYz113.aday;
+  const items = cands.map((c, i) => ({ c, i, r: bossItemRank(actor, c.cmd) })).filter((x) => x.r >= 0).sort((a, b) => a.r - b.r || a.i - b.i).slice(0, max);
+  if (!items.length) return cands;
+  const pick = new Set(items.map((x) => x.c));
+  return [...items.map((x) => x.c), ...cands.filter((c) => !pick.has(c))];
+}
+
 /** Adayların puanlı listesi (testler ve K58 açıklaması için de). */
 export function scoredCandidates(state: BattleState, actor: Combatant) {
   const legacy = bestNow(state, actor);
   const h = aiHelpers(state, actor);
-  const cands = candidatesFor(state, actor, h).slice(0, MAX_CANDIDATES);
+  const cands = bossFirst(state, actor, candidatesFor(state, actor, h)).slice(0, MAX_CANDIDATES);
   if (legacy && !cands.some((c) => JSON.stringify(c.cmd) === JSON.stringify(legacy))) cands.push({ cmd: legacy, desc: LEGACY });
   return { legacy, helpers: h, scored: evaluateCandidates(state, actor, cands, h, roleOf(actor, spellKinds(actor)), legacy, difficultyOf(state, actor.side)) };
 }
