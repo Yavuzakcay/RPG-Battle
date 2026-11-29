@@ -15,7 +15,7 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   belirgin, yağ tarafındaki koyu `gecis-yag-su` koyu yağ dokusunda neredeyse görünmez (zararsız, karışım su tarafında okunuyor). su|gres: altın
   sis gres sarısıyla uyumlu; gres yüzü `gecis-su-yag`'ın sol (su ağırlıklı) yarısını gösterdiğinden gres tarafında dikişe yakın hafif mavi lekeler
   var, kabul edilebilir; geri alınmadı. Gerekirse yüz başına "sağ yarı" seçeneği eklenebilir.
-- **Önizleme:** `/onizleme-yuzey.html?kip=gecis` su|yağ, yağ|su, su|gres, gres|su; eski dört komşuluk `?kip=gecis-dort`.
+- **Önizleme:** `/onizleme-yuzey.html?kip=gecis` su|yağ, yağ|su, su|gres, gres|su; eski dört komşuluk `?kip=gecis-dort`; ekran görüntüsü `docs/yuzey-hex/gecis-iki-yuz.jpg`.
 
 ## YUZEY-GECIS-SERITLERI: yüzey geçiş şeritleri çift tablosu (2026-11-29; yalnız görünüm, kural/kayıt sürümü ve motor değişmedi)
 
