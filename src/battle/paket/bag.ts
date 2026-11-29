@@ -4,6 +4,7 @@
  * (ve `battle_started` olayı) veriyi taşıdığından paket sonradan silinse de kayıt/replay aynı çalışır. Saf.
  */
 import { BOSS_ESYA113_VERSION } from '../bossEsya113Surum';
+import { YZ114_VERSION } from '../yz114Surum';
 import { getProgression, items } from '../../data';
 import { findSubclass } from '../../rules/subclasses';
 import { ILKELLER, kullanimKaynak, paketKaynakId } from '../../content/ilkelSema';
@@ -83,11 +84,13 @@ export function itemBag(names: string[], /** GECE-KATALOG-KALAN: savaşın kural
   const resources: Record<string, number> = {};
   for (const n of names) {
     const it = items.find((i) => i.name === n) as ({ id: string; name: string; paket?: { ilkeller?: Ilkel[]; yaratiklar?: Array<Record<string, unknown>>; s110?: { ilkeller: Ilkel[] };
-      s113?: { ilkeller?: Ilkel[]; ozellikler?: Array<{ id: string; ad: string; ilkeller: Ilkel[] }> } } } | undefined);
+      s113?: { ilkeller?: Ilkel[]; ozellikler?: Array<{ id: string; ad: string; ilkeller: Ilkel[] }> }; s114?: { ilkeller?: Ilkel[] } } } | undefined);
     // GECE-KATALOG-KALAN (kural sürümü 110): katalog kanca listesinin 2. turu `paket.s110` (109 ve altında yüklenmez).
     // Görev BOSS-ESYA-KANCA (113): `paket.s113` (ilkeller eşyanın özelliğine; `ozellikler` ayrı düğmeli özellikler, kaynaklar ortak).
     const s113 = ruleVersion >= BOSS_ESYA113_VERSION ? it?.paket?.s113 : undefined;
-    const all = [...(it?.paket?.ilkeller ?? []), ...(ruleVersion >= KATALOG110_VERSION ? it?.paket?.s110?.ilkeller ?? [] : []), ...(s113?.ilkeller ?? [])];
+    // Görev YZ-DUZELT (114): `paket.s114` (Kör Nokta Cübbesi Yüzyıllık Nöbet).
+    const s114 = ruleVersion >= YZ114_VERSION ? it?.paket?.s114?.ilkeller ?? [] : [];
+    const all = [...(it?.paket?.ilkeller ?? []), ...(ruleVersion >= KATALOG110_VERSION ? it?.paket?.s110?.ilkeller ?? [] : []), ...(s113?.ilkeller ?? []), ...s114];
     if (!it || (!all.length && !s113?.ozellikler?.length)) continue;
     const ref = (id: string) => `${it.id}-${id}`;
     for (const y of it.paket?.yaratiklar ?? []) yaratiklar[ref(y.id as string)] = { ...y, id: ref(y.id as string) };

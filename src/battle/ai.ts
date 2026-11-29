@@ -123,8 +123,10 @@ import { IMZA_SPECS } from './imza';
 import { imzaHintCmds } from './imzaAi';
 import { GAZE_KEY, SPIDER_KEY } from './karadul';
 import { candidatesFor, registerAction, type AiHelpers, type Candidate } from './ai/actions';
-import { bossItemRank, difficultyOf, evaluateCandidates, pickByDifficulty, roleOf } from './ai/evaluate';
+import { bossItemRank, difficultyOf, evaluateCandidates, meleeMinded, pickByDifficulty, roleOf } from './ai/evaluate';
 import { bossEsya113On } from './bossEsya113Surum';
+import { yz114On } from './yz114Surum';
+import { aiKip, upcastLevels, Y114 } from './yz114';
 import aiRoles from '../../data/yz-roller.json';
 import { bonusPoolCands } from './ai/behaviors';
 import { aiStats, previewCommand } from './ai/preview';
@@ -1579,7 +1581,7 @@ function bonusFeature(state: BattleState, actor: Combatant, canAct: boolean): Co
     if (weapon && !areaSpell(state, actor, foes)) {
       for (const f of foes) {
         const cmd: Command = { type: 'cast_spell', actorId: id, spellName: weapon.name, targetId: f.id };
-        if (ok(cmd)) return cmd;
+        if (ok(cmd) && !concBlocks114(state, actor, cmd)) return cmd;
       }
     }
     const mark = castable(actor).find((s) => s.mechanics.kind === 'mark');
@@ -1589,11 +1591,27 @@ function bonusFeature(state: BattleState, actor: Combatant, canAct: boolean): Co
       for (const f of foes) {
         if (!spellAttacker && !bestNowAgainst(state, actor, f)) continue;
         const cmd: Command = { type: 'cast_spell', actorId: id, spellName: mark.name, targetId: f.id };
-        if (ok(cmd)) return cmd;
+        if (ok(cmd) && !concBlocks114(state, actor, cmd)) return cmd;
       }
     }
   }
   return null;
+}
+
+/**
+ * Görev YZ-DUZELT (114+): bonus eylemin konsantrasyon büyüsü (Hex, Hunter's Mark, Spiritual Weapon) o turun eylem adaylarındaki en
+ * iyi konsantrasyon büyüsünü eleyecek mi: o adayın puanı, bonus büyüden sonraki en iyi eylem puanını (`yz114.bonusKonsantrasyon.esik`
+ * üstü) aşıyorsa evet (bonus büyü atılmaz; eylem önce). 113 ve altı: hayır.
+ */
+function concBlocks114(state: BattleState, actor: Combatant, bonusCmd: Command): boolean {
+  if (!yz114On(state) || (bonusCmd.type === 'cast_spell' && !spells.find((s) => s.name === bonusCmd.spellName)?.concentration)) return false;
+  const best = scoredCandidates(state, actor).scored.find((c) => c.cmd.type === 'cast_spell' && !!spells.find((s) => s.name === (c.cmd as { spellName: string }).spellName)?.concentration);
+  if (!best || best.score <= 0) return false;
+  const r = tryCmd(state, actor, bonusCmd);
+  const next = r.ok ? r.state.combatants[actor.id] : undefined;
+  if (!r.ok || !next) return false;
+  const after = scoredCandidates(r.state, next).scored[0]?.score ?? 0;
+  return best.score > after + Y114.bonusKonsantrasyon.esik;
 }
 
 /** Bu hedefe şu an bir saldırı seçeneği var mı. */
@@ -2264,16 +2282,24 @@ function decide(state: BattleState, actor: Combatant, end: Command): Command {
     // seçimi farklı komutlar olunca iki altıgen arasında ileri-geri yürüyordu (Mağara beraberlikleri; YZ-DENETIM Y2).
     const legacyHere = state.yz?.eski ? null : bestNow(state, actor);
     const here = Math.max(commandScore(state, actor, now), legacyHere ? commandScore(state, actor, legacyHere) : 0);
+    // Görev YZ-DUZELT (114+): tekil yakın dövüşçü menzilli partiye kapanır (eşik `yz114.tekil`; tank rolünde daha düşük), yalnız
+    // yakın dövüş saldırısı yapacağı yere. 113 ve altı ve grup: eski eşik (%25 daha iyi).
+    const closer = aiKip(state, actor) === 'tekil' && meleeMinded(actor);
+    const factor = closer ? (roleOf(actor) === 'tank' ? Y114.tekil.tankKapanOran : Y114.tekil.kapanOran) : 1.25;
     if (here > 0) {
+      const foesNow = closer ? foesOf(state, actor).filter((f) => f.pos) : [];
       const better = reachable(state, actor)
         .filter((sp) => risk(state, actor, sp.to) < 50)
+        // YZ-DUZELT (114, tekil kapanma): yalnız bir düşmana bitişik yerler (en ucuz 24'ü; uzaktaki parti listeye girer).
+        .filter((sp) => !closer || foesNow.some((f) => distance(sp.to, f.pos as Offset) <= 1))
         .sort((a, b) => a.cost - b.cost)
         .slice(0, 24)
         .filter((sp) => {
           const there = at(state, actor, sp.to);
           const mover = { ...actor, pos: sp.to };
           const cmd = bestNow(there, mover);
-          return cmd !== null && !poorOdds(there, mover, cmd) && commandScore(there, mover, cmd) >= here * 1.25;
+          return cmd !== null && !poorOdds(there, mover, cmd) && commandScore(there, mover, cmd) >= here * factor
+            && (!closer || (cmd.type === 'attack' && !cmd.option.ranged));
         });
       const go = guardMove(state, actor, firstMove(state, actor, better));
       if (go) return go;
@@ -3564,11 +3590,33 @@ function bossFirst(state: BattleState, actor: Combatant, cands: Candidate[]): Ca
   return [...items.map((x) => x.c), ...cands.filter((c) => !pick.has(c))];
 }
 
+/**
+ * Görev YZ-DUZELT (114+): yuva seviyesi seçimi. Yuvası belirtilmemiş, yukarı slot etkisi uygulanan (`mechanics.upcast.applied`)
+ * seviyeli büyü adayına, kalan en yüksek `yz114.yuva.adayYuva` yuva seviyesiyle kopya adaylar eklenir (puan kuru çalıştırmadan:
+ * yukarı slot etkisi + kalan yuvaya göre maliyet). 113 ve altı: aynen.
+ */
+function withUpcast(state: BattleState, actor: Combatant, cands: Candidate[]): Candidate[] {
+  if (!yz114On(state)) return cands;
+  const extra: Candidate[] = [];
+  const seen = new Set(cands.map((c) => JSON.stringify(c.cmd)));
+  for (const c of cands) {
+    if (c.cmd.type !== 'cast_spell' || c.cmd.slotLevel !== undefined) continue;
+    const sp = spells.find((s) => s.name === (c.cmd as { spellName: string }).spellName);
+    if (!sp || sp.level < 1 || !(sp.mechanics.upcast as { applied?: boolean } | undefined)?.applied) continue;
+    for (const l of upcastLevels(actor, sp.level)) {
+      const cmd = { ...c.cmd, slotLevel: l } as Command;
+      const k = JSON.stringify(cmd);
+      if (!seen.has(k)) { seen.add(k); extra.push({ cmd, desc: c.desc }); }
+    }
+  }
+  return [...cands, ...extra];
+}
+
 /** Adayların puanlı listesi (testler ve K58 açıklaması için de). */
 export function scoredCandidates(state: BattleState, actor: Combatant) {
   const legacy = bestNow(state, actor);
   const h = aiHelpers(state, actor);
-  const cands = bossFirst(state, actor, candidatesFor(state, actor, h)).slice(0, MAX_CANDIDATES);
+  const cands = withUpcast(state, actor, bossFirst(state, actor, candidatesFor(state, actor, h)).slice(0, MAX_CANDIDATES));
   if (legacy && !cands.some((c) => JSON.stringify(c.cmd) === JSON.stringify(legacy))) cands.push({ cmd: legacy, desc: LEGACY });
   return { legacy, helpers: h, scored: evaluateCandidates(state, actor, cands, h, roleOf(actor, spellKinds(actor)), legacy, difficultyOf(state, actor.side)) };
 }

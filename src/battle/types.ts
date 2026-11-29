@@ -146,6 +146,8 @@ export interface ActiveEffect {
   breakOnDamage?: boolean | 'casterSide';
   /** Görev BOSS-ESYA-KANCA (113): yalnız bu türlerden hasar alınca biter (Kâbus Uykusu: fiziksel darbe; psişik tur hasarı uyandırmaz). */
   breakOnDamageTypes?: string[];
+  /** Görev YZ-DUZELT (114; paket `koruma.konsantrasyonBonusu`): konsantrasyon kurtulmasına sabit ek (Kör Nokta Cübbesi +3; en büyüğü). */
+  concBonus?: number;
   /**
    * Görev BOSS-ESYA-KANCA (113; `paket/p113.ts`): eşya kancalarının işaretleri. `perde`: hasar veren saldırı/büyüden sonra bu
    * görünmezlik turun sonunda açılır (Zihin Perdesi; `acilir` işaretlendi); `suret`: sahibinin sonraki tur başında patlayan
