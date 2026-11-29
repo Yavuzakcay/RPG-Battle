@@ -9,6 +9,8 @@ import { spells } from '../data';
 import { stoneEnduranceFx } from './karar101';
 import { sakatlikFor } from './sakatlik';
 
+import { REDUCE_HOOKS } from './damageReduceHook';
+
 export function damageEffects(
   target: Combatant,
   applied: number,
@@ -39,6 +41,7 @@ export function damageEffects(
   // KARAR101 (sürüm 101+; SRD 5.2.1 s. 85): Stone's Endurance her hasarda tepki (işaret `anyDamage` yalnız 101+ savaşta).
   const stone = stoneEnduranceFx(target, applied, rng);
   if (stone) { effects.push(stone); applied -= stone.amount; }
+  else for (const h of REDUCE_HOOKS) { const r = h(target, applied, rng); if (r) { effects.push(r); applied -= r.amount; break; } }
   // Geçici HP önce harcanır (Heroism; Görev R2). Konsantrasyon DC'si alınan hasarın tamamıyla.
   const temp = Math.min(target.tempHp ?? 0, applied);
   if (temp > 0) effects.push({ kind: 'temp_absorbed', amount: temp, left: (target.tempHp ?? 0) - temp });

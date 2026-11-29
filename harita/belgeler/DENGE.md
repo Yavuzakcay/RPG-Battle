@@ -2,6 +2,36 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: BOSS-ESYA-KANCA (2026-11-29, kural sürümü 113) — kâğıt bosslar Mora ve Tarvok, önce/sonra (yalnız ölçüm, ayar yok)
+
+`npm run sim:boss -- 100 --boss <mora|tarvok> --zorluk normal --kural-surumu <112|113>` (Çöl gündüz, 5 kişilik 20. seviye standart
+parti, eşliksiz boss; yerel `icerik/` alt sınıf paketiyle). 112 = kancalardan önce (eşya güçleri yalnız profil eylemleri), 113 = eşya
+kancaları + YZ alanları. Hedef Normal %45–65 parti kazanımı. Hex yalnız çökmesizlik için (10 tohum).
+
+| Boss | Sürüm | Parti kazanımı | Ortalama tur | Not |
+|---|---|---|---|---|
+| Mora | 112 (önce) | **%100 (100/100)** | 2,1 | aralık dışı |
+| Mora | 113 (sonra) | **%100 (100/100)** | 2,3 | aralık dışı |
+| Tarvok | 112 (önce) | **%92 (92/100)** | 6,8 | aralık dışı |
+| Tarvok | 113 (sonra) | %58 (58/100) | 12,1 | aralıkta |
+| Hex | 113 | %0 (0/10), 10 tur sınırı (30) | 31,0 | çökme yok; yenilmez tasarım (karar) |
+
+Tanı (113, 10 tohum, aynı kurulum; geçici betik): Mora 10 savaşta 30 efsanevi eylem, 17 Kör Nokta Perdesi, 9 Shield, 13 Hex, 11 Eldritch
+Blast, yalnız 2 Yüzyıllık Ninni; bossa savaş başına ortalama 230 saldırı + kurtulma hasarı (HP 145 + Faz 2 6d10 + Yankı 30 geçici can) →
+2–3 turda düşüyor; yüksek slotlu kontrol büyüsü neredeyse hiç seçilmiyor. Tarvok: 124 efsanevi eylem, 12 Zincirli Mermi, 2 Dairesel
+Yıkım, 37 Dev Savuruşu (Heybet Yolu), ortalama 384 hasar alıyor ve 8,4 tur yaşıyor (Taşın Kalbi −4 ve Kaya Yankısı payı büyük).
+
+**Öneriler (onay bekler; veri değişmedi):**
+
+1. **Mora (aralık çok dışında):** (a) eşlik eden düşman listesi (`data/sim-boss.json` `normal`): ön safı tutacak 2–3 yaratık (ör. ölü
+   baykuş/akbaba sürüsü PDF'e uygun; SRD karşılığı `giant-owl` ya da `vulture` ×4) partinin yakın dövüşçülerini oyalar; (b) Faz 2
+   geçici canı 6d10 → 10d10 ve LR 3 → 4; (c) efsanevi eylem 3 → 4 hak (`efsanevi.uses`) ya da "Gölge Kayması" efsanevisinin
+   ışınlanmasını 30 → 60 ft; (d) YZ: `yz.kaynak.guclu.yuvaEnAz` 5 → 4 ve `carpan` 0,5 → 0,25 (daha erken Greater Invisibility,
+   Confusion). Tek değişiklikle %45–65'e inmesi beklenmez; önce (a) + (b) birlikte ölçülmeli.
+2. **Tarvok:** aralıkta (%58); değişiklik önerilmez. Not: kazanma oranı Mora'dan sonra dizilen ikinci boss için Mora'dan zor (sıra
+   tasarımıyla uyumlu).
+3. **Hex:** ölçülmedi (yenilmez boss kararı; yenme yolu Serüven mekaniği).
+
 ## Denge turu açık iş: Hexonia efsanevi eylemleri (2026-11-28, KATALOG-LA-SRD sonrası; ölçülmedi)
 
 - Hexonia 3 eylem/tur, 220 tablo tavanı; simülasyonda ölç. Efsanevi hakkın 2'si hiç kullanılmıyor: denge turunda ya 5 → 3'e indirilecek ya da oncePerTurn gevşetilecek, simülasyon sonucuna göre.

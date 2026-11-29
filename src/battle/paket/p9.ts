@@ -193,6 +193,8 @@ registerCastHook((state, caster, spellName, _level, rng) => {
     const g = state.combatants[id];
     if (!g?.paket || g.side === caster.side || !canReact(g)) continue;
     for (const r of refs(g, tepkiOf('dusmanBuyuAtiyor'))) {
+      // BOSS-ESYA-KANCA (113): tek hedefli büyü tepkisi hedef bilinen kancada (`paket/p113.ts`).
+      if (r.p.tekHedef === true) continue;
       if (!ready(state, g, r, caster) || !within(state, g, caster, ft(r.p, 'menzilFt', g))) continue;
       const api = strikeApi();
       if (r.p.etki === 'saldiriYap' && !(api && api.can(state, g.id, caster.id))) continue;

@@ -19,6 +19,8 @@ declare const process: { argv: string[] };
 const args = process.argv.slice(2).filter((a) => a !== '--');
 const opt = (n: string) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : undefined; };
 const runs = Number(args.find((a) => /^\d+$/.test(a)) ?? 200);
+// Görev BOSS-ESYA-KANCA: `--kural-surumu N` (önce/sonra ölçümü; yoksa güncel).
+if (opt('--kural-surumu')) (await import('../battle/create')).setDefaultRuleVersion(Number(opt('--kural-surumu')));
 type Boss = { id: string; ad: string; senaryo: string; seviye: number; normal: Record<string, number>; kolay: Record<string, number>; element?: string; cizgi?: string };
 const list = (data.bosslar as unknown as Boss[]).filter((b) => (!opt('--boss') || b.id === opt('--boss')) && (!opt('--cizgi') || b.cizgi === opt('--cizgi')));
 const diffs = opt('--zorluk') ? [opt('--zorluk') as 'normal' | 'kolay'] : (['normal', 'kolay'] as const);
@@ -43,7 +45,7 @@ for (const b of list) {
         const pct = Math.round((100 * r.partyWins) / r.runs);
         pcts.push(pct);
         const extra = parties.length > 1 || b.element ? ` | ${p} | ${kol}` : '';
-        console.log(`| ${b.ad} | ${b.seviye}${extra} | ${d === 'kolay' ? 'Kolay' : 'Normal'} | ${pct}% (${r.partyWins}/${r.runs})${r.timeouts ? ` z${r.timeouts}` : ''} | ${((Date.now() - t) / 1000).toFixed(0)} sn |`);
+        console.log(`| ${b.ad} | ${b.seviye}${extra} | ${d === 'kolay' ? 'Kolay' : 'Normal'} | ${pct}% (${r.partyWins}/${r.runs})${r.timeouts ? ` z${r.timeouts}` : ''} | ort. tur ${r.avgRounds.toFixed(1)} | ${((Date.now() - t) / 1000).toFixed(0)} sn |`);
       }
       if (parties.length > 1) {
         const mean = Math.round(pcts.reduce((a, x) => a + x, 0) / pcts.length);

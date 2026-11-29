@@ -1,0 +1,89 @@
+{
+  "format": "rpg-battle-icerik",
+  "version": 1,
+  "id": "p113-genisleme",
+  "name": {
+    "tr": "113 genişleme (kurgusal)",
+    "en": "113 extension (fictional)"
+  },
+  "author": "Test",
+  "subclasses": [
+    {
+      "id": "sarsinti-yolu",
+      "class": "barbarian",
+      "name": {
+        "tr": "sarsinti-yolu",
+        "en": "sarsinti-yolu"
+      },
+      "role": {
+        "tr": "Kurgusal (test)",
+        "en": "Fictional (test)"
+      },
+      "features": [
+        {
+          "id": "sarsinti-dalgasi",
+          "level": 3,
+          "name": {
+            "tr": "sarsinti-dalgasi",
+            "en": "sarsinti-dalgasi"
+          },
+          "description": {
+            "tr": "Kurgusal test özelliği.",
+            "en": "Fictional test feature."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "kaynak",
+              "id": "dalga",
+              "sayi": 2
+            },
+            {
+              "tur": "alanKurtulma",
+              "tetik": "eylem",
+              "sekil": "yayilim",
+              "boyFt": 10,
+              "save": {
+                "yetenek": "con",
+                "dc": "buyu",
+                "yari": true
+              },
+              "hasarlar": [
+                {
+                  "zar": "2d6",
+                  "hasarTuru": "thunder"
+                }
+              ],
+              "yereSer": true,
+              "kaynak": {
+                "id": "dalga",
+                "maliyet": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "tas-yankisi",
+          "level": 6,
+          "name": {
+            "tr": "tas-yankisi",
+            "en": "tas-yankisi"
+          },
+          "description": {
+            "tr": "Kurgusal test özelliği.",
+            "en": "Fictional test feature."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "tasYankisi",
+              "ekZar": "1d4",
+              "oran": 0.5,
+              "hasarTuru": "thunder"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -277,7 +277,21 @@
             }
           },
           "gorsel": "mora",
-          "cr": "21"
+          "cr": "21",
+          "yz": {
+            "rol": "kontrolcu",
+            "kaynak": {
+              "carpan": 0.5,
+              "guclu": {
+                "yuvaEnAz": 5,
+                "zaman": "hep"
+              }
+            },
+            "esyaOnceligi": [
+              "abandoned-phylactery-pendulum",
+              "robe-of-the-blindspot"
+            ]
+          }
         }
       }
     },
@@ -468,7 +482,17 @@
             }
           },
           "gorsel": "tarvok",
-          "cr": "22"
+          "cr": "22",
+          "yz": {
+            "rol": "tank",
+            "kaynak": {
+              "carpan": 0.5
+            },
+            "esyaOnceligi": [
+              "mountain-crushers-chained-monolith",
+              "champions-crag-harness"
+            ]
+          }
         }
       }
     },

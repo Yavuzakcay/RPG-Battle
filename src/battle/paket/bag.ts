@@ -3,6 +3,7 @@
  * kaydından kopyalanır: seviyeye göre kazanılmış özelliklerin ilkelleri ve paketin çağrı yaratıkları. Savaş durumu
  * (ve `battle_started` olayı) veriyi taşıdığından paket sonradan silinse de kayıt/replay aynı çalışır. Saf.
  */
+import { BOSS_ESYA113_VERSION } from '../bossEsya113Surum';
 import { getProgression, items } from '../../data';
 import { findSubclass } from '../../rules/subclasses';
 import { ILKELLER, kullanimKaynak, paketKaynakId } from '../../content/ilkelSema';
@@ -81,10 +82,13 @@ export function itemBag(names: string[], /** GECE-KATALOG-KALAN: savaşın kural
   const kaynaklar: Record<string, string> = {};
   const resources: Record<string, number> = {};
   for (const n of names) {
-    const it = items.find((i) => i.name === n) as ({ id: string; name: string; paket?: { ilkeller?: Ilkel[]; yaratiklar?: Array<Record<string, unknown>>; s110?: { ilkeller: Ilkel[] } } } | undefined);
+    const it = items.find((i) => i.name === n) as ({ id: string; name: string; paket?: { ilkeller?: Ilkel[]; yaratiklar?: Array<Record<string, unknown>>; s110?: { ilkeller: Ilkel[] };
+      s113?: { ilkeller?: Ilkel[]; ozellikler?: Array<{ id: string; ad: string; ilkeller: Ilkel[] }> } } } | undefined);
     // GECE-KATALOG-KALAN (kural sürümü 110): katalog kanca listesinin 2. turu `paket.s110` (109 ve altında yüklenmez).
-    const all = [...(it?.paket?.ilkeller ?? []), ...(ruleVersion >= KATALOG110_VERSION ? it?.paket?.s110?.ilkeller ?? [] : [])];
-    if (!it || !all.length) continue;
+    // Görev BOSS-ESYA-KANCA (113): `paket.s113` (ilkeller eşyanın özelliğine; `ozellikler` ayrı düğmeli özellikler, kaynaklar ortak).
+    const s113 = ruleVersion >= BOSS_ESYA113_VERSION ? it?.paket?.s113 : undefined;
+    const all = [...(it?.paket?.ilkeller ?? []), ...(ruleVersion >= KATALOG110_VERSION ? it?.paket?.s110?.ilkeller ?? [] : []), ...(s113?.ilkeller ?? [])];
+    if (!it || (!all.length && !s113?.ozellikler?.length)) continue;
     const ref = (id: string) => `${it.id}-${id}`;
     for (const y of it.paket?.yaratiklar ?? []) yaratiklar[ref(y.id as string)] = { ...y, id: ref(y.id as string) };
     const ilkeller = all.filter((p) => !!ILKELLER[p.tur]).map((p) => {
@@ -98,7 +102,14 @@ export function itemBag(names: string[], /** GECE-KATALOG-KALAN: savaşın kural
       }
       return q;
     });
-    ozellikler.push({ key: `esya:${it.id}`, ad: it.name, ilkeller });
+    if (ilkeller.length) ozellikler.push({ key: `esya:${it.id}`, ad: it.name, ilkeller });
+    for (const o of s113?.ozellikler ?? []) {
+      const list = o.ilkeller.filter((p) => !!ILKELLER[p.tur]).map((p) => {
+        if (p.tur === 'kaynak' && typeof p.id === 'string') { const key = `pk-esya-${it.id}-${p.id}`; kaynaklar[p.id] = key; resources[key] = typeof p.sayi === 'number' ? p.sayi : 1; }
+        return { ...p };
+      });
+      ozellikler.push({ key: `esya:${it.id}/${o.id}`, ad: o.ad, ilkeller: list });
+    }
   }
   if (!ozellikler.length) return undefined;
   return { bag: { altSinif: 'esya', ozellikler, ...(Object.keys(yaratiklar).length ? { yaratiklar } : {}), ...(Object.keys(kaynaklar).length ? { kaynaklar } : {}) }, resources };

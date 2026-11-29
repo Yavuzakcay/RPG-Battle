@@ -1,4 +1,5 @@
 /** Büyü yapma: slot harcama, saldırı ve save büyüleri, iyileştirme, durumlar. */
+import { spellTargetHookEvents } from './spellTargetHook';
 import { dominantType, sakatlikAdaylari, sakatlikPay } from './sakatlik';
 import { sakatlikSurumOn } from './sakatlikSurum';
 import { featureLevel } from './classLevel';
@@ -648,6 +649,24 @@ function executeCastWith(state: BattleState, actor: Combatant, cmd: CastCommand,
     return finish(state, [...oot, { type: 'spell_cast', actorId: actor.id, targetId: cmd.targetId ?? null, label: spell.name, slotLevel: null,
       note: 'Out-of-Time Storm ile iptal: büyü boşa gitti, slot harcanmadı.', countered: true as const }]);
   }
+  // Görev BOSS-ESYA-KANCA (113): tek hedefli büyüde hedefin tepkisi (Kör Nokta Perdesi; kayıtlı kanca, alanlı büyüde yok).
+  const single = !spell.area && !(((cmd as { targetIds?: string[] }).targetIds) ?? []).length && cmd.targetId ? [cmd.targetId] : [];
+  const st = single.length ? spellTargetHookEvents(state, actor, single, spell.name, rng) : null;
+  if (st?.countered) {
+    const dry = castSpell(state, actor, cmd, spell, () => 0.5);
+    if (!dry.ok) return dry;
+    return finish(state, [...st.events, { type: 'spell_cast', actorId: actor.id, targetId: cmd.targetId ?? null, label: spell.name, slotLevel: null,
+      note: 'Hedefin tepkisiyle boşa gitti, slot harcanmadı.', countered: true as const }]);
+  }
+  if (st) {
+    const s1 = applyEvents(state, st.events);
+    const r = executeCastWith2(s1, s1.combatants[actor.id] as Combatant, cmd, spell, rng);
+    return r.ok ? { ok: true, state: r.state, events: [...st.events, ...r.events] } : r;
+  }
+  return executeCastWith2(state, actor, cmd, spell, rng);
+}
+
+function executeCastWith2(state: BattleState, actor: Combatant, cmd: CastCommand, spell: Spell, rng: Rng): CommandResult {
   // Subtle Spell: bileşensiz büyü görülmez; Counterspell tetiklenmez.
   const watched = !cmd.metamagic?.includes('subtle') && Object.values(state.combatants).some((c) => c.side !== actor.side && c.reactions?.some((r) => r.kind === 'counterspell'))
     // Kuyruk P9: ek paket tepkisi `dusmanBuyuAtiyor` (büyü yapılırken kancası `registerCastHook`).

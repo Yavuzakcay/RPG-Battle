@@ -171,7 +171,7 @@ export function dugmeNeeds(d: Dugme): { target: 'ally' | 'enemy' | 'any' | null;
     const h = val<string>(p, 'hedef');
     const want = h === 'dusman' || h === 'vurulan' ? 'enemy' : h === 'dost' || h === 'dostVeyaKendi' ? 'ally' : null;
     if (want) target = target && target !== want ? 'any' : want;
-    if (h === 'alan' || p.tur === 'isinlan' || p.tur === 'yuzeyOlustur') hex = true;
+    if (h === 'alan' || p.tur === 'isinlan' || p.tur === 'yuzeyOlustur' || (p.tur === 'alanKurtulma' && p.sekil !== 'yayilim')) hex = true;
   }
   return { target, hex };
 }
@@ -203,6 +203,8 @@ export function passiveBody(p: Ilkel, c: Combatant, state?: BattleState): Partia
       const tip = val<string>(p, 'tip');
       // P11 (sürüm 42+): büyü kaynaklı hasara direnç (sözde tür `buyu`, `zones.ts` `profileIn`).
       const turler = [...((p.turler as string[] | undefined) ?? []), ...(p.hasarKaynagi === 'buyu' && (!state || ruleVersion(state) >= 42) ? ['buyu'] : [])];
+      // Görev BOSS-ESYA-KANCA (113): sabit azaltma (direnç sonrası; `damageProfile.flat`, Çatlak Element Taşı yolu).
+      if (tip === 'azalt') return { k109: { flatReduce: Object.fromEntries(turler.map((t) => [t, flatNum(p.miktar, c)])) } } as Partial<ActiveEffect>;
       return tip === 'bagisiklik' ? { immuneDamage: turler } : tip === 'zaaf' ? { vulnerable: turler } : { resist: turler };
     }
     case 'zarEtkisi': return zarBody(p, c);

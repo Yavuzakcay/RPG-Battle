@@ -66,13 +66,15 @@ Yerel `icerik/` ile, Çöl (gündüz), 5 kişilik 20. seviye standart parti, 3 t
    Hex'te zırh PDF'e göre 10 taşta 3 uyum yuvasını kilitler; motorda 1 sayılıyor.
 9. **Boss profili eylemleri ve Faz 2 değerleri** (tablodaki üçer eylem, 5d10/6d10 geçici can, +1d6/+1d8): eşya güçlerinin yerine değil,
    kancalar gelene dek yaklaşık. Tarvok "Kan Isınması" PDF'te +15 geçici can; zar ifadesi 2d6+8 (ort. 15).
-10. **YZ rolü, kaynak kullanımı, imza eşya önceliği:** profil şemasında yalnız `yz.ucus` var; bilinmeyen alan profili tümden geçersiz
+10. **YZ rolü, kaynak kullanımı, imza eşya önceliği:** BOSS-ESYA-KANCA'da (kural sürümü 113) şemaya eklendi ve Mora/Tarvok profillerine yazıldı (`yz.rol`, `yz.kaynak`, `yz.esyaOnceligi`; DECISIONS.md BOSS-ESYA-KANCA). Önceki not: profil şemasında yalnız `yz.ucus` var; bilinmeyen alan profili tümden geçersiz
     kılar (uygulanmaz), bu yüzden yazılmadı. Öneri (şema + kod gerektirir): `yz.rol` (Mora kontrol/büyücü, Tarvok ön saf, Hex ön saf/
     smite), `yz.kaynak` (Mora önce 5+ yuva kontrol büyüsü, Hex isabette smite), `yz.esyaOnceligi` (eşya güçleri kancalanınca).
     Game Master kurulumunda rol bugün de seçilebiliyor (`set_ai_role`).
 11. **Jeton etiketi:** boss görselinde etiket adın ilk iki sözcüğünden: "AM", "DT", "HP" (Hex, Princeps → "HP", can ile karışabilir).
 
 ## (c) Eşya güçleri: motorda durum
+
+Görev BOSS-ESYA-KANCA (kural sürümü 113, 2026-11-29) sonrası güncel: bu görevin bağladıkları **çalışıyor (113)** yazılı; 112 ve altı savaşta eski durum.
 
 Etiketler: **çalışıyor** (motor yapıyor; kısmi olan ayrıca yazıldı) · **eşya kancası eksik** (motorda yapı taşları var, eşyaya bağlanmadı)
 · **mekanik alan boş** (veride mekanik yok: savaş dışı, Serüven ya da yeni sistem). PDF'in "Oyundaki durum" satırındaki kanca adları
@@ -92,10 +94,10 @@ canavarı değil; güçler eşya ve sınıf verisinden).
 | Silah: geri itme | isabette 10 ft geri itme | eşya kancası eksik (forcedMove hazır) |
 | Korku Beslemesi | 60 ft'teki Frightened düşman tur başı 1d8 psişik; bu hedeflere psişik/nekrotik büyülere +1d8 | eşya kancası eksik |
 | Kadim İrade Kıran | Frightened bağışıklığını deler, yalnız save avantajına indirger | eşya kancası eksik (fearImmunityPierce) |
-| Korku Yükleri | 6 yük, UD 1d4+2; 30 ft'te korkmuş düşman ölünce ya da kritik başarısız save'de +1 yük | eşya kancası eksik (yük + tetik) |
-| (1) Yüzyıllık Ninni | 2 yük, eylem: 30 ft koni DC 19 WIS; başarısız 3d8 psişik + 1 dk Frightened; zaten korkmuşsa 4d8 + Kâbus Uykusu (Unconscious, tur başı 2d6 psişik uyandırmaz, fiziksel darbe/dost uyandırır); koni 2 tur Kâbus Sisi (WIS −1d4) | eşya kancası eksik (nightmareSleepCondition; koni, sis hazır). Profilde efsanevi eylem olarak yaklaşık (3d8 + Frightened) |
-| (2) Kör Nokta Perdesi | 1 yük, tepki: saldıran DC 19 INT geçemezse saldırı boşa, 15 ft fırsat saldırısız kayma | eşya kancası eksik |
-| (3) Boş Filakterinin Yankısı | 3 yük, 1/UD: 0 HP'de 1 HP + 30 geçici can; 20 ft DC 19 WIS (4d8 psişik + 15 ft itme + Frightened) | eşya kancası eksik (0 HP kurtuluşu motorda var) |
+| Korku Yükleri | 6 yük, UD 1d4+2; 30 ft'te korkmuş düşman ölünce ya da kritik başarısız save'de +1 yük | **çalışıyor (113)**: `paket.s113` kaynak 6 + `kaynakYenile` `dusmanOlayi` (30 ft içinde Frightened düşman düşünce ya da kurtulmada doğal 1: +1, en çok 6). ⚠ yükler her savaş dolu başlar (UD 1d4+2 yenilenmesi yok: eşya kaynakları savaş başında dolu) |
+| (1) Yüzyıllık Ninni | 2 yük, eylem: 30 ft koni DC 19 WIS; başarısız 3d8 psişik + 1 dk Frightened; zaten korkmuşsa 4d8 + Kâbus Uykusu (Unconscious, tur başı 2d6 psişik uyandırmaz, fiziksel darbe/dost uyandırır); koni 2 tur Kâbus Sisi (WIS −1d4) | **çalışıyor (113)**: düğme (eylem, 2 yük), `alanKurtulma` koni 30 ft; korkmuş hedefe dal: 4d8 + Kâbus Uykusu (Unconscious, tur başı 2d6 psişik uyandırmaz; fiziksel hasar `breakOnDamageTypes` ya da dost sarsması uyandırır; ⚠ süre 10 tur, kurtulma başarısında etki yok); Kâbus Sisi 2 tur (`SpellZone.p113`, içindekilerin WIS kurtarmasına −1d4). Profildeki efsanevi "Yüzyıllık Ninni" ayrıca durur |
+| (2) Kör Nokta Perdesi | 1 yük, tepki: saldıran DC 19 INT geçemezse saldırı boşa, 15 ft fırsat saldırısız kayma | **çalışıyor (113)**: isabet eden saldırıda (`tepki` `banaIsabet` + `iskalat` + `save`) ve seni tek hedef alan büyüde (`dusmanBuyuAtiyor` `tekHedef`, `spellTargetHook.ts`); DC 19 INT başarısızsa saldırı ıska / büyü boşa (slot harcanmaz) ve 15 ft fırsat saldırısız uzaklaşma (zorla hareket girişi). ⚠ ıskalayacak saldırıda tetiklenmez |
+| (3) Boş Filakterinin Yankısı | 3 yük, 1/UD: 0 HP'de 1 HP + 30 geçici can; 20 ft DC 19 WIS (4d8 psişik + 15 ft itme + Frightened) | **çalışıyor (113)**: `olumdenDon` + `gecicCan` 30 + `patlama` (20 ft yayılım, DC 19 WIS, 4d8 psişik + 15 ft itme + Frightened ⚠ 10 tur) + `ekKaynak` (uzun dinlenmede bir); 3 yük |
 | Risk: Uykusuzluk Yankısı | uzun dinlenmede harcanan Can Zarlarının yarısı | mekanik alan boş (dinlenme) |
 | Risk: Kozmik Alev Çatlağı | ateş + ışıltı birlikte (Anka alevi) altında Kör Nokta Perdesi ve 0 HP kurtuluşu kilitlenir | mekanik alan boş (phoenixFlameDispel) |
 | Uyum koşulu | yalnız Wizard/Sorcerer/Warlock | mekanik alan boş (oluşturucu denetimi yok) |
@@ -108,8 +110,8 @@ canavarı değil; güçler eşya ve sınıf verisinden).
 | Zihin Kalkanı | psişik direnci, Charmed/Frightened bağışıklığı | çalışıyor |
 | Yüzyıllık Nöbet | konsantrasyon save'ine +3 | eşya kancası eksik |
 | Algıdan Silinme | 30 ft ve ötesinden (hedef Frightened ise 15 ft) saldırılar dezavantajlı | eşya kancası eksik (rangeBlindspotDisadvantage) |
-| Gölge Kayması | 2/UD, tepki: hasarı yarıla, kâbus sureti bırak, 20 ft görüş içinde fırsat saldırısız ışınlan; suret sonraki tur başı patlar: 5 ft DC 19 WIS 2d8 psişik + 1 tur Frightened | eşya kancası eksik (decoyHexTrap). Profilde ışınlanma efsanevi eylemi yaklaşık |
-| Zihin Perdesi | 1/UD, bonus: 2 tur Invisible; kontrol/korku/aldatma büyüleri bozmaz, doğrudan hasar 1 tur sonra açar | eşya kancası eksik |
+| Gölge Kayması | 2/UD, tepki: hasarı yarıla, kâbus sureti bırak, 20 ft görüş içinde fırsat saldırısız ışınlan; suret sonraki tur başı patlar: 5 ft DC 19 WIS 2d8 psişik + 1 tur Frightened | **çalışıyor (113)**: her hasarda tepki (`damageReduceHook.ts`; olay `stone_endurance` biçimi), görüş hattında 20 ft içindeki boş altıgene ışınlanma (⚠ varış otomatik: düşmanlardan en uzak), suret sonraki tur başında patlar (bitişik düşmanlar DC 19 WIS, 2d8 psişik + 1 tur Frightened; ⚠ başarıda etki yok). Aynı saldırıda başka tepki harcandıysa tetiklenmez (`reactedTarget`, 113+) |
+| Zihin Perdesi | 1/UD, bonus: 2 tur Invisible; kontrol/korku/aldatma büyüleri bozmaz, doğrudan hasar 1 tur sonra açar | **çalışıyor (113)**: bonus eylem, 2 tur Invisible (`breakOnAct` yok: kontrol/korku büyüleri bozmaz); hasar veren saldırı ya da büyüden sonra o turun sonunda biter (`p113.perde`) |
 | Set Sinerjisi | suret korkuttuğunda sarkaca +1 yük; sana karşı Counterspell ve Dispel Magic dezavantajlı | eşya kancası eksik |
 | Risk: Silik Varlık | Persuasion dezavantajı, Stealth/Intimidation avantajı | mekanik alan boş (savaş dışı) |
 | Risk: Kozmik Alev Çatlağı | Anka alevi altında o tur Algıdan Silinme, Zihin Perdesi ve +3 kapanır | mekanik alan boş (phoenixFlameDispel) |
@@ -124,8 +126,8 @@ canavarı değil; güçler eşya ve sınıf verisinden).
 | Silah: zar ve özellikler | 2d8 ezici (Maul 2d6), Reach 10 ft, Thrown 20/60 zincirle geri döner | eşya kancası eksik (`silahFirlat`/geri dönüş ve Reach paket ilkelinde var) |
 | Silah: ustalık | saldırıda Topple ya da Push (10 ft) seçimi | çalışıyor (Topple, Maul'un SRD ustalığı); Push seçimi eşya kancası eksik |
 | Sütun Sarsıntısı | kritikte ya da Prone düşürünce hedef + 6 komşu altıgen Kırık Kaya (zorlu arazi) | eşya kancası eksik (yüzey hazır) |
-| Arena Yaran Savuruş (1) Dairesel Yıkım | 2/UD, eylem: 15 ft DC 19 STR, 4d8 ezici + 2d8 gürültü + 15 ft savrulma + Prone, başarıda yarı | eşya kancası eksik. Profilde efsanevi eylem olarak yaklaşık (4d8 + itme + Prone) |
-| Arena Yaran Savuruş (2) Zincirli Mermi | 30 ft hat DC 19 DEX, 4d8 + 2d8, seçilen hedef 15 ft çekilir | eşya kancası eksik |
+| Arena Yaran Savuruş (1) Dairesel Yıkım | 2/UD, eylem: 15 ft DC 19 STR, 4d8 ezici + 2d8 gürültü + 15 ft savrulma + Prone, başarıda yarı | **çalışıyor (113)**: ayrı düğme (eylem), `alanKurtulma` yayılım 15 ft, DC 19 STR, 4d8 ezici + 2d8 gürültü (`map_effect`), başarısızlıkta 15 ft itme + Prone, başarıda yarı; ortak 2 kullanım (⚠ her savaş dolu). Profildeki efsanevi "Dairesel Yıkım" ayrıca durur |
+| Arena Yaran Savuruş (2) Zincirli Mermi | 30 ft hat DC 19 DEX, 4d8 + 2d8, seçilen hedef 15 ft çekilir | **çalışıyor (113)**: ayrı düğme, `alanKurtulma` çizgi 30 ft, DC 19 DEX, başarıda yarı; seçilen hedef (komutun hedefi) kurtulmadan bağımsız 15 ft çekilir (⚠ yorum) |
 | Risk: Dağın Ağırlığı | STR 19 altında saldırı dezavantajı ve −10 ft | mekanik alan boş |
 | Uyum yoksa | Savuruş ve Sarsıntı kapalı | mekanik alan boş |
 
@@ -134,9 +136,9 @@ canavarı değil; güçler eşya ve sınıf verisinden).
 | Güç | Ne yapar | Durum |
 |---|---|---|
 | Koşum | zırh sayılmaz, zırhsız AC +3 | çalışıyor |
-| Taşın Kalbi | ezici/delici/kesici hasar direnç sonrası −4 | eşya kancası eksik (her darbede sabit azaltma) |
+| Taşın Kalbi | ezici/delici/kesici hasar direnç sonrası −4 | **çalışıyor (113)**: `direnc` `tip: azalt` (`damageProfile.flat`, direnç sonrası −4, en az 0) |
 | Dağın Derisi | öfkede psişik hariç bütün türlere direnç | çalışıyor (yalnız Barbarian Rage) |
-| Kaya Yankısı | Taşın Dayanıklılığı / tepkiyle azaltmaya +1d12 (Taş Golyatında 2d12 + CON); emilenin yarısı 5 ft saldırgana gürültü | eşya kancası eksik (stoneEnduranceReflect) |
+| Kaya Yankısı | Taşın Dayanıklılığı / tepkiyle azaltmaya +1d12 (Taş Golyatında 2d12 + CON); emilenin yarısı 5 ft saldırgana gürültü | **çalışıyor (113)**: `tasYankisi`: Stone's Endurance zarına +1d12 (Taş Golyatında 1d12 + CON + 1d12 = 2d12 + CON) ve paket `hasarAlinca` azaltmasında; azaltılanın yarısı (aşağı) 5 ft içindeki saldırgana gürültü (`map_effect`). ⚠ isabet tepkileri (Uncanny Dodge, Deflect Attacks) kapsam dışı |
 | Yıkılmaz Duruş | zorla itme/çekmeye ve irade dışı Prone'a bağışıklık | çalışıyor (itme/çekme direnci); Prone bağışıklığı eşya kancası eksik |
 | "Sağlam Oyuncak!" | 2/UD, bonus: 30 ft DC 19 WIS, 2 tur başkasına saldırı dezavantajı, o hedeften her darbe +10 geçici can (en çok 30) | eşya kancası eksik |
 | Set Sinerjisi (Altıgen Bilardosu) | fırlatma/itme çarpışmasında +3d6 ezici, iki yaratık Prone | eşya kancası eksik (collisionBonusDamage; çarpma hasarı ev kuralı var) |
@@ -159,7 +161,7 @@ psychicMindShatter) mekanik alan boş.
 | Gövde Onarımı: fiziksel | 5–9 taşta ezici/delici/kesici direnci, 10 taşta bağışıklık | çalışıyor |
 | Uyum Bedeli | 0–4 taşta 1, 5–9 taşta 2, 10 taşta 3 uyum yuvası | eşya kancası eksik (motorda 1) |
 | İhanet Çatlağı istisnası | çatlak anında fiziksel bağışıklık düşer | mekanik alan boş (superiorBeingBetrayal) |
-| Hükümdar Vuruşu | turda bir kez silah isabetine seçilen taş türünden +1d6 (5+ taşta 1d8, 10 taşta 2d6 + o türde direnci yok sayma) | çalışıyor (2d6, ilk taşın türü: ateş); turda bir sınırı, tür seçimi ve direnç yok sayma eşya kancası eksik |
+| Hükümdar Vuruşu | turda bir kez silah isabetine seçilen taş türünden +1d6 (5+ taşta 1d8, 10 taşta 2d6 + o türde direnci yok sayma) | **çalışıyor (113)**: 2d6 (10 taş), turda bir kez (`traitTurns`), tür kaynaşmış taşlardan seçilir (seçim istemi; öneri hedefe en çok işleyen: zaaf > normal > direnç). 112 ve altı her isabet, ilk taş. Seçilen türde direnç yok sayma eşya kancası eksik |
 | Kararma Sayacı | savaş başına 2 + 2×taş (+2 kılıçla), uzun dinlenme 5 + 3×taş, çıkarınca −10; 25/50/75/100 eşikleri (diyalog kilidi, çıkarma WIS save'i, kalıcı kilit) | mekanik alan boş (corruptionTrack, dialogueAlignmentLock) |
 | Üstün Varlık Çekimi (İhanet A) | 60 ft'te üstün varlık: savaş başı ve onun ağır yeteneğinde DC 12 + taş WIS/CHA (Kararma 50+ dezavantajlı); başarısızsa 1 tur hız yarı, rastgele 2 taşın (10/10'da fiziksel) bağışıklığı düşer, o varlığa saldırı dezavantajlı | mekanik alan boş (superiorBeingBetrayal) |
 | 3. boss anahtarı (İhanet B) | ejderha çanı/mührü ya da art arda Prone/Shove/Intimidation ile duruşu kırılınca her tur İhanet Çatlağı; 0 HP'de zırh parçalanır, taşlar bölgelere | mekanik alan boş; parçalanma `yuva-kurallari.json` `parcalaninca` yalnız veri |
