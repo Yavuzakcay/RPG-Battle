@@ -685,6 +685,13 @@ li.soft-warn { color: #9a7a3a; border-left: 3px dashed #c9a24d; padding-left: 8p
 .sound-row input[type="range"] { min-height: 32px; padding: 0; width: 100%; }
 .sound-row button { min-height: 32px; padding: 0 10px; }
 .hud-pop .sound-panel { box-shadow: none; }
+/* Görev ARAYUZ-SADE-5: savaş ≡ menüsü grup başlıkları ve katları (Ses, Game Master araçları). */
+.hud-pop .pop-head { color: rgba(255, 255, 255, 0.6); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; margin: 4px 2px 0; }
+.hud-pop .pop-fold { border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 8px; }
+.hud-pop .pop-fold > summary { cursor: pointer; padding: 6px 10px; color: #fff; min-height: 32px; display: flex; align-items: center; }
+.hud-pop .pop-fold[open] > summary { border-bottom: 1px solid rgba(255, 255, 255, 0.15); }
+.hud-pop .pop-fold-body, .hud-pop .pop-fold > .sound-panel { display: flex; flex-direction: column; gap: 4px; padding: 6px; }
+.pt-top .hud-pop .pop-fold > summary { min-height: 44px; }
 
 /* Eski kayıtlarda atanan alt sınıf bildirimi (Görev P-Paladin). */
 .subclass-notice { position: fixed; top: 8px; left: 50%; transform: translateX(-50%); z-index: 50; max-width: min(640px, calc(100vw - 32px));

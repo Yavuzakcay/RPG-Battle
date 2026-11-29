@@ -62,12 +62,12 @@ export function useTheme(): [ThemeChoice, () => void] {
 }
 
 /** Temayı sırayla değiştiren düğme: otomatik → açık → koyu. */
-export function ThemeButton(props: { className?: string }) {
+export function ThemeButton(props: { className?: string; /** Görev ARAYUZ-SADE-5: "Tema: otomatik" tam etiket (savaş ≡ menüsü). */ full?: boolean }) {
   const [choice, cycle] = useTheme();
   const label = t().common.theme[choice];
   return (
     <button className={props.className ?? 'ghost'} onClick={cycle} aria-label={label} title={label}>
-      {choice === 'auto' ? '◐' : choice === 'light' ? '☀' : '☾'} {label.split(': ')[1] ?? label}
+      {choice === 'auto' ? '◐' : choice === 'light' ? '☀' : '☾'} {props.full ? label : label.split(': ')[1] ?? label}
     </button>
   );
 }

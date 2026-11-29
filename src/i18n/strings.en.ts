@@ -1593,6 +1593,9 @@ export const en: Strings = {
       level: (ft: number, n: number): string => (ft === 0 ? `Ground${n ? ` · ${n}` : ''}` : `${ft} ft${n ? ` · ${n}` : ''}`),
       hintFly: (ft: number): string => `Fly to the ${ft} ft level: tap a highlighted hex (hex + level is one step).`,
       hintView: (ft: number): string => `Creatures at the ${ft} ft level; others are faded.` },
+    // Task ARAYUZ-SADE-5: short labels of the context starters moved to the Move/Items menu.
+    sade5: { climb: (dc: number): string => `▲ Climb (DC ${dc})`, flyUp: '▲ Fly up 5 ft', highJump: 'High jump',
+      menuBattle: 'Battle', menuView: 'Display', menuGm: 'Game Master tools', menuSave: 'Save' },
     k71: { climbStart: (dc: number, k: number): string => `▲ Climb 5 ft (Dexterity DC ${dc}, ×${k})`, climbUp: (k: number): string => `▲ Climb 5 ft (×${k})`, climbDown: (k: number): string => `▼ Climb down 5 ft (×${k})`,
       confirm: (dc: number, k: number, top: number): string => `Start climbing: Dexterity check DC ${dc} (no proficiency). On a failure you don't fall, but ${k} hexes of movement are lost. Wall top ${top} ft; you can't stop on top, only cross over to the other side.` },
     start: 'Start battle',
@@ -1752,7 +1755,7 @@ export const en: Strings = {
     concentrating: (spell: string): string => `Concentrating: ${spell}`, more: (n: number): string => `+${n}`,
     bog: 'deep bog: you get stuck', deepWater: 'heavy armor sinks',
     ice: 'slippery: DEX saving throw', stairs: 'stairs (no climbing)', conveyor: (on: boolean) => (on ? 'conveyor stairs: flow downward; a creature stepping up slides back one hex (flying and teleporting are exempt; a lever stops it)' : 'conveyor stairs stopped (lever pulled): ordinary stairs'), leverState: (pulled: boolean) => (pulled ? 'pulled' : 'not pulled'), loot: (note: string) => `treasure: ${note}`, lootDefault: 'the Game Master works it into the story',
-    trap: 'TRAP', lavaRising: 'lava rising!', dark: 'dark',
+    trap: 'Trap', lavaRising: 'lava rising!', dark: 'dark',
     object: (name: string, hp: number, max: number, ac: number, st: string) => `object: ${name} (HP ${hp}/${max}, AC ${ac}${st ? `, ${st}` : ''})`,
     objectState: { open: 'open', closed: 'closed', locked: 'locked', tipped: 'tipped' } as Record<string, string>,
     surface: (list: string) => `surface: ${list}`, surfaceRounds: (n: number) => `${n} rd`, houseRule: 'house rule',

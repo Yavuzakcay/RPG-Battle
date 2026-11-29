@@ -254,4 +254,8 @@ dili (karakter kâğıdı sonraki pakette), 5 Hızlı kur doğrudan. Ayrıntı `
 | K3 dinlenme katı | yapıldı; durum satırına sakatlık sayısı ve bitkinlik eklendi |
 | K4 JSON içe aktar, adsız kaynak simgesi | sonraki paket |
 | K5 kâğıtta beceri adları | yapıldı (arayüz dilinde, alfabetik) |
-| R1, A1–A2, B1–B4 | dokunulmadı (sonraki paketler) |
+| B1 bağlam satırı | yapıldı (ARAYUZ-SADE-5; açıkta düğme 16 → 13 masaüstü, 21 → 18 telefon; [masaüstü](../../docs/arayuz-sade/sade5-savas-masaustu-once-sonra.webp), [telefon](../../docs/arayuz-sade/sade5-savas-telefon-once-sonra.webp)): başlatıcılar Hareket (`vert-`) ve Eşya (`held-`) alt menülerinde; satırda yalnız süren durum. ONAY BEKLİYOR: bırak/kitap/yerden al Eşya'da (planda Hareket ▸ Dikey ve diğer); Çeviklik tırmanışında menü seçimi onay sayılır |
+| B2 saklanma gözleri | yapıldı: boşta 29–37 → 0; ≡ anahtarı, tehlike katmanı, Gizlen ipucu ya da Özel ▸ Diğer açıkken |
+| B3 ham harf, "TUZAK" | yapıldı: harf yalnız geliştirme sunucusunda (ONAY BEKLİYOR: tek cihazda herkes Game Master), "Tuzak" |
+| B4 ≡ menüsü | yapıldı (22 → 13 denetim, 927 → 681 px): Savaş, Görünüm, Ses (katlı), Game Master araçları (katlı), Kayıt; "◐ Tema: otomatik" |
+| R1, A1–A2 | dokunulmadı (sonraki paketler) |

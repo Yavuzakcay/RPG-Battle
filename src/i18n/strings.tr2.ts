@@ -734,6 +734,9 @@ export const TR_EXTRA = {
       hintFly: (ft: number): string => `${ft} ft düzeyine uç: vurgulu altıgene dokun (altıgen + düzey tek adım).`,
       hintView: (ft: number): string => `${ft} ft düzeyindeki yaratıklar; diğerleri soluk.` },
     // Kuyruk K71b: herkes için tırmanma (Çeviklik kontrolü, çarpanlı maliyet).
+    // Görev ARAYUZ-SADE-5: bağlam satırından Hareket/Eşya menüsüne taşınan başlatıcıların kısa etiketleri.
+    sade5: { climb: (dc: number): string => `▲ Tırman (DC ${dc})`, flyUp: '▲ Uç 5 ft', highJump: 'Yerinde zıpla',
+      menuBattle: 'Savaş', menuView: 'Görünüm', menuGm: 'Game Master araçları', menuSave: 'Kayıt' },
     k71: { climbStart: (dc: number, k: number): string => `▲ Tırman 5 ft (Çeviklik DC ${dc}, ×${k})`, climbUp: (k: number): string => `▲ Tırman 5 ft (×${k})`, climbDown: (k: number): string => `▼ İn 5 ft (×${k})`,
       confirm: (dc: number, k: number, top: number): string => `Tırmanmaya başla: Çeviklik kontrolü DC ${dc} (yetkinlik yok). Tutmazsa düşmezsin ama ${k} altıgen hareket yanar. Duvar tepesi ${top} ft; tepede durulmaz, üstünden öte yana geçilir.` },
     start: 'Savaşı başlat',
@@ -899,7 +902,7 @@ export const TR_EXTRA = {
     concentrating: (spell: string): string => `Konsantrasyon: ${spell}`, more: (n: number): string => `+${n}`,
     bog: 'derin batak: saplanırsın', deepWater: 'ağır zırhla batılır',
     ice: 'kaygan: DEX kurtarma zarı', stairs: 'basamak (tırmanma yok)', conveyor: (on: boolean): string => (on ? 'yürüyen merdiven: aşağı akar; yukarı adım atan bir altıgen geri kayar (uçan ve ışınlanan muaf; kol durdurur)' : 'yürüyen merdiven durdu (kol çekili): sıradan basamak'), leverState: (pulled: boolean): string => (pulled ? 'çekili' : 'çekilmemiş'), loot: (note: string) => `hazine: ${note}`, lootDefault: 'Game Master hikâyede işler',
-    trap: 'TUZAK', lavaRising: 'lav yükseliyor!', dark: 'karanlık',
+    trap: 'Tuzak', lavaRising: 'lav yükseliyor!', dark: 'karanlık',
     /** Görev S2: altıgendeki nesne. */
     object: (name: string, hp: number, max: number, ac: number, st: string) => `nesne: ${name} (HP ${hp}/${max}, AC ${ac}${st ? `, ${st}` : ''})`,
     objectState: { open: 'açık', closed: 'kapalı', locked: 'kilitli', tipped: 'devrik' } as Record<string, string>,

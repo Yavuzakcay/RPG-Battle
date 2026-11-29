@@ -19,6 +19,8 @@ export interface MenuItem {
   /** Doluysa o an yapılamaz; değer nedenin tek cümlesi. */
   reason?: string;
   cost?: MenuCost;
+  /** Görev ARAYUZ-SADE-5: kısa etiketli öğenin ayrıntılı açıklaması (üzerine gelince / uzun basınca; yoksa `hints`). */
+  tip?: string;
   act: () => void;
 }
 
@@ -55,8 +57,9 @@ const SUMMON_RE = /^(steed-|sphereCarry-|beadThrow-|beadTouch-)/;
 export function placeOf(key: string): Place {
   if ((TOP_KEYS as readonly string[]).includes(key)) return { area: 'top' };
   if (key === 'mountWhy') return { area: 'hidden' };
-  if (MOVE_KEYS.has(key) || key.startsWith('mountSteed-')) return { area: 'move' };
-  if (ITEM_KEYS.has(key) || key.startsWith('item-')) return { area: 'items' };
+  // Görev ARAYUZ-SADE-5: bağlam satırının başlatıcıları: dikey hareket (`vert-`) Hareket'e, el/kitap/yerden al (`held-`) Eşya'ya.
+  if (MOVE_KEYS.has(key) || key.startsWith('mountSteed-') || key.startsWith('vert-')) return { area: 'move' };
+  if (ITEM_KEYS.has(key) || key.startsWith('item-') || key.startsWith('held-')) return { area: 'items' };
   if (OTHER_KEYS.has(key)) return { area: 'special', group: 'other' };
   if (SHAPE_RE.test(key)) return { area: 'special', group: 'shape' };
   if (SLOT_RE.test(key)) return { area: 'special', group: 'slots' };

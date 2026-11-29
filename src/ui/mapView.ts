@@ -225,8 +225,11 @@ export function areaPreview(state: BattleState, actor: Combatant, spell: Spell, 
   return areaHexes(spell.area, actor.pos, aim, { cols: COLS, rows: ROWS });
 }
 
-/** Altıgenin zemin bilgisi: harf, ad, siper, yükseklik, hareket, gizlenme. */
-export function terrainInfo(state: BattleState, o: Offset, actor?: Combatant): string {
+/**
+ * Altıgenin zemin bilgisi: harf, ad, siper, yükseklik, hareket, gizlenme. Görev ARAYUZ-SADE-5: ham zemin harfi (`"n"`) yalnız
+ * `raw` ile (savaş ekranı geliştirme sunucusunda verir); oyuncu bilgi kutusunda yalnız adı görür.
+ */
+export function terrainInfo(state: BattleState, o: Offset, actor?: Combatant, opts: { raw?: boolean } = {}): string {
   const V = t().view;
   // Kuyruk 30 D1: bulunmamış gizli nesne zeminin adını değiştirmez (ad sızmasın).
   const tt = { ...terrainAt(state, o), name: shownTerrainName(state, o) };
@@ -234,7 +237,7 @@ export function terrainInfo(state: BattleState, o: Offset, actor?: Combatant): s
   const lvl = state.map?.heights ? V.heightLevel(heightAt(state, o), heightAt(state, o) * levelFeet(state)) : V.height(tt.height);
   // Kuyruk K56: arazi × büyü açıkken zemin türü (etiketler) adın yanında.
   const tags = terrainSpellOn(state) ? terrainTags(state, o).map((x) => V.terrainTags[x] ?? x) : [];
-  const parts = [`${hexText(o)} · "${tt.char}" ${tt.name}${tags.length ? ` (${tags.join(', ')})` : ''}`, lvl, V.move[tt.movement] ?? tt.movement];
+  const parts = [`${hexText(o)} · ${opts.raw ?? true ? `"${tt.char}" ` : ''}${tt.name}${tags.length ? ` (${tags.join(', ')})` : ''}`, lvl, V.move[tt.movement] ?? tt.movement];
   if (state.map?.heights && isRamp(state, o)) parts.push(V.ramp);
   if (tt.cover) parts.push(V.coverPlain(tt.cover));
   // Kuyruk K68c (sürüm 52): yüksekliği bilinen engel (duvar, kapı, panel) görüşü tepesine dek keser.

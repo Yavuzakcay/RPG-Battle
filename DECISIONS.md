@@ -2,6 +2,34 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ARAYUZ-SADE-5: savaş ekranı sadeleştirmesi (2026-11-29; yalnız arayüz, kural/kayıt sürümü, komutlar ve kimlikler değişmedi)
+
+Plan `harita/belgeler/ARAYUZ-SADE-1.md` B1–B4; sihirbaz, Oda lobisi, karakter kartı ve Ayarlar bu görevde yok. Hiçbir seçenek kalkmadı.
+
+- **Bağlam satırı (B1):** "başlatıcılar" halka menüye taşındı (`src/ui/contextActions.ts` `contextStarters`, saf): duvar dibinde tırman
+  (Çeviklik; etiket "▲ Tırman (DC 10)", ayrıntı ipucunda), tırmanma hızıyla tırman, yerden uç, kaz, dal, yerinde zıpla, Levitate'le
+  kaldır → **Hareket** (`vert-`); silah bırak, büyü kitabı al/bırak, yerden al → **Eşya** (`held-`; `placeOf`). Satırda yalnız süren
+  durum: havadayken ▲/▼, duvardayken tırman/in, yer altında "Yüzeye çık", batıkken dal/yüksel + nefes, irtifa/tavan/süzülme notları,
+  zıpladı notu, havadaki Levitate hedefi, saklı/mühürlü büyü. Alt menüde yapılamayan öğe gizlenir (eski satırda soluk düğmeydi).
+  Hareket alt menüsünde bağlama özel öğeler "Yere yat"tan önce. Çeviklik tırmanışının iki dokunuşlu onayı (satırda "✓") kalktı: menü
+  seçimi onay sayılır, DC ve sonuç ipucunda (ONAY BEKLİYOR). Bırak/kitap/yerden al planda "Hareket ▸ Dikey ve diğer" idi; Eşya'ya
+  koyuldu (ONAY BEKLİYOR).
+- **Saklanma gözleri (B2):** boşta kendiliğinden çizilmez. Görünür: ≡ "Saklanma bölgelerini göster" (hepsi), tehlike katmanı açıkken,
+  Gizlen düğmesine gelince (ipucu) ya da "Özel ▸ Diğer" açıkken (gidilebilen altıgenler); Gizlen yapılamıyorsa dokunmak eskisi gibi hepsini açar.
+- **Altıgen bilgisi (B3):** ham zemin harfi (`"n"`) yalnız geliştirme sunucusunda (`terrainInfo(..., { raw })`, varsayılan açık: testler
+  ve araçlar aynı); tek cihazda herkes Game Master olduğundan ölçüt Game Master değil geliştirici (ONAY BEKLİYOR). "TUZAK" → "Tuzak" (EN "Trap").
+- **≡ menüsü (B4):** gruplar Savaş (saklanma, tehlike, oyuncu/düşman tepkileri), Görünüm (tema "◐ Tema: otomatik", zar animasyonu,
+  efektler, harita rengi), katlı Ses, katlı "Game Master araçları" (tetikler, yüzey/nesne, alarm, ejderhayı uyandır, gizli jeton/alan),
+  Kayıt (Kaydet, Yükle), en altta harita değiştir. Oda e2e'nin "Kaydet" seçicisi aynen çalışır (Kayıt açıkta).
+- Ölçüm (gerçek build, Dere Kenarı, Mira/Bor sırası): açıkta görünen düğme masaüstü 16 → 13, telefon dikey (çekmece açık) 21 → 18;
+  bağlam satırı 3 → 0 düğme; boşta saklanma gözü 29 (Mira) / 37 (Bor) → 0 (Özel ▸ Diğer açıkken yalnız bulunduğu altıgen: o mod
+  hareket altıgeni hesaplamaz); ≡ menüsü 22 → 13 denetim, 927 → 681 px (telefon 964 → 705). Tık: hareket (altıgene dokun), saldırı
+  (Saldır → hedef), büyü (Büyü → büyü → hedef) değişmedi; duvar dibinde tırmanma 2 → 2 (Hareket → Tırman; eskiden düğme + onay),
+  silah bırak 1 → 2 (Eşya → bırak), yerinde zıpla 1 → 3 (Hareket → Daha fazla → Yerinde zıpla; dört öğe ilk sayfayı dolduruyor).
+  Ana parça 470,24 → 470,25 kB / 500 kB. Görüntüler `docs/arayuz-sade/sade5-savas-{masaustu,telefon}-once-sonra.webp`.
+- Beklentisi değişen test: `src/ui/birakDugmesi.test.tsx` ("bırak" satırda değil Eşya menüsünde: `contextStarters` + `placeOf`);
+  yeni `src/ui/arayuzSade5.test.tsx`.
+
 ## ARAYUZ-SADE-4: karakter kartı sadeleştirmesi (2026-11-29; yalnız arayüz, kural/kayıt sürümü ve kimlikler değişmedi)
 
 Plan `harita/belgeler/ARAYUZ-SADE-1.md` K1–K5; oda lobisi, savaş ekranı ve Ayarlar bu görevde yok.
