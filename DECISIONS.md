@@ -11,8 +11,10 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   karşı yüze çapraz sönüm (bant eninin katı; `data/yuzey-gorunum.json`). Yüzlerden birinin dosyası doku listesinde yoksa çift genel maskeye düşer.
 - **İlk uygulama:** su|yağ (su: `gecis-su-yag`, yağ: `gecis-yag-su`), su|gres (su: `gecis-su-gres`, gres: `gecis-su-yag`, yeniden kullanım).
   Diğer 13 çift aynen. Geri dönüş: su|gres satırını `{ "dosya": "doku/gecis-su-gres", "ayna": "y", "simetrik": true }` yapmak yeter.
-- **Durum:** üç dosya (`gecis-su-yag`, `gecis-yag-su`, `gecis-su-gres`) bu oturumda depoda yoktu (hiçbir dalda); gelince `public/sprites/doku/`'ya
-  konup `npm run sprite-ice` (doku listesi) yeniden yazılmalı. O zamana dek iki çift genel maskeyle çizilir. Renk uyumu gerçek dosyayla bakılacak.
+- **Durum ve renk uyumu:** dosyalar e3c54709 ile geldi (doku listesinde); iki çift çiziliyor. su|yağ: su tarafında altın sis + mavi köpük
+  belirgin, yağ tarafındaki koyu `gecis-yag-su` koyu yağ dokusunda neredeyse görünmez (zararsız, karışım su tarafında okunuyor). su|gres: altın
+  sis gres sarısıyla uyumlu; gres yüzü `gecis-su-yag`'ın sol (su ağırlıklı) yarısını gösterdiğinden gres tarafında dikişe yakın hafif mavi lekeler
+  var, kabul edilebilir; geri alınmadı. Gerekirse yüz başına "sağ yarı" seçeneği eklenebilir.
 - **Önizleme:** `/onizleme-yuzey.html?kip=gecis` su|yağ, yağ|su, su|gres, gres|su; eski dört komşuluk `?kip=gecis-dort`.
 
 ## YUZEY-GECIS-SERITLERI: yüzey geçiş şeritleri çift tablosu (2026-11-29; yalnız görünüm, kural/kayıt sürümü ve motor değişmedi)
