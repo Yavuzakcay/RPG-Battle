@@ -1,0 +1,589 @@
+{
+  "note": "Görev SAKATLIK-S1 (kural sürümü 111, ev kuralı `sakatlik`): kalıcı yaralanma tablosu. Tetik: hasar parti tarafındaki oyuncu karakterini 0 HP'ye düşürür ve artan (hasar − o anki HP) azami HP'nin `oran` katı ile 1 katı arasındaysa (1 katı ve üstü SRD anında ölüm). Kademe artanın azami HP'ye oranından (`kademeler`, en büyük `min` ≤ oran). Tür 0 HP'ye düşüren vuruşun baskın hasar türünden (`turler`; listede olmayan tür sakatlık vermez). `etki`: savaşçıya süren etki `sakatlik:<id>` olarak kopyalanan ActiveEffect alanları (grants, speedFt, checkDis, checkDisSkill, dice, attackDis, damagePenalty); `azamiHpOran`: azami HP'den düşen pay (aşağı yuvarlanır, en az 1; Greater Restoration kalıbı `maxHpLoss`); `yetenek`: yetenek puanı düşüşü (`yetenek` tek yetenek ya da `yuksek` listesindeki en yüksek; `abilityLoss`). Kademe değerleri toplamdır (kademe artınca fark uygulanır). Sınır `enCok`; aynı sakatlık tekrarında kademe +1 (en çok ağır); liste doluyken yeni türde en hafif olanın kademesi +1 (`doluysa: enHafifArtar`). Bütün sayılar TASLAK (G12, ONAY BEKLİYOR). Görev SAKATLIK-S2: `tapinak` kademe başına tapınak/şifa evi tedavisi (altın, gün; TASLAK, ONAY BEKLİYOR); kademede `aciklama` (etkinin TR/EN metni) ve `buyu` (iyileştirebilecek SRD büyü kimlikleri; yalnız gösterim, eşleme S3; boş = yalnız tapınak).",
+  "oran": 0.5,
+  "kademeler": [
+    {
+      "id": "hafif",
+      "min": 0.5
+    },
+    {
+      "id": "orta",
+      "min": 0.67
+    },
+    {
+      "id": "agir",
+      "min": 0.84
+    }
+  ],
+  "enCok": 3,
+  "doluysa": "enHafifArtar",
+  "turler": {
+    "radiant": "korluk",
+    "lightning": "sagirlik",
+    "thunder": "sagirlik",
+    "necrotic": "solgunluk",
+    "fire": "yara-izi",
+    "acid": "yara-izi",
+    "cold": "donuk-uzuv",
+    "bludgeoning": "kirik-bacak",
+    "slashing": "yarali-kol",
+    "piercing": "yarali-kol",
+    "psychic": "zihin-yarasi",
+    "poison": "zehir-izi",
+    "force": "ic-kanama"
+  },
+  "sakatliklar": {
+    "korluk": {
+      "tr": "Körlük",
+      "en": "Blindness",
+      "kademe": {
+        "hafif": {
+          "tr": "Bulanık görüş",
+          "en": "Blurred vision",
+          "etki": {
+            "checkDisSkill": [
+              {
+                "skill": "perception"
+              }
+            ],
+            "attackDis": {
+              "ranged": true
+            }
+          },
+          "aciklama": {
+            "tr": "Algı dezavantajlı, menzilli saldırı dezavantajlı",
+            "en": "Disadvantage on Perception and ranged attacks"
+          },
+          "buyu": []
+        },
+        "orta": {
+          "tr": "Körlük",
+          "en": "Blindness",
+          "etki": {
+            "grants": [
+              "Blinded"
+            ]
+          },
+          "aciklama": {
+            "tr": "Blinded",
+            "en": "Blinded"
+          },
+          "buyu": [
+            "lesser-restoration",
+            "heal",
+            "mass-heal"
+          ]
+        },
+        "agir": {
+          "tr": "Tam körlük",
+          "en": "Total blindness",
+          "etki": {
+            "grants": [
+              "Blinded"
+            ]
+          },
+          "aciklama": {
+            "tr": "Blinded",
+            "en": "Blinded"
+          },
+          "buyu": [
+            "lesser-restoration",
+            "heal",
+            "mass-heal"
+          ]
+        }
+      }
+    },
+    "sagirlik": {
+      "tr": "Sağırlık",
+      "en": "Deafness",
+      "kademe": {
+        "hafif": {
+          "tr": "Boğuk işitme",
+          "en": "Muffled hearing",
+          "etki": {
+            "checkDisSkill": [
+              {
+                "skill": "perception"
+              }
+            ]
+          },
+          "aciklama": {
+            "tr": "Algı dezavantajlı",
+            "en": "Disadvantage on Perception"
+          },
+          "buyu": []
+        },
+        "orta": {
+          "tr": "Sağırlık",
+          "en": "Deafness",
+          "etki": {
+            "grants": [
+              "Deafened"
+            ]
+          },
+          "aciklama": {
+            "tr": "Deafened",
+            "en": "Deafened"
+          },
+          "buyu": [
+            "lesser-restoration",
+            "heal",
+            "mass-heal"
+          ]
+        },
+        "agir": {
+          "tr": "Tam sağırlık",
+          "en": "Total deafness",
+          "etki": {
+            "grants": [
+              "Deafened"
+            ]
+          },
+          "aciklama": {
+            "tr": "Deafened",
+            "en": "Deafened"
+          },
+          "buyu": [
+            "lesser-restoration",
+            "heal",
+            "mass-heal"
+          ]
+        }
+      }
+    },
+    "solgunluk": {
+      "tr": "Solgunluk",
+      "en": "Withering",
+      "kademe": {
+        "hafif": {
+          "tr": "Hafif solgunluk",
+          "en": "Minor withering",
+          "azamiHpOran": 0.1,
+          "aciklama": {
+            "tr": "Azami HP −%10",
+            "en": "Hit Point maximum −10%"
+          },
+          "buyu": [
+            "greater-restoration",
+            "wish"
+          ]
+        },
+        "orta": {
+          "tr": "Solgunluk",
+          "en": "Withering",
+          "azamiHpOran": 0.2,
+          "aciklama": {
+            "tr": "Azami HP −%20",
+            "en": "Hit Point maximum −20%"
+          },
+          "buyu": [
+            "greater-restoration",
+            "wish"
+          ]
+        },
+        "agir": {
+          "tr": "Ağır solgunluk",
+          "en": "Severe withering",
+          "azamiHpOran": 0.3,
+          "aciklama": {
+            "tr": "Azami HP −%30",
+            "en": "Hit Point maximum −30%"
+          },
+          "buyu": [
+            "greater-restoration",
+            "wish"
+          ]
+        }
+      }
+    },
+    "yara-izi": {
+      "tr": "Yara izi",
+      "en": "Scar",
+      "kademe": {
+        "hafif": {
+          "tr": "Yara izi",
+          "en": "Scar",
+          "etki": {
+            "checkDisSkill": [
+              {
+                "skill": "persuasion"
+              }
+            ]
+          },
+          "aciklama": {
+            "tr": "İkna (Persuasion) dezavantajlı",
+            "en": "Disadvantage on Persuasion"
+          },
+          "buyu": []
+        },
+        "orta": {
+          "tr": "Belirgin yara izi",
+          "en": "Prominent scar",
+          "etki": {
+            "checkDis": [
+              "cha"
+            ]
+          },
+          "aciklama": {
+            "tr": "CHA kontrolleri dezavantajlı",
+            "en": "Disadvantage on Charisma checks"
+          },
+          "buyu": []
+        },
+        "agir": {
+          "tr": "Yüzde derin iz",
+          "en": "Disfiguring scar",
+          "etki": {
+            "checkDis": [
+              "cha"
+            ]
+          },
+          "yetenek": {
+            "yetenek": "cha",
+            "miktar": 1
+          },
+          "aciklama": {
+            "tr": "CHA kontrolleri dezavantajlı, CHA −1",
+            "en": "Disadvantage on Charisma checks, Charisma −1"
+          },
+          "buyu": []
+        }
+      }
+    },
+    "donuk-uzuv": {
+      "tr": "Donuk uzuv",
+      "en": "Frostbitten limb",
+      "kademe": {
+        "hafif": {
+          "tr": "Uyuşuk ayak",
+          "en": "Numb foot",
+          "etki": {
+            "speedFt": -5
+          },
+          "aciklama": {
+            "tr": "Hız −5 ft",
+            "en": "Speed −5 ft"
+          },
+          "buyu": []
+        },
+        "orta": {
+          "tr": "Donuk uzuv",
+          "en": "Frostbitten limb",
+          "etki": {
+            "speedFt": -10
+          },
+          "aciklama": {
+            "tr": "Hız −10 ft",
+            "en": "Speed −10 ft"
+          },
+          "buyu": []
+        },
+        "agir": {
+          "tr": "Ölü uzuv",
+          "en": "Dead limb",
+          "etki": {
+            "speedFt": -15
+          },
+          "aciklama": {
+            "tr": "Hız −15 ft",
+            "en": "Speed −15 ft"
+          },
+          "buyu": []
+        }
+      }
+    },
+    "kirik-bacak": {
+      "tr": "Kırık bacak",
+      "en": "Broken leg",
+      "kademe": {
+        "hafif": {
+          "tr": "Çatlak kemik",
+          "en": "Cracked bone",
+          "etki": {
+            "speedFt": -5
+          },
+          "aciklama": {
+            "tr": "Hız −5 ft",
+            "en": "Speed −5 ft"
+          },
+          "buyu": [
+            "regenerate"
+          ]
+        },
+        "orta": {
+          "tr": "Kırık bacak",
+          "en": "Broken leg",
+          "etki": {
+            "speedFt": -10
+          },
+          "aciklama": {
+            "tr": "Hız −10 ft",
+            "en": "Speed −10 ft"
+          },
+          "buyu": [
+            "regenerate"
+          ]
+        },
+        "agir": {
+          "tr": "Paramparça bacak",
+          "en": "Shattered leg",
+          "etki": {
+            "speedFt": -10,
+            "dice": {
+              "die": "1d4",
+              "sign": -1,
+              "on": [
+                "attack"
+              ]
+            }
+          },
+          "aciklama": {
+            "tr": "Hız −10 ft, saldırı −1d4",
+            "en": "Speed −10 ft, attacks −1d4"
+          },
+          "buyu": [
+            "regenerate"
+          ]
+        }
+      }
+    },
+    "yarali-kol": {
+      "tr": "Yaralı kol",
+      "en": "Wounded arm",
+      "kademe": {
+        "hafif": {
+          "tr": "Kesik kol",
+          "en": "Cut arm",
+          "etki": {
+            "dice": {
+              "die": "1d4",
+              "sign": -1,
+              "on": [
+                "attack"
+              ]
+            }
+          },
+          "aciklama": {
+            "tr": "Saldırı −1d4",
+            "en": "Attacks −1d4"
+          },
+          "buyu": [
+            "regenerate"
+          ]
+        },
+        "orta": {
+          "tr": "Yaralı kol",
+          "en": "Wounded arm",
+          "etki": {
+            "dice": {
+              "die": "1d4",
+              "sign": -1,
+              "on": [
+                "attack"
+              ]
+            },
+            "damagePenalty": {
+              "die": "1d4"
+            }
+          },
+          "aciklama": {
+            "tr": "Saldırı −1d4, hasar −1d4",
+            "en": "Attacks −1d4, damage −1d4"
+          },
+          "buyu": [
+            "regenerate"
+          ]
+        },
+        "agir": {
+          "tr": "Sakat kol",
+          "en": "Maimed arm",
+          "etki": {
+            "attackDis": {},
+            "damagePenalty": {
+              "die": "1d4"
+            }
+          },
+          "aciklama": {
+            "tr": "Saldırı dezavantajlı, hasar −1d4",
+            "en": "Disadvantage on attacks, damage −1d4"
+          },
+          "buyu": [
+            "regenerate"
+          ]
+        }
+      }
+    },
+    "zihin-yarasi": {
+      "tr": "Zihin yarası",
+      "en": "Mind scar",
+      "kademe": {
+        "hafif": {
+          "tr": "Dalgın zihin",
+          "en": "Clouded mind",
+          "yetenek": {
+            "yuksek": [
+              "wis",
+              "int"
+            ],
+            "miktar": 1
+          },
+          "aciklama": {
+            "tr": "WIS ya da INT −1",
+            "en": "Wisdom or Intelligence −1"
+          },
+          "buyu": [
+            "greater-restoration",
+            "wish"
+          ]
+        },
+        "orta": {
+          "tr": "Zihin yarası",
+          "en": "Mind scar",
+          "yetenek": {
+            "yuksek": [
+              "wis",
+              "int"
+            ],
+            "miktar": 2
+          },
+          "aciklama": {
+            "tr": "WIS ya da INT −2",
+            "en": "Wisdom or Intelligence −2"
+          },
+          "buyu": [
+            "greater-restoration",
+            "wish"
+          ]
+        },
+        "agir": {
+          "tr": "Kırık zihin",
+          "en": "Shattered mind",
+          "yetenek": {
+            "yuksek": [
+              "wis",
+              "int"
+            ],
+            "miktar": 3
+          },
+          "aciklama": {
+            "tr": "WIS ya da INT −3",
+            "en": "Wisdom or Intelligence −3"
+          },
+          "buyu": [
+            "greater-restoration",
+            "wish"
+          ]
+        }
+      }
+    },
+    "zehir-izi": {
+      "tr": "Zehir izi",
+      "en": "Lingering poison",
+      "kademe": {
+        "hafif": {
+          "tr": "Zayıf bünye",
+          "en": "Weakened body",
+          "yetenek": {
+            "yetenek": "con",
+            "miktar": 1
+          },
+          "aciklama": {
+            "tr": "CON −1",
+            "en": "Constitution −1"
+          },
+          "buyu": [
+            "greater-restoration",
+            "wish"
+          ]
+        },
+        "orta": {
+          "tr": "Zehir izi",
+          "en": "Lingering poison",
+          "yetenek": {
+            "yetenek": "con",
+            "miktar": 2
+          },
+          "aciklama": {
+            "tr": "CON −2",
+            "en": "Constitution −2"
+          },
+          "buyu": [
+            "greater-restoration",
+            "wish"
+          ]
+        },
+        "agir": {
+          "tr": "Kalıcı zehirlenme",
+          "en": "Chronic poisoning",
+          "etki": {
+            "grants": [
+              "Poisoned"
+            ]
+          },
+          "yetenek": {
+            "yetenek": "con",
+            "miktar": 2
+          },
+          "aciklama": {
+            "tr": "Poisoned, CON −2",
+            "en": "Poisoned, Constitution −2"
+          },
+          "buyu": [
+            "greater-restoration"
+          ]
+        }
+      }
+    },
+    "ic-kanama": {
+      "tr": "İç kanama",
+      "en": "Internal bleeding",
+      "kademe": {
+        "hafif": {
+          "tr": "İç zedelenme",
+          "en": "Internal bruising",
+          "azamiHpOran": 0.1,
+          "aciklama": {
+            "tr": "Azami HP −%10",
+            "en": "Hit Point maximum −10%"
+          },
+          "buyu": []
+        },
+        "orta": {
+          "tr": "İç kanama",
+          "en": "Internal bleeding",
+          "azamiHpOran": 0.2,
+          "aciklama": {
+            "tr": "Azami HP −%20",
+            "en": "Hit Point maximum −20%"
+          },
+          "buyu": []
+        },
+        "agir": {
+          "tr": "Ağır iç kanama",
+          "en": "Severe internal bleeding",
+          "azamiHpOran": 0.3,
+          "aciklama": {
+            "tr": "Azami HP −%30",
+            "en": "Hit Point maximum −30%"
+          },
+          "buyu": []
+        }
+      }
+    }
+  },
+  "tapinak": {
+    "hafif": {
+      "altin": 50,
+      "gun": 1
+    },
+    "orta": {
+      "altin": 150,
+      "gun": 3
+    },
+    "agir": {
+      "altin": 300,
+      "gun": 7
+    }
+  }
+}

@@ -1,4 +1,5 @@
 /** Karakter formundan ve canavar şablonundan savaşçı oluşturma, savaşı başlatma. */
+import { withSakatlikMarks } from './sakatlik';
 import { socketParts } from '../rules/sockets';
 import { soulBondSetup } from './katalog109Ozel';
 import { KARAR104_VERSION } from './karar104Surum';
@@ -8,6 +9,7 @@ import { TE99_VERSION, te99On } from './te99Surum';
 import { KARAR101_VERSION } from './karar101Surum';
 import { KAPSAM103_VERSION } from './kapsam103Surum';
 import { FAZ2_VERSION } from './faz2Surum';
+import { withBossProfil } from './bossProfil';
 import { STONE_ID } from './karar101';
 import srdSpells from '../../data/srd/spells.json';
 import { B94_VERSION } from './b94Surum';
@@ -36,6 +38,7 @@ import { GIANT_RESOURCE } from './giant';
 import { boonResources } from './boons';
 import { itemParts } from './itemEffects';
 import { speciesParts } from './species';
+import { heroic112On } from './heroic112Surum';
 import { celestialFeatures, withCelestial } from './celestial';
 import { withMorale } from './morale';
 import { karadulFeatures, withKaradul } from './karadul';
@@ -59,7 +62,7 @@ import { hasBonusUnarmed, offHandAttackOption, unarmedStrikeOption, weaponAttack
 import { activeMasteries, weaponMasteryId } from '../rules/mastery';
 import { classKit, classResources, depotStart, gainedFeatures, resourceDef } from '../rules/classFeatures';
 import { environmentFor, getMap, resolveMapChoice } from '../map/maps';
-import { FRESH_ECONOMY, FRESH_MAP_STATUS, NO_RESOURCES, type ReactionSpec, type AttackOption, type UsableFeature, type Avatar, type BattleEvent, type BattleState, type ActiveEffect, type Combatant, type DragonWakeMode, type Goals, type GroupState, type MapState, type SleepGroup, type SpellZone, type SurfaceKind } from './types';
+import { FRESH_ECONOMY, FRESH_MAP_STATUS, NO_RESOURCES, type ReactionSpec, type AttackOption, type UsableFeature, type Avatar, type BattleEvent, type BattleState, type ActiveEffect, type Combatant, type DragonWakeMode, type Goals, type GroupState, type MapState, type SleepGroup, type SpellZone, type SurfaceKind, type Side } from './types';
 import { civilianLook, defaultCivilianLook } from './civilianLooks';
 import { exhaustionD20Penalty } from '../rules/exhaustion';
 import { classesOf, isMultiSheet, keyClassOf, mcImpl, sheetClassLevel } from '../rules/mcHook';
@@ -180,6 +183,24 @@ const armorStealthDisadvantage = (name: string): boolean =>
  * etkiler, isabet ekleri, silah ve büyü bonusu, yüklü büyüler (slotsuz, kaynak `item:<id>`).
  */
 export function combatantFromSheet(
+  sheet: CharacterSheet,
+  opts: { id: string; ownerId: string; height?: Height; carryRule?: CarryRule; side?: Side },
+): Combatant {
+  const { bossProfili, ...plain } = sheet;
+  const c = combatantFromSheetSide(bossProfili ? plain : sheet, opts);
+  // Görev DUSMAN-KAGIT-1: karakter kâğıdından düşman (Game Master'ın tarafı: sahibi yok, ölüm save'i yok, savaş sonu
+  // karaktere yazılmaz). Varsayılan parti: savaşçı aynen.
+  // Görev DUSMAN-KAGIT-2 (A): boss profili yalnız düşman tarafında (partide yok sayılır; savaşçı profilsiz kâğıtla aynı).
+  return opts.side === 'enemies' ? withBossProfil({ ...c, side: 'enemies', ownerId: null }, bossProfili, defaultRuleVersion()) : c;
+}
+
+/**
+ * Görev DUSMAN-KAGIT-1: karakter kâğıdından kurulan düşman mı (canavar kimliği yok; çağrı, masum ya da yönetilen değil;
+ * seviyeli). Yapay zekâ ve Serüven XP'si için; savaşçıda ayrı alan yok.
+ */
+export const sheetFoe = (c: Combatant): boolean => c.side === 'enemies' && !c.monsterId && !c.summon && !c.civilian && !c.allegiance && c.level > 0;
+
+function combatantFromSheetSide(
   sheet: CharacterSheet,
   opts: { id: string; ownerId: string; height?: Height; carryRule?: CarryRule },
 ): Combatant {
@@ -1006,8 +1027,13 @@ export function startBattle(
   const m83 = matrisOn(built);
   const g96 = genel96On(built);
   const t99 = te99On(built);
-  const final = m83 || g96 ? { ...built, combatants: Object.fromEntries(Object.entries(built.combatants).map(([k, c]) => [k, { ...c, ...(m83 ? { srd83: true as const } : {}), ...(g96 ? { srd96: true as const } : {}), ...(t99 ? { te99: true as const } : {}) }])) } : built;
-  return { state: final, events: [{ type: 'battle_started', state: final }] };
+  // Görev HEROIC-INSPIRATION-TAM (112+): oyuncu karakterleri (kâğıttan; canavar ve çağrı değil) Heroic Inspiration'ı işaretsiz kullanır.
+  const h112 = heroic112On(built);
+  const final = m83 || g96 ? { ...built, combatants: Object.fromEntries(Object.entries(built.combatants).map(([k, c]) => [k, { ...c, ...(m83 ? { srd83: true as const } : {}), ...(g96 ? { srd96: true as const } : {}), ...(t99 ? { te99: true as const } : {}),
+    ...(h112 && c.raceId && !c.monsterId && !c.summon && !c.civilian ? { hi112: true as const } : {}) }])) } : built;
+  // Görev SAKATLIK-S1 (111+, ev kuralı `sakatlik`): parti kâğıtlarına sakatlanabilir işareti (kapalıyken durum aynen).
+  const marked = withSakatlikMarks(final);
+  return { state: marked, events: [{ type: 'battle_started', state: marked }] };
 }
 
 /**

@@ -44,8 +44,11 @@ export type DamageEffect =
   /** Kuyruk 19: emilen hasar (iyileşme) ve hasar türüne bağlı canavar tepkisi (Freeze, Aversion to Fire, Hydra ateşi). */
   | { kind: 'absorbed'; amount: number }
   | { kind: 'trait_fx'; name: string; effect: Partial<ActiveEffect>; headsFire?: boolean }
-  /** Karakter 0 HP'ye düştü: ölüm save'lerine başlar. */
-  | { kind: 'dying' }
+  /**
+   * Karakter 0 HP'ye düştü: ölüm save'lerine başlar. Görev SAKATLIK-S1 (111+, ev kuralı `sakatlik`): artan azami HP'nin
+   * yarısı ile tamamı arasındaysa kalıcı sakatlık (`src/battle/sakatlik.ts`; alan yalnız o zaman).
+   */
+  | { kind: 'dying'; injury?: import('./sakatlik').SakatlikOlayi }
   /** Kalan hasar maksimum HP'ye eşit veya fazla: anında ölüm. */
   | { kind: 'instant_death' }
   /** 0 HP'deki karaktere hasar: başarısız ölüm save'i sayılır. */
@@ -327,7 +330,7 @@ export interface ActiveEffect {
   /** Görev B1: bu yaratığa saldırılar dezavantajlı (Blur). */
   attackedDis?: boolean;
   /** Görev B1: bu yaratığın saldırıları dezavantajlı (`melee`: yalnızca yakın dövüş; `single`: ilk saldırıdan sonra biter). */
-  attackDis?: { melee?: boolean; single?: boolean; str?: boolean; /** Görev TE99 (99+): yalnız STR/DEX'li saldırı (eğitimsiz zırh; SRD 5.2.1 s. 92). */ strDex?: boolean };
+  attackDis?: { melee?: boolean; single?: boolean; str?: boolean; /** Görev SAKATLIK-S1: yalnız menzilli saldırı (bulanık görüş). */ ranged?: boolean; /** Görev TE99 (99+): yalnız STR/DEX'li saldırı (eğitimsiz zırh; SRD 5.2.1 s. 92). */ strDex?: boolean };
   /** Görev K9d: büyü yapılamaz (eğitimsiz zırh; SRD 5.2.1 Armor Training). */
   noCast?: boolean;
   /** Görev CLERIC: Sanctuary (hedef alan düşman WIS save; başarısızsa saldırı/büyü boşa), Warding Bond (alınan hasar `bondTo`'ya da). */
@@ -885,6 +888,12 @@ export interface Combatant {
   chainDamage?: boolean;
   /** Kuyruk 19: kendi düzlemine gönderildi (Banishment tam süre, Dispel Evil and Good: Dismissal); savaştan çıktı. */
   exiled?: boolean;
+  /**
+   * Görev SAKATLIK-S1 (111+, ev kuralı `sakatlik`): savaş başında sakatlanabilir işaretli parti kâğıdı (`withSakatlikMarks`)
+   * ve kalıcı sakatlık listesi (savaşta yazılır; S2 karaktere taşır).
+   */
+  sakatlikOn?: true;
+  sakatliklar?: import('./sakatlik').SakatlikKaydi[];
   /** Kuyruk 19: yetenek puanı azalması (puan ve değiştirici farkı; Shadow Draining Swipe). */
   abilityLoss?: Partial<Record<Ability, { amount: number; mod: number }>>;
   /** Kuyruk 19: özel duyular (ft; canavar verisinden): Blindsight, Truesight, Tremorsense. */
@@ -912,6 +921,8 @@ export interface Combatant {
   srd96?: true;
   /** Görev TE99 (sürüm 99+): savaş başında ve `syncAuras` ile yazılır; durum bilmeyen yollar için sürüm işareti. */
   te99?: true;
+  /** Görev HEROIC-INSPIRATION-TAM (sürüm 112+, savaş başında oyuncu karakterine): Heroic Inspiration işaretsiz kullanılır. */
+  hi112?: true;
   /** Görev TE99: alet yetkinlikleri (`data/srd/tools.json` kimliği; yalnız Thieves' Tools kilit açmada kullanılır). */
   toolProfs?: string[];
   /** Görev TE99: AC'nin taban dışı parçalarının toplamı (kalkan, feat, eşya; `deriveStats` `acParts`). */
@@ -1028,6 +1039,11 @@ export interface Combatant {
    */
   faz2?: import('../data').Faz2Block;
   faz?: 2;
+  /**
+   * Görev DUSMAN-KAGIT-2 (A): kâğıttan kurulan düşmanın boss profili (kâğıdın `bossProfili` kopyası; yalnız düşman tarafında).
+   * Efsanevi eylemler (`legendaryOf`), YZ bayrakları, tetikler, görsel ve CR buradan okunur (`bossProfil.ts`).
+   */
+  bossProfil?: import('./bossProfil').BossProfil;
   areaScale?: number;
   legendaryExtra?: number;
   /** Kuyruk 43: savaşta kullanılabilen sarf eşyaları (eşya kimliği → adet; iksirler). */
@@ -1913,6 +1929,8 @@ export type Command =
   | { type: 'set_exhaustion'; targetId: string; level: number }
   /** Y1 G2: Game Master bir yaratığa yapay zekâ rolü atar (`null`: veriden türet). */
   | { type: 'set_ai_role'; targetId: string; role: 'hasarci' | 'kontrolcu' | 'destek' | 'tank' | null }
+  /** Görev HEROIC-INSPIRATION-TAM (112+): Game Master Heroic Inspiration verir; hedefte varsa `passToId` (hakkı olmayan dost) alır, yoksa kaybolur. */
+  | { type: 'grant_inspiration'; targetId: string; passToId?: string }
   /** Görev A1: Game Master birden çok yaratığı tek can havuzunda birleştirir (`hp`/`max` verilmezse üyelerin toplamı). */
   | { type: 'create_hp_pool'; memberIds: string[]; poolId?: string; hp?: number; max?: number; label?: string }
   /** Görev Y1: Game Master yüzey yerleştirir (yağ, su, buz, zehir bulutu…) ya da altıgenlerdeki yüzeyleri kaldırır (`kind` yok). */
@@ -2509,6 +2527,8 @@ export type BattleEvent =
   | { type: 'exhaustion_changed'; targetId: string; level: number; reason: string }
   /** Y1 G2: yapay zekâ rolü atandı (Game Master). */
   | { type: 'ai_role_set'; targetId: string; role: 'hasarci' | 'kontrolcu' | 'destek' | 'tank' | null }
+  /** Görev HEROIC-INSPIRATION-TAM (112+; kayıt sürümü 30): Heroic Inspiration `toId`'ye geldi; `lost`: hedefte vardı, aktarılmadı. */
+  | { type: 'inspiration_granted'; targetId: string; toId?: string; lost?: true }
   /** Kuyruk 19: canavar yeteneğinin şarjı (kullanıldı ya da tur başı d6). */
   | { type: 'ability_recharge'; actorId: string; abilityId: string; used?: boolean; d6?: number; recharged?: boolean }
   /** Kuyruk 19 (Hydra Multiple Heads): baş sayısı, son turundan beri ölen, ateş hasarı aldı mı, turun başındaki HP. */

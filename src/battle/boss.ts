@@ -82,6 +82,9 @@ export function legendaryOf(state: BattleState, c: Combatant): LegendarySpec | n
     return acts === spec2.actions ? spec2 : { ...spec2, actions: acts };
   }
   if (state.map?.dragon?.id === c.id) return DATA.yuva;
+  // Görev DUSMAN-KAGIT-2 (A): kâğıt bossun profili (canavar kaydı yokken; Polymorph biçimindeyken yok, canavardaki gibi).
+  const p = c.bossProfil?.efsanevi;
+  if (p && !c.monsterId && !c.shape?.monster) return p;
   return null;
 }
 /** Görev KATALOG-F0 (107+): tur başına hak = veri + Faz 2'nin ek hakkı (`legendaryExtra`). */
