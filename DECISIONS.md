@@ -2,6 +2,35 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ARAYUZ-SADE-2: karakter sihirbazı sadeleştirmesi, ilk paket (2026-11-29; yalnız arayüz ve öneri verisi, kural/kayıt sürümü ve kimlikler değişmedi)
+
+Kullanıcı kararları (ARAYUZ-SADE-1 soruları; plan `harita/belgeler/ARAYUZ-SADE-1.md`). Yalnız sihirbaz; oda lobisi, karakter kartı,
+karakter kâğıdı (beceri adları kararı 4), savaş ekranı ve Ayarlar sonraki paketlerde.
+
+- **Hızlı kur (karar 5):** "Yeni karakter" doğrudan tek ekran açar (ad, görünüm, tür, sınıf, jeton, Can/AC/Hız/İnisiyatif, ana saldırı;
+  1. seviye); "Ayrıntılı düzenle" aynı karakterle sihirbazı açar (`src/screens/builder/Quick.tsx`, `Builder` `quick`). Ana menüden kayda
+  3 tık (değiştirmeden), tür + sınıf seçerek 5 tık (eskiden 10 / 13–14).
+- **Eksik yokken her adımda Kaydet**; eksik varken davranış SD3'teki gibi (nedeni söyler, ilk eksik adıma götürür).
+- **Hikâye ve Alignment ayrı adım değil (karar 2):** son adım "Özet ve kaydet"; Alignment katı başlıkta etiket + "Önerilen", içi eski
+  adımın aynısı (başlangıç değerleri, katkı dökümü, kart etiketi aynen; `withAlignment` değişmedi); Hikâye katı ilk iki alan açık, beş alan
+  "Daha fazla alan" katında (Notları düzenle ekranı aynen); zar seçimi son adımda. Adımlar büyüsüz 6, büyücü 7 (`wizardSteps`); eski
+  `step: 'alignment' | 'story'` son adıma, ilgili kat açık. `BuilderStep` türü aynen.
+- **Öneri boşlukları:** Human kültürü `onerilen-baslangic.json` `kultur` (Tenhausser; isteğe bağlı kalır, kültürsüz kayıtta uyarı değil not:
+  "Eksik yok" ile çelişki bitti), Fighting Style `stil` (sırayla alınmamış ilki; Champion'ın ikinci yuvası), Human Versatile `turFeat.sira`
+  (geçmişin feat'iyle çakışmayan ilki; Alert, Savage Attacker), geçmişin Magic Initiate seçimleri (listenin öncelik sırası, sınıfın kendi
+  büyülerinden farklıları önce; yetenek sınıfın büyü yeteneği). Fighter kiti Light crossbow yerine Javelin (kalkanla çelişmesin).
+- **Geçmiş önerisi (karar 3):** `modlar.normal.gecmis` (yalnız normal/APK modu; Serüven ileride `seruven` kuralını ekleyecek, şimdi yok):
+  adaylardan (SRD dört geçmiş) sınıfın ana yeteneklerini (`data/cok-sinif.json` `anaYetenek`) en çok içeren; eşitlikte Magic Initiate
+  listesi sınıfın kendisi olan, sonra üç yeteneğin sınıf öncelik sırası toplamı en küçük olan; hiçbiri yoksa Asker. Sonuç: Cleric/Bard/
+  Sorcerer/Warlock Acolyte, Wizard/Druid Sage, Rogue Criminal, diğerleri Asker. Yalnız dokunulmamış geçmiş sınıf değişince değişir.
+- **`icerik/` yokken alt sınıf önerisi (karar 1):** varsayılan → tam çalışan paket alt sınıfı → sınıfın imza alt sınıfı (`evKurali` taşıyan,
+  özellik değiştirmeyen, cinsiyet kuralına uyan). Karadul Çemberi önerilmez; Druid'in imzası olmadığından erkek Druid'de ve kadın Fighter'da
+  (İmparator erkek) öneri yine boş kalır (`pickSubclass`).
+- Çoklu sınıf seçicisi tek sınıflı karakterde "Çoklu sınıf (Gelişmiş)" katında; köken feat'i başlığı tek kez.
+- Testler: yeni `src/screens/arayuzSade2.test.tsx` (12 sınıf × 1/3/5/9 × bütün türler önerilerle sıfır eksik); adım yapısına bağlı beklentiler
+  güncellendi (`wizard.test.tsx` 6/7 adım, `alignment.test.ts` son adım `summary`, `ck1.test.tsx` Hikâye katı, `altSoy41.test.tsx` not metni,
+  `g1.test.tsx` köken feat'i satırı). Ana parça 469,55 kB / 500 kB.
+
 ## DEX-TUR-AD: Dungeondex tür adları (2026-11-29; yalnız arayüz metni, kimlik ve kural sürümü değişmedi)
 
 - Kullanıcı kararı: Aberration TR "Kozmoz Garibesi" (eski "Sapkın"), Monstrosity TR "Canavarımsı" (eski "Canavar"); tek tablo `dex.creatureType` (`strings.tr2.ts`). Uzun adla dar ekranda "CR"/"AC" ile değeri ve sayı ile "HP" bölünmez boşlukla bağlanır (`Dungeondex.tsx` `keepStats`, yalnız çizim).

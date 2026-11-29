@@ -5,7 +5,8 @@
  * Sağda (dar ekranda altta) anlamlı bir özet ve sorunlar canlı görünür.
  */
 import { sheetClassLevel, sheetClassName } from '../ui/classLabel';
-import { StoryStep } from './builder/Story';
+import { StoryFold } from './builder/Story';
+import { QuickBuild } from './builder/Quick';
 import { SpellComps, componentsInfo } from '../ui/SpellComps';
 import { spellRitual } from '../rules/spellComponents';
 import { eligibleForms, shapeLimits } from '../battle/druid';
@@ -37,7 +38,7 @@ import { DiceStep } from '../ui/DiceStep';
 import { RecoBar, RecoProvider, RecoTag, useRecoSets } from './builder/Reco';
 import { applyReco, clearReco } from './builderDefaults';
 import '../app/alignDiceHook';
-import { KATKI_CARPANI, newAlignment, newAlignmentAt, onSubclassChange, squareOf, startContributions, startValue, type Alignment, type Bucket } from '../rules/alignment';
+import { KATKI_CARPANI, labelOf, newAlignment, newAlignmentAt, onSubclassChange, squareOf, startContributions, startValue, type Alignment, type Bucket } from '../rules/alignment';
 import { AWAKENING_OPTIONS, CELESTIAL, type AwakeningOption } from '../rules/celestialData';
 import { classKit, experimentalFrom, gainedFeatures, missingFeatures, subclassLevel, subclassesOf } from '../rules/classFeatures';
 import { findSubclass, genderVisible, isOtherClassSubclass, subclassForGender, subclassMissing, subclassPlainName } from '../rules/subclasses';
@@ -59,7 +60,7 @@ import { getLang, t } from '../i18n';
 import { Fold, InfoPop, InfoTip, toggle } from './builder/shared';
 import { GlyphBadges, GlyphText } from '../ui/glyph/Glyph';
 import { spellGlyphs } from '../ui/glyph/glyphs';
-import { recommendedAsi, reSuggestAfterBackground, reSuggestAfterLevel, reSuggestAfterClassSwitch, withRecommendedAsi, withSuggestions } from './builderDefaults';
+import { recommendedAsi, reSuggestAfterBackground, reSuggestAfterLevel, reSuggestAfterClassSwitch, reSuggestAfterRace, withRecommendedAsi, withSuggestions } from './builderDefaults';
 import onerilen from '../../data/onerilen-baslangic.json';
 import { EquipmentStep } from './builder/Equipment';
 import { FeaturesPanel } from './builder/Features';
@@ -113,17 +114,17 @@ function mainAttack(sheet: CharacterSheet): string {
     + (offHand ? ` ${b.sumOffHand(offHand.label.replace(/ \(.*\)$/, ''), offHand.damage)}` : '');
 }
 
-/** Sihirbazın adımları (Görev K1, K3: kimlik + tür + sınıf tek "Karakter" adımı); büyü adımı yalnızca büyü seçebilen karakterde. */
+/**
+ * Sihirbazın adımları (Görev K1, K3: kimlik + tür + sınıf tek "Karakter" adımı); büyü adımı yalnızca büyü seçebilen karakterde.
+ * ARAYUZ-SADE-2: Hikâye ve Alignment ayrı adım değil, son adımın ("Özet ve kaydet") katları; büyüsüz 6, büyücü 7 adım.
+ */
 export function wizardSteps(sheet: CharacterSheet): BuilderStep[] {
   const caster = getClass(sheet.classId).casting !== null || alternativeCantrips(sheet).options.length > 0
     || spellOptions(sheet.classId, sheet.level).length > 0
     // Görev MC5: çoklu sınıfta herhangi bir sınıf büyü yapabiliyorsa.
     || (isMultiSheet(sheet) && classesOf(sheet).some((e) => getClass(e.classId).casting !== null || spellOptions(e.classId, e.level, e.subclassId).length > 0));
-  // Kuyruk KQ4 CK1: "Hikâye" adımı özetten (Kaydet ekranı) hemen önce; Alignment adımı yine en sonda.
-  const all: BuilderStep[] = ['character', 'scores', 'skills', 'progress', 'equipment', 'spells', 'story', 'summary'];
-  const list = caster ? all : all.filter((x) => x !== 'spells');
-  // Kuyruk K51: Alignment son adım (ALIGNMENT-HER-ZAMAN-ACIK: her zaman; yalnız oda kuralı kapatabilir).
-  return alignmentEnabled() ? [...list, 'alignment'] : list;
+  const all: BuilderStep[] = ['character', 'scores', 'skills', 'progress', 'equipment', 'spells', 'summary'];
+  return caster ? all : all.filter((x) => x !== 'spells');
 }
 
 /**
@@ -176,7 +177,11 @@ export function Builder(props: { initial: SavedCharacter; onSave: (c: SavedChara
   });
   const [c, setC] = useState<SavedCharacter>(boot.character);
   const s = c.sheet;
-  const set = (patch: Partial<CharacterSheet>) => setC((x) => ({ ...x, sheet: { ...x.sheet, ...patch } }));
+  // ARAYUZ-SADE-2: yeni karakterde tür değişince önerilen kültür/soy ve türün ek köken feat'i (Human Versatile) yenilenir.
+  const set = (patch: Partial<CharacterSheet>) => setC((x) => {
+    const next = { ...x, sheet: { ...x.sheet, ...patch } };
+    return props.suggest && patch.raceId !== undefined && patch.raceId !== x.sheet.raceId ? reSuggestAfterRace(next) : next;
+  });
   const race = races.find((r) => r.id === s.raceId);
   const cls = getClass(s.classId);
   const final = withSkills(c);
@@ -196,6 +201,8 @@ export function Builder(props: { initial: SavedCharacter; onSave: (c: SavedChara
     ? wizardSteps(s).filter((x) => x === 'character' || x === 'progress' || x === 'spells' || x === 'summary' || (x === 'skills' && classKit(s.classId, s.level, s.subclassId).expertise > 0))
     : wizardSteps(s);
   const [stepId, setStepId] = useState<BuilderStep>(props.step ?? 'character');
+  // ARAYUZ-SADE-2 (kullanıcı kararı 2026-11-29): yeni karakter Hızlı kur tek ekranıyla açılır; "Ayrıntılı düzenle" sihirbaza geçer.
+  const [quick, setQuick] = useState(() => !!props.suggest && !props.step && !props.choices);
   const current = steps.includes(stepId) ? stepId : 'summary';
   const isLast = steps.indexOf(current) === steps.length - 1;
   const index = steps.indexOf(current);
@@ -207,6 +214,8 @@ export function Builder(props: { initial: SavedCharacter; onSave: (c: SavedChara
   const [sheetOpen, setSheetOpen] = useState(false);
   const go = (id: BuilderStep) => { setStepId(id); setVisited((v) => new Set([...v, id])); setMissingOpen(false); setSaveHint(false); };
   const issuesOf = (id: BuilderStep) => issues.filter((x) => x.step === id);
+  // SD3: eksik varken Kaydet nedenini söyler; ARAYUZ-SADE-2: eksik yokken her adımda (ve Hızlı kurda) aynı kayıt.
+  const save = () => (problems.length > 0 ? setSaveHint(true) : props.onSave(withAlignment(savableCharacter(final), props.initial)));
   // Sınıf değişince avatar beklemeden açılsın: bu tür ve görünümün bütün sınıf jetonları (küçük kopya) boşta indirilir. Jeton çözücüden
   // (`sheetAvatar`, alt sınıfsız: sınıf değişince alt sınıf boşalır): sınıf-genel jetonu kaldırılmış ırkta (Dragonborn) Gariban jetonu.
   useEffect(() => {
@@ -237,6 +246,34 @@ export function Builder(props: { initial: SavedCharacter; onSave: (c: SavedChara
     </ul>
   );
 
+  if (quick) {
+    return (
+      <QuickBuild title={W.quickTitle} intro={W.quickIntro} onCancel={props.onCancel}
+        preview={<TokenPreview sheet={s} size={160} className="quick-preview" />}
+        identity={<QuickIdentity c={c} set={set} />}
+        races={<div className="card-grid race-grid">{races.map((r) => (
+          <button key={r.id} className={`pick-card race-card-small${r.id === s.raceId ? ' on' : ''}`} aria-pressed={r.id === s.raceId} onClick={() => set(racePatch(r, s))}><b>{r.name}</b></button>
+        ))}</div>}
+        classes={<div className="card-grid class-grid">{classes.map((k) => (
+          <button key={k.id} className={`pick-card class-card-small${k.id === s.classId ? ' on' : ''}`} aria-pressed={k.id === s.classId} onClick={() => chooseClass(setC, k.id, true)}><b>{k.name}</b></button>
+        ))}</div>}
+        summary={derived ? (
+          <div className="quick-sum">
+            <div className="stat-tiles">
+              <span><small>{W.sumHp}</small><b>{derived.maxHp}</b></span><span><small>{W.sumAc}</small><b>{derived.ac}</b></span>
+              <span><small>{W.sumSpeed}</small><b>{derived.speed}</b></span><span><small>{W.sumInit}</small><b>{mod(derived.initiative)}</b></span>
+            </div>
+            <p className="mute">{mainAttack(s)}</p>
+          </div>
+        ) : null}
+        problems={issues.length > 0 ? <>{saveHint && <p className="warn" role="alert"><b>{W.saveFirst(issues.length)}</b></p>}<h3>{W.missingTitle}</h3>{missingList}</> : null}
+        actions={<>
+          <button type="button" className="ghost" onClick={() => { setQuick(false); go('character'); }}>{W.quickDetail}</button>
+          <button type="button" className={`cta${problems.length > 0 ? ' soft' : ''}`} aria-disabled={problems.length > 0 || undefined} onClick={save}>{W.save}</button>
+        </>} />
+    );
+  }
+
   return (
     <div className="menu-screen">
       <main className="app wide builder wizard">
@@ -261,8 +298,6 @@ export function Builder(props: { initial: SavedCharacter; onSave: (c: SavedChara
             {current === 'progress' && <ProgressStep c={c} setC={setC} set={set} />}
             {current === 'equipment' && <EquipmentStep sheet={s} set={set} carryRule={carryRule} />}
             {current === 'spells' && (isMultiSheet(s) ? <McSpellsStep sheet={s} set={set} /> : <SpellsStep sheet={s} set={set} />)}
-            {current === 'story' && <StoryStep c={c} setC={setC} />}
-            {current === 'alignment' && <AlignmentStep c={c} setC={setC} initial={props.initial} />}
             </RecoProvider>
             </StepBoundary>
             {current === 'summary' && (
@@ -271,8 +306,10 @@ export function Builder(props: { initial: SavedCharacter; onSave: (c: SavedChara
                 {!props.choices && <div className="reco-bar"><button type="button" className="ghost" onClick={() => setC((x) => applyReco(x, 'all'))}>{t().reco.all}</button><button type="button" className="ghost" onClick={() => setC((x) => clearReco(x, 'all'))}>{t().reco.clearAll}</button></div>}
                 <h3>{W.missingTitle}</h3>
                 {issues.length > 0 ? <>{missingList}<p className="mute">{W.summaryHint}</p></> : <p className="ok">{T.ready}</p>}
-                {/* SD8 eki: zar seçimi son ekranda (Alignment ev kuralı açıkken Alignment adımında). */}
-                {!alignmentEnabled() && <DiceStep c={c} setC={setC} />}
+                {/* ARAYUZ-SADE-2: Alignment ve Hikâye son adımın katları (eski adım adıyla açılınca açık); zar seçimi burada. */}
+                {alignmentEnabled() && !props.choices && <AlignmentFold c={c} setC={setC} initial={props.initial} open={props.step === 'alignment'} />}
+                {!props.choices && <StoryFold c={c} setC={setC} open={props.step === 'story'} />}
+                {!props.choices && <DiceStep c={c} setC={setC} {...(alignmentEnabled() ? { alignment: alignmentShown(c, props.initial) } : {})} />}
               </div>
             )}
             {saveHint && issues.length > 0 && (
@@ -284,17 +321,17 @@ export function Builder(props: { initial: SavedCharacter; onSave: (c: SavedChara
             <div className="wiz-nav">
               <button className="ghost" disabled={index === 0} onClick={() => go(steps[index - 1] as BuilderStep)}>{W.back}</button>
               {isLast && <button type="button" className="ghost" onClick={() => setSheetOpen(true)}>{t().sheet.button}</button>}
+              {!isLast && problems.length === 0 && <button type="button" className="ghost wiz-save-early" onClick={save}>{W.save}</button>}
               {!isLast
                 ? <button className="cta" onClick={() => go(steps[index + 1] as BuilderStep)}>{W.next}</button>
-                : <button className={`cta${problems.length > 0 ? ' soft' : ''}`} aria-disabled={problems.length > 0 || undefined}
-                  onClick={() => (problems.length > 0 ? setSaveHint(true) : props.onSave(withAlignment(savableCharacter(final), props.initial)))}>{W.save}</button>}
+                : <button className={`cta${problems.length > 0 ? ' soft' : ''}`} aria-disabled={problems.length > 0 || undefined} onClick={save}>{W.save}</button>}
             </div>
           </section>
           {sheetOpen && <Suspense fallback={null}><SheetOverlay c={savableCharacter(final)} onClose={() => setSheetOpen(false)} /></Suspense>}
           <aside className="panel builder-summary wiz-side" aria-label={T.summary}>
-            {current === 'character' && <TokenPreview sheet={s} size={200} className="wiz-preview-side" />}
-            <h2>{T.summary}</h2>
-            <SidePanel final={final} derived={derived} raceName={raceName} />
+            {(current === 'character' || current === 'summary') && <TokenPreview sheet={s} size={200} className="wiz-preview-side" />}
+            {/* ARAYUZ-SADE-2: son adımda özet kartın içinde; yan panelde yalnız jeton (tekrar yok). */}
+            {current !== 'summary' && <><h2>{T.summary}</h2><SidePanel final={final} derived={derived} raceName={raceName} /></>}
             {current !== 'summary' && (
               <>
                 <h3>{W.missingTitle}</h3>
@@ -353,6 +390,30 @@ export function AlignmentPicker(props: { rec: { d: Bucket; g: Bucket }; sel: { d
   );
 }
 
+/** Oluşturucuda önizlenen Alignment (kayıtlı karakterde güncellenmiş hâli, yeni karakterde seçilen kare ya da otomatik). */
+function alignmentShown(c: SavedCharacter, initial: SavedCharacter): Alignment {
+  const old = initial.hizalanma;
+  const carpan = old?.katkiCarpani ?? KATKI_CARPANI;
+  const computed = startValue(startContributions(c.sheet, alignmentRace(), carpan));
+  const picked = c.hizalanma?.baslangicTuru === 'kare' && !alignmentAutoOnly() ? c.hizalanma : undefined;
+  return old ? onSubclassChange(old, computed, '', '').alignment : picked ?? newAlignment(computed, 'otomatik', carpan);
+}
+
+/**
+ * ARAYUZ-SADE-2: Alignment son adımın katı; başlıkta seçili etiket ve "Önerilen"/seçim türü, içi eski adımın aynısı
+ * (başlangıç değerleri, katkı dökümü ve kart etiketi değişmedi).
+ */
+function AlignmentFold(props: { c: SavedCharacter; setC: (f: (x: SavedCharacter) => SavedCharacter) => void; initial: SavedCharacter; open?: boolean }) {
+  const H = t().view.hizalanma;
+  const shown = alignmentShown(props.c, props.initial);
+  const picked = !props.initial.hizalanma && props.c.hizalanma?.baslangicTuru === 'kare' && !alignmentAutoOnly();
+  return (
+    <Fold title={t().builder.wiz.steps.alignment} summary={`${labelOf(shown, getLang())} · ${picked ? H.kinds.kare : t().reco.tag}`} open={props.open} className="align-fold">
+      <AlignmentStep c={props.c} setC={props.setC} initial={props.initial} />
+    </Fold>
+  );
+}
+
 /** Kuyruk K51: hizalanma son adımı (katkı dökümü, ızgara). SD12: 9 kare seçici (kapalıyken yalnız otomatik: Game Master ayarı). */
 function AlignmentStep(props: { c: SavedCharacter; setC: (f: (x: SavedCharacter) => SavedCharacter) => void; initial: SavedCharacter }) {
   const H = t().view.hizalanma;
@@ -394,13 +455,45 @@ function AlignmentStep(props: { c: SavedCharacter; setC: (f: (x: SavedCharacter)
           <p className="mute">{H.chosen(H.kinds[picked ? 'kare' : 'otomatik'] ?? '')}</p>
         </>
       )}
-      <DiceStep c={props.c} setC={props.setC} alignment={shown} />
     </div>
   );
 }
 
 /** `suggest`: yeni karakter oturumu (Görev SD3): dokunulmamış öneriler sınıf, geçmiş ve seviye değişince yenilenir. */
 type StepProps = { c: SavedCharacter; setC: (f: (x: SavedCharacter) => SavedCharacter) => void; set: (patch: Partial<CharacterSheet>) => void; suggest?: boolean };
+
+/** Tür kartına dokununca yazılan alanlar (sihirbaz ve Hızlı kur ortak): ilk soy, Human'da kültürün ten tonu. */
+function racePatch(r: (typeof races)[number], s: CharacterSheet): Partial<CharacterSheet> {
+  return { raceId: r.id, lineageId: r.lineages?.[0]?.id, exileCulture: undefined, ...(r.id === 'human' ? { skinTone: cultureSkinTone(r.lineages?.[0]?.id, s.skinTone) } : {}) };
+}
+
+/**
+ * Sınıf seçimi (sihirbaz ve Hızlı kur ortak). Görev K17: eski sınıfın seçimleri taslakta saklanır, geri dönünce uyanları gelir
+ * (`switchClass`). SD3: dokunulmamış öneriler (beceri, geçmiş bonusu, donanım; ARAYUZ-SADE-2: geçmiş) yeni sınıfa göre yenilenir.
+ */
+function chooseClass(setC: StepProps['setC'], id: string, suggest?: boolean) {
+  setC((x) => {
+    const next = switchClass(x, id, x.method === 'standard' ? { baseScores: suggestedScores(id) } : {});
+    return suggest ? reSuggestAfterClassSwitch(x, next) : next;
+  });
+}
+
+/** ARAYUZ-SADE-2: Hızlı kurun kimlik satırı (ad ve görünüm; seviye 1, ayrıntılı düzenlemede değişir). */
+function QuickIdentity({ c, set }: { c: SavedCharacter; set: StepProps['set'] }) {
+  const T = t().builder;
+  const s = c.sheet;
+  return (
+    <div className="form-row wiz-identity">
+      <label>{T.name} <input value={s.name} maxLength={40} onChange={(e: { target: { value: string } }) => set({ name: e.target.value })} /></label>
+      <span className="seg" role="radiogroup" aria-label={T.avatar}>
+        {(['erkek', 'kadin'] as const).map((g) => (
+          <button key={g} role="radio" aria-checked={(s.gender ?? 'erkek') === g} className={(s.gender ?? 'erkek') === g ? 'on' : ''}
+            onClick={() => set({ gender: g })}>{g === 'erkek' ? T.male : T.female}</button>
+        ))}
+      </span>
+    </div>
+  );
+}
 
 /**
  * Jeton önizlemesi (Görev K3): jeton tür, görünüm ve sınıftan (`sheetAvatar`); değişince anında yenilenir.
@@ -509,7 +602,7 @@ function RaceStep({ sheet: s, set }: { sheet: CharacterSheet; set: (patch: Parti
   const abilities = lineageAbilityList(s);
   const card = (r: (typeof races)[number]) => (
     <button key={r.id} className={`pick-card race-card-small${r.id === s.raceId ? ' on' : ''}`} aria-pressed={r.id === s.raceId}
-      onClick={() => set({ raceId: r.id, lineageId: r.lineages?.[0]?.id, exileCulture: undefined, ...(r.id === 'human' ? { skinTone: cultureSkinTone(r.lineages?.[0]?.id, s.skinTone) } : {}) })}>
+      onClick={() => set(racePatch(r, s))}>
       <b>{r.name}</b>
     </button>
   );
@@ -542,7 +635,8 @@ function RaceStep({ sheet: s, set }: { sheet: CharacterSheet; set: (patch: Parti
               </button>
             ))}
           </div>
-          {race.lineageOptional && !lineage && <p className="soft-warn">⚠ {W.lineageOptionalHint}</p>}
+          {/* ARAYUZ-SADE-2: isteğe bağlı kültür eksik sayılmaz; uyarı değil not (yan paneldeki "Eksik yok" ile çelişmez). */}
+          {race.lineageOptional && !lineage && <p className="mute">{W.lineageOptionalHint}</p>}
           {lineage && <LineageNotes raceId={race.id} lineage={lineage} />}
           {/* Görev TE99 (SRD 5.2.1 s. 85–86): soy büyülerinin yeteneği soy seçilirken (INT, WIS ya da CHA). */}
           {lineage?.spells?.length ? (
@@ -681,10 +775,7 @@ function ClassStep({ c, setC, set, suggest, lockClass }: StepProps & { /** Göre
   const swap = chosen?.ev && chosen.replaces?.length ? karadulSwapText(s) : null;
   // Görev K17: eski sınıfın seçimleri taslakta saklanır, geri dönünce uyanları gelir (`switchClass`). SD3: dokunulmamış
   // öneriler (beceri, geçmiş bonusu, donanım) yeni sınıfa göre yenilenir.
-  const choose = (id: string) => setC((x) => {
-    const next = switchClass(x, id, x.method === 'standard' ? { baseScores: suggestedScores(id) } : {});
-    return suggest ? reSuggestAfterClassSwitch(x, next) : next;
-  });
+  const choose = (id: string) => chooseClass(setC, id, suggest);
   const card = (k: (typeof classes)[number]) => (
     <button key={k.id} className={`pick-card class-card-small${k.id === s.classId ? ' on' : ''}`} aria-pressed={k.id === s.classId} onClick={() => choose(k.id)}>
       <b>{k.name}</b>
@@ -741,7 +832,8 @@ function ClassStep({ c, setC, set, suggest, lockClass }: StepProps & { /** Göre
         weapons={(s.weapons ?? []).map((w) => w.name)} pactWeapon={s.pactWeapon} onPact={(w) => set({ pactWeapon: w })}
         forms={s.wildShapeForms ?? []} onForms={(ids) => set({ wildShapeForms: ids })} />
       {lockClass && <MasteryPick s={s} set={set} />}
-      {!lockClass && <MulticlassPanel sheet={s} setSheet={(f) => setC((x) => ({ ...x, sheet: f(x.sheet) }))} />}
+      {/* ARAYUZ-SADE-2: tek sınıflı karakterde çoklu sınıf seçicisi "Gelişmiş" katında (çoklu sınıflıda panel açık, yukarıda). */}
+      {!lockClass && <Fold title={W.mcFold} className="mc-fold"><MulticlassPanel sheet={s} setSheet={(f) => setC((x) => ({ ...x, sheet: f(x.sheet) }))} /></Fold>}
     </>
   );
 }
@@ -1440,7 +1532,8 @@ function AdvancementPanel(props: {
         <h3>{T.originTitle} <InfoPop text={T.originHelp} /></h3>
         {/* Görev G1: geçmiş seçiliyse köken feat'i geçmişten, kilitli bilgi; eski kayıtta serbest seçim + "Geçmiş seç" önerisi. */}
         {bg ? (
-          <p className="origin-locked">🔒 <b>{T.originLocked(featById(bg.feat)?.name ?? bg.feat)}</b> <InfoPop text={T.originFrom(bg.name[getLang()])} /></p>
+          // ARAYUZ-SADE-2: başlık zaten "Geçmişinden gelen başlangıç yeteneği"; kilitli satırda yalnız feat adı (tekrar yok).
+          <p className="origin-locked">🔒 <b>{featById(bg.feat)?.name ?? bg.feat}</b> <InfoPop text={T.originFrom(bg.name[getLang()])} /></p>
         ) : (
           <>
             <p className="soft-warn">⚠ {T.originNoBackground}</p>

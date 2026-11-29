@@ -72,7 +72,9 @@ describe('köken feat\'i ve beceriler', () => {
     expect(sheetFeats(c.sheet)).toEqual(['alert']);
     expect(deriveStats(c.sheet).initiative).toBe(deriveStats(char({ originFeat: 'alert' }).sheet).initiative);
     const m = html(c, 'progress');
-    expect(m).toContain('Geçmişinden gelen başlangıç yeteneği: Alert');
+    // ARAYUZ-SADE-2: başlık bir kez ("Geçmişinden gelen başlangıç yeteneği"), kilitli satırda yalnız feat adı.
+    expect(m).toContain('Geçmişinden gelen başlangıç yeteneği');
+    expect(m).toMatch(/origin-locked">🔒 <b>Alert<\/b>/);
     // Görev TE99: Human Versatile seçicisi aynı kutuda (ek köken feat'i); geçmişin feat'i için serbest seçim yine yok.
     expect(m.split('form-row versatile')[0]).not.toContain('<option value="skilled"');
   });

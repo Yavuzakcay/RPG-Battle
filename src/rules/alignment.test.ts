@@ -213,12 +213,13 @@ describe('günlük', () => {
 
 describe('kural her zaman açık (ALIGNMENT-HER-ZAMAN-ACIK)', () => {
   // Gerekçe: Alignment artık anahtar beklemiyor; eski "yalnız kural açıkken" varsayımı geçersiz.
-  it('oluşturucu adımı kayıt yokken de, eski "kapalı" kaydında da son adım', () => {
+  // ARAYUZ-SADE-2 (kullanıcı kararı 2026-11-29): Alignment ayrı adım değil, son adımın ("Özet ve kaydet") katı; adım listesinde yok.
+  it('oluşturucu: kayıt yokken de, eski "kapalı" kaydında da son adımda (katlı)', () => {
     const s = blankCharacter('x').sheet;
-    expect(wizardSteps(s).at(-1)).toBe('alignment');
+    expect(wizardSteps(s).at(-1)).toBe('summary');
     setAlignmentEnabled(false);
     expect(alignmentEnabled()).toBe(true);
-    expect(wizardSteps(s).at(-1)).toBe('alignment');
+    expect(wizardSteps(s)).not.toContain('alignment');
     expect(characterHouseRules().hizalanma).toBe(true);
     expect(characterHouseRules().hizalanmaMoral).toBeUndefined(); // Moral bağının varsayılanı değişmedi
   });

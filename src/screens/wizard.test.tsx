@@ -56,11 +56,12 @@ describe('sihirbaz adımları ve eksikler', () => {
   });
   it('büyücü olmayan sınıfta Büyüler adımı yok (7 adım), büyücüde 8 adım (Görev K3: kimlik + tür + sınıf tek adım; CK1: Hikâye adımı)', () => {
     expect(wizardSteps(fighter().sheet)).not.toContain('spells');
-    expect(wizardSteps(fighter().sheet)).toHaveLength(7);
-    expect(wizardSteps(fighter({ classId: 'wizard' }).sheet)).toHaveLength(8);
+    // ARAYUZ-SADE-2: Hikâye ve Alignment son adımın katları (ayrı adım değil): büyüsüz 6, büyücü 7.
+    expect(wizardSteps(fighter().sheet)).toHaveLength(6);
+    expect(wizardSteps(fighter({ classId: 'wizard' }).sheet)).toHaveLength(7);
     expect(wizardSteps(fighter().sheet)[0]).toBe('character');
-    expect(html(fighter(), 'character')).toContain('1 / 7 · Karakter');
-    expect(html(fighter({ classId: 'wizard' }), 'scores')).toContain('2 / 8 · Puanlar');
+    expect(html(fighter(), 'character')).toContain('1 / 6 · Karakter');
+    expect(html(fighter({ classId: 'wizard' }), 'scores')).toContain('2 / 7 · Puanlar');
   });
   it('geçmişten gelen beceri kilitli: sınıf düğmesi yok, tekrar seçilemez; sayaçlar', () => {
     const c = withSkills(fighter({}, { classSkills: ['perception'], otherSkills: ['athletics'] }));

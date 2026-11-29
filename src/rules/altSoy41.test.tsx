@@ -184,7 +184,8 @@ describe('oluşturucu: soy kartları', () => {
   it('eski Human kaydı soysuz kalır: sorun çıkmaz, ipucu görünür; kaydedilirken soy atanmaz', () => {
     const old = char({ raceId: 'human', lineageId: undefined });
     expect(characterIssues(old).filter((i) => i.step === 'character')).toEqual([]);
-    expect(html(old)).toContain('Alt soy seçilmedi');
+    // ARAYUZ-SADE-2: isteğe bağlı kültür uyarı değil not ("İsteğe bağlı: kültür seçilmedi…"); eksik sayılmaz.
+    expect(html(old)).toContain('kültür seçilmedi');
     const m = migrateLineages([old]);
     expect(m.assigned).toEqual([]);
     expect(m.list[0]!.sheet.lineageId).toBeUndefined();

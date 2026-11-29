@@ -6,21 +6,31 @@
 import { armor, classes, getClass, races, weapons } from '../data';
 import { ABILITIES, type Ability } from '../rules/abilities';
 import { SKILLS, SKILL_IDS, type Skill } from '../rules/skills';
-import { backgroundById, backgroundSkills, type Background } from '../rules/backgrounds';
+import { backgroundById, backgroundSkills, magicInitiateOf, magicInitiateOptions, originFeatOf, type Background } from '../rules/backgrounds';
 import { classKit, defaultSubclass, subclassesOf } from '../rules/classFeatures';
-import { ASI_FEAT, advancementSlots, isStyleChoice, scoresBeforeSlot, type Advancement } from '../rules/advancement';
+import { ASI_FEAT, advancementSlots, featById, isStyleChoice, scoresBeforeSlot, type Advancement } from '../rules/advancement';
 import { bonusesOf } from '../rules/backgrounds';
 import { masteryOptions } from '../rules/mastery';
-import { needsSubclass, spellLimits, type SavedCharacter } from '../rules/builder';
+import { backgroundPattern, needsSubclass, spellLimits, type SavedCharacter } from '../rules/builder';
 import { invocationSlots } from '../rules/invocations';
-import { packExperimental } from '../rules/subclasses';
+import { genderVisible, packExperimental } from '../rules/subclasses';
+import { pickCulture } from '../ui/lineageLook';
+import type { SubclassDef } from '../data/types';
 import { classSpellList } from '../rules/spellList';
 import type { CharacterSheet } from '../rules/stats';
 import data from '../../data/onerilen-baslangic.json';
+import cokSinif from '../../data/cok-sinif.json';
 
 interface KitDef { zirh: string; kalkan: boolean; silahlar: string[] }
 const KITS = data.siniflar as Record<string, KitDef>;
 const SPELL_PRIO = data.buyuOnceligi as Record<string, string[]>;
+/** ARAYUZ-SADE-2: soyu isteğe bağlı türde önerilen kültür, Fighting Style önerisi, Human Versatile öneri sırası (veride). */
+const KULTUR = data.kultur as unknown as Record<string, string>;
+const STIL = data.stil as unknown as Record<string, string[]>;
+const TUR_FEAT = data.turFeat.sira as string[];
+/** ARAYUZ-SADE-2: normal/APK modunun geçmiş önerisi kuralı (Serüven modu ileride kendi kuralını `seruven` anahtarıyla ekler). */
+const GECMIS = data.modlar.normal.gecmis as { adaylar: string[]; varsayilan: string };
+const ANA_YETENEK = cokSinif.siniflar as unknown as Record<string, { anaYetenek: { hepsi?: string[]; biri?: string[] } }>;
 
 export interface RecommendedKit { armorName: string; shield: boolean; weapons: Array<{ name: string }> }
 
@@ -104,10 +114,80 @@ function withSpells(c: SavedCharacter): SavedCharacter {
   return { ...c, sheet };
 }
 
-/** Soyu zorunlu türde ilk soy (soyu isteğe bağlı türlerde boş kalır: oyundaki varsayılan değişmez). */
+/**
+ * Soyu zorunlu türde ilk soy; soyu isteğe bağlı türde (Human kültürü) verideki öneri (`onerilen-baslangic.json` `kultur`;
+ * ARAYUZ-SADE-2: kültür isteğe bağlı kalır, yalnız ön seçim).
+ */
 function defaultLineage(raceId: string): string | undefined {
   const r = races.find((x) => x.id === raceId);
-  return r && !r.lineageOptional ? r.lineages?.[0]?.id : undefined;
+  if (!r) return undefined;
+  if (!r.lineageOptional) return r.lineages?.[0]?.id;
+  const k = KULTUR[raceId];
+  return k && r.lineages?.some((l) => l.id === k) ? k : undefined;
+}
+
+/** Önerilen soy bu sayfaya yazılır (yalnız soy boşken; Human'da kültürün ten tonuyla, `pickCulture`). */
+function withLineage(s: CharacterSheet): CharacterSheet {
+  if (s.lineageId) return s;
+  const id = defaultLineage(s.raceId);
+  if (!id) return s;
+  return s.raceId === 'human' ? { ...s, ...pickCulture(s, id) } : { ...s, lineageId: id };
+}
+
+/**
+ * ARAYUZ-SADE-2 (kullanıcı kararı 2026-11-29; yalnız normal/APK modu): sınıfa önerilen geçmiş. Veri `modlar.normal.gecmis`:
+ * adaylardan sınıfın ana yeteneklerini (`data/cok-sinif.json` `anaYetenek`) en çok içeren; eşitlikte Magic Initiate listesi
+ * sınıfın kendisi olan, sonra üç yeteneğin sınıf öncelik sırası toplamı en küçük olan, sonra aday sırası; hiçbiri ana yetenek
+ * içermiyorsa varsayılan (Asker). Sonuç: Cleric Acolyte, Wizard Sage, Rogue Criminal, Bard/Sorcerer/Warlock Acolyte, Druid Sage,
+ * diğerleri Asker.
+ */
+export function recommendedBackground(classId: string): string {
+  const a = ANA_YETENEK[classId]?.anaYetenek;
+  const prim = [...(a?.hepsi ?? []), ...(a?.biri ?? [])];
+  const order = getClass(classId).abilityPriority;
+  const best = GECMIS.adaylar
+    .flatMap((id, i) => {
+      const b = backgroundById(id);
+      if (!b) return [];
+      const hit = b.abilities.filter((x) => prim.includes(x)).length;
+      const mi = b.feat === 'magic-initiate' && b.featList === classId ? 0 : 1;
+      const rank = b.abilities.reduce((n, x) => n + Math.max(0, order.indexOf(x)), 0);
+      return hit > 0 ? [{ id, i, hit, mi, rank }] : [];
+    })
+    .sort((x, y) => y.hit - x.hit || x.mi - y.mi || x.rank - y.rank || x.i - y.i)[0];
+  return best?.id ?? GECMIS.varsayilan;
+}
+
+/** Geçmiş boş ya da bu sınıfın önerisi mi (kullanıcı dokunmamış). */
+export const isAutoBackground = (c: SavedCharacter): boolean => !c.sheet.backgroundId || c.sheet.backgroundId === recommendedBackground(c.sheet.classId);
+
+/**
+ * ARAYUZ-SADE-2: geçmişin Magic Initiate'i (Acolyte, Sage) eksikse önerilir: listenin öncelik sırasından (`buyuOnceligi`)
+ * 2 cantrip ve 1 büyü, sınıfın kendi büyülerinden farklıları önce; yetenek sınıfın büyü yeteneği (INT/WIS/CHA ise). Var olan
+ * eksiksiz seçime dokunulmaz.
+ */
+function withMagicInitiate(c: SavedCharacter): SavedCharacter {
+  const mi = magicInitiateOf(c.sheet);
+  if (!mi || (mi.cantrips.length >= 2 && mi.spell)) return c;
+  const opt = magicInitiateOptions(mi.list);
+  const prio = SPELL_PRIO[mi.list] ?? [];
+  const own = new Set(c.sheet.spellNames ?? []);
+  const rank = (n: string) => (own.has(n) ? 2000 : 0) + (prio.indexOf(n) < 0 ? 1000 : prio.indexOf(n));
+  const sorted = (xs: string[]) => xs.map((x, i) => ({ x, i })).sort((a, b) => rank(a.x) - rank(b.x) || a.i - b.i).map((v) => v.x);
+  const cantrips = mi.cantrips.length >= 2 ? mi.cantrips : sorted(opt.cantrips).slice(0, 2);
+  const spell = mi.spell ?? sorted(opt.spells)[0];
+  if (cantrips.length < 2 || !spell) return c;
+  const ab = getClass(c.sheet.classId).casting?.ability;
+  const ability = ab === 'int' || ab === 'wis' || ab === 'cha' ? ab : undefined;
+  return { ...c, sheet: { ...c.sheet, magicInitiate: { ...(c.sheet.magicInitiate ?? {}), [mi.list]: { cantrips, spell, ...(ability ? { ability } : {}) } } } };
+}
+
+/** Geçmiş yeni sınıfa göre önerilene çevrilir (dokunulmamışsa); bonus, çakışan beceri ve Magic Initiate buna göre. */
+function withRecommendedBackground(before: SavedCharacter, c: SavedCharacter): SavedCharacter {
+  if (!isAutoBackground(before)) return c;
+  const id = recommendedBackground(c.sheet.classId);
+  if (id === c.sheet.backgroundId) return withMagicInitiate(c);
+  return withMagicInitiate(reSuggestAfterBackground(c, { ...c, sheet: { ...c.sheet, backgroundId: id } }));
 }
 
 /**
@@ -119,7 +199,7 @@ export function withClassChoices(c: SavedCharacter): SavedCharacter {
   let s = c.sheet;
   if (needsSubclass(s) && !s.subclassId) {
     // Görev AS2: önce sınıfın varsayılanı (data/alt-sinif-gorunum.json `varsayilan`), yoksa ilk tam çalışan paket alt sınıfı.
-    const sub = defaultSubclass(s.classId) ?? subclassesOf(s.classId).find((x) => !x.ev && !packExperimental(x))?.id;
+    const sub = recommendedSubclassId(s);
     if (sub) s = { ...s, subclassId: sub };
   }
   const mm = classKit(s.classId, s.level, s.subclassId).metamagic;
@@ -176,11 +256,18 @@ export function withSuggestions(c0: SavedCharacter): SavedCharacter {
   const next: SavedCharacter = {
     ...c,
     classSkills: c.classSkills.length ? c.classSkills : recommendedSkills(s.classId, s.level, s.subclassId, backgroundSkills(s)),
-    sheet: { ...s, name: s.name || suggestedName(c.id), lineageId: s.lineageId ?? defaultLineage(s.raceId),
+    sheet: { ...withLineage(s), name: s.name || suggestedName(c.id),
       backgroundBonuses: Object.keys(s.backgroundBonuses ?? {}).length ? s.backgroundBonuses : recommendedBonuses(s.classId, bg) },
   };
   const kitted = isAutoKit(next) ? withKit(next) : next;
-  return withSpells({ ...kitted, sheet: withRecommendedAsi(kitted.sheet) });
+  // ARAYUZ-SADE-2: geçmiş sınıfa göre (Asker varsayılanı dokunulmamış sayılır), büyüler ondan sonra (Magic Initiate çakışmasın).
+  const bgDone = withRecommendedBackground({ ...kitted, sheet: { ...kitted.sheet, backgroundId: kitted.sheet.backgroundId === 'soldier' ? undefined : kitted.sheet.backgroundId } }, kitted);
+  // Yeni karakterin bonusu (`newCharacter`: Asker + Fighter sırası) geçmiş değişince ya da geçmişe uymuyorsa önerilene çevrilir.
+  const fits = ['2-1', '1-1-1'].includes(backgroundPattern(bonusesOf(bgDone.sheet)));
+  const withBg = bgDone.sheet.backgroundId !== kitted.sheet.backgroundId || !fits
+    ? withMagicInitiate({ ...bgDone, sheet: { ...bgDone.sheet, backgroundBonuses: recommendedBonuses(s.classId, backgroundById(bgDone.sheet.backgroundId)) } })
+    : bgDone;
+  return withMagicInitiate(withSpells({ ...withBg, sheet: withRecommendedAsi(withBg.sheet) }));
 }
 
 /** Sınıf değişti: dokunulmamış öneriler yeni sınıfa göre yenilenir; kullanıcının seçimleri ve geri gelen taslak ezilmez. */
@@ -195,6 +282,8 @@ export function reSuggestAfterClassSwitch(before: SavedCharacter, after: SavedCh
   }
   if (isAutoKit(before)) c = withKit(c);
   if (isAutoSpells(before) && (c.sheet.spellNames ?? []).length === 0) c = withSpells(c);
+  // ARAYUZ-SADE-2: dokunulmamış geçmiş yeni sınıfın önerisine geçer (bonus, beceri çakışması ve Magic Initiate ona göre).
+  c = withRecommendedBackground(before, c);
   return { ...c, sheet: withRecommendedAsi(c.sheet) };
 }
 
@@ -208,7 +297,10 @@ export function reSuggestAfterBackground(before: SavedCharacter, after: SavedCha
     const kept = c.classSkills.filter((k) => !bgSkills.includes(k));
     c = { ...c, classSkills: auto ? recommendedSkills(c.sheet.classId, c.sheet.level, c.sheet.subclassId, bgSkills) : kept };
   }
-  return c;
+  // ARAYUZ-SADE-2: yeni geçmişin Magic Initiate seçimleri ve türün ek köken feat'i (geçmişin feat'iyle çakışmasın).
+  const m = withMagicInitiate(c);
+  const sf = withSpeciesFeat(m.sheet);
+  return sf === m.sheet ? m : { ...m, sheet: sf };
 }
 
 /** Şu anki sınıf listesi içinde mi (güvenlik). */
@@ -229,12 +321,39 @@ export function recommendedAsi(sheet: CharacterSheet, level: number, list: Advan
 /** Yeni karakterde seviye çıkınca: boş yetenek artışı yuvalarına önerilen +2 yazılır (var olan seçimlere dokunulmaz). */
 export function withRecommendedAsi(sheet: CharacterSheet): CharacterSheet {
   let list = sheet.advancements ?? [];
+  const styles = (STIL[sheet.classId] ?? []).filter((id) => Array.isArray(STIL[sheet.classId]) && isStyleChoice(id));
   for (const slot of advancementSlots(sheet.classId, sheet.level, sheet.subclassId)) {
+    // ARAYUZ-SADE-2: boş Fighting Style yuvasına verideki sıradan henüz alınmamış ilki (`onerilen-baslangic.json` `stil`).
+    if (slot.kind === 'style') {
+      const next = styles.find((id) => !list.some((a) => a.featId === id));
+      if (next && !list.some((a) => a.level === slot.level && isStyleChoice(a.featId))) list = [...list, { level: slot.level, featId: next }];
+      continue;
+    }
     if (slot.kind !== 'asi' || list.some((a) => a.level === slot.level && !isStyleChoice(a.featId))) continue;
     const next = recommendedAsi(sheet, slot.level, list);
     if (next) list = [...list, next];
   }
-  return list === (sheet.advancements ?? []) ? sheet : { ...sheet, advancements: list };
+  const out = withSpeciesFeat(sheet);
+  return list === (sheet.advancements ?? []) ? out : { ...out, advancements: list };
+}
+
+/**
+ * ARAYUZ-SADE-2: türün ek köken feat'i (Human Versatile) boşsa verideki sıradan (`turFeat.sira`) geçmişin feat'iyle aynı
+ * olmayan ilki; önerilen feat geçmiş değişince geçmişin feat'iyle çakışırsa yenisine geçer (kullanıcı seçimi korunur).
+ */
+export function withSpeciesFeat(sheet: CharacterSheet): CharacterSheet {
+  if (!races.find((r) => r.id === sheet.raceId)?.originFeat) return sheet;
+  const origin = originFeatOf(sheet);
+  const cur = sheet.speciesFeat?.split('@')[0];
+  if (cur && !(cur === origin && TUR_FEAT.includes(cur))) return sheet;
+  const pick = TUR_FEAT.find((id) => id !== origin && featById(id)?.category === 'Origin');
+  return pick && pick !== sheet.speciesFeat ? { ...sheet, speciesFeat: pick } : sheet;
+}
+
+/** ARAYUZ-SADE-2: tür değişti (yeni karakter oturumu): önerilen soy/kültür ve türün ek köken feat'i. */
+export function reSuggestAfterRace(c: SavedCharacter): SavedCharacter {
+  const s = withSpeciesFeat(withLineage(c.sheet));
+  return s === c.sheet ? c : { ...c, sheet: s };
 }
 
 /** Seviye değişti (yeni karakter oturumu): dokunulmamış büyü ve yetenek artışı önerileri yeni seviyeye göre yenilenir. */
@@ -253,7 +372,17 @@ const ALL_PARTS: Exclude<RecoPart, 'all'>[] = ['bonuses', 'class', 'skills', 'ki
 /** Önerilen alt sınıf kimliği (yalnız alt sınıf gereken seviyede; `withClassChoices` ile aynı seçim). */
 export function recommendedSubclassId(sheet: CharacterSheet): string | undefined {
   if (!needsSubclass(sheet)) return undefined;
-  return defaultSubclass(sheet.classId) ?? subclassesOf(sheet.classId).find((x) => !x.ev && !packExperimental(x))?.id;
+  return pickSubclass(defaultSubclass(sheet.classId), subclassesOf(sheet.classId).filter((x) => genderVisible(x, sheet)));
+}
+
+/**
+ * Önerilen alt sınıf seçimi: sınıfın varsayılanı (dış paket), yoksa ilk tam çalışan paket alt sınıfı; ARAYUZ-SADE-2 (kullanıcı
+ * kararı 2026-11-29): o da yoksa (`icerik/` yok: mobil/APK) sınıfın imza alt sınıfı (ev kuralı, AS2'den beri her zaman
+ * seçilebilir; Karadul gibi özellik değiştiren ev alt sınıfı değil), cinsiyet kuralına uyan liste içinden.
+ */
+export function pickSubclass(def: string | undefined, list: SubclassDef[]): string | undefined {
+  // İmza alt sınıfları `evKurali` taşır (Birlik Manastırı'nda null); Karadul Çemberi gibi özellik değiştiren ev alt sınıfı önerilmez.
+  return def ?? list.find((x) => !x.ev && !packExperimental(x))?.id ?? list.find((x) => x.ev && x.evKurali !== undefined && !x.replaces?.length)?.id;
 }
 
 /** Etiket için öneri kümeleri: etiket, seçili öğe bu kümelerdeyse gösterilir (oyuncu çıkarınca kalanlarda sürer, kendi eklediğinde yok). */

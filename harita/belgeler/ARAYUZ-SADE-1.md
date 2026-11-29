@@ -1,6 +1,6 @@
 # ARAYUZ-SADE-1: arayüz sadeleştirme denetimi ve öneri planı
 
-Durum: **yalnız denetim ve öneri, kod değişikliği yok.** Kural sürümü, kayıt sürümü, kimlikler ve mekanik değişmez; hiçbir seçenek kaldırılmaz (SD3 ilkesi: katla, ertele, varsayılan yap).
+Durum: denetim ve öneri. **İlk paket ARAYUZ-SADE-2 ile uygulandı (2026-11-29; §12).** Kural sürümü, kayıt sürümü, kimlikler ve mekanik değişmez; hiçbir seçenek kaldırılmaz (SD3 ilkesi: katla, ertele, varsayılan yap).
 
 Hedef cümle: **"İlk karakterimi 2 dakikada kurabilmeliyim."**
 
@@ -225,3 +225,24 @@ Açık karar soruları (uygulamadan önce kullanıcıya):
 3. S6: sınıfa göre geçmiş eşlemesi (önerilen tablo yukarıda) uygun mu?
 4. K5: karakter kâğıdında beceri adları arayüz dilinde mi?
 5. S3: "Yeni karakter" doğrudan hızlı kuru mu açsın, yoksa iki düğme mi ("Hızlı kur" + "Ayrıntılı")?
+
+## 12. Uygulama durumu (ARAYUZ-SADE-2, 2026-11-29)
+
+Kararlar: 1 evet (imza yedeği), 2 son adımda katlar, 3 sınıfa göre geçmiş (yalnız normal mod, `modlar.normal.gecmis`), 4 kâğıtta arayüz
+dili (karakter kâğıdı sonraki pakette), 5 Hızlı kur doğrudan. Ayrıntı `DECISIONS.md` ARAYUZ-SADE-2.
+
+| Öneri | Durum |
+|---|---|
+| S1 her adımda Kaydet | yapıldı |
+| S2 son üç adım tek adım (Hikâye, Alignment katları; zar son adımda) | yapıldı: büyüsüz 6, büyücü 7 adım |
+| S3 Hızlı kur | yapıldı: ana menüden kayda 3 tık (değiştirmeden), tür + sınıf ile 5 tık; 27 denetim, 601 px ([görüntü](../../docs/arayuz-sade/sade2-hizli-kur.webp)) |
+| S4 Human kültürü + not/uyarı çelişkisi | yapıldı |
+| S5 Fighting Style, Versatile | yapıldı |
+| S6 geçmiş önerisi (+ Magic Initiate seçimleri) | yapıldı |
+| S7 Fighter kiti | yapıldı (Javelin) |
+| S8 imza alt sınıf yedeği | yapıldı (Karadul önerilmez; erkek Druid, kadın Fighter'da boş kalır) |
+| S9 çoklu sınıf katı | yapıldı |
+| S11 başlık tekrarları | kısmen: köken feat'i satırı, Hikâye iç başlığı, son adımda yan panel; "Kimlik" alt başlığı kaldı (Tür/Sınıf ile paralel) |
+| S14 Hikâye alanları | yapıldı (yalnız sihirbazda; Notları düzenle aynen) |
+| S10, S12, S13, S15 | sonraki sihirbaz paketi |
+| K1–K5, R1, O1–O4, A1–A2, B1–B4 | dokunulmadı (sonraki paketler) |
