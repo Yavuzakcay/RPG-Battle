@@ -9,6 +9,7 @@ import { adjacent3D, k73bOn } from './adjacency';
 import { globalRule } from './ruleControl';
 import { controlConditions, isPossessedBody, POSSESS_FLOOR, possessorDisabled } from './possessionCore';
 import { mountSkipsTurn } from './binekMb2';
+import { mindJumperOf, zihinHitTarget } from './zihinCore';
 import type { BattleEvent, BattleState, Combatant, CommandContext } from './types';
 
 export interface Failure {
@@ -103,7 +104,9 @@ export function winnerOf(state: BattleState): 'party' | 'enemies' | null {
   // Uyuyan ejderha: uyanık düşmanlar yenilince parti kazanır (ejderha uyurken sıvışılır). Çağrılmış yaratıklar
   // (Görev R3) tarafı ayakta tutmaz. Uyuyan grup üyesi (Görev S4) ayakta sayılır: uyanabilir.
   const alive = (side: 'party' | 'enemies') =>
-    Object.values(state.combatants).some((c) => (c.allegiance?.side ?? c.side) === side && !c.civilian && !c.summon && (!c.offFloor || c.offFloor === POSSESS_FLOOR) && !isPossessedBody(c) && !(c.asleep && !c.group) && (c.hp > 0 || c.regenPending)
+    Object.values(state.combatants).some((c) => (c.allegiance?.side ?? c.side) === side && !c.civilian && !c.summon && (!c.offFloor || c.offFloor === POSSESS_FLOOR) && !isPossessedBody(c)
+      // Görev ZIHIN-ATLAMA-1 (116): zihninde bir zihin atlayan olan konak tarafını ayakta tutmaz (ele geçirilmiş beden gibi).
+      && !mindJumperOf(state, c) && !(c.asleep && !c.group) && (c.hp > 0 || c.regenPending)
       // KARAR101 (101+, SRD Knocking Out): bayıltılan (1 HP, Unconscious) yenilmiş sayılır (SRD savaş sonunu tanımlamıyor; karar).
       && !c.knockedOut);
   const objective = state.map?.objective;
@@ -224,7 +227,10 @@ export function withinFiveFt(state: BattleState, a: Combatant, b: Combatant, mel
  * Protection from Energy, Gaseous Form). Hasar ayarlamanın tek yolu (`adjustDamage` çağıranlar).
  */
 const SEALED_IMMUNE = ['acid', 'bludgeoning', 'cold', 'fire', 'force', 'lightning', 'necrotic', 'piercing', 'poison', 'psychic', 'radiant', 'slashing', 'thunder'];
-export function damageProfile(t: Combatant): { resistances: string[]; immunities: string[]; vulnerabilities: string[]; absorb?: string[]; srdOrder?: boolean } {
+export function damageProfile(t: Combatant): { resistances: string[]; immunities: string[]; vulnerabilities: string[]; absorb?: string[]; srdOrder?: boolean; immuneAll?: boolean } {
+  // Görev ZIHIN-ATLAMA-1 (sürüm 116): boş beden (zihni konakta) her hasara bağışık; yalnız isabetli saldırının hasarı geçer
+  // (saldırı çözücüsünün isabet kapsamı, `zihinCore.ts`).
+  if (t.zihin?.konak && zihinHitTarget() !== t.id) return { resistances: t.resistances, immunities: [...SEALED_IMMUNE], vulnerabilities: [], immuneAll: true };
   // GENEL96 (sürüm 96+, `srd96` işareti; SRD 5.2.1 s. 186 Petrified "Resist Damage. You have Resistance to all damage").
   const stone = t.srd96 && t.conditions.includes('Petrified') ? SEALED_IMMUNE : [];
   const extra = [...(t.effects ?? []).flatMap((e) => e.resist ?? []), ...(t.auraResist ?? []), ...stone];

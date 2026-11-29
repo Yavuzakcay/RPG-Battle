@@ -882,6 +882,12 @@ export interface Combatant {
   floorPos?: Offset;
   /** Kuyruk K64a (sürüm 48): ele geçirdiği bedenin kimliği (bu savaşçı `offFloor: 'beden'`; hedef alınmaz, sırada atlanır). */
   possessing?: string;
+  /**
+   * Görev ZIHIN-ATLAMA-1 (sürüm 116; `zihinAtlama.ts`): zihin atlayanın durumu. `konak`: zihninin içinde olduğu yaratık (bu
+   * savaşçının bedeni boş: haritada kalır, hedef alınır, sırası atlanmaz; yalnız isabetli saldırı hasar verir). `pencere`: kendi
+   * turunda konak `move`/`attack` ile oynayabilir. `zincir`: bu turun atlama denemeleri (`n`) ve kesildi mi (`kirik`).
+   */
+  zihin?: { konak?: string; pencere?: boolean; zincir?: { round: number; n: number; kirik: boolean } };
   /** Kuyruk K64a: bu savaşçıyı bir daha ele geçiremeyecek olanlar (savaş sonuna dek; SRD 24 saat). */
   possessionImmune?: string[];
   /** Kuyruk 18 H3: Countercharm verebilecek (30 ft, tepkisi hazır) Bard'ın kimliği (reducer `syncAuras` yazar). */
@@ -1826,6 +1832,8 @@ export type Command =
   | { type: 'steady_aim'; actorId: string }
   /** Kuyruk K64a: ele geçiren bedeni bırakır (bonus eylem; aktör beden ya da ele geçiren). Game Master `gm: true` ile eylemsiz bitirir. */
   | { type: 'possession_leave'; actorId: string; gm?: boolean }
+  /** Görev ZIHIN-ATLAMA-1 (sürüm 116): sıradaki düşmanın zihnine atlama denemesi (eylemsiz; boss profili `zihinAtlama`). */
+  | { type: 'mind_jump'; actorId: string }
   /** Görev F: Horde Breaker (Hunter's Prey): bu tur saldırılan yaratığın 5 ft yakınındaki başka bir yaratığa aynı silahla ek saldırı. */
   | { type: 'horde_breaker'; actorId: string; targetId: string; option: AttackOption }
   /** Yalnızca haritasız savaş: soyut yükseklik değiştirme (çıkarken tırmanma kontrolü). */
@@ -2546,6 +2554,15 @@ export type BattleEvent =
   | { type: 'possession_ended'; possessorId: string; hostId: string; reason: 'hp0' | 'leave' | 'dispel' | 'gone' | 'gm'; to: Offset | null; label: string }
   /** Kuyruk K64a: ele geçirme save'i başarılı (bağışıklık). */
   | { type: 'possession_resisted'; possessorId: string; hostId: string; label: string }
+  /**
+   * Görev ZIHIN-ATLAMA-1 (sürüm 116): zihin atlama denemesi (önce hedefin `save_resolved`'ı). Başarılı: zihin `targetId`'ye geçer
+   * (önceki konak serbest), konağın Attack eylemi ve hareketi tazelenir (pencere). Başarısız: zincir kesilir, zihin yerinde kalır.
+   */
+  | { type: 'mind_jump'; jumperId: string; fromId: string | null; targetId: string; success: boolean; round: number; label: string }
+  /** Görev ZIHIN-ATLAMA-1: zihin atlayanın turu başladı, zihni konakta: konağın Attack eylemi ve hareketi tazelenir. */
+  | { type: 'mind_window'; jumperId: string; hostId: string }
+  /** Görev ZIHIN-ATLAMA-1: zihin kendi bedenine döndü (konak 0 HP/ayrıldı ya da zihin atlayanın bedeni düştü). */
+  | { type: 'mind_returned'; jumperId: string; hostId: string; reason: 'hp0' | 'gone' | 'down' }
   | { type: 'teleported'; actorId: string; from: Offset; to: Offset; label: string; /** Kuyruk 19: harcanan hareket (altıgen) ve Tree Stride işareti. */ cost?: number; stride?: boolean }
   /** Görev S1: bitkinlik seviyesi değişti (6'da ölür). */
   | { type: 'exhaustion_changed'; targetId: string; level: number; reason: string }

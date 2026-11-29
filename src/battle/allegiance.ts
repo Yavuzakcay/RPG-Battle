@@ -10,6 +10,7 @@
  */
 import { globalRule } from './ruleControl';
 import { activePossession } from './possessionCore';
+import { mindJumperOf } from './zihinCore';
 import type { BattleState, Combatant, Side } from './types';
 
 /** Yaratığın asıl tarafı (yönetiliyorsa yönetilmeden önceki). */
@@ -24,7 +25,10 @@ export function syncAllegiance(state: BattleState): BattleState {
     const poss = possOn && c.hp > 0 && c.life !== 'dead' ? activePossession(c) : undefined;
     const dom = poss ?? (c.hp > 0 && c.life !== 'dead' ? c.effects?.find((e) => e.dominate) : undefined);
     const src = dom ? state.combatants[dom.sourceId] : undefined;
-    const want = (poss || on) && dom && src && src.hp > 0 && homeSide(src) !== homeSide(c) ? src : undefined;
+    // Görev ZIHIN-ATLAMA-1 (116): zihninde zihin atlayan olan konak onun tarafına geçer (ele geçirmeden ve Dominate'ten baskın).
+    const mind = c.hp > 0 && c.life !== 'dead' ? mindJumperOf(state, c) : undefined;
+    const want = mind && homeSide(mind) !== homeSide(c) ? mind
+      : (poss || on) && dom && src && src.hp > 0 && homeSide(src) !== homeSide(c) ? src : undefined;
     if (want && (!c.allegiance || c.side !== want.side || c.ownerId !== want.ownerId)) {
       const home = c.allegiance ?? { side: c.side, ownerId: c.ownerId };
       next = { ...next, combatants: { ...next.combatants, [c.id]: { ...(next.combatants[c.id] as Combatant), allegiance: home, side: want.side, ownerId: want.ownerId } } };

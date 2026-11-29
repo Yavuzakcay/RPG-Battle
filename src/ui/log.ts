@@ -466,6 +466,12 @@ export function describeEvent(event: BattleEvent, state: BattleState): string {
       return L.possessionEnded(n(event.hostId), n(event.possessorId), event.reason);
     case 'possession_resisted':
       return L.possessionResisted(n(event.hostId), n(event.possessorId));
+    case 'mind_jump':
+      return L.mindJump(n(event.jumperId), n(event.targetId), event.success);
+    case 'mind_window':
+      return L.mindWindow(n(event.jumperId), n(event.hostId));
+    case 'mind_returned':
+      return L.mindReturned(n(event.jumperId), n(event.hostId), event.reason);
     case 'battle_finished':
       return event.retreat ? L.finishedRetreat(event.winner === 'party') : L.finished(event.winner === 'party');
     case 'dragon_woke':

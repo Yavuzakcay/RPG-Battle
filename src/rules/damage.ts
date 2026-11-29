@@ -10,6 +10,8 @@ export interface DamageProfile {
   srdOrder?: boolean;
   /** Görev KATALOG-GUC-TAM D: türe sabit azaltma (Çatlak Element Taşı −3; en az 0), direnç/zayıflıktan sonra. */
   flat?: Record<string, number>;
+  /** Görev ZIHIN-ATLAMA-1: her hasara (türsüz dahil) bağışık (boş beden; `zihinCore.ts`). */
+  immuneAll?: boolean;
 }
 
 /** Kuyruk 19: `absorbed` (Fire/Lightning/Acid Absorption): hasar yerine o kadar HP (miktar eksi). */
@@ -24,6 +26,7 @@ export function adjustDamage(
   type: string | undefined,
   profile: DamageProfile,
 ): { amount: number; note: DamageNote } {
+  if (profile.immuneAll && amount > 0) return { amount: 0, note: 'immune' };
   const t = (type ?? '').trim().toLowerCase();
   if (t === '') return { amount, note: null };
   if (has(profile.absorb, t)) return { amount: -amount, note: 'absorbed' };

@@ -2,6 +2,49 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ZIHIN-ATLAMA-1: zincirli zihin atlama, boss profili `zihinAtlama` (2026-11-30; kural sürümü 116, kayıt sürümü 31)
+
+Mekanik donması bu iş için bilerek bozuldu (kullanıcı onayı). Kaynak: BOSS-MORA-ZIHIN-ATLAMA-İNCELEME raporu; Anka yok. Alan genel:
+boss adına kod yok, her kâğıt düşman profiliyle kullanır. YZ, arayüz ve ölçüm ZIHIN-ATLAMA-2'de.
+
+- **Numara:** 115 ALEV-YAYILMA'nın (birlesik'e birleşti), bu iş 116 (`src/battle/zihinSurum.ts` `ZIHIN_VERSION`). Kayıt sürümü 30 → 31
+  (`mind_jump`, `mind_window`, `mind_returned`; 3–30 yüklenir).
+- **K64a ele geçirme kullanılmadı:** o yol canavar kaydı ister, ele geçireni haritadan kaldırır (`offFloor`), konağa ele geçirenin
+  saldırılarını verir ve bırakınca bağışıklık verir; bu kuralın dördü de tersi. Ortak olan tek şey taraf değişimi (`syncAllegiance`'a
+  "zihninde zihin atlayan olan konak" eklendi, ele geçirme ve Dominate'ten baskın) ve konağın kendi turundaki komut listesi (`BODY_COMMANDS`).
+- **Komut modeli (elle sürülebilir):** `mind_jump` eylemsiz, yalnız zihin atlayanın kendi turunda. Hedef: zihnin bulunduğu yaratıktan
+  (konak ya da kendi bedeni) sonra başlangıç sırasında ilk düşman, dolanır. Save `save_resolved` (standart yol: Bless, aura, LR dahil).
+  Başarılı atlamada konağa **pencere** açılır: hareket sıfırlanır, eylem tazelenir (Extra Attack dahil), bonus eylem kapalı, tepki olduğu gibi.
+  Zihin atlayanın turunda konak yalnız `move`, `attack`, `monster_attack`, `multiattack` verir ve yalnız asıl tarafındaki yaratıklara
+  saldırır (`zihinGate`). "Önce yürü, sonra saldır" sırası zorlanmaz; vuramazsa pencere kapanır (sonraki atlama ya da tur sonu).
+- **Zincir:** tur başına en çok `tavan` deneme (başarılı + başarısız; varsayılan 12, veri 1–50). Başarılı save zinciri o tur keser, zihin
+  olduğu yerde kalır (ilk denemede bedeni hiç boşalmaz). Önceki konak serbest kalır, bağışıklık yok, sıra dolandıkça yeniden atlanabilir.
+- **Atlananlar:** zihin atlayanla aynı asıl taraf, masum, ölü/0 HP, hedef alınamayan (başka kat, Ethereal, yutulmuş), dokunulamaz çağrı,
+  `possessionImmune`'unda bu zihin atlayan olan, herhangi bir büyücünün Protection from Evil and Good hedefi (tür ayrımı yok), K64a ile
+  ele geçirilmiş/ele geçiren, başka bir zihin atlayanın konağı, şu anki konak.
+- **Konağın kendi sırası:** zihin atlayanı yöneten oynar (taraf değişti), yalnız saldırı ve hareket komutları. Konak tarafını ayakta tutmaz
+  (`winnerOf`; partinin son ayaktaki üyesi konaksa savaş biter). ⚠ Konağın kendi turunda yeni zincir başlatılmaz (yalnız zihin atlayanın turunda).
+- **Zihin atlayanın turu:** zihni konaktaysa tur başında `mind_window` (konağın Attack eylemi + hareketi tazelenir), konaktan vurur, sonra
+  yeni zincir dener. Kendi bedeninde ise normal tur; atlamadan önce kendi saldırısını yapması zorlanmaz (önce atlarsa saldırısını kaybeder).
+- **Boş beden:** haritada kalır, hedef alınır, sırası atlanmaz; yalnız `mind_jump` ve `end_turn`; tepki yok (`canReact`), efsanevi eylem
+  yok (`legendaryEvents`). Her hasara bağışık: `damageProfile` `immuneAll` (türsüz hasar dahil; `adjustDamage`). Yalnız isabetli saldırının
+  hasarı geçer: dört saldırı çözücüsü (silah `weaponAttackEvents`, canavar saldırısı, büyü saldırısı, güç takip saldırısı) isabet hasarını
+  ve isabet tepkilerini hesaplarken isabet kapsamında (`zihinCore.ts` `zihinHitBegin/End`, eşzamanlı; `execute` dış çağrısında sıfırlanır).
+  ⚠ Kapsam hedefe bağlı: aynı çözücünün içinde aynı hedefe giden isabet ekleri (Sneak Attack, smite, Hex, patlayan zar) geçer; Acid Arrow
+  ıskada yarı hasarı geçmez (isabet değil).
+- **Cübbe kaçınması:** boş bedene her isabette bedenin `bos.kacinma.yetenek` save'i (DC veride), isabet tepkisi kancası (`registerAllyHit`):
+  tepki ve kaynak harcamaz, başarıda isabet hasarsız ıskaya döner. **Veri profil alanında, eşyaya `esya` ile bağlı:** `esya: robe-of-the-blindspot`
+  kaçınmayı yalnız cübbe bedendeyken (eşyanın `item:<kimlik>` etkisi; `srdK19` kapalıysa eşya etkileri olmadığından kaçınma da yok) çalıştırır.
+  Eşya kaydına (`paket.s113`) konmadı: ek paket ilkellerinde "boş beden" kavramı yok, eşya bir boss mekaniğini bilmesin; kural genel kalır.
+  ⚠ Standart save yolu olduğundan Legendary Resistance kaçınma save'inde de kullanılabilir (karar ZIHIN-ATLAMA-2 ölçümünde).
+- **Dönüş:** konak 0 HP/öldü/haritadan ayrıldı ya da zihin atlayanın bedeni düştü (0 HP): komut sonu `zihinCleanup` → `mind_returned`, zihin
+  bedenine döner (taraf geri gelir). Gönüllü dönüş komutu yok (⚠ gerekirse ZIHIN-ATLAMA-2).
+- **Mora verisi:** `data/kagit-dusmanlar.json` `mora.sheet.bossProfili.zihinAtlama`: WIS DC 16, tavan 12, kaçınma DEX DC 16 + cübbe.
+  ⚠ Kaçınma DC'si görevde verilmedi; 16 seçildi (atlama DC'siyle aynı), ölçümle değişebilir. Anka ve diğer boss'lara dokunulmadı.
+- **Regresyon:** YZ kullanmadığı için 116'da hiçbir savaş değişmez: kâğıt boss kısa savaşları (Mora, Tarvok, Hex; tohum 7) 114 ve 116 son
+  durum imzası değişiklikten önceki ağaçla aynı; Çöl/Kale/Mağara/Orman 113 = MC3 altını ve 116 = 115 (MC3 altını 114 YZ-DUZELT'ten beri
+  yalnız 113'e dek geçerli; `src/sim/zihinAtlamaRegresyon.test.ts`).
+
 ## YUZEY-GECIS-IKI-YUZ: iki yüzlü geçiş şeridi (2026-11-29; yalnız görünüm, kural/kayıt sürümü ve motor değişmedi)
 
 - **Şema:** `gecis.seritler` değerinde `yuzler: { <tür>: <şerit> }` (`dosya`/`simetrik` yerine). Çift yine tek anahtar, 15 çiftin her biri

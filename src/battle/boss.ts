@@ -148,7 +148,8 @@ export function legendaryEvents(state: BattleState, endedId: string, rng: Rng): 
   let cur = state;
   for (const { c: b0, spec } of bosses(state)) {
     const b = cur.combatants[b0.id];
-    if (!b || b.id === endedId || !awake(b) || legendaryLeft(b, spec) <= 0) continue;
+    // Görev ZIHIN-ATLAMA-1 (116): boş beden (zihni konakta) efsanevi eylem yapmaz.
+    if (!b || b.id === endedId || !awake(b) || legendaryLeft(b, spec) <= 0 || b.zihin?.konak) continue;
     const foes = foesOf(cur, b).sort((x, y) => distance(x.pos as Offset, b.pos as Offset) - distance(y.pos as Offset, b.pos as Offset) || x.hp - y.hp);
     let done: BattleEvent[] = [];
     let used: LegendaryAction | null = null;

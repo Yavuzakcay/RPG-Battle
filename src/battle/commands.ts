@@ -106,6 +106,8 @@ import { blessingEvents, executeEldritchSmite } from './warlock';
 import { superiorInspirationEvents } from './bard';
 import { evergreenEvents, executeWildResurgence, executeWildShape, shapeCleanup } from './druid';
 import { executePossessionLeave, executeSetupWard, hallowSyncEvents, possessionCleanup, possessionCommandProblem, setupWardOf, wardTeleportEvents } from './possession';
+import { executeMindJump, zihinCleanup, zihinCommandProblem, zihinGate } from './zihinAtlama';
+import { zihinHitReset } from './zihinCore';
 import { poolCreateEvents, poolSyncEvents } from './hpPool';
 import { executeSetupSummon, executeSummonMove, summonCleanup } from './summons';
 import { carryCleanupEvents, executeSetObjectWeight } from './nesneAgirlik';
@@ -210,8 +212,16 @@ function startOfTurnEvents(c: Combatant, rng: Rng): BattleEvent[] {
   return events;
 }
 
+let execDepth = 0;
 /** Komutu çözer; komutu veren gizlenmişse ve komut onu ortaya çıkarıyorsa bunu da ekler. */
 export function execute(state: BattleState, cmd: Command, ctx: CommandContext, rng: Rng): CommandResult {
+  // Görev ZIHIN-ATLAMA-1: isabet kapsamı (`zihinCore.ts`) dış komutun başında sıfırlanır (istisnayla açık kalmışsa).
+  if (execDepth === 0) zihinHitReset();
+  execDepth++;
+  try { return executeOuter(state, cmd, ctx, rng); } finally { execDepth--; }
+}
+
+function executeOuter(state: BattleState, cmd: Command, ctx: CommandContext, rng: Rng): CommandResult {
   // Görev MC3 (kural sürümü 105): çoklu sınıflı büyücünün büyüsü kendi sınıfının DC/saldırısıyla ve (`pact`) ayrı Pact
   // havuzundan: komut gölge durumda çalışır, olaylar gerçek duruma uygulanır (`mc3.ts`). Tek sınıfta doğrudan.
   const mc = mcCastView(state, cmd);
@@ -338,6 +348,9 @@ function executeBase(state: BattleState, cmd: Command, ctx: CommandContext, rng:
   // Kuyruk K64a (sürüm 48): biten ele geçirmeler (beden 0 HP, ele geçiren yok); biçim de burada döner.
   const unpossessed = possessionCleanup(next);
   if (unpossessed.length) { next = applyEvents(next, unpossessed); events = [...events, ...unpossessed]; }
+  // Görev ZIHIN-ATLAMA-1 (116): biten zihin bağları (konak 0 HP/ayrıldı, zihin atlayanın bedeni düştü): zihin bedenine döner.
+  const minds = zihinCleanup(next);
+  if (minds.length) { next = applyEvents(next, minds); events = [...events, ...minds]; }
   // Kuyruk K64b: Hallow alanında ele geçirme ve bu türlerden gelen Charmed/Frightened bastırılır (alandan çıkınca sürer).
   const hallowed = hallowSyncEvents(next);
   if (hallowed.length) { next = applyEvents(next, hallowed); events = [...events, ...hallowed]; }
@@ -605,7 +618,10 @@ function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, r
   // Kuyruk MB2 (74+): kontrollü binek binicisinin turunda, binicinin kararıyla oynar (yalnız hareket, Dash, Disengage, Dodge).
   const ctrl = controlledGate(state, cmd, ctx, outOfTurn0);
   if (ctrl && 'error' in ctrl) return fail(ctrl.error);
-  const outOfTurn = outOfTurn0 || !!ctrl;
+  // Görev ZIHIN-ATLAMA-1 (116): zihin atlayanın turunda konağın penceresi (yalnız yürü ve kendi dostlarına saldır).
+  const zg = ctrl ? null : zihinGate(state, cmd, ctx);
+  if (zg && 'error' in zg) return fail(zg.error);
+  const outOfTurn = outOfTurn0 || !!ctrl || !!zg;
   const checked = checkActor(state, cmd.actorId, ctrl ? ctrl.ctx : ctx, cmd.type !== 'end_turn' && cmd.type !== 'rouse_dragon', outOfTurn,
     MOVE_ONLY_COMMANDS.includes(cmd.type));
   if (!checked.ok) return checked;
@@ -615,6 +631,10 @@ function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, r
   if (['move', 'jump', 'climb', 'shift_move', 'vertical_move', 'jump_down'].includes(cmd.type) && oneEconomyUsed(actor, 'move')) return fail(oneEconomyText);
   const possBlock = possessionCommandProblem(actor, cmd.type);
   if (possBlock) return fail(possBlock);
+  // Görev ZIHIN-ATLAMA-1 (116): boş beden yalnız atlar ya da turunu bitirir; kendi turundaki konak yalnız saldırır ve hareket eder.
+  const zBlock = zihinCommandProblem(state, actor, cmd.type);
+  if (zBlock) return fail(zBlock);
+  if (cmd.type === 'mind_jump') return executeMindJump(state, actor, rng);
   if (cmd.type === 'possession_leave') return executePossessionLeave(state, actor.id, false, ctx);
   if (actor.asleep && cmd.type !== 'end_turn') return fail(`${actor.name} uyuyor: turunu atlar.`);
   // Kuyruk 16 K16D: devriyedeki habersiz üye yalnızca yürür.

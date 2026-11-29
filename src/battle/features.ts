@@ -40,6 +40,7 @@ import { getEnvironment, spells, type Spell } from '../data';
 import { resolveAttack, resolveSave } from '../rules/attack';
 import { attackSources, isAutoCritical, isIncapacitated } from '../rules/conditions';
 import { adjustDamage, applyHealing, halfDamage } from '../rules/damage';
+import { zihinHitBegin, zihinHitEnd } from './zihinCore';
 import { parseDice, rollDice, rollTag, type RollMode, type Rng } from '../rules/dice';
 import { globalRule } from './ruleControl';
 import { attackEffectEvents, riderConditionEvents } from './grapple';
@@ -305,6 +306,8 @@ export function weaponAttackEvents(
   );
   // Su altında menzil ötesi ve rüzgâr duvarından geçen menzilli silah saldırısı (CILA) otomatik ıskalar.
   const result = water.autoMiss || reach.autoMiss ? { ...rolled, hit: false, critical: false, damage: null } : rolled;
+  // Görev ZIHIN-ATLAMA-1: boş bedene isabet hasarı geçer (isabet kapsamı; hasar ve isabet tepkileri bu aralıkta).
+  const zihinPrev = zihinHitBegin(target.id);
   // Görev B1: saldıranın hasar cezası (Reduce, Ray of Enfeeblement) ham hasardan düşer.
   const penalty = result.hit && result.damage ? damagePenalty(actor, result.damage.total, !option.spell, rng) : null;
   const rawDamage = penalty?.total ?? result.damage?.total ?? 0;
@@ -374,6 +377,7 @@ export function weaponAttackEvents(
     attacker: actor, target, label: option.label, total: result.total, ac: targetAc, critical: result.critical, melee, ranged: option.ranged,
     damage: adjusted.amount + bonus.extras.reduce((n, x) => n + x.applied, 0), damageType: dmgType ?? '',
   }, rng) : null;
+  zihinHitEnd(zihinPrev);
   const hit = hr ? hr.hit : result.hit;
   if (!hit) bonus = { extras: [] };
   const total = hit ? hr?.damage ?? 0 : 0;
@@ -770,6 +774,7 @@ export function executeFollowup(state: BattleState, actor: Combatant, targetId: 
     rollTag(rng, { by: actor.id }),
   );
   const raw = res.damage?.total ?? 0;
+  const zihinPrev = zihinHitBegin(target.id);
   const adj = res.hit ? adjustDamage(raw, m.damageType, profileOf(target)) : { amount: 0, note: null };
   let bonus = res.hit ? hitExtras(state, actor, target, { mode, critical: res.critical }, rng) : { extras: [] as ExtraDamage[] };
   // Hedefin isabet tepkisi (Shield, Parry, Uncanny Dodge; Görev R1): güç yakın dövüş büyü saldırısı yapar.
@@ -777,6 +782,7 @@ export function executeFollowup(state: BattleState, actor: Combatant, targetId: 
     attacker: actor, target, label: spell.name, total: res.total, ac: target.ac, critical: res.critical, melee: true, ranged: false,
     damage: adj.amount + bonus.extras.reduce((n, x) => n + x.applied, 0), damageType: m.damageType ?? '',
   }, rng) : null;
+  zihinHitEnd(zihinPrev);
   const hit = hr ? hr.hit : res.hit;
   if (!hit) bonus = { extras: [] };
   const total = hit ? hr?.damage ?? 0 : 0;

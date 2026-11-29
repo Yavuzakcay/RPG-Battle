@@ -276,6 +276,18 @@
               "en": "Cracking Seal: the nightmare veil tears"
             }
           },
+          "zihinAtlama": {
+            "dc": 16,
+            "yetenek": "wis",
+            "tavan": 12,
+            "bos": {
+              "kacinma": {
+                "yetenek": "dex",
+                "dc": 16,
+                "esya": "robe-of-the-blindspot"
+              }
+            }
+          },
           "gorsel": "mora",
           "cr": "21",
           "yz": {

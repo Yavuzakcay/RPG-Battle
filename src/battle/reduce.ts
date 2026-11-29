@@ -1691,6 +1691,25 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
       const h = state.combatants[event.hostId];
       return h ? withCombatant(state, h.id, { possessionImmune: [...new Set([...(h.possessionImmune ?? []), event.possessorId])] }) : state;
     }
+    // Görev ZIHIN-ATLAMA-1 (sürüm 116): zihin atlama. Taraf değişimi reducer sonu `syncAllegiance`'ta (konak zihin atlayanın tarafı).
+    case 'mind_jump': {
+      const j = state.combatants[event.jumperId];
+      if (!j) return state;
+      const prev = j.zihin?.zincir;
+      const zincir = { round: event.round, n: (prev && prev.round === event.round ? prev.n : 0) + 1, kirik: !event.success };
+      const next = withCombatant(state, j.id, { zihin: { ...(j.zihin ?? {}), ...(event.success ? { konak: event.targetId, pencere: true } : {}), zincir } });
+      return event.success ? mindWindow(next, event.targetId) : next;
+    }
+    case 'mind_window': {
+      const j = state.combatants[event.jumperId];
+      return j ? mindWindow(withCombatant(state, j.id, { zihin: { ...(j.zihin ?? {}), pencere: true } }), event.hostId) : state;
+    }
+    case 'mind_returned': {
+      const j = state.combatants[event.jumperId];
+      if (!j) return state;
+      const { konak: _k, pencere: _p, ...rest } = j.zihin ?? {};
+      return withCombatant(state, j.id, { zihin: Object.keys(rest).length ? rest : undefined });
+    }
     case 'battle_finished':
       return { ...state, status: 'finished', winner: event.winner };
     case 'dragon_woke':
@@ -1783,6 +1802,15 @@ function controlMount(state: BattleState, riderId: string, mountId: string): Bat
     ...(already ? {} : { ridTurn: { by: r.id, round: state.round, ...(fresh ? { hooks: true as const } : {}) } }),
     ...(fresh ? { movementUsed: 0, run: null, economy: { ...FRESH_ECONOMY, slotTurn: m.economy.slotTurn } } : {}) };
   return withCombatant({ ...state, order, turnIndex }, m.id, patch);
+}
+
+/**
+ * Görev ZIHIN-ATLAMA-1 (116): zihin atlayanın konağı bir Attack eylemi ve hareketi için tazelenir (bonus eylem yok, tepki
+ * olduğu gibi). Konağın kendi turu gelince ekonomisi yine `turn_ended`'de tazelenir.
+ */
+function mindWindow(state: BattleState, hostId: string): BattleState {
+  const h = state.combatants[hostId];
+  return h ? withCombatant(state, h.id, { movementUsed: 0, run: null, economy: { ...FRESH_ECONOMY, slotTurn: h.economy.slotTurn, reaction: h.economy.reaction, bonus: true } }) : state;
 }
 
 /** Kuyruk MB2 (74+): sırası gelen binicinin kontrollü bineği: hareketi ve ekonomisi tazelenir, bu turdaki sırası kullanılmış sayılır. */

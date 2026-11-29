@@ -36,6 +36,7 @@ import { genel96On } from './genel96Surum';
 import type { AreaShape } from '../rules/area';
 import { autoFailsStrDexSave, attackSources, isAutoCritical } from '../rules/conditions';
 import { adjustDamage, applyHealing, halfDamage } from '../rules/damage';
+import { zihinHitBegin, zihinHitEnd } from './zihinCore';
 import { formatDice, parseDice, rollD20, rollDie, rollDice, rollTag, type Rng } from '../rules/dice';
 import { resolveAttack, resolveSave } from '../rules/attack';
 import { combineModes, environmentSources, invertMode, type ModeSource } from '../rules/modes';
@@ -1091,6 +1092,8 @@ function castSpell(state: BattleState, actor: Combatant, cmd: CastCommand, spell
       const once = res.hit && onceLeft > 0 ? onceLeft : 0;
       if (once) onceLeft = 0;
       const raw = (res.damage?.total ?? 0) - rolls0.reduce((n, x) => n + x, 0) + rolls1.reduce((n, x) => n + x, 0) + once;
+      // Görev ZIHIN-ATLAMA-1: boş bedene isabet hasarı geçer (isabet kapsamı; hasar ve isabet tepkileri bu aralıkta).
+      const zihinPrev = zihinHitBegin(t.id);
       const adj = res.hit ? adjustDamage(raw, m.damageType, profileIn(state, t, true, actor)) : { amount: 0, note: null };
       // Hunter's Mark: işaretli hedefe büyü saldırısı isabetinde de ek hasar.
       let bonus = res.hit ? hitExtras(current, actor, t, { mode, critical: res.critical }, rng) : { extras: [] as ExtraDamage[] };
@@ -1117,6 +1120,7 @@ function castSpell(state: BattleState, actor: Combatant, cmd: CastCommand, spell
         attacker: actor, target: t, label: spell.name, total: res.total, ac, critical: res.critical, melee: !rangedSpell, ranged: rangedSpell,
         damage: adj.amount + bonus.extras.reduce((n, x) => n + x.applied, 0), damageType: m.damageType ?? '',
       }, rng) : null;
+      zihinHitEnd(zihinPrev);
       const hit = hr ? hr.hit : res.hit;
       if (!hit) bonus = { extras: [] };
       // Görev B1: ıskada yarı hasar (Acid Arrow). Görev B93 (sürüm 93+): Potent Cantrip ıskalanan cantrip'te de yarı hasar,

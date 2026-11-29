@@ -22,6 +22,7 @@ import { getEnvironment } from '../data';
 import { extrasTotal, resolveAttack, resolveSave, rollExtras, type RolledExtra } from '../rules/attack';
 import { attackSources, autoFailsStrDexSave, isAutoCritical } from '../rules/conditions';
 import { adjustDamage, halfDamage } from '../rules/damage';
+import { zihinHitBegin, zihinHitEnd } from './zihinCore';
 import { rollD20, rollDice, rollTag, type Rng } from '../rules/dice';
 import { markSources } from './mastery';
 import { combineModes, environmentSources, invertMode, underwaterSources } from '../rules/modes';
@@ -218,6 +219,8 @@ export function monsterAttackEvents(
     // CILA: rüzgâr duvarından geçen menzilli saldırı da otomatik ıskalar.
     if (water.autoMiss || inReach.autoMiss) { hit = false; critical = false; rolls = []; raw = 0; }
     // Görev B1: saldıranın hasar cezası (Ray of Enfeeblement; Reduce yalnızca silahta: canavar saldırısı silah sayılır).
+    // Görev ZIHIN-ATLAMA-1: boş bedene isabet hasarı geçer (isabet kapsamı; hasar ve isabet tepkileri bu aralıkta).
+    const zihinPrev = zihinHitBegin(target.id);
     const penalty = hit && raw > 0 ? damagePenalty(actor, raw, true, rng) : null;
     if (penalty) raw = penalty.total;
     const adj = hit && raw > 0 ? adjustDamage(raw, dmgType, nonmagicalProfile(actor, target, dmgType, profileIn(state, target, false, katalog109On(state) ? actor : undefined))) : { amount: 0, note: null };
@@ -235,6 +238,7 @@ export function monsterAttackEvents(
       attacker: actor, target, label: atk.name, total, ac: targetAc, critical, melee: !atk.ranged, ranged: atk.ranged,
       damage: adj.amount + extras.reduce((n, x) => n + x.applied, 0), damageType: dmgType ?? '',
     }, rng) : null;
+    zihinHitEnd(zihinPrev);
     if (hr) events.push(...hr.events);
     if (hr && !hr.hit) { hit = false; critical = false; rolls = []; raw = 0; extras = []; }
     const dealt = hit ? hr?.damage ?? 0 : 0;

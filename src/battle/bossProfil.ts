@@ -12,6 +12,7 @@
  * - `tetikler`: genel tetik (olay, koşul, etki); şimdilik "yenildi" → eşya görsel varyantı (`app/itemVariant.ts`; yalnız görünüm).
  * - `gorsel`: `data/boss-gorsel.json` anahtarı (jeton görseli).
  * - `cr`: Serüven XP'si için elle CR (yoksa tahmin; `data/kagit-dusmanlar.json` kaydındaki `cr` bunu ezer).
+ * - `zihinAtlama` (Görev ZIHIN-ATLAMA-1, kural sürümü 116+): zincirli zihin atlama, boş beden, kaçınma (`zihinAtlama.ts`).
  * - `katalog`: `data/katalog-gucler.json` canavar kaydı bağlantısı (Görev DUSMAN-KAGIT-2B): savaşçıya `katalogId`; güçler
  *   `gucKimligi` ile (aura/pasif, Faz 2 eklemeleri, Rebirth, Soul Bond, LR temizliği, yakalama sınırı, efsanevi yamalar).
  */
@@ -23,6 +24,7 @@ import { FAZ2_VERSION } from './faz2Surum';
 import { BOSS_ESYA113_VERSION } from './bossEsya113Surum';
 import { items } from '../data';
 import { allGuc, allyOnlyMonster } from './katalog109Data';
+import type { Ability } from '../rules/abilities';
 import type { Avatar, Combatant } from './types';
 
 /** Genel tetik: olay + (ayrılmış) koşul + etki. */
@@ -50,9 +52,54 @@ export interface BossProfil {
   katalog?: string;
   gorsel?: string;
   cr?: string;
+  /** Görev ZIHIN-ATLAMA-1 (kural sürümü 116+; 115 ve altında okunmaz): zincirli zihin atlama (`zihinAtlama.ts`). */
+  zihinAtlama?: ZihinAtlama;
 }
 
-const KNOWN = new Set(['efsanevi', 'lr', 'faz2', 'yz', 'tetikler', 'katalog', 'gorsel', 'cr']);
+/**
+ * Görev ZIHIN-ATLAMA-1: zihin atlama. Hedef `yetenek` save'i (`dc`) kaçırırsa zihin ona geçer; tur başına en çok `tavan` deneme
+ * (teknik güvenlik tavanı, varsayılan 12). `bos.kacinma`: boş bedene isabette bedenin `yetenek` save'i (`dc`; tepki/kaynak yok),
+ * başarıda hasar yok; `esya` verilirse yalnız o eşya bedendeyken (eşyanın `item:<kimlik>` etkisi).
+ */
+export interface ZihinAtlama {
+  dc: number;
+  yetenek: Ability;
+  tavan?: number;
+  bos?: { kacinma?: { yetenek: Ability; dc: number; esya?: string } };
+}
+export const ZIHIN_TAVAN = 12;
+const ABILITIES: readonly Ability[] = ['str', 'dex', 'con', 'int', 'wis', 'cha'];
+const dcOk = (v: unknown) => Number.isInteger(v) && (v as number) >= 1 && (v as number) <= 30;
+function zihinHatalari(z: unknown, where: string): string[] {
+  const w = `${where}.zihinAtlama`;
+  if (!z || typeof z !== 'object' || Array.isArray(z)) return [`${w}: nesne olmalı`];
+  const x = z as Record<string, unknown>;
+  const out: string[] = [];
+  for (const k of Object.keys(x)) if (!['dc', 'yetenek', 'tavan', 'bos'].includes(k)) out.push(`${w}: bilinmeyen alan "${k}"`);
+  if (!dcOk(x.dc)) out.push(`${w}.dc: 1–30 tam sayı olmalı`);
+  if (!ABILITIES.includes(x.yetenek as Ability)) out.push(`${w}.yetenek: ${ABILITIES.join(', ')} olmalı`);
+  if (x.tavan !== undefined && !(Number.isInteger(x.tavan) && (x.tavan as number) >= 1 && (x.tavan as number) <= 50)) out.push(`${w}.tavan: 1–50 tam sayı olmalı`);
+  if (x.bos !== undefined) {
+    const b = x.bos as Record<string, unknown> | null;
+    if (!b || typeof b !== 'object' || Array.isArray(b)) out.push(`${w}.bos: nesne olmalı`);
+    else {
+      for (const k of Object.keys(b)) if (k !== 'kacinma') out.push(`${w}.bos: bilinmeyen alan "${k}"`);
+      const kc = b.kacinma as Record<string, unknown> | undefined;
+      if (kc !== undefined) {
+        if (!kc || typeof kc !== 'object' || Array.isArray(kc)) out.push(`${w}.bos.kacinma: nesne olmalı`);
+        else {
+          for (const k of Object.keys(kc)) if (!['yetenek', 'dc', 'esya'].includes(k)) out.push(`${w}.bos.kacinma: bilinmeyen alan "${k}"`);
+          if (!ABILITIES.includes(kc.yetenek as Ability)) out.push(`${w}.bos.kacinma.yetenek: ${ABILITIES.join(', ')} olmalı`);
+          if (!dcOk(kc.dc)) out.push(`${w}.bos.kacinma.dc: 1–30 tam sayı olmalı`);
+          if (kc.esya !== undefined && (typeof kc.esya !== 'string' || !items.some((i) => i.id === kc.esya))) out.push(`${w}.bos.kacinma.esya: oyunun eşya kimliği olmalı`);
+        }
+      }
+    }
+  }
+  return out;
+}
+
+const KNOWN = new Set(['efsanevi', 'lr', 'faz2', 'yz', 'tetikler', 'katalog', 'gorsel', 'cr', 'zihinAtlama']);
 /** Görev BOSS-ESYA-KANCA (113): YZ rolleri (`ai/evaluate.ts` `AI_ROLES` ile aynı) ve kaynak kuralı. */
 export type BossYzRol = 'hasarci' | 'kontrolcu' | 'destek' | 'tank';
 export const BOSS_YZ_ROLLERI: readonly BossYzRol[] = ['hasarci', 'kontrolcu', 'destek', 'tank'];
@@ -136,6 +183,7 @@ export function bossProfilHatalari(p: unknown, where = 'bossProfili'): string[] 
   }
   if (b.gorsel !== undefined && (typeof b.gorsel !== 'string' || !bossGorsel(b.gorsel))) out.push(`${where}.gorsel: data/boss-gorsel.json'da olmayan anahtar "${String(b.gorsel)}"`);
   if (b.cr !== undefined && !(typeof b.cr === 'string' && CR_RE.test(b.cr))) out.push(`${where}.cr: CR basamağı olmalı ("1/2", "17"…)`);
+  if (b.zihinAtlama !== undefined) out.push(...zihinHatalari(b.zihinAtlama, where));
   return out;
 }
 
