@@ -6,6 +6,7 @@
  * virgüllü liste; yoksa `--parti` (varsayılan standart). `--kol dirençsiz|hazırlıklı` tek kol; `--cizgi soguk` aynı çizginin
  * üç kademesi. Satır başına süre (sn) yazılır.
  *   npm run sim:boss -- 100 --boss wolfgang --partiler k18
+ *   npm run sim:boss -- 100 --boss mora --parti boss-hedef --seviye 15 --senaryo magara --kural-surumu 114
  */
 import { loadTrExtra } from '../i18n';
 import { loadClassData, loadMonsters } from '../data';
@@ -37,16 +38,18 @@ for (const b of list) {
   for (const kol of kollar(b)) {
     setPartyResist(kol === 'hazırlıklı' && b.element ? [b.element] : null);
     for (const d of diffs) {
-      const s = { ...base, byLevel: { ...base.byLevel, [b.seviye]: b[d] } };
+      // Görev BOSS-HEDEF-PARTI-OLCUM: `--seviye N` partinin seviyesini ezer (boss kâğıdı aynı; dengi parti ölçümü).
+      const lvl = opt('--seviye') ? Number(opt('--seviye')) : b.seviye;
+      const s = { ...base, byLevel: { ...base.byLevel, [lvl]: b[d] } };
       const pcts: number[] = [];
       for (const p of parties) {
         setPartyKind(p);
         const t = Date.now();
-        const r = measure(s, runs, 1, b.seviye);
+        const r = measure(s, runs, 1, lvl);
         const pct = Math.round((100 * r.partyWins) / r.runs);
         pcts.push(pct);
         const extra = parties.length > 1 || b.element ? ` | ${p} | ${kol}` : '';
-        console.log(`| ${b.ad} | ${b.seviye}${extra} | ${d === 'kolay' ? 'Kolay' : 'Normal'} | ${pct}% (${r.partyWins}/${r.runs})${r.timeouts ? ` z${r.timeouts}` : ''} | ort. tur ${r.avgRounds.toFixed(1)} | ${((Date.now() - t) / 1000).toFixed(0)} sn |`);
+        console.log(`| ${b.ad} | ${lvl}${extra} | ${d === 'kolay' ? 'Kolay' : 'Normal'} | ${pct}% (${r.partyWins}/${r.runs})${r.timeouts ? ` z${r.timeouts}` : ''} | ort. tur ${r.avgRounds.toFixed(1)} | ${((Date.now() - t) / 1000).toFixed(0)} sn |`);
       }
       if (parties.length > 1) {
         const mean = Math.round(pcts.reduce((a, x) => a + x, 0) / pcts.length);
