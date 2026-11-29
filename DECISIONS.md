@@ -2,6 +2,38 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## NESNE-DURUM-BAGLA: nesne durum sprite'ları (2026-11-29; yalnız görünüm ve veri, kural/kayıt sürümü değişmedi)
+
+- **Sayfalar:** `docs/nesne-sprite-ham/nesne-sayfa-1` ve `-2` NESNE-SPRITE'ta kesilmişti (32 taban nesne); bu görevde yalnız **sayfa 3** kesildi
+  (`npm run sprite-ice -- --sayfa --yalniz nesne-sayfa-3.jpg`; yeni `--yalniz` seçeneği diğer sayfaları yeniden yazmaz). Önce/sonra
+  `public/sprites/` özet karşılaştırması: eski 128 dosyanın hepsi bayt bayt aynı, 15 yeni dosya (256 px, kayıpsız, toplam ≈ 690 kB).
+- **Sayfa 3 hücreleri → durum** (manifest `data/nesne-sayfalar.json`, `durum` alanı; ad `<taban>-<durum>`): kapı açık / kilitli, kale kapısı
+  açık / kilitli, masa devrik, mangal devrik (kor saçılmış) / sönük, kol çekili, heykel gözü açık (döndü), çadır yanan, yazıt çözülmüş,
+  cadı kazanı sönük, balista boş (`spent`); üslup birliği için yağ fıçısı ve barut fıçısı (`nesne-oil-barrel`, `nesne-powder-keg`).
+  Hücre 13 (yüklü balista) varsayılan durum `loaded`'ın yinelenmesi: kesilmedi (`ad: null`), taban `nesne-ballista` kalır.
+- **Bağlama:** `data/sprite-esleme.json` `objects.<kind>.durumlar` (door, gate: open/locked; table, lever: tipped; brazier: tipped/out;
+  statueEye: open; tent: burning; plaque: read; cauldron: out; ballista: spent). `objectSprite` durum dosyasını yalnız listedeki durum
+  için arar (veriyle açık bağ); listede olmayan ya da dosyası olmayan durum eskisi gibi taban + ipucu (açık soluk, kilit 🔒, devrik 80°),
+  sprite yoksa emoji. Durum sprite'ı çizilince ipucu çizilmez (`objectStateHint`). `MapBattle` çizimi, motor, olay ve kayıt değişmedi.
+- **Fıçılar:** eşleme yeni çizime geçti (ölçek 0,85 aynı); eski 96 px `nesne-varil`/`nesne-barut-varili` dosyaları yerinde, eşlemede
+  `eski` alanında (çizilmiyor; "depodaki her sprite eşlemede" testi). Testteki fıçı adı beklentileri bu yüzden güncellendi.
+- **Motorun nesne durumları** (`ObjectState`): open, closed, locked, tipped, burning, read, out, loaded, spent; yıkılan nesne listeden çıkar
+  (kırık durumu yok). Varsayılanlar (kapı/kale kapısı `closed`, balista `loaded`, mangal ve kazan yanan) taban sprite'la.
+  Motorun ürettiği her durum × nesne ikilisinin artık çizimi var.
+- **Bağlanamayan / kapsam dışı:** harita kuralı kapıları `map.gates` (Kale Baskını, open/closed/broken) nesne değil, nesne katmanında
+  çizilmez; sayfa planındaki (NESNE-SPRITE-PLAN §4) köprü kırık ve buz mühür kırık motor durumu değil (yıkılınca nesne kalkar), çizilmedi.
+  Nesne üstü geçici hâller (Faerie Fire çizgisi, Levitate, büyütme, ışık) durum değil; mevcut davranış.
+- **Eksik / yeniden üretilecek görsel (Gemini):** cadı kazanının varsayılan (ateşi yanan) hâli: sayfa 1'deki kazanın altında ateş yok,
+  sönük hâlden farkı yalnız kül; altında ateş olan kazan çizilmeli (`nesne-cauldron`). Kesim kalanları: sönük kazanın külünde kaynaktan
+  gelen morumsu ton (44 kenar pikseli), boş balistanın gevşek ipinde 14 kapalı macenta piksel; oyun ölçeğinde görünmüyor, nesne rengine
+  dokunmamak için temizlenmedi.
+- **Görüntü:** `docs/nesne-sprite/savas-nesne-durumlar.jpg` (Dere Kenarı, masaüstü; 18 nesne farklı durumlarda).
+- **Başarım:** `node scripts/yuzey-olcum.mjs` (48×28; bu sayfa nesne çizmez): masaüstü ort 17,5 ms / p95 16,8 ms, 4× CPU ort 18,2 ms /
+  p95 33,3 ms (YUZEY-HEX-2 kaydı 17,1 / 16,8 ve 17,0 / 16,8; telefon kabası p95 kare zamanlaması gürültüsü, aynı aralık). Yeni görseller
+  `public/`'ten `<image>` ile çizim anında yüklenir; ana parça 470,29 kB / 500 kB.
+- **Doğrulama (hafif mod):** typecheck yeşil; `src/ui/sprites.test.ts` + `src/ui/fx/fxPlan.test.ts` 23/23; build 470,29 kB / 500 kB;
+  check:harita 92/92; check:ses 15/15 (bulutta, `PW_CHROMIUM=/opt/pw-browsers/chromium`).
+
 ## YUZEY-HEX-2: yüzey dokuları (2026-11-29; Aşama 2, yalnız görünüm, kural/kayıt sürümü değişmedi)
 
 Plan `harita/belgeler/YUZEY-HEX-PLAN.md`. Bölüm 4 (warning) kullanıcı kararıyla atlandı: `yuzey-warning-1` EFEKT-BAGLA'da kesilip bağlandı; `assets-ham/sprite/doku/yuzey-warning-1.jpg` doku kipinde kesilmez.

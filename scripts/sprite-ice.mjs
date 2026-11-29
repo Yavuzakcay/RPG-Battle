@@ -7,6 +7,8 @@
 //   npm run sprite-ice -- --sayfa [manifest] [--kaynak klasör]   (Görev NESNE-SPRITE: sayfa kipi; manifest varsayılan data/nesne-sayfalar.json:
 //                                    sayfa kolon × satır hücreye bölünür (esya-ikon `hucreler`), hücre `pay` oranında genişletilip kesilir,
 //                                    asıl hücreye değmeyen bileşenler (komşu hücrenin taşan ucu) atılır; çıktı public/sprites/<ad>.webp, `boyut` px)
+//   npm run sprite-ice -- --sayfa --yalniz nesne-sayfa-3.jpg   (Görev NESNE-DURUM-BAGLA: yalnız verilen sayfa(lar), virgüllü; diğer
+//                                    sayfaların sprite'ları yeniden yazılmaz)
 // assets-ham/sprite/*.(png|jpg|jpeg) → public/sprites/<ad>.webp (kayıpsız) + data/sprite-mevcut.json (üretilen adlar).
 // Zemin rengi her görselin köşesinden seçilir: macenta köşede macenta anahtarı, değilse yeşil anahtar.
 // Adımlar: köşe renginden zemin (toleranslı), dışarıdan doldurma + iç boşluklar (ağ delikleri), yeşil ya da magenta
@@ -20,7 +22,7 @@ import sharp from 'sharp';
 const args = process.argv.slice(2);
 const flag = (n) => args.includes(n);
 const opt = (n, d) => { const i = args.indexOf(n); return i >= 0 && args[i + 1] ? args[i + 1] : d; };
-const SRC = args.find((a, i) => !a.startsWith('--') && !['--tolerans', '--boyut', '--cikti', '--sayfa', '--kaynak', '--liste'].includes(args[i - 1])) ?? 'assets-ham/sprite';
+const SRC = args.find((a, i) => !a.startsWith('--') && !['--tolerans', '--boyut', '--cikti', '--sayfa', '--kaynak', '--liste', '--yalniz'].includes(args[i - 1])) ?? 'assets-ham/sprite';
 const OUT = opt('--cikti', 'public/sprites');
 const LIST = opt('--liste', path.join(OUT === 'public/sprites' ? 'data' : OUT, 'sprite-mevcut.json'));
 const TOL = Number(opt('--tolerans', 70));
@@ -198,7 +200,11 @@ async function importSheets() {
   const dir = opt('--kaynak', man.kaynak ?? 'assets-ham/sprite');
   fs.mkdirSync(OUT, { recursive: true });
   let n = 0;
+  const only = opt('--yalniz', '').split(',').map((x) => x.trim()).filter(Boolean);
+  const unknown = only.filter((d) => !man.sayfalar.some((s) => s.dosya === d));
+  if (unknown.length) throw new Error(`--yalniz: manifestte olmayan sayfa: ${unknown.join(', ')}`);
   for (const sayfa of man.sayfalar) {
+    if (only.length && !only.includes(sayfa.dosya)) continue;
     const file = path.join(dir, sayfa.dosya);
     if (!fs.existsSync(file)) { console.warn(`⚠ ${file} yok; atlandı`); continue; }
     const parts = await sliceSheet(file, sayfa, { size: Number(opt('--boyut', 0)) || sayfa.boyut || man.boyut || 256, pay: sayfa.pay ?? man.pay ?? 0.06 });

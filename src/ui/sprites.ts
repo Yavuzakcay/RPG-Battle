@@ -23,7 +23,9 @@ export type Ayna = boolean | 'x' | 'y';
 export interface DokuLayer { dosya: string; ayna?: Ayna; kural?: 'ic' | 'oran'; oran?: number }
 /** Görev YUZEY-HEX-1: zemin türünün kesintisiz doku kaynağı (`data/sprite-esleme.json` zones `doku`); YUZEY-HEX-2 `katmanlar`. */
 export interface DokuEntry { dosya?: string | string[]; karo?: number; kesit?: number[]; boyut?: number[]; ayna?: Ayna; katmanlar?: DokuLayer[] }
-export interface Entry { sprites: Variant[]; opacity?: number; scale?: number; renk?: string; soft?: boolean; anim?: SpriteAnim; ms?: number; tur?: string; dolgu?: 'opak' | 'yari'; tabanOpak?: number; kenar?: string; doku?: DokuEntry }
+export interface Entry { sprites: Variant[]; opacity?: number; scale?: number; renk?: string; soft?: boolean; anim?: SpriteAnim; ms?: number; tur?: string; dolgu?: 'opak' | 'yari'; tabanOpak?: number; kenar?: string; doku?: DokuEntry;
+  /** Görev NESNE-DURUM-BAGLA (yalnız nesne): çizilen durumlar (`<taban>-<durum>` dosyası); `eski`: artık çizilmeyen eski üslup dosyaları (yerinde, eşlemede). */
+  durumlar?: string[]; eski?: string[] }
 
 const HAVE = new Set<string>((mevcut as { sprites: string[] }).sprites);
 /** Görev YUZEY-HEX-2: `public/sprites/doku/` dosyaları (`doku/<ad>`; `npm run sprite-ice -- --doku`). */
@@ -89,10 +91,12 @@ export function zoneSprite(z: Pick<SpellZone, 'surface' | 'spellId'>, h: Offset,
  * Görev NESNE-SPRITE: nesne sprite'ı duruma göre. Seçilen varyantın `<ad>-<durum>` dosyası (ör. `nesne-door-open`) varsa o
  * (`state` dolu döner), yoksa varyantın kendisi (`state` yok: çizim durum ipucunu sprite'ın üstüne ekler), sprite hiç yoksa null
  * (emoji yolu). Varsayılan durum (`defaultState`, ör. kapalı kapı) için çağıran `state` vermez ya da dosyası yoksa taban çizilir.
+ * Görev NESNE-DURUM-BAGLA: durum yalnız eşlemedeki `durumlar` listesindeyse aranır (dosya yoksa yine taban + ipucu).
  */
 export function objectSprite(kind: string, h: Offset, have: ReadonlySet<string> = HAVE, state?: string): (SpriteDraw & { state?: string }) | null {
-  const base = pick(OBJECTS[kind], h, have);
-  if (!base || !state) return base;
+  const entry = OBJECTS[kind];
+  const base = pick(entry, h, have);
+  if (!base || !state || !entry?.durumlar?.includes(state)) return base;
   const named = `${base.name.replace(/-1$/, '')}-${state}`;
   return have.has(named) ? { ...base, name: named, state } : base;
 }
@@ -263,7 +267,10 @@ export function mappedSpriteNames(): string[] {
   // Görev E1: efekt şeritleri (`efektler`) ve durum ikonları (`efektIkonlari`) da eşlemede (`npm run sprite-ice -- --efekt`).
   const E = esleme as unknown as { efektler?: Record<string, unknown>; efektIkonlari?: Record<string, string> };
   return [...new Set([...[...Object.values(ZONES), ...Object.values(OBJECTS), ...Object.values(EFFECTS)]
-    .flatMap((e) => e.sprites.map((v) => (typeof v === 'string' ? v : v.name))), ...Object.keys(E.efektler ?? {}), ...Object.values(E.efektIkonlari ?? {}),
+    .flatMap((e) => e.sprites.map((v) => (typeof v === 'string' ? v : v.name))),
+    // Görev NESNE-DURUM-BAGLA: nesne durum sprite'ları (her varyantın `<ad>-<durum>`'u) ve eski üslup dosyaları.
+    ...Object.values(OBJECTS).flatMap((e) => [...(e.durumlar ?? []).flatMap((d) => e.sprites.map((v) => `${(typeof v === 'string' ? v : v.name).replace(/-1$/, '')}-${d}`)), ...(e.eski ?? [])]),
+    ...Object.keys(E.efektler ?? {}), ...Object.values(E.efektIkonlari ?? {}),
     // Görev YUZEY-HEX-1: özel geçiş şeritleri (YUZEY-HEX-2: `doku/` şeritleri doku listesinde, burada değil).
     ...Object.values(SURFACE_BLEND.seritler).filter((n) => !n.startsWith('doku/'))])].sort();
 }

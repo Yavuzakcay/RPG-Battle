@@ -24,8 +24,9 @@ describe('sprite eşlemesi', () => {
     for (const n of mevcut.sprites) expect(mapped.has(n), n).toBe(true);
     for (const key of ['spells:fog-cloud', 'spells:web', 'spells:grease', 'surface:oil', 'surface:fire', 'surface:steam', 'surface:ice', 'surface:water', 'surface:poison'])
       expect(zoneLook(key.startsWith('surface:') ? { spellId: key, surface: key.slice(8) as 'oil' } : { spellId: key }, [{ col: 1, row: 1 }]), key).not.toBeNull();
-    expect(objectSprite('oilBarrel', { col: 1, row: 1 })?.name).toBe('nesne-varil');
-    expect(objectSprite('powderKeg', { col: 1, row: 1 })?.name).toBe('nesne-barut-varili');
+    // NESNE-DURUM-BAGLA: fıçılar sayfa 3'ün üslup birliği çizimine geçti (eski 96 px dosyalar `eski`, yerinde).
+    expect(objectSprite('oilBarrel', { col: 1, row: 1 })?.name).toBe('nesne-oil-barrel');
+    expect(objectSprite('powderKeg', { col: 1, row: 1 })?.name).toBe('nesne-powder-keg');
     expect(burstSprite()?.name).toBe('yuzey-patlama');
   });
   it('K15C: eksiz ad ile -1 aynı varyant; dosya yoksa null (yer tutucu)', () => {
@@ -68,7 +69,7 @@ describe('sprite eşlemesi', () => {
     for (const p of steam.patches) expect(p.anim).toBe(p.name === 'yuzey-buhar-2' ? 'rise' : 'drift');
   });
   it('varsa ayarlarıyla; varyant altıgen başına deterministik, yalnızca mevcut varyantlar', () => {
-    const have = new Set(['yuzey-gres-1', 'yuzey-gres-3', 'nesne-varil']);
+    const have = new Set(['yuzey-gres-1', 'yuzey-gres-3', 'nesne-oil-barrel']);
     expect(zoneKey({ spellId: 'grease' })).toBe('spells:grease');
     const a = zoneSprite({ spellId: 'grease' }, { col: 4, row: 2 }, have);
     expect(a && ['yuzey-gres-1', 'yuzey-gres-3'].includes(a.name)).toBe(true);
@@ -76,7 +77,7 @@ describe('sprite eşlemesi', () => {
     const names = new Set(Array.from({ length: 40 }, (_, i) => zoneSprite({ spellId: 'grease' }, { col: i, row: i % 7 }, have)?.name));
     expect(names).toEqual(new Set(['yuzey-gres-1', 'yuzey-gres-3']));
     expect(zoneSprite({ spellId: 'fog-cloud' }, { col: 0, row: 0 }, new Set(['yuzey-sis']))).toEqual({ name: 'yuzey-sis', opacity: 0.75, scale: 1.7 });
-    expect(objectSprite('oilBarrel', { col: 0, row: 0 }, have)?.name).toBe('nesne-varil');
+    expect(objectSprite('oilBarrel', { col: 0, row: 0 }, have)?.name).toBe('nesne-oil-barrel');
     expect(hexHash({ col: 3, row: 5 })).toBe(hexHash({ col: 3, row: 5 }));
   });
   it('K16A: öncelik sırası; çakışan altıgen yalnızca yüksek öncelikli türün; sıvı/katı taban opak, yağ ≥ 0,92 ve koyu', () => {
@@ -123,15 +124,29 @@ describe('sprite eşlemesi', () => {
     expect(objectSprite('door', at, new Set(), 'open')).toBeNull();
     expect(objectStateHint('locked', null)).toBeNull();
     expect(objectSprite('yok-nesne', at, both, 'open')).toBeNull();
-    // Fıçılar değişmedi.
-    expect(objectSprite('oilBarrel', at)).toEqual({ name: 'nesne-varil', opacity: 1, scale: 0.85 });
+    // NESNE-DURUM-BAGLA: fıçılar yeni üslupta, ölçek aynı.
+    expect(objectSprite('oilBarrel', at)).toEqual({ name: 'nesne-oil-barrel', opacity: 1, scale: 0.85 });
+    // Eşlemede listelenmeyen durum dosyası aranmaz (kapının `closed` hâli taban).
+    expect(objectSprite('door', at, new Set(['nesne-door', 'nesne-door-closed']), 'closed')?.name).toBe('nesne-door');
   });
-  it('NESNE-SPRITE: kesim tablosu 2 sayfa × 16 hücre, adlar eşlemeyle aynı, kesilen her sprite depoda', () => {
+  it('NESNE-SPRITE: kesim tablosu 3 sayfa × 16 hücre, adlar eşlemeyle aynı, kesilen her sprite depoda', () => {
     const have = new Set(mevcut.sprites);
-    expect(sayfalar.sayfalar.map((s) => s.ogeler.length)).toEqual([16, 16]);
-    for (const o of sayfalar.sayfalar.flatMap((s) => s.ogeler)) {
-      expect((esleme.objects as Record<string, { sprites: string[] }>)[o.kind]?.sprites, o.kind).toEqual([o.ad]);
+    const objs = esleme.objects as Record<string, { sprites: string[]; durumlar?: string[] }>;
+    type Oge = { kind: string; ad: string | null; durum?: string };
+    const ogeler = (sayfalar.sayfalar as Array<{ ogeler: Oge[] }>).flatMap((s) => s.ogeler);
+    expect(sayfalar.sayfalar.map((s) => s.ogeler.length)).toEqual([16, 16, 16]);
+    for (const o of ogeler) {
+      if (!o.ad) continue;
+      if (o.durum) {
+        // NESNE-DURUM-BAGLA: durum karesi `<taban>-<durum>`, durum eşlemede listeli.
+        expect(o.ad, o.kind).toBe(`${objs[o.kind]?.sprites[0]}-${o.durum}`);
+        expect(objs[o.kind]?.durumlar, o.ad).toContain(o.durum);
+        expect(objectSprite(o.kind, { col: 0, row: 0 }, undefined, o.durum)?.name, o.ad).toBe(o.ad);
+      } else expect(objs[o.kind]?.sprites, o.kind).toEqual([o.ad]);
       expect(have.has(o.ad), o.ad).toBe(true);
     }
+    // Eşlemedeki her durum bir kesimden gelir; durum ipucu olan durumların hepsi çizili.
+    const cut = new Set(ogeler.map((o) => o.ad));
+    for (const [kind, e] of Object.entries(objs)) for (const d of e.durumlar ?? []) expect(cut.has(`${e.sprites[0]}-${d}`), `${kind}/${d}`).toBe(true);
   });
 });

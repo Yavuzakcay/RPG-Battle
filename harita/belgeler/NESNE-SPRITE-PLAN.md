@@ -4,7 +4,10 @@ Görev NESNE-SPRITE-ENVANTER (2026-11-29, dal `birlesik`). **Yalnız okuma ve ra
 
 > **Durum (Görev NESNE-SPRITE, 2026-11-29):** §5 kararlandı (piksel sanat, 256 px, yol B, macenta) ve uygulandı: sayfa 1 ve 2'nin 32 nesnesi
 > `public/sprites/nesne-<ad>.webp`, manifest `data/nesne-sayfalar.json`, `npm run sprite-ice -- --sayfa`; durum sprite'ı kodu (§3.5) hazır,
-> sayfa 3 çizilmedi. Ayrıntı DECISIONS.md NESNE-SPRITE. Aşağıdaki tablo görevin öncesini anlatır. Kaynaklar:
+> sayfa 3 çizilmedi. Ayrıntı DECISIONS.md NESNE-SPRITE.
+> **Görev NESNE-DURUM-BAGLA (2026-11-29):** sayfa 3 (durum kareleri + iki fıçı) kesildi ve bağlandı; §4'teki sayfa 3 önerisinden farklı
+> içerikle çizildi (kapı/kale kapısı kilitli, mangal devrik/sönük, kol, heykel gözü, çadır, yazıt, kazan; köprü/buz mühür kırık yok).
+> Ayrıntı ve eksik görsel listesi DECISIONS.md NESNE-DURUM-BAGLA. Aşağıdaki tablo görevin öncesini anlatır. Kaynaklar:
 
 - `data/nesneler.json` `kinds` (34 nesne)
 - `data/sprite-esleme.json` `objects`

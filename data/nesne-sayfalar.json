@@ -1,5 +1,5 @@
 {
- "not": "Görev NESNE-SPRITE: `npm run sprite-ice -- --sayfa` kesim tablosu (harita/belgeler/NESNE-SPRITE-PLAN.md). Her sayfa kolon × satır hücre, ogeler okuma sırasıyla (soldan sağa, yukarıdan aşağı); kind = data/nesneler.json kimliği, ad = public/sprites/<ad>.webp. Zemin köşeden (macenta). pay: hücrenin her yöne genişletilme oranı (taşan uç kesilmesin; komşunun ucu asıl hücreye değmediği için atılır). Çıktı en uzun kenar `boyut` px, en yakın komşu (piksel sanat). Durum sprite'ı nesne-<ad>-<durum>.webp (ör. nesne-door-open) aynı yoldan eklenebilir.",
+ "not": "Görev NESNE-SPRITE: `npm run sprite-ice -- --sayfa` kesim tablosu (harita/belgeler/NESNE-SPRITE-PLAN.md). Her sayfa kolon × satır hücre, ogeler okuma sırasıyla (soldan sağa, yukarıdan aşağı); kind = data/nesneler.json kimliği, ad = public/sprites/<ad>.webp. Zemin köşeden (macenta). pay: hücrenin her yöne genişletilme oranı (taşan uç kesilmesin; komşunun ucu asıl hücreye değmediği için atılır). Çıktı en uzun kenar `boyut` px, en yakın komşu (piksel sanat). Durum sprite'ı nesne-<ad>-<durum>.webp (ör. nesne-door-open) aynı yoldan eklenebilir. Görev NESNE-DURUM-BAGLA: sayfa 3 durum kareleri; `--yalniz <dosya,…>` yalnız verilen sayfaları keser (diğer sprite'lar yeniden yazılmaz); `ad: null` hücre kesilmez.",
  "kaynak": "docs/nesne-sprite-ham",
  "boyut": 256,
  "pay": 0.06,
@@ -143,6 +143,92 @@
     {
      "kind": "ring",
      "ad": "nesne-ring"
+    }
+   ]
+  },
+  {
+   "dosya": "nesne-sayfa-3.jpg",
+   "kolon": 4,
+   "satir": 4,
+   "not": "Görev NESNE-DURUM-BAGLA: durum kareleri (ad = <taban sprite>-<durum>, objectSprite bulur; durum = ObjectState) ve üslup birliği fıçıları. Hücre 13 (yüklü balista) varsayılan durumun yinelenmesi: kesilmez (taban sprite nesne-ballista).",
+   "ogeler": [
+    {
+     "kind": "door",
+     "ad": "nesne-door-open",
+     "durum": "open"
+    },
+    {
+     "kind": "door",
+     "ad": "nesne-door-locked",
+     "durum": "locked"
+    },
+    {
+     "kind": "gate",
+     "ad": "nesne-gate-open",
+     "durum": "open"
+    },
+    {
+     "kind": "gate",
+     "ad": "nesne-gate-locked",
+     "durum": "locked"
+    },
+    {
+     "kind": "table",
+     "ad": "nesne-table-tipped",
+     "durum": "tipped"
+    },
+    {
+     "kind": "brazier",
+     "ad": "nesne-brazier-tipped",
+     "durum": "tipped"
+    },
+    {
+     "kind": "brazier",
+     "ad": "nesne-brazier-out",
+     "durum": "out"
+    },
+    {
+     "kind": "lever",
+     "ad": "nesne-lever-tipped",
+     "durum": "tipped"
+    },
+    {
+     "kind": "statueEye",
+     "ad": "nesne-statue-eye-open",
+     "durum": "open"
+    },
+    {
+     "kind": "tent",
+     "ad": "nesne-tent-burning",
+     "durum": "burning"
+    },
+    {
+     "kind": "plaque",
+     "ad": "nesne-plaque-read",
+     "durum": "read"
+    },
+    {
+     "kind": "cauldron",
+     "ad": "nesne-cauldron-out",
+     "durum": "out"
+    },
+    {
+     "kind": "ballista",
+     "ad": null,
+     "durum": "loaded"
+    },
+    {
+     "kind": "oilBarrel",
+     "ad": "nesne-oil-barrel"
+    },
+    {
+     "kind": "powderKeg",
+     "ad": "nesne-powder-keg"
+    },
+    {
+     "kind": "ballista",
+     "ad": "nesne-ballista-spent",
+     "durum": "spent"
     }
    ]
   }
