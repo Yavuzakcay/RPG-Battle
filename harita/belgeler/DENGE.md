@@ -2,6 +2,18 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: BOSS-HEDEF-PARTI-OLCUM (2026-11-29, kural sürümü 114) — Mora ve Tarvok dengi 4 kişilik partiye karşı (yalnız ölçüm, ayar yok)
+
+Parti `boss-hedef` (Fighter, Cleric, Wizard, Rogue; 10–12 ve 14–16. seviye), Normal, 100 tohum, Çöl + Mağara. Ayrıntı, parti bileşimi ve
+BOSS-AYAR önerisi `harita/belgeler/DENGE-YZ114-HEDEF.md`. Hedef %25–40 parti kazanımı. Önceki 20. seviye 5 kişilik ölçümler (BOSS-ESYA-KANCA notu,
+DENGE-YZ114-C) yanlış parti seviyesiyle yapıldı.
+
+| Boss | Seviye | Çöl 114 | Mağara 114 | Çöl 113 | Not |
+|---|---|---|---|---|---|
+| Mora | 14 / 15 / 16 | %100 / %100 / %100 | %94 / %96 / %96 | %99 / %100 / %100 | aralık çok dışı (4–6 tur) |
+| Tarvok | 10 / 11 / 12 | %10 / %13 / %22 | %17 / %20 / %27 | %34 / %52 / %66 | 114'te alt sınırın altında; yalnız Mağara 12 aralıkta |
+| Hex | 16 | %0 (10 tohum) | – | – | çökme yok |
+
 ## Not: BOSS-ESYA-KANCA (2026-11-29, kural sürümü 113) — kâğıt bosslar Mora ve Tarvok, önce/sonra (yalnız ölçüm, ayar yok)
 
 `npm run sim:boss -- 100 --boss <mora|tarvok> --zorluk normal --kural-surumu <112|113>` (Çöl gündüz, 5 kişilik 20. seviye standart
