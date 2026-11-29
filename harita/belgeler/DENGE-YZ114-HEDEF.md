@@ -129,3 +129,73 @@ Mora 18 ve Tarvok 14 "önce" satırları ayar öncesi ağaçta (worktree) koşul
   liste, sim aracı ve şema değişikliği), ya da (b) boss'ların hedef seviye aralığını daraltmak (Mora 15–17, Tarvok 11–13).
 - **Yerel doğrulama:** `icerik/` ile (paket alt sınıfları açık) aynı ızgara yeniden ölçülmeli:
   `npm run sim:boss -- 100 --boss <mora|tarvok> --zorluk normal --parti boss-hedef --seviye <N> --senaryo <col|magara> --kural-surumu 114`.
+
+---
+
+# BOSS-OLCUM-YEREL (2026-11-29): aynı ızgara yerelde, `icerik/` ile
+
+Yalnız ölçüm; boss kâğıdı, eşlikçi, kural sürümü ve motor BOSS-AYAR-2'deki gibi (dal `boss-hedef-parti`, `b8db395b`). `boss-hedef`, Normal, 114,
+tohum 1–100, Çöl (`col`) + Mağara (`magara`). Yerel makine, 8 çekirdek, 6 iş paralel.
+
+**İçerik doğrulaması.** `npm run check:icerik`: 12 paket, 0 hatalı (çalışır 400, kısmi 9, çalışmıyor 0, planlı 0, hikâye 39); `loadSimContent` → `icerik`.
+Tohum 1'de boss savaşçısının `paket` verisi (savaş başı) ve günlükteki komutlar:
+
+| Boss | Sınıf (seviye) / alt sınıf | Savaşa giren paket özellikleri |
+|---|---|---|
+| Mora | Wizard 14 / Aldatma Öğretisi | Büyüleyici Nazar (`durumUygula`), İçgüdüsel Sapma (`tepki`), Çift Tılsım (`buyuDegisimi`, kısmi); Zihin Değişimi hikâye |
+| Mora | Sorcerer 3 / Ceren Ürperten | yok (3. seviyede yalnız Telepatik Sezgi, hikâye; ilk mekanik 6. seviyede) |
+| Mora | Warlock 3 / Hortlak | Ölümün Kendisi (`buyuVer`) |
+| Tarvok | Barbarian 14 / Heybet Yolu | Ulu'sal Paranoya (`boyut`), Element Rünü (`silahFirlat`), Dev Savuruşu (`zorlaHareket`), Ulu'sal Kudret (`boyut`) |
+| Tarvok | Fighter 6 / Pehlivan | Rün İşleme ve Titan Hâli (`kaynak` `pk-pehlivan-dev` 6, `boyut`); Rün Siperi 7. seviyede |
+
+Buluttaki fikstür kurulumunda (`icerik/` yok) boss'un paketi yalnız imza eşyalarıydı (`paket.altSinif: esya`). Kontrol: yerelde fikstürle
+(`icerik/` yüklenmeden) Mora 16 ve Tarvok 12 yeniden koşuldu: bulut sonucunun **aynısı** (Mora %11 · 7,1 · 0,73 / %14 · 9,3 · 0,58; Tarvok %24 · 15,0 · 0,95 /
+%35 · 11,6 · 0,82). Aşağıdaki farkların tek kaynağı paket alt sınıf özellikleri.
+
+Ölçüm `sim:boss` ile aynı kurulum ve `measure` döngüsünü koşan geçici bir betikle (ölen sayısı için; depoya girmedi; 3 tohumda `sim:boss` ile aynı:
+Tarvok 12 Çöl 1/3, 8,3 tur): `npm run sim:boss -- 100 --boss <mora|tarvok> --zorluk normal --parti boss-hedef --seviye <N> --senaryo <col|magara> --kural-surumu 114`.
+
+## Sonuç (kazanım · ortalama tur · savaş başına ölen karakter; z = zaman aşımı)
+
+| Boss | Seviye | Çöl | Mağara | Ortalama | Bant | Bulut (fikstür) |
+|---|---|---|---|---|---|---|
+| Mora | 15 | %2 · 5,8 · 0,54 (z1) | %5 · 8,7 · 0,57 (z6) | %3,5 | %10–30 ✗ (−6,5) | ölçülmedi |
+| Mora | 16 | %10 · 7,6 · 0,71 (z2) | %14 · 9,4 · 0,56 (z7) | %12 | %10–30 ✓ (hedef %20, −8) | %11 · 7,1 · 0,73 / %14 · 9,3 · 0,58 |
+| Mora | 17 | %50 · 8,5 · 0,54 (z2) | %49 · 9,6 · 0,55 (z6) | %49,5 | %10–30 ✗ (+19,5) | ölçülmedi |
+| Tarvok | 11 | %5 · 8,0 · 0,58 | %13 · 7,4 · 0,39 (z1) | %9 | %20–40 ✗ (−11) | ölçülmedi |
+| Tarvok | 12 | %23 · 9,3 · 0,43 | %31 · 8,4 · 0,55 (z1) | %27 | %20–40 ✓ (hedef %30, −3) | %24 · 15,0 · 0,95 / %35 · 11,6 · 0,82 |
+| Tarvok | 13 | %54 · 7,9 · 0,39 | %39 · 7,7 · 0,39 | %46,5 | %20–40 ✗ (+6,5; Çöl +14) | ölçülmedi |
+
+Çökme yok. Bulut BOSS-AYAR-2 ızgarası 14/16/18 ve 10/12/14 olduğundan 15, 17, 11, 13 için bulut karşılığı yok.
+
+## Bulutla fark ve nedeni
+
+- **Mora 16: fark yok** (−1 / 0 puan, tur +0,5 / +0,1). Paket özellikleri neredeyse hiç devreye girmiyor: 8 tohumluk günlükte paketli ve paketsiz
+  komut dağılımı aynı (44 / 42 büyü, Innate Sorcery 8, Robe of the Blindspot 7); fark yalnız 2 tepki fazlası (İçgüdüsel Sapma) ve bir Yüzyıllık Ninni.
+  Büyüleyici Nazar ve Çift Tılsım için YZ komutu yok; Ölümün Kendisi'nin verdiği büyü kullanılmadı. Zaman aşımı biraz arttı (Çöl 0 → 2, Mağara 6 → 7).
+- **Tarvok 12: kazanım ≈ aynı (−1 / −4), ama savaş belirgin kısa ve daha az ölümlü:** tur 15,0 → 9,3 (Çöl), 11,6 → 8,4 (Mağara); ölen 0,95 → 0,43,
+  0,82 → 0,55; Çöl zaman aşımı 4 → 0. Kaynak (8 tohum, Çöl / Mağara): **Dev Savuruşu** (Heybet Yolu, bonus eylem `zorlaHareket`) 23 / 33 kez,
+  savaş başına ≈ 3–4; boyut özellikleri (Ulu'sal Paranoya 5 / 2, Ulu'sal Kudret 4 / 2, Titan Hâli 2 / 1); paketsizde bonus eylem Second Wind'e gidiyordu
+  (19 → 14, 11 → 6). İtme ve büyüme boss'un hem vuruşunu hem açığını artırıyor: savaş iki yönde de çabuk bitiyor, kazanım bandı değişmiyor; yere düşen
+  karakterin ölüm save'ine daha az tur kaldığı için ölen sayısı yarıya iniyor (bu son kısım çıkarım; ayrıca ölçülmedi).
+- **Not (ürün):** mobil/APK'da `icerik/` yok (CLAUDE.md, DECISIONS AS2): orada boss'lar bulut ölçümü gibi oynar (Tarvok savaşı ≈ %60 uzun, ölüm 2 kat).
+
+## Hedef: tutmayanlar ve ÖNERİ (uygulanmadı, ölçülmedi; sayılar tahmin)
+
+Hedef Tarvok 11–13 ≈ %30, Mora 15–17 ≈ %20, ±10. Ortadaki seviyeler tutuyor (Mora 16 %12, Tarvok 12 %27); uçlar tutmuyor. Eğim tek seviyede ≈ 20 puan
+(Mora 15 → 17: %3,5 → %12 → %49,5; Tarvok 11 → 13: %9 → %27 → %46,5); tek sabit kâğıtla üç seviyede ±10 tutmaz (BOSS-AYAR-2 "Uçlar" bulgusu `icerik/` ile de geçerli).
+Öneri: partinin seviyesine göre karşılaşma (eşlikçi listesi seviyeli; Faz 2 / LR için seviyeli kâğıt değişkeni, ör. `kagit:mora@15`; sim aracı ve
+Serüven verisinde şema değişikliği gerekir):
+
+- **Mora 15 (%3,5; +16 gerekir): zayıflat.** Eşlikçi 2 Iron Golem → 1 Iron Golem + 1 Stone Golem (tur 2 verisi: Stone Golem eşlikçisi partiye ≈ 30–50 puan
+  daha kolay), ya da Faz 2 10d10 → 0.
+- **Mora 16 (%12; hedef %20): isteğe bağlı küçük adım.** Efsanevi 4 → 3 ya da Faz 2 10d10 → 6d10 (BOSS-AYAR-2 önerisi; +3–8 puan bekleniyor). Bant içinde, şart değil.
+- **Mora 17 (%49,5; −30 gerekir): güçlendir.** Faz 2 10d10 → 20d10 (tur 1 değeri) + 3. eşlikçi (Stone Golem); 17'deki sıçrama partinin 9. seviye
+  büyülerinden (Meteor Swarm, Mass Heal).
+- **Tarvok 11 (%9; +11 en az, +21 hedef): zayıflat.** LR 3 → 2 ya da Dairesel Yıkım kurtarma DC 19 → 17 (BOSS-HEDEF önerisindeki %40–60 kolu);
+  ikisi birlikte hedefe yaklaştırır.
+- **Tarvok 13 (%46,5, Çöl %54; −16 gerekir): güçlendir.** Faz 2 2d10 → 5d10 ve Faz 2 ek efsanevi 0 → 1 (BOSS-AYAR-2 öncesi değerler). Çöl/Mağara farkı
+  13'te ters döndü (Çöl partiye 15 puan kolay); ayar iki haritada birlikte ölçülmeli.
+- Seviyeli karşılaşma istenmezse (b): boss'ların hedef aralığı tek seviyeye daraltılır (Mora 16, Tarvok 12); bu ikisi `icerik/` ile de tutuyor.
+
+Doğrulama: kod değişmedi; `npm run typecheck` + `npm run build`. `check:harita` ve `check:ses` dokunulmadığı için çalıştırılmadı.
