@@ -5,6 +5,7 @@
  * uzun dinlenme her şeyi doldurur, harcanan HP zarlarının tamamını geri verir (SRD 5.2.1 s. 185 Long Rest; GENEL-SAVAS-DENETIM G5).
  * Saf fonksiyonlar; zar `rng` ile.
  */
+import type { SakatlikKaydi } from '../battle/sakatlik';
 import { gainedFeatures } from './classFeatures';
 import { lineageOf } from './lineage';
 import { featResources } from './backgrounds';
@@ -17,6 +18,7 @@ import { MAX_EXHAUSTION, exhaustionAfterLongRest } from './exhaustion';
 import { deriveStats, type CharacterSheet } from './stats';
 import { classesOf, isMultiSheet, keyClassOf, mcImpl, sheetClassLevel } from './mcHook';
 import type { Rng } from './dice';
+import { HEROIC_RESOURCE } from './heroicInspiration';
 
 export interface CharacterStatus {
   hp: number;
@@ -63,13 +65,26 @@ export interface CharacterStatus {
    * (biçim değişimi yok). Remove Curse ile kaldırma savaş dışı (Game Master).
    */
   lanet?: { likantrop: string; /** KARAR104-KALAN: savaşta 0 HP'de canavara dönüştü (Game Master'ın denetimine geçti). */ donustu?: true };
+  /**
+   * Görev SAKATLIK-S2 (ev kuralı `sakatlik`): kalıcı sakatlıklar (savaşta yazılır, `partyStatus.ts`; savaş başında savaşçıya
+   * uygulanır). Kısa/uzun dinlenme ve diriltme silmez; yalnız tapınak tedavisi (S3: büyüler). Yoksa yazılmaz (eski kayıt aynı).
+   */
+  sakatliklar?: SakatlikKaydi[];
 }
 
+/** Görev SAKATLIK-S2: sakatlıkların azami HP'den düşürdüğü toplam (dinlenme bu sınırın üstüne iyileştirmez). */
+export const sakatlikHp = (s: Pick<CharacterStatus, 'sakatliklar'> | undefined): number =>
+  (s?.sakatliklar ?? []).reduce((n, r) => n + (r.hp ?? 0), 0);
+const capHp = (hp: number, sheet: CharacterSheet, s: CharacterStatus): number =>
+  (s.sakatliklar?.length ? Math.min(hp, Math.max(1, fullStatus(sheet).hp - sakatlikHp(s))) : hp);
+
 /** Kuyruk K48: Moral alanları olduğu gibi taşınır (yoksa yazılmaz; eski kayıt aynı). */
-const moralPart = (s: CharacterStatus): Pick<CharacterStatus, 'moral' | 'moralOlum' | 'lanet'> =>
+const moralPart = (s: CharacterStatus): Pick<CharacterStatus, 'moral' | 'moralOlum' | 'lanet' | 'sakatliklar'> =>
   ({ ...(s.moral !== undefined ? { moral: s.moral } : {}), ...(s.moralOlum ? { moralOlum: true as const } : {}),
     // Görev KARAR104 (A4): lanet işareti dinlenmelerde kalır.
-    ...(s.lanet ? { lanet: { ...s.lanet } } : {}) });
+    ...(s.lanet ? { lanet: { ...s.lanet } } : {}),
+    // Görev SAKATLIK-S2: sakatlıklar dinlenmelerde kalır.
+    ...(s.sakatliklar?.length ? { sakatliklar: s.sakatliklar.map((r) => ({ ...r })) } : {}) });
 
 /** Görev MC2: çoklu sınıfın can zarı havuzu (zar türü → sayı; aynı türler birleşir). Tek sınıfta null. */
 export const hitDicePool = (sheet: CharacterSheet): Partial<Record<6 | 8 | 10 | 12, number>> | null =>
@@ -143,6 +158,9 @@ export function currentStatus(sheet: CharacterSheet, status?: CharacterStatus): 
     // Kuyruk P12: yeni kazanılan sayaç kaynağı (`depot`) başlangıç değeriyle gelir (`full.resources`; diğerlerinde en çok değer).
     resources[id] = left === undefined ? (full.resources[id] ?? max) : spent === null ? Math.min(max, Math.max(0, left)) : Math.max(0, max - spent);
   }
+  // Görev HEROIC-INSPIRATION-TAM (SRD 5.2.1 s. 7): Heroic Inspiration her karakterin kâğıdında kalır (Game Master verir,
+  // Heroic Warrior savaşta kazandırır); türün en çoğu olmayan karakterde de en çok 1.
+  if (resources[HEROIC_RESOURCE] === undefined && (status.resources[HEROIC_RESOURCE] ?? 0) > 0) resources[HEROIC_RESOURCE] = 1;
   // K10: HP de aynı kalıpla (seviye atlayınca alınan hasar kadar eksik; 0 HP'de kalan 0 kalır).
   const hp = status.hpMax !== undefined && status.hp > 0
     ? Math.max(1, full.hp - Math.max(0, status.hpMax - status.hp))
@@ -170,7 +188,14 @@ export function currentStatus(sheet: CharacterSheet, status?: CharacterStatus): 
 
 /** Durum tam mı (dinlenmeye gerek yok). */
 export function isRested(sheet: CharacterSheet, status?: CharacterStatus): boolean {
-  return JSON.stringify(currentStatus(sheet, status)) === JSON.stringify(fullStatus(sheet));
+  const full = fullStatus(sheet);
+  const cur = currentStatus(sheet, status);
+  // Görev HEROIC-INSPIRATION-TAM: dinlenmenin vermediği Heroic Inspiration (Game Master'dan) "dinlenmemiş" saydırmaz.
+  if (full.resources[HEROIC_RESOURCE] === undefined && cur.resources[HEROIC_RESOURCE] !== undefined) {
+    const { [HEROIC_RESOURCE]: _h, ...rest } = cur.resources;
+    return JSON.stringify({ ...cur, resources: rest }) === JSON.stringify(full);
+  }
+  return JSON.stringify(cur) === JSON.stringify(full);
 }
 
 function restState(sheet: CharacterSheet, s: CharacterStatus): RestState {
@@ -209,7 +234,7 @@ export function shortRestStatus(sheet: CharacterSheet, status: CharacterStatus |
   const max = fullStatus(sheet).resourceMax ?? fullStatus(sheet).resources;
   return {
     status: {
-      hp: r.state.hp, hitDiceSpent: sheet.level - r.state.hitDiceLeft, ...spentByPart(sheet, r.spentBy), slots: r.state.spellSlots, slotMax: s.slotMax ?? [], resourceMax: s.resourceMax ?? {}, hpMax: s.hpMax ?? r.state.hp,
+      hp: capHp(r.state.hp, sheet, s), hitDiceSpent: sheet.level - r.state.hitDiceLeft, ...spentByPart(sheet, r.spentBy), slots: r.state.spellSlots, slotMax: s.slotMax ?? [], resourceMax: s.resourceMax ?? {}, hpMax: s.hpMax ?? r.state.hp,
       // Görev MC3 (SRD 5.2.1 s. 70 Pact Magic: kısa ya da uzun dinlenmede dolar): ayrı Pact havuzu.
       ...pactFill(sheet, s),
       resources: rechargeItems(sheet, sorcerousRestoration(sheet, rechargeResources({ ...s.resources, ...(recovery.used ? { arcaneRecovery: 0 } : {}), ...(natural.used ? { naturalRecovery: 0 } : {}) },
@@ -307,7 +332,7 @@ export function longRestStatus(sheet: CharacterSheet, status: CharacterStatus | 
   if (s.hp <= 0 && zeroHp === 'srd') return { ...s, hp: 1 };
   const r = longRest(restState(sheet, s));
   return {
-    hp: r.hp, hitDiceSpent: sheet.level - r.hitDiceLeft, slots: r.spellSlots, slotMax: s.slotMax ?? [], resourceMax: s.resourceMax ?? {}, hpMax: s.hpMax ?? r.hp,
+    hp: capHp(r.hp, sheet, s), hitDiceSpent: sheet.level - r.hitDiceLeft, slots: r.spellSlots, slotMax: s.slotMax ?? [], resourceMax: s.resourceMax ?? {}, hpMax: s.hpMax ?? r.hp,
     // Görev MC3: ayrı Pact havuzu uzun dinlenmede dolar.
     ...pactFill(sheet, s),
     // Görev TE99: eşya yükleri "daily at dawn" kuralıyla (veride `recharge`; tek kullanımlık eşya dolmaz).

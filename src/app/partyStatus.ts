@@ -9,6 +9,7 @@ import { currentStatus, type CharacterStatus } from '../rules/characterRest';
 import { resourceDef } from '../rules/classFeatures';
 import { isItemResource } from '../rules/itemCharges';
 import { mcImpl } from '../rules/mcHook';
+import { HEROIC_RESOURCE } from '../rules/heroicInspiration';
 
 /** Görev TE99: savaşçıda bulunmayınca sıfırlanmayan kaynaklar (eşya yükü, tür kaynağı). */
 const keepWhenAbsent = (id: string): boolean => isItemResource(id) || !!resourceDef(id)?.race;
@@ -24,6 +25,8 @@ export function withStatus(c: Combatant, ch: Pick<SavedCharacter, 'sheet' | 'sta
     ...(s.lanet?.likantrop && !c.effects?.some((e) => e.lycanthropy) ? { effects: [...(c.effects ?? []), { id: 'likantropi', name: `Likantropi (${s.lanet.likantrop})`, sourceId: '', until: 1_000_000, lycanthropy: s.lanet.likantrop }] } : {}),
     // Kuyruk K48: kayıtlı Moral (savaş başında kural kapalıysa `withMorale` siler).
     ...(s.moral !== undefined ? { moral: s.moral } : {}),
+    // Görev SAKATLIK-S2: kayıtlı sakatlıklar savaşçıya (etkileri savaş başında `withSakatlikMarks`; kural kapalıyken etkisiz durur).
+    ...(s.sakatliklar?.length ? { sakatliklar: s.sakatliklar.map((r) => ({ ...r })) } : {}),
     // Kuyruk 19: savaşta harcanan HP zarı (Lifedrinker) kayıtlı durumdan.
     // Görev MC4: çoklu sınıf havuzu zar türü başına (`hitDiceSpentBy`).
     ...(c.hitDice ? { hitDice: c.hitDice.pool ? mcImpl().battleHitDice(ch.sheet, s) : { ...c.hitDice, left: Math.max(0, ch.sheet.level - s.hitDiceSpent) } } : {}),
@@ -65,7 +68,12 @@ export function applyBattleResult(characters: SavedCharacter[], state: BattleSta
         return by && Object.keys(by).length ? { hitDiceSpentBy: by } : {};
       })(),
       // Görev TE99: savaşta olmayan eşya/tür kaynağı (ör. anahtar kapalı) kayıtlı değerinde kalır.
-      resources: Object.fromEntries(Object.keys(prev.resources).map((id) => [id, c.resources[id] ?? (keepWhenAbsent(id) ? prev.resources[id] ?? 0 : 0)])),
+      resources: {
+        ...Object.fromEntries(Object.keys(prev.resources).map((id) => [id, c.resources[id] ?? (keepWhenAbsent(id) ? prev.resources[id] ?? 0 : 0)])),
+        // Görev HEROIC-INSPIRATION-TAM (SRD 5.2.1 s. 7): savaşta kazanılan ya da harcanan Heroic Inspiration her karakterin
+        // kâğıdına yazılır (en çok 1; Heroic Warrior'ın savaşta verdiği hak da kalır).
+        ...(c.resources[HEROIC_RESOURCE] !== undefined ? { [HEROIC_RESOURCE]: c.resources[HEROIC_RESOURCE]! > 0 ? 1 : 0 } : {}),
+      },
       // Görev WS92: savaşta kazanılan slot (Wild Resurgence, Nature Magician, Font of Magic) karaktere yazılır; üst sınır
       // tablonun en çoğu (`slotMax`). Eskiden savaş başındaki kalan slot üst sınırdı (kazanılan slot savaş sonunda kayboluyordu).
       // Görev B93: Font of Magic ile yaratılan slot (önceden kalan fazla dahil) tablonun üstüne çıkabilir; uzun dinlenmede kaybolur.
@@ -90,6 +98,11 @@ export function applyBattleResult(characters: SavedCharacter[], state: BattleSta
         // KARAR104-KALAN: 0 HP'de canavara dönüşen (savaştan `likantrop` çekilmesi ya da savaşı bitiren düşüş) işaretlenir.
         const turned = !!kind && (c.offFloor === 'likantrop' || c.hp <= 0) ? { donustu: true as const } : {};
         return kind ? { lanet: { likantrop: kind, ...(prev.lanet?.donustu ? { donustu: true as const } : {}), ...turned } } : prev.lanet ? { lanet: { ...prev.lanet } } : {};
+      })(),
+      // Görev SAKATLIK-S2: savaşta yazılan sakatlıklar kalıcı (ölen, likantrop dönüşen dahil: G10, G11); savaşçıda kayıt yoksa önceki.
+      ...((): Partial<CharacterStatus> => {
+        const list = c.sakatliklar ?? prev.sakatliklar;
+        return list?.length ? { sakatliklar: list.map((r) => ({ ...r })) } : {};
       })(),
     };
     return { ...ch, status: next };

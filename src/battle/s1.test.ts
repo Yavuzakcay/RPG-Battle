@@ -17,7 +17,7 @@ import { MAX_EXHAUSTION, exhaustionAfterLongRest, exhaustionD20Penalty, exhausti
 import { resolveSave } from '../rules/attack';
 import { spells } from '../data';
 import srdSpells from '../../data/srd/spells.json';
-import { restoreSession, SAVE_VERSION } from '../app/battleSave';
+import { LOADABLE_VERSIONS, restoreSession, SAVE_VERSION } from '../app/battleSave';
 import { tokenFilters } from '../ui/statusFx';
 import { statusIcons } from '../ui/damageFloats';
 import type { Offset } from '../rules/hex';
@@ -212,7 +212,10 @@ describe('diğer büyüler', () => {
 describe('eski kayıtlar', () => {
   it('bitkinlik ve uçuş alanı olmayan kayıt yüklenir; kayıt sürümü 19', () => {
     const { state } = arena();
-    expect(SAVE_VERSION).toBe(27); // MC3 slot_spent.pact için 27 (KARAR104 26, KARAR101 25; Ready 24; Kuyruk 43: 22–23)
+    // Entegrasyon 2026-11-28: sayı sabit yazılmaz; güncel kayıt sürümü yüklenebilenlerin sonuncusu ve 3'ten beri hepsi yüklenir
+    // (30 HEROIC-INSPIRATION-TAM, 29 SAKATLIK-S1, 28 KATALOG-F0, 27 MC3, 26 KARAR104, 25 KARAR101, 24 Ready).
+    expect(LOADABLE_VERSIONS.at(-1)).toBe(SAVE_VERSION);
+    expect(LOADABLE_VERSIONS).toEqual(Array.from({ length: SAVE_VERSION - 2 }, (_, i) => i + 3));
     const r = restoreSession(JSON.stringify({ version: 14, savedAt: '', events: [{ type: 'battle_started', state }] }));
     expect(r.ok).toBe(true);
     if (r.ok) expect(isAirborne(r.session.state.combatants.A as Combatant)).toBe(false);

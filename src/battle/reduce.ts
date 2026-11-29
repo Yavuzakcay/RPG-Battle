@@ -41,6 +41,7 @@ import { helpOnlySelf } from './genel96';
 import { te99On } from './te99Surum';
 import { karar101On } from './karar101Surum';
 import { syncKarar101 } from './karar101';
+import { sakatlikEffect, sakatlikKaldirPatch, sakatlikPatch } from './sakatlik';
 
 /** Yürüyüşün sonundaki düz koşuyu bulur; önceki koşu aynı yönde sürüyorsa üstüne ekler. */
 function runAfter(start: Offset, path: Offset[], before: Combatant['run']): Combatant['run'] {
@@ -383,6 +384,16 @@ function withEffects(state: BattleState, id: string, effects: DamageEffect[]): B
     const unconscious = c.conditions.includes('Unconscious') ? c.conditions : [...c.conditions, 'Unconscious'];
     if (e.kind === 'dying') {
       next = withCombatant(next, id, { life: 'dying', deathSaves: { successes: 0, failures: 0 }, conditions: unconscious });
+      // Görev SAKATLIK-S1 (111+): kalıcı sakatlık: liste, azami HP / yetenek düşüşü, süren etki `sakatlik:<id>` (kademe artışında yenilenir).
+      const inj = e.injury;
+      const hurt = inj ? next.combatants[id] : undefined;
+      if (inj && hurt) {
+        next = withCombatant(next, id, sakatlikPatch(hurt, inj));
+        const fxId = `sakatlik:${inj.id}`;
+        if (next.combatants[id]?.effects?.some((x) => x.id === fxId)) next = applyEvent(next, { type: 'effect_ended', targetId: id, effectId: fxId, name: fxId, reason: 'expired' });
+        const effect = sakatlikEffect(inj.id, inj.kademe);
+        if (effect) next = applyEvent(next, { type: 'effect_added', targetId: id, effect });
+      }
     }
     if (e.kind === 'instant_death') next = withCombatant(next, id, { life: 'dead', conditions: unconscious });
     if (e.kind === 'death_save_failed') {
@@ -1139,13 +1150,28 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
     case 'drain_restored': {
       const c = state.combatants[event.targetId];
       if (!c) throw new Error(`Savaşçı bulunamadı: ${event.targetId}`);
-      if (event.what === 'maxHp') return withCombatant(state, c.id, { maxHp: c.maxHp + (c.maxHpLoss ?? 0), maxHpLoss: undefined });
+      // Görev SAKATLIK-S3-A: `keep` sakatlığın payı (geri verilmez; olay yalnız 111+ savaşta bu alanla üretilir).
+      const keep = event.keep;
+      if (event.what === 'maxHp') {
+        const back = Math.max(0, (c.maxHpLoss ?? 0) - (keep?.amount ?? 0));
+        return withCombatant(state, c.id, { maxHp: c.maxHp + back, maxHpLoss: keep?.amount ? keep.amount : undefined });
+      }
       const loss = c.abilityLoss?.[event.what];
       if (!loss) return state;
       const ab = event.what;
       const rest = { ...c.abilityLoss }; delete rest[ab];
-      return withCombatant(state, c.id, { abilityLoss: Object.keys(rest).length ? rest : undefined,
-        modifiers: { ...c.modifiers, [ab]: c.modifiers[ab] - loss.mod }, saves: { ...c.saves, [ab]: c.saves[ab] - loss.mod } });
+      const keepMod = keep?.mod ?? 0;
+      return withCombatant(state, c.id, { abilityLoss: keep?.amount ? { ...rest, [ab]: { amount: keep.amount, mod: keepMod } } : Object.keys(rest).length ? rest : undefined,
+        modifiers: { ...c.modifiers, [ab]: c.modifiers[ab] - (loss.mod - keepMod) }, saves: { ...c.saves, [ab]: c.saves[ab] - (loss.mod - keepMod) } });
+    }
+    case 'injury_healed': {
+      // Görev SAKATLIK-S3-A: kayıt, azami HP/yetenek payı ve süren etki (verdiği durumlarla) kalkar.
+      const c = state.combatants[event.targetId];
+      if (!c) throw new Error(`Savaşçı bulunamadı: ${event.targetId}`);
+      let next = withCombatant(state, c.id, sakatlikKaldirPatch(c, event.id));
+      const fxId = `sakatlik:${event.id}`;
+      if (next.combatants[c.id]?.effects?.some((x) => x.id === fxId)) next = applyEvent(next, { type: 'effect_ended', targetId: c.id, effectId: fxId, name: fxId, reason: 'dispelled' });
+      return next;
     }
     case 'hit_die_spent': {
       const c = state.combatants[event.actorId];
@@ -1553,6 +1579,11 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
       return withCombatant(state, event.actorId, { heads: event.heads, headsLost: event.lost, headsFire: event.fire, headsTurnHp: event.turnHp });
     case 'burst_done':
       return withCombatant(state, event.actorId, { burstDone: true });
+    case 'inspiration_granted': {
+      // Görev HEROIC-INSPIRATION-TAM (111+): hak alana 1 (en çok bir); `lost` durumu değiştirmez.
+      const to = event.toId ? state.combatants[event.toId] : undefined;
+      return to ? withCombatant(state, to.id, { resources: { ...to.resources, heroicInspiration: 1 } }) : state;
+    }
     case 'ai_role_set': {
       const c = state.combatants[event.targetId];
       if (!c) throw new Error(`Savaşçı bulunamadı: ${event.targetId}`);

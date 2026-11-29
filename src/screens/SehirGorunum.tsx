@@ -42,7 +42,7 @@ export function SehirGorunumEkrani(props: {
         {tg.hizmet === 'sifa' && (
           <>
             {y.hub.han && <p><button type="button" onClick={() => run({ type: 'inn_rest' })}>{C.heal}</button></p>}
-            {y.hub.tapinak && state.tasma && <HubTemple state={state} run={run} />}
+            {y.hub.tapinak && <HubTemple state={state} run={run} />}
           </>
         )}
         {tg.hizmet === 'dukkan' && <HubShop state={state} run={run} />}

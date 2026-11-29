@@ -1,4 +1,6 @@
 /** Büyü yapma: slot harcama, saldırı ve save büyüleri, iyileştirme, durumlar. */
+import { dominantType, sakatlikAdaylari, sakatlikPay } from './sakatlik';
+import { sakatlikSurumOn } from './sakatlikSurum';
 import { featureLevel } from './classLevel';
 import { b94On } from './b94Surum';
 import { ws92On } from './ws92Surum';
@@ -357,7 +359,7 @@ function executeAreaCast(state: BattleState, actor: Combatant, cmd: CastCommand,
     const adjusted = amount > 0 ? adjustDamage(amount, damageType, prof94) : { amount: 0, note: null };
     const amount2 = second ? saveDamage(t, ability, save.success, second.total, !!m.halfOnSave) : 0;
     const adjusted2 = second && amount2 > 0 ? adjustDamage(amount2, second.type, profileIn(state, t, true, actor)) : { amount: 0, note: null };
-    const fx = damageEffects(t, adjusted.amount + adjusted2.amount, damageType ?? '', false, rng);
+    const fx = damageEffects(t, adjusted.amount + adjusted2.amount, damageType ?? '', false, rng, t.sakatlikOn && second ? dominantType([{ amount: adjusted.amount, type: damageType }, { amount: adjusted2.amount, type: second.type }]) : undefined);
     // Görev B3: başarısızlıkta süren etki varsa durumlar etkiyle gelir (Fear, Hypnotic Pattern).
     // Kuyruk 19: yeni eklenen başarısızlık etkisi anahtara bağlı (`failEffectGate`; Vitriolic Sphere'in gecikmeli asidi).
     const fe = m.failEffect && (!m.failEffectGate || globalRule(state, m.failEffectGate)) ? m.failEffect : undefined;
@@ -1113,7 +1115,7 @@ function castSpell(state: BattleState, actor: Combatant, cmd: CastCommand, spell
       const total = hit ? hr?.damage ?? 0 : miss?.amount ?? 0;
       if (hr?.events.length) { events.push(...hr.events); current = applyEvents(current, hr.events); }
       if (miss?.events.length) { events.push(...miss.events); current = applyEvents(current, miss.events); }
-      const fx = damageEffects(t, total, m.damageType ?? '', hit && res.critical, rng);
+      const fx = damageEffects(t, total, m.damageType ?? '', hit && res.critical, rng, t.sakatlikOn && hit ? dominantType([{ amount: adj.amount, type: m.damageType }, ...bonus.extras.map((x) => ({ amount: x.applied, type: x.type }))]) : undefined);
       ev = {
         type: 'attack_resolved', actorId: actor.id, targetId: t.id, label: spell.name, mode,
         reasons: sources.map((s) => s.reason), d20: res.d20.rolls, natural: res.d20.kept, total: res.total,
@@ -2138,9 +2140,20 @@ function executeRestore(state: BattleState, actor: Combatant, cmd: CastCommand, 
   if (!spare96 && !crossOk(cmd) && (t.side !== actor.side || t.civilian && t.side !== 'party')) return fail(`${spell.name} yalnızca dostlara.`);
   if (t.summon) return fail(`${spell.name} çağrılmış yaratığa yapılmaz.`);
   let ev: BattleEvent;
-  if (m.kind === 'cure' && m.restoreChoices && globalRule(state, 'spellsK19')) {
+  // Görev SAKATLIK-S3-A: kalıcı sakatlık (eşleme `data/sakatlik.json` `sifa`): açık seçim `sakatlik:<id>`, yoksa kaldırılacak durum
+  // sakatlığın süren etkisinden geliyorsa o sakatlık, durum yoksa ilk uygun sakatlık. Döküm başına tek sakatlık.
+  const injAll = m.kind === 'cure' && t.life !== 'dead' && sakatlikSurumOn(state) ? sakatlikAdaylari(t.sakatliklar, spell.id) : [];
+  const injChosen = cmd.choice?.startsWith('sakatlik:') ? cmd.choice.slice('sakatlik:'.length) : undefined;
+  if (injChosen !== undefined && !injAll.includes(injChosen)) return fail(`${t.name} üzerinde ${spell.name} ile kaldırılacak bu sakatlık yok.`);
+  const condNow = (m.cures ?? []).find((x) => t.conditions.includes(x));
+  const injAuto = !m.restoreChoices || !globalRule(state, 'spellsK19')
+    ? injAll.find((id) => !condNow || (t.effects ?? []).some((e) => e.id === `sakatlik:${id}` && e.grants?.includes(condNow))) : undefined;
+  const injPick = injChosen ?? injAuto;
+  if (injPick) {
+    ev = { type: 'injury_healed', targetId: t.id, id: injPick, label: spell.name };
+  } else if (m.kind === 'cure' && m.restoreChoices && globalRule(state, 'spellsK19')) {
     if (t.life === 'dead') return fail(`${t.name} ölü.`);
-    const opts = restoreOptions(t);
+    const opts = restoreOptions(t, spell.id, state);
     const pick = !cmd.choice || cmd.choice === 'gr-auto' ? opts[0] : opts.find((o) => o.key === cmd.choice || o.key.startsWith(`${cmd.choice}:`));
     if (!pick) return fail(`${t.name} üzerinde kaldırılacak ${cmd.choice && cmd.choice !== 'gr-auto' ? 'bu' : 'bir'} etki yok.`);
     ev = pick.event(spell.name);
@@ -2183,7 +2196,7 @@ function executeRestore(state: BattleState, actor: Combatant, cmd: CastCommand, 
  * Kuyruk 19: Greater Restoration'ın kaldırabileceği etkiler (SRD 5.2.1 sırasıyla): 1 Exhaustion, Charmed, Petrified,
  * lanet (Bestow Curse), yetenek puanı azalması, HP maksimumu azalması. Anahtar seçimle eşleşir (`gr-ability:str`).
  */
-function restoreOptions(t: Combatant): Array<{ key: string; event: (label: string) => BattleEvent }> {
+function restoreOptions(t: Combatant, spellId: string, state: BattleState): Array<{ key: string; event: (label: string) => BattleEvent }> {
   const out: Array<{ key: string; event: (label: string) => BattleEvent }> = [];
   if ((t.exhaustion ?? 0) > 0) out.push({ key: 'gr-exhaustion', event: (label) => ({ type: 'exhaustion_changed', targetId: t.id, level: (t.exhaustion ?? 0) - 1, reason: label }) });
   for (const c of ['Charmed', 'Petrified']) {
@@ -2191,10 +2204,16 @@ function restoreOptions(t: Combatant): Array<{ key: string; event: (label: strin
   }
   const curse = (t.effects ?? []).find((e) => CURSES.includes(e.id));
   if (curse) out.push({ key: 'gr-curse', event: () => ({ type: 'effect_ended', targetId: t.id, effectId: curse.id, name: curse.name ?? curse.id, reason: 'dispelled' }) });
+  // Görev SAKATLIK-S3-A (111+): HP maksimumu / yetenek seçimleri sakatlığın payını geri vermez (`keep`); sakatlık kendi seçimiyle.
+  const pay = sakatlikSurumOn(state) ? sakatlikPay(t) : { hp: 0, yetenek: {} as ReturnType<typeof sakatlikPay>['yetenek'] };
   for (const ab of Object.keys(t.abilityLoss ?? {}) as Array<keyof Combatant['modifiers']>) {
-    out.push({ key: `gr-ability:${ab}`, event: (label) => ({ type: 'drain_restored', targetId: t.id, what: ab, label }) });
+    const loss = t.abilityLoss?.[ab] as { amount: number; mod: number };
+    const own = pay.yetenek[ab];
+    if (own && loss.amount <= own.amount && loss.mod === own.mod) continue;
+    out.push({ key: `gr-ability:${ab}`, event: (label) => ({ type: 'drain_restored', targetId: t.id, what: ab, label, ...(own ? { keep: { amount: own.amount, mod: own.mod } } : {}) }) });
   }
-  if (t.maxHpLoss) out.push({ key: 'gr-maxhp', event: (label) => ({ type: 'drain_restored', targetId: t.id, what: 'maxHp', label }) });
+  if (t.maxHpLoss && t.maxHpLoss > pay.hp) out.push({ key: 'gr-maxhp', event: (label) => ({ type: 'drain_restored', targetId: t.id, what: 'maxHp', label, ...(pay.hp ? { keep: { amount: pay.hp } } : {}) }) });
+  if (sakatlikSurumOn(state)) for (const id of sakatlikAdaylari(t.sakatliklar, spellId)) out.push({ key: `sakatlik:${id}`, event: (label) => ({ type: 'injury_healed', targetId: t.id, id, label }) });
   return out;
 }
 

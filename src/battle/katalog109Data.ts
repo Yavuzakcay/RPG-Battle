@@ -6,7 +6,7 @@ import data from '../../data/katalog-gucler.json';
 import { katalog109On } from './katalog109Surum';
 import { katalog110On } from './katalog110Surum';
 import type { K109Monster } from './katalog109Types';
-import type { BattleState } from './types';
+import type { BattleState, Combatant } from './types';
 
 const DATA = (data as unknown as { canavarlar: Record<string, K109Monster> }).canavarlar;
 
@@ -30,6 +30,11 @@ export function gucOf(s: Pick<BattleState, 'kuralSurumu'> | undefined, monsterId
   if (!b) { const { s110: _x, ...base } = g; b = base; BASE109.set(monsterId, b); }
   return b;
 }
+/**
+ * Görev DUSMAN-KAGIT-2B: savaşçının katalog kaydı kimliği: canavar kimliği, yoksa kâğıt bossun kurulumda bağlanan katalog
+ * kimliği (`katalogId`; profilin `katalog` alanından, yalnız B aşamasından sonra kurulan savaşçıda). Canavar yolu aynen.
+ */
+export const gucKimligi = (c: Pick<Combatant, 'monsterId' | 'katalogId'>): string | undefined => c.monsterId ?? c.katalogId;
 /** Bütün kayıtlar (testler ve belgeler için). */
 export const allGuc = (): Record<string, K109Monster> => DATA;
 
@@ -37,14 +42,14 @@ export const allGuc = (): Record<string, K109Monster> => DATA;
  * Savaş başı (ve savaşta eklenen canavarın) 109 süren etkisi: canavar auraları (`auraCore`) ve pasifler (`pasif`: `k109` ve diğer
  * ActiveEffect alanları). Kayıt yoksa undefined. `monsterAbilitySetup` çağırır.
  */
-export function k109SetupEffect(s: Pick<BattleState, 'kuralSurumu'>, c: { id: string; name: string; monsterId?: string }): import('./types').ActiveEffect | undefined {
-  const g = gucOf(s, c.monsterId);
+export function k109SetupEffect(s: Pick<BattleState, 'kuralSurumu'>, c: { id: string; name: string; monsterId?: string; katalogId?: string }): import('./types').ActiveEffect | undefined {
+  const g = gucOf(s, gucKimligi(c));
   if (!g || (!g.auralar?.length && !g.pasif)) return undefined;
   return { ...(g.pasif ?? {}), id: `k109:${c.id}`, name: c.name, sourceId: c.id, ...(g.auralar?.length ? { auras: g.auralar } : {}) } as import('./types').ActiveEffect;
 }
 /** Savaş başının süreli etkileri (`baslangic`; Groggy Veil): mutlak tura dek. */
-export function k109StartEffects(s: Pick<BattleState, 'kuralSurumu'>, c: { id: string; monsterId?: string }): import('./types').ActiveEffect[] {
-  return (gucOf(s, c.monsterId)?.baslangic ?? []).map((b, i) => ({ ...b.etki, id: `k109:${c.id}:start:${i}`, sourceId: c.id, until: b.tur }) as import('./types').ActiveEffect);
+export function k109StartEffects(s: Pick<BattleState, 'kuralSurumu'>, c: { id: string; monsterId?: string; katalogId?: string }): import('./types').ActiveEffect[] {
+  return (gucOf(s, gucKimligi(c))?.baslangic ?? []).map((b, i) => ({ ...b.etki, id: `k109:${c.id}:start:${i}`, sourceId: c.id, until: b.tur }) as import('./types').ActiveEffect);
 }
 
 /** Yetenek listesine 109 yamaları (kimliğe göre alan üstüne yazma) ve yeni yetenekler. */
@@ -63,8 +68,8 @@ export function k109Legendary<T extends { id: string }>(s: Pick<BattleState, 'ku
 }
 
 /** Sahibine bağlı alanlar (savaş başında; `bagliAlanlar`). */
-export function k109SetupZones(s: Pick<BattleState, 'kuralSurumu'>, c: { id: string; side: import('./types').Side; monsterId?: string }): import('./types').SpellZone[] {
-  return (gucOf(s, c.monsterId)?.bagliAlanlar ?? []).map((z, i) => ({ id: `k109:${c.id}:bagli:${i}`, spellId: `k109:${z.name}`, name: z.name, casterId: c.id, side: c.side,
+export function k109SetupZones(s: Pick<BattleState, 'kuralSurumu'>, c: { id: string; side: import('./types').Side; monsterId?: string; katalogId?: string }): import('./types').SpellZone[] {
+  return (gucOf(s, gucKimligi(c))?.bagliAlanlar ?? []).map((z, i) => ({ id: `k109:${c.id}:bagli:${i}`, spellId: `k109:${z.name}`, name: z.name, casterId: c.id, side: c.side,
     dc: 0, slotLevel: 0, hexes: [], anchorId: c.id, radius: z.radius, spec: z.spec as import('./types').SpellZone['spec'] }));
 }
 /** Yalnız dost olabilen katalog canavarları (sürümden bağımsız kurulum kuralı). */
