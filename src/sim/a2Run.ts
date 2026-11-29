@@ -15,6 +15,8 @@ declare const process: { argv: string[] };
 const args = process.argv.slice(2).filter((a) => a !== '--');
 const opt = (n: string) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : undefined; };
 const runs = Number(args.find((a) => /^\d+$/.test(a)) ?? 100);
+// Görev YZ-DUZELT: `--kural-surumu N` ya da KURAL_SURUMU (önce/sonra ölçümü).
+{ const v = opt('--kural-surumu') ?? (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env?.KURAL_SURUMU; if (v) (await import('../battle/create')).setDefaultRuleVersion(Number(v)); }
 const data = a2 as unknown as { seviyeler: number[]; partiler: string[]; senaryolar: string[]; kolay: Record<string, Record<string, Record<string, number>>> };
 const parties = opt('--parti') ? [opt('--parti') as string] : data.partiler;
 const levels = opt('--seviye') ? [Number(opt('--seviye'))] : data.seviyeler;
