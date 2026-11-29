@@ -1,6 +1,7 @@
 /** Karakter formundan ve canavar şablonundan savaşçı oluşturma, savaşı başlatma. */
 import { withSakatlikMarks } from './sakatlik';
 import { socketParts } from '../rules/sockets';
+import { BOSS_ESYA113_VERSION } from './bossEsya113Surum';
 import { soulBondSetup } from './katalog109Ozel';
 import { KARAR104_VERSION } from './karar104Surum';
 import { bindableItem, boundWeaponId } from '../rules/itemBinding';
@@ -217,8 +218,10 @@ function withSockets(sheet: CharacterSheet, c: Combatant): Combatant {
   if (!sheet.yuvalar) return c;
   const sk = socketParts(sheet);
   if (!sk.effects.length && !sk.hits.length) return c;
+  // Görev BOSS-ESYA-KANCA (113): Hükümdar Vuruşu turda bir ve kaynaşmış taşların türünden seçilir (112 ve altı: her isabet, ilk taş).
+  const hits = defaultRuleVersion() >= BOSS_ESYA113_VERSION ? sk.hits.map((h) => ({ ...h, turdaBir: `hukumdar:${h.label}`, ...(h.types.length > 1 ? { secim: h.types } : {}) })) : sk.hits;
   return { ...c, effects: [...(c.effects ?? []), ...sk.effects.map((e) => ({ ...e, sourceId: c.id }) as unknown as ActiveEffect)],
-    ...(sk.hits.length ? { itemHits: [...(c.itemHits ?? []), ...sk.hits] } : {}) };
+    ...(hits.length ? { itemHits: [...(c.itemHits ?? []), ...hits.map(({ types: _t, ...h }) => h)] } : {}) };
 }
 
 function combatantFromSheet0(

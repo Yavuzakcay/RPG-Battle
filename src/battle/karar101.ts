@@ -56,7 +56,10 @@ export function stoneEnduranceFx(target: Combatant, applied: number, rng: Rng): 
     options: [{ id: spec.id, name: spec.name }], suggested: { option: spec.id },
   });
   if (ans?.option !== spec.id) return null;
-  const roll = Math.max(0, rollDice(spec.dice, rollTag(rng, { kind: 'damage', by: target.id })).total);
+  // Görev BOSS-ESYA-KANCA (113; paket `tasYankisi`, yalnız 113+ kurulan savaşçıda): azaltma zarına ek.
+  const echo = (target.paket?.ozellikler ?? []).flatMap((f) => f.ilkeller).find((p) => p.tur === 'tasYankisi');
+  const extra = echo && typeof echo.ekZar === 'string' ? rollDice(echo.ekZar, rollTag(rng, { kind: 'damage', by: target.id })).total : 0;
+  const roll = Math.max(0, rollDice(spec.dice, rollTag(rng, { kind: 'damage', by: target.id })).total + extra);
   return { kind: 'stone_endurance', reactionId: spec.id, name: spec.name, roll, amount: Math.min(applied, roll), ...(spec.resource ? { resource: spec.resource } : {}) };
 }
 

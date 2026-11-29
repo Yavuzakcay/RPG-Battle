@@ -52,6 +52,7 @@ import './p9';
 import './p10';
 import './p11hooks';
 import { isP12Feature, p12Execute, p12Problem } from './p12';
+import { alanKurtulmaRun, deathReturnExtras, ekKaynakOk } from './p113';
 import { binekMb7On } from '../binekSurum';
 import { binekMb2On } from '../binekMb2Surum';
 import { mountRuleOf } from '../riderCore';
@@ -216,7 +217,9 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
           if (p.save) { const sv = saveEvent(state, c, t, null, '', false); out.push(sv.ev); if (sv.success) continue; }
           out.push(effect(t, { tauntBy: a.id, icon: '⚔' }));
         }
-        if (p.tur === 'gorunmezlik') out.push(effect(t, { grants: ['Invisible'], ...(val<boolean>(p, 'saldirincaBiter') ? { breakOnAct: true } : {}) }));
+        if (p.tur === 'gorunmezlik') out.push(effect(t, { grants: ['Invisible'], ...(val<boolean>(p, 'saldirincaBiter') && p.hasarlaAcilir !== true ? { breakOnAct: true } : {}),
+          // Görev BOSS-ESYA-KANCA (113): hasar veren saldırı/büyüden sonra turun sonunda açılır (`paket/p113.ts`).
+          ...(p.hasarlaAcilir === true ? { p113: { perde: {} } } : {}) }));
         if (p.tur === 'moralEtkisi' && moraleOn(state) && t.moralMax !== undefined) {
           const now = t.moral ?? t.moralMax;
           const to = Math.max(0, Math.min(t.moralMax, now + flatNum(p.miktar, a)));
@@ -404,6 +407,8 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
       return [{ type: 'slot_created', actorId: a.id, level: cap }];
     }
     // P7: kaynak geri kazanma (üst sınır: verilen ya da savaş başındaki değer).
+    // Görev BOSS-ESYA-KANCA (113): alan kurtulması (`paket/p113.ts`).
+    case 'alanKurtulma': return alanKurtulmaRun(state, a, p, name, `${id}:${state.round}`, rng, c.to, c.targetId);
     case 'kaynakYenile': {
       const r = p.yenile as { id: string; maliyet?: number };
       const id = resKey(a, r.id);
@@ -857,10 +862,12 @@ registerCommandEnd((before, next, events0, cmd, rng) => {
           const target = hp === 'yari' ? Math.floor(me.maxHp / 2) : flatNum(hp, me);
           if (target > me.hp) evs.push({ type: 'healed', actorId: me.id, targetId: me.id, label: (p.ad as string | undefined) ?? feat.ad, amount: target - me.hp, targetHpAfter: Math.min(me.maxHp, target) });
           push(evs);
+          // Görev BOSS-ESYA-KANCA (113): geçici can, patlama, ikinci kaynak.
+          push(deathReturnExtras(cur, cur.combatants[me.id] as Combatant, feat, p, i, rng));
           return;
         }
         const me2 = cur.combatants[c.id] as Combatant;
-        const ready = me2.hp > 0 && kosulOk(cur, me2, p) && canPay(me2, p) && (!!p.kaynak || me2.traitTurns?.[usedFlag] !== 'kullanildi');
+        const ready = me2.hp > 0 && kosulOk(cur, me2, p) && canPay(me2, p) && ekKaynakOk(me2, p) && (!!p.kaynak || me2.traitTurns?.[usedFlag] !== 'kullanildi');
         if (ready && !me2.effects?.some((e) => e.id === eid)) push([{ type: 'effect_added', targetId: me2.id, effect: { id: eid, name: (p.ad as string | undefined) ?? feat.ad, sourceId: me2.id, deathWard: true, icon: '✚' } }]);
         else if (!ready && me2.effects?.some((e) => e.id === eid)) push([{ type: 'effect_ended', targetId: me2.id, effectId: eid, name: (p.ad as string | undefined) ?? feat.ad, reason: 'expired' }]);
       }
@@ -885,6 +892,8 @@ registerAllyHit((state, hit, rng) => {
       if (p.tur !== 'tepki' || !HIT_ETKI.includes(p.etki as string)) continue;
       const olay = val<string>(p, 'olay');
       if (self ? olay !== 'banaIsabet' || !SELF_ETKI.includes(p.etki as string) : olay !== 'dostaIsabet') continue;
+      // BOSS-ESYA-KANCA (113): kurtulmalı ıskalatma `paket/p113.ts`'te.
+      if (self && p.etki === 'iskalat' && p.save) continue;
       if (!canPay(g, p) || !kosulOk(state, g, p, hit.attacker) || (!self && !within(state, g, hit.target, ft(p, 'menzilFt', g)))) continue;
       const s = val<string>(p, 'saldiri');
       if ((s === 'yakin' && !hit.melee) || (s === 'menzilli' && !hit.ranged)) continue;

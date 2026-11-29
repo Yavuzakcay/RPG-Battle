@@ -51,6 +51,7 @@ import { attackHeights, heightOf } from './cover';
 import { damageEffects } from './damage-effects';
 import { grappleHands, knockOutFx } from './karar101';
 import { turnKey } from './economy';
+import { pickHitType, reactedTarget } from './bossEsya113';
 import { celestialStrikeOf } from './celestial';
 import { gazeBreakEvents, karadulHit, karadulOn, kissReady, snareReady } from './karadul';
 import { imzaHit } from './imza';
@@ -355,7 +356,13 @@ export function weaponAttackEvents(
     const pa = adjustDamage(plus, dmgType, tprof);
     bonus = { ...bonus, extras: [...bonus.extras, { label: 'Eşya bonusu', rolls: [], raw: plus, applied: pa.amount, type: dmgType ?? '', note: pa.note }] };
   }
-  for (const oh of result.hit && !option.spell && k19i ? itemHitsFor(actor, option, target, result.d20.kept === 20) : []) {
+  // Görev BOSS-ESYA-KANCA (113): turda bir eklerin bu turki kullanımı (`traitTurns`).
+  const onceTurns: Record<string, string> = {};
+  for (const oh0 of result.hit && !option.spell && k19i ? itemHitsFor(actor, option, target, result.d20.kept === 20) : []) {
+    if (oh0.turdaBir && actor.traitTurns?.[oh0.turdaBir] === turnKey(state)) continue;
+    // Hükümdar Vuruşu: türü kaynaşmış taşlardan seç (öneri hedefe en çok hasar veren: zaaf, sonra dirençsiz).
+    const oh = oh0.secim?.length ? { ...oh0, type: pickHitType(oh0.secim, tprof, actor, target, oh0.label, rng) } : oh0;
+    if (oh.turdaBir) onceTurns[oh.turdaBir] = turnKey(state);
     const od = rollDice(oh.dice, rollTag(rng, { kind: 'damage', by: actor.id }), result.critical);
     const oa = adjustDamage(od.total, oh.type, tprof);
     bonus = { ...bonus, extras: [...bonus.extras, { label: oh.label, rolls: od.rolls, raw: od.total, applied: oa.amount, type: oh.type, note: oa.note }] };
@@ -371,7 +378,9 @@ export function weaponAttackEvents(
   if (!hit) bonus = { extras: [] };
   const total = hit ? hr?.damage ?? 0 : 0;
   // KARAR101 (101+, SRD 5.2.1 s. 17 Knocking Out): yakın dövüşle 0 HP'ye düşüren saldıran bayıltmayı seçebilir.
-  const fx = knockOutFx(state, actor, target, !option.ranged, damageEffects(target, total, dmgType ?? '', result.critical, rng, target.sakatlikOn ? dominantType([{ amount: adjusted.amount, type: dmgType }, ...bonus.extras.map((x) => ({ amount: x.applied, type: x.type }))]) : undefined), rng);
+  // Görev BOSS-ESYA-KANCA (113+): isabet tepkisi harcandıysa hasar tepkisi onu görür (aynı saldırıda iki tepki yok).
+  const hurtT = reactedTarget(state, target, hr?.events);
+  const fx = knockOutFx(state, actor, target, !option.ranged, damageEffects(hurtT, total, dmgType ?? '', result.critical, rng, target.sakatlikOn ? dominantType([{ amount: adjusted.amount, type: dmgType }, ...bonus.extras.map((x) => ({ amount: x.applied, type: x.type }))]) : undefined), rng);
   const attackEvent: BattleEvent = {
     type: 'attack_resolved', actorId: actor.id, targetId: target.id, label: option.label, mode,
     reasons: sources.map((s) => s.reason), d20: result.d20.rolls, natural: result.d20.kept, total: result.total,
@@ -383,7 +392,7 @@ export function weaponAttackEvents(
     ...(bonus.extras.length > 0 ? { extra: bonus.extras } : {}),
     ...('sneakTurn' in bonus && bonus.sneakTurn ? { sneakTurn: bonus.sneakTurn } : {}),
     ...('frenzyTurn' in bonus && bonus.frenzyTurn ? { frenzyTurn: bonus.frenzyTurn } : {}),
-    ...(bonus.traitTurns || opts.traitTurns || (hit && result.savage) || brutal || sealed ? { traitTurns: { ...opts.traitTurns, ...bonus.traitTurns, ...(sealed ? { 'imza:muhur': turnKey(state) } : {}), ...(hit && result.savage ? { 'savage-attacker': turnKey(state) } : {}), ...(brutal ? { 'brutal-strike': turnKey(state) } : {}) } } : {}),
+    ...(bonus.traitTurns || opts.traitTurns || (hit && result.savage) || brutal || sealed || (hit && Object.keys(onceTurns).length) ? { traitTurns: { ...opts.traitTurns, ...bonus.traitTurns, ...(hit ? onceTurns : {}), ...(sealed ? { 'imza:muhur': turnKey(state) } : {}), ...(hit && result.savage ? { 'savage-attacker': turnKey(state) } : {}), ...(brutal ? { 'brutal-strike': turnKey(state) } : {}) } } : {}),
     ...(brutal ? { brutal } : {}),
     ...(hit && result.savage ? { savage: result.savage } : {}),
     ...(steadyUsed ? { steadyAim: true } : {}),
@@ -771,7 +780,7 @@ export function executeFollowup(state: BattleState, actor: Combatant, targetId: 
   const hit = hr ? hr.hit : res.hit;
   if (!hit) bonus = { extras: [] };
   const total = hit ? hr?.damage ?? 0 : 0;
-  const fx = damageEffects(target, total, m.damageType ?? '', res.critical, rng);
+  const fx = damageEffects(reactedTarget(state, target, hr?.events), total, m.damageType ?? '', res.critical, rng);
   const pos = weaponHexNear(state, target, conc.pos);
   const events: BattleEvent[] = [
     ...(pos ? [{ type: 'concentration_moved', actorId: actor.id, pos } as BattleEvent] : []),

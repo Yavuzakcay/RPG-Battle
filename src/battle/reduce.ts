@@ -493,6 +493,13 @@ function dropEffects(state: BattleState, id: string, drop: (e: ActiveEffect) => 
  * Görev K2c: olayın hasarını veren yaratık (saldıran, save'i isteyen büyücü, süregelen etkinin ya da büyü alanının
  * sahibi); harita, ortam ve kaynağı belirsiz hasarda undefined.
  */
+/** Görev BOSS-ESYA-KANCA: olayın hasar türleri (saldırının ana ve ek hasarları; save ve harita hasarı). */
+function damageTypesOf(event: BattleEvent): string[] {
+  if (event.type === 'attack_resolved') return [event.damageType, ...(event.extra ?? []).map((x) => x.type)].filter((x): x is string => !!x);
+  if (event.type === 'save_resolved') return event.damageType ? [event.damageType] : [];
+  if (event.type === 'map_effect') return event.damage?.type ? [event.damage.type] : [];
+  return [];
+}
 function damageSourceId(before: BattleState, event: BattleEvent): string | undefined {
   switch (event.type) {
     case 'attack_resolved': case 'save_resolved': case 'extra_damage': return event.actorId;
@@ -510,8 +517,11 @@ function dropOnDamage(before: BattleState, after: BattleState, event: BattleEven
   let next = after;
   const source = damageSourceId(before, event);
   const sourceSide = source ? before.combatants[source]?.side : undefined;
+  // Görev BOSS-ESYA-KANCA (113): türe bağlı uyanma (`breakOnDamageTypes`; olayın hasar türleri, ek hasarlar dahil).
+  const types = damageTypesOf(event);
   const breaks = (e: ActiveEffect) => e.breakOnDamage === true
-    || (e.breakOnDamage === 'casterSide' && sourceSide !== undefined && sourceSide === before.combatants[e.sourceId]?.side);
+    || (e.breakOnDamage === 'casterSide' && sourceSide !== undefined && sourceSide === before.combatants[e.sourceId]?.side)
+    || (!!e.breakOnDamageTypes && e.breakOnDamageTypes.some((t) => types.includes(t)));
   for (const c of Object.values(after.combatants)) {
     const was = before.combatants[c.id];
     if (!was || c.hp >= was.hp) continue;

@@ -9612,12 +9612,173 @@
      {
       "ad": "Korku Yükleri (6 yük, UD 1d4+2; 30 ft içinde korkmuş düşman ölünce veya kritik başarısız save atınca +1 yük)",
       "metin": "(1) Yüzyıllık Ninni (2 yük, Eylem): 30 ft konide DC 19 WIS — başarısız normal hedef 3d8 psişik hasarı + 1 dk Frightened; zaten Frightened hedef 4d8 psişik hasarı + Kâbus Uykusu (Unconscious, tur başı 2d6 psişik hasarı uyandırmaz, yalnızca fiziksel darbe veya müttefik eylemi uyandırır); koni 2 tur Kâbus Sisi olur (WIS zarlarına −1d4). (2) Kör Nokta Perdesi (1 yük, Tepki): Sana gelen saldırı/tek hedefli büyüde saldıran DC 19 INT geçemezse hedefi haritada yok sayar, saldırı boşa düşer ve fırsat saldırısız 15 ft kayarsın. (3) Boş Filakterinin Yankısı (3 yük, 1/UD): 0 HP'ye düştüğünde 1 HP + 30 geçici canla ayakta kalırsın ve 20 ft çevredeki düşmanlar DC 19 WIS (başarısız: 4d8 psişik hasarı + 15 ft itme + Frightened) yer.",
-      "durum": "planli",
-      "not": "yeni kanca ya da paket ilkeli gerekir (KATALOG-2)"
+      "durum": "kismi",
+      "not": "BOSS-ESYA-KANCA (kural sürümü 113, paket.s113): 6 yük, +1 yük (30 ft içinde Frightened düşman düşünce ya da kurtulmada doğal 1); Yüzyıllık Ninni (koni, dal, Kâbus Uykusu, Kâbus Sisi), Kör Nokta Perdesi (isabet eden saldırı ya da tek hedefli büyü; DC 19 INT, 15 ft kayma), Boş Filakterinin Yankısı (1 HP + 30 geçici can + 20 ft patlama, uzun dinlenmede bir) çalışır. ⚠ yükler her savaş dolu başlar (UD 1d4+2 yenilenmesi yok); Kozmik Alev kilidi yok."
      }
     ],
     "riskler": "Uykusuzluk Yankısı: Uyumlu karakter (elfler dahil) uzun dinlenmede harcanan Can Zarlarının yalnızca yarısını geri kazanır. Kozmik Alev Çatlağı: Ateş ve ışıltı hasarını birlikte içeren kozmik bir etki (Anka alevi) altında Kör Nokta Perdesi ve 0 HP kurtuluşu kilitlenir.",
     "kimlerKullanamaz": "Büyücü, Sorcerer veya Warlock sınıfına sahip olmayan karakterler asayla uyum yapamaz."
+   },
+   "paket": {
+    "s113": {
+     "ilkeller": [
+      {
+       "tur": "kaynak",
+       "id": "korku",
+       "sayi": 6
+      },
+      {
+       "tur": "kaynak",
+       "id": "yanki",
+       "sayi": 1
+      },
+      {
+       "tur": "kaynakYenile",
+       "tetik": "dusmanOlayi",
+       "ad": "Korku Yükü",
+       "yenile": {
+        "id": "korku",
+        "maliyet": 1
+       },
+       "olaylar": [
+        "olum",
+        "kritikKurtulma"
+       ],
+       "menzilFt": 30,
+       "hedefDurum": "Frightened",
+       "enCok": 6
+      },
+      {
+       "tur": "tepki",
+       "ad": "Kör Nokta Perdesi",
+       "olay": "banaIsabet",
+       "etki": "iskalat",
+       "save": {
+        "yetenek": "int",
+        "dc": 19
+       },
+       "sonraKayFt": 15,
+       "kaynak": {
+        "id": "korku",
+        "maliyet": 1
+       }
+      },
+      {
+       "tur": "tepki",
+       "ad": "Kör Nokta Perdesi",
+       "olay": "dusmanBuyuAtiyor",
+       "etki": "buyuIptal",
+       "tekHedef": true,
+       "save": {
+        "yetenek": "int",
+        "dc": 19
+       },
+       "sonraKayFt": 15,
+       "kaynak": {
+        "id": "korku",
+        "maliyet": 1
+       }
+      },
+      {
+       "tur": "olumdenDon",
+       "ad": "Boş Filakterinin Yankısı",
+       "hp": "1",
+       "gecicCan": "30",
+       "kaynak": {
+        "id": "korku",
+        "maliyet": 3
+       },
+       "ekKaynak": {
+        "id": "yanki",
+        "maliyet": 1
+       },
+       "patlama": {
+        "sekil": "yayilim",
+        "boyFt": 20,
+        "save": {
+         "yetenek": "wis",
+         "dc": 19
+        },
+        "hasarlar": [
+         {
+          "zar": "4d8",
+          "hasarTuru": "psychic"
+         }
+        ],
+        "itme": {
+         "yon": "it",
+         "mesafeFt": 15
+        },
+        "durumlar": [
+         {
+          "durum": "Frightened",
+          "sure": 10
+         }
+        ]
+       }
+      }
+     ],
+     "ozellikler": [
+      {
+       "id": "ninni",
+       "ad": "Yüzyıllık Ninni",
+       "ilkeller": [
+        {
+         "tur": "alanKurtulma",
+         "tetik": "eylem",
+         "sekil": "koni",
+         "boyFt": 30,
+         "save": {
+          "yetenek": "wis",
+          "dc": 19
+         },
+         "hasarlar": [
+          {
+           "zar": "3d8",
+           "hasarTuru": "psychic"
+          }
+         ],
+         "durumlar": [
+          {
+           "durum": "Frightened",
+           "sure": 10
+          }
+         ],
+         "durumluysa": {
+          "durum": "Frightened",
+          "hasarlar": [
+           {
+            "zar": "4d8",
+            "hasarTuru": "psychic"
+           }
+          ],
+          "uyku": {
+           "sure": 10,
+           "turBasiZar": "2d6",
+           "turBasiHasarTuru": "psychic",
+           "uyandiranTurler": [
+            "bludgeoning",
+            "piercing",
+            "slashing"
+           ]
+          }
+         },
+         "zemin": {
+          "sure": 2,
+          "kurtulmaZari": {
+           "yetenek": "wis",
+           "zar": "-1d4"
+          }
+         },
+         "kaynak": {
+          "id": "korku",
+          "maliyet": 2
+         }
+        }
+       ]
+      }
+     ]
+    }
    }
   },
   {
@@ -9678,14 +9839,14 @@
      {
       "ad": "Gölge Kayması (2/UD, Tepki)",
       "metin": "Hasar aldığında hasarı yarılar, bulunduğun altıgende siyah dumanlı bir kâbus sureti bırakır ve görüş hattındaki 20 ft içindeki boş bir altıgene fırsat saldırısız ışınlanırsın; suret bir sonraki turunun başında patlar ve 5 ft bitişikteki düşmanlara DC 19 WIS ile 2d8 psişik hasarı ve 1 tur Frightened verir.",
-      "durum": "planli",
-      "not": "yeni kanca ya da paket ilkeli gerekir (KATALOG-2)"
+      "durum": "calisir",
+      "not": "BOSS-ESYA-KANCA (113): her hasarda tepki (yarılar), görüş hattında 20 ft içinde düşmanlardan en uzak boş altıgene ışınlanma, sonraki tur başında patlayan suret (bitişik düşmanlar DC 19 WIS, 2d8 psişik + 1 tur Frightened). ⚠ varış altıgeni otomatik seçilir."
      },
      {
       "ad": "Zihin Perdesi (1/UD, Bonus Eylem)",
       "metin": "2 tur boyunca Invisible olursun; kontrol/korku/aldatma büyüleri görünmezliği bozmaz (yalnızca doğrudan hasar veren saldırı/büyü 1 tur sonunda perdeyi açar).",
-      "durum": "planli",
-      "not": "yeni kanca ya da paket ilkeli gerekir (KATALOG-2)"
+      "durum": "calisir",
+      "not": "BOSS-ESYA-KANCA (113): 2 tur Invisible; kontrol/korku büyüleri bozmaz, hasar veren saldırı ya da büyüden sonra o turun sonunda biter."
      },
      {
       "ad": "Set Sinerjisi (Filakteri Sarkacı ile)",
@@ -9696,6 +9857,55 @@
     ],
     "riskler": "Silik Varlık: Dost olmayan NPC'lerle Persuasion kontrollerinde Dezavantaj (Stealth ve Intimidation için Avantaj) verir. Kozmik Alev Çatlağı: Ateş ve ışıltı hasarını birlikte içeren kozmik bir etki (Anka alevi) altında o turun sonuna dek Algıdan Silinme ile Zihin Perdesi kapanır ve +3 Konsantrasyon bonusu işlemez.",
     "kimlerKullanamaz": "Büyücü, Sorcerer veya Warlock sınıfına sahip olmayan karakterler uyum yapamaz; zırhla birlikte giyilemez."
+   },
+   "paket": {
+    "s113": {
+     "ilkeller": [
+      {
+       "tur": "kaynak",
+       "id": "golge",
+       "sayi": 2
+      },
+      {
+       "tur": "kaynak",
+       "id": "perde",
+       "sayi": 1
+      },
+      {
+       "tur": "tepki",
+       "ad": "Gölge Kayması",
+       "olay": "hasarAlinca",
+       "etki": "yariya",
+       "sonraIsinlanFt": 20,
+       "suret": {
+        "save": {
+         "yetenek": "wis",
+         "dc": 19
+        },
+        "zar": "2d8",
+        "hasarTuru": "psychic",
+        "durum": "Frightened",
+        "sure": 1
+       },
+       "kaynak": {
+        "id": "golge",
+        "maliyet": 1
+       }
+      },
+      {
+       "tur": "gorunmezlik",
+       "tetik": "bonus",
+       "ad": "Zihin Perdesi",
+       "sure": 2,
+       "saldirincaBiter": false,
+       "hasarlaAcilir": true,
+       "kaynak": {
+        "id": "perde",
+        "maliyet": 1
+       }
+      }
+     ]
+    }
    }
   },
   {
@@ -9750,12 +9960,93 @@
      {
       "ad": "Arena Yaran Savuruş (2/UD, Eylem — iki moddan biri)",
       "metin": "(1) Dairesel Yıkım: 15 ft yarıçaptaki tüm düşmanlar DC 19 STR kurtarma zarı atar (başarısız: 4d8 ezici hasarı + 2d8 gürültü hasarı + 15 ft geri savrulma + Prone; başarılı: yarı hasar). (2) Zincirli Mermi: 30 ft uzunluğunda düz hatta fırlatıp geri asılırsın; hattaki tüm düşmanlar DC 19 DEX atar (başarısız: 4d8 ezici + 2d8 gürültü, başarılı: yarı) ve seçilen bir hedef zincire dolanarak sana doğru 15 ft çekilir.",
-      "durum": "planli",
-      "not": "yeni kanca ya da paket ilkeli gerekir (KATALOG-2)"
+      "durum": "calisir",
+      "not": "BOSS-ESYA-KANCA (113): iki düğme, ortak 2 kullanım: Dairesel Yıkım (15 ft, DC 19 STR, 4d8 ezici + 2d8 gürültü, 15 ft itme + Prone, başarıda yarı), Zincirli Mermi (30 ft çizgi, DC 19 DEX, başarıda yarı; seçilen hedef kurtulmadan bağımsız 15 ft çekilir). ⚠ kullanımlar her savaş dolu başlar."
      }
     ],
     "riskler": "Dağın Ağırlığı: Cezasız kullanmak için STR 19+ gerekir; STR 19 altındaki karakterler saldırı zarlarında Dezavantaj alır ve yürüme hızı 10 ft düşer. 45 lb ağırlığı taşıma kapasitesini ciddi biçimde doldurur.",
     "kimlerKullanamaz": "Uyum yapmayan karakter Arena Yaran Savuruş ve Sütun Sarsıntısı güçlerini açamaz; Martial silah yetkinliği olmayan yetkinlik bonusunu ekleyemez."
+   },
+   "paket": {
+    "s113": {
+     "ilkeller": [
+      {
+       "tur": "kaynak",
+       "id": "savurus",
+       "sayi": 2
+      }
+     ],
+     "ozellikler": [
+      {
+       "id": "dairesel",
+       "ad": "Arena Yaran Savuruşu: Dairesel Yıkım",
+       "ilkeller": [
+        {
+         "tur": "alanKurtulma",
+         "tetik": "eylem",
+         "sekil": "yayilim",
+         "boyFt": 15,
+         "save": {
+          "yetenek": "str",
+          "dc": 19,
+          "yari": true
+         },
+         "hasarlar": [
+          {
+           "zar": "4d8",
+           "hasarTuru": "bludgeoning"
+          },
+          {
+           "zar": "2d8",
+           "hasarTuru": "thunder"
+          }
+         ],
+         "itme": {
+          "yon": "it",
+          "mesafeFt": 15
+         },
+         "yereSer": true,
+         "kaynak": {
+          "id": "savurus",
+          "maliyet": 1
+         }
+        }
+       ]
+      },
+      {
+       "id": "mermi",
+       "ad": "Arena Yaran Savuruşu: Zincirli Mermi",
+       "ilkeller": [
+        {
+         "tur": "alanKurtulma",
+         "tetik": "eylem",
+         "sekil": "cizgi",
+         "boyFt": 30,
+         "save": {
+          "yetenek": "dex",
+          "dc": 19,
+          "yari": true
+         },
+         "hasarlar": [
+          {
+           "zar": "4d8",
+           "hasarTuru": "bludgeoning"
+          },
+          {
+           "zar": "2d8",
+           "hasarTuru": "thunder"
+          }
+         ],
+         "secilenCek": 15,
+         "kaynak": {
+          "id": "savurus",
+          "maliyet": 1
+         }
+        }
+       ]
+      }
+     ]
+    }
    }
   },
   {
@@ -9788,8 +10079,8 @@
      {
       "ad": "Taşın Kalbi",
       "metin": "Aldığın tüm ezici, delici ve kesici hasarlar direnç sonrası sabit −4 azalır.",
-      "durum": "planli",
-      "not": "yeni kanca ya da paket ilkeli gerekir (KATALOG-2)"
+      "durum": "calisir",
+      "not": "BOSS-ESYA-KANCA (113): ezici/delici/kesici hasar direnç sonrası −4 (en az 0)."
      },
      {
       "ad": "Dağın Derisi",
@@ -9800,8 +10091,8 @@
      {
       "ad": "Kaya Yankısı",
       "metin": "Taşın Dayanıklılığı veya tepkiyle hasar azaltan bir yetenek kullandığında azalttığın zar +1d12 artar (Taş Golyatında 2d12 + CON) ve emdiğin hasarın yarısı (aşağı yuvarlanır) 5 ft içindeki saldırgana gürültü hasarı olarak geri çarpar.",
-      "durum": "planli",
-      "not": "yeni kanca ya da paket ilkeli gerekir (KATALOG-2)"
+      "durum": "kismi",
+      "not": "BOSS-ESYA-KANCA (113): her hasarda azaltma tepkisinde (Stone's Endurance ve paket hasarAlinca) zara +1d12 (Taş Golyatında 1d12 + CON + 1d12 = 2d12 + CON) ve azaltılanın yarısı 5 ft içindeki saldırgana gürültü. ⚠ isabet tepkileri (Uncanny Dodge, Deflect Attacks) kapsam dışı."
      },
      {
       "ad": "Yıkılmaz Duruş",
@@ -9856,6 +10147,29 @@
        "itmeDirenci": true
       }
      ]
+    },
+    "s113": {
+     "ilkeller": [
+      {
+       "tur": "direnc",
+       "ad": "Taşın Kalbi",
+       "tip": "azalt",
+       "miktar": 4,
+       "turler": [
+        "bludgeoning",
+        "piercing",
+        "slashing"
+       ]
+      },
+      {
+       "tur": "tasYankisi",
+       "ad": "Kaya Yankısı",
+       "ekZar": "1d12",
+       "oran": 0.5,
+       "hasarTuru": "thunder",
+       "menzilFt": 5
+      }
+     ]
     }
    }
   },
@@ -9901,7 +10215,7 @@
       "ad": "Hükümdar Vuruşu",
       "metin": "En az 1 taş kaynaşmışken, turda bir kez isabetli silah saldırına kaynaşmış taşlarından seçtiğin birinin hasar türünden +1d6 ek hasar katarsın (5+ taşta +1d8, 10 taşta +2d6 ve seçilen türde direnç yok sayma).",
       "durum": "kismi",
-      "not": "KATALOG-GUC-TAM D: silah isabetine ilk taşın türünden 1d6 / 1d8 (5+) / 2d6 (10); turda bir kez sınırı ve tür seçimi yok"
+      "not": "KATALOG-GUC-TAM D: silah isabetine kaynaşmış taş türünden 1d6 / 1d8 (5+) / 2d6 (10); BOSS-ESYA-KANCA (kural sürümü 113): turda bir kez ve tür kaynaşmış taşlardan seçilir (öneri hedefe en çok işleyen). Seçilen türde direnç yok sayma yok."
      }
     ],
     "riskler": "Zırh giyiliyken bitirilen her savaş ve uzun dinlenme Kararma Sayacı'nı yükseltir; kaynaşmış taş sayısı arttıkça kararma katlanır. 50+ Kararmada iyi diyalog seçimleri kapanır, 75+ Kararmada zırhı çıkarmak WIS kurtarma zarı ister, 100 Kararmada zırh bedene kilitlenir. Ayrıca ejderha veya kadim varlıklar karşısında Üstün Varlık Çekimi (İhanet) riski doğar.",

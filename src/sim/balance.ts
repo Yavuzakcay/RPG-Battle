@@ -15,6 +15,7 @@ import { classKit } from '../rules/classFeatures';
 import { syncClassFields } from '../rules/multiclass';
 import { isMultiSheet } from '../rules/mcHook';
 import { createMapBattle } from '../app/setup';
+import { isKagitKey, kagitSheet, sheetFoeCombatant } from '../app/sheetFoe';
 import { contextFor } from '../ui/session';
 
 /** Simülasyon partisinin seviyesi (varsayılan 5; `npm run sim -- --seviye N`). */
@@ -173,6 +174,13 @@ function participants(s: Scenario, level: number = DEFAULT_LEVEL): Combatant[] {
     .map((c) => (partyDarkvision === null ? c : { ...c, darkvision: partyDarkvision }));
   const foes: Combatant[] = [];
   for (const [id, count] of Object.entries(enemiesAt(s, level))) {
+    // Görev BOSS-ESYA-KANCA: `kagit:<kimlik>` (data/kagit-dusmanlar.json) karakter kâğıdı düşman (boss profiliyle).
+    if (isKagitKey(id)) {
+      const sheet = kagitSheet(id);
+      if (!sheet) throw new Error(`kâğıt yok: ${id}`);
+      for (let i = 1; i <= count; i++) foes.push(sheetFoeCombatant(sheet, { id: `${id.slice(6)}-${i}`, ...(count > 1 ? { name: `${sheet.name} ${i}` } : {}) }));
+      continue;
+    }
     for (let i = 1; i <= count; i++) foes.push(combatantFromMonster(getMonster(id), { id: `${id}-${i}`, name: `${getMonster(id).name} ${i}` }));
   }
   return [...party, ...foes];

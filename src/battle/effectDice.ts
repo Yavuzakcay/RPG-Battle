@@ -12,9 +12,11 @@ import { rollTag, type Rng, type RollMode } from '../rules/dice';
 import { resourceLeft, type Combatant } from './types';
 import type { Ability } from '../rules/abilities';
 
-function diceOn(c: Combatant | undefined, on: 'attack' | 'save' | 'check', skill?: string): ExtraDie[] {
+function diceOn(c: Combatant | undefined, on: 'attack' | 'save' | 'check', skill?: string, ability?: Ability): ExtraDie[] {
   return (c?.effects ?? [])
-    .filter((e) => e.dice?.on.includes(on) && (on !== 'check' || !e.dice.skill || e.dice.skill === skill))
+    .filter((e) => e.dice?.on.includes(on) && (on !== 'check' || !e.dice.skill || e.dice.skill === skill)
+      // Görev BOSS-ESYA-KANCA (113): yeteneğe bağlı zar (Kâbus Sisi WIS) yalnız o yeteneğin kurtarmasında.
+      && (!e.dice.ability || e.dice.ability === ability))
     .map((e) => ({ label: e.name, die: e.dice?.die ?? '1d4', sign: e.dice?.sign ?? 1, effectId: e.id, holderId: c?.id ?? '',
       ...(e.dice?.single ? { single: true } : {}) }));
 }
@@ -142,7 +144,7 @@ const wardDice = (c: Combatant | undefined): ExtraDie[] => (c?.wardSave ? [{ lab
 
 /** Kurtarma zarına (Bless, Bane; CILA: yetenek verilirse sabit eklentiler, Slow DEX −2). */
 export const saveDice = (c: Combatant | undefined, ability?: Ability): ExtraDie[] =>
-  [...diceOn(c, 'save'), ...saveModDice(c, ability), ...auraDice(c), ...throneDice(c, ability), ...wardDice(c), ...exhaustionDice(c), ...secondChances(c, 'save'), ...mightFloor(c, ability), ...moraleSaveDice(c, ability)];
+  [...diceOn(c, 'save', undefined, ability), ...saveModDice(c, ability), ...auraDice(c), ...throneDice(c, ability), ...wardDice(c), ...exhaustionDice(c), ...secondChances(c, 'save'), ...mightFloor(c, ability), ...moraleSaveDice(c, ability)];
 /** Kuyruk 19: Indomitable Might (Barbarian 18): STR save/kontrol toplamı STR skorundan küçükse skor sayılır. */
 const mightFloor = (c: Combatant | undefined, ability?: Ability): ExtraDie[] =>
   c && ability === 'str' && c.traits?.includes('indomitable-might') ? [{ label: 'Indomitable Might', die: 'STR', sign: 1, reroll: 'floor', rerollBonus: c.strScore }] : [];

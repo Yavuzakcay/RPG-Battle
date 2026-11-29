@@ -50,10 +50,63 @@ karakter kâğıdı (beceri adları kararı 4), savaş ekranı ve Ayarlar sonrak
 - Testler: yeni `src/screens/arayuzSade2.test.tsx` (12 sınıf × 1/3/5/9 × bütün türler önerilerle sıfır eksik); adım yapısına bağlı beklentiler
   güncellendi (`wizard.test.tsx` 6/7 adım, `alignment.test.ts` son adım `summary`, `ck1.test.tsx` Hikâye katı, `altSoy41.test.tsx` not metni,
   `g1.test.tsx` köken feat'i satırı). Ana parça 469,55 kB / 500 kB.
+## BOSS-ESYA-KANCA: Mora ve Tarvok eşya kancaları, boss YZ şema alanları (2026-11-29; kural sürümü 113, kayıt sürümü 30 değişmedi)
+
+- **Sürüm 113** tek sabit `src/battle/bossEsya113Surum.ts`. Kancalar katalog eşyasında `paket.s113` (yalnız 113+ kurulan savaşçıya
+  yüklenir, `paket/bag.ts`), yorumlayıcı `src/battle/paket/p113.ts`; 112 ve altı kayıt/replay aynen (regresyon: Mora/Tarvok/Hex kısa
+  savaş imzası 112'de kancalardan önceki ağaçla aynı; Çöl/Kale/Mağara/Orman 113 = MC3 altını). Hex'in taşları, bağışıklıkları, Faz 2'si ve
+  Kaltakkıran'a dokunulmadı (kullanıcı kararı: Hex yenilmez boss, yenme yolu Serüven mekaniği).
+- **Yeni ilkeller** `alanKurtulma` (koni/çizgi/yayılım/küre kurtulması: çoklu hasar türü, durumlar, itme/çekme, Prone, durum dalı + uyku,
+  kurtarma zarı cezalı zemin, seçilen hedefi çekme), `tasYankisi`; mevcut ilkellere alanlar: `tepki` olay `hasarAlinca` (+ `yariya`,
+  `sonraIsinlanFt`, `suret`), `banaIsabet` + `iskalat` + `save` + `sonraKayFt`, `dusmanBuyuAtiyor` + `tekHedef`; `kaynakYenile` tetik
+  `dusmanOlayi`; `gorunmezlik` `hasarlaAcilir`; `olumdenDon` `gecicCan`/`patlama`/`ekKaynak`; `direnc` `tip: azalt`. Eşya `paket.s113.ozellikler`
+  bir eşyaya birden çok düğme verir (kaynak ortak). Yaprak kayıtlar `damageReduceHook.ts` (her hasarda tepki), `spellTargetHook.ts` (tek
+  hedefli büyü). Olay türü eklenmedi (her hasarda tepki `stone_endurance` biçimini kullanır): kayıt sürümü değişmedi.
+- **113 düzeltmesi:** aynı saldırıda isabet tepkisi (Shield, Kör Nokta Perdesi) harcandıysa hasar anındaki tepki (Stone's Endurance,
+  Gölge Kayması) onu görür (`bossEsya113.ts` `reactedTarget`; 112 ve altı eski davranış).
+- **Hükümdar Vuruşu (113):** turda bir kez (`traitTurns`) ve tür kaynaşmış taşlardan seçim istemiyle (öneri hedefe en çok işleyen:
+  zaaf > normal > direnç > bağışıklık; eşitlikte yuva sırası). 112 ve altı her isabet, ilk taş.
+- **Boss YZ alanları (113):** `yz.rol` (hasarci/kontrolcu/destek/tank; kurulumda `aiRole`, Game Master'ın seçtiği rol önce), `yz.kaynak`
+  (`carpan` 0–3 slot/kaynak maliyet cezasının çarpanı; `guclu: { yuvaEnAz, zaman: hep | yariCan | faz2 }` o slot ve üstü yalnız
+  koşulda, koşulda ceza kalkar + değer), `yz.esyaOnceligi` (eşya kimlikleri sırayla: düğmeleri aday kesiminden önce öne alınır ve puana
+  ek alır). Sabitler `data/yz-roller.json` `bossYz113`. Alanı olmayan profil aynen; bilinmeyen alan profili yine geçersiz kılar.
+  Mora: kontrolcu, `carpan` 0,5, `guclu` 5+/hep, Sarkaç > Cübbe. Tarvok: tank, `carpan` 0,5, Dikilitaş > Koşum.
+- **Sim:** düşman listesinde `kagit:<kimlik>` (`balance.ts`), `sim:boss -- --kural-surumu N`, satırda ortalama tur; `data/sim-boss.json`
+  `mora`, `tarvok`, `hex` (senaryo Çöl, seviye 20, eşliksiz).
+- **ONAY BEKLİYOR (metin belirsiz, seçim yapıldı):** (1) eşya yükleri her savaş dolu başlar (UD yenilenmesi yok; eşya kaynaklarının
+  mevcut kuralı); (2) Ninni ve Yankı'nın Frightened'ı ile Kâbus Uykusu 10 tur (metinde 1 dk yalnız Ninni'nin normal dalında); (3) Kâbus
+  Uykusu "tur başı 2d6 psişik" uyuyana verilen tur başı hasar olarak okundu; (4) Ninni'de ve suret patlamasında kurtulma başarısında etki
+  yok (metin yarı hasar demiyor); Ninni'nin hedefleri yalnız düşmanlar; (5) Kör Nokta Perdesi yalnız isabet eden saldırıda (ıskalayan
+  saldırıda tepki harcanmaz) ve seni tek hedef alan büyüde (alanlı büyü değil); kayma 15 ft zorla hareketle saldırgandan uzağa;
+  (6) Gölge Kayması "hasar aldığında": her hasar (saldırı, kurtulma, harita), hasarın yarısı (aşağı) alınır; varış altıgeni otomatik
+  (görüş hattında 20 ft içinde düşmanlardan en uzak boş altıgen); (7) Zincirli Mermi'de seçilen hedef (komutun hedefi) kurtulmadan bağımsız
+  çekilir; (8) Kaya Yankısı yalnız her hasarda tepkiyle azaltmalarda (Stone's Endurance, paket `hasarAlinca`), isabet tepkileri (Uncanny
+  Dodge, Deflect Attacks) değil; "Taş Golyatında 2d12 + CON" = Stone's Endurance 1d12 + CON + ek 1d12; (9) Zihin Perdesi hasar veren
+  saldırı/büyüden sonra o turun sonunda biter (`end_turn`).
+- **Ölçüm (yalnız ölçüm; `harita/belgeler/DENGE.md`):** Normal, 100 tohum: Mora 112 %100 / 2,1 tur → 113 %100 / 2,3 tur (aralık dışı,
+  öneriler belgede, onay bekler); Tarvok 112 %92 / 6,8 tur → 113 %58 / 12,1 tur (aralıkta); Hex 113 10/10 tur sınırı, çökme yok.
+- **Doğrulama:** typecheck yeşil; ilgili testler (`--dir src`, 42 dosya) yalnız `aiObjectives.test.ts` "taşıyıcı ve çıkış" düşüyor:
+  bu dalın değişikliklerinden önceki ağaçta (HEAD 7e326806) da aynı biçimde düşüyor (önceden var); build 469,21 kB / 500 kB;
+  check:harita 92/92; check:ses yerelde iki kez `page.goto` TimeoutError (ses tarafına dokunulmadı).
 
 ## DEX-TUR-AD: Dungeondex tür adları (2026-11-29; yalnız arayüz metni, kimlik ve kural sürümü değişmedi)
 
 - Kullanıcı kararı: Aberration TR "Kozmoz Garibesi" (eski "Sapkın"), Monstrosity TR "Canavarımsı" (eski "Canavar"); tek tablo `dex.creatureType` (`strings.tr2.ts`). Uzun adla dar ekranda "CR"/"AC" ile değeri ve sayı ile "HP" bölünmez boşlukla bağlanır (`Dungeondex.tsx` `keepStats`, yalnız çizim).
+## BOSS-KARAKTER-VERI: üç ana boss karakter kâğıdı (2026-11-29; yalnız veri, kural sürümü 112 ve kayıt sürümü 30 değişmedi)
+
+- **Kâğıtlar** `data/kagit-dusmanlar.json` `mora`, `tarvok`, `hex` (20. seviye, erkek, çoklu sınıf; alt sınıflar yerel `icerik/` paketinde):
+  Al-İha Mora (Elf Dark Elf; Wizard 14 Aldatma Öğretisi / Sorcerer 3 Ceren Ürperten / Warlock 3 Hortlak; Filakteri Sarkacı + Kör Nokta
+  Cübbesi), Dağezen Tarvok (Goliath Stone; Barbarian 14 Heybet Yolu / Fighter 6 Pehlivan; Zincirli Dikilitaş + Kaya Koşumu), Hex (Celestial
+  Kırık Kanat; Paladin 11 Asi / Warlock 5 Kargışçı / Sorcerer 4 İlahi Kan; Plate + Hex'in Paladin Zırhı 10/10 Sv.3 taş + Kaltakkıran).
+  Kâğıtlar oluşturucu kurallarından sorunsuz geçer (skor yöntemi `roll`; SRD tavanı 20: PDF'in STR 22 / CHA 22'si 20 yazıldı).
+- **Profil** (efsanevi 3 eylem, LR 3, Faz 2, görsel; Hex'te `yz.ucus` ve "yenildi" → zırh `hasarli` tetiği) eşya güçleri kancalanana dek
+  yaklaşık. `cr` önerileri Mora 21, Tarvok 22, Hex 24: **ONAY BEKLİYOR**. YZ rolü / kaynak / eşya önceliği şemada yok (bilinmeyen alan
+  profili geçersiz kılar); öneri belgede.
+- **Kayıtta yeni isteğe bağlı alan `olusturucu`** (method, rolled, classSkills, otherSkills): motor okumaz, veri testi oluşturucu kurallarıyla
+  denetler (`src/app/bossKarakter.test.ts`).
+- **KARAR GEREKİYOR:** Hex 10/10 taşla 13 hasar türüne bağışık; PDF'in yenilme anahtarı İhanet Çatlağı motorda yok, kısa denemede parti
+  20 turda 191 HP'nin en çok 13'ünü alabildi. Seçenekler belgede (kanca / daha az taş / Faz 2 kodu).
+- Onay listesi ve her boss için eşya gücü durum tablosu (çalışıyor / eşya kancası eksik / mekanik alan boş): `harita/belgeler/BOSS-KARAKTER-VERI.md`.
 
 ## DUNGEONDEX-CILA: denetimin karar bekleyenleri K1–K4, K6 (2026-11-29; yalnız arayüz, kural/kayıt sürümü değişmedi)
 

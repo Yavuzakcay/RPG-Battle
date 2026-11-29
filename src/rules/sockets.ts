@@ -70,9 +70,9 @@ export function socketItemNames(s: SheetLike): string[] {
 }
 
 /** Savaşçıya giden yuva etkileri (süren etki alanları) ve isabet ekleri. */
-export function socketParts(s: SheetLike): { effects: Array<Record<string, unknown> & { id: string; name: string }>; hits: Array<{ label: string; dice: string; type: string }> } {
+export function socketParts(s: SheetLike): { effects: Array<Record<string, unknown> & { id: string; name: string }>; hits: Array<{ label: string; dice: string; type: string; types: string[] }> } {
   const effects: Array<Record<string, unknown> & { id: string; name: string }> = [];
-  const hits: Array<{ label: string; dice: string; type: string }> = [];
+  const hits: Array<{ label: string; dice: string; type: string; types: string[] }> = [];
   for (const { host, stones } of socketedStones(s)) {
     for (const id of stones) {
       const st = stoneOf(id);
@@ -85,7 +85,9 @@ export function socketParts(s: SheetLike): { effects: Array<Record<string, unkno
     if (tier) effects.push({ ...tier.etki, id: `yuva:${host.key}:kademe`, name: `${host.name} (${n} taş)` });
     const hit = [...(sp.vurus ?? [])].filter((k) => n >= k.enAz).pop();
     const type = stoneOf(stones[0] as string)?.tur;
-    if (hit && type) hits.push({ label: `${host.name}: Hükümdar Vuruşu`, dice: hit.zar, type });
+    // BOSS-ESYA-KANCA: `types` kaynaşmış taşların türleri (113+ seçim; sıra yuva sırası, tekrarsız).
+    const types = [...new Set(stones.map((x) => stoneOf(x)?.tur).filter((x): x is string => !!x))];
+    if (hit && type) hits.push({ label: `${host.name}: Hükümdar Vuruşu`, dice: hit.zar, type, types });
   }
   return { effects, hits };
 }

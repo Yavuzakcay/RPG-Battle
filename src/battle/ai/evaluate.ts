@@ -6,6 +6,7 @@
  * konsantrasyonunu kırma, kendini koruma (düşük canda maruziyet). Ağırlıklar rolden (`data/yz-roller.json`).
  * Zorluk: Kolay en iyiyi ~%60 seçer (deterministik karma), Usta ilk adaylarda bir adım ileri bakar. Saf.
  */
+import { bossEsya113On } from '../bossEsya113Surum';
 import { distance, type Offset } from '../../rules/hex';
 import data from '../../../data/yz-roller.json';
 import type { BattleState, Combatant, Command } from '../types';
@@ -144,6 +145,8 @@ export function scoreCommand(state: BattleState, actor: Combatant, cmd: Command,
   const slotCost = preview.spent.slots.reduce((s, l) => s + l * C.slotSeviye, 0);
   const resCost = Object.values(preview.spent.resources).reduce((s, n) => s + n * C.kaynak, 0);
   add('kaynak', -w.kaynak * (slotCost + resCost));
+  // Görev BOSS-ESYA-KANCA (113+): boss profilinin YZ alanları (kaynak kuralı, imza eşya önceliği).
+  for (const [k, v] of Object.entries(bossYzParts(state, actor, cmd, preview, w.kaynak))) add(k, v);
   // Usta: slot/kaynak düşük tehditli hedefe harcanmaz (güçlü hedefi bekle).
   if (U && slotCost + resCost > 0 && mainThreat > 0) add('zamanlama', -w.kaynak * (slotCost + resCost) * U.zamanlama * Math.max(0, 1 - mainThreat / maxThreat));
   // Konum: kendi altıgeninin riski ve maruziyet (yalnız konum değişince).
@@ -165,6 +168,38 @@ export function scoreCommand(state: BattleState, actor: Combatant, cmd: Command,
   if (tgt && tgt.side !== actor.side) for (const k of helpers.priorityKeys(tgt)) add('oncelik', PRIO[k] ?? 0);
   const score = Object.values(parts).reduce((s, v) => s + v, 0);
   return { score, parts, preview };
+}
+
+/** Görev BOSS-ESYA-KANCA: komut imza eşyasının düğmesi mi (`pk:esya:<kimlik>:` ya da `pk:esya:<kimlik>/<özellik>:`); sıradaki yeri ya da -1. */
+export function bossItemRank(actor: Combatant, cmd: Command): number {
+  const list = actor.bossProfil?.yz?.esyaOnceligi;
+  if (!list?.length || cmd.type !== 'use_feature') return -1;
+  return list.findIndex((id) => cmd.feature.startsWith(`pk:esya:${id}:`) || cmd.feature.startsWith(`pk:esya:${id}/`));
+}
+
+/**
+ * Görev BOSS-ESYA-KANCA (kural sürümü 113+; `data/yz-roller.json` `bossYz113`): `yz.kaynak.carpan` maliyet cezasını ölçekler;
+ * `yz.kaynak.guclu` güçlü slotlu büyüyü koşulunda serbest bırakır (ceza kalkar + değer), koşul yokken saklatır; `yz.esyaOnceligi`
+ * imza eşyasının düğmesine sırasıyla değer ekler. Profilsiz ya da 112 ve altı: boş.
+ */
+function bossYzParts(state: BattleState, actor: Combatant, cmd: Command, preview: CommandPreview, wKaynak: number): Record<string, number> {
+  const y = actor.bossProfil?.yz;
+  if (!y || !bossEsya113On(state)) return {};
+  const B = (data as unknown as { bossYz113: { esyaOncelik: number; gucluBonus: number; gucluSakla: number } }).bossYz113;
+  const out: Record<string, number> = {};
+  const slotCost = preview.spent.slots.reduce((s, l) => s + l * C.slotSeviye, 0);
+  const resCost = Object.values(preview.spent.resources).reduce((s, n) => s + n * C.kaynak, 0);
+  if (typeof y.kaynak?.carpan === 'number' && slotCost + resCost > 0) out.bossKaynak = -wKaynak * (slotCost + resCost) * (y.kaynak.carpan - 1);
+  const g = y.kaynak?.guclu;
+  const strong = g ? preview.spent.slots.filter((l) => l >= g.yuvaEnAz) : [];
+  if (g && strong.length) {
+    const now = g.zaman === 'hep' || (g.zaman === 'yariCan' && actor.hp <= actor.maxHp / 2) || (g.zaman === 'faz2' && actor.faz === 2);
+    out.bossGuclu = now ? B.gucluBonus + wKaynak * strong.reduce((s, l) => s + l * C.slotSeviye, 0) : -B.gucluSakla;
+  }
+  const rank = bossItemRank(actor, cmd);
+  const n = y.esyaOnceligi?.length ?? 0;
+  if (rank >= 0 && n) out.bossEsya = B.esyaOncelik * (1 - rank / (2 * n));
+  return out;
 }
 
 /** Bütün adayları puanlar (yüksekten düşüğe; geçersizler düşer). */
