@@ -8,6 +8,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
+import { dugumleriBirlestir, sade, slug } from './lib/sehir-ad.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const HAM = join(ROOT, 'assets-ham/yerlesim');
@@ -21,8 +22,6 @@ const SOZ = [
   [/elf/, 'elf-kasabasi'], [/hobbit|yarimcik|halfling/, 'yarimcik-kasabasi'], [/tiefling/, 'tiefling-kasabasi'],
   [/gnom|gnome/, 'gnom-kasabasi'], [/(^|[^a-z])ork|orc/, 'ork-kasabasi'], [/beyaz/, 'beyaz-sehir'], [/liman|harbou?r/, 'liman'],
 ];
-const sade = (s) => String(s).replace(/ı/g, 'i').replace(/İ/g, 'i').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase();
-const slug = (s) => sade(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const yerlesimOf = (s) => SOZ.find(([re]) => re.test(sade(s)))?.[1] ?? null;
 
 /** "x;y" | [x, y] | {x, y} → [x, y] */
@@ -74,16 +73,8 @@ for (const [id, list] of Object.entries(dugum)) {
   if (id === 'beyaz-sehir') continue;
   const y = (data.yerlesimler[id] ??= { dugumler: [] });
   delete y.yerTutucu;
-  const eski = new Map(y.dugumler.map((n) => [sade(n.tr), n]));
-  const kul = new Set();
-  y.dugumler = list.map((n) => {
-    const prev = eski.get(sade(n.ad));
-    let nid = prev?.id ?? `${id}/${slug(n.ad)}`;
-    for (let i = 2; kul.has(nid); i++) nid = `${id}/${slug(n.ad)}-${i}`;
-    kul.add(nid);
-    const ev = /^ev( |$)/.test(sade(n.ad));
-    return { id: nid, tr: prev?.tr ?? n.ad, en: prev?.en ?? n.ad, x: n.x, y: n.y, ...(ev ? { ev: true } : {}), komsular: prev?.komsular ?? [] };
-  });
+  // Görev SAKATLIK-S4: ham "Şifa evi" çıktıda "Tapınak"/"Temple" (scripts/lib/sehir-ad.mjs; kimlik ve komşular korunur).
+  y.dugumler = dugumleriBirlestir(id, list, y.dugumler);
   rapor.push(`${id}: ${y.dugumler.length} düğüm`);
 }
 
