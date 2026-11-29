@@ -1,5 +1,5 @@
 {
- "note": "Kuyruk K55: altıgen etki çözücüsünün tek tablosu (src/battle/hexResolver.ts, kural sürümü 26, Game Master anahtarı hexResolver). Satır: id, oncelik (1 engel — çözücü sabit, 2 yüzey × yüzey, 3 büyü × yüzey, 4 aura/durum kancası, 5 hasar ve save; 0 = başka motor, çözücü çalıştırmaz), tetik (element: komutun hasar dokunuşu; olusan: bu adımda oluşan yüzey/alan), a (element listesi ya da oluşan yüzey/alan), b (yuzey/alan/su/zemin eşleşmesi), kapsam (degen: değen altıgenler, tum: bütün alan, bitisik: değen + komşu), sonuc (genel: kaldir, yuzey, sure, yoksa, konsantrasyon) ya da isleyici (kodlu özel: gres, patlama, zincir, tasma, agCoz, agYak, yayilma), gate (srd | ev <houseRule> | anahtar <globalRule> | anahtarDegil), tepkime (günlük kimliği; keşif defteri K58 buna bağlanır). Yeni ikili: yalnız satır ekle (genel sonuçla kod gerekmez). Aynı öncelikte tablo sırası; altıgenler indeks (satır × en + sütun) artan sırada; zincir derinliği en çok 3; aynı turda aynı ikili aynı altıgende zincirle iki kez çalışmaz.",
+ "note": "Kuyruk K55: altıgen etki çözücüsünün tek tablosu (src/battle/hexResolver.ts, kural sürümü 26, Game Master anahtarı hexResolver). Satır: id, oncelik (1 engel — çözücü sabit, 2 yüzey × yüzey, 3 büyü × yüzey, 4 aura/durum kancası, 5 hasar ve save; 0 = başka motor, çözücü çalıştırmaz), tetik (element: komutun hasar dokunuşu; olusan: bu adımda oluşan yüzey/alan), a (element listesi ya da oluşan yüzey/alan), b (yuzey/alan/su/zemin eşleşmesi), kapsam (degen: değen altıgenler, tum: bütün alan, bitisik: değen + komşu), sonuc (genel: kaldir, yuzey, sure, yoksa, konsantrasyon) ya da isleyici (kodlu özel: gres, patlama, zincir, tasma, agCoz, agYak, yayilma), gate (srd | ev <houseRule> | anahtar <globalRule> | anahtarDegil), tepkime (günlük kimliği; keşif defteri K58 buna bağlanır). Yeni ikili: yalnız satır ekle (genel sonuçla kod gerekmez). Aynı öncelikte tablo sırası; altıgenler indeks (satır × en + sütun) artan sırada; zincir derinliği en çok 3; aynı turda aynı ikili aynı altıgende zincirle iki kez çalışmaz. Görev ALEV-YAYILMA (sürüm 115): satırda isteğe bağlı `surumlu` (liste; `surum` ≥ olan savaşta blok satırın üstüne yazılır, en yüksek uygun blok son); yayilma satırında `gibi` (tutuşan komşuya değen ateşin element satırları: o satırların sonucu çalışır) ve `halka: tur` (yayılmayla tutuşan yüzey aynı komutta yayılmaz, sonraki turun başında bir halka yayılır); sonuc `bekler`: bu satırın doğurduğu yüzey de ilk halkasını sonraki turun başında yayar (yanan ağ).",
  "params": {
   "waterGreaseRounds": 2,
   "waterPoisonRounds": 1,
@@ -174,7 +174,34 @@
    ],
    "kapsam": "bitisik",
    "isleyici": "yayilma",
-   "not": "Tutuşan yağa bitişik yağ ve gres tutuşur; yağdan doğan alevin üstündekiler hemen yanar (aynı kaynaktan bir kez)."
+   "not": "Tutuşan yağa bitişik yağ ve gres tutuşur; yağdan doğan alevin üstündekiler hemen yanar (aynı kaynaktan bir kez).",
+   "surumlu": [
+    {
+     "surum": 115,
+     "a": {
+      "yuzey": [
+       "fire",
+       "burningWeb"
+      ]
+     },
+     "b": {
+      "yuzey": [
+       "oil"
+      ],
+      "alan": [
+       "grease",
+       "web"
+      ]
+     },
+     "gibi": [
+      "fireOil",
+      "fireGrease",
+      "fireWeb"
+     ],
+     "halka": "tur",
+     "not": "Görev ALEV-YAYILMA: alev ve yanan ağ bitişik yağı (fireOil: bütün birikinti), gresi (fireGrease: greaseFlammable) ve ağı (fireWeb: değen ağ altıgenleri, yanan ağ) tutuşturur; yayılmayla tutuşan sonraki turun başında yayılır (tur başına tek halka)."
+    }
+   ]
   },
   {
    "id": "fireOil",
@@ -229,7 +256,19 @@
     "yuzey": "burningWeb",
     "konsantrasyon": true
    },
-   "not": "Değen ağ altıgenleri 1 tur yanan ağ (SRD Web); Web konsantrasyonu bitince yanan ağ da biter."
+   "not": "Değen ağ altıgenleri 1 tur yanan ağ (SRD Web); Web konsantrasyonu bitince yanan ağ da biter.",
+   "surumlu": [
+    {
+     "surum": 115,
+     "sonuc": {
+      "kaldir": true,
+      "yuzey": "burningWeb",
+      "konsantrasyon": true,
+      "bekler": true
+     },
+     "not": "Görev ALEV-YAYILMA: ateşin değdiği ağ altıgeni hemen yanar (SRD Web: yalnız değen küp); doğan yanan ağ komşu ağa ancak sonraki turun başında yayılır (bekler)."
+    }
+   ]
   },
   {
    "id": "fireIce",

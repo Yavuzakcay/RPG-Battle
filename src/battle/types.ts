@@ -1459,6 +1459,8 @@ export interface SpellZone {
   id: string;
   /** Görev BOSS-ESYA-KANCA (113): alandakilerin kurtarma zarına ek (Kâbus Sisi: WIS −1d4; `paket/p113.ts` eşitler). */
   p113?: { saveDice?: { ability: Ability; die: string; sign: 1 | -1 } };
+  /** Görev ALEV-YAYILMA (sürüm 115+): komşudan yayılmayla tutuşan alev; bu turun başında yayılır (`fireSpreadRoundEvents`). */
+  yayilma?: number;
   /** Görev B94 (A2, sürüm 94+): büyücü Incapacitated olunca ya da ölünce alan biter (Nature's Sanctuary; `sourceDown`). */
   endsIfCasterDown?: boolean;
   /** Görev B94 (A2, sürüm 94+): büyücü Incapacitated/0 HP iken alan tetiklenmez, ışığı ve yararı durur (Holy Nimbus). */

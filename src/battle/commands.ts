@@ -120,7 +120,7 @@ const TACTICAL: readonly string[] = ['push', 'sap', 'slow'];
 import { executeAttackObject, executeObjectUse, executePlaceObject, objectAreaEvents } from './objects';
 import { caveDiscoveryEvents, executeForestUse, forestAfterEvents, forestRoundEvents } from './forest';
 import { greaseAfterEvents } from './ignite';
-import { hexResolverOn, resolveCommandEffects } from './hexResolver';
+import { fireSpreadRoundEvents, hexResolverOn, resolveCommandEffects } from './hexResolver';
 import { applyEvents, speedHexes } from './reduce';
 import { mcCastView } from './mc3';
 import { goalEvents } from './goals';
@@ -668,6 +668,7 @@ function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, r
       const turnEnded: BattleEvent = { type: 'turn_ended', actorId: from, nextActorId: next.id, round: next.round, ...(next.reflex !== undefined ? { reflex: next.reflex } : {}) };
       events.push(turnEnded);
       const roundBefore = current.round;
+      const beforeTurn = current;
       current = applyEvents(current, [turnEnded]);
       if (current.round > roundBefore) {
         // Tur sonu: uyuyan ejderhanın Algı zarları (menzildeki gizlenmemiş karakterler).
@@ -701,6 +702,10 @@ function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, r
         const wet = waterDecayEvents(current);
         events.push(...wet);
         current = applyEvents(current, wet);
+        // Görev ALEV-YAYILMA (sürüm 115): geçen tur yayılmayla tutuşan alev bir halka yayılır (yağ, gres, ağ).
+        const spread = fireSpreadRoundEvents(current, beforeTurn, rng);
+        events.push(...spread);
+        current = applyEvents(current, spread);
         // Kuyruk 33: in olayı (inisiyatif 20 = tur başı): Volkan'da boss'un lav püskürmesi.
         const lair = lairEvents(current, rng);
         events.push(...lair);
