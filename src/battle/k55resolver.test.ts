@@ -198,8 +198,8 @@ describe('K55 öncelik, katman, zincir, engel', () => {
     const r = resolve(surf(arena(), 'water', [o(3, 3)]), [el('fire', [o(3, 3)])]);
     expect(kinds(r.state, o(3, 3))).toEqual(['steam', 'water']);
   });
-  it('zincir derinliği 3: art arda bitişik yağ birikintileri; sınırı aşan "zincir sınırı" olarak yazılır', () => {
-    let s = arena();
+  it('zincir derinliği 3: art arda bitişik yağ birikintileri; sınırı aşan "zincir sınırı" olarak yazılır (sürüm 114; 115+ tur başına tek halka, alevYayilma.test.ts)', () => {
+    let s = arena({ kuralSurumu: 114 });
     for (const c of [3, 4, 5, 6, 7]) s = surf(s, 'oil', [o(c, 3)]);
     const r = resolve(s, [el('fire', [o(3, 3)])]);
     expect(kinds(r.state, o(5, 3))).toEqual(['fire']);

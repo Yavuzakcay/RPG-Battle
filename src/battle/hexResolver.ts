@@ -34,6 +34,7 @@ import { solidBarrierAt } from './barriers';
 import { groundBound } from './flight';
 import { terrainSpellEvents } from './terrainSpell';
 import { freeHexVersionOn } from './freeHexSurum';
+import { alevYayilmaOn } from './alevYayilmaSurum';
 import type { BattleEvent, BattleState, Side, SpellZone, SurfaceKind, SurfaceReaction } from './types';
 
 export const RESOLVER_VERSION = 26;
@@ -41,13 +42,38 @@ type Gate = { tur: 'srd' | 'ev' | 'anahtar' | 'anahtarDegil'; id?: string };
 interface Match { element?: string[]; yuzey?: string[]; alan?: string[]; su?: boolean; zemin?: string; douses?: boolean }
 export interface InteractionRow {
   id: string; oncelik: number; tetik: string; a: Match & Record<string, unknown>; b: Match & Record<string, unknown>; tepkime: string; gate: Gate[];
-  kapsam: 'degen' | 'tum' | 'bitisik'; sonuc?: { kaldir?: boolean; yuzey?: SurfaceKind; sure?: string; yoksa?: boolean; konsantrasyon?: boolean };
+  kapsam: 'degen' | 'tum' | 'bitisik'; sonuc?: { kaldir?: boolean; yuzey?: SurfaceKind; sure?: string; yoksa?: boolean; konsantrasyon?: boolean; bekler?: boolean };
   isleyici?: string; dokunus?: 'genis'; motor?: string;
+  /** Görev ALEV-YAYILMA (sürüm 115): `surum` ≥ olan savaşta satırın üstüne yazılan blok (en yüksek uygun blok son). */
+  surumlu?: (Partial<Omit<InteractionRow, 'id' | 'surumlu'>> & { surum: number })[];
+  /** Yayılma satırı (115+): tutuşan komşuya değen ateşin element satırları; o satırların sonucu çalışır. */
+  gibi?: string[];
+  /** Yayılma satırı (115+): `tur` = yayılmayla tutuşan yüzey aynı komutta yayılmaz, sonraki turun başında bir halka yayılır. */
+  halka?: 'tur';
 }
 export const INTERACTIONS = table.satirlar as unknown as InteractionRow[];
 const PARAMS = table.params as Record<string, number>;
 /** Çözücünün çalıştırdığı satırlar (öncelik, tablo sırası). */
 const ACTIVE = INTERACTIONS.map((r, i) => ({ r, i })).filter(({ r }) => r.oncelik > 0 && !r.motor).sort((x, y) => x.r.oncelik - y.r.oncelik || x.i - y.i).map(({ r }) => r);
+/** Satırın bu kural sürümündeki hâli (Görev ALEV-YAYILMA: `surumlu` blokları; yoksa satırın kendisi). */
+export function rowAt(r: InteractionRow, version: number): InteractionRow {
+  const blocks = (r.surumlu ?? []).filter((b) => version >= b.surum).sort((x, y) => x.surum - y.surum);
+  if (!blocks.length) return r;
+  const out = { ...r } as InteractionRow & { surum?: number; not?: string };
+  for (const b of blocks) Object.assign(out, b);
+  delete out.surum; delete out.not;
+  return out;
+}
+const ROWS_AT = new Map<number, InteractionRow[]>();
+/** Çözücünün bu savaşta çalıştırdığı satırlar (sürümlü bloklar uygulanmış; sıra aynı). */
+export function rowsFor(s: Pick<BattleState, 'kuralSurumu'>): InteractionRow[] {
+  const v = ruleVersion(s);
+  let rows = ROWS_AT.get(v);
+  if (!rows) { rows = ACTIVE.map((r) => rowAt(r, v)); ROWS_AT.set(v, rows); }
+  return rows;
+}
+/** Görev ALEV-YAYILMA: tur başı yayılma girdisinin kaynağı (yalnız yayılma satırları çalışır). */
+export const SPREAD_TICK = 'turBasiYayilma';
 const MAX_DEPTH = PARAMS.zincirDerinligi ?? 3;
 const LAYER = { ...(tags.yuzeyler as Record<string, { katman: string }>) };
 
@@ -70,7 +96,7 @@ function gateOpen(s: BattleState, gates: Gate[]): boolean {
 /** Gelen etki: element dokunuşu ya da bu adımda oluşan yüzey/alan. */
 export type Incoming =
   | { kind: 'element'; element: string; hexes: Offset[]; actorId: string; dc: number; damage: number | null; dice?: string; hitIds: string[]; label: string; genis?: boolean; serbest?: boolean }
-  | { kind: 'zone'; zoneId: string; origin?: string };
+  | { kind: 'zone'; zoneId: string; origin?: string; zone?: SpellZone };
 export interface HexResult { events: BattleEvent[]; reactions: string[]; chainLimited: boolean }
 
 const sizeOf = (s: BattleState) => ({ cols: s.map?.tiles[0]?.length ?? 0, rows: s.map?.tiles.length ?? 0 });
@@ -90,7 +116,7 @@ interface Ctx { depth: number; burned: Set<string>; reactions: string[]; pairs: 
  * döngü engeli burada. `dryRun`: aynı çözüm (saf), yalnızca sonucu döner.
  */
 export function resolveHexEffects(state: BattleState, incoming: Incoming[], rng: Rng, opts: { dryRun?: boolean; rows?: InteractionRow[] } = {}): HexResult {
-  const rows = opts.rows ?? ACTIVE;
+  const rows = opts.rows ?? rowsFor(state);
   const out: BattleEvent[] = [];
   let s = state;
   const push = (evs: BattleEvent[]) => { if (evs.length) { out.push(...evs); s = applyEvents(s, evs); } };
@@ -112,7 +138,10 @@ export function resolveHexEffects(state: BattleState, incoming: Incoming[], rng:
           const evs = applyRow(s, row, it, it.hexes, ctx, rng);
           push(evs); collect(evs, row.id);
         } else if (row.tetik === 'olusan' && it.kind === 'zone') {
-          const z = zonesOf(s).find((x) => x.id === it.zoneId);
+          // Görev ALEV-YAYILMA: tur başı yayılma girdisi yalnız yayılma satırlarına; süresi turun sonunda dolan kaynak (yanan
+          // ağ, 1 tur) girdideki kopyasıyla yayılır.
+          if (it.origin === SPREAD_TICK && row.isleyici !== 'yayilma') continue;
+          const z = zonesOf(s).find((x) => x.id === it.zoneId) ?? (it.origin === SPREAD_TICK ? it.zone : undefined);
           if (!z || !matchesZone(z, row.a)) continue;
           const evs = applyRow(s, row, { kind: 'element', element: z.surface ?? z.spellId, hexes: zoneHexes(s, z), actorId: z.casterId, dc: z.dc, damage: null, hitIds: [], label: z.name }, zoneHexes(s, z), ctx, rng, z, it.origin);
           push(evs); collect(evs, row.id);
@@ -127,10 +156,10 @@ export function resolveHexEffects(state: BattleState, incoming: Incoming[], rng:
       push(evs); collect(evs, 'arazi');
     }
     // Katman kuralı: bu adımda oluşan (ya da komutla gelen) yüzey aynı katmandaki eskisinin yerine geçer.
-    for (const it of items) if (it.kind === 'zone') push(replaceEvents(s, it.zoneId));
+    for (const it of items) if (it.kind === 'zone' && it.origin !== SPREAD_TICK) push(replaceEvents(s, it.zoneId));
     if (depth + 1 >= MAX_DEPTH && created.length) {
       // Zincir sınırı: bekleyen tepkime varsa kayda yaz, çalıştırma.
-      const pending = created.filter((c) => c.kind === 'zone' && rows.some((r) => r.tetik === 'olusan' && gateOpen(s, r.gate) && (() => { const z = zonesOf(s).find((x) => x.id === c.zoneId); return !!z && matchesZone(z, r.a); })()));
+      const pending = created.filter((c) => c.kind === 'zone' && rows.some((r) => r.tetik === 'olusan' && gateOpen(s, r.gate) && (() => { const z = zonesOf(s).find((x) => x.id === c.zoneId); return !!z && matchesZone(z, r.a) && !waitsForRound(r, z); })()));
       for (const it of created) push(replaceEvents(s, (it as { zoneId: string }).zoneId));
       if (pending.length) {
         chainLimited = true;
@@ -159,6 +188,9 @@ function replaceEvents(s: BattleState, zoneId: string): BattleEvent[] {
   }
   return out;
 }
+
+/** Görev ALEV-YAYILMA (115+): yayılmayla tutuşan alev bu komutta yayılmaz (tur başı girdisi dışında). */
+const waitsForRound = (row: InteractionRow, z: SpellZone) => row.isleyici === 'yayilma' && row.halka === 'tur' && z.yayilma !== undefined;
 
 const note = (row: InteractionRow, hexes: Offset[], sourceId: string, label: string, pairs?: string[]): BattleEvent =>
   ({ type: 'surface_reacted', reaction: row.tepkime as SurfaceReaction, hexes, sourceId, label, row: row.id, ...(pairs?.length ? { pairs } : {}) });
@@ -203,6 +235,24 @@ function applyRow(s0: BattleState, row: InteractionRow, it: Extract<Incoming, { 
     const hit = fresh(sorted(s, it.hexes.filter((h) => (tiles ? tiles.has(s.map?.tiles[h.row]?.[h.col] ?? '#') : isWater(s, h)) && !iced.has(hexKey(h)))));
     if (!hit.length || !res) return [];
     push([note(row, hit, it.actorId, it.label, done(hit)), surfaceEvent(s, res, hit, it.actorId, side)]);
+    return out;
+  }
+  if (row.isleyici === 'yayilma' && row.gibi && made) {
+    // Görev ALEV-YAYILMA (sürüm 115): yayılma = alevin altıgenleri ve komşularına değen ateş; tutuşan komşunun element
+    // satırı (fireOil, fireGrease, fireWeb) çalışır, satır kimliği yayılma satırınınki. `halka: tur`: yayılmayla tutuşan
+    // alev (`yayilma` işaretli) bu komutta yayılmaz, sonraki turun başında (`fireSpreadRoundEvents`) bir halka yayılır.
+    if (!(row.halka === 'tur' && made.yayilma !== undefined && origin !== SPREAD_TICK)) {
+      const ring = sorted(s, zoneHexes(s, made).flatMap((h) => [h, ...neighbors(h, sizeOf(s))]));
+      const byId = new Map(rowsFor(s).map((r) => [r.id, r]));
+      for (const id of row.gibi) {
+        const g = byId.get(id) ?? INTERACTIONS.find((r) => r.id === id);
+        if (!g || !gateOpen(s, g.gate)) continue;
+        const evs = applyRow(s, { ...g, id: row.id }, { ...it, element: 'fire', hexes: ring, actorId: made.casterId, label: made.name, damage: null, hitIds: [] }, ring, ctx, rng);
+        push(row.halka === 'tur' ? evs.map((e) => (e.type === 'zone_created' ? { ...e, zone: { ...e.zone, yayilma: s.round + 1 } } : e)) : evs);
+      }
+    }
+    // Yağdan (ya da yayılmayla) doğan alev: üstündekiler hemen yanar (aynı kaynaktan bir kez; tur başı girdisinde değil).
+    if (origin && ['fireOil', 'lightningOil', 'oilSpread'].includes(origin)) hurtOnce(made, made.hexes);
     return out;
   }
   if (row.isleyici === 'agYak') {
@@ -280,7 +330,9 @@ function applyRow(s0: BattleState, row: InteractionRow, it: Extract<Incoming, { 
       evs.push(row.kapsam === 'tum' ? { type: 'zone_ended', zoneId: z.id, name: z.name, reason: 'reacted' } : shrink(z, keys(hexes)));
     }
     if (res.yuzey) {
-      const ev = surfaceEvent(applyEvents(s, evs), res.yuzey, hexes, it.actorId, side);
+      const ev0 = surfaceEvent(applyEvents(s, evs), res.yuzey, hexes, it.actorId, side);
+      // Görev ALEV-YAYILMA (115, `bekler`): doğan yüzey ilk halkasını sonraki turun başında yayar (yanan ağ).
+      const ev = res.bekler && ev0.type === 'zone_created' ? { ...ev0, zone: { ...ev0.zone, yayilma: s.round + 1 } } : ev0;
       // Konsantrasyonlu alandan doğan yüzey o konsantrasyona bağlı (Web → yanan ağ).
       evs.push(res.konsantrasyon && z.concentration && ev.type === 'zone_created' ? { ...ev, zone: { ...ev.zone, casterId: z.casterId, concentration: z.concentration } } : ev);
       if (ev.type === 'zone_created') ctx.parents.set(ev.zone.id, z);
@@ -342,7 +394,8 @@ export function incomingOf(next: BattleState, events: BattleEvent[]): Incoming[]
     } else if (e.type === 'map_effect' && e.damage?.type === 'fire' && e.damage.applied > 0) {
       const p = pos(e.targetId);
       if (p) out.push({ kind: 'element', element: 'fire', hexes: [p], actorId: 'harita', dc: 10, damage: null, hitIds: [], label: e.text ?? 'ateş', genis: true });
-    } else if (e.type === 'zone_created' && next.map?.zones?.some((z) => z.id === e.zone.id)) {
+    } else if (e.type === 'zone_created' && e.zone.yayilma === undefined && next.map?.zones?.some((z) => z.id === e.zone.id)) {
+      // Görev ALEV-YAYILMA (115+): yayılmayla doğan alev çözücünün kendi çıktısı (tur başı yayılması dahil): yeniden işlenmez.
       out.push({ kind: 'zone', zoneId: e.zone.id });
     }
   });
@@ -370,6 +423,20 @@ export function previewHexEffects(state: BattleState, actorId: string, element: 
     if (e.type === 'zone_created' && e.zone.surface) surfaces.push(e.zone.surface);
   }
   return { reactions: r.reactions, damaged: [...damaged], surfaces, chainLimited: r.chainLimited };
+}
+
+/**
+ * Görev ALEV-YAYILMA (sürüm 115): tur başı yayılma. Önceki turda yayılmayla tutuşan (`yayilma` = bu tur) alevler bir
+ * halka yayılır; yeni tutuşanlar sonraki turu bekler. `before`: tur ilerlemeden önceki durum (süresi turun sonunda dolan
+ * kaynak oradan). Yayılma satırı kapalıysa ya da sürüm < 115 ise boş.
+ */
+export function fireSpreadRoundEvents(state: BattleState, before: BattleState, rng: Rng): BattleEvent[] {
+  if (!alevYayilmaOn(state) || !hexResolverOn(state)) return [];
+  const rows = rowsFor(state).filter((r) => r.isleyici === 'yayilma' && r.halka === 'tur' && r.gibi && gateOpen(state, r.gate));
+  if (!rows.length) return [];
+  const sources = zonesOf(before).filter((z) => z.yayilma === state.round && rows.some((r) => matchesZone(z, r.a)));
+  if (!sources.length) return [];
+  return resolveHexEffects(state, sources.map((z) => ({ kind: 'zone', zoneId: z.id, origin: SPREAD_TICK, zone: z })), rng).events;
 }
 
 registerResolver({

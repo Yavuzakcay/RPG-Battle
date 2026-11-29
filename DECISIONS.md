@@ -55,6 +55,34 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Önizleme** `/onizleme-yuzey.html?kip=gecis`: su|buz, su|yağ, buz|gres, yağ|gres yan yana; görüntü `docs/yuzey-hex/gecis-seritleri.jpg`
   (yalnız su|buz şeritli). Testler `src/ui/yuzeyGecis.test.ts` (tablo kapsaması, liste ↔ disk, çevirme), `src/ui/yuzeyGorunum.test.tsx` şerit
   testi yeni dönüş/çevirme ve dikey aynaya göre güncellendi.
+## ALEV-YAYILMA: alev bitişik yağ, gres ve ağı tutuşturur, tur başına tek halka (2026-11-29; kural sürümü 115)
+
+- **Kapsam istisnası (kullanıcı kararı 2026-11-29):** Serüven öncesi mekanik dondurması bu küçük iş için bilerek esnetildi.
+- **Önceki durum (okuma):** `oilSpread` satırı (`data/yuzey-etkilesimleri.json`, tetik `olusan`, Game Master anahtarı
+  `mixOilSpread` varsayılan açık, sürüm 15+) komut sonunda çözücüde (`hexResolver.ts`) çalışıyordu, tur başı değil. Gres zaten
+  kapsamdaydı (`b.alan: ["grease"]`, `fireGrease` işleyicisiyle; `greaseFlammable` varsayılan açık, sürüm 5+), ağ değildi;
+  yanan ağ (`burningWeb`) yalnız ateş ağa doğrudan değince (`fireWeb`) doğuyor ve yayılmıyordu. Yayılma tek komutta zincir
+  derinliği 3'e kadar sürüyordu (sınırı aşan "zincir sınırı").
+- **115:** `oilSpread` satırında sürümlü blok (`surumlu`, satır başına genel mekanizma: `rowAt`/`rowsFor`): kaynak alev +
+  yanan ağ, hedef yağ + gres + ağ; `gibi: [fireOil, fireGrease, fireWeb]` = yayılma, alevin altıgenleri ve komşularına değen
+  ateştir, tutuşan komşunun kendi element satırının sonucu çalışır (yağ: bütün birikinti alev; gres: `burnRounds` alev; ağ:
+  değen ağ altıgenleri yanan ağ, Web konsantrasyonuna bağlı). Yağ/gres için ayrı kodlu dal kalktı (115'te), satır kimliği
+  günlükte ve keşif defterinde `oilSpread`.
+- **Tur başına tek halka (`halka: tur`):** doğrudan tutuşan alev (yağ, gres) hemen ilk halkayı yayar; ateşin doğrudan değdiği ağ
+  altıgeni hemen yanar ama komşu ağa ilk halkayı da sonraki turun başında yayar (`fireWeb` 115 bloğu `sonuc.bekler`; SRD Web
+  "yalnız değen küp" o anda korunur); yayılmayla tutuşan yüzey
+  `SpellZone.yayilma` = sonraki tur işaretini taşır, o komutta yayılmaz, sonraki turun başında (`fireSpreadRoundEvents`,
+  `commands.ts` tur başı, su azalmasından sonra) bir halka yayılır. Bir turda süresi dolan kaynak (yanan ağ 1 tur) tur
+  ilerlemeden önceki kopyasıyla yayılır (ağ halka halka yanar). İşaretli alev komut sonu çözücüsüne yeniden girmez
+  (`incomingOf`), çift yayılma ve çift hasar yok; üstündeki yaratık tutuşma anında bir kez yanar, kaynağın tur başı
+  yayılması onu yeniden yakmaz.
+- **Anahtarlar:** yeni anahtar yok: yayılma `mixOilSpread` (varsayılan açık), gres ayrıca `greaseFlammable` (varsayılan açık).
+- **Görsel (yalnız doğrulama, değişiklik yok):** yanan yağ ve gres `surface:fire` yüzeyi, `yuzey-alev-1/2/3` altıgen hash'iyle
+  deterministik; tutuşmada `surface_reacted` tek seferlik parlama (`yuzey-patlama`) tur başı yayılmasında da çıkar. Yüzeyler
+  arası geçiş şeridi çizimi yok (eklenmedi).
+- **114 ve altı aynen** (eski kayıt, replay): tek komutta zincir, ağa yayılma yok, tur başı yayılması yok.
+- Bilinen sınır: aynı altıgende hem gres hem ağ varken ve içinde tutsak varken, gres alevi ve yanan ağ aynı çözümde ayrı
+  kaynak sayılır (iki hasar; eski `fireGrease` + `webFree` davranışı).
 
 ## NESNE-DURUM-BAGLA: nesne durum sprite'ları (2026-11-29; yalnız görünüm ve veri, kural/kayıt sürümü değişmedi)
 
@@ -2107,7 +2135,6 @@ commit: A1, A3, A4, A11, A2, A10, A5. Değişen eski testler: `ruleVersion.test.
   tıklama kapatır, Escape kapatır, ⓘ tekrar kapatır. Dışarıya ilk dokunuş yalnız kapatır: ardından gelen tıklama yutulur
   (`data/bilgi-kutusu.json` `disariYutar`, `yutmaSuresiMs`). Boş alana dokunuşta tarayıcı tıklama üretmediği için kapanış
   `pointerup`'ta. `kaydirmaEsigiPx`'ten çok kayan ya da `pointercancel` alan dokunuş kaydırmadır, kapatmaz.
-
 ## TEMIZLIK-A: eskimiş belge ve not düzeltmeleri (2026-11-22; yalnız metin, kod davranışı/veri/görsel/kural ve kayıt sürümü değişmedi)
 
 - **CLAUDE.md paket sınırı:** başlık ve sınır `data/paket-siniri.json` `anaParcaKb` 500 ile zaten uyumluydu (420 ve ≈370 kalıntısı
