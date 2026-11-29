@@ -2005,7 +2005,7 @@ export type Command =
   /** Görev DRUID: Wild Shape (bonus eylem; `form` yoksa biçimi bırak) ve Wild Resurgence (eylemsiz). */
   | { type: 'wild_shape'; actorId: string; form?: string }
   | { type: 'wild_resurgence'; actorId: string; mode: 'toShape' | 'toSlot' | 'magician'; /** Kuyruk 19: Nature Magician kullanım sayısı. */ uses?: number }
-  | { type: 'use_feature'; actorId: string; feature: string; targetId?: string; amount?: number; cure?: boolean; to?: Offset; choice?: string; /** Görev OYUNCU-HEDEF-DOST: oyuncunun onayladığı karşı taraf hedefi (taraf filtresi aşılır; yapay zekâ vermez). */ crossSide?: true }
+  | { type: 'use_feature'; actorId: string; feature: string; targetId?: string; amount?: number; cure?: boolean; /** Görev SAKATLIK-S3-A: Lay On Hands bu sakatlığı kaldırır (havuz maliyeti `data/sakatlik.json`). */ injury?: string; to?: Offset; choice?: string; /** Görev OYUNCU-HEDEF-DOST: oyuncunun onayladığı karşı taraf hedefi (taraf filtresi aşılır; yapay zekâ vermez). */ crossSide?: true }
   /** Bonus eylemle Unarmed Strike (Martial Arts) ya da Flurry of Blows'un vuruşu (Open Hand Technique seçimiyle). */
   | { type: 'bonus_strike'; actorId: string; targetId: string; technique?: 'addle' | 'push' | 'topple'; /** Görev OYUNCU-HEDEF-DOST: oyuncunun onayladığı karşı taraf hedefi (taraf filtresi aşılır; yapay zekâ vermez). */ crossSide?: true }
   /** Focus ile bonus eylem (veriden: Flurry of Blows, Patient Defense, Step of the Wind). */
@@ -2360,7 +2360,10 @@ export type BattleEvent =
   /** Kuyruk 19: yetenek puanı azalır; `modDelta` değiştirici farkı (save ve kontrol), `dies` puan 0. */
   | { type: 'ability_drained'; targetId: string; ability: Ability; amount: number; modDelta: number; dies: boolean; label: string }
   /** Kuyruk 19: Greater Restoration: kalıcı azalma (HP maksimumu ya da yetenek) geri gelir. */
-  | { type: 'drain_restored'; targetId: string; what: 'maxHp' | Ability; label: string }
+  | { type: 'drain_restored'; targetId: string; what: 'maxHp' | Ability; label: string;
+      /** Görev SAKATLIK-S3-A: geri verilmeyen sakatlık payı (azami HP ya da yetenek; sakatlık ayrı `injury_healed` ile kalkar). */ keep?: { amount: number; mod?: number } }
+  /** Görev SAKATLIK-S3-A: kalıcı sakatlık kaldırıldı (büyü ya da Lay On Hands; kayıt, azami HP/yetenek payı, süren etki). */
+  | { type: 'injury_healed'; targetId: string; id: string; label: string }
   /** `sourceId`: durumu koyan büyücü (konsantrasyon bitince kalkar). */
   | { type: 'condition_changed'; targetId: string; condition: string; present: boolean; reason: string; sourceId?: string; timer?: ConditionTimer }
   /** Süreli durum sayacı azaldı (`count` yeni değer). */

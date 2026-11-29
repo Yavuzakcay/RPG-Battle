@@ -44,12 +44,14 @@ export interface SakatlikOlayi {
 }
 
 interface KademeDef { tr: string; en: string; etki?: Partial<ActiveEffect>; azamiHpOran?: number; yetenek?: { yetenek?: string; yuksek?: string[]; miktar: number };
-  /** Görev SAKATLIK-S2: etkinin metni ve iyileştirebilecek SRD büyüleri (yalnız gösterim; eşleme S3). */ aciklama?: { tr: string; en: string }; buyu?: string[] }
-interface SakatlikDef { tr: string; en: string; kademe: Record<SakatlikKademe, KademeDef> }
+  /** Görev SAKATLIK-S2: etkinin metni. S3-A: bu kademeyi kaldıran SRD büyü kimlikleri (mekanik eşleme). */ aciklama?: { tr: string; en: string }; sifa?: string[] }
+interface SakatlikDef { tr: string; en: string; kademe: Record<SakatlikKademe, KademeDef>; /** S3-A: büyü ve Lay On Hands kaldırmaz. */ yalnizTapinak?: boolean }
 const TABLO = data as unknown as {
   oran: number; kademeler: Array<{ id: SakatlikKademe; min: number }>; enCok: number; doluysa: string;
   turler: Record<string, string>; sakatliklar: Record<string, SakatlikDef>;
   /** Görev SAKATLIK-S2: tapınak/şifa evi tedavisi kademe başına (altın, gün; TASLAK). */ tapinak: Record<SakatlikKademe, { altin: number; gun: number }>;
+  /** Görev SAKATLIK-S3-A: Lay On Hands havuz maliyeti ve büyü kuralı (`hepsi`: uyan bütün sakatlıklar; yoksa tek). */
+  layOnHands: Record<SakatlikKademe, number>; buyuKurali: Record<string, string>;
 };
 const SIRA: SakatlikKademe[] = TABLO.kademeler.map((k) => k.id);
 
@@ -63,8 +65,11 @@ export const sakatlikAday = (c: Combatant): boolean =>
 
 /** Savaş başı işareti (başlangıç olayındaki duruma girer; replay aynı). Kural kapalıysa durum aynen. */
 export function withSakatlikMarks(state: BattleState): BattleState {
-  if (!sakatlikOn(state)) return state;
-  const combatants = Object.fromEntries(Object.entries(state.combatants).map(([k, c]) => [k, sakatlikAday(c) ? sakatlikStart({ ...c, sakatlikOn: true as const }) : c]));
+  if (!sakatlikSurumOn(state)) return state;
+  // Görev SAKATLIK-S3-A (S2-1): kayıtlı sakatlıklar ev kuralı kapalıyken de uygulanır; kapalı olan yalnız yeni sakatlık (işaret).
+  const on = sakatlikOn(state);
+  if (!on && !Object.values(state.combatants).some((c) => sakatlikAday(c) && c.sakatliklar?.length)) return state;
+  const combatants = Object.fromEntries(Object.entries(state.combatants).map(([k, c]) => [k, sakatlikAday(c) ? sakatlikStart(on ? { ...c, sakatlikOn: true as const } : c) : c]));
   return { ...state, combatants };
 }
 
@@ -105,7 +110,68 @@ export const sakatlikTapinak = (kademe: SakatlikKademe): { altin: number; gun: n
 export function sakatlikBilgi(r: Pick<SakatlikKaydi, 'id' | 'kademe'>, lang: 'tr' | 'en' = 'tr'): { ad: string; kademeAd: string; etki: string; buyu: string[]; tapinak: { altin: number; gun: number } } {
   const def = TABLO.sakatliklar[r.id];
   const k = def?.kademe[r.kademe];
-  return { ad: def?.[lang] ?? r.id, kademeAd: k?.[lang] ?? r.kademe, etki: k?.aciklama?.[lang] ?? '', buyu: [...(k?.buyu ?? [])], tapinak: TABLO.tapinak[r.kademe] };
+  return { ad: def?.[lang] ?? r.id, kademeAd: k?.[lang] ?? r.kademe, etki: k?.aciklama?.[lang] ?? '', buyu: [...(k?.sifa ?? [])], tapinak: TABLO.tapinak[r.kademe] };
+}
+
+/** Görev SAKATLIK-S3-A: sakatlığın görünen adı (kademesiz; günlük). */
+export const sakatlikAd = (id: string, lang: 'tr' | 'en' = 'tr'): string => TABLO.sakatliklar[id]?.[lang] ?? id;
+
+/** Görev SAKATLIK-S3-A: yol bu sakatlığı kaldırır mı (`loh`: Lay On Hands; yoksa SRD büyü kimliği). Tablodan. */
+export function sakatlikSifaOk(r: Pick<SakatlikKaydi, 'id' | 'kademe'>, yol: string): boolean {
+  const def = TABLO.sakatliklar[r.id];
+  if (!def) return false;
+  if (yol === 'loh') return !def.yalnizTapinak;
+  return !def.yalnizTapinak && !!def.kademe[r.kademe]?.sifa?.includes(yol);
+}
+/** Görev SAKATLIK-S3-B: yalnız tapınakta iyileşir mi (büyü ve Lay On Hands kaldırmaz; arayüz etiketi). */
+export const sakatlikYalnizTapinak = (id: string): boolean => !!TABLO.sakatliklar[id]?.yalnizTapinak;
+/** Görev SAKATLIK-S3-A: Lay On Hands havuz maliyeti (kademeye göre). */
+export const sakatlikLohMaliyet = (kademe: SakatlikKademe): number => TABLO.layOnHands[kademe];
+/** Görev SAKATLIK-S3-A: büyü uyan bütün sakatlıkları mı kaldırır (`buyuKurali` `hepsi`), yoksa seçilen tekini mi. */
+export const sakatlikBuyuHepsi = (spellId: string): boolean => TABLO.buyuKurali[spellId] === 'hepsi';
+/** Görev SAKATLIK-S3-A: bu büyünün kaldırabileceği sakatlık kimlikleri (kayıt sırasıyla). */
+export const sakatlikAdaylari = (list: readonly SakatlikKaydi[] | undefined, yol: string): string[] =>
+  (list ?? []).filter((r) => sakatlikSifaOk(r, yol)).map((r) => r.id);
+/** Görev SAKATLIK-S3-A: sakatlığa ait azami HP ve yetenek payları (Greater Restoration'ın HP/yetenek seçimi bunları geri vermez). */
+export function sakatlikPay(c: Pick<Combatant, 'sakatliklar'>): { hp: number; yetenek: Partial<Record<Ability, { amount: number; mod: number }>> } {
+  const yetenek: Partial<Record<Ability, { amount: number; mod: number }>> = {};
+  let hp = 0;
+  for (const r of c.sakatliklar ?? []) {
+    hp += r.hp ?? 0;
+    if (r.yetenek) { const p = yetenek[r.yetenek.ability] ?? { amount: 0, mod: 0 }; yetenek[r.yetenek.ability] = { amount: p.amount + r.yetenek.amount, mod: p.mod + r.yetenek.mod }; }
+  }
+  return { hp, yetenek };
+}
+
+/**
+ * Görev SAKATLIK-S3-A: `injury_healed` yaması: kayıt düşer (liste boşsa `[]`: savaş sonu yazımı önceki kaydı geri getirmesin),
+ * azami HP ve yetenek payı geri verilir. Süren etki reducer'da `effect_ended` yolundan (verdiği durumlarla) kalkar.
+ */
+export function sakatlikKaldirPatch(c: Combatant, id: string): Partial<Combatant> {
+  const rec = (c.sakatliklar ?? []).find((r) => r.id === id);
+  if (!rec) return {};
+  const patch: Partial<Combatant> = { sakatliklar: (c.sakatliklar ?? []).filter((r) => r.id !== id) };
+  if (rec.hp) {
+    const back = Math.min(rec.hp, c.maxHpLoss ?? rec.hp);
+    const loss = (c.maxHpLoss ?? 0) - back;
+    Object.assign(patch, { maxHp: c.maxHp + back, maxHpLoss: loss > 0 ? loss : undefined });
+  }
+  if (rec.yetenek && c.abilityLoss?.[rec.yetenek.ability]) {
+    const ab = rec.yetenek.ability;
+    const prev = c.abilityLoss[ab] as { amount: number; mod: number };
+    const left = { amount: prev.amount - rec.yetenek.amount, mod: prev.mod - rec.yetenek.mod };
+    const rest = { ...c.abilityLoss }; delete rest[ab];
+    Object.assign(patch, { abilityLoss: left.amount > 0 || left.mod !== 0 ? { ...rest, [ab]: left } : Object.keys(rest).length ? rest : undefined,
+      modifiers: { ...c.modifiers, [ab]: c.modifiers[ab] - rec.yetenek.mod }, saves: { ...c.saves, [ab]: c.saves[ab] - rec.yetenek.mod } });
+  }
+  return patch;
+}
+
+/** Görev SAKATLIK-S3-A: karakter durumundan sakatlığın kaldırılması (kamp/tapınak; değerler kayıttan türediği için yalnız liste). */
+export function sakatlikDurumdanKaldir<T extends { sakatliklar?: SakatlikKaydi[] }>(s: T, ids: readonly string[]): T {
+  const left = (s.sakatliklar ?? []).filter((r) => !ids.includes(r.id));
+  const { sakatliklar: _x, ...rest } = s;
+  return (left.length ? { ...rest, sakatliklar: left } : rest) as T;
 }
 
 /** Oranın kademesi (en büyük `min` ≤ oran); eşik altıysa null. */

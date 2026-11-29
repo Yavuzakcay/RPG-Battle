@@ -275,3 +275,134 @@ belgeler `DECISIONS.md`, `CLAUDE.md`, bu dosya.
 - `npm run check:harita`: 92 denendi, 92 geçti. `npm run check:ses`: 15 kontrol, 0 hata. İkisi de bu ortamda varsayılan
   Playwright tarayıcısını bulamadı; ortamın Chromium'uyla (`$env:PW_CHROMIUM` / `PW_CHROMIUM=/opt/pw-browsers/chromium`) çalıştı.
 - Tam `npm test`: çalıştırılmadı (hafif mod).
+
+## 11. S3 planı (2026-11-28) — DUR: 15 dosya sınırı aşılıyor, A/B'ye bölündü
+
+Önkoşul: S1 + S2 entegrasyon dalında değil (origin/birlesik `7a8c1182`); S3, S2'nin dalında (`claude/elegant-thompson-os0qhw`)
+kurulacak. Kural sürümü 111 ve savaş kayıt sürümü 29 içinde kalınır (29 henüz yayımlanmadı; yeni olay 29'a eklenir), yeni
+sürüm kapısı yok. Kodda büyü/sakatlık adı koşulu yok; eşleme `data/sakatlik.json`'da.
+
+**Kararlar (kullanıcı onaylı, 2026-11-28):** S2-1 mevcut sakatlıklar kural kapalı savaşta da uygulanır (yalnız yeni sakatlık
+kapalı) · S2-2 tapınak günü = gün başına uzun dinlenme · S2-3 Greater Restoration iç kanama ve zihin yarasını da kaldırır,
+döküm başına tek sakatlık, tapınak alternatif · S2-4 Lesser Restoration: hafif körlük, hafif sağırlık, hafif zehir izi;
+Greater Restoration: ağır zehir izi · S2-5 ölü üye tedavi edilmez · S2-6 kasabaya tapınak (tek satır veri) · S2-7 sayılar
+taslak, değişmez · ad "Tapınak".
+
+**İncelemede çıkanlar**
+- Regenerate veride savaş dışı (döküm süresi 1 dakika; `offCombat`): yalnız kampta uygulanır, savaş içi büyü kartında olmaz.
+- Greater Restoration'ın savaştaki "HP maksimumu / yetenek azalması" seçimleri (`restoreChoices` `gr-maxhp`/`gr-ability`)
+  bugün sakatlığın payını da geri veriyor, kayıt kalıyor ve sonraki savaşta yeniden uygulanıyor: A'da bu seçimler sakatlık
+  payını dışarıda bırakır, sakatlık ayrı `sakatlik:<id>` seçimiyle kalkar.
+- Lay On Hands savaşta `use_feature` (`healPool`, `cure`) yolunda; sakatlık maliyeti havuzdan, HP vermez (SRD Poisoned kalıbı).
+
+**Büyü eşlemesi (veride `sifa`; gösterimdeki `buyu` alanının yerine)**
+
+| Sakatlık | Hafif | Orta | Ağır | Lay On Hands |
+|---|---|---|---|---|
+| Körlük, Sağırlık | Lesser Restoration | Lesser Restoration | Lesser Restoration | 5 / 10 / 20 |
+| Solgunluk, İç kanama, Zihin yarası | Greater Restoration | Greater Restoration | Greater Restoration | 5 / 10 / 20 |
+| Zehir izi | Lesser ya da Greater Restoration | Greater Restoration | Greater Restoration | 5 / 10 / 20 |
+| Kırık bacak, Yaralı kol | Regenerate (kamp) | Regenerate | Regenerate | 5 / 10 / 20 |
+| Yara izi, Donuk uzuv | yalnız tapınak | yalnız tapınak | yalnız tapınak | yok |
+
+**S3-A — motor ve kamp (arayüzsüz; 11 kod dosyası)**
+1. `data/sakatlik.json`: kademede `sifa` (büyü kimlikleri), sakatlıkta `yalnizTapinak`, kademe başına `layOnHands` (5/10/20).
+2. `data/yerlesim.json`: kasaba `hub.tapinak: true` (S2-6).
+3. `src/battle/sakatlik.ts`: S2-1 (111+ savaşta kayıtlar kural kapalıyken de uygulanır; yeni sakatlık yine yalnız kural açık),
+   `sakatlikSifaOk` (yol/büyü uygun mu, veriden), `sakatlikKaldir` (azami HP ve yetenek payını geri ver, süren etkiyi kaldır).
+4. `src/battle/types.ts`: olay `injury_healed` (kayıt sürümü 29 içinde), `use_feature.injury`.
+5. `src/battle/reduce.ts`: `injury_healed` (liste boş kalırsa `[]`: savaş sonu yazımı önceki kaydı geri getirmesin).
+6. `src/battle/divine.ts`: Lay On Hands sakatlık seçeneği (maliyet veriden, Restoring Touch şartı yok).
+7. `src/battle/spells.ts`: `cure` büyüsünde `choice: 'sakatlik:<id>'`; Greater Restoration'ın HP/yetenek seçimleri sakatlık
+   payını hariç tutar (`restoreOptions`).
+8. `src/journey/seruven.ts`: kamp komutu `sakatlik_sifa` (büyü: bilen/hazırlayan diri üye + uygun slot; Lay On Hands: havuz
+   kaynağı; ölü üyeye yok), tapınak günleri gün başına uzun dinlenme (S2-2).
+9. Testler: yeni `src/battle/sakatlikS3.test.ts` (Lay On Hands, üç büyü, tek sakatlık/döküm, Greater Restoration payı, S2-1,
+   kâğıt düşman), `src/journey/sakatlikS2.test.ts` (S2-1 beklentisi değişir; kamp komutu, tapınak uzun dinlenmesi).
+
+**S3-B — arayüz (7 kod dosyası)**
+1. `src/MapBattle.tsx`: büyü kartında hedefin sakatlıkları seçim olarak (Lesser/Greater Restoration), Lay On Hands
+   panelinde sakatlık seçeneği.
+2. `src/screens/SeruvenScreen.tsx`: kamp/karakter ekranında üyenin sakatlığına büyü ya da Lay On Hands uygulama.
+3. `src/ui/SakatlikList.tsx`: satıra eylem düğmesi yuvası.
+4. `src/screens/YerlesimHub.tsx`: başlık "Tapınak" (metinler).
+5. `src/i18n/strings.ts`, `src/i18n/strings.en.ts`.
+6. Arayüz testi + tek ekran görüntüsü (kamp ekranında tedavi).
+
+Belgeler her aşamada: bu dosya, `DECISIONS.md`, `CLAUDE.md`.
+
+**KARAR GEREKİYOR (S3)**
+- K1: Heal, Mass Heal (Blinded/Deafened/Poisoned bitirir) ve Wish (Greater Restoration etkileri) SRD'ye göre de uyuyor; eşlemeye
+  girsin mi? Öneri: şimdilik hayır (yalnız istenen üç büyü), istenirse yalnız veri.
+- K2: Lay On Hands orta/ağır körlükte de 10/20 puanla kaldırsın mı (Restoring Touch'ın Blinded'ı 14. seviyede)? Öneri: evet (G8: şart yok).
+- K3: Savaş dışı (Serüven dışı) karakter listesinde de kamp tedavisi olsun mu? Öneri: hayır, yalnız Serüven kampı.
+
+## 12. S3-A sonucu (2026-11-28)
+
+**Dal:** `claude/entegrasyon-2026-11-28` (S1 + S2 + Heroic 112/30) dalıma birleştirildi; origin/birlesik'te S1/S2 hâlâ yok
+(birlesik 110/28). Sürüm açılmadı: kural kapısı `SAKATLIK_VERSION` (111), yeni olay `injury_healed` ve `drain_restored.keep`
+kayıt sürümü 29 içinde (`SAVE_VERSION` şu an 30, Heroic; ikisi de yayımlanmadı).
+
+**Ne yapıldı** (14 kod dosyası): eşleme veride (`sifa`, `yalnizTapinak`, `layOnHands` 5/10/20, `buyuKurali`; Wish yok, Heal ve
+Mass Heal var); Lay On Hands `use_feature.injury`; Lesser/Greater Restoration `choice: 'sakatlik:<id>'` (seçimsiz Lesser:
+durumu veren sakatlık ya da ilk uygun), döküm başına tek; Greater Restoration'ın HP/yetenek seçimleri sakatlık payını geri
+vermez; Heal/Mass Heal uyan bütün sakatlıkları kaldırır; S2-1 (kural kapalıyken mevcut sakatlık uygulanır, yenisi yok); kamp
+komutu `sakatlik_sifa` (büyü slotu ya da Lay On Hands havuzu; Regenerate yalnız burada); tapınak günü = uzun dinlenme
+(S2-2); kasabaya tapınak (S2-6); günlük satırı `injury_healed` (TR/EN). Ayrıntı `DECISIONS.md` SAKATLIK-S3-A.
+
+**Test sonuçları**
+- `src/battle/sakatlikS3.test.ts` 10/10 (S2-1, Lay On Hands 2, Lesser, Greater + pay, Heal, kâğıt düşman, kamp büyüsü, Regenerate,
+  kasaba tapınağı uzun dinlenme); `sakatlikS2` 8/8 (S2-1 beklentisi güncellendi), `sakatlik` (S1) 25/25.
+- İlgili mevcut testler: `src/journey`, `src/yerlesim`, `paladin`, `b98`, `k19tier4a`, `k19drain`, `k19spells`, `k59uyum`,
+  `sheetFoe`, `characterRest`, `b93cleric`, `log`, `s1`, `statusFx`: toplam 31 dosya, 327 test geçti. Typecheck temiz.
+- Regresyon (3 tohum): `sakatlikRegresyon` 110 = 111 = altın, ev kuralı açık çökmesiz; `entegrasyon112Regresyon`
+  110 = 111 = 112 = altın. Geçti.
+- `npm run build` geçti, ana parça 468,60 kB / 500 kB. `check:harita` 92/92, `check:ses` 15 kontrol 0 hata
+  (`PW_CHROMIUM=/opt/pw-browsers/chromium`). Tam `npm test` çalıştırılmadı.
+
+**S3-B arayüz yüzeyleri**
+1. `src/MapBattle.tsx`: büyü kartında hedefin uygun sakatlıkları seçim olarak (`choice: 'sakatlik:<id>'`; Lesser ve Greater
+   Restoration), Lay On Hands panelinde (satır ~729 `use_feature`) "Sakatlık kaldır" seçeneği ve maliyeti (`injury`).
+2. `src/screens/SeruvenScreen.tsx` parti çubuğu / kamp: üyenin sakatlığına "büyü / Lay On Hands uygula" (komut
+   `sakatlik_sifa`; şifacı ve yol seçimi, slot/havuz göstergesi, ölü üyede kapalı).
+3. `src/ui/SakatlikList.tsx`: satıra eylem yuvası; "İyileşir" satırı artık mekanik eşlemeden (`sifa`).
+4. `src/screens/YerlesimHub.tsx`: başlık "Tapınak" (S2 metni `templeTitle` "Şifa evi: …" → "Tapınak: …"), tedavi satırında
+   günlerin uzun dinlenme sayıldığı notu.
+5. Metinler `strings.ts`/`strings.en.ts` (`sakatlik` bloğu); tek ekran görüntüsü (kamp ekranında tedavi).
+
+## 13. S3-B sonucu (2026-11-29)
+
+**Yalnız arayüz**; kural sürümü (111/112) ve kayıt sürümü (29/30) değişmedi, yeni mekanik yok. 11 dosya.
+
+**Ne yapıldı**
+1. `src/MapBattle.tsx`: Lesser/Greater Restoration kartında hedefin uygun sakatlıkları "Otomatik / Sakatlık: …" seçimi
+   (`choice: 'sakatlik:<id>'`); `hepsi` kurallı büyüde (Heal, Mass Heal) "Ayrıca kaldırır: …" bilgisi. Lay On Hands panelinde
+   "Can ver / Sakatlık kaldır" seçimi, satırda maliyet (5/10/20 puan); yara izi ve donuk uzuv pasif ("Yalnız tapınakta
+   iyileşir"), havuz yetmezse pasif ("Havuzda N puan var (M gerekir)"). Uygunluk tek yerden (`sakatlikAdaylari`,
+   `sakatlikSifaOk`, `sakatlikLohMaliyet`); kodda büyü adı yok.
+2. `src/screens/SeruvenScreen.tsx` `CampHeal` ("Kampta şifa"): sakatlıklı her üye; satırda şifacı + yol düğmeleri (büyü slotu
+   ya da Lay On Hands havuzu, Regenerate yalnız burada). Seçenekler `seruven.ts` `sakatlikSifaSecenekleri` (motorun
+   `injuryCampHeal` kuru çalıştırması: uygun değilse düğme pasif, `title` nedeni). Ölü üyede "Ölü üye tedavi edilemez
+   (önce diriltilmeli)", düğme yok.
+3. `src/ui/SakatlikList.tsx`: satır başına `actions` yuvası; yalnız tapınaklık sakatlıkta "Tapınakta" etiketi. Karakter
+   listesinde `actions` verilmez (K3).
+4. "Şifa evi" → "Tapınak" (TR) / "Temple" (EN): `templeTitle`, hub `heal` satırı, `data/sehir-gorunum.json`
+   `beyaz-sehir/sifa-evi` ve `liman/sifa-evi` etiketleri (kimlikler aynı). Tarama: başka geçiş yok. Tedavi düğmesi
+   "N gün = N uzun dinlenme".
+5. Metinler `strings.ts`/`strings.en.ts` `sakatlik` bloğu.
+
+Ekran görüntüsü: `docs/sakatlik/s3b-kamp.png` (kamp: Lesser Restoration uygun, Regenerate slot yok, yara izi "Tapınakta",
+ölü üye notu).
+
+**Test sonuçları**: typecheck temiz; `src/screens/sakatlikS3b.test.tsx` 4/4; ilgili 17 dosya 125 test geçti (sakatlik,
+sakatlikS2, sakatlikS3, src/yerlesim, seruven-ui, birakDugmesi, dikeyYerlesim, od1b, od1c, k4, k5, src/i18n). Build geçti,
+ana parça 469,17 kB / 500 kB. `check:harita` 92/92, `check:ses` 15 kontrol 0 hata (`PW_CHROMIUM=/opt/pw-browsers/chromium`). Metin
+düzeltmesinden sonra typecheck + 8 dosya 52 test yeniden geçti. Tam `npm test` çalıştırılmadı.
+
+**S4 listesi (bilinen sınırlar)**
+- Çoklu sınıflı şifacıda Lay On Hands havuzu yalnız ilk sınıfın kitinden aranır (`classKit`); Paladin ikinci sınıfsa kampta seçenek çıkmaz.
+- Warlock Pact slotu kampta harcanmaz (yalnız ortak Spellcasting yuvası).
+- `data/sehir-gorunum.json` "Tapınak" etiketleri elle; `npm run sehir-gorunum` `assets-ham` düğüm dosyalarından yeniden üretilirse "Şifa evi"ne döner (kaynak düğüm dosyaları da düzeltilmeli).
+- Hub `heal` satırı ("Tapınak: dinlen ve iyileş") yalnız han olan yerleşimlerde de "Tapınak" der.
+- `MapBattle` seçicilerinin (büyü kartı, Lay On Hands) statik çizim testi yok (iç kip durumu); yalnız kamp bölümü ve yardımcı test edildi.
+- Tam arayüz cilası (karakter kâğıdında tembel parça, simgeler) S4.

@@ -1,5 +1,5 @@
 {
-  "note": "Görev SAKATLIK-S1 (kural sürümü 111, ev kuralı `sakatlik`): kalıcı yaralanma tablosu. Tetik: hasar parti tarafındaki oyuncu karakterini 0 HP'ye düşürür ve artan (hasar − o anki HP) azami HP'nin `oran` katı ile 1 katı arasındaysa (1 katı ve üstü SRD anında ölüm). Kademe artanın azami HP'ye oranından (`kademeler`, en büyük `min` ≤ oran). Tür 0 HP'ye düşüren vuruşun baskın hasar türünden (`turler`; listede olmayan tür sakatlık vermez). `etki`: savaşçıya süren etki `sakatlik:<id>` olarak kopyalanan ActiveEffect alanları (grants, speedFt, checkDis, checkDisSkill, dice, attackDis, damagePenalty); `azamiHpOran`: azami HP'den düşen pay (aşağı yuvarlanır, en az 1; Greater Restoration kalıbı `maxHpLoss`); `yetenek`: yetenek puanı düşüşü (`yetenek` tek yetenek ya da `yuksek` listesindeki en yüksek; `abilityLoss`). Kademe değerleri toplamdır (kademe artınca fark uygulanır). Sınır `enCok`; aynı sakatlık tekrarında kademe +1 (en çok ağır); liste doluyken yeni türde en hafif olanın kademesi +1 (`doluysa: enHafifArtar`). Bütün sayılar TASLAK (G12, ONAY BEKLİYOR). Görev SAKATLIK-S2: `tapinak` kademe başına tapınak/şifa evi tedavisi (altın, gün; TASLAK, ONAY BEKLİYOR); kademede `aciklama` (etkinin TR/EN metni) ve `buyu` (iyileştirebilecek SRD büyü kimlikleri; yalnız gösterim, eşleme S3; boş = yalnız tapınak).",
+  "note": "Görev SAKATLIK-S1 (kural sürümü 111, ev kuralı `sakatlik`): kalıcı yaralanma tablosu. Tetik: hasar parti tarafındaki oyuncu karakterini 0 HP'ye düşürür ve artan (hasar − o anki HP) azami HP'nin `oran` katı ile 1 katı arasındaysa (1 katı ve üstü SRD anında ölüm). Kademe artanın azami HP'ye oranından (`kademeler`, en büyük `min` ≤ oran). Tür 0 HP'ye düşüren vuruşun baskın hasar türünden (`turler`; listede olmayan tür sakatlık vermez). `etki`: savaşçıya süren etki `sakatlik:<id>` olarak kopyalanan ActiveEffect alanları (grants, speedFt, checkDis, checkDisSkill, dice, attackDis, damagePenalty); `azamiHpOran`: azami HP'den düşen pay (aşağı yuvarlanır, en az 1; Greater Restoration kalıbı `maxHpLoss`); `yetenek`: yetenek puanı düşüşü (`yetenek` tek yetenek ya da `yuksek` listesindeki en yüksek; `abilityLoss`). Kademe değerleri toplamdır (kademe artınca fark uygulanır). Sınır `enCok`; aynı sakatlık tekrarında kademe +1 (en çok ağır); liste doluyken yeni türde en hafif olanın kademesi +1 (`doluysa: enHafifArtar`). Bütün sayılar TASLAK (G12, ONAY BEKLİYOR). Görev SAKATLIK-S2: `tapinak` kademe başına tapınak/şifa evi tedavisi (altın, gün; TASLAK, ONAY BEKLİYOR); kademede `aciklama` (etkinin TR/EN metni) ve `buyu` (iyileştirebilecek SRD büyü kimlikleri; yalnız gösterim, eşleme S3; boş = yalnız tapınak). Görev SAKATLIK-S3-A: kademede `sifa` (bu kademeyi kaldıran SRD büyü kimlikleri; mekanik eşleme, kodda büyü adı yok; gösterimdeki eski `buyu` alanının yerine), sakatlıkta `yalnizTapinak` (büyü ve Lay On Hands kaldırmaz), `layOnHands` kademe başına havuz maliyeti (HP vermez; G8: Restoring Touch şartı yok; G12 TASLAK), `buyuKurali` (büyü kimliği → `hepsi`: hedefin bu büyüye uyan bütün sakatlıkları kalkar; yoksa `tek`: seçilen tek sakatlık; SRD: Heal/Mass Heal Blinded, Deafened, Poisoned'ı birlikte bitirir, Regenerate kopan bütün uzuvları geri getirir).",
   "oran": 0.5,
   "kademeler": [
     {
@@ -54,7 +54,11 @@
             "tr": "Algı dezavantajlı, menzilli saldırı dezavantajlı",
             "en": "Disadvantage on Perception and ranged attacks"
           },
-          "buyu": []
+          "sifa": [
+            "lesser-restoration",
+            "heal",
+            "mass-heal"
+          ]
         },
         "orta": {
           "tr": "Körlük",
@@ -68,7 +72,7 @@
             "tr": "Blinded",
             "en": "Blinded"
           },
-          "buyu": [
+          "sifa": [
             "lesser-restoration",
             "heal",
             "mass-heal"
@@ -86,7 +90,7 @@
             "tr": "Blinded",
             "en": "Blinded"
           },
-          "buyu": [
+          "sifa": [
             "lesser-restoration",
             "heal",
             "mass-heal"
@@ -112,7 +116,11 @@
             "tr": "Algı dezavantajlı",
             "en": "Disadvantage on Perception"
           },
-          "buyu": []
+          "sifa": [
+            "lesser-restoration",
+            "heal",
+            "mass-heal"
+          ]
         },
         "orta": {
           "tr": "Sağırlık",
@@ -126,7 +134,7 @@
             "tr": "Deafened",
             "en": "Deafened"
           },
-          "buyu": [
+          "sifa": [
             "lesser-restoration",
             "heal",
             "mass-heal"
@@ -144,7 +152,7 @@
             "tr": "Deafened",
             "en": "Deafened"
           },
-          "buyu": [
+          "sifa": [
             "lesser-restoration",
             "heal",
             "mass-heal"
@@ -164,9 +172,8 @@
             "tr": "Azami HP −%10",
             "en": "Hit Point maximum −10%"
           },
-          "buyu": [
-            "greater-restoration",
-            "wish"
+          "sifa": [
+            "greater-restoration"
           ]
         },
         "orta": {
@@ -177,9 +184,8 @@
             "tr": "Azami HP −%20",
             "en": "Hit Point maximum −20%"
           },
-          "buyu": [
-            "greater-restoration",
-            "wish"
+          "sifa": [
+            "greater-restoration"
           ]
         },
         "agir": {
@@ -190,9 +196,8 @@
             "tr": "Azami HP −%30",
             "en": "Hit Point maximum −30%"
           },
-          "buyu": [
-            "greater-restoration",
-            "wish"
+          "sifa": [
+            "greater-restoration"
           ]
         }
       }
@@ -215,7 +220,7 @@
             "tr": "İkna (Persuasion) dezavantajlı",
             "en": "Disadvantage on Persuasion"
           },
-          "buyu": []
+          "sifa": []
         },
         "orta": {
           "tr": "Belirgin yara izi",
@@ -229,7 +234,7 @@
             "tr": "CHA kontrolleri dezavantajlı",
             "en": "Disadvantage on Charisma checks"
           },
-          "buyu": []
+          "sifa": []
         },
         "agir": {
           "tr": "Yüzde derin iz",
@@ -247,9 +252,10 @@
             "tr": "CHA kontrolleri dezavantajlı, CHA −1",
             "en": "Disadvantage on Charisma checks, Charisma −1"
           },
-          "buyu": []
+          "sifa": []
         }
-      }
+      },
+      "yalnizTapinak": true
     },
     "donuk-uzuv": {
       "tr": "Donuk uzuv",
@@ -265,7 +271,7 @@
             "tr": "Hız −5 ft",
             "en": "Speed −5 ft"
           },
-          "buyu": []
+          "sifa": []
         },
         "orta": {
           "tr": "Donuk uzuv",
@@ -277,7 +283,7 @@
             "tr": "Hız −10 ft",
             "en": "Speed −10 ft"
           },
-          "buyu": []
+          "sifa": []
         },
         "agir": {
           "tr": "Ölü uzuv",
@@ -289,9 +295,10 @@
             "tr": "Hız −15 ft",
             "en": "Speed −15 ft"
           },
-          "buyu": []
+          "sifa": []
         }
-      }
+      },
+      "yalnizTapinak": true
     },
     "kirik-bacak": {
       "tr": "Kırık bacak",
@@ -307,7 +314,7 @@
             "tr": "Hız −5 ft",
             "en": "Speed −5 ft"
           },
-          "buyu": [
+          "sifa": [
             "regenerate"
           ]
         },
@@ -321,7 +328,7 @@
             "tr": "Hız −10 ft",
             "en": "Speed −10 ft"
           },
-          "buyu": [
+          "sifa": [
             "regenerate"
           ]
         },
@@ -342,7 +349,7 @@
             "tr": "Hız −10 ft, saldırı −1d4",
             "en": "Speed −10 ft, attacks −1d4"
           },
-          "buyu": [
+          "sifa": [
             "regenerate"
           ]
         }
@@ -368,7 +375,7 @@
             "tr": "Saldırı −1d4",
             "en": "Attacks −1d4"
           },
-          "buyu": [
+          "sifa": [
             "regenerate"
           ]
         },
@@ -391,7 +398,7 @@
             "tr": "Saldırı −1d4, hasar −1d4",
             "en": "Attacks −1d4, damage −1d4"
           },
-          "buyu": [
+          "sifa": [
             "regenerate"
           ]
         },
@@ -408,7 +415,7 @@
             "tr": "Saldırı dezavantajlı, hasar −1d4",
             "en": "Disadvantage on attacks, damage −1d4"
           },
-          "buyu": [
+          "sifa": [
             "regenerate"
           ]
         }
@@ -432,9 +439,8 @@
             "tr": "WIS ya da INT −1",
             "en": "Wisdom or Intelligence −1"
           },
-          "buyu": [
-            "greater-restoration",
-            "wish"
+          "sifa": [
+            "greater-restoration"
           ]
         },
         "orta": {
@@ -451,9 +457,8 @@
             "tr": "WIS ya da INT −2",
             "en": "Wisdom or Intelligence −2"
           },
-          "buyu": [
-            "greater-restoration",
-            "wish"
+          "sifa": [
+            "greater-restoration"
           ]
         },
         "agir": {
@@ -470,9 +475,8 @@
             "tr": "WIS ya da INT −3",
             "en": "Wisdom or Intelligence −3"
           },
-          "buyu": [
-            "greater-restoration",
-            "wish"
+          "sifa": [
+            "greater-restoration"
           ]
         }
       }
@@ -492,9 +496,11 @@
             "tr": "CON −1",
             "en": "Constitution −1"
           },
-          "buyu": [
+          "sifa": [
+            "lesser-restoration",
             "greater-restoration",
-            "wish"
+            "heal",
+            "mass-heal"
           ]
         },
         "orta": {
@@ -508,9 +514,10 @@
             "tr": "CON −2",
             "en": "Constitution −2"
           },
-          "buyu": [
+          "sifa": [
             "greater-restoration",
-            "wish"
+            "heal",
+            "mass-heal"
           ]
         },
         "agir": {
@@ -529,8 +536,10 @@
             "tr": "Poisoned, CON −2",
             "en": "Poisoned, Constitution −2"
           },
-          "buyu": [
-            "greater-restoration"
+          "sifa": [
+            "greater-restoration",
+            "heal",
+            "mass-heal"
           ]
         }
       }
@@ -547,7 +556,9 @@
             "tr": "Azami HP −%10",
             "en": "Hit Point maximum −10%"
           },
-          "buyu": []
+          "sifa": [
+            "greater-restoration"
+          ]
         },
         "orta": {
           "tr": "İç kanama",
@@ -557,7 +568,9 @@
             "tr": "Azami HP −%20",
             "en": "Hit Point maximum −20%"
           },
-          "buyu": []
+          "sifa": [
+            "greater-restoration"
+          ]
         },
         "agir": {
           "tr": "Ağır iç kanama",
@@ -567,7 +580,9 @@
             "tr": "Azami HP −%30",
             "en": "Hit Point maximum −30%"
           },
-          "buyu": []
+          "sifa": [
+            "greater-restoration"
+          ]
         }
       }
     }
@@ -585,5 +600,15 @@
       "altin": 300,
       "gun": 7
     }
+  },
+  "layOnHands": {
+    "hafif": 5,
+    "orta": 10,
+    "agir": 20
+  },
+  "buyuKurali": {
+    "heal": "hepsi",
+    "mass-heal": "hepsi",
+    "regenerate": "hepsi"
   }
 }

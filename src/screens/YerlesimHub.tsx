@@ -134,7 +134,7 @@ export function HubQuests(props: HubPartProps) {
 export function HubTemple({ state, run }: HubPartProps) {
   const S = t().seruven;
   const K = t().sakatlik;
-  // Görev SAKATLIK-S2: şifa evi: diri üyelerin sakatlıkları, kademe başına altın + gün (`sakatlik_tedavi`; yetmezse motor nedenini söyler).
+  // Görev SAKATLIK-S2: tapınak: diri üyelerin sakatlıkları, kademe başına altın + gün (`sakatlik_tedavi`; yetmezse motor nedenini söyler).
   const hurt = state.party.filter((m) => !m.status.dead && m.status.sakatliklar?.length);
   if (!state.tasma && !hurt.length) return null;
   return (

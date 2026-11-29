@@ -91,6 +91,7 @@ import { castOrigins } from './battle/paket/p11cast';
 import { BOOK } from './battle/paket/p12core';
 import { CIVILIAN_LOOKS, displayName } from './battle/civilianLooks';
 import { execute } from './battle';
+import { sakatlikAd, sakatlikAdaylari, sakatlikBuyuHepsi, sakatlikLohMaliyet, sakatlikSifaOk } from './battle/sakatlik';
 import { exploreReady, exploreView } from './battle/commands';
 import { pushOutcome, shoveDc, shoveHex } from './battle/forced';
 import { jumpTargets, lavaOver } from './battle/jumprisk';
@@ -743,12 +744,16 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const [featureKey, setFeatureKey] = useState<string | null>(null);
   // Görev B93: Divine Spark kipi (iyileştir / hasar türü; menüden seçilir).
   const [featureChoice, setFeatureChoice] = useState<string | null>(null);
+  // Görev SAKATLIK-S3-B: Lay On Hands ile kaldırılacak sakatlık (null: can ver; maliyet `data/sakatlik.json`).
+  const [lohInjury, setLohInjury] = useState<string | null>(null);
   const featureCommand = (me: Combatant, c: Combatant): Command => {
     const f = (me.features ?? []).find((x) => x.key === featureKey);
     // Görev CLERIC: Divine Spark hedef seçer; Görev B93: kip ve hasar türü menüde seçilir (yoksa dosta iyileştirme, düşmana hasar).
     if (f?.effect.kind === 'divineSpark' && featureChoice) return { type: 'use_feature', actorId: me.id, feature: f.key, targetId: c.id, choice: featureChoice };
     if (f?.effect.kind === 'divineSpark' || f?.effect.kind === 'inspire' || f?.effect.kind === 'leash' || f?.effect.kind === 'celestialHeal' || f?.effect.kind === 'karadulGaze' || (f && featTargeted(f))) return { type: 'use_feature', actorId: me.id, feature: f.key, targetId: c.id };
     const pool = f?.resource ? resourceLeft(me, f.resource) : 0;
+    // Görev SAKATLIK-S3-B: "Sakatlık kaldır" seçiliyse yalnız sakatlık (HP vermez; motor hedefte bu sakatlığı arar).
+    if (f?.effect.kind === 'healPool' && lohInjury) return { type: 'use_feature', actorId: me.id, feature: f.key, targetId: c.id, amount: 0, injury: lohInjury };
     const missing = Math.max(0, c.maxHp - c.hp);
     // Görev B94 (PALADIN E1; SRD 5.2.1 s. 54): kaldırılabilir durum varsa aynı kullanımda temizle + kalan havuzla iyileştir.
     const cure = f?.effect.kind === 'healPool' && pool >= f.effect.cureCost && f.effect.cures.some((x) => c.conditions.includes(x));
@@ -972,8 +977,11 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   // Görev B95-B: Tactical Master (Fighter 9, SRD 5.2.1 s. 48): ustalıklı silahta bu saldırı için Push/Sap/Slow.
   const [tacticalPick, setTacticalPick] = useState<'' | 'push' | 'sap' | 'slow'>('');
   // Kuyruk 19: seçimli tek hedefli büyü (Blindness/Deafness, Sorcerous Burst): seçim komuta.
+  // Görev SAKATLIK-S3-B: `sakatlik:<id>` seçimi yalnız hedefte o sakatlık varsa eklenir (eşleme veride; motor doğrular).
+  const injuryChoiceOk = (cmd: Command): boolean => cmd.type === 'cast_spell' && !!choicePick?.startsWith('sakatlik:') && !!cmd.targetId
+    && !!state.combatants[cmd.targetId]?.sakatliklar?.some((r) => `sakatlik:${r.id}` === choicePick);
   const withChoice = (cmd: Command): Command => (cmd.type === 'cast_spell' && choicePick && spell && cmd.spellName === spell.name
-    && (spell.mechanics.conditionChoices ?? spell.mechanics.damageChoices ?? spell.mechanics.restoreChoices ?? spell.mechanics.abilityChoices ?? []).includes(choicePick) ? { ...cmd, choice: choicePick } : cmd);
+    && ((spell.mechanics.conditionChoices ?? spell.mechanics.damageChoices ?? spell.mechanics.restoreChoices ?? spell.mechanics.abilityChoices ?? []).includes(choicePick) || injuryChoiceOk(cmd)) ? { ...cmd, choice: choicePick } : cmd);
   const withCunning = (cmd: Command): Command => {
     let out = cmd.type === 'attack' && cunningPicks.length > 0 ? { ...cmd, cunning: cunningPicks } : cmd;
     // Görev TE99 (99+): 5 ft itme seçeneği (SRD "up to 10 feet").
@@ -1444,7 +1452,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     if (!mounts.length || mounts.some((m) => !mountProblem(state, actor, m.id))) return null;
     return loc(mountProblem(state, actor, mounts[0]?.id ?? ''));
   }, [state, actor, mode]);
-  const reset = () => { setDiMode(false); setDismountFt(null); setJumpAim(null); setMoveAim(null); setOriginId(null); setMode('idle'); setSpell(null); setAreaAct(null); setSlotPick(null); setMmPick([]); setTargetId(null); setAimHex(null); setAimPts([]); setGateAim(false); setMenuOpen(true); setMoveMenu(false); setSpellTab(null); setSpecialTab(null); };
+  const reset = () => { setLohInjury(null); setDiMode(false); setDismountFt(null); setJumpAim(null); setMoveAim(null); setOriginId(null); setMode('idle'); setSpell(null); setAreaAct(null); setSlotPick(null); setMmPick([]); setTargetId(null); setAimHex(null); setAimPts([]); setGateAim(false); setMenuOpen(true); setMoveMenu(false); setSpellTab(null); setSpecialTab(null); };
   /**
    * Görev OYUNCU-HEDEF-DOST: komut olduğu gibi yapılabiliyorsa çalışır (hedef dost ve eylem zararlıysa onayla); yalnız `crossSide`
    * ile yapılabiliyorsa (düşman için tanımlı eylem dosta, dost için tanımlı eylem düşmana) onaydan sonra bayrakla çalışır.
@@ -2781,6 +2789,29 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
           {(modeHint[mode] || setup) && (
             <div className="hud-hint">
               {setup ? B.hint.setup : modeHint[mode]}
+              {/* Görev SAKATLIK-S3-B: Lay On Hands "Sakatlık kaldır" (maliyet kademeden; yalnız tapınaklık ve havuzu yetmeyen pasif, nedeni `title`'da). */}
+              {mode === 'feature' && actor && (() => {
+                const f = (actor.features ?? []).find((x) => x.key === featureKey);
+                if (f?.effect.kind !== 'healPool') return null;
+                const rows = Object.values(state.combatants).flatMap((c) => (c.life !== 'dead' ? (c.sakatliklar ?? []).map((r) => ({ c, r })) : []));
+                if (!rows.length) return null;
+                const K = t().sakatlik;
+                const lang = getLang() === 'en' ? 'en' : 'tr';
+                const pool = f.resource ? resourceLeft(actor, f.resource) : 0;
+                return (
+                  <div className="slot-picker" role="radiogroup" aria-label={K.lohPick}>
+                    <small>{K.lohPick}</small>
+                    <button type="button" role="radio" aria-checked={!lohInjury} className={!lohInjury ? 'on' : 'ghost'} onClick={() => setLohInjury(null)}>{K.lohHeal}</button>
+                    {rows.map(({ c, r }) => {
+                      const cost = sakatlikLohMaliyet(r.kademe);
+                      const why = !sakatlikSifaOk(r, 'loh') ? K.templeOnlyWhy : pool < cost ? K.lohPoor(pool, cost) : undefined;
+                      return <button key={`${c.id}:${r.id}`} type="button" role="radio" aria-checked={lohInjury === r.id} disabled={!!why} title={why}
+                        className={lohInjury === r.id ? 'on' : 'ghost'} onClick={() => setLohInjury(r.id)}>
+                        {K.lohOption(c.name, sakatlikAd(r.id, lang), cost)}{why === K.templeOnlyWhy ? ` · ${K.templeOnly}` : ''}</button>;
+                    })}
+                  </div>
+                );
+              })()}
               {mode === 'spell' && originChoices.length > 0 && (
                 <div className="slot-picker" role="radiogroup" aria-label={B.origin.label}>
                   <small>{B.origin.label}</small>
@@ -3057,6 +3088,25 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                     ))}
                   </div>
                 )}
+                {/* Görev SAKATLIK-S3-B: hedefin bu büyüye uyan sakatlıkları (eşleme veride): tek kaldıran büyüde seçim, hepsini kaldıranda bilgi. */}
+                {mode === 'spell' && spell && (() => {
+                  const ids = sakatlikAdaylari(target.sakatliklar, spell.id);
+                  if (!ids.length) return null;
+                  const K = t().sakatlik;
+                  const lang = getLang() === 'en' ? 'en' : 'tr';
+                  if (sakatlikBuyuHepsi(spell.id)) return <small className="mute">{K.alsoHeals(ids.map((id) => sakatlikAd(id, lang)).join(', '))}</small>;
+                  const auto = spell.mechanics.conditionChoices?.[0] ?? spell.mechanics.restoreChoices?.[0] ?? null;
+                  return (
+                    <div className="slot-picker" role="radiogroup" aria-label={K.spellPick}>
+                      <small>{K.spellPick}</small>
+                      {[null, ...ids].map((id) => {
+                        const v = id ? `sakatlik:${id}` : auto;
+                        const on = id ? choicePick === v : !choicePick?.startsWith('sakatlik:');
+                        return <button key={id ?? 'auto'} type="button" role="radio" aria-checked={on} className={on ? 'on' : 'ghost'} onClick={() => setChoicePick(v)}>{id ? K.spellOption(sakatlikAd(id, lang)) : K.spellAuto}</button>;
+                      })}
+                    </div>
+                  );
+                })()}
                 {mode === 'spell' && spell && actor && <SpellOptions actor={actor} spell={spell} value={slotPick} onChange={setSlotPick} mm={mmPick} onMm={setMmPick} tm={tmPick} onTm={setTmPick} state={state}
                   cmdFor={(slot) => { const c0 = choices.find((x) => x.command)?.command; return c0 ? withOrigin(withSlot(withChoice(c0), slot)) : null; }} />}
                 {mode === 'attack' && actor && actor.traits?.includes('brutal-strike') && globalRule(state, 'brutalStrike') && (
