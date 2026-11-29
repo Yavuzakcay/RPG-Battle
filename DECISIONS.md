@@ -2,6 +2,13 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## SAKATLIK-S3-B: şifa yollarının arayüzü (2026-11-29; yalnız arayüz, kural sürümü ve kayıt sürümü değişmedi)
+
+- Savaş: Lesser/Greater Restoration kartında sakatlık seçimi (Otomatik + uygun sakatlıklar), Heal/Mass Heal'de "Ayrıca kaldırır"; Lay On Hands "Can ver / Sakatlık kaldır" (maliyet 5/10/20; yalnız tapınaklık ve havuz yetmeyen pasif, nedeniyle).
+- Serüven kampı `CampHeal`: şifacı + yol düğmeleri `sakatlikSifaSecenekleri` (motor `injuryCampHeal` kuru çalıştırması; nedeni `title`), ölü üye seçilemez. Karakter listesinde kamp tedavisi yok (K3).
+- "Şifa evi" her yerde "Tapınak"/"Temple" (`sehir-gorunum.json` etiketleri elle; ⚠ betik yeniden üretirse döner). Tedavi düğmesi günleri uzun dinlenme olarak yazar.
+- S4'e: çoklu sınıf Lay On Hands havuzu (ilk sınıf kiti), Warlock Pact slotu kampta yok, MapBattle seçicilerine statik test yok. Rapor `harita/belgeler/SAKATLIK.md` §13.
+
 ## SAKATLIK-S3-A: şifa yolları ve S2 kararları (2026-11-28; kural sürümü 111 kapısı, kayıt sürümü 29'a `injury_healed`; sürüm artmadı)
 
 - Dal: `claude/elegant-thompson-os0qhw`, entegrasyon dalı `claude/entegrasyon-2026-11-28` (S1 + S2 + Heroic 112/30) birleştirildi; birlesik'te S1/S2 yok. Yeni olay `injury_healed` ve `drain_restored.keep` kayıt sürümü 29 içinde (29 ve 30 henüz yayımlanmadı); davranış `sakatlikSurumOn` (111) kapısının arkasında, kayıt yalnız 111+ savaşta oluştuğu için eski kayıt/replay etkilenmez.

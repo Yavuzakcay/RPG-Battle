@@ -123,6 +123,8 @@ export function sakatlikSifaOk(r: Pick<SakatlikKaydi, 'id' | 'kademe'>, yol: str
   if (yol === 'loh') return !def.yalnizTapinak;
   return !def.yalnizTapinak && !!def.kademe[r.kademe]?.sifa?.includes(yol);
 }
+/** Görev SAKATLIK-S3-B: yalnız tapınakta iyileşir mi (büyü ve Lay On Hands kaldırmaz; arayüz etiketi). */
+export const sakatlikYalnizTapinak = (id: string): boolean => !!TABLO.sakatliklar[id]?.yalnizTapinak;
 /** Görev SAKATLIK-S3-A: Lay On Hands havuz maliyeti (kademeye göre). */
 export const sakatlikLohMaliyet = (kademe: SakatlikKademe): number => TABLO.layOnHands[kademe];
 /** Görev SAKATLIK-S3-A: büyü uyan bütün sakatlıkları mı kaldırır (`buyuKurali` `hepsi`), yoksa seçilen tekini mi. */

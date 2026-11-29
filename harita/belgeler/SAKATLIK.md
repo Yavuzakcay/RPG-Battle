@@ -369,3 +369,39 @@ komutu `sakatlik_sifa` (büyü slotu ya da Lay On Hands havuzu; Regenerate yaln�
 4. `src/screens/YerlesimHub.tsx`: başlık "Tapınak" (S2 metni `templeTitle` "Şifa evi: …" → "Tapınak: …"), tedavi satırında
    günlerin uzun dinlenme sayıldığı notu.
 5. Metinler `strings.ts`/`strings.en.ts` (`sakatlik` bloğu); tek ekran görüntüsü (kamp ekranında tedavi).
+
+## 13. S3-B sonucu (2026-11-29)
+
+**Yalnız arayüz**; kural sürümü (111/112) ve kayıt sürümü (29/30) değişmedi, yeni mekanik yok. 11 dosya.
+
+**Ne yapıldı**
+1. `src/MapBattle.tsx`: Lesser/Greater Restoration kartında hedefin uygun sakatlıkları "Otomatik / Sakatlık: …" seçimi
+   (`choice: 'sakatlik:<id>'`); `hepsi` kurallı büyüde (Heal, Mass Heal) "Ayrıca kaldırır: …" bilgisi. Lay On Hands panelinde
+   "Can ver / Sakatlık kaldır" seçimi, satırda maliyet (5/10/20 puan); yara izi ve donuk uzuv pasif ("Yalnız tapınakta
+   iyileşir"), havuz yetmezse pasif ("Havuzda N puan var (M gerekir)"). Uygunluk tek yerden (`sakatlikAdaylari`,
+   `sakatlikSifaOk`, `sakatlikLohMaliyet`); kodda büyü adı yok.
+2. `src/screens/SeruvenScreen.tsx` `CampHeal` ("Kampta şifa"): sakatlıklı her üye; satırda şifacı + yol düğmeleri (büyü slotu
+   ya da Lay On Hands havuzu, Regenerate yalnız burada). Seçenekler `seruven.ts` `sakatlikSifaSecenekleri` (motorun
+   `injuryCampHeal` kuru çalıştırması: uygun değilse düğme pasif, `title` nedeni). Ölü üyede "Ölü üye tedavi edilemez
+   (önce diriltilmeli)", düğme yok.
+3. `src/ui/SakatlikList.tsx`: satır başına `actions` yuvası; yalnız tapınaklık sakatlıkta "Tapınakta" etiketi. Karakter
+   listesinde `actions` verilmez (K3).
+4. "Şifa evi" → "Tapınak" (TR) / "Temple" (EN): `templeTitle`, hub `heal` satırı, `data/sehir-gorunum.json`
+   `beyaz-sehir/sifa-evi` ve `liman/sifa-evi` etiketleri (kimlikler aynı). Tarama: başka geçiş yok. Tedavi düğmesi
+   "N gün = N uzun dinlenme".
+5. Metinler `strings.ts`/`strings.en.ts` `sakatlik` bloğu.
+
+Ekran görüntüsü: `docs/sakatlik/s3b-kamp.png` (kamp: Lesser Restoration uygun, Regenerate slot yok, yara izi "Tapınakta",
+ölü üye notu).
+
+**Test sonuçları**: typecheck temiz; `src/screens/sakatlikS3b.test.tsx` 4/4; ilgili 17 dosya 125 test geçti (sakatlik,
+sakatlikS2, sakatlikS3, src/yerlesim, seruven-ui, birakDugmesi, dikeyYerlesim, od1b, od1c, k4, k5, src/i18n). Build geçti,
+ana parça 469,17 kB / 500 kB. `check:harita` / `check:ses`: aşağıda. Tam `npm test` çalıştırılmadı.
+
+**S4 listesi (bilinen sınırlar)**
+- Çoklu sınıflı şifacıda Lay On Hands havuzu yalnız ilk sınıfın kitinden aranır (`classKit`); Paladin ikinci sınıfsa kampta seçenek çıkmaz.
+- Warlock Pact slotu kampta harcanmaz (yalnız ortak Spellcasting yuvası).
+- `data/sehir-gorunum.json` "Tapınak" etiketleri elle; `npm run sehir-gorunum` `assets-ham` düğüm dosyalarından yeniden üretilirse "Şifa evi"ne döner (kaynak düğüm dosyaları da düzeltilmeli).
+- Hub `heal` satırı ("Tapınak: dinlen ve iyileş") yalnız han olan yerleşimlerde de "Tapınak" der.
+- `MapBattle` seçicilerinin (büyü kartı, Lay On Hands) statik çizim testi yok (iç kip durumu); yalnız kamp bölümü ve yardımcı test edildi.
+- Tam arayüz cilası (karakter kâğıdında tembel parça, simgeler) S4.

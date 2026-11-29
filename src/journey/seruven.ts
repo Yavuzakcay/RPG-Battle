@@ -15,7 +15,7 @@ import type { CharacterSheet } from '../rules/stats';
 import { seferById, seferRoute } from './sefer';
 import { nextLevelXp } from './engine';
 import { combatantFromSheet } from '../battle/create';
-import { sakatlikAdaylari, sakatlikBuyuHepsi, sakatlikDurumdanKaldir, sakatlikLohMaliyet, sakatlikSifaOk, sakatlikTapinak } from '../battle/sakatlik';
+import { sakatlikAdaylari, sakatlikBilgi, sakatlikBuyuHepsi, sakatlikDurumdanKaldir, sakatlikLohMaliyet, sakatlikSifaOk, sakatlikTapinak, sakatlikYalnizTapinak } from '../battle/sakatlik';
 import { armor, monsters, spells } from '../data';
 import { classKit } from '../rules/classFeatures';
 import { eligibleForms, shapeLimits } from '../battle/druid';
@@ -866,6 +866,36 @@ function injuryCampHeal(state: SeruvenState, cmd: { memberId: string; id: string
   const statuses: Record<string, CharacterStatus> = { [c.id]: casterStatus };
   statuses[m.id] = sakatlikDurumdanKaldir(m.id === c.id ? casterStatus : m.status, ids);
   return done(state, [{ type: 'seruven_sifa', memberId: m.id, ids, casterId: c.id, yol: cmd.yol, statuses }]);
+}
+
+/** Görev SAKATLIK-S3-B: kampta bir sakatlık için şifa seçeneği (arayüz; uygunluk motorun kuru çalıştırmasından). */
+export interface SifaSecenek { casterId: string; casterName: string; yol: string; ok: boolean; why?: string; cost?: number; spellName?: string; slot?: number }
+
+/**
+ * Görev SAKATLIK-S3-B: üyenin sakatlığını kampta kim, hangi yolla kaldırabilir. Aday: diri şifacının Lay On Hands'i (`healPool`)
+ * ve bildiği, bu kademeyi kaldıran büyüler (`data/sakatlik.json` `sifa`). `ok`/`why` `sakatlik_sifa`'nın kuru çalıştırmasından
+ * (aynı kural tek yerde). Yalnız tapınakta iyileşen ya da ölü üyede boş.
+ */
+export function sakatlikSifaSecenekleri(state: SeruvenState, memberId: string, id: string): SifaSecenek[] {
+  const m = state.party.find((x) => x.id === memberId);
+  const rec = m?.status.sakatliklar?.find((r) => r.id === id);
+  if (!m || !rec || m.status.dead || sakatlikYalnizTapinak(rec.id)) return [];
+  const out: SifaSecenek[] = [];
+  const spellIds = sakatlikBilgi(rec).buyu;
+  for (const c of state.party) {
+    if (c.status.dead) continue;
+    const ways: string[] = [];
+    if (classKit(c.sheet.classId, c.sheet.level, c.sheet.subclassId).usable.some((u) => u.effect.kind === 'healPool')) ways.push('loh');
+    for (const sid of spellIds) { const sp = spells.find((x) => x.id === sid); if (sp && c.sheet.spellNames?.includes(sp.name)) ways.push(sid); }
+    for (const yol of ways) {
+      const r = injuryCampHeal(state, { memberId, id, casterId: c.id, yol });
+      const sp = yol === 'loh' ? undefined : spells.find((x) => x.id === yol);
+      const at = sp ? c.status.slots.findIndex((n, i) => i >= sp.level - 1 && n > 0) : -1;
+      out.push({ casterId: c.id, casterName: c.name, yol, ok: r.ok, ...(r.ok ? {} : { why: r.error }),
+        ...(yol === 'loh' ? { cost: sakatlikLohMaliyet(rec.kademe) } : { spellName: sp?.name ?? yol, ...(at >= 0 ? { slot: at + 1 } : {}) }) });
+    }
+  }
+  return out;
 }
 
 /** Kuyruk 36: düğüm haritasında kapı (0 tabanlı konum). */
