@@ -30,7 +30,6 @@
     "_aciklama": "Kuyruk K73f (kural sürümü 66+): YZ yer altında uzaklaşma. kacisCan: kaçış kipi (yüzeyde kazma + yer altında uzaklaşma) canı en çok bu oranda (maxHp) ve kimse yer altını sezemiyorken; 65'teki k73e.kacisCan (0,5) yerine. 0,25'te kazan L9 64'e göre +10 puan (sınır 8), 0,15'te +7 (K73F-SONUC.md).",
     "kacisCan": 0.15
   },
-<<<<<<< HEAD
   "guc": {
     "_aciklama": "Görev YZ-STRATEJI-1 (plan adımı 1; YZ kararını henüz değiştirmez): tur başı taraf başına güç değerlendirmesi `src/battle/ai/power.ts`. isabetMin/isabetMax: saldırı isabet ve kurtulma başarısızlık olasılığının sınırları. kritik: isabette kritik olasılığı (zar kısmı iki kez). alanHedef: alan saldırısı/büyüsünün beklenen hedef sayısı (karşı tarafın sayısıyla sınırlı). sarjliKullanim: Recharge'lı saldırının tur başına kullanılabilirliği ((7 − r) / 6) çarpanı. kontrolTaban/kontrolSlot: durum veren büyünün kontrol puanı (taban + slot seviyesi × kontrolSlot) × karşı tarafın kurtulma başarısızlık olasılığı. kontrolCanavar: durum ek etkili canavar saldırısının puanı. iyilestirmeTur: iyileştirme gücünün kaç tura yayıldığı (etkin cana eklenen iyileştirme = havuz / iyilestirmeTur değil, tamamı; yalnız tur başı tahmini). direnc/bagisiklik/zayiflik: karşı tarafın baskın hasar türüne göre etkin can çarpanları. oranTavan: güç oranının (öldürme süresi oranı) üst sınırı (ve 1/oranTavan alt sınırı). yakinMenzilFt: bu menzile dek erişen saldırı yakın dövüş sayılır. temasTavanTur: temasa varış tahmininin üst sınırı.",
     "isabetMin": 0.05,
@@ -60,8 +59,6 @@
     "kolay-normal": 8,
     "normal-zor": 5,
     "zor-usta": 4
-  }
-=======
+  },
   "yz114": {"_aciklama": "Görev YZ-DUZELT (kural sürümü 114+; src/battle/yz114.ts, ai.ts, ai/evaluate.ts). bonusKonsantrasyon: bonus eylemin konsantrasyon büyüsü, o turun en iyi konsantrasyon eylem adayının puanı (esik üstü) büyüyü attıktan sonraki en iyi eylem puanından büyükse atılmaz. yuva: yukarı slot etkili büyüde en çok `adayYuva` ek yuva seviyesi adayı (en yüksek kalanlar); yuva maliyeti × 1 / (1 + kalan yuva (bu seviye ve üstü) × bolluk), en az `tabanOran`. tekil (kendi tarafında çağrılar hariç tek savaşçı): kontrol/etkisizleştirme/zayıflatma puanı × (1 + dusmanKatsayi × (düşman − 1)); konsantrasyon büyüsüne (konsantrasyon yokken) +konsantrasyonBonus; yuva maliyeti × yuvaCarpan; yakın dövüşçü yürüyerek yakın dövüş saldırısı yapabiliyorsa kapanır: yürüme eşiği şimdiki puanın kapanOran katı (tank rolünde tankKapanOran; 0 = kesin kapanır: yakın dövüş yeri varsa önce oraya yürür), menzilli/fırlatma saldırısına kapanCeza (yalnız tank; o tur yakın dövüş yeri varken); büyücü (yakın dövüşçü değil) konum değiştirirken maruziyet ağırlığı × siperCarpan. grup: odak ateşi (eksik can oranı × hasar × odak), büyücü/iyileştirici dostuna bitişik düşmana korumaOncelik.", "bonusKonsantrasyon": {"esik": 0}, "yuva": {"adayYuva": 2, "bolluk": 0.5, "tabanOran": 0.2}, "tekil": {"dusmanKatsayi": 0.25, "konsantrasyonBonus": 4, "yuvaCarpan": 0.5, "kapanOran": 1.0, "tankKapanOran": 0, "kapanCeza": 12, "siperCarpan": 2}, "grup": {"odak": 0.3, "korumaOncelik": 1.5}}
->>>>>>> origin/yz-duzelt
 }
