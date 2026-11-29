@@ -187,7 +187,10 @@ export async function sliceSheet(file, sayfa, { size = 256, pay = 0.06, minArea 
     const left = Math.max(0, c.x - m), top = Math.max(0, c.y - m);
     const width = Math.min(W, c.x + c.w + m) - left, height = Math.min(H, c.y + c.h + m) - top;
     const cell = await sharp(src.data, { raw: { width: W, height: H, channels: 4 } }).extract({ left, top, width, height }).png().toBuffer();
-    const r = await processSprite(cell, { size, tol, shadow: false, minArea, strictHoles: true, bgColor, inner: { x0: c.x - left, y0: c.y - top, x1: c.x - left + c.w, y1: c.y - top + c.h } });
+    // NESNE-KAZAN-YANAN: sayfada isteğe bağlı `ic` (hücrenin 0–1 oranında iç kutusu): kutuya değmeyen kopuk parçalar (buhar kırıntısı) atılır.
+    const ic = sayfa.ic ?? { x0: 0, y0: 0, x1: 1, y1: 1 };
+    const inner = { x0: c.x - left + Math.round(ic.x0 * c.w), y0: c.y - top + Math.round(ic.y0 * c.h), x1: c.x - left + Math.round(ic.x1 * c.w), y1: c.y - top + Math.round(ic.y1 * c.h) };
+    const r = await processSprite(cell, { size, tol, shadow: false, minArea, strictHoles: true, bgColor, inner });
     out.push({ ...oge, hucre: k + 1, ...r });
   }
   return out;
@@ -205,7 +208,8 @@ async function importSheets() {
   if (unknown.length) throw new Error(`--yalniz: manifestte olmayan sayfa: ${unknown.join(', ')}`);
   for (const sayfa of man.sayfalar) {
     if (only.length && !only.includes(sayfa.dosya)) continue;
-    const file = path.join(dir, sayfa.dosya);
+    // NESNE-KAZAN-YANAN: sayfa başına `kaynak` (tek görselli sayfa başka klasörde olabilir).
+    const file = path.join(sayfa.kaynak ?? dir, sayfa.dosya);
     if (!fs.existsSync(file)) { console.warn(`⚠ ${file} yok; atlandı`); continue; }
     const parts = await sliceSheet(file, sayfa, { size: Number(opt('--boyut', 0)) || sayfa.boyut || man.boyut || 256, pay: sayfa.pay ?? man.pay ?? 0.06 });
     for (const p of parts) {

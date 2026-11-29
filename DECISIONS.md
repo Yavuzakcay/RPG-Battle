@@ -16,6 +16,15 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   sis gres sarısıyla uyumlu; gres yüzü `gecis-su-yag`'ın sol (su ağırlıklı) yarısını gösterdiğinden gres tarafında dikişe yakın hafif mavi lekeler
   var, kabul edilebilir; geri alınmadı. Gerekirse yüz başına "sağ yarı" seçeneği eklenebilir.
 - **Önizleme:** `/onizleme-yuzey.html?kip=gecis` su|yağ, yağ|su, su|gres, gres|su; eski dört komşuluk `?kip=gecis-dort`; ekran görüntüsü `docs/yuzey-hex/gecis-iki-yuz.jpg`.
+## NESNE-KAZAN-YANAN: cadı kazanının varsayılan hâli yanan kazan (2026-11-30; yalnız görünüm, kural/kayıt sürümü ve motor değişmedi)
+
+- Varsayılan `nesne-cauldron` artık altında ateş yanan kazan (`assets-ham/sprite/nesne-cadi-kazani.jpg`, macenta zemin, 242×256);
+  sönük `out` hâli NESNE-DURUM-BAGLA'nın `nesne-cauldron-out` karesi (dosya değişmedi). Sayfa 1'deki ateşsiz kazan hücresi `ad: null`
+  (kesilmez; eski ateşsiz taban dosyası kalmadı, `eski` gerekmedi).
+- `data/nesne-sayfalar.json` dördüncü sayfa 1×1; sayfa başına isteğe bağlı `kaynak` (klasör) ve `ic` (hücrenin 0–1 iç kutusu; kutuya
+  değmeyen kopuk parçalar atılır). Kazanda `ic.y0` 0,13: ağzın üstündeki kopuk buhar kırıntıları atılır. Kesim
+  `npm run sprite-ice -- --sayfa --yalniz nesne-cadi-kazani.jpg`. İlk deneme yanlış dalda (`yz-duzelt`, e9b3ad8c) yapılmıştı; birlesik'te
+  mevcut `durumlar` yapısına uyarlanarak yeniden uygulandı, sprite çıktısı aynı.
 
 ## YUZEY-GECIS-SERITLERI: yüzey geçiş şeritleri çift tablosu (2026-11-29; yalnız görünüm, kural/kayıt sürümü ve motor değişmedi)
 

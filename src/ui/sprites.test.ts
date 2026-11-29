@@ -129,12 +129,13 @@ describe('sprite eşlemesi', () => {
     // Eşlemede listelenmeyen durum dosyası aranmaz (kapının `closed` hâli taban).
     expect(objectSprite('door', at, new Set(['nesne-door', 'nesne-door-closed']), 'closed')?.name).toBe('nesne-door');
   });
-  it('NESNE-SPRITE: kesim tablosu 3 sayfa × 16 hücre, adlar eşlemeyle aynı, kesilen her sprite depoda', () => {
+  // NESNE-KAZAN-YANAN: dördüncü sayfa tek görsel (yanan kazan); sayfa 1'deki ateşsiz kazan hücresi artık kesilmez (`ad: null`).
+  it('NESNE-SPRITE: kesim tablosu 16 + 16 + 16 + 1 hücre, adlar eşlemeyle aynı, kesilen her sprite depoda', () => {
     const have = new Set(mevcut.sprites);
     const objs = esleme.objects as Record<string, { sprites: string[]; durumlar?: string[] }>;
     type Oge = { kind: string; ad: string | null; durum?: string };
     const ogeler = (sayfalar.sayfalar as Array<{ ogeler: Oge[] }>).flatMap((s) => s.ogeler);
-    expect(sayfalar.sayfalar.map((s) => s.ogeler.length)).toEqual([16, 16, 16]);
+    expect(sayfalar.sayfalar.map((s) => s.ogeler.length)).toEqual([16, 16, 16, 1]);
     for (const o of ogeler) {
       if (!o.ad) continue;
       if (o.durum) {
@@ -148,5 +149,17 @@ describe('sprite eşlemesi', () => {
     // Eşlemedeki her durum bir kesimden gelir; durum ipucu olan durumların hepsi çizili.
     const cut = new Set(ogeler.map((o) => o.ad));
     for (const [kind, e] of Object.entries(objs)) for (const d of e.durumlar ?? []) expect(cut.has(`${e.sprites[0]}-${d}`), `${kind}/${d}`).toBe(true);
+    // Her ad tek hücreden kesilir (aynı dosyayı iki sayfa yazmaz).
+    const names = ogeler.map((o) => o.ad).filter(Boolean);
+    expect(new Set(names).size).toBe(names.length);
+  });
+  it('NESNE-KAZAN-YANAN: kazanın varsayılan hâli yanan kazan, sönük (`out`) ateşsiz kazan', () => {
+    const at = { col: 4, row: 2 };
+    expect(objectSprite('cauldron', at)).toEqual({ name: 'nesne-cauldron', opacity: 1, scale: 0.85 });
+    const out = objectSprite('cauldron', at, undefined, 'out');
+    expect(out).toMatchObject({ name: 'nesne-cauldron-out', state: 'out', scale: 0.85 });
+    expect(objectStateHint('out', out)).toBeNull();
+    const yanan = (sayfalar.sayfalar as Array<{ dosya: string; ogeler: Array<{ ad: string | null }> }>).find((s) => s.dosya === 'nesne-cadi-kazani.jpg');
+    expect(yanan?.ogeler.map((o) => o.ad)).toEqual(['nesne-cauldron']);
   });
 });
