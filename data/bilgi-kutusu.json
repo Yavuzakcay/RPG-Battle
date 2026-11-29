@@ -1,0 +1,6 @@
+{
+  "_not": "Görev BILGI-KUTUSU-KAPAT: ⓘ bilgi kutusunun dışarı dokunuşla kapanması (yalnız arayüz, src/ui/infoBox.ts). disariYutar: dışarıya ilk dokunuş yalnız kapatır, altındaki düğme çalışmaz. kaydirmaEsigiPx: basıp bu kadar kayan dokunuş kaydırma sayılır, kutuyu kapatmaz. yutmaSuresiMs: kapatan dokunuşun ardından gelen tıklamanın yutulduğu süre.",
+  "disariYutar": true,
+  "kaydirmaEsigiPx": 10,
+  "yutmaSuresiMs": 600
+}

@@ -3,6 +3,7 @@
  */
 import { useState, type ReactNode } from 'react';
 import { GlyphText } from '../../ui/glyph/Glyph';
+import { useInfoBox } from '../../ui/infoBox';
 
 export function toggle<T>(list: T[], x: T, on: boolean): T[] {
   return on ? (list.includes(x) ? list : [...list, x]) : list.filter((y) => y !== x);
@@ -14,16 +15,16 @@ export function InfoTip(props: { text: string }) {
 }
 
 /**
- * Dokununca açılan ⓘ (SD3): İngilizce kural adı ve ayrıntı yalnızca burada görünür; dokunmatikte de çalışır. `desc`: metnin
+ * Dokununca açılan ⓘ (SD3; BILGI-KUTUSU-KAPAT: dışarı dokunuş/Escape kapatır, tek kutu açık, `ui/infoBox.ts`): İngilizce kural adı ve ayrıntı yalnızca burada görünür; dokunmatikte de çalışır. `desc`: metnin
  * açıklama olan baş kısmı (ortak simgeler, glif, yalnız bu kısımda; kalan metin ve `title` aynen).
  */
 export function InfoPop(props: { text: string; label?: string; desc?: string }) {
-  const [open, setOpen] = useState(false);
+  const { open, toggle, ref } = useInfoBox();
   if (!props.text) return null;
   return (
-    <span className="info-pop-wrap">
+    <span className="info-pop-wrap" ref={ref}>
       <button type="button" className={`info-tip info-pop-btn${open ? ' on' : ''}`} aria-expanded={open} aria-label={props.label ?? props.text} title={props.text}
-        onClick={(e: { stopPropagation: () => void }) => { e.stopPropagation(); setOpen((o) => !o); }}>ⓘ</button>
+        onClick={(e: { stopPropagation: () => void }) => { e.stopPropagation(); toggle(); }}>ⓘ</button>
       {open && <span className="term-pop" role="tooltip">
         {props.desc && props.text.startsWith(props.desc) ? <><GlyphText text={props.desc} />{props.text.slice(props.desc.length)}</> : props.text}
       </span>}
@@ -36,11 +37,11 @@ export function InfoPop(props: { text: string; label?: string; desc?: string }) 
  * yapmaz; farede `title` ile de görünür.
  */
 export function TermTip(props: { name: string; text: string }) {
-  const [open, setOpen] = useState(false);
+  const { open, toggle, ref } = useInfoBox();
   return (
-    <span className="term-tip">
+    <span className="term-tip" ref={ref}>
       <button type="button" className={`term-btn${open ? ' on' : ''}`} aria-expanded={open} title={props.text}
-        onClick={(e: { stopPropagation: () => void }) => { e.stopPropagation(); setOpen((o) => !o); }}>{props.name}</button>
+        onClick={(e: { stopPropagation: () => void }) => { e.stopPropagation(); toggle(); }}>{props.name}</button>
       {open && <span className="term-pop" role="tooltip">{props.text}</span>}
     </span>
   );
