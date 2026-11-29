@@ -132,7 +132,16 @@
     "yuzey-zehir-2"
   ],
   "doku": [
+    "doku/gecis-buz-ag",
+    "doku/gecis-buz-alev",
+    "doku/gecis-buz-gres",
+    "doku/gecis-buz-yag",
+    "doku/gecis-su-alev",
     "doku/gecis-su-buz",
+    "doku/gecis-su-gres",
+    "doku/gecis-su-yag",
+    "doku/gecis-yag-gres",
+    "doku/gecis-yag-su",
     "doku/yuzey-ag-1",
     "doku/yuzey-ag-2",
     "doku/yuzey-alev-1",
