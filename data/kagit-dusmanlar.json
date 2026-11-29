@@ -269,7 +269,7 @@
           "lr": 3,
           "faz2": {
             "esik": 0.5,
-            "geciciCan": "20d10",
+            "geciciCan": "10d10",
             "efsaneviEk": 1,
             "not": {
               "tr": "Çatlayan Mühür: kâbus perdesi yırtılır",
