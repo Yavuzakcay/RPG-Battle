@@ -132,7 +132,9 @@ describe('eski kayıt (geçmişsiz)', () => {
 
 describe('kayıt sürümü', () => {
   it('savaş kaydı sürüm 20 (savaşçıda geçmiş); 19 ve öncesi yüklenmeye devam eder', () => {
-    expect(SAVE_VERSION).toBe(27); // MC3 slot_spent.pact için 27 (KARAR104 26, KARAR101 25; Ready 24; Kuyruk 43: 22–23)
+    // Sayı sabit yazılmaz (her yeni kayıt sürümünde çakışıyordu): güncel sürüm yüklenebilir listenin sonu, 20'den büyük.
+    expect(SAVE_VERSION).toBe(LOADABLE_VERSIONS.at(-1));
+    expect(SAVE_VERSION).toBeGreaterThanOrEqual(20);
     expect(LOADABLE_VERSIONS).toEqual(expect.arrayContaining([3, 19, 20, 21]));
     // Eski karakter (geçmişsiz) savaşçısında geçmiş alanı yok; davranış eskisi gibi.
     const cb = combatantFromSheet(withSkills(char({ originFeat: 'alert' })).sheet, { id: 'a', ownerId: 'o' });
