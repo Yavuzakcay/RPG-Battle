@@ -2,6 +2,10 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## DEX-TUR-AD: Dungeondex tür adları (2026-11-29; yalnız arayüz metni, kimlik ve kural sürümü değişmedi)
+
+- Kullanıcı kararı: Aberration TR "Kozmoz Garibesi" (eski "Sapkın"), Monstrosity TR "Canavarımsı" (eski "Canavar"); tek tablo `dex.creatureType` (`strings.tr2.ts`). Uzun adla dar ekranda "CR"/"AC" ile değeri ve sayı ile "HP" bölünmez boşlukla bağlanır (`Dungeondex.tsx` `keepStats`, yalnız çizim).
+
 ## DUNGEONDEX-CILA: denetimin karar bekleyenleri K1–K4, K6 (2026-11-29; yalnız arayüz, kural/kayıt sürümü değişmedi)
 
 - **K1** canavar boyutu ve türü arayüz dilinde (TR tür adları: Sapkın, Hayvan, Göksel, Yapay, Ejderha, Elemental, Peri, İblis, Dev,

@@ -299,7 +299,12 @@ describe('DUNGEONDEX-CILA: K1 canavar türü, K2 feat etiketi, K3 Göksel Uyanı
     const g = () => dex.canavar.find((e) => e.id === 'bandit')!;
     expect(g().header).toBe('Orta İnsansı · CR 1/8');
     expect(g().name).toBe('Bandit');
-    expect(dexFilters('canavar', dex.canavar).find((f) => f.key === 'type')!.options.some((o) => o.label === 'Ejderha')).toBe(true);
+    const typeOpts = dexFilters('canavar', dex.canavar).find((f) => f.key === 'type')!.options.map((o) => o.label);
+    // DEX-TUR-AD: Aberration "Kozmoz Garibesi", Monstrosity "Canavarımsı" (kullanıcı kararı; kimlik aynı).
+    expect(typeOpts).toEqual(expect.arrayContaining(['Ejderha', 'Kozmoz Garibesi', 'Canavarımsı']));
+    expect(typeOpts).not.toContain('Sapkın');
+    expect(dex.canavar.find((e) => e.id === 'aboleth')!.header).toMatch(/^Büyük Kozmoz Garibesi · CR /);
+    expect(dex.canavar.find((e) => e.id === 'owlbear')!.header).toMatch(/^Büyük Canavarımsı · CR /);
     setLang('en');
     try {
       dex = buildDex({ ...extras, mapNames: {} });
