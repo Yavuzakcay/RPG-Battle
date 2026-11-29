@@ -26,7 +26,7 @@ const BITE = [{ name: 'Bite', bonus: 5, damageDice: '1d6', damageType: 'piercing
 const bow: AttackOption = { label: 'Longbow', attackBonus: 6, damage: '1d8+3', damageType: 'piercing', ranged: true, spell: false, range: [150, 600], tag: 'longbow' };
 const mace: AttackOption = { label: 'Mace', attackBonus: 5, damage: '1d6+3', damageType: 'bludgeoning', ranged: false, spell: false, tag: 'mace' };
 const A = (p: Partial<Combatant> = {}) => mk('A', { ownerId: 'p1', speed: 30, weaponOptions: [mace], hp: 30, maxHp: 30, ...p });
-const DIG = (p: Partial<Combatant> = {}) => mk('D', { side: 'enemies', speed: 30, burrowFt: 30, attacks: BITE, hp: 30, maxHp: 30, ...p });
+const DIG = (p: Partial<Combatant> = {}) => mk('D', { side: 'enemies', monsterId: 'goblin', speed: 30, burrowFt: 30, attacks: BITE, hp: 30, maxHp: 30, ...p });
 const SHARK = (p: Partial<Combatant> = {}) => mk('S', { side: 'enemies', monsterId: 'reef-shark', speed: 30, attacks: BITE, hp: 30, maxHp: 30, ...p });
 const of = (s: BattleState, id: string) => s.combatants[id] as Combatant;
 const dig = { type: 'vertical_move', actorId: 'D', toFt: -5 };

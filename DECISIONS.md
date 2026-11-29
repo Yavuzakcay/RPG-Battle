@@ -29,6 +29,38 @@ Plan `harita/belgeler/ARAYUZ-SADE-1.md` B1–B4; sihirbaz, Oda lobisi, karakter 
   Ana parça 470,24 → 470,25 kB / 500 kB. Görüntüler `docs/arayuz-sade/sade5-savas-{masaustu,telefon}-once-sonra.webp`.
 - Beklentisi değişen test: `src/ui/birakDugmesi.test.tsx` ("bırak" satırda değil Eşya menüsünde: `contextStarters` + `placeOf`);
   yeni `src/ui/arayuzSade5.test.tsx`.
+## YZ-STRATEJI-1: ölçüm araçları ve güç modeli (2026-11-29; plan adımları 0a ve 1; YZ kararı, kural sürümü 113 ve kayıt sürümü değişmedi)
+
+Plan `harita/belgeler/YZ-STRATEJI-PLAN.md`. `ai.ts` ve `ai/evaluate.ts`'e dokunulmadı (YZ-DUZELT, kural sürümü 114, ayrı sekmede).
+
+- **Kullanıcı kararları (plan ONAY soruları):** strateji katmanının kural sürümü kapısı **115** (114 YZ-DUZELT'in); eski kayıttaki
+  `usta` yeni **Zor**'a eşlenir (bugünkü Usta = gelecekteki Zor); canavarın harita dışına kaçışı **yok** (mekanik dondurma), "kaç"
+  stratejisi harita içinde mesafe açmak; telefon bütçesi karar ortalaması ≤ 250 ms, tek karar en çok 1,5 sn; parti tarafı da
+  stratejiyi kullanır (iki taraf aynı motor).
+- **0a `sim:yz-sure`:** `--zorluk Z` (iki taraf), `--zorluk-parti`, `--zorluk-dusman` (kolay|normal|usta), `--eski`; bayraksız koşu
+  eskisiyle aynı (Kale, büyücü, 3 savaş: imza `1b93a182` önce/sonra; `--zorluk usta` `7f4f14b3`, plan ölçümüyle aynı). Ek dağılım
+  tablosu (ort., p50, p90, p95, p99, en uç, telefon bütçesine göre ✓/✗, bütçeyi aşan karar sayısı) ve en yavaş 5 karar (tohum, tur,
+  yaratık, komut). Bütçe `data/yapay-zeka.json` `butce` (`telefonCarpan` 4 = eski `--yavas` varsayılanı).
+- **0a `sim:yz-karsi` (`src/sim/yzKarsiRun.ts`):** iki tarafın zorluğu ayrı (`--a P:D --b P:D`) ya da `--merdiven dusman|parti`;
+  aynı senaryo × tohum iki ayarda, (ayar, senaryo, tohum dilimi) başına ayrı süreç (`--is`). Çıktı: ayar × senaryo parti kazanma,
+  eşli fark (A − B), SE, uyuşmayan çiftler (b/c), McNemar p ve `data/yapay-zeka.json` `olcut` hedefi (Kolay−Normal +8,
+  Normal−Zor +5, Zor−Usta +4) **yalnız gösterim**; eşik uygulanmaz. Varsayılan 100 tohum × Kale/Orman/Çöl/Mağara = 400 eşli savaş
+  (3. sv standart; bu makinede merdiven ≈ 40 dk, 4 süreç). İki taraf Normal ayarında durumun `yz` alanına dokunulmaz. Tam ölçüm bu
+  görevde koşulmadı (hafif doğrulama; araç 4 tohum × 2 senaryoyla denendi).
+- **1 Güç modeli (`src/battle/ai/power.ts`, parametreler `data/yapay-zeka.json` `guc`):** saf, kuru çalıştırmasız analitik tahmin;
+  taraf başına sayı, can, etkin can (karşı tarafın baskın hasar türüne göre direnç ×2 / bağışıklık ×4 / zayıflık ×0,5, iyileştirme
+  havuzu / `iyilestirmeTur`), cana göre ağırlıklı AC, bir eylemlik beklenen hasar (silah × saldırı sayısı + Sneak Attack, canavar
+  Multiattack/save/alan/Recharge, büyü saldırısı/kurtulması/alanı; isabet ve başarısızlık olasılığı karşı tarafın AC ve kurtulma
+  ortalamasından), menzilli hasar payı, ortalama hız, uçan payı, yakın temasa varış (tur), kontrol puanı, iyileştirme; iki taraftan
+  öldürme süresi ve güç oranı (karşı tarafın öldürme süresi / bizimki, [1/10, 10]). Durum nesnesi başına önbellek. **YZ okumaz**
+  (`ai.ts` içe aktarmaz; ana parçaya girmez: 470,24 kB / 500). Debug `sim:yz-guc` (`src/sim/yzGucRun.ts`: 1. tur oranı, oran
+  kovasına göre kazanma, `--ayrinti` her tur başı satırı), testler `src/battle/ai/power.test.ts`.
+- **İlk kalibrasyon gözlemi (10 tohum, 3. sv standart):** Kale oran 2,4 → %100; Orman/Çöl/Mağara oran ≈ 0,5 → %80. Model partiyi
+  küçümsüyor (düşman çokluğu hepsinin aynı anda vurduğu varsayımıyla sayılıyor; partinin iyileştirmesi, odak ateşi ve alan
+  büyüleri tam yansımıyor). Strateji eşikleri (adım 2) bu ham orana değil, 400 savaşlık ölçümle kalibre edilmiş değere bağlanacak;
+  parametreler bu görevde ayarlanmadı.
+- **Doğrulama:** `aiObjectives.test.ts` "açık ulaş hedefinde … koşucu" testi bu dalın HEAD'inde de (değişiklik öncesi temiz
+  worktree) kırmızı: önceden var olan hata, bu görevle ilgisiz.
 
 ## ARAYUZ-SADE-4: karakter kartı sadeleştirmesi (2026-11-29; yalnız arayüz, kural/kayıt sürümü ve kimlikler değişmedi)
 

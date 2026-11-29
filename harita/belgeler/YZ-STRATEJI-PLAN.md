@@ -2,6 +2,10 @@
 
 Yalnız okuma, tasarım ve rapor. Kod ve veri değişmedi; kural sürümü 113 (değişmedi). Ölçüm `birlesik` @ `705961be`.
 
+**Durum (2026-11-29, YZ-STRATEJI-1):** adım 0a (`sim:yz-sure` zorluk bayrakları ve dağılım, `sim:yz-karsi` eşli self-play) ve
+adım 1 (`src/battle/ai/power.ts`, `sim:yz-guc`) yapıldı; YZ kararı değişmedi. ONAY kararları DECISIONS.md "YZ-STRATEJI-1":
+kapı 115, eski `usta` → Zor, harita dışı kaçış yok, telefon bütçesi ort. ≤ 250 ms / tek ≤ 1,5 sn, parti tarafı da strateji kullanır.
+
 Hedef (kullanıcı): Game Master düşmanı oynatmıyorsa düşman yapay zekâsı her savaşta kendi gücüne göre en uygun stratejiyi
 bulsun; zorluk basamakları "ideal oynanışa yaklaşma derecesi" olsun (Kolay hatalı/açgözlü … Usta ideale yakın); mobilde (APK)
 çalışsın.

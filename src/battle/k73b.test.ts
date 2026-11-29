@@ -234,7 +234,7 @@ describe('K73b suya düşme (Görev 4)', () => {
 
 describe('K73b düşman uçan menzilli (Görev 5)', () => {
   const scene = (ver: number) => {
-    const E = mk('E', { side: 'enemies', fly: 60, attacks: SHORTBOW, hp: 20, maxHp: 20 });
+    const E = mk('E', { side: 'enemies', monsterId: 'goblin', fly: 60, attacks: SHORTBOW, hp: 20, maxHp: 20 });
     const s = field([E, A({ weaponOptions: [sword] })], { E: [H(3)], A: [H(7)] }, { ver });
     return s;
   };

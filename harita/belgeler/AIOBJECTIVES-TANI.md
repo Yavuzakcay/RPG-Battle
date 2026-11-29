@@ -1,0 +1,11 @@
+# AIOBJECTIVES-TANI (2026-11-29, yalnız tanı; kod/veri değişmedi)
+
+1. **Kırmızı olan:** `aiObjectives.test.ts` › "taşıyıcı ve çıkış" › "açık ulaş hedefinde…" (öbür 6 test yeşil). Hedef doğru seçiliyor (`objectiveRunner` = A2, saldırı A2'ye). Bekleme `monster_attack`, gelen komut `attack` (Sopa +5). Hedefsiz kontrol satırı da aynı nedenle `attack` döndürür.
+2. **Neden:** Testin `B`'si `mk()` ile kuruluyor: `monsterId` yok, `level: 1`. Bu yüzden `sheetFoe(B)` = true (`create.ts:202`), `pcSide` kapısı onu parti gibi oynatıyor ve silah saldırısını seçiyor. Gerçek canavarların `monsterId`'si olduğu için onlar etkilenmez. Testte `monsterId: 'goblin'` verilince iki satır da `monster_attack` döndürüyor (doğrulandı).
+3. **İlk kırılan commit:** `d6f3cf05` DUSMAN-KAGIT-1 (git bisect, 81c99432 yeşil → 560 commit). Sürüm ya da ev kuralı kapısı yok: `pcSide` sürümsüz.
+4. **Hüküm:** Test fikstürü eskide kalmış. Motorda ya da YZ'de hedef koşucusu hatası yok (`objectiveRunner`, `aiCutRunner` öncelik anahtarı, `enemyObjective` aynı).
+5. **Serüven doğrulaması (10 tohum, seviye 5):** kale-baskini (reach + destroy) 54 saldırının 31'i koşucuya, 9/10 galibiyet; sefer-salon (retrieve) 33'te 31, 10/10; sefer-tapinak (reach) 50'de 39, 10/10; sefer-kopru (reach) 40'ta 37, 10/10. Bu senaryoların hiçbirinde kâğıt düşman yok, yani DUSMAN-KAGIT-1 bunlarda davranışı değiştirmez. Koşucuya gitmeyen saldırılar, koşucu o tur erişim dışındayken.
+6. **Etkilenen hedef türleri:** reach, protect, retrieve ve destroy için gerçek bir hata yok.
+7. **Yan not (hata değil, ileriye dönük):** Kâğıt düşmanda `enemyObjective` yalnız `monsterCommands`'a (canavar saldırısı) bakar. `attacks` dizisi boş olduğu için kâğıt düşman, koşucuya silahla vurabilecekken yol kapatmaya yürüyebilir. Bugün haritalarda kâğıt düşman yok.
+8. **Düzeltme önerisi:** Yalnız test. `arena()` içinde `mk('B', { side: 'enemies', monsterId: 'goblin', … })` verilir ve beklentiler aynen kalır. Gerekçe commit'e: "fikstür DUSMAN-KAGIT-1 sonrası kâğıt düşman sayılıyordu".
+9. **Çakışma uyarısı:** `origin/yz-duzelt` `src/battle/ai.ts`'e dokunuyor (+58 satır), `aiObjectives.test.ts`'e dokunmuyor. Test düzeltmesi çakışmaz. 7. maddedeki yan iş yapılacaksa `ai.ts` `enemyObjective` içinde olur ve YZ-DUZELT birleştikten sonra yapılmalı.
