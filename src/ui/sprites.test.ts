@@ -126,12 +126,21 @@ describe('sprite eşlemesi', () => {
     // Fıçılar değişmedi.
     expect(objectSprite('oilBarrel', at)).toEqual({ name: 'nesne-varil', opacity: 1, scale: 0.85 });
   });
-  it('NESNE-SPRITE: kesim tablosu 2 sayfa × 16 hücre, adlar eşlemeyle aynı, kesilen her sprite depoda', () => {
+  // NESNE-KAZAN-YANAN: üçüncü sayfa tek görsel (yanan kazan); sayfa 1'deki eski kazan hücresi durum sprite'ı (`durum: out`).
+  it('NESNE-SPRITE: kesim tablosu 16 + 16 + 1 hücre, adlar eşlemeyle aynı (durum hücresi `<taban>-<durum>`), kesilen her sprite depoda', () => {
     const have = new Set(mevcut.sprites);
-    expect(sayfalar.sayfalar.map((s) => s.ogeler.length)).toEqual([16, 16]);
-    for (const o of sayfalar.sayfalar.flatMap((s) => s.ogeler)) {
-      expect((esleme.objects as Record<string, { sprites: string[] }>)[o.kind]?.sprites, o.kind).toEqual([o.ad]);
+    expect(sayfalar.sayfalar.map((s) => s.ogeler.length)).toEqual([16, 16, 1]);
+    for (const o of sayfalar.sayfalar.flatMap((s) => s.ogeler as Array<{ kind: string; ad: string; durum?: string }>)) {
+      const sprites = (esleme.objects as Record<string, { sprites: string[] }>)[o.kind]?.sprites;
+      expect(o.durum ? sprites?.map((n) => `${n}-${o.durum}`) : sprites, o.kind).toEqual([o.ad]);
       expect(have.has(o.ad), o.ad).toBe(true);
     }
+  });
+  it('NESNE-KAZAN-YANAN: kazanın varsayılan hâli yanan kazan, sönük (`out`) eski ateşsiz kazan', () => {
+    const at = { col: 4, row: 2 };
+    expect(objectSprite('cauldron', at)).toEqual({ name: 'nesne-cauldron', opacity: 1, scale: 0.85 });
+    expect(objectSprite('cauldron', at, undefined, 'out')).toMatchObject({ name: 'nesne-cauldron-out', state: 'out', scale: 0.85 });
+    expect(objectStateHint('out', objectSprite('cauldron', at, undefined, 'out'))).toBeNull();
+    expect((esleme.objects as Record<string, { eski?: string }>).cauldron?.eski).toBe('nesne-cauldron-out');
   });
 });

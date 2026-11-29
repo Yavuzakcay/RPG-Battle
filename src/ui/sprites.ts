@@ -13,7 +13,7 @@ import type { SpellZone } from '../battle/types';
 export type SpriteAnim = 'drift' | 'flicker' | 'shimmer' | 'rise' | 'none';
 export interface SpriteDraw { name: string; opacity: number; scale: number }
 type Variant = string | { name: string; agirlik?: number; anim?: SpriteAnim };
-interface Entry { sprites: Variant[]; opacity?: number; scale?: number; renk?: string; soft?: boolean; anim?: SpriteAnim; ms?: number; tur?: string; dolgu?: 'opak' | 'yari'; tabanOpak?: number; kenar?: string }
+interface Entry { sprites: Variant[]; eski?: string; opacity?: number; scale?: number; renk?: string; soft?: boolean; anim?: SpriteAnim; ms?: number; tur?: string; dolgu?: 'opak' | 'yari'; tabanOpak?: number; kenar?: string }
 
 const HAVE = new Set<string>((mevcut as { sprites: string[] }).sprites);
 const ZONES = (esleme as unknown as { zones: Record<string, Entry> }).zones;
@@ -168,5 +168,6 @@ export function mappedSpriteNames(): string[] {
   // Görev E1: efekt şeritleri (`efektler`) ve durum ikonları (`efektIkonlari`) da eşlemede (`npm run sprite-ice -- --efekt`).
   const E = esleme as unknown as { efektler?: Record<string, unknown>; efektIkonlari?: Record<string, string> };
   return [...new Set([...[...Object.values(ZONES), ...Object.values(OBJECTS), ...Object.values(EFFECTS)]
-    .flatMap((e) => e.sprites.map((v) => (typeof v === 'string' ? v : v.name))), ...Object.keys(E.efektler ?? {}), ...Object.values(E.efektIkonlari ?? {})])].sort();
+    // NESNE-KAZAN-YANAN: `eski` (görseli değişen nesnenin eski sprite'ı, ör. sönük kazan `nesne-cauldron-out`) da eşlemede sayılır.
+    .flatMap((e) => [...e.sprites.map((v) => (typeof v === 'string' ? v : v.name)), ...(e.eski ? [e.eski] : [])]), ...Object.keys(E.efektler ?? {}), ...Object.values(E.efektIkonlari ?? {})])].sort();
 }

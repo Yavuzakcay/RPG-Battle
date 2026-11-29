@@ -86,7 +86,7 @@ Durumu olmayan, yalnız var/yok olan nesneler (durum sprite'ı gerekmez; değiş
 | Dönmüş heykel gözü | `nesne-statue-eye-open.webp` |
 | Yanan çadır | `nesne-tent-burning.webp` |
 | Çözülmüş plaka | `nesne-plaque-read.webp` |
-| Sönük kazan | `nesne-cauldron-out.webp` |
+| Sönük kazan | `nesne-cauldron-out.webp` (var: NESNE-KAZAN-YANAN, eski ateşsiz kazan; varsayılan `nesne-cauldron` artık yanan kazan) |
 | Boş balista | `nesne-ballista-spent.webp` |
 | Yağ fıçısı (taban adı farklı) | durum yok; örnek biçim olsaydı `nesne-varil-<durum>` |
 
