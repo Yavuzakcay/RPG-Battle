@@ -198,7 +198,7 @@ describe('K71c düşme, çok altıgen, tırmanan', () => {
 describe('K71c YZ ve hızlı yol', () => {
   it('uçan düşman: hedefin bütün yer komşuları kendi dostlarıyla doluyken bir dostun üstüne (düşük düzey) uçar', () => {
     const ring = neighbors(H(7), { cols: 15, rows: 7 });
-    const parts = [mk('U', { side: 'enemies', fly: 40, speed: 30, attacks: BITE }), mk('T', { ownerId: 'p1' }), ...ring.map((_, i) => mk(`P${i}`, { side: 'enemies' }))];
+    const parts = [mk('U', { side: 'enemies', monsterId: 'goblin', fly: 40, speed: 30, attacks: BITE }), mk('T', { ownerId: 'p1' }), ...ring.map((_, i) => mk(`P${i}`, { side: 'enemies' }))];
     const pos: Record<string, [Offset]> = { U: [H(2)], T: [H(7)] };
     ring.forEach((h, i) => { pos[`P${i}`] = [h]; });
     const s = field(parts, pos);

@@ -97,7 +97,7 @@ describe('K63 Truesight bağlantıları', () => {
   });
   it('YZ: Truesight sahibi düşman, gizlenmiş oyuncuyu hedefler (47); 46\'da hedeflemez', () => {
     const mkAi = (k: number) => {
-      const e = mk('E', { side: 'enemies', hp: 90, maxHp: 90, senses: { truesight: 120 }, attacks: [{ name: 'Claw', bonus: 8, damageDice: '1d8+4', damageType: 'slashing', repeat: 1, ranged: false, reachFt: 5, text: '' }] });
+      const e = mk('E', { side: 'enemies', monsterId: 'goblin', hp: 90, maxHp: 90, senses: { truesight: 120 }, attacks: [{ name: 'Claw', bonus: 8, damageDice: '1d8+4', damageType: 'slashing', repeat: 1, ranged: false, reachFt: 5, text: '' }] });
       const p = mk('P', { ownerId: 'p1', hp: 60, maxHp: 60, hidden: { dc: 15 } });
       return field([e, p], { E: { col: 2, row: 3 }, P: { col: 3, row: 3 } }, k, { specialSenses: true });
     };
