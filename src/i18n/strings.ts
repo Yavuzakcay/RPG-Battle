@@ -40,7 +40,7 @@ const tr = {
   },
   /** Görev SAKATLIK-S2: kalıcı sakatlıklar (karakter kâğıdı, tapınak). */
   sakatlik: {
-    title: 'Sakatlıklar', row: (ad: string, kademe: string, etki: string) => `${ad}: ${kademe}${etki ? ` (${etki})` : ''}`,
+    title: 'Sakatlıklar', listSummary: (n: number, names: string) => `Sakatlıklar (${n}): ${names}`, row: (ad: string, kademe: string, etki: string) => `${ad}: ${kademe}${etki ? ` (${etki})` : ''}`,
     heal: (list: string) => `İyileşir: ${list}`, temple: 'tapınak', or: ' ya da ',
     treat: (gold: number, days: number) => `Tedavi et (${gold} altın, ${days} gün = ${days} uzun dinlenme)`,
     templeTitle: 'Tapınak: sakatlık tedavisi', memberRow: (name: string) => `${name}:`,
@@ -72,7 +72,10 @@ const tr = {
     heroicDone: (to: string): string => `${to}: Heroic Inspiration kazandı.`, heroicLost: (n: string): string => `${n}: yeni Heroic Inspiration kayboldu (bir seferde en çok bir).`,
     heroicTitle: 'Heroic Inspiration (Game Master)',
     cardMastery: (list: string) => `Ustalık: ${list}`, notWorking: 'oyunda henüz çalışmıyor',
+    // ARAYUZ-SADE-4: kart eylemleri katı, durum satırının ekleri, dinlenme katı.
+    cardMore: 'Diğer',
     rest: {
+      fold: 'Dinlenme ve kaynaklar', injuries: (n: number) => `${n} sakatlık`, exhaustion: (n: number) => `Bitkinlik ${n}`,
       status: (hp: number, max: number, dice: number, level: number) => `Durum: HP ${hp}/${max} · HP zarı ${dice}/${level}`,
       resources: (list: string) => `Kalan: ${list}`, slots: (list: string) => `Slotlar: ${list}`,
       rested: 'Dinlenmiş.', dead: 'Öldü (dinlenme diriltmez).', down: '0 HP: savaşa girmeden önce dinlenmeli.', shortNeedsHp: 'Kısa dinlenme için en az 1 HP gerekir (uzun dinlenme ya da iyileştirme).',

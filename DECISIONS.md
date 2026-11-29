@@ -2,6 +2,26 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ARAYUZ-SADE-4: karakter kartı sadeleştirmesi (2026-11-29; yalnız arayüz, kural/kayıt sürümü ve kimlikler değişmedi)
+
+Plan `harita/belgeler/ARAYUZ-SADE-1.md` K1–K5; oda lobisi, savaş ekranı ve Ayarlar bu görevde yok.
+
+- **Yerleşim (K1):** kart ızgarası jeton + tam genişlik bilgi sütunu; eylemler kartın altında tek sıra. Açıkta Düzenle ve Karakter kâğıdı,
+  "Diğer" katında Notları düzenle ve Sil (silme onayı aynen; onay sırasında kat açık). (ONAY BEKLİYOR: planda kâğıt da katlıydı; sık
+  kullanıldığı için açıkta bırakıldı.)
+- **Durum satırı:** tek kalın satır "Durum: HP 3/10 · HP zarı 1/1 · 2 sakatlık · Bitkinlik 1" (önce bitkinlik kartta yoktu).
+- **Sakatlıklar (K2):** kartta katlı, başlıkta sayı ve adlar ("Sakatlıklar (2): Körlük, Yara izi"); kademe adı sakatlık adıyla aynıysa
+  bir kez, yalnız tapınakta iyileşende "İyileşir: tapınak" satırı yok ("Tapınakta" etiketi yeter). `SakatlikList` `compact` yalnız kartta;
+  Serüven kampı görünümü aynen.
+- **Dinlenme (K3):** kaynaklar, slotlar, HP zarı seçimi, Arcane/Natural Recovery, Font of Magic, Magical Cunning, kısa ve uzun dinlenme
+  "Dinlenme ve kaynaklar" katında; ölüm/diriltme, 0 HP uyarısı ve dinlenme sonucu notu açıkta.
+- **Karakter kâğıdı (K5, kullanıcı kararı 4):** beceri adları arayüz dilinde (`t().skillNames`) ve o dile göre alfabetik (`SheetView`;
+  model aynı).
+- Ölçüm (gerçek build, yaralı + 2 sakatlıklı + Bitkinlik 1 Cleric): kart yüksekliği masaüstü 850 → 258 px, telefon dikey 994 → 306 px;
+  bilgi sütunu 147 → 586 px, telefonda 128 → 256 px; açıkta denetim 9 → 3. Ana parça 469,55 → 470,24 kB / 500 kB (kart ana parçada).
+  Beklentisi değişen test yok; yeni `src/screens/arayuzSade4.test.tsx`. Kalan K4 (JSON içe aktar ağırlığı, adsız kaynak simgesi) sonraki
+  pakete.
+
 ## ARAYUZ-SADE-3: Oda lobisi sadeleştirmesi (2026-11-29; yalnız arayüz, kural/kayıt sürümü, oda kaydı biçimi ve kimlikler değişmedi)
 
 Plan `harita/belgeler/ARAYUZ-SADE-1.md` O1–O4; karakter kartı, savaş ekranı ve Ayarlar bu görevde yok.

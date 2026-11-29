@@ -77,7 +77,9 @@ export function SheetView(props: { c: SavedCharacter; model?: SheetModel }) {
           <div className="sheet-col">
             <h2>{S.skills}</h2>
             <ul className="sheet-list skills">
-              {m.skills.map((s) => (
+              {/* ARAYUZ-SADE-4 (kullanıcı kararı 4): beceri adları arayüz dilinde ve o dile göre sıralı (sihirbazla tutarlı). */}
+              {m.skills.map((s) => ({ ...s, name: (t().skillNames as Record<string, string>)[s.skill] ?? s.name }))
+                .sort((a, b) => a.name.localeCompare(b.name, getLang())).map((s) => (
                 <li key={s.skill} className={s.proficient ? 'prof' : ''}>
                   <span className="dot">{s.expertise ? '◉' : s.proficient ? '●' : '○'}</span> {s.name} <b>{signed(s.bonus)}</b>
                 </li>

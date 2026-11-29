@@ -463,7 +463,7 @@ export const en: Strings = {
     } as Record<string, (path: string, detail: string) => string>,
   },
   sakatlik: {
-    title: 'Lasting injuries', row: (ad: string, kademe: string, etki: string) => `${ad}: ${kademe}${etki ? ` (${etki})` : ''}`,
+    title: 'Lasting injuries', listSummary: (n: number, names: string) => `Lasting injuries (${n}): ${names}`, row: (ad: string, kademe: string, etki: string) => `${ad}: ${kademe}${etki ? ` (${etki})` : ''}`,
     heal: (list: string) => `Healed by: ${list}`, temple: 'a temple', or: ' or ',
     treat: (gold: number, days: number) => `Treat (${gold} gold, ${days} days = ${days} long rests)`,
     templeTitle: 'Temple: injury treatment', memberRow: (name: string) => `${name}:`,
@@ -493,7 +493,9 @@ export const en: Strings = {
     heroicDone: (to: string): string => `${to}: gains Heroic Inspiration.`, heroicLost: (n: string): string => `${n}: the new Heroic Inspiration is lost (only one at a time).`,
     heroicTitle: 'Heroic Inspiration (Game Master)',
     cardMastery: (list: string) => `Mastery: ${list}`, notWorking: 'not yet working in the game',
+    cardMore: 'More',
     rest: {
+      fold: 'Rest & resources', injuries: (n: number) => `${n} ${n === 1 ? 'injury' : 'injuries'}`, exhaustion: (n: number) => `Exhaustion ${n}`,
       status: (hp: number, max: number, dice: number, level: number) => `Status: HP ${hp}/${max} · Hit Point Dice ${dice}/${level}`,
       resources: (list: string) => `Left: ${list}`, slots: (list: string) => `Slots: ${list}`,
       rested: 'Rested.', dead: 'Dead (resting does not revive).', down: '0 HP: must rest before the next battle.', shortNeedsHp: 'A Short Rest needs at least 1 HP (take a Long Rest or heal first).',
