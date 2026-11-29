@@ -1,5 +1,5 @@
 {
-  "note": "npm run sprite-ice üretir: public/sprites/ içindeki sprite adları (çizim yalnızca bunları kullanır).",
+  "note": "npm run sprite-ice üretir: public/sprites/ içindeki sprite adları (çizim yalnızca bunları kullanır); doku: public/sprites/doku/ (YUZEY-HEX-2, --doku).",
   "sprites": [
     "efekt-alan-ates",
     "efekt-alan-isik",
@@ -115,5 +115,21 @@
     "yuzey-yag-3",
     "yuzey-zehir-1",
     "yuzey-zehir-2"
+  ],
+  "doku": [
+    "doku/gecis-su-buz",
+    "doku/yuzey-ag-1",
+    "doku/yuzey-ag-2",
+    "doku/yuzey-alev-1",
+    "doku/yuzey-alev-2",
+    "doku/yuzey-alev-3",
+    "doku/yuzey-buz-1",
+    "doku/yuzey-buz-2",
+    "doku/yuzey-gres-1",
+    "doku/yuzey-gres-2",
+    "doku/yuzey-su-1",
+    "doku/yuzey-su-2",
+    "doku/yuzey-yag-canli",
+    "doku/yuzey-yag-karanlik"
   ]
 }

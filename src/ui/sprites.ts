@@ -13,11 +13,23 @@ import type { SpellZone } from '../battle/types';
 export type SpriteAnim = 'drift' | 'flicker' | 'shimmer' | 'rise' | 'none';
 export interface SpriteDraw { name: string; opacity: number; scale: number }
 export type Variant = string | { name: string; agirlik?: number; anim?: SpriteAnim };
-/** Görev YUZEY-HEX-1: zemin türünün kesintisiz doku kaynağı (`data/sprite-esleme.json` zones `doku`). */
-export interface DokuEntry { dosya?: string | string[]; karo?: number; kesit?: number[]; boyut?: number[]; ayna?: boolean }
+/** Aynalı döşeme: true = 2×2 (iki eksen), 'x' / 'y' = yalnız o eksen (kendiliğinden kesintisiz olmayan kenar). */
+export type Ayna = boolean | 'x' | 'y';
+/**
+ * Görev YUZEY-HEX-2: doku katmanı. İlki taban (bütün altıgenler), sonrakiler altıgen seçimiyle üstüne yarım altıgen tüylü
+ * karışımla: `kural: 'ic'` 6 komşusu da aynı tür olan iç altıgenler, `kural: 'oran'` dünya koordinatından deterministik
+ * seçim (`oran` payı; birden çok oran katmanı aynı hash'in ardışık dilimlerini alır).
+ */
+export interface DokuLayer { dosya: string; ayna?: Ayna; kural?: 'ic' | 'oran'; oran?: number }
+/** Görev YUZEY-HEX-1: zemin türünün kesintisiz doku kaynağı (`data/sprite-esleme.json` zones `doku`); YUZEY-HEX-2 `katmanlar`. */
+export interface DokuEntry { dosya?: string | string[]; karo?: number; kesit?: number[]; boyut?: number[]; ayna?: Ayna; katmanlar?: DokuLayer[] }
 export interface Entry { sprites: Variant[]; opacity?: number; scale?: number; renk?: string; soft?: boolean; anim?: SpriteAnim; ms?: number; tur?: string; dolgu?: 'opak' | 'yari'; tabanOpak?: number; kenar?: string; doku?: DokuEntry }
 
 const HAVE = new Set<string>((mevcut as { sprites: string[] }).sprites);
+/** Görev YUZEY-HEX-2: `public/sprites/doku/` dosyaları (`doku/<ad>`; `npm run sprite-ice -- --doku`). */
+const HAVE_DOKU = new Set<string>((mevcut as { doku?: string[] }).doku ?? []);
+/** Doku dosyası var mı: `sprites/doku/<ad>` listede olmalı; başka yollar (eski efekt dokusu) denetlenmez. */
+const dokuOk = (dosya: string, have: ReadonlySet<string>) => !dosya.startsWith('sprites/doku/') || have.has(dosya.slice('sprites/'.length));
 const ZONES = (esleme as unknown as { zones: Record<string, Entry> }).zones;
 const OBJECTS = (esleme as unknown as { objects: Record<string, Entry> }).objects;
 const EFFECTS = (esleme as unknown as { effects: Record<string, Entry> }).effects;
@@ -109,7 +121,7 @@ export function surfaceLayerOf(kind: string): SurfaceLayerKind {
   return KATMAN.gaz.includes(kind) ? 'gaz' : KATMAN.isaret.includes(kind) ? 'isaret' : 'zemin';
 }
 /** Geçiş, gaz ve işaret ayarları (`data/yuzey-gorunum.json`). */
-export const SURFACE_BLEND = (gorunum as unknown as { gecis: { genislik: number; gurultu: number; gurultuAdim: number; maskeOlcek: number; seritler: Record<string, string>; seritEn: number; seritBoy: number } }).gecis;
+export const SURFACE_BLEND = (gorunum as unknown as { gecis: { genislik: number; gurultu: number; gurultuAdim: number; maskeOlcek: number; seritler: Record<string, string>; seritEn: number; seritBoy: number; seritOran: number; seritSonum: number } }).gecis;
 export const SURFACE_GAS = (gorunum as unknown as { gaz: { kenarIc: number; kenarDis: number } }).gaz;
 export const SURFACE_MARK = (gorunum as unknown as { isaret: { olcek: number; bevel: number; karoOran: number } }).isaret;
 const DOKU_KARO = (gorunum as unknown as { dokuKaro: number }).dokuKaro;
@@ -119,12 +131,21 @@ const DOKU_KARO = (gorunum as unknown as { dokuKaro: number }).dokuKaro;
  * uzantılı), isteğe bağlı şeritten tek kare (`cut` kaynak pikselleri, `full` dosyanın boyu) ve 2×2 ayna. `yama`: dosya yokken
  * türün sprite'larından geçici desen (kare başına damga listesi). `tileHex`: desen eni, altıgen eninin katı.
  */
+/** Görev YUZEY-HEX-2: taban dokunun üstündeki seçimli katman (dosya uzantılı). */
+export interface TextureOverlay { file: string; mirror: Ayna; rule: 'ic' | 'oran'; oran: number }
 export type SurfaceTexture =
-  | { kind: 'dosya'; frames: string[]; tileHex: number; cut?: [number, number, number, number]; full?: [number, number]; mirror: boolean }
+  | { kind: 'dosya'; frames: string[]; tileHex: number; cut?: [number, number, number, number]; full?: [number, number]; mirror: Ayna; overlays?: TextureOverlay[] }
   | { kind: 'yama'; frames: string[][]; tileHex: number };
 
-export function textureOf(entry: Entry, list: ReadonlyArray<{ name: string }>, flicker: boolean): SurfaceTexture | null {
+export function textureOf(entry: Entry, list: ReadonlyArray<{ name: string }>, flicker: boolean, haveDoku: ReadonlySet<string> = HAVE_DOKU): SurfaceTexture | null {
   const d = entry.doku;
+  // YUZEY-HEX-2: katmanlı doku (taban yoksa eski yola düşer; eksik üst katman atlanır).
+  const layers = (d?.katmanlar ?? []).filter((l) => dokuOk(l.dosya, haveDoku));
+  if (d?.katmanlar?.length && layers[0] === d.katmanlar[0]) {
+    const [base, ...rest] = layers as [DokuLayer, ...DokuLayer[]];
+    const overlays = rest.map((l): TextureOverlay => ({ file: `${l.dosya}.webp`, mirror: l.ayna ?? false, rule: l.kural ?? 'oran', oran: l.oran ?? 0.5 }));
+    return { kind: 'dosya', frames: [`${base.dosya}.webp`], tileHex: d.karo ?? DOKU_KARO, mirror: base.ayna ?? false, ...(overlays.length ? { overlays } : {}) };
+  }
   if (d?.dosya) {
     const files = (Array.isArray(d.dosya) ? d.dosya : [d.dosya]).map((f) => `${f}.webp`);
     const cut = d.kesit?.length === 4 ? (d.kesit as [number, number, number, number]) : undefined;
@@ -138,11 +159,33 @@ export function textureOf(entry: Entry, list: ReadonlyArray<{ name: string }>, f
   return { kind: 'yama', frames, tileHex: d?.karo ?? DOKU_KARO };
 }
 
-/** Görev YUZEY-HEX-1: özel geçiş şeridi (tür çifti, iki yönde aranır); sprite yoksa null (genel maske). `first`: şeridin üst yüzünün türü. */
-export function transitionStrip(a: string, b: string, have: ReadonlySet<string> = HAVE): { name: string; first: string } | null {
+/**
+ * Görev YUZEY-HEX-2: altıgen başına üst katman seçimi (dizin; -1 = yalnız taban). Önce `ic` katmanları (6 komşusu da
+ * `keys` içinde), sonra `oran` katmanları tek hash'in ardışık dilimlerinde. Dünya koordinatından deterministik.
+ */
+export function overlayIndexOf(tex: SurfaceTexture | null, h: Offset, keys: ReadonlySet<string>, neighborsOf: (h: Offset) => Offset[]): number {
+  const ov = tex?.kind === 'dosya' ? tex.overlays ?? [] : [];
+  if (!ov.length) return -1;
+  const ic = ov.findIndex((o) => o.rule === 'ic');
+  if (ic >= 0 && neighborsOf(h).every((n) => keys.has(`${n.col},${n.row}`))) return ic;
+  const u = (hexHash(h, 17) % 10000) / 10000;
+  let acc = 0;
+  for (let i = 0; i < ov.length; i++) {
+    if (ov[i]!.rule !== 'oran') continue;
+    acc += ov[i]!.oran;
+    if (u < acc) return i;
+  }
+  return -1;
+}
+
+/**
+ * Görev YUZEY-HEX-1: özel geçiş şeridi (tür çifti, iki yönde aranır); sprite yoksa null (genel maske). `first`: şeridin sol
+ * yüzünün (çiftin ilk) türü. YUZEY-HEX-2: `doku/<ad>` şeritleri doku listesinden (dikey şerit: sol ilk tür, sağ ikinci).
+ */
+export function transitionStrip(a: string, b: string, have: ReadonlySet<string> = HAVE, haveDoku: ReadonlySet<string> = HAVE_DOKU): { name: string; first: string } | null {
   for (const [x, y] of [[a, b], [b, a]] as const) {
     const raw = SURFACE_BLEND.seritler[`${x}|${y}`];
-    const name = raw ? resolveSprite(raw, have) : null;
+    const name = !raw ? null : raw.startsWith('doku/') ? (haveDoku.has(raw) ? raw : null) : resolveSprite(raw, have);
     if (name) return { name, first: x };
   }
   return null;
@@ -160,7 +203,7 @@ export interface ZoneLook {
 }
 
 /** Dönüş 60°'nin katı (altıgen simetrisi); ayna, faz (0–1) ve alev döngüsünün başlangıcı ayrı tuzlu hash'ten. */
-export function zoneLook(z: Pick<SpellZone, 'surface' | 'spellId'>, hexes: readonly Offset[], have: ReadonlySet<string> = HAVE): ZoneLook | null {
+export function zoneLook(z: Pick<SpellZone, 'surface' | 'spellId'>, hexes: readonly Offset[], have: ReadonlySet<string> = HAVE, haveDoku: ReadonlySet<string> = HAVE_DOKU): ZoneLook | null {
   const entry = ZONES[zoneKey(z)];
   const list = variantsOf(entry, have);
   // YZ1: sprite yok/yüklenmediyse de eşlemesi olan yüzey düz renk dolguyla çizilir (yedek); eşlemesiz alan eski yer tutucuda.
@@ -179,7 +222,7 @@ export function zoneLook(z: Pick<SpellZone, 'surface' | 'spellId'>, hexes: reado
   const kind = entry.tur ?? zoneKey(z);
   const style = surfaceStyle(kind);
   return {
-    style, layer: surfaceLayerOf(kind), texture: textureOf(entry, list, anim === 'flicker'), color: style.renk, soft: !!entry.soft, opacity: entry.opacity ?? 1, scale: entry.scale ?? 1.5, anim, patches,
+    style, layer: surfaceLayerOf(kind), texture: textureOf(entry, list, anim === 'flicker', haveDoku), color: style.renk, soft: !!entry.soft, opacity: entry.opacity ?? 1, scale: entry.scale ?? 1.5, anim, patches,
     kind: entry.tur ?? zoneKey(z), solid, baseAlpha: entry.tabanOpak ?? (solid ? 1 : 0.45), edgeLine: entry.kenar ?? null,
   };
 }
@@ -221,6 +264,6 @@ export function mappedSpriteNames(): string[] {
   const E = esleme as unknown as { efektler?: Record<string, unknown>; efektIkonlari?: Record<string, string> };
   return [...new Set([...[...Object.values(ZONES), ...Object.values(OBJECTS), ...Object.values(EFFECTS)]
     .flatMap((e) => e.sprites.map((v) => (typeof v === 'string' ? v : v.name))), ...Object.keys(E.efektler ?? {}), ...Object.values(E.efektIkonlari ?? {}),
-    // Görev YUZEY-HEX-1: özel geçiş şeritleri (dosya Aşama 2'de).
-    ...Object.values(SURFACE_BLEND.seritler)])].sort();
+    // Görev YUZEY-HEX-1: özel geçiş şeritleri (YUZEY-HEX-2: `doku/` şeritleri doku listesinde, burada değil).
+    ...Object.values(SURFACE_BLEND.seritler).filter((n) => !n.startsWith('doku/'))])].sort();
 }

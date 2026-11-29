@@ -2,6 +2,8 @@
 //   npm run sprite-ice [klasör] [--golge-sil] [--tolerans N] [--boyut N] [--cikti klasör]
 //   npm run sprite-ice -- --efekt [--kontrol <klasör>]   (Kuyruk E2: kontrol görseli; Görev E1: assets-ham/efekt/ siyah zeminli efekt sayfaları ve macenta durum ikonları;
 //                                    kesim data/efekt-kesim.json, çıktı public/sprites/efekt-*.webp + data/sprite-esleme.json `efektler`)
+//   npm run sprite-ice -- --doku [--boyut N] [--kaynak klasör]   (Görev YUZEY-HEX-2: assets-ham/sprite/doku/*.jpg dikişsiz dokular →
+//                                    public/sprites/doku/<ad>.webp (kare dokular N px, varsayılan 512; gecis-* 512×1024); scripts/doku-kesim.mjs)
 //   npm run sprite-ice -- --sayfa [manifest] [--kaynak klasör]   (Görev NESNE-SPRITE: sayfa kipi; manifest varsayılan data/nesne-sayfalar.json:
 //                                    sayfa kolon × satır hücreye bölünür (esya-ikon `hucreler`), hücre `pay` oranında genişletilip kesilir,
 //                                    asıl hücreye değmeyen bileşenler (komşu hücrenin taşan ucu) atılır; çıktı public/sprites/<ad>.webp, `boyut` px)
@@ -212,12 +214,22 @@ async function importSheets() {
 
 function writeList() {
   const all = fs.readdirSync(OUT).filter((f) => f.endsWith('.webp')).map((f) => f.replace(/\.webp$/, '')).sort();
-  fs.writeFileSync(LIST, `${JSON.stringify({ note: 'npm run sprite-ice üretir: public/sprites/ içindeki sprite adları (çizim yalnızca bunları kullanır).', sprites: all }, null, 2)}\n`);
+  // Görev YUZEY-HEX-2: doku alt klasörü ayrı liste (`doku/<ad>`; çizim yalnızca bunları kullanır).
+  const dk = path.join(OUT, 'doku');
+  const doku = fs.existsSync(dk) ? fs.readdirSync(dk).filter((f) => f.endsWith('.webp')).map((f) => `doku/${f.replace(/\.webp$/, '')}`).sort() : [];
+  fs.writeFileSync(LIST, `${JSON.stringify({ note: 'npm run sprite-ice üretir: public/sprites/ içindeki sprite adları (çizim yalnızca bunları kullanır); doku: public/sprites/doku/ (YUZEY-HEX-2, --doku).', sprites: all, ...(doku.length ? { doku } : {}) }, null, 2)}\n`);
   return all;
 }
 
 async function main() {
   if (flag('--sayfa')) { await importSheets(); return; }
+  if (flag('--doku')) {
+    const { importTextures } = await import('./doku-kesim.mjs');
+    const made = await importTextures({ src: opt('--kaynak', 'assets-ham/sprite/doku'), out: path.join(OUT, 'doku'), size: Number(opt('--boyut', 0)) || 512 });
+    writeList();
+    console.log(`${made.length} doku; toplam ${(made.reduce((n, m) => n + m.bytes, 0) / 1024).toFixed(0)} kB; liste ${LIST}.`);
+    return;
+  }
   if (flag('--efekt')) {
     const { importEffects } = await import('./efekt-sayfa.mjs');
     const r = await importEffects({ src: args.find((a, i) => !a.startsWith('--') && args[i - 1] !== '--kontrol') ?? 'assets-ham/efekt', out: OUT, processSprite, kontrol: opt('--kontrol', null) });

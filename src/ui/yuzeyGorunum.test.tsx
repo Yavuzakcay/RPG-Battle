@@ -1,17 +1,18 @@
 /**
  * Kuyruk KQ5 YZ1, Görev YUZEY-HEX-1: yüzey görünümü. Zemin türleri dünya koordinatlı kesintisiz doku (tür başına tek dolgu),
  * tür sınırında statik geçiş maskesi, çizgi yalnız boş zemine bakan dış sınırda; gazlar üstte ayrı organik katman; warning
- * altıgen başına çerçeveli karo. Ayarlar JSON'dan.
+ * altıgen başına çerçeveli karo. Ayarlar JSON'dan. Görev YUZEY-HEX-2: katmanlı doku (taban + iç/oran üst katmanları, eksen
+ * başına ayna), su↔buz dikey geçiş şeridi.
  */
 import { describe, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { createElement } from 'react';
 import gorunum from '../../data/yuzey-gorunum.json';
-import { SURFACE_BLEND, SURFACE_PRIORITY, surfaceLayerOf, surfaceStyle, textureOf, transitionStrip, zoneLook } from './sprites';
+import { SURFACE_BLEND, SURFACE_PRIORITY, overlayIndexOf, surfaceLayerOf, surfaceStyle, textureOf, transitionStrip, zoneLook } from './sprites';
 import { SurfaceLayer, hexUnionPath, outerEdgePath, type SurfaceItem } from './SpriteZone';
 import { blendOpts, blendRaster, featherRaster, groundEdges, hexEdges, valueNoise, type HexGeo, type MaskRaster } from './surfaceMask';
 import type { Offset } from '../rules/hex';
-import { hexKey } from '../rules/hex';
+import { hexKey, neighbors } from '../rules/hex';
 
 // Basit altıgen çizimi (sütun-satır odd-q, düz tepe): test için yeterli geometri.
 const W = 40;
@@ -23,7 +24,7 @@ const pts = (h: Offset, scale = 1) => {
 const geo: HexGeo = { hexPoints: pts, hexCenter: center, hexW: W };
 const hexes = (n: number, row = 0, from = 0): Offset[] => Array.from({ length: n }, (_, i) => ({ col: from + i, row }));
 const water = (hs: Offset[]) => zoneLook({ spellId: 'surface:water', surface: 'water' }, hs)!;
-const fire = (hs: Offset[], have?: ReadonlySet<string>) => zoneLook({ spellId: 'surface:fire', surface: 'fire' }, hs, have)!;
+const fire = (hs: Offset[], have?: ReadonlySet<string>, haveDoku?: ReadonlySet<string>) => zoneLook({ spellId: 'surface:fire', surface: 'fire' }, hs, have, haveDoku)!;
 
 const render = (items: SurfaceItem[], animate = true, visible?: ReadonlySet<string>) =>
   renderToStaticMarkup(createElement(SurfaceLayer, { items, animate, visible, hexW: W, base: '/', hexPoints: pts, hexCenter: center }));
@@ -34,7 +35,9 @@ describe('YZ1 / YUZEY-HEX-1 yüzey görünümü', () => {
   it('ayarlar JSON\'dan: her yüzey türünün stili var; katmanlar: gazlar ayrı, warning işaret, kalanı zemin', () => {
     for (const kind of SURFACE_PRIORITY) {
       const st = surfaceStyle(kind);
-      expect(st.dolguOpak, kind).toBeGreaterThan(0); expect(st.dolguOpak, kind).toBeLessThanOrEqual(1);
+      // YUZEY-HEX-2: ağ saydam bindirme (taban dolgusu 0, zemini kapatmaz); diğerleri taban renkli.
+      if (kind === 'ag') expect(st.dolguOpak).toBe(0); else expect(st.dolguOpak, kind).toBeGreaterThan(0);
+      expect(st.dolguOpak, kind).toBeLessThanOrEqual(1);
       expect(st.kenarKalinlik, kind).toBeGreaterThan(0); expect(st.renk, kind).toMatch(/^#/); expect(st.karisim, kind).toBeTruthy();
     }
     expect(surfaceStyle('buz').dolguOpak).toBe((gorunum.tur as Record<string, { dolguOpak: number }>).buz?.dolguOpak);
@@ -46,15 +49,50 @@ describe('YZ1 / YUZEY-HEX-1 yüzey görünümü', () => {
     expect(zoneLook({ spellId: 'fog-cloud' }, hexes(1))?.layer).toBe('gaz');
   });
 
-  it('doku: su `doku` kaydından (su-havuz tek kare, 2×2 ayna), diğerleri sprite\'lardan geçici desen; alev 3 kare; kayıt değişince yeni dosya', () => {
-    expect(water(hexes(1)).texture).toMatchObject({ kind: 'dosya', frames: ['efekt/efekt-su-havuz.webp'], mirror: true, cut: [0, 0, 320, 235] });
+  it('doku (YUZEY-HEX-2): katmanlı doku listeden; taban + seçimli üst katmanlar, eksen başına ayna; dosya yoksa eski yol', () => {
+    const doku = (n: string) => `sprites/doku/yuzey-${n}.webp`;
+    expect(water(hexes(1)).texture).toEqual({ kind: 'dosya', frames: [doku('su-1')], tileHex: 3, mirror: 'y', overlays: [{ file: doku('su-2'), mirror: 'y', rule: 'oran', oran: 0.5 }] });
     const ice = zoneLook({ spellId: 'surface:ice', surface: 'ice' }, hexes(1))!.texture!;
-    expect(ice.kind).toBe('yama'); expect(ice.frames).toHaveLength(1);
-    expect(fire(hexes(1)).texture!.frames).toHaveLength(3);
-    // Aşama 2: yalnız eşlemedeki `doku` değişir (dosya ya da kareler), çizici aynı yerden okur.
+    expect(ice).toMatchObject({ frames: [doku('buz-1')], overlays: [{ file: doku('buz-2'), rule: 'ic' }] });
+    const oil = zoneLook({ spellId: 'surface:oil', surface: 'oil' }, hexes(1))!.texture!;
+    expect(oil).toMatchObject({ frames: [doku('yag-karanlik')], overlays: [{ file: doku('yag-canli'), rule: 'ic' }] });
+    const f = fire(hexes(1)).texture!;
+    expect(f).toMatchObject({ frames: [doku('alev-1')], overlays: [{ file: doku('alev-2'), rule: 'oran' }, { file: doku('alev-3'), rule: 'oran' }] });
+    if (f.kind === 'dosya') expect(f.overlays![1]!.oran).toBeLessThan(f.overlays![0]!.oran); // alev-3 seyrek
+    for (const k of ['grease', 'web'] as const) expect(zoneLook({ spellId: k }, hexes(1))!.texture).toMatchObject({ kind: 'dosya', overlays: [{ rule: 'oran' }] });
+    // Doku listesinde yoksa: taban eksikse eski yol (sprite'lardan geçici desen), yalnız üst katman eksikse o katman atlanır.
+    expect(fire(hexes(1), undefined, new Set()).texture!.kind).toBe('yama');
+    expect(fire(hexes(1), undefined, new Set(['doku/yuzey-alev-1', 'doku/yuzey-alev-3'])).texture).toMatchObject({ frames: [doku('alev-1')], overlays: [{ file: doku('alev-3') }] });
+    // Eski tek dosya kaydı aynen (kareler, kesit, ayna).
     const t = textureOf({ sprites: ['yuzey-alev-1'], doku: { dosya: ['sprites/doku-alev-1', 'sprites/doku-alev-2', 'sprites/doku-alev-3'], karo: 3 } }, [{ name: 'yuzey-alev-1' }], true)!;
     expect(t).toEqual({ kind: 'dosya', frames: ['sprites/doku-alev-1.webp', 'sprites/doku-alev-2.webp', 'sprites/doku-alev-3.webp'], tileHex: 3, mirror: false });
     expect(textureOf({ sprites: [] }, [], false)).toBeNull();
+  });
+
+  it('üst katman seçimi: iç (6 komşusu aynı tür) buz-2 / canlı yağ, kenar taban; oran dünya koordinatından deterministik', () => {
+    const blob = [{ col: 2, row: 2 }, ...neighbors({ col: 2, row: 2 })];
+    const keys = new Set(blob.map(hexKey));
+    const ice = zoneLook({ spellId: 'surface:ice', surface: 'ice' }, blob)!.texture;
+    expect(overlayIndexOf(ice, { col: 2, row: 2 }, keys, neighbors)).toBe(0);
+    for (const h of neighbors({ col: 2, row: 2 })) expect(overlayIndexOf(ice, h, keys, neighbors)).toBe(-1);
+    const wtex = water(hexes(1)).texture;
+    const big = Array.from({ length: 400 }, (_, i) => ({ col: i % 20, row: Math.floor(i / 20) }));
+    const picks = big.map((h) => overlayIndexOf(wtex, h, new Set(), neighbors));
+    expect(picks).toEqual(big.map((h) => overlayIndexOf(wtex, h, new Set(), neighbors)));
+    const share = picks.filter((j) => j === 0).length / picks.length;
+    expect(share).toBeGreaterThan(0.4); expect(share).toBeLessThan(0.6);
+    const fl = fire(hexes(1)).texture;
+    const fp = big.map((h) => overlayIndexOf(fl, h, new Set(), neighbors));
+    expect(fp.filter((j) => j === 1).length).toBeLessThan(fp.filter((j) => j === 0).length); // alev-3 alev-2'den seyrek
+  });
+
+  it('üst katman çizimi: desen + seçili altıgenlerde maske/kırpma; eksen başına ayna desen boyunda', () => {
+    const blob = [{ col: 2, row: 2 }, ...neighbors({ col: 2, row: 2 })];
+    const html = render([{ id: 'b', look: zoneLook({ spellId: 'surface:ice', surface: 'ice' }, blob)!, hexes: blob }], false);
+    expect(html).toContain('data-overlay="0"');
+    expect(html).toContain('href="/sprites/doku/yuzey-buz-2.webp"');
+    // y aynası: desen boyu 2 × karo, eni 1 × karo.
+    expect(html).toContain(`width="${W * 3}" height="${W * 6}"`);
   });
 
   it('zemin: tür başına tek dünya koordinatlı desen dolgusu; aynı türün iki alanı tek yüzey', () => {
@@ -131,22 +169,33 @@ describe('YZ1 / YUZEY-HEX-1 yüzey görünümü', () => {
     expect(render([{ id: 'w', look: withSprite, hexes: hs }])).toContain('href="/sprites/yuzey-warning-1.webp"');
   });
 
-  it('özel geçiş şeridi kancası: dosya varsa çift (iki yönde) bulunur, yoksa null (genel maske)', () => {
-    expect(transitionStrip('su', 'buz', new Set())).toBeNull();
-    expect(transitionStrip('buz', 'su', new Set(['yuzey-gecis-su-buz']))).toEqual({ name: 'yuzey-gecis-su-buz', first: 'su' });
-    expect(transitionStrip('alev', 'gres', new Set(['yuzey-gecis-yag-alev']))?.name).toBe('yuzey-gecis-yag-alev');
+  it('geçiş şeridi: yalnız su↔buz (doku listesinden, iki yönde, sol su); alevle şerit yok; çizimde dikey şerit deseni + sönüm maskesi', () => {
+    expect(transitionStrip('su', 'buz', new Set(), new Set())).toBeNull();
+    expect(transitionStrip('buz', 'su', new Set(), new Set(['doku/gecis-su-buz']))).toEqual({ name: 'doku/gecis-su-buz', first: 'su' });
+    expect(transitionStrip('alev', 'gres')).toBeNull();
+    expect(transitionStrip('yag', 'alev')).toBeNull();
+    expect(Object.keys(SURFACE_BLEND.seritler)).toEqual(['su|buz']);
+    const w = hexes(1), i = [{ col: 1, row: 0 }];
+    const html = render([{ id: 'w', look: water(w), hexes: w }, { id: 'i', look: zoneLook({ spellId: 'surface:ice', surface: 'ice' }, i)!, hexes: i }]);
+    expect(html).toContain('href="/sprites/doku/gecis-su-buz.webp"');
+    expect(html.match(/<rect [^>]*mask="url\(#[^)]*-sm\)"/g)).toHaveLength(1); // ortak kenar bir kez
+    // Şeridin x ekseni su altıgeninden buzunkine döner.
+    const ang = (Math.atan2(center(i[0]!).y - center(w[0]!).y, center(i[0]!).x - center(w[0]!).x) * 180) / Math.PI;
+    expect(html).toContain(`rotate(${ang.toFixed(1)})`);
   });
 
-  it('animasyon: alev 3 kare döngüsü, su nabız; hareketi azalt/Efekt animasyonu kapalıyken tek kare ve statik', () => {
-    const on = render([{ id: 'f', look: fire(hexes(2)), hexes: hexes(2) }, { id: 'w', look: water(hexes(2, 2)), hexes: hexes(2, 2) }], true);
-    expect(on.match(/class="cyc cyc3"/g)).toHaveLength(3);
+  it('animasyon: alev üst katmanları titrer (YUZEY-HEX-2: kare döngüsü yerine), su nabız; hareketi azalt/Efekt animasyonu kapalıyken statik', () => {
+    const row = Array.from({ length: 24 }, (_, i) => ({ col: i, row: 0 }));
+    const on = render([{ id: 'f', look: fire(row), hexes: row }, { id: 'w', look: water(hexes(2, 2)), hexes: hexes(2, 2) }], true);
+    expect(on).toContain('anim-titrek');
+    expect(on).not.toContain('cyc3');
     expect(on).toContain('anim-nabiz');
     const off = render([{ id: 'f', look: fire(hexes(2)), hexes: hexes(2) }, { id: 'w', look: water(hexes(2, 2)), hexes: hexes(2, 2) }], false);
     expect(off).not.toContain('anim-'); expect(off).not.toContain('cyc'); expect(off).not.toContain('drift-a');
   });
 
-  it('yedek: sprite yoksa düz renk dolgu ve dış kenar yine çizilir, doku deseni yok', () => {
-    const look = fire(hexes(2), new Set());
+  it('yedek: sprite ve doku dosyası yoksa düz renk dolgu ve dış kenar yine çizilir, doku deseni yok', () => {
+    const look = fire(hexes(2), new Set(), new Set());
     expect(look.patches).toEqual([]); expect(look.texture).toBeNull();
     const html = render([{ id: 'f', look, hexes: hexes(2) }]);
     expect(html).toContain('surface-fill'); expect(html).toContain('surface-edge'); expect(html).not.toContain('<pattern');

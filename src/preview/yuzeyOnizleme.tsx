@@ -1,7 +1,7 @@
 /**
  * Görev YUZEY-HEX-1: yüzey katmanı kontrol ve başarım sayfası (yalnız geliştirme; `npm run dev` → /onizleme-yuzey.html;
  * build girdisi değil). Gerçek `SurfaceLayer` + `zoneLook` + savaş ızgarası geometrisiyle:
- * - varsayılan: 9×7 alanda su, buz, yağ, alev, warning ve sis bir arada (ekran görüntüsü);
+ * - varsayılan: 13×9 vitrinde su, buz, yağ, gres, alev, ağ (iç altıgenleri ve su↔buz sınırıyla), warning ve sis (ekran görüntüsü);
  * - `?harita=48x28`: başarım düzeni (her türden lekeler, haritanın ≈%45'i); `?anim=0` statik.
  * Ölçüm betiği `node scripts/yuzey-olcum.mjs` (kare süresi, görünen öğe sayısı).
  */
@@ -16,7 +16,7 @@ import { distance, type Offset } from '../rules/hex';
 import type { SpellZone } from '../battle/types';
 
 const q = new URLSearchParams(location.search);
-const [cols, rows] = (q.get('harita') ?? '9x7').split('x').map(Number) as [number, number];
+const [cols, rows] = (q.get('harita') ?? '13x9').split('x').map(Number) as [number, number];
 const animate = q.get('anim') !== '0';
 const size = { cols, rows };
 const BASE = '/';
@@ -26,16 +26,22 @@ const zoneOf = (k: Kind, id: string): Pick<SpellZone, 'surface' | 'spellId'> & {
   k === 'fog' ? { id, spellId: 'spells:fog-cloud' } : k === 'grease' ? { id, spellId: 'spells:grease' } : k === 'web' ? { id, spellId: 'spells:web' }
     : { id, spellId: `surface:${k}`, surface: k as SpellZone['surface'] };
 
-/** Vitrin (9×7, çevrede bir sıra boş): su sol, buz alt orta, yağ üst orta, alev alt sağ, warning sağ, sis yağın üstünde iki altıgen. */
+/**
+ * Vitrin (13×9, çevrede bir sıra boş; YUZEY-HEX-2): su sol üst, buz altında (uzun su↔buz sınırı: geçiş şeridi), yağ üst orta,
+ * gres üst sağ, alev alt orta, ağ alt sağ; her türün iç altıgeni var (6 komşusu aynı tür: buz-2, yağ canlı). Sağ kenarda
+ * warning, yağın üstünde iki altıgen sis.
+ */
 function showcase(): Array<{ k: Kind; hexes: Offset[] }> {
-  const o = (list: Array<[number, number]>) => list.map(([col, row]) => ({ col, row }));
+  const box = (c0: number, c1: number, r0: number, r1: number) => allHexes(size).filter((h) => h.col >= c0 && h.col <= c1 && h.row >= r0 && h.row <= r1);
   return [
-    { k: 'water', hexes: o([[1, 1], [1, 2], [1, 3], [1, 4], [1, 5], [2, 1], [2, 2], [2, 3], [2, 4], [2, 5], [3, 1], [3, 2]]) },
-    { k: 'ice', hexes: o([[3, 3], [3, 4], [3, 5], [4, 4], [4, 5]]) },
-    { k: 'oil', hexes: o([[4, 1], [4, 2], [4, 3], [5, 1], [5, 2]]) },
-    { k: 'fire', hexes: o([[5, 3], [5, 4], [5, 5], [6, 4], [6, 5]]) },
-    { k: 'warning', hexes: o([[6, 1], [6, 2], [6, 3], [7, 1], [7, 2], [7, 3], [7, 4], [7, 5]]) },
-    { k: 'fog', hexes: o([[4, 0], [5, 0], [4, 1]]) },
+    { k: 'water', hexes: box(1, 4, 1, 4) },
+    { k: 'ice', hexes: box(1, 4, 5, 7) },
+    { k: 'oil', hexes: box(5, 7, 1, 3) },
+    { k: 'grease', hexes: box(8, 10, 1, 4) },
+    { k: 'fire', hexes: box(5, 7, 5, 7) },
+    { k: 'web', hexes: box(8, 10, 5, 7) },
+    { k: 'warning', hexes: box(11, 11, 2, 5) },
+    { k: 'fog', hexes: [{ col: 6, row: 0 }, { col: 7, row: 0 }] },
   ];
 }
 
@@ -71,7 +77,7 @@ function Page() {
   const [step, setStep] = useState(0);
   W_.__yuzeyDegistir = () => { W_.__t1 = performance.now(); setStep((n) => n + 1); };
   const world = worldOf(size);
-  const layout = cols === 9 && rows === 7 ? showcase() : perfLayout();
+  const layout = !q.get('harita') ? showcase() : perfLayout();
   const fireAt = layout.findIndex((z) => z.k === 'fire');
   if (step > 0 && fireAt >= 0) {
     const z = layout[fireAt]!;
@@ -83,7 +89,7 @@ function Page() {
     const look = zoneLook(z, hexes);
     return look ? [{ id: z.id, look, hexes }] : [];
   });
-  const fit = cols === 9 ? { width: '100%', maxWidth: 900 } : { width: '100vw', height: '100vh' };
+  const fit = !q.get('harita') ? { width: '100%', maxWidth: 1100 } : { width: '100vw', height: '100vh' };
   return (
     <svg viewBox={`0 0 ${world.w} ${world.h}`} style={{ display: 'block', ...fit }} data-yuzey-onizleme="1">
       <image href={`${BASE}maps/dag/dag-karakol.webp`} x={0} y={0} width={world.w} height={world.h} preserveAspectRatio="none" />

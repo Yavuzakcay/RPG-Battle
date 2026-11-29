@@ -10,16 +10,16 @@
     "zehir": { "renk": "#9fb04a", "kenar": "#d6e48a", "dolguOpak": 0.42, "kenarKalinlik": 1.6, "dokuOpak": 0.4, "anim": "nabiz" },
     "buhar": { "renk": "#f1f4f5", "kenar": "#ffffff", "dolguOpak": 0.72, "kenarKalinlik": 2, "dokuOpak": 0.85, "anim": "nabiz" },
     "sis": { "renk": "#aebcbe", "kenar": "#e3ebec", "dolguOpak": 0.4, "kenarKalinlik": 1.4, "dokuOpak": 0.4, "anim": "nabiz" },
-    "ag": { "renk": "#b8c2ad", "kenar": "#eef2e6", "dolguOpak": 0.18, "kenarKalinlik": 1.6, "dokuOpak": 0.85, "anim": "yok" },
+    "ag": { "renk": "#b8c2ad", "kenar": "#eef2e6", "dolguOpak": 0, "kenarKalinlik": 1.2, "kenarOpak": 0.3, "dokuOpak": 0.95, "anim": "yok" },
     "warning": { "renk": "#e0b000", "kenar": "#2a2418", "dolguOpak": 1, "kenarKalinlik": 1.5, "kenarOpak": 0.6, "dokuOpak": 1, "anim": "nabiz" }
   },
   "katman": { "gaz": ["sis", "buhar", "zehir"], "isaret": ["warning"] },
   "dokuKaro": 3.2,
   "gecis": {
-    "_aciklama": "genislik: geçiş bandının toplam eni (altıgen eninin katı; 0,5 = yarım altıgen, sınırın iki yanına yarı yarıya). gurultu: sınır çizgisinin gürültüyle oynama payı (altıgen eninin katı), gurultuAdim: gürültü ızgarası adımı. maskeOlcek: maske tuvalinin dünya pikseline oranı (0,25 = 4 dünya pikseline 1 tuval pikseli; görüntü yumuşak ölçeklenir). seritler: tür çifti → özel geçiş şeridi sprite'ı (yoksa genel maske); seritEn/seritBoy: şeridin eni (kenar boyunun katı) ve boyu (altıgen eninin katı).",
+    "_aciklama": "genislik: geçiş bandının toplam eni (altıgen eninin katı; 0,5 = yarım altıgen, sınırın iki yanına yarı yarıya). gurultu: sınır çizgisinin gürültüyle oynama payı (altıgen eninin katı), gurultuAdim: gürültü ızgarası adımı. maskeOlcek: maske tuvalinin dünya pikseline oranı (0,25 = 4 dünya pikseline 1 tuval pikseli; görüntü yumuşak ölçeklenir). seritler: tür çifti → özel geçiş şeridi (YUZEY-HEX-2: yalnız su|buz, `doku/gecis-su-buz` 512×1024 dikey şerit: sol çiftin ilk türü, sağ ikincisi; yağ/gres/su ile alev kalıcı yan yana durmadığından onlara şerit yok, genel maske); seritEn: şeridin kenar boyunca uzunluğu (kenar boyunun katı), seritBoy: kenara dik eni (altıgen eninin katı), seritOran: şerit görselinin boy/en oranı (kenar boyunca bu periyotla döşenir), seritSonum: iki yandaki ve iki uçtaki sönüm payı (0–0,5; şerit altındaki dokulara karışır).",
     "genislik": 0.5, "gurultu": 0.2, "gurultuAdim": 0.45, "maskeOlcek": 0.25,
-    "seritler": { "su|buz": "yuzey-gecis-su-buz", "yag|alev": "yuzey-gecis-yag-alev", "gres|alev": "yuzey-gecis-yag-alev", "su|alev": "yuzey-gecis-su-alev" },
-    "seritEn": 1.15, "seritBoy": 0.5
+    "seritler": { "su|buz": "doku/gecis-su-buz" },
+    "seritEn": 1.15, "seritBoy": 0.5, "seritOran": 2, "seritSonum": 0.3
   },
   "gaz": { "_aciklama": "kenarIc: taban maskesinin dış sınırdan içe sönme payı, kenarDis: dışa taşma payı (altıgen eninin katı).", "kenarIc": 0.4, "kenarDis": 0.14 },
   "isaret": { "_aciklama": "olcek: karonun altıgene oranı (aradaki ince boşluk çerçeveyi gösterir), bevel: yer tutucu çerçevenin kalınlığı (altıgen eninin katı), karoOran: karo boyu / eni (128×111).", "olcek": 0.95, "bevel": 0.16, "karoOran": 0.867 },

@@ -1,6 +1,6 @@
 # YUZEY-HEX-PLAN: altıgeni tam dolduran yüzey kaplamaları
 
-Durum: **Aşama 1 uygulandı** (YUZEY-HEX-1, 2026-11-29; kararlar ve ölçüm DECISIONS.md). Kararlar: B + işaretler A, gazlar ayrı üst katman, lav yüzey değil, su ↔ harita suyu birleşmez (Aşama 3), alev 3 kare, özel geçişler su↔buz / yağ↔alev / su↔alev, warning karosu 128×111. Oyun kodu ve verisi değişmedi. Önizleme: `harita/belgeler/yuzey-onizleme.html` (tarayıcıda doğrudan açılır), ekran görüntüsü `docs/yuzey-hex/yuzey-onizleme.png`.
+Durum: **Aşama 1 ve 2 uygulandı** (YUZEY-HEX-1, YUZEY-HEX-2, 2026-11-29; kararlar ve ölçüm DECISIONS.md; Aşama 2 gres ve ağ dokularını da kapsadı, özel geçiş yalnız su↔buz). Kararlar: B + işaretler A, gazlar ayrı üst katman, lav yüzey değil, su ↔ harita suyu birleşmez (Aşama 3), alev 3 kare, özel geçişler su↔buz / yağ↔alev / su↔alev, warning karosu 128×111. Oyun kodu ve verisi değişmedi. Önizleme: `harita/belgeler/yuzey-onizleme.html` (tarayıcıda doğrudan açılır), ekran görüntüsü `docs/yuzey-hex/yuzey-onizleme.png`.
 
 **Kısa sonuç:** Önerilen yol **B** (dünya koordinatlı kesintisiz doku, aynı türdeki komşular tek yüzey, kenar çizgisi yalnız dış sınırda, tür sınırında prosedürel maske). İşaretler (warning) **A** tarzında (çerçeveli karo, sert sınır) çizilir. Gazlar organik kalır ve ayrı bir üst katmana taşınır. Üretilecek görsel: zemin için **15**, büyü zeminleriyle birlikte **20**.
 

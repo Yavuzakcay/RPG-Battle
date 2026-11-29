@@ -2,7 +2,7 @@
  * Görev YUZEY-HEX-1: yüzey katmanı başarım ölçümü (K16A yöntemi: rAF kare süresi, gerçek tarayıcı).
  * Geliştirme sunucusunu kendisi açar, /onizleme-yuzey.html?harita=48x28 sayfasında 4 sn kare aralıklarını ölçer
  * (ortalama, p95), yüzey katmanındaki öğe sayısını sayar; ayrıca 4× CPU yavaşlatmasıyla (telefon kabası).
- *   node scripts/yuzey-olcum.mjs [--etiket önce|sonra] [--ekran <png>]  (--ekran: 9×7 vitrin ekran görüntüsü)
+ *   node scripts/yuzey-olcum.mjs [--etiket önce|sonra] [--ekran <png>]  (--ekran: 13×9 vitrin ekran görüntüsü)
  * PowerShell'de de aynı komut. Sonuç ekrana ve isteğe bağlı JSON'a (--json <yol>).
  */
 import { createServer } from 'vite';
@@ -20,7 +20,7 @@ const out = { etiket, olcumler: [] };
 try {
   const ekran = arg('--ekran');
   if (ekran) {
-    const p = await browser.newPage({ viewport: { width: 900, height: 720 }, deviceScaleFactor: 2 });
+    const p = await browser.newPage({ viewport: { width: 1100, height: 760 }, deviceScaleFactor: 2 });
     await p.goto(`http://localhost:${port}/onizleme-yuzey.html?anim=0`, { waitUntil: 'networkidle' });
     await p.waitForTimeout(1500);
     await p.locator('svg[data-yuzey-onizleme]').screenshot({ path: ekran });
