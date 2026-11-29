@@ -76,6 +76,28 @@ Plan `harita/belgeler/YZ-STRATEJI-PLAN.md`. `ai.ts` ve `ai/evaluate.ts`'e dokunu
   parametreler bu görevde ayarlanmadı.
 - **Doğrulama:** `aiObjectives.test.ts` "açık ulaş hedefinde … koşucu" testi bu dalın HEAD'inde de (değişiklik öncesi temiz
   worktree) kırmızı: önceden var olan hata, bu görevle ilgisiz.
+## SAKATLIK-S4: kalan düzeltmeler (2026-11-29; kural sürümü ve kayıt sürümü değişmedi, yeni olay yok)
+
+Kullanıcı kararları: tedavi yeri adı "Tapınak" ("Şifa Evi" yazılmaz), kasabada da tapınak (S3-A'da verildi), tapınak günü = uzun
+dinlenme (S3-A), karakter listesinde kamp tedavisi yok (S3-B, değişmedi).
+
+- **Çoklu sınıfta Lay On Hands:** kampta havuz ve seçenek sayfanın birleşik sınıf kitinden (`seruven.ts` `sheetKit`: çoklu sınıfta
+  `mcImpl().kit`, kaynak kimlikleri savaşçıdakiyle aynı); Paladin ikinci/üçüncü sınıf olsa da çıkar. Savaş zaten birleşik kitle
+  kuruluyordu (MC4), testle doğrulandı.
+- **Kampta Pact Magic:** Restoration büyüsü ayrı Pact havuzundan da yapılır (`campSlot`; SRD 5.2.1 s. 26: Pact yuvasıyla başka sınıfın
+  büyüsü), yuva seviyesi büyünün seviyesine yetmeli. Ortak dizi ve Pact ikisi de uygunsa düşük seviye, eşitse Pact (kısa dinlenmede
+  döner; ONAY BEKLİYOR). Tek sınıflı Warlock'un yuvaları zaten ortak dizide. Düğme "N. seviye Pact slotu" der.
+- **Şehir görünümü adı:** `npm run sehir-gorunum` ham düğüm adı "Şifa evi/Şifa Evi"yi çıktıda "Tapınak"/"Temple" yapar
+  (`scripts/lib/sehir-ad.mjs` `AD_DUZELTME`, birleştirme `dugumleriBirlestir`; kimlik `<yerlesim>/sifa-evi` ve komşular korunur). Ham
+  dosya (`assets-ham`, depo dışı) değişmedi. `data/sehir-gorunum.json` doğrulandı: iki bina da "Tapınak".
+- **Tapınaksız yerleşimde "Tapınak" satırı (ONAY BEKLİYOR):** veride tapınaksız tek görünür şifa binası Liman'daydı (han var, tapınak
+  yok; binada yalnız han dinlenmesi "Tapınak: dinlen ve iyileş" adıyla çıkıyordu). Öneri uygulandı: Liman'a `hub.tapinak: true` (görselde
+  tapınak binası var; tedavi, diriltme, tasma hizmetleri gelir) ve kural: şifa binası yalnız tapınaklı yerleşimde hizmet
+  (`dugumHedefi`; yoksa NPC), "Tapınak: dinlen" satırı yalnız han + tapınak olanda. Kral Kalesi ve kopyaları (Cüce/Goliath/Ejder
+  kaleleri) tapınaksız kaldı; şehir görünümleri yok, "Tapınak" yazan yer yok.
+- **Savaş seçicileri:** Lay On Hands "Can ver / Sakatlık kaldır" ve büyü kartı sakatlık seçimi `MapBattle`'dan `src/ui/SakatlikPickers.tsx`'e
+  çıkarıldı (davranış aynı), çizim testi `src/ui/sakatlikPickers.test.tsx`.
+- Beklentisi değişen test yok. Ana parça 470,24 → 470,26 kB / 500 kB.
 
 ## ARAYUZ-SADE-4: karakter kartı sadeleştirmesi (2026-11-29; yalnız arayüz, kural/kayıt sürümü ve kimlikler değişmedi)
 

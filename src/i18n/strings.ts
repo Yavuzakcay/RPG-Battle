@@ -51,7 +51,7 @@ const tr = {
     spellPick: 'Sakatlık', spellAuto: 'Otomatik', spellOption: (ad: string) => `Sakatlık: ${ad}`,
     alsoHeals: (list: string) => `Ayrıca kaldırır: ${list}`,
     campTitle: 'Kampta şifa', campLoh: (cost: number) => `Lay On Hands (${cost} puan)`,
-    campSpell: (spell: string, slot?: number) => (slot ? `${spell} (${slot}. seviye slot)` : spell),
+    campSpell: (spell: string, slot?: number, pact?: boolean) => (slot ? `${spell} (${slot}. seviye ${pact ? 'Pact slotu' : 'slot'})` : spell),
     campBy: (caster: string, way: string) => `${caster}: ${way}`,
     deadNote: 'Ölü üye tedavi edilemez (önce diriltilmeli)', noHealer: 'Kampta iyileştirebilecek kimse yok',
   },

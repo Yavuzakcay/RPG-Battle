@@ -572,7 +572,7 @@ export function CampHeal({ state, run }: { state: SeruvenState; run: (c: Seruven
             return opts.map((o) => (
               <button key={`${o.casterId}:${o.yol}`} type="button" className="ghost" disabled={!o.ok} title={o.why}
                 onClick={() => run({ type: 'sakatlik_sifa', memberId: m.id, id: r.id, casterId: o.casterId, yol: o.yol })}>
-                {K.campBy(o.casterName, o.yol === 'loh' ? K.campLoh(o.cost ?? 0) : K.campSpell(o.spellName ?? o.yol, o.slot))}</button>
+                {K.campBy(o.casterName, o.yol === 'loh' ? K.campLoh(o.cost ?? 0) : K.campSpell(o.spellName ?? o.yol, o.slot, o.pact))}</button>
             ));
           }} />
         </div>

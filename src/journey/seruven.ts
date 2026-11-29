@@ -17,7 +17,9 @@ import { nextLevelXp } from './engine';
 import { combatantFromSheet } from '../battle/create';
 import { sakatlikAdaylari, sakatlikBilgi, sakatlikBuyuHepsi, sakatlikDurumdanKaldir, sakatlikLohMaliyet, sakatlikSifaOk, sakatlikTapinak, sakatlikYalnizTapinak } from '../battle/sakatlik';
 import { armor, monsters, spells } from '../data';
-import { classKit } from '../rules/classFeatures';
+import { classKit, type ClassKit } from '../rules/classFeatures';
+import { isMultiSheet, mcImpl } from '../rules/mcHook';
+import { deriveStats } from '../rules/stats';
 import { eligibleForms, shapeLimits } from '../battle/druid';
 import { skillBonus, type Skill } from '../rules/skills';
 import type { JourneyMember, JourneyStop } from './types';
@@ -848,7 +850,7 @@ function injuryCampHeal(state: SeruvenState, cmd: { memberId: string; id: string
   let casterStatus: CharacterStatus = c.status;
   let ids = [rec.id];
   if (cmd.yol === 'loh') {
-    const res = classKit(c.sheet.classId, c.sheet.level, c.sheet.subclassId).usable.find((u) => u.effect.kind === 'healPool')?.resource;
+    const res = healPoolResource(c.sheet);
     if (!res) return fail(`${c.name} Lay On Hands kullanamaz.`);
     const cost = sakatlikLohMaliyet(rec.kademe);
     const left = c.status.resources[res] ?? 0;
@@ -858,9 +860,10 @@ function injuryCampHeal(state: SeruvenState, cmd: { memberId: string; id: string
     const sp = spells.find((x) => x.id === cmd.yol);
     if (!sp) return fail('Büyü bulunamadı.');
     if (!c.sheet.spellNames?.includes(sp.name)) return fail(`${c.name} ${sp.name} büyüsünü bilmiyor.`);
-    const at = c.status.slots.findIndex((n, i) => i >= sp.level - 1 && n > 0);
-    if (at < 0) return fail(`${c.name}: ${sp.level}. seviye ya da üstü slot yok.`);
-    casterStatus = { ...c.status, slots: c.status.slots.map((n, i) => (i === at ? n - 1 : n)) };
+    const slot = campSlot(c, sp.level);
+    if (!slot) return fail(`${c.name}: ${sp.level}. seviye ya da üstü slot yok.`);
+    casterStatus = slot.pact ? { ...c.status, pactSlots: (c.status.pactSlots ?? 0) - 1 }
+      : { ...c.status, slots: c.status.slots.map((n, i) => (i === slot.level - 1 ? n - 1 : n)) };
     if (sakatlikBuyuHepsi(sp.id)) ids = sakatlikAdaylari(m.status.sakatliklar, sp.id);
   }
   const statuses: Record<string, CharacterStatus> = { [c.id]: casterStatus };
@@ -868,8 +871,33 @@ function injuryCampHeal(state: SeruvenState, cmd: { memberId: string; id: string
   return done(state, [{ type: 'seruven_sifa', memberId: m.id, ids, casterId: c.id, yol: cmd.yol, statuses }]);
 }
 
+/**
+ * Görev SAKATLIK-S4: sayfanın sınıf kiti (çoklu sınıfta bütün sınıfların birleşik kiti, kaynak kimlikleri savaşçıdakiyle aynı;
+ * `mcImpl().kit`). Lay On Hands havuzu böylece sınıf sırasından bağımsız bulunur.
+ */
+const sheetKit = (sheet: CharacterSheet): ClassKit =>
+  (isMultiSheet(sheet) ? mcImpl().kit(sheet) : classKit(sheet.classId, sheet.level, sheet.subclassId));
+
+/** Görev SAKATLIK-S4: şifacının Lay On Hands havuz kaynağı (sınıf özelliğinin `healPool` etkisi; yoksa undefined). */
+const healPoolResource = (sheet: CharacterSheet): string | undefined =>
+  sheetKit(sheet).usable.find((u) => u.effect.kind === 'healPool')?.resource;
+
+/**
+ * Görev SAKATLIK-S4: kamp büyüsünün slotu. Ortak Spellcasting dizisinde (tek sınıflı Warlock'ta Pact yuvaları da burada) en
+ * düşük uygun seviye; çoklu sınıfta ayrı Pact Magic havuzu (`pactSlots`, SRD 5.2.1 s. 26: Pact yuvasıyla başka sınıfın büyüsü
+ * de yapılır) yuva seviyesi büyüye yetiyorsa aday. İkisi de uygunsa düşük seviye, eşitse Pact (kısa dinlenmede döner).
+ */
+function campSlot(c: Pick<JourneyMember, 'sheet' | 'status'>, spellLevel: number): { level: number; pact: boolean } | null {
+  const at = c.status.slots.findIndex((n, i) => i >= spellLevel - 1 && n > 0);
+  const pactLevel = (c.status.pactSlots ?? 0) > 0 ? deriveStats(c.sheet).pactSlots?.level ?? 0 : 0;
+  const pact = pactLevel >= spellLevel ? pactLevel : 0;
+  if (pact && (at < 0 || pact <= at + 1)) return { level: pact, pact: true };
+  return at >= 0 ? { level: at + 1, pact: false } : null;
+}
+
 /** Görev SAKATLIK-S3-B: kampta bir sakatlık için şifa seçeneği (arayüz; uygunluk motorun kuru çalıştırmasından). */
-export interface SifaSecenek { casterId: string; casterName: string; yol: string; ok: boolean; why?: string; cost?: number; spellName?: string; slot?: number }
+export interface SifaSecenek { casterId: string; casterName: string; yol: string; ok: boolean; why?: string; cost?: number; spellName?: string; slot?: number;
+  /** Görev SAKATLIK-S4: slot ayrı Pact Magic havuzundan. */ pact?: boolean }
 
 /**
  * Görev SAKATLIK-S3-B: üyenin sakatlığını kampta kim, hangi yolla kaldırabilir. Aday: diri şifacının Lay On Hands'i (`healPool`)
@@ -885,14 +913,14 @@ export function sakatlikSifaSecenekleri(state: SeruvenState, memberId: string, i
   for (const c of state.party) {
     if (c.status.dead) continue;
     const ways: string[] = [];
-    if (classKit(c.sheet.classId, c.sheet.level, c.sheet.subclassId).usable.some((u) => u.effect.kind === 'healPool')) ways.push('loh');
+    if (healPoolResource(c.sheet)) ways.push('loh');
     for (const sid of spellIds) { const sp = spells.find((x) => x.id === sid); if (sp && c.sheet.spellNames?.includes(sp.name)) ways.push(sid); }
     for (const yol of ways) {
       const r = injuryCampHeal(state, { memberId, id, casterId: c.id, yol });
       const sp = yol === 'loh' ? undefined : spells.find((x) => x.id === yol);
-      const at = sp ? c.status.slots.findIndex((n, i) => i >= sp.level - 1 && n > 0) : -1;
+      const slot = sp ? campSlot(c, sp.level) : null;
       out.push({ casterId: c.id, casterName: c.name, yol, ok: r.ok, ...(r.ok ? {} : { why: r.error }),
-        ...(yol === 'loh' ? { cost: sakatlikLohMaliyet(rec.kademe) } : { spellName: sp?.name ?? yol, ...(at >= 0 ? { slot: at + 1 } : {}) }) });
+        ...(yol === 'loh' ? { cost: sakatlikLohMaliyet(rec.kademe) } : { spellName: sp?.name ?? yol, ...(slot ? { slot: slot.level, ...(slot.pact ? { pact: true } : {}) } : {}) }) });
     }
   }
   return out;
