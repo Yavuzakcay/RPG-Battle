@@ -9827,8 +9827,8 @@
      {
       "ad": "Yüzyıllık Nöbet",
       "metin": "Tüm Konsantrasyon kurtarma zarlarına +3 sabit bonus.",
-      "durum": "planli",
-      "not": "yalnız konsantrasyon kurtarmasına sabit eklenti kancası yok"
+      "durum": "calisir",
+      "not": "YZ-DUZELT (kural sürümü 114, paket.s114): konsantrasyon kurtulmasına +3 (koruma.konsantrasyonBonusu). ⚠ Kozmik Alev kilidi yok."
      },
      {
       "ad": "Algıdan Silinme",
@@ -9903,6 +9903,15 @@
         "id": "perde",
         "maliyet": 1
        }
+      }
+     ]
+    },
+    "s114": {
+     "ilkeller": [
+      {
+       "tur": "koruma",
+       "ad": "Yüzyıllık Nöbet",
+       "konsantrasyonBonusu": 3
       }
      ]
     }

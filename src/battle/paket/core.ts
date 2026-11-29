@@ -218,7 +218,7 @@ export function passiveBody(p: Ilkel, c: Combatant, state?: BattleState): Partia
     case 'aura': return state && !auraCoreOn(state) ? null : { auras: [auraSpec(p, c, 0)] as unknown as ActiveEffect['auras'] };
     // P7: büyülü vuruş, koruma, algı, saldırmadan kurtulma.
     case 'buyuluVurus': return { pkMagic: val<string[]>(p, 'kapsam') ?? ['kendi'] };
-    case 'koruma': return { ...(p.kritikBagisikligi ? { noCrit: true } : {}), ...(p.itmeDirenci && (!state || ruleVersion(state) >= 42) ? { pkPushResist: true } : {}), ...(p.konsantrasyonAvantaji ? { concAdv: true } : {}),
+    case 'koruma': return { ...(p.kritikBagisikligi ? { noCrit: true } : {}), ...(typeof p.konsantrasyonBonusu === 'number' ? { concBonus: p.konsantrasyonBonusu } : {}), ...(p.itmeDirenci && (!state || ruleVersion(state) >= 42) ? { pkPushResist: true } : {}), ...(p.konsantrasyonAvantaji ? { concAdv: true } : {}),
       ...(Array.isArray(p.durumAvantaji) || p.buyulereAvantaj ? { saveAdvAgainst: [...((p.durumAvantaji as string[] | undefined) ?? []), ...(p.buyulereAvantaj ? ['spell'] : [])] } : {}) };
     case 'algi': return { ...(typeof p.karanlikGorusFt === 'number' ? { darkvision: p.karanlikGorusFt } : {}), ...(typeof p.gercekGorusFt === 'number' ? { pkTruesight: p.gercekGorusFt } : {}),
       ...(p.gorunmezGor ? { seeInvisible: true } : {}) };

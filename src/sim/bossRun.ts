@@ -31,7 +31,8 @@ const kolArg = opt('--kol');
 const kollar = (b: Boss): Array<'dirençsiz' | 'hazırlıklı'> => (!b.element ? ['dirençsiz'] : kolArg === 'dirençsiz' || kolArg === 'hazırlıklı' ? [kolArg] : ['dirençsiz', 'hazırlıklı']);
 const t0 = Date.now();
 for (const b of list) {
-  const base = SCENARIOS.find((s) => s.id === b.senaryo);
+  // Görev YZ-DUZELT: `--senaryo <kimlik>` boss satırının senaryosunu ezer (açık/kapalı harita karşılaştırması).
+  const base = SCENARIOS.find((s) => s.id === (opt('--senaryo') ?? b.senaryo));
   if (!base) throw new Error(`senaryo yok: ${b.senaryo}`);
   for (const kol of kollar(b)) {
     setPartyResist(kol === 'hazırlıklı' && b.element ? [b.element] : null);

@@ -775,6 +775,7 @@ Pasif koruma: kritik vuruş bağışıklığı, konsantrasyon kurtulmasında ava
 | `durumAvantaji` | durum listesi | hayır | — | Bu durumlara karşı kurtulmalar avantajlı. |
 | `buyulereAvantaj` | true/false | hayır | `false` | Büyülere karşı kurtulmalar avantajlı. |
 | `sure` | süre | hayır | `10` | Süre: tur sayısı (1 tur = 6 sn) ya da "kalici" (savaş boyu). |
+| `konsantrasyonBonusu` | tamsayı | hayır | — | 114: konsantrasyon kurtulmasına sabit ek (en büyüğü; ör. Kör Nokta Cübbesi +3). |
 | `itmeDirenci` | true/false | hayır | `false` | P11: bir yaratığın zorla hareketine (itme/çekme/kaydırma) avantajlı STR kurtulması; başarıda kımıldamaz (`motion.ts` `forcedMove`); sürüm 42+. |
 
 Örnek:

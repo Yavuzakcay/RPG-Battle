@@ -7,6 +7,8 @@
  * Zorluk: Kolay en iyiyi ~%60 seçer (deterministik karma), Usta ilk adaylarda bir adım ileri bakar. Saf.
  */
 import { bossEsya113On } from '../bossEsya113Surum';
+import { aiKip, slotCostFactor, Y114 } from '../yz114';
+import { spells } from '../../data';
 import { distance, type Offset } from '../../rules/hex';
 import data from '../../../data/yz-roller.json';
 import type { BattleState, Combatant, Command } from '../types';
@@ -81,6 +83,8 @@ export function scoreCommand(state: BattleState, actor: Combatant, cmd: Command,
   if (!preview.ok) return { score: -Infinity, parts, preview };
   const w: Weights = data.roller[role];
   const low = actor.hp <= actor.maxHp * C.kotuCan;
+  // Görev YZ-DUZELT (114+): YZ kipi (tekil/grup; 113 ve altı null: terimler yok).
+  const kip = aiKip(state, actor);
   // Y2 G3: Usta'nın ek terimleri (öldürmeyi garantile, odaklı ateş, tehdit sırası, slotu güçlü hedefe sakla).
   const U = diff === 'usta' ? data.zorluk.usta : null;
   const maxThreat = U ? helpers.foes.reduce((m, f) => Math.max(m, helpers.threat(f)), 1) : 1;
@@ -105,6 +109,8 @@ export function scoreCommand(state: BattleState, actor: Combatant, cmd: Command,
         // Tehdit sırası: en tehlikeli düşmana vurmak (en tehlikeliye göre oran, ortanın üstü artı).
         add('tehdit', w.hasar * dmg * (threat / maxThreat - 0.5) * U.tehdit);
       }
+      // YZ-DUZELT (114+, grup): odak ateşi (yaralı hedefi bitir).
+      if (kip === 'grup' && !U && dmg > 0) add('odak114', w.hasar * dmg * (1 - Math.max(0, c.hp) / Math.max(1, c.maxHp)) * Y114.grup.odak);
       let ctl = 0;
       for (const [k, pk] of Object.entries(t.conditions)) if (!c.conditions.includes(k)) ctl += pk * condValue(k) * threat;
       add('kontrol', w.kontrol * ctl);
@@ -142,9 +148,11 @@ export function scoreCommand(state: BattleState, actor: Combatant, cmd: Command,
     }
   }
   // Kaynak maliyeti.
-  const slotCost = preview.spent.slots.reduce((s, l) => s + l * C.slotSeviye, 0);
+  // YZ-DUZELT (114+): yuva maliyeti kalan yuvaya göre (bolluk) ve tekilde ucuz (yüksek yuva savaş sonunda kalmasın).
+  const slotCost = preview.spent.slots.reduce((s, l) => s + l * C.slotSeviye * (kip ? slotCostFactor(actor, l, kip) : 1), 0);
   const resCost = Object.values(preview.spent.resources).reduce((s, n) => s + n * C.kaynak, 0);
   add('kaynak', -w.kaynak * (slotCost + resCost));
+  if (kip) for (const [k, v] of Object.entries(kipParts(state, actor, cmd, kip, parts))) add(k, v);
   // Görev BOSS-ESYA-KANCA (113+): boss profilinin YZ alanları (kaynak kuralı, imza eşya önceliği).
   for (const [k, v] of Object.entries(bossYzParts(state, actor, cmd, preview, w.kaynak))) add(k, v);
   // Usta: slot/kaynak düşük tehditli hedefe harcanmaz (güçlü hedefi bekle).
@@ -158,7 +166,9 @@ export function scoreCommand(state: BattleState, actor: Combatant, cmd: Command,
     // oranına bağlı (korunmaEsik üstünde 0, 0 canda korunmaTavan): sağlıklı yakın dövüşçünün yaklaşması cezalanmaz
     // (Mağara/Kale: Trol hücumu ve yaklaşma eksi puanla seçilmiyor, savaş uzuyordu).
     const ratio = Math.max(0, actor.hp) / Math.max(1, actor.maxHp);
-    add('korunma', w.kendi * ex * C.korunmaTavan * Math.max(0, (C.korunmaEsik - ratio) / C.korunmaEsik));
+    // YZ-DUZELT (114+, tekil büyücü): menzilli saldırganlara karşı siper/maruziyet ağırlığı (can oranı eşiği yok).
+    if (kip === 'tekil' && !meleeMinded(actor)) add('siper114', w.kendi * ex * C.korunmaTavan * Y114.tekil.siperCarpan);
+    else add('korunma', w.kendi * ex * C.korunmaTavan * Math.max(0, (C.korunmaEsik - ratio) / C.korunmaEsik));
   }
   // Hedef öncelik sırası (yakalanan, Vex, hükümlü, koşucu, uzaklık): tek hedefli komutun hedefi önde ise küçük değer.
   const tid = (cmd as { targetId?: string }).targetId;
@@ -168,6 +178,41 @@ export function scoreCommand(state: BattleState, actor: Combatant, cmd: Command,
   if (tgt && tgt.side !== actor.side) for (const k of helpers.priorityKeys(tgt)) add('oncelik', PRIO[k] ?? 0);
   const score = Object.values(parts).reduce((s, v) => s + v, 0);
   return { score, parts, preview };
+}
+
+/** YZ-DUZELT: yakın dövüşçü mü (en iyi yakın dövüş silahı en iyi menzilli silahtan ve hasar cantrip'inden az değil). */
+export function meleeMinded(actor: Combatant): boolean {
+  const avgOf = (d: string) => { const m = /^(\d+)d(\d+)([+-]\d+)?/.exec(d.replace(/\s/g, '')); return m ? Number(m[1]) * (Number(m[2]) + 1) / 2 + Number(m[3] ?? 0) : Number(d) || 0; };
+  const melee = actor.weaponOptions.filter((o) => !o.ranged && !o.spell).map((o) => avgOf(o.damage));
+  if (!melee.length) return false;
+  const ranged = actor.weaponOptions.filter((o) => o.ranged || o.spell).map((o) => avgOf(o.damage));
+  return Math.max(...melee) >= Math.max(0, ...ranged) && (actor.spellNames.length === 0 || actor.spellSaveDc === null || Math.max(...melee) >= 10);
+}
+
+/**
+ * YZ-DUZELT (114+): kip terimleri. Tekil: kontrol/etkisizleştirme/zayıflatma × (1 + dusmanKatsayi × (düşman − 1)); konsantrasyon
+ * yokken konsantrasyon büyüsüne +konsantrasyonBonus; tank rolündeki yakın dövüşçünün menzilli/fırlatma saldırısına, bir düşman
+ * bu tur yürüme menzilindeyken −kapanCeza. Grup: büyücü/iyileştirici dostuna bitişik düşmana saldırıya +korumaOncelik.
+ */
+function kipParts(state: BattleState, actor: Combatant, cmd: Command, kip: 'tekil' | 'grup', parts: Record<string, number>): Record<string, number> {
+  const out: Record<string, number> = {};
+  const foes = Object.values(state.combatants).filter((c) => c.side !== actor.side && c.hp > 0 && !c.civilian);
+  if (kip === 'tekil') {
+    const mult = Y114.tekil.dusmanKatsayi * Math.max(0, foes.length - 1);
+    const ctl = (parts.kontrol ?? 0) + (parts.etkisiz ?? 0) + (parts.zayiflatma ?? 0);
+    if (ctl > 0 && mult > 0) out.tekilKontrol = ctl * mult;
+    if (cmd.type === 'cast_spell' && !actor.concentration && spells.find((s) => s.name === cmd.spellName)?.concentration) out.tekilKons = Y114.tekil.konsantrasyonBonus;
+    if (cmd.type === 'attack' && cmd.option.ranged && !cmd.option.spell && roleOf(actor) === 'tank' && meleeMinded(actor) && actor.pos) {
+      const reach = Math.floor(actor.speed / 5) + 1;
+      if (foes.some((f) => f.pos && distance(f.pos, actor.pos as Offset) <= reach)) out.kapan114 = -Y114.tekil.kapanCeza;
+    }
+  } else {
+    const tid = (cmd as { targetId?: string }).targetId;
+    const t = tid ? state.combatants[tid] : undefined;
+    if (t && t.side !== actor.side && t.pos && Object.values(state.combatants).some((a) => a.side === actor.side && a.id !== actor.id && a.hp > 0 && a.spellNames.length > 0
+      && a.spellSaveDc !== null && a.pos && distance(a.pos, t.pos as Offset) <= 1)) out.koruma114 = Y114.grup.korumaOncelik;
+  }
+  return out;
 }
 
 /** Görev BOSS-ESYA-KANCA: komut imza eşyasının düğmesi mi (`pk:esya:<kimlik>:` ya da `pk:esya:<kimlik>/<özellik>:`); sıradaki yeri ya da -1. */

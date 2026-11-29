@@ -109,7 +109,9 @@ export function damageEffects(
     // Görev KATALOG-GUC-TAM (109; Star Mark): konsantrasyon bonus zarı yok (yalnız eksiler kalır).
     const marked = !!target.effects?.some((e) => e.k109?.starMark);
     const extra = rollExtras(marked ? saveDice(target, 'con').filter((d) => d.sign < 0) : saveDice(target, 'con'), 'save', rollTag(rng, { by: target.id }));
-    const total = roll.kept + target.saves.con + extrasTotal(extra);
+    // Görev YZ-DUZELT (114; yalnız 114+ kurulan savaşçıda eşya `paket.s114`): konsantrasyon kurtulmasına sabit ek (en büyüğü).
+    const concBonus = Math.max(0, ...(target.effects ?? []).map((e) => e.concBonus ?? 0));
+    const total = roll.kept + target.saves.con + extrasTotal(extra) + concBonus;
     effects.push({ kind: 'concentration', spell: target.concentration.spell, dc, natural: roll.kept, total, success: total >= dc, ...(extra.length ? { extra } : {}) });
   }
 

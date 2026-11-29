@@ -176,6 +176,32 @@ Plan `harita/belgeler/ARAYUZ-SADE-1.md` K1–K5; oda lobisi, savaş ekranı ve A
   bilgi sütunu 147 → 586 px, telefonda 128 → 256 px; açıkta denetim 9 → 3. Ana parça 469,55 → 470,24 kB / 500 kB (kart ana parçada).
   Beklentisi değişen test yok; yeni `src/screens/arayuzSade4.test.tsx`. Kalan K4 (JSON içe aktar ağırlığı, adsız kaynak simgesi) sonraki
   pakete.
+## YZ-DUZELT: yapay zekâ kararı, iki taraf (2026-11-29; kural sürümü 114, kayıt sürümü 30 değişmedi)
+
+- **Sürüm 114** tek sabit `src/battle/yz114Surum.ts`; yardımcılar `src/battle/yz114.ts`; parametreler `data/yapay-zeka.json` `yz114`.
+  113 ve altı birebir aynı (regresyon: kâğıt boss 112/113 imzaları, Çöl/Kale/Mağara/Orman 113 = MC3 altını, k74, binek, MC3, katalog,
+  sakatlık, Faz 2 altınları). Girdi `harita/belgeler/BOSS-TANI.md`.
+- **Bonus eylemin konsantrasyonu (`ai.ts` `concBlocks114`):** bonus eylem kuralının konsantrasyon büyüsü (Hex, Hunter's Mark, Spiritual
+  Weapon) atılmadan önce o turun eylem adaylarındaki en iyi konsantrasyon büyüsünün puanı, bonus büyüden sonraki en iyi eylem puanıyla
+  karşılaştırılır; büyükse bonus büyü atılmaz (eylem önce). Tam "bonus + eylem çifti" puanlaması değil (iki kuru çalıştırmalı karşılaştırma).
+- **Yuva seviyesi (`withUpcast`, `slotCostFactor`):** yukarı slot etkisi uygulanan (`upcast.applied`) seviyeli büyü adayına kalan en yüksek
+  2 yuva seviyesiyle kopya adaylar; yuva maliyeti × 1 / (1 + kalan yuva (bu seviye ve üstü) × 0,5), en az 0,2. Yukarı slot etkisi olmayan
+  büyü (Forcecage) kendi seviyesinde kalır.
+- **İki YZ kipi (`aiKip`):** her kararda durumdan hesaplanır (saklanmaz): kendi tarafında çağrı/sivil/ölü hariç tek ayakta savaşçı
+  "tekil", diğerleri "grup". **ONAY BEKLİYOR:** görev "savaş başında ata" diyordu; "tek savaşçı kaldıysa" koşulu için dinamik seçildi
+  (partinin son ayaktaki üyesi de tekil olur).
+  - Tekil: kontrol/etkisizleştirme/zayıflatma puanına × (1 + 0,25 × (düşman − 1)); konsantrasyon yokken konsantrasyon büyüsüne +4; yuva
+    maliyeti × 0,5; yakın dövüşçü (`meleeMinded`: en iyi yakın dövüş silahı menzilliden ve hasar cantrip'inden az değil) menzilli partiye
+    kapanır: yürüme eşiği şimdiki puanın 1,0 katı (eski %25 yerine), tank rolünde 0 (kesin kapanır), yalnız bir düşmana bitişik yerlerde
+    ve yalnız yakın dövüş saldırısı için; tank tekilin menzilli/fırlatma saldırısına −12 (düşman bu tur yürüme menzilindeyken); yakın
+    dövüşçü olmayan tekilde (büyücü) yer değiştirirken maruziyet ağırlığı × 2 (siper).
+  - Grup: odak ateşi (hasar × eksik can oranı × 0,3; Usta'nın `odak` teriminin hafif hâli, Normal ve Kolay'da da); büyücü/iyileştirici
+    dostuna bitişik düşmana saldırıya +1,5 (koruma).
+  - **ONAY BEKLİYOR (değişmeyenler):** efsanevi eylem ve Legendary Resistance zaten her fırsatta kullanılıyor (tekilde ek kural yok);
+    "rol dağılımı" için yeni kural yok (rol her savaşçıda `roleOf`/`aiRole`'dan); kapanma yalnız parti dalında (oyuncu ve kâğıt düşman;
+    canavar bossların hareketi değişmedi); `bossProfil`, `bossFlight`, efsanevi eylem mantığı aynen.
+- **Kör Nokta Cübbesi Yüzyıllık Nöbet:** eşya `paket.s114` (114+ yüklenir), `koruma.konsantrasyonBonusu` (yeni alan; süren etki `concBonus`,
+  konsantrasyon kurtulmasına en büyüğü eklenir). ⚠ Kozmik Alev kilidi yok.
 
 ## ARAYUZ-SADE-3: Oda lobisi sadeleştirmesi (2026-11-29; yalnız arayüz, kural/kayıt sürümü, oda kaydı biçimi ve kimlikler değişmedi)
 
