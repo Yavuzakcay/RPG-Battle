@@ -2,6 +2,14 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## DUNGEONDEX-CILA: denetimin karar bekleyenleri K1–K4, K6 (2026-11-29; yalnız arayüz, kural/kayıt sürümü değişmedi)
+
+- **K1** canavar boyutu ve türü arayüz dilinde (TR tür adları: Sapkın, Hayvan, Göksel, Yapay, Ejderha, Elemental, Peri, İblis, Dev,
+  İnsansı, Canavar, Balçık, Bitki, Ölümsüz); ad İngilizce. **K2** feat kategorisi arayüz dilinde, Fighter bağlantısı "Dövüş tarzı feat'leri".
+  **K3** Göksel Uyanış alt soy listesinden çıktı, Celestial tür kartında bölüm (kimlikler değişmedi; eşlemedeki `celestial/*` kayıtları galeride).
+  **K4** kalan ≤ 5 kayıtta hepsi (`sayfaKalanEnCok`). **K6** bağlantı izi listeyi ve liste durumunu saklar. **K5** yapılmayacak.
+  Ayrıntı `harita/belgeler/DUNGEONDEX-DENETIM.md`.
+
 ## DUNGEONDEX-DUZEN: vitrin logosu, tek yedek, Invocation ve Metamagic ayrı kayıt türü (2026-11-28; yalnız arayüz ve görsel eşleme, kural/kayıt sürümü değişmedi)
 
 - **Denetim:** `harita/belgeler/DUNGEONDEX-DENETIM.md` (kategori başına tür, görsel, dil, glif, liste/gezinme, yerleşim, bağlantı; karar bekleyenler K1–K5).

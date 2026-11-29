@@ -9,7 +9,7 @@ import { t, useLang, type Lang } from '../i18n';
 import { APP_NAME } from '../app/appName';
 import notice from '../../NOTICE?raw';
 import {
-  buildDex, dexFilters, dexSearch, loadDexExtras, shownText, DEX_CATS, DEX_PAGE, DEX_SUBCLASS_EXPECTED, DEX_VISIBLE_FILTERS,
+  buildDex, dexFilters, dexSearch, loadDexExtras, shownText, dexVisibleCount, DEX_CATS, DEX_PAGE, DEX_SUBCLASS_EXPECTED, DEX_VISIBLE_FILTERS,
   type DexCat, type DexEntry, type DexExtras, type DexLink, type DexText,
 } from '../dungeondex/catalog';
 import { BookFrame, DexCover, PlateText, useCover } from '../dungeondex/book/Book';
@@ -30,6 +30,7 @@ const MAP_FILES = import.meta.glob<{ id: string; name: string; gizli?: boolean }
 
 export type DexView = { cat: DexCat | 'lisans' | null; id: string | null };
 type View = DexView;
+type Crumb = { v: View; query: string; sel: Record<string, string>; shown: number };
 
 export function Dungeondex(props: { onBack: () => void; /** Testler: hazır ek veri (yükleme atlanır). */ extras?: Omit<DexExtras, 'mapNames'>; /** Testler: başlangıç görünümü. */ initial?: DexView;
   /** Kapak (Görev DD-Kitap): verilmezse Ayarlar "Kapak animasyonu"; başlangıç görünümü verilince (testler) kapak yok. */ cover?: boolean }) {
@@ -45,7 +46,8 @@ export function Dungeondex(props: { onBack: () => void; /** Testler: hazır ek v
   const [mapNames, setMapNames] = useState<Record<string, string>>({});
   const [error, setError] = useState(false);
   const [view, setView] = useState<View>(props.initial ?? { cat: null, id: null });
-  const [trail, setTrail] = useState<View[]>([]);
+  // DUNGEONDEX-CILA K6: iz, görünümle birlikte liste durumunu (arama, süzgeç, sayfa) da saklar; Geri bağlantıyla açılan listeye ve oradan kaynağa döner.
+  const [trail, setTrail] = useState<Crumb[]>([]);
   const [query, setQuery] = useState('');
   const [sel, setSel] = useState<Record<string, string>>({});
   const [shown, setShown] = useState(DEX_PAGE);
@@ -81,14 +83,20 @@ export function Dungeondex(props: { onBack: () => void; /** Testler: hazır ek v
   const openCat = (cat: View['cat'], filter?: [string, string]) => {
     setTrail([]); setQuery(''); setSel(filter ? { [filter[0]]: filter[1] } : {}); setShown(DEX_PAGE); setView({ cat, id: null });
   };
+  const crumb = (): Crumb => ({ v: view, query, sel, shown });
   const follow = (l: DexLink) => {
-    if (l.filter) { openCat(l.cat, l.filter); return; }
-    setTrail((tr) => [...tr, view]);
+    setTrail((tr) => [...tr, crumb()]);
+    if (l.filter) { setQuery(''); setSel({ [l.filter[0]]: l.filter[1] }); setShown(DEX_PAGE); setView({ cat: l.cat, id: null }); return; }
     if (l.cat !== view.cat) { setQuery(''); setSel({}); setShown(DEX_PAGE); }
     setView({ cat: l.cat, id: l.id ?? null });
   };
+  // Listeden kayıt: bağlantıyla gelinmiş listede (iz boş değil) liste ize girer, Geri ona döner.
+  const openEntry = (id: string) => { if (trail.length && !view.id) setTrail((tr) => [...tr, crumb()]); setView({ cat: view.cat, id }); };
   const back = () => {
-    if (trail.length) { const prev = trail[trail.length - 1]!; setTrail(trail.slice(0, -1)); setView(prev); return; }
+    if (trail.length) {
+      const prev = trail[trail.length - 1]!;
+      setTrail(trail.slice(0, -1)); setQuery(prev.query); setSel(prev.sel); setShown(prev.shown); setView(prev.v); return;
+    }
     if (view.id) { setView({ ...view, id: null }); return; }
     if (view.cat) { openCat(null); return; }
     props.onBack();
@@ -98,8 +106,9 @@ export function Dungeondex(props: { onBack: () => void; /** Testler: hazır ek v
   useEffect(() => { document.querySelector('.ddk-page')?.scrollTo?.(0, 0); }, [view.cat, view.id]);
   const title = view.cat === 'lisans' ? L.license : view.cat ? L.cat[view.cat] : L.toc;
   const counts = dex ? L.cover.counts(dex.buyu.length, dex.esya.length, dex.canavar.length) : null;
+  const visible = dexVisibleCount(found.length, shown);
   const idx = entry ? found.findIndex((e) => e.id === entry.id) : -1;
-  const step = (d: number) => { const e = found[idx + d]; if (e) { setTrail([]); setView({ cat: view.cat, id: e.id }); } };
+  const step = (d: number) => { const e = found[idx + d]; if (e) setView({ cat: view.cat, id: e.id }); };
   const page = (
     <main className={`app dex${view.cat && view.cat !== 'lisans' ? ' dex-split' : ''}${entry ? ' dex-has-card' : ''}`}>
       {error && <p className="error">{L.error}</p>}
@@ -125,15 +134,15 @@ export function Dungeondex(props: { onBack: () => void; /** Testler: hazır ek v
             <p className="mute dex-count">{L.count(found.length)}</p>
             {found.length === 0 && <p className="mute">{L.empty}</p>}
             <ul className="dex-rows">
-              {found.slice(0, shown).map((e) => (
+              {found.slice(0, visible).map((e) => (
                 <li key={e.id}>
-                  <button type="button" className={`dex-row${e.id === view.id ? ' on' : ''}`} onClick={() => { setTrail([]); setView({ cat: view.cat, id: e.id }); }}>
+                  <button type="button" className={`dex-row${e.id === view.id ? ' on' : ''}`} onClick={() => openEntry(e.id)}>
                     <strong>{e.name}</strong>{e.alt && <em>{e.alt}</em>}<span>{e.header}</span>
                   </button>
                 </li>
               ))}
             </ul>
-            {found.length > shown && <button type="button" className="dex-more" onClick={() => setShown(shown + DEX_PAGE)}>{L.more(found.length - shown)}</button>}
+            {found.length > visible && <button type="button" className="dex-more" onClick={() => setShown(shown + DEX_PAGE)}>{L.more(found.length - visible)}</button>}
           </section>
           <section className="dex-card-pane">
             {entry ? <Card entry={entry} onLink={follow} /> : <p className="mute dex-pick">{L.pick}</p>}
@@ -156,7 +165,7 @@ export function Dungeondex(props: { onBack: () => void; /** Testler: hazır ek v
                   {/* CC-BY-4.0 atfı her görünümden bir dokunuşla (parşömen gezinmesinde; Geri bulunduğun yere döner). */}
                   {view.cat !== 'lisans' && (
                     <button type="button" className="dex-nav-lisans" data-testid="dex-nav-lisans" title={L.license}
-                      onClick={() => { setTrail((tr) => [...tr, view]); setView({ cat: 'lisans', id: null }); }}>{L.licenseNav}</button>
+                      onClick={() => { setTrail((tr) => [...tr, crumb()]); setView({ cat: 'lisans', id: null }); }}>{L.licenseNav}</button>
                   )}
                   {entry && (
                     <span className="ddk-nav">
@@ -217,7 +226,9 @@ function VitrineFallback(props: { entry: DexEntry; fb?: { glyph: string; label: 
   const L = t().dex;
   const lang = useLang();
   const fb = props.fb;
-  const label = fb?.label ? (lang === 'en' ? fb.label.en : fb.label.tr) : L.cat[props.entry.cat];
+  // DUNGEONDEX-CILA K2: feat kategorisi kartın başlığıyla aynı etiket (arayüz dilinde: "Dövüş tarzı" / "Fighting Style").
+  const featLabel = props.entry.cat === 'feat' ? L.featCat[props.entry.f.category ?? ''] : undefined;
+  const label = featLabel ?? (fb?.label ? (lang === 'en' ? fb.label.en : fb.label.tr) : L.cat[props.entry.cat]);
   return (
     <div className="ddk-vitrin-yedek" data-testid="dex-vitrin-yedek" role="img" aria-label={`${props.entry.name}: ${L.noPreview}`}>
       <span className="ddk-yedek-ikon" aria-hidden="true">

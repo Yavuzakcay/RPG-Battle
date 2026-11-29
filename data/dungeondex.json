@@ -1,7 +1,8 @@
 {
-  "_aciklama": "Dungeondex (yalnız arayüz; harita/belgeler/DUNGEONDEX-TASARIM.md): kategori sırası (DUNGEONDEX-DUZEN: Eldritch Invocation ve Metamagic sınıf değil, ayrı kategori), sayfa boyu, görünür süzgeç sınırı (SD3: en çok 6), beklenen alt sınıf sayısı (yüklü olan azsa 'içerik eksik' notu), büyü sınıf kodları (data/spells*.json `classes`) ve canavar CR kademeleri. Durum kimlikleri SRD durum adının küçük harfi; açıklamalar data/aciklamalar-tr.json `durum`.",
+  "_aciklama": "Dungeondex (yalnız arayüz; harita/belgeler/DUNGEONDEX-TASARIM.md): kategori sırası, sayfa boyu ve kalan eşiği (DUNGEONDEX-CILA K4: kalan kayıt bu sayıya eşit ya da azsa «Daha fazla göster» yerine hepsi gösterilir) (DUNGEONDEX-DUZEN: Eldritch Invocation ve Metamagic sınıf değil, ayrı kategori), sayfa boyu, görünür süzgeç sınırı (SD3: en çok 6), beklenen alt sınıf sayısı (yüklü olan azsa 'içerik eksik' notu), büyü sınıf kodları (data/spells*.json `classes`) ve canavar CR kademeleri. Durum kimlikleri SRD durum adının küçük harfi; açıklamalar data/aciklamalar-tr.json `durum`.",
   "kategoriler": ["buyu", "esya", "canavar", "tur", "altsoy", "sinif", "altsinif", "invocation", "metamagic", "feat", "gecmis", "durum"],
   "sayfa": 40,
+  "sayfaKalanEnCok": 5,
   "gorunurSuzgec": 6,
   "altSinifBeklenen": 120,
   "buyuSiniflari": { "Brd": "bard", "Clr": "cleric", "Drd": "druid", "Pal": "paladin", "Rgr": "ranger", "Sor": "sorcerer", "Wlk": "warlock", "Wiz": "wizard" },

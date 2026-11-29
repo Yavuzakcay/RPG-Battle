@@ -1027,7 +1027,9 @@ export const TR_EXTRA = {
     },
     contentMissing: (n: number, all: number) => `İçerik eksik: ${n}/${all} alt sınıf yüklü. Dış içerik paketi Ayarlar → Gelişmiş → Dış içerik'ten içe aktarılabilir.`,
     species: 'Tür', background: 'Geçmiş', condition: 'Durum', original: 'Özgün', houseRule: 'Ev kuralı', story: 'Hikâye',
-    women: 'yalnız kadın', men: 'yalnız erkek', lineageOf: (r: string) => `${r} alt soyu`, awakening: (lvl: number) => `Celestial Göksel Uyanış · ${lvl}. seviyeden`,
+    women: 'yalnız kadın', men: 'yalnız erkek', lineageOf: (r: string) => `${r} alt soyu`, awakening: (lvl: number) => `Celestial Göksel Uyanış · ${lvl}. seviyeden`, awakeningSec: (lvl: number) => `Göksel Uyanış (${lvl}. seviyeden)`,
+    /** DUNGEONDEX-CILA K1: canavar türü etiketi arayüz dilinde (kimlik `data/canavar-turleri.json` değeri; canavar adı İngilizce kalır). */
+    creatureType: { aberration: 'Sapkın', beast: 'Hayvan', celestial: 'Göksel', construct: 'Yapay', dragon: 'Ejderha', elemental: 'Elemental', fey: 'Peri', fiend: 'İblis', giant: 'Dev', humanoid: 'İnsansı', monstrosity: 'Canavar', ooze: 'Balçık', plant: 'Bitki', undead: 'Ölümsüz' } as Record<string, string>,
     spellsOf: (c: string) => `${c} büyüleri`, subclassesOf: (c: string) => `${c} alt sınıfları`, immuneTo: (c: string) => `Bağışık: ${c}`,
     levelShort: (n: number) => `${n}. sv`, fromLevel: (n: number) => `${n}. seviyeden`,
     /** Görev DX-S: Sınıflar kategorisi. */
@@ -1037,7 +1039,7 @@ export const TR_EXTRA = {
     weaponProf: { simple: 'Basit silahlar', martial: 'Basit ve savaş silahları', simplePlus: (props: string) => `Basit silahlar; ${props} özellikli savaş silahları` },
     skillChoice: (n: number, list: string) => `${n} seçim: ${list}`,
     castingType: { full: 'Tam büyücü', half: 'Yarı büyücü', pact: 'Pact Magic' } as Record<string, string>,
-    fightingStyles: 'Fighting Style feat\'leri',
+    fightingStyles: 'Dövüş tarzı feat\'leri',
     monsterKind: { trait: 'Özellik', action: 'Eylem', bonus: 'Bonus eylem', reaction: 'Tepki', legendary: 'Efsanevi eylem' } as Record<string, string>,
     /** Canavar teması (`data/monster-ortamlari.json` `tema`; Türkçe etiket kimliktir): TR'de etiketin kendisi. */
     monsterThemes: {

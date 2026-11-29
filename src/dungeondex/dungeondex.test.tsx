@@ -10,7 +10,7 @@ import { subclassesOf } from '../rules/classFeatures';
 import { looksEnglish } from '../data/aciklamaDil';
 import { setLang, t } from '../i18n';
 import { APP_NAME } from '../app/appName';
-import { buildDex, dexFilters, dexSearch, loadDexExtras, shownText, CONDITION_IDS, DEX_CATS, DEX_VISIBLE_FILTERS, type DexCat, type DexEntry, type DexExtras } from './catalog';
+import { buildDex, dexFilters, dexSearch, loadDexExtras, shownText, dexVisibleCount, CONDITION_IDS, DEX_CATS, DEX_VISIBLE_FILTERS, type DexCat, type DexEntry, type DexExtras } from './catalog';
 import { Dungeondex, type DexView } from '../screens/Dungeondex';
 import srdMonsters from '../../data/srd/monsters.json';
 import kadimJson from '../../data/canavarlar-kadim.json';
@@ -48,7 +48,8 @@ describe('Dungeondex kataloğu', () => {
     const armorCount = armor.filter((a) => (a as { srd?: string }).srd).length;
     expect(dex.esya).toHaveLength(items.length + weapons.length + armorCount);
     expect(dex.tur.map((e) => e.id).sort()).toEqual(races.map((r) => r.id).sort());
-    expect(dex.altsoy).toHaveLength(41);
+    // DUNGEONDEX-CILA K3: Celestial'ın 3 Göksel Uyanış seçeneği alt soy listesinden çıktı, Celestial tür kartında bölüm (41 → 38).
+    expect(dex.altsoy).toHaveLength(38);
     expect(dex.feat).toHaveLength(17);
     expect(dex.gecmis).toHaveLength(12);
     expect(dex.durum.map((e) => e.id).sort()).toEqual([...CONDITION_IDS].sort());
@@ -97,7 +98,7 @@ describe('Dungeondex kataloğu', () => {
   it('Mühür Ruhu kartı: evrim sırası, savunma satırları, eylemler ve Faz 2 notu', () => {
     const c = dex.canavar.find((e) => e.id === 'cimbombom')!;
     expect(c.header).toMatch(/CR 26/);
-    expect(c.header.toLowerCase()).toContain('fiend');
+    expect(c.header).toContain('İblis'); // DUNGEONDEX-CILA K1: tür etiketi arayüz dilinde (Fiend → İblis)
     const facts = Object.fromEntries(c.facts);
     expect(facts['Evrim']).toBe('Sv.3 · Ateş çizgisi');
     expect(facts['Hasar bağışıklığı']).toBe('ateş');
@@ -280,7 +281,7 @@ describe('DUNGEONDEX-DUZEN: vitrin logosu, tek yedek, EN rol satırı', () => {
     expect(n).toBeGreaterThan(100);
     const dl = fallbackOf(dexRecord('buyu', 'dancing-lights')!);
     expect(dl).toMatchObject({ glifAd: 'illusion', label: { tr: 'Illusion', en: 'Illusion' } });
-  });
+  }, 30000); // galeri parçasının ilk içe aktarımı paralel koşuda 5 sn'yi aşabiliyor
   it('alt sınıf başlığındaki rol arayüz dilinde', () => {
     setLang('en');
     try {
@@ -290,6 +291,47 @@ describe('DUNGEONDEX-DUZEN: vitrin logosu, tek yedek, EN rol satırı', () => {
         if (s.role?.en) expect(e.header, s.id).toBe(`${c.name} · ${s.role.en}`);
       }
     } finally { setLang('tr'); dex = buildDex({ ...extras, mapNames: {} }); }
+  });
+});
+
+describe('DUNGEONDEX-CILA: K1 canavar türü, K2 feat etiketi, K3 Göksel Uyanış, K4 sayfa eşiği', () => {
+  it('K1: canavar başlığında boyut ve tür arayüz dilinde; ad İngilizce', () => {
+    const g = () => dex.canavar.find((e) => e.id === 'bandit')!;
+    expect(g().header).toBe('Orta İnsansı · CR 1/8');
+    expect(g().name).toBe('Bandit');
+    expect(dexFilters('canavar', dex.canavar).find((f) => f.key === 'type')!.options.some((o) => o.label === 'Ejderha')).toBe(true);
+    setLang('en');
+    try {
+      dex = buildDex({ ...extras, mapNames: {} });
+      expect(g().header).toBe('Medium Humanoid · CR 1/8');
+      for (const e of dex.canavar) expect(e.header, e.id).not.toMatch(/[ğüşıöçĞÜŞİÖÇ]/);
+    } finally { setLang('tr'); dex = buildDex({ ...extras, mapNames: {} }); }
+    for (const e of dex.canavar) expect(e.header, e.id).not.toMatch(/\b(Humanoid|Beast|Dragon|Fiend|Undead|Monstrosity)\b/);
+  });
+  it('K2: Fighter bağlantısı ve feat kategorileri arayüz dilinde', () => {
+    const link = () => dex.sinif.find((e) => e.id === 'fighter')!.links.find((l) => l.cat === 'feat' && l.filter?.[1] === 'Fighting Style')!;
+    expect(link().label).toBe("Dövüş tarzı feat'leri");
+    expect(new Set(dex.feat.map((e) => e.header))).toEqual(new Set(['Köken', 'Genel', 'Dövüş tarzı', 'Destansı lütuf']));
+    setLang('en');
+    try { dex = buildDex({ ...extras, mapNames: {} }); expect(link().label).toBe('Fighting Style feats'); }
+    finally { setLang('tr'); dex = buildDex({ ...extras, mapNames: {} }); }
+  });
+  it('K3: Göksel Uyanış Celestial tür kartında bölüm, alt soy listesinde yok', () => {
+    expect(dex.altsoy.some((e) => e.id.startsWith('celestial/'))).toBe(false);
+    const c = dex.tur.find((e) => e.id === 'celestial')!;
+    expect(c.links.some((l) => l.cat === 'altsoy')).toBe(false);
+    const sec = c.sections.find((x) => x.title.startsWith('Göksel Uyanış'))!;
+    expect(sec.rows).toHaveLength(3);
+    for (const r of sec.rows) expect(r.text?.tr, r.name).toBeTruthy();
+    const m = html({ cat: 'tur', id: 'celestial' });
+    expect(m).toContain('Göksel Uyanış (3. seviyeden)');
+  });
+  it('K4: kalan ≤ 5 ise hepsi, > 5 ise sayfa', () => {
+    expect(dexVisibleCount(41, 40)).toBe(41);
+    expect(dexVisibleCount(45, 40)).toBe(45);
+    expect(dexVisibleCount(46, 40)).toBe(40);
+    expect(dexVisibleCount(10, 40)).toBe(10);
+    expect(html({ cat: 'buyu', id: null })).toContain('dex-more');
   });
 });
 

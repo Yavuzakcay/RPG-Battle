@@ -25,6 +25,8 @@ import celestial from '../../data/celestial.json';
 export type DexCat = 'buyu' | 'esya' | 'canavar' | 'tur' | 'altsoy' | 'sinif' | 'altsinif' | 'invocation' | 'metamagic' | 'feat' | 'gecmis' | 'durum';
 export const DEX_CATS = cfg.kategoriler as DexCat[];
 export const DEX_PAGE = cfg.sayfa;
+/** DUNGEONDEX-CILA K4: listede gösterilecek kayıt sayısı; kalan `sayfaKalanEnCok` ya da azsa hepsi ("Daha fazla göster (1 kaldı)" olmaz). */
+export const dexVisibleCount = (total: number, shown: number): number => (total - shown <= cfg.sayfaKalanEnCok ? total : shown);
 export const DEX_VISIBLE_FILTERS = cfg.gorunurSuzgec;
 export const DEX_SUBCLASS_EXPECTED = cfg.altSinifBeklenen;
 export const CONDITION_IDS = cfg.durumlar.map((d) => d.id);
@@ -195,6 +197,7 @@ function muhurCard(m: Monster, x: DexExtras, condName: (id: string) => string, l
 export function buildDex(x: DexExtras): Record<DexCat, DexEntry[]> {
   const L = t().dex;
   const en = (kind: string, id: string): string | undefined => x.en[kind]?.[id];
+  const typeName = (type: string): string => L.creatureType[type.toLowerCase()] ?? cap(type);
   const condName = (id: string) => cfg.durumlar.find((d) => d.id === id)?.ad ?? cap(id);
   const condText = new Map(CONDITION_IDS.map((id) => [id, fold(condName(id))]));
   const spellsByName = new Map(spells.map((s) => [spellKey(s.name), s]));
@@ -295,8 +298,9 @@ export function buildDex(x: DexExtras): Record<DexCat, DexEntry[]> {
     const speed = !kat ? speed0 : [speed0, ...(m.fly ? [`${L.speedKind.fly} ${L.ft(m.fly)}`] : []), ...(m.swim ? [`${L.speedKind.swim} ${L.ft(m.swim)}`] : []),
       ...(srd?.tirmanma ? [`${L.speedKind.climb} ${L.ft(srd.tirmanma)}`] : []), ...(srd?.suzulme ? [L.speedKind.hover] : [])].join(' · ');
     return {
-      cat: 'canavar', id: m.id, name: m.name, header: `${size} ${cap(type)} · CR ${m.cr}`,
-      summary: { ui: L.monsterSummary(size, cap(type), m.cr, m.ac, m.hp) },
+      // DUNGEONDEX-CILA K1: boyut ve tür etiketi arayüz dilinde ("Orta İnsansı" / "Medium Humanoid"); canavar adı İngilizce.
+      cat: 'canavar', id: m.id, name: m.name, header: `${size} ${typeName(type)} · CR ${m.cr}`,
+      summary: { ui: L.monsterSummary(size, typeName(type), m.cr, m.ac, m.hp) },
       facts: [
         ...(srd?.alignment ? [[L.fact.alignment, srd.alignment] as [string, string]] : []),
         [L.fact.ac, String(m.ac)], [L.fact.hp, String(m.hp)], [L.fact.speed, speed],
@@ -336,21 +340,26 @@ export function buildDex(x: DexExtras): Record<DexCat, DexEntry[]> {
     const rows: DexRow[] = isCel
       ? cel.ozellikler.map((o) => ({ name: o.en, text: { tr: o.metin.tr, en: en('tur', `celestial/${o.id}`) ?? o.metin.en } }))
       : (sp?.traits ?? []).map((tr) => ({ name: tr.name, text: { tr: trAciklama('tur', `${r.id}/${tr.id}`), en: en('tur', `${r.id}/${tr.id}`) } }));
-    const lineages = isCel ? Object.entries(cel.awakening.secenekler).map(([id, o]) => ({ id: `celestial/${id}`, name: o.en }))
-      : (r.lineages ?? []).map((l) => ({ id: `${r.id}/${l.id}`, name: l.name }));
+    const lineages = (r.lineages ?? []).map((l) => ({ id: `${r.id}/${l.id}`, name: l.name }));
+    // DUNGEONDEX-CILA K3: Celestial'ın soyu yok; Göksel Uyanış seçenekleri alt soy listesinde değil, tür kartında bölüm (eksisi metnin sonunda).
+    const awakening: DexRow[] = isCel ? Object.values(cel.awakening.secenekler).map((o) => {
+      const with_ = (m: string, d: string | undefined) => (d ? `${m} ${L.sec.debuff}: ${d}` : m);
+      return { name: o.en, ...(getLang() === 'tr' && o.tr !== o.en ? { tag: o.tr } : {}),
+        text: { tr: with_(o.metin.tr, o.debuff?.tr), en: o.metin.en && (!o.debuff || o.debuff.en) ? with_(o.metin.en, o.debuff?.en) : undefined } };
+    }) : [];
     return {
       cat: 'tur', id: r.id, name: r.name, header: L.species,
       desc: isCel ? { tr: cel.hikaye.tr, en: cel.hikaye.en } : undefined,
       facts: [[L.fact.size, (r.sizes ?? []).map((s) => L.size[s] ?? s).join(' / ')], [L.fact.speed, L.ft(r.speed)],
         ...(r.darkvision ? [[L.fact.darkvision, L.ft(r.darkvision)] as [string, string]] : []),
         ...(r.resistances?.length ? [[L.fact.resist, r.resistances.join(', ')] as [string, string]] : [])],
-      sections: [{ title: L.sec.traits, rows }],
+      sections: [{ title: L.sec.traits, rows }, ...(awakening.length ? [{ title: L.awakeningSec(cel.awakening.minLevel), rows: awakening }] : [])],
       links: lineages.map((l): DexLink => ({ cat: 'altsoy', id: l.id, label: l.name })),
       tags: isCel ? [L.story] : [], f: {}, sort: r.name,
     };
   });
 
-  // Alt soylar (38 tür soyu + 3 Celestial Göksel Uyanış).
+  // Alt soylar (38 tür soyu; Celestial Göksel Uyanış DUNGEONDEX-CILA K3'ten beri Celestial tür kartında).
   const soyMetin = (altSoyMetin as unknown as { soylar: Record<string, { buff?: Array<{ tr: string; en?: string }>; debuff?: Array<{ tr: string; en?: string }> }> }).soylar;
   const altsoy: DexEntry[] = [
     ...races.flatMap((r) => (r.lineages ?? []).map((l): DexEntry => {
@@ -367,12 +376,6 @@ export function buildDex(x: DexExtras): Record<DexCat, DexEntry[]> {
         ],
         links: [{ cat: 'tur', id: r.id, label: r.name }], tags: lx.durum ? [L.status[lx.durum] ?? lx.durum] : [], f: { species: r.id }, sort: `${r.name}${l.name}`,
       };
-    })),
-    ...Object.entries(cel.awakening.secenekler).map(([id, o]): DexEntry => ({
-      cat: 'altsoy', id: `celestial/${id}`, name: o.en, alt: o.tr, header: L.awakening(cel.awakening.minLevel),
-      desc: { tr: o.metin.tr, en: o.metin.en },
-      facts: [], sections: o.debuff ? [{ title: L.sec.debuff, rows: [{ name: '−', text: { tr: o.debuff.tr, en: o.debuff.en } }] }] : [],
-      links: [{ cat: 'tur', id: 'celestial', label: 'Celestial' }], tags: [], f: { species: 'celestial' }, sort: `Celestial${o.en}`,
     })),
   ];
 
@@ -456,7 +459,7 @@ export function dexFilters(cat: DexCat, list: DexEntry[]): DexFilter[] {
   const num = (a: string, b: string) => Number(a) - Number(b);
   const out: DexFilter[] = [];
   if (cat === 'buyu') out.push(mk('level', L.filter.level, (v) => (v === '0' ? L.cantrip : L.level(Number(v))), num), mk('school', L.filter.school, (v) => v), mk('cls', L.filter.cls, className));
-  if (cat === 'canavar') out.push(mk('cr', L.filter.cr, (v) => `CR ${v}`, (a, b) => cfg.crKademeleri.findIndex((k) => k.id === a) - cfg.crKademeleri.findIndex((k) => k.id === b)), mk('type', L.filter.type, cap));
+  if (cat === 'canavar') out.push(mk('cr', L.filter.cr, (v) => `CR ${v}`, (a, b) => cfg.crKademeleri.findIndex((k) => k.id === a) - cfg.crKademeleri.findIndex((k) => k.id === b)), mk('type', L.filter.type, (v) => L.creatureType[v.toLowerCase()] ?? cap(v)));
   if (cat === 'esya') out.push(mk('kind', L.filter.kind, (v) => L.itemKind[v] ?? v));
   if (cat === 'altsinif') out.push(mk('cls', L.filter.cls, className));
   if (cat === 'altsoy') out.push(mk('species', L.filter.species, (v) => races.find((r) => r.id === v)?.name ?? v));

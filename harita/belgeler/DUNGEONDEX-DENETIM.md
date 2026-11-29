@@ -19,7 +19,7 @@ Etiketler: **Düzeltildi** · **Karar gerekiyor** · **Kapsam dışı** · **Sor
 | Alt soylar | 41 | 38 tür soyu + 3 Celestial Göksel Uyanış seçeneği | 3 (Göksel Uyanış soy değil, 3. seviye seçimi) | Karar gerekiyor (K3) |
 | **Sınıflar** | **50** | **12 sınıf + 28 Eldritch Invocation + 10 Metamagic** | **38** | **Düzeltildi** (B): Invocation ve Metamagic ayrı kayıt türü; Sınıflar 12 |
 | Alt sınıflar | 12 (yerelde 120) | alt sınıf | 0 | Sorun yok |
-| Feat'ler | 17 | Origin 4, General 9, Fighting Style 2, Epic Boon 2 | 0 (SRD 5.2.1'de dördü de feat) | Sorun yok |
+| Feat'ler | 17 | Origin 4, General 2, Fighting Style 4, Epic Boon 7 | 0 (SRD 5.2.1'de dördü de feat) | Sorun yok |
 | Geçmişler | 12 | geçmiş | 0 | Sorun yok |
 | Durumlar | 15 | durum | 0 | Sorun yok |
 | Hasar türü | — | kategori yok | — | Kapsam dışı (yalnız glif ve kart satırlarında; ayrı kategori yeni içerik) |
@@ -88,14 +88,18 @@ Büyü 339/339 (okul + Concentration/Ritual), eşya 175/449 (Attunement/Cursed),
 
 Kimlikli bağlantılar (büyü → durum, canavar → büyü/durum, tür ↔ alt soy, feat ↔ geçmiş, Invocation → ön şart, Invocation/Metamagic → sınıf) ve süzgeçli bağlantılar (sınıf → alt sınıflar/büyüler/Fighting Style/Epic Boon/Invocation/Metamagic): TR ve EN'de 0 ölü bağlantı. B'den sonra Warlock → Invocation'lar ve Sorcerer → Metamagic yeni kategoriye gider (test). Sorun yok.
 
-## Karar bekleyenler
+## Karar bekleyenler → kararlar (DUNGEONDEX-CILA, 2026-11-29)
 
-- **K1 Canavar başlığında boyut dili.** Bugün boyut çevrili, tür SRD adı ("Orta Humanoid"). Seçenekler: (a) olduğu gibi; (b) ikisi de İngilizce ("Medium Humanoid", SD4 ad kuralına yakın); (c) ikisi de Türkçe ("Orta insansı"; tür adları için yeni tablo).
-- **K2 Feat kategori adları.** Süzgeç ve başlık "Köken / Genel / Dövüş tarzı / Destansı lütuf"; Fighter bağlantısı "Fighting Style feat'leri", eşleme yedek etiketi "Fighting Style / Epic Boon". Seçenekler: (a) kategori adları İngilizce kalır (Origin, General, Fighting Style, Epic Boon; SD4 feat adları gibi); (b) her yerde Türkçe ("Dövüş tarzı feat'leri").
-- **K3 Celestial Göksel Uyanış alt soylar listesinde.** Celestial'ın soyu yok; üç Uyanış seçeneği "Alt soylar"da "Celestial Göksel Uyanış · 3. seviyeden" başlığıyla. Seçenekler: (a) olduğu gibi (oluşturucuda da soy adımında); (b) yalnız Celestial tür kartında satır, alt soy listesinden çıkar; (c) "Alt soylar" adını "Alt soylar ve uyanışlar" yap.
-- **K4 Alt soy sayfa boyu.** 41 kayıtta "Daha fazla göster (1 kaldı)". Seçenek: sayfa boyunu kategori başına veriye almak (`data/dungeondex.json`) ya da olduğu gibi.
-- **K6 Bağlantı izi listede sıfırlanıyor.** Warlock → "Invocation'lar" → listeden bir kayıt → Geri, Geri: Warlock'a değil İçindekiler'e döner (listeden kayıt seçmek izi sıfırlar; önceden de böyleydi). Seçenekler: (a) olduğu gibi; (b) bağlantıyla açılan listede iz korunur.
-- **K5 Kayda özel görsel.** 179 görselsiz kayıt tek yedekle gösteriliyor; feat/geçmiş/Invocation/Metamagic için kategori resmi (ortak glif seti genişletmesi) ayrı görsel görevi.
+| | Karar | Durum |
+|---|---|---|
+| K1 | Canavar başlığında boyut ve tür arayüz dilinde ("Orta İnsansı · CR 1/8" / "Medium Humanoid · CR 1/8"), canavar adı İngilizce; tür süzgeci ve özet satırı da (tablo `dex.creatureType`, kimlik `data/canavar-turleri.json` değeri) | **Düzeltildi** |
+| K2 | Feat kategori etiketleri arayüz dilinde (başlık ve süzgeç zaten öyleydi); Fighter bağlantısı TR "Dövüş tarzı feat'leri", EN "Fighting Style feats"; görselsiz feat vitrini de kartın kategori etiketini yazar | **Düzeltildi** |
+| K3 | Göksel Uyanış'ın 3 seçeneği "Alt soylar"dan çıktı (41 → 38); Celestial tür kartında "Göksel Uyanış (3. seviyeden)" bölümü (ad İngilizce, TR'de Türkçe ad çipi, metin + Eksi) | **Düzeltildi** |
+| K4 | "Daha fazla göster" yalnız kalan > 5 iken; kalan ≤ 5 ise hepsi (`data/dungeondex.json` `sayfaKalanEnCok`, `dexVisibleCount`) | **Düzeltildi** |
+| K5 | Kayda özel görsel | Yapılmayacak (kullanıcı kararı) |
+| K6 | Bağlantıyla açılan listeden kayıt açınca Geri o listeye, sonra bağlantının kaynağına döner; iz liste durumunu (arama, süzgeç, sayfa) da saklar; önceki/sonraki iz bozmaz. Tarayıcıda: Warlock → Invocation'lar → Devil's Sight → › → Geri = Invocation'lar → Geri = Warlock; Fighter → Dövüş tarzı feat'leri → kayıt → Geri ×2 = Fighter | **Düzeltildi** |
+
+Eşleme (`data/dungeondex-gorsel-esleme.json`) yeniden üretilmedi: `altsoy`'daki 3 `celestial/*` kaydı galeride kalır (Dungeondex'te kayıt yok, test yalnız Dungeondex kayıtlarının eşlemede olmasını ister).
 
 ## Bölme (15 dosya sınırı)
 
