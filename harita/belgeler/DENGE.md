@@ -2,6 +2,12 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: BOSS-AYAR-2 (2026-11-29, kural sürümü 114) — Mora ve Tarvok ayarı (yalnız veri)
+
+Mora: 2 Iron Golem eşlikçi, Faz 2 10d10, efsanevi 4, CON +2. Tarvok: Faz 2 2d10, ek efsanevi 0. `boss-hedef`, Normal, 100 tohum
+(Çöl / Mağara): Mora 14 %3/%6, **16 %11/%14** (hedef %20), 18 %68/%75; Tarvok 10 %17/%16, **12 %24/%35** (hedef %30 ✓), 14 %59/%70.
+Uçlar ±10 bandında değil (parti seviyesi eğimi). Bulutta `icerik/` yok (paket alt sınıfları özelliksiz). Ayrıntı `DENGE-YZ114-HEDEF.md`.
+
 ## Not: BOSS-HEDEF-PARTI-OLCUM (2026-11-29, kural sürümü 114) — Mora ve Tarvok dengi 4 kişilik partiye karşı (yalnız ölçüm, ayar yok)
 
 Parti `boss-hedef` (Fighter, Cleric, Wizard, Rogue; 10–12 ve 14–16. seviye), Normal, 100 tohum, Çöl + Mağara. Ayrıntı, parti bileşimi ve

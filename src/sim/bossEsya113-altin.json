@@ -1,6 +1,6 @@
 {
-  "_not": "BOSS-ESYA-KANCA öncesi ağaç (7e326806): kural sürümü 112, tohum 7, 3 tur; src/sim/bossEsya113Regresyon.test.ts bossSignature.",
+  "_not": "BOSS-ESYA-KANCA öncesi ağaç (7e326806): kural sürümü 112, tohum 7, 3 tur; src/sim/bossEsya113Regresyon.test.ts bossSignature. BOSS-AYAR-2 (2026-11-29): Mora ve Tarvok kâğıdı değişti; imzaları aynı ağaçta yeni kâğıtla (113 YZ alanları çıkarılmış: o ağaç onları tanımaz, imza da süzer) yeniden üretildi (hex aynı çıktı).",
   "hex": "74cdff47",
-  "mora": "9abb94e0",
-  "tarvok": "74c63b55"
+  "mora": "bb89d2e6",
+  "tarvok": "87d8746e"
 }

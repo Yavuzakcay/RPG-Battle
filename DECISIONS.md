@@ -2,6 +2,28 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## BOSS-AYAR-2: Mora ve Tarvok dengi 4 kişilik partiye göre ayarlandı (2026-11-29; kural sürümü 114 aynı, yalnız veri)
+
+- **Hedef (kullanıcı):** 4 kişilik büyülü eşyasız `boss-hedef` partisi, Normal, 114, Çöl + Mağara, 100 tohum. Tarvok 12. seviyede %30 parti
+  kazanımı (10 ve 14'te ±10), Mora 16. seviyede %20 (14 ve 18'de ±10). Hex'e dokunulmadı. Ölçüm ve tur ayrıntısı `harita/belgeler/DENGE-YZ114-HEDEF.md`.
+- **Mora:** eşlikçi 2 Iron Golem (`data/sim-boss.json` `normal`; Kolay listesi aynı, eşlikçisiz), Faz 2 geçici canı 6d10 → 10d10, efsanevi eylem
+  3 → 4, 12. seviye (Wizard) ASI WIS +2 → CON +2 (can 145 → 165). LR 3, sınıf dağılımı (Wizard 14 / Sorcerer 3 / Warlock 3) ve büyüler aynı.
+  Gerekçe: Mora eşliksizken dengi partiye karşı 4–6 turda düşüyordu; sorun dayanıklılık ve ön hat yokluğu. 3 Stone Golem haritalar arasında
+  30 puan fark verdi (Çöl %63 / Mağara %33), 2 Iron Golem iki haritada tutarlı.
+- **Tarvok:** Faz 2 geçici canı 5d10 → 2d10, Faz 2 ek efsanevi eylem 1 → 0. Build, LR 3, efsanevi 3 aynı.
+- **Tutmayan:** Mora 16 ≈ %12,5 (hedef %20); uçlar bandın dışında (Mora 14 %3–6, 18 %68–75; Tarvok 10 %16–17, 14 %59–70). Neden: tek sabit
+  boss kâğıdı, parti seviyesi 2 artınca parti kazanımı 50–60 puan oynuyor (13. seviyede 7., 17. seviyede 9. seviye büyüler). ±10 bant için
+  parti seviyesine göre eşlikçi/Faz 2/LR değişen karşılaşma listesi gerekir (veri şeması + sim aracı; bu görevin dışında, öneri).
+- **Bulut sınırı:** bulutta `icerik/` yok; boss'ların paket alt sınıfları (Aldatma Öğretisi, Ceren Ürperten, Hortlak, Heybet Yolu, Pehlivan) özelliksiz
+  ölçüldü. Yerelde (`icerik/` ile) boss'lar daha güçlü olabilir; yerelde yeniden ölçülmeli.
+- **Mora'nın eşlikçisi yalnız sim listesinde:** Serüven/sefer verisinde Mora düğümü yok (`kagit:mora` yalnız `data/sim-boss.json`); boss bir düğüme
+  konunca 2 Iron Golem orada da yazılmalı.
+- **Altınlar:** `src/sim/bossEsya113-altin.json` (112) ve `src/sim/yz114-altin.json` (113) Mora ve Tarvok imzaları, kendi eski ağaçlarında
+  (7e326806, 705961be) yeni kâğıtla yeniden üretildi (Hex aynı çıktı: yöntem sağlaması). 7e326806 profildeki 113 YZ alanlarını
+  (`rol`, `kaynak`, `esyaOnceligi`) tanımadığı için profili reddeder; o ağaca bu alanlar çıkarılmış kâğıt verildi (test imzası da onları süzer).
+- **Parti:** `boss-hedef` 13, 17, 18. seviyeleri eklendi (Wizard 13 Delayed Blast Fireball, 17 Meteor Swarm, 18 Power Word Stun; Cleric 13
+  Fire Storm, 17 Mass Heal, 18 Earthquake); `sim:boss --seviye` aynı.
+
 ## YZ-DUZELT: yapay zekâ kararı, iki taraf (2026-11-29; kural sürümü 114, kayıt sürümü 30 değişmedi)
 
 - **Sürüm 114** tek sabit `src/battle/yz114Surum.ts`; yardımcılar `src/battle/yz114.ts`; parametreler `data/yapay-zeka.json` `yz114`.
