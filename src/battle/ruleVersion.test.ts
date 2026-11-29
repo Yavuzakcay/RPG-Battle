@@ -8,7 +8,7 @@ import { execute, replay, startBattle } from './index';
 import type { AttackOption, BattleEvent, BattleState, Combatant } from './index';
 import { GM, P1, mk, scripted, sword } from './fixtures';
 import { CURRENT_RULES, fearSources, frightenedNow, ruleVersion } from './ruleVersion';
-import { HEROIC112_VERSION } from './heroic112Surum';
+import { latestVersionConstant } from './surumEnSon';
 import { SAKATLIK_VERSION } from './sakatlikSurum';
 import type { Offset } from '../rules/hex';
 
@@ -41,9 +41,8 @@ const scared = (s: BattleState): BattleState => {
 
 describe('kural sürümü', () => {
   it('yeni savaş güncel sürümle başlar (başlangıç durumunda kuralSurumu); alanı olmayan eski kayıt 1', () => {
-    // Entegrasyon 2026-11-28: sayı sabit yazılmaz (her yeni sürümde çakışıyordu); güncel sürüm en son sürüm sabitidir
-    // (HEROIC-INSPIRATION-TAM 112; SAKATLIK-S1 111'in üstünde).
-    expect(CURRENT_RULES).toBe(HEROIC112_VERSION);
+    // Entegrasyon 2026-11-28 / SURUM-SABIT-TEST: sayı sabit yazılmaz; güncel sürüm en son sürüm sabitidir (`surumEnSon.ts`).
+    expect(CURRENT_RULES).toBe(latestVersionConstant());
     expect(CURRENT_RULES).toBeGreaterThan(SAKATLIK_VERSION);
     const s = field({ A: o(3, 3), B: o(4, 3) });
     expect(s.kuralSurumu).toBe(CURRENT_RULES);

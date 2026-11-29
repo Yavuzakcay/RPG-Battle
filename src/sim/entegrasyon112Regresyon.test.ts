@@ -11,6 +11,7 @@ import { CURRENT_RULES } from '../battle/ruleVersion';
 import { SAKATLIK_VERSION } from '../battle/sakatlikSurum';
 import { HEROIC112_VERSION } from '../battle/heroic112Surum';
 import { KATALOG110_VERSION } from '../battle/katalog110Surum';
+import { latestVersionConstant } from '../battle/surumEnSon';
 
 declare const process: { env: Record<string, string | undefined> };
 const SEEDS = Number(process.env.ENTEGRASYON_TOHUM ?? 3);
@@ -19,10 +20,12 @@ const A = altin as unknown as { savaslar: Record<string, string>; imza: Record<s
 afterEach(() => setDefaultRuleVersion(CURRENT_RULES));
 
 describe('Entegrasyon: 110 = 111 = 112 (ev kuralları kapalı)', () => {
-  it('sürüm sırası: 110 < SAKATLIK 111 < HEROIC 112 = güncel', () => {
+  it('sürüm sırası: 110 < SAKATLIK 111 < HEROIC 112 ≤ güncel', () => {
     expect(SAKATLIK_VERSION).toBe(KATALOG110_VERSION + 1);
     expect(HEROIC112_VERSION).toBe(SAKATLIK_VERSION + 1);
-    expect(CURRENT_RULES).toBe(HEROIC112_VERSION);
+    // SURUM-SABIT-TEST: güncel sürüm 112'ye sabit değil; 112 güncel sürümde ya da altında kalır.
+    expect(CURRENT_RULES).toBeGreaterThanOrEqual(HEROIC112_VERSION);
+    expect(CURRENT_RULES).toBe(latestVersionConstant());
   });
   it('sürüm 112: tek sınıflı savaşçılar altınla aynı kurulur', () => {
     setDefaultRuleVersion(HEROIC112_VERSION);
