@@ -65,6 +65,9 @@ Bu örnekte kayıttaki `"cr": "18"` profildeki `"20"`'yi ezer.
    - Kayıtlı karakter olarak kalacaksa: Game Master "Karakter düşmanlar" grubundan seçer.
    - Serüven/sefer düşmanı olacaksa: `data/kagit-dusmanlar.json` `kagitlar.<kimlik>` altına `{ "sheet": …, "cr"?: … }`;
      düğümün düşman listesine `"kagit:<kimlik>": 1`.
+   - İsteğe bağlı `olusturucu: { method, rolled, classSkills, otherSkills }` (Görev BOSS-KARAKTER-VERI): oluşturucu kaydının geri
+     kalanı; motor okumaz, `src/app/bossKarakter.test.ts` kâğıdı yerel `icerik/` varken `characterIssues` ile denetler. Örnek kayıtlar:
+     `mora`, `tarvok`, `hex` (`harita/belgeler/BOSS-KARAKTER-VERI.md`).
    - Alt sınıf dış paketteyse (`icerik/`), paketi olmayan cihazda alt sınıf özellikleri yok ("içerik eksik").
 2. **Profil:** `sheet.bossProfili` (yukarıdaki alanlar). Her alan isteğe bağlı; yalnız `cr` verilirse yalnız XP değişir.
    - Efsanevi eylem değerleri (`bonus`, `dc`, `dice`) elle yazılır; kâğıdın istatistiğinden türetilmez.

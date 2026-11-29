@@ -1,4 +1,756 @@
 {
-  "aciklama": "Görev DUSMAN-KAGIT-1: Serüven ve sefer düşman listelerinin `kagit:<kimlik>` anahtarıyla başvurduğu karakter kâğıtları (CharacterSheet). Kod hiçbir kimliği bilmez; boss ve rakip parti kâğıtları buraya veri olarak eklenir. Kayıt: { \"sheet\": CharacterSheet (isteğe bağlı `bossProfili` dahil; şema harita/belgeler/BOSS-PROFIL-SEMA.md), \"cr\"?: \"<CR>\" } (kayıttaki cr profildekini ezer; ikisi de yoksa tahmin).",
-  "kagitlar": {}
+  "aciklama": "Görev DUSMAN-KAGIT-1: Serüven ve sefer düşman listelerinin `kagit:<kimlik>` anahtarıyla başvurduğu karakter kâğıtları (CharacterSheet). Kod hiçbir kimliği bilmez; boss ve rakip parti kâğıtları buraya veri olarak eklenir. Kayıt: { \"sheet\": CharacterSheet (isteğe bağlı `bossProfili` dahil; şema harita/belgeler/BOSS-PROFIL-SEMA.md), \"cr\"?: \"<CR>\" } (kayıttaki cr profildekini ezer; ikisi de yoksa tahmin). Görev BOSS-KARAKTER-VERI: isteğe bağlı `olusturucu` ({ method, rolled, classSkills, otherSkills }) kâğıdın oluşturucu kaydının geri kalanıdır (veri testi oluşturucu kurallarıyla denetler; motor okumaz). Üç ana boss (mora, tarvok, hex) ve onay listesi harita/belgeler/BOSS-KARAKTER-VERI.md.",
+  "kagitlar": {
+    "mora": {
+      "olusturucu": {
+        "method": "roll",
+        "rolled": [
+          18,
+          15,
+          14,
+          14,
+          14,
+          8
+        ],
+        "classSkills": [
+          "investigation",
+          "insight"
+        ],
+        "otherSkills": [
+          "arcana",
+          "history",
+          "perception"
+        ]
+      },
+      "sheet": {
+        "name": "Al-İha Mora",
+        "raceId": "elf",
+        "lineageId": "drow",
+        "lineageAbility": "int",
+        "gender": "erkek",
+        "classId": "wizard",
+        "subclassId": "aldatma-ogretisi",
+        "level": 20,
+        "classes": [
+          {
+            "classId": "wizard",
+            "level": 14,
+            "subclassId": "aldatma-ogretisi"
+          },
+          {
+            "classId": "sorcerer",
+            "level": 3,
+            "subclassId": "ceren-urperten"
+          },
+          {
+            "classId": "warlock",
+            "level": 3,
+            "subclassId": "hortlak"
+          }
+        ],
+        "baseScores": {
+          "str": 8,
+          "dex": 14,
+          "con": 15,
+          "int": 14,
+          "wis": 14,
+          "cha": 18
+        },
+        "backgroundId": "sage",
+        "backgroundBonuses": {
+          "int": 2,
+          "con": 1
+        },
+        "armorName": "Zırhsız",
+        "shield": false,
+        "itemNames": [
+          "Abandoned Phylactery Pendulum",
+          "Robe of the Blindspot"
+        ],
+        "weapons": [
+          {
+            "name": "Quarterstaff"
+          }
+        ],
+        "silahBagi": {
+          "Abandoned Phylactery Pendulum": "Quarterstaff"
+        },
+        "skills": [
+          "arcana",
+          "history",
+          "perception",
+          "investigation",
+          "insight"
+        ],
+        "advancements": [
+          {
+            "level": 4,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "int": 2
+            },
+            "classId": "wizard"
+          },
+          {
+            "level": 8,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "int": 2
+            },
+            "classId": "wizard"
+          },
+          {
+            "level": 12,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "wis": 2
+            },
+            "classId": "wizard"
+          }
+        ],
+        "spellNames": [
+          "Fire Bolt",
+          "Ray of Frost",
+          "Shocking Grasp",
+          "Chill Touch",
+          "Minor Illusion",
+          "Shield",
+          "Magic Missile",
+          "Misty Step",
+          "Hold Person",
+          "Mind Spike",
+          "Mirror Image",
+          "Counterspell",
+          "Fear",
+          "Hypnotic Pattern",
+          "Dispel Magic",
+          "Phantasmal Killer",
+          "Greater Invisibility",
+          "Confusion",
+          "Hold Monster",
+          "Dominate Person",
+          "Eyebite",
+          "Mass Suggestion",
+          "Forcecage",
+          "Sorcerous Burst",
+          "Poison Spray",
+          "Mage Hand",
+          "Message",
+          "Chromatic Orb",
+          "Charm Person",
+          "Color Spray",
+          "Suggestion",
+          "Phantasmal Force",
+          "Blindness/Deafness",
+          "Eldritch Blast",
+          "True Strike",
+          "Hex",
+          "Bane",
+          "Darkness",
+          "Hellish Rebuke"
+        ],
+        "spellbook": [
+          "Shield",
+          "Magic Missile",
+          "Misty Step",
+          "Hold Person",
+          "Mind Spike",
+          "Mirror Image",
+          "Counterspell",
+          "Fear",
+          "Hypnotic Pattern",
+          "Dispel Magic",
+          "Phantasmal Killer",
+          "Greater Invisibility",
+          "Confusion",
+          "Hold Monster",
+          "Dominate Person",
+          "Eyebite",
+          "Mass Suggestion",
+          "Forcecage",
+          "Detect Magic",
+          "Sleep",
+          "Charm Person",
+          "Invisibility",
+          "Suggestion",
+          "Phantasmal Force",
+          "Fly",
+          "Major Image",
+          "Dimension Door",
+          "Banishment",
+          "Mislead",
+          "Disintegrate",
+          "Plane Shift",
+          "Finger of Death"
+        ],
+        "invocations": [
+          "eldritch-mind",
+          "repelling-blast:Eldritch Blast",
+          "agonizing-blast:Eldritch Blast"
+        ],
+        "metamagic": [
+          "subtle",
+          "heightened"
+        ],
+        "magicInitiate": {
+          "wizard": {
+            "cantrips": [
+              "Acid Splash",
+              "Dancing Lights"
+            ],
+            "spell": "Hideous Laughter",
+            "ability": "int"
+          }
+        },
+        "spellClass": {
+          "Sorcerous Burst": "sorcerer",
+          "Poison Spray": "sorcerer",
+          "Mage Hand": "sorcerer",
+          "Message": "sorcerer",
+          "Chromatic Orb": "sorcerer",
+          "Charm Person": "sorcerer",
+          "Color Spray": "sorcerer",
+          "Suggestion": "sorcerer",
+          "Phantasmal Force": "sorcerer",
+          "Blindness/Deafness": "sorcerer",
+          "Eldritch Blast": "warlock",
+          "True Strike": "warlock",
+          "Hex": "warlock",
+          "Bane": "warlock",
+          "Darkness": "warlock",
+          "Hellish Rebuke": "warlock"
+        },
+        "bossProfili": {
+          "efsanevi": {
+            "uses": 3,
+            "actions": [
+              {
+                "id": "mora-psisik-mizrak",
+                "tr": "Psişik Mızrak",
+                "en": "Psychic Lance",
+                "kind": "rays",
+                "count": 1,
+                "dice": "3d8",
+                "damageType": "psychic",
+                "bonus": 11,
+                "rangeFt": 120,
+                "oncePerTurn": true
+              },
+              {
+                "id": "mora-golge-kaymasi",
+                "tr": "Gölge Kayması",
+                "en": "Shadow Slip",
+                "kind": "teleport",
+                "ft": 30,
+                "away": true
+              },
+              {
+                "id": "mora-ninni",
+                "tr": "Yüzyıllık Ninni",
+                "en": "Century Lullaby",
+                "kind": "save",
+                "oncePerTurn": true,
+                "save": "wis",
+                "dc": 19,
+                "area": {
+                  "shape": "cone",
+                  "sizeFt": 30,
+                  "origin": "self"
+                },
+                "damage": "3d8",
+                "damageType": "psychic",
+                "half": true,
+                "conditions": [
+                  "Frightened"
+                ]
+              }
+            ]
+          },
+          "lr": 3,
+          "faz2": {
+            "esik": 0.5,
+            "geciciCan": "6d10",
+            "efsaneviEk": 1,
+            "not": {
+              "tr": "Çatlayan Mühür: kâbus perdesi yırtılır",
+              "en": "Cracking Seal: the nightmare veil tears"
+            }
+          },
+          "gorsel": "mora",
+          "cr": "21"
+        }
+      }
+    },
+    "tarvok": {
+      "olusturucu": {
+        "method": "roll",
+        "rolled": [
+          15,
+          14,
+          13,
+          12,
+          8,
+          6
+        ],
+        "classSkills": [
+          "perception",
+          "survival",
+          "animalHandling"
+        ],
+        "otherSkills": [
+          "athletics",
+          "intimidation"
+        ]
+      },
+      "sheet": {
+        "name": "Dağezen Tarvok",
+        "raceId": "goliath",
+        "lineageId": "stone",
+        "gender": "erkek",
+        "classId": "barbarian",
+        "subclassId": "heybet-yolu",
+        "level": 20,
+        "classes": [
+          {
+            "classId": "barbarian",
+            "level": 14,
+            "subclassId": "heybet-yolu"
+          },
+          {
+            "classId": "fighter",
+            "level": 6,
+            "subclassId": "pehlivan"
+          }
+        ],
+        "baseScores": {
+          "str": 15,
+          "dex": 13,
+          "con": 14,
+          "int": 6,
+          "wis": 8,
+          "cha": 12
+        },
+        "backgroundId": "soldier",
+        "backgroundBonuses": {
+          "str": 2,
+          "con": 1
+        },
+        "armorName": "Zırhsız",
+        "shield": false,
+        "itemNames": [
+          "Mountain-Crusher's Chained Monolith",
+          "Champion's Crag Harness"
+        ],
+        "weapons": [
+          {
+            "name": "Maul"
+          },
+          {
+            "name": "Javelin"
+          }
+        ],
+        "silahBagi": {
+          "Mountain-Crusher's Chained Monolith": "Maul"
+        },
+        "skills": [
+          "perception",
+          "survival",
+          "animalHandling",
+          "athletics",
+          "intimidation"
+        ],
+        "advancements": [
+          {
+            "level": 1,
+            "featId": "great-weapon-fighting",
+            "classId": "fighter"
+          },
+          {
+            "level": 4,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "str": 2
+            },
+            "classId": "barbarian"
+          },
+          {
+            "level": 8,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "con": 2
+            },
+            "classId": "barbarian"
+          },
+          {
+            "level": 12,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "con": 2
+            },
+            "classId": "barbarian"
+          },
+          {
+            "level": 4,
+            "featId": "grappler",
+            "abilities": {
+              "str": 1
+            },
+            "classId": "fighter"
+          },
+          {
+            "level": 6,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "con": 1,
+              "dex": 1
+            },
+            "classId": "fighter"
+          }
+        ],
+        "weaponMasteries": [
+          "maul",
+          "javelin",
+          "greataxe",
+          "greatsword"
+        ],
+        "bossProfili": {
+          "efsanevi": {
+            "uses": 3,
+            "actions": [
+              {
+                "id": "tarvok-dikilitas",
+                "tr": "Dikilitaş Savuruşu",
+                "en": "Monolith Swing",
+                "kind": "strike"
+              },
+              {
+                "id": "tarvok-dairesel-yikim",
+                "tr": "Dairesel Yıkım",
+                "en": "Circular Ruin",
+                "kind": "save",
+                "oncePerTurn": true,
+                "save": "str",
+                "dc": 19,
+                "area": {
+                  "shape": "emanation",
+                  "sizeFt": 15,
+                  "origin": "self"
+                },
+                "damage": "4d8",
+                "damageType": "bludgeoning",
+                "half": true,
+                "push": 15,
+                "conditions": [
+                  "Prone"
+                ]
+              },
+              {
+                "id": "tarvok-kan-isinmasi",
+                "tr": "Kan Isınması",
+                "en": "Blood Warming",
+                "kind": "buff",
+                "oncePerTurn": true,
+                "rangeFt": 0,
+                "tempHp": "2d6+8",
+                "ac": 0
+              }
+            ]
+          },
+          "lr": 3,
+          "faz2": {
+            "esik": 0.5,
+            "geciciCan": "5d10",
+            "hasar": "1d6",
+            "efsaneviEk": 1,
+            "not": {
+              "tr": "Dağın Gazabı: arena sütunları devrilir",
+              "en": "Mountain's Wrath: the arena pillars fall"
+            }
+          },
+          "gorsel": "tarvok",
+          "cr": "22"
+        }
+      }
+    },
+    "hex": {
+      "olusturucu": {
+        "method": "roll",
+        "rolled": [
+          16,
+          15,
+          14,
+          14,
+          12,
+          12
+        ],
+        "classSkills": [
+          "insight",
+          "religion"
+        ],
+        "otherSkills": [
+          "athletics",
+          "intimidation"
+        ]
+      },
+      "sheet": {
+        "name": "Hex, Princeps Tenebrarum",
+        "raceId": "celestial",
+        "celestialAwakening": "kirik-kanat",
+        "gender": "erkek",
+        "classId": "paladin",
+        "subclassId": "asi-yemin-bozan",
+        "level": 20,
+        "classes": [
+          {
+            "classId": "paladin",
+            "level": 11,
+            "subclassId": "asi-yemin-bozan"
+          },
+          {
+            "classId": "warlock",
+            "level": 5,
+            "subclassId": "kargisci"
+          },
+          {
+            "classId": "sorcerer",
+            "level": 4,
+            "subclassId": "ilahi-kan"
+          }
+        ],
+        "baseScores": {
+          "str": 15,
+          "dex": 12,
+          "con": 14,
+          "int": 12,
+          "wis": 14,
+          "cha": 16
+        },
+        "backgroundId": "soldier",
+        "backgroundBonuses": {
+          "str": 2,
+          "con": 1
+        },
+        "armorName": "Plate Armor",
+        "shield": false,
+        "itemNames": [
+          "Hex's Paladin Armor",
+          "Kaltakkıran"
+        ],
+        "weapons": [
+          {
+            "name": "Greatsword"
+          }
+        ],
+        "silahBagi": {
+          "Kaltakkıran": "Greatsword"
+        },
+        "yuvalar": {
+          "kaltakkirans-paladin-armor": [
+            "ember-core",
+            "frost-heart",
+            "storm-spire",
+            "resonance-seal",
+            "dissolution-drop",
+            "venom-essence",
+            "blinding-sun-shard",
+            "sepulcher-orb",
+            "whisper-crystal",
+            "void-fracture"
+          ]
+        },
+        "skills": [
+          "insight",
+          "religion",
+          "athletics",
+          "intimidation"
+        ],
+        "advancements": [
+          {
+            "level": 2,
+            "featId": "great-weapon-fighting",
+            "classId": "paladin"
+          },
+          {
+            "level": 4,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "cha": 2
+            },
+            "classId": "paladin"
+          },
+          {
+            "level": 8,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "cha": 2
+            },
+            "classId": "paladin"
+          },
+          {
+            "level": 4,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "str": 1,
+              "con": 1
+            },
+            "classId": "warlock"
+          },
+          {
+            "level": 4,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "con": 2
+            },
+            "classId": "sorcerer"
+          }
+        ],
+        "weaponMasteries": [
+          "greatsword",
+          "longsword"
+        ],
+        "spellNames": [
+          "Command",
+          "Divine Smite",
+          "Searing Smite",
+          "Bless",
+          "Shield of Faith",
+          "Divine Favor",
+          "Shining Smite",
+          "Magic Weapon",
+          "Aid",
+          "Dispel Magic",
+          "Eldritch Blast",
+          "Chill Touch",
+          "True Strike",
+          "Hex",
+          "Hellish Rebuke",
+          "Misty Step",
+          "Hold Person",
+          "Counterspell",
+          "Fear",
+          "Sorcerous Burst",
+          "Shocking Grasp",
+          "Fire Bolt",
+          "Mage Hand",
+          "Prestidigitation",
+          "Shield",
+          "Chromatic Orb",
+          "Magic Missile",
+          "Mirror Image",
+          "Blur",
+          "Scorching Ray",
+          "Shatter"
+        ],
+        "invocations": [
+          "pact-of-the-blade",
+          "eldritch-smite",
+          "thirsting-blade",
+          "eldritch-mind",
+          "agonizing-blast:Eldritch Blast"
+        ],
+        "pactWeapon": "Greatsword",
+        "metamagic": [
+          "quickened",
+          "heightened"
+        ],
+        "spellClass": {
+          "Eldritch Blast": "warlock",
+          "Chill Touch": "warlock",
+          "True Strike": "warlock",
+          "Hex": "warlock",
+          "Hellish Rebuke": "warlock",
+          "Misty Step": "warlock",
+          "Hold Person": "warlock",
+          "Counterspell": "warlock",
+          "Fear": "warlock",
+          "Sorcerous Burst": "sorcerer",
+          "Shocking Grasp": "sorcerer",
+          "Fire Bolt": "sorcerer",
+          "Mage Hand": "sorcerer",
+          "Prestidigitation": "sorcerer",
+          "Shield": "sorcerer",
+          "Chromatic Orb": "sorcerer",
+          "Magic Missile": "sorcerer",
+          "Mirror Image": "sorcerer",
+          "Blur": "sorcerer",
+          "Scorching Ray": "sorcerer",
+          "Shatter": "sorcerer"
+        },
+        "bossProfili": {
+          "efsanevi": {
+            "uses": 3,
+            "actions": [
+              {
+                "id": "hex-kaltakkiran",
+                "tr": "Kaltakkıran Savuruşu",
+                "en": "Kaltakkıran Swing",
+                "kind": "strike"
+              },
+              {
+                "id": "hex-dehset-gorunumu",
+                "tr": "Dehşet Görünümü",
+                "en": "Dread Aspect",
+                "kind": "save",
+                "oncePerTurn": true,
+                "save": "wis",
+                "dc": 20,
+                "area": {
+                  "shape": "emanation",
+                  "sizeFt": 10,
+                  "origin": "self"
+                },
+                "conditions": [
+                  "Frightened"
+                ]
+              },
+              {
+                "id": "hex-jiletli-geri-cekis",
+                "tr": "Jiletli Geri Çekiş",
+                "en": "Razor Recoil",
+                "kind": "save",
+                "oncePerTurn": true,
+                "save": "str",
+                "dc": 18,
+                "rangeFt": 15,
+                "damage": "2d6",
+                "damageType": "slashing",
+                "pull": 10,
+                "conditions": [
+                  "Prone"
+                ]
+              }
+            ]
+          },
+          "lr": 3,
+          "faz2": {
+            "esik": 0.5,
+            "geciciCan": "6d10",
+            "hasar": "1d8",
+            "hasarTuru": "necrotic",
+            "efsaneviEk": 1,
+            "not": {
+              "tr": "Kara Gölge Kanatları açılır",
+              "en": "Black shadow wings unfurl"
+            }
+          },
+          "yz": {
+            "ucus": true
+          },
+          "tetikler": [
+            {
+              "olay": "yenildi",
+              "etki": {
+                "esyaVaryant": {
+                  "esya": "kaltakkirans-paladin-armor",
+                  "varyant": "hasarli"
+                }
+              }
+            }
+          ],
+          "gorsel": "hex",
+          "cr": "24"
+        }
+      }
+    }
+  }
 }

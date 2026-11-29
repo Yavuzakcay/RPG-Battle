@@ -5,6 +5,21 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 ## DEX-TUR-AD: Dungeondex tür adları (2026-11-29; yalnız arayüz metni, kimlik ve kural sürümü değişmedi)
 
 - Kullanıcı kararı: Aberration TR "Kozmoz Garibesi" (eski "Sapkın"), Monstrosity TR "Canavarımsı" (eski "Canavar"); tek tablo `dex.creatureType` (`strings.tr2.ts`). Uzun adla dar ekranda "CR"/"AC" ile değeri ve sayı ile "HP" bölünmez boşlukla bağlanır (`Dungeondex.tsx` `keepStats`, yalnız çizim).
+## BOSS-KARAKTER-VERI: üç ana boss karakter kâğıdı (2026-11-29; yalnız veri, kural sürümü 112 ve kayıt sürümü 30 değişmedi)
+
+- **Kâğıtlar** `data/kagit-dusmanlar.json` `mora`, `tarvok`, `hex` (20. seviye, erkek, çoklu sınıf; alt sınıflar yerel `icerik/` paketinde):
+  Al-İha Mora (Elf Dark Elf; Wizard 14 Aldatma Öğretisi / Sorcerer 3 Ceren Ürperten / Warlock 3 Hortlak; Filakteri Sarkacı + Kör Nokta
+  Cübbesi), Dağezen Tarvok (Goliath Stone; Barbarian 14 Heybet Yolu / Fighter 6 Pehlivan; Zincirli Dikilitaş + Kaya Koşumu), Hex (Celestial
+  Kırık Kanat; Paladin 11 Asi / Warlock 5 Kargışçı / Sorcerer 4 İlahi Kan; Plate + Hex'in Paladin Zırhı 10/10 Sv.3 taş + Kaltakkıran).
+  Kâğıtlar oluşturucu kurallarından sorunsuz geçer (skor yöntemi `roll`; SRD tavanı 20: PDF'in STR 22 / CHA 22'si 20 yazıldı).
+- **Profil** (efsanevi 3 eylem, LR 3, Faz 2, görsel; Hex'te `yz.ucus` ve "yenildi" → zırh `hasarli` tetiği) eşya güçleri kancalanana dek
+  yaklaşık. `cr` önerileri Mora 21, Tarvok 22, Hex 24: **ONAY BEKLİYOR**. YZ rolü / kaynak / eşya önceliği şemada yok (bilinmeyen alan
+  profili geçersiz kılar); öneri belgede.
+- **Kayıtta yeni isteğe bağlı alan `olusturucu`** (method, rolled, classSkills, otherSkills): motor okumaz, veri testi oluşturucu kurallarıyla
+  denetler (`src/app/bossKarakter.test.ts`).
+- **KARAR GEREKİYOR:** Hex 10/10 taşla 13 hasar türüne bağışık; PDF'in yenilme anahtarı İhanet Çatlağı motorda yok, kısa denemede parti
+  20 turda 191 HP'nin en çok 13'ünü alabildi. Seçenekler belgede (kanca / daha az taş / Faz 2 kodu).
+- Onay listesi ve her boss için eşya gücü durum tablosu (çalışıyor / eşya kancası eksik / mekanik alan boş): `harita/belgeler/BOSS-KARAKTER-VERI.md`.
 
 ## DUNGEONDEX-CILA: denetimin karar bekleyenleri K1–K4, K6 (2026-11-29; yalnız arayüz, kural/kayıt sürümü değişmedi)
 
