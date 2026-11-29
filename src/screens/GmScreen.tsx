@@ -101,6 +101,10 @@ export function GmScreen(props: {
   onSefer?: (id: string) => void;
   /** Görev OD1: oda düzenleyicisi. Verilirse zar modu, zorluk, çok altıgen ve harita mekanikleri odadan; parti odaya katılanlardan; yoksa Hızlı savaş (sade). */
   room?: Oda; locked?: boolean; onRoomChange?: (fn: (o: Oda) => Oda) => void; roomPanel?: ReactNode; title?: string; backLabel?: string;
+  /** ARAYUZ-SADE-3: odanın en üstte kalan parçası (kilit notu); oda ayarları (`roomPanel`) sayfanın altına iner. */
+  roomTop?: ReactNode;
+  /** ARAYUZ-SADE-3: yeni kurulan oda: parti boşsa hazır karakterler (en çok `MAX_PARTY`) bir kez işaretlenir. */
+  autoParty?: boolean;
 }) {
   const room = props.room;
   const roomLocked = !!room && props.locked === true;
@@ -114,6 +118,14 @@ export function GmScreen(props: {
   const [chosen, setParty] = useState<string[] | null>(null);
   const party = room ? ready.filter((c) => room.parti.includes(c.id)).map((c) => c.id) : chosen ?? ready.slice(0, Math.min(4, MAX_PARTY)).map((c) => c.id);
   const partyFull = party.length >= MAX_PARTY;
+  // ARAYUZ-SADE-3 (ONAY BEKLİYOR): yeni odada parti boşsa hazır karakterler bir kez partiye girer (tek cihaz, çevrimiçi kopya yok).
+  const autoDone = useRef(false);
+  useEffect(() => {
+    if (autoDone.current || !room || !props.autoParty) return;
+    autoDone.current = true;
+    const ids = ready.map((c) => c.id);
+    if (autoPartyRoom(room, ids, roomLocked)) rm((o) => autoPartyRoom(o, ids, roomLocked) ?? o);
+  }, []);
   const [counts, setCounts] = useState<Record<string, number>>({ wolf: 2 });
   // Görev DUSMAN-KAGIT-1: düşman olarak seçilen kayıtlı karakterler (karakter kimliği → adet).
   const [foeChars, setFoeChars] = useState<Record<string, number>>({});
@@ -251,6 +263,30 @@ export function GmScreen(props: {
   const D = L.dice;
   const tierName = (id: string) => G.tierNames[id] ?? id;
 
+  // ARAYUZ-SADE-3: canavar satırı (seçilenler ve kademe katları ortak).
+  const monsterRow = (m: Monster) => (
+          <div className="monster-row" key={m.id}>
+            <span><b>{m.name}</b>{winterPick(m.id, variant.id) && <span className="winter" title={G.winter}> ❄</span>}{multiHex && smallMap && m.size === 'G' && <span className="garg-small" title={G.multiHex.gargantuanSmall}> ⚠</span>} <small>CR {m.cr} · HP {m.hp} · AC {m.ac}{monsterEnv(m.id) ? ` · ${monsterEnv(m.id)?.tema}` : ''}</small></span>
+            {customs.includes(m) && (confirmDelete === m.id
+              ? <span className="confirm">
+                  <button className="danger" onClick={() => {
+                    setCustoms((c) => c.filter((x) => x.id !== m.id));
+                    setCounts((c) => { const n = { ...c }; delete n[m.id]; return n; });
+                    setConfirmDelete(null);
+                  }}>{L.common.confirmDelete}</button>
+                  <button className="ghost" onClick={() => setConfirmDelete(null)}>{L.common.cancel}</button>
+                </span>
+              : <button className="ghost" aria-label={G.del(m.name)} onClick={() => setConfirmDelete(m.id)}>{L.common.delete}</button>)}
+            <span className="stepper">
+              <button aria-label={G.dec(m.name)} onClick={() => setCount(m.id, (counts[m.id] ?? 0) - 1)}>−</button>
+              <b>{counts[m.id] ?? 0}</b>
+              <button aria-label={G.inc(m.name)} onClick={() => setCount(m.id, (counts[m.id] ?? 0) + 1)}>+</button>
+            </span>
+          </div>
+  );
+  const picked = all.filter((m) => (counts[m.id] ?? 0) > 0);
+  const searching = query.trim() !== '' || tierFilter.length > 0;
+
   return (
     <div className="menu-screen">
       <main className="app wide">
@@ -259,19 +295,9 @@ export function GmScreen(props: {
           <button className="ghost" onClick={props.onBack}>{props.backLabel ?? L.common.home}</button>
         </header>
 
-        {room && props.roomPanel}
+        {/* ARAYUZ-SADE-3: sıra parti → harita → düşmanlar → hedefler; oda ayarları, çevrimiçi oda ve Serüven altta; Savaşı kur alttaki yapışkan çubukta. */}
+        {room && props.roomTop}
 
-        {props.onSefer && (
-          <section className="panel gm-sefer">
-            <h2>{L.journey.sefer.gmTitle}</h2>
-            <p className="mute">{L.journey.sefer.gmNote}</p>
-            {SEFERLER.map((s) => (
-              <button key={s.id} type="button" onClick={() => props.onSefer?.(s.id)}>
-                {getLang() === 'en' ? s.name.en : s.name.tr} ({s.levels.map((l) => L.journey.level(l)).join(' / ')})
-              </button>
-            ))}
-          </section>
-        )}
 
         <section className="panel">
           <h2>{G.party(plan.party.length, MAX_PARTY)}</h2>
@@ -469,30 +495,16 @@ export function GmScreen(props: {
             </label>
           </div>
           <p className="mute monster-scope">{allMonsters ? G.scopeAll(all.length) : G.scopeMap(map.name, pool.length)}</p>
+          {/* ARAYUZ-SADE-3: seçilen düşmanlar üstte; kademeler katlı (arama ya da kademe süzgeci varken açık). */}
           <div className="monster-list">
-            {tiers.map(({ tier, list }) => [
-              <h3 key={`k-${tier.id}`} className="monster-tier">{tierName(tier.id)} <small>({tier.label}) · {list.length}</small></h3>,
-              ...list.map((m) => (
-              <div className="monster-row" key={m.id}>
-                <span><b>{m.name}</b>{winterPick(m.id, variant.id) && <span className="winter" title={G.winter}> ❄</span>}{multiHex && smallMap && m.size === 'G' && <span className="garg-small" title={G.multiHex.gargantuanSmall}> ⚠</span>} <small>CR {m.cr} · HP {m.hp} · AC {m.ac}{monsterEnv(m.id) ? ` · ${monsterEnv(m.id)?.tema}` : ''}</small></span>
-                {customs.includes(m) && (confirmDelete === m.id
-                  ? <span className="confirm">
-                      <button className="danger" onClick={() => {
-                        setCustoms((c) => c.filter((x) => x.id !== m.id));
-                        setCounts((c) => { const n = { ...c }; delete n[m.id]; return n; });
-                        setConfirmDelete(null);
-                      }}>{L.common.confirmDelete}</button>
-                      <button className="ghost" onClick={() => setConfirmDelete(null)}>{L.common.cancel}</button>
-                    </span>
-                  : <button className="ghost" aria-label={G.del(m.name)} onClick={() => setConfirmDelete(m.id)}>{L.common.delete}</button>)}
-                <span className="stepper">
-                  <button aria-label={G.dec(m.name)} onClick={() => setCount(m.id, (counts[m.id] ?? 0) - 1)}>−</button>
-                  <b>{counts[m.id] ?? 0}</b>
-                  <button aria-label={G.inc(m.name)} onClick={() => setCount(m.id, (counts[m.id] ?? 0) + 1)}>+</button>
-                </span>
-              </div>
-              )),
-            ])}
+            {picked.length > 0 && <h3 className="monster-picked">{L.oda.pickedFoes(picked.length)}</h3>}
+            {picked.map((m) => monsterRow(m))}
+            {tiers.map(({ tier, list }) => ({ tier, list: list.filter((m) => !picked.includes(m)) })).filter((g) => g.list.length > 0).map(({ tier, list }) => (
+              <details key={`k-${tier.id}`} className="tier-fold" open={searching}>
+                <summary><h3 className="monster-tier">{tierName(tier.id)} <small>({tier.label}) · {list.length}</small></h3></summary>
+                {list.map((m) => monsterRow(m))}
+              </details>
+            ))}
           </div>
           {valid.length > 0 && (
             <details className="sheet-foes" open={plan.sheetEnemies.length > 0}>
@@ -570,7 +582,7 @@ export function GmScreen(props: {
           )}
         </section>
 
-        <section className="panel">
+        <section className="panel gm-goals">
           {problems.length > 0 && <ul className="problems">{problems.map((p) => <li key={p}>{p}</li>)}</ul>}
           {regenFoes.length > 0 && <p className="warn regen-warn" role="note">{G.regenWarn(regenFoes.join(', '))}</p>}
           {!room && <label className="dice-mode">{D.mode.label}{' '}
@@ -599,7 +611,35 @@ export function GmScreen(props: {
           <HouseRulesPanel value={houseRules ?? houseRuleDefaults(mapSefer, characterHouseRules())} onChange={setHouseRules} />
           <GroupsPanel groups={map?.groups ?? []} value={groupStates} onChange={setGroupStates} />
           </fieldset></Fold>}
-          {roomLocked && <p className="mute oda-lock-start">{t().oda.startLocked}</p>}
+        </section>
+
+        {room && props.roomPanel}
+
+        {props.onSefer && (
+          <details className="panel set-fold gm-sefer">
+            <summary>{L.journey.sefer.gmTitle}</summary>
+            <p className="mute">{L.journey.sefer.gmNote}</p>
+            {SEFERLER.map((s) => (
+              <button key={s.id} type="button" onClick={() => props.onSefer?.(s.id)}>
+                {getLang() === 'en' ? s.name.en : s.name.tr} ({s.levels.map((l) => L.journey.level(l)).join(' / ')})
+              </button>
+            ))}
+          </details>
+        )}
+
+        {/* ARAYUZ-SADE-3: Savaşı kur her yerden ulaşılır (alt kenara yapışık); eksik varken ilk eksik ve sayısı yanında. */}
+        <div className="gm-startbar">
+          {dice.pending && (
+            <DicePrompt key={dice.pending.step} request={dice.pending.request}
+              whoName={starting.current.find((c) => c.id === dice.pending?.request.by)?.name ?? null}
+              onEnter={dice.enter} onAuto={dice.autoRoll} onCancel={dice.cancel}
+              {...(dice.pending.remote ? { note: t().odaCevrimici.remoteWait(starting.current.find((c) => c.id === dice.pending?.request.by)?.name ?? '?') } : {})} />
+          )}
+          <span className="gm-startbar-sum">
+            <span>{L.oda.startSummary(plan.party.length, G.mapInfo[map.id]?.name ?? map.name, plan.enemies.reduce((n, e) => n + e.count, 0) + plan.sheetEnemies.reduce((n, e) => n + e.count, 0))}</span>
+            {problems.length > 0 && <small className="error">{L.oda.startMissing(problems.length, problems[0] ?? '')}</small>}
+            {roomLocked && <small className="mute oda-lock-start">{t().oda.startLocked}</small>}
+          </span>
           <button className="cta" data-testid="map-start" disabled={problems.length > 0 || roomLocked}
             onClick={() => {
               // Masum görünümü tohumu bir kez seçilir: elle zar girilince kurulum aynı tohumla yeniden çalışır.
@@ -609,16 +649,19 @@ export function GmScreen(props: {
               pendingRef.current = hasMapGoals(goalDraft) ? goalDraft ?? undefined : undefined;
               dice.play((rng) => createMapBattle(participants, { ...plan, civilianArtSeed: seed, diceMode, ruleToggles, ruleParams, houseRules: houseRules ?? houseRuleDefaults(mapSefer, characterHouseRules()), ...(multiHex ? { multiHex: true } : {}), ...(aiDiff.party !== 'normal' || aiDiff.enemies !== 'normal' ? { yz: { zorluk: { ...(aiDiff.party !== 'normal' ? { party: aiDiff.party } : {}), ...(aiDiff.enemies !== 'normal' ? { enemies: aiDiff.enemies } : {}) } } } : {}), ...(resolved.goals !== undefined ? { goals: resolved.goals } : {}), ...(Object.keys(groupStates).length ? { groupStates } : {}) }, rng));
             }}>{G.setup}</button>
-          {dice.pending && (
-            <DicePrompt key={dice.pending.step} request={dice.pending.request}
-              whoName={starting.current.find((c) => c.id === dice.pending?.request.by)?.name ?? null}
-              onEnter={dice.enter} onAuto={dice.autoRoll} onCancel={dice.cancel}
-              {...(dice.pending.remote ? { note: t().odaCevrimici.remoteWait(starting.current.find((c) => c.id === dice.pending?.request.by)?.name ?? '?') } : {})} />
-          )}
-        </section>
+        </div>
       </main>
     </div>
   );
+}
+
+/**
+ * ARAYUZ-SADE-3: yeni kurulan odada parti boşsa hazır karakterler (en çok `MAX_PARTY`) partiye girer; kilitli odada, çevrimiçi
+ * kopya varken ya da parti doluyken değişmez (null). Oda kaydının biçimi aynı (`parti` kimlik listesi).
+ */
+export function autoPartyRoom(o: Oda, readyIds: string[], locked: boolean): Oda | null {
+  if (locked || o.parti.length > 0 || o.cevrimici.length > 0 || readyIds.length === 0) return null;
+  return readyIds.slice(0, MAX_PARTY).reduce(joinRoom, o);
 }
 
 /** Kuyruk 25: bölgenin seçicideki üst bölgesi (`harita-bolgeleri.json` `ust`; Derinlikler → Yeraltı). */

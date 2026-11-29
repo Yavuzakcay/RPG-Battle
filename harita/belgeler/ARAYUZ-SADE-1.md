@@ -245,4 +245,8 @@ dili (karakter kâğıdı sonraki pakette), 5 Hızlı kur doğrudan. Ayrıntı `
 | S11 başlık tekrarları | kısmen: köken feat'i satırı, Hikâye iç başlığı, son adımda yan panel; "Kimlik" alt başlığı kaldı (Tür/Sınıf ile paralel) |
 | S14 Hikâye alanları | yapıldı (yalnız sihirbazda; Notları düzenle aynen) |
 | S10, S12, S13, S15 | sonraki sihirbaz paketi |
-| K1–K5, R1, O1–O4, A1–A2, B1–B4 | dokunulmadı (sonraki paketler) |
+| O1 lobi sırası + yapışkan Savaşı kur | yapıldı (ARAYUZ-SADE-3): Oda kur → savaş 5 → 4 tık; 3300 → 2010 px (masaüstü), 4288 → 2069 px (telefon); görünür denetim 197 → 24 ([görüntü](../../docs/arayuz-sade/sade3-oda-lobisi.webp)) |
+| O2 oda kuralları katlı | yapıldı (ARAYUZ-SADE-3) |
+| O3 yeni odada parti | yapıldı, ONAY BEKLİYOR (yalnız yeni oda, en çok 6) |
+| O4 geliştirici metni | kısmen: çevrimiçi açıklaması katlı; Yolculuk anahtarının Ayarlar'a taşınması Ayarlar paketine |
+| K1–K5, R1, A1–A2, B1–B4 | dokunulmadı (sonraki paketler) |

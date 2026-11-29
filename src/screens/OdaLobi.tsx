@@ -62,7 +62,8 @@ export function OdaCevrimiciPanel(props: { room: Oda; onChange: (fn: (o: Oda) =>
   return (
     <section className="panel oda-cevrimici" data-testid="oda-cevrimici">
       <h2>{C.title}</h2>
-      <p className="mute">{C.help}</p>
+      {/* ARAYUZ-SADE-3: uzun açıklama (sunucu komutu dahil) katlı; düğme açıkta kalır. */}
+      <details className="help-fold"><summary>{C.howTo}</summary><p className="mute">{C.help}</p></details>
       {!host && <div className="set-btns"><button type="button" className="cta" data-testid="oda-cevrimici-ac" disabled={aciliyor} onClick={() => { void ac(); }}>{aciliyor ? C.opening : C.open}</button></div>}
       {hata && <p className="oda-error" role="alert">{hata}</p>}
       {host && (

@@ -77,27 +77,37 @@ function NameForm(props: { room: Oda; onSave: (ad: string, gm: string) => void; 
   );
 }
 
-/** Game Master'ın oda ayarları: zar modu, düşman HP görünürlüğü, yapay zekâ zorluğu, oda kuralları; savaş sürerken kilitli. */
+/** ARAYUZ-SADE-3: savaş sürerken kilit notu (sayfanın en üstünde kalır; oda ayarları alttaki katta). */
+export function RoomLockNote(props: { onUnlock: () => void; onBackToBattle?: () => void }) {
+  const O = t().oda;
+  return (
+    <div className="panel oda-lock-note" role="status">
+      <strong>{O.locked}</strong> <span className="mute">{O.lockedHelp}</span>
+      <div className="set-btns">
+        {props.onBackToBattle && <button type="button" className="cta" onClick={props.onBackToBattle}>{O.backToBattle}</button>}
+        <button type="button" className="ghost" title={O.unlockWarn} onClick={props.onUnlock}>{O.unlock}</button>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Game Master'ın oda ayarları: oda adı, zar modu, düşman HP görünürlüğü, yapay zekâ zorluğu, oda kuralları; savaş sürerken kilitli.
+ * ARAYUZ-SADE-3: sayfanın altında tek kat ("Oda ayarları"; başlıkta seçili değerlerin özeti); oda kuralları içinde ayrı kat. Kilit
+ * notu `RoomLockNote` ile üstte (`withLock` verilirse eskisi gibi burada da çizilir).
+ */
 export function RoomPanel(props: { room: Oda; locked: boolean; onChange: (fn: (o: Oda) => Oda) => void; onRename: (ad: string, gm: string) => void;
-  onUnlock: () => void; onBackToBattle?: () => void }) {
+  onUnlock: () => void; onBackToBattle?: () => void; withLock?: boolean }) {
   const O = t().oda, G = t().gm, D = t().dice;
   const a = props.room.ayarlar;
   const set = (p: Partial<typeof a>) => props.onChange((o) => ({ ...o, ayarlar: { ...o.ayarlar, ...p } }));
   const aiLabel = (k: AiDiff): string => G.aiDifficulty[k] ?? k;
   return (
-    <section className="panel oda-panel">
+    <details className="panel set-fold oda-panel room-settings-fold">
+      <summary><span className="fold-title">{O.settings}</span> <small className="mute">{O.settingsSummary(D.mode[a.zarModu] ?? a.zarModu, O.hp[a.hpGorunurluk] ?? a.hpGorunurluk, aiLabel(a.zorluk.party), aiLabel(a.zorluk.enemies))}</small></summary>
+      {props.locked && props.withLock && <RoomLockNote onUnlock={props.onUnlock} {...(props.onBackToBattle ? { onBackToBattle: props.onBackToBattle } : {})} />}
       <NameForm key={`${props.room.ad}|${props.room.gmAdi}`} room={props.room} onSave={props.onRename} />
-      {props.locked && (
-        <div className="oda-lock-note" role="status">
-          <strong>{O.locked}</strong> <span className="mute">{O.lockedHelp}</span>
-          <div className="set-btns">
-            {props.onBackToBattle && <button type="button" className="cta" onClick={props.onBackToBattle}>{O.backToBattle}</button>}
-            <button type="button" className="ghost" title={O.unlockWarn} onClick={props.onUnlock}>{O.unlock}</button>
-          </div>
-        </div>
-      )}
       <fieldset className="oda-lock" disabled={props.locked}>
-        <h2>{O.settings}</h2>
         <p className="mute">{O.settingsHelp}</p>
         <SegRow label={D.mode.label} help={a.zarModu !== 'auto' ? D.mode.note : undefined} value={a.zarModu} options={DICE_MODES.map((m) => ({ value: m, label: D.mode[m] }))} onChange={(v: DiceMode) => set({ zarModu: v })} />
         <SegRow label={O.hpVis} help={O.hpVisHelp[a.hpGorunurluk]} value={a.hpGorunurluk} options={HP_VIS.map((m) => ({ value: m, label: O.hp[m] ?? m }))} onChange={(v: HpVis) => set({ hpGorunurluk: v })} />
@@ -107,7 +117,7 @@ export function RoomPanel(props: { room: Oda; locked: boolean; onChange: (fn: (o
         ))}
         <RoomRules value={a.kurallar} disabled={props.locked} onChange={(kurallar) => set({ kurallar })} />
       </fieldset>
-    </section>
+    </details>
   );
 }
 
@@ -127,6 +137,8 @@ export function OdaKur(props: {
   const [gm, setGm] = useState('');
   const [rename, setRename] = useState<string | null>(null);
   const [del, setDel] = useState<string | null>(null);
+  // ARAYUZ-SADE-3: bu oturumda yeni kurulan oda (parti boşsa hazır karakterler bir kez işaretlenir).
+  const [fresh, setFresh] = useState<string | null>(null);
   const room = sel ? rooms.find((r) => r.id === sel) ?? null : null;
   // Etkin oda kuralları (cihaz ayarının üstüne biner); liste görünümünde genel değerler.
   setRoomOverlay(room ? overlayOf(room) : null);
@@ -140,7 +152,8 @@ export function OdaKur(props: {
     const characters = copyIds.size ? [...props.characters.filter((c) => !copyIds.has(c.id)), ...room.cevrimici.map((g) => g.kopya)] : props.characters;
     const onUpdate = props.onUpdateCharacters;
     return (
-      <GmScreen characters={characters} room={room} locked={locked} onRoomChange={change}
+      <GmScreen characters={characters} room={room} locked={locked} onRoomChange={change} autoParty={fresh === room.id}
+        {...(locked ? { roomTop: <RoomLockNote onUnlock={() => change((o) => unlockRoom(o))} {...(props.onResume ? { onBackToBattle: () => props.onResume?.(room.id) } : {})} /> } : {})}
         onBack={() => setSel(null)} backLabel={O.back} title={`${O.createTitle}: ${room.ad}`}
         onStart={(s, gd) => { change((o) => ({ ...o, kilit: { baslangic: new Date().toISOString() } })); props.onStart(s, room.id, gd); }}
         {...(onUpdate ? { onUpdateCharacters: (list: SavedCharacter[]) => onUpdate(copyIds.size ? list.flatMap((c) => (!copyIds.has(c.id) ? [c] : props.characters.filter((x) => x.id === c.id))) : list) } : {})} {...(props.onSefer ? { onSefer: props.onSefer } : {})}
@@ -166,7 +179,7 @@ export function OdaKur(props: {
             <label>{O.gmName} <input value={gm} maxLength={ODA_AD_MAX} placeholder={O.gmNamePlaceholder} aria-label={O.gmName} onChange={(e: { target: { value: string } }) => setGm(e.target.value)} /></label>
             <button type="button" className="cta" data-testid="oda-create" onClick={() => {
               const made = createRoom(rooms, name || O.defaultName, globalRules(), new Date().toISOString(), gm);
-              commit(() => made.list); setName(''); setGm(''); setSel(made.room.id);
+              commit(() => made.list); setName(''); setGm(''); setSel(made.room.id); setFresh(made.room.id);
             }}>{O.create}</button>
           </div>
         </section>

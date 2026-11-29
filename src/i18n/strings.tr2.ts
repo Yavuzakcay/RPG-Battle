@@ -193,6 +193,11 @@ export const TR_EXTRA = {
     lineParty: (n: number): string => `Parti: ${n} karakter`,
     lineLast: (d: string | null): string => (d ? `Son oynanma: ${d}` : 'Henüz oynanmadı'),
     settings: 'Oda ayarları', settingsHelp: 'Savaş başlayınca bu savaş için kilitlenir. Sonraki savaşlar yeni ayarı alır.',
+    // ARAYUZ-SADE-3: lobi sırası, yapışkan Savaşı kur çubuğu, oda ayarları katının özeti, seçilen düşmanlar.
+    settingsSummary: (dice: string, hp: string, aiParty: string, aiFoes: string) => `Zar: ${dice} · HP: ${hp} · Yapay zekâ: ${aiParty} / ${aiFoes}`,
+    startSummary: (party: number, map: string, foes: number) => `Parti ${party} · ${map} · ${foes} düşman`,
+    startMissing: (n: number, first: string) => `${n} eksik: ${first}`,
+    pickedFoes: (n: number) => `Seçilenler (${n})`,
     hpVis: 'Düşman HP görünürlüğü', hpVisHelp: { gizli: 'Düşmanın canı hiç gösterilmez.', etiket: 'Sağlam, yaralı gibi kısa etiket.', yuzde: 'Yüzde olarak gösterilir.', tam: 'Tam sayı gösterilir.' } as Record<string, string>,
     hp: { gizli: 'Gizli', etiket: 'Etiket', yuzde: 'Yüzde', tam: 'Tam' } as Record<string, string>,
     band: { full: 'Sağlam', hurt: 'Yaralı', bloodied: 'Ağır yaralı', dying: 'Ölmek üzere', down: 'Yere düştü' } as Record<string, string>,
@@ -227,7 +232,7 @@ export const TR_EXTRA = {
   },
   /** Görev ODA-1: çevrimiçi oda (O1: aynı tarayıcıdaki sekmeler; salt izleme). */
   odaCevrimici: {
-    title: 'Çevrimiçi oda', help: 'Oyuncular oda koduyla katılır: aynı Wi-Fi\'daki telefonlar uygulamayı oda sunucusunun adresinden (npm run oda-sunucu) açar; sunucu yoksa aynı tarayıcının sekmeleri. Herkes kendi karakterini kendi sırasında oynar.',
+    title: 'Çevrimiçi oda', howTo: 'Nasıl çalışır?', help: 'Oyuncular oda koduyla katılır: aynı Wi-Fi\'daki telefonlar uygulamayı oda sunucusunun adresinden (npm run oda-sunucu) açar; sunucu yoksa aynı tarayıcının sekmeleri. Herkes kendi karakterini kendi sırasında oynar.',
     open: 'Çevrimiçi aç', close: 'Çevrimiçi kapat', code: 'Oda kodu', opening: 'Açılıyor…', openFailed: 'Oda açılamadı.',
     members: 'Katılanlar', noMembers: 'Henüz kimse katılmadı.', online: 'bağlı', offline: 'kopuk', watcher: 'izleyici',
     copies: (n: number): string => `${n} karakter kopyası`, copyBadge: 'kopya',

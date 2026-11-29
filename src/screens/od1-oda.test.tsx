@@ -9,7 +9,7 @@ import { alignmentEnabled, setAlignmentEnabled } from '../app/features';
 import { storedCarryRule } from '../ui/carrySetting';
 import { loadSettings } from '../app/discovery';
 import { MAX_PARTY } from '../app/limits';
-import { OdaKatil, OdaKur, RoomPanel } from './OdaScreens';
+import { OdaKatil, OdaKur, RoomLockNote, RoomPanel } from './OdaScreens';
 import { Home } from './Screens';
 import { demoCharacters } from './fixtures';
 import { t } from '../i18n';
@@ -131,12 +131,14 @@ describe('OD1 ekranlar', () => {
     const html = renderToStaticMarkup(<OdaKur characters={[]} onBack={() => {}} onStart={() => {}} />);
     for (const s of ['Cuma Masası', 'Game Master: Deniz', 'Parti: 0 karakter', 'Henüz oynanmadı', 'Adı değiştir', 'Sil']) expect(html).toContain(s);
   });
-  it('Oda paneli: kilitliyken "Bu savaş için kilitli" ve alanlar devre dışı; açıkken kilit notu yok', () => {
+  // ARAYUZ-SADE-3: kilit notu oda ayarları katından ayrıldı (sayfanın en üstünde `RoomLockNote`); ayarlar alttaki katta, kilitliyken devre dışı.
+  it('Oda paneli: kilitliyken alanlar devre dışı ve kilit notu üstte (RoomLockNote); açıkken kilit notu yok', () => {
     const r = newRoom('a', 'A', 'now');
     const on = renderToStaticMarkup(<RoomPanel room={r} locked onChange={() => {}} onRename={() => {}} onUnlock={() => {}} onBackToBattle={() => {}} />);
-    expect(on).toContain('Bu savaş için kilitli');
     expect(on).toContain('<fieldset class="oda-lock" disabled=""');
-    expect(on).toContain('Savaşa dön');
+    const note = renderToStaticMarkup(<RoomLockNote onUnlock={() => {}} onBackToBattle={() => {}} />);
+    expect(note).toContain('Bu savaş için kilitli');
+    expect(note).toContain('Savaşa dön');
     const off = renderToStaticMarkup(<RoomPanel room={r} locked={false} onChange={() => {}} onRename={() => {}} onUnlock={() => {}} />);
     expect(off).not.toContain('Bu savaş için kilitli');
     for (const s of ['Zar modu', 'Düşman HP görünürlüğü', 'Gizli', 'Etiket', 'Yüzde', 'Tam', 'Oda kuralları', 'Taşıma yükü', 'Yapay zekâ zorluğu']) expect(off).toContain(s);

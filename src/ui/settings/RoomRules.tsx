@@ -31,7 +31,8 @@ export function RoomRules(props: { value?: OdaKurallar; onChange?: (k: OdaKurall
   };
   const d = props.disabled;
   return (
-    <Fold title={R.title} help={R.help} className="room-rules-fold" open={v !== undefined}>
+    // ARAYUZ-SADE-3: oda kuralları varsayılan katlı (oda ayarları katının içinde).
+    <Fold title={R.title} help={R.help} className="room-rules-fold">
       <SegRow label={R.carry} help={R.carryHelp[cur.carry]} value={cur.carry} options={CARRY_RULES.map((r) => ({ value: r, label: K.rule[r] ?? r }))} onChange={(x) => { if (d) return; if (v) set({ tasima: x }); else { saveCarryRule(x); setCarry(x); } }} />
       <OnOffRow label={R.align} help={R.alignHelp} value={cur.align.on} on={U.on} off={U.off} disabled={d || !v} onChange={(x) => { if (v) set({ hizalanma: x }); else { setAlignmentEnabled(x); setAlign({ ...align, on: x }); } }} />
       {cur.align.on && (

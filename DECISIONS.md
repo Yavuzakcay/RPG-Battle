@@ -2,6 +2,26 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ARAYUZ-SADE-3: Oda lobisi sadeleştirmesi (2026-11-29; yalnız arayüz, kural/kayıt sürümü, oda kaydı biçimi ve kimlikler değişmedi)
+
+Plan `harita/belgeler/ARAYUZ-SADE-1.md` O1–O4; karakter kartı, savaş ekranı ve Ayarlar bu görevde yok.
+
+- **Sıra (O1):** Parti → Harita → Düşmanlar → Hedefler/Gelişmiş; altta "Oda ayarları" katı (başlıkta zar/HP/yapay zekâ özeti; oda adı,
+  zar modu, HP görünürlüğü, iki zorluk ve "Oda kuralları" içinde), Çevrimiçi oda, Serüven katı. Kilit notu (`RoomLockNote`) en üstte.
+- **Savaşı kur her yerden (O1):** alttaki yapışkan çubuk (`gm-startbar`): "Parti N · harita · N düşman", eksik varken "N eksik: ilk
+  eksik", kilitliyken not; düğme aynı `data-testid="map-start"`. Zar istemi (`DicePrompt`) çubuğun içinde.
+- **Oda kuralları (O2):** varsayılan katlı (`RoomRules` `open` kalktı); oda ayarları katının içinde.
+- **Yeni odada parti (O3, ONAY BEKLİYOR):** yalnız bu oturumda kurulan oda, parti boşken açılışta hazır karakterleri (en çok 6) bir
+  kez işaretler (`autoPartyRoom`); kilitli, çevrimiçi kopyalı ya da dolu odada değişmez; var olan oda açılınca yapılmaz.
+- **Geliştirici metni (O4):** çevrimiçi oda açıklaması (sunucu komutu dahil) "Nasıl çalışır?" katında; "Çevrimiçi aç" düğmesi açıkta
+  (e2e betikleri doğrudan tıklar). "Yolculuk (deneme)" anahtarı katlı oda kurallarında kaldı; Ayarlar ▸ Geliştirici'ye taşınması
+  Ayarlar paketine (bu görevde Ayarlar yok).
+- **Düşman listesi:** seçilenler üstte "Seçilenler (N)"; güç kademeleri katlı (`tier-fold`; arama ya da kademe süzgeci varken açık).
+  Bölge çipleri (10) açık kaldı: `check:harita` hepsine tıklar ve en sık yolun ilk adımı (6 sınırının istisnası, ONAY BEKLİYOR).
+- Ölçüm (gerçek build, Oda kur → savaş): tık 5 → 4; lobi yüksekliği masaüstü 3300 → 2010 px, telefon dikey 4288 → 2069 px; görünür
+  denetim 197 → 24; "Savaşı kur" önce sayfanın dibinde (y ≈ 3200), şimdi ilk ekranda. Test: `od1-oda.test.tsx` kilit notu
+  beklentisi `RoomLockNote`'a taşındı (gerekçe: not oda ayarları katından üste ayrıldı); yeni `src/screens/arayuzSade3.test.tsx`.
+
 ## ARAYUZ-SADE-2: karakter sihirbazı sadeleştirmesi, ilk paket (2026-11-29; yalnız arayüz ve öneri verisi, kural/kayıt sürümü ve kimlikler değişmedi)
 
 Kullanıcı kararları (ARAYUZ-SADE-1 soruları; plan `harita/belgeler/ARAYUZ-SADE-1.md`). Yalnız sihirbaz; oda lobisi, karakter kartı,

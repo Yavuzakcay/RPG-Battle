@@ -152,6 +152,10 @@ export const en: Strings = {
     lineParty: (n: number): string => `Party: ${n} character${n === 1 ? '' : 's'}`,
     lineLast: (d: string | null): string => (d ? `Last played: ${d}` : 'Not played yet'),
     settings: 'Room settings', settingsHelp: 'They lock for a battle once it starts. Later battles use the new settings.',
+    settingsSummary: (dice: string, hp: string, aiParty: string, aiFoes: string) => `Dice: ${dice} · HP: ${hp} · AI: ${aiParty} / ${aiFoes}`,
+    startSummary: (party: number, map: string, foes: number) => `Party ${party} · ${map} · ${foes} ${foes === 1 ? 'enemy' : 'enemies'}`,
+    startMissing: (n: number, first: string) => `${n} missing: ${first}`,
+    pickedFoes: (n: number) => `Selected (${n})`,
     hpVis: 'Enemy HP visibility', hpVisHelp: { gizli: 'Enemy health is never shown.', etiket: 'A short label like healthy or wounded.', yuzde: 'Shown as a percentage.', tam: 'The full number is shown.' } as Record<string, string>,
     hp: { gizli: 'Hidden', etiket: 'Label', yuzde: 'Percent', tam: 'Full' } as Record<string, string>,
     band: { full: 'Healthy', hurt: 'Wounded', bloodied: 'Badly wounded', dying: 'Near death', down: 'Down' } as Record<string, string>,
@@ -186,7 +190,7 @@ export const en: Strings = {
   },
   /** Task ODA-1: online room (O1: tabs in the same browser; watch only). */
   odaCevrimici: {
-    title: 'Online room', help: 'Players join with the room code: phones on the same Wi-Fi open the app from the room server address (npm run oda-sunucu); without a server, tabs of this browser. Everyone plays their own character on their turn.',
+    title: 'Online room', howTo: 'How does it work?', help: 'Players join with the room code: phones on the same Wi-Fi open the app from the room server address (npm run oda-sunucu); without a server, tabs of this browser. Everyone plays their own character on their turn.',
     open: 'Go online', close: 'Go offline', code: 'Room code', opening: 'Opening…', openFailed: 'Could not open the room.',
     members: 'Joined', noMembers: 'Nobody has joined yet.', online: 'online', offline: 'disconnected', watcher: 'watcher',
     copies: (n: number): string => `${n} character cop${n === 1 ? 'y' : 'ies'}`, copyBadge: 'copy',
