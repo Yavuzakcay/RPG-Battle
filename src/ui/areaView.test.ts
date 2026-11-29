@@ -46,7 +46,8 @@ describe('alan önizlemesi', () => {
     expect(p.hexes.every((h) => !sameHex(h, o(2, 3)))).toBe(true);
   });
   it('kayıt sürümü 19 (Görev B2); eski (15) kayıt yüklenir', () => {
-    expect(SAVE_VERSION).toBe(27); // MC3 slot_spent.pact için 27 (KARAR104 26, KARAR101 25; Ready 24; Kuyruk 43: 22–23)
+    // Entegrasyon 2026-11-28: sayı sabit yazılmaz (birlesik'te 27 bayattı: kayıt 28'di); güncel sürüm yüklenebilenlerin sonuncusu.
+    expect(LOADABLE_VERSIONS.at(-1)).toBe(SAVE_VERSION);
     expect(LOADABLE_VERSIONS).toContain(15);
     expect(restoreSession(JSON.stringify({ version: 15, savedAt: '', events: [{ type: 'battle_started', state: arena() }] })).ok).toBe(true);
   });

@@ -47,8 +47,9 @@ import { needHealMoral } from './imza54';
 import { senseSees } from './sight';
 import { resourceLeft, type AttackOption, type BattleEvent, type BattleState, type Buff, type Combatant, type UsableFeature } from './types';
 import { te99On } from './te99Surum';
+import { sakatlikLohMaliyet, sakatlikSifaOk } from './sakatlik';
 
-type UseFeature = { feature: string; targetId?: string; amount?: number; cure?: boolean; to?: Offset; choice?: string; crossSide?: true };
+type UseFeature = { feature: string; targetId?: string; amount?: number; cure?: boolean; injury?: string; to?: Offset; choice?: string; crossSide?: true };
 
 const spellOf = (name: string | undefined) => spells.find((s) => s.name === name);
 
@@ -109,10 +110,15 @@ export function featureProblem(state: BattleState, actor: Combatant, cmd: UseFea
     if (target.life === 'dead') return `${target.name} öldü.`;
     if (e.touch && !touching(state, actor, target)) return 'Dokunmak için bitişik olmalısın.';
     const amount = cmd.amount ?? 0;
-    const cost = amount + (cmd.cure ? e.cureCost : 0);
+    // Görev SAKATLIK-S3-A: kalıcı sakatlık kaldırma (havuz maliyeti kademeden; HP vermez; G8: Restoring Touch şartı yok).
+    const inj = cmd.injury ? target.sakatliklar?.find((r) => r.id === cmd.injury) : undefined;
+    if (cmd.injury && !inj) return `${target.name} üzerinde bu sakatlık yok.`;
+    if (inj && !sakatlikSifaOk(inj, 'loh')) return 'Bu sakatlık yalnız tapınakta iyileşir.';
+    const cost = amount + (cmd.cure ? e.cureCost : 0) + (inj ? sakatlikLohMaliyet(inj.kademe) : 0);
     if (amount < 0 || !Number.isInteger(amount)) return 'Geçersiz miktar.';
     if (cost <= 0) return 'İyileştirilecek miktar seçmelisin.';
     if (cost > left) return `Havuzda ${left} puan var.`;
+    if (inj) return null;
     if (cmd.cure && !curesOf(actor, e.cures).some((c) => target.conditions.includes(c))) return `${target.name} üzerinde kaldırılacak durum yok (${curesOf(actor, e.cures).join(', ')}).`;
     if (!cmd.cure && target.hp >= target.maxHp) return `${target.name} zaten tam sağlıklı.`;
   }
@@ -162,14 +168,18 @@ export function executeUseFeature(state: BattleState, actor: Combatant, cmd: Use
   if (e.kind === 'healPool') {
     const target = (cmd.targetId ? state.combatants[cmd.targetId] : actor) as Combatant;
     const amount = cmd.amount ?? 0;
-    const cost = amount + (cmd.cure ? e.cureCost : 0);
+    const inj = cmd.injury ? target.sakatliklar?.find((r) => r.id === cmd.injury) : undefined;
+    const injCost = inj ? sakatlikLohMaliyet(inj.kademe) : 0;
+    const cost = amount + (cmd.cure ? e.cureCost : 0) + injCost;
     events.push({ type: 'feature_used', actorId: actor.id, feature: f.resource as string, remaining: resourceLeft(actor, f.resource as string) - cost });
+    // Görev SAKATLIK-S3-A: sakatlık kaldırma (doğrulama `featureProblem`'da).
+    if (inj) events.push({ type: 'injury_healed', targetId: target.id, id: inj.id, label: f.name });
     if (cmd.cure) {
       // Kuyruk 19: Restoring Touch (Paladin 14): ek durumlar; her biri 5 puan (havuz yettikçe sırayla).
       const cures = curesOf(actor, e.cures).filter((x) => target.conditions.includes(x));
-      const budget = resourceLeft(actor, f.resource as string) - amount;
+      const budget = resourceLeft(actor, f.resource as string) - amount - injCost;
       const take = cures.slice(0, Math.max(1, Math.floor(budget / e.cureCost)));
-      events[events.length - 1] = { type: 'feature_used', actorId: actor.id, feature: f.resource as string, remaining: resourceLeft(actor, f.resource as string) - amount - e.cureCost * take.length };
+      events[0] = { type: 'feature_used', actorId: actor.id, feature: f.resource as string, remaining: resourceLeft(actor, f.resource as string) - amount - injCost - e.cureCost * take.length };
       for (const c of take) events.push({ type: 'condition_changed', targetId: target.id, condition: c, present: false, reason: f.name });
     }
     if (amount > 0) {
@@ -340,7 +350,8 @@ export function wardSources(state: BattleState, attacker: Combatant, target: Com
   // Kuyruk A6 (sürüm 35, `str`): yalnızca STR tabanlı saldırı (Ray of Enfeeblement: Finesse'te DEX seçilmişse ve büyüde değil).
   // Görev TE99 (99+, SRD 5.2.1 s. 92 "any D20 Test that involves Strength or Dexterity"): eğitimsiz zırh yalnız STR/DEX'li saldırıda.
   const t99s = te99On(state) && !!opts.notStrDex;
-  for (const e of attacker.effects ?? []) if (e.attackDis && !(t99s && e.attackDis.strDex) && (e.attackDis.str ? (opts.str ?? opts.melee) : (!e.attackDis.melee || opts.melee))) out.push({ effect: 'disadvantage', reason: e.name });
+  // Görev SAKATLIK-S1 (`ranged`): yalnız menzilli saldırı (bulanık görüş; bu alan yalnız 111+ sakatlık etkisinde).
+  for (const e of attacker.effects ?? []) if (e.attackDis && !(t99s && e.attackDis.strDex) && (e.attackDis.ranged ? opts.melee === false : e.attackDis.str ? (opts.str ?? opts.melee) : (!e.attackDis.melee || opts.melee))) out.push({ effect: 'disadvantage', reason: e.name });
   // Kuyruk A7 (sürüm 36): güneş ışığına duyarlı yaratık güneş ışığı alanında (Daylight) saldırıda dezavantajlı.
   if (attacker.traits?.includes('sunlight-sensitive') && ruleVersion(state) >= 36 && zonesAt(state, attacker.pos).some((z) => (z.spec ?? zoneSpecOf(z))?.sunlight)) out.push({ effect: 'disadvantage', reason: 'Sunlight Sensitivity' });
   // Kuyruk K64b: Magic Circle: seçilen türün silindirdeki hedefe (ters yönde dışarıdakine) saldırısı dezavantajlı.

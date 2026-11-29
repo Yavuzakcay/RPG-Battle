@@ -7,7 +7,7 @@
  */
 import { distance, ring, withinRange, type Offset } from '../rules/hex';
 import { getMonster } from '../data';
-import { gucOf } from './katalog109Data';
+import { gucKimligi, gucOf } from './katalog109Data';
 import { katalog109On } from './katalog109Surum';
 import { combatantFromMonster } from './create';
 import { lateSummonEvents } from './monsterSetup';
@@ -41,7 +41,7 @@ export function spawnMonsters(state: BattleState, owner: Combatant, monsterId: s
 
 /** Faz anındaki eklemeler. */
 export function k109PhaseEvents(state: BattleState, c: Combatant): BattleEvent[] {
-  const f = gucOf(state, c.monsterId)?.faz2;
+  const f = gucOf(state, gucKimligi(c))?.faz2;
   if (!f || !state.map || !c.pos) return [];
   const size = sizeOf(state);
   const out: BattleEvent[] = [];
@@ -83,7 +83,7 @@ export function k109PhaseEvents(state: BattleState, c: Combatant): BattleEvent[]
 export function phaseTurnStartEvents(state: BattleState, id: string): BattleEvent[] {
   const c = state.combatants[id];
   if (!c || !katalog109On(state) || c.faz !== 2 || c.hp <= 0) return [];
-  const t = gucOf(state, c.monsterId)?.faz2?.turBasiCagir;
+  const t = gucOf(state, gucKimligi(c))?.faz2?.turBasiCagir;
   if (!t) return [];
   const alive = Object.values(state.combatants).filter((o) => o.summon?.by === c.id && o.summon.spellId === `k109:faz2t-${t.monster}` && o.hp > 0 && !o.summon.gone).length;
   return spawnMonsters(state, c, t.monster, Math.min(t.count, t.max - alive), `faz2t-${t.monster}`);

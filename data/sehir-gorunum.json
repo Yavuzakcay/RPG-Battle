@@ -185,8 +185,8 @@
     },
     {
      "id": "beyaz-sehir/sifa-evi",
-     "tr": "Şifa evi",
-     "en": "House of Healing",
+     "tr": "Tapınak",
+     "en": "Temple",
      "x": 0.75,
      "y": 0.1,
      "komsular": []
@@ -390,8 +390,8 @@
     },
     {
      "id": "liman/sifa-evi",
-     "tr": "Şifa evi",
-     "en": "House of Healing",
+     "tr": "Tapınak",
+     "en": "Temple",
      "x": 0.34,
      "y": 0.4,
      "komsular": []

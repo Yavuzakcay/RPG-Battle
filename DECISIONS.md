@@ -14,6 +14,13 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   **K4** kalan ≤ 5 kayıtta hepsi (`sayfaKalanEnCok`). **K6** bağlantı izi listeyi ve liste durumunu saklar. **K5** yapılmayacak.
   Ayrıntı `harita/belgeler/DUNGEONDEX-DENETIM.md`.
 
+## SAKATLIK-S3-B: şifa yollarının arayüzü (2026-11-29; yalnız arayüz, kural sürümü ve kayıt sürümü değişmedi)
+
+- Savaş: Lesser/Greater Restoration kartında sakatlık seçimi (Otomatik + uygun sakatlıklar), Heal/Mass Heal'de "Ayrıca kaldırır"; Lay On Hands "Can ver / Sakatlık kaldır" (maliyet 5/10/20; yalnız tapınaklık ve havuz yetmeyen pasif, nedeniyle).
+- Serüven kampı `CampHeal`: şifacı + yol düğmeleri `sakatlikSifaSecenekleri` (motor `injuryCampHeal` kuru çalıştırması; nedeni `title`), ölü üye seçilemez. Karakter listesinde kamp tedavisi yok (K3).
+- "Şifa evi" her yerde "Tapınak"/"Temple" (`sehir-gorunum.json` etiketleri elle; ⚠ betik yeniden üretirse döner). Tedavi düğmesi günleri uzun dinlenme olarak yazar.
+- S4'e: çoklu sınıf Lay On Hands havuzu (ilk sınıf kiti), Warlock Pact slotu kampta yok, MapBattle seçicilerine statik test yok. Rapor `harita/belgeler/SAKATLIK.md` §13.
+
 ## DUNGEONDEX-DUZEN: vitrin logosu, tek yedek, Invocation ve Metamagic ayrı kayıt türü (2026-11-28; yalnız arayüz ve görsel eşleme, kural/kayıt sürümü değişmedi)
 
 - **Denetim:** `harita/belgeler/DUNGEONDEX-DENETIM.md` (kategori başına tür, görsel, dil, glif, liste/gezinme, yerleşim, bağlantı; karar bekleyenler K1–K5).
@@ -45,6 +52,76 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   Eksik sayılmaz (`characterIssues` Alignment'a bakmaz).
 - Savaşta `houseRules.hizalanma: true` artık kurulumda yazılır; motor bu bayrağı okumaz (yalnız `alignmentMoralOn`, Moral bağı
   kapalıyken etkisiz).
+## SAKATLIK-S3-A: şifa yolları ve S2 kararları (2026-11-28; kural sürümü 111 kapısı, kayıt sürümü 29'a `injury_healed`; sürüm artmadı)
+
+- Dal: `claude/elegant-thompson-os0qhw`, entegrasyon dalı `claude/entegrasyon-2026-11-28` (S1 + S2 + Heroic 112/30) birleştirildi; birlesik'te S1/S2 yok. Yeni olay `injury_healed` ve `drain_restored.keep` kayıt sürümü 29 içinde (29 ve 30 henüz yayımlanmadı); davranış `sakatlikSurumOn` (111) kapısının arkasında, kayıt yalnız 111+ savaşta oluştuğu için eski kayıt/replay etkilenmez.
+- **Eşleme veride** (`data/sakatlik.json` kademede `sifa`, sakatlıkta `yalnizTapinak`, `layOnHands` 5/10/20, `buyuKurali`): Lesser Restoration körlük, sağırlık, hafif zehir izi; Greater Restoration solgunluk, iç kanama, zihin yarası, bütün zehir izi kademeleri; Heal ve Mass Heal körlük, sağırlık, zehir izi (K1; SRD birlikte bitirir: `hepsi`); Regenerate kırık bacak, yaralı kol (`hepsi`; veride savaş dışı, yalnız kamp); yara izi ve donuk uzuv yalnız tapınak. Wish yok. Kodda büyü/sakatlık adı koşulu yok.
+- **Lay On Hands** (`use_feature.injury`): havuzdan kademe maliyeti, HP vermez, Restoring Touch şartı yok (G8), yalnız tapınaklık sakatlıkta red.
+- **Büyüler**: Lesser/Greater Restoration `choice: 'sakatlik:<id>'`; seçimsiz Lesser, kaldırılacak durum bir sakatlığın süren etkisinden geliyorsa o sakatlığı, durum yoksa ilk uygun sakatlığı kaldırır (döküm başına tek). Greater Restoration'ın `gr-maxhp`/`gr-ability` seçimleri sakatlık payını geri vermez (`keep`; yalnız pay varsa seçim sunulmaz). Heal/Mass Heal iyileştirdiği hedefin uyan sakatlıklarını kaldırır (`spells69.ts`).
+- **S2-1**: 111+ savaşta kayıtlı sakatlıklar ev kuralı kapalıyken de uygulanır; yeni sakatlık yalnız kural açıkken (işaret `sakatlikOn`).
+- **Kamp** (`sakatlik_sifa` → `seruven_sifa`): büyüyü bilen (`spellNames`) diri, HP'si 0'dan büyük üye, büyü seviyesinde ya da üstünde en düşük slotu harcar; Lay On Hands sınıf özelliğinin `healPool` kaynağından. Ölü hedef red. Karakter listesinde yok (K3).
+- **Tapınak** (S2-2): tedavi günleri gün başına uzun dinlenme (bütün parti `longRestStatus`, 0 HP'de SRD/Kolay kipi), `rests += gün`, serbest gezintide saat de 24 × gün. Kasaba (`kasaba-ornek`, kopyalarıyla) tapınaklı (S2-6). Bedeller değişmedi (S2-7).
+- ⚠ Kampta Heal/Mass Heal da `hepsi` kuralıyla; çoklu sınıflı şifacıda Lay On Hands kaynağı ilk sınıfın kitinden aranır (`classKit`); Warlock Pact slotu kampta harcanmaz.
+
+## ENTEGRASYON 2026-11-28: DUSMAN-KAGIT-1 + SAKATLIK-S1 + HEROIC-INSPIRATION-TAM (kural sürümü 112, kayıt sürümü 30)
+
+- Dal `claude/entegrasyon-2026-11-28` (birlesik `7a8c1182` üstüne sırayla). DUSMAN-KAGIT-2A dalı/commit'i uzakta yok; eklenmedi.
+- **Sürüm çakışması (kullanıcı kararı):** SAKATLIK-S1 111 / kayıt 29 kalır (`sakatlikSurum.ts`); HEROIC-INSPIRATION-TAM 112 / kayıt 30'a taşındı (`heroic111Surum.ts` → `heroic112Surum.ts`, `HEROIC112_VERSION` 112, `heroic112On`, savaşçı işareti `hi111` → `hi112`, test `heroic112.test.ts`). ≤ 110 eski davranış, 111 yalnız sakatlık, 112 ikisi. Kayıt 3–30 yüklenir.
+- **Kâğıt düşman:** sakatlanmaz (`sakatlikAday` yalnız parti tarafı); Heroic Inspiration'da Heroic dalının kuralı aynen: kâğıttan gelen her savaşçı (`raceId`, canavar/çağrı/sivil değil; taraf bakılmaz) `hi112` alır, hakkı varsa (Human tam kopyası 1) kullanır; Game Master verişi/aktarma aynı taraf içinde.
+- Sürüm sayısını sabit yazan testler (`ruleVersion.test.ts`, `s1.test.ts`, `statusFx.test.ts`) güncel sürümü `CURRENT_RULES`/sürüm sabitinden okur: her yeni kural sürümünde aynı satırlar yeniden çakışıyordu.
+- Rapor `harita/belgeler/ENTEGRASYON.md`.
+## DUSMAN-KAGIT-2B: katalog güçleri kâğıt bossta (2026-11-28; kural sürümü 110 ve kayıt sürümü 28 değişmedi)
+
+- `gucKimligi(c) = c.monsterId ?? c.katalogId` (`katalog109Data.ts`); 6 dosyada 10 katalog okuması buna geçti (aura/pasif, başlangıç etkileri, bağlı alanlar, Faz 2 eklemeleri ve tur başı çağrısı, LR temizliği, Rebirth, Soul Bond, binek bağı, yakalama sınırı) + efsanevi yamalar (`boss.ts`). Canavar yolu birebir aynı (canavar kimliği önce).
+- Katalog kimliği profilin `katalog` alanından **ayrı savaşçı alanına** (`Combatant.katalogId`) yalnız B kurulumunda yazılır: A ile kurulmuş (profilinde `katalog` olan) bir savaşçı eski kayıtta `katalogId` taşımaz, aynı çözülür. Bu yüzden sürüm gerekmedi.
+- Savaş başı katalog kurulumu canavarla tek işlev (`monsterAbilities.ts` `k109Setup`; canavar satırları aynı sırada, kâğıt boss yalnız bu geçiş + bağlı alanlar; SRD canavar yetenekleri yok).
+- Kapsam dışı (kullanıcı kararı): saldırı/yetenek adına bağlı `ekler`, `saveEk`, `hedefSayisi`, `alanBirak`, `yetenekler`, `yetenekEkle` (canavar saldırı ve yetenek adlarıyla anahtarlı; kâğıt silahlarına uymuyor). Yalnız dost katalog kaydı profile bağlanamaz (doğrulama).
+- Doğrulama: 26 katalog canavarı × 2 tohum savaş olay akışı hash'i B öncesi = sonrası; 3 tohum 109 = 110 = altın; `sim:boss` önce = sonra. Rapor `harita/belgeler/DUSMAN-KAGIT-2B.md`.
+
+## DUSMAN-KAGIT-2 (A): boss profili kâğıt düşmanda (2026-11-28; kural sürümü 110 ve kayıt sürümü 28 değişmedi)
+
+- Kullanıcı kararı: iki aşama (A: katalog dışı her şey; B: `katalog-gucler.json` bağlantısı ayrı görev). Kural sürümü artmadı: profil yalnız yeni kurulan kâğıt bosslarda okunur, eski kayıt/replay ve canavar yolu aynı (3 tohum 109 = 110 = altın; `sim:boss` tablosu önce = sonra).
+- Profil kâğıtta (`CharacterSheet.bossProfili`) ve `data/kagit-dusmanlar.json` kaydında; kayıttaki `cr` profildekini ezer. Profil yalnız düşman tarafında uygulanır, partide yok sayılır (savaşçı profilsiz kâğıtla birebir aynı).
+- Mevcut altyapıya bağlandı, yeni mekanik yok: `legendaryOf` (canavar kaydı yoksa profil), `resources.legendaryResistance`, `Combatant.faz2`, `bossFlightMove` bayrağı, `boss-gorsel.json` görseli, Serüven CR'si. Geçersiz profil uygulanmaz (`bossProfilHatalari`).
+- Hex zırh tetiği genelleşti: profil `tetikler` ("yenildi" → eşya varyantı, depo anahtarı `varyant:<esya>=<varyant>`); `bossYenilince.boss` canavar kimliği yolu aynen. Kodda boss adına koşul yok (tarama testi `src/app/bossProfil.test.ts`).
+- ⚠ Biçimdeki (Polymorph/Wild Shape) kâğıt boss efsanevi eylem kullanmaz (canavar yolundaki Polymorph kuralı); efsanevi `strike` kâğıtta adsız (en iyi yakın dövüş silahı). Rapor `harita/belgeler/DUSMAN-KAGIT-2A.md`, şema `harita/belgeler/BOSS-PROFIL-SEMA.md`.
+
+## DUSMAN-KAGIT-1: karakter kâğıdı düşman tarafında (2026-11-28; kural sürümü 110 ve kayıt sürümü 28 değişmedi)
+
+- `combatantFromSheet` `opts.side` (varsayılan parti, savaşçı aynen); `enemies` → `ownerId: null`. Savaşçıda yeni alan yok; kâğıt düşman yüklemle tanınır (`create.ts` `sheetFoe`: düşman, canavar kimliği yok, çağrı/masum/yönetilen değil, seviyeli).
+- Kural sürümü artmadı: eski kayıt/replay'de kâğıt düşman olamaz (önceden kurulamıyordu), yapay zekâ kapıları kâğıt düşman yokken eskisiyle aynı (3 tohum: 109 = 110 = altın).
+- Kâğıt düşman hep **tam kopya** (kayıtlı durum okunmaz), savaş sonu karaktere yazılmaz (`applyBattleResult` yalnız partiye bakar); aynı karakter aynı savaşta hem parti hem düşman olamaz (`planProblems`).
+- 0 HP'de canavar gibi düşer (ölüm save'i yok; SRD "Monsters and Death", Game Master'a bırakılan) — boss için ayrı karar bekliyor.
+- Serüven listesinde `kagit:<kimlik>` → `data/kagit-dusmanlar.json` (boş; ad/kimlik kodda yok). CR `estimateCr` ile (silah + cantrip ölçeği; slotlu büyüler yok, ⚠ büyücüde düşük). Rapor `harita/belgeler/DUSMAN-KAGIT-1.md`.
+## SAKATLIK-S2: sakatlığın karakter, Serüven ve tapınak katmanı (2026-11-28; kural sürümü 111 ve kayıt sürümü 29 değişmedi, karakter kayıt sürümü 4 değişmedi)
+
+- Kaynak `harita/belgeler/SAKATLIK.md` §10. S1 birlesik'te değildi (birlesik 110'da); S2 S1 dalının üstünde.
+- **Kalıcı liste** `CharacterStatus.sakatliklar` (isteğe bağlı; yoksa yazılmaz, eski kayıt aynen). Likantrop laneti yolu: `withStatus` kaydı savaşçıya koyar, `applyBattleResult` savaşçıdan yazar (ölen ve likantrop dönüşen dahil: G10, G11; `revivedStatus` zaten taşıyor). Dinlenmeler (`moralPart`) taşır; kısa/uzun dinlenme yaralı azami HP'nin (`sakatlikHp`) üstüne iyileştirmez.
+- **Savaş başı** (`sakatlik.ts` `sakatlikStart`, `withSakatlikMarks` içinden): yalnız kural açık ve 111+ savaşta, işaretli parti kâğıdında: süren etki + verdiği durum, `maxHpLoss`, `abilityLoss`. Kayıt değerleri toplam olduğundan S1'in tekrar/fark kuralı karakter düzeyinde de tutarlı. **Kural kapalı savaşta kayıtlar etkisiz durur** ve savaş sonunda aynen döner (KARAR GEREKİYOR S2-1).
+- **Serüven** anahtarı `sakatlik` (`data/seruven.json`, varsayılan açık; Serüven kuralları panelinden değişir); savaşlara `seruvenHouse` (Moral `moralHouse` + `sakatlik`). Hızlı savaş ve Game Master kurulumunda ev kuralı varsayılanı kapalı (S1).
+- **Tapınak** komutu `sakatlik_tedavi` → olay `seruven_tedavi`: yerleşimde tapınak (`hub.tapinak`, Moral diriltmesiyle aynı hizmet), diri üye, altın; bedel `data/sakatlik.json` `tapinak` (TASLAK 50/150/300 altın, 1/3/7 gün). Zaman mevcut düzenekten: serbest gezintide `saat += 24 × gün`, yoksa gün = uzun dinlenme sayısı (`rests += gün`, Hapishane takvimi). Parti dinlenmiş sayılmaz (KARAR GEREKİYOR S2-2).
+- **Gösterim** (S4'e kadar küçük): karakter kâğıdında `src/ui/SakatlikList.tsx` (tembel parça), tapınakta tedavi satırları; metin `t().sakatlik`, etki metni ve iyileştirebilecek büyüler veride (`aciklama`, `buyu`; yalnız gösterim, eşleme S3). Yara izi, donuk uzuv ve iç kanama (Force) yalnız tapınakta (kullanıcı kararı; ⚠ SRD Greater Restoration "Any reduction to the target's Hit Point maximum" iç kanamayı da kaldırırdı).
+
+## SAKATLIK-S1: kalıcı yaralanma motoru (2026-11-28; kural sürümü 110 → 111, kayıt sürümü 28 → 29; ev kuralı `sakatlik`)
+
+- Kullanıcı kararı (2026-11-28, mekanik donmasına bilinçli istisna); plan ve kararlar G1–G12 `harita/belgeler/SAKATLIK.md`. Bu aşama yalnız motor (S1); karakter listesi, tapınak, Lay On Hands/büyü eşlemesi ve arayüz S2–S4.
+- **Tek sabit** `src/battle/sakatlikSurum.ts` `SAKATLIK_VERSION` 111 (birlesik'teki son sürüm 110'du); ≤ 110 kayıt/replay'de sakatlık yok. Ev kuralı `sakatlik` varsayılan kapalı (`data/ev-kurallari.json`); Serüven'de açık olması S2'de (`seruvenBattle.ts`, tek satır).
+- **Kapı savaşçı işaretiyle** (`srd96`/`te99` kalıbı): `damageEffects` 48 yerden çağrılıyor ve durum almıyor; `startBattle` sonunda `withSakatlikMarks` sürüm ≥ 111 ve ev kuralı açıkken yalnız parti tarafındaki oyuncu kâğıtlarına (`raceId` var; `monsterId`, masum, çağrı değil) `sakatlikOn` yazar. Kâğıt düşman (düşman tarafında kâğıt), boss ve canavar işaret almaz (testli).
+- **Olay**: `dying` hasar etkisine isteğe bağlı `injury` (zarsız, tablodan; alan yalnız sakatlıkta). Reducer kalıcı listeyi (`Combatant.sakatliklar`), azami HP düşüşünü (`maxHpLoss`, Greater Restoration'ın kaldırdığı alan), yetenek düşüşünü (`abilityLoss`, değiştirici + save) ve süren etkiyi (`sakatlik:<id>`, `effect_ended` + `effect_added` yolundan) yazar.
+- **Tablo** `data/sakatlik.json` (kodda tür/sakatlık adı yok): kademe artanın azami HP'ye oranından (0,50 / 0,67 / 0,84), kademe değerleri toplam (artışta fark uygulanır). G6: hafif körlük bulanık görüş (Algı + menzilli saldırı dezavantajı; yeni `attackDis.ranged`, yalnız sakatlık etkisinde), hafif sağırlık boğuk işitme (yalnız Algı: ⚠ "işitmeye dayalı saldırı" için motorda ayrı yol yok; görülmeyen hedefe saldırı zaten dezavantajlı ve dezavantaj birikmez), orta/ağır gerçek Blinded/Deafened. G7 yaralı kol orta −1d4 saldırı + −1d4 hasar. G3 Force iç kanama (azami HP). G5 Psychic WIS/INT'in yüksek olanı.
+- **G2**: en çok 3; aynı sakatlık tekrarında kademe max(hesaplanan, önceki + 1), en çok ağır; liste doluyken yeni türde en hafif kaydın kademesi +1; değişmeyen kademe olay üretmez.
+- **G4**: çok türlü vuruşta baskın tür (`dominantType`, türe göre toplanan en büyük bileşen) dört ana yolda: silah saldırısı (`features.ts`), canavar saldırısı (`monsters.ts`), iki türlü save büyüsü ve büyü saldırısı (`spells.ts`); diğer yollar tek türlü. `damageEffects`'in 6. parametresi yalnız sakatlık türünü seçer.
+- Bilinen yaklaşıklar: yetenek düşüşü beceri/saldırı bonuslarına yansımaz (`ability_drained` ile aynı); savaşta Greater Restoration (`drain_restored`) sakatlığın azami HP/yetenek düşüşünü de geri verir ama kaydı silmez (S3'te eşlenecek).
+
+## HEROIC-INSPIRATION-TAM: Heroic Inspiration genel kural, kâğıtta kalıcı hak, Game Master verişi (2026-11-28; entegrasyonda kural sürümü 111 → 112, kayıt sürümü 29 → 30)
+
+- **Kaynak:** SRD 5.2.1 s. 7 "Heroic Inspiration" ve Sözlük (s. 182): GM ya da bir kural verir; hak varken yenisi gelirse partide hakkı olmayan bir oyuncu karakterine verilebilir, verilmezse kaybolur ("Only One at a Time"); Human Resourceful uzun dinlenme bitince; Champion Heroic Warrior "savaşta, turunu haksız başlatınca".
+- **Kâğıt (sürümsüz, savaş dışı):** tek kaynak kayıtlı durumda `resources.heroicInspiration` (Human'ın mevcut tür kaynağıyla aynı anahtar, eski kayıt aynen okunur). `currentStatus` hakkı her karakterde tutar (en çok 1; harcanmış 0 görünmez), dinlenmeler korur, `isRested` dinlenmenin vermediği hakkı "dinlenmemiş" saymaz, `applyBattleResult` savaşçıdaki değeri herkesin kâğıdına yazar (Heroic Warrior'ın savaşta verdiği hak da kalır). Yardımcı `src/rules/heroicInspiration.ts` (`grantHeroic`, `heroicPassTargets`).
+- **Savaş (112, tek sabit `src/battle/heroic112Surum.ts`; dalında 111 idi, SAKATLIK-S1 ile çakıştığı için entegrasyonda 112):** savaş başında kâğıttan gelen savaşçılara (`raceId` var, canavar/çağrı/sivil değil) `hi112` işareti; işaretli her savaşçı hakkı kullanır (111 ve altı: yalnız `resourceful`/`heroic-warrior` işaretiyle; eski kayıt/replay aynen). Game Master komutu `grant_inspiration` (çekmecede "✦ Ver"; hedefte hak varsa `passToId` aynı taraftaki işaretli ve hakkı olmayan bir dosta, yoksa olay `lost`), olay `inspiration_granted` (kayıt sürümü 30; 3–30 yüklenir). Oda: GM komutu.
+- **Serüven (sürümsüz):** Game Master komutu `ilham_ver` (Serüven kuralları paneli açıkken parti çubuğunda), düğüm ödülü `reward.ilham: true` (olay/ödül durağı: hakkı olmayan her canlı üyeye bir hak); olay `seruven_ilham`. Veride şimdilik bu ödülü taşıyan düğüm yok (içerik kararı kullanıcıda).
+- **⚠ Yaklaşık (değişmedi):** SRD "herhangi bir zarı hemen yeniden at" der; motor eskisi gibi yalnız **başarısız d20 Testinde** sorar (Sor/Her zaman/Asla, `boon` tetiği). Hasar zarları ve başarılı d20 kapsam dışı (önceki TE99 kararı).
+- **⚠ Aktarma kararı:** hak varken gelen yeni hakkı aktarmak SRD'de oyuncunun seçimi; arayüzde Game Master seçer (aktar/kaybolsun). Human'ın uzun dinlenmede hakkı varken kazandığı yeni hak aktarılmaz (kaybolur).
+
 ## GECE-KATALOG-KALAN: katalog ⚠ düzeltmeleri, kanca listesi 2. tur, motor yaklaşıkları, eşya görsel varyantı (2026-11-28; kural sürümü 109 → 110, kayıt sürümü 28 değişmedi)
 
 - **Kural sürümü 110** (tek sabit `src/battle/katalog110Surum.ts` `KATALOG110_VERSION`, `katalog110On`): 109 savaşları kayıtla açılabildiği için 109'un davranışı değiştirilmedi; bütün davranış farkları 110'a bağlı. Veri katmanı `data/katalog-gucler.json` canavar kaydında `s110` (110+ savaşta kaydın üst anahtarlarının yerine geçer; `katalog109Data.ts` `gucOf`; üretici `python scripts/katalog-gucler.py`). Yeni olay türü yok (`trait_turn`, `map_note`, `spell_cast.countered`, `pushed`, `zone_created`… mevcut olaylar), bu yüzden kayıt sürümü 28 kaldı. Hızlı regresyon `src/sim/katalog110Regresyon.test.ts`: Çöl/Kale/Mağara/Orman 3 tohum, 109 = 110 = MC3 altını.
@@ -2654,7 +2731,6 @@ Soru sorulmadı. EN arayüzde "Description available in Turkish only" notu yerin
 
 
 
-
 ## Dungeondex prospektüsü, Aşama 2: büyü, sınıf özelliği, feat, tür özelliği, alt sınıf (2026-11-20; yalnız arayüz)
 
 Soru sorulmadı. Aşama 1'in kurallarıyla (SRD'den Türkçe özet, sayı testi, ham metin yok). Belge `harita/belgeler/DUNGEONDEX-PROSPEKTUS.md`.
@@ -3304,7 +3380,6 @@ beyaz vurgu adayı yalnız burada; `bos`: maskesiz). Diğer jetonlara dokunulmad
 - **Sonraki adım:** matris düzeltmelerinden sonra `scripts/denge-turu.mjs` ile aynı ölçümleri yeniden çalıştır, tabanla karşılaştır, sonra en çok 3 düzeltme turu (yalnız düşman listesi / bölge çarpanı; `data/monsters.json` değişmez). DENGE.md "Canavar verisi ve yapay zekâ önerileri" listesi (Mage Cone of Cold, K8 kürsü, bölge hücre düzeltmesi, ara seviye çarpanları, `seferler.json` ve `ilk-gun.json` satır içi listeleri) o tura girdi.
 - Kural sürümü 82, kayıt sürümü ve `data/monsters.json` değişmedi. Koşucu `scripts/denge-turu.mjs` ve özetleyici `scripts/denge-turu-ozet.mjs` depoda kaldı (r1–r3 grupları geri alınan denemeleri yeniden üretir).
 
-
 ## Gladyatör sayfaları v2: 768 px hücre (Gemini için)
 
 - Çıktı `docs/sabah/gladyator-sayfa/v2/`: her cinsiyet 4 sayfa 1536×768 (Tiefling+Celestial, Dwarf+Elf, Gnome+Goliath, Halfling+Orc) + Dragonborn tek hücre 768×768 (macenta); `eslesme-v2.csv` (zemin, kaynak hücre, boyut, `ten_hex`). Üretici `scripts/gladyator-v2.py`. Mevcut dosyalara dokunulmadı.
@@ -3326,7 +3401,6 @@ beyaz vurgu adayı yalnız burada; `bos`: maskesiz). Diğer jetonlara dokunulmad
 - Zemin düz #00FF00; her hücrenin kendi zemin rengi kenardan örneklenip figür çıkarıldı (CSV `kaynak_zemin`), sayfada çizgi/ızgara yok. Hücre 640 px, figürün en uzun kenarı hücrenin %65'i, ortalı (her kenarda ≥ %17 boşluk).
 - Dragonborn 2 hücreli sayfa (erkek, kadın): "beyaz taban" beyaz gövdeli figür olarak okundu, Hızır sayfaları gibi macenta (#FF00FF) zemin (yeşilde beyaz/açık gövde halesi sorunlu).
 - Kaynak Goliath erkek hücresindeki küçük leke figür sayılmayıp atıldı.
-
 
 ## Fighter alt sınıfı "Champion / Şampiyon" → "Gladiator / Gladyatör" (yalnız görünen ad)
 
@@ -3719,7 +3793,6 @@ Görev metni "Düşman HP görünürlüğü yalnız savaş…" cümlesinde kesil
 - Izgara koyu (L<45) çizgi koşularından bulunur; bulunamazsa eşit bölme + uyarı. Zemin hücre başına kenar halkasından ölçülür (yeşil/macenta); kenardan bağlı bileşenle silinir (karakter içindeki yeşil/mor ayrıntı kalır), 2 geçişli hale temizliği + zemin sızıntısı bastırma. Ölçek hücre→tuval (`--tuval`, varsayılan 512), yatay ortalı, alta hizalı; B sayfasının 8. hücresi atlanır. Var olan dosya `--zorla` olmadan ezilmez; `--kuru` yazmadan rapor verir (hücre başına zemin, karakter boyu, kenar uzaklığı, kalan zemin pikseli, diğer sınıflarla yükseklik karşılaştırması).
 - Gerçek sayfalar bulutta yok; doğrulama yapay 4x2 sayfalarla (A: 8, B: 7 çıktı).
 - Sınıf düzenleri veriye taşındı: `data/karakter-kesim.json` (sınıf başına `sutun`/`satir`, `girdi`, `cikti`, `sayfalar` slug tabloları; boş hücre `null`). Wizard çıktısı `public/characters` aynı; ilk ek sınıf Barbarian: 3x3, tek sayfa, girdi `assets-ham` kökü `barbarian-<male|female|erkek|kadin>-<irk>.<png|jpg|webp>`, çıktı `public/Subclass/Barbarian/`. Kök klasörde sınıf adıyla başlayıp ayrıştırılamayan dosyalar `--kuru` raporunda uyarı olarak listelenir. Bir sınıf `--sinif` ile seçilir.
-
 
 ## 2026-11-19 — Kemik ve Obsidyen zar temaları kaldırıldı (yalnız veri/görünüm; kural, kayıt sürümü, motor değişmedi)
 - İç zemin (kenardan bağlı olmayan kapalı bölgeler: kol arası, yay içi…): kenar silmesinden sonra anahtar renge dar eşikle (PNG 40, JPG 75, RGB uzaklığı) uyan 4 komşu bileşenlerin hepsi silinir; bölge kenarında 1 geçişli sızıntı temizliği + yumuşak despill; kenardan kopuk 1–3 piksellik zemin renkli noktalar silinir. `--kuru` satırı: opak piksel, içte zemin pikseli (önce → sonra), izole nokta. Gerçek yeşil/macenta ayrıntılar (Phoenix taşı, Map şeridi) anahtardan farklı tonda olduğu için eşik dar; yerelde `--kuru` opak piksel sayılarıyla doğrulanır.
@@ -4186,7 +4259,6 @@ Yeni komut, olay, ilkel ya da ev kuralı yok; her mekanik değişiklik `k75On` (
 - **Yalnız fark:** taban türün bonusları tür seçiminde (tür kartı + "Irk özellikleri" paneli), alt soyun bonusları alt soy seçiminde gösterilir; alt soy metni taban türde zaten olan etkiyi tekrar etmez. 41 soyun taban türle karşılaştırması (`data/races.json`, `data/srd/species.json`): yalnız **Dwarf Tepe** (+1 HP/seviye; taban Dwarven Toughness) ve **Dwarf Yeraltı** (karanlık görüş 120 ft; taban Darkvision 120) tekrar ediyordu. İkisinin buff'ı BOŞ bırakıldı (yeni buff icat edilmedi; karar kullanıcıda), kartta yalnız debuff + "taban tür özellikleri geçerli" notu, kart özeti yalnız debuff + "taban özellikler geçerli". Diğer 39 soyda taban tekrarı yok (Gnome Yeraltı 120 ft taban 60 ft'in farkı; Orc Bataklık zehir direnci tabanda yok).
 - **Test:** `altSoy41.test.tsx` boş buff'lı alt soyları sabitler (`EMPTY_BUFF`) ve Dwarf kartında taban özelliklerin tabanda, farkın alt soyda göründüğünü denetler.
 
-
 ## 2026-11-12 — Kuyruk AS1a-2 İş 3: boyasız orijinal alt soylar (kural sürümü 68'de kalır)
 
 - **Karar (kullanıcı):** her ırkta (Dragonborn hariç; beyaz tabanı ayrı iş) en az bir alt soy boyasız ORİJİNAL jetonla gelir. 13 orijinal: Elf Wood-elf, Dwarf Tepe, Halfling İnce ve Kalın, Orc Orman, Celestial Parlayan Ruh (hale var), Human 4 kültürün hepsi, Tiefling Infernal, Gnome Rock, Goliath Hill. Liste tek yerde: `data/alt-soy-gorunum.json` `orijinal` (`isOriginalLineage`, `src/ui/lineageLook.ts`).
@@ -4196,7 +4268,6 @@ Yeni komut, olay, ilkel ya da ev kuralı yok; her mekanik değişiklik `k75On` (
 - **Test güncellemeleri (gerekçe):** `tint.test.ts` tablo denetimi "orijinal ⇔ null" oldu (eskiden yalnız Wood Elf). ΔE ≥ 15 denetimi korundu; Goliath Hill'in orijinal teni Cloud ve Stone boyamalarına yakın (Cloud/Hill ΔE 6,0–14,7, Hill/Stone 14,6–14,7) ve boyalılar değişmeyecek karardı, bu iki çift için alt sınır düşürüldü (`ORIGINAL_PAIR_MIN`: 5,5 ve 14). **Açık:** Hill ↔ Cloud ayrışması zayıf; Cloud/Stone boyaması değişirse istisna kalkar (karar kullanıcıda).
 - **Tiefling Kanatlı** orijinal/boyalı listelerinde yoktu: boyalı bırakıldı; Infernal orijinal olunca eski gül tinti (h345) ona ΔE 11'e düştüğü için tinti altın-zeytin yapıldı (h90, c40, dL+10; ΔE ≥ 15 geçer; ölçümü elle). Karar kullanıcıda.
 - **Görsel doğrulama:** `docs/alt-soy-dwarf.png` oluşturucu önizlemesi Dwarf Tepe (orijinal) ↔ Dağ ↔ Yeraltı yan yana. Kayıtlı karakterlerde yalnız görünüm değişir (Infernal, Rock, Hill); mekanik değişmez.
-
 
 ## 2026-11-12 — Kuyruk AS1a: 41 alt soy, mekaniksiz yarısı (kural sürümü ARTMAZ, 68'de kalır)
 
@@ -4210,7 +4281,6 @@ Yeni komut, olay, ilkel ya da ev kuralı yok; her mekanik değişiklik `k75On` (
 - **Testlerde güncelleme (gerekçe):** `data.test.ts` miraslı tür denetimi `lineageOptional` türlerde `defaultLineage` yok diye ayrıldı, Tiefling soyları `winged` içerir; `tint.test.ts` tint/maske tablosu denetimi `data/alt-soy-gorunum.json` `maskesizIrklar` (Dwarf, Halfling, Orc, Human) dışındaki ırklara uygulanır (bu ırkların ten maskesi yok; renk CSS filtresiyle).
 - **Görünüm** (`src/ui/lineageLook.ts`, `LookFrame.tsx`, `data/alt-soy-gorunum.json`; yalnız görsel): Tiefling Kanatlı ve Gnome Yeraltı `data/soy-renkleri.json` tint satırı (+ `npm run soy-maske` yalnız `data/soy-olcum.json` ölçümü yenilendi; ΔE ≥ 15 geçti; Goliath ölçümü yerel kafa kaplaması kaynağı olmadığı için eski değerinde bırakıldı, betiğin sildiği `public/characters/bas/*` geri alındı); Dwarf/Orc/Halfling/Human için CSS `filter`; Halfling İnce/Kalın en-boy oranı; üç kanat yuvası (Tiefling, Celestial Kırık Kanat, Dragonborn Draconic Flight; sprite yoksa efekt sistemindeki `efekt-kanat-seytan/melek/ates` şeridinin ilk karesi yer tutucu, Dragonborn yalnızca uçarken ve 5. seviyeden); Celestial: Parlayan Ruh haleli (varsayılan), Kırık Kanat halesiz (üst %9,5 kırpılır; hale 256 px çizimde satır 8–23) + kanat, Gece Gözyaşı halesiz + koyu filtre. Bağlandığı yerler: oluşturucu jeton önizlemesi ve karakter listesi kartı. **Savaş jetonuna bağlanmadı:** `Avatar` tipi `src/battle/types.ts`'te (savaş dosyası, yasak); AS1b/MB3 sonrası.
 - **Dragonborn beyaz tabanı** AS1a kapsamı dışı.
-
 
 ## 2026-11-12 — Kuyruk MB1: binek çekirdek SRD kuralları (kural sürümü 68)
 
@@ -4278,7 +4348,6 @@ Yeni komut, olay, ilkel ya da ev kuralı yok; her mekanik değişiklik `k75On` (
   - **Find Greater Steed** SRD 5.2.1'de yok (⚠): yalnız ek paket.
 - **Taban:** tam test (main f740c07) 375 dosya geçti + 1 atlandı, 4410 test geçti + 7 atlandı, 0 kırık (681 sn).
 
-
 ## 2026-11-11 — Kuyruk SU3: su dokusunun hex listesi mekanik sudan ayrıldı (yalnız görsel; kural sürümü 66, SAVE_VERSION, motor, YZ, harita `tiles`, replay değişmedi)
 
 - **Veri (`data/efekt-baglama.json` `su`):** `haric` (harita kimliği → `[sütun, satır]`, 1 tabanlı, harita JSON'u gibi; doku çizilmeyen `w`), `ekle` (doku çizilen sığ `n`), `ekleOpaklik` 0,7, `kiyiOpaklik` 0,5, `kenarYumusat` 1,5 (px). Adres biçimi belirsizdi; harita JSON'unun 1 tabanlı biçimi seçildi. Varyantlar aynı `tiles`'ı paylaştığı için harita kimliği yeterli.
@@ -4287,7 +4356,6 @@ Yeni komut, olay, ilkel ya da ev kuralı yok; her mekanik değişiklik `k75On` (
 - **Mekanik ayrımı testle sabit (`src/ui/fx/su3.test.ts`):** `haric` altıgeni `tiles`'ta `w`, `isWater`/`shoreDistances` su sayar, dokuda yok; `ekle` altıgeni mekanikte `n`; `battle/rules/map/app/sim` altında `waterHexes`/`fxPlan`/`efekt-baglama.json` içe aktarımı yok.
 - **Eski testler:** `fxPlan.e4b.test.ts` su testleri güncellendi (gerekçe: Heykel Gölü ve Vaha artık `ekle` ile sığ dalga içeriyor, liste sayısı `harf − haric + ekle`; derin `w` hâlâ yalnız havuz).
 - **Görüntü:** `docs/su3/su3-once-sonra.jpg` (Heykel Gölü, Vaha, Kale Önü; gerçek `FxGround` Vite sayfası, geçici harness depoya girmedi). Kale Önü hendeği duvar ve kara komşusu yüzünden bütünüyle kıyı sayılıp belirgin soluklaştı; ölçüte uygun, ama piksel maskesi (SU1 seçenek b) bu kuyrukta yok: kullanıcı karar verir.
-
 
 ## 2026-11-11 — Kuyruk SU1: Su hex denetimi (salt okuma; kural sürümü 66, SAVE_VERSION, veri, kod, görsel değişmedi)
 
@@ -4848,7 +4916,6 @@ Yeni komut, olay, ilkel ya da ev kuralı yok; her mekanik değişiklik `k75On` (
   - **Parti YZ'sinin süzülme düzeyi:** yakın dövüşe karşı fayda yok; yalnız yer etkisinden kaçınma için kullanılabilir.
   - **Düşman uçan menzilli YZ'si** yükselme kuralını kullanmıyor (K71c: yakın dövüş için hava yeri, menzilli şimdiki irtifasından). Yalnız parti.
 
-
 ## 2026-11-09 — Kuyruk U1a: uçuş ilkeli motor tarafı (süzülme, sabit hız, azami irtifa, seviye eşiği; kural sürümü 61)
 
 - **Sürüm:** `wip/u1a` (`wip/k72` 30ab3f2 üstüne). Kural sürümü 60 → 61.
@@ -4920,7 +4987,6 @@ Yeni komut, olay, ilkel ya da ev kuralı yok; her mekanik değişiklik `k75On` (
   - K73: parti dikey taktiği (süzülme ve uçuş kademeleriyle YZ).
   - Fly büyüsünün veri notu (`a8.sigmayan`) eskimiş.
   - `sim:k26`'ya `--kural-surumu` desteği.
-
 
 ## 2026-11-09 — Kuyruk K72: tavan bölgeleri, sur üstünde durma (K5), çok katlı bina (kural sürümü 60)
 

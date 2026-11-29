@@ -1,0 +1,125 @@
+/**
+ * Görev DUSMAN-KAGIT-2 (A aşaması): karakter kâğıdındaki isteğe bağlı boss profili (`CharacterSheet.bossProfili`). Kâğıttan
+ * kurulan **düşmana** (`combatantFromSheet` `side: 'enemies'`) savaş başında kopyalanır (`Combatant.bossProfil`; replay
+ * profilden bağımsız, olayda savaşçının kopyası). Partideki kâğıtta yok sayılır. Kodda hiçbir boss adı ya da kimliği yok:
+ * davranışın tamamı veriden (şema harita/belgeler/BOSS-PROFIL-SEMA.md).
+ *
+ * Mevcut boss altyapısının aynısı okunur, yeni mekanik yok:
+ * - `efsanevi`: `data/efsanevi.json` `monsters[id]` biçimi (`boss.ts` `legendaryOf` canavar kaydı yoksa profili okur).
+ * - `lr`: Legendary Resistance (N/Day) → `resources.legendaryResistance` (canavardaki gibi; kullanım `effectDice.ts`).
+ * - `faz2`: canavar kaydının `faz2` bloğu (`faz2.ts`; kural sürümü 107+).
+ * - `yz.ucus`: uçan boss yapay zekâsı (`ai.ts` `bossFlightMove`; varsayılan açık, `false` kapatır).
+ * - `tetikler`: genel tetik (olay, koşul, etki); şimdilik "yenildi" → eşya görsel varyantı (`app/itemVariant.ts`; yalnız görünüm).
+ * - `gorsel`: `data/boss-gorsel.json` anahtarı (jeton görseli).
+ * - `cr`: Serüven XP'si için elle CR (yoksa tahmin; `data/kagit-dusmanlar.json` kaydındaki `cr` bunu ezer).
+ * - `katalog`: `data/katalog-gucler.json` canavar kaydı bağlantısı (Görev DUSMAN-KAGIT-2B): savaşçıya `katalogId`; güçler
+ *   `gucKimligi` ile (aura/pasif, Faz 2 eklemeleri, Rebirth, Soul Bond, LR temizliği, yakalama sınırı, efsanevi yamalar).
+ */
+import gorselData from '../../data/boss-gorsel.json';
+import type { Faz2Block } from '../data';
+import { faz2Errors } from '../rules/faz2Schema';
+import type { LegendaryAction, LegendarySpec } from './boss';
+import { FAZ2_VERSION } from './faz2Surum';
+import { allGuc, allyOnlyMonster } from './katalog109Data';
+import type { Avatar, Combatant } from './types';
+
+/** Genel tetik: olay + (ayrılmış) koşul + etki. */
+export interface BossTetik {
+  /** `yenildi`: savaş bitince boss düşman tarafında 0 HP'de ya da ölü. */
+  olay: 'yenildi';
+  /** Ayrılmış: şimdilik desteklenen koşul yok (alan yok ya da boş nesne). */
+  kosul?: Record<string, never>;
+  /** Etki: eşyanın görsel varyantı (`data/esya-gorsel-varyant.json` eşya kimliği ve varyant anahtarı). */
+  etki: { esyaVaryant: { esya: string; varyant: string } };
+}
+
+export interface BossProfil {
+  efsanevi?: LegendarySpec;
+  lr?: number;
+  faz2?: Faz2Block;
+  yz?: { ucus?: boolean };
+  tetikler?: BossTetik[];
+  katalog?: string;
+  gorsel?: string;
+  cr?: string;
+}
+
+const KNOWN = new Set(['efsanevi', 'lr', 'faz2', 'yz', 'tetikler', 'katalog', 'gorsel', 'cr']);
+const KINDS = new Set<LegendaryAction['kind']>(['strike', 'rays', 'command', 'spell', 'save', 'teleport', 'buff', 'quake', 'drain', 'heal', 'seal', 'pull']);
+const CR_RE = /^(0|1\/8|1\/4|1\/2|[1-9]|[12]\d|30)$/;
+
+type GorselKaydi = { dosya?: string | null; ortak?: string; olcek?: number };
+const GORSEL = gorselData as unknown as Record<string, unknown>;
+const SECTIONS = ['ana', 'gorseller', 'kadim', 'mucevher'] as const;
+
+/** `boss-gorsel.json` anahtarının kaydı (bölümler sırayla; `ortak` bir kez izlenir). */
+export function bossGorsel(key: string): GorselKaydi | undefined {
+  for (const s of SECTIONS) {
+    const e = (GORSEL[s] as Record<string, GorselKaydi> | undefined)?.[key];
+    if (e) return e.ortak && e.ortak !== key ? bossGorsel(e.ortak) ?? e : e;
+  }
+  return undefined;
+}
+
+/** Profilin hataları (boş: geçerli). `where`: hata metnindeki konum. */
+export function bossProfilHatalari(p: unknown, where = 'bossProfili'): string[] {
+  if (!p || typeof p !== 'object' || Array.isArray(p)) return [`${where}: nesne olmalı`];
+  const b = p as Record<string, unknown>;
+  const out: string[] = [];
+  for (const k of Object.keys(b)) if (!KNOWN.has(k)) out.push(`${where}: bilinmeyen alan "${k}"`);
+  if (b.efsanevi !== undefined) {
+    const e = b.efsanevi as Partial<LegendarySpec> | null;
+    if (!e || typeof e !== 'object' || !Number.isInteger(e.uses) || (e.uses as number) < 1) out.push(`${where}.efsanevi.uses: pozitif tam sayı olmalı`);
+    if (!Array.isArray(e?.actions) || !e.actions.length) out.push(`${where}.efsanevi.actions: boş olmayan liste olmalı`);
+    else e.actions.forEach((a, i) => {
+      if (!a || typeof a.id !== 'string' || typeof a.tr !== 'string' || typeof a.en !== 'string') out.push(`${where}.efsanevi.actions[${i}]: id, tr, en metin olmalı`);
+      if (!KINDS.has(a?.kind)) out.push(`${where}.efsanevi.actions[${i}].kind: bilinmeyen tür "${String(a?.kind)}"`);
+    });
+  }
+  if (b.lr !== undefined && !(Number.isInteger(b.lr) && (b.lr as number) >= 0 && (b.lr as number) <= 10)) out.push(`${where}.lr: 0–10 tam sayı olmalı`);
+  if (b.faz2 !== undefined) out.push(...faz2Errors(b.faz2, `${where}.faz2`));
+  if (b.yz !== undefined) {
+    const y = b.yz as Record<string, unknown> | null;
+    if (!y || typeof y !== 'object' || Array.isArray(y)) out.push(`${where}.yz: nesne olmalı`);
+    else for (const [k, v] of Object.entries(y)) if (k !== 'ucus' || typeof v !== 'boolean') out.push(`${where}.yz.${k}: bilinmeyen ya da true/false değil`);
+  }
+  if (b.tetikler !== undefined) {
+    if (!Array.isArray(b.tetikler)) out.push(`${where}.tetikler: liste olmalı`);
+    else b.tetikler.forEach((t: Partial<BossTetik> | null, i: number) => {
+      const w = `${where}.tetikler[${i}]`;
+      if (!t || t.olay !== 'yenildi') out.push(`${w}.olay: "yenildi" olmalı`);
+      if (t?.kosul !== undefined && (typeof t.kosul !== 'object' || t.kosul === null || Object.keys(t.kosul).length)) out.push(`${w}.kosul: şimdilik koşul desteklenmiyor (boş bırakın)`);
+      const ev = t?.etki?.esyaVaryant;
+      if (!ev || typeof ev.esya !== 'string' || typeof ev.varyant !== 'string') out.push(`${w}.etki.esyaVaryant: { esya, varyant } olmalı`);
+    });
+  }
+  if (b.katalog !== undefined) {
+    if (typeof b.katalog !== 'string' || !allGuc()[b.katalog]) out.push(`${where}.katalog: data/katalog-gucler.json'da olmayan kayıt "${String(b.katalog)}"`);
+    else if (allyOnlyMonster(b.katalog)) out.push(`${where}.katalog: yalnız dost kaydı düşman bossa bağlanamaz "${b.katalog}"`);
+  }
+  if (b.gorsel !== undefined && (typeof b.gorsel !== 'string' || !bossGorsel(b.gorsel))) out.push(`${where}.gorsel: data/boss-gorsel.json'da olmayan anahtar "${String(b.gorsel)}"`);
+  if (b.cr !== undefined && !(typeof b.cr === 'string' && CR_RE.test(b.cr))) out.push(`${where}.cr: CR basamağı olmalı ("1/2", "17"…)`);
+  return out;
+}
+
+/**
+ * Düşman tarafındaki kâğıt savaşçısına profil (geçersiz profil uygulanmaz: veri testleri yakalar). `rules`: savaşın kural
+ * sürümü (Faz 2 yalnız 107+, canavardaki gibi).
+ */
+export function withBossProfil(c: Combatant, p: BossProfil | undefined, rules: number): Combatant {
+  if (!p || bossProfilHatalari(p).length) return c;
+  const copy = JSON.parse(JSON.stringify(p)) as BossProfil;
+  const g = copy.gorsel ? bossGorsel(copy.gorsel) : undefined;
+  const words = c.name.split(' ');
+  const label = words.length > 1 ? `${words[0]?.[0] ?? ''}${words[1]?.[0] ?? ''}` : c.name.slice(0, 2);
+  const avatar: Avatar | undefined = g?.dosya ? { src: g.dosya, bg: '#6b2a2f', label, ...(g.olcek ? { scale: g.olcek } : {}) } : undefined;
+  return {
+    ...c,
+    bossProfil: copy,
+    ...(avatar ? { avatar } : {}),
+    ...(copy.lr ? { resources: { ...c.resources, legendaryResistance: copy.lr } } : {}),
+    ...(copy.faz2 && rules >= FAZ2_VERSION ? { faz2: { ...copy.faz2 } } : {}),
+    // Görev DUSMAN-KAGIT-2B: katalog bağlantısı (güçler kural sürümü 109+'da `gucOf` ile; kurulum `monsterAbilitySetup`).
+    ...(copy.katalog ? { katalogId: copy.katalog } : {}),
+  };
+}

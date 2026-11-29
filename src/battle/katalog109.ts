@@ -16,7 +16,7 @@ import { rollDie, rollTag, type Rng } from '../rules/dice';
 import { isIncapacitated } from '../rules/conditions';
 import { katalog109On } from './katalog109Surum';
 import { registerAfterAttack, registerAllyHit, strikeApi, type HitContext } from './reactions';
-import { gucOf } from './katalog109Data';
+import { gucKimligi, gucOf } from './katalog109Data';
 import { castWithoutAction } from './castHook';
 import { applyEvents } from './reduce';
 import { registerCommandEnd, registerTurnStart } from './turnHooks';
@@ -81,7 +81,7 @@ export function lrCleanseEvents(next: BattleState, events: BattleEvent[]): Battl
   const out: BattleEvent[] = [];
   for (const id of users) {
     const c = next.combatants[id];
-    if (!c || c.hp <= 0 || !gucOf(next, c.monsterId)?.lrCleanse) continue;
+    if (!c || c.hp <= 0 || !gucOf(next, gucKimligi(c))?.lrCleanse) continue;
     const fx = (c.effects ?? []).find((e) => e.sourceId !== c.id && (e.grants?.some((g) => NEGATIVE.includes(g)) || (e.dice?.sign ?? 1) < 0 || (e.ac ?? 0) < 0));
     const cond = c.conditions.find((x) => NEGATIVE.includes(x));
     if (fx) out.push({ type: 'effect_ended', targetId: c.id, effectId: fx.id, name: fx.name, reason: 'dispelled' });

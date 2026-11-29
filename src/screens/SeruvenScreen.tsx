@@ -8,8 +8,9 @@ import { getClass } from '../data';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import {
   SERUVEN, TOGGLE_KEYS, bestSkill, choiceWindows, executeSeruven, formSwapReady, memberForms, gateOpen, prevPage, levelXp, linkCrossable, linkFound, linkOpen, linksHere, nodeKey, nodeOpen, nodeStop, nodeVisible, pageById, pageOrder, toggleOn,
-  type SeruvenCommand, type SeruvenEvent, type SeruvenNode, type SeruvenPage, type SeruvenState,
+  sakatlikSifaSecenekleri, type SeruvenCommand, type SeruvenEvent, type SeruvenNode, type SeruvenPage, type SeruvenState,
 } from '../journey/seruven';
+import SakatlikList from '../ui/SakatlikList';
 import { seferById } from '../journey/sefer';
 import { getMonster } from '../data';
 import type { JourneyMember } from '../journey/types';
@@ -55,6 +56,7 @@ import { WALK_RULES, findPath, hubsNearSea } from '../world/walk';
 import { REGION_TOGGLE, SWIM, arrivalRegion, type WorldRegion } from '../world/regions';
 import { RegionLoading } from '../ui/world/RegionLoading';
 import { NewDiceNotice } from '../ui/DiceThemePicker';
+import { HeroicBadge, HeroicGrant } from '../ui/HeroicGrant';
 import { isUnlocked, loadDiceStore, recordUnlocks, unlocksFromSeruven } from '../app/diceUnlock';
 const toolOn = () => { try { return location.hash.includes('dugum') || localStorage.getItem('rpg-battle-dugum') === '1'; } catch { return false; } };
 
@@ -417,6 +419,8 @@ export function PageView(props: { state: SeruvenState; run: (c: SeruvenCommand) 
           <button type="button" onClick={props.onReset}>{S.again}</button>
         </section>
       )}
+      {/* Görev SAKATLIK-S3-B: kampta şifa (büyü slotu ya da Lay On Hands havuzu; yalnız Serüven, K3). */}
+      {!state.result && <CampHeal state={state} run={run} />}
       {props.error && <p className="error">{props.error}</p>}
       <footer className="seruven-party-bar">
         {/* Kuyruk 32: XP eşiği aşılınca seviye atlama; yalnızca Game Master (Serüven kuralları paneli açıkken). */}
@@ -441,6 +445,8 @@ export function PageView(props: { state: SeruvenState; run: (c: SeruvenCommand) 
           const temple = moralOn && m.status.dead && !!(state.yerlesim && yerlesimById(state.yerlesim.id)?.hub.tapinak);
           return <span key={m.id} className={`journey-member${m.status.dead ? ' dead' : m.status.hp <= 0 ? ' down' : ''}${prisonerLook(state) ? ' mahkum' : ''}`}>
             <strong>{m.name}</strong> {m.status.dead ? S.dead : m.status.hp <= 0 ? S.down : `${m.status.hp}/${max}`}
+            {/* Görev HEROIC-INSPIRATION-TAM: kâğıttaki hak. */}
+            {!m.status.dead && <> <HeroicBadge status={m.status} /></>}
             {moralOn && !m.status.dead && <> <MoralBar moral={memberMoral(m)} max={memberMoralMax(m)} /></>}
             {m.status.moralOlum && <> <span className="moral-dead">{moralDeathText(m.name, getLang())}</span></>}
             {temple && <> <button type="button" className="ghost" disabled={state.gold < MORAL.dirilme.tapinakUcreti} onClick={() => run({ type: 'moral_dirilt', memberId: m.id, yol: 'tapinak' })}>{t().view.moral.reviveTemple(MORAL.dirilme.tapinakUcreti)}</button></>}
@@ -451,6 +457,9 @@ export function PageView(props: { state: SeruvenState; run: (c: SeruvenCommand) 
               {pendingChoices(m.sheet).length ? S.choicesPending : choiceWindows(state).seviye || choiceWindows(state).dinlenme ? S.choicesOpen : S.choices}</button></>}
           </span>;
         })}
+        {/* Görev HEROIC-INSPIRATION-TAM: Game Master (Serüven kuralları paneli açıkken) Heroic Inspiration verir. */}
+        {rules && !state.result && <HeroicGrant title members={state.party.map((m) => ({ id: m.id, name: m.name, status: m.status }))}
+          onPick={(memberId, passTo) => run({ type: 'ilham_ver', memberId, ...(passTo ? { passTo } : {}) })} />}
         {state.tasma && <span className="journey-member" title={S.collarHelp}>⛓ {S.collarOn}</span>}
       </footer>
     </div>
@@ -542,6 +551,36 @@ function LinkActions(props: { state: SeruvenState; run: (c: SeruvenCommand) => b
  * Görev WS92 (SRD 5.2.1 s. 42 "Known Forms"): Druid üyenin Wild Shape biçim listesi: boş yere ekleme her zaman, dolu listede
  * uzun dinlenmeden sonra bir biçim değişimi (motor `form_swap`). Druid değilse çizilmez.
  */
+/**
+ * Görev SAKATLIK-S3-B: kampta sakatlık tedavisi. Sakatlıklı her üye için `SakatlikList` satırına şifacı + yol düğmeleri
+ * (`sakatlikSifaSecenekleri`: motorun kuru çalıştırması; uygun değilse düğme pasif, neden `title`'da). Ölü üye: not, düğme yok;
+ * yalnız tapınakta iyileşen: "Tapınakta" etiketi.
+ */
+export function CampHeal({ state, run }: { state: SeruvenState; run: (c: SeruvenCommand) => boolean }) {
+  const hurt = state.party.filter((m) => m.status.sakatliklar?.length);
+  if (!hurt.length) return null;
+  const K = t().sakatlik;
+  return (
+    <section className="panel seruven-camp-heal">
+      <h4>{K.campTitle}</h4>
+      {hurt.map((m) => (
+        <div key={m.id} className="seruven-camp-member">
+          <strong>{m.name}</strong>{m.status.dead && <> <small className="error">{K.deadNote}</small></>}
+          <SakatlikList list={m.status.sakatliklar ?? []} actions={m.status.dead ? undefined : (r) => {
+            const opts = sakatlikSifaSecenekleri(state, m.id, r.id);
+            if (!opts.length) return <small className="mute">{K.noHealer}</small>;
+            return opts.map((o) => (
+              <button key={`${o.casterId}:${o.yol}`} type="button" className="ghost" disabled={!o.ok} title={o.why}
+                onClick={() => run({ type: 'sakatlik_sifa', memberId: m.id, id: r.id, casterId: o.casterId, yol: o.yol })}>
+                {K.campBy(o.casterName, o.yol === 'loh' ? K.campLoh(o.cost ?? 0) : K.campSpell(o.spellName ?? o.yol, o.slot))}</button>
+            ));
+          }} />
+        </div>
+      ))}
+    </section>
+  );
+}
+
 function FormSwap(props: { state: SeruvenState; member: JourneyMember; run: (c: SeruvenCommand) => boolean }) {
   const S = t().seruven;
   const lim = memberForms(props.member);
