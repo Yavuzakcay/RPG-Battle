@@ -260,4 +260,5 @@ dili (karakter kâğıdı sonraki pakette), 5 Hızlı kur doğrudan. Ayrıntı `
 | B4 ≡ menüsü | yapıldı (22 → 13 denetim, 927 → 681 px): Savaş, Görünüm, Ses (katlı), Game Master araçları (katlı), Kayıt; "◐ Tema: otomatik" |
 | A1 Ayarlar grupları | yapıldı (ARAYUZ-SADE-6): 6 grup (Genel, Animasyon açık; Savaş ekranı, Diğer ekranlar, Gelişmiş, Geliştirici katlı); açıkta denetim 31 → 25; Tema ve Zar animasyonu Ayarlar'da; "Tüm zarlar açık" Geliştirici'de ([masaüstü](../../docs/arayuz-sade/sade6-ayarlar-masaustu-once-sonra.webp), [telefon](../../docs/arayuz-sade/sade6-ayarlar-telefon-once-sonra.webp)) |
 | A2 efekt adları | yapıldı: "Büyü ve yüzey animasyonu" / "Hava ve ortam efektleri" + açıklama |
+| Tepki ayarları Ayarlar'da | yapıldı (ARAYUZ-SADE-7): Savaş ekranı katında Oyuncu/Düşman tepkileri; savaş ≡ ile aynı kayıt ([görüntü](../../docs/arayuz-sade/sade7-ayarlar-savas-ekrani.webp)) |
 | R1 | dokunulmadı (sonraki paket) |

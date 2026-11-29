@@ -66,6 +66,20 @@ Plan `harita/belgeler/EFEKT-EKSIK-PLAN.md` Sayfa A', A, B ve `warning` yüzeyi. 
 - **Yüzey** (`warning`): ham yamanın alt kenarında ≈58 px yan yüz bandı vardı (oran 0,890; altıgen 0,866). `scripts/yuzey-kalinlik-kirp.mjs` üst yüzün tabanını ölçüp bandı siler, alt kenarlara 6 px kontur çizer (oran 0,853); çıktı yalnız o dosyanın klasörüyle `npm run sprite-ice -- <klasör>` (düz `npm run sprite-ice` `assets-ham/sprite/`'taki 28 yamayı ve nesne sayfalarını da yeniden yazardı). Eşleme ve çizim (`surface:warning`, işaret katmanı: altıgen başına çerçeveli karo 128×111) aynı gün gelen YUZEY-HEX-1'den; birleştirmede onun hâli alındı, bu görevin ilk `uyari` stili ve `donmez` bayrağı geri çekildi. Buradan yalnız karo dosyası (128×109).
 - Test değerleri: `fxPlan.e2.test` kayıt sayısı 105; `fxPlan.e4.test`, `k75.test` eski ödünç bağlamaları (isin-nekrotik/isin-asit, zemin-lav) yeni dokulara. Yeni `src/ui/fx/efektBagla.test.ts`.
 - Önceden var olan: `scripts/buyu-efekt-tablosu.test.mjs` "ilkeller eşlemede" BOSS-ESYA-KANCA'nın `alanKurtulma` ilkeli (`tests/fixtures/paket-p113.json`) `ILKEL_GORSEL`'de olmadığı için kırmızı; bu görevde dokunulmadı.
+## ARAYUZ-SADE-7: tepki ayarları Ayarlar'da da (2026-11-29; yalnız arayüz, kural/kayıt sürümü, saklama anahtarı ve kimlikler değişmedi)
+
+- Ayarlar ▸ **Savaş ekranı** katının başında iki satır: "Oyuncu tepkileri" (Sor / Her zaman / Asla) ve "Düşman tepkileri" (Yapay zekâ /
+  Her zaman / Asla). Kayıt, değerler ve varsayılan aynı (`rpg-battle-reactions`, `{ player: 'ask', enemy: 'ai' }`); yardımcı tek:
+  `src/ui/reactionSetting.ts` `useReactionPolicies` üçüncü öğe doğrudan seçim, yazma `savePolicies` + `rpg-battle-reactions-change`
+  olayı (aynı anda açık kancalar eşitlenir; döngü de güncel kayıttan ilerler). Savaş ≡ menüsündeki döngülü düğmeler aynen.
+- Metinler `strings.ts`/`strings.en.ts` `reactions.policy` (`playerLabel`, `playerHelp`, `enemyLabel`, `enemyHelp`); katın açıklaması
+  "Tepkiler, önizleme, …". SADE-6'nın ONAY BEKLİYOR 3. maddesi (tepkiler yalnız ≡'de) böylece kapandı.
+- Gerçek build: Ayarlar'da Asla / Her zaman → yenileme sonrası aynı → savaş ≡ "Oyuncu tepkileri: Asla · Düşman tepkileri: Her zaman" →
+  ≡'de döngü (Sor) → Ayarlar'da Sor. Ana parça 470,60 kB / 500 kB. Görüntü `docs/arayuz-sade/sade7-ayarlar-savas-ekrani.webp`.
+- ⓘ bilgi kutusu: dışarı dokunuş/Escape ile kapanma BILGI-KUTUSU-KAPAT'ta zaten var (`src/ui/infoBox.ts`, `InfoPop`/`TermTip`;
+  `src/ui/infoBox.test.ts` geçti); değişiklik yok.
+- Beklentisi değişen test yok; yeni `src/screens/arayuzSade7.test.tsx`.
+
 ## ARAYUZ-SADE-6: Ayarlar sadeleştirmesi (2026-11-29; yalnız arayüz, kural/kayıt sürümü, saklama anahtarları ve kimlikler değişmedi)
 
 Plan `harita/belgeler/ARAYUZ-SADE-1.md` A1, A2, O4 (Yolculuk); sihirbaz, Oda lobisi, kart ve savaş ekranı bu görevde yok. Hiçbir ayar kalkmadı.

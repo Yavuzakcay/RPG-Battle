@@ -46,7 +46,7 @@ export const en: Strings = {
     language: 'Language', sound: 'Sound', effects: 'Spell & surface animation', effectsHelp: 'Surface and area effects on the map move.', mapFx: 'Weather & ambient effects',
     mapFxHelp: 'Map effects such as rain, snow and fog, and status effects on tokens.',
     // Task ARAYUZ-SADE-6: groups and the theme/dice rows added to Settings (storage keys unchanged).
-    groupGeneral: 'General', groupAnim: 'Animation', groupBattle: 'Battle screen', groupBattleHelp: 'Preview, icons, end-of-battle video and the Discovery Book.',
+    groupGeneral: 'General', groupAnim: 'Animation', groupBattle: 'Battle screen', groupBattleHelp: 'Reactions, preview, icons, end-of-battle video and the Discovery Book.',
     groupOther: 'Other screens', groupOtherHelp: 'Dungeondex, Adventure and city screens.',
     theme: 'Theme', themeAuto: 'Auto', themeLight: 'Light', themeDark: 'Dark', diceAnim: 'Dice animation', diceAnimHelp: 'How rolled dice are shown; Fast is always 2D.',
     devHelp: 'Testing and development tools, experimental features.', journey: 'Journey (trial)', journeyHelp: 'Adds a trial entry to the main menu.',
@@ -1860,6 +1860,9 @@ export const en: Strings = {
     policy: {
       player: (v: string) => `Player reactions: ${v}`, enemy: (v: string) => `Enemy reactions: ${v}`,
       ask: 'Ask', always: 'Always', never: 'Never', ai: 'AI',
+      // Task ARAYUZ-SADE-7: Settings ▸ Battle screen rows (same storage: `rpg-battle-reactions`).
+      playerLabel: 'Player reactions', playerHelp: 'Ask every time before your characters react (Shield, opportunity attacks…)?',
+      enemyLabel: 'Enemy reactions', enemyHelp: 'Who decides the reactions of the Game Master\'s creatures?',
     },
   },
   dice: {

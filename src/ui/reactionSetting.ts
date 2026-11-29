@@ -3,7 +3,7 @@
  * hiç kullanılmaz; Game Master'ın (yapay zekânın) düşmanları yapay zekâ önerisiyle / her zaman / hiç. Bu cihazda
  * hatırlanır. Karar motorun isteğine göre `decideBy` ile verilir (`rules/reactionChoice.ts`).
  */
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { decideBy, ENEMY_POLICIES, PLAYER_POLICIES, type ReactionAnswer, type ReactionPolicy, type ReactionRequest } from '../rules/reactionChoice';
 
 const KEY = 'rpg-battle-reactions';
@@ -25,15 +25,33 @@ export function storedPolicies(): ReactionPolicies {
 
 const next = (list: readonly ReactionPolicy[], p: ReactionPolicy) => list[(list.indexOf(p) + 1) % list.length] as ReactionPolicy;
 
-/** Ayar ve sırayla değiştirme (Sor → Her zaman → Asla; Yapay zekâ → Her zaman → Asla). */
-export function useReactionPolicies(): [ReactionPolicies, (who: 'player' | 'enemy') => void] {
+/** Görev ARAYUZ-SADE-7: aynı anahtara yazan bütün kancalar (Ayarlar, savaş ≡ menüsü) bu olayla eşitlenir. */
+const CHANGED = 'rpg-battle-reactions-change';
+
+/** Ayarı yazar (anahtar ve değerler aynı) ve açık kancalara duyurur. */
+export function savePolicies(p: ReactionPolicies): void {
+  try { localStorage.setItem(KEY, JSON.stringify(p)); } catch { /* yalnızca bu oturumda */ }
+  try { window.dispatchEvent(new Event(CHANGED)); } catch { /* pencere yok (test) */ }
+}
+
+/**
+ * Ayar, sırayla değiştirme (Sor → Her zaman → Asla; Yapay zekâ → Her zaman → Asla; savaş ≡ menüsü) ve doğrudan seçim
+ * (Ayarlar ▸ Savaş ekranı). İkisi aynı kaydı okur/yazar; biri değişince öteki olayla güncellenir.
+ */
+export function useReactionPolicies(): [ReactionPolicies, (who: 'player' | 'enemy') => void, (who: 'player' | 'enemy', v: ReactionPolicy) => void] {
   const [p, setP] = useState<ReactionPolicies>(storedPolicies);
-  const cycle = (who: 'player' | 'enemy') => setP((cur) => {
-    const n = { ...cur, [who]: next(who === 'player' ? PLAYER_POLICIES : ENEMY_POLICIES, cur[who]) };
-    try { localStorage.setItem(KEY, JSON.stringify(n)); } catch { /* yalnızca bu oturumda */ }
-    return n;
-  });
-  return [p, cycle];
+  useEffect(() => {
+    const sync = () => setP(storedPolicies());
+    window.addEventListener(CHANGED, sync);
+    return () => window.removeEventListener(CHANGED, sync);
+  }, []);
+  const write = (n: ReactionPolicies) => { setP(n); savePolicies(n); };
+  const cycle = (who: 'player' | 'enemy') => {
+    const cur = storedPolicies();
+    write({ ...cur, [who]: next(who === 'player' ? PLAYER_POLICIES : ENEMY_POLICIES, cur[who]) });
+  };
+  const set = (who: 'player' | 'enemy', v: ReactionPolicy) => write({ ...storedPolicies(), [who]: v });
+  return [p, cycle, set];
 }
 
 /** Tepki kararı: oyuncu karakteri mi (oyuncu ayarı) yoksa Game Master'ın yaratığı mı (düşman ayarı). */

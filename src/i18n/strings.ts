@@ -843,7 +843,10 @@ const tr = {
     policy: {
       player: (v: string): string => `Oyuncu tepkileri: ${v}`, enemy: (v: string): string => `Düşman tepkileri: ${v}`,
       ask: 'Sor', always: 'Her zaman', never: 'Asla', ai: 'Yapay zekâ',
-    } as { player: (v: string) => string; enemy: (v: string) => string; ask: string; always: string; never: string; ai: string },
+      // Görev ARAYUZ-SADE-7: Ayarlar ▸ Savaş ekranı satırları (kayıt aynı: `rpg-battle-reactions`).
+      playerLabel: 'Oyuncu tepkileri', playerHelp: 'Karakterlerin tepkileri (Shield, fırsat saldırısı…) her seferinde sorulsun mu?',
+      enemyLabel: 'Düşman tepkileri', enemyHelp: 'Game Master\'ın yaratıklarının tepkilerine kim karar versin?',
+    } as { player: (v: string) => string; enemy: (v: string) => string; ask: string; always: string; never: string; ai: string; playerLabel: string; playerHelp: string; enemyLabel: string; enemyHelp: string },
   },
   dice: {
     kind: {

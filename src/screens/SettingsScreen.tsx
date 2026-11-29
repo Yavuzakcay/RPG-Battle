@@ -23,6 +23,8 @@ import { useEffectsSetting, useSpriteAnimSetting } from '../ui/effectsSetting';
 import { Fold, OnOffRow, SegRow } from '../ui/settings/SegRow';
 import { useTheme, type ThemeChoice } from '../ui/theme';
 import { useDiceAnimSetting, type DiceAnimSpeed } from '../ui/diceAnim';
+import { useReactionPolicies } from '../ui/reactionSetting';
+import { ENEMY_POLICIES, PLAYER_POLICIES, type ReactionPolicy } from '../rules/reactionChoice';
 import { DiceAllOpenToggle } from '../ui/DiceThemePicker';
 import { journeyEnabled, seruvenMenuEnabled, setJourneyEnabled, setSeruvenMenuEnabled } from '../app/features';
 import { type ContentError } from '../content/schema';
@@ -47,6 +49,9 @@ export function SettingsScreen(props: { onBack: () => void; onChanged?: () => vo
   const [journey, setJourney] = useState<boolean>(journeyEnabled);
   const [theme, , setTheme] = useTheme();
   const [diceAnim, , setDiceAnim] = useDiceAnimSetting();
+  // SADE-7: tepki ayarları savaş ≡ menüsüyle aynı kayıttan (`rpg-battle-reactions`).
+  const [policies, , setPolicy] = useReactionPolicies();
+  const P = t().reactions.policy;
   const [tint, setTint] = useState<boolean>(storedMapTint);
   const [city, setCity] = useState<boolean>(storedCityView);
   const [glyphs, setGlyphs] = useState<boolean>(storedGlyphs);
@@ -93,6 +98,8 @@ export function SettingsScreen(props: { onBack: () => void; onChanged?: () => vo
           <OnOffRow label={U.mapFx} help={U.mapFxHelp} value={fxOn} on={U.on} off={U.off} onChange={setFxOn} />
         </section>
         <Fold title={U.groupBattle} help={U.groupBattleHelp} className="panel set-group">
+          <SegRow<ReactionPolicy> label={P.playerLabel} help={P.playerHelp} value={policies.player} options={PLAYER_POLICIES.map((v) => ({ value: v, label: P[v as 'ask'] }))} onChange={(v) => setPolicy('player', v)} />
+          <SegRow<ReactionPolicy> label={P.enemyLabel} help={P.enemyHelp} value={policies.enemy} options={ENEMY_POLICIES.map((v) => ({ value: v, label: P[v as 'ai'] }))} onChange={(v) => setPolicy('enemy', v)} />
           <OnOffRow label={U.preview} help={U.previewHelp} value={pv.on} on={U.on} off={U.off} onChange={(on) => setPvs({ on })} />
           {pv.on && <div className="set-sub"><SegRow label={U.detail} value={pv.detail} options={[{ value: 'kisa', label: U.short }, { value: 'tam', label: U.full }]} onChange={(detail) => setPvs({ detail })} /></div>}
           <OnOffRow label={U.glyphs} help={U.glyphsHelp} value={glyphs} on={U.on} off={U.off} onChange={(on) => { saveGlyphs(on); setGlyphs(on); }} />
