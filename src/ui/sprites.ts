@@ -12,10 +12,10 @@ import type { SpellZone } from '../battle/types';
 
 export type SpriteAnim = 'drift' | 'flicker' | 'shimmer' | 'rise' | 'none';
 export interface SpriteDraw { name: string; opacity: number; scale: number }
-type Variant = string | { name: string; agirlik?: number; anim?: SpriteAnim };
-interface Entry { sprites: Variant[]; opacity?: number; scale?: number; renk?: string; soft?: boolean; anim?: SpriteAnim; ms?: number; tur?: string; dolgu?: 'opak' | 'yari'; tabanOpak?: number; kenar?: string;
-  /** EFEKT-BAGLA: yama 60°'nin katı dönmez (yönü olan doku: çığ uyarısı işareti); ayna kalır. */
-  donmez?: boolean }
+export type Variant = string | { name: string; agirlik?: number; anim?: SpriteAnim };
+/** Görev YUZEY-HEX-1: zemin türünün kesintisiz doku kaynağı (`data/sprite-esleme.json` zones `doku`). */
+export interface DokuEntry { dosya?: string | string[]; karo?: number; kesit?: number[]; boyut?: number[]; ayna?: boolean }
+export interface Entry { sprites: Variant[]; opacity?: number; scale?: number; renk?: string; soft?: boolean; anim?: SpriteAnim; ms?: number; tur?: string; dolgu?: 'opak' | 'yari'; tabanOpak?: number; kenar?: string; doku?: DokuEntry }
 
 const HAVE = new Set<string>((mevcut as { sprites: string[] }).sprites);
 const ZONES = (esleme as unknown as { zones: Record<string, Entry> }).zones;
@@ -102,9 +102,58 @@ export function surfaceStyle(kind: string): SurfaceStyle {
   return { ...g.varsayilan, ...(g.tur[kind] ?? {}) };
 }
 
+/** Görev YUZEY-HEX-1: katman (zemin: kesintisiz doku; gaz: zeminin üstünde organik; isaret: altıgen başına çerçeveli karo). */
+export type SurfaceLayerKind = 'zemin' | 'gaz' | 'isaret';
+const KATMAN = (gorunum as unknown as { katman: Record<'gaz' | 'isaret', string[]> }).katman;
+export function surfaceLayerOf(kind: string): SurfaceLayerKind {
+  return KATMAN.gaz.includes(kind) ? 'gaz' : KATMAN.isaret.includes(kind) ? 'isaret' : 'zemin';
+}
+/** Geçiş, gaz ve işaret ayarları (`data/yuzey-gorunum.json`). */
+export const SURFACE_BLEND = (gorunum as unknown as { gecis: { genislik: number; gurultu: number; gurultuAdim: number; maskeOlcek: number; seritler: Record<string, string>; seritEn: number; seritBoy: number } }).gecis;
+export const SURFACE_GAS = (gorunum as unknown as { gaz: { kenarIc: number; kenarDis: number } }).gaz;
+export const SURFACE_MARK = (gorunum as unknown as { isaret: { olcek: number; bevel: number; karoOran: number } }).isaret;
+const DOKU_KARO = (gorunum as unknown as { dokuKaro: number }).dokuKaro;
+
+/**
+ * Görev YUZEY-HEX-1: zemin türünün doku deseni. `dosya`: kesintisiz doku dosyası (kareler animasyon; yol `public/` altında,
+ * uzantılı), isteğe bağlı şeritten tek kare (`cut` kaynak pikselleri, `full` dosyanın boyu) ve 2×2 ayna. `yama`: dosya yokken
+ * türün sprite'larından geçici desen (kare başına damga listesi). `tileHex`: desen eni, altıgen eninin katı.
+ */
+export type SurfaceTexture =
+  | { kind: 'dosya'; frames: string[]; tileHex: number; cut?: [number, number, number, number]; full?: [number, number]; mirror: boolean }
+  | { kind: 'yama'; frames: string[][]; tileHex: number };
+
+export function textureOf(entry: Entry, list: ReadonlyArray<{ name: string }>, flicker: boolean): SurfaceTexture | null {
+  const d = entry.doku;
+  if (d?.dosya) {
+    const files = (Array.isArray(d.dosya) ? d.dosya : [d.dosya]).map((f) => `${f}.webp`);
+    const cut = d.kesit?.length === 4 ? (d.kesit as [number, number, number, number]) : undefined;
+    const full = d.boyut?.length === 2 ? (d.boyut as [number, number]) : undefined;
+    return { kind: 'dosya', frames: files, tileHex: d.karo ?? DOKU_KARO, ...(cut ? { cut } : {}), ...(full ? { full } : {}), mirror: !!d.ayna };
+  }
+  if (!list.length) return null;
+  const names = list.map((v) => v.name);
+  // Alev: varyant başına bir kare (döngü); diğerleri tek kare, bütün varyantlar damga.
+  const frames = flicker && names.length > 1 ? names.map((_, i) => names.map((__, j) => names[(i + j) % names.length]!)) : [names];
+  return { kind: 'yama', frames, tileHex: d?.karo ?? DOKU_KARO };
+}
+
+/** Görev YUZEY-HEX-1: özel geçiş şeridi (tür çifti, iki yönde aranır); sprite yoksa null (genel maske). `first`: şeridin üst yüzünün türü. */
+export function transitionStrip(a: string, b: string, have: ReadonlySet<string> = HAVE): { name: string; first: string } | null {
+  for (const [x, y] of [[a, b], [b, a]] as const) {
+    const raw = SURFACE_BLEND.seritler[`${x}|${y}`];
+    const name = raw ? resolveSprite(raw, have) : null;
+    if (name) return { name, first: x };
+  }
+  return null;
+}
+
 export interface ZoneLook {
   /** YZ1: tür stili (opaklık, kenar, karışım, doku opaklığı, animasyon). */
   style: SurfaceStyle;
+  /** Görev YUZEY-HEX-1: katman ve zemin dokusu (zemin dışında null olabilir). */
+  layer: SurfaceLayerKind;
+  texture: SurfaceTexture | null;
   color: string; soft: boolean; opacity: number; scale: number; anim: SpriteAnim; patches: ZonePatch[];
   /** Kuyruk 16 K16A: tür (öncelik), opak dolgu mu, taban opaklığı, iç kenar çizgisi. */
   kind: string; solid: boolean; baseAlpha: number; edgeLine: string | null;
@@ -123,13 +172,14 @@ export function zoneLook(z: Pick<SpellZone, 'surface' | 'spellId'>, hexes: reado
     const own = list[start]?.anim ?? anim;
     const cycle = own === 'flicker' && list.length > 1 ? list.map((_, i) => list[(start + i) % list.length]!.name) : [name];
     // Alev ve yükselen parçacık dik durur (yalnızca yatay ayna); diğerleri 60°'nin katı döner.
-    const rot = own === 'flicker' || own === 'rise' || entry.donmez ? 0 : (hexHash(hex, 1) % 6) * 60;
+    const rot = own === 'flicker' || own === 'rise' ? 0 : (hexHash(hex, 1) % 6) * 60;
     return { hex, name, rot, flip: hexHash(hex, 2) % 2 === 1, phase: (hexHash(hex, 3) % 1000) / 1000, cycle, anim: own };
   }) : [];
   const solid = entry.dolgu === 'opak';
-  const style = surfaceStyle(entry.tur ?? zoneKey(z));
+  const kind = entry.tur ?? zoneKey(z);
+  const style = surfaceStyle(kind);
   return {
-    style, color: style.renk, soft: !!entry.soft, opacity: entry.opacity ?? 1, scale: entry.scale ?? 1.5, anim, patches,
+    style, layer: surfaceLayerOf(kind), texture: textureOf(entry, list, anim === 'flicker'), color: style.renk, soft: !!entry.soft, opacity: entry.opacity ?? 1, scale: entry.scale ?? 1.5, anim, patches,
     kind: entry.tur ?? zoneKey(z), solid, baseAlpha: entry.tabanOpak ?? (solid ? 1 : 0.45), edgeLine: entry.kenar ?? null,
   };
 }
@@ -170,5 +220,7 @@ export function mappedSpriteNames(): string[] {
   // Görev E1: efekt şeritleri (`efektler`) ve durum ikonları (`efektIkonlari`) da eşlemede (`npm run sprite-ice -- --efekt`).
   const E = esleme as unknown as { efektler?: Record<string, unknown>; efektIkonlari?: Record<string, string> };
   return [...new Set([...[...Object.values(ZONES), ...Object.values(OBJECTS), ...Object.values(EFFECTS)]
-    .flatMap((e) => e.sprites.map((v) => (typeof v === 'string' ? v : v.name))), ...Object.keys(E.efektler ?? {}), ...Object.values(E.efektIkonlari ?? {})])].sort();
+    .flatMap((e) => e.sprites.map((v) => (typeof v === 'string' ? v : v.name))), ...Object.keys(E.efektler ?? {}), ...Object.values(E.efektIkonlari ?? {}),
+    // Görev YUZEY-HEX-1: özel geçiş şeritleri (dosya Aşama 2'de).
+    ...Object.values(SURFACE_BLEND.seritler)])].sort();
 }

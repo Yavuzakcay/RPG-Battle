@@ -1,5 +1,7 @@
 /**
- * Ayarlar (tembel parça). SD8: sade ekran: oyuncunun ayarları üstte (dil, ses, efekt, savaş sonu videosu,
+ * Ayarlar (tembel parça). Görev ARAYUZ-SADE-6: altı grup: Genel (dil, tema, ses) ve Animasyon (zar, büyü/yüzey, hava/ortam)
+ * açık; Savaş ekranı, Diğer ekranlar, Gelişmiş (dış içerik, Keşif Defteri yedeği) ve Geliştirici (tüm zarlar açık, galeri,
+ * Serüven ana menüde, Yolculuk) katlı. Hiçbir ayar kalkmadı; saklama anahtarları aynı. Eski not, SD8: sade ekran: oyuncunun ayarları üstte (dil, ses, efekt, savaş sonu videosu,
  * hamle önizlemesi, şehir görünümü, harita rengi, Keşif Defteri bağlantısı; zar seçimi SD8 eki: karakter oluşturucunun son ekranında); oda ayarları Game Master kurulumundaki
  * "Oda kuralları"na taşındı; "Gelişmiş" katında Dış içerik, Keşif Defteri yedeği, "Tüm zarlar açık". Saklama anahtarları aynı.
  * Dış içerik (Görev E1): paketler dosya seçiciyle (mobil dahil) ya da masaüstünde klasör seçiciyle içe aktarılır; yerel `icerik/` klasörü kendiliğinden yüklenir. Görev AS2: paket aç/kapa, silme ve
@@ -19,8 +21,10 @@ import { counts, loadSettings as loadPv, loadStore, saveSettings as savePv, type
 import { SoundPanel } from '../ui/SoundPanel';
 import { useEffectsSetting, useSpriteAnimSetting } from '../ui/effectsSetting';
 import { Fold, OnOffRow, SegRow } from '../ui/settings/SegRow';
+import { useTheme, type ThemeChoice } from '../ui/theme';
+import { useDiceAnimSetting, type DiceAnimSpeed } from '../ui/diceAnim';
 import { DiceAllOpenToggle } from '../ui/DiceThemePicker';
-import { seruvenMenuEnabled, setSeruvenMenuEnabled } from '../app/features';
+import { journeyEnabled, seruvenMenuEnabled, setJourneyEnabled, setSeruvenMenuEnabled } from '../app/features';
 import { type ContentError } from '../content/schema';
 import { applyStoredContent, folderSupported, importTexts, readFiles, readFolder, type ImportResult, type PackRow } from '../content/store';
 
@@ -39,6 +43,10 @@ export function SettingsScreen(props: { onBack: () => void; onChanged?: () => vo
   const [results, setResults] = useState<ImportResult[]>([]);
   const [video, setVideo] = useState<boolean>(storedEndVideo);
   const [seruvenMenu, setSeruvenMenu] = useState<boolean>(seruvenMenuEnabled);
+  // SADE-6: Yolculuk cihaz ayarı (eskiden oda kurallarında); oda örtüsünden değil cihazdan okunur.
+  const [journey, setJourney] = useState<boolean>(journeyEnabled);
+  const [theme, , setTheme] = useTheme();
+  const [diceAnim, , setDiceAnim] = useDiceAnimSetting();
   const [tint, setTint] = useState<boolean>(storedMapTint);
   const [city, setCity] = useState<boolean>(storedCityView);
   const [glyphs, setGlyphs] = useState<boolean>(storedGlyphs);
@@ -67,31 +75,40 @@ export function SettingsScreen(props: { onBack: () => void; onChanged?: () => vo
     <div className="menu-screen">
       <main className="app settings">
         <header><h1>{C.settingsTitle}</h1><button className="ghost" onClick={props.onBack}>{t().common.home}</button></header>
-        <section className="panel set-panel" aria-label={C.settingsTitle}>
+        <section className="panel set-panel set-group" aria-label={U.groupGeneral}>
+          <h2>{U.groupGeneral}</h2>
           <div className="set-row">
             <div className="set-text"><strong>{U.language}</strong></div>
             <div className="set-seg" role="radiogroup" aria-label={U.language}>
               {LANGS.map((l) => <button key={l} type="button" role="radio" aria-checked={lang === l} className={lang === l ? 'on' : 'ghost'} onClick={() => setLang(l)}>{t().lang[l]}</button>)}
             </div>
           </div>
+          <SegRow<ThemeChoice> label={U.theme} value={theme} options={[{ value: 'auto', label: U.themeAuto }, { value: 'light', label: U.themeLight }, { value: 'dark', label: U.themeDark }]} onChange={setTheme} />
           <div className="set-row set-sound"><div className="set-text"><strong>{U.sound}</strong></div><SoundPanel /></div>
+        </section>
+        <section className="panel set-panel set-group" aria-label={U.groupAnim}>
+          <h2>{U.groupAnim}</h2>
+          <SegRow<DiceAnimSpeed> label={U.diceAnim} help={U.diceAnimHelp} value={diceAnim} options={(['normal', 'fast', 'off'] as const).map((v) => ({ value: v, label: t().dice.anim[v] }))} onChange={setDiceAnim} />
           <OnOffRow label={U.effects} help={U.effectsHelp} value={spriteAnim} on={U.on} off={U.off} onChange={setSpriteAnim} />
-          <OnOffRow label={U.mapFx} value={fxOn} on={U.on} off={U.off} onChange={setFxOn} />
-          <OnOffRow label={U.video} help={U.videoHelp} value={video} on={U.on} off={U.off} onChange={(on) => { saveEndVideo(on); setVideo(on); }} />
+          <OnOffRow label={U.mapFx} help={U.mapFxHelp} value={fxOn} on={U.on} off={U.off} onChange={setFxOn} />
+        </section>
+        <Fold title={U.groupBattle} help={U.groupBattleHelp} className="panel set-group">
           <OnOffRow label={U.preview} help={U.previewHelp} value={pv.on} on={U.on} off={U.off} onChange={(on) => setPvs({ on })} />
-          {pv.on && <SegRow label={U.detail} value={pv.detail} options={[{ value: 'kisa', label: U.short }, { value: 'tam', label: U.full }]} onChange={(detail) => setPvs({ detail })} />}
-          <OnOffRow label={U.dexCover} help={U.dexCoverHelp} value={dexCover} on={U.on} off={U.off} onChange={(on) => { saveDexCover(on); setDexCover(on); }} />
+          {pv.on && <div className="set-sub"><SegRow label={U.detail} value={pv.detail} options={[{ value: 'kisa', label: U.short }, { value: 'tam', label: U.full }]} onChange={(detail) => setPvs({ detail })} /></div>}
           <OnOffRow label={U.glyphs} help={U.glyphsHelp} value={glyphs} on={U.on} off={U.off} onChange={(on) => { saveGlyphs(on); setGlyphs(on); }} />
-          <OnOffRow label={U.city} help={U.cityHelp} value={city} on={U.on} off={U.off} onChange={(on) => { saveCityView(on); setCity(on); }} />
-          <OnOffRow label={U.tint} help={U.tintHelp} value={tint} on={U.on} off={U.off} onChange={(on) => { saveMapTint(on); setTint(on); }} />
+          <OnOffRow label={U.video} help={U.videoHelp} value={video} on={U.on} off={U.off} onChange={(on) => { saveEndVideo(on); setVideo(on); }} />
           <div className="set-row">
             <div className="set-text"><strong>{U.book}</strong></div>
             <div className="set-seg"><button type="button" className="ghost" onClick={() => setView('book')}>{U.bookOpen} {found.found}/{found.total}</button></div>
           </div>
-        </section>
-        <Fold title={U.advanced} help={U.advancedHelp} className="panel settings-advanced">
-          <DiceAllOpenToggle />
-          <h3>{C.title}</h3>
+        </Fold>
+        <Fold title={U.groupOther} help={U.groupOtherHelp} className="panel set-group">
+          <OnOffRow label={U.dexCover} help={U.dexCoverHelp} value={dexCover} on={U.on} off={U.off} onChange={(on) => { saveDexCover(on); setDexCover(on); }} />
+          <OnOffRow label={U.city} help={U.cityHelp} value={city} on={U.on} off={U.off} onChange={(on) => { saveCityView(on); setCity(on); }} />
+          <OnOffRow label={U.tint} help={U.tintHelp} value={tint} on={U.on} off={U.off} onChange={(on) => { saveMapTint(on); setTint(on); }} />
+        </Fold>
+        <Fold title={U.advanced} help={U.advancedHelp} className="panel set-group settings-advanced">
+          <Fold title={C.title} className="set-subfold">
           <p className="mute">{C.intro}</p>
           <div className="set-btns">
             <label className="file-btn">
@@ -122,16 +139,22 @@ export function SettingsScreen(props: { onBack: () => void; onChanged?: () => vo
           {rows.filter((r) => r.errors.length > 0).map((r) => (
             <p key={r.pack.id} className="error">{textOf(r.pack.name ?? { tr: r.pack.id, en: r.pack.id }, langNow)} ({r.pack.id}): {C.invalid}: {errorText(r.errors[0] as ContentError)}</p>
           ))}
-          <h3>{U.backup}</h3>
-          <DiscoveryBackup />
+          </Fold>
+          <Fold title={U.backup} className="set-subfold">
+            <DiscoveryBackup />
+          </Fold>
+        </Fold>
+        {/* SADE-6: geliştirici ve deneysel ayarlar tek katta (Ayarlar ▸ Geliştirici). */}
+        <Fold title={U.dev} help={U.devHelp} className="panel set-group settings-dev">
+          <DiceAllOpenToggle />
           {/* Görsel envanter galerisi (geliştirici aracı; `#galeri`, App tembel parça). */}
-          <h3>{U.dev}</h3>
           <div className="set-row">
             <div className="set-text"><strong>{U.gallery}</strong><p className="mute">{U.galleryHelp}</p></div>
             <div className="set-seg"><button type="button" className="ghost" onClick={() => { window.location.hash = '#galeri'; }}>{U.galleryOpen}</button></div>
           </div>
           {/* ANA-MENU-SADELESTIR: Serüven ana menüde varsayılan gizli; test ve geliştirme için buradan açılır. */}
           <OnOffRow label={U.seruvenMenu} help={U.seruvenMenuHelp} value={seruvenMenu} on={U.on} off={U.off} onChange={(on) => { setSeruvenMenuEnabled(on); setSeruvenMenu(on); }} />
+          <OnOffRow label={U.journey} help={U.journeyHelp} value={journey} on={U.on} off={U.off} onChange={(on) => { setJourneyEnabled(on); setJourney(on); }} />
         </Fold>
       </main>
     </div>

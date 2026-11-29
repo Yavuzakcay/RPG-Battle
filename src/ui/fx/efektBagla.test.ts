@@ -1,6 +1,6 @@
 /**
  * Görev EFEKT-BAGLA (yalnız görünüm): yaratığa bağlı alanın `zemin` dokusu bağlı yaratıkla yürüyen aura olarak çizilir,
- * sahibinin `auraBuyu` aurası varken varsayılan aura ikinci kez çizilmez, DBF boncuğu tek altıgen, çığ uyarısı yaması dönmez.
+ * sahibinin `auraBuyu` aurası varken varsayılan aura ikinci kez çizilmez, DBF boncuğu tek altıgen, çığ uyarısı karosu bağlı.
  */
 import { describe, expect, it } from 'vitest';
 import { applyEvents, execute } from '../../battle';
@@ -40,9 +40,9 @@ describe('EFEKT-BAGLA: yeni efekt bağlamaları', () => {
     expect(p.radius).toBe(1);
     expect(p.at).toEqual({ col: 5, row: 5 });
   });
-  it('çığ uyarısı yüzeyi: sprite bağlı ve yamalar dönmez', () => {
-    const look = zoneLook({ spellId: 'surface:warning', surface: 'warning' }, [{ col: 1, row: 1 }, { col: 2, row: 1 }, { col: 3, row: 4 }], new Set(['yuzey-warning-1']))!;
-    expect(look.kind).toBe('uyari');
-    expect(look.patches.map((p) => [p.name, p.rot])).toEqual([['yuzey-warning-1', 0], ['yuzey-warning-1', 0], ['yuzey-warning-1', 0]]);
+  it('çığ uyarısı yüzeyi: sprite bağlı (YUZEY-HEX-1 işaret katmanı karosu)', () => {
+    const look = zoneLook({ spellId: 'surface:warning', surface: 'warning' }, [{ col: 1, row: 1 }], new Set(['yuzey-warning-1']))!;
+    expect(look.kind).toBe('warning');
+    expect(look.patches.map((p) => p.name)).toEqual(['yuzey-warning-1']);
   });
 });

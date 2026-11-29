@@ -36,7 +36,13 @@ export const TR_EXTRA = {
   },
   /** SD8 (Ayarlar): sade Ayarlar ekranı, Gelişmiş katı ve Game Master kurulumundaki "Oda kuralları". */
   settingsUi: {
-    language: 'Dil', sound: 'Ses', effects: 'Efekt animasyonu', effectsHelp: 'Haritadaki efektler hareket eder.', mapFx: 'Harita efektleri',
+    language: 'Dil', sound: 'Ses', effects: 'Büyü ve yüzey animasyonu', effectsHelp: 'Haritadaki yüzey ve alan efektleri hareket eder.', mapFx: 'Hava ve ortam efektleri',
+    mapFxHelp: 'Yağmur, kar, sis gibi harita efektleri ve jetondaki durum efektleri.',
+    // Görev ARAYUZ-SADE-6: gruplar ve Ayarlar'a eklenen tema/zar satırları (saklama anahtarları aynı).
+    groupGeneral: 'Genel', groupAnim: 'Animasyon', groupBattle: 'Savaş ekranı', groupBattleHelp: 'Önizleme, simgeler, savaş sonu videosu ve Keşif Defteri.',
+    groupOther: 'Diğer ekranlar', groupOtherHelp: 'Dungeondex, Serüven ve şehir ekranları.',
+    theme: 'Tema', themeAuto: 'Otomatik', themeLight: 'Açık', themeDark: 'Koyu', diceAnim: 'Zar animasyonu', diceAnimHelp: 'Atılan zarların gösterimi; Hızlı her zaman 2D.',
+    devHelp: 'Test ve geliştirme araçları, deneysel özellikler.', journey: 'Yolculuk (deneme)', journeyHelp: 'Ana menüye deneme girişi ekler.',
     on: 'Açık', off: 'Kapalı',
     video: 'Savaş sonu videosu', videoHelp: 'Savaş bitince kısa bir video oynar.',
     preview: 'Hamle önizlemesi', previewHelp: 'Hedef seçince sonucu önceden gösterir.', detail: 'Ayrıntı', short: 'Kısa', full: 'Tam',

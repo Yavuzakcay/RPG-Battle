@@ -43,7 +43,13 @@ export const en: Strings = {
   camera: { label: 'Camera', zoomIn: 'Zoom in', zoomOut: 'Zoom out', overview: 'Show all (view only)', follow: 'Follow the creature whose turn it is', minimap: 'Minimap: tap to go there', goEvent: 'Go to off-screen event' },
   lang: { name: 'English', label: 'Language', tr: 'Türkçe', en: 'English' },
   settingsUi: {
-    language: 'Language', sound: 'Sound', effects: 'Effect animation', effectsHelp: 'Map effects move.', mapFx: 'Map effects',
+    language: 'Language', sound: 'Sound', effects: 'Spell & surface animation', effectsHelp: 'Surface and area effects on the map move.', mapFx: 'Weather & ambient effects',
+    mapFxHelp: 'Map effects such as rain, snow and fog, and status effects on tokens.',
+    // Task ARAYUZ-SADE-6: groups and the theme/dice rows added to Settings (storage keys unchanged).
+    groupGeneral: 'General', groupAnim: 'Animation', groupBattle: 'Battle screen', groupBattleHelp: 'Preview, icons, end-of-battle video and the Discovery Book.',
+    groupOther: 'Other screens', groupOtherHelp: 'Dungeondex, Adventure and city screens.',
+    theme: 'Theme', themeAuto: 'Auto', themeLight: 'Light', themeDark: 'Dark', diceAnim: 'Dice animation', diceAnimHelp: 'How rolled dice are shown; Fast is always 2D.',
+    devHelp: 'Testing and development tools, experimental features.', journey: 'Journey (trial)', journeyHelp: 'Adds a trial entry to the main menu.',
     on: 'On', off: 'Off',
     video: 'End-of-battle video', videoHelp: 'A short video plays when a battle ends.',
     preview: 'Move preview', previewHelp: 'Shows the result before you confirm.', detail: 'Detail', short: 'Short', full: 'Full',

@@ -14,9 +14,49 @@ Plan `harita/belgeler/EFEKT-EKSIK-PLAN.md` Sayfa A', A, B ve `warning` yüzeyi. 
 - **Bağlama** (`data/efekt-baglama.json`): planın listesi aynen (`zemin` 6, `auraBuyu.antilife-shell` 10 ft, `buyu.light`/`continual-flame` `hedef`, `ray-of-sickness`/`isin.poison` → `isin-zehir`, `poison-spray` → `isin-zehir-puskurtme`). Ek:
   - Yaratığa bağlı alanın (Flaming Sphere, ruh sürüsü, Conjure Elemental) altıgen listesi boş olduğundan `zemin` yaması hiç çizilmiyordu (Flaming Sphere ve Conjure Elemental doğrulamada yalnız çağrı tonuyla geçiyordu). `fxPlan.ts` `groundFx`: bağlı alanın `zemin` dokusu varsa bağlı yaratıkla yürüyen aura olarak çizilir (varsayılan renkli aura yerine; Flaming Sphere'in `aura-kirmizi`'si kalktı); bağlı yaratığın `auraBuyu` aurası aynı çizimde varsa varsayılan aura ikinci kez çizilmez (Antilife Shell, konsantrasyondaki Spirit Guardians). Doğrulamada bu auralar `zemin:` anahtarı (`GroundAura.zemin`).
   - `zeminYaricap` (yeni): DBF alanı patlama küresi (51–55 altıgen); boncuk dokusu merkezde 1 altıgen kalır.
-- **Yüzey** (`warning`): ham yamanın alt kenarında ≈58 px yan yüz bandı vardı (oran 0,890; altıgen 0,866). `scripts/yuzey-kalinlik-kirp.mjs` üst yüzün tabanını ölçüp bandı siler, alt kenarlara 6 px kontur çizer (oran 0,853); çıktı yalnız o dosyanın klasörüyle `npm run sprite-ice -- <klasör>` (düz `npm run sprite-ice` `assets-ham/sprite/`'taki 28 yamayı ve nesne sayfalarını da yeniden yazardı). `sprite-esleme.json` `surface:warning` (tür `uyari`, `oncelik`'e girmedi: en düşük öncelik) + yeni `donmez` (yönlü doku 60° dönmez; `sprites.ts`), stil `yuzey-gorunum.json` `uyari` (sarı, `dokuOpak` 0,85, nabız).
+- **Yüzey** (`warning`): ham yamanın alt kenarında ≈58 px yan yüz bandı vardı (oran 0,890; altıgen 0,866). `scripts/yuzey-kalinlik-kirp.mjs` üst yüzün tabanını ölçüp bandı siler, alt kenarlara 6 px kontur çizer (oran 0,853); çıktı yalnız o dosyanın klasörüyle `npm run sprite-ice -- <klasör>` (düz `npm run sprite-ice` `assets-ham/sprite/`'taki 28 yamayı ve nesne sayfalarını da yeniden yazardı). Eşleme ve çizim (`surface:warning`, işaret katmanı: altıgen başına çerçeveli karo 128×111) aynı gün gelen YUZEY-HEX-1'den; birleştirmede onun hâli alındı, bu görevin ilk `uyari` stili ve `donmez` bayrağı geri çekildi. Buradan yalnız karo dosyası (128×109).
 - Test değerleri: `fxPlan.e2.test` kayıt sayısı 105; `fxPlan.e4.test`, `k75.test` eski ödünç bağlamaları (isin-nekrotik/isin-asit, zemin-lav) yeni dokulara. Yeni `src/ui/fx/efektBagla.test.ts`.
 - Önceden var olan: `scripts/buyu-efekt-tablosu.test.mjs` "ilkeller eşlemede" BOSS-ESYA-KANCA'nın `alanKurtulma` ilkeli (`tests/fixtures/paket-p113.json`) `ILKEL_GORSEL`'de olmadığı için kırmızı; bu görevde dokunulmadı.
+## ARAYUZ-SADE-6: Ayarlar sadeleştirmesi (2026-11-29; yalnız arayüz, kural/kayıt sürümü, saklama anahtarları ve kimlikler değişmedi)
+
+Plan `harita/belgeler/ARAYUZ-SADE-1.md` A1, A2, O4 (Yolculuk); sihirbaz, Oda lobisi, kart ve savaş ekranı bu görevde yok. Hiçbir ayar kalkmadı.
+
+- **Altı grup (A1):** açık **Genel** (Dil, Tema, Ses) ve **Animasyon** (Zar animasyonu, Büyü ve yüzey animasyonu, Hava ve ortam
+  efektleri); katlı **Savaş ekranı** (Hamle önizlemesi + girintili Ayrıntı, Açıklama simgeleri, Savaş sonu videosu, Keşif Defteri),
+  **Diğer ekranlar** (Kapak animasyonu, Şehir görünümü, Harita rengi), **Gelişmiş** (iç katlar Dış içerik, Keşif Defteri yedeği) ve
+  **Geliştirici** (Tüm zarlar açık, Görsel galerisi, Serüven ana menüde, Yolculuk). Hepsi varsayılan kapalı.
+- **Ayarlar'a eklenen iki satır:** Tema (Otomatik/Açık/Koyu; `useTheme` üçüncü öğe doğrudan seçim, anahtar `rpg-battle-theme`) ve Zar
+  animasyonu (Normal/Hızlı/Kapalı; `saveDiceAnim`, `useDiceAnimSetting` üçüncü öğe, anahtar `rpg-battle-dice-anim`). Savaş ≡ menüsündeki
+  döngülü düğmeler aynen.
+- **Adlar (A2):** "Efekt animasyonu" → "Büyü ve yüzey animasyonu", "Harita efektleri" → "Hava ve ortam efektleri" + açıklama (EN
+  "Spell & surface animation", "Weather & ambient effects"); savaş ≡ etiketleri bu görevde değişmedi.
+- **Yolculuk (deneme) (O4):** oda kurallarından kalktı, Ayarlar ▸ Geliştirici'de; cihaz ayarı `rpg-battle-deneysel.yolculuk` aynı.
+  Oda örtüsü (`overlayOf`) artık `yolculuk` taşımaz ve oda kural özeti (`rulesSummary`, Odaya katıl ekranı) dört satır; odanın kayıttaki
+  `yolculuk` alanı biçim aynı kalsın diye duruyor ama okunmuyor (ONAY BEKLİYOR: oda etkinken eskiden odanın değeri cihazınkini eziyordu;
+  "yalnız yer" için cihaz ayarı tek kaynak yapıldı).
+- **ONAY BEKLİYOR:** Ses grubu açık (4 kaydırıcı + 4 düğme) çünkü "ilk bakışta" istendi; tepki ayarları (oyuncu/düşman) Ayarlar'a
+  eklenmedi, yalnız savaş ≡ menüsünde; Keşif Defteri Savaş ekranı katında (eskiden açıktaydı, 1 → 2 tık).
+- Ölçüm (gerçek build): üst düzey 12 başlıksız satır + Gelişmiş → 6 grup (2 açık, 4 katlı); açıkta denetim ("Ana ekran" dahil) 31 → 25;
+  hepsi açık 41 → 51 (tema, zar ve iç kat başlıkları eklendi); sayfa 1211 → 1100 px (masaüstü), 1697 → 1362 px (telefon dikey). Tık:
+  zar hızı Ayarlar'da yoktu → 1, tema yoktu → 1, ses 0 → 0, Yolculuk 3 (Oda kur ▸ Oda ayarları ▸ Oda kuralları) → 2 (Geliştirici),
+  Serüven ana menüde 2 → 2, önizleme/video/Keşif Defteri 1 → 2. Ana parça 470,27 → 470,29 kB / 500 kB. Görüntüler
+  `docs/arayuz-sade/sade6-ayarlar-{masaustu,telefon}-once-sonra.webp`.
+- Beklentisi değişen testler: `src/screens/sd8-ayarlar.test.tsx` ("Efekt animasyonu" adı değişti; Yolculuk oda kurallarında değil),
+  `src/screens/od1-oda.test.tsx` (oda kural özeti beş → dört satır, örtüde `yolculuk` yok); yeni `src/screens/arayuzSade6.test.tsx`.
+## YUZEY-HEX-1: yüzeyler altıgeni dolduran kesintisiz doku (2026-11-29; Aşama 1, yalnız görünüm, kural/kayıt sürümü değişmedi)
+
+Plan `harita/belgeler/YUZEY-HEX-PLAN.md`. Kullanıcı kararları: yöntem B + işaretler (warning) için A; gazlar (sis, buhar, zehir) zeminin üstünde ayrı organik katman; lav yüzey olmayacak; su yüzeyi harita suyuyla birleşmeyecek (Aşama 3); alev 3 karelik doku; özel geçişler su↔buz, yağ↔alev, su↔alev (yarım altıgen karışım); warning karosu 128×111.
+
+- **Zemin (B):** `SurfaceLayer` (`src/ui/SpriteZone.tsx`) zemin türlerini tür başına **tek dolguyla** çizer: dünya koordinatlı `<pattern patternUnits="userSpaceOnUse">`, aynı türün komşu alanları tek yüzey (alan başına değil tür başına birleşir). Kenar çizgisi yalnız **boş zemine** bakan dış sınırda (tür sınırında çizgi yok; YZ1'de vardı).
+- **Tür sınırı geçişi:** saf modül `src/ui/surfaceMask.ts`: `groundEdges` kenarları dış/üst/alt diye ayırır (çizim sırası öncelikten); üstteki tür sınırda yarım altıgen genişliğinde gürültülü doğrusal gradyanla söner (her kenar kendi normali boyunca: 6 yöne döndürülmüş aynı profil, deterministik değer gürültüsü), alttaki tür üstün altına sönme payı kadar düz uzanır (boşluk kalmaz). Maske **bağlı bileşen başına** tuvale bir kez çizilir (parlaklık maskesi, PNG adresi) ve bileşen imzasıyla önbelleklenir (`MASK_CACHE`, 256): alan değişince yalnız değişen leke yenilenir; animasyon maskenin içindeki dolguda, maske statik (K15C'nin her tıkta yeniden hesaplanan bulanık maskesi yok). Tuvalsiz ortamda (sunucu, test) maske yok, sert sınır. Ayarlar `data/yuzey-gorunum.json` `gecis` (genişlik, gürültü, maske ölçeği 0,25).
+- **Özel geçiş şeridi kancası:** `gecis.seritler` (su|buz, yag|alev, gres|alev → yağ-alev şeridi, su|alev); sprite `data/sprite-mevcut.json`'da varsa ortak kenarın ortasına, üst yüzü çiftin ilk türüne bakacak biçimde döndürülüp bindirilir (`transitionStrip`), yoksa yalnız genel maske. Dosyalar Aşama 2'de.
+- **Doku kaynağı veride:** `data/sprite-esleme.json` zones `doku` (`dosya` uzantısız, dizi = kareler; `karo`; şeritten tek kare `kesit`/`boyut`; `ayna` 2×2). Aşama 2'de yalnız bu alan değişir. Geçici: su `efekt-su-havuz`'un 1. karesi 2×2 aynalı; diğerleri türün mevcut sprite'larından 3×3 damgalı desen (alev 3 kare: her karede varyant sırası kayar, `cyc3` döngüsü).
+- **Gaz:** ayrı üst katman, kendi sahipliğiyle (gaz artık altındaki suyu/yağı silmez; YZ1'de tek öncelik listesinde zemini gizliyordu): yumuşak kenarlı taban (`featherRaster`, içe 0,4 / dışa 0,14 altıgen, bileşen başına maske) + K15C kayan yamaları (kenar altıgeninde küçük ve soluk).
+- **İşaret (A):** `surface:warning` eşlemesi eklendi (eskiden eşlemesiz, renkli yer tutucu): altıgen başına çerçeveli karo (`yuzey-warning-1` 128×111; dosya yokken şerit desenli, bevelli yer tutucu), nabız animasyonu.
+- **Opaklıklar:** zemin dolgusu artık neredeyse opak (yağ 0,95, alev 0,85, buz 0,78, su 0,6 + doku 0,9); alevin `screen` karışımı kalktı (opak dokuda gerek yok, karışım grubu her karede yeniden birleştirilir).
+- **Başarım** (`node scripts/yuzey-olcum.mjs`, 48×28, 40 leke ≈ %45 alan, geliştirme sunucusu, başsız Chromium yazılım çizimi; önce/sonra aynı betikle): kare süresi masaüstü 29,1 → 17,1 ms (p95 50 → 16,8; yeni değer ekran yenileme sınırında), 4× CPU telefon kabası 54,1 → 18,2 ms (p95 83 → 33); yüzey katmanı öğesi 1717 → 517, görsel 829 → 172. Bir kerelik maliyet: ilk çizim 136 → 145 ms (telefon kabası 347 → 622 ms; 40 lekenin hepsi birden, gerçek savaşta yüzeyler tek tek gelir), tek alevin bir altıgen büyümesi 59 → 44 ms (telefon kabası 396 → 181 ms; yalnız değişen lekenin maskesi). Raster döngüsü tarama satırı aralıklı ve piksel başına nesne oluşturmaz (ilk sürüm 195 ms → 41 ms).
+- **Telefon dikey:** kamera ≈15×7'lik pencere gösterdiğinden kare maliyeti ölçülen tüm-dünya görünümünden düşük; doku dolgusu tür başına tek öğe, maskeler sabit bitmap; animasyon yalnız alev kareleri ve su/warning nabzı, hareketi azaltta statik.
+- **Kontrol sayfası** `/onizleme-yuzey.html` (geliştirme; `?harita=48x28`, `?anim=0`), önce/sonra görüntüsü `docs/yuzey-hex/once-sonra.png`. Testler `src/ui/yuzeyGorunum.test.tsx` (katmanlar, doku kaynağı, tek dolgu, dış çizgi, geçiş maskesi değerleri, gaz katmanı, warning karosu, şerit kancası, animasyon, yedek).
 
 ## ARAYUZ-SADE-5: savaş ekranı sadeleştirmesi (2026-11-29; yalnız arayüz, kural/kayıt sürümü, komutlar ve kimlikler değişmedi)
 

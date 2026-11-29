@@ -248,7 +248,7 @@ dili (karakter kâğıdı sonraki pakette), 5 Hızlı kur doğrudan. Ayrıntı `
 | O1 lobi sırası + yapışkan Savaşı kur | yapıldı (ARAYUZ-SADE-3): Oda kur → savaş 5 → 4 tık; 3300 → 2010 px (masaüstü), 4288 → 2069 px (telefon); görünür denetim 197 → 24 ([görüntü](../../docs/arayuz-sade/sade3-oda-lobisi.webp)) |
 | O2 oda kuralları katlı | yapıldı (ARAYUZ-SADE-3) |
 | O3 yeni odada parti | yapıldı, ONAY BEKLİYOR (yalnız yeni oda, en çok 6) |
-| O4 geliştirici metni | kısmen: çevrimiçi açıklaması katlı; Yolculuk anahtarının Ayarlar'a taşınması Ayarlar paketine |
+| O4 geliştirici metni | yapıldı: çevrimiçi açıklaması katlı (SADE-3); Yolculuk anahtarı Ayarlar ▸ Geliştirici'de, oda kurallarında ve oda örtüsünde yok (SADE-6, ONAY BEKLİYOR) |
 | K1 kart yerleşimi + "Diğer" katı | yapıldı (ARAYUZ-SADE-4): kart 850 → 258 px (masaüstü), 994 → 306 px (telefon); bilgi sütunu 147 → 586 / 128 → 256 px ([masaüstü](../../docs/arayuz-sade/sade4-kart-masaustu-once-sonra.webp), [telefon](../../docs/arayuz-sade/sade4-kart-telefon-once-sonra.webp)); Karakter kâğıdı açıkta kaldı (ONAY BEKLİYOR) |
 | K2 sakatlık listesi | yapıldı (kartta katlı, tekrarsız; kamp görünümü aynen) |
 | K3 dinlenme katı | yapıldı; durum satırına sakatlık sayısı ve bitkinlik eklendi |
@@ -258,4 +258,6 @@ dili (karakter kâğıdı sonraki pakette), 5 Hızlı kur doğrudan. Ayrıntı `
 | B2 saklanma gözleri | yapıldı: boşta 29–37 → 0; ≡ anahtarı, tehlike katmanı, Gizlen ipucu ya da Özel ▸ Diğer açıkken |
 | B3 ham harf, "TUZAK" | yapıldı: harf yalnız geliştirme sunucusunda (ONAY BEKLİYOR: tek cihazda herkes Game Master), "Tuzak" |
 | B4 ≡ menüsü | yapıldı (22 → 13 denetim, 927 → 681 px): Savaş, Görünüm, Ses (katlı), Game Master araçları (katlı), Kayıt; "◐ Tema: otomatik" |
-| R1, A1–A2 | dokunulmadı (sonraki paketler) |
+| A1 Ayarlar grupları | yapıldı (ARAYUZ-SADE-6): 6 grup (Genel, Animasyon açık; Savaş ekranı, Diğer ekranlar, Gelişmiş, Geliştirici katlı); açıkta denetim 31 → 25; Tema ve Zar animasyonu Ayarlar'da; "Tüm zarlar açık" Geliştirici'de ([masaüstü](../../docs/arayuz-sade/sade6-ayarlar-masaustu-once-sonra.webp), [telefon](../../docs/arayuz-sade/sade6-ayarlar-telefon-once-sonra.webp)) |
+| A2 efekt adları | yapıldı: "Büyü ve yüzey animasyonu" / "Hava ve ortam efektleri" + açıklama |
+| R1 | dokunulmadı (sonraki paket) |

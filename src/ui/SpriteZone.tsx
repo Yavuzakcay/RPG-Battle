@@ -1,12 +1,13 @@
 /**
- * Kuyruk 15 K15C, Kuyruk 16 K16A: sprite'lı alan çizimi. Taban: kapsanan altıgenlerin birleşimi baskın renkte, yumuşak kenarlı
- * (bulanık); üstte altıgenden %40–80 büyük, örtüşen yamalar (varyant, dönüş, ayna hash'ten). Sınırda sert kesim yok:
- * kenar altıgenlerinin yaması (komşusu alanda olmayan) daha küçük ve yarı saydam, taban bulanık söner. Maske
- * denendi, animasyonla her tıkta yeniden hesaplandığı için kare süresini ≈2,4 katına çıkarıyordu (DECISIONS.md). Animasyon yalnızca CSS (görsel; motor, replay, kayıt yok).
+ * Yüzey katmanı (Kuyruk 15 K15C, 16 K16A, KQ5 YZ1, Görev YUZEY-HEX-1). Güncel model `SurfaceLayer`'da: zemin türleri
+ * dünya koordinatlı kesintisiz doku + tür sınırında statik geçiş maskesi, gazlar üstte organik, işaretler çerçeveli karo.
+ * Maskeler alanlar değişince bir kez tuvale çizilir (bitmap); K15C'deki her tıkta yeniden hesaplanan bulanık maske yok.
+ * Animasyon yalnızca CSS (görsel; motor, replay, kayıt yok).
  */
 import { useId, useMemo, type CSSProperties } from 'react';
 import { neighbors, type Offset } from '../rules/hex';
-import { SURFACE_ANIM, priorityOf, surfaceOwners, type ZoneLook, type ZonePatch } from './sprites';
+import { SURFACE_ANIM, SURFACE_BLEND, SURFACE_GAS, SURFACE_MARK, priorityOf, surfaceOwners, transitionStrip, type SurfaceTexture, type ZoneLook, type ZonePatch } from './sprites';
+import { blendOpts, blendRaster, featherRaster, groundEdges, hexEdges, type MaskRaster, type Pt } from './surfaceMask';
 
 /**
  * Ortak tık (1/6 sn): bütün yüzey animasyonları adımlı ve adımları aynı anlara hizalı (faz tık katı). Böylece harita
@@ -68,7 +69,6 @@ interface LayerProps {
 
 const corners = (pts: string): Array<[number, number]> => pts.trim().split(/\s+/).map((p) => p.split(',').map(Number) as [number, number]);
 
-interface Owned { item: SurfaceItem; hexes: Offset[] }
 
 /** Altıgenlerin birleşimi tek yol (dikiş yok): her altıgen kapalı bir alt yol; dolgu `nonzero`. */
 export function hexUnionPath(hexes: readonly Offset[], hexPoints: LayerProps['hexPoints']): string {
@@ -97,53 +97,295 @@ export function outerEdgePath(hexes: readonly Offset[], ownerOf: Map<string, str
   return d;
 }
 
+/** Görev YUZEY-HEX-1: maske rasterını tuvale bir kez yazıp görüntü adresine çevirir (parlaklık maskesi). Tuval yoksa (sunucu/test) null. */
+function rasterUrl(r: MaskRaster | null): string | null {
+  if (!r || typeof document === 'undefined' || /jsdom/i.test(typeof navigator === 'undefined' ? '' : navigator.userAgent)) return null;
+  try {
+    const cv = document.createElement('canvas');
+    cv.width = r.cw; cv.height = r.ch;
+    const ctx = cv.getContext('2d');
+    if (!ctx) return null;
+    const img = ctx.createImageData(r.cw, r.ch);
+    for (let i = 0; i < r.data.length; i++) { const v = r.data[i]!; img.data[i * 4] = v; img.data[i * 4 + 1] = v; img.data[i * 4 + 2] = v; img.data[i * 4 + 3] = 255; }
+    ctx.putImageData(img, 0, 0);
+    return cv.toDataURL('image/png');
+  } catch {
+    return null;
+  }
+}
+
+interface MaskImg { url: string; x: number; y: number; w: number; h: number }
 /**
- * Kuyruk KQ5 YZ1: bütün yüzeyler tek katmanda, tür başına tek tutarlı görünüm (`data/yuzey-gorunum.json`). Her alan kendi
- * altıgenlerinin birleşimine KIRPILIR (taşma yok; eski tuval hale/bulanıklık kalktı): yarı saydam düz dolgu, dış sınırda ince
- * kenar çizgisi, mevcut sprite yalnız doku olarak düşük opaklıkta içeride (sprite yoksa düz dolgu yedeği). Her altıgen yalnızca en
- * yüksek öncelikli türe ait (`surfaceOwners`). Animasyon CSS, adımlı (ortak TICK_MS); `animate` kapalıyken statik.
+ * Bileşen maskesi önbelleği (imza: tür, bileşenin altıgenleri, kenar sınıfları, ölçek): bir alan değişince yalnız değişen
+ * lekenin maskesi yeniden hesaplanır. Sınırlı (en eski silinir).
+ */
+const MASK_CACHE = new Map<string, MaskImg | null>();
+const MASK_CACHE_MAX = 256;
+function cachedMask(sig: string, make: () => MaskRaster | null): MaskImg | null {
+  if (MASK_CACHE.has(sig)) return MASK_CACHE.get(sig)!;
+  const r = make();
+  const url = rasterUrl(r);
+  const img = url && r ? { url, x: r.x, y: r.y, w: r.w, h: r.h } : null;
+  if (MASK_CACHE.size >= MASK_CACHE_MAX) MASK_CACHE.delete(MASK_CACHE.keys().next().value as string);
+  MASK_CACHE.set(sig, img);
+  return img;
+}
+const compSig = (tag: string, comp: readonly Offset[], extra: string, hexW: number, scale: number) =>
+  `${tag}|${hexW.toFixed(2)}|${scale}|${comp.map(keyOf).sort().join(';')}|${extra}`;
+/** Altıgenlerin dünya dikdörtgeni (maske bölgesi). */
+function boxOf(hexes: readonly Offset[], hexPoints: LayerProps['hexPoints']): { x: number; y: number; w: number; h: number } {
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const h of hexes) for (const [x, y] of corners(hexPoints(h, 1))) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
+  return { x: x0 - 1, y: y0 - 1, w: x1 - x0 + 2, h: y1 - y0 + 2 };
+}
+/** Aynı türün bağlı bileşenleri (altıgen komşuluğu). */
+function components(hexes: readonly Offset[], keys: ReadonlySet<string>): Offset[][] {
+  const seen = new Set<string>();
+  const out: Offset[][] = [];
+  for (const h of hexes) {
+    if (seen.has(keyOf(h))) continue;
+    const comp: Offset[] = [];
+    const stack = [h];
+    seen.add(keyOf(h));
+    while (stack.length) {
+      const cur = stack.pop()!;
+      comp.push(cur);
+      for (const n of neighbors(cur)) if (keys.has(keyOf(n)) && !seen.has(keyOf(n))) { seen.add(keyOf(n)); stack.push(n); }
+    }
+    out.push(comp);
+  }
+  return out;
+}
+const edgeD = (segs: ReadonlyArray<readonly [Pt, Pt]>) => segs.map(([a, b]) => `M${a[0].toFixed(1)},${a[1].toFixed(1)}L${b[0].toFixed(1)},${b[1].toFixed(1)}`).join('');
+
+/** Görev YUZEY-HEX-1: zemin türünün doku deseni (dünya koordinatlı, `userSpaceOnUse`); kare başına bir desen. */
+function TexturePatterns({ id, tex, hexW, base }: { id: string; tex: SurfaceTexture; hexW: number; base: string }) {
+  if (tex.kind === 'dosya') {
+    const [cx, cy, cw, ch] = tex.cut ?? [0, 0, 1, 1];
+    const tw = hexW * tex.tileHex;
+    const th = tex.cut ? (tw * ch) / cw : tw;
+    const cell = (file: string, fx: number, fy: number) => (
+      <g key={`${fx}${fy}`} transform={`translate(${fx < 0 ? 2 * tw : 0} ${fy < 0 ? 2 * th : 0}) scale(${fx} ${fy})`}>
+        {tex.cut && tex.full
+          ? <svg x={0} y={0} width={tw} height={th} viewBox={`${cx} ${cy} ${cw} ${ch}`} preserveAspectRatio="none"><image href={`${base}${file}`} width={tex.full[0]} height={tex.full[1]} /></svg>
+          : <image href={`${base}${file}`} x={0} y={0} width={tw} height={th} preserveAspectRatio="none" />}
+      </g>
+    );
+    return <>{tex.frames.map((f, i) => (
+      <pattern key={f} id={`${id}-${i}`} patternUnits="userSpaceOnUse" width={tex.mirror ? 2 * tw : tw} height={tex.mirror ? 2 * th : th}>
+        {tex.mirror ? <>{cell(f, 1, 1)}{cell(f, -1, 1)}{cell(f, 1, -1)}{cell(f, -1, -1)}</> : cell(f, 1, 1)}
+      </pattern>
+    ))}</>;
+  }
+  // Geçici desen: türün sprite'ları 3×3 damga ızgarasında; kenar damgaları karşı kenarda aynı (kesintisiz döşeme).
+  const P = hexW * tex.tileHex;
+  const sz = P * 0.75;
+  const spots: Array<[number, number, number]> = [[0, 0, 0], [1, 0, 0], [0, 1, 0], [1, 1, 0], [0.5, 0, 1], [0.5, 1, 1], [0, 0.5, 2], [1, 0.5, 2], [0.5, 0.5, 3]];
+  return <>{tex.frames.map((names, i) => (
+    <pattern key={i} id={`${id}-${i}`} patternUnits="userSpaceOnUse" width={P} height={P}>
+      {spots.map(([u, v, cls], n) => {
+        const name = names[cls % names.length]!;
+        return <image key={n} href={`${base}sprites/${name}.webp`} x={u * P - sz / 2} y={v * P - sz / 2} width={sz} height={sz} transform={`rotate(${cls * 60 + 30} ${u * P} ${v * P})`} />;
+      })}
+    </pattern>
+  ))}</>;
+}
+
+/** Görev YUZEY-HEX-1: işaret karosu (A tarzı): sprite varsa 128×111 karo, yoksa şerit desenli, bevelli yer tutucu. */
+function MarkTiles({ uid, kind, hexes, look, hexW, base, hexPoints, hexCenter, animate }: { uid: string; kind: string; hexes: readonly Offset[]; look: ZoneLook; hexW: number; base: string; hexPoints: LayerProps['hexPoints']; hexCenter: LayerProps['hexCenter']; animate: boolean }) {
+  const st = look.style;
+  const sprite = look.patches[0]?.name ?? null;
+  const w = hexW * SURFACE_MARK.olcek, h = w * SURFACE_MARK.karoOran;
+  const anim = animate && st.anim !== 'yok' ? ` anim-${st.anim}` : '';
+  return (
+    <g className={`surface-zone surface-mark kind-${kind}`} data-kind={kind} data-layer="isaret">
+      {!sprite && (
+        <defs>
+          <pattern id={`${uid}-serit`} patternUnits="userSpaceOnUse" width={hexW * 0.36} height={hexW * 0.36} patternTransform="rotate(45)">
+            <rect width={hexW * 0.36} height={hexW * 0.36} fill={st.renk} /><rect width={hexW * 0.16} height={hexW * 0.36} fill={st.kenar} />
+          </pattern>
+          <linearGradient id={`${uid}-bevel`} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#fff" stopOpacity={0.55} /><stop offset="0.5" stopColor="#fff" stopOpacity={0} /><stop offset="1" stopColor="#000" stopOpacity={0.55} />
+          </linearGradient>
+        </defs>
+      )}
+      <g className={`surface-fill${anim}`} style={{ ['--surf-lo' as string]: SURFACE_ANIM.nabizDusuk, animationDuration: `${SURFACE_ANIM.sureTik * TICK_MS}ms` }}>
+        {hexes.map((hx) => {
+          const c = hexCenter(hx);
+          if (sprite) return <image key={keyOf(hx)} href={`${base}sprites/${sprite}.webp`} x={c.x - w / 2} y={c.y - h / 2} width={w} height={h} />;
+          return (
+            <g key={keyOf(hx)}>
+              <polygon points={hexPoints(hx, SURFACE_MARK.olcek)} fill={`url(#${uid}-serit)`} fillOpacity={st.dolguOpak} />
+              <polygon points={hexPoints(hx, SURFACE_MARK.olcek - SURFACE_MARK.bevel / 2)} fill="none" stroke={`url(#${uid}-bevel)`} strokeWidth={hexW * SURFACE_MARK.bevel / 2} />
+              <polygon points={hexPoints(hx, SURFACE_MARK.olcek)} fill="none" stroke={st.kenar} strokeOpacity={st.kenarOpak} strokeWidth={st.kenarKalinlik} />
+            </g>
+          );
+        })}
+      </g>
+    </g>
+  );
+}
+
+/**
+ * Görev YUZEY-HEX-1 (Aşama 1; YUZEY-HEX-PLAN B + işaret A): üç katman.
+ * 1) Zemin (su, buz, yağ, gres, alev, ağ): tür başına tek dolgu, dünya koordinatlı kesintisiz doku deseni (`<pattern
+ *    patternUnits="userSpaceOnUse">`; doku `data/sprite-esleme.json` zones `doku`, yoksa türün sprite'larından geçici desen),
+ *    aynı türdeki komşular tek yüzey; kenar çizgisi yalnız boş zemine bakan dış sınırda; başka zemin türüyle sınırda yarım
+ *    altıgen genişliğinde gürültülü geçiş (statik maske: alanlar değişince tuvale bir kez çizilir, bitmap gösterilir;
+ *    tuvalsiz ortamda sert sınır). Özel geçiş şeridi (`gecis.seritler`) sprite'ı varsa kenara bindirilir.
+ * 2) Gaz (sis, buhar, zehir): zeminin üstünde, kendi sahipliğiyle; yumuşak kenarlı taban maskesi + kayan yamalar (organik).
+ * 3) İşaret (warning): altıgen başına çerçeveli karo (A tarzı).
+ * Altıgen başına tek tür katman içinde (`surfaceOwners`). Animasyon CSS, adımlı (ortak TICK_MS); `animate` kapalıyken statik.
  */
 export function SurfaceLayer({ items, visible, animate, hexW, base, hexPoints, hexCenter }: LayerProps) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
   const sig = items.map((it) => `${it.id}:${it.look.kind}:${it.hexes.map(keyOf).join(';')}`).join('|');
-  const { owned, ownerOf } = useMemo(() => {
-    const ownerOf = surfaceOwners(items.map((it) => ({ id: it.id, kind: it.look.kind, hexes: it.hexes })));
-    const owned: Owned[] = [...items]
-      .sort((a, b) => priorityOf(b.look.kind) - priorityOf(a.look.kind))
-      .map((item) => ({ item, hexes: item.hexes.filter((h) => ownerOf.get(keyOf(h)) === item.id) }))
-      .filter((o) => o.hexes.length);
-    return { owned, ownerOf };
+  const plan = useMemo(() => {
+    const geo = { hexPoints, hexCenter, hexW };
+    const byLayer = (layer: string) => items.filter((it) => it.look.layer === layer);
+    // Katman içinde sahiplik; tür başına birleştirilir (aynı türün alanları tek yüzey).
+    const group = (list: readonly SurfaceItem[]) => {
+      const owner = surfaceOwners(list.map((it) => ({ id: it.id, kind: it.look.kind, hexes: it.hexes })));
+      const kinds = new Map<string, { look: ZoneLook; ids: string[]; hexes: Offset[]; keys: Set<string> }>();
+      for (const it of list) {
+        const mine = it.hexes.filter((h) => owner.get(keyOf(h)) === it.id);
+        if (!mine.length) continue;
+        const g = kinds.get(it.look.kind) ?? kinds.set(it.look.kind, { look: it.look, ids: [], hexes: [], keys: new Set() }).get(it.look.kind)!;
+        g.ids.push(it.id);
+        for (const h of mine) if (!g.keys.has(keyOf(h))) { g.keys.add(keyOf(h)); g.hexes.push(h); }
+      }
+      return kinds;
+    };
+    const ground = group(byLayer('zemin'));
+    const order = [...ground.keys()].sort((a, b) => priorityOf(b) - priorityOf(a));
+    const edges = groundEdges(new Map([...ground].map(([k, g]) => [k, g.hexes])), order, geo);
+    const bo = blendOpts(geo, SURFACE_BLEND);
+    const groundOut = order.map((k) => {
+      const g = ground.get(k)!;
+      const e = edges.get(k)!;
+      // Bağlı bileşen başına maske: yalnız başka zemin türüne değen leke rasterlanır (dağınık lekelerde küçük tuval);
+      // değmeyen lekeler maskede düz beyaz yol. Tuval yoksa hiç maske yok (sert sınır).
+      const parts = components(g.hexes, g.keys).map((comp) => {
+        const ck = new Set(comp.map(keyOf));
+        const sub = { outer: [], over: e.over.filter((x) => ck.has(keyOf(x.own))), under: e.under.filter((x) => ck.has(keyOf(x.own))) };
+        const extra = [...sub.over.map((x) => `o${keyOf(x.nb)}`), ...sub.under.map((x) => `u${keyOf(x.nb)}`)].sort().join(',');
+        return { comp, img: sub.over.length || sub.under.length ? cachedMask(compSig(`z:${k}`, comp, extra, hexW, bo.scale), () => blendRaster(comp, sub, geo, bo)) : null };
+      });
+      const imgs = parts.flatMap((x) => (x.img ? [x.img] : []));
+      const mask = imgs.length ? { imgs, plainD: hexUnionPath(parts.filter((x) => !x.img).flatMap((x) => x.comp), hexPoints) } : null;
+      const reach = mask ? [...g.hexes, ...[...e.over, ...e.under].map((x) => x.nb)] : g.hexes;
+      return { kind: k, ...g, edges: e, mask, box: mask ? boxOf(reach, hexPoints) : null, fillD: hexUnionPath(reach, hexPoints) };
+    });
+    // Özel geçiş şeritleri: her ortak kenar bir kez (üstteki türün `over` kenarından).
+    const strips = groundOut.flatMap((g) => g.edges.over.flatMap((e) => {
+      const s = transitionStrip(g.kind, e.nbKind);
+      if (!s) return [];
+      const mx = (e.a[0] + e.b[0]) / 2, my = (e.a[1] + e.b[1]) / 2;
+      let ang = (Math.atan2(e.b[1] - e.a[1], e.b[0] - e.a[0]) * 180) / Math.PI;
+      // Şeridin üst yüzü (yerel −y) `first` türüne baksın.
+      const firstAt = hexCenter(s.first === g.kind ? e.own : e.nb);
+      const r = (ang * Math.PI) / 180;
+      if ((firstAt.x - mx) * Math.sin(r) + (firstAt.y - my) * -Math.cos(r) < 0) ang += 180;
+      return [{ key: `${keyOf(e.own)}>${keyOf(e.nb)}`, name: s.name, mx, my, ang, len: Math.hypot(e.b[0] - e.a[0], e.b[1] - e.a[1]), hexes: [e.own, e.nb] }];
+    }));
+    const gas = [...group(byLayer('gaz'))].sort((a, b) => priorityOf(b[0]) - priorityOf(a[0])).map(([k, g]) => {
+      const outer = g.hexes.flatMap((h) => hexEdges(h, geo).filter((x) => !x.n || !g.keys.has(keyOf(x.n))).map((x) => ({ a: x.a, b: x.b, own: h, nb: x.n })));
+      const fo = { inner: SURFACE_GAS.kenarIc * hexW, outer: SURFACE_GAS.kenarDis * hexW, noise: bo.noise * 0.6, noiseStep: bo.noiseStep, scale: bo.scale };
+      // Bileşen başına (dağınık bulutlarda küçük tuval); biri bile çizilemezse maske yok, kırpma yedeği.
+      const imgs = components(g.hexes, g.keys).map((comp) => {
+        const ck = new Set(comp.map(keyOf));
+        const sub = outer.filter((x) => ck.has(keyOf(x.own)));
+        return cachedMask(compSig(`g:${k}`, comp, sub.length.toString(), hexW, bo.scale), () => featherRaster(comp, sub, geo, fo));
+      });
+      const mask = imgs.length && imgs.every(Boolean) ? (imgs as MaskImg[]) : null;
+      const edgeHex = new Set(outer.map((x) => keyOf(x.own)));
+      const reach = mask ? [...g.hexes, ...outer.flatMap((x) => (x.nb ? [x.nb] : []))] : g.hexes;
+      return { kind: k, ...g, mask, edgeHex, box: mask ? boxOf(reach, hexPoints) : null, fillD: hexUnionPath(reach, hexPoints) };
+    });
+    const marks = [...group(byLayer('isaret'))].map(([k, g]) => ({ kind: k, ...g }));
+    const allGround = hexUnionPath(groundOut.flatMap((g) => g.hexes), hexPoints);
+    return { groundOut, strips, gas, marks, allGround };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sig]);
+  }, [sig, hexW]);
+  const vis = (h: Offset) => !visible || visible.has(keyOf(h));
+  const lo = (anim: string) => (anim === 'titrek' ? SURFACE_ANIM.titrekDusuk : SURFACE_ANIM.nabizDusuk);
+  const animStyle = (anim: string) => ({ ['--surf-lo' as string]: lo(anim), animationDuration: `${SURFACE_ANIM.sureTik * TICK_MS}ms` });
   return (
     <g className="sprite-layer surface-layer" aria-hidden="true">
-      {owned.map((o, i) => {
-        const look = o.item.look;
-        const st = look.style;
-        const clipId = `sz${uid}-${i}`;
-        const shape = hexUnionPath(o.hexes, hexPoints);
-        const edge = outerEdgePath(o.hexes, ownerOf, o.item.id, hexPoints, hexCenter, hexW);
-        const w = hexW * look.scale;
-        const mine = new Set(o.hexes.map(keyOf));
-        const patches = st.dokuOpak > 0 ? look.patches.filter((p) => mine.has(keyOf(p.hex)) && (!visible || visible.has(keyOf(p.hex)))) : [];
-        const anim = animate && st.anim !== 'yok' ? ` anim-${st.anim}` : '';
-        const lo = st.anim === 'titrek' ? SURFACE_ANIM.titrekDusuk : SURFACE_ANIM.nabizDusuk;
-        return (
-          <g key={o.item.id} className={`surface-zone kind-${look.kind}`} data-zone={o.item.id} data-clipped="true" style={{ mixBlendMode: st.karisim as CSSProperties['mixBlendMode'] }}>
-            <clipPath id={clipId}><path d={shape} /></clipPath>
-            <g clipPath={`url(#${clipId})`}>
-              <path d={shape} fill={st.renk} fillOpacity={st.dolguOpak} className={`surface-fill${anim}`}
-                style={{ ['--surf-lo' as string]: lo, animationDuration: `${SURFACE_ANIM.sureTik * TICK_MS}ms` }} />
-              {patches.length > 0 && (
-                <g className={`sprite-zone${look.soft ? ' soft' : ''} kind-${look.kind}`} opacity={st.dokuOpak}>
-                  {patches.map((p) => <Patch key={keyOf(p.hex)} p={p} w={w} hexW={hexW} base={base} animate={animate} c={hexCenter(p.hex)} edge="none" />)}
-                </g>
-              )}
-              {edge && <path d={edge} fill="none" stroke={st.kenar} strokeOpacity={st.kenarOpak} strokeWidth={st.kenarKalinlik * 2} strokeLinecap="round" className="surface-edge" />}
+      {plan.groundOut.length > 0 && (
+        <g className="surface-ground" data-layer="zemin">
+          <defs>
+            {plan.groundOut.map((g) => g.look.texture && <TexturePatterns key={g.kind} id={`${uid}-p-${g.kind}`} tex={g.look.texture} hexW={hexW} base={base} />)}
+            <clipPath id={`${uid}-zemin`}><path d={plan.allGround} /></clipPath>
+          </defs>
+          {plan.groundOut.map((g) => {
+            const st = g.look.style;
+            const tex = g.look.texture;
+            const frames = tex ? (animate && st.anim === 'titrek' ? tex.frames.length : 1) : 0;
+            const anim = animate && st.anim === 'nabiz' ? ' anim-nabiz' : '';
+            const body = (
+              <>
+                <path d={g.fillD} fill={st.renk} fillOpacity={st.dolguOpak} />
+                {frames === 1 && <path d={g.fillD} fill={`url(#${uid}-p-${g.kind}-0)`} opacity={st.dokuOpak} />}
+                {frames > 1 && (
+                  <g className="sprite-zone" opacity={st.dokuOpak}>
+                    {Array.from({ length: frames }, (_, i) => <path key={i} d={g.fillD} fill={`url(#${uid}-p-${g.kind}-${i})`} className={`cyc cyc${frames}`} style={{ animationDelay: `${i * TICK_MS}ms` }} />)}
+                  </g>
+                )}
+              </>
+            );
+            return (
+              <g key={g.kind} className={`surface-zone kind-${g.kind}`} data-zone={g.ids.join(' ')} data-kind={g.kind} data-blend={g.mask ? 'mask' : 'none'}
+                style={st.karisim !== 'normal' ? { mixBlendMode: st.karisim as CSSProperties['mixBlendMode'] } : undefined}>
+                {g.mask && g.box && <mask id={`${uid}-m-${g.kind}`} maskUnits="userSpaceOnUse" x={g.box.x} y={g.box.y} width={g.box.w} height={g.box.h}>
+                  {g.mask.plainD && <path d={g.mask.plainD} fill="#fff" />}
+                  {g.mask.imgs.map((m, i) => <image key={i} href={m.url} x={m.x} y={m.y} width={m.w} height={m.h} preserveAspectRatio="none" />)}
+                </mask>}
+                <g className={`surface-fill${anim}`} mask={g.mask ? `url(#${uid}-m-${g.kind})` : undefined} style={anim ? animStyle(st.anim) : undefined}>{body}</g>
+              </g>
+            );
+          })}
+          {plan.strips.some((s) => s.hexes.some(vis)) && (
+            <g className="surface-strips" clipPath={`url(#${uid}-zemin)`}>
+              {plan.strips.filter((s) => s.hexes.some(vis)).map((s) => {
+                const w = s.len * SURFACE_BLEND.seritEn, h = hexW * SURFACE_BLEND.seritBoy;
+                return <image key={s.key} href={`${base}sprites/${s.name}.webp`} x={-w / 2} y={-h / 2} width={w} height={h} transform={`translate(${s.mx.toFixed(1)} ${s.my.toFixed(1)}) rotate(${s.ang.toFixed(1)})`} />;
+              })}
             </g>
+          )}
+          <g className="surface-edges" clipPath={`url(#${uid}-zemin)`}>
+            {plan.groundOut.map((g) => g.edges.outer.length > 0 && (
+              <path key={g.kind} d={edgeD(g.edges.outer)} fill="none" stroke={g.look.style.kenar} strokeOpacity={g.look.style.kenarOpak} strokeWidth={g.look.style.kenarKalinlik * 2} strokeLinecap="round" className="surface-edge" />
+            ))}
           </g>
-        );
-      })}
+        </g>
+      )}
+      {plan.gas.length > 0 && (
+        <g className="surface-gas" data-layer="gaz">
+          {plan.gas.map((g, i) => {
+            const st = g.look.style;
+            const clipId = `${uid}-g${i}`;
+            const w = hexW * g.look.scale;
+            const patches = st.dokuOpak > 0 ? g.look.patches.filter((p) => g.keys.has(keyOf(p.hex)) && vis(p.hex)) : [];
+            const anim = animate && st.anim !== 'yok' ? ` anim-${st.anim}` : '';
+            return (
+              <g key={g.kind} className={`surface-zone kind-${g.kind}`} data-zone={g.ids.join(' ')} data-kind={g.kind} data-blend={g.mask ? 'mask' : 'clip'}
+                style={st.karisim !== 'normal' ? { mixBlendMode: st.karisim as CSSProperties['mixBlendMode'] } : undefined}>
+                {g.mask && g.box
+                  ? <mask id={clipId} maskUnits="userSpaceOnUse" x={g.box.x} y={g.box.y} width={g.box.w} height={g.box.h}>{g.mask.map((m, j) => <image key={j} href={m.url} x={m.x} y={m.y} width={m.w} height={m.h} preserveAspectRatio="none" />)}</mask>
+                  : <clipPath id={clipId}><path d={g.fillD} /></clipPath>}
+                <path d={g.fillD} fill={st.renk} fillOpacity={st.dolguOpak} className={`surface-fill${anim}`} mask={g.mask ? `url(#${clipId})` : undefined} clipPath={g.mask ? undefined : `url(#${clipId})`} style={animStyle(st.anim)} />
+                {patches.length > 0 && (
+                  <g className={`sprite-zone${g.look.soft ? ' soft' : ''} kind-${g.kind}`} opacity={st.dokuOpak}>
+                    {patches.map((p) => <Patch key={keyOf(p.hex)} p={p} w={w} hexW={hexW} base={base} animate={animate} c={hexCenter(p.hex)} edge={g.edgeHex.has(keyOf(p.hex)) ? 'empty' : 'none'} />)}
+                  </g>
+                )}
+              </g>
+            );
+          })}
+        </g>
+      )}
+      {plan.marks.map((g, i) => <MarkTiles key={g.kind} uid={`${uid}-i${i}`} kind={g.kind} hexes={g.hexes.filter(vis)} look={g.look} hexW={hexW} base={base} hexPoints={hexPoints} hexCenter={hexCenter} animate={animate} />)}
     </g>
   );
 }
