@@ -2,32 +2,32 @@
 
 `npm run efekt-tablosu` üretir (`scripts/buyu-efekt-tablosu.mjs`, kurallar `scripts/lib/buyu-efekt.mjs` `ILKEL_GORSEL`); elle düzenlenmez. Salt okuma. Paket metni (açıklama) yazılmaz: yalnız kimlik, ad, sınıf/alt sınıf, seviye, ilkel türü, aile ve sayı.
 
-**Ek paket bu kopyada yok** (`icerik/` gitignore). Ek paket satırları yerine kurgusal fikstürler (`tests/fixtures/paket-*.json`, 9 dosya) kullanıldı; ilkel → görsel eşlemesi (2. bölüm) gerçek paket için de aynıdır. Gerçek 97 alt sınıf / 395 özellik için yerelde `npm run efekt-tablosu` (ya da `npm run efekt-tablosu -- <klasör>`) çalıştırın; belge yeniden üretilir. Beklenen dağılım için `harita/belgeler/PAKET-DURUM.md` (yerelde üretilir).
+**Ek paket bu kopyada yok** (`icerik/` gitignore). Ek paket satırları yerine kurgusal fikstürler (`tests/fixtures/paket-*.json`, 11 dosya) kullanıldı; ilkel → görsel eşlemesi (2. bölüm) gerçek paket için de aynıdır. Gerçek 97 alt sınıf / 395 özellik için yerelde `npm run efekt-tablosu` (ya da `npm run efekt-tablosu -- <klasör>`) çalıştırın; belge yeniden üretilir. Beklenen dağılım için `harita/belgeler/PAKET-DURUM.md` (yerelde üretilir).
 
 **Durum:** hazır (özel bağlı efekt var), genel (yedek/varsayılan görsel), eksik (görsel yok, gerekir), gerekmez (pasif sayı/beceri/kaynak; günlük ve kart yeter), planlı/hikâye (savaşta etkisi yok). Özelliğin durumu ilkellerinin en kötüsü (gerekmez sayılmaz).
 
-Kaynaklar: çekirdek 4 = listede görünen SRD alt sınıfları (Circle of the Land, Champion, Hunter, Thief; diğer 8 SRD alt sınıfı `data/alt-sinif-gorunum.json` `kaldirilan`). İmza: `data/imza.json` (11 alt sınıf; özellik → `eylemler`/`pasifler` alanlarından ilkel) + Karadul Çemberi (`data/karadul.json`, `src/battle/karadul.ts`). Olay yolları: paket `src/battle/paket/index.ts`, imza `src/battle/imza*.ts`, aura `auraCore.ts` (etki `auras` → groundFx).
+Kaynaklar: çekirdek 12 = SRD 5.2.1 alt sınıfları (Görev AS2: uygulamada dış pakette aynı kimlikle, hepsi seçilebilir; mekanik `src/rules/fixtures/srd-alt-siniflar.json`, paket satırlarında tekrar edilmez). İmza: `data/imza.json` (11 alt sınıf; özellik → `eylemler`/`pasifler` alanlarından ilkel) + Karadul Çemberi (`data/karadul.json`, `src/battle/karadul.ts`). Olay yolları: paket `src/battle/paket/index.ts`, imza `src/battle/imza*.ts`, aura `auraCore.ts` (etki `auras` → groundFx).
 
 ## 1. Özet
 
 | Kaynak | Alt sınıf | Özellik | Hazır | Genel | Eksik | Gerekmez | Planlı/hikâye |
 |---|---|---|---|---|---|---|---|
-| SRD çekirdek | 4 | 21 | 2 | 1 | 2 | 16 | 0 |
+| SRD çekirdek | 12 | 58 | 2 | 1 | 4 | 51 | 0 |
 | imza | 11 | 66 | 7 | 7 | 18 | 32 | 2 |
 | imza (Karadul) | 1 | 6 | 2 | 3 | 1 | 0 | 0 |
-| kurgusal fikstür | 41 | 150 | 15 | 30 | 57 | 46 | 2 |
+| kurgusal fikstür | 43 | 154 | 15 | 32 | 59 | 46 | 2 |
 
 ### Aile özeti (aynı aile tek satır)
 
 | Aile | Özellik | Alt sınıf | Çözüm | Özellikler (alt sınıf/özellik) |
 |---|---|---|---|---|
 | İşaret simgesi ve bağ çizgisi (`isaret-bag`) | 28 | 19 | E2 + kod | imza_imparator/royal-word, imza_infazci/verdict, imza_ciftci/provisions, imza_dunganga/lullaby-blood, imza_dunganga/call, imza_astrolog/star-reading, imza_astrolog/seal-of-fate, imza_birlik/forge-bond, imza_birlik/shared-vitality, imza_sair/verse, imza_sair/master-poet, imza_harita/mark-the-ground, imza_harita/rewrite-the-ground, imza_harita/birds-eye, denge-muhafizi/av-isareti, denge-muhafizi/zincir, denge-muhafizi/birlik, zaman-muhru/muhur, ezgi-deposu/depo, kivilcim-okulu/kivilcim, yanki-okulu/yanki, muhur-okulu/muhur, tunc-kalkan/meydan, birlik-yolu/ortak-yurek, demir-nobet/lanet-isareti, zaman-katibi/buyu-ortakligi, zaman-katibi/olu-efendisi, kehribar-nobetci/av-isareti |
-| Tepki parıltısı (Shield, Feather Fall, paket tepkileri) (`tepki-koruma`) | 25 | 11 | kod | hunter/superior-hunters-defense, denge-muhafizi/denge-sozu, denge-muhafizi/siyrilan-adim, denge-muhafizi/av-takibi, denge-muhafizi/karsi-darbe, karsi-buyu/geri-tepen, karsi-buyu/basarili-buyu, el-cabuk/calma, kehanet-okulu/yazgi-sozu, demir-siper/siper-ol, kemik-cagirici/kemik-kalkan, kemik-cagirici/kemik-ayna, kemik-cagirici/kirik-kemik, tunc-kalkan/muhafiz-hatti, tunc-kalkan/diken, demir-nobet/durdurucu, demir-nobet/lanet-karsilik, demir-nobet/komsu-vurus, demir-nobet/siyrilma, demir-nobet/kacamaz, demir-nobet/buyu-kesici, demir-nobet/buyu-avcisi, kehribar-nobetci/kalkan-sozu, kehribar-nobetci/tas-deri, ruzgar-kartali/ruzgar-perdesi |
+| Tepki parıltısı (Shield, Feather Fall, paket tepkileri) (`tepki-koruma`) | 27 | 13 | kod | path-of-the-berserker/retaliation, college-of-lore/cutting-words, hunter/superior-hunters-defense, denge-muhafizi/denge-sozu, denge-muhafizi/siyrilan-adim, denge-muhafizi/av-takibi, denge-muhafizi/karsi-darbe, karsi-buyu/geri-tepen, karsi-buyu/basarili-buyu, el-cabuk/calma, kehanet-okulu/yazgi-sozu, demir-siper/siper-ol, kemik-cagirici/kemik-kalkan, kemik-cagirici/kemik-ayna, kemik-cagirici/kirik-kemik, tunc-kalkan/muhafiz-hatti, tunc-kalkan/diken, demir-nobet/durdurucu, demir-nobet/lanet-karsilik, demir-nobet/komsu-vurus, demir-nobet/siyrilma, demir-nobet/kacamaz, demir-nobet/buyu-kesici, demir-nobet/buyu-avcisi, kehribar-nobetci/kalkan-sozu, kehribar-nobetci/tas-deri, ruzgar-kartali/ruzgar-perdesi |
 | Güçlendirme/zayıflatma oku (sayı oku ikonları) (`ikon-ok`) | 21 | 17 | E2 + kod | imza_imparator/exalted-throne, imza_astrolog/star-reading, imza_birlik/forge-bond, imza_bilge/nimble-elder, imza_bilge/final-lesson, imza_hizir/hastening-road, imza_harita/birds-eye, denge-muhafizi/agirlik, nagme-okulu/iade, nagme-okulu/bedava, nagme-okulu/mars, tas-kani/yogunluk, taktik-zar/taktik, golge-taktik/golge, masal-yolu/calisan, kehanet-okulu/kehanet-zarlari, kehanet-okulu/sakin-zihin, tunc-kalkan/tunc-beden, demir-nobet/pusu-oncusu, kehribar-nobetci/tetik-gozu, ruzgar-kartali/kanat-cirpisi |
 | Aura bağlama (mevcut aura şeritleri, eksik bağ) (`aura-bagla`) | 9 | 8 | kod | imza_imparator/crown-presence, imza_hizir/aura-hard-times, suru-cobani/komut, buyu-kalkani/kalkan-aura, birlik-yolu/kalkan-aurasi, birlik-yolu/isik-aurasi, suru-cemberi/suru-gucu, zaman-katibi/ruh-besleme, kul-cagirani/sicak-hale |
+| Paket çağrısının renkli portalı (`cagir-renk`) | 9 | 6 | kod | titan-yolcusu/titan-cagrisi, titan-yolcusu/yaban-cagrisi, kemik-cagirici/kemik-diriltme, suru-cemberi/suru, suru-cemberi/son-koruyucu, zaman-katibi/ruh-cagrisi, kul-cagirani/kul-surusu, kul-cagirani/kor-cagrisi, bulut-yolcusu/ejder-cagrisi |
 | Tek hedef büyü darbesi (save’li, saldırısız) (`tek-hedef`) | 8 | 6 | kod | imza_ciftci/provisions, imza_ciftci/harvest, imza_sair/verse, imza_sair/master-poet, imza_bilge/greater-mind-might, karadul-cemberi/final-kiss, birlik-yolu/dokunulmaz, kul-cagirani/kul-patlamasi |
 | Silah parıltısı (smite, büyülü silah) (`silah`) | 7 | 6 | E2 + kod | karadul-cemberi/widow-venom, denge-muhafizi/yan-vurus, tunc-kalkan/buyulu-yumruk, tunc-kalkan/dev-avcisi, demir-nobet/pusu-oncusu, ruzgar-kartali/firtina-oku, bag-muhafizi/kilic-bagi |
-| Paket çağrısının renkli portalı (`cagir-renk`) | 7 | 5 | kod | kemik-cagirici/kemik-diriltme, suru-cemberi/suru, suru-cemberi/son-koruyucu, zaman-katibi/ruh-cagrisi, kul-cagirani/kul-surusu, kul-cagirani/kor-cagrisi, bulut-yolcusu/ejder-cagrisi |
 | Kanat / havalanma (`kanat`) | 5 | 2 | E2 | ruzgar-kartali/kanat-cirpisi, bulut-yolcusu/kalici-kanat, bulut-yolcusu/kisa-kanat, bulut-yolcusu/suzulme, bulut-yolcusu/kirik-kanat |
 | Dönüşüm flaşı ve büyüme halkası (`donusum`) | 4 | 4 | E2 | karadul-cemberi/spider-shape, demir-siper/uzun-kol, kehribar-nobetci/dev-boyu, safak-bekcisi/safak-bicimi |
 | Hasarsız alan büyüsüne alan patlaması (`alan-turu`) | 3 | 3 | kod | circle-of-the-land/lands-aid, imza_dunganga/call, imza_astrolog/comet |
@@ -108,21 +108,43 @@ Ek paket ilkelleri (`src/content/ilkelSema.ts`) ve imza/SRD verisinden türetile
 
 ## 3. Özellik tablosu
 
-### SRD çekirdek (4 alt sınıf, 21 özellik)
+### SRD çekirdek (12 alt sınıf, 58 özellik)
 
 | Sınıf | Alt sınıf | Özellik | Ad | Sv | İlkeller | Durum | Bugünkü anahtar | Eksik aile |
 |---|---|---|---|---|---|---|---|---|
+| barbarian | path-of-the-berserker | frenzy | Kudurma | 3 | pasif | gerekmez | — | — |
+| barbarian | path-of-the-berserker | mindless-rage | Akılsız Öfke | 6 | pasif | gerekmez | — | — |
+| barbarian | path-of-the-berserker | retaliation | Misilleme | 10 | tepki | eksik | — | `tepki-koruma` |
+| barbarian | path-of-the-berserker | intimidating-presence | Korkutucu Varlık | 14 | pasif | gerekmez | — | — |
+| bard | college-of-lore | bonus-proficiencies | Ek Yetkinlikler | 3 | pasif | gerekmez | — | — |
+| bard | college-of-lore | cutting-words | Kesici Sözler | 3 | tepki | eksik | — | `tepki-koruma` |
+| bard | college-of-lore | magical-discoveries | Büyülü Keşifler | 6 | pasif | gerekmez | — | — |
+| bard | college-of-lore | peerless-skill | Eşsiz Beceri | 14 | pasif | gerekmez | — | — |
+| cleric | life-domain | disciple-of-life | Yaşamın Müridi | 3 | pasif | gerekmez | — | — |
+| cleric | life-domain | life-domain-spells | Yaşam Etki Alanı Büyüleri | 3 | pasif | gerekmez | — | — |
+| cleric | life-domain | preserve-life | Yaşamı Koru | 3 | pasif | gerekmez | — | — |
+| cleric | life-domain | blessed-healer | Kutsanmış Şifacı | 6 | pasif | gerekmez | — | — |
+| cleric | life-domain | supreme-healing | Yüce Şifa | 17 | pasif | gerekmez | — | — |
 | druid | circle-of-the-land | circle-of-the-land-spells | Toprak Çemberi Büyüleri | 3 | pasif | gerekmez | — | — |
 | druid | circle-of-the-land | lands-aid | Toprağın Yardımı | 3 | hasarAlan, iyilestirme | eksik | `iyilestir-kucuk/buyuk` | `alan-turu` |
 | druid | circle-of-the-land | natural-recovery | Doğal Toparlanma | 6 | pasif | gerekmez | — | — |
 | druid | circle-of-the-land | natures-ward | Doğanın Koruması | 10 | pasif | gerekmez | — | — |
 | druid | circle-of-the-land | natures-sanctuary | Doğanın Sığınağı | 14 | zeminAlan | genel | `yer-tutucu (.spell-zone)` | `zemin-kutu` |
-| fighter | champion | improved-critical | Gelişmiş Kritik | 3 | kritik | hazır | `kritik-vurus` | — |
-| fighter | champion | remarkable-athlete | Olağanüstü Atlet | 3 | pasif | gerekmez | — | — |
-| fighter | champion | additional-fighting-style | Ek Dövüş Stili | 7 | pasif | gerekmez | — | — |
-| fighter | champion | heroic-warrior | Kahraman Savaşçı | 10 | pasif | gerekmez | — | — |
-| fighter | champion | superior-critical | Üstün Kritik | 15 | kritik | hazır | `kritik-vurus` | — |
-| fighter | champion | survivor | Hayatta Kalan | 18 | pasif | gerekmez | — | — |
+| fighter | champion | improved-critical | Keskin Vuruş | 3 | kritik | hazır | `kritik-vurus` | — |
+| fighter | champion | remarkable-athlete | Arena Çevikliği | 3 | pasif | gerekmez | — | — |
+| fighter | champion | additional-fighting-style | İkinci Okul | 7 | pasif | gerekmez | — | — |
+| fighter | champion | heroic-warrior | Kalabalığın Coşkusu | 10 | pasif | gerekmez | — | — |
+| fighter | champion | superior-critical | Usta Vuruş | 15 | kritik | hazır | `kritik-vurus` | — |
+| fighter | champion | survivor | Arenadan Sağ Çıkan | 18 | pasif | gerekmez | — | — |
+| monk | warrior-of-the-open-hand | open-hand-technique | Açık El Tekniği | 3 | pasif | gerekmez | — | — |
+| monk | warrior-of-the-open-hand | wholeness-of-body | Bedenin Bütünlüğü | 6 | pasif | gerekmez | — | — |
+| monk | warrior-of-the-open-hand | fleet-step | Çevik Adım | 11 | pasif | gerekmez | — | — |
+| monk | warrior-of-the-open-hand | quivering-palm | Titreyen Avuç | 17 | pasif | gerekmez | — | — |
+| paladin | oath-of-devotion | oath-of-devotion-spells | Sadakat Töresi Büyüleri | 3 | pasif | gerekmez | — | — |
+| paladin | oath-of-devotion | sacred-weapon | Kutsal Silah | 3 | pasif | gerekmez | — | — |
+| paladin | oath-of-devotion | aura-of-devotion | Bağlılık Aurası | 7 | pasif | gerekmez | — | — |
+| paladin | oath-of-devotion | smite-of-protection | Koruyucu Darbe | 15 | pasif | gerekmez | — | — |
+| paladin | oath-of-devotion | holy-nimbus | Kutsal Hale | 20 | pasif | gerekmez | — | — |
 | ranger | hunter | hunters-lore | Avcı Bilgisi | 3 | pasif | gerekmez | — | — |
 | ranger | hunter | hunters-prey | Avcının Avı | 3 | pasif | gerekmez | — | — |
 | ranger | hunter | defensive-tactics | Savunma Taktikleri | 7 | pasif | gerekmez | — | — |
@@ -133,6 +155,21 @@ Ek paket ilkelleri (`src/content/ilkelSema.ts`) ve imza/SRD verisinden türetile
 | rogue | thief | supreme-sneak | Yüce Sinsilik | 9 | pasif | gerekmez | — | — |
 | rogue | thief | use-magic-device | Büyülü Eşya Kullanımı | 13 | pasif | gerekmez | — | — |
 | rogue | thief | thiefs-reflexes | Hırsız Refleksleri | 17 | pasif | gerekmez | — | — |
+| sorcerer | draconic-sorcery | draconic-resilience | Ejderha Dayanıklılığı | 3 | pasif | gerekmez | — | — |
+| sorcerer | draconic-sorcery | draconic-spells | Ejderha Büyüleri | 3 | pasif | gerekmez | — | — |
+| sorcerer | draconic-sorcery | elemental-affinity | Element Yakınlığı | 6 | pasif | gerekmez | — | — |
+| sorcerer | draconic-sorcery | dragon-wings | Ejderha Kanatları | 14 | pasif | gerekmez | — | — |
+| sorcerer | draconic-sorcery | dragon-companion | Ejderha Yoldaşı | 18 | pasif | gerekmez | — | — |
+| warlock | fiend-patron | dark-ones-blessing | Karanlığın Lütfu | 3 | pasif | gerekmez | — | — |
+| warlock | fiend-patron | fiend-spells | İblis Büyüleri | 3 | pasif | gerekmez | — | — |
+| warlock | fiend-patron | dark-ones-own-luck | Karanlığın Şansı | 6 | pasif | gerekmez | — | — |
+| warlock | fiend-patron | fiendish-resilience | İblis Dayanıklılığı | 10 | pasif | gerekmez | — | — |
+| warlock | fiend-patron | hurl-through-hell | Cehenneme Fırlatış | 14 | pasif | gerekmez | — | — |
+| wizard | evoker | evocation-savant | Azap Bilgini | 3 | pasif | gerekmez | — | — |
+| wizard | evoker | potent-cantrip | Güçlü Hile | 3 | pasif | gerekmez | — | — |
+| wizard | evoker | sculpt-spells | Büyü Yontma | 6 | pasif | gerekmez | — | — |
+| wizard | evoker | empowered-evocation | Güçlendirilmiş Azap | 10 | pasif | gerekmez | — | — |
+| wizard | evoker | overchannel | Aşırı Yükleme | 14 | pasif | gerekmez | — | — |
 
 ### imza (11 alt sınıf, 66 özellik)
 
@@ -216,10 +253,12 @@ Ek paket ilkelleri (`src/content/ilkelSema.ts`) ve imza/SRD verisinden türetile
 | druid | karadul-cemberi | web-sense | Ağ Duyusu | 10 | algi | eksik | — | `goz` |
 | druid | karadul-cemberi | final-kiss | Son Öpücük | 14 | hasar | genel | `hasar şeridi (ateş/soğuk/asit/zehir)` | `tek-hedef` |
 
-### kurgusal fikstür (41 alt sınıf, 150 özellik)
+### kurgusal fikstür (43 alt sınıf, 154 özellik)
 
 | Sınıf | Alt sınıf | Özellik | Ad | Sv | İlkeller | Durum | Bugünkü anahtar | Eksik aile |
 |---|---|---|---|---|---|---|---|---|
+| fighter | titan-yolcusu | titan-cagrisi | Titan Çağrısı | 3 | cagir | genel | `cagir-portal (varsayılan)` | `cagir-renk` |
+| fighter | titan-yolcusu | yaban-cagrisi | Yaban Çağrısı | 3 | cagir | genel | `cagir-portal (varsayılan)` | `cagir-renk` |
 | fighter | denge-muhafizi | denge-havuz | Denge Havuz | 3 | kaynak | gerekmez | — | — |
 | fighter | denge-muhafizi | denge-sozu | Denge Sozu | 3 | tepki | eksik | — | `tepki-koruma` |
 | fighter | denge-muhafizi | siyrilan-adim | Siyrilan Adim | 3 | tepki | eksik | — | `tepki-koruma` |
@@ -260,6 +299,8 @@ Ek paket ilkelleri (`src/content/ilkelSema.ts`) ve imza/SRD verisinden türetile
 | sorcerer | tas-kani | yogunluk | yogunluk | 1 | koruma, buyuDegisimi | genel | `koruma-* (etki alanı eşleşirse)`, `büyünün efekti` | `ikon-ok` |
 | fighter | taktik-zar | taktik-havuz | taktik-havuz | 3 | kaynak | gerekmez | — | — |
 | fighter | taktik-zar | taktik | taktik | 3 | zarHavuzu | eksik | — | `ikon-ok` |
+| barbarian | sarsinti-yolu | sarsinti-dalgasi | sarsinti-dalgasi | 3 | kaynak, alanKurtulma | eksik | `bilinmeyen ilkel alanKurtulma` | — |
+| barbarian | sarsinti-yolu | tas-yankisi | tas-yankisi | 6 | tasYankisi | eksik | `bilinmeyen ilkel tasYankisi` | — |
 | wizard | kivilcim-okulu | kivilcim-havuz | kivilcim-havuz | 3 | kaynak | gerekmez | — | — |
 | wizard | kivilcim-okulu | kivilcim | kivilcim | 3 | gucDeposu | eksik | — | `isaret-bag` |
 | wizard | yanki-okulu | yanki-havuz | yanki-havuz | 3 | kaynak | gerekmez | — | — |
@@ -373,7 +414,7 @@ Ek paket ilkelleri (`src/content/ilkelSema.ts`) ve imza/SRD verisinden türetile
 
 ## 4. Jeton görünümü
 
-Karakter jeton atlası `public/characters/<ırk>-<cinsiyet>-<sınıf>.webp`: 10 ırk × 2 cinsiyet × 12 sınıf = 240 hücre, depoda eksik 0. Alt sınıf jeton yolunu etkilemez (`src/battle/avatar.ts` `characterTokenFile`; ayrıntı `harita/belgeler/ENVANTER-JETON-VE-BUYU.md` Bölüm 3e).
+Karakter jeton atlası `public/characters/<ırk>-<cinsiyet>-<sınıf>.webp`: 10 ırk × 2 cinsiyet × 12 sınıf = 240 hücre, depoda eksik 24 (dragonborn-male-barbarian, dragonborn-male-bard, dragonborn-male-cleric, dragonborn-male-druid, dragonborn-male-fighter, dragonborn-male-monk, dragonborn-male-paladin, dragonborn-male-ranger, dragonborn-male-rogue, dragonborn-male-sorcerer, dragonborn-male-warlock, dragonborn-male-wizard, dragonborn-female-barbarian, dragonborn-female-bard, dragonborn-female-cleric, dragonborn-female-druid, dragonborn-female-fighter, dragonborn-female-monk, dragonborn-female-paladin, dragonborn-female-ranger, dragonborn-female-rogue, dragonborn-female-sorcerer, dragonborn-female-warlock, dragonborn-female-wizard). Alt sınıf jeton yolunu etkilemez (`src/battle/avatar.ts` `characterTokenFile`; ayrıntı `harita/belgeler/ENVANTER-JETON-VE-BUYU.md` Bölüm 3e).
 
 `claude/karakter-jeton-uretim-plani.md` ve `jeton-alt-sinif-kontrol-listesi.md` bu depoda yok (aranan her yolda bulunamadı); çapraz kontrol `ENVANTER-JETON-VE-BUYU.md` (Bölüm 3–4) ve atlasın kendisiyle yapıldı. İki plan belgesi yerelde varsa bu bölüm onlarla yeniden karşılaştırılmalı.
 

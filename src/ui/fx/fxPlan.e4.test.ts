@@ -37,7 +37,7 @@ describe('Kuyruk E4: içe aktarma', () => {
 describe('Kuyruk E4: büyü bağlama (gerçek motor → beklenen sprite çizimde)', () => {
   const WANT: Record<string, string> = {
     grease: 'zemin-yag', 'spike-growth': 'zemin-dikenli', 'sleet-storm': 'zemin-sulu-kar', 'insect-plague': 'zemin-bocek', 'black-tentacles': 'zemin-dokunac',
-    'prismatic-spray': 'isin-prizma', disintegrate: 'isin-kuvvet', 'ray-of-sickness': 'isin-nekrotik', 'finger-of-death': 'isin-nekrotik', 'poison-spray': 'isin-asit',
+    'prismatic-spray': 'isin-prizma', disintegrate: 'isin-kuvvet', 'ray-of-sickness': 'isin-zehir', 'finger-of-death': 'isin-nekrotik', 'poison-spray': 'isin-zehir-puskurtme',
   };
   for (const [id, sprite] of Object.entries(WANT)) {
     it(`${id} → ${sprite}`, () => {
@@ -57,7 +57,7 @@ describe('Kuyruk E4: büyü bağlama (gerçek motor → beklenen sprite çizimde
     expect(rays).toHaveLength(Math.min(6, hit));
   });
   it('asit/zehir/nekrotik/kuvvet çizgi alanı ışın dokusu (B.isin)', () => {
-    expect(B.isin).toMatchObject({ acid: 'isin-asit', poison: 'isin-asit', necrotic: 'isin-nekrotik', force: 'isin-kuvvet' });
+    expect(B.isin).toMatchObject({ acid: 'isin-asit', poison: 'isin-zehir', necrotic: 'isin-nekrotik', force: 'isin-kuvvet' });
   });
   it('Grease: eski gres yüzeyi korunur, yağ dokusu üstüne biner (aynı bölgede iki katman)', () => {
     const sp = spell('grease');

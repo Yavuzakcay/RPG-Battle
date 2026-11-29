@@ -7,7 +7,7 @@
   "butce": { "ekran": 12, "jeton": 2 },
   "darbe": { "slashing": "darbe-kesik", "bludgeoning": "darbe-ezme", "piercing": "darbe-delme", "varsayilan": "darbe-buyu", "kritik": "kritik-vurus" },
   "alan": { "fire": "alan-ates", "lightning": "alan-yildirim", "radiant": "alan-isik", "necrotic": "alan-nekrotik", "psychic": "alan-psisik", "force": "alan-kuvvet", "thunder": "alan-ses" },
-  "isin": { "fire": "isin-ates", "radiant": "isin-isik", "lightning": "isin-sok", "cold": "isin-buz", "acid": "isin-asit", "poison": "isin-asit", "necrotic": "isin-nekrotik", "force": "isin-kuvvet" },
+  "isin": { "fire": "isin-ates", "radiant": "isin-isik", "lightning": "isin-sok", "cold": "isin-buz", "acid": "isin-asit", "poison": "isin-zehir", "necrotic": "isin-nekrotik", "force": "isin-kuvvet" },
   "iyilestirBuyuk": 10,
   "isinlan": { "cikis": "isinlan-cikis", "giris": "isinlan-giris", "girisGecikme": 280 },
   "koruma": [
@@ -58,7 +58,7 @@
   "dirilme": "iyilestir-buyuk",
   "buyu": {
     "fire-bolt": { "yol": "mermi", "sprite": "mermi-kure", "ton": "#ff8a3a" },
-    "poison-spray": { "yol": "isin", "sprite": "isin-asit" },
+    "poison-spray": { "yol": "isin", "sprite": "isin-zehir-puskurtme" },
     "produce-flame": { "yol": "mermi", "sprite": "mermi-kure", "ton": "#ffa040" },
     "sorcerous-burst": { "yol": "mermi", "sprite": "mermi-kivilcim", "ton": "#d6a0ff" },
     "starry-wisp": { "yol": "mermi", "sprite": "mermi-kivilcim", "ton": "#fff2a8" },
@@ -68,7 +68,7 @@
     "ice-knife": { "yol": "mermi", "sprite": "mermi-igne", "ton": "#bfefff", "ek": "alan-buz" },
     "eldritch-blast": { "yol": "isin", "sprite": "isin-isik", "hue": 230 },
     "ray-of-frost": { "yol": "isin", "sprite": "isin-buz" },
-    "ray-of-sickness": { "yol": "isin", "sprite": "isin-nekrotik" },
+    "ray-of-sickness": { "yol": "isin", "sprite": "isin-zehir" },
     "scorching-ray": { "yol": "isin", "sprite": "isin-ates" },
     "chain-lightning": { "yol": "isin", "sprite": "isin-sok", "zincir": true },
     "disintegrate": { "yol": "isin", "sprite": "isin-kuvvet" },
@@ -177,21 +177,26 @@
     "aid": { "yol": "hedef", "sprite": "koruma-kutsama" },
     "darkvision": { "yol": "hedef", "sprite": "goz-nabiz" },
     "see-invisibility": { "yol": "hedef", "sprite": "goz-nabiz" },
-    "true-seeing": { "yol": "hedef", "sprite": "goz-nabiz" }
+    "true-seeing": { "yol": "hedef", "sprite": "goz-nabiz" },
+    "light": { "yol": "hedef", "sprite": "rozet-isik", "olcek": 1.6 },
+    "continual-flame": { "yol": "hedef", "sprite": "rozet-surekli-alev", "olcek": 1.8 }
   },
   "zemin": {
     "entangle": "zemin-diken", "spike-growth": "zemin-dikenli", "plant-growth": "zemin-bitki", "black-tentacles": "zemin-dokunac",
     "grease": "zemin-yag", "sleet-storm": "zemin-sulu-kar", "insect-plague": "zemin-bocek",
     "cloudkill": "zemin-spor", "earthquake": "zemin-deprem-yarigi", "silence": "zemin-sessizlik", "daylight": "zemin-gunisigi", "darkness": "zemin-kara-halka", "incendiary-cloud": "duman-kor", "faithful-hound": "zemin-buz-run",
-    "control-water": "zemin-girdap-halka", "delayed-blast-fireball": "zemin-lav", "guardian-of-faith": "zemin-duman-halka", "moonbeam": "gokten-sutun", "conjure-celestial": "gokten-sutun", "storm-of-vengeance": "gokten-yildirim"
+    "control-water": "zemin-girdap-halka", "delayed-blast-fireball": "zemin-boncuk", "guardian-of-faith": "zemin-duman-halka", "moonbeam": "gokten-sutun", "conjure-celestial": "gokten-sutun", "storm-of-vengeance": "gokten-yildirim",
+    "dancing-lights": "zemin-dans-isik", "flaming-sphere": "zemin-alev-halka", "conjure-animals": "zemin-ruh-suru", "forcecage": "zemin-kuvvet-kafes", "conjure-elemental": "zemin-element-girdap"
   },
   "zeminKucuk": { "_not": "Control Water efekt sayfası (yalnız görsel): alanın altıgen yarıçapı `enCokYaricap` ya da daha küçükken `zemin` yerine bu efekt (girdabın tabanı: 4. seviye slotta 2 altıgen, data/girdap.json tabanYaricap; büyük slotta halka). Yalnız alan kimliği bire bir eşleşen büyü (Whirlpool alanı `control-water`; taşkın/yarılma `control-water:terrain` hiç yama çizmez).", "control-water": { "efekt": "zemin-girdap-sarmal", "enCokYaricap": 2 } },
   "zeminIzgara": { "_not": "Bu zemin dokularının üstüne alanın altıgen çizgileri (`.hx` ile aynı) yeniden çizilir: opak dokuda ızgara okunur kalsın (yalnız görünüm).", "liste": ["zemin-girdap-halka", "zemin-girdap-sarmal"] },
+  "zeminYaricap": { "_not": "EFEKT-BAGLA: zemin dokusunun en büyük çizim yarıçapı (altıgen; alan bundan büyükse doku merkezde bu boyda kalır). DBF boncuğu patlama alanının ortasında tek altıgenlik boncuk.", "zemin-boncuk": 1 },
   "etkiHalka": { "irresistible-dance": { "sprite": "rozet-dans", "olcek": 1.7 } },
   "auraBuyu": {
     "spirit-guardians": { "sprite": "aura-altin", "ft": 15 }, "aura-of-life": { "sprite": "aura-altin", "ft": 30 }, "holy-aura": { "sprite": "aura-altin", "ft": 30 },
     "pass-without-trace": { "sprite": "aura-buz", "ft": 30 }, "conjure-woodland-beings": { "sprite": "aura-altin", "ft": 10 },
-    "conjure-minor-elementals": { "sprite": "aura-kirmizi", "ft": 15 }, "fire-shield": { "sprite": "aura-kirmizi", "ft": 5 }
+    "conjure-minor-elementals": { "sprite": "aura-kirmizi", "ft": 15 }, "fire-shield": { "sprite": "aura-kirmizi", "ft": 5 },
+    "antilife-shell": { "sprite": "zemin-yasam-kabuk", "ft": 10 }
   },
   "cagirRenk": {
     "flaming-sphere": { "sprite": "cagir-ruh", "ton": "#ff9a4a" }, "animate-objects": { "sprite": "cagir-portal", "ton": "#d8c090" },

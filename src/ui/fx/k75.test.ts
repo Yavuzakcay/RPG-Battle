@@ -18,7 +18,7 @@ describe('K75: zemin bağlamaları', () => {
   it('Control Water girdap alanı ve boncuk alanı bağlı sprite\'lar mevcut', () => {
     // Control Water efekt sayfası: büyük alan halka girdap (küçük alan sarmal, girdap.test.ts).
     expect(Z['control-water']).toBe('zemin-girdap-halka');
-    expect(Z['delayed-blast-fireball']).toBe('zemin-lav');
+    expect(Z['delayed-blast-fireball']).toBe('zemin-boncuk'); // EFEKT-BAGLA: kendi boncuk dokusu (eskiden ödünç zemin-lav)
     for (const n of [Z['control-water'], Z['delayed-blast-fireball']]) expect(FX[n!], n).toBeTruthy();
   });
   it('Delayed Blast Fireball boncuğu zemin yaması çizer', () => {
@@ -28,7 +28,8 @@ describe('K75: zemin bağlamaları', () => {
     if (!r.ok) throw new Error(r.error);
     const after = applyEvents(s, r.events);
     expect(after.map?.zones?.some((z) => z.bead)).toBe(true);
-    expect(groundFx(after).patches.some((p) => p.sprite.id === 'zemin-lav')).toBe(true);
+    // EFEKT-BAGLA: boncuk dokusu patlama alanının ortasında tek altıgen (`zeminYaricap`).
+    expect(groundFx(after).patches.filter((p) => p.sprite.id === 'zemin-boncuk').map((p) => p.radius)).toEqual([1]);
   });
   it('girdap alanı (zone.spellId control-water) yama çizer; taşkın/yarılma alanı (`:terrain`) yama çizmez', () => {
     const base = field(spell('control-water'));

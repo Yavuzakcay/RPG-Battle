@@ -169,10 +169,11 @@ export async function sliceSheet(file, spec, emptyThr = 0.04) {
     const result = {};
     for (let n = 0; n < spec.adlar.length; n++) {
       const ad = spec.adlar[n]; const f = flat[n];
-      const c = cellRgba(img, f.x[0], f.y[0], f.x[1], f.y[1], spec.siyah ?? BLACK, false, spec.kazanc?.[ad]?.['1'] ?? 1, spec.yumusat?.[ad] ?? spec.yumusat?.['*'] ?? 0, null, !!spec.renkKoru?.includes(ad));
+      const c = cellRgba(img, f.x[0], f.y[0], f.x[1], f.y[1], spec.siyahlar?.[ad] ?? spec.siyah ?? BLACK, false, spec.kazanc?.[ad]?.['1'] ?? 1, spec.yumusat?.[ad] ?? spec.yumusat?.['*'] ?? 0, null, !!spec.renkKoru?.includes(ad));
       if (c.peak < emptyThr) throw new Error(`${report.file}: ${n + 1}. hücre (${ad}) boş`);
       const S = spec.boyutlar?.[ad] ?? spec.boyut;
-      const frames = await animate(c, spec.canlandirma[ad], S, spec.kenarPayi ?? 1.45);
+      // EFEKT-BAGLA: ad başına `kenarPaylari` (zemin dokusu alanı doldursun; rozetlerde sayfanın `kenarPayi`) ve `siyahlar` (ad başına siyah eşiği, pus).
+      const frames = await animate(c, spec.canlandirma[ad], S, spec.kenarPaylari?.[ad] ?? spec.kenarPayi ?? 1.45);
       result[ad] = { frames, fw: S, fh: S, dropped: 0, grid: frames.length };
     }
     return { result, report };
@@ -191,7 +192,7 @@ export async function sliceSheet(file, spec, emptyThr = 0.04) {
         const side = Math.min(x1 - x0, y1 - y0);
         x0 += Math.floor((x1 - x0 - side) / 2); y0 += Math.floor((y1 - y0 - side) / 2); x1 = x0 + side; y1 = y0 + side;
       }
-      return cellRgba(img, x0, y0, x1, y1, spec.siyah ?? BLACK, !!spec.opak?.includes(ad) && !spec.catlak?.[ad], spec.kazanc?.[ad]?.[String(ci)] ?? 1, spec.yumusat?.[ad] ?? 0, spec.catlak?.[ad] ?? null);
+      return cellRgba(img, x0, y0, x1, y1, spec.siyahlar?.[ad] ?? spec.siyah ?? BLACK, !!spec.opak?.includes(ad) && !spec.catlak?.[ad], spec.kazanc?.[ad]?.[String(ci)] ?? 1, spec.yumusat?.[ad] ?? 0, spec.catlak?.[ad] ?? null);
     }));
     // Sondaki boş kareler (ızgarada var, içerik yok) atılır.
     let count = cells.length;

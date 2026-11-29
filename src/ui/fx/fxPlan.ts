@@ -386,6 +386,8 @@ export interface GroundAura {
   key: string; ownerId: string; radius: number; sprite: FxSprite;
   /** Kuyruk E4b: durum halkası (taşlaşma): yarıçap 0, jetonun görsel ölçeği (halka jetona uyar). */
   ring?: number;
+  /** EFEKT-BAGLA: yaratığa bağlı alanın `zemin` dokusu (doğrulamada `zemin:` anahtarı). */
+  zemin?: boolean;
 }
 /** Kuyruk E2: kalıcı alan zemin dokusu (alanın merkezinde, alan kadar). */
 /** Kuyruk E4c: altıgenin 12 çeşit görünümü (6 döndürme × aynalama), koordinattan türetilmiş (aynı altıgen her çizimde aynı). */
@@ -414,6 +416,8 @@ export interface GroundWall {
  */
 const SMALL = ((B as unknown as { zeminKucuk?: Record<string, { efekt: string; enCokYaricap: number } | string> }).zeminKucuk ?? {});
 const GRID = new Set((B as unknown as { zeminIzgara?: { liste: string[] } }).zeminIzgara?.liste ?? []);
+/** EFEKT-BAGLA: zemin dokusunun en büyük çizim yarıçapı (altıgen; DBF boncuğu patlama alanının merkezinde küçük kalır). */
+const RADIUS_CAP = ((B as unknown as { zeminYaricap?: Record<string, number> }).zeminYaricap ?? {});
 export function zoneSprite(spellId: string, hexCount: number, Z: Record<string, string>): string | undefined {
   const k = SMALL[spellId];
   if (k && typeof k === 'object' && radiusOf(hexCount) <= k.enCokYaricap + 1e-6) return k.efekt;
@@ -460,10 +464,14 @@ export function groundFx(state: BattleState): { auras: GroundAura[]; walls: Grou
   const Z = (B as unknown as { zemin?: Record<string, string> }).zemin ?? {};
   for (const z of zones) {
     const zs = !z.surface && z.hexes.length ? sp(zoneSprite(z.spellId, z.hexes.length, Z)) : null;
-    if (zs) patches.push({ key: `zp:${z.id}`, at: centroid(z.hexes), radius: radiusOf(z.hexes.length), sprite: zs, hexes: z.hexes, loop: zs.loop, ...(KARO[zs.id] ? { karo: KARO[zs.id]! } : {}), ...(GRID.has(zs.id) ? { grid: true } : {}) });
+    if (zs) patches.push({ key: `zp:${z.id}`, at: centroid(z.hexes), radius: Math.min(radiusOf(z.hexes.length), RADIUS_CAP[zs.id] ?? Infinity), sprite: zs, hexes: z.hexes, loop: zs.loop, ...(KARO[zs.id] ? { karo: KARO[zs.id]! } : {}), ...(GRID.has(zs.id) ? { grid: true } : {}) });
     if (z.anchorId && z.radius !== undefined && state.combatants[z.anchorId]?.pos && !z.surface) {
-      const s = auraSprite(z.spec?.damageType, undefined);
-      if (s) auras.push({ key: `z:${z.id}`, ownerId: z.anchorId, radius: z.radius, sprite: s });
+      // EFEKT-BAGLA: yaratığa bağlı alanın (Flaming Sphere, ruh sürüsü, Conjure Elemental) altıgen listesi boş; `zemin` bağlaması
+      // varsa doku bağlı yaratıkla yürüyen aura olarak çizilir (varsayılan renkli aura yerine). Bağlı yaratığın `auraBuyu` aurası bu
+      // çizimde zaten varsa (Antilife Shell, Spirit Guardians konsantrasyonda) varsayılan aura ikinci kez çizilmez.
+      const zb = Z[z.spellId] ? sp(Z[z.spellId]) : null;
+      const s = zb ?? (auras.some((a) => a.key === `${z.anchorId}:buyu:${z.spellId}`) ? null : auraSprite(z.spec?.damageType, undefined));
+      if (s) auras.push({ key: `z:${z.id}`, ownerId: z.anchorId, radius: z.radius, sprite: s, ...(zb ? { zemin: true } : {}) });
     }
     const D = B.duvar as Record<string, string>;
     const name = (z.barrier && D[z.barrier.kind]) || D[z.spellId];

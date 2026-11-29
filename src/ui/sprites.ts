@@ -13,7 +13,9 @@ import type { SpellZone } from '../battle/types';
 export type SpriteAnim = 'drift' | 'flicker' | 'shimmer' | 'rise' | 'none';
 export interface SpriteDraw { name: string; opacity: number; scale: number }
 type Variant = string | { name: string; agirlik?: number; anim?: SpriteAnim };
-interface Entry { sprites: Variant[]; opacity?: number; scale?: number; renk?: string; soft?: boolean; anim?: SpriteAnim; ms?: number; tur?: string; dolgu?: 'opak' | 'yari'; tabanOpak?: number; kenar?: string }
+interface Entry { sprites: Variant[]; opacity?: number; scale?: number; renk?: string; soft?: boolean; anim?: SpriteAnim; ms?: number; tur?: string; dolgu?: 'opak' | 'yari'; tabanOpak?: number; kenar?: string;
+  /** EFEKT-BAGLA: yama 60°'nin katı dönmez (yönü olan doku: çığ uyarısı işareti); ayna kalır. */
+  donmez?: boolean }
 
 const HAVE = new Set<string>((mevcut as { sprites: string[] }).sprites);
 const ZONES = (esleme as unknown as { zones: Record<string, Entry> }).zones;
@@ -121,7 +123,7 @@ export function zoneLook(z: Pick<SpellZone, 'surface' | 'spellId'>, hexes: reado
     const own = list[start]?.anim ?? anim;
     const cycle = own === 'flicker' && list.length > 1 ? list.map((_, i) => list[(start + i) % list.length]!.name) : [name];
     // Alev ve yükselen parçacık dik durur (yalnızca yatay ayna); diğerleri 60°'nin katı döner.
-    const rot = own === 'flicker' || own === 'rise' ? 0 : (hexHash(hex, 1) % 6) * 60;
+    const rot = own === 'flicker' || own === 'rise' || entry.donmez ? 0 : (hexHash(hex, 1) % 6) * 60;
     return { hex, name, rot, flip: hexHash(hex, 2) % 2 === 1, phase: (hexHash(hex, 3) % 1000) / 1000, cycle, anim: own };
   }) : [];
   const solid = entry.dolgu === 'opak';

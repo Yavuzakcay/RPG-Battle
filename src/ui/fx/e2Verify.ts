@@ -81,7 +81,7 @@ function drawnKeys(shots: FxShot[], after: BattleState): Set<string> {
   const g = groundFx(after);
   for (const p of g.patches) k.add(`zemin:${p.sprite.id}`);
   for (const w of g.walls) k.add(`duvar:${w.sprite.id}`);
-  for (const a of g.auras) k.add(`aura:${a.sprite.id}`);
+  for (const a of g.auras) k.add(`${a.zemin ? 'zemin' : 'aura'}:${a.sprite.id}`);
   return k;
 }
 
@@ -208,7 +208,7 @@ function observeAfter(spell: Spell, before: BattleState, events: BattleEvent[], 
   const g = groundFx(after);
   for (const p of g.patches) fx.add(`zemin:${p.sprite.id}`);
   for (const w of g.walls) fx.add(`duvar:${w.sprite.id}`);
-  for (const a of g.auras) fx.add(`aura:${a.sprite.id}`);
+  for (const a of g.auras) fx.add(`${a.zemin ? 'zemin' : 'aura'}:${a.sprite.id}`);
   const oldZones = new Set((before.map?.zones ?? []).map((z) => z.id));
   const yuzey = new Set<string>();
   let yerTutucu = 0;

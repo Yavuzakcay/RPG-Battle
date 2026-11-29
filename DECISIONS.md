@@ -2,6 +2,22 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## EFEKT-BAGLA: eksik efektlerin kesimi ve bağlanması (2026-11-29; yalnız görünüm, kural/kayıt sürümü değişmedi)
+
+Plan `harita/belgeler/EFEKT-EKSIK-PLAN.md` Sayfa A', A, B ve `warning` yüzeyi. Ham sayfalar `assets-ham/efekt/isin-zehir.jpg`, `efekt-eksik-2.jpg`, `efekt-tek-kare-2.jpg`, `assets-ham/sprite/yuzey-warning-1.jpg` (depo dışı).
+
+- **Kesim** (`data/efekt-kesim.json`, `npm run sprite-ice -- --efekt`): 11 yeni şerit (`efekt-e2.json` 94 → 105; eski 94 kayıt ve mevcut `.webp`'ler bayt bayt aynı). Planın kayıtları aynen; ayarlar:
+  - `zemin-boncuk` ileri-geri `sira` [1,2,3,4,3,2] (büyük-küçük zıplamaz).
+  - `isin-zehir` `sira` [1,2,3,2]: 4. kare kopan kuyruk (sol yarısı boş), döngüde titriyordu.
+  - `zemin-ruh-suru` siyah eşiği 32 (yeni ad başına `siyahlar`, `scripts/efekt-sayfa.mjs`). Pus ham sayfada parlaklık 44–55: 32'de ≈%9 alfaya iner, tamamen silinmez (istenen 24–32 aralığının üstü; tamamen silmek için ≈56 gerekir, ruh siluetlerinin yumuşak kenarı da incelir).
+  - Sayfa B zemin dokuları ad başına `kenarPaylari` (kafes/kabuk 1,08, girdap 1,04; rozetlerde sayfanın 1,45'i) ile alanı doldurur. Kafes ve kabuk `nabiz` yerine `donme` yalnız ölçek nefesi (`genlik`/`salinim` 0): `nabiz` her döngüde 0,35 alfaya söner, sürekli alan dokusunda yanıp söner. Girdap iki kollu değil (180° benzerliği zayıf): 12 karede tam tur (`aci` −360).
+- **Bağlama** (`data/efekt-baglama.json`): planın listesi aynen (`zemin` 6, `auraBuyu.antilife-shell` 10 ft, `buyu.light`/`continual-flame` `hedef`, `ray-of-sickness`/`isin.poison` → `isin-zehir`, `poison-spray` → `isin-zehir-puskurtme`). Ek:
+  - Yaratığa bağlı alanın (Flaming Sphere, ruh sürüsü, Conjure Elemental) altıgen listesi boş olduğundan `zemin` yaması hiç çizilmiyordu (Flaming Sphere ve Conjure Elemental doğrulamada yalnız çağrı tonuyla geçiyordu). `fxPlan.ts` `groundFx`: bağlı alanın `zemin` dokusu varsa bağlı yaratıkla yürüyen aura olarak çizilir (varsayılan renkli aura yerine; Flaming Sphere'in `aura-kirmizi`'si kalktı); bağlı yaratığın `auraBuyu` aurası aynı çizimde varsa varsayılan aura ikinci kez çizilmez (Antilife Shell, konsantrasyondaki Spirit Guardians). Doğrulamada bu auralar `zemin:` anahtarı (`GroundAura.zemin`).
+  - `zeminYaricap` (yeni): DBF alanı patlama küresi (51–55 altıgen); boncuk dokusu merkezde 1 altıgen kalır.
+- **Yüzey** (`warning`): ham yamanın alt kenarında ≈58 px yan yüz bandı vardı (oran 0,890; altıgen 0,866). `scripts/yuzey-kalinlik-kirp.mjs` üst yüzün tabanını ölçüp bandı siler, alt kenarlara 6 px kontur çizer (oran 0,853); çıktı yalnız o dosyanın klasörüyle `npm run sprite-ice -- <klasör>` (düz `npm run sprite-ice` `assets-ham/sprite/`'taki 28 yamayı ve nesne sayfalarını da yeniden yazardı). `sprite-esleme.json` `surface:warning` (tür `uyari`, `oncelik`'e girmedi: en düşük öncelik) + yeni `donmez` (yönlü doku 60° dönmez; `sprites.ts`), stil `yuzey-gorunum.json` `uyari` (sarı, `dokuOpak` 0,85, nabız).
+- Test değerleri: `fxPlan.e2.test` kayıt sayısı 105; `fxPlan.e4.test`, `k75.test` eski ödünç bağlamaları (isin-nekrotik/isin-asit, zemin-lav) yeni dokulara. Yeni `src/ui/fx/efektBagla.test.ts`.
+- Önceden var olan: `scripts/buyu-efekt-tablosu.test.mjs` "ilkeller eşlemede" BOSS-ESYA-KANCA'nın `alanKurtulma` ilkeli (`tests/fixtures/paket-p113.json`) `ILKEL_GORSEL`'de olmadığı için kırmızı; bu görevde dokunulmadı.
+
 ## ARAYUZ-SADE-5: savaş ekranı sadeleştirmesi (2026-11-29; yalnız arayüz, kural/kayıt sürümü, komutlar ve kimlikler değişmedi)
 
 Plan `harita/belgeler/ARAYUZ-SADE-1.md` B1–B4; sihirbaz, Oda lobisi, karakter kartı ve Ayarlar bu görevde yok. Hiçbir seçenek kalkmadı.

@@ -27,17 +27,14 @@ buyu,commune-with-nature,savaş dışı büyü,görsel yok (savaş dışı; kart
 buyu,comprehend-languages,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/comprehend-languages.webp
 buyu,compulsion,savaş büyüsü,büyüye özel efekt yok (durum döngüsü: charmed),public/efekt/efekt-compulsion.webp
 buyu,cone-of-cold,savaş büyüsü,büyüye özel efekt yok (genel: koni-buz),public/efekt/efekt-cone-of-cold.webp
-buyu,conjure-animals,savaş büyüsü,büyüye özel efekt yok (genel: cagir-ruh),public/efekt/efekt-conjure-animals.webp
 buyu,contact-other-plane,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/contact-other-plane.webp
 buyu,contingency,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/contingency.webp
-buyu,continual-flame,savaş büyüsü,savaşta görsel yok (döküm görsel üretmiyor),public/efekt/efekt-continual-flame.webp
 buyu,control-weather,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/control-weather.webp
 buyu,create-food-and-water,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/create-food-and-water.webp
 buyu,create-or-destroy-water,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/create-or-destroy-water.webp
 buyu,create-undead,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/create-undead.webp
 buyu,creation,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/creation.webp
 buyu,cure-wounds,savaş büyüsü,büyüye özel efekt yok (genel: iyilestir-buyuk),public/efekt/efekt-cure-wounds.webp
-buyu,dancing-lights,savaş büyüsü,savaşta görsel yok (yalnız renkli altıgen yer tutucusu),public/efekt/efekt-dancing-lights.webp
 buyu,demiplane,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/demiplane.webp
 buyu,detect-evil-and-good,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/detect-evil-and-good.webp
 buyu,detect-magic,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/detect-magic.webp
@@ -93,7 +90,6 @@ buyu,instant-summons,savaş dışı büyü,görsel yok (savaş dışı; kartta o
 buyu,invisibility,savaş büyüsü,yalnız durum ikonu/jeton filtresi (Invisible),public/efekt/efekt-invisibility.webp
 buyu,knock,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/knock.webp
 buyu,legend-lore,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/legend-lore.webp
-buyu,light,savaş büyüsü,savaşta görsel yok (döküm görsel üretmiyor),public/efekt/efekt-light.webp
 buyu,locate-animals-or-plants,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/locate-animals-or-plants.webp
 buyu,locate-creature,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/locate-creature.webp
 buyu,locate-object,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/locate-object.webp
@@ -218,45 +214,6 @@ canavar,ancient-green-dragon,canavar G (ölçek 3),"kendi görseli yok (aynı g�
 canavar,ancient-red-dragon,canavar G (ölçek 3),"kendi görseli yok (aynı görüntü: adult-red-dragon, red-dragon-wyrmling, young-red-dragon)",public/monsters/ancient-red-dragon.webp
 canavar,ancient-silver-dragon,canavar G (ölçek 3),"kendi görseli yok (aynı görüntü: adult-silver-dragon, silver-dragon-wyrmling, young-silver-dragon)",public/monsters/ancient-silver-dragon.webp
 canavar,ancient-white-dragon,canavar G (ölçek 3),"kendi görseli yok (aynı görüntü: adult-white-dragon, white-dragon-wyrmling, young-white-dragon)",public/monsters/ancient-white-dragon.webp
-yuzey,warning,yüzey,sprite yok (renkli altıgen),assets-ham/sprite/yuzey-warning-1.png → public/sprites/yuzey-warning-1.webp
-nesne,chest,harita nesnesi,sprite yok (emoji 🧰),assets-ham/sprite/nesne-chest.png → public/sprites/nesne-chest.webp
-nesne,table,harita nesnesi,sprite yok (emoji 🪑),assets-ham/sprite/nesne-table.png → public/sprites/nesne-table.webp
-nesne,door,harita nesnesi,sprite yok (emoji 🚪),assets-ham/sprite/nesne-door.png → public/sprites/nesne-door.webp
-nesne,gate,harita nesnesi,sprite yok (emoji ⛩),assets-ham/sprite/nesne-gate.png → public/sprites/nesne-gate.webp
-nesne,brazier,harita nesnesi,sprite yok (emoji 🔥),assets-ham/sprite/nesne-brazier.png → public/sprites/nesne-brazier.webp
-nesne,lever,harita nesnesi,sprite yok (emoji 🕹),assets-ham/sprite/nesne-lever.png → public/sprites/nesne-lever.webp
-nesne,statueEye,harita nesnesi,sprite yok (emoji 👁),assets-ham/sprite/nesne-statue-eye.png → public/sprites/nesne-statue-eye.webp
-nesne,tent,harita nesnesi,sprite yok (emoji ⛺),assets-ham/sprite/nesne-tent.png → public/sprites/nesne-tent.webp
-nesne,tree,harita nesnesi,sprite yok (emoji 🌲),assets-ham/sprite/nesne-tree.png → public/sprites/nesne-tree.webp
-nesne,bridge,harita nesnesi,sprite yok (emoji 🌉),assets-ham/sprite/nesne-bridge.png → public/sprites/nesne-bridge.webp
-nesne,bonePile,harita nesnesi,sprite yok (emoji 💀),assets-ham/sprite/nesne-bone-pile.png → public/sprites/nesne-bone-pile.webp
-nesne,plaque,harita nesnesi,sprite yok (emoji 📜),assets-ham/sprite/nesne-plaque.png → public/sprites/nesne-plaque.webp
-nesne,boulderPile,harita nesnesi,sprite yok (emoji 🪨),assets-ham/sprite/nesne-boulder-pile.png → public/sprites/nesne-boulder-pile.webp
-nesne,cauldron,harita nesnesi,sprite yok (emoji 🫕),assets-ham/sprite/nesne-cauldron.png → public/sprites/nesne-cauldron.webp
-nesne,iceSeal,harita nesnesi,sprite yok (emoji ❄),assets-ham/sprite/nesne-ice-seal.png → public/sprites/nesne-ice-seal.webp
-nesne,crackedWall,harita nesnesi,sprite yok (emoji 🧱),assets-ham/sprite/nesne-cracked-wall.png → public/sprites/nesne-cracked-wall.webp
-nesne,key,harita nesnesi,sprite yok (emoji 🗝),assets-ham/sprite/nesne-key.png → public/sprites/nesne-key.webp
-nesne,benchLeg,harita nesnesi,sprite yok (emoji 🪵),assets-ham/sprite/nesne-bench-leg.png → public/sprites/nesne-bench-leg.webp
-nesne,chain,harita nesnesi,sprite yok (emoji ⛓),assets-ham/sprite/nesne-chain.png → public/sprites/nesne-chain.webp
-nesne,bucket,harita nesnesi,sprite yok (emoji 🪣),assets-ham/sprite/nesne-bucket.png → public/sprites/nesne-bucket.webp
-nesne,cudgel,harita nesnesi,sprite yok (emoji 🏏),assets-ham/sprite/nesne-cudgel.png → public/sprites/nesne-cudgel.webp
-nesne,ballista,harita nesnesi,sprite yok (emoji 🏹),assets-ham/sprite/nesne-ballista.png → public/sprites/nesne-ballista.webp
-nesne,frozenFall,harita nesnesi,sprite yok (emoji 🧊),assets-ham/sprite/nesne-frozen-fall.png → public/sprites/nesne-frozen-fall.webp
-nesne,rock,harita nesnesi,sprite yok (emoji 🪨),assets-ham/sprite/nesne-rock.png → public/sprites/nesne-rock.webp
-nesne,droppedItem,harita nesnesi,sprite yok (emoji 🗡),assets-ham/sprite/nesne-dropped-item.png → public/sprites/nesne-dropped-item.webp
-nesne,spellbook,harita nesnesi,sprite yok (emoji 📖),assets-ham/sprite/nesne-spellbook.png → public/sprites/nesne-spellbook.webp
-nesne,sword,harita nesnesi,sprite yok (emoji 🗡),assets-ham/sprite/nesne-sword.png → public/sprites/nesne-sword.webp
-nesne,statue,harita nesnesi,sprite yok (emoji 🗿),assets-ham/sprite/nesne-statue.png → public/sprites/nesne-statue.webp
-nesne,potion,harita nesnesi,sprite yok (emoji 🧪),assets-ham/sprite/nesne-potion.png → public/sprites/nesne-potion.webp
-nesne,wand,harita nesnesi,sprite yok (emoji 🪄),assets-ham/sprite/nesne-wand.png → public/sprites/nesne-wand.webp
-nesne,amulet,harita nesnesi,sprite yok (emoji 📿),assets-ham/sprite/nesne-amulet.png → public/sprites/nesne-amulet.webp
-nesne,ring,harita nesnesi,sprite yok (emoji 💍),assets-ham/sprite/nesne-ring.png → public/sprites/nesne-ring.webp
-alan,antilife-shell,büyü alanı (aura),aura varsayılan rengi (aura-altin),public/efekt/efekt-zemin-antilife-shell.webp
-alan,conjure-animals,büyü alanı,alan dokusu yok (renkli altıgen yer tutucusu),public/efekt/efekt-zemin-conjure-animals.webp
-alan,conjure-elemental,büyü alanı,alan dokusu yok (renkli altıgen yer tutucusu),public/efekt/efekt-zemin-conjure-elemental.webp
-alan,dancing-lights,büyü alanı,alan dokusu yok (renkli altıgen yer tutucusu),public/efekt/efekt-zemin-dancing-lights.webp
-alan,flaming-sphere,büyü alanı,alan dokusu yok (renkli altıgen yer tutucusu),public/efekt/efekt-zemin-flaming-sphere.webp
-alan,forcecage,büyü alanı,alan dokusu yok (renkli altıgen yer tutucusu),public/efekt/efekt-zemin-forcecage.webp
 zar,hizalanma-lawful-good,zar teması (hizalanma),zar seti yok (0/7; klasik görsel + 3D renkleri),assets-ham/zarlar/zar-hizalanma-lawful-good.jpg → public/zarlar/hizalanma-lawful-good/d4..d100.webp
 zar,hizalanma-neutral-good,zar teması (hizalanma),zar seti yok (0/7; klasik görsel + 3D renkleri),assets-ham/zarlar/zar-hizalanma-neutral-good.jpg → public/zarlar/hizalanma-neutral-good/d4..d100.webp
 zar,hizalanma-chaotic-good,zar teması (hizalanma),zar seti yok (0/7; klasik görsel + 3D renkleri),assets-ham/zarlar/zar-hizalanma-chaotic-good.jpg → public/zarlar/hizalanma-chaotic-good/d4..d100.webp

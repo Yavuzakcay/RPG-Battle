@@ -121,6 +121,28 @@
       "canlandirma": {
         "zemin-girdap-halka": {"tur": "donme", "kare": 6, "olcek": [1, 1], "genlik": 0, "salinim": 0, "aci": -72, "merkez": [0.485, 0.493], "kenar": {"r": [0.86, 0.97], "alfa": [0.62, 0.92]}},
         "zemin-girdap-sarmal": {"tur": "donme", "kare": 6, "olcek": [1, 1], "genlik": 0, "salinim": 0, "aci": -96, "merkez": [0.501, 0.509], "kenar": {"r": [0.8, 0.95], "alfa": [0.62, 0.92]}}
+      } },
+    "isin-zehir": { "klasor": "efekt", "satir": 2, "sutun": 4, "kesim": "esit", "kenar": 6, "kare": "serit", "boyut": 256, "kareMs": 90, "tur": "isin", "dongu": true,
+      "_not": "EFEKT-BAGLA Sayfa A' (EFEKT-EKSIK-PLAN §3): satır 1 yeşil zehir ışını (Ray of Sickness, isin.poison), satır 2 kısa zehir püskürtmesi (Poison Spray); ikisi soldan sağa. Işının 4. karesi (kopan kuyruk) döngüde titrediği için `sira` 1,2,3,2.",
+      "adlar": ["isin-zehir", "isin-zehir-puskurtme"], "sira": { "isin-zehir": [1, 2, 3, 2] }, "yonler": { "isin-zehir": "sag", "isin-zehir-puskurtme": "sag" } },
+    "efekt-eksik-2": { "klasor": "efekt", "satir": 4, "sutun": 4, "kesim": "esit", "kenar": 14, "kare": "kare", "boyut": 192, "boyutlar": { "zemin-boncuk": 128 }, "kareMs": 180, "kareMsler": { "zemin-boncuk": 140 }, "tur": "zemin", "dongu": true,
+      "_not": "EFEKT-BAGLA Sayfa A (EFEKT-EKSIK-PLAN §3): Delayed Blast Fireball boncuğu (büyüyen kareler ileri-geri `sira`: büyük-küçük zıplamasın), Dancing Lights, Flaming Sphere alev halkası, Conjure Animals ruh sürüsü. `siyahlar`: ruh sürüsünün arkasındaki koyu mavi-gri pus siyah sayılır.",
+      "adlar": ["zemin-boncuk", "zemin-dans-isik", "zemin-alev-halka", "zemin-ruh-suru"],
+      "ortala": ["zemin-boncuk", "zemin-dans-isik"], "sira": { "zemin-boncuk": [1, 2, 3, 4, 3, 2] }, "siyahlar": { "zemin-ruh-suru": 32 } },
+    "efekt-tek-kare-2": { "klasor": "efekt", "hucre": "efekt", "satir": 2, "sutun": 4, "kesim": "esit", "kenar": 0, "kare": "kare", "boyut": 256, "boyutlar": { "zemin-element-girdap": 320 }, "kareMs": 140, "kareMsler": { "zemin-kuvvet-kafes": 160, "zemin-yasam-kabuk": 160 },
+      "tur": "efekt", "turler": { "zemin-kuvvet-kafes": "zemin", "zemin-yasam-kabuk": "zemin", "zemin-element-girdap": "zemin" }, "siyah": 16, "kenarPayi": 1.45,
+      "kenarPaylari": { "zemin-kuvvet-kafes": 1.08, "zemin-yasam-kabuk": 1.08, "zemin-element-girdap": 1.04 },
+      "_not": "EFEKT-BAGLA Sayfa B (EFEKT-EKSIK-PLAN §3, E5 tek kare): Forcecage taban ızgarası, Antilife Shell kabuğu, Conjure Elemental girdabı, Light ve Continual Flame parıltısı; 6–8. hücre boş. Zemin dokuları `kenarPaylari` ile alanı doldurur; girdap 2 kollu değil (180° benzerliği zayıf), 12 karede tam tur (`aci` −360). Kafes ve kabuk sürekli alan dokusu: `donme` yalnız ölçek nefesi (alfa sabit; `nabiz` her döngüde söner).",
+      "adlar": ["zemin-kuvvet-kafes", "zemin-yasam-kabuk", "zemin-element-girdap", "rozet-isik", "rozet-surekli-alev"],
+      "yumusat": { "*": 6 }, "normal": ["zemin-kuvvet-kafes"],
+      "donguler": { "zemin-kuvvet-kafes": true, "zemin-yasam-kabuk": true, "zemin-element-girdap": true },
+      "sabit": { "zemin-kuvvet-kafes": 0, "zemin-yasam-kabuk": 0, "zemin-element-girdap": 0, "rozet-isik": 2, "rozet-surekli-alev": 2 },
+      "canlandirma": {
+        "zemin-kuvvet-kafes": {"tur": "donme", "kare": 6, "olcek": [0.97, 1.03], "genlik": 0, "salinim": 0},
+        "zemin-yasam-kabuk": {"tur": "donme", "kare": 6, "olcek": [0.95, 1.04], "genlik": 0, "salinim": 0},
+        "zemin-element-girdap": {"tur": "donme", "kare": 12, "olcek": [1, 1], "genlik": 0, "salinim": 0, "aci": -360},
+        "rozet-isik": {"tur": "nabiz", "kare": 5, "olcek": [0.85, 1.08]},
+        "rozet-surekli-alev": {"tur": "nabiz", "kare": 5, "olcek": [0.85, 1.08]}
       } }
   }
 }

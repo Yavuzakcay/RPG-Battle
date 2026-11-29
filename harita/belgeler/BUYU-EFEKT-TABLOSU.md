@@ -87,18 +87,18 @@ Tür: mermi, ışın, koni, küre/alan, duvar, zemin, aura, çağırma, dönüş
 |---|---|---|---|---|---|---|---|
 | acid-splash | 0 | Evocation | küre/alan | `hasar:acid`, `alan:alan-asit` | E2: alan:alan-asit | hazır | — |
 | chill-touch | 0 | Necromancy | dokunuş | `darbe-buyu`, `darbe-buyu+ton(necrotic)` | E2: darbe-buyu+ton(necrotic) | hazır | — |
-| dancing-lights | 0 | Illusion | zemin | `yer-tutucu:.spell-zone`, `isik-katmani (zone.light)` | renkli altıgen yer tutucusu (spec.color/icon) | hazır | — |
+| dancing-lights | 0 | Illusion | zemin | `yer-tutucu:.spell-zone`, `isik-katmani (zone.light)`, `zemin:zemin-dans-isik` | E2: zemin:zemin-dans-isik | hazır | — |
 | druidcraft | 0 | Transmutation | yok | — | günlük/kart Game Master notu | savaş dışı | — |
 | eldritch-blast | 0 | Evocation | ışın | `darbe-buyu`, `isin:isin-isik` | E2: isin:isin-isik | hazır | — |
 | elementalism | 0 | Transmutation | yok | — | günlük/kart Game Master notu | savaş dışı | — |
 | fire-bolt | 0 | Evocation | mermi | `darbe-buyu`, `hasar:burn`, `mermi:mermi-kure` | E2: mermi:mermi-kure | hazır | — |
 | guidance | 0 | Divination | koruma | `koruma-kutsama` |  | hazır | — |
-| light | 0 | Evocation | koruma | `isik-katmani (litHexes)` |  | hazır | — |
+| light | 0 | Evocation | koruma | `isik-katmani (litHexes)`, `hedef:rozet-isik` | E2: hedef:rozet-isik | hazır | — |
 | mage-hand | 0 | Conjuration | yok | — | günlük/kart Game Master notu | savaş dışı | — |
 | mending | 0 | Transmutation | yok | — | günlük/kart Game Master notu | savaş dışı | — |
 | message | 0 | Transmutation | yok | — | günlük/kart Game Master notu | savaş dışı | — |
 | minor-illusion | 0 | Illusion | yok | — | günlük/kart Game Master notu | savaş dışı | — |
-| poison-spray | 0 | Necromancy | mermi | `darbe-buyu`, `hasar:poison`, `isin:isin-asit` | E2: isin:isin-asit | hazır | — |
+| poison-spray | 0 | Necromancy | mermi | `darbe-buyu`, `hasar:poison`, `isin:isin-zehir-puskurtme` | E2: isin:isin-zehir-puskurtme | hazır | — |
 | prestidigitation | 0 | Transmutation | yok | — | günlük/kart Game Master notu | savaş dışı | — |
 | produce-flame | 0 | Conjuration | mermi | `darbe-buyu`, `hasar:burn`, `mermi:mermi-kure` | E2: mermi:mermi-kure | hazır | — |
 | ray-of-frost | 0 | Evocation | ışın | `darbe-buyu`, `hasar:freeze`, `isin:isin-buz` | E2: isin:isin-buz | hazır | — |
@@ -159,7 +159,7 @@ Tür: mermi, ışın, koni, küre/alan, duvar, zemin, aura, çağırma, dönüş
 | magic-missile | 1 | Evocation | mermi | `darbe-buyu`, `mermi:mermi-ok` | E2: mermi:mermi-ok | hazır | — |
 | protection-from-evil-and-good | 1 | Abjuration | koruma | `hedef:koruma-ruh`, `rozet:ok-kutsal-kalkan` | E2: hedef:koruma-ruh | hazır | — |
 | purify-food-and-drink | 1 | Transmutation | yok | — | günlük/kart Game Master notu | savaş dışı | — |
-| ray-of-sickness | 1 | Necromancy | ışın | `darbe-buyu`, `hasar:poison`, `isin:isin-nekrotik` | E2: isin:isin-nekrotik | hazır | — |
+| ray-of-sickness | 1 | Necromancy | ışın | `darbe-buyu`, `hasar:poison`, `isin:isin-zehir` | E2: isin:isin-zehir | hazır | — |
 | sanctuary | 1 | Abjuration | koruma | `hedef:rozet-siginak`, `rozet:ok-kutsal-kalkan` | E2: hedef:rozet-siginak | hazır | — |
 | searing-smite | 1 | Evocation | silah | `darbe-<silah türü>`, `hasar:burn`, `hedef:silah-kivilcim` | E2: hedef:silah-kivilcim | hazır | — |
 | shield | 1 | Abjuration | koruma | `kendi:koruma-kalkan` | E2: kendi:koruma-kalkan | hazır | — |
@@ -180,7 +180,7 @@ Tür: mermi, ışın, koni, küre/alan, duvar, zemin, aura, çağırma, dönüş
 | blindness-deafness | 2 | Transmutation | durum | `css:blinded` |  | hazır | — |
 | blur | 2 | Illusion | dönüşüm | `hedef:donusum-flas` | E2: hedef:donusum-flas | hazır | — |
 | calm-emotions | 2 | Enchantment | küre/alan | `alan:moral-huzur` | E2: alan:moral-huzur | hazır | — |
-| continual-flame | 2 | Evocation | koruma | `isik-katmani (litHexes)` |  | hazır | — |
+| continual-flame | 2 | Evocation | koruma | `isik-katmani (litHexes)`, `hedef:rozet-surekli-alev` | E2: hedef:rozet-surekli-alev | hazır | — |
 | darkness | 2 | Evocation | zemin | `yer-tutucu:.spell-zone`, `zemin:zemin-kara-halka` | E2: zemin:zemin-kara-halka | hazır | — |
 | darkvision | 2 | Transmutation | koruma | `hedef:goz-nabiz` | E2: hedef:goz-nabiz | hazır | — |
 | detect-thoughts | 2 | Divination | yok | — | günlük/kart Game Master notu | savaş dışı | — |
@@ -191,7 +191,7 @@ Tür: mermi, ışın, koni, küre/alan, duvar, zemin, aura, çağırma, dönüş
 | find-steed | 2 | Conjuration | çağırma | `cagir-dogal` |  | hazır | — |
 | find-traps | 2 | Divination | yok | — | günlük/kart Game Master notu | savaş dışı | — |
 | flame-blade | 2 | Evocation | silah | `darbe-buyu`, `hasar:burn`, `kendi:silah-kilic` | E2: kendi:silah-kilic | hazır | — |
-| flaming-sphere | 2 | Conjuration | çağırma | `cagir-ruh`, `cagir:cagir-ruh+ton` | E2: cagir:cagir-ruh+ton | hazır | — |
+| flaming-sphere | 2 | Conjuration | çağırma | `cagir-ruh`, `zemin:zemin-alev-halka`, `cagir:cagir-ruh+ton` | E2: zemin:zemin-alev-halka, cagir:cagir-ruh+ton | hazır | — |
 | gentle-repose | 2 | Necromancy | yok | — | günlük/kart Game Master notu | savaş dışı | — |
 | gust-of-wind | 2 | Evocation | ışın | `itme-toz`, `isin:alan-ruzgar` | E2: isin:alan-ruzgar | hazır | — |
 | heat-metal | 2 | Transmutation | silah | `darbe-buyu`, `hasar:burn`, `hedef:silah-halka` | E2: hedef:silah-halka | hazır | — |
@@ -232,7 +232,7 @@ Tür: mermi, ışın, koni, küre/alan, duvar, zemin, aura, çağırma, dönüş
 | blink | 3 | Transmutation | ışınlanma | `kendi:run-cember` | E2: kendi:run-cember | hazır | — |
 | call-lightning | 3 | Conjuration | gökten düşen | `alan-yildirim`, `gokten:gokten-yildirim` | E2: gokten:gokten-yildirim | hazır | — |
 | clairvoyance | 3 | Divination | yok | — | günlük/kart Game Master notu | savaş dışı | — |
-| conjure-animals | 3 | Conjuration | çağırma | `cagir-dogal` | eşlik eden alan: renkli yer tutucu | hazır | — |
+| conjure-animals | 3 | Conjuration | çağırma | `cagir-dogal`, `zemin:zemin-ruh-suru` | E2: zemin:zemin-ruh-suru | hazır | — |
 | counterspell | 3 | Abjuration | iptal | `kendi:iptal-muhur` | E2: kendi:iptal-muhur | hazır | — |
 | create-food-and-water | 3 | Conjuration | yok | — | günlük/kart Game Master notu | savaş dışı | — |
 | daylight | 3 | Evocation | zemin | `yer-tutucu:.spell-zone`, `zemin:zemin-gunisigi` | E2: zemin:zemin-gunisigi | hazır | — |
@@ -303,14 +303,14 @@ Tür: mermi, ışın, koni, küre/alan, duvar, zemin, aura, çağırma, dönüş
 | vitriolic-sphere | 4 | Evocation | küre/alan | `hasar:acid`, `alan:alan-asit` | E2: alan:alan-asit | hazır | — |
 | wall-of-fire | 4 | Evocation | duvar | `duvar-ates`, `hasar:burn` |  | hazır | — |
 | animate-objects | 5 | Transmutation | çağırma | `cagir-portal`, `cagir:cagir-portal+ton` | E2: cagir:cagir-portal+ton | hazır | — |
-| antilife-shell | 5 | Abjuration | aura | `aura-altin`, `kendi:kalkan-kure` | E2: kendi:kalkan-kure | hazır | — |
+| antilife-shell | 5 | Abjuration | aura | `aura-altin`, `kendi:kalkan-kure`, `aura:zemin-yasam-kabuk` | E2: kendi:kalkan-kure, aura:zemin-yasam-kabuk | hazır | — |
 | arcane-hand | 5 | Evocation | çağırma | `cagir-portal`, `cagir:cagir-portal+ton` | E2: cagir:cagir-portal+ton | hazır | — |
 | awaken | 5 | Transmutation | yok | — | günlük/kart Game Master notu | savaş dışı | — |
 | cloudkill | 5 | Conjuration | zemin | `yer-tutucu:.spell-zone`, `hasar:poison`, `zemin:zemin-spor` | E2: zemin:zemin-spor | hazır | — |
 | commune | 5 | Divination | yok | — | günlük/kart Game Master notu | savaş dışı | — |
 | commune-with-nature | 5 | Divination | yok | — | günlük/kart Game Master notu | savaş dışı | — |
 | cone-of-cold | 5 | Evocation | koni | `hasar:freeze`, `koni:koni-buz` | E2: koni:koni-buz | hazır | — |
-| conjure-elemental | 5 | Conjuration | çağırma | `cagir-portal`, `cagir:cagir-portal+ton` | E2: cagir:cagir-portal+ton | hazır | — |
+| conjure-elemental | 5 | Conjuration | çağırma | `cagir-portal`, `zemin:zemin-element-girdap`, `cagir:cagir-portal+ton` | E2: zemin:zemin-element-girdap, cagir:cagir-portal+ton | hazır | — |
 | contact-other-plane | 5 | Divination | yok | — | günlük/kart Game Master notu | savaş dışı | — |
 | contagion | 5 | Necromancy | tek hedef | `durum:poison`, `hedef:alan-zehir` | E2: hedef:alan-zehir | hazır | — |
 | creation | 5 | Illusion | yok | — | günlük/kart Game Master notu | savaş dışı | — |
@@ -373,12 +373,12 @@ Tür: mermi, ışın, koni, küre/alan, duvar, zemin, aura, çağırma, dönüş
 | word-of-recall | 6 | Conjuration | yok | — | günlük/kart Game Master notu | savaş dışı | — |
 | arcane-sword | 7 | Evocation | çağırma | `darbe-buyu`, `hedef:ruh-hancer` | E2: hedef:ruh-hancer | hazır | — |
 | conjure-celestial | 7 | Conjuration | gökten düşen | `yer-tutucu:.spell-zone`, `gokten:gokten-sutun`, `zemin:gokten-sutun` | E2: gokten:gokten-sutun, zemin:gokten-sutun | hazır | — |
-| delayed-blast-fireball | 7 | Evocation | zemin | `yer-tutucu:.spell-zone`, `hasar:burn` | renkli altıgen yer tutucusu (spec.color/icon) | genel | Zemin kutuları (kalıcı büyü alanı dokusu) |
+| delayed-blast-fireball | 7 | Evocation | zemin | `yer-tutucu:.spell-zone`, `hasar:burn` | renkli altıgen yer tutucusu (spec.color/icon); E2 bağlaması doğrulanmadı | genel | Zemin kutuları (kalıcı büyü alanı dokusu) |
 | divine-word | 7 | Evocation | durum | `gokten:gokten-sutun` | E2: gokten:gokten-sutun | hazır | — |
 | etherealness | 7 | Conjuration | dönüşüm | `kendi:run-cember` | E2: kendi:run-cember | hazır | — |
 | finger-of-death | 7 | Necromancy | tek hedef | `isin:isin-nekrotik` | E2: isin:isin-nekrotik | hazır | — |
 | fire-storm | 7 | Evocation | küre/alan | `alan-ates`, `hasar:burn` |  | hazır | — |
-| forcecage | 7 | Evocation | durum | `yer-tutucu:.spell-zone`, `hedef:kafes` | E2: hedef:kafes | hazır | — |
+| forcecage | 7 | Evocation | durum | `yer-tutucu:.spell-zone`, `hedef:kafes`, `zemin:zemin-kuvvet-kafes` | E2: hedef:kafes, zemin:zemin-kuvvet-kafes | hazır | — |
 | magnificent-mansion | 7 | Conjuration | yok | — | günlük/kart Game Master notu | savaş dışı | — |
 | mirage-arcane | 7 | Illusion | yok | — | günlük/kart Game Master notu | savaş dışı | — |
 | plane-shift | 7 | Conjuration | ışınlanma | `hedef:run-cember` | E2: hedef:run-cember | hazır | — |
