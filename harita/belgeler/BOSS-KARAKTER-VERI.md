@@ -212,4 +212,15 @@ bağlı; görsel üretilmedi, bakılmadı.
 
 ## Doğrulama (gerçek durum)
 
-Bölüm sonundaki "Doğrulama" satırları DECISIONS.md BOSS-KARAKTER-VERI kaydında.
+- `npm run typecheck`: yeşil.
+- İlgili testler (`--dir src`; 9 dosya, 65 test): `bossKarakter` (yeni, 14 test: veri, yuva/bağışıklık/AC, yerel `icerik/` ile oluşturucu
+  kuralları, 3 kısa savaş + replay), `bossProfil` (ad taraması dahil), `bossKatalog`, `sheetFoe`, `srdIds`, `katalog`, `katalogF2`,
+  `sockets`, `itemVariant`: geçti. Not: dosya süzgeci `--dir src` olmadan `.claude/worktrees/` altındaki eski kopyaları da çalıştırıyor
+  (orada 11 hata; bu dalın dosyaları değil).
+- `npm run build`: yeşil; ana parça 469,21 kB / 500 kB (veri savaş/kayıt parçasında; kod değişmedi).
+- `npm run check:harita`: 92 denenen, 92 geçen, 0 düşen (harita/çizim koduna dokunulmadı; görev istediği için çalıştırıldı).
+- `npm run check:ses`: **çalışmadı**: iki denemede de `page.goto: Timeout 30000ms exceeded` (ilk sayfa yüklemesi, kontrollere
+  geçilmedi). Ses dosyasına, motoruna ya da `data/ses*.json`'a dokunulmadı. Olası neden yerel ortam: `scripts/kara-ekran.mjs` Vite
+  bağımlılık taramasını `optimizeDeps.entries` ile `src/`'e süzüyor, `scripts/ses-kontrol.mjs` süzmüyor; bu kopyada `.claude/worktrees/`
+  altında üç eski çalışma ağacı var (doğrulanmadı).
+- Tam `npm test` çalıştırılmadı (hafif mod).
