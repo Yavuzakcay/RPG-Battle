@@ -71,8 +71,23 @@ export function zoneSprite(z: Pick<SpellZone, 'surface' | 'spellId'>, h: Offset,
   return pick(ZONES[zoneKey(z)], h, have);
 }
 
-export function objectSprite(kind: string, h: Offset, have: ReadonlySet<string> = HAVE): SpriteDraw | null {
-  return pick(OBJECTS[kind], h, have);
+/**
+ * Görev NESNE-SPRITE: nesne sprite'ı duruma göre. Seçilen varyantın `<ad>-<durum>` dosyası (ör. `nesne-door-open`) varsa o
+ * (`state` dolu döner), yoksa varyantın kendisi (`state` yok: çizim durum ipucunu sprite'ın üstüne ekler), sprite hiç yoksa null
+ * (emoji yolu). Varsayılan durum (`defaultState`, ör. kapalı kapı) için çağıran `state` vermez ya da dosyası yoksa taban çizilir.
+ */
+export function objectSprite(kind: string, h: Offset, have: ReadonlySet<string> = HAVE, state?: string): (SpriteDraw & { state?: string }) | null {
+  const base = pick(OBJECTS[kind], h, have);
+  if (!base || !state) return base;
+  const named = `${base.name.replace(/-1$/, '')}-${state}`;
+  return have.has(named) ? { ...base, name: named, state } : base;
+}
+
+/** Emoji yolundaki durum ipuçlarının sprite karşılığı: durum sprite'ı yoksa taban sprite'ın üstünde gösterilir. */
+export const OBJECT_STATE_HINTS: readonly string[] = ['open', 'locked', 'tipped'];
+/** Taban sprite'la çizilen nesnede gösterilecek durum ipucu (durum sprite'ı çizildiyse ya da sprite yoksa null). */
+export function objectStateHint(state: string | undefined, sp: { state?: string } | null): string | null {
+  return sp && state && !sp.state && OBJECT_STATE_HINTS.includes(state) ? state : null;
 }
 
 /** Alan çizimi: taban rengi, yumuşak taban, animasyon türü ve altıgen başına yama (varyant, dönüş, ayna, faz). */

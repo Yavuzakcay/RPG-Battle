@@ -2,6 +2,29 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## NESNE-SPRITE: harita nesnelerinin sprite'ları (2026-11-29; yalnız görünüm, kural ve kayıt sürümü değişmedi)
+
+- Kullanıcı kararları (harita/belgeler/NESNE-SPRITE-PLAN.md §5): üslup piksel sanat, çıktı 256 px, kesim yolu B (sayfa kipi), zemin macenta.
+  Durum sprite'ı (§5.4) kod tarafında açıldı; durum hücreleri (sayfa 3) henüz çizilmedi.
+- **Sayfa kipi** `npm run sprite-ice -- --sayfa` (`scripts/sprite-ice.mjs` `sliceSheet`): manifest `data/nesne-sayfalar.json` (sayfa → 4×4
+  hücre sırasıyla `kind` + `ad`), ızgara esya-ikon `hucreler`, temizleyici mevcut `processSprite` (en yakın komşu, kayıpsız). Eklenen üç
+  seçenek yalnız sayfa kipinde: zemin rengi sayfanın köşelerinden (`bgColor`; genişletilmiş hücrenin köşesi komşu nesneye denk gelebilir),
+  hücre %6 payla kesilir ve asıl hücreye değmeyen bileşenler atılır (`inner`; komşunun taşan ucu) + 12 px altı kırıntı (`minArea`), iç
+  boşluk yalnız zemine 56 birimden yakınsa silinir (`strictHoles`; nesnenin pembe/mor tonu kalır, kenardan ulaşılan zemin eskisi gibi
+  toleranslı). Tek dosya yolu (`assets-ham/sprite/`) ve `--efekt` değişmedi.
+- Hücre sırası kullanıcının listesi; kimlikler plan belgesindeki önerilen adlar (`nesne-<ad>`; iki liste aynı sırada çıktı). Ham sayfalar
+  `docs/nesne-sprite-ham/` altında kalır (manifestte `kaynak`).
+- 32 nesne sprite'lı (fıçılar 96 px olduğu gibi). Ölçek `data/sprite-esleme.json` `objects.<kind>.scale` boyutan: Tiny 0,55, Small 0,7,
+  Medium 0,85, Large 1,05; sandık ve masa 0,8 (plan §2). Denge/kural etkisi yok.
+- **Durum sprite'ı** (`objectSprite(kind, at, have, state)`): `<varyant>-<durum>` dosyası varsa o; yoksa taban sprite ve emoji yolundaki
+  ipucunun karşılığı sprite'ın üstünde (`objectStateHint`: açık = soluk sprite + kesik çizgili altıgen, kilitli = köşede 🔒, devrik = 80°
+  dönüş); sprite yoksa emoji + eski ipucu aynen. Böylece kapının açık/kilitli hâli sprite gelince kaybolmaz. Varsayılan durum (kapalı) ve
+  ipucu olmayan durumlar (yanan çadır, boş balista) tabanla, ipucusuz.
+- Kenar denetimi: kenarda pembe saçak yok (buz mühür, donmuş şelale, iksir, mangal kıvılcımları temiz; kıvılcımlar korunur). Kalan:
+  zincir, muska zinciri, kemik yığını ve kazan ayaklarının kapalı küçük deliklerinde koyu mor JPG kırıntısı (sprite başına 13–35 kenar
+  pikseli, ör. (60,0,60)); 256 px'te ve oyun ölçeğinde koyu çizgi gibi görünür, temizlenmedi (nesne rengine dokunmamak için).
+- Görüntü: `docs/nesne-sprite/savas-nesneler.png` (masaüstü, Orman Ork Kampı; kapı kapalı/açık/kilitli, sandık, mangal, devrik masa, çadır).
+
 ## DEX-TUR-AD: Dungeondex tür adları (2026-11-29; yalnız arayüz metni, kimlik ve kural sürümü değişmedi)
 
 - Kullanıcı kararı: Aberration TR "Kozmoz Garibesi" (eski "Sapkın"), Monstrosity TR "Canavarımsı" (eski "Canavar"); tek tablo `dex.creatureType` (`strings.tr2.ts`). Uzun adla dar ekranda "CR"/"AC" ile değeri ve sayı ile "HP" bölünmez boşlukla bağlanır (`Dungeondex.tsx` `keepStats`, yalnız çizim).

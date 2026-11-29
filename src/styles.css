@@ -1148,6 +1148,11 @@ body:has(.home-screen) .menu-bg-shade { display: none; }
 .map-object .object-icon { font-size: 26px; text-anchor: middle; dominant-baseline: middle; }
 .map-object.tipped .object-icon { opacity: 0.6; transform-box: fill-box; transform-origin: center; transform: rotate(80deg); }
 .map-object .object-hp { fill: #e44; }
+/* Görev NESNE-SPRITE: durum sprite'ı yokken taban sprite'ın üstünde durum ipucu (emoji yolundakinin karşılığı). */
+.map-object polygon.state-hint { fill: rgba(110, 70, 30, 0.2); stroke-dasharray: 6 4; }
+.map-object .sprite.hint-open { opacity: 0.45; }
+.map-object .sprite.hint-tipped { transform-box: fill-box; transform-origin: center; transform: rotate(80deg); }
+.map-object .object-lock { font-size: 18px; text-anchor: middle; dominant-baseline: middle; }
 /* Görev S3: hedef şeridi ve hedef hüzmesi. */
 .goals-strip { position: absolute; top: 60px; left: 8px; display: flex; flex-direction: column; gap: 2px;
   max-width: min(46vw, 340px); padding: 5px 10px; border-radius: 12px; background: rgba(16, 40, 64, 0.88); color: #e8eef6; font-size: 13px; pointer-events: none; z-index: 4; }

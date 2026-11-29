@@ -200,7 +200,7 @@ import { ObjectPanel, type ObjectPick } from './ui/gm/ObjectPanel';
 import { ObjectCard } from './ui/gm/ObjectCard';
 import { nesneOn } from './battle/nesneSurum';
 import { castBarrierKind } from './battle/castBarrier';
-import { burstSprite, objectSprite, zoneLook } from './ui/sprites';
+import { burstSprite, objectSprite, objectStateHint, zoneLook } from './ui/sprites';
 import { zoneShownTo } from './battle/hiddenZones';
 import { ruleVersion } from './battle/ruleVersion';
 import { groundItemsNear } from './battle/heldItems';
@@ -2323,12 +2323,17 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
             const secret = shown === 'faded';
             return (
               <g key={`o${ob.id}`} className={`map-object ${ob.kind}${ob.state ? ` ${ob.state}` : ''}${secret ? ' secret' : ''}`} aria-hidden="true">
-                {((sp) => (sp
-                  ? <image href={`${BASE}sprites/${sp.name}.webp`} x={c.x - HEX_W * sp.scale / 2} y={c.y - HEX_W * sp.scale / 2} width={HEX_W * sp.scale} height={HEX_W * sp.scale} opacity={sp.opacity} className="sprite" />
+                {/* Görev NESNE-SPRITE: durum sprite'ı (nesne-<ad>-<durum>) > taban sprite + durum ipucu > emoji. */}
+                {((sp, hint) => (sp
+                  ? <>
+                    {hint === 'open' && <polygon points={hexPoints(ob.at, 0.78)} className="state-hint" />}
+                    <image href={`${BASE}sprites/${sp.name}.webp`} x={c.x - HEX_W * sp.scale / 2} y={c.y - HEX_W * sp.scale / 2} width={HEX_W * sp.scale} height={HEX_W * sp.scale} opacity={sp.opacity} className={`sprite${hint ? ` hint-${hint}` : ''}`} />
+                    {hint === 'locked' && <text x={c.x + HEX_W * 0.24} y={c.y - HEX_H * 0.22} className="object-lock">🔒</text>}
+                  </>
                   : <>
                     <polygon points={hexPoints(ob.at, 0.78)} />
                     <text x={c.x} y={c.y + 2} className="object-icon">{def.icon}{ob.state === 'locked' ? '🔒' : ''}</text>
-                  </>))(objectSprite(ob.kind, ob.at))}
+                  </>))(...((sp) => [sp, objectStateHint(ob.state, sp)] as const)(objectSprite(ob.kind, ob.at, undefined, ob.state)))}
                 {ob.hp < def.hp && <rect x={c.x - 22} y={c.y + HEX_H * 0.28} width={44 * ob.hp / def.hp} height={5} className="object-hp" />}
               </g>
             );

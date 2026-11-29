@@ -2,7 +2,11 @@
 //   npm run sprite-ice [klasör] [--golge-sil] [--tolerans N] [--boyut N] [--cikti klasör]
 //   npm run sprite-ice -- --efekt [--kontrol <klasör>]   (Kuyruk E2: kontrol görseli; Görev E1: assets-ham/efekt/ siyah zeminli efekt sayfaları ve macenta durum ikonları;
 //                                    kesim data/efekt-kesim.json, çıktı public/sprites/efekt-*.webp + data/sprite-esleme.json `efektler`)
+//   npm run sprite-ice -- --sayfa [manifest] [--kaynak klasör]   (Görev NESNE-SPRITE: sayfa kipi; manifest varsayılan data/nesne-sayfalar.json:
+//                                    sayfa kolon × satır hücreye bölünür (esya-ikon `hucreler`), hücre `pay` oranında genişletilip kesilir,
+//                                    asıl hücreye değmeyen bileşenler (komşu hücrenin taşan ucu) atılır; çıktı public/sprites/<ad>.webp, `boyut` px)
 // assets-ham/sprite/*.(png|jpg|jpeg) → public/sprites/<ad>.webp (kayıpsız) + data/sprite-mevcut.json (üretilen adlar).
+// Zemin rengi her görselin köşesinden seçilir: macenta köşede macenta anahtarı, değilse yeşil anahtar.
 // Adımlar: köşe renginden zemin (toleranslı), dışarıdan doldurma + iç boşluklar (ağ delikleri), yeşil ya da magenta
 // (Kuyruk 16 K16A) hale temizliği,
 // isteğe bağlı koyu yeşil düşme gölgesi silme, içeriğe kırpma (+2 px), en yakın komşuyla hedef boya küçültme.
@@ -14,7 +18,7 @@ import sharp from 'sharp';
 const args = process.argv.slice(2);
 const flag = (n) => args.includes(n);
 const opt = (n, d) => { const i = args.indexOf(n); return i >= 0 && args[i + 1] ? args[i + 1] : d; };
-const SRC = args.find((a, i) => !a.startsWith('--') && !['--tolerans', '--boyut', '--cikti'].includes(args[i - 1])) ?? 'assets-ham/sprite';
+const SRC = args.find((a, i) => !a.startsWith('--') && !['--tolerans', '--boyut', '--cikti', '--sayfa', '--kaynak', '--liste'].includes(args[i - 1])) ?? 'assets-ham/sprite';
 const OUT = opt('--cikti', 'public/sprites');
 const LIST = opt('--liste', path.join(OUT === 'public/sprites' ? 'data' : OUT, 'sprite-mevcut.json'));
 const TOL = Number(opt('--tolerans', 70));
@@ -30,7 +34,13 @@ const magentish = (r, g, b) => r > 110 && b > 110 && Math.min(r, b) - g > 60;
 /** Magenta taşması: R ve B'nin küçüğü G'den bu kadar fazlaysa piksel anahtar rengiyle karışmış sayılır. */
 const MAGENTA_SPILL = 10;
 
-export async function processSprite(file, { tol = TOL, shadow = SHADOW, size } = {}) {
+/**
+ * `inner` (Görev NESNE-SPRITE, sayfa kipi): görseldeki asıl hücre { x0, y0, x1, y1 } (x1/y1 hariç); bu dikdörtgene hiç pikseli değmeyen
+ * opak bileşenler (8 komşu) atılır, `minArea` px'ten küçük bileşenler de (JPG kırıntısı). `strictHoles`: kenara bağlı olmayan iç boşluk
+ * yalnız zemin rengine çok yakınsa (anahtar genişlemesi olmadan) silinir; nesnenin kendi pembe/mor tonu kalır. `bgColor`: zemin
+ * rengi dışarıdan (sayfa kipinde sayfanın köşelerinden; genişletilmiş hücrenin köşesi komşu nesneye denk gelebilir).
+ */
+export async function processSprite(file, { tol = TOL, shadow = SHADOW, size, inner = null, minArea = 0, strictHoles = false, bgColor = null } = {}) {
   const warnings = [];
   const img = sharp(file).ensureAlpha();
   const { data, info } = await img.raw().toBuffer({ resolveWithObject: true });
@@ -42,8 +52,8 @@ export async function processSprite(file, { tol = TOL, shadow = SHADOW, size } =
     for (let dy = 0; dy < 3; dy++) for (let dx = 0; dx < 3; dx++) { const i = px(cx + dx, cy + dy); r += data[i]; g += data[i + 1]; b += data[i + 2]; }
     return [r / 9, g / 9, b / 9];
   });
-  const bg = [0, 1, 2].map((k) => corners.reduce((s, c) => s + c[k], 0) / 4);
-  if (Math.max(...corners.map((c) => dist(c, bg))) > tol) warnings.push('köşe renkleri farklı (zemin tek renk değil)');
+  const bg = bgColor ?? [0, 1, 2].map((k) => corners.reduce((s, c) => s + c[k], 0) / 4);
+  if (!bgColor && Math.max(...corners.map((c) => dist(c, bg))) > tol) warnings.push('köşe renkleri farklı (zemin tek renk değil)');
   const magentaKey = magentish(bg[0], bg[1], bg[2]);
   const keyish = magentaKey ? magentish : greenish;
   const isBg = (i, t) => dist([data[i], data[i + 1], data[i + 2]], bg) <= t || (keyish(data[i], data[i + 1], data[i + 2]) && dist([data[i], data[i + 1], data[i + 2]], bg) <= t * 2.2);
@@ -59,7 +69,8 @@ export async function processSprite(file, { tol = TOL, shadow = SHADOW, size } =
     stack.push([x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]);
   }
   // İç boşluklar (ağ delikleri): kenara bağlı olmayan, zemine daha sıkı benzeyen pikseller.
-  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (!clear[y * w + x] && isBg(px(x, y), tol * 0.8)) clear[y * w + x] = 2;
+  const holeBg = strictHoles ? (i) => dist([data[i], data[i + 1], data[i + 2]], bg) <= tol * 0.8 : (i) => isBg(i, tol * 0.8);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (!clear[y * w + x] && holeBg(px(x, y))) clear[y * w + x] = 2;
   // Koyu yeşil düşme gölgesi.
   if (shadow) for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
     const i = px(x, y); const [r, g, b] = [data[i], data[i + 1], data[i + 2]];
@@ -106,6 +117,7 @@ export async function processSprite(file, { tol = TOL, shadow = SHADOW, size } =
       if (c) { data[i] = c[0]; data[i + 1] = c[1]; data[i + 2] = c[2]; } else { data[i + 3] = 0; clear[y * w + x] = 4; }
     }
   }
+  if (inner || minArea > 0) dropStray(data, w, h, inner, minArea);
   // İçeriğe kırp.
   let x0 = w, y0 = h, x1 = -1, y1 = -1;
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (data[px(x, y) + 3] > 0) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
@@ -122,6 +134,82 @@ export async function processSprite(file, { tol = TOL, shadow = SHADOW, size } =
   return { buffer: webp.data, width: webp.info.width, height: webp.info.height, warnings, bg };
 }
 
+/** Opak bileşenleri (8 komşu) etiketler; asıl hücreye değmeyen ya da `minArea`'dan küçük olanları saydamlaştırır. */
+function dropStray(data, w, h, inner, minArea) {
+  const seen = new Uint8Array(w * h);
+  const stack = [];
+  for (let s = 0; s < w * h; s++) {
+    if (seen[s] || !data[s * 4 + 3]) continue;
+    const comp = []; let touches = !inner;
+    seen[s] = 1; stack.push(s);
+    while (stack.length) {
+      const p = stack.pop(); comp.push(p);
+      const x = p % w; const y = (p - x) / w;
+      if (!touches && x >= inner.x0 && x < inner.x1 && y >= inner.y0 && y < inner.y1) touches = true;
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        const X = x + dx, Y = y + dy;
+        if (X < 0 || Y < 0 || X >= w || Y >= h) continue;
+        const q = Y * w + X;
+        if (!seen[q] && data[q * 4 + 3]) { seen[q] = 1; stack.push(q); }
+      }
+    }
+    if (!touches || comp.length < minArea) for (const p of comp) data[p * 4 + 3] = 0;
+  }
+}
+
+/**
+ * Görev NESNE-SPRITE: sayfa kipi. `sayfa` = { kolon, satir, ogeler: [{ kind, ad }] } (okuma sırası; boş hücre `{}`); hücreler
+ * esya-ikon `hucreler` ile, her hücre `pay` (hücre kenarı oranı) kadar genişletilip kesilir, `processSprite` asıl hücreye değmeyen
+ * bileşenleri atar. Dönen: [{ kind, ad, hucre (1'den), buffer, width, height, warnings }]. Dosya yazmaz.
+ */
+export async function sliceSheet(file, sayfa, { size = 256, pay = 0.06, minArea = 12, tol = TOL } = {}) {
+  const { hucreler } = await import('./esya-ikon.mjs');
+  const src = await sharp(file).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const { width: W, height: H } = src.info;
+  const rects = hucreler(W, H, sayfa);
+  // Zemin: sayfanın dört köşesi (3×3 ortalama).
+  const bgColor = [0, 1, 2].map((ch) => {
+    let t = 0;
+    for (const [cx, cy] of [[0, 0], [W - 3, 0], [0, H - 3], [W - 3, H - 3]]) for (let dy = 0; dy < 3; dy++) for (let dx = 0; dx < 3; dx++) t += src.data[((cy + dy) * W + cx + dx) * 4 + ch];
+    return t / 36;
+  });
+  const out = [];
+  for (let k = 0; k < rects.length; k++) {
+    const oge = sayfa.ogeler?.[k];
+    if (!oge?.ad) continue;
+    if (!NAME_RE.test(oge.ad)) throw new Error(`${oge.ad}: ad kuralına uymuyor (nesne-<ad>)`);
+    const c = rects[k];
+    const m = Math.round(pay * Math.min(c.w, c.h));
+    const left = Math.max(0, c.x - m), top = Math.max(0, c.y - m);
+    const width = Math.min(W, c.x + c.w + m) - left, height = Math.min(H, c.y + c.h + m) - top;
+    const cell = await sharp(src.data, { raw: { width: W, height: H, channels: 4 } }).extract({ left, top, width, height }).png().toBuffer();
+    const r = await processSprite(cell, { size, tol, shadow: false, minArea, strictHoles: true, bgColor, inner: { x0: c.x - left, y0: c.y - top, x1: c.x - left + c.w, y1: c.y - top + c.h } });
+    out.push({ ...oge, hucre: k + 1, ...r });
+  }
+  return out;
+}
+
+async function importSheets() {
+  const given = opt('--sayfa', '');
+  const manPath = given && !given.startsWith('--') ? given : 'data/nesne-sayfalar.json';
+  const man = JSON.parse(fs.readFileSync(manPath, 'utf8'));
+  const dir = opt('--kaynak', man.kaynak ?? 'assets-ham/sprite');
+  fs.mkdirSync(OUT, { recursive: true });
+  let n = 0;
+  for (const sayfa of man.sayfalar) {
+    const file = path.join(dir, sayfa.dosya);
+    if (!fs.existsSync(file)) { console.warn(`⚠ ${file} yok; atlandı`); continue; }
+    const parts = await sliceSheet(file, sayfa, { size: Number(opt('--boyut', 0)) || sayfa.boyut || man.boyut || 256, pay: sayfa.pay ?? man.pay ?? 0.06 });
+    for (const p of parts) {
+      fs.writeFileSync(path.join(OUT, `${p.ad}.webp`), p.buffer);
+      n++;
+      console.log(`${sayfa.dosya} #${p.hucre} ${p.kind ?? ''} → ${OUT}/${p.ad}.webp ${p.width}×${p.height}${p.warnings.length ? ` ⚠ ${p.warnings.join('; ')}` : ''}`);
+    }
+  }
+  const all = writeList();
+  console.log(`${n} nesne sprite'ı kesildi; liste ${LIST} (${all.length}).`);
+}
+
 function writeList() {
   const all = fs.readdirSync(OUT).filter((f) => f.endsWith('.webp')).map((f) => f.replace(/\.webp$/, '')).sort();
   fs.writeFileSync(LIST, `${JSON.stringify({ note: 'npm run sprite-ice üretir: public/sprites/ içindeki sprite adları (çizim yalnızca bunları kullanır).', sprites: all }, null, 2)}\n`);
@@ -129,6 +217,7 @@ function writeList() {
 }
 
 async function main() {
+  if (flag('--sayfa')) { await importSheets(); return; }
   if (flag('--efekt')) {
     const { importEffects } = await import('./efekt-sayfa.mjs');
     const r = await importEffects({ src: args.find((a, i) => !a.startsWith('--') && args[i - 1] !== '--kontrol') ?? 'assets-ham/efekt', out: OUT, processSprite, kontrol: opt('--kontrol', null) });
