@@ -396,7 +396,8 @@ Ekran görüntüsü: `docs/sakatlik/s3b-kamp.png` (kamp: Lesser Restoration uygu
 
 **Test sonuçları**: typecheck temiz; `src/screens/sakatlikS3b.test.tsx` 4/4; ilgili 17 dosya 125 test geçti (sakatlik,
 sakatlikS2, sakatlikS3, src/yerlesim, seruven-ui, birakDugmesi, dikeyYerlesim, od1b, od1c, k4, k5, src/i18n). Build geçti,
-ana parça 469,17 kB / 500 kB. `check:harita` / `check:ses`: aşağıda. Tam `npm test` çalıştırılmadı.
+ana parça 469,17 kB / 500 kB. `check:harita` 92/92, `check:ses` 15 kontrol 0 hata (`PW_CHROMIUM=/opt/pw-browsers/chromium`). Metin
+düzeltmesinden sonra typecheck + 8 dosya 52 test yeniden geçti. Tam `npm test` çalıştırılmadı.
 
 **S4 listesi (bilinen sınırlar)**
 - Çoklu sınıflı şifacıda Lay On Hands havuzu yalnız ilk sınıfın kitinden aranır (`classKit`); Paladin ikinci sınıfsa kampta seçenek çıkmaz.
