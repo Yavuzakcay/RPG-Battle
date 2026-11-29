@@ -400,8 +400,20 @@ button.cta { background: var(--party); color: var(--on); border-color: var(--par
 .role { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 18px; min-height: 96px; text-align: left; background: var(--panel); }
 .role strong { font-size: 22px; }
 .role span { color: var(--mute); }
-.char-card { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); }
-.char-card > div:nth-child(2) { flex: 1; display: flex; flex-direction: column; }
+.char-card { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 6px 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+.char-card > div:nth-child(2) { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+/* ARAYUZ-SADE-4: eylemler kartın altında tam genişlikte; bilgi sütunu sıkışmaz. */
+.char-card > .char-card-actions { grid-column: 1 / -1; align-items: center; }
+.card-more { display: inline-flex; align-items: center; }
+.card-more > summary { cursor: pointer; list-style: none; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; color: var(--mute); }
+.card-more > summary::after { content: ' ▾'; }
+.card-more[open] > summary::after { content: ' ▴'; }
+.card-more[open] { gap: 6px; flex-wrap: wrap; }
+.rest-status { font-weight: 600; }
+.char-card .rest-status.hurt { color: var(--ink); }
+.rest-fold > summary, .sakatlik-fold > summary { cursor: pointer; padding: 4px 0; }
+.rest-fold > summary { color: var(--mute); font-size: .9em; }
+.sakatlik-fold ul { margin: 2px 0 4px; padding-left: 18px; }
 .char-card small { color: var(--mute); }
 .card-actions { display: flex; gap: 6px; flex-wrap: wrap; }
 .rest-panel { display: flex; flex-direction: column; gap: 2px; margin-top: 4px; }

@@ -249,4 +249,9 @@ dili (karakter kâğıdı sonraki pakette), 5 Hızlı kur doğrudan. Ayrıntı `
 | O2 oda kuralları katlı | yapıldı (ARAYUZ-SADE-3) |
 | O3 yeni odada parti | yapıldı, ONAY BEKLİYOR (yalnız yeni oda, en çok 6) |
 | O4 geliştirici metni | kısmen: çevrimiçi açıklaması katlı; Yolculuk anahtarının Ayarlar'a taşınması Ayarlar paketine |
-| K1–K5, R1, A1–A2, B1–B4 | dokunulmadı (sonraki paketler) |
+| K1 kart yerleşimi + "Diğer" katı | yapıldı (ARAYUZ-SADE-4): kart 850 → 258 px (masaüstü), 994 → 306 px (telefon); bilgi sütunu 147 → 586 / 128 → 256 px ([masaüstü](../../docs/arayuz-sade/sade4-kart-masaustu-once-sonra.webp), [telefon](../../docs/arayuz-sade/sade4-kart-telefon-once-sonra.webp)); Karakter kâğıdı açıkta kaldı (ONAY BEKLİYOR) |
+| K2 sakatlık listesi | yapıldı (kartta katlı, tekrarsız; kamp görünümü aynen) |
+| K3 dinlenme katı | yapıldı; durum satırına sakatlık sayısı ve bitkinlik eklendi |
+| K4 JSON içe aktar, adsız kaynak simgesi | sonraki paket |
+| K5 kâğıtta beceri adları | yapıldı (arayüz dilinde, alfabetik) |
+| R1, A1–A2, B1–B4 | dokunulmadı (sonraki paketler) |

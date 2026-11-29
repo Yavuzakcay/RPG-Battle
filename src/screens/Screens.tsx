@@ -217,7 +217,8 @@ function CharacterCard(props: { c: SavedCharacter; children?: React.ReactNode; r
         {/* SD8 eki: zar seçimi karakter oluşturucunun son ekranında (karakter kaydında `zar`). */}
         {props.rest}
       </div>
-      <div className="card-actions">{props.children}</div>
+      {/* ARAYUZ-SADE-4: eylemler kartın altında tek sıra (bilgi sütunu tam genişlikte). */}
+      <div className="card-actions char-card-actions">{props.children}</div>
     </div>
   );
 }
@@ -256,85 +257,92 @@ export function RestPanel(props: { c: SavedCharacter; onUpdate: (c: SavedCharact
   const slots = s.slots.map((n, i) => (full.slots[i] ? `${i + 1}: ${n}/${full.slots[i]}` : '')).filter(Boolean).join(' · ');
   return (
     <div className="rest-panel">
-      <small>{R.status(s.hp, full.hp, left, sheet.level)}</small>
+      {/* ARAYUZ-SADE-4: tek durum satırı (HP, HP zarı, sakatlık sayısı, bitkinlik); yaralıyken vurgulu. */}
+      <small className={`rest-status${s.hp < full.hp || s.sakatliklar?.length || (s.exhaustion ?? 0) > 0 ? ' hurt' : ''}`}>
+        {[R.status(s.hp, full.hp, left, sheet.level), s.sakatliklar?.length ? R.injuries(s.sakatliklar.length) : '', (s.exhaustion ?? 0) > 0 ? R.exhaustion(s.exhaustion ?? 0) : ''].filter(Boolean).join(' · ')}
+      </small>
       {cursed}
-      {/* Görev SAKATLIK-S2: kalıcı sakatlıklar (tembel parça). */}
-      {s.sakatliklar?.length ? <Suspense fallback={null}><SakatlikList list={s.sakatliklar} /></Suspense> : null}
-      {res && <small>{R.resources(res)}</small>}
-      {/* Kuyruk E4c: ikonlu kaynaklar "ikon + sayı/üst sınır". */}
-      {resIcons.length > 0 && <span className="res-chips">{resIcons.map(([id, n]) => <ResourceChip key={id} id={id} n={n} max={full.resources[id]} showName={sharedIcons(resIcons.map(([x]) => x)).has(id)} />)}</span>}
-      {slots && <small>{R.slots(slots)}</small>}
+      {/* Görev SAKATLIK-S2: kalıcı sakatlıklar (tembel parça). ARAYUZ-SADE-4: başlıkta sayı ve adlar, ayrıntı katta. */}
+      {s.sakatliklar?.length ? <Suspense fallback={null}><SakatlikList list={s.sakatliklar} compact /></Suspense> : null}
       {s.dead ? (
         <>
           <small className="error">{R.dead}</small>
           <div className="card-actions"><button className="ghost" onClick={() => { const { status: _s, ...rest } = props.c; props.onUpdate(rest); }}>{R.revive}</button></div>
         </>
       ) : (
-        <div className="card-actions">
-          {leftBy && plan ? (
-            <span className="rest-dice-types" role="group" aria-label={R.diceByType}>
-              <small>{R.diceByType}</small>
-              {([12, 10, 8, 6] as const).filter((d) => leftBy[d] !== undefined).map((d) => (
-                <label key={d} className="rest-dice">d{d} · {R.diceLeft(leftBy[d] ?? 0)}
-                  <span className="stepper">
-                    <button aria-label={`d${d} −`} disabled={(plan[d] ?? 0) <= 0} onClick={() => setDiePick({ ...plan, [d]: (plan[d] ?? 0) - 1 })}>−</button>
-                    <b>{plan[d] ?? 0}</b>
-                    <button aria-label={`d${d} +`} disabled={(plan[d] ?? 0) >= (leftBy[d] ?? 0)} onClick={() => setDiePick({ ...plan, [d]: (plan[d] ?? 0) + 1 })}>+</button>
-                  </span>
-                </label>
-              ))}
-            </span>
-          ) : (
-            <label className="rest-dice">{R.dice}
-              <span className="stepper">
-                <button aria-label="−" disabled={dice <= 0} onClick={() => setDice(dice - 1)}>−</button>
-                <b>{Math.min(dice, left)}</b>
-                <button aria-label="+" disabled={dice >= left} onClick={() => setDice(dice + 1)}>+</button>
+        // ARAYUZ-SADE-4: kaynaklar, slotlar ve dinlenme seçenekleri tek katta (hiçbiri kalkmadı).
+        <details className="rest-fold">
+          <summary>{R.fold}</summary>
+          {res && <small>{R.resources(res)}</small>}
+          {/* Kuyruk E4c: ikonlu kaynaklar "ikon + sayı/üst sınır". */}
+          {resIcons.length > 0 && <span className="res-chips">{resIcons.map(([id, n]) => <ResourceChip key={id} id={id} n={n} max={full.resources[id]} showName={sharedIcons(resIcons.map(([x]) => x)).has(id)} />)}</span>}
+          {slots && <small>{R.slots(slots)}</small>}
+          <div className="card-actions">
+            {leftBy && plan ? (
+              <span className="rest-dice-types" role="group" aria-label={R.diceByType}>
+                <small>{R.diceByType}</small>
+                {([12, 10, 8, 6] as const).filter((d) => leftBy[d] !== undefined).map((d) => (
+                  <label key={d} className="rest-dice">d{d} · {R.diceLeft(leftBy[d] ?? 0)}
+                    <span className="stepper">
+                      <button aria-label={`d${d} −`} disabled={(plan[d] ?? 0) <= 0} onClick={() => setDiePick({ ...plan, [d]: (plan[d] ?? 0) - 1 })}>−</button>
+                      <b>{plan[d] ?? 0}</b>
+                      <button aria-label={`d${d} +`} disabled={(plan[d] ?? 0) >= (leftBy[d] ?? 0)} onClick={() => setDiePick({ ...plan, [d]: (plan[d] ?? 0) + 1 })}>+</button>
+                    </span>
+                  </label>
+                ))}
               </span>
-            </label>
-          )}
-          {(['arcaneRecovery', 'naturalRecovery'] as const).map((id) => {
-            const opts = recoveryOptions(sheet, props.c.status, id);
-            if (!opts.length) return null;
-            return <label key={id} className="rest-recovery">{R.recovery(resourceLabel(id, resourceDef(id)?.name))}
-              <select value={recoverPick[id] ?? ''} onChange={(e: { target: { value: string } }) => setRecoverPick((m) => ({ ...m, [id]: e.target.value }))}>
-                <option value="">{R.recoveryAuto}</option>
-                <option value="skip">{R.recoverySkip}</option>
-                {opts.map((o) => <option key={o.join(',')} value={o.join(',')}>{R.recoveryPick(o.join(' + '))}</option>)}
-              </select></label>;
-          })}
-          <button onClick={() => {
-            const recover = Object.fromEntries(Object.entries(recoverPick).filter(([, v]) => v !== '').map(([k, v]) => [k, v === 'skip' ? null : v.split(',').map(Number)]));
-            const r = shortRestStatus(sheet, props.c.status, plan ? planTotal : Math.min(dice, left), Math.random, recover, plan ?? undefined);
-            setDiePick(null);
-            setNote(R.shortDone(r.rolls.join(' + '), r.healed));
-            props.onUpdate({ ...props.c, status: r.status });
-          }} disabled={s.hp < 1} title={s.hp < 1 ? R.shortNeedsHp : undefined}>{R.short}</button>
-          {((): JSX.Element | null => {
-            // Görev B93: Font of Magic savaş dışında (slot ↔ Sorcery Point; SRD 5.2.1 s. 66).
-            if (s.resources.sorceryPoints === undefined) return null;
-            const lv = [1, 2, 3, 4, 5, 6, 7, 8, 9];
-            const toP = lv.filter((l) => fontOfMagicStatus(sheet, props.c.status, 'toPoints', l));
-            const toS = lv.filter((l) => fontOfMagicStatus(sheet, props.c.status, 'toSlot', l));
-            if (!toP.length && !toS.length) return null;
-            const use = (mode: 'toPoints' | 'toSlot', l: number) => { const st = fontOfMagicStatus(sheet, props.c.status, mode, l); if (st) { setNote(R.fontDone); props.onUpdate({ ...props.c, status: st }); } };
-            return <span className="rest-font">{R.font}
-              {toP.map((l) => <button key={`p${l}`} className="ghost" onClick={() => use('toPoints', l)}>{R.fontToPoints(l)}</button>)}
-              {toS.map((l) => <button key={`s${l}`} className="ghost" onClick={() => use('toSlot', l)}>{R.fontToSlot(l)}</button>)}
-            </span>;
-          })()}
-          {((): JSX.Element | null => {
-            // Görev WARLOCK: Magical Cunning (savaş dışı ayin; veride kaynak varsa).
-            const mc = magicalCunningStatus(sheet, props.c.status);
-            return mc ? <button className="ghost" onClick={() => { setNote(R.cunningDone); props.onUpdate({ ...props.c, status: mc }); }}>{R.cunning}</button> : null;
-          })()}
-          <button onClick={() => {
-            // Görev KARAR104 (A11): 0 HP'de uzun dinlenme başlamaz (SRD); karakter 1 HP ile kalkar.
-            setNote(s.hp <= 0 ? R.longFromZero : R.longDone);
-            if (masteryRight(sheet)) setDrills(sheet.weaponMasteries ?? []);
-            props.onUpdate(alignmentLongRest({ ...props.c, status: longRestStatus(sheet, props.c.status) }));
-          }}>{R.long}</button>
-        </div>
+            ) : (
+              <label className="rest-dice">{R.dice}
+                <span className="stepper">
+                  <button aria-label="−" disabled={dice <= 0} onClick={() => setDice(dice - 1)}>−</button>
+                  <b>{Math.min(dice, left)}</b>
+                  <button aria-label="+" disabled={dice >= left} onClick={() => setDice(dice + 1)}>+</button>
+                </span>
+              </label>
+            )}
+            {(['arcaneRecovery', 'naturalRecovery'] as const).map((id) => {
+              const opts = recoveryOptions(sheet, props.c.status, id);
+              if (!opts.length) return null;
+              return <label key={id} className="rest-recovery">{R.recovery(resourceLabel(id, resourceDef(id)?.name))}
+                <select value={recoverPick[id] ?? ''} onChange={(e: { target: { value: string } }) => setRecoverPick((m) => ({ ...m, [id]: e.target.value }))}>
+                  <option value="">{R.recoveryAuto}</option>
+                  <option value="skip">{R.recoverySkip}</option>
+                  {opts.map((o) => <option key={o.join(',')} value={o.join(',')}>{R.recoveryPick(o.join(' + '))}</option>)}
+                </select></label>;
+            })}
+            <button onClick={() => {
+              const recover = Object.fromEntries(Object.entries(recoverPick).filter(([, v]) => v !== '').map(([k, v]) => [k, v === 'skip' ? null : v.split(',').map(Number)]));
+              const r = shortRestStatus(sheet, props.c.status, plan ? planTotal : Math.min(dice, left), Math.random, recover, plan ?? undefined);
+              setDiePick(null);
+              setNote(R.shortDone(r.rolls.join(' + '), r.healed));
+              props.onUpdate({ ...props.c, status: r.status });
+            }} disabled={s.hp < 1} title={s.hp < 1 ? R.shortNeedsHp : undefined}>{R.short}</button>
+            {((): JSX.Element | null => {
+              // Görev B93: Font of Magic savaş dışında (slot ↔ Sorcery Point; SRD 5.2.1 s. 66).
+              if (s.resources.sorceryPoints === undefined) return null;
+              const lv = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+              const toP = lv.filter((l) => fontOfMagicStatus(sheet, props.c.status, 'toPoints', l));
+              const toS = lv.filter((l) => fontOfMagicStatus(sheet, props.c.status, 'toSlot', l));
+              if (!toP.length && !toS.length) return null;
+              const use = (mode: 'toPoints' | 'toSlot', l: number) => { const st = fontOfMagicStatus(sheet, props.c.status, mode, l); if (st) { setNote(R.fontDone); props.onUpdate({ ...props.c, status: st }); } };
+              return <span className="rest-font">{R.font}
+                {toP.map((l) => <button key={`p${l}`} className="ghost" onClick={() => use('toPoints', l)}>{R.fontToPoints(l)}</button>)}
+                {toS.map((l) => <button key={`s${l}`} className="ghost" onClick={() => use('toSlot', l)}>{R.fontToSlot(l)}</button>)}
+              </span>;
+            })()}
+            {((): JSX.Element | null => {
+              // Görev WARLOCK: Magical Cunning (savaş dışı ayin; veride kaynak varsa).
+              const mc = magicalCunningStatus(sheet, props.c.status);
+              return mc ? <button className="ghost" onClick={() => { setNote(R.cunningDone); props.onUpdate({ ...props.c, status: mc }); }}>{R.cunning}</button> : null;
+            })()}
+            <button onClick={() => {
+              // Görev KARAR104 (A11): 0 HP'de uzun dinlenme başlamaz (SRD); karakter 1 HP ile kalkar.
+              setNote(s.hp <= 0 ? R.longFromZero : R.longDone);
+              if (masteryRight(sheet)) setDrills(sheet.weaponMasteries ?? []);
+              props.onUpdate(alignmentLongRest({ ...props.c, status: longRestStatus(sheet, props.c.status) }));
+            }}>{R.long}</button>
+          </div>
+        </details>
       )}
       {s.hp <= 0 && !s.dead && <small className="error">{R.down}</small>}
       {note && <small className="ok">{note}</small>}
@@ -428,11 +436,17 @@ export function PlayerScreen(props: {
           {props.characters.map((c) => (
             <CharacterCard key={c.id} c={c} rest={props.onUpdate ? <RestPanel c={c} onUpdate={props.onUpdate} /> : null}>
               <button onClick={() => props.onEdit(c)}>{L.common.edit}</button>
-              {props.onNotes && <button className="ghost" onClick={() => props.onNotes?.(c)}>{L.story.notes}</button>}
               {props.onSheet && <button className="ghost" onClick={() => props.onSheet?.(c)}>{L.sheet.button}</button>}
-              {confirm === c.id
-                ? <button className="danger" onClick={() => { props.onDelete(c.id); setConfirm(null); }}>{L.common.confirmDelete}</button>
-                : <button className="ghost" onClick={() => setConfirm(c.id)}>{L.common.delete}</button>}
+              {/* ARAYUZ-SADE-4: seyrek eylemler (notlar, sil) "Diğer" katında; silme onayı aynen. */}
+              <details className="card-more" open={confirm === c.id}>
+                <summary>{L.player.cardMore}</summary>
+                <span className="card-actions">
+                  {props.onNotes && <button className="ghost" onClick={() => props.onNotes?.(c)}>{L.story.notes}</button>}
+                  {confirm === c.id
+                    ? <button className="danger" onClick={() => { props.onDelete(c.id); setConfirm(null); }}>{L.common.confirmDelete}</button>
+                    : <button className="ghost" onClick={() => setConfirm(c.id)}>{L.common.delete}</button>}
+                </span>
+              </details>
             </CharacterCard>
           ))}
         </section>
