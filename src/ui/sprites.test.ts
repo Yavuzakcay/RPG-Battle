@@ -2,14 +2,19 @@
 import { describe, expect, it } from 'vitest';
 import esleme from '../../data/sprite-esleme.json';
 import mevcut from '../../data/sprite-mevcut.json';
-import { SURFACE_PRIORITY, surfaceOwners, burstSprite, hexHash, mappedSpriteNames, objectSprite, pickWeighted, resolveSprite, variantsOf, zoneKey, zoneLook, zoneSprite } from './sprites';
+import nesneler from '../../data/nesneler.json';
+import sayfalar from '../../data/nesne-sayfalar.json';
+import { SURFACE_PRIORITY, surfaceOwners, burstSprite, hexHash, mappedSpriteNames, objectSprite, objectStateHint, pickWeighted, resolveSprite, variantsOf, zoneKey, zoneLook, zoneSprite } from './sprites';
 
 describe('sprite eşlemesi', () => {
   it('zorunlu yüzeyler ve nesneler eşlemede; adlar kurala uyuyor', () => {
     const z = Object.values(esleme.zones).map((e) => e.tr);
     for (const need of ['sis', 'ağ', 'gres', 'yağ', 'alev', 'buhar', 'buz', 'su', 'zehir bulutu']) expect(z).toContain(need);
     expect(esleme.effects.patlama.sprites).toEqual(['yuzey-patlama']);
-    expect(Object.keys(esleme.objects)).toEqual(['oilBarrel', 'powderKeg']);
+    // Görev NESNE-SPRITE: iki fıçı + iki sayfanın 32 nesnesi (data/nesne-sayfalar.json); her nesne türü data/nesneler.json'da.
+    expect(Object.keys(esleme.objects).slice(0, 2)).toEqual(['oilBarrel', 'powderKeg']);
+    expect(Object.keys(esleme.objects)).toHaveLength(34);
+    for (const k of Object.keys(esleme.objects)) expect(Object.keys(nesneler.kinds), k).toContain(k);
     // Görev E1: efekt şeritleri ve durum ikonları `efekt-` önekli (sprite-ice --efekt).
     for (const n of mappedSpriteNames()) expect(n).toMatch(/^(yuzey|nesne|efekt)-[a-z0-9]+(-[a-z0-9]+)*$/);
   });
@@ -96,5 +101,37 @@ describe('sprite eşlemesi', () => {
       expect(l.baseAlpha, id).toBeLessThan(0.7);
     }
   });
-});
 
+  it('NESNE-SPRITE: durum sprite\'ı varsa o, yoksa taban + ipucu, o da yoksa null (emoji)', () => {
+    const at = { col: 2, row: 3 };
+    const both = new Set(['nesne-door', 'nesne-door-open']);
+    const open = objectSprite('door', at, both, 'open');
+    expect(open).toMatchObject({ name: 'nesne-door-open', state: 'open', scale: 0.85 });
+    expect(objectStateHint('open', open)).toBeNull();
+    // Durum sprite'ı yok: taban sprite, ipucu çizimde (açık kesik çizgi, kilit 🔒, devrik dönüş).
+    const baseOnly = new Set(['nesne-door']);
+    const locked = objectSprite('door', at, baseOnly, 'locked');
+    expect(locked?.name).toBe('nesne-door'); expect(locked?.state).toBeUndefined();
+    expect(objectStateHint('locked', locked)).toBe('locked');
+    expect(objectStateHint('open', objectSprite('door', at, baseOnly, 'open'))).toBe('open');
+    expect(objectStateHint('tipped', objectSprite('table', at, new Set(['nesne-table']), 'tipped'))).toBe('tipped');
+    // Varsayılan durum (kapalı) ve ipucu olmayan durum (yanan çadır) taban sprite'la, ipucusuz.
+    expect(objectStateHint('closed', objectSprite('door', at, baseOnly, 'closed'))).toBeNull();
+    expect(objectSprite('door', at, baseOnly)?.name).toBe('nesne-door');
+    expect(objectStateHint('burning', objectSprite('tent', at, new Set(['nesne-tent']), 'burning'))).toBeNull();
+    // Sprite yok: null, emoji yolu (bugünkü davranış); eşlemesi olmayan tür de null.
+    expect(objectSprite('door', at, new Set(), 'open')).toBeNull();
+    expect(objectStateHint('locked', null)).toBeNull();
+    expect(objectSprite('yok-nesne', at, both, 'open')).toBeNull();
+    // Fıçılar değişmedi.
+    expect(objectSprite('oilBarrel', at)).toEqual({ name: 'nesne-varil', opacity: 1, scale: 0.85 });
+  });
+  it('NESNE-SPRITE: kesim tablosu 2 sayfa × 16 hücre, adlar eşlemeyle aynı, kesilen her sprite depoda', () => {
+    const have = new Set(mevcut.sprites);
+    expect(sayfalar.sayfalar.map((s) => s.ogeler.length)).toEqual([16, 16]);
+    for (const o of sayfalar.sayfalar.flatMap((s) => s.ogeler)) {
+      expect((esleme.objects as Record<string, { sprites: string[] }>)[o.kind]?.sprites, o.kind).toEqual([o.ad]);
+      expect(have.has(o.ad), o.ad).toBe(true);
+    }
+  });
+});
