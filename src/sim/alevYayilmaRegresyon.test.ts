@@ -1,8 +1,8 @@
 /**
  * Görev ALEV-YAYILMA (kural sürümü 115) hızlı regresyonu: yağ/gres/ağ içerebilen dört senaryo (5. seviye standart parti:
  * Kale Baskını, Kanyon Köprüsü, Volkanik Demirhane (yağ/fıçı haritaları), Orman). Sürüm 114 imzası değişiklikten önceki
- * ağacın (ae9267be) altınıyla aynı (eski davranış bozulmadı); 115 imzası çökmesiz, yazdırılır (yayılma değiştirebilir; 2026-11-29
- * ölçümünde dört senaryoda da 115 = 114: standart partinin savaşlarında bitişik yanıcı yüzey oluşmadı).
+ * ağacın (birlesik a1798d90) altınıyla aynı (eski davranış bozulmadı); 115 imzası 114'e eşit: bu dört senaryoda standart partinin
+ * savaşlarında alevin bitişiğinde yağ/gres/ağ oluşmuyor (alevsiz/ağsız durum), yayılma kuralı hiçbir şeyi değiştirmemeli.
  * Tohum varsayılan 3 (PowerShell: `$env:ALEV_TOHUM=3; npx vitest run src/sim/alevYayilmaRegresyon.test.ts`).
  */
 import { afterEach, describe, expect, it } from 'vitest';
@@ -15,9 +15,9 @@ declare const process: { env: Record<string, string | undefined> };
 const SEEDS = Number(process.env.ALEV_TOHUM ?? 3);
 const LEVEL = 5;
 const IDS = ['kale-baskini', 'sefer-kopru', 'sefer-demirhane', 'orman'] as const;
-/** Sürüm 114 imzaları, ALEV-YAYILMA'dan önceki ağaçta (ae9267be) ölçüldü. */
+/** Sürüm 114 imzaları, ALEV-YAYILMA'dan önceki ağaçta (birlesik a1798d90) ölçüldü. */
 const ALTIN: Record<number, Record<string, string>> = {
-  3: { 'kale-baskini': 'd77385d9084c', 'sefer-kopru': '7e69ddf4df96', 'sefer-demirhane': '6acb0695766f', orman: 'ebc34d5b1f6b' },
+  3: { 'kale-baskini': 'fe3440c748ce', 'sefer-kopru': '702e9a468ebe', 'sefer-demirhane': 'aceef309ac13', orman: '2014c931d4fa' },
 };
 
 afterEach(() => setDefaultRuleVersion(CURRENT_RULES));
@@ -52,7 +52,7 @@ function signature(id: string, seeds: number, ver: number): { sig: string; wins:
   return { sig: hash(text), wins };
 }
 
-describe('ALEV-YAYILMA regresyon: sürüm 114 altınla aynı; 115 çökmesiz', () => {
+describe('ALEV-YAYILMA regresyon: sürüm 114 altınla aynı; 115 = 114', () => {
   for (const id of IDS) {
     it(`${id}: ${SEEDS} tohum`, () => {
       const gold = ALTIN[SEEDS]?.[id];
@@ -62,7 +62,7 @@ describe('ALEV-YAYILMA regresyon: sürüm 114 altınla aynı; 115 çökmesiz', (
       if (CURRENT_RULES >= 115) {
         const v115 = signature(id, SEEDS, 115);
         console.log(`ALEV_IMZA ${id} ${SEEDS} 115 ${v115.sig} zafer ${v115.wins}/${SEEDS}`);
-        expect(v115.sig).toMatch(/^[0-9a-f]{12}$/);
+        expect(v115.sig, `${id} 115 = 114`).toBe(v114.sig);
       }
     }, 1_800_000);
   }
