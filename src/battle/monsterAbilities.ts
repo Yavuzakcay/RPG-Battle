@@ -39,7 +39,7 @@ import { swarm95On } from './swarm95Surum';
 import { ws92On } from './ws92Surum';
 import ws92Data from '../../data/ws92.json';
 import { insideEffect } from './swallow92';
-import { gucOf, k109Abilities, k109SetupEffect, k109SetupZones, k109StartEffects } from './katalog109Data';
+import { gucKimligi, gucOf, k109Abilities, k109SetupEffect, k109SetupZones, k109StartEffects } from './katalog109Data';
 import type { K109AbilityPatch } from './katalog109Types';
 
 export interface MonsterAbility extends Omit<LegendaryAction, 'kind'>, Pick<K109AbilityPatch, 'pre'> {
@@ -118,7 +118,16 @@ export function abilityReady(c: Combatant, a: MonsterAbility): boolean {
  */
 export function monsterAbilitySetup(state: BattleState, c0: Combatant, m0?: Monster): { c: Combatant; zones: SpellZone[] } {
   const zones: SpellZone[] = [];
-  if (!on(state) || !c0.monsterId) return { c: c0, zones };
+  if (!on(state)) return { c: c0, zones };
+  if (!c0.monsterId) {
+    // Görev DUSMAN-KAGIT-2B: katalog kaydına bağlı kâğıt boss (`katalogId`) canavarla aynı katalog kurulum geçişinden geçer
+    // (aura/pasif, duyular, kuşatma, binek bağı, başlangıç etkileri, bağlı alanlar); canavara özgü SRD yetenekleri yok.
+    if (!c0.katalogId) return { c: c0, zones };
+    const c = { ...c0 };
+    k109Setup(state, c0, c);
+    zones.push(...k109SetupZones(state, c0));
+    return { c, zones };
+  }
   const dark = !!state.map && hasDarkness(state);
   const id = c0.id;
   const e: Entry = entryOf(c0, state) ?? {};
@@ -148,17 +157,7 @@ export function monsterAbilitySetup(state: BattleState, c0: Combatant, m0?: Mons
   // Görev SWARM95 (95+): SRD Swarm altıgen paylaşımı Gaseous Form altyapısıyla (`shareSpace`, `squeeze`) + karşılıklılık (`swarm`).
   if (p.swarm && swarm95On(state)) { fx.swarm = true; fx.shareSpace = true; fx.squeeze = true; }
   if (Object.keys(fx).length) c.effects = [...(c.effects ?? []), { ...fx, id: `srd19:${id}:passive`, name: c.name, sourceId: id } as ActiveEffect];
-  // Görev KATALOG-GUC-TAM (109+): katalog canavar auraları ve pasifleri (`data/katalog-gucler.json`).
-  const k109 = k109SetupEffect(state, c0);
-  if (k109 && !c.effects?.some((x) => x.id === k109.id)) c.effects = [...(c.effects ?? []), k109];
-  // GECE-KATALOG-KALAN (110+): katalog kayıtlarının duyuları ve Siege Monster (`duyular`, `kusatma`; SRD kayıtlarının yolu `senses`/`siege-monster`).
-  const g110 = gucOf(state, c0.monsterId);
-  if (g110?.duyular) c.senses = { ...(c.senses ?? {}), ...g110.duyular };
-  if (g110?.kusatma) c.traits = [...new Set([...(c.traits ?? []), 'siege-monster'])];
-  // Görev KATALOG-GUC-TAM (109+): mücevher binek bağı: eğitimli binek (kontrollü binek turu, MB2).
-  if (gucOf(state, c0.monsterId)?.ozel?.binekBag) c.egitimli = true;
-  // Savaşta sonradan eklenen canavarın (round > 1) başlangıç etkisi yok.
-  if ((state.round ?? 1) <= 1) for (const x of k109StartEffects(state, c0)) if (!c.effects?.some((y) => y.id === x.id)) c.effects = [...(c.effects ?? []), x];
+  k109Setup(state, c0, c);
   const traits = [...(p.traits ?? []), ...(p.siegeMonster ? ['siege-monster'] : []), ...(p.greaterMagicResistance ? ['greater-magic-resistance'] : []),
     ...(p.reflectiveCarapace ? ['reflective-carapace'] : []), ...(p.corrosive ? ['corrosive-form'] : []), ...(p.mistyEscape ? ['misty-escape'] : []),
     ...(p.abduct ? ['abduct'] : []), ...(p.earthGlide ? ['earth-glide'] : []), ...(p.berserk ? ['berserk'] : [])];
@@ -198,6 +197,24 @@ export function monsterAbilitySetup(state: BattleState, c0: Combatant, m0?: Mons
         : { on: au.on ?? ['start'], targets: au.targets ?? 'enemies', save: au.save, conditions: au.conditions, hold: 'turn', ...(au.gibbering ? { gibbering: true } : {}), color: '#5b3a6b', icon: '😱' } } as SpellZone);
   }
   return { c, zones };
+}
+
+/**
+ * Katalog kurulum geçişi (`c` yerinde değişir; canavar ve kâğıt boss aynı işlev). Görev DUSMAN-KAGIT-2B: canavar kurulumundaki
+ * satırların aynısı, aynı sırada (canavar savaşçısı birebir aynı kurulur).
+ */
+function k109Setup(state: BattleState, c0: Combatant, c: Combatant): void {
+  // Görev KATALOG-GUC-TAM (109+): katalog canavar auraları ve pasifleri (`data/katalog-gucler.json`).
+  const k109 = k109SetupEffect(state, c0);
+  if (k109 && !c.effects?.some((x) => x.id === k109.id)) c.effects = [...(c.effects ?? []), k109];
+  // GECE-KATALOG-KALAN (110+): katalog kayıtlarının duyuları ve Siege Monster (`duyular`, `kusatma`; SRD kayıtlarının yolu `senses`/`siege-monster`).
+  const g110 = gucOf(state, gucKimligi(c0));
+  if (g110?.duyular) c.senses = { ...(c.senses ?? {}), ...g110.duyular };
+  if (g110?.kusatma) c.traits = [...new Set([...(c.traits ?? []), 'siege-monster'])];
+  // Görev KATALOG-GUC-TAM (109+): mücevher binek bağı: eğitimli binek (kontrollü binek turu, MB2).
+  if (gucOf(state, gucKimligi(c0))?.ozel?.binekBag) c.egitimli = true;
+  // Savaşta sonradan eklenen canavarın (round > 1) başlangıç etkisi yok.
+  if ((state.round ?? 1) <= 1) for (const x of k109StartEffects(state, c0)) if (!c.effects?.some((y) => y.id === x.id)) c.effects = [...(c.effects ?? []), x];
 }
 
 /** Savaş başında pasifler: bonus eylem seçenekleri, işaretler, süren etki, auralar, kullanım kaynakları. */

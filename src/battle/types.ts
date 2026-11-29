@@ -1044,6 +1044,11 @@ export interface Combatant {
    * Efsanevi eylemler (`legendaryOf`), YZ bayrakları, tetikler, görsel ve CR buradan okunur (`bossProfil.ts`).
    */
   bossProfil?: import('./bossProfil').BossProfil;
+  /**
+   * Görev DUSMAN-KAGIT-2B: kâğıt bossun bağlı katalog kaydı (`data/katalog-gucler.json`; profilin `katalog` alanından, yalnız
+   * B aşamasından sonra kurulumda yazılır: A'da kurulan savaşçıda yok, eski kayıt aynı çözülür). Okuma `gucKimligi`.
+   */
+  katalogId?: string;
   areaScale?: number;
   legendaryExtra?: number;
   /** Kuyruk 43: savaşta kullanılabilen sarf eşyaları (eşya kimliği → adet; iksirler). */

@@ -4,7 +4,7 @@
  * (Volkan `lairEruption`): tur başında (inisiyatif 20) lav püskürmesi. Uçan boss yapay zekâsı `ai.ts`'te
  * (`bossFlightMove`). Hepsi Game Master anahtarı; eski savaşlar (sürüm < 11) birebir aynı.
  */
-import { k109Legendary } from './katalog109Data';
+import { gucKimligi, k109Legendary } from './katalog109Data';
 import { k109LegendaryEvents } from './katalog109Leg';
 import { forcedMove, MOTION_VERSION } from './motion';
 import { dropEvents, handsOn, heldWeapons } from './heldItems';
@@ -84,7 +84,11 @@ export function legendaryOf(state: BattleState, c: Combatant): LegendarySpec | n
   if (state.map?.dragon?.id === c.id) return DATA.yuva;
   // Görev DUSMAN-KAGIT-2 (A): kâğıt bossun profili (canavar kaydı yokken; Polymorph biçimindeyken yok, canavardaki gibi).
   const p = c.bossProfil?.efsanevi;
-  if (p && !c.monsterId && !c.shape?.monster) return p;
+  if (p && !c.monsterId && !c.shape?.monster) {
+    // Görev DUSMAN-KAGIT-2B (109+): bağlı katalog kaydının efsanevi yamaları ve eklemeleri (kimlik eşleşirse; canavardaki gibi).
+    const acts = k109Legendary(state, gucKimligi(c), p.actions);
+    return acts === p.actions ? p : { ...p, actions: acts };
+  }
   return null;
 }
 /** Görev KATALOG-F0 (107+): tur başına hak = veri + Faz 2'nin ek hakkı (`legendaryExtra`). */

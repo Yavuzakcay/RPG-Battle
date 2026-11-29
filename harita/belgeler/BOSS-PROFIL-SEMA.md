@@ -22,7 +22,7 @@ savaşçının kopyasını taşır, replay veri dosyasından bağımsızdır.
 | `tetikler[]` | `{ olay, kosul?, etki }` | Genel tetik. Şimdilik: `olay: "yenildi"` (savaş bitince düşman tarafında 0 HP ya da ölü), `etki.esyaVaryant: { esya, varyant }` (eşya görsel varyantı, `data/esya-gorsel-varyant.json`). `kosul` ayrılmış, boş bırakılır | `app/itemVariant.ts` `bossDefeatsIn` (depo anahtarı `varyant:<esya>=<varyant>`; yalnız görünüm, savaşa ve kayda girmez) |
 | `gorsel` | metin | Jeton görseli: `data/boss-gorsel.json` anahtarı (`ana`, `gorseller`, `kadim`, `mucevher` bölümleri; `ortak` izlenir; `olcek` varsa jeton ölçeği) | `bossProfil.ts` `withBossProfil` (kurulumda `avatar`) |
 | `cr` | CR basamağı ("1/2", "17") | Serüven XP'si için elle CR; yoksa tahmin (`app/sheetFoe.ts` `sheetFoeCr`). `data/kagit-dusmanlar.json` kaydındaki `cr` bunu ezer | `app/sheetFoe.ts` `combatantCr`, `kagitCr` |
-| `katalog` | metin | `data/katalog-gucler.json` canavar kaydı bağlantısı. **B aşamasına dek motor okumaz** (şemada geçerli) | — |
+| `katalog` | metin | `data/katalog-gucler.json` canavar kaydı bağlantısı (Görev DUSMAN-KAGIT-2B). Kaydın canavar düzeyindeki güçleri kâğıt bossa gelir: aura ve pasif etkisi, başlangıç etkileri, duyular, kuşatma, binek bağı, bağlı alanlar, Faz 2 eklemeleri ve tur başı çağrısı, Rebirth, Soul Bond, LR temizliği, yakalama sınırı, efsanevi yamalar/eklemeler. Kayıt bulunmalı ve yalnız dost (`yalnizDost`) olmamalı. Kural sürümü 109+ (canavardaki gibi). **Gelmeyenler:** saldırı/yetenek adına bağlı `ekler`, `saveEk`, `hedefSayisi`, `alanBirak`, `yetenekler`, `yetenekEkle` | Kurulumda savaşçıya `katalogId`; okuma `katalog109Data.ts` `gucKimligi` (önce canavar kimliği); kurulum `monsterAbilities.ts` `monsterAbilitySetup` (canavarla aynı geçiş) |
 
 `efsanevi` içindeki `strike` eylemi kâğıtta saldırı adı **vermeden** yazılır: en iyi yakın dövüş silahıyla vurur
 (`attack` adı canavar saldırısı arar; kâğıtta bulunmaz).
@@ -72,5 +72,5 @@ Bu örnekte kayıttaki `"cr": "18"` profildeki `"20"`'yi ezer.
 3. **Jeton:** görsel `assets-ham/boss/` → `scripts/boss-gorsel.mjs` → `data/boss-gorsel.json` anahtarı; profilde `gorsel`.
    Görsel yoksa kâğıdın kendi jetonu kalır.
 4. **Eşya görseli (isteğe bağlı):** `data/esya-gorsel-varyant.json`'da eşyanın varyantı; profilde `tetikler` "yenildi".
-5. **Katalog güçleri:** B aşamasından sonra `katalog` alanı (şimdilik etkisiz).
+5. **Katalog güçleri (isteğe bağlı):** profilde `katalog: "<katalog-gucler.json kaydı>"`. Saldırı adına bağlı parçalar gelmez; gerekirse efsanevi eylem olarak profilde yazılır.
 6. **Denge:** `sim:boss` kâğıt düşman kurmaz (kalan iş); denge şimdilik Game Master kurulumunda elle.
