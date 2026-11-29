@@ -786,6 +786,14 @@ header.brand .brand-tools { display: flex; gap: 8px; flex-wrap: wrap; justify-co
 .wiz-card > h2 { font-family: Cinzel, "Cormorant Garamond", Georgia, serif; color: var(--wz); margin-top: 0; }
 .wiz-side { position: sticky; top: 8px; }
 .wiz-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 16px; }
+/* ARAYUZ-SADE-2: eksik yokken ara adımda Kaydet (Devam'ın solunda); Hızlı kur tek ekranı. */
+.wiz-nav .wiz-save-early { margin-left: auto; }
+.quick-build .quick-card { max-width: 920px; margin: 0 auto; width: 100%; box-sizing: border-box; }
+.quick-top { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin: 8px 0 4px; }
+.quick-top-main { flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px; }
+.quick-sum .stat-tiles { max-width: 360px; }
+.quick-nav { justify-content: flex-end; flex-wrap: wrap; }
+.wiz-summary-step .wiz-fold { margin-top: 10px; }
 .wiz-nav button { min-height: 48px; min-width: 120px; }
 .wizard button.cta { background: var(--wz); border-color: var(--wz); color: #1b1208; }
 .wizard .danger { background: color-mix(in srgb, var(--wz-bad) 22%, var(--panel)); border-color: var(--wz-bad); color: var(--ink); text-align: left; min-height: 44px; }
@@ -837,9 +845,9 @@ header.brand .brand-tools { display: flex; gap: 8px; flex-wrap: wrap; justify-co
 .badge.cls.on { background: var(--wz); border-color: var(--wz); color: #1b1208; }
 .badge.bg.on, .badge.bg.locked { background: var(--wz-good); border-color: var(--wz-good); color: #fff; display: inline-flex; align-items: center; }
 .badge.exp.on { background: var(--party); border-color: var(--party); color: var(--on); }
-.side-sum .stat-tiles, .side-sum .mini-scores { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 6px 0; }
+.side-sum .stat-tiles, .side-sum .mini-scores, .quick-sum .stat-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 6px 0; }
 .side-sum .mini-scores { grid-template-columns: repeat(6, 1fr); }
-.side-sum .stat-tiles span, .side-sum .mini-scores span { display: flex; flex-direction: column; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 4px; }
+.side-sum .stat-tiles span, .side-sum .mini-scores span, .quick-sum .stat-tiles span { display: flex; flex-direction: column; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 4px; }
 .side-sum small { color: var(--mute); }
 .info-tip { display: inline-block; margin-left: 4px; color: var(--mute); cursor: help; font-size: 13px; }
 .wiz-note { margin: 4px 0; }

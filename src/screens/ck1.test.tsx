@@ -54,10 +54,12 @@ describe('CK1 hikâye alanı', () => {
     expect(loadCharacters()[0]).not.toHaveProperty('hikaye');
     expect(savableCharacter({ ...fighter, hikaye: { kisilik: ' ' } })).not.toHaveProperty('hikaye');
   });
-  it('oluşturucu: Hikâye adımı özetten önce, Alignment adımından bağımsız; Notları düzenle ekranı çizilir', () => {
+  // ARAYUZ-SADE-2 (kullanıcı kararı 2026-11-29): Hikâye ayrı adım değil, son adımın katı ("Hikâye (isteğe bağlı)").
+  it('oluşturucu: Hikâye son adımın katı; Notları düzenle ekranı çizilir', () => {
     const { wizard, fighter } = chars();
     const steps = wizardSteps(fighter.sheet);
-    expect(steps.indexOf('story')).toBe(steps.indexOf('summary') - 1);
+    expect(steps).not.toContain('story');
+    expect(steps.at(-1)).toBe('summary');
     expect(wizardSteps(wizard.sheet)).toContain('spells');
     const html = renderToStaticMarkup(createElement(NotesScreen, { character: { ...fighter, hikaye: { kisilik: 'Sakin' } }, onSave: () => {}, onCancel: () => {} }));
     for (const s of ['Kişilik', 'İdealler', 'Bağlar', 'Kusurlar', 'Görünüm', 'Geçmiş hikâyesi', 'Notlar', 'karakter kaldı', 'Sakin']) expect(html).toContain(s);

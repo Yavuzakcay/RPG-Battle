@@ -1,5 +1,5 @@
 {
-  "_aciklama": "Görev SD3: oluşturucuda yeni karakter için önerilen başlangıç donanımı (yalnızca öneri; kayda yazılan alanlar mevcut alanlar: zırh, kalkan, silahlar). Ustalık hakkı sınıf tablosundan, uygun silahlardan ilk sırayla doldurulur. Adlar data/armor.json ve data/weapons.json adlarıdır (test denetler). Sim partileriyle (data/sim-partiler.json) ilişkisi yok. buyuOnceligi: sınıf başına önerilen büyülerin öncelik sırası (cantrip ve seviyeli birlikte; uygun olmayanlar atlanır, eksik kalan sıra dışı uygun büyülerle dolar).",
+  "_aciklama": "Görev SD3: oluşturucuda yeni karakter için önerilen başlangıç donanımı (yalnızca öneri; kayda yazılan alanlar mevcut alanlar: zırh, kalkan, silahlar). Ustalık hakkı sınıf tablosundan, uygun silahlardan ilk sırayla doldurulur. Adlar data/armor.json ve data/weapons.json adlarıdır (test denetler). Sim partileriyle (data/sim-partiler.json) ilişkisi yok. buyuOnceligi: sınıf başına önerilen büyülerin öncelik sırası (cantrip ve seviyeli birlikte; uygun olmayanlar atlanır, eksik kalan sıra dışı uygun büyülerle dolar). ARAYUZ-SADE-2: kultur (soyu isteğe bağlı türde önerilen kültür), stil (Fighting Style önerisi), turFeat (Human Versatile önerisi), modlar.normal.gecmis (sınıfa göre geçmiş önerisi; yalnız normal/APK modu); Fighter kiti kalkanla çelişmesin diye Light crossbow yerine Javelin.",
   "siniflar": {
     "barbarian": {
       "zirh": "Zırhsız",
@@ -37,7 +37,7 @@
       "kalkan": true,
       "silahlar": [
         "Longsword",
-        "Light crossbow"
+        "Javelin"
       ]
     },
     "monk": {
@@ -93,6 +93,32 @@
         "Quarterstaff"
       ]
     }
+  },
+  "kultur": {
+    "_aciklama": "ARAYUZ-SADE-2: soyu isteğe bağlı türde önerilen soy/kültür (tür kimliği → soy kimliği). Yalnız öneri; kültür isteğe bağlı kalır.",
+    "human": "tenhausser"
+  },
+  "stil": {
+    "_aciklama": "ARAYUZ-SADE-2: Fighting Style yuvalarının önerilen feat'leri sırayla (sınıf → feat kimlikleri; Fighting Style kategorisinde olmalı). Champion gibi ikinci yuva alan alt sınıfta sıradaki alınmamış feat önerilir.",
+    "fighter": [
+      "defense",
+      "archery"
+    ],
+    "paladin": [
+      "defense",
+      "great-weapon-fighting"
+    ],
+    "ranger": [
+      "archery",
+      "defense"
+    ]
+  },
+  "turFeat": {
+    "_aciklama": "ARAYUZ-SADE-2: türün ek köken feat'i (Human Versatile) için öneri sırası; geçmişin feat'iyle aynı olan atlanır. Seçim isteyen feat (Magic Initiate, Skilled) listede yok.",
+    "sira": [
+      "alert",
+      "savage-attacker"
+    ]
   },
   "adlar": [
     "Aylin",
@@ -279,5 +305,21 @@
       "Revivify",
       "Wind Wall"
     ]
+  },
+  "modlar": {
+    "_aciklama": "ARAYUZ-SADE-2 (kullanıcı kararı 2026-11-29): moda göre öneri kuralları. normal: normal/APK modu (Karakterlerim). Serüven modu ileride kıta hikâyesine göre kendi kuralını (seruven) ekleyecek.",
+    "normal": {
+      "gecmis": {
+        "_aciklama": "Sınıfın ana yeteneklerini (data/cok-sinif.json anaYetenek) en çok içeren aday geçmiş; eşitlikte önce Magic Initiate listesi sınıfın kendisi olan, sonra üç yeteneğin sınıf öncelik sırası toplamı en küçük olan, sonra aday sırası. Hiçbiri ana yetenek içermiyorsa varsayılan.",
+        "kural": "anaYetenek",
+        "adaylar": [
+          "acolyte",
+          "criminal",
+          "sage",
+          "soldier"
+        ],
+        "varsayilan": "soldier"
+      }
+    }
   }
 }

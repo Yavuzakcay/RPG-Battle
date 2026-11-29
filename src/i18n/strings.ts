@@ -284,7 +284,10 @@ const tr = {
         quickened: 'Hızlandırılmış Büyü', seeking: 'Arayan Büyü', subtle: 'Sessiz Büyü', transmuted: 'Dönüştürülmüş Büyü', twinned: 'İkiz Büyü' } as Record<string, string>,
       stepCrash: 'Bu adımda bir sorun oluştu, Geri\'ye bas.',
       steps: { character: 'Karakter', scores: 'Puanlar', skills: 'Beceriler', progress: 'İlerleme', equipment: 'Donanım',
-        spells: 'Büyüler', story: 'Hikâye', summary: 'Özet', alignment: 'Alignment' } as Record<string, string>,
+        spells: 'Büyüler', story: 'Hikâye', summary: 'Özet ve kaydet', alignment: 'Alignment' } as Record<string, string>,
+      // ARAYUZ-SADE-2: Hızlı kur, son adımın katları, çoklu sınıf katı.
+      quickTitle: 'Hızlı kur', quickIntro: 'Adını, türünü ve sınıfını seç; gerisi önerilerle hazır (1. seviye). Kaydettikten sonra da düzenleyebilirsin.',
+      quickDetail: 'Ayrıntılı düzenle', storyFold: 'Hikâye (isteğe bağlı)', storyMore: 'Daha fazla alan', mcFold: 'Çoklu sınıf (Gelişmiş)',
       stepOf: (n: number, total: number, label: string) => `${n} / ${total} · ${label}`,
       back: 'Geri', next: 'Devam', save: 'Kaydet', missing: (n: number) => `${n} eksik`, missingTitle: 'Eksikler', noMissing: 'Eksik yok',
       goTo: (step: string) => `${step} adımına git`,
@@ -342,7 +345,7 @@ const tr = {
       raceBonusNote: 'Yetenek puanı bonusu türden değil, geçmişten gelir.',
       // Kuyruk AS1a: alt soy buff/debuff açıklamaları (yalnızca metin; etkisi henüz oyunda çalışmıyor).
       lineageBuff: 'Artı', lineageDebuff: 'Eksi', lineageStatus: { calisir: 'çalışır', kismi: 'kısmi', planli: 'planlı' } as Record<string, string>, lineageNotYet: 'Bu etkiler henüz oyunda çalışmıyor (planlı); şimdilik yalnızca açıklama.',
-      lineageOptionalHint: 'Alt soy seçilmedi: seçene dek alt soy etkisi yok.',
+      lineageOptionalHint: 'İsteğe bağlı: kültür seçilmedi; seçene dek kültür etkisi yok.',
       lineageAbility: 'Soy büyülerinin yeteneği',
       lineageAbilityAuto: 'Otomatik (eski kural)',
       exileRequired: 'Sur Dışı için Sürgün kültürünü seç.', skinTitle: 'Ten tonu', exileTitle: 'Sürgün', exileHelp: 'Sur Dışı olarak hangi kültürden sürüldüğünü seç: yalnız görünümü belirler, yetenek ve kusurlar Sur Dışı\'nınki kalır.', skinHelp: 'Ten tonu kültürden gelir; Sur Dışı seçeneğinde sürgün kültürünün tonu geçerli, yoksa üç ton.',
