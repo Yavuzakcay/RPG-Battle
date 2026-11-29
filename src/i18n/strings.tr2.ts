@@ -1034,7 +1034,7 @@ export const TR_EXTRA = {
     species: 'Tür', background: 'Geçmiş', condition: 'Durum', original: 'Özgün', houseRule: 'Ev kuralı', story: 'Hikâye',
     women: 'yalnız kadın', men: 'yalnız erkek', lineageOf: (r: string) => `${r} alt soyu`, awakening: (lvl: number) => `Celestial Göksel Uyanış · ${lvl}. seviyeden`, awakeningSec: (lvl: number) => `Göksel Uyanış (${lvl}. seviyeden)`,
     /** DUNGEONDEX-CILA K1: canavar türü etiketi arayüz dilinde (kimlik `data/canavar-turleri.json` değeri; canavar adı İngilizce kalır). */
-    creatureType: { aberration: 'Sapkın', beast: 'Hayvan', celestial: 'Göksel', construct: 'Yapay', dragon: 'Ejderha', elemental: 'Elemental', fey: 'Peri', fiend: 'İblis', giant: 'Dev', humanoid: 'İnsansı', monstrosity: 'Canavar', ooze: 'Balçık', plant: 'Bitki', undead: 'Ölümsüz' } as Record<string, string>,
+    creatureType: { aberration: 'Kozmoz Garibesi', beast: 'Hayvan', celestial: 'Göksel', construct: 'Yapay', dragon: 'Ejderha', elemental: 'Elemental', fey: 'Peri', fiend: 'İblis', giant: 'Dev', humanoid: 'İnsansı', monstrosity: 'Canavarımsı', ooze: 'Balçık', plant: 'Bitki', undead: 'Ölümsüz' } as Record<string, string>,
     spellsOf: (c: string) => `${c} büyüleri`, subclassesOf: (c: string) => `${c} alt sınıfları`, immuneTo: (c: string) => `Bağışık: ${c}`,
     levelShort: (n: number) => `${n}. sv`, fromLevel: (n: number) => `${n}. seviyeden`,
     /** Görev DX-S: Sınıflar kategorisi. */

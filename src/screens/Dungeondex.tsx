@@ -137,7 +137,7 @@ export function Dungeondex(props: { onBack: () => void; /** Testler: hazır ek v
               {found.slice(0, visible).map((e) => (
                 <li key={e.id}>
                   <button type="button" className={`dex-row${e.id === view.id ? ' on' : ''}`} onClick={() => openEntry(e.id)}>
-                    <strong>{e.name}</strong>{e.alt && <em>{e.alt}</em>}<span>{e.header}</span>
+                    <strong>{e.name}</strong>{e.alt && <em>{e.alt}</em>}<span>{keepStats(e.header)}</span>
                   </button>
                 </li>
               ))}
@@ -281,6 +281,14 @@ function Filters(props: { filters: ReturnType<typeof dexFilters>; sel: Record<st
   );
 }
 
+/**
+ * DEX-TUR-AD: dar ekranda uzun tür adıyla ("Dev Kozmoz Garibesi · CR 35") satır "CR" ile değeri arasından kırılmasın; CR/AC ile
+ * değeri ve sayı ile "HP" bölünmez boşlukla bağlanır (yalnız çizim; katalog metni ve kimlik aynı).
+ */
+const keepStats = (s: string): string => s.replace(/\b(CR|AC) (?=\S)/g, '$1\u00a0').replace(/(\d) HP\b/g, '$1\u00a0HP');
+const keepStatsText = (d: DexText | undefined): DexText | undefined =>
+  d && { ...(d.tr ? { tr: keepStats(d.tr) } : {}), ...(d.en ? { en: keepStats(d.en) } : {}), ...(d.ui ? { ui: keepStats(d.ui) } : {}) };
+
 function Text(props: { d: DexText | undefined; className?: string }) {
   const lang = useLang();
   const s = shownText(props.d, lang);
@@ -313,9 +321,9 @@ function Card(props: { entry: DexEntry; onLink: (l: DexLink) => void }) {
     <article className="dex-card" data-testid="dex-card" aria-label={e.name}>
       <h2>{e.name}<GlyphBadges list={e.glif} /></h2>
       {e.alt && <p className="dex-alt">{e.alt}</p>}
-      <p className="dex-header">{e.header}</p>
+      <p className="dex-header">{keepStats(e.header)}</p>
       {e.tags.length > 0 && <p className="dex-tags">{e.tags.map((x) => <span key={x} className="dex-tag">{x}</span>)}</p>}
-      <Text d={e.summary} className="dex-summary" />
+      <Text d={keepStatsText(e.summary)} className="dex-summary" />
       {e.desc ? <Text d={e.desc} className="dex-desc" /> : e.sections.length === 0 && <p className="mute dex-desc">{L.noDesc}</p>}
       <Text d={e.extra} className="dex-extra" />
       {e.facts.length > 0 && (
