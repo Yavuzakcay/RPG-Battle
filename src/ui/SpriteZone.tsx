@@ -257,9 +257,12 @@ const stripId = (name: string) => name.replace(/[^a-zA-Z0-9]/g, '');
  * Görev YUZEY-GECIS-SERITLERI: `ayna: 'y'` şeritte desen iki periyot boyu (üstte görsel, altta dikey aynası: üst↔alt kenarı
  * kesintisiz olmayan şeridin sarma dikişi görünmez; dokuların `ayna: "y"` döşemesiyle aynı yöntem); simetrik şeritlerin
  * maskesi (`-ss`) iki yanda daha geniş `seritSonumSimetrik` sönümüyle (karışık şerit iki yüze yumuşak biner).
+ * Görev YUZEY-GECIS-IKI-YUZ: yüz maskesi (`-sf`): bandın yalnız sol (kendi) yarısı; dışta `seritYuzSonum`, ortada
+ * `seritYuzGecis` payıyla karşı yüze çapraz sönüm (iki yüzün toplamı ortada ≈ 1).
  */
 function StripDefs({ uid, strips, hexW, base }: { uid: string; strips: Array<{ name: string; mirror: Ayna }>; hexW: number; base: string }) {
   const w = hexW * SURFACE_BLEND.seritBoy, h = w * SURFACE_BLEND.seritOran, f = SURFACE_BLEND.seritSonum, fs = SURFACE_BLEND.seritSonumSimetrik;
+  const ff = SURFACE_BLEND.seritYuzSonum, fg = SURFACE_BLEND.seritYuzGecis;
   const stops = (k: number) => [<stop key="a" offset={0} stopColor="#000" />, <stop key="b" offset={k} stopColor="#fff" />, <stop key="c" offset={1 - k} stopColor="#fff" />, <stop key="d" offset={1} stopColor="#000" />];
   const mask = (id: string, sx: string) => (
     <mask id={id} maskContentUnits="objectBoundingBox">
@@ -280,9 +283,13 @@ function StripDefs({ uid, strips, hexW, base }: { uid: string; strips: Array<{ n
       })}
       <linearGradient id={`${uid}-sx`} x1={0} y1={0} x2={1} y2={0}>{stops(f)}</linearGradient>
       <linearGradient id={`${uid}-sxs`} x1={0} y1={0} x2={1} y2={0}>{stops(fs)}</linearGradient>
+      <linearGradient id={`${uid}-sxf`} x1={0} y1={0} x2={1} y2={0}>
+        <stop offset={0} stopColor="#000" /><stop offset={ff} stopColor="#fff" /><stop offset={0.5 - fg} stopColor="#fff" /><stop offset={0.5 + fg} stopColor="#000" />
+      </linearGradient>
       <linearGradient id={`${uid}-sy`} x1={0} y1={0} x2={0} y2={1}>{stops(f)}</linearGradient>
       {mask(`${uid}-sm`, `${uid}-sx`)}
       {mask(`${uid}-ss`, `${uid}-sxs`)}
+      {mask(`${uid}-sf`, `${uid}-sxf`)}
     </defs>
   );
 }
@@ -375,13 +382,18 @@ export function SurfaceLayer({ items, visible, animate, hexW, base, hexPoints, h
     // Özel geçiş şeritleri: her ortak kenar bir kez (üstteki türün `over` kenarından). YUZEY-HEX-2: dikey şerit (sol = çiftin
     // ilk türü, sağ = ikincisi), boyu kenar boyunca döşenir. YUZEY-GECIS-SERITLERI: yerel x ekseni kenarın sahibinden komşuya
     // döner; sahip çiftin ikinci türüyse şerit yatay çevrilir (`flip`: sol yüz yine ilk türün altıgeninde); simetrik şerit çevrilmez.
+    // YUZEY-GECIS-IKI-YUZ: iki yüzlü çiftte kenar başına iki şerit: sahibin yüzü (çevrilmez) ve komşunun yüzü (çevrilir; görselin
+    // sol kenarı yine kendi altıgeninin iç tarafında), ikisi de yüz maskesiyle (`face`) bandın kendi yarısında.
     const strips = groundOut.flatMap((g) => g.edges.over.flatMap((e) => {
       const s = transitionStrip(g.kind, e.nbKind);
       if (!s) return [];
       const mx = (e.a[0] + e.b[0]) / 2, my = (e.a[1] + e.b[1]) / 2;
       const from = hexCenter(e.own), to = hexCenter(e.nb);
       const ang = (Math.atan2(to.y - from.y, to.x - from.x) * 180) / Math.PI;
-      return [{ key: `${keyOf(e.own)}>${keyOf(e.nb)}`, name: s.name, flip: s.flip, mirror: s.mirror, symmetric: s.symmetric, mx, my, ang, len: Math.hypot(e.b[0] - e.a[0], e.b[1] - e.a[1]), hexes: [e.own, e.nb] }];
+      const base = { mirror: s.mirror, symmetric: s.symmetric, mx, my, ang, len: Math.hypot(e.b[0] - e.a[0], e.b[1] - e.a[1]), hexes: [e.own, e.nb] };
+      const k = `${keyOf(e.own)}>${keyOf(e.nb)}`;
+      if (s.faces) return [{ ...base, key: `${k}:a`, name: s.faces.own, flip: false, face: true }, { ...base, key: `${k}:b`, name: s.faces.nb, flip: true, face: true }];
+      return [{ ...base, key: k, name: s.name, flip: s.flip, face: false }];
     }));
     const gas = [...group(byLayer('gaz'))].sort((a, b) => priorityOf(b[0]) - priorityOf(a[0])).map(([k, g]) => {
       const outer = g.hexes.flatMap((h) => hexEdges(h, geo).filter((x) => !x.n || !g.keys.has(keyOf(x.n))).map((x) => ({ a: x.a, b: x.b, own: h, nb: x.n })));
@@ -461,8 +473,8 @@ export function SurfaceLayer({ items, visible, animate, hexW, base, hexPoints, h
               {plan.strips.filter((s) => s.hexes.some(vis)).map((s) => {
                 const w = hexW * SURFACE_BLEND.seritBoy, h = s.len * SURFACE_BLEND.seritEn;
                 return (
-                  <g key={s.key} transform={`translate(${s.mx.toFixed(1)} ${s.my.toFixed(1)}) rotate(${s.ang.toFixed(1)})${s.flip ? ' scale(-1 1)' : ''}`} data-strip={s.name}>
-                    <rect x={-w / 2} y={-h / 2} width={w} height={h} fill={`url(#${uid}-s-${stripId(s.name)})`} mask={`url(#${uid}-${s.symmetric ? 'ss' : 'sm'})`} />
+                  <g key={s.key} transform={`translate(${s.mx.toFixed(1)} ${s.my.toFixed(1)}) rotate(${s.ang.toFixed(1)})${s.flip ? ' scale(-1 1)' : ''}`} data-strip={s.name} data-face={s.face ? (s.flip ? 'nb' : 'own') : undefined}>
+                    <rect x={-w / 2} y={-h / 2} width={w} height={h} fill={`url(#${uid}-s-${stripId(s.name)})`} mask={`url(#${uid}-${s.face ? 'sf' : s.symmetric ? 'ss' : 'sm'})`} />
                   </g>
                 );
               })}

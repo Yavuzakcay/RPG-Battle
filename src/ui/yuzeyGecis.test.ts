@@ -3,20 +3,22 @@
  * `seritsiz`). Tablo altı zemin türünün 15 çiftini tam bir kez kapsar; yönlü şerit ters sırada komşulukta yatay çevrilir,
  * simetrik şerit (su-yağ, su-gres) çevrilmez ve geniş sönüm maskesiyle çizilir; dosyası olmayan çift genel maskeye düşer;
  * doku listesindeki (`data/sprite-mevcut.json` `doku`) her şerit diskte var (yalnız dosya adları listelenir).
+ * Görev YUZEY-GECIS-IKI-YUZ: iki yüzlü çift (`yuzler`) tek çift sayılır; şerit dosyası birden çok çiftte/yüzde paylaşılabilir;
+ * her yüz kendi türünün şeridini alır, biri eksikse çift genel maskeye düşer (çizim testi `yuzeyGecisIkiYuz.test.tsx`).
  */
 import { describe, expect, it } from 'vitest';
-import { renderToStaticMarkup } from 'react-dom/server';
-import { createElement } from 'react';
 import gorunum from '../../data/yuzey-gorunum.json';
 import mevcut from '../../data/sprite-mevcut.json';
-import { SURFACE_BLEND, surfaceLayerOf, transitionStrip, zoneLook } from './sprites';
-import { SurfaceLayer } from './SpriteZone';
-import type { Offset } from '../rules/hex';
+import { SURFACE_BLEND, stripFiles, surfaceLayerOf, transitionStrip, type StripDef } from './sprites';
 
 const GROUND = Object.keys((gorunum as { tur: Record<string, unknown> }).tur).filter((k) => surfaceLayerOf(k) === 'zemin');
 const DISK = new Set(Object.keys(import.meta.glob('../../public/sprites/doku/*.webp')).map((p) => `doku/${p.split('/').pop()!.replace(/\.webp$/, '')}`));
 const HAVE_DOKU = new Set((mevcut as { doku?: string[] }).doku ?? []);
 const file = (d: unknown) => (typeof d === 'string' ? d : (d as { dosya: string }).dosya);
+const facesOf = (d: StripDef) => (typeof d !== 'string' && 'yuzler' in d ? d.yuzler : null);
+const symOf = (d: StripDef) => typeof d !== 'string' && 'simetrik' in d && !!d.simetrik;
+const FACED = Object.entries(SURFACE_BLEND.seritler).filter(([, d]) => facesOf(d));
+const PLAIN = Object.entries(SURFACE_BLEND.seritler).filter(([, d]) => !facesOf(d));
 const pairKey = (k: string) => k.split('|').sort().join('|');
 
 describe('YUZEY-GECIS-SERITLERI: çift tablosu', () => {
@@ -27,10 +29,21 @@ describe('YUZEY-GECIS-SERITLERI: çift tablosu', () => {
     expect(new Set(keys).size).toBe(keys.length);
     expect(keys.length).toBe((GROUND.length * (GROUND.length - 1)) / 2);
     for (const k of all) for (const t of k.split('|')) expect(GROUND).toContain(t);
-    for (const [k, d] of Object.entries(SURFACE_BLEND.seritler)) expect(file(d)).toBe(`doku/gecis-${k.replace('|', '-')}`);
-    // Yönlü çiftler kullanıcı tablosundaki yönle; simetrik yalnız su-yağ ve su-gres; şeritsizler bilerek.
+    // Tek yüzlü şeridin adı çiftin yönüyle; iki yüzlü çiftte yüz anahtarları tam çiftin iki türü, dosyalar `doku/gecis-<a>-<b>`
+    // (paylaşılabilir: aynı dosya başka çiftte/yüzde de olabilir).
+    for (const [k, d] of PLAIN) expect(file(d)).toBe(`doku/gecis-${k.replace('|', '-')}`);
+    for (const [k, d] of FACED) {
+      expect(Object.keys(facesOf(d)!).sort()).toEqual(k.split('|').sort());
+      for (const f of stripFiles(d)) expect(f).toMatch(/^doku\/gecis-[a-z]+-[a-z]+$/);
+    }
+    // Yönlü çiftler kullanıcı tablosundaki yönle; iki yüzlü yalnız su-yağ ve su-gres (simetrik kalmadı); şeritsizler bilerek.
     expect(Object.keys(SURFACE_BLEND.seritler).sort()).toEqual(['buz|ag', 'buz|alev', 'buz|gres', 'buz|yag', 'su|alev', 'su|buz', 'su|gres', 'su|yag', 'yag|gres']);
-    expect(Object.entries(SURFACE_BLEND.seritler).filter(([, d]) => typeof d !== 'string' && d.simetrik).map(([k]) => k).sort()).toEqual(['su|gres', 'su|yag']);
+    expect(FACED.map(([k]) => k).sort()).toEqual(['su|gres', 'su|yag']);
+    expect(Object.fromEntries(FACED.map(([k, d]) => [k, facesOf(d)]))).toEqual({
+      'su|yag': { su: 'doku/gecis-su-yag', yag: 'doku/gecis-yag-su' },
+      'su|gres': { su: 'doku/gecis-su-gres', gres: 'doku/gecis-su-yag' },
+    });
+    expect(Object.entries(SURFACE_BLEND.seritler).filter(([, d]) => symOf(d)).map(([k]) => k)).toEqual([]);
     expect([...SURFACE_BLEND.seritsiz].sort()).toEqual(['alev|ag', 'alev|gres', 'alev|yag', 'gres|ag', 'su|ag', 'yag|ag']);
   });
 
@@ -40,7 +53,7 @@ describe('YUZEY-GECIS-SERITLERI: çift tablosu', () => {
     for (const [k, d] of Object.entries(SURFACE_BLEND.seritler)) {
       const [a, b] = k.split('|') as [string, string];
       const s = transitionStrip(a, b);
-      if (HAVE_DOKU.has(file(d))) expect(s?.name).toBe(file(d));
+      if (stripFiles(d).every((f) => HAVE_DOKU.has(f))) expect(s?.name).toBe(facesOf(d)?.[a] ?? file(d));
       else expect(s).toBeNull();
       expect(transitionStrip(a, b, new Set(), new Set())).toBeNull();
     }
@@ -52,32 +65,35 @@ describe('YUZEY-GECIS-SERITLERI: çift tablosu', () => {
   });
 
   it('yönlü şerit: sahibi sol türse çevrilmez, sağ türse yatay çevrilir; simetrik şerit hiç çevrilmez; hepsi dikey aynalı', () => {
-    const all = new Set(Object.values(SURFACE_BLEND.seritler).map(file));
-    for (const [k, d] of Object.entries(SURFACE_BLEND.seritler)) {
+    const all = new Set(Object.values(SURFACE_BLEND.seritler).flatMap(stripFiles));
+    for (const [k, d] of PLAIN) {
       const [a, b] = k.split('|') as [string, string];
-      const sym = typeof d !== 'string' && !!d.simetrik;
+      const sym = symOf(d);
       expect(transitionStrip(a, b, new Set(), all)).toEqual({ name: file(d), first: a, flip: false, mirror: 'y', symmetric: sym });
       expect(transitionStrip(b, a, new Set(), all)).toEqual({ name: file(d), first: a, flip: !sym, mirror: 'y', symmetric: sym });
     }
   });
-});
 
-// Basit altıgen geometrisi (yuzeyGorunum.test.tsx ile aynı).
-const W = 40;
-const center = (h: Offset) => ({ x: h.col * W * 0.75, y: h.row * W * 0.866 + (h.col % 2 ? W * 0.433 : 0) });
-const pts = (h: Offset, scale = 1) => {
-  const c = center(h);
-  return Array.from({ length: 6 }, (_, i) => { const a = (Math.PI / 3) * i; return `${(c.x + Math.cos(a) * (W / 2) * scale).toFixed(1)},${(c.y + Math.sin(a) * (W / 2) * scale).toFixed(1)}`; }).join(' ');
-};
-const SURF: Record<string, string> = { su: 'water', yag: 'oil' };
+  it('iki yüzlü çift: her altıgen kendi türünün yüzünü alır, çevrilmez; bir yüzün dosyası yoksa genel maske (null)', () => {
+    const all = new Set(Object.values(SURFACE_BLEND.seritler).flatMap(stripFiles));
+    for (const [k, d] of FACED) {
+      const f = facesOf(d)!;
+      const [a, b] = k.split('|') as [string, string];
+      expect(transitionStrip(a, b, new Set(), all)).toEqual({ name: f[a], first: a, flip: false, mirror: 'y', symmetric: false, faces: { own: f[a], nb: f[b] } });
+      expect(transitionStrip(b, a, new Set(), all)).toEqual({ name: f[b], first: b, flip: false, mirror: 'y', symmetric: false, faces: { own: f[b], nb: f[a] } });
+      for (const miss of new Set(Object.values(f))) {
+        const part = new Set([...all].filter((n) => n !== miss));
+        expect(transitionStrip(a, b, new Set(), part)).toBeNull();
+        expect(transitionStrip(b, a, new Set(), part)).toBeNull();
+      }
+    }
+    // Paylaşım: gecis-su-yag hem su|yağ'ın su yüzü hem su|gres'in gres yüzü.
+    expect(transitionStrip('su', 'yag', new Set(), all)?.faces?.own).toBe('doku/gecis-su-yag');
+    expect(transitionStrip('gres', 'su', new Set(), all)?.faces?.own).toBe('doku/gecis-su-yag');
+    expect(transitionStrip('su', 'gres', new Set(), all)?.faces).toEqual({ own: 'doku/gecis-su-gres', nb: 'doku/gecis-su-yag' });
+  });
 
-describe('YUZEY-GECIS-SERITLERI: simetrik şerit çizimi', () => {
-  it.runIf(HAVE_DOKU.has('doku/gecis-su-yag'))('su-yağ: çevrilmez, geniş sönüm maskesi (-ss)', () => {
-    const w = [{ col: 0, row: 0 }], o = [{ col: 1, row: 0 }];
-    const look = (k: string, hs: Offset[]) => zoneLook({ spellId: `surface:${SURF[k]}`, surface: SURF[k] as 'water' }, hs)!;
-    const html = renderToStaticMarkup(createElement(SurfaceLayer, { items: [{ id: 'w', look: look('su', w), hexes: w }, { id: 'o', look: look('yag', o), hexes: o }], animate: true, hexW: W, base: '/', hexPoints: pts, hexCenter: center }));
-    expect(html).toContain('href="/sprites/doku/gecis-su-yag.webp"');
-    expect(html).not.toContain('scale(-1 1)');
-    expect(html.match(/<rect [^>]*mask="url\(#[^)]*-ss\)"/g)).toHaveLength(1);
+  it('iki yüzlü çiftlerin yüz dosyaları: diskteyse doku listesinde (yoksa çizilmez); eksikler listede de yok', () => {
+    for (const [, d] of FACED) for (const f of stripFiles(d)) expect(HAVE_DOKU.has(f)).toBe(DISK.has(f));
   });
 });

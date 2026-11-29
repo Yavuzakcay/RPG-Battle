@@ -2,6 +2,19 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## YUZEY-GECIS-IKI-YUZ: iki yüzlü geçiş şeridi (2026-11-29; yalnız görünüm, kural/kayıt sürümü ve motor değişmedi)
+
+- **Şema:** `gecis.seritler` değerinde `yuzler: { <tür>: <şerit> }` (`dosya`/`simetrik` yerine). Çift yine tek anahtar, 15 çiftin her biri
+  bir kez (test); aynı şerit dosyası birden çok çiftte ya da yüzde kullanılabilir (`stripFiles`). Eski yönlü ve `simetrik` biçimleri aynen çalışır.
+- **Çizim:** kenar başına iki şerit: sahibin yüzü (çevrilmez) ve komşunun yüzü (`scale(-1 1)`); her yüz bandın kendi altıgen yarısında,
+  görselin sol yarısı (sol kenarı kendi altıgeninin iç tarafında), maske `-sf`: dışta `seritYuzSonum` 0,2, ortada `seritYuzGecis` 0,1 payıyla
+  karşı yüze çapraz sönüm (bant eninin katı; `data/yuzey-gorunum.json`). Yüzlerden birinin dosyası doku listesinde yoksa çift genel maskeye düşer.
+- **İlk uygulama:** su|yağ (su: `gecis-su-yag`, yağ: `gecis-yag-su`), su|gres (su: `gecis-su-gres`, gres: `gecis-su-yag`, yeniden kullanım).
+  Diğer 13 çift aynen. Geri dönüş: su|gres satırını `{ "dosya": "doku/gecis-su-gres", "ayna": "y", "simetrik": true }` yapmak yeter.
+- **Durum:** üç dosya (`gecis-su-yag`, `gecis-yag-su`, `gecis-su-gres`) bu oturumda depoda yoktu (hiçbir dalda); gelince `public/sprites/doku/`'ya
+  konup `npm run sprite-ice` (doku listesi) yeniden yazılmalı. O zamana dek iki çift genel maskeyle çizilir. Renk uyumu gerçek dosyayla bakılacak.
+- **Önizleme:** `/onizleme-yuzey.html?kip=gecis` su|yağ, yağ|su, su|gres, gres|su; eski dört komşuluk `?kip=gecis-dort`.
+
 ## YUZEY-GECIS-SERITLERI: yüzey geçiş şeritleri çift tablosu (2026-11-29; yalnız görünüm, kural/kayıt sürümü ve motor değişmedi)
 
 - **Mevcut mekanizma (rapor):** `gecis-su-buz` `npm run sprite-ice -- --doku` (`scripts/doku-kesim.mjs`) ile `assets-ham/sprite/doku/` kaynağından

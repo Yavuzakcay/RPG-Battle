@@ -3,8 +3,9 @@
  * build girdisi değil). Gerçek `SurfaceLayer` + `zoneLook` + savaş ızgarası geometrisiyle:
  * - varsayılan: 13×9 vitrinde su, buz, yağ, gres, alev, ağ (iç altıgenleri ve su↔buz sınırıyla), warning ve sis (ekran görüntüsü);
  * - `?harita=48x28`: başarım düzeni (her türden lekeler, haritanın ≈%45'i); `?anim=0` statik;
- * - `?kip=gecis` (Görev YUZEY-GECIS-SERITLERI): geçiş şeritleri, dört komşuluk yan yana (su|buz, su|yağ üstte; buz|gres,
- *   yağ|gres altta); şerit dosyası yoksa o sınır genel maskeyle çizilir.
+ * - `?kip=gecis` (Görev YUZEY-GECIS-SERITLERI, YUZEY-GECIS-IKI-YUZ): iki yüzlü çiftler iki yönde (üstte su|yağ ve yağ|su, altta
+ *   su|gres ve gres|su: A solda/B sağda ve tersi); `?kip=gecis-dort`: eski dört komşuluk (su|buz, su|yağ; buz|gres, yağ|gres);
+ *   şerit dosyası yoksa o sınır genel maskeyle çizilir.
  * Ölçüm betiği `node scripts/yuzey-olcum.mjs` (kare süresi, görünen öğe sayısı).
  */
 import { useLayoutEffect, useState } from 'react';
@@ -44,6 +45,17 @@ function showcase(): Array<{ k: Kind; hexes: Offset[] }> {
     { k: 'web', hexes: box(8, 10, 5, 7) },
     { k: 'warning', hexes: box(11, 11, 2, 5) },
     { k: 'fog', hexes: [{ col: 6, row: 0 }, { col: 7, row: 0 }] },
+  ];
+}
+
+/** Görev YUZEY-GECIS-IKI-YUZ: su|yağ ve su|gres iki yönde (A solda / B sağda, sonra tersi). */
+function faceTransitions(): Array<{ k: Kind; hexes: Offset[] }> {
+  const box = (c0: number, c1: number, r0: number, r1: number) => allHexes(size).filter((h) => h.col >= c0 && h.col <= c1 && h.row >= r0 && h.row <= r1);
+  return [
+    { k: 'water', hexes: box(1, 2, 1, 3) }, { k: 'oil', hexes: box(3, 4, 1, 3) },
+    { k: 'oil', hexes: box(7, 8, 1, 3) }, { k: 'water', hexes: box(9, 10, 1, 3) },
+    { k: 'water', hexes: box(1, 2, 5, 7) }, { k: 'grease', hexes: box(3, 4, 5, 7) },
+    { k: 'grease', hexes: box(7, 8, 5, 7) }, { k: 'water', hexes: box(9, 10, 5, 7) },
   ];
 }
 
@@ -90,7 +102,8 @@ function Page() {
   const [step, setStep] = useState(0);
   W_.__yuzeyDegistir = () => { W_.__t1 = performance.now(); setStep((n) => n + 1); };
   const world = worldOf(size);
-  const layout = q.get('kip') === 'gecis' ? transitions() : !q.get('harita') ? showcase() : perfLayout();
+  const kip = q.get('kip');
+  const layout = kip === 'gecis' ? faceTransitions() : kip === 'gecis-dort' ? transitions() : !q.get('harita') ? showcase() : perfLayout();
   const fireAt = layout.findIndex((z) => z.k === 'fire');
   if (step > 0 && fireAt >= 0) {
     const z = layout[fireAt]!;
