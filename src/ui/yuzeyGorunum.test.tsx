@@ -169,19 +169,22 @@ describe('YZ1 / YUZEY-HEX-1 yüzey görünümü', () => {
     expect(render([{ id: 'w', look: withSprite, hexes: hs }])).toContain('href="/sprites/yuzey-warning-1.webp"');
   });
 
-  it('geçiş şeridi: yalnız su↔buz (doku listesinden, iki yönde, sol su); alevle şerit yok; çizimde dikey şerit deseni + sönüm maskesi', () => {
+  it('geçiş şeridi (YUZEY-GECIS-SERITLERI): doku listesinden, iki yönde, sol su; ters sırada çevrilir; şeritsiz çiftler genel maske; çizimde dikey aynalı şerit deseni + sönüm maskesi', () => {
     expect(transitionStrip('su', 'buz', new Set(), new Set())).toBeNull();
-    expect(transitionStrip('buz', 'su', new Set(), new Set(['doku/gecis-su-buz']))).toEqual({ name: 'doku/gecis-su-buz', first: 'su' });
+    // Kenarın sahibi buz (çiftin ikinci türü): şerit yatay çevrilir; dikey ayna döşeme.
+    expect(transitionStrip('buz', 'su', new Set(), new Set(['doku/gecis-su-buz']))).toEqual({ name: 'doku/gecis-su-buz', first: 'su', flip: true, mirror: 'y', symmetric: false });
+    expect(transitionStrip('su', 'buz', new Set(), new Set(['doku/gecis-su-buz']))).toMatchObject({ first: 'su', flip: false });
     expect(transitionStrip('alev', 'gres')).toBeNull();
     expect(transitionStrip('yag', 'alev')).toBeNull();
-    expect(Object.keys(SURFACE_BLEND.seritler)).toEqual(['su|buz']);
     const w = hexes(1), i = [{ col: 1, row: 0 }];
     const html = render([{ id: 'w', look: water(w), hexes: w }, { id: 'i', look: zoneLook({ spellId: 'surface:ice', surface: 'ice' }, i)!, hexes: i }]);
     expect(html).toContain('href="/sprites/doku/gecis-su-buz.webp"');
     expect(html.match(/<rect [^>]*mask="url\(#[^)]*-sm\)"/g)).toHaveLength(1); // ortak kenar bir kez
-    // Şeridin x ekseni su altıgeninden buzunkine döner.
-    const ang = (Math.atan2(center(i[0]!).y - center(w[0]!).y, center(i[0]!).x - center(w[0]!).x) * 180) / Math.PI;
-    expect(html).toContain(`rotate(${ang.toFixed(1)})`);
+    // Dikey ayna: desen iki periyot, ikinci görsel ters (matrix 1 0 0 -1).
+    expect(html).toContain('matrix(1 0 0 -1 0 ');
+    // Şeridin x ekseni kenarın sahibinden (öncelik: buz) komşuya döner, sahip ikinci tür olduğundan yatay çevrilir: sol yüz yine suda.
+    const ang = (Math.atan2(center(w[0]!).y - center(i[0]!).y, center(w[0]!).x - center(i[0]!).x) * 180) / Math.PI;
+    expect(html).toContain(`rotate(${ang.toFixed(1)}) scale(-1 1)`);
   });
 
   it('animasyon: alev üst katmanları titrer (YUZEY-HEX-2: kare döngüsü yerine), su nabız; hareketi azalt/Efekt animasyonu kapalıyken statik', () => {

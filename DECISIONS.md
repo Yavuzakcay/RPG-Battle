@@ -2,6 +2,36 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## YUZEY-GECIS-SERITLERI: yüzey geçiş şeritleri çift tablosu (2026-11-29; yalnız görünüm, kural/kayıt sürümü ve motor değişmedi)
+
+- **Mevcut mekanizma (rapor):** `gecis-su-buz` `npm run sprite-ice -- --doku` (`scripts/doku-kesim.mjs`) ile `assets-ham/sprite/doku/` kaynağından
+  512×1024 webp (`public/sprites/doku/`), liste `data/sprite-mevcut.json` `doku` (diskten); çift eşlemesi `data/yuzey-gorunum.json` `gecis.seritler`
+  (`data/sprite-esleme.json`'da değil); çizim `SurfaceLayer` (`src/ui/SpriteZone.tsx`): üstteki türün her `over` kenarına bir şerit, dikey şerit
+  kenarın ortasında döndürülür, `seritBoy` × (kenar × `seritEn`), `seritOran` periyotla döşenir, `-sm` sönüm maskesi; dosya yoksa
+  `transitionStrip` null → genel gürültülü maske. Yeni şeritler aynı yoldan; ayrı çizim yolu yok.
+- **Çift tablosu (veride):** `gecis.seritler` dokuz çift, anahtar `<sol>|<sag>` görseldeki yön: yönlü su|buz, buz|alev, su|alev, buz|yağ, buz|gres,
+  buz|ağ, yağ|gres; simetrik (`simetrik: true`) su|yağ, su|gres. `gecis.seritsiz` bilerek şeritsiz: alev ile yağ/gres/ağ (yayılma/tutuşma ayrı iş),
+  su/yağ/gres ile ağ (ağ çözünür); bunlarda mevcut sınır. İkisi birlikte altı zemin türünün 15 çiftini tam bir kez kapsar (test).
+- **Yön:** şerit artık hep kenarın sahibinden komşuya döner; sahip çiftin ikinci türüyse `scale(-1 1)` yatay çevrilir (`transitionStrip` `flip`;
+  önceden 180° döndürme aynı yüzü veriyordu ama kenar boyunca deseni de ters çeviriyordu). Simetrik şerit çevrilmez, iki yanda daha geniş
+  `seritSonumSimetrik` (0,42) sönümlü ayrı maskeyle (`-ss`) biner.
+- **Dikey ayna (bütün şeritler `ayna: "y"`):** mevcut `gecis-su-buz`'un üst↔alt sarma dikişi ölçüldü (kenar satır farkı / ortanca 3,0) ve desen
+  başlangıcı kenarın ortasına düştüğünden görünüyordu; şerit deseni artık iki periyot (görsel + dikey aynası), dokuların `ayna: "y"` yöntemi.
+  Su-buz'un görünümü bu kadar değişti.
+- **Kesim (`scripts/doku-kesim.mjs`):** şerit ortadan 1:2 kırpılır (cover; eskiden oran sapmasıyla esnetme). Aynı çiftin adayları
+  (`gecis-buz-alev`, `gecis-buz-alev-2`) iki yüzün ortalama rengi (yan %20, CIELAB) o türün kare dokularıyla karşılaştırılarak seçilir (ΔE toplamı
+  en küçük), kazanan çiftin adıyla yazılır, diğeri yazılmaz (rapor satırı). Yatay dikiş: kaynak çözünürlüğünde 2 satır aralıklı satır farkı
+  yerel ortancanın ≥ 3 katı ve sütunların ≥ %50'sinde keskin tek tepe, yükseklik %55–98; bulunursa görsel çizginin üstünde kırpılır (dikey
+  aynalı döşemede yeni alt kenar aynasıyla buluşur) ve 512×1024'e esnetilir (oran raporda). Doğrulama: 14 mevcut dokuda yanlış pozitif yok;
+  su-buz'dan üretilen %88 yansıtma dikişli sentetik kaynakta bulundu (oran 4,8, sütun %66, esneme %12,4).
+- **⚠ Kesim yapılamadı:** `assets-ham/sprite/doku/` (depo dışı) bu oturumun bulut kapsayıcısında yoktu, bilgisayar bağlı değildi; sekiz yeni
+  şerit dosyası henüz yok, dolayısıyla dikiş düzeltmesinin gecis-yag-gres/gecis-buz-yag'da gerçekten tetiklenip tetiklenmediği ve buz-alev
+  seçimi yerelde `npm run sprite-ice -- --doku` çıktısından okunacak. Dosyası olmayan çift genel maskeyle çizilir (tablo hazır, çökme yok).
+- **Ayar:** yeni anahtar yok; şeritler statik (animasyonsuz), Efekt animasyonu / hareketi azalt dokuları neyse şeritler de o.
+- **Önizleme** `/onizleme-yuzey.html?kip=gecis`: su|buz, su|yağ, buz|gres, yağ|gres yan yana; görüntü `docs/yuzey-hex/gecis-seritleri.jpg`
+  (yalnız su|buz şeritli). Testler `src/ui/yuzeyGecis.test.ts` (tablo kapsaması, liste ↔ disk, çevirme), `src/ui/yuzeyGorunum.test.tsx` şerit
+  testi yeni dönüş/çevirme ve dikey aynaya göre güncellendi.
+
 ## NESNE-DURUM-BAGLA: nesne durum sprite'ları (2026-11-29; yalnız görünüm ve veri, kural/kayıt sürümü değişmedi)
 
 - **Sayfalar:** `docs/nesne-sprite-ham/nesne-sayfa-1` ve `-2` NESNE-SPRITE'ta kesilmişti (32 taban nesne); bu görevde yalnız **sayfa 3** kesildi
