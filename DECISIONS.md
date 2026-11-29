@@ -1674,6 +1674,15 @@ commit: A1, A3, A4, A11, A2, A10, A5. Değişen eski testler: `ruleVersion.test.
   maskesi olmayan ırkı (Dragonborn, KJ2'den beri) atlar (çöküyordu).
 - **Kanıt ve Gemini listesi:** `harita/belgeler/MASKE-DUZELT.md` (maske dışı değişiklik 0, liste dışı 4703 görünüş birebir aynı; 10 jeton
   Gemini'ye, kullanıcı çalıştıracak).
+## BILGI-KUTUSU-KAPAT: ⓘ bilgi kutusu dışarı dokunuşla kapanır (2026-11-29; yalnız arayüz, kural ve kayıt sürümü değişmedi)
+
+- Açılan kutusu olan ⓘ/terim düğmeleri yalnız `InfoPop` ve `TermTip` (`src/screens/builder/shared.tsx`; oluşturucunun tür, sınıf,
+  büyü, eşya, silah, zırh, köken feat'i, ASI, özellik ⓘ'leri). `InfoTip` ve savaş ekranının soy ⓘ'si yalnız `title` ipucu, kutu açmaz.
+- Ortak kanca `src/ui/infoBox.ts` `useInfoBox` (tek yer): tek kutu açık; dışarıya dokunuş (`pointerup`, kaymadan) ya da imleçsiz
+  tıklama kapatır, Escape kapatır, ⓘ tekrar kapatır. Dışarıya ilk dokunuş yalnız kapatır: ardından gelen tıklama yutulur
+  (`data/bilgi-kutusu.json` `disariYutar`, `yutmaSuresiMs`). Boş alana dokunuşta tarayıcı tıklama üretmediği için kapanış
+  `pointerup`'ta. `kaydirmaEsigiPx`'ten çok kayan ya da `pointercancel` alan dokunuş kaydırmadır, kapatmaz.
+
 ## TEMIZLIK-A: eskimiş belge ve not düzeltmeleri (2026-11-22; yalnız metin, kod davranışı/veri/görsel/kural ve kayıt sürümü değişmedi)
 
 - **CLAUDE.md paket sınırı:** başlık ve sınır `data/paket-siniri.json` `anaParcaKb` 500 ile zaten uyumluydu (420 ve ≈370 kalıntısı
