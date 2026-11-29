@@ -22,7 +22,7 @@ function arena(opts: { pos: Record<string, Offset>; groups?: SleepGroup[]; goals
   const parts = [
     mk('A', { ownerId: 'p1', hp: 30, maxHp: 30, weaponOptions: [club] }),
     mk('A2', { ownerId: 'p1', hp: 30, maxHp: 30, weaponOptions: [club] }),
-    mk('B', { side: 'enemies', hp: 30, maxHp: 30, weaponOptions: [club, bow], speed: 30, attacks: [{ name: 'Bite', bonus: 4, damageDice: '1d6', damageType: 'piercing', repeat: 1, ranged: false, reachFt: 5, text: 'Bite' }] }),
+    mk('B', { side: 'enemies', monsterId: 'goblin', hp: 30, maxHp: 30, weaponOptions: [club, bow], speed: 30, attacks: [{ name: 'Bite', bonus: 4, damageDice: '1d6', damageType: 'piercing', repeat: 1, ranged: false, reachFt: 5, text: 'Bite' }] }),
     ...(opts.extra ?? []),
   ];
   const st = startBattle('k16d', 'd-z-zemin', parts, () => 0.5, { map: { id: 'col' } }).state;
