@@ -543,7 +543,8 @@
       "senaryo": "col",
       "seviye": 20,
       "normal": {
-        "kagit:mora": 1
+        "kagit:mora": 1,
+        "stone-golem": 2
       },
       "kolay": {
         "kagit:mora": 1

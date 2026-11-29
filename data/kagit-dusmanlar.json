@@ -103,7 +103,7 @@
             "level": 12,
             "featId": "ability-score-improvement",
             "abilities": {
-              "wis": 2
+              "con": 2
             },
             "classId": "wizard"
           }
@@ -222,7 +222,7 @@
         },
         "bossProfili": {
           "efsanevi": {
-            "uses": 3,
+            "uses": 4,
             "actions": [
               {
                 "id": "mora-psisik-mizrak",
@@ -269,7 +269,7 @@
           "lr": 3,
           "faz2": {
             "esik": 0.5,
-            "geciciCan": "6d10",
+            "geciciCan": "20d10",
             "efsaneviEk": 1,
             "not": {
               "tr": "Çatlayan Mühür: kâbus perdesi yırtılır",
@@ -473,9 +473,9 @@
           "lr": 3,
           "faz2": {
             "esik": 0.5,
-            "geciciCan": "5d10",
+            "geciciCan": "2d10",
             "hasar": "1d6",
-            "efsaneviEk": 1,
+            "efsaneviEk": 0,
             "not": {
               "tr": "Dağın Gazabı: arena sütunları devrilir",
               "en": "Mountain's Wrath: the arena pillars fall"
