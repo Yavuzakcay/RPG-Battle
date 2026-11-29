@@ -29,5 +29,35 @@
   "k73f": {
     "_aciklama": "Kuyruk K73f (kural sürümü 66+): YZ yer altında uzaklaşma. kacisCan: kaçış kipi (yüzeyde kazma + yer altında uzaklaşma) canı en çok bu oranda (maxHp) ve kimse yer altını sezemiyorken; 65'teki k73e.kacisCan (0,5) yerine. 0,25'te kazan L9 64'e göre +10 puan (sınır 8), 0,15'te +7 (K73F-SONUC.md).",
     "kacisCan": 0.15
+  },
+  "guc": {
+    "_aciklama": "Görev YZ-STRATEJI-1 (plan adımı 1; YZ kararını henüz değiştirmez): tur başı taraf başına güç değerlendirmesi `src/battle/ai/power.ts`. isabetMin/isabetMax: saldırı isabet ve kurtulma başarısızlık olasılığının sınırları. kritik: isabette kritik olasılığı (zar kısmı iki kez). alanHedef: alan saldırısı/büyüsünün beklenen hedef sayısı (karşı tarafın sayısıyla sınırlı). sarjliKullanim: Recharge'lı saldırının tur başına kullanılabilirliği ((7 − r) / 6) çarpanı. kontrolTaban/kontrolSlot: durum veren büyünün kontrol puanı (taban + slot seviyesi × kontrolSlot) × karşı tarafın kurtulma başarısızlık olasılığı. kontrolCanavar: durum ek etkili canavar saldırısının puanı. iyilestirmeTur: iyileştirme gücünün kaç tura yayıldığı (etkin cana eklenen iyileştirme = havuz / iyilestirmeTur değil, tamamı; yalnız tur başı tahmini). direnc/bagisiklik/zayiflik: karşı tarafın baskın hasar türüne göre etkin can çarpanları. oranTavan: güç oranının (öldürme süresi oranı) üst sınırı (ve 1/oranTavan alt sınırı). yakinMenzilFt: bu menzile dek erişen saldırı yakın dövüş sayılır. temasTavanTur: temasa varış tahmininin üst sınırı.",
+    "isabetMin": 0.05,
+    "isabetMax": 0.95,
+    "kritik": 0.05,
+    "alanHedef": 2,
+    "sarjliKullanim": 1,
+    "kontrolTaban": 1,
+    "kontrolSlot": 0.5,
+    "kontrolCanavar": 0.5,
+    "iyilestirmeTur": 3,
+    "direnc": 2,
+    "bagisiklik": 4,
+    "zayiflik": 0.5,
+    "oranTavan": 10,
+    "yakinMenzilFt": 10,
+    "temasTavanTur": 5
+  },
+  "butce": {
+    "_aciklama": "Görev YZ-STRATEJI-1 (kullanıcı kararı 2026-11-29): telefon karar süresi hedefi; yalnız ölçüm (`npm run sim:yz-sure` dağılım raporu), karar bunu okumaz. telefonCarpan: bu makine → telefon tahmini çarpanı. ortMs: karar ortalaması en çok (telefon). tekMs: tek karar en çok (telefon).",
+    "telefonCarpan": 4,
+    "ortMs": 250,
+    "tekMs": 1500
+  },
+  "olcut": {
+    "_aciklama": "Görev YZ-STRATEJI-1: zorluk merdiveni hedefleri (parti kazanma oranı farkı, puan; `src/sim/yzKarsiRun.ts`). Yalnız raporda gösterilir, uygulanmaz. Eski kayıttaki `usta` yeni Zor'a eşlenir (kullanıcı kararı): bugünkü Usta = gelecekteki Zor.",
+    "kolay-normal": 8,
+    "normal-zor": 5,
+    "zor-usta": 4
   }
 }
