@@ -3,7 +3,7 @@
  * kayıt kartı; "Lisanslar ve atıf" sayfası. Yalnız okur: savaşa, karakter kâğıdına ya da kayda dokunmaz. Mobilde tek
  * sütun (liste ya da kart), geniş ekranda iki sütun (liste + kart).
  */
-import { useEffect, useMemo, useState } from 'react';
+import { Fragment, useEffect, useMemo, useState } from 'react';
 import { katalogMonsters, loadMonsters, monsters } from '../data';
 import { t, useLang, type Lang } from '../i18n';
 import { APP_NAME } from '../app/appName';
@@ -137,7 +137,7 @@ export function Dungeondex(props: { onBack: () => void; /** Testler: hazır ek v
               {found.slice(0, visible).map((e) => (
                 <li key={e.id}>
                   <button type="button" className={`dex-row${e.id === view.id ? ' on' : ''}`} onClick={() => openEntry(e.id)}>
-                    <strong>{e.name}</strong>{e.alt && <em>{e.alt}</em>}<span>{keepStats(e.header)}</span>
+                    <strong>{e.name}</strong>{e.alt && <em>{e.alt}</em>}<span><HeaderParts text={e.header} /></span>
                   </button>
                 </li>
               ))}
@@ -288,6 +288,16 @@ function Filters(props: { filters: ReturnType<typeof dexFilters>; sel: Record<st
 const keepStats = (s: string): string => s.replace(/\b(CR|AC) (?=\S)/g, '$1\u00a0').replace(/(\d) HP\b/g, '$1\u00a0HP');
 const keepStatsText = (d: DexText | undefined): DexText | undefined =>
   d && { ...(d.tr ? { tr: keepStats(d.tr) } : {}), ...(d.en ? { en: keepStats(d.en) } : {}), ...(d.ui ? { ui: keepStats(d.ui) } : {}) };
+
+/**
+ * DEX-TUR-AD-SON: liste satırı başlığı yalnız " · " ayracında kırılır; her parça ("Küçük Kozmoz Garibesi", "CR 1/2") kendi içinde
+ * kırılmaz. Çok uzun parça (> 28 harf) taşmasın diye normal kırılır. Metin aynı (katalogdan; koda metin yazılmaz).
+ */
+function HeaderParts(props: { text: string }) {
+  const parts = props.text.split(' · ');
+  if (parts.length < 2) return <>{keepStats(props.text)}</>;
+  return <>{parts.map((x, i) => <Fragment key={i}>{i > 0 && ' · '}{x.length <= 28 ? <span className="dex-hp">{x}</span> : keepStats(x)}</Fragment>)}</>;
+}
 
 function Text(props: { d: DexText | undefined; className?: string }) {
   const lang = useLang();

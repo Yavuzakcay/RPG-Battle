@@ -21,6 +21,7 @@
 .dex-row { width: 100%; min-height: 52px; display: grid; grid-template-columns: 1fr; text-align: left; gap: 2px; padding: 8px 12px; }
 .dex-row em { font-style: normal; color: var(--mute); font-size: 13px; }
 .dex-row span { color: var(--mute); font-size: 13px; }
+.dex-hp { white-space: nowrap; } /* DEX-TUR-AD-SON: başlık parçası kırılmaz, satır yalnız " · " ayracında kırılır */
 .dex-row.on { border-color: var(--acc); box-shadow: inset 4px 0 0 var(--acc); }
 .dex-more { width: 100%; margin-top: 8px; min-height: 48px; }
 .dex-card h2 { margin: 2px 0 0; font-size: 22px; }
