@@ -1,6 +1,6 @@
 # SAKATLIK — kalıcı yaralanma (ev kuralı, Serüven)
 
-Durum: **S1 (motor) ve S2 (karakter, Serüven, tapınak) uygulandı** (kural sürümü 111, kayıt sürümü 29; bkz. §9, §10). S3–S4 bekliyor. Kullanıcı kararı 2026-11-28 (mekanik donmasına bilinçli istisna); kararlar G1–G12 onaylandı (2026-11-28, §6'daki önerilerle; G6, G7 kullanıcı metniyle).
+Durum: **S1–S4 uygulandı, kapandı** (SAKATLIK-KAPANIS 2026-11-30; kural sürümü 111, kayıt sürümü 29 sakatlıkla geldi, S2–S4 ve kapanış sürüm değiştirmedi; bkz. §9–§14). Kalan: simge çizimi (§14 şartnamesi). Kullanıcı kararı 2026-11-28 (mekanik donmasına bilinçli istisna); kararlar G1–G12 onaylandı (2026-11-28, §6'daki önerilerle; G6, G7 kullanıcı metniyle).
 Neden durduruldu: görev kuralı "15 dosyadan büyükse ya da motor çekirdeğine geniş dokunuyorsa DUR". Tam iş ≈35 dosya
 ve çekirdek (`damage-effects.ts`, `reduce.ts`, `types.ts`, `create.ts`, `battleSave.ts`) değişiyor. Aşağıda ≤15 dosyalık
 dört aşamaya bölünmüş plan, SRD okuması, taslak tablo ve KARAR GEREKİYOR listesi var. Hiçbir kod/veri değişmedi.
@@ -414,14 +414,86 @@ Kural sürümü ve kayıt sürümü değişmedi; yeni mekanik/olay yok. Ayrınt�
 | S4 maddesi | Durum |
 |---|---|
 | Çoklu sınıfta Lay On Hands | **tamam**: kamp birleşik sınıf kitinden (`sheetKit`); savaş zaten doğruydu, test eklendi |
-| Warlock Pact slotu kampta | **tamam**: ayrı Pact havuzu, yuva seviyesi ≥ büyü seviyesi; eşitlikte Pact (ONAY BEKLİYOR) |
+| Warlock Pact slotu kampta | **tamam**: ayrı Pact havuzu, yuva seviyesi ≥ büyü seviyesi; eşitlikte Pact (onaylandı 2026-11-30) |
 | Şehir görünümü "Tapınak" kalıcı | **tamam**: betik ham "Şifa evi/Şifa Evi"yi "Tapınak"/"Temple" yazar (`scripts/lib/sehir-ad.mjs`), test |
-| Tapınaksız yerleşimde "Tapınak" satırı | **tamam, ONAY BEKLİYOR**: Liman'a tapınak; şifa binası ve "Tapınak: dinlen" yalnız tapınaklı yerleşimde |
+| Tapınaksız yerleşimde "Tapınak" satırı | **tamam, onaylandı 2026-11-30**: Liman'a tapınak; şifa binası ve "Tapınak: dinlen" yalnız tapınaklı yerleşimde |
 | `MapBattle` seçicilerinin çizim testi | **tamam**: `src/ui/SakatlikPickers.tsx` + `src/ui/sakatlikPickers.test.tsx` |
-| Tam arayüz cilası (simgeler) | kalan |
+| Tam arayüz cilası (simgeler) | envanter ve şartname §14 (SAKATLIK-KAPANIS); çizim bekliyor |
 
 **Test sonuçları**: typecheck temiz; `src/journey/sakatlikS4.test.ts` 6/6 (düzeltmesiz kodda 4'ü kırılıyor),
 `src/ui/sakatlikPickers.test.tsx` 7/7; ilgili 18 dosya 129 test geçti (sakatlik, S2, S3, S3-B, src/yerlesim, moral, seruven,
 seruven-ui, birakDugmesi, dikeyYerlesim, readyPanel, src/i18n). `node scripts/sehir-gorunum.mjs --kuru` hatasız. Build geçti, ana parça
 470,26 kB / 500 kB. `check:harita` 92/92, `check:ses` 15 kontrol 0 hata (`PW_CHROMIUM=/opt/pw-browsers/chromium`). Tam `npm test`
 çalıştırılmadı.
+
+## 14. Kapanış (SAKATLIK-KAPANIS, 2026-11-30)
+
+**Onaylar (kullanıcı, 2026-11-30; ikisi de S4'te önerildiği gibi uygulanmıştı, kod değişmedi):**
+- Kampta Pact Magic eşitliği: ortak yuva ile Pact yuvası aynı seviyedeyse Pact harcanır (kısa dinlenmede döner); düşük seviye her
+  zaman önce. `seruven.ts` `campSlot`, test `src/journey/sakatlikS4.test.ts` (3 Pact testi).
+- Liman tapınağı: Liman'da `hub.tapinak: true` (tedavi, diriltme, tasma); şifa binası ve "Tapınak: dinlen" satırı yalnız tapınaklı
+  yerleşimde, Kral Kalesi ve kopyaları tapınaksız. `data/yerlesim.json`, `sehirGorunum.ts` `dugumHedefi`, test `src/ui/sakatlikPickers.test.tsx`.
+
+Bu görev kural ve kayıt sürümünü artırmadı: onaylar mevcut davranışı kesinleştirdi, yeni mekanik/olay yok.
+
+### Simge envanteri (yalnız tespit; simge çizilmedi)
+
+Sakatlık türleri (`data/sakatlik.json`, 10 tür × 3 kademe; tür = baskın hasar türü):
+
+| Kimlik | TR / EN | Hasar türü | Kademe etkisi (durum veren) | Yalnız tapınak |
+|---|---|---|---|---|
+| `korluk` | Körlük / Blindness | radiant | orta, ağır: Blinded | |
+| `sagirlik` | Sağırlık / Deafness | lightning, thunder | orta, ağır: Deafened | |
+| `solgunluk` | Solgunluk / Withering | necrotic | azami HP payı | |
+| `yara-izi` | Yara izi / Scar | fire, acid | kontrol dezavantajı, ağır: CHA −1 | evet |
+| `donuk-uzuv` | Donuk uzuv / Frostbitten limb | cold | hız | evet |
+| `kirik-bacak` | Kırık bacak / Broken leg | bludgeoning | hız (+ ağır: zar) | |
+| `yarali-kol` | Yaralı kol / Wounded arm | slashing, piercing | saldırı zarı/hasar | |
+| `zihin-yarasi` | Zihin yarası / Mind scar | psychic | WIS/INT düşüşü | |
+| `zehir-izi` | Zehir izi / Lingering poison | poison | CON düşüşü, ağır: Poisoned | |
+| `ic-kanama` | İç kanama / Internal bleeding | force | azami HP payı | |
+
+Yüzeyler ve bugünkü gösterim (bütün türlerde aynı; türe özgü simge **hiçbir yerde yok**):
+
+| Yüzey | Dosya | Bugün | Durum |
+|---|---|---|---|
+| Karakter kartı (liste) | `Screens.tsx` durum satırı + `SakatlikList` `compact` | yalnız metin: "Durum: … · 2 sakatlık", katta ad + kademe; yalnız tapınaklıkta metin etiketi "Tapınakta" | simge yok |
+| Karakter kâğıdı | — | sakatlık hiç gösterilmiyor | eksik (simgeden bağımsız) |
+| Jeton rozeti (savaş) | `effectsView.ts` `effectIcons` | süren etki `sakatlik:<id>`'de `icon` yok → ortak yer tutucu **✦** (bütün büyü etkileriyle aynı); `rozetBuyu` görseli yok | yer tutucu |
+| Jeton rozeti, durum veren kademe | `damageFloats.ts` `statusIcons`, `statusFx.ts` | Deafened, Poisoned: ortak durum ikonu (`efekt-ikon-deafened`, `-poisoned`); Blinded: rozet listesinde yok, yalnız durum efekti (`statusFx` `blinded`) | ortak simge (durumun simgesi, sakatlığın değil) |
+| Hedef/çekmece etki satırı | `effectsView.ts` `effectRows` | ✦ + "Sakatlık: <TR ad>" | yer tutucu |
+| Tur şeridi | `MapBattle.tsx` `strip-status` | yalnız durum simgeleri (ilk 2) | sakatlık görünmez |
+| Savaş seçicileri | `SakatlikPickers.tsx` | metin (ad, kademe, maliyet) | simge yok |
+| Serüven kampı | `SeruvenScreen.tsx` `CampHeal` + `SakatlikList` | metin + şifa düğmeleri, "Tapınakta" etiketi | simge yok |
+| Tapınak (yerleşim hub) | `YerlesimHub.tsx` `sakatlik-tedavi` | üye adı + metin satırı + "N altın, N gün" düğmesi | simge yok |
+| Günlük | `log.ts` `injuryHealed`, `dying.injury` | metin | simge yok |
+
+Yolda görülen gösterim kusurları (bu görevde düzeltilmedi, arayüz işi): (1) rozet ve etki satırında süre `until: 1_000_000`'den
+"≈999999 tur" ve kaynak boş "kaynak: " olarak yazılıyor (`effectRows`; sakatlıkta süre/kaynak gizlenmeli); (2) etki adı her dilde
+Türkçe "Sakatlık: <tr>" (`sakatlik.ts` `sakatlikEffect`; EN'de `en` alanı kullanılmalı); (3) `harmful` yalnız `attackDis`/`damagePenalty`
+olan kademelerde kırmızı, ötekiler (hız, HP, yetenek) iyi etki gibi görünüyor.
+
+Geçici çözüm (görsel gelene dek, istenirse): türün hasar türü glifi (`public/glif/<hasar>.webp`; korluk → radiant …) zaten var; ama
+glif "hasar türü" anlamı taşıdığı için sakatlık simgesi yerine geçmesi önerilmez.
+
+### Görsel şartnamesi (yeni simge seti `sakatlik`)
+
+- **Kaç simge: 11.** 10 tür + 1 genel "sakatlık" simgesi (karakter kartı durum satırı, tur şeridi, sayı rozetinin zemini). Kademe
+  (hafif/orta/ağır) ayrı görsel değil: CSS ile 1–3 nokta/çentik. "Tapınakta" ve tapınak hizmeti için mevcut Tapınak binası simgesi
+  yoksa ayrı görsel istenmez (metin etiketi kalır).
+- **Adlar (dosya = kimlik):** `korluk`, `sagirlik`, `solgunluk`, `yara-izi`, `donuk-uzuv`, `kirik-bacak`, `yarali-kol`,
+  `zihin-yarasi`, `zehir-izi`, `ic-kanama`, `sakatlik` (genel).
+- **Motif önerisi (renk ailesi glifteki hasar türüyle uyumlu, ama sargı/çatlak dili ortak):** korluk sargılı göz (altın), sağırlık
+  çatlak kulak (mavi-mor), solgunluk solmuş kalp/kurumuş el (soluk yeşil-gri), yara izi çapraz iz (turuncu), donuk uzuv buzlu ayak
+  (buz mavisi), kırık bacak kırık kemik (kemik beyazı), yaralı kol sargılı kol (kan kırmızısı), zihin yarası çatlak kafatası/beyin
+  (pembe-mor), zehir izi damla + damar (zehir yeşili), iç kanama içte damla/çatlak gövde (koyu kırmızı), genel: sargı bezi çapraz.
+  Hepsinde aynı madalyon çerçevesi (glif setiyle aynı aile), simge ortada, düz ışık, metin yok.
+- **Hücre düzeni:** tek sayfa `assets-ham/sakatlik/sakatlik-ikon.jpg`, **4×3 ızgara** (12 hücre; 11 simge, satır sırası yukarıdaki ad
+  sırası, 12. hücre boş). Sayfa 2048×1536 px, hücre 512×512 px, madalyon hücrenin ortasında ≈ 420 px çapında, kenarda ≥ 40 px boşluk;
+  komşu hücreye taşma yok.
+- **Zemin:** düz macenta **#FF00FF** (glif ve kaynak ikon kesimiyle aynı; madalyonda macentaya yakın ton kullanılmaz).
+- **Çıktı boyutu:** `public/sakatlik/<ad>.webp` 128 px + `public/sakatlik/kucuk/<ad>.webp` 48 px (jeton rozeti ≥ 12 px, kart 20–24 px;
+  glif boyutlarıyla aynı). Kesim mevcut `scripts/lib/madalyon.mjs` çekirdeğiyle (`npm run glif` kalıbında yeni sayfa; eşleme
+  `data/sakatlik.json`'a değil ayrı görünüm kaydına, ör. `data/glif-esleme.json` `sakatlik` bölümü).
+- **Bağlanacak yerler (çizimden sonra, yalnız görünüm):** `sakatlikEffect` `icon` yerine görsel yolu (`effectIcons` `img`), `SakatlikList`
+  satır başı, karakter kartı durum satırı (genel simge + sayı), Tapınak `sakatlik-tedavi` satırı, kamp, `SakatlikPickers`.

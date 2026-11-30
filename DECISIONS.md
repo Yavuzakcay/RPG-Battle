@@ -2,6 +2,21 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## SAKATLIK-KAPANIS: iki onay ve simge envanteri (2026-11-30; kod davranışı değişmedi, kural ve kayıt sürümü bu görevde artmadı)
+
+- **Kampta Pact Magic eşitliği (onaylandı 2026-11-30):** SAKATLIK-S4'teki öneri kesinleşti: ortak Spellcasting yuvası ile ayrı Pact
+  yuvası büyüye eşit seviyedeyse Pact harcanır (kısa dinlenmede döner), daha düşük uygun yuva varsa o. Kod S4'teki gibi
+  (`seruven.ts` `campSlot`, yalnız yorum), test `src/journey/sakatlikS4.test.ts`.
+- **Liman tapınağı (onaylandı 2026-11-30):** Liman'da tapınak var (`data/yerlesim.json` `hub.tapinak`); şifa binası ve "Tapınak: dinlen"
+  satırı yalnız tapınaklı yerleşimde. Kod S4'teki gibi.
+- **Sürüm:** artırılmadı. Kural sürümü savaş kuralı değişince, kayıt sürümü olay biçimi değişince artar; ikisi de değişmedi (onaylar S4'te
+  uygulanmış davranışı kesinleştiriyor, kamp ve Serüven hizmeti savaş durumuna girmiyor).
+- **Simge cilası:** yalnız envanter ve şartname (`harita/belgeler/SAKATLIK.md` §14): 10 tür, türe özgü simge hiçbir yüzeyde yok; jetonda
+  ve etki satırında ortak yer tutucu ✦, durum veren kademelerde durumun ortak ikonu (Deafened, Poisoned; Blinded yalnız durum efekti),
+  kart/kamp/Tapınak/seçiciler yalnız metin, karakter kâğıdında sakatlık yok. Şartname: 11 simge (10 tür + genel), 4×3 ızgara 2048×1536,
+  hücre 512 px, macenta #FF00FF zemin, çıktı 128 + 48 px webp; kademe CSS ile. Yolda görülen üç gösterim kusuru (rozet süresi ≈999999 tur
+  ve boş kaynak, EN'de Türkçe etki adı, `harmful` eksik) belgeye yazıldı, düzeltilmedi.
+- Doğrulama: kullanıcı kararıyla `check:harita` ve `check:ses` çalıştırılmadı.
 ## MORA-CUBBE-VE-DENGE 2) Açılış hamlesi: savaş başında bonus eylemle zihin atlama (2026-11-30; kural sürümü 117, kayıt sürümü 32)
 
 - **Kural (veride, kodda ad yok):** boss profilinde `zihinAtlama.acilis: { eylem: "bonus" }` (Mora kâğıdında açık). Savaş başlar başlamaz,
@@ -625,11 +640,11 @@ dinlenme (S3-A), karakter listesinde kamp tedavisi yok (S3-B, değişmedi).
   kuruluyordu (MC4), testle doğrulandı.
 - **Kampta Pact Magic:** Restoration büyüsü ayrı Pact havuzundan da yapılır (`campSlot`; SRD 5.2.1 s. 26: Pact yuvasıyla başka sınıfın
   büyüsü), yuva seviyesi büyünün seviyesine yetmeli. Ortak dizi ve Pact ikisi de uygunsa düşük seviye, eşitse Pact (kısa dinlenmede
-  döner; ONAY BEKLİYOR). Tek sınıflı Warlock'un yuvaları zaten ortak dizide. Düğme "N. seviye Pact slotu" der.
+  döner; onaylandı 2026-11-30). Tek sınıflı Warlock'un yuvaları zaten ortak dizide. Düğme "N. seviye Pact slotu" der.
 - **Şehir görünümü adı:** `npm run sehir-gorunum` ham düğüm adı "Şifa evi/Şifa Evi"yi çıktıda "Tapınak"/"Temple" yapar
   (`scripts/lib/sehir-ad.mjs` `AD_DUZELTME`, birleştirme `dugumleriBirlestir`; kimlik `<yerlesim>/sifa-evi` ve komşular korunur). Ham
   dosya (`assets-ham`, depo dışı) değişmedi. `data/sehir-gorunum.json` doğrulandı: iki bina da "Tapınak".
-- **Tapınaksız yerleşimde "Tapınak" satırı (ONAY BEKLİYOR):** veride tapınaksız tek görünür şifa binası Liman'daydı (han var, tapınak
+- **Tapınaksız yerleşimde "Tapınak" satırı (onaylandı 2026-11-30):** veride tapınaksız tek görünür şifa binası Liman'daydı (han var, tapınak
   yok; binada yalnız han dinlenmesi "Tapınak: dinlen ve iyileş" adıyla çıkıyordu). Öneri uygulandı: Liman'a `hub.tapinak: true` (görselde
   tapınak binası var; tedavi, diriltme, tasma hizmetleri gelir) ve kural: şifa binası yalnız tapınaklı yerleşimde hizmet
   (`dugumHedefi`; yoksa NPC), "Tapınak: dinlen" satırı yalnız han + tapınak olanda. Kral Kalesi ve kopyaları (Cüce/Goliath/Ejder
