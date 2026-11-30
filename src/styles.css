@@ -1348,6 +1348,8 @@ body:has(.home-screen) .menu-bg-shade { display: none; }
 .log-box li.log-reaction { color: #9fd0ff; border-left: 3px solid #4a9be0; padding-left: 4px; }
 .log-box li.log-surface { color: #ffcf8a; border-left: 3px solid #e09a3a; padding-left: 4px; }
 .log-box li.log-moral { color: #d8b0ff; border-left: 3px solid #9b5de0; padding-left: 4px; }
+/* Görev ZIHIN-ATLAMA-2: zihin atlama satırları. */
+.log-box li.log-mind { color: #ff9be0; border-left: 3px solid #d4409f; padding-left: 4px; }
 .log-box li.log-summary { color: #c8f0c0; font-style: italic; border-top: 1px solid rgba(255, 255, 255, 0.15); }
 .log-box li.log-tools { font-size: 0.85em; opacity: 0.8; }
 /* Kuyruk K58 G4: tehlike katmanı, lejant, tur şeridi. */

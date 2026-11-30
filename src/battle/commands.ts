@@ -106,7 +106,7 @@ import { blessingEvents, executeEldritchSmite } from './warlock';
 import { superiorInspirationEvents } from './bard';
 import { evergreenEvents, executeWildResurgence, executeWildShape, shapeCleanup } from './druid';
 import { executePossessionLeave, executeSetupWard, hallowSyncEvents, possessionCleanup, possessionCommandProblem, setupWardOf, wardTeleportEvents } from './possession';
-import { executeMindJump, zihinCleanup, zihinCommandProblem, zihinGate } from './zihinAtlama';
+import { executeMindJump, executeMindReturn, zihinCleanup, zihinCommandProblem, zihinGate } from './zihinAtlama';
 import { zihinHitReset } from './zihinCore';
 import { poolCreateEvents, poolSyncEvents } from './hpPool';
 import { executeSetupSummon, executeSummonMove, summonCleanup } from './summons';
@@ -635,6 +635,7 @@ function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, r
   const zBlock = zihinCommandProblem(state, actor, cmd.type);
   if (zBlock) return fail(zBlock);
   if (cmd.type === 'mind_jump') return executeMindJump(state, actor, rng);
+  if (cmd.type === 'mind_return') return executeMindReturn(state, actor);
   if (cmd.type === 'possession_leave') return executePossessionLeave(state, actor.id, false, ctx);
   if (actor.asleep && cmd.type !== 'end_turn') return fail(`${actor.name} uyuyor: turunu atlar.`);
   // Kuyruk 16 K16D: devriyedeki habersiz üye yalnızca yürür.

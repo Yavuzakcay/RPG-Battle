@@ -2,6 +2,66 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## YUZEY-GAZ-DOKU: gazlar boyalı saydam dokularla (2026-11-30; yalnız görünüm, kural/kayıt sürümü aynı)
+
+- **Kaynak ve kesim:** `assets-ham/sprite/doku/{buhar,sis,zehir,duman}.jpg` (2048², boyalı gaz) `npm run sprite-ice -- --doku` içinde
+  ayrı yoldan (`scripts/doku-kesim.mjs` `importGasTextures`, saf hesap `scripts/lib/gaz-doku.mjs`, ayarlar `data/gaz-doku.json`):
+  sarmalı küçültme 512² (+ sis için sarmalı bulanıklık), parlaklık → alfa (görselin %2/%99,5 yüzdelikleriyle 0–1, smoothstep eşik ×
+  `alfaTavan`; renk ön çarpımsız korunur, türe göre hafif ton). Gaz başına iki yoğunluk (`seyrek` yüksek eşik, `yogun` düşük eşik) ×
+  dört kesim (kaydırma, 90°/270° döndürme, ayna: dikişsizliği koruyan dönüşümler) = 8 dosya, `public/sprites/doku/gaz-<gaz>-<seyrek|yogun>-<n>.webp`
+  (32 dosya, ≈3,7 MB; yalnız gaz görününce indirilir). Ayrım: buhar açık/hafif (beyaza %35), sis yumuşak ve düşük kontrast (kontrast 0,55,
+  bulanık), duman koyu ve yoğun (%45 karartma, alfa tavanı 1), zehir yeşil (doygunluk 1,2).
+- **Kaynak dikişi ⚠:** zehir ve duman kaynağında üst↔alt kenar tam kesintisiz değil (sarma kenarı farkı / ortalama iç komşu farkı:
+  zehir 2,70, duman 2,45; buhar ve sis < 1,6). Eşik 1,6'yı aşan eksende kenar bandı onarımı (`dikisOnarim`: yarım kaydırılmış kopyayla
+  kenarın %6'lık bandında çapraz karışım; bantta hafif hayalet). Sonra 32 dosyanın hepsinde dikiş oranı x/y 0,40–1,42 (≈1 kesintisiz;
+  rapor betik çıktısında). İlk ölçü tek orta sütuna bakıyordu ve gürültülüydü; bütün iç komşu çiftlerinin ortalamasına geçildi.
+- **Çizim (`SpriteZone.tsx` `gasPiecePlan`, `sprites.ts` `gasPieceOf`, eşleme `zones.<gaz>.doku.parcalar`):** altıgen başına tek parça;
+  iç altıgen (6 komşusu aynı gaz) yoğun, kenar seyrek, kesim dünya koordinatından deterministik (tuz 23); desen dünya koordinatlı
+  (YUZEY-HEX yöntemi), komşular aynı desen konumunu görür. Farklı parçalı komşular `featherRaster` ile gürültüsüz, içe/dışa eşit
+  (`yuzey-gorunum.json` `gaz.parcaGecis` 0,7 altıgen) çapraz söner: iki maske sınırda tamamlayıcı (toplam 1), saydam iki desen üst üste
+  binip altıgen biçimli yoğunluk lekesi yapmaz (zemindeki `kural: oran` üst katman yöntemi saydam gazda bunu yapardı; seçilmedi).
+  Gaza bitişik boş altıgenler ilk gaz komşusunun parçasını alır (dış yumuşak kenar dokusuz kalmasın). Taban rengi + parçalar tek gaz
+  taban maskesinde, nabız bütün gazda. Kayan yamalar gazda kalktı (doku statik; animasyon yalnız nabız). Stil: gaz `dolguOpak`
+  zehir 0,3, buhar 0,26, sis 0,38; `dokuOpak` 1.
+- **Taşıma:** eski kök `yuzey-buhar-*`, `yuzey-sis-*`, `yuzey-zehir-*` (7 dosya) `public/sprites/_eski/`'e taşındı (silinmedi; liste
+  dışı, çizilmez). Gazların `sprites` listesi boş; patlama ve warning'e, zemin türlerine dokunulmadı.
+- **duman:** yüzey tablosunda (`data/yuzeyler.json`, `yuzey-etkilesimleri.json`) duman/smoke türü yok; doku üretildi, bağlanmadı.
+  Yeni yüzey türü/mekanik eklenmedi.
+- **Dungeondex:** `scripts/lib/gorsel-envanter.ts` `zoneRef`: sprite listesi boşsa ilk yoğun parça; Steam, Fog Cloud, Stinking Cloud,
+  poison vitrinleri `sprites/doku/gaz-*-yogun-1.webp`. Aynı yeniden üretim eşlemenin bayat iki satırını da düzeltti (yağ/barut fıçısı
+  NESNE-DURUM-BAGLA'dan beri `nesne-oil-barrel`/`nesne-powder-keg`) ve nesne olarak yazılan sprite notlarını (`[object Object]`).
+- **Test güncellemesi (değere bağlı):** `sprites.test.ts`: sis yamalarının dönüş çeşitliliği ve buhar-2'nin `rise` beklentisi gazların
+  yamasız olmasıyla kaldırıldı; `zoneSprite(fog-cloud)` artık null (gazın sprite listesi boş). Yeni: parça dokusu ve seçimi, çizim
+  (`yuzeyGorunum.test.tsx`), kesim hesabı + dikiş/döşeme (`src/ui/gazDoku.test.ts`, sentetik desen).
+- Ekran görüntüsü `docs/yuzey-hex/gaz-doku.jpg` (`/onizleme-yuzey.html?kip=gaz`: zehir, buhar, sis yan yana).
+
+## ZIHIN-ATLAMA-2: zihin atlama yapay zekâsı, günlük, rozetler, ölçüm (2026-11-30; kural sürümü 116 ve kayıt sürümü 31 aynı)
+
+- **LR kapalı:** boş bedenin kaçınma save'inde Legendary Resistance zarı listeden çıkar (`zihinAtlama.ts` `saveEvent(..., noLr)`);
+  LR harcanmaz, başarısız kaçınmada hasar geçer (test). Atlama hedefinin WIS save'i standart yol (partide LR yok).
+- **Değerler (veri):** Mora `zihinAtlama.dc` 16 (WIS), `bos.kacinma.dc` 14 (DEX). **Mora AC 17 → 16:** ayrı AC alanı eklenmeden
+  kâğıtta DEX 14 → 13 (Cübbe 15 + DEX; oluşturucu kaydında atılan zarlar 14 → 13; PDF'te DEX 14, BOSS-KARAKTER-VERI.md güncellendi).
+  DEX save +2 → +1. Bu veri farkı Mora'nın eski regresyon altınlarını değiştirdi: `bossEsya113-altin.json` (112), `yz114-altin.json`
+  (113, tohum 7/8), `zihinAtlamaRegresyon` (114) yeniden ölçüldü; DEX 14'e geri alınınca eski altınlar aynen geçiyordu (denendi).
+  `bossEsya113Regresyon` imzası profildeki `zihinAtlama` alanını süzer (ZIHIN-ATLAMA-1'den beri olaylardaki veri farkı; davranış değil).
+- **Dönüş komutu ⚠:** `mind_return` (eylemsiz, zihin atlayanın turunda, zihni konaktayken; olay `mind_returned` `reason: 'leave'`).
+  Yalnız yapay zekâ kullanır, arayüzde düğme yok (motor yine de doğrular; oyuncu tarafı bir zihin atlayan yok). Kayıt sürümü
+  değişmedi: yeni olay türü değil, mevcut olayın yeni neden değeri.
+- **Yapay zekâ (`ai.ts` `mindAiStep`, `mindJumpCommand`; parametreler `data/yapay-zeka.json` `zihin`):** kendi bedenindeyken
+  normal turunu oynar, turu bitireceği yerde `mind_jump` dener (zincir motorun sırası ve tavanıyla; reddedilirse turu bitirir).
+  Zihni konaktayken: konağın penceresinde önce saldırı (konağın asıl dostlarına, isabet olasılığı × ortalama zar en yüksek, eşitlikte
+  canı az olan), saldıramıyorsa en ucuz `yerAday` (30) yürüyüş yerinden saldırabileceği en iyi yere yürür; pencere bitince zinciri
+  sürdürür; süremezse konağın canı ≤ `donCanOrani` (0,25) ya da atlanacak kimse yoksa bedenine döner, yoksa turu bitirir.
+  Konağın kendi turunu yapay zekâ normal oynar (tarafı değişmiş; yalnız saldırı/hareket komutları geçer).
+  ⚠ Ölçüm betiği (`src/sim/zihinOlcum.ts`) tur başına 40 adım tanır; `playBattle` (sim:boss) 12 adımda keser, zincir orada kısalabilir
+  (ortak simülasyon döngüsü değiştirilmedi).
+- **Günlük:** `mind_jump`, `mind_window`, `mind_returned`, zihin atlama save'i ve kaçınma save'i (etiketler `zihinCore.ts`
+  `MIND_SAVE_LABEL`, `DODGE_SAVE_SUFFIX`) `log-mind` rengiyle (pembe). Dönüş nedeninde "konağı bıraktı".
+- **Rozetler:** boş beden 👤 (`zbos`), konak 🧠 (`zkonak`); öncelik `data/efekt-baglama.json` `rozet` (ele geçirmeden hemen sonra).
+  Metinler `strings.tr2.ts` (TR savaş metinleri tembel bölümü; `strings.ts`'te `battle` yok) ve `strings.en.ts` `battle.zihin`.
+  Ekran görüntüsü `docs/zihin-atlama/bos-beden-rozeti.png`. 🫥 Windows yazı tipinde görünmüyordu, 👤 seçildi.
+- **Ölçüm:** harita/belgeler/DENGE.md "ZIHIN-ATLAMA-2". DC/AC değiştirilmedi.
+
 ## ZIHIN-ATLAMA-1: zincirli zihin atlama, boss profili `zihinAtlama` (2026-11-30; kural sürümü 116, kayıt sürümü 31)
 
 Mekanik donması bu iş için bilerek bozuldu (kullanıcı onayı). Kaynak: BOSS-MORA-ZIHIN-ATLAMA-İNCELEME raporu; Anka yok. Alan genel:

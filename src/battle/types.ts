@@ -1834,6 +1834,8 @@ export type Command =
   | { type: 'possession_leave'; actorId: string; gm?: boolean }
   /** Görev ZIHIN-ATLAMA-1 (sürüm 116): sıradaki düşmanın zihnine atlama denemesi (eylemsiz; boss profili `zihinAtlama`). */
   | { type: 'mind_jump'; actorId: string }
+  /** Görev ZIHIN-ATLAMA-2: zihin konaktan kendi bedenine döner (eylemsiz; yalnız yapay zekâ kullanır, arayüzde düğme yok). */
+  | { type: 'mind_return'; actorId: string }
   /** Görev F: Horde Breaker (Hunter's Prey): bu tur saldırılan yaratığın 5 ft yakınındaki başka bir yaratığa aynı silahla ek saldırı. */
   | { type: 'horde_breaker'; actorId: string; targetId: string; option: AttackOption }
   /** Yalnızca haritasız savaş: soyut yükseklik değiştirme (çıkarken tırmanma kontrolü). */
@@ -2562,7 +2564,7 @@ export type BattleEvent =
   /** Görev ZIHIN-ATLAMA-1: zihin atlayanın turu başladı, zihni konakta: konağın Attack eylemi ve hareketi tazelenir. */
   | { type: 'mind_window'; jumperId: string; hostId: string }
   /** Görev ZIHIN-ATLAMA-1: zihin kendi bedenine döndü (konak 0 HP/ayrıldı ya da zihin atlayanın bedeni düştü). */
-  | { type: 'mind_returned'; jumperId: string; hostId: string; reason: 'hp0' | 'gone' | 'down' }
+  | { type: 'mind_returned'; jumperId: string; hostId: string; reason: 'hp0' | 'gone' | 'down' | 'leave' }
   | { type: 'teleported'; actorId: string; from: Offset; to: Offset; label: string; /** Kuyruk 19: harcanan hareket (altıgen) ve Tree Stride işareti. */ cost?: number; stride?: boolean }
   /** Görev S1: bitkinlik seviyesi değişti (6'da ölür). */
   | { type: 'exhaustion_changed'; targetId: string; level: number; reason: string }

@@ -9,6 +9,7 @@ import katalog from '../../data/items-katalog.json';
 import { combatantFromSheet, execute, startBattle, setDefaultRuleVersion } from './index';
 import type { AttackOption, BattleState, Combatant, Command } from './index';
 import { applyEvents } from './reduce';
+import { chooseCommand } from './ai';
 import { CURRENT_RULES } from './ruleVersion';
 import { ZIHIN_VERSION } from './zihinSurum';
 import { bossProfilHatalari, type ZihinAtlama } from './bossProfil';
@@ -223,5 +224,48 @@ describe('ZIHIN-ATLAMA-1: turlar', () => {
     // Konaktan vurur, sonra yeni zincir (yeni tur: sayaç sıfır).
     s = run(s, { type: 'attack', actorId: 'A', targetId: 'C', option: bow(40, '2d6') }).state;
     expect(jump(s).combatants.M!.zihin?.konak).toBe('B');
+  });
+});
+
+describe('ZIHIN-ATLAMA-2: Legendary Resistance ve yapay zekâ', () => {
+  it('cübbe kaçınması Legendary Resistance harcamaz (başarısız kaçınmada hasar geçer)', () => {
+    setDefaultRuleVersion(ZIHIN_VERSION);
+    const sheet = robeSheet();
+    const m = combatantFromSheet({ ...sheet, bossProfili: { lr: 3, zihinAtlama: FAIL_ALL } }, { id: 'M', ownerId: '', side: 'enemies' });
+    expect(m.resources.legendaryResistance).toBe(3);
+    const s = jump(field([m, hero('A', 0), hero('B', 0), hero('C', 0)]));
+    const r = run(atTurn(s, 'B'), { type: 'attack', actorId: 'B', targetId: 'M', option: bow(40, '2d6') });
+    expect(r.state.combatants.M!.resources.legendaryResistance).toBe(3);
+    expect(r.state.combatants.M!.hp).toBeLessThan(s.combatants.M!.hp);
+    const sv = r.events.find((e) => e.type === 'save_resolved' && e.targetId === 'M');
+    expect(sv && sv.type === 'save_resolved' && sv.success).toBe(false);
+  });
+
+  it('YZ: kendi bedenindeyken turu bitireceği yerde zinciri başlatır; konakta dostuna saldırır, sonra atlar', () => {
+    let s = field([boss(FAIL_ALL), hero('A', 0), hero('B', 0), hero('C', 0)]);
+    s = { ...s, combatants: { ...s.combatants, M: { ...(s.combatants.M as Combatant), economy: { ...(s.combatants.M as Combatant).economy, action: true, bonus: true, attacksLeft: 0 }, movementUsed: 99 } } };
+    const c1 = chooseCommand(s);
+    expect(c1.type).toBe('mind_jump');
+    s = run(s, c1).state;
+    const c2 = chooseCommand(s);
+    expect(c2.type).toBe('attack');
+    expect((c2 as { actorId: string }).actorId).toBe('A');
+    expect(s.combatants[(c2 as { targetId: string }).targetId]!.allegiance).toBeUndefined();
+    s = run(s, c2).state;
+    let guard = 0;
+    while (chooseCommand(s).type !== 'mind_jump' && guard++ < 6) s = run(s, chooseCommand(s)).state;
+    expect(chooseCommand(s).type).toBe('mind_jump');
+  });
+
+  it('YZ: zincir bittiyse ve konağın canı azsa bedenine döner', () => {
+    let s = field([boss({ dc: 16, yetenek: 'wis' }), hero('A', -20, { hp: 20, maxHp: 200 }), hero('B', 30), hero('C', 30)]);
+    s = jump(s);
+    s = run(s, { type: 'mind_jump', actorId: 'M' }).state; // B direnir: zincir kesildi
+    s = { ...s, combatants: { ...s.combatants, A: { ...(s.combatants.A as Combatant), economy: { ...(s.combatants.A as Combatant).economy, action: true, attacksLeft: 0 }, movementUsed: 99 } } };
+    const c = chooseCommand(s);
+    expect(c.type).toBe('mind_return');
+    const r = run(s, c);
+    expect(r.state.combatants.M!.zihin?.konak).toBeUndefined();
+    expect(r.events.some((e) => e.type === 'mind_returned' && e.reason === 'leave')).toBe(true);
   });
 });
