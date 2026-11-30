@@ -902,7 +902,7 @@
     }
    ],
    "ekler": {
-    "Continent-Shaper Claw": {
+    "Shaper Claw": {
      "effect": {
       "name": "Kıta Pençesi",
       "sure": "rounds:1",
@@ -910,7 +910,7 @@
      },
      "tur": "süre"
     },
-    "Continent Tail": {
+    "Tectonic Tail": {
      "splash": {
       "radiusFt": 15,
       "pushFt": 40,
@@ -918,7 +918,7 @@
      },
      "tur": "itme"
     },
-    "Continent Judgment Breath": {
+    "Judgment Breath": {
      "zeroHp": {
       "dies": true
      },
@@ -926,7 +926,7 @@
     }
    },
    "saveEk": {
-    "Continent Judgment Breath": [
+    "Judgment Breath": [
      {
       "dice": "20d10",
       "type": "radiant"
@@ -959,6 +959,12 @@
      "Unconscious"
     ],
     "hover": true
+   },
+   "eskiAdlar": {
+    "Continent-Shaper Claw": "Shaper Claw",
+    "Continent Tail": "Tectonic Tail",
+    "Crushing Continental Presence": "Crushing Presence",
+    "Continent Judgment Breath": "Judgment Breath"
    },
    "lrCleanse": true,
    "yalnizDost": true,
@@ -1036,7 +1042,7 @@
     }
    ],
    "ekler": {
-    "Continent-Shaper Claw": {
+    "Shaper Claw": {
      "effect": {
       "name": "Kıta Pençesi",
       "sure": "rounds:1",
@@ -1044,7 +1050,7 @@
      },
      "tur": "süre"
     },
-    "Continent Tail": {
+    "Tectonic Tail": {
      "splash": {
       "radiusFt": 15,
       "pushFt": 40,
@@ -1052,7 +1058,7 @@
      },
      "tur": "itme"
     },
-    "Continent Judgment Breath": {
+    "Judgment Breath": {
      "zeroHp": {
       "dies": true
      },
@@ -1060,7 +1066,7 @@
     }
    },
    "saveEk": {
-    "Continent Judgment Breath": [
+    "Judgment Breath": [
      {
       "dice": "20d10",
       "type": "radiant"
@@ -1093,6 +1099,12 @@
      "Unconscious"
     ],
     "hover": true
+   },
+   "eskiAdlar": {
+    "Continent-Shaper Claw": "Shaper Claw",
+    "Continent Tail": "Tectonic Tail",
+    "Crushing Continental Presence": "Crushing Presence",
+    "Continent Judgment Breath": "Judgment Breath"
    },
    "lrCleanse": true,
    "yalnizDost": true,

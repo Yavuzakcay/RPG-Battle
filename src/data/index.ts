@@ -69,6 +69,10 @@ export function loadMonsters(): Promise<Monster[]> {
       const list = [...(k.default as unknown as { canavarlar: Monster[] }).canavarlar, ...(kd.default as unknown as { canavarlar: Monster[] }).canavarlar];
       katalogMonsters.push(...list);
       for (const c of list) for (const [atk, spec] of Object.entries(c.riders ?? {})) attackRiders[`${c.id}:${atk}`] = spec;
+      // Görev BOSS-ADLARI-DEX: eski saldırı adıyla da (yarım kalmış kayıtlı savaştaki savaşçı eski adı taşır).
+      for (const c of list) {
+        for (const [eski, yeni] of Object.entries(c.eskiAdlar ?? {})) if (c.riders?.[yeni]) attackRiders[`${c.id}:${eski}`] = c.riders[yeni];
+      }
     }
     return monsters;
   });

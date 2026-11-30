@@ -10,7 +10,7 @@ import { subclassesOf } from '../rules/classFeatures';
 import { looksEnglish } from '../data/aciklamaDil';
 import { setLang, t } from '../i18n';
 import { APP_NAME } from '../app/appName';
-import { buildDex, dexFilters, dexSearch, loadDexExtras, shownText, dexVisibleCount, CONDITION_IDS, DEX_CATS, DEX_VISIBLE_FILTERS, type DexCat, type DexEntry, type DexExtras } from './catalog';
+import { buildDex, dexFilters, dexSearch, loadDexExtras, loadDexBosses, shownText, dexVisibleCount, CONDITION_IDS, DEX_CATS, DEX_VISIBLE_FILTERS, type DexCat, type DexEntry, type DexExtras } from './catalog';
 import { Dungeondex, type DexView } from '../screens/Dungeondex';
 import srdMonsters from '../../data/srd/monsters.json';
 import kadimJson from '../../data/canavarlar-kadim.json';
@@ -23,10 +23,11 @@ let extras: Omit<DexExtras, 'mapNames'>;
 let dex: Record<DexCat, DexEntry[]>;
 beforeAll(async () => {
   await loadMonsters();
-  extras = await loadDexExtras();
+  // Görev BOSS-ADLARI-DEX: ekran gibi kâğıt bossları da (savaş motoruyla türetilir; ilk yükleme daha uzun).
+  extras = { ...(await loadDexExtras()), bosslar: await loadDexBosses() };
   setLang('tr');
   dex = buildDex({ ...extras, mapNames: {} });
-});
+}, 60_000);
 const html = (initial: DexView) => renderToStaticMarkup(<Dungeondex onBack={() => {}} extras={extras} initial={initial} />);
 
 describe('Dungeondex kataloğu', () => {
@@ -37,14 +38,16 @@ describe('Dungeondex kataloğu', () => {
     expect(dex.buyu).toHaveLength(339);
     // Görev KATALOG-F2: 330 SRD canavarı + Dungeondex'teki kadim yaratıklar (`data/canavarlar-kadim.json`; gizli varyantlar yok).
     // KATALOG-DEX-DENGE-HAZIRLIK: + 30 Mühür Ruhu (`data/bosslar-muhur.json`); toplam 382.
+    // Görev BOSS-ADLARI-DEX: + 3 kâğıt boss (Hex, Tarvok, Mora; `data/dungeondex-bosslar.json`); toplam 385.
     const gizli = new Set((kadimJson as unknown as { dexGizli: string[] }).dexGizli);
     const kadim = new Set(kadimMonsters().filter((m) => !gizli.has(m.id)).map((m) => m.id));
     const muhur = new Set(muhurMonsters().map((m) => m.id));
     expect(muhur.size).toBe(30);
-    expect(dex.canavar).toHaveLength(330 + muhur.size + kadim.size);
-    expect(dex.canavar).toHaveLength(382);
+    const boss = new Set(['hex', 'tarvok', 'mora']);
+    expect(dex.canavar).toHaveLength(330 + muhur.size + kadim.size + boss.size);
+    expect(dex.canavar).toHaveLength(385);
     expect(dex.canavar.filter((e) => gizli.has(e.id))).toEqual([]);
-    for (const e of dex.canavar) if (!kadim.has(e.id) && !muhur.has(e.id)) expect((srdMonsters.monsters as Record<string, unknown>)[e.id], e.id).toBeDefined();
+    for (const e of dex.canavar) if (!kadim.has(e.id) && !muhur.has(e.id) && !boss.has(e.id)) expect((srdMonsters.monsters as Record<string, unknown>)[e.id], e.id).toBeDefined();
     const armorCount = armor.filter((a) => (a as { srd?: string }).srd).length;
     expect(dex.esya).toHaveLength(items.length + weapons.length + armorCount);
     expect(dex.tur.map((e) => e.id).sort()).toEqual(races.map((r) => r.id).sort());
@@ -111,6 +114,37 @@ describe('Dungeondex kataloğu', () => {
     expect(f2.rows[0]!.text?.tr).toContain('Taş Uyanışı');
     expect(dex.canavar.find((e) => e.id === 'cim')!.sections.some((s) => s.title === 'Faz 2 (yarı can)')).toBe(false);
     expect(dex.canavar.find((e) => e.id === 'mirage')!.links.map((l) => l.id)).toEqual(expect.arrayContaining(['charmed', 'frightened']));
+  });
+
+  it('BOSS-ADLARI-DEX: Hex, Tarvok, Mora Dungeondex\'te; değerler kâğıttan (savaştaki kâğıt düşmanla aynı), eşyalar katalog kaydına bağlı', async () => {
+    const { kagitSheet, sheetFoeCombatant } = await import('../app/sheetFoe');
+    const B = t().dex.pro.anaBoss;
+    for (const id of ['hex', 'tarvok', 'mora']) {
+      const e = dex.canavar.find((x) => x.id === id)!;
+      const sheet = kagitSheet(`kagit:${id}`)!;
+      const c = sheetFoeCombatant(sheet, { id });
+      expect(e.name, id).toBe(B[id]!.tam);
+      expect(e.header, id).toBe(`Orta İnsansı · CR ${sheet.bossProfili!.cr}`);
+      const facts = Object.fromEntries(e.facts);
+      expect([facts['AC'], facts['HP']], id).toEqual([String(c.ac), String(c.maxHp)]);
+      expect(e.img, id).toBe(`boss/${id}.webp`);
+      expect(e.desc?.tr && e.desc.en, id).toBeTruthy();
+      expect(e.tags, id).toEqual(['Ana boss']);
+      expect(e.sections[0]!.rows.some((r) => r.tag?.startsWith('Efsanevi')), id).toBe(true);
+      // Savaşta seçilebilen canavar listesine karışmaz.
+      expect(monsters.some((m) => m.id === id) || kadimMonsters().some((m) => m.id === id) || muhurMonsters().some((m) => m.id === id), id).toBe(false);
+    }
+    expect(Object.fromEntries(dex.canavar.find((x) => x.id === 'hex')!.facts)['Sınıf']).toBe('Paladin 11 · Warlock 5 · Sorcerer 4');
+    // Silahlıyken Unarmed Strike ve fırlatma kopyası yazılmaz.
+    expect(Object.fromEntries(dex.canavar.find((x) => x.id === 'mora')!.facts)['Saldırılar']).toBe('Quarterstaff');
+    expect(Object.fromEntries(dex.canavar.find((x) => x.id === 'tarvok')!.facts)['Saldırılar']).toBe('Maul, Javelin');
+    expect(dex.canavar.find((x) => x.id === 'mora')!.links.filter((l) => l.cat === 'esya').map((l) => l.id))
+      .toEqual(['abandoned-phylactery-pendulum', 'robe-of-the-blindspot']);
+    expect(dex.canavar.find((x) => x.id === 'hex')!.links.filter((l) => l.cat === 'esya').map((l) => l.id))
+      .toEqual(['kaltakkirans-paladin-armor', 'kaltakkirans-maw-chain-greatsword']);
+    // Arama ada göre bulur; Mora'nın ışınlanan efsanevi eylemi okunur.
+    expect(dexSearch(dex.canavar, 'princeps', {}).map((x) => x.id)).toEqual(['hex']);
+    expect(dex.canavar.find((x) => x.id === 'mora')!.sections[0]!.rows.find((r) => r.name === 'Gölge Kayması')?.text?.ui).toBe('30 ft ışınlanır.');
   });
 
   it('bağlantılar yalnız var olan kayıtlara', () => {

@@ -1,0 +1,26 @@
+{
+ "_aciklama": "Görev BOSS-ADLARI-DEX: Dungeondex canavar kategorisindeki kâğıt bosslar (savaşta seçilebilen canavar listesine girmez). `kagit`: data/kagit-dusmanlar.json kaydı; ad, CR, AC, HP, hız, yetenekler, sınıf/seviye, saldırılar, eşyalar, Legendary Resistance, efsanevi eylemler ve Faz 2 kâğıttan ve boss profilinden, savaştaki kâğıt düşmanla aynı yoldan (src/app/sheetFoe.ts sheetFoeCombatant) Dungeondex açılırken türetilir; burada yalnız liste ve kısa özet. Görsel boss profilinin `gorsel` anahtarıyla data/boss-gorsel.json'dan. `ozet`: TR/EN kısa betimleme (savaş tarzı; hikâye ve nerede çıktığı yazılmaz).",
+ "bosslar": [
+  {
+   "kagit": "hex",
+   "ozet": {
+    "tr": "Celestial soyundan bir yemin bozan Paladin; Warlock ve Sorcerer güçleriyle beslenen, ağır zırhlı bir ön saf savaşçısı. Dev kılıcıyla yakın dövüşte durur, çevresine korku saçar ve kaçan düşmanı yanına çeker. Canı yarıya inince ikinci evresine geçer.",
+    "en": "An oathbreaker Paladin of Celestial blood, fueled by Warlock and Sorcerer power: a heavily armored front-line fighter. Holds the line with a greatsword, spreads fear around itself and drags fleeing foes back into reach. At half Hit Points it enters a second phase."
+   }
+  },
+  {
+   "kagit": "tarvok",
+   "ozet": {
+    "tr": "Taş soyundan bir Goliath; Barbarian öfkesini Fighter disipliniyle birleştiren bir dev. Zincirli monolit çekiciyle çevresindeki herkesi döver, savurur ve yere serer, ağır darbelere dayanır. Canı yarıya inince öfkesi büyür.",
+    "en": "A Stone Goliath who pairs Barbarian rage with Fighter discipline. Batters, hurls and knocks down everyone around it with a chained monolith maul and shrugs off heavy blows. At half Hit Points its fury grows."
+   }
+  },
+  {
+   "kagit": "mora",
+   "ozet": {
+    "tr": "Drow soyundan bir büyücü; Wizard, Sorcerer ve Warlock büyülerini harmanlayan bir kontrolcü. Yanılsama, korku ve zihin büyüleriyle savaş alanını yönetir, gölgeler arasında kayarak mesafesini korur. Canı yarıya inince ikinci evresine geçer.",
+    "en": "A Drow spellcaster who blends Wizard, Sorcerer and Warlock magic into a battlefield controller. Rules the fight with illusion, fear and mind magic and keeps its distance by slipping through shadows. At half Hit Points it enters a second phase."
+   }
+  }
+ ]
+}

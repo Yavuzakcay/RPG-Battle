@@ -9,7 +9,7 @@ import { t, useLang, type Lang } from '../i18n';
 import { APP_NAME } from '../app/appName';
 import notice from '../../NOTICE?raw';
 import {
-  buildDex, dexFilters, dexSearch, loadDexExtras, shownText, dexVisibleCount, DEX_CATS, DEX_PAGE, DEX_SUBCLASS_EXPECTED, DEX_VISIBLE_FILTERS,
+  buildDex, dexFilters, dexSearch, loadDexExtras, loadDexBosses, shownText, dexVisibleCount, DEX_CATS, DEX_PAGE, DEX_SUBCLASS_EXPECTED, DEX_VISIBLE_FILTERS,
   type DexCat, type DexEntry, type DexExtras, type DexLink, type DexText,
 } from '../dungeondex/catalog';
 import { BookFrame, DexCover, PlateText, useCover } from '../dungeondex/book/Book';
@@ -55,7 +55,8 @@ export function Dungeondex(props: { onBack: () => void; /** Testler: hazır ek v
   useEffect(() => {
     if (extras) return;
     let live = true;
-    Promise.all([loadMonsters(), loadDexExtras()]).then(([, x]) => { if (live) setExtras(x); }, () => { if (live) setError(true); });
+    // Görev BOSS-ADLARI-DEX: kâğıt bosslar (Hex, Tarvok, Mora) savaş motoruyla türetilir; katalog tablolarıyla birlikte beklenir.
+    Promise.all([loadMonsters(), loadDexExtras(), loadDexBosses()]).then(([, x, bosslar]) => { if (live) setExtras({ ...x, bosslar }); }, () => { if (live) setError(true); });
     return () => { live = false; };
   }, [extras]);
   // Canavar ortamları için harita adları (yalnız canavar kategorisi açılınca; gizli haritalar yok).
@@ -205,7 +206,8 @@ function Vitrine(props: { entry: DexEntry | null }) {
   if (!e) return <div className="ddk-vitrin-logo" data-testid="dex-vitrin-logo"><img src={`${BASE}logo/logo-masaustu.webp`} alt={APP_NAME} decoding="async" draggable={false} /></div>;
   if (e.cat === 'canavar') {
     // Katalog canavarları (kadim yaratıklar, mücevher ejderhaları) da: jetonları `avatar` (ör. boss/<kimlik>.webp).
-    const src = (monsters.find((m) => m.id === e.id) ?? katalogMonsters.find((m) => m.id === e.id))?.avatar ?? `monsters/${e.id}.webp`;
+    // Görev BOSS-ADLARI-DEX: kâğıt bossun portresi kayıtta (`img`).
+    const src = e.img ?? (monsters.find((m) => m.id === e.id) ?? katalogMonsters.find((m) => m.id === e.id))?.avatar ?? `monsters/${e.id}.webp`;
     return broken !== src ? <img src={`${BASE}${src}`} alt={e.name} onError={() => setBroken(src)} /> : <VitrineFallback entry={e} />;
   }
   // GECE-KATALOG-KALAN (yalnız görünüm): görsel varyantı olan eşyada seçici (varsayılan: boss yenildiyse kuraldaki varyant).

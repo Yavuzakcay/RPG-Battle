@@ -157,12 +157,25 @@ describe('Grup 2: saldırı ekleri ve pasifler', () => {
     expect(run(108).filter((e) => e.type === 'save_resolved')).toHaveLength(1);
   });
 
-  it('Continent Tail: hedefin 15 ft çevresi savrulur ve Prone', async () => {
+  it('Tectonic Tail: hedefin 15 ft çevresi savrulur ve Prone', async () => {
     const { a2Events } = await import('./ridersA2');
     const s = arena109('dragon-of-hexonia-a', [foe('A', 9), foe('B', 10)]);
-    const ev = a2Events(s, C(s, 'D'), C(s, 'A'), 'Continent Tail', () => 0.5);
+    const ev = a2Events(s, C(s, 'D'), C(s, 'A'), 'Tectonic Tail', () => 0.5);
     expect(ev.filter((e) => e.type === 'condition_changed' && e.condition === 'Prone')).toHaveLength(2);
     expect(ev.some((e) => e.type === 'pushed')).toBe(true);
+  });
+
+  it('BOSS-ADLARI-DEX: eski saldırı adları (yarım kalmış kayıt) aynı eklere ve save ekine bağlı', async () => {
+    const { a2Of } = await import('./ridersA2');
+    const { saveExtraRolls } = await import('./katalog109Hit');
+    const { riderOf } = await import('./riders');
+    const s = arena109('dragon-of-hexonia-a', [foe('A', 9)]);
+    expect(a2Of(s, 'dragon-of-hexonia-a', 'Continent Tail')).toEqual(a2Of(s, 'dragon-of-hexonia-a', 'Tectonic Tail'));
+    expect(a2Of(s, 'dragon-of-hexonia-a', 'Continent-Shaper Claw')?.effect).toMatchObject({ ac: -3 });
+    expect(saveExtraRolls(s, C(s, 'D'), 'Continent Judgment Breath', () => 0.5)[0]).toMatchObject({ type: 'radiant' });
+    expect(saveExtraRolls(s, C(s, 'D'), 'Judgment Breath', () => 0.5)[0]).toMatchObject({ type: 'radiant' });
+    expect(riderOf('dragon-of-hexonia-a', 'Crushing Continental Presence')).toEqual(riderOf('dragon-of-hexonia-a', 'Crushing Presence'));
+    expect(riderOf('dragon-of-hexonia-a', 'Crushing Presence')?.conditions?.[0]).toMatchObject({ condition: 'Paralyzed' });
   });
 });
 

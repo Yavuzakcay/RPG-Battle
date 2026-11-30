@@ -9,7 +9,7 @@ import { subclassesOf } from '../rules/classFeatures';
 import { classes } from '../data';
 import { setLang } from '../i18n';
 import { allInvocations } from '../rules/invocations';
-import { buildDex, loadDexExtras, CONDITION_IDS, DEX_CATS, type DexCat, type DexEntry } from './catalog';
+import { buildDex, loadDexBosses, loadDexExtras, CONDITION_IDS, DEX_CATS, type DexCat, type DexEntry } from './catalog';
 import { FX, SIMGE } from '../ui/fx/fxPlan';
 import { STATUS_SPRITES } from '../ui/statusFx';
 import esleme from '../../data/dungeondex-gorsel-esleme.json';
@@ -30,8 +30,9 @@ let dex: Record<DexCat, DexEntry[]>;
 beforeAll(async () => {
   await loadMonsters();
   setLang('tr');
-  dex = buildDex({ ...(await loadDexExtras()), mapNames: {} });
-});
+  // Görev BOSS-ADLARI-DEX: ekran gibi kâğıt bosslar da (savaş motoruyla türetilir; ilk yükleme daha uzun).
+  dex = buildDex({ ...(await loadDexExtras()), bosslar: await loadDexBosses(), mapNames: {} });
+}, 30_000);
 
 describe('Dungeondex görsel eşlemesi', () => {
   it('kategoriler Dungeondex kategorileriyle aynı; her Dungeondex kaydının eşlemesi var', () => {
@@ -56,7 +57,10 @@ describe('Dungeondex görsel eşlemesi', () => {
     for (const id of Object.keys((srdMonsters as unknown as { monsters: Record<string, unknown> }).monsters)) has('canavar', id);
     // Görev KATALOG-F2: + Dungeondex'teki kadim yaratıklar (görsel hazırlanıyor: yedek glifi).
     // KATALOG-DEX-DENGE-HAZIRLIK: + Mühür Ruhu (30).
-    expect(Object.keys(E.kategoriler.canavar)).toHaveLength(monsters.length + dex.canavar.filter((e) => katalogMonsters.some((m) => m.id === e.id)).length);
+    // Görev BOSS-ADLARI-DEX: + 3 kâğıt boss (portre data/boss-gorsel.json ana).
+    const boss = new Set(['hex', 'tarvok', 'mora']);
+    expect(Object.keys(E.kategoriler.canavar)).toHaveLength(monsters.length + dex.canavar.filter((e) => katalogMonsters.some((m) => m.id === e.id) || boss.has(e.id)).length);
+    for (const id of boss) expect(E.kategoriler.canavar[id], id).toMatchObject({ kaynak: 'jeton', ref: `boss/${id}.webp`, durum: 'var' });
     for (const id of srdIds((srdFeats as unknown as { feats: Array<{ id: string }> }).feats)) has('feat', id);
     for (const s of (srdSpecies as unknown as { species: Array<{ id: string }> }).species) has('tur', s.id);
     for (const r of races) for (const l of r.lineages ?? []) has('altsoy', `${r.id}/${l.id}`);

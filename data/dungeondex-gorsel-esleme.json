@@ -1591,7 +1591,10 @@
     "sigmadrake": {"kaynak":"jeton","ref":"boss/sigmadrake.webp","durum":"var","ad":"Sigmadrake"},
     "gamlet": {"kaynak":"jeton","ref":"boss/gamlet.webp","durum":"var","ad":"Gamlet"},
     "gammyr": {"kaynak":"jeton","ref":"boss/gammyr.webp","durum":"var","ad":"Gammyr"},
-    "gammadrake": {"kaynak":"jeton","ref":"boss/gammadrake.webp","durum":"var","ad":"Gammadrake"}
+    "gammadrake": {"kaynak":"jeton","ref":"boss/gammadrake.webp","durum":"var","ad":"Gammadrake"},
+    "hex": {"kaynak":"jeton","ref":"boss/hex.webp","durum":"var","ad":"Hex, Princeps Tenebrarum"},
+    "tarvok": {"kaynak":"jeton","ref":"boss/tarvok.webp","durum":"var","ad":"Dağezen Tarvok"},
+    "mora": {"kaynak":"jeton","ref":"boss/mora.webp","durum":"var","ad":"Al-İha Mora"}
   },
   "tur": {
     "celestial": {"kaynak":"jeton","ref":"characters/celestial-male-fighter.webp","durum":"var","ad":"Celestial","not":"24 sınıf-genel jeton (celestial-<male|female>-<sınıf>)","gorunum":{"raceId":"celestial","classId":"fighter","gender":"erkek"}},

@@ -228,6 +228,18 @@ export async function monsterRows(): Promise<{ rows: GRow[]; info: MonsterInfo }
     return { ...base, kaynak: 'jeton', ref, durum: same.length ? 'genel' : 'var',
       ...(same.length ? { eksik: `kendi görseli yok (aynı görüntü: ${same.join(', ')})`, oneri: `public/monsters/${m.id}.webp`, not: `aynı görüntü: ${same.join(', ')}` } : {}) };
   });
+  // Görev BOSS-ADLARI-DEX: Dungeondex'teki kâğıt bosslar (data/dungeondex-bosslar.json): portre boss profilinin `gorsel` anahtarıyla
+  // data/boss-gorsel.json `ana`'dan; yoksa yedek (uydurma görsel yok).
+  const kagit = read<{ kagitlar: Record<string, { sheet: { name: string; bossProfili?: { gorsel?: string } } }> }>('data/kagit-dusmanlar.json').kagitlar;
+  const ana = read<{ ana: Record<string, { dosya?: string | null }> }>('data/boss-gorsel.json').ana;
+  for (const b of read<{ bosslar: Array<{ kagit: string }> }>('data/dungeondex-bosslar.json').bosslar) {
+    const k = kagit[b.kagit];
+    if (!k) continue;
+    const ref = ana[k.sheet.bossProfili?.gorsel ?? '']?.dosya;
+    const base = { cat: 'canavar', id: b.kagit, ad: k.sheet.name, tur: 'kâğıt boss (portre)' };
+    rows.push(ref && pub(ref) ? { ...base, kaynak: 'jeton', ref, durum: 'var' }
+      : { ...base, kaynak: 'yedek', ref: 'yedek:nesne', durum: 'yedek', eksik: 'boss portresi yok', oneri: `public/boss/${b.kagit}.webp (data/boss-gorsel.json ana)` });
+  }
   return { rows, info: { sameAs, distinct: byHash.size, files: files.length, uyku: files.filter((f) => f.endsWith('-uyku.webp')).map((f) => f.replace(/-uyku\.webp$/, '')) } };
 }
 
