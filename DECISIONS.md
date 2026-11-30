@@ -2,7 +2,7 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
-## SAKATLIK-KAPANIS: iki onay ve simge envanteri (2026-11-30; kod davranışı değişmedi, kural sürümü 116 ve kayıt sürümü 31 aynı)
+## SAKATLIK-KAPANIS: iki onay ve simge envanteri (2026-11-30; kod davranışı değişmedi, kural ve kayıt sürümü bu görevde artmadı)
 
 - **Kampta Pact Magic eşitliği (onaylandı 2026-11-30):** SAKATLIK-S4'teki öneri kesinleşti: ortak Spellcasting yuvası ile ayrı Pact
   yuvası büyüye eşit seviyedeyse Pact harcanır (kısa dinlenmede döner), daha düşük uygun yuva varsa o. Kod S4'teki gibi

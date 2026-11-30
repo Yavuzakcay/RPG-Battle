@@ -434,7 +434,7 @@ seruven-ui, birakDugmesi, dikeyYerlesim, readyPanel, src/i18n). `node scripts/se
 - Liman tapınağı: Liman'da `hub.tapinak: true` (tedavi, diriltme, tasma); şifa binası ve "Tapınak: dinlen" satırı yalnız tapınaklı
   yerleşimde, Kral Kalesi ve kopyaları tapınaksız. `data/yerlesim.json`, `sehirGorunum.ts` `dugumHedefi`, test `src/ui/sakatlikPickers.test.tsx`.
 
-Kural sürümü (116) ve kayıt sürümü (31) değişmedi: onaylar mevcut davranışı kesinleştirdi, yeni mekanik/olay yok.
+Bu görev kural ve kayıt sürümünü artırmadı: onaylar mevcut davranışı kesinleştirdi, yeni mekanik/olay yok.
 
 ### Simge envanteri (yalnız tespit; simge çizilmedi)
 
