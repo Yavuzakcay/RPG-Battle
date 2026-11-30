@@ -70,7 +70,7 @@ const PROTECTED = [/Thangorodrim/i, /Zettaflare/i, /Ancalagon/i, /Placidusax/i, 
   /Sapphire/i, /Emerald/i, /Amethyst/i, /Topaz/i, /Ruby/i, /Crystal Dragon/i, /Safir/i, /Zümrüt/i, /Ametist/i, /Yakut/i, /Kristal Ejderha/i];
 const MONSTER_KEYS = new Set(['id', 'faz2', 'creatureType', 'swim', 'kaynak', 'riders', 'name', 'initiative', 'srdPage', 'egitimli', 'size', 'ac', 'hp', 'speed', 'fly',
   'avatar', 'jetonOlcek', 'abilities', 'saves', 'skills', 'darkvision', 'bonusActions', 'cr', 'attacks', 'traits', 'packTactics', 'undeadFortitude', 'multiattack',
-  'regeneration', 'resistances', 'immunities', 'vulnerabilities', 'unsupported']);
+  'regeneration', 'resistances', 'immunities', 'vulnerabilities', 'unsupported', 'eskiAdlar']);
 const ATTACK_KEYS = new Set(['name', 'bonusAction', 'bonus', 'damage', 'recharge', 'repeat', 'damageDice', 'damageType', 'save', 'rider', 'ranged', 'reachFt', 'range', 'area']);
 const DAMAGE = ['acid', 'bludgeoning', 'cold', 'fire', 'force', 'lightning', 'necrotic', 'piercing', 'poison', 'psychic', 'radiant', 'slashing', 'thunder'];
 const ids = () => K.canavarlar.map((m) => m.id);
@@ -121,7 +121,23 @@ describe('KATALOG-F2: kadim yaratık kayıtları', () => {
         expect(m.attacks.some((a) => a.name === atk), `${m.id}:${atk}`).toBe(true);
         expect(attackRiders[`${m.id}:${atk}`], `${m.id}:${atk}`).toBeDefined();
       }
+      // Görev BOSS-ADLARI-DEX: eski ad artık saldırı adı değil, yeni ad saldırı adı; eki eski adla da bulunur.
+      for (const [eski, yeni] of Object.entries(m.eskiAdlar ?? {})) {
+        expect(m.attacks.some((a) => a.name === yeni) && !m.attacks.some((a) => a.name === eski), `${m.id}:${eski}`).toBe(true);
+        expect(attackRiders[`${m.id}:${eski}`], `${m.id}:${eski}`).toBe(attackRiders[`${m.id}:${yeni}`]);
+      }
     }
+  });
+  it('BOSS-ADLARI-DEX: bir yaratığın saldırı/özellik adlarında "Continent" en çok bir kez; Hexonia\'nın yeni adları', () => {
+    const feats = (kadimJson as unknown as { ozellikler: Record<string, Array<{ anahtar: string; ad: string }>> }).ozellikler;
+    for (const m of K.canavarlar) {
+      const adlar = new Set([...m.attacks.map((a) => a.name), ...(feats[m.id] ?? []).map((f) => f.ad.replace(/ \(.*$/, ''))]);
+      expect([...adlar].filter((a) => /Continent/.test(a)).length, m.id).toBeLessThanOrEqual(1);
+    }
+    expect(getMonster('dragon-of-hexonia-a').attacks.map((a) => a.name))
+      .toEqual(['World-Breaker Bite', 'Shaper Claw', 'Tectonic Tail', 'Crushing Presence', 'Judgment Breath']);
+    // Kimlikler (açıklama anahtarları) eski adlarla aynı kaldı.
+    expect(feats['dragon-of-hexonia-a']!.find((f) => f.ad === 'Tectonic Tail')?.anahtar).toBe('dragon-of-hexonia-a/action:continent-tail');
   });
   it('belge sayıları: CR, AC, HP, boyut; mücevher nefesi ve hızlar; Faz 2 blokları; varyantlar', () => {
     expect(Object.keys(DOC).sort()).toEqual([...ids()].sort());

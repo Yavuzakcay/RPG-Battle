@@ -323,7 +323,7 @@
      "repeat": 1
     },
     {
-     "name": "Continent-Shaper Claw",
+     "name": "Shaper Claw",
      "bonus": 25,
      "damage": "40 (5d10 + 13) Slashing damage plus 22 (4d10) Force damage.",
      "damageDice": "5d10+13",
@@ -334,7 +334,7 @@
      "repeat": 2
     },
     {
-     "name": "Continent Tail",
+     "name": "Tectonic Tail",
      "bonus": 25,
      "damage": "45 (5d12 + 13) Bludgeoning damage.",
      "damageDice": "5d12+13",
@@ -345,7 +345,7 @@
      "repeat": 1
     },
     {
-     "name": "Crushing Continental Presence",
+     "name": "Crushing Presence",
      "bonus": 0,
      "damage": "Wisdom Saving Throw: DC 32, each enemy in a 60-foot Emanation originating from the attacker. Failure: The target has the Paralyzed condition for 1 minute.",
      "save": {
@@ -368,7 +368,7 @@
      }
     },
     {
-     "name": "Continent Judgment Breath",
+     "name": "Judgment Breath",
      "bonus": 0,
      "damage": "Constitution Saving Throw: DC 32, each enemy in a 300-foot-long, 30-foot-wide Line. Failure: 165 (30d10) Force damage plus 110 (20d10) Radiant damage, and a foe reduced to 0 Hit Points is disintegrated; allies and cities take no damage. Success: Half damage.",
      "save": {
@@ -395,7 +395,7 @@
      }
     }
    ],
-   "traits": "Uçma 200 ft. Legendary Resistance (6/Day), Continent Scale, Ten Seals Core, Out-of-Time Storm, Spell-Reflecting Crystal Shell, Size Shift. Multiattack: The dragon uses Crushing Continental Presence, then makes one World-Breaker Bite, two Continent-Shaper Claw, and one Continent Tail attack.",
+   "traits": "Uçma 200 ft. Legendary Resistance (6/Day), Continent Scale, Ten Seals Core, Out-of-Time Storm, Spell-Reflecting Crystal Shell, Size Shift. Multiattack: The dragon uses Crushing Presence, then makes one World-Breaker Bite, two Shaper Claw, and one Tectonic Tail attack.",
    "immunities": [
     "acid",
     "cold",
@@ -422,9 +422,9 @@
     "Trait: Out-of-Time Storm (iki inisiyatif 30 ve 15; turda bir tepkisiz iptal)",
     "Trait: Spell-Reflecting Crystal Shell (büyü yansıtma)",
     "Trait: Size Shift (serbest eylemle boyut değiştirme)",
-    "Multiattack (kısmi): Crushing Continental Presence ayrı eylem (alan 60 ft türetildi)",
-    "Continent Judgment Breath: ikinci hasar (20d10 radiant), atomlarına ayırma, gökten dikey sütun seçeneği",
-    "Continent-Shaper Claw: 1 tur AC −3; Continent Tail: 15 ft yarıçapta 40 ft savurma",
+    "Multiattack (kısmi): Crushing Presence ayrı eylem (alan 60 ft türetildi)",
+    "Judgment Breath: ikinci hasar (20d10 radiant), atomlarına ayırma, gökten dikey sütun seçeneği",
+    "Shaper Claw: 1 tur AC −3; Tectonic Tail: 15 ft yarıçapta 40 ft savurma",
     "Seal That Strips Darkness (1/UD): anlatı eylemi",
     "Legendary Actions: Tectonic Shift yükseltme/çökertme; Ten Seals Burst Dispel ve dost iyileşmesi"
    ],
@@ -444,7 +444,7 @@
      ],
      "status": "uygulandı"
     },
-    "Continent-Shaper Claw": {
+    "Shaper Claw": {
      "extra": [
       {
        "dice": "4d10",
@@ -453,12 +453,12 @@
      ],
      "status": "uygulandı"
     },
-    "Continent Tail": {
+    "Tectonic Tail": {
      "prone": {},
      "status": "kısmen",
      "unsupported": "savurma"
     },
-    "Crushing Continental Presence": {
+    "Crushing Presence": {
      "conditions": [
       {
        "condition": "Paralyzed",
@@ -468,6 +468,12 @@
      ],
      "status": "uygulandı"
     }
+   },
+   "eskiAdlar": {
+    "Continent-Shaper Claw": "Shaper Claw",
+    "Continent Tail": "Tectonic Tail",
+    "Crushing Continental Presence": "Crushing Presence",
+    "Continent Judgment Breath": "Judgment Breath"
    }
   },
   {
@@ -514,7 +520,7 @@
      "repeat": 1
     },
     {
-     "name": "Continent-Shaper Claw",
+     "name": "Shaper Claw",
      "bonus": 25,
      "damage": "40 (5d10 + 13) Slashing damage plus 22 (4d10) Force damage.",
      "damageDice": "5d10+13",
@@ -525,7 +531,7 @@
      "repeat": 2
     },
     {
-     "name": "Continent Tail",
+     "name": "Tectonic Tail",
      "bonus": 25,
      "damage": "45 (5d12 + 13) Bludgeoning damage.",
      "damageDice": "5d12+13",
@@ -536,7 +542,7 @@
      "repeat": 1
     },
     {
-     "name": "Crushing Continental Presence",
+     "name": "Crushing Presence",
      "bonus": 0,
      "damage": "Wisdom Saving Throw: DC 32, each enemy in a 60-foot Emanation originating from the attacker. Failure: The target has the Paralyzed condition for 1 minute.",
      "save": {
@@ -559,7 +565,7 @@
      }
     },
     {
-     "name": "Continent Judgment Breath",
+     "name": "Judgment Breath",
      "bonus": 0,
      "damage": "Constitution Saving Throw: DC 32, each enemy in a 300-foot-long, 30-foot-wide Line. Failure: 165 (30d10) Force damage plus 110 (20d10) Radiant damage, and a foe reduced to 0 Hit Points is disintegrated; allies and cities take no damage. Success: Half damage.",
      "save": {
@@ -586,7 +592,7 @@
      }
     }
    ],
-   "traits": "Uçma 200 ft. Legendary Resistance (6/Day), Continent Scale, Ten Seals Core, Out-of-Time Storm, Spell-Reflecting Crystal Shell, Size Shift. Multiattack: The dragon uses Crushing Continental Presence, then makes one World-Breaker Bite, two Continent-Shaper Claw, and one Continent Tail attack.",
+   "traits": "Uçma 200 ft. Legendary Resistance (6/Day), Continent Scale, Ten Seals Core, Out-of-Time Storm, Spell-Reflecting Crystal Shell, Size Shift. Multiattack: The dragon uses Crushing Presence, then makes one World-Breaker Bite, two Shaper Claw, and one Tectonic Tail attack.",
    "immunities": [
     "acid",
     "cold",
@@ -613,9 +619,9 @@
     "Trait: Out-of-Time Storm (iki inisiyatif 30 ve 15; turda bir tepkisiz iptal)",
     "Trait: Spell-Reflecting Crystal Shell (büyü yansıtma)",
     "Trait: Size Shift (serbest eylemle boyut değiştirme)",
-    "Multiattack (kısmi): Crushing Continental Presence ayrı eylem (alan 60 ft türetildi)",
-    "Continent Judgment Breath: ikinci hasar (20d10 radiant), atomlarına ayırma, gökten dikey sütun seçeneği",
-    "Continent-Shaper Claw: 1 tur AC −3; Continent Tail: 15 ft yarıçapta 40 ft savurma",
+    "Multiattack (kısmi): Crushing Presence ayrı eylem (alan 60 ft türetildi)",
+    "Judgment Breath: ikinci hasar (20d10 radiant), atomlarına ayırma, gökten dikey sütun seçeneği",
+    "Shaper Claw: 1 tur AC −3; Tectonic Tail: 15 ft yarıçapta 40 ft savurma",
     "Seal That Strips Darkness (1/UD): anlatı eylemi",
     "Legendary Actions: Tectonic Shift yükseltme/çökertme; Ten Seals Burst Dispel ve dost iyileşmesi"
    ],
@@ -635,7 +641,7 @@
      ],
      "status": "uygulandı"
     },
-    "Continent-Shaper Claw": {
+    "Shaper Claw": {
      "extra": [
       {
        "dice": "4d10",
@@ -644,12 +650,12 @@
      ],
      "status": "uygulandı"
     },
-    "Continent Tail": {
+    "Tectonic Tail": {
      "prone": {},
      "status": "kısmen",
      "unsupported": "savurma"
     },
-    "Crushing Continental Presence": {
+    "Crushing Presence": {
      "conditions": [
       {
        "condition": "Paralyzed",
@@ -659,6 +665,12 @@
      ],
      "status": "uygulandı"
     }
+   },
+   "eskiAdlar": {
+    "Continent-Shaper Claw": "Shaper Claw",
+    "Continent Tail": "Tectonic Tail",
+    "Crushing Continental Presence": "Crushing Presence",
+    "Continent Judgment Breath": "Judgment Breath"
    }
   },
   {
@@ -3524,7 +3536,7 @@
    },
    {
     "anahtar": "dragon-of-hexonia-a/action:crushing-continental-presence",
-    "ad": "Crushing Continental Presence",
+    "ad": "Crushing Presence",
     "tur": "action"
    },
    {
@@ -3534,17 +3546,17 @@
    },
    {
     "anahtar": "dragon-of-hexonia-a/action:continent-shaper-claw",
-    "ad": "Continent-Shaper Claw",
+    "ad": "Shaper Claw",
     "tur": "action"
    },
    {
     "anahtar": "dragon-of-hexonia-a/action:continent-tail",
-    "ad": "Continent Tail",
+    "ad": "Tectonic Tail",
     "tur": "action"
    },
    {
     "anahtar": "dragon-of-hexonia-a/action:continent-judgment-breath",
-    "ad": "Continent Judgment Breath (Recharge 5–6)",
+    "ad": "Judgment Breath (Recharge 5–6)",
     "tur": "action"
    },
    {
@@ -3606,7 +3618,7 @@
    },
    {
     "anahtar": "dragon-of-hexonia-b/action:crushing-continental-presence",
-    "ad": "Crushing Continental Presence",
+    "ad": "Crushing Presence",
     "tur": "action"
    },
    {
@@ -3616,17 +3628,17 @@
    },
    {
     "anahtar": "dragon-of-hexonia-b/action:continent-shaper-claw",
-    "ad": "Continent-Shaper Claw",
+    "ad": "Shaper Claw",
     "tur": "action"
    },
    {
     "anahtar": "dragon-of-hexonia-b/action:continent-tail",
-    "ad": "Continent Tail",
+    "ad": "Tectonic Tail",
     "tur": "action"
    },
    {
     "anahtar": "dragon-of-hexonia-b/action:continent-judgment-breath",
-    "ad": "Continent Judgment Breath (Recharge 5–6)",
+    "ad": "Judgment Breath (Recharge 5–6)",
     "tur": "action"
    },
    {

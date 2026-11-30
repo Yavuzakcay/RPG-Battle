@@ -1,6 +1,6 @@
 /**
  * Görev KATALOG-GUC-TAM (kural sürümü 109): save'li canavar saldırısının ikinci hasar türü (`saveEk`: Continent Roar Breath
- * 15d8 kuvvet + 8d8 gök gürültüsü, Continent Judgment Breath, Cosmic Fling, Void-Lightning Strike). Zar bir kez atılır (alan
+ * 15d8 kuvvet + 8d8 gök gürültüsü, Judgment Breath, Cosmic Fling, Void-Lightning Strike). Zar bir kez atılır (alan
  * saldırısında bütün hedeflere aynı), başarıda yarı (`halfOnSave`), hedefin direnciyle (`damageEffect`). 108 ve altında boş.
  */
 import { rollDice, rollTag, type Rng } from '../rules/dice';

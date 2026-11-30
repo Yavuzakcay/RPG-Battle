@@ -1202,6 +1202,11 @@ export interface Monster {
   swim?: number;
   kaynak?: string;
   riders?: Record<string, unknown>;
+  /**
+   * Görev BOSS-ADLARI-DEX: eski saldırı adı → yeni ad (yalnız katalog canavarı). Yarım kalmış kayıtlı savaştaki savaşçının saldırısı
+   * eski adı taşır; ekler (`riders`, `data/katalog-gucler.json`) eski adla da bulunur. Görünen ad ve kimlikler yeni kayıtta.
+   */
+  eskiAdlar?: Record<string, string>;
   name: string;
   /** KAPSAM103 (kural sürümü 103+): SRD stat bloğundaki "Initiative +X" (`scripts/srd-canavar.mjs`; yoksa DEX değiştiricisi). */
   initiative?: number;

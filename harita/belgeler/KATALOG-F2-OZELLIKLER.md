@@ -8,7 +8,8 @@ Kaynak: "Kadim Yaratıklar ve Mücevher Ejderhası Kataloğu" PDF'i. İsimler bi
 - Kozmik Anka Kuşu → **Cosmic Phoenix** (`kozmik-anka`, `kozmik-anka-savas`)
 - Kozmik Kor Yumurtası → **Ember Egg**
 - Cthulhu Kraken → **Ocean-Nightmare** (1. form) + **Titan of Nightmare** (2. form)
-- Thangorodrim Tail → **Continent Tail** · Zettaflare → **Continent Judgment Breath** · Ancalagon Ölçeği → **Continent Scale**
+- Thangorodrim Tail → **Tectonic Tail** · Zettaflare → **Judgment Breath** · Ancalagon Ölçeği → **Continent Scale**
+- Görev BOSS-ADLARI-DEX (Dragon of Hexonia'da "Continent" yalnız Continent Scale'da): Continent-Shaper Claw → **Shaper Claw**, Continent Tail → **Tectonic Tail**, Crushing Continental Presence → **Crushing Presence**, Continent Judgment Breath → **Judgment Breath** (kimlikler ve açıklama anahtarları aynı)
 - Bahamut, Placidusax, Ancalagon, Cthulhu, Thangorodrim, Zettaflare hiçbir kayıtta geçmez.
 
 ---
@@ -72,11 +73,11 @@ Kaynak: "Kadim Yaratıklar ve Mücevher Ejderhası Kataloğu" PDF'i. İsimler bi
    - Dungeondex açıklamasında "boyutu sınırsız" yazar, haritada 19 altıgenle sınırlanır.
 
 **Eylemler**
-7. **Multiattack:** Crushing Continental Presence (DC 32 WIS, 1 dk Paralyzed) + 1 World-Breaker Bite + 2 Continent-Shaper Claw + 1 Continent Tail.
+7. **Multiattack:** Crushing Presence (DC 32 WIS, 1 dk Paralyzed) + 1 World-Breaker Bite + 2 Shaper Claw + 1 Tectonic Tail.
 8. **World-Breaker Bite:** +25, 6d12+13 delici + 6d10 kuvvet + 6d10 ışıltı.
-9. **Continent-Shaper Claw:** +25, 5d10+13 kesici + 4d10 kuvvet; hedefe 1 tur AC −3.
-10. **Continent Tail:** +25, 5d12+13 ezici + 15 ft yarıçapta 40 ft savurma ve Prone.
-11. **Continent Judgment Breath (Recharge 5–6):** 300×30 ft hat (ya da gökten 60 ft yarıçaplı dikey sütun). DC 32 CON; başarısızsa 30d10 kuvvet + 20d10 ışıltı, 0 HP'ye inen düşman atomlarına ayrılır; başarıda yarı. **Dost birimlere ve şehirlere sıfır zarar.**
+9. **Shaper Claw:** +25, 5d10+13 kesici + 4d10 kuvvet; hedefe 1 tur AC −3.
+10. **Tectonic Tail:** +25, 5d12+13 ezici + 15 ft yarıçapta 40 ft savurma ve Prone.
+11. **Judgment Breath (Recharge 5–6):** 300×30 ft hat (ya da gökten 60 ft yarıçaplı dikey sütun). DC 32 CON; başarısızsa 30d10 kuvvet + 20d10 ışıltı, 0 HP'ye inen düşman atomlarına ayrılır; başarıda yarı. **Dost birimlere ve şehirlere sıfır zarar.**
 12. **Seal That Strips Darkness (1/Uzun Dinlenme):** 300 ft içindeki bir eserin ya da hedefin tüm lanetlerini siler. Hex zırhını parçalar, kılıcı Devrim Simgesi yapar, partiye Koruyucu Ejderha Mührü verir.
 
 **Efsanevi Eylemler (5 puan/tur)**

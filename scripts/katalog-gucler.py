@@ -55,11 +55,13 @@ put('tutsak-dragon', ekler={"Tail": {"push": {"mode": "push", "ft": 20}, "tur": 
     "Continent Roar Breath": {"push": {"mode": "push", "ft": 30}, "tur": "itme"}},
     saveEk={"Continent Roar Breath": [{"dice": "8d8", "type": "thunder"}]})
 for h in ['dragon-of-hexonia-a', 'dragon-of-hexonia-b']:
-    put(h, ekler={"Continent-Shaper Claw": {"effect": fx("Kıta Pençesi", "rounds:1", ac=-3), "tur": "süre"},
-                  "Continent Tail": {"splash": {"radiusFt": 15, "pushFt": 40, "prone": True}, "tur": "itme"},
-                  "Continent Judgment Breath": {"zeroHp": {"dies": True}, "tur": "0 HP"}},
-        saveEk={"Continent Judgment Breath": [{"dice": "20d10", "type": "radiant"}]},
-        pasif={"k109": {"pierceResist": {"ignoreImmune": True}, "forcedImmune": True}})
+    put(h, ekler={"Shaper Claw": {"effect": fx("Kıta Pençesi", "rounds:1", ac=-3), "tur": "süre"},
+                  "Tectonic Tail": {"splash": {"radiusFt": 15, "pushFt": 40, "prone": True}, "tur": "itme"},
+                  "Judgment Breath": {"zeroHp": {"dies": True}, "tur": "0 HP"}},
+        saveEk={"Judgment Breath": [{"dice": "20d10", "type": "radiant"}]},
+        pasif={"k109": {"pierceResist": {"ignoreImmune": True}, "forcedImmune": True}},
+        # Görev BOSS-ADLARI-DEX: eski saldırı adları → yeni (yarım kalmış kayıtlı savaştaki savaşçı eski adla arar; katalog109Data açar).
+        eskiAdlar={"Continent-Shaper Claw": "Shaper Claw", "Continent Tail": "Tectonic Tail", "Crushing Continental Presence": "Crushing Presence", "Continent Judgment Breath": "Judgment Breath"})
 for a in ['kozmik-anka', 'kozmik-anka-savas']:
     star = {"effect": fx("Star Mark", "rounds:1", icon="✴", k109={"starMark": True}), "tur": "süre"}
     put(a, ekler={"Cosmic Beak": star, "Starfire Talons": star}, pasif={"k109": {"pierceResist": {"types": ["fire", "radiant"], "immuneToResist": True}}})

@@ -130,6 +130,11 @@ export interface K109Monster {
   saveEk?: Record<string, Array<{ dice: string; type: string }>>;
   /** Saldırı hedef sayısı (tek hedefli save saldırısı N hedefe). */
   hedefSayisi?: Record<string, number>;
+  /**
+   * Görev BOSS-ADLARI-DEX: eski saldırı adı → yeni ad. Yüklemede `ekler`, `saveEk`, `alanBirak` ve `hedefSayisi` eski adla da açılır
+   * (yarım kalmış kayıtlı savaştaki savaşçının saldırıları eski adı taşır); yeni savaşta etkisiz.
+   */
+  eskiAdlar?: Record<string, string>;
   /** Özel güçler (katalog109Ozel.ts). */
   ozel?: Record<string, unknown>;
   /** GECE-KATALOG-KALAN (110): aynı anda en çok bu kadar yaratık yakalar (dokunaç hedef sınırı). */

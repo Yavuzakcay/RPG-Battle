@@ -10,7 +10,7 @@
 |---|---|---|---|---|---|
 | Büyü | 339 | 165 | 65 | 109 | efekt 224, ikon 6, yedek 109 |
 | Eşya | 818 | 817 | 0 | 1 | ikon 817, yedek 1 |
-| Canavar | 382 | 341 | 40 | 1 | jeton 381, yedek 1 |
+| Canavar | 385 | 344 | 40 | 1 | jeton 384, yedek 1 |
 | Tür | 10 | 10 | 0 | 0 | jeton 10 |
 | Alt soy | 41 | 34 | 7 | 0 | jeton 41 |
 | Sınıf | 12 | 12 | 0 | 0 | jeton 12 |
@@ -24,7 +24,7 @@
 | Harita nesnesi | 34 | 34 | 0 | 0 | efekt 34 |
 | Büyü alanı (savaşta) | 36 | 36 | 0 | 0 | efekt 36 |
 | Zar teması | 72 | 63 | 0 | 9 | ikon 63, yedek 9 |
-| **Toplam** | **1955** | **1656** | **112** | **187** | |
+| **Toplam** | **1958** | **1659** | **112** | **187** | |
 
 Dungeondex denetimi: Dungeondex'in 1801 kaydının hepsi eşlemede, her `ref` çözülüyor (public/ dosyası ya da `yedekler` anahtarı): sorun 0. CSV 224 satır.
 
@@ -939,7 +939,7 @@ Tür `src/rules/itemCategory.ts` (`itemKind`: SRD sihirli eşya türü + ad söz
 
 ## (c) Canavarlar (330)
 
-Jeton: `public/monsters/<kimlik>.webp` (256×256; `monsterAvatar`). **381/330 dosyası var, silüet ya da yer tutucu yok** (yer tutucu baş harfli daire yalnız Game Master'ın eklediği özel canavarda). Klasör 352 dosya = 330 ana + 22 `-uyku`; çözülmüş piksel özdeşliğiyle 316 farklı görüntü.
+Jeton: `public/monsters/<kimlik>.webp` (256×256; `monsterAvatar`). **384/330 dosyası var, silüet ya da yer tutucu yok** (yer tutucu baş harfli daire yalnız Game Master'ın eklediği özel canavarda). Klasör 352 dosya = 330 ana + 22 `-uyku`; çözülmüş piksel özdeşliğiyle 316 farklı görüntü.
 
 **Genel (40):** ejderhaların dört yaşı (wyrmling, young, adult, ancient) aynı görüntü, 10 renk: black (4), blue (4), brass (4), bronze (4), copper (4), gold (4), green (4), red (4), silver (4), white (4). Uyuyan varyant (`-uyku`, 22): `adult-gold-dragon`, `adult-red-dragon`, `ancient-gold-dragon`, `ancient-red-dragon`, `bandit-captain`, `bandit`, `brown-bear`, `dire-wolf`, `goblin-warrior`, `gold-dragon-wyrmling`, `hell-hound`, `hill-giant`, `hobgoblin-warrior`, `minotaur-of-baphomet`, `ogre`, `owlbear`, `red-dragon-wyrmling`, `troll`, `wolf`, `wyvern`, `young-gold-dragon`, `young-red-dragon`.
 

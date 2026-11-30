@@ -27,6 +27,28 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   açık "Yuva yok" satırı görünmez. Taş takılıysa ya da 2+ seviyede yuvalı eşya varsa açık (`builder/Sockets.tsx`; test
   `src/screens/arayuzSade9.test.tsx`).
 - R1 (Serüven kampı paneli) ertelendi: Serüven ayrı proje, ana menüde gizli (`seruvenMenuEnabled`).
+## BOSS-ADLARI-DEX: Hexonia'da tek "Continent"; Hex, Tarvok, Mora Dungeondex'te (2026-11-30; kural/kayıt sürümü aynı)
+
+- **Ad değişimi (yalnız görünen ad):** "Continent"/"Continental" yalnız Dragon of Hexonia'da (`dragon-of-hexonia-a`/`-b`) birden çoktu.
+  Continent-Shaper Claw → **Shaper Claw**, Continent Tail → **Tectonic Tail**, Crushing Continental Presence → **Crushing Presence**,
+  Continent Judgment Breath → **Judgment Breath**; World-Breaker Bite ve Continent Scale aynı (yaratıkta tek "Continent"). Captive Dragon'da
+  zaten tek (Continent Roar Breath). Tek kaynak `harita/belgeler/KATALOG-F2-OZELLIKLER.md`; `scripts/katalog-f2-kadim.mjs` ve
+  `scripts/katalog-gucler.py` yeniden üretti. Açıklama anahtarları (`dragon-of-hexonia-a/action:continent-tail` …) değişmez: betikte
+  özellik satırının isteğe bağlı 5. öğesi sabit anahtar; yalnız Multiattack açıklamasında geçen adlar güncellendi. Not: Captive Dragon'un
+  da "Crushing Presence"ı var (ayrı yaratık, ekler canavar kimliğiyle; çakışma yok).
+- **Kayıt/replay denetimi:** komutlar saldırıyı sırayla (`attackIndex`) seçer, replay olaylardan oynar; adla eşleşme yok. Ancak saldırı
+  ekleri canavar + saldırı adıyla bulunur (`attackRiders` `<id>:<ad>`, `data/katalog-gucler.json` `ekler`/`saveEk`) ve yarım kalmış kayıtlı
+  savaştaki savaşçı eski adı taşır. Kural sürümü gerekmedi: kayıtta `eskiAdlar` (eski → yeni; `Monster.eskiAdlar`, `K109Monster.eskiAdlar`)
+  yüklemede tabloları eski adla da açar (`src/data/index.ts`, `src/battle/katalog109Data.ts`); yeni savaşta mekanik aynı.
+- **Dungeondex kâğıt bossları:** Hex (Hex, Princeps Tenebrarum), Tarvok (Dağezen Tarvok), Mora (Al-İha Mora) canavar kategorisinde. Liste ve
+  TR/EN özet `data/dungeondex-bosslar.json`; değerler kopyalanmaz: `data/kagit-dusmanlar.json` kâğıdından savaştaki kâğıt düşmanla aynı
+  yoldan (`sheetFoeCombatant`, boss profili dahil) Dungeondex açılırken türetilir (`loadDexBosses`, `bossCard`, `src/dungeondex/catalog.ts`):
+  sınıf/seviye, tür, CR (profil), AC, HP, hız, yetenekler, Legendary Resistance, silah saldırıları, efsanevi eylemler, Faz 2; eşyalar
+  katalog kaydına (Kör Nokta Cübbesi = `robe-of-the-blindspot` …), büyüler büyü kaydına bağlı. Portre boss profilinin `gorsel`
+  anahtarıyla `data/boss-gorsel.json` `ana` (vitrin `DexEntry.img`; dd-gorsel eşlemesine de satır). Özet savaş tarzını anlatır; hikâye ve
+  nerede çıktığı yazılmadı. Savaş motoru yüklendiği için `loadDexExtras`ten ayrı (`loadDexBosses`); yalnız Dungeondex ekranı bekler.
+- **Savaş listesine karışmaz:** bosslar `monsters`/`katalogMonsters` içinde değil; Game Master'ın canavar seçicisi görmez (yalnız Serüven
+  `kagit:` listeleri, eskisi gibi).
 
 ## ARAYUZ-SADE-9: Donanım adımı (plan S13) (2026-11-30; yalnız arayüz, kural/kayıt sürümü, seçim, kayıt ve hesap değişmedi)
 

@@ -8,7 +8,28 @@ import { katalog110On } from './katalog110Surum';
 import type { K109Monster } from './katalog109Types';
 import type { BattleState, Combatant } from './types';
 
-const DATA = (data as unknown as { canavarlar: Record<string, K109Monster> }).canavarlar;
+const DATA = withOldNames((data as unknown as { canavarlar: Record<string, K109Monster> }).canavarlar);
+
+/**
+ * Görev BOSS-ADLARI-DEX: `eskiAdlar` (eski saldırı adı → yeni) kaydın ad anahtarlı tablolarını eski adla da açar; yarım kalmış
+ * kayıtlı savaşta savaşçının saldırısı eski adı taşır. `s110` katmanına da uygulanır. Yeni adlı kayıt değişmez.
+ */
+function withOldNames(all: Record<string, K109Monster>): Record<string, K109Monster> {
+  const open = <T>(t: Record<string, T> | undefined, map: Record<string, string>): Record<string, T> | undefined => {
+    if (!t) return t;
+    const out = { ...t };
+    for (const [eski, yeni] of Object.entries(map)) if (t[yeni] !== undefined && out[eski] === undefined) out[eski] = t[yeni]!;
+    return out;
+  };
+  const fix = <M extends Omit<K109Monster, 's110'>>(g: M, map: Record<string, string>): M => ({ ...g,
+    ...(g.ekler ? { ekler: open(g.ekler, map) } : {}), ...(g.saveEk ? { saveEk: open(g.saveEk, map) } : {}),
+    ...(g.alanBirak ? { alanBirak: open(g.alanBirak, map) } : {}), ...(g.hedefSayisi ? { hedefSayisi: open(g.hedefSayisi, map) } : {}) });
+  return Object.fromEntries(Object.entries(all).map(([id, g]) => {
+    const map = g.eskiAdlar;
+    if (!map) return [id, g];
+    return [id, { ...fix(g, map), ...(g.s110 ? { s110: fix(g.s110, map) } : {}) }];
+  }));
+}
 
 /** GECE-KATALOG-KALAN (110): `s110` bloğu kaydın üst anahtarlarının yerine geçer (önbellekli birleşik kayıt). */
 const MERGED110 = new Map<string, K109Monster>();
