@@ -2,6 +2,28 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## GAZ-DALGA: gaz dokularına yavaş hareket (2026-11-30; yalnız görünüm, kural/kayıt sürümü aynı)
+
+- **Yöntem:** yalnız desenin çizildiği dikdörtgen kayar (CSS transform, `src/styles.css` `gaz-*` @keyframes; `SpriteZone.tsx`
+  `GasTex`); parça maskeleri, bulutun yumuşak taban maskesi ve altıgen sınırları sabit, hareket altıgenin içinde kalır. Doku,
+  kesim, eşleme ve mekanik aynı; duman bağlanmadı.
+- **Dikiş yok:** bir gazın bütün parçaları aynı dikdörtgeni, aynı dönüşümü ve aynı fazı görür (faz katmanın çizim saatinden
+  `clock % devir`: aynı çizimdeki parçalar birebir aynı, sonradan eklenen parça da aynı devre oturur). Parça sınırında iki desen
+  birlikte kayar, çapraz sönüm aynı kalır. Dikdörtgen hareket payı kadar taşar: kenarda boşluk açılmaz. Tarayıcıda 29 hareketli
+  öğenin hepsi kayıyor, gaz başına dönüşüm tek değer; büyütülmüş görüntü `docs/yuzey-hex/gaz-dalga-yakin.jpg`.
+- **Hareketler (`data/gaz-doku.json` `hareket`, genlik altıgen eninin katı):** buhar `yuksel`: desen `yukselSn` (40 sn) içinde
+  bir karo boyu kesintisiz yukarı kayar (doku dikişsiz: devir sonu başıyla aynı, sıçrama yok), bulutun üst kenarındaki yumuşak
+  maskede söner; dış grup 7 sn devirle 0,06 yana kıvrılır. Sis `surukle`: 20 sn devirle 0,2 yatay gidip gelir (0,025 dikey).
+  Zehir `kabar`: 5,5 sn devirle 0,07 yükselip alçalır, yükselirken opaklık 0,86'ya iner.
+- **İlk deneme bırakıldı:** buharda iki yarı opak katmanın yarım devir arayla yükselip sönmesi; ortadaki fazda bulut belirgin
+  soluyor ve çift görüntü bırakıyordu. Karo boyu kesintisiz kayma bunu gerektirmiyor.
+- **Başarım:** canvas ya da JS döngüsü yok; adımlı CSS animasyonu (`steps`, ortak 1/6 sn tık `TICK_MS`), tık başına yeniden
+  çizim. Efekt animasyonu kapalı ya da hareketi azalt açık (`animate` yanlış): hareket sınıfı yok, tek sabit kare (dinlenme
+  konumu). Sekme gizliyken `.sprites-paused` duraklatır; `prefers-reduced-motion` CSS'te de kapatır.
+- **Doğrulama:** typecheck, ilgili testler (`sprites`, `gazDoku`, `yuzeyGorunum`: 31), build (`vite build` geçici klasöre: `dist/`
+  başka oturumun `npm run preview`'u tarafından kilitliydi; ana parça 472,95 kB / 500). check:harita ve check:ses çalıştırılmadı
+  (kullanıcı kararı 2026-11-30: gün sonu tam test turuna).
+
 ## SES-EGRI-HATA: ses motorunda AudioParam eğri çakışması (2026-11-30; yalnız ses motoru, kural/kayıt sürümü aynı)
 
 - **Belirti:** `check:harita` ara sıra (farklı haritalarda, yeniden denemede geçen) sayfa hatası: `NotSupportedError:

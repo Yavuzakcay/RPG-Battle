@@ -5,6 +5,12 @@
   "alfaKalite": 85,
   "yuzdelik": [0.02, 0.995],
   "dikisOnarim": { "_aciklama": "Kaynağın kenar dikişi oranı (RGB, kenar farkı ÷ ortadaki komşu farkı) eşiği aşan eksende, yarım kaydırılmış kopyayla kenar bandında çapraz karışım (bant: kenar başına en/boy payı).", "esik": 1.6, "bant": 0.06 },
+  "hareket": {
+    "_aciklama": "Görev GAZ-DALGA (yalnız görünüm): gaz dokusunun yavaş hareketi, CSS transform (src/styles.css `gaz-*` @keyframes, src/ui/SpriteZone.tsx `GasTex`). Doku deseni parça maskelerinin içinde kayar; maskeler (altıgen sınırları, parça geçişleri, bulutun yumuşak kenarı) sabit, hareket altıgenin içinde kalır. Bir gazın bütün parçaları aynı dönüşümü ve aynı fazı görür (faz sayfa saatinden): parça sınırında desenler birlikte kayar, dikiş olmaz. Desenin çizildiği dikdörtgen genliğin en büyüğü kadar taşar (kenarda boşluk yok). Adımlı (ortak 1/6 sn tık, `TICK_MS`): kare başına değil tık başına yeniden çizim. genlik [x, y]: altıgen eninin katı. sureSn: bir tam devir. tip: yuksel (buhar: desen `yukselSn` sürede bir karo boyu kesintisiz yukarı kayar (doku dikişsiz: devir sonu başıyla aynı, sıçrama yok), bulutun üst kenarındaki yumuşak maskede söner; ayrı katman `sureSn` devirle `genlik[0]` kadar yana kıvrılır; `genlik[1]` kullanılmaz), surukle (sis: yatay gidip gelir, ileri-geri), kabar (zehir: hafif yükselip alçalır, yükselirken `opaklik` kadar hafifler). Efekt animasyonu kapalı, hareketi azalt açık: tek sabit kare (dinlenme konumu); sekme gizli: duraklar.",
+    "buhar": { "tip": "yuksel", "yukselSn": 40, "sureSn": 7, "genlik": [0.06, 0] },
+    "sis": { "tip": "surukle", "sureSn": 20, "genlik": [0.2, 0.025] },
+    "zehir": { "tip": "kabar", "sureSn": 5.5, "genlik": [0.025, 0.07], "opaklik": 0.86 }
+  },
   "kesimler": [
     { "n": 1, "kay": [0, 0], "dondur": 0, "ayna": false },
     { "n": 2, "kay": [0.5, 0.5], "dondur": 0, "ayna": false },

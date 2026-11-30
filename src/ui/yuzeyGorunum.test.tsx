@@ -8,7 +8,7 @@ import { describe, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { createElement } from 'react';
 import gorunum from '../../data/yuzey-gorunum.json';
-import { SURFACE_BLEND, SURFACE_PRIORITY, overlayIndexOf, surfaceLayerOf, surfaceStyle, textureOf, transitionStrip, zoneLook } from './sprites';
+import { SURFACE_BLEND, SURFACE_PRIORITY, gasMotionOf, overlayIndexOf, surfaceLayerOf, surfaceStyle, textureOf, transitionStrip, zoneLook } from './sprites';
 import { SurfaceLayer, hexUnionPath, outerEdgePath, type SurfaceItem } from './SpriteZone';
 import { blendOpts, blendRaster, featherRaster, groundEdges, hexEdges, valueNoise, type HexGeo, type MaskRaster } from './surfaceMask';
 import type { Offset } from '../rules/hex';
@@ -173,6 +173,38 @@ describe('YZ1 / YUZEY-HEX-1 yüzey görünümü', () => {
     const flat = render([{ id: 'sis', look: zoneLook({ spellId: 'fog-cloud' }, flower, new Set(), new Set())!, hexes: flower }]);
     expect(flat).not.toContain('data-gas="doku"'); expect(flat).not.toContain('<image');
     expect(flat).toContain('data-zone="sis"');
+  });
+
+  it('gaz hareketi (GAZ-DALGA): değerler veriden; her gaz kendi hareketi, parçalar ortak dikdörtgen ve fazda; animasyon kapalıyken tek sabit kare', () => {
+    expect(gasMotionOf('buhar')).toMatchObject({ tip: 'yuksel' });
+    expect(gasMotionOf('sis')).toMatchObject({ tip: 'surukle' });
+    expect(gasMotionOf('zehir')).toMatchObject({ tip: 'kabar' });
+    expect(gasMotionOf('duman')).toBeNull(); // bağlı değil
+    expect(gasMotionOf('su')).toBeNull();
+    const c = { col: 4, row: 4 };
+    const flower = [c, ...neighbors(c)];
+    const look = (spellId: string, surface?: string) => zoneLook(surface ? { spellId, surface: surface as 'steam' } : { spellId }, flower)!;
+    const steam = render([{ id: 'b', look: look('surface:steam', 'steam'), hexes: flower }]);
+    const pieces = (steam.match(/data-piece=/g) ?? []).length;
+    // Buhar: parça başına tek desen dikdörtgeni yukarı kayar (bir karo boyu, sıçramasız), dış grup yana kıvrılır; hepsi aynı
+    // dikdörtgen ve aynı fazda (parça sınırında desenler birlikte kayar). Kayma payı kadar aşağı taşar.
+    expect((steam.match(/class="gaz-hareket gaz-salin"/g) ?? []).length).toBe(pieces);
+    expect((steam.match(/class="gaz-hareket gaz-yuksel"/g) ?? []).length).toBe(pieces);
+    const rects = [...steam.matchAll(/<rect x="([^"]+)" y="([^"]+)" width="([^"]+)" height="([^"]+)"[^>]*class="gaz-hareket/g)].map((m) => m.slice(1).join(','));
+    expect(new Set(rects).size).toBe(1);
+    const tile = (look('surface:steam', 'steam').texture!.tileHex * W).toFixed(2);
+    expect(steam).toContain(`--gt:${tile}px`);
+    expect(steam).toContain(`--gx:${(gasMotionOf('buhar')!.genlik[0] * W).toFixed(2)}px`);
+    const delays = (re: RegExp) => new Set([...steam.matchAll(re)].map((m) => m[1]));
+    expect(delays(/class="gaz-hareket gaz-yuksel" style="[^"]*animation-delay:([^;"]+)/g).size).toBe(1);
+    expect(delays(/class="gaz-hareket gaz-salin" style="[^"]*animation-delay:([^;"]+)/g).size).toBe(1);
+    expect(render([{ id: 's', look: look('spells:fog-cloud'), hexes: flower }])).toContain('class="gaz-hareket gaz-surukle"');
+    const poison = render([{ id: 'z', look: look('surface:poison', 'poison'), hexes: flower }]);
+    expect(poison).toContain('class="gaz-hareket gaz-kabar"'); expect(poison).toContain('--go:0.86');
+    // Efekt animasyonu kapalı / hareketi azalt (animate yanlış): hareket yok, tek katman, dikdörtgen yine taşar.
+    const still = render([{ id: 'b', look: look('surface:steam', 'steam'), hexes: flower }], false);
+    expect(still).not.toContain('gaz-hareket');
+    expect((still.match(/<rect /g) ?? []).length).toBe(pieces);
   });
 
   it('warning: altıgen başına çerçeveli karo; sprite yoksa şerit desenli yer tutucu, görünmeyen altıgen çizilmez', () => {

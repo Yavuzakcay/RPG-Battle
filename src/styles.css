@@ -1683,6 +1683,21 @@ input[type="range"]:disabled { accent-color: var(--off); }
 @keyframes surf-titrek { from { opacity: 1; } to { opacity: var(--surf-lo, 0.7); } }
 .sprites-paused .surface-fill { animation-play-state: paused !important; }
 @media (prefers-reduced-motion: reduce) { .surface-fill { animation: none !important; } }
+/* Görev GAZ-DALGA: gaz dokusunun yavaş hareketi (değerler data/gaz-doku.json `hareket`, öğede --gx/--gy/--gt/--go, süre ve adım
+   satır içinde; SpriteZone.tsx GasTex). Yalnız desen dikdörtgeni kayar, maskeler sabit. Buhar: desen bir karo boyu kesintisiz
+   yukarı kayar (dikişsiz doku, devir sonu başıyla aynı), dış grup yana kıvrılır. Sis: yatay gidip gelir. Zehir: yükselip alçalır,
+   yükselirken hafifler. */
+.gaz-hareket { animation-iteration-count: infinite; }
+.gaz-yuksel { animation-name: gaz-yuksel; }
+.gaz-salin { animation-name: gaz-salin; animation-direction: alternate; }
+.gaz-surukle { animation-name: gaz-surukle; animation-direction: alternate; }
+.gaz-kabar { animation-name: gaz-kabar; animation-direction: alternate; }
+@keyframes gaz-yuksel { from { transform: translate(0, 0); } to { transform: translate(0, calc(var(--gt) * -1)); } }
+@keyframes gaz-salin { from { transform: translate(calc(var(--gx) * -1), 0); } to { transform: translate(var(--gx), 0); } }
+@keyframes gaz-surukle { from { transform: translate(calc(var(--gx) * -1), 0); } to { transform: translate(var(--gx), var(--gy)); } }
+@keyframes gaz-kabar { from { transform: translate(calc(var(--gx) * -1), var(--gy)); opacity: 1; } to { transform: translate(var(--gx), calc(var(--gy) * -1)); opacity: var(--go, 1); } }
+.sprites-paused .gaz-hareket { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) { .gaz-hareket { animation: none !important; } }
 
 /* Kuyruk KQ5 NU1: harita aracı anahtarı, tek Nesne paneli ve nesne kartı. SD10: turuncu = etkin. */
 .map-tools { position: absolute; top: 8px; left: 8px; z-index: 8; display: flex; gap: 4px; padding: 4px; border-radius: 10px; background: rgba(15, 20, 26, 0.9); }
