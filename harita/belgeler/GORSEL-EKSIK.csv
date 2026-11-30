@@ -173,7 +173,6 @@ buyu,wind-walk,savaş dışı büyü,görsel yok (savaş dışı; kartta okul gl
 buyu,wish,savaş büyüsü,savaşta görsel yok (döküm gözlenemedi),public/efekt/efekt-wish.webp
 buyu,word-of-recall,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/word-of-recall.webp
 buyu,zone-of-truth,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/zone-of-truth.webp
-esya,guardian-dragon-sigil,sihirli eşya (efsanevi),ikon yok (tür yedeği: aksesuar),public/esya/guardian-dragon-sigil.webp
 canavar,young-red-dragon,canavar L (ölçek 1.5),"kendi görseli yok (aynı görüntü: adult-red-dragon, ancient-red-dragon, red-dragon-wyrmling)",public/monsters/young-red-dragon.webp
 canavar,black-dragon-wyrmling,canavar M (ölçek 1),"kendi görseli yok (aynı görüntü: adult-black-dragon, ancient-black-dragon, young-black-dragon)",public/monsters/black-dragon-wyrmling.webp
 canavar,blue-dragon-wyrmling,canavar M (ölçek 1),"kendi görseli yok (aynı görüntü: adult-blue-dragon, ancient-blue-dragon, young-blue-dragon)",public/monsters/blue-dragon-wyrmling.webp
@@ -214,12 +213,3 @@ canavar,ancient-green-dragon,canavar G (ölçek 3),"kendi görseli yok (aynı g�
 canavar,ancient-red-dragon,canavar G (ölçek 3),"kendi görseli yok (aynı görüntü: adult-red-dragon, red-dragon-wyrmling, young-red-dragon)",public/monsters/ancient-red-dragon.webp
 canavar,ancient-silver-dragon,canavar G (ölçek 3),"kendi görseli yok (aynı görüntü: adult-silver-dragon, silver-dragon-wyrmling, young-silver-dragon)",public/monsters/ancient-silver-dragon.webp
 canavar,ancient-white-dragon,canavar G (ölçek 3),"kendi görseli yok (aynı görüntü: adult-white-dragon, white-dragon-wyrmling, young-white-dragon)",public/monsters/ancient-white-dragon.webp
-zar,hizalanma-lawful-good,zar teması (hizalanma),zar seti yok (0/7; klasik görsel + 3D renkleri),assets-ham/zarlar/zar-hizalanma-lawful-good.jpg → public/zarlar/hizalanma-lawful-good/d4..d100.webp
-zar,hizalanma-neutral-good,zar teması (hizalanma),zar seti yok (0/7; klasik görsel + 3D renkleri),assets-ham/zarlar/zar-hizalanma-neutral-good.jpg → public/zarlar/hizalanma-neutral-good/d4..d100.webp
-zar,hizalanma-chaotic-good,zar teması (hizalanma),zar seti yok (0/7; klasik görsel + 3D renkleri),assets-ham/zarlar/zar-hizalanma-chaotic-good.jpg → public/zarlar/hizalanma-chaotic-good/d4..d100.webp
-zar,hizalanma-lawful-neutral,zar teması (hizalanma),zar seti yok (0/7; klasik görsel + 3D renkleri),assets-ham/zarlar/zar-hizalanma-lawful-neutral.jpg → public/zarlar/hizalanma-lawful-neutral/d4..d100.webp
-zar,hizalanma-true-neutral,zar teması (hizalanma),zar seti yok (0/7; klasik görsel + 3D renkleri),assets-ham/zarlar/zar-hizalanma-true-neutral.jpg → public/zarlar/hizalanma-true-neutral/d4..d100.webp
-zar,hizalanma-chaotic-neutral,zar teması (hizalanma),zar seti yok (0/7; klasik görsel + 3D renkleri),assets-ham/zarlar/zar-hizalanma-chaotic-neutral.jpg → public/zarlar/hizalanma-chaotic-neutral/d4..d100.webp
-zar,hizalanma-lawful-evil,zar teması (hizalanma),zar seti yok (0/7; klasik görsel + 3D renkleri),assets-ham/zarlar/zar-hizalanma-lawful-evil.jpg → public/zarlar/hizalanma-lawful-evil/d4..d100.webp
-zar,hizalanma-neutral-evil,zar teması (hizalanma),zar seti yok (0/7; klasik görsel + 3D renkleri),assets-ham/zarlar/zar-hizalanma-neutral-evil.jpg → public/zarlar/hizalanma-neutral-evil/d4..d100.webp
-zar,hizalanma-chaotic-evil,zar teması (hizalanma),zar seti yok (0/7; klasik görsel + 3D renkleri),assets-ham/zarlar/zar-hizalanma-chaotic-evil.jpg → public/zarlar/hizalanma-chaotic-evil/d4..d100.webp

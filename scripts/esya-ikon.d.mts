@@ -1,10 +1,16 @@
 // scripts/esya-ikon.mjs saf parçalarının türleri (testler ve rapor içe aktarır).
-export interface Oge { id: string; ad?: string; kaynak?: string }
+export interface Oge { id: string; ad?: string; kaynak?: string;
+  /** Görev IKON-KUCUK-TUR: düzeltme sayfasında ilk ikon (önceki sayfada hücresi yok). */
+  yeni?: boolean }
 export interface Sayfa { dosya: string; kolon: number; satir: number; hucre?: string; zemin?: string; ogeler: Array<Oge | null>;
   /** Görev BOSS-IMZA-GORSEL: eşit olmayan kolon sınırları (kaynak px) ve zemin rengine boyanan çerçeve/ayraç dikdörtgenleri. */
-  kolonSinir?: number[]; zeminBoya?: Array<[number, number, number, number]>; zeminRenk?: string }
+  kolonSinir?: number[]; zeminBoya?: Array<[number, number, number, number]>; zeminRenk?: string;
+  /** Görev IKON-KUCUK-TUR: `bilesen` = ızgarasız serbest dizili sayfa, nesne kutuları bağlı bileşenden (okuma sırası). */
+  yerlesim?: 'bilesen' }
 export interface Manifest {
   sayfalar: Sayfa[]; yoksay?: string[]; ayniGorsel?: Record<string, string[]>; hepsiniTut?: string[]; tamDespill?: string[]; cepTemizle?: string[]; boslukKapali?: string[];
+  /** Görev IKON-KUCUK-TUR: pembeleşmiş cam nötr gri (`camNotr`), örgü deliğindeki gölgeli macenta saydam (`macentaDelik`). */
+  camNotr?: string[]; macentaDelik?: string[];
   yenidenUretilecek?: Record<string, string>; belirsiz?: unknown;
 }
 export interface Konum { sayfa: string; hucre: number; kaynakId: string; sira: number; kopya?: string }
@@ -13,6 +19,7 @@ export const BUYUK: number;
 export const KUCUK: number;
 export function dosyaAdi(id: string): string;
 export function sayfaAdi(dosya: string): string;
+export function bilesenKutulari(data: Uint8Array, W: number, H: number, n: number, ayar?: { pay?: number; birlesme?: number; enAz?: number }): Array<{ x: number; y: number; w: number; h: number }>;
 export function hucreler(W: number, H: number, sayfa: Pick<Sayfa, 'kolon' | 'satir' | 'hucre' | 'kolonSinir'>): Array<{ x: number; y: number; w: number; h: number }>;
 export function plan(manifest: Manifest, varMi?: (dosya: string) => boolean): { son: Map<string, Konum>; ezilen: Array<[string, string, string]>; atlanan: string[]; etkisiz: string[] };
 export function oyunKayitlari(root?: string): Kayit[];

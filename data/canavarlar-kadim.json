@@ -947,6 +947,7 @@
    "ac": 22,
    "hp": 150,
    "speed": 0,
+   "avatar": "esya/kor-yumurtasi.webp",
    "abilities": {
     "str": 1,
     "dex": 1,

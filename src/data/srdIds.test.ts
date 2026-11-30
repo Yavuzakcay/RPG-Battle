@@ -112,7 +112,8 @@ describe('kimlik kuralı: oyun verisi SRD kayıtlarına bağlı', () => {
       expect(i.kaynak, i.id).toBe('katalog-1');
       const k = i.katalog!;
       expect(k, i.id).toBeDefined();
-      expect(k.ref, i.id).toMatch(/^(S1|S2|KY|ZK|GY|YT|TK|BOSS)#\d+[a-z]?$/);
+      // Görev IKON-KUCUK-TUR: PDF'te olmayan özgün eşya `OZGUN#N` (kullanıcı kararı 2026-11-30: Phoenix Flame Torch).
+      expect(k.ref, i.id).toMatch(/^(S1|S2|KY|ZK|GY|YT|TK|BOSS|OZGUN)#\d+[a-z]?$/);
       expect(refs.has(k.ref), `${k.ref} yineleniyor`).toBe(false); refs.add(k.ref);
       expect(['olagandisi', 'nadir', 'cokNadir', 'efsanevi', 'yadigar']).toContain(k.nadirlik);
       expect(['silah', 'zirh', 'kalkan', 'tuketilebilir', 'aksesuar', 'sihirli']).toContain(k.tur);

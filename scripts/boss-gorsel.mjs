@@ -49,10 +49,12 @@ const EVRE = ['yavru', 'genc', 'adult'];
 /** Kimlik → ham dosya adı (uzantısız). Alfa Yetişkin'de iki seçenek var: `-a` bağlanır, `dragon-alpha-adult-b` yedek kalır. */
 const MUCEVHER_DOSYA = Object.fromEntries(Object.entries(MUCEVHER).flatMap(([hat, ids]) =>
   ids.map((id, i) => [id, `dragon-${hat}-${EVRE[i]}${hat === 'alpha' && i === 2 ? '-a' : ''}`])));
-// Kadim yaratıklar (data/canavarlar-kadim.json): görseli olanlar. Ember Egg'in görseli yok (yedek simge).
+// Kadim yaratıklar (data/canavarlar-kadim.json): görseli olanlar. Ember Egg'in kendi çizimi yok: jetonu eşya ikonu (KADIM_ESYA).
 const KADIM = ['tutsak-dragon', 'dragon-of-hexonia-a', 'dragon-of-hexonia-b', 'kozmik-anka', 'kozmik-anka-savas', 'ocean-nightmare', 'titan-of-nightmare'];
 /** Görseli başka bir kaydınkiyle aynı olan varyantlar (kimlik → görselin sahibi). */
 const KADIM_ORTAK = { 'ocean-nightmare-open-sea': 'ocean-nightmare' };
+/** Görev IKON-KUCUK-TUR: jetonu bir eşya ikonu olan kadim kayıt (kimlik → public/esya/<eşya>.webp; yeni çizim yok). Ember Egg = Kor Yumurtası. */
+const KADIM_ESYA = { 'ember-egg': 'kor-yumurtasi' };
 const KADIM_DEX = fs.existsSync('data/canavarlar-kadim.json') ? JSON.parse(fs.readFileSync('data/canavarlar-kadim.json', 'utf8')).dex ?? {} : {};
 const AYNA = new Set(KADIM.filter((id) => KADIM_DEX[id]?.yon === 'sol'));
 /** Ana bosslar ve iç boşluk kipi (bkz. başlık). Tarvok'un yedeği tarvok-sert.jpg bağlanmaz. */
@@ -276,13 +278,14 @@ if (!DRY) {
   }
   const order = (o, list) => Object.fromEntries(list.filter((id) => o[id]).map((id) => [id, o[id]]));
   const out = {
-    _not: 'BOSS-GORSEL-1: Mühür Ruhu yaratık görselleri; scripts/boss-gorsel.mjs üretir (kaynak depo dışı assets-ham/boss/), elle düzenlenmez. `dosya` public/ altındaki yol; görsel yoksa null (jeton yedek görünüme düşer). `olcek`: jeton görsel boyutu boss yüksekliğine göre (Sv.1 0.25, Sv.2 0.6, Sv.3 1); görsele gömülmez. `mucevher` (GORSEL-MUCEVHER-EJDERHA): 15 mücevher ejderhası (`hat`, `evre` 1 Yavru / 2 Genç / 3 Yetişkin, `kaynak` ham dosya); ölçek yok, jeton boyutu boyut sınıfından; scripts/katalog-f2-kadim.mjs `avatar` olarak bağlar. `kadim` (KATALOG-DEX-DENGE-HAZIRLIK): kadim yaratıklar, aynı biçim; `ortak` = görseli paylaşılan kaydın kimliği (ayrı dosya yok); `ayna`: kaynak yatay aynalandı (yan tabloda `yon: sol`). `ana` (BOSS-IMZA-GORSEL): üç ana boss (hex = Hex, Princeps Tenebrarum; tarvok = Dağezen Tarvok; mora = Al-İha Mora; adlar i18n `dex.pro.anaBoss`), `icBosluk` iç boşluk kipi (yok: yalnız kenardan; saf: kapalı alanda yalnız saf #FF00FF). Kontrol: harita/belgeler/BOSS-GORSEL-KONTROL.md.',
+    _not: 'BOSS-GORSEL-1: Mühür Ruhu yaratık görselleri; scripts/boss-gorsel.mjs üretir (kaynak depo dışı assets-ham/boss/), elle düzenlenmez. `dosya` public/ altındaki yol; görsel yoksa null (jeton yedek görünüme düşer). `olcek`: jeton görsel boyutu boss yüksekliğine göre (Sv.1 0.25, Sv.2 0.6, Sv.3 1); görsele gömülmez. `mucevher` (GORSEL-MUCEVHER-EJDERHA): 15 mücevher ejderhası (`hat`, `evre` 1 Yavru / 2 Genç / 3 Yetişkin, `kaynak` ham dosya); ölçek yok, jeton boyutu boyut sınıfından; scripts/katalog-f2-kadim.mjs `avatar` olarak bağlar. `kadim` (KATALOG-DEX-DENGE-HAZIRLIK): kadim yaratıklar, aynı biçim; `ortak` = görseli paylaşılan kaydın kimliği (ayrı dosya yok); `esya` (IKON-KUCUK-TUR) = jetonu eşya ikonu olan kayıt (Ember Egg → Kor Yumurtası); `ayna`: kaynak yatay aynalandı (yan tabloda `yon: sol`). `ana` (BOSS-IMZA-GORSEL): üç ana boss (hex = Hex, Princeps Tenebrarum; tarvok = Dağezen Tarvok; mora = Al-İha Mora; adlar i18n `dex.pro.anaBoss`), `icBosluk` iç boşluk kipi (yok: yalnız kenardan; saf: kapalı alanda yalnız saf #FF00FF). Kontrol: harita/belgeler/BOSS-GORSEL-KONTROL.md.',
     olcek: OLCEK,
     gorseller: order(gorseller, [...MUHUR_IDS, ...Object.keys(gorseller).filter((id) => !MUHUR_IDS.includes(id))]),
     mucevher: order(mucevher, MUCEVHER_IDS),
     kadim: {
       ...order(kadim, KADIM),
       ...Object.fromEntries(Object.entries(KADIM_ORTAK).filter(([, src]) => kadim[src]?.dosya).map(([id, src]) => [id, { dosya: kadim[src].dosya, ortak: src }])),
+      ...Object.fromEntries(Object.entries(KADIM_ESYA).filter(([, e]) => fs.existsSync(`public/esya/${e}.webp`)).map(([id, e]) => [id, { dosya: `esya/${e}.webp`, esya: e }])),
     },
     ana: order(ana, ANA),
   };

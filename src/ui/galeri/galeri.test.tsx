@@ -16,7 +16,8 @@ const esyaKimlikleri = () => new Set([
   ...items.map((i) => i.id), ...weapons.map((w) => w.id),
   ...(armor as Array<{ srd?: string }>).filter((a) => a.srd).map((a) => String(a.srd).split(':')[1]!),
 ]);
-const IZIN = new Set(Object.values(izin.gruplar).flat());
+// Görev IKON-KUCUK-TUR: liste boş kalabilir (`gruplar: {}`); tür JSON'dan çıkmaz.
+const IZIN = new Set(Object.values(izin.gruplar as Record<string, string[]>).flat());
 
 describe('görsel galerisi', () => {
   it('sekmeler: 12 Dungeondex kategorisi + yüzey, nesne, alan, zar, boyut', () => {

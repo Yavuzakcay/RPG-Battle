@@ -99,7 +99,7 @@ describe('KATALOG-F2: kadim yaratık kayıtları', () => {
     for (const t of ['dex', 'yer', 'ozellikler'] as const) expect(Object.keys(K[t]).sort()).toEqual([...ids()].sort());
   });
   // GORSEL-MUCEVHER-EJDERHA / KATALOG-DEX-DENGE-HAZIRLIK: görsel `data/boss-gorsel.json` `mucevher` ve `kadim` bölümlerinden
-  // (`avatar`; Ocean-Nightmare açık deniz fazı Ocean-Nightmare görselini paylaşır); görseli olmayan (Ember Egg) kayıtta yok.
+  // (`avatar`; Ocean-Nightmare açık deniz fazı Ocean-Nightmare görselini paylaşır; IKON-KUCUK-TUR: Ember Egg'in jetonu Kor Yumurtası ikonu).
   it('şema: yalnız Monster alanları; yetenekler, boyut, saldırılar ve ekler geçerli; görsel boss-gorsel.json\'dan', () => {
     const BG = bossGorsel as unknown as { mucevher: Record<string, { dosya: string }>; kadim: Record<string, { dosya: string }> };
     const dosya = (id: string) => (BG.mucevher[id] ?? BG.kadim[id])?.dosya;

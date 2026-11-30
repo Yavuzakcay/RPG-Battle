@@ -355,12 +355,16 @@ async function main() {
   for (let i = 0; i < kusurlu.length; i += 16) sayfalar.push(kusurlu.slice(i, i + 16));
   // Ertelenmiş düzeltme (kullanıcı kararı; sayfada `ertelendi`) yeniden üretimde korunur.
   const ertelendi = manifest.sayfalar.some((s) => sayfaAdi(s.dosya).startsWith(DUZELTME_ON) && s.ertelendi);
+  // Görev IKON-KUCUK-TUR: elle düzenlenmiş serbest dizili düzeltme sayfası (`yerlesim`) yeniden üretilmez; adı yeni sayfalara verilmez.
+  const korunan = manifest.sayfalar.filter((s) => sayfaAdi(s.dosya).startsWith(DUZELTME_ON) && s.yerlesim);
+  const dolu = new Set(korunan.map((s) => s.dosya));
+  const adlar = []; for (let k = 1; adlar.length < sayfalar.length; k++) { const d = `${DUZELTME_ON}${String(k).padStart(2, '0')}.jpg`; if (!dolu.has(d)) adlar.push(d); }
   const yeniSayfalar = sayfalar.map((p, n) => ({
-    dosya: `${DUZELTME_ON}${String(n + 1).padStart(2, '0')}.jpg`, kolon: 4, satir: 4, ...(ertelendi ? { ertelendi: true } : {}),
+    dosya: adlar[n], kolon: 4, satir: 4, ...(ertelendi ? { ertelendi: true } : {}),
     not: 'KATALOG-IKON-AKTAR-2 düzeltme sayfası: kusurlu hücrelerin yeniden üretimi (dış parıltı/hale yok). Öğedeki `eskiHucre` ilk sayfadaki yeri.',
     ogeler: p.map((x) => ({ ...x.o, eskiHucre: `${x.sayfa}#${x.hucre}` })),
   }));
-  manifest.sayfalar = [...manifest.sayfalar.filter((s) => !sayfaAdi(s.dosya).startsWith(DUZELTME_ON)), ...yeniSayfalar];
+  manifest.sayfalar = [...manifest.sayfalar.filter((s) => !sayfaAdi(s.dosya).startsWith(DUZELTME_ON)), ...yeniSayfalar, ...korunan];
   const girinti = /^\{\n( +)/.exec(ham)?.[1].length ?? 1;
   fs.writeFileSync(MANIFEST, JSON.stringify(manifest, null, girinti) + (ham.endsWith('\n') ? '\n' : ''));
   const doc = [

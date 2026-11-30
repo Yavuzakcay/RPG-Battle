@@ -2692,11 +2692,22 @@
   },
   {
    "dosya": "katalog-duzeltme-07.jpg",
-   "kolon": 4,
-   "satir": 4,
-   "ertelendi": true,
-   "not": "KATALOG-IKON-AKTAR-2 düzeltme sayfası: kusurlu hücrelerin yeniden üretimi (dış parıltı/hale yok). Öğedeki `eskiHucre` ilk sayfadaki yeri.",
+   "kolon": 3,
+   "satir": 2,
+   "not": "KATALOG-IKON-AKTAR-2 düzeltme sayfası; Görev IKON-KUCUK-TUR (2026-11-30): sayfa ızgarasız, 5 nesne serbest dizili (macenta zemin): `yerlesim: bilesen` bağlı bileşenle kesilir, öğe sırası okuma sırası (üst: büyük disk, meşale; alt: altın şişe, mavi şişe, yüzük). Öğedeki `eskiHucre` ilk sayfadaki yeri; `yeni: true` önceki sayfada hücresi olmayan (ilk ikon).",
    "ogeler": [
+    {
+     "id": "guardian-dragon-sigil",
+     "ad": "Guardian Dragon Sigil",
+     "gorunum": "Large bronze disc sigil with ten empty gem sockets around a dark dragon-head emblem.",
+     "yeni": true
+    },
+    {
+     "id": "phoenix-flame-torch",
+     "ad": "Phoenix Flame Torch",
+     "gorunum": "Bronze lattice-wrapped torch with a woven basket holding a rainbow phoenix flame.",
+     "yeni": true
+    },
     {
      "id": "strong-will-draught",
      "ad": "Strong Will Draught",
@@ -2715,7 +2726,8 @@
      "gorunum": "Hunter's ring of bone and gold with an amber cabochon glowing like a small lantern.",
      "eskiHucre": "katalog-bekleyen-01#6"
     }
-   ]
+   ],
+   "yerlesim": "bilesen"
   }
  ],
  "ayniGorsel": {
@@ -2776,5 +2788,13 @@
    "leaping-current-ring"
   ],
   "not": "KATALOG-1 karar K7 (BG3'e benzeyen 6 eşya): EN ad kullanıcı onayını bekliyor; kimlik yeni EN addan türetilecek. Tarifler değişmeyen TR ada göre özgün yazıldı; ad seçilince gözden geçirilip sayfa üretilir. Görev KATALOG-1 (2026-11-26): kullanıcı 'a' önerilerini seçti; kimlikler ve dosyalar yeni adlara taşındı (Blazing Fist Gauntlets, Darkstep Boots, Searing Acid Ring, Lightcall Ring, Leaping Current Ring)."
- }
+ },
+ "macentaDelik": [
+  "phoenix-flame-torch"
+ ],
+ "macentaDelikNot": "Görev IKON-KUCUK-TUR: örgülü sepet deliklerinden görünen gölgeli/alevle karışmış macenta tam saydam (scripts/esya-ikon.mjs golgeliDelikler).",
+ "camNotr": [
+  "strong-will-draught"
+ ],
+ "camNotrNot": "Görev IKON-KUCUK-TUR: zemini içinden gösteren camın pembeleşmiş açık tonu nötr açık gri (scripts/esya-ikon.mjs camNotrle; delinmez)."
 }

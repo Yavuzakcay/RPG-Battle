@@ -2,6 +2,44 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## IKON-KUCUK-TUR: katalog-duzeltme-07 serbest dizili kesim, Phoenix Flame Torch, Ember Egg jetonu (2026-11-30; kural/kayıt sürümü aynı)
+
+- **Serbest dizili sayfa:** `assets-ham/esya/katalog-duzeltme-07.jpg` 4×4 ızgara değil, 5 nesne serbest dizili (macenta zemin).
+  Manifest sayfasında `yerlesim: "bilesen"` (`scripts/esya-ikon.mjs` `bilesenKutulari`): nesne kutuları sayfa kenarından macenta
+  taşkın dolgusuyla bağlı bileşen (madalyon çekirdeği `edgeKeyMask`/`components`/`readingOrder`, kaynak-ikon ve glif ile ortak), en
+  büyük 5 bileşen nesne, küçük parçalar (alev ucu) 48 px içindeki nesneye katılır, okuma sırası = öğe sırası: guardian-dragon-sigil,
+  phoenix-flame-torch, strong-will-draught, elixir-of-battlemage-focus, lightcall-ring. Anahtar, kırpma ve kare tuvale sığdırma
+  ızgaralı sayfayla aynı (aynı doluluk: beşi de 10–245 px). Sayfadaki `ertelendi` kalktı; `kolon: 3, satir: 2` yalnız kontrol görseli.
+- **Ad farkı:** görevdeki `callous-glow-ring` = KATALOG-1'de `lightcall-ring`'e taşınan kimlik (EN adı "Callous Glow Ring" yalnız
+  eski prompt belgesinde); manifest ve oyun kaydı `lightcall-ring`, ona yazıldı.
+- **İki yeni anahtar seçeneği (yalnız listedeki kimlikte):** `macentaDelik` (meşale: örgü deliklerinden görünen gölgeli ya da alevle
+  karışmış macenta zemine uzak olduğu için taşkın dolgu almıyordu; çekirdek G ≤ 0,3·min(R, B) ya da B − G belirgin ya da soluk pembe,
+  küçük bileşen, en çok 4 katman somon saçağa büyür, tam saydam; doygun kırmızı alev ve bronz aday değil; ayrıştırma alfayı yeniden
+  hesapladığı için saydamlık ondan sonra yazılır) ve `camNotr` (altın şişe: despill sonrası somon-pembe kalan cam, ton 300°–20°,
+  parlaklık ≥ 110, doygunluk ≤ 0,6 → nötr açık gri; alfa değişmez, cam delinmez). `cepTemizle` meşalede işe yaramadı (cep ölçütü
+  ölçekli saf macenta ister).
+- **`katalog-ikon-kusur.mjs --duzeltme`:** `yerlesim`'li (elle düzenlenmiş) düzeltme sayfası yeniden üretilmez, adı yeni sayfalara
+  verilmez. Düzeltme sayfasında önceki sayfada hücresi olmayan öğe `yeni: true` (ilk ikon); test buna göre.
+- **Koruyucu Ejderha Mührü:** ikon bağlandı, `data/esya-ikonsuz-izin.json` boş (`gruplar: {}`).
+- **Phoenix Flame Torch / Anka Ateşi Meşalesi (kullanıcı kararı 2026-11-30, PDF'te yok, özgün):** `data/items-katalog.json`,
+  Kor Yumurtası'nın ardında, onun biçiminde. `kaynak` yine `katalog-1` (motorun katalog eşyası işareti: `isMagicItem`, savaşa
+  taşıma, `srdIds` testi); özgünlük `katalog.ref: "OZGUN#1"` ve `katalog.ozgun` notuyla (test ref deseni `OZGUN#N`'yi kabul eder).
+  Efsanevi, `tur: sihirli`, `yuva: Elde tutulur (meşale)`, fiyatsız, ağırlık 1 lb (SRD Torch). Sönmeyen Alev `calisir`: ışık
+  mevcut eşya alanı `passive: { light: 4, lightDim: 4 }` = 20 ft parlak + 20 ft loş (Skylight Longbow/Cinderheart ile aynı yol; taşıyan
+  yayar, elde tutma ayrımı yok); motorda eşya ışığını söndüren yol yok, sönmezlik için mekanik yazılmadı. Not: `pitchtorch-club`'ın
+  ışık metni var ama verisinde ışık alanı yok (bu görevde dokunulmadı). Ankayı Diriltme `planli` (yalnız metin, Serüven'de bağlanacak).
+  Anka Çemberi kısıtı yalnız `kimlerKullanamaz` metninde: eşya sisteminde alt sınıf kısıtı yok, mekanik eklenmedi. Açıklama TR
+  `data/aciklamalar-tr.json`, EN `scripts/en-aciklama/ceviri.json` → `node scripts/en-aciklama-uret.mjs`. Eşya sayısı 768 → 769,
+  Dungeondex eşya eşlemesi 818 → 819 (testler güncellendi).
+- **Ember Egg jetonu:** yeni çizim yok; `scripts/boss-gorsel.mjs` `KADIM_ESYA` → `data/boss-gorsel.json` `kadim['ember-egg'] =
+  { dosya: esya/kor-yumurtasi.webp, esya: kor-yumurtasi }`, `node scripts/katalog-f2-kadim.mjs` `avatar` olarak bağlar.
+- **Kontrol:** `harita/belgeler/IKON-KUCUK-TUR-KONTAK.png` (5 ikon koyu/açık zeminde, alttaki üçünde eski | yeni, ember-egg jetonu
+  altıgende). Yenilerin hepsi eskisinden temiz (eski draught'ta pembe boyun, eski yüzükte pembe hale); hepsi yeni kaldı. Elixir
+  camındaki leylak ton boyanmış camın kendisi (mavi baskın, macenta kalıntısı değil). `npm run dd-gorsel`: GORSEL-EKSIK.csv'den
+  guardian-dragon-sigil düştü; ember-egg'in satırı zaten yoktu (GECE-KATALOG-KALAN istisnası), eşlemede yedek → jeton. Aynı
+  çalıştırma ZAR-100-KES'in 9 Alignment + 8 boss zarını da envantere işledi. check:harita ve check:ses çalıştırılmadı (kullanıcı
+  kararı: gün sonu tam test turu). `galeri.test.tsx` canavar sayısı (382, eşleme 385) bu görevden önce de kırıktı; dokunulmadı.
+
 ## ZAR-100-KES: 17 yeni zar seti (9 Alignment + 8 boss/özel), toplam 80 tema (2026-11-30; yalnız görünüm, kural/kayıt sürümü aynı)
 
 - **Plan belgesi yok:** ZAR-100-PLAN depoda (hiçbir dalda) bulunamadı; adlandırma ve sahiplik mevcut hattan çıkarıldı. Alignment

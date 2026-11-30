@@ -16463,6 +16463,45 @@
      }
     ]
    }
+  },
+  {
+   "id": "phoenix-flame-torch",
+   "name": "Phoenix Flame Torch",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Anka Çemberi Druid'inin efsanevi meşalesi: Kozmik Anka'nın gökkuşağı alevini taşır, asla sönmez ve Kozmik Anka'yı yeniden tutuşturup diriltir.",
+   "weight": 1.0,
+   "effects": {},
+   "passive": {
+    "light": 4,
+    "lightDim": 4
+   },
+   "katalog": {
+    "ref": "OZGUN#1",
+    "ozgun": "Kullanıcı kararı 2026-11-30 (Görev IKON-KUCUK-TUR): PDF kataloğunda yok, özgün eşya. `kaynak: katalog-1` motorun katalog eşyası işareti (sihirli eşya sorgusu, savaşa taşıma); özgünlüğü `ref: OZGUN#N` ve bu alan belirtir.",
+    "tr": "Anka Ateşi Meşalesi",
+    "nadirlik": "efsanevi",
+    "tur": "sihirli",
+    "yuva": "Elde tutulur (meşale)",
+    "fiyatGp": null,
+    "ozet": "Anka Çemberi Druid'inin efsanevi meşalesi: Kozmik Anka'nın gökkuşağı alevini taşır, asla sönmez ve Kozmik Anka'yı yeniden tutuşturup diriltir.",
+    "ozellikler": [
+     {
+      "ad": "Sönmeyen Alev",
+      "metin": "Meşalenin alevi asla sönmez: su, rüzgâr ve yağmur onu söndüremez. SRD Torch gibi 20 ft parlak ışık ve ondan sonraki 20 ft loş ışık yayar.",
+      "durum": "calisir",
+      "not": "ışık eşyanın `passive` alanından (20 + 20 ft; Skylight Longbow ve Cinderheart Greatsword gibi, taşıyan yayar: elde tutma ayrımı yok); motorda eşya ışığını söndüren yol yok, sönmezlik ayrı mekanik gerektirmez; alt sınıf kısıtı uygulanmaz"
+     },
+     {
+      "ad": "Ankayı Diriltme",
+      "metin": "Meşalenin alevi Kozmik Anka'nın küllerinden doğuş ateşiyle aynıdır: Anka Çemberi Druid'i onunla Kozmik Anka'yı yeniden tutuşturup diriltebilir.",
+      "durum": "planli",
+      "not": "yalnız metin; Serüven'de bağlanacak (Kor Yumurtası gibi), savaşta etkisi yok"
+     }
+    ],
+    "riskler": "Alevi söndürülemediği için ışığı da kapatılamaz; parlak ışık taşıyanın gizlenmesini zorlaştırır.",
+    "kimlerKullanamaz": "Yalnız Anka Çemberi (Circle of the Phoenix) Druid'i kullanabilir; başka karakterlerin özel eşyası değildir."
+   }
   }
  ]
 }

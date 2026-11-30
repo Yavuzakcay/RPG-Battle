@@ -9,8 +9,8 @@
 | Kategori | Kayıt | Var | Genel | Yedek | Kaynak (eşlemede) |
 |---|---|---|---|---|---|
 | Büyü | 339 | 165 | 65 | 109 | efekt 224, ikon 6, yedek 109 |
-| Eşya | 818 | 817 | 0 | 1 | ikon 817, yedek 1 |
-| Canavar | 385 | 344 | 40 | 1 | jeton 384, yedek 1 |
+| Eşya | 819 | 819 | 0 | 0 | ikon 819 |
+| Canavar | 385 | 345 | 40 | 0 | jeton 385 |
 | Tür | 10 | 10 | 0 | 0 | jeton 10 |
 | Alt soy | 41 | 34 | 7 | 0 | jeton 41 |
 | Sınıf | 12 | 12 | 0 | 0 | jeton 12 |
@@ -23,10 +23,10 @@
 | Yüzey | 9 | 9 | 0 | 0 | efekt 9 |
 | Harita nesnesi | 34 | 34 | 0 | 0 | efekt 34 |
 | Büyü alanı (savaşta) | 36 | 36 | 0 | 0 | efekt 36 |
-| Zar teması | 72 | 63 | 0 | 9 | ikon 63, yedek 9 |
-| **Toplam** | **1958** | **1659** | **112** | **187** | |
+| Zar teması | 80 | 80 | 0 | 0 | ikon 80 |
+| **Toplam** | **1967** | **1679** | **112** | **176** | |
 
-Dungeondex denetimi: Dungeondex'in 1801 kaydının hepsi eşlemede, her `ref` çözülüyor (public/ dosyası ya da `yedekler` anahtarı): sorun 0. CSV 224 satır.
+Dungeondex denetimi: Dungeondex'in 1802 kaydının hepsi eşlemede, her `ref` çözülüyor (public/ dosyası ya da `yedekler` anahtarı): sorun 0. CSV 214 satır.
 
 ## Eksik ve düzeltilecek
 
@@ -34,10 +34,10 @@ Büyükten küçüğe (kayıt sayısı × oyuncunun gördüğü yer). Görsel ek
 
 | # | Eksik | Kayıt | Etki | Çözüm |
 |---|---|---|---|---|
-| 1 | Eşya ikonu | 818/818 yok | Hiçbir ekranda eşya ikonu yok (bkz. h): oluşturucu, karakter kâğıdı, savaş Eşya menüsü, Dungeondex, dükkân yalnız ad | Gemini: `public/esya/<kimlik>.webp` (öncelik: 319 sihirli eşya; nadirlik rengi çerçevede). Ara çözüm: tür glifi + nadirlik çerçevesi (eşlemede hazır) |
+| 1 | Eşya ikonu | 819/819 yok | Hiçbir ekranda eşya ikonu yok (bkz. h): oluşturucu, karakter kâğıdı, savaş Eşya menüsü, Dungeondex, dükkân yalnız ad | Gemini: `public/esya/<kimlik>.webp` (öncelik: 319 sihirli eşya; nadirlik rengi çerçevede). Ara çözüm: tür glifi + nadirlik çerçevesi (eşlemede hazır) |
 | 2 | Büyü kart görseli (savaş dışı) | 108 savaş dışı + 1 savaşta görselsiz | Dungeondex büyü kartında görsel yok; savaşta görsel üretmeyen 1 büyü (wish) | Gemini: `public/buyu/<kimlik>.webp` kart ikonu; ara çözüm okul glifi |
 | 3 | Harita nesnesi sprite'ı | 0/34 emoji | Haritada nesne emoji (yazı tipine göre değişir, telefonda farklı görünür) | Gemini: `assets-ham/sprite/nesne-<ad>.png` → `npm run sprite-ice` |
-| 4 | Zar temaları | 72 tanımlı, 63 setli; 9 Alignment seti yok; 100 hedefine 28 tema tanımsız | Alignment zarları klasik görselle (3D renkleri farklı) | Gemini: 9 Alignment seti + 28 yeni tema (bkz. e) |
+| 4 | Zar temaları | 80 tanımlı, 80 setli; 0 Alignment seti yok; 100 hedefine 20 tema tanımsız | Alignment zarları klasik görselle (3D renkleri farklı) | Gemini: 9 Alignment seti + 20 yeni tema (bkz. e) |
 | 5 | Büyüye özel efekt (genel efektli savaş büyüsü) | 61 | Savaşta aile efekti oynuyor (ör. `darbe-buyu`, `alan-psisik`, durum döngüsü); oyun çalışır, ayırt edicilik düşük | İsteğe bağlı: `efekt-<kimlik>` hücreleri (E-serisi sayfa) |
 | 6 | Ejderha yaş görselleri | 40 canavar (10 renk × 4 yaş) aynı çözülmüş görüntü | Yaş farkı yalnız boyla görünür | Gemini: 30 yeni çizim (young/adult/ancient), dosya adı aynı kalır |
 | 7 | Kalıcı büyü alanı dokusu | 0 renkli altıgen + 0 varsayılan aura |  | Gemini: zemin hücresi (`efekt-zemin-<kimlik>`) |
@@ -108,7 +108,7 @@ Eşyanın hiçbir görseli yok: `src/ui/icons.tsx` yalnız ana menünün 10 SVG 
 | sihirli eşya (nadir) | 238 |
 | sihirli eşya (olağandışı) | 198 |
 | sihirli eşya (çok nadir) | 159 |
-| sihirli eşya (efsanevi) | 91 |
+| sihirli eşya (efsanevi) | 92 |
 | donanım | 80 |
 | silah | 38 |
 | zırh | 12 |
@@ -836,7 +836,7 @@ Eşyanın hiçbir görseli yok: `src/ui/icons.tsx` yalnız ana menünün 10 SVG 
 | `esya/sepulcher-orb.webp` |  | 1 |
 | `esya/whisper-crystal.webp` |  | 1 |
 | `esya/void-fracture.webp` |  | 1 |
-| `yedek:esya-aksesuar` | 💍 | 1 |
+| `esya/guardian-dragon-sigil.webp` |  | 1 |
 | `esya/sinkhole-orb.webp` |  | 1 |
 | `esya/sparkburst-flask.webp` |  | 1 |
 | `esya/rimeburst-orb.webp` |  | 1 |
@@ -884,6 +884,7 @@ Eşyanın hiçbir görseli yok: `src/ui/icons.tsx` yalnız ana menünün 10 SVG 
 | `esya/emerald-tea-brew.webp` |  | 1 |
 | `esya/mucevher-ejderha-yumurtasi.webp` |  | 1 |
 | `esya/kor-yumurtasi.webp` |  | 1 |
+| `esya/phoenix-flame-torch.webp` |  | 1 |
 | `esya/dagger.webp` |  | 1 |
 | `esya/handaxe.webp` |  | 1 |
 | `esya/javelin.webp` |  | 1 |
@@ -939,7 +940,7 @@ Tür `src/rules/itemCategory.ts` (`itemKind`: SRD sihirli eşya türü + ad söz
 
 ## (c) Canavarlar (330)
 
-Jeton: `public/monsters/<kimlik>.webp` (256×256; `monsterAvatar`). **384/330 dosyası var, silüet ya da yer tutucu yok** (yer tutucu baş harfli daire yalnız Game Master'ın eklediği özel canavarda). Klasör 352 dosya = 330 ana + 22 `-uyku`; çözülmüş piksel özdeşliğiyle 316 farklı görüntü.
+Jeton: `public/monsters/<kimlik>.webp` (256×256; `monsterAvatar`). **385/330 dosyası var, silüet ya da yer tutucu yok** (yer tutucu baş harfli daire yalnız Game Master'ın eklediği özel canavarda). Klasör 352 dosya = 330 ana + 22 `-uyku`; çözülmüş piksel özdeşliğiyle 316 farklı görüntü.
 
 **Genel (40):** ejderhaların dört yaşı (wyrmling, young, adult, ancient) aynı görüntü, 10 renk: black (4), blue (4), brass (4), bronze (4), copper (4), gold (4), green (4), red (4), silver (4), white (4). Uyuyan varyant (`-uyku`, 22): `adult-gold-dragon`, `adult-red-dragon`, `ancient-gold-dragon`, `ancient-red-dragon`, `bandit-captain`, `bandit`, `brown-bear`, `dire-wolf`, `goblin-warrior`, `gold-dragon-wyrmling`, `hell-hound`, `hill-giant`, `hobgoblin-warrior`, `minotaur-of-baphomet`, `ogre`, `owlbear`, `red-dragon-wyrmling`, `troll`, `wolf`, `wyvern`, `young-gold-dragon`, `young-red-dragon`.
 
@@ -1013,7 +1014,7 @@ Jeton: `public/monsters/<kimlik>.webp` (256×256; `monsterAvatar`). **384/330 do
 - **Yüzey (9):** sprite 9; yok: —.
 - **Harita nesnesi (34):** sprite 34 (oilBarrel, powderKeg, chest, table, door, gate, brazier, lever, statueEye, tent, tree, bridge, bonePile, plaque, boulderPile, cauldron, iceSeal, crackedWall, key, benchLeg, chain, bucket, cudgel, ballista, frozenFall, rock, droppedItem, spellbook, sword, statue, potion, wand, amulet, ring), emoji 0: .
 - **Büyü alanı (savaştaki 36 kalıcı alan):** doku 36, varsayılan aura 0 (), renkli altıgen yer tutucusu 0 ().
-- **Zar teması:** `zar-gorselleri.json` 72 tema; görsel seti (d4…d100, 7 görsel) 63; seti olmayan 9 (lawful-good, neutral-good, chaotic-good, lawful-neutral, true-neutral, chaotic-neutral, lawful-evil, neutral-evil, chaotic-evil: `seti` yazılı, klasör yok → klasik görsel + 3D renkleri). **72 → 100 sorunu:** kullanıcı hedefi 100 tema; veride 72 tanımlı, yalnız 63'ünün görseli var. 100'e ulaşmak için 28 yeni tema kimliği (henüz yok; uydurma kimlik eklenmedi, karar kullanıcıda) + 9 Alignment seti = 37 ham sayfa (`assets-ham/zarlar/zar-<tema>.jpg` → `npm run zarlar`). Kategori dağılımı: (malzeme) 12, (sinif) 12, (irk) 10, (harita) 15, (dusman) 12, (esya) 2, (hizalanma) 9.
+- **Zar teması:** `zar-gorselleri.json` 80 tema; görsel seti (d4…d100, 7 görsel) 80; seti olmayan 0 (: `seti` yazılı, klasör yok → klasik görsel + 3D renkleri). **72 → 100 sorunu:** kullanıcı hedefi 100 tema; veride 80 tanımlı, yalnız 80'ünün görseli var. 100'e ulaşmak için 20 yeni tema kimliği (henüz yok; uydurma kimlik eklenmedi, karar kullanıcıda) + 9 Alignment seti = 20 ham sayfa (`assets-ham/zarlar/zar-<tema>.jpg` → `npm run zarlar`). Kategori dağılımı: (malzeme) 12, (sinif) 12, (irk) 10, (harita) 15, (dusman) 12, (esya) 2, (hizalanma) 9, (boss) 8.
 
 ## (f) Jeton / altıgen oranı ve mobil okunabilirlik
 
@@ -1072,10 +1073,10 @@ Bütün glifler eşlemenin `yedekler` tablosunda (tek kaynak); galeri ve vitrin 
 
 ## Öneri (sıra)
 
-1. Eşya ikonları (818; önce 319 sihirli eşya ve 38 silah): Gemini, 128 px saydam, `public/esya/<kimlik>.webp`; eşleme betiği dosyayı görünce `kaynak: ikon` yapar (yeniden `npm run dd-gorsel`).
+1. Eşya ikonları (819; önce 319 sihirli eşya ve 38 silah): Gemini, 128 px saydam, `public/esya/<kimlik>.webp`; eşleme betiği dosyayı görünce `kaynak: ikon` yapar (yeniden `npm run dd-gorsel`).
 2. Görselsiz büyülerin kart ikonları (savaş dışı 108 + savaşta 1): `public/buyu/<kimlik>.webp` (betik görünce `kaynak: ikon`).
 3. Harita nesnesi sprite'ları (0 emoji): mevcut `nesne-<ad>` hattı (`npm run sprite-ice`).
-4. Zar: 9 Alignment seti, sonra 100 hedefine 28 tema (önce kimlik listesi kullanıcıdan).
+4. Zar: 0 Alignment seti, sonra 100 hedefine 20 tema (önce kimlik listesi kullanıcıdan).
 5. Mobil: dar dikey ekranda rozet ölçeği ve klasik haritada kamera (kod görevi).
 6. İsteğe bağlı: genel efektli savaş büyülerine özel hücreler, ejderha yaşları, 5 alan dokusu, `warning` yüzeyi.
 
