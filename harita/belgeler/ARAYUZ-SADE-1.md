@@ -247,7 +247,7 @@ dili (karakter kâğıdı sonraki pakette), 5 Hızlı kur doğrudan. Ayrıntı `
 | S10 seviye grupları | yapıldı (ARAYUZ-SADE-8): "Seviye 1–5" / "Seviye 6–20"; "(deneysel)" eki veriden (onaylandı 2026-11-30) ([görüntü](../../docs/arayuz-sade/sade8-sihirbaz-ilk-adim.webp)) |
 | S12 soy büyüsü yeteneği | yapıldı (ARAYUZ-SADE-8): katlı, "Büyü yeteneği: En yüksek (otomatik)" |
 | S15 Alignment | yapıldı (ARAYUZ-SADE-8): ızgara tıklanabilir, 9 düğme kalktı |
-| S13 donanım | yapıldı (ARAYUZ-SADE-9): taşıma çubuğu yalnız %75'ten yakınken, zırhta seçili kart + "Zırhı değiştir" katı, Yuvalar 1. seviyede ve taşsızken katlı; denetim 25 → 18, boy 1043 → 935 px ([görüntü](../../docs/arayuz-sade/sade9-donanim.webp)) |
+| S13 donanım | yapıldı (ARAYUZ-SADE-9): taşıma çubuğu yalnız %75'ten yakınken, zırhta seçili kart + "Zırhı değiştir" katı, Yuvalar 1. seviyede ve taşsızken katlı (SADE-KAPANIS: yuvaya konacak eşya yoksa her seviyede katlı); denetim 25 → 18, boy 1043 → 935 px ([görüntü](../../docs/arayuz-sade/sade9-donanim.webp)) |
 | O1 lobi sırası + yapışkan Savaşı kur | yapıldı (ARAYUZ-SADE-3): Oda kur → savaş 5 → 4 tık; 3300 → 2010 px (masaüstü), 4288 → 2069 px (telefon); görünür denetim 197 → 24 ([görüntü](../../docs/arayuz-sade/sade3-oda-lobisi.webp)) |
 | O2 oda kuralları katlı | yapıldı (ARAYUZ-SADE-3) |
 | O3 yeni odada parti | yapıldı, onaylandı 2026-11-30 (yalnız yeni oda, en çok 6) |
@@ -264,4 +264,5 @@ dili (karakter kâğıdı sonraki pakette), 5 Hızlı kur doğrudan. Ayrıntı `
 | A1 Ayarlar grupları | yapıldı (ARAYUZ-SADE-6): 6 grup (Genel, Animasyon açık; Savaş ekranı, Diğer ekranlar, Gelişmiş, Geliştirici katlı); açıkta denetim 31 → 25; Tema ve Zar animasyonu Ayarlar'da; "Tüm zarlar açık" Geliştirici'de ([masaüstü](../../docs/arayuz-sade/sade6-ayarlar-masaustu-once-sonra.webp), [telefon](../../docs/arayuz-sade/sade6-ayarlar-telefon-once-sonra.webp)) |
 | A2 efekt adları | yapıldı: "Büyü ve yüzey animasyonu" / "Hava ve ortam efektleri" + açıklama |
 | Tepki ayarları Ayarlar'da | yapıldı (ARAYUZ-SADE-7): Savaş ekranı katında Oyuncu/Düşman tepkileri; savaş ≡ ile aynı kayıt ([görüntü](../../docs/arayuz-sade/sade7-ayarlar-savas-ekrani.webp)) |
-| R1 | dokunulmadı (sonraki paket) |
+| R1 | ertelendi: Serüven ayrı proje, menüde gizli (kullanıcı kararı 2026-11-30) |
+| EN ad havuzu (§7) | açık: AD-HAVUZU görevinde |

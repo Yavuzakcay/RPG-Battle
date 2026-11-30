@@ -52,9 +52,16 @@ describe('ARAYUZ-SADE-9 Donanım adımı', () => {
       weapons: [{ name: 'Greataxe' }, { name: 'Maul' }, { name: 'Halberd' }, { name: 'Heavy crossbow' }, { name: 'Greatclub' }, { name: 'Pike' }] });
     expect(html(heavy)).toContain('carry-bar');
   });
-  it('Yuvalar 1. seviyede ve taş yokken katlı; taş takılıysa ya da 2+ seviyede açık', () => {
+  it('Yuvalar 1. seviyede ve taş yokken katlı; taş takılıysa ya da 2+ seviyede yuvalı eşya varsa açık', () => {
     expect(foldOpen(html(fresh('fighter')), 'eq-sockets')).toBe(false);
     expect(foldOpen(html(fresh('fighter', 3)), 'eq-sockets')).toBe(true);
+    expect(foldOpen(html(fresh('fighter', 1, { yuvalar: { $armor: ['awakened-elemental-stone-fire'] } })), 'eq-sockets')).toBe(true);
+  });
+  it('SADE-KAPANIS: yuvaya konacak eşya yoksa her seviyede katlı ("Yuva yok" açıkta görünmez)', () => {
+    for (const lv of [1, 3, 12]) {
+      const m = html(fresh('fighter', lv, { armorName: '', shield: false, itemNames: [] }));
+      expect(foldOpen(m, 'eq-sockets'), `seviye ${lv}`).toBe(false);
+    }
   });
   it('Kaydet soluk değil (SD3); İngilizce arayüz metni çiftli', async () => {
     const m = html(fresh('fighter'));

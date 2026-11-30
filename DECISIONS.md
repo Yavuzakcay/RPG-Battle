@@ -2,6 +2,13 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## SADE-KAPANIS: Yuvalar katı ve R1 (2026-11-30; yalnız arayüz, kural/kayıt sürümü değişmedi)
+
+- SADE-9 onaylandı. Tek düzeltme: Donanım adımında "Yuvalar" katı yuvaya konacak eşya yoksa (`socketHosts` boş) her seviyede katlı;
+  açık "Yuva yok" satırı görünmez. Taş takılıysa ya da 2+ seviyede yuvalı eşya varsa açık (`builder/Sockets.tsx`; test
+  `src/screens/arayuzSade9.test.tsx`).
+- R1 (Serüven kampı paneli) ertelendi: Serüven ayrı proje, ana menüde gizli (`seruvenMenuEnabled`).
+
 ## ARAYUZ-SADE-9: Donanım adımı (plan S13) (2026-11-30; yalnız arayüz, kural/kayıt sürümü, seçim, kayıt ve hesap değişmedi)
 
 Plan `harita/belgeler/ARAYUZ-SADE-1.md` S13 aynen uygulandı. Önerilen kit (SD3, `builderDefaults.ts`) değişmedi, yeni karakterde hazır gelir.
