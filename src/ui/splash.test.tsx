@@ -89,6 +89,10 @@ describe('Açılış: soğuk açılış (zar → logo)', () => {
     expect(run(s0, { type: 'tick', at: SPIN + timing.assetTimeoutMs })).toMatchObject({ mode: 'reduced', phase: 'logo' });
     expect(run(s0, { type: 'failed', at: 50 })).toMatchObject({ mode: 'reduced', phase: 'logo', since: 50 });
   });
+  it('Görev SES-UC-PARCA: açılış sesi dönüşte değil, zar durup 20 önde kalınca (zar sahnesinin sonu, veriden)', () => {
+    expect(timing.die.soundAtMs).toBe(SPIN);
+    expect(timing.die.soundAtMs).toBeGreaterThan(timing.die.spinMs);
+  });
   it('dokunma: zar sahnesinde doğrudan logo sahnesine, logo sahnesinde kapanışa; leaving ve done değişmez', () => {
     const ready = run(started(0), { type: 'ready', at: 10 });
     const logo = run(ready, { type: 'skip', at: 500 });

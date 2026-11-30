@@ -2,6 +2,29 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## SES-UC-PARCA: açılış sesi zar durunca, gerçek zafer/yenilgi ezgileri (2026-11-30; kural/kayıt sürümü aynı, yalnız ses)
+
+- **Ham dosya adları karışmıştı:** `assets-ham/ses/acilis.mp3` Suno etiketinde "Tragic Fantasy Defeat Sting" (10,0 sn),
+  `son-yenilgi.mp3` "Cinematic Fantasy Game Logo Sting" (3,57 sn) idi; süreler de görev ölçümüyle ters. İki dosyanın adı takas
+  edildi (yalnız ad; `assets-ham/` depo dışı, RPG-Battle ile ortak bağlantı). `son-zafer.mp3` doğru ("Victory Fanfare").
+- **Açılış sesi zar durunca:** gecikme veride, `data/acilis-ekrani.json` `die.soundAtMs` = 2000 (spinMs 1700 + holdMs 300,
+  zar sahnesinin başından; test `soundAtMs === spinMs + holdMs`). `Splash.tsx` zar sahnesi başlarken zamanlayıcı kurar, ses bir kez
+  çalar; zar sahnesi dokunmayla erken biterse logo sahnesinin başında (eski davranış). Dönüşte `acilis-zar` aynen çalar ve 1700'de
+  kesilir. Eskiden ses logo sahnesinin başına bağlıydı (görseller geç gelince `assetTimeoutMs` kadar gecikebiliyordu). Zar dönerken
+  klip önceden indirilir (`prefetchSplashSound`). Statik açılışta (dönüş, hareketi azalt) ses yok, değişmedi.
+- **Kırpma ve seviye:** `acilis` artık tek parça efekt (`scripts/ses.mjs` kategori `tek`; eskiden ada göre müzik sayılıp -18 LUFS
+  stereo olacaktı, dosya hiç üretilmemişti): son-* gibi baş/son sessizliği kırpılır (-50 dB, 50 ms pay), tepe -1 dBFS, mono 128 kbps.
+  Baştaki sessizlik 0,13 sn → 0,05 sn; ardından gelen alçak gürleme (≈ -37 dB) sesin parçası, kırpılmadı. Sondaki sönüş veride
+  `data/ses.json` `tailFadeMs` (ad → ms; yalnız betik okur): `son-yenilgi` 400 ms (dosya ses sönmeden kesiliyordu).
+- **Ezgi videodan uzun, dokunulmadı:** başlık videoları 6,21 sn; ezgi videonun başından 300 ms sonra başlar (zafer 8,86 sn, yenilgi
+  9,91 sn), yani ≈3–4 sn sonuç ekranına taşar. Kod: video kendiliğinden bitince (`ended`) `EndVideoGate` ezgiyi durdurmaz, sonuç
+  ekranı aynı savaş ekranında olduğu için ezgi sürer; yalnız dokunarak geçince ya da ekran kapanınca `end.jingleStopMs` (300 ms)
+  içinde söner (`stopEffect` rampası, sert kesilme yok).
+- **Ölçüm:** çıktılar acilis 3,41 sn / -16,5 LUFS, son-zafer 8,86 sn / -15,6 LUFS, son-yenilgi 9,91 sn / -16,3 LUFS (hepsi tepe -1
+  dBFS'e çekildi); zar efektleri -14 … -24 LUFS, aynı bant. Tarayıcı (dist, Chromium, otomatik oynatma izinli, 3 tur): `acilis`
+  kaynağı zar sahnesinin 2005 / 2017 / 2019. ms'inde başladı, `acilis-zar` 1701–1714. ms'de kesildi; hareketi azaltta ses yok.
+  `check:harita`, `check:ses` kullanıcı kararıyla çalıştırılmadı (gün sonu tam test turuna).
+
 ## IKON-KUCUK-TUR: katalog-duzeltme-07 serbest dizili kesim, Phoenix Flame Torch, Ember Egg jetonu (2026-11-30; kural/kayıt sürümü aynı)
 
 - **Serbest dizili sayfa:** `assets-ham/esya/katalog-duzeltme-07.jpg` 4×4 ızgara değil, 5 nesne serbest dizili (macenta zemin).

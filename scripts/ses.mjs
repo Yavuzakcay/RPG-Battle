@@ -9,6 +9,9 @@
  *   zar-*              efekt: 128 kbps mono; dosyadaki ayrı atışlar sessizlikle bölünür (zar-tekli-1, -2…),
  *                      her klip tepe -1 dBFS'e çekilir (kısa kliplerde LUFS ölçümü güvenilmez)
  *   son-*              savaş sonu ezgisi (zafer, yenilgi; Görev U): bölünmez, 128 kbps mono, tepe -1 dBFS
+ *   acilis             açılış sesi (Görev SES-UC-PARCA): son-* gibi tek parça efekt (kategori `tek`), tepe -1 dBFS
+ *                      (zar efektleriyle aynı düzey; eskiden müzik sayılıp -18 LUFS stereo olurdu)
+ *                      Tek parçalarda sondaki sönüş data/ses.json `tailFadeMs` (ad → ms; dosya sesi sönmeden bitiyorsa)
  * Ad verilirse (`npm run ses -- son-zafer son-yenilgi`) yalnızca onlar işlenir, diğer dosyalar ve kayıtları korunur.
  * Hepsi MP3 44,1 kHz (iOS dahil her tarayıcıda çalışır).
  */
@@ -35,7 +38,7 @@ const run = (args) => {
 const stderrOf = (args) => spawnSync('ffmpeg', ['-hide_banner', '-nostats', ...args], { encoding: 'utf8' }).stderr;
 const duration = (file) => Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', file]).toString().trim());
 
-const categoryOf = (name) => (name.startsWith('ortam-') ? 'ortam' : name.startsWith('zar-') ? 'efekt' : name.startsWith('son-') ? 'son' : 'muzik');
+const categoryOf = (name) => (name.startsWith('ortam-') ? 'ortam' : name.startsWith('zar-') ? 'efekt' : name.startsWith('son-') ? 'son' : name === 'acilis' ? 'tek' : 'muzik');
 const TRIM = 'silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.05,areverse';
 
 /** İki geçişli EBU R128 normalizasyonu: önce ölç, sonra doğrusal kazançla uygula. */
@@ -70,6 +73,10 @@ function peakDb(file, af = 'anull') {
   return Number(/max_volume: (-?[\d.]+) dB/.exec(err)?.[1] ?? 0);
 }
 
+const SES = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/ses.json'), 'utf8'));
+/** Tek parça kliplerde sondaki sönüş (ms; data/ses.json `tailFadeMs`). */
+const TAIL_FADE = SES.tailFadeMs ?? {};
+
 fs.mkdirSync(OUT, { recursive: true });
 const only = process.argv.slice(2).filter((a) => !a.startsWith('-'));
 const old = only.length && fs.existsSync(MANIFEST) ? JSON.parse(fs.readFileSync(MANIFEST, 'utf8')) : null;
@@ -100,11 +107,21 @@ for (const f of sources) {
     });
     continue;
   }
-  if (cat === 'son') {
+  if (cat === 'son' || cat === 'tek') {
     const out = path.join(OUT, `${name}.mp3`);
-    const gain = -1 - peakDb(input, TRIM);
-    run(['-i', input, '-af', `${TRIM},volume=${gain.toFixed(2)}dB`, '-ac', '1', '-ar', '44100', '-c:a', 'libmp3lame', '-b:a', '128k', out]);
-    files[name] = { category: cat, from: f, seconds: Number(duration(out).toFixed(3)), bytes: fs.statSync(out).size };
+    // Sönüş kırpılmış uzunluğa göre: önce kırpıp uzunluğu ölç, sonra son `tailFadeMs` içinde sön.
+    const fadeMs = Number(TAIL_FADE[name] ?? 0);
+    let pre = TRIM;
+    if (fadeMs > 0) {
+      const tmp = path.join(OUT, `${name}.tmp.wav`);
+      execFileSync('ffmpeg', ['-hide_banner', '-y', '-i', input, '-af', TRIM, tmp], { stdio: ['ignore', 'pipe', 'pipe'] });
+      const len = duration(tmp);
+      fs.unlinkSync(tmp);
+      pre = `${TRIM},afade=t=out:st=${Math.max(0, len - fadeMs / 1000).toFixed(3)}:d=${(fadeMs / 1000).toFixed(3)}`;
+    }
+    const gain = -1 - peakDb(input, pre);
+    run(['-i', input, '-af', `${pre},volume=${gain.toFixed(2)}dB`, '-ac', '1', '-ar', '44100', '-c:a', 'libmp3lame', '-b:a', '128k', out]);
+    files[name] = { category: cat, from: f, seconds: Number(duration(out).toFixed(3)), bytes: fs.statSync(out).size, ...(fadeMs > 0 ? { tailFadeMs: fadeMs } : {}) };
     continue;
   }
   const out = path.join(OUT, `${name}.mp3`);
@@ -117,7 +134,7 @@ for (const f of sources) {
 
 // Görev U4: türetilmiş klipler (data/ses.json `derived`): ham dosyadan parçalar, her biri kendi temposuyla (atempo; sona doğru
 // hızlanır), birleştirilir, sonu kısa sönüşle kesilir, tepe -1 dBFS, mono.
-const derived = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/ses.json'), 'utf8')).derived ?? {};
+const derived = SES.derived ?? {};
 for (const [name, d] of Object.entries(derived)) {
   if (name === 'note' || (only.length && !only.includes(name))) continue;
   const input = path.join(SRC, `${d.from}.mp3`);

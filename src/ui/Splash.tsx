@@ -9,7 +9,7 @@
 import { useEffect, useReducer, useRef, type CSSProperties } from 'react';
 import { APP_NAME } from '../app/appName';
 import { reducedMotion } from './effectsSetting';
-import { playSplashDice, playSplashSound, prefetchSplashDice, stopSplashDice } from './audio/sound';
+import { playSplashDice, playSplashSound, prefetchSplashDice, prefetchSplashSound, stopSplashDice } from './audio/sound';
 import { emitDiceSound } from './diceSound';
 import { removeStaticSplash, type SplashKind } from './splashBoot';
 import {
@@ -79,14 +79,20 @@ export default function Splash(props: { kind: SplashKind; onDone: () => void }) 
   // Görev U4: dönen zarın sesi: hızlanan çoklu zar klibi dönüş başında çalar, 20 yüzü durunca (zar sahnesi bitince)
   // kesilir. Klip tanımlı değilse eski tek zar atış sesi. Motor izin vermediyse ya da efekt kapalıysa sessiz; hareketi
   // azalt'ta zar sahnesi olmadığı için çalmaz.
-  useEffect(() => { if (s.mode === 'full') prefetchSplashDice(); }, [s.mode]);
+  useEffect(() => { if (s.mode === 'full') { prefetchSplashDice(); prefetchSplashSound(); } }, [s.mode]);
+  // Görev SES-UC-PARCA: açılış sesi bir kez, zar durup 20 önde kalınca (zar sahnesinin başından `die.soundAtMs`);
+  // zar sahnesi dokunmayla erken biterse logo sahnesinin başında. Statik açılışta (dönüş, hareketi azalt) çalmaz.
+  const splashPlayed = useRef(false);
+  const playSplashOnce = () => { if (!splashPlayed.current) { splashPlayed.current = true; playSplashSound(); } };
   const spinning = s.phase === 'die';
   useEffect(() => {
     if (!spinning) return;
     if (!playSplashDice()) emitDiceSound({ type: 'throw', sides: 20, count: 1 });
     // Klip dönüşten kısa (≈1,54 sn < spinMs); yine de 20 yüzü durduğu anda kesilir.
     const id = window.setTimeout(() => stopSplashDice(), T.die.spinMs);
-    return () => { window.clearTimeout(id); stopSplashDice(); };
+    const sound = window.setTimeout(playSplashOnce, T.die.soundAtMs);
+    return () => { window.clearTimeout(id); window.clearTimeout(sound); stopSplashDice(); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [spinning]);
 
   useEffect(() => {
@@ -104,7 +110,8 @@ export default function Splash(props: { kind: SplashKind; onDone: () => void }) 
   }, []);
 
   const logoFull = s.mode === 'full' && s.phase !== 'die' && s.phase !== 'prep';
-  useEffect(() => { if (logoFull) playSplashSound(); }, [logoFull]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => { if (logoFull) playSplashOnce(); }, [logoFull]);
   useEffect(() => { if (s.phase === 'done') done.current(); }, [s.phase]);
 
   const short = s.mode !== 'full';

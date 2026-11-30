@@ -35,6 +35,8 @@ export interface SoundConfig {
   splash?: string;
   /** Görev U4: açılışta dönen d20'nin sesi (hızlanan çoklu zar; dönüş başında çalar, durunca kesilir). */
   splashDice?: string;
+  /** Görev SES-UC-PARCA: tek parça kliplerin sonuna eklenen sönüş (ad → ms; yalnız `scripts/ses.mjs` okur). */
+  tailFadeMs?: Record<string, number>;
 }
 
 export const SOUND = config as unknown as SoundConfig;

@@ -18,7 +18,7 @@ describe('savaş sonu', () => {
     expect(lose).toContain('end-fx defeat');
     expect(lose).not.toContain('end-fx-bit');
   });
-  it('ezgiler veride, dosyaları ve klip kaydı var (yer tutucu, ASCII ad)', () => {
+  it('ezgiler veride, dosyaları ve klip kaydı var (Suno, ASCII ad)', () => {
     for (const name of [SOUND.end.victory, SOUND.end.defeat]) {
       expect(name).toMatch(/^[a-z0-9-]+$/);
       expect(files.has(name)).toBe(true);
