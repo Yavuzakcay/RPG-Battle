@@ -8,6 +8,10 @@
  */
 import type { BattleState, Combatant } from './types';
 
+/** Görev ZIHIN-ATLAMA-2: save olaylarının etiketleri (günlük rengi `logEntries.ts`). */
+export const MIND_SAVE_LABEL = 'Zihin Atlama';
+export const DODGE_SAVE_SUFFIX = ': kaçınma';
+
 let hitTarget: string | null = null;
 /** İsabet hasarı kapsamını açar (önceki değeri döner; iç içe çağrıda geri yüklenir). */
 export const zihinHitBegin = (id: string): string | null => { const prev = hitTarget; hitTarget = id; return prev; };

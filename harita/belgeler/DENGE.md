@@ -2,6 +2,34 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: ZIHIN-ATLAMA-2 (2026-11-30, kural sürümü 116) — Mora zihin atlama, Anka yok (yalnız ölçüm, ayar yok)
+
+`npx vite-node src/sim/zihinOlcum.ts -- 100 --seviye <15|16|17> [--kural-surumu 115]` (`data/sim-boss.json` `mora` satırı: Çöl gündüz,
+eşliksiz Mora, Normal; 5 kişilik standart parti; tohum 1–100; tur başına 40 adım). Mora kâğıdında AC 16 (DEX 13), zincir WIS DC 16,
+cübbe kaçınması DEX DC 14 (LR'siz). Kontrol: aynı kâğıt, kural sürümü 115 (zihin atlama yok).
+
+| Parti sv. | Parti kazanımı | Kontrol (115) | Ort. tur (kontrol) | Ort. zincir (en uzun) | Atlama denemesi / savaş | Konaktan dostlara hasar / tur | Boş bedene isabet | Cübbe kaçınması | Dönüş / savaş |
+|---|---|---|---|---|---|---|---|---|---|
+| 15 | %97 (97/100) | %100 | 5,1 (3,3) | 0,60 (9) | 7,0 | 6,7 | %63,5 (160/252) | %44,7 (71/159) | 1,20 |
+| 16 | %96 (96/100) | %100 | 5,0 (3,3) | 0,59 (7) | 6,7 | 5,9 | %64,7 (178/275) | %43,3 (77/178) | 1,16 |
+| 17 | %97 (97/100) | %100 | 3,1 (2,4) | 0,37 (4) | 3,2 | 4,0 | %70,1 (103/147) | %34,0 (35/103) | 0,54 |
+
+- Ortalama zincir: Mora'nın atlama denediği turlarda başarılı atlama sayısı. Partinin WIS save'leri (Cleric/Wizard, Bless, LR yok)
+  zinciri çoğu turda ilk ya da ikinci halkada kesiyor; en uzun zincir 9.
+- Zihin atlama Mora'yı biraz zorlaştırıyor (Mora kazanımı %0 → %3–4, savaş 1–2 tur uzuyor) ama aralığın çok dışında.
+- **"Eski eğri" (%3,5 / %12 / %49,5) bu kurulumda yeniden üretilemedi:** aynı kurulumda kontrol (115) partinin kazanımı 15/16/17'de
+  %100; eğrinin ölçüldüğü kurulum (eşlik eden düşmanlar, parti, harita, tur sınırı) farklı olmalı. Karşılaştırma bu tablonun kontrol
+  sütunuyla yapılmalı.
+- Nedenler (gözlem): boş beden turları Mora'nın büyü ve efsanevi eylem turlarının yerini alıyor (konaktayken Mora yalnız konağın silah
+  saldırısıyla vuruyor); konağın dostlarına hasarı tur başına 4–7; boş beden isabetlerinin yarısından çoğu hasar veriyor.
+
+**Öneriler (onay bekler; DC/AC değişmedi):**
+1. YZ: zincir kesilince ve konağın saldırısı zayıfsa bedenine dönüp büyü turunu oynamak (şimdi yalnız can ≤ %25 ya da hedef yokken
+   dönüyor). Mora'nın kendi turunda konaktan değil bedeninden büyü yapması en büyük hasar kaynağı.
+2. Zincir DC 16 → 18 (partinin WIS save'leri; ortalama zincir 0,6). Ya da tavanı değil, başarılı save'de zincirin kesilmemesi (kural
+   değişikliği; tasarım kararı).
+3. Kaçınma DC 14 yerinde (kaçınma %34–45); değişiklik önerilmez.
+
 ## Not: BOSS-ESYA-KANCA (2026-11-29, kural sürümü 113) — kâğıt bosslar Mora ve Tarvok, önce/sonra (yalnız ölçüm, ayar yok)
 
 `npm run sim:boss -- 100 --boss <mora|tarvok> --zorluk normal --kural-surumu <112|113>` (Çöl gündüz, 5 kişilik 20. seviye standart

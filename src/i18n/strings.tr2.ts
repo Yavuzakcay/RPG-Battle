@@ -494,7 +494,7 @@ export const TR_EXTRA = {
     possessionResisted: (host: string, by: string): string => `${host} ${by} ele geçirmesine direndi; bu savaş boyunca bağışık.`,
     mindJump: (by: string, target: string, ok: boolean): string => (ok ? `${by} ${target} zihnine atladı: ${target} onun yönetiminde, kendi dostlarına saldırır.` : `${target} ${by} zihin atlamasına direndi: zincir kesildi.`),
     mindWindow: (by: string, host: string): string => `${by} ${host} zihninden devam ediyor (Attack eylemi ve hareket).`,
-    mindReturned: (by: string, host: string, reason: string): string => `${by} zihni bedenine döndü (${({ hp0: `${host} düştü`, gone: `${host} ayrıldı`, down: 'beden düştü' } as Record<string, string>)[reason] ?? reason}).`,
+    mindReturned: (by: string, host: string, reason: string): string => `${by} zihni bedenine döndü (${({ hp0: `${host} düştü`, gone: `${host} ayrıldı`, down: 'beden düştü', leave: 'konağı bıraktı' } as Record<string, string>)[reason] ?? reason}).`,
     finishedRetreat: (party: boolean): string => (party ? 'Savaş bitti: düşmanlar haritadan ayrıldı.' : 'Savaş bitti: parti haritadan ayrıldı.'),
     finished: (party: boolean): string => (party ? 'Savaş bitti: parti kazandı.' : 'Savaş bitti: düşmanlar kazandı.'),
     gmWoke: (a: string) => `Game Master ejderhayı uyandırdı: ${a} uyandı.`,
@@ -673,6 +673,7 @@ export const TR_EXTRA = {
     },
     k65: { head: (spell: string): string => `${spell}: alanı boya`, count: (n: number, max: number): string => `${n}/${max} altıgen`,
       hint: 'Dokun: ekle/çıkar; her altıgen seçili alana bitişik olmalı', undo: 'Geri al', clear: 'Temizle', pathTail: 'Duvar yolu yalnızca sondan kısalır: son altıgene dokun.', wallPath: 'Yol', pathHint: 'Dokun: yol son altıgene bitişik uzar; son altıgene dokununca kısalır', panels: (hexes: number, max: number): string => `${Math.ceil(hexes / 2)}/${Math.round(max / 2)} panel · ${hexes}/${max} altıgen`, cageKind: (name: string, max: number): string => `${name} (en çok ${max})`, note: (n: number): string => `serbest alan, en çok ${n} altıgen` },
+    zihin: { empty: (host: string): string => `Boş beden: zihni ${host} içinde (yalnız isabetli saldırı hasar verir)`, host: (by: string): string => `Zihninde ${by} var: ${by} yönetiyor` },
     k64: { possessed: (by: string): string => `Ele geçirilmiş: beden ${by} yönetiminde`, leave: 'Bedeni bırak', gmEnd: 'Ele geçirmeyi bitir',
       dormant: (by: string): string => `Ele geçirme bastırılmış (Hallow): ${by} bedeni yönetemiyor`,
       wardTitle: (who: string): string => `${who}: koruma alanı`,
@@ -979,7 +980,12 @@ export const TR_EXTRA = {
       rays: (n: number, ft: number) => `${n} ışın, menzil ${ft} ft`, strike: (name: string) => `${name} saldırısı.`, uses: (n: number) => ` Savaşta ${n} kez.`,
       legendary: (n: number) => `Efsanevi eylem (turda ${n})`, weakLoss: (list: string) => `Zayıflık kalkar: ${list}.`, breathRefill: 'Nefes yeniden dolar.',
       areaMul: (x: number) => `Nefes alanı ×${String(x).replace(".", ",")}.`, condImmune: 'Durum bağışıklığı',
+      // Görev BOSS-ADLARI-DEX: kâğıt boss efsanevi eylemleri (ışınlanma, kendine geçici can, çekme).
+      teleport: (ft: number) => `${ft} ft ışınlanır.`, buff: (d: string) => `Kendine ${d} geçici can.`, pulled: (ft: number) => ` ${ft} ft çekilir.`,
     },
+    /** Görev BOSS-ADLARI-DEX: Dungeondex'teki kâğıt bosslar (data/dungeondex-bosslar.json). */
+    boss: { tag: 'Ana boss', cls: 'Sınıf', species: 'Tür', lr: 'Legendary Resistance', lrN: (n: number) => `günde ${n}`, items: 'Eşyalar',
+      attacks: 'Saldırılar', spells: (n: number) => `${n} büyü`, tempHp: (d: string) => `Geçici can: ${d}.` },
     /** Dungeondex prospektüsü (harita/belgeler/DUNGEONDEX-PROSPEKTUS.md): bölüm başlıkları ve veriden üretilen satırlar. */
     pro: {
       sec: { ne: 'Ne işe yarar', nasil: 'Nasıl kullanılır', etken: 'Etken içerik', risk: 'Riskler', kimler: 'Kimler kullanamaz', maliyet: 'Maliyet ve ağırlık', durum: 'Oyundaki durum', malzeme: 'Malzeme ve bedel' } as Record<string, string>,

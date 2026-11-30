@@ -43,6 +43,8 @@ export function bossSignature(sheet: CharacterSheet, seed: number, version: numb
   // Profile 113'te eklenen YZ alanları (`rol`, `kaynak`, `esyaOnceligi`) 112'de okunmaz; olaylardaki savaşçı kopyasından süzülür
   // (veri farkı, davranış farkı değil). `ucus` kalır.
   const strip = (k: string, v: unknown) => {
+    // Görev ZIHIN-ATLAMA-1: profilin `zihinAtlama` alanı 115 ve altında okunmaz (veri farkı).
+    if (k === 'zihinAtlama') return undefined;
     if (k !== 'yz' || !v || typeof v !== 'object') return v;
     const { rol: _r, kaynak: _k, esyaOnceligi: _e, ...rest } = v as Record<string, unknown>;
     return Object.keys(rest).length ? rest : undefined;

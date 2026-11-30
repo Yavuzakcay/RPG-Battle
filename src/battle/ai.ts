@@ -48,6 +48,9 @@ import { cageAim, freeShapeAim, freeShapeFor, freeShapeOf, wallAim } from './fre
 import { fissureAim, fissureBudget, fissureClimbCommand } from './fissure';
 import { quakeForecast } from './quake';
 import { aiLeaveWanted, controlConditions, possessSpecOf, possessionProblem } from './possession';
+import { nextMindTarget, zihinSpecOf } from './zihinAtlama';
+import { parseDice } from '../rules/dice';
+import { homeSide } from './allegiance';
 import { possessorAt, possessorDisabled } from './possessionCore';
 import { hiddenFromTruesight, truesightRange } from './sight';
 import { heldFollow, mechanicsAt } from './spellVersion';
@@ -831,6 +834,78 @@ function freeShapeCommand(state: BattleState, actor: Combatant, foes: Combatant[
     if (!aim || (aim.covered.length < 2 && aim.covered.reduce((n, c) => n + c.hp, 0) < 40)) continue;
     const cmd: Command = { type: 'cast_spell', actorId: actor.id, spellName: s.name, targetHex: aim.hexes[0] as Offset, targetHexes: aim.hexes };
     if (tryCmd(state, actor, cmd).ok) return cmd;
+  }
+  return null;
+}
+
+/** Görev ZIHIN-ATLAMA-2: yapay zekânın zihin atlama ayarları (`data/yapay-zeka.json` `zihin`). */
+const ZIHIN_AI = (aiData as unknown as { zihin: { donCanOrani: number; yerAday: number } }).zihin;
+
+/** Görev ZIHIN-ATLAMA-2: zincir sürebiliyorsa `mind_jump` (motor hedefi seçer; save başarılı ya da tavan doluysa motor reddeder). */
+function mindJumpCommand(state: BattleState, actor: Combatant): Command | null {
+  if (!zihinSpecOf(state, actor)) return null;
+  const cmd: Command = { type: 'mind_jump', actorId: actor.id };
+  return tryCmd(state, actor, cmd).ok ? cmd : null;
+}
+
+/** Saldırının beklenen hasarı (isabet olasılığı × ortalama zar; kritik yok sayılır). */
+function expectedHit(bonus: number, dice: string | undefined, ac: number): number {
+  if (!dice) return 0;
+  let avg = 0;
+  try { const d = parseDice(dice); avg = (d.count * (d.sides + 1)) / 2 + d.bonus; } catch { avg = Number(dice) || 0; }
+  const p = Math.min(0.95, Math.max(0.05, (21 - (ac - bonus)) / 20));
+  return Math.max(0, avg) * p;
+}
+
+/** Konağın şu an yapabildiği en çok hasarlı saldırısı (yalnız asıl dostlarına; motorun kabul ettiği). */
+function hostBestAttack(state: BattleState, host: Combatant): { cmd: Command; v: number } | null {
+  if (host.economy.action && host.economy.attacksLeft <= 0) return null;
+  const allies = Object.values(state.combatants).filter((t) => t.id !== host.id && homeSide(t) === homeSide(host) && !t.civilian && t.hp > 0 && !!t.pos)
+    .sort((a, b) => a.hp - b.hp || a.id.localeCompare(b.id));
+  let best: { cmd: Command; v: number } | null = null;
+  for (const t of allies) {
+    const opts: Array<{ cmd: Command; v: number }> = [
+      ...host.weaponOptions.map((o) => ({ cmd: { type: 'attack', actorId: host.id, targetId: t.id, option: o } as Command, v: expectedHit(o.attackBonus, o.damage, t.ac) })),
+      ...host.attacks.map((a, i) => ({ cmd: { type: 'monster_attack', actorId: host.id, targetId: t.id, attackIndex: i } as Command, v: expectedHit(a.bonus, a.damageDice ?? undefined, t.ac) })),
+    ].sort((a, b) => b.v - a.v);
+    for (const o of opts) {
+      if (best && o.v <= best.v) break;
+      if (o.v > 0 && tryCmd(state, host, o.cmd).ok) { best = o; break; }
+    }
+  }
+  return best;
+}
+
+/**
+ * Görev ZIHIN-ATLAMA-2 (116, basit kural): zihni konaktaki zihin atlayanın turu. Konağın penceresinde önce saldırı (dostlarına en çok
+ * beklenen hasar), saldıramıyorsa saldırabileceği en iyi yere yürür; sonra zinciri sürdürür (motor sıradakini seçer). Zincir
+ * süremiyorsa: konağın canı azsa ya da atlanacak kimse yoksa bedenine döner; yoksa turu bitirir.
+ */
+function mindAiStep(state: BattleState, actor: Combatant): Command | null {
+  const host = state.combatants[actor.zihin?.konak ?? ''];
+  if (!host || !zihinSpecOf(state, actor)) return null;
+  if (actor.zihin?.pencere && host.hp > 0) {
+    const hit = hostBestAttack(state, host);
+    if (hit) return hit.cmd;
+    if (!host.economy.action || host.economy.attacksLeft > 0) {
+      let go: { sp: Spot; v: number } | null = null;
+      const spots = reachable(state, host).filter((sp) => sp.kind === 'move').sort((a, b) => a.cost - b.cost).slice(0, ZIHIN_AI.yerAday);
+      for (const sp of spots) {
+        const there = at(state, host, sp.to);
+        const b = hostBestAttack(there, there.combatants[host.id] as Combatant);
+        const v = (b?.v ?? 0) - sp.cost * 0.01;
+        if (b && (!go || v > go.v)) go = { sp, v };
+      }
+      const mv = go ? firstMove(state, host, [go.sp]) : null;
+      if (mv) return mv;
+    }
+  }
+  const jump = mindJumpCommand(state, actor);
+  if (jump) return jump;
+  const low = host.hp <= Math.max(1, Math.floor(host.maxHp * ZIHIN_AI.donCanOrani));
+  if (low || !nextMindTarget(state, actor)) {
+    const back: Command = { type: 'mind_return', actorId: actor.id };
+    if (tryCmd(state, actor, back).ok) return back;
   }
   return null;
 }
@@ -1763,6 +1838,8 @@ export function chooseCommand(state: BattleState): Command {
   // Incapacitated (Stunned, Paralyzed…): eylem yok; yapay zekâ yürümeyi de denemez, turunu bitirir (Görev H).
   // Kuyruk K64a: ele geçirilmiş bedeni ele geçiren yönetir (ev sahibinin Incapacitated'ı sayılmaz); bedendeki ele geçiren bekler.
   if (isIncapacitated(controlConditions(actor)) || actor.possessing || possessorDisabled(state, actor, isIncapacitated)) return end;
+  // Görev ZIHIN-ATLAMA-2 (116): zihni konaktaki zihin atlayan konağı oynatır, sonra zinciri sürdürür ya da bedenine döner.
+  if (actor.zihin?.konak) return mindAiStep(state, actor) ?? end;
   // Kuyruk K64b: ele geçiren bedeni bırakır (can azaldı ya da beden düşmanların arasında tek başına; `aiLeaveWanted`).
   if (aiLeaveWanted(state, actor)) { const leave: Command = { type: 'possession_leave', actorId }; if (tryCmd(state, actor, leave).ok) return leave; }
   const conf = state.map?.dragon;
@@ -1802,7 +1879,9 @@ export function chooseCommand(state: BattleState): Command {
   // Kuyruk MB2 (74+): binici bu adımda bir şey yapamıyorsa kontrollü bineğini yürütür (binicinin turunda, binicinin kararıyla).
   const cmd2 = cmd1.type === 'end_turn' ? controlledMountStep(state, actor) ?? cmd1 : cmd1;
   // Görev KALAN100 (100+): yaklaşırken bütün hareketini harcamış, eylemi boş ve düşmana yetişemeyen yaratık Dash yapar.
-  const cmd = cmd2.type === 'end_turn' && kalan100On(state) ? dashCommand(state, actor) ?? cmd2 : cmd2;
+  const cmd3 = cmd2.type === 'end_turn' && kalan100On(state) ? dashCommand(state, actor) ?? cmd2 : cmd2;
+  // Görev ZIHIN-ATLAMA-2 (116): kendi saldırısından sonra (turu bitirecekken) zihin zincirini başlatır.
+  const cmd = cmd3.type === 'end_turn' ? mindJumpCommand(state, actor) ?? cmd3 : cmd3;
   // Ejderhayı uyandırmaması gereken düşman: komut yine de uyandırıyorsa (gürültülü saldırı gibi) yapmaz.
   if (cmd.type !== 'end_turn' && mustNotWake(state, actor)) {
     const r = tryCmd(state, actor, cmd);

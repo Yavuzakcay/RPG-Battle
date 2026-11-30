@@ -304,7 +304,12 @@ export const en: Strings = {
       rays: (n: number, ft: number) => `${n} ray(s), range ${ft} ft`, strike: (name: string) => `${name} attack.`, uses: (n: number) => ` ${n} use(s) per battle.`,
       legendary: (n: number) => `Legendary action (${n} per round)`, weakLoss: (list: string) => `Vulnerability lost: ${list}.`, breathRefill: 'Breath recharges.',
       areaMul: (x: number) => `Breath area ×${x}.`, condImmune: 'Condition immunities',
+      // Görev BOSS-ADLARI-DEX: sheet boss legendary actions (teleport, self temporary HP, pull).
+      teleport: (ft: number) => `Teleports up to ${ft} ft.`, buff: (d: string) => `Gains ${d} temporary Hit Points.`, pulled: (ft: number) => ` Pulled ${ft} ft.`,
     },
+    /** Görev BOSS-ADLARI-DEX: sheet bosses in the Dungeondex (data/dungeondex-bosslar.json). */
+    boss: { tag: 'Main boss', cls: 'Class', species: 'Species', lr: 'Legendary Resistance', lrN: (n: number) => `${n}/Day`, items: 'Items',
+      attacks: 'Attacks', spells: (n: number) => `${n} spells`, tempHp: (d: string) => `Temporary Hit Points: ${d}.` },
     pro: {
       sec: { ne: 'What it does', nasil: 'How to use', etken: 'Active ingredients', risk: 'Risks', kimler: 'Who cannot use it', maliyet: 'Cost and weight', durum: 'In-game status', malzeme: 'Material and cost' } as Record<string, string>,
       badge: { ok: 'Works in combat', part: 'Partly works', gm: 'Game Master handles', off: 'Out of combat', none: 'Description only' } as Record<string, string>,
@@ -1250,7 +1255,7 @@ export const en: Strings = {
     possessionResisted: (host: string, by: string): string => `${host} resisted ${by}'s possession; immune for this battle.`,
     mindJump: (by: string, target: string, ok: boolean): string => (ok ? `${by} leapt into ${target}'s mind: ${target} now serves them and attacks its own allies.` : `${target} resisted ${by}'s mind leap: the chain breaks.`),
     mindWindow: (by: string, host: string): string => `${by} continues from ${host}'s mind (Attack action and movement).`,
-    mindReturned: (by: string, host: string, reason: string): string => `${by}'s mind returned to their body (${({ hp0: `${host} fell`, gone: `${host} left`, down: 'body fell' } as Record<string, string>)[reason] ?? reason}).`,
+    mindReturned: (by: string, host: string, reason: string): string => `${by}'s mind returned to their body (${({ hp0: `${host} fell`, gone: `${host} left`, down: 'body fell', leave: 'left the host' } as Record<string, string>)[reason] ?? reason}).`,
     finishedRetreat: (party: boolean): string => (party ? 'Battle over: the enemies left the battlefield.' : 'Battle over: the party left the battlefield.'),
     finished: (party: boolean) => (party ? 'Battle over: the party won.' : 'Battle over: the enemies won.'),
     gmWoke: (a: string) => `The Game Master woke the dragon: ${a} is awake.`,
@@ -1541,6 +1546,7 @@ export const en: Strings = {
     },
     k65: { head: (spell: string): string => `${spell}: paint the area`, count: (n: number, max: number): string => `${n}/${max} hexes`,
       hint: 'Tap to add/remove; each hex must touch the selected area', undo: 'Undo', clear: 'Clear', pathTail: 'The wall path only shortens from its end: tap the last hex.', wallPath: 'Path', pathHint: 'Tap: the path grows from its last hex; tap the last hex to shorten it', panels: (hexes: number, max: number): string => `${Math.ceil(hexes / 2)}/${Math.round(max / 2)} panels · ${hexes}/${max} hexes`, cageKind: (name: string, max: number): string => `${name} (up to ${max})`, note: (n: number): string => `free area, up to ${n} hexes` },
+    zihin: { empty: (host: string): string => `Empty body: mind inside ${host} (only attack hits deal damage)`, host: (by: string): string => `${by} is in this mind and controls it` },
     k64: { possessed: (by: string): string => `Possessed: ${by} controls the body`, leave: 'Leave the body', gmEnd: 'End possession',
       dormant: (by: string): string => `Possession suppressed (Hallow): ${by} cannot control the body`,
       wardTitle: (who: string): string => `${who}: warding area`,

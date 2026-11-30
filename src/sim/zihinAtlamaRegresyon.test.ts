@@ -20,8 +20,8 @@ import { signature } from './mc3EskiYeni';
 import { ZIHIN_VERSION } from '../battle/zihinSurum';
 
 const KAYITLAR = Object.entries((registry as unknown as { kagitlar: Record<string, { sheet: CharacterSheet }> }).kagitlar).filter(([, k]) => k.sheet.bossProfili);
-/** ZIHIN-ATLAMA-1 öncesi ağaç (birlesik 0cc23b87), kural sürümü 114, tohum 7. */
-const ALTIN: Record<string, string> = { mora: 'a5a04dc5', tarvok: 'afa0fa02', hex: 'b578fe2e' };
+/** ZIHIN-ATLAMA-1 öncesi ağaç (birlesik 0cc23b87), kural sürümü 114, tohum 7. Mora ZIHIN-ATLAMA-2'de yeniden (kâğıtta DEX 14 → 13, AC 16). */
+const ALTIN: Record<string, string> = { mora: '9aca16b1', tarvok: 'afa0fa02', hex: 'b578fe2e' };
 
 function fnv(s: string): string {
   let h = 2166136261;
@@ -55,7 +55,8 @@ describe('ZIHIN-ATLAMA-1: kâğıt boss kısa savaşı 114 ve 116 = öncesi ağa
       expect(v114.sig, `${id} 114`).toBe(ALTIN[id]);
       const v116 = bossEnd(k.sheet, 7, ZIHIN_VERSION);
       expect(v116.ok).toBe(true);
-      expect(v116.sig, `${id} 116`).toBe(ALTIN[id]);
+      // ZIHIN-ATLAMA-2: zihin atlayan boss 116'da yapay zekâyla atlar (savaş değişir); diğerleri 116 = 114.
+      if (!k.sheet.bossProfili?.zihinAtlama) expect(v116.sig, `${id} 116`).toBe(ALTIN[id]);
     }, 600_000);
   }
 });
