@@ -60,7 +60,7 @@ import { getLang, t } from '../i18n';
 import { Fold, InfoPop, InfoTip, toggle } from './builder/shared';
 import { GlyphBadges, GlyphText } from '../ui/glyph/Glyph';
 import { spellGlyphs } from '../ui/glyph/glyphs';
-import { recommendedAsi, reSuggestAfterBackground, reSuggestAfterLevel, reSuggestAfterClassSwitch, reSuggestAfterRace, withRecommendedAsi, withSuggestions } from './builderDefaults';
+import { recommendedAsi, reSuggestAfterBackground, reSuggestAfterLevel, reSuggestAfterClassSwitch, reSuggestAfterRace, reSuggestName, withRecommendedAsi, withSuggestions } from './builderDefaults';
 import onerilen from '../../data/onerilen-baslangic.json';
 import { EquipmentStep } from './builder/Equipment';
 import { FeaturesPanel } from './builder/Features';
@@ -163,7 +163,8 @@ export function Builder(props: { initial: SavedCharacter; onSave: (c: SavedChara
    * Görev B93 (A2): Serüven seviye atlama / uzun dinlenme seçimleri: yalnız sınıf güçleri ve alt sınıf, uzmanlık, ilerleme
    * (ASI/feat) ve büyüler; sınıf, tür, skor, beceri ve donanım değişmez. Kaydet yalnız bu düzenlemenin yeni sorunlarına bakar
    * (izin denetimi Serüven motorunda: `set_choices`).
-   */ choices?: boolean }) {
+   */ choices?: boolean;
+  /** AD-HAVUZU: partideki diğer karakterlerin adları (önerilen ad bunlardan biri olmaz). */ takenNames?: readonly string[] }) {
   const L = t();
   const T = L.builder;
   const W = T.wiz;
@@ -173,13 +174,15 @@ export function Builder(props: { initial: SavedCharacter; onSave: (c: SavedChara
     // Görev K20: eski kayıtta Skilled becerileri diğer becerilerin içinde: ayrılır.
     if (!classDataLoaded()) return b;
     const scoped = normalizeFeatSkills({ ...b.character, sheet: classScoped(b.character.sheet) });
-    return { ...b, character: props.suggest ? withSuggestions(scoped) : scoped };
+    return { ...b, character: props.suggest ? withSuggestions(scoped, props.takenNames) : scoped };
   });
   const [c, setC] = useState<SavedCharacter>(boot.character);
   const s = c.sheet;
   // ARAYUZ-SADE-2: yeni karakterde tür değişince önerilen kültür/soy ve türün ek köken feat'i (Human Versatile) yenilenir.
   const set = (patch: Partial<CharacterSheet>) => setC((x) => {
-    const next = { ...x, sheet: { ...x.sheet, ...patch } };
+    const next0 = { ...x, sheet: { ...x.sheet, ...patch } };
+    // AD-HAVUZU: cinsiyet değişince dokunulmamış ad yeni havuzdan.
+    const next = props.suggest && patch.gender !== undefined ? reSuggestName(x, next0, props.takenNames) : next0;
     return props.suggest && patch.raceId !== undefined && patch.raceId !== x.sheet.raceId ? reSuggestAfterRace(next) : next;
   });
   const race = races.find((r) => r.id === s.raceId);
@@ -255,7 +258,7 @@ export function Builder(props: { initial: SavedCharacter; onSave: (c: SavedChara
           <button key={r.id} className={`pick-card race-card-small${r.id === s.raceId ? ' on' : ''}`} aria-pressed={r.id === s.raceId} onClick={() => set(racePatch(r, s))}><b>{r.name}</b></button>
         ))}</div>}
         classes={<div className="card-grid class-grid">{classes.map((k) => (
-          <button key={k.id} className={`pick-card class-card-small${k.id === s.classId ? ' on' : ''}`} aria-pressed={k.id === s.classId} onClick={() => chooseClass(setC, k.id, true)}><b>{k.name}</b></button>
+          <button key={k.id} className={`pick-card class-card-small${k.id === s.classId ? ' on' : ''}`} aria-pressed={k.id === s.classId} onClick={() => chooseClass(setC, k.id, true, props.takenNames)}><b>{k.name}</b></button>
         ))}</div>}
         summary={derived ? (
           <div className="quick-sum">
@@ -292,7 +295,7 @@ export function Builder(props: { initial: SavedCharacter; onSave: (c: SavedChara
             <StepBoundary key={current} where={`sihirbaz:${current}`} context={{ step: current, classId: s.classId, raceId: s.raceId, lineageId: s.lineageId,
               subclassId: s.subclassId, level: s.level, originFeat: s.originFeat, backgroundId: s.backgroundId, backgroundBonuses: s.backgroundBonuses }}>
             <RecoProvider value={{ c, setC, suggest: !!props.suggest }}>
-            {current === 'character' && (props.choices ? <ClassStep c={c} setC={setC} set={set} lockClass /> : <CharacterStep c={c} setC={setC} set={set} suggest={props.suggest} />)}
+            {current === 'character' && (props.choices ? <ClassStep c={c} setC={setC} set={set} lockClass /> : <CharacterStep c={c} setC={setC} set={set} suggest={props.suggest} taken={props.takenNames} />)}
             {current === 'scores' && <ScoresStep c={c} setC={setC} set={set} />}
             {current === 'skills' && <SkillsStep c={c} setC={setC} set={set} expertiseOnly={props.choices} />}
             {current === 'progress' && <ProgressStep c={c} setC={setC} set={set} />}
@@ -458,7 +461,8 @@ function AlignmentStep(props: { c: SavedCharacter; setC: (f: (x: SavedCharacter)
 }
 
 /** `suggest`: yeni karakter oturumu (Görev SD3): dokunulmamış öneriler sınıf, geçmiş ve seviye değişince yenilenir. */
-type StepProps = { c: SavedCharacter; setC: (f: (x: SavedCharacter) => SavedCharacter) => void; set: (patch: Partial<CharacterSheet>) => void; suggest?: boolean };
+type StepProps = { c: SavedCharacter; setC: (f: (x: SavedCharacter) => SavedCharacter) => void; set: (patch: Partial<CharacterSheet>) => void; suggest?: boolean;
+  /** AD-HAVUZU: partideki diğer adlar. */ taken?: readonly string[] };
 
 /** Tür kartına dokununca yazılan alanlar (sihirbaz ve Hızlı kur ortak): ilk soy, Human'da kültürün ten tonu. */
 function racePatch(r: (typeof races)[number], s: CharacterSheet): Partial<CharacterSheet> {
@@ -469,10 +473,10 @@ function racePatch(r: (typeof races)[number], s: CharacterSheet): Partial<Charac
  * Sınıf seçimi (sihirbaz ve Hızlı kur ortak). Görev K17: eski sınıfın seçimleri taslakta saklanır, geri dönünce uyanları gelir
  * (`switchClass`). SD3: dokunulmamış öneriler (beceri, geçmiş bonusu, donanım; ARAYUZ-SADE-2: geçmiş) yeni sınıfa göre yenilenir.
  */
-function chooseClass(setC: StepProps['setC'], id: string, suggest?: boolean) {
+function chooseClass(setC: StepProps['setC'], id: string, suggest?: boolean, taken?: readonly string[]) {
   setC((x) => {
     const next = switchClass(x, id, x.method === 'standard' ? { baseScores: suggestedScores(id) } : {});
-    return suggest ? reSuggestAfterClassSwitch(x, next) : next;
+    return suggest ? reSuggestAfterClassSwitch(x, next, taken) : next;
   });
 }
 
@@ -766,7 +770,7 @@ function LineageAbilities(props: { list: LineageAbility[] }) {
  * Sınıf (SD3): 6 öne çıkan sınıf kartı (kartta tek cümle) + "Diğer sınıflar"; zar/kurtarma gibi ayrıntılar ⓘ'de;
  * alt sınıf (veride yoksa "Yakında") ve "Sınıf güçlerin" paneli.
  */
-function ClassStep({ c, setC, set, suggest, lockClass }: StepProps & { /** Görev B93: Serüven seçim kipi (sınıf kartları yok). */ lockClass?: boolean }) {
+function ClassStep({ c, setC, set, suggest, taken, lockClass }: StepProps & { /** Görev B93: Serüven seçim kipi (sınıf kartları yok). */ lockClass?: boolean }) {
   const reco = useRecoSets();
   const T = t().builder;
   const W = T.wiz;
@@ -781,7 +785,7 @@ function ClassStep({ c, setC, set, suggest, lockClass }: StepProps & { /** Göre
   const swap = chosen?.ev && chosen.replaces?.length ? karadulSwapText(s) : null;
   // Görev K17: eski sınıfın seçimleri taslakta saklanır, geri dönünce uyanları gelir (`switchClass`). SD3: dokunulmamış
   // öneriler (beceri, geçmiş bonusu, donanım) yeni sınıfa göre yenilenir.
-  const choose = (id: string) => chooseClass(setC, id, suggest);
+  const choose = (id: string) => chooseClass(setC, id, suggest, taken);
   const card = (k: (typeof classes)[number]) => (
     <button key={k.id} className={`pick-card class-card-small${k.id === s.classId ? ' on' : ''}`} aria-pressed={k.id === s.classId} onClick={() => choose(k.id)}>
       <b>{k.name}</b>

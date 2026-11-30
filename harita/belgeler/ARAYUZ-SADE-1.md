@@ -1,6 +1,6 @@
 # ARAYUZ-SADE-1: arayüz sadeleştirme denetimi ve öneri planı
 
-Durum: denetim ve öneri. **İlk paket ARAYUZ-SADE-2 ile uygulandı (2026-11-29; §12).** Kural sürümü, kayıt sürümü, kimlikler ve mekanik değişmez; hiçbir seçenek kaldırılmaz (SD3 ilkesi: katla, ertele, varsayılan yap).
+Durum: **kapandı (2026-11-30).** İlk paket ARAYUZ-SADE-2 ile uygulandı (2026-11-29; §12); son maddeler SADE-9, SADE-KAPANIS ve AD-HAVUZU ile, R1 ertelendi. Kural sürümü, kayıt sürümü, kimlikler ve mekanik değişmez; hiçbir seçenek kaldırılmaz (SD3 ilkesi: katla, ertele, varsayılan yap).
 
 Hedef cümle: **"İlk karakterimi 2 dakikada kurabilmeliyim."**
 
@@ -265,4 +265,6 @@ dili (karakter kâğıdı sonraki pakette), 5 Hızlı kur doğrudan. Ayrıntı `
 | A2 efekt adları | yapıldı: "Büyü ve yüzey animasyonu" / "Hava ve ortam efektleri" + açıklama |
 | Tepki ayarları Ayarlar'da | yapıldı (ARAYUZ-SADE-7): Savaş ekranı katında Oyuncu/Düşman tepkileri; savaş ≡ ile aynı kayıt ([görüntü](../../docs/arayuz-sade/sade7-ayarlar-savas-ekrani.webp)) |
 | R1 | ertelendi: Serüven ayrı proje, menüde gizli (kullanıcı kararı 2026-11-30) |
-| EN ad havuzu (§7) | açık: AD-HAVUZU görevinde |
+| EN ad havuzu (§7) | yapıldı (AD-HAVUZU): ad önerisi sınıf × cinsiyet × dil havuzundan (mitoloji, destan, tarih), TR arayüzde TR, EN arayüzde EN havuzu; partide aynı ad iki kez önerilmez |
+
+**ARAYUZ-SADE turu kapandı (2026-11-30).** Planın bütün maddeleri yapıldı; yalnız R1 ertelendi (Serüven ayrı proje).

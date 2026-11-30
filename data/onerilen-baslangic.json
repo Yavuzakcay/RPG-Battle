@@ -1,5 +1,5 @@
 {
-  "_aciklama": "Görev SD3: oluşturucuda yeni karakter için önerilen başlangıç donanımı (yalnızca öneri; kayda yazılan alanlar mevcut alanlar: zırh, kalkan, silahlar). Ustalık hakkı sınıf tablosundan, uygun silahlardan ilk sırayla doldurulur. Adlar data/armor.json ve data/weapons.json adlarıdır (test denetler). Sim partileriyle (data/sim-partiler.json) ilişkisi yok. buyuOnceligi: sınıf başına önerilen büyülerin öncelik sırası (cantrip ve seviyeli birlikte; uygun olmayanlar atlanır, eksik kalan sıra dışı uygun büyülerle dolar). ARAYUZ-SADE-2: kultur (soyu isteğe bağlı türde önerilen kültür), stil (Fighting Style önerisi), turFeat (Human Versatile önerisi), modlar.normal.gecmis (sınıfa göre geçmiş önerisi; yalnız normal/APK modu); Fighter kiti kalkanla çelişmesin diye Light crossbow yerine Javelin.",
+  "_aciklama": "Görev SD3: oluşturucuda yeni karakter için önerilen başlangıç donanımı (yalnızca öneri; kayda yazılan alanlar mevcut alanlar: zırh, kalkan, silahlar). Ustalık hakkı sınıf tablosundan, uygun silahlardan ilk sırayla doldurulur. Adlar data/armor.json ve data/weapons.json adlarıdır (test denetler). Sim partileriyle (data/sim-partiler.json) ilişkisi yok. buyuOnceligi: sınıf başına önerilen büyülerin öncelik sırası (cantrip ve seviyeli birlikte; uygun olmayanlar atlanır, eksik kalan sıra dışı uygun büyülerle dolar). ARAYUZ-SADE-2: kultur (soyu isteğe bağlı türde önerilen kültür), stil (Fighting Style önerisi), turFeat (Human Versatile önerisi), modlar.normal.gecmis (sınıfa göre geçmiş önerisi; yalnız normal/APK modu); Fighter kiti kalkanla çelişmesin diye Light crossbow yerine Javelin. AD-HAVUZU: adlar yerine adHavuzu (sınıf × cinsiyet × dil).",
   "siniflar": {
     "barbarian": {
       "zirh": "Zırhsız",
@@ -120,20 +120,1437 @@
       "savage-attacker"
     ]
   },
-  "adlar": [
-    "Aylin",
-    "Deniz",
-    "Efe",
-    "Kaan",
-    "Mira",
-    "Toprak",
-    "Yıldız",
-    "Rüzgâr",
-    "Ateş",
-    "Işık",
-    "Ela",
-    "Bora"
-  ],
+  "adHavuzu": {
+    "_aciklama": "AD-HAVUZU: yeni karakter ad önerisi; sınıf × cinsiyet (erkek/kadin) başına en az 6 ad, TR ve EN ayrı (arayüz diline göre). Mitoloji, destan, telifi dolmuş edebiyat ve 100+ yıl önce ölmüş tarihî kişiler; telifli/tescilli eser karakteri, peygamber/aziz ve yaşayan dinlerin tanrıları yok (test src/screens/adHavuzu.test.ts). kaynak yalnız belge içindir, arayüzde gösterilmez.",
+    "tr": {
+      "barbarian": {
+        "erkek": [
+          {
+            "ad": "Dumrul",
+            "kaynak": "Dede Korkut (Deli Dumrul)"
+          },
+          {
+            "ad": "Mete",
+            "kaynak": "Tarih (Hun)"
+          },
+          {
+            "ad": "Kazan",
+            "kaynak": "Dede Korkut (Salur Kazan)"
+          },
+          {
+            "ad": "Basat",
+            "kaynak": "Dede Korkut"
+          },
+          {
+            "ad": "Tunga",
+            "kaynak": "Türk destanı (Alp Er Tunga)"
+          },
+          {
+            "ad": "Attila",
+            "kaynak": "Tarih (Hun)"
+          },
+          {
+            "ad": "Ragnar",
+            "kaynak": "İskandinav sagası"
+          },
+          {
+            "ad": "Yigenek",
+            "kaynak": "Dede Korkut"
+          }
+        ],
+        "kadin": [
+          {
+            "ad": "Terken",
+            "kaynak": "Tarih (Terken Hatun)"
+          },
+          {
+            "ad": "Tomris",
+            "kaynak": "Tarih (Saka kraliçesi)"
+          },
+          {
+            "ad": "Boudica",
+            "kaynak": "Tarih (Kelt kraliçesi)"
+          },
+          {
+            "ad": "Pentesilea",
+            "kaynak": "Yunan mit. (Amazon)"
+          },
+          {
+            "ad": "Brünhild",
+            "kaynak": "İskandinav/Nibelung destanı"
+          },
+          {
+            "ad": "Hervor",
+            "kaynak": "İskandinav sagası"
+          },
+          {
+            "ad": "Medb",
+            "kaynak": "Kelt mit. (Kraliçe Medb)"
+          }
+        ]
+      },
+      "bard": {
+        "erkek": [
+          {
+            "ad": "Emrah",
+            "kaynak": "Tarih (ozan, 19. yy)"
+          },
+          {
+            "ad": "Seyrani",
+            "kaynak": "Tarih (ozan, 19. yy)"
+          },
+          {
+            "ad": "Korkut",
+            "kaynak": "Dede Korkut"
+          },
+          {
+            "ad": "Karacaoğlan",
+            "kaynak": "Tarih (ozan, 17. yy)"
+          },
+          {
+            "ad": "Dadaloğlu",
+            "kaynak": "Tarih (ozan, 19. yy)"
+          },
+          {
+            "ad": "Orfeus",
+            "kaynak": "Yunan mit."
+          },
+          {
+            "ad": "Bragi",
+            "kaynak": "İskandinav mit."
+          },
+          {
+            "ad": "Taliesin",
+            "kaynak": "Kelt (Gal efsanesi)"
+          }
+        ],
+        "kadin": [
+          {
+            "ad": "Leyla",
+            "kaynak": "Fuzuli, Leyla ile Mecnun (16. yy)"
+          },
+          {
+            "ad": "Şirin",
+            "kaynak": "Ferhat ile Şirin (halk hikâyesi)"
+          },
+          {
+            "ad": "Şehrazat",
+            "kaynak": "Binbir Gece"
+          },
+          {
+            "ad": "Nigâr",
+            "kaynak": "Köroğlu Destanı (Telli Nigâr)"
+          },
+          {
+            "ad": "Ayzıt",
+            "kaynak": "Türk mit."
+          },
+          {
+            "ad": "Kalliope",
+            "kaynak": "Yunan mit. (ilham perisi)"
+          },
+          {
+            "ad": "Safo",
+            "kaynak": "Tarih (şair)"
+          },
+          {
+            "ad": "Etain",
+            "kaynak": "Kelt mit."
+          }
+        ]
+      },
+      "cleric": {
+        "erkek": [
+          {
+            "ad": "Ayas",
+            "kaynak": "Türk mit. (ışık)"
+          },
+          {
+            "ad": "Uluğ",
+            "kaynak": "Oğuz Kağan Destanı (Uluğ Türk)"
+          },
+          {
+            "ad": "Ülgen",
+            "kaynak": "Türk mit."
+          },
+          {
+            "ad": "Kayra",
+            "kaynak": "Türk mit."
+          },
+          {
+            "ad": "Asklepios",
+            "kaynak": "Yunan mit."
+          },
+          {
+            "ad": "İmhotep",
+            "kaynak": "Mısır (tarih ve mit.)"
+          },
+          {
+            "ad": "Enki",
+            "kaynak": "Mezopotamya mit."
+          },
+          {
+            "ad": "Dagda",
+            "kaynak": "Kelt mit."
+          }
+        ],
+        "kadin": [
+          {
+            "ad": "Gevher",
+            "kaynak": "Tarih (Gevher Nesibe, Selçuklu)"
+          },
+          {
+            "ad": "Nilüfer",
+            "kaynak": "Tarih (Nilüfer Hatun, Osmanlı)"
+          },
+          {
+            "ad": "Umay",
+            "kaynak": "Türk mit."
+          },
+          {
+            "ad": "Mahperi",
+            "kaynak": "Tarih (Selçuklu, hayır eserleri)"
+          },
+          {
+            "ad": "Çıyırdı",
+            "kaynak": "Manas Destanı"
+          },
+          {
+            "ad": "Ninsun",
+            "kaynak": "Gılgamış Destanı"
+          },
+          {
+            "ad": "Hathor",
+            "kaynak": "Mısır mit."
+          },
+          {
+            "ad": "Hestia",
+            "kaynak": "Yunan mit."
+          },
+          {
+            "ad": "Pitya",
+            "kaynak": "Yunan (Delfi kâhini)"
+          }
+        ]
+      },
+      "druid": {
+        "erkek": [
+          {
+            "ad": "Yayık",
+            "kaynak": "Türk mit."
+          },
+          {
+            "ad": "Börü",
+            "kaynak": "Türk mit. (bozkurt)"
+          },
+          {
+            "ad": "Enkidu",
+            "kaynak": "Gılgamış Destanı"
+          },
+          {
+            "ad": "Cernunnos",
+            "kaynak": "Kelt mit."
+          },
+          {
+            "ad": "Veles",
+            "kaynak": "Slav mit."
+          },
+          {
+            "ad": "Pan",
+            "kaynak": "Yunan mit."
+          },
+          {
+            "ad": "Esus",
+            "kaynak": "Kelt mit."
+          }
+        ],
+        "kadin": [
+          {
+            "ad": "Ötüken",
+            "kaynak": "Türk mit."
+          },
+          {
+            "ad": "Kübey",
+            "kaynak": "Türk mit."
+          },
+          {
+            "ad": "Danu",
+            "kaynak": "Kelt mit."
+          },
+          {
+            "ad": "Flidais",
+            "kaynak": "Kelt mit."
+          },
+          {
+            "ad": "Mokoş",
+            "kaynak": "Slav mit."
+          },
+          {
+            "ad": "Sarıkız",
+            "kaynak": "Anadolu efsanesi (Kazdağı)"
+          }
+        ]
+      },
+      "fighter": {
+        "erkek": [
+          {
+            "ad": "Turgut",
+            "kaynak": "Tarih (Osmanlı denizci)"
+          },
+          {
+            "ad": "Kürşat",
+            "kaynak": "Tarih (Göktürk)"
+          },
+          {
+            "ad": "Manas",
+            "kaynak": "Manas Destanı"
+          },
+          {
+            "ad": "Alparslan",
+            "kaynak": "Tarih (Selçuklu)"
+          },
+          {
+            "ad": "Bumin",
+            "kaynak": "Tarih (Göktürk)"
+          },
+          {
+            "ad": "Gılgamış",
+            "kaynak": "Gılgamış Destanı"
+          },
+          {
+            "ad": "Rüstem",
+            "kaynak": "Şehname (Pers)"
+          },
+          {
+            "ad": "Beowulf",
+            "kaynak": "Beowulf"
+          }
+        ],
+        "kadin": [
+          {
+            "ad": "Selcan",
+            "kaynak": "Dede Korkut (Selcan Hatun)"
+          },
+          {
+            "ad": "Saykal",
+            "kaynak": "Manas Destanı"
+          },
+          {
+            "ad": "Gürdaferid",
+            "kaynak": "Şehname (Pers)"
+          },
+          {
+            "ad": "Hipolita",
+            "kaynak": "Yunan mit. (Amazon)"
+          },
+          {
+            "ad": "Zenobia",
+            "kaynak": "Tarih (Palmira kraliçesi)"
+          },
+          {
+            "ad": "Zarina",
+            "kaynak": "Tarih (Saka kraliçesi)"
+          }
+        ]
+      },
+      "monk": {
+        "erkek": [
+          {
+            "ad": "Odgurmış",
+            "kaynak": "Kutadgu Bilig (münzevi bilge)"
+          },
+          {
+            "ad": "Töştük",
+            "kaynak": "Er Töştük Destanı"
+          },
+          {
+            "ad": "Boğaç",
+            "kaynak": "Dede Korkut"
+          },
+          {
+            "ad": "Turalı",
+            "kaynak": "Dede Korkut (Kan Turalı)"
+          },
+          {
+            "ad": "Uruz",
+            "kaynak": "Dede Korkut"
+          },
+          {
+            "ad": "Diyojen",
+            "kaynak": "Tarih (filozof)"
+          },
+          {
+            "ad": "Milon",
+            "kaynak": "Tarih (Krotonlu güreşçi)"
+          },
+          {
+            "ad": "Epiktetos",
+            "kaynak": "Tarih (Stoacı filozof)"
+          }
+        ],
+        "kadin": [
+          {
+            "ad": "Ayçürek",
+            "kaynak": "Manas Destanı"
+          },
+          {
+            "ad": "Barçın",
+            "kaynak": "Alpamış Destanı"
+          },
+          {
+            "ad": "Arete",
+            "kaynak": "Tarih (Kireneli filozof)"
+          },
+          {
+            "ad": "Theano",
+            "kaynak": "Tarih (Pisagorcu filozof)"
+          },
+          {
+            "ad": "Atalanta",
+            "kaynak": "Yunan mit."
+          },
+          {
+            "ad": "Aysılu",
+            "kaynak": "Ural Batır Destanı"
+          }
+        ]
+      },
+      "paladin": {
+        "erkek": [
+          {
+            "ad": "Küntoğdı",
+            "kaynak": "Kutadgu Bilig (adil hükümdar)"
+          },
+          {
+            "ad": "Kültigin",
+            "kaynak": "Tarih (Göktürk)"
+          },
+          {
+            "ad": "Oğuz",
+            "kaynak": "Oğuz Kağan Destanı"
+          },
+          {
+            "ad": "Bilge",
+            "kaynak": "Tarih (Bilge Kağan)"
+          },
+          {
+            "ad": "Kızagan",
+            "kaynak": "Türk mit. (savaş)"
+          },
+          {
+            "ad": "Siyavuş",
+            "kaynak": "Şehname (Pers)"
+          },
+          {
+            "ad": "Galahad",
+            "kaynak": "Arthur efsaneleri"
+          },
+          {
+            "ad": "Parsifal",
+            "kaynak": "Arthur efsaneleri"
+          }
+        ],
+        "kadin": [
+          {
+            "ad": "Burla",
+            "kaynak": "Dede Korkut (Burla Hatun)"
+          },
+          {
+            "ad": "Alangoa",
+            "kaynak": "Türk-Moğol mit."
+          },
+          {
+            "ad": "Arinna",
+            "kaynak": "Hitit mit. (Anadolu)"
+          },
+          {
+            "ad": "Sigrun",
+            "kaynak": "İskandinav mit. (valkür)"
+          },
+          {
+            "ad": "Atena",
+            "kaynak": "Yunan mit."
+          },
+          {
+            "ad": "Penelope",
+            "kaynak": "Yunan (Odysseia)"
+          },
+          {
+            "ad": "Şecer",
+            "kaynak": "Tarih (Memlük, Şecerüddür)"
+          }
+        ]
+      },
+      "ranger": {
+        "erkek": [
+          {
+            "ad": "Piri",
+            "kaynak": "Tarih (Osmanlı denizci, haritacı)"
+          },
+          {
+            "ad": "Semetey",
+            "kaynak": "Manas Destanı"
+          },
+          {
+            "ad": "Mergen",
+            "kaynak": "Türk mit. (avcılık)"
+          },
+          {
+            "ad": "Alpamış",
+            "kaynak": "Alpamış Destanı"
+          },
+          {
+            "ad": "Beyrek",
+            "kaynak": "Dede Korkut (Bamsı Beyrek)"
+          },
+          {
+            "ad": "Âreş",
+            "kaynak": "Pers efsanesi (okçu)"
+          },
+          {
+            "ad": "Orion",
+            "kaynak": "Yunan mit."
+          },
+          {
+            "ad": "Ullr",
+            "kaynak": "İskandinav mit."
+          }
+        ],
+        "kadin": [
+          {
+            "ad": "Asena",
+            "kaynak": "Türk mit. (dişi kurt)"
+          },
+          {
+            "ad": "Banu",
+            "kaynak": "Dede Korkut (Banu Çiçek)"
+          },
+          {
+            "ad": "Artemis",
+            "kaynak": "Yunan mit."
+          },
+          {
+            "ad": "Skadi",
+            "kaynak": "İskandinav mit."
+          },
+          {
+            "ad": "Kallisto",
+            "kaynak": "Yunan mit."
+          },
+          {
+            "ad": "Karlıgaç",
+            "kaynak": "Alpamış Destanı"
+          }
+        ]
+      },
+      "rogue": {
+        "erkek": [
+          {
+            "ad": "Demircioğlu",
+            "kaynak": "Köroğlu Destanı"
+          },
+          {
+            "ad": "Barbaros",
+            "kaynak": "Tarih (Osmanlı denizci)"
+          },
+          {
+            "ad": "Keloğlan",
+            "kaynak": "Türk halk masalı"
+          },
+          {
+            "ad": "Köroğlu",
+            "kaynak": "Köroğlu Destanı"
+          },
+          {
+            "ad": "Ayvaz",
+            "kaynak": "Köroğlu Destanı"
+          },
+          {
+            "ad": "Hermes",
+            "kaynak": "Yunan mit."
+          },
+          {
+            "ad": "Sisifos",
+            "kaynak": "Yunan mit."
+          },
+          {
+            "ad": "Renart",
+            "kaynak": "Avrupa halk masalı (Tilki Renart)"
+          }
+        ],
+        "kadin": [
+          {
+            "ad": "Nurbanu",
+            "kaynak": "Tarih (Osmanlı)"
+          },
+          {
+            "ad": "Mercane",
+            "kaynak": "Binbir Gece (Ali Baba)"
+          },
+          {
+            "ad": "Hürrem",
+            "kaynak": "Tarih (Osmanlı)"
+          },
+          {
+            "ad": "Kösem",
+            "kaynak": "Tarih (Osmanlı)"
+          },
+          {
+            "ad": "Metis",
+            "kaynak": "Yunan mit."
+          },
+          {
+            "ad": "Laverna",
+            "kaynak": "Roma mit."
+          },
+          {
+            "ad": "Aspasia",
+            "kaynak": "Tarih (Atina)"
+          }
+        ]
+      },
+      "sorcerer": {
+        "erkek": [
+          {
+            "ad": "Hezarfen",
+            "kaynak": "Tarih (17. yy, kanatla uçan)"
+          },
+          {
+            "ad": "Lagari",
+            "kaynak": "Tarih (17. yy, roketle uçan)"
+          },
+          {
+            "ad": "Ural",
+            "kaynak": "Ural Batır Destanı"
+          },
+          {
+            "ad": "Günhan",
+            "kaynak": "Oğuz Kağan Destanı (Gün Han)"
+          },
+          {
+            "ad": "Zal",
+            "kaynak": "Şehname (Pers)"
+          },
+          {
+            "ad": "Prometeus",
+            "kaynak": "Yunan mit."
+          },
+          {
+            "ad": "Perun",
+            "kaynak": "Slav mit."
+          },
+          {
+            "ad": "Aiolos",
+            "kaynak": "Yunan mit."
+          }
+        ],
+        "kadin": [
+          {
+            "ad": "Peri",
+            "kaynak": "Türk-Pers halk mit."
+          },
+          {
+            "ad": "Ülker",
+            "kaynak": "Türk halk mit. (yıldız kümesi)"
+          },
+          {
+            "ad": "Medea",
+            "kaynak": "Yunan mit."
+          },
+          {
+            "ad": "Freyja",
+            "kaynak": "İskandinav mit."
+          },
+          {
+            "ad": "Morgana",
+            "kaynak": "Arthur efsaneleri"
+          },
+          {
+            "ad": "Hümay",
+            "kaynak": "Ural Batır Destanı (kuğu kız)"
+          }
+        ]
+      },
+      "warlock": {
+        "erkek": [
+          {
+            "ad": "Karaş",
+            "kaynak": "Türk mit. (Erlik’in oğlu)"
+          },
+          {
+            "ad": "Kemuş",
+            "kaynak": "Türk mit. (Erlik’in oğlu)"
+          },
+          {
+            "ad": "Erlik",
+            "kaynak": "Türk mit."
+          },
+          {
+            "ad": "Faust",
+            "kaynak": "Alman halk efsanesi"
+          },
+          {
+            "ad": "Koşçey",
+            "kaynak": "Slav masalı"
+          },
+          {
+            "ad": "Anubis",
+            "kaynak": "Mısır mit."
+          },
+          {
+            "ad": "Dahhak",
+            "kaynak": "Şehname (Pers)"
+          },
+          {
+            "ad": "Hades",
+            "kaynak": "Yunan mit."
+          }
+        ],
+        "kadin": [
+          {
+            "ad": "Albastı",
+            "kaynak": "Türk mit."
+          },
+          {
+            "ad": "Şahmeran",
+            "kaynak": "Anadolu efsanesi"
+          },
+          {
+            "ad": "Hekate",
+            "kaynak": "Yunan mit."
+          },
+          {
+            "ad": "Ereşkigal",
+            "kaynak": "Mezopotamya mit."
+          },
+          {
+            "ad": "Kirke",
+            "kaynak": "Yunan mit. (Odysseia)"
+          },
+          {
+            "ad": "Morrigan",
+            "kaynak": "Kelt mit."
+          },
+          {
+            "ad": "Hel",
+            "kaynak": "İskandinav mit."
+          }
+        ]
+      },
+      "wizard": {
+        "erkek": [
+          {
+            "ad": "Uluğbey",
+            "kaynak": "Tarih (astronom)"
+          },
+          {
+            "ad": "Cezeri",
+            "kaynak": "Tarih (Artuklu mühendis)"
+          },
+          {
+            "ad": "Tonyukuk",
+            "kaynak": "Tarih (Göktürk veziri)"
+          },
+          {
+            "ad": "Farabi",
+            "kaynak": "Tarih (filozof)"
+          },
+          {
+            "ad": "Biruni",
+            "kaynak": "Tarih (bilgin)"
+          },
+          {
+            "ad": "Merlin",
+            "kaynak": "Arthur efsaneleri"
+          },
+          {
+            "ad": "Mimir",
+            "kaynak": "İskandinav mit."
+          },
+          {
+            "ad": "Kaşgarlı",
+            "kaynak": "Tarih (Kaşgarlı Mahmud)"
+          }
+        ],
+        "kadin": [
+          {
+            "ad": "Hipatya",
+            "kaynak": "Tarih (İskenderiyeli bilgin)"
+          },
+          {
+            "ad": "Seşat",
+            "kaynak": "Mısır mit."
+          },
+          {
+            "ad": "Nimue",
+            "kaynak": "Arthur efsaneleri"
+          },
+          {
+            "ad": "Mnemosine",
+            "kaynak": "Yunan mit."
+          },
+          {
+            "ad": "Kanıkey",
+            "kaynak": "Manas Destanı (bilge danışman)"
+          },
+          {
+            "ad": "Sibil",
+            "kaynak": "Yunan (kâhin)"
+          }
+        ]
+      }
+    },
+    "en": {
+      "barbarian": {
+        "erkek": [
+          {
+            "ad": "Attila",
+            "kaynak": "Tarih (Hun)"
+          },
+          {
+            "ad": "Kazan",
+            "kaynak": "Dede Korkut (Salur Kazan)"
+          },
+          {
+            "ad": "Ragnar",
+            "kaynak": "İskandinav sagası"
+          },
+          {
+            "ad": "Grettir",
+            "kaynak": "İskandinav sagası (Grettis)"
+          },
+          {
+            "ad": "Heracles",
+            "kaynak": "Yunan mit."
+          },
+          {
+            "ad": "Starkad",
+            "kaynak": "İskandinav sagası"
+          }
+        ],
+        "kadin": [
+          {
+            "ad": "Tomyris",
+            "kaynak": "Tarih (Saka kraliçesi)"
+          },
+          {
+            "ad": "Boudica",
+            "kaynak": "Tarih (Kelt kraliçesi)"
+          },
+          {
+            "ad": "Penthesilea",
+            "kaynak": "Yunan mit. (Amazon)"
+          },
+          {
+            "ad": "Brunhild",
+            "kaynak": "İskandinav/Nibelung destanı"
+          },
+          {
+            "ad": "Hervor",
+            "kaynak": "İskandinav sagası"
+          },
+          {
+            "ad": "Medb",
+            "kaynak": "Kelt mit. (Kraliçe Medb)"
+          }
+        ]
+      },
+      "bard": {
+        "erkek": [
+          {
+            "ad": "Orpheus",
+            "kaynak": "Yunan mit."
+          },
+          {
+            "ad": "Taliesin",
+            "kaynak": "Kelt (Gal efsanesi)"
+          },
+          {
+            "ad": "Bragi",
+            "kaynak": "İskandinav mit."
+          },
+          {
+            "ad": "Korkut",
+            "kaynak": "Dede Korkut"
+          },
+          {
+            "ad": "Amergin",
+            "kaynak": "Kelt mit. (İrlanda)"
+          },
+          {
+            "ad": "Oisin",
+            "kaynak": "Kelt mit. (İrlanda)"
+          }
+        ],
+        "kadin": [
+          {
+            "ad": "Scheherazade",
+            "kaynak": "Binbir Gece"
+          },
+          {
+            "ad": "Calliope",
+            "kaynak": "Yunan mit. (ilham perisi)"
+          },
+          {
+            "ad": "Sappho",
+            "kaynak": "Tarih (şair)"
+          },
+          {
+            "ad": "Etain",
+            "kaynak": "Kelt mit."
+          },
+          {
+            "ad": "Corinna",
+            "kaynak": "Tarih (şair)"
+          },
+          {
+            "ad": "Nigar",
+            "kaynak": "Köroğlu Destanı (Telli Nigâr)"
+          }
+        ]
+      },
+      "cleric": {
+        "erkek": [
+          {
+            "ad": "Asclepius",
+            "kaynak": "Yunan mit."
+          },
+          {
+            "ad": "Imhotep",
+            "kaynak": "Mısır (tarih ve mit.)"
+          },
+          {
+            "ad": "Enki",
+            "kaynak": "Mezopotamya mit."
+          },
+          {
+            "ad": "Dagda",
+            "kaynak": "Kelt mit."
+          },
+          {
+            "ad": "Ulgen",
+            "kaynak": "Türk mit."
+          },
+          {
+            "ad": "Nabu",
+            "kaynak": "Mezopotamya mit."
+          }
+        ],
+        "kadin": [
+          {
+            "ad": "Umay",
+            "kaynak": "Türk mit."
+          },
+          {
+            "ad": "Ninsun",
+            "kaynak": "Gılgamış Destanı"
+          },
+          {
+            "ad": "Hathor",
+            "kaynak": "Mısır mit."
+          },
+          {
+            "ad": "Hestia",
+            "kaynak": "Yunan mit."
+          },
+          {
+            "ad": "Pythia",
+            "kaynak": "Yunan (Delfi kâhini)"
+          },
+          {
+            "ad": "Eir",
+            "kaynak": "İskandinav mit."
+          }
+        ]
+      },
+      "druid": {
+        "erkek": [
+          {
+            "ad": "Cernunnos",
+            "kaynak": "Kelt mit."
+          },
+          {
+            "ad": "Enkidu",
+            "kaynak": "Gılgamış Destanı"
+          },
+          {
+            "ad": "Veles",
+            "kaynak": "Slav mit."
+          },
+          {
+            "ad": "Pan",
+            "kaynak": "Yunan mit."
+          },
+          {
+            "ad": "Esus",
+            "kaynak": "Kelt mit."
+          },
+          {
+            "ad": "Tapio",
+            "kaynak": "Fin mit."
+          }
+        ],
+        "kadin": [
+          {
+            "ad": "Danu",
+            "kaynak": "Kelt mit."
+          },
+          {
+            "ad": "Flidais",
+            "kaynak": "Kelt mit."
+          },
+          {
+            "ad": "Mokosh",
+            "kaynak": "Slav mit."
+          },
+          {
+            "ad": "Demeter",
+            "kaynak": "Yunan mit."
+          },
+          {
+            "ad": "Otuken",
+            "kaynak": "Türk mit."
+          },
+          {
+            "ad": "Ceres",
+            "kaynak": "Roma mit."
+          }
+        ]
+      },
+      "fighter": {
+        "erkek": [
+          {
+            "ad": "Beowulf",
+            "kaynak": "Beowulf"
+          },
+          {
+            "ad": "Gilgamesh",
+            "kaynak": "Gılgamış Destanı"
+          },
+          {
+            "ad": "Rostam",
+            "kaynak": "Şehname (Pers)"
+          },
+          {
+            "ad": "Achilles",
+            "kaynak": "Yunan (İlyada)"
+          },
+          {
+            "ad": "Manas",
+            "kaynak": "Manas Destanı"
+          },
+          {
+            "ad": "Cuchulain",
+            "kaynak": "Kelt mit. (İrlanda)"
+          }
+        ],
+        "kadin": [
+          {
+            "ad": "Hippolyta",
+            "kaynak": "Yunan mit. (Amazon)"
+          },
+          {
+            "ad": "Zenobia",
+            "kaynak": "Tarih (Palmira kraliçesi)"
+          },
+          {
+            "ad": "Scathach",
+            "kaynak": "Kelt mit."
+          },
+          {
+            "ad": "Gordafarid",
+            "kaynak": "Şehname (Pers)"
+          },
+          {
+            "ad": "Saykal",
+            "kaynak": "Manas Destanı"
+          },
+          {
+            "ad": "Camilla",
+            "kaynak": "Roma (Aeneis)"
+          }
+        ]
+      },
+      "monk": {
+        "erkek": [
+          {
+            "ad": "Diogenes",
+            "kaynak": "Tarih (filozof)"
+          },
+          {
+            "ad": "Milo",
+            "kaynak": "Tarih (Krotonlu güreşçi)"
+          },
+          {
+            "ad": "Epictetus",
+            "kaynak": "Tarih (Stoacı filozof)"
+          },
+          {
+            "ad": "Zeno",
+            "kaynak": "Tarih (Stoacı filozof)"
+          },
+          {
+            "ad": "Pythagoras",
+            "kaynak": "Tarih (filozof)"
+          },
+          {
+            "ad": "Turali",
+            "kaynak": "Dede Korkut (Kan Turalı)"
+          }
+        ],
+        "kadin": [
+          {
+            "ad": "Arete",
+            "kaynak": "Tarih (Kireneli filozof)"
+          },
+          {
+            "ad": "Theano",
+            "kaynak": "Tarih (Pisagorcu filozof)"
+          },
+          {
+            "ad": "Atalanta",
+            "kaynak": "Yunan mit."
+          },
+          {
+            "ad": "Kyniska",
+            "kaynak": "Tarih (Spartalı atlet)"
+          },
+          {
+            "ad": "Aichurek",
+            "kaynak": "Manas Destanı"
+          },
+          {
+            "ad": "Barchin",
+            "kaynak": "Alpamış Destanı"
+          }
+        ]
+      },
+      "paladin": {
+        "erkek": [
+          {
+            "ad": "Galahad",
+            "kaynak": "Arthur efsaneleri"
+          },
+          {
+            "ad": "Percival",
+            "kaynak": "Arthur efsaneleri"
+          },
+          {
+            "ad": "Roland",
+            "kaynak": "Roland Destanı"
+          },
+          {
+            "ad": "Siyavash",
+            "kaynak": "Şehname (Pers)"
+          },
+          {
+            "ad": "Oguz",
+            "kaynak": "Oğuz Kağan Destanı"
+          },
+          {
+            "ad": "Tyr",
+            "kaynak": "İskandinav mit."
+          }
+        ],
+        "kadin": [
+          {
+            "ad": "Athena",
+            "kaynak": "Yunan mit."
+          },
+          {
+            "ad": "Sigrun",
+            "kaynak": "İskandinav mit. (valkür)"
+          },
+          {
+            "ad": "Arinna",
+            "kaynak": "Hitit mit. (Anadolu)"
+          },
+          {
+            "ad": "Britomart",
+            "kaynak": "Spenser, Peri Kraliçe (1590)"
+          },
+          {
+            "ad": "Burla",
+            "kaynak": "Dede Korkut (Burla Hatun)"
+          },
+          {
+            "ad": "Penelope",
+            "kaynak": "Yunan (Odysseia)"
+          }
+        ]
+      },
+      "ranger": {
+        "erkek": [
+          {
+            "ad": "Orion",
+            "kaynak": "Yunan mit."
+          },
+          {
+            "ad": "Ullr",
+            "kaynak": "İskandinav mit."
+          },
+          {
+            "ad": "Arash",
+            "kaynak": "Pers efsanesi (okçu)"
+          },
+          {
+            "ad": "Mergen",
+            "kaynak": "Türk mit. (avcılık)"
+          },
+          {
+            "ad": "Fionn",
+            "kaynak": "Kelt mit. (İrlanda)"
+          },
+          {
+            "ad": "Alpamysh",
+            "kaynak": "Alpamış Destanı"
+          }
+        ],
+        "kadin": [
+          {
+            "ad": "Artemis",
+            "kaynak": "Yunan mit."
+          },
+          {
+            "ad": "Skadi",
+            "kaynak": "İskandinav mit."
+          },
+          {
+            "ad": "Asena",
+            "kaynak": "Türk mit. (dişi kurt)"
+          },
+          {
+            "ad": "Callisto",
+            "kaynak": "Yunan mit."
+          },
+          {
+            "ad": "Cyrene",
+            "kaynak": "Yunan mit. (avcı peri)"
+          },
+          {
+            "ad": "Banu",
+            "kaynak": "Dede Korkut (Banu Çiçek)"
+          }
+        ]
+      },
+      "rogue": {
+        "erkek": [
+          {
+            "ad": "Odysseus",
+            "kaynak": "Yunan (Odysseia)"
+          },
+          {
+            "ad": "Hermes",
+            "kaynak": "Yunan mit."
+          },
+          {
+            "ad": "Autolycus",
+            "kaynak": "Yunan mit."
+          },
+          {
+            "ad": "Sisyphus",
+            "kaynak": "Yunan mit."
+          },
+          {
+            "ad": "Reynard",
+            "kaynak": "Avrupa halk masalı (Tilki Renart)"
+          },
+          {
+            "ad": "Keloglan",
+            "kaynak": "Türk halk masalı"
+          }
+        ],
+        "kadin": [
+          {
+            "ad": "Morgiana",
+            "kaynak": "Binbir Gece (Ali Baba)"
+          },
+          {
+            "ad": "Metis",
+            "kaynak": "Yunan mit."
+          },
+          {
+            "ad": "Laverna",
+            "kaynak": "Roma mit."
+          },
+          {
+            "ad": "Aspasia",
+            "kaynak": "Tarih (Atina)"
+          },
+          {
+            "ad": "Dido",
+            "kaynak": "Roma (Aeneis) ve tarih"
+          },
+          {
+            "ad": "Kosem",
+            "kaynak": "Tarih (Osmanlı)"
+          }
+        ]
+      },
+      "sorcerer": {
+        "erkek": [
+          {
+            "ad": "Zal",
+            "kaynak": "Şehname (Pers)"
+          },
+          {
+            "ad": "Prometheus",
+            "kaynak": "Yunan mit."
+          },
+          {
+            "ad": "Perun",
+            "kaynak": "Slav mit."
+          },
+          {
+            "ad": "Aeolus",
+            "kaynak": "Yunan mit."
+          },
+          {
+            "ad": "Ural",
+            "kaynak": "Ural Batır Destanı"
+          },
+          {
+            "ad": "Lugh",
+            "kaynak": "Kelt mit."
+          }
+        ],
+        "kadin": [
+          {
+            "ad": "Medea",
+            "kaynak": "Yunan mit."
+          },
+          {
+            "ad": "Freyja",
+            "kaynak": "İskandinav mit."
+          },
+          {
+            "ad": "Morgana",
+            "kaynak": "Arthur efsaneleri"
+          },
+          {
+            "ad": "Selene",
+            "kaynak": "Yunan mit."
+          },
+          {
+            "ad": "Peri",
+            "kaynak": "Türk-Pers halk mit."
+          },
+          {
+            "ad": "Rhiannon",
+            "kaynak": "Kelt (Gal, Mabinogion)"
+          }
+        ]
+      },
+      "warlock": {
+        "erkek": [
+          {
+            "ad": "Faust",
+            "kaynak": "Alman halk efsanesi"
+          },
+          {
+            "ad": "Koschei",
+            "kaynak": "Slav masalı"
+          },
+          {
+            "ad": "Anubis",
+            "kaynak": "Mısır mit."
+          },
+          {
+            "ad": "Zahhak",
+            "kaynak": "Şehname (Pers)"
+          },
+          {
+            "ad": "Hades",
+            "kaynak": "Yunan mit."
+          },
+          {
+            "ad": "Erlik",
+            "kaynak": "Türk mit."
+          }
+        ],
+        "kadin": [
+          {
+            "ad": "Hecate",
+            "kaynak": "Yunan mit."
+          },
+          {
+            "ad": "Ereshkigal",
+            "kaynak": "Mezopotamya mit."
+          },
+          {
+            "ad": "Circe",
+            "kaynak": "Yunan mit. (Odysseia)"
+          },
+          {
+            "ad": "Morrigan",
+            "kaynak": "Kelt mit."
+          },
+          {
+            "ad": "Hel",
+            "kaynak": "İskandinav mit."
+          },
+          {
+            "ad": "Shahmaran",
+            "kaynak": "Anadolu efsanesi"
+          }
+        ]
+      },
+      "wizard": {
+        "erkek": [
+          {
+            "ad": "Merlin",
+            "kaynak": "Arthur efsaneleri"
+          },
+          {
+            "ad": "Mimir",
+            "kaynak": "İskandinav mit."
+          },
+          {
+            "ad": "Thoth",
+            "kaynak": "Mısır mit."
+          },
+          {
+            "ad": "Tonyukuk",
+            "kaynak": "Tarih (Göktürk veziri)"
+          },
+          {
+            "ad": "Farabi",
+            "kaynak": "Tarih (filozof)"
+          },
+          {
+            "ad": "Biruni",
+            "kaynak": "Tarih (bilgin)"
+          }
+        ],
+        "kadin": [
+          {
+            "ad": "Hypatia",
+            "kaynak": "Tarih (İskenderiyeli bilgin)"
+          },
+          {
+            "ad": "Seshat",
+            "kaynak": "Mısır mit."
+          },
+          {
+            "ad": "Nimue",
+            "kaynak": "Arthur efsaneleri"
+          },
+          {
+            "ad": "Mnemosyne",
+            "kaynak": "Yunan mit."
+          },
+          {
+            "ad": "Saga",
+            "kaynak": "İskandinav mit."
+          },
+          {
+            "ad": "Sibyl",
+            "kaynak": "Yunan (kâhin)"
+          }
+        ]
+      }
+    }
+  },
   "ozelTurler": [
     "human",
     "elf",

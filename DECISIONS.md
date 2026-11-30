@@ -2,6 +2,25 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## AD-HAVUZU: önerilen adlar mitoloji, destan ve tarihten (2026-11-30; yalnız arayüz ve öneri verisi, kural/kayıt sürümü değişmedi)
+
+- Veri `data/onerilen-baslangic.json` `adHavuzu` (eski düz `adlar` listesinin yerine): `tr`/`en` × 12 sınıf × `erkek`/`kadin`,
+  her listede 6–9 ad, her adın yanında `kaynak` (yalnız belge; arayüzde gösterilmez). TR 176 ad (yaklaşık yarısı Türk mitolojisi,
+  destanları ve tarihi: Dede Korkut, Manas, Köroğlu, Oğuz Kağan, Alpamış, Ural Batır, Kutadgu Bilig, Göktürk/Selçuklu/Osmanlı),
+  EN 144 ad (Yunan, İskandinav, Kelt, Mısır, Mezopotamya, Slav, Şehname, Arthur, Binbir Gece, Türk).
+- Ölçüt: mitoloji, destan ve telifi dolmuş edebiyat; 100+ yıl önce ölmüş tarihî kişiler. Yok: telifli/tescilli eser karakterleri,
+  peygamber/aziz/dinî figür, yaşayan dinlerin tanrıları (Hindu, Şinto, Zerdüşt, İbrahimî), yakın dönem siyasi kişiler. Marvel'le
+  özdeşleşen Thor ve Loki bilerek alınmadı; Disney uyarlamalı Aladdin, Mulan alınmadı; Forgotten Realms'ta da geçen Mielikki alınmadı.
+  Türk, İskandinav ve Kelt tanrıları kullanıcının verdiği örneklerle aynı ölçütle mitoloji sayıldı (bugünkü yeniden canlandırma
+  akımları yaşayan din sayılmadı).
+- Seçim (`builderDefaults.ts` `suggestedName(id, sheet, taken, lang)`): arayüz diline göre havuz (`getLang`), karakter kimliğinden
+  kararlı başlangıç, partideki diğer karakterlerin adları (`Builder` `takenNames`, `App.tsx`) atlanır. Ad yeni karakterde yine bir kez
+  yazılır; sınıf ya da cinsiyet değişince ad yalnız dokunulmamışsa (bu sınıf/cinsiyetin havuzunda, iki dilde: `isAutoName`) yeni
+  havuzdan yenilenir (`reSuggestName`; dokunulmamış beceri/donanım önerileriyle aynı kural). Kayıt alanı ve biçimi aynı.
+- Test `src/screens/adHavuzu.test.ts` (her sınıf × cinsiyet × dilde ≥ 6, tek parça ≤ 14 harf, dil içinde tekrar yok, yasak liste,
+  TR'de Türk kaynaklı ≥ yarı, dil seçimi, partide tekrar yok, sınıf/cinsiyet değişimi).
+- ARAYUZ-SADE turu kapandı (plan `harita/belgeler/ARAYUZ-SADE-1.md`; R1 ertelendi).
+
 ## SADE-KAPANIS: Yuvalar katı ve R1 (2026-11-30; yalnız arayüz, kural/kayıt sürümü değişmedi)
 
 - SADE-9 onaylandı. Tek düzeltme: Donanım adımında "Yuvalar" katı yuvaya konacak eşya yoksa (`socketHosts` boş) her seviyede katlı;

@@ -247,6 +247,7 @@ function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen)
     case 'builder':
       // Görev SD3: yeni karakter (adsız, becerisiz) önerilen başlangıç değerleriyle açılır.
       return <Builder initial={screen.character} suggest={screen.character.sheet.name === '' && screen.character.classSkills.length === 0}
+        takenNames={characters.filter((x) => x.id !== screen.character.id).map((x) => x.sheet.name)}
         onCancel={() => setScreen(screen.oda ? { name: 'katil', roomId: screen.oda.id } : { name: 'player' })}
         onSave={(c) => {
           store(characters.some((x) => x.id === c.id) ? characters.map((x) => (x.id === c.id ? c : x)) : [...characters, c]);

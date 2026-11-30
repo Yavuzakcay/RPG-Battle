@@ -19,6 +19,7 @@ import type { SubclassDef } from '../data/types';
 import { classSpellList } from '../rules/spellList';
 import type { CharacterSheet } from '../rules/stats';
 import data from '../../data/onerilen-baslangic.json';
+import { getLang, type Lang } from '../i18n';
 import cokSinif from '../../data/cok-sinif.json';
 
 interface KitDef { zirh: string; kalkan: boolean; silahlar: string[] }
@@ -212,12 +213,43 @@ export function withClassChoices(c: SavedCharacter): SavedCharacter {
   return s === c.sheet ? c : { ...c, sheet: s };
 }
 
-/** Karakter kimliğinden kararlı bir önerilen ad. */
-export function suggestedName(id: string): string {
-  const names = data.adlar;
+/**
+ * AD-HAVUZU: önerilen adlar sınıf × cinsiyet × dil havuzundan (mitoloji, destan, tarih; `data/onerilen-baslangic.json`
+ * `adHavuzu`). TR arayüzde TR havuzu, EN arayüzde EN havuzu. Seçim karakter kimliğinden kararlı; `taken` (partideki diğer
+ * karakterlerin adları) atlanır, aynı ad iki kez önerilmez.
+ */
+type NameGender = 'erkek' | 'kadin';
+type AdHavuzu = Record<'tr' | 'en', Record<string, Record<NameGender, Array<{ ad: string; kaynak: string }>>>>;
+const AD_HAVUZU = data.adHavuzu as unknown as AdHavuzu;
+const poolLang = (lang: Lang): 'tr' | 'en' => (lang === 'en' ? 'en' : 'tr');
+export function namePool(classId: string, gender: NameGender | undefined, lang: Lang = getLang()): string[] {
+  const byClass = AD_HAVUZU[poolLang(lang)];
+  const list = byClass[classId]?.[gender ?? 'erkek'];
+  return (list?.length ? list : Object.values(byClass).flatMap((g) => g[gender ?? 'erkek'])).map((x) => x.ad);
+}
+const nameKey = (n: string) => n.trim().toLocaleLowerCase('tr');
+export function suggestedName(id: string, sheet?: Pick<CharacterSheet, 'classId' | 'gender'>, taken: readonly string[] = [], lang: Lang = getLang()): string {
+  const names = namePool(sheet?.classId ?? '', sheet?.gender, lang);
   let h = 0;
   for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  return names[h % names.length] ?? names[0] ?? '';
+  const used = new Set(taken.map(nameKey));
+  for (let i = 0; i < names.length; i++) {
+    const n = names[(h + i) % names.length] as string;
+    if (!used.has(nameKey(n))) return n;
+  }
+  return names[h % names.length] ?? '';
+}
+/** Ad boş ya da bu sınıf/cinsiyetin havuzundan (iki dilde) önerilmiş bir ad mı (kullanıcı kendi adını yazmamış). */
+export function isAutoName(sheet: Pick<CharacterSheet, 'name' | 'classId' | 'gender'>): boolean {
+  if (!sheet.name) return true;
+  const k = nameKey(sheet.name);
+  return (['tr', 'en'] as const).some((l) => namePool(sheet.classId, sheet.gender, l).some((n) => nameKey(n) === k));
+}
+/** Sınıf ya da cinsiyet değişti: dokunulmamış ad yeni havuzdan yenilenir (yalnız ad). */
+export function reSuggestName(before: SavedCharacter, after: SavedCharacter, taken: readonly string[] = []): SavedCharacter {
+  const a = after.sheet;
+  if (!isAutoName(before.sheet) || (before.sheet.classId === a.classId && (before.sheet.gender ?? 'erkek') === (a.gender ?? 'erkek'))) return after;
+  return { ...after, sheet: { ...a, name: suggestedName(after.id, a, taken) } };
 }
 
 const sameSet = <T,>(a: readonly T[], b: readonly T[]) => a.length === b.length && a.every((x) => b.includes(x));
@@ -248,7 +280,7 @@ function withKit(c: SavedCharacter): SavedCharacter {
 }
 
 /** Yeni karakter: ad, beceriler, geçmiş bonusu ve donanım önerisiyle dolu (kayıtta var olan alanlar). */
-export function withSuggestions(c0: SavedCharacter): SavedCharacter {
+export function withSuggestions(c0: SavedCharacter, takenNames: readonly string[] = []): SavedCharacter {
   // Önce sınıfın zorunlu seçimleri (alt sınıf ek beceri verebilir), sonra beceriler, donanım, büyüler, yetenek artışı.
   const c = withClassChoices(c0);
   const s = c.sheet;
@@ -256,7 +288,7 @@ export function withSuggestions(c0: SavedCharacter): SavedCharacter {
   const next: SavedCharacter = {
     ...c,
     classSkills: c.classSkills.length ? c.classSkills : recommendedSkills(s.classId, s.level, s.subclassId, backgroundSkills(s)),
-    sheet: { ...withLineage(s), name: s.name || suggestedName(c.id),
+    sheet: { ...withLineage(s), name: s.name || suggestedName(c.id, s, takenNames),
       backgroundBonuses: Object.keys(s.backgroundBonuses ?? {}).length ? s.backgroundBonuses : recommendedBonuses(s.classId, bg) },
   };
   const kitted = isAutoKit(next) ? withKit(next) : next;
@@ -271,8 +303,8 @@ export function withSuggestions(c0: SavedCharacter): SavedCharacter {
 }
 
 /** Sınıf değişti: dokunulmamış öneriler yeni sınıfa göre yenilenir; kullanıcının seçimleri ve geri gelen taslak ezilmez. */
-export function reSuggestAfterClassSwitch(before: SavedCharacter, after: SavedCharacter): SavedCharacter {
-  let c = withClassChoices(after);
+export function reSuggestAfterClassSwitch(before: SavedCharacter, after: SavedCharacter, takenNames: readonly string[] = []): SavedCharacter {
+  let c = reSuggestName(before, withClassChoices(after), takenNames);
   const s = c.sheet;
   if (isAutoSkills(before) && c.classSkills.length === 0) {
     c = { ...c, classSkills: recommendedSkills(s.classId, s.level, s.subclassId, backgroundSkills(s)) };
