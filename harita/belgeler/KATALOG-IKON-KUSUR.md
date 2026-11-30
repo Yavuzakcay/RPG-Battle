@@ -3,9 +3,9 @@
 Görev KATALOG-IKON-AKTAR-2. `node scripts/katalog-ikon-kusur.mjs` üretir (elle düzenlenmez). Hücreler gözle denetlenmedi; yalnız piksel sezgisi
 (betiğin başındaki açıklama). Eşiği geçen "kusur", eşiğin yarısı ile eşik arası "belirsiz". Bir hücre birden çok satırda olabilir.
 
-- Taranan ikon: 323
-- Kusurlu hücre: 69 (kusur satırı 75: leylak/pembe hale 31, somon hale 5, macenta cep 0, sis 0, kenara dayanan parıltı 39)
-- Belirsiz satır: 40 (leylak/pembe hale 15, somon hale 7, macenta cep 1, sis 12, kenara dayanan parıltı 5)
+- Taranan ikon: 361; dosyası olmayan: kaltakkiran-acik#1 kaltakkirans-maw-chain-greatsword/acik, hex-zirh-acik#1 kaltakkirans-paladin-armor/acik, hex-zirh-hurda#1 kaltakkirans-paladin-armor/hasarli
+- Kusurlu hücre: 72 (kusur satırı 78: leylak/pembe hale 31, somon hale 5, macenta cep 0, sis 0, kenara dayanan parıltı 42)
+- Belirsiz satır: 42 (leylak/pembe hale 14, somon hale 5, macenta cep 1, sis 13, kenara dayanan parıltı 9)
 - Eşikler: leylak/pembe hale %12, somon hale %12, macenta cep 40 px, sis %30, kenara dayanan parıltı %3
 
 | Sayfa | Hücre | Kimlik | Kusur türü | Ölçü | Durum |
@@ -94,23 +94,23 @@ Görev KATALOG-IKON-AKTAR-2. `node scripts/katalog-ikon-kusur.mjs` üretir (elle
 | katalog-giyilebilir-03 | 13 | `sparkhand-gloves` | somon hale | %7 | belirsiz |
 | katalog-giyilebilir-04 | 3 | `skyvault-boots` | somon hale | %7 | belirsiz |
 | katalog-giyilebilir-04 | 5 | `stormstep-boots` | kenara dayanan parıltı | %21 | kusur |
-| katalog-yuzuk-01 | 1 | `shadowspark-ring` | kenara dayanan parıltı | %5 | kusur |
-| katalog-yuzuk-01 | 2 | `high-command-ring` | leylak/pembe hale | %24 | kusur |
-| katalog-yuzuk-01 | 2 | `high-command-ring` | kenara dayanan parıltı | %4 | kusur |
-| katalog-yuzuk-01 | 3 | `gamblers-edge-ring` | kenara dayanan parıltı | %4 | kusur |
-| katalog-yuzuk-01 | 4 | `dazzling-halo-ring` | kenara dayanan parıltı | %5 | kusur |
-| katalog-yuzuk-01 | 5 | `snowburst-ring` | kenara dayanan parıltı | %4 | kusur |
-| katalog-yuzuk-01 | 6 | `spellstrike-ring` | sis | %16 | belirsiz |
-| katalog-yuzuk-01 | 6 | `spellstrike-ring` | kenara dayanan parıltı | %4 | kusur |
-| katalog-yuzuk-01 | 7 | `eversight-shadow-ring` | kenara dayanan parıltı | %5 | kusur |
-| katalog-yuzuk-01 | 8 | `whispering-promise-ring` | kenara dayanan parıltı | %6 | kusur |
-| katalog-yuzuk-01 | 9 | `sparkswall-ring` | kenara dayanan parıltı | %5 | kusur |
-| katalog-yuzuk-01 | 10 | `flinging-ring` | kenara dayanan parıltı | %6 | kusur |
-| katalog-yuzuk-01 | 11 | `elemental-infusion-ring` | kenara dayanan parıltı | %5 | kusur |
-| katalog-yuzuk-01 | 12 | `venomthorn-ring` | kenara dayanan parıltı | %5 | kusur |
-| katalog-yuzuk-01 | 13 | `locksmiths-ring` | kenara dayanan parıltı | %5 | kusur |
-| katalog-yuzuk-01 | 14 | `rootgrip-ring` | kenara dayanan parıltı | %4 | kusur |
-| katalog-yuzuk-02 | 5 | `spellspark-pendant` | leylak/pembe hale | %30 | kusur |
+| katalog-yuzuk-02 | 5 | `snowburst-ring` | leylak/pembe hale | %30 | kusur |
+| katalog-yuzuk-01 | 1 | `lifespring-amulet` | kenara dayanan parıltı | %5 | kusur |
+| katalog-yuzuk-01 | 2 | `spellwell-amulet` | leylak/pembe hale | %24 | kusur |
+| katalog-yuzuk-01 | 2 | `spellwell-amulet` | kenara dayanan parıltı | %4 | kusur |
+| katalog-yuzuk-01 | 3 | `rebirth-idol-amulet` | kenara dayanan parıltı | %4 | kusur |
+| katalog-yuzuk-01 | 4 | `devouts-medallion` | kenara dayanan parıltı | %5 | kusur |
+| katalog-yuzuk-01 | 5 | `spellspark-pendant` | kenara dayanan parıltı | %4 | kusur |
+| katalog-yuzuk-01 | 6 | `subjugation-pendant` | sis | %16 | belirsiz |
+| katalog-yuzuk-01 | 6 | `subjugation-pendant` | kenara dayanan parıltı | %4 | kusur |
+| katalog-yuzuk-01 | 7 | `feyward-amulet` | kenara dayanan parıltı | %5 | kusur |
+| katalog-yuzuk-01 | 8 | `brandbreaker-amulet` | kenara dayanan parıltı | %6 | kusur |
+| katalog-yuzuk-01 | 9 | `venomkiss-pendant` | kenara dayanan parıltı | %5 | kusur |
+| katalog-yuzuk-01 | 10 | `torment-conduit-amulet` | kenara dayanan parıltı | %6 | kusur |
+| katalog-yuzuk-01 | 11 | `clearmind-pendant` | kenara dayanan parıltı | %5 | kusur |
+| katalog-yuzuk-01 | 12 | `miststep-pendant` | kenara dayanan parıltı | %5 | kusur |
+| katalog-yuzuk-01 | 13 | `dreadwing-charm` | kenara dayanan parıltı | %5 | kusur |
+| katalog-yuzuk-01 | 14 | `silverthread-locket` | kenara dayanan parıltı | %4 | kusur |
 | katalog-yuzuk-03 | 4 | `aether-core-stone` | leylak/pembe hale | %12 | belirsiz |
 | katalog-yuzuk-03 | 7 | `ancient-imbuement-relic` | leylak/pembe hale | %49 | kusur |
 | katalog-yuzuk-03 | 7 | `ancient-imbuement-relic` | kenara dayanan parıltı | %3 | belirsiz |
@@ -122,9 +122,14 @@ Görev KATALOG-IKON-AKTAR-2. `node scripts/katalog-ikon-kusur.mjs` üretir (elle
 | katalog-tuketilebilir-02 | 8 | `transposition-arrow` | leylak/pembe hale | %24 | kusur |
 | katalog-tuketilebilir-02 | 12 | `shadowpierce-arrow` | sis | %22 | belirsiz |
 | katalog-tuketilebilir-03 | 1 | `hoarfrost-coating` | leylak/pembe hale | %40 | kusur |
-| katalog-tuketilebilir-03 | 10 | `strong-will-draught` | somon hale | %9 | belirsiz |
-| katalog-tuketilebilir-03 | 15 | `elixir-of-battlemage-focus` | leylak/pembe hale | %10 | belirsiz |
-| katalog-bekleyen-01 | 6 | `lightcall-ring` | somon hale | %10 | belirsiz |
+| tarvok-set | 1 | `mountain-crushers-chained-monolith` | kenara dayanan parıltı | %50 | kusur |
+| tarvok-set | 2 | `champions-crag-harness` | kenara dayanan parıltı | %50 | kusur |
+| al-iha-mora-set | 1 | `abandoned-phylactery-pendulum` | sis | %15 | belirsiz |
+| al-iha-mora-set | 1 | `abandoned-phylactery-pendulum` | kenara dayanan parıltı | %2 | belirsiz |
+| al-iha-mora-set | 2 | `robe-of-the-blindspot` | kenara dayanan parıltı | %2 | belirsiz |
+| katalog-imza-03 | 1 | `ember-core` | kenara dayanan parıltı | %3 | belirsiz |
+| katalog-imza-03 | 3 | `storm-spire` | kenara dayanan parıltı | %3 | kusur |
+| katalog-imza-03 | 7 | `blinding-sun-shard` | kenara dayanan parıltı | %2 | belirsiz |
 
 ## Bütün public/esya: zemin kalıntısı ve kenar halesi (ESYA-IKON-ZEMIN-TEMIZLIK)
 
@@ -133,10 +138,10 @@ eklediği için taranmaz; tabanından gelir). Ölçü ikonun kaynak sayfasının
 sayfada yalnız macenta/pembe): anahtar kalıntısı = kenar bandı dışında opak anahtar rengi bileşenleri (256 px ölçeğinde px), kenar
 halesi = saydama ≤ 3 px bantta hale rengi oranı. Eşikler: kalıntı 40 px, hale %10 (yarısı belirsiz).
 
-- Taranan dosya: 1473; kaynak sayfası bilinmeyen (ölçülmeyen): yok
+- Taranan dosya: 1559; kaynak sayfası bilinmeyen (ölçülmeyen): yok
 - Kusurlu: 0 (yeşil: kalıntı 0, hale 0; macenta: kalıntı 0, hale 0)
 - Belirsiz: 11
-- Meşru (manifest `zeminMesru`, gözle denetlendi; ölçüye takılan dosya 31):
+- Meşru (manifest `zeminMesru`, gözle denetlendi; ölçüye takılan dosya 27):
   - asanın kendi mor-macenta gövde gölgesi (anahtar kalıntısı değil): `wand-of-the-war-mage-3`
   - şişenin kendi pembe camı ve parıltısı (macenta halesi değil): `sparkburst-flask`
   - kırmızı-turuncu ateş ya da ışık parıltısı, kırmızımsı kahve dış çizgi (macenta/pembe hale değil): `cinderheart-greatsword`, `golden-poise-greatsword`, `hellforge-plate`, `horizonlight-greatsword`, `ichorous-gloves`, `lightcall-ring`, `pitchtorch-club`, `radiant-sigil-stone`, `umbral-sigil-stone`, `skylight-longbow`, `sparkstride-boots`, `stormbolt-javelin`, `strong-will-draught`, `homing-forge-hammer`, `luster-twinblade`
@@ -149,8 +154,8 @@ halesi = saydama ≤ 3 px bantta hale rengi oranı. Eşikler: kalıntı 40 px, h
 | `skybolt-spear.webp` | katalog-silah-06 | macenta | macenta/pembe kenar halesi | %7 | belirsiz |
 | `sparkmesh-chain-shirt.webp` | katalog-zirh-02 | macenta | macenta/pembe anahtar kalıntısı | 20 px | belirsiz |
 | `96/barbed-chain-whip.webp` | katalog-silah-05 | macenta | macenta/pembe kenar halesi | %6 | belirsiz |
+| `96/brandbreaker-amulet.webp` | katalog-yuzuk-01 | macenta | macenta/pembe kenar halesi | %5 | belirsiz |
 | `96/druidic-focus.webp` | donanim-02 | yesil | yeşil/sarı-yeşil kenar halesi | %7 | belirsiz |
-| `96/flinging-ring.webp` | katalog-yuzuk-01 | macenta | macenta/pembe anahtar kalıntısı | 21 px | belirsiz |
 | `96/pactbound-warhammer.webp` | katalog-silah-04 | macenta | macenta/pembe kenar halesi | %7 | belirsiz |
 | `96/staff-of-arcane-benediction.webp` | katalog-silah-07 | macenta | macenta/pembe kenar halesi | %6 | belirsiz |
-| `96/whispering-promise-ring.webp` | katalog-yuzuk-01 | macenta | macenta/pembe kenar halesi | %5 | belirsiz |
+| `96/torment-conduit-amulet.webp` | katalog-yuzuk-01 | macenta | macenta/pembe anahtar kalıntısı | 21 px | belirsiz |

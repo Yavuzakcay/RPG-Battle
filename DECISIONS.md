@@ -2,6 +2,25 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## YUZUK-IKON-ESLEME: katalog yüzük ↔ tılsım ikonları (2026-11-30; yalnız görünüm, kural/kayıt sürümü değişmedi)
+
+- **Kök neden:** ham sayfa dosyaları yer değiştirmiş kaydedilmiş: `assets-ham/esya/katalog-yuzuk-01.jpg` 15 kolye/tılsım,
+  `katalog-yuzuk-02.jpg` 15 yüzük içeriyor; her iki görselde de hücre sırası, öteki sayfanın manifest `ogeler` sırasıyla birebir aynı
+  (`gorunum` tarifleriyle tek tek karşılaştırıldı). Hücre kayması ya da `data/esya-ad-degisim.json` etkisi yok. Sonuç: 15 yüzük kimliği
+  kolye, 15 tılsım kimliği yüzük gösteriyordu (30 ikon; eski dosyalar çift çift takas, bayt boyları da birebir yer değiştirmiş).
+- **Düzeltme** (`data/katalog-ikon-sayfalar.json`; `assets-ham/` depo dışı olduğundan ham dosyalar yeniden adlandırılmadı): iki sayfa
+  kaydının `dosya` alanı çevrildi (yüzük `ogeler` → `katalog-yuzuk-02.jpg`, tılsım `ogeler` → `katalog-yuzuk-01.jpg`), sayfaya `not`;
+  ertelenen `katalog-duzeltme-05/06` öğelerindeki 18 `eskiHucre` gerçek dosyaya çevrildi. `cepTemizle` listesindeki
+  `subjugation-pendant` aslında o hücrede kesilen çift halkalı yüzük içindi → `spellstrike-ring`. İkonlar
+  `npm run esya-ikon -- --manifest data/katalog-ikon-sayfalar.json --sayfa katalog-yuzuk-01,katalog-yuzuk-02` ile yeniden kesildi.
+- **Öteki sayfalar:** bütün katalog sayfalarının (silah 1–8, zırh 1–4, giyilebilir 1–4, yüzük 3, tüketilebilir 1–3, bekleyen, imza 3–5,
+  Tarvok/Al-İha-Mora setleri, yumurtalar, Kaltakkıran/Hex zırhı, düzeltme-07) kesilmiş ikonu kimlik ve `gorunum` ile gözle denetlendi;
+  ayrıca her katalog eşyasının `katalog.yuva`/`tur`'u sayfa kategorisiyle karşılaştırıldı: başka uyuşmazlık yok.
+- **Kusur taraması** (`node scripts/katalog-ikon-kusur.mjs`, `--duzeltme` olmadan) yeniden çalıştı: `KATALOG-IKON-KUSUR.md` doğru
+  hücrelerle. ⚠ Ertelenen `katalog-duzeltme-05/06` sayfalarındaki yüzük/tılsım satırları yanlış kesilmiş ikonlardan seçilmişti (örn.
+  14 yüzüğün "kenara dayanan parıltı"sı aslında kolyelerindi); düzeltme sayfaları sürdürülünce `--duzeltme` ile yeniden üretilmeli.
+- **Kontak:** `harita/belgeler/YUZUK-IKON-ESLEME-KONTAK.png` (34 yüzük + tılsım; kimlik, TR ad, yuva; düzeltilenlerde eski | yeni).
+
 ## EFEKT-IKI-SAYFA: durum rozetleri ve imza büyü efektleri (2026-11-30; yalnız görünüm, kural/kayıt sürümü değişmedi)
 
 - **Kesim** (`data/efekt-kesim.json`): `efekt-tek-kare-3` (4×2, E5 tek kare kalıbı, 8 rozet, 5 kare × 140 ms = 700 ms) ve `efekt-imza-buyu`

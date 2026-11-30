@@ -1290,9 +1290,10 @@
    ]
   },
   {
-   "dosya": "katalog-yuzuk-01.jpg",
+   "dosya": "katalog-yuzuk-02.jpg",
    "kolon": 4,
    "satir": 4,
+   "not": "Görev YUZUK-IKON-ESLEME: Gemini çıktıları ham adlarla yer değiştirmiş kaydedildi (katalog-yuzuk-01.jpg kolye/tılsım, katalog-yuzuk-02.jpg yüzük sayfası); hücre sırası doğru, yalnız dosya eşlemesi çevrildi.",
    "ogeler": [
     {
      "id": "shadowspark-ring",
@@ -1372,9 +1373,10 @@
    ]
   },
   {
-   "dosya": "katalog-yuzuk-02.jpg",
+   "dosya": "katalog-yuzuk-01.jpg",
    "kolon": 4,
    "satir": 4,
+   "not": "Görev YUZUK-IKON-ESLEME: Gemini çıktıları ham adlarla yer değiştirmiş kaydedildi (katalog-yuzuk-01.jpg kolye/tılsım, katalog-yuzuk-02.jpg yüzük sayfası); hücre sırası doğru, yalnız dosya eşlemesi çevrildi.",
    "ogeler": [
     {
      "id": "lifespring-amulet",
@@ -2521,67 +2523,67 @@
      "id": "shadowspark-ring",
      "ad": "Shadowspark Ring",
      "gorunum": "Polished black ring set with a dark smoky stone that has a tiny white spark inside.",
-     "eskiHucre": "katalog-yuzuk-01#1"
+     "eskiHucre": "katalog-yuzuk-02#1"
     },
     {
      "id": "high-command-ring",
      "ad": "High Command Ring",
      "gorunum": "Heavy black-iron signet ring with a square ruby set flush into its face and a tiny engraved crown.",
-     "eskiHucre": "katalog-yuzuk-01#2"
+     "eskiHucre": "katalog-yuzuk-02#2"
     },
     {
      "id": "gamblers-edge-ring",
      "ad": "Gambler's Edge Ring",
      "gorunum": "Gold ring whose setting holds a tiny ivory six-sided die.",
-     "eskiHucre": "katalog-yuzuk-01#3"
+     "eskiHucre": "katalog-yuzuk-02#3"
     },
     {
      "id": "dazzling-halo-ring",
      "ad": "Dazzling Halo Ring",
      "gorunum": "Gold ring set with a radiant yellow sun crystal surrounded by a small halo of light rays.",
-     "eskiHucre": "katalog-yuzuk-01#4"
+     "eskiHucre": "katalog-yuzuk-02#4"
     },
     {
      "id": "snowburst-ring",
      "ad": "Snowburst Ring",
      "gorunum": "Silver ring inlaid with an icy blue glacier sapphire, frost on the band.",
-     "eskiHucre": "katalog-yuzuk-01#5"
+     "eskiHucre": "katalog-yuzuk-02#5"
     },
     {
      "id": "spellstrike-ring",
      "ad": "Spellstrike Ring",
      "gorunum": "Two interlinked bands, one steel and one copper, fused into a single double ring.",
-     "eskiHucre": "katalog-yuzuk-01#6"
+     "eskiHucre": "katalog-yuzuk-02#6"
     },
     {
      "id": "eversight-shadow-ring",
      "ad": "Eversight Shadow Ring",
      "gorunum": "Dark ring with a glossy black obsidian stone shaped like an eye.",
-     "eskiHucre": "katalog-yuzuk-01#7"
+     "eskiHucre": "katalog-yuzuk-02#7"
     },
     {
      "id": "whispering-promise-ring",
      "ad": "Whispering Promise Ring",
      "gorunum": "Gold priest's ring with engraved prayer lines (abstract marks) and a small white pearl.",
-     "eskiHucre": "katalog-yuzuk-01#8"
+     "eskiHucre": "katalog-yuzuk-02#8"
     },
     {
      "id": "sparkswall-ring",
      "ad": "Sparkswall Ring",
      "gorunum": "Ring of grounded copper wire wrapped around a clear glass stone.",
-     "eskiHucre": "katalog-yuzuk-01#9"
+     "eskiHucre": "katalog-yuzuk-02#9"
     },
     {
      "id": "flinging-ring",
      "ad": "Flinging Ring",
      "gorunum": "Plain light iron ring with a small throwing-axe emblem.",
-     "eskiHucre": "katalog-yuzuk-01#10"
+     "eskiHucre": "katalog-yuzuk-02#10"
     },
     {
      "id": "elemental-infusion-ring",
      "ad": "Elemental Infusion Ring",
      "gorunum": "Battle-mage ring surrounded by five tiny gems: red, blue, yellow, green and white.",
-     "eskiHucre": "katalog-yuzuk-01#11"
+     "eskiHucre": "katalog-yuzuk-02#11"
     }
    ]
   },
@@ -2596,43 +2598,43 @@
      "id": "venomthorn-ring",
      "ad": "Venomthorn Ring",
      "gorunum": "Alchemist's ring carved with green thorns, a small green poison drop gem.",
-     "eskiHucre": "katalog-yuzuk-01#12"
+     "eskiHucre": "katalog-yuzuk-02#12"
     },
     {
      "id": "locksmiths-ring",
      "ad": "Locksmith's Ring",
      "gorunum": "Simple silver ring with a tiny lockpick and key motif.",
-     "eskiHucre": "katalog-yuzuk-01#13"
+     "eskiHucre": "katalog-yuzuk-02#13"
     },
     {
      "id": "rootgrip-ring",
      "ad": "Rootgrip Ring",
      "gorunum": "Ring made of twisted living tree root with a small green bud.",
-     "eskiHucre": "katalog-yuzuk-01#14"
+     "eskiHucre": "katalog-yuzuk-02#14"
     },
     {
      "id": "devouts-medallion",
      "ad": "Devout's Medallion",
      "gorunum": "Gold medallion stamped with a divine sun seal on a gold chain.",
-     "eskiHucre": "katalog-yuzuk-02#4"
+     "eskiHucre": "katalog-yuzuk-01#4"
     },
     {
      "id": "spellspark-pendant",
      "ad": "Spellspark Pendant",
      "gorunum": "Wizard pendant with a twin knot of two sapphires on a silver chain.",
-     "eskiHucre": "katalog-yuzuk-02#5"
+     "eskiHucre": "katalog-yuzuk-01#5"
     },
     {
      "id": "subjugation-pendant",
      "ad": "Subjugation Pendant",
      "gorunum": "Thin silver pendant shaped like a surgical needle with fine nerve-like silver lines.",
-     "eskiHucre": "katalog-yuzuk-02#6"
+     "eskiHucre": "katalog-yuzuk-01#6"
     },
     {
      "id": "silverthread-locket",
      "ad": "Silverthread Locket",
      "gorunum": "Round field medic's silver locket with a white cross-shaped embossing and a silver needle and thread wrapped around it.",
-     "eskiHucre": "katalog-yuzuk-02#14"
+     "eskiHucre": "katalog-yuzuk-01#14"
     },
     {
      "id": "umbral-sigil-stone",
@@ -2764,7 +2766,7 @@
   "luster-twinblade": "kırmızı-turuncu ateş ya da ışık parıltısı, kırmızımsı kahve dış çizgi (macenta/pembe hale değil)"
  },
  "cepTemizle": [
-  "subjugation-pendant",
+  "spellstrike-ring",
   "springvault-boots",
   "waterskipper-sandals",
   "shadowpierce-arrow",
