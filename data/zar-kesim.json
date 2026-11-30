@@ -1,7 +1,48 @@
 {
-  "_aciklama": "SD9b: zar sayfası kesim ayarları (npm run zarlar). `incele`: --incele kipinde her zaman incelenen sayfalar (yedi zar ayrışmayanlar da otomatik eklenir). `kutular`: tema başına elle 7 dikdörtgen [x0, y0, x1, y1] (soldan sağa d4…d100; piksel, ham görsel boyutunda) — verilirse bölütleme yerine kullanılır. `sablon`: 7 × [başlangıç, bitiş] kesri (zar konumları, ön plan kutusu genişliğine oranla); boşsa başarılı sayfalardan hesaplanır. `erozyonMax`: aşındırma üst sınırı (piksel).",
-  "incele": ["dusman-iblis", "dusman-lich", "irk-celestial", "sinif-cleric", "sinif-druid", "sinif-paladin", "sinif-warlock"],
+  "_aciklama": "SD9b: zar sayfası kesim ayarları (npm run zarlar). `incele`: --incele kipinde her zaman incelenen sayfalar (yedi zar ayrışmayanlar da otomatik eklenir). `kutular`: tema başına elle 7 dikdörtgen [x0, y0, x1, y1] (soldan sağa d4…d100; piksel, ham görsel boyutunda) — verilirse bölütleme yerine kullanılır. `sablon`: 7 × [başlangıç, bitiş] kesri (zar konumları, ön plan kutusu genişliğine oranla); boşsa başarılı sayfalardan hesaplanır. `erozyonMax`: aşındırma üst sınırı (piksel). `oto` (ZAR-100-KES): tema başına köşeden ölçülen zemin (scripts/lib/zar-kesim.mjs `autoSegment`; macenta, yeşil ya da başka zemin): `golge` zemin tonundaki çok koyu gölgeyi de atar (değer tabanı 0,1; konturu zemin tonunda koyu olan sayfada içeri sızar, dikkat), `delik: false` zemin renginde süs taşıyan sayfada kapalı delik aramaz, `sil` zara yapışık tek artık için elle dikdörtgen (kaynak pikseli), `hale`/`haleTaban` kenar halesi turu ve koyu kontur tabanı, `acik` soluk kutu izlerini, `tol`/`tonFark`/`doyMin`/`oran` eşikler. Eski temalar bu yoldan geçmez.",
+  "incele": [
+    "dusman-iblis",
+    "dusman-lich",
+    "irk-celestial",
+    "sinif-cleric",
+    "sinif-druid",
+    "sinif-paladin",
+    "sinif-warlock"
+  ],
   "kutular": {},
   "sablon": null,
-  "erozyonMax": 60
+  "erozyonMax": 60,
+  "oto": {
+    "hizalanma-lawful-good": {},
+    "hizalanma-neutral-good": {},
+    "hizalanma-chaotic-good": {},
+    "hizalanma-lawful-neutral": {
+      "acik": true,
+      "sil": [
+        [
+          1054,
+          792,
+          1068,
+          808
+        ]
+      ]
+    },
+    "hizalanma-true-neutral": {},
+    "hizalanma-chaotic-neutral": {},
+    "hizalanma-lawful-evil": {},
+    "hizalanma-neutral-evil": {},
+    "hizalanma-chaotic-evil": {},
+    "boss-mora": {},
+    "boss-tarvok": {},
+    "boss-hex": {
+      "delik": false
+    },
+    "boss-titan-nightmare": {
+      "acik": true
+    },
+    "boss-cimbombom": {},
+    "boss-anka": {},
+    "boss-hexonia": {},
+    "boss-tutsak-ejderha": {}
+  }
 }

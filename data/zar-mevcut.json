@@ -63,6 +63,23 @@
     "dusman-lich",
     "dusman-tarrasque",
     "item-kum-saati",
-    "item-potion"
+    "item-potion",
+    "hizalanma-lawful-good",
+    "hizalanma-neutral-good",
+    "hizalanma-chaotic-good",
+    "hizalanma-lawful-neutral",
+    "hizalanma-true-neutral",
+    "hizalanma-chaotic-neutral",
+    "hizalanma-lawful-evil",
+    "hizalanma-neutral-evil",
+    "hizalanma-chaotic-evil",
+    "boss-mora",
+    "boss-tarvok",
+    "boss-hex",
+    "boss-titan-nightmare",
+    "boss-cimbombom",
+    "boss-anka",
+    "boss-hexonia",
+    "boss-tutsak-ejderha"
   ]
 }

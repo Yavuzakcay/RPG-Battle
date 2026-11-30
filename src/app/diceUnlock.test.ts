@@ -6,16 +6,19 @@ import { describe, expect, it } from 'vitest';
 import esleme from '../../data/zar-esleme.json';
 import gorseller from '../../data/zar-gorselleri.json';
 import types from '../../data/canavar-turleri.json';
+import kadim from '../../data/canavarlar-kadim.json';
+import muhur from '../../data/bosslar-muhur.json';
+import kagit from '../../data/kagit-dusmanlar.json';
 import bolgeler from '../../harita/_ortak/harita-bolgeleri.json';
 import seruven from '../../data/seruven.json';
 import yerlesim from '../../data/yerlesim.json';
 import { classes, races } from '../data';
 import { DICE_THEMES, buildThemes, diceCategoryOf, diceThemeOf } from '../ui/diceTheme';
-import { LEGACY_IDS, alwaysOpen, choiceOf, classOfCombatant, emptyStore, isUnlocked, mapTheme, monsterTheme, normalize, setChoice, themeForRoll, unlock, unlockHint, unlocksFromBattle, unlocksFromSeruven } from './diceUnlock';
+import { LEGACY_IDS, alwaysOpen, foeTheme, kagitTheme, choiceOf, classOfCombatant, emptyStore, isUnlocked, mapTheme, monsterTheme, normalize, setChoice, themeForRoll, unlock, unlockHint, unlocksFromBattle, unlocksFromSeruven } from './diceUnlock';
 import type { BattleState, Combatant } from '../battle/types';
 
 const ids = new Set(gorseller.themes.map((x) => x.id));
-const E = esleme as unknown as { siniflar: Record<string, string>; irklar: Record<string, string>; dusmanlar: Array<{ tema: string; id?: string[]; tur?: string[] }>;
+const E = esleme as unknown as { siniflar: Record<string, string>; irklar: Record<string, string>; dusmanlar: Array<{ tema: string; id?: string[]; tur?: string[]; kagit?: string[] }>;
   haritalar: Record<string, string>; bolgeler: Record<string, string>; seruvenSayfalar: Record<string, string>; yerlesimler: Record<string, string>; oduller: Record<string, string>; hazineSirasi: string[]; esyalar: Record<string, string>; buyuler: Record<string, string> };
 
 /** Kullanıcının ham dosya listesi (assets-ham/zarlar/zar-<kimlik>.jpg): tek gerçek kaynak. */
@@ -27,24 +30,26 @@ const RAW63 = [
   ...['beholder', 'bosluk', 'couatl', 'dev', 'devoruer', 'ejderha', 'flumph', 'gibbering', 'iblis', 'illithid', 'lich', 'tarrasque'].map((x) => `dusman-${x}`),
   'item-kum-saati', 'item-potion',
 ];
+/** ZAR-100-KES: boss/özel zarlar (ham dosya zar-boss-<ad>.jpg; kategori `boss`). */
+const BOSS8 = ['mora', 'tarvok', 'hex', 'titan-nightmare', 'cimbombom', 'anka', 'hexonia', 'tutsak-ejderha'].map((x) => `boss-${x}`);
 const mapIds = new Set(Object.values(import.meta.glob('../../harita/*/*.json', { eager: true }) as Record<string, { default?: { id?: string }; id?: string }>).map((m) => (m.default ?? m).id));
 /** Kaynağı SRD'de olmayan düşman temaları: kural boş, yalnız Game Master/test anahtarıyla açılır. */
 const NO_SRD = ['dusman-devoruer', 'dusman-flumph'];
 
 describe('SD9: temalar', () => {
-  it('63 ham kimlik + 9 Alignment yer tutucusu (hizalanma-<kare>, ham dosyası henüz yok); Kemik/Obsidyen ve uydurma kimlik yok; kimlik küçük harf/tire', () => {
+  it('63 ham kimlik + 9 Alignment (hizalanma-<kare>) + 8 boss/özel (ZAR-100-KES); Kemik/Obsidyen ve uydurma kimlik yok; kimlik küçük harf/tire', () => {
     expect(new Set(RAW63).size).toBe(63);
     const have = gorseller.themes.map((x) => x.id);
     const align = have.filter((id) => id.startsWith('hizalanma-'));
     expect(align).toHaveLength(9);
-    expect([...have.filter((id) => !id.startsWith('hizalanma-'))].sort()).toEqual([...RAW63].sort());
+    expect([...have.filter((id) => !id.startsWith('hizalanma-'))].sort()).toEqual([...RAW63, ...BOSS8].sort());
     for (const id of have) expect(id, id).toMatch(/^[a-z0-9-]+$/);
     for (const gone of ['kemik', 'obsidyen', 'bakir', 'demir', 'kristal', 'mermer', 'ahsap', 'harita-buzul', 'harita-liman', 'dusman-vampir', 'esya-iksir', 'esya-kumsaati']) expect(have).not.toContain(gone);
   });
   it('kategori sayıları: malzeme 12 / sınıf 12 / ırk 10 / harita 15 / düşman 12 / eşya 2', () => {
     const count: Record<string, number> = {};
     for (const x of DICE_THEMES) count[diceCategoryOf(x.id)] = (count[diceCategoryOf(x.id)] ?? 0) + 1;
-    expect(count).toEqual({ malzeme: 12, sinif: 12, irk: 10, harita: 15, dusman: 12, esya: 2, hizalanma: 9 });
+    expect(count).toEqual({ malzeme: 12, sinif: 12, irk: 10, harita: 15, dusman: 12, esya: 2, hizalanma: 9, boss: 8 });
   });
   it('görseli olmayan tema Klasik görselle çizilir, kendi 3D renkleri var', () => {
     // Hazır küme boş: gerçek setler üretilmiş olsa da (zar-mevcut.json) görseli olmayan tema klasik görselle çizilir.
@@ -70,12 +75,21 @@ describe('SD9: temalar', () => {
   it('düşman kuralları gerçek canavarlara denk gelir; harita/bölge/sayfa/yerleşim/ödül anahtarları gerçek', () => {
     for (const r of E.dusmanlar) {
       if (NO_SRD.includes(r.tema)) continue;
-      const hits = Object.keys(types.types).filter((m) => r.id?.includes(m) || r.tur?.includes((types.types as Record<string, string>)[m] as string));
+      // ZAR-100-KES: katalog canavarları (Kadim, Mühür Ruhu) ve kâğıt bosslar (`kagit` = boss profilinin `gorsel` anahtarı) da gerçek.
+      const katalog = [...(kadim as unknown as { canavarlar: Array<{ id: string }> }).canavarlar, ...(muhur as unknown as { canavarlar: Array<{ id: string }> }).canavarlar].map((m) => m.id);
+      const gorseller = Object.values((kagit as unknown as { kagitlar: Record<string, { sheet: { bossProfili?: { gorsel?: string } } }> }).kagitlar).map((k) => k.sheet.bossProfili?.gorsel);
+      const hits = [...Object.keys(types.types), ...katalog].filter((m) => r.id?.includes(m) || r.tur?.includes((types.types as Record<string, string>)[m] as string))
+        .concat(gorseller.filter((g): g is string => !!g && !!r.kagit?.includes(g)));
       expect(hits.length, r.tema).toBeGreaterThan(0);
     }
     expect(monsterTheme('young-red-dragon')).toBe('dusman-ejderha'); expect(monsterTheme('lich')).toBe('dusman-lich');
     expect(monsterTheme('shadow')).toBe('dusman-bosluk'); expect(monsterTheme('couatl')).toBe('dusman-couatl'); expect(monsterTheme('gibbering-mouther')).toBe('dusman-gibbering');
     expect(monsterTheme('goblin-warrior')).toBeNull(); expect(monsterTheme('vampire')).toBeNull();
+    // ZAR-100-KES: boss kuralları tür kuralından önce (Hexonia ejderi Ejderha değil kendi zarı).
+    expect(monsterTheme('dragon-of-hexonia-a')).toBe('boss-hexonia'); expect(monsterTheme('tutsak-dragon')).toBe('boss-tutsak-ejderha');
+    expect(monsterTheme('kozmik-anka-savas')).toBe('boss-anka'); expect(monsterTheme('titan-of-nightmare')).toBe('boss-titan-nightmare'); expect(monsterTheme('cimbombom')).toBe('boss-cimbombom');
+    expect(kagitTheme('mora')).toBe('boss-mora'); expect(kagitTheme('tarvok')).toBe('boss-tarvok'); expect(kagitTheme('hex')).toBe('boss-hex'); expect(kagitTheme('yok')).toBeNull();
+    expect(foeTheme({ monsterId: undefined, bossProfil: { gorsel: 'mora' } } as never)).toBe('boss-mora');
     const regions = new Set(bolgeler.bolgeler.map((b) => b.id));
     for (const b of Object.keys(E.bolgeler)) expect(regions.has(b), b).toBe(true);
     for (const m of Object.keys(E.haritalar)) expect(mapIds.has(m), m).toBe(true);
@@ -167,6 +181,9 @@ describe('SD9: atışın teması ve olay kancaları', () => {
     const w = mk({ id: 'pc1' }); const d = mk({ id: 'foe1', side: 'enemies', monsterId: 'young-red-dragon', hp: 0, ownerId: null });
     expect(unlocksFromBattle(state([w, d]), [], () => 'orman').sort()).toEqual(['dusman-ejderha', 'harita-orman']);
     expect(unlocksFromBattle(state([w, d], { winner: 'enemies' }), [], () => 'orman')).toEqual([]);
+    // ZAR-100-KES: yenilen kâğıt boss (monsterId yok) kendi zarını açar.
+    const mora = mk({ id: 'mora-1', side: 'enemies', hp: 0, ownerId: null, bossProfil: { gorsel: 'mora' } as never });
+    expect(unlocksFromBattle(state([w, mora]), [], () => 'orman').sort()).toEqual(['boss-mora', 'harita-orman']);
     const ev = [{ type: 'item_used', actorId: 'pc1', itemId: 'potion-of-healing', name: 'x', targetId: 'pc1', left: 0 }, { type: 'spell_cast', actorId: 'pc1', label: 'Time Stop', targetId: null, slotLevel: 9, note: '' }] as never;
     expect(unlocksFromBattle(state([w], { status: 'active', winner: undefined }), ev).sort()).toEqual(['item-kum-saati', 'item-potion']);
   });

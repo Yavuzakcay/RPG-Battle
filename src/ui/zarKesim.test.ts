@@ -56,3 +56,38 @@ describe('zar sayfası bölütleme', () => {
     expect(tpl.length).toBe(7); expect(tpl[0][0]).toBe(0); expect(tpl[6][1]).toBe(1);
   });
 });
+
+describe('ZAR-100-KES: köşeden ölçülen zemin (autoSegment)', () => {
+  const GREEN: [number, number, number] = [30, 172, 26];
+  it('yeşil zemin köşeden ölçülür; kopuk kıvılcımlar atılır; zarlar korunur', () => {
+    const spark: Draw = (x, y) => (x - 110) ** 2 + (y - 15) ** 2 <= 4 || (x - 400) ** 2 + (y - 12) ** 2 <= 2;
+    const data = sheet(GREEN, (x, y) => circles(100, 40)(x, y) || spark(x, y));
+    const r = lib.autoSegment(data, W, H);
+    expect(r.ok).toBe(true); expect(r.method).toBe('oto'); expect(r.kept.length).toBe(7);
+    expect(r.zemin).toEqual(GREEN); expect(r.atilan).toBe(2);
+    for (const p of r.kept) expect(p.minY).toBeGreaterThan(25);
+  });
+  it('zemin tonunda koyu gölge ve kenar halesi zemin sayılır; zarın kendi rengi (kırmızı) korunur', () => {
+    // Zarın altında zeminin koyusu bir gölge (kenara değiyor, zarlara bağlı) ve zarın çevresinde 1 px koyu macenta hale.
+    const shadow: Draw = (x, y) => y >= 105 && y < 125;
+    const halo: Draw = (x, y) => { for (let k = 0; k < 7; k++) { const d = Math.hypot(x - (60 + k * 100), y - 70); if (d > 40 && d <= 41.5) return true; } return false; };
+    const d = new Uint8Array(W * H * 3);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const c: [number, number, number] = circles(100, 40)(x, y) ? [180, 30, 30] : halo(x, y) ? [90, 10, 85] : shadow(x, y) ? [140, 24, 118] : [241, 39, 203];
+      d.set(c, (y * W + x) * 3);
+    }
+    const r = lib.autoSegment(d, W, H);
+    expect(r.ok).toBe(true); expect(r.kept.length).toBe(7);
+    const area = Math.PI * 40 * 40;
+    for (const p of r.kept) { expect(p.count).toBeGreaterThan(area * 0.95); expect(p.count).toBeLessThan(area * 1.05); expect(p.maxY).toBeLessThanOrEqual(110); }
+  });
+  it('`delik: false` zemin renginde iç süsü korur; `sil` dikdörtgeni yapışık artığı atar', () => {
+    const gem: Draw = (x, y) => (x - 60) ** 2 + (y - 70) ** 2 <= 25;
+    const data = sheet(GREEN, circles(100, 40));
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (gem(x, y)) data.set(GREEN, (y * W + x) * 3);
+    const holed = lib.autoSegment(data, W, H); const kept = lib.autoSegment(data, W, H, { oto: { delik: false } });
+    expect(kept.kept[0].count - holed.kept[0].count).toBeGreaterThan(60);
+    const cut = lib.autoSegment(sheet(MAG, circles(100, 40)), W, H, { oto: { sil: [[100, 0, 159, 139]] } });
+    expect(cut.kept[1].minX).toBeGreaterThanOrEqual(160); expect(cut.kept.length).toBe(7);
+  });
+});

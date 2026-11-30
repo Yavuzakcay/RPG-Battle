@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zar kesim kontrolü</title>
+  <!-- ZAR-100-KES: zar setlerinin kesim kontrolü (yalnızca geliştirme sunucusunda: npm run dev → /onizleme-zar.html; build girdisi değildir).
+       Varsayılan: Alignment (hizalanma) ve boss/özel temaları; ?hepsi bütün temalar, ?k=<kategori> tek kategori. Her tema koyu ve açık zeminde
+       yedi zar (d4…d100), 128 px kare çerçeveyle; ?olcek=2 büyütür (en yakın komşu). -->
+  <style>
+    body { margin: 0; font: 14px/1.4 system-ui, sans-serif; background: #2a2d33; color: #e8e6e0; }
+    h1 { font-size: 16px; margin: 12px 16px; }
+    .row { display: grid; grid-template-columns: 200px 1fr 1fr; align-items: center; border-top: 1px solid #3a3e46; }
+    .name { padding: 0 12px; }
+    .name small { display: block; color: #9a9890; }
+    .set { display: flex; gap: 4px; padding: 6px; }
+    .dark { background: #1b1d22; }
+    .light { background: #eceae4; }
+    .set img { width: calc(128px * var(--s, 1)); height: calc(128px * var(--s, 1)); image-rendering: pixelated; outline: 1px dashed rgba(127, 127, 127, .35); }
+  </style>
+</head>
+<body>
+  <h1 id="title">Zar kesim kontrolü</h1>
+  <div id="list"></div>
+  <script type="module">
+    const q = new URLSearchParams(location.search);
+    const all = q.has('hepsi'); const only = q.get('k');
+    document.documentElement.style.setProperty('--s', q.get('olcek') ?? '1');
+    const data = await (await fetch('/data/zar-gorselleri.json')).json();
+    const sides = ['d4', 'd6', 'd8', 'd10', 'd12', 'd20', 'd100'];
+    const themes = data.themes.filter((t) => all || (only ? t.kategori === only : ['hizalanma', 'boss'].includes(t.kategori)));
+    document.getElementById('title').textContent = `Zar kesim kontrolü — ${themes.length} tema (koyu / açık zemin)`;
+    const list = document.getElementById('list');
+    for (const t of themes) {
+      const dir = t.seti ?? `zarlar/${t.id}`;
+      const imgs = sides.map((d) => `<img src="/${dir}/${d}.webp" alt="${t.id} ${d}" title="${d}">`).join('');
+      list.insertAdjacentHTML('beforeend', `<div class="row"><div class="name">${t.name.tr}<small>${t.id} · ${t.kategori ?? 'malzeme'}</small></div><div class="set dark">${imgs}</div><div class="set light">${imgs}</div></div>`);
+    }
+  </script>
+</body>
+</html>

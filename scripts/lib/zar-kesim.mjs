@@ -164,7 +164,7 @@ export function segment(data, w, h, opts = {}) {
   const tried = [];
   const step = opts.onStep ?? (() => {});
   const memo = {};
-  const bgOf = (name) => { if (!memo[name]) { step(`zemin-${name === 'strict' ? 'temel' : 'gevsek'}`); memo[name] = background(data, w, h, name === 'strict' ? STRICT : RELAXED); } return memo[name]; };
+  const bgOf = (name) => { if (opts.bgMask) return opts.bgMask; if (!memo[name]) { step(`zemin-${name === 'strict' ? 'temel' : 'gevsek'}`); memo[name] = background(data, w, h, name === 'strict' ? STRICT : RELAXED); } return memo[name]; };
   const fgOf = (bg) => Uint8Array.from(bg, (v) => (v ? 0 : 1));
   const plain = (bg) => { const fg = fgOf(bg); const { comp, parts } = components(fg, w, h); const kept = significant(parts); return { fg, comp, kept, parts }; };
   if (opts.kutu?.length === 7) {
@@ -203,4 +203,112 @@ export function segment(data, w, h, opts = {}) {
   }
   const strictBg = bgOf('strict'); const r = plain(strictBg);
   return { ...finish('yok', data, w, h, strictBg, r.comp, r.kept, tried.join('; ')), ok: false };
+}
+
+// ---------------------------------------------------------------- ZAR-100-KES: köşeden ölçülen zemin (yeni sayfalar)
+// Zemin rengi sabit varsayılmaz: sayfanın kenar şeridinin medyanı. Zemin = renk uzaklığı eşiği içi ya da zeminle aynı tonda
+// (hue farkı küçük, doygun) koyulaşmış/açılmış piksel: JPEG halesi, yere düşen gölge (gölge kipinde daha koyusu da) ve soluk
+// kutu izleri. Kenardan flood-fill (zarın siyah konturu durdurur) + her yerde zemine çok yakın pikseller (kapalı delikler).
+// Seçim: en büyük yedi bileşen; sekizincisi belirgin küçükse kıvılcım/ince çizgi/piksel artığı atılır. Tutmazsa `segment`
+// aynı zemin maskesiyle (aşındırma, şablon) denenir. Eski 63 tema bu yoldan geçmez (data/zar-kesim.json `oto` yalnız yeniler).
+
+/** Kenar şeridinden zemin rengi (kanal medyanı) ve gürültü (uzaklığın 90. yüzdeliği). */
+export function measureBg(data, w, h, band = 6) {
+  const rs = [], gs = [], bs = [];
+  const take = (x, y) => { const i = (y * w + x) * 3; rs.push(data[i]); gs.push(data[i + 1]); bs.push(data[i + 2]); };
+  const step = Math.max(1, Math.floor(Math.max(w, h) / 1500));
+  for (let b = 0; b < band; b++) {
+    for (let x = 0; x < w; x += step) { take(x, b); take(x, h - 1 - b); }
+    for (let y = 0; y < h; y += step) { take(b, y); take(w - 1 - b, y); }
+  }
+  const med = (a) => { const s = Float64Array.from(a).sort(); return s[(s.length / 2) | 0]; };
+  const rgb = [med(rs), med(gs), med(bs)];
+  const d = rs.map((r, k) => Math.hypot(r - rgb[0], gs[k] - rgb[1], bs[k] - rgb[2])).sort((a, b) => a - b);
+  return { rgb, noise: d[Math.floor(d.length * 0.9)] ?? 0 };
+}
+
+/** RGB → [hue (derece), doygunluk 0–1, değer 0–255]. */
+export function hsv(r, g, b) {
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), c = mx - mn;
+  let hh = 0;
+  if (c > 0) hh = mx === r ? ((g - b) / c) % 6 : mx === g ? (b - r) / c + 2 : (r - g) / c + 4;
+  return [(hh * 60 + 360) % 360, mx ? c / mx : 0, mx];
+}
+
+/**
+ * Zemin maskesi (1 = zemin). `o`: { tol (renk uzaklığı; yoksa max(60, gürültü × 3)), tonFark (derece, 24), doyMin (0,45),
+ * golge (true: zemin tonunda koyu gölge de zemin; değer tabanı 0,1 yerine 0,35), acik (true: zemin tonunda açık/soluk
+ * pikseller de, doygunluk tabanı yarıya), delik (false: zemine çok yakın kapalı alanlar zemin sayılmaz; zemin renginde süsü olan
+ * sayfa), hale (kenar halesi tur sayısı, 4), haleTaban (koyu kontur tabanı, 32) }.
+ */
+export function backgroundAuto(data, w, h, o = {}) {
+  const { rgb, noise } = measureBg(data, w, h);
+  const tol = o.tol ?? Math.max(60, noise * 3);
+  const [bh, bsat] = hsv(rgb[0], rgb[1], rgb[2]);
+  const hueTol = o.tonFark ?? 24;
+  const satMin = (o.doyMin ?? 0.45) * (o.acik ? 0.5 : 1) * Math.min(1, bsat / 0.8);
+  const valMin = (o.golge ? 0.1 : 0.35) * 255;
+  const n = w * h;
+  const like = new Uint8Array(n); // 1 = geçilebilir (zemin benzeri), 2 = zemine çok yakın (her yerde tohum)
+  for (let i = 0; i < n; i++) {
+    const r = data[i * 3], g = data[i * 3 + 1], b = data[i * 3 + 2];
+    const dist = Math.hypot(r - rgb[0], g - rgb[1], b - rgb[2]);
+    if (dist <= tol * 0.6) { like[i] = 2; continue; }
+    if (dist <= tol) { like[i] = 1; continue; }
+    const [ph, ps, pv] = hsv(r, g, b);
+    const dh = Math.min(Math.abs(ph - bh), 360 - Math.abs(ph - bh));
+    if (dh <= hueTol && ps >= satMin && pv >= valMin) like[i] = 1;
+  }
+  const bg = new Uint8Array(n); const stack = new Int32Array(n); let sp = 0;
+  const seed = (i) => { if (!bg[i] && like[i]) { bg[i] = 1; stack[sp++] = i; } };
+  for (let x = 0; x < w; x++) { seed(x); seed((h - 1) * w + x); }
+  for (let y = 0; y < h; y++) { seed(y * w); seed(y * w + w - 1); }
+  if (o.delik !== false) for (let i = 0; i < n; i++) if (like[i] === 2) seed(i);
+  while (sp) {
+    const i = stack[--sp]; const x = i % w, y = (i / w) | 0;
+    if (x > 0) seed(i - 1); if (x < w - 1) seed(i + 1); if (y > 0) seed(i - w); if (y < h - 1) seed(i + w);
+  }
+  // Kenar halesi: zemine bitişik, zemin tonunda koyu karışım pikselleri (JPEG; konturla zemin arası) en çok `hale` tur soyulur.
+  // Derinlik sınırlı (içeri sızmaz); çok koyu (değer < `haleTaban`) kontur pikseli kalır.
+  const haleTur = o.hale ?? 4, haleTaban = o.haleTaban ?? 32;
+  for (let pass = 0; pass < haleTur; pass++) {
+    const add = [];
+    for (let i = 0; i < n; i++) {
+      if (bg[i]) continue;
+      const x = i % w, y = (i / w) | 0;
+      if (!((x > 0 && bg[i - 1]) || (x < w - 1 && bg[i + 1]) || (y > 0 && bg[i - w]) || (y < h - 1 && bg[i + w]))) continue;
+      const [ph, ps, pv] = hsv(data[i * 3], data[i * 3 + 1], data[i * 3 + 2]);
+      const dh = Math.min(Math.abs(ph - bh), 360 - Math.abs(ph - bh));
+      if (dh <= hueTol && ps >= 0.45 && pv >= haleTaban) add.push(i);
+    }
+    if (!add.length) break;
+    for (const i of add) bg[i] = 1;
+  }
+  return { bg, rgb, tol, noise };
+}
+
+/**
+ * Köşeden ölçülen zeminle yedi zar. Dönen `segment` ile aynı biçim (+ `zemin`: ölçülen renk, `atilan`: atılan küçük parça sayısı).
+ * `o.oto`: backgroundAuto seçenekleri + `sil` (elle silinecek dikdörtgenler) + `oran` (sekizinci bileşen yedincinin bu oranından küçükse atılır; 0,25).
+ */
+export function autoSegment(data, w, h, o = {}) {
+  const step = o.onStep ?? (() => {});
+  step('zemin-oto');
+  const a = backgroundAuto(data, w, h, o.oto ?? {});
+  // Elle silinecek dikdörtgenler (kaynak pikseli [x0, y0, x1, y1]; zara yapışık tek artık için, data/zar-kesim.json `oto.<tema>.sil`).
+  for (const [x0, y0, x1, y1] of o.oto?.sil ?? []) for (let y = Math.max(0, y0); y <= Math.min(h - 1, y1); y++) for (let x = Math.max(0, x0); x <= Math.min(w - 1, x1); x++) a.bg[y * w + x] = 1;
+  step('bilesen');
+  const fg = Uint8Array.from(a.bg, (v) => (v ? 0 : 1));
+  const { comp, parts } = components(fg, w, h);
+  const byCount = parts.slice().sort((x, y) => y.count - x.count);
+  const ratio = o.oto?.oran ?? 0.25;
+  const extra = { zemin: a.rgb.map((v) => Math.round(v)), tol: Math.round(a.tol) };
+  if (byCount.length >= 7 && (byCount.length === 7 || byCount[7].count < byCount[6].count * ratio)) {
+    const kept = byCount.slice(0, 7); const ids = new Set(kept.map((p) => p.id));
+    const c2 = Int32Array.from(comp, (v) => (ids.has(v) ? v : -1));
+    return { ...finish('oto', data, w, h, a.bg, c2, kept, `oto: zemin ${extra.zemin.join(',')} tol ${extra.tol}; ${parts.length - 7} küçük parça atıldı`), ...extra, atilan: parts.length - 7 };
+  }
+  // Yedi belirgin bileşen yok (zarlar değiyor ya da büyük artık): aynı zemin maskesiyle eski geri dönüşler.
+  const r = segment(data, w, h, { ...o, bgMask: a.bg });
+  return { ...r, method: `oto/${r.method}`, ...extra, atilan: 0 };
 }

@@ -1766,6 +1766,198 @@
         "fumble": "#e0453a",
         "ring": "#ffd84a"
       }
+    },
+    {
+      "id": "boss-mora",
+      "kategori": "boss",
+      "name": {
+        "tr": "Mora",
+        "en": "Mora"
+      },
+      "base": "klasik",
+      "seti": "zarlar/boss-mora",
+      "text": {
+        "color": "#f5eedc",
+        "stroke": "#140e08",
+        "size": 30
+      },
+      "three": {
+        "body": "#2f4a52",
+        "face": "#4f6e75",
+        "edge": "#121e22",
+        "number": "#f5eedc",
+        "crit": "#ffd84a",
+        "fumble": "#e0453a",
+        "ring": "#ffd84a"
+      }
+    },
+    {
+      "id": "boss-tarvok",
+      "kategori": "boss",
+      "name": {
+        "tr": "Tarvok",
+        "en": "Tarvok"
+      },
+      "base": "klasik",
+      "seti": "zarlar/boss-tarvok",
+      "text": {
+        "color": "#f5eedc",
+        "stroke": "#140e08",
+        "size": 30
+      },
+      "three": {
+        "body": "#6e5244",
+        "face": "#8f7466",
+        "edge": "#2c1f19",
+        "number": "#f5eedc",
+        "crit": "#ffd84a",
+        "fumble": "#e0453a",
+        "ring": "#ffd84a"
+      }
+    },
+    {
+      "id": "boss-hex",
+      "kategori": "boss",
+      "name": {
+        "tr": "Hex",
+        "en": "Hex"
+      },
+      "base": "klasik",
+      "seti": "zarlar/boss-hex",
+      "text": {
+        "color": "#f5eedc",
+        "stroke": "#140e08",
+        "size": 30
+      },
+      "three": {
+        "body": "#3a2230",
+        "face": "#5e3c50",
+        "edge": "#9a7428",
+        "number": "#f5eedc",
+        "crit": "#ffd84a",
+        "fumble": "#e0453a",
+        "ring": "#ffd84a"
+      }
+    },
+    {
+      "id": "boss-titan-nightmare",
+      "kategori": "boss",
+      "name": {
+        "tr": "Kâbus Titanı",
+        "en": "Titan of Nightmare"
+      },
+      "base": "klasik",
+      "seti": "zarlar/boss-titan-nightmare",
+      "text": {
+        "color": "#f5eedc",
+        "stroke": "#140e08",
+        "size": 30
+      },
+      "three": {
+        "body": "#1f4d55",
+        "face": "#3e6f75",
+        "edge": "#0e2226",
+        "number": "#f5eedc",
+        "crit": "#ffd84a",
+        "fumble": "#e0453a",
+        "ring": "#ffd84a"
+      }
+    },
+    {
+      "id": "boss-cimbombom",
+      "kategori": "boss",
+      "name": {
+        "tr": "Cimbombom",
+        "en": "Cimbombom"
+      },
+      "base": "klasik",
+      "seti": "zarlar/boss-cimbombom",
+      "text": {
+        "color": "#f5eedc",
+        "stroke": "#140e08",
+        "size": 30
+      },
+      "three": {
+        "body": "#3a3430",
+        "face": "#5a524c",
+        "edge": "#c46a1c",
+        "number": "#f5eedc",
+        "crit": "#ffd84a",
+        "fumble": "#e0453a",
+        "ring": "#ffd84a"
+      }
+    },
+    {
+      "id": "boss-anka",
+      "kategori": "boss",
+      "name": {
+        "tr": "Kozmik Anka",
+        "en": "Cosmic Phoenix"
+      },
+      "base": "klasik",
+      "seti": "zarlar/boss-anka",
+      "text": {
+        "color": "#f5eedc",
+        "stroke": "#140e08",
+        "size": 30
+      },
+      "three": {
+        "body": "#c2502a",
+        "face": "#d9823c",
+        "edge": "#7a3d8a",
+        "number": "#f5eedc",
+        "crit": "#ffd84a",
+        "fumble": "#e0453a",
+        "ring": "#ffd84a"
+      }
+    },
+    {
+      "id": "boss-hexonia",
+      "kategori": "boss",
+      "name": {
+        "tr": "Hexonia Ejderi",
+        "en": "Dragon of Hexonia"
+      },
+      "base": "klasik",
+      "seti": "zarlar/boss-hexonia",
+      "text": {
+        "color": "#f5eedc",
+        "stroke": "#140e08",
+        "size": 30
+      },
+      "three": {
+        "body": "#2e4a78",
+        "face": "#4f6ea0",
+        "edge": "#141f36",
+        "number": "#f5eedc",
+        "crit": "#ffd84a",
+        "fumble": "#e0453a",
+        "ring": "#ffd84a"
+      }
+    },
+    {
+      "id": "boss-tutsak-ejderha",
+      "kategori": "boss",
+      "name": {
+        "tr": "Tutsak Ejderha",
+        "en": "Captive Dragon"
+      },
+      "base": "klasik",
+      "seti": "zarlar/boss-tutsak-ejderha",
+      "text": {
+        "color": "#f5eedc",
+        "stroke": "#140e08",
+        "size": 30
+      },
+      "three": {
+        "body": "#a8341e",
+        "face": "#c45a3a",
+        "edge": "#3a2a26",
+        "number": "#f5eedc",
+        "crit": "#ffd84a",
+        "fumble": "#e0453a",
+        "ring": "#ffd84a"
+      }
     }
   ]
 }

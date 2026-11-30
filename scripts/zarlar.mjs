@@ -58,7 +58,7 @@ async function runPass(files, extra, label) {
   await pool(files, JOBS, async (f) => {
     const theme = rawTheme(f); const i = wanted.indexOf(f) + 1;
     console.log(`[${i}/${N}] ${f} başladı${label}`);
-    const job = { file: path.join(RAW, f), theme, kutu: kesim.kutular?.[theme], erodeMax: kesim.erozyonMax, write: WRITE, outDir: OUT, inspect: WRITE_INSPECT && (extra.inspectAll || (kesim.incele ?? []).includes(theme)), inspectDir: DOCS, ...extra.job };
+    const job = { file: path.join(RAW, f), theme, kutu: kesim.kutular?.[theme], oto: kesim.oto?.[theme], erodeMax: kesim.erozyonMax, write: WRITE, outDir: OUT, inspect: WRITE_INSPECT && (extra.inspectAll || (kesim.incele ?? []).includes(theme)), inspectDir: DOCS, ...extra.job };
     const r = await runJob(WORKER, job, { timeoutMs: TIMEOUT });
     if (r.ok) {
       results.set(theme, r.result);

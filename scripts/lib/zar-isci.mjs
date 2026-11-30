@@ -3,19 +3,20 @@ import { parentPort, workerData } from 'node:worker_threads';
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
-import { NAMES, segment } from './zar-kesim.mjs';
+import { NAMES, autoSegment, segment } from './zar-kesim.mjs';
 
 const SIZE = 128, LARGEST = 116, FOOT = 122;
 const COLORS = [[255, 80, 80], [80, 200, 255], [255, 220, 60], [120, 255, 120], [255, 140, 255], [255, 160, 60], [180, 180, 255]];
 const step = (s) => parentPort?.postMessage({ step: s });
 
-/** job: { file, theme, kutu, sablon, sablonYok, erodeMax, write, outDir, inspect, inspectDir } */
+/** job: { file, theme, kutu, sablon, sablonYok, erodeMax, write, outDir, inspect, inspectDir, oto } (`oto`: ZAR-100-KES köşeden zemin) */
 export async function processFile(job) {
   step('yukle');
   const { data, info } = await sharp(job.file).removeAlpha().raw().toBuffer({ resolveWithObject: true });
   const w = info.width, h = info.height;
-  const seg = segment(data, w, h, { kutu: job.kutu, sablon: job.sablon, sablonYok: job.sablonYok, erodeMax: job.erodeMax, onStep: step });
-  const res = { theme: job.theme, w, h, ok: seg.ok, method: seg.method, note: seg.note, count: seg.kept.length, kept: seg.kept.map((p) => ({ id: p.id, count: p.count, minX: p.minX, minY: p.minY, maxX: p.maxX, maxY: p.maxY })), wrote: 0 };
+  const segOpts = { kutu: job.kutu, sablon: job.sablon, sablonYok: job.sablonYok, erodeMax: job.erodeMax, onStep: step };
+  const seg = job.oto ? autoSegment(data, w, h, { ...segOpts, oto: job.oto }) : segment(data, w, h, segOpts);
+  const res = { theme: job.theme, w, h, ok: seg.ok, method: seg.method, note: seg.note, count: seg.kept.length, ...(seg.zemin ? { zemin: seg.zemin, tol: seg.tol, atilan: seg.atilan } : {}), kept: seg.kept.map((p) => ({ id: p.id, count: p.count, minX: p.minX, minY: p.minY, maxX: p.maxX, maxY: p.maxY })), wrote: 0 };
   if (job.inspect) {
     step('inceleme-gorseli');
     const out = Buffer.alloc(w * h * 3);

@@ -14,8 +14,9 @@ import { DEFAULT_PROFILE, loadStore as loadDiscovery } from './discovery';
 
 export interface DiceProfile { acilan: Record<string, number>; secim: Record<string, string>; yeni: string[] }
 export interface DiceStore { profiller: Record<string, DiceProfile>; hepsiAcik: boolean }
-type Cat = 'malzeme' | 'sinif' | 'irk' | 'harita' | 'dusman' | 'esya' | 'hizalanma';
-interface Rule { tema: string; id?: string[]; tur?: string[] }
+type Cat = 'malzeme' | 'sinif' | 'irk' | 'harita' | 'dusman' | 'esya' | 'hizalanma' | 'boss';
+/** `kagit`: kâğıt boss (Mora, Tarvok, Hex) boss profilinin `gorsel` anahtarı; kâğıttan düşmanın `monsterId`'si yok (ZAR-100-KES). */
+interface Rule { tema: string; id?: string[]; tur?: string[]; kagit?: string[] }
 const E = esleme as unknown as {
   varsayilan: string; siniflar: Record<string, string>; irklar: Record<string, string>; dusmanlar: Rule[];
   haritalar: Record<string, string>; bolgeler: Record<string, string>; seruvenSayfalar: Record<string, string>; yerlesimler: Record<string, string>;
@@ -131,6 +132,14 @@ export function monsterTheme(monsterId: string | undefined): string | null {
   for (const r of E.dusmanlar) if (r.id?.includes(monsterId) || (ty !== undefined && r.tur?.includes(ty))) return r.tema;
   return null;
 }
+/** Kâğıt boss → zar teması (boss profilinin `gorsel` anahtarıyla; eşleşme yoksa null). */
+export function kagitTheme(gorsel: string | undefined): string | null {
+  if (!gorsel) return null;
+  for (const r of E.dusmanlar) if (r.kagit?.includes(gorsel)) return r.tema;
+  return null;
+}
+/** Düşman savaşçısının zar teması: canavar kimliği, yoksa kâğıt boss anahtarı. */
+export const foeTheme = (c: Pick<Combatant, 'monsterId' | 'bossProfil'>): string | null => monsterTheme(c.monsterId) ?? kagitTheme(c.bossProfil?.gorsel);
 export const classTheme = (classId: string | undefined): string | null => (classId ? E.siniflar[classId] ?? null : null);
 export const raceTheme = (raceId: string | undefined): string | null => (raceId ? E.irklar[raceId] ?? null : null);
 export const regionTheme = (bolge: string | undefined): string | null => (bolge ? E.bolgeler[bolge] ?? null : null);
@@ -160,7 +169,7 @@ export function themeForRoll(by: string | undefined, ctx: RollThemeCtx): string 
   const c = by ? ctx.state.combatants[by] : undefined;
   const region = mapTheme(ctx.state.map?.id, ctx.regionOf);
   if (!c) return region ?? E.varsayilan;
-  if (c.side === 'enemies' && !c.civilian) return monsterTheme(c.monsterId) ?? region ?? E.varsayilan;
+  if (c.side === 'enemies' && !c.civilian) return foeTheme(c) ?? region ?? E.varsayilan;
   const owner = c.summon ? ctx.state.combatants[c.summon.by] ?? c : c;
   const pick = (owner.ownerId ? ctx.charChoice?.(owner.ownerId) : undefined) ?? choiceOf(ctx.store, owner.ownerId ?? undefined);
   if (pick === 'irk') return raceTheme(owner.raceId) ?? E.varsayilan;
@@ -180,7 +189,7 @@ export function unlocksFromBattle(state: BattleState, events: BattleEvent[], reg
   if (state.status === 'finished' && won) {
     for (const c of Object.values(state.combatants)) {
       if (c.side !== 'enemies' || c.civilian || c.summon || c.hp > 0) continue;
-      const t = monsterTheme(c.monsterId); if (t) out.push(t);
+      const t = foeTheme(c); if (t) out.push(t);
     }
     const rt = mapTheme(state.map?.id, regionOf); if (rt) out.push(rt);
   }

@@ -1,5 +1,5 @@
 {
-  "_aciklama": "SD9 zar sahipliği ve eşleme (tek kaynak; kodda sabit yok). `siniflar`/`irklar`: her zaman açık zar. `dusmanlar`: sırayla ilk eşleşen kural (canavar kimliği `id` ya da `tur`); düşmanın kendi atışında herkese görünür, oyuncu kendi zarı olarak seçmesi canavar ilk kez yenilince açılır. `haritalar`: savaş haritası kimliği (bölgeden önce bakılır), `bolgeler`: savaş haritasının bölgesi (harita/_ortak/harita-bolgeleri.json), `seruvenSayfalar`: Serüven sayfası, `yerlesimler`: yerleşim; haritada zar ve açılma. `oduller`: Serüven ödül/hazine düğümü (sayfa/düğüm) → malzeme zarı; `hazineSirasi`: listede olmayan diğer ödül düğümleri ilk ziyarette sıradaki malzemeyi açar. `esyalar`: kullanılan eşya kimliği parçası; `buyuler`: yapılan büyü. `ipuclari`: kategori başına kilit ipucu ({ad} tema adı); `ipucuOzel`: tema başına.",
+  "_aciklama": "SD9 zar sahipliği ve eşleme (tek kaynak; kodda sabit yok). `siniflar`/`irklar`: her zaman açık zar. `dusmanlar`: sırayla ilk eşleşen kural (canavar kimliği `id`, `tur` ya da kâğıt boss `kagit` = boss profilinin `gorsel` anahtarı; ZAR-100-KES boss/özel zarları listenin başında, kategori `boss`); düşmanın kendi atışında herkese görünür, oyuncu kendi zarı olarak seçmesi canavar ilk kez yenilince açılır. `haritalar`: savaş haritası kimliği (bölgeden önce bakılır), `bolgeler`: savaş haritasının bölgesi (harita/_ortak/harita-bolgeleri.json), `seruvenSayfalar`: Serüven sayfası, `yerlesimler`: yerleşim; haritada zar ve açılma. `oduller`: Serüven ödül/hazine düğümü (sayfa/düğüm) → malzeme zarı; `hazineSirasi`: listede olmayan diğer ödül düğümleri ilk ziyarette sıradaki malzemeyi açar. `esyalar`: kullanılan eşya kimliği parçası; `buyuler`: yapılan büyü. `ipuclari`: kategori başına kilit ipucu ({ad} tema adı); `ipucuOzel`: tema başına.",
   "varsayilan": "klasik",
   "siniflar": {
     "barbarian": "sinif-barbarian",
@@ -28,6 +28,56 @@
     "tiefling": "irk-tiefling"
   },
   "dusmanlar": [
+    {
+      "tema": "boss-mora",
+      "kagit": [
+        "mora"
+      ]
+    },
+    {
+      "tema": "boss-tarvok",
+      "kagit": [
+        "tarvok"
+      ]
+    },
+    {
+      "tema": "boss-hex",
+      "kagit": [
+        "hex"
+      ]
+    },
+    {
+      "tema": "boss-titan-nightmare",
+      "id": [
+        "titan-of-nightmare"
+      ]
+    },
+    {
+      "tema": "boss-cimbombom",
+      "id": [
+        "cimbombom"
+      ]
+    },
+    {
+      "tema": "boss-anka",
+      "id": [
+        "kozmik-anka",
+        "kozmik-anka-savas"
+      ]
+    },
+    {
+      "tema": "boss-hexonia",
+      "id": [
+        "dragon-of-hexonia-a",
+        "dragon-of-hexonia-b"
+      ]
+    },
+    {
+      "tema": "boss-tutsak-ejderha",
+      "id": [
+        "tutsak-dragon"
+      ]
+    },
     {
       "tema": "dusman-lich",
       "id": [
@@ -184,6 +234,10 @@
     "esya": {
       "tr": "İlgili eşyayı ilk kez kullan.",
       "en": "Use the item for the first time."
+    },
+    "boss": {
+      "tr": "{ad} ile savaşta ilk kez yüzleş ve onu yen.",
+      "en": "Face and defeat {ad} in battle for the first time."
     }
   },
   "ipucuOzel": {

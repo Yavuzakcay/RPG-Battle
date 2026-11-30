@@ -2,6 +2,33 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ZAR-100-KES: 17 yeni zar seti (9 Alignment + 8 boss/özel), toplam 80 tema (2026-11-30; yalnız görünüm, kural/kayıt sürümü aynı)
+
+- **Plan belgesi yok:** ZAR-100-PLAN depoda (hiçbir dalda) bulunamadı; adlandırma ve sahiplik mevcut hattan çıkarıldı. Alignment
+  kimlikleri zaten veride yer tutucuydu (`hizalanma-<kare>`, SD8 eki); ham sayfalar `zar-hizalanma-<kare>.jpg` adına çevrildi.
+- **Boss/özel zarlar (yeni kategori `boss`, 8 tema):** `boss-mora`, `boss-tarvok`, `boss-hex` (kâğıt bosslar), `boss-titan-nightmare`
+  (`titan-of-nightmare`), `boss-cimbombom` (Mühür Ruhu `cimbombom`; evrim hattının küçükleri açmaz), `boss-anka` (`kozmik-anka`,
+  `kozmik-anka-savas`), `boss-hexonia` (`dragon-of-hexonia-a/-b`), `boss-tutsak-ejderha` (`tutsak-dragon`). Ham dosyalar
+  `zar-boss-<ad>.jpg` (dice-spirit-cimbombom → boss-cimbombom, dice-anka → boss-anka, dice-boss-dragon-hexonia → boss-hexonia,
+  dice-boss-captive-dragon → boss-tutsak-ejderha). **Açılma düşman zarı gibi:** düşmanın kendi atışında herkese görünür, oyuncu
+  seçimi o boss savaşta ilk kez yenilince açılır (profil başına). Kurallar `data/zar-esleme.json` `dusmanlar` listesinin başında
+  (Hexonia/Tutsak ejderhası Ejderha türü kuralından önce kendi zarına düşer). Kâğıt bossların `monsterId`'si olmadığı için kurala
+  `kagit` alanı (boss profilinin `gorsel` anahtarı; `diceUnlock.ts` `kagitTheme`, `foeTheme`). İpucu `ipuclari.boss`.
+- **Kesim (`scripts/lib/zar-kesim.mjs` `autoSegment`, `data/zar-kesim.json` `oto`):** yalnız `oto` kaydı olan temalar; eski 63 tema
+  eski yoldan (değişmedi). Zemin sayfanın kenar şeridinin medyanından (macenta tonları, Hex açık yeşil, Anka koyu yeşil); renk
+  uzaklığı + zemin tonunda koyulaşan/soluklaşan pikseller (yere düşen gölge, soluk kutu izleri) kenardan flood-fill ile; en büyük
+  yedi bileşen (kıvılcım, ince çizgi, piksel artığı atılır); zemine bitişik zemin tonlu hale en çok 4 tur soyulur (çok koyu kontur
+  kalır). Sayfa ayarları: Titan `acik`, Hex `delik: false` (d12 tepesindeki mücevher zemin yeşiline çok yakın, delik sanılıyordu),
+  yasal tarafsız `acik` + `sil` (d8 ucuna yapışık tek beyaz sanat pikseli, kaynakta elle dikdörtgen). Tutsak ejderin mor gölgesi
+  normal eşikte atılıyor; `golge` kipi (değer tabanı 0,1) kürenin zemin tonlu koyu konturundan içeri sızdığı için kullanılmadı.
+  Görseller değiştirilmedi; piksel-art setlerde yumuşatma yok (en yakın komşu, ikili alfa). Çatlak/lav damarı kabul (kullanıcı kararı).
+- **Kontrol:** `onizleme-zar.html` (geliştirme sunucusu; varsayılan 17 tema, `?hepsi`, `?k=<kategori>`, `?olcek=2`). Testler
+  `src/ui/zarKesim.test.ts` (yapay sayfa: yeşil zemin, gölge, hale, kıvılcım, `delik`, `sil`), `src/app/diceUnlock.test.ts`
+  (80 tema, kategori sayıları, boss eşlemesi ve kâğıt boss açılması), `src/ui/diceTheme.test.tsx`. check:harita ve check:ses
+  çalıştırılmadı (kullanıcı kararı: gün sonu tam test turu).
+- **Ön iş:** `decisions-artik` stash'i yalnız MORA-GUC-ADI kaydının sırasını değiştiriyordu (kayıt güncel dosyada var); bir şey
+  eklenmedi, stash silindi.
+
 ## AD-HAVUZU-DUZELT: Rogue'dan gerçek kişiler çıktı (2026-11-30; yalnız veri, kural/kayıt sürümü değişmedi)
 
 - AD-HAVUZU onaylandı (ad yenileme mantığı dahil). Rogue kadın TR'den Hürrem, Kösem, Nurbanu; yerlerine Döne (Köroğlu Destanı),
