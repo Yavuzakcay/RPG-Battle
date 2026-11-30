@@ -724,10 +724,14 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
       const nx = next.combatants[event.nextActorId];
       // Kuyruk 18 H3: Heroic Warrior (Champion 10): tur başında Heroic Inspiration yoksa gelir (anahtar heroicWarrior).
       const heroic = nx?.traits?.includes('heroic-warrior') && globalRule(next, 'heroicWarrior') && resourceLeft(nx, 'heroicInspiration') < 1;
+      // Görev MORA-CUBBE-VE-DENGE (117+): açılış hamlesinin bonus eylemi bu turda harcanmış sayılır (işaret silinir).
+      const openBonus = nx?.zihin?.acilisBonus !== undefined;
+      const openZihin = openBonus ? (({ acilisBonus: _a, ...r }) => (Object.keys(r).length ? r : undefined))(nx!.zihin!) : undefined;
       const started = nx
         ? withCombatant(next, event.nextActorId, {
           movementUsed: 0, run: null,
-          economy: { ...FRESH_ECONOMY, slotTurn: nx.economy.slotTurn },
+          economy: { ...FRESH_ECONOMY, slotTurn: nx.economy.slotTurn, ...(openBonus && nx.zihin!.acilisBonus === event.round ? { bonus: true } : {}) },
+          ...(openBonus ? { zihin: openZihin } : {}),
           ...(heroic || boonRefill(nx) ? { resources: { ...nx.resources, ...(heroic ? { heroicInspiration: 1 } : {}), ...boonRefill(nx) } } : {}),
         })
         : next;
@@ -1695,6 +1699,13 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
     case 'mind_jump': {
       const j = state.combatants[event.jumperId];
       if (!j) return state;
+      if (event.acilis) {
+        // Görev MORA-CUBBE-VE-DENGE (117+): açılış hamlesi zincire girmez, pencere açmaz; bonus eylem harcanır (sırası şimdiyse hemen,
+        // yoksa 1. turdaki turunun başında).
+        const now = state.order[state.turnIndex] === j.id;
+        const zihin = { ...(j.zihin ?? {}), ...(event.success ? { konak: event.targetId } : {}), ...(now ? {} : { acilisBonus: event.round }) };
+        return withCombatant(state, j.id, { zihin, ...(now ? { economy: { ...j.economy, bonus: true } } : {}) });
+      }
       const prev = j.zihin?.zincir;
       const zincir = { round: event.round, n: (prev && prev.round === event.round ? prev.n : 0) + 1, kirik: !event.success };
       const next = withCombatant(state, j.id, { zihin: { ...(j.zihin ?? {}), ...(event.success ? { konak: event.targetId, pencere: true } : {}), zincir } });

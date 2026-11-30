@@ -17,6 +17,53 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   hücre 512 px, macenta #FF00FF zemin, çıktı 128 + 48 px webp; kademe CSS ile. Yolda görülen üç gösterim kusuru (rozet süresi ≈999999 tur
   ve boş kaynak, EN'de Türkçe etki adı, `harmful` eksik) belgeye yazıldı, düzeltilmedi.
 - Doğrulama: kullanıcı kararıyla `check:harita` ve `check:ses` çalıştırılmadı.
+## MORA-CUBBE-VE-DENGE 2) Açılış hamlesi: savaş başında bonus eylemle zihin atlama (2026-11-30; kural sürümü 117, kayıt sürümü 32)
+
+- **Kural (veride, kodda ad yok):** boss profilinde `zihinAtlama.acilis: { eylem: "bonus" }` (Mora kâğıdında açık). Savaş başlar başlamaz,
+  ilk turdan önce (`start_battle` sonu; `zihinAtlama.ts` `mindOpeningEvents`) zihin atlayan inisiyatif sırasında ilk oynayacak uygun düşmana
+  normal zincir save'ini yaptırır (WIS, profildeki DC). Uygunluk atlama kuralıyla aynı (`mindTargetProblem`: ölü/0 HP/haritada değil,
+  bağışık, PfEG, ele geçirilmiş, başka zihinde); menzil/görüş şartı atlamada yok, açılışta da yok. Uygun değilse sıradaki; kimse uygun
+  değilse hamle olmaz. Bonus eylemi kullanamayan (Incapacitated, 0 HP, haritada değil, zaten konakta) açılış yapmaz.
+- **Sonuç:** save tutarsa zihin bedeninde kalır; tutmazsa zihin o bedende başlar (konak bossun tarafına geçer, kendi sırası bossu yönetenle
+  oynanır; zincir ve boş beden kuralları aynen). Açılış zincir sayacına ve tur tavanına girmez, pencere açmaz: bossun kendi turunda zincir
+  sıfırdan başlar, konağın penceresi bossun tur başında (`mind_window`) açılır.
+- **Bonus eylem:** 1. turdaki bonus eylem harcanır. Sıra o an bosstaysa ekonomiye hemen yazılır; değilse işaret `zihin.acilisBonus` (tur
+  numarası) bossun 1. turunun başında bonus eylemi harcanmış yapar ve silinir (`reduce.ts` `turn_ended`). Boss kendi turunu ayrıca oynar.
+- **Olay ve kayıt:** `mind_jump` `acilis: true` (+ önceki `save_resolved`); zar save atanın (`rollTag` `by: hedef`): fiziksel zar kipinde
+  oyuncudan istenir, girilen zarla adım yeniden çalışır (test). Günlükte "Açılış · Zihin Bükücü (bonus eylem): …" / "Opening · Mindbender
+  (bonus action): …". Replay aynı durum. Kural sürümü 117 (`zihinSurum.ts` `ZIHIN_ACILIS_VERSION`; 116 ve altında alan okunmaz), kayıt
+  sürümü 32 (31 yüklenir: alan yok).
+- **Testler:** `zihinAtlama.test.ts` (şema; save tutmaz/tutar; boss sırada sonra: hedef ilk parti üyesi, bonus eylem bossun turunda düşer;
+  uygun hedef yok → sıradaki, kimse yok → hamle yok; 116'da yok; fiziksel zar; gerçek kurulumda start_battle olayları, TR/EN günlük,
+  replay). Regresyon `zihinAtlamaRegresyon.test.ts`: açılışsız kâğıt bosslar (Tarvok, Hex) 117 = 114 altını; Çöl/Kale/Mağara/Orman
+  (3 tohum) 117 = 116.
+- **Doğrulama:** typecheck; `zihinAtlama` (26), `zihinAtlamaRegresyon`, `entegrasyon112Regresyon` (güncel sürüm = en büyük sürüm sabiti),
+  `bossProfil`, `bossKarakter`, `bossEsya113`, `logEntries`, `battleSave`, `k59uyum`: 8 dosya geçti. Build: ana parça 474,05 kB / 500.
+  check:harita ve check:ses çalıştırılmadı (kullanıcı kararı).
+
+## MORA-CUBBE-VE-DENGE 1) CUBBE-KAYIT: Kör Nokta Cübbesi PDF değerleri ve eşya giyme şartı (2026-11-30; kural sürümü 116 ve kayıt sürümü 31 aynı)
+
+- **Cübbe (`data/items-katalog.json` `robe-of-the-blindspot`):** `unarmoredBase` 15 → 12, `acBonus: 2` (PDF: AC 12 + DEX, +2 AC). Mora'nın
+  DEX'i PDF'teki 14'e döndü (kâğıt `baseScores.dex` ve oluşturucu kaydındaki zar 13 → 14): AC 12 + 2 + 2 = **16** (önce 15 + 1 = 16;
+  savunma aynı, DEX save ve inisiyatif +1). Boş beden kaçınması DEX DC 14 aynı.
+- **Genel giyme şartı (`Item.requires: { ability, min }`):** eşyalarda yetenek şartı yoktu. Şart karakterin son puanına bakar (geçmiş,
+  alt soy, seviye yuvası artışları, sınıf artışları ve şartsız eşyaların "en az" etkileri dahil; `stats.ts` `finalScores` önce şartsız
+  eşyaların `setAbility`'sini uygular, sonra şartı karşılanan şartlı eşyalarınkini). Karşılanmazsa eşyanın hiçbir etkisi uygulanmaz
+  (`activeItemNames` süzer: AC, pasif, paket kancaları, `item:<id>` etkisi, dolayısıyla cübbeye bağlı kaçınma da; 4. uyumlu eşya gibi) ve
+  oluşturucu nedenini söyler (`issues.itemRequires`, TR/EN; Donanım adımı). ⚠ Şartı tutmayan eşya uyum sayısına yine girer (sıra
+  listedeki gibi); puanı olmayan kısmi kayıtta (yalnız eşya listesi) şart denetlenemez, eşya etkin sayılır. Cübbe: WIS 16 (Mora WIS 14 +
+  12. seviye ASI WIS +2 = 16; BOSS-AYAR-2'nin CON +2 denemesi alınmadı).
+- **Metin:** katalog kaydında bonus "AC: 12 + DEX, +2 AC (WIS 16 gerekir)", Cübbe gücü ve kimler kullanamaz satırı (TR); Dungeondex
+  prospektüsü ve eşya özeti verideki taban AC, +2 AC ve şartı iki dilde yazar (`dex.pro.v.unarmoredBase/requires`, `equip.itemEffect`).
+- **Regresyon altınları:** yalnız Mora değişti (veri farkı). `bossEsya113-altin.json` (112), `zihinAtlamaRegresyon` (114) ve
+  `yz114-altin.json` (113) Mora imzaları, altının üretildiği eski ağaçlarda (7e326806, 0cc23b87, 705961be; test dosyası kopyalanarak) yeni
+  cübbe verisiyle yeniden üretildi; üçü de bugünkü ağacın değerini verdi (motorun eski sürüm yolu değişmedi). Tarvok ve Hex aynı.
+- **Kural/kayıt sürümü:** artmadı. Değişiklik karakter türetmesinde (veri + oluşturucu); savaş kuralı değişmedi, eski kayıtların olayları
+  aynı oynar.
+- **Doğrulama:** typecheck; testler `katalogB`, `bossKarakter`, `bossProfil`, `prospektus`, `data`, `srdIds`, `katalog`, Dungeondex, `src/rules`,
+  `zihinAtlama`, `bossEsya113`, üç regresyon (Mora/Tarvok/Hex). `src/rules` içinde 2 düşen test `origin/birlesik`'te de düşüyor (Gem Dragon Egg
+  ağırlığı; `mc-karma` partisinin 3. seviye verisi): bu görevle ilgisiz. Build: ana parça 474,05 kB / 500. check:harita ve check:ses
+  çalıştırılmadı (kullanıcı kararı 2026-11-30: gün sonu tam test turuna).
 
 ## AD-HAVUZU-DUZELT: Rogue'dan gerçek kişiler çıktı (2026-11-30; yalnız veri, kural/kayıt sürümü değişmedi)
 

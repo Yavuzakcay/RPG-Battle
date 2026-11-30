@@ -9,8 +9,8 @@ import { combatantFromSheet } from './index';
 import { startBattle } from './create';
 import { itemHitsFor, itemParts } from './itemEffects';
 import { mk } from './fixtures';
-import { blankCharacter } from '../rules/builder';
-import type { CharacterSheet } from '../rules/stats';
+import { blankCharacter, characterIssues } from '../rules/builder';
+import { activeItemNames, finalScores, type CharacterSheet } from '../rules/stats';
 import { CURRENT_RULES } from './ruleVersion';
 import type { BattleState, Combatant } from './types';
 import { kosulOk, passiveBody } from './paket/core';
@@ -47,17 +47,37 @@ describe('KATALOG-1 B: zırh, cübbe, kalkan ve imza eşyaları', () => {
     expect(ac(sheet(['Spellmirror Greatshield'], shield)) - ac(sheet([], shield))).toBe(1);
     expect(ac(sheet(['Deflector Knight Shield'])) - ac(sheet([]))).toBe(0);
   });
-  it('Kör Nokta Cübbesi: zırhsız taban 15 + DEX (kalkan eklenir); Unarmored Defense ile toplanmaz, yüksek olan; psişik direnç, Charmed/Frightened bağışıklığı', () => {
-    expect(ac(sheet(['Robe of the Blindspot'])) - ac(sheet([]))).toBe(5);
-    expect(ac(sheet(['Robe of the Blindspot'], { shield: true })) - ac(sheet([], { shield: true }))).toBe(5);
-    expect(ac(sheet(['Robe of the Blindspot'], { armorName: 'Studded Leather Armor' }))).toBe(ac(sheet([], { armorName: 'Studded Leather Armor' })));
-    // Monk: 10 + DEX + WIS; WIS +5 ise eşik eşit (Unarmored Defense korunur), WIS +3 ise cübbenin 15'i (15 + DEX).
+  it('Kör Nokta Cübbesi (MORA-CUBBE-VE-DENGE): zırhsız taban 12 + DEX ve +2 AC (kalkan eklenir); Unarmored Defense ile toplanmaz, yüksek olan; psişik direnç, Charmed/Frightened bağışıklığı', () => {
+    const wis16 = { baseScores: { str: 10, dex: 10, con: 10, int: 10, wis: 16, cha: 10 }, backgroundBonuses: {} };
+    // DEX 10: 12 + 0 + 2 = 14 (cübbesiz 10).
+    expect(ac(sheet(['Robe of the Blindspot'], wis16))).toBe(14);
+    expect(ac(sheet(['Robe of the Blindspot'], wis16)) - ac(sheet([], wis16))).toBe(4);
+    expect(ac(sheet(['Robe of the Blindspot'], { ...wis16, shield: true })) - ac(sheet([], { ...wis16, shield: true }))).toBe(4);
+    // Zırhla taban işlemez; +2 AC eki (acBonus) her durumda.
+    expect(ac(sheet(['Robe of the Blindspot'], { ...wis16, armorName: 'Studded Leather Armor' })) - ac(sheet([], { ...wis16, armorName: 'Studded Leather Armor' }))).toBe(2);
+    // Monk: 10 + DEX + WIS; WIS 16 (+3) ise Unarmored Defense 13 > cübbe tabanı 12: UD korunur, +2 eklenir (15).
     const monk = (wis: number, names: string[]) => ac(sheet(names, { classId: 'monk', baseScores: { str: 10, dex: 10, con: 10, int: 10, wis, cha: 10 }, backgroundBonuses: {} }));
     expect(monk(16, ['Robe of the Blindspot'])).toBe(15);
     expect(monk(16, [])).toBe(13);
     const e = itemParts(['Robe of the Blindspot'], 'p1').effects.find((x) => x.id === 'item:robe-of-the-blindspot')!;
     expect(e.resist).toEqual(['psychic']);
     expect(e.immune).toEqual(['Charmed', 'Frightened']);
+  });
+  it('Kör Nokta Cübbesi giyme şartı WIS 16 (son puan): altında hiçbir etkisi yok, yetenek artışıyla 16 olunca etkin; oluşturucu nedenini söyler', () => {
+    const wis = (w: number, patch: Partial<CharacterSheet> = {}) => sheet(['Robe of the Blindspot'], { baseScores: { str: 10, dex: 10, con: 10, int: 10, wis: w, cha: 10 }, backgroundBonuses: {}, ...patch });
+    expect(ac(wis(15))).toBe(10);
+    expect(activeItemNames(wis(15))).toEqual([]);
+    expect(battle(wis(15)).a.effects?.some((x) => x.id === 'item:robe-of-the-blindspot') ?? false).toBe(false);
+    expect(battle(wis(16)).a.effects?.some((x) => x.id === 'item:robe-of-the-blindspot')).toBe(true);
+    // 14 + geçmiş +2 = 16: şart son değere bakar.
+    expect(ac(wis(14, { backgroundId: 'sage', backgroundBonuses: { wis: 2, int: 1 } }))).toBe(14);
+    // 14 + 4. seviye ASI WIS +2 = 16.
+    const asi = wis(14, { advancements: [{ level: 4, featId: 'ability-score-improvement', abilities: { wis: 2 } }] } as Partial<CharacterSheet>);
+    expect(finalScores(asi).wis).toBe(16);
+    expect(ac(asi)).toBe(14);
+    const tr = characterIssues({ ...blankCharacter('p1'), sheet: wis(15) } as never).map((x) => x.text).join(' | ');
+    expect(tr).toContain('WIS 16 gerekir (şu an 15)');
+    expect(characterIssues({ ...blankCharacter('p1'), sheet: wis(16) } as never).map((x) => x.text).join(' | ')).not.toContain('WIS 16');
   });
   it('pasifler birebir: Zehirli Kabuk zehir/Poisoned bağışıklığı + CON +1; Yürüyen Hisar büyüye karşı avantaj + Warding Bond; Güneş Siperi büyü +1', () => {
     const v = itemParts(['Venomcarapace Scale'], 'p1').effects[0]!;

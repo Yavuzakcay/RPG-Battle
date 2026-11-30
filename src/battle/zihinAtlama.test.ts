@@ -7,7 +7,9 @@ import { afterEach, describe, expect, it } from 'vitest';
 import registry from '../../data/kagit-dusmanlar.json';
 import katalog from '../../data/items-katalog.json';
 import { combatantFromSheet, execute, startBattle, setDefaultRuleVersion } from './index';
-import type { AttackOption, BattleState, Combatant, Command } from './index';
+import type { AttackOption, BattleEvent, BattleState, Combatant, Command } from './index';
+import { mindOpeningEvents } from './zihinAtlama';
+import { enterDice, newBook, runWithDice } from '../rules/manualDice';
 import { applyEvents } from './reduce';
 import { chooseCommand } from './ai';
 import { CURRENT_RULES } from './ruleVersion';
@@ -307,4 +309,105 @@ describe('MORA-DENGE (a): yapay zekânın bedenine dönmesi', () => {
     // Konağın saldırısı neredeyse değersiz; bossun kendi turu (büyüler) daha değerli.
     expect(chooseCommand(s).type).toBe('mind_return');
   });
+});
+
+describe('MORA-CUBBE-VE-DENGE 2: açılış hamlesi (kural sürümü 117)', () => {
+  const OPEN_FAIL: ZihinAtlama = { ...FAIL_ALL, acilis: { eylem: 'bonus' } };
+  const OPEN_HOLD: ZihinAtlama = { dc: 1, yetenek: 'wis', acilis: { eylem: 'bonus' } };
+  /** Savaş başı anı: açılış olayları ve reducer = replay. */
+  const opening = (s: BattleState, rng: () => number = mid) => {
+    const ev = mindOpeningEvents(s, rng);
+    const next = applyEvents(s, ev);
+    return { ev, s: next };
+  };
+  it('profil şeması: acilis { eylem: "bonus" }', () => {
+    expect(bossProfilHatalari({ zihinAtlama: { dc: 16, yetenek: 'wis', acilis: { eylem: 'bonus' } } })).toEqual([]);
+    expect(bossProfilHatalari({ zihinAtlama: { dc: 16, yetenek: 'wis', acilis: { eylem: 'eylem' } } } as never).some((e) => e.includes('.acilis'))).toBe(true);
+    // Veride açılışlı kâğıt var.
+    expect(Object.values(K).some((k) => k.sheet.bossProfili?.zihinAtlama?.acilis)).toBe(true);
+  });
+  it('save tutmaz: zihin inisiyatifte ilk oynayacak parti üyesinde başlar; zincir sayacına girmez, pencere açmaz; bonus eylem harcanır', () => {
+    const s0 = field([boss(OPEN_FAIL, CURRENT_RULES), hero('A', 0), hero('B', 0), hero('C', 0)], CURRENT_RULES);
+    const { ev, s } = opening(s0);
+    expect(ev.map((e) => e.type)).toEqual(['save_resolved', 'mind_jump']);
+    const j = ev[1]!;
+    expect(j.type === 'mind_jump' && j.acilis && j.success && j.targetId).toBe('A');
+    const M = s.combatants.M!;
+    expect(M.zihin?.konak).toBe('A');
+    expect(M.zihin?.zincir).toBeUndefined();
+    expect(M.zihin?.pencere).toBeUndefined();
+    // Sıra şu an bossta: bonus eylemi hemen harcanmış.
+    expect(M.economy.bonus).toBe(true);
+    expect(s.combatants.A!.side).toBe('enemies');
+    // Bossun kendi turunda zincir sıfırdan: ilk atlama denemesi yapılabilir (tavan/kesik yok).
+    expect(tryRun(s, { type: 'mind_jump', actorId: 'M' }).ok).toBe(true);
+  });
+  it('save tutar: zihin bedeninde kalır, bonus eylem yine harcanır', () => {
+    const s0 = field([boss(OPEN_HOLD, CURRENT_RULES), hero('A', 30), hero('B', 30), hero('C', 30)], CURRENT_RULES);
+    const { ev, s } = opening(s0);
+    expect(ev.map((e) => e.type)).toEqual(['save_resolved', 'mind_jump']);
+    expect(ev[1]!.type === 'mind_jump' && ev[1]!.success).toBe(false);
+    expect(s.combatants.M!.zihin?.konak).toBeUndefined();
+    expect(s.combatants.M!.economy.bonus).toBe(true);
+    expect(s.combatants.A!.side).toBe('party');
+  });
+  it('boss sırada sonra: hedef sıradaki ilk parti üyesi; bonus eylem bossun 1. turunun başında düşer, işaret silinir', () => {
+    const s0 = field([boss(OPEN_FAIL, CURRENT_RULES), hero('A', 0), hero('B', 0), hero('C', 0)], CURRENT_RULES);
+    const s1: BattleState = { ...s0, order: ['B', 'M', 'A', 'C'], turnIndex: 0 };
+    let { ev, s } = opening(s1);
+    expect(ev[1]!.type === 'mind_jump' && ev[1]!.targetId).toBe('B');
+    expect(s.combatants.M!.zihin?.acilisBonus).toBe(s.round);
+    expect(s.combatants.M!.economy.bonus).toBe(false);
+    // B'nin turu (boss yönetir) biter; sıra bossta.
+    s = run(s, { type: 'end_turn', actorId: 'B' }).state;
+    expect(s.order[s.turnIndex]).toBe('M');
+    expect(s.combatants.M!.economy.bonus).toBe(true);
+    expect(s.combatants.M!.zihin?.acilisBonus).toBeUndefined();
+    expect(s.combatants.M!.zihin?.konak).toBe('B');
+    void ev;
+  });
+  it('uygun hedef yoksa sıradaki parti üyesi; kimse uygun değilse hamle yok', () => {
+    const imm = { possessionImmune: ['M'] };
+    const s0 = field([boss(OPEN_FAIL, CURRENT_RULES), hero('A', 0, imm), hero('B', 0), hero('C', 0)], CURRENT_RULES);
+    expect(opening(s0).ev[1]!.type === 'mind_jump' && (opening(s0).ev[1] as { targetId: string }).targetId).toBe('B');
+    const none = field([boss(OPEN_FAIL, CURRENT_RULES), hero('A', 0, imm), hero('B', 0, imm), hero('C', 0, imm)], CURRENT_RULES);
+    expect(opening(none).ev).toEqual([]);
+    // Açılışsız profil ve 116: hamle yok.
+    expect(mindOpeningEvents(field([boss(FAIL_ALL, CURRENT_RULES), hero('A', 0), hero('B', 0), hero('C', 0)], CURRENT_RULES), mid)).toEqual([]);
+    expect(mindOpeningEvents(field([boss(OPEN_FAIL), hero('A', 0), hero('B', 0), hero('C', 0)]), mid)).toEqual([]);
+  });
+  it('fiziksel zar: save zarı hedefin oyuncusundan istenir, girilen zarla aynı adım yeniden çalışır', () => {
+    const s0 = field([boss({ dc: 16, yetenek: 'wis', acilis: { eylem: 'bonus' } }, CURRENT_RULES), hero('A', 0), hero('B', 0), hero('C', 0)], CURRENT_RULES);
+    const opts = { ask: (req: { by?: string }) => req.by === 'A', auto: mid };
+    const first = runWithDice((rng) => mindOpeningEvents(s0, rng), newBook(), opts);
+    expect(first.ok).toBe(false);
+    const need = (first as { need: { by?: string; sides: number } }).need;
+    expect(need.by).toBe('A');
+    expect(need.sides).toBe(20);
+    const done = runWithDice((rng) => mindOpeningEvents(s0, rng), enterDice(newBook(), need as never, [20]), opts);
+    expect(done.ok).toBe(true);
+    const ev = (done as { value: BattleEvent[] }).value;
+    expect(ev[1]!.type === 'mind_jump' && ev[1]!.success).toBe(false); // doğal 20: direndi
+  });
+  it('gerçek kurulum: start_battle olaylarında açılış, günlük satırı (TR/EN) ve replay aynı durum', async () => {
+    setDefaultRuleVersion(CURRENT_RULES);
+    const { createMapBattle, planParticipants } = await import('../app/setup');
+    const { dispatch, GM_CONTEXT } = await import('../ui/session');
+    const { partyAt } = await import('../sim/balance');
+    const { seededRng } = await import('../rules/dice');
+    const { replay } = await import('./index');
+    const heroes = partyAt(16, 'standart');
+    const sheet = { ...robeSheet(), bossProfili: { ...robeSheet().bossProfili!, zihinAtlama: { ...robeSheet().bossProfili!.zihinAtlama!, acilis: { eylem: 'bonus' as const } } } };
+    const session = createMapBattle(planParticipants({ party: heroes.map((x, i) => ({ id: `k${i + 1}`, sheet: x })), enemies: [],
+      sheetEnemies: [{ id: 'b', sheet }], mapId: 'col', variantId: 'gunduz' }), { mapId: 'col', variantId: 'gunduz' }, seededRng(3));
+    const s = dispatch(session, { type: 'start_battle' }, seededRng(3), GM_CONTEXT);
+    const open = s.events.find((e) => e.type === 'mind_jump' && e.acilis);
+    expect(open).toBeDefined();
+    expect(JSON.stringify(replay(s.events))).toBe(JSON.stringify(s.state));
+    const { describeEvent } = await import('../ui/log');
+    const { setLang } = await import('../i18n');
+    expect(describeEvent(open!, s.state)).toMatch(/^Açılış · Zihin Bükücü \(bonus eylem\)/);
+    await setLang('en');
+    try { expect(describeEvent(open!, s.state)).toMatch(/^Opening · Mindbender \(bonus action\)/); } finally { await setLang('tr'); }
+  }, 120_000);
 });

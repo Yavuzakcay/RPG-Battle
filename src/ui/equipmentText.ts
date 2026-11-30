@@ -64,6 +64,9 @@ export function itemSummary(it: Item): string {
   if (it.effects.acBonus) fx.push(e.itemEffect.acBonus(it.effects.acBonus));
   if (it.effects.saveBonus) fx.push(e.itemEffect.saveBonus(it.effects.saveBonus));
   if (it.effects.unarmoredAcBonus) fx.push(e.itemEffect.unarmored(it.effects.unarmoredAcBonus));
+  // Görev MORA-CUBBE-VE-DENGE: zırhsız taban AC ve giyme şartı.
+  if (it.effects.unarmoredBase) fx.push(e.itemEffect.unarmoredBase(it.effects.unarmoredBase));
+  if (it.requires) fx.push(e.itemEffect.requires(abilityShort(it.requires.ability), it.requires.min));
   for (const [a, v] of Object.entries(it.effects.setAbility ?? {})) if (v !== undefined) fx.push(e.itemEffect.setAbility(abilityShort(a), v));
   // Kuyruk A5: diğer savaş alanlarının kısa özeti (bonus, isabet eki, yüklü büyüler, kullanım, kalıcı etki).
   const b = it.bonus;

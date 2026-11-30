@@ -159,3 +159,23 @@ describe('Dungeondex prospektüsü: eşyalar', () => {
     }
   });
 });
+
+describe('MORA-CUBBE-VE-DENGE: şartlı katalog eşyası (Kör Nokta Cübbesi)', () => {
+  it('AC (12 + DEX, +2 AC) ve giyme şartı (WIS 16) iki dilde, çeviri gerektirmeyen satır olarak', async () => {
+    const rows = (lang: 'tr' | 'en') => (esyaProspektus('robe-of-the-blindspot', t().dex.pro, lang) ?? []).flatMap((s) => s.rows).filter((r) => !r.trOnly).map((r) => r.text);
+    const tr = rows('tr');
+    expect(tr).toContain('zırhsızken taban AC 12 + DEX');
+    expect(tr).toContain('AC +2');
+    expect(tr).toContain('WIS 16 gerekir');
+    await setLang('en');
+    try {
+      const en = rows('en');
+      expect(en).toContain('base AC 12 + DEX while unarmored');
+      expect(en).toContain('+2 AC');
+      expect(en).toContain('requires WIS 16');
+      const robe = items.find((i) => i.id === 'robe-of-the-blindspot')!;
+      const { itemSummary } = await import('../../ui/equipmentText');
+      expect(itemSummary(robe)).toContain('requires WIS 16');
+    } finally { await setLang('tr'); }
+  });
+});

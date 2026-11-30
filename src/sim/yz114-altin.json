@@ -1,6 +1,6 @@
 {
-  "_not": "YZ-DUZELT öncesi ağaç (origin/birlesik 705961be): kural sürümü 113, kâğıt boss kısa savaşı (bossEsya113Regresyon.test.ts bossSignature), tohum 7 ve 8. Mora ZIHIN-ATLAMA-2 (2026-11-30) ile yeniden: kâğıtta DEX 14 → 13 (AC 16 kararı; DEX 14 ile eski altın aynen geçiyordu).",
-  "mora": { "7": "bc62e02e", "8": "8d85b582" },
+  "_not": "YZ-DUZELT öncesi ağaç (origin/birlesik 705961be): kural sürümü 113, kâğıt boss kısa savaşı (bossEsya113Regresyon.test.ts bossSignature), tohum 7 ve 8. Mora ZIHIN-ATLAMA-2 (2026-11-30) ile yeniden: kâğıtta DEX 14 → 13 (AC 16 kararı; DEX 14 ile eski altın aynen geçiyordu). MORA-CUBBE-VE-DENGE (2026-11-30) ile yeniden aynı ağaçta (705961be): DEX 13 → 14, Kör Nokta Cübbesi taban 15 → 12 + 2 AC (AC 16 aynı).",
+  "mora": { "7": "fb74420a", "8": "fa1c18db" },
   "tarvok": { "7": "d2faef97", "8": "73c4d8f8" },
   "hex": { "7": "80c44a5c", "8": "775cb7d3" }
 }

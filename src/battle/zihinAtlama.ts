@@ -15,7 +15,7 @@
  *   (`zihinCore.ts` isabet kapsamı) ve `bos.kacinma` varsa bedenin save'i (tepki/kaynak harcamaz) başarıda hasarı önler.
  * - Dönüş (`mind_returned`): konak 0 HP/öldü/haritadan ayrıldı ya da zihin atlayanın bedeni düştü (komut sonu `zihinCleanup`).
  */
-import { autoFailsStrDexSave } from '../rules/conditions';
+import { autoFailsStrDexSave, isIncapacitated } from '../rules/conditions';
 import { resolveSave } from '../rules/attack';
 import { rollTag, type Rng } from '../rules/dice';
 import type { Ability } from '../rules/abilities';
@@ -28,7 +28,7 @@ import { BODY_COMMANDS } from './possession';
 import { possessedEffect } from './possessionCore';
 import { registerAllyHit } from './reactions';
 import { registerTurnStart } from './turnHooks';
-import { zihinOn } from './zihinSurum';
+import { zihinAcilisOn, zihinOn } from './zihinSurum';
 import type { BattleEvent, BattleState, Combatant, Command, CommandContext } from './types';
 
 import { DODGE_SAVE_SUFFIX, MIND_SAVE_LABEL } from './zihinCore';
@@ -99,6 +99,34 @@ export function executeMindJump(state: BattleState, j: Combatant, rng: Rng): Com
   const label = MIND_SAVE_LABEL;
   const sv = saveEvent(state, j, t, spec.yetenek, spec.dc, label, rng);
   return finish(state, [sv.ev, { type: 'mind_jump', jumperId: j.id, fromId: j.zihin?.konak ?? null, targetId: t.id, success: !sv.success, round: state.round, label }]);
+}
+
+/**
+ * Görev MORA-CUBBE-VE-DENGE (kural sürümü 117; profilde `zihinAtlama.acilis`): açılış hamlesi. Savaş başlar başlamaz (`start_battle`
+ * sonu, ilk turdan önce) zihin atlayan bonus eylemiyle inisiyatif sırasında ilk oynayacak uygun düşmana atlar: aynı save (`dc`,
+ * `yetenek`; menzil/görüş şartı atlama kuralıyla aynı: yok). Uygun değilse sıradaki; kimse uygun değilse hamle yok. Bonus eylemi
+ * olmayan (Incapacitated, 0 HP, haritada değil) atlamaz. Olay `mind_jump` `acilis: true`: zincir sayacına ve tavana girmez, pencere
+ * açmaz; save tutarsa zihin bedeninde kalır, tutmazsa zihin konakta başlar (zincir ve boş beden kuralları aynen). Zar save atanın
+ * (`rollTag` `by: hedef`): fiziksel zar kipinde oyuncudan istenir.
+ */
+export function mindOpeningEvents(state: BattleState, rng: Rng): BattleEvent[] {
+  if (!zihinAcilisOn(state) || state.status !== 'active') return [];
+  const out: BattleEvent[] = [];
+  const n = state.order.length;
+  for (const id of state.order) {
+    const j = state.combatants[id];
+    const spec = zihinSpecOf(state, j);
+    if (!j || !spec?.acilis || j.hp <= 0 || j.life === 'dead' || !j.pos || j.zihin?.konak || isIncapacitated(j.conditions)) continue;
+    let target: Combatant | undefined;
+    for (let k = 0; k < n && !target; k++) {
+      const t = state.combatants[state.order[(state.turnIndex + k) % n] ?? ''];
+      if (t && !mindTargetProblem(state, j, t) && !out.some((e) => e.type === 'mind_jump' && e.success && e.targetId === t.id)) target = t;
+    }
+    if (!target) continue;
+    const sv = saveEvent(state, j, target, spec.yetenek, spec.dc, MIND_SAVE_LABEL, rng);
+    out.push(sv.ev, { type: 'mind_jump', jumperId: j.id, fromId: null, targetId: target.id, success: !sv.success, round: state.round, label: MIND_SAVE_LABEL, acilis: true });
+  }
+  return out;
 }
 
 /** Görev ZIHIN-ATLAMA-2: `mind_return` (çağıran sırayı ve yetkiyi denetledi): zihin konaktan bedenine döner. */

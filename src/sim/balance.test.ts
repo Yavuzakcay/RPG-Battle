@@ -66,7 +66,7 @@ describe('denge simülasyonu', () => {
   it("partiler eksiksiz (Görev B2): köken feat'i, alt sınıf (3+), 4. seviye ASI, 5. seviyede tablo kadar büyü; yuva sorunu yok", () => {
     // Kuyruk 41: Aşama 2 partileri 7. ve 9. seviyede de eksiksiz (8. seviye ASI, 4.–5. seviye büyüler).
     // Görev MC7: çoklu sınıflı parti ayrı testte (sınıf başına).
-    const plan = Object.keys(PARTY_KINDS).filter((kind) => !MC_KINDS.includes(kind)).flatMap((kind) => [1, 3, 5, ...(kind.startsWith('a2-') ? [7, 9] : [])].map((level) => [kind, level] as const));
+    const plan = Object.keys(PARTY_KINDS).filter((kind) => !MC_KINDS.includes(kind)).flatMap((kind) => [1, 3, 5, ...(kind.startsWith('a2-') ? [7, 9] : []), ...(kind === 'boss-hedef' ? [10, 11, 12, 13, 14, 15, 16, 17, 18] : [])].map((level) => [kind, level] as const));
     for (const [kind, level] of plan) {
       {
         for (const s of partyAt(level, kind)) {
@@ -77,6 +77,8 @@ describe('denge simülasyonu', () => {
           if (level >= 8) expect((s.advancements ?? []).some((a) => a.level === 8), `${s.name} 8. seviye yuvası`).toBe(true);
           // Fighter'ın ek ASI yuvası (SRD 5.2.1: 6. seviye).
           if (level >= 6 && s.classId === 'fighter') expect((s.advancements ?? []).some((a) => a.level === 6), `${s.name} 6. seviye yuvası`).toBe(true);
+          // Görev BOSS-HEDEF-PARTI-OLCUM: üst seviyede bütün yuvalar (12, 14, 16; Rogue 10) dolu.
+          if (level > 9) for (const slot of sheetAdvancementSlots(s)) expect((s.advancements ?? []).some((a) => a.level === slot.level), `${s.name} ${level}: ${slot.level}. seviye yuvası`).toBe(true);
           const cantripsMax = Number(tableValue(s.classId, level, 'Cantrips') ?? 0);
           const preparedMax = Number(tableValue(s.classId, level, 'Prepared Spells') ?? 0);
           const chosen = (s.spellNames ?? []).map((n) => spells.find((x) => x.name === n));

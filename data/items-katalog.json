@@ -9789,7 +9789,12 @@
    "text": "Karanlık Elf gölge ipeğinden dokunmuş, yakasında Kara Malek'in rünü ve Hex'in kırık kılıç tokasını taşıyan cübbe: düşmanın algısını bükerek saldırıları saptırır ve büyücüyü neredeyse dokunulmaz kılar.",
    "weight": 4.0,
    "effects": {
-    "unarmoredBase": 15
+    "unarmoredBase": 12,
+    "acBonus": 2
+   },
+   "requires": {
+    "ability": "wis",
+    "min": 16
    },
    "passive": {
     "resist": [
@@ -9806,17 +9811,17 @@
     "nadirlik": "efsanevi",
     "tur": "zirh",
     "yuva": "zırhsız",
-    "uyumKosulu": "Büyücü, Sorcerer, Warlock",
+    "uyumKosulu": "Büyücü, Sorcerer, Warlock; WIS 16 gerekir",
     "fiyatGp": null,
     "taban": "Zırhsız",
-    "bonus": "AC: 15 + DEX",
+    "bonus": "AC: 12 + DEX, +2 AC (WIS 16 gerekir)",
     "ozet": "Karanlık Elf gölge ipeğinden dokunmuş, yakasında Kara Malek'in rünü ve Hex'in kırık kılıç tokasını taşıyan cübbe: düşmanın algısını bükerek saldırıları saptırır ve büyücüyü neredeyse dokunulmaz kılar.",
     "ozellikler": [
      {
       "ad": "Cübbe",
-      "metin": "Zırh yeterliliği gerektirmeden temel AC 15 + DEX sağlar.",
+      "metin": "Zırh yeterliliği gerektirmeden temel AC 12 + DEX sağlar ve AC'ye +2 ekler. Giymek için WIS 16 gerekir.",
       "durum": "calisir",
-      "not": "zırhsız taban AC 15 + DEX (Mage Armor gibi taban; Unarmored Defense'le toplanmaz, yüksek olan geçerli; kalkan eklenir)"
+      "not": "zırhsız taban AC 12 + DEX (Mage Armor gibi taban; Unarmored Defense'le toplanmaz, yüksek olan geçerli; kalkan eklenir) + 2 AC; WIS 16 altında cübbenin hiçbir etkisi yok (MORA-CUBBE-VE-DENGE)"
      },
      {
       "ad": "Zihin Kalkanı",
@@ -9856,7 +9861,7 @@
      }
     ],
     "riskler": "Silik Varlık: Dost olmayan NPC'lerle Persuasion kontrollerinde Dezavantaj (Stealth ve Intimidation için Avantaj) verir. Kozmik Alev Çatlağı: Ateş ve ışıltı hasarını birlikte içeren kozmik bir etki (Anka alevi) altında o turun sonuna dek Algıdan Silinme ile Zihin Perdesi kapanır ve +3 Konsantrasyon bonusu işlemez.",
-    "kimlerKullanamaz": "Büyücü, Sorcerer veya Warlock sınıfına sahip olmayan karakterler uyum yapamaz; zırhla birlikte giyilemez."
+    "kimlerKullanamaz": "Büyücü, Sorcerer veya Warlock sınıfına sahip olmayan karakterler uyum yapamaz; zırhla birlikte giyilemez. WIS puanı 16'nın altında olan cübbeyi giyemez (etkisi uygulanmaz)."
    },
    "paket": {
     "s113": {
