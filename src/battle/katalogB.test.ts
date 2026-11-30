@@ -10,7 +10,9 @@ import { startBattle } from './create';
 import { itemHitsFor, itemParts } from './itemEffects';
 import { mk } from './fixtures';
 import { blankCharacter, characterIssues } from '../rules/builder';
-import { activeItemNames, finalScores, type CharacterSheet } from '../rules/stats';
+import { activeItemNames, bareScores, finalScores, type CharacterSheet } from '../rules/stats';
+import { items } from '../data';
+import { setLang } from '../i18n';
 import { CURRENT_RULES } from './ruleVersion';
 import type { BattleState, Combatant } from './types';
 import { kosulOk, passiveBody } from './paket/core';
@@ -63,7 +65,7 @@ describe('KATALOG-1 B: zırh, cübbe, kalkan ve imza eşyaları', () => {
     expect(e.resist).toEqual(['psychic']);
     expect(e.immune).toEqual(['Charmed', 'Frightened']);
   });
-  it('Kör Nokta Cübbesi giyme şartı WIS 16 (son puan): altında hiçbir etkisi yok, yetenek artışıyla 16 olunca etkin; oluşturucu nedenini söyler', () => {
+  it('Kör Nokta Cübbesi giyme şartı WIS 16 (çıplak puan): altında hiçbir etkisi yok, geçmiş/yetenek artışıyla 16 olunca etkin; oluşturucu nedenini söyler', () => {
     const wis = (w: number, patch: Partial<CharacterSheet> = {}) => sheet(['Robe of the Blindspot'], { baseScores: { str: 10, dex: 10, con: 10, int: 10, wis: w, cha: 10 }, backgroundBonuses: {}, ...patch });
     expect(ac(wis(15))).toBe(10);
     expect(activeItemNames(wis(15))).toEqual([]);
@@ -76,8 +78,25 @@ describe('KATALOG-1 B: zırh, cübbe, kalkan ve imza eşyaları', () => {
     expect(finalScores(asi).wis).toBe(16);
     expect(ac(asi)).toBe(14);
     const tr = characterIssues({ ...blankCharacter('p1'), sheet: wis(15) } as never).map((x) => x.text).join(' | ');
-    expect(tr).toContain('WIS 16 gerekir (şu an 15)');
+    expect(tr).toContain('çıplak WIS 16 gerekir (şu an 15');
     expect(characterIssues({ ...blankCharacter('p1'), sheet: wis(16) } as never).map((x) => x.text).join(' | ')).not.toContain('WIS 16');
+  });
+  it('giyme şartı eşyanın "en az X" artışını saymaz (çıplak puan); son puan eşyayla yükselse de şartlı eşya etkisiz; EN metni', async () => {
+    // Testte geçici eşya: WIS'i 19'a çeker (verideki eşyaların hiçbiri WIS vermiyor).
+    const fake = { id: 'test-wis-periapt', name: 'Test Wisdom Periapt', attunement: false, text: 'test', effects: { setAbility: { wis: 19 } } };
+    (items as unknown as typeof fake[]).push(fake);
+    try {
+      const sh = sheet(['Test Wisdom Periapt', 'Robe of the Blindspot'], { baseScores: { str: 10, dex: 10, con: 10, int: 10, wis: 15, cha: 10 }, backgroundBonuses: {} });
+      expect(finalScores(sh).wis).toBe(19);
+      expect(bareScores(sh).wis).toBe(15);
+      expect(activeItemNames(sh)).toEqual(['Test Wisdom Periapt']);
+      expect(ac(sh)).toBe(10);
+      expect(characterIssues({ ...blankCharacter('p1'), sheet: sh } as never).map((x) => x.text).join(' | ')).toContain('çıplak WIS 16 gerekir (şu an 15');
+      await setLang('en');
+      try {
+        expect(characterIssues({ ...blankCharacter('p1'), sheet: sh } as never).map((x) => x.text).join(' | ')).toContain('requires a base WIS of 16 (now 15');
+      } finally { await setLang('tr'); }
+    } finally { (items as unknown as typeof fake[]).splice((items as unknown as typeof fake[]).indexOf(fake), 1); }
   });
   it('pasifler birebir: Zehirli Kabuk zehir/Poisoned bağışıklığı + CON +1; Yürüyen Hisar büyüye karşı avantaj + Warding Bond; Güneş Siperi büyü +1', () => {
     const v = itemParts(['Venomcarapace Scale'], 'p1').effects[0]!;

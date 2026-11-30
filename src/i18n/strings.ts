@@ -381,7 +381,7 @@ const tr = {
     classSkills: (why: string) => `Sınıf becerileri: ${why}`, otherSkillsMax: 'Geçmiş ve türden en çok 3 beceri.',
     skillBothSources: 'Aynı beceri hem sınıftan hem geçmişten seçilmiş.',
     skillFromBackground: (name: string) => `${name} zaten geçmişten geliyor; başka bir sınıf becerisi seç.`, skillUnknown: 'Bilinmeyen beceri.', speciesSkillList: (list: string) => `Türden gelen beceri şunlardan biri olmalı: ${list}.`,
-    armorMissing: 'Zırh seçilmeli.', itemRequires: (item: string, ab: string, min: number, have: number) => `${item}: ${ab} ${min} gerekir (şu an ${have}); şart karşılanmadan eşyanın etkisi uygulanmaz.`, attuneMax: (max: number, n: number) => `Uyum gerektiren en çok ${max} eşya (${n} seçildi).`,
+    armorMissing: 'Zırh seçilmeli.', itemRequires: (item: string, ab: string, min: number, have: number) => `${item}: çıplak ${ab} ${min} gerekir (şu an ${have}; eşya, büyü ve süren etki artışı sayılmaz); şart karşılanmadan eşyanın etkisi uygulanmaz.`, attuneMax: (max: number, n: number) => `Uyum gerektiren en çok ${max} eşya (${n} seçildi).`,
     carryOver: (w: number, cap: number) => `Taşınan ${w} lb, kapasite ${cap} lb (Güç × 15).`, weaponUnknown: (name: string) => `Bilinmeyen silah: ${name}`,
     spellNotAllowed: (sp: string) => `${sp} bu sınıf ve seviyede seçilemez.`,
     discoveryCap: (cap: number, n: number) => `Başka listelerden en çok ${cap} büyü (${n} seçildi).`,

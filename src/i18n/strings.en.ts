@@ -797,7 +797,7 @@ export const en: Strings = {
     classSkills: (why: string) => `Class skills: ${why}`, otherSkillsMax: 'At most 3 skills from background and species.',
     skillBothSources: 'The same skill is picked from both class and background.',
     skillFromBackground: (name: string) => `${name} already comes from your background; pick another class skill.`, skillUnknown: 'Unknown skill.', speciesSkillList: (list: string) => `The species skill must be one of: ${list}.`,
-    armorMissing: 'Pick an armor.', itemRequires: (item: string, ab: string, min: number, have: number) => `${item}: requires ${ab} ${min} (now ${have}); the item has no effect until it is met.`, attuneMax: (max: number, n: number) => `At most ${max} items that need attunement (${n} chosen).`,
+    armorMissing: 'Pick an armor.', itemRequires: (item: string, ab: string, min: number, have: number) => `${item}: requires a base ${ab} of ${min} (now ${have}; boosts from items, spells and ongoing effects do not count); the item has no effect until it is met.`, attuneMax: (max: number, n: number) => `At most ${max} items that need attunement (${n} chosen).`,
     carryOver: (w: number, cap: number) => `Carrying ${w} lb, capacity ${cap} lb (Strength × 15).`, weaponUnknown: (name: string) => `Unknown weapon: ${name}`,
     spellNotAllowed: (sp: string) => `${sp} cannot be chosen for this class and level.`,
     discoveryCap: (cap: number, n: number) => `At most ${cap} spells from other lists (${n} chosen).`,

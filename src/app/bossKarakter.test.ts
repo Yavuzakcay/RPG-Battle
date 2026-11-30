@@ -23,7 +23,7 @@ import { characterIssues, type SavedCharacter } from '../rules/builder';
 import { seededRng } from '../rules/dice';
 import { classesOf } from '../rules/mcHook';
 import { socketedStones } from '../rules/sockets';
-import { activeItemNames, finalScores, type CharacterSheet } from '../rules/stats';
+import { activeItemNames, bareScores, finalScores, type CharacterSheet } from '../rules/stats';
 import { findSubclass } from '../rules/subclasses';
 import { partyAt } from '../sim/balance';
 import { dispatch, GM_CONTEXT, type Session } from '../ui/session';
@@ -84,7 +84,9 @@ describe('boss kâğıtları: veri', () => {
     expect(robe.requires).toEqual({ ability: 'wis', min: 16 });
     const sc = finalScores(k.sheet);
     expect(sc.dex, id).toBe(14);
-    expect(sc.wis, id).toBe(16);
+    // Giyme şartı çıplak puana bakar (eşya artışı hariç): WIS 14 + 12. seviye ASI +2 = 16.
+    expect(bareScores(k.sheet).wis, id).toBe(16);
+    expect(activeItemNames(k.sheet), id).toContain(robe.name);
     expect(combatantFromSheet(k.sheet, { id: 'b', ownerId: '', side: 'enemies' }).ac, id).toBe(16);
     // Oluşturucu kaydındaki zar dizisi puanlarla aynı küme.
     const roll = (KAYITLAR.find(([x]) => x === id)![1].olusturucu?.rolled ?? []).slice().sort((a, b) => a - b);
