@@ -7,6 +7,7 @@
 import esleme from '../../data/sprite-esleme.json';
 import mevcut from '../../data/sprite-mevcut.json';
 import gorunum from '../../data/yuzey-gorunum.json';
+import gazDoku from '../../data/gaz-doku.json';
 import type { Offset } from '../rules/hex';
 import type { SpellZone } from '../battle/types';
 
@@ -138,6 +139,16 @@ export const SURFACE_BLEND = (gorunum as unknown as { gecis: { genislik: number;
 /** Görev YUZEY-GECIS-IKI-YUZ: çiftin bütün şerit dosyaları (iki yüzlüde yüz başına; aynı dosya birden çok yüzde olabilir). */
 export const stripFiles = (d: StripDef): string[] => (typeof d === 'string' ? [d] : 'yuzler' in d ? Object.values(d.yuzler) : [d.dosya]);
 export const SURFACE_GAS = (gorunum as unknown as { gaz: { kenarIc: number; kenarDis: number; parcaGecis: number } }).gaz;
+/**
+ * Görev GAZ-DALGA: gaz dokusunun hareketi (`data/gaz-doku.json` `hareket`; tür → tip, devir süresi, genlik [x, y] altıgen eninin
+ * katı, kabarmada en düşük opaklık). Yalnız görünüm.
+ */
+export interface GasMotion { tip: 'yuksel' | 'surukle' | 'kabar'; sureSn: number; genlik: [number, number]; opaklik?: number; yukselSn?: number }
+const GAS_MOTION = (gazDoku as unknown as { hareket: Record<string, GasMotion | string> }).hareket;
+export function gasMotionOf(kind: string): GasMotion | null {
+  const m = GAS_MOTION[kind];
+  return m && typeof m === 'object' && m.sureSn > 0 ? m : null;
+}
 export const SURFACE_MARK = (gorunum as unknown as { isaret: { olcek: number; bevel: number; karoOran: number } }).isaret;
 const DOKU_KARO = (gorunum as unknown as { dokuKaro: number }).dokuKaro;
 

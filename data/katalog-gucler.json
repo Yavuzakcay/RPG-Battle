@@ -910,7 +910,7 @@
      },
      "tur": "süre"
     },
-    "Tectonic Tail": {
+    "Landslide Tail": {
      "splash": {
       "radiusFt": 15,
       "pushFt": 40,
@@ -962,8 +962,10 @@
    },
    "eskiAdlar": {
     "Continent-Shaper Claw": "Shaper Claw",
-    "Continent Tail": "Tectonic Tail",
-    "Crushing Continental Presence": "Crushing Presence",
+    "Continent Tail": "Landslide Tail",
+    "Tectonic Tail": "Landslide Tail",
+    "Crushing Continental Presence": "Sovereign Presence",
+    "Crushing Presence": "Sovereign Presence",
     "Continent Judgment Breath": "Judgment Breath"
    },
    "lrCleanse": true,
@@ -1050,7 +1052,7 @@
      },
      "tur": "süre"
     },
-    "Tectonic Tail": {
+    "Landslide Tail": {
      "splash": {
       "radiusFt": 15,
       "pushFt": 40,
@@ -1102,8 +1104,10 @@
    },
    "eskiAdlar": {
     "Continent-Shaper Claw": "Shaper Claw",
-    "Continent Tail": "Tectonic Tail",
-    "Crushing Continental Presence": "Crushing Presence",
+    "Continent Tail": "Landslide Tail",
+    "Tectonic Tail": "Landslide Tail",
+    "Crushing Continental Presence": "Sovereign Presence",
+    "Crushing Presence": "Sovereign Presence",
     "Continent Judgment Breath": "Judgment Breath"
    },
    "lrCleanse": true,

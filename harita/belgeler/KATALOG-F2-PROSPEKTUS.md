@@ -42,7 +42,7 @@ Sığmayanlar: `KATALOG-SIGMAYAN.md` "KATALOG-F2". Kararlar: `DECISIONS.md` "KAT
 
 - Ticari marka, D&D'ye özgü ad ve PDF'in esin kaynağı adları veriye, açıklamaya, test ve dosya adlarına girmez; eski "Continent Dragon",
   "Jewel Dragon" ve "Gem Dragon" adları kalktı. Tarama: `src/data/katalogF2.test.ts` `PROTECTED`.
-- Belgedeki yeniden adlandırmalar: Tectonic Tail, Judgment Breath, Continent Scale (Görev BOSS-ADLARI-DEX: Shaper Claw → Shaper Claw, Tectonic Tail → Tectonic Tail, Crushing Presence → Crushing Presence, Judgment Breath → Judgment Breath).
+- Belgedeki yeniden adlandırmalar: Landslide Tail, Judgment Breath, Continent Scale (Görev BOSS-ADLARI-DEX ve DEX-DUZELT: Continent-Shaper Claw → Shaper Claw, Continent Tail → Tectonic Tail → Landslide Tail, Crushing Continental Presence → Crushing Presence → Sovereign Presence, Continent Judgment Breath → Judgment Breath).
 - Belgedeki "Sapphire Resonance" → **Alpha Resonance** (taş adı yasak; kullanıcı onayı).
 - Mücevher açıklamalarında taş adı yok; hat adı ve rengi kullanılır (Alfa mavi, Omega kırmızı, Delta yeşil, Sigma altın, Gamma gümüş).
 - Adlar İngilizce (SD4), açıklamalar Türkçe.
@@ -97,7 +97,7 @@ hattın türü, CON, 20 ft yayılım, yarı hasar. DC'ler hattın nefes DC'si. E
 |---|---|
 | Mücevher (15) | yetenek puanları (evre tabanı Yavru 19/12/17/12/12/14, Genç 23/12/21/14/13/17, Yetişkin 27/14/25/16/15/21 + 1. baskın nitelik +4, 2. +2); DEX/WIS kurtarması (yeterlilik CR'den); Perception = WIS + 2 × yeterlilik, Stealth = DEX + yeterlilik; kendi nefes türüne bağışıklık; karanlık görüş 120 ft; Recharge 5–6, başarıda yarı hasar. Legendary Resistance yok (belge vermiyor). Boyut: 1×1 Medium, 2×2 Large, 3×3 Huge (7 altıgen) |
 | Captive Dragon | Bite/Claw erişimi 15 ft (Tail 25 ft belgeden); Crushing Presence alanı 60 ft |
-| Dragon of Hexonia | World-Breaker Bite / Shaper Claw erişimi 20 ft, Tectonic Tail 30 ft; Crushing Presence alanı 60 ft; Lightning Spear Rain "4 altıgen" → 10 ft küre, 120 ft menzil |
+| Dragon of Hexonia | World-Breaker Bite / Shaper Claw erişimi 20 ft, Landslide Tail 30 ft; Sovereign Presence alanı 60 ft; Lightning Spear Rain "4 altıgen" → 10 ft küre, 120 ft menzil |
 | Cosmic Phoenix | gaga/pençe erişimi 10 ft; Ember Wing Flap için DC 27 DEX kurtarma, yarı hasar |
 | Ember Egg | boyut Medium, CR 0, yetenek puanları, ateş/ışıltı bağışıklığı, durum bağışıklıkları |
 | Ocean-Nightmare | Abyssal Swallow menzili 30 ft (dokunaç erişimi); Storm Bolt / Tidal Surge efsanevi kurtarmaları yarı hasarsız |

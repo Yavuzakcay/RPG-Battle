@@ -62,6 +62,8 @@ export interface BossProfil {
  * başarıda hasar yok; `esya` verilirse yalnız o eşya bedendeyken (eşyanın `item:<kimlik>` etkisi).
  */
 export interface ZihinAtlama {
+  /** Görev MORA-GUC-ADI: gücün görünen adı (günlük, rozet; yalnız gösterim). */
+  ad?: { tr: string; en: string };
   dc: number;
   yetenek: Ability;
   tavan?: number;
@@ -75,7 +77,9 @@ function zihinHatalari(z: unknown, where: string): string[] {
   if (!z || typeof z !== 'object' || Array.isArray(z)) return [`${w}: nesne olmalı`];
   const x = z as Record<string, unknown>;
   const out: string[] = [];
-  for (const k of Object.keys(x)) if (!['dc', 'yetenek', 'tavan', 'bos'].includes(k)) out.push(`${w}: bilinmeyen alan "${k}"`);
+  for (const k of Object.keys(x)) if (!['ad', 'dc', 'yetenek', 'tavan', 'bos'].includes(k)) out.push(`${w}: bilinmeyen alan "${k}"`);
+  const ad = x.ad as Record<string, unknown> | undefined;
+  if (ad !== undefined && (!ad || typeof ad !== 'object' || typeof ad.tr !== 'string' || typeof ad.en !== 'string' || !ad.tr || !ad.en || Object.keys(ad).length !== 2)) out.push(`${w}.ad: { tr, en } dolu metin olmalı`);
   if (!dcOk(x.dc)) out.push(`${w}.dc: 1–30 tam sayı olmalı`);
   if (!ABILITIES.includes(x.yetenek as Ability)) out.push(`${w}.yetenek: ${ABILITIES.join(', ')} olmalı`);
   if (x.tavan !== undefined && !(Number.isInteger(x.tavan) && (x.tavan as number) >= 1 && (x.tavan as number) <= 50)) out.push(`${w}.tavan: 1–50 tam sayı olmalı`);

@@ -334,7 +334,7 @@
      "repeat": 2
     },
     {
-     "name": "Tectonic Tail",
+     "name": "Landslide Tail",
      "bonus": 25,
      "damage": "45 (5d12 + 13) Bludgeoning damage.",
      "damageDice": "5d12+13",
@@ -345,7 +345,7 @@
      "repeat": 1
     },
     {
-     "name": "Crushing Presence",
+     "name": "Sovereign Presence",
      "bonus": 0,
      "damage": "Wisdom Saving Throw: DC 32, each enemy in a 60-foot Emanation originating from the attacker. Failure: The target has the Paralyzed condition for 1 minute.",
      "save": {
@@ -395,7 +395,7 @@
      }
     }
    ],
-   "traits": "Uçma 200 ft. Legendary Resistance (6/Day), Continent Scale, Ten Seals Core, Out-of-Time Storm, Spell-Reflecting Crystal Shell, Size Shift. Multiattack: The dragon uses Crushing Presence, then makes one World-Breaker Bite, two Shaper Claw, and one Tectonic Tail attack.",
+   "traits": "Uçma 200 ft. Legendary Resistance (6/Day), Continent Scale, Ten Seals Core, Out-of-Time Storm, Spell-Reflecting Crystal Shell, Size Shift. Multiattack: The dragon uses Sovereign Presence, then makes one World-Breaker Bite, two Shaper Claw, and one Landslide Tail attack.",
    "immunities": [
     "acid",
     "cold",
@@ -422,9 +422,9 @@
     "Trait: Out-of-Time Storm (iki inisiyatif 30 ve 15; turda bir tepkisiz iptal)",
     "Trait: Spell-Reflecting Crystal Shell (büyü yansıtma)",
     "Trait: Size Shift (serbest eylemle boyut değiştirme)",
-    "Multiattack (kısmi): Crushing Presence ayrı eylem (alan 60 ft türetildi)",
+    "Multiattack (kısmi): Sovereign Presence ayrı eylem (alan 60 ft türetildi)",
     "Judgment Breath: ikinci hasar (20d10 radiant), atomlarına ayırma, gökten dikey sütun seçeneği",
-    "Shaper Claw: 1 tur AC −3; Tectonic Tail: 15 ft yarıçapta 40 ft savurma",
+    "Shaper Claw: 1 tur AC −3; Landslide Tail: 15 ft yarıçapta 40 ft savurma",
     "Seal That Strips Darkness (1/UD): anlatı eylemi",
     "Legendary Actions: Tectonic Shift yükseltme/çökertme; Ten Seals Burst Dispel ve dost iyileşmesi"
    ],
@@ -453,12 +453,12 @@
      ],
      "status": "uygulandı"
     },
-    "Tectonic Tail": {
+    "Landslide Tail": {
      "prone": {},
      "status": "kısmen",
      "unsupported": "savurma"
     },
-    "Crushing Presence": {
+    "Sovereign Presence": {
      "conditions": [
       {
        "condition": "Paralyzed",
@@ -471,8 +471,10 @@
    },
    "eskiAdlar": {
     "Continent-Shaper Claw": "Shaper Claw",
-    "Continent Tail": "Tectonic Tail",
-    "Crushing Continental Presence": "Crushing Presence",
+    "Continent Tail": "Landslide Tail",
+    "Tectonic Tail": "Landslide Tail",
+    "Crushing Continental Presence": "Sovereign Presence",
+    "Crushing Presence": "Sovereign Presence",
     "Continent Judgment Breath": "Judgment Breath"
    }
   },
@@ -531,7 +533,7 @@
      "repeat": 2
     },
     {
-     "name": "Tectonic Tail",
+     "name": "Landslide Tail",
      "bonus": 25,
      "damage": "45 (5d12 + 13) Bludgeoning damage.",
      "damageDice": "5d12+13",
@@ -542,7 +544,7 @@
      "repeat": 1
     },
     {
-     "name": "Crushing Presence",
+     "name": "Sovereign Presence",
      "bonus": 0,
      "damage": "Wisdom Saving Throw: DC 32, each enemy in a 60-foot Emanation originating from the attacker. Failure: The target has the Paralyzed condition for 1 minute.",
      "save": {
@@ -592,7 +594,7 @@
      }
     }
    ],
-   "traits": "Uçma 200 ft. Legendary Resistance (6/Day), Continent Scale, Ten Seals Core, Out-of-Time Storm, Spell-Reflecting Crystal Shell, Size Shift. Multiattack: The dragon uses Crushing Presence, then makes one World-Breaker Bite, two Shaper Claw, and one Tectonic Tail attack.",
+   "traits": "Uçma 200 ft. Legendary Resistance (6/Day), Continent Scale, Ten Seals Core, Out-of-Time Storm, Spell-Reflecting Crystal Shell, Size Shift. Multiattack: The dragon uses Sovereign Presence, then makes one World-Breaker Bite, two Shaper Claw, and one Landslide Tail attack.",
    "immunities": [
     "acid",
     "cold",
@@ -619,9 +621,9 @@
     "Trait: Out-of-Time Storm (iki inisiyatif 30 ve 15; turda bir tepkisiz iptal)",
     "Trait: Spell-Reflecting Crystal Shell (büyü yansıtma)",
     "Trait: Size Shift (serbest eylemle boyut değiştirme)",
-    "Multiattack (kısmi): Crushing Presence ayrı eylem (alan 60 ft türetildi)",
+    "Multiattack (kısmi): Sovereign Presence ayrı eylem (alan 60 ft türetildi)",
     "Judgment Breath: ikinci hasar (20d10 radiant), atomlarına ayırma, gökten dikey sütun seçeneği",
-    "Shaper Claw: 1 tur AC −3; Tectonic Tail: 15 ft yarıçapta 40 ft savurma",
+    "Shaper Claw: 1 tur AC −3; Landslide Tail: 15 ft yarıçapta 40 ft savurma",
     "Seal That Strips Darkness (1/UD): anlatı eylemi",
     "Legendary Actions: Tectonic Shift yükseltme/çökertme; Ten Seals Burst Dispel ve dost iyileşmesi"
    ],
@@ -650,12 +652,12 @@
      ],
      "status": "uygulandı"
     },
-    "Tectonic Tail": {
+    "Landslide Tail": {
      "prone": {},
      "status": "kısmen",
      "unsupported": "savurma"
     },
-    "Crushing Presence": {
+    "Sovereign Presence": {
      "conditions": [
       {
        "condition": "Paralyzed",
@@ -668,8 +670,10 @@
    },
    "eskiAdlar": {
     "Continent-Shaper Claw": "Shaper Claw",
-    "Continent Tail": "Tectonic Tail",
-    "Crushing Continental Presence": "Crushing Presence",
+    "Continent Tail": "Landslide Tail",
+    "Tectonic Tail": "Landslide Tail",
+    "Crushing Continental Presence": "Sovereign Presence",
+    "Crushing Presence": "Sovereign Presence",
     "Continent Judgment Breath": "Judgment Breath"
    }
   },
@@ -3536,7 +3540,7 @@
    },
    {
     "anahtar": "dragon-of-hexonia-a/action:crushing-continental-presence",
-    "ad": "Crushing Presence",
+    "ad": "Sovereign Presence",
     "tur": "action"
    },
    {
@@ -3551,7 +3555,7 @@
    },
    {
     "anahtar": "dragon-of-hexonia-a/action:continent-tail",
-    "ad": "Tectonic Tail",
+    "ad": "Landslide Tail",
     "tur": "action"
    },
    {
@@ -3618,7 +3622,7 @@
    },
    {
     "anahtar": "dragon-of-hexonia-b/action:crushing-continental-presence",
-    "ad": "Crushing Presence",
+    "ad": "Sovereign Presence",
     "tur": "action"
    },
    {
@@ -3633,7 +3637,7 @@
    },
    {
     "anahtar": "dragon-of-hexonia-b/action:continent-tail",
-    "ad": "Tectonic Tail",
+    "ad": "Landslide Tail",
     "tur": "action"
    },
    {

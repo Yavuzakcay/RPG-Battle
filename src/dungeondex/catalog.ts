@@ -73,8 +73,11 @@ export interface DexExtras {
   /** KATALOG-DEX-DENGE-HAZIRLIK: Mühür Ruhu kartı için efsanevi eylemler (`data/efsanevi.json` `monsters`) ve canavar yetenekleri. */
   legendary?: Record<string, { uses?: number; actions: KatAct[] }>;
   abilities?: Record<string, { abilities?: KatAct[] }>;
-  /** Görev BOSS-ADLARI-DEX: kâğıt bosslar (savaştaki canavar listesinde yok; yalnız Dungeondex). */
-  bosslar?: DexBoss[];
+  /**
+   * Görev BOSS-ADLARI-DEX: kâğıt bosslar (savaştaki canavar listesinde yok; yalnız Dungeondex). DEX-DUZELT: önce taslak (`DexBossStub`,
+   * motorsuz), savaş motoruyla türetilen değerler gelince tam kayıt (`DexBoss`).
+   */
+  bosslar?: Array<DexBoss | DexBossStub>;
 }
 
 /** Efsanevi eylem ya da canavar yeteneği (kartta gösterilen alanlar). */
@@ -97,6 +100,33 @@ export interface DexBoss {
   items: string[]; spells: string[]; lr: number; legendary?: { uses?: number; actions: KatAct[] };
   faz2?: { not?: { tr: string; en: string }; geciciCan?: string }; resist: string[]; immune: string[]; img?: string;
   ozet: { tr: string; en: string };
+}
+/** DEX-DUZELT: boss değerleri gelmeden önceki taslak (yalnız veri dosyalarından: ad, CR, portre, özet). */
+export interface DexBossStub { id: string; name: string; cr: string; img?: string; ozet: { tr: string; en: string }; pending: true }
+
+/**
+ * DEX-DUZELT: kâğıt bossların taslakları; savaş motoru yüklenmez (liste hemen açılır). Ad ve CR kâğıttan (kayıttaki `cr` profildekini
+ * ezer: `kayitSheet` kuralı), portre boss profilinin `gorsel` anahtarıyla `data/boss-gorsel.json`'dan (`bossGorsel` bölüm sırası, `ortak`).
+ */
+export async function loadDexBossStubs(): Promise<DexBossStub[]> {
+  const [list, kagit, gorsel] = await Promise.all([import('../../data/dungeondex-bosslar.json'), import('../../data/kagit-dusmanlar.json'), import('../../data/boss-gorsel.json')]);
+  type Kayit = { sheet: { name: string; bossProfili?: { cr?: string; gorsel?: string } }; cr?: string };
+  type Gorsel = { dosya?: string | null; ortak?: string };
+  const K = (kagit.default as unknown as { kagitlar: Record<string, Kayit> }).kagitlar;
+  const G = gorsel.default as unknown as Record<string, Record<string, Gorsel> | undefined>;
+  const pic = (key: string, depth = 0): string | undefined => {
+    for (const s of ['ana', 'gorseller', 'kadim', 'mucevher']) {
+      const e = G[s]?.[key];
+      if (e) return e.ortak && e.ortak !== key && depth < 1 ? pic(e.ortak, depth + 1) ?? e.dosya ?? undefined : e.dosya ?? undefined;
+    }
+    return undefined;
+  };
+  return (list.default as unknown as { bosslar: Array<{ kagit: string; ozet: { tr: string; en: string } }> }).bosslar.flatMap((b): DexBossStub[] => {
+    const k = K[b.kagit];
+    if (!k) return [];
+    const img = k.sheet.bossProfili?.gorsel ? pic(k.sheet.bossProfili.gorsel) : undefined;
+    return [{ id: b.kagit, name: k.sheet.name, cr: k.cr ?? k.sheet.bossProfili?.cr ?? '—', ...(img ? { img } : {}), ozet: b.ozet, pending: true }];
+  });
 }
 
 
@@ -130,8 +160,8 @@ export async function loadDexExtras(): Promise<Omit<DexExtras, 'mapNames'>> {
 /**
  * Görev BOSS-ADLARI-DEX: Dungeondex'teki kâğıt bosslar. Liste ve özet `data/dungeondex-bosslar.json`; değerler `data/kagit-dusmanlar.json`
  * kâğıdından savaştaki kâğıt düşmanla aynı yoldan (`sheetFoeCombatant`, boss profili dahil) türetilir, iki yerde ayrışmaz. Tembel;
- * kâğıt kurulamazsa (eksik içerik) o boss atlanır. Savaş motorunu yüklediği için `loadDexExtras`ten ayrı: Dungeondex ekranı ikisini birlikte
- * bekler (`DexExtras.bosslar`); yalnız katalog tablolarına bakan çağıranlar motoru yüklemez.
+ * kâğıt kurulamazsa (eksik içerik) o boss atlanır. Savaş motorunu yüklediği için `loadDexExtras`ten ayrı. DEX-DUZELT: Dungeondex ekranı
+ * listeyi taslaklarla (`loadDexBossStubs`) açar, bunu liste hazır olduktan sonra arka planda yükler.
  */
 export async function loadDexBosses(): Promise<DexBoss[]> {
   const [list, foe, stats, bp, lbl, itemName] = await Promise.all([import('../../data/dungeondex-bosslar.json'), import('../app/sheetFoe'), import('../rules/stats'),
@@ -232,6 +262,16 @@ function katFmt(condName: (id: string) => string, lang: Lang) {
  * Görev BOSS-ADLARI-DEX: kâğıt boss kartı (sınıf/seviye, tür, AC, HP, hız, yetenekler, Legendary Resistance, saldırılar, efsanevi
  * eylemler, Faz 2; eşyalar ve büyüler kendi kayıtlarına bağlı). Metin arayüz dilinde; özet TR/EN veride.
  */
+/** DEX-DUZELT: boss değerleri yüklenene dek kart: ad, CR, portre, özet ve kısa "yükleniyor" (süzgeç ve arama aynı çalışır). */
+function bossStubCard(b: DexBossStub): DexEntry {
+  const L = t().dex;
+  return {
+    cat: 'canavar', id: b.id, name: b.name, header: `CR ${b.cr}`, summary: { ui: L.boss.loading }, desc: { tr: b.ozet.tr, en: b.ozet.en },
+    facts: [], sections: [], links: [], tags: [L.boss.tag], f: { cr: crBand(b.cr), type: 'humanoid' },
+    sort: `${String(crNum(b.cr)).padStart(6, '0')}${b.name}`, ...(b.img ? { img: b.img } : {}),
+  };
+}
+
 function bossCard(b: DexBoss, condName: (id: string) => string, typeName: (type: string) => string, spellsByName: Map<string, Spell>): DexEntry {
   const { L, K, dmg, actName, actText } = katFmt(condName, getLang());
   const B = L.boss;
@@ -454,7 +494,7 @@ export function buildDex(x: DexExtras): Record<DexCat, DexEntry[]> {
     };
   });
   // Görev BOSS-ADLARI-DEX: kâğıt bosslar (Hex, Tarvok, Mora; yalnız Dungeondex, savaştaki canavar listesinde yok).
-  canavar.push(...(x.bosslar ?? []).map((b) => bossCard(b, condName, typeName, spellsByName)));
+  canavar.push(...(x.bosslar ?? []).map((b) => ('pending' in b ? bossStubCard(b) : bossCard(b, condName, typeName, spellsByName))));
 
   // Türler.
   const cel = celestial as unknown as { ad: { tr: string; en: string }; hikaye: { tr: string; en?: string }; ozellikler: Array<{ id: string; en: string; tr: string; metin: { tr: string; en?: string } }>;

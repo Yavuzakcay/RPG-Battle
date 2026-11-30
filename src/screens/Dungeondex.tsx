@@ -9,7 +9,7 @@ import { t, useLang, type Lang } from '../i18n';
 import { APP_NAME } from '../app/appName';
 import notice from '../../NOTICE?raw';
 import {
-  buildDex, dexFilters, dexSearch, loadDexExtras, loadDexBosses, shownText, dexVisibleCount, DEX_CATS, DEX_PAGE, DEX_SUBCLASS_EXPECTED, DEX_VISIBLE_FILTERS,
+  buildDex, dexFilters, dexSearch, loadDexExtras, loadDexBosses, loadDexBossStubs, shownText, dexVisibleCount, DEX_CATS, DEX_PAGE, DEX_SUBCLASS_EXPECTED, DEX_VISIBLE_FILTERS,
   type DexCat, type DexEntry, type DexExtras, type DexLink, type DexText,
 } from '../dungeondex/catalog';
 import { BookFrame, DexCover, PlateText, useCover } from '../dungeondex/book/Book';
@@ -55,10 +55,19 @@ export function Dungeondex(props: { onBack: () => void; /** Testler: hazır ek v
   useEffect(() => {
     if (extras) return;
     let live = true;
-    // Görev BOSS-ADLARI-DEX: kâğıt bosslar (Hex, Tarvok, Mora) savaş motoruyla türetilir; katalog tablolarıyla birlikte beklenir.
-    Promise.all([loadMonsters(), loadDexExtras(), loadDexBosses()]).then(([, x, bosslar]) => { if (live) setExtras({ ...x, bosslar }); }, () => { if (live) setError(true); });
+    // DEX-DUZELT: kâğıt bosslar (Hex, Tarvok, Mora) önce taslak (yalnız veri: ad, CR, portre, özet; motor yok), liste beklemez.
+    Promise.all([loadMonsters(), loadDexExtras(), loadDexBossStubs()]).then(([, x, bosslar]) => { if (live) setExtras({ ...x, bosslar }); }, () => { if (live) setError(true); });
     return () => { live = false; };
   }, [extras]);
+  // DEX-DUZELT: boss değerleri savaş motoruyla (`loadDexBosses`), liste hazır olduktan sonra arka planda; gelince taslakların yerine.
+  const listReady = extras !== null;
+  const bossPending = !!extras?.bosslar?.some((b) => 'pending' in b);
+  useEffect(() => {
+    if (!listReady || !bossPending) return;
+    let live = true;
+    void loadDexBosses().then((bosslar) => { if (live) setExtras((p) => (p ? { ...p, bosslar } : p)); }, () => {});
+    return () => { live = false; };
+  }, [listReady, bossPending]);
   // Canavar ortamları için harita adları (yalnız canavar kategorisi açılınca; gizli haritalar yok).
   const wantMaps = view.cat === 'canavar' && Object.keys(mapNames).length === 0 && !props.extras;
   useEffect(() => {
@@ -153,7 +162,7 @@ export function Dungeondex(props: { onBack: () => void; /** Testler: hazır ek v
     </main>
   );
   return (
-    <div className="menu-screen dex-screen ddk-screen">
+    <div className="menu-screen dex-screen ddk-screen" data-bosslar={extras ? (bossPending ? 'bekliyor' : 'hazir') : undefined}>
       {phase !== 'closed' && (
         <>
           <div className={`ddk-book${phase !== 'open' ? ' ddk-entering' : ''}`}>
@@ -217,7 +226,7 @@ function Vitrine(props: { entry: DexEntry | null }) {
   const rec = gal.dexRecord(e.cat, e.id);
   if (!rec || rec.kaynak === 'yedek') return <VitrineFallback entry={e} fb={rec ? gal.fallbackOf(rec) : undefined} />;
   const animated = spriteAnim && !reducedMotion();
-  return <div className="ddk-vitrin-vis" role="img" aria-label={e.name}><gal.Visual r={rec} animated={animated} /></div>;
+  return <div className="ddk-vitrin-vis" role="img" aria-label={e.name}><gal.Visual r={rec} animated={animated} fit /></div>;
 }
 
 /**

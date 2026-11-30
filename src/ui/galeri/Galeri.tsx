@@ -68,7 +68,8 @@ export function fallbackOf(r: GaleriRec): { glyph: string; label: { tr: string; 
   return { glyph: r.glif ?? y?.glif ?? '?', label: y ? { tr: y.tr, en: y.en } : null, glifAd };
 }
 
-export function Visual({ r, animated }: { r: GaleriRec; animated: boolean }) {
+/** `fit` (DEX-DUZELT): jeton figürü opak zarfına daralır (Dungeondex vitrini; galeri küçük karelerde tam jeton). */
+export function Visual({ r, animated, fit }: { r: GaleriRec; animated: boolean; fit?: boolean }) {
   const sp = spriteOf(r);
   if (sp && sp.frames > 1) {
     return (
@@ -77,7 +78,7 @@ export function Visual({ r, animated }: { r: GaleriRec; animated: boolean }) {
       </svg>
     );
   }
-  if (r.gorunum) return <CharacterFigure avatar={sheetAvatar(sheetOf(r.gorunum))} size={76} title={r.ad} />;
+  if (r.gorunum) return <CharacterFigure avatar={sheetAvatar(sheetOf(r.gorunum))} size={76} title={r.ad} fit={fit} />;
   if (r.kaynak !== 'yedek') return <img className="gal-img" src={`${BASE}${r.ref}`} alt="" loading="lazy" decoding="async" />;
   const y = E.yedekler[r.ref.slice(6)];
   return <span className="gal-glyph" style={r.nadirlikRengi ? { borderColor: r.nadirlikRengi, color: r.nadirlikRengi } : undefined} title={y ? (getLang() === 'en' ? y.en : y.tr) : undefined}>{r.glif ?? y?.glif ?? '?'}</span>;

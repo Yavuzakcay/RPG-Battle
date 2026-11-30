@@ -135,9 +135,9 @@ describe('KATALOG-F2: kadim yaratık kayıtları', () => {
       expect([...adlar].filter((a) => /Continent/.test(a)).length, m.id).toBeLessThanOrEqual(1);
     }
     expect(getMonster('dragon-of-hexonia-a').attacks.map((a) => a.name))
-      .toEqual(['World-Breaker Bite', 'Shaper Claw', 'Tectonic Tail', 'Crushing Presence', 'Judgment Breath']);
+      .toEqual(['World-Breaker Bite', 'Shaper Claw', 'Landslide Tail', 'Sovereign Presence', 'Judgment Breath']);
     // Kimlikler (açıklama anahtarları) eski adlarla aynı kaldı.
-    expect(feats['dragon-of-hexonia-a']!.find((f) => f.ad === 'Tectonic Tail')?.anahtar).toBe('dragon-of-hexonia-a/action:continent-tail');
+    expect(feats['dragon-of-hexonia-a']!.find((f) => f.ad === 'Landslide Tail')?.anahtar).toBe('dragon-of-hexonia-a/action:continent-tail');
   });
   it('belge sayıları: CR, AC, HP, boyut; mücevher nefesi ve hızlar; Faz 2 blokları; varyantlar', () => {
     expect(Object.keys(DOC).sort()).toEqual([...ids()].sort());

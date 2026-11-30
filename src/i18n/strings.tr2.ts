@@ -492,9 +492,9 @@ export const TR_EXTRA = {
     possessed: (host: string, by: string): string => `${by}, ${host} bedenini ele geçirdi: ${host} Incapacitated, beden ${by} yönetiminde.`,
     possessionEnded: (host: string, by: string, reason: string): string => `${by} ${host} bedeninden çıktı (${({ hp0: 'beden 0 HP', leave: 'bıraktı', dispel: 'Break Enchantment', gone: 'bağ koptu', gm: 'Game Master' } as Record<string, string>)[reason] ?? reason}); ${host} ona bu savaş boyunca bağışık.`,
     possessionResisted: (host: string, by: string): string => `${host} ${by} ele geçirmesine direndi; bu savaş boyunca bağışık.`,
-    mindJump: (by: string, target: string, ok: boolean): string => (ok ? `${by} ${target} zihnine atladı: ${target} onun yönetiminde, kendi dostlarına saldırır.` : `${target} ${by} zihin atlamasına direndi: zincir kesildi.`),
-    mindWindow: (by: string, host: string): string => `${by} ${host} zihninden devam ediyor (Attack eylemi ve hareket).`,
-    mindReturned: (by: string, host: string, reason: string): string => `${by} zihni bedenine döndü (${({ hp0: `${host} düştü`, gone: `${host} ayrıldı`, down: 'beden düştü', leave: 'konağı bıraktı' } as Record<string, string>)[reason] ?? reason}).`,
+    mindJump: (by: string, target: string, ok: boolean, power: string): string => (ok ? `${power}: ${by} ${target} zihnine atladı; ${target} onun yönetiminde, kendi dostlarına saldırır.` : `${power}: ${target} ${by} karşısında direndi, zincir kesildi.`),
+    mindWindow: (by: string, host: string, power: string): string => `${power}: ${by} ${host} zihninden devam ediyor (Attack eylemi ve hareket).`,
+    mindReturned: (by: string, host: string, reason: string, power: string): string => `${power}: ${by} zihni bedenine döndü (${({ hp0: `${host} düştü`, gone: `${host} ayrıldı`, down: 'beden düştü', leave: 'konağı bıraktı' } as Record<string, string>)[reason] ?? reason}).`,
     finishedRetreat: (party: boolean): string => (party ? 'Savaş bitti: düşmanlar haritadan ayrıldı.' : 'Savaş bitti: parti haritadan ayrıldı.'),
     finished: (party: boolean): string => (party ? 'Savaş bitti: parti kazandı.' : 'Savaş bitti: düşmanlar kazandı.'),
     gmWoke: (a: string) => `Game Master ejderhayı uyandırdı: ${a} uyandı.`,
@@ -673,7 +673,7 @@ export const TR_EXTRA = {
     },
     k65: { head: (spell: string): string => `${spell}: alanı boya`, count: (n: number, max: number): string => `${n}/${max} altıgen`,
       hint: 'Dokun: ekle/çıkar; her altıgen seçili alana bitişik olmalı', undo: 'Geri al', clear: 'Temizle', pathTail: 'Duvar yolu yalnızca sondan kısalır: son altıgene dokun.', wallPath: 'Yol', pathHint: 'Dokun: yol son altıgene bitişik uzar; son altıgene dokununca kısalır', panels: (hexes: number, max: number): string => `${Math.ceil(hexes / 2)}/${Math.round(max / 2)} panel · ${hexes}/${max} altıgen`, cageKind: (name: string, max: number): string => `${name} (en çok ${max})`, note: (n: number): string => `serbest alan, en çok ${n} altıgen` },
-    zihin: { empty: (host: string): string => `Boş beden: zihni ${host} içinde (yalnız isabetli saldırı hasar verir)`, host: (by: string): string => `Zihninde ${by} var: ${by} yönetiyor` },
+    zihin: { name: 'Zihin Bükücü', dodge: 'kaçınma', empty: (host: string, power: string): string => `Boş beden (${power}): zihni ${host} içinde; yalnız isabetli saldırı hasar verir`, host: (by: string, power: string): string => `${power}: zihninde ${by} var, ${by} yönetiyor` },
     k64: { possessed: (by: string): string => `Ele geçirilmiş: beden ${by} yönetiminde`, leave: 'Bedeni bırak', gmEnd: 'Ele geçirmeyi bitir',
       dormant: (by: string): string => `Ele geçirme bastırılmış (Hallow): ${by} bedeni yönetemiyor`,
       wardTitle: (who: string): string => `${who}: koruma alanı`,
@@ -984,7 +984,7 @@ export const TR_EXTRA = {
       teleport: (ft: number) => `${ft} ft ışınlanır.`, buff: (d: string) => `Kendine ${d} geçici can.`, pulled: (ft: number) => ` ${ft} ft çekilir.`,
     },
     /** Görev BOSS-ADLARI-DEX: Dungeondex'teki kâğıt bosslar (data/dungeondex-bosslar.json). */
-    boss: { tag: 'Ana boss', cls: 'Sınıf', species: 'Tür', lr: 'Legendary Resistance', lrN: (n: number) => `günde ${n}`, items: 'Eşyalar',
+    boss: { tag: 'Ana boss', loading: 'Değerler yükleniyor…', cls: 'Sınıf', species: 'Tür', lr: 'Legendary Resistance', lrN: (n: number) => `günde ${n}`, items: 'Eşyalar',
       attacks: 'Saldırılar', spells: (n: number) => `${n} büyü`, tempHp: (d: string) => `Geçici can: ${d}.` },
     /** Dungeondex prospektüsü (harita/belgeler/DUNGEONDEX-PROSPEKTUS.md): bölüm başlıkları ve veriden üretilen satırlar. */
     pro: {

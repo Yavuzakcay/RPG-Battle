@@ -204,18 +204,18 @@ function captiveDragon() {
 function dragonOfHexonia(variant) {
   const bite = melee('World-Breaker Bite', 25, '6d12+13', 'piercing', 20, 1, [{ dice: '6d10', type: 'force' }, { dice: '6d10', type: 'radiant' }]);
   const claw = melee('Shaper Claw', 25, '5d10+13', 'slashing', 20, 2, [{ dice: '4d10', type: 'force' }], 'The target takes a −3 penalty to AC for 1 round');
-  const tail = melee('Tectonic Tail', 25, '5d12+13', 'bludgeoning', 30, 1, [], 'Each creature within 15 feet of the target is flung 40 feet and has the Prone condition');
-  const presence = saveAttack('Crushing Presence', { ability: 'wis', dc: 32, area: { shape: 'emanation', sizeFt: 60, origin: 'self', targets: 'enemies' }, half: false, failText: 'the target has the Paralyzed condition for 1 minute' });
+  const tail = melee('Landslide Tail', 25, '5d12+13', 'bludgeoning', 30, 1, [], 'Each creature within 15 feet of the target is flung 40 feet and has the Prone condition');
+  const presence = saveAttack('Sovereign Presence', { ability: 'wis', dc: 32, area: { shape: 'emanation', sizeFt: 60, origin: 'self', targets: 'enemies' }, half: false, failText: 'the target has the Paralyzed condition for 1 minute' });
   const breath = saveAttack('Judgment Breath', { ability: 'con', dc: 32, dice: '30d10', type: 'force', extras: [{ dice: '20d10', type: 'radiant' }], recharge: 5,
     area: { shape: 'line', sizeFt: 300, widthFt: 30, origin: 'self', targets: 'enemies' }, failText: 'a foe reduced to 0 Hit Points is disintegrated; allies and cities take no damage' });
   return {
     id: `dragon-of-hexonia-${variant}`, name: 'Dragon of Hexonia', size: 'G', ac: 30, hp: 2500, speed: 80, fly: 200, swim: 100,
     abilities: { str: 36, dex: 18, con: 36, int: 30, wis: 32, cha: 34 }, saves: { str: 25, dex: 16, con: 25, int: 22, wis: 23, cha: 24 }, skills: { perception: 23 },
     cr: '40', multiattack: true, creatureType: 'dragon',
-    // Görev BOSS-ADLARI-DEX: eski saldırı adları → yeni (yarım kalmış kayıtlı savaştaki savaşçının ekleri; kimlikler/anahtarlar aynı).
-    eskiAdlar: { 'Continent-Shaper Claw': 'Shaper Claw', 'Continent Tail': 'Tectonic Tail', 'Crushing Continental Presence': 'Crushing Presence', 'Continent Judgment Breath': 'Judgment Breath' },
+    // Görev BOSS-ADLARI-DEX + DEX-DUZELT: eski saldırı adları (ilk ve ara adlar) → yeni (yarım kalmış kayıtlı savaştaki savaşçının ekleri; kimlikler/anahtarlar aynı).
+    eskiAdlar: { 'Continent-Shaper Claw': 'Shaper Claw', 'Continent Tail': 'Landslide Tail', 'Tectonic Tail': 'Landslide Tail', 'Crushing Continental Presence': 'Sovereign Presence', 'Crushing Presence': 'Sovereign Presence', 'Continent Judgment Breath': 'Judgment Breath' },
     attacks: [bite.atk, claw.atk, tail.atk, presence, breath],
-    traits: 'Uçma 200 ft. Legendary Resistance (6/Day), Continent Scale, Ten Seals Core, Out-of-Time Storm, Spell-Reflecting Crystal Shell, Size Shift. Multiattack: The dragon uses Crushing Presence, then makes one World-Breaker Bite, two Shaper Claw, and one Tectonic Tail attack.',
+    traits: 'Uçma 200 ft. Legendary Resistance (6/Day), Continent Scale, Ten Seals Core, Out-of-Time Storm, Spell-Reflecting Crystal Shell, Size Shift. Multiattack: The dragon uses Sovereign Presence, then makes one World-Breaker Bite, two Shaper Claw, and one Landslide Tail attack.',
     immunities: [...ALL10],
     unsupported: [
       'Yalnız dost (müttefik koruyucu): düşman listesinde ve simülasyonda yok',
@@ -231,14 +231,14 @@ function dragonOfHexonia(variant) {
       'Trait: Out-of-Time Storm (iki inisiyatif 30 ve 15; turda bir tepkisiz iptal)',
       'Trait: Spell-Reflecting Crystal Shell (büyü yansıtma)',
       'Trait: Size Shift (serbest eylemle boyut değiştirme)',
-      'Multiattack (kısmi): Crushing Presence ayrı eylem (alan 60 ft türetildi)',
+      'Multiattack (kısmi): Sovereign Presence ayrı eylem (alan 60 ft türetildi)',
       'Judgment Breath: ikinci hasar (20d10 radiant), atomlarına ayırma, gökten dikey sütun seçeneği',
-      'Shaper Claw: 1 tur AC −3; Tectonic Tail: 15 ft yarıçapta 40 ft savurma',
+      'Shaper Claw: 1 tur AC −3; Landslide Tail: 15 ft yarıçapta 40 ft savurma',
       'Seal That Strips Darkness (1/UD): anlatı eylemi',
       'Legendary Actions: Tectonic Shift yükseltme/çökertme; Ten Seals Burst Dispel ve dost iyileşmesi',
     ],
-    riders: { 'World-Breaker Bite': bite.ek, 'Shaper Claw': claw.ek, 'Tectonic Tail': { prone: {}, status: 'kısmen', unsupported: 'savurma' },
-      'Crushing Presence': { conditions: [{ condition: 'Paralyzed', owner: 'target', rounds: 10 }], status: 'uygulandı' } },
+    riders: { 'World-Breaker Bite': bite.ek, 'Shaper Claw': claw.ek, 'Landslide Tail': { prone: {}, status: 'kısmen', unsupported: 'savurma' },
+      'Sovereign Presence': { conditions: [{ condition: 'Paralyzed', owner: 'target', rounds: 10 }], status: 'uygulandı' } },
     dex: { type: 'dragon', alignment: 'Neutral Good', conditionImmunities: ['Blinded', 'Charmed', 'Deafened', 'Exhaustion', 'Frightened', 'Grappled', 'Paralyzed', 'Petrified', 'Poisoned', 'Prone', 'Restrained', 'Stunned', 'Unconscious'],
       yon: variant === 'a' ? 'sag' : 'sol', ...(variant === 'b' ? { gizli: true } : {}) },
     efsanevi: { uses: 5, srd: 'KATALOG-F2 (KATALOG-F2-OZELLIKLER.md §2): Efsanevi Eylem hakkı 5/tur; SRD 5.2.1: her eylem 1 hak (KATALOG-LA-SRD, puan bedeli kaldırıldı)', actions: [
@@ -253,11 +253,11 @@ function dragonOfHexonia(variant) {
       ['trait', 'Out-of-Time Storm', 'Turda iki kez oynar (inisiyatif 30 ve 15). Turda bir kez, tepki harcamadan kendisine gelen bir büyüyü ya da saldırıyı iptal eder.', 'It takes two turns each round (initiative 30 and 15). Once per round, without using a Reaction, it cancels a spell or attack aimed at it.'],
       ['trait', 'Spell-Reflecting Crystal Shell', 'Kendisini hedef alan bir büyüde kurtarma zarını geçerse büyü atıcısına geri seker.', 'When it succeeds on a saving throw against a spell that targets it, the spell rebounds to its caster.'],
       ['trait', 'Size Shift', 'Serbest eylemle (turda en çok 2 kez) boyunu istediği gibi büyütür ya da küçültür; boyutu sınırsızdır (dağ boyunu da aşar). Haritada en çok 19 altıgen kaplar: Tiny–Medium 1, Large 3, Huge 7, Gargantuan 19 altıgen. Küçükken dar geçitlere, binalara ve odalara sığar; büyükken erişimi ve kapsama alanı büyür. Hasarı ve saldırı bonusu değişmez.', 'As a free action (at most twice per round) it grows or shrinks to any size it wishes; its size is unlimited (it can tower over mountains). On the map it occupies at most 19 hexes: Tiny–Medium 1, Large 3, Huge 7, Gargantuan 19 hexes. Small, it fits through narrow passages and into buildings and rooms; large, its reach and coverage grow. Its damage and attack bonus don\'t change.'],
-      ['action', 'Multiattack', 'Crushing Presence kullanır; ardından bir World-Breaker Bite, iki Shaper Claw ve bir Tectonic Tail saldırısı yapar.', 'The dragon uses Crushing Presence, then makes one World-Breaker Bite, two Shaper Claw, and one Tectonic Tail attack.'],
-      ['action', 'Crushing Presence', 'Çevresindeki düşmanlar DC 32 WIS kurtarma zarı atar; kaybeden 1 dakika Paralyzed olur.', presence.damage, 'crushing-continental-presence'],
+      ['action', 'Multiattack', 'Sovereign Presence kullanır; ardından bir World-Breaker Bite, iki Shaper Claw ve bir Landslide Tail saldırısı yapar.', 'The dragon uses Sovereign Presence, then makes one World-Breaker Bite, two Shaper Claw, and one Landslide Tail attack.'],
+      ['action', 'Sovereign Presence', 'Çevresindeki düşmanlar DC 32 WIS kurtarma zarı atar; kaybeden 1 dakika Paralyzed olur.', presence.damage, 'crushing-continental-presence'],
       ['action', 'World-Breaker Bite', trMelee(25, 20, '6d12+13', 'piercing', [{ dice: '6d10', type: 'force' }, { dice: '6d10', type: 'radiant' }]), enMelee(bite.atk)],
       ['action', 'Shaper Claw', trMelee(25, 20, '5d10+13', 'slashing', [{ dice: '4d10', type: 'force' }], '; hedefin AC\'si 1 tur 3 düşer'), `${enMelee(claw.atk).replace(/\.$/, '')}, and the target takes a −3 penalty to AC for 1 round.`, 'continent-shaper-claw'],
-      ['action', 'Tectonic Tail', trMelee(25, 30, '5d12+13', 'bludgeoning', [], '; hedefin 15 ft yarıçapındaki herkes 40 ft savrulur ve Prone olur'), `${enMelee(tail.atk).replace(/\.$/, '')}. Each creature within 15 feet of the target is flung 40 feet and has the Prone condition.`, 'continent-tail'],
+      ['action', 'Landslide Tail', trMelee(25, 30, '5d12+13', 'bludgeoning', [], '; hedefin 15 ft yarıçapındaki herkes 40 ft savrulur ve Prone olur'), `${enMelee(tail.atk).replace(/\.$/, '')}. Each creature within 15 feet of the target is flung 40 feet and has the Prone condition.`, 'continent-tail'],
       ['action', 'Judgment Breath (Recharge 5–6)', '300 ft uzunluğunda, 30 ft genişliğinde hatta (ya da gökten 60 ft yarıçaplı dikey sütunda) kozmik ışık ateşler. Alandaki düşmanlar DC 32 CON kurtarma zarı atar; kaybeden 30d10 kuvvet ve 20d10 ışıltı hasarı alır, başaran yarısını. 0 HP\'ye inen düşman atomlarına ayrılır. Dost birimlere ve şehirlere hiç zarar vermez.', breath.damage, 'continent-judgment-breath'],
       ['action', 'Seal That Strips Darkness (1/Long Rest)', '300 ft içindeki bir eserin ya da hedefin bütün lanetlerini siler. Hex zırhını parçalar, kılıcı Devrim Simgesi\'ne çevirir ve partiye Koruyucu Ejderha Mührü verir.', 'It removes every curse from an artifact or target within 300 feet. It shatters Hex\'s armor, turns the sword into the Symbol of Revolution, and grants the party the Guardian Dragon Seal.'],
       ['legendary', 'Tectonic Shift', '60 ft\'lik bir alanı 30 ft yükseltir ya da çökertir; alandakiler Prone olur.', 'It raises or sinks a 60-foot area by 30 feet; creatures there have the Prone condition.'],
@@ -653,9 +653,17 @@ const gp = P('data/dungeondex-gorsel-esleme.json');
 let g = fs.readFileSync(gp, 'utf8');
 const gs = g.indexOf('\n  "canavar": {');
 const ge = g.indexOf('\n  }', gs + 5);
-const block = g.slice(gs, ge).split('\n').filter((l) => { const m = /^ {4}"([^"]+)":/.exec(l); return !(m && ours(m[1])); }).join('\n').replace(/,\s*$/, '');
+// DEX-DUZELT: satırlar eski yerine yazılır (yoksa bloğun sonuna); `npm run dd-gorsel` sonrasındaki satırlar (kâğıt bosslar) yer değiştirmez.
+const isOurs = (l) => { const m = /^ {4}"([^"]+)":/.exec(l); return !!(m && ours(m[1])); };
+const lines0 = g.slice(gs, ge).split('\n');
+const at = lines0.findIndex(isOurs);
+const rest = lines0.filter((l) => !isOurs(l)).map((l) => l.replace(/,\s*$/, ''));
 const grows = visible.map((d) => `    ${JSON.stringify(d.id)}: ${JSON.stringify(d.avatar ? { kaynak: 'jeton', ref: d.avatar, durum: 'var', ad: d.name } : { kaynak: 'yedek', ref: 'yedek:nesne', durum: 'yedek', ad: d.name })}`);
-g = `${g.slice(0, gs)}${block},\n${grows.join(',\n')}${g.slice(ge)}`;
+const pos = at < 0 ? rest.length : at - lines0.slice(0, at).filter(isOurs).length;
+const merged = [...rest.slice(0, pos), ...grows, ...rest.slice(pos)];
+// İlk satır blok başlığı (`"canavar": {`); kayıt satırları virgülle, sonuncusu virgülsüz.
+const crows = merged.slice(1);
+g = `${g.slice(0, gs)}${[merged[0], ...crows.map((l, i) => (i < crows.length - 1 && /^ {4}"/.test(l) ? `${l},` : l))].join('\n')}${g.slice(ge)}`;
 JSON.parse(g);
 fs.writeFileSync(gp, g);
 

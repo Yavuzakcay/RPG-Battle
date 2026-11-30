@@ -2,6 +2,28 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: MORA-DENGE (a) (2026-11-30, kural sürümü 116) — yapay zekâ bedenine dönüş; yalnız YZ kararı
+
+Aynı kurulum (`npx vite-node src/sim/zihinOlcum.ts -- 100 --seviye <15|16|17>`; Çöl, eşliksiz Mora, Normal, standart parti, tohum 1–100).
+Değişiklik yalnız YZ (`data/yapay-zeka.json` `zihin.zincirBitinceDon`, `bedenDegerCarpani`): zincir kesilince zihin bedenine döner; turun
+başında bedenin turu konağın saldırısından değerliyse önce döner. Zincir DC 16, kaçınma DC 14, Mora DEX 13 (AC 16) aynı; DC/DEX/HP ve
+eşlikçi denemeleri bu görevde yapılmadı (kullanıcı güncellemesi: MORA-CUBBE-VE-DENGE görevine kaldı).
+
+| Deneme | Parti sv. | Parti kazanımı | Ort. tur | Ort. zincir (en uzun) | Atlama denemesi / savaş | Konaktan dostlara hasar / tur | Boş bedene isabet | Dönüş / savaş |
+|---|---|---|---|---|---|---|---|---|
+| ZIHIN-ATLAMA-2 (önce) | 15 | %97 | 5,1 | 0,60 (9) | 7,0 | 6,7 | 160/252 | 1,20 |
+| ZIHIN-ATLAMA-2 (önce) | 16 | %96 | 5,0 | 0,59 (7) | 6,7 | 5,9 | 178/275 | 1,16 |
+| ZIHIN-ATLAMA-2 (önce) | 17 | %97 | 3,1 | 0,37 (4) | 3,2 | 4,0 | 103/147 | 0,54 |
+| (a) YZ dönüşü | 15 | **%99** | 3,5 | 0,54 (5) | 4,3 | 3,9 | 0/0 | 0,87 |
+| (a) YZ dönüşü | 16 | **%99** | 3,4 | 0,59 (7) | 4,2 | 4,0 | 0/0 | 0,92 |
+| (a) YZ dönüşü | 17 | **%100** | 2,4 | 0,37 (4) | 2,3 | 2,0 | 0/0 | 0,39 |
+
+Hedef Normal (15 ≈ %65, 16 ≈ %55, 17 ≈ %45) ile kolaylık (%70–85) çok dışında; (a) Mora'yı **zorlaştırmadı, biraz kolaylaştırdı**:
+zincir bitince dönen Mora'nın bedeni yeniden her hasara açık (boş bedene saldırı 0: beden hiç boş kalmıyor), savaş 1,5 tur kısaldı,
+konaktan dostlara hasar yarıya indi. Bedenin büyü turu ve efsanevi eylemleri dönüşle geri geliyor ama partinin hasarını telafi etmiyor.
+**Öneri (onay bekler; uygulanmadı):** `zincirBitinceDon` kapatılırsa ZIHIN-ATLAMA-2 davranışına döner (yalnız veri). Asıl açık savunma:
+Mora'nın bedeni 2–3 turda düşüyor; MORA-CUBBE-VE-DENGE görevinde cübbe, açılış hamlesi ve eşliksiz dengeyle ölçülmeli.
+
 ## Not: ZIHIN-ATLAMA-2 (2026-11-30, kural sürümü 116) — Mora zihin atlama, Anka yok (yalnız ölçüm, ayar yok)
 
 `npx vite-node src/sim/zihinOlcum.ts -- 100 --seviye <15|16|17> [--kural-surumu 115]` (`data/sim-boss.json` `mora` satırı: Çöl gündüz,

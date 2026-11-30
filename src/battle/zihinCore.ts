@@ -20,6 +20,14 @@ export const zihinHitEnd = (prev: string | null): void => { hitTarget = prev; };
 export const zihinHitReset = (): void => { hitTarget = null; };
 export const zihinHitTarget = (): string | null => hitTarget;
 
+/**
+ * Görev MORA-GUC-ADI: gücün görünen adı profilden (`zihinAtlama.ad` TR/EN); yoksa undefined (arayüz kendi varsayılan metnini yazar).
+ * Kimlikler, olay ve komut adları (`mind_jump`, `mind_return`) ve save etiketi `MIND_SAVE_LABEL` değişmez; yalnız gösterim.
+ */
+export function mindPowerName(state: Pick<BattleState, 'combatants'>, jumperId: string | undefined, lang: 'tr' | 'en'): string | undefined {
+  return jumperId ? state.combatants[jumperId]?.bossProfil?.zihinAtlama?.ad?.[lang] : undefined;
+}
+
 /** Boş beden mi (zihni başka bir yaratığın içinde)? */
 export const isEmptyBody = (c: Pick<Combatant, 'zihin'> | undefined): boolean => !!c?.zihin?.konak;
 

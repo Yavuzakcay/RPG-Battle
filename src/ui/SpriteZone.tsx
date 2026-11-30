@@ -4,9 +4,9 @@
  * Maskeler alanlar değişince bir kez tuvale çizilir (bitmap); K15C'deki her tıkta yeniden hesaplanan bulanık maske yok.
  * Animasyon yalnızca CSS (görsel; motor, replay, kayıt yok).
  */
-import { useId, useMemo, type CSSProperties } from 'react';
+import { useId, useMemo, useState, type CSSProperties } from 'react';
 import { neighbors, type Offset } from '../rules/hex';
-import { SURFACE_ANIM, SURFACE_BLEND, SURFACE_GAS, SURFACE_MARK, gasPieceOf, overlayIndexOf, priorityOf, surfaceOwners, transitionStrip, type Ayna, type SurfaceTexture, type ZoneLook, type ZonePatch } from './sprites';
+import { SURFACE_ANIM, SURFACE_BLEND, SURFACE_GAS, SURFACE_MARK, gasMotionOf, gasPieceOf, type GasMotion, overlayIndexOf, priorityOf, surfaceOwners, transitionStrip, type Ayna, type SurfaceTexture, type ZoneLook, type ZonePatch } from './sprites';
 import { blendOpts, blendRaster, featherRaster, groundEdges, hexEdges, type MaskRaster, type Pt } from './surfaceMask';
 
 /**
@@ -300,6 +300,40 @@ function gasPiecePlan(kind: string, tex: SurfaceTexture | null, hexes: readonly 
   return out;
 }
 
+type Box = { x: number; y: number; w: number; h: number };
+/**
+ * Görev GAZ-DALGA: gaz dokusunu taşıyan dikdörtgen ve yavaş hareketi (CSS transform, `src/styles.css` `gaz-*`). Dikdörtgen gazın
+ * bütün kutusunu hareket payı kadar taşar (kaydıkça kenarda boşluk kalmaz); maskeler üstteki gruplarda sabit, hareket altıgenin
+ * içinde kalır. Gazın bütün parçaları aynı dikdörtgeni, aynı dönüşümü ve aynı fazı görür (faz sayfa saatinden: takılma anına
+ * bakmaz; `clock` katmanın çizim saati), parça sınırında desenler birlikte kayar. Adımlı (`TICK_MS`; anahtar kare aralığı başına
+ * tık sayısı kadar adım). Buhar (`yuksel`): desen `yukselSn`'de bir karo boyu yukarı kayar (dikişsiz doku: devir sonu başıyla
+ * aynı), dış katman yana kıvrılır. `animate` kapalıyken tek sabit kare (dinlenme konumu).
+ */
+function GasTex({ fill, box, motion, tileHex, hexW, animate, clock }: { fill: string; box: Box; motion: GasMotion | null; tileHex: number; hexW: number; animate: boolean; clock: number }) {
+  const period = (motion?.sureSn ?? 0) * 1000;
+  const rise = motion?.tip === 'yuksel' ? (motion.yukselSn ?? 0) * 1000 : 0;
+  // Faz takılma anında bir kez: katmanın çizim saati (aynı çizimdeki bütün parçalar birebir aynı); sonradan eklenen parça da
+  // o anki saatle aynı devre oturur (CSS başlangıcı ≈ çizim anı).
+  const [phase] = useState(() => ({ p: period > 0 ? clock % period : 0, r: rise > 0 ? clock % rise : 0 }));
+  const gx = (motion?.genlik[0] ?? 0) * hexW, gy = (motion?.genlik[1] ?? 0) * hexW, tile = tileHex * hexW;
+  const px = gx + 2, top = gy + 2, bottom = (rise > 0 ? tile : gy) + 2;
+  const rect = (cls?: string, style?: CSSProperties) => (
+    <rect x={box.x - px} y={box.y - top} width={box.w + 2 * px} height={box.h + top + bottom} fill={fill} className={cls} style={style} />
+  );
+  if (!animate || !motion || period <= 0) return rect();
+  const steps = (ms: number) => `steps(${Math.max(1, Math.round(ms / TICK_MS))})`;
+  // Gidip gelen hareket: süre yarım devir, yön alternate (tam devir = sureSn).
+  const swing: CSSProperties = {
+    ['--gx' as string]: `${gx.toFixed(2)}px`, ['--gy' as string]: `${gy.toFixed(2)}px`, ['--go' as string]: motion.opaklik ?? 1,
+    animationDuration: `${period / 2}ms`, animationTimingFunction: steps(period / 2), animationDelay: `${-phase.p}ms`,
+  };
+  if (motion.tip === 'yuksel') {
+    const up: CSSProperties = { ['--gt' as string]: `${tile.toFixed(2)}px`, animationDuration: `${rise}ms`, animationTimingFunction: steps(rise), animationDelay: `${-phase.r}ms` };
+    return <g className="gaz-hareket gaz-salin" style={swing}>{rise > 0 ? rect('gaz-hareket gaz-yuksel', up) : rect()}</g>;
+  }
+  return rect(`gaz-hareket gaz-${motion.tip}`, swing);
+}
+
 const stripId = (name: string) => name.replace(/[^a-zA-Z0-9]/g, '');
 /**
  * Görev YUZEY-HEX-2: dikey geçiş şeridi deseni (kenar boyunca `seritOran` periyotla döşenir; desen döndürülmüş şerit öğesinin
@@ -394,6 +428,8 @@ function MarkTiles({ uid, kind, hexes, look, hexW, base, hexPoints, hexCenter, a
  */
 export function SurfaceLayer({ items, visible, animate, hexW, base, hexPoints, hexCenter }: LayerProps) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
+  // GAZ-DALGA: gaz hareketinin faz saati (bu çizimin anı; yalnız yeni takılan dokular okur).
+  const clock = typeof performance === 'undefined' ? 0 : performance.now();
   const sig = items.map((it) => `${it.id}:${it.look.kind}:${it.hexes.map(keyOf).join(';')}`).join('|');
   const plan = useMemo(() => {
     const geo = { hexPoints, hexCenter, hexW };
@@ -459,7 +495,7 @@ export function SurfaceLayer({ items, visible, animate, hexW, base, hexPoints, h
       const mask = imgs.length && imgs.every(Boolean) ? (imgs as MaskImg[]) : null;
       const edgeHex = new Set(outer.map((x) => keyOf(x.own)));
       const reach = mask ? [...g.hexes, ...outer.flatMap((x) => (x.nb ? [x.nb] : []))] : g.hexes;
-      return { kind: k, ...g, mask, edgeHex, box: mask ? boxOf(reach, hexPoints) : null, fillD: hexUnionPath(reach, hexPoints), pieces: gasPiecePlan(k, g.look.texture, g.hexes, g.keys, geo, bo.scale / 2) };
+      return { kind: k, ...g, mask, edgeHex, box: mask ? boxOf(reach, hexPoints) : null, tbox: boxOf(reach, hexPoints), fillD: hexUnionPath(reach, hexPoints), pieces: gasPiecePlan(k, g.look.texture, g.hexes, g.keys, geo, bo.scale / 2) };
     });
     const marks = [...group(byLayer('isaret'))].map(([k, g]) => ({ kind: k, ...g }));
     const allGround = hexUnionPath(groundOut.flatMap((g) => g.hexes), hexPoints);
@@ -566,13 +602,15 @@ export function SurfaceLayer({ items, visible, animate, hexW, base, hexPoints, h
                         {pieces.map((p) => {
                           const pid = `${uid}-gq-${g.kind}-${p.j}`;
                           const fill = `url(#${uid}-gp-${g.kind}-q${p.j})`;
-                          if (p.plain) return <path key={p.j} d={p.fillD} fill={fill} data-piece={p.j} />;
+                          // GAZ-DALGA: desen gazın ortak dikdörtgeninde kayar; parça maskesi (ya da gazın maskesi) sabit.
+                          const tex = <GasTex fill={fill} box={g.tbox} motion={gasMotionOf(g.kind)} tileHex={g.look.texture?.tileHex ?? 1} hexW={hexW} animate={animate} clock={clock} />;
+                          if (p.plain) return <g key={p.j} data-piece={p.j}>{tex}</g>;
                           return (
                             <g key={p.j} data-piece={p.j} mask={p.mask ? `url(#${pid})` : undefined} clipPath={p.mask ? undefined : `url(#${pid})`}>
                               {p.mask
                                 ? <mask id={pid} maskUnits="userSpaceOnUse" x={p.box.x} y={p.box.y} width={p.box.w} height={p.box.h}>{p.mask.map((m, i) => <image key={i} href={m.url} x={m.x} y={m.y} width={m.w} height={m.h} preserveAspectRatio="none" />)}</mask>
                                 : <clipPath id={pid}><path d={p.clipD} /></clipPath>}
-                              <path d={p.mask ? p.fillD : p.clipD} fill={fill} />
+                              {tex}
                             </g>
                           );
                         })}

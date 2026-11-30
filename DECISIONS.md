@@ -36,6 +36,116 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   açık "Yuva yok" satırı görünmez. Taş takılıysa ya da 2+ seviyede yuvalı eşya varsa açık (`builder/Sockets.tsx`; test
   `src/screens/arayuzSade9.test.tsx`).
 - R1 (Serüven kampı paneli) ertelendi: Serüven ayrı proje, ana menüde gizli (`seruvenMenuEnabled`).
+## MORA-DENGE (a): yapay zekâ zincir bitince ve turun başında bedenine döner (2026-11-30; yalnız YZ kararı, kural sürümü 116 ve kayıt sürümü 31 aynı)
+
+- **Kapsam (kullanıcı güncellemesi):** yalnız (a). Zincir DC (16), kaçınma DC (14), Mora DEX (13, AC 16), HP/saldırı ve eşlikçili ölçüm
+  yapılmadı; MORA-CUBBE-VE-DENGE görevine kaldı. Hiçbiri yapılıp geri alınmadı.
+- **Davranış (`ai.ts` `mindAiStep`, `data/yapay-zeka.json` `zihin`):** `zincirBitinceDon` (açık): zincir kesilince (save tuttu, tavan doldu,
+  hedef yok) zihin hep bedenine döner (büyü, efsanevi eylem ve tepki bedende). `bedenDegerCarpani` (1): Mora'nın turunun başında zihni
+  konaktaysa, bedenin en iyi aday puanı (`scoredCandidates`, dönülmüş durumda) konağın en iyi saldırısının beklenen hasarından büyükse
+  önce döner, büyü turunu bedeninden oynar; turu biterken zincir yeniden başlar.
+- **Ölçüm (DENGE.md "MORA-DENGE (a)"):** parti kazanımı 15/16/17'de %99/%99/%100 (önce %97/%96/%97); Mora zorlaşmadı, beden boş
+  kalmadığı için savaş kısaldı. Değişiklik veride geri alınabilir (`zincirBitinceDon: false`); kullanıcı kararı bekliyor.
+
+## MORA-DENGE-VE-AD (3. iş): boss jetonu altıgene sığar (2026-11-30; yalnız görünüm, mekanik, kural ve kayıt sürümü aynı)
+
+- **Neden:** üç ana boss görseli (`data/boss-gorsel.json` `ana`) kırpılmış (figür kenara dek, saydam pay yok; Mora 377×512), savaş jetonu ise
+  kare kutuya `slice` ile çizilir: figür kutuyu doldurup üstten/alttan kesiliyor, karakter jetonlarından (256 px, saydam paylı) büyük
+  görünüyor, can çubuğu ayağa değiyor, rozet sırası kafaya biniyordu.
+- **Kural (veride):** `data/token-sizes.json` `bossFigur`: figür jeton kutusunun `ust` 0,074 … `alt` 0,969 aralığında (karakter
+  jetonlarında ölçülen ortanca üst/alt kenar; alt = ayak çizgisi), `meet` ile oran korunur (`oran` = en/boy, `boss-gorsel.json` `boyut`'tan;
+  test eşler), yatayda ortalı. Boyut sınıfının ölçeği (`scale`) aynen: aynı boy sınıfındaki karakterle aynı kutu.
+- **Rozetler:** kırpılmış boss figüründe rozet sırası figürün sol kenarından `rozetBosluk` payla başlar (`MapBattle.tsx` `badgeX`); diğer
+  jetonlarda eskisi gibi. 👤/🧠 öncelik sırası aynı (`efekt-baglama.json` `rozet`).
+- **Kapsam:** yalnız savaş jetonu (`AvatarCircle` `figure`, `TokenFigure` `figure`; yalnız MapBattle verir). Dungeondex portresi,
+  kurulum ve diğer ekranlar değişmedi. Mühür Ruhu/kadim/mücevher görselleri listede yok (kendi `olcek`leriyle eskisi gibi).
+- **Kontrol:** masaüstü 1280×640 ve telefon dikey 390×844 (DOM ölçüsü: figür altıgende, can çubuğu figürün altında, rozetlerin sağ kenarı
+  figürün solunda); multiHex açıkken boss'lar Medium (ölçek değişmez). Önce/sonra `docs/zihin-atlama/boss-jeton-once-sonra.png` (Mora;
+  Tarvok ve Hex aynı veri yolu, görsel olarak ayrıca bakılmadı).
+
+## GAZ-DALGA: gaz dokularına yavaş hareket (2026-11-30; yalnız görünüm, kural/kayıt sürümü aynı)
+
+- **Yöntem:** yalnız desenin çizildiği dikdörtgen kayar (CSS transform, `src/styles.css` `gaz-*` @keyframes; `SpriteZone.tsx`
+  `GasTex`); parça maskeleri, bulutun yumuşak taban maskesi ve altıgen sınırları sabit, hareket altıgenin içinde kalır. Doku,
+  kesim, eşleme ve mekanik aynı; duman bağlanmadı.
+- **Dikiş yok:** bir gazın bütün parçaları aynı dikdörtgeni, aynı dönüşümü ve aynı fazı görür (faz katmanın çizim saatinden
+  `clock % devir`: aynı çizimdeki parçalar birebir aynı, sonradan eklenen parça da aynı devre oturur). Parça sınırında iki desen
+  birlikte kayar, çapraz sönüm aynı kalır. Dikdörtgen hareket payı kadar taşar: kenarda boşluk açılmaz. Tarayıcıda 29 hareketli
+  öğenin hepsi kayıyor, gaz başına dönüşüm tek değer; büyütülmüş görüntü `docs/yuzey-hex/gaz-dalga-yakin.jpg`.
+- **Hareketler (`data/gaz-doku.json` `hareket`, genlik altıgen eninin katı):** buhar `yuksel`: desen `yukselSn` (40 sn) içinde
+  bir karo boyu kesintisiz yukarı kayar (doku dikişsiz: devir sonu başıyla aynı, sıçrama yok), bulutun üst kenarındaki yumuşak
+  maskede söner; dış grup 7 sn devirle 0,06 yana kıvrılır. Sis `surukle`: 20 sn devirle 0,2 yatay gidip gelir (0,025 dikey).
+  Zehir `kabar`: 5,5 sn devirle 0,07 yükselip alçalır, yükselirken opaklık 0,86'ya iner.
+- **İlk deneme bırakıldı:** buharda iki yarı opak katmanın yarım devir arayla yükselip sönmesi; ortadaki fazda bulut belirgin
+  soluyor ve çift görüntü bırakıyordu. Karo boyu kesintisiz kayma bunu gerektirmiyor.
+- **Başarım:** canvas ya da JS döngüsü yok; adımlı CSS animasyonu (`steps`, ortak 1/6 sn tık `TICK_MS`), tık başına yeniden
+  çizim. Efekt animasyonu kapalı ya da hareketi azalt açık (`animate` yanlış): hareket sınıfı yok, tek sabit kare (dinlenme
+  konumu). Sekme gizliyken `.sprites-paused` duraklatır; `prefers-reduced-motion` CSS'te de kapatır.
+- **Doğrulama:** typecheck, ilgili testler (`sprites`, `gazDoku`, `yuzeyGorunum`: 31), build (`vite build` geçici klasöre: `dist/`
+  başka oturumun `npm run preview`'u tarafından kilitliydi; ana parça 472,95 kB / 500). check:harita ve check:ses çalıştırılmadı
+  (kullanıcı kararı 2026-11-30: gün sonu tam test turuna).
+
+## SES-EGRI-HATA: ses motorunda AudioParam eğri çakışması (2026-11-30; yalnız ses motoru, kural/kayıt sürümü aynı)
+
+- **Belirti:** `check:harita` ara sıra (farklı haritalarda, yeniden denemede geçen) sayfa hatası: `NotSupportedError:
+  setValueCurveAtTime(..., 4.0293, 1.5) overlaps setValueAtTime(0, 4.032)`. İki zamanın farkı tam bir render kuantumu (128/48000 sn).
+- **Neden:** `Looper` kurucusundaki `out.gain.value = 0`. Chrome bu atamayı `currentTime`'dan bir kuantum sonraya `setValueAtTime`
+  olayı olarak yazıyor; hemen ardından `start()` şimdiden başlayan açılış eğrisini (`setValueCurveAtTime`, 1,5/6 sn) kuruyor, eğrinin
+  aralığında başka olay olduğu için hata (döngü yüklemesinin `then`'inde: yakalanmamış söz reddi). İkinci olası yol: açılış eğrisi
+  sürerken kısma (`stop`/`stopEffect`: `cancelScheduledValues` sürmekte olan eğriyi silmez, ardından `setValueAtTime` çakışır;
+  hızlı sahne geçişi, savaş sonu kısması). Döngünün ardışık giriş/çıkış eğrileri de kayan nokta yuvarlamasıyla çakışabilirdi.
+- **Düzeltme (`src/ui/audio/automation.ts`, tek yol):** `curveAt` (eğri), `rampTo` (doğrusal geçiş), `setAt` (atama): önce başlangıç
+  anından sonrası temizlenir (`cancelAndHoldAtTime` varsa: sürmekte olan eğri o anki değerinde tutulur; yoksa
+  `cancelScheduledValues`), geçersiz süre/zaman (0, negatif, NaN, sonsuz) korunur, hata fırlatılmaz: eğri kurulamazsa doğrusal
+  geçiş, o da olmazsa yeni değer doğrudan atanır. `engine.ts`'te bütün doğrudan otomasyon çağrıları bunlara geçti; kurucudaki
+  `value = 0` kalktı (kaynaklar yalnız `start()`'ta başlar, açılış eğrisi 0'dan başlar); döngü kopyasının çıkış eğrisi girişin
+  bitişinden önce başlamaz ve girişi silmez (`clear` kapalı). Kanal kazançlarının `setTargetAtTime`'ı aynı (bu düğümlerde eğri yok).
+- **Test (`src/ui/audio/sesEgri.test.ts`):** sahte AudioParam Web Audio çakışma kurallarını katı uygular ve Chrome gibi `value =`
+  atamasını bir kuantum sonraya yazar. Eski dizi hatayı tekrarlar; yardımcılar ve motor, kuantum arayla menü → savaş → savaş sonu
+  kısması → savaş → menü geçişlerinde (3 tur), ezgi açılırken kısıldığında ve 20 sn döngü yeniden zamanlamasında hatasız. Aynı motor
+  testi eski `engine.ts` ile 30 çakışma hatası veriyor (ilki check:harita'dakiyle aynı biçimde).
+- **Doğrulama:** typecheck, `src/ui/audio/` testleri (24), build (ana parça 472,10 kB). check:harita 1. tur 92/92, 2. tur 91/92 ve
+  check:ses 2. tur 15/15; düşenler eğri hatası değil (geliştirme sunucusunda dosya değişince sayfa yeniden yüklendi: "Execution
+  context was destroyed"; tıklama zaman aşımı; 1. tur check:ses'te sabit beklemede müzik/zar henüz çalmamış, 3 kontrol). 3. tur
+  check:harita'da bir kez eski hata görüldü: başka bir oturum 16:03–16:13 arasında bu üç dosyayı stash'e almıştı (`stash@{0}`
+  "ses-egri-bekliyor"), çalışma ağacında o arada eski `engine.ts` vardı. Tur kullanıcı kararıyla (kontroller gün sonu tam test
+  turuna) yarıda durduruldu; 3. tur check:ses de aynı karardan önce zaman aşımıyla düşmüştü.
+
+## DEX-DUZELT: vitrin jetonu, Hexonia adları, yedek glif testi, Dungeondex açılışı (2026-11-30; kural/kayıt sürümü aynı)
+
+- **Vitrin jetonu:** tür, alt soy, sınıf ve alt sınıf vitrini `CharacterFigure` (76 px sabit) çiziyordu; CSS yalnız üst sınır verdiği için
+  çerçevenin ortasında küçücük kalıyordu. Vitrinde SVG kutusu canavar vitriniyle aynı %86 (`book.css` `.ddk-vitrin-vis svg.char-figure`),
+  figür görselin alfa zarfına daralır (`CharacterFigure` `fit`, `useFigureFit`: `badgeHull` zarfı, aynalama ve alt soy oranı
+  `TokenFigure` ile aynı; kanat ve taç kutuya katılır), `<image>` `pixelated`. Jeton zaten tam boy dosya (`characters/…webp`; `kucuk/`
+  yalnız ≤ 48 px rozetlerde). Karakter ≈ çerçevenin %74'ü (İlahi Kan); paket, imza (Birlik Manastırı), Karadul, tür (Celestial) ve
+  kanatlı alt soy (Tiefling Winged) geniş ve mobil çerçevede denetlendi; galeri küçük kareleri değişmedi. Görüntü
+  `docs/dex-duzelt/vitrin-once-sonra.jpg`.
+- **Hexonia adları:** Tectonic Tail → **Landslide Tail**, Crushing Presence → **Sovereign Presence** (Captive Dragon'un Crushing
+  Presence'ı aynı). `eskiAdlar` ilk adları ve ara adları yeni ada bağlar; kimlikler ve açıklama anahtarları aynı. Kadim üreticisi görsel
+  eşlemesindeki satırlarını artık eski yerine yazar (önce bloğun sonuna yazıp `npm run dd-gorsel` sırasını bozuyordu).
+- **Yedek glif testi:** Dancing Lights EFEKT-BAGLA'da gerçek efekt kazandığı için yedek değil; test aynı sınamayı veriden seçilen, hâlâ
+  yedek glif kullanan bir Illusion büyüsüyle yapar (109 büyü yedek).
+- **Dungeondex açılışı:** liste savaş motorunu beklemiyor. Boss taslakları (`loadDexBossStubs`: yalnız veri, ad, CR, portre, özet; kartta
+  "Değerler yükleniyor…") listeyle gelir, `loadDexBosses` liste hazır olduktan sonra arka planda yüklenip taslakların yerine geçer
+  (kökte `data-bosslar` bekliyor/hazir). Ölçüm (üretim build'i, `vite preview`, yeni bağlam, 5 koşu, Dungeondex düğmesinden kapak sayılarına):
+  önce ort. 4540 ms (liste boss değerlerini bekliyordu); sonra liste 3976 ms (−%12), boss değerleri arka planda 4736 ms'de hazır.
+  Kazanç küçük: açılışın asıl yükü katalog JSON'ları ve Dungeondex parçası (yerel sunucu; telefonda motor ayrıştırması daha pahalı,
+  ölçülmedi). Test süre sınırları: genel `beforeAll`'lar eski hâline (taslak yeter); yalnız boss değer testi
+  motoru yükler (90 sn sınır).
+
+
+## MORA-GUC-ADI: zihin atlama gücünün görünen adı "Zihin Bükücü" / "Mindbender" (2026-11-30; kural sürümü 116 ve kayıt sürümü 31 aynı)
+
+- **Yalnız gösterim:** kimlikler, kod adları, olay ve komut adları (`mind_jump`, `mind_window`, `mind_returned`, `mind_return`), profil
+  alanı `zihinAtlama` ve save olayının etiketi (`zihinCore.ts` `MIND_SAVE_LABEL` "Zihin Atlama"; eski kayıtlarla aynı) değişmedi.
+- **Ad veride:** profil `zihinAtlama.ad: { tr, en }` (isteğe bağlı, doğrulamalı); Mora'da "Zihin Bükücü" / "Mindbender". Arayüz adı
+  `zihinCore.ts` `mindPowerName` ile profilden, yoksa `battle.zihin.name` (TR `strings.tr2.ts`, EN `strings.en.ts`; TR savaş metinleri
+  tembel bölümde, `strings.ts`'te savaş metni yok).
+- **Günlük:** atlama, pencere, dönüş satırları gücün adıyla başlar; zihin atlama save'i gücün adıyla, boş beden kaçınma save'i
+  "<eşya>: kaçınma" / "<item>: evasion" (`log.ts` `saveLabel`). **Rozetler:** 👤/🧠 başlıklarında gücün adı.
+- **Dungeondex:** Mora kartının özetine (TR/EN) güç cümlesi (`data/dungeondex-bosslar.json`); kart kodu değişmedi (Dungeondex.tsx başka
+  oturumda düzenleniyordu). Belgeler: BOSS-KARAKTER-VERI.md (Mora başlığında güç satırı), BOSS-PROFIL-SEMA.md (`ad` alanı).
+
 ## BOSS-ADLARI-DEX: Hexonia'da tek "Continent"; Hex, Tarvok, Mora Dungeondex'te (2026-11-30; kural/kayıt sürümü aynı)
 
 - **Ad değişimi (yalnız görünen ad):** "Continent"/"Continental" yalnız Dragon of Hexonia'da (`dragon-of-hexonia-a`/`-b`) birden çoktu.

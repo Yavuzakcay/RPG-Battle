@@ -246,7 +246,7 @@ function WingPairImage(props: { wing: WingLayerSpec; cx: number; cy: number; w: 
  * Kuyruk AS1c: jeton figürü (SVG): kanat katmanı (jetonun arkasında; `lineageLook`), alt soy oranı, Celestial hale gizleme ve
  * filtre. Yalnız çizim: `x/y/width/height` ve tıklama alanı aynı. KW1: `wingRoot` tek kanatlı slotta kanat kökü (jeton uzayı).
  */
-export function TokenFigure(props: { href: string; cx: number; cy: number; w: number; flip?: boolean; crown?: CrownSpec | null; look?: AvatarData['look']; flying?: boolean; /** Karakter ekranları: uçma yeteneği olan karakter havada olmasa da kanatlı. */ ability?: boolean; /** KW1: tek kanatlı slotta kanat kökü (`wingRoot`); yoksa slot varsayılanı. */ wingRoot?: WingRoot | null; /** Kuyruk A İş 2: jetonun dosya yolu (kendi çiziminde kanatlıysa kanat yok; `href` boyanmış blob olabilir). */ src?: string; /** GORSEL-DUZELTME: maskesiz soy boyasının yedek filtresi (görünüm filtresine eklenir). */ extraFilter?: string }) {
+export function TokenFigure(props: { href: string; cx: number; cy: number; w: number; flip?: boolean; crown?: CrownSpec | null; look?: AvatarData['look']; flying?: boolean; /** Karakter ekranları: uçma yeteneği olan karakter havada olmasa da kanatlı. */ ability?: boolean; /** KW1: tek kanatlı slotta kanat kökü (`wingRoot`); yoksa slot varsayılanı. */ wingRoot?: WingRoot | null; /** Kuyruk A İş 2: jetonun dosya yolu (kendi çiziminde kanatlıysa kanat yok; `href` boyanmış blob olabilir). */ src?: string; /** GORSEL-DUZELTME: maskesiz soy boyasının yedek filtresi (görünüm filtresine eklenir). */ extraFilter?: string; /** MORA-DENGE-VE-AD: kırpılmış boss görseli kutunun `ust`…`alt` aralığına, oranı korunarak (savaş jetonu). */ figure?: { ust: number; alt: number } | null }) {
   const { cx, cy, w } = props;
   useWingData();
   const lk = props.look ? lineageLook(props.look, { ...(props.flying ? { flying: true } : {}), ...(props.ability ? { ability: true } : {}) }) : null;
@@ -259,7 +259,7 @@ export function TokenFigure(props: { href: string; cx: number; cy: number; w: nu
       {wing?.ayna && <WingPairImage wing={wing} cx={cx} cy={cy} w={w} root={props.wingRoot} flip={props.flip} {...(shape ? { shape } : {})} />}
       {wing && wb && <WingImage wing={wing} wb={wb} flip={props.flip} cx={cx} />}
       <g transform={shape}>
-        <image href={props.href} x={cx - w / 2} y={cy - w / 2} width={w} height={w} preserveAspectRatio="xMidYMid slice"
+        <image href={props.href} x={cx - w / 2} y={cy - w / 2 + (props.figure ? w * props.figure.ust : 0)} width={w} height={props.figure ? w * (props.figure.alt - props.figure.ust) : w} preserveAspectRatio={props.figure ? 'xMidYMax meet' : 'xMidYMid slice'}
           transform={props.flip ? `translate(${2 * cx} 0) scale(-1 1)` : undefined} style={{ ...(lk?.filter || props.extraFilter ? { filter: [lk?.filter, props.extraFilter].filter(Boolean).join(' ') } : {}), ...(shape ? { imageRendering: 'pixelated' as const } : {}) }} />
         {/* KQ6-19: Celestial yıldız tacı, sprite'ın üstünde (yön çevrilince x aynalanır) */}
         {props.crown && <g className="star-crown-g" transform={`translate(${cx - w / 2 + (props.flip ? 256 - props.crown.x : props.crown.x) * (w / 256)} ${cy - w / 2 + props.crown.y * (w / 256)}) scale(${props.crown.olcek * (w / 256)})`}><StarCrownShape /></g>}
@@ -269,7 +269,7 @@ export function TokenFigure(props: { href: string; cx: number; cy: number; w: nu
 }
 
 export function AvatarCircle(props: {
-  avatar: AvatarData; cx: number; cy: number; r: number; asleep?: boolean; flip?: boolean; scale?: number; /** Kuyruk AS1c: havada (kanat katmanı açık sprite). */ flying?: boolean; ability?: boolean; /** Karakter ekranları: yüklenmesi beklenmeden ilk görseli çiz (yüklenemezse zincirdeki sıradaki, sonra baş harfler). */ eager?: boolean;
+  avatar: AvatarData; cx: number; cy: number; r: number; asleep?: boolean; flip?: boolean; scale?: number; /** MORA-DENGE-VE-AD: kırpılmış boss görselinin figür kutusu (yalnız savaş jetonu; `tokenSize.ts` `bossFigure`). */ figure?: { ust: number; alt: number } | null; /** Kuyruk AS1c: havada (kanat katmanı açık sprite). */ flying?: boolean; ability?: boolean; /** Karakter ekranları: yüklenmesi beklenmeden ilk görseli çiz (yüklenemezse zincirdeki sıradaki, sonra baş harfler). */ eager?: boolean;
 }) {
   const { avatar, cx, cy, r } = props;
   useWingData();
@@ -285,7 +285,7 @@ export function AvatarCircle(props: {
         {avatar.ring && <ellipse cx={cx} cy={cy + r * 0.78} rx={r * 0.92} ry={r * 0.3} fill="none" stroke={avatar.ring} strokeWidth={Math.max(1.5, r * 0.09)} opacity={0.9} />}
         {/* Görev P0: ek paket yaratığının renk tonu; Kuyruk AS1c: alt soy görünümü `TokenFigure` içinde. */}
         <g className="breathe" style={avatar.hue ? { filter: `hue-rotate(${avatar.hue}deg)` } : undefined}>
-          <TokenFigure href={shown ?? assetSrc(src)} cx={cx} cy={cy} w={w} flip={(props.flip ?? false) !== naturalLeft(src)} crown={crownSpec(src, avatar.look)} look={avatar.look} flying={props.flying} ability={props.ability} wingRoot={wingRoot(src, avatar.look)} src={src} extraFilter={tintFallbackOf(src, avatar) || undefined} />
+          <TokenFigure href={shown ?? assetSrc(src)} cx={cx} cy={cy} w={w} flip={(props.flip ?? false) !== naturalLeft(src)} crown={crownSpec(src, avatar.look)} look={avatar.look} flying={props.flying} ability={props.ability} wingRoot={wingRoot(src, avatar.look)} src={src} extraFilter={tintFallbackOf(src, avatar) || undefined} figure={props.figure ?? null} />
         </g>
       </g>
     ) : (
@@ -309,16 +309,43 @@ function wingExtent(wing: WingLayerSpec, size: number): { x: number; y: number; 
   const x0 = Math.min(...bs.map((b) => b.x0)), y0 = Math.min(...bs.map((b) => b.y0)), x1 = Math.max(...bs.map((b) => b.x1)), y1 = Math.max(...bs.map((b) => b.y1));
   return { x: x0, y: y0, width: x1 - x0, height: y1 - y0 };
 }
-export function CharacterFigure(props: { avatar: AvatarData; size: number; title?: string }) {
+/**
+ * DEX-DUZELT: `CharacterFigure` `fit` kutusu (jeton birimi 0…size): görselin alfa zarfı (`badgeHull`, görsel yolu başına önbellek)
+ * `TokenFigure`'ın uyguladığı dönüşümlerle: doğal yönü sola bakan jeton aynalanır, alt soy oranı ayak noktası çevresinde ölçekler.
+ * Zarf bilinmiyorsa (görsel henüz ölçülmedi, test ortamı) null: tam jeton kutusu.
+ */
+function useFigureFit(on: boolean, avatar: AvatarData, size: number): [number, number, number, number] | null {
+  const [, bump] = useState(0);
+  const src = avatar.src;
+  const hull = on ? knownHull(src) ?? tryHull(src, assetSrc(src)) : undefined;
+  useEffect(() => {
+    if (!on || hull || typeof Image === 'undefined' || /jsdom/i.test(typeof navigator !== 'undefined' ? navigator.userAgent : '')) return;
+    let live = true;
+    const img = new Image();
+    img.onload = () => { measureHull(src, img); if (live) bump((n) => n + 1); };
+    img.src = assetSrc(src);
+    return () => { live = false; };
+  }, [on, src, hull]);
+  if (!on || !hull?.length) return null;
+  const lk = avatar.look ? lineageLook(avatar.look, { ability: true }) : null;
+  const sx = lk?.scaleX ?? 1, sy = lk?.scaleY ?? 1, flip = naturalLeft(src);
+  const c = size / 2, foot = size * FOOT_FRAC;
+  const pts = hull.map(([u, v]) => [c + ((flip ? 1 - u : u) * size - c) * sx, foot + (v * size - foot) * sy] as const);
+  return [Math.min(...pts.map((p) => p[0])), Math.min(...pts.map((p) => p[1])), Math.max(...pts.map((p) => p[0])), Math.max(...pts.map((p) => p[1]))];
+}
+
+export function CharacterFigure(props: { avatar: AvatarData; size: number; title?: string; /** DEX-DUZELT: görüş kutusu görselin opak zarfına (+ kanat, taç) daralır; büyük vitrinde (Dungeondex) jetonun saydam kenarı boş kalmaz. */ fit?: boolean }) {
   const { avatar, size } = props;
   useWingData();
+  const fitBox = useFigureFit(props.fit === true, avatar, size);
   const lk = avatar.look ? lineageLook(avatar.look, { ability: true }) : null;
   const wb = lk?.wing && !ownWingToken(lk.wing, avatar.src) ? wingExtent(lk.wing, size) : null;
   // Celestial yıldız tacı başın üstüne taşar (yüksek saç/şapkada jeton kutusunun dışına): çerçeve onu da kapsar, kırpılmaz.
   const cs = crownSpec(avatar.src, avatar.look); const cb = cs ? crownBox(cs) : null; const k = size / 256;
-  const pad = Math.max(2, size * 0.06);
-  const x0 = Math.min(0, wb?.x ?? 0, cb ? cb.x0 * k : 0) - pad, y0 = Math.min(0, wb?.y ?? 0, cb ? cb.y0 * k : 0) - pad;
-  const x1 = Math.max(size, wb ? wb.x + wb.width : 0, cb ? cb.x1 * k : 0) + pad, y1 = Math.max(size, wb ? wb.y + wb.height : 0) + pad;
+  const pad = fitBox ? size * 0.04 : Math.max(2, size * 0.06);
+  const [b0x, b0y, b1x, b1y] = fitBox ?? [0, 0, size, size];
+  const x0 = Math.min(b0x, wb?.x ?? b0x, cb ? cb.x0 * k : b0x) - pad, y0 = Math.min(b0y, wb?.y ?? b0y, cb ? cb.y0 * k : b0y) - pad;
+  const x1 = Math.max(b1x, wb ? wb.x + wb.width : b1x, cb ? cb.x1 * k : b1x) + pad, y1 = Math.max(b1y, wb ? wb.y + wb.height : b1y) + pad;
   return (
     <svg className="char-figure" width={x1 - x0} height={y1 - y0} viewBox={`${x0} ${y0} ${x1 - x0} ${y1 - y0}`} role="img" aria-label={props.title ?? avatar.label}
       style={{ '--fig-w': `${x1 - x0}px` } as CSSProperties}>
