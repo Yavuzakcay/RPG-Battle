@@ -885,7 +885,7 @@ const healPoolResource = (sheet: CharacterSheet): string | undefined =>
 /**
  * Görev SAKATLIK-S4: kamp büyüsünün slotu. Ortak Spellcasting dizisinde (tek sınıflı Warlock'ta Pact yuvaları da burada) en
  * düşük uygun seviye; çoklu sınıfta ayrı Pact Magic havuzu (`pactSlots`, SRD 5.2.1 s. 26: Pact yuvasıyla başka sınıfın büyüsü
- * de yapılır) yuva seviyesi büyüye yetiyorsa aday. İkisi de uygunsa düşük seviye, eşitse Pact (kısa dinlenmede döner).
+ * de yapılır) yuva seviyesi büyüye yetiyorsa aday. İkisi de uygunsa düşük seviye, eşitse Pact (kısa dinlenmede döner; kullanıcı onayı 2026-11-30).
  */
 function campSlot(c: Pick<JourneyMember, 'sheet' | 'status'>, spellLevel: number): { level: number; pact: boolean } | null {
   const at = c.status.slots.findIndex((n, i) => i >= spellLevel - 1 && n > 0);
