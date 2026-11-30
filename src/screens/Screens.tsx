@@ -407,8 +407,10 @@ export function PlayerScreen(props: {
           <div className="gm-row">
             <button disabled={full} onClick={() => props.onEdit(newCharacter(newId()))}>{L.player.newCharacter}</button>
             <span className={`mute party-limit${full ? ' full' : ''}`}>{L.player.limit(props.characters.length, MAX_PARTY)}</span>
+            {/* ARAYUZ-SADE-8 (K4): JSON içe aktarma ikincil: "Diğer" katında küçük düğme ("Yeni karakter" ile aynı ağırlıkta değil). */}
             {props.onAdd && (
-              <label className="file-btn ghost">{L.sheet.importJson}
+              <details className="card-more list-more"><summary>{L.player.cardMore}</summary>
+              <label className="file-btn ghost small">{L.sheet.importJson}
                 <input type="file" accept=".json,application/json" onChange={(e: { target: HTMLInputElement }) => {
                   const f = e.target.files?.[0]; e.target.value = '';
                   if (!f) return;
@@ -422,6 +424,7 @@ export function PlayerScreen(props: {
                   });
                 }} />
               </label>
+              </details>
             )}
           </div>
           {imp.pending && (

@@ -74,6 +74,8 @@ const tr = {
     cardMastery: (list: string) => `Ustalık: ${list}`, notWorking: 'oyunda henüz çalışmıyor',
     // ARAYUZ-SADE-4: kart eylemleri katı, durum satırının ekleri, dinlenme katı.
     cardMore: 'Diğer',
+    // ARAYUZ-SADE-8 (K4): kaynak simgesinin adı (title + aria-label).
+    resChip: (name: string, n: number, max?: number): string => `${name}: ${n}${max !== undefined ? `/${max}` : ''} kalan`,
     rest: {
       fold: 'Dinlenme ve kaynaklar', injuries: (n: number) => `${n} sakatlık`, exhaustion: (n: number) => `Bitkinlik ${n}`,
       status: (hp: number, max: number, dice: number, level: number) => `Durum: HP ${hp}/${max} · HP zarı ${dice}/${level}`,
@@ -349,8 +351,11 @@ const tr = {
       // Kuyruk AS1a: alt soy buff/debuff açıklamaları (yalnızca metin; etkisi henüz oyunda çalışmıyor).
       lineageBuff: 'Artı', lineageDebuff: 'Eksi', lineageStatus: { calisir: 'çalışır', kismi: 'kısmi', planli: 'planlı' } as Record<string, string>, lineageNotYet: 'Bu etkiler henüz oyunda çalışmıyor (planlı); şimdilik yalnızca açıklama.',
       lineageOptionalHint: 'İsteğe bağlı: kültür seçilmedi; seçene dek kültür etkisi yok.',
-      lineageAbility: 'Soy büyülerinin yeteneği',
-      lineageAbilityAuto: 'Otomatik (eski kural)',
+      // ARAYUZ-SADE-8 (S10): seviye listesinin grupları.
+      levelRange: (a: number, b: number): string => `Seviye ${a}–${b}`,
+      levelRangeHigh: (a: number, b: number, exp: boolean): string => `Seviye ${a}–${b}${exp ? ' (deneysel)' : ''}`,
+      lineageAbility: 'Büyü yeteneği',
+      lineageAbilityAuto: 'En yüksek (otomatik)',
       exileRequired: 'Sur Dışı için Sürgün kültürünü seç.', skinTitle: 'Ten tonu', exileTitle: 'Sürgün', exileHelp: 'Sur Dışı olarak hangi kültürden sürüldüğünü seç: yalnız görünümü belirler, yetenek ve kusurlar Sur Dışı\'nınki kalır.', skinHelp: 'Ten tonu kültürden gelir; Sur Dışı seçeneğinde sürgün kültürünün tonu geçerli, yoksa üç ton.',
       cultureTitle: 'Kültür',
       lineageAbilities: 'Soy yetenekleri', preview: 'Jeton önizlemesi',

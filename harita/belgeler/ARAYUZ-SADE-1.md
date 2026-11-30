@@ -242,9 +242,12 @@ dili (karakter kâğıdı sonraki pakette), 5 Hızlı kur doğrudan. Ayrıntı `
 | S7 Fighter kiti | yapıldı (Javelin) |
 | S8 imza alt sınıf yedeği | yapıldı (Karadul önerilmez; erkek Druid, kadın Fighter'da boş kalır) |
 | S9 çoklu sınıf katı | yapıldı |
-| S11 başlık tekrarları | kısmen: köken feat'i satırı, Hikâye iç başlığı, son adımda yan panel; "Kimlik" alt başlığı kaldı (Tür/Sınıf ile paralel) |
+| S11 başlık tekrarları | yapıldı: SADE-2'de köken feat'i satırı, Hikâye iç başlığı, son adımda yan panel; SADE-8'de İlerleme'nin ikinci başlığı; "Kimlik" alt başlığı bilerek kaldı (Tür/Sınıf ile paralel) |
 | S14 Hikâye alanları | yapıldı (yalnız sihirbazda; Notları düzenle aynen) |
-| S10, S12, S13, S15 | sonraki sihirbaz paketi |
+| S10 seviye grupları | yapıldı (ARAYUZ-SADE-8): "Seviye 1–5" / "Seviye 6–20"; "(deneysel)" eki veriden (ONAY BEKLİYOR) ([görüntü](../../docs/arayuz-sade/sade8-sihirbaz-ilk-adim.webp)) |
+| S12 soy büyüsü yeteneği | yapıldı (ARAYUZ-SADE-8): katlı, "Büyü yeteneği: En yüksek (otomatik)" |
+| S15 Alignment | yapıldı (ARAYUZ-SADE-8): ızgara tıklanabilir, 9 düğme kalktı |
+| S13 donanım | açık (ayrı paket) |
 | O1 lobi sırası + yapışkan Savaşı kur | yapıldı (ARAYUZ-SADE-3): Oda kur → savaş 5 → 4 tık; 3300 → 2010 px (masaüstü), 4288 → 2069 px (telefon); görünür denetim 197 → 24 ([görüntü](../../docs/arayuz-sade/sade3-oda-lobisi.webp)) |
 | O2 oda kuralları katlı | yapıldı (ARAYUZ-SADE-3) |
 | O3 yeni odada parti | yapıldı, ONAY BEKLİYOR (yalnız yeni oda, en çok 6) |
@@ -252,7 +255,7 @@ dili (karakter kâğıdı sonraki pakette), 5 Hızlı kur doğrudan. Ayrıntı `
 | K1 kart yerleşimi + "Diğer" katı | yapıldı (ARAYUZ-SADE-4): kart 850 → 258 px (masaüstü), 994 → 306 px (telefon); bilgi sütunu 147 → 586 / 128 → 256 px ([masaüstü](../../docs/arayuz-sade/sade4-kart-masaustu-once-sonra.webp), [telefon](../../docs/arayuz-sade/sade4-kart-telefon-once-sonra.webp)); Karakter kâğıdı açıkta kaldı (ONAY BEKLİYOR) |
 | K2 sakatlık listesi | yapıldı (kartta katlı, tekrarsız; kamp görünümü aynen) |
 | K3 dinlenme katı | yapıldı; durum satırına sakatlık sayısı ve bitkinlik eklendi |
-| K4 JSON içe aktar, adsız kaynak simgesi | sonraki paket |
+| K4 JSON içe aktar, adsız kaynak simgesi | yapıldı (ARAYUZ-SADE-8): içe aktarma "Diğer" katında; simge adı TR/EN kalıbıyla |
 | K5 kâğıtta beceri adları | yapıldı (arayüz dilinde, alfabetik) |
 | B1 bağlam satırı | yapıldı (ARAYUZ-SADE-5; açıkta düğme 16 → 13 masaüstü, 21 → 18 telefon; [masaüstü](../../docs/arayuz-sade/sade5-savas-masaustu-once-sonra.webp), [telefon](../../docs/arayuz-sade/sade5-savas-telefon-once-sonra.webp)): başlatıcılar Hareket (`vert-`) ve Eşya (`held-`) alt menülerinde; satırda yalnız süren durum. ONAY BEKLİYOR: bırak/kitap/yerden al Eşya'da (planda Hareket ▸ Dikey ve diğer); Çeviklik tırmanışında menü seçimi onay sayılır |
 | B2 saklanma gözleri | yapıldı: boşta 29–37 → 0; ≡ anahtarı, tehlike katmanı, Gizlen ipucu ya da Özel ▸ Diğer açıkken |

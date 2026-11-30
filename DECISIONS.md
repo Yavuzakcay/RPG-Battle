@@ -191,6 +191,25 @@ Plan `harita/belgeler/EFEKT-EKSIK-PLAN.md` Sayfa A', A, B ve `warning` yüzeyi. 
 - **Yüzey** (`warning`): ham yamanın alt kenarında ≈58 px yan yüz bandı vardı (oran 0,890; altıgen 0,866). `scripts/yuzey-kalinlik-kirp.mjs` üst yüzün tabanını ölçüp bandı siler, alt kenarlara 6 px kontur çizer (oran 0,853); çıktı yalnız o dosyanın klasörüyle `npm run sprite-ice -- <klasör>` (düz `npm run sprite-ice` `assets-ham/sprite/`'taki 28 yamayı ve nesne sayfalarını da yeniden yazardı). Eşleme ve çizim (`surface:warning`, işaret katmanı: altıgen başına çerçeveli karo 128×111) aynı gün gelen YUZEY-HEX-1'den; birleştirmede onun hâli alındı, bu görevin ilk `uyari` stili ve `donmez` bayrağı geri çekildi. Buradan yalnız karo dosyası (128×109).
 - Test değerleri: `fxPlan.e2.test` kayıt sayısı 105; `fxPlan.e4.test`, `k75.test` eski ödünç bağlamaları (isin-nekrotik/isin-asit, zemin-lav) yeni dokulara. Yeni `src/ui/fx/efektBagla.test.ts`.
 - Önceden var olan: `scripts/buyu-efekt-tablosu.test.mjs` "ilkeller eşlemede" BOSS-ESYA-KANCA'nın `alanKurtulma` ilkeli (`tests/fixtures/paket-p113.json`) `ILKEL_GORSEL`'de olmadığı için kırmızı; bu görevde dokunulmadı.
+## ARAYUZ-SADE-8: sihirbaz ve karakter listesinin kalan küçük maddeleri (2026-11-30; yalnız arayüz, kural/kayıt sürümü ve kimlikler değişmedi)
+
+Plan `harita/belgeler/ARAYUZ-SADE-1.md` S10, S11 kalanı, S12, S15, K4.
+
+- **S10:** sihirbazın seviye listesi iki `<optgroup>`: "Seviye 1–5" ve "Seviye 6–20" (sınır `EXPERIMENTAL_FROM`). İkinci grubun
+  "(deneysel)" eki yalnız veri o sınıf/alt sınıfta deneysel seviye gösterdiğinde (`experimentalFrom` ≤ 20; uyarı satırıyla aynı
+  kaynak). Şu an SRD sınıflarının hepsi veride tam (eşik 21), bu yüzden ek görünmüyor (ONAY BEKLİYOR: görev metni "6–20 (deneysel)"
+  diyordu; veriyle çelişmesin diye ek koşullu).
+- **S11 kalanı:** İlerleme adımında kart başlığının altındaki ikinci h2 "Seviye ilerlemesi" kalktı. "Kimlik" alt başlığı kaldı.
+- **S12:** soy büyüsü yeteneği satırı katta ("Büyü yeteneği", başlıkta seçili değer); "Otomatik (eski kural)" → "En yüksek (otomatik)"
+  (EN "Spellcasting ability", "Highest (auto)"). Kayıt alanı `lineageAbility` aynı.
+- **S15:** Alignment'ta ayrı 9 düğme kalktı; seçim ızgaranın karelerinde (`AlignmentGrid` `pick`: aynı `data-kare` kimlikleri, aynı
+  `onPick`, önerilen kare etiketli, yalnız-otomatikte seçili olmayan kareler kilitli; yazı karenin üstünde, ibre ortada). Kayıtlı
+  karakterde ızgara yalnız gösterim. `AlignmentPicker` ızgarayı sarar (SD12 testleri aynen geçer).
+- **K4:** karakter listesinde "JSON içe aktar" "Diğer" katında küçük düğme. Kaynak simgesinin `title`/`aria-label`'ı dil kalıbıyla:
+  "Bardic Inspiration: 1/3 kalan" / "… 1/3 left" (`player.resChip`; ad SD4 gereği İngilizce).
+- Ana parça 470,60 → 470,87 kB / 500 kB. Görüntü `docs/arayuz-sade/sade8-sihirbaz-ilk-adim.webp`. Beklentisi değişen test yok;
+  yeni `src/screens/arayuzSade8.test.tsx`.
+
 ## ARAYUZ-SADE-7: tepki ayarları Ayarlar'da da (2026-11-29; yalnız arayüz, kural/kayıt sürümü, saklama anahtarı ve kimlikler değişmedi)
 
 - Ayarlar ▸ **Savaş ekranı** katının başında iki satır: "Oyuncu tepkileri" (Sor / Her zaman / Asla) ve "Düşman tepkileri" (Yapay zekâ /

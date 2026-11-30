@@ -409,6 +409,10 @@ button.cta { background: var(--party); color: var(--on); border-color: var(--par
 .card-more > summary::after { content: ' ▾'; }
 .card-more[open] > summary::after { content: ' ▴'; }
 .card-more[open] { gap: 6px; flex-wrap: wrap; }
+/* ARAYUZ-SADE-8 (K4): liste araç çubuğunda ikincil içe aktarma (küçük). */
+.list-more { margin-left: auto; }
+.list-more > summary { padding: 6px 10px; font-size: 14px; }
+.file-btn.small { min-height: 40px; padding: 0 10px; font-size: 14px; }
 .rest-status { font-weight: 600; }
 .char-card .rest-status.hurt { color: var(--ink); }
 .rest-fold > summary, .sakatlik-fold > summary { cursor: pointer; padding: 4px 0; }
@@ -1599,9 +1603,17 @@ input[type="range"]:disabled { accent-color: var(--off); }
 /* SD10/SD11: seçili liste satırları turuncu çerçeve + hafif dolgu (tam dolgu yalnız düğme/çipte). */
 .eq-row.on, .spell-row.on, .asi-cell.on, .skill-row.on { border-color: var(--sel); background: color-mix(in srgb, var(--sel) 16%, var(--panel)); color: var(--ink); }
 /* SD12: Alignment başlangıç karesi seçici (3×3). */
-.align-picker { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0; }
-.align-picker button { min-height: 52px; font-size: 13px; padding: 6px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
-@media (max-width: 640px) { .align-picker { grid-template-columns: 1fr; } }
+/* ARAYUZ-SADE-8 (S15): seçim ızgaranın karelerinde (ayrı 9 düğme yok); kare en az 44 px. */
+.align-picker { margin: 8px 0; }
+.align-grid .align-cell.pick { background: transparent; color: inherit; border-radius: 0; min-height: 44px; padding: 4px; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 10px; gap: 2px; font: inherit; }
+/* İbre karenin ortasında: yazı üstte kalsın diye karenin üst kısmında. */
+.align-grid .align-cell.pick small { font-size: 11px; opacity: .85; }
+.align-grid .align-cell.pick:hover:not(:disabled) { background: rgba(233, 196, 106, .1); }
+.align-grid .align-cell.pick.on { background: rgba(233, 196, 106, .28); box-shadow: inset 0 0 0 2px #e9c46a; }
+.align-grid .align-cell.pick.on small { opacity: 1; font-weight: 600; }
+.align-grid .align-cell.pick:disabled { cursor: default; opacity: .55; }
+.align-grid .align-cell.pick .reco-tag { font-size: 10px; }
 
 /* Görev OD1: Oda kur / Odaya katıl. Renkler SD10: turuncu seçili/açık, gri kapalı/kilit, turkuaz yalnız eylem. */
 .oda-name { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: flex-end; }

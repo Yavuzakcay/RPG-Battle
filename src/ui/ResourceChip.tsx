@@ -2,6 +2,7 @@
  * Kuyruk E4c: kaynak göstergesi "ikon + sayı" (savaş kartı, karakter listesi). İkon en az 32 px (24 px altında ince çizgili ki / d20 /
  * arcanum okunmaz); ad ve sayı `title` ve `aria-label`'da (yalnız görünüm). İkonsuz kaynak çağıranda metin kalır.
  */
+import { t } from '../i18n';
 import { resourceLabel } from './classLabel';
 import { resourceDef } from '../rules/classFeatures';
 import { ICON_PX, resourceIconOf, resourceIconSrc } from './resourceIcon';
@@ -9,7 +10,8 @@ import { ICON_PX, resourceIconOf, resourceIconSrc } from './resourceIcon';
 export function ResourceChip({ id, n, max, showName }: { id: string; n: number; max?: number; /** Aynı ikonu paylaşan kaynaklar ayırt edilsin diye ad da görünür. */ showName?: boolean }) {
   const icon = resourceIconOf(id);
   if (!icon) return null;
-  const label = `${resourceLabel(id, resourceDef(id)?.name)} ${n}${max !== undefined ? `/${max}` : ''}`;
+  // ARAYUZ-SADE-8 (K4): simgenin adı (title + aria-label) dil kalıbıyla: "Bardic Inspiration: 1/1 kalan" / "… 1/1 left".
+  const label = t().player.resChip(resourceLabel(id, resourceDef(id)?.name), n, max);
   const { src, srcSet } = resourceIconSrc(icon);
   return (
     <span className="res-chip" role="img" title={label} aria-label={label}>

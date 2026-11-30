@@ -10,19 +10,43 @@ import './alignment.css';
 const pct = (v: number) => `${((50 - v) / 100) * 100}%`;
 const idx: Record<Bucket, number> = { pos: 0, neu: 1, neg: 2 };
 
-export function AlignmentGrid(props: { value: { duzen: number; iyilik: number }; start?: { duzen: number; iyilik: number }; bars?: boolean; label?: Alignment; small?: boolean }) {
+/**
+ * Görev ARAYUZ-SADE-8 (S15): `pick` verilirse ızgaranın kareleri seçim düğmesidir (9 ayrı düğme yerine; aynı `onPick`,
+ * aynı kare kimlikleri `data-kare`): seçili kare `sel`, önerilen kare etiketli, `locked` iken yalnız seçili kare açık.
+ * `noNeedle`: değer yalnız vurgu için (ibre ve başlangıç işareti çizilmez).
+ */
+export interface GridPick { rec: { d: Bucket; g: Bucket }; sel: { d: Bucket; g: Bucket }; locked: boolean; onPick: (d: Bucket, g: Bucket) => void }
+const ORDER: Bucket[] = ['pos', 'neu', 'neg'];
+
+export function AlignmentGrid(props: { value: { duzen: number; iyilik: number }; start?: { duzen: number; iyilik: number }; bars?: boolean; label?: Alignment; small?: boolean; pick?: GridPick; noNeedle?: boolean }) {
   const H = t().view.hizalanma;
   const d = bucketOf(props.value.duzen, props.label?.kova?.duzen), g = bucketOf(props.value.iyilik, props.label?.kova?.iyilik);
+  const pick = props.pick;
   return (
-    <div className={`align-wrap${props.small ? ' small' : ''}`}>
-      <div className="align-grid" role="img" aria-label={`${H.law} ${props.value.duzen}, ${H.good} ${props.value.iyilik}`}>
-        {[0, 1, 2].map((r) => [0, 1, 2].map((c) => (
-          <span key={`${r}${c}`} className={`align-cell${r === idx[g] && c === idx[d] ? ' on' : ''}`}>
-            {!props.small && <small>{r === 1 && c === 1 ? '' : `${H.cols[c]} ${H.rows[r]}`}</small>}
-          </span>
-        )))}
-        {props.start && <i className="align-start" style={{ left: pct(props.start.duzen), top: pct(props.start.iyilik) }} title={H.start} />}
-        <i className="align-needle" style={{ left: pct(props.value.duzen), top: pct(props.value.iyilik) }} title={H.now} />
+    <div className={`align-wrap${props.small ? ' small' : ''}${pick ? ' picking' : ''}`}>
+      <div className="align-grid" {...(pick ? { role: 'radiogroup', 'aria-label': H.pickTitle } : { role: 'img', 'aria-label': `${H.law} ${props.value.duzen}, ${H.good} ${props.value.iyilik}` })}>
+        {[0, 1, 2].map((r) => [0, 1, 2].map((c) => {
+          if (!pick) {
+            return (
+              <span key={`${r}${c}`} className={`align-cell${r === idx[g] && c === idx[d] ? ' on' : ''}`}>
+                {!props.small && <small>{r === 1 && c === 1 ? '' : `${H.cols[c]} ${H.rows[r]}`}</small>}
+              </span>
+            );
+          }
+          const cd = ORDER[c] as Bucket, cg = ORDER[r] as Bucket;
+          const on = pick.sel.d === cd && pick.sel.g === cg;
+          const isRec = pick.rec.d === cd && pick.rec.g === cg;
+          const label = cd === 'neu' && cg === 'neu' ? 'True Neutral' : `${H.cols[c]} ${H.rows[r]}`;
+          return (
+            <button key={`${r}${c}`} type="button" role="radio" aria-checked={on} aria-label={isRec ? `${label} · ${t().reco.tag}` : label}
+              disabled={pick.locked && !on} data-kare={`${cd}-${cg}`} className={`align-cell pick${on ? ' on' : ''}${isRec ? ' rec' : ''}`}
+              onClick={() => pick.onPick(cd, cg)}>
+              <small>{label}</small>{isRec ? <small className="reco-tag">{t().reco.tag}</small> : null}
+            </button>
+          );
+        }))}
+        {props.start && !props.noNeedle && <i className="align-start" style={{ left: pct(props.start.duzen), top: pct(props.start.iyilik) }} title={H.start} />}
+        {!props.noNeedle && <i className="align-needle" style={{ left: pct(props.value.duzen), top: pct(props.value.iyilik) }} title={H.now} />}
       </div>
       {props.label && <b className="align-label">{labelOf(props.label, getLang())}</b>}
       {props.bars && (
