@@ -309,16 +309,43 @@ function wingExtent(wing: WingLayerSpec, size: number): { x: number; y: number; 
   const x0 = Math.min(...bs.map((b) => b.x0)), y0 = Math.min(...bs.map((b) => b.y0)), x1 = Math.max(...bs.map((b) => b.x1)), y1 = Math.max(...bs.map((b) => b.y1));
   return { x: x0, y: y0, width: x1 - x0, height: y1 - y0 };
 }
-export function CharacterFigure(props: { avatar: AvatarData; size: number; title?: string }) {
+/**
+ * DEX-DUZELT: `CharacterFigure` `fit` kutusu (jeton birimi 0…size): görselin alfa zarfı (`badgeHull`, görsel yolu başına önbellek)
+ * `TokenFigure`'ın uyguladığı dönüşümlerle: doğal yönü sola bakan jeton aynalanır, alt soy oranı ayak noktası çevresinde ölçekler.
+ * Zarf bilinmiyorsa (görsel henüz ölçülmedi, test ortamı) null: tam jeton kutusu.
+ */
+function useFigureFit(on: boolean, avatar: AvatarData, size: number): [number, number, number, number] | null {
+  const [, bump] = useState(0);
+  const src = avatar.src;
+  const hull = on ? knownHull(src) ?? tryHull(src, assetSrc(src)) : undefined;
+  useEffect(() => {
+    if (!on || hull || typeof Image === 'undefined' || /jsdom/i.test(typeof navigator !== 'undefined' ? navigator.userAgent : '')) return;
+    let live = true;
+    const img = new Image();
+    img.onload = () => { measureHull(src, img); if (live) bump((n) => n + 1); };
+    img.src = assetSrc(src);
+    return () => { live = false; };
+  }, [on, src, hull]);
+  if (!on || !hull?.length) return null;
+  const lk = avatar.look ? lineageLook(avatar.look, { ability: true }) : null;
+  const sx = lk?.scaleX ?? 1, sy = lk?.scaleY ?? 1, flip = naturalLeft(src);
+  const c = size / 2, foot = size * FOOT_FRAC;
+  const pts = hull.map(([u, v]) => [c + ((flip ? 1 - u : u) * size - c) * sx, foot + (v * size - foot) * sy] as const);
+  return [Math.min(...pts.map((p) => p[0])), Math.min(...pts.map((p) => p[1])), Math.max(...pts.map((p) => p[0])), Math.max(...pts.map((p) => p[1]))];
+}
+
+export function CharacterFigure(props: { avatar: AvatarData; size: number; title?: string; /** DEX-DUZELT: görüş kutusu görselin opak zarfına (+ kanat, taç) daralır; büyük vitrinde (Dungeondex) jetonun saydam kenarı boş kalmaz. */ fit?: boolean }) {
   const { avatar, size } = props;
   useWingData();
+  const fitBox = useFigureFit(props.fit === true, avatar, size);
   const lk = avatar.look ? lineageLook(avatar.look, { ability: true }) : null;
   const wb = lk?.wing && !ownWingToken(lk.wing, avatar.src) ? wingExtent(lk.wing, size) : null;
   // Celestial yıldız tacı başın üstüne taşar (yüksek saç/şapkada jeton kutusunun dışına): çerçeve onu da kapsar, kırpılmaz.
   const cs = crownSpec(avatar.src, avatar.look); const cb = cs ? crownBox(cs) : null; const k = size / 256;
-  const pad = Math.max(2, size * 0.06);
-  const x0 = Math.min(0, wb?.x ?? 0, cb ? cb.x0 * k : 0) - pad, y0 = Math.min(0, wb?.y ?? 0, cb ? cb.y0 * k : 0) - pad;
-  const x1 = Math.max(size, wb ? wb.x + wb.width : 0, cb ? cb.x1 * k : 0) + pad, y1 = Math.max(size, wb ? wb.y + wb.height : 0) + pad;
+  const pad = fitBox ? size * 0.04 : Math.max(2, size * 0.06);
+  const [b0x, b0y, b1x, b1y] = fitBox ?? [0, 0, size, size];
+  const x0 = Math.min(b0x, wb?.x ?? b0x, cb ? cb.x0 * k : b0x) - pad, y0 = Math.min(b0y, wb?.y ?? b0y, cb ? cb.y0 * k : b0y) - pad;
+  const x1 = Math.max(b1x, wb ? wb.x + wb.width : b1x, cb ? cb.x1 * k : b1x) + pad, y1 = Math.max(b1y, wb ? wb.y + wb.height : b1y) + pad;
   return (
     <svg className="char-figure" width={x1 - x0} height={y1 - y0} viewBox={`${x0} ${y0} ${x1 - x0} ${y1 - y0}`} role="img" aria-label={props.title ?? avatar.label}
       style={{ '--fig-w': `${x1 - x0}px` } as CSSProperties}>

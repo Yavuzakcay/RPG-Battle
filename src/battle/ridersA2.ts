@@ -58,7 +58,7 @@ export interface A2Spec {
   lanet?: { dc: number; kind: string };
   /**
    * Görev KATALOG-GUC-TAM (109; yalnız `data/katalog-gucler.json` `ekler`): hedefin `radiusFt` çevresindeki (hedef dahil) yaratıklar
-   * saldırandan uzağa `pushFt` savrulur, isteğe bağlı Prone (Tectonic Tail); `dropConc`: hedefin konsantrasyonu biter (Alfa nefesi).
+   * saldırandan uzağa `pushFt` savrulur, isteğe bağlı Prone (Landslide Tail); `dropConc`: hedefin konsantrasyonu biter (Alfa nefesi).
    */
   splash?: { radiusFt: number; pushFt: number; prone?: boolean };
   dropConc?: boolean;

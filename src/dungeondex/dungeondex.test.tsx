@@ -10,7 +10,7 @@ import { subclassesOf } from '../rules/classFeatures';
 import { looksEnglish } from '../data/aciklamaDil';
 import { setLang, t } from '../i18n';
 import { APP_NAME } from '../app/appName';
-import { buildDex, dexFilters, dexSearch, loadDexExtras, loadDexBosses, shownText, dexVisibleCount, CONDITION_IDS, DEX_CATS, DEX_VISIBLE_FILTERS, type DexCat, type DexEntry, type DexExtras } from './catalog';
+import { buildDex, dexFilters, dexSearch, loadDexExtras, loadDexBosses, loadDexBossStubs, shownText, dexVisibleCount, CONDITION_IDS, DEX_CATS, DEX_VISIBLE_FILTERS, type DexCat, type DexEntry, type DexExtras } from './catalog';
 import { Dungeondex, type DexView } from '../screens/Dungeondex';
 import srdMonsters from '../../data/srd/monsters.json';
 import kadimJson from '../../data/canavarlar-kadim.json';
@@ -23,11 +23,11 @@ let extras: Omit<DexExtras, 'mapNames'>;
 let dex: Record<DexCat, DexEntry[]>;
 beforeAll(async () => {
   await loadMonsters();
-  // Görev BOSS-ADLARI-DEX: ekran gibi kâğıt bossları da (savaş motoruyla türetilir; ilk yükleme daha uzun).
-  extras = { ...(await loadDexExtras()), bosslar: await loadDexBosses() };
+  // DEX-DUZELT: ekran gibi kâğıt bosslar önce taslak (motorsuz); değerleri yalnız boss testinde (`loadDexBosses`).
+  extras = { ...(await loadDexExtras()), bosslar: await loadDexBossStubs() };
   setLang('tr');
   dex = buildDex({ ...extras, mapNames: {} });
-}, 60_000);
+});
 const html = (initial: DexView) => renderToStaticMarkup(<Dungeondex onBack={() => {}} extras={extras} initial={initial} />);
 
 describe('Dungeondex kataloğu', () => {
@@ -119,8 +119,10 @@ describe('Dungeondex kataloğu', () => {
   it('BOSS-ADLARI-DEX: Hex, Tarvok, Mora Dungeondex\'te; değerler kâğıttan (savaştaki kâğıt düşmanla aynı), eşyalar katalog kaydına bağlı', async () => {
     const { kagitSheet, sheetFoeCombatant } = await import('../app/sheetFoe');
     const B = t().dex.pro.anaBoss;
+    // DEX-DUZELT: tam değerler savaş motoruyla (ekranda liste açıldıktan sonra arka planda).
+    const cv = buildDex({ ...extras, bosslar: await loadDexBosses(), mapNames: {} }).canavar;
     for (const id of ['hex', 'tarvok', 'mora']) {
-      const e = dex.canavar.find((x) => x.id === id)!;
+      const e = cv.find((x) => x.id === id)!;
       const sheet = kagitSheet(`kagit:${id}`)!;
       const c = sheetFoeCombatant(sheet, { id });
       expect(e.name, id).toBe(B[id]!.tam);
@@ -134,17 +136,27 @@ describe('Dungeondex kataloğu', () => {
       // Savaşta seçilebilen canavar listesine karışmaz.
       expect(monsters.some((m) => m.id === id) || kadimMonsters().some((m) => m.id === id) || muhurMonsters().some((m) => m.id === id), id).toBe(false);
     }
-    expect(Object.fromEntries(dex.canavar.find((x) => x.id === 'hex')!.facts)['Sınıf']).toBe('Paladin 11 · Warlock 5 · Sorcerer 4');
+    expect(Object.fromEntries(cv.find((x) => x.id === 'hex')!.facts)['Sınıf']).toBe('Paladin 11 · Warlock 5 · Sorcerer 4');
     // Silahlıyken Unarmed Strike ve fırlatma kopyası yazılmaz.
-    expect(Object.fromEntries(dex.canavar.find((x) => x.id === 'mora')!.facts)['Saldırılar']).toBe('Quarterstaff');
-    expect(Object.fromEntries(dex.canavar.find((x) => x.id === 'tarvok')!.facts)['Saldırılar']).toBe('Maul, Javelin');
-    expect(dex.canavar.find((x) => x.id === 'mora')!.links.filter((l) => l.cat === 'esya').map((l) => l.id))
+    expect(Object.fromEntries(cv.find((x) => x.id === 'mora')!.facts)['Saldırılar']).toBe('Quarterstaff');
+    expect(Object.fromEntries(cv.find((x) => x.id === 'tarvok')!.facts)['Saldırılar']).toBe('Maul, Javelin');
+    expect(cv.find((x) => x.id === 'mora')!.links.filter((l) => l.cat === 'esya').map((l) => l.id))
       .toEqual(['abandoned-phylactery-pendulum', 'robe-of-the-blindspot']);
-    expect(dex.canavar.find((x) => x.id === 'hex')!.links.filter((l) => l.cat === 'esya').map((l) => l.id))
+    expect(cv.find((x) => x.id === 'hex')!.links.filter((l) => l.cat === 'esya').map((l) => l.id))
       .toEqual(['kaltakkirans-paladin-armor', 'kaltakkirans-maw-chain-greatsword']);
     // Arama ada göre bulur; Mora'nın ışınlanan efsanevi eylemi okunur.
-    expect(dexSearch(dex.canavar, 'princeps', {}).map((x) => x.id)).toEqual(['hex']);
-    expect(dex.canavar.find((x) => x.id === 'mora')!.sections[0]!.rows.find((r) => r.name === 'Gölge Kayması')?.text?.ui).toBe('30 ft ışınlanır.');
+    expect(dexSearch(cv, 'princeps', {}).map((x) => x.id)).toEqual(['hex']);
+    expect(cv.find((x) => x.id === 'mora')!.sections[0]!.rows.find((r) => r.name === 'Gölge Kayması')?.text?.ui).toBe('30 ft ışınlanır.');
+  }, 90_000); // Savaş motorunun ilk içe aktarımı paralel koşuda 30 sn'yi aşabiliyor (yalnız bu test motoru yükler).
+
+  it('DEX-DUZELT: liste motoru beklemez; boss taslağı ad, CR, portre ve özetle, değerler yerine "yükleniyor"', () => {
+    for (const id of ['hex', 'tarvok', 'mora']) {
+      const e = dex.canavar.find((x) => x.id === id)!;
+      expect(e.name, id).toBe(t().dex.pro.anaBoss[id]!.tam);
+      expect([e.summary?.ui, e.img, e.tags], id).toEqual(['Değerler yükleniyor…', `boss/${id}.webp`, ['Ana boss']]);
+      expect(e.header, id).toMatch(/^CR \d+$/);
+      expect(e.desc?.tr, id).toBeTruthy();
+    }
   });
 
   it('bağlantılar yalnız var olan kayıtlara', () => {
@@ -313,8 +325,11 @@ describe('DUNGEONDEX-DUZEN: vitrin logosu, tek yedek, EN rol satırı', () => {
       if (c === 'buyu') expect(hasGlyph(fb.glifAd ?? ''), e.id).toBe(true);
     }
     expect(n).toBeGreaterThan(100);
-    const dl = fallbackOf(dexRecord('buyu', 'dancing-lights')!);
-    expect(dl).toMatchObject({ glifAd: 'illusion', label: { tr: 'Illusion', en: 'Illusion' } });
+    // DEX-DUZELT: Dancing Lights EFEKT-BAGLA'da gerçek efekt kazandı (yedek değil). Aynı sınama veriden seçilen, hâlâ yedek glif
+    // kullanan bir Illusion büyüsüyle: okul glifi ve iki dilde okul adı.
+    const ill = spells.filter((s) => s.school === 'Illusion').map((s) => dexRecord('buyu', s.id)).find((r) => r?.kaynak === 'yedek');
+    expect(ill, 'yedek glifli Illusion büyüsü').toBeDefined();
+    expect(fallbackOf(ill!)).toMatchObject({ glifAd: 'illusion', label: { tr: 'Illusion', en: 'Illusion' } });
   }, 30000); // galeri parçasının ilk içe aktarımı paralel koşuda 5 sn'yi aşabiliyor
   it('alt sınıf başlığındaki rol arayüz dilinde', () => {
     setLang('en');

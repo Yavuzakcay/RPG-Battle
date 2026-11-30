@@ -9,7 +9,7 @@ import { subclassesOf } from '../rules/classFeatures';
 import { classes } from '../data';
 import { setLang } from '../i18n';
 import { allInvocations } from '../rules/invocations';
-import { buildDex, loadDexBosses, loadDexExtras, CONDITION_IDS, DEX_CATS, type DexCat, type DexEntry } from './catalog';
+import { buildDex, loadDexBossStubs, loadDexExtras, CONDITION_IDS, DEX_CATS, type DexCat, type DexEntry } from './catalog';
 import { FX, SIMGE } from '../ui/fx/fxPlan';
 import { STATUS_SPRITES } from '../ui/statusFx';
 import esleme from '../../data/dungeondex-gorsel-esleme.json';
@@ -30,9 +30,9 @@ let dex: Record<DexCat, DexEntry[]>;
 beforeAll(async () => {
   await loadMonsters();
   setLang('tr');
-  // Görev BOSS-ADLARI-DEX: ekran gibi kâğıt bosslar da (savaş motoruyla türetilir; ilk yükleme daha uzun).
-  dex = buildDex({ ...(await loadDexExtras()), bosslar: await loadDexBosses(), mapNames: {} });
-}, 30_000);
+  // Görev BOSS-ADLARI-DEX, DEX-DUZELT: ekran gibi kâğıt bosslar da (taslak yeter: motorsuz).
+  dex = buildDex({ ...(await loadDexExtras()), bosslar: await loadDexBossStubs(), mapNames: {} });
+});
 
 describe('Dungeondex görsel eşlemesi', () => {
   it('kategoriler Dungeondex kategorileriyle aynı; her Dungeondex kaydının eşlemesi var', () => {

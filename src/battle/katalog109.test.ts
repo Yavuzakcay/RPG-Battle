@@ -157,10 +157,10 @@ describe('Grup 2: saldırı ekleri ve pasifler', () => {
     expect(run(108).filter((e) => e.type === 'save_resolved')).toHaveLength(1);
   });
 
-  it('Tectonic Tail: hedefin 15 ft çevresi savrulur ve Prone', async () => {
+  it('Landslide Tail: hedefin 15 ft çevresi savrulur ve Prone', async () => {
     const { a2Events } = await import('./ridersA2');
     const s = arena109('dragon-of-hexonia-a', [foe('A', 9), foe('B', 10)]);
-    const ev = a2Events(s, C(s, 'D'), C(s, 'A'), 'Tectonic Tail', () => 0.5);
+    const ev = a2Events(s, C(s, 'D'), C(s, 'A'), 'Landslide Tail', () => 0.5);
     expect(ev.filter((e) => e.type === 'condition_changed' && e.condition === 'Prone')).toHaveLength(2);
     expect(ev.some((e) => e.type === 'pushed')).toBe(true);
   });
@@ -170,12 +170,15 @@ describe('Grup 2: saldırı ekleri ve pasifler', () => {
     const { saveExtraRolls } = await import('./katalog109Hit');
     const { riderOf } = await import('./riders');
     const s = arena109('dragon-of-hexonia-a', [foe('A', 9)]);
-    expect(a2Of(s, 'dragon-of-hexonia-a', 'Continent Tail')).toEqual(a2Of(s, 'dragon-of-hexonia-a', 'Tectonic Tail'));
+    // DEX-DUZELT: ilk adlar ve ara adlar (Tectonic Tail, Crushing Presence) aynı eklere bağlı.
+    for (const eski of ['Continent Tail', 'Tectonic Tail']) expect(a2Of(s, 'dragon-of-hexonia-a', eski), eski).toEqual(a2Of(s, 'dragon-of-hexonia-a', 'Landslide Tail'));
     expect(a2Of(s, 'dragon-of-hexonia-a', 'Continent-Shaper Claw')?.effect).toMatchObject({ ac: -3 });
     expect(saveExtraRolls(s, C(s, 'D'), 'Continent Judgment Breath', () => 0.5)[0]).toMatchObject({ type: 'radiant' });
     expect(saveExtraRolls(s, C(s, 'D'), 'Judgment Breath', () => 0.5)[0]).toMatchObject({ type: 'radiant' });
-    expect(riderOf('dragon-of-hexonia-a', 'Crushing Continental Presence')).toEqual(riderOf('dragon-of-hexonia-a', 'Crushing Presence'));
-    expect(riderOf('dragon-of-hexonia-a', 'Crushing Presence')?.conditions?.[0]).toMatchObject({ condition: 'Paralyzed' });
+    for (const eski of ['Crushing Continental Presence', 'Crushing Presence']) expect(riderOf('dragon-of-hexonia-a', eski), eski).toEqual(riderOf('dragon-of-hexonia-a', 'Sovereign Presence'));
+    expect(riderOf('dragon-of-hexonia-a', 'Sovereign Presence')?.conditions?.[0]).toMatchObject({ condition: 'Paralyzed' });
+    // Captive Dragon'un Crushing Presence'ı kendi eki (Frightened).
+    expect(riderOf('tutsak-dragon', 'Crushing Presence')?.conditions?.[0]).toMatchObject({ condition: 'Frightened' });
   });
 });
 

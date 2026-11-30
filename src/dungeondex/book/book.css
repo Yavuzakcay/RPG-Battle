@@ -33,6 +33,13 @@
 .ddk-vitrin-vis .gal-img { max-width: 78cqmin; max-height: 78cqmin; width: 78cqmin; height: 78cqmin; object-fit: contain; }
 .ddk-vitrin-vis .gal-glyph { width: 46cqmin; height: 46cqmin; font-size: 26cqmin; border-width: 0.8cqmin; border-radius: 6cqmin; background: rgba(255, 255, 255, 0.04); }
 .ddk-vitrin-vis svg:not(.gal-fx) { max-width: 78cqmin; max-height: 78cqmin; }
+/*
+ * DEX-DUZELT: tür, alt soy, sınıf ve alt sınıf jetonu (`CharacterFigure`, 76 px sabit boyla çizilir) vitrine büyür: kutu canavar
+ * vitriniyle aynı %86; kenar payıyla figür ≈ %77. Kanat, hale, soy rengi aynı SVG'de, birlikte ölçeklenir; tam boy jeton
+ * (`characters/…webp`, `kucuk/` değil) pikselli büyür.
+ */
+.ddk-vitrin-vis svg.char-figure { width: 86cqmin; height: 86cqmin; max-width: 86cqmin; max-height: 86cqmin; }
+.ddk-vitrin-vis .char-figure image { image-rendering: pixelated; }
 /* DUNGEONDEX-DUZEN: kayıt seçili değilken oyunun geniş logosu (pikselli değil). */
 .ddk-vitrin-logo { display: grid; place-items: center; width: 100%; height: 100%; }
 .ddk-vitrin .ddk-vitrin-logo img { max-width: 90%; max-height: 80%; image-rendering: auto; filter: drop-shadow(0 0 3cqmin rgba(255, 90, 31, 0.3)); }

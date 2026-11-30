@@ -2,6 +2,29 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## DEX-DUZELT: vitrin jetonu, Hexonia adları, yedek glif testi, Dungeondex açılışı (2026-11-30; kural/kayıt sürümü aynı)
+
+- **Vitrin jetonu:** tür, alt soy, sınıf ve alt sınıf vitrini `CharacterFigure` (76 px sabit) çiziyordu; CSS yalnız üst sınır verdiği için
+  çerçevenin ortasında küçücük kalıyordu. Vitrinde SVG kutusu canavar vitriniyle aynı %86 (`book.css` `.ddk-vitrin-vis svg.char-figure`),
+  figür görselin alfa zarfına daralır (`CharacterFigure` `fit`, `useFigureFit`: `badgeHull` zarfı, aynalama ve alt soy oranı
+  `TokenFigure` ile aynı; kanat ve taç kutuya katılır), `<image>` `pixelated`. Jeton zaten tam boy dosya (`characters/…webp`; `kucuk/`
+  yalnız ≤ 48 px rozetlerde). Karakter ≈ çerçevenin %74'ü (İlahi Kan); paket, imza (Birlik Manastırı), Karadul, tür (Celestial) ve
+  kanatlı alt soy (Tiefling Winged) geniş ve mobil çerçevede denetlendi; galeri küçük kareleri değişmedi. Görüntü
+  `docs/dex-duzelt/vitrin-once-sonra.jpg`.
+- **Hexonia adları:** Tectonic Tail → **Landslide Tail**, Crushing Presence → **Sovereign Presence** (Captive Dragon'un Crushing
+  Presence'ı aynı). `eskiAdlar` ilk adları ve ara adları yeni ada bağlar; kimlikler ve açıklama anahtarları aynı. Kadim üreticisi görsel
+  eşlemesindeki satırlarını artık eski yerine yazar (önce bloğun sonuna yazıp `npm run dd-gorsel` sırasını bozuyordu).
+- **Yedek glif testi:** Dancing Lights EFEKT-BAGLA'da gerçek efekt kazandığı için yedek değil; test aynı sınamayı veriden seçilen, hâlâ
+  yedek glif kullanan bir Illusion büyüsüyle yapar (109 büyü yedek).
+- **Dungeondex açılışı:** liste savaş motorunu beklemiyor. Boss taslakları (`loadDexBossStubs`: yalnız veri, ad, CR, portre, özet; kartta
+  "Değerler yükleniyor…") listeyle gelir, `loadDexBosses` liste hazır olduktan sonra arka planda yüklenip taslakların yerine geçer
+  (kökte `data-bosslar` bekliyor/hazir). Ölçüm (üretim build'i, `vite preview`, yeni bağlam, 5 koşu, Dungeondex düğmesinden kapak sayılarına):
+  önce ort. 4540 ms (liste boss değerlerini bekliyordu); sonra liste 3976 ms (−%12), boss değerleri arka planda 4736 ms'de hazır.
+  Kazanç küçük: açılışın asıl yükü katalog JSON'ları ve Dungeondex parçası (yerel sunucu; telefonda motor ayrıştırması daha pahalı,
+  ölçülmedi). Test süre sınırları: genel `beforeAll`'lar eski hâline (taslak yeter); yalnız boss değer testi
+  motoru yükler (90 sn sınır).
+
+
 ## MORA-GUC-ADI: zihin atlama gücünün görünen adı "Zihin Bükücü" / "Mindbender" (2026-11-30; kural sürümü 116 ve kayıt sürümü 31 aynı)
 
 - **Yalnız gösterim:** kimlikler, kod adları, olay ve komut adları (`mind_jump`, `mind_window`, `mind_returned`, `mind_return`), profil
