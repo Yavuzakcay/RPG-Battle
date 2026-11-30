@@ -81,6 +81,16 @@ import { completeReason, reasonOr, reasonText } from './ui/reasons';
 /** Motor gerekçesi seçili dile (null kalır). */
 /** SD9: haritanın bölgesi (zar teması ve açılma); bulunamazsa yok. */
 const mapRegionOf = (id: string): string | undefined => { try { return getMap(id).bolge; } catch { return undefined; } };
+/**
+ * MORA-DENGE-VE-AD (yalnız görünüm): durum rozeti sırasının x başlangıcı. Kırpılmış boss figüründe (`bossFigure`) figürün sol kenarından
+ * pay bırakarak (rozetler sola dizilir, kafayı örtmez); diğer jetonlarda eskisi gibi.
+ */
+function badgeX(c: { avatar: { src: string } }, x: number, r: number, scale: number, badge: number): number {
+  const f = bossFigure(c.avatar.src);
+  if (!f) return x - r * 0.62;
+  const w = 2 * r * scale;
+  return x - (w * (f.alt - f.ust) * f.oran) / 2 - w * f.rozetBosluk - 11 * Math.max(1, badge);
+}
 const loc = (m: string | null | undefined): string | null => (m ? reasonText(m, getLang()) : null);
 /** Devre dışı düğmenin gerekçe satırı. */
 const Why = ({ msg }: { msg: string | null | undefined }) => <small className="why-line">⊘ {reasonOr(msg, getLang())}</small>;
@@ -119,7 +129,7 @@ import { isAirborne } from './battle/flight';
 import { LookFrame } from './ui/LookFrame';
 /** Kuyruk AS1c: alt soyu olan oyuncu karakterinin rozetine alt soy görünümü (oran, hale, filtre, kanat); diğerleri aynen. */
 const framedBadge = (c: Combatant, size: number, node: ReactNode): ReactNode => (c.avatar.look ? <LookFrame sheet={c.avatar.look} size={size} flying={isAirborne(c)}>{node}</LookFrame> : node);
-import { drawOrder, tokenScale } from './ui/tokenSize';
+import { bossFigure, drawOrder, tokenScale } from './ui/tokenSize';
 import { actionHint, actionTip } from './ui/actionHints';
 import { contextStarters } from './ui/contextActions';
 import { activeSpecialGroups, costOfKey, pageOf, spellGroups, splitMenu, visible, type MenuItem, type SpecialGroup } from './ui/actionMenu';
@@ -2480,7 +2490,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                     <g className="token-filter" style={look.filter || look.opacity < 1 ? { filter: look.filter || undefined, opacity: look.opacity } : undefined}
                       transform={look.shrink < 1 || look.tilt ? `translate(${p.x} ${p.y}) rotate(${look.tilt ?? 0}) scale(${look.shrink}) translate(${-p.x} ${-p.y})` : undefined}>
                       <AvatarCircle avatar={c.avatar} cx={p.x} cy={p.y} r={r} asleep={c.asleep === true}
-                        flip={!c.civilian && facesLeft(c)} scale={scale} flying={isAirborne(c)} />
+                        flip={!c.civilian && facesLeft(c)} scale={scale} flying={isAirborne(c)} figure={bossFigure(c.avatar.src)} />
                       {/* Takım halkası yalnızca resimsiz (baş harfli) jetonda: resimli jetonda `.fig ~ .ring` gizler (Görev V2). */}
                       <circle cx={p.x} cy={p.y} r={r} className="ring" />
                     </g>
@@ -2558,7 +2568,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                       if (mb) for (const x of all) if (x.key === 'mounted' || x.key === 'ridden') x.title = `${x.title} · ${B.mb6b.badge[mb]}`;
                       const { shown, more } = limitBadges(all);
                       return (
-                        <g className="status-icons" transform={`translate(${p.x - r * 0.62},${Math.max(30, Math.min(top + r * 0.4, p.y - r * 0.7))})${readable.badge > 1 ? ` scale(${readable.badge.toFixed(2)})` : ''}`} aria-hidden="true">
+                        <g className="status-icons" transform={`translate(${badgeX(c, p.x, r, scale, readable.badge)},${Math.max(30, Math.min(top + r * 0.4, p.y - r * 0.7))})${readable.badge > 1 ? ` scale(${readable.badge.toFixed(2)})` : ''}`} aria-hidden="true">
                           {shown.map((s, i) => (s.img
                             // Görev E1: ikon görseli (bitkinlikte kum saati + seviye).
                             ? <g key={s.key}><title>{s.title}</title><image href={`${BASE}${s.img}`} x={-i * 20 - 11} y={-17} width={22} height={22} className="status-img" />

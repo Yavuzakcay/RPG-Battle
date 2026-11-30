@@ -19,6 +19,15 @@ export function tokenScale(c: { side: Combatant['side']; size: Size; civilian?: 
   return c.avatar?.scale ?? SCALE[c.size] ?? 1;
 }
 
+/** Görev MORA-DENGE-VE-AD (3. iş): kırpılmış boss görselinin jeton kutusundaki figür ölçüsü (`data/token-sizes.json` `bossFigur`). */
+export interface BossFigure { ust: number; alt: number; oran: number; rozetBosluk: number }
+const BOSS_FIG = (sizes as unknown as { bossFigur?: { ust: number; alt: number; rozetBosluk: number; oran: Record<string, number> } }).bossFigur;
+/** Görselin boss figür ölçüsü (listede yoksa null: jeton eskisi gibi tam kutu). */
+export function bossFigure(src: string | null | undefined): BossFigure | null {
+  const oran = src && BOSS_FIG ? BOSS_FIG.oran[src] : undefined;
+  return BOSS_FIG && oran ? { ust: BOSS_FIG.ust, alt: BOSS_FIG.alt, oran, rozetBosluk: BOSS_FIG.rozetBosluk } : null;
+}
+
 /** Büyük jetonun komşu altıgenlere taşma menzili (altıgen): 1.5 ve 2 → 1, 3 → 2. */
 export const overhang = (scale: number) => Math.max(0, Math.ceil(scale - 1));
 

@@ -29,5 +29,16 @@
     "minRozetPx": 12,
     "rozetDunya": 18,
     "rozetAzami": 2.2
+  },
+  "bossFigur": {
+    "not": "Görev MORA-DENGE-VE-AD (3. iş; yalnız görünüm): kırpılmış boss görselleri (data/boss-gorsel.json `ana`; kenarına dek figür, saydam pay yok) savaş jetonunda karakter jetonlarının ölçü kuralıyla çizilir: figür jeton kutusunun `ust`…`alt` aralığında (256 px karakter jetonlarında figürün ölçülen ortanca üst/alt kenarı; ayak çizgisiyle aynı), en-boy oranı korunur (`oran` = en / boy), yatayda ortalı. Durum rozetleri figürün solundan `rozetBosluk` (jeton kutusunun eninin oranı) payla başlar, kafayı örtmez. Mekanik, tıklama alanı ve savaş dışı ekranlar (Dungeondex, kurulum) değişmez.",
+    "ust": 0.074,
+    "alt": 0.969,
+    "rozetBosluk": 0.04,
+    "oran": {
+      "boss/hex.webp": 0.998,
+      "boss/tarvok.webp": 0.723,
+      "boss/mora.webp": 0.736
+    }
   }
 }

@@ -2,6 +2,22 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## MORA-DENGE-VE-AD (3. iş): boss jetonu altıgene sığar (2026-11-30; yalnız görünüm, mekanik, kural ve kayıt sürümü aynı)
+
+- **Neden:** üç ana boss görseli (`data/boss-gorsel.json` `ana`) kırpılmış (figür kenara dek, saydam pay yok; Mora 377×512), savaş jetonu ise
+  kare kutuya `slice` ile çizilir: figür kutuyu doldurup üstten/alttan kesiliyor, karakter jetonlarından (256 px, saydam paylı) büyük
+  görünüyor, can çubuğu ayağa değiyor, rozet sırası kafaya biniyordu.
+- **Kural (veride):** `data/token-sizes.json` `bossFigur`: figür jeton kutusunun `ust` 0,074 … `alt` 0,969 aralığında (karakter
+  jetonlarında ölçülen ortanca üst/alt kenar; alt = ayak çizgisi), `meet` ile oran korunur (`oran` = en/boy, `boss-gorsel.json` `boyut`'tan;
+  test eşler), yatayda ortalı. Boyut sınıfının ölçeği (`scale`) aynen: aynı boy sınıfındaki karakterle aynı kutu.
+- **Rozetler:** kırpılmış boss figüründe rozet sırası figürün sol kenarından `rozetBosluk` payla başlar (`MapBattle.tsx` `badgeX`); diğer
+  jetonlarda eskisi gibi. 👤/🧠 öncelik sırası aynı (`efekt-baglama.json` `rozet`).
+- **Kapsam:** yalnız savaş jetonu (`AvatarCircle` `figure`, `TokenFigure` `figure`; yalnız MapBattle verir). Dungeondex portresi,
+  kurulum ve diğer ekranlar değişmedi. Mühür Ruhu/kadim/mücevher görselleri listede yok (kendi `olcek`leriyle eskisi gibi).
+- **Kontrol:** masaüstü 1280×640 ve telefon dikey 390×844 (DOM ölçüsü: figür altıgende, can çubuğu figürün altında, rozetlerin sağ kenarı
+  figürün solunda); multiHex açıkken boss'lar Medium (ölçek değişmez). Önce/sonra `docs/zihin-atlama/boss-jeton-once-sonra.png` (Mora;
+  Tarvok ve Hex aynı veri yolu, görsel olarak ayrıca bakılmadı).
+
 ## GAZ-DALGA: gaz dokularına yavaş hareket (2026-11-30; yalnız görünüm, kural/kayıt sürümü aynı)
 
 - **Yöntem:** yalnız desenin çizildiği dikdörtgen kayar (CSS transform, `src/styles.css` `gaz-*` @keyframes; `SpriteZone.tsx`
