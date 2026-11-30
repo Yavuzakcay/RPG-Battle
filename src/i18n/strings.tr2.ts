@@ -997,7 +997,7 @@ export const TR_EXTRA = {
       l: { damage: 'Hasar', twoHand: 'iki elle', range: 'Menzil', reach: 'Erişim', mastery: 'Ustalık', props: 'Özellikler', ac: 'AC', save: 'Kurtarma zarı',
         area: 'Alan', burning: 'Yanma', conditions: 'Durumlar', escape: 'Kurtulma', heal: 'İyileştirme', tempHp: 'Geçici HP', duration: 'Süre', coat: 'Silaha sürülür',
         bonus: 'Büyülü bonus', onHit: 'İsabette', spells: 'Yüklü büyüler', charges: 'Yük', attune: 'Uyum', cost: 'Maliyet', weight: 'Ağırlık', rarity: 'Nadirlik',
-        don: 'Giyme / çıkarma', strength: 'Güç şartı', stealth: 'Gizlen', category: 'Sınıf', reason: 'Not', diff: 'Oyunda farklı', fixedDc: 'Sabit DC', setAbility: 'Yetenek değeri',
+        don: 'Giyme / çıkarma', strength: 'Güç şartı', stealth: 'Gizlen', category: 'Sınıf', reason: 'Not', diff: 'Oyunda farklı', fixedDc: 'Sabit DC', setAbility: 'Yetenek değeri', requires: 'Giyme şartı',
         base: 'Taban silah / zırh', baseDiff: 'Taban farkı (henüz oyunda yok)', attuneBy: 'Uyum koşulu', source: 'Kaynak', features: 'Çalışan / çalışmayan güç' },
       katNadirlik: { olagandisi: 'Sıra Dışı', nadir: 'Nadir', cokNadir: 'Çok Nadir', efsanevi: 'Efsanevi', yadigar: 'Yadigâr' } as Record<string, string>,
       katDurum: { calisir: 'çalışır', kismi: 'kısmen çalışır', planli: 'planlı (henüz oyunda yok)', calismiyor: 'çalışmıyor' } as Record<string, string>,
@@ -1019,7 +1019,7 @@ export const TR_EXTRA = {
         coatUse: (act: string) => `${act}: silaha sürülür, sonraki isabetlere ek hasar.`, effectUse: (act: string, ft: number) => `${act}; ${ft ? `${ft} ft içindeki birine ya da kendine` : 'kendine'}.`,
         rounds: (n: number) => (n >= 10 && n % 10 === 0 ? `${n / 10} dakika` : `${n} tur`), perCast: (n: number) => `${n} yük`, attune: 'Uyum gerekir.',
         weapon: (n: number) => `saldırı ve hasar +${n}`, armor: (n: number) => `AC +${n}`, spell: (n: number) => `büyü saldırısı ve DC +${n}`, save: (n: number) => `kurtarma zarları +${n}`,
-        unarmored: (n: number) => `zırhsızken AC +${n}`, vs: (list: string) => `yalnız: ${list}`, critOnly: 'yalnız doğal 20', approx: (s: string) => `≈ ${s}`,
+        unarmored: (n: number) => `zırhsızken AC +${n}`, unarmoredBase: (n: number) => `zırhsızken taban AC ${n} + DEX`, requires: (ab: string, n: number) => `${ab} ${n} gerekir`, vs: (list: string) => `yalnız: ${list}`, critOnly: 'yalnız doğal 20', approx: (s: string) => `≈ ${s}`,
         simple: 'Basit silah', martial: 'Savaş silahı', ranged: 'menzilli', melee: 'yakın dövüş', ammo: (s: string) => `mühimmat: ${s}`,
       },
       feature: {

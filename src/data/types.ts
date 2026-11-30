@@ -1097,6 +1097,12 @@ export interface Item {
   attack?: number;
   /** Kuyruk 19: savaşta etkisi yok (gerekçe; envanterde "savaş dışı" etiketi). */
   offCombat?: string;
+  /**
+   * Görev MORA-CUBBE-VE-DENGE: giyme/uyum şartı (yetenek puanı en az `min`). Şart karakterin son puanına bakar (geçmiş, alt soy,
+   * seviye yuvası artışları, sınıf artışları ve şartsız eşyaların "en az" etkileri dahil; `stats.ts` `finalScores`). Karşılanmazsa
+   * eşyanın hiçbir etkisi uygulanmaz (`activeItemNames`; 4. uyumlu eşya gibi) ve oluşturucu nedenini söyler (`issues.itemRequires`).
+   */
+  requires?: { ability: Ability; min: number };
   /** Görev P7: eşya kancası: ek paket ilkelleri ve yaratıkları (`cagir`, `ekSaldiri`…; `paket/bag.ts` `itemBag`). */
   paket?: { ilkeller: Array<Record<string, unknown> & { tur: string }>; yaratiklar?: Array<Record<string, unknown>> };
 }

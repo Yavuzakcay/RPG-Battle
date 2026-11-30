@@ -20,8 +20,8 @@ import { signature } from './mc3EskiYeni';
 import { ZIHIN_VERSION } from '../battle/zihinSurum';
 
 const KAYITLAR = Object.entries((registry as unknown as { kagitlar: Record<string, { sheet: CharacterSheet }> }).kagitlar).filter(([, k]) => k.sheet.bossProfili);
-/** ZIHIN-ATLAMA-1 öncesi ağaç (birlesik 0cc23b87), kural sürümü 114, tohum 7. Mora ZIHIN-ATLAMA-2'de yeniden (kâğıtta DEX 14 → 13, AC 16). */
-const ALTIN: Record<string, string> = { mora: '9aca16b1', tarvok: 'afa0fa02', hex: 'b578fe2e' };
+/** ZIHIN-ATLAMA-1 öncesi ağaç (birlesik 0cc23b87), kural sürümü 114, tohum 7. Mora ZIHIN-ATLAMA-2'de yeniden (kâğıtta DEX 14 → 13, AC 16); MORA-CUBBE-VE-DENGE'de yeniden aynı ağaçta (DEX 14, cübbe 12 + 2: AC 16). */
+const ALTIN: Record<string, string> = { mora: 'd2b71200', tarvok: 'afa0fa02', hex: 'b578fe2e' };
 
 function fnv(s: string): string {
   let h = 2166136261;
