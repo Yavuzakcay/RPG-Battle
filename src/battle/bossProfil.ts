@@ -68,6 +68,12 @@ export interface ZihinAtlama {
   yetenek: Ability;
   tavan?: number;
   bos?: { kacinma?: { yetenek: Ability; dc: number; esya?: string } };
+  /**
+   * Görev MORA-CUBBE-VE-DENGE (kural sürümü 117+; 116 ve altında okunmaz): açılış hamlesi. Savaş başlar başlamaz, ilk turdan önce
+   * inisiyatif sırasında ilk oynayacak uygun düşmana aynı save (`dc`, `yetenek`); uygun değilse sıradaki. `eylem: 'bonus'`: zihin
+   * atlayanın 1. turdaki bonus eylemi harcanır. Zincir sayacına ve tavana girmez (`zihinAtlama.ts` `mindOpeningEvents`).
+   */
+  acilis?: { eylem: 'bonus' };
 }
 export const ZIHIN_TAVAN = 12;
 const ABILITIES: readonly Ability[] = ['str', 'dex', 'con', 'int', 'wis', 'cha'];
@@ -77,7 +83,11 @@ function zihinHatalari(z: unknown, where: string): string[] {
   if (!z || typeof z !== 'object' || Array.isArray(z)) return [`${w}: nesne olmalı`];
   const x = z as Record<string, unknown>;
   const out: string[] = [];
-  for (const k of Object.keys(x)) if (!['ad', 'dc', 'yetenek', 'tavan', 'bos'].includes(k)) out.push(`${w}: bilinmeyen alan "${k}"`);
+  for (const k of Object.keys(x)) if (!['ad', 'dc', 'yetenek', 'tavan', 'bos', 'acilis'].includes(k)) out.push(`${w}: bilinmeyen alan "${k}"`);
+  if (x.acilis !== undefined) {
+    const a = x.acilis as Record<string, unknown> | null;
+    if (!a || typeof a !== 'object' || Array.isArray(a) || a.eylem !== 'bonus' || Object.keys(a).length !== 1) out.push(`${w}.acilis: { eylem: "bonus" } olmalı`);
+  }
   const ad = x.ad as Record<string, unknown> | undefined;
   if (ad !== undefined && (!ad || typeof ad !== 'object' || typeof ad.tr !== 'string' || typeof ad.en !== 'string' || !ad.tr || !ad.en || Object.keys(ad).length !== 2)) out.push(`${w}.ad: { tr, en } dolu metin olmalı`);
   if (!dcOk(x.dc)) out.push(`${w}.dc: 1–30 tam sayı olmalı`);

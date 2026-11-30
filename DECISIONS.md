@@ -2,6 +2,30 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## MORA-CUBBE-VE-DENGE 2) Açılış hamlesi: savaş başında bonus eylemle zihin atlama (2026-11-30; kural sürümü 117, kayıt sürümü 32)
+
+- **Kural (veride, kodda ad yok):** boss profilinde `zihinAtlama.acilis: { eylem: "bonus" }` (Mora kâğıdında açık). Savaş başlar başlamaz,
+  ilk turdan önce (`start_battle` sonu; `zihinAtlama.ts` `mindOpeningEvents`) zihin atlayan inisiyatif sırasında ilk oynayacak uygun düşmana
+  normal zincir save'ini yaptırır (WIS, profildeki DC). Uygunluk atlama kuralıyla aynı (`mindTargetProblem`: ölü/0 HP/haritada değil,
+  bağışık, PfEG, ele geçirilmiş, başka zihinde); menzil/görüş şartı atlamada yok, açılışta da yok. Uygun değilse sıradaki; kimse uygun
+  değilse hamle olmaz. Bonus eylemi kullanamayan (Incapacitated, 0 HP, haritada değil, zaten konakta) açılış yapmaz.
+- **Sonuç:** save tutarsa zihin bedeninde kalır; tutmazsa zihin o bedende başlar (konak bossun tarafına geçer, kendi sırası bossu yönetenle
+  oynanır; zincir ve boş beden kuralları aynen). Açılış zincir sayacına ve tur tavanına girmez, pencere açmaz: bossun kendi turunda zincir
+  sıfırdan başlar, konağın penceresi bossun tur başında (`mind_window`) açılır.
+- **Bonus eylem:** 1. turdaki bonus eylem harcanır. Sıra o an bosstaysa ekonomiye hemen yazılır; değilse işaret `zihin.acilisBonus` (tur
+  numarası) bossun 1. turunun başında bonus eylemi harcanmış yapar ve silinir (`reduce.ts` `turn_ended`). Boss kendi turunu ayrıca oynar.
+- **Olay ve kayıt:** `mind_jump` `acilis: true` (+ önceki `save_resolved`); zar save atanın (`rollTag` `by: hedef`): fiziksel zar kipinde
+  oyuncudan istenir, girilen zarla adım yeniden çalışır (test). Günlükte "Açılış · Zihin Bükücü (bonus eylem): …" / "Opening · Mindbender
+  (bonus action): …". Replay aynı durum. Kural sürümü 117 (`zihinSurum.ts` `ZIHIN_ACILIS_VERSION`; 116 ve altında alan okunmaz), kayıt
+  sürümü 32 (31 yüklenir: alan yok).
+- **Testler:** `zihinAtlama.test.ts` (şema; save tutmaz/tutar; boss sırada sonra: hedef ilk parti üyesi, bonus eylem bossun turunda düşer;
+  uygun hedef yok → sıradaki, kimse yok → hamle yok; 116'da yok; fiziksel zar; gerçek kurulumda start_battle olayları, TR/EN günlük,
+  replay). Regresyon `zihinAtlamaRegresyon.test.ts`: açılışsız kâğıt bosslar (Tarvok, Hex) 117 = 114 altını; Çöl/Kale/Mağara/Orman
+  (3 tohum) 117 = 116.
+- **Doğrulama:** typecheck; `zihinAtlama` (26), `zihinAtlamaRegresyon`, `entegrasyon112Regresyon` (güncel sürüm = en büyük sürüm sabiti),
+  `bossProfil`, `bossKarakter`, `bossEsya113`, `logEntries`, `battleSave`, `k59uyum`: 8 dosya geçti. Build: ana parça 474,05 kB / 500.
+  check:harita ve check:ses çalıştırılmadı (kullanıcı kararı).
+
 ## MORA-CUBBE-VE-DENGE 1) CUBBE-KAYIT: Kör Nokta Cübbesi PDF değerleri ve eşya giyme şartı (2026-11-30; kural sürümü 116 ve kayıt sürümü 31 aynı)
 
 - **Cübbe (`data/items-katalog.json` `robe-of-the-blindspot`):** `unarmoredBase` 15 → 12, `acBonus: 2` (PDF: AC 12 + DEX, +2 AC). Mora'nın

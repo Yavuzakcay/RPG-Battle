@@ -479,6 +479,8 @@ export function describeEvent(event: BattleEvent, state: BattleState): string {
     case 'possession_resisted':
       return L.possessionResisted(n(event.hostId), n(event.possessorId));
     case 'mind_jump':
+      // Görev MORA-CUBBE-VE-DENGE (117+): açılış hamlesi (savaş başında, bonus eylem).
+      if (event.acilis) return L.mindOpening(n(event.jumperId), n(event.targetId), event.success, mindName(state, event.jumperId));
       return L.mindJump(n(event.jumperId), n(event.targetId), event.success, mindName(state, event.jumperId));
     case 'mind_window':
       return L.mindWindow(n(event.jumperId), n(event.hostId), mindName(state, event.jumperId));
