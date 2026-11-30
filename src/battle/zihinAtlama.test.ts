@@ -9,6 +9,10 @@ import katalog from '../../data/items-katalog.json';
 import { combatantFromSheet, execute, startBattle, setDefaultRuleVersion } from './index';
 import type { AttackOption, BattleEvent, BattleState, Combatant, Command } from './index';
 import { mindOpeningEvents } from './zihinAtlama';
+import aiData from '../../data/yapay-zeka.json';
+import { bossSpellRank } from './ai/evaluate';
+import { MORA_DENGE_VERSION } from './moraDengeSurum';
+import { wardSources } from './divine';
 import { enterDice, newBook, runWithDice } from '../rules/manualDice';
 import { applyEvents } from './reduce';
 import { chooseCommand } from './ai';
@@ -296,12 +300,20 @@ describe('MORA-GUC-ADI: görünen ad', () => {
 });
 
 describe('MORA-DENGE (a): yapay zekânın bedenine dönmesi', () => {
-  it('zincir kesilince konak sağlıklı olsa da bedenine döner', () => {
+  it('zincir kesilince: `zincirBitinceDon` açıkken konak sağlıklı olsa da bedenine döner, kapalıyken (MORA-CUBBE-VE-DENGE 3a verisi) konakta kalır', () => {
     let s = field([boss({ dc: 16, yetenek: 'wis' }), hero('A', -20), hero('B', 30), hero('C', 30)]);
     s = jump(s);
     s = run(s, { type: 'mind_jump', actorId: 'M' }).state; // B direnir: zincir kesildi
     s = { ...s, combatants: { ...s.combatants, A: { ...(s.combatants.A as Combatant), economy: { ...(s.combatants.A as Combatant).economy, action: true, attacksLeft: 0 }, movementUsed: 99 } } };
-    expect(chooseCommand(s).type).toBe('mind_return');
+    const z = (aiData as unknown as { zihin: { zincirBitinceDon: boolean } }).zihin;
+    const was = z.zincirBitinceDon;
+    try {
+      z.zincirBitinceDon = true;
+      expect(chooseCommand(s).type).toBe('mind_return');
+      z.zincirBitinceDon = false;
+      expect(chooseCommand(s).type).not.toBe('mind_return');
+    } finally { z.zincirBitinceDon = was; }
+    expect(was).toBe(false);
   });
   it('turun başında bedenin turu daha değerliyse konağın saldırısından önce bedenine döner', () => {
     let s = field([boss(FAIL_ALL), hero('A', 0, { weaponOptions: [club(-30, '1')] }), hero('B', 0), hero('C', 0)]);
@@ -410,4 +422,82 @@ describe('MORA-CUBBE-VE-DENGE 2: açılış hamlesi (kural sürümü 117)', () =
     await setLang('en');
     try { expect(describeEvent(open!, s.state)).toMatch(/^Opening · Mindbender \(bonus action\)/); } finally { await setLang('tr'); }
   }, 120_000);
+});
+
+describe('MORA-CUBBE-VE-DENGE 3a: öncelikli kontrol büyüleri (yalnız YZ)', () => {
+  const PRI = { buyuler: ['Hypnotic Pattern', 'Dominate Person'], turEnCok: 2 };
+  it('profil şeması: yz.buyuOnceligi', () => {
+    expect(bossProfilHatalari({ yz: { buyuOnceligi: PRI } })).toEqual([]);
+    expect(bossProfilHatalari({ yz: { buyuOnceligi: { buyuler: [], turEnCok: 2 } } } as never).length).toBeGreaterThan(0);
+    expect(bossProfilHatalari({ yz: { buyuOnceligi: { buyuler: ['Hypnotic Pattern'], turEnCok: 0 } } } as never).length).toBeGreaterThan(0);
+  });
+  it('ilk turlarda listedeki büyü sırası; turEnCok geçince öncelik yok', () => {
+    const b = boss(FAIL_ALL, CURRENT_RULES);
+    const m = { ...b, bossProfil: { ...b.bossProfil!, yz: { ...(b.bossProfil!.yz ?? {}), buyuOnceligi: PRI } } } as Combatant;
+    const cast = (spellName: string): Command => ({ type: 'cast_spell', actorId: 'M', spellName, targetId: 'A' });
+    expect(bossSpellRank({ round: 1, kuralSurumu: CURRENT_RULES }, m, cast('Dominate Person'))).toBe(1);
+    expect(bossSpellRank({ round: 2, kuralSurumu: CURRENT_RULES }, m, cast('Hypnotic Pattern'))).toBe(0);
+    expect(bossSpellRank({ round: 3, kuralSurumu: CURRENT_RULES }, m, cast('Hypnotic Pattern'))).toBe(-1);
+    expect(bossSpellRank({ round: 1, kuralSurumu: CURRENT_RULES }, m, cast('Fire Bolt'))).toBe(-1);
+    // 117 ve altı: alan okunmaz (eski sürüm Mora altınları aynı).
+    expect(bossSpellRank({ round: 1, kuralSurumu: MORA_DENGE_VERSION - 1 }, m, cast('Dominate Person'))).toBe(-1);
+  });
+  it('1. turda kümelenmiş düşmanlara karşı bossun seçimi öncelikli kontrol büyüsü', () => {
+    const b = boss(FAIL_ALL, CURRENT_RULES);
+    const m = { ...b, bossProfil: { ...b.bossProfil!, yz: { ...(b.bossProfil!.yz ?? {}), buyuOnceligi: PRI } } } as Combatant;
+    const s = field([m, hero('A', 0), hero('B', 0), hero('C', 0)], CURRENT_RULES);
+    const near = { ...s, combatants: { ...s.combatants, C: { ...(s.combatants.C as Combatant), pos: o(6, 6) } } };
+    // Bonus eylemler (eşya düğmeleri, Innate Sorcery) önce gelebilir: ilk büyüye dek ilerle.
+    let st: BattleState = near;
+    let cast: Command | undefined;
+    for (let i = 0; i < 6 && !cast; i++) {
+      const cmd = chooseCommand(st);
+      if (cmd.type === 'cast_spell') cast = cmd;
+      else if (cmd.type === 'end_turn') break;
+      else st = run(st, cmd).state;
+    }
+    expect(cast?.type).toBe('cast_spell');
+    expect(PRI.buyuler).toContain((cast as { spellName: string }).spellName);
+  });
+});
+
+describe('MORA-CUBBE-VE-DENGE 3b (kural sürümü 118): sarkaç büyü odağı ve cübbenin Algıdan Silinme\'si', () => {
+  it('Filakteri Sarkacı: büyü saldırısı +3, DC +2 (118+); 117 ve altında yok', () => {
+    const pend = (katalog as unknown as { esyalar: Array<{ id: string; name: string; bonus?: Record<string, number> }> }).esyalar.find((i) => i.id === 'abandoned-phylactery-pendulum')!;
+    expect(pend.bonus).toMatchObject({ spellAttack: 3, spellDc: 2 });
+    const sheet = robeSheet();
+    const without = { ...sheet, itemNames: sheet.itemNames.filter((n) => n !== pend.name) };
+    setDefaultRuleVersion(MORA_DENGE_VERSION);
+    const a = combatantFromSheet(sheet, { id: 'M', ownerId: '', side: 'enemies' });
+    const b = combatantFromSheet(without, { id: 'M', ownerId: '', side: 'enemies' });
+    expect(a.spellAttack! - b.spellAttack!).toBe(3);
+    expect(a.spellSaveDc! - b.spellSaveDc!).toBe(2);
+    // Çoklu sınıfın sınıf başına değerleri de.
+    for (const k of Object.keys(a.spellByClass ?? {})) {
+      expect(a.spellByClass![k]!.attack - b.spellByClass![k]!.attack, k).toBe(3);
+      expect(a.spellByClass![k]!.dc - b.spellByClass![k]!.dc, k).toBe(2);
+    }
+    setDefaultRuleVersion(MORA_DENGE_VERSION - 1);
+    const old = combatantFromSheet(sheet, { id: 'M', ownerId: '', side: 'enemies' });
+    const oldB = combatantFromSheet(without, { id: 'M', ownerId: '', side: 'enemies' });
+    expect(old.spellAttack).toBe(oldB.spellAttack);
+    expect(old.spellSaveDc).toBe(oldB.spellSaveDc);
+  });
+  it('Kör Nokta Cübbesi: 30 ft ve ötesinden saldırı dezavantajlı (saldıran Frightened ise 15 ft); daha yakından yok; 117\'de yok', () => {
+    const m = boss(FAIL_ALL, MORA_DENGE_VERSION);
+    const s = field([m, hero('A', 0), hero('B', 0), hero('C', 0)], MORA_DENGE_VERSION);
+    const at = (st: BattleState, id: string, p: Offset): BattleState => ({ ...st, combatants: { ...st.combatants, [id]: { ...(st.combatants[id] as Combatant), pos: p } } });
+    const dis = (st: BattleState, frightened = false) => {
+      const atk = st.combatants.C as Combatant;
+      const a2 = frightened ? { ...atk, conditions: [...atk.conditions, 'Frightened' as const] } : atk;
+      return wardSources(st, a2, st.combatants.M as Combatant).some((x) => x.effect === 'disadvantage' && x.reason === ROBE_NAME);
+    };
+    // M (2,5); C 6 altıgen uzakta = 30 ft.
+    expect(dis(at(s, 'C', o(8, 5)))).toBe(true);
+    expect(dis(at(s, 'C', o(7, 5)))).toBe(false);
+    expect(dis(at(s, 'C', o(5, 5)), true)).toBe(true);
+    expect(dis(at(s, 'C', o(4, 5)), true)).toBe(false);
+    const old = { ...at(s, 'C', o(8, 5)), kuralSurumu: MORA_DENGE_VERSION - 1 };
+    expect(dis(old)).toBe(false);
+  });
 });

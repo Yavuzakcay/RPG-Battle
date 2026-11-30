@@ -281,7 +281,7 @@
               "tr": "Zihin Bükücü",
               "en": "Mindbender"
             },
-            "dc": 16,
+            "dc": 18,
             "yetenek": "wis",
             "tavan": 12,
             "bos": {
@@ -309,7 +309,16 @@
             "esyaOnceligi": [
               "abandoned-phylactery-pendulum",
               "robe-of-the-blindspot"
-            ]
+            ],
+            "buyuOnceligi": {
+              "buyuler": [
+                "Forcecage",
+                "Dominate Person",
+                "Hypnotic Pattern",
+                "Mass Suggestion"
+              ],
+              "turEnCok": 2
+            }
           }
         }
       }

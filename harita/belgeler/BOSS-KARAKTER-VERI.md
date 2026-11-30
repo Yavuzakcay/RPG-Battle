@@ -91,7 +91,7 @@ canavarı değil; güçler eşya ve sınıf verisinden).
 
 | Güç | Ne yapar | Durum |
 |---|---|---|
-| Büyü odağı | Wizard/Sorcerer/Warlock ortak odak; büyü saldırısı +3, DC +2; hedef Frightened/Charmed/Unconscious ise DC +3 | eşya kancası eksik (saldırı ve DC ayrı bonus, koşullu DC) |
+| Büyü odağı | Wizard/Sorcerer/Warlock ortak odak; büyü saldırısı +3, DC +2; hedef Frightened/Charmed/Unconscious ise DC +3 | **kısmen (118, MORA-CUBBE-VE-DENGE)**: `bonus.spellAttack` 3, `bonus.spellDc` 2 (çoklu sınıfın sınıf başına değerlerine de); koşullu DC +3 yok |
 | Silah | +3 asa, 1d6+3 ezici + 2d6 psişik | çalışıyor |
 | Silah: geri itme | isabette 10 ft geri itme | eşya kancası eksik (forcedMove hazır) |
 | Korku Beslemesi | 60 ft'teki Frightened düşman tur başı 1d8 psişik; bu hedeflere psişik/nekrotik büyülere +1d8 | eşya kancası eksik |
@@ -111,7 +111,7 @@ canavarı değil; güçler eşya ve sınıf verisinden).
 | Cübbe | zırh eğitimi gerekmeden AC 12 + DEX, +2 AC; WIS 16 gerekir | çalışıyor (MORA-CUBBE-VE-DENGE: `unarmoredBase` 12 + `acBonus` 2, genel giyme şartı `requires`) |
 | Zihin Kalkanı | psişik direnci, Charmed/Frightened bağışıklığı | çalışıyor |
 | Yüzyıllık Nöbet | konsantrasyon save'ine +3 | eşya kancası eksik |
-| Algıdan Silinme | 30 ft ve ötesinden (hedef Frightened ise 15 ft) saldırılar dezavantajlı | eşya kancası eksik (rangeBlindspotDisadvantage) |
+| Algıdan Silinme | 30 ft ve ötesinden (hedef Frightened ise 15 ft) saldırılar dezavantajlı | **çalışıyor (118, MORA-CUBBE-VE-DENGE)**: pasif `attackedDisFromFt` 30 / `attackedDisFromFtFrightened` 15 (saldıran Frightened ise); yatay gövde aralığı × 5 ft |
 | Gölge Kayması | 2/UD, tepki: hasarı yarıla, kâbus sureti bırak, 20 ft görüş içinde fırsat saldırısız ışınlan; suret sonraki tur başı patlar: 5 ft DC 19 WIS 2d8 psişik + 1 tur Frightened | **çalışıyor (113)**: her hasarda tepki (`damageReduceHook.ts`; olay `stone_endurance` biçimi), görüş hattında 20 ft içindeki boş altıgene ışınlanma (⚠ varış otomatik: düşmanlardan en uzak), suret sonraki tur başında patlar (bitişik düşmanlar DC 19 WIS, 2d8 psişik + 1 tur Frightened; ⚠ başarıda etki yok). Aynı saldırıda başka tepki harcandıysa tetiklenmez (`reactedTarget`, 113+) |
 | Zihin Perdesi | 1/UD, bonus: 2 tur Invisible; kontrol/korku/aldatma büyüleri bozmaz, doğrudan hasar 1 tur sonra açar | **çalışıyor (113)**: bonus eylem, 2 tur Invisible (`breakOnAct` yok: kontrol/korku büyüleri bozmaz); hasar veren saldırı ya da büyüden sonra o turun sonunda biter (`p113.perde`) |
 | Set Sinerjisi | suret korkuttuğunda sarkaca +1 yük; sana karşı Counterspell ve Dispel Magic dezavantajlı | eşya kancası eksik |

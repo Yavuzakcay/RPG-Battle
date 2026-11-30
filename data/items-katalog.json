@@ -9561,7 +9561,9 @@
    "weight": 5.0,
    "effects": {},
    "bonus": {
-    "weapon": 3
+    "weapon": 3,
+    "spellAttack": 3,
+    "spellDc": 2
    },
    "onHit": {
     "dice": "2d6",
@@ -9588,8 +9590,8 @@
      {
       "ad": "Büyü odağı",
       "metin": "Büyücü, Sorcerer ve Warlock büyülerinin tamamı için ortak odak sayılır. Büyü saldırı zarlarına +3, büyü kurtarma zarı DC'sine +2 bonus verir (hedef Frightened, Charmed veya Unconscious ise DC +3 olur).",
-      "durum": "planli",
-      "not": "büyü saldırısına +3 ile DC'ye +2 ayrı değer; motorda tek büyü bonusu (bonus.spell) var; Frightened/Charmed/Unconscious hedefe DC +3 koşulu yok"
+      "durum": "kismi",
+      "not": "MORA-CUBBE-VE-DENGE (kural sürümü 118): büyü saldırısı +3, DC +2 ayrı bonus (`bonus.spellAttack`, `bonus.spellDc`; çoklu sınıfta her sınıfın değerine). Frightened/Charmed/Unconscious hedefe DC +3 koşulu yok."
      },
      {
       "ad": "Silah",
@@ -9803,7 +9805,9 @@
     "immune": [
      "Charmed",
      "Frightened"
-    ]
+    ],
+   "attackedDisFromFt": 30,
+   "attackedDisFromFtFrightened": 15
    },
    "katalog": {
     "ref": "BOSS#2",
@@ -9838,8 +9842,8 @@
      {
       "ad": "Algıdan Silinme",
       "metin": "Senden 30 ft veya daha uzaktaki düşmanların tüm saldırı zarları Dezavantajlıdır (hedef Frightened ise bu mesafe 15 ft'e daralır).",
-      "durum": "planli",
-      "not": "yeni kanca ya da paket ilkeli gerekir (KATALOG-2)"
+      "durum": "calisir",
+      "not": "MORA-CUBBE-VE-DENGE (kural sürümü 118): pasif `attackedDisFromFt` 30 / `attackedDisFromFtFrightened` 15 (saldıran Frightened ise); uzaklık yatay gövde aralığı × 5 ft. ⚠ Kozmik Alev kilidi yok."
      },
      {
       "ad": "Gölge Kayması (2/UD, Tepki)",

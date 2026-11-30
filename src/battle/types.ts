@@ -340,6 +340,12 @@ export interface ActiveEffect {
   resist?: string[];
   /** Görev B1: bu yaratığa saldırılar dezavantajlı (Blur). */
   attackedDis?: boolean;
+  /**
+   * Görev MORA-CUBBE-VE-DENGE 3b (118+; `moraDengeSurum.ts`): bu uzaklıktan (ft) ya da daha uzaktan gelen saldırı dezavantajlı; saldıran
+   * Frightened ise `attackedDisFromFtFrightened` (verilmişse). Yatay gövde aralığı (`body.ts` `gap`) × 5 ft.
+   */
+  attackedDisFromFt?: number;
+  attackedDisFromFtFrightened?: number;
   /** Görev B1: bu yaratığın saldırıları dezavantajlı (`melee`: yalnızca yakın dövüş; `single`: ilk saldırıdan sonra biter). */
   attackDis?: { melee?: boolean; single?: boolean; str?: boolean; /** Görev SAKATLIK-S1: yalnız menzilli saldırı (bulanık görüş). */ ranged?: boolean; /** Görev TE99 (99+): yalnız STR/DEX'li saldırı (eğitimsiz zırh; SRD 5.2.1 s. 92). */ strDex?: boolean };
   /** Görev K9d: büyü yapılamaz (eğitimsiz zırh; SRD 5.2.1 Armor Training). */

@@ -14,6 +14,8 @@ import { b94On } from './b94Surum';
 import { b98On } from './b98Surum';
 import { soyFeatureProblem } from './soyEtki';
 import { adjacent3D, k73bOn } from './adjacency';
+import { moraDengeOn } from './moraDengeSurum';
+import { gap as bodyGap } from './body';
 import { circleAttackDis } from './possessionCore';
 import { healRoll } from './healMax';
 import { distance as hexDistance } from '../rules/hex';
@@ -341,6 +343,14 @@ export function wardSources(state: BattleState, attacker: Combatant, target: Com
   for (const e of target.effects ?? []) if (e.attackedDis && !(e.sensesPierce && senseSees(state, attacker, target))) out.push({ effect: 'disadvantage', reason: e.name });
   // Mekanik matris B13 (sürüm 83+, `syncAuras`): Holy Aura yayılımındaki dosta "other creatures have Disadvantage on attack rolls against them".
   if (target.allyAura?.attackedDis) out.push({ effect: 'disadvantage', reason: target.allyAura.name });
+  // Görev MORA-CUBBE-VE-DENGE 3b (118+): uzaktan gelen saldırıya dezavantaj (Kör Nokta Cübbesi "Algıdan Silinme").
+  if (moraDengeOn(state)) {
+    for (const e of target.effects ?? []) {
+      if (!e.attackedDisFromFt) continue;
+      const ft = attacker.conditions.includes('Frightened') && e.attackedDisFromFtFrightened ? e.attackedDisFromFtFrightened : e.attackedDisFromFt;
+      if (attacker.pos && target.pos && bodyGap(state, attacker, target) * 5 >= ft) out.push({ effect: 'disadvantage', reason: e.name });
+    }
+  }
   // Görev B4: işaretli hedefe saldırı avantajlı (Faerie Fire).
   // Kuyruk A7 (Faerie Fire, `attackedAdvSee`): yalnızca hedefi gören saldırana (Blinded değil, karanlıkta görüyor).
   const sees = () => !attacker.conditions.includes('Blinded') && canSee(state, attacker, target);

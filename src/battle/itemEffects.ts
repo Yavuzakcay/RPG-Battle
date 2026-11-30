@@ -32,6 +32,8 @@ export function itemHitsFor(actor: Combatant, option: AttackOption, target: Comb
 export interface ItemParts {
   traits: string[]; fallReduction: number; noStealthDis: boolean; rangedReduce?: string;
   effects: ActiveEffect[]; hits: ItemHit[]; casts: Record<string, { dc?: number; attack?: number }>; spellBonus: number;
+  /** Görev MORA-CUBBE-VE-DENGE 3b (118+): ayrı büyü saldırısı / DC bonusu (en büyüğü). */
+  spellAttackBonus: number; spellDcBonus: number;
   addSpells: string[]; addResources: Record<string, number>; addFree: Record<string, string>; weaponBonus: number;
   /** Görev TE99: cephane bonusu (Ammunition, +N) ve onun dışındaki silah bonusu ayrı (99+ yalnız cephaneli silaha). */
   ammoBonus: number; weaponBonusNoAmmo: number;
@@ -56,6 +58,8 @@ export function itemParts(owned: string[], ownerId: string, bind: BindFn = () =>
   let ammoBonus = 0;
   let weaponBonusNoAmmo = 0;
   let spellBonus = 0;
+  let spellAttackBonus = 0;
+  let spellDcBonus = 0;
   const boundBonus: Record<string, number> = {};
   let looseBonus = 0;
   for (const it of list) {
@@ -79,6 +83,8 @@ export function itemParts(owned: string[], ownerId: string, bind: BindFn = () =>
     weaponBonus = Math.max(weaponBonus, it.bonus?.weapon ?? 0);
     if (it.bonus?.ammoOnly) ammoBonus = Math.max(ammoBonus, it.bonus.weapon ?? 0); else weaponBonusNoAmmo = Math.max(weaponBonusNoAmmo, it.bonus?.weapon ?? 0);
     spellBonus = Math.max(spellBonus, it.bonus?.spell ?? 0);
+    spellAttackBonus = Math.max(spellAttackBonus, it.bonus?.spellAttack ?? 0);
+    spellDcBonus = Math.max(spellDcBonus, it.bonus?.spellDc ?? 0);
     if (it.spells?.length) {
       const res = `item:${it.id}`;
       addResources[res] = it.charges ?? 1;
@@ -86,7 +92,7 @@ export function itemParts(owned: string[], ownerId: string, bind: BindFn = () =>
       for (const sp of it.spells) { addFree[sp.name] ??= res; addSpells.push(sp.name); }
     }
   }
-  return { traits, fallReduction, noStealthDis, ...(rangedReduce ? { rangedReduce } : {}), effects, hits, casts, spellBonus, addSpells, addResources, addFree, weaponBonus, ammoBonus, weaponBonusNoAmmo, boundBonus, looseBonus };
+  return { traits, fallReduction, noStealthDis, ...(rangedReduce ? { rangedReduce } : {}), effects, hits, casts, spellBonus, spellAttackBonus, spellDcBonus, addSpells, addResources, addFree, weaponBonus, ammoBonus, weaponBonusNoAmmo, boundBonus, looseBonus };
 }
 
 /**

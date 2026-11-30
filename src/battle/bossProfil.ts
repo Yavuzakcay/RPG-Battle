@@ -22,6 +22,7 @@ import { faz2Errors } from '../rules/faz2Schema';
 import type { LegendaryAction, LegendarySpec } from './boss';
 import { FAZ2_VERSION } from './faz2Surum';
 import { BOSS_ESYA113_VERSION } from './bossEsya113Surum';
+import { MORA_DENGE_VERSION } from './moraDengeSurum';
 import { items } from '../data';
 import { allGuc, allyOnlyMonster } from './katalog109Data';
 import type { Ability } from '../rules/abilities';
@@ -47,13 +48,18 @@ export interface BossProfil {
    * cezasının çarpanı; `guclu`: `yuvaEnAz` ve üstü slotlu büyü yalnız `zaman` koşulunda harcanır: hep / yariCan / faz2),
    * `esyaOnceligi`: imza eşyalarının kimlikleri (sırayla; düğmeleri aday kesiminde öne alınır ve puana ek alır).
    */
-  yz?: { ucus?: boolean; rol?: BossYzRol; kaynak?: BossYzKaynak; esyaOnceligi?: string[] };
+  yz?: { ucus?: boolean; rol?: BossYzRol; kaynak?: BossYzKaynak; esyaOnceligi?: string[]; buyuOnceligi?: BossYzBuyuOnceligi };
   tetikler?: BossTetik[];
   katalog?: string;
   gorsel?: string;
   cr?: string;
   /** Görev ZIHIN-ATLAMA-1 (kural sürümü 116+; 115 ve altında okunmaz): zincirli zihin atlama (`zihinAtlama.ts`). */
   zihinAtlama?: ZihinAtlama;
+  /**
+   * Görev MORA-CUBBE-VE-DENGE 3d (kural sürümü 118+; 117 ve altında okunmaz): kâğıt bossun can eki (en yüksek ve başlangıç HP'ye;
+   * kâğıdın türetilmiş canının üstüne, denge kolu). 1–500.
+   */
+  canEk?: number;
 }
 
 /**
@@ -113,11 +119,17 @@ function zihinHatalari(z: unknown, where: string): string[] {
   return out;
 }
 
-const KNOWN = new Set(['efsanevi', 'lr', 'faz2', 'yz', 'tetikler', 'katalog', 'gorsel', 'cr', 'zihinAtlama']);
+const KNOWN = new Set(['efsanevi', 'lr', 'faz2', 'yz', 'tetikler', 'katalog', 'gorsel', 'cr', 'zihinAtlama', 'canEk']);
 /** Görev BOSS-ESYA-KANCA (113): YZ rolleri (`ai/evaluate.ts` `AI_ROLES` ile aynı) ve kaynak kuralı. */
 export type BossYzRol = 'hasarci' | 'kontrolcu' | 'destek' | 'tank';
 export const BOSS_YZ_ROLLERI: readonly BossYzRol[] = ['hasarci', 'kontrolcu', 'destek', 'tank'];
 export interface BossYzKaynak { carpan?: number; guclu?: { yuvaEnAz: number; zaman: 'hep' | 'yariCan' | 'faz2' } }
+/**
+ * Görev MORA-CUBBE-VE-DENGE 3a (yalnız YZ kararı; 113+ boss YZ alanlarıyla aynı kapı): `buyuler` (sırayla) güçlü kontrol büyüleri,
+ * savaşın ilk `turEnCok` turunda (yoksa her tur) adayları kesimden önce öne alınır ve düşmanlarda beklenen etkiyle orantılı değer alır
+ * (`ai/evaluate.ts` `bossYzParts`, `data/yz-roller.json` `bossYz113.buyuOncelik`).
+ */
+export interface BossYzBuyuOnceligi { buyuler: string[]; turEnCok?: number }
 const ZAMANLAR = ['hep', 'yariCan', 'faz2'];
 function yzHatalari(y: Record<string, unknown>, where: string): string[] {
   const out: string[] = [];
@@ -133,6 +145,14 @@ function yzHatalari(y: Record<string, unknown>, where: string): string[] {
       const g = x.guclu as Record<string, unknown> | undefined;
       if (g !== undefined && (!g || typeof g !== 'object' || !Number.isInteger(g.yuvaEnAz) || (g.yuvaEnAz as number) < 1 || (g.yuvaEnAz as number) > 9
         || !ZAMANLAR.includes(g.zaman as string) || Object.keys(g).some((kk) => kk !== 'yuvaEnAz' && kk !== 'zaman'))) out.push(`${w}.guclu: { yuvaEnAz: 1–9, zaman: ${ZAMANLAR.join(' | ')} } olmalı`);
+      continue;
+    }
+    if (k === 'buyuOnceligi') {
+      const x = v as Record<string, unknown> | null;
+      if (!x || typeof x !== 'object' || Array.isArray(x) || !Array.isArray(x.buyuler) || !x.buyuler.length
+        || x.buyuler.some((n) => typeof n !== 'string' || !n)
+        || (x.turEnCok !== undefined && !(Number.isInteger(x.turEnCok) && (x.turEnCok as number) >= 1 && (x.turEnCok as number) <= 20))
+        || Object.keys(x).some((kk) => kk !== 'buyuler' && kk !== 'turEnCok')) out.push(`${w}: { buyuler: [büyü adları], turEnCok?: 1–20 } olmalı`);
       continue;
     }
     if (k === 'esyaOnceligi') {
@@ -198,6 +218,7 @@ export function bossProfilHatalari(p: unknown, where = 'bossProfili'): string[] 
   if (b.gorsel !== undefined && (typeof b.gorsel !== 'string' || !bossGorsel(b.gorsel))) out.push(`${where}.gorsel: data/boss-gorsel.json'da olmayan anahtar "${String(b.gorsel)}"`);
   if (b.cr !== undefined && !(typeof b.cr === 'string' && CR_RE.test(b.cr))) out.push(`${where}.cr: CR basamağı olmalı ("1/2", "17"…)`);
   if (b.zihinAtlama !== undefined) out.push(...zihinHatalari(b.zihinAtlama, where));
+  if (b.canEk !== undefined && !(Number.isInteger(b.canEk) && (b.canEk as number) >= 1 && (b.canEk as number) <= 500)) out.push(`${where}.canEk: 1–500 tam sayı olmalı`);
   return out;
 }
 
@@ -217,6 +238,8 @@ export function withBossProfil(c: Combatant, p: BossProfil | undefined, rules: n
     bossProfil: copy,
     ...(avatar ? { avatar } : {}),
     ...(copy.lr ? { resources: { ...c.resources, legendaryResistance: copy.lr } } : {}),
+    // Görev MORA-CUBBE-VE-DENGE 3d (118+): can eki.
+    ...(copy.canEk && rules >= MORA_DENGE_VERSION ? { maxHp: c.maxHp + copy.canEk, hp: c.hp + copy.canEk } : {}),
     ...(copy.faz2 && rules >= FAZ2_VERSION ? { faz2: { ...copy.faz2 } } : {}),
     // Görev BOSS-ESYA-KANCA (113+): YZ rolü (Game Master'ın sonradan seçtiği rol `set_ai_role` ile ezer).
     ...(copy.yz?.rol && rules >= BOSS_ESYA113_VERSION && !c.aiRole ? { aiRole: copy.yz.rol } : {}),

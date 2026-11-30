@@ -3,7 +3,7 @@
  * Her iki taraf `battle/ai.ts` ile oynar. Arayüzü bilmez; `npm run sim` raporu basar.
  */
 import aiData from '../../data/yapay-zeka.json';
-import { combatantFromMonster, combatantFromSheet, execute, startBattle, type BattleState, type Combatant, type Command } from '../battle';
+import { combatantFromMonster, combatantFromSheet, execute, startBattle, type BattleEvent, type BattleState, type Combatant, type Command } from '../battle';
 import { currentActorId } from '../battle/common';
 import { chooseCommand } from '../battle/ai';
 import { getMonster, races } from '../data';
@@ -234,8 +234,12 @@ export function setupBattle(s: Scenario, rng: Rng, level: number = DEFAULT_LEVEL
   const state = session.state;
   const r = execute(flag(state), { type: 'start_battle' }, gm, rng);
   if (!r.ok) throw new Error(`${s.id}: ${r.error}`);
+  setupEvents = r.events;
   return r.state;
 }
+let setupEvents: BattleEvent[] = [];
+/** Görev MORA-CUBBE-VE-DENGE (yalnız ölçüm): son `setupBattle`'ın `start_battle` olayları (açılış hamlesi sayımı). */
+export const lastSetupEvents = (): BattleEvent[] => setupEvents;
 
 export interface BattleResult {
   winner: 'party' | 'enemies' | 'timeout';

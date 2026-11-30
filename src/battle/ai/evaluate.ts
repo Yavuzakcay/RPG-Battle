@@ -7,6 +7,7 @@
  * Zorluk: Kolay en iyiyi ~%60 seçer (deterministik karma), Usta ilk adaylarda bir adım ileri bakar. Saf.
  */
 import { bossEsya113On } from '../bossEsya113Surum';
+import { moraDengeOn } from '../moraDengeSurum';
 import { aiKip, slotCostFactor, Y114 } from '../yz114';
 import { spells } from '../../data';
 import { distance, type Offset } from '../../rules/hex';
@@ -223,6 +224,15 @@ export function bossItemRank(actor: Combatant, cmd: Command): number {
 }
 
 /**
+ * Görev MORA-CUBBE-VE-DENGE 3a: komut `yz.buyuOnceligi` listesindeki bir büyü mü (savaşın ilk `turEnCok` turunda); sıradaki yeri ya da -1.
+ */
+export function bossSpellRank(state: Pick<BattleState, 'round' | 'kuralSurumu'>, actor: Combatant, cmd: Command): number {
+  const p = actor.bossProfil?.yz?.buyuOnceligi;
+  if (!p?.buyuler.length || cmd.type !== 'cast_spell' || !moraDengeOn(state) || (p.turEnCok !== undefined && state.round > p.turEnCok)) return -1;
+  return p.buyuler.indexOf(cmd.spellName);
+}
+
+/**
  * Görev BOSS-ESYA-KANCA (kural sürümü 113+; `data/yz-roller.json` `bossYz113`): `yz.kaynak.carpan` maliyet cezasını ölçekler;
  * `yz.kaynak.guclu` güçlü slotlu büyüyü koşulunda serbest bırakır (ceza kalkar + değer), koşul yokken saklatır; `yz.esyaOnceligi`
  * imza eşyasının düğmesine sırasıyla değer ekler. Profilsiz ya da 112 ve altı: boş.
@@ -230,7 +240,7 @@ export function bossItemRank(actor: Combatant, cmd: Command): number {
 function bossYzParts(state: BattleState, actor: Combatant, cmd: Command, preview: CommandPreview, wKaynak: number): Record<string, number> {
   const y = actor.bossProfil?.yz;
   if (!y || !bossEsya113On(state)) return {};
-  const B = (data as unknown as { bossYz113: { esyaOncelik: number; gucluBonus: number; gucluSakla: number } }).bossYz113;
+  const B = (data as unknown as { bossYz113: { esyaOncelik: number; gucluBonus: number; gucluSakla: number; buyuOncelik: number } }).bossYz113;
   const out: Record<string, number> = {};
   const slotCost = preview.spent.slots.reduce((s, l) => s + l * C.slotSeviye, 0);
   const resCost = Object.values(preview.spent.resources).reduce((s, n) => s + n * C.kaynak, 0);
@@ -244,6 +254,16 @@ function bossYzParts(state: BattleState, actor: Combatant, cmd: Command, preview
   const rank = bossItemRank(actor, cmd);
   const n = y.esyaOnceligi?.length ?? 0;
   if (rank >= 0 && n) out.bossEsya = B.esyaOncelik * (1 - rank / (2 * n));
+  // Görev MORA-CUBBE-VE-DENGE 3a: öncelikli kontrol büyüsü: düşmanlarda beklenen etki (durum, etkisiz bırakma bayrağı, süren etki:
+  // hedef başına en olası olanı, toplam en çok 1) × değer; hedefsiz alan (Forcecage kafesi) kuralın önerisiyle 1 sayılır.
+  const sr = bossSpellRank(state, actor, cmd);
+  const sn = y.buyuOnceligi?.buyuler.length ?? 0;
+  if (sr >= 0 && sn) {
+    const foes = preview.targets.filter((t) => !t.ally && !t.self);
+    const hit = foes.reduce((s, t) => s + Math.max(0, ...Object.values(t.conditions), ...Object.values(t.flags), ...Object.values(t.effects)), 0);
+    const v = foes.length ? Math.min(1, hit) : preview.events.some((e) => e.type === 'zone_created') ? 1 : 0;
+    if (v > 0) out.bossBuyu = B.buyuOncelik * v * (1 - sr / (2 * sn));
+  }
   return out;
 }
 
