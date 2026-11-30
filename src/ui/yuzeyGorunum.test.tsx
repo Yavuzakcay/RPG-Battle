@@ -157,6 +157,24 @@ describe('YZ1 / YUZEY-HEX-1 yüzey görünümü', () => {
     expect(at(r, c.x + W * 0.95, c.y)).toBe(0);
   });
 
+  it('gaz dokusu (YUZEY-GAZ-DOKU): renk + parçalar tek gaz maskesinde; altıgen başına tek parça deseni, eski kök sprite yok', () => {
+    // Çiçek (merkez + 6 komşu): merkez yoğun parça, halka seyrek parçalar; tuvalsiz ortamda parça başına sert kırpma.
+    const c = { col: 4, row: 4 };
+    const flower = [c, ...neighbors(c)];
+    const html = render([{ id: 'sis', look: zoneLook({ spellId: 'fog-cloud' }, flower)!, hexes: flower }]);
+    expect(html).toContain('data-gas="doku"');
+    expect(html).not.toContain('sprites/yuzey-sis');
+    for (let n = 1; n <= 4; n++) expect(html).toContain(`href="/sprites/doku/gaz-sis-yogun-${n}.webp"`);
+    const pieces = [...html.matchAll(/data-piece="(\d+)"/g)].map((m) => Number(m[1]));
+    expect(pieces.some((j) => j >= 4)).toBe(true); // merkez yoğun
+    expect(pieces.some((j) => j < 4)).toBe(true); // kenar seyrek
+    expect(new Set(pieces).size).toBe(pieces.length); // parça başına tek grup
+    // Doku dosyası yoksa: yalnız taban rengi (yama da yok, gazın sprite listesi boş).
+    const flat = render([{ id: 'sis', look: zoneLook({ spellId: 'fog-cloud' }, flower, new Set(), new Set())!, hexes: flower }]);
+    expect(flat).not.toContain('data-gas="doku"'); expect(flat).not.toContain('<image');
+    expect(flat).toContain('data-zone="sis"');
+  });
+
   it('warning: altıgen başına çerçeveli karo; sprite yoksa şerit desenli yer tutucu, görünmeyen altıgen çizilmez', () => {
     const hs = hexes(3);
     // Dosya yokken (EFEKT-BAGLA'dan beri yuzey-warning-1 depoda; boş küme dosyasız durumu sınar).

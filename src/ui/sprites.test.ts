@@ -4,7 +4,7 @@ import esleme from '../../data/sprite-esleme.json';
 import mevcut from '../../data/sprite-mevcut.json';
 import nesneler from '../../data/nesneler.json';
 import sayfalar from '../../data/nesne-sayfalar.json';
-import { SURFACE_PRIORITY, surfaceOwners, burstSprite, hexHash, mappedSpriteNames, objectSprite, objectStateHint, pickWeighted, resolveSprite, variantsOf, zoneKey, zoneLook, zoneSprite } from './sprites';
+import { SURFACE_PRIORITY, surfaceOwners, burstSprite, gasPieceOf, hexHash, mappedSpriteNames, objectSprite, objectStateHint, pickWeighted, resolveSprite, variantsOf, zoneKey, zoneLook, zoneSprite } from './sprites';
 
 describe('sprite eşlemesi', () => {
   it('zorunlu yüzeyler ve nesneler eşlemede; adlar kurala uyuyor', () => {
@@ -54,19 +54,17 @@ describe('sprite eşlemesi', () => {
     expect(pickWeighted([{ name: 'a', weight: 1 }, { name: 'b', weight: 0 }], 99999)).toBe('a');
     expect(pickWeighted([], 1)).toBeNull();
   });
-  it('K15C: alan düzeni altıgen başına deterministik; alev dik durur ve varyant döngüsü taşır, buhar-2 yükselir', () => {
+  it('K15C: alan düzeni altıgen başına deterministik; alev dik durur ve varyant döngüsü taşır (YUZEY-GAZ-DOKU: gazlar yamasız)', () => {
     const hexes = Array.from({ length: 12 }, (_, i) => ({ col: i, row: i % 5 }));
     const fire = zoneLook({ spellId: 'surface:fire', surface: 'fire' }, hexes)!;
     expect(fire).toEqual(zoneLook({ spellId: 'surface:fire', surface: 'fire' }, hexes));
     expect(fire.anim).toBe('flicker');
     for (const p of fire.patches) { expect(p.rot).toBe(0); expect(p.cycle.length).toBe(3); expect(p.cycle[0]).toBe(p.name); }
+    // Görev YUZEY-GAZ-DOKU: gazlarda kök sprite yok (eski yuzey-sis/buhar/zehir public/sprites/_eski/); çizim doku parçalarıyla.
     const fog = zoneLook({ spellId: 'fog-cloud' }, hexes)!;
     expect(fog.soft).toBe(true);
-    expect(fog.scale).toBeGreaterThanOrEqual(1.4);
-    expect(fog.scale).toBeLessThanOrEqual(1.8);
-    expect(new Set(fog.patches.map((p) => p.rot)).size).toBeGreaterThan(1);
-    const steam = zoneLook({ spellId: 'surface:steam', surface: 'steam' }, Array.from({ length: 30 }, (_, i) => ({ col: i, row: 2 })))!;
-    for (const p of steam.patches) expect(p.anim).toBe(p.name === 'yuzey-buhar-2' ? 'rise' : 'drift');
+    expect(fog.patches).toEqual([]);
+    expect(zoneLook({ spellId: 'surface:steam', surface: 'steam' }, hexes)!.patches).toEqual([]);
   });
   it('varsa ayarlarıyla; varyant altıgen başına deterministik, yalnızca mevcut varyantlar', () => {
     const have = new Set(['yuzey-gres-1', 'yuzey-gres-3', 'nesne-oil-barrel']);
@@ -76,7 +74,8 @@ describe('sprite eşlemesi', () => {
     expect(zoneSprite({ spellId: 'grease' }, { col: 4, row: 2 }, have)).toEqual(a);
     const names = new Set(Array.from({ length: 40 }, (_, i) => zoneSprite({ spellId: 'grease' }, { col: i, row: i % 7 }, have)?.name));
     expect(names).toEqual(new Set(['yuzey-gres-1', 'yuzey-gres-3']));
-    expect(zoneSprite({ spellId: 'fog-cloud' }, { col: 0, row: 0 }, new Set(['yuzey-sis']))).toEqual({ name: 'yuzey-sis', opacity: 0.75, scale: 1.7 });
+    // YUZEY-GAZ-DOKU: gazın sprite listesi boş; eski dosya listede olsa da seçilmez.
+    expect(zoneSprite({ spellId: 'fog-cloud' }, { col: 0, row: 0 }, new Set(['yuzey-sis']))).toBeNull();
     expect(objectSprite('oilBarrel', { col: 0, row: 0 }, have)?.name).toBe('nesne-oil-barrel');
     expect(hexHash({ col: 3, row: 5 })).toBe(hexHash({ col: 3, row: 5 }));
   });
@@ -101,6 +100,38 @@ describe('sprite eşlemesi', () => {
       expect(l.solid, id).toBe(false);
       expect(l.baseAlpha, id).toBeLessThan(0.7);
     }
+  });
+
+  it('YUZEY-GAZ-DOKU: gazlar doku parçalarıyla (4 seyrek + 4 yoğun kesim); iç altıgen yoğun, kenar seyrek, deterministik; dosyası olmayan parça atlanır', () => {
+    const have = new Set(mevcut.doku);
+    for (const [key, gaz] of [['spells:fog-cloud', 'sis'], ['surface:steam', 'buhar'], ['surface:poison', 'zehir'], ['spells:stinking-cloud', 'zehir']] as const) {
+      const z = key.startsWith('surface:') ? { spellId: key, surface: key.slice(8) as 'steam' } : { spellId: key };
+      const tex = zoneLook(z, [{ col: 0, row: 0 }])!.texture!;
+      expect(tex.kind, key).toBe('parca');
+      if (tex.kind !== 'parca') continue;
+      expect(tex.files).toEqual([...['seyrek', 'yogun'].flatMap((y) => [1, 2, 3, 4].map((n) => `sprites/doku/gaz-${gaz}-${y}-${n}.webp`))]);
+      expect(tex.dense).toBe(4);
+      for (const f of tex.files) expect(have.has(f.slice('sprites/'.length, -'.webp'.length)), f).toBe(true);
+    }
+    // duman bağlı değil (yüzey tablosunda duman/smoke türü yok); doku listede.
+    expect(Object.values(esleme.zones).some((e) => JSON.stringify(e).includes('gaz-duman'))).toBe(false);
+    expect(have.has('doku/gaz-duman-yogun-1')).toBe(true);
+    // Parça seçimi: 7 altıgenlik çiçekte merkez yoğun, halka seyrek; bütün kesimler büyük alanda kullanılır.
+    const tex = zoneLook({ spellId: 'fog-cloud' }, [{ col: 0, row: 0 }])!.texture;
+    const nb = (h: { col: number; row: number }) => [[1, 0], [-1, 0], [0, 1], [0, -1], [1, h.col % 2 ? 1 : -1], [-1, h.col % 2 ? 1 : -1]].map(([dc, dr]) => ({ col: h.col + dc!, row: h.row + dr! }));
+    const c = { col: 4, row: 4 };
+    const flower = [c, ...nb(c)];
+    const keys = new Set(flower.map((h) => `${h.col},${h.row}`));
+    expect(gasPieceOf(tex, c, keys, nb)).toBeGreaterThanOrEqual(4);
+    for (const h of nb(c)) expect(gasPieceOf(tex, h, keys, nb)).toBeLessThan(4);
+    expect(gasPieceOf(tex, c, keys, nb)).toBe(gasPieceOf(tex, c, keys, nb));
+    const used = new Set(Array.from({ length: 200 }, (_, i) => gasPieceOf(tex, { col: i % 20, row: Math.floor(i / 20) }, new Set(), nb)));
+    expect(used).toEqual(new Set([0, 1, 2, 3]));
+    expect(gasPieceOf(zoneLook({ spellId: 'surface:water', surface: 'water' }, [c])!.texture, c, keys, nb)).toBe(-1);
+    // Yalnız seyrek-1 varsa: tek parça; seyrek hiç yoksa doku yok (düz renk).
+    const one = zoneLook({ spellId: 'fog-cloud' }, [c], new Set(), new Set(['doku/gaz-sis-seyrek-1', 'doku/gaz-sis-yogun-2']))!.texture;
+    expect(one).toEqual({ kind: 'parca', files: ['sprites/doku/gaz-sis-seyrek-1.webp', 'sprites/doku/gaz-sis-yogun-2.webp'], dense: 1, tileHex: 4 });
+    expect(zoneLook({ spellId: 'fog-cloud' }, [c], new Set(), new Set(['doku/gaz-sis-yogun-1']))!.texture).toBeNull();
   });
 
   it('NESNE-SPRITE: durum sprite\'ı varsa o, yoksa taban + ipucu, o da yoksa null (emoji)', () => {

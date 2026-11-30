@@ -7,9 +7,9 @@
     "gres": { "renk": "#6b4630", "kenar": "#b38a60", "dolguOpak": 0.8, "kenarKalinlik": 2, "dokuOpak": 0.85, "anim": "yok" },
     "buz": { "renk": "#9fd2e4", "kenar": "#eef8fb", "dolguOpak": 0.78, "kenarKalinlik": 2, "dokuOpak": 0.85, "anim": "yok" },
     "su": { "renk": "#4aa8d8", "kenar": "#cdeefa", "dolguOpak": 0.6, "kenarKalinlik": 2, "dokuOpak": 0.9, "anim": "nabiz" },
-    "zehir": { "renk": "#9fb04a", "kenar": "#d6e48a", "dolguOpak": 0.42, "kenarKalinlik": 1.6, "dokuOpak": 0.4, "anim": "nabiz" },
-    "buhar": { "renk": "#f1f4f5", "kenar": "#ffffff", "dolguOpak": 0.72, "kenarKalinlik": 2, "dokuOpak": 0.85, "anim": "nabiz" },
-    "sis": { "renk": "#aebcbe", "kenar": "#e3ebec", "dolguOpak": 0.4, "kenarKalinlik": 1.4, "dokuOpak": 0.4, "anim": "nabiz" },
+    "zehir": { "renk": "#7d9440", "kenar": "#d6e48a", "dolguOpak": 0.3, "kenarKalinlik": 1.6, "dokuOpak": 1, "anim": "nabiz" },
+    "buhar": { "renk": "#e6ecef", "kenar": "#ffffff", "dolguOpak": 0.26, "kenarKalinlik": 2, "dokuOpak": 1, "anim": "nabiz" },
+    "sis": { "renk": "#b4c0c2", "kenar": "#e3ebec", "dolguOpak": 0.38, "kenarKalinlik": 1.4, "dokuOpak": 1, "anim": "nabiz" },
     "ag": { "renk": "#b8c2ad", "kenar": "#eef2e6", "dolguOpak": 0, "kenarKalinlik": 1.2, "kenarOpak": 0.3, "dokuOpak": 0.95, "anim": "yok" },
     "warning": { "renk": "#e0b000", "kenar": "#2a2418", "dolguOpak": 1, "kenarKalinlik": 1.5, "kenarOpak": 0.6, "dokuOpak": 1, "anim": "nabiz" }
   },
@@ -32,7 +32,7 @@
     "seritsiz": ["alev|yag", "alev|gres", "alev|ag", "su|ag", "yag|ag", "gres|ag"],
     "seritEn": 1.15, "seritBoy": 0.5, "seritOran": 2, "seritSonum": 0.3, "seritSonumSimetrik": 0.42, "seritYuzSonum": 0.2, "seritYuzGecis": 0.1
   },
-  "gaz": { "_aciklama": "kenarIc: taban maskesinin dış sınırdan içe sönme payı, kenarDis: dışa taşma payı (altıgen eninin katı).", "kenarIc": 0.4, "kenarDis": 0.14 },
+  "gaz": { "_aciklama": "kenarIc: taban maskesinin dış sınırdan içe sönme payı, kenarDis: dışa taşma payı (altıgen eninin katı). parcaGecis (Görev YUZEY-GAZ-DOKU): komşu gaz parçalarının çapraz sönüm bandı (altıgen eninin katı; sınırın iki yanına yarı yarıya, gürültüsüz tamamlayıcı maske).", "kenarIc": 0.4, "kenarDis": 0.14, "parcaGecis": 0.7 },
   "isaret": { "_aciklama": "olcek: karonun altıgene oranı (aradaki ince boşluk çerçeveyi gösterir), bevel: yer tutucu çerçevenin kalınlığı (altıgen eninin katı), karoOran: karo boyu / eni (128×111).", "olcek": 0.95, "bevel": 0.16, "karoOran": 0.867 },
   "animasyon": { "nabizDusuk": 0.78, "titrekDusuk": 0.7, "sureTik": 18 }
 }

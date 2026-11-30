@@ -31,6 +31,7 @@ import { registerTurnStart } from './turnHooks';
 import { zihinOn } from './zihinSurum';
 import type { BattleEvent, BattleState, Combatant, Command, CommandContext } from './types';
 
+import { DODGE_SAVE_SUFFIX, MIND_SAVE_LABEL } from './zihinCore';
 export { isEmptyBody, mindJumperOf } from './zihinCore';
 
 /** Savaşçının zihin atlama kuralı (116+, profilde; yoksa undefined). */
@@ -70,10 +71,12 @@ export function nextMindTarget(state: BattleState, j: Combatant): Combatant | un
 }
 
 /** Save olayı (`save_resolved`; hasar yok). `actorId`: save'i isteyen. */
-function saveEvent(state: BattleState, by: Combatant, t: Combatant, ability: Ability, dc: number, label: string, rng: Rng): { ev: BattleEvent; success: boolean } {
+function saveEvent(state: BattleState, by: Combatant, t: Combatant, ability: Ability, dc: number, label: string, rng: Rng, noLr = false): { ev: BattleEvent; success: boolean } {
   const mode = saveMode('normal', t, ability, by, { genis: true });
   const autoFail = (ability === 'str' || ability === 'dex') && autoFailsStrDexSave(t.conditions);
-  const sv = resolveSave({ extra: saveDice(t, ability), modifier: t.saves[ability], dc, mode, ...(autoFail ? { autoFail: true } : {}) }, rollTag(rng, { by: t.id }));
+  // Görev ZIHIN-ATLAMA-2: boş bedenin kaçınması Legendary Resistance'a kapalı (LR harcanmaz).
+  const extra = saveDice(t, ability).filter((d) => !(noLr && d.resource === 'legendaryResistance'));
+  const sv = resolveSave({ extra, modifier: t.saves[ability], dc, mode, ...(autoFail ? { autoFail: true } : {}) }, rollTag(rng, { by: t.id }));
   return {
     success: sv.success,
     ev: { type: 'save_resolved', actorId: by.id, targetId: t.id, label, ability, dc, mode, reasons: autoFail ? ['otomatik başarısız'] : [], d20: sv.d20?.rolls ?? [],
@@ -93,9 +96,16 @@ export function executeMindJump(state: BattleState, j: Combatant, rng: Rng): Com
   if ((now?.n ?? 0) >= cap) return fail(`${j.name}: zihin atlama güvenlik tavanı (${cap} deneme/tur).`);
   const t = nextMindTarget(state, j);
   if (!t) return fail(`${j.name}: atlanacak zihin yok.`);
-  const label = 'Zihin Atlama';
+  const label = MIND_SAVE_LABEL;
   const sv = saveEvent(state, j, t, spec.yetenek, spec.dc, label, rng);
   return finish(state, [sv.ev, { type: 'mind_jump', jumperId: j.id, fromId: j.zihin?.konak ?? null, targetId: t.id, success: !sv.success, round: state.round, label }]);
+}
+
+/** Görev ZIHIN-ATLAMA-2: `mind_return` (çağıran sırayı ve yetkiyi denetledi): zihin konaktan bedenine döner. */
+export function executeMindReturn(state: BattleState, j: Combatant): CommandResult {
+  const hostId = j.zihin?.konak;
+  if (!zihinSpecOf(state, j) || !hostId) return fail(`${j.name}: zihni bir konakta değil.`);
+  return finish(state, [{ type: 'mind_returned', jumperId: j.id, hostId, reason: 'leave' }]);
 }
 
 /** Komut sonu: biten bağlar (konak 0 HP/öldü/haritadan ayrıldı; zihin atlayanın bedeni düştü). */
@@ -142,7 +152,7 @@ export function zihinGate(state: BattleState, cmd: Command, ctx: CommandContext)
 
 /** Komut sorunu: boş beden ve kendi turundaki konak (pencere `zihinGate`'te). */
 export function zihinCommandProblem(state: BattleState, actor: Combatant, type: string): string | null {
-  if (actor.zihin?.konak) return type === 'end_turn' || type === 'mind_jump' ? null : `${actor.name}: bedeni boş (zihni ${state.combatants[actor.zihin.konak]?.name ?? '?'} içinde).`;
+  if (actor.zihin?.konak) return type === 'end_turn' || type === 'mind_jump' || type === 'mind_return' ? null : `${actor.name}: bedeni boş (zihni ${state.combatants[actor.zihin.konak]?.name ?? '?'} içinde).`;
   if (type === 'mind_jump') return null;
   const j = Object.values(state.combatants).find((o) => o.zihin?.konak === actor.id && o.hp > 0 && o.life !== 'dead');
   if (j && currentActorId(state) === actor.id && !BODY_COMMANDS.includes(type) && type !== 'end_turn') return `${actor.name}: zihnindeki ${j.name} yalnız saldırır ve hareket eder.`;
@@ -165,6 +175,6 @@ registerAllyHit((state, hit, rng) => {
   const k = zihinSpecOf(state, t)?.bos?.kacinma;
   if (!k || (k.esya && !t.effects?.some((e) => e.id === `item:${k.esya}`))) return null;
   const name = k.esya ? (t.effects?.find((e) => e.id === `item:${k.esya}`)?.name ?? k.esya) : 'Boş beden';
-  const sv = saveEvent(state, hit.attacker, t, k.yetenek, k.dc, `${name}: kaçınma`, rng);
+  const sv = saveEvent(state, hit.attacker, t, k.yetenek, k.dc, `${name}${DODGE_SAVE_SUFFIX}`, rng, true);
   return sv.success ? { events: [sv.ev], name } : { events: [sv.ev], name, damage: hit.damage };
 });

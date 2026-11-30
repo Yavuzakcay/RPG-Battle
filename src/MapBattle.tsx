@@ -11,6 +11,7 @@ import { karar101On } from './battle/karar101Surum';
 import { heroic112On } from './battle/heroic112Surum';
 import { heldBy } from './battle/karar101';
 import { activePossession, possessedEffect } from './battle/possessionCore';
+import { mindJumperOf } from './battle/zihinCore';
 import { setupWardOf } from './battle/possession';
 import { freeAddProblem, freeRemoveProblem, freeShapeOf, pathAddProblem } from './battle/freeShape';
 import { fissureBudget, fissureProblem, inFissure } from './battle/fissure';
@@ -2547,7 +2548,10 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                         ...(ruleVersion(state) >= 47 && truesightRange(state, c) > 0 ? [{ key: 'ts', icon: `👁${truesightRange(state, c)}`, title: B.k63.truesight(truesightRange(state, c)) }] : []),
                         ...(actor && c.shape && seesTrueForm(state, actor, c) ? [{ key: 'tf', icon: '🎭', title: B.k63.trueForm(c.name) }] : []),
                         // Kuyruk K64a: ele geçirilmiş beden rozeti.
-                        ...(possessedEffect(c) ? [{ key: 'poss', icon: '👻', title: (possessedEffect(c)?.dormant ? B.k64.dormant : B.k64.possessed)(state.combatants[possessedEffect(c)?.sourceId ?? '']?.name ?? '?') }] : [])] as StatusIcon[];
+                        ...(possessedEffect(c) ? [{ key: 'poss', icon: '👻', title: (possessedEffect(c)?.dormant ? B.k64.dormant : B.k64.possessed)(state.combatants[possessedEffect(c)?.sourceId ?? '']?.name ?? '?') }] : []),
+                        // Görev ZIHIN-ATLAMA-2: boş beden (zihni konakta) ve zihninde zihin atlayan olan konak.
+                        ...(c.zihin?.konak ? [{ key: 'zbos', icon: '👤', title: B.zihin.empty(state.combatants[c.zihin.konak]?.name ?? '?') }] : []),
+                        ...((() => { const j = mindJumperOf(state, c); return j ? [{ key: 'zkonak', icon: '🧠', title: B.zihin.host(j.name) }] : []; })())] as StatusIcon[];
                       if (all.length === 0) return null;
                       // Görev MB6b: 🐎 rozetinde kontrollü / bağımsız.
                       const mb = mountBadge(state, c);

@@ -9,7 +9,7 @@
           15,
           14,
           14,
-          14,
+          13,
           8
         ],
         "classSkills": [
@@ -50,7 +50,7 @@
         ],
         "baseScores": {
           "str": 8,
-          "dex": 14,
+          "dex": 13,
           "con": 15,
           "int": 14,
           "wis": 14,
@@ -283,7 +283,7 @@
             "bos": {
               "kacinma": {
                 "yetenek": "dex",
-                "dc": 16,
+                "dc": 14,
                 "esya": "robe-of-the-blindspot"
               }
             }

@@ -5,17 +5,21 @@
  * `turn_ended`'da o turun saldırı/isabet/hasar/iyileştirme toplamı. Saf.
  */
 import { t } from '../i18n';
+import { DODGE_SAVE_SUFFIX, MIND_SAVE_LABEL } from '../battle/zihinCore';
 import type { BattleEvent, BattleState } from '../battle/types';
 import { describeEvent } from './log';
 import { hpModeFor } from './hpVisibility';
 
-export type LogKind = 'normal' | 'reaction' | 'surface' | 'moral' | 'summary' | 'round';
+export type LogKind = 'normal' | 'reaction' | 'surface' | 'moral' | 'summary' | 'round' | 'mind';
 export interface LogEntry { key: string; head: string; detail: string[]; kind: LogKind; /** Verilen hasarın türleri (çip, ortak simgeli). */ dtypes?: string[] }
 
 export function kindOf(e: BattleEvent): LogKind {
   if (e.type === 'reaction_used' || (e.type === 'attack_resolved' && (e.opportunity || !!e.reacted))) return 'reaction';
   if (e.type === 'surface_reacted') return 'surface';
   if (e.type === 'moral_changed') return 'moral';
+  // Görev ZIHIN-ATLAMA-2: zihin atlama, save'i, konak değişimi, dönüş ve boş bedenin kaçınması.
+  if (e.type === 'mind_jump' || e.type === 'mind_window' || e.type === 'mind_returned') return 'mind';
+  if (e.type === 'save_resolved' && (e.label === MIND_SAVE_LABEL || e.label.endsWith(DODGE_SAVE_SUFFIX))) return 'mind';
   if (e.type === 'turn_ended') return 'round';
   return 'normal';
 }

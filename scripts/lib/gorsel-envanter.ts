@@ -78,7 +78,19 @@ const BX = B as unknown as {
   zemin?: Record<string, string>; zeminKucuk?: Record<string, { efekt: string } | string>; duvar: Record<string, string>; auraBuyu?: Record<string, { sprite: string }>;
   etkiHalka?: Record<string, { sprite: string }>; cagirRenk?: Record<string, { sprite: string; ton?: string }>; rozetBuyu?: Record<string, string>;
 };
-const ZONES = read<{ zones: Record<string, { sprites: string[] }> }>('data/sprite-esleme.json').zones;
+const ZONES = read<{ zones: Record<string, ZoneRec> }>('data/sprite-esleme.json').zones;
+type ZoneRec = { sprites: Array<string | { name: string }>; doku?: { katmanlar?: Array<{ dosya: string }>; parcalar?: { seyrek: string[]; yogun?: string[] } } };
+/**
+ * Alanın vitrin görseli: ilk sprite; sprite listesi boşsa (Görev YUZEY-GAZ-DOKU: gazlar) doku: gaz parçalarının ilk yoğun
+ * kesimi, yoksa ilk seyrek, yoksa taban doku katmanı.
+ */
+const zoneRef = (z: ZoneRec): string => {
+  const s0 = z.sprites[0];
+  if (s0) return `sprites/${typeof s0 === 'string' ? s0 : s0.name}.webp`;
+  const f = z.doku?.parcalar?.yogun?.[0] ?? z.doku?.parcalar?.seyrek[0] ?? z.doku?.katmanlar?.[0]?.dosya;
+  return f ? `${f}.webp` : 'yedek:alan';
+};
+const zoneNote = (z: ZoneRec): string => (z.sprites.length ? z.sprites.map((v) => (typeof v === 'string' ? v : v.name)).join(', ') : `doku ${[...(z.doku?.parcalar?.yogun ?? []), ...(z.doku?.parcalar?.seyrek ?? [])].map((f) => f.split('/').pop()).join(', ')}`);
 /** Büyüye özel bağlamanın çizim anahtarları (fxPlan kurallarıyla aynı önekler). */
 function specificKeys(id: string): Set<string> {
   const k = new Set<string>();
@@ -134,7 +146,7 @@ export function spellRows(): { rows: GRow[]; obs: SpellObs[]; combat: Set<string
     if (o.yuzey.length) {
       const z = ZONES[o.yuzey[0]!]!;
       const own = o.yuzey[0] === `spells:${s.id}`;
-      return { ...base, kaynak: 'efekt', ref: `sprites/${z.sprites[0]}.webp`, durum: own ? 'var' : 'genel', ...(own ? {} : { eksik: 'büyüye özel alan dokusu yok', oneri }), not: `alan dokusu ${o.yuzey.join(', ')}` };
+      return { ...base, kaynak: 'efekt', ref: zoneRef(z), durum: own ? 'var' : 'genel', ...(own ? {} : { eksik: 'büyüye özel alan dokusu yok', oneri }), not: `alan dokusu ${o.yuzey.join(', ')}` };
     }
     // 3) Durum döngüsü, rozet, durum ikonu (CSS filtresi).
     if (o.dongu.length) {
@@ -342,7 +354,7 @@ export function extraRows(spellCombat: Set<string>): { yuzey: GRow[]; nesne: GRo
   const yz = read<{ kinds: Record<string, unknown> }>('data/yuzeyler.json');
   const yuzey = Object.keys(yz.kinds).map((k): GRow => {
     const z = ZONES[`surface:${k}`];
-    return z ? { cat: 'yuzey', id: k, ad: k, kaynak: 'efekt', ref: `sprites/${z.sprites[0]}.webp`, durum: 'var', tur: 'yüzey', not: z.sprites.join(', ') }
+    return z ? { cat: 'yuzey', id: k, ad: k, kaynak: 'efekt', ref: zoneRef(z), durum: 'var', tur: 'yüzey', not: zoneNote(z) }
       : { cat: 'yuzey', id: k, ad: k, kaynak: 'yedek', ref: 'yedek:alan', durum: 'yedek', tur: 'yüzey', eksik: 'sprite yok (renkli altıgen)', oneri: `assets-ham/sprite/yuzey-${k}-1.png → public/sprites/yuzey-${k}-1.webp` };
   });
   const obj = read<{ kinds: Record<string, { tr: string; icon?: string }> }>('data/nesneler.json');
@@ -357,7 +369,7 @@ export function extraRows(spellCombat: Set<string>): { yuzey: GRow[]; nesne: GRo
   for (const s of [...spells].sort((a, b) => a.id.localeCompare(b.id))) {
     const m = mergedOf(s as never) as { zone?: { anchorSelf?: boolean } };
     if (!m.zone || !spellCombat.has(s.id)) continue;
-    const own = ZONES[`spells:${s.id}`] ? `sprites/${ZONES[`spells:${s.id}`]!.sprites[0]}.webp`
+    const own = ZONES[`spells:${s.id}`] ? zoneRef(ZONES[`spells:${s.id}`]!)
       : BX.zemin?.[s.id] ? fxRef(BX.zemin[s.id]!)?.ref : BX.duvar[s.id] ? fxRef(BX.duvar[s.id]!)?.ref : BX.auraBuyu?.[s.id] ? fxRef(BX.auraBuyu[s.id]!.sprite)?.ref : undefined;
     const anchored = !!(m.zone.anchorSelf || s.area?.shape === 'emanation');
     if (own) alan.push({ cat: 'alan', id: s.id, ad: s.name, kaynak: 'efekt', ref: own, durum: 'var', tur: 'büyü alanı' });

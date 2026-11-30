@@ -12,9 +12,14 @@
 // satır, yükseklikte `DIKIS.aralik` içinde; bulunursa görsel o satırın üstünde kırpılır (alttaki ince parça atılır; şerit
 // dikey aynalı döşendiğinden yeni alt kenar aynasıyla kesintisiz buluşur) ve 512×1024'e eşit ölçeklenir (dikey esneme raporda).
 // (3) Dikiş yoksa ~1:2 oran ortadan kırpılarak (cover) 512×1024.
+// Görev YUZEY-GAZ-DOKU: gaz kaynakları (`data/gaz-doku.json` `gazlar.<gaz>.kaynak`: buhar.jpg, sis.jpg, zehir.jpg, duman.jpg)
+// ayrı yoldan: sarmalı küçültme (+ isteğe bağlı sarmalı bulanıklık), parlaklık → alfa (seyrek/yoğun eşik), 4 dikişsizliği koruyan
+// kesim → public/sprites/doku/gaz-<gaz>-<seyrek|yogun>-<n>.webp; rapor kesim başına dikiş oranı, ortalama alfa, bayt.
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
+import { alphaStats, applyCut, gasAlpha, healSeams, lumPercentiles, seamRatioRgb, seamRatioRgba } from './lib/gaz-doku.mjs';
 
 const NAME_RE = /^(yuzey|gecis)-[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const ATLA = /^yuzey-warning-/;
@@ -195,11 +200,63 @@ async function cutStrip(file) {
   return { data, meta, seam, note };
 }
 
+/** Sarmalı küçültme (kenar payı dikişsiz kaynağın karşı kenarından; döşeme kesintisiz kalır), isteğe bağlı sarmalı Gauss. RGB. */
+async function wrapResize(file, size, blur) {
+  const meta = await sharp(file).metadata();
+  const pad = Math.ceil(meta.width / size) * 8;
+  const big = size + 2 * Math.round((pad * size) / meta.width);
+  const m = (big - size) / 2;
+  // sharp'ta resize extend'den önce işler: iki ayrı adım.
+  const ext = await sharp(file).removeAlpha().extend({ top: pad, bottom: pad, left: pad, right: pad, extendWith: 'repeat' }).png().toBuffer();
+  let buf = await sharp(ext).resize(big, big, { fit: 'fill', kernel: 'lanczos3' }).raw().toBuffer();
+  // Bulanıklık da sarmalı: çerçeve payı ölçeklenmiş görselde de karşı kenardan (m ≥ 3σ).
+  if (blur > 0) buf = await sharp(buf, { raw: { width: big, height: big, channels: 3 } }).blur(blur).raw().toBuffer();
+  if (buf.length !== big * big * 3) throw new Error(`wrapResize: beklenmeyen boyut (${buf.length})`);
+  return sharp(buf, { raw: { width: big, height: big, channels: 3 } }).extract({ left: m, top: m, width: size, height: size }).raw().toBuffer();
+}
+
+/** Görev YUZEY-GAZ-DOKU: gaz dokuları (ayarlar data/gaz-doku.json). Dönen: üretilen dosyaların raporu. */
+export async function importGasTextures({ src, out, cfg }) {
+  const made = [];
+  const S = cfg.boyut;
+  for (const [gaz, o] of Object.entries(cfg.gazlar)) {
+    const file = path.join(src, o.kaynak);
+    if (!fs.existsSync(file)) { console.warn(`${file} yok; ${gaz} gaz dokusu atlandı`); continue; }
+    const meta = await sharp(file).metadata();
+    if (meta.width !== meta.height) console.warn(`${o.kaynak}: kare değil (${meta.width}×${meta.height}); kare ölçeklenir`);
+    const raw = await wrapResize(file, S, o.bulanik ?? 0);
+    // Kaynak kenarı kesintisiz değilse (oran eşiğin üstünde) o eksende kenar bandı onarımı.
+    const sr = seamRatioRgb(raw, S, S);
+    const axes = ['x', 'y'].filter((a) => sr[a] > cfg.dikisOnarim.esik);
+    const rgb = axes.length ? healSeams(raw, S, axes, cfg.dikisOnarim.bant) : raw;
+    if (axes.length) console.log(`  ${o.kaynak}: kaynak dikişi x ${sr.x.toFixed(2)} y ${sr.y.toFixed(2)} → ${axes.join(', ')} ekseninde kenar bandı onarıldı (%${(cfg.dikisOnarim.bant * 100).toFixed(0)})`);
+    const range = lumPercentiles(rgb, cfg.yuzdelik);
+    for (const yog of ['seyrek', 'yogun']) {
+      const rgba = gasAlpha(rgb, S, S, { ...o, ...o[yog] }, range);
+      for (const cut of cfg.kesimler) {
+        const px = applyCut(rgba, S, 4, cut);
+        const name = `gaz-${gaz}-${yog}-${cut.n}`;
+        const buf = await sharp(px, { raw: { width: S, height: S, channels: 4 } }).webp({ quality: cfg.kalite, alphaQuality: cfg.alfaKalite, effort: 5 }).toBuffer();
+        fs.writeFileSync(path.join(out, `${name}.webp`), buf);
+        const seam = seamRatioRgba(px, S, S);
+        const st = alphaStats(px);
+        made.push({ name, w: S, h: S, bytes: buf.length, seam, alfa: st.alfa, renk: st.renk, src: `${meta.width}×${meta.height}` });
+        console.log(`${o.kaynak} → ${out}/${name}.webp ${S}×${S} ${(buf.length / 1024).toFixed(0)} kB; dikiş x ${seam.x.toFixed(2)} y ${seam.y.toFixed(2)}; ort. alfa ${st.alfa.toFixed(2)}, görünür renk rgb(${st.renk.join(',')})`);
+      }
+    }
+  }
+  return made;
+}
+
 export async function importTextures({ src = 'assets-ham/sprite/doku', out = 'public/sprites/doku', size = 512, quality = 82 } = {}) {
   if (!fs.existsSync(src)) { console.log(`${src} yok; işlenecek doku yok.`); return []; }
   fs.mkdirSync(out, { recursive: true });
   const made = [];
-  const all = fs.readdirSync(src).filter((x) => /\.(png|jpe?g)$/i.test(x)).sort();
+  // Görev YUZEY-GAZ-DOKU: gaz kaynakları kendi yolundan (ad kuralı dışında: buhar.jpg, sis.jpg…).
+  const gasCfg = JSON.parse(fs.readFileSync(fileURLToPath(new URL('../data/gaz-doku.json', import.meta.url)), 'utf8'));
+  const gasSrc = new Set(Object.values(gasCfg.gazlar).map((o) => o.kaynak.toLowerCase()));
+  made.push(...await importGasTextures({ src, out, cfg: gasCfg }));
+  const all = fs.readdirSync(src).filter((x) => /\.(png|jpe?g)$/i.test(x) && !gasSrc.has(x.toLowerCase())).sort();
   // Kare dokular önce (şerit adayı seçimi bu çalıştırmada yazılan doku renklerine bakar), şeritler sonra.
   const isStrip = (f) => /^gecis-/i.test(f);
   const skip = new Set();
