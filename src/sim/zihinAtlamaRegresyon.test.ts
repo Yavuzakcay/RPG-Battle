@@ -21,8 +21,9 @@ import { ZIHIN_ACILIS_VERSION, ZIHIN_VERSION } from '../battle/zihinSurum';
 import { MORA_DENGE_VERSION } from '../battle/moraDengeSurum';
 
 const KAYITLAR = Object.entries((registry as unknown as { kagitlar: Record<string, { sheet: CharacterSheet }> }).kagitlar).filter(([, k]) => k.sheet.bossProfili);
-/** ZIHIN-ATLAMA-1 öncesi ağaç (birlesik 0cc23b87), kural sürümü 114, tohum 7. Mora ZIHIN-ATLAMA-2'de yeniden (kâğıtta DEX 14 → 13, AC 16); MORA-CUBBE-VE-DENGE'de yeniden aynı ağaçta (DEX 14, cübbe 12 + 2: AC 16). */
-const ALTIN: Record<string, string> = { mora: 'd2b71200', tarvok: 'afa0fa02', hex: 'b578fe2e' };
+/** ZIHIN-ATLAMA-1 öncesi ağaç (birlesik 0cc23b87), kural sürümü 114, tohum 7. Mora ZIHIN-ATLAMA-2'de yeniden (kâğıtta DEX 14 → 13, AC 16); MORA-CUBBE-VE-DENGE'de yeniden aynı ağaçta (DEX 14, cübbe 12 + 2: AC 16); MORA-CUBBE-VE-DENGE 3'te bugünkü ağaçtan (kâğıtta eski
+ * ağacın tanımadığı alanlar; bugünkü kod değişiklik öncesi veriyle eski altını aynen veriyor, fark yalnız veri: Faz 2 30d10 vb.). */
+const ALTIN: Record<string, string> = { mora: '5a5fe2cc', tarvok: 'afa0fa02', hex: 'b578fe2e' };
 
 function fnv(s: string): string {
   let h = 2166136261;

@@ -85,6 +85,18 @@ canavarı değil; güçler eşya ve sınıf verisinden).
 
 ### Al-İha Mora
 
+**PDF'ten sapmalar (MORA-CUBBE-VE-DENGE, 2026-11-30; kural sürümü 118):**
+
+| Alan | PDF / önceki | Şimdi | Durum |
+|---|---|---|---|
+| Zincir save DC'si (`zihinAtlama.dc`) | 16 | **18** | **geçici, yerel ölçüme kadar** (kullanıcı daha önce DC 16'yı yeterli bulmuştu; bulut ölçümü `icerik/` olmadan) |
+| Faz 2 geçici can (`faz2.geciciCan`) | 6d10 | **30d10** | **geçici, yerel ölçüme kadar** (bulutta `icerik/` yok; paket alt sınıf özellikleri sayılmadı) |
+| YZ: zincir bitince bedenine dön (`data/yapay-zeka.json` `zihin.zincirBitinceDon`) | açık (MORA-DENGE a) | kapalı | yalnız YZ kararı (ölçümde kapalı daha zor) |
+| YZ: öncelikli kontrol büyüleri (`yz.buyuOnceligi`) | yok | Forcecage, Dominate Person, Hypnotic Pattern, Mass Suggestion; ilk 2 tur | yalnız YZ kararı |
+| Açılış hamlesi (`zihinAtlama.acilis`) | yok | bonus eylemle savaş başında zihin atlama | kullanıcı isteği (MORA-CUBBE-VE-DENGE 2) |
+| Efsanevi eylem hakkı (`efsanevi.uses`) | 3 | 3 | denendi (4): etkisiz, hak tavanına hiç ulaşılmıyor; değişmedi |
+| HP | kâğıttan | kâğıttan | `canEk` alanı hazır, kullanılmadı |
+
 **Zihin Bükücü** (EN **Mindbender**; boss profili `zihinAtlama`, `ad`; kural sürümü 116, ZIHIN-ATLAMA-1/2, MORA-GUC-ADI): kendi turunda sıradaki düşmana WIS save (DC veride); başarısız olanın zihnine geçer, o yaratık kendi saldırısıyla kendi dostuna saldırır, zincir başarılı save'e ya da tavana dek sürer; boş beden yalnız isabetli saldırıdan hasar alır, Kör Nokta Cübbesi ile DEX kaçınma (LR'siz). Kimlikler ve olay adları (`mind_jump`, `mind_return`) aynı; yalnız görünen ad.
 
 **Kara Malek'in Terk Edilmiş Filakteri Sarkacı** (`abandoned-phylactery-pendulum`, Quarterstaff'a bağlı)
@@ -108,7 +120,7 @@ canavarı değil; güçler eşya ve sınıf verisinden).
 
 | Güç | Ne yapar | Durum |
 |---|---|---|
-| Cübbe | zırh eğitimi gerekmeden AC 12 + DEX, +2 AC; WIS 16 gerekir | çalışıyor (MORA-CUBBE-VE-DENGE: `unarmoredBase` 12 + `acBonus` 2, genel giyme şartı `requires`) |
+| Cübbe | zırh eğitimi gerekmeden AC 12 + DEX, +2 AC; WIS 16 gerekir | çalışıyor (MORA-CUBBE-VE-DENGE: `unarmoredBase` 12 + `acBonus` 2, genel giyme şartı `requires`, çıplak puana bakar: Mora WIS 14 + ASI 2 = 16) |
 | Zihin Kalkanı | psişik direnci, Charmed/Frightened bağışıklığı | çalışıyor |
 | Yüzyıllık Nöbet | konsantrasyon save'ine +3 | eşya kancası eksik |
 | Algıdan Silinme | 30 ft ve ötesinden (hedef Frightened ise 15 ft) saldırılar dezavantajlı | **çalışıyor (118, MORA-CUBBE-VE-DENGE)**: pasif `attackedDisFromFt` 30 / `attackedDisFromFtFrightened` 15 (saldıran Frightened ise); yatay gövde aralığı × 5 ft |

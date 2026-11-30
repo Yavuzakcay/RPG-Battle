@@ -1,6 +1,6 @@
 {
-  "_not": "BOSS-ESYA-KANCA öncesi ağaç (7e326806): kural sürümü 112, tohum 7, 3 tur; src/sim/bossEsya113Regresyon.test.ts bossSignature. Mora ZIHIN-ATLAMA-2 (2026-11-30) ile yeniden: kâğıtta DEX 14 → 13 (AC 16 kararı, veri farkı; DEX 14 ile eski altın aynen geçiyordu). MORA-CUBBE-VE-DENGE (2026-11-30) ile yeniden aynı ağaçta (7e326806, test dosyası kopyalanarak): kâğıtta DEX 13 → 14, Kör Nokta Cübbesi taban 15 → 12 + 2 AC (AC 16 aynı; veri farkı).",
+  "_not": "BOSS-ESYA-KANCA öncesi ağaç (7e326806): kural sürümü 112, tohum 7, 3 tur; src/sim/bossEsya113Regresyon.test.ts bossSignature. Mora ZIHIN-ATLAMA-2 (2026-11-30) ile yeniden: kâğıtta DEX 14 → 13 (AC 16 kararı, veri farkı; DEX 14 ile eski altın aynen geçiyordu). MORA-CUBBE-VE-DENGE (2026-11-30) ile yeniden aynı ağaçta (7e326806, test dosyası kopyalanarak): kâğıtta DEX 13 → 14, Kör Nokta Cübbesi taban 15 → 12 + 2 AC (AC 16 aynı; veri farkı). MORA-CUBBE-VE-DENGE 3 (2026-11-30) ile yeniden, bu kez bugünkü ağaçtan: Mora kâğıdı eski ağaçların tanımadığı alanlar taşıyor (zihinAtlama.acilis, yz.buyuOnceligi; eski doğrulama profili düşürür). Kanıt: bugünkü kod değişiklik öncesi veriyle (11df9357) eski altını aynen veriyor; fark yalnız veri (Faz 2 30d10, cübbe/sarkaç alanları, profil alanları).",
   "hex": "74cdff47",
-  "mora": "ddc4e718",
+  "mora": "8e30bb67",
   "tarvok": "74c63b55"
 }

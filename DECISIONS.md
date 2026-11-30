@@ -17,6 +17,41 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   hücre 512 px, macenta #FF00FF zemin, çıktı 128 + 48 px webp; kademe CSS ile. Yolda görülen üç gösterim kusuru (rozet süresi ≈999999 tur
   ve boş kaynak, EN'de Türkçe etki adı, `harmful` eksik) belgeye yazıldı, düzeltilmedi.
 - Doğrulama: kullanıcı kararıyla `check:harita` ve `check:ses` çalıştırılmadı.
+## MORA-CUBBE-VE-DENGE 3) Eşliksiz Mora dengesi (2026-11-30; kural sürümü 118, kayıt sürümü 32 aynı) — bulutta `icerik/` olmadan ölçüldü
+
+- **⚠ Ölçüm sınırı:** bulutta yerel `icerik/` yok; Mora'nın paket alt sınıfları (`aldatma-ogretisi`, `ceren-urperten`, `hortlak`) ve bütün
+  özellikleri sayılmadı. Değerler yerel ölçüme kadar geçicidir (DENGE.md "MORA-CUBBE-VE-DENGE 3", MORA-TAM-GUC.md).
+- **(a) yalnız YZ kararı:** (1) boss profilinde yeni alan `yz.buyuOnceligi { buyuler, turEnCok? }` (genel; Mora: Forcecage, Dominate Person,
+  Hypnotic Pattern, Mass Suggestion, ilk 2 tur): her görülen düşmana aday (`ai.ts` `bossSpellCands`), aday kesiminden önce öne alınır
+  (`bossFirst`, `bossYz113.buyuAday` 12) ve düşmanlarda beklenen etkiyle değer alır (`bossYz113.buyuOncelik` 80; `evaluate.ts` `bossYzParts`).
+  Önce Mora 1. turda 9. seviye yuvayı Phantasmal Killer'a harcıyordu; Hypnotic Pattern ve Mass Suggestion aday bile değildi, Dominate
+  Person yalnız başarı olasılığı ≈ 0 olan hedefe öneriliyordu. (2) `zincirBitinceDon`: açık ve kapalı ölçüldü; kapalı Mora için daha zor
+  (boss-hedef 16: %88, açık %96) → `false`. Efsanevi eylem ve tepkiler zaten kullanılıyor (savaş başına ~7–9 efsanevi, ~1 Shield,
+  0,4–0,8 Counterspell; ölçüm tablosunda). Öncelikli büyü YZ'si eski sürüm Mora altınları değişmesin diye 118'e bağlı.
+- **(b) kâğıttaki eşya güçleri (kural sürümü 118, `moraDengeSurum.ts`):** `Item.bonus.spellAttack` / `spellDc` (ayrı büyü saldırısı ve DC
+  bonusu; `combatantFromSheet`, çoklu sınıfın sınıf başına değerleri dahil): Filakteri Sarkacı +3 / +2 (PDF). Süren etkide
+  `attackedDisFromFt` / `attackedDisFromFtFrightened`: Kör Nokta Cübbesi "Algıdan Silinme" 30 ft ve ötesinden saldırıya dezavantaj
+  (saldıran Frightened ise 15 ft; `divine.ts` `wardSources`, yatay gövde aralığı × 5 ft). Sarkacın koşullu DC +3'ü yok (kısmi).
+- **(c) PDF'ten sapma, geçici:** zincir WIS DC 16 → 18 (kullanıcı daha önce DC 16'yı yeterli bulmuştu; yerel ölçüme kadar).
+- **(d) PDF'ten sapma, geçici:** Faz 2 geçici can 6d10 → 30d10 (kullanıcı kararı; bulutta %20'ye tam oturtulmadı, yerelde Mora daha
+  güçlü). Efsanevi hak 3 → 4 denendi, etkisiz (hak tavanına ulaşılmıyor), değişmedi. HP için genel `bossProfili.canEk` (118+) eklendi,
+  kullanılmıyor.
+- **Sonuç (16. seviye, Çöl + Mağara, 100 tohum):** boss-hedef partisi %28 (Çöl %30, Mağara %25), standart parti %16; 15: %19 / %13;
+  17: %62 / %30. Taban (açılış + yeni cübbe) %96 / %94'tü.
+- **Eski sürüm altınları:** Mora'nın 112, 113 ve 114 imzaları bugünkü ağaçtan yeniden üretildi (kâğıt eski ağaçların tanımadığı alanlar
+  taşıyor). Kanıt: bugünkü kod, değişiklik öncesi veriyle (11df9357) dört eski altını (112, 113 × 2, 114) aynen veriyor; fark yalnız veri.
+  ⚠ Açık bulgu: 112'de okunmayan bir profil alanının içeriği (ör. `buyuOnceligi` listesine olmayan bir büyü adı yazmak) bile 112
+  imzasını değiştiriyor; imza kâğıdın JSON içeriğine bir yoldan bağlı (önbellek/sıralama anahtarı olabilir). Bu görevde kaynağı bulunmadı;
+  ayrı inceleme önerilir.
+- **Doğrulama:** typecheck; ilgili testler 57 dosya, 562 geçti, 2 düştü: `src/rules/carry.test.ts` "her silah, zırh ve eşyada ağırlık"
+  (Gem Dragon Egg kaydında ağırlık yok) ve `src/rules/subclass.test.ts` "simülasyon partilerinde 3+ seviyede alt sınıf seçili" (`mc-karma`
+  partisinin çoklu sınıflı üyesi Kaya'nın 3. seviye verisi `levels.3` yok); ikisi `origin/birlesik`'te de düşüyor, bu görevle ilgisiz.
+  Regresyonlar: Tarvok/Hex 117 ve 118 = 114 altını, Çöl/Kale/Mağara/Orman (3 tohum) 118 = 117 = 116. Build: ana parça 474,03 kB / 500.
+  check:harita ve check:ses çalıştırılmadı (kullanıcı kararı: gün sonu tam test turu). Ölçüm süreçlerinin hepsi bitti; kesilen (a)
+  satırları aynı kodla yeniden üretildi.
+- **Ölçüm araçları (yalnız sim):** `src/sim/zihinOlcum.ts` `--parti`, `--senaryo`, `--tablo`, `--json`, `--zincir-don`; `src/sim/moraTamGuc.ts`
+  (tam güç dökümü, MORA-TAM-GUC.md); `balance.ts` `lastSetupEvents`.
+
 ## MORA-CUBBE-VE-DENGE 2) Açılış hamlesi: savaş başında bonus eylemle zihin atlama (2026-11-30; kural sürümü 117, kayıt sürümü 32)
 
 - **Kural (veride, kodda ad yok):** boss profilinde `zihinAtlama.acilis: { eylem: "bonus" }` (Mora kâğıdında açık). Savaş başlar başlamaz,
@@ -46,11 +81,12 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Cübbe (`data/items-katalog.json` `robe-of-the-blindspot`):** `unarmoredBase` 15 → 12, `acBonus: 2` (PDF: AC 12 + DEX, +2 AC). Mora'nın
   DEX'i PDF'teki 14'e döndü (kâğıt `baseScores.dex` ve oluşturucu kaydındaki zar 13 → 14): AC 12 + 2 + 2 = **16** (önce 15 + 1 = 16;
   savunma aynı, DEX save ve inisiyatif +1). Boş beden kaçınması DEX DC 14 aynı.
-- **Genel giyme şartı (`Item.requires: { ability, min }`):** eşyalarda yetenek şartı yoktu. Şart karakterin son puanına bakar (geçmiş,
-  alt soy, seviye yuvası artışları, sınıf artışları ve şartsız eşyaların "en az" etkileri dahil; `stats.ts` `finalScores` önce şartsız
-  eşyaların `setAbility`'sini uygular, sonra şartı karşılanan şartlı eşyalarınkini). Karşılanmazsa eşyanın hiçbir etkisi uygulanmaz
+- **Genel giyme şartı (`Item.requires: { ability, min }`):** eşyalarda yetenek şartı yoktu. ~~Şart karakterin son puanına bakar~~ →
+  **kullanıcı kararı (2026-11-30, MORA-CUBBE-VE-DENGE B): çıplak puana bakar** (`stats.ts` `bareScores`: temel + geçmiş bonusu + alt soy +
+  seviye yuvası artışları/feat + sınıf özelliğinin kalıcı artışı; eşyanın "en az X" etkisi, büyü ve süren etki artışı sayılmaz;
+  `finalScores` = çıplak + etkin eşyaların `setAbility`'si). Karşılanmazsa eşyanın hiçbir etkisi uygulanmaz
   (`activeItemNames` süzer: AC, pasif, paket kancaları, `item:<id>` etkisi, dolayısıyla cübbeye bağlı kaçınma da; 4. uyumlu eşya gibi) ve
-  oluşturucu nedenini söyler (`issues.itemRequires`, TR/EN; Donanım adımı). ⚠ Şartı tutmayan eşya uyum sayısına yine girer (sıra
+  oluşturucu nedenini söyler (`issues.itemRequires`, TR/EN: "çıplak WIS 16 gerekir (şu an N; eşya, büyü ve süren etki artışı sayılmaz)"; Donanım adımı). ⚠ Şartı tutmayan eşya uyum sayısına yine girer (sıra
   listedeki gibi); puanı olmayan kısmi kayıtta (yalnız eşya listesi) şart denetlenemez, eşya etkin sayılır. Cübbe: WIS 16 (Mora WIS 14 +
   12. seviye ASI WIS +2 = 16; BOSS-AYAR-2'nin CON +2 denemesi alınmadı).
 - **Metin:** katalog kaydında bonus "AC: 12 + DEX, +2 AC (WIS 16 gerekir)", Cübbe gücü ve kimler kullanamaz satırı (TR); Dungeondex
