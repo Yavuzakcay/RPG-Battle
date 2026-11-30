@@ -10,9 +10,10 @@ const ch = (patch: Partial<SavedCharacter['sheet']> = {}): SavedCharacter => {
 };
 
 describe('Donanım adımında yük', () => {
-  it('çubuk "Taşınan 58 / 225 lb"; kartlarda ağırlık (yaklaşık olan ≈)', () => {
+  it('sınırdan uzakken çubuk yok (ARAYUZ-SADE-9, S13: %75 ve üstünde görünür); kartlarda ağırlık (yaklaşık olan ≈)', () => {
     const m = renderToStaticMarkup(<Builder initial={ch({ weapons: [{ name: 'Longsword' }] })} onSave={() => {}} onCancel={() => {}} step="equipment" />);
-    expect(m).toContain('Taşınan 58 / 225 lb');
+    expect(m).not.toContain('carry-bar');
+    expect(m).not.toContain('Taşınan 58 / 225 lb');
     expect(m).toContain('<small class="weight">3 lb</small>');
     expect(m).toContain('<small class="weight">≈0 lb</small>');
     expect(m).not.toContain('carry-over');

@@ -1810,3 +1810,9 @@ input[type="range"]:disabled { accent-color: var(--off); }
 .room-settings-fold > summary, .gm-sefer > summary { cursor: pointer; }
 .room-settings-fold > summary .fold-title, .gm-sefer > summary { font-weight: 700; }
 .help-fold > summary { cursor: pointer; color: var(--mute); font-size: .9em; }
+
+/* ARAYUZ-SADE-9 (S13): Donanım adımında açıkta yalnız seçili zırh (+ kalkan); değiştirme katlı. */
+.eq-armor-now { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin: 4px 0 6px; }
+.eq-armor-now .pick-card.static { cursor: default; min-width: 160px; }
+.eq-armor-now .shield-btn { align-self: center; }
+.eq-armor-change { margin: 4px 0 8px; }

@@ -687,7 +687,7 @@ export const en: Strings = {
       skillsHave: 'Already yours (from your background)',
       asiQuick: '+2 to one ability', asiSplit: 'Split +1 / +1 (Advanced)', slotEmpty: 'not chosen', readOptions: (n: number) => `Read the options (${n})`,
       eqChosen: 'Your picks', eqAuto: 'Already yours (automatic)', eqCount: (n: number, max: number) => `${n}/${max}`,
-      untrainedFold: 'Armor you are not trained in (penalty)', untrainedHint: 'You can wear these, but you get disadvantage on Strength and Dexterity tests and cannot cast spells.',
+      changeArmor: 'Change armor', untrainedFold: 'Armor you are not trained in (penalty)', untrainedHint: 'You can wear these, but you get disadvantage on Strength and Dexterity tests and cannot cast spells.',
       weaponsChosen: (n: number) => `${n} chosen (no limit)`, masteryCount: (n: number, max: number) => `Mastery ${n}/${max}`, masteryWord: 'mastery',
       masteryFull: (n: number) => `Mastery picks used up (${n}/${n}).`, removeItem: (name: string) => `${name}: remove`,
       addWeapon: 'Add a weapon', addItem: 'Add an item', noItems: 'No item picked yet.', itemsChosen: (n: number) => `${n} chosen (no limit)`,

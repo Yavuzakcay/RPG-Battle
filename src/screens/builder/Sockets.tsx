@@ -24,8 +24,9 @@ export function SocketPanel({ sheet: s, set }: { sheet: CharacterSheet; set: Set
     if (!next[key]?.length) delete next[key];
     set({ yuvalar: next });
   };
+  // ARAYUZ-SADE-9 (S13, plan aynen): 1. seviyede ve taş takılı değilken katlı; taş varsa ya da 2+ seviyede açık gelir.
   return (
-    <Fold title={W.sockets} summary={hosts.length ? W.socketsSum(used, total) : W.socketNone} className="eq-sockets">
+    <Fold title={W.sockets} summary={hosts.length ? W.socketsSum(used, total) : W.socketNone} open={used > 0 || s.level > 1} className="eq-sockets">
       <p className="mute">{W.socketInfo}<InfoPop text={W.socketInfo} /></p>
       {!hosts.length && <p className="mute">{W.socketNone}</p>}
       {hosts.map((h) => {

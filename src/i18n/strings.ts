@@ -259,7 +259,7 @@ const tr = {
       skillsHave: 'Zaten sende (geçmişinden)',
       asiQuick: 'Bir yeteneğe +2', asiSplit: '+1 / +1 dağıt (Gelişmiş)', slotEmpty: 'seçilmedi', readOptions: (n: number) => `Seçenekleri oku (${n})`,
       eqChosen: 'Seçtiklerin', eqAuto: 'Zaten sende (otomatik)', eqCount: (n: number, max: number) => `${n}/${max}`,
-      untrainedFold: 'Eğitimin olmayan zırhlar (ceza var)', untrainedHint: 'Bunları giyebilirsin ama Güç ve Çeviklik testlerinde dezavantajın olur, büyü yapamazsın.',
+      changeArmor: 'Zırhı değiştir', untrainedFold: 'Eğitimin olmayan zırhlar (ceza var)', untrainedHint: 'Bunları giyebilirsin ama Güç ve Çeviklik testlerinde dezavantajın olur, büyü yapamazsın.',
       weaponsChosen: (n: number) => `${n} seçili (sayı sınırı yok)`, masteryCount: (n: number, max: number) => `Ustalık ${n}/${max}`, masteryWord: 'ustalık',
       masteryFull: (n: number) => `Ustalık hakkın doldu (${n}/${n}).`, removeItem: (name: string) => `${name}: çıkar`,
       addWeapon: 'Silah ekle', addItem: 'Eşya ekle', noItems: 'Henüz eşya seçmedin.', itemsChosen: (n: number) => `${n} seçili (sayı sınırı yok)`,
