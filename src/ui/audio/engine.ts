@@ -13,6 +13,7 @@ import {
   type Channel, type DiceGroup, type SoundSettings,
 } from './soundPlan';
 import type { DiceSoundEvent } from '../diceSound';
+import { curveAt, rampTo, setAt } from './automation';
 
 type Ctx = AudioContext;
 
@@ -25,15 +26,15 @@ class Looper {
 
   constructor(private ctx: Ctx, private buffer: AudioBuffer, dest: AudioNode, private crossfade: number) {
     this.out = ctx.createGain();
-    this.out.gain.value = 0;
+    // SES-EGRI-HATA: `gain.value = 0` yok: Chrome bunu bir kuantum sonraya olay olarak yazıp start()'taki eğriyle çakıştırıyordu.
+    // Kaynaklar yalnız start()'ta başlar; açılış eğrisi 0'dan başlar.
     this.out.connect(dest);
   }
 
   /** `fadeIn` sn içinde açılarak başlar; başlangıç noktası rastgele kayabilir (iki klip aynı anda dikiş yapmasın). */
   start(fadeIn: number, offset = 0): void {
     const now = this.ctx.currentTime;
-    this.out.gain.setValueAtTime(0, now);
-    this.out.gain.setValueCurveAtTime(fadeCurve('in'), now, Math.max(0.05, fadeIn));
+    curveAt(this.out.gain, fadeCurve('in'), now, Math.max(0.05, fadeIn));
     this.schedule(now, offset, true);
   }
 
@@ -46,9 +47,14 @@ class Looper {
     const g = this.ctx.createGain();
     src.connect(g).connect(this.out);
     const playLen = dur - offset;
-    // Giriş (ilk kopya hariç) ve çıkış eşit güçlü eğriyle: üst üste binen iki kopyanın toplam gücü sabit.
-    if (!first && xf > 0) { g.gain.setValueAtTime(0, at); g.gain.setValueCurveAtTime(fadeCurve('in'), at, xf); } else g.gain.setValueAtTime(1, at);
-    if (xf > 0 && playLen > xf) g.gain.setValueCurveAtTime(fadeCurve('out'), at + playLen - xf, xf);
+    // Giriş (ilk kopya hariç) ve çıkış eşit güçlü eğriyle: üst üste binen iki kopyanın toplam gücü sabit. SES-EGRI-HATA: çıkış
+    // girişin bitişinden önce başlamaz (kayan nokta yuvarlaması iki eğriyi çakıştırmasın); çıkış girişi silmez (`clear` kapalı).
+    const fadeIn = !first && xf > 0;
+    if (fadeIn) curveAt(g.gain, fadeCurve('in'), at, xf); else setAt(g.gain, 1, at);
+    if (xf > 0 && playLen > xf) {
+      const outAt = Math.max(at + playLen - xf, fadeIn ? at + xf : at);
+      curveAt(g.gain, fadeCurve('out'), outAt, at + playLen - outAt, false);
+    }
     src.start(at, offset);
     src.stop(at + playLen + 0.05);
     this.nodes.push(src);
@@ -63,10 +69,8 @@ class Looper {
     this.stopped = true;
     if (this.timer !== null) window.clearTimeout(this.timer);
     const now = this.ctx.currentTime;
-    const g = this.out.gain;
-    g.cancelScheduledValues(now);
-    g.setValueAtTime(g.value, now);
-    g.linearRampToValueAtTime(0, now + Math.max(0.05, fade));
+    // SES-EGRI-HATA: açılış eğrisi sürerken de çakışmasız kısma (eğri o anki değerinde tutulur).
+    rampTo(this.out.gain, 0, now, Math.max(0.05, fade));
     const end = now + fade + 0.1;
     for (const n of this.nodes) { try { n.stop(end); } catch { /* yok */ } }
     window.setTimeout(() => { try { this.out.disconnect(); } catch { /* yok */ } }, (fade + 0.2) * 1000);
@@ -272,7 +276,7 @@ export class SoundEngine {
       const src = this.ctx.createBufferSource();
       src.buffer = buf;
       const g = this.ctx.createGain();
-      g.gain.value = gain;
+      setAt(g.gain, gain, this.ctx.currentTime);
       src.connect(g).connect(this.buses.effects as GainNode);
       src.start();
       this.effects = [...this.effects.slice(-19), name];
@@ -288,9 +292,7 @@ export class SoundEngine {
     if (!a || !this.ctx) return;
     this.active.delete(name);
     const now = this.ctx.currentTime;
-    a.g.gain.cancelScheduledValues(now);
-    a.g.gain.setValueAtTime(a.g.gain.value, now);
-    a.g.gain.linearRampToValueAtTime(0, now + Math.max(0.05, fade));
+    rampTo(a.g.gain, 0, now, Math.max(0.05, fade));
     try { a.src.stop(now + fade + 0.05); } catch { /* yok */ }
   }
 

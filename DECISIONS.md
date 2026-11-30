@@ -2,6 +2,32 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## SES-EGRI-HATA: ses motorunda AudioParam eğri çakışması (2026-11-30; yalnız ses motoru, kural/kayıt sürümü aynı)
+
+- **Belirti:** `check:harita` ara sıra (farklı haritalarda, yeniden denemede geçen) sayfa hatası: `NotSupportedError:
+  setValueCurveAtTime(..., 4.0293, 1.5) overlaps setValueAtTime(0, 4.032)`. İki zamanın farkı tam bir render kuantumu (128/48000 sn).
+- **Neden:** `Looper` kurucusundaki `out.gain.value = 0`. Chrome bu atamayı `currentTime`'dan bir kuantum sonraya `setValueAtTime`
+  olayı olarak yazıyor; hemen ardından `start()` şimdiden başlayan açılış eğrisini (`setValueCurveAtTime`, 1,5/6 sn) kuruyor, eğrinin
+  aralığında başka olay olduğu için hata (döngü yüklemesinin `then`'inde: yakalanmamış söz reddi). İkinci olası yol: açılış eğrisi
+  sürerken kısma (`stop`/`stopEffect`: `cancelScheduledValues` sürmekte olan eğriyi silmez, ardından `setValueAtTime` çakışır;
+  hızlı sahne geçişi, savaş sonu kısması). Döngünün ardışık giriş/çıkış eğrileri de kayan nokta yuvarlamasıyla çakışabilirdi.
+- **Düzeltme (`src/ui/audio/automation.ts`, tek yol):** `curveAt` (eğri), `rampTo` (doğrusal geçiş), `setAt` (atama): önce başlangıç
+  anından sonrası temizlenir (`cancelAndHoldAtTime` varsa: sürmekte olan eğri o anki değerinde tutulur; yoksa
+  `cancelScheduledValues`), geçersiz süre/zaman (0, negatif, NaN, sonsuz) korunur, hata fırlatılmaz: eğri kurulamazsa doğrusal
+  geçiş, o da olmazsa yeni değer doğrudan atanır. `engine.ts`'te bütün doğrudan otomasyon çağrıları bunlara geçti; kurucudaki
+  `value = 0` kalktı (kaynaklar yalnız `start()`'ta başlar, açılış eğrisi 0'dan başlar); döngü kopyasının çıkış eğrisi girişin
+  bitişinden önce başlamaz ve girişi silmez (`clear` kapalı). Kanal kazançlarının `setTargetAtTime`'ı aynı (bu düğümlerde eğri yok).
+- **Test (`src/ui/audio/sesEgri.test.ts`):** sahte AudioParam Web Audio çakışma kurallarını katı uygular ve Chrome gibi `value =`
+  atamasını bir kuantum sonraya yazar. Eski dizi hatayı tekrarlar; yardımcılar ve motor, kuantum arayla menü → savaş → savaş sonu
+  kısması → savaş → menü geçişlerinde (3 tur), ezgi açılırken kısıldığında ve 20 sn döngü yeniden zamanlamasında hatasız. Aynı motor
+  testi eski `engine.ts` ile 30 çakışma hatası veriyor (ilki check:harita'dakiyle aynı biçimde).
+- **Doğrulama:** typecheck, `src/ui/audio/` testleri (24), build (ana parça 472,10 kB). check:harita 1. tur 92/92, 2. tur 91/92 ve
+  check:ses 2. tur 15/15; düşenler eğri hatası değil (geliştirme sunucusunda dosya değişince sayfa yeniden yüklendi: "Execution
+  context was destroyed"; tıklama zaman aşımı; 1. tur check:ses'te sabit beklemede müzik/zar henüz çalmamış, 3 kontrol). 3. tur
+  check:harita'da bir kez eski hata görüldü: başka bir oturum 16:03–16:13 arasında bu üç dosyayı stash'e almıştı (`stash@{0}`
+  "ses-egri-bekliyor"), çalışma ağacında o arada eski `engine.ts` vardı. Tur kullanıcı kararıyla (kontroller gün sonu tam test
+  turuna) yarıda durduruldu; 3. tur check:ses de aynı karardan önce zaman aşımıyla düşmüştü.
+
 ## DEX-DUZELT: vitrin jetonu, Hexonia adları, yedek glif testi, Dungeondex açılışı (2026-11-30; kural/kayıt sürümü aynı)
 
 - **Vitrin jetonu:** tür, alt soy, sınıf ve alt sınıf vitrini `CharacterFigure` (76 px sabit) çiziyordu; CSS yalnız üst sınır verdiği için
