@@ -244,22 +244,22 @@ dili (karakter kâğıdı sonraki pakette), 5 Hızlı kur doğrudan. Ayrıntı `
 | S9 çoklu sınıf katı | yapıldı |
 | S11 başlık tekrarları | yapıldı: SADE-2'de köken feat'i satırı, Hikâye iç başlığı, son adımda yan panel; SADE-8'de İlerleme'nin ikinci başlığı; "Kimlik" alt başlığı bilerek kaldı (Tür/Sınıf ile paralel) |
 | S14 Hikâye alanları | yapıldı (yalnız sihirbazda; Notları düzenle aynen) |
-| S10 seviye grupları | yapıldı (ARAYUZ-SADE-8): "Seviye 1–5" / "Seviye 6–20"; "(deneysel)" eki veriden (ONAY BEKLİYOR) ([görüntü](../../docs/arayuz-sade/sade8-sihirbaz-ilk-adim.webp)) |
+| S10 seviye grupları | yapıldı (ARAYUZ-SADE-8): "Seviye 1–5" / "Seviye 6–20"; "(deneysel)" eki veriden (onaylandı 2026-11-30) ([görüntü](../../docs/arayuz-sade/sade8-sihirbaz-ilk-adim.webp)) |
 | S12 soy büyüsü yeteneği | yapıldı (ARAYUZ-SADE-8): katlı, "Büyü yeteneği: En yüksek (otomatik)" |
 | S15 Alignment | yapıldı (ARAYUZ-SADE-8): ızgara tıklanabilir, 9 düğme kalktı |
-| S13 donanım | açık (ayrı paket) |
+| S13 donanım | yapıldı (ARAYUZ-SADE-9): taşıma çubuğu yalnız %75'ten yakınken, zırhta seçili kart + "Zırhı değiştir" katı, Yuvalar 1. seviyede ve taşsızken katlı; denetim 25 → 18, boy 1043 → 935 px ([görüntü](../../docs/arayuz-sade/sade9-donanim.webp)) |
 | O1 lobi sırası + yapışkan Savaşı kur | yapıldı (ARAYUZ-SADE-3): Oda kur → savaş 5 → 4 tık; 3300 → 2010 px (masaüstü), 4288 → 2069 px (telefon); görünür denetim 197 → 24 ([görüntü](../../docs/arayuz-sade/sade3-oda-lobisi.webp)) |
 | O2 oda kuralları katlı | yapıldı (ARAYUZ-SADE-3) |
-| O3 yeni odada parti | yapıldı, ONAY BEKLİYOR (yalnız yeni oda, en çok 6) |
-| O4 geliştirici metni | yapıldı: çevrimiçi açıklaması katlı (SADE-3); Yolculuk anahtarı Ayarlar ▸ Geliştirici'de, oda kurallarında ve oda örtüsünde yok (SADE-6, ONAY BEKLİYOR) |
-| K1 kart yerleşimi + "Diğer" katı | yapıldı (ARAYUZ-SADE-4): kart 850 → 258 px (masaüstü), 994 → 306 px (telefon); bilgi sütunu 147 → 586 / 128 → 256 px ([masaüstü](../../docs/arayuz-sade/sade4-kart-masaustu-once-sonra.webp), [telefon](../../docs/arayuz-sade/sade4-kart-telefon-once-sonra.webp)); Karakter kâğıdı açıkta kaldı (ONAY BEKLİYOR) |
+| O3 yeni odada parti | yapıldı, onaylandı 2026-11-30 (yalnız yeni oda, en çok 6) |
+| O4 geliştirici metni | yapıldı: çevrimiçi açıklaması katlı (SADE-3); Yolculuk anahtarı Ayarlar ▸ Geliştirici'de, oda kurallarında ve oda örtüsünde yok (SADE-6, onaylandı 2026-11-30) |
+| K1 kart yerleşimi + "Diğer" katı | yapıldı (ARAYUZ-SADE-4): kart 850 → 258 px (masaüstü), 994 → 306 px (telefon); bilgi sütunu 147 → 586 / 128 → 256 px ([masaüstü](../../docs/arayuz-sade/sade4-kart-masaustu-once-sonra.webp), [telefon](../../docs/arayuz-sade/sade4-kart-telefon-once-sonra.webp)); Karakter kâğıdı açıkta kaldı (onaylandı 2026-11-30) |
 | K2 sakatlık listesi | yapıldı (kartta katlı, tekrarsız; kamp görünümü aynen) |
 | K3 dinlenme katı | yapıldı; durum satırına sakatlık sayısı ve bitkinlik eklendi |
 | K4 JSON içe aktar, adsız kaynak simgesi | yapıldı (ARAYUZ-SADE-8): içe aktarma "Diğer" katında; simge adı TR/EN kalıbıyla |
 | K5 kâğıtta beceri adları | yapıldı (arayüz dilinde, alfabetik) |
-| B1 bağlam satırı | yapıldı (ARAYUZ-SADE-5; açıkta düğme 16 → 13 masaüstü, 21 → 18 telefon; [masaüstü](../../docs/arayuz-sade/sade5-savas-masaustu-once-sonra.webp), [telefon](../../docs/arayuz-sade/sade5-savas-telefon-once-sonra.webp)): başlatıcılar Hareket (`vert-`) ve Eşya (`held-`) alt menülerinde; satırda yalnız süren durum. ONAY BEKLİYOR: bırak/kitap/yerden al Eşya'da (planda Hareket ▸ Dikey ve diğer); Çeviklik tırmanışında menü seçimi onay sayılır |
+| B1 bağlam satırı | yapıldı (ARAYUZ-SADE-5; açıkta düğme 16 → 13 masaüstü, 21 → 18 telefon; [masaüstü](../../docs/arayuz-sade/sade5-savas-masaustu-once-sonra.webp), [telefon](../../docs/arayuz-sade/sade5-savas-telefon-once-sonra.webp)): başlatıcılar Hareket (`vert-`) ve Eşya (`held-`) alt menülerinde; satırda yalnız süren durum. onaylandı 2026-11-30: bırak/kitap/yerden al Eşya'da (planda Hareket ▸ Dikey ve diğer); Çeviklik tırmanışında menü seçimi onay sayılır |
 | B2 saklanma gözleri | yapıldı: boşta 29–37 → 0; ≡ anahtarı, tehlike katmanı, Gizlen ipucu ya da Özel ▸ Diğer açıkken |
-| B3 ham harf, "TUZAK" | yapıldı: harf yalnız geliştirme sunucusunda (ONAY BEKLİYOR: tek cihazda herkes Game Master), "Tuzak" |
+| B3 ham harf, "TUZAK" | yapıldı: harf yalnız geliştirme sunucusunda (onaylandı 2026-11-30: tek cihazda herkes Game Master), "Tuzak" |
 | B4 ≡ menüsü | yapıldı (22 → 13 denetim, 927 → 681 px): Savaş, Görünüm, Ses (katlı), Game Master araçları (katlı), Kayıt; "◐ Tema: otomatik" |
 | A1 Ayarlar grupları | yapıldı (ARAYUZ-SADE-6): 6 grup (Genel, Animasyon açık; Savaş ekranı, Diğer ekranlar, Gelişmiş, Geliştirici katlı); açıkta denetim 31 → 25; Tema ve Zar animasyonu Ayarlar'da; "Tüm zarlar açık" Geliştirici'de ([masaüstü](../../docs/arayuz-sade/sade6-ayarlar-masaustu-once-sonra.webp), [telefon](../../docs/arayuz-sade/sade6-ayarlar-telefon-once-sonra.webp)) |
 | A2 efekt adları | yapıldı: "Büyü ve yüzey animasyonu" / "Hava ve ortam efektleri" + açıklama |

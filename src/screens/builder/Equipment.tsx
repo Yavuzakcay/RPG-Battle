@@ -6,6 +6,8 @@
  * - eşya: yalnız uyum (attunement) gerektirenler sayılır, en çok `MAX_ATTUNED` (3); diğerlerinin sayı sınırı yok;
  * - taşıma: Ayarlar'daki taşıma kuralı (SRD: Güç × 15 lb aşılamaz).
  * Seçilmişler hep görünür; ekleme listeleri ("Silah ekle", "Eşya ekle") katlanır.
+ * ARAYUZ-SADE-9 (S13): taşıma çubuğu yalnız sınıra %75'ten yakınken (`carryNear`); zırhta yalnız seçili kart açıkta, türler ve
+ * kartlar "Zırhı değiştir" katında; Yuvalar taş takılı değilken katlı.
  */
 import { useState } from 'react';
 import { armor, weapons, items } from '../../data';
@@ -108,7 +110,7 @@ export function EquipmentStep({ sheet: s, set, carryRule }: { sheet: CharacterSh
 
   return (
     <>
-      <CarryBar load={load} rule={carryRule} />
+      {carryNear(load, carryRule) && <CarryBar load={load} rule={carryRule} />}
       <RecoBar part="kit" />
 
       <section className="eq-block eq-chosen">
@@ -117,29 +119,37 @@ export function EquipmentStep({ sheet: s, set, carryRule }: { sheet: CharacterSh
         {/* Zırh: tam bir seçim (1/1) + isteğe bağlı kalkan. */}
         <div className="eq-group">
           <p className="counters"><b>{T.armor}</b> <span className="ok">{W.eqCount(1, 1)}</span>{chosenArmor && <InfoPop text={`${armorDetail(chosenArmor)}${s.shield ? ` ${L.equip.shieldDetail}` : ''}`} />}</p>
-          <div className="seg" role="radiogroup" aria-label={T.armor}>
-            {okKinds.map(kindBtn)}
+          {/* S13: açıkta yalnız seçili zırh (+ kalkan); tür düğmeleri ve kartlar "Zırhı değiştir" katında. */}
+          <div className="eq-armor-now">
+            {chosenArmor
+              ? <span className="pick-card on static" title={armorDetail(chosenArmor)}><b>{chosenArmor.name}</b><small>{armorSummary(chosenArmor)}</small>{lb(chosenArmor.weight)}</span>
+              : <span className="mute">{W.armorKinds.none}</span>}
             {shieldOk && (
-              <button aria-pressed={!!s.shield} className={s.shield ? 'on' : ''} title={L.equip.shieldDetail} onClick={toggleShield}>{W.shieldBtn}</button>
+              <button aria-pressed={!!s.shield} className={`shield-btn${s.shield ? ' on' : ''}`} title={L.equip.shieldDetail} onClick={toggleShield}>{W.shieldBtn}</button>
             )}
           </div>
-          {kind !== 'none' && (
-            <div className="card-grid">
-              {armor.filter((a) => (a.type ?? 'none') === kind).map((a) => (
-                <button key={a.name} className={`pick-card${a.name === s.armorName ? ' on' : ''}`} aria-pressed={a.name === s.armorName} title={armorDetail(a)}
-                  onClick={() => wearArmor(a.name)}><b>{a.name}</b><small>{armorSummary(a)}</small>{lb(a.weight)}</button>
-              ))}
+          <Fold title={W.changeArmor} summary={W.armorKinds[kind]} className="eq-armor-change">
+            <div className="seg" role="radiogroup" aria-label={T.armor}>
+              {okKinds.map(kindBtn)}
             </div>
-          )}
-          {(noKinds.length > 0 || !shieldOk) && (
-            <Fold title={W.untrainedFold} className="eq-untrained">
-              <p className="mute">{W.untrainedHint}</p>
-              <div className="seg" role="radiogroup" aria-label={W.untrainedFold}>
-                {noKinds.map(kindBtn)}
-                {!shieldOk && <button aria-pressed={!!s.shield} className={s.shield ? 'on' : ''} onClick={toggleShield}>{W.shieldBtn}</button>}
+            {kind !== 'none' && (
+              <div className="card-grid">
+                {armor.filter((a) => (a.type ?? 'none') === kind).map((a) => (
+                  <button key={a.name} className={`pick-card${a.name === s.armorName ? ' on' : ''}`} aria-pressed={a.name === s.armorName} title={armorDetail(a)}
+                    onClick={() => wearArmor(a.name)}><b>{a.name}</b><small>{armorSummary(a)}</small>{lb(a.weight)}</button>
+                ))}
               </div>
-            </Fold>
-          )}
+            )}
+            {(noKinds.length > 0 || !shieldOk) && (
+              <Fold title={W.untrainedFold} className="eq-untrained">
+                <p className="mute">{W.untrainedHint}</p>
+                <div className="seg" role="radiogroup" aria-label={W.untrainedFold}>
+                  {noKinds.map(kindBtn)}
+                  {!shieldOk && <button aria-pressed={!!s.shield} className={s.shield ? 'on' : ''} onClick={toggleShield}>{W.shieldBtn}</button>}
+                </div>
+              </Fold>
+            )}
+          </Fold>
           {pending && (
             <div className="warn armor-confirm" role="alertdialog" aria-label={pending.shield ? W.shieldConfirm : W.armorConfirm}>
               <p>⚠ {pending.shield ? W.shieldConfirm : W.armorConfirm}</p>
@@ -294,6 +304,12 @@ export function EquipmentStep({ sheet: s, set, carryRule }: { sheet: CharacterSh
       </section>
     </>
   );
+}
+
+/** ARAYUZ-SADE-9 (S13): çubuk yalnız sınıra yakınken (%75) ya da yük kademesi değişince; taşıma kuralı kapalıyken hiç. */
+export const CARRY_NEAR = 0.75;
+export function carryNear(load: CarryLoad, rule: CarryRule): boolean {
+  return rule !== 'off' && (load.level !== 'ok' || load.weight >= load.capacity * CARRY_NEAR);
 }
 
 /**

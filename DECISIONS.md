@@ -2,6 +2,23 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ARAYUZ-SADE-9: Donanım adımı (plan S13) (2026-11-30; yalnız arayüz, kural/kayıt sürümü, seçim, kayıt ve hesap değişmedi)
+
+Plan `harita/belgeler/ARAYUZ-SADE-1.md` S13 aynen uygulandı. Önerilen kit (SD3, `builderDefaults.ts`) değişmedi, yeni karakterde hazır gelir.
+
+- **Taşıma çubuğu:** yalnız yük kapasitenin %75'ine ulaşınca ya da yük kademesi (Yüklü, Ağır yüklü, aşım) değişince (`carryNear`,
+  `CARRY_NEAR` 0,75, `builder/Equipment.tsx`); taşıma kuralı kapalıyken hiç. Kartlardaki ağırlıklar ve Özet'teki aşım sorunu aynen.
+- **Zırh:** açıkta yalnız seçili zırhın kartı (+ eğitimliyse Kalkan düğmesi); tür düğmeleri, o türün kartları ve "Eğitimin olmayan
+  zırhlar" katı yeni "Zırhı değiştir" katında (özette seçili tür). Eğitimsiz zırh onayı, uyarılar ve 1/1 sayacı katın dışında.
+- **Yuvalar:** 1. seviyede ve taş takılı değilken katlı; taş takılıysa ya da 2+ seviyede açık (plan metni aynen; 2+ seviyede konaksız
+  karakterde "Yuva yok" satırı açık görünür).
+- "Silah ekle", "Eşya ekle" zaten katlıydı (SD3); Kaydet soluk değil, eksikse nedenini söyler (SD3 aynen).
+- Ölçüm (gerçek build, Human Fighter 1, önerilerle): görünür denetim 25 → 18, kelime 153 → 108, adım boyu 1043 → 935 px (1280 px),
+  1339 → 1140 px (390 px) ([görüntü](docs/arayuz-sade/sade9-donanim.webp)).
+- Test: `src/screens/arayuzSade9.test.tsx`; `src/screens/k5.test.tsx` ilk vakası güncellendi (58/225 lb sınırdan uzak: çubuk artık yok).
+- **Onaylar (kullanıcı, 2026-11-30):** SADE-3…SADE-8'in ONAY BEKLİYOR maddelerinin hepsi önerildiği gibi onaylandı (yukarıdaki
+  bölümlerde "onaylandı 2026-11-30"); S10 "(deneysel)" eki veriye bağlı kalır, her zaman yazılmaz.
+
 ## ZIHIN-ATLAMA-1: zincirli zihin atlama, boss profili `zihinAtlama` (2026-11-30; kural sürümü 116, kayıt sürümü 31)
 
 Mekanik donması bu iş için bilerek bozuldu (kullanıcı onayı). Kaynak: BOSS-MORA-ZIHIN-ATLAMA-İNCELEME raporu; Anka yok. Alan genel:
@@ -197,7 +214,7 @@ Plan `harita/belgeler/ARAYUZ-SADE-1.md` S10, S11 kalanı, S12, S15, K4.
 
 - **S10:** sihirbazın seviye listesi iki `<optgroup>`: "Seviye 1–5" ve "Seviye 6–20" (sınır `EXPERIMENTAL_FROM`). İkinci grubun
   "(deneysel)" eki yalnız veri o sınıf/alt sınıfta deneysel seviye gösterdiğinde (`experimentalFrom` ≤ 20; uyarı satırıyla aynı
-  kaynak). Şu an SRD sınıflarının hepsi veride tam (eşik 21), bu yüzden ek görünmüyor (ONAY BEKLİYOR: görev metni "6–20 (deneysel)"
+  kaynak). Şu an SRD sınıflarının hepsi veride tam (eşik 21), bu yüzden ek görünmüyor (onaylandı 2026-11-30: görev metni "6–20 (deneysel)"
   diyordu; veriyle çelişmesin diye ek koşullu).
 - **S11 kalanı:** İlerleme adımında kart başlığının altındaki ikinci h2 "Seviye ilerlemesi" kalktı. "Kimlik" alt başlığı kaldı.
 - **S12:** soy büyüsü yeteneği satırı katta ("Büyü yeteneği", başlıkta seçili değer); "Otomatik (eski kural)" → "En yüksek (otomatik)"
@@ -217,7 +234,7 @@ Plan `harita/belgeler/ARAYUZ-SADE-1.md` S10, S11 kalanı, S12, S15, K4.
   `src/ui/reactionSetting.ts` `useReactionPolicies` üçüncü öğe doğrudan seçim, yazma `savePolicies` + `rpg-battle-reactions-change`
   olayı (aynı anda açık kancalar eşitlenir; döngü de güncel kayıttan ilerler). Savaş ≡ menüsündeki döngülü düğmeler aynen.
 - Metinler `strings.ts`/`strings.en.ts` `reactions.policy` (`playerLabel`, `playerHelp`, `enemyLabel`, `enemyHelp`); katın açıklaması
-  "Tepkiler, önizleme, …". SADE-6'nın ONAY BEKLİYOR 3. maddesi (tepkiler yalnız ≡'de) böylece kapandı.
+  "Tepkiler, önizleme, …". SADE-6'nın onaylandı 2026-11-30 3. maddesi (tepkiler yalnız ≡'de) böylece kapandı.
 - Gerçek build: Ayarlar'da Asla / Her zaman → yenileme sonrası aynı → savaş ≡ "Oyuncu tepkileri: Asla · Düşman tepkileri: Her zaman" →
   ≡'de döngü (Sor) → Ayarlar'da Sor. Ana parça 470,60 kB / 500 kB. Görüntü `docs/arayuz-sade/sade7-ayarlar-savas-ekrani.webp`.
 - ⓘ bilgi kutusu: dışarı dokunuş/Escape ile kapanma BILGI-KUTUSU-KAPAT'ta zaten var (`src/ui/infoBox.ts`, `InfoPop`/`TermTip`;
@@ -239,9 +256,9 @@ Plan `harita/belgeler/ARAYUZ-SADE-1.md` A1, A2, O4 (Yolculuk); sihirbaz, Oda lob
   "Spell & surface animation", "Weather & ambient effects"); savaş ≡ etiketleri bu görevde değişmedi.
 - **Yolculuk (deneme) (O4):** oda kurallarından kalktı, Ayarlar ▸ Geliştirici'de; cihaz ayarı `rpg-battle-deneysel.yolculuk` aynı.
   Oda örtüsü (`overlayOf`) artık `yolculuk` taşımaz ve oda kural özeti (`rulesSummary`, Odaya katıl ekranı) dört satır; odanın kayıttaki
-  `yolculuk` alanı biçim aynı kalsın diye duruyor ama okunmuyor (ONAY BEKLİYOR: oda etkinken eskiden odanın değeri cihazınkini eziyordu;
+  `yolculuk` alanı biçim aynı kalsın diye duruyor ama okunmuyor (onaylandı 2026-11-30: oda etkinken eskiden odanın değeri cihazınkini eziyordu;
   "yalnız yer" için cihaz ayarı tek kaynak yapıldı).
-- **ONAY BEKLİYOR:** Ses grubu açık (4 kaydırıcı + 4 düğme) çünkü "ilk bakışta" istendi; tepki ayarları (oyuncu/düşman) Ayarlar'a
+- **onaylandı 2026-11-30:** Ses grubu açık (4 kaydırıcı + 4 düğme) çünkü "ilk bakışta" istendi; tepki ayarları (oyuncu/düşman) Ayarlar'a
   eklenmedi, yalnız savaş ≡ menüsünde; Keşif Defteri Savaş ekranı katında (eskiden açıktaydı, 1 → 2 tık).
 - Ölçüm (gerçek build): üst düzey 12 başlıksız satır + Gelişmiş → 6 grup (2 açık, 4 katlı); açıkta denetim ("Ana ekran" dahil) 31 → 25;
   hepsi açık 41 → 51 (tema, zar ve iç kat başlıkları eklendi); sayfa 1211 → 1100 px (masaüstü), 1697 → 1362 px (telefon dikey). Tık:
@@ -275,12 +292,12 @@ Plan `harita/belgeler/ARAYUZ-SADE-1.md` B1–B4; sihirbaz, Oda lobisi, karakter 
   durum: havadayken ▲/▼, duvardayken tırman/in, yer altında "Yüzeye çık", batıkken dal/yüksel + nefes, irtifa/tavan/süzülme notları,
   zıpladı notu, havadaki Levitate hedefi, saklı/mühürlü büyü. Alt menüde yapılamayan öğe gizlenir (eski satırda soluk düğmeydi).
   Hareket alt menüsünde bağlama özel öğeler "Yere yat"tan önce. Çeviklik tırmanışının iki dokunuşlu onayı (satırda "✓") kalktı: menü
-  seçimi onay sayılır, DC ve sonuç ipucunda (ONAY BEKLİYOR). Bırak/kitap/yerden al planda "Hareket ▸ Dikey ve diğer" idi; Eşya'ya
-  koyuldu (ONAY BEKLİYOR).
+  seçimi onay sayılır, DC ve sonuç ipucunda (onaylandı 2026-11-30). Bırak/kitap/yerden al planda "Hareket ▸ Dikey ve diğer" idi; Eşya'ya
+  koyuldu (onaylandı 2026-11-30).
 - **Saklanma gözleri (B2):** boşta kendiliğinden çizilmez. Görünür: ≡ "Saklanma bölgelerini göster" (hepsi), tehlike katmanı açıkken,
   Gizlen düğmesine gelince (ipucu) ya da "Özel ▸ Diğer" açıkken (gidilebilen altıgenler); Gizlen yapılamıyorsa dokunmak eskisi gibi hepsini açar.
 - **Altıgen bilgisi (B3):** ham zemin harfi (`"n"`) yalnız geliştirme sunucusunda (`terrainInfo(..., { raw })`, varsayılan açık: testler
-  ve araçlar aynı); tek cihazda herkes Game Master olduğundan ölçüt Game Master değil geliştirici (ONAY BEKLİYOR). "TUZAK" → "Tuzak" (EN "Trap").
+  ve araçlar aynı); tek cihazda herkes Game Master olduğundan ölçüt Game Master değil geliştirici (onaylandı 2026-11-30). "TUZAK" → "Tuzak" (EN "Trap").
 - **≡ menüsü (B4):** gruplar Savaş (saklanma, tehlike, oyuncu/düşman tepkileri), Görünüm (tema "◐ Tema: otomatik", zar animasyonu,
   efektler, harita rengi), katlı Ses, katlı "Game Master araçları" (tetikler, yüzey/nesne, alarm, ejderhayı uyandır, gizli jeton/alan),
   Kayıt (Kaydet, Yükle), en altta harita değiştir. Oda e2e'nin "Kaydet" seçicisi aynen çalışır (Kayıt açıkta).
@@ -352,7 +369,7 @@ dinlenme (S3-A), karakter listesinde kamp tedavisi yok (S3-B, değişmedi).
 Plan `harita/belgeler/ARAYUZ-SADE-1.md` K1–K5; oda lobisi, savaş ekranı ve Ayarlar bu görevde yok.
 
 - **Yerleşim (K1):** kart ızgarası jeton + tam genişlik bilgi sütunu; eylemler kartın altında tek sıra. Açıkta Düzenle ve Karakter kâğıdı,
-  "Diğer" katında Notları düzenle ve Sil (silme onayı aynen; onay sırasında kat açık). (ONAY BEKLİYOR: planda kâğıt da katlıydı; sık
+  "Diğer" katında Notları düzenle ve Sil (silme onayı aynen; onay sırasında kat açık). (onaylandı 2026-11-30: planda kâğıt da katlıydı; sık
   kullanıldığı için açıkta bırakıldı.)
 - **Durum satırı:** tek kalın satır "Durum: HP 3/10 · HP zarı 1/1 · 2 sakatlık · Bitkinlik 1" (önce bitkinlik kartta yoktu).
 - **Sakatlıklar (K2):** kartta katlı, başlıkta sayı ve adlar ("Sakatlıklar (2): Körlük, Yara izi"); kademe adı sakatlık adıyla aynıysa
@@ -402,13 +419,13 @@ Plan `harita/belgeler/ARAYUZ-SADE-1.md` O1–O4; karakter kartı, savaş ekranı
 - **Savaşı kur her yerden (O1):** alttaki yapışkan çubuk (`gm-startbar`): "Parti N · harita · N düşman", eksik varken "N eksik: ilk
   eksik", kilitliyken not; düğme aynı `data-testid="map-start"`. Zar istemi (`DicePrompt`) çubuğun içinde.
 - **Oda kuralları (O2):** varsayılan katlı (`RoomRules` `open` kalktı); oda ayarları katının içinde.
-- **Yeni odada parti (O3, ONAY BEKLİYOR):** yalnız bu oturumda kurulan oda, parti boşken açılışta hazır karakterleri (en çok 6) bir
+- **Yeni odada parti (O3, onaylandı 2026-11-30):** yalnız bu oturumda kurulan oda, parti boşken açılışta hazır karakterleri (en çok 6) bir
   kez işaretler (`autoPartyRoom`); kilitli, çevrimiçi kopyalı ya da dolu odada değişmez; var olan oda açılınca yapılmaz.
 - **Geliştirici metni (O4):** çevrimiçi oda açıklaması (sunucu komutu dahil) "Nasıl çalışır?" katında; "Çevrimiçi aç" düğmesi açıkta
   (e2e betikleri doğrudan tıklar). "Yolculuk (deneme)" anahtarı katlı oda kurallarında kaldı; Ayarlar ▸ Geliştirici'ye taşınması
   Ayarlar paketine (bu görevde Ayarlar yok).
 - **Düşman listesi:** seçilenler üstte "Seçilenler (N)"; güç kademeleri katlı (`tier-fold`; arama ya da kademe süzgeci varken açık).
-  Bölge çipleri (10) açık kaldı: `check:harita` hepsine tıklar ve en sık yolun ilk adımı (6 sınırının istisnası, ONAY BEKLİYOR).
+  Bölge çipleri (10) açık kaldı: `check:harita` hepsine tıklar ve en sık yolun ilk adımı (6 sınırının istisnası, onaylandı 2026-11-30).
 - Ölçüm (gerçek build, Oda kur → savaş): tık 5 → 4; lobi yüksekliği masaüstü 3300 → 2010 px, telefon dikey 4288 → 2069 px; görünür
   denetim 197 → 24; "Savaşı kur" önce sayfanın dibinde (y ≈ 3200), şimdi ilk ekranda. Test: `od1-oda.test.tsx` kilit notu
   beklentisi `RoomLockNote`'a taşındı (gerekçe: not oda ayarları katından üste ayrıldı); yeni `src/screens/arayuzSade3.test.tsx`.
