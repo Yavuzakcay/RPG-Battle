@@ -85,6 +85,8 @@ canavarı değil; güçler eşya ve sınıf verisinden).
 
 ### Al-İha Mora
 
+**Zihin Bükücü** (EN **Mindbender**; boss profili `zihinAtlama`, `ad`; kural sürümü 116, ZIHIN-ATLAMA-1/2, MORA-GUC-ADI): kendi turunda sıradaki düşmana WIS save (DC veride); başarısız olanın zihnine geçer, o yaratık kendi saldırısıyla kendi dostuna saldırır, zincir başarılı save'e ya da tavana dek sürer; boş beden yalnız isabetli saldırıdan hasar alır, Kör Nokta Cübbesi ile DEX kaçınma (LR'siz). Kimlikler ve olay adları (`mind_jump`, `mind_return`) aynı; yalnız görünen ad.
+
 **Kara Malek'in Terk Edilmiş Filakteri Sarkacı** (`abandoned-phylactery-pendulum`, Quarterstaff'a bağlı)
 
 | Güç | Ne yapar | Durum |

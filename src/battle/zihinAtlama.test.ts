@@ -12,6 +12,7 @@ import { applyEvents } from './reduce';
 import { chooseCommand } from './ai';
 import { CURRENT_RULES } from './ruleVersion';
 import { ZIHIN_VERSION } from './zihinSurum';
+import { MIND_SAVE_LABEL } from './zihinCore';
 import { bossProfilHatalari, type ZihinAtlama } from './bossProfil';
 import { damageProfile } from './common';
 import { adjustDamage } from '../rules/damage';
@@ -267,5 +268,27 @@ describe('ZIHIN-ATLAMA-2: Legendary Resistance ve yapay zekâ', () => {
     const r = run(s, c);
     expect(r.state.combatants.M!.zihin?.konak).toBeUndefined();
     expect(r.events.some((e) => e.type === 'mind_returned' && e.reason === 'leave')).toBe(true);
+  });
+});
+
+describe('MORA-GUC-ADI: görünen ad', () => {
+  it('günlükte profilin adı (TR "Zihin Bükücü", EN "Mindbender"); olay ve save etiketi aynı', async () => {
+    const z: ZihinAtlama = { ...FAIL_ALL, ad: { tr: 'Zihin Bükücü', en: 'Mindbender' } };
+    expect(bossProfilHatalari({ zihinAtlama: z })).toEqual([]);
+    expect(bossProfilHatalari({ zihinAtlama: { ...z, ad: { tr: '' } } }).some((e) => e.includes('.ad'))).toBe(true);
+    const s0 = field([boss(z), hero('A', 0), hero('B', 0), hero('C', 0)]);
+    const r = run(s0, { type: 'mind_jump', actorId: 'M' });
+    const jumpEv = r.events.find((e) => e.type === 'mind_jump')!;
+    const saveEv = r.events.find((e) => e.type === 'save_resolved')!;
+    expect(saveEv.type === 'save_resolved' && saveEv.label).toBe(MIND_SAVE_LABEL);
+    const { describeEvent } = await import('../ui/log');
+    const { setLang } = await import('../i18n');
+    expect(describeEvent(jumpEv, r.state)).toContain('Zihin Bükücü');
+    expect(describeEvent(saveEv, r.state)).toContain('Zihin Bükücü');
+    await setLang('en');
+    try {
+      expect(describeEvent(jumpEv, r.state)).toContain('Mindbender');
+      expect(describeEvent(saveEv, r.state)).toContain('Mindbender');
+    } finally { await setLang('tr'); }
   });
 });

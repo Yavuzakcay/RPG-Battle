@@ -2,6 +2,18 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## MORA-GUC-ADI: zihin atlama gücünün görünen adı "Zihin Bükücü" / "Mindbender" (2026-11-30; kural sürümü 116 ve kayıt sürümü 31 aynı)
+
+- **Yalnız gösterim:** kimlikler, kod adları, olay ve komut adları (`mind_jump`, `mind_window`, `mind_returned`, `mind_return`), profil
+  alanı `zihinAtlama` ve save olayının etiketi (`zihinCore.ts` `MIND_SAVE_LABEL` "Zihin Atlama"; eski kayıtlarla aynı) değişmedi.
+- **Ad veride:** profil `zihinAtlama.ad: { tr, en }` (isteğe bağlı, doğrulamalı); Mora'da "Zihin Bükücü" / "Mindbender". Arayüz adı
+  `zihinCore.ts` `mindPowerName` ile profilden, yoksa `battle.zihin.name` (TR `strings.tr2.ts`, EN `strings.en.ts`; TR savaş metinleri
+  tembel bölümde, `strings.ts`'te savaş metni yok).
+- **Günlük:** atlama, pencere, dönüş satırları gücün adıyla başlar; zihin atlama save'i gücün adıyla, boş beden kaçınma save'i
+  "<eşya>: kaçınma" / "<item>: evasion" (`log.ts` `saveLabel`). **Rozetler:** 👤/🧠 başlıklarında gücün adı.
+- **Dungeondex:** Mora kartının özetine (TR/EN) güç cümlesi (`data/dungeondex-bosslar.json`); kart kodu değişmedi (Dungeondex.tsx başka
+  oturumda düzenleniyordu). Belgeler: BOSS-KARAKTER-VERI.md (Mora başlığında güç satırı), BOSS-PROFIL-SEMA.md (`ad` alanı).
+
 ## BOSS-ADLARI-DEX: Hexonia'da tek "Continent"; Hex, Tarvok, Mora Dungeondex'te (2026-11-30; kural/kayıt sürümü aynı)
 
 - **Ad değişimi (yalnız görünen ad):** "Continent"/"Continental" yalnız Dragon of Hexonia'da (`dragon-of-hexonia-a`/`-b`) birden çoktu.

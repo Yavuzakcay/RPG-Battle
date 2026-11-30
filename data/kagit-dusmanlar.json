@@ -277,6 +277,10 @@
             }
           },
           "zihinAtlama": {
+            "ad": {
+              "tr": "Zihin Bükücü",
+              "en": "Mindbender"
+            },
             "dc": 16,
             "yetenek": "wis",
             "tavan": 12,

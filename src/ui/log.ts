@@ -16,6 +16,18 @@ import { SECENEK_ADI } from '../battle/girdapSurum';
 import { hpModeFor, hpPhrase } from './hpVisibility';
 import terrainTable from '../../data/arazi-buyu-etkileri.json';
 import { saveWhyParts } from './reasons';
+import { DODGE_SAVE_SUFFIX, MIND_SAVE_LABEL, mindPowerName } from '../battle/zihinCore';
+
+/** Görev MORA-GUC-ADI: zihin atlama gücünün görünen adı (profil `ad`, yoksa arayüz varsayılanı). */
+function mindName(state: BattleState, jumperId: string): string {
+  return mindPowerName(state, jumperId, getLang() === 'en' ? 'en' : 'tr') ?? t().battle.zihin.name;
+}
+/** Save etiketinin gösterimi: zihin atlama save'i gücün adıyla, boş beden kaçınması dile göre (olay etiketi değişmez). */
+function saveLabel(state: BattleState, e: Extract<BattleEvent, { type: 'save_resolved' }>): string {
+  if (e.label === MIND_SAVE_LABEL) return mindName(state, e.actorId);
+  if (e.label.endsWith(DODGE_SAVE_SUFFIX)) return `${e.label.slice(0, -DODGE_SAVE_SUFFIX.length)}: ${t().battle.zihin.dodge}`;
+  return e.label;
+}
 
 const TERRAIN_TEXT = terrainTable.satirlar as Array<{ id: string; tr: string; en: string }>;
 
@@ -109,7 +121,7 @@ export function describeEvent(event: BattleEvent, state: BattleState): string {
     }
     case 'save_resolved': {
       const ab = event.ability.toUpperCase();
-      const parts = [`${n(event.actorId)} → ${n(event.targetId)}: ${event.label}`];
+      const parts = [`${n(event.actorId)} → ${n(event.targetId)}: ${saveLabel(state, event)}`];
       // G01: kipin kaynağı varsa (`modeWhy`) kip rozeti ondan (motorun `mode` alanı çoğu yolda sabit 'normal'); yoksa eskisi gibi.
       const why = saveWhyParts(event.modeWhy, getLang());
       const shown = why ? (why.kind === 'adv' ? 'advantage' : why.kind === 'dis' ? 'disadvantage' : 'normal') : event.mode;
@@ -467,11 +479,11 @@ export function describeEvent(event: BattleEvent, state: BattleState): string {
     case 'possession_resisted':
       return L.possessionResisted(n(event.hostId), n(event.possessorId));
     case 'mind_jump':
-      return L.mindJump(n(event.jumperId), n(event.targetId), event.success);
+      return L.mindJump(n(event.jumperId), n(event.targetId), event.success, mindName(state, event.jumperId));
     case 'mind_window':
-      return L.mindWindow(n(event.jumperId), n(event.hostId));
+      return L.mindWindow(n(event.jumperId), n(event.hostId), mindName(state, event.jumperId));
     case 'mind_returned':
-      return L.mindReturned(n(event.jumperId), n(event.hostId), event.reason);
+      return L.mindReturned(n(event.jumperId), n(event.hostId), event.reason, mindName(state, event.jumperId));
     case 'battle_finished':
       return event.retreat ? L.finishedRetreat(event.winner === 'party') : L.finished(event.winner === 'party');
     case 'dragon_woke':

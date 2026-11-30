@@ -18,8 +18,8 @@
   {
    "kagit": "mora",
    "ozet": {
-    "tr": "Drow soyundan bir büyücü; Wizard, Sorcerer ve Warlock büyülerini harmanlayan bir kontrolcü. Yanılsama, korku ve zihin büyüleriyle savaş alanını yönetir, gölgeler arasında kayarak mesafesini korur. Canı yarıya inince ikinci evresine geçer.",
-    "en": "A Drow spellcaster who blends Wizard, Sorcerer and Warlock magic into a battlefield controller. Rules the fight with illusion, fear and mind magic and keeps its distance by slipping through shadows. At half Hit Points it enters a second phase."
+    "tr": "Drow soyundan bir büyücü; Wizard, Sorcerer ve Warlock büyülerini harmanlayan bir kontrolcü. Yanılsama, korku ve zihin büyüleriyle savaş alanını yönetir, gölgeler arasında kayarak mesafesini korur. Zihin Bükücü ile düşmanların zihnine atlayıp onları kendi dostlarına saldırtır. Canı yarıya inince ikinci evresine geçer.",
+    "en": "A Drow spellcaster who blends Wizard, Sorcerer and Warlock magic into a battlefield controller. Rules the fight with illusion, fear and mind magic and keeps its distance by slipping through shadows. With Mindbender it leaps into its foes' minds and turns them against their own allies. At half Hit Points it enters a second phase."
    }
   }
  ]
