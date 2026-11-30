@@ -2,6 +2,15 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## AD-HAVUZU-DUZELT: Rogue'dan gerçek kişiler çıktı (2026-11-30; yalnız veri, kural/kayıt sürümü değişmedi)
+
+- AD-HAVUZU onaylandı (ad yenileme mantığı dahil). Rogue kadın TR'den Hürrem, Kösem, Nurbanu; yerlerine Döne (Köroğlu Destanı),
+  Arzu (Arzu ile Kamber), Zühre (Tahir ile Zühre). Rogue erkek TR'de Barbaros (komutan) → Kiziroğlu (halk türküsü). EN Rogue kadın'da
+  Kosem ve Dido (hükümdar) → Gretel (Grimm masalı), Vasilisa (Rus masalı). TR Türk kaynaklı ad 89/176 (%50,6).
+- Kural: gerçek hükümdar, hanedan üyesi ve komutanlar Rogue ve Warlock listelerine girmez. Veride işaret `gercek`
+  (`hukumdar`/`hanedan`/`komutan`; TR 21, EN 5 ad); test `src/screens/adHavuzu.test.ts` işareti ve kaynak metnindeki unvan
+  sözcüklerini denetler.
+
 ## AD-HAVUZU: önerilen adlar mitoloji, destan ve tarihten (2026-11-30; yalnız arayüz ve öneri verisi, kural/kayıt sürümü değişmedi)
 
 - Veri `data/onerilen-baslangic.json` `adHavuzu` (eski düz `adlar` listesinin yerine): `tr`/`en` × 12 sınıf × `erkek`/`kadin`,

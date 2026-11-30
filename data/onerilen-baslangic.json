@@ -121,7 +121,7 @@
     ]
   },
   "adHavuzu": {
-    "_aciklama": "AD-HAVUZU: yeni karakter ad önerisi; sınıf × cinsiyet (erkek/kadin) başına en az 6 ad, TR ve EN ayrı (arayüz diline göre). Mitoloji, destan, telifi dolmuş edebiyat ve 100+ yıl önce ölmüş tarihî kişiler; telifli/tescilli eser karakteri, peygamber/aziz ve yaşayan dinlerin tanrıları yok (test src/screens/adHavuzu.test.ts). kaynak yalnız belge içindir, arayüzde gösterilmez.",
+    "_aciklama": "AD-HAVUZU: yeni karakter ad önerisi; sınıf × cinsiyet (erkek/kadin) başına en az 6 ad, TR ve EN ayrı (arayüz diline göre). Mitoloji, destan, telifi dolmuş edebiyat ve 100+ yıl önce ölmüş tarihî kişiler; telifli/tescilli eser karakteri, peygamber/aziz ve yaşayan dinlerin tanrıları yok (test src/screens/adHavuzu.test.ts). kaynak yalnız belge içindir, arayüzde gösterilmez. gercek: gerçek hükümdar (hukumdar), hanedan üyesi (hanedan) ya da komutan (komutan); bunlar Rogue ve Warlock listelerine girmez (test).",
     "tr": {
       "barbarian": {
         "erkek": [
@@ -131,7 +131,8 @@
           },
           {
             "ad": "Mete",
-            "kaynak": "Tarih (Hun)"
+            "kaynak": "Tarih (Hun)",
+            "gercek": "hukumdar"
           },
           {
             "ad": "Kazan",
@@ -147,7 +148,8 @@
           },
           {
             "ad": "Attila",
-            "kaynak": "Tarih (Hun)"
+            "kaynak": "Tarih (Hun)",
+            "gercek": "hukumdar"
           },
           {
             "ad": "Ragnar",
@@ -161,15 +163,18 @@
         "kadin": [
           {
             "ad": "Terken",
-            "kaynak": "Tarih (Terken Hatun)"
+            "kaynak": "Tarih (Terken Hatun)",
+            "gercek": "hanedan"
           },
           {
             "ad": "Tomris",
-            "kaynak": "Tarih (Saka kraliçesi)"
+            "kaynak": "Tarih (Saka kraliçesi)",
+            "gercek": "hukumdar"
           },
           {
             "ad": "Boudica",
-            "kaynak": "Tarih (Kelt kraliçesi)"
+            "kaynak": "Tarih (Kelt kraliçesi)",
+            "gercek": "hukumdar"
           },
           {
             "ad": "Pentesilea",
@@ -297,11 +302,13 @@
         "kadin": [
           {
             "ad": "Gevher",
-            "kaynak": "Tarih (Gevher Nesibe, Selçuklu)"
+            "kaynak": "Tarih (Gevher Nesibe, Selçuklu)",
+            "gercek": "hanedan"
           },
           {
             "ad": "Nilüfer",
-            "kaynak": "Tarih (Nilüfer Hatun, Osmanlı)"
+            "kaynak": "Tarih (Nilüfer Hatun, Osmanlı)",
+            "gercek": "hanedan"
           },
           {
             "ad": "Umay",
@@ -309,7 +316,8 @@
           },
           {
             "ad": "Mahperi",
-            "kaynak": "Tarih (Selçuklu, hayır eserleri)"
+            "kaynak": "Tarih (Selçuklu, hayır eserleri)",
+            "gercek": "hanedan"
           },
           {
             "ad": "Çıyırdı",
@@ -395,11 +403,13 @@
         "erkek": [
           {
             "ad": "Turgut",
-            "kaynak": "Tarih (Osmanlı denizci)"
+            "kaynak": "Tarih (Osmanlı denizci)",
+            "gercek": "komutan"
           },
           {
             "ad": "Kürşat",
-            "kaynak": "Tarih (Göktürk)"
+            "kaynak": "Tarih (Göktürk)",
+            "gercek": "komutan"
           },
           {
             "ad": "Manas",
@@ -407,11 +417,13 @@
           },
           {
             "ad": "Alparslan",
-            "kaynak": "Tarih (Selçuklu)"
+            "kaynak": "Tarih (Selçuklu)",
+            "gercek": "hukumdar"
           },
           {
             "ad": "Bumin",
-            "kaynak": "Tarih (Göktürk)"
+            "kaynak": "Tarih (Göktürk)",
+            "gercek": "hukumdar"
           },
           {
             "ad": "Gılgamış",
@@ -445,11 +457,13 @@
           },
           {
             "ad": "Zenobia",
-            "kaynak": "Tarih (Palmira kraliçesi)"
+            "kaynak": "Tarih (Palmira kraliçesi)",
+            "gercek": "hukumdar"
           },
           {
             "ad": "Zarina",
-            "kaynak": "Tarih (Saka kraliçesi)"
+            "kaynak": "Tarih (Saka kraliçesi)",
+            "gercek": "hukumdar"
           }
         ]
       },
@@ -523,7 +537,8 @@
           },
           {
             "ad": "Kültigin",
-            "kaynak": "Tarih (Göktürk)"
+            "kaynak": "Tarih (Göktürk)",
+            "gercek": "hanedan"
           },
           {
             "ad": "Oğuz",
@@ -531,7 +546,8 @@
           },
           {
             "ad": "Bilge",
-            "kaynak": "Tarih (Bilge Kağan)"
+            "kaynak": "Tarih (Bilge Kağan)",
+            "gercek": "hukumdar"
           },
           {
             "ad": "Kızagan",
@@ -577,7 +593,8 @@
           },
           {
             "ad": "Şecer",
-            "kaynak": "Tarih (Memlük, Şecerüddür)"
+            "kaynak": "Tarih (Memlük, Şecerüddür)",
+            "gercek": "hukumdar"
           }
         ]
       },
@@ -585,7 +602,8 @@
         "erkek": [
           {
             "ad": "Piri",
-            "kaynak": "Tarih (Osmanlı denizci, haritacı)"
+            "kaynak": "Tarih (Osmanlı denizci, haritacı)",
+            "gercek": "komutan"
           },
           {
             "ad": "Semetey",
@@ -650,8 +668,8 @@
             "kaynak": "Köroğlu Destanı"
           },
           {
-            "ad": "Barbaros",
-            "kaynak": "Tarih (Osmanlı denizci)"
+            "ad": "Kiziroğlu",
+            "kaynak": "Türk halk türküsü (Kiziroğlu Mustafa Bey)"
           },
           {
             "ad": "Keloğlan",
@@ -680,20 +698,20 @@
         ],
         "kadin": [
           {
-            "ad": "Nurbanu",
-            "kaynak": "Tarih (Osmanlı)"
-          },
-          {
             "ad": "Mercane",
             "kaynak": "Binbir Gece (Ali Baba)"
           },
           {
-            "ad": "Hürrem",
-            "kaynak": "Tarih (Osmanlı)"
+            "ad": "Döne",
+            "kaynak": "Köroğlu Destanı"
           },
           {
-            "ad": "Kösem",
-            "kaynak": "Tarih (Osmanlı)"
+            "ad": "Arzu",
+            "kaynak": "Arzu ile Kamber (halk hikâyesi)"
+          },
+          {
+            "ad": "Zühre",
+            "kaynak": "Tahir ile Zühre (halk hikâyesi)"
           },
           {
             "ad": "Metis",
@@ -841,7 +859,8 @@
         "erkek": [
           {
             "ad": "Uluğbey",
-            "kaynak": "Tarih (astronom)"
+            "kaynak": "Tarih (astronom)",
+            "gercek": "hukumdar"
           },
           {
             "ad": "Cezeri",
@@ -849,7 +868,8 @@
           },
           {
             "ad": "Tonyukuk",
-            "kaynak": "Tarih (Göktürk veziri)"
+            "kaynak": "Tarih (Göktürk veziri)",
+            "gercek": "komutan"
           },
           {
             "ad": "Farabi",
@@ -869,7 +889,8 @@
           },
           {
             "ad": "Kaşgarlı",
-            "kaynak": "Tarih (Kaşgarlı Mahmud)"
+            "kaynak": "Tarih (Kaşgarlı Mahmud)",
+            "gercek": "hanedan"
           }
         ],
         "kadin": [
@@ -905,7 +926,8 @@
         "erkek": [
           {
             "ad": "Attila",
-            "kaynak": "Tarih (Hun)"
+            "kaynak": "Tarih (Hun)",
+            "gercek": "hukumdar"
           },
           {
             "ad": "Kazan",
@@ -931,11 +953,13 @@
         "kadin": [
           {
             "ad": "Tomyris",
-            "kaynak": "Tarih (Saka kraliçesi)"
+            "kaynak": "Tarih (Saka kraliçesi)",
+            "gercek": "hukumdar"
           },
           {
             "ad": "Boudica",
-            "kaynak": "Tarih (Kelt kraliçesi)"
+            "kaynak": "Tarih (Kelt kraliçesi)",
+            "gercek": "hukumdar"
           },
           {
             "ad": "Penthesilea",
@@ -1151,7 +1175,8 @@
           },
           {
             "ad": "Zenobia",
-            "kaynak": "Tarih (Palmira kraliçesi)"
+            "kaynak": "Tarih (Palmira kraliçesi)",
+            "gercek": "hukumdar"
           },
           {
             "ad": "Scathach",
@@ -1378,12 +1403,12 @@
             "kaynak": "Tarih (Atina)"
           },
           {
-            "ad": "Dido",
-            "kaynak": "Roma (Aeneis) ve tarih"
+            "ad": "Gretel",
+            "kaynak": "Grimm masalı"
           },
           {
-            "ad": "Kosem",
-            "kaynak": "Tarih (Osmanlı)"
+            "ad": "Vasilisa",
+            "kaynak": "Rus masalı (Bilge Vasilisa)"
           }
         ]
       },
@@ -1511,7 +1536,8 @@
           },
           {
             "ad": "Tonyukuk",
-            "kaynak": "Tarih (Göktürk veziri)"
+            "kaynak": "Tarih (Göktürk veziri)",
+            "gercek": "komutan"
           },
           {
             "ad": "Farabi",

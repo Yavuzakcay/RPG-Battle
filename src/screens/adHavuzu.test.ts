@@ -9,7 +9,7 @@ import { newCharacter, switchClass, type SavedCharacter } from '../rules/builder
 import { isAutoName, namePool, reSuggestAfterClassSwitch, reSuggestName, suggestedName, withSuggestions } from './builderDefaults';
 import data from '../../data/onerilen-baslangic.json';
 
-type Entry = { ad: string; kaynak: string };
+type Entry = { ad: string; kaynak: string; gercek?: 'hukumdar' | 'hanedan' | 'komutan' };
 const HAVUZ = data.adHavuzu as unknown as Record<'tr' | 'en', Record<string, Record<'erkek' | 'kadin', Entry[]>>>;
 const LANGS = ['tr', 'en'] as const;
 const GENDERS = ['erkek', 'kadin'] as const;
@@ -63,6 +63,18 @@ describe('AD-HAVUZU', () => {
     for (const l of LANGS) for (const byG of Object.values(HAVUZ[l])) for (const list of Object.values(byG)) {
       for (const e of list) expect(yasak.has(e.ad.toLocaleLowerCase('tr')), `${l}: ${e.ad}`).toBe(false);
     }
+  });
+  it('gerçek hükümdar, hanedan üyesi ve komutanlar Rogue ve Warlock listelerinde yok', () => {
+    // Veride işaretli (`gercek`); ayrıca kaynak metninde hükümdar/hanedan/komutan sözcüğü de olmamalı (işaretsiz kaçak için).
+    const unvan = /kraliçe|kral|sultan|kağan|hükümdar|hanedan|Hatun|vezir|komutan|denizci|Osmanlı|Selçuklu|Göktürk|Memlük|Saka|Hun\b|Palmira/i;
+    for (const l of LANGS) for (const k of ['rogue', 'warlock']) for (const g of GENDERS) {
+      for (const e of HAVUZ[l][k]?.[g] ?? []) {
+        expect(e.gercek, `${l} ${k}: ${e.ad}`).toBeUndefined();
+        expect(unvan.test(e.kaynak), `${l} ${k}: ${e.ad} (${e.kaynak})`).toBe(false);
+      }
+    }
+    // İşaret gerçekten kullanılıyor (ör. Attila, Tomris işaretli).
+    expect(HAVUZ.tr.barbarian?.erkek.find((e) => e.ad === 'Attila')?.gercek).toBe('hukumdar');
   });
   it('TR havuzunda Türk mitolojisi, destanları ve tarihi ağırlıklı (en az yarısı)', () => {
     const all = Object.values(HAVUZ.tr).flatMap((g) => [...g.erkek, ...g.kadin]);
