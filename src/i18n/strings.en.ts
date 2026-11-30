@@ -505,6 +505,8 @@ export const en: Strings = {
     heroicTitle: 'Heroic Inspiration (Game Master)',
     cardMastery: (list: string) => `Mastery: ${list}`, notWorking: 'not yet working in the game',
     cardMore: 'More',
+    // Task ARAYUZ-SADE-8 (K4): resource icon name (title + aria-label).
+    resChip: (name: string, n: number, max?: number): string => `${name}: ${n}${max !== undefined ? `/${max}` : ''} left`,
     rest: {
       fold: 'Rest & resources', injuries: (n: number) => `${n} ${n === 1 ? 'injury' : 'injuries'}`, exhaustion: (n: number) => `Exhaustion ${n}`,
       status: (hp: number, max: number, dice: number, level: number) => `Status: HP ${hp}/${max} · Hit Point Dice ${dice}/${level}`,
@@ -766,8 +768,11 @@ export const en: Strings = {
       // Kuyruk AS1a: sub-lineage buff/debuff descriptions (text only; effects do not work in the game yet).
       lineageBuff: 'Plus', lineageDebuff: 'Minus', lineageStatus: { calisir: 'works', kismi: 'partial', planli: 'planned' } as Record<string, string>, lineageNotYet: 'These effects do not work in the game yet (planned); description only for now.',
       lineageOptionalHint: 'Optional: no culture chosen; no culture effect until you pick one.',
-      lineageAbility: 'Spellcasting ability for lineage spells',
-      lineageAbilityAuto: 'Automatic (old rule)',
+      // Task ARAYUZ-SADE-8 (S10): level list groups.
+      levelRange: (a: number, b: number): string => `Levels ${a}–${b}`,
+      levelRangeHigh: (a: number, b: number, exp: boolean): string => `Levels ${a}–${b}${exp ? ' (experimental)' : ''}`,
+      lineageAbility: 'Spellcasting ability',
+      lineageAbilityAuto: 'Highest (auto)',
       exileRequired: 'Pick an Exile culture for Outwall.', skinTitle: 'Skin tone', exileTitle: 'Exile', exileHelp: 'As an Outwall, pick the culture you were exiled from: it only sets your look; traits and flaws stay Outwall\'s.', skinHelp: 'Skin tone comes from culture; for Outwall the exile culture\'s tone applies, otherwise any of the three.',
       cultureTitle: 'Culture',
       lineageAbilities: 'Lineage abilities', preview: 'Token preview',

@@ -40,7 +40,7 @@ import { applyReco, clearReco } from './builderDefaults';
 import '../app/alignDiceHook';
 import { KATKI_CARPANI, labelOf, newAlignment, newAlignmentAt, onSubclassChange, squareOf, startContributions, startValue, type Alignment, type Bucket } from '../rules/alignment';
 import { AWAKENING_OPTIONS, CELESTIAL, type AwakeningOption } from '../rules/celestialData';
-import { classKit, experimentalFrom, gainedFeatures, missingFeatures, subclassLevel, subclassesOf } from '../rules/classFeatures';
+import { classKit, EXPERIMENTAL_FROM, experimentalFrom, gainedFeatures, missingFeatures, subclassLevel, subclassesOf } from '../rules/classFeatures';
 import { findSubclass, genderVisible, isOtherClassSubclass, subclassForGender, subclassMissing, subclassPlainName } from '../rules/subclasses';
 import { wishPickKey } from '../battle/paket/bag';
 import {
@@ -371,21 +371,18 @@ function withAlignment(ch: SavedCharacter, initial: SavedCharacter): SavedCharac
   return { ...ch, hizalanma: newAlignment(startValue(startContributions(ch.sheet, alignmentRace())), 'otomatik') };
 }
 
-/** SD12: 9 kare seçici (satırlar Good/Neutral/Evil, sütunlar Lawful/Neutral/Chaotic): önerilen kare "Önerilen" etiketli, seçili turuncu. */
-export function AlignmentPicker(props: { rec: { d: Bucket; g: Bucket }; sel: { d: Bucket; g: Bucket }; locked: boolean; onPick: (d: Bucket, g: Bucket) => void }) {
-  const H = t().view.hizalanma;
-  const order: Bucket[] = ['pos', 'neu', 'neg'];
+/**
+ * SD12: kare seçici (satırlar Good/Neutral/Evil, sütunlar Lawful/Neutral/Chaotic): önerilen kare "Önerilen" etiketli, seçili
+ * vurgulu. ARAYUZ-SADE-8 (S15): ayrı 9 düğme kalktı; seçim ızgaranın kendisinde (`AlignmentGrid` `pick`), kare kimlikleri ve
+ * `onPick` aynı. `value` verilmezse ibre çizilmez (yalnız seçim).
+ */
+export function AlignmentPicker(props: { rec: { d: Bucket; g: Bucket }; sel: { d: Bucket; g: Bucket }; locked: boolean; onPick: (d: Bucket, g: Bucket) => void;
+  value?: Alignment; start?: { duzen: number; iyilik: number } }) {
+  const mid: Record<Bucket, number> = { pos: 33, neu: 0, neg: -33 };
   return (
-    <div className="align-picker" role="radiogroup" aria-label={H.pickTitle}>
-      {order.map((g, r) => order.map((d, c) => {
-        const on = props.sel.d === d && props.sel.g === g;
-        const isRec = props.rec.d === d && props.rec.g === g;
-        const label = d === 'neu' && g === 'neu' ? 'True Neutral' : `${H.cols[c]} ${H.rows[r]}`;
-        return (
-          <button key={`${r}${c}`} type="button" role="radio" aria-checked={on} disabled={props.locked && !on} className={on ? 'on' : 'ghost'} data-kare={`${d}-${g}`}
-            onClick={() => props.onPick(d, g)}>{label}{isRec ? <small className="reco-tag">{t().reco.tag}</small> : null}</button>
-        );
-      }))}
+    <div className="align-picker">
+      <AlignmentGrid value={props.value ?? { duzen: mid[props.sel.d], iyilik: mid[props.sel.g] }} start={props.start} label={props.value} bars={!!props.value}
+        noNeedle={!props.value} pick={{ rec: props.rec, sel: props.sel, locked: props.locked, onPick: props.onPick }} />
     </div>
   );
 }
@@ -434,7 +431,8 @@ function AlignmentStep(props: { c: SavedCharacter; setC: (f: (x: SavedCharacter)
   return (
     <div className="align-step">
       <p className="mute">{H.intro}</p>
-      <AlignmentGrid value={shown} start={old ? old.baslangic : shown.baslangic} label={shown} bars />
+      {/* ARAYUZ-SADE-8 (S15): yeni karakterde ızgara aynı zamanda seçici; kayıtlı karakterde yalnız gösterim. */}
+      {old ? <AlignmentGrid value={shown} start={old.baslangic} label={shown} bars /> : null}
       <table className="align-contrib"><tbody>
         {sorted.map((x) => (
           <tr key={`${x.kaynak}:${x.id}`}><td>{H.sources[x.kaynak]}: {x.gerekce[lang]}</td><td className="num">{H.law} {sign(x.duzen)} · {H.good} {sign(x.iyilik)}</td></tr>
@@ -448,7 +446,7 @@ function AlignmentStep(props: { c: SavedCharacter; setC: (f: (x: SavedCharacter)
       ) : (
         <>
           <p className="mute">{autoOnly ? H.autoOnly : H.pickHelp}</p>
-          <AlignmentPicker rec={rec} sel={sel} locked={autoOnly}
+          <AlignmentPicker rec={rec} sel={sel} locked={autoOnly} value={shown} start={shown.baslangic}
             onPick={(d, g) => props.setC((x) => ({ ...x, hizalanma: d === rec.d && g === rec.g ? newAlignment(computed, 'otomatik') : newAlignmentAt(d, g) }))} />
           {!autoOnly && picked && <div className="align-actions"><button type="button" className="ghost" onClick={() => props.setC((x) => ({ ...x, hizalanma: newAlignment(computed, 'otomatik') }))}>{H.backAuto}</button></div>}
           {differs && <p className="mute">{H.differs}</p>}
@@ -568,8 +566,13 @@ function IdentityStep({ c, setC, set, suggest }: StepProps) {
       {/* Görev MC5: çoklu sınıfta seviye sınıf başına (Sınıflar paneli); burada toplam. */}
       {isMultiSheet(s) ? <span className="mute">{T.mc.total(s.level)}</span> : <label>{T.level}
         <select value={s.level} onChange={(e: { target: { value: string } }) => setLevel(Number(e.target.value))}>
-          {/* 2026-11-19: seviye sınırı her yerde 1–20 (Üst seviye anahtarı kalktı). */}
-          {Array.from({ length: Math.max(LEVEL_CAP, s.level) }, (_, i) => <option key={i + 1} value={i + 1}>{i + 1}</option>)}
+          {/* 2026-11-19: seviye sınırı her yerde 1–20 (Üst seviye anahtarı kalktı). ARAYUZ-SADE-8 (S10): iki grup, 1–5 ve 6–20; ikinci
+              grubun "(deneysel)" eki yalnız veri bu sınıf/alt sınıfta deneysel seviye gösterdiğinde (uyarı satırıyla aynı kaynak). */}
+          {((top: number, exp: boolean) => [[1, EXPERIMENTAL_FROM - 1], [EXPERIMENTAL_FROM, top]].map(([a = 1, b = 1], gi) => (
+            <optgroup key={gi} label={gi === 0 ? T.wiz.levelRange(a, b) : T.wiz.levelRangeHigh(a, b, exp)}>
+              {Array.from({ length: b - a + 1 }, (_, i) => <option key={a + i} value={a + i}>{a + i}</option>)}
+            </optgroup>
+          )))(Math.max(LEVEL_CAP, s.level), experimentalFrom(s.classId, s.subclassId) <= Math.max(LEVEL_CAP, s.level))}
         </select>
       </label>}
       <span className="seg" role="radiogroup" aria-label={T.avatar}>
@@ -639,15 +642,18 @@ function RaceStep({ sheet: s, set }: { sheet: CharacterSheet; set: (patch: Parti
           {race.lineageOptional && !lineage && <p className="mute">{W.lineageOptionalHint}</p>}
           {lineage && <LineageNotes raceId={race.id} lineage={lineage} />}
           {/* Görev TE99 (SRD 5.2.1 s. 85–86): soy büyülerinin yeteneği soy seçilirken (INT, WIS ya da CHA). */}
+          {/* ARAYUZ-SADE-8 (S12): soy büyüsü yeteneği katlı; başlıkta seçili değer (varsayılan "En yüksek (otomatik)"). Kayıt alanı aynı. */}
           {lineage?.spells?.length ? (
-            <div className="form-row lineage-ability">
-              <label>{W.lineageAbility}
-                <select value={s.lineageAbility ?? ''} onChange={(e: { target: { value: string } }) => set({ lineageAbility: (e.target.value || undefined) as CharacterSheet['lineageAbility'] })}>
-                  <option value="">{W.lineageAbilityAuto}</option>
-                  {(['int', 'wis', 'cha'] as const).map((a) => <option key={a} value={a}>{abilityName(a)}</option>)}
-                </select>
-              </label>
-            </div>
+            <Fold title={W.lineageAbility} summary={s.lineageAbility ? abilityName(s.lineageAbility) : W.lineageAbilityAuto} className="lineage-ability">
+              <div className="form-row">
+                <label>{W.lineageAbility}
+                  <select value={s.lineageAbility ?? ''} onChange={(e: { target: { value: string } }) => set({ lineageAbility: (e.target.value || undefined) as CharacterSheet['lineageAbility'] })}>
+                    <option value="">{W.lineageAbilityAuto}</option>
+                    {(['int', 'wis', 'cha'] as const).map((a) => <option key={a} value={a}>{abilityName(a)}</option>)}
+                  </select>
+                </label>
+              </div>
+            </Fold>
           ) : null}
           {race.id === 'human' && exiles.length > 0 && (
             <>
@@ -1526,7 +1532,7 @@ function AdvancementPanel(props: {
   };
   return (
     <section className="panel">
-      <h2>{T.progress}</h2>
+      {/* ARAYUZ-SADE-8 (S11): kart başlığı "İlerleme" tek; iç "Seviye ilerlemesi" başlığı kalktı. */}
       {/* Görev K20: köken feat'i ayrı kutuda (ASI/feat yuvalarından ayrı). SD3: tek satır + kısa açıklama; ayrıntı ⓘ'de. */}
       <div className="origin-box">
         <h3>{T.originTitle} <InfoPop text={T.originHelp} /></h3>
