@@ -2,6 +2,17 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## MORA-DENGE (a): yapay zekâ zincir bitince ve turun başında bedenine döner (2026-11-30; yalnız YZ kararı, kural sürümü 116 ve kayıt sürümü 31 aynı)
+
+- **Kapsam (kullanıcı güncellemesi):** yalnız (a). Zincir DC (16), kaçınma DC (14), Mora DEX (13, AC 16), HP/saldırı ve eşlikçili ölçüm
+  yapılmadı; MORA-CUBBE-VE-DENGE görevine kaldı. Hiçbiri yapılıp geri alınmadı.
+- **Davranış (`ai.ts` `mindAiStep`, `data/yapay-zeka.json` `zihin`):** `zincirBitinceDon` (açık): zincir kesilince (save tuttu, tavan doldu,
+  hedef yok) zihin hep bedenine döner (büyü, efsanevi eylem ve tepki bedende). `bedenDegerCarpani` (1): Mora'nın turunun başında zihni
+  konaktaysa, bedenin en iyi aday puanı (`scoredCandidates`, dönülmüş durumda) konağın en iyi saldırısının beklenen hasarından büyükse
+  önce döner, büyü turunu bedeninden oynar; turu biterken zincir yeniden başlar.
+- **Ölçüm (DENGE.md "MORA-DENGE (a)"):** parti kazanımı 15/16/17'de %99/%99/%100 (önce %97/%96/%97); Mora zorlaşmadı, beden boş
+  kalmadığı için savaş kısaldı. Değişiklik veride geri alınabilir (`zincirBitinceDon: false`); kullanıcı kararı bekliyor.
+
 ## MORA-DENGE-VE-AD (3. iş): boss jetonu altıgene sığar (2026-11-30; yalnız görünüm, mekanik, kural ve kayıt sürümü aynı)
 
 - **Neden:** üç ana boss görseli (`data/boss-gorsel.json` `ana`) kırpılmış (figür kenara dek, saydam pay yok; Mora 377×512), savaş jetonu ise

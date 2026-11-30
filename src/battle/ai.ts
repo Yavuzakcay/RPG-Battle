@@ -839,7 +839,7 @@ function freeShapeCommand(state: BattleState, actor: Combatant, foes: Combatant[
 }
 
 /** Görev ZIHIN-ATLAMA-2: yapay zekânın zihin atlama ayarları (`data/yapay-zeka.json` `zihin`). */
-const ZIHIN_AI = (aiData as unknown as { zihin: { donCanOrani: number; yerAday: number } }).zihin;
+const ZIHIN_AI = (aiData as unknown as { zihin: { donCanOrani: number; yerAday: number; zincirBitinceDon: boolean; bedenDegerCarpani: number } }).zihin;
 
 /** Görev ZIHIN-ATLAMA-2: zincir sürebiliyorsa `mind_jump` (motor hedefi seçer; save başarılı ya da tavan doluysa motor reddeder). */
 function mindJumpCommand(state: BattleState, actor: Combatant): Command | null {
@@ -884,8 +884,19 @@ function hostBestAttack(state: BattleState, host: Combatant): { cmd: Command; v:
 function mindAiStep(state: BattleState, actor: Combatant): Command | null {
   const host = state.combatants[actor.zihin?.konak ?? ''];
   if (!host || !zihinSpecOf(state, actor)) return null;
+  const back: Command = { type: 'mind_return', actorId: actor.id };
   if (actor.zihin?.pencere && host.hp > 0) {
     const hit = hostBestAttack(state, host);
+    // Görev MORA-DENGE (a): konağın penceresi henüz kullanılmadıysa (turun başı) ve bedenin büyü/eylem turu daha değerliyse önce bedenine
+    // döner; bedenin turu biterken zincir yeniden başlar (`mindJumpCommand`). Yalnız YZ kararı.
+    if (!host.economy.action && !actor.economy.action && host.movementUsed === 0) {
+      const r = tryCmd(state, actor, back);
+      if (r.ok) {
+        const me = r.state.combatants[actor.id];
+        const own = me ? scoredCandidates(r.state, me).scored[0]?.score ?? 0 : 0;
+        if (own > (hit?.v ?? 0) * ZIHIN_AI.bedenDegerCarpani) return back;
+      }
+    }
     if (hit) return hit.cmd;
     if (!host.economy.action || host.economy.attacksLeft > 0) {
       let go: { sp: Spot; v: number } | null = null;
@@ -902,9 +913,9 @@ function mindAiStep(state: BattleState, actor: Combatant): Command | null {
   }
   const jump = mindJumpCommand(state, actor);
   if (jump) return jump;
+  // Görev MORA-DENGE (a): zincir kesilince bedenine döner (büyü, efsanevi eylem ve tepki bedende); kapalıysa eski kural.
   const low = host.hp <= Math.max(1, Math.floor(host.maxHp * ZIHIN_AI.donCanOrani));
-  if (low || !nextMindTarget(state, actor)) {
-    const back: Command = { type: 'mind_return', actorId: actor.id };
+  if (ZIHIN_AI.zincirBitinceDon || low || !nextMindTarget(state, actor)) {
     if (tryCmd(state, actor, back).ok) return back;
   }
   return null;
