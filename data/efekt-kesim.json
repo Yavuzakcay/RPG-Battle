@@ -143,6 +143,30 @@
         "zemin-element-girdap": {"tur": "donme", "kare": 12, "olcek": [1, 1], "genlik": 0, "salinim": 0, "aci": -360},
         "rozet-isik": {"tur": "nabiz", "kare": 5, "olcek": [0.85, 1.08]},
         "rozet-surekli-alev": {"tur": "nabiz", "kare": 5, "olcek": [0.85, 1.08]}
-      } }
+      } },
+    "efekt-tek-kare-3": { "klasor": "efekt", "hucre": "efekt", "satir": 2, "sutun": 4, "kesim": "esit", "kenar": 0, "kare": "kare", "boyut": 256, "kareMs": 140, "tur": "efekt", "siyah": 16, "kenarPayi": 1.45,
+      "_not": "GORSEL-KUCUK-ISLER (E5 tek kare kalıbı): durum büyülerinin atıldığı anda etkilenen hedefin üstünde tek seferlik rozeti (büyüleme, hipnoz, uyku, tutma, görünmezlik, körlük, sersemlik, taşlaşma). Taşlaşma opak kaya: normal karışım. Körlük koyu duman: kazanç + normal karışım. 5 kare × 140 ms = 700 ms.",
+      "adlar": ["rozet-buyulenme", "rozet-hipnoz", "rozet-uyku", "rozet-tutma", "rozet-gorunmezlik", "rozet-korluk", "rozet-sersem", "rozet-taslasma"],
+      "yumusat": { "*": 6 }, "normal": ["rozet-taslasma", "rozet-korluk"],
+      "kazanc": { "rozet-korluk": { "1": 2.2 } },
+      "sabit": { "rozet-buyulenme": 1, "rozet-hipnoz": 2, "rozet-uyku": 2, "rozet-tutma": 2, "rozet-gorunmezlik": 1, "rozet-korluk": 2, "rozet-sersem": 1, "rozet-taslasma": 2 },
+      "canlandirma": {
+        "rozet-buyulenme": {"tur": "halka", "kare": 5, "olcek": [0.75, 1.12]},
+        "rozet-hipnoz": {"tur": "donme", "kare": 5, "olcek": [0.95, 1.05], "genlik": 0, "salinim": 0, "aci": -120},
+        "rozet-uyku": {"tur": "kayma", "kare": 5, "dy": -0.1, "olcek": [0.95, 1.05]},
+        "rozet-tutma": {"tur": "nabiz", "kare": 5, "olcek": [0.85, 1.06]},
+        "rozet-gorunmezlik": {"tur": "yayil", "kare": 5, "olcek": [0.8, 1.15]},
+        "rozet-korluk": {"tur": "kayma", "kare": 5, "dx": 0.08, "olcek": [0.95, 1.05]},
+        "rozet-sersem": {"tur": "yayil", "kare": 5, "olcek": [0.75, 1.12]},
+        "rozet-taslasma": {"tur": "nabiz", "kare": 5, "olcek": [0.9, 1.04]}
+      } },
+    "efekt-imza-buyu": { "klasor": "efekt", "satir": 6, "sutun": 4, "kesim": "esit", "kenar": 6, "kare": "kare", "boyut": 192, "boyutlar": { "alan-fireball": 256 }, "kareMs": 150, "kareMsler": { "alan-fireball": 130, "alan-gokgurultu": 130 }, "tur": "efekt", "dongu": false,
+      "turler": { "alan-fireball": "alan", "hedef-sifa": "iyilestir", "alan-gokgurultu": "alan", "isinlan-sis": "isinlan", "hedef-kutsama": "koruma", "hedef-iskelet-el": "vurus" },
+      "_not": "GORSEL-KUCUK-ISLER: imza büyü efektleri, satır başına 4 animasyon karesi (tek seferlik). Fireball (alan), Cure Wounds ailesi şifası, Thunderwave, Misty Step sisi (çıkış ve varış), Bless kutsaması, Chill Touch iskelet eli. `siyahHucre`: zemini tam siyah olmayan kare (kutu izi); `yumusatKenar`: kutsama ışınları üst kenardan, el bileği alt kenardan başlıyor.",
+      "adlar": ["alan-fireball", "hedef-sifa", "alan-gokgurultu", "isinlan-sis", "hedef-kutsama", "hedef-iskelet-el"],
+      "siyahHucre": { "alan-fireball": { "3": 44 }, "hedef-kutsama": { "2": 22, "3": 24 } },
+      "yumusatKenar": { "hedef-kutsama": { "ust": 60 }, "hedef-iskelet-el": { "alt": 70 } },
+      "kazanc": { "hedef-kutsama": { "2": 1.6 } },
+      "sabit": { "alan-fireball": 2, "hedef-sifa": 2, "alan-gokgurultu": 2, "isinlan-sis": 1, "hedef-kutsama": 2, "hedef-iskelet-el": 1 } }
   }
 }

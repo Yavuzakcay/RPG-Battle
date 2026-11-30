@@ -79,11 +79,16 @@ export interface FxShot {
 }
 
 /** Kuyruk E2: büyü bağlaması (data/efekt-baglama.json `buyu`). */
-export interface SpellFx { yol: 'mermi' | 'isin' | 'hedef' | 'kendi' | 'alan' | 'gokten' | 'koni' | 'isaret'; sprite?: string; simge?: string; ton?: string; hue?: number;
+export interface SpellFx { yol: 'mermi' | 'isin' | 'hedef' | 'kendi' | 'alan' | 'gokten' | 'koni' | 'isaret' | 'isinlan'; sprite?: string; simge?: string; ton?: string; hue?: number;
   olcek?: number; ek?: string; zincir?: boolean; hedefBasina?: boolean; bag?: boolean;
   /** Kuyruk E4c: şeridin çapa yeri (karenin üstten oranı): jetonun tabanına oturur (yükselen toz); `opaklik` tek seferlik efektin saydamlığı. */
-  ankraj?: number; opaklik?: number }
+  ankraj?: number; opaklik?: number;
+  /** GORSEL-KUCUK-ISLER: yalnız etkilenen hedefte (kurtarmada başarısız, isabet, etki kazanan); `yerine`: bu büyünün genel
+   *  efekti (iyileşme, koruma, darbe) çizilmez, kendi efekti onun yerine. `isinlan` yolu: sprite çıkışta ve varışta. */
+  basarisiz?: boolean; yerine?: boolean }
 export const SPELL_FX = (baglama as unknown as { buyu?: Record<string, SpellFx> }).buyu ?? {};
+/** GORSEL-KUCUK-ISLER: bu büyünün kendi efekti genel efektin yerine geçer (`yerine`). */
+const replaces = (label: string | undefined): boolean => !!label && !!SPELL_FX[spellSlug(label)]?.yerine;
 
 const sp = (id: string | undefined): FxSprite | null => (id && FX[id]) || null;
 const scaleOf = (kind: string): number => (B.olcek as Record<string, number>)[kind] ?? 2;
@@ -169,19 +174,23 @@ export function fxShots(events: BattleEvent[], before: BattleState, stagger = 12
   for (const e of events) {
     switch (e.type) {
       case 'attack_resolved':
-        if (e.hit) {
+        if (e.hit && !replaces(e.label)) {
           const named = (B.darbe as Record<string, string>)[e.damageType];
           const ton = !e.critical && !named ? (B as unknown as { darbeTon?: Record<string, string> }).darbeTon?.[e.damageType] : undefined;
           push(sp(e.critical ? B.darbe.kritik : named ?? B.darbe.varsayilan), { targetId: e.targetId, ...(ton ? { ton } : {}) });
         }
         break;
       case 'healed':
-        if (e.amount > 0) push(sp(e.amount >= B.iyilestirBuyuk ? 'iyilestir-buyuk' : 'iyilestir-kucuk'), { targetId: e.targetId });
+        if (e.amount > 0 && !replaces(e.label)) push(sp(e.amount >= B.iyilestirBuyuk ? 'iyilestir-buyuk' : 'iyilestir-kucuk'), { targetId: e.targetId });
         break;
-      case 'teleported':
-        push(sp(B.isinlan.cikis), { at: e.from });
-        push(sp(B.isinlan.giris), { at: e.to, delay: B.isinlan.girisGecikme });
+      case 'teleported': {
+        // GORSEL-KUCUK-ISLER: büyüye özel ışınlanma (`yol: isinlan`, Misty Step sisi): aynı sprite çıkışta ve varışta.
+        const own = SPELL_FX[spellSlug(e.label)];
+        const t = own?.yol === 'isinlan' ? sp(own.sprite) : null;
+        push(t ?? sp(B.isinlan.cikis), { at: e.from, ...(t && own?.olcek ? { scale: own.olcek } : {}) });
+        push(t ?? sp(B.isinlan.giris), { at: e.to, delay: B.isinlan.girisGecikme, ...(t && own?.olcek ? { scale: own.olcek } : {}) });
         break;
+      }
       case 'area_used':
         area(e.actorId, e.hexes, e.damageType, e.shape, e.aim);
         break;
@@ -195,7 +204,7 @@ export function fxShots(events: BattleEvent[], before: BattleState, stagger = 12
         pushOnce(`${(B as unknown as { dirilme?: string }).dirilme}:${e.targetId}`, sp((B as unknown as { dirilme?: string }).dirilme), { targetId: e.targetId });
         break;
       case 'effect_added':
-        if (e.effect.sourceId === e.targetId || before.combatants[e.effect.sourceId]?.side === before.combatants[e.targetId]?.side) {
+        if (!replaces(e.effect.name) && (e.effect.sourceId === e.targetId || before.combatants[e.effect.sourceId]?.side === before.combatants[e.targetId]?.side)) {
           const s = protectionSprite(e.effect as unknown as Record<string, unknown>);
           // Kuyruk E2: aynı jetonda aynı koruma bir kez (bağlı büyü, geçici HP olayı).
           pushOnce(`${s?.id}:${e.targetId}`, s, { targetId: e.targetId });
@@ -244,7 +253,9 @@ const coneLen = (from: Offset, hexes: Offset[]): number => Math.max(1, ...hexes.
 /** Bağlı büyünün kendi alan görseli var (genel patlama yinelenmesin). */
 const areaBound = (u: SpellUse | undefined): boolean => !!u && ['alan', 'gokten', 'koni', 'isin'].includes(u.fx.yol);
 
-interface SpellUse { fx: SpellFx; actorId?: string; area?: { hexes: Offset[]; shape?: string; aim?: Offset }; targets: string[]; hits: string[] }
+interface SpellUse { fx: SpellFx; actorId?: string; area?: { hexes: Offset[]; shape?: string; aim?: Offset }; targets: string[]; hits: string[];
+  /** GORSEL-KUCUK-ISLER: büyüden gerçekten etkilenenler (kurtarmada başarısız, isabet alan, etki/iyileşme kazanan). */
+  affected: string[] }
 
 /** Olay → büyü kimliği (etiket, tepki adı, etki adı, buff kaynağı) ve yapan/hedef. */
 function spellRef(e: BattleEvent): { id: string; actorId?: string; targetId?: string | null; hit?: boolean } | null {
@@ -275,10 +286,12 @@ export function collectSpells(events: BattleEvent[]): Map<string, SpellUse> {
     const fx = r && SPELL_FX[r.id];
     if (!r || !fx) continue;
     let u = out.get(r.id);
-    if (!u) { u = { fx, targets: [], hits: [] }; out.set(r.id, u); }
+    if (!u) { u = { fx, targets: [], hits: [], affected: [] }; out.set(r.id, u); }
     if (r.actorId && !u.actorId) u.actorId = r.actorId;
     if (e.type === 'spell_cast' && e.area?.hexes.length && !u.area) u.area = { hexes: e.area.hexes, shape: e.area.shape, aim: e.area.aim };
     if (r.targetId && !u.targets.includes(r.targetId)) u.targets.push(r.targetId);
+    const hitNow = e.type === 'save_resolved' ? !e.success : e.type === 'attack_resolved' ? e.hit : e.type !== 'spell_cast' && e.type !== 'reaction_used';
+    if (r.targetId && hitNow && !u.affected.includes(r.targetId)) u.affected.push(r.targetId);
     // Mermi/ışın: saldırı başına bir (Magic Missile, Scorching Ray); en çok 6.
     if (r.hit && r.targetId && u.hits.length < 6) u.hits.push(r.targetId);
   }
@@ -295,7 +308,8 @@ function spellShots(id: string, u: SpellUse, before: BattleState, push: Push, pu
   if (!s) return;
   const pos = (cid: string | undefined): Offset | null => (cid ? before.combatants[cid]?.pos ?? null : null);
   const from = pos(u.actorId);
-  const targets = u.targets.filter((t) => t !== u.actorId || f.yol === 'hedef' || f.yol === 'isaret');
+  // GORSEL-KUCUK-ISLER: `basarisiz` (durum rozetleri): yalnız etkilenen hedefler (kurtarmayı geçen ya da ıskalanan hedefte oynamaz).
+  const targets = (f.basarisiz ? u.affected : u.targets).filter((t) => t !== u.actorId || f.yol === 'hedef' || f.yol === 'isaret');
   const onTargets = (list: string[]) => {
     const scale = f.olcek ? { scale: f.olcek } : {};
     const extra = { ...(f.ankraj !== undefined ? { anchor: f.ankraj } : {}), ...(f.opaklik !== undefined ? { alpha: f.opaklik } : {}) };
@@ -335,7 +349,7 @@ function spellShots(id: string, u: SpellUse, before: BattleState, push: Push, pu
       break;
     }
     case 'hedef':
-      onTargets(targets.length ? targets : u.actorId ? [u.actorId] : []);
+      onTargets(targets.length ? targets : u.actorId && !f.basarisiz ? [u.actorId] : []);
       break;
     case 'kendi':
       onTargets(u.actorId ? [u.actorId] : []);

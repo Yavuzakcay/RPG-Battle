@@ -25,15 +25,15 @@ Seviye grubu × sınıf. Bir büyü birden çok sınıfta sayılır; "Tümü" sa
 
 | Seviye | Sınıf | Toplam | Savaş dışı | Hazır | Genel | Eksik | Yeni anim. |
 |---|---|---|---|---|---|---|---|
-| 0–3 | Bard | 73 | 31 | 42 | 0 | 0 | 0 |
+| 0–3 | Bard | 73 | 31 | 41 | 1 | 0 | 1 |
 | 0–3 | Cleric | 58 | 22 | 36 | 0 | 0 | 0 |
-| 0–3 | Druid | 63 | 19 | 44 | 0 | 0 | 0 |
+| 0–3 | Druid | 63 | 19 | 43 | 1 | 0 | 1 |
 | 0–3 | Paladin | 30 | 10 | 20 | 0 | 0 | 0 |
-| 0–3 | Ranger | 40 | 14 | 26 | 0 | 0 | 0 |
-| 0–3 | Sorcerer | 85 | 17 | 68 | 0 | 0 | 0 |
+| 0–3 | Ranger | 40 | 14 | 25 | 1 | 0 | 1 |
+| 0–3 | Sorcerer | 85 | 17 | 66 | 2 | 0 | 2 |
 | 0–3 | Warlock | 40 | 12 | 28 | 0 | 0 | 0 |
-| 0–3 | Wizard | 110 | 36 | 74 | 0 | 0 | 0 |
-| 0–3 | **Tümü** | **183** | 53 | **130** | **0** | **0** | **0** |
+| 0–3 | Wizard | 110 | 36 | 72 | 2 | 0 | 2 |
+| 0–3 | **Tümü** | **183** | 53 | **128** | **2** | **0** | **2** |
 | 4–5 | Bard | 27 | 13 | 14 | 0 | 0 | 0 |
 | 4–5 | Cleric | 22 | 11 | 11 | 0 | 0 | 0 |
 | 4–5 | Druid | 33 | 11 | 22 | 0 | 0 | 0 |
@@ -50,9 +50,9 @@ Seviye grubu × sınıf. Bir büyü birden çok sınıfta sayılır; "Tümü" sa
 | 6–9 | Warlock | 20 | 6 | 14 | 0 | 0 | 0 |
 | 6–9 | Wizard | 58 | 22 | 34 | 2 | 0 | 1 |
 | 6–9 | **Tümü** | **84** | 34 | **48** | **2** | **0** | **1** |
-| **0–9** | **Tümü** | **339** | 114 | **223** | **2** | **0** | **1** |
+| **0–9** | **Tümü** | **339** | 114 | **221** | **4** | **0** | **3** |
 
-Savaşta kullanılan 225 büyünün 223'i hazır (99%), 2'i genel, 0'i eksik; 1 büyü yeni animasyon (ya da bağlama) bekliyor.
+Savaşta kullanılan 225 büyünün 221'i hazır (98%), 4'i genel, 0'i eksik; 3 büyü yeni animasyon (ya da bağlama) bekliyor.
 
 Türe göre (savaş büyüleri):
 
@@ -60,7 +60,7 @@ Türe göre (savaş büyüleri):
 |---|---|---|---|
 | koruma | 38 | 0 | 0 |
 | durum | 23 | 0 | 0 |
-| zemin | 18 | 1 | 0 |
+| zemin | 16 | 3 | 0 |
 | küre/alan | 18 | 0 | 0 |
 | çağırma | 16 | 0 | 0 |
 | iyileştirme | 11 | 0 | 0 |
@@ -86,7 +86,7 @@ Tür: mermi, ışın, koni, küre/alan, duvar, zemin, aura, çağırma, dönüş
 | Kimlik | Sv | Okul | Tür | Efekt anahtarları | Kalite notu | Durum | Eksik aile |
 |---|---|---|---|---|---|---|---|
 | acid-splash | 0 | Evocation | küre/alan | `hasar:acid`, `alan:alan-asit` | E2: alan:alan-asit | hazır | — |
-| chill-touch | 0 | Necromancy | dokunuş | `darbe-buyu`, `darbe-buyu+ton(necrotic)` | E2: darbe-buyu+ton(necrotic) | hazır | — |
+| chill-touch | 0 | Necromancy | dokunuş | `darbe-buyu`, `hedef:hedef-iskelet-el` | E2: hedef:hedef-iskelet-el | hazır | — |
 | dancing-lights | 0 | Illusion | zemin | `yer-tutucu:.spell-zone`, `isik-katmani (zone.light)`, `zemin:zemin-dans-isik` | E2: zemin:zemin-dans-isik | hazır | — |
 | druidcraft | 0 | Transmutation | yok | — | günlük/kart Game Master notu | savaş dışı | — |
 | eldritch-blast | 0 | Evocation | ışın | `darbe-buyu`, `isin:isin-isik` | E2: isin:isin-isik | hazır | — |
@@ -113,17 +113,17 @@ Tür: mermi, ışın, koni, küre/alan, duvar, zemin, aura, çağırma, dönüş
 | true-strike | 0 | Divination | silah | `darbe-buyu`, `kendi:silah-kivilcim` | E2: kendi:silah-kivilcim | hazır | — |
 | vicious-mockery | 0 | Enchantment | tek hedef | `hedef:alan-psisik` | E2: hedef:alan-psisik | hazır | — |
 | alarm | 1 | Abjuration | yok | — | günlük/kart Game Master notu | savaş dışı | — |
-| animal-friendship | 1 | Enchantment | durum | `durum:charmed` |  | hazır | — |
+| animal-friendship | 1 | Enchantment | durum | `durum:charmed`, `hedef:rozet-buyulenme` | E2: hedef:rozet-buyulenme | hazır | — |
 | bane | 1 | Enchantment | durum | `hedef:rozet-bane`, `rozet:ok-zar-eksi` | E2: hedef:rozet-bane | hazır | — |
-| bless | 1 | Enchantment | koruma | `koruma-kutsama`, `rozet:ok-zar-arti` |  | hazır | — |
+| bless | 1 | Enchantment | koruma | `koruma-kutsama`, `hedef:hedef-kutsama`, `rozet:ok-zar-arti` | E2: hedef:hedef-kutsama | hazır | — |
 | burning-hands | 1 | Evocation | koni | `alan-ates`, `hasar:burn`, `koni:koni-ates` | E2: koni:koni-ates | hazır | — |
-| charm-person | 1 | Enchantment | durum | `durum:charmed` |  | hazır | — |
+| charm-person | 1 | Enchantment | durum | `durum:charmed`, `hedef:rozet-buyulenme` | E2: hedef:rozet-buyulenme | hazır | — |
 | chromatic-orb | 1 | Evocation | mermi | `darbe-buyu`, `hasar:burn`, `mermi:mermi-kure` | E2: mermi:mermi-kure | hazır | — |
 | color-spray | 1 | Illusion | koni | `css:blinded`, `koni:koni-isik` | E2: koni:koni-isik | hazır | — |
 | command | 1 | Enchantment | durum | `hedef:rozet-command`, `rozet:ok-dezavantaj` | E2: hedef:rozet-command | hazır | — |
 | comprehend-languages | 1 | Divination | yok | — | günlük/kart Game Master notu | savaş dışı | — |
 | create-or-destroy-water | 1 | Transmutation | yok | — | günlük/kart Game Master notu | savaş dışı | — |
-| cure-wounds | 1 | Abjuration | iyileştirme | `iyilestir-kucuk / iyilestir-buyuk` |  | hazır | — |
+| cure-wounds | 1 | Abjuration | iyileştirme | `iyilestir-kucuk / iyilestir-buyuk`, `hedef:hedef-sifa` | E2: hedef:hedef-sifa | hazır | — |
 | detect-evil-and-good | 1 | Divination | yok | — | günlük/kart Game Master notu | savaş dışı | — |
 | detect-magic | 1 | Divination | yok | — | günlük/kart Game Master notu | savaş dışı | — |
 | detect-poison-and-disease | 1 | Divination | yok | — | günlük/kart Game Master notu | savaş dışı | — |
@@ -139,11 +139,11 @@ Tür: mermi, ışın, koni, küre/alan, duvar, zemin, aura, çağırma, dönüş
 | feather-fall | 1 | Transmutation | koruma | `kendi:koruma-ruh` | E2: kendi:koruma-ruh | hazır | — |
 | find-familiar | 1 | Conjuration | çağırma | `cagir-dogal` |  | hazır | — |
 | floating-disk | 1 | Conjuration | yok | — | günlük/kart Game Master notu | savaş dışı | — |
-| fog-cloud | 1 | Conjuration | zemin | `zemin:yuzey-sis` |  | hazır | — |
+| fog-cloud | 1 | Conjuration | zemin | `yer-tutucu:.spell-zone` | renkli altıgen yer tutucusu (spec.color/icon) | genel | Zemin kutuları (kalıcı büyü alanı dokusu) |
 | goodberry | 1 | Conjuration | yok | — | günlük/kart Game Master notu | savaş dışı | — |
 | grease | 1 | Conjuration | zemin | `zemin:yuzey-gres`, `zemin:zemin-yag` | E2: zemin:zemin-yag | hazır | — |
 | guiding-bolt | 1 | Evocation | mermi | `darbe-buyu`, `gokten:gokten-yildiz` | E2: gokten:gokten-yildiz | hazır | — |
-| healing-word | 1 | Abjuration | iyileştirme | `iyilestir-kucuk / iyilestir-buyuk` |  | hazır | — |
+| healing-word | 1 | Abjuration | iyileştirme | `iyilestir-kucuk / iyilestir-buyuk`, `hedef:hedef-sifa` | E2: hedef:hedef-sifa | hazır | — |
 | hellish-rebuke | 1 | Evocation | tek hedef | `hasar:burn`, `hedef:alan-ates` | E2: hedef:alan-ates | hazır | — |
 | heroism | 1 | Enchantment | koruma | `koruma-ruh` |  | hazır | — |
 | hex | 1 | Enchantment | işaret | `isaret:isaret-lanet` | E2: isaret:isaret-lanet | hazır | — |
@@ -165,9 +165,9 @@ Tür: mermi, ışın, koni, küre/alan, duvar, zemin, aura, çağırma, dönüş
 | shield | 1 | Abjuration | koruma | `kendi:koruma-kalkan` | E2: kendi:koruma-kalkan | hazır | — |
 | shield-of-faith | 1 | Abjuration | koruma | `hedef:koruma-kalkan`, `rozet:ok-ac-arti` | E2: hedef:koruma-kalkan | hazır | — |
 | silent-image | 1 | Illusion | yok | — | günlük/kart Game Master notu | savaş dışı | — |
-| sleep | 1 | Enchantment | küre/alan | `durum:incapacitated` |  | hazır | — |
+| sleep | 1 | Enchantment | küre/alan | `durum:incapacitated`, `hedef:rozet-uyku` | E2: hedef:rozet-uyku | hazır | — |
 | speak-with-animals | 1 | Divination | yok | — | günlük/kart Game Master notu | savaş dışı | — |
-| thunderwave | 1 | Evocation | küre/alan | `alan-ses`, `itme-toz` |  | hazır | — |
+| thunderwave | 1 | Evocation | küre/alan | `alan-ses`, `itme-toz`, `alan:alan-gokgurultu` | E2: alan:alan-gokgurultu | hazır | — |
 | unseen-servant | 1 | Conjuration | yok | — | günlük/kart Game Master notu | savaş dışı | — |
 | acid-arrow | 2 | Evocation | mermi | `darbe-buyu`, `hasar:acid`, `mermi:mermi-ok` | E2: mermi:mermi-ok | hazır | — |
 | aid | 2 | Abjuration | koruma | `hedef:koruma-kutsama` | E2: hedef:koruma-kutsama | hazır | — |
@@ -177,7 +177,7 @@ Tür: mermi, ışın, koni, küre/alan, duvar, zemin, aura, çağırma, dönüş
 | arcanists-magic-aura | 2 | Illusion | yok | — | günlük/kart Game Master notu | savaş dışı | — |
 | augury | 2 | Divination | yok | — | günlük/kart Game Master notu | savaş dışı | — |
 | barkskin | 2 | Transmutation | koruma | `koruma-kalkan` |  | hazır | — |
-| blindness-deafness | 2 | Transmutation | durum | `css:blinded` |  | hazır | — |
+| blindness-deafness | 2 | Transmutation | durum | `css:blinded`, `hedef:rozet-korluk` | E2: hedef:rozet-korluk | hazır | — |
 | blur | 2 | Illusion | dönüşüm | `hedef:donusum-flas` | E2: hedef:donusum-flas | hazır | — |
 | calm-emotions | 2 | Enchantment | küre/alan | `alan:moral-huzur` | E2: alan:moral-huzur | hazır | — |
 | continual-flame | 2 | Evocation | koruma | `isik-katmani (litHexes)`, `hedef:rozet-surekli-alev` | E2: hedef:rozet-surekli-alev | hazır | — |
@@ -195,8 +195,8 @@ Tür: mermi, ışın, koni, küre/alan, duvar, zemin, aura, çağırma, dönüş
 | gentle-repose | 2 | Necromancy | yok | — | günlük/kart Game Master notu | savaş dışı | — |
 | gust-of-wind | 2 | Evocation | ışın | `itme-toz`, `isin:alan-ruzgar` | E2: isin:alan-ruzgar | hazır | — |
 | heat-metal | 2 | Transmutation | silah | `darbe-buyu`, `hasar:burn`, `hedef:silah-halka` | E2: hedef:silah-halka | hazır | — |
-| hold-person | 2 | Enchantment | durum | `durum:paralyzed` |  | hazır | — |
-| invisibility | 2 | Illusion | koruma | `css:invisible` |  | hazır | — |
+| hold-person | 2 | Enchantment | durum | `durum:paralyzed`, `hedef:rozet-tutma` | E2: hedef:rozet-tutma | hazır | — |
+| invisibility | 2 | Illusion | koruma | `css:invisible`, `hedef:rozet-gorunmezlik` | E2: hedef:rozet-gorunmezlik | hazır | — |
 | knock | 2 | Transmutation | yok | — | günlük/kart Game Master notu | savaş dışı | — |
 | lesser-restoration | 2 | Abjuration | iyileştirme | `hedef:iyilestir-kucuk` | E2: hedef:iyilestir-kucuk | hazır | — |
 | levitate | 2 | Transmutation | dönüşüm | `rozet:🪽`, `hedef:yukselen-toz` | E2: hedef:yukselen-toz | hazır | — |
@@ -206,7 +206,7 @@ Tür: mermi, ışın, koni, küre/alan, duvar, zemin, aura, çağırma, dönüş
 | magic-weapon | 2 | Transmutation | silah | `hedef:silah-kilic` | E2: hedef:silah-kilic | hazır | — |
 | mind-spike | 2 | Divination | tek hedef | `hedef:alan-psisik` | E2: hedef:alan-psisik | hazır | — |
 | mirror-image | 2 | Illusion | dönüşüm | `hedef:donusum-flas` | E2: hedef:donusum-flas | hazır | — |
-| misty-step | 2 | Conjuration | ışınlanma | `isinlan-cikis → isinlan-giris` |  | hazır | — |
+| misty-step | 2 | Conjuration | ışınlanma | `isinlan-cikis → isinlan-giris`, `isinlan:isinlan-sis` | E2: isinlan:isinlan-sis | hazır | — |
 | moonbeam | 2 | Evocation | zemin | `yer-tutucu:.spell-zone`, `gokten:gokten-sutun`, `zemin:gokten-sutun` | E2: gokten:gokten-sutun, zemin:gokten-sutun | hazır | — |
 | pass-without-trace | 2 | Abjuration | aura | `aura:aura-buz` | E2: aura:aura-buz | hazır | — |
 | phantasmal-force | 2 | Illusion | durum | `hedef:alan-psisik` | E2: hedef:alan-psisik | hazır | — |
@@ -222,7 +222,7 @@ Tür: mermi, ışın, koni, küre/alan, duvar, zemin, aura, çağırma, dönüş
 | spider-climb | 2 | Transmutation | koruma | `hedef:rozet-orumcek`, `rozet:ok-hiz-arti` | E2: hedef:rozet-orumcek | hazır | — |
 | spike-growth | 2 | Transmutation | zemin | `yer-tutucu:.spell-zone`, `zemin:zemin-dikenli` | E2: zemin:zemin-dikenli | hazır | — |
 | spiritual-weapon | 2 | Evocation | çağırma | `darbe-buyu`, `hedef:ruh-balta` | E2: hedef:ruh-balta | hazır | — |
-| suggestion | 2 | Enchantment | durum | `durum:charmed` |  | hazır | — |
+| suggestion | 2 | Enchantment | durum | `durum:charmed`, `hedef:rozet-hipnoz` | E2: hedef:rozet-hipnoz | hazır | — |
 | warding-bond | 2 | Abjuration | işaret | `koruma-kalkan`, `isaret:isaret-zincir` | E2: isaret:isaret-zincir | hazır | — |
 | web | 2 | Conjuration | zemin | `zemin:yuzey-ag`, `durum:restrained` |  | hazır | — |
 | zone-of-truth | 2 | Enchantment | yok | — | günlük/kart Game Master notu | savaş dışı | — |
@@ -238,16 +238,16 @@ Tür: mermi, ışın, koni, küre/alan, duvar, zemin, aura, çağırma, dönüş
 | daylight | 3 | Evocation | zemin | `yer-tutucu:.spell-zone`, `zemin:zemin-gunisigi` | E2: zemin:zemin-gunisigi | hazır | — |
 | dispel-magic | 3 | Abjuration | iptal | `hedef:iptal-muhur` | E2: hedef:iptal-muhur | hazır | — |
 | fear | 3 | Illusion | koni | `durum:frightened`, `koni:koni-yesil` | E2: koni:koni-yesil | hazır | — |
-| fireball | 3 | Evocation | küre/alan | `alan-ates`, `hasar:burn` |  | hazır | — |
+| fireball | 3 | Evocation | küre/alan | `alan-ates`, `hasar:burn`, `alan:alan-fireball` | E2: alan:alan-fireball | hazır | — |
 | fly | 3 | Transmutation | dönüşüm | `rozet:🪽`, `hedef:kanat-melek` | E2: hedef:kanat-melek | hazır | — |
 | gaseous-form | 3 | Transmutation | dönüşüm | `koruma-ruh`, `rozet:🪽` |  | hazır | — |
 | glyph-of-warding | 3 | Abjuration | yok | — | günlük/kart Game Master notu | savaş dışı | — |
 | haste | 3 | Transmutation | koruma | `koruma-kalkan`, `hedef:zaman-girdap` | E2: hedef:zaman-girdap | hazır | — |
-| hypnotic-pattern | 3 | Illusion | küre/alan | `durum:charmed`, `durum:incapacitated` |  | hazır | — |
+| hypnotic-pattern | 3 | Illusion | küre/alan | `durum:charmed`, `durum:incapacitated`, `hedef:rozet-hipnoz` | E2: hedef:rozet-hipnoz | hazır | — |
 | lightning-bolt | 3 | Evocation | ışın | `alan-yildirim`, `isin:isin-sok` | E2: isin:isin-sok | hazır | — |
 | magic-circle | 3 | Abjuration | yok | — | günlük/kart Game Master notu | savaş dışı | — |
 | major-image | 3 | Illusion | yok | — | günlük/kart Game Master notu | savaş dışı | — |
-| mass-healing-word | 3 | Abjuration | iyileştirme | `iyilestir-kucuk / iyilestir-buyuk` |  | hazır | — |
+| mass-healing-word | 3 | Abjuration | iyileştirme | `iyilestir-kucuk / iyilestir-buyuk`, `hedef:hedef-sifa` | E2: hedef:hedef-sifa | hazır | — |
 | meld-into-stone | 3 | Transmutation | yok | — | günlük/kart Game Master notu | savaş dışı | — |
 | nondetection | 3 | Abjuration | yok | — | günlük/kart Game Master notu | savaş dışı | — |
 | phantom-steed | 3 | Illusion | yok | — | günlük/kart Game Master notu | savaş dışı | — |
@@ -261,7 +261,7 @@ Tür: mermi, ışın, koni, küre/alan, duvar, zemin, aura, çağırma, dönüş
 | speak-with-dead | 3 | Necromancy | yok | — | günlük/kart Game Master notu | savaş dışı | — |
 | speak-with-plants | 3 | Transmutation | yok | — | günlük/kart Game Master notu | savaş dışı | — |
 | spirit-guardians | 3 | Conjuration | aura | `alan-isik`, `aura:aura-altin` | E2: aura:aura-altin | hazır | — |
-| stinking-cloud | 3 | Conjuration | zemin | `zemin:yuzey-zehir`, `durum:poison` |  | hazır | — |
+| stinking-cloud | 3 | Conjuration | zemin | `yer-tutucu:.spell-zone`, `durum:poison` | renkli altıgen yer tutucusu (spec.color/icon) | genel | Zemin kutuları (kalıcı büyü alanı dokusu) |
 | tiny-hut | 3 | Evocation | yok | — | günlük/kart Game Master notu | savaş dışı | — |
 | tongues | 3 | Divination | yok | — | günlük/kart Game Master notu | savaş dışı | — |
 | vampiric-touch | 3 | Necromancy | dokunuş | `darbe-buyu`, `darbe-buyu+ton(necrotic)` | E2: darbe-buyu+ton(necrotic) | hazır | — |
@@ -273,8 +273,8 @@ Tür: mermi, ışın, koni, küre/alan, duvar, zemin, aura, çağırma, dönüş
 | banishment | 4 | Abjuration | ışınlanma | `durum:incapacitated`, `hedef:run-cember` | E2: hedef:run-cember | hazır | — |
 | black-tentacles | 4 | Conjuration | zemin | `yer-tutucu:.spell-zone`, `durum:restrained`, `zemin:zemin-dokunac` | E2: zemin:zemin-dokunac | hazır | — |
 | blight | 4 | Necromancy | tek hedef | `hedef:alan-nekrotik` | E2: hedef:alan-nekrotik | hazır | — |
-| charm-monster | 4 | Enchantment | durum | `durum:charmed` |  | hazır | — |
-| compulsion | 4 | Enchantment | küre/alan | `durum:charmed` |  | hazır | — |
+| charm-monster | 4 | Enchantment | durum | `durum:charmed`, `hedef:rozet-buyulenme` | E2: hedef:rozet-buyulenme | hazır | — |
+| compulsion | 4 | Enchantment | küre/alan | `durum:charmed`, `hedef:rozet-hipnoz` | E2: hedef:rozet-hipnoz | hazır | — |
 | confusion | 4 | Enchantment | küre/alan | `alan:alan-psisik` | E2: alan:alan-psisik | hazır | — |
 | conjure-minor-elementals | 4 | Conjuration | çağırma | `aura:aura-kirmizi` | E2: aura:aura-kirmizi | hazır | — |
 | conjure-woodland-beings | 4 | Conjuration | aura | `alan-kuvvet`, `aura:aura-altin` | E2: aura:aura-altin | hazır | — |
@@ -288,7 +288,7 @@ Tür: mermi, ışın, koni, küre/alan, duvar, zemin, aura, çağırma, dönüş
 | fire-shield | 4 | Evocation | aura | `koruma-ruh`, `aura:aura-kirmizi` | E2: aura:aura-kirmizi | hazır | — |
 | freedom-of-movement | 4 | Abjuration | koruma | `koruma-ruh` |  | hazır | — |
 | giant-insect | 4 | Conjuration | çağırma | `cagir-dogal` |  | hazır | — |
-| greater-invisibility | 4 | Illusion | koruma | `css:invisible` |  | hazır | — |
+| greater-invisibility | 4 | Illusion | koruma | `css:invisible`, `hedef:rozet-gorunmezlik` | E2: hedef:rozet-gorunmezlik | hazır | — |
 | guardian-of-faith | 4 | Conjuration | çağırma | `yer-tutucu:.spell-zone`, `zemin:zemin-duman-halka` | E2: zemin:zemin-duman-halka | hazır | — |
 | hallucinatory-terrain | 4 | Illusion | yok | — | günlük/kart Game Master notu | savaş dışı | — |
 | ice-storm | 4 | Evocation | küre/alan | `hasar:freeze`, `alan:alan-buz` | E2: alan:alan-buz | hazır | — |
@@ -321,11 +321,11 @@ Tür: mermi, ışın, koni, küre/alan, duvar, zemin, aura, çağırma, dönüş
 | geas | 5 | Enchantment | yok | — | günlük/kart Game Master notu | savaş dışı | — |
 | greater-restoration | 5 | Abjuration | iyileştirme | `hedef:iyilestir-buyuk` | E2: hedef:iyilestir-buyuk | hazır | — |
 | hallow | 5 | Abjuration | yok | — | günlük/kart Game Master notu | savaş dışı | — |
-| hold-monster | 5 | Enchantment | durum | `durum:paralyzed` |  | hazır | — |
+| hold-monster | 5 | Enchantment | durum | `durum:paralyzed`, `hedef:rozet-tutma` | E2: hedef:rozet-tutma | hazır | — |
 | insect-plague | 5 | Conjuration | zemin | `yer-tutucu:.spell-zone`, `zemin:zemin-bocek` | E2: zemin:zemin-bocek | hazır | — |
 | legend-lore | 5 | Divination | yok | — | günlük/kart Game Master notu | savaş dışı | — |
-| mass-cure-wounds | 5 | Abjuration | iyileştirme | `iyilestir-kucuk / iyilestir-buyuk` |  | hazır | — |
-| mislead | 5 | Illusion | koruma | `css:invisible` |  | hazır | — |
+| mass-cure-wounds | 5 | Abjuration | iyileştirme | `iyilestir-kucuk / iyilestir-buyuk`, `hedef:hedef-sifa` | E2: hedef:hedef-sifa | hazır | — |
+| mislead | 5 | Illusion | koruma | `css:invisible`, `hedef:rozet-gorunmezlik` | E2: hedef:rozet-gorunmezlik | hazır | — |
 | modify-memory | 5 | Enchantment | yok | — | günlük/kart Game Master notu | savaş dışı | — |
 | passwall | 5 | Transmutation | yok | — | günlük/kart Game Master notu | savaş dışı | — |
 | planar-binding | 5 | Abjuration | yok | — | günlük/kart Game Master notu | savaş dışı | — |
@@ -349,7 +349,7 @@ Tür: mermi, ışın, koni, küre/alan, duvar, zemin, aura, çağırma, dönüş
 | disintegrate | 6 | Transmutation | ışın | `isin:isin-kuvvet` | E2: isin:isin-kuvvet | hazır | — |
 | eyebite | 6 | Necromancy | durum | `css:unconscious`, `durum:frightened` |  | hazır | — |
 | find-the-path | 6 | Divination | yok | — | günlük/kart Game Master notu | savaş dışı | — |
-| flesh-to-stone | 6 | Transmutation | durum | `durum:restrained`, `durum-tas-halka (Petrified halkası)` |  | hazır | — |
+| flesh-to-stone | 6 | Transmutation | durum | `durum:restrained`, `durum-tas-halka (Petrified halkası)`, `hedef:rozet-taslasma` | E2: hedef:rozet-taslasma | hazır | — |
 | forbiddance | 6 | Abjuration | yok | — | günlük/kart Game Master notu | savaş dışı | — |
 | freezing-sphere | 6 | Evocation | küre/alan | `hasar:freeze`, `alan:alan-buz` | E2: alan:alan-buz | hazır | — |
 | globe-of-invulnerability | 6 | Abjuration | koruma | `kendi:kalkan-kure` | E2: kendi:kalkan-kure | hazır | — |
@@ -360,7 +360,7 @@ Tür: mermi, ışın, koni, küre/alan, duvar, zemin, aura, çağırma, dönüş
 | instant-summons | 6 | Conjuration | yok | — | günlük/kart Game Master notu | savaş dışı | — |
 | irresistible-dance | 6 | Enchantment | durum | `aura:rozet-dans`, `rozet:ok-dezavantaj` | E2: aura:rozet-dans | hazır | — |
 | magic-jar | 6 | Necromancy | yok | — | günlük/kart Game Master notu | savaş dışı | — |
-| mass-suggestion | 6 | Enchantment | durum | `durum:charmed` |  | hazır | — |
+| mass-suggestion | 6 | Enchantment | durum | `durum:charmed`, `hedef:rozet-hipnoz` | E2: hedef:rozet-hipnoz | hazır | — |
 | move-earth | 6 | Transmutation | yok | — | günlük/kart Game Master notu | savaş dışı | — |
 | planar-ally | 6 | Conjuration | yok | — | günlük/kart Game Master notu | savaş dışı | — |
 | programmed-illusion | 6 | Illusion | yok | — | günlük/kart Game Master notu | savaş dışı | — |
@@ -405,7 +405,7 @@ Tür: mermi, ışın, koni, küre/alan, duvar, zemin, aura, çağırma, dönüş
 | incendiary-cloud | 8 | Conjuration | zemin | `yer-tutucu:.spell-zone`, `hasar:burn`, `zemin:duman-kor` | E2: zemin:duman-kor | hazır | — |
 | maze | 8 | Conjuration | ışınlanma | `durum:incapacitated`, `hedef:run-cember` | E2: hedef:run-cember | hazır | — |
 | mind-blank | 8 | Abjuration | koruma | `koruma-ruh` |  | hazır | — |
-| power-word-stun | 8 | Enchantment | durum | `durum:stunned` | Stunned döngüsü (durum). | hazır | — |
+| power-word-stun | 8 | Enchantment | durum | `durum:stunned`, `hedef:rozet-sersem` | E2: hedef:rozet-sersem | hazır | — |
 | sunburst | 8 | Evocation | küre/alan | `alan-isik`, `css:blinded` |  | hazır | — |
 | tsunami | 8 | Conjuration | yok | — | günlük/kart Game Master notu | savaş dışı | — |
 | astral-projection | 9 | Necromancy | yok | — | günlük/kart Game Master notu | savaş dışı | — |
@@ -431,7 +431,7 @@ Tür: mermi, ışın, koni, küre/alan, duvar, zemin, aura, çağırma, dönüş
 
 | Aile | Büyü | Çözüm | Mevcut kaynak / E2 satırları | Büyüler |
 |---|---|---|---|---|
-| Zemin kutuları (kalıcı büyü alanı dokusu) (`zemin-kutu`) | 1 | E2 | zemin-kutulari.jpg: lav/kor, spor bulutu, diken/sarmaşık, mor girdap, buz rün halkası, duman halkası, bitki, kara halka | delayed-blast-fireball |
+| Zemin kutuları (kalıcı büyü alanı dokusu) (`zemin-kutu`) | 3 | E2 | zemin-kutulari.jpg: lav/kor, spor bulutu, diken/sarmaşık, mor girdap, buz rün halkası, duman halkası, bitki, kara halka | fog-cloud, stinking-cloud, delayed-blast-fireball |
 
 ### İçe aktarılmamış E2 ham sayfaları
 

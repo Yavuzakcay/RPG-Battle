@@ -2,6 +2,23 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## EFEKT-IKI-SAYFA: durum rozetleri ve imza büyü efektleri (2026-11-30; yalnız görünüm, kural/kayıt sürümü değişmedi)
+
+- **Kesim** (`data/efekt-kesim.json`): `efekt-tek-kare-3` (4×2, E5 tek kare kalıbı, 8 rozet, 5 kare × 140 ms = 700 ms) ve `efekt-imza-buyu`
+  (6×4 kare kipi, tek seferlik, satır başına tür `turler`). İki sayfa da `kesim: esit`. Kayıt 105 → 119; eski şeritler bayt bayt aynı.
+  Canlandırma: büyülenme halka, hipnoz donme (gerçek dönüş `aci` −120; son karede solmaz), uyku kayma (yukarı), tutma nabız,
+  görünmezlik yayıl, körlük kayma (yana), sersem yayıl, taşlaşma nabız. Körlük `kazanc` 2,2 + normal karışım; taşlaşma normal karışım.
+- **Kesim betiğine iki alan** (`scripts/efekt-sayfa.mjs`): `siyahHucre` (ad → hücre → siyah eşiği; fireball 3. kare 44, kutsama 2–3. kare
+  22/24: kutu izi) ve `yumusatKenar` (yalnız verilen kenarlar: kutsama üst 60 px, iskelet eli alt 70 px). Kutsama 2. kare `kazanc` 1,6.
+- **Bağlama** (`data/efekt-baglama.json` `buyu`, 25 büyü): görevdeki liste aynen. İki küçük bayrak + bir yol (`fxPlan.ts`):
+  `basarisiz` yalnız etkilenen hedefte (kurtarmada başarısız, isabet, etki/iyileşme kazanan; `SpellUse.affected`), `yerine` büyünün genel
+  efekti (iyileşme, koruma, darbe) çizilmez, `yol: isinlan` aynı sprite çıkışta ve varışta (Misty Step). Fireball ve Thunderwave `alan`
+  yolu (genel patlama zaten bastırılıyordu). Heal/Mass Heal/Power Word Heal, Guidance, Beacon of Hope eskisinde.
+- **Doğrulama:** `e2-dogrula` 194/194 (25'i de gerçek motordan), GORSEL-EKSIK.csv'den 25 satır düştü. `buyu-efekt-tablosu` ayrıca
+  Fog Cloud ve Stinking Cloud'u "genel" gösterdi: bu görevden değil (YUZEY-GAZ-DOKU gaz dokusu taşınması; tablo betiği yeni doku
+  eşlemesini görmüyor), dokunulmadı. Aynı betiğin ürettiği `ALT-SINIF-GORSEL-TABLOSU.md` yerel `icerik/`'ten okuduğu için geri alındı
+  (paket verisi depoya girmez). Kontak sayfaları ve `check:harita`/`check:ses` (kullanıcı kararı) yapılmadı.
+
 ## SES-UC-PARCA: açılış sesi zar durunca, gerçek zafer/yenilgi ezgileri (2026-11-30; kural/kayıt sürümü aynı, yalnız ses)
 
 - **Ham dosya adları karışmıştı:** `assets-ham/ses/acilis.mp3` Suno etiketinde "Tragic Fantasy Defeat Sting" (10,0 sn),

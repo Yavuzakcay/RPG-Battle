@@ -140,9 +140,15 @@ function cellRgba(img, x0, y0, x1, y1, black = BLACK, opaque = false, gain = 1, 
     // Kuyruk E4c: `kazanc` (loş kareye parlaklık: alfa kazançla çarpılır, renk özgün alfaya bölünür → toplamalı karışımda r·kazanç) ve
     // `yumusat` (hücre kenarından `edge` px içeride alfa 0'dan 1'e smoothstep: kenara değen ışın/sütun dikişsiz biter).
     let a = Math.min(1, a0 * gain);
-    if (edge > 0) {
+    if (typeof edge === 'number' && edge > 0) {
       const dEdge = Math.min(x + 1, y + 1, cw - x, ch - y);
       if (dEdge < edge) { const u = dEdge / edge; a *= u * u * (3 - 2 * u); }
+    } else if (edge && typeof edge === 'object') {
+      // GORSEL-KUCUK-ISLER: `yumusatKenar` (yalnız verilen kenarlar, ad başına px: ust/alt/sol/sag; ışın hücrenin üst kenarından başlıyor).
+      for (const [k, d] of [['ust', y + 1], ['alt', ch - y], ['sol', x + 1], ['sag', cw - x]]) {
+        const e = edge[k];
+        if (e > 0 && d < e) { const u = d / e; a *= u * u * (3 - 2 * u); }
+      }
     }
     if (a > peak) peak = a;
     out[d] = keep ? r : a0 > 0 ? Math.min(255, Math.round(r / a0)) : 0;
@@ -192,7 +198,9 @@ export async function sliceSheet(file, spec, emptyThr = 0.04) {
         const side = Math.min(x1 - x0, y1 - y0);
         x0 += Math.floor((x1 - x0 - side) / 2); y0 += Math.floor((y1 - y0 - side) / 2); x1 = x0 + side; y1 = y0 + side;
       }
-      return cellRgba(img, x0, y0, x1, y1, spec.siyahlar?.[ad] ?? spec.siyah ?? BLACK, !!spec.opak?.includes(ad) && !spec.catlak?.[ad], spec.kazanc?.[ad]?.[String(ci)] ?? 1, spec.yumusat?.[ad] ?? 0, spec.catlak?.[ad] ?? null);
+      // GORSEL-KUCUK-ISLER: `siyahHucre` (ad → 1 tabanlı hücre → siyah eşiği; zemini tam siyah olmayan, kutu izi kalan kare).
+      const black = spec.siyahHucre?.[ad]?.[String(ci)] ?? spec.siyahlar?.[ad] ?? spec.siyah ?? BLACK;
+      return cellRgba(img, x0, y0, x1, y1, black, !!spec.opak?.includes(ad) && !spec.catlak?.[ad], spec.kazanc?.[ad]?.[String(ci)] ?? 1, spec.yumusatKenar?.[ad] ?? spec.yumusat?.[ad] ?? 0, spec.catlak?.[ad] ?? null);
     }));
     // Sondaki boş kareler (ızgarada var, içerik yok) atılır.
     let count = cells.length;
