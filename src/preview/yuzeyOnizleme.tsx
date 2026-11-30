@@ -6,6 +6,7 @@
  * - `?kip=gecis` (Görev YUZEY-GECIS-SERITLERI, YUZEY-GECIS-IKI-YUZ): iki yüzlü çiftler iki yönde (üstte su|yağ ve yağ|su, altta
  *   su|gres ve gres|su: A solda/B sağda ve tersi); `?kip=gecis-dort`: eski dört komşuluk (su|buz, su|yağ; buz|gres, yağ|gres);
  *   şerit dosyası yoksa o sınır genel maskeyle çizilir.
+ * - `?kip=gaz` (Görev YUZEY-GAZ-DOKU): zehir, buhar ve sis bulutları yan yana (yarıçap 2; kenar seyrek, iç yoğun parçalar).
  * Ölçüm betiği `node scripts/yuzey-olcum.mjs` (kare süresi, görünen öğe sayısı).
  */
 import { useLayoutEffect, useState } from 'react';
@@ -59,6 +60,17 @@ function faceTransitions(): Array<{ k: Kind; hexes: Offset[] }> {
   ];
 }
 
+/** Görev YUZEY-GAZ-DOKU: üç gaz bulutu yan yana (merkez + yarıçap 2), sağ altta küçük bir buhar ve tek altıgen sis. */
+function gases(): Array<{ k: Kind; hexes: Offset[] }> {
+  const all = allHexes(size);
+  const blob = (col: number, row: number, r: number) => all.filter((h) => distance(h, { col, row }) <= r);
+  return [
+    { k: 'poison', hexes: blob(2, 4, 2) },
+    { k: 'steam', hexes: blob(6, 4, 2) },
+    { k: 'fog', hexes: blob(10, 4, 2) },
+  ];
+}
+
 /** Görev YUZEY-GECIS-SERITLERI: dört geçiş komşuluğu (her biri iki sütunluk iki blok; bloklar arasında bir sütun boşluk). */
 function transitions(): Array<{ k: Kind; hexes: Offset[] }> {
   const box = (c0: number, c1: number, r0: number, r1: number) => allHexes(size).filter((h) => h.col >= c0 && h.col <= c1 && h.row >= r0 && h.row <= r1);
@@ -103,7 +115,7 @@ function Page() {
   W_.__yuzeyDegistir = () => { W_.__t1 = performance.now(); setStep((n) => n + 1); };
   const world = worldOf(size);
   const kip = q.get('kip');
-  const layout = kip === 'gecis' ? faceTransitions() : kip === 'gecis-dort' ? transitions() : !q.get('harita') ? showcase() : perfLayout();
+  const layout = kip === 'gaz' ? gases() : kip === 'gecis' ? faceTransitions() : kip === 'gecis-dort' ? transitions() : !q.get('harita') ? showcase() : perfLayout();
   const fireAt = layout.findIndex((z) => z.k === 'fire');
   if (step > 0 && fireAt >= 0) {
     const z = layout[fireAt]!;

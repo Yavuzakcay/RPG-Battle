@@ -22,7 +22,9 @@ export type Ayna = boolean | 'x' | 'y';
  */
 export interface DokuLayer { dosya: string; ayna?: Ayna; kural?: 'ic' | 'oran'; oran?: number }
 /** Görev YUZEY-HEX-1: zemin türünün kesintisiz doku kaynağı (`data/sprite-esleme.json` zones `doku`); YUZEY-HEX-2 `katmanlar`. */
-export interface DokuEntry { dosya?: string | string[]; karo?: number; kesit?: number[]; boyut?: number[]; ayna?: Ayna; katmanlar?: DokuLayer[] }
+export interface DokuEntry { dosya?: string | string[]; karo?: number; kesit?: number[]; boyut?: number[]; ayna?: Ayna; katmanlar?: DokuLayer[];
+  /** Görev YUZEY-GAZ-DOKU: gaz parçaları (dikişsiz saydam kesimler; kenar altıgeni seyrek, iç altıgen yogun). */
+  parcalar?: { seyrek: string[]; yogun?: string[] } }
 export interface Entry { sprites: Variant[]; opacity?: number; scale?: number; renk?: string; soft?: boolean; anim?: SpriteAnim; ms?: number; tur?: string; dolgu?: 'opak' | 'yari'; tabanOpak?: number; kenar?: string; doku?: DokuEntry;
   /** Görev NESNE-DURUM-BAGLA (yalnız nesne): çizilen durumlar (`<taban>-<durum>` dosyası); `eski`: artık çizilmeyen eski üslup dosyaları (yerinde, eşlemede). */
   durumlar?: string[]; eski?: string[] }
@@ -135,7 +137,7 @@ export type StripDef = string | { dosya: string; ayna?: Ayna; simetrik?: boolean
 export const SURFACE_BLEND = (gorunum as unknown as { gecis: { genislik: number; gurultu: number; gurultuAdim: number; maskeOlcek: number; seritler: Record<string, StripDef>; seritsiz: string[]; seritEn: number; seritBoy: number; seritOran: number; seritSonum: number; seritSonumSimetrik: number; seritYuzSonum: number; seritYuzGecis: number } }).gecis;
 /** Görev YUZEY-GECIS-IKI-YUZ: çiftin bütün şerit dosyaları (iki yüzlüde yüz başına; aynı dosya birden çok yüzde olabilir). */
 export const stripFiles = (d: StripDef): string[] => (typeof d === 'string' ? [d] : 'yuzler' in d ? Object.values(d.yuzler) : [d.dosya]);
-export const SURFACE_GAS = (gorunum as unknown as { gaz: { kenarIc: number; kenarDis: number } }).gaz;
+export const SURFACE_GAS = (gorunum as unknown as { gaz: { kenarIc: number; kenarDis: number; parcaGecis: number } }).gaz;
 export const SURFACE_MARK = (gorunum as unknown as { isaret: { olcek: number; bevel: number; karoOran: number } }).isaret;
 const DOKU_KARO = (gorunum as unknown as { dokuKaro: number }).dokuKaro;
 
@@ -148,10 +150,21 @@ const DOKU_KARO = (gorunum as unknown as { dokuKaro: number }).dokuKaro;
 export interface TextureOverlay { file: string; mirror: Ayna; rule: 'ic' | 'oran'; oran: number }
 export type SurfaceTexture =
   | { kind: 'dosya'; frames: string[]; tileHex: number; cut?: [number, number, number, number]; full?: [number, number]; mirror: Ayna; overlays?: TextureOverlay[] }
-  | { kind: 'yama'; frames: string[][]; tileHex: number };
+  | { kind: 'yama'; frames: string[][]; tileHex: number }
+  /**
+   * Görev YUZEY-GAZ-DOKU: gaz parçaları (dosyalar uzantılı). `files` = seyrek + yogun; altıgen başına tek parça (`gasPieceOf`),
+   * komşu parçalar çapraz söner. `dense` yogun parçaların `files` içindeki başlangıcı (yoksa = files.length).
+   */
+  | { kind: 'parca'; files: string[]; dense: number; tileHex: number };
 
 export function textureOf(entry: Entry, list: ReadonlyArray<{ name: string }>, flicker: boolean, haveDoku: ReadonlySet<string> = HAVE_DOKU): SurfaceTexture | null {
   const d = entry.doku;
+  // YUZEY-GAZ-DOKU: gaz parçaları (dosyası olmayan atlanır; seyrek hiç yoksa yogun da kullanılmaz: doku yok).
+  if (d?.parcalar) {
+    const ok = (l: readonly string[] | undefined) => (l ?? []).filter((f) => dokuOk(f, haveDoku)).map((f) => `${f}.webp`);
+    const sparse = ok(d.parcalar.seyrek), dense = sparse.length ? ok(d.parcalar.yogun) : [];
+    if (sparse.length) return { kind: 'parca', files: [...sparse, ...dense], dense: sparse.length, tileHex: d.karo ?? DOKU_KARO };
+  }
   // YUZEY-HEX-2: katmanlı doku (taban yoksa eski yola düşer; eksik üst katman atlanır).
   const layers = (d?.katmanlar ?? []).filter((l) => dokuOk(l.dosya, haveDoku));
   if (d?.katmanlar?.length && layers[0] === d.katmanlar[0]) {
@@ -189,6 +202,17 @@ export function overlayIndexOf(tex: SurfaceTexture | null, h: Offset, keys: Read
     if (u < acc) return i;
   }
   return -1;
+}
+
+/**
+ * Görev YUZEY-GAZ-DOKU: altıgenin gaz parçası (`files` dizini). İç altıgen (6 komşusu da `keys` içinde) yogun parçalardan,
+ * diğerleri seyrek; parça içinde dünya koordinatından deterministik (tuz 23). Parça dokusu değilse -1.
+ */
+export function gasPieceOf(tex: SurfaceTexture | null, h: Offset, keys: ReadonlySet<string>, neighborsOf: (h: Offset) => Offset[]): number {
+  if (tex?.kind !== 'parca') return -1;
+  const inner = tex.dense < tex.files.length && neighborsOf(h).every((n) => keys.has(`${n.col},${n.row}`));
+  const [lo, n] = inner ? [tex.dense, tex.files.length - tex.dense] : [0, tex.dense];
+  return lo + (hexHash(h, 23) % n);
 }
 
 /**

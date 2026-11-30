@@ -1,0 +1,20 @@
+{
+  "_aciklama": "Görev YUZEY-GAZ-DOKU: gaz dokularının kesimi (`npm run sprite-ice -- --doku`, scripts/doku-kesim.mjs + saf hesap scripts/lib/gaz-doku.mjs). Kaynak assets-ham/sprite/doku/<gaz>.jpg (tam kare, dikişsiz, koyu zeminde açık dalgalar) → public/sprites/doku/gaz-<gaz>-<seyrek|yogun>-<n>.webp (RGBA, `boyut` px). Saydamlık parlaklıktan: L = 0,299 R + 0,587 G + 0,114 B, görselin `yuzdelik` [alt, üst] yüzdelik değerleriyle 0–1'e oturtulur (t), alfa = smoothstep(esik[0], esik[1], t) × alfaTavan (koyu taban ≈ 0, açık dalgalar görünür). seyrek: yüksek eşik (yalnız en parlak dalgalar; bulut kenarı), yogun: düşük eşik (bulut içi). Renk korunur (ön çarpımsız kaynak rengi), türe göre hafif ton: kontrast (görselin ortalama rengine doğru, 1 = aynen), aydinlat (beyaza doğru pay), karart (siyaha doğru pay), doygunluk (parlaklık çevresinde, 1 = aynen); bulanik: renk ve alfadan önce sarmalı Gauss yarıçapı (çıktı pikseli; sis yumuşak). Kesimler: aynı dikişsiz görselin dikişsizliği koruyan dönüşümleri (sarmalı kaydırma `kay` [x, y] en/boy payı, `dondur` 0/90/180/270, `ayna` yatay ayna; kaynağın kesintisiz olmayan kenarı önce `dikisOnarim` ile onarılır); her kesim kendi başına kesintisiz döşenir. Çizim: altıgen başına tek parça (iç altıgen yogun, kenar seyrek; kesim dünya koordinatından deterministik), komşu parçalar gürültüsüz tamamlayıcı tüylü maskeyle çapraz söner (data/sprite-esleme.json zones `doku.parcalar`, src/ui/SpriteZone.tsx). duman: yüzey tablosunda duman/smoke türü yok; doku üretilir, bağlanmaz.",
+  "boyut": 512,
+  "kalite": 80,
+  "alfaKalite": 85,
+  "yuzdelik": [0.02, 0.995],
+  "dikisOnarim": { "_aciklama": "Kaynağın kenar dikişi oranı (RGB, kenar farkı ÷ ortadaki komşu farkı) eşiği aşan eksende, yarım kaydırılmış kopyayla kenar bandında çapraz karışım (bant: kenar başına en/boy payı).", "esik": 1.6, "bant": 0.06 },
+  "kesimler": [
+    { "n": 1, "kay": [0, 0], "dondur": 0, "ayna": false },
+    { "n": 2, "kay": [0.5, 0.5], "dondur": 0, "ayna": false },
+    { "n": 3, "kay": [0.25, 0.7], "dondur": 90, "ayna": false },
+    { "n": 4, "kay": [0.62, 0.33], "dondur": 270, "ayna": true }
+  ],
+  "gazlar": {
+    "buhar": { "kaynak": "buhar.jpg", "seyrek": { "esik": [0.4, 0.8] }, "yogun": { "esik": [0.1, 0.5] }, "alfaTavan": 0.92, "kontrast": 1, "aydinlat": 0.35, "karart": 0, "doygunluk": 0.7, "bulanik": 0.6 },
+    "sis": { "kaynak": "sis.jpg", "seyrek": { "esik": [0.3, 0.9] }, "yogun": { "esik": [0.0, 0.62] }, "alfaTavan": 0.78, "kontrast": 0.55, "aydinlat": 0.2, "karart": 0, "doygunluk": 0.6, "bulanik": 2.2 },
+    "duman": { "kaynak": "duman.jpg", "seyrek": { "esik": [0.3, 0.75] }, "yogun": { "esik": [0.0, 0.42] }, "alfaTavan": 1, "kontrast": 1.1, "aydinlat": 0, "karart": 0.45, "doygunluk": 0.6, "bulanik": 0.4 },
+    "zehir": { "kaynak": "zehir.jpg", "seyrek": { "esik": [0.32, 0.75] }, "yogun": { "esik": [0.06, 0.45] }, "alfaTavan": 0.96, "kontrast": 1, "aydinlat": 0.05, "karart": 0, "doygunluk": 1.2, "bulanik": 0.4 }
+  }
+}
