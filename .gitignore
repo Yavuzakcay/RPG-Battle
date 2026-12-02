@@ -30,3 +30,6 @@ harita/belgeler/ESYA-IKON-KONTAK-*.png
 gorsel-dokum/
 # Yeniden kesim öncesi jeton yedekleri (yerel; commit edilmez).
 public/characters/_yedek-*/
+
+# Claude Code oturum önizleme ayarı (yerel)
+.claude/launch.json
