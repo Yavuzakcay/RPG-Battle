@@ -398,6 +398,25 @@ export function extraRows(spellCombat: Set<string>): { yuzey: GRow[]; nesne: GRo
   return { yuzey, nesne, alan, zar, zarInfo: { tanimli: zar.length, setli: zar.filter((z) => z.durum === 'var').length, hedef: 100 } };
 }
 
+/**
+ * IBLIS-CUGGUL-KES: kesilmiş ama oyuna bağlanmamış görseller (geliştirici galerisinde "Bağlanmamış" sekmesi): iblisler, sunak
+ * hayvanları, Cuggul kabileleri (`data/iblis-cuggul-gorsel.json`) ve kadim taş ejderhaları (`data/boss-gorsel.json` `kadimEjderha`).
+ * Hepsi `durum: var`, notta "bağlanmamış".
+ */
+export function unboundRows(): GRow[] {
+  const out: GRow[] = [];
+  type K = { dosya: string | null; bagli?: boolean };
+  const ekle = (grup: string, kayit: Record<string, K> | undefined, tur: string) => {
+    for (const [id, k] of Object.entries(kayit ?? {})) if (k.dosya && k.bagli === false && pub(k.dosya)) out.push({ cat: 'bagsiz', id, ad: id, kaynak: 'jeton', ref: k.dosya, durum: 'var', tur, not: `bağlanmamış (${grup})` });
+  };
+  const ic = fs.existsSync(path.join(ROOT, 'data/iblis-cuggul-gorsel.json')) ? read<Record<string, Record<string, K>>>('data/iblis-cuggul-gorsel.json') : {};
+  ekle('iblis', ic.iblis, 'iblis');
+  ekle('sunak', ic.sunak, 'sunak hayvanı');
+  ekle('cuggul', ic.cuggul, 'Cuggul');
+  ekle('kadim ejderha', read<Record<string, Record<string, K>>>('data/boss-gorsel.json').kadimEjderha, 'kadim taş ejderhası');
+  return out;
+}
+
 // ───────────────────────── Dungeondex kayıtları ─────────────────────────
 export async function dexEntries(): Promise<Record<DexCat, Array<{ id: string; name: string; f: Record<string, string> }>>> {
   const x = await loadDexExtras();

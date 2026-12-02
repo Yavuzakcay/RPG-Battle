@@ -71,7 +71,7 @@ export const en: Strings = {
     anim: (n: number) => `At most ${n} animations at once`, still: 'Reduce motion or effect animation is off: no animation',
     tabs: {
       buyu: 'Spells', esya: 'Items', canavar: 'Monsters', tur: 'Species', altsoy: 'Lineages', sinif: 'Classes', altsinif: 'Subclasses', invocation: 'Invocations', metamagic: 'Metamagic', feat: 'Feats', gecmis: 'Backgrounds',
-      durum: 'Conditions', yuzey: 'Surfaces', nesne: 'Objects', alan: 'Areas', zar: 'Dice', boyut: 'Size',
+      durum: 'Conditions', yuzey: 'Surfaces', nesne: 'Objects', alan: 'Areas', zar: 'Dice', bagsiz: 'Unbound', boyut: 'Size',
     },
     size: {
       intro: 'Token scale is visual only (data/token-sizes.json). Dashed: body when the multi-hex size switch is on.',

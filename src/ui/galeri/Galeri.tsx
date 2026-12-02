@@ -24,7 +24,7 @@ interface Gorunum { raceId: string; lineageId?: string; celestialAwakening?: str
 export interface GaleriRec { kaynak: string; ref: string; durum: 'var' | 'genel' | 'yedek'; ad: string; not?: string; efekt?: string; nadirlikRengi?: string; gorunum?: Gorunum; glif?: string }
 const E = esleme as unknown as { yedekler: Record<string, { glif: string; tr: string; en: string }>;
   kategoriler: Record<string, Record<string, GaleriRec>>; ek: Record<string, Record<string, GaleriRec>> };
-export const GALERI_TABS = ['buyu', 'esya', 'canavar', 'tur', 'altsoy', 'sinif', 'altsinif', 'invocation', 'metamagic', 'feat', 'gecmis', 'durum', 'yuzey', 'nesne', 'alan', 'zar', 'boyut'] as const;
+export const GALERI_TABS = ['buyu', 'esya', 'canavar', 'tur', 'altsoy', 'sinif', 'altsinif', 'invocation', 'metamagic', 'feat', 'gecmis', 'durum', 'yuzey', 'nesne', 'alan', 'zar', 'bagsiz', 'boyut'] as const;
 export type GaleriTab = (typeof GALERI_TABS)[number];
 const BASE = import.meta.env.BASE_URL;
 const PAGE = 60;

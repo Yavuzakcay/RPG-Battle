@@ -66,7 +66,7 @@ export const TR_EXTRA = {
     anim: (n: number) => `Aynı anda en çok ${n} animasyon`, still: 'Hareketi azalt ya da efekt animasyonu kapalı: animasyon yok',
     tabs: {
       buyu: 'Büyü', esya: 'Eşya', canavar: 'Canavar', tur: 'Tür', altsoy: 'Alt soy', sinif: 'Sınıf', altsinif: 'Alt sınıf', invocation: 'Invocation', metamagic: 'Metamagic', feat: 'Feat', gecmis: 'Geçmiş',
-      durum: 'Durum', yuzey: 'Yüzey', nesne: 'Nesne', alan: 'Alan', zar: 'Zar', boyut: 'Boyut',
+      durum: 'Durum', yuzey: 'Yüzey', nesne: 'Nesne', alan: 'Alan', zar: 'Zar', bagsiz: 'Bağlanmamış', boyut: 'Boyut',
     } as Record<string, string>,
     size: {
       intro: 'Jeton ölçeği yalnız görsel (data/token-sizes.json). Kesik çizgi: çok altıgenli boyut anahtarı açıkken gövde.',

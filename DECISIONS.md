@@ -2,6 +2,20 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## IBLIS-CUGGUL-KES: 7 iblis, 7 sunak hayvanı, 32 Cuggul görseli (2026-12-03; yalnız kesim, kural/kayıt sürümü değişmedi)
+
+- `node scripts/iblis-cuggul.mjs` boss hattının çekirdeğiyle (`scripts/lib/zemin-kesim.mjs`; bu sayfalarda zemin gri, köşe modeli
+  yetti): tek figürlü `iblis-<ad>` (hodbin, haris, fettan, hasid, semiz, gazab, atalet) uzun kenar 512; `iblis-hayvan-1/2` ve
+  `cuggul-<kabile>` bağlı bileşenle, aynı sayfada aynı ölçekte 512 kare (en büyük figür kutusu = tuval; evreler arası boy farkı korunur).
+- Sunak: `sunak-aslan` (hodbin), `sunak-kuzgun` (haris), `sunak-siren` (fettan, kırmızı kuş), `sunak-yilan` (hasid, kobra),
+  `sunak-domuz` (semiz), `sunak-minotor` (gazab), `sunak-panda` (atalet). Cuggul 8 kabile (forest, ice, lava, meadow, rock, root,
+  sand, swamp) × `-1/-2/-3/-boss`. Gövdeleri bağlı olduğu için atlanan sayfa yok.
+- **Boss halesi kırpılmadı, yumuşatıldı:** gövdeye bağlı yarı saydam hale kalır, alfası < 200 dış pikseller 3×3 ortalamayla yumuşar
+  (`haleYumusak` sayısı veride).
+- Oyuna bağlı değil, stat bloğu yok: `data/iblis-cuggul-gorsel.json` (`bagli: false`, sunakta ait olduğu `iblis`). Geliştirici
+  galerisinde yeni "Bağlanmamış" sekmesi (`ek.bagsiz`, `scripts/lib/gorsel-envanter.ts` `unboundRows`; kadim taş ejderhaları da orada,
+  53 kayıt). Kontrol `harita/belgeler/iblis-cuggul-kontrol/kontrol-koyu/acik.jpg`.
+
 ## MUHUR-YUVA-DOLU: Koruyucu Ejderha Mührü 10 yuvalı ikon (2026-12-03; yalnız görünüm, kural/kayıt sürümü değişmedi)
 
 - **Kaynak** `assets-ham/esya/muhur-dolu.jpg` (depo dışı, bütün yuvalar dolu). `node scripts/muhur-yuva.mjs`: madalyon dairesi alfa

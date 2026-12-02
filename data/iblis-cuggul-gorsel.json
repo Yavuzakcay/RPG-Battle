@@ -1,0 +1,750 @@
+{
+ "_not": "IBLIS-CUGGUL-KES: yedi iblis, sunak hayvanları ve Cuggul kabileleri; node scripts/iblis-cuggul.mjs üretir (kaynak depo dışı assets-ham/iblis/, assets-ham/cuggul/), elle düzenlenmez. Yalnız kesim: stat bloğu yok, oyuna bağlı değil (`bagli: false`); geliştirici galerisinde \"Bağlanmamış\" sekmesi (npm run dd-gorsel). `sunak[].iblis`: hayvanın ait olduğu iblis. Sayfalı görseller aynı sayfada aynı ölçekte kare (`sayfaOlcek` ham px → çıktı px); `figur` karedeki figürün boyu. Cuggul `evre` 1/2/3/boss; boss halesi kırpılmadı, yarı saydam kenarı yumuşatıldı (`haleYumusak` piksel sayısı).",
+ "iblis": {
+  "iblis-hodbin": {
+   "dosya": "boss/iblis-hodbin.webp",
+   "kaynak": "iblis-hodbin.jpg",
+   "bagli": false,
+   "boyut": [
+    481,
+    512
+   ],
+   "zemin": "#494949"
+  },
+  "iblis-haris": {
+   "dosya": "boss/iblis-haris.webp",
+   "kaynak": "iblis-haris.jpg",
+   "bagli": false,
+   "boyut": [
+    419,
+    512
+   ],
+   "zemin": "#4a4a4a"
+  },
+  "iblis-fettan": {
+   "dosya": "boss/iblis-fettan.webp",
+   "kaynak": "iblis-fettan.jpg",
+   "bagli": false,
+   "boyut": [
+    432,
+    512
+   ],
+   "zemin": "#505050"
+  },
+  "iblis-hasid": {
+   "dosya": "boss/iblis-hasid.webp",
+   "kaynak": "iblis-hasid.jpg",
+   "bagli": false,
+   "boyut": [
+    479,
+    512
+   ],
+   "zemin": "#4d4c4c"
+  },
+  "iblis-semiz": {
+   "dosya": "boss/iblis-semiz.webp",
+   "kaynak": "iblis-semiz.jpg",
+   "bagli": false,
+   "boyut": [
+    489,
+    512
+   ],
+   "zemin": "#4c4c4c"
+  },
+  "iblis-gazab": {
+   "dosya": "boss/iblis-gazab.webp",
+   "kaynak": "iblis-gazab.jpg",
+   "bagli": false,
+   "boyut": [
+    507,
+    512
+   ],
+   "zemin": "#4c4b4c"
+  },
+  "iblis-atalet": {
+   "dosya": "boss/iblis-atalet.webp",
+   "kaynak": "iblis-atalet.jpg",
+   "bagli": false,
+   "boyut": [
+    512,
+    350
+   ],
+   "zemin": "#4b4b4b"
+  }
+ },
+ "sunak": {
+  "sunak-aslan": {
+   "dosya": "boss/sunak-aslan.webp",
+   "iblis": "iblis-hodbin",
+   "kaynak": "iblis-hayvan-1.jpg",
+   "hucre": 1,
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    461,
+    501
+   ],
+   "sayfaOlcek": 0.5115,
+   "zemin": "#4d4d4e"
+  },
+  "sunak-kuzgun": {
+   "dosya": "boss/sunak-kuzgun.webp",
+   "iblis": "iblis-haris",
+   "kaynak": "iblis-hayvan-1.jpg",
+   "hucre": 2,
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    434,
+    494
+   ],
+   "sayfaOlcek": 0.5115,
+   "zemin": "#4d4d4e"
+  },
+  "sunak-siren": {
+   "dosya": "boss/sunak-siren.webp",
+   "iblis": "iblis-fettan",
+   "kaynak": "iblis-hayvan-1.jpg",
+   "hucre": 3,
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    482,
+    512
+   ],
+   "sayfaOlcek": 0.5115,
+   "zemin": "#4d4d4e"
+  },
+  "sunak-yilan": {
+   "dosya": "boss/sunak-yilan.webp",
+   "iblis": "iblis-hasid",
+   "kaynak": "iblis-hayvan-1.jpg",
+   "hucre": 4,
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    446,
+    481
+   ],
+   "sayfaOlcek": 0.5115,
+   "zemin": "#4d4d4e"
+  },
+  "sunak-domuz": {
+   "dosya": "boss/sunak-domuz.webp",
+   "iblis": "iblis-semiz",
+   "kaynak": "iblis-hayvan-2.jpg",
+   "hucre": 1,
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    456,
+    422
+   ],
+   "sayfaOlcek": 0.4858,
+   "zemin": "#484848"
+  },
+  "sunak-minotor": {
+   "dosya": "boss/sunak-minotor.webp",
+   "iblis": "iblis-gazab",
+   "kaynak": "iblis-hayvan-2.jpg",
+   "hucre": 2,
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    436,
+    487
+   ],
+   "sayfaOlcek": 0.4858,
+   "zemin": "#484848"
+  },
+  "sunak-panda": {
+   "dosya": "boss/sunak-panda.webp",
+   "iblis": "iblis-atalet",
+   "kaynak": "iblis-hayvan-2.jpg",
+   "hucre": 3,
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    512,
+    456
+   ],
+   "sayfaOlcek": 0.4858,
+   "zemin": "#484848"
+  }
+ },
+ "cuggul": {
+  "cuggul-forest-1": {
+   "dosya": "boss/cuggul-forest-1.webp",
+   "kabile": "forest",
+   "evre": "1",
+   "kaynak": "cuggul-forest.jpg",
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    121,
+    273
+   ],
+   "sayfaOlcek": 0.4719,
+   "zemin": "#4b4b4b"
+  },
+  "cuggul-forest-2": {
+   "dosya": "boss/cuggul-forest-2.webp",
+   "kabile": "forest",
+   "evre": "2",
+   "kaynak": "cuggul-forest.jpg",
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    214,
+    425
+   ],
+   "sayfaOlcek": 0.4719,
+   "zemin": "#4b4b4b"
+  },
+  "cuggul-forest-3": {
+   "dosya": "boss/cuggul-forest-3.webp",
+   "kabile": "forest",
+   "evre": "3",
+   "kaynak": "cuggul-forest.jpg",
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    274,
+    497
+   ],
+   "sayfaOlcek": 0.4719,
+   "zemin": "#4b4b4b"
+  },
+  "cuggul-forest-boss": {
+   "dosya": "boss/cuggul-forest-boss.webp",
+   "kabile": "forest",
+   "evre": "boss",
+   "kaynak": "cuggul-forest.jpg",
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    512,
+    488
+   ],
+   "sayfaOlcek": 0.4719,
+   "zemin": "#4b4b4b",
+   "haleYumusak": 2444
+  },
+  "cuggul-ice-1": {
+   "dosya": "boss/cuggul-ice-1.webp",
+   "kabile": "ice",
+   "evre": "1",
+   "kaynak": "cuggul-ice.jpg",
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    169,
+    335
+   ],
+   "sayfaOlcek": 0.4947,
+   "zemin": "#4a4a4a"
+  },
+  "cuggul-ice-2": {
+   "dosya": "boss/cuggul-ice-2.webp",
+   "kabile": "ice",
+   "evre": "2",
+   "kaynak": "cuggul-ice.jpg",
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    318,
+    424
+   ],
+   "sayfaOlcek": 0.4947,
+   "zemin": "#4a4a4a"
+  },
+  "cuggul-ice-3": {
+   "dosya": "boss/cuggul-ice-3.webp",
+   "kabile": "ice",
+   "evre": "3",
+   "kaynak": "cuggul-ice.jpg",
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    321,
+    459
+   ],
+   "sayfaOlcek": 0.4947,
+   "zemin": "#4a4a4a"
+  },
+  "cuggul-ice-boss": {
+   "dosya": "boss/cuggul-ice-boss.webp",
+   "kabile": "ice",
+   "evre": "boss",
+   "kaynak": "cuggul-ice.jpg",
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    512,
+    492
+   ],
+   "sayfaOlcek": 0.4947,
+   "zemin": "#4a4a4a",
+   "haleYumusak": 1662
+  },
+  "cuggul-lava-1": {
+   "dosya": "boss/cuggul-lava-1.webp",
+   "kabile": "lava",
+   "evre": "1",
+   "kaynak": "cuggul-lava.jpg",
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    190,
+    313
+   ],
+   "sayfaOlcek": 0.5005,
+   "zemin": "#4a4a4a"
+  },
+  "cuggul-lava-2": {
+   "dosya": "boss/cuggul-lava-2.webp",
+   "kabile": "lava",
+   "evre": "2",
+   "kaynak": "cuggul-lava.jpg",
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    341,
+    466
+   ],
+   "sayfaOlcek": 0.5005,
+   "zemin": "#4a4a4a"
+  },
+  "cuggul-lava-3": {
+   "dosya": "boss/cuggul-lava-3.webp",
+   "kabile": "lava",
+   "evre": "3",
+   "kaynak": "cuggul-lava.jpg",
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    357,
+    483
+   ],
+   "sayfaOlcek": 0.5005,
+   "zemin": "#4a4a4a"
+  },
+  "cuggul-lava-boss": {
+   "dosya": "boss/cuggul-lava-boss.webp",
+   "kabile": "lava",
+   "evre": "boss",
+   "kaynak": "cuggul-lava.jpg",
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    510,
+    512
+   ],
+   "sayfaOlcek": 0.5005,
+   "zemin": "#4a4a4a",
+   "haleYumusak": 2462
+  },
+  "cuggul-meadow-1": {
+   "dosya": "boss/cuggul-meadow-1.webp",
+   "kabile": "meadow",
+   "evre": "1",
+   "kaynak": "cuggul-meadow.jpg",
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    196,
+    317
+   ],
+   "sayfaOlcek": 0.4904,
+   "zemin": "#4a4a4a"
+  },
+  "cuggul-meadow-2": {
+   "dosya": "boss/cuggul-meadow-2.webp",
+   "kabile": "meadow",
+   "evre": "2",
+   "kaynak": "cuggul-meadow.jpg",
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    358,
+    440
+   ],
+   "sayfaOlcek": 0.4904,
+   "zemin": "#4a4a4a"
+  },
+  "cuggul-meadow-3": {
+   "dosya": "boss/cuggul-meadow-3.webp",
+   "kabile": "meadow",
+   "evre": "3",
+   "kaynak": "cuggul-meadow.jpg",
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    375,
+    492
+   ],
+   "sayfaOlcek": 0.4904,
+   "zemin": "#4a4a4a"
+  },
+  "cuggul-meadow-boss": {
+   "dosya": "boss/cuggul-meadow-boss.webp",
+   "kabile": "meadow",
+   "evre": "boss",
+   "kaynak": "cuggul-meadow.jpg",
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    512,
+    482
+   ],
+   "sayfaOlcek": 0.4904,
+   "zemin": "#4a4a4a",
+   "haleYumusak": 3111
+  },
+  "cuggul-rock-1": {
+   "dosya": "boss/cuggul-rock-1.webp",
+   "kabile": "rock",
+   "evre": "1",
+   "kaynak": "cuggul-rock.jpg",
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    202,
+    288
+   ],
+   "sayfaOlcek": 0.4904,
+   "zemin": "#4a4a4a"
+  },
+  "cuggul-rock-2": {
+   "dosya": "boss/cuggul-rock-2.webp",
+   "kabile": "rock",
+   "evre": "2",
+   "kaynak": "cuggul-rock.jpg",
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    358,
+    425
+   ],
+   "sayfaOlcek": 0.4904,
+   "zemin": "#4a4a4a"
+  },
+  "cuggul-rock-3": {
+   "dosya": "boss/cuggul-rock-3.webp",
+   "kabile": "rock",
+   "evre": "3",
+   "kaynak": "cuggul-rock.jpg",
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    375,
+    457
+   ],
+   "sayfaOlcek": 0.4904,
+   "zemin": "#4a4a4a"
+  },
+  "cuggul-rock-boss": {
+   "dosya": "boss/cuggul-rock-boss.webp",
+   "kabile": "rock",
+   "evre": "boss",
+   "kaynak": "cuggul-rock.jpg",
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    512,
+    475
+   ],
+   "sayfaOlcek": 0.4904,
+   "zemin": "#4a4a4a",
+   "haleYumusak": 1563
+  },
+  "cuggul-root-1": {
+   "dosya": "boss/cuggul-root-1.webp",
+   "kabile": "root",
+   "evre": "1",
+   "kaynak": "cuggul-root.jpg",
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    149,
+    198
+   ],
+   "sayfaOlcek": 0.4527,
+   "zemin": "#49494a"
+  },
+  "cuggul-root-2": {
+   "dosya": "boss/cuggul-root-2.webp",
+   "kabile": "root",
+   "evre": "2",
+   "kaynak": "cuggul-root.jpg",
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    374,
+    388
+   ],
+   "sayfaOlcek": 0.4527,
+   "zemin": "#49494a"
+  },
+  "cuggul-root-3": {
+   "dosya": "boss/cuggul-root-3.webp",
+   "kabile": "root",
+   "evre": "3",
+   "kaynak": "cuggul-root.jpg",
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    418,
+    477
+   ],
+   "sayfaOlcek": 0.4527,
+   "zemin": "#49494a"
+  },
+  "cuggul-root-boss": {
+   "dosya": "boss/cuggul-root-boss.webp",
+   "kabile": "root",
+   "evre": "boss",
+   "kaynak": "cuggul-root.jpg",
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    465,
+    512
+   ],
+   "sayfaOlcek": 0.4527,
+   "zemin": "#49494a",
+   "haleYumusak": 2404
+  },
+  "cuggul-sand-1": {
+   "dosya": "boss/cuggul-sand-1.webp",
+   "kabile": "sand",
+   "evre": "1",
+   "kaynak": "cuggul-sand.jpg",
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    201,
+    294
+   ],
+   "sayfaOlcek": 0.4923,
+   "zemin": "#4a4a4a"
+  },
+  "cuggul-sand-2": {
+   "dosya": "boss/cuggul-sand-2.webp",
+   "kabile": "sand",
+   "evre": "2",
+   "kaynak": "cuggul-sand.jpg",
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    343,
+    431
+   ],
+   "sayfaOlcek": 0.4923,
+   "zemin": "#4a4a4a"
+  },
+  "cuggul-sand-3": {
+   "dosya": "boss/cuggul-sand-3.webp",
+   "kabile": "sand",
+   "evre": "3",
+   "kaynak": "cuggul-sand.jpg",
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    358,
+    477
+   ],
+   "sayfaOlcek": 0.4923,
+   "zemin": "#4a4a4a"
+  },
+  "cuggul-sand-boss": {
+   "dosya": "boss/cuggul-sand-boss.webp",
+   "kabile": "sand",
+   "evre": "boss",
+   "kaynak": "cuggul-sand.jpg",
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    512,
+    484
+   ],
+   "sayfaOlcek": 0.4923,
+   "zemin": "#4a4a4a",
+   "haleYumusak": 2833
+  },
+  "cuggul-swamp-1": {
+   "dosya": "boss/cuggul-swamp-1.webp",
+   "kabile": "swamp",
+   "evre": "1",
+   "kaynak": "cuggul-swamp.jpg",
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    173,
+    315
+   ],
+   "sayfaOlcek": 0.4909,
+   "zemin": "#4c4c4c"
+  },
+  "cuggul-swamp-2": {
+   "dosya": "boss/cuggul-swamp-2.webp",
+   "kabile": "swamp",
+   "evre": "2",
+   "kaynak": "cuggul-swamp.jpg",
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    306,
+    450
+   ],
+   "sayfaOlcek": 0.4909,
+   "zemin": "#4c4c4c"
+  },
+  "cuggul-swamp-3": {
+   "dosya": "boss/cuggul-swamp-3.webp",
+   "kabile": "swamp",
+   "evre": "3",
+   "kaynak": "cuggul-swamp.jpg",
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    358,
+    496
+   ],
+   "sayfaOlcek": 0.4909,
+   "zemin": "#4c4c4c"
+  },
+  "cuggul-swamp-boss": {
+   "dosya": "boss/cuggul-swamp-boss.webp",
+   "kabile": "swamp",
+   "evre": "boss",
+   "kaynak": "cuggul-swamp.jpg",
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    512,
+    492
+   ],
+   "sayfaOlcek": 0.4909,
+   "zemin": "#4c4c4c",
+   "haleYumusak": 2960
+  }
+ }
+}
