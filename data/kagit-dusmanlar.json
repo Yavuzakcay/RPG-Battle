@@ -9,7 +9,7 @@
           15,
           14,
           14,
-          13,
+          14,
           8
         ],
         "classSkills": [
@@ -50,7 +50,7 @@
         ],
         "baseScores": {
           "str": 8,
-          "dex": 13,
+          "dex": 14,
           "con": 15,
           "int": 14,
           "wis": 14,
@@ -269,7 +269,7 @@
           "lr": 3,
           "faz2": {
             "esik": 0.5,
-            "geciciCan": "6d10",
+            "geciciCan": "30d10",
             "efsaneviEk": 1,
             "not": {
               "tr": "Çatlayan Mühür: kâbus perdesi yırtılır",
@@ -281,7 +281,7 @@
               "tr": "Zihin Bükücü",
               "en": "Mindbender"
             },
-            "dc": 16,
+            "dc": 18,
             "yetenek": "wis",
             "tavan": 12,
             "bos": {
@@ -290,6 +290,9 @@
                 "dc": 14,
                 "esya": "robe-of-the-blindspot"
               }
+            },
+            "acilis": {
+              "eylem": "bonus"
             }
           },
           "gorsel": "mora",
@@ -306,7 +309,16 @@
             "esyaOnceligi": [
               "abandoned-phylactery-pendulum",
               "robe-of-the-blindspot"
-            ]
+            ],
+            "buyuOnceligi": {
+              "buyuler": [
+                "Forcecage",
+                "Dominate Person",
+                "Hypnotic Pattern",
+                "Mass Suggestion"
+              ],
+              "turEnCok": 2
+            }
           }
         }
       }

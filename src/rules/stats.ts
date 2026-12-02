@@ -4,6 +4,7 @@
  */
 import { socketImpl } from './socketHook';
 import { SHIELD, armor as armorList, getClass, getRace, items as itemList, spellSlots } from '../data';
+import type { Item } from '../data/types';
 import { ABILITIES, abilityModifier, proficiencyBonus, type Ability } from './abilities';
 import { isSkill, SKILLS, skillTable, type Skill } from './skills';
 import { classKit, gainedFeatures, optionTraining, packTraining, speedBonus, type ClassKit } from './classFeatures';
@@ -195,6 +196,22 @@ export const MAX_ATTUNED = 3;
  * oluşturucuda sorun sayılır, eski kayıtta etkisiz kalır).
  */
 export function activeItemNames(sheet: Pick<CharacterSheet, 'itemNames'> & Partial<Pick<CharacterSheet, 'yuvalar' | 'armorName' | 'shield'>>): string[] {
+  const names = attunedItemNames(sheet);
+  // Görev MORA-CUBBE-VE-DENGE: giyme şartı (`Item.requires`) çıplak puana bakar (`bareScores`); karşılanmayan eşya etkisiz
+  // (4. uyumlu eşya gibi). Puanı olmayan kısmi kayıtta (yalnız eşya listesi) şart denetlenemez, eşya etkin sayılır.
+  if (!('baseScores' in sheet) || !names.some((n) => itemList.find((i) => i.name === n)?.requires)) return names;
+  const sc = bareScores(sheet as CharacterSheet);
+  return names.filter((n) => requirementMet(itemList.find((i) => i.name === n), sc));
+}
+
+/** Görev MORA-CUBBE-VE-DENGE: eşyanın giyme şartı bu puanlarla karşılanıyor mu (şartsız eşya hep). */
+export function requirementMet(it: Pick<Item, 'requires'> | undefined, scores: Scores): boolean {
+  const r = it?.requires;
+  return !r || (scores[r.ability] ?? 0) >= r.min;
+}
+
+/** Uyum sınırı ve yuva kuralıyla taşınan eşyalar (giyme şartı denetlenmeden; `activeItemNames` şartı ekler). */
+function attunedItemNames(sheet: Pick<CharacterSheet, 'itemNames'> & Partial<Pick<CharacterSheet, 'yuvalar' | 'armorName' | 'shield'>>): string[] {
   let attuned = 0;
   const base = sheet.itemNames.filter((n) => {
     const it = itemList.find((i) => i.name === n);
@@ -223,8 +240,12 @@ function checkBackgroundBonuses(bonuses: Partial<Scores>): void {
   }
 }
 
-/** Geçmiş bonusları ve itemler uygulandıktan sonraki nihai skorlar. */
-export function finalScores(sheet: CharacterSheet): Scores {
+/**
+ * Görev MORA-CUBBE-VE-DENGE (kullanıcı kararı): çıplak (kalıcı) puanlar: temel puan + geçmiş bonusu + alt soy artışı + seviye yuvası
+ * artışları (ASI, feat) + sınıf özelliğinin kalıcı artışı (Primal Champion, Body and Mind). Eşyadan ("en az X"), büyüden ve süren
+ * etkiden gelen artış yok. Eşyanın giyme şartı (`Item.requires`) buna bakar.
+ */
+export function bareScores(sheet: CharacterSheet): Scores {
   const bonuses = bonusesOf(sheet);
   checkBackgroundBonuses(bonuses);
   const base = {} as Scores;
@@ -237,7 +258,13 @@ export function finalScores(sheet: CharacterSheet): Scores {
   // Görev MC2: çoklu sınıfta her sınıfın kendi seviyesiyle.
   const scoreBonus = isMultiSheet(sheet) ? mcImpl().scoreBonus(sheet) : classKit(sheet.classId, sheet.level, sheet.subclassId).scoreBonus;
   for (const b of scoreBonus) for (const a of b.abilities) s[a] = Math.max(s[a], Math.min(b.max, s[a] + b.value));
-  // "Skoru en az X yap" etkisi olan itemler (sınır 20'yi aşabilir).
+  return s;
+}
+
+/** Geçmiş bonusları ve itemler uygulandıktan sonraki nihai skorlar. */
+export function finalScores(sheet: CharacterSheet): Scores {
+  const s = bareScores(sheet);
+  // "Skoru en az X yap" etkisi olan itemler (sınır 20'yi aşabilir); şartlı eşya yalnız çıplak puan şartı tutuyorsa (`activeItemNames`).
   for (const name of activeItemNames(sheet)) {
     const set = findItem(name).effects.setAbility;
     if (!set) continue;

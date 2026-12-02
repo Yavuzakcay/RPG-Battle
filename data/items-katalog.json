@@ -9561,7 +9561,9 @@
    "weight": 5.0,
    "effects": {},
    "bonus": {
-    "weapon": 3
+    "weapon": 3,
+    "spellAttack": 3,
+    "spellDc": 2
    },
    "onHit": {
     "dice": "2d6",
@@ -9588,8 +9590,8 @@
      {
       "ad": "Büyü odağı",
       "metin": "Büyücü, Sorcerer ve Warlock büyülerinin tamamı için ortak odak sayılır. Büyü saldırı zarlarına +3, büyü kurtarma zarı DC'sine +2 bonus verir (hedef Frightened, Charmed veya Unconscious ise DC +3 olur).",
-      "durum": "planli",
-      "not": "büyü saldırısına +3 ile DC'ye +2 ayrı değer; motorda tek büyü bonusu (bonus.spell) var; Frightened/Charmed/Unconscious hedefe DC +3 koşulu yok"
+      "durum": "kismi",
+      "not": "MORA-CUBBE-VE-DENGE (kural sürümü 118): büyü saldırısı +3, DC +2 ayrı bonus (`bonus.spellAttack`, `bonus.spellDc`; çoklu sınıfta her sınıfın değerine). Frightened/Charmed/Unconscious hedefe DC +3 koşulu yok."
      },
      {
       "ad": "Silah",
@@ -9789,7 +9791,12 @@
    "text": "Karanlık Elf gölge ipeğinden dokunmuş, yakasında Kara Malek'in rünü ve Hex'in kırık kılıç tokasını taşıyan cübbe: düşmanın algısını bükerek saldırıları saptırır ve büyücüyü neredeyse dokunulmaz kılar.",
    "weight": 4.0,
    "effects": {
-    "unarmoredBase": 15
+    "unarmoredBase": 12,
+    "acBonus": 2
+   },
+   "requires": {
+    "ability": "wis",
+    "min": 16
    },
    "passive": {
     "resist": [
@@ -9798,7 +9805,9 @@
     "immune": [
      "Charmed",
      "Frightened"
-    ]
+    ],
+   "attackedDisFromFt": 30,
+   "attackedDisFromFtFrightened": 15
    },
    "katalog": {
     "ref": "BOSS#2",
@@ -9806,17 +9815,17 @@
     "nadirlik": "efsanevi",
     "tur": "zirh",
     "yuva": "zırhsız",
-    "uyumKosulu": "Büyücü, Sorcerer, Warlock",
+    "uyumKosulu": "Büyücü, Sorcerer, Warlock; WIS 16 gerekir",
     "fiyatGp": null,
     "taban": "Zırhsız",
-    "bonus": "AC: 15 + DEX",
+    "bonus": "AC: 12 + DEX, +2 AC (WIS 16 gerekir)",
     "ozet": "Karanlık Elf gölge ipeğinden dokunmuş, yakasında Kara Malek'in rünü ve Hex'in kırık kılıç tokasını taşıyan cübbe: düşmanın algısını bükerek saldırıları saptırır ve büyücüyü neredeyse dokunulmaz kılar.",
     "ozellikler": [
      {
       "ad": "Cübbe",
-      "metin": "Zırh yeterliliği gerektirmeden temel AC 15 + DEX sağlar.",
+      "metin": "Zırh yeterliliği gerektirmeden temel AC 12 + DEX sağlar ve AC'ye +2 ekler. Giymek için WIS 16 gerekir.",
       "durum": "calisir",
-      "not": "zırhsız taban AC 15 + DEX (Mage Armor gibi taban; Unarmored Defense'le toplanmaz, yüksek olan geçerli; kalkan eklenir)"
+      "not": "zırhsız taban AC 12 + DEX (Mage Armor gibi taban; Unarmored Defense'le toplanmaz, yüksek olan geçerli; kalkan eklenir) + 2 AC; WIS 16 altında cübbenin hiçbir etkisi yok (MORA-CUBBE-VE-DENGE)"
      },
      {
       "ad": "Zihin Kalkanı",
@@ -9833,8 +9842,8 @@
      {
       "ad": "Algıdan Silinme",
       "metin": "Senden 30 ft veya daha uzaktaki düşmanların tüm saldırı zarları Dezavantajlıdır (hedef Frightened ise bu mesafe 15 ft'e daralır).",
-      "durum": "planli",
-      "not": "yeni kanca ya da paket ilkeli gerekir (KATALOG-2)"
+      "durum": "calisir",
+      "not": "MORA-CUBBE-VE-DENGE (kural sürümü 118): pasif `attackedDisFromFt` 30 / `attackedDisFromFtFrightened` 15 (saldıran Frightened ise); uzaklık yatay gövde aralığı × 5 ft. ⚠ Kozmik Alev kilidi yok."
      },
      {
       "ad": "Gölge Kayması (2/UD, Tepki)",
@@ -9856,7 +9865,7 @@
      }
     ],
     "riskler": "Silik Varlık: Dost olmayan NPC'lerle Persuasion kontrollerinde Dezavantaj (Stealth ve Intimidation için Avantaj) verir. Kozmik Alev Çatlağı: Ateş ve ışıltı hasarını birlikte içeren kozmik bir etki (Anka alevi) altında o turun sonuna dek Algıdan Silinme ile Zihin Perdesi kapanır ve +3 Konsantrasyon bonusu işlemez.",
-    "kimlerKullanamaz": "Büyücü, Sorcerer veya Warlock sınıfına sahip olmayan karakterler uyum yapamaz; zırhla birlikte giyilemez."
+    "kimlerKullanamaz": "Büyücü, Sorcerer veya Warlock sınıfına sahip olmayan karakterler uyum yapamaz; zırhla birlikte giyilemez. WIS puanı 16'nın altında olan cübbeyi giyemez (etkisi uygulanmaz)."
    },
    "paket": {
     "s113": {

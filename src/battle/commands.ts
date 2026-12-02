@@ -106,7 +106,7 @@ import { blessingEvents, executeEldritchSmite } from './warlock';
 import { superiorInspirationEvents } from './bard';
 import { evergreenEvents, executeWildResurgence, executeWildShape, shapeCleanup } from './druid';
 import { executePossessionLeave, executeSetupWard, hallowSyncEvents, possessionCleanup, possessionCommandProblem, setupWardOf, wardTeleportEvents } from './possession';
-import { executeMindJump, executeMindReturn, zihinCleanup, zihinCommandProblem, zihinGate } from './zihinAtlama';
+import { executeMindJump, executeMindReturn, mindOpeningEvents, zihinCleanup, zihinCommandProblem, zihinGate } from './zihinAtlama';
 import { zihinHitReset } from './zihinCore';
 import { poolCreateEvents, poolSyncEvents } from './hpPool';
 import { executeSetupSummon, executeSummonMove, summonCleanup } from './summons';
@@ -472,6 +472,8 @@ function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, r
     meta.push(...protectorsGiftEvents(begun.state));
     // Kuyruk K48: Moral 0 ile giren Bunalmış (ilk tur).
     meta.push(...moraleStartEvents(begun.state));
+    // Görev MORA-CUBBE-VE-DENGE (117+): zihin atlayanın açılış hamlesi (ilk turdan önce; bonus eylem).
+    meta.push(...mindOpeningEvents(begun.state, rng));
     const started = meta.length > 0 ? { ok: true as const, state: applyEvents(begun.state, meta), events: [...begun.events, ...meta] } : begun;
     // Sıra bir masumla (ya da uyuyan/habersiz grup üyesiyle, Görev S4) başlıyorsa turu hemen atlanır.
     const first = started.state.combatants[currentActorId(started.state)];

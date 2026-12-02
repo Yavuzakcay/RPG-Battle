@@ -154,6 +154,10 @@ export function esyaProspektus(id: string, L: ProStrings, lang: Lang): ProSectio
     S.etken.push(...row(L.l.rarity, L.katNadirlik[k.nadirlik] ?? k.nadirlik));
     if (it.attunement) S.etken.push(...row(L.l.attune, k.uyumKosulu ? `${L.v.attune} (${k.uyumKosulu})` : L.v.attune, !!k.uyumKosulu));
     S.etken.push(...row(L.l.bonus, k.bonus, T));
+    // Görev MORA-CUBBE-VE-DENGE: verideki AC ve giyme şartı iki dilde (PDF metni yukarıda yalnız Türkçe).
+    if (it.effects.unarmoredBase) S.etken.push(...row(L.l.ac, L.v.unarmoredBase(it.effects.unarmoredBase)));
+    if (it.effects.acBonus) S.etken.push(...row(L.l.ac, L.v.armor(it.effects.acBonus)));
+    if (it.requires) S.kimler.push(...row(L.l.requires, L.v.requires((L.ab[it.requires.ability] ?? it.requires.ability).toUpperCase(), it.requires.min)));
     S.etken.push(...row(L.l.damage, k.hasar, T));
     S.etken.push(...row(L.l.range, k.menzil, T));
     if (k.silahOzellikleri?.length) S.etken.push(...row(L.l.props, k.silahOzellikleri.join(', ')));
@@ -175,6 +179,7 @@ export function esyaProspektus(id: string, L: ProStrings, lang: Lang): ProSectio
     S.ne.push(...par(k.ne));
     S.nasil.push(...par(k.nasil));
     if (it.attunement) S.nasil.push(...row(L.l.attune, L.v.attune));
+    if (it.requires) S.kimler.push(...row(L.l.requires, L.v.requires((L.ab[it.requires.ability] ?? it.requires.ability).toUpperCase(), it.requires.min)));
     const u = it.use;
     if (u) {
       const act = L.action[(u as { action?: string }).action ?? 'action'] ?? '';

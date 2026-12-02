@@ -23,7 +23,7 @@ import { characterIssues, type SavedCharacter } from '../rules/builder';
 import { seededRng } from '../rules/dice';
 import { classesOf } from '../rules/mcHook';
 import { socketedStones } from '../rules/sockets';
-import type { CharacterSheet } from '../rules/stats';
+import { activeItemNames, bareScores, finalScores, type CharacterSheet } from '../rules/stats';
 import { findSubclass } from '../rules/subclasses';
 import { partyAt } from '../sim/balance';
 import { dispatch, GM_CONTEXT, type Session } from '../ui/session';
@@ -71,6 +71,27 @@ describe('boss kâğıtları: veri', () => {
       }
     });
   }
+
+  it('MORA-CUBBE-VE-DENGE: kâğıtların şartlı eşyaları şartı karşılar (etkin); cübbeli zihin atlayan DEX 14, AC 16 (12 + 2 + 2), WIS 16', () => {
+    for (const [id, k] of BOSSLAR) {
+      const gated = k.sheet.itemNames.filter((n) => items.find((i) => i.name === n)?.requires);
+      for (const n of gated) expect(activeItemNames(k.sheet), `${id}: ${n}`).toContain(n);
+    }
+    // Zihin atlayan ve kaçınması cübbeye bağlı kâğıt veriden (kodda/testte ad yok).
+    const [id, k] = BOSSLAR.find(([, x]) => x.sheet.bossProfili?.zihinAtlama?.bos?.kacinma?.esya)!;
+    const robe = items.find((i) => i.id === k.sheet.bossProfili!.zihinAtlama!.bos!.kacinma!.esya)!;
+    expect(robe.effects).toMatchObject({ unarmoredBase: 12, acBonus: 2 });
+    expect(robe.requires).toEqual({ ability: 'wis', min: 16 });
+    const sc = finalScores(k.sheet);
+    expect(sc.dex, id).toBe(14);
+    // Giyme şartı çıplak puana bakar (eşya artışı hariç): WIS 14 + 12. seviye ASI +2 = 16.
+    expect(bareScores(k.sheet).wis, id).toBe(16);
+    expect(activeItemNames(k.sheet), id).toContain(robe.name);
+    expect(combatantFromSheet(k.sheet, { id: 'b', ownerId: '', side: 'enemies' }).ac, id).toBe(16);
+    // Oluşturucu kaydındaki zar dizisi puanlarla aynı küme.
+    const roll = (KAYITLAR.find(([x]) => x === id)![1].olusturucu?.rolled ?? []).slice().sort((a, b) => a - b);
+    expect(roll).toEqual(Object.values(k.sheet.baseScores).slice().sort((a, b) => a - b));
+  });
 
   it('yuvalı kâğıtta taşların bağışıklıkları ve kademe AC eki savaşta işler', () => {
     for (const [id, k] of BOSSLAR.filter(([, x]) => Object.keys(x.sheet.yuvalar ?? {}).length)) {

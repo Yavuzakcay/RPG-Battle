@@ -14,7 +14,7 @@ import { ABILITIES, type Ability } from './abilities';
 import { rollDice, rollTag, type Rng } from './dice';
 import { SKILL_IDS, SKILLS, type Skill } from './skills';
 import { backgroundById, backgroundOf, backgroundSkills, bonusesOf, magicInitiateProblems, otherSkillMax, speciesSkillChoice } from './backgrounds';
-import { MAX_ATTUNED, classSkillProblem, deriveStats, finalScores, spellSlotsFor, type CharacterSheet, type Scores } from './stats';
+import { MAX_ATTUNED, bareScores, classSkillProblem, deriveStats, finalScores, requirementMet, spellSlotsFor, type CharacterSheet, type Scores } from './stats';
 import { advancementProblems, featEffects, sheetFeatCtx, sheetFeats } from './advancement';
 import { classesOf, isMultiSheet as isMulticlass, mcImpl } from './mcHook';
 import { classKit, defaultSubclass, gainedFeatures, optionTraining, subclassLevel, subclassesOf, tableValue } from './classFeatures';
@@ -416,6 +416,14 @@ export function characterIssues(c0: SavedCharacter, opts: { carryRule?: CarryRul
   // Görev K4: SRD "Attunement": en çok 3 uyumlu eşya (fazlasının etkisi savaşta uygulanmaz).
   const attuned = s.itemNames.filter((n) => items.find((i) => i.name === n)?.attunement).length;
   if (attuned > MAX_ATTUNED) push(I().attuneMax(MAX_ATTUNED, attuned));
+  // Görev MORA-CUBBE-VE-DENGE: eşyanın giyme şartı (`Item.requires`) çıplak puana bakar (eşya/büyü/süren etki artışı hariç);
+  // karşılanmazsa eşya savaşta etkisiz.
+  const gated = s.itemNames.map((n) => items.find((i) => i.name === n)).filter((i) => i?.requires);
+  if (gated.length) {
+    let sc: Scores | null = null;
+    try { sc = bareScores(s); } catch { sc = null; }
+    if (sc) for (const it of gated) if (!requirementMet(it, sc)) push(I().itemRequires(it!.name, it!.requires!.ability.toUpperCase(), it!.requires!.min, sc[it!.requires!.ability]));
+  }
   // Görev K5: SRD taşıma sınırı (yalnızca oluşturucu sorar; kayıtlı karakter listede ve savaşta engellenmez).
   if (opts.carryRule === 'srd') {
     const load = carryLoad(s, 'srd');

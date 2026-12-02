@@ -125,6 +125,104 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   çalıştırılmadı (kullanıcı kararı: gün sonu tam test turu).
 - **Ön iş:** `decisions-artik` stash'i yalnız MORA-GUC-ADI kaydının sırasını değiştiriyordu (kayıt güncel dosyada var); bir şey
   eklenmedi, stash silindi.
+## SAKATLIK-KAPANIS: iki onay ve simge envanteri (2026-11-30; kod davranışı değişmedi, kural ve kayıt sürümü bu görevde artmadı)
+
+- **Kampta Pact Magic eşitliği (onaylandı 2026-11-30):** SAKATLIK-S4'teki öneri kesinleşti: ortak Spellcasting yuvası ile ayrı Pact
+  yuvası büyüye eşit seviyedeyse Pact harcanır (kısa dinlenmede döner), daha düşük uygun yuva varsa o. Kod S4'teki gibi
+  (`seruven.ts` `campSlot`, yalnız yorum), test `src/journey/sakatlikS4.test.ts`.
+- **Liman tapınağı (onaylandı 2026-11-30):** Liman'da tapınak var (`data/yerlesim.json` `hub.tapinak`); şifa binası ve "Tapınak: dinlen"
+  satırı yalnız tapınaklı yerleşimde. Kod S4'teki gibi.
+- **Sürüm:** artırılmadı. Kural sürümü savaş kuralı değişince, kayıt sürümü olay biçimi değişince artar; ikisi de değişmedi (onaylar S4'te
+  uygulanmış davranışı kesinleştiriyor, kamp ve Serüven hizmeti savaş durumuna girmiyor).
+- **Simge cilası:** yalnız envanter ve şartname (`harita/belgeler/SAKATLIK.md` §14): 10 tür, türe özgü simge hiçbir yüzeyde yok; jetonda
+  ve etki satırında ortak yer tutucu ✦, durum veren kademelerde durumun ortak ikonu (Deafened, Poisoned; Blinded yalnız durum efekti),
+  kart/kamp/Tapınak/seçiciler yalnız metin, karakter kâğıdında sakatlık yok. Şartname: 11 simge (10 tür + genel), 4×3 ızgara 2048×1536,
+  hücre 512 px, macenta #FF00FF zemin, çıktı 128 + 48 px webp; kademe CSS ile. Yolda görülen üç gösterim kusuru (rozet süresi ≈999999 tur
+  ve boş kaynak, EN'de Türkçe etki adı, `harmful` eksik) belgeye yazıldı, düzeltilmedi.
+- Doğrulama: kullanıcı kararıyla `check:harita` ve `check:ses` çalıştırılmadı.
+## MORA-CUBBE-VE-DENGE 3) Eşliksiz Mora dengesi (2026-11-30; kural sürümü 118, kayıt sürümü 32 aynı) — bulutta `icerik/` olmadan ölçüldü
+
+- **⚠ Ölçüm sınırı:** bulutta yerel `icerik/` yok; Mora'nın paket alt sınıfları (`aldatma-ogretisi`, `ceren-urperten`, `hortlak`) ve bütün
+  özellikleri sayılmadı. Değerler yerel ölçüme kadar geçicidir (DENGE.md "MORA-CUBBE-VE-DENGE 3", MORA-TAM-GUC.md).
+- **(a) yalnız YZ kararı:** (1) boss profilinde yeni alan `yz.buyuOnceligi { buyuler, turEnCok? }` (genel; Mora: Forcecage, Dominate Person,
+  Hypnotic Pattern, Mass Suggestion, ilk 2 tur): her görülen düşmana aday (`ai.ts` `bossSpellCands`), aday kesiminden önce öne alınır
+  (`bossFirst`, `bossYz113.buyuAday` 12) ve düşmanlarda beklenen etkiyle değer alır (`bossYz113.buyuOncelik` 80; `evaluate.ts` `bossYzParts`).
+  Önce Mora 1. turda 9. seviye yuvayı Phantasmal Killer'a harcıyordu; Hypnotic Pattern ve Mass Suggestion aday bile değildi, Dominate
+  Person yalnız başarı olasılığı ≈ 0 olan hedefe öneriliyordu. (2) `zincirBitinceDon`: açık ve kapalı ölçüldü; kapalı Mora için daha zor
+  (boss-hedef 16: %88, açık %96) → `false`. Efsanevi eylem ve tepkiler zaten kullanılıyor (savaş başına ~7–9 efsanevi, ~1 Shield,
+  0,4–0,8 Counterspell; ölçüm tablosunda). Öncelikli büyü YZ'si eski sürüm Mora altınları değişmesin diye 118'e bağlı.
+- **(b) kâğıttaki eşya güçleri (kural sürümü 118, `moraDengeSurum.ts`):** `Item.bonus.spellAttack` / `spellDc` (ayrı büyü saldırısı ve DC
+  bonusu; `combatantFromSheet`, çoklu sınıfın sınıf başına değerleri dahil): Filakteri Sarkacı +3 / +2 (PDF). Süren etkide
+  `attackedDisFromFt` / `attackedDisFromFtFrightened`: Kör Nokta Cübbesi "Algıdan Silinme" 30 ft ve ötesinden saldırıya dezavantaj
+  (saldıran Frightened ise 15 ft; `divine.ts` `wardSources`, yatay gövde aralığı × 5 ft). Sarkacın koşullu DC +3'ü yok (kısmi).
+- **(c) PDF'ten sapma, geçici:** zincir WIS DC 16 → 18 (kullanıcı daha önce DC 16'yı yeterli bulmuştu; yerel ölçüme kadar).
+- **(d) PDF'ten sapma, geçici:** Faz 2 geçici can 6d10 → 30d10 (kullanıcı kararı; bulutta %20'ye tam oturtulmadı, yerelde Mora daha
+  güçlü). Efsanevi hak 3 → 4 denendi, etkisiz (hak tavanına ulaşılmıyor), değişmedi. HP için genel `bossProfili.canEk` (118+) eklendi,
+  kullanılmıyor.
+- **Sonuç (16. seviye, Çöl + Mağara, 100 tohum):** boss-hedef partisi %28 (Çöl %30, Mağara %25), standart parti %16; 15: %19 / %13;
+  17: %62 / %30. Taban (açılış + yeni cübbe) %96 / %94'tü.
+- **Eski sürüm altınları:** Mora'nın 112, 113 ve 114 imzaları bugünkü ağaçtan yeniden üretildi (kâğıt eski ağaçların tanımadığı alanlar
+  taşıyor). Kanıt: bugünkü kod, değişiklik öncesi veriyle (11df9357) dört eski altını (112, 113 × 2, 114) aynen veriyor; fark yalnız veri.
+  ⚠ Açık bulgu: 112'de okunmayan bir profil alanının içeriği (ör. `buyuOnceligi` listesine olmayan bir büyü adı yazmak) bile 112
+  imzasını değiştiriyor; imza kâğıdın JSON içeriğine bir yoldan bağlı (önbellek/sıralama anahtarı olabilir). Bu görevde kaynağı bulunmadı;
+  ayrı inceleme önerilir.
+- **Doğrulama:** typecheck; ilgili testler 57 dosya, 562 geçti, 2 düştü: `src/rules/carry.test.ts` "her silah, zırh ve eşyada ağırlık"
+  (Gem Dragon Egg kaydında ağırlık yok) ve `src/rules/subclass.test.ts` "simülasyon partilerinde 3+ seviyede alt sınıf seçili" (`mc-karma`
+  partisinin çoklu sınıflı üyesi Kaya'nın 3. seviye verisi `levels.3` yok); ikisi `origin/birlesik`'te de düşüyor, bu görevle ilgisiz.
+  Regresyonlar: Tarvok/Hex 117 ve 118 = 114 altını, Çöl/Kale/Mağara/Orman (3 tohum) 118 = 117 = 116. Build: ana parça 474,03 kB / 500.
+  check:harita ve check:ses çalıştırılmadı (kullanıcı kararı: gün sonu tam test turu). Ölçüm süreçlerinin hepsi bitti; kesilen (a)
+  satırları aynı kodla yeniden üretildi.
+- **Ölçüm araçları (yalnız sim):** `src/sim/zihinOlcum.ts` `--parti`, `--senaryo`, `--tablo`, `--json`, `--zincir-don`; `src/sim/moraTamGuc.ts`
+  (tam güç dökümü, MORA-TAM-GUC.md); `balance.ts` `lastSetupEvents`.
+
+## MORA-CUBBE-VE-DENGE 2) Açılış hamlesi: savaş başında bonus eylemle zihin atlama (2026-11-30; kural sürümü 117, kayıt sürümü 32)
+
+- **Kural (veride, kodda ad yok):** boss profilinde `zihinAtlama.acilis: { eylem: "bonus" }` (Mora kâğıdında açık). Savaş başlar başlamaz,
+  ilk turdan önce (`start_battle` sonu; `zihinAtlama.ts` `mindOpeningEvents`) zihin atlayan inisiyatif sırasında ilk oynayacak uygun düşmana
+  normal zincir save'ini yaptırır (WIS, profildeki DC). Uygunluk atlama kuralıyla aynı (`mindTargetProblem`: ölü/0 HP/haritada değil,
+  bağışık, PfEG, ele geçirilmiş, başka zihinde); menzil/görüş şartı atlamada yok, açılışta da yok. Uygun değilse sıradaki; kimse uygun
+  değilse hamle olmaz. Bonus eylemi kullanamayan (Incapacitated, 0 HP, haritada değil, zaten konakta) açılış yapmaz.
+- **Sonuç:** save tutarsa zihin bedeninde kalır; tutmazsa zihin o bedende başlar (konak bossun tarafına geçer, kendi sırası bossu yönetenle
+  oynanır; zincir ve boş beden kuralları aynen). Açılış zincir sayacına ve tur tavanına girmez, pencere açmaz: bossun kendi turunda zincir
+  sıfırdan başlar, konağın penceresi bossun tur başında (`mind_window`) açılır.
+- **Bonus eylem:** 1. turdaki bonus eylem harcanır. Sıra o an bosstaysa ekonomiye hemen yazılır; değilse işaret `zihin.acilisBonus` (tur
+  numarası) bossun 1. turunun başında bonus eylemi harcanmış yapar ve silinir (`reduce.ts` `turn_ended`). Boss kendi turunu ayrıca oynar.
+- **Olay ve kayıt:** `mind_jump` `acilis: true` (+ önceki `save_resolved`); zar save atanın (`rollTag` `by: hedef`): fiziksel zar kipinde
+  oyuncudan istenir, girilen zarla adım yeniden çalışır (test). Günlükte "Açılış · Zihin Bükücü (bonus eylem): …" / "Opening · Mindbender
+  (bonus action): …". Replay aynı durum. Kural sürümü 117 (`zihinSurum.ts` `ZIHIN_ACILIS_VERSION`; 116 ve altında alan okunmaz), kayıt
+  sürümü 32 (31 yüklenir: alan yok).
+- **Testler:** `zihinAtlama.test.ts` (şema; save tutmaz/tutar; boss sırada sonra: hedef ilk parti üyesi, bonus eylem bossun turunda düşer;
+  uygun hedef yok → sıradaki, kimse yok → hamle yok; 116'da yok; fiziksel zar; gerçek kurulumda start_battle olayları, TR/EN günlük,
+  replay). Regresyon `zihinAtlamaRegresyon.test.ts`: açılışsız kâğıt bosslar (Tarvok, Hex) 117 = 114 altını; Çöl/Kale/Mağara/Orman
+  (3 tohum) 117 = 116.
+- **Doğrulama:** typecheck; `zihinAtlama` (26), `zihinAtlamaRegresyon`, `entegrasyon112Regresyon` (güncel sürüm = en büyük sürüm sabiti),
+  `bossProfil`, `bossKarakter`, `bossEsya113`, `logEntries`, `battleSave`, `k59uyum`: 8 dosya geçti. Build: ana parça 474,05 kB / 500.
+  check:harita ve check:ses çalıştırılmadı (kullanıcı kararı).
+
+## MORA-CUBBE-VE-DENGE 1) CUBBE-KAYIT: Kör Nokta Cübbesi PDF değerleri ve eşya giyme şartı (2026-11-30; kural sürümü 116 ve kayıt sürümü 31 aynı)
+
+- **Cübbe (`data/items-katalog.json` `robe-of-the-blindspot`):** `unarmoredBase` 15 → 12, `acBonus: 2` (PDF: AC 12 + DEX, +2 AC). Mora'nın
+  DEX'i PDF'teki 14'e döndü (kâğıt `baseScores.dex` ve oluşturucu kaydındaki zar 13 → 14): AC 12 + 2 + 2 = **16** (önce 15 + 1 = 16;
+  savunma aynı, DEX save ve inisiyatif +1). Boş beden kaçınması DEX DC 14 aynı.
+- **Genel giyme şartı (`Item.requires: { ability, min }`):** eşyalarda yetenek şartı yoktu. ~~Şart karakterin son puanına bakar~~ →
+  **kullanıcı kararı (2026-11-30, MORA-CUBBE-VE-DENGE B): çıplak puana bakar** (`stats.ts` `bareScores`: temel + geçmiş bonusu + alt soy +
+  seviye yuvası artışları/feat + sınıf özelliğinin kalıcı artışı; eşyanın "en az X" etkisi, büyü ve süren etki artışı sayılmaz;
+  `finalScores` = çıplak + etkin eşyaların `setAbility`'si). Karşılanmazsa eşyanın hiçbir etkisi uygulanmaz
+  (`activeItemNames` süzer: AC, pasif, paket kancaları, `item:<id>` etkisi, dolayısıyla cübbeye bağlı kaçınma da; 4. uyumlu eşya gibi) ve
+  oluşturucu nedenini söyler (`issues.itemRequires`, TR/EN: "çıplak WIS 16 gerekir (şu an N; eşya, büyü ve süren etki artışı sayılmaz)"; Donanım adımı). ⚠ Şartı tutmayan eşya uyum sayısına yine girer (sıra
+  listedeki gibi); puanı olmayan kısmi kayıtta (yalnız eşya listesi) şart denetlenemez, eşya etkin sayılır. Cübbe: WIS 16 (Mora WIS 14 +
+  12. seviye ASI WIS +2 = 16; BOSS-AYAR-2'nin CON +2 denemesi alınmadı).
+- **Metin:** katalog kaydında bonus "AC: 12 + DEX, +2 AC (WIS 16 gerekir)", Cübbe gücü ve kimler kullanamaz satırı (TR); Dungeondex
+  prospektüsü ve eşya özeti verideki taban AC, +2 AC ve şartı iki dilde yazar (`dex.pro.v.unarmoredBase/requires`, `equip.itemEffect`).
+- **Regresyon altınları:** yalnız Mora değişti (veri farkı). `bossEsya113-altin.json` (112), `zihinAtlamaRegresyon` (114) ve
+  `yz114-altin.json` (113) Mora imzaları, altının üretildiği eski ağaçlarda (7e326806, 0cc23b87, 705961be; test dosyası kopyalanarak) yeni
+  cübbe verisiyle yeniden üretildi; üçü de bugünkü ağacın değerini verdi (motorun eski sürüm yolu değişmedi). Tarvok ve Hex aynı.
+- **Kural/kayıt sürümü:** artmadı. Değişiklik karakter türetmesinde (veri + oluşturucu); savaş kuralı değişmedi, eski kayıtların olayları
+  aynı oynar.
+- **Doğrulama:** typecheck; testler `katalogB`, `bossKarakter`, `bossProfil`, `prospektus`, `data`, `srdIds`, `katalog`, Dungeondex, `src/rules`,
+  `zihinAtlama`, `bossEsya113`, üç regresyon (Mora/Tarvok/Hex). `src/rules` içinde 2 düşen test `origin/birlesik`'te de düşüyor (Gem Dragon Egg
+  ağırlığı; `mc-karma` partisinin 3. seviye verisi): bu görevle ilgisiz. Build: ana parça 474,05 kB / 500. check:harita ve check:ses
+  çalıştırılmadı (kullanıcı kararı 2026-11-30: gün sonu tam test turuna).
 
 ## AD-HAVUZU-DUZELT: Rogue'dan gerçek kişiler çıktı (2026-11-30; yalnız veri, kural/kayıt sürümü değişmedi)
 
@@ -701,11 +799,11 @@ dinlenme (S3-A), karakter listesinde kamp tedavisi yok (S3-B, değişmedi).
   kuruluyordu (MC4), testle doğrulandı.
 - **Kampta Pact Magic:** Restoration büyüsü ayrı Pact havuzundan da yapılır (`campSlot`; SRD 5.2.1 s. 26: Pact yuvasıyla başka sınıfın
   büyüsü), yuva seviyesi büyünün seviyesine yetmeli. Ortak dizi ve Pact ikisi de uygunsa düşük seviye, eşitse Pact (kısa dinlenmede
-  döner; ONAY BEKLİYOR). Tek sınıflı Warlock'un yuvaları zaten ortak dizide. Düğme "N. seviye Pact slotu" der.
+  döner; onaylandı 2026-11-30). Tek sınıflı Warlock'un yuvaları zaten ortak dizide. Düğme "N. seviye Pact slotu" der.
 - **Şehir görünümü adı:** `npm run sehir-gorunum` ham düğüm adı "Şifa evi/Şifa Evi"yi çıktıda "Tapınak"/"Temple" yapar
   (`scripts/lib/sehir-ad.mjs` `AD_DUZELTME`, birleştirme `dugumleriBirlestir`; kimlik `<yerlesim>/sifa-evi` ve komşular korunur). Ham
   dosya (`assets-ham`, depo dışı) değişmedi. `data/sehir-gorunum.json` doğrulandı: iki bina da "Tapınak".
-- **Tapınaksız yerleşimde "Tapınak" satırı (ONAY BEKLİYOR):** veride tapınaksız tek görünür şifa binası Liman'daydı (han var, tapınak
+- **Tapınaksız yerleşimde "Tapınak" satırı (onaylandı 2026-11-30):** veride tapınaksız tek görünür şifa binası Liman'daydı (han var, tapınak
   yok; binada yalnız han dinlenmesi "Tapınak: dinlen ve iyileş" adıyla çıkıyordu). Öneri uygulandı: Liman'a `hub.tapinak: true` (görselde
   tapınak binası var; tedavi, diriltme, tasma hizmetleri gelir) ve kural: şifa binası yalnız tapınaklı yerleşimde hizmet
   (`dugumHedefi`; yoksa NPC), "Tapınak: dinlen" satırı yalnız han + tapınak olanda. Kral Kalesi ve kopyaları (Cüce/Goliath/Ejder

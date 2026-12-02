@@ -1079,7 +1079,9 @@ export interface Item {
   /** Kuyruk 19 (SRD denetimi): taşınırken/giyilirken savaşta kalıcı etki (savaşçıda `item:<id>` süren etkisi; ActiveEffect alanları). */
   passive?: Record<string, unknown>;
   /** Kuyruk 19: büyülü bonus: zırh AC'si, kalkan AC'si, silah saldırı ve hasarı, büyü saldırısı ve DC'si. */
-  bonus?: { armor?: number; shield?: number; weapon?: number; spell?: number; /** Görev TE99 (99+): `weapon` bonusu yalnız cephaneli silaha (Ammunition, +N). */ ammoOnly?: boolean };
+  bonus?: { armor?: number; shield?: number; weapon?: number; spell?: number;
+    /** Görev MORA-CUBBE-VE-DENGE 3b (118+; `moraDengeSurum.ts`): büyü saldırısı ve büyü DC'si ayrı bonus (`spell` ikisine birden). */
+    spellAttack?: number; spellDc?: number; /** Görev TE99 (99+): `weapon` bonusu yalnız cephaneli silaha (Ammunition, +N). */ ammoOnly?: boolean };
   /** Kuyruk 19: silah isabetinde ek hasar (Flame Tongue, Dragon Slayer…); `vs` yaratık türleri; `ranged`/`melee` silah türü. */
   onHit?: { dice: string; type: string; vs?: string[]; ranged?: boolean; melee?: boolean; label?: string; /** yalnızca doğal 20 */ critOnly?: boolean;
     /** Görev TE99 (99+): yalnız cephaneli silahın isabetinde (Ammunition of Slaying). */ ammo?: boolean;
@@ -1097,6 +1099,12 @@ export interface Item {
   attack?: number;
   /** Kuyruk 19: savaşta etkisi yok (gerekçe; envanterde "savaş dışı" etiketi). */
   offCombat?: string;
+  /**
+   * Görev MORA-CUBBE-VE-DENGE: giyme/uyum şartı (yetenek puanı en az `min`). Şart karakterin son puanına bakar (geçmiş, alt soy,
+   * seviye yuvası artışları, sınıf artışları ve şartsız eşyaların "en az" etkileri dahil; `stats.ts` `finalScores`). Karşılanmazsa
+   * eşyanın hiçbir etkisi uygulanmaz (`activeItemNames`; 4. uyumlu eşya gibi) ve oluşturucu nedenini söyler (`issues.itemRequires`).
+   */
+  requires?: { ability: Ability; min: number };
   /** Görev P7: eşya kancası: ek paket ilkelleri ve yaratıkları (`cagir`, `ekSaldiri`…; `paket/bag.ts` `itemBag`). */
   paket?: { ilkeller: Array<Record<string, unknown> & { tur: string }>; yaratiklar?: Array<Record<string, unknown>> };
 }

@@ -2,6 +2,77 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: MORA-CUBBE-VE-DENGE 3 (2026-11-30, kural sürümü 118) — eşliksiz Mora; **icerik/ olmadan, fikstürle ölçüldü; yerelde yeniden ölçülecek**
+
+> ⚠ Bulut ortamında yerel `icerik/` yok: alt sınıflar test fikstüründen (SRD 12). Mora'nın paket alt sınıfları (Wizard `aldatma-ogretisi`,
+> Sorcerer `ceren-urperten`, Warlock `hortlak`) ve bütün özellikleri bu ölçümde **yok**: yerelde Mora daha güçlü çıkacak. Sayılar yön
+> göstergesidir; kesin ayar yerel ölçümle (aynı komut) yapılacak. Ayrıntılı güç dökümü `harita/belgeler/MORA-TAM-GUC.md`.
+
+Kurulum: `npx vite-node src/sim/zihinOlcum.ts -- 100 --seviye 15,16,17 --parti <boss-hedef|standart> --senaryo <col|magara> --tablo`
+(`data/sim-boss.json` `mora` satırı, eşliksiz, Normal; tohum 1–100; iki taraf yapay zekâ). Hedef (BOSS-AYAR-2): boss-hedef partisi (4 kişi)
+16. seviyede ≈ %20 (kabul %15–30; bu görevde kullanıcı kararıyla bulutta %15–35). Standart parti (5 kişi) yan sütun. "Ort." Çöl ve
+Mağara'nın birleşimi. Adımlar birikimlidir:
+
+- **taban:** açılış hamlesi (117) + yeni cübbe (AC 12 + DEX + 2, DEX 14), DC 16, Faz 2 6d10, zincir dönüşü açık.
+- **a1 / a2:** öncelikli kontrol büyüleri (`yz.buyuOnceligi`: Forcecage, Dominate Person, Hypnotic Pattern, Mass Suggestion, ilk 2 tur);
+  a1 `zincirBitinceDon` açık, a2 kapalı. a2 Mora için daha zor (boss-hedef 16: %88 / %96) → **kapalı** seçildi. (a) ölçümü kural sürümü 117
+  ağacında yapıldı (öncelikli büyü YZ'si o an 113+ kapısındaydı); sonra eski sürüm altınları değişmesin diye 118'e bağlandı, davranış 118'de aynı.
+- **b:** Sarkaç büyü odağı (+3 büyü saldırısı, +2 DC) ve cübbenin Algıdan Silinme'si (30 ft ve ötesinden saldırıya dezavantaj; saldıran
+  Frightened ise 15 ft); kural sürümü 118.
+- **c:** zincir WIS DC 16 → 18 (**geçici, yerel ölçüme kadar**).
+- **d1:** Faz 2 geçici can 6d10 → 30d10 (**geçici, yerel ölçüme kadar**). 16. seviye boss-hedef ort. %28: aralıkta, durdu.
+
+| Adım | Parti | Sv. | Çöl | Mağara | **Ort.** | Ort. tur | Ort. zincir (en çok) | Ölen karakter / savaş | Açılış tutma | Efsanevi / savaş | Shield / Counterspell | İlk kontrol büyüsü turu (savaş) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| taban | boss-hedef | 15 | %98 | %88 | **%93** | 4,6 | 0,54 (6) | 0,04 | %74 | 6,4 | 0,89 / 0,43 | 1,8 (50/200) |
+| taban | boss-hedef | 16 | %99 | %93 | **%96** | 4,4 | 0,58 (11) | 0,03 | %78 | 6,3 | 1,06 / 0,38 | 2,1 (60/200) |
+| taban | boss-hedef | 17 | %100 | %99 | **%100** | 3,5 | 0,27 (3) | 0,01 | %80 | 4,7 | 0,61 / 0,04 | 2,5 (13/200) |
+| taban | standart | 15 | %100 | %84 | **%92** | 4,0 | 0,65 (11) | 0,07 | %54 | 6,1 | 0,77 / 0,27 | 2,4 (36/200) |
+| taban | standart | 16 | %100 | %87 | **%94** | 4,2 | 0,61 (7) | 0,07 | %54 | 6,2 | 0,76 / 0,24 | 2,1 (39/200) |
+| taban | standart | 17 | %100 | %98 | **%99** | 3,0 | 0,43 (5) | 0,03 | %54 | 4,5 | 0,49 / 0,10 | 2,0 (24/200) |
+| a1 | boss-hedef | 15 | %99 | %82 | **%90** | 5,2 | 0,63 (6) | 0,06 | %74 | 7,4 | 0,96 / 0,44 | 1,1 (197/200) |
+| a1 | boss-hedef | 16 | %99 | %94 | **%96** | 5,0 | 0,65 (11) | 0,02 | %78 | 7,1 | 1,09 / 0,38 | 1,0 (198/200) |
+| a1 | boss-hedef | 17 | %100 | %100 | **%100** | 3,7 | 0,40 (6) | 0,00 | %80 | 5,2 | 0,57 / 0,08 | 1,0 (194/200) |
+| a1 | standart | 15 | %99 | %84 | **%92** | 4,7 | 0,74 (11) | 0,07 | %54 | 7,2 | 0,84 / 0,33 | 1,0 (197/200) |
+| a1 | standart | 16 | %100 | %87 | **%94** | 4,7 | 0,72 (8) | 0,04 | %54 | 7,3 | 0,88 / 0,33 | 1,0 (198/200) |
+| a1 | standart | 17 | %99 | %97 | **%98** | 3,5 | 0,64 (8) | 0,02 | %54 | 5,1 | 0,62 / 0,18 | 1,0 (198/200) |
+| a2 | boss-hedef | 15 | %88 | %63 | **%76** | 7,0 | 0,66 (8) | 0,19 | %74 | 7,2 | 1,04 / 0,40 | 1,1 (196/200) |
+| a2 | boss-hedef | 16 | %95 | %80 | **%88** | 6,8 | 0,61 (11) | 0,14 | %78 | 7,1 | 0,96 / 0,48 | 1,0 (198/200) |
+| a2 | boss-hedef | 17 | %97 | %96 | **%96** | 4,8 | 0,45 (6) | 0,06 | %80 | 5,4 | 0,54 / 0,17 | 1,0 (194/200) |
+| a2 | standart | 15 | %94 | %68 | **%81** | 6,2 | 0,75 (9) | 0,16 | %54 | 7,3 | 0,85 / 0,43 | 1,0 (197/200) |
+| a2 | standart | 16 | %97 | %66 | **%82** | 6,2 | 0,74 (8) | 0,14 | %54 | 7,0 | 0,78 / 0,40 | 1,0 (198/200) |
+| a2 | standart | 17 | %99 | %86 | **%92** | 4,6 | 0,66 (11) | 0,07 | %54 | 5,6 | 0,69 / 0,19 | 1,0 (198/200) |
+| b | boss-hedef | 15 | %66 | %41 | **%54** | 8,1 | 0,65 (11) | 0,33 | %74 | 8,0 | 1,01 / 0,64 | 1,1 (198/200) |
+| b | boss-hedef | 16 | %78 | %56 | **%67** | 8,2 | 0,69 (6) | 0,17 | %78 | 8,1 | 1,20 / 0,67 | 1,0 (198/200) |
+| b | boss-hedef | 17 | %86 | %88 | **%87** | 6,6 | 0,47 (6) | 0,12 | %80 | 7,2 | 0,72 / 0,39 | 1,1 (198/200) |
+| b | standart | 15 | %44 | %41 | **%42** | 7,8 | 0,81 (11) | 0,38 | %54 | 8,3 | 0,92 / 0,68 | 1,0 (198/200) |
+| b | standart | 16 | %48 | %38 | **%43** | 7,6 | 0,80 (10) | 0,37 | %54 | 8,3 | 0,96 / 0,75 | 1,0 (198/200) |
+| b | standart | 17 | %78 | %65 | **%72** | 6,4 | 0,59 (6) | 0,22 | %54 | 7,2 | 0,79 / 0,57 | 1,0 (200/200) |
+| c | boss-hedef | 15 | %50 | %29 | **%40** | 7,9 | 0,96 (11) | 0,23 | %63 | 7,1 | 0,92 / 0,51 | 1,1 (199/200) |
+| c | boss-hedef | 16 | %53 | %38 | **%46** | 8,3 | 0,98 (12) | 0,25 | %70 | 7,2 | 1,04 / 0,66 | 1,0 (198/200) |
+| c | boss-hedef | 17 | %82 | %78 | **%80** | 7,2 | 0,77 (9) | 0,14 | %73 | 7,0 | 0,64 / 0,43 | 1,1 (198/200) |
+| c | standart | 15 | %33 | %36 | **%34** | 7,8 | 1,11 (11) | 0,37 | %44 | 8,0 | 1,00 / 0,59 | 1,0 (198/200) |
+| c | standart | 16 | %37 | %27 | **%32** | 8,0 | 1,19 (12) | 0,31 | %45 | 8,1 | 0,92 / 0,67 | 1,0 (198/200) |
+| c | standart | 17 | %67 | %52 | **%60** | 6,8 | 0,91 (9) | 0,19 | %47 | 7,2 | 0,86 / 0,52 | 1,0 (200/200) |
+| d1 | boss-hedef | 15 | %21 | %17 | **%19** | 9,2 | 0,99 (11) | 0,35 | %63 | 8,8 | 1,06 / 0,76 | 1,1 (199/200) |
+| d1 | boss-hedef | 16 | %30 | %25 | **%28** | 9,9 | 0,99 (12) | 0,29 | %70 | 9,1 | 1,24 / 0,66 | 1,0 (198/200) |
+| d1 | boss-hedef | 17 | %66 | %57 | **%62** | 9,8 | 0,74 (10) | 0,23 | %73 | 9,9 | 0,94 / 0,70 | 1,0 (198/200) |
+| d1 | standart | 15 | %17 | %9 | **%13** | 8,8 | 1,17 (11) | 0,47 | %44 | 9,1 | 1,04 / 0,69 | 1,0 (198/200) |
+| d1 | standart | 16 | %17 | %14 | **%16** | 8,9 | 1,19 (12) | 0,40 | %45 | 9,4 | 0,96 / 0,73 | 1,0 (199/200) |
+| d1 | standart | 17 | %32 | %27 | **%30** | 8,8 | 0,99 (12) | 0,47 | %47 | 9,3 | 1,15 / 0,55 | 1,0 (200/200) |
+
+Sütunlar: Ort. zincir = bossun atlama denediği turlarda başarılı atlama sayısı; Açılış tutma = açılış hamlesinde hedefin save'i tuttu
+(zihin bedende kaldı); İlk kontrol büyüsü turu = öncelikli dört büyüden ilkinin ortalama turu (kullanılan savaş / bütün savaş). a1/a2
+satırlarının bir kısmı (arka plan süre sınırında kesilen süreçler) aynı kodla ayrı süreçte yeniden üretildi; değerler aynı kurulum.
+
+(d) yoklamaları (yalnız 16. seviye, boss-hedef, 40 tohum; gürültü ±%7; Çöl / Mağara / ort.): Faz 2 20d10 %55 / %32,5 / %44; + efsanevi hak
+4 **aynı** (%44: hak tavanına hiç ulaşılmıyor, savaş başına ~8 efsanevi eylem / ~11 tur); 20d10 + can eki 60 %31; 30d10 %27,5; 20d10 + can
+eki 100 %20; 20d10 + can eki 140 %24; 35d10 %20; 40d10 %22,5. Kullanıcı kararı: 30d10 (bulutta %20'ye tam oturtulmadı; yerelde Mora daha güçlü).
+
+DC 16 ile aynı ölçüm: `data/kagit-dusmanlar.json` → `kagitlar.mora.sheet.bossProfili.zihinAtlama.dc` 18 → 16 (başka alan değişmez).
+
+Gözlem: Tarvok ve Hex'e dokunulmadı (regresyonları aynı).
+
 ## Not: MORA-DENGE (a) (2026-11-30, kural sürümü 116) — yapay zekâ bedenine dönüş; yalnız YZ kararı
 
 Aynı kurulum (`npx vite-node src/sim/zihinOlcum.ts -- 100 --seviye <15|16|17>`; Çöl, eşliksiz Mora, Normal, standart parti, tohum 1–100).

@@ -2,6 +2,7 @@
 import { withSakatlikMarks } from './sakatlik';
 import { socketParts } from '../rules/sockets';
 import { BOSS_ESYA113_VERSION } from './bossEsya113Surum';
+import { MORA_DENGE_VERSION } from './moraDengeSurum';
 import { soulBondSetup } from './katalog109Ozel';
 import { KARAR104_VERSION } from './karar104Surum';
 import { bindableItem, boundWeaponId } from '../rules/itemBinding';
@@ -235,7 +236,11 @@ function combatantFromSheet0(
   const c = ib ? { ...c0, paket: mergeBags(c0.paket, ib.bag), resources: { ...c0.resources, ...ib.resources } } : c0;
   // Görev KARAR104 (A10): silah eşyasının bağlı silahı (yalnız 104+ savaşta kullanılır: `k104Alt`, `k104` işareti).
   const p = itemParts(activeItemNames(sheet), opts.id, (n) => (bindableItem(n) ? boundWeaponId(sheet, n) : undefined));
-  if (!p.effects.length && !p.hits.length && !p.weaponBonus && !p.spellBonus && !p.addSpells.length && !p.traits.length && !p.fallReduction && !p.noStealthDis && !p.rangedReduce) return c;
+  // Görev MORA-CUBBE-VE-DENGE 3b (118+): büyü saldırısı ve DC'si ayrı bonus (`bonus.spellAttack`/`spellDc`); en büyüğü geçerli.
+  const odak = defaultRuleVersion() >= MORA_DENGE_VERSION;
+  const spellAtk = Math.max(p.spellBonus, odak ? p.spellAttackBonus : 0);
+  const spellDc = Math.max(p.spellBonus, odak ? p.spellDcBonus : 0);
+  if (!p.effects.length && !p.hits.length && !p.weaponBonus && !spellAtk && !spellDc && !p.addSpells.length && !p.traits.length && !p.fallReduction && !p.noStealthDis && !p.rangedReduce) return c;
   const newSpells = p.addSpells.filter((n) => !c.spellNames.includes(n));
   return {
     ...c,
@@ -260,8 +265,8 @@ function combatantFromSheet0(
       const base = JSON.stringify(alt) === JSON.stringify(old) ? old : { ...old, te99Alt: alt };
       return JSON.stringify(k104) === JSON.stringify(base.te99Alt ?? base) ? base : { ...base, k104Alt: k104 };
     }) } : {}),
-    ...(p.spellBonus && c.spellSaveDc !== null ? { spellSaveDc: c.spellSaveDc + p.spellBonus } : {}),
-    ...(p.spellBonus && c.spellAttack !== null ? { spellAttack: c.spellAttack + p.spellBonus } : {}),
+    ...(spellDc && c.spellSaveDc !== null ? { spellSaveDc: c.spellSaveDc + spellDc } : {}),
+    ...(spellAtk && c.spellAttack !== null ? { spellAttack: c.spellAttack + spellAtk } : {}),
     ...(p.addSpells.length ? {
       spellNames: [...c.spellNames, ...newSpells],
       ...(newSpells.length ? { itemOnlySpells: newSpells } : {}),

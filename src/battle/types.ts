@@ -340,6 +340,12 @@ export interface ActiveEffect {
   resist?: string[];
   /** Görev B1: bu yaratığa saldırılar dezavantajlı (Blur). */
   attackedDis?: boolean;
+  /**
+   * Görev MORA-CUBBE-VE-DENGE 3b (118+; `moraDengeSurum.ts`): bu uzaklıktan (ft) ya da daha uzaktan gelen saldırı dezavantajlı; saldıran
+   * Frightened ise `attackedDisFromFtFrightened` (verilmişse). Yatay gövde aralığı (`body.ts` `gap`) × 5 ft.
+   */
+  attackedDisFromFt?: number;
+  attackedDisFromFtFrightened?: number;
   /** Görev B1: bu yaratığın saldırıları dezavantajlı (`melee`: yalnızca yakın dövüş; `single`: ilk saldırıdan sonra biter). */
   attackDis?: { melee?: boolean; single?: boolean; str?: boolean; /** Görev SAKATLIK-S1: yalnız menzilli saldırı (bulanık görüş). */ ranged?: boolean; /** Görev TE99 (99+): yalnız STR/DEX'li saldırı (eğitimsiz zırh; SRD 5.2.1 s. 92). */ strDex?: boolean };
   /** Görev K9d: büyü yapılamaz (eğitimsiz zırh; SRD 5.2.1 Armor Training). */
@@ -887,7 +893,9 @@ export interface Combatant {
    * savaşçının bedeni boş: haritada kalır, hedef alınır, sırası atlanmaz; yalnız isabetli saldırı hasar verir). `pencere`: kendi
    * turunda konak `move`/`attack` ile oynayabilir. `zincir`: bu turun atlama denemeleri (`n`) ve kesildi mi (`kirik`).
    */
-  zihin?: { konak?: string; pencere?: boolean; zincir?: { round: number; n: number; kirik: boolean } };
+  zihin?: { konak?: string; pencere?: boolean; zincir?: { round: number; n: number; kirik: boolean };
+    /** Görev MORA-CUBBE-VE-DENGE (117+): açılış hamlesinin harcadığı bonus eylem bu turun başında düşer (tur numarası; sonra silinir). */
+    acilisBonus?: number };
   /** Kuyruk K64a: bu savaşçıyı bir daha ele geçiremeyecek olanlar (savaş sonuna dek; SRD 24 saat). */
   possessionImmune?: string[];
   /** Kuyruk 18 H3: Countercharm verebilecek (30 ft, tepkisi hazır) Bard'ın kimliği (reducer `syncAuras` yazar). */
@@ -2560,7 +2568,12 @@ export type BattleEvent =
    * Görev ZIHIN-ATLAMA-1 (sürüm 116): zihin atlama denemesi (önce hedefin `save_resolved`'ı). Başarılı: zihin `targetId`'ye geçer
    * (önceki konak serbest), konağın Attack eylemi ve hareketi tazelenir (pencere). Başarısız: zincir kesilir, zihin yerinde kalır.
    */
-  | { type: 'mind_jump'; jumperId: string; fromId: string | null; targetId: string; success: boolean; round: number; label: string }
+  | { type: 'mind_jump'; jumperId: string; fromId: string | null; targetId: string; success: boolean; round: number; label: string;
+    /**
+     * Görev MORA-CUBBE-VE-DENGE (sürüm 117; kayıt sürümü 32): savaş başındaki açılış hamlesi (`zihinAtlama.acilis`). Zincir sayacına
+     * girmez, pencere açmaz; zihin atlayanın 1. turdaki bonus eylemi harcanır (`zihin.acilisBonus`).
+     */
+    acilis?: true }
   /** Görev ZIHIN-ATLAMA-1: zihin atlayanın turu başladı, zihni konakta: konağın Attack eylemi ve hareketi tazelenir. */
   | { type: 'mind_window'; jumperId: string; hostId: string }
   /** Görev ZIHIN-ATLAMA-1: zihin kendi bedenine döndü (konak 0 HP/ayrıldı ya da zihin atlayanın bedeni düştü). */

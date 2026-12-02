@@ -126,8 +126,9 @@ import { IMZA_SPECS } from './imza';
 import { imzaHintCmds } from './imzaAi';
 import { GAZE_KEY, SPIDER_KEY } from './karadul';
 import { candidatesFor, registerAction, type AiHelpers, type Candidate } from './ai/actions';
-import { bossItemRank, difficultyOf, evaluateCandidates, meleeMinded, pickByDifficulty, roleOf } from './ai/evaluate';
+import { bossItemRank, bossSpellRank, difficultyOf, evaluateCandidates, meleeMinded, pickByDifficulty, roleOf } from './ai/evaluate';
 import { bossEsya113On } from './bossEsya113Surum';
+import { moraDengeOn } from './moraDengeSurum';
 import { yz114On } from './yz114Surum';
 import { aiKip, upcastLevels, Y114 } from './yz114';
 import aiRoles from '../../data/yz-roller.json';
@@ -3640,6 +3641,29 @@ registerAction({
     return out;
   },
 });
+/**
+ * Görev MORA-CUBBE-VE-DENGE 3a (yalnız YZ kararı): profilinde `yz.buyuOnceligi` olan bossun öncelikli kontrol büyüleri, savaşın ilk
+ * `turEnCok` turunda her görülen düşmana (alanlı büyüde düşmanın altıgenine, dostlar alan dışı bırakılabiliyorsa bırakılarak) aday
+ * olur; puanı kuru çalıştırmadan (`bossYzParts` `bossBuyu`). Geçersiz aday (menzil, hedef türü) değerlendirmede düşer.
+ */
+function bossSpellCands(state: BattleState, actor: Combatant, h: AiHelpers): Command[] {
+  const p = actor.bossProfil?.yz?.buyuOnceligi;
+  if (!p?.buyuler.length || !h.canAct || !moraDengeOn(state) || (p.turEnCok !== undefined && state.round > p.turEnCok)) return [];
+  const out: Command[] = [];
+  const can = castable(actor);
+  for (const name of p.buyuler) {
+    const sp = can.find((x) => x.name === name);
+    if (!sp) continue;
+    for (const f of h.foes) {
+      if (!f.pos) continue;
+      out.push(sp.area && sp.area.origin !== 'self'
+        ? { type: 'cast_spell', actorId: actor.id, spellName: sp.name, targetHex: f.pos, ...spareAllies(state, actor, sp) }
+        : { type: 'cast_spell', actorId: actor.id, spellName: sp.name, targetId: f.id });
+    }
+  }
+  return out;
+}
+registerAction({ id: 'boss:buyu', kind: 'control', note: 'boss profilinin öncelikli kontrol büyüleri (yz.buyuOnceligi; ilk turlarda her düşmana)', gen: (s, a, h) => bossSpellCands(s, a, h) });
 registerAction({
   id: 'eski:kontrol', rule: true, kind: 'control', note: 'Hold Person, Blindness, Resilient Sphere, Banishment/Dominate/Polymorph, Wall, kontrol alanı',
   gen: (s, a, h) => (h.canAct ? [holdChoice(s, a), blindChoice(s, a), sphereGuard(s, a), banishChoice(s, a), wallChoice(s, a), controlArea(s, a)] : []),
@@ -3672,12 +3696,16 @@ const LEGACY: Candidate['desc'] = { id: 'eski:zincir', kind: 'utility', note: 'Y
  * (en çok `bossYz113.aday`; eşya sırasıyla). Profilsiz ya da 112 ve altı: sıra aynen.
  */
 function bossFirst(state: BattleState, actor: Combatant, cands: Candidate[]): Candidate[] {
-  if (!actor.bossProfil?.yz?.esyaOnceligi?.length || !bossEsya113On(state)) return cands;
-  const max = (aiRoles as unknown as { bossYz113: { aday: number } }).bossYz113.aday;
-  const items = cands.map((c, i) => ({ c, i, r: bossItemRank(actor, c.cmd) })).filter((x) => x.r >= 0).sort((a, b) => a.r - b.r || a.i - b.i).slice(0, max);
-  if (!items.length) return cands;
-  const pick = new Set(items.map((x) => x.c));
-  return [...items.map((x) => x.c), ...cands.filter((c) => !pick.has(c))];
+  const y = actor.bossProfil?.yz;
+  if ((!y?.esyaOnceligi?.length && !y?.buyuOnceligi?.buyuler.length) || !bossEsya113On(state)) return cands;
+  const B = (aiRoles as unknown as { bossYz113: { aday: number; buyuAday?: number } }).bossYz113;
+  const items = cands.map((c, i) => ({ c, i, r: bossItemRank(actor, c.cmd) })).filter((x) => x.r >= 0).sort((a, b) => a.r - b.r || a.i - b.i).slice(0, B.aday);
+  // Görev MORA-CUBBE-VE-DENGE 3a: öncelikli kontrol büyülerinin adayları da (büyü sırasıyla, en çok `buyuAday`).
+  const spellsFirst = cands.map((c, i) => ({ c, i, r: bossSpellRank(state, actor, c.cmd) })).filter((x) => x.r >= 0).sort((a, b) => a.r - b.r || a.i - b.i).slice(0, B.buyuAday ?? 0);
+  const front = [...items, ...spellsFirst].map((x) => x.c);
+  if (!front.length) return cands;
+  const pick = new Set(front);
+  return [...front, ...cands.filter((c) => !pick.has(c))];
 }
 
 /**

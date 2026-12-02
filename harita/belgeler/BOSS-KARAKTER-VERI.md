@@ -18,12 +18,12 @@ kalanı; motor okumaz, veri testi oluşturucu kurallarıyla denetler. Test `src/
 | Sınıflar | Wizard 14 (`aldatma-ogretisi`) / Sorcerer 3 (`ceren-urperten`) / Warlock 3 (`hortlak`) | Barbarian 14 (`heybet-yolu`) / Fighter 6 (`pehlivan`) | Paladin 11 (`asi-yemin-bozan`) / Warlock 5 (`kargisci`) / Sorcerer 4 (`ilahi-kan`) |
 | Alt sınıf paketi | `icerik/ek-wizard/sorcerer/warlock.json`: bulundu | `ek-barbarian/fighter.json`: bulundu | `ek-paladin/warlock/sorcerer.json`: bulundu |
 | Geçmiş | Sage (Bilge; +2 INT, +1 CON; Magic Initiate Wizard: Acid Splash, Dancing Lights, Hideous Laughter) | Soldier (Asker; +2 STR, +1 CON; Savage Attacker) | Soldier (Asker; +2 STR, +1 CON; Savage Attacker) |
-| Skorlar (son) | INT 20, CHA 18, CON 16, WIS 16, DEX 13, STR 8 (PDF'te DEX 14; ZIHIN-ATLAMA-2: AC 16 için DEX 13) | STR 20, CON 20, DEX 14, CHA 12, WIS 8, INT 6 (PDF STR 22) | CHA 20, STR 18, CON 18, WIS 14, DEX 12, INT 12 (PDF CHA 22) |
+| Skorlar (son) | INT 20, CHA 18, CON 16, WIS 16, DEX 14, STR 8 (PDF; ZIHIN-ATLAMA-2'nin DEX 13'ü MORA-CUBBE-VE-DENGE'de geri alındı) | STR 20, CON 20, DEX 14, CHA 12, WIS 8, INT 6 (PDF STR 22) | CHA 20, STR 18, CON 18, WIS 14, DEX 12, INT 12 (PDF CHA 22) |
 | Seviye yuvaları | Wizard 4/8/12: ASI (INT+2, INT+2, WIS+2) | Fighter 1: Great Weapon Fighting; Barbarian 4/8/12: ASI (STR+2, CON+2, CON+2); Fighter 4: Grappler (STR+1); Fighter 6: ASI (CON+1, DEX+1) | Paladin 2: Great Weapon Fighting; Paladin 4/8: ASI (CHA+2, CHA+2); Warlock 4: ASI (STR+1, CON+1); Sorcerer 4: ASI (CON+2) |
 | Büyüler | Wizard: 5 cantrip, 18 hazır (1–7. seviye: Shield, Counterspell, Hypnotic Pattern, Phantasmal Killer, Greater Invisibility, Hold Monster, Dominate Person, Eyebite, Mass Suggestion, Forcecage…), kitapta 32; Sorcerer: 4 cantrip + 6; Warlock: Eldritch Blast, True Strike + Hex, Bane, Darkness, Hellish Rebuke | yok | Paladin 10 (Command, Divine/Searing/Shining Smite, Bless, Shield of Faith, Divine Favor, Magic Weapon, Aid, Dispel Magic); Warlock 3 cantrip + 6 (Hex, Hellish Rebuke, Misty Step, Hold Person, Counterspell, Fear); Sorcerer 5 cantrip + 7 (Shield, Chromatic Orb, Magic Missile, Mirror Image, Blur, Scorching Ray, Shatter) |
 | Diğer seçimler | Invocation: Eldritch Mind, Repelling Blast, Agonizing Blast (Eldritch Blast); Metamagic: Subtle, Heightened | Weapon Mastery: Maul, Javelin, Greataxe, Greatsword | Invocation: Pact of the Blade (Greatsword), Eldritch Smite, Thirsting Blade, Eldritch Mind, Agonizing Blast; Metamagic: Quickened, Heightened; Weapon Mastery: Greatsword, Longsword |
 | Ekipman | Zırhsız; Quarterstaff ↔ Filakteri Sarkacı (`silahBagi`); Kör Nokta Cübbesi | Zırhsız; Maul ↔ Zincirli Dikilitaş, Javelin; Kaya Koşumu | Plate Armor + Hex'in Paladin Zırhı (10/10 Sv.3 taş: `yuvalar`), Greatsword ↔ Kaltakkıran |
-| Savaşçı (düşman) | AC 16 (Cübbe 15 + DEX; ZIHIN-ATLAMA-2), HP 145, DC 19, büyü +11; yuva 4/3/3/3/2/1/1/1/1 + Pact 2×2. | AC 20 (zırhsız 17 + Koşum 3), HP 239, hız 40; Dikilitaş +14, 2d6+8 (+1d8 gürültü), 2 saldırı | AC 18, savaşta 20 (10 taş kademesi +2), HP 191, DC 19; Kaltakkıran +11, 2d6+5 (CHA, Pact of the Blade), 2 saldırı; 13 hasar türüne bağışık; yuva 4/3/3/3/2 + Pact 2×3. |
+| Savaşçı (düşman) | AC 16 (Cübbe 12 + DEX + 2; MORA-CUBBE-VE-DENGE), HP 145, DC 19, büyü +11; yuva 4/3/3/3/2/1/1/1/1 + Pact 2×2. | AC 20 (zırhsız 17 + Koşum 3), HP 239, hız 40; Dikilitaş +14, 2d6+8 (+1d8 gürültü), 2 saldırı | AC 18, savaşta 20 (10 taş kademesi +2), HP 191, DC 19; Kaltakkıran +11, 2d6+5 (CHA, Pact of the Blade), 2 saldırı; 13 hasar türüne bağışık; yuva 4/3/3/3/2 + Pact 2×3. |
 | Oluşturucu kuralları | sorunsuz (`characterIssues` boş) | sorunsuz | sorunsuz |
 | Boss profili | efsanevi 3 (Psişik Mızrak ışın 3d8, Gölge Kayması 30 ft ışınlanma, Yüzyıllık Ninni 30 ft koni DC 19 WIS 3d8 + Frightened), LR 3, Faz 2 (6d10 geçici can, +1 efsanevi), görsel `mora` | efsanevi 3 (Dikilitaş Savuruşu vuruş, Dairesel Yıkım 15 ft DC 19 STR 4d8 + 15 ft itme + Prone, Kan Isınması 2d6+8 geçici can kendine), LR 3, Faz 2 (5d10 geçici can, isabete +1d6, +1 efsanevi), görsel `tarvok` | efsanevi 3 (Kaltakkıran Savuruşu vuruş, Dehşet Görünümü 10 ft DC 20 WIS Frightened, Jiletli Geri Çekiş 15 ft DC 18 STR 2d6 kesici + 10 ft çekme + Prone), LR 3, Faz 2 (6d10 geçici can, isabete +1d8 nekrotik, +1 efsanevi), `yz.ucus`, tetik "yenildi" → zırh `hasarli`, görsel `hex` |
 | Kurulamayan | — | Huge 3×3 gövde ve +10 ft erişim (Heybet Yolu paketinin işi; kâğıtta boy alanı yok), STR 22 (tavan 20), GWM/Sentinel/Tough (SRD 5.2.1'de yok) | CHA 22 (tavan 20), Kararma/İhanet (motorda yok) |
@@ -85,13 +85,25 @@ canavarı değil; güçler eşya ve sınıf verisinden).
 
 ### Al-İha Mora
 
+**PDF'ten sapmalar (MORA-CUBBE-VE-DENGE, 2026-11-30; kural sürümü 118):**
+
+| Alan | PDF / önceki | Şimdi | Durum |
+|---|---|---|---|
+| Zincir save DC'si (`zihinAtlama.dc`) | 16 | **18** | **geçici, yerel ölçüme kadar** (kullanıcı daha önce DC 16'yı yeterli bulmuştu; bulut ölçümü `icerik/` olmadan) |
+| Faz 2 geçici can (`faz2.geciciCan`) | 6d10 | **30d10** | **geçici, yerel ölçüme kadar** (bulutta `icerik/` yok; paket alt sınıf özellikleri sayılmadı) |
+| YZ: zincir bitince bedenine dön (`data/yapay-zeka.json` `zihin.zincirBitinceDon`) | açık (MORA-DENGE a) | kapalı | yalnız YZ kararı (ölçümde kapalı daha zor) |
+| YZ: öncelikli kontrol büyüleri (`yz.buyuOnceligi`) | yok | Forcecage, Dominate Person, Hypnotic Pattern, Mass Suggestion; ilk 2 tur | yalnız YZ kararı |
+| Açılış hamlesi (`zihinAtlama.acilis`) | yok | bonus eylemle savaş başında zihin atlama | kullanıcı isteği (MORA-CUBBE-VE-DENGE 2) |
+| Efsanevi eylem hakkı (`efsanevi.uses`) | 3 | 3 | denendi (4): etkisiz, hak tavanına hiç ulaşılmıyor; değişmedi |
+| HP | kâğıttan | kâğıttan | `canEk` alanı hazır, kullanılmadı |
+
 **Zihin Bükücü** (EN **Mindbender**; boss profili `zihinAtlama`, `ad`; kural sürümü 116, ZIHIN-ATLAMA-1/2, MORA-GUC-ADI): kendi turunda sıradaki düşmana WIS save (DC veride); başarısız olanın zihnine geçer, o yaratık kendi saldırısıyla kendi dostuna saldırır, zincir başarılı save'e ya da tavana dek sürer; boş beden yalnız isabetli saldırıdan hasar alır, Kör Nokta Cübbesi ile DEX kaçınma (LR'siz). Kimlikler ve olay adları (`mind_jump`, `mind_return`) aynı; yalnız görünen ad.
 
 **Kara Malek'in Terk Edilmiş Filakteri Sarkacı** (`abandoned-phylactery-pendulum`, Quarterstaff'a bağlı)
 
 | Güç | Ne yapar | Durum |
 |---|---|---|
-| Büyü odağı | Wizard/Sorcerer/Warlock ortak odak; büyü saldırısı +3, DC +2; hedef Frightened/Charmed/Unconscious ise DC +3 | eşya kancası eksik (saldırı ve DC ayrı bonus, koşullu DC) |
+| Büyü odağı | Wizard/Sorcerer/Warlock ortak odak; büyü saldırısı +3, DC +2; hedef Frightened/Charmed/Unconscious ise DC +3 | **kısmen (118, MORA-CUBBE-VE-DENGE)**: `bonus.spellAttack` 3, `bonus.spellDc` 2 (çoklu sınıfın sınıf başına değerlerine de); koşullu DC +3 yok |
 | Silah | +3 asa, 1d6+3 ezici + 2d6 psişik | çalışıyor |
 | Silah: geri itme | isabette 10 ft geri itme | eşya kancası eksik (forcedMove hazır) |
 | Korku Beslemesi | 60 ft'teki Frightened düşman tur başı 1d8 psişik; bu hedeflere psişik/nekrotik büyülere +1d8 | eşya kancası eksik |
@@ -108,10 +120,10 @@ canavarı değil; güçler eşya ve sınıf verisinden).
 
 | Güç | Ne yapar | Durum |
 |---|---|---|
-| Cübbe | zırh eğitimi gerekmeden AC 15 + DEX | çalışıyor |
+| Cübbe | zırh eğitimi gerekmeden AC 12 + DEX, +2 AC; WIS 16 gerekir | çalışıyor (MORA-CUBBE-VE-DENGE: `unarmoredBase` 12 + `acBonus` 2, genel giyme şartı `requires`, çıplak puana bakar: Mora WIS 14 + ASI 2 = 16) |
 | Zihin Kalkanı | psişik direnci, Charmed/Frightened bağışıklığı | çalışıyor |
 | Yüzyıllık Nöbet | konsantrasyon save'ine +3 | eşya kancası eksik |
-| Algıdan Silinme | 30 ft ve ötesinden (hedef Frightened ise 15 ft) saldırılar dezavantajlı | eşya kancası eksik (rangeBlindspotDisadvantage) |
+| Algıdan Silinme | 30 ft ve ötesinden (hedef Frightened ise 15 ft) saldırılar dezavantajlı | **çalışıyor (118, MORA-CUBBE-VE-DENGE)**: pasif `attackedDisFromFt` 30 / `attackedDisFromFtFrightened` 15 (saldıran Frightened ise); yatay gövde aralığı × 5 ft |
 | Gölge Kayması | 2/UD, tepki: hasarı yarıla, kâbus sureti bırak, 20 ft görüş içinde fırsat saldırısız ışınlan; suret sonraki tur başı patlar: 5 ft DC 19 WIS 2d8 psişik + 1 tur Frightened | **çalışıyor (113)**: her hasarda tepki (`damageReduceHook.ts`; olay `stone_endurance` biçimi), görüş hattında 20 ft içindeki boş altıgene ışınlanma (⚠ varış otomatik: düşmanlardan en uzak), suret sonraki tur başında patlar (bitişik düşmanlar DC 19 WIS, 2d8 psişik + 1 tur Frightened; ⚠ başarıda etki yok). Aynı saldırıda başka tepki harcandıysa tetiklenmez (`reactedTarget`, 113+) |
 | Zihin Perdesi | 1/UD, bonus: 2 tur Invisible; kontrol/korku/aldatma büyüleri bozmaz, doğrudan hasar 1 tur sonra açar | **çalışıyor (113)**: bonus eylem, 2 tur Invisible (`breakOnAct` yok: kontrol/korku büyüleri bozmaz); hasar veren saldırı ya da büyüden sonra o turun sonunda biter (`p113.perde`) |
 | Set Sinerjisi | suret korkuttuğunda sarkaca +1 yük; sana karşı Counterspell ve Dispel Magic dezavantajlı | eşya kancası eksik |

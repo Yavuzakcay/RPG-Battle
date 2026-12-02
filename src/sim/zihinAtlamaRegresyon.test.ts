@@ -17,11 +17,13 @@ import { dispatch, GM_CONTEXT } from '../ui/session';
 import { partyAt } from './balance';
 import mc3 from './mc3-altin.json';
 import { signature } from './mc3EskiYeni';
-import { ZIHIN_VERSION } from '../battle/zihinSurum';
+import { ZIHIN_ACILIS_VERSION, ZIHIN_VERSION } from '../battle/zihinSurum';
+import { MORA_DENGE_VERSION } from '../battle/moraDengeSurum';
 
 const KAYITLAR = Object.entries((registry as unknown as { kagitlar: Record<string, { sheet: CharacterSheet }> }).kagitlar).filter(([, k]) => k.sheet.bossProfili);
-/** ZIHIN-ATLAMA-1 öncesi ağaç (birlesik 0cc23b87), kural sürümü 114, tohum 7. Mora ZIHIN-ATLAMA-2'de yeniden (kâğıtta DEX 14 → 13, AC 16). */
-const ALTIN: Record<string, string> = { mora: '9aca16b1', tarvok: 'afa0fa02', hex: 'b578fe2e' };
+/** ZIHIN-ATLAMA-1 öncesi ağaç (birlesik 0cc23b87), kural sürümü 114, tohum 7. Mora ZIHIN-ATLAMA-2'de yeniden (kâğıtta DEX 14 → 13, AC 16); MORA-CUBBE-VE-DENGE'de yeniden aynı ağaçta (DEX 14, cübbe 12 + 2: AC 16); MORA-CUBBE-VE-DENGE 3'te bugünkü ağaçtan (kâğıtta eski
+ * ağacın tanımadığı alanlar; bugünkü kod değişiklik öncesi veriyle eski altını aynen veriyor, fark yalnız veri: Faz 2 30d10 vb.). */
+const ALTIN: Record<string, string> = { mora: '5a5fe2cc', tarvok: 'afa0fa02', hex: 'b578fe2e' };
 
 function fnv(s: string): string {
   let h = 2166136261;
@@ -68,6 +70,24 @@ describe('ZIHIN-ATLAMA-1: ortak motor', () => {
     for (const id of ['col', 'kale', 'magara', 'orman']) {
       expect(signature(id, 3, 113), `${id} 113`).toBe(gold![id]);
       expect(signature(id, 3, ZIHIN_VERSION), `${id} 116`).toBe(signature(id, 3, ZIHIN_VERSION - 1));
+    }
+  }, 3_600_000);
+});
+
+describe('MORA-CUBBE-VE-DENGE 2–3 (kural sürümü 117, 118): açılış hamlesi ve denge alanları yalnız onları taşıyan kâğıt/eşyada', () => {
+  it('açılışsız kâğıt bosslar 117 ve 118 = 114 altını; Çöl/Kale/Mağara/Orman (3 tohum) 118 = 117 = 116', () => {
+    for (const [id, k] of KAYITLAR) {
+      if (k.sheet.bossProfili?.zihinAtlama) continue;
+      for (const v of [ZIHIN_ACILIS_VERSION, MORA_DENGE_VERSION]) {
+        const r = bossEnd(k.sheet, 7, v);
+        expect(r.ok).toBe(true);
+        expect(r.sig, `${id} ${v}`).toBe(ALTIN[id]);
+      }
+    }
+    for (const id of ['col', 'kale', 'magara', 'orman']) {
+      const v116 = signature(id, 3, ZIHIN_VERSION);
+      expect(signature(id, 3, ZIHIN_ACILIS_VERSION), `${id} 117`).toBe(v116);
+      expect(signature(id, 3, MORA_DENGE_VERSION), `${id} 118`).toBe(v116);
     }
   }, 3_600_000);
 });
