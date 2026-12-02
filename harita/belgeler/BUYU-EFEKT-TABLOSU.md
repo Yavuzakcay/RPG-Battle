@@ -25,15 +25,15 @@ Seviye grubu × sınıf. Bir büyü birden çok sınıfta sayılır; "Tümü" sa
 
 | Seviye | Sınıf | Toplam | Savaş dışı | Hazır | Genel | Eksik | Yeni anim. |
 |---|---|---|---|---|---|---|---|
-| 0–3 | Bard | 73 | 31 | 41 | 1 | 0 | 1 |
+| 0–3 | Bard | 73 | 31 | 42 | 0 | 0 | 0 |
 | 0–3 | Cleric | 58 | 22 | 36 | 0 | 0 | 0 |
-| 0–3 | Druid | 63 | 19 | 43 | 1 | 0 | 1 |
+| 0–3 | Druid | 63 | 19 | 44 | 0 | 0 | 0 |
 | 0–3 | Paladin | 30 | 10 | 20 | 0 | 0 | 0 |
-| 0–3 | Ranger | 40 | 14 | 25 | 1 | 0 | 1 |
-| 0–3 | Sorcerer | 85 | 17 | 66 | 2 | 0 | 2 |
+| 0–3 | Ranger | 40 | 14 | 26 | 0 | 0 | 0 |
+| 0–3 | Sorcerer | 85 | 17 | 68 | 0 | 0 | 0 |
 | 0–3 | Warlock | 40 | 12 | 28 | 0 | 0 | 0 |
-| 0–3 | Wizard | 110 | 36 | 72 | 2 | 0 | 2 |
-| 0–3 | **Tümü** | **183** | 53 | **128** | **2** | **0** | **2** |
+| 0–3 | Wizard | 110 | 36 | 74 | 0 | 0 | 0 |
+| 0–3 | **Tümü** | **183** | 53 | **130** | **0** | **0** | **0** |
 | 4–5 | Bard | 27 | 13 | 14 | 0 | 0 | 0 |
 | 4–5 | Cleric | 22 | 11 | 11 | 0 | 0 | 0 |
 | 4–5 | Druid | 33 | 11 | 22 | 0 | 0 | 0 |
@@ -50,9 +50,9 @@ Seviye grubu × sınıf. Bir büyü birden çok sınıfta sayılır; "Tümü" sa
 | 6–9 | Warlock | 20 | 6 | 14 | 0 | 0 | 0 |
 | 6–9 | Wizard | 58 | 22 | 34 | 2 | 0 | 1 |
 | 6–9 | **Tümü** | **84** | 34 | **48** | **2** | **0** | **1** |
-| **0–9** | **Tümü** | **339** | 114 | **221** | **4** | **0** | **3** |
+| **0–9** | **Tümü** | **339** | 114 | **223** | **2** | **0** | **1** |
 
-Savaşta kullanılan 225 büyünün 221'i hazır (98%), 4'i genel, 0'i eksik; 3 büyü yeni animasyon (ya da bağlama) bekliyor.
+Savaşta kullanılan 225 büyünün 223'i hazır (99%), 2'i genel, 0'i eksik; 1 büyü yeni animasyon (ya da bağlama) bekliyor.
 
 Türe göre (savaş büyüleri):
 
@@ -60,7 +60,7 @@ Türe göre (savaş büyüleri):
 |---|---|---|---|
 | koruma | 38 | 0 | 0 |
 | durum | 23 | 0 | 0 |
-| zemin | 16 | 3 | 0 |
+| zemin | 18 | 1 | 0 |
 | küre/alan | 18 | 0 | 0 |
 | çağırma | 16 | 0 | 0 |
 | iyileştirme | 11 | 0 | 0 |
@@ -139,7 +139,7 @@ Tür: mermi, ışın, koni, küre/alan, duvar, zemin, aura, çağırma, dönüş
 | feather-fall | 1 | Transmutation | koruma | `kendi:koruma-ruh` | E2: kendi:koruma-ruh | hazır | — |
 | find-familiar | 1 | Conjuration | çağırma | `cagir-dogal` |  | hazır | — |
 | floating-disk | 1 | Conjuration | yok | — | günlük/kart Game Master notu | savaş dışı | — |
-| fog-cloud | 1 | Conjuration | zemin | `yer-tutucu:.spell-zone` | renkli altıgen yer tutucusu (spec.color/icon) | genel | Zemin kutuları (kalıcı büyü alanı dokusu) |
+| fog-cloud | 1 | Conjuration | zemin | `zemin:doku/gaz-sis` |  | hazır | — |
 | goodberry | 1 | Conjuration | yok | — | günlük/kart Game Master notu | savaş dışı | — |
 | grease | 1 | Conjuration | zemin | `zemin:yuzey-gres`, `zemin:zemin-yag` | E2: zemin:zemin-yag | hazır | — |
 | guiding-bolt | 1 | Evocation | mermi | `darbe-buyu`, `gokten:gokten-yildiz` | E2: gokten:gokten-yildiz | hazır | — |
@@ -261,7 +261,7 @@ Tür: mermi, ışın, koni, küre/alan, duvar, zemin, aura, çağırma, dönüş
 | speak-with-dead | 3 | Necromancy | yok | — | günlük/kart Game Master notu | savaş dışı | — |
 | speak-with-plants | 3 | Transmutation | yok | — | günlük/kart Game Master notu | savaş dışı | — |
 | spirit-guardians | 3 | Conjuration | aura | `alan-isik`, `aura:aura-altin` | E2: aura:aura-altin | hazır | — |
-| stinking-cloud | 3 | Conjuration | zemin | `yer-tutucu:.spell-zone`, `durum:poison` | renkli altıgen yer tutucusu (spec.color/icon) | genel | Zemin kutuları (kalıcı büyü alanı dokusu) |
+| stinking-cloud | 3 | Conjuration | zemin | `zemin:doku/gaz-zehir`, `durum:poison` |  | hazır | — |
 | tiny-hut | 3 | Evocation | yok | — | günlük/kart Game Master notu | savaş dışı | — |
 | tongues | 3 | Divination | yok | — | günlük/kart Game Master notu | savaş dışı | — |
 | vampiric-touch | 3 | Necromancy | dokunuş | `darbe-buyu`, `darbe-buyu+ton(necrotic)` | E2: darbe-buyu+ton(necrotic) | hazır | — |
@@ -431,7 +431,7 @@ Tür: mermi, ışın, koni, küre/alan, duvar, zemin, aura, çağırma, dönüş
 
 | Aile | Büyü | Çözüm | Mevcut kaynak / E2 satırları | Büyüler |
 |---|---|---|---|---|
-| Zemin kutuları (kalıcı büyü alanı dokusu) (`zemin-kutu`) | 3 | E2 | zemin-kutulari.jpg: lav/kor, spor bulutu, diken/sarmaşık, mor girdap, buz rün halkası, duman halkası, bitki, kara halka | fog-cloud, stinking-cloud, delayed-blast-fireball |
+| Zemin kutuları (kalıcı büyü alanı dokusu) (`zemin-kutu`) | 1 | E2 | zemin-kutulari.jpg: lav/kor, spor bulutu, diken/sarmaşık, mor girdap, buz rün halkası, duman halkası, bitki, kara halka | delayed-blast-fireball |
 
 ### İçe aktarılmamış E2 ham sayfaları
 

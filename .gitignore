@@ -33,3 +33,6 @@ public/characters/_yedek-*/
 
 # Claude Code oturum önizleme ayarı (yerel)
 .claude/launch.json
+
+# KUCUK-ARTIKLAR-2: yerel paketle üretilen alt sınıf görsel tablosu (icerik/ verisi)
+harita/belgeler/ALT-SINIF-GORSEL-TABLOSU.yerel.md

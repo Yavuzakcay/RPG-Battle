@@ -201,7 +201,11 @@ export function makeCtx({ B, sprites, efektler, zones, ikonlar, have, simgeler =
     const z = zones[key];
     if (!z) return null;
     const names = (z.sprites ?? []).map((s) => (typeof s === 'string' ? s : s.name));
-    return names.filter((n) => have.has(`sprites/${n}.webp`)).length ? names[0].replace(/-\d+$/, '') : null;
+    if (names.filter((n) => have.has(`sprites/${n}.webp`)).length) return names[0].replace(/-\d+$/, '');
+    // YUZEY-HEX/YUZEY-GAZ-DOKU: sprite'sız zemin/gaz dokusu (`doku.katmanlar`, `doku.parcalar`, eski `doku.dosya`) da hazır görsel.
+    const d = z.doku ?? {};
+    const doku = [...(d.katmanlar ?? []).map((k) => k.dosya), ...Object.values(d.parcalar ?? {}).flat(), ...[d.dosya ?? []].flat()].filter((y) => have.has(`${y}.webp`));
+    return doku.length ? doku[0].replace(/^sprites\/doku\//, 'doku/').replace(/-(seyrek|yogun)?-?\d+$/, '') : null;
   };
   return { B, fx, simge, floatOf, loops, zoneSprites, ikonlar, dogrulama };
 }

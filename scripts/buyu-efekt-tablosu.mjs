@@ -1,7 +1,7 @@
 /**
  * Kuyruk E3: büyü × efekt tablosu (harita/belgeler/BUYU-EFEKT-TABLOSU.md) ve alt sınıf özelliği × görsel tablosu
  * (harita/belgeler/ALT-SINIF-GORSEL-TABLOSU.md). Salt okuma: oyun koduna, veriye, görsele dokunmaz; yalnız iki belgeyi yazar.
- * Kullanım: `npm run efekt-tablosu` (ek paket klasörü varsayılan `icerik/`; başka klasör: `npm run efekt-tablosu -- <klasör>`).
+ * Kullanım: `npm run efekt-tablosu` (ek paket satırları kurgusal fikstürden; yerel paket: `npm run efekt-tablosu -- icerik` → git dışı `ALT-SINIF-GORSEL-TABLOSU.yerel.md`).
  * Ek paket yoksa (bulut kopyası) kurgusal fikstürler (`tests/fixtures/paket-*.json`) kullanılır. Paket metni (açıklama) yazılmaz.
  */
 import fs from 'node:fs';
@@ -22,7 +22,7 @@ const B = read('data/efekt-baglama.json');
 const E = read('data/sprite-esleme.json');
 const SPR = read('data/efekt-sprites.json').effects;
 const E2 = fs.existsSync(path.join(root, 'data/efekt-e2.json')) ? read('data/efekt-e2.json') : { efektler: {}, simgeler: {} };
-const have = new Set([...ls('public/sprites').map((f) => `sprites/${f}`), ...ls('public/efektler').map((f) => `efektler/${f}`), ...ls('public/efekt').map((f) => `efekt/${f}`)]);
+const have = new Set([...ls('public/sprites').map((f) => `sprites/${f}`), ...ls('public/efektler').map((f) => `efektler/${f}`), ...ls('public/efekt').map((f) => `efekt/${f}`), ...ls('public/sprites/doku').map((f) => `sprites/doku/${f}`)]);
 const DOGRU = fs.existsSync(path.join(root, 'data/efekt-e2-dogrulama.json')) ? read('data/efekt-e2-dogrulama.json') : { efekt: {}, rozet: {} };
 const ctx = makeCtx({ B, sprites: SPR, efektler: { ...E.efektler, ...E2.efektler }, zones: E.zones, ikonlar: E.efektIkonlari, have, simgeler: E2.simgeler, dogrulama: DOGRU });
 const srd = read('data/srd/spells.json').spells;
@@ -194,8 +194,8 @@ export function featureRows(paketDir) {
   const kd = read('data/karadul.json').subclass;
   for (const f of kd.features) rows.push({ kaynak: 'imza (Karadul)', cls: kd.class ?? 'druid', sub: kd.id, id: f.id, ad: f.name.tr, level: f.level, ...featureVisual(KARADUL_ILKEL[f.id] ?? []) });
   // Ek paket: yerel klasör, yoksa kurgusal fikstürler.
-  const dir = path.join(root, paketDir);
-  const local = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.json')) : [];
+  const dir = paketDir ? path.join(root, paketDir) : null;
+  const local = dir && fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.json')) : [];
   const files = local.length ? local.map((f) => path.join(dir, f)) : fs.readdirSync(path.join(root, 'tests/fixtures')).filter((f) => /^paket-.*\.json$/.test(f)).map((f) => path.join(root, 'tests/fixtures', f));
   const src = local.length ? 'ek paket' : 'kurgusal fikstür';
   for (const file of files) {
@@ -217,7 +217,7 @@ function featureDoc({ rows, paketYerel, paketDosya }) {
     '`npm run efekt-tablosu` üretir (`scripts/buyu-efekt-tablosu.mjs`, kurallar `scripts/lib/buyu-efekt.mjs` `ILKEL_GORSEL`); elle düzenlenmez. Salt okuma. Paket metni (açıklama) yazılmaz: yalnız kimlik, ad, sınıf/alt sınıf, seviye, ilkel türü, aile ve sayı.', '',
     paketYerel
       ? `Ek paket: yerel klasörden okundu (${paketDosya.length} dosya).`
-      : `**Ek paket bu kopyada yok** (\`icerik/\` gitignore). Ek paket satırları yerine kurgusal fikstürler (\`tests/fixtures/paket-*.json\`, ${paketDosya.length} dosya) kullanıldı; ilkel → görsel eşlemesi (2. bölüm) gerçek paket için de aynıdır. Gerçek 97 alt sınıf / 395 özellik için yerelde \`npm run efekt-tablosu\` (ya da \`npm run efekt-tablosu -- <klasör>\`) çalıştırın; belge yeniden üretilir. Beklenen dağılım için \`harita/belgeler/PAKET-DURUM.md\` (yerelde üretilir).`, '',
+      : `**Ek paket bu kopyada yok** (\`icerik/\` gitignore). Ek paket satırları yerine kurgusal fikstürler (\`tests/fixtures/paket-*.json\`, ${paketDosya.length} dosya) kullanıldı; ilkel → görsel eşlemesi (2. bölüm) gerçek paket için de aynıdır. Gerçek 97 alt sınıf / 395 özellik için yerelde \`npm run efekt-tablosu -- icerik\` çalıştırın: yerel sonuç git dışı \`ALT-SINIF-GORSEL-TABLOSU.yerel.md\`'ye yazılır (bu belge yerel paket verisi taşımaz). Beklenen dağılım için \`harita/belgeler/PAKET-DURUM.md\` (yerelde üretilir).`, '',
     '**Durum:** hazır (özel bağlı efekt var), genel (yedek/varsayılan görsel), eksik (görsel yok, gerekir), gerekmez (pasif sayı/beceri/kaynak; günlük ve kart yeter), planlı/hikâye (savaşta etkisi yok). Özelliğin durumu ilkellerinin en kötüsü (gerekmez sayılmaz).', '',
     'Kaynaklar: çekirdek 12 = SRD 5.2.1 alt sınıfları (Görev AS2: uygulamada dış pakette aynı kimlikle, hepsi seçilebilir; mekanik `src/rules/fixtures/srd-alt-siniflar.json`, paket satırlarında tekrar edilmez). İmza: `data/imza.json` (11 alt sınıf; özellik → `eylemler`/`pasifler` alanlarından ilkel) + Karadul Çemberi (`data/karadul.json`, `src/battle/karadul.ts`). Olay yolları: paket `src/battle/paket/index.ts`, imza `src/battle/imza*.ts`, aura `auraCore.ts` (etki `auras` → groundFx).', '');
 
@@ -286,12 +286,16 @@ if (isMain) {
   const rows = spellRows();
   const a = spellDoc(rows);
   fs.writeFileSync(path.join(root, 'harita/belgeler/BUYU-EFEKT-TABLOSU.md'), a.text);
-  const fr = featureRows(process.argv[2] ?? 'icerik');
+  // KUCUK-ARTIKLAR-2: depodaki belge her zaman kurgusal fikstürden (yerel `icerik/` verisi depoya girmez). Yerel paket yalnız açık
+  // klasör argümanıyla okunur ve git dışı `ALT-SINIF-GORSEL-TABLOSU.yerel.md`'ye yazılır.
+  const yerelDir = process.argv[2];
+  const fr = featureRows(yerelDir ?? null);
   const b = featureDoc(fr);
-  fs.writeFileSync(path.join(root, 'harita/belgeler/ALT-SINIF-GORSEL-TABLOSU.md'), b.text);
+  const docName = fr.paketYerel ? 'ALT-SINIF-GORSEL-TABLOSU.yerel.md' : 'ALT-SINIF-GORSEL-TABLOSU.md';
+  fs.writeFileSync(path.join(root, 'harita/belgeler', docName), b.text);
   const s = a.stats;
   console.log(`BUYU-EFEKT-TABLOSU.md: ${rows.length} satır; savaşta ${s.fight} = hazır ${s.h}, genel ${s.g}, eksik ${s.e}; savaş dışı ${s.off}; yeni anim. ${s.n}; aile ${Object.keys(s.aileler).length}; E2 sayfası ${s.e2}; Gemini ${s.gemini} sayfa / ${s.geminiHucre} hücre; kod ${s.kod} madde`);
-  console.log(`ALT-SINIF-GORSEL-TABLOSU.md: ${b.stats.features} özellik, ${b.stats.aileler} aile${fr.paketYerel ? '' : ' (ek paket yok: kurgusal fikstür)'}`);
+  console.log(`${docName}: ${b.stats.features} özellik, ${b.stats.aileler} aile${fr.paketYerel ? '' : ' (ek paket yok: kurgusal fikstür)'}`);
 }
 
 export { spellDoc, featureDoc };

@@ -2691,6 +2691,10 @@
     "type": "fire",
     "label": "Yağlı Meşale Sopası"
    },
+   "passive": {
+    "light": 3,
+    "lightDim": 3
+   },
    "katalog": {
     "ref": "S2#48",
     "tr": "Yağlı Meşale Sopası",
@@ -16428,6 +16432,8 @@
    "attunement": false,
    "text": "Beş mücevher hattından birine çatlayacak ejderha yumurtası: hangi hatta döneceğini Yumurta Taşıyıcı'nın Alignment kararları ve en sık kullandığı yetenek ve beceri zarları belirler.",
    "effects": {},
+   "weight": 5.0,
+   "weightApprox": true,
    "offCombat": "Hikâye eşyası: yumurta Serüven'de çatlar; savaşta etkisi yok.",
    "katalog": {
     "ref": "BOSS#20",
@@ -16454,6 +16460,8 @@
    "attunement": false,
    "text": "Kozmik Anka'nın Küllerden Yeniden Doğuş ateşinden kalan kor yumurtası: kabuğu hâlâ yanan gökkuşağı alevleriyle sarılıdır.",
    "effects": {},
+   "weight": 5.0,
+   "weightApprox": true,
    "offCombat": "Hikâye eşyası: savaştaki Ember Egg yaratığı ayrı kayıttır; eşya olarak etkisi yok.",
    "katalog": {
     "ref": "BOSS#21",

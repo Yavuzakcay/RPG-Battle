@@ -2,6 +2,14 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## KUCUK-ARTIKLAR-2 B4: küçük artıklar (2026-12-03; kural/kayıt sürümü aynı)
+
+- **Galeri sayısı:** IBLIS-CUGGUL-KES commit'inde yapıldı (canavar 385, Bağlanmamış 53).
+- **Pitchtorch Club ışığı:** `data/items-katalog.json` `passive: { light: 3, lightDim: 3 }` = metindeki 15 ft parlak + 15 ft loş (Cinderheart/Phoenix Flame Torch ile aynı yol, taşıyan yayar). Test `src/battle/katalogA.test.ts`. Körüklü Alev hâlâ `planli`.
+- **Büyü efekt tablosu:** `scripts/lib/buyu-efekt.mjs` `zoneSprites` sprite'sız zemin/gaz dokusunu (`doku.katmanlar`, `doku.parcalar`, `doku.dosya`; `public/sprites/doku/`) hazır sayar: Fog Cloud `zemin:doku/gaz-sis`, Stinking Cloud `zemin:doku/gaz-zehir` (yer tutucu → hazır; savaşta hazır 221 → 223). `ALT-SINIF-GORSEL-TABLOSU.md` artık her zaman kurgusal fikstürden üretilir; yerel paket yalnız `npm run efekt-tablosu -- icerik` ile okunur ve git dışı `harita/belgeler/ALT-SINIF-GORSEL-TABLOSU.yerel.md`'ye yazılır (`.gitignore`).
+- **Yumurta ağırlığı:** Ember Egg'de de ağırlık yoktu; ikisine aynı varsayım `weight: 5`, `weightApprox: true` (SRD'de karşılığı yok). Karar bekliyor: gerçek ağırlık.
+- **`mc-karma` 3. seviye:** alt sınıf ilk sınıfın 3. seviyesinde geldiğinden 3. seviyede dört üye tek sınıflı (`classes` tek öğe → `syncClassFields` tek sınıfa indirir): Kaya Fighter 3 Champion (Defense, 3 ustalık, büyüsüz), Sena Paladin 3 Devotion (Defense, 2 ustalık, 4 hazır büyü; yemin büyüleri her zaman hazır; Invocation/`spellClass` boş), Ilgaz Rogue 3 Thief (2 uzmanlık, 2 ustalık, büyüsüz, Archery yok), Deniz Cleric 3 Life (3 cantrip + 6 hazır + alan büyüleri; donanım aynı, zırhsız). `src/sim/balance.test.ts` MC7 testi "3. seviyede hata" bekliyordu: artık 3. seviyede tek sınıflı ve alt sınıflı, verisiz 7. seviyede hata bekler. Parti 3. seviyede ölçülmedi.
+
 ## KUCUK-ARTIKLAR-2 B3: EFEKT-IKI-SAYFA kontak sayfası (2026-12-03)
 
 - Kontak sayfası `node scripts/efekt-kontak.mjs <çıktı.jpg> <kaynak,...>` (şeritler `data/efekt-e2.json` `kaynak` alanından, koyu #1c1f26 ve sıcak gri #8a8170 zeminde, kaydın karışımıyla); çıktı `harita/belgeler/efekt-iki-sayfa/kontrol.jpg` (8 rozet + 6 imza efekti).

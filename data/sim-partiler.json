@@ -1950,7 +1950,7 @@
         ]
       },
       "not": "Görev MC7: Fighter (Champion) / Wizard. 5. seviyede Fighter 3 / Wizard 2 (Defense, Wizard 3 cantrip + 5 hazır büyü, Chain Mail + kalkan), 9. seviyede Fighter 5 / Wizard 4 (Evoker; iki sınıfın 4. seviye ASI'si). Ön koşullar STR 13, INT 13.",
-      "levels": {
+      "levels": { "3": {"classes": [{"classId": "fighter", "level": 3, "subclassId": "champion"}], "advancements": [{"level": 1, "featId": "defense", "classId": "fighter"}], "weaponMasteries": ["longsword", "javelin", "greatsword"], "spellNames": []},
         "9": {
           "classes": [
             {
@@ -2091,7 +2091,7 @@
         }
       },
       "not": "Görev MC7: Paladin (Oath of Devotion) / Warlock. 5. seviyede Paladin 3 / Warlock 2 (Defense, 3 Invocation, Pact Magic ayrı havuz; Protection from Evil and Good iki listede, Warlock'a bağlı `spellClass`), 9. seviyede Paladin 5 / Warlock 4 (Fiend Patron). Ön koşullar STR 13, CHA 13.",
-      "levels": {
+      "levels": { "3": {"classes": [{"classId": "paladin", "level": 3, "subclassId": "oath-of-devotion"}], "advancements": [{"level": 2, "featId": "defense", "classId": "paladin"}], "weaponMasteries": ["longsword", "javelin"], "spellNames": ["Cure Wounds", "Searing Smite", "Divine Favor", "Bless"], "invocations": [], "spellClass": {}},
         "9": {
           "classes": [
             {
@@ -2220,7 +2220,7 @@
         ]
       },
       "not": "Görev MC7: Rogue (Thief) / Ranger. 5. seviyede Rogue 3 / Ranger 2 (Archery, ek sınıf becerisi Survival), 9. seviyede Rogue 5 / Ranger 4 (Hunter, Colossus Slayer). Ön koşullar DEX 13, WIS 13.",
-      "levels": {
+      "levels": { "3": {"classes": [{"classId": "rogue", "level": 3, "subclassId": "thief"}], "advancements": [], "weaponMasteries": ["shortbow", "rapier"], "spellNames": []},
         "9": {
           "classes": [
             {
@@ -2338,7 +2338,7 @@
         ]
       },
       "not": "Görev MC7: Cleric (Life Domain) / Monk, zırhsız ve kalkansız (Unarmored Defense DEX + WIS, Martial Arts). 5. seviyede Cleric 3 / Monk 2, 9. seviyede Cleric 5 / Monk 4 (Warrior of the Open Hand). Ön koşullar WIS 13, DEX 13.",
-      "levels": {
+      "levels": { "3": {"classes": [{"classId": "cleric", "level": 3, "subclassId": "life-domain"}], "advancements": [], "spellNames": ["Sacred Flame", "Guidance", "Spare the Dying", "Healing Word", "Cure Wounds", "Guiding Bolt", "Bless", "Spiritual Weapon", "Aid", "Shield of Faith", "Inflict Wounds", "Sanctuary"]},
         "9": {
           "classes": [
             {

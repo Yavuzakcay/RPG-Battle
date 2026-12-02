@@ -79,4 +79,9 @@ describe('KATALOG-1 A: silahlar', () => {
     expect(items.some((i) => i.name === 'Giant-Sinew Longbow')).toBe(true);
     expect(items.some((i) => i.name === 'Titanstring Longbow')).toBe(false);
   });
+  it('KUCUK-ARTIKLAR-2: Pitchtorch Club 15 ft parlak + 15 ft loş ışık (passive.light)', () => {
+    const e = itemParts(['Pitchtorch Club'], 'p1').effects.find((x) => x.id === 'item:pitchtorch-club');
+    expect(e?.light).toBe(3);
+    expect(e?.lightDim).toBe(3);
+  });
 });

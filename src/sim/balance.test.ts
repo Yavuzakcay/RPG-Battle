@@ -126,7 +126,9 @@ describe('denge simülasyonu', () => {
         expect(c.classLevels).toMatchObject(Object.fromEntries(classesOf(s).map((e) => [e.classId, e.level])));
       }
     }
-    expect(() => partyAt(3, 'mc-karma')).toThrow();
+    // KUCUK-ARTIKLAR-2: 3. seviye verisi var (alt sınıf 3. seviyede geldiğinden üyeler o seviyede tek sınıflı); verisiz seviye hâlâ hata.
+    for (const s of partyAt(3, 'mc-karma')) { expect(s.level).toBe(3); expect(s.classes).toBeUndefined(); expect(s.subclassId).toBeTruthy(); }
+    expect(() => partyAt(7, 'mc-karma')).toThrow();
   });
   it('Frenzy simülasyonda çalışır (Barbarian partisi, 3. ve 5. seviye; sayaç)', () => {
     setPartyKind('barbar');
