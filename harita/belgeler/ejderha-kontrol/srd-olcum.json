@@ -1,0 +1,842 @@
+[
+ {
+  "id": "red-dragon-wyrmling",
+  "renk": "red",
+  "yas": "wyrmling",
+  "boyut": "M",
+  "kenar": 256,
+  "kesim": [
+   852,
+   565
+  ],
+  "parca": 1,
+  "atilanParca": 0,
+  "atilanPx": 0,
+  "morPx": 82946,
+  "koyu": [
+   153,
+   51,
+   46
+  ],
+  "leke": 0
+ },
+ {
+  "id": "young-red-dragon",
+  "renk": "red",
+  "yas": "young",
+  "boyut": "L",
+  "kenar": 384,
+  "kesim": [
+   929,
+   823
+  ],
+  "parca": 2,
+  "atilanParca": 0,
+  "atilanPx": 0,
+  "morPx": 179878,
+  "koyu": [
+   152,
+   50,
+   45
+  ],
+  "leke": 0
+ },
+ {
+  "id": "adult-red-dragon",
+  "renk": "red",
+  "yas": "adult",
+  "boyut": "H",
+  "kenar": 512,
+  "kesim": [
+   1010,
+   997
+  ],
+  "parca": 1,
+  "atilanParca": 0,
+  "atilanPx": 0,
+  "morPx": 194740,
+  "koyu": [
+   171,
+   45,
+   38
+  ],
+  "leke": 0
+ },
+ {
+  "id": "ancient-red-dragon",
+  "renk": "red",
+  "yas": "ancient",
+  "boyut": "G",
+  "kenar": 768,
+  "kesim": [
+   1007,
+   1052
+  ],
+  "parca": 1,
+  "atilanParca": 0,
+  "atilanPx": 0,
+  "morPx": 351157,
+  "koyu": [
+   153,
+   53,
+   47
+  ],
+  "leke": 0
+ },
+ {
+  "id": "blue-dragon-wyrmling",
+  "renk": "blue",
+  "yas": "wyrmling",
+  "boyut": "M",
+  "kenar": 256,
+  "kesim": [
+   853,
+   564
+  ],
+  "parca": 3,
+  "atilanParca": 0,
+  "atilanPx": 0,
+  "morPx": 37432,
+  "koyu": [
+   35,
+   53,
+   98
+  ],
+  "leke": 568
+ },
+ {
+  "id": "young-blue-dragon",
+  "renk": "blue",
+  "yas": "young",
+  "boyut": "L",
+  "kenar": 384,
+  "kesim": [
+   931,
+   823
+  ],
+  "parca": 6,
+  "atilanParca": 0,
+  "atilanPx": 0,
+  "morPx": 70737,
+  "koyu": [
+   34,
+   54,
+   99
+  ],
+  "leke": 717
+ },
+ {
+  "id": "adult-blue-dragon",
+  "renk": "blue",
+  "yas": "adult",
+  "boyut": "H",
+  "kenar": 512,
+  "kesim": [
+   1014,
+   996
+  ],
+  "parca": 7,
+  "atilanParca": 0,
+  "atilanPx": 0,
+  "morPx": 101971,
+  "koyu": [
+   37,
+   57,
+   105
+  ],
+  "leke": 4256
+ },
+ {
+  "id": "ancient-blue-dragon",
+  "renk": "blue",
+  "yas": "ancient",
+  "boyut": "G",
+  "kenar": 768,
+  "kesim": [
+   1006,
+   1053
+  ],
+  "parca": 5,
+  "atilanParca": 0,
+  "atilanPx": 0,
+  "morPx": 101108,
+  "koyu": [
+   43,
+   59,
+   104
+  ],
+  "leke": 2059
+ },
+ {
+  "id": "green-dragon-wyrmling",
+  "renk": "green",
+  "yas": "wyrmling",
+  "boyut": "M",
+  "kenar": 256,
+  "kesim": [
+   850,
+   565
+  ],
+  "parca": 2,
+  "atilanParca": 0,
+  "atilanPx": 0,
+  "morPx": 23671,
+  "koyu": [
+   18,
+   48,
+   38
+  ],
+  "leke": 0
+ },
+ {
+  "id": "young-green-dragon",
+  "renk": "green",
+  "yas": "young",
+  "boyut": "L",
+  "kenar": 384,
+  "kesim": [
+   982,
+   716
+  ],
+  "parca": 11,
+  "atilanParca": 0,
+  "atilanPx": 0,
+  "morPx": 40758,
+  "koyu": [
+   15,
+   43,
+   38
+  ],
+  "leke": 0
+ },
+ {
+  "id": "adult-green-dragon",
+  "renk": "green",
+  "yas": "adult",
+  "boyut": "H",
+  "kenar": 512,
+  "kesim": [
+   1010,
+   996
+  ],
+  "parca": 7,
+  "atilanParca": 0,
+  "atilanPx": 0,
+  "morPx": 85658,
+  "koyu": [
+   22,
+   38,
+   30
+  ],
+  "leke": 0
+ },
+ {
+  "id": "ancient-green-dragon",
+  "renk": "green",
+  "yas": "ancient",
+  "boyut": "G",
+  "kenar": 768,
+  "kesim": [
+   1007,
+   1054
+  ],
+  "parca": 15,
+  "atilanParca": 0,
+  "atilanPx": 0,
+  "morPx": 0,
+  "koyu": [
+   25,
+   38,
+   31
+  ],
+  "leke": 0
+ },
+ {
+  "id": "black-dragon-wyrmling",
+  "renk": "black",
+  "yas": "wyrmling",
+  "boyut": "M",
+  "kenar": 256,
+  "kesim": [
+   847,
+   564
+  ],
+  "parca": 7,
+  "atilanParca": 0,
+  "atilanPx": 0,
+  "morPx": 165830,
+  "koyu": [
+   53,
+   48,
+   54
+  ],
+  "leke": 0
+ },
+ {
+  "id": "young-black-dragon",
+  "renk": "black",
+  "yas": "young",
+  "boyut": "L",
+  "kenar": 384,
+  "kesim": [
+   962,
+   804
+  ],
+  "parca": 6,
+  "atilanParca": 0,
+  "atilanPx": 0,
+  "morPx": 288702,
+  "koyu": [
+   48,
+   44,
+   50
+  ],
+  "leke": 0
+ },
+ {
+  "id": "adult-black-dragon",
+  "renk": "black",
+  "yas": "adult",
+  "boyut": "H",
+  "kenar": 512,
+  "kesim": [
+   1010,
+   996
+  ],
+  "parca": 9,
+  "atilanParca": 0,
+  "atilanPx": 0,
+  "morPx": 457733,
+  "koyu": [
+   58,
+   53,
+   59
+  ],
+  "leke": 0
+ },
+ {
+  "id": "ancient-black-dragon",
+  "renk": "black",
+  "yas": "ancient",
+  "boyut": "G",
+  "kenar": 768,
+  "kesim": [
+   1006,
+   1040
+  ],
+  "parca": 12,
+  "atilanParca": 0,
+  "atilanPx": 0,
+  "morPx": 537720,
+  "koyu": [
+   54,
+   48,
+   52
+  ],
+  "leke": 0
+ },
+ {
+  "id": "white-dragon-wyrmling",
+  "renk": "white",
+  "yas": "wyrmling",
+  "boyut": "M",
+  "kenar": 256,
+  "kesim": [
+   852,
+   563
+  ],
+  "parca": 6,
+  "atilanParca": 0,
+  "atilanPx": 0,
+  "morPx": 30132,
+  "koyu": [
+   85,
+   111,
+   139
+  ],
+  "leke": 0
+ },
+ {
+  "id": "young-white-dragon",
+  "renk": "white",
+  "yas": "young",
+  "boyut": "L",
+  "kenar": 384,
+  "kesim": [
+   966,
+   804
+  ],
+  "parca": 7,
+  "atilanParca": 0,
+  "atilanPx": 0,
+  "morPx": 46757,
+  "koyu": [
+   68,
+   102,
+   134
+  ],
+  "leke": 0
+ },
+ {
+  "id": "adult-white-dragon",
+  "renk": "white",
+  "yas": "adult",
+  "boyut": "H",
+  "kenar": 512,
+  "kesim": [
+   1010,
+   996
+  ],
+  "parca": 5,
+  "atilanParca": 0,
+  "atilanPx": 0,
+  "morPx": 57620,
+  "koyu": [
+   55,
+   82,
+   111
+  ],
+  "leke": 0
+ },
+ {
+  "id": "ancient-white-dragon",
+  "renk": "white",
+  "yas": "ancient",
+  "boyut": "G",
+  "kenar": 768,
+  "kesim": [
+   1008,
+   1046
+  ],
+  "parca": 3,
+  "atilanParca": 0,
+  "atilanPx": 0,
+  "morPx": 70201,
+  "koyu": [
+   54,
+   75,
+   104
+  ],
+  "leke": 0
+ },
+ {
+  "id": "gold-dragon-wyrmling",
+  "renk": "gold",
+  "yas": "wyrmling",
+  "boyut": "M",
+  "kenar": 256,
+  "kesim": [
+   852,
+   565
+  ],
+  "parca": 7,
+  "atilanParca": 0,
+  "atilanPx": 0,
+  "morPx": 30414,
+  "koyu": [
+   103,
+   48,
+   18
+  ],
+  "leke": 0
+ },
+ {
+  "id": "young-gold-dragon",
+  "renk": "gold",
+  "yas": "young",
+  "boyut": "L",
+  "kenar": 384,
+  "kesim": [
+   929,
+   856
+  ],
+  "parca": 3,
+  "atilanParca": 0,
+  "atilanPx": 0,
+  "morPx": 60210,
+  "koyu": [
+   97,
+   41,
+   15
+  ],
+  "leke": 0
+ },
+ {
+  "id": "adult-gold-dragon",
+  "renk": "gold",
+  "yas": "adult",
+  "boyut": "H",
+  "kenar": 512,
+  "kesim": [
+   1009,
+   996
+  ],
+  "parca": 8,
+  "atilanParca": 0,
+  "atilanPx": 0,
+  "morPx": 81675,
+  "koyu": [
+   98,
+   40,
+   15
+  ],
+  "leke": 0
+ },
+ {
+  "id": "ancient-gold-dragon",
+  "renk": "gold",
+  "yas": "ancient",
+  "boyut": "G",
+  "kenar": 768,
+  "kesim": [
+   1006,
+   1057
+  ],
+  "parca": 12,
+  "atilanParca": 0,
+  "atilanPx": 0,
+  "morPx": 40162,
+  "koyu": [
+   84,
+   32,
+   15
+  ],
+  "leke": 0
+ },
+ {
+  "id": "silver-dragon-wyrmling",
+  "renk": "silver",
+  "yas": "wyrmling",
+  "boyut": "M",
+  "kenar": 256,
+  "kesim": [
+   852,
+   565
+  ],
+  "parca": 4,
+  "atilanParca": 0,
+  "atilanPx": 0,
+  "morPx": 34955,
+  "koyu": [
+   60,
+   73,
+   98
+  ],
+  "leke": 0
+ },
+ {
+  "id": "young-silver-dragon",
+  "renk": "silver",
+  "yas": "young",
+  "boyut": "L",
+  "kenar": 384,
+  "kesim": [
+   929,
+   823
+  ],
+  "parca": 5,
+  "atilanParca": 0,
+  "atilanPx": 0,
+  "morPx": 60230,
+  "koyu": [
+   55,
+   68,
+   94
+  ],
+  "leke": 0
+ },
+ {
+  "id": "adult-silver-dragon",
+  "renk": "silver",
+  "yas": "adult",
+  "boyut": "H",
+  "kenar": 512,
+  "kesim": [
+   1026,
+   996
+  ],
+  "parca": 3,
+  "atilanParca": 0,
+  "atilanPx": 0,
+  "morPx": 81298,
+  "koyu": [
+   55,
+   69,
+   95
+  ],
+  "leke": 0
+ },
+ {
+  "id": "ancient-silver-dragon",
+  "renk": "silver",
+  "yas": "ancient",
+  "boyut": "G",
+  "kenar": 768,
+  "kesim": [
+   1007,
+   1043
+  ],
+  "parca": 6,
+  "atilanParca": 0,
+  "atilanPx": 0,
+  "morPx": 120000,
+  "koyu": [
+   57,
+   68,
+   93
+  ],
+  "leke": 0
+ },
+ {
+  "id": "bronze-dragon-wyrmling",
+  "renk": "bronze",
+  "yas": "wyrmling",
+  "boyut": "M",
+  "kenar": 256,
+  "kesim": [
+   859,
+   565
+  ],
+  "parca": 3,
+  "atilanParca": 0,
+  "atilanPx": 0,
+  "morPx": 28969,
+  "koyu": [
+   65,
+   34,
+   29
+  ],
+  "leke": 0
+ },
+ {
+  "id": "young-bronze-dragon",
+  "renk": "bronze",
+  "yas": "young",
+  "boyut": "L",
+  "kenar": 384,
+  "kesim": [
+   937,
+   823
+  ],
+  "parca": 6,
+  "atilanParca": 0,
+  "atilanPx": 0,
+  "morPx": 109798,
+  "koyu": [
+   67,
+   37,
+   29
+  ],
+  "leke": 0
+ },
+ {
+  "id": "adult-bronze-dragon",
+  "renk": "bronze",
+  "yas": "adult",
+  "boyut": "H",
+  "kenar": 512,
+  "kesim": [
+   1010,
+   997
+  ],
+  "parca": 8,
+  "atilanParca": 0,
+  "atilanPx": 0,
+  "morPx": 129312,
+  "koyu": [
+   78,
+   45,
+   37
+  ],
+  "leke": 0
+ },
+ {
+  "id": "ancient-bronze-dragon",
+  "renk": "bronze",
+  "yas": "ancient",
+  "boyut": "G",
+  "kenar": 768,
+  "kesim": [
+   1006,
+   1053
+  ],
+  "parca": 7,
+  "atilanParca": 0,
+  "atilanPx": 0,
+  "morPx": 204331,
+  "koyu": [
+   66,
+   42,
+   37
+  ],
+  "leke": 0
+ },
+ {
+  "id": "brass-dragon-wyrmling",
+  "renk": "brass",
+  "yas": "wyrmling",
+  "boyut": "M",
+  "kenar": 256,
+  "kesim": [
+   852,
+   565
+  ],
+  "parca": 6,
+  "atilanParca": 0,
+  "atilanPx": 0,
+  "morPx": 15865,
+  "koyu": [
+   91,
+   46,
+   32
+  ],
+  "leke": 0
+ },
+ {
+  "id": "young-brass-dragon",
+  "renk": "brass",
+  "yas": "young",
+  "boyut": "L",
+  "kenar": 384,
+  "kesim": [
+   930,
+   823
+  ],
+  "parca": 3,
+  "atilanParca": 0,
+  "atilanPx": 0,
+  "morPx": 37260,
+  "koyu": [
+   90,
+   40,
+   28
+  ],
+  "leke": 0
+ },
+ {
+  "id": "adult-brass-dragon",
+  "renk": "brass",
+  "yas": "adult",
+  "boyut": "H",
+  "kenar": 512,
+  "kesim": [
+   1010,
+   996
+  ],
+  "parca": 10,
+  "atilanParca": 0,
+  "atilanPx": 0,
+  "morPx": 56454,
+  "koyu": [
+   90,
+   39,
+   26
+  ],
+  "leke": 0
+ },
+ {
+  "id": "ancient-brass-dragon",
+  "renk": "brass",
+  "yas": "ancient",
+  "boyut": "G",
+  "kenar": 768,
+  "kesim": [
+   1006,
+   1041
+  ],
+  "parca": 5,
+  "atilanParca": 0,
+  "atilanPx": 0,
+  "morPx": 95248,
+  "koyu": [
+   85,
+   38,
+   28
+  ],
+  "leke": 0
+ },
+ {
+  "id": "copper-dragon-wyrmling",
+  "renk": "copper",
+  "yas": "wyrmling",
+  "boyut": "M",
+  "kenar": 256,
+  "kesim": [
+   602,
+   642
+  ],
+  "parca": 3,
+  "atilanParca": 3,
+  "atilanPx": 195,
+  "morPx": 11441,
+  "koyu": [
+   118,
+   40,
+   30
+  ],
+  "leke": 0
+ },
+ {
+  "id": "young-copper-dragon",
+  "renk": "copper",
+  "yas": "young",
+  "boyut": "L",
+  "kenar": 384,
+  "kesim": [
+   926,
+   781
+  ],
+  "parca": 4,
+  "atilanParca": 0,
+  "atilanPx": 0,
+  "morPx": 76657,
+  "koyu": [
+   121,
+   41,
+   31
+  ],
+  "leke": 0
+ },
+ {
+  "id": "adult-copper-dragon",
+  "renk": "copper",
+  "yas": "adult",
+  "boyut": "H",
+  "kenar": 512,
+  "kesim": [
+   992,
+   1007
+  ],
+  "parca": 4,
+  "atilanParca": 1,
+  "atilanPx": 2,
+  "morPx": 65911,
+  "koyu": [
+   119,
+   38,
+   29
+  ],
+  "leke": 0
+ },
+ {
+  "id": "ancient-copper-dragon",
+  "renk": "copper",
+  "yas": "ancient",
+  "boyut": "G",
+  "kenar": 768,
+  "kesim": [
+   1008,
+   1055
+  ],
+  "parca": 9,
+  "atilanParca": 0,
+  "atilanPx": 0,
+  "morPx": 173307,
+  "koyu": [
+   124,
+   39,
+   30
+  ],
+  "leke": 0
+ }
+]
