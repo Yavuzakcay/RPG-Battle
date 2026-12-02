@@ -10,7 +10,7 @@
 |---|---|---|---|---|---|
 | Büyü | 339 | 190 | 40 | 109 | efekt 228, ikon 2, yedek 109 |
 | Eşya | 819 | 819 | 0 | 0 | ikon 819 |
-| Canavar | 385 | 345 | 40 | 0 | jeton 385 |
+| Canavar | 385 | 385 | 0 | 0 | jeton 385 |
 | Tür | 10 | 10 | 0 | 0 | jeton 10 |
 | Alt soy | 41 | 34 | 7 | 0 | jeton 41 |
 | Sınıf | 12 | 12 | 0 | 0 | jeton 12 |
@@ -24,9 +24,9 @@
 | Harita nesnesi | 34 | 34 | 0 | 0 | efekt 34 |
 | Büyü alanı (savaşta) | 36 | 36 | 0 | 0 | efekt 36 |
 | Zar teması | 80 | 80 | 0 | 0 | ikon 80 |
-| **Toplam** | **1967** | **1704** | **87** | **176** | |
+| **Toplam** | **1967** | **1744** | **47** | **176** | |
 
-Dungeondex denetimi: Dungeondex'in 1802 kaydının hepsi eşlemede, her `ref` çözülüyor (public/ dosyası ya da `yedekler` anahtarı): sorun 0. CSV 189 satır.
+Dungeondex denetimi: Dungeondex'in 1802 kaydının hepsi eşlemede, her `ref` çözülüyor (public/ dosyası ya da `yedekler` anahtarı): sorun 0. CSV 149 satır.
 
 ## Eksik ve düzeltilecek
 
@@ -39,7 +39,7 @@ Büyükten küçüğe (kayıt sayısı × oyuncunun gördüğü yer). Görsel ek
 | 3 | Harita nesnesi sprite'ı | 0/34 emoji | Haritada nesne emoji (yazı tipine göre değişir, telefonda farklı görünür) | Gemini: `assets-ham/sprite/nesne-<ad>.png` → `npm run sprite-ice` |
 | 4 | Zar temaları | 80 tanımlı, 80 setli; 0 Alignment seti yok; 100 hedefine 20 tema tanımsız | Alignment zarları klasik görselle (3D renkleri farklı) | Gemini: 9 Alignment seti + 20 yeni tema (bkz. e) |
 | 5 | Büyüye özel efekt (genel efektli savaş büyüsü) | 36 | Savaşta aile efekti oynuyor (ör. `darbe-buyu`, `alan-psisik`, durum döngüsü); oyun çalışır, ayırt edicilik düşük | İsteğe bağlı: `efekt-<kimlik>` hücreleri (E-serisi sayfa) |
-| 6 | Ejderha yaş görselleri | 40 canavar (10 renk × 4 yaş) aynı çözülmüş görüntü | Yaş farkı yalnız boyla görünür | Gemini: 30 yeni çizim (young/adult/ancient), dosya adı aynı kalır |
+| 6 | Ejderha yaş görselleri | 0 canavar (10 renk × 4 yaş) aynı çözülmüş görüntü | Yaş farkı yalnız boyla görünür | Gemini: 30 yeni çizim (young/adult/ancient), dosya adı aynı kalır |
 | 7 | Kalıcı büyü alanı dokusu | 0 renkli altıgen + 0 varsayılan aura |  | Gemini: zemin hücresi (`efekt-zemin-<kimlik>`) |
 | 8 | Mobil okunabilirlik | — | 390×844 dikeyde jeton ≈ 21 px, rozet ≈ 7 px (bkz. f) | Kod/tasarım: dar ekranda yakınlaştırma ya da rozet ölçeği (bu görevde değiştirilmedi) |
 | 9 | Yüzey `warning` | 1 | Çığ uyarı yüzeyi renkli altıgen | Gemini: `yuzey-warning-1` |
@@ -940,9 +940,9 @@ Tür `src/rules/itemCategory.ts` (`itemKind`: SRD sihirli eşya türü + ad söz
 
 ## (c) Canavarlar (330)
 
-Jeton: `public/monsters/<kimlik>.webp` (256×256; `monsterAvatar`). **385/330 dosyası var, silüet ya da yer tutucu yok** (yer tutucu baş harfli daire yalnız Game Master'ın eklediği özel canavarda). Klasör 352 dosya = 330 ana + 22 `-uyku`; çözülmüş piksel özdeşliğiyle 316 farklı görüntü.
+Jeton: `public/monsters/<kimlik>.webp` (256×256; `monsterAvatar`). **385/330 dosyası var, silüet ya da yer tutucu yok** (yer tutucu baş harfli daire yalnız Game Master'ın eklediği özel canavarda). Klasör 352 dosya = 330 ana + 22 `-uyku`; çözülmüş piksel özdeşliğiyle 346 farklı görüntü.
 
-**Genel (40):** ejderhaların dört yaşı (wyrmling, young, adult, ancient) aynı görüntü, 10 renk: black (4), blue (4), brass (4), bronze (4), copper (4), gold (4), green (4), red (4), silver (4), white (4). Uyuyan varyant (`-uyku`, 22): `adult-gold-dragon`, `adult-red-dragon`, `ancient-gold-dragon`, `ancient-red-dragon`, `bandit-captain`, `bandit`, `brown-bear`, `dire-wolf`, `goblin-warrior`, `gold-dragon-wyrmling`, `hell-hound`, `hill-giant`, `hobgoblin-warrior`, `minotaur-of-baphomet`, `ogre`, `owlbear`, `red-dragon-wyrmling`, `troll`, `wolf`, `wyvern`, `young-gold-dragon`, `young-red-dragon`.
+**Genel (0):** ejderhaların dört yaşı (wyrmling, young, adult, ancient) aynı görüntü, 0 renk: . Uyuyan varyant (`-uyku`, 22): `adult-gold-dragon`, `adult-red-dragon`, `ancient-gold-dragon`, `ancient-red-dragon`, `bandit-captain`, `bandit`, `brown-bear`, `dire-wolf`, `goblin-warrior`, `gold-dragon-wyrmling`, `hell-hound`, `hill-giant`, `hobgoblin-warrior`, `minotaur-of-baphomet`, `ogre`, `owlbear`, `red-dragon-wyrmling`, `troll`, `wolf`, `wyvern`, `young-gold-dragon`, `young-red-dragon`.
 
 | Boyut | Kayıt | Görsel ölçek (`token-sizes.json`) | Jeton çapı / altıgen yüksekliği | `multiHex` açıkken altıgen |
 |---|---|---|---|---|

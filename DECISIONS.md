@@ -2,6 +2,30 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## EJDERHA-ICE-AKTAR: 40 SRD ejderha jetonu, 5 taş ejderha hattı, Kristal/Ametist adları (2026-12-03; yalnız görünüm + ad, kural/kayıt sürümü değişmedi)
+
+- **Kaynak:** ejderha ham görselleri `assets-ham/dragon/` (`scripts/boss-gorsel.mjs` `--ejderha-kaynak`, `scripts/ejderha-jeton.mjs` `--kaynak`).
+  Zemin ayırma çekirdeği `scripts/boss-gorsel.mjs`'ten `scripts/lib/zemin-kesim.mjs`'e taşındı (cim/hex/mora çıktısı bayt bayt aynı);
+  eklenenler: bağlı bileşen kesimi `bilesenler`/`figurler` (en büyük N bileşen gövde, gövde kutusunun dışındaki kopuk parça atılır),
+  zemin modelleri `satir`/`izgara` (vinyetli zemin; gamlet `izgara`), `morKaydir` (gövde tonuyla mor arası ton yayındaki koyu pikseller
+  gövde tonuna), `efektSil` (yalnız dış saydam bölgeye bağlı efekt pikselleri; gövdeye delik açmaz), `kopukSil`.
+- **SRD 40 jeton** (`node scripts/ejderha-jeton.mjs`): 2×2 sayfa, yaş konumdan; kare jeton, kenar boyut sınıfından (M 256, L 384,
+  H 512, G 768; jeton haritada H ×2 / G ×3 büyür). Eski 40 jeton git dışı `assets-ham/_yedek/ejderha-jeton-eski/`. Ağız efektleri:
+  mavi şimşek renk ölçütüyle; altın/gümüş leke, bronz şimşek ve bakır sıçraması renk ölçütü ağız içini deldiği için jeton koordinatında
+  elle ölçülmüş kutularla (`SIL`). Beyaz/gümüşte pembe saçak yok. Uyuyan görseller (`*-uyku.webp`, kırmızı ve altın 8 dosya) dokunulmadı.
+- **Taş ejderhaları:** 15 görsel yeniden kesildi (eski 15 `assets-ham/_yedek/tas-ejderha-eski/`); Alfa bağlı sürüm `-a` kaldı, `-b`
+  sürümleri `alphadrake-b`/`alphawyrm-b` olarak kesildi, bağlanmadı. Kadim görselleri `alphawyrm`, `omegawyrm`, `deltawyrm`, `sigmawyrm`,
+  `gammawyrm` `public/boss/` altında, bağlanmadı, stat bloğu yok (`data/boss-gorsel.json` `kadimEjderha`). Düzeltmeler: omega yetişkin
+  gölgesi, delta yetişkin mor halesi, sigma yetişkin gökkuşağı/parıltı, alfa ağız şimşeği (`DUZELT`). Yumurta ikonu dokunulmadı.
+- **Ad:** Sigma → **Kristal (Crystal)**, Gamma → **Ametist (Amethyst)** (`scripts/katalog-f2-kadim.mjs` `HATLAR`, ÖZELLİKLER,
+  PROSPEKTÜS, üretilen veri ve açıklamalar TR/EN). ⚠ Karar bekliyor: `katalogF2.test.ts` yasak adı tek kelime "amethyst" iken bileşik
+  ada daraltıldı ("Amethyst Dragon"; Crystal'daki emsal gibi). Alfa/Omega/Delta `renk` alanları hâlâ mavi/kırmızı/yeşil, belgeler
+  Safir/Yakut/Zümrüt diyor: karar bekliyor.
+- **Kontrol:** `harita/belgeler/ejderha-kontrol/` (`srd-koyu/acik.jpg`, `mucevher-koyu/acik.jpg`, `olcek-yetiskin.jpg` ←
+  `node scripts/ejderha-kontrol.mjs`; ölçek sayfası uygulama ekran görüntüsü değil, aynı ölçek kuralıyla bileşim). Kalan şüpheliler:
+  gümüş yetişkin dişlerinin önünde ağız içine bağlı soluk lila; bronz yetişkin şimşeği kutu kenarında keskin kesik; aynı sayfada
+  genç/yetişkin/kadim silüetleri benzer (oyunda boyla ayrılır); bakır ve bronz arka kanat kırmızı-kahve.
+
 ## YUZUK-IKON-ESLEME: katalog yüzük ↔ tılsım ikonları (2026-11-30; yalnız görünüm, kural/kayıt sürümü değişmedi)
 
 - **Kök neden:** ham sayfa dosyaları yer değiştirmiş kaydedilmiş: `assets-ham/esya/katalog-yuzuk-01.jpg` 15 kolye/tılsım,
