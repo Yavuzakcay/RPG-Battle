@@ -21,7 +21,8 @@ interface GlyphData {
 const D = data as unknown as GlyphData;
 
 /** Bütün simge adları, sayfa ve hücre sırasıyla (32). */
-export const GLYPH_NAMES: readonly string[] = D.sayfalar.flatMap((p) => p.adlar);
+// KUCUK-ARTIKLAR-2 B2: boş hücrenin adı null (glif-sakatlik 4×3, 11 simge).
+export const GLYPH_NAMES: readonly string[] = D.sayfalar.flatMap((p) => p.adlar).filter((a): a is string => !!a);
 export const GLYPH_SIZE = D.goster;
 /** Simgenin görseli kesildi mi (`kesim` kaydı). */
 export const hasGlyph = (ad: string): boolean => !!D.kesim[ad];

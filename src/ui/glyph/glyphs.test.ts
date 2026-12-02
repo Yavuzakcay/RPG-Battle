@@ -13,6 +13,9 @@ const SAYFA1 = ['abjuration', 'conjuration', 'divination', 'enchantment', 'evoca
   'action', 'bonus-action', 'reaction', 'passive', 'concentration', 'ritual', 'attunement', 'cursed'];
 const SAYFA2 = ['acid', 'bludgeoning', 'cold', 'fire', 'force', 'lightning', 'necrotic', 'piercing', 'poison', 'psychic', 'radiant',
   'slashing', 'thunder', 'healing', 'temporary-hp', 'saving-throw'];
+// KUCUK-ARTIKLAR-2 B2: kalıcı sakatlık simgeleri (4×3, 12. hücre boş).
+const SAYFA3 = ['sakatlik-korluk', 'sakatlik-sagirlik', 'sakatlik-solgunluk', 'sakatlik-yara-izi', 'sakatlik-donuk-uzuv', 'sakatlik-kirik-bacak',
+  'sakatlik-yarali-kol', 'sakatlik-zihin-yarasi', 'sakatlik-zehir-izi', 'sakatlik-ic-kanama', 'sakatlik'];
 const BIG = new Set(Object.keys(import.meta.glob('/public/glif/*.webp')).map((f) => (f.split('/').pop() as string).replace(/\.webp$/, '')));
 const SMALL = new Set(Object.keys(import.meta.glob('/public/glif/kucuk/*.webp')).map((f) => (f.split('/').pop() as string).replace(/\.webp$/, '')));
 const KESIM = (data as unknown as { kesim: Record<string, { sayfa: number; hucre: number; kutu: number[] }> }).kesim;
@@ -21,12 +24,12 @@ const shown = (segs: GlyphSegment[]) => segs.map((p) => ('glif' in p ? `[${p.gli
 const plain = (segs: GlyphSegment[]) => segs.map((p) => ('text' in p ? p.text : '')).join('');
 
 describe('glif-esleme: kayıtlar', () => {
-  it('32 kayıt; adlar görev listesiyle birebir, hücre sırasıyla; iki sayfa 4×4', () => {
-    expect(data.sayfalar.map((p) => p.adlar)).toEqual([SAYFA1, SAYFA2]);
-    expect(data.sayfalar.map((p) => p.izgara)).toEqual([[4, 4], [4, 4]]);
-    expect(data.sayfalar.map((p) => p.kaynak)).toEqual(['assets-ham/esya/glif-1.jpg', 'assets-ham/esya/glif-2.jpg']);
-    expect(GLYPH_NAMES).toEqual([...SAYFA1, ...SAYFA2]);
-    expect(new Set(GLYPH_NAMES).size).toBe(32);
+  it('43 kayıt; adlar görev listesiyle birebir, hücre sırasıyla; iki sayfa 4×4 + sakatlık 4×3', () => {
+    expect(data.sayfalar.map((p) => p.adlar)).toEqual([SAYFA1, SAYFA2, [...SAYFA3, null]]);
+    expect(data.sayfalar.map((p) => p.izgara)).toEqual([[4, 4], [4, 4], [4, 3]]);
+    expect(data.sayfalar.map((p) => p.kaynak)).toEqual(['assets-ham/esya/glif-1.jpg', 'assets-ham/esya/glif-2.jpg', 'assets-ham/esya/glif-sakatlik.jpg']);
+    expect(GLYPH_NAMES).toEqual([...SAYFA1, ...SAYFA2, ...SAYFA3]);
+    expect(new Set(GLYPH_NAMES).size).toBe(43);
     expect(Object.keys(data.adlar).sort()).toEqual([...GLYPH_NAMES].sort());
     for (const ad of GLYPH_NAMES) {
       const l = (data.adlar as Record<string, { tr: string; en: string }>)[ad]!;
@@ -56,7 +59,7 @@ describe('glif-esleme: kayıtlar', () => {
     for (const f of [...BIG, ...SMALL]) expect(KESIM[f], f).toBeDefined();
   });
 
-  it.skipIf(Object.keys(KESIM).length === 0)('32 simgenin hepsi kesildi (npm run glif)', () => {
+  it.skipIf(Object.keys(KESIM).length === 0)('43 simgenin hepsi kesildi (npm run glif)', () => {
     expect(Object.keys(KESIM).sort()).toEqual([...GLYPH_NAMES].sort());
   });
 });

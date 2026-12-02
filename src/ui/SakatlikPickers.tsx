@@ -5,6 +5,7 @@
  */
 import { sakatlikAd, sakatlikAdaylari, sakatlikBuyuHepsi, sakatlikLohMaliyet, sakatlikSifaOk, type SakatlikKaydi } from '../battle/sakatlik';
 import { getLang, t } from '../i18n';
+import { SakatlikGlyph } from './sakatlikGlyph';
 
 /** Seçicide gösterilecek savaşçı alanları. */
 export interface InjuryHolder { id: string; name: string; life?: string; sakatliklar?: readonly SakatlikKaydi[] }
@@ -29,7 +30,7 @@ export function LohInjuryPicker({ combatants, pool, value, onPick }: {
         const why = !sakatlikSifaOk(r, 'loh') ? K.templeOnlyWhy : pool < cost ? K.lohPoor(pool, cost) : undefined;
         return <button key={`${c.id}:${r.id}`} type="button" role="radio" aria-checked={value === r.id} disabled={!!why} title={why}
           className={value === r.id ? 'on' : 'ghost'} onClick={() => onPick(r.id)}>
-          {K.lohOption(c.name, sakatlikAd(r.id, lang), cost)}{why === K.templeOnlyWhy ? ` · ${K.templeOnly}` : ''}</button>;
+          <SakatlikGlyph id={r.id} size={16} /> {K.lohOption(c.name, sakatlikAd(r.id, lang), cost)}{why === K.templeOnlyWhy ? ` · ${K.templeOnly}` : ''}</button>;
       })}
     </div>
   );
@@ -53,7 +54,7 @@ export function SpellInjuryPicker({ spellId, list, auto, value, onPick }: {
       {[null, ...ids].map((id) => {
         const v = id ? `sakatlik:${id}` : auto;
         const on = id ? value === v : !value?.startsWith('sakatlik:');
-        return <button key={id ?? 'auto'} type="button" role="radio" aria-checked={on} className={on ? 'on' : 'ghost'} onClick={() => onPick(v)}>{id ? K.spellOption(sakatlikAd(id, lang)) : K.spellAuto}</button>;
+        return <button key={id ?? 'auto'} type="button" role="radio" aria-checked={on} className={on ? 'on' : 'ghost'} onClick={() => onPick(v)}>{id ? <><SakatlikGlyph id={id} size={16} /> </> : null}{id ? K.spellOption(sakatlikAd(id, lang)) : K.spellAuto}</button>;
       })}
     </div>
   );

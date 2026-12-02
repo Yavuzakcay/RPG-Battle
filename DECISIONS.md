@@ -2,6 +2,21 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## KUCUK-ARTIKLAR-2 B2 SAKATLIK-SIMGE: kalıcı sakatlık simgeleri ve üç görünüm hatası (2026-12-03; yalnız görünüm, kural/kayıt sürümü değişmedi)
+
+- **Kesim:** `assets-ham/esya/glif-sakatlik.jpg` (4×3, 11 madalyon) glif hattından (`npm run glif`; `data/glif-esleme.json` üçüncü sayfa,
+  adı `null` olan hücre boş olabilir, `scripts/glif.mjs` `findMedallions(..., bos)`), 128 + 48 px: `sakatlik-<kimlik>` (10 sakatlık)
+  ve genel `sakatlik`. Kontrol `harita/belgeler/GLIF-KONTROL/glif-sakatlik.png`. `GLYPH_NAMES` boş hücreyi atlar.
+- **Bağlama** (`src/ui/sakatlikGlyph.tsx`): savaşta etki satırı ve jeton rozeti (`effectsView.ts`: her kayıtlı sakatlık tek satır,
+  süren etkisi olmayan da), karakter kartı ve kâğıdı (`SakatlikList`, katlı başlıkta da), Serüven kampı (aynı liste), Tapınak
+  (`YerlesimHub`), savaştaki seçiciler (Lay On Hands ve büyü kartı, `SakatlikPickers`), günlük (alınan ve iyileşen sakatlık satırı,
+  `logEntries.ts` `eventInjury`).
+- **Hatalar:** (1) kalıcı sakatlık "≈999999 tur" ve boş "kaynak:" yazıyordu → satırda "kalıcı", kaynaksız etkide kaynak yazılmaz
+  (`until` ≥ 100 000 tur sayılmaz); (2) EN arayüzde Türkçe ad (motorun etki adı `Sakatlık: <tr>`) → satır adı tablodan arayüz dilinde
+  (motor ve replay değişmedi); (3) ceza kademeleri yeşil (yardımcı) renkteydi → sakatlık satırı zararlı (kırmızı), listede satır
+  metni kırmızı. Günlükte 0 HP satırı artık alınan sakatlığı da yazar ("kalıcı sakatlık: Körlük (Bulanık görüş)").
+- Ekran görüntüsü `harita/belgeler/sakatlik-simge/karakter-karti.jpg` (geliştirme sunucusu, örnek karaktere üç sakatlık).
+
 ## IBLIS-CUGGUL-KES: 7 iblis, 7 sunak hayvanı, 32 Cuggul görseli (2026-12-03; yalnız kesim, kural/kayıt sürümü değişmedi)
 
 - `node scripts/iblis-cuggul.mjs` boss hattının çekirdeğiyle (`scripts/lib/zemin-kesim.mjs`; bu sayfalarda zemin gri, köşe modeli

@@ -478,6 +478,7 @@ export const en: Strings = {
     heal: (list: string) => `Healed by: ${list}`, temple: 'a temple', or: ' or ',
     treat: (gold: number, days: number) => `Treat (${gold} gold, ${days} days = ${days} long rests)`,
     templeTitle: 'Temple: injury treatment', memberRow: (name: string) => `${name}:`,
+    effectName: (kademe: string) => `Injury: ${kademe}`, permanent: 'permanent', gained: (ad: string, kademe: string) => `lasting injury: ${ad} (${kademe})`,
     templeOnly: 'At a temple', templeOnlyWhy: 'Only a temple can heal this', lohPick: 'Remove injury', lohHeal: 'Restore HP',
     lohOption: (who: string, ad: string, cost: number) => `${who}: ${ad} (${cost} points)`,
     lohPoor: (left: number, cost: number) => `The pool has ${left} points (${cost} needed)`,

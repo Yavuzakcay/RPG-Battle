@@ -11,7 +11,15 @@ import { describeEvent } from './log';
 import { hpModeFor } from './hpVisibility';
 
 export type LogKind = 'normal' | 'reaction' | 'surface' | 'moral' | 'summary' | 'round' | 'mind';
-export interface LogEntry { key: string; head: string; detail: string[]; kind: LogKind; /** Verilen hasarın türleri (çip, ortak simgeli). */ dtypes?: string[] }
+export interface LogEntry { key: string; head: string; detail: string[]; kind: LogKind; /** Verilen hasarın türleri (çip, ortak simgeli). */ dtypes?: string[];
+  /** KUCUK-ARTIKLAR-2 B2: satırdaki sakatlık kimliği (alınan ya da iyileşen; simgesi çizilir). */ injury?: string }
+
+/** Olaydaki sakatlık: `injury_healed` ya da hasar etkilerindeki `dying.injury`. */
+export function eventInjury(e: BattleEvent): string | undefined {
+  if (e.type === 'injury_healed') return e.id;
+  const fx = (e as { effects?: Array<{ kind: string; injury?: { id: string } }> }).effects;
+  return fx?.find((x) => x.kind === 'dying' && x.injury)?.injury?.id;
+}
 
 export function kindOf(e: BattleEvent): LogKind {
   if (e.type === 'reaction_used' || (e.type === 'attack_resolved' && (e.opportunity || !!e.reacted))) return 'reaction';
@@ -103,7 +111,8 @@ export function logEntries(events: BattleEvent[], state: BattleState, opts: { su
       // Hasar türü çipi yalnız hasar metni görünürken (OD1B: gizli/etiket/yüzde kipindeki hedefte tür de gizli).
       const tgt = (e as { targetId?: string }).targetId;
       const dtypes = tgt && hpModeFor(state.combatants[tgt]) ? [] : eventDamageTypes(e);
-      out.push({ key: `e${i}`, head, detail: [...detail, ...mountDetail(events, i, e, state)], kind: kindOf(e), ...(dtypes.length ? { dtypes } : {}) });
+      const injury = eventInjury(e);
+      out.push({ key: `e${i}`, head, detail: [...detail, ...mountDetail(events, i, e, state)], kind: kindOf(e), ...(dtypes.length ? { dtypes } : {}), ...(injury ? { injury } : {}) });
     }
     if (e.type === 'turn_ended') {
       const x = tl.get(e.actorId);

@@ -10,6 +10,7 @@ import { STRINGS_TR } from '../i18n/strings';
 import { HAPIS, sucById } from '../journey/hapishane';
 import { sakatlikTapinak } from '../battle/sakatlik';
 import { sakatlikLines } from '../ui/SakatlikList';
+import { SakatlikGlyph } from '../ui/sakatlikGlyph';
 
 export const mapName = (y: Yerlesim, id: string, en: boolean): string => {
   const h = y.haritalar.find((x) => x.id === id);
@@ -149,7 +150,7 @@ export function HubTemple({ state, run }: HubPartProps) {
         <ul className="sakatlik-tedavi">
           {hurt.flatMap((m) => (m.status.sakatliklar ?? []).map((r) => {
             const cost = sakatlikTapinak(r.kademe);
-            return <li key={`${m.id}:${r.id}`}>{K.memberRow(m.name)} <small>{sakatlikLines(r).row}</small>{' '}
+            return <li key={`${m.id}:${r.id}`}>{K.memberRow(m.name)} <SakatlikGlyph id={r.id} /> <small>{sakatlikLines(r).row}</small>{' '}
               <button type="button" onClick={() => run({ type: 'sakatlik_tedavi', memberId: m.id, id: r.id })}>{K.treat(cost.altin, cost.gun)}</button></li>;
           }))}
         </ul>

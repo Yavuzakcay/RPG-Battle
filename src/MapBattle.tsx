@@ -119,6 +119,7 @@ import {
 } from './ui/hud';
 import { SECENEK_ADI } from './battle/girdapSurum';
 import { effectIcons, effectRows } from './ui/effectsView';
+import { SakatlikGlyph } from './ui/sakatlikGlyph';
 import { anyListActor, destroyForceProblem, effectTargetCount, strideSpellOf } from './battle/spells';
 import { wishCandidates } from './battle/spells69';
 import { movableZoneOf } from './battle/zones';
@@ -337,7 +338,7 @@ function Drawer(props: { c: Combatant; state: BattleState; onClose: () => void; 
           <ul>{fxRows.map((r) => (
             <li key={r.key} className={r.harmful ? 'harmful' : 'helpful'}>
               <button type="button" onClick={() => setOpenFx((k) => (k === r.key ? null : r.key))} aria-expanded={openFx === r.key}>
-                <span aria-hidden="true">{r.icon}</span> {r.name}<GlyphBadges list={r.glif} />{r.detail ? <small> · {r.detail}</small> : null}
+                {r.img ? <img className="fx-row-img" src={`${BASE}${r.img}`} width={18} height={18} alt="" aria-hidden="true" /> : <span aria-hidden="true">{r.icon}</span>} {r.name}<GlyphBadges list={r.glif} />{r.detail ? <small> · {r.detail}</small> : null}
               </button>
               {/* Kuyruk B2: betimleme mekanik metnin üstünde (yoksa hiçbir şey çizilmez). */}
               {openFx === r.key && r.desc && <p className="fx-desc"><GlyphText text={r.desc} /></p>}
@@ -3767,7 +3768,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                     <li key={ln.key} className={`log-${ln.kind}${ln.detail.length ? ' expandable' : ''}${open ? ' open' : ''}`}
                       title={ln.detail.length && !open ? t().log.expandHint : undefined}
                       onClick={ln.detail.length ? () => setLogOpenRows((s) => { const n = new Set(s); if (n.has(ln.key)) n.delete(ln.key); else n.add(ln.key); return n; }) : undefined}>
-                      {ln.head}{ln.dtypes?.map((d) => <DamageChip key={d} type={d} label={glyphLabel(d, lang)} />)}{ln.detail.length > 0 && !open && <span className="log-more"> ▸</span>}
+                      {ln.injury && <SakatlikGlyph id={ln.injury} size={16} />}{ln.head}{ln.dtypes?.map((d) => <DamageChip key={d} type={d} label={glyphLabel(d, lang)} />)}{ln.detail.length > 0 && !open && <span className="log-more"> ▸</span>}
                       {open && <ul className="log-detail">{ln.detail.map((d, k) => <li key={k}>{d}</li>)}</ul>}
                     </li>
                   );

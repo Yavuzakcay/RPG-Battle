@@ -12,9 +12,26 @@
       "kaynak": "assets-ham/esya/glif-2.jpg",
       "izgara": [4, 4],
       "adlar": ["acid", "bludgeoning", "cold", "fire", "force", "lightning", "necrotic", "piercing", "poison", "psychic", "radiant", "slashing", "thunder", "healing", "temporary-hp", "saving-throw"]
+    },
+    {
+      "kaynak": "assets-ham/esya/glif-sakatlik.jpg",
+      "izgara": [4, 3],
+      "not": "KUCUK-ARTIKLAR-2 B2: kalıcı sakatlık simgeleri (data/sakatlik.json kimlikleriyle `sakatlik-<kimlik>`; son: genel sakatlık); 12. hücre boş",
+      "adlar": ["sakatlik-korluk", "sakatlik-sagirlik", "sakatlik-solgunluk", "sakatlik-yara-izi", "sakatlik-donuk-uzuv", "sakatlik-kirik-bacak", "sakatlik-yarali-kol", "sakatlik-zihin-yarasi", "sakatlik-zehir-izi", "sakatlik-ic-kanama", "sakatlik", null]
     }
   ],
   "adlar": {
+    "sakatlik-korluk": { "tr": "Körlük", "en": "Blindness" },
+    "sakatlik-sagirlik": { "tr": "Sağırlık", "en": "Deafness" },
+    "sakatlik-solgunluk": { "tr": "Solgunluk", "en": "Withering" },
+    "sakatlik-yara-izi": { "tr": "Yara izi", "en": "Scar" },
+    "sakatlik-donuk-uzuv": { "tr": "Donuk uzuv", "en": "Frostbitten limb" },
+    "sakatlik-kirik-bacak": { "tr": "Kırık bacak", "en": "Broken leg" },
+    "sakatlik-yarali-kol": { "tr": "Yaralı kol", "en": "Wounded arm" },
+    "sakatlik-zihin-yarasi": { "tr": "Zihin yarası", "en": "Mind scar" },
+    "sakatlik-zehir-izi": { "tr": "Zehir izi", "en": "Lingering poison" },
+    "sakatlik-ic-kanama": { "tr": "İç kanama", "en": "Internal bleeding" },
+    "sakatlik": { "tr": "Sakatlık", "en": "Injury" },
     "abjuration": { "tr": "Abjuration", "en": "Abjuration" },
     "conjuration": { "tr": "Conjuration", "en": "Conjuration" },
     "divination": { "tr": "Divination", "en": "Divination" },
@@ -114,6 +131,17 @@
     "thunder": {"sayfa": 2, "hucre": 13, "kutu": [47,1582,466,2001]},
     "healing": {"sayfa": 2, "hucre": 14, "kutu": [558,1582,977,2001]},
     "temporary-hp": {"sayfa": 2, "hucre": 15, "kutu": [1070,1582,1489,2001]},
-    "saving-throw": {"sayfa": 2, "hucre": 16, "kutu": [1581,1582,2000,2001]}
+    "saving-throw": {"sayfa": 2, "hucre": 16, "kutu": [1581,1582,2000,2001]},
+    "sakatlik-korluk": {"sayfa": 3, "hucre": 1, "kutu": [53,50,550,547]},
+    "sakatlik-sagirlik": {"sayfa": 3, "hucre": 2, "kutu": [651,50,1148,547]},
+    "sakatlik-solgunluk": {"sayfa": 3, "hucre": 3, "kutu": [1251,50,1749,547]},
+    "sakatlik-yara-izi": {"sayfa": 3, "hucre": 4, "kutu": [1849,50,2347,547]},
+    "sakatlik-donuk-uzuv": {"sayfa": 3, "hucre": 5, "kutu": [46,644,552,1150]},
+    "sakatlik-kirik-bacak": {"sayfa": 3, "hucre": 6, "kutu": [648,644,1152,1150]},
+    "sakatlik-yarali-kol": {"sayfa": 3, "hucre": 7, "kutu": [1246,644,1752,1150]},
+    "sakatlik-zihin-yarasi": {"sayfa": 3, "hucre": 8, "kutu": [1847,644,2354,1150]},
+    "sakatlik-zehir-izi": {"sayfa": 3, "hucre": 9, "kutu": [39,1235,562,1757]},
+    "sakatlik-ic-kanama": {"sayfa": 3, "hucre": 10, "kutu": [639,1235,1161,1757]},
+    "sakatlik": {"sayfa": 3, "hucre": 11, "kutu": [1238,1235,1760,1757]}
   }
 }

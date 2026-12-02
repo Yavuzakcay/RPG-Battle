@@ -45,6 +45,8 @@ const tr = {
     treat: (gold: number, days: number) => `Tedavi et (${gold} altın, ${days} gün = ${days} uzun dinlenme)`,
     templeTitle: 'Tapınak: sakatlık tedavisi', memberRow: (name: string) => `${name}:`,
     // Görev SAKATLIK-S3-B: şifa yolları (savaşta büyü kartı ve Lay On Hands, Serüven kampı).
+    // KUCUK-ARTIKLAR-2 B2: savaşta etki satırı (kalıcı; kaynak yok) ve günlük.
+    effectName: (kademe: string) => `Sakatlık: ${kademe}`, permanent: 'kalıcı', gained: (ad: string, kademe: string) => `kalıcı sakatlık: ${ad} (${kademe})`,
     templeOnly: 'Tapınakta', templeOnlyWhy: 'Yalnız tapınakta iyileşir', lohPick: 'Sakatlık kaldır', lohHeal: 'Can ver',
     lohOption: (who: string, ad: string, cost: number) => `${who}: ${ad} (${cost} puan)`,
     lohPoor: (left: number, cost: number) => `Havuzda ${left} puan var (${cost} gerekir)`,

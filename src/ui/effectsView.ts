@@ -8,10 +8,13 @@ import { getLang, t } from '../i18n';
 import { spellBadgeImg } from './damageFloats';
 import { describeTr } from './trDesc';
 import { spellGlyphs } from './glyph/glyphs';
+import { sakatlikBilgi } from '../battle/sakatlik';
+import { sakatlikGlyphPath } from './sakatlikGlyph';
 
 /** `desc`: Kuyruk B2 büyü betimlemesi (mekanik `text`'in üstünde, italik; EN modunda ya da veri yoksa boş). */
 export interface EffectRow { key: string; icon: string; name: string; detail: string; text: string; harmful: boolean; desc?: string;
-  /** Ortak simgeler (glif; yalnız görünüm): büyü etkisinde okul + Concentration/Ritual. */ glif?: string[] }
+  /** Ortak simgeler (glif; yalnız görünüm): büyü etkisinde okul + Concentration/Ritual. */ glif?: string[];
+  /** KUCUK-ARTIKLAR-2 B2: simge görseli (public/ yolu; sakatlık glifi). */ img?: string }
 
 const spellOfSrd = (srd: string) => spells.find((s) => s.srd === srd);
 
@@ -20,15 +23,26 @@ export function effectRows(state: BattleState, c: Combatant): EffectRow[] {
   const E = t().effects;
   const n = (id: string) => state.combatants[id]?.name ?? id;
   const rows: EffectRow[] = [];
+  // KUCUK-ARTIKLAR-2 B2: kalıcı sakatlıklar (süren etkisi olsun olmasın) tek satır: arayüz dilinde ad, "kalıcı", kaynaksız, zararlı.
+  const S = t().sakatlik;
+  const lang = getLang() === 'en' ? 'en' : 'tr';
+  const inj: EffectRow[] = [];
+  for (const r of c.sakatliklar ?? []) {
+    const b = sakatlikBilgi(r, lang);
+    const img = sakatlikGlyphPath(r.id);
+    inj.push({ key: `sakatlik:${r.id}`, icon: '🩹', name: S.effectName(b.kademeAd), detail: S.permanent, text: [b.ad, b.etki].filter(Boolean).join(': '), harmful: true, ...(img ? { img } : {}) });
+  }
   for (const e of c.effects ?? []) {
+    if (e.id.startsWith('sakatlik:')) continue;
     const sp = spellOfSrd(e.id);
     const icon = e.icon ?? sp?.mechanics.effect?.icon ?? sp?.mechanics.ongoing?.icon ?? '✦';
-    const left = e.concentration ? E.concentration(n(e.sourceId)) : e.until !== undefined ? E.rounds(Math.max(1, e.until - state.round + 1)) : '';
+    const left = e.concentration ? E.concentration(n(e.sourceId)) : e.until !== undefined && e.until < 100_000 ? E.rounds(Math.max(1, e.until - state.round + 1)) : '';
     const harmful = e.dice?.sign === -1 || !!e.ongoing || !!e.command || !!e.damagePenalty || !!e.attackDis || !!e.repeatSave || !!e.delayed || e.size === -1 || !!e.noReactions || !!e.saveDis;
     const desc = sp ? spellDescriptionShown(sp.id, getLang()) : undefined;
-    rows.push({ key: e.id, icon, name: e.name, detail: [E.from(n(e.sourceId)), left].filter(Boolean).join(' · '), text: sp ? (describeTr('buyu', sp.id) ?? (getLang() === 'tr' ? sp.text : '')) : '', harmful, ...(desc ? { desc } : {}),
+    rows.push({ key: e.id, icon, name: e.name, detail: [e.sourceId ? E.from(n(e.sourceId)) : '', left].filter(Boolean).join(' · '), text: sp ? (describeTr('buyu', sp.id) ?? (getLang() === 'tr' ? sp.text : '')) : '', harmful, ...(desc ? { desc } : {}),
       ...(sp ? { glif: spellGlyphs(sp) } : {}) });
   }
+  rows.push(...inj); // süren etkilerden sonra (jetonda en çok dört rozet: önce büyü etkileri)
   // İşaret (Hunter's Mark, Hex): bir büyücünün konsantrasyon hedefi bu savaşçıysa.
   for (const caster of Object.values(state.combatants)) {
     const conc = caster.concentration;
@@ -50,7 +64,7 @@ export function effectIcons(state: BattleState, c: Combatant): Array<{ key: stri
     ...Object.values(state.combatants).filter((x) => x.concentration?.targetId === c.id && spellBadgeImg(x.concentration.spell))
       .map((x) => ({ key: `ward:${x.id}`, icon: '✦', name: x.concentration!.spell, detail: t().effects.concentration(x.name) }))];
   return rows.slice(0, 4).map((r) => {
-    const img = spellBadgeImg(r.name);
+    const img = ('img' in r ? (r.img as string | undefined) : undefined) ?? spellBadgeImg(r.name);
     return { key: `fx-${r.key}`, icon: r.icon, title: `${r.name}${r.detail ? ` — ${r.detail}` : ''}`, ...(img ? { img } : {}) };
   });
 }

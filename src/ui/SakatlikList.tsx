@@ -5,6 +5,7 @@
 import type { ReactNode } from 'react';
 import { sakatlikBilgi, sakatlikYalnizTapinak, type SakatlikKaydi } from '../battle/sakatlik';
 import { getLang, t } from '../i18n';
+import { SakatlikGlyph } from './sakatlikGlyph';
 
 /** SRD büyü kimliğinden görünen ad (adlar İngilizce kalır; SD4). */
 const spellName = (id: string): string => id.split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
@@ -32,11 +33,11 @@ export default function SakatlikList({ list, actions, compact }: { list: readonl
   if (compact) {
     return (
       <details className="sakatlik-list sakatlik-fold">
-        <summary><small><strong>{S.listSummary(list.length, list.map((r) => sakatlikLines(r, true).ad).join(', '))}</strong></small></summary>
+        <summary>{list.map((r) => <SakatlikGlyph key={r.id} id={r.id} size={16} />)} <small><strong>{S.listSummary(list.length, list.map((r) => sakatlikLines(r, true).ad).join(', '))}</strong></small></summary>
         <ul>
           {list.map((r) => {
             const l = sakatlikLines(r, true);
-            return <li key={r.id} data-sakatlik={r.id}><small>{l.row}</small>{l.heal ? <> <small className="mute">{l.heal}</small></> : null}
+            return <li key={r.id} data-sakatlik={r.id}><SakatlikGlyph id={r.id} /> <small>{l.row}</small>{l.heal ? <> <small className="mute">{l.heal}</small></> : null}
               {sakatlikYalnizTapinak(r.id) ? <> <small className="tag" title={S.templeOnlyWhy}>{S.templeOnly}</small></> : null}</li>;
           })}
         </ul>
@@ -50,7 +51,7 @@ export default function SakatlikList({ list, actions, compact }: { list: readonl
         {list.map((r) => {
           const l = sakatlikLines(r);
           const temple = sakatlikYalnizTapinak(r.id);
-          return <li key={r.id} data-sakatlik={r.id}><small>{l.row}</small> <small className="mute">{l.heal}</small>
+          return <li key={r.id} data-sakatlik={r.id}><SakatlikGlyph id={r.id} /> <small>{l.row}</small> <small className="mute">{l.heal}</small>
             {temple ? <> <small className="tag" title={S.templeOnlyWhy}>{S.templeOnly}</small></> : actions ? <> {actions(r)}</> : null}</li>;
         })}
       </ul>

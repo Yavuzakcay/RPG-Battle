@@ -16,7 +16,7 @@ const OUT = path.join(ROOT, 'public/glif');
 const TILE = 168;
 
 /** Sayfadaki madalyonlar, hücre sırasıyla (hücre başına tam bir madalyon; yoksa hata). */
-export function findMedallions(data, w, h, [cols, rows]) {
+export function findMedallions(data, w, h, [cols, rows], bos = new Set()) {
   const cellArea = (w / cols) * (h / rows);
   const comps = components(edgeKeyMask(data, w, h), w, h, Math.round(cellArea * 0.12));
   const byCell = new Map();
@@ -26,7 +26,8 @@ export function findMedallions(data, w, h, [cols, rows]) {
     if (byCell.has(cell)) throw new Error(`hücre ${cell + 1}: birden çok madalyon (${comps.length} bileşen)`);
     byCell.set(cell, c);
   }
-  const missing = [...Array(cols * rows).keys()].filter((k) => !byCell.has(k));
+  const missing = [...Array(cols * rows).keys()].filter((k) => !byCell.has(k) && !bos.has(k));
+  for (const k of bos) if (byCell.has(k)) throw new Error(`hücre ${k + 1}: boş olmalı (adı null) ama madalyon var`);
   if (missing.length) throw new Error(`madalyon bulunamayan hücreler: ${missing.map((k) => k + 1).join(', ')} (${comps.length} bileşen)`);
   return [...Array(cols * rows).keys()].map((k) => byCell.get(k));
 }
@@ -47,11 +48,13 @@ export async function cutGlyphs({ kuru = false, kontrol = path.join(ROOT, 'harit
     const { width: w, height: h } = info;
     const [cols, rows] = page.izgara;
     if (page.adlar.length !== cols * rows) throw new Error(`${page.kaynak}: ${page.adlar.length} ad, ızgara ${cols}×${rows}`);
-    const comps = findMedallions(data, w, h, page.izgara);
+    // KUCUK-ARTIKLAR-2 B2: adı null olan hücre boş (glif-sakatlik 4×3, 11 simge).
+    const comps = findMedallions(data, w, h, page.izgara, new Set(page.adlar.flatMap((a, k) => (a ? [] : [k]))));
     const tiles = [];
     if (!kuru) { fs.mkdirSync(OUT, { recursive: true }); fs.mkdirSync(path.join(OUT, 'kucuk'), { recursive: true }); }
     for (const [k, c] of comps.entries()) {
       const ad = page.adlar[k];
+      if (!ad || !c) continue;
       const { rgba, cw, ch } = medallionRgba(data, w, c);
       const base = sharp(rgba, { raw: { width: cw, height: ch, channels: 4 } });
       if (!kuru) {
@@ -85,7 +88,7 @@ export async function cutGlyphs({ kuru = false, kontrol = path.join(ROOT, 'harit
     // Yalnız `kesim` (dosyanın son anahtarı) yeniden yazılır; elle biçimlenmiş üst kısım aynen kalır.
     const at = raw.lastIndexOf('"kesim"');
     if (at < 0) throw new Error('data/glif-esleme.json: "kesim" anahtarı yok');
-    const order = cfg.sayfalar.flatMap((p) => p.adlar).filter((ad) => kesim[ad]);
+    const order = cfg.sayfalar.flatMap((p) => p.adlar).filter((ad) => ad && kesim[ad]);
     const body = order.map((ad) => `    ${JSON.stringify(ad)}: ${JSON.stringify(kesim[ad]).replace(/,"/g, ', "').replace(/":/g, '": ')}`).join(',\n');
     fs.writeFileSync(DATA, `${raw.slice(0, at)}"kesim": {${body ? `\n${body}\n  ` : ''}}\n}\n`);
   }

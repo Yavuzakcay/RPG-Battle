@@ -1,5 +1,5 @@
 /** Olayları insanın okuyacağı satırlara çevirir (geçerli dilde; metinler src/i18n/strings.ts `log`). */
-import { sakatlikAd } from '../battle/sakatlik';
+import { sakatlikAd, sakatlikBilgi } from '../battle/sakatlik';
 import { featureName, groupName, heldItemName } from './heldItemName';
 import { leafGoals } from '../battle/goals';
 import { goalText } from './goalText';
@@ -47,7 +47,12 @@ function effectText(e: DamageEffect): string {
     case 'stone_endurance': return L.stoneEnduranceFx(e.name, e.roll, e.amount);
     case 'absorbed': return L.absorbedFx(e.amount);
     case 'trait_fx': return L.traitFx(e.name);
-    case 'dying': return L.dying;
+    case 'dying': {
+      // KUCUK-ARTIKLAR-2 B2: kalıcı sakatlık günlükte (ad ve kademe arayüz dilinde).
+      if (!e.injury) return L.dying;
+      const b = sakatlikBilgi(e.injury, getLang() === 'en' ? 'en' : 'tr');
+      return `${L.dying}; ${t().sakatlik.gained(b.ad, b.kademeAd)}`;
+    }
     case 'instant_death': return L.instantDeath;
     case 'death_save_failed': return L.deathSaveFailed(e.died, e.failures);
     case 'concentration': return L.concentration(e.spell, e.natural, e.total, e.dc, e.success) + (e.extra ? ` (${bonusText(e.extra)})` : '');

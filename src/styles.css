@@ -1831,3 +1831,8 @@ input[type="range"]:disabled { accent-color: var(--off); }
 .eq-armor-now .pick-card.static { cursor: default; min-width: 160px; }
 .eq-armor-now .shield-btn { align-self: center; }
 .eq-armor-change { margin: 4px 0 8px; }
+
+/* KUCUK-ARTIKLAR-2 B2: sakatlık simgesi (glif) satır içinde */
+.sakatlik-glif, .fx-row-img { vertical-align: middle; border-radius: 50%; margin-right: 2px; }
+.sakatlik-list li, .sakatlik-tedavi li { list-style: none; }
+.sakatlik-list li small:first-of-type { color: #ff9a9a; }
