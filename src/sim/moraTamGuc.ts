@@ -7,6 +7,9 @@
  * 2. Her güç için kaç savaşta ve savaş başına kaç kez kullanıldı; hiç kullanılmayanlar ayrı ve otomatik sınıflanmış nedenle
  *    (yapay zekâ seçmiyor / koşul oluşmuyor / veride bağlı değil / icerik yok / pasif).
  * 3. Tek savaşın (ilk tohum) tur tur dökümü: bossun komutları, kurtarmalar, zincir, bossun aldığı hasar, bitiş.
+ * MORA-GUC-BAGLA B1: sayım komut/olay akışından, yapısal: bir komutun olay grubu bir güçten en çok bir kullanım sayar (zincir atlaması,
+ * efsanevi eylem, büyü yapımı olay başına), adlar içerme değil eşitlikle eşlenir (`name`/`label` alanı, düğmenin adı); büyüler slot
+ * seviyesine göre, kaynaklar (`feature_used`, sınıf ve eşya `pk-…`) harcama ve kazanma olarak ayrıca sayılır.
  * Kullanım (yerelde `icerik/` varsa alt sınıflar oradan yüklenir; rapor başı hangisinin kullanıldığını yazar):
  *   npx vite-node src/sim/moraTamGuc.ts -- 100 --seviye 16 --parti boss-hedef --senaryo col --yaz harita/belgeler/MORA-TAM-GUC.md
  */
@@ -56,13 +59,16 @@ const sheet = kayitSheet(kayit);
 type Kind = 'sınıf' | 'alt sınıf' | 'büyü' | 'eşya' | 'düğme' | 'tepki' | 'zihin' | 'efsanevi' | 'faz' | 'LR' | 'silah';
 interface Power { key: string; kind: Kind; name: string; note?: string; passive?: boolean; reason?: string; match: (u: Use) => boolean }
 interface Use { cmd?: Command; ev?: BattleEvent; text: string[] }
+/** Aynı olay grubunda tekrar sayılan güçler (her olay bir kullanım). */
+const MULTI = new Set(['zihin:atla', 'zihin:basari']);
 const powers: Power[] = [];
 const missing: string[] = [];
 const ID_NAMES = (gorselEsleme as unknown as Record<string, Record<string, { ad?: string }>>);
 const subName = (id: string): string => { for (const sec of Object.values(ID_NAMES)) if (sec && typeof sec === 'object' && sec[id]?.ad) return sec[id]!.ad!; return id; };
 const classes = sheet.classes?.length ? sheet.classes : [{ classId: sheet.classId, level: sheet.level, subclassId: sheet.subclassId }];
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9ğüşıöç]+/g, '');
-const textHas = (u: Use, name: string) => u.text.some((t) => norm(t).includes(norm(name)));
+/** Yapısal ad eşleşmesi: komutun düğme adı ya da olayın `name`/`label` alanı güç adına eşit (içerme değil). */
+const textHas = (u: Use, name: string) => u.text.some((t) => norm(t) === norm(name));
 for (const c of classes) {
   const sub = c.subclassId ? findSubclass(c.classId, c.subclassId) : undefined;
   if (c.subclassId && !sub) missing.push(`${c.classId} ${c.level}: alt sınıf "${subName(c.subclassId)}" (\`${c.subclassId}\`) ve bütün özellikleri`);
@@ -116,6 +122,8 @@ for (const itemName of sheet.itemNames) {
 // ---------- savaşlar ----------
 interface Tally { battles: number; times: number }
 const tally = new Map<string, Tally>();
+const slotTally = new Map<string, Tally>();
+const resTally = new Map<string, { battles: number; spent: number; gained: number; start: number }>();
 const extraKeys = new Map<string, string>();
 let wins = 0, rounds = 0, dead = 0;
 const dump: string[] = [];
@@ -131,13 +139,43 @@ for (const sid of scenarios) {
     if (!B) throw new Error('boss savaşta yok');
     if (i === 0 && sid === scenarios[0]) addRuntimePowers(B);
     const seen = new Map<string, number>();
+    const slotSeen = new Map<string, number>();
+    const resSeen = new Map<string, { spent: number; gained: number }>();
     const lrStart = B.resources.legendaryResistance ?? 0;
     const doDump = i === 0 && sid === scenarios[0];
     const log = (s: string) => { if (doDump) dump.push(s); };
-    const note = (u: Use) => { for (const p of powers) if (p.match(u)) seen.set(p.key, (seen.get(p.key) ?? 0) + 1); };
-    const textsOf = (e: BattleEvent): string[] => Object.values(e as unknown as Record<string, unknown>).filter((v): v is string => typeof v === 'string');
-    const onEvents = (events: BattleEvent[], before: BattleState) => {
+    let batch = 0;
+    const counted = new Map<string, number>();
+    const note = (u: Use) => {
+      for (const p of powers) if (p.match(u)) {
+        if (!MULTI.has(p.key) && !p.key.startsWith('efsanevi:') && !(p.kind === 'büyü' && u.ev?.type === 'spell_cast') && counted.get(p.key) === batch) continue;
+        counted.set(p.key, batch);
+        seen.set(p.key, (seen.get(p.key) ?? 0) + 1);
+      }
+    };
+    const resOf = (s: BattleState, id: string): number => ((s.combatants[B.id]?.resources ?? {}) as Record<string, number>)[id] ?? 0;
+    const textsOf = (e: BattleEvent): string[] => {
+      const r = e as unknown as { name?: unknown; label?: unknown };
+      return [r.name, r.label].filter((v): v is string => typeof v === 'string');
+    };
+    const onEvents = (events: BattleEvent[], before: BattleState, after: BattleState) => {
+      batch++;
+      // Kaynaklar: bossun kaynaklarının olay grubu öncesi/sonrası farkı (tepki `reaction_used.resource`, LR zar eki, `feature_used` hepsi).
+      const ids = new Set([...Object.keys(before.combatants[B.id]?.resources ?? {}), ...Object.keys(after.combatants[B.id]?.resources ?? {})]);
+      for (const id of ids) {
+        const d = resOf(after, id) - resOf(before, id);
+        if (!d) continue;
+        const r = resSeen.get(id) ?? { spent: 0, gained: 0 };
+        if (d < 0) r.spent -= d; else r.gained += d;
+        resSeen.set(id, r);
+      }
+      // Slot: yapılan büyü `spell_cast.slotLevel`; tepki büyüsü (`spell_cast` yok) aynı gruptaki `slot_spent`.
+      const slotSpent = events.find((x): x is Extract<BattleEvent, { type: 'slot_spent' }> => x.type === 'slot_spent' && x.actorId === B.id);
       for (const e of events) {
+        if (e.type === 'spell_cast' && e.actorId === B.id) { const k = `${e.label}@${e.slotLevel ?? 0}`; slotSeen.set(k, (slotSeen.get(k) ?? 0) + 1); }
+        if (e.type === 'reaction_used' && e.actorId === B.id && allSpells.includes(e.name) && !events.some((x) => x.type === 'spell_cast' && x.actorId === B.id && x.label === e.name)) {
+          const k = `${e.name}@${slotSpent?.level ?? 0}${slotSpent?.pact ? 'P' : ''}`; slotSeen.set(k, (slotSeen.get(k) ?? 0) + 1);
+        }
         const mine = ('actorId' in e && e.actorId === B.id) || ('jumperId' in e && e.jumperId === B.id) || (e.type === 'phase_changed' && e.targetId === B.id);
         if (mine) note({ ev: e, text: textsOf(e) });
         if (doDump) {
@@ -152,7 +190,7 @@ for (const sid of scenarios) {
       }
     };
     log(`Savaş: ${sid}, tohum ${1 + i}, ${party} ${level}. seviye; sıra: ${state.order.map((id) => state.combatants[id]?.name).join(' → ')}`);
-    onEvents(lastSetupEvents(), state);
+    onEvents(lastSetupEvents(), state, state);
     const maxRounds = roundLimit(level);
     for (let g = 0; g < 4000 && state.status === 'active' && state.round <= maxRounds; g++) {
       const a = currentActorId(state);
@@ -160,12 +198,14 @@ for (const sid of scenarios) {
         const cmd = chooseCommand(state);
         const before = state;
         const r = execute(state, cmd, contextFor(state, 'actorId' in cmd ? cmd.actorId : ''), rng);
-        if (!r.ok || cmd.type === 'end_turn') { if (r.ok) { onEvents(r.events, before); state = r.state; } break; }
+        if (!r.ok || cmd.type === 'end_turn') { if (r.ok) { onEvents(r.events, before, r.state); state = r.state; } break; }
         if ('actorId' in cmd && cmd.actorId === B.id) {
-          note({ cmd, text: [cmd.type, ...('spellName' in cmd ? [cmd.spellName] : []), ...('feature' in cmd ? [String(cmd.feature)] : [])] });
+          batch++;
+          const btn = 'feature' in cmd ? (before.combatants[B.id]?.features ?? []).find((f) => f.key === cmd.feature)?.name : undefined;
+          note({ cmd, text: [...('spellName' in cmd ? [cmd.spellName] : []), ...(btn ? [btn] : [])] });
           log(`  » ${B.name} komut: ${cmd.type}${'spellName' in cmd ? ` ${cmd.spellName}` : ''}${'feature' in cmd ? ` ${cmd.feature}` : ''}${'targetId' in cmd && cmd.targetId ? ` → ${before.combatants[cmd.targetId as string]?.name}` : ''}`);
         }
-        onEvents(r.events, before);
+        onEvents(r.events, before, r.state);
         state = r.state;
         if (state.status !== 'active' || currentActorId(state) !== a) break;
       }
@@ -173,7 +213,7 @@ for (const sid of scenarios) {
         const before = state;
         const r = execute(state, { type: 'end_turn', actorId: a }, contextFor(state, a), rng);
         if (!r.ok) break;
-        onEvents(r.events, before);
+        onEvents(r.events, before, r.state);
         state = r.state;
       }
     }
@@ -181,6 +221,9 @@ for (const sid of scenarios) {
     const lrUsed = lrStart - (end.resources.legendaryResistance ?? 0);
     if (lrUsed > 0) seen.set('lr', lrUsed);
     for (const [k, n] of seen) { const t = tally.get(k) ?? { battles: 0, times: 0 }; t.battles++; t.times += n; tally.set(k, t); }
+    for (const [k, n] of slotSeen) { const t = slotTally.get(k) ?? { battles: 0, times: 0 }; t.battles++; t.times += n; slotTally.set(k, t); }
+    for (const [k, r] of resSeen) { const t = resTally.get(k) ?? { battles: 0, spent: 0, gained: 0, start: 0 }; t.battles++; t.spent += r.spent; t.gained += r.gained; resTally.set(k, t); }
+    for (const [k, n] of Object.entries(B.resources ?? {})) { const t = resTally.get(k) ?? { battles: 0, spent: 0, gained: 0, start: 0 }; t.start = Math.max(t.start, n as number); resTally.set(k, t); }
     if (state.winner === 'party') wins++;
     rounds += state.round;
     dead += Object.values(state.combatants).filter((c) => homeSide(c) === 'party' && !c.summon && !c.civilian && c.life === 'dead').length;
@@ -235,12 +278,28 @@ lines.push(`Sonuç: parti kazanımı %${Math.round((100 * wins) / N)} (${wins}/$
 lines.push('');
 lines.push('## 1–2. Güçler ve kullanım');
 lines.push('');
-lines.push('Sayım: kullanıldığı savaş sayısı ve savaş başına kullanım (bütün savaşlar üzerinden). Pasif güçler (her zaman açık) sayılmaz. Eşya kancası satırları bossun olay metinlerinde güç adının geçtiği sayıdır (aynı adlı efsanevi eylem de sayılır: Yüzyıllık Ninni hem eşya düğmesi hem efsanevi eylem).');
+lines.push('Sayım: kullanıldığı savaş sayısı ve savaş başına kullanım (bütün savaşlar üzerinden), komut/olay akışından: bir komutun olay grubu bir güçten en çok bir kullanım sayar (zincir atlaması, efsanevi eylem ve büyü yapımı olay başına). Ad eşleşmesi eşitlikle: düğmenin adı ya da olayın `name`/`label` alanı. Aynı ad iki satırda olabilir (Yüzyıllık Ninni eşya düğmesi ve efsanevi eylem; düğme ile sınıf özelliği). Pasif güçler sayılmaz.');
 lines.push('');
 lines.push('| Tür | Güç | Not | Savaş | Savaş başına |');
 lines.push('|---|---|---|---|---|');
 const used = powers.filter((p) => tally.has(p.key));
 for (const p of used) { const t = tally.get(p.key)!; lines.push(`| ${p.kind} | ${p.name} | ${p.note ?? ''} | ${t.battles}/${N} | ${(t.times / N).toFixed(2).replace('.', ',')} |`); }
+lines.push('');
+lines.push('### Büyüler slot seviyesine göre');
+lines.push('');
+lines.push('`spell_cast` olayının `slotLevel` alanı; tepki büyüsünde (`spell_cast` üretmez) aynı olay grubundaki `slot_spent` (P: Pact havuzu). — : cantrip ya da slotsuz. Savaş: o slotla en az bir kez yapıldığı savaş sayısı.');
+lines.push('');
+lines.push('| Büyü | Slot | Savaş | Savaş başına |');
+lines.push('|---|---|---|---|');
+for (const [k, t] of [...slotTally].sort(([a], [b]) => a.localeCompare(b, 'tr'))) { const [n, sl] = k.split('@'); lines.push(`| ${n} | ${sl === '0' ? '—' : sl} | ${t.battles}/${N} | ${(t.times / N).toFixed(2).replace('.', ',')} |`); }
+lines.push('');
+lines.push('### Kaynaklar (harcama ve kazanma)');
+lines.push('');
+lines.push('Bossun kaynaklarının her olay grubu öncesi/sonrası farkı: düşüş harcama, artış kazanma (tepki kaynağı, Legendary Resistance zar eki, `feature_used`; eşya kancalarında `pk-…`). Başlangıç: savaş başındaki değer.');
+lines.push('');
+lines.push('| Kaynak | Başlangıç | Kullanılan savaş | Harcama / savaş | Kazanma / savaş |');
+lines.push('|---|---|---|---|---|');
+for (const [k, t] of resTally) lines.push(`| \`${k}\` | ${t.start} | ${t.battles}/${N} | ${(t.spent / N).toFixed(2).replace('.', ',')} | ${(t.gained / N).toFixed(2).replace('.', ',')} |`);
 lines.push('');
 lines.push('### Pasif (her zaman açık; kullanım sayılmaz)');
 lines.push('');

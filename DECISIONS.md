@@ -2,6 +2,12 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## MORA-GUC-BAGLA B1: `moraTamGuc.ts` kullanım sayacı (2026-12-03; yalnız simülasyon, kural/kayıt sürümü aynı)
+
+- Eski sayaç güç adını bossun bütün olay metinlerinde **içerme** ile arıyor, bir komutun her olayında yeniden sayıyordu (ör. Kör Nokta Perdesi 7,88/savaş, Yüzyıllık Ninni 4,53/savaş; korku yükü 6 iken). Yeni sayım komut/olay akışından ve yapısal: komutun ya da tepkinin olay grubu (bir `execute` sonucu) bir güçten en çok bir kullanım sayar; zincir atlaması, efsanevi eylem ve büyü yapımı olay başına. Ad eşleşmesi eşitlikle (düğmenin adı ya da olayın `name`/`label` alanı).
+- Yeni tablolar: büyüler slot seviyesine göre (`spell_cast.slotLevel`; tepki büyüsü `spell_cast` üretmediği için aynı gruptaki `slot_spent`, P = Pact) ve kaynaklar (bossun kaynaklarının grup öncesi/sonrası farkı: harcama/kazanma; `feature_used` LR'yi ve tepki kaynağını göstermiyordu).
+- Aynı ad iki satırda kalır (bilerek): Gölge Kayması hem cübbe tepkisi hem efsanevi eylem, Yüzyıllık Ninni hem eşya düğmesi hem efsanevi eylem; eşya satırı ikisini de sayar, kaynak tablosu ayırt eder.
+
 ## KUCUK-ARTIKLAR-2 B4: küçük artıklar (2026-12-03; kural/kayıt sürümü aynı)
 
 - **Galeri sayısı:** IBLIS-CUGGUL-KES commit'inde yapıldı (canavar 385, Bağlanmamış 53).
