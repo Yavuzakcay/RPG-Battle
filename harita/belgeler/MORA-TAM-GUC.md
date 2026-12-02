@@ -1,19 +1,10 @@
 # MORA-TAM-GUC: zihin atlayan bossun bütün güçleri ve kullanımı
 
-> ## ⚠ BU ÖLÇÜMDE `icerik/` YOK
-> Bulut ortamında yerel `icerik/` klasörü yok: alt sınıflar test fikstüründen (SRD 12) yüklendi. Bossun paket alt sınıfları ve
-> bütün özellikleri savaşta yok; sonuçlar bossu olduğundan zayıf gösterir. Eksik kalanlar:
-> - wizard 14: alt sınıf "aldatma-ogretisi" (`aldatma-ogretisi`) ve bütün özellikleri
-> - sorcerer 3: alt sınıf "ceren-urperten" (`ceren-urperten`) ve bütün özellikleri
-> - warlock 3: alt sınıf "hortlak" (`hortlak`) ve bütün özellikleri
-> Yerelde (`icerik/` varken) aynı ölçüm tek komutla (PowerShell):
-> ```powershell
-> npx vite-node src/sim/moraTamGuc.ts -- 100 --seviye 16 --parti boss-hedef --senaryo col --boss mora --yaz harita/belgeler/MORA-TAM-GUC.md
-> ```
+Alt sınıflar yerel `icerik/` klasöründen yüklendi.
 
 Kurulum: `npx vite-node src/sim/moraTamGuc.ts -- 100 --seviye 16 --parti boss-hedef --senaryo col --boss mora` (`data/sim-boss.json` `mora` satırı, eşliksiz, Normal; tohum 1–100; iki taraf yapay zekâ). Kural sürümü güncel.
 
-Sonuç: parti kazanımı %30 (30/100), ort. tur 11,7, ölen karakter / savaş 0,34.
+Sonuç: parti kazanımı %30 (30/100), ort. tur 11,7, ölen karakter / savaş 0,31.
 
 ## 1–2. Güçler ve kullanım
 
@@ -21,41 +12,43 @@ Sayım: kullanıldığı savaş sayısı ve savaş başına kullanım (bütün s
 
 | Tür | Güç | Not | Savaş | Savaş başına |
 |---|---|---|---|---|
-| sınıf | Innate Sorcery (sorcerer 1) | bonus/ok | 100/100 | 1,42 |
-| büyü | Shield (1.) |  | 81/100 | 1,81 |
+| alt sınıf | Bewitching Gaze (wizard 3) | passive/ok | 2/100 | 0,02 |
+| sınıf | Innate Sorcery (sorcerer 1) | bonus/ok | 100/100 | 1,43 |
+| büyü | Shield (1.) |  | 80/100 | 1,81 |
 | büyü | Misty Step (2.) |  | 1/100 | 0,01 |
-| büyü | Counterspell (3.) |  | 27/100 | 0,46 |
+| büyü | Counterspell (3.) |  | 27/100 | 0,47 |
 | büyü | Hypnotic Pattern (3.) |  | 93/100 | 1,21 |
-| büyü | Dominate Person (5.) |  | 28/100 | 0,35 |
+| büyü | Dominate Person (5.) |  | 30/100 | 0,37 |
 | büyü | Mass Suggestion (6.) |  | 57/100 | 0,57 |
 | büyü | Forcecage (7.) |  | 4/100 | 0,04 |
-| büyü | Charm Person (1.) |  | 14/100 | 0,15 |
-| büyü | Hex (1.) |  | 66/100 | 1,23 |
-| büyü | Hellish Rebuke (1.) |  | 2/100 | 0,02 |
-| büyü | Acid Splash (0.) |  | 12/100 | 0,21 |
-| eşya | Kör Nokta Cübbesi: Gölge Kayması (2/UD, Tepki) [calisir] |  | 45/100 | 0,93 |
+| büyü | Charm Person (1.) |  | 12/100 | 0,14 |
+| büyü | Hex (1.) |  | 67/100 | 1,25 |
+| büyü | Hellish Rebuke (1.) |  | 1/100 | 0,01 |
+| büyü | Acid Splash (0.) |  | 11/100 | 0,20 |
+| eşya | Kör Nokta Cübbesi: Gölge Kayması (2/UD, Tepki) [calisir] |  | 44/100 | 0,97 |
 | eşya | Kör Nokta Cübbesi: Zihin Perdesi (1/UD, Bonus Eylem) [calisir] |  | 100/100 | 1,00 |
-| eşya | Kara Malek'in Terk Edilmiş Filakteri Sarkacı kancası: Kör Nokta Perdesi (tepki) |  | 96/100 | 7,72 |
+| eşya | Kara Malek'in Terk Edilmiş Filakteri Sarkacı kancası: Kör Nokta Perdesi (tepki) |  | 97/100 | 7,88 |
 | eşya | Kara Malek'in Terk Edilmiş Filakteri Sarkacı kancası: Boş Filakterinin Yankısı (olumdenDon) |  | 8/100 | 0,08 |
-| eşya | Kara Malek'in Terk Edilmiş Filakteri Sarkacı kancası: Yüzyıllık Ninni (özellik) |  | 54/100 | 4,16 |
-| eşya | Kör Nokta Cübbesi kancası: Gölge Kayması (tepki) |  | 45/100 | 0,93 |
+| eşya | Kara Malek'in Terk Edilmiş Filakteri Sarkacı kancası: Yüzyıllık Ninni (özellik) |  | 55/100 | 4,53 |
+| eşya | Kör Nokta Cübbesi kancası: Gölge Kayması (tepki) |  | 44/100 | 0,97 |
 | eşya | Kör Nokta Cübbesi kancası: Zihin Perdesi (gorunmezlik) |  | 100/100 | 1,00 |
-| düğme | Innate Sorcery (bonus) |  | 100/100 | 1,42 |
-| düğme | Yüzyıllık Ninni (action) |  | 8/100 | 0,09 |
+| düğme | Innate Sorcery (bonus) |  | 100/100 | 1,43 |
+| düğme | Büyüleyici Nazar (action) |  | 2/100 | 0,02 |
+| düğme | Yüzyıllık Ninni (action) |  | 9/100 | 0,11 |
 | düğme | Zihin Perdesi (bonus) |  | 100/100 | 1,00 |
-| tepki | Shield |  | 81/100 | 1,81 |
-| tepki | Counterspell |  | 27/100 | 0,46 |
-| tepki | Hellish Rebuke |  | 2/100 | 0,02 |
-| zihin | Zihin Bükücü: zincir atlaması (DC 18 WIS) |  | 100/100 | 22,35 |
-| zihin | Zihin Bükücü: başarılı atlama (konağa geçiş) |  | 98/100 | 11,69 |
-| zihin | Bedene dönüş |  | 99/100 | 5,89 |
+| tepki | Shield |  | 80/100 | 1,81 |
+| tepki | Counterspell |  | 27/100 | 0,47 |
+| tepki | Hellish Rebuke |  | 1/100 | 0,01 |
+| zihin | Zihin Bükücü: zincir atlaması (DC 18 WIS) |  | 100/100 | 22,32 |
+| zihin | Zihin Bükücü: başarılı atlama (konağa geçiş) |  | 98/100 | 11,62 |
+| zihin | Bedene dönüş |  | 99/100 | 5,85 |
 | zihin | Açılış hamlesi (bonus eylem) |  | 100/100 | 1,00 |
 | zihin | Açılış hamlesi başarılı (hedefin save'i tutmadı; zihin konakta başladı) |  | 30/100 | 0,30 |
-| efsanevi | Psişik Mızrak (rays) |  | 100/100 | 7,25 |
-| efsanevi | Gölge Kayması (teleport) |  | 14/100 | 0,20 |
-| efsanevi | Yüzyıllık Ninni (save) |  | 54/100 | 1,15 |
-| faz | Faz 2 (geçici can 30d10) |  | 91/100 | 0,91 |
-| LR | Legendary Resistance (3/gün) |  | 95/100 | 2,60 |
+| efsanevi | Psişik Mızrak (rays) |  | 100/100 | 7,37 |
+| efsanevi | Gölge Kayması (teleport) |  | 14/100 | 0,24 |
+| efsanevi | Yüzyıllık Ninni (save) |  | 55/100 | 1,23 |
+| faz | Faz 2 (geçici can 30d10) |  | 92/100 | 0,92 |
+| LR | Legendary Resistance (3/gün) |  | 95/100 | 2,61 |
 
 ### Pasif (her zaman açık; kullanım sayılmaz)
 
@@ -64,12 +57,15 @@ Sayım: kullanıldığı savaş sayısı ve savaş başına kullanım (bütün s
 - sınıf: Arcane Recovery (wizard 1) (passive/ok)
 - sınıf: Scholar (wizard 2) (passive/ok)
 - sınıf: Memorize Spell (wizard 5) (passive/ok)
+- alt sınıf: Instinctive Deflection (wizard 6) (passive/ok)
+- alt sınıf: Double Charm (wizard 10) (passive/partial)
 - sınıf: Spellcasting (sorcerer 1) (passive/ok)
 - sınıf: Font of Magic (sorcerer 2) (passive/ok)
 - sınıf: Metamagic (sorcerer 2) (passive/ok)
 - sınıf: Eldritch Invocations (warlock 1) (passive/partial)
 - sınıf: Pact Magic (warlock 1) (passive/ok)
 - sınıf: Magical Cunning (warlock 2) (passive/ok)
+- alt sınıf: Death Itself (warlock 3) (passive/ok)
 - eşya: Kara Malek'in Terk Edilmiş Filakteri Sarkacı: Büyü odağı [kismi]
 - eşya: Kara Malek'in Terk Edilmiş Filakteri Sarkacı: Silah [kismi]
 - eşya: Kör Nokta Cübbesi: Cübbe [calisir]
@@ -80,12 +76,11 @@ Sayım: kullanıldığı savaş sayısı ve savaş başına kullanım (bütün s
 
 ### Hiç kullanılmayanlar (neden otomatik sınıflandı: veri durumu, güç türü)
 
+- **veride bağlı değil**: Mind Change (wizard 14); Telepathic Intuition (sorcerer 3); Kara Malek'in Terk Edilmiş Filakteri Sarkacı: Korku Beslemesi [planli]; Kara Malek'in Terk Edilmiş Filakteri Sarkacı: Kadim İrade Kıran [planli]; Kör Nokta Cübbesi: Set Sinerjisi (Filakteri Sarkacı ile) [planli]
 - **yapay zekâ seçmiyor**: Fire Bolt (0.); Ray of Frost (0.); Shocking Grasp (0.); Chill Touch (0.); Magic Missile (1.); Hold Person (2.); Mind Spike (2.); Mirror Image (2.); Fear (3.); Dispel Magic (3.); Phantasmal Killer (4.); Greater Invisibility (4.); Confusion (4.); Hold Monster (5.); Eyebite (6.); Sorcerous Burst (0.); Poison Spray (0.); Chromatic Orb (1.); Color Spray (1.); Suggestion (2.); Phantasmal Force (2.); Blindness/Deafness (2.); Eldritch Blast (0.); True Strike (0.); Bane (1.); Darkness (2.); Dancing Lights (0.); Hideous Laughter (1.); Quarterstaff saldırısı; Unarmed Strike saldırısı
 - **savaş dışı büyü**: Minor Illusion (0.); Mage Hand (0.); Message (0.)
-- **veride bağlı değil**: Kara Malek'in Terk Edilmiş Filakteri Sarkacı: Korku Beslemesi [planli]; Kara Malek'in Terk Edilmiş Filakteri Sarkacı: Kadim İrade Kıran [planli]; Kör Nokta Cübbesi: Set Sinerjisi (Filakteri Sarkacı ile) [planli]
 - **koşul oluşmuyor ya da yapay zekâ seçmiyor**: Kara Malek'in Terk Edilmiş Filakteri Sarkacı: Korku Yükleri (6 yük, UD 1d4+2; 30 ft içinde korkmuş düşman ölünce veya kritik başarısız save atınca +1 yük) [kismi]
 - **koşul oluşmuyor**: Kara Malek'in Terk Edilmiş Filakteri Sarkacı kancası: Korku Yükü (kaynakYenile)
-- **icerik yok**: wizard 14: alt sınıf "aldatma-ogretisi" (`aldatma-ogretisi`) ve bütün özellikleri; sorcerer 3: alt sınıf "ceren-urperten" (`ceren-urperten`) ve bütün özellikleri; warlock 3: alt sınıf "hortlak" (`hortlak`) ve bütün özellikleri
 
 ## 3. Tek savaşın tur tur dökümü (ilk tohum)
 
@@ -287,181 +282,321 @@ Savaş: col, tohum 1, boss-hedef 16. seviye; sıra: Sela → Mira → Bor → Ta
   Zihin Bükücü: Al-İha Mora Tavi zihninden devam ediyor (Attack eylemi ve hareket).
   » Al-İha Mora komut: mind_return
   Zihin Bükücü: Al-İha Mora zihni bedenine döndü (konağı bıraktı).
-  » Al-İha Mora komut: cast_spell Blindness/Deafness → Tavi
-  Al-İha Mora: Sorcery Points (kalan 1).
+  » Al-İha Mora komut: cast_spell Blindness/Deafness
   Al-İha Mora: 5. seviye slot harcandı (kalan 1).
-  Al-İha Mora → Tavi: Blindness/Deafness. CON kurtarma zarı 10 / 3 (dezavantaj), toplam 8 / DC 21: başarısız. durum: Blinded
+  Al-İha Mora → Tavi: Blindness/Deafness. CON kurtarma zarı 10, toplam 15 / DC 20: başarısız. durum: Blinded
+  Al-İha Mora → Sela: Blindness/Deafness. CON kurtarma zarı 3, toplam 8 / DC 20: başarısız. durum: Blinded
   » Al-İha Mora komut: mind_jump
   Al-İha Mora → Sela: Zihin Bükücü. WIS kurtarma zarı 9, toplam 16 / DC 18: başarısız
   Zihin Bükücü: Al-İha Mora Sela zihnine atladı; Sela onun yönetiminde, kendi dostlarına saldırır.
-  Sela → Tavi: Rapier. zar 19 / 10 (avantaj), toplam 29 (AC 19, yarım siper +2 dahil): isabet. hasar 13 → 13 piercing. Sneak Attack: hasar 6+4+2+4+4+4+6+3 = 33 → 33 piercing. etkiler: Hedef Blinded
+  Sela → Tavi: Rapier. zar 19, toplam 29 (AC 19, yarım siper +2 dahil): isabet. hasar 9 → 9 piercing. etkiler: Saldıran Blinded, Hedef Blinded
   » Al-İha Mora komut: mind_jump
-  Al-İha Mora → Bor: Zihin Bükücü. WIS kurtarma zarı 19, toplam 19 / DC 18: başarılı. ek zar: Yüzyıllık Ninni −1
-  Zihin Bükücü: Bor Al-İha Mora karşısında direndi, zincir kesildi.
+  Al-İha Mora → Bor: Zihin Bükücü. WIS kurtarma zarı 19, toplam 10 / DC 18: başarısız. ek zar: Yüzyıllık Ninni −4, Heroic Inspiration −6
+  Zihin Bükücü: Al-İha Mora Bor zihnine atladı; Bor onun yönetiminde, kendi dostlarına saldırır.
+  » Al-İha Mora komut: mind_jump
+  Al-İha Mora → Tavi: Zihin Bükücü. WIS kurtarma zarı 4, toplam 14 / DC 18: başarısız
+  Zihin Bükücü: Al-İha Mora Tavi zihnine atladı; Tavi onun yönetiminde, kendi dostlarına saldırır.
+  Tavi → Sela: Mace. zar 13, toplam 19 (AC 17): isabet. hasar 5 → 5 bludgeoning. etkiler: Saldıran Blinded, Hedef Blinded
+  » Al-İha Mora komut: mind_jump
+  Al-İha Mora → Sela: Zihin Bükücü. WIS kurtarma zarı 12, toplam 19 / DC 18: başarılı
+  Zihin Bükücü: Sela Al-İha Mora karşısında direndi, zincir kesildi.
   — tur 8, sıra: Sela
   — tur 8, sıra: Bor
   — tur 8, sıra: Tavi
-  Tavi → Sela: Spiritual Weapon. zar 11 / 10 (dezavantaj), toplam 20 (AC 17): isabet. hasar 12 → 12 force. etkiler: Saldıran Blinded, Saldıran Prone
-  Tavi → Sela: Mace. zar 7 / 17 (dezavantaj), toplam 13 (AC 17): ıska. etkiler: Saldıran Blinded
   — tur 8, sıra: Al-İha Mora
-  Zihin Bükücü: Al-İha Mora Sela zihninden devam ediyor (Attack eylemi ve hareket).
+  Zihin Bükücü: Al-İha Mora Tavi zihninden devam ediyor (Attack eylemi ve hareket).
   » Al-İha Mora komut: mind_return
   Zihin Bükücü: Al-İha Mora zihni bedenine döndü (konağı bıraktı).
-  » Al-İha Mora komut: cast_spell Blindness/Deafness → Tavi
+  » Al-İha Mora komut: cast_spell Chromatic Orb → Sela
   Al-İha Mora: 5. seviye slot harcandı (kalan 0).
-  Al-İha Mora → Tavi: Blindness/Deafness. CON kurtarma zarı 9, toplam 14 / DC 21: başarısız. durum: Blinded
+  Al-İha Mora → Sela: Chromatic Orb. zar 1, toplam 14 (AC 22, 3/4 siper +5 dahil): doğal 1, ıska. etkiler: Hedef Blinded, Dark Elf, Innate Sorcery
   » Al-İha Mora komut: mind_jump
-  Al-İha Mora → Sela: Zihin Bükücü. WIS kurtarma zarı 4, toplam 11 / DC 18: başarısız
-  Zihin Bükücü: Al-İha Mora Sela zihnine atladı; Sela onun yönetiminde, kendi dostlarına saldırır.
-  Sela → Tavi: Rapier. zar 12 / 11 (avantaj), toplam 22 (AC 19, yarım siper +2 dahil): isabet. hasar 8 → 8 piercing. Sneak Attack: hasar 6+4+4+3+1+3+2+4 = 27 → 27 piercing. etkiler: Hedef Blinded. konsantrasyon (Spiritual Weapon) CON kurtarma zarı 1, toplam 6 / DC 17: bozuldu
-  » Al-İha Mora komut: mind_jump
-  Al-İha Mora → Bor: Zihin Bükücü. WIS kurtarma zarı 12, toplam 8 / DC 18: başarısız. ek zar: Heroic Inspiration −5
-  Zihin Bükücü: Al-İha Mora Bor zihnine atladı; Bor onun yönetiminde, kendi dostlarına saldırır.
-  » Al-İha Mora komut: mind_jump
-  Al-İha Mora → Tavi: Zihin Bükücü. WIS kurtarma zarı 12, toplam 22 / DC 18: başarılı
-  Zihin Bükücü: Tavi Al-İha Mora karşısında direndi, zincir kesildi.
+  Al-İha Mora → Sela: Zihin Bükücü. WIS kurtarma zarı 11, toplam 18 / DC 18: başarılı
+  Zihin Bükücü: Sela Al-İha Mora karşısında direndi, zincir kesildi.
   — tur 9, sıra: Sela
-  Sela → Al-İha Mora: Shortbow. zar 5, toplam 15 (AC 21, 3/4 siper +5 dahil): ıska. etkiler: Robe of the Blindspot, Steady Aim
+  Sela → Al-İha Mora: Shortbow. zar 10, toplam 20 (AC 21, 3/4 siper +5 dahil): ıska. etkiler: Saldıran Blinded, Robe of the Blindspot, Steady Aim
+  Efsanevi eylem: Al-İha Mora — Psişik Mızrak (kalan 3).
   — tur 9, sıra: Bor
+  Efsanevi eylem: Al-İha Mora — Yüzyıllık Ninni (kalan 2).
+  Al-İha Mora: Yüzyıllık Ninni — 30 ft koni; etkilenen: Bor.
+  Al-İha Mora → Bor: Yüzyıllık Ninni. WIS kurtarma zarı 11, toplam 9 / DC 19: başarısız. hasar 4+2+5 = 11 → 11 psychic. ek zar: Heroic Inspiration −3
   — tur 9, sıra: Tavi
-  Tavi → Bor: Insect Plague. CON kurtarma zarı 8, toplam 18 / DC 18: başarılı. hasar 4+3+7+6+1 = 21 → 10 piercing
+  Yüzyıllık Ninni → drop: 0 psychic hasar, HP 5.
+  Yüzyıllık Ninni → drop: 0 psychic hasar, HP 5.
   — tur 9, sıra: Al-İha Mora
-  Zihin Bükücü: Al-İha Mora Bor zihninden devam ediyor (Attack eylemi ve hareket).
-  » Al-İha Mora komut: mind_return
-  Zihin Bükücü: Al-İha Mora zihni bedenine döndü (konağı bıraktı).
-  » Al-İha Mora komut: move
-  Al-İha Mora yürüdü: sütun 14, satır 4 (4 altıgen).
-  Tavi → Al-İha Mora: Insect Plague. CON kurtarma zarı 16, toplam 19 / DC 18: başarılı. hasar 6+3+5+1+2 = 17 → 8 piercing. Gölge Kayması: 4 → hasar −4. geçici HP 4 hasarı karşıladı (kalan 84). konsantrasyon (Hypnotic Pattern) CON kurtarma zarı 8, toplam 14 / DC 10: sürüyor
-  Al-İha Mora ışınlandı (Gölge Kayması).
-  Al-İha Mora: Gölge Kayması etkisi (Al-İha Mora).
   » Al-İha Mora komut: cast_spell Eldritch Blast → Tavi
-  Al-İha Mora → Tavi: Eldritch Blast. zar 12, toplam 25 (AC 22, 3/4 siper +5 dahil): isabet. hasar 14 → 14 force. etkiler: Hedef Blinded, Dark Elf. konsantrasyon (Insect Plague) CON kurtarma zarı 8, toplam 13 / DC 10: sürüyor
-  Al-İha Mora → Tavi: Eldritch Blast. zar 8, toplam 21 (AC 22, 3/4 siper +5 dahil): ıska. etkiler: Hedef Blinded, Dark Elf
-  Al-İha Mora → Tavi: Eldritch Blast. zar 2, toplam 15 (AC 22, 3/4 siper +5 dahil): ıska. etkiler: Hedef Blinded, Dark Elf
-  Al-İha Mora → Tavi: Eldritch Blast. zar 13, toplam 26 (AC 22, 3/4 siper +5 dahil): isabet. hasar 11 → 11 force. etkiler: Hedef Blinded, Dark Elf. konsantrasyon (Insect Plague) CON kurtarma zarı 11, toplam 16 / DC 10: sürüyor
+  Al-İha Mora → Tavi: Eldritch Blast. zar 12, toplam 25 (AC 22, 3/4 siper +5 dahil): isabet. hasar 5 → 5 force. etkiler: Hedef Blinded, Dark Elf
+  Al-İha Mora → Tavi: Eldritch Blast. zar 12, toplam 25 (AC 22, 3/4 siper +5 dahil): isabet. hasar 7 → 7 force. etkiler: Hedef Blinded, Dark Elf
+  Al-İha Mora → Tavi: Eldritch Blast. zar 7, toplam 20 (AC 22, 3/4 siper +5 dahil): ıska. etkiler: Hedef Blinded, Dark Elf
+  Al-İha Mora → Tavi: Eldritch Blast. zar 6, toplam 19 (AC 22, 3/4 siper +5 dahil): ıska. etkiler: Hedef Blinded, Dark Elf
   » Al-İha Mora komut: mind_jump
   Al-İha Mora → Sela: Zihin Bükücü. WIS kurtarma zarı 13, toplam 20 / DC 18: başarılı
   Zihin Bükücü: Sela Al-İha Mora karşısında direndi, zincir kesildi.
   — tur 10, sıra: Sela
-  Sela → Al-İha Mora: Shortbow. zar 20, toplam 30 (AC 21, 3/4 siper +5 dahil): KRİTİK. hasar 6+3 = 14 → 14 piercing. etkiler: Robe of the Blindspot, Steady Aim. geçici HP 14 hasarı karşıladı (kalan 70). konsantrasyon (Hypnotic Pattern) CON kurtarma zarı 16, toplam 22 / DC 10: sürüyor
-  Sela: Vex, Al-İha Mora hedefine bir sonraki saldırısı avantajlı.
+  Al-İha Mora: 1. seviye slot harcandı (kalan 0).
+  Al-İha Mora: tepki — Shield (Sela).
+  Sela → Al-İha Mora: Shortbow. zar 12, toplam 22 (AC 26, 3/4 siper +5 dahil): ıska. Shield: AC +5. etkiler: Robe of the Blindspot, Steady Aim
   Efsanevi eylem: Al-İha Mora — Psişik Mızrak (kalan 3).
   — tur 10, sıra: Bor
-  Efsanevi eylem: Al-İha Mora — Gölge Kayması (kalan 2).
-  Al-İha Mora ışınlandı (Gölge Kayması).
+  Efsanevi eylem: Al-İha Mora — Yüzyıllık Ninni (kalan 2).
+  Al-İha Mora: Yüzyıllık Ninni — 30 ft koni; etkilenen: Bor.
+  Al-İha Mora → Bor: Yüzyıllık Ninni. WIS kurtarma zarı 12, toplam 21 / DC 19: başarılı. hasar 1+2+3 = 6 → 3 psychic. ek zar: Heroic Inspiration +8
   — tur 10, sıra: Tavi
-  Efsanevi eylem: Al-İha Mora — Yüzyıllık Ninni (kalan 1).
-  Al-İha Mora: Yüzyıllık Ninni — 30 ft koni; etkilenen: Sela, Tavi.
-  Al-İha Mora → Sela: Yüzyıllık Ninni. WIS kurtarma zarı 7, toplam 14 / DC 19: başarısız. hasar 4+5+4 = 13 → 13 psychic
-  Al-İha Mora → Tavi: Yüzyıllık Ninni. WIS kurtarma zarı 13, toplam 23 / DC 19: başarılı. hasar 4+5+4 = 13 → 6 psychic
+  Yüzyıllık Ninni → drop: 0 psychic hasar, HP 5.
+  Yüzyıllık Ninni → drop: 0 psychic hasar, HP 5.
   — tur 10, sıra: Al-İha Mora
-  Al-İha Mora → Bor: Gölge Kayması. WIS kurtarma zarı 16, toplam 18 / DC 19: başarısız. hasar 1+8 = 9 → 9 psychic. ek zar: Heroic Inspiration +1
-  Al-İha Mora: Gölge Kayması bitti (süresi doldu ya da yeniden yapıldı).
-  Yüzyıllık Ninni → drop: 0 psychic hasar, HP 4.
   » Al-İha Mora komut: cast_spell Eldritch Blast → Tavi
-  Al-İha Mora → Tavi: Eldritch Blast. zar 11, toplam 24 (AC 17): isabet. hasar 8 → 8 force. etkiler: Hedef Blinded, Dark Elf
-  Al-İha Mora → Tavi: Eldritch Blast. zar 18, toplam 31 (AC 17): isabet. hasar 10 → 10 force. etkiler: Hedef Blinded, Dark Elf
-  Al-İha Mora → Tavi: Eldritch Blast. zar 8, toplam 21 (AC 17): isabet. hasar 13 → 13 force. etkiler: Hedef Blinded, Dark Elf
+  Al-İha Mora → Tavi: Eldritch Blast. zar 13, toplam 26 (AC 22, 3/4 siper +5 dahil): isabet. hasar 11 → 11 force. etkiler: Hedef Blinded, Dark Elf
+  Al-İha Mora → Tavi: Eldritch Blast. zar 7, toplam 20 (AC 22, 3/4 siper +5 dahil): ıska. etkiler: Hedef Blinded, Dark Elf
+  Al-İha Mora → Tavi: Eldritch Blast. zar 2, toplam 15 (AC 22, 3/4 siper +5 dahil): ıska. etkiler: Hedef Blinded, Dark Elf
+  Al-İha Mora → Tavi: Eldritch Blast. zar 13, toplam 26 (AC 22, 3/4 siper +5 dahil): isabet. hasar 14 → 14 force. etkiler: Hedef Blinded, Dark Elf
+  » Al-İha Mora komut: mind_jump
+  Al-İha Mora → Sela: Zihin Bükücü. WIS kurtarma zarı 16, toplam 23 / DC 18: başarılı
+  Zihin Bükücü: Sela Al-İha Mora karşısında direndi, zincir kesildi.
+  — tur 11, sıra: Sela
+  Sela → Al-İha Mora: Shortbow. zar 10, toplam 20 (AC 21, 3/4 siper +5 dahil): ıska. etkiler: Robe of the Blindspot, Steady Aim
+  Efsanevi eylem: Al-İha Mora — Psişik Mızrak (kalan 3).
+  — tur 11, sıra: Bor
+  Efsanevi eylem: Al-İha Mora — Yüzyıllık Ninni (kalan 2).
+  Al-İha Mora: Yüzyıllık Ninni — 30 ft koni; etkilenen: Bor.
+  Al-İha Mora → Bor: Yüzyıllık Ninni. WIS kurtarma zarı 18, toplam 19 / DC 19: başarılı. hasar 1+3+7 = 11 → 5 psychic
+  — tur 11, sıra: Tavi
+  Yüzyıllık Ninni → drop: 0 psychic hasar, HP 5.
+  Yüzyıllık Ninni → drop: 0 psychic hasar, HP 5.
+  Tavi → Al-İha Mora: Insect Plague. CON kurtarma zarı 4, toplam 7 / DC 18: başarısız. hasar 4+8+9+7 = 28 → 28 piercing. Gölge Kayması: 14 → hasar −14. geçici HP 14 hasarı karşıladı (kalan 74). konsantrasyon (Hypnotic Pattern) CON kurtarma zarı 2, toplam 8 / DC 10: bozuldu
+  Al-İha Mora ışınlandı (Gölge Kayması).
+  Al-İha Mora: Gölge Kayması etkisi (Al-İha Mora).
+  — tur 11, sıra: Al-İha Mora
+  Al-İha Mora: Gölge Kayması bitti (süresi doldu ya da yeniden yapıldı).
+  » Al-İha Mora komut: cast_spell Hex → Bor
+  Al-İha Mora: 2. seviye slot harcandı (kalan 2).
+  Al-İha Mora Hex için konsantre oluyor.
+  Al-İha Mora: Hex. Bor işaretlendi: her isabette +1d6 necrotic.
+  Al-İha Mora: bonus eylem (Hex).
+  » Al-İha Mora komut: move
+  Al-İha Mora yürüdü: sütun 14, satır 7 (1 altıgen).
+  » Al-İha Mora komut: cast_spell Eldritch Blast → Tavi
+  Al-İha Mora → Tavi: Eldritch Blast. zar 13, toplam 26 (AC 22, 3/4 siper +5 dahil): isabet. hasar 9 → 9 force. etkiler: Hedef Blinded, Dark Elf. konsantrasyon (Insect Plague) CON kurtarma zarı 11, toplam 16 / DC 10: sürüyor
+  Al-İha Mora → Tavi: Eldritch Blast. zar 16, toplam 29 (AC 22, 3/4 siper +5 dahil): isabet. hasar 13 → 13 force. etkiler: Hedef Blinded, Dark Elf. konsantrasyon (Insect Plague) CON kurtarma zarı 2, toplam 7 / DC 10: bozuldu
+  Al-İha Mora → Tavi: Eldritch Blast. zar 8, toplam 21 (AC 22, 3/4 siper +5 dahil): ıska. etkiler: Hedef Blinded, Dark Elf
+  Al-İha Mora → Tavi: Eldritch Blast. zar 18, toplam 31 (AC 22, 3/4 siper +5 dahil): isabet. hasar 10 → 10 force. etkiler: Hedef Blinded, Dark Elf
+  » Al-İha Mora komut: mind_jump
+  Al-İha Mora → Sela: Zihin Bükücü. WIS kurtarma zarı 17, toplam 24 / DC 18: başarılı
+  Zihin Bükücü: Sela Al-İha Mora karşısında direndi, zincir kesildi.
+  — tur 12, sıra: Sela
+  Al-İha Mora: 2. seviye slot harcandı (kalan 1).
+  Al-İha Mora: tepki — Shield (Sela).
+  Sela → Al-İha Mora: Shortbow. zar 12, toplam 22 (AC 26, 3/4 siper +5 dahil): ıska. Shield: AC +5. etkiler: Robe of the Blindspot, Steady Aim
+  Efsanevi eylem: Al-İha Mora — Psişik Mızrak (kalan 3).
+  — tur 12, sıra: Bor
+  — tur 12, sıra: Tavi
+  Tavi → Al-İha Mora: Spiritual Weapon. zar 15 / 3 (dezavantaj), toplam 13 (AC 26, 3/4 siper +5 dahil): ıska. etkiler: Saldıran Blinded, Robe of the Blindspot
+  — tur 12, sıra: Al-İha Mora
+  » Al-İha Mora komut: use_feature sorcerer:innate-sorcery
+  Al-İha Mora: Innate Sorcery (kalan 0).
+  Al-İha Mora: Innate Sorcery etkisi (Al-İha Mora).
+  Al-İha Mora: bonus eylem (Innate Sorcery).
+  » Al-İha Mora komut: cast_spell Eldritch Blast → Tavi
+  Al-İha Mora → Tavi: Eldritch Blast. zar 7, toplam 20 (AC 22, 3/4 siper +5 dahil): ıska. etkiler: Hedef Blinded, Dark Elf
+  Al-İha Mora → Tavi: Eldritch Blast. zar 15, toplam 28 (AC 22, 3/4 siper +5 dahil): isabet. hasar 11 → 11 force. etkiler: Hedef Blinded, Dark Elf. konsantrasyon (Spiritual Weapon) CON kurtarma zarı 20, toplam 25 / DC 10: sürüyor
+  Al-İha Mora → Tavi: Eldritch Blast. zar 2, toplam 15 (AC 22, 3/4 siper +5 dahil): ıska. etkiler: Hedef Blinded, Dark Elf
+  Al-İha Mora → Tavi: Eldritch Blast. zar 8, toplam 21 (AC 22, 3/4 siper +5 dahil): ıska. etkiler: Hedef Blinded, Dark Elf
+  » Al-İha Mora komut: mind_jump
+  Al-İha Mora → Sela: Zihin Bükücü. WIS kurtarma zarı 14, toplam 21 / DC 18: başarılı
+  Zihin Bükücü: Sela Al-İha Mora karşısında direndi, zincir kesildi.
+  — tur 13, sıra: Sela
+  Sela → Al-İha Mora: Shortbow. zar 8, toplam 18 (AC 21, 3/4 siper +5 dahil): ıska. etkiler: Robe of the Blindspot, Steady Aim
+  Efsanevi eylem: Al-İha Mora — Psişik Mızrak (kalan 3).
+  — tur 13, sıra: Bor
+  — tur 13, sıra: Tavi
+  Al-İha Mora: 2. seviye slot harcandı (kalan 0).
+  Al-İha Mora: tepki — Shield (Tavi).
+  Tavi → Al-İha Mora: Spiritual Weapon. zar 7 / 6 (dezavantaj), toplam 16 (AC 21): ıska. Shield: AC +5. etkiler: Saldıran Blinded
+  — tur 13, sıra: Al-İha Mora
+  » Al-İha Mora komut: cast_spell Eldritch Blast → Tavi
+  Al-İha Mora → Tavi: Eldritch Blast. zar 14, toplam 27 (AC 22, 3/4 siper +5 dahil): isabet. hasar 10 → 10 force. etkiler: Hedef Blinded, Dark Elf. konsantrasyon (Spiritual Weapon) CON kurtarma zarı 20, toplam 25 / DC 10: sürüyor
+  Al-İha Mora → Tavi: Eldritch Blast. zar 12, toplam 25 (AC 22, 3/4 siper +5 dahil): isabet. hasar 11 → 11 force. etkiler: Hedef Blinded, Dark Elf. konsantrasyon (Spiritual Weapon) CON kurtarma zarı 2, toplam 7 / DC 10: bozuldu
+  Al-İha Mora → Tavi: Eldritch Blast. zar 6, toplam 19 (AC 22, 3/4 siper +5 dahil): ıska. etkiler: Hedef Blinded, Dark Elf
+  Al-İha Mora → Tavi: Eldritch Blast. zar 16, toplam 29 (AC 22, 3/4 siper +5 dahil): isabet. hasar 13 → 13 force. etkiler: Hedef Blinded, Dark Elf
+  » Al-İha Mora komut: mind_jump
+  Al-İha Mora → Sela: Zihin Bükücü. WIS kurtarma zarı 18, toplam 25 / DC 18: başarılı
+  Zihin Bükücü: Sela Al-İha Mora karşısında direndi, zincir kesildi.
+  — tur 14, sıra: Sela
+  Al-İha Mora: tepki — Kör Nokta Perdesi (Sela).
+  Al-İha Mora → Sela: Kör Nokta Perdesi. INT kurtarma zarı 9, toplam 15 / DC 19: başarısız
+  Al-İha Mora itildi: sütun 15, satır 7.
+  Al-İha Mora: engele çarptı. hasar 3+2 = 5 → 5 force.
+  Sela → Al-İha Mora: Shortbow. zar 20, toplam 30 (AC 21, 3/4 siper +5 dahil): ıska. Kör Nokta Perdesi: . etkiler: Robe of the Blindspot, Steady Aim
+  Efsanevi eylem: Al-İha Mora — Psişik Mızrak (kalan 3).
+  — tur 14, sıra: Bor
+  — tur 14, sıra: Tavi
+  — tur 14, sıra: Al-İha Mora
+  » Al-İha Mora komut: move
+  Al-İha Mora yürüdü: sütun 15, satır 5 (3 altıgen).
+  » Al-İha Mora komut: cast_spell Eldritch Blast → Tavi
+  Al-İha Mora → Tavi: Eldritch Blast. zar 4 / 8 (dezavantaj), toplam 17 (AC 22, 3/4 siper +5 dahil): ıska. etkiler: Dark Elf
+  Al-İha Mora → Tavi: Eldritch Blast. zar 1 / 13 (dezavantaj), toplam 14 (AC 22, 3/4 siper +5 dahil): doğal 1, ıska. etkiler: Dark Elf
+  Al-İha Mora → Tavi: Eldritch Blast. zar 14 / 18 (dezavantaj), toplam 27 (AC 22, 3/4 siper +5 dahil): isabet. hasar 14 → 14 force. etkiler: Dark Elf
+  Al-İha Mora → Tavi: Eldritch Blast. zar 2 / 19 (dezavantaj), toplam 15 (AC 22, 3/4 siper +5 dahil): ıska. etkiler: Dark Elf
+  » Al-İha Mora komut: mind_jump
+  Al-İha Mora → Sela: Zihin Bükücü. WIS kurtarma zarı 13, toplam 20 / DC 18: başarılı
+  Zihin Bükücü: Sela Al-İha Mora karşısında direndi, zincir kesildi.
+  — tur 15, sıra: Sela
+  Al-İha Mora: 3. seviye slot harcandı (kalan 1).
+  Al-İha Mora: tepki — Shield (Sela).
+  Sela → Al-İha Mora: Shortbow. zar 13, toplam 23 (AC 26, 3/4 siper +5 dahil): ıska. Shield: AC +5. etkiler: Robe of the Blindspot, Steady Aim
+  Efsanevi eylem: Al-İha Mora — Psişik Mızrak (kalan 3).
+  — tur 15, sıra: Bor
+  Efsanevi eylem: Al-İha Mora — Yüzyıllık Ninni (kalan 2).
+  Al-İha Mora: Yüzyıllık Ninni — 30 ft koni; etkilenen: Bor.
+  Al-İha Mora → Bor: Yüzyıllık Ninni. WIS kurtarma zarı 9, toplam 21 / DC 19: başarılı. hasar 6+8+3 = 17 → 8 psychic. ek zar: Heroic Inspiration +11
+  — tur 15, sıra: Tavi
+  Yüzyıllık Ninni → drop: 0 psychic hasar, HP 5.
+  Yüzyıllık Ninni → drop: 0 psychic hasar, HP 5.
+  Tavi → Al-İha Mora: Spiritual Weapon. zar 18 / 3 (dezavantaj), toplam 13 (AC 26, 3/4 siper +5 dahil): ıska. etkiler: Robe of the Blindspot
+  Tavi → Al-İha Mora: Sacred Flame. DEX kurtarma zarı 16 / 2 (dezavantaj), toplam 4 / DC 18: başarısız. hasar 5+3+2 = 10 → 10 radiant. etkiler: Sıcak alevi besler. geçici HP 10 hasarı karşıladı (kalan 59). konsantrasyon (Hex) CON kurtarma zarı 2, toplam 8 / DC 10: bozuldu
+  — tur 15, sıra: Al-İha Mora
+  » Al-İha Mora komut: cast_spell Phantasmal Killer → Tavi
+  Al-İha Mora: Sorcery Points (kalan 1).
+  Al-İha Mora: 4. seviye slot harcandı (kalan 2).
+  Al-İha Mora Phantasmal Killer için konsantre oluyor.
+  Al-İha Mora → Tavi: Phantasmal Killer. WIS kurtarma zarı 4 / 9 (dezavantaj), toplam 14 / DC 21: başarısız. hasar 6+2+10+4 = 22 → 22 psychic. konsantrasyon (Spiritual Weapon) CON kurtarma zarı 2, toplam 7 / DC 11: bozuldu
+  » Al-İha Mora komut: mind_jump
+  Al-İha Mora → Sela: Zihin Bükücü. WIS kurtarma zarı 9, toplam 16 / DC 18: başarısız
+  Zihin Bükücü: Al-İha Mora Sela zihnine atladı; Sela onun yönetiminde, kendi dostlarına saldırır.
+  Sela → Tavi: Shortbow. zar 5, toplam 15 (AC 22, 3/4 siper +5 dahil): ıska
+  » Al-İha Mora komut: mind_jump
+  Al-İha Mora → Bor: Zihin Bükücü. WIS kurtarma zarı 7, toplam 8 / DC 18: başarısız
+  Zihin Bükücü: Al-İha Mora Bor zihnine atladı; Bor onun yönetiminde, kendi dostlarına saldırır.
+  » Al-İha Mora komut: mind_jump
+  Al-İha Mora → Tavi: Zihin Bükücü. WIS kurtarma zarı 1, toplam 11 / DC 18: başarısız
+  Zihin Bükücü: Al-İha Mora Tavi zihnine atladı; Tavi onun yönetiminde, kendi dostlarına saldırır.
+  Tavi → Sela: Mace. zar 13 / 20 (dezavantaj), toplam 19 (AC 17): isabet. hasar 7 → 7 bludgeoning. etkiler: Phantasmal Killer
   » Al-İha Mora komut: mind_jump
   Al-İha Mora → Sela: Zihin Bükücü. WIS kurtarma zarı 5, toplam 12 / DC 18: başarısız
   Zihin Bükücü: Al-İha Mora Sela zihnine atladı; Sela onun yönetiminde, kendi dostlarına saldırır.
-  Sela → Bor: Shortbow. zar 18 / 9 (dezavantaj), toplam 19 (AC 24, 3/4 siper +5 dahil): ıska. etkiler: Saldıran Frightened
+  Sela → Tavi: Rapier. zar 16, toplam 26 (AC 19, yarım siper +2 dahil): isabet. hasar 10 → 10 piercing. ölmekte, bilinci kapandı
   » Al-İha Mora komut: mind_jump
-  Al-İha Mora → Bor: Zihin Bükücü. WIS kurtarma zarı 15, toplam 16 / DC 18: başarısız
+  Al-İha Mora → Bor: Zihin Bükücü. WIS kurtarma zarı 5, toplam 6 / DC 18: başarısız
   Zihin Bükücü: Al-İha Mora Bor zihnine atladı; Bor onun yönetiminde, kendi dostlarına saldırır.
   » Al-İha Mora komut: mind_jump
-  Al-İha Mora → Sela: Zihin Bükücü. WIS kurtarma zarı 3, toplam 10 / DC 18: başarısız
-  Zihin Bükücü: Al-İha Mora Sela zihnine atladı; Sela onun yönetiminde, kendi dostlarına saldırır.
-  Sela → Bor: Shortbow. zar 6 / 7 (dezavantaj), toplam 16 (AC 24, 3/4 siper +5 dahil): ıska. etkiler: Saldıran Frightened
-  » Al-İha Mora komut: mind_jump
-  Al-İha Mora → Bor: Zihin Bükücü. WIS kurtarma zarı 14, toplam 15 / DC 18: başarısız
-  Zihin Bükücü: Al-İha Mora Bor zihnine atladı; Bor onun yönetiminde, kendi dostlarına saldırır.
+  Al-İha Mora → Sela: Zihin Bükücü. WIS kurtarma zarı 18, toplam 25 / DC 18: başarılı
+  Zihin Bükücü: Sela Al-İha Mora karşısında direndi, zincir kesildi.
+  » Al-İha Mora komut: mind_return
+  Zihin Bükücü: Al-İha Mora zihni bedenine döndü (konağı bıraktı).
+  — tur 16, sıra: Sela
+  Sela → Al-İha Mora: Shortbow. zar 2, toplam 12 (AC 21, 3/4 siper +5 dahil): ıska. etkiler: Robe of the Blindspot, Steady Aim
+  Efsanevi eylem: Al-İha Mora — Psişik Mızrak (kalan 3).
+  — tur 16, sıra: Bor
+  Al-İha Mora: droppedItem fırlatıldı. hasar 7 → 7 bludgeoning.
+  Al-İha Mora ışınlandı (Gölge Kayması).
+  Al-İha Mora: Gölge Kayması etkisi (Al-İha Mora).
+  — tur 16, sıra: Tavi
+  — tur 16, sıra: Al-İha Mora
+  Al-İha Mora: Gölge Kayması bitti (süresi doldu ya da yeniden yapıldı).
+  » Al-İha Mora komut: cast_spell Chromatic Orb → Bor
+  Al-İha Mora: 4. seviye slot harcandı (kalan 1).
+  Al-İha Mora → Bor: Chromatic Orb. zar 6, toplam 19 (AC 24, 3/4 siper +5 dahil): ıska. etkiler: Dark Elf, Innate Sorcery
   » Al-İha Mora komut: mind_jump
   Al-İha Mora → Sela: Zihin Bükücü. WIS kurtarma zarı 8, toplam 15 / DC 18: başarısız
   Zihin Bükücü: Al-İha Mora Sela zihnine atladı; Sela onun yönetiminde, kendi dostlarına saldırır.
-  Sela → Bor: Shortbow. zar 11 / 10 (dezavantaj), toplam 20 (AC 24, 3/4 siper +5 dahil): ıska. etkiler: Saldıran Frightened
+  Sela → Bor: Shortbow. zar 9, toplam 19 (AC 19): isabet. hasar 8 → 8 piercing
   » Al-İha Mora komut: mind_jump
-  Al-İha Mora → Bor: Zihin Bükücü. WIS kurtarma zarı 7, toplam 8 / DC 18: başarısız
+  Al-İha Mora → Bor: Zihin Bükücü. WIS kurtarma zarı 12, toplam 11 / DC 18: başarısız. ek zar: Heroic Inspiration −2
   Zihin Bükücü: Al-İha Mora Bor zihnine atladı; Bor onun yönetiminde, kendi dostlarına saldırır.
   » Al-İha Mora komut: mind_jump
   Al-İha Mora → Sela: Zihin Bükücü. WIS kurtarma zarı 15, toplam 22 / DC 18: başarılı
   Zihin Bükücü: Sela Al-İha Mora karşısında direndi, zincir kesildi.
   » Al-İha Mora komut: mind_return
   Zihin Bükücü: Al-İha Mora zihni bedenine döndü (konağı bıraktı).
-  — tur 11, sıra: Sela
-  Sela: Vex avantajı kullanıldı.
-  Al-İha Mora: 1. seviye slot harcandı (kalan 0).
+  — tur 17, sıra: Sela
+  Al-İha Mora: 3. seviye slot harcandı (kalan 0).
   Al-İha Mora: tepki — Shield (Sela).
-  Sela → Al-İha Mora: Shortbow. zar 14, toplam 24 (AC 26, 3/4 siper +5 dahil): ıska. Shield: AC +5. etkiler: Saldıran Frightened, Vex, Robe of the Blindspot, Steady Aim
+  Sela → Al-İha Mora: Shortbow. zar 14, toplam 24 (AC 26, 3/4 siper +5 dahil): ıska. Shield: AC +5. etkiler: Robe of the Blindspot, Steady Aim
   Efsanevi eylem: Al-İha Mora — Psişik Mızrak (kalan 3).
-  — tur 11, sıra: Bor
-  Bor → Al-İha Mora: Longsword. zar 6, toplam 12 (AC 21): ıska. ek zar: Heroic Inspiration −4
-  Bor: Studied Attacks avantajı kullanıldı.
-  Bor → Al-İha Mora: Longsword. zar 8 / 14 (avantaj), toplam 24 (AC 21): isabet. hasar 10 → 10 slashing. Savage Attacker: hasar iki kez atıldı (9 / 10), 10 kullanıldı. etkiler: Studied Attacks. geçici HP 10 hasarı karşıladı (kalan 60). konsantrasyon (Hypnotic Pattern) CON kurtarma zarı 8, toplam 14 / DC 10: sürüyor
-  Bor: Sap, Al-İha Mora bir sonraki saldırısında dezavantajlı.
-  Bor → Al-İha Mora: Longsword. zar 15, toplam 25 (AC 21): isabet. hasar 13 → 13 slashing. geçici HP 13 hasarı karşıladı (kalan 47). konsantrasyon (Hypnotic Pattern) CON kurtarma zarı 15, toplam 21 / DC 10: sürüyor
-  Bor: Sap, Al-İha Mora bir sonraki saldırısında dezavantajlı.
+  — tur 17, sıra: Bor
   Efsanevi eylem: Al-İha Mora — Gölge Kayması (kalan 2).
   Al-İha Mora ışınlandı (Gölge Kayması).
-  — tur 11, sıra: Tavi
-  — tur 11, sıra: Al-İha Mora
-  » Al-İha Mora komut: cast_spell Charm Person → Bor
-  Al-İha Mora: 4. seviye slot harcandı (kalan 2).
-  Al-İha Mora: Charm Person. Bor
-  Al-İha Mora → Bor: Charm Person. WIS kurtarma zarı 7 / 6 (avantaj), toplam 8 / DC 21: başarısız
+  — tur 17, sıra: Tavi
+  — tur 17, sıra: Al-İha Mora
+  » Al-İha Mora komut: use_feature pk:esya:abandoned-phylactery-pendulum/ninni:eylem
+  Al-İha Mora: özellik (kalan 1).
+  Al-İha Mora: Yüzyıllık Ninni — 30 ft koni; etkilenen: Bor.
+  Al-İha Mora → Bor: Yüzyıllık Ninni. WIS kurtarma zarı 5, toplam 21 / DC 19: başarılı. hasar 4+7+6 = 17 → 0 psychic. ek zar: Heroic Inspiration +15
+  Al-İha Mora: Boş Filakterinin Yankısı bitti (süresi doldu ya da yeniden yapıldı).
   » Al-İha Mora komut: mind_jump
-  Al-İha Mora → Sela: Zihin Bükücü. WIS kurtarma zarı 4, toplam 11 / DC 18: başarısız
-  Zihin Bükücü: Al-İha Mora Sela zihnine atladı; Sela onun yönetiminde, kendi dostlarına saldırır.
-  Sela → Bor: Shortbow. zar 11 / 2 (dezavantaj), toplam 12 (AC 24, 3/4 siper +5 dahil): ıska. etkiler: Saldıran Frightened
+  Al-İha Mora → Sela: Zihin Bükücü. WIS kurtarma zarı 15, toplam 22 / DC 18: başarılı
+  Zihin Bükücü: Sela Al-İha Mora karşısında direndi, zincir kesildi.
+  — tur 18, sıra: Sela
+  Al-İha Mora: tepki — Kör Nokta Perdesi (Sela).
+  Al-İha Mora → Sela: Kör Nokta Perdesi. INT kurtarma zarı 20, toplam 26 / DC 19: başarılı
+  Sela → Al-İha Mora: Shortbow. zar 19, toplam 29 (AC 21, 3/4 siper +5 dahil): isabet. hasar 7 → 7 piercing. Kör Nokta Perdesi: . etkiler: Robe of the Blindspot, Steady Aim. geçici HP 7 hasarı karşıladı (kalan 49). konsantrasyon (Phantasmal Killer) CON kurtarma zarı 1, toplam 7 / DC 10: bozuldu
+  Sela: Vex, Al-İha Mora hedefine bir sonraki saldırısı avantajlı.
+  Efsanevi eylem: Al-İha Mora — Psişik Mızrak (kalan 3).
+  — tur 18, sıra: Bor
+  Bor → Al-İha Mora: Longsword. zar 3, toplam 13 (AC 16): ıska. ek zar: Heroic Inspiration +0
+  Bor: Studied Attacks avantajı kullanıldı.
+  Bor → Al-İha Mora: Longsword. zar 7 / 9 (avantaj), toplam 19 (AC 16): isabet. hasar 10 → 10 slashing. Savage Attacker: hasar iki kez atıldı (8 / 10), 10 kullanıldı. etkiler: Studied Attacks. geçici HP 10 hasarı karşıladı (kalan 39)
+  Bor: Sap, Al-İha Mora bir sonraki saldırısında dezavantajlı.
+  Bor → Al-İha Mora: Longsword. zar 2, toplam 12 (AC 16): ıska
+  Efsanevi eylem: Al-İha Mora — Gölge Kayması (kalan 2).
+  Al-İha Mora ışınlandı (Gölge Kayması).
+  — tur 18, sıra: Tavi
+  — tur 18, sıra: Al-İha Mora
+  » Al-İha Mora komut: cast_spell Hex → Bor
+  Al-İha Mora: 4. seviye slot harcandı (kalan 0).
+  Al-İha Mora Hex için konsantre oluyor.
+  Al-İha Mora: Hex. Bor işaretlendi: her isabette +1d6 necrotic.
+  Al-İha Mora: bonus eylem (Hex).
+  » Al-İha Mora komut: cast_spell Acid Splash
+  Al-İha Mora: Acid Splash. Alan: 5 ft küre, merkez sütun 2, satır 2; etkilenen: Sela, Tavi.
+  Al-İha Mora → Sela: Acid Splash. DEX kurtarma zarı 10, toplam 20 / DC 19: başarılı. hasar 2+5+5+3 = 15 → 0 acid
+  Al-İha Mora → Tavi: Acid Splash. DEX kurtarma zarı otomatik başarısız. hasar 2+5+5+3 = 15 → 15 acid. ölüm kurtarma zarı başarısız, öldü
+  Acid Splash → drop: 15 acid hasar, HP 0.
+  Acid Splash → drop: 15 acid hasar, HP 0.
   » Al-İha Mora komut: mind_jump
-  Al-İha Mora → Bor: Zihin Bükücü. WIS kurtarma zarı 2, toplam 3 / DC 18: başarısız
-  Zihin Bükücü: Al-İha Mora Bor zihnine atladı; Bor onun yönetiminde, kendi dostlarına saldırır.
-  » Al-İha Mora komut: mind_jump
-  Al-İha Mora → Sela: Zihin Bükücü. WIS kurtarma zarı 7, toplam 14 / DC 18: başarısız
-  Zihin Bükücü: Al-İha Mora Sela zihnine atladı; Sela onun yönetiminde, kendi dostlarına saldırır.
-  Sela → Bor: Shortbow. zar 9 / 6 (dezavantaj), toplam 16 (AC 24, 3/4 siper +5 dahil): ıska. etkiler: Saldıran Frightened
-  » Al-İha Mora komut: mind_jump
-  Al-İha Mora → Bor: Zihin Bükücü. WIS kurtarma zarı 14, toplam 15 / DC 18: başarısız
-  Zihin Bükücü: Al-İha Mora Bor zihnine atladı; Bor onun yönetiminde, kendi dostlarına saldırır.
-  » Al-İha Mora komut: mind_jump
-  Al-İha Mora → Sela: Zihin Bükücü. WIS kurtarma zarı 5, toplam 12 / DC 18: başarısız
-  Zihin Bükücü: Al-İha Mora Sela zihnine atladı; Sela onun yönetiminde, kendi dostlarına saldırır.
-  Sela → Bor: Shortbow. zar 1 / 14 (dezavantaj), toplam 22 (AC 24, 3/4 siper +5 dahil): doğal 1, ıska. ek zar: Luck +11. etkiler: Saldıran Frightened
-  » Al-İha Mora komut: mind_jump
-  Al-İha Mora → Bor: Zihin Bükücü. WIS kurtarma zarı 17, toplam 18 / DC 18: başarılı
-  Zihin Bükücü: Bor Al-İha Mora karşısında direndi, zincir kesildi.
-  — tur 12, sıra: Sela
-  — tur 12, sıra: Bor
-  — tur 12, sıra: Tavi
-  — tur 12, sıra: Al-İha Mora
-  Zihin Bükücü: Al-İha Mora Sela zihninden devam ediyor (Attack eylemi ve hareket).
-  » Al-İha Mora komut: mind_return
-  Zihin Bükücü: Al-İha Mora zihni bedenine döndü (konağı bıraktı).
-  » Al-İha Mora komut: use_feature sorcerer:innate-sorcery
-  Al-İha Mora: Innate Sorcery (kalan 0).
-  Al-İha Mora: Innate Sorcery etkisi (Al-İha Mora).
-  Al-İha Mora: bonus eylem (Innate Sorcery).
+  Al-İha Mora → Sela: Zihin Bükücü. WIS kurtarma zarı 20, toplam 27 / DC 18: başarılı
+  Zihin Bükücü: Sela Al-İha Mora karşısında direndi, zincir kesildi.
+  — tur 19, sıra: Sela
+  Efsanevi eylem: Al-İha Mora — Psişik Mızrak (kalan 3).
+  — tur 19, sıra: Bor
+  Efsanevi eylem: Al-İha Mora — Gölge Kayması (kalan 2).
+  Al-İha Mora ışınlandı (Gölge Kayması).
+  — tur 19, sıra: Al-İha Mora
   » Al-İha Mora komut: cast_spell Eldritch Blast → Sela
-  Al-İha Mora → Sela: Eldritch Blast. zar 10 / 12 (dezavantaj), toplam 23 (AC 17): isabet. hasar 11 → 11 force. etkiler: Dark Elf
-  Al-İha Mora → Sela: Eldritch Blast. zar 13 / 8 (dezavantaj), toplam 21 (AC 17): isabet. hasar 7 → 7 force. etkiler: Dark Elf
-  Al-İha Mora → Sela: Eldritch Blast. zar 7 / 16 (dezavantaj), toplam 20 (AC 17): isabet. hasar 13 → 6 force. Uncanny Dodge: hasar −7. etkiler: Dark Elf
-  Al-İha Mora → Sela: Eldritch Blast. zar 17 / 9 (dezavantaj), toplam 22 (AC 17): isabet. hasar 9 → 9 force. etkiler: Dark Elf. ölmekte, bilinci kapandı
+  Al-İha Mora → Sela: Eldritch Blast. zar 5 / 11 (dezavantaj), toplam 18 (AC 17): isabet. hasar 10 → 10 force. etkiler: Dark Elf
+  Al-İha Mora → Sela: Eldritch Blast. zar 12 / 3 (dezavantaj), toplam 16 (AC 17): ıska. etkiler: Dark Elf
+  Al-İha Mora → Sela: Eldritch Blast. zar 8 / 14 (dezavantaj), toplam 21 (AC 17): isabet. hasar 11 → 11 force. etkiler: Dark Elf
+  Al-İha Mora → Sela: Eldritch Blast. zar 11 / 15 (dezavantaj), toplam 24 (AC 17): isabet. hasar 14 → 7 force. Uncanny Dodge: hasar −7. etkiler: Dark Elf
   » Al-İha Mora komut: mind_jump
-  Al-İha Mora → Bor: Zihin Bükücü. WIS kurtarma zarı 5, toplam 19 / DC 18: başarılı. ek zar: Heroic Inspiration +13
+  Al-İha Mora → Sela: Zihin Bükücü. WIS kurtarma zarı 16, toplam 23 / DC 18: başarılı
+  Zihin Bükücü: Sela Al-İha Mora karşısında direndi, zincir kesildi.
+  — tur 20, sıra: Sela
+  Efsanevi eylem: Al-İha Mora — Psişik Mızrak (kalan 3).
+  — tur 20, sıra: Bor
+  Bor → Al-İha Mora: itme (5 ft itme). DEX kurtarma zarı zar 10, toplam 12 / DC 18: itildi.
+  Al-İha Mora: engele çarptı. hasar 3 → 3 force.
+  Bor → Al-İha Mora: itme (5 ft itme). DEX kurtarma zarı zar 19, toplam 21 / DC 18: direndi.
+  Bor → Al-İha Mora: itme (5 ft itme). DEX kurtarma zarı zar 19, toplam 21 / DC 18: direndi.
+  Efsanevi eylem: Al-İha Mora — Gölge Kayması (kalan 2).
+  Al-İha Mora ışınlandı (Gölge Kayması).
+  — tur 20, sıra: Al-İha Mora
+  » Al-İha Mora komut: cast_spell Eldritch Blast → Bor
+  Al-İha Mora → Bor: Eldritch Blast. zar 17 / 10 (dezavantaj), toplam 23 (AC 21, yarım siper +2 dahil): isabet. hasar 8 → 8 force. Hex: hasar 1 → 1 necrotic. etkiler: Dark Elf
+  Al-İha Mora → Bor: Eldritch Blast. zar 10 / 5 (dezavantaj), toplam 18 (AC 21, yarım siper +2 dahil): ıska. etkiler: Dark Elf
+  Al-İha Mora → Bor: Eldritch Blast. zar 11 / 20 (dezavantaj), toplam 24 (AC 21, yarım siper +2 dahil): isabet. hasar 10 → 10 force. Hex: hasar 1 → 1 necrotic. etkiler: Dark Elf
+  Al-İha Mora → Bor: Eldritch Blast. zar 14 / 1 (dezavantaj), toplam 14 (AC 21, yarım siper +2 dahil): doğal 1, ıska. etkiler: Dark Elf
+  » Al-İha Mora komut: mind_jump
+  Al-İha Mora → Bor: Zihin Bükücü. WIS kurtarma zarı 16, toplam 18 / DC 18: başarılı. ek zar: Heroic Inspiration +1
   Zihin Bükücü: Bor Al-İha Mora karşısında direndi, zincir kesildi.
-  — tur 13, sıra: Sela
-  — tur 13, sıra: Bor
-  — tur 13, sıra: Tavi
-  — tur 13, sıra: Al-İha Mora
-  » Al-İha Mora komut: mind_jump
-  Al-İha Mora → Bor: Zihin Bükücü. WIS kurtarma zarı 5, toplam 18 / DC 18: başarılı. ek zar: Heroic Inspiration +12
-  Zihin Bükücü: Bor Al-İha Mora karşısında direndi, zincir kesildi.
-  — tur 14, sıra: Sela
-  — tur 14, sıra: Bor
-  — tur 14, sıra: Al-İha Mora
-  » Al-İha Mora komut: mind_jump
-  Al-İha Mora → Bor: Zihin Bükücü. WIS kurtarma zarı 16, toplam 2 / DC 18: başarısız. ek zar: Heroic Inspiration −15
-  Zihin Bükücü: Al-İha Mora Bor zihnine atladı; Bor onun yönetiminde, kendi dostlarına saldırır.
+  — tur 21, sıra: Sela
+  — tur 21, sıra: Bor
+  Al-İha Mora: droppedItem fırlatıldı. hasar 9 → 9 bludgeoning.
+  Efsanevi eylem: Al-İha Mora — Psişik Mızrak (kalan 3).
+  — tur 21, sıra: Al-İha Mora
+  » Al-İha Mora komut: cast_spell Fire Bolt → Bor
+  Al-İha Mora → Bor: Fire Bolt. zar 14, toplam 28 (AC 19): isabet. hasar 5+10+6+7 = 28 → 28 fire. Hex: hasar 2 → 2 necrotic. etkiler: Sıcak alevi besler, Dark Elf. ölmekte, bilinci kapandı
   Savaş bitti: düşmanlar kazandı.
-Sonuç: boss kazandı, tur 14, Al-İha Mora HP 71/145.
+  Savaş bitti: düşmanlar kazandı.
+Sonuç: boss kazandı, tur 21, Al-İha Mora HP 71/145.
 ```
