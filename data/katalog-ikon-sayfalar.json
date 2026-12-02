@@ -2702,7 +2702,9 @@
      "id": "guardian-dragon-sigil",
      "ad": "Guardian Dragon Sigil",
      "gorunum": "Large bronze disc sigil with ten empty gem sockets around a dark dragon-head emblem.",
-     "yeni": true
+     "yeni": true,
+     "harici": true,
+     "hariciNot": "MUHUR-YUVA-DOLU: ikon assets-ham/esya/muhur-dolu.jpg'den scripts/muhur-yuva.mjs ile (boş ana ikon + yuva katmanları); bu hücre yazılmaz"
     },
     {
      "id": "phoenix-flame-torch",

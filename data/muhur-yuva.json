@@ -1,0 +1,109 @@
+{
+ "_not": "MUHUR-YUVA-DOLU: Koruyucu Ejderha Mührü yuva katmanları (← node scripts/muhur-yuva.mjs; elle düzenlenmez). Konum ve yarıçap ikon karesine göre 0–1. Bileşen src/ui/SigilIcon.tsx: boş ana ikonun üstüne, karakterin yuvalarındaki (yuvalar[guardian-dragon-sigil]) taşın türündeki yuva katmanı.",
+ "konak": "guardian-dragon-sigil",
+ "bos": "esya/guardian-dragon-sigil.webp",
+ "dolu": "esya/muhur/guardian-dragon-sigil-dolu.webp",
+ "katmanKlasor": "esya/muhur",
+ "yuvalar": [
+  {
+   "sira": 1,
+   "tur": "fire",
+   "tas": "ember-core",
+   "dosya": "esya/muhur/guardian-dragon-sigil-ember-core.webp",
+   "x": 0.5002,
+   "y": 0.1219,
+   "r": 0.0521,
+   "cerceve": 0.057
+  },
+  {
+   "sira": 2,
+   "tur": "cold",
+   "tas": "frost-heart",
+   "dosya": "esya/muhur/guardian-dragon-sigil-frost-heart.webp",
+   "x": 0.7083,
+   "y": 0.1825,
+   "r": 0.0525,
+   "cerceve": 0.0594
+  },
+  {
+   "sira": 3,
+   "tur": "lightning",
+   "tas": "storm-spire",
+   "dosya": "esya/muhur/guardian-dragon-sigil-storm-spire.webp",
+   "x": 0.8506,
+   "y": 0.3581,
+   "r": 0.057,
+   "cerceve": 0.0614
+  },
+  {
+   "sira": 4,
+   "tur": "thunder",
+   "tas": "resonance-seal",
+   "dosya": "esya/muhur/guardian-dragon-sigil-resonance-seal.webp",
+   "x": 0.8545,
+   "y": 0.6262,
+   "r": 0.0634,
+   "cerceve": 0.0668
+  },
+  {
+   "sira": 5,
+   "tur": "acid",
+   "tas": "dissolution-drop",
+   "dosya": "esya/muhur/guardian-dragon-sigil-dissolution-drop.webp",
+   "x": 0.7112,
+   "y": 0.8048,
+   "r": 0.0629,
+   "cerceve": 0.0687
+  },
+  {
+   "sira": 6,
+   "tur": "poison",
+   "tas": "venom-essence",
+   "dosya": "esya/muhur/guardian-dragon-sigil-venom-essence.webp",
+   "x": 0.5007,
+   "y": 0.8747,
+   "r": 0.0638,
+   "cerceve": 0.0668
+  },
+  {
+   "sira": 7,
+   "tur": "radiant",
+   "tas": "blinding-sun-shard",
+   "dosya": "esya/muhur/guardian-dragon-sigil-blinding-sun-shard.webp",
+   "x": 0.2863,
+   "y": 0.8048,
+   "r": 0.0541,
+   "cerceve": 0.0687
+  },
+  {
+   "sira": 8,
+   "tur": "necrotic",
+   "tas": "sepulcher-orb",
+   "dosya": "esya/muhur/guardian-dragon-sigil-sepulcher-orb.webp",
+   "x": 0.145,
+   "y": 0.6262,
+   "r": 0.0633,
+   "cerceve": 0.0668
+  },
+  {
+   "sira": 9,
+   "tur": "psychic",
+   "tas": "whisper-crystal",
+   "dosya": "esya/muhur/guardian-dragon-sigil-whisper-crystal.webp",
+   "x": 0.1513,
+   "y": 0.3581,
+   "r": 0.0569,
+   "cerceve": 0.0618
+  },
+  {
+   "sira": 10,
+   "tur": "force",
+   "tas": "void-fracture",
+   "dosya": "esya/muhur/guardian-dragon-sigil-void-fracture.webp",
+   "x": 0.2922,
+   "y": 0.184,
+   "r": 0.0535,
+   "cerceve": 0.0574
+  }
+ ]
+}

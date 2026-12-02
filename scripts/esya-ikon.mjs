@@ -331,7 +331,8 @@ export function plan(manifest, varMi = () => true) {
     if (yoksay.has(ad)) continue;
     if (!varMi(s.dosya)) { atlanan.push(ad); continue; }
     s.ogeler.forEach((o, i) => {
-      if (!o?.id) return;
+      // `harici`: ikon başka betikten (MUHUR-YUVA-DOLU: guardian-dragon-sigil ← scripts/muhur-yuva.mjs); bu hücre yazılmaz, dosya "eski" sayılmaz.
+      if (!o?.id || o.harici) return;
       const yeni = { sayfa: ad, hucre: i + 1, kaynakId: o.id, sira };
       const eski = son.get(o.id);
       if (eski) ezilen.push([o.id, `${eski.sayfa}#${eski.hucre}`, `${ad}#${i + 1}`]);
@@ -759,6 +760,7 @@ export function beklenenDosyalar(manifestler, kayitlar, hedefler = new Set()) {
   for (const m of manifestler) {
     const { cikti } = bagla(plan(esle(m, kayitlar).manifest).son, kayitlar, hedefler);
     for (const id of cikti.keys()) out.add(`${dosyaAdi(id)}.webp`);
+    for (const sf of m.sayfalar ?? []) for (const o of sf.ogeler ?? []) if (o?.harici) out.add(`${dosyaAdi(o.id)}.webp`);
   }
   return out;
 }

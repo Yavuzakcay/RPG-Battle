@@ -3,7 +3,7 @@
  * kayıt kartı; "Lisanslar ve atıf" sayfası. Yalnız okur: savaşa, karakter kâğıdına ya da kayda dokunmaz. Mobilde tek
  * sütun (liste ya da kart), geniş ekranda iki sütun (liste + kart).
  */
-import { Fragment, useEffect, useMemo, useState } from 'react';
+import { Fragment, Suspense, useEffect, useMemo, useState } from 'react';
 import { katalogMonsters, loadMonsters, monsters } from '../data';
 import { t, useLang, type Lang } from '../i18n';
 import { APP_NAME } from '../app/appName';
@@ -22,6 +22,7 @@ import { altSinifProspektus, buyuProspektus, esyaProspektus, featProspektus, typ
 import { subclassesOf } from '../rules/classFeatures';
 import { ProspektusSections } from '../dungeondex/prospektus/ProspektusSections';
 import { currentVariant, defeatedBosses, itemVariants } from '../app/itemVariant';
+import { LazySigilIcon, SIGIL_HOST } from '../ui/sigilLazy';
 import './dungeondex.css';
 
 const BASE = import.meta.env.BASE_URL;
@@ -219,6 +220,12 @@ function Vitrine(props: { entry: DexEntry | null }) {
     const src = e.img ?? (monsters.find((m) => m.id === e.id) ?? katalogMonsters.find((m) => m.id === e.id))?.avatar ?? `monsters/${e.id}.webp`;
     return broken !== src ? <img src={`${BASE}${src}`} alt={e.name} onError={() => setBroken(src)} /> : <VitrineFallback entry={e} />;
   }
+  // MUHUR-YUVA-DOLU: Koruyucu Ejderha Mührü boş ve dolu yan yana (Dungeondex'te karakter yok; karakterdeki taşlarla çizim yuva panelinde).
+  if (e.cat === 'esya' && e.id === SIGIL_HOST) return (
+    <div className="ddk-vitrin-vis dex-sigil" data-testid="dex-sigil" role="img" aria-label={e.name}>
+      <Suspense fallback={null}><LazySigilIcon size={256} alt={t().dex.sigilEmpty} /><LazySigilIcon dolu size={256} alt={t().dex.sigilFull} /></Suspense>
+    </div>
+  );
   // GECE-KATALOG-KALAN (yalnız görünüm): görsel varyantı olan eşyada seçici (varsayılan: boss yenildiyse kuraldaki varyant).
   const vars = e.cat === 'esya' ? itemVariants(e.id) : null;
   if (vars && Object.keys(vars.varyantlar).length > 1) return <VariantVitrine key={e.id} id={e.id} name={e.name} />;

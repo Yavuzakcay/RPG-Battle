@@ -2,6 +2,23 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## MUHUR-YUVA-DOLU: Koruyucu Ejderha Mührü 10 yuvalı ikon (2026-12-03; yalnız görünüm, kural/kayıt sürümü değişmedi)
+
+- **Kaynak** `assets-ham/esya/muhur-dolu.jpg` (depo dışı, bütün yuvalar dolu). `node scripts/muhur-yuva.mjs`: madalyon dairesi alfa
+  kutusundan; her yuvada beklenen açıdan (tepeden saat yönünde, 36°) altın çerçeve halkasının en iyi oturduğu merkez/yarıçap
+  aranır, taş yarıçapı halkanın iç kenarı (`harita/belgeler/muhur-kontrol/olcum.jpg`). Yuva sırası Ateş, Soğuk, Yıldırım, Gürültü,
+  Asit, Zehir, Işıltı, Nekrotik, Psişik, Kuvvet; taş kimlikleri `katalog-imza-03` sırasıyla (betik `yuva-kurallari.json` türüyle denetler).
+- **Çıktı** (256 + `kucuk/` 96, ortak kırpma): boş ana ikon `public/esya/guardian-dragon-sigil.webp` (taş diskleri üretilen boş yuva
+  yamasıyla: koyu çukur, üstte çerçeve gölgesi), dolu `public/esya/muhur/guardian-dragon-sigil-dolu.webp`, yuva başına saydam katman
+  `public/esya/muhur/guardian-dragon-sigil-<taş>.webp`, ölçüm `data/muhur-yuva.json` (0–1). Eski ikon (başka çizim) git dışı
+  `assets-ham/_yedek/muhur-eski/`. Katalog manifestindeki hücreye `harici: true`: `npm run esya-ikon` bu kimliği yazmaz ve "eski" saymaz.
+- **Bağlama:** durum var: karakterin `yuvalar['guardian-dragon-sigil']` (KATALOG-GUC-TAM D). Tembel `src/ui/SigilIcon.tsx`
+  (`sigilLazy.ts`) taş listesini alır, türüne göre yuva katmanını boş ikonun üstüne koyar; oluşturucunun yuva panelinde (Ekipman ▸
+  Yuvalar) konağın yanında. Dungeondex'te karakter olmadığından vitrinde boş | dolu yan yana. Serüven bağlantısı (boss ruhu
+  kazanıldığında taşın karaktere geçmesi/gösterim) yapılmadı: kalan iş.
+- **Kontrol** `harita/belgeler/muhur-kontrol/kontrol.jpg` (256/96/48, koyu/açık; boş, 3 taşlı, dolu). Kusur: Soğuk yuvasının sol altında
+  taşın dışa taşan parıltısından tek piksellik açık mavi iz boş ikonda kalıyor (256'da zor seçiliyor). 48 px'te taşlar renk noktası.
+
 ## EJDERHA-ICE-AKTAR: 40 SRD ejderha jetonu, 5 taş ejderha hattı, Kristal/Ametist adları (2026-12-03; yalnız görünüm + ad, kural/kayıt sürümü değişmedi)
 
 - **Kaynak:** ejderha ham görselleri `assets-ham/dragon/` (`scripts/boss-gorsel.mjs` `--ejderha-kaynak`, `scripts/ejderha-jeton.mjs` `--kaynak`).

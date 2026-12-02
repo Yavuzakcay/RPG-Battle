@@ -8,6 +8,8 @@ import { t } from '../../i18n';
 import { STONE_IDS, socketHosts, socketProblem } from '../../rules/sockets';
 import type { CharacterSheet } from '../../rules/stats';
 import { Fold, InfoPop } from './shared';
+import { Suspense } from 'react';
+import { LazySigilIcon, SIGIL_HOST } from '../../ui/sigilLazy';
 
 type SetFn = (p: Partial<CharacterSheet>) => void;
 
@@ -35,6 +37,8 @@ export function SocketPanel({ sheet: s, set }: { sheet: CharacterSheet; set: Set
         const ok = STONE_IDS.filter((id) => !socketProblem(h, id));
         return (
           <div key={h.key} className="socket-host">
+            {/* MUHUR-YUVA-DOLU: Koruyucu Ejderha Mührü ikonu takılı taşlarla (yalnız görünüm). */}
+            {h.key === SIGIL_HOST && <Suspense fallback={null}><LazySigilIcon taslar={cur} size={96} alt={h.name} className="socket-sigil" /></Suspense>}
             <b>{h.name}</b> <small className="mute">{W.socketTier(h.tier)}{h.permanent ? ` · ${W.socketPermanent}` : ''}</small>
             <ul className="eq-list">
               {Array.from({ length: Math.min(h.slots, cur.length + 1) }, (_, i) => {
