@@ -1,5 +1,5 @@
 {
-  "_not": "BOSS-GORSEL-1: Mühür Ruhu yaratık görselleri; scripts/boss-gorsel.mjs üretir (kaynak depo dışı assets-ham/boss/), elle düzenlenmez. `dosya` public/ altındaki yol; görsel yoksa null (jeton yedek görünüme düşer). `olcek`: jeton görsel boyutu boss yüksekliğine göre (Sv.1 0.25, Sv.2 0.6, Sv.3 1); görsele gömülmez. `mucevher` (GORSEL-MUCEVHER-EJDERHA): 15 mücevher ejderhası (`hat`, `evre` 1 Yavru / 2 Genç / 3 Yetişkin, `kaynak` ham dosya); ölçek yok, jeton boyutu boyut sınıfından; scripts/katalog-f2-kadim.mjs `avatar` olarak bağlar. `kadim` (KATALOG-DEX-DENGE-HAZIRLIK): kadim yaratıklar, aynı biçim; `ortak` = görseli paylaşılan kaydın kimliği (ayrı dosya yok); `esya` (IKON-KUCUK-TUR) = jetonu eşya ikonu olan kayıt (Ember Egg → Kor Yumurtası); `ayna`: kaynak yatay aynalandı (yan tabloda `yon: sol`). `ana` (BOSS-IMZA-GORSEL): üç ana boss (hex = Hex, Princeps Tenebrarum; tarvok = Dağezen Tarvok; mora = Al-İha Mora; adlar i18n `dex.pro.anaBoss`), `icBosluk` iç boşluk kipi (yok: yalnız kenardan; saf: kapalı alanda yalnız saf #FF00FF). Kontrol: harita/belgeler/BOSS-GORSEL-KONTROL.md.",
+  "_not": "BOSS-GORSEL-1: Mühür Ruhu yaratık görselleri; scripts/boss-gorsel.mjs üretir (kaynak depo dışı assets-ham/boss/; ejderhalar assets-ham/dragon/), elle düzenlenmez. `dosya` public/ altındaki yol; görsel yoksa null (jeton yedek görünüme düşer). `olcek`: jeton görsel boyutu boss yüksekliğine göre (Sv.1 0.25, Sv.2 0.6, Sv.3 1); görsele gömülmez. `mucevher` (GORSEL-MUCEVHER-EJDERHA): 15 mücevher ejderhası (`hat`, `evre` 1 Yavru / 2 Genç / 3 Yetişkin, `kaynak` ham dosya); ölçek yok, jeton boyutu boyut sınıfından; scripts/katalog-f2-kadim.mjs `avatar` olarak bağlar. `kadim` (KATALOG-DEX-DENGE-HAZIRLIK): kadim yaratıklar, aynı biçim; `ortak` = görseli paylaşılan kaydın kimliği (ayrı dosya yok); `esya` (IKON-KUCUK-TUR) = jetonu eşya ikonu olan kayıt (Ember Egg → Kor Yumurtası); `ayna`: kaynak yatay aynalandı (yan tabloda `yon: sol`). `ana` (BOSS-IMZA-GORSEL): üç ana boss (hex = Hex, Princeps Tenebrarum; tarvok = Dağezen Tarvok; mora = Al-İha Mora; adlar i18n `dex.pro.anaBoss`), `icBosluk` iç boşluk kipi (yok: yalnız kenardan; saf: kapalı alanda yalnız saf #FF00FF). `kadimEjderha` (EJDERHA-ICE-AKTAR): beş kadim taş ejderhası (`evre` 4) ve Alfa `-b` (geniş) sürümleri; kesildi, oyuna bağlı değil (`bagli: false`; güçleri kullanıcı kararı bekliyor). Ejderha hamları assets-ham/dragon/. Kontrol: harita/belgeler/BOSS-GORSEL-KONTROL.md.",
   "olcek": {
     "1": 0.25,
     "2": 0.6,
@@ -471,7 +471,7 @@
         2048,
         2048
       ],
-      "zemin": "#42454c"
+      "zemin": "#4a4a4a"
     },
     "alphyr": {
       "dosya": "boss/alphyr.webp",
@@ -480,13 +480,13 @@
       "kaynak": "dragon-alpha-genc.jpg",
       "boyut": [
         512,
-        394
+        396
       ],
       "hamBoyut": [
         2048,
         2048
       ],
-      "zemin": "#45464a"
+      "zemin": "#4a4b4f"
     },
     "alphadrake": {
       "dosya": "boss/alphadrake.webp",
@@ -494,14 +494,14 @@
       "evre": 3,
       "kaynak": "dragon-alpha-adult-a.jpg",
       "boyut": [
-        488,
+        492,
         512
       ],
       "hamBoyut": [
         2048,
         2048
       ],
-      "zemin": "#43454c"
+      "zemin": "#494949"
     },
     "omeglet": {
       "dosya": "boss/omeglet.webp",
@@ -510,13 +510,13 @@
       "kaynak": "dragon-omega-yavru.jpg",
       "boyut": [
         512,
-        440
+        474
       ],
       "hamBoyut": [
         2048,
         2048
       ],
-      "zemin": "#545354"
+      "zemin": "#505050"
     },
     "omegyr": {
       "dosya": "boss/omegyr.webp",
@@ -525,13 +525,13 @@
       "kaynak": "dragon-omega-genc.jpg",
       "boyut": [
         512,
-        469
+        470
       ],
       "hamBoyut": [
         2048,
         2048
       ],
-      "zemin": "#4e4e4e"
+      "zemin": "#4e4d4e"
     },
     "omegadrake": {
       "dosya": "boss/omegadrake.webp",
@@ -540,13 +540,13 @@
       "kaynak": "dragon-omega-adult.jpg",
       "boyut": [
         512,
-        475
+        468
       ],
       "hamBoyut": [
         2048,
         2048
       ],
-      "zemin": "#515051"
+      "zemin": "#4e4e4e"
     },
     "deltlet": {
       "dosya": "boss/deltlet.webp",
@@ -555,13 +555,13 @@
       "kaynak": "dragon-delta-yavru.jpg",
       "boyut": [
         512,
-        505
+        506
       ],
       "hamBoyut": [
         2048,
         2048
       ],
-      "zemin": "#525151"
+      "zemin": "#505050"
     },
     "deltyr": {
       "dosya": "boss/deltyr.webp",
@@ -570,13 +570,13 @@
       "kaynak": "dragon-delta-genc.jpg",
       "boyut": [
         512,
-        498
+        495
       ],
       "hamBoyut": [
         2048,
         2048
       ],
-      "zemin": "#4d4d4d"
+      "zemin": "#4e4e4e"
     },
     "deltadrake": {
       "dosya": "boss/deltadrake.webp",
@@ -585,7 +585,7 @@
       "kaynak": "dragon-delta-adult.jpg",
       "boyut": [
         512,
-        510
+        504
       ],
       "hamBoyut": [
         2048,
@@ -600,7 +600,7 @@
       "kaynak": "dragon-sigma-yavru.jpg",
       "boyut": [
         512,
-        453
+        486
       ],
       "hamBoyut": [
         2048,
@@ -621,7 +621,7 @@
         2048,
         2048
       ],
-      "zemin": "#4d4d4d"
+      "zemin": "#505050"
     },
     "sigmadrake": {
       "dosya": "boss/sigmadrake.webp",
@@ -630,13 +630,13 @@
       "kaynak": "dragon-sigma-adult.jpg",
       "boyut": [
         512,
-        341
+        496
       ],
       "hamBoyut": [
-        2528,
-        1696
+        2048,
+        2048
       ],
-      "zemin": "#4c4c4b"
+      "zemin": "#4f4f4f"
     },
     "gamlet": {
       "dosya": "boss/gamlet.webp",
@@ -645,13 +645,13 @@
       "kaynak": "dragon-gamma-yavru.jpg",
       "boyut": [
         512,
-        458
+        511
       ],
       "hamBoyut": [
         2048,
         2048
       ],
-      "zemin": "#4f4e4f"
+      "zemin": "#444343"
     },
     "gammyr": {
       "dosya": "boss/gammyr.webp",
@@ -660,13 +660,13 @@
       "kaynak": "dragon-gamma-genc.jpg",
       "boyut": [
         512,
-        483
+        481
       ],
       "hamBoyut": [
         2048,
         2048
       ],
-      "zemin": "#525152"
+      "zemin": "#4e4d4e"
     },
     "gammadrake": {
       "dosya": "boss/gammadrake.webp",
@@ -675,13 +675,13 @@
       "kaynak": "dragon-gamma-adult.jpg",
       "boyut": [
         512,
-        481
+        482
       ],
       "hamBoyut": [
         2048,
         2048
       ],
-      "zemin": "#515151"
+      "zemin": "#4f4f4f"
     }
   },
   "kadim": {
@@ -828,6 +828,120 @@
         2048
       ],
       "zemin": "#fd01fc"
+    }
+  },
+  "kadimEjderha": {
+    "alphawyrm": {
+      "dosya": "boss/alphawyrm.webp",
+      "hat": "alpha",
+      "evre": 4,
+      "kaynak": "dragon-alpha-ancient-a.jpg",
+      "bagli": false,
+      "boyut": [
+        506,
+        512
+      ],
+      "hamBoyut": [
+        2048,
+        2048
+      ],
+      "zemin": "#4d4d4d"
+    },
+    "omegawyrm": {
+      "dosya": "boss/omegawyrm.webp",
+      "hat": "omega",
+      "evre": 4,
+      "kaynak": "dragon-omega-ancient.jpg",
+      "bagli": false,
+      "boyut": [
+        512,
+        476
+      ],
+      "hamBoyut": [
+        2048,
+        2048
+      ],
+      "zemin": "#4f4c4f"
+    },
+    "deltawyrm": {
+      "dosya": "boss/deltawyrm.webp",
+      "hat": "delta",
+      "evre": 4,
+      "kaynak": "dragon-delta-ancient.jpg",
+      "bagli": false,
+      "boyut": [
+        511,
+        512
+      ],
+      "hamBoyut": [
+        2048,
+        2048
+      ],
+      "zemin": "#4a4a4a"
+    },
+    "sigmawyrm": {
+      "dosya": "boss/sigmawyrm.webp",
+      "hat": "sigma",
+      "evre": 4,
+      "kaynak": "dragon-sigma-ancient.jpg",
+      "bagli": false,
+      "boyut": [
+        512,
+        497
+      ],
+      "hamBoyut": [
+        2048,
+        2048
+      ],
+      "zemin": "#505050"
+    },
+    "gammawyrm": {
+      "dosya": "boss/gammawyrm.webp",
+      "hat": "gamma",
+      "evre": 4,
+      "kaynak": "dragon-gamma-ancient.jpg",
+      "bagli": false,
+      "boyut": [
+        512,
+        482
+      ],
+      "hamBoyut": [
+        2048,
+        2048
+      ],
+      "zemin": "#505050"
+    },
+    "alphadrake-b": {
+      "dosya": "boss/alphadrake-b.webp",
+      "hat": "alpha",
+      "evre": 4,
+      "kaynak": "dragon-alpha-adult-b.jpg",
+      "bagli": false,
+      "boyut": [
+        512,
+        256
+      ],
+      "hamBoyut": [
+        2912,
+        1440
+      ],
+      "zemin": "#45474b"
+    },
+    "alphawyrm-b": {
+      "dosya": "boss/alphawyrm-b.webp",
+      "hat": "alpha",
+      "evre": 4,
+      "kaynak": "dragon-alpha-ancient-b.jpg",
+      "bagli": false,
+      "boyut": [
+        512,
+        248
+      ],
+      "hamBoyut": [
+        2912,
+        1440
+      ],
+      "zemin": "#494949"
     }
   }
 }

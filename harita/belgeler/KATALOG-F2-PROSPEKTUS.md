@@ -30,11 +30,11 @@ Sığmayanlar: `KATALOG-SIGMAYAN.md` "KATALOG-F2". Kararlar: `DECISIONS.md` "KAT
 | `ocean-nightmare` | Ocean-Nightmare | Gargantuan (19) | 30 | 24 | 700 | Faz 1 (gemi); 0 HP'de gemi batar |
 | `ocean-nightmare-open-sea` | Ocean-Nightmare (Open Sea) | Gargantuan (19) | 30 | 24 | 600 | Faz 2 (açık deniz); 0 HP'de ölmez |
 | `titan-of-nightmare` | Titan of Nightmare | Gargantuan (19) | 35 | 26 | 1150 | Faz 3 (ada); tek can çubuğu; yarı canda The Sleeper Awakens |
-| `sigmlet` / `sigmyr` / `sigmadrake` | Sigmlet / Sigmyr / Sigmadrake | M / L / H | 5 / 16 / 25 | 16 / 19 / 22 | 120 / 296 / 480 | mücevher, Sigma (altın) |
+| `sigmlet` / `sigmyr` / `sigmadrake` | Sigmlet / Sigmyr / Sigmadrake | M / L / H | 5 / 16 / 25 | 16 / 19 / 22 | 120 / 296 / 480 | mücevher, Sigma (kristal) |
 | `omeglet` / `omegyr` / `omegadrake` | Omeglet / Omegyr / Omegadrake | M / L / H | 6 / 17 / 26 | 16 / 19 / 23 | 135 / 311 / 515 | mücevher, Omega (kırmızı) |
 | `deltlet` / `deltyr` / `deltadrake` | Deltlet / Deltyr / Deltadrake | M / L / H | 6 / 18 / 27 | 17 / 20 / 23 | 140 / 326 / 545 | mücevher, Delta (yeşil) |
 | `alphlet` / `alphyr` / `alphadrake` | Alphlet / Alphyr / Alphadrake | M / L / H | 7 / 19 / 28 | 17 / 20 / 24 | 155 / 341 / 585 | mücevher, Alfa (mavi) |
-| `gamlet` / `gammyr` / `gammadrake` | Gamlet / Gammyr / Gammadrake | M / L / H | 8 / 20 / 30 | 18 / 21 / 25 | 175 / 356 / 650 | mücevher, Gamma (gümüş) |
+| `gamlet` / `gammyr` / `gammadrake` | Gamlet / Gammyr / Gammadrake | M / L / H | 8 / 20 / 30 | 18 / 21 / 25 | 175 / 356 / 650 | mücevher, Gamma (ametist) |
 
 \* türetildi (belge vermiyor).
 
@@ -44,7 +44,7 @@ Sığmayanlar: `KATALOG-SIGMAYAN.md` "KATALOG-F2". Kararlar: `DECISIONS.md` "KAT
   "Jewel Dragon" ve "Gem Dragon" adları kalktı. Tarama: `src/data/katalogF2.test.ts` `PROTECTED`.
 - Belgedeki yeniden adlandırmalar: Landslide Tail, Judgment Breath, Continent Scale (Görev BOSS-ADLARI-DEX ve DEX-DUZELT: Continent-Shaper Claw → Shaper Claw, Continent Tail → Tectonic Tail → Landslide Tail, Crushing Continental Presence → Crushing Presence → Sovereign Presence, Continent Judgment Breath → Judgment Breath).
 - Belgedeki "Sapphire Resonance" → **Alpha Resonance** (taş adı yasak; kullanıcı onayı).
-- Mücevher açıklamalarında taş adı yok; hat adı ve rengi kullanılır (Alfa mavi, Omega kırmızı, Delta yeşil, Sigma altın, Gamma gümüş).
+- Mücevher açıklamalarında taş adı yok; hat adı ve rengi kullanılır (Alfa mavi, Omega kırmızı, Delta yeşil, Sigma kristal, Gamma ametist).
 - Adlar İngilizce (SD4), açıklamalar Türkçe.
 
 ## Mücevher hatları
@@ -57,8 +57,8 @@ birebir; hızlar görev metninden. Yavru 30 ft, Genç 60 ft, Yetişkin 90 ft kon
 | Alfa (`alpha`) | mavi | thunder | deniz ejderi, Amphibious, Sea Camouflage | yürüme 20/30/30, yüzme 60/80/90 | yok (Body Sweep) |
 | Omega (`omega`) | kırmızı | necrotic | kara ejderi | yürüme 40/40/50, tırmanma 30/40/40 | yok (Body Sweep) |
 | Delta (`delta`) | yeşil | psychic | Doğu ejderi, Wingless Flight | yürüme 30, uçuş (hover) 60/80/100 | yok (Body Sweep) |
-| Sigma (`sigma`) | altın | radiant | gök ejderi | yürüme 30/40/40, uçuş 60/80/80 | var (Wing Buffet) |
-| Gamma (`gamma`) | gümüş | force | gök ejderi | yürüme 30/40/40, uçuş 60/80/80 | var (Wing Buffet) |
+| Sigma (`sigma`) | kristal | radiant | gök ejderi | yürüme 30/40/40, uçuş 60/80/80 | var (Wing Buffet) |
+| Gamma (`gamma`) | ametist | force | gök ejderi | yürüme 30/40/40, uçuş 60/80/80 | var (Wing Buffet) |
 
 Genç: Mount Bond (belgedeki bağ metni). Yetişkin: Attribute 20 Lock (belgedeki pasif), 2 efsanevi eylem hakkı (SRD 5.2.1: her eylem 1 hak; KATALOG-LA-SRD:
 belgedeki 3 puanın bedelli hasarına (Tail 1, Body Sweep/Wing Buffet 2, Elemental Pulse 2) ±%15 içinde eş olsun diye 3 → 2). Ertelenenler: yumurta kuluçka sistemi, Taşıyıcı'ya göre Save DC, Mühür taşları.

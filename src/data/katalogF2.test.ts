@@ -64,10 +64,11 @@ const SPEED: Record<string, [number, number | undefined, number | undefined, num
   sigmlet: [30, 60, undefined, undefined], sigmyr: [40, 80, undefined, undefined], sigmadrake: [40, 80, undefined, undefined],
   gamlet: [30, 60, undefined, undefined], gammyr: [40, 80, undefined, undefined], gammadrake: [40, 80, undefined, undefined],
 };
-/** Veride, açıklamada ve efsanevi kayıtta geçmeyen adlar (görev: yasaklı adlar; taş adları; eski ad Continent Dragon). */
+/** Veride, açıklamada ve efsanevi kayıtta geçmeyen adlar (görev: yasaklı adlar; taş adları; eski ad Continent Dragon). EJDERHA-ICE-AKTAR:
+ * Sigma kristal, Gamma ametist hat rengi (kullanıcı kararı 2026-11-30); kristal gibi ametist de yalnız "… Dragon / … Ejderha" birleşik adıyla yasaklı. */
 const PROTECTED = [/Thangorodrim/i, /Zettaflare/i, /Ancalagon/i, /Placidusax/i, /Bahamut/i, /Tiamat/i, /Cthulhu/i, /Yıldız-Kâbusu/i, /Star-Nightmare/i, /Kraken/i,
   /Jewel Dragon/i, /Gem Dragon/i, /Continent Dragon/i, /Mücevher Ejderhası/i,
-  /Sapphire/i, /Emerald/i, /Amethyst/i, /Topaz/i, /Ruby/i, /Crystal Dragon/i, /Safir/i, /Zümrüt/i, /Ametist/i, /Yakut/i, /Kristal Ejderha/i];
+  /Sapphire/i, /Emerald/i, /Amethyst Dragon/i, /Topaz/i, /Ruby/i, /Crystal Dragon/i, /Safir/i, /Zümrüt/i, /Ametist Ejderha/i, /Yakut/i, /Kristal Ejderha/i];
 const MONSTER_KEYS = new Set(['id', 'faz2', 'creatureType', 'swim', 'kaynak', 'riders', 'name', 'initiative', 'srdPage', 'egitimli', 'size', 'ac', 'hp', 'speed', 'fly',
   'avatar', 'jetonOlcek', 'abilities', 'saves', 'skills', 'darkvision', 'bonusActions', 'cr', 'attacks', 'traits', 'packTactics', 'undeadFortitude', 'multiattack',
   'regeneration', 'resistances', 'immunities', 'vulnerabilities', 'unsupported', 'eskiAdlar']);

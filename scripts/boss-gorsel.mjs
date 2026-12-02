@@ -1,6 +1,6 @@
 // BOSS-GORSEL-1: Mühür Ruhu yaratık görselleri (30) → public/boss/<kimlik>.webp + data/boss-gorsel.json + kontrol sayfaları.
 //   node scripts/boss-gorsel.mjs [--kaynak <klasör>] [--kuru] [--kimlik a,b]
-// Kaynak varsayılan assets-ham/boss/ (depo dışı; ana checkout'ta). Dosya adı büyük/küçük harf fark etmez (Kongark.jpg → kongark).
+// Kaynak varsayılan assets-ham/boss/ (depo dışı; ana checkout'ta); ejderha hamları (dragon-*, tutsak-dragon) assets-ham/dragon/ (--ejderha-kaynak). Dosya adı büyük/küçük harf fark etmez (Kongark.jpg → kongark).
 // Zemin: her görselin dört köşesinden ayrı örneklenir (sabit macenta varsayılmaz), köşeler arası çift doğrusal karışımla yerel zemin
 // (hafif gradyanlı macentada da). Saydamlık yalnız kenardan erişilen zemin benzeri bölgede (iç pembe/macenta tonlar korunur) ve
 // zemine çok yakın, yeterince büyük iç boşluklarda. Yarı saydam kenarda renk zeminden ayrıştırılır (dekontaminasyon, erozyon yok).
@@ -24,10 +24,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
+import { zeminAyir, hex, efektSil, kopukSil } from './lib/zemin-kesim.mjs';
 
 const args = process.argv.slice(2);
 const opt = (n) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : undefined; };
 const SRC = opt('--kaynak') ?? 'assets-ham/boss';
+// EJDERHA-ICE-AKTAR: ejderha hamları ayrı klasörde (mücevher ejderhaları, Tutsak Ejderha, Dragon of Hexonia); öbür bosslar SRC'de.
+const SRC_EJDERHA = opt('--ejderha-kaynak') ?? 'assets-ham/dragon';
+const EJDERHA_DOSYA = (ad) => /^dragon-|^tutsak-dragon$/.test(ad);
 const DRY = args.includes('--kuru');
 const GRUP = opt('--grup'); // muhur | mucevher | kadim | (hepsi)
 const ONLY = opt('--kimlik')?.split(',');
@@ -46,6 +50,30 @@ const MUCEVHER = {
   sigma: ['sigmlet', 'sigmyr', 'sigmadrake'], gamma: ['gamlet', 'gammyr', 'gammadrake'],
 };
 const EVRE = ['yavru', 'genc', 'adult'];
+// EJDERHA-ICE-AKTAR: beş kadim taş ejderhası (`--grup kadimEjderha`) ve Alfa'nın ikinci sürümleri. Kesilir, oyuna bağlanmaz (güçleri
+// kullanıcı kararı bekliyor): `boss-gorsel.json` `kadimEjderha` bölümünde `bagli: false`. Alfa'da `-a` (kare) bağlı sürüm; `-b`
+// (geniş) `<kimlik>-b` adıyla kesilir, bağlanmaz.
+const KADIM_EJDERHA = { alphawyrm: 'dragon-alpha-ancient-a', omegawyrm: 'dragon-omega-ancient', deltawyrm: 'dragon-delta-ancient',
+  sigmawyrm: 'dragon-sigma-ancient', gammawyrm: 'dragon-gamma-ancient', 'alphadrake-b': 'dragon-alpha-adult-b', 'alphawyrm-b': 'dragon-alpha-ancient-b' };
+const lumOf = (r, g, b) => 0.299 * r + 0.587 * g + 0.114 * b;
+const chromaOf = (r, g, b) => Math.max(r, g, b) - Math.min(r, g, b);
+/**
+ * EJDERHA-ICE-AKTAR görsel başına düzeltmeleri (kimlik → adımlar). `zemin`: zemin modeli (bkz. lib/zemin-kesim.mjs). `efekt`: gövde dışına
+ * taşan efekt (`renk(r,g,b,zeminL)`, kapama yarıçapı `r`, isteğe bağlı kaynak kutusu `alan` 0–1). `kopuk`: kopuk küçük parçalar.
+ */
+const DUZELT = {
+  gamlet: { zemin: 'izgara' },
+  // Ayak altındaki çizilmiş oval gölge: nötr, zeminden koyu ama kontur siyahından açık.
+  omegadrake: { efekt: [{ renk: (r, g, b, L) => chromaOf(r, g, b) < 22 && lumOf(r, g, b) > 30 && lumOf(r, g, b) < L - 3, r: 5, alan: [0, 0.6, 1, 1] }] },
+  // Başı saran mor dış hale (eldeki yeşil küre kalır).
+  deltadrake: { efekt: [{ renk: (r, g, b) => Math.min(r, b) - g > 12 && Math.abs(r - b) < 90, r: 7 }] },
+  deltawyrm: { efekt: [{ renk: (r, g, b) => Math.min(r, b) - g > 12 && Math.abs(r - b) < 90, r: 7 }] },
+  // Ağızdan taşan turuncu parıltı (gökkuşağı) ve gövde dışındaki parıltı yıldızları.
+  sigmadrake: { efekt: [{ renk: (r, g, b) => r - b > 14, r: 6, alan: [0.86, 0.28, 1, 0.45] }], kopuk: true },
+  // Ağızdan çıkan şimşek: gövdeye bağlı değil.
+  // Şimşek ve mavi parıltısı; çenenin koyu konturu sınır (yalnız dış zemine bağlı pikseller silinir).
+  alphadrake: { efekt: [{ renk: (r, g, b, L) => (lumOf(r, g, b) > L + 6 && b > r + 8) || lumOf(r, g, b) > 165, r: 1, alan: [0.83, 0.3, 1, 0.47] }], kopuk: true },
+};
 /** Kimlik → ham dosya adı (uzantısız). Alfa Yetişkin'de iki seçenek var: `-a` bağlanır, `dragon-alpha-adult-b` yedek kalır. */
 const MUCEVHER_DOSYA = Object.fromEntries(Object.entries(MUCEVHER).flatMap(([hat, ids]) =>
   ids.map((id, i) => [id, `dragon-${hat}-${EVRE[i]}${hat === 'alpha' && i === 2 ? '-a' : ''}`])));
@@ -66,146 +94,26 @@ const SAF_MIN = 40;
 const WORK = 1024; // işlem boyu (uzun kenar)
 const OUT_H = 512; // çıktı uzun kenarı
 
-const files = Object.fromEntries(fs.readdirSync(SRC).filter((f) => /\.(jpe?g|png|webp)$/i.test(f)).map((f) => [f.replace(/\.[^.]+$/, '').toLowerCase(), f]));
-for (const [id, ad] of Object.entries(MUCEVHER_DOSYA)) if (files[ad]) files[id] = files[ad];
-
-function cornerColors(px, w, h) {
-  const k = Math.max(6, Math.round(Math.min(w, h) * 0.02));
-  const at = (x0, y0) => {
-    const rs = [], gs = [], bs = [];
-    for (let y = y0; y < y0 + k; y++) for (let x = x0; x < x0 + k; x++) { const i = (y * w + x) * 4; rs.push(px[i]); gs.push(px[i + 1]); bs.push(px[i + 2]); }
-    const med = (a) => a.sort((p, q) => p - q)[a.length >> 1];
-    const c = [med(rs), med(gs), med(bs)];
-    let v = 0; for (let j = 0; j < rs.length; j++) v += (rs[j] - c[0]) ** 2 + (gs[j] - c[1]) ** 2 + (bs[j] - c[2]) ** 2;
-    return { c, sd: Math.sqrt(v / rs.length) };
-  };
-  return [at(0, 0), at(w - k, 0), at(0, h - k), at(w - k, h - k)];
+const listOf = (dir) => (fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => /\.(jpe?g|png|webp)$/i.test(f)) : []);
+const dirOf = {};
+const files = {};
+for (const [dir, keep] of [[SRC, (ad) => !EJDERHA_DOSYA(ad)], [SRC_EJDERHA, EJDERHA_DOSYA]]) for (const f of listOf(dir)) {
+  const ad = f.replace(/\.[^.]+$/, '').toLowerCase(); if (!keep(ad)) continue; files[ad] = f; dirOf[f] = dir;
 }
-const hex = (c) => '#' + c.map((v) => Math.round(v).toString(16).padStart(2, '0')).join('');
+const SRC_OF = (id) => dirOf[files[id]];
+for (const [id, ad] of [...Object.entries(MUCEVHER_DOSYA), ...Object.entries(KADIM_EJDERHA)]) if (files[ad]) files[id] = files[ad];
+
 
 async function processOne(id) {
   const file = files[id];
   if (!file) return { id, yok: true };
-  const raw = sharp(path.join(SRC, file)).removeAlpha();
-  const meta = await raw.metadata();
-  const scale = Math.min(1, WORK / Math.max(meta.width, meta.height));
-  const w = Math.round(meta.width * scale), h = Math.round(meta.height * scale);
-  const { data: rgb } = await sharp(path.join(SRC, file)).removeAlpha().resize(w, h).raw().toBuffer({ resolveWithObject: true });
-  const px = new Uint8ClampedArray(w * h * 4);
-  for (let i = 0; i < w * h; i++) { px[i * 4] = rgb[i * 3]; px[i * 4 + 1] = rgb[i * 3 + 1]; px[i * 4 + 2] = rgb[i * 3 + 2]; px[i * 4 + 3] = 255; }
-  const cs = cornerColors(px, w, h);
-  const [tl, tr, bl, br] = cs.map((x) => x.c);
-  const noise = Math.max(...cs.map((x) => x.sd));
-  const bgAt = (x, y, out) => {
-    const u = x / (w - 1), v = y / (h - 1);
-    for (let c = 0; c < 3; c++) out[c] = (tl[c] * (1 - u) + tr[c] * u) * (1 - v) + (bl[c] * (1 - u) + br[c] * u) * v;
-    return out;
-  };
-  // Nötr (gri) zemin (GORSEL-MUCEVHER-EJDERHA): gövdenin gri/koyu tonları zemine yakın; geniş eşik gövdeyi ve koyu konturu yer.
-  // Düz, gürültüsüz gri zeminde dar eşik (kontur bariyer kalır) ve iç boşlukta büyük bileşen şartı. Renkli zemin aynı.
-  const cMean = [0, 1, 2].map((c) => (tl[c] + tr[c] + bl[c] + br[c]) / 4);
-  const notr = Math.max(...cMean) - Math.min(...cMean) < 24;
-  const T0 = notr ? Math.max(10, noise * 4) : Math.max(28, noise * 2.5), T1 = T0 + (notr ? 35 : 55); // tam zemin < T0 ≤ geçiş < T1 ≤ tam opak
-  const HOLE_MIN = notr ? Math.max(150, Math.round(w * h * 0.0005)) : 12;
-  const dist = new Float32Array(w * h);
-  const B = [0, 0, 0];
-  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-    bgAt(x, y, B); const i = (y * w + x) * 4;
-    dist[y * w + x] = Math.hypot(px[i] - B[0], px[i + 1] - B[1], px[i + 2] - B[2]);
-  }
-  // Kenardan erişilen zemin benzeri bölge (d < T1), 4 komşu taşma.
-  const outside = new Uint8Array(w * h);
-  const stack = [];
-  const seed = (x, y) => { const j = y * w + x; if (!outside[j] && dist[j] < T1) { outside[j] = 1; stack.push(j); } };
-  for (let x = 0; x < w; x++) { seed(x, 0); seed(x, h - 1); }
-  for (let y = 0; y < h; y++) { seed(0, y); seed(w - 1, y); }
-  while (stack.length) {
-    const j = stack.pop(); const x = j % w, y = (j / w) | 0;
-    if (x > 0) seed(x - 1, y); if (x < w - 1) seed(x + 1, y); if (y > 0) seed(x, y - 1); if (y < h - 1) seed(x, y + 1);
-  }
-  // İç boşluklar: zemine çok yakın (d < T0) ve en az 0,05 % alan kaplayan bileşenler de zemin.
-  // BOSS-IMZA-GORSEL: `yok` kipinde iç boşluk yok; `saf` kipinde ölçüt saf macentaya uzaklık (< SAF_T).
   const icKip = ANA_IC[id] ?? 'varsayilan';
-  const saf = new Float32Array(w * h);
-  for (let j = 0; j < w * h; j++) saf[j] = Math.hypot(px[j * 4] - 255, px[j * 4 + 1], px[j * 4 + 2] - 255);
-  const safKip = icKip === 'saf' || icKip === 'saf+ton';
-  const icZemin = (j) => (safKip ? saf[j] < SAF_T : dist[j] < T0);
-  const seen = new Uint8Array(w * h); let holes = 0;
-  for (let j0 = 0; j0 < w * h; j0++) {
-    if (icKip === 'yok') break;
-    if (outside[j0] || seen[j0] || !icZemin(j0)) continue;
-    const comp = []; const st = [j0]; seen[j0] = 1;
-    while (st.length) { const j = st.pop(); comp.push(j); const x = j % w, y = (j / w) | 0;
-      for (const [nx, ny] of [[x - 1, y], [x + 1, y], [x, y - 1], [x, y + 1]]) { if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue; const k = ny * w + nx; if (!seen[k] && !outside[k] && icZemin(k)) { seen[k] = 1; st.push(k); } } }
-    // Zemine çok yakın (d < T0) kapalı boşluk (kaburga arası, kristaller arası): HOLE_MIN'den (renkli zeminde 12 px) büyükse zemin; çevresindeki
-    // geçiş pikselleri (d < T1) de zemine taşar.
-    if (comp.length >= (safKip ? SAF_MIN : HOLE_MIN)) { holes++; for (const j of comp) { outside[j] = 1; stack.push(j); } }
-  }
-  while (stack.length) {
-    const j = stack.pop(); const x = j % w, y = (j / w) | 0;
-    if (x > 0) seed(x - 1, y); if (x < w - 1) seed(x + 1, y); if (y > 0) seed(x, y - 1); if (y < h - 1) seed(x, y + 1);
-  }
-  // Gölgeli kapalı boşluklar (kaburga arası koyu macenta gibi): zeminin tonunda, doygun (macentada min(R,B) − G > 80, |R − B| < 70)
-  // ve 12 px'ten büyük kapalı bileşen saydam; çevresindeki daha az doygun geçiş (> 50) tona göre yarı saydam. Pembe ama doygun
-  // olmayan çizim renkleri (hidra kuyruğu tonları) bu ölçüte girmez.
-  const bgM = [0, 1, 2].map((c) => (tl[c] + tr[c] + bl[c] + br[c]) / 4);
-  const KH = [0, 1, 2].filter((c) => bgM[c] > 128), OH = [0, 1, 2].filter((c) => bgM[c] <= 128);
-  // BOSS-IMZA-GORSEL: `saf+ton` kipinde (Mora) eşikler sıkı: tohum > 120, büyüme > 90, |R − B| < 40, tam saydam ≥ 130.
-  const TON = icKip === 'saf+ton' ? { tohum: 120, buyume: 90, fark: 40, tam: 130 } : { tohum: 80, buyume: 50, fark: 70, tam: 90 };
-  const hueSpill = (j) => { const i = j * 4; if (!KH.length || !OH.length) return 0; const ks = KH.map((c) => px[i + c]);
-    return (Math.max(...ks) - Math.min(...ks) < TON.fark) ? Math.min(...ks) - Math.max(...OH.map((c) => px[i + c])) : 0; };
-  const shade = new Float32Array(w * h).fill(-1);
-  const seen2 = new Uint8Array(w * h); let shadeHoles = 0;
-  for (let j0 = 0; j0 < w * h; j0++) {
-    if (icKip === 'saf' || icKip === 'yok') break;
-    if (outside[j0] || seen2[j0] || hueSpill(j0) <= TON.tohum) continue;
-    const comp = []; const st = [j0]; seen2[j0] = 1;
-    while (st.length) { const j = st.pop(); comp.push(j); const x = j % w, y = (j / w) | 0;
-      for (const [nx, ny] of [[x - 1, y], [x + 1, y], [x, y - 1], [x, y + 1]]) { if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue; const k = ny * w + nx; if (!seen2[k] && !outside[k] && hueSpill(k) > TON.buyume) { seen2[k] = 1; st.push(k); } } }
-    // İnce halka (çizgi ile zemin arasındaki koyu macenta kenar) değil, geniş gölgeli boşluk olmalı: 3×3 komşuluğunun hepsi
-    // doygun olan "çekirdek" piksel en az 15.
-    let core = 0;
-    for (const j of comp) {
-      const x = j % w, y = (j / w) | 0; if (x < 1 || y < 1 || x >= w - 1 || y >= h - 1 || hueSpill(j) <= TON.tohum) continue;
-      let all = true; for (let dy = -1; dy <= 1 && all; dy++) for (let dx = -1; dx <= 1; dx++) if (hueSpill((y + dy) * w + x + dx) <= TON.buyume) { all = false; break; }
-      if (all) core++;
-    }
-    if (core < 15) continue;
-    shadeHoles++;
-    for (const j of comp) { const sp = hueSpill(j); shade[j] = sp >= TON.tam ? 0 : 1 - (sp - TON.buyume) / (TON.tam - TON.buyume); }
-  }
-  for (let j = 0; j < w * h; j++) if (shade[j] >= 0) { const i = j * 4; px[i + 3] = Math.round(255 * shade[j]); }
-  holes += shadeHoles;
-  // Saydamlık + dekontaminasyon.
-  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-    const j = y * w + x, i = j * 4;
-    if (!outside[j]) continue;
-    const d = dist[j];
-    const a = d <= T0 ? 0 : d >= T1 ? 1 : (d - T0) / (T1 - T0);
-    if (a <= 0) { px[i + 3] = 0; continue; }
-    bgAt(x, y, B);
-    for (let c = 0; c < 3; c++) px[i + c] = Math.max(0, Math.min(255, (px[i + c] - (1 - a) * B[c]) / a));
-    px[i + 3] = Math.round(a * 255);
-  }
-  // Kenar renk sızıntısı (despill): saydama 3 px yakın piksellerde zeminin baskın kanallarının fazlası bastırılır (macenta zeminde
-  // min(R,B) − G, yeşil zeminde G − max(R,B)). Erozyon yok; çizgi kalınlığı aynı. İç renkler (kenardan uzak) dokunulmaz.
-  const bgMean = [0, 1, 2].map((c) => (tl[c] + tr[c] + bl[c] + br[c]) / 4);
-  const K = [0, 1, 2].filter((c) => bgMean[c] > 128), O = [0, 1, 2].filter((c) => bgMean[c] <= 128);
-  const spillOf = (i) => (K.length && O.length ? Math.min(...K.map((c) => px[i + c])) - Math.max(...O.map((c) => px[i + c])) : 0);
-  const band = new Uint8Array(w * h);
-  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-    if (px[(y * w + x) * 4 + 3] >= 128) continue;
-    for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) { const nx = x + dx, ny = y + dy; if (nx >= 0 && ny >= 0 && nx < w && ny < h) band[ny * w + nx] = 1; }
-  }
-  let leak = 0, edge = 0;
-  for (let j = 0; j < w * h; j++) {
-    const i = j * 4;
-    if (!band[j] || px[i + 3] === 0) continue;
-    edge++;
-    const sp = spillOf(i);
-    if (sp > 0) { for (const c of K) px[i + c] = Math.max(0, px[i + c] - sp); }
-    if (spillOf(i) > 30) leak++;
-  }
+  const dz = DUZELT[id] ?? {};
+  const { px, w, h, meta, cs, noise, T0, T1, dist, holes, edge, leak, zemin } = await zeminAyir(path.join(SRC_OF(id), file), { work: WORK, icKip, safT: SAF_T, safMin: SAF_MIN, ...(dz.zemin ? { zeminModel: dz.zemin } : {}) });
+  const zL = lumOf(...zemin);
+  let efektSilinen = 0;
+  for (const e of dz.efekt ?? []) efektSilinen += efektSil(px, w, h, { renk: (r, g, b) => e.renk(r, g, b, zL), r: e.r, alan: e.alan });
+  const kopukSilinen = dz.kopuk ? kopukSil(px, w, h) : 0;
   // Küçük yalıtılmış parçalar: alan < %0,15 ve ortalama zemin uzaklığı < T1 + 40 (pembe hale/kırıntı) → sil. Diğerleri kalır.
   const lab = new Int32Array(w * h).fill(-1); let removed = 0, kept = 0;
   const comps = [];
@@ -237,13 +145,14 @@ async function processOne(id) {
   return {
     id, file, ham: [meta.width, meta.height], cikti: [ow, oh], zemin: hex(cs.map((x) => x.c).reduce((a, c) => a.map((v, i) => v + c[i] / 4), [0, 0, 0])),
     koseler: cs.map((x) => hex(x.c)), gurultu: Math.round(noise), esik: [Math.round(T0), Math.round(T1)], icBosluk: holes,
-    silinenParca: removed, kalanParca: kept, kenarSizinti: Number(kenarSizinti.toFixed(3)), webp,
+    silinenParca: removed, kalanParca: kept, ...(efektSilinen ? { efektSilinen } : {}), ...(kopukSilinen ? { kopukSilinen } : {}), kenarSizinti: Number(kenarSizinti.toFixed(3)), webp,
   };
 }
 
 const MUHUR_IDS = Object.values(CIZGI).flat();
 const MUCEVHER_IDS = Object.values(MUCEVHER).flat();
-const GRUPLAR = { muhur: MUHUR_IDS, mucevher: MUCEVHER_IDS, kadim: KADIM, ana: ANA };
+const KADIM_EJDERHA_IDS = Object.keys(KADIM_EJDERHA);
+const GRUPLAR = { muhur: MUHUR_IDS, mucevher: MUCEVHER_IDS, kadim: KADIM, ana: ANA, kadimEjderha: KADIM_EJDERHA_IDS };
 const ids = Object.entries(GRUPLAR).filter(([g]) => !GRUP || GRUP === g).flatMap(([, v]) => v).filter((id) => !ONLY || ONLY.includes(id));
 const rows = [];
 for (const id of ids) { const r = await processOne(id); rows.push(r); console.log(id, r.yok ? 'YOK' : `${r.file} → ${r.cikti.join('x')} zemin ${r.zemin} sızıntı ${r.kenarSizinti} silinen ${r.silinenParca}`); }
@@ -260,9 +169,16 @@ if (!DRY) {
   const mucevher = { ...(prev.mucevher ?? {}) };
   const kadim = { ...(prev.kadim ?? {}) };
   const ana = { ...(prev.ana ?? {}) };
+  const kadimEjderha = { ...(prev.kadimEjderha ?? {}) };
   for (const r of rows) {
     if (ANA.includes(r.id)) {
       ana[r.id] = r.yok ? { dosya: null, kaynak: r.id } : { dosya: `boss/${r.id}.webp`, kaynak: r.file, icBosluk: ANA_IC[r.id], boyut: r.cikti, hamBoyut: r.ham, zemin: r.zemin };
+      continue;
+    }
+    if (KADIM_EJDERHA_IDS.includes(r.id)) {
+      const hat = KADIM_EJDERHA[r.id].split('-')[1];
+      kadimEjderha[r.id] = r.yok ? { dosya: null, hat, kaynak: KADIM_EJDERHA[r.id], bagli: false }
+        : { dosya: `boss/${r.id}.webp`, hat, evre: 4, kaynak: r.file, bagli: false, boyut: r.cikti, hamBoyut: r.ham, zemin: r.zemin };
       continue;
     }
     if (MUHUR_IDS.includes(r.id)) {
@@ -278,7 +194,7 @@ if (!DRY) {
   }
   const order = (o, list) => Object.fromEntries(list.filter((id) => o[id]).map((id) => [id, o[id]]));
   const out = {
-    _not: 'BOSS-GORSEL-1: Mühür Ruhu yaratık görselleri; scripts/boss-gorsel.mjs üretir (kaynak depo dışı assets-ham/boss/), elle düzenlenmez. `dosya` public/ altındaki yol; görsel yoksa null (jeton yedek görünüme düşer). `olcek`: jeton görsel boyutu boss yüksekliğine göre (Sv.1 0.25, Sv.2 0.6, Sv.3 1); görsele gömülmez. `mucevher` (GORSEL-MUCEVHER-EJDERHA): 15 mücevher ejderhası (`hat`, `evre` 1 Yavru / 2 Genç / 3 Yetişkin, `kaynak` ham dosya); ölçek yok, jeton boyutu boyut sınıfından; scripts/katalog-f2-kadim.mjs `avatar` olarak bağlar. `kadim` (KATALOG-DEX-DENGE-HAZIRLIK): kadim yaratıklar, aynı biçim; `ortak` = görseli paylaşılan kaydın kimliği (ayrı dosya yok); `esya` (IKON-KUCUK-TUR) = jetonu eşya ikonu olan kayıt (Ember Egg → Kor Yumurtası); `ayna`: kaynak yatay aynalandı (yan tabloda `yon: sol`). `ana` (BOSS-IMZA-GORSEL): üç ana boss (hex = Hex, Princeps Tenebrarum; tarvok = Dağezen Tarvok; mora = Al-İha Mora; adlar i18n `dex.pro.anaBoss`), `icBosluk` iç boşluk kipi (yok: yalnız kenardan; saf: kapalı alanda yalnız saf #FF00FF). Kontrol: harita/belgeler/BOSS-GORSEL-KONTROL.md.',
+    _not: 'BOSS-GORSEL-1: Mühür Ruhu yaratık görselleri; scripts/boss-gorsel.mjs üretir (kaynak depo dışı assets-ham/boss/; ejderhalar assets-ham/dragon/), elle düzenlenmez. `dosya` public/ altındaki yol; görsel yoksa null (jeton yedek görünüme düşer). `olcek`: jeton görsel boyutu boss yüksekliğine göre (Sv.1 0.25, Sv.2 0.6, Sv.3 1); görsele gömülmez. `mucevher` (GORSEL-MUCEVHER-EJDERHA): 15 mücevher ejderhası (`hat`, `evre` 1 Yavru / 2 Genç / 3 Yetişkin, `kaynak` ham dosya); ölçek yok, jeton boyutu boyut sınıfından; scripts/katalog-f2-kadim.mjs `avatar` olarak bağlar. `kadim` (KATALOG-DEX-DENGE-HAZIRLIK): kadim yaratıklar, aynı biçim; `ortak` = görseli paylaşılan kaydın kimliği (ayrı dosya yok); `esya` (IKON-KUCUK-TUR) = jetonu eşya ikonu olan kayıt (Ember Egg → Kor Yumurtası); `ayna`: kaynak yatay aynalandı (yan tabloda `yon: sol`). `ana` (BOSS-IMZA-GORSEL): üç ana boss (hex = Hex, Princeps Tenebrarum; tarvok = Dağezen Tarvok; mora = Al-İha Mora; adlar i18n `dex.pro.anaBoss`), `icBosluk` iç boşluk kipi (yok: yalnız kenardan; saf: kapalı alanda yalnız saf #FF00FF). `kadimEjderha` (EJDERHA-ICE-AKTAR): beş kadim taş ejderhası (`evre` 4) ve Alfa `-b` (geniş) sürümleri; kesildi, oyuna bağlı değil (`bagli: false`; güçleri kullanıcı kararı bekliyor). Ejderha hamları assets-ham/dragon/. Kontrol: harita/belgeler/BOSS-GORSEL-KONTROL.md.',
     olcek: OLCEK,
     gorseller: order(gorseller, [...MUHUR_IDS, ...Object.keys(gorseller).filter((id) => !MUHUR_IDS.includes(id))]),
     mucevher: order(mucevher, MUCEVHER_IDS),
@@ -288,6 +204,7 @@ if (!DRY) {
       ...Object.fromEntries(Object.entries(KADIM_ESYA).filter(([, e]) => fs.existsSync(`public/esya/${e}.webp`)).map(([id, e]) => [id, { dosya: `esya/${e}.webp`, esya: e }])),
     },
     ana: order(ana, ANA),
+    kadimEjderha: order(kadimEjderha, KADIM_EJDERHA_IDS),
   };
   fs.writeFileSync(JSON_YOL, JSON.stringify(out, null, 2) + '\n');
 }
@@ -303,7 +220,7 @@ if (!DRY) {
     return sharp(buf, { raw: { width: wd, height: ht, channels: 3 } }).png().toBuffer();
   };
   const cell = async (r) => {
-    const rawT = await sharp(path.join(SRC, r.file)).resize({ height: TH }).png().toBuffer();
+    const rawT = await sharp(path.join(dirOf[r.file], r.file)).resize({ height: TH }).png().toBuffer();
     const rawW = (await sharp(rawT).metadata()).width;
     const res = await sharp(r.webp).resize({ height: TH, width: TH, fit: 'inside' }).png().toBuffer();
     const rm = await sharp(res).metadata();
@@ -330,6 +247,7 @@ if (!DRY) {
   if (all(MUCEVHER_IDS)) await page(Object.entries(MUCEVHER), 'sayfa-mucevher.jpg');
   if (all(KADIM)) await page([['a', KADIM.slice(0, 4)], ['b', KADIM.slice(4)]], 'sayfa-kadim.jpg');
   if (all(ANA)) await page([['ana', ANA]], 'sayfa-ana.jpg');
+  if (all(KADIM_EJDERHA_IDS)) await page([['a', KADIM_EJDERHA_IDS.slice(0, 4)], ['b', KADIM_EJDERHA_IDS.slice(4)]], 'sayfa-kadim-ejderha.jpg');
   // Ölçüm dökümü: işlenen kayıtlar güncellenir ya da sona eklenir, diğerleri korunur.
   const OLCUM = path.join(KONTROL, 'olcum.json');
   const olcum = fs.existsSync(OLCUM) ? JSON.parse(fs.readFileSync(OLCUM, 'utf8')) : [];

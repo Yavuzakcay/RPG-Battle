@@ -228,11 +228,11 @@ Yumurta Taşıyıcı'nın Alignment kararlarına ve en sık kullandığı yetene
 
 | Hat (PDF adı) | Hasar | Alignment · Baskın nitelik | Yavru (CR · AC · HP · nefes) *önerim* | Genç (CR · AC · HP · nefes) | Yetişkin (CR · AC · HP · nefes) |
 |---|---|---|---|---|---|
-| **Sigma / Altın** (Crystal) | Radiant | Kaotik Tarafsız · CHA+DEX | 5 · 16 · 120 · 30 ft koni DC 15 CON, 6d8 + 1 tur Blinded | 16 · 19 · 240 · 60 ft koni DC 19 CON, 10d8 + 1 tur Blinded | 25 · 22 · 480 · 90 ft koni DC 23 CON, 16d10 + Blinded, dostlara 30 geçici can |
+| **Sigma / Kristal** (Crystal) | Radiant | Kaotik Tarafsız · CHA+DEX | 5 · 16 · 120 · 30 ft koni DC 15 CON, 6d8 + 1 tur Blinded | 16 · 19 · 240 · 60 ft koni DC 19 CON, 10d8 + 1 tur Blinded | 25 · 22 · 480 · 90 ft koni DC 23 CON, 16d10 + Blinded, dostlara 30 geçici can |
 | **Omega / Yakut** (Topaz) | Necrotic | Kaotik Tarafsız · CON+CHA/WIS | 6 · 16 · 135 · DC 15 CON, 7d8 + 1 tur iyileşme yok | 17 · 19 · 265 · DC 20 CON, 11d8 + iyileşme yok | 26 · 23 · 515 · DC 24 CON, 17d10 + iyileşme yok + Maks. HP düşüşü |
 | **Delta / Zümrüt** (Emerald) | Psychic | Yasal Tarafsız · INT+WIS | 6 · 17 · 140 · DC 15 INT, 7d8 + sonraki zarlara −1d4 | 18 · 20 · 285 · DC 20 INT, 11d8 + −1d6 | 27 · 23 · 545 · DC 24 INT, 18d10 + Stunned + dirençler 1 tur düşer |
 | **Alfa / Safir** (Sapphire) | Thunder | Yasal Tarafsız · STR+CON | 7 · 17 · 155 · DC 16 CON, 8d8 + 10 ft itme + Prone | 19 · 20 · 310 · DC 21 CON, 12d8 + 15 ft itme + Prone | 28 · 24 · 585 · DC 25 CON, 19d10 + 30 ft itme + Prone + Konsantrasyon kırar |
-| **Gamma / Gümüş** (Amethyst) | Force | Gerçek Tarafsız · WIS+INT | 8 · 18 · 175 · DC 16 STR, 8d8 + 10 ft çekme | 20 · 21 · 340 · DC 22 STR, 12d8 + 15 ft çekme + Hız 0 | 30 · 25 · 650 · DC 26 STR, 20d10 + 30 ft çekme, uçuş iptal, Hız 0 |
+| **Gamma / Ametist** (Amethyst) | Force | Gerçek Tarafsız · WIS+INT | 8 · 18 · 175 · DC 16 STR, 8d8 + 10 ft çekme | 20 · 21 · 340 · DC 22 STR, 12d8 + 15 ft çekme + Hız 0 | 30 · 25 · 650 · DC 26 STR, 20d10 + 30 ft çekme, uçuş iptal, Hız 0 |
 
 Not: PDF'te Genç CR 15 (Sigma) vardı, 16–20 aralığına çekildi. Yavru satırı PDF'te yoktu, değerler benim önerim.
 

@@ -850,12 +850,12 @@
    512,
    402
   ],
-  "zemin": "#42454c",
+  "zemin": "#4a4a4a",
   "koseler": [
-   "#42454c",
-   "#42464d",
-   "#42454c",
-   "#42454c"
+   "#4a4a4a",
+   "#4a4a4a",
+   "#4a4a4a",
+   "#4a4a4a"
   ],
   "gurultu": 1,
   "esik": [
@@ -876,22 +876,22 @@
   ],
   "cikti": [
    512,
-   394
+   396
   ],
-  "zemin": "#45464a",
+  "zemin": "#4a4b4f",
   "koseler": [
-   "#45464a",
-   "#45464a",
-   "#45464a",
-   "#45464a"
+   "#4a4b4f",
+   "#4a4b50",
+   "#494a4e",
+   "#494a4e"
   ],
   "gurultu": 1,
   "esik": [
    10,
    45
   ],
-  "icBosluk": 1,
-  "silinenParca": 0,
+  "icBosluk": 0,
+  "silinenParca": 2,
   "kalanParca": 0,
   "kenarSizinti": 0
  },
@@ -903,24 +903,26 @@
    2048
   ],
   "cikti": [
-   488,
+   492,
    512
   ],
-  "zemin": "#43454c",
+  "zemin": "#494949",
   "koseler": [
-   "#44464c",
-   "#44464c",
-   "#41444b",
-   "#41444b"
+   "#494949",
+   "#4a4a4a",
+   "#484848",
+   "#484848"
   ],
-  "gurultu": 2,
+  "gurultu": 1,
   "esik": [
    10,
    45
   ],
-  "icBosluk": 7,
-  "silinenParca": 6,
+  "icBosluk": 4,
+  "silinenParca": 0,
   "kalanParca": 0,
+  "efektSilinen": 3899,
+  "kopukSilinen": 3,
   "kenarSizinti": 0
  },
  {
@@ -932,14 +934,14 @@
   ],
   "cikti": [
    512,
-   440
+   474
   ],
-  "zemin": "#545354",
+  "zemin": "#505050",
   "koseler": [
-   "#565555",
-   "#565455",
-   "#525252",
-   "#525252"
+   "#505050",
+   "#505050",
+   "#505050",
+   "#505050"
   ],
   "gurultu": 1,
   "esik": [
@@ -947,8 +949,8 @@
    45
   ],
   "icBosluk": 0,
-  "silinenParca": 22,
-  "kalanParca": 1,
+  "silinenParca": 1,
+  "kalanParca": 0,
   "kenarSizinti": 0
  },
  {
@@ -960,7 +962,35 @@
   ],
   "cikti": [
    512,
-   469
+   470
+  ],
+  "zemin": "#4e4d4e",
+  "koseler": [
+   "#4e4e4e",
+   "#4e4e4e",
+   "#4d4c4d",
+   "#4d4d4d"
+  ],
+  "gurultu": 1,
+  "esik": [
+   10,
+   45
+  ],
+  "icBosluk": 0,
+  "silinenParca": 0,
+  "kalanParca": 0,
+  "kenarSizinti": 0
+ },
+ {
+  "id": "omegadrake",
+  "file": "dragon-omega-adult.jpg",
+  "ham": [
+   2048,
+   2048
+  ],
+  "cikti": [
+   512,
+   468
   ],
   "zemin": "#4e4e4e",
   "koseler": [
@@ -974,37 +1004,10 @@
    10,
    45
   ],
-  "icBosluk": 0,
-  "silinenParca": 33,
+  "icBosluk": 2,
+  "silinenParca": 57,
   "kalanParca": 0,
-  "kenarSizinti": 0
- },
- {
-  "id": "omegadrake",
-  "file": "dragon-omega-adult.jpg",
-  "ham": [
-   2048,
-   2048
-  ],
-  "cikti": [
-   512,
-   475
-  ],
-  "zemin": "#515051",
-  "koseler": [
-   "#505050",
-   "#525053",
-   "#505050",
-   "#505050"
-  ],
-  "gurultu": 2,
-  "esik": [
-   10,
-   45
-  ],
-  "icBosluk": 0,
-  "silinenParca": 23,
-  "kalanParca": 0,
+  "efektSilinen": 39041,
   "kenarSizinti": 0
  },
  {
@@ -1016,23 +1019,23 @@
   ],
   "cikti": [
    512,
-   505
+   506
   ],
-  "zemin": "#525151",
+  "zemin": "#505050",
   "koseler": [
-   "#525051",
    "#505050",
-   "#525252",
-   "#525252"
+   "#505050",
+   "#4f4f4f",
+   "#4f4f4f"
   ],
   "gurultu": 2,
   "esik": [
    10,
    45
   ],
-  "icBosluk": 2,
-  "silinenParca": 10,
-  "kalanParca": 3,
+  "icBosluk": 1,
+  "silinenParca": 0,
+  "kalanParca": 0,
   "kenarSizinti": 0
  },
  {
@@ -1044,23 +1047,23 @@
   ],
   "cikti": [
    512,
-   498
+   495
   ],
-  "zemin": "#4d4d4d",
+  "zemin": "#4e4e4e",
   "koseler": [
-   "#4e4e4e",
-   "#4e4d4d",
-   "#4c4c4c",
-   "#4c4c4c"
+   "#4f4f4f",
+   "#4f4e4e",
+   "#4e4d4c",
+   "#4d4d4d"
   ],
-  "gurultu": 1,
+  "gurultu": 2,
   "esik": [
    10,
    45
   ],
-  "icBosluk": 3,
-  "silinenParca": 20,
-  "kalanParca": 2,
+  "icBosluk": 2,
+  "silinenParca": 16,
+  "kalanParca": 0,
   "kenarSizinti": 0
  },
  {
@@ -1072,7 +1075,36 @@
   ],
   "cikti": [
    512,
-   510
+   504
+  ],
+  "zemin": "#505050",
+  "koseler": [
+   "#505050",
+   "#515151",
+   "#505050",
+   "#505050"
+  ],
+  "gurultu": 1,
+  "esik": [
+   10,
+   45
+  ],
+  "icBosluk": 0,
+  "silinenParca": 32,
+  "kalanParca": 0,
+  "efektSilinen": 2655,
+  "kenarSizinti": 0
+ },
+ {
+  "id": "sigmlet",
+  "file": "dragon-sigma-yavru.jpg",
+  "ham": [
+   2048,
+   2048
+  ],
+  "cikti": [
+   512,
+   486
   ],
   "zemin": "#505050",
   "koseler": [
@@ -1087,36 +1119,8 @@
    45
   ],
   "icBosluk": 0,
-  "silinenParca": 3,
-  "kalanParca": 5,
-  "kenarSizinti": 0
- },
- {
-  "id": "sigmlet",
-  "file": "dragon-sigma-yavru.jpg",
-  "ham": [
-   2048,
-   2048
-  ],
-  "cikti": [
-   512,
-   453
-  ],
-  "zemin": "#505050",
-  "koseler": [
-   "#505050",
-   "#505050",
-   "#505050",
-   "#505050"
-  ],
-  "gurultu": 2,
-  "esik": [
-   10,
-   45
-  ],
-  "icBosluk": 0,
-  "silinenParca": 113,
-  "kalanParca": 6,
+  "silinenParca": 0,
+  "kalanParca": 0,
   "kenarSizinti": 0
  },
  {
@@ -1130,20 +1134,20 @@
    512,
    473
   ],
-  "zemin": "#4d4d4d",
+  "zemin": "#505050",
   "koseler": [
-   "#4e4e4e",
-   "#4e4e4e",
-   "#4c4c4c",
-   "#4c4c4c"
+   "#505050",
+   "#505050",
+   "#505050",
+   "#505050"
   ],
   "gurultu": 1,
   "esik": [
    10,
    45
   ],
-  "icBosluk": 0,
-  "silinenParca": 10,
+  "icBosluk": 1,
+  "silinenParca": 0,
   "kalanParca": 0,
   "kenarSizinti": 0
  },
@@ -1151,28 +1155,30 @@
   "id": "sigmadrake",
   "file": "dragon-sigma-adult.jpg",
   "ham": [
-   2528,
-   1696
+   2048,
+   2048
   ],
   "cikti": [
    512,
-   341
+   496
   ],
-  "zemin": "#4c4c4b",
+  "zemin": "#4f4f4f",
   "koseler": [
-   "#4d4c4a",
-   "#4e4c4c",
-   "#4a4a4a",
-   "#4c4c4c"
+   "#4f4f4f",
+   "#4f4f4f",
+   "#4e4e4e",
+   "#4e4e4e"
   ],
-  "gurultu": 2,
+  "gurultu": 1,
   "esik": [
    10,
    45
   ],
-  "icBosluk": 0,
-  "silinenParca": 13,
+  "icBosluk": 1,
+  "silinenParca": 0,
   "kalanParca": 0,
+  "efektSilinen": 2951,
+  "kopukSilinen": 1,
   "kenarSizinti": 0
  },
  {
@@ -1184,23 +1190,23 @@
   ],
   "cikti": [
    512,
-   458
+   511
   ],
-  "zemin": "#4f4e4f",
+  "zemin": "#444343",
   "koseler": [
-   "#4f4f4f",
-   "#4e4e4e",
-   "#504e4f",
-   "#4f4e4f"
+   "#3e3d3c",
+   "#3c3b3c",
+   "#4a4a4a",
+   "#4a4a4a"
   ],
-  "gurultu": 2,
+  "gurultu": 3,
   "esik": [
-   10,
-   45
+   11,
+   46
   ],
   "icBosluk": 0,
-  "silinenParca": 27,
-  "kalanParca": 12,
+  "silinenParca": 2,
+  "kalanParca": 0,
   "kenarSizinti": 0
  },
  {
@@ -1212,23 +1218,23 @@
   ],
   "cikti": [
    512,
-   483
+   481
   ],
-  "zemin": "#525152",
+  "zemin": "#4e4d4e",
   "koseler": [
-   "#525152",
-   "#525252",
-   "#525152",
-   "#515151"
+   "#4f4d4e",
+   "#4e4c4e",
+   "#4e4e4e",
+   "#4e4e4e"
   ],
   "gurultu": 2,
   "esik": [
    10,
    45
   ],
-  "icBosluk": 1,
-  "silinenParca": 16,
-  "kalanParca": 8,
+  "icBosluk": 0,
+  "silinenParca": 1,
+  "kalanParca": 0,
   "kenarSizinti": 0
  },
  {
@@ -1240,23 +1246,23 @@
   ],
   "cikti": [
    512,
-   481
+   482
   ],
-  "zemin": "#515151",
+  "zemin": "#4f4f4f",
   "koseler": [
-   "#515151",
-   "#505050",
-   "#515051",
-   "#525252"
+   "#4f4f4f",
+   "#504f4f",
+   "#4e4e4e",
+   "#4f4f4f"
   ],
-  "gurultu": 2,
+  "gurultu": 1,
   "esik": [
    10,
    45
   ],
-  "icBosluk": 1,
-  "silinenParca": 20,
-  "kalanParca": 10,
+  "icBosluk": 0,
+  "silinenParca": 6,
+  "kalanParca": 0,
   "kenarSizinti": 0
  },
  {
@@ -1537,6 +1543,203 @@
   "icBosluk": 10,
   "silinenParca": 4,
   "kalanParca": 4,
+  "kenarSizinti": 0
+ },
+ {
+  "id": "alphawyrm",
+  "file": "dragon-alpha-ancient-a.jpg",
+  "ham": [
+   2048,
+   2048
+  ],
+  "cikti": [
+   506,
+   512
+  ],
+  "zemin": "#4d4d4d",
+  "koseler": [
+   "#4c4c4c",
+   "#4c4c4c",
+   "#4e4e4e",
+   "#4d4d4e"
+  ],
+  "gurultu": 2,
+  "esik": [
+   10,
+   45
+  ],
+  "icBosluk": 3,
+  "silinenParca": 3,
+  "kalanParca": 0,
+  "kenarSizinti": 0
+ },
+ {
+  "id": "omegawyrm",
+  "file": "dragon-omega-ancient.jpg",
+  "ham": [
+   2048,
+   2048
+  ],
+  "cikti": [
+   512,
+   476
+  ],
+  "zemin": "#4f4c4f",
+  "koseler": [
+   "#4f4d50",
+   "#4e4c4f",
+   "#4f4c4e",
+   "#4e4c4f"
+  ],
+  "gurultu": 2,
+  "esik": [
+   10,
+   45
+  ],
+  "icBosluk": 0,
+  "silinenParca": 1,
+  "kalanParca": 0,
+  "kenarSizinti": 0
+ },
+ {
+  "id": "deltawyrm",
+  "file": "dragon-delta-ancient.jpg",
+  "ham": [
+   2048,
+   2048
+  ],
+  "cikti": [
+   511,
+   512
+  ],
+  "zemin": "#4a4a4a",
+  "koseler": [
+   "#4a4a4a",
+   "#4a4a4a",
+   "#4a4a4a",
+   "#4a4a4a"
+  ],
+  "gurultu": 1,
+  "esik": [
+   10,
+   45
+  ],
+  "icBosluk": 2,
+  "silinenParca": 13,
+  "kalanParca": 0,
+  "efektSilinen": 1958,
+  "kenarSizinti": 0
+ },
+ {
+  "id": "sigmawyrm",
+  "file": "dragon-sigma-ancient.jpg",
+  "ham": [
+   2048,
+   2048
+  ],
+  "cikti": [
+   512,
+   497
+  ],
+  "zemin": "#505050",
+  "koseler": [
+   "#505050",
+   "#505050",
+   "#505050",
+   "#505050"
+  ],
+  "gurultu": 1,
+  "esik": [
+   10,
+   45
+  ],
+  "icBosluk": 1,
+  "silinenParca": 5,
+  "kalanParca": 0,
+  "kenarSizinti": 0
+ },
+ {
+  "id": "gammawyrm",
+  "file": "dragon-gamma-ancient.jpg",
+  "ham": [
+   2048,
+   2048
+  ],
+  "cikti": [
+   512,
+   482
+  ],
+  "zemin": "#505050",
+  "koseler": [
+   "#505050",
+   "#505050",
+   "#505050",
+   "#505050"
+  ],
+  "gurultu": 1,
+  "esik": [
+   10,
+   45
+  ],
+  "icBosluk": 0,
+  "silinenParca": 4,
+  "kalanParca": 0,
+  "kenarSizinti": 0
+ },
+ {
+  "id": "alphadrake-b",
+  "file": "dragon-alpha-adult-b.jpg",
+  "ham": [
+   2912,
+   1440
+  ],
+  "cikti": [
+   512,
+   256
+  ],
+  "zemin": "#45474b",
+  "koseler": [
+   "#46484c",
+   "#46484c",
+   "#45464a",
+   "#44474b"
+  ],
+  "gurultu": 2,
+  "esik": [
+   10,
+   45
+  ],
+  "icBosluk": 0,
+  "silinenParca": 3,
+  "kalanParca": 0,
+  "kenarSizinti": 0
+ },
+ {
+  "id": "alphawyrm-b",
+  "file": "dragon-alpha-ancient-b.jpg",
+  "ham": [
+   2912,
+   1440
+  ],
+  "cikti": [
+   512,
+   248
+  ],
+  "zemin": "#494949",
+  "koseler": [
+   "#4a4a4a",
+   "#4a4a4a",
+   "#484848",
+   "#484848"
+  ],
+  "gurultu": 1,
+  "esik": [
+   10,
+   45
+  ],
+  "icBosluk": 0,
+  "silinenParca": 0,
+  "kalanParca": 0,
   "kenarSizinti": 0
  }
 ]

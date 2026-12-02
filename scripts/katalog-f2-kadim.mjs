@@ -63,7 +63,7 @@ const HATLAR = {
     pasif: { tr: 'Taşıyıcının INT puanı 20 olunca: 60 ft içindeki görünmezleri ve illüzyonları açığa çıkarır, saldırılarına 1d8 psişik hasar ekler.', en: 'When the carrier\'s Intelligence is 20: reveals invisible creatures and illusions within 60 feet, and its attacks deal an extra 1d8 Psychic damage.' },
   },
   sigma: {
-    ad: { tr: 'Sigma', en: 'Sigma' }, renk: { tr: 'altın', en: 'gold' }, hasar: 'radiant', tip: { tr: 'gök ejderi', en: 'sky dragon' },
+    ad: { tr: 'Sigma', en: 'Sigma' }, renk: { tr: 'kristal', en: 'crystal' }, hasar: 'radiant', tip: { tr: 'gök ejderi', en: 'sky dragon' },
     hizalanma: 'Chaotic Neutral', eksen: { tr: 'Kaotik Tarafsız', en: 'Chaotic Neutral' }, baskin: ['cha', 'dex'],
     kimlik: ['sigmlet', 'sigmyr', 'sigmadrake'],
     hiz: { yurume: [30, 40, 40], ucus: [60, 80, 80] },
@@ -77,7 +77,7 @@ const HATLAR = {
     pasif: { tr: 'Taşıyıcının CHA puanı 20 olunca: 60 ft içindeki dostlar Blinded ve Charmed durumlarına bağışık olur.', en: 'When the carrier\'s Charisma is 20: allies within 60 feet are immune to the Blinded and Charmed conditions.' },
   },
   gamma: {
-    ad: { tr: 'Gamma', en: 'Gamma' }, renk: { tr: 'gümüş', en: 'silver' }, hasar: 'force', tip: { tr: 'gök ejderi', en: 'sky dragon' },
+    ad: { tr: 'Gamma', en: 'Gamma' }, renk: { tr: 'ametist', en: 'amethyst' }, hasar: 'force', tip: { tr: 'gök ejderi', en: 'sky dragon' },
     hizalanma: 'True Neutral', eksen: { tr: 'Gerçek Tarafsız', en: 'True Neutral' }, baskin: ['wis', 'int'],
     kimlik: ['gamlet', 'gammyr', 'gammadrake'],
     hiz: { yurume: [30, 40, 40], ucus: [60, 80, 80] },
