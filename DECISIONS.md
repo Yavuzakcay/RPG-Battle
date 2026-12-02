@@ -2,6 +2,13 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## KUCUK-ARTIKLAR-2 B3: EFEKT-IKI-SAYFA kontak sayfası (2026-12-03)
+
+- Kontak sayfası `node scripts/efekt-kontak.mjs <çıktı.jpg> <kaynak,...>` (şeritler `data/efekt-e2.json` `kaynak` alanından, koyu #1c1f26 ve sıcak gri #8a8170 zeminde, kaydın karışımıyla); çıktı `harita/belgeler/efekt-iki-sayfa/kontrol.jpg` (8 rozet + 6 imza efekti).
+- hedef-kutsama 2. kare (ışınlar): bozuk değil; kare kenarlarında alfa 0, kutu izi yok.
+- rozet-hipnoz: `donme` türü döngü için yazılmıştı (alfa hep 1), tek seferlik rozette son kare tam parlak kalıp aniden kayboluyordu. Düzeltme: `scripts/efekt-canlandir.mjs` `donme`'ye isteğe bağlı `sol: [p0, kSon]`, `data/efekt-kesim.json` hipnozda `sol: [0.6, 0.3]` (4. kare ×0,74, 5. kare ×0,30). Ham sayfa yeniden kesilmedi (tek sayfa kesimi `efekt-e2.json` kaydını bütünüyle yeniden yazıyor): mevcut şeridin 4.–5. karesinin alfası aynı zarfla çarpıldı, aynı WebP ayarı (q 86, alfa 90). Sonraki tam kesim aynı sonucu verir.
+- rozet-korluk: normal karışımlı koyu-mavi duman açık zeminde soluk ama okunur, son karede taşlaşma gibi tam solmuyor; bozuk sayılmadı, dokunulmadı (karar bekliyor: daha koyu/daha çok solma istenirse `kazanc` ve `kayma` zarfı).
+
 ## KUCUK-ARTIKLAR-2 B2 SAKATLIK-SIMGE: kalıcı sakatlık simgeleri ve üç görünüm hatası (2026-12-03; yalnız görünüm, kural/kayıt sürümü değişmedi)
 
 - **Kesim:** `assets-ham/esya/glif-sakatlik.jpg` (4×3, 11 madalyon) glif hattından (`npm run glif`; `data/glif-esleme.json` üçüncü sayfa,

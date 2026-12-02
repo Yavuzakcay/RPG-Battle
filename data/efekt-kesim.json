@@ -152,7 +152,7 @@
       "sabit": { "rozet-buyulenme": 1, "rozet-hipnoz": 2, "rozet-uyku": 2, "rozet-tutma": 2, "rozet-gorunmezlik": 1, "rozet-korluk": 2, "rozet-sersem": 1, "rozet-taslasma": 2 },
       "canlandirma": {
         "rozet-buyulenme": {"tur": "halka", "kare": 5, "olcek": [0.75, 1.12]},
-        "rozet-hipnoz": {"tur": "donme", "kare": 5, "olcek": [0.95, 1.05], "genlik": 0, "salinim": 0, "aci": -120},
+        "rozet-hipnoz": {"tur": "donme", "kare": 5, "olcek": [0.95, 1.05], "genlik": 0, "salinim": 0, "aci": -120, "sol": [0.6, 0.3]},
         "rozet-uyku": {"tur": "kayma", "kare": 5, "dy": -0.1, "olcek": [0.95, 1.05]},
         "rozet-tutma": {"tur": "nabiz", "kare": 5, "olcek": [0.85, 1.06]},
         "rozet-gorunmezlik": {"tur": "yayil", "kare": 5, "olcek": [0.8, 1.15]},

@@ -90,7 +90,9 @@ export function frameParams(spec, i) {
       const ph = (i / n) * Math.PI * 2;
       // `aci` (derece, isteğe bağlı): kare i'de i/n × aci dönüş (son kare ilk kareye aci/n adımıyla bağlanır).
       const rot = spec.aci ? ((spec.aci * Math.PI) / 180) * (i / n) : 0;
-      return { sc: s0 + (s1 - s0) * (0.5 + 0.5 * Math.sin(ph)), dx: 0, dy: 0, k: 1, ph, rot };
+      // `sol` [p0, kSon] (isteğe bağlı, tek seferlik rozet): p0'dan sonra alfa 1 → kSon (döngüde verilmez: son kare ilk kareye bağlanır).
+      const k = spec.sol ? (p <= spec.sol[0] ? 1 : lerp(1, spec.sol[1], (p - spec.sol[0]) / (1 - spec.sol[0]))) : 1;
+      return { sc: s0 + (s1 - s0) * (0.5 + 0.5 * Math.sin(ph)), dx: 0, dy: 0, k, ph, rot };
     }
     default: return { sc: 1, dx: 0, dy: 0, k: 1 };
   }
