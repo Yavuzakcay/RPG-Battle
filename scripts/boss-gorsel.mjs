@@ -50,8 +50,8 @@ const MUCEVHER = {
   sigma: ['sigmlet', 'sigmyr', 'sigmadrake'], gamma: ['gamlet', 'gammyr', 'gammadrake'],
 };
 const EVRE = ['yavru', 'genc', 'adult'];
-// EJDERHA-ICE-AKTAR: beş kadim taş ejderhası (`--grup kadimEjderha`) ve Alfa'nın ikinci sürümleri. Kesilir, oyuna bağlanmaz (güçleri
-// kullanıcı kararı bekliyor): `boss-gorsel.json` `kadimEjderha` bölümünde `bagli: false`. Alfa'da `-a` (kare) bağlı sürüm; `-b`
+// EJDERHA-ICE-AKTAR: beş kadim taş ejderhası (`--grup kadimEjderha`) ve Alfa'nın ikinci sürümleri. Kesilir; MONSTER-BOSS-DENGE'den beri beş kadim ejderha oyuna bağlı (Kadim evre; `bagli: true`), önce bağlanmıyordu (güçleri
+// kullanıcı kararı bekliyor): `boss-gorsel.json` `kadimEjderha` bölümünde `bagli`; -b sürümleri `bagli: false`. Alfa'da `-a` (kare) bağlı sürüm; `-b`
 // (geniş) `<kimlik>-b` adıyla kesilir, bağlanmaz.
 const KADIM_EJDERHA = { alphawyrm: 'dragon-alpha-ancient-a', omegawyrm: 'dragon-omega-ancient', deltawyrm: 'dragon-delta-ancient',
   sigmawyrm: 'dragon-sigma-ancient', gammawyrm: 'dragon-gamma-ancient', 'alphadrake-b': 'dragon-alpha-adult-b', 'alphawyrm-b': 'dragon-alpha-ancient-b' };
@@ -177,8 +177,8 @@ if (!DRY) {
     }
     if (KADIM_EJDERHA_IDS.includes(r.id)) {
       const hat = KADIM_EJDERHA[r.id].split('-')[1];
-      kadimEjderha[r.id] = r.yok ? { dosya: null, hat, kaynak: KADIM_EJDERHA[r.id], bagli: false }
-        : { dosya: `boss/${r.id}.webp`, hat, evre: 4, kaynak: r.file, bagli: false, boyut: r.cikti, hamBoyut: r.ham, zemin: r.zemin };
+      kadimEjderha[r.id] = r.yok ? { dosya: null, hat, kaynak: KADIM_EJDERHA[r.id], bagli: !r.id.endsWith('-b') }
+        : { dosya: `boss/${r.id}.webp`, hat, evre: 4, kaynak: r.file, bagli: !r.id.endsWith('-b'), boyut: r.cikti, hamBoyut: r.ham, zemin: r.zemin };
       continue;
     }
     if (MUHUR_IDS.includes(r.id)) {
@@ -194,7 +194,7 @@ if (!DRY) {
   }
   const order = (o, list) => Object.fromEntries(list.filter((id) => o[id]).map((id) => [id, o[id]]));
   const out = {
-    _not: 'BOSS-GORSEL-1: Mühür Ruhu yaratık görselleri; scripts/boss-gorsel.mjs üretir (kaynak depo dışı assets-ham/boss/; ejderhalar assets-ham/dragon/), elle düzenlenmez. `dosya` public/ altındaki yol; görsel yoksa null (jeton yedek görünüme düşer). `olcek`: jeton görsel boyutu boss yüksekliğine göre (Sv.1 0.25, Sv.2 0.6, Sv.3 1); görsele gömülmez. `mucevher` (GORSEL-MUCEVHER-EJDERHA): 15 mücevher ejderhası (`hat`, `evre` 1 Yavru / 2 Genç / 3 Yetişkin, `kaynak` ham dosya); ölçek yok, jeton boyutu boyut sınıfından; scripts/katalog-f2-kadim.mjs `avatar` olarak bağlar. `kadim` (KATALOG-DEX-DENGE-HAZIRLIK): kadim yaratıklar, aynı biçim; `ortak` = görseli paylaşılan kaydın kimliği (ayrı dosya yok); `esya` (IKON-KUCUK-TUR) = jetonu eşya ikonu olan kayıt (Ember Egg → Kor Yumurtası); `ayna`: kaynak yatay aynalandı (yan tabloda `yon: sol`). `ana` (BOSS-IMZA-GORSEL): üç ana boss (hex = Hex, Princeps Tenebrarum; tarvok = Dağezen Tarvok; mora = Al-İha Mora; adlar i18n `dex.pro.anaBoss`), `icBosluk` iç boşluk kipi (yok: yalnız kenardan; saf: kapalı alanda yalnız saf #FF00FF). `kadimEjderha` (EJDERHA-ICE-AKTAR): beş kadim taş ejderhası (`evre` 4) ve Alfa `-b` (geniş) sürümleri; kesildi, oyuna bağlı değil (`bagli: false`; güçleri kullanıcı kararı bekliyor). Ejderha hamları assets-ham/dragon/. Kontrol: harita/belgeler/BOSS-GORSEL-KONTROL.md.',
+    _not: 'BOSS-GORSEL-1: Mühür Ruhu yaratık görselleri; scripts/boss-gorsel.mjs üretir (kaynak depo dışı assets-ham/boss/; ejderhalar assets-ham/dragon/), elle düzenlenmez. `dosya` public/ altındaki yol; görsel yoksa null (jeton yedek görünüme düşer). `olcek`: jeton görsel boyutu boss yüksekliğine göre (Sv.1 0.25, Sv.2 0.6, Sv.3 1); görsele gömülmez. `mucevher` (GORSEL-MUCEVHER-EJDERHA): 15 mücevher ejderhası (`hat`, `evre` 1 Yavru / 2 Genç / 3 Yetişkin, `kaynak` ham dosya); ölçek yok, jeton boyutu boyut sınıfından; scripts/katalog-f2-kadim.mjs `avatar` olarak bağlar. `kadim` (KATALOG-DEX-DENGE-HAZIRLIK): kadim yaratıklar, aynı biçim; `ortak` = görseli paylaşılan kaydın kimliği (ayrı dosya yok); `esya` (IKON-KUCUK-TUR) = jetonu eşya ikonu olan kayıt (Ember Egg → Kor Yumurtası); `ayna`: kaynak yatay aynalandı (yan tabloda `yon: sol`). `ana` (BOSS-IMZA-GORSEL): üç ana boss (hex = Hex, Princeps Tenebrarum; tarvok = Dağezen Tarvok; mora = Al-İha Mora; adlar i18n `dex.pro.anaBoss`), `icBosluk` iç boşluk kipi (yok: yalnız kenardan; saf: kapalı alanda yalnız saf #FF00FF). `kadimEjderha` (EJDERHA-ICE-AKTAR): beş kadim taş ejderhası (`evre` 4) ve Alfa `-b` (geniş) sürümleri; kesildi; beş kadim ejderha MONSTER-BOSS-DENGE'den beri Kadim evre olarak bağlı (`bagli: true`), `-b` sürümleri bağlı değil. Ejderha hamları assets-ham/dragon/. Kontrol: harita/belgeler/BOSS-GORSEL-KONTROL.md.',
     olcek: OLCEK,
     gorseller: order(gorseller, [...MUHUR_IDS, ...Object.keys(gorseller).filter((id) => !MUHUR_IDS.includes(id))]),
     mucevher: order(mucevher, MUCEVHER_IDS),

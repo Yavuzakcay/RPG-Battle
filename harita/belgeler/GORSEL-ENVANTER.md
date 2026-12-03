@@ -10,7 +10,7 @@
 |---|---|---|---|---|---|
 | Büyü | 339 | 190 | 40 | 109 | efekt 228, ikon 2, yedek 109 |
 | Eşya | 819 | 819 | 0 | 0 | ikon 819 |
-| Canavar | 385 | 385 | 0 | 0 | jeton 385 |
+| Canavar | 390 | 390 | 0 | 0 | jeton 390 |
 | Tür | 10 | 10 | 0 | 0 | jeton 10 |
 | Alt soy | 41 | 34 | 7 | 0 | jeton 41 |
 | Sınıf | 12 | 12 | 0 | 0 | jeton 12 |
@@ -24,9 +24,9 @@
 | Harita nesnesi | 34 | 34 | 0 | 0 | efekt 34 |
 | Büyü alanı (savaşta) | 36 | 36 | 0 | 0 | efekt 36 |
 | Zar teması | 80 | 80 | 0 | 0 | ikon 80 |
-| **Toplam** | **1967** | **1744** | **47** | **176** | |
+| **Toplam** | **1972** | **1749** | **47** | **176** | |
 
-Dungeondex denetimi: Dungeondex'in 1802 kaydının hepsi eşlemede, her `ref` çözülüyor (public/ dosyası ya da `yedekler` anahtarı): sorun 0. CSV 149 satır.
+Dungeondex denetimi: Dungeondex'in 1807 kaydının hepsi eşlemede, her `ref` çözülüyor (public/ dosyası ya da `yedekler` anahtarı): sorun 0. CSV 149 satır.
 
 ## Eksik ve düzeltilecek
 
@@ -940,7 +940,7 @@ Tür `src/rules/itemCategory.ts` (`itemKind`: SRD sihirli eşya türü + ad söz
 
 ## (c) Canavarlar (330)
 
-Jeton: `public/monsters/<kimlik>.webp` (256×256; `monsterAvatar`). **385/330 dosyası var, silüet ya da yer tutucu yok** (yer tutucu baş harfli daire yalnız Game Master'ın eklediği özel canavarda). Klasör 352 dosya = 330 ana + 22 `-uyku`; çözülmüş piksel özdeşliğiyle 346 farklı görüntü.
+Jeton: `public/monsters/<kimlik>.webp` (256×256; `monsterAvatar`). **390/330 dosyası var, silüet ya da yer tutucu yok** (yer tutucu baş harfli daire yalnız Game Master'ın eklediği özel canavarda). Klasör 352 dosya = 330 ana + 22 `-uyku`; çözülmüş piksel özdeşliğiyle 346 farklı görüntü.
 
 **Genel (0):** ejderhaların dört yaşı (wyrmling, young, adult, ancient) aynı görüntü, 0 renk: . Uyuyan varyant (`-uyku`, 22): `adult-gold-dragon`, `adult-red-dragon`, `ancient-gold-dragon`, `ancient-red-dragon`, `bandit-captain`, `bandit`, `brown-bear`, `dire-wolf`, `goblin-warrior`, `gold-dragon-wyrmling`, `hell-hound`, `hill-giant`, `hobgoblin-warrior`, `minotaur-of-baphomet`, `ogre`, `owlbear`, `red-dragon-wyrmling`, `troll`, `wolf`, `wyvern`, `young-gold-dragon`, `young-red-dragon`.
 

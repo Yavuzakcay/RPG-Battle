@@ -1173,7 +1173,86 @@
     }
    }
   },
+  "sigmawyrm": {
+   "auralar": [
+    {
+     "id": "attr20-cha",
+     "name": "Attribute 20 Lock (CHA)",
+     "radius": 12,
+     "filter": "allies",
+     "trigger": "passive",
+     "effect": {
+      "kind": "conditionImmune",
+      "conditions": [
+       "Blinded",
+       "Charmed"
+      ]
+     },
+     "cesaret": 0
+    }
+   ],
+   "ozel": {
+    "binekBag": {
+     "name": "Mücevher Binek Bağı",
+     "etki": {
+      "resist": [
+       "radiant"
+      ],
+      "icon": "💎"
+     }
+    }
+   }
+  },
   "deltadrake": {
+   "auralar": [
+    {
+     "id": "attr20-int",
+     "name": "Attribute 20 Lock (INT)",
+     "radius": 12,
+     "filter": "enemies",
+     "trigger": "turnStart",
+     "effect": {
+      "kind": "cleanse",
+      "conditions": [
+       "Invisible"
+      ],
+      "dice": "1d8",
+      "type": "psychic"
+     },
+     "cesaret": 0
+    }
+   ],
+   "ekler": {
+    "Psychic Breath": {
+     "effect": {
+      "name": "Zihin Kırılması",
+      "sure": "rounds:1",
+      "grants": [
+       "Stunned"
+      ],
+      "k109": {
+       "noResist": true
+      }
+     },
+     "tur": "nefes"
+    }
+   },
+   "ozel": {
+    "binekBag": {
+     "name": "Mücevher Binek Bağı",
+     "etki": {
+      "resist": [
+       "psychic"
+      ],
+      "icon": "💎"
+     }
+    }
+   },
+   "pasif": {
+    "hover": true
+   }
+  },
+  "deltawyrm": {
    "auralar": [
     {
      "id": "attr20-int",
@@ -1828,6 +1907,29 @@
     }
    }
   },
+  "omegawyrm": {
+   "ekler": {
+    "Necrotic Breath": {
+     "effect": {
+      "name": "İyileşme yok",
+      "sure": "rounds:1",
+      "noHeal": true
+     },
+     "tur": "nefes"
+    }
+   },
+   "ozel": {
+    "binekBag": {
+     "name": "Mücevher Binek Bağı",
+     "etki": {
+      "resist": [
+       "necrotic"
+      ],
+      "icon": "💎"
+     }
+    }
+   }
+  },
   "deltlet": {
    "ekler": {
     "Psychic Breath": {
@@ -1941,6 +2043,29 @@
     }
    }
   },
+  "alphawyrm": {
+   "ekler": {
+    "Thunder Breath": {
+     "push": {
+      "mode": "push",
+      "ft": 30
+     },
+     "dropConc": true,
+     "tur": "nefes"
+    }
+   },
+   "ozel": {
+    "binekBag": {
+     "name": "Mücevher Binek Bağı",
+     "etki": {
+      "resist": [
+       "thunder"
+      ],
+      "icon": "💎"
+     }
+    }
+   }
+  },
   "gamlet": {
    "ekler": {
     "Force Breath": {
@@ -1981,6 +2106,36 @@
    }
   },
   "gammadrake": {
+   "ekler": {
+    "Force Breath": {
+     "push": {
+      "mode": "pull",
+      "ft": 30
+     },
+     "effect": {
+      "name": "Yerçekimi",
+      "sure": "sourceTurnStart",
+      "speedZero": true,
+      "grants": [
+       "Prone"
+      ]
+     },
+     "tur": "nefes"
+    }
+   },
+   "ozel": {
+    "binekBag": {
+     "name": "Mücevher Binek Bağı",
+     "etki": {
+      "resist": [
+       "force"
+      ],
+      "icon": "💎"
+     }
+    }
+   }
+  },
+  "gammawyrm": {
    "ekler": {
     "Force Breath": {
      "push": {

@@ -8,6 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { egri, zarHedef } from './lib/boss-egri.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const P = (p) => path.join(ROOT, p);
@@ -22,7 +23,7 @@ const HATLAR = {
   alpha: {
     ad: { tr: 'Alfa', en: 'Alpha' }, renk: { tr: 'mavi', en: 'blue' }, hasar: 'thunder', tip: { tr: 'deniz ejderi', en: 'sea dragon' },
     hizalanma: 'Lawful Neutral', eksen: { tr: 'Yasal Tarafsız', en: 'Lawful Neutral' }, baskin: ['str', 'con'],
-    kimlik: ['alphlet', 'alphyr', 'alphadrake'],
+    kimlik: ['alphlet', 'alphyr', 'alphadrake', 'alphawyrm'],
     hiz: { yurume: [20, 30, 30], yuzme: [60, 80, 90] }, kanatsiz: true, amfibi: true,
     evre: [{ cr: '7', ac: 17, hp: 155, dc: 16, yet: 'con', zar: '8d8' }, { cr: '19', ac: 20, hp: 310, dc: 21, yet: 'con', zar: '12d8' }, { cr: '28', ac: 24, hp: 585, dc: 25, yet: 'con', zar: '19d10' }],
     ek: [{ tr: ', 10 ft itilir ve Prone olur', en: 'is pushed 10 feet and has the Prone condition' },
@@ -37,7 +38,7 @@ const HATLAR = {
   omega: {
     ad: { tr: 'Omega', en: 'Omega' }, renk: { tr: 'kırmızı', en: 'red' }, hasar: 'necrotic', tip: { tr: 'kara ejderi', en: 'land dragon' },
     hizalanma: 'Chaotic Neutral', eksen: { tr: 'Kaotik Tarafsız', en: 'Chaotic Neutral' }, baskin: ['con', 'cha'],
-    kimlik: ['omeglet', 'omegyr', 'omegadrake'],
+    kimlik: ['omeglet', 'omegyr', 'omegadrake', 'omegawyrm'],
     hiz: { yurume: [40, 40, 50], tirmanma: [30, 40, 40] }, kanatsiz: true,
     evre: [{ cr: '6', ac: 16, hp: 135, dc: 15, yet: 'con', zar: '7d8' }, { cr: '17', ac: 19, hp: 265, dc: 20, yet: 'con', zar: '11d8' }, { cr: '26', ac: 23, hp: 515, dc: 24, yet: 'con', zar: '17d10' }],
     ek: [{ tr: ' ve 1 tur iyileşemez', en: 'can\'t regain Hit Points for 1 round' },
@@ -51,7 +52,7 @@ const HATLAR = {
   delta: {
     ad: { tr: 'Delta', en: 'Delta' }, renk: { tr: 'yeşil', en: 'green' }, hasar: 'psychic', tip: { tr: 'Doğu ejderi', en: 'eastern dragon' },
     hizalanma: 'Lawful Neutral', eksen: { tr: 'Yasal Tarafsız', en: 'Lawful Neutral' }, baskin: ['int', 'wis'],
-    kimlik: ['deltlet', 'deltyr', 'deltadrake'],
+    kimlik: ['deltlet', 'deltyr', 'deltadrake', 'deltawyrm'],
     hiz: { yurume: [30, 30, 30], ucus: [60, 80, 100] }, kanatsiz: true, suzulme: true,
     evre: [{ cr: '6', ac: 17, hp: 140, dc: 15, yet: 'int', zar: '7d8' }, { cr: '18', ac: 20, hp: 285, dc: 20, yet: 'int', zar: '11d8' }, { cr: '27', ac: 23, hp: 545, dc: 24, yet: 'int', zar: '18d10' }],
     ek: [{ tr: ' ve sonraki zarlarından 1d4 düşer', en: 'subtracts 1d4 from its next rolls' },
@@ -65,7 +66,7 @@ const HATLAR = {
   sigma: {
     ad: { tr: 'Sigma', en: 'Sigma' }, renk: { tr: 'kristal', en: 'crystal' }, hasar: 'radiant', tip: { tr: 'gök ejderi', en: 'sky dragon' },
     hizalanma: 'Chaotic Neutral', eksen: { tr: 'Kaotik Tarafsız', en: 'Chaotic Neutral' }, baskin: ['cha', 'dex'],
-    kimlik: ['sigmlet', 'sigmyr', 'sigmadrake'],
+    kimlik: ['sigmlet', 'sigmyr', 'sigmadrake', 'sigmawyrm'],
     hiz: { yurume: [30, 40, 40], ucus: [60, 80, 80] },
     evre: [{ cr: '5', ac: 16, hp: 120, dc: 15, yet: 'con', zar: '6d8' }, { cr: '16', ac: 19, hp: 240, dc: 19, yet: 'con', zar: '10d8' }, { cr: '25', ac: 22, hp: 480, dc: 23, yet: 'con', zar: '16d10' }],
     ek: [{ tr: ' ve 1 tur Blinded olur', en: 'has the Blinded condition for 1 round' },
@@ -79,8 +80,9 @@ const HATLAR = {
   gamma: {
     ad: { tr: 'Gamma', en: 'Gamma' }, renk: { tr: 'ametist', en: 'amethyst' }, hasar: 'force', tip: { tr: 'gök ejderi', en: 'sky dragon' },
     hizalanma: 'True Neutral', eksen: { tr: 'Gerçek Tarafsız', en: 'True Neutral' }, baskin: ['wis', 'int'],
-    kimlik: ['gamlet', 'gammyr', 'gammadrake'],
-    hiz: { yurume: [30, 40, 40], ucus: [60, 80, 80] },
+    kimlik: ['gamlet', 'gammyr', 'gammadrake', 'gammawyrm'],
+    // MONSTER-BOSS-DENGE: Gamma bütün evrelerde uçmaz (uçuş hızı kalktı; Sigma uçar).
+    hiz: { yurume: [30, 40, 40] },
     evre: [{ cr: '8', ac: 18, hp: 175, dc: 16, yet: 'str', zar: '8d8' }, { cr: '20', ac: 21, hp: 340, dc: 22, yet: 'str', zar: '12d8' }, { cr: '30', ac: 25, hp: 650, dc: 26, yet: 'str', zar: '20d10' }],
     ek: [{ tr: ' ve 10 ft çekilir', en: 'is pulled 10 feet' },
       { tr: ', 15 ft çekilir ve hızı 0 olur', en: 'is pulled 15 feet and its Speed becomes 0' },
@@ -349,7 +351,7 @@ function oceanNightmare(phase) {
     failText: 'the target has the Blinded and Poisoned conditions' });
   const multi = sea ? 'Multiattack: The Ocean-Nightmare makes three Tentacle attacks; it can replace one with Fling, Storm Lightning, or Abyssal Swallow.'
     : 'Multiattack: The Ocean-Nightmare makes three Tentacle attacks; it can replace one with Fling or Storm Lightning.';
-  const traitNames = ['Amphibious', 'Siege Monster', 'Freedom of Movement', 'Legendary Resistance (3/Day, or 4/Day in Lair)', 'Dread Tide', 'Alpha Resonance', ...(sea ? ['Wounded Dreamer', 'Dreamer Stirs'] : ['Hull Crusher', 'Ship Sinks'])];
+  const traitNames = ['Amphibious', 'Siege Monster', 'Freedom of Movement', 'Legendary Resistance (4/Day, or 5/Day in Lair)', 'Dread Tide', 'Alpha Resonance', ...(sea ? ['Wounded Dreamer', 'Dreamer Stirs'] : ['Hull Crusher', 'Ship Sinks'])];
   return {
     id: sea ? 'ocean-nightmare-open-sea' : 'ocean-nightmare', name: sea ? 'Ocean-Nightmare (Open Sea)' : 'Ocean-Nightmare', size: 'G', ac: 24, hp: sea ? 600 : 700, speed: 30, swim: 100,
     abilities: { str: 32, dex: 12, con: 28, int: 24, wis: 24, cha: 26 }, saves: { str: 20, con: 18, int: 16, wis: 16 }, skills: { perception: 16 },
@@ -382,7 +384,7 @@ function oceanNightmare(phase) {
       ['trait', 'Amphibious', 'Hem havada hem suda soluyabilir.', 'It can breathe air and water.'],
       ['trait', 'Siege Monster', 'Gemilere, nesnelere ve yapılara iki kat hasar verir.', 'It deals double damage to ships, objects, and structures.'],
       ['trait', 'Freedom of Movement', 'Büyüyle yavaşlatılamaz, tutulamaz, bağlanamaz.', 'Magic can\'t slow it, hold it, or bind it.'],
-      ['trait', 'Legendary Resistance (3/Day, or 4/Day in Lair)', 'Başarısız kurtarma zarını başarılı sayar (günde 3, inde 4 kez).', 'If it fails a saving throw, it can choose to succeed instead (3/Day, or 4/Day in its lair).'],
+      ['trait', 'Legendary Resistance (4/Day, or 5/Day in Lair)', 'Başarısız kurtarma zarını başarılı sayar (günde 4, inde 5 kez; MONSTER-BOSS-DENGE: önce 3).', 'If it fails a saving throw, it can choose to succeed instead (4/Day, or 5/Day in its lair).'],
       ['trait', 'Dread Tide', '30 ft aurasına giren ya da turuna orada başlayan düşman DC 23 WIS kurtarma zarı atar; kaybederse 1 tur saldırı ve kurtarma zarlarından 1d4 düşer.', 'A foe that enters its 30-foot aura or starts its turn there makes a DC 23 Wisdom saving throw. On a failure it subtracts 1d4 from attack rolls and saving throws for 1 round.'],
       ['trait', 'Alpha Resonance', 'Savaşta Alfa hattından (mavi) bir ejderha varsa, o ejderhanın gök gürültüsü hasarı bu yaratığın direncini yok sayar.', 'If an Alpha-line (blue) dragon is in the battle, that dragon\'s Thunder damage ignores this creature\'s Resistance.'],
       ...(sea ? [
@@ -479,52 +481,57 @@ const STAGES = [
   { tr: 'Yavru', en: 'Wyrmling', base: { str: 19, dex: 12, con: 17, int: 12, wis: 12, cha: 14 }, size: 'M', reach: 5, cone: 30 },
   { tr: 'Genç', en: 'Young', base: { str: 23, dex: 12, con: 21, int: 14, wis: 13, cha: 17 }, size: 'L', reach: 10, cone: 60 },
   { tr: 'Yetişkin', en: 'Adult', base: { str: 27, dex: 14, con: 25, int: 16, wis: 15, cha: 21 }, size: 'H', reach: 15, cone: 90 },
+  // MONSTER-BOSS-DENGE: Kadim (Ancient) evre; saldırı adları, nefes türü ve efsanevi eylemler hattın Yetişkin'inden.
+  { tr: 'Kadim', en: 'Ancient', base: { str: 30, dex: 10, con: 29, int: 18, wis: 17, cha: 23 }, size: 'G', reach: 15, cone: 90 },
 ];
 // KATALOG-DENGE-DUZELT (kullanıcı kararı; harita/belgeler/KATALOG-DENGE-TABLO.md): Genç evresi belge tablosundan sapar. HP DMG bandının
 // alt sınırına çıkar; Bite, Claw ve nefes zarları aynı çarpanla (Bite/Claw oranı korunur) büyür, çarpan 3 turluk tur hasarı (denge tablosunun
 // yöntemi: 1. tur max(çoklu saldırı, 2 × nefes), 2–3. tur çoklu saldırı; ortalamalar yuvarlanmadan) DMG bandının alt sınırına gelene dek
 // 0,01 adımla artar. AC, saldırı bonusu ve nefes DC'si aynı.
-const GENC_DENGE = {
-  hp: { sigmyr: 296, omegyr: 311, deltyr: 326, alphyr: 341, gammyr: 356 },
-  hedefTur: { 16: 99, 17: 105, 18: 111, 19: 117, 20: 123 },
-};
+// MONSTER-BOSS-DENGE (kural sürümü 120; KATALOG-F2-OZELLIKLER §6.4): evre CR'leri hat sırasıyla (Sigma, Omega, Delta, Alfa, Gamma)
+// ve değerler SRD 5.2.1 boss çizgisinden (scripts/lib/boss-egri.mjs). Yavru: HP belge tablosundan, AC/saldırı/DC/tur/nefes eğriden.
+// Genç: hepsi eğriden (efsanevi yok). Yetişkin ve Kadim: hepsi eğriden, tur hasarı × 1,15 (boss); Legendary Resistance 3 ve 4,
+// efsanevi eylem hakkı 3. HATLAR `evre` CR/AC/DC/zar değerleri 119 ve altındaki hâl (eski kayıt data/boss-denge-eski.json).
+const DENGE_CR = { sigma: ['5', '11', '18', '25'], omega: ['6', '12', '19', '26'], delta: ['6', '13', '20', '27'], alpha: ['7', '14', '21', '28'], gamma: ['8', '15', '22', '29'] };
+const LR = [0, 0, 3, 4];
 const exact = (d) => { const m = /^(\d+)d(\d+)(?:\+(\d+))?$/.exec(d); return (Number(m[1]) * (Number(m[2]) + 1)) / 2 + Number(m[3] ?? 0); };
 const dice = (target, die, flat) => `${Math.max(1, Math.round((target - flat) / ((die + 1) / 2)))}d${die}${flat ? `+${flat}` : ''}`;
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
 export const TURETILEN = [];
 
 function gemDragon(hat, i) {
-  const H = HATLAR[hat], S = STAGES[i], E = H.evre[i];
+  const H = HATLAR[hat], S = STAGES[i], j = Math.min(i, 2);
+  const cr = DENGE_CR[hat][i];
+  const C = egri(cr, { boss: i >= 2 });
+  const E = { ...H.evre[j], cr, ac: C.ac, dc: C.dc };
   const id = H.kimlik[i];
   const ab = { ...S.base };
   ab[H.baskin[0]] = Math.min(30, ab[H.baskin[0]] + 4);
   ab[H.baskin[1]] = Math.min(30, ab[H.baskin[1]] + 2);
   const pb = profOf(E.cr), sm = mod(ab.str);
-  const [bonus, lo, hi] = DMG[Number(E.cr)];
-  const T = Math.round(((lo + hi) / 2) * 0.6);
+  const bonus = C.atk;
+  // Tur hasarı (bütün vuruşlar isabet): Bite %40 (üçte biri hattın türünde d6), iki Claw %30'ar.
+  const T = C.tur;
   const type = H.hasar, trT = TR_TUR[type];
-  // Çarpan k: yakın dövüş hedefi T × k (Bite %40, Claw %30 × 2), nefes zar sayısı × k (KATALOG-DENGE-DUZELT; yalnız Genç, diğerlerinde 1).
-  const derive = (k) => {
-    const Tk = T * k;
-    const elem = `${Math.max(1, Math.round((Tk * 0.4) / 3 / 3.5))}d6`;
-    const biteDice = dice(Tk * 0.4 - avg(elem), 10, sm);
-    const clawDice = dice(Tk * 0.3, 8, sm);
-    const [zn, zd] = E.zar.split('d').map(Number);
-    const zar = k === 1 ? E.zar : `${Math.max(1, Math.round(zn * k))}d${zd}`;
-    const melee = exact(biteDice) + exact(elem) + 2 * exact(clawDice);
-    return { elem, biteDice, clawDice, zar, tur: (Math.max(melee, 2 * exact(zar)) + 2 * melee) / 3 };
-  };
-  const genc = i === 1 && GENC_DENGE.hp[id] !== undefined;
-  let k = 1;
-  if (genc) { const hedef = GENC_DENGE.hedefTur[Number(E.cr)]; while (derive(k).tur < hedef && k < 3) k = Math.round((k + 0.01) * 100) / 100; }
-  const { elem, biteDice, clawDice, zar } = derive(k);
-  const hp = genc ? GENC_DENGE.hp[id] : E.hp;
+  // Zar sayıları ilk tahminin ±1'i içinde aranır: toplam hedefe en yakın, eşitlikte paylara (Bite %40, Claw %30 × 2) en yakın.
+  const e0 = Math.max(1, Math.round((T * 0.4) / 3 / 3.5)), b0 = Math.max(1, Math.round((T * 0.4 - e0 * 3.5 - sm) / 5.5)), c0 = Math.max(1, Math.round((T * 0.3 - sm) / 4.5));
+  let best = null;
+  for (let en = Math.max(1, e0 - 1); en <= e0 + 1; en++) for (let bn = Math.max(1, b0 - 1); bn <= b0 + 1; bn++) for (let cn = Math.max(1, c0 - 1); cn <= c0 + 1; cn++) {
+    const bite = en * 3.5 + bn * 5.5 + sm, claw = cn * 4.5 + sm, tot = bite + 2 * claw;
+    const sc = Math.abs(tot - T) + 0.05 * T * (Math.abs(bite / tot - 0.4) + Math.abs(claw / tot - 0.3));
+    if (!best || sc < best.sc) best = { sc, en, bn, cn };
+  }
+  const elem = `${best.en}d6`;
+  const biteDice = `${best.bn}d10${sm ? `+${sm}` : ''}`;
+  const clawDice = `${best.cn}d8${sm ? `+${sm}` : ''}`;
+  const zar = zarHedef(C.nefes, i >= 2 ? 10 : 8);
+  const hp = i === 0 ? H.evre[0].hp : C.hp;
   const bite = melee('Bite', bonus, biteDice, 'piercing', S.reach, 1, [{ dice: elem, type }]);
   const claw = melee('Claw', bonus, clawDice, 'slashing', S.reach, 2);
-  const adult = i === 2;
+  const adult = i >= 2;
   const tail = adult ? melee('Tail', bonus, biteDice, 'bludgeoning', 20, 0) : null;
   const breathName = `${EN_TUR(type)} Breath`;
-  const ek = H.ek[i];
+  const ek = H.ek[j];
   const breath = saveAttack(breathName, { ability: E.yet, dc: E.dc, dice: zar, type, recharge: 5,
     area: { shape: 'cone', sizeFt: S.cone, origin: 'self', targets: 'all' }, failText: `the target ${ek.en}` });
   const sonra = adult ? H.sonra : undefined;
@@ -532,15 +539,16 @@ function gemDragon(hat, i) {
   const pulseDice = `${Math.max(1, Math.round(Number(zar.split('d')[0]) / 4))}d10`;
   const renk = `${H.ad.tr} hattı (${H.renk.tr})`;
   const hiz = H.hiz;
-  const walk = hiz.yurume[i], fly = hiz.ucus?.[i], swim = hiz.yuzme?.[i], climb = hiz.tirmanma?.[i];
-  TURETILEN.push({ id, cr: E.cr, bonus, T, ...(genc ? { k, hp, nefes: zar } : {}), bite: `${biteDice} + ${elem} ${type}`, claw: clawDice, ...(adult ? { tail: biteDice, sweep: clawDice, pulse: pulseDice } : {}) });
+  const walk = hiz.yurume[j], fly = hiz.ucus?.[j], swim = hiz.yuzme?.[j], climb = hiz.tirmanma?.[j];
+  TURETILEN.push({ id, cr: E.cr, bonus, T, hp, nefes: zar, bite: `${biteDice} + ${elem} ${type}`, claw: clawDice, ...(adult ? { tail: biteDice, sweep: clawDice, pulse: pulseDice } : {}) });
   const features = [
-    ['trait', 'Carrier\'s Imprint', `${renk} ${H.tip.tr}. Yumurta, Taşıyıcı'nın hizalanma kararlarına (${H.eksen.tr}) ve en sık kullandığı yetenek ve beceri zarlarına (baskın ${H.baskin.map((a) => a.toUpperCase()).join(' + ')}) göre bu hatta çatlar. Nefes kurtarma DC'si Taşıyıcı'nın baskın niteliğine göre ölçeklenir. Evreler: Yavru (1×1, CR 5–8) → Genç (2×2, CR 16–20) → Yetişkin (3×3, CR 25–30, 2 efsanevi eylem hakkı).`,
-      `${H.ad.en} line (${H.renk.en}) ${H.tip.en}. The egg hatches into this line based on its Carrier's alignment choices (${H.eksen.en}) and most used ability and skill rolls (dominant ${H.baskin.map((a) => a.toUpperCase()).join(' + ')}). The breath save DC scales with the Carrier's dominant ability. Stages: Wyrmling (1×1, CR 5–8) → Young (2×2, CR 16–20) → Adult (3×3, CR 25–30, 2 Legendary Action uses).`],
+    ['trait', 'Carrier\'s Imprint', `${renk} ${H.tip.tr}. Yumurta, Taşıyıcı'nın hizalanma kararlarına (${H.eksen.tr}) ve en sık kullandığı yetenek ve beceri zarlarına (baskın ${H.baskin.map((a) => a.toUpperCase()).join(' + ')}) göre bu hatta çatlar. Nefes kurtarma DC'si Taşıyıcı'nın baskın niteliğine göre ölçeklenir. Evreler: Yavru (1×1, CR 5–8) → Genç (2×2, CR 11–15) → Yetişkin (3×3, CR 18–22, 3 efsanevi eylem hakkı) → Kadim (4×4, CR 25–29, 3 efsanevi eylem hakkı).`,
+      `${H.ad.en} line (${H.renk.en}) ${H.tip.en}. The egg hatches into this line based on its Carrier's alignment choices (${H.eksen.en}) and most used ability and skill rolls (dominant ${H.baskin.map((a) => a.toUpperCase()).join(' + ')}). The breath save DC scales with the Carrier's dominant ability. Stages: Wyrmling (1×1, CR 5–8) → Young (2×2, CR 11–15) → Adult (3×3, CR 18–22, 3 Legendary Action uses) → Ancient (4×4, CR 25–29, 3 Legendary Action uses).`],
     ...(H.amfibi ? [['trait', 'Amphibious', 'Hem havada hem suda soluyabilir.', 'It can breathe air and water.'],
       ['trait', 'Sea Camouflage', 'Sudayken gizlenme (Stealth) kontrollerinde avantajlıdır.', 'It has Advantage on Dexterity (Stealth) checks while in water.']] : []),
     ...(H.suzulme ? [['trait', 'Wingless Flight', 'Kanatsız uçar ve havada süzülür (hover).', 'It flies without wings and can hover.']] : []),
     ...(i === 1 ? [['trait', 'Mount Bond', `Uçan ya da yüzen binek olarak Taşıyıcı'yı taşır. ${H.bag.tr}`, `It carries its Carrier as a mount. ${H.bag.en}`]] : []),
+    ...(LR[i] ? [['trait', `Legendary Resistance (${LR[i]}/Day)`, `Başarısız olduğu kurtarma zarını başarılı sayar (günde ${LR[i]} kez).`, `If the dragon fails a saving throw, it can choose to succeed instead (${LR[i]}/Day).`]] : []),
     ...(adult ? [['trait', 'Attribute 20 Lock', H.pasif.tr, H.pasif.en]] : []),
     ['action', 'Multiattack', 'Bir Bite ve iki Claw saldırısı yapar.', 'The dragon makes one Bite attack and two Claw attacks.'],
     ['action', 'Bite', trMelee(bonus, S.reach, biteDice, 'piercing', [{ dice: elem, type }]), enMelee(bite.atk)],
@@ -565,7 +573,7 @@ function gemDragon(hat, i) {
     traits: `${fly ? `Uçma ${fly} ft. ` : ''}${traits.join(', ')}. Multiattack: The dragon makes one Bite attack and two Claw attacks.`,
     immunities: [type],
     unsupported: [
-      `Boyut: ${['1×1 = Medium', '2×2 = Large (3 altıgen)', '3×3 = Huge (7 altıgen)'][i]}; çok altıgen yalnız multiHex açıkken`,
+      `Boyut: ${['1×1 = Medium', '2×2 = Large (3 altıgen)', '3×3 = Huge (7 altıgen)', '4×4 = Gargantuan (19 altıgen)'][i]}; çok altıgen yalnız multiHex açıkken`,
       ...(climb || H.suzulme ? [`Hız: ${[climb ? `Climb ${climb} ft` : '', H.suzulme ? 'Hover' : ''].filter(Boolean).join(', ')} (motorda yok)`] : []),
       'Trait: Carrier\'s Imprint (yumurta kuluçka sistemi ve Taşıyıcı\'ya göre Save DC ertelendi; DC kayıtta sabit)',
       ...(H.amfibi ? ['Trait: Sea Camouflage (suda gizlenme avantajı)'] : []),
@@ -574,9 +582,9 @@ function gemDragon(hat, i) {
       `${breathName}: ${ek.tr.replace(/^, /, '').replace(/^ ve /, '')} — yalnız veriyle bağlanan durumlar uygulanır`,
       `Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Claw${adult ? '/Tail, Body Sweep/Wing Buffet, Elemental Pulse' : ''}, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar`,
     ],
-    riders: { Bite: bite.ek, ...(H.ekVeri[i] ? { [breathName]: { ...H.ekVeri[i], ...(H.ekEksik?.[i] ? { status: 'kısmen', unsupported: H.ekEksik[i] } : { status: 'uygulandı' }) } } : {}) },
+    riders: { Bite: bite.ek, ...(H.ekVeri[j] ? { [breathName]: { ...H.ekVeri[j], ...(H.ekEksik?.[j] ? { status: 'kısmen', unsupported: H.ekEksik[j] } : { status: 'uygulandı' }) } } : {}) },
     dex: { type: 'dragon', alignment: H.hizalanma, conditionImmunities: [], ...(climb ? { tirmanma: climb } : {}), ...(H.suzulme ? { suzulme: true } : {}) },
-    ...(adult ? { efsanevi: { uses: 2, srd: 'KATALOG-F2 (KATALOG-F2-OZELLIKLER.md §6): Yetişkin Efsanevi Eylem hakkı 2/tur; SRD 5.2.1: her eylem 1 hak (KATALOG-LA-SRD: belgedeki 3 puan bedelliyle eş hasar için 3 → 2); değerler türetildi', actions: [
+    ...(adult ? { efsanevi: { uses: 3, srd: 'KATALOG-F2 (KATALOG-F2-OZELLIKLER.md §6): Yetişkin ve Kadim Efsanevi Eylem hakkı 3/tur (MONSTER-BOSS-DENGE, kural sürümü 120; önce 2); SRD 5.2.1: her eylem 1 hak; değerler türetildi', actions: [
       { id: 'tail', tr: 'Kuyruk', en: 'Tail', kind: 'strike', attack: 'Tail' },
       { id: slug(sweepName), tr: H.kanatsiz ? 'Gövde Savuruşu' : 'Kanat Darbesi', en: sweepName, kind: 'save', oncePerTurn: true, save: 'dex', dc: E.dc, area: { shape: 'emanation', sizeFt: 10, origin: 'self' }, damage: clawDice, damageType: 'bludgeoning', conditions: ['Prone'] },
       { id: 'elemental-pulse', tr: 'Element Nabzı', en: 'Elemental Pulse', kind: 'save', oncePerTurn: true, save: 'con', dc: E.dc, half: true, area: { shape: 'emanation', sizeFt: 20, origin: 'self' }, damage: pulseDice, damageType: type },
@@ -588,14 +596,15 @@ function gemDragon(hat, i) {
 // ------------------------------------------------------------------ çıktı
 const DEFS = [captiveDragon(), dragonOfHexonia('a'), dragonOfHexonia('b'), cosmicPhoenix('kozmik-anka'), cosmicPhoenix('kozmik-anka-savas'), emberEgg(),
   oceanNightmare(1), oceanNightmare(2), titanOfNightmare(),
-  ...Object.keys(HATLAR).flatMap((h) => [0, 1, 2].map((i) => gemDragon(h, i)))];
+  ...Object.keys(HATLAR).flatMap((h) => [0, 1, 2, 3].map((i) => gemDragon(h, i)))];
 
 // GORSEL-MUCEVHER-EJDERHA: mücevher ejderhası görselleri data/boss-gorsel.json `mucevher`den (scripts/boss-gorsel.mjs --grup mucevher).
 // Savaş jetonu ve Dungeondex vitrini `avatar` (src/battle/avatar.ts monsterAvatar); jeton boyutu boyut sınıfından (ölçek yazılmaz).
 // Dosyası olmayan kayıtta avatar yok (yedek jeton/glif).
 // KATALOG-DEX-DENGE-HAZIRLIK: kadim yaratıklar da (`kadim` bölümü; Ocean-Nightmare açık deniz fazı Ocean-Nightmare görselini paylaşır).
 const BOSS_GORSEL = fs.existsSync(P('data/boss-gorsel.json')) ? JSON.parse(fs.readFileSync(P('data/boss-gorsel.json'), 'utf8')) : {};
-const MUCEVHER_GORSEL = { ...(BOSS_GORSEL.mucevher ?? {}), ...(BOSS_GORSEL.kadim ?? {}) };
+// MONSTER-BOSS-DENGE: Kadim evre görselleri `kadimEjderha` bölümünden (EJDERHA-ICE-AKTAR'da kesilmişti; artık bağlı).
+const MUCEVHER_GORSEL = { ...(BOSS_GORSEL.mucevher ?? {}), ...(BOSS_GORSEL.kadim ?? {}), ...(BOSS_GORSEL.kadimEjderha ?? {}) };
 for (const d of DEFS) { const dosya = MUCEVHER_GORSEL[d.id]?.dosya; if (dosya && fs.existsSync(P(`public/${dosya}`))) d.avatar = dosya; }
 
 const MONSTER_KEYS = ['id', 'name', 'size', 'ac', 'hp', 'speed', 'fly', 'swim', 'avatar', 'abilities', 'saves', 'skills', 'darkvision', 'cr', 'multiattack', 'faz2', 'attacks',

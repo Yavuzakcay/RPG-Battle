@@ -19,6 +19,17 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   `data/sim-boss.json` Sv.3 seviyesi CR'ye göre (20–21 → 17, 22–23 → 18, 24 → 19, 25–26 → 20). Üretici artık sim satırlarını ve
   Dungeondex görsel satırlarını yerinde yeniler (sıra farkı yok). Test `bosslarMuhur.test.ts`: efsanevi direnç 4 ve Cimbombom element zarı
   4d10 (veri farkı).
+- **Bölüm 2, taş (mücevher) ejderhaları** (`scripts/katalog-f2-kadim.mjs` `DENGE_CR`/`LR`; kaynak `KATALOG-F2-OZELLIKLER.md` §6.4,
+  türetilen tablo `KATALOG-F2-PROSPEKTUS.md` sonu): CR Yavru 5/6/6/7/8, Genç 11–15, Yetişkin 18–22, Kadim 25–29 (hat sırası Sigma, Omega,
+  Delta, Alfa, Gamma); Yavru HP aynı, kalan her şey eğriden; Yetişkin ve Kadim boss (× 1,15), LR 3 ve 4, efsanevi hak 2 → 3. Kadim evre yeni
+  (Sigmawyrm, Omegawyrm, Deltawyrm, Alphawyrm, Gammawyrm; Gargantuan, erişim 15 ft, koni 90 ft; saldırı adları, nefes türü/ekleri,
+  efsanevi eylemler, auralar, binek bağı ve Delta süzülmesi Yetişkin'den: `katalog-gucler.py` `awyrm`), görseller `kadimEjderha`
+  `bagli: true` (`-b` sürümleri bağlı değil). Gamma bütün evrelerde uçmaz. Ocean-Nightmare LR 3 → 4; inde 4 → 5 ⚠ karar bekliyor (görev
+  inden söz etmiyordu, oran korundu). Tur hasarı eğrinin ±%2'sinde. Dungeondex 385 → 390 canavar (kapak 387).
+  Testler (veri farkı): `katalogF2` (29 kayıt, §6.4 sayıları, 4 evre, hak 3, LR), `bossGorsel` (20 görsel), Dungeondex sayaçları.
+  Karar bekliyor: Gamma'nın efsanevi eylemi hâlâ Wing Buffet ("Kanat çırpar") — SIGMA-GAMMA-YENI-BICIM'de biçimle birlikte ele alınır.
+- **Ek düzeltme (bu görevin değil):** `src/sim/mc3EskiYeni.ts` `combatantHashes` `mc-karma`yı atlar; KUCUK-ARTIKLAR-2 (b04eaf7e)
+  mc-karma'ya 3. seviye tek sınıflı üye ekleyince `katalog109Regresyon`/`katalog110Regresyon` altında olmayan 4 anahtarla kırılıyordu.
 
 ## MORA-GUC-BAGLA B5: ölçüm (2026-12-03; kural sürümü 119, veri değişmedi)
 

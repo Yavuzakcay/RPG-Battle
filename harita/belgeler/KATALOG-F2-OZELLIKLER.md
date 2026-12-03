@@ -240,6 +240,47 @@ Not: PDF'te Genç CR 15 (Sigma) vardı, 16–20 aralığına çekildi. Yavru sat
 
 **Genç evre bağları:** Sigma Parlaklık direnci + 2/UD d20 yeniden atma · Omega Nekrotik direnci + darbede iyileşme engeli · Delta Psişik direnç + tuzak/illüzyon avantajı · Alfa Gürültü direnci + tepkiyle müttefik saldırısı · Gamma Kuvvet direnci + yerçekimi kaldırma.
 
+
+### 6.4 MONSTER-BOSS-DENGE (2026-12-03, kural sürümü 120): SRD 5.2.1 boss çizgisi ve Kadim evre
+
+Yukarıdaki CR aralıkları ve değerler 119 ve altındaki hâldir (eski kayıt `data/boss-denge-eski.json`). 120'den beri dört evre,
+değerler `scripts/lib/boss-egri.mjs` eğrisinden (tablo KATALOG-F-TASARIM §13):
+
+- **CR (hat sırası Sigma, Omega, Delta, Alfa, Gamma):** Yavru 5, 6, 6, 7, 8 · Genç 11–15 · Yetişkin 18–22 · Kadim 25–29.
+- **Yavru:** HP yukarıdaki tablodan; AC, saldırı, DC, tur hasarı, nefes eğriden.
+- **Genç:** hepsi eğriden; Legendary Resistance ve efsanevi eylem yok.
+- **Yetişkin:** hepsi eğriden, tur hasarı × 1,15 (boss); Legendary Resistance 3/Day, efsanevi eylem hakkı 3 (önce 2).
+- **Kadim (yeni):** Sigmawyrm, Omegawyrm, Deltawyrm, Alphawyrm, Gammawyrm; Gargantuan (4×4, 19 altıgen), hepsi eğriden + boss; Legendary
+  Resistance 4/Day, hak 3. Saldırı adları, nefes türü ve ekleri, efsanevi eylemler ve 20 nitelik kilidi Yetişkin'den. Görseller
+  `kadimEjderha` (EJDERHA-ICE-AKTAR'da kesilmişti).
+- **Tur hasarı** = Bite (%40, üçte biri hattın türünde d6) + iki Claw (%30'ar), bütün vuruşlar isabet; zar sayıları hedefin ±1'i içinde
+  en yakın; sonuçlar eğrinin ±%2'sinde.
+- **Gamma hiçbir evrede uçmaz** (uçuş hızı kalktı); Sigma ve Delta uçar, Alfa ve Omega zaten uçmuyordu.
+- **Ocean-Nightmare:** Legendary Resistance 3 → 4 (inde 4 → 5 ⚠ karar bekliyor: görev yalnız 3 → 4 diyordu). Diğer kadim yaratıklar aynı.
+
+| Kimlik | Ad | CR | AC | HP | Saldırı | DC | Tur hasarı | Nefes | LR | Efsanevi |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `alphlet` | Alphlet | 7 | 17 | 155 | 6 → **8** | 16 → **15** | 36 → **45** | 36 → **45** | 0 | 0 |
+| `alphyr` | Alphyr | 19 → **14** | 20 → **19** | 341 → **200** | 10 → **12** | 21 → **19** | 99,5 → **60** | 76,5 → **54** | 0 | 0 |
+| `alphadrake` | Alphadrake | 28 → **21** | 24 → **21** | 585 → **378** | 13 → **15** | 25 → **22** | 165 → **89,5** | 104,5 → **71,5** | 0 → **3** | 2 → **3** |
+| `omeglet` | Omeglet | 6 | 16 → **17** | 135 | 6 → **7** | 15 | 30 → **39** | 31,5 → **40,5** | 0 | 0 |
+| `omegyr` | Omegyr | 17 → **12** | 19 → **18** | 311 → **186** | 10 → **11** | 20 → **18** | 90 → **56** | 67,5 → **54** | 0 | 0 |
+| `omegadrake` | Omegadrake | 26 → **19** | 23 → **20** | 515 → **307** | 12 → **14** | 24 → **21** | 146,5 → **83,5** | 93,5 → **66** | 0 → **3** | 2 → **3** |
+| `deltlet` | Deltlet | 6 | 17 | 140 | 6 → **7** | 15 | 30 → **39** | 31,5 → **40,5** | 0 | 0 |
+| `deltyr` | Deltyr | 18 → **13** | 20 → **18** | 326 → **190** | 10 → **11** | 20 → **18** | 99 → **57,5** | 72 → **54** | 0 | 0 |
+| `deltadrake` | Deltadrake | 27 → **20** | 23 → **20** | 545 → **335** | 13 → **14** | 24 → **21** | 159 → **87** | 99 → **66** | 0 → **3** | 2 → **3** |
+| `sigmlet` | Sigmlet | 5 | 16 → **17** | 120 | 6 → **7** | 15 | 30 → **35,5** | 27 → **36** | 0 | 0 |
+| `sigmyr` | Sigmyr | 16 → **11** | 19 → **18** | 296 → **182** | 9 → **10** | 19 → **17** | 90 → **54** | 63 → **54** | 0 | 0 |
+| `sigmadrake` | Sigmadrake | 25 → **18** | 22 → **19** | 480 → **278** | 12 → **14** | 23 → **21** | 132 → **79,5** | 88 → **60,5** | 0 → **3** | 2 → **3** |
+| `gamlet` | Gamlet | 8 | 18 → **17** | 175 | 7 → **8** | 16 → **15** | 30 → **48** | 36 → **45** | 0 | 0 |
+| `gammyr` | Gammyr | 20 → **15** | 21 → **19** | 356 → **210** | 10 → **12** | 22 → **19** | 108 → **63** | 76,5 → **58,5** | 0 | 0 |
+| `gammadrake` | Gammadrake | 30 → **22** | 25 → **21** | 650 → **420** | 14 → **15** | 26 → **22** | 191,5 → **94** | 110 → **77** | 0 → **3** | 2 → **3** |
+| `alphawyrm` | Alphawyrm | **28** (yeni) | **24** (yeni) | **640** (yeni) | **+18** | **26** (yeni) | **125,5** (yeni) | **99** (yeni) | **4** (yeni) | **3** (yeni) |
+| `omegawyrm` | Omegawyrm | **26** (yeni) | **23** (yeni) | **585** (yeni) | **+18** | **25** (yeni) | **114,5** (yeni) | **93,5** (yeni) | **4** (yeni) | **3** (yeni) |
+| `deltawyrm` | Deltawyrm | **27** (yeni) | **24** (yeni) | **613** (yeni) | **+18** | **26** (yeni) | **120** (yeni) | **93,5** (yeni) | **4** (yeni) | **3** (yeni) |
+| `sigmawyrm` | Sigmawyrm | **25** (yeni) | **23** (yeni) | **555** (yeni) | **+18** | **25** (yeni) | **107,5** (yeni) | **88** (yeni) | **4** (yeni) | **3** (yeni) |
+| `gammawyrm` | Gammawyrm | **29** (yeni) | **25** (yeni) | **669** (yeni) | **+19** | **27** (yeni) | **132,5** (yeni) | **104,5** (yeni) | **4** (yeni) | **3** (yeni) |
+
 ---
 
 ## Hâlâ cevap bekleyenler

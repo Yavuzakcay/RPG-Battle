@@ -34,6 +34,8 @@ export function hash12(text: string): string {
 export function combatantHashes(): Record<string, string> {
   const out: Record<string, string> = {};
   for (const kind of Object.keys(PARTY_KINDS)) {
+    // Görev MC7: `mc-karma` altında yok (KUCUK-ARTIKLAR-2'nin 3. seviye tek sınıflı üyeleri de; MONSTER-BOSS-DENGE düzeltmesi).
+    if (kind === 'mc-karma') continue;
     for (const level of [1, 3, 5, 11, 20]) {
       let sheets;
       try { sheets = partyAt(level, kind); } catch { continue; }

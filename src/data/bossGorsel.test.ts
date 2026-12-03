@@ -39,7 +39,10 @@ describe('BOSS-GORSEL-1', () => {
  * Alfa Yetişkin `dragon-alpha-adult-a`dan; `-b` bağlanmaz. Görseller teste girmez: yalnız dosya adları.
  */
 const K = kadim as unknown as { hatlar: Record<string, { kimlikler: string[] }>; canavarlar: Array<{ id: string; size: string; avatar?: string; jetonOlcek?: number }> };
-const MU = (data as unknown as { mucevher: Record<string, { dosya: string | null; hat: string; evre: number; kaynak: string }> }).mucevher;
+type MuG = Record<string, { dosya: string | null; hat: string; evre: number; kaynak: string; bagli?: boolean }>;
+// MONSTER-BOSS-DENGE: Kadim evre (`kadimEjderha`, `bagli: true`) da mücevher görseli; `-b` sürümleri bağlı değil.
+const GD = data as unknown as { mucevher: MuG; kadimEjderha: MuG };
+const MU: MuG = { ...GD.mucevher, ...Object.fromEntries(Object.entries(GD.kadimEjderha).filter(([, g]) => g.bagli)) };
 const DEX = (dexEsleme as unknown as { kategoriler: { canavar: Record<string, { kaynak: string; ref: string }> } }).kategoriler.canavar;
 const KAYNAK: Record<string, string> = {
   alphlet: 'dragon-alpha-yavru', alphyr: 'dragon-alpha-genc', alphadrake: 'dragon-alpha-adult-a',
@@ -47,6 +50,8 @@ const KAYNAK: Record<string, string> = {
   deltlet: 'dragon-delta-yavru', deltyr: 'dragon-delta-genc', deltadrake: 'dragon-delta-adult',
   sigmlet: 'dragon-sigma-yavru', sigmyr: 'dragon-sigma-genc', sigmadrake: 'dragon-sigma-adult',
   gamlet: 'dragon-gamma-yavru', gammyr: 'dragon-gamma-genc', gammadrake: 'dragon-gamma-adult',
+  alphawyrm: 'dragon-alpha-ancient-a', omegawyrm: 'dragon-omega-ancient', deltawyrm: 'dragon-delta-ancient',
+  sigmawyrm: 'dragon-sigma-ancient', gammawyrm: 'dragon-gamma-ancient',
 };
 
 /**
@@ -71,8 +76,8 @@ describe('KATALOG-DEX-DENGE-HAZIRLIK kadim görselleri', () => {
 
 describe('GORSEL-MUCEVHER-EJDERHA', () => {
   const ids = Object.values(K.hatlar).flatMap((h) => h.kimlikler);
-  it('15 kimliğin hepsinin görseli var; kaynak dosya eşlemesi doğru', () => {
-    expect(ids).toHaveLength(15);
+  it('20 kimliğin (5 hat × 4 evre) hepsinin görseli var; kaynak dosya eşlemesi doğru', () => {
+    expect(ids).toHaveLength(20);
     expect(new Set(Object.keys(MU))).toEqual(new Set(ids));
     expect(new Set(Object.keys(KAYNAK))).toEqual(new Set(ids));
     for (const id of ids) {
@@ -80,14 +85,14 @@ describe('GORSEL-MUCEVHER-EJDERHA', () => {
       expect(files.has(`boss/${id}.webp`), id).toBe(true);
       expect(MU[id]!.kaynak.replace(/\.[^.]+$/, ''), id).toBe(KAYNAK[id]);
     }
-    expect(Object.values(MU).some((g) => g.kaynak.startsWith('dragon-alpha-adult-b'))).toBe(false);
+    expect(Object.values(MU).some((g) => /dragon-alpha-(adult|ancient)-b/.test(g.kaynak))).toBe(false);
   });
   it('savaş jetonu ve Dungeondex vitrini aynı görsel; ölçek boyut sınıfından (jetonOlcek yok)', () => {
     for (const id of ids) {
       const m = K.canavarlar.find((x) => x.id === id)!;
       expect(m.avatar, id).toBe(`boss/${id}.webp`);
       expect(m.jetonOlcek, id).toBeUndefined();
-      expect(['M', 'L', 'H'][MU[id]!.evre - 1], id).toBe(m.size);
+      expect(['M', 'L', 'H', 'G'][MU[id]!.evre - 1], id).toBe(m.size);
       expect(DEX[id], id).toMatchObject({ kaynak: 'jeton', ref: `boss/${id}.webp` });
     }
   });

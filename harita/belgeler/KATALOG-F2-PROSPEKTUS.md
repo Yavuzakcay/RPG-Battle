@@ -108,3 +108,28 @@ hattın türü, CON, 20 ft yayılım, yarı hasar. DC'ler hattın nefes DC'si. E
 Bite, Claw ve nefes zarları aynı çarpanla büyüdü (3 turluk tur hasarı DMG bandının alt sınırı; yöntem `scripts/katalog-f2-kadim.mjs`
 `GENC_DENGE`, karşılaştırma `KATALOG-DENGE-TABLO.md`). Yukarıdaki tablolarda Genç satırları yeni değerde; "T" sütunu (yakın dövüş hedefi)
 çarpanla değiştiği için "—".
+
+**MONSTER-BOSS-DENGE (2026-12-03, kural sürümü 120):** yukarıdaki tablolar 119 ve altındaki hâldir. 120'den beri dört evre (Kadim *awyrm, Gargantuan) ve değerler SRD 5.2.1 boss çizgisinden (`scripts/lib/boss-egri.mjs`; kaynak KATALOG-F2-OZELLIKLER §6.4): `GENC_DENGE` kalktı, Yetişkin ve Kadim tur hasarı × 1,15, Legendary Resistance 3 ve 4/Day, efsanevi eylem hakkı 3, Gamma uçmaz. Tur hasarı = Bite (%40, üçte biri hattın türünde d6) + iki Claw (%30); zar sayısı hedefin ±1'i içinde en yakın. Kadim yetenek puanları 30/10/29/18/17/23 (+ baskın nitelikler, en çok 30), erişim 15 ft, koni 90 ft. Türetilen değerler (`node scripts/katalog-f2-kadim.mjs --turetilen`):
+
+| Kimlik | CR | Bonus | Tur hasarı | HP | Nefes | Bite | Claw (×2) | Tail | Sweep/Buffet | Elemental Pulse |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `alphlet` | 7 | 8 | 44 | 155 | 10d8 | 1d10+6 + 1d6 thunder | 2d8+6 |  |  |  |
+| `alphyr` | 14 | 12 | 60 | 200 | 12d8 | 2d10+8 + 2d6 thunder | 2d8+8 |  |  |  |
+| `alphadrake` | 21 | 15 | 90 | 378 | 13d10 | 3d10+10 + 2d6 thunder | 4d8+10 | 3d10+10 | 4d8+10 | 3d10 |
+| `alphawyrm` | 28 | 18 | 126 | 640 | 18d10 | 5d10+10 + 4d6 thunder | 6d8+10 | 5d10+10 | 6d8+10 | 5d10 |
+| `omeglet` | 6 | 7 | 40 | 135 | 9d8 | 1d10+4 + 1d6 necrotic | 2d8+4 |  |  |  |
+| `omegyr` | 12 | 11 | 56 | 186 | 12d8 | 3d10+6 + 1d6 necrotic | 2d8+6 |  |  |  |
+| `omegadrake` | 19 | 14 | 83 | 307 | 12d10 | 3d10+8 + 2d6 necrotic | 4d8+8 | 3d10+8 | 4d8+8 | 3d10 |
+| `omegawyrm` | 26 | 18 | 114 | 585 | 17d10 | 4d10+10 + 5d6 necrotic | 5d8+10 | 4d10+10 | 5d8+10 | 4d10 |
+| `deltlet` | 6 | 7 | 40 | 140 | 9d8 | 1d10+4 + 1d6 psychic | 2d8+4 |  |  |  |
+| `deltyr` | 13 | 11 | 58 | 190 | 12d8 | 2d10+6 + 3d6 psychic | 2d8+6 |  |  |  |
+| `deltadrake` | 20 | 14 | 86 | 335 | 12d10 | 3d10+8 + 3d6 psychic | 4d8+8 | 3d10+8 | 4d8+8 | 3d10 |
+| `deltawyrm` | 27 | 18 | 120 | 613 | 17d10 | 4d10+10 + 4d6 psychic | 6d8+10 | 4d10+10 | 6d8+10 | 4d10 |
+| `sigmlet` | 5 | 7 | 36 | 120 | 8d8 | 2d10+4 + 1d6 radiant | 1d8+4 |  |  |  |
+| `sigmyr` | 11 | 10 | 54 | 182 | 12d8 | 2d10+6 + 2d6 radiant | 2d8+6 |  |  |  |
+| `sigmadrake` | 18 | 14 | 79 | 278 | 11d10 | 1d10+8 + 4d6 radiant | 4d8+8 | 1d10+8 | 4d8+8 | 3d10 |
+| `sigmawyrm` | 25 | 18 | 108 | 555 | 16d10 | 4d10+10 + 3d6 radiant | 5d8+10 | 4d10+10 | 5d8+10 | 4d10 |
+| `gamlet` | 8 | 8 | 48 | 175 | 10d8 | 2d10+4 + 2d6 force | 2d8+4 |  |  |  |
+| `gammyr` | 15 | 12 | 62 | 210 | 13d8 | 2d10+6 + 2d6 force | 3d8+6 |  |  |  |
+| `gammadrake` | 22 | 15 | 94 | 420 | 14d10 | 3d10+8 + 5d6 force | 4d8+8 | 3d10+8 | 4d8+8 | 4d10 |
+| `gammawyrm` | 29 | 19 | 132 | 669 | 19d10 | 4d10+10 + 5d6 force | 7d8+10 | 4d10+10 | 7d8+10 | 5d10 |

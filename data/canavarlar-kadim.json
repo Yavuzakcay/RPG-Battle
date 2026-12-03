@@ -19,7 +19,8 @@
    "kimlikler": [
     "alphlet",
     "alphyr",
-    "alphadrake"
+    "alphadrake",
+    "alphawyrm"
    ]
   },
   "omega": {
@@ -40,7 +41,8 @@
    "kimlikler": [
     "omeglet",
     "omegyr",
-    "omegadrake"
+    "omegadrake",
+    "omegawyrm"
    ]
   },
   "delta": {
@@ -61,7 +63,8 @@
    "kimlikler": [
     "deltlet",
     "deltyr",
-    "deltadrake"
+    "deltadrake",
+    "deltawyrm"
    ]
   },
   "sigma": {
@@ -82,7 +85,8 @@
    "kimlikler": [
     "sigmlet",
     "sigmyr",
-    "sigmadrake"
+    "sigmadrake",
+    "sigmawyrm"
    ]
   },
   "gamma": {
@@ -103,7 +107,8 @@
    "kimlikler": [
     "gamlet",
     "gammyr",
-    "gammadrake"
+    "gammadrake",
+    "gammawyrm"
    ]
   }
  },
@@ -1051,7 +1056,7 @@
      "repeat": 0
     }
    ],
-   "traits": "Amphibious, Siege Monster, Freedom of Movement, Legendary Resistance (3/Day, or 4/Day in Lair), Dread Tide, Alpha Resonance, Hull Crusher, Ship Sinks. Multiattack: The Ocean-Nightmare makes three Tentacle attacks; it can replace one with Fling or Storm Lightning.",
+   "traits": "Amphibious, Siege Monster, Freedom of Movement, Legendary Resistance (4/Day, or 5/Day in Lair), Dread Tide, Alpha Resonance, Hull Crusher, Ship Sinks. Multiattack: The Ocean-Nightmare makes three Tentacle attacks; it can replace one with Fling or Storm Lightning.",
    "resistances": [
     "thunder",
     "fire"
@@ -1218,7 +1223,7 @@
      }
     }
    ],
-   "traits": "Amphibious, Siege Monster, Freedom of Movement, Legendary Resistance (3/Day, or 4/Day in Lair), Dread Tide, Alpha Resonance, Wounded Dreamer, Dreamer Stirs. Multiattack: The Ocean-Nightmare makes three Tentacle attacks; it can replace one with Fling, Storm Lightning, or Abyssal Swallow.",
+   "traits": "Amphibious, Siege Monster, Freedom of Movement, Legendary Resistance (4/Day, or 5/Day in Lair), Dread Tide, Alpha Resonance, Wounded Dreamer, Dreamer Stirs. Multiattack: The Ocean-Nightmare makes three Tentacle attacks; it can replace one with Fling, Storm Lightning, or Abyssal Swallow.",
    "resistances": [
     "thunder",
     "fire"
@@ -1499,7 +1504,7 @@
    "attacks": [
     {
      "name": "Bite",
-     "bonus": 6,
+     "bonus": 8,
      "damage": "11 (1d10 + 6) Piercing damage plus 3 (1d6) Thunder damage.",
      "damageDice": "1d10+6",
      "damageType": "piercing",
@@ -1510,9 +1515,9 @@
     },
     {
      "name": "Claw",
-     "bonus": 6,
-     "damage": "10 (1d8 + 6) Slashing damage.",
-     "damageDice": "1d8+6",
+     "bonus": 8,
+     "damage": "15 (2d8 + 6) Slashing damage.",
+     "damageDice": "2d8+6",
      "damageType": "slashing",
      "ranged": false,
      "reachFt": 5,
@@ -1521,10 +1526,10 @@
     {
      "name": "Thunder Breath",
      "bonus": 0,
-     "damage": "Constitution Saving Throw: DC 16, each creature in a 30-foot Cone. Failure: 36 (8d8) Thunder damage, and the target is pushed 10 feet and has the Prone condition. Success: Half damage.",
+     "damage": "Constitution Saving Throw: DC 15, each creature in a 30-foot Cone. Failure: 45 (10d8) Thunder damage, and the target is pushed 10 feet and has the Prone condition. Success: Half damage.",
      "save": {
       "ability": "con",
-      "dc": 16,
+      "dc": 15,
       "halfOnSave": true
      },
      "ranged": true,
@@ -1532,7 +1537,7 @@
       30,
       30
      ],
-     "damageDice": "8d8",
+     "damageDice": "10d8",
      "damageType": "thunder",
      "rider": "the target is pushed 10 feet and has the Prone condition",
      "recharge": 5,
@@ -1579,8 +1584,8 @@
    "id": "alphyr",
    "name": "Alphyr",
    "size": "L",
-   "ac": 20,
-   "hp": 341,
+   "ac": 19,
+   "hp": 200,
    "speed": 30,
    "swim": 80,
    "avatar": "boss/alphyr.webp",
@@ -1593,33 +1598,33 @@
     "cha": 17
    },
    "saves": {
-    "dex": 7,
-    "wis": 7
+    "dex": 6,
+    "wis": 6
    },
    "skills": {
-    "perception": 13,
-    "stealth": 7
+    "perception": 11,
+    "stealth": 6
    },
    "darkvision": 120,
-   "cr": "19",
+   "cr": "14",
    "multiattack": true,
    "attacks": [
     {
      "name": "Bite",
-     "bonus": 10,
-     "damage": "24 (3d10 + 8) Piercing damage plus 14 (4d6) Thunder damage.",
-     "damageDice": "3d10+8",
+     "bonus": 12,
+     "damage": "19 (2d10 + 8) Piercing damage plus 7 (2d6) Thunder damage.",
+     "damageDice": "2d10+8",
      "damageType": "piercing",
-     "rider": "+ 4d6 thunder",
+     "rider": "+ 2d6 thunder",
      "ranged": false,
      "reachFt": 10,
      "repeat": 1
     },
     {
      "name": "Claw",
-     "bonus": 10,
-     "damage": "30 (5d8 + 8) Slashing damage.",
-     "damageDice": "5d8+8",
+     "bonus": 12,
+     "damage": "17 (2d8 + 8) Slashing damage.",
+     "damageDice": "2d8+8",
      "damageType": "slashing",
      "ranged": false,
      "reachFt": 10,
@@ -1628,10 +1633,10 @@
     {
      "name": "Thunder Breath",
      "bonus": 0,
-     "damage": "Constitution Saving Throw: DC 21, each creature in a 60-foot Cone. Failure: 76 (17d8) Thunder damage, and the target is pushed 15 feet and has the Prone condition. Success: Half damage.",
+     "damage": "Constitution Saving Throw: DC 19, each creature in a 60-foot Cone. Failure: 54 (12d8) Thunder damage, and the target is pushed 15 feet and has the Prone condition. Success: Half damage.",
      "save": {
       "ability": "con",
-      "dc": 21,
+      "dc": 19,
       "halfOnSave": true
      },
      "ranged": true,
@@ -1639,7 +1644,7 @@
       60,
       60
      ],
-     "damageDice": "17d8",
+     "damageDice": "12d8",
      "damageType": "thunder",
      "rider": "the target is pushed 15 feet and has the Prone condition",
      "recharge": 5,
@@ -1670,7 +1675,7 @@
     "Bite": {
      "extra": [
       {
-       "dice": "4d6",
+       "dice": "2d6",
        "type": "thunder"
       }
      ],
@@ -1687,8 +1692,8 @@
    "id": "alphadrake",
    "name": "Alphadrake",
    "size": "H",
-   "ac": 24,
-   "hp": 585,
+   "ac": 21,
+   "hp": 378,
    "speed": 30,
    "swim": 90,
    "avatar": "boss/alphadrake.webp",
@@ -1701,33 +1706,33 @@
     "cha": 21
    },
    "saves": {
-    "dex": 10,
-    "wis": 10
+    "dex": 9,
+    "wis": 9
    },
    "skills": {
-    "perception": 18,
-    "stealth": 10
+    "perception": 16,
+    "stealth": 9
    },
    "darkvision": 120,
-   "cr": "28",
+   "cr": "21",
    "multiattack": true,
    "attacks": [
     {
      "name": "Bite",
-     "bonus": 13,
-     "damage": "43 (6d10 + 10) Piercing damage plus 21 (6d6) Thunder damage.",
-     "damageDice": "6d10+10",
+     "bonus": 15,
+     "damage": "26 (3d10 + 10) Piercing damage plus 7 (2d6) Thunder damage.",
+     "damageDice": "3d10+10",
      "damageType": "piercing",
-     "rider": "+ 6d6 thunder",
+     "rider": "+ 2d6 thunder",
      "ranged": false,
      "reachFt": 15,
      "repeat": 1
     },
     {
      "name": "Claw",
-     "bonus": 13,
-     "damage": "50 (9d8 + 10) Slashing damage.",
-     "damageDice": "9d8+10",
+     "bonus": 15,
+     "damage": "28 (4d8 + 10) Slashing damage.",
+     "damageDice": "4d8+10",
      "damageType": "slashing",
      "ranged": false,
      "reachFt": 15,
@@ -1735,9 +1740,9 @@
     },
     {
      "name": "Tail",
-     "bonus": 13,
-     "damage": "43 (6d10 + 10) Bludgeoning damage.",
-     "damageDice": "6d10+10",
+     "bonus": 15,
+     "damage": "26 (3d10 + 10) Bludgeoning damage.",
+     "damageDice": "3d10+10",
      "damageType": "bludgeoning",
      "ranged": false,
      "reachFt": 20,
@@ -1746,10 +1751,10 @@
     {
      "name": "Thunder Breath",
      "bonus": 0,
-     "damage": "Constitution Saving Throw: DC 25, each creature in a 90-foot Cone. Failure: 104 (19d10) Thunder damage, and the target is pushed 30 feet, has the Prone condition, and loses Concentration. Success: Half damage.",
+     "damage": "Constitution Saving Throw: DC 22, each creature in a 90-foot Cone. Failure: 71 (13d10) Thunder damage, and the target is pushed 30 feet, has the Prone condition, and loses Concentration. Success: Half damage.",
      "save": {
       "ability": "con",
-      "dc": 25,
+      "dc": 22,
       "halfOnSave": true
      },
      "ranged": true,
@@ -1757,7 +1762,7 @@
       90,
       90
      ],
-     "damageDice": "19d10",
+     "damageDice": "13d10",
      "damageType": "thunder",
      "rider": "the target is pushed 30 feet, has the Prone condition, and loses Concentration",
      "recharge": 5,
@@ -1770,7 +1775,7 @@
      }
     }
    ],
-   "traits": "Carrier's Imprint, Amphibious, Sea Camouflage, Attribute 20 Lock. Multiattack: The dragon makes one Bite attack and two Claw attacks.",
+   "traits": "Carrier's Imprint, Amphibious, Sea Camouflage, Legendary Resistance (3/Day), Attribute 20 Lock. Multiattack: The dragon makes one Bite attack and two Claw attacks.",
    "immunities": [
     "thunder"
    ],
@@ -1788,7 +1793,125 @@
     "Bite": {
      "extra": [
       {
-       "dice": "6d6",
+       "dice": "2d6",
+       "type": "thunder"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Thunder Breath": {
+     "prone": {},
+     "status": "kısmen",
+     "unsupported": "itme ve konsantrasyon kaybı (109: katalog-gucler ekler)"
+    }
+   }
+  },
+  {
+   "id": "alphawyrm",
+   "name": "Alphawyrm",
+   "size": "G",
+   "ac": 24,
+   "hp": 640,
+   "speed": 30,
+   "swim": 90,
+   "avatar": "boss/alphawyrm.webp",
+   "abilities": {
+    "str": 30,
+    "dex": 10,
+    "con": 30,
+    "int": 18,
+    "wis": 17,
+    "cha": 23
+   },
+   "saves": {
+    "dex": 8,
+    "wis": 11
+   },
+   "skills": {
+    "perception": 19,
+    "stealth": 8
+   },
+   "darkvision": 120,
+   "cr": "28",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 18,
+     "damage": "37 (5d10 + 10) Piercing damage plus 14 (4d6) Thunder damage.",
+     "damageDice": "5d10+10",
+     "damageType": "piercing",
+     "rider": "+ 4d6 thunder",
+     "ranged": false,
+     "reachFt": 15,
+     "repeat": 1
+    },
+    {
+     "name": "Claw",
+     "bonus": 18,
+     "damage": "37 (6d8 + 10) Slashing damage.",
+     "damageDice": "6d8+10",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 15,
+     "repeat": 2
+    },
+    {
+     "name": "Tail",
+     "bonus": 18,
+     "damage": "37 (5d10 + 10) Bludgeoning damage.",
+     "damageDice": "5d10+10",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 20,
+     "repeat": 0
+    },
+    {
+     "name": "Thunder Breath",
+     "bonus": 0,
+     "damage": "Constitution Saving Throw: DC 26, each creature in a 90-foot Cone. Failure: 99 (18d10) Thunder damage, and the target is pushed 30 feet, has the Prone condition, and loses Concentration. Success: Half damage.",
+     "save": {
+      "ability": "con",
+      "dc": 26,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      90,
+      90
+     ],
+     "damageDice": "18d10",
+     "damageType": "thunder",
+     "rider": "the target is pushed 30 feet, has the Prone condition, and loses Concentration",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "cone",
+      "sizeFt": 90,
+      "origin": "self",
+      "targets": "all"
+     }
+    }
+   ],
+   "traits": "Carrier's Imprint, Amphibious, Sea Camouflage, Legendary Resistance (4/Day), Attribute 20 Lock. Multiattack: The dragon makes one Bite attack and two Claw attacks.",
+   "immunities": [
+    "thunder"
+   ],
+   "unsupported": [
+    "Boyut: 4×4 = Gargantuan (19 altıgen); çok altıgen yalnız multiHex açıkken",
+    "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
+    "Trait: Sea Camouflage (suda gizlenme avantajı)",
+    "Trait: Attribute 20 Lock (Taşıyıcı'nın nitelik pasifi)",
+    "Thunder Breath: 30 ft itilir, Prone olur ve konsantrasyonu bozulur — yalnız veriyle bağlanan durumlar uygulanır",
+    "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Claw/Tail, Body Sweep/Wing Buffet, Elemental Pulse, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
+   ],
+   "creatureType": "dragon",
+   "kaynak": "katalog-f2",
+   "riders": {
+    "Bite": {
+     "extra": [
+      {
+       "dice": "4d6",
        "type": "thunder"
       }
      ],
@@ -1805,7 +1928,7 @@
    "id": "omeglet",
    "name": "Omeglet",
    "size": "M",
-   "ac": 16,
+   "ac": 17,
    "hp": 135,
    "speed": 40,
    "avatar": "boss/omeglet.webp",
@@ -1831,7 +1954,7 @@
    "attacks": [
     {
      "name": "Bite",
-     "bonus": 6,
+     "bonus": 7,
      "damage": "9 (1d10 + 4) Piercing damage plus 3 (1d6) Necrotic damage.",
      "damageDice": "1d10+4",
      "damageType": "piercing",
@@ -1842,9 +1965,9 @@
     },
     {
      "name": "Claw",
-     "bonus": 6,
-     "damage": "8 (1d8 + 4) Slashing damage.",
-     "damageDice": "1d8+4",
+     "bonus": 7,
+     "damage": "13 (2d8 + 4) Slashing damage.",
+     "damageDice": "2d8+4",
      "damageType": "slashing",
      "ranged": false,
      "reachFt": 5,
@@ -1853,7 +1976,7 @@
     {
      "name": "Necrotic Breath",
      "bonus": 0,
-     "damage": "Constitution Saving Throw: DC 15, each creature in a 30-foot Cone. Failure: 31 (7d8) Necrotic damage, and the target can't regain Hit Points for 1 round. Success: Half damage.",
+     "damage": "Constitution Saving Throw: DC 15, each creature in a 30-foot Cone. Failure: 40 (9d8) Necrotic damage, and the target can't regain Hit Points for 1 round. Success: Half damage.",
      "save": {
       "ability": "con",
       "dc": 15,
@@ -1864,7 +1987,7 @@
       30,
       30
      ],
-     "damageDice": "7d8",
+     "damageDice": "9d8",
      "damageType": "necrotic",
      "rider": "the target can't regain Hit Points for 1 round",
      "recharge": 5,
@@ -1906,8 +2029,8 @@
    "id": "omegyr",
    "name": "Omegyr",
    "size": "L",
-   "ac": 19,
-   "hp": 311,
+   "ac": 18,
+   "hp": 186,
    "speed": 40,
    "avatar": "boss/omegyr.webp",
    "abilities": {
@@ -1919,33 +2042,33 @@
     "cha": 19
    },
    "saves": {
-    "dex": 7,
-    "wis": 7
+    "dex": 5,
+    "wis": 5
    },
    "skills": {
-    "perception": 13,
-    "stealth": 7
+    "perception": 9,
+    "stealth": 5
    },
    "darkvision": 120,
-   "cr": "17",
+   "cr": "12",
    "multiattack": true,
    "attacks": [
     {
      "name": "Bite",
-     "bonus": 10,
-     "damage": "22 (3d10 + 6) Piercing damage plus 10 (3d6) Necrotic damage.",
+     "bonus": 11,
+     "damage": "22 (3d10 + 6) Piercing damage plus 3 (1d6) Necrotic damage.",
      "damageDice": "3d10+6",
      "damageType": "piercing",
-     "rider": "+ 3d6 necrotic",
+     "rider": "+ 1d6 necrotic",
      "ranged": false,
      "reachFt": 10,
      "repeat": 1
     },
     {
      "name": "Claw",
-     "bonus": 10,
-     "damage": "28 (5d8 + 6) Slashing damage.",
-     "damageDice": "5d8+6",
+     "bonus": 11,
+     "damage": "15 (2d8 + 6) Slashing damage.",
+     "damageDice": "2d8+6",
      "damageType": "slashing",
      "ranged": false,
      "reachFt": 10,
@@ -1954,10 +2077,10 @@
     {
      "name": "Necrotic Breath",
      "bonus": 0,
-     "damage": "Constitution Saving Throw: DC 20, each creature in a 60-foot Cone. Failure: 67 (15d8) Necrotic damage, and the target can't regain Hit Points for 1 round. Success: Half damage.",
+     "damage": "Constitution Saving Throw: DC 18, each creature in a 60-foot Cone. Failure: 54 (12d8) Necrotic damage, and the target can't regain Hit Points for 1 round. Success: Half damage.",
      "save": {
       "ability": "con",
-      "dc": 20,
+      "dc": 18,
       "halfOnSave": true
      },
      "ranged": true,
@@ -1965,7 +2088,7 @@
       60,
       60
      ],
-     "damageDice": "15d8",
+     "damageDice": "12d8",
      "damageType": "necrotic",
      "rider": "the target can't regain Hit Points for 1 round",
      "recharge": 5,
@@ -1996,7 +2119,7 @@
     "Bite": {
      "extra": [
       {
-       "dice": "3d6",
+       "dice": "1d6",
        "type": "necrotic"
       }
      ],
@@ -2008,8 +2131,8 @@
    "id": "omegadrake",
    "name": "Omegadrake",
    "size": "H",
-   "ac": 23,
-   "hp": 515,
+   "ac": 20,
+   "hp": 307,
    "speed": 50,
    "avatar": "boss/omegadrake.webp",
    "abilities": {
@@ -2021,33 +2144,33 @@
     "cha": 23
    },
    "saves": {
-    "dex": 10,
-    "wis": 10
+    "dex": 8,
+    "wis": 8
    },
    "skills": {
-    "perception": 18,
-    "stealth": 10
+    "perception": 14,
+    "stealth": 8
    },
    "darkvision": 120,
-   "cr": "26",
+   "cr": "19",
    "multiattack": true,
    "attacks": [
     {
      "name": "Bite",
-     "bonus": 12,
-     "damage": "41 (6d10 + 8) Piercing damage plus 17 (5d6) Necrotic damage.",
-     "damageDice": "6d10+8",
+     "bonus": 14,
+     "damage": "24 (3d10 + 8) Piercing damage plus 7 (2d6) Necrotic damage.",
+     "damageDice": "3d10+8",
      "damageType": "piercing",
-     "rider": "+ 5d6 necrotic",
+     "rider": "+ 2d6 necrotic",
      "ranged": false,
      "reachFt": 15,
      "repeat": 1
     },
     {
      "name": "Claw",
-     "bonus": 12,
-     "damage": "44 (8d8 + 8) Slashing damage.",
-     "damageDice": "8d8+8",
+     "bonus": 14,
+     "damage": "26 (4d8 + 8) Slashing damage.",
+     "damageDice": "4d8+8",
      "damageType": "slashing",
      "ranged": false,
      "reachFt": 15,
@@ -2055,9 +2178,9 @@
     },
     {
      "name": "Tail",
-     "bonus": 12,
-     "damage": "41 (6d10 + 8) Bludgeoning damage.",
-     "damageDice": "6d10+8",
+     "bonus": 14,
+     "damage": "24 (3d10 + 8) Bludgeoning damage.",
+     "damageDice": "3d10+8",
      "damageType": "bludgeoning",
      "ranged": false,
      "reachFt": 20,
@@ -2066,10 +2189,127 @@
     {
      "name": "Necrotic Breath",
      "bonus": 0,
-     "damage": "Constitution Saving Throw: DC 24, each creature in a 90-foot Cone. Failure: 93 (17d10) Necrotic damage, and the target can't regain Hit Points for 1 round, and its Hit Point maximum decreases by the damage taken. Success: Half damage.",
+     "damage": "Constitution Saving Throw: DC 21, each creature in a 90-foot Cone. Failure: 66 (12d10) Necrotic damage, and the target can't regain Hit Points for 1 round, and its Hit Point maximum decreases by the damage taken. Success: Half damage.",
      "save": {
       "ability": "con",
-      "dc": 24,
+      "dc": 21,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      90,
+      90
+     ],
+     "damageDice": "12d10",
+     "damageType": "necrotic",
+     "rider": "the target can't regain Hit Points for 1 round, and its Hit Point maximum decreases by the damage taken",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "cone",
+      "sizeFt": 90,
+      "origin": "self",
+      "targets": "all"
+     }
+    }
+   ],
+   "traits": "Carrier's Imprint, Legendary Resistance (3/Day), Attribute 20 Lock. Multiattack: The dragon makes one Bite attack and two Claw attacks.",
+   "immunities": [
+    "necrotic"
+   ],
+   "unsupported": [
+    "Boyut: 3×3 = Huge (7 altıgen); çok altıgen yalnız multiHex açıkken",
+    "Hız: Climb 40 ft (motorda yok)",
+    "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
+    "Trait: Attribute 20 Lock (Taşıyıcı'nın nitelik pasifi)",
+    "Necrotic Breath: 1 tur iyileşemez ve en yüksek canı aldığı hasar kadar düşer — yalnız veriyle bağlanan durumlar uygulanır",
+    "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Claw/Tail, Body Sweep/Wing Buffet, Elemental Pulse, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
+   ],
+   "creatureType": "dragon",
+   "kaynak": "katalog-f2",
+   "riders": {
+    "Bite": {
+     "extra": [
+      {
+       "dice": "2d6",
+       "type": "necrotic"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Necrotic Breath": {
+     "drainMax": {},
+     "status": "kısmen",
+     "unsupported": "iyileşme engeli (109: katalog-gucler ekler)"
+    }
+   }
+  },
+  {
+   "id": "omegawyrm",
+   "name": "Omegawyrm",
+   "size": "G",
+   "ac": 23,
+   "hp": 585,
+   "speed": 50,
+   "avatar": "boss/omegawyrm.webp",
+   "abilities": {
+    "str": 30,
+    "dex": 10,
+    "con": 30,
+    "int": 18,
+    "wis": 17,
+    "cha": 25
+   },
+   "saves": {
+    "dex": 8,
+    "wis": 11
+   },
+   "skills": {
+    "perception": 19,
+    "stealth": 8
+   },
+   "darkvision": 120,
+   "cr": "26",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 18,
+     "damage": "32 (4d10 + 10) Piercing damage plus 17 (5d6) Necrotic damage.",
+     "damageDice": "4d10+10",
+     "damageType": "piercing",
+     "rider": "+ 5d6 necrotic",
+     "ranged": false,
+     "reachFt": 15,
+     "repeat": 1
+    },
+    {
+     "name": "Claw",
+     "bonus": 18,
+     "damage": "32 (5d8 + 10) Slashing damage.",
+     "damageDice": "5d8+10",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 15,
+     "repeat": 2
+    },
+    {
+     "name": "Tail",
+     "bonus": 18,
+     "damage": "32 (4d10 + 10) Bludgeoning damage.",
+     "damageDice": "4d10+10",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 20,
+     "repeat": 0
+    },
+    {
+     "name": "Necrotic Breath",
+     "bonus": 0,
+     "damage": "Constitution Saving Throw: DC 25, each creature in a 90-foot Cone. Failure: 93 (17d10) Necrotic damage, and the target can't regain Hit Points for 1 round, and its Hit Point maximum decreases by the damage taken. Success: Half damage.",
+     "save": {
+      "ability": "con",
+      "dc": 25,
       "halfOnSave": true
      },
      "ranged": true,
@@ -2090,12 +2330,12 @@
      }
     }
    ],
-   "traits": "Carrier's Imprint, Attribute 20 Lock. Multiattack: The dragon makes one Bite attack and two Claw attacks.",
+   "traits": "Carrier's Imprint, Legendary Resistance (4/Day), Attribute 20 Lock. Multiattack: The dragon makes one Bite attack and two Claw attacks.",
    "immunities": [
     "necrotic"
    ],
    "unsupported": [
-    "Boyut: 3×3 = Huge (7 altıgen); çok altıgen yalnız multiHex açıkken",
+    "Boyut: 4×4 = Gargantuan (19 altıgen); çok altıgen yalnız multiHex açıkken",
     "Hız: Climb 40 ft (motorda yok)",
     "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
     "Trait: Attribute 20 Lock (Taşıyıcı'nın nitelik pasifi)",
@@ -2152,7 +2392,7 @@
    "attacks": [
     {
      "name": "Bite",
-     "bonus": 6,
+     "bonus": 7,
      "damage": "9 (1d10 + 4) Piercing damage plus 3 (1d6) Psychic damage.",
      "damageDice": "1d10+4",
      "damageType": "piercing",
@@ -2163,9 +2403,9 @@
     },
     {
      "name": "Claw",
-     "bonus": 6,
-     "damage": "8 (1d8 + 4) Slashing damage.",
-     "damageDice": "1d8+4",
+     "bonus": 7,
+     "damage": "13 (2d8 + 4) Slashing damage.",
+     "damageDice": "2d8+4",
      "damageType": "slashing",
      "ranged": false,
      "reachFt": 5,
@@ -2174,7 +2414,7 @@
     {
      "name": "Psychic Breath",
      "bonus": 0,
-     "damage": "Intelligence Saving Throw: DC 15, each creature in a 30-foot Cone. Failure: 31 (7d8) Psychic damage, and the target subtracts 1d4 from its next rolls. Success: Half damage.",
+     "damage": "Intelligence Saving Throw: DC 15, each creature in a 30-foot Cone. Failure: 40 (9d8) Psychic damage, and the target subtracts 1d4 from its next rolls. Success: Half damage.",
      "save": {
       "ability": "int",
       "dc": 15,
@@ -2185,7 +2425,7 @@
       30,
       30
      ],
-     "damageDice": "7d8",
+     "damageDice": "9d8",
      "damageType": "psychic",
      "rider": "the target subtracts 1d4 from its next rolls",
      "recharge": 5,
@@ -2227,8 +2467,8 @@
    "id": "deltyr",
    "name": "Deltyr",
    "size": "L",
-   "ac": 20,
-   "hp": 326,
+   "ac": 18,
+   "hp": 190,
    "speed": 30,
    "fly": 80,
    "avatar": "boss/deltyr.webp",
@@ -2241,33 +2481,33 @@
     "cha": 17
    },
    "saves": {
-    "dex": 7,
-    "wis": 8
+    "dex": 6,
+    "wis": 7
    },
    "skills": {
-    "perception": 14,
-    "stealth": 7
+    "perception": 12,
+    "stealth": 6
    },
    "darkvision": 120,
-   "cr": "18",
+   "cr": "13",
    "multiattack": true,
    "attacks": [
     {
      "name": "Bite",
-     "bonus": 10,
-     "damage": "28 (4d10 + 6) Piercing damage plus 14 (4d6) Psychic damage.",
-     "damageDice": "4d10+6",
+     "bonus": 11,
+     "damage": "17 (2d10 + 6) Piercing damage plus 10 (3d6) Psychic damage.",
+     "damageDice": "2d10+6",
      "damageType": "piercing",
-     "rider": "+ 4d6 psychic",
+     "rider": "+ 3d6 psychic",
      "ranged": false,
      "reachFt": 10,
      "repeat": 1
     },
     {
      "name": "Claw",
-     "bonus": 10,
-     "damage": "28 (5d8 + 6) Slashing damage.",
-     "damageDice": "5d8+6",
+     "bonus": 11,
+     "damage": "15 (2d8 + 6) Slashing damage.",
+     "damageDice": "2d8+6",
      "damageType": "slashing",
      "ranged": false,
      "reachFt": 10,
@@ -2276,10 +2516,10 @@
     {
      "name": "Psychic Breath",
      "bonus": 0,
-     "damage": "Intelligence Saving Throw: DC 20, each creature in a 60-foot Cone. Failure: 72 (16d8) Psychic damage, and the target subtracts 1d6 from its next rolls. Success: Half damage.",
+     "damage": "Intelligence Saving Throw: DC 18, each creature in a 60-foot Cone. Failure: 54 (12d8) Psychic damage, and the target subtracts 1d6 from its next rolls. Success: Half damage.",
      "save": {
       "ability": "int",
-      "dc": 20,
+      "dc": 18,
       "halfOnSave": true
      },
      "ranged": true,
@@ -2287,7 +2527,7 @@
       60,
       60
      ],
-     "damageDice": "16d8",
+     "damageDice": "12d8",
      "damageType": "psychic",
      "rider": "the target subtracts 1d6 from its next rolls",
      "recharge": 5,
@@ -2318,7 +2558,7 @@
     "Bite": {
      "extra": [
       {
-       "dice": "4d6",
+       "dice": "3d6",
        "type": "psychic"
       }
      ],
@@ -2330,8 +2570,8 @@
    "id": "deltadrake",
    "name": "Deltadrake",
    "size": "H",
-   "ac": 23,
-   "hp": 545,
+   "ac": 20,
+   "hp": 335,
    "speed": 30,
    "fly": 100,
    "avatar": "boss/deltadrake.webp",
@@ -2344,33 +2584,33 @@
     "cha": 21
    },
    "saves": {
-    "dex": 10,
-    "wis": 11
+    "dex": 8,
+    "wis": 9
    },
    "skills": {
-    "perception": 19,
-    "stealth": 10
+    "perception": 15,
+    "stealth": 8
    },
    "darkvision": 120,
-   "cr": "27",
+   "cr": "20",
    "multiattack": true,
    "attacks": [
     {
      "name": "Bite",
-     "bonus": 13,
-     "damage": "41 (6d10 + 8) Piercing damage plus 21 (6d6) Psychic damage.",
-     "damageDice": "6d10+8",
+     "bonus": 14,
+     "damage": "24 (3d10 + 8) Piercing damage plus 10 (3d6) Psychic damage.",
+     "damageDice": "3d10+8",
      "damageType": "piercing",
-     "rider": "+ 6d6 psychic",
+     "rider": "+ 3d6 psychic",
      "ranged": false,
      "reachFt": 15,
      "repeat": 1
     },
     {
      "name": "Claw",
-     "bonus": 13,
-     "damage": "48 (9d8 + 8) Slashing damage.",
-     "damageDice": "9d8+8",
+     "bonus": 14,
+     "damage": "26 (4d8 + 8) Slashing damage.",
+     "damageDice": "4d8+8",
      "damageType": "slashing",
      "ranged": false,
      "reachFt": 15,
@@ -2378,9 +2618,9 @@
     },
     {
      "name": "Tail",
-     "bonus": 13,
-     "damage": "41 (6d10 + 8) Bludgeoning damage.",
-     "damageDice": "6d10+8",
+     "bonus": 14,
+     "damage": "24 (3d10 + 8) Bludgeoning damage.",
+     "damageDice": "3d10+8",
      "damageType": "bludgeoning",
      "ranged": false,
      "reachFt": 20,
@@ -2389,10 +2629,10 @@
     {
      "name": "Psychic Breath",
      "bonus": 0,
-     "damage": "Intelligence Saving Throw: DC 24, each creature in a 90-foot Cone. Failure: 99 (18d10) Psychic damage, and the target has the Stunned condition for 1 round and loses all its Resistances for 1 round. Success: Half damage.",
+     "damage": "Intelligence Saving Throw: DC 21, each creature in a 90-foot Cone. Failure: 66 (12d10) Psychic damage, and the target has the Stunned condition for 1 round and loses all its Resistances for 1 round. Success: Half damage.",
      "save": {
       "ability": "int",
-      "dc": 24,
+      "dc": 21,
       "halfOnSave": true
      },
      "ranged": true,
@@ -2400,7 +2640,7 @@
       90,
       90
      ],
-     "damageDice": "18d10",
+     "damageDice": "12d10",
      "damageType": "psychic",
      "rider": "the target has the Stunned condition for 1 round and loses all its Resistances for 1 round",
      "recharge": 5,
@@ -2413,7 +2653,7 @@
      }
     }
    ],
-   "traits": "Uçma 100 ft. Carrier's Imprint, Wingless Flight, Attribute 20 Lock. Multiattack: The dragon makes one Bite attack and two Claw attacks.",
+   "traits": "Uçma 100 ft. Carrier's Imprint, Wingless Flight, Legendary Resistance (3/Day), Attribute 20 Lock. Multiattack: The dragon makes one Bite attack and two Claw attacks.",
    "immunities": [
     "psychic"
    ],
@@ -2431,7 +2671,132 @@
     "Bite": {
      "extra": [
       {
-       "dice": "6d6",
+       "dice": "3d6",
+       "type": "psychic"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Psychic Breath": {
+     "conditions": [
+      {
+       "condition": "Stunned",
+       "owner": "target",
+       "end": "turnEnd",
+       "rounds": 1
+      }
+     ],
+     "status": "kısmen",
+     "unsupported": "direnç kaybı (109: katalog-gucler ekler)"
+    }
+   }
+  },
+  {
+   "id": "deltawyrm",
+   "name": "Deltawyrm",
+   "size": "G",
+   "ac": 24,
+   "hp": 613,
+   "speed": 30,
+   "fly": 100,
+   "avatar": "boss/deltawyrm.webp",
+   "abilities": {
+    "str": 30,
+    "dex": 10,
+    "con": 29,
+    "int": 22,
+    "wis": 19,
+    "cha": 23
+   },
+   "saves": {
+    "dex": 8,
+    "wis": 12
+   },
+   "skills": {
+    "perception": 20,
+    "stealth": 8
+   },
+   "darkvision": 120,
+   "cr": "27",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 18,
+     "damage": "32 (4d10 + 10) Piercing damage plus 14 (4d6) Psychic damage.",
+     "damageDice": "4d10+10",
+     "damageType": "piercing",
+     "rider": "+ 4d6 psychic",
+     "ranged": false,
+     "reachFt": 15,
+     "repeat": 1
+    },
+    {
+     "name": "Claw",
+     "bonus": 18,
+     "damage": "37 (6d8 + 10) Slashing damage.",
+     "damageDice": "6d8+10",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 15,
+     "repeat": 2
+    },
+    {
+     "name": "Tail",
+     "bonus": 18,
+     "damage": "32 (4d10 + 10) Bludgeoning damage.",
+     "damageDice": "4d10+10",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 20,
+     "repeat": 0
+    },
+    {
+     "name": "Psychic Breath",
+     "bonus": 0,
+     "damage": "Intelligence Saving Throw: DC 26, each creature in a 90-foot Cone. Failure: 93 (17d10) Psychic damage, and the target has the Stunned condition for 1 round and loses all its Resistances for 1 round. Success: Half damage.",
+     "save": {
+      "ability": "int",
+      "dc": 26,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      90,
+      90
+     ],
+     "damageDice": "17d10",
+     "damageType": "psychic",
+     "rider": "the target has the Stunned condition for 1 round and loses all its Resistances for 1 round",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "cone",
+      "sizeFt": 90,
+      "origin": "self",
+      "targets": "all"
+     }
+    }
+   ],
+   "traits": "Uçma 100 ft. Carrier's Imprint, Wingless Flight, Legendary Resistance (4/Day), Attribute 20 Lock. Multiattack: The dragon makes one Bite attack and two Claw attacks.",
+   "immunities": [
+    "psychic"
+   ],
+   "unsupported": [
+    "Boyut: 4×4 = Gargantuan (19 altıgen); çok altıgen yalnız multiHex açıkken",
+    "Hız: Hover (motorda yok)",
+    "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
+    "Trait: Attribute 20 Lock (Taşıyıcı'nın nitelik pasifi)",
+    "Psychic Breath: 1 tur Stunned olur ve bütün dirençlerini 1 tur kaybeder — yalnız veriyle bağlanan durumlar uygulanır",
+    "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Claw/Tail, Body Sweep/Wing Buffet, Elemental Pulse, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
+   ],
+   "creatureType": "dragon",
+   "kaynak": "katalog-f2",
+   "riders": {
+    "Bite": {
+     "extra": [
+      {
+       "dice": "4d6",
        "type": "psychic"
       }
      ],
@@ -2455,7 +2820,7 @@
    "id": "sigmlet",
    "name": "Sigmlet",
    "size": "M",
-   "ac": 16,
+   "ac": 17,
    "hp": 120,
    "speed": 30,
    "fly": 60,
@@ -2482,9 +2847,9 @@
    "attacks": [
     {
      "name": "Bite",
-     "bonus": 6,
-     "damage": "9 (1d10 + 4) Piercing damage plus 3 (1d6) Radiant damage.",
-     "damageDice": "1d10+4",
+     "bonus": 7,
+     "damage": "15 (2d10 + 4) Piercing damage plus 3 (1d6) Radiant damage.",
+     "damageDice": "2d10+4",
      "damageType": "piercing",
      "rider": "+ 1d6 radiant",
      "ranged": false,
@@ -2493,7 +2858,7 @@
     },
     {
      "name": "Claw",
-     "bonus": 6,
+     "bonus": 7,
      "damage": "8 (1d8 + 4) Slashing damage.",
      "damageDice": "1d8+4",
      "damageType": "slashing",
@@ -2504,7 +2869,7 @@
     {
      "name": "Radiant Breath",
      "bonus": 0,
-     "damage": "Constitution Saving Throw: DC 15, each creature in a 30-foot Cone. Failure: 27 (6d8) Radiant damage, and the target has the Blinded condition for 1 round. Success: Half damage.",
+     "damage": "Constitution Saving Throw: DC 15, each creature in a 30-foot Cone. Failure: 36 (8d8) Radiant damage, and the target has the Blinded condition for 1 round. Success: Half damage.",
      "save": {
       "ability": "con",
       "dc": 15,
@@ -2515,7 +2880,7 @@
       30,
       30
      ],
-     "damageDice": "6d8",
+     "damageDice": "8d8",
      "damageType": "radiant",
      "rider": "the target has the Blinded condition for 1 round",
      "recharge": 5,
@@ -2567,8 +2932,8 @@
    "id": "sigmyr",
    "name": "Sigmyr",
    "size": "L",
-   "ac": 19,
-   "hp": 296,
+   "ac": 18,
+   "hp": 182,
    "speed": 40,
    "fly": 80,
    "avatar": "boss/sigmyr.webp",
@@ -2581,33 +2946,33 @@
     "cha": 21
    },
    "saves": {
-    "dex": 7,
-    "wis": 6
+    "dex": 6,
+    "wis": 5
    },
    "skills": {
-    "perception": 11,
-    "stealth": 7
+    "perception": 9,
+    "stealth": 6
    },
    "darkvision": 120,
-   "cr": "16",
+   "cr": "11",
    "multiattack": true,
    "attacks": [
     {
      "name": "Bite",
-     "bonus": 9,
-     "damage": "22 (3d10 + 6) Piercing damage plus 10 (3d6) Radiant damage.",
-     "damageDice": "3d10+6",
+     "bonus": 10,
+     "damage": "17 (2d10 + 6) Piercing damage plus 7 (2d6) Radiant damage.",
+     "damageDice": "2d10+6",
      "damageType": "piercing",
-     "rider": "+ 3d6 radiant",
+     "rider": "+ 2d6 radiant",
      "ranged": false,
      "reachFt": 10,
      "repeat": 1
     },
     {
      "name": "Claw",
-     "bonus": 9,
-     "damage": "28 (5d8 + 6) Slashing damage.",
-     "damageDice": "5d8+6",
+     "bonus": 10,
+     "damage": "15 (2d8 + 6) Slashing damage.",
+     "damageDice": "2d8+6",
      "damageType": "slashing",
      "ranged": false,
      "reachFt": 10,
@@ -2616,10 +2981,10 @@
     {
      "name": "Radiant Breath",
      "bonus": 0,
-     "damage": "Constitution Saving Throw: DC 19, each creature in a 60-foot Cone. Failure: 63 (14d8) Radiant damage, and the target has the Blinded condition for 1 round. Success: Half damage.",
+     "damage": "Constitution Saving Throw: DC 17, each creature in a 60-foot Cone. Failure: 54 (12d8) Radiant damage, and the target has the Blinded condition for 1 round. Success: Half damage.",
      "save": {
       "ability": "con",
-      "dc": 19,
+      "dc": 17,
       "halfOnSave": true
      },
      "ranged": true,
@@ -2627,7 +2992,7 @@
       60,
       60
      ],
-     "damageDice": "14d8",
+     "damageDice": "12d8",
      "damageType": "radiant",
      "rider": "the target has the Blinded condition for 1 round",
      "recharge": 5,
@@ -2650,6 +3015,252 @@
     "Trait: Mount Bond (binek bağı ve binicinin kazanımları)",
     "Radiant Breath: 1 tur Blinded olur — yalnız veriyle bağlanan durumlar uygulanır",
     "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Claw, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
+   ],
+   "creatureType": "dragon",
+   "kaynak": "katalog-f2",
+   "riders": {
+    "Bite": {
+     "extra": [
+      {
+       "dice": "2d6",
+       "type": "radiant"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Radiant Breath": {
+     "conditions": [
+      {
+       "condition": "Blinded",
+       "owner": "target",
+       "end": "turnEnd",
+       "rounds": 1
+      }
+     ],
+     "status": "uygulandı"
+    }
+   }
+  },
+  {
+   "id": "sigmadrake",
+   "name": "Sigmadrake",
+   "size": "H",
+   "ac": 19,
+   "hp": 278,
+   "speed": 40,
+   "fly": 80,
+   "avatar": "boss/sigmadrake.webp",
+   "abilities": {
+    "str": 27,
+    "dex": 16,
+    "con": 25,
+    "int": 16,
+    "wis": 15,
+    "cha": 25
+   },
+   "saves": {
+    "dex": 9,
+    "wis": 8
+   },
+   "skills": {
+    "perception": 14,
+    "stealth": 9
+   },
+   "darkvision": 120,
+   "cr": "18",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 14,
+     "damage": "13 (1d10 + 8) Piercing damage plus 14 (4d6) Radiant damage.",
+     "damageDice": "1d10+8",
+     "damageType": "piercing",
+     "rider": "+ 4d6 radiant",
+     "ranged": false,
+     "reachFt": 15,
+     "repeat": 1
+    },
+    {
+     "name": "Claw",
+     "bonus": 14,
+     "damage": "26 (4d8 + 8) Slashing damage.",
+     "damageDice": "4d8+8",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 15,
+     "repeat": 2
+    },
+    {
+     "name": "Tail",
+     "bonus": 14,
+     "damage": "13 (1d10 + 8) Bludgeoning damage.",
+     "damageDice": "1d10+8",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 20,
+     "repeat": 0
+    },
+    {
+     "name": "Radiant Breath",
+     "bonus": 0,
+     "damage": "Constitution Saving Throw: DC 21, each creature in a 90-foot Cone. Failure: 60 (11d10) Radiant damage, and the target has the Blinded condition for 1 round. Success: Half damage.",
+     "save": {
+      "ability": "con",
+      "dc": 21,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      90,
+      90
+     ],
+     "damageDice": "11d10",
+     "damageType": "radiant",
+     "rider": "the target has the Blinded condition for 1 round",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "cone",
+      "sizeFt": 90,
+      "origin": "self",
+      "targets": "all"
+     }
+    }
+   ],
+   "traits": "Uçma 80 ft. Carrier's Imprint, Legendary Resistance (3/Day), Attribute 20 Lock. Multiattack: The dragon makes one Bite attack and two Claw attacks.",
+   "immunities": [
+    "radiant"
+   ],
+   "unsupported": [
+    "Boyut: 3×3 = Huge (7 altıgen); çok altıgen yalnız multiHex açıkken",
+    "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
+    "Trait: Attribute 20 Lock (Taşıyıcı'nın nitelik pasifi)",
+    "Radiant Breath: 1 tur Blinded olur — yalnız veriyle bağlanan durumlar uygulanır",
+    "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Claw/Tail, Body Sweep/Wing Buffet, Elemental Pulse, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
+   ],
+   "creatureType": "dragon",
+   "kaynak": "katalog-f2",
+   "riders": {
+    "Bite": {
+     "extra": [
+      {
+       "dice": "4d6",
+       "type": "radiant"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Radiant Breath": {
+     "conditions": [
+      {
+       "condition": "Blinded",
+       "owner": "target",
+       "end": "turnEnd",
+       "rounds": 1
+      }
+     ],
+     "status": "uygulandı"
+    }
+   }
+  },
+  {
+   "id": "sigmawyrm",
+   "name": "Sigmawyrm",
+   "size": "G",
+   "ac": 23,
+   "hp": 555,
+   "speed": 40,
+   "fly": 80,
+   "avatar": "boss/sigmawyrm.webp",
+   "abilities": {
+    "str": 30,
+    "dex": 12,
+    "con": 29,
+    "int": 18,
+    "wis": 17,
+    "cha": 27
+   },
+   "saves": {
+    "dex": 9,
+    "wis": 11
+   },
+   "skills": {
+    "perception": 19,
+    "stealth": 9
+   },
+   "darkvision": 120,
+   "cr": "25",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 18,
+     "damage": "32 (4d10 + 10) Piercing damage plus 10 (3d6) Radiant damage.",
+     "damageDice": "4d10+10",
+     "damageType": "piercing",
+     "rider": "+ 3d6 radiant",
+     "ranged": false,
+     "reachFt": 15,
+     "repeat": 1
+    },
+    {
+     "name": "Claw",
+     "bonus": 18,
+     "damage": "32 (5d8 + 10) Slashing damage.",
+     "damageDice": "5d8+10",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 15,
+     "repeat": 2
+    },
+    {
+     "name": "Tail",
+     "bonus": 18,
+     "damage": "32 (4d10 + 10) Bludgeoning damage.",
+     "damageDice": "4d10+10",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 20,
+     "repeat": 0
+    },
+    {
+     "name": "Radiant Breath",
+     "bonus": 0,
+     "damage": "Constitution Saving Throw: DC 25, each creature in a 90-foot Cone. Failure: 88 (16d10) Radiant damage, and the target has the Blinded condition for 1 round. Success: Half damage.",
+     "save": {
+      "ability": "con",
+      "dc": 25,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      90,
+      90
+     ],
+     "damageDice": "16d10",
+     "damageType": "radiant",
+     "rider": "the target has the Blinded condition for 1 round",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "cone",
+      "sizeFt": 90,
+      "origin": "self",
+      "targets": "all"
+     }
+    }
+   ],
+   "traits": "Uçma 80 ft. Carrier's Imprint, Legendary Resistance (4/Day), Attribute 20 Lock. Multiattack: The dragon makes one Bite attack and two Claw attacks.",
+   "immunities": [
+    "radiant"
+   ],
+   "unsupported": [
+    "Boyut: 4×4 = Gargantuan (19 altıgen); çok altıgen yalnız multiHex açıkken",
+    "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
+    "Trait: Attribute 20 Lock (Taşıyıcı'nın nitelik pasifi)",
+    "Radiant Breath: 1 tur Blinded olur — yalnız veriyle bağlanan durumlar uygulanır",
+    "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Claw/Tail, Body Sweep/Wing Buffet, Elemental Pulse, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
    ],
    "creatureType": "dragon",
    "kaynak": "katalog-f2",
@@ -2677,136 +3288,12 @@
    }
   },
   {
-   "id": "sigmadrake",
-   "name": "Sigmadrake",
-   "size": "H",
-   "ac": 22,
-   "hp": 480,
-   "speed": 40,
-   "fly": 80,
-   "avatar": "boss/sigmadrake.webp",
-   "abilities": {
-    "str": 27,
-    "dex": 16,
-    "con": 25,
-    "int": 16,
-    "wis": 15,
-    "cha": 25
-   },
-   "saves": {
-    "dex": 11,
-    "wis": 10
-   },
-   "skills": {
-    "perception": 18,
-    "stealth": 11
-   },
-   "darkvision": 120,
-   "cr": "25",
-   "multiattack": true,
-   "attacks": [
-    {
-     "name": "Bite",
-     "bonus": 12,
-     "damage": "35 (5d10 + 8) Piercing damage plus 17 (5d6) Radiant damage.",
-     "damageDice": "5d10+8",
-     "damageType": "piercing",
-     "rider": "+ 5d6 radiant",
-     "ranged": false,
-     "reachFt": 15,
-     "repeat": 1
-    },
-    {
-     "name": "Claw",
-     "bonus": 12,
-     "damage": "39 (7d8 + 8) Slashing damage.",
-     "damageDice": "7d8+8",
-     "damageType": "slashing",
-     "ranged": false,
-     "reachFt": 15,
-     "repeat": 2
-    },
-    {
-     "name": "Tail",
-     "bonus": 12,
-     "damage": "35 (5d10 + 8) Bludgeoning damage.",
-     "damageDice": "5d10+8",
-     "damageType": "bludgeoning",
-     "ranged": false,
-     "reachFt": 20,
-     "repeat": 0
-    },
-    {
-     "name": "Radiant Breath",
-     "bonus": 0,
-     "damage": "Constitution Saving Throw: DC 23, each creature in a 90-foot Cone. Failure: 88 (16d10) Radiant damage, and the target has the Blinded condition for 1 round. Success: Half damage.",
-     "save": {
-      "ability": "con",
-      "dc": 23,
-      "halfOnSave": true
-     },
-     "ranged": true,
-     "range": [
-      90,
-      90
-     ],
-     "damageDice": "16d10",
-     "damageType": "radiant",
-     "rider": "the target has the Blinded condition for 1 round",
-     "recharge": 5,
-     "repeat": 0,
-     "area": {
-      "shape": "cone",
-      "sizeFt": 90,
-      "origin": "self",
-      "targets": "all"
-     }
-    }
-   ],
-   "traits": "Uçma 80 ft. Carrier's Imprint, Attribute 20 Lock. Multiattack: The dragon makes one Bite attack and two Claw attacks.",
-   "immunities": [
-    "radiant"
-   ],
-   "unsupported": [
-    "Boyut: 3×3 = Huge (7 altıgen); çok altıgen yalnız multiHex açıkken",
-    "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
-    "Trait: Attribute 20 Lock (Taşıyıcı'nın nitelik pasifi)",
-    "Radiant Breath: 1 tur Blinded olur — yalnız veriyle bağlanan durumlar uygulanır",
-    "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Claw/Tail, Body Sweep/Wing Buffet, Elemental Pulse, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
-   ],
-   "creatureType": "dragon",
-   "kaynak": "katalog-f2",
-   "riders": {
-    "Bite": {
-     "extra": [
-      {
-       "dice": "5d6",
-       "type": "radiant"
-      }
-     ],
-     "status": "uygulandı"
-    },
-    "Radiant Breath": {
-     "conditions": [
-      {
-       "condition": "Blinded",
-       "owner": "target",
-       "end": "turnEnd",
-       "rounds": 1
-      }
-     ],
-     "status": "uygulandı"
-    }
-   }
-  },
-  {
    "id": "gamlet",
    "name": "Gamlet",
    "size": "M",
-   "ac": 18,
+   "ac": 17,
    "hp": 175,
    "speed": 30,
-   "fly": 60,
    "avatar": "boss/gamlet.webp",
    "abilities": {
     "str": 19,
@@ -2830,20 +3317,20 @@
    "attacks": [
     {
      "name": "Bite",
-     "bonus": 7,
-     "damage": "9 (1d10 + 4) Piercing damage plus 3 (1d6) Force damage.",
-     "damageDice": "1d10+4",
+     "bonus": 8,
+     "damage": "15 (2d10 + 4) Piercing damage plus 7 (2d6) Force damage.",
+     "damageDice": "2d10+4",
      "damageType": "piercing",
-     "rider": "+ 1d6 force",
+     "rider": "+ 2d6 force",
      "ranged": false,
      "reachFt": 5,
      "repeat": 1
     },
     {
      "name": "Claw",
-     "bonus": 7,
-     "damage": "8 (1d8 + 4) Slashing damage.",
-     "damageDice": "1d8+4",
+     "bonus": 8,
+     "damage": "13 (2d8 + 4) Slashing damage.",
+     "damageDice": "2d8+4",
      "damageType": "slashing",
      "ranged": false,
      "reachFt": 5,
@@ -2852,10 +3339,10 @@
     {
      "name": "Force Breath",
      "bonus": 0,
-     "damage": "Strength Saving Throw: DC 16, each creature in a 30-foot Cone. Failure: 36 (8d8) Force damage, and the target is pulled 10 feet. Success: Half damage.",
+     "damage": "Strength Saving Throw: DC 15, each creature in a 30-foot Cone. Failure: 45 (10d8) Force damage, and the target is pulled 10 feet. Success: Half damage.",
      "save": {
       "ability": "str",
-      "dc": 16,
+      "dc": 15,
       "halfOnSave": true
      },
      "ranged": true,
@@ -2863,7 +3350,7 @@
       30,
       30
      ],
-     "damageDice": "8d8",
+     "damageDice": "10d8",
      "damageType": "force",
      "rider": "the target is pulled 10 feet",
      "recharge": 5,
@@ -2876,7 +3363,7 @@
      }
     }
    ],
-   "traits": "Uçma 60 ft. Carrier's Imprint. Multiattack: The dragon makes one Bite attack and two Claw attacks.",
+   "traits": "Carrier's Imprint. Multiattack: The dragon makes one Bite attack and two Claw attacks.",
    "immunities": [
     "force"
    ],
@@ -2892,7 +3379,7 @@
     "Bite": {
      "extra": [
       {
-       "dice": "1d6",
+       "dice": "2d6",
        "type": "force"
       }
      ],
@@ -2904,10 +3391,9 @@
    "id": "gammyr",
    "name": "Gammyr",
    "size": "L",
-   "ac": 21,
-   "hp": 356,
+   "ac": 19,
+   "hp": 210,
    "speed": 40,
-   "fly": 80,
    "avatar": "boss/gammyr.webp",
    "abilities": {
     "str": 23,
@@ -2918,33 +3404,33 @@
     "cha": 17
    },
    "saves": {
-    "dex": 7,
-    "wis": 9
+    "dex": 6,
+    "wis": 8
    },
    "skills": {
-    "perception": 15,
-    "stealth": 7
+    "perception": 13,
+    "stealth": 6
    },
    "darkvision": 120,
-   "cr": "20",
+   "cr": "15",
    "multiattack": true,
    "attacks": [
     {
      "name": "Bite",
-     "bonus": 10,
-     "damage": "28 (4d10 + 6) Piercing damage plus 14 (4d6) Force damage.",
-     "damageDice": "4d10+6",
+     "bonus": 12,
+     "damage": "17 (2d10 + 6) Piercing damage plus 7 (2d6) Force damage.",
+     "damageDice": "2d10+6",
      "damageType": "piercing",
-     "rider": "+ 4d6 force",
+     "rider": "+ 2d6 force",
      "ranged": false,
      "reachFt": 10,
      "repeat": 1
     },
     {
      "name": "Claw",
-     "bonus": 10,
-     "damage": "33 (6d8 + 6) Slashing damage.",
-     "damageDice": "6d8+6",
+     "bonus": 12,
+     "damage": "19 (3d8 + 6) Slashing damage.",
+     "damageDice": "3d8+6",
      "damageType": "slashing",
      "ranged": false,
      "reachFt": 10,
@@ -2953,10 +3439,10 @@
     {
      "name": "Force Breath",
      "bonus": 0,
-     "damage": "Strength Saving Throw: DC 22, each creature in a 60-foot Cone. Failure: 76 (17d8) Force damage, and the target is pulled 15 feet and its Speed becomes 0. Success: Half damage.",
+     "damage": "Strength Saving Throw: DC 19, each creature in a 60-foot Cone. Failure: 58 (13d8) Force damage, and the target is pulled 15 feet and its Speed becomes 0. Success: Half damage.",
      "save": {
       "ability": "str",
-      "dc": 22,
+      "dc": 19,
       "halfOnSave": true
      },
      "ranged": true,
@@ -2964,7 +3450,7 @@
       60,
       60
      ],
-     "damageDice": "17d8",
+     "damageDice": "13d8",
      "damageType": "force",
      "rider": "the target is pulled 15 feet and its Speed becomes 0",
      "recharge": 5,
@@ -2977,7 +3463,7 @@
      }
     }
    ],
-   "traits": "Uçma 80 ft. Carrier's Imprint, Mount Bond. Multiattack: The dragon makes one Bite attack and two Claw attacks.",
+   "traits": "Carrier's Imprint, Mount Bond. Multiattack: The dragon makes one Bite attack and two Claw attacks.",
    "immunities": [
     "force"
    ],
@@ -2994,7 +3480,7 @@
     "Bite": {
      "extra": [
       {
-       "dice": "4d6",
+       "dice": "2d6",
        "type": "force"
       }
      ],
@@ -3006,10 +3492,9 @@
    "id": "gammadrake",
    "name": "Gammadrake",
    "size": "H",
-   "ac": 25,
-   "hp": 650,
+   "ac": 21,
+   "hp": 420,
    "speed": 40,
-   "fly": 80,
    "avatar": "boss/gammadrake.webp",
    "abilities": {
     "str": 27,
@@ -3020,33 +3505,33 @@
     "cha": 21
    },
    "saves": {
-    "dex": 11,
-    "wis": 13
+    "dex": 9,
+    "wis": 11
    },
    "skills": {
-    "perception": 22,
-    "stealth": 11
+    "perception": 18,
+    "stealth": 9
    },
    "darkvision": 120,
-   "cr": "30",
+   "cr": "22",
    "multiattack": true,
    "attacks": [
     {
      "name": "Bite",
-     "bonus": 14,
-     "damage": "52 (8d10 + 8) Piercing damage plus 24 (7d6) Force damage.",
-     "damageDice": "8d10+8",
+     "bonus": 15,
+     "damage": "24 (3d10 + 8) Piercing damage plus 17 (5d6) Force damage.",
+     "damageDice": "3d10+8",
      "damageType": "piercing",
-     "rider": "+ 7d6 force",
+     "rider": "+ 5d6 force",
      "ranged": false,
      "reachFt": 15,
      "repeat": 1
     },
     {
      "name": "Claw",
-     "bonus": 14,
-     "damage": "57 (11d8 + 8) Slashing damage.",
-     "damageDice": "11d8+8",
+     "bonus": 15,
+     "damage": "26 (4d8 + 8) Slashing damage.",
+     "damageDice": "4d8+8",
      "damageType": "slashing",
      "ranged": false,
      "reachFt": 15,
@@ -3054,9 +3539,9 @@
     },
     {
      "name": "Tail",
-     "bonus": 14,
-     "damage": "52 (8d10 + 8) Bludgeoning damage.",
-     "damageDice": "8d10+8",
+     "bonus": 15,
+     "damage": "24 (3d10 + 8) Bludgeoning damage.",
+     "damageDice": "3d10+8",
      "damageType": "bludgeoning",
      "ranged": false,
      "reachFt": 20,
@@ -3065,10 +3550,10 @@
     {
      "name": "Force Breath",
      "bonus": 0,
-     "damage": "Strength Saving Throw: DC 26, each creature in a 90-foot Cone. Failure: 110 (20d10) Force damage, and the target is pulled 30 feet, stops flying, and its Speed becomes 0. Success: Half damage.",
+     "damage": "Strength Saving Throw: DC 22, each creature in a 90-foot Cone. Failure: 77 (14d10) Force damage, and the target is pulled 30 feet, stops flying, and its Speed becomes 0. Success: Half damage.",
      "save": {
       "ability": "str",
-      "dc": 26,
+      "dc": 22,
       "halfOnSave": true
      },
      "ranged": true,
@@ -3076,7 +3561,7 @@
       90,
       90
      ],
-     "damageDice": "20d10",
+     "damageDice": "14d10",
      "damageType": "force",
      "rider": "the target is pulled 30 feet, stops flying, and its Speed becomes 0",
      "recharge": 5,
@@ -3089,7 +3574,7 @@
      }
     }
    ],
-   "traits": "Uçma 80 ft. Carrier's Imprint, Attribute 20 Lock. Multiattack: The dragon makes one Bite attack and two Claw attacks.",
+   "traits": "Carrier's Imprint, Legendary Resistance (3/Day), Attribute 20 Lock. Multiattack: The dragon makes one Bite attack and two Claw attacks.",
    "immunities": [
     "force"
    ],
@@ -3106,7 +3591,118 @@
     "Bite": {
      "extra": [
       {
-       "dice": "7d6",
+       "dice": "5d6",
+       "type": "force"
+      }
+     ],
+     "status": "uygulandı"
+    }
+   }
+  },
+  {
+   "id": "gammawyrm",
+   "name": "Gammawyrm",
+   "size": "G",
+   "ac": 25,
+   "hp": 669,
+   "speed": 40,
+   "avatar": "boss/gammawyrm.webp",
+   "abilities": {
+    "str": 30,
+    "dex": 10,
+    "con": 29,
+    "int": 20,
+    "wis": 21,
+    "cha": 23
+   },
+   "saves": {
+    "dex": 9,
+    "wis": 14
+   },
+   "skills": {
+    "perception": 23,
+    "stealth": 9
+   },
+   "darkvision": 120,
+   "cr": "29",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 19,
+     "damage": "32 (4d10 + 10) Piercing damage plus 17 (5d6) Force damage.",
+     "damageDice": "4d10+10",
+     "damageType": "piercing",
+     "rider": "+ 5d6 force",
+     "ranged": false,
+     "reachFt": 15,
+     "repeat": 1
+    },
+    {
+     "name": "Claw",
+     "bonus": 19,
+     "damage": "41 (7d8 + 10) Slashing damage.",
+     "damageDice": "7d8+10",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 15,
+     "repeat": 2
+    },
+    {
+     "name": "Tail",
+     "bonus": 19,
+     "damage": "32 (4d10 + 10) Bludgeoning damage.",
+     "damageDice": "4d10+10",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 20,
+     "repeat": 0
+    },
+    {
+     "name": "Force Breath",
+     "bonus": 0,
+     "damage": "Strength Saving Throw: DC 27, each creature in a 90-foot Cone. Failure: 104 (19d10) Force damage, and the target is pulled 30 feet, stops flying, and its Speed becomes 0. Success: Half damage.",
+     "save": {
+      "ability": "str",
+      "dc": 27,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      90,
+      90
+     ],
+     "damageDice": "19d10",
+     "damageType": "force",
+     "rider": "the target is pulled 30 feet, stops flying, and its Speed becomes 0",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "cone",
+      "sizeFt": 90,
+      "origin": "self",
+      "targets": "all"
+     }
+    }
+   ],
+   "traits": "Carrier's Imprint, Legendary Resistance (4/Day), Attribute 20 Lock. Multiattack: The dragon makes one Bite attack and two Claw attacks.",
+   "immunities": [
+    "force"
+   ],
+   "unsupported": [
+    "Boyut: 4×4 = Gargantuan (19 altıgen); çok altıgen yalnız multiHex açıkken",
+    "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
+    "Trait: Attribute 20 Lock (Taşıyıcı'nın nitelik pasifi)",
+    "Force Breath: 30 ft çekilir, uçuşu biter ve hızı 0 olur — yalnız veriyle bağlanan durumlar uygulanır",
+    "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Claw/Tail, Body Sweep/Wing Buffet, Elemental Pulse, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
+   ],
+   "creatureType": "dragon",
+   "kaynak": "katalog-f2",
+   "riders": {
+    "Bite": {
+     "extra": [
+      {
+       "dice": "5d6",
        "type": "force"
       }
      ],
@@ -3270,6 +3866,11 @@
    "alignment": "Lawful Neutral",
    "conditionImmunities": []
   },
+  "alphawyrm": {
+   "type": "dragon",
+   "alignment": "Lawful Neutral",
+   "conditionImmunities": []
+  },
   "omeglet": {
    "type": "dragon",
    "alignment": "Chaotic Neutral",
@@ -3283,6 +3884,12 @@
    "tirmanma": 40
   },
   "omegadrake": {
+   "type": "dragon",
+   "alignment": "Chaotic Neutral",
+   "conditionImmunities": [],
+   "tirmanma": 40
+  },
+  "omegawyrm": {
    "type": "dragon",
    "alignment": "Chaotic Neutral",
    "conditionImmunities": [],
@@ -3306,6 +3913,12 @@
    "conditionImmunities": [],
    "suzulme": true
   },
+  "deltawyrm": {
+   "type": "dragon",
+   "alignment": "Lawful Neutral",
+   "conditionImmunities": [],
+   "suzulme": true
+  },
   "sigmlet": {
    "type": "dragon",
    "alignment": "Chaotic Neutral",
@@ -3321,6 +3934,11 @@
    "alignment": "Chaotic Neutral",
    "conditionImmunities": []
   },
+  "sigmawyrm": {
+   "type": "dragon",
+   "alignment": "Chaotic Neutral",
+   "conditionImmunities": []
+  },
   "gamlet": {
    "type": "dragon",
    "alignment": "True Neutral",
@@ -3332,6 +3950,11 @@
    "conditionImmunities": []
   },
   "gammadrake": {
+   "type": "dragon",
+   "alignment": "True Neutral",
+   "conditionImmunities": []
+  },
+  "gammawyrm": {
    "type": "dragon",
    "alignment": "True Neutral",
    "conditionImmunities": []
@@ -3386,6 +4009,10 @@
    "tema": "Kadim Yaratıklar",
    "ortam": []
   },
+  "alphawyrm": {
+   "tema": "Kadim Yaratıklar",
+   "ortam": []
+  },
   "omeglet": {
    "tema": "Kadim Yaratıklar",
    "ortam": []
@@ -3395,6 +4022,10 @@
    "ortam": []
   },
   "omegadrake": {
+   "tema": "Kadim Yaratıklar",
+   "ortam": []
+  },
+  "omegawyrm": {
    "tema": "Kadim Yaratıklar",
    "ortam": []
   },
@@ -3410,6 +4041,10 @@
    "tema": "Kadim Yaratıklar",
    "ortam": []
   },
+  "deltawyrm": {
+   "tema": "Kadim Yaratıklar",
+   "ortam": []
+  },
   "sigmlet": {
    "tema": "Kadim Yaratıklar",
    "ortam": []
@@ -3422,6 +4057,10 @@
    "tema": "Kadim Yaratıklar",
    "ortam": []
   },
+  "sigmawyrm": {
+   "tema": "Kadim Yaratıklar",
+   "ortam": []
+  },
   "gamlet": {
    "tema": "Kadim Yaratıklar",
    "ortam": []
@@ -3431,6 +4070,10 @@
    "ortam": []
   },
   "gammadrake": {
+   "tema": "Kadim Yaratıklar",
+   "ortam": []
+  },
+  "gammawyrm": {
    "tema": "Kadim Yaratıklar",
    "ortam": []
   }
@@ -3816,7 +4459,7 @@
    },
    {
     "anahtar": "ocean-nightmare/trait:legendary-resistance",
-    "ad": "Legendary Resistance (3/Day, or 4/Day in Lair)",
+    "ad": "Legendary Resistance (4/Day, or 5/Day in Lair)",
     "tur": "trait"
    },
    {
@@ -3893,7 +4536,7 @@
    },
    {
     "anahtar": "ocean-nightmare-open-sea/trait:legendary-resistance",
-    "ad": "Legendary Resistance (3/Day, or 4/Day in Lair)",
+    "ad": "Legendary Resistance (4/Day, or 5/Day in Lair)",
     "tur": "trait"
    },
    {
@@ -4135,6 +4778,11 @@
     "tur": "trait"
    },
    {
+    "anahtar": "alphadrake/trait:legendary-resistance",
+    "ad": "Legendary Resistance (3/Day)",
+    "tur": "trait"
+   },
+   {
     "anahtar": "alphadrake/trait:attribute-20-lock",
     "ad": "Attribute 20 Lock",
     "tur": "trait"
@@ -4176,6 +4824,73 @@
    },
    {
     "anahtar": "alphadrake/legendary:elemental-pulse",
+    "ad": "Elemental Pulse",
+    "tur": "legendary"
+   }
+  ],
+  "alphawyrm": [
+   {
+    "anahtar": "alphawyrm/trait:carriers-imprint",
+    "ad": "Carrier's Imprint",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "alphawyrm/trait:amphibious",
+    "ad": "Amphibious",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "alphawyrm/trait:sea-camouflage",
+    "ad": "Sea Camouflage",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "alphawyrm/trait:legendary-resistance",
+    "ad": "Legendary Resistance (4/Day)",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "alphawyrm/trait:attribute-20-lock",
+    "ad": "Attribute 20 Lock",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "alphawyrm/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "alphawyrm/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   },
+   {
+    "anahtar": "alphawyrm/action:claw",
+    "ad": "Claw",
+    "tur": "action"
+   },
+   {
+    "anahtar": "alphawyrm/action:tail",
+    "ad": "Tail",
+    "tur": "action"
+   },
+   {
+    "anahtar": "alphawyrm/action:thunder-breath",
+    "ad": "Thunder Breath (Recharge 5–6)",
+    "tur": "action"
+   },
+   {
+    "anahtar": "alphawyrm/legendary:tail",
+    "ad": "Tail",
+    "tur": "legendary"
+   },
+   {
+    "anahtar": "alphawyrm/legendary:body-sweep",
+    "ad": "Body Sweep",
+    "tur": "legendary"
+   },
+   {
+    "anahtar": "alphawyrm/legendary:elemental-pulse",
     "ad": "Elemental Pulse",
     "tur": "legendary"
    }
@@ -4246,6 +4961,11 @@
     "tur": "trait"
    },
    {
+    "anahtar": "omegadrake/trait:legendary-resistance",
+    "ad": "Legendary Resistance (3/Day)",
+    "tur": "trait"
+   },
+   {
     "anahtar": "omegadrake/trait:attribute-20-lock",
     "ad": "Attribute 20 Lock",
     "tur": "trait"
@@ -4287,6 +5007,63 @@
    },
    {
     "anahtar": "omegadrake/legendary:elemental-pulse",
+    "ad": "Elemental Pulse",
+    "tur": "legendary"
+   }
+  ],
+  "omegawyrm": [
+   {
+    "anahtar": "omegawyrm/trait:carriers-imprint",
+    "ad": "Carrier's Imprint",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "omegawyrm/trait:legendary-resistance",
+    "ad": "Legendary Resistance (4/Day)",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "omegawyrm/trait:attribute-20-lock",
+    "ad": "Attribute 20 Lock",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "omegawyrm/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "omegawyrm/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   },
+   {
+    "anahtar": "omegawyrm/action:claw",
+    "ad": "Claw",
+    "tur": "action"
+   },
+   {
+    "anahtar": "omegawyrm/action:tail",
+    "ad": "Tail",
+    "tur": "action"
+   },
+   {
+    "anahtar": "omegawyrm/action:necrotic-breath",
+    "ad": "Necrotic Breath (Recharge 5–6)",
+    "tur": "action"
+   },
+   {
+    "anahtar": "omegawyrm/legendary:tail",
+    "ad": "Tail",
+    "tur": "legendary"
+   },
+   {
+    "anahtar": "omegawyrm/legendary:body-sweep",
+    "ad": "Body Sweep",
+    "tur": "legendary"
+   },
+   {
+    "anahtar": "omegawyrm/legendary:elemental-pulse",
     "ad": "Elemental Pulse",
     "tur": "legendary"
    }
@@ -4372,6 +5149,11 @@
     "tur": "trait"
    },
    {
+    "anahtar": "deltadrake/trait:legendary-resistance",
+    "ad": "Legendary Resistance (3/Day)",
+    "tur": "trait"
+   },
+   {
     "anahtar": "deltadrake/trait:attribute-20-lock",
     "ad": "Attribute 20 Lock",
     "tur": "trait"
@@ -4413,6 +5195,68 @@
    },
    {
     "anahtar": "deltadrake/legendary:elemental-pulse",
+    "ad": "Elemental Pulse",
+    "tur": "legendary"
+   }
+  ],
+  "deltawyrm": [
+   {
+    "anahtar": "deltawyrm/trait:carriers-imprint",
+    "ad": "Carrier's Imprint",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "deltawyrm/trait:wingless-flight",
+    "ad": "Wingless Flight",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "deltawyrm/trait:legendary-resistance",
+    "ad": "Legendary Resistance (4/Day)",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "deltawyrm/trait:attribute-20-lock",
+    "ad": "Attribute 20 Lock",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "deltawyrm/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "deltawyrm/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   },
+   {
+    "anahtar": "deltawyrm/action:claw",
+    "ad": "Claw",
+    "tur": "action"
+   },
+   {
+    "anahtar": "deltawyrm/action:tail",
+    "ad": "Tail",
+    "tur": "action"
+   },
+   {
+    "anahtar": "deltawyrm/action:psychic-breath",
+    "ad": "Psychic Breath (Recharge 5–6)",
+    "tur": "action"
+   },
+   {
+    "anahtar": "deltawyrm/legendary:tail",
+    "ad": "Tail",
+    "tur": "legendary"
+   },
+   {
+    "anahtar": "deltawyrm/legendary:body-sweep",
+    "ad": "Body Sweep",
+    "tur": "legendary"
+   },
+   {
+    "anahtar": "deltawyrm/legendary:elemental-pulse",
     "ad": "Elemental Pulse",
     "tur": "legendary"
    }
@@ -4483,6 +5327,11 @@
     "tur": "trait"
    },
    {
+    "anahtar": "sigmadrake/trait:legendary-resistance",
+    "ad": "Legendary Resistance (3/Day)",
+    "tur": "trait"
+   },
+   {
     "anahtar": "sigmadrake/trait:attribute-20-lock",
     "ad": "Attribute 20 Lock",
     "tur": "trait"
@@ -4524,6 +5373,63 @@
    },
    {
     "anahtar": "sigmadrake/legendary:elemental-pulse",
+    "ad": "Elemental Pulse",
+    "tur": "legendary"
+   }
+  ],
+  "sigmawyrm": [
+   {
+    "anahtar": "sigmawyrm/trait:carriers-imprint",
+    "ad": "Carrier's Imprint",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "sigmawyrm/trait:legendary-resistance",
+    "ad": "Legendary Resistance (4/Day)",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "sigmawyrm/trait:attribute-20-lock",
+    "ad": "Attribute 20 Lock",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "sigmawyrm/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "sigmawyrm/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   },
+   {
+    "anahtar": "sigmawyrm/action:claw",
+    "ad": "Claw",
+    "tur": "action"
+   },
+   {
+    "anahtar": "sigmawyrm/action:tail",
+    "ad": "Tail",
+    "tur": "action"
+   },
+   {
+    "anahtar": "sigmawyrm/action:radiant-breath",
+    "ad": "Radiant Breath (Recharge 5–6)",
+    "tur": "action"
+   },
+   {
+    "anahtar": "sigmawyrm/legendary:tail",
+    "ad": "Tail",
+    "tur": "legendary"
+   },
+   {
+    "anahtar": "sigmawyrm/legendary:wing-buffet",
+    "ad": "Wing Buffet",
+    "tur": "legendary"
+   },
+   {
+    "anahtar": "sigmawyrm/legendary:elemental-pulse",
     "ad": "Elemental Pulse",
     "tur": "legendary"
    }
@@ -4594,6 +5500,11 @@
     "tur": "trait"
    },
    {
+    "anahtar": "gammadrake/trait:legendary-resistance",
+    "ad": "Legendary Resistance (3/Day)",
+    "tur": "trait"
+   },
+   {
     "anahtar": "gammadrake/trait:attribute-20-lock",
     "ad": "Attribute 20 Lock",
     "tur": "trait"
@@ -4635,6 +5546,63 @@
    },
    {
     "anahtar": "gammadrake/legendary:elemental-pulse",
+    "ad": "Elemental Pulse",
+    "tur": "legendary"
+   }
+  ],
+  "gammawyrm": [
+   {
+    "anahtar": "gammawyrm/trait:carriers-imprint",
+    "ad": "Carrier's Imprint",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "gammawyrm/trait:legendary-resistance",
+    "ad": "Legendary Resistance (4/Day)",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "gammawyrm/trait:attribute-20-lock",
+    "ad": "Attribute 20 Lock",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "gammawyrm/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "gammawyrm/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   },
+   {
+    "anahtar": "gammawyrm/action:claw",
+    "ad": "Claw",
+    "tur": "action"
+   },
+   {
+    "anahtar": "gammawyrm/action:tail",
+    "ad": "Tail",
+    "tur": "action"
+   },
+   {
+    "anahtar": "gammawyrm/action:force-breath",
+    "ad": "Force Breath (Recharge 5–6)",
+    "tur": "action"
+   },
+   {
+    "anahtar": "gammawyrm/legendary:tail",
+    "ad": "Tail",
+    "tur": "legendary"
+   },
+   {
+    "anahtar": "gammawyrm/legendary:wing-buffet",
+    "ad": "Wing Buffet",
+    "tur": "legendary"
+   },
+   {
+    "anahtar": "gammawyrm/legendary:elemental-pulse",
     "ad": "Elemental Pulse",
     "tur": "legendary"
    }

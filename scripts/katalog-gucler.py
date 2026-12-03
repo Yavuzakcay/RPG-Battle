@@ -26,8 +26,8 @@ for k in ['dragon-of-hexonia-a','dragon-of-hexonia-b']:
     dict(id='ten-seals-save', name='Ten Seals Core', radius=60, filter='allies', trigger='passive', effect={"kind":"saveBonus","amount":6}, cesaret=0),
     dict(id='ten-seals-mind', name='Ten Seals Core', radius=60, filter='allies', trigger='passive', effect={"kind":"conditionImmune","conditions":["Frightened","Charmed"]}, cesaret=0),
     dict(id='ten-seals-hp', name='Ten Seals Core', radius=60, filter='allies', trigger='turnStart', effect={"kind":"tempHp","amount":50}, cesaret=0)]}
-C['sigmadrake'] = {"auralar": [dict(id='attr20-cha', name='Attribute 20 Lock (CHA)', radius=12, filter='allies', trigger='passive', effect={"kind":"conditionImmune","conditions":["Blinded","Charmed"]}, cesaret=0)]}
-C['deltadrake'] = {"auralar": [dict(id='attr20-int', name='Attribute 20 Lock (INT)', radius=12, filter='enemies', trigger='turnStart', effect={"kind":"cleanse","conditions":["Invisible"],"dice":"1d8","type":"psychic"}, cesaret=0)]}
+C['sigmadrake'] = C['sigmawyrm'] = {"auralar": [dict(id='attr20-cha', name='Attribute 20 Lock (CHA)', radius=12, filter='allies', trigger='passive', effect={"kind":"conditionImmune","conditions":["Blinded","Charmed"]}, cesaret=0)]}
+C['deltadrake'] = C['deltawyrm'] = {"auralar": [dict(id='attr20-int', name='Attribute 20 Lock (INT)', radius=12, filter='enemies', trigger='turnStart', effect={"kind":"cleanse","conditions":["Invisible"],"dice":"1d8","type":"psychic"}, cesaret=0)]}
 
 # ---------------------------------------------------------------- Grup 2: saldırı ekleri, pasifler, ikinci hasar
 def put(mid, **kw):
@@ -71,7 +71,7 @@ put('titan-of-nightmare', ekler={"Cosmic Fling": {"push": {"mode": "push", "ft":
     "Void-Lightning Strike": {"dropConc": True, "tur": "süre"}},
     saveEk={"Cosmic Fling": [{"dice": "3d8", "type": "force"}], "Void-Lightning Strike": [{"dice": "4d10", "type": "psychic"}]},
     hedefSayisi={"Void-Lightning Strike": 3})
-# Mücevher nefes ekleri (Yavru *let, Genç *yr, Yetişkin *drake)
+# Mücevher nefes ekleri (Yavru *let, Genç *yr, Yetişkin *drake; MONSTER-BOSS-DENGE: Kadim *awyrm Yetişkin'in ekiyle)
 GEM = {
   'omeg': ('Necrotic Breath', [{"effect": fx("İyileşme yok", "rounds:1", noHeal=True)}]*3),
   'delt': ('Psychic Breath', [{"effect": fx("Zihin Sarsıntısı", "rounds:1", dice={"die": "1d4", "sign": -1, "on": ["attack", "save", "check"]})},
@@ -82,7 +82,7 @@ GEM = {
                             {"push": {"mode": "pull", "ft": 30}, "effect": fx("Yerçekimi", "sourceTurnStart", speedZero=True, grants=["Prone"])}]),
 }
 for base, (atkn, tiers) in GEM.items():
-    for suf, spec in zip(['let', 'yr', 'adrake'], tiers):
+    for suf, spec in zip(['let', 'yr', 'adrake', 'awyrm'], [*tiers, tiers[2]]):
         mid = {'gammlet': 'gamlet'}.get(base + suf, base + suf)
         put(mid, ekler={atkn: {**spec, "tur": "nefes"}})
 
@@ -163,7 +163,7 @@ put('tutsak-dragon', baslangic=[{"tur": 2, "etki": {"name": "Groggy Veil", "icon
                   effect={"kind": "effect", "rounds": 1, "effect": {"name": "Armor's Betrayal", "icon": "⛓", "speedZero": True, "attackDisVs": "$owner", "attackedAdvBy": "$owner"}})])
 BAG = {'sigm': 'radiant', 'omeg': 'necrotic', 'delt': 'psychic', 'alph': 'thunder', 'gamm': 'force'}
 for base, t in BAG.items():
-    for mid in (base + 'yr', base + 'adrake'):
+    for mid in (base + 'yr', base + 'adrake', base + 'awyrm'):
         put(mid, ozel={"binekBag": {"name": "Mücevher Binek Bağı", "etki": {"resist": [t], "icon": "💎"}}})
 
 
@@ -174,7 +174,7 @@ _kadim = json.load(open('data/canavarlar-kadim.json', encoding='utf-8'))
 for mid, dx in _kadim.get('dex', {}).items():
     if dx.get('conditionImmunities'):
         put(mid, pasif={"immune": dx['conditionImmunities']})
-for mid in ['dragon-of-hexonia-a', 'dragon-of-hexonia-b', 'kozmik-anka', 'kozmik-anka-savas', 'titan-of-nightmare', 'deltlet', 'deltyr', 'deltadrake']:
+for mid in ['dragon-of-hexonia-a', 'dragon-of-hexonia-b', 'kozmik-anka', 'kozmik-anka-savas', 'titan-of-nightmare', 'deltlet', 'deltyr', 'deltadrake', 'deltawyrm']:
     put(mid, pasif={"hover": True})
 
 # ---------------------------------------------------------------- GECE-KATALOG-KALAN (kural sürümü 110): `s110` katmanı

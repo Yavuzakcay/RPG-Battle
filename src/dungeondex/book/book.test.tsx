@@ -21,7 +21,8 @@ describe('Dungeondex Kitap', () => {
     expect(m).toContain('Dokun, aç');
     expect(m).toContain('339 büyü');
     // Görev KATALOG-F2: 330 SRD canavarı + 22 Dungeondex kadim kaydı (KATALOG-F2-DUZELT); KATALOG-DEX-DENGE-HAZIRLIK: + 30 Mühür Ruhu.
-    expect(m).toContain('382 canavar');
+    // MONSTER-BOSS-DENGE: + 5 Kadim mücevher evresi (kapak sayacı 387).
+    expect(m).toContain('387 canavar');
     expect(m).toContain('splash-kapali-kanat');
     expect(m).not.toContain('dex-cat-buyu');
   });

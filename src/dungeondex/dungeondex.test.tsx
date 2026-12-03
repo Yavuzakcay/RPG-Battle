@@ -45,7 +45,8 @@ describe('Dungeondex kataloğu', () => {
     expect(muhur.size).toBe(30);
     const boss = new Set(['hex', 'tarvok', 'mora']);
     expect(dex.canavar).toHaveLength(330 + muhur.size + kadim.size + boss.size);
-    expect(dex.canavar).toHaveLength(385);
+    // MONSTER-BOSS-DENGE: + 5 Kadim mücevher evresi; toplam 390.
+    expect(dex.canavar).toHaveLength(390);
     expect(dex.canavar.filter((e) => gizli.has(e.id))).toEqual([]);
     for (const e of dex.canavar) if (!kadim.has(e.id) && !muhur.has(e.id) && !boss.has(e.id)) expect((srdMonsters.monsters as Record<string, unknown>)[e.id], e.id).toBeDefined();
     const armorCount = armor.filter((a) => (a as { srd?: string }).srd).length;

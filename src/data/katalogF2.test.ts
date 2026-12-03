@@ -41,28 +41,28 @@ const DOC: Record<string, { cr: string; ac: number; hp: number; size: string }> 
   'ocean-nightmare': { cr: '30', ac: 24, hp: 700, size: 'G' },
   'ocean-nightmare-open-sea': { cr: '30', ac: 24, hp: 600, size: 'G' },
   'titan-of-nightmare': { cr: '35', ac: 26, hp: 1150, size: 'G' },
-  // KATALOG-DENGE-DUZELT: Genç HP'si DMG bandının alt sınırı, nefes zarı tur hasarı hedefine göre (belge tablosundan sapar; DECISIONS.md).
-  sigmlet: { cr: '5', ac: 16, hp: 120, size: 'M' }, sigmyr: { cr: '16', ac: 19, hp: 296, size: 'L' }, sigmadrake: { cr: '25', ac: 22, hp: 480, size: 'H' },
-  omeglet: { cr: '6', ac: 16, hp: 135, size: 'M' }, omegyr: { cr: '17', ac: 19, hp: 311, size: 'L' }, omegadrake: { cr: '26', ac: 23, hp: 515, size: 'H' },
-  deltlet: { cr: '6', ac: 17, hp: 140, size: 'M' }, deltyr: { cr: '18', ac: 20, hp: 326, size: 'L' }, deltadrake: { cr: '27', ac: 23, hp: 545, size: 'H' },
-  alphlet: { cr: '7', ac: 17, hp: 155, size: 'M' }, alphyr: { cr: '19', ac: 20, hp: 341, size: 'L' }, alphadrake: { cr: '28', ac: 24, hp: 585, size: 'H' },
-  gamlet: { cr: '8', ac: 18, hp: 175, size: 'M' }, gammyr: { cr: '20', ac: 21, hp: 356, size: 'L' }, gammadrake: { cr: '30', ac: 25, hp: 650, size: 'H' },
+  // MONSTER-BOSS-DENGE (kural sürümü 120): mücevher evreleri SRD 5.2.1 boss çizgisinden (KATALOG-F2-OZELLIKLER §6.4; Kadim evre yeni).
+  sigmlet: { cr: '5', ac: 17, hp: 120, size: 'M' }, sigmyr: { cr: '11', ac: 18, hp: 182, size: 'L' }, sigmadrake: { cr: '18', ac: 19, hp: 278, size: 'H' }, sigmawyrm: { cr: '25', ac: 23, hp: 555, size: 'G' },
+  omeglet: { cr: '6', ac: 17, hp: 135, size: 'M' }, omegyr: { cr: '12', ac: 18, hp: 186, size: 'L' }, omegadrake: { cr: '19', ac: 20, hp: 307, size: 'H' }, omegawyrm: { cr: '26', ac: 23, hp: 585, size: 'G' },
+  deltlet: { cr: '6', ac: 17, hp: 140, size: 'M' }, deltyr: { cr: '13', ac: 18, hp: 190, size: 'L' }, deltadrake: { cr: '20', ac: 20, hp: 335, size: 'H' }, deltawyrm: { cr: '27', ac: 24, hp: 613, size: 'G' },
+  alphlet: { cr: '7', ac: 17, hp: 155, size: 'M' }, alphyr: { cr: '14', ac: 19, hp: 200, size: 'L' }, alphadrake: { cr: '21', ac: 21, hp: 378, size: 'H' }, alphawyrm: { cr: '28', ac: 24, hp: 640, size: 'G' },
+  gamlet: { cr: '8', ac: 17, hp: 175, size: 'M' }, gammyr: { cr: '15', ac: 19, hp: 210, size: 'L' }, gammadrake: { cr: '22', ac: 21, hp: 420, size: 'H' }, gammawyrm: { cr: '29', ac: 25, hp: 669, size: 'G' },
 };
 /** Nefes: kurtarma yeteneği, DC, zar, koni (ft). */
 const BREATH: Record<string, [string, number, string, number]> = {
-  sigmlet: ['con', 15, '6d8', 30], sigmyr: ['con', 19, '14d8', 60], sigmadrake: ['con', 23, '16d10', 90],
-  omeglet: ['con', 15, '7d8', 30], omegyr: ['con', 20, '15d8', 60], omegadrake: ['con', 24, '17d10', 90],
-  deltlet: ['int', 15, '7d8', 30], deltyr: ['int', 20, '16d8', 60], deltadrake: ['int', 24, '18d10', 90],
-  alphlet: ['con', 16, '8d8', 30], alphyr: ['con', 21, '17d8', 60], alphadrake: ['con', 25, '19d10', 90],
-  gamlet: ['str', 16, '8d8', 30], gammyr: ['str', 22, '17d8', 60], gammadrake: ['str', 26, '20d10', 90],
+  sigmlet: ['con', 15, '8d8', 30], sigmyr: ['con', 17, '12d8', 60], sigmadrake: ['con', 21, '11d10', 90], sigmawyrm: ['con', 25, '16d10', 90],
+  omeglet: ['con', 15, '9d8', 30], omegyr: ['con', 18, '12d8', 60], omegadrake: ['con', 21, '12d10', 90], omegawyrm: ['con', 25, '17d10', 90],
+  deltlet: ['int', 15, '9d8', 30], deltyr: ['int', 18, '12d8', 60], deltadrake: ['int', 21, '12d10', 90], deltawyrm: ['int', 26, '17d10', 90],
+  alphlet: ['con', 15, '10d8', 30], alphyr: ['con', 19, '12d8', 60], alphadrake: ['con', 22, '13d10', 90], alphawyrm: ['con', 26, '18d10', 90],
+  gamlet: ['str', 15, '10d8', 30], gammyr: ['str', 19, '13d8', 60], gammadrake: ['str', 22, '14d10', 90], gammawyrm: ['str', 27, '19d10', 90],
 };
-/** Hızlar (ft): yürüme, uçuş, yüzme, tırmanma (Yavru / Genç / Yetişkin). */
+/** Hızlar (ft): yürüme, uçuş, yüzme, tırmanma (Yavru / Genç / Yetişkin / Kadim; MONSTER-BOSS-DENGE: Gamma uçmaz). */
 const SPEED: Record<string, [number, number | undefined, number | undefined, number | undefined]> = {
-  alphlet: [20, undefined, 60, undefined], alphyr: [30, undefined, 80, undefined], alphadrake: [30, undefined, 90, undefined],
-  omeglet: [40, undefined, undefined, 30], omegyr: [40, undefined, undefined, 40], omegadrake: [50, undefined, undefined, 40],
-  deltlet: [30, 60, undefined, undefined], deltyr: [30, 80, undefined, undefined], deltadrake: [30, 100, undefined, undefined],
-  sigmlet: [30, 60, undefined, undefined], sigmyr: [40, 80, undefined, undefined], sigmadrake: [40, 80, undefined, undefined],
-  gamlet: [30, 60, undefined, undefined], gammyr: [40, 80, undefined, undefined], gammadrake: [40, 80, undefined, undefined],
+  sigmlet: [30, 60, undefined, undefined], sigmyr: [40, 80, undefined, undefined], sigmadrake: [40, 80, undefined, undefined], sigmawyrm: [40, 80, undefined, undefined],
+  omeglet: [40, undefined, undefined, 30], omegyr: [40, undefined, undefined, 40], omegadrake: [50, undefined, undefined, 40], omegawyrm: [50, undefined, undefined, 40],
+  deltlet: [30, 60, undefined, undefined], deltyr: [30, 80, undefined, undefined], deltadrake: [30, 100, undefined, undefined], deltawyrm: [30, 100, undefined, undefined],
+  alphlet: [20, undefined, 60, undefined], alphyr: [30, undefined, 80, undefined], alphadrake: [30, undefined, 90, undefined], alphawyrm: [30, undefined, 90, undefined],
+  gamlet: [30, undefined, undefined, undefined], gammyr: [40, undefined, undefined, undefined], gammadrake: [40, undefined, undefined, undefined], gammawyrm: [40, undefined, undefined, undefined],
 };
 /** Veride, açıklamada ve efsanevi kayıtta geçmeyen adlar (görev: yasaklı adlar; taş adları; eski ad Continent Dragon). EJDERHA-ICE-AKTAR:
  * Sigma kristal, Gamma ametist hat rengi (kullanıcı kararı 2026-11-30); kristal gibi ametist de yalnız "… Dragon / … Ejderha" birleşik adıyla yasaklı. */
@@ -80,18 +80,18 @@ const kadimKeys = () => Object.keys(TR).filter((k) => K.dex[k.split('/')[0]!]);
 beforeAll(async () => { await loadMonsters(); });
 
 describe('KATALOG-F2: kadim yaratık kayıtları', () => {
-  it('24 kayıt (9 kadim + 15 mücevher), kebab-case tekil kimlik; Mühür Ruhu ile aynı katalog dizisi; SRD 330 ve Mühür Ruhu araması bozulmadı', () => {
-    expect(K.canavarlar).toHaveLength(24);
+  it('29 kayıt (9 kadim + 20 mücevher), kebab-case tekil kimlik; Mühür Ruhu ile aynı katalog dizisi; SRD 330 ve Mühür Ruhu araması bozulmadı', () => {
+    expect(K.canavarlar).toHaveLength(29);
     expect(kadimMonsters().map((m) => m.id)).toEqual(ids());
     expect(monsters).toHaveLength(330);
     expect(katalogMonsters.filter((m) => m.kaynak === 'katalog-1')).toHaveLength(30);
-    expect(katalogMonsters).toHaveLength(30 + 24);
+    expect(katalogMonsters).toHaveLength(30 + 29);
     // SRD ve Mühür Ruhu araması (birleşmeden sonra).
     expect(getMonster('goblin-warrior').id).toBe('goblin-warrior');
     expect(getMonster('kraken').name).toBe('Kraken');
     expect(getMonster('cimbombom').kaynak).toBe('katalog-1');
     expect(() => getMonster('continent-dragon')).toThrow();
-    expect(new Set(ids()).size).toBe(24);
+    expect(new Set(ids()).size).toBe(29);
     for (const id of ids()) {
       expect(id, id).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
       expect(monsters.some((m) => m.id === id), id).toBe(false);
@@ -102,8 +102,9 @@ describe('KATALOG-F2: kadim yaratık kayıtları', () => {
   // GORSEL-MUCEVHER-EJDERHA / KATALOG-DEX-DENGE-HAZIRLIK: görsel `data/boss-gorsel.json` `mucevher` ve `kadim` bölümlerinden
   // (`avatar`; Ocean-Nightmare açık deniz fazı Ocean-Nightmare görselini paylaşır; IKON-KUCUK-TUR: Ember Egg'in jetonu Kor Yumurtası ikonu).
   it('şema: yalnız Monster alanları; yetenekler, boyut, saldırılar ve ekler geçerli; görsel boss-gorsel.json\'dan', () => {
-    const BG = bossGorsel as unknown as { mucevher: Record<string, { dosya: string }>; kadim: Record<string, { dosya: string }> };
-    const dosya = (id: string) => (BG.mucevher[id] ?? BG.kadim[id])?.dosya;
+    const BG = bossGorsel as unknown as { mucevher: Record<string, { dosya: string }>; kadim: Record<string, { dosya: string }>; kadimEjderha: Record<string, { dosya: string; bagli?: boolean }> };
+    // MONSTER-BOSS-DENGE: Kadim evre görseli `kadimEjderha` (yalnız `bagli`).
+    const dosya = (id: string) => (BG.mucevher[id] ?? BG.kadim[id] ?? (BG.kadimEjderha[id]?.bagli ? BG.kadimEjderha[id] : undefined))?.dosya;
     for (const m of K.canavarlar) {
       for (const k of Object.keys(m)) expect(MONSTER_KEYS.has(k), `${m.id}.${k}`).toBe(true);
       expect(m.avatar, m.id).toBe(dosya(m.id));
@@ -154,7 +155,7 @@ describe('KATALOG-F2: kadim yaratık kayıtları', () => {
       const m = getMonster(id);
       expect([m.speed, m.fly, m.swim, K.dex[id]!.tirmanma], id).toEqual([walk, fly, swim, climb]);
     }
-    expect(['deltlet', 'deltyr', 'deltadrake'].every((id) => K.dex[id]!.suzulme)).toBe(true);
+    expect(['deltlet', 'deltyr', 'deltadrake', 'deltawyrm'].every((id) => K.dex[id]!.suzulme)).toBe(true);
     expect(getMonster('kozmik-anka').faz2?.geciciCan).toBe(450);
     expect(getMonster('titan-of-nightmare').faz2).toMatchObject({ esik: 0.5 });
     expect(getMonster('titan-of-nightmare').faz2?.geciciCan).toBeUndefined();
@@ -181,7 +182,7 @@ describe('KATALOG-F2: kadim yaratık kayıtları', () => {
   it('mücevher hatları: nefes türü ve bağışıklık hat tablosundan (tek yer); Yetişkin efsanevi Tail + Body Sweep/Wing Buffet + Elemental Pulse', () => {
     expect(Object.fromEntries(Object.entries(K.hatlar).map(([k, h]) => [k, h.hasar]))).toEqual({ alpha: 'thunder', omega: 'necrotic', delta: 'psychic', sigma: 'radiant', gamma: 'force' });
     for (const [hat, h] of Object.entries(K.hatlar)) {
-      expect(h.kimlikler).toHaveLength(3);
+      expect(h.kimlikler).toHaveLength(4);
       for (const id of h.kimlikler) {
         const m = getMonster(id);
         expect(m.attacks.find((a) => a.save)!.damageType, id).toBe(h.hasar);
@@ -190,16 +191,20 @@ describe('KATALOG-F2: kadim yaratık kayıtları', () => {
       }
       const adult = EF[h.kimlikler[2]!]!;
       const sweep = ['alpha', 'omega', 'delta'].includes(hat) ? 'body-sweep' : 'wing-buffet';
-      // KATALOG-LA-SRD: her eylem 1 hak (SRD 5.2.1); bedelli 3 puanla eş hasar için 2 hak.
-      expect(adult.uses).toBe(2);
-      expect(adult.actions.map((a) => a.id)).toEqual(['tail', sweep, 'elemental-pulse']);
-      expect(adult.actions[2]!.damageType).toBe(h.hasar);
+      // KATALOG-LA-SRD: her eylem 1 hak (SRD 5.2.1); MONSTER-BOSS-DENGE: Yetişkin ve Kadim 3 hak (önce 2), Kadim eylemleri Yetişkin'in.
+      for (const ev of [adult, EF[h.kimlikler[3]!]!]) {
+        expect(ev.uses).toBe(3);
+        expect(ev.actions.map((a) => a.id)).toEqual(['tail', sweep, 'elemental-pulse']);
+        expect(ev.actions[2]!.damageType).toBe(h.hasar);
+      }
       expect(EF[h.kimlikler[0]!]).toBeUndefined();
     }
   });
   it('Legendary Resistance metinden okunur; efsanevi eylemler yalnız yeni kimliklerle; saldırı adları kayıtta', () => {
     const LR: Record<string, number> = { 'tutsak-dragon': 4, 'dragon-of-hexonia-a': 6, 'dragon-of-hexonia-b': 6, 'kozmik-anka': 4, 'kozmik-anka-savas': 4,
-      'ocean-nightmare': 3, 'ocean-nightmare-open-sea': 3, 'titan-of-nightmare': 5 };
+      'ocean-nightmare': 4, 'ocean-nightmare-open-sea': 4, 'titan-of-nightmare': 5 };
+    // MONSTER-BOSS-DENGE: Ocean-Nightmare 3 → 4; mücevher Yetişkin 3, Kadim 4 (Yavru ve Genç yok).
+    for (const h of Object.values(K.hatlar)) { LR[h.kimlikler[2]!] = 3; LR[h.kimlikler[3]!] = 4; }
     for (const m of K.canavarlar) {
       const c = combatantFromMonster(m, { id: 'X', name: m.name });
       expect(c.maxHp, m.id).toBe(m.hp);
