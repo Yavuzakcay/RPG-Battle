@@ -33,7 +33,8 @@ import { airPoint } from './airArea';
 import { katmanOn } from './heights';
 import { damageEffects } from './damage-effects';
 import { attackEffect, saveMode, timedCondition } from './durations';
-import { saveDice } from './effectDice';
+import { immuneToAll, saveDice, withoutLr } from './effectDice';
+import { yz119On } from './yz119Surum';
 import { riderConditionEvents } from './grapple';
 import { hexLabel, terrainAt } from './movement';
 import { cuttingWordsDamage, damagedReactions, hunterDefenseEvents } from './reactions';
@@ -136,7 +137,10 @@ export function areaSaveEvents(state: BattleState, actor: Combatant, pick0: Area
     if (!t || !isTargetable(t)) continue;
     const autoFail = (save.ability === 'str' || save.ability === 'dex') && autoFailsStrDexSave(t.conditions);
     const dexCover = save.ability === 'dex' ? cover : 0;
-    const r = resolveSave({ extra: saveDice(t, save.ability), modifier: t.saves[save.ability] + dexCover, dc: save.dc, mode: saveMode(mode, t, save.ability, actor, { damage: save.damageType }), autoFail,
+    // Görev MORA-GUC-BAGLA B3 (119+): başarısızlığın sonucu yoksa (bütün hasar türlerine bağışık, durum/etki yok) LR harcanmaz.
+    const noStake = yz119On(state) && immuneToAll(profileIn(state, t, !!save.fromSpell, actor), [save.damageType, ...extraRolls.map((x) => x.type)], !!save.damageDice || extraRolls.length > 0)
+      && !(save.monster && (attackEffect(formMonsterId(actor), save.monster.attackName) || riderOf(formMonsterId(actor), save.monster.attackName)));
+    const r = resolveSave({ extra: withoutLr(saveDice(t, save.ability), noStake), modifier: t.saves[save.ability] + dexCover, dc: save.dc, mode: saveMode(mode, t, save.ability, actor, { damage: save.damageType }), autoFail,
       // Görev TE99 (99+): canavar alan saldırısının durumlarına tür save avantajı.
       ...(save.monster ? saveVs(t, attackConditions(formMonsterId(actor), save.monster.attackName, attackEffect(formMonsterId(actor), save.monster.attackName))) : {}) },
       rollTag(rng, { by: t.id }));

@@ -2,6 +2,14 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## MORA-GUC-BAGLA B2–B3: yapay zekâ yuva seçimi ve sonuçsuz LR (2026-12-03; kural sürümü 119, kayıt sürümü aynı)
+
+- **Tek sabit** `src/battle/yz119Surum.ts` `YZ119_VERSION` (`yz119On`); parametreler `data/yapay-zeka.json` `yz119`. Zincir DC'si 18 kaldı (dokunulmadı).
+- **B2 kontrol değeri süreyle:** `ai/evaluate.ts` `kontrol` ve `zayiflatma` parçaları beklenen tur sayısıyla çarpılır (`spellSure` + `expectedTurns`): n = min(büyü süresi, `turTavan` 4), her tur `iskonto` 0,75; tekrar kurtulmalı etkide (repeatSave/damageSave, etkisiz save + durum) tur başı tutma olasılığı 1 − ilk save olasılığı; hasarla biten etkide ×`hasarlaBiter` 0,6. Böylece alan/kontrol (düşman sayısı × süre) hasarla aynı ölçekte.
+- **B2 yukarı yuva:** `nativeOverUpcast` (evaluateCandidates sonunda): harcanan yuva büyü seviyesinin üstündeyse ve o yuvanın kendi büyüsünün (kontrol dahil) en iyi adayı yukarı yuvalı adayın puanının (1 − `benzerlik` 0,15) katından az değilse, yukarı yuvalı aday onun `fark` (0,01) altına iner (`yukariSlot` parçası). Belirgin üstünse dokunulmaz.
+- **B3 sonuçsuz başarısız save'de LR yok:** `effectDice.ts` `withoutLr`/`immuneToAll`; `areaAttack.ts` (canavar alanı: ek durum/rider varsa değil) ve `spells.ts` alan save'inde (yalnız saf hasar büyüsü: `PURE_DAMAGE_KEYS`) hedef bütün hasar türlerine bağışıksa (ya da boş beden `immuneAll`) Legendary Resistance zarı listeye girmez. Öbür save yolları (65 çağrı) değişmedi: yalnız saf hasarlı alan yolları (karar bekliyor: tek hedefli saf hasar save'leri).
+- **Regresyon:** 118 imzaları B2–B3 öncesi ağaçla aynı (`src/sim/yz119-altin.json`, `src/sim/yz119Regresyon.test.ts`: 3 kâğıt boss tohum 7, Çöl/Kale/Mağara/Orman 1 tohum). 119'da senaryo imzaları aynı, üç bossunki değişti (mora c2816404, tarvok 941451c5, hex e029180b). Testler `src/battle/yz119.test.ts`.
+
 ## MORA-GUC-BAGLA B1: `moraTamGuc.ts` kullanım sayacı (2026-12-03; yalnız simülasyon, kural/kayıt sürümü aynı)
 
 - Eski sayaç güç adını bossun bütün olay metinlerinde **içerme** ile arıyor, bir komutun her olayında yeniden sayıyordu (ör. Kör Nokta Perdesi 7,88/savaş, Yüzyıllık Ninni 4,53/savaş; korku yükü 6 iken). Yeni sayım komut/olay akışından ve yapısal: komutun ya da tepkinin olay grubu (bir `execute` sonucu) bir güçten en çok bir kullanım sayar; zincir atlaması, efsanevi eylem ve büyü yapımı olay başına. Ad eşleşmesi eşitlikle (düğmenin adı ya da olayın `name`/`label` alanı).

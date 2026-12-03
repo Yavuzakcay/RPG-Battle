@@ -9,6 +9,9 @@
 import { bossEsya113On } from '../bossEsya113Surum';
 import { moraDengeOn } from '../moraDengeSurum';
 import { aiKip, slotCostFactor, Y114 } from '../yz114';
+import { yz119On } from '../yz119Surum';
+import { mechanicsAt } from '../spellVersion';
+import aiData from '../../../data/yapay-zeka.json';
 import { spells } from '../../data';
 import { distance, type Offset } from '../../rules/hex';
 import data from '../../../data/yz-roller.json';
@@ -53,6 +56,30 @@ export function difficultyOf(state: BattleState, side: Combatant['side']): AiDif
 }
 
 const pool = (c: Combatant): number => Math.max(0, c.hp) + (c.tempHp ?? 0);
+
+/** Görev MORA-GUC-BAGLA B2 (119+): `data/yapay-zeka.json` `yz119`. */
+const Y119 = (aiData as unknown as { yz119: { sure: { turTavan: number; iskonto: number; varsayilanTur: number; hasarlaBiter: number }; yukariSlot: { benzerlik: number; fark: number } } }).yz119;
+interface Sure119 { n: number; repeat: boolean; breaks: boolean }
+/** Büyünün süren etkisinin tur sayısı, tekrar kurtulması ve hasarla bitmesi (119+; büyü değilse ya da etkisizse null). */
+export function spellSure(state: BattleState, cmd: Command): Sure119 | null {
+  if (!yz119On(state) || cmd.type !== 'cast_spell') return null;
+  const sp = spells.find((x) => x.name === cmd.spellName);
+  if (!sp) return null;
+  const m = mechanicsAt(state, sp) as unknown as { kind?: string; conditions?: string[]; failEffect?: { rounds?: number; repeatSave?: boolean; breakOnDamage?: unknown; damageSave?: unknown }; effect?: { rounds?: number; repeatSave?: boolean; breakOnDamage?: unknown; damageSave?: unknown } };
+  const e = m.failEffect ?? m.effect;
+  const rounds = e?.rounds ?? Y119.sure.varsayilanTur;
+  // Etkisiz `save` + durum (Hold Person): durum süresi kurtulma biter (her tur sonu tekrar).
+  const repeat = e ? !!e.repeatSave || !!e.damageSave : m.kind === 'save' && !!m.conditions?.length;
+  return { n: Math.max(1, Math.min(rounds, Y119.sure.turTavan)), repeat, breaks: !!e?.breakOnDamage };
+}
+/** Beklenen tur: Σ_{k<n} (iskonto × q)^k; q = tekrar kurtulmada tutmama olasılığı (ilk kurtulmanın olasılığından). */
+export function expectedTurns(sure: Sure119, saveP: number | undefined): number {
+  const q = sure.repeat ? Math.max(0, 1 - (saveP ?? 0.5)) : 1;
+  const g = Y119.sure.iskonto * q * (sure.breaks ? Y119.sure.hasarlaBiter : 1);
+  let t = 0, f = 1;
+  for (let k = 0; k < sure.n; k++) { t += f; f *= g; }
+  return t;
+}
 const condValue = (name: string): number => COND[name] ?? COND._varsayilan ?? 0.25;
 
 export interface Scored extends Candidate {
@@ -90,6 +117,8 @@ export function scoreCommand(state: BattleState, actor: Combatant, cmd: Command,
   const U = diff === 'usta' ? data.zorluk.usta : null;
   const maxThreat = U ? helpers.foes.reduce((m, f) => Math.max(m, helpers.threat(f)), 1) : 1;
   let mainThreat = 0;
+  // Görev MORA-GUC-BAGLA B2 (119+): kontrol/zayıflatma beklenen tur sayısıyla (hasarla aynı ölçek: bir turluk tehdit × tur).
+  const sure119 = spellSure(state, cmd);
   for (const t of preview.targets) {
     const c = state.combatants[t.id];
     if (!c) continue;
@@ -114,9 +143,10 @@ export function scoreCommand(state: BattleState, actor: Combatant, cmd: Command,
       if (kip === 'grup' && !U && dmg > 0) add('odak114', w.hasar * dmg * (1 - Math.max(0, c.hp) / Math.max(1, c.maxHp)) * Y114.grup.odak);
       let ctl = 0;
       for (const [k, pk] of Object.entries(t.conditions)) if (!c.conditions.includes(k)) ctl += pk * condValue(k) * threat;
-      add('kontrol', w.kontrol * ctl);
+      const turns = sure119 ? expectedTurns(sure119, t.saveP) : 1;
+      add('kontrol', w.kontrol * ctl * turns);
       // K59: etkinin içeriğine göre değer (`effectWeight`; tanınmayan etki eskisi gibi `etkiDegeri`).
-      add('zayiflatma', w.kontrol * t.effectValue * threat);
+      add('zayiflatma', w.kontrol * t.effectValue * threat * turns);
       let dis = 0;
       for (const [k, pk] of Object.entries(t.flags)) if (k !== 'regenBlocked') dis += pk * (FLAG[k] ?? 0) * threat;
       add('etkisiz', w.kontrol * dis);
@@ -285,7 +315,32 @@ export function evaluateCandidates(state: BattleState, actor: Combatant, cands: 
     }
     out.push({ ...c, score, parts: r.parts, preview: r.preview });
   }
+  if (yz119On(state)) nativeOverUpcast(out);
   return out.sort((a, b) => b.score - a.score);
+}
+
+/**
+ * Görev MORA-GUC-BAGLA B2 (119+): harcanan yuva büyünün seviyesinin üstündeyse (seçilen ya da alt yuva kalmadığı için kendiliğinden)
+ * ve aynı yuva seviyesinin kendi büyüsünün (kontrol büyüleri dahil) en iyi adayı yukarı yuvalı adayın puanının (1 − benzerlik)
+ * katından az değilse, yukarı yuvalı aday o adayın biraz altına iner (`yukariSlot` parçası). Puanı belirgin üstünse dokunulmaz.
+ */
+export function nativeOverUpcast(out: Scored[]): void {
+  const lv = (s: Scored): { spell: number; slot: number } | null => {
+    if (s.cmd.type !== 'cast_spell') return null;
+    const sp = spells.find((x) => x.name === (s.cmd as { spellName: string }).spellName);
+    const slot = s.preview.spent.slots[0];
+    return sp && sp.level >= 1 && slot ? { spell: sp.level, slot } : null;
+  };
+  const best = new Map<number, number>();
+  for (const s of out) { const l = lv(s); if (l && l.spell === l.slot) best.set(l.slot, Math.max(best.get(l.slot) ?? -Infinity, s.score)); }
+  for (const s of out) {
+    const l = lv(s);
+    if (!l || l.slot <= l.spell) continue;
+    const nat = best.get(l.slot);
+    if (nat === undefined || nat < s.score - Y119.yukariSlot.benzerlik * Math.abs(s.score)) continue;
+    const to = nat - Y119.yukariSlot.fark;
+    if (to < s.score) { s.parts.yukariSlot = to - s.score; s.score = to; }
+  }
 }
 
 /** Deterministik karma (0–1): aynı durumda aynı seçim (simülasyon ve replay tekrarlanabilir). */

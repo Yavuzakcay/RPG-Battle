@@ -26,7 +26,8 @@ import { airCenterProblem, airSpanFt, cylinderHeightFt, inAirSpan } from './airA
 import { k73cOn } from './k73cSurum';
 import { sightConditions } from './sight';
 import { ABILITIES, type Ability } from '../rules/abilities';
-import { attackDice, saveDice } from './effectDice';
+import { attackDice, immuneToAll, saveDice, withoutLr } from './effectDice';
+import { yz119On } from './yz119Surum';
 import { saveMode, spellTimerEvents } from './durations';
 import { getEnvironment, spells, type Spell, type SpellMechanics } from '../data';
 import { danceMax, danceMoveHexes } from './danceLights';
@@ -351,8 +352,10 @@ function executeAreaCast(state: BattleState, actor: Combatant, cmd: CastCommand,
     const sleepless = !!m.sleeplessPass && (t.raceId === 'elf' || (t.effects ?? []).some((e) => e.immune?.includes('Exhaustion')));
     // Kuyruk K63 (sürüm 47, `illusion`): Truesight'lı hedef görsel yanılsamaya karşı save'i otomatik geçer.
     const sleepOrSee = sleepless || !!m.illusion && truesightSees(state, t, actor);
+    // Görev MORA-GUC-BAGLA B3 (119+): yalnız hasarlı büyüde (durum/süren etki/itme/alan yok) bütün türlere bağışık hedef LR harcamaz.
+    const noStake = yz119On(state) && pureDamageSpell(m) && immuneToAll(profileIn(state, t, true, actor), [damageType, ...(second ? [second.type] : [])], !!m.damage || !!split);
     const save = sleepOrSee ? { d20: null, total: null, success: true } as ReturnType<typeof resolveSave>
-      : resolveSave({ extra: saveDice(t, ability), modifier: t.saves[ability] + dexCover, dc: actor.spellSaveDc ?? 0, mode: height ? 'disadvantage' : saveMode(mode, t, ability, actor, { damage: damageType, against: [...(m.conditions ?? []), ...(m.failEffect?.grants ?? [])] }), autoFail, against: [...(m.conditions ?? []), ...(m.failEffect?.grants ?? []), 'spell'] }, rollTag(rng, { by: t.id }));
+      : resolveSave({ extra: withoutLr(saveDice(t, ability), noStake), modifier: t.saves[ability] + dexCover, dc: actor.spellSaveDc ?? 0, mode: height ? 'disadvantage' : saveMode(mode, t, ability, actor, { damage: damageType, against: [...(m.conditions ?? []), ...(m.failEffect?.grants ?? [])] }), autoFail, against: [...(m.conditions ?? []), ...(m.failEffect?.grants ?? []), 'spell'] }, rollTag(rng, { by: t.id }));
     const amount = saveDamage(t, ability, save.success, damage.total, !!m.halfOnSave || potentCantrip(actor, spell));
     // Görev B94 (sürüm 94+, Superior Hunter's Defense "when you take damage"): büyü alan hasarında da tepkiyle o türe direnç.
     const shd = b94On(state) && amount > 0 ? hunterDefenseEvents(current, t, actor.id, damageType) : [];
@@ -2395,4 +2398,11 @@ function executeBuff(state: BattleState, actor: Combatant, cmd: CastCommand, spe
     } });
   }
   return finish(state, events);
+}
+
+/** Görev MORA-GUC-BAGLA B3: büyünün başarısız kurtulması yalnız hasar mı (durum, süren etki, itme, alan, tekrar… yok). */
+const PURE_DAMAGE_KEYS = new Set(['kind', 'save', 'damage', 'damageType', 'halfOnSave', 'scalesWithLevel', 'upcast', 'approx', 'damageChoices', 'split']);
+function pureDamageSpell(m: object): boolean {
+  // Sürüm blokları (`a6`, `m83`, `k19`…) `mechanicsAt` ile birleşmiş; anahtarları etki değil.
+  return Object.entries(m).every(([k, v]) => v === undefined || PURE_DAMAGE_KEYS.has(k) || /^[a-z]{1,4}\d+$/.test(k));
 }

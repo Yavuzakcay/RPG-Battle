@@ -142,6 +142,15 @@ const throneDice = (c: Combatant | undefined, ability: Ability | undefined): Ext
 /** Kuyruk K54b: Mevzi İşareti kurtulma bonusu (`syncAuras` yazar). */
 const wardDice = (c: Combatant | undefined): ExtraDie[] => (c?.wardSave ? [{ label: 'Mevzi İşareti', die: String(c.wardSave), sign: 1 }] : []);
 
+/**
+ * Görev MORA-GUC-BAGLA B3 (119+, çağıran sürümü denetler): başarısız kurtulmanın hiçbir sonucu yoksa (hasarın bütün türlerine
+ * bağışık; durum, süren etki, itme yok) Legendary Resistance zarı listeden çıkar (harcanmaz).
+ */
+export const withoutLr = (extra: ExtraDie[], noStake: boolean): ExtraDie[] => (noStake ? extra.filter((e) => e.resource !== 'legendaryResistance') : extra);
+/** B3: hasarın türleri hedefin bağışıklığında mı (boş beden `immuneAll` dahil); hasar yoksa true. */
+export const immuneToAll = (prof: { immunities: string[]; immuneAll?: boolean }, types: Array<string | undefined>, hasDamage: boolean): boolean =>
+  !hasDamage || !!prof.immuneAll || (types.length > 0 && types.every((t) => !!t && prof.immunities.includes(t)));
+
 /** Kurtarma zarına (Bless, Bane; CILA: yetenek verilirse sabit eklentiler, Slow DEX −2). */
 export const saveDice = (c: Combatant | undefined, ability?: Ability): ExtraDie[] =>
   [...diceOn(c, 'save', undefined, ability), ...saveModDice(c, ability), ...auraDice(c), ...throneDice(c, ability), ...wardDice(c), ...exhaustionDice(c), ...secondChances(c, 'save'), ...mightFloor(c, ability), ...moraleSaveDice(c, ability)];
