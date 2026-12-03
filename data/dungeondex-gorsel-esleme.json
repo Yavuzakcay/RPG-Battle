@@ -2102,7 +2102,9 @@
     "cuggul-swamp-3": {"kaynak":"jeton","ref":"boss/cuggul-swamp-3.webp","durum":"var","ad":"cuggul-swamp-3","not":"bağlanmamış (cuggul)"},
     "cuggul-swamp-boss": {"kaynak":"jeton","ref":"boss/cuggul-swamp-boss.webp","durum":"var","ad":"cuggul-swamp-boss","not":"bağlanmamış (cuggul)"},
     "alphadrake-b": {"kaynak":"jeton","ref":"boss/alphadrake-b.webp","durum":"var","ad":"alphadrake-b","not":"bağlanmamış (kadim ejderha)"},
-    "alphawyrm-b": {"kaynak":"jeton","ref":"boss/alphawyrm-b.webp","durum":"var","ad":"alphawyrm-b","not":"bağlanmamış (kadim ejderha)"}
+    "alphawyrm-b": {"kaynak":"jeton","ref":"boss/alphawyrm-b.webp","durum":"var","ad":"alphawyrm-b","not":"bağlanmamış (kadim ejderha)"},
+    "sigmadrake-b": {"kaynak":"jeton","ref":"boss/sigmadrake-b.webp","durum":"var","ad":"sigmadrake-b","not":"bağlanmamış (kadim ejderha)"},
+    "gammadrake-b": {"kaynak":"jeton","ref":"boss/gammadrake-b.webp","durum":"var","ad":"gammadrake-b","not":"bağlanmamış (kadim ejderha)"}
   }
  }
 }

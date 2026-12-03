@@ -2,6 +2,15 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## DENGE-DEVAM 5: SIGMA-GAMMA-YENI-BICIM metinleri ve Tail Lash (2026-12-03; kural sürümü değişmedi)
+
+- `scripts/katalog-f2-kadim.mjs` yeniden çalıştı (veri DENGE-DEVAM 4 commit'inde birlikte yazıldı): Sigma kristal couatl (kanatlı,
+  bacaksız), Gamma ametist basilisk (kanatsız, bacaksız) betimleri; Gamma'nın efsanevi eylemi Wing Buffet → Body Sweep (MONSTER-BOSS-DENGE
+  "karar bekliyor" kapandı). Bacaksız iki hatta (`bacaksiz: true`) Claw → **Tail Lash** (saldırı adı, Multiattack metni TR/EN, unsupported
+  satırı); sayılar aynı. Alpha/Delta/Omega Claw kalır.
+- `npm run dd-gorsel`: `sigmadrake-b`, `gammadrake-b` bağlanmamış jeton olarak eşlemeye girdi. Galeri testi: canavar 385 → 390 (Bölüm 2'nin
+  5 Kadim evresi; o commit'te güncellenmemişti), Bağlanmamış 53 → 50 (5 Kadim evre bağlandı, 2 yeni `-b`).
+
 ## DENGE-DEVAM 4: boss dengesinin ayar düğmesi CR (2026-12-03; kural sürümü 120, değişmedi)
 
 - **Düğme:** `data/boss-cr-ayar.json` `kaydir` (kimlik → CR farkı), okuyan `scripts/lib/boss-egri.mjs` `AYAR`/`crAyar`; üreticiler
