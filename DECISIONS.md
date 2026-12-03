@@ -2,6 +2,13 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## DENGE-DEVAM 6: kâğıt boss can eki ölçümü (2026-12-03; veri değişmedi)
+
+- Ölçüm `harita/belgeler/BOSS-CAN-EK.md`; `canEk` parametreyle verildi, `bossProfili.canEk` veriye yazılmadı (görev).
+- Mora için önerilen hücre 16. seviye + 115 can (%17; hedef ≈%20). Tarvok'ta can eki hedefe götürmüyor (12. seviyede zaten %13);
+  karar bekliyor: Tarvok'un hedef seviyesi ve yapay zekânın boss Rage'i hiç seçmemesi. Mora'nın 20. seviyede 18'den zor çıkması
+  incelenmedi, karar bekliyor.
+
 ## DENGE-DEVAM 5: SIGMA-GAMMA-YENI-BICIM metinleri ve Tail Lash (2026-12-03; kural sürümü değişmedi)
 
 - `scripts/katalog-f2-kadim.mjs` yeniden çalıştı (veri DENGE-DEVAM 4 commit'inde birlikte yazıldı): Sigma kristal couatl (kanatlı,

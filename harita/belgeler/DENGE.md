@@ -2,6 +2,12 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: DENGE-DEVAM 6 / BOSS-CAN-EK (2026-12-03, kural sürümü 120) — Tarvok ve Mora can eki, yalnız ölçüm
+
+Tablolar `harita/belgeler/BOSS-CAN-EK.md` (boss-hedef, Çöl, eşliksiz, Normal, 100 tohum; can eki parametreyle, veriye yazılmadı).
+Tarvok hedefi (11–13 ≈%30) tutmuyor: 12. seviye %11–13, 15. seviye %70–74, can eki etkisi küçük; Rage yapay zekâda hiç açılmıyor.
+Mora hedefi (15–17 ≈%20): 16. seviye + 115 can → %17. Aralık dışı/tuhaf: Mora 20. seviye 18'den zor (%35 / %83, can eki 0).
+
 ## Not: DENGE-DEVAM 4 (2026-12-03, kural sürümü 120) — Mühür Ruhu ve taş ejderhaları, ayar düğmesi CR
 
 Hazırlıklı kol (partiye bossun elementine direnç), Normal liste, iki parti ortalaması (`k18-fighter`, `k18-wizard`), `src/sim/bossRun.ts`;
