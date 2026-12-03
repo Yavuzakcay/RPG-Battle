@@ -4,6 +4,7 @@
 //   data/efsanevi.json `monsters.<boss>` (3 efsanevi eylem), data/canavar-yetenekleri.json `<kimlik>` (sanat, çekme, pasifler)
 // Betik idempotenttir (aynı anahtarları yeniden yazar). Çalıştırma: node scripts/katalog-f-bosslar.mjs
 import fs from 'node:fs';
+import { egri, ort, vurusOlcekle, zarHedef } from './lib/boss-egri.mjs';
 
 const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const write = (p, o) => fs.writeFileSync(p, JSON.stringify(o, null, 2) + '\n');
@@ -122,6 +123,45 @@ const B = [
     gmNot: 'Taş Uyanışı (PDF): haritanın yarısı kaygan buz yüzeyine döner (place_surface buz); tipi görüş menzilini 30 ft\'e düşürür (anlatım); buz üstündekilere boss avantajla vurur (elle).' },
 ];
 
+// ------------------------------------------------------------------ MONSTER-BOSS-DENGE (kural sürümü 120; KATALOG-F-TASARIM §11)
+// Sv.3: AC, HP, saldırı, DC, tur hasarı (× 1,15 boss) ve nefes SRD 5.2.1 boss çizgisinden (scripts/lib/boss-egri.mjs); CR aynı.
+// Her vuruşun element payı eski oranında; tek efsanevi eylemin hasarı bir çoklu saldırı vuruşunu aşmaz; Legendary Resistance 4/Day.
+// Yukarıdaki B değerleri 119 ve altındaki hâl (eski değerler data/boss-denge-eski.json'da).
+const LR_SV3 = 4;
+/** Sabit DC'leri (ek, kurtulma) yeni DC'ye taşır: eski DC'ye eşit `dc`/`escapeDc` alanları. */
+const dcTasi = (o, eski, yeni) => (Array.isArray(o) ? o.map((x) => dcTasi(x, eski, yeni))
+  : o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, (k === 'dc' || k === 'escapeDc') && v === eski ? yeni : dcTasi(v, eski, yeni)]))
+    : o);
+/** Tek efsanevi eylemin toplam ortalaması `tavan`ı aşmasın (zar sayısı düşer; yüz ve sabit aynı). */
+function laTavan(dice, count, tavan) {
+  if (!dice || ort(dice) * count <= tavan) return dice;
+  const m = /^(\d+)d(\d+)(?:\+(\d+))?$/.exec(dice);
+  const die = Number(m[2]), flat = Number(m[3] ?? 0);
+  const n = Math.max(1, Math.floor((tavan / count - flat) / ((die + 1) / 2)));
+  return `${n}d${die}${flat ? `+${flat}` : ''}`;
+}
+function dengeSv3(b) {
+  const E = egri(b.cr, { boss: true });
+  const vurus = b.ma.reduce((n, x) => n + x[3], 0);
+  const { fiz, el } = vurusOlcekle(b.ma[0][1], b.elHit, E.tur / vurus);
+  const tavan = ort(fiz) + ort(el);
+  const brDie = Number(/d(\d+)/.exec(b.br.damageDice)[1]);
+  const brDice = zarHedef(E.nefes, brDie);
+  return {
+    ...b, ac: E.ac, hp: E.hp, atkB: E.atk, dc: E.dc, elHit: el,
+    ma: b.ma.map(([n, , t, rep]) => [n, fiz, t, rep]),
+    riders: dcTasi(b.riders, b.dc, E.dc), brRider: dcTasi(b.brRider, b.dc, E.dc),
+    br: breath(b.br.name, b.br.area, b.br.save.ability, E.dc, brDice, b.br.damageType),
+    la: b.la.map(([id, tr, en, save, dice, type, extra, count]) => [id, tr, en, save, laTavan(dice, count ?? 1, tavan), type, extra, count]),
+    eski: { cr: b.cr, ac: b.ac, hp: b.hp, atk: b.atkB, dc: b.dc, tur: b.ma.reduce((n, x) => n + x[3] * (ort(x[1]) + ort(b.elHit)), 0), nefes: ort(b.br.damageDice), lr: 3 },
+  };
+}
+/** Sv.3 sim satırının parti seviyesi (CR'ye göre). */
+const sv3Seviye = (cr) => (Number(cr) <= 21 ? 17 : Number(cr) <= 23 ? 18 : Number(cr) === 24 ? 19 : 20);
+/** Sv.2: AC, saldırı, DC ve nefes eğriden; HP ve tur hasarı aynı. */
+const dengeSv2 = (t, cr) => { const E = egri(cr); return { ...t, ac: E.ac, atk: E.atk, dc: E.dc, br: zarHedef(E.nefes, 6) }; };
+export const DENGE_TABLO = [];
+
 // ------------------------------------------------------------------ evrim çizgileri (§8)
 const L = {
   ates: [{ id: 'cim', cr: 3, speed: 40 }, { id: 'cimbom', cr: 10, speed: 50, br: ['cone', 30, 'dex'] }],
@@ -170,19 +210,21 @@ const unsupportedOf = (o) => [
   ...(o.illumination ? ['Trait: Illumination'] : []),
 ];
 
-for (const b of B) {
+for (const b0 of B) {
+  const b = dengeSv3(b0);
   const attacks = b.ma.map(([n, phys, t, rep]) => atk(n, b.atkB, phys, t, 10, rep, { dice: b.elHit, type: b.el }));
   attacks.push(b.br);
   const riders = {};
   for (const [n] of b.ma) riders[n] = { extra: [{ dice: b.elHit, type: b.el }], ...(b.riders?.[n] ?? {}), status: 'uygulandı' };
   if (b.brRider) riders[b.br.name] = { ...b.brRider, status: 'uygulandı' };
   monsters.push({
-    ...base({ ...b, name: `${b.ad}, ${b.unvan.en}`, dv: 120, attacks, unsupported: unsupportedOf(b), traits: 'Legendary Resistance (3/Day). Mühür Ruhu (KATALOG-1 F).' }),
+    ...base({ ...b, name: `${b.ad}, ${b.unvan.en}`, dv: 120, attacks, unsupported: unsupportedOf(b), traits: `Legendary Resistance (${LR_SV3}/Day). Mühür Ruhu (KATALOG-1 F).` }),
     kaynak: 'katalog-1', sinif: 'muhur-ruhu', element: b.el, kademe: 3, cizgi: b.cizgi, eskiAd: b.eskiAd, unvan: b.unvan,
     ganimet: b.ganimet, ortam: b.ortam, gorsel: null,
     faz2: { ...(b.vuln ? { zayiflikKaldir: [b.vuln] } : { geciciCan: 42 }), nefesDoldur: true, nefesAlan: 1.25, not: b.not },
     gmNot: b.gmNot, riders, katalog: { kaynak: "Kaltakkıran'ın Paladin Zırhı ve On Mühür Taşı Sistemi", bolum: '§5–§6', tasarim: 'harita/belgeler/KATALOG-F-TASARIM.md §5' },
   });
+  DENGE_TABLO.push({ id: b.id, kademe: 3, eski: b.eski, yeni: { cr: b.cr, ac: b.ac, hp: b.hp, atk: b.atkB, dc: b.dc, tur: b.ma.reduce((n, x) => n + x[3] * (ort(x[1]) + ort(b.elHit)), 0), nefes: ort(b.br.damageDice), lr: LR_SV3 } });
   efsanevi.monsters[b.id] = {
     uses: 3, srd: 'KATALOG-1 F (özgün; harita/belgeler/KATALOG-F-TASARIM.md §5)',
     actions: b.la.map(([id, tr, en, save, dice, type, extra = {}, count]) => save
@@ -202,7 +244,9 @@ for (const b of B) {
   // Sv.1 ve Sv.2
   const line2 = L[b.cizgi];
   for (const [k, e] of line2.entries()) {
-    const t = TIER[e.cr];
+    const t0 = TIER[e.cr];
+    const t = k === 1 ? dengeSv2(t0, e.cr) : t0;
+    if (k === 1) DENGE_TABLO.push({ id: e.id, kademe: 2, eski: { cr: String(e.cr), ac: t0.ac, hp: HP_DUZELT[e.id] ?? t0.hp, atk: t0.atk, dc: t0.dc, nefes: ort(t0.br) }, yeni: { cr: String(e.cr), ac: t.ac, hp: HP_DUZELT[e.id] ?? t.hp, atk: t.atk, dc: t.dc, nefes: ort(t.br) } });
     const [nm, pt] = ATK_NAMES[b.cizgi];
     const attacks2 = [atk(nm, t.atk, t.phys, pt, 5, t.n, { dice: t.el, type: b.el })];
     const riders2 = { [nm]: { extra: [{ dice: t.el, type: b.el }], status: 'uygulandı' } };
@@ -270,31 +314,45 @@ fs.writeFileSync('data/canavar-yetenekleri.json', JSON.stringify(yetenek, null, 
 const SENARYO = { ates: 'volkan', soguk: 'k29-buzul-kayalik', yildirim: 'k29-dag-kayalik', gurultu: 'k29-col-kanyon-nehri', asit: 'k29-batak-cukur',
   zehir: 'derin-mantar', isilti: 'k35-kasaba-demirci-tapinak', nekrotik: 'orman-kemik', psisik: 'k29-col-sutun-harabesi', kuvvet: 'k29-dag-karakol' };
 const simBoss = read('data/sim-boss.json');
-simBoss.bosslar = simBoss.bosslar.filter((x) => !x.katalog);
+// Katalog satırları eski yerlerine yazılır (sonradan eklenen kâğıt boss satırları yerinde kalır).
+const katalogYeri = simBoss.bosslar.findIndex((x) => x.katalog);
+const simOnce = simBoss.bosslar.slice(0, katalogYeri < 0 ? simBoss.bosslar.length : katalogYeri).filter((x) => !x.katalog);
+const simSonra = katalogYeri < 0 ? [] : simBoss.bosslar.slice(katalogYeri).filter((x) => !x.katalog);
+simBoss.bosslar = simOnce;
 for (const b of B) {
   const [s1, s2] = L[b.cizgi];
   const sen = SENARYO[b.cizgi];
   simBoss.bosslar.push(
     { id: s1.id, ad: `${cap(s1.id)} (Sv.1)`, senaryo: sen, seviye: 3, normal: { [s1.id]: 2 }, kolay: { [s1.id]: 1 }, element: b.el, cizgi: b.cizgi, katalog: true },
     { id: s2.id, ad: `${cap(s2.id)} (Sv.2)`, senaryo: sen, seviye: 9, normal: { [s2.id]: 1, [s1.id]: 2 }, kolay: { [s2.id]: 1 }, element: b.el, cizgi: b.cizgi, katalog: true },
-    { id: b.id, ad: `${b.ad} (Sv.3)`, senaryo: sen, seviye: 20, normal: { [b.id]: 1, [s2.id]: 1 }, kolay: { [b.id]: 1 }, element: b.el, cizgi: b.cizgi, katalog: true },
+    { id: b.id, ad: `${b.ad} (Sv.3)`, senaryo: sen, seviye: sv3Seviye(b.cr), normal: { [b.id]: 1, [s2.id]: 1 }, kolay: { [b.id]: 1 }, element: b.el, cizgi: b.cizgi, katalog: true },
   );
 }
+simBoss.bosslar.push(...simSonra);
 write('data/sim-boss.json', simBoss);
 
 // KATALOG-DEX-DENGE-HAZIRLIK: Mühür Ruhu Dungeondex'te; görsel eşlemesinde satır (`npm run dd-gorsel` biçimi: görseli varsa jeton,
-// yoksa yedek). Bu kimliklerin satırları silinip `canavar` bloğunun sonuna eklenir; dosyanın geri kalanı aynı kalır.
+// yoksa yedek). MONSTER-BOSS-DENGE: var olan satır yerinde yenilenir (sıra değişmez); olmayan `canavar` bloğunun sonuna eklenir.
 {
   const gp = 'data/dungeondex-gorsel-esleme.json';
   let g = fs.readFileSync(gp, 'utf8');
-  const ids = new Set(monsters.map((m) => m.id));
+  const byId = new Map(monsters.map((m) => [m.id, m]));
   const gs = g.indexOf('\n  "canavar": {');
   const ge = g.indexOf('\n  }', gs + 5);
-  const block = g.slice(gs, ge).split('\n').filter((l) => { const m = /^ {4}"([^"]+)":/.exec(l); return !(m && ids.has(m[1])); }).join('\n').replace(/,\s*$/, '');
-  const rows = monsters.map((m) => `    ${JSON.stringify(m.id)}: ${JSON.stringify(m.avatar && fs.existsSync(`public/${m.avatar}`)
-    ? { kaynak: 'jeton', ref: m.avatar, durum: 'var', ad: m.name } : { kaynak: 'yedek', ref: 'yedek:nesne', durum: 'yedek', ad: m.name })}`);
-  g = `${g.slice(0, gs)}${block},\n${rows.join(',\n')}${g.slice(ge)}`;
+  const rowOf = (m) => `    ${JSON.stringify(m.id)}: ${JSON.stringify(m.avatar && fs.existsSync(`public/${m.avatar}`)
+    ? { kaynak: 'jeton', ref: m.avatar, durum: 'var', ad: m.name } : { kaynak: 'yedek', ref: 'yedek:nesne', durum: 'yedek', ad: m.name })}`;
+  const seen = new Set();
+  const lines = g.slice(gs, ge).split('\n').map((l) => {
+    const m = /^ {4}"([^"]+)":/.exec(l);
+    if (!(m && byId.has(m[1]))) return l;
+    seen.add(m[1]);
+    return rowOf(byId.get(m[1])) + (/,\s*$/.test(l) ? ',' : '');
+  });
+  const extra = monsters.filter((m) => !seen.has(m.id)).map(rowOf);
+  const block = extra.length ? `${lines.join('\n').replace(/,?\s*$/, ',')}\n${extra.join(',\n')}` : lines.join('\n');
+  g = `${g.slice(0, gs)}${block}${g.slice(ge)}`;
   JSON.parse(g);
   fs.writeFileSync(gp, g);
 }
 console.log(`${monsters.length} yaratık yazıldı.`);
+if (process.argv.includes('--tablo')) console.log(JSON.stringify(DENGE_TABLO));

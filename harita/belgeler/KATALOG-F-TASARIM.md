@@ -23,7 +23,7 @@ Sıra:
 | K1 | Sv.1 CR 2–3, Sv.2 CR 8–10 (Cimbom 10), Sv.3 CR 20–26. **Cimbombom CR 26, en güçlü.** Diğer dokuzu CR 20–25; hiçbirinin hasarı, canı ve saldırı sayısı Cimbombom'u geçmez |
 | K2 | Fiend; ışıltı çizgisi (Lumbo, Lighty, Lightaur) Celestial |
 | K3 (yeni) | **Faz 2 gerçek motor kuralı** (mekanik donmasına bilinçli istisna, DECISIONS.md). İptal edilenler: "Game Master elle", "efsanevi `buff`", "zayıflık hiç kalkmaz". PDF'in arena değişimleri (yüzey, çağırma, hava) Game Master notu olarak kalır |
-| K4 | Efsanevi direnç 3/gün, efsanevi eylem 3 |
+| K4 | Efsanevi direnç 3/gün, efsanevi eylem 3 (MONSTER-BOSS-DENGE, kural sürümü 120: Sv.3 direnç 4/gün; §13) |
 | K5 | Kadim yaratıklar F2'ye |
 | K6 | Boyut tablosu (§2) |
 | K7 | "Cimbombom, Lion of the Hell" (`cimbombom`); Sv.2 "Cimbom", Sv.1 "Cim" |
@@ -655,3 +655,41 @@ PDF'te var: Kıta Ejderhası V-I ve V-II, Kozmik Anka Kuşu, beş Mücevher Ejde
 - **K11. Boss sim süresi.** 12 parti × 10 boss × 2 kol × 2 zorluk × 100 tohum = 48.000 savaş, 20. seviyede.
   - Öneri: önce tek boss (Wolfgang) ile süreyi ölç. Bir saati aşacaksa 4 temsilci partiye in (`k18-fighter`, `k18-cleric`, `k18-wizard`, `k18-rogue`).
 - **K12. Faz 2 motor görevi ayrı mı?** Öneri: ayrı görev KATALOG-F0 (kural sürümü 107, kayıt sürümü 28), F Aşama 2'den önce; KATALOG-2 kancalarıyla birleşmez (§3.8).
+
+## 13. MONSTER-BOSS-DENGE: SRD 5.2.1 boss çizgisi (2026-12-03, kural sürümü 120)
+
+Kullanıcı görevi. Sv.3 ve Sv.2 değerleri SRD 5.2.1 boss çizgisine çekildi; üretici `scripts/katalog-f-bosslar.mjs` (`dengeSv3`,
+`dengeSv2`), eğri `scripts/lib/boss-egri.mjs` (ara CR doğrusal, yarım yukarı yuvarlanır). §5'teki B değerleri 119 ve altındaki hâldir
+(eski kayıt `data/boss-denge-eski.json`; 120 altı savaş ve kayıt onları okur).
+
+- **Sv.3 (CR 20–26, CR aynı):** AC, HP, saldırı, DC, tur hasarı ve nefes eğriden; boss kuralı tur hasarı × 1,15. Tur hasarı = çoklu
+  saldırının bütün vuruşları isabet ederse ortalama (element eki dahil). Vuruşun element payı eski oranın ±0,15'i içinde (fiziksel zarın
+  yüzü ve sabiti, elementin yüzü aynı; zar sayıları hedefe en yakın çift). Efsanevi direnç 3 → 4/gün, efsanevi eylem hakkı 3. Tek
+  efsanevi eylemin hasarı bir çoklu saldırı vuruşunu aşmaz (aşan zar sayısı düşer). Ek ve kurtulma DC'leri (eski DC'ye eşit olanlar) yeni
+  DC'ye taşınır. Faz 2 ve imza yeteneği (sanat, DC 16) aynı.
+- **Sv.2 (CR 8–10):** AC, saldırı ve DC eğriden; nefes 4d6–5d6 → eğri değeri (d6). HP ve tur hasarı aynı.
+- **Sv.1:** değişmedi.
+- **Sim satırı seviyesi (Sv.3):** CR 20–21 → 17, 22–23 → 18, 24 → 19, 25–26 → 20. Sv.2 9, Sv.1 3.
+
+| Kimlik | Ad | CR | AC | HP | Saldırı | DC | Tur hasarı | Nefes | LR | Efsanevi |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `cimbombom` | Cimbombom, Lion of the Hell | 26 | 19 → **23** | 627 → **585** | 12 → **18** | 21 → **25** | 172,5 → **109,5** | 104,5 → **93,5** | 3 → **4** | 3 |
+| `cimbom` | Cimbom | 10 | 17 → **18** | 190 | 8 → **10** | 16 → **17** | 57 | 17,5 → **52,5** | 0 | 0 |
+| `kongark` | Kongark, Kong of the Void | 25 | 19 → **23** | 578 → **555** | 12 → **18** | 21 → **25** | 156 → **109,5** | 99 → **88** | 3 → **4** | 3 |
+| `kongilla` | Kongilla | 9 | 16 → **18** | 191 | 7 → **9** | 16 | 50 | 14 → **49** | 0 | 0 |
+| `cerbones` | Cerbones, Crematorium | 24 | 19 → **22** | 527 → **525** | 12 → **17** | 21 → **24** | 142,5 → **109,5** | 88 | 3 → **4** | 3 |
+| `cerbedo` | Cerbedo | 9 | 16 → **18** | 191 | 7 → **9** | 16 | 50 | 14 → **49** | 0 | 0 |
+| `mirage` | Mirage, Life Stealer | 24 | 19 → **22** | 525 | 12 → **17** | 21 → **24** | 142,5 → **109,5** | 88 | 3 → **4** | 3 |
+| `mirath` | Mirath | 9 | 16 → **18** | 191 | 7 → **9** | 16 | 50 | 14 → **49** | 0 | 0 |
+| `gongar` | Gongar, Bell Shell Brute | 23 | 20 → **22** | 465 → **473** | 11 → **16** | 20 → **23** | 139,5 → **106,5** | 82,5 | 3 → **4** | 3 |
+| `gongi` | Gongi | 9 | 16 → **18** | 191 | 7 → **9** | 16 | 50 | 14 → **49** | 0 | 0 |
+| `lightaur` | Lightaur, Bull of Celestial | 23 | 19 → **22** | 432 → **473** | 11 → **16** | 20 → **23** | 139,5 → **106,5** | 82,5 | 3 → **4** | 3 |
+| `lighty` | Lighty | 9 | 16 → **18** | 170 | 7 → **9** | 16 | 50 | 14 → **49** | 0 | 0 |
+| `hydraxe` | Hydraxe, Sulphur Hydra | 22 | 19 → **21** | 419 → **420** | 11 → **15** | 20 → **22** | 123 → **90** | 71,5 → **77** | 3 → **4** | 3 |
+| `hydras` | Hydras | 8 | 16 → **17** | 150 | 7 → **8** | 16 → **15** | 46 | 14 → **45,5** | 0 | 0 |
+| `mothraq` | Mothraq, Spore Moth | 22 | 19 → **21** | 421 → **420** | 11 → **15** | 20 → **22** | 123 → **90** | 71,5 → **77** | 3 → **4** | 3 |
+| `mothcoon` | Mothcoon | 8 | 16 → **17** | 150 | 7 → **8** | 16 → **15** | 46 | 14 → **45,5** | 0 | 0 |
+| `stormer` | Stormer, Thunder Stallion | 21 | 19 → **21** | 338 → **378** | 11 → **15** | 20 → **22** | 113 → **91** | 66 → **71,5** | 3 → **4** | 3 |
+| `thunderse` | Thunderse | 8 | 16 → **17** | 150 | 7 → **8** | 16 → **15** | 46 | 14 → **45,5** | 0 | 0 |
+| `wolfgang` | Wolfgang, Blizzard Wolf | 20 | 19 → **20** | 319 → **335** | 10 → **14** | 19 → **21** | 91 → **89** | 55 → **66** | 3 → **4** | 3 |
+| `wolfie` | Wolfie | 8 | 16 → **17** | 150 | 7 → **8** | 16 → **15** | 46 | 14 → **45,5** | 0 | 0 |

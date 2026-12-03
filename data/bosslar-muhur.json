@@ -5,8 +5,8 @@
       "id": "cimbombom",
       "name": "Cimbombom, Lion of the Hell",
       "size": "H",
-      "ac": 19,
-      "hp": 627,
+      "ac": 23,
+      "hp": 585,
       "speed": 50,
       "abilities": {
         "str": 30,
@@ -26,9 +26,9 @@
       "attacks": [
         {
           "name": "Bite",
-          "bonus": 12,
-          "damage": "2d8+10 Piercing plus 7d10 Fire damage.",
-          "damageDice": "2d8+10",
+          "bonus": 18,
+          "damage": "1d8+10 Piercing plus 4d10 Fire damage.",
+          "damageDice": "1d8+10",
           "damageType": "piercing",
           "ranged": false,
           "reachFt": 10,
@@ -36,9 +36,9 @@
         },
         {
           "name": "Claw",
-          "bonus": 12,
-          "damage": "2d8+10 Slashing plus 7d10 Fire damage.",
-          "damageDice": "2d8+10",
+          "bonus": 18,
+          "damage": "1d8+10 Slashing plus 4d10 Fire damage.",
+          "damageDice": "1d8+10",
           "damageType": "slashing",
           "ranged": false,
           "reachFt": 10,
@@ -47,12 +47,12 @@
         {
           "name": "Hellfire Roar",
           "bonus": 0,
-          "damage": "Dex Saving Throw: DC 21. Failure: 19d10 Fire damage. Success: Half damage.",
-          "damageDice": "19d10",
+          "damage": "Dex Saving Throw: DC 25. Failure: 17d10 Fire damage. Success: Half damage.",
+          "damageDice": "17d10",
           "damageType": "fire",
           "save": {
             "ability": "dex",
-            "dc": 21,
+            "dc": 25,
             "halfOnSave": true
           },
           "area": {
@@ -66,7 +66,7 @@
           "ranged": false
         }
       ],
-      "traits": "Legendary Resistance (3/Day). Mühür Ruhu (KATALOG-1 F).",
+      "traits": "Legendary Resistance (4/Day). Mühür Ruhu (KATALOG-1 F).",
       "multiattack": true,
       "resistances": [],
       "immunities": [
@@ -111,7 +111,7 @@
         "Bite": {
           "extra": [
             {
-              "dice": "7d10",
+              "dice": "4d10",
               "type": "fire"
             }
           ],
@@ -120,7 +120,7 @@
         "Claw": {
           "extra": [
             {
-              "dice": "7d10",
+              "dice": "4d10",
               "type": "fire"
             }
           ],
@@ -209,7 +209,7 @@
       "id": "cimbom",
       "name": "Cimbom",
       "size": "L",
-      "ac": 17,
+      "ac": 18,
       "hp": 190,
       "speed": 50,
       "abilities": {
@@ -225,7 +225,7 @@
       "attacks": [
         {
           "name": "Bite",
-          "bonus": 8,
+          "bonus": 10,
           "damage": "2d8+6 Piercing plus 3d8 Fire damage.",
           "damageDice": "2d8+6",
           "damageType": "piercing",
@@ -236,12 +236,12 @@
         {
           "name": "Lesser Hellfire Roar",
           "bonus": 0,
-          "damage": "Dex Saving Throw: DC 16. Failure: 5d6 Fire damage. Success: Half damage.",
-          "damageDice": "5d6",
+          "damage": "Dex Saving Throw: DC 17. Failure: 15d6 Fire damage. Success: Half damage.",
+          "damageDice": "15d6",
           "damageType": "fire",
           "save": {
             "ability": "dex",
-            "dc": 16,
+            "dc": 17,
             "halfOnSave": true
           },
           "area": {
@@ -300,8 +300,8 @@
       "id": "kongark",
       "name": "Kongark, Kong of the Void",
       "size": "H",
-      "ac": 19,
-      "hp": 578,
+      "ac": 23,
+      "hp": 555,
       "speed": 40,
       "abilities": {
         "str": 30,
@@ -321,9 +321,9 @@
       "attacks": [
         {
           "name": "Fist",
-          "bonus": 12,
-          "damage": "2d8+10 Bludgeoning plus 6d10 Force damage.",
-          "damageDice": "2d8+10",
+          "bonus": 18,
+          "damage": "1d8+10 Bludgeoning plus 4d10 Force damage.",
+          "damageDice": "1d8+10",
           "damageType": "bludgeoning",
           "ranged": false,
           "reachFt": 10,
@@ -331,9 +331,9 @@
         },
         {
           "name": "Grab",
-          "bonus": 12,
-          "damage": "2d8+10 Bludgeoning plus 6d10 Force damage.",
-          "damageDice": "2d8+10",
+          "bonus": 18,
+          "damage": "1d8+10 Bludgeoning plus 4d10 Force damage.",
+          "damageDice": "1d8+10",
           "damageType": "bludgeoning",
           "ranged": false,
           "reachFt": 10,
@@ -342,12 +342,12 @@
         {
           "name": "Void Roar",
           "bonus": 0,
-          "damage": "Str Saving Throw: DC 21. Failure: 18d10 Force damage. Success: Half damage.",
-          "damageDice": "18d10",
+          "damage": "Str Saving Throw: DC 25. Failure: 16d10 Force damage. Success: Half damage.",
+          "damageDice": "16d10",
           "damageType": "force",
           "save": {
             "ability": "str",
-            "dc": 21,
+            "dc": 25,
             "halfOnSave": true
           },
           "area": {
@@ -361,7 +361,7 @@
           "ranged": false
         }
       ],
-      "traits": "Legendary Resistance (3/Day). Mühür Ruhu (KATALOG-1 F).",
+      "traits": "Legendary Resistance (4/Day). Mühür Ruhu (KATALOG-1 F).",
       "multiattack": true,
       "resistances": [],
       "immunities": [
@@ -407,7 +407,7 @@
         "Fist": {
           "extra": [
             {
-              "dice": "6d10",
+              "dice": "4d10",
               "type": "force"
             }
           ],
@@ -416,12 +416,12 @@
         "Grab": {
           "extra": [
             {
-              "dice": "6d10",
+              "dice": "4d10",
               "type": "force"
             }
           ],
           "grapple": {
-            "escapeDc": 21,
+            "escapeDc": 25,
             "restrained": false
           },
           "status": "uygulandı"
@@ -430,7 +430,7 @@
           "prone": {
             "save": {
               "ability": "str",
-              "dc": 21
+              "dc": 25
             }
           },
           "status": "uygulandı"
@@ -519,7 +519,7 @@
       "id": "kongilla",
       "name": "Kongilla",
       "size": "L",
-      "ac": 16,
+      "ac": 18,
       "hp": 191,
       "speed": 40,
       "abilities": {
@@ -535,7 +535,7 @@
       "attacks": [
         {
           "name": "Fist",
-          "bonus": 7,
+          "bonus": 9,
           "damage": "2d8+5 Bludgeoning plus 2d10 Force damage.",
           "damageDice": "2d8+5",
           "damageType": "bludgeoning",
@@ -546,8 +546,8 @@
         {
           "name": "Lesser Void Roar",
           "bonus": 0,
-          "damage": "Str Saving Throw: DC 16. Failure: 4d6 Force damage. Success: Half damage.",
-          "damageDice": "4d6",
+          "damage": "Str Saving Throw: DC 16. Failure: 14d6 Force damage. Success: Half damage.",
+          "damageDice": "14d6",
           "damageType": "force",
           "save": {
             "ability": "str",
@@ -620,8 +620,8 @@
       "id": "cerbones",
       "name": "Cerbones, Crematorium",
       "size": "H",
-      "ac": 19,
-      "hp": 527,
+      "ac": 22,
+      "hp": 525,
       "speed": 50,
       "abilities": {
         "str": 30,
@@ -640,8 +640,8 @@
       "attacks": [
         {
           "name": "Bite",
-          "bonus": 12,
-          "damage": "1d8+10 Piercing plus 6d10 Necrotic damage.",
+          "bonus": 17,
+          "damage": "1d8+10 Piercing plus 4d10 Necrotic damage.",
           "damageDice": "1d8+10",
           "damageType": "piercing",
           "ranged": false,
@@ -651,12 +651,12 @@
         {
           "name": "Crematorium Breath",
           "bonus": 0,
-          "damage": "Con Saving Throw: DC 21. Failure: 16d10 Necrotic damage. Success: Half damage.",
+          "damage": "Con Saving Throw: DC 24. Failure: 16d10 Necrotic damage. Success: Half damage.",
           "damageDice": "16d10",
           "damageType": "necrotic",
           "save": {
             "ability": "con",
-            "dc": 21,
+            "dc": 24,
             "halfOnSave": true
           },
           "area": {
@@ -670,7 +670,7 @@
           "ranged": false
         }
       ],
-      "traits": "Legendary Resistance (3/Day). Mühür Ruhu (KATALOG-1 F).",
+      "traits": "Legendary Resistance (4/Day). Mühür Ruhu (KATALOG-1 F).",
       "multiattack": true,
       "resistances": [],
       "immunities": [
@@ -713,7 +713,7 @@
         "Bite": {
           "extra": [
             {
-              "dice": "6d10",
+              "dice": "4d10",
               "type": "necrotic"
             }
           ],
@@ -803,7 +803,7 @@
       "id": "cerbedo",
       "name": "Cerbedo",
       "size": "L",
-      "ac": 16,
+      "ac": 18,
       "hp": 191,
       "speed": 50,
       "abilities": {
@@ -819,7 +819,7 @@
       "attacks": [
         {
           "name": "Bite",
-          "bonus": 7,
+          "bonus": 9,
           "damage": "2d8+5 Piercing plus 2d10 Necrotic damage.",
           "damageDice": "2d8+5",
           "damageType": "piercing",
@@ -830,8 +830,8 @@
         {
           "name": "Lesser Crematorium Breath",
           "bonus": 0,
-          "damage": "Con Saving Throw: DC 16. Failure: 4d6 Necrotic damage. Success: Half damage.",
-          "damageDice": "4d6",
+          "damage": "Con Saving Throw: DC 16. Failure: 14d6 Necrotic damage. Success: Half damage.",
+          "damageDice": "14d6",
           "damageType": "necrotic",
           "save": {
             "ability": "con",
@@ -892,7 +892,7 @@
       "id": "mirage",
       "name": "Mirage, Life Stealer",
       "size": "M",
-      "ac": 19,
+      "ac": 22,
       "hp": 525,
       "speed": 40,
       "abilities": {
@@ -913,8 +913,8 @@
       "attacks": [
         {
           "name": "Soul Claw",
-          "bonus": 12,
-          "damage": "1d8+10 Slashing plus 6d10 Psychic damage.",
+          "bonus": 17,
+          "damage": "1d8+10 Slashing plus 4d10 Psychic damage.",
           "damageDice": "1d8+10",
           "damageType": "slashing",
           "ranged": false,
@@ -924,12 +924,12 @@
         {
           "name": "Mind Wave",
           "bonus": 0,
-          "damage": "Int Saving Throw: DC 21. Failure: 16d10 Psychic damage. Success: Half damage.",
+          "damage": "Int Saving Throw: DC 24. Failure: 16d10 Psychic damage. Success: Half damage.",
           "damageDice": "16d10",
           "damageType": "psychic",
           "save": {
             "ability": "int",
-            "dc": 21,
+            "dc": 24,
             "halfOnSave": true
           },
           "area": {
@@ -943,7 +943,7 @@
           "ranged": false
         }
       ],
-      "traits": "Legendary Resistance (3/Day). Mühür Ruhu (KATALOG-1 F).",
+      "traits": "Legendary Resistance (4/Day). Mühür Ruhu (KATALOG-1 F).",
       "multiattack": true,
       "resistances": [],
       "immunities": [
@@ -989,13 +989,13 @@
         "Soul Claw": {
           "extra": [
             {
-              "dice": "6d10",
+              "dice": "4d10",
               "type": "psychic"
             }
           ],
           "conditionSave": {
             "ability": "wis",
-            "dc": 21
+            "dc": 24
           },
           "conditions": [
             {
@@ -1088,7 +1088,7 @@
       "id": "mirath",
       "name": "Mirath",
       "size": "M",
-      "ac": 16,
+      "ac": 18,
       "hp": 191,
       "speed": 40,
       "abilities": {
@@ -1104,7 +1104,7 @@
       "attacks": [
         {
           "name": "Soul Claw",
-          "bonus": 7,
+          "bonus": 9,
           "damage": "2d8+5 Slashing plus 2d10 Psychic damage.",
           "damageDice": "2d8+5",
           "damageType": "slashing",
@@ -1115,8 +1115,8 @@
         {
           "name": "Lesser Mind Wave",
           "bonus": 0,
-          "damage": "Int Saving Throw: DC 16. Failure: 4d6 Psychic damage. Success: Half damage.",
-          "damageDice": "4d6",
+          "damage": "Int Saving Throw: DC 16. Failure: 14d6 Psychic damage. Success: Half damage.",
+          "damageDice": "14d6",
           "damageType": "psychic",
           "save": {
             "ability": "int",
@@ -1180,8 +1180,8 @@
       "id": "gongar",
       "name": "Gongar, Bell Shell Brute",
       "size": "H",
-      "ac": 20,
-      "hp": 465,
+      "ac": 22,
+      "hp": 473,
       "speed": 30,
       "abilities": {
         "str": 28,
@@ -1200,8 +1200,8 @@
       "attacks": [
         {
           "name": "Bell Slam",
-          "bonus": 11,
-          "damage": "1d8+9 Bludgeoning plus 6d10 Thunder damage.",
+          "bonus": 16,
+          "damage": "1d8+9 Bludgeoning plus 4d10 Thunder damage.",
           "damageDice": "1d8+9",
           "damageType": "bludgeoning",
           "ranged": false,
@@ -1210,8 +1210,8 @@
         },
         {
           "name": "Shell Ram",
-          "bonus": 11,
-          "damage": "1d8+9 Bludgeoning plus 6d10 Thunder damage.",
+          "bonus": 16,
+          "damage": "1d8+9 Bludgeoning plus 4d10 Thunder damage.",
           "damageDice": "1d8+9",
           "damageType": "bludgeoning",
           "ranged": false,
@@ -1221,12 +1221,12 @@
         {
           "name": "Bell Roar",
           "bonus": 0,
-          "damage": "Con Saving Throw: DC 20. Failure: 15d10 Thunder damage. Success: Half damage.",
+          "damage": "Con Saving Throw: DC 23. Failure: 15d10 Thunder damage. Success: Half damage.",
           "damageDice": "15d10",
           "damageType": "thunder",
           "save": {
             "ability": "con",
-            "dc": 20,
+            "dc": 23,
             "halfOnSave": true
           },
           "area": {
@@ -1240,7 +1240,7 @@
           "ranged": false
         }
       ],
-      "traits": "Legendary Resistance (3/Day). Mühür Ruhu (KATALOG-1 F).",
+      "traits": "Legendary Resistance (4/Day). Mühür Ruhu (KATALOG-1 F).",
       "multiattack": true,
       "resistances": [],
       "immunities": [
@@ -1287,7 +1287,7 @@
         "Bell Slam": {
           "extra": [
             {
-              "dice": "6d10",
+              "dice": "4d10",
               "type": "thunder"
             }
           ],
@@ -1296,7 +1296,7 @@
         "Shell Ram": {
           "extra": [
             {
-              "dice": "6d10",
+              "dice": "4d10",
               "type": "thunder"
             }
           ],
@@ -1305,7 +1305,7 @@
               "condition": "Deafened",
               "saveEnds": {
                 "ability": "con",
-                "dc": 20
+                "dc": 23
               },
               "maxRounds": 10
             }
@@ -1316,7 +1316,7 @@
           "prone": {
             "save": {
               "ability": "con",
-              "dc": 20
+              "dc": 23
             }
           },
           "status": "uygulandı"
@@ -1405,7 +1405,7 @@
       "id": "gongi",
       "name": "Gongi",
       "size": "L",
-      "ac": 16,
+      "ac": 18,
       "hp": 191,
       "speed": 30,
       "abilities": {
@@ -1421,7 +1421,7 @@
       "attacks": [
         {
           "name": "Bell Slam",
-          "bonus": 7,
+          "bonus": 9,
           "damage": "2d8+5 Bludgeoning plus 2d10 Thunder damage.",
           "damageDice": "2d8+5",
           "damageType": "bludgeoning",
@@ -1432,8 +1432,8 @@
         {
           "name": "Lesser Bell Roar",
           "bonus": 0,
-          "damage": "Con Saving Throw: DC 16. Failure: 4d6 Thunder damage. Success: Half damage.",
-          "damageDice": "4d6",
+          "damage": "Con Saving Throw: DC 16. Failure: 14d6 Thunder damage. Success: Half damage.",
+          "damageDice": "14d6",
           "damageType": "thunder",
           "save": {
             "ability": "con",
@@ -1507,8 +1507,8 @@
       "id": "lightaur",
       "name": "Lightaur, Bull of Celestial",
       "size": "L",
-      "ac": 19,
-      "hp": 432,
+      "ac": 22,
+      "hp": 473,
       "speed": 50,
       "abilities": {
         "str": 28,
@@ -1528,8 +1528,8 @@
       "attacks": [
         {
           "name": "Gore",
-          "bonus": 11,
-          "damage": "1d8+9 Piercing plus 6d10 Radiant damage.",
+          "bonus": 16,
+          "damage": "1d8+9 Piercing plus 4d10 Radiant damage.",
           "damageDice": "1d8+9",
           "damageType": "piercing",
           "ranged": false,
@@ -1538,8 +1538,8 @@
         },
         {
           "name": "Hoof",
-          "bonus": 11,
-          "damage": "1d8+9 Bludgeoning plus 6d10 Radiant damage.",
+          "bonus": 16,
+          "damage": "1d8+9 Bludgeoning plus 4d10 Radiant damage.",
           "damageDice": "1d8+9",
           "damageType": "bludgeoning",
           "ranged": false,
@@ -1549,12 +1549,12 @@
         {
           "name": "Celestial Breath",
           "bonus": 0,
-          "damage": "Con Saving Throw: DC 20. Failure: 15d10 Radiant damage. Success: Half damage.",
+          "damage": "Con Saving Throw: DC 23. Failure: 15d10 Radiant damage. Success: Half damage.",
           "damageDice": "15d10",
           "damageType": "radiant",
           "save": {
             "ability": "con",
-            "dc": 20,
+            "dc": 23,
             "halfOnSave": true
           },
           "area": {
@@ -1568,7 +1568,7 @@
           "ranged": false
         }
       ],
-      "traits": "Legendary Resistance (3/Day). Mühür Ruhu (KATALOG-1 F).",
+      "traits": "Legendary Resistance (4/Day). Mühür Ruhu (KATALOG-1 F).",
       "multiattack": true,
       "regeneration": 10,
       "resistances": [],
@@ -1616,13 +1616,13 @@
         "Gore": {
           "extra": [
             {
-              "dice": "6d10",
+              "dice": "4d10",
               "type": "radiant"
             }
           ],
           "conditionSave": {
             "ability": "con",
-            "dc": 20
+            "dc": 23
           },
           "conditions": [
             {
@@ -1636,7 +1636,7 @@
             "prone": true,
             "save": {
               "ability": "str",
-              "dc": 20
+              "dc": 23
             }
           },
           "status": "uygulandı"
@@ -1644,7 +1644,7 @@
         "Hoof": {
           "extra": [
             {
-              "dice": "6d10",
+              "dice": "4d10",
               "type": "radiant"
             }
           ],
@@ -1653,7 +1653,7 @@
         "Celestial Breath": {
           "conditionSave": {
             "ability": "con",
-            "dc": 20
+            "dc": 23
           },
           "conditions": [
             {
@@ -1748,7 +1748,7 @@
       "id": "lighty",
       "name": "Lighty",
       "size": "L",
-      "ac": 16,
+      "ac": 18,
       "hp": 170,
       "speed": 50,
       "abilities": {
@@ -1764,7 +1764,7 @@
       "attacks": [
         {
           "name": "Gore",
-          "bonus": 7,
+          "bonus": 9,
           "damage": "2d8+5 Piercing plus 2d10 Radiant damage.",
           "damageDice": "2d8+5",
           "damageType": "piercing",
@@ -1775,8 +1775,8 @@
         {
           "name": "Lesser Celestial Breath",
           "bonus": 0,
-          "damage": "Con Saving Throw: DC 16. Failure: 4d6 Radiant damage. Success: Half damage.",
-          "damageDice": "4d6",
+          "damage": "Con Saving Throw: DC 16. Failure: 14d6 Radiant damage. Success: Half damage.",
+          "damageDice": "14d6",
           "damageType": "radiant",
           "save": {
             "ability": "con",
@@ -1851,8 +1851,8 @@
       "id": "hydraxe",
       "name": "Hydraxe, Sulphur Hydra",
       "size": "H",
-      "ac": 19,
-      "hp": 419,
+      "ac": 21,
+      "hp": 420,
       "speed": 30,
       "abilities": {
         "str": 28,
@@ -1870,8 +1870,8 @@
       "attacks": [
         {
           "name": "Bite",
-          "bonus": 11,
-          "damage": "1d8+9 Piercing plus 5d10 Acid damage.",
+          "bonus": 15,
+          "damage": "1d8+9 Piercing plus 3d10 Acid damage.",
           "damageDice": "1d8+9",
           "damageType": "piercing",
           "ranged": false,
@@ -1881,12 +1881,12 @@
         {
           "name": "Sulphur Spray",
           "bonus": 0,
-          "damage": "Dex Saving Throw: DC 20. Failure: 13d10 Acid damage. Success: Half damage.",
-          "damageDice": "13d10",
+          "damage": "Dex Saving Throw: DC 22. Failure: 14d10 Acid damage. Success: Half damage.",
+          "damageDice": "14d10",
           "damageType": "acid",
           "save": {
             "ability": "dex",
-            "dc": 20,
+            "dc": 22,
             "halfOnSave": true
           },
           "area": {
@@ -1901,7 +1901,7 @@
           "ranged": false
         }
       ],
-      "traits": "Legendary Resistance (3/Day). Mühür Ruhu (KATALOG-1 F).",
+      "traits": "Legendary Resistance (4/Day). Mühür Ruhu (KATALOG-1 F).",
       "multiattack": true,
       "resistances": [],
       "immunities": [
@@ -1947,7 +1947,7 @@
         "Bite": {
           "extra": [
             {
-              "dice": "5d10",
+              "dice": "3d10",
               "type": "acid"
             }
           ],
@@ -2037,7 +2037,7 @@
       "id": "hydras",
       "name": "Hydras",
       "size": "L",
-      "ac": 16,
+      "ac": 17,
       "hp": 150,
       "speed": 30,
       "abilities": {
@@ -2053,7 +2053,7 @@
       "attacks": [
         {
           "name": "Bite",
-          "bonus": 7,
+          "bonus": 8,
           "damage": "2d8+5 Piercing plus 2d8 Acid damage.",
           "damageDice": "2d8+5",
           "damageType": "piercing",
@@ -2064,12 +2064,12 @@
         {
           "name": "Lesser Sulphur Spray",
           "bonus": 0,
-          "damage": "Dex Saving Throw: DC 16. Failure: 4d6 Acid damage. Success: Half damage.",
-          "damageDice": "4d6",
+          "damage": "Dex Saving Throw: DC 15. Failure: 13d6 Acid damage. Success: Half damage.",
+          "damageDice": "13d6",
           "damageType": "acid",
           "save": {
             "ability": "dex",
-            "dc": 16,
+            "dc": 15,
             "halfOnSave": true
           },
           "area": {
@@ -2130,8 +2130,8 @@
       "id": "mothraq",
       "name": "Mothraq, Spore Moth",
       "size": "H",
-      "ac": 19,
-      "hp": 421,
+      "ac": 21,
+      "hp": 420,
       "speed": 20,
       "fly": 60,
       "abilities": {
@@ -2151,8 +2151,8 @@
       "attacks": [
         {
           "name": "Proboscis",
-          "bonus": 11,
-          "damage": "1d8+9 Piercing plus 5d10 Poison damage.",
+          "bonus": 15,
+          "damage": "1d8+9 Piercing plus 3d10 Poison damage.",
           "damageDice": "1d8+9",
           "damageType": "piercing",
           "ranged": false,
@@ -2161,8 +2161,8 @@
         },
         {
           "name": "Wing",
-          "bonus": 11,
-          "damage": "1d8+9 Bludgeoning plus 5d10 Poison damage.",
+          "bonus": 15,
+          "damage": "1d8+9 Bludgeoning plus 3d10 Poison damage.",
           "damageDice": "1d8+9",
           "damageType": "bludgeoning",
           "ranged": false,
@@ -2172,12 +2172,12 @@
         {
           "name": "Spore Storm",
           "bonus": 0,
-          "damage": "Con Saving Throw: DC 20. Failure: 13d10 Poison damage. Success: Half damage.",
-          "damageDice": "13d10",
+          "damage": "Con Saving Throw: DC 22. Failure: 14d10 Poison damage. Success: Half damage.",
+          "damageDice": "14d10",
           "damageType": "poison",
           "save": {
             "ability": "con",
-            "dc": 20,
+            "dc": 22,
             "halfOnSave": true
           },
           "area": {
@@ -2191,7 +2191,7 @@
           "ranged": false
         }
       ],
-      "traits": "Legendary Resistance (3/Day). Mühür Ruhu (KATALOG-1 F).",
+      "traits": "Legendary Resistance (4/Day). Mühür Ruhu (KATALOG-1 F).",
       "multiattack": true,
       "resistances": [],
       "immunities": [
@@ -2237,7 +2237,7 @@
         "Proboscis": {
           "extra": [
             {
-              "dice": "5d10",
+              "dice": "3d10",
               "type": "poison"
             }
           ],
@@ -2246,7 +2246,7 @@
               "condition": "Poisoned",
               "saveEnds": {
                 "ability": "con",
-                "dc": 20
+                "dc": 22
               },
               "maxRounds": 10
             }
@@ -2256,7 +2256,7 @@
         "Wing": {
           "extra": [
             {
-              "dice": "5d10",
+              "dice": "3d10",
               "type": "poison"
             }
           ],
@@ -2357,7 +2357,7 @@
       "id": "mothcoon",
       "name": "Mothcoon",
       "size": "L",
-      "ac": 16,
+      "ac": 17,
       "hp": 150,
       "speed": 20,
       "fly": 50,
@@ -2374,7 +2374,7 @@
       "attacks": [
         {
           "name": "Proboscis",
-          "bonus": 7,
+          "bonus": 8,
           "damage": "2d8+5 Piercing plus 2d8 Poison damage.",
           "damageDice": "2d8+5",
           "damageType": "piercing",
@@ -2385,12 +2385,12 @@
         {
           "name": "Lesser Spore Storm",
           "bonus": 0,
-          "damage": "Con Saving Throw: DC 16. Failure: 4d6 Poison damage. Success: Half damage.",
-          "damageDice": "4d6",
+          "damage": "Con Saving Throw: DC 15. Failure: 13d6 Poison damage. Success: Half damage.",
+          "damageDice": "13d6",
           "damageType": "poison",
           "save": {
             "ability": "con",
-            "dc": 16,
+            "dc": 15,
             "halfOnSave": true
           },
           "area": {
@@ -2460,8 +2460,8 @@
       "id": "stormer",
       "name": "Stormer, Thunder Stallion",
       "size": "L",
-      "ac": 19,
-      "hp": 338,
+      "ac": 21,
+      "hp": 378,
       "speed": 90,
       "abilities": {
         "str": 28,
@@ -2480,8 +2480,8 @@
       "attacks": [
         {
           "name": "Hoof",
-          "bonus": 11,
-          "damage": "2d8+9 Bludgeoning plus 7d10 Lightning damage.",
+          "bonus": 15,
+          "damage": "2d8+9 Bludgeoning plus 5d10 Lightning damage.",
           "damageDice": "2d8+9",
           "damageType": "bludgeoning",
           "ranged": false,
@@ -2491,12 +2491,12 @@
         {
           "name": "Lightning Gale",
           "bonus": 0,
-          "damage": "Dex Saving Throw: DC 20. Failure: 12d10 Lightning damage. Success: Half damage.",
-          "damageDice": "12d10",
+          "damage": "Dex Saving Throw: DC 22. Failure: 13d10 Lightning damage. Success: Half damage.",
+          "damageDice": "13d10",
           "damageType": "lightning",
           "save": {
             "ability": "dex",
-            "dc": 20,
+            "dc": 22,
             "halfOnSave": true
           },
           "area": {
@@ -2511,7 +2511,7 @@
           "ranged": false
         }
       ],
-      "traits": "Legendary Resistance (3/Day). Mühür Ruhu (KATALOG-1 F).",
+      "traits": "Legendary Resistance (4/Day). Mühür Ruhu (KATALOG-1 F).",
       "multiattack": true,
       "bonusActions": [
         "dash",
@@ -2556,7 +2556,7 @@
         "Hoof": {
           "extra": [
             {
-              "dice": "7d10",
+              "dice": "5d10",
               "type": "lightning"
             }
           ],
@@ -2565,7 +2565,7 @@
             "prone": true,
             "save": {
               "ability": "str",
-              "dc": 20
+              "dc": 22
             }
           },
           "status": "uygulandı"
@@ -2654,7 +2654,7 @@
       "id": "thunderse",
       "name": "Thunderse",
       "size": "L",
-      "ac": 16,
+      "ac": 17,
       "hp": 150,
       "speed": 70,
       "abilities": {
@@ -2670,7 +2670,7 @@
       "attacks": [
         {
           "name": "Hoof",
-          "bonus": 7,
+          "bonus": 8,
           "damage": "2d8+5 Bludgeoning plus 2d8 Lightning damage.",
           "damageDice": "2d8+5",
           "damageType": "bludgeoning",
@@ -2681,12 +2681,12 @@
         {
           "name": "Lesser Lightning Gale",
           "bonus": 0,
-          "damage": "Dex Saving Throw: DC 16. Failure: 4d6 Lightning damage. Success: Half damage.",
-          "damageDice": "4d6",
+          "damage": "Dex Saving Throw: DC 15. Failure: 13d6 Lightning damage. Success: Half damage.",
+          "damageDice": "13d6",
           "damageType": "lightning",
           "save": {
             "ability": "dex",
-            "dc": 16,
+            "dc": 15,
             "halfOnSave": true
           },
           "area": {
@@ -2744,8 +2744,8 @@
       "id": "wolfgang",
       "name": "Wolfgang, Blizzard Wolf",
       "size": "H",
-      "ac": 19,
-      "hp": 319,
+      "ac": 20,
+      "hp": 335,
       "speed": 50,
       "abilities": {
         "str": 26,
@@ -2764,9 +2764,9 @@
       "attacks": [
         {
           "name": "Bite",
-          "bonus": 10,
-          "damage": "1d8+8 Piercing plus 6d10 Cold damage.",
-          "damageDice": "1d8+8",
+          "bonus": 14,
+          "damage": "2d8+8 Piercing plus 5d10 Cold damage.",
+          "damageDice": "2d8+8",
           "damageType": "piercing",
           "ranged": false,
           "reachFt": 10,
@@ -2774,9 +2774,9 @@
         },
         {
           "name": "Claw",
-          "bonus": 10,
-          "damage": "1d8+8 Slashing plus 6d10 Cold damage.",
-          "damageDice": "1d8+8",
+          "bonus": 14,
+          "damage": "2d8+8 Slashing plus 5d10 Cold damage.",
+          "damageDice": "2d8+8",
           "damageType": "slashing",
           "ranged": false,
           "reachFt": 10,
@@ -2785,12 +2785,12 @@
         {
           "name": "Blizzard Breath",
           "bonus": 0,
-          "damage": "Con Saving Throw: DC 19. Failure: 10d10 Cold damage. Success: Half damage.",
-          "damageDice": "10d10",
+          "damage": "Con Saving Throw: DC 21. Failure: 12d10 Cold damage. Success: Half damage.",
+          "damageDice": "12d10",
           "damageType": "cold",
           "save": {
             "ability": "con",
-            "dc": 19,
+            "dc": 21,
             "halfOnSave": true
           },
           "area": {
@@ -2804,7 +2804,7 @@
           "ranged": false
         }
       ],
-      "traits": "Legendary Resistance (3/Day). Mühür Ruhu (KATALOG-1 F).",
+      "traits": "Legendary Resistance (4/Day). Mühür Ruhu (KATALOG-1 F).",
       "multiattack": true,
       "resistances": [],
       "immunities": [
@@ -2852,13 +2852,13 @@
         "Bite": {
           "extra": [
             {
-              "dice": "6d10",
+              "dice": "5d10",
               "type": "cold"
             }
           ],
           "conditionSave": {
             "ability": "str",
-            "dc": 19
+            "dc": 21
           },
           "conditions": [
             {
@@ -2872,7 +2872,7 @@
         "Claw": {
           "extra": [
             {
-              "dice": "6d10",
+              "dice": "5d10",
               "type": "cold"
             }
           ],
@@ -2973,7 +2973,7 @@
       "id": "wolfie",
       "name": "Wolfie",
       "size": "L",
-      "ac": 16,
+      "ac": 17,
       "hp": 150,
       "speed": 50,
       "abilities": {
@@ -2989,7 +2989,7 @@
       "attacks": [
         {
           "name": "Bite",
-          "bonus": 7,
+          "bonus": 8,
           "damage": "2d8+5 Piercing plus 2d8 Cold damage.",
           "damageDice": "2d8+5",
           "damageType": "piercing",
@@ -3000,12 +3000,12 @@
         {
           "name": "Lesser Blizzard Breath",
           "bonus": 0,
-          "damage": "Con Saving Throw: DC 16. Failure: 4d6 Cold damage. Success: Half damage.",
-          "damageDice": "4d6",
+          "damage": "Con Saving Throw: DC 15. Failure: 13d6 Cold damage. Success: Half damage.",
+          "damageDice": "13d6",
           "damageType": "cold",
           "save": {
             "ability": "con",
-            "dc": 16,
+            "dc": 15,
             "halfOnSave": true
           },
           "area": {

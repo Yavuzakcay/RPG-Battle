@@ -37,7 +37,7 @@ describe('KATALOG-1 F: Mühür Ruhu verisi', () => {
       expect(m.ganimet).toMatch(m.kademe === 3 ? /^[a-z-]+$/ : /^(cracked|awakened)-elemental-stone-[a-z]+$/);
     }
   });
-  it('bosslar: faz2 geçerli, efsanevi 3 eylem, sanat savaşta 1, efsanevi direnç 3', () => {
+  it('bosslar: faz2 geçerli, efsanevi 3 eylem, sanat savaşta 1, efsanevi direnç 4 (MONSTER-BOSS-DENGE)', () => {
     expect(bosses).toHaveLength(10);
     const E = (efsanevi as unknown as { monsters: Record<string, { uses: number; actions: unknown[] }> }).monsters;
     const Y = yetenek as unknown as Record<string, { abilities?: Array<{ uses?: number; dc?: number }> }>;
@@ -46,7 +46,7 @@ describe('KATALOG-1 F: Mühür Ruhu verisi', () => {
       expect(E[b.id]?.uses).toBe(3);
       expect(E[b.id]?.actions).toHaveLength(3);
       expect(Y[b.id]?.abilities?.[0]).toMatchObject({ uses: 1, dc: 16 });
-      expect(b.traits).toContain('Legendary Resistance (3/Day)');
+      expect(b.traits).toContain('Legendary Resistance (4/Day)');
     }
   });
   it('Cimbombom zirvede: CR, HP, saldırı sayısı', () => {
@@ -60,9 +60,11 @@ describe('KATALOG-1 F: Mühür Ruhu verisi', () => {
     }
   });
   it('saldırı ekleri ortak tabloda; savaşçı kurulur (tür, bağışıklık, zayıflık, faz bloğu)', () => {
-    expect(attackRiders['cimbombom:Bite']).toMatchObject({ extra: [{ dice: '7d10', type: 'fire' }] });
+    // MONSTER-BOSS-DENGE: element zarı eğriden (7d10 → 4d10), efsanevi direnç 4 (güncel sürüm).
+    expect(attackRiders['cimbombom:Bite']).toMatchObject({ extra: [{ dice: '4d10', type: 'fire' }] });
+    expect(combatantFromMonster(getMonster('wolfgang'), { id: 'W0' }).resources).toMatchObject({ legendaryResistance: 4 });
     const c = combatantFromMonster(getMonster('wolfgang'), { id: 'W', kuralSurumu: 107 });
-    expect(c).toMatchObject({ creatureType: 'fiend', immunities: ['cold'], vulnerabilities: ['fire'], resources: { legendaryResistance: 3 } });
+    expect(c).toMatchObject({ creatureType: 'fiend', immunities: ['cold'], vulnerabilities: ['fire'] });
     expect(c.faz2).toMatchObject({ zayiflikKaldir: ['fire'], nefesDoldur: true, nefesAlan: 1.25 });
     expect(combatantFromMonster(getMonster('lightaur'), { id: 'L', kuralSurumu: 107 }).creatureType).toBe('celestial');
     expect(combatantFromMonster(getMonster('stormer'), { id: 'S', kuralSurumu: 107 }).faz2).toMatchObject({ geciciCan: 42 });

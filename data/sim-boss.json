@@ -196,7 +196,7 @@
       "id": "cerbones",
       "ad": "Cerbones (Sv.3)",
       "senaryo": "orman-kemik",
-      "seviye": 20,
+      "seviye": 19,
       "normal": {
         "cerbones": 1,
         "cerbedo": 1
@@ -243,7 +243,7 @@
       "id": "mirage",
       "ad": "Mirage (Sv.3)",
       "senaryo": "k29-col-sutun-harabesi",
-      "seviye": 20,
+      "seviye": 19,
       "normal": {
         "mirage": 1,
         "mirath": 1
@@ -290,7 +290,7 @@
       "id": "gongar",
       "ad": "Gongar (Sv.3)",
       "senaryo": "k29-col-kanyon-nehri",
-      "seviye": 20,
+      "seviye": 18,
       "normal": {
         "gongar": 1,
         "gongi": 1
@@ -337,7 +337,7 @@
       "id": "lightaur",
       "ad": "Lightaur (Sv.3)",
       "senaryo": "k35-kasaba-demirci-tapinak",
-      "seviye": 20,
+      "seviye": 18,
       "normal": {
         "lightaur": 1,
         "lighty": 1
@@ -384,7 +384,7 @@
       "id": "hydraxe",
       "ad": "Hydraxe (Sv.3)",
       "senaryo": "k29-batak-cukur",
-      "seviye": 20,
+      "seviye": 18,
       "normal": {
         "hydraxe": 1,
         "hydras": 1
@@ -431,7 +431,7 @@
       "id": "mothraq",
       "ad": "Mothraq (Sv.3)",
       "senaryo": "derin-mantar",
-      "seviye": 20,
+      "seviye": 18,
       "normal": {
         "mothraq": 1,
         "mothcoon": 1
@@ -478,7 +478,7 @@
       "id": "stormer",
       "ad": "Stormer (Sv.3)",
       "senaryo": "k29-dag-kayalik",
-      "seviye": 20,
+      "seviye": 17,
       "normal": {
         "stormer": 1,
         "thunderse": 1
@@ -525,7 +525,7 @@
       "id": "wolfgang",
       "ad": "Wolfgang (Sv.3)",
       "senaryo": "k29-buzul-kayalik",
-      "seviye": 20,
+      "seviye": 17,
       "normal": {
         "wolfgang": 1,
         "wolfie": 1

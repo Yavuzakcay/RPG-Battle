@@ -2,6 +2,24 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## MONSTER-BOSS-DENGE: Mühür Ruhu ve taş ejderhaları SRD 5.2.1 boss çizgisine (2026-12-03; kural sürümü 120)
+
+- **Bölüm 0:** saldırı ekinin ek hasarı hedefin direncini zaten okuyor: 4fb1f5d6 (2026-11-27, KATALOG-ON-HAZIRLIK, kural sürümü 108,
+  `riderResist108`). Yeni iş yok.
+- **Eğri:** kullanıcının tablosu `scripts/lib/boss-egri.mjs` (`egri(cr, { boss })`; ara CR doğrusal, yarım yukarı; CR 5 tablonun altında,
+  CR 6–8 eğimiyle uzatıldı ⚠: yalnız Sigma Yavru). Boss evresi (Mühür Sv.3, mücevher Yetişkin ve Kadim) tur hasarı × 1,15; nefes eğriden
+  (boss çarpanı yok). Tur hasarı = çoklu saldırının bütün vuruşları isabet ederse ortalama, ekler dahil. Yuvarlama: AC/saldırı/DC yarım
+  yukarı (CR 9, 21, 23, 25 bir üst tam sayıya).
+- **Bölüm 1, Mühür Ruhu** (`scripts/katalog-f-bosslar.mjs` `dengeSv3`/`dengeSv2`; kaynak `KATALOG-F-TASARIM.md` §13, tablo orada):
+  Sv.3 AC/HP/saldırı/DC/tur/nefes eğriden, CR aynı; efsanevi direnç 3 → 4, efsanevi eylem hakkı 3; tek efsanevi eylem bir vuruşu aşmaz;
+  eski DC'ye eşit ek/kurtulma DC'leri yeni DC'ye. Element payı eski oranın ±0,15'i içinde: tam oranla zar adımı (3 vuruşta 16,5) tur
+  hasarını hedeften %13'e dek saptırıyordu; ±0,15 ile en büyük sapma Cerbones/Mirage +%8, Gongar/Lightaur +%9 (fiziksel zarın sabiti,
+  STR, en az 1 zar). Sv.2 AC/saldırı/DC ve nefes (4d6–5d6 → 13d6–15d6) eğriden; HP, tur hasarı aynı. Sv.1 aynı. Karar bekliyor: imza
+  yeteneğinin (sanat) sabit DC 16'sı ve katalog-gucler `cimbombom` Yanma DC 21 eğriye taşınmadı (görev listesinde yoktu).
+  `data/sim-boss.json` Sv.3 seviyesi CR'ye göre (20–21 → 17, 22–23 → 18, 24 → 19, 25–26 → 20). Üretici artık sim satırlarını ve
+  Dungeondex görsel satırlarını yerinde yeniler (sıra farkı yok). Test `bosslarMuhur.test.ts`: efsanevi direnç 4 ve Cimbombom element zarı
+  4d10 (veri farkı).
+
 ## MORA-GUC-BAGLA B5: ölçüm (2026-12-03; kural sürümü 119, veri değişmedi)
 
 - **Ölçüm aracı:** `src/sim/moraTamGuc.ts` iki seçenek aldı (yalnız sim): `--zincir-dc N` (savaş başında bossun `bossProfil.zihinAtlama.dc`'si
