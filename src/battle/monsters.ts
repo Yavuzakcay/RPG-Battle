@@ -138,11 +138,11 @@ export function monsterAttackEvents(
     const effect = attackEffect(formMonsterId(actor), atk.name);
     if (effect && !save.success && fx.hpAfter > 0) events.push(timedCondition(state, target.id, effect, actor.id, `${actor.name}: ${atk.name}`));
     // Rider durum etkileri (Prone, yakalama, süreli durumlar; attack-riders.json): save başarısızsa.
-    if (!save.success) events.push(...riderConditionEvents(state, actor, { ...target, hp: fx.hpAfter }, riderOf(formMonsterId(actor), atk.name), atk.name, rng));
+    if (!save.success) events.push(...riderConditionEvents(state, actor, { ...target, hp: fx.hpAfter }, riderOf(formMonsterId(actor), atk.name, ruleVersion(state)), atk.name, rng));
     // Görev KATALOG-GUC-TAM (109+): ikinci hasar türü (`saveEk`; başarıda yarı).
     if (katalog109On(state)) events.push(...saveExtraEvents({ ...target, hp: fx.hpAfter }, atk.name, saveExtraRolls(state, actor, atk.name, rng), save.success, !!atk.save.halfOnSave));
     // Kuyruk 19: kalıcı azalmalar (Life Drain save başarısızsa).
-    if (!save.success) events.push(...drainEvents(state, actor, target, riderOf(formMonsterId(actor), atk.name), adj.amount, atk.damageType ?? '', [], atk.name, rng));
+    if (!save.success) events.push(...drainEvents(state, actor, target, riderOf(formMonsterId(actor), atk.name, ruleVersion(state)), adj.amount, atk.damageType ?? '', [], atk.name, rng));
     // Kuyruk K64a: ele geçirme (başarısızsa başlar, başarılıysa bağışıklık; SRD 24 saat = savaş sonuna dek).
     if (poss && fx.hpAfter > 0) events.push(...(save.success
       ? [{ type: 'possession_resisted', possessorId: actor.id, hostId: target.id, label: atk.name } as BattleEvent]
@@ -184,7 +184,7 @@ export function monsterAttackEvents(
     const targetAc = effectiveAc(state, target) + inReach.cover + (atk.ranged && k19i ? Math.max(0, ...(target.effects ?? []).map((e) => e.acRanged ?? 0)) : 0);
     // Ek etkiler (rider, data/attack-riders.json): koşulu tutarsa hasar ifadesi değişir (Bloodied sürü, avantajlı Chimera).
     // Kuyruk A2 (sürüm 30+): veriden ek hasar (Kültist +1 nekrotik, Yarı-Ejderha pençesi).
-    const spec = withA2Extras(state, riderOf(formMonsterId(actor), atk.name), formMonsterId(actor), atk.name);
+    const spec = withA2Extras(state, riderOf(formMonsterId(actor), atk.name, ruleVersion(state)), formMonsterId(actor), atk.name);
     const swap = riderReplace(spec, mode, actor, target);
     const dmgDice = swap?.dice ?? atk.damageDice;
     const dmgType0 = swap?.type ?? atk.damageType;

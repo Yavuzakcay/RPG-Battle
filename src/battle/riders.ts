@@ -12,6 +12,7 @@ import { adjustDamage } from '../rules/damage';
 import { chargeHolds, fitsSize } from './grapple';
 import { rollDice, type Rng, type RollMode } from '../rules/dice';
 import { riderResist108On } from './riderResist108Surum';
+import { bossDengeRider } from './bossDenge';
 import { profileIn } from './zones';
 import type { BattleState, Combatant, ExtraDamage } from './types';
 
@@ -49,8 +50,9 @@ const RIDERS = attackRiders as Record<string, RiderSpec>;
 /** Kuyruk 19: çağrılan yaratıkların (data/summons.json) saldırı ek etkileri; `summons.ts` yüklenirken kaydeder. */
 const SUMMON_RIDERS: Record<string, RiderSpec> = {};
 export const registerSummonRider = (key: string, spec: RiderSpec): void => { SUMMON_RIDERS[key] = spec; };
-export const riderOf = (monsterId: string | undefined, attackName: string): RiderSpec | undefined =>
-  monsterId ? RIDERS[`${monsterId}:${attackName}`] ?? SUMMON_RIDERS[`${monsterId}:${attackName}`] : undefined;
+/** `v`: savaşın kural sürümü (Görev MONSTER-BOSS-DENGE: 120 altında değişen katalog bosslarının eski eki; verilmezse güncel). */
+export const riderOf = (monsterId: string | undefined, attackName: string, v?: number): RiderSpec | undefined =>
+  monsterId ? bossDengeRider<RiderSpec>(monsterId, attackName, v) ?? RIDERS[`${monsterId}:${attackName}`] ?? SUMMON_RIDERS[`${monsterId}:${attackName}`] : undefined;
 export const allRiders = () => RIDERS;
 /**
  * Görev TE99: canavar save saldırısının (başarısızlıkta) verebileceği durumlar (süreli etki + rider): tür save avantajı

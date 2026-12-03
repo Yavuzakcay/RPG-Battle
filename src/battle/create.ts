@@ -1,4 +1,5 @@
 /** Karakter formundan ve canavar şablonundan savaşçı oluşturma, savaşı başlatma. */
+import { bossDengeMonster } from './bossDenge';
 import { withSakatlikMarks } from './sakatlik';
 import { socketParts } from '../rules/sockets';
 import { BOSS_ESYA113_VERSION } from './bossEsya113Surum';
@@ -622,7 +623,8 @@ export function combatantFromMonster(
   opts: { id: string; name?: string; height?: Height; kuralSurumu?: number },
 ): Combatant {
   const v = opts.kuralSurumu ?? defaultRuleVersion();
-  const monster = monsterAt(monster0, v);
+  // Görev MONSTER-BOSS-DENGE (120): 119 ve altında değişen katalog bosslarının eski kaydı.
+  const monster = monsterAt(bossDengeMonster(monster0, v), v);
   // KATALOG-1 F: özgün katalog canavarında (SRD tablosunda yok) tür ve yüzme hızı kendi kaydından.
   const type = creatureTypeAt(monster.id, v) ?? monster.creatureType;
   const swimFt = swimSpeedAt(monster.id, v) ?? monster.swim;

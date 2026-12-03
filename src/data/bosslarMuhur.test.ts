@@ -64,7 +64,7 @@ describe('KATALOG-1 F: Mühür Ruhu verisi', () => {
     expect(attackRiders['cimbombom:Bite']).toMatchObject({ extra: [{ dice: '4d10', type: 'fire' }] });
     expect(combatantFromMonster(getMonster('wolfgang'), { id: 'W0' }).resources).toMatchObject({ legendaryResistance: 4 });
     const c = combatantFromMonster(getMonster('wolfgang'), { id: 'W', kuralSurumu: 107 });
-    expect(c).toMatchObject({ creatureType: 'fiend', immunities: ['cold'], vulnerabilities: ['fire'] });
+    expect(c).toMatchObject({ creatureType: 'fiend', immunities: ['cold'], vulnerabilities: ['fire'], resources: { legendaryResistance: 3 } }); // 107: eski kayıt (MONSTER-BOSS-DENGE 120 öncesi)
     expect(c.faz2).toMatchObject({ zayiflikKaldir: ['fire'], nefesDoldur: true, nefesAlan: 1.25 });
     expect(combatantFromMonster(getMonster('lightaur'), { id: 'L', kuralSurumu: 107 }).creatureType).toBe('celestial');
     expect(combatantFromMonster(getMonster('stormer'), { id: 'S', kuralSurumu: 107 }).faz2).toMatchObject({ geciciCan: 42 });

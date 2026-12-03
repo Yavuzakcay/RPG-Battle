@@ -7,6 +7,7 @@
  * - `areaSaveEvents`: hasar bir kez atılır (SRD: bütün hedefler için aynı zar), her hedef ayrı save yapar (elle zarda
  *   her hedef için ayrı istek), başarıda yarım hasar; hasar alanın tepkisi (Hellish Rebuke) her hedeften sonra.
  */
+import { ruleVersion } from './ruleVersion';
 import { katalog109On } from './katalog109Surum';
 import { saveExtraEvents, saveExtraRolls } from './katalog109Hit';
 import { isBurrowed } from './burrow';
@@ -139,7 +140,7 @@ export function areaSaveEvents(state: BattleState, actor: Combatant, pick0: Area
     const dexCover = save.ability === 'dex' ? cover : 0;
     // Görev MORA-GUC-BAGLA B3 (119+): başarısızlığın sonucu yoksa (bütün hasar türlerine bağışık, durum/etki yok) LR harcanmaz.
     const noStake = yz119On(state) && immuneToAll(profileIn(state, t, !!save.fromSpell, actor), [save.damageType, ...extraRolls.map((x) => x.type)], !!save.damageDice || extraRolls.length > 0)
-      && !(save.monster && (attackEffect(formMonsterId(actor), save.monster.attackName) || riderOf(formMonsterId(actor), save.monster.attackName)));
+      && !(save.monster && (attackEffect(formMonsterId(actor), save.monster.attackName) || riderOf(formMonsterId(actor), save.monster.attackName, ruleVersion(state))));
     const r = resolveSave({ extra: withoutLr(saveDice(t, save.ability), noStake), modifier: t.saves[save.ability] + dexCover, dc: save.dc, mode: saveMode(mode, t, save.ability, actor, { damage: save.damageType }), autoFail,
       // Görev TE99 (99+): canavar alan saldırısının durumlarına tür save avantajı.
       ...(save.monster ? saveVs(t, attackConditions(formMonsterId(actor), save.monster.attackName, attackEffect(formMonsterId(actor), save.monster.attackName))) : {}) },
@@ -165,7 +166,7 @@ export function areaSaveEvents(state: BattleState, actor: Combatant, pick0: Area
       // Canavar saldırısının süreli etkisi ve rider durumları (save başarısızsa; tek hedefli yolla aynı).
       const effect = attackEffect(formMonsterId(actor), save.monster.attackName);
       if (effect && fx.hpAfter > 0) local.push(timedCondition(current, t.id, effect, actor.id, `${actor.name}: ${save.label}`));
-      local.push(...riderConditionEvents(current, actor, { ...t, hp: fx.hpAfter }, riderOf(formMonsterId(actor), save.monster.attackName), save.monster.attackName, rng));
+      local.push(...riderConditionEvents(current, actor, { ...t, hp: fx.hpAfter }, riderOf(formMonsterId(actor), save.monster.attackName, ruleVersion(state)), save.monster.attackName, rng));
     }
     if (extraRolls.length) local.push(...saveExtraEvents({ ...t, hp: fx.hpAfter }, save.label, extraRolls, r.success, !!save.halfOnSave));
     events.push(...local);

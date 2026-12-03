@@ -28,6 +28,13 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   inden söz etmiyordu, oran korundu). Tur hasarı eğrinin ±%2'sinde. Dungeondex 385 → 390 canavar (kapak 387).
   Testler (veri farkı): `katalogF2` (29 kayıt, §6.4 sayıları, 4 evre, hak 3, LR), `bossGorsel` (20 görsel), Dungeondex sayaçları.
   Karar bekliyor: Gamma'nın efsanevi eylemi hâlâ Wing Buffet ("Kanat çırpar") — SIGMA-GAMMA-YENI-BICIM'de biçimle birlikte ele alınır.
+- **Bölüm 3, kural sürümü 120** (`src/battle/bossDengeSurum.ts` `BOSS_DENGE_VERSION`, okuyucu `src/battle/bossDenge.ts`): değişen 37 kaydın
+  119 hâli `data/boss-denge-eski.json` (üreticiler değişmeden önce bir kez yazıldı; `loadMonsters` tembel parçada yükler, ana parça
+  474,93 kB). 119 ve altında `combatantFromMonster` eski kaydı, `riderOf(…, v)` eski saldırı ekini (canavar saldırısı ve alan yolları;
+  günlük metni ve `attackConditions` güncel tabloyu okur: koşul listesi aynı), `legendaryOf` eski efsanevi kaydı okur. Kadim evre (`*wyrm`)
+  eski savaşta da yeni kayıt (eskisi yok). `sim-boss.json` seviye değişikliği yalnız ölçüm (sürümsüz). Regresyon
+  `src/sim/bossDengeRegresyon.test.ts`: 10 satırın 119 imzası altınla aynı (altın Bölüm 1 öncesi ağaçtan, `scripts/boss-denge-altin.ts`;
+  satırların altın anındaki seviye/senaryosu `bossDengeSig.ts` `BOSS_DENGE_SATIRLARI`'nda sabit), 120 çökmesiz; `bosslarMuhur` 107'de LR 3.
 - **Ek düzeltme (bu görevin değil):** `src/sim/mc3EskiYeni.ts` `combatantHashes` `mc-karma`yı atlar; KUCUK-ARTIKLAR-2 (b04eaf7e)
   mc-karma'ya 3. seviye tek sınıflı üye ekleyince `katalog109Regresyon`/`katalog110Regresyon` altında olmayan 4 anahtarla kırılıyordu.
 

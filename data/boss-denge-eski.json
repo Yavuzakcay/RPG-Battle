@@ -1,0 +1,5219 @@
+{
+ "_not": "MONSTER-BOSS-DENGE (kural sürümü 120): değişen katalog bosslarının 119 ve altındaki hâli (üretici değişikliği öncesi veriden, bir kez yazıldı; elle düzenlenmez). src/battle/bossDenge.ts okur: 120 altı savaşta kayıt, saldırı ekleri ve efsanevi eylemler buradan.",
+ "canavarlar": {
+  "cimbombom": {
+   "id": "cimbombom",
+   "name": "Cimbombom, Lion of the Hell",
+   "size": "H",
+   "ac": 19,
+   "hp": 627,
+   "speed": 50,
+   "abilities": {
+    "str": 30,
+    "dex": 16,
+    "con": 30,
+    "int": 10,
+    "wis": 18,
+    "cha": 22
+   },
+   "saves": {
+    "dex": 11,
+    "con": 18,
+    "wis": 12
+   },
+   "darkvision": 120,
+   "cr": "26",
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 12,
+     "damage": "2d8+10 Piercing plus 7d10 Fire damage.",
+     "damageDice": "2d8+10",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 1
+    },
+    {
+     "name": "Claw",
+     "bonus": 12,
+     "damage": "2d8+10 Slashing plus 7d10 Fire damage.",
+     "damageDice": "2d8+10",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 2
+    },
+    {
+     "name": "Hellfire Roar",
+     "bonus": 0,
+     "damage": "Dex Saving Throw: DC 21. Failure: 19d10 Fire damage. Success: Half damage.",
+     "damageDice": "19d10",
+     "damageType": "fire",
+     "save": {
+      "ability": "dex",
+      "dc": 21,
+      "halfOnSave": true
+     },
+     "area": {
+      "shape": "cone",
+      "sizeFt": 60,
+      "origin": "self",
+      "targets": "all"
+     },
+     "recharge": 5,
+     "repeat": 0,
+     "ranged": false
+    }
+   ],
+   "traits": "Legendary Resistance (3/Day). Mühür Ruhu (KATALOG-1 F).",
+   "multiattack": true,
+   "resistances": [],
+   "immunities": [
+    "fire"
+   ],
+   "vulnerabilities": [
+    "cold"
+   ],
+   "unsupported": [],
+   "creatureType": "fiend",
+   "kaynak": "katalog-1",
+   "sinif": "muhur-ruhu",
+   "element": "fire",
+   "kademe": 3,
+   "cizgi": "ates",
+   "eskiAd": "Erimiş Örs Muhafızı",
+   "unvan": {
+    "tr": "Cehennem Aslanı",
+    "en": "Lion of the Hell"
+   },
+   "ganimet": "ember-core",
+   "ortam": [
+    "volkanik-demirhane",
+    "lav-tapinagi",
+    "derinlikler-lav-salonu",
+    "volkan"
+   ],
+   "gorsel": "boss/cimbombom.webp",
+   "faz2": {
+    "zayiflikKaldir": [
+     "cold"
+    ],
+    "nefesDoldur": true,
+    "nefesAlan": 1.25,
+    "not": {
+     "tr": "Taş Uyanışı: Kor Çekirdeği yarılıyor; alev artık soğukla sönmüyor.",
+     "en": "Stone Awakening: the Ember Core splits; cold no longer quenches the flame."
+    }
+   },
+   "gmNot": "Taş Uyanışı (PDF): arena kenarındaki altıgenleri 3 tur alev yüzeyi yap (place_surface); her tur başında bossun 15 ft içindekilere 2d6 ateş uygula.",
+   "riders": {
+    "Bite": {
+     "extra": [
+      {
+       "dice": "7d10",
+       "type": "fire"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Claw": {
+     "extra": [
+      {
+       "dice": "7d10",
+       "type": "fire"
+      }
+     ],
+     "status": "uygulandı"
+    }
+   },
+   "katalog": {
+    "kaynak": "Kaltakkıran'ın Paladin Zırhı ve On Mühür Taşı Sistemi",
+    "bolum": "§5–§6",
+    "tasarim": "harita/belgeler/KATALOG-F-TASARIM.md §5"
+   },
+   "avatar": "boss/cimbombom.webp",
+   "jetonOlcek": 2
+  },
+  "cimbom": {
+   "id": "cimbom",
+   "name": "Cimbom",
+   "size": "L",
+   "ac": 17,
+   "hp": 190,
+   "speed": 50,
+   "abilities": {
+    "str": 22,
+    "dex": 14,
+    "con": 20,
+    "int": 6,
+    "wis": 12,
+    "cha": 8
+   },
+   "darkvision": 60,
+   "cr": "10",
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 8,
+     "damage": "2d8+6 Piercing plus 3d8 Fire damage.",
+     "damageDice": "2d8+6",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 2
+    },
+    {
+     "name": "Lesser Hellfire Roar",
+     "bonus": 0,
+     "damage": "Dex Saving Throw: DC 16. Failure: 5d6 Fire damage. Success: Half damage.",
+     "damageDice": "5d6",
+     "damageType": "fire",
+     "save": {
+      "ability": "dex",
+      "dc": 16,
+      "halfOnSave": true
+     },
+     "area": {
+      "shape": "cone",
+      "sizeFt": 30,
+      "origin": "self",
+      "targets": "all"
+     },
+     "recharge": 5,
+     "repeat": 0,
+     "ranged": false
+    }
+   ],
+   "traits": "Mühür Ruhu (KATALOG-1 F).",
+   "multiattack": true,
+   "resistances": [],
+   "immunities": [
+    "fire"
+   ],
+   "vulnerabilities": [
+    "cold"
+   ],
+   "unsupported": [],
+   "creatureType": "fiend",
+   "kaynak": "katalog-1",
+   "sinif": "muhur-ruhu",
+   "element": "fire",
+   "kademe": 2,
+   "cizgi": "ates",
+   "ganimet": "awakened-elemental-stone-fire",
+   "ortam": [
+    "volkanik-demirhane",
+    "lav-tapinagi",
+    "derinlikler-lav-salonu",
+    "volkan"
+   ],
+   "gorsel": "boss/cimbom.webp",
+   "riders": {
+    "Bite": {
+     "extra": [
+      {
+       "dice": "3d8",
+       "type": "fire"
+      }
+     ],
+     "status": "uygulandı"
+    }
+   },
+   "katalog": {
+    "tasarim": "harita/belgeler/KATALOG-F-TASARIM.md §8"
+   },
+   "avatar": "boss/cimbom.webp",
+   "jetonOlcek": 1.2
+  },
+  "kongark": {
+   "id": "kongark",
+   "name": "Kongark, Kong of the Void",
+   "size": "H",
+   "ac": 19,
+   "hp": 578,
+   "speed": 40,
+   "abilities": {
+    "str": 30,
+    "dex": 14,
+    "con": 30,
+    "int": 8,
+    "wis": 16,
+    "cha": 14
+   },
+   "saves": {
+    "str": 18,
+    "con": 18,
+    "wis": 11
+   },
+   "darkvision": 120,
+   "cr": "25",
+   "attacks": [
+    {
+     "name": "Fist",
+     "bonus": 12,
+     "damage": "2d8+10 Bludgeoning plus 6d10 Force damage.",
+     "damageDice": "2d8+10",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 2
+    },
+    {
+     "name": "Grab",
+     "bonus": 12,
+     "damage": "2d8+10 Bludgeoning plus 6d10 Force damage.",
+     "damageDice": "2d8+10",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 1
+    },
+    {
+     "name": "Void Roar",
+     "bonus": 0,
+     "damage": "Str Saving Throw: DC 21. Failure: 18d10 Force damage. Success: Half damage.",
+     "damageDice": "18d10",
+     "damageType": "force",
+     "save": {
+      "ability": "str",
+      "dc": 21,
+      "halfOnSave": true
+     },
+     "area": {
+      "shape": "cone",
+      "sizeFt": 60,
+      "origin": "self",
+      "targets": "all"
+     },
+     "recharge": 5,
+     "repeat": 0,
+     "ranged": false
+    }
+   ],
+   "traits": "Legendary Resistance (3/Day). Mühür Ruhu (KATALOG-1 F).",
+   "multiattack": true,
+   "resistances": [],
+   "immunities": [
+    "force"
+   ],
+   "vulnerabilities": [
+    "psychic"
+   ],
+   "unsupported": [
+    "Hız: Climb 30 ft"
+   ],
+   "creatureType": "fiend",
+   "kaynak": "katalog-1",
+   "sinif": "muhur-ruhu",
+   "element": "force",
+   "kademe": 3,
+   "cizgi": "kuvvet",
+   "eskiAd": "Yörünge Nöbetçisi",
+   "unvan": {
+    "tr": "Boşluğun Kongu",
+    "en": "Kong of the Void"
+   },
+   "ganimet": "void-fracture",
+   "ortam": [
+    "dag-karakol",
+    "kanyon-koprusu",
+    "isinlanma-salonu"
+   ],
+   "gorsel": "boss/kongark.webp",
+   "faz2": {
+    "zayiflikKaldir": [
+     "psychic"
+    ],
+    "nefesDoldur": true,
+    "nefesAlan": 1.25,
+    "not": {
+     "tr": "Taş Uyanışı: Boşluk Kırığı göğsünde açılıyor; artık hiçbir ses aklına ulaşmıyor.",
+     "en": "Stone Awakening: the Void Fracture opens in its chest; no voice reaches its mind now."
+    }
+   },
+   "gmNot": "Taş Uyanışı (PDF): düşük yerçekimi (itme/çekme +5 ft, elle); her 2 turda bir herkesi merkeze 15 ft çek.",
+   "riders": {
+    "Fist": {
+     "extra": [
+      {
+       "dice": "6d10",
+       "type": "force"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Grab": {
+     "extra": [
+      {
+       "dice": "6d10",
+       "type": "force"
+      }
+     ],
+     "grapple": {
+      "escapeDc": 21,
+      "restrained": false
+     },
+     "status": "uygulandı"
+    },
+    "Void Roar": {
+     "prone": {
+      "save": {
+       "ability": "str",
+       "dc": 21
+      }
+     },
+     "status": "uygulandı"
+    }
+   },
+   "katalog": {
+    "kaynak": "Kaltakkıran'ın Paladin Zırhı ve On Mühür Taşı Sistemi",
+    "bolum": "§5–§6",
+    "tasarim": "harita/belgeler/KATALOG-F-TASARIM.md §5"
+   },
+   "avatar": "boss/kongark.webp",
+   "jetonOlcek": 2
+  },
+  "kongilla": {
+   "id": "kongilla",
+   "name": "Kongilla",
+   "size": "L",
+   "ac": 16,
+   "hp": 191,
+   "speed": 40,
+   "abilities": {
+    "str": 20,
+    "dex": 14,
+    "con": 18,
+    "int": 6,
+    "wis": 12,
+    "cha": 8
+   },
+   "darkvision": 60,
+   "cr": "9",
+   "attacks": [
+    {
+     "name": "Fist",
+     "bonus": 7,
+     "damage": "2d8+5 Bludgeoning plus 2d10 Force damage.",
+     "damageDice": "2d8+5",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 2
+    },
+    {
+     "name": "Lesser Void Roar",
+     "bonus": 0,
+     "damage": "Str Saving Throw: DC 16. Failure: 4d6 Force damage. Success: Half damage.",
+     "damageDice": "4d6",
+     "damageType": "force",
+     "save": {
+      "ability": "str",
+      "dc": 16,
+      "halfOnSave": true
+     },
+     "area": {
+      "shape": "cone",
+      "sizeFt": 30,
+      "origin": "self",
+      "targets": "all"
+     },
+     "recharge": 5,
+     "repeat": 0,
+     "ranged": false
+    }
+   ],
+   "traits": "Mühür Ruhu (KATALOG-1 F).",
+   "multiattack": true,
+   "resistances": [],
+   "immunities": [
+    "force"
+   ],
+   "vulnerabilities": [
+    "psychic"
+   ],
+   "unsupported": [
+    "Hız: Climb 30 ft"
+   ],
+   "creatureType": "fiend",
+   "kaynak": "katalog-1",
+   "sinif": "muhur-ruhu",
+   "element": "force",
+   "kademe": 2,
+   "cizgi": "kuvvet",
+   "ganimet": "awakened-elemental-stone-force",
+   "ortam": [
+    "dag-karakol",
+    "kanyon-koprusu",
+    "isinlanma-salonu"
+   ],
+   "gorsel": "boss/kongilla.webp",
+   "riders": {
+    "Fist": {
+     "extra": [
+      {
+       "dice": "2d10",
+       "type": "force"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Lesser Void Roar": {
+     "prone": {
+      "save": {
+       "ability": "str",
+       "dc": 16
+      }
+     },
+     "status": "uygulandı"
+    }
+   },
+   "katalog": {
+    "tasarim": "harita/belgeler/KATALOG-F-TASARIM.md §8"
+   },
+   "avatar": "boss/kongilla.webp",
+   "jetonOlcek": 1.2
+  },
+  "cerbones": {
+   "id": "cerbones",
+   "name": "Cerbones, Crematorium",
+   "size": "H",
+   "ac": 19,
+   "hp": 527,
+   "speed": 50,
+   "abilities": {
+    "str": 30,
+    "dex": 14,
+    "con": 28,
+    "int": 10,
+    "wis": 16,
+    "cha": 16
+   },
+   "saves": {
+    "con": 16,
+    "wis": 10
+   },
+   "darkvision": 120,
+   "cr": "24",
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 12,
+     "damage": "1d8+10 Piercing plus 6d10 Necrotic damage.",
+     "damageDice": "1d8+10",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 3
+    },
+    {
+     "name": "Crematorium Breath",
+     "bonus": 0,
+     "damage": "Con Saving Throw: DC 21. Failure: 16d10 Necrotic damage. Success: Half damage.",
+     "damageDice": "16d10",
+     "damageType": "necrotic",
+     "save": {
+      "ability": "con",
+      "dc": 21,
+      "halfOnSave": true
+     },
+     "area": {
+      "shape": "cone",
+      "sizeFt": 60,
+      "origin": "self",
+      "targets": "all"
+     },
+     "recharge": 5,
+     "repeat": 0,
+     "ranged": false
+    }
+   ],
+   "traits": "Legendary Resistance (3/Day). Mühür Ruhu (KATALOG-1 F).",
+   "multiattack": true,
+   "resistances": [],
+   "immunities": [
+    "necrotic"
+   ],
+   "vulnerabilities": [
+    "radiant"
+   ],
+   "unsupported": [],
+   "creatureType": "fiend",
+   "kaynak": "katalog-1",
+   "sinif": "muhur-ruhu",
+   "element": "necrotic",
+   "kademe": 3,
+   "cizgi": "nekrotik",
+   "eskiAd": "Kemik Toplayıcı Lord",
+   "unvan": {
+    "tr": "Krematoryum",
+    "en": "Crematorium"
+   },
+   "ganimet": "sepulcher-orb",
+   "ortam": [
+    "orman-kemik-acikligi",
+    "derinlikler-mezar-labirenti"
+   ],
+   "gorsel": "boss/cerbones.webp",
+   "faz2": {
+    "zayiflikKaldir": [
+     "radiant"
+    ],
+    "nefesDoldur": true,
+    "nefesAlan": 1.25,
+    "not": {
+     "tr": "Taş Uyanışı: Mezar Küresi kararıyor; ışık artık kemiğe işlemiyor.",
+     "en": "Stone Awakening: the Sepulcher Orb darkens; light no longer pierces the bone."
+    }
+   },
+   "gmNot": "Taş Uyanışı (PDF): her tur başında arenanın çevresinden 2 iskelet (Skeleton) çağır; bossun saldırılarına +1d8 kara alev ve 10 ft içindeki iyileşmeleri yarıya indir (elle).",
+   "riders": {
+    "Bite": {
+     "extra": [
+      {
+       "dice": "6d10",
+       "type": "necrotic"
+      }
+     ],
+     "drainMax": {
+      "type": "necrotic"
+     },
+     "status": "uygulandı"
+    }
+   },
+   "katalog": {
+    "kaynak": "Kaltakkıran'ın Paladin Zırhı ve On Mühür Taşı Sistemi",
+    "bolum": "§5–§6",
+    "tasarim": "harita/belgeler/KATALOG-F-TASARIM.md §5"
+   },
+   "avatar": "boss/cerbones.webp",
+   "jetonOlcek": 2
+  },
+  "cerbedo": {
+   "id": "cerbedo",
+   "name": "Cerbedo",
+   "size": "L",
+   "ac": 16,
+   "hp": 191,
+   "speed": 50,
+   "abilities": {
+    "str": 20,
+    "dex": 14,
+    "con": 18,
+    "int": 6,
+    "wis": 12,
+    "cha": 8
+   },
+   "darkvision": 60,
+   "cr": "9",
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 7,
+     "damage": "2d8+5 Piercing plus 2d10 Necrotic damage.",
+     "damageDice": "2d8+5",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 2
+    },
+    {
+     "name": "Lesser Crematorium Breath",
+     "bonus": 0,
+     "damage": "Con Saving Throw: DC 16. Failure: 4d6 Necrotic damage. Success: Half damage.",
+     "damageDice": "4d6",
+     "damageType": "necrotic",
+     "save": {
+      "ability": "con",
+      "dc": 16,
+      "halfOnSave": true
+     },
+     "area": {
+      "shape": "cone",
+      "sizeFt": 30,
+      "origin": "self",
+      "targets": "all"
+     },
+     "recharge": 5,
+     "repeat": 0,
+     "ranged": false
+    }
+   ],
+   "traits": "Mühür Ruhu (KATALOG-1 F).",
+   "multiattack": true,
+   "resistances": [],
+   "immunities": [
+    "necrotic"
+   ],
+   "vulnerabilities": [
+    "radiant"
+   ],
+   "unsupported": [],
+   "creatureType": "fiend",
+   "kaynak": "katalog-1",
+   "sinif": "muhur-ruhu",
+   "element": "necrotic",
+   "kademe": 2,
+   "cizgi": "nekrotik",
+   "ganimet": "awakened-elemental-stone-necrotic",
+   "ortam": [
+    "orman-kemik-acikligi",
+    "derinlikler-mezar-labirenti"
+   ],
+   "gorsel": "boss/cerbedo.webp",
+   "riders": {
+    "Bite": {
+     "extra": [
+      {
+       "dice": "2d10",
+       "type": "necrotic"
+      }
+     ],
+     "status": "uygulandı"
+    }
+   },
+   "katalog": {
+    "tasarim": "harita/belgeler/KATALOG-F-TASARIM.md §8"
+   },
+   "avatar": "boss/cerbedo.webp",
+   "jetonOlcek": 1.2
+  },
+  "mirage": {
+   "id": "mirage",
+   "name": "Mirage, Life Stealer",
+   "size": "M",
+   "ac": 19,
+   "hp": 525,
+   "speed": 40,
+   "abilities": {
+    "str": 30,
+    "dex": 18,
+    "con": 22,
+    "int": 20,
+    "wis": 16,
+    "cha": 22
+   },
+   "saves": {
+    "dex": 11,
+    "int": 12,
+    "cha": 13
+   },
+   "darkvision": 120,
+   "cr": "24",
+   "attacks": [
+    {
+     "name": "Soul Claw",
+     "bonus": 12,
+     "damage": "1d8+10 Slashing plus 6d10 Psychic damage.",
+     "damageDice": "1d8+10",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 3
+    },
+    {
+     "name": "Mind Wave",
+     "bonus": 0,
+     "damage": "Int Saving Throw: DC 21. Failure: 16d10 Psychic damage. Success: Half damage.",
+     "damageDice": "16d10",
+     "damageType": "psychic",
+     "save": {
+      "ability": "int",
+      "dc": 21,
+      "halfOnSave": true
+     },
+     "area": {
+      "shape": "cone",
+      "sizeFt": 60,
+      "origin": "self",
+      "targets": "all"
+     },
+     "recharge": 5,
+     "repeat": 0,
+     "ranged": false
+    }
+   ],
+   "traits": "Legendary Resistance (3/Day). Mühür Ruhu (KATALOG-1 F).",
+   "multiattack": true,
+   "resistances": [],
+   "immunities": [
+    "psychic"
+   ],
+   "vulnerabilities": [
+    "force"
+   ],
+   "unsupported": [
+    "Durum bağışıklığı: Charmed, Frightened"
+   ],
+   "creatureType": "fiend",
+   "kaynak": "katalog-1",
+   "sinif": "muhur-ruhu",
+   "element": "psychic",
+   "kademe": 3,
+   "cizgi": "psisik",
+   "eskiAd": "Ayna Zihin Avcısı",
+   "unvan": {
+    "tr": "Can Hırsızı",
+    "en": "Life Stealer"
+   },
+   "ganimet": "whisper-crystal",
+   "ortam": [
+    "col-sutun-harabesi",
+    "isinlanma-salonu",
+    "beyaz-sehir-saray-avlusu"
+   ],
+   "gorsel": "boss/mirage.webp",
+   "faz2": {
+    "zayiflikKaldir": [
+     "force"
+    ],
+    "nefesDoldur": true,
+    "nefesAlan": 1.25,
+    "not": {
+     "tr": "Taş Uyanışı: Vesvese Kristali çatlıyor; suretlerin hangisinin gerçek olduğunu artık kuvvet de göstermiyor.",
+     "en": "Stone Awakening: the Whisper Crystal cracks; not even force reveals which image is real."
+    }
+   },
+   "gmNot": "Taş Uyanışı (PDF): psişik sis (anlatım); boss 2–3 gerçekçi suret yaratır (Mirror Image); her tur başında bir oyuncuya Frightened (set_condition).",
+   "riders": {
+    "Soul Claw": {
+     "extra": [
+      {
+       "dice": "6d10",
+       "type": "psychic"
+      }
+     ],
+     "conditionSave": {
+      "ability": "wis",
+      "dc": 21
+     },
+     "conditions": [
+      {
+       "condition": "Charmed",
+       "owner": "source",
+       "end": "turnEnd"
+      }
+     ],
+     "status": "uygulandı"
+    }
+   },
+   "katalog": {
+    "kaynak": "Kaltakkıran'ın Paladin Zırhı ve On Mühür Taşı Sistemi",
+    "bolum": "§5–§6",
+    "tasarim": "harita/belgeler/KATALOG-F-TASARIM.md §5"
+   },
+   "avatar": "boss/mirage.webp",
+   "jetonOlcek": 1
+  },
+  "mirath": {
+   "id": "mirath",
+   "name": "Mirath",
+   "size": "M",
+   "ac": 16,
+   "hp": 191,
+   "speed": 40,
+   "abilities": {
+    "str": 20,
+    "dex": 14,
+    "con": 18,
+    "int": 6,
+    "wis": 12,
+    "cha": 8
+   },
+   "darkvision": 60,
+   "cr": "9",
+   "attacks": [
+    {
+     "name": "Soul Claw",
+     "bonus": 7,
+     "damage": "2d8+5 Slashing plus 2d10 Psychic damage.",
+     "damageDice": "2d8+5",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 2
+    },
+    {
+     "name": "Lesser Mind Wave",
+     "bonus": 0,
+     "damage": "Int Saving Throw: DC 16. Failure: 4d6 Psychic damage. Success: Half damage.",
+     "damageDice": "4d6",
+     "damageType": "psychic",
+     "save": {
+      "ability": "int",
+      "dc": 16,
+      "halfOnSave": true
+     },
+     "area": {
+      "shape": "cone",
+      "sizeFt": 30,
+      "origin": "self",
+      "targets": "all"
+     },
+     "recharge": 5,
+     "repeat": 0,
+     "ranged": false
+    }
+   ],
+   "traits": "Mühür Ruhu (KATALOG-1 F).",
+   "multiattack": true,
+   "resistances": [],
+   "immunities": [
+    "psychic"
+   ],
+   "vulnerabilities": [
+    "force"
+   ],
+   "unsupported": [
+    "Durum bağışıklığı: Charmed, Frightened"
+   ],
+   "creatureType": "fiend",
+   "kaynak": "katalog-1",
+   "sinif": "muhur-ruhu",
+   "element": "psychic",
+   "kademe": 2,
+   "cizgi": "psisik",
+   "ganimet": "awakened-elemental-stone-psychic",
+   "ortam": [
+    "col-sutun-harabesi",
+    "isinlanma-salonu",
+    "beyaz-sehir-saray-avlusu"
+   ],
+   "gorsel": "boss/mirath.webp",
+   "riders": {
+    "Soul Claw": {
+     "extra": [
+      {
+       "dice": "2d10",
+       "type": "psychic"
+      }
+     ],
+     "status": "uygulandı"
+    }
+   },
+   "katalog": {
+    "tasarim": "harita/belgeler/KATALOG-F-TASARIM.md §8"
+   },
+   "avatar": "boss/mirath.webp",
+   "jetonOlcek": 0.6
+  },
+  "gongar": {
+   "id": "gongar",
+   "name": "Gongar, Bell Shell Brute",
+   "size": "H",
+   "ac": 20,
+   "hp": 465,
+   "speed": 30,
+   "abilities": {
+    "str": 28,
+    "dex": 10,
+    "con": 28,
+    "int": 6,
+    "wis": 14,
+    "cha": 10
+   },
+   "saves": {
+    "str": 16,
+    "con": 16
+   },
+   "darkvision": 120,
+   "cr": "23",
+   "attacks": [
+    {
+     "name": "Bell Slam",
+     "bonus": 11,
+     "damage": "1d8+9 Bludgeoning plus 6d10 Thunder damage.",
+     "damageDice": "1d8+9",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 2
+    },
+    {
+     "name": "Shell Ram",
+     "bonus": 11,
+     "damage": "1d8+9 Bludgeoning plus 6d10 Thunder damage.",
+     "damageDice": "1d8+9",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 1
+    },
+    {
+     "name": "Bell Roar",
+     "bonus": 0,
+     "damage": "Con Saving Throw: DC 20. Failure: 15d10 Thunder damage. Success: Half damage.",
+     "damageDice": "15d10",
+     "damageType": "thunder",
+     "save": {
+      "ability": "con",
+      "dc": 20,
+      "halfOnSave": true
+     },
+     "area": {
+      "shape": "cone",
+      "sizeFt": 60,
+      "origin": "self",
+      "targets": "all"
+     },
+     "recharge": 5,
+     "repeat": 0,
+     "ranged": false
+    }
+   ],
+   "traits": "Legendary Resistance (3/Day). Mühür Ruhu (KATALOG-1 F).",
+   "multiattack": true,
+   "resistances": [],
+   "immunities": [
+    "thunder"
+   ],
+   "vulnerabilities": [
+    "lightning"
+   ],
+   "unsupported": [
+    "Durum bağışıklığı: Deafened",
+    "Duyu: Blindsight 60 ft"
+   ],
+   "creatureType": "fiend",
+   "kaynak": "katalog-1",
+   "sinif": "muhur-ruhu",
+   "element": "thunder",
+   "kademe": 3,
+   "cizgi": "gurultu",
+   "eskiAd": "Kör Çan Devi",
+   "unvan": {
+    "tr": "Çan Kabuklu Vahşi",
+    "en": "Bell Shell Brute"
+   },
+   "ganimet": "resonance-seal",
+   "ortam": [
+    "col-kanyon-nehri",
+    "col-sutun-harabesi",
+    "kanyon-koprusu"
+   ],
+   "gorsel": "boss/gongar.webp",
+   "faz2": {
+    "zayiflikKaldir": [
+     "lightning"
+    ],
+    "nefesDoldur": true,
+    "nefesAlan": 1.25,
+    "not": {
+     "tr": "Taş Uyanışı: Çınlama Mührü kabuğu kaplıyor; yıldırım artık metale tutunmuyor.",
+     "en": "Stone Awakening: the Resonance Seal coats the shell; lightning no longer clings to the metal."
+    }
+   },
+   "gmNot": "Taş Uyanışı (PDF): her tur başında bossun 10 ft içindekiler DC 15 CON yoksa Prone (set_condition); siper sütunları yıkılmaya başlar (anlatım).",
+   "riders": {
+    "Bell Slam": {
+     "extra": [
+      {
+       "dice": "6d10",
+       "type": "thunder"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Shell Ram": {
+     "extra": [
+      {
+       "dice": "6d10",
+       "type": "thunder"
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "Deafened",
+       "saveEnds": {
+        "ability": "con",
+        "dc": 20
+       },
+       "maxRounds": 10
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Bell Roar": {
+     "prone": {
+      "save": {
+       "ability": "con",
+       "dc": 20
+      }
+     },
+     "status": "uygulandı"
+    }
+   },
+   "katalog": {
+    "kaynak": "Kaltakkıran'ın Paladin Zırhı ve On Mühür Taşı Sistemi",
+    "bolum": "§5–§6",
+    "tasarim": "harita/belgeler/KATALOG-F-TASARIM.md §5"
+   },
+   "avatar": "boss/gongar.webp",
+   "jetonOlcek": 2
+  },
+  "gongi": {
+   "id": "gongi",
+   "name": "Gongi",
+   "size": "L",
+   "ac": 16,
+   "hp": 191,
+   "speed": 30,
+   "abilities": {
+    "str": 20,
+    "dex": 14,
+    "con": 18,
+    "int": 6,
+    "wis": 12,
+    "cha": 8
+   },
+   "darkvision": 60,
+   "cr": "9",
+   "attacks": [
+    {
+     "name": "Bell Slam",
+     "bonus": 7,
+     "damage": "2d8+5 Bludgeoning plus 2d10 Thunder damage.",
+     "damageDice": "2d8+5",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 2
+    },
+    {
+     "name": "Lesser Bell Roar",
+     "bonus": 0,
+     "damage": "Con Saving Throw: DC 16. Failure: 4d6 Thunder damage. Success: Half damage.",
+     "damageDice": "4d6",
+     "damageType": "thunder",
+     "save": {
+      "ability": "con",
+      "dc": 16,
+      "halfOnSave": true
+     },
+     "area": {
+      "shape": "cone",
+      "sizeFt": 30,
+      "origin": "self",
+      "targets": "all"
+     },
+     "recharge": 5,
+     "repeat": 0,
+     "ranged": false
+    }
+   ],
+   "traits": "Mühür Ruhu (KATALOG-1 F).",
+   "multiattack": true,
+   "resistances": [],
+   "immunities": [
+    "thunder"
+   ],
+   "vulnerabilities": [
+    "lightning"
+   ],
+   "unsupported": [
+    "Durum bağışıklığı: Deafened",
+    "Duyu: Blindsight 60 ft"
+   ],
+   "creatureType": "fiend",
+   "kaynak": "katalog-1",
+   "sinif": "muhur-ruhu",
+   "element": "thunder",
+   "kademe": 2,
+   "cizgi": "gurultu",
+   "ganimet": "awakened-elemental-stone-thunder",
+   "ortam": [
+    "col-kanyon-nehri",
+    "col-sutun-harabesi",
+    "kanyon-koprusu"
+   ],
+   "gorsel": "boss/gongi.webp",
+   "riders": {
+    "Bell Slam": {
+     "extra": [
+      {
+       "dice": "2d10",
+       "type": "thunder"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Lesser Bell Roar": {
+     "prone": {
+      "save": {
+       "ability": "con",
+       "dc": 16
+      }
+     },
+     "status": "uygulandı"
+    }
+   },
+   "katalog": {
+    "tasarim": "harita/belgeler/KATALOG-F-TASARIM.md §8"
+   },
+   "avatar": "boss/gongi.webp",
+   "jetonOlcek": 1.2
+  },
+  "lightaur": {
+   "id": "lightaur",
+   "name": "Lightaur, Bull of Celestial",
+   "size": "L",
+   "ac": 19,
+   "hp": 432,
+   "speed": 50,
+   "abilities": {
+    "str": 28,
+    "dex": 12,
+    "con": 26,
+    "int": 10,
+    "wis": 18,
+    "cha": 20
+   },
+   "saves": {
+    "con": 15,
+    "wis": 11,
+    "cha": 12
+   },
+   "darkvision": 120,
+   "cr": "23",
+   "attacks": [
+    {
+     "name": "Gore",
+     "bonus": 11,
+     "damage": "1d8+9 Piercing plus 6d10 Radiant damage.",
+     "damageDice": "1d8+9",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 1
+    },
+    {
+     "name": "Hoof",
+     "bonus": 11,
+     "damage": "1d8+9 Bludgeoning plus 6d10 Radiant damage.",
+     "damageDice": "1d8+9",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 2
+    },
+    {
+     "name": "Celestial Breath",
+     "bonus": 0,
+     "damage": "Con Saving Throw: DC 20. Failure: 15d10 Radiant damage. Success: Half damage.",
+     "damageDice": "15d10",
+     "damageType": "radiant",
+     "save": {
+      "ability": "con",
+      "dc": 20,
+      "halfOnSave": true
+     },
+     "area": {
+      "shape": "cone",
+      "sizeFt": 60,
+      "origin": "self",
+      "targets": "all"
+     },
+     "recharge": 5,
+     "repeat": 0,
+     "ranged": false
+    }
+   ],
+   "traits": "Legendary Resistance (3/Day). Mühür Ruhu (KATALOG-1 F).",
+   "multiattack": true,
+   "regeneration": 10,
+   "resistances": [],
+   "immunities": [
+    "radiant"
+   ],
+   "vulnerabilities": [
+    "necrotic"
+   ],
+   "unsupported": [
+    "Durum bağışıklığı: Blinded",
+    "Trait: Illumination"
+   ],
+   "creatureType": "celestial",
+   "kaynak": "katalog-1",
+   "sinif": "muhur-ruhu",
+   "element": "radiant",
+   "kademe": 3,
+   "cizgi": "isilti",
+   "eskiAd": "Kırık Hale Şövalyesi",
+   "unvan": {
+    "tr": "Göksel Boğa",
+    "en": "Bull of Celestial"
+   },
+   "ganimet": "blinding-sun-shard",
+   "ortam": [
+    "kasaba-demirci-tapinak",
+    "buzul-tapinak",
+    "lav-tapinagi"
+   ],
+   "gorsel": "boss/lightaur.webp",
+   "faz2": {
+    "zayiflikKaldir": [
+     "necrotic"
+    ],
+    "nefesDoldur": true,
+    "nefesAlan": 1.25,
+    "not": {
+     "tr": "Taş Uyanışı: Kör Güneş Parçası tavanı yırtıyor; artık hiçbir gölge onu yaralamıyor.",
+     "en": "Stone Awakening: the Blinding Sun Shard tears the ceiling; no shadow can wound it now."
+    }
+   },
+   "gmNot": "Taş Uyanışı (PDF): katedral tavanı açılır, harita parlak ışıkla dolar (anlatım); her tur başında bossun 15 ft içindekiler DC 15 CON yoksa 1 tur Blinded (set_condition).",
+   "riders": {
+    "Gore": {
+     "extra": [
+      {
+       "dice": "6d10",
+       "type": "radiant"
+      }
+     ],
+     "conditionSave": {
+      "ability": "con",
+      "dc": 20
+     },
+     "conditions": [
+      {
+       "condition": "Blinded",
+       "owner": "source",
+       "end": "turnEnd"
+      }
+     ],
+     "charge": {
+      "feet": 20,
+      "prone": true,
+      "save": {
+       "ability": "str",
+       "dc": 20
+      }
+     },
+     "status": "uygulandı"
+    },
+    "Hoof": {
+     "extra": [
+      {
+       "dice": "6d10",
+       "type": "radiant"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Celestial Breath": {
+     "conditionSave": {
+      "ability": "con",
+      "dc": 20
+     },
+     "conditions": [
+      {
+       "condition": "Blinded",
+       "owner": "source",
+       "end": "turnEnd"
+      }
+     ],
+     "status": "uygulandı"
+    }
+   },
+   "katalog": {
+    "kaynak": "Kaltakkıran'ın Paladin Zırhı ve On Mühür Taşı Sistemi",
+    "bolum": "§5–§6",
+    "tasarim": "harita/belgeler/KATALOG-F-TASARIM.md §5"
+   },
+   "avatar": "boss/lightaur.webp",
+   "jetonOlcek": 1.5
+  },
+  "lighty": {
+   "id": "lighty",
+   "name": "Lighty",
+   "size": "L",
+   "ac": 16,
+   "hp": 170,
+   "speed": 50,
+   "abilities": {
+    "str": 20,
+    "dex": 14,
+    "con": 18,
+    "int": 6,
+    "wis": 12,
+    "cha": 8
+   },
+   "darkvision": 60,
+   "cr": "9",
+   "attacks": [
+    {
+     "name": "Gore",
+     "bonus": 7,
+     "damage": "2d8+5 Piercing plus 2d10 Radiant damage.",
+     "damageDice": "2d8+5",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 2
+    },
+    {
+     "name": "Lesser Celestial Breath",
+     "bonus": 0,
+     "damage": "Con Saving Throw: DC 16. Failure: 4d6 Radiant damage. Success: Half damage.",
+     "damageDice": "4d6",
+     "damageType": "radiant",
+     "save": {
+      "ability": "con",
+      "dc": 16,
+      "halfOnSave": true
+     },
+     "area": {
+      "shape": "cone",
+      "sizeFt": 30,
+      "origin": "self",
+      "targets": "all"
+     },
+     "recharge": 5,
+     "repeat": 0,
+     "ranged": false
+    }
+   ],
+   "traits": "Mühür Ruhu (KATALOG-1 F).",
+   "multiattack": true,
+   "regeneration": 5,
+   "resistances": [],
+   "immunities": [
+    "radiant"
+   ],
+   "vulnerabilities": [
+    "necrotic"
+   ],
+   "unsupported": [
+    "Durum bağışıklığı: Blinded"
+   ],
+   "creatureType": "celestial",
+   "kaynak": "katalog-1",
+   "sinif": "muhur-ruhu",
+   "element": "radiant",
+   "kademe": 2,
+   "cizgi": "isilti",
+   "ganimet": "awakened-elemental-stone-radiant",
+   "ortam": [
+    "kasaba-demirci-tapinak",
+    "buzul-tapinak",
+    "lav-tapinagi"
+   ],
+   "gorsel": "boss/lighty.webp",
+   "riders": {
+    "Gore": {
+     "extra": [
+      {
+       "dice": "2d10",
+       "type": "radiant"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Lesser Celestial Breath": {
+     "conditions": [
+      {
+       "condition": "Blinded",
+       "owner": "source",
+       "end": "turnEnd"
+      }
+     ],
+     "status": "uygulandı"
+    }
+   },
+   "katalog": {
+    "tasarim": "harita/belgeler/KATALOG-F-TASARIM.md §8"
+   },
+   "avatar": "boss/lighty.webp",
+   "jetonOlcek": 0.9
+  },
+  "hydraxe": {
+   "id": "hydraxe",
+   "name": "Hydraxe, Sulphur Hydra",
+   "size": "H",
+   "ac": 19,
+   "hp": 419,
+   "speed": 30,
+   "abilities": {
+    "str": 28,
+    "dex": 12,
+    "con": 28,
+    "int": 4,
+    "wis": 12,
+    "cha": 8
+   },
+   "saves": {
+    "con": 16
+   },
+   "darkvision": 120,
+   "cr": "22",
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 11,
+     "damage": "1d8+9 Piercing plus 5d10 Acid damage.",
+     "damageDice": "1d8+9",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 3
+    },
+    {
+     "name": "Sulphur Spray",
+     "bonus": 0,
+     "damage": "Dex Saving Throw: DC 20. Failure: 13d10 Acid damage. Success: Half damage.",
+     "damageDice": "13d10",
+     "damageType": "acid",
+     "save": {
+      "ability": "dex",
+      "dc": 20,
+      "halfOnSave": true
+     },
+     "area": {
+      "shape": "line",
+      "sizeFt": 60,
+      "widthFt": 10,
+      "origin": "self",
+      "targets": "all"
+     },
+     "recharge": 5,
+     "repeat": 0,
+     "ranged": false
+    }
+   ],
+   "traits": "Legendary Resistance (3/Day). Mühür Ruhu (KATALOG-1 F).",
+   "multiattack": true,
+   "resistances": [],
+   "immunities": [
+    "acid"
+   ],
+   "vulnerabilities": [
+    "fire"
+   ],
+   "unsupported": [],
+   "creatureType": "fiend",
+   "swim": 40,
+   "kaynak": "katalog-1",
+   "sinif": "muhur-ruhu",
+   "element": "acid",
+   "kademe": 3,
+   "cizgi": "asit",
+   "eskiAd": "Sülfür Hidrası",
+   "unvan": {
+    "tr": "Sülfür Hidrası",
+    "en": "Sulphur Hydra"
+   },
+   "ganimet": "dissolution-drop",
+   "ortam": [
+    "batak-cukur",
+    "batak-adalar",
+    "batak-kale",
+    "bataklik"
+   ],
+   "gorsel": "boss/hydraxe.webp",
+   "faz2": {
+    "zayiflikKaldir": [
+     "fire"
+    ],
+    "nefesDoldur": true,
+    "nefesAlan": 1.25,
+    "not": {
+     "tr": "Taş Uyanışı: Erime Damlası boyunlara yayılıyor; ateş artık dağlamıyor.",
+     "en": "Stone Awakening: the Dissolution Drop spreads through the necks; fire no longer cauterizes."
+    }
+   },
+   "gmNot": "Taş Uyanışı (PDF): kopan başın 10 ft çevresi kalıcı asit yüzeyi (place_surface); her yakın dövüş isabetinde saldırana 1d8 asit (elle).",
+   "riders": {
+    "Bite": {
+     "extra": [
+      {
+       "dice": "5d10",
+       "type": "acid"
+      }
+     ],
+     "status": "uygulandı"
+    }
+   },
+   "katalog": {
+    "kaynak": "Kaltakkıran'ın Paladin Zırhı ve On Mühür Taşı Sistemi",
+    "bolum": "§5–§6",
+    "tasarim": "harita/belgeler/KATALOG-F-TASARIM.md §5"
+   },
+   "avatar": "boss/hydraxe.webp",
+   "jetonOlcek": 2
+  },
+  "hydras": {
+   "id": "hydras",
+   "name": "Hydras",
+   "size": "L",
+   "ac": 16,
+   "hp": 150,
+   "speed": 30,
+   "abilities": {
+    "str": 20,
+    "dex": 14,
+    "con": 18,
+    "int": 6,
+    "wis": 12,
+    "cha": 8
+   },
+   "darkvision": 60,
+   "cr": "8",
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 7,
+     "damage": "2d8+5 Piercing plus 2d8 Acid damage.",
+     "damageDice": "2d8+5",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 2
+    },
+    {
+     "name": "Lesser Sulphur Spray",
+     "bonus": 0,
+     "damage": "Dex Saving Throw: DC 16. Failure: 4d6 Acid damage. Success: Half damage.",
+     "damageDice": "4d6",
+     "damageType": "acid",
+     "save": {
+      "ability": "dex",
+      "dc": 16,
+      "halfOnSave": true
+     },
+     "area": {
+      "shape": "line",
+      "sizeFt": 30,
+      "widthFt": 10,
+      "origin": "self",
+      "targets": "all"
+     },
+     "recharge": 5,
+     "repeat": 0,
+     "ranged": false
+    }
+   ],
+   "traits": "Mühür Ruhu (KATALOG-1 F).",
+   "multiattack": true,
+   "resistances": [],
+   "immunities": [
+    "acid"
+   ],
+   "vulnerabilities": [
+    "fire"
+   ],
+   "unsupported": [],
+   "creatureType": "fiend",
+   "swim": 40,
+   "kaynak": "katalog-1",
+   "sinif": "muhur-ruhu",
+   "element": "acid",
+   "kademe": 2,
+   "cizgi": "asit",
+   "ganimet": "awakened-elemental-stone-acid",
+   "ortam": [
+    "batak-cukur",
+    "batak-adalar",
+    "batak-kale",
+    "bataklik"
+   ],
+   "gorsel": "boss/hydras.webp",
+   "riders": {
+    "Bite": {
+     "extra": [
+      {
+       "dice": "2d8",
+       "type": "acid"
+      }
+     ],
+     "status": "uygulandı"
+    }
+   },
+   "katalog": {
+    "tasarim": "harita/belgeler/KATALOG-F-TASARIM.md §8"
+   },
+   "avatar": "boss/hydras.webp",
+   "jetonOlcek": 1.2
+  },
+  "mothraq": {
+   "id": "mothraq",
+   "name": "Mothraq, Spore Moth",
+   "size": "H",
+   "ac": 19,
+   "hp": 421,
+   "speed": 20,
+   "fly": 60,
+   "abilities": {
+    "str": 28,
+    "dex": 18,
+    "con": 26,
+    "int": 8,
+    "wis": 14,
+    "cha": 10
+   },
+   "saves": {
+    "dex": 11,
+    "con": 15
+   },
+   "darkvision": 120,
+   "cr": "22",
+   "attacks": [
+    {
+     "name": "Proboscis",
+     "bonus": 11,
+     "damage": "1d8+9 Piercing plus 5d10 Poison damage.",
+     "damageDice": "1d8+9",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 1
+    },
+    {
+     "name": "Wing",
+     "bonus": 11,
+     "damage": "1d8+9 Bludgeoning plus 5d10 Poison damage.",
+     "damageDice": "1d8+9",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 2
+    },
+    {
+     "name": "Spore Storm",
+     "bonus": 0,
+     "damage": "Con Saving Throw: DC 20. Failure: 13d10 Poison damage. Success: Half damage.",
+     "damageDice": "13d10",
+     "damageType": "poison",
+     "save": {
+      "ability": "con",
+      "dc": 20,
+      "halfOnSave": true
+     },
+     "area": {
+      "shape": "cone",
+      "sizeFt": 60,
+      "origin": "self",
+      "targets": "all"
+     },
+     "recharge": 5,
+     "repeat": 0,
+     "ranged": false
+    }
+   ],
+   "traits": "Legendary Resistance (3/Day). Mühür Ruhu (KATALOG-1 F).",
+   "multiattack": true,
+   "resistances": [],
+   "immunities": [
+    "poison"
+   ],
+   "vulnerabilities": [
+    "radiant"
+   ],
+   "unsupported": [
+    "Durum bağışıklığı: Poisoned"
+   ],
+   "creatureType": "fiend",
+   "kaynak": "katalog-1",
+   "sinif": "muhur-ruhu",
+   "element": "poison",
+   "kademe": 3,
+   "cizgi": "zehir",
+   "eskiAd": "Spor Hükümdarı",
+   "unvan": {
+    "tr": "Spor Güvesi",
+    "en": "Spore Moth"
+   },
+   "ganimet": "venom-essence",
+   "ortam": [
+    "derinlikler-mantar-magarasi",
+    "orman-kemik-acikligi",
+    "orman-heykel-golu"
+   ],
+   "gorsel": "boss/mothraq.webp",
+   "faz2": {
+    "zayiflikKaldir": [
+     "radiant"
+    ],
+    "nefesDoldur": true,
+    "nefesAlan": 1.25,
+    "not": {
+     "tr": "Taş Uyanışı: Ağu Özü kanatlara işliyor; ışık artık sporları yakmıyor.",
+     "en": "Stone Awakening: the Venom Essence seeps into the wings; light no longer burns the spores."
+    }
+   },
+   "gmNot": "Taş Uyanışı (PDF): arenaya 3 hareketli zehir bulutu (place_surface); bossun kendi turunda 20 ft içindeki ölü düşmanlar spor hizmetkârına döner (Game Master çağırır).",
+   "riders": {
+    "Proboscis": {
+     "extra": [
+      {
+       "dice": "5d10",
+       "type": "poison"
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "Poisoned",
+       "saveEnds": {
+        "ability": "con",
+        "dc": 20
+       },
+       "maxRounds": 10
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Wing": {
+     "extra": [
+      {
+       "dice": "5d10",
+       "type": "poison"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Spore Storm": {
+     "conditions": [
+      {
+       "condition": "Poisoned",
+       "owner": "source",
+       "end": "turnEnd"
+      }
+     ],
+     "status": "uygulandı"
+    }
+   },
+   "katalog": {
+    "kaynak": "Kaltakkıran'ın Paladin Zırhı ve On Mühür Taşı Sistemi",
+    "bolum": "§5–§6",
+    "tasarim": "harita/belgeler/KATALOG-F-TASARIM.md §5"
+   },
+   "avatar": "boss/mothraq.webp",
+   "jetonOlcek": 2
+  },
+  "mothcoon": {
+   "id": "mothcoon",
+   "name": "Mothcoon",
+   "size": "L",
+   "ac": 16,
+   "hp": 150,
+   "speed": 20,
+   "fly": 50,
+   "abilities": {
+    "str": 20,
+    "dex": 14,
+    "con": 18,
+    "int": 6,
+    "wis": 12,
+    "cha": 8
+   },
+   "darkvision": 60,
+   "cr": "8",
+   "attacks": [
+    {
+     "name": "Proboscis",
+     "bonus": 7,
+     "damage": "2d8+5 Piercing plus 2d8 Poison damage.",
+     "damageDice": "2d8+5",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 2
+    },
+    {
+     "name": "Lesser Spore Storm",
+     "bonus": 0,
+     "damage": "Con Saving Throw: DC 16. Failure: 4d6 Poison damage. Success: Half damage.",
+     "damageDice": "4d6",
+     "damageType": "poison",
+     "save": {
+      "ability": "con",
+      "dc": 16,
+      "halfOnSave": true
+     },
+     "area": {
+      "shape": "cone",
+      "sizeFt": 30,
+      "origin": "self",
+      "targets": "all"
+     },
+     "recharge": 5,
+     "repeat": 0,
+     "ranged": false
+    }
+   ],
+   "traits": "Mühür Ruhu (KATALOG-1 F).",
+   "multiattack": true,
+   "resistances": [],
+   "immunities": [
+    "poison"
+   ],
+   "vulnerabilities": [
+    "radiant"
+   ],
+   "unsupported": [
+    "Durum bağışıklığı: Poisoned"
+   ],
+   "creatureType": "fiend",
+   "kaynak": "katalog-1",
+   "sinif": "muhur-ruhu",
+   "element": "poison",
+   "kademe": 2,
+   "cizgi": "zehir",
+   "ganimet": "awakened-elemental-stone-poison",
+   "ortam": [
+    "derinlikler-mantar-magarasi",
+    "orman-kemik-acikligi",
+    "orman-heykel-golu"
+   ],
+   "gorsel": "boss/mothcoon.webp",
+   "riders": {
+    "Proboscis": {
+     "extra": [
+      {
+       "dice": "2d8",
+       "type": "poison"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Lesser Spore Storm": {
+     "conditions": [
+      {
+       "condition": "Poisoned",
+       "owner": "source",
+       "end": "turnEnd"
+      }
+     ],
+     "status": "uygulandı"
+    }
+   },
+   "katalog": {
+    "tasarim": "harita/belgeler/KATALOG-F-TASARIM.md §8"
+   },
+   "avatar": "boss/mothcoon.webp",
+   "jetonOlcek": 1.2
+  },
+  "stormer": {
+   "id": "stormer",
+   "name": "Stormer, Thunder Stallion",
+   "size": "L",
+   "ac": 19,
+   "hp": 338,
+   "speed": 90,
+   "abilities": {
+    "str": 28,
+    "dex": 20,
+    "con": 26,
+    "int": 8,
+    "wis": 14,
+    "cha": 12
+   },
+   "saves": {
+    "dex": 12,
+    "con": 15
+   },
+   "darkvision": 120,
+   "cr": "21",
+   "attacks": [
+    {
+     "name": "Hoof",
+     "bonus": 11,
+     "damage": "2d8+9 Bludgeoning plus 7d10 Lightning damage.",
+     "damageDice": "2d8+9",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 2
+    },
+    {
+     "name": "Lightning Gale",
+     "bonus": 0,
+     "damage": "Dex Saving Throw: DC 20. Failure: 12d10 Lightning damage. Success: Half damage.",
+     "damageDice": "12d10",
+     "damageType": "lightning",
+     "save": {
+      "ability": "dex",
+      "dc": 20,
+      "halfOnSave": true
+     },
+     "area": {
+      "shape": "line",
+      "sizeFt": 100,
+      "widthFt": 10,
+      "origin": "self",
+      "targets": "all"
+     },
+     "recharge": 5,
+     "repeat": 0,
+     "ranged": false
+    }
+   ],
+   "traits": "Legendary Resistance (3/Day). Mühür Ruhu (KATALOG-1 F).",
+   "multiattack": true,
+   "bonusActions": [
+    "dash",
+    "disengage"
+   ],
+   "resistances": [],
+   "immunities": [
+    "lightning"
+   ],
+   "vulnerabilities": [],
+   "unsupported": [],
+   "creatureType": "fiend",
+   "kaynak": "katalog-1",
+   "sinif": "muhur-ruhu",
+   "element": "lightning",
+   "kademe": 3,
+   "cizgi": "yildirim",
+   "eskiAd": "Şimşek Süvarisi",
+   "unvan": {
+    "tr": "Gök Gürültüsü Aygırı",
+    "en": "Thunder Stallion"
+   },
+   "ganimet": "storm-spire",
+   "ortam": [
+    "dag-kayalik",
+    "dag-kopru",
+    "dag-nobetci",
+    "dag"
+   ],
+   "gorsel": "boss/stormer.webp",
+   "faz2": {
+    "geciciCan": 42,
+    "nefesDoldur": true,
+    "nefesAlan": 1.25,
+    "not": {
+     "tr": "Taş Uyanışı: Fırtına Mili yeleye saplanıyor; gök artık onun için çakıyor, fırtına onu bir zırh gibi sarıyor.",
+     "en": "Stone Awakening: the Storm Spire pierces the mane; the sky strikes for it now, wrapping it like armor."
+    }
+   },
+   "gmNot": "Taş Uyanışı (PDF): yağmur şiddetlenir, rastgele su altıgenleri açılır (place_surface su); her turun sonunda en yüksek irtifadaki ya da metal zırhlı hedefe yıldırım (Game Master seçer).",
+   "riders": {
+    "Hoof": {
+     "extra": [
+      {
+       "dice": "7d10",
+       "type": "lightning"
+      }
+     ],
+     "charge": {
+      "feet": 20,
+      "prone": true,
+      "save": {
+       "ability": "str",
+       "dc": 20
+      }
+     },
+     "status": "uygulandı"
+    }
+   },
+   "katalog": {
+    "kaynak": "Kaltakkıran'ın Paladin Zırhı ve On Mühür Taşı Sistemi",
+    "bolum": "§5–§6",
+    "tasarim": "harita/belgeler/KATALOG-F-TASARIM.md §5"
+   },
+   "avatar": "boss/stormer.webp",
+   "jetonOlcek": 1.5
+  },
+  "thunderse": {
+   "id": "thunderse",
+   "name": "Thunderse",
+   "size": "L",
+   "ac": 16,
+   "hp": 150,
+   "speed": 70,
+   "abilities": {
+    "str": 20,
+    "dex": 14,
+    "con": 18,
+    "int": 6,
+    "wis": 12,
+    "cha": 8
+   },
+   "darkvision": 60,
+   "cr": "8",
+   "attacks": [
+    {
+     "name": "Hoof",
+     "bonus": 7,
+     "damage": "2d8+5 Bludgeoning plus 2d8 Lightning damage.",
+     "damageDice": "2d8+5",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 2
+    },
+    {
+     "name": "Lesser Lightning Gale",
+     "bonus": 0,
+     "damage": "Dex Saving Throw: DC 16. Failure: 4d6 Lightning damage. Success: Half damage.",
+     "damageDice": "4d6",
+     "damageType": "lightning",
+     "save": {
+      "ability": "dex",
+      "dc": 16,
+      "halfOnSave": true
+     },
+     "area": {
+      "shape": "line",
+      "sizeFt": 50,
+      "widthFt": 10,
+      "origin": "self",
+      "targets": "all"
+     },
+     "recharge": 5,
+     "repeat": 0,
+     "ranged": false
+    }
+   ],
+   "traits": "Mühür Ruhu (KATALOG-1 F).",
+   "multiattack": true,
+   "resistances": [],
+   "immunities": [
+    "lightning"
+   ],
+   "vulnerabilities": [],
+   "unsupported": [],
+   "creatureType": "fiend",
+   "kaynak": "katalog-1",
+   "sinif": "muhur-ruhu",
+   "element": "lightning",
+   "kademe": 2,
+   "cizgi": "yildirim",
+   "ganimet": "awakened-elemental-stone-lightning",
+   "ortam": [
+    "dag-kayalik",
+    "dag-kopru",
+    "dag-nobetci",
+    "dag"
+   ],
+   "gorsel": "boss/thunderse.webp",
+   "riders": {
+    "Hoof": {
+     "extra": [
+      {
+       "dice": "2d8",
+       "type": "lightning"
+      }
+     ],
+     "status": "uygulandı"
+    }
+   },
+   "katalog": {
+    "tasarim": "harita/belgeler/KATALOG-F-TASARIM.md §8"
+   },
+   "avatar": "boss/thunderse.webp",
+   "jetonOlcek": 0.9
+  },
+  "wolfgang": {
+   "id": "wolfgang",
+   "name": "Wolfgang, Blizzard Wolf",
+   "size": "H",
+   "ac": 19,
+   "hp": 319,
+   "speed": 50,
+   "abilities": {
+    "str": 26,
+    "dex": 14,
+    "con": 26,
+    "int": 8,
+    "wis": 14,
+    "cha": 10
+   },
+   "saves": {
+    "con": 14,
+    "wis": 8
+   },
+   "darkvision": 120,
+   "cr": "20",
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 10,
+     "damage": "1d8+8 Piercing plus 6d10 Cold damage.",
+     "damageDice": "1d8+8",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 1
+    },
+    {
+     "name": "Claw",
+     "bonus": 10,
+     "damage": "1d8+8 Slashing plus 6d10 Cold damage.",
+     "damageDice": "1d8+8",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 1
+    },
+    {
+     "name": "Blizzard Breath",
+     "bonus": 0,
+     "damage": "Con Saving Throw: DC 19. Failure: 10d10 Cold damage. Success: Half damage.",
+     "damageDice": "10d10",
+     "damageType": "cold",
+     "save": {
+      "ability": "con",
+      "dc": 19,
+      "halfOnSave": true
+     },
+     "area": {
+      "shape": "cone",
+      "sizeFt": 60,
+      "origin": "self",
+      "targets": "all"
+     },
+     "recharge": 5,
+     "repeat": 0,
+     "ranged": false
+    }
+   ],
+   "traits": "Legendary Resistance (3/Day). Mühür Ruhu (KATALOG-1 F).",
+   "multiattack": true,
+   "resistances": [],
+   "immunities": [
+    "cold"
+   ],
+   "vulnerabilities": [
+    "fire"
+   ],
+   "unsupported": [
+    "Hız: Climb 30 ft",
+    "Trait: Ice Walk"
+   ],
+   "creatureType": "fiend",
+   "kaynak": "katalog-1",
+   "sinif": "muhur-ruhu",
+   "element": "cold",
+   "kademe": 3,
+   "cizgi": "soguk",
+   "eskiAd": "Tipi Yutan Dev",
+   "unvan": {
+    "tr": "Tipi Kurdu",
+    "en": "Blizzard Wolf"
+   },
+   "ganimet": "frost-heart",
+   "ortam": [
+    "buzul-kayalik",
+    "buzul-acik",
+    "buzul-tapinak",
+    "buzul-kamp"
+   ],
+   "gorsel": "boss/wolfgang.webp",
+   "faz2": {
+    "zayiflikKaldir": [
+     "fire"
+    ],
+    "nefesDoldur": true,
+    "nefesAlan": 1.25,
+    "not": {
+     "tr": "Taş Uyanışı: Ayaz Kalbi kükrüyor; alev artık buzunu eritmiyor.",
+     "en": "Stone Awakening: the Frost Heart roars; flame no longer melts its ice."
+    }
+   },
+   "gmNot": "Taş Uyanışı (PDF): haritanın yarısı kaygan buz yüzeyine döner (place_surface buz); tipi görüş menzilini 30 ft'e düşürür (anlatım); buz üstündekilere boss avantajla vurur (elle).",
+   "riders": {
+    "Bite": {
+     "extra": [
+      {
+       "dice": "6d10",
+       "type": "cold"
+      }
+     ],
+     "conditionSave": {
+      "ability": "str",
+      "dc": 19
+     },
+     "conditions": [
+      {
+       "condition": "Restrained",
+       "owner": "source",
+       "end": "turnEnd"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Claw": {
+     "extra": [
+      {
+       "dice": "6d10",
+       "type": "cold"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Blizzard Breath": {
+     "conditions": [
+      {
+       "condition": "Restrained",
+       "owner": "source",
+       "end": "turnEnd"
+      }
+     ],
+     "status": "uygulandı"
+    }
+   },
+   "katalog": {
+    "kaynak": "Kaltakkıran'ın Paladin Zırhı ve On Mühür Taşı Sistemi",
+    "bolum": "§5–§6",
+    "tasarim": "harita/belgeler/KATALOG-F-TASARIM.md §5"
+   },
+   "avatar": "boss/wolfgang.webp",
+   "jetonOlcek": 2
+  },
+  "wolfie": {
+   "id": "wolfie",
+   "name": "Wolfie",
+   "size": "L",
+   "ac": 16,
+   "hp": 150,
+   "speed": 50,
+   "abilities": {
+    "str": 20,
+    "dex": 14,
+    "con": 18,
+    "int": 6,
+    "wis": 12,
+    "cha": 8
+   },
+   "darkvision": 60,
+   "cr": "8",
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 7,
+     "damage": "2d8+5 Piercing plus 2d8 Cold damage.",
+     "damageDice": "2d8+5",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 2
+    },
+    {
+     "name": "Lesser Blizzard Breath",
+     "bonus": 0,
+     "damage": "Con Saving Throw: DC 16. Failure: 4d6 Cold damage. Success: Half damage.",
+     "damageDice": "4d6",
+     "damageType": "cold",
+     "save": {
+      "ability": "con",
+      "dc": 16,
+      "halfOnSave": true
+     },
+     "area": {
+      "shape": "cone",
+      "sizeFt": 30,
+      "origin": "self",
+      "targets": "all"
+     },
+     "recharge": 5,
+     "repeat": 0,
+     "ranged": false
+    }
+   ],
+   "traits": "Mühür Ruhu (KATALOG-1 F).",
+   "multiattack": true,
+   "resistances": [],
+   "immunities": [
+    "cold"
+   ],
+   "vulnerabilities": [
+    "fire"
+   ],
+   "unsupported": [
+    "Hız: Climb 30 ft",
+    "Trait: Ice Walk"
+   ],
+   "creatureType": "fiend",
+   "kaynak": "katalog-1",
+   "sinif": "muhur-ruhu",
+   "element": "cold",
+   "kademe": 2,
+   "cizgi": "soguk",
+   "ganimet": "awakened-elemental-stone-cold",
+   "ortam": [
+    "buzul-kayalik",
+    "buzul-acik",
+    "buzul-tapinak",
+    "buzul-kamp"
+   ],
+   "gorsel": "boss/wolfie.webp",
+   "riders": {
+    "Bite": {
+     "extra": [
+      {
+       "dice": "2d8",
+       "type": "cold"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Lesser Blizzard Breath": {
+     "conditions": [
+      {
+       "condition": "Restrained",
+       "owner": "source",
+       "end": "turnEnd"
+      }
+     ],
+     "status": "uygulandı"
+    }
+   },
+   "katalog": {
+    "tasarim": "harita/belgeler/KATALOG-F-TASARIM.md §8"
+   },
+   "avatar": "boss/wolfie.webp",
+   "jetonOlcek": 1.2
+  },
+  "alphlet": {
+   "id": "alphlet",
+   "name": "Alphlet",
+   "size": "M",
+   "ac": 17,
+   "hp": 155,
+   "speed": 20,
+   "swim": 60,
+   "avatar": "boss/alphlet.webp",
+   "abilities": {
+    "str": 23,
+    "dex": 12,
+    "con": 19,
+    "int": 12,
+    "wis": 12,
+    "cha": 14
+   },
+   "saves": {
+    "dex": 4,
+    "wis": 4
+   },
+   "skills": {
+    "perception": 7,
+    "stealth": 4
+   },
+   "darkvision": 120,
+   "cr": "7",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 6,
+     "damage": "11 (1d10 + 6) Piercing damage plus 3 (1d6) Thunder damage.",
+     "damageDice": "1d10+6",
+     "damageType": "piercing",
+     "rider": "+ 1d6 thunder",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    },
+    {
+     "name": "Claw",
+     "bonus": 6,
+     "damage": "10 (1d8 + 6) Slashing damage.",
+     "damageDice": "1d8+6",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 2
+    },
+    {
+     "name": "Thunder Breath",
+     "bonus": 0,
+     "damage": "Constitution Saving Throw: DC 16, each creature in a 30-foot Cone. Failure: 36 (8d8) Thunder damage, and the target is pushed 10 feet and has the Prone condition. Success: Half damage.",
+     "save": {
+      "ability": "con",
+      "dc": 16,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      30,
+      30
+     ],
+     "damageDice": "8d8",
+     "damageType": "thunder",
+     "rider": "the target is pushed 10 feet and has the Prone condition",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "cone",
+      "sizeFt": 30,
+      "origin": "self",
+      "targets": "all"
+     }
+    }
+   ],
+   "traits": "Carrier's Imprint, Amphibious, Sea Camouflage. Multiattack: The dragon makes one Bite attack and two Claw attacks.",
+   "immunities": [
+    "thunder"
+   ],
+   "unsupported": [
+    "Boyut: 1×1 = Medium; çok altıgen yalnız multiHex açıkken",
+    "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
+    "Trait: Sea Camouflage (suda gizlenme avantajı)",
+    "Thunder Breath: 10 ft itilir ve Prone olur — yalnız veriyle bağlanan durumlar uygulanır",
+    "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Claw, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
+   ],
+   "creatureType": "dragon",
+   "kaynak": "katalog-f2",
+   "riders": {
+    "Bite": {
+     "extra": [
+      {
+       "dice": "1d6",
+       "type": "thunder"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Thunder Breath": {
+     "prone": {},
+     "status": "kısmen",
+     "unsupported": "itme (109: katalog-gucler ekler)"
+    }
+   }
+  },
+  "alphyr": {
+   "id": "alphyr",
+   "name": "Alphyr",
+   "size": "L",
+   "ac": 20,
+   "hp": 341,
+   "speed": 30,
+   "swim": 80,
+   "avatar": "boss/alphyr.webp",
+   "abilities": {
+    "str": 27,
+    "dex": 12,
+    "con": 23,
+    "int": 14,
+    "wis": 13,
+    "cha": 17
+   },
+   "saves": {
+    "dex": 7,
+    "wis": 7
+   },
+   "skills": {
+    "perception": 13,
+    "stealth": 7
+   },
+   "darkvision": 120,
+   "cr": "19",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 10,
+     "damage": "24 (3d10 + 8) Piercing damage plus 14 (4d6) Thunder damage.",
+     "damageDice": "3d10+8",
+     "damageType": "piercing",
+     "rider": "+ 4d6 thunder",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 1
+    },
+    {
+     "name": "Claw",
+     "bonus": 10,
+     "damage": "30 (5d8 + 8) Slashing damage.",
+     "damageDice": "5d8+8",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 2
+    },
+    {
+     "name": "Thunder Breath",
+     "bonus": 0,
+     "damage": "Constitution Saving Throw: DC 21, each creature in a 60-foot Cone. Failure: 76 (17d8) Thunder damage, and the target is pushed 15 feet and has the Prone condition. Success: Half damage.",
+     "save": {
+      "ability": "con",
+      "dc": 21,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      60,
+      60
+     ],
+     "damageDice": "17d8",
+     "damageType": "thunder",
+     "rider": "the target is pushed 15 feet and has the Prone condition",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "cone",
+      "sizeFt": 60,
+      "origin": "self",
+      "targets": "all"
+     }
+    }
+   ],
+   "traits": "Carrier's Imprint, Amphibious, Sea Camouflage, Mount Bond. Multiattack: The dragon makes one Bite attack and two Claw attacks.",
+   "immunities": [
+    "thunder"
+   ],
+   "unsupported": [
+    "Boyut: 2×2 = Large (3 altıgen); çok altıgen yalnız multiHex açıkken",
+    "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
+    "Trait: Sea Camouflage (suda gizlenme avantajı)",
+    "Trait: Mount Bond (binek bağı ve binicinin kazanımları)",
+    "Thunder Breath: 15 ft itilir ve Prone olur — yalnız veriyle bağlanan durumlar uygulanır",
+    "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Claw, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
+   ],
+   "creatureType": "dragon",
+   "kaynak": "katalog-f2",
+   "riders": {
+    "Bite": {
+     "extra": [
+      {
+       "dice": "4d6",
+       "type": "thunder"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Thunder Breath": {
+     "prone": {},
+     "status": "kısmen",
+     "unsupported": "itme (109: katalog-gucler ekler)"
+    }
+   }
+  },
+  "alphadrake": {
+   "id": "alphadrake",
+   "name": "Alphadrake",
+   "size": "H",
+   "ac": 24,
+   "hp": 585,
+   "speed": 30,
+   "swim": 90,
+   "avatar": "boss/alphadrake.webp",
+   "abilities": {
+    "str": 30,
+    "dex": 14,
+    "con": 27,
+    "int": 16,
+    "wis": 15,
+    "cha": 21
+   },
+   "saves": {
+    "dex": 10,
+    "wis": 10
+   },
+   "skills": {
+    "perception": 18,
+    "stealth": 10
+   },
+   "darkvision": 120,
+   "cr": "28",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 13,
+     "damage": "43 (6d10 + 10) Piercing damage plus 21 (6d6) Thunder damage.",
+     "damageDice": "6d10+10",
+     "damageType": "piercing",
+     "rider": "+ 6d6 thunder",
+     "ranged": false,
+     "reachFt": 15,
+     "repeat": 1
+    },
+    {
+     "name": "Claw",
+     "bonus": 13,
+     "damage": "50 (9d8 + 10) Slashing damage.",
+     "damageDice": "9d8+10",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 15,
+     "repeat": 2
+    },
+    {
+     "name": "Tail",
+     "bonus": 13,
+     "damage": "43 (6d10 + 10) Bludgeoning damage.",
+     "damageDice": "6d10+10",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 20,
+     "repeat": 0
+    },
+    {
+     "name": "Thunder Breath",
+     "bonus": 0,
+     "damage": "Constitution Saving Throw: DC 25, each creature in a 90-foot Cone. Failure: 104 (19d10) Thunder damage, and the target is pushed 30 feet, has the Prone condition, and loses Concentration. Success: Half damage.",
+     "save": {
+      "ability": "con",
+      "dc": 25,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      90,
+      90
+     ],
+     "damageDice": "19d10",
+     "damageType": "thunder",
+     "rider": "the target is pushed 30 feet, has the Prone condition, and loses Concentration",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "cone",
+      "sizeFt": 90,
+      "origin": "self",
+      "targets": "all"
+     }
+    }
+   ],
+   "traits": "Carrier's Imprint, Amphibious, Sea Camouflage, Attribute 20 Lock. Multiattack: The dragon makes one Bite attack and two Claw attacks.",
+   "immunities": [
+    "thunder"
+   ],
+   "unsupported": [
+    "Boyut: 3×3 = Huge (7 altıgen); çok altıgen yalnız multiHex açıkken",
+    "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
+    "Trait: Sea Camouflage (suda gizlenme avantajı)",
+    "Trait: Attribute 20 Lock (Taşıyıcı'nın nitelik pasifi)",
+    "Thunder Breath: 30 ft itilir, Prone olur ve konsantrasyonu bozulur — yalnız veriyle bağlanan durumlar uygulanır",
+    "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Claw/Tail, Body Sweep/Wing Buffet, Elemental Pulse, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
+   ],
+   "creatureType": "dragon",
+   "kaynak": "katalog-f2",
+   "riders": {
+    "Bite": {
+     "extra": [
+      {
+       "dice": "6d6",
+       "type": "thunder"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Thunder Breath": {
+     "prone": {},
+     "status": "kısmen",
+     "unsupported": "itme ve konsantrasyon kaybı (109: katalog-gucler ekler)"
+    }
+   }
+  },
+  "omeglet": {
+   "id": "omeglet",
+   "name": "Omeglet",
+   "size": "M",
+   "ac": 16,
+   "hp": 135,
+   "speed": 40,
+   "avatar": "boss/omeglet.webp",
+   "abilities": {
+    "str": 19,
+    "dex": 12,
+    "con": 21,
+    "int": 12,
+    "wis": 12,
+    "cha": 16
+   },
+   "saves": {
+    "dex": 4,
+    "wis": 4
+   },
+   "skills": {
+    "perception": 7,
+    "stealth": 4
+   },
+   "darkvision": 120,
+   "cr": "6",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 6,
+     "damage": "9 (1d10 + 4) Piercing damage plus 3 (1d6) Necrotic damage.",
+     "damageDice": "1d10+4",
+     "damageType": "piercing",
+     "rider": "+ 1d6 necrotic",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    },
+    {
+     "name": "Claw",
+     "bonus": 6,
+     "damage": "8 (1d8 + 4) Slashing damage.",
+     "damageDice": "1d8+4",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 2
+    },
+    {
+     "name": "Necrotic Breath",
+     "bonus": 0,
+     "damage": "Constitution Saving Throw: DC 15, each creature in a 30-foot Cone. Failure: 31 (7d8) Necrotic damage, and the target can't regain Hit Points for 1 round. Success: Half damage.",
+     "save": {
+      "ability": "con",
+      "dc": 15,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      30,
+      30
+     ],
+     "damageDice": "7d8",
+     "damageType": "necrotic",
+     "rider": "the target can't regain Hit Points for 1 round",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "cone",
+      "sizeFt": 30,
+      "origin": "self",
+      "targets": "all"
+     }
+    }
+   ],
+   "traits": "Carrier's Imprint. Multiattack: The dragon makes one Bite attack and two Claw attacks.",
+   "immunities": [
+    "necrotic"
+   ],
+   "unsupported": [
+    "Boyut: 1×1 = Medium; çok altıgen yalnız multiHex açıkken",
+    "Hız: Climb 30 ft (motorda yok)",
+    "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
+    "Necrotic Breath: 1 tur iyileşemez — yalnız veriyle bağlanan durumlar uygulanır",
+    "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Claw, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
+   ],
+   "creatureType": "dragon",
+   "kaynak": "katalog-f2",
+   "riders": {
+    "Bite": {
+     "extra": [
+      {
+       "dice": "1d6",
+       "type": "necrotic"
+      }
+     ],
+     "status": "uygulandı"
+    }
+   }
+  },
+  "omegyr": {
+   "id": "omegyr",
+   "name": "Omegyr",
+   "size": "L",
+   "ac": 19,
+   "hp": 311,
+   "speed": 40,
+   "avatar": "boss/omegyr.webp",
+   "abilities": {
+    "str": 23,
+    "dex": 12,
+    "con": 25,
+    "int": 14,
+    "wis": 13,
+    "cha": 19
+   },
+   "saves": {
+    "dex": 7,
+    "wis": 7
+   },
+   "skills": {
+    "perception": 13,
+    "stealth": 7
+   },
+   "darkvision": 120,
+   "cr": "17",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 10,
+     "damage": "22 (3d10 + 6) Piercing damage plus 10 (3d6) Necrotic damage.",
+     "damageDice": "3d10+6",
+     "damageType": "piercing",
+     "rider": "+ 3d6 necrotic",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 1
+    },
+    {
+     "name": "Claw",
+     "bonus": 10,
+     "damage": "28 (5d8 + 6) Slashing damage.",
+     "damageDice": "5d8+6",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 2
+    },
+    {
+     "name": "Necrotic Breath",
+     "bonus": 0,
+     "damage": "Constitution Saving Throw: DC 20, each creature in a 60-foot Cone. Failure: 67 (15d8) Necrotic damage, and the target can't regain Hit Points for 1 round. Success: Half damage.",
+     "save": {
+      "ability": "con",
+      "dc": 20,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      60,
+      60
+     ],
+     "damageDice": "15d8",
+     "damageType": "necrotic",
+     "rider": "the target can't regain Hit Points for 1 round",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "cone",
+      "sizeFt": 60,
+      "origin": "self",
+      "targets": "all"
+     }
+    }
+   ],
+   "traits": "Carrier's Imprint, Mount Bond. Multiattack: The dragon makes one Bite attack and two Claw attacks.",
+   "immunities": [
+    "necrotic"
+   ],
+   "unsupported": [
+    "Boyut: 2×2 = Large (3 altıgen); çok altıgen yalnız multiHex açıkken",
+    "Hız: Climb 40 ft (motorda yok)",
+    "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
+    "Trait: Mount Bond (binek bağı ve binicinin kazanımları)",
+    "Necrotic Breath: 1 tur iyileşemez — yalnız veriyle bağlanan durumlar uygulanır",
+    "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Claw, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
+   ],
+   "creatureType": "dragon",
+   "kaynak": "katalog-f2",
+   "riders": {
+    "Bite": {
+     "extra": [
+      {
+       "dice": "3d6",
+       "type": "necrotic"
+      }
+     ],
+     "status": "uygulandı"
+    }
+   }
+  },
+  "omegadrake": {
+   "id": "omegadrake",
+   "name": "Omegadrake",
+   "size": "H",
+   "ac": 23,
+   "hp": 515,
+   "speed": 50,
+   "avatar": "boss/omegadrake.webp",
+   "abilities": {
+    "str": 27,
+    "dex": 14,
+    "con": 29,
+    "int": 16,
+    "wis": 15,
+    "cha": 23
+   },
+   "saves": {
+    "dex": 10,
+    "wis": 10
+   },
+   "skills": {
+    "perception": 18,
+    "stealth": 10
+   },
+   "darkvision": 120,
+   "cr": "26",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 12,
+     "damage": "41 (6d10 + 8) Piercing damage plus 17 (5d6) Necrotic damage.",
+     "damageDice": "6d10+8",
+     "damageType": "piercing",
+     "rider": "+ 5d6 necrotic",
+     "ranged": false,
+     "reachFt": 15,
+     "repeat": 1
+    },
+    {
+     "name": "Claw",
+     "bonus": 12,
+     "damage": "44 (8d8 + 8) Slashing damage.",
+     "damageDice": "8d8+8",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 15,
+     "repeat": 2
+    },
+    {
+     "name": "Tail",
+     "bonus": 12,
+     "damage": "41 (6d10 + 8) Bludgeoning damage.",
+     "damageDice": "6d10+8",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 20,
+     "repeat": 0
+    },
+    {
+     "name": "Necrotic Breath",
+     "bonus": 0,
+     "damage": "Constitution Saving Throw: DC 24, each creature in a 90-foot Cone. Failure: 93 (17d10) Necrotic damage, and the target can't regain Hit Points for 1 round, and its Hit Point maximum decreases by the damage taken. Success: Half damage.",
+     "save": {
+      "ability": "con",
+      "dc": 24,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      90,
+      90
+     ],
+     "damageDice": "17d10",
+     "damageType": "necrotic",
+     "rider": "the target can't regain Hit Points for 1 round, and its Hit Point maximum decreases by the damage taken",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "cone",
+      "sizeFt": 90,
+      "origin": "self",
+      "targets": "all"
+     }
+    }
+   ],
+   "traits": "Carrier's Imprint, Attribute 20 Lock. Multiattack: The dragon makes one Bite attack and two Claw attacks.",
+   "immunities": [
+    "necrotic"
+   ],
+   "unsupported": [
+    "Boyut: 3×3 = Huge (7 altıgen); çok altıgen yalnız multiHex açıkken",
+    "Hız: Climb 40 ft (motorda yok)",
+    "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
+    "Trait: Attribute 20 Lock (Taşıyıcı'nın nitelik pasifi)",
+    "Necrotic Breath: 1 tur iyileşemez ve en yüksek canı aldığı hasar kadar düşer — yalnız veriyle bağlanan durumlar uygulanır",
+    "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Claw/Tail, Body Sweep/Wing Buffet, Elemental Pulse, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
+   ],
+   "creatureType": "dragon",
+   "kaynak": "katalog-f2",
+   "riders": {
+    "Bite": {
+     "extra": [
+      {
+       "dice": "5d6",
+       "type": "necrotic"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Necrotic Breath": {
+     "drainMax": {},
+     "status": "kısmen",
+     "unsupported": "iyileşme engeli (109: katalog-gucler ekler)"
+    }
+   }
+  },
+  "deltlet": {
+   "id": "deltlet",
+   "name": "Deltlet",
+   "size": "M",
+   "ac": 17,
+   "hp": 140,
+   "speed": 30,
+   "fly": 60,
+   "avatar": "boss/deltlet.webp",
+   "abilities": {
+    "str": 19,
+    "dex": 12,
+    "con": 17,
+    "int": 16,
+    "wis": 14,
+    "cha": 14
+   },
+   "saves": {
+    "dex": 4,
+    "wis": 5
+   },
+   "skills": {
+    "perception": 8,
+    "stealth": 4
+   },
+   "darkvision": 120,
+   "cr": "6",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 6,
+     "damage": "9 (1d10 + 4) Piercing damage plus 3 (1d6) Psychic damage.",
+     "damageDice": "1d10+4",
+     "damageType": "piercing",
+     "rider": "+ 1d6 psychic",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    },
+    {
+     "name": "Claw",
+     "bonus": 6,
+     "damage": "8 (1d8 + 4) Slashing damage.",
+     "damageDice": "1d8+4",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 2
+    },
+    {
+     "name": "Psychic Breath",
+     "bonus": 0,
+     "damage": "Intelligence Saving Throw: DC 15, each creature in a 30-foot Cone. Failure: 31 (7d8) Psychic damage, and the target subtracts 1d4 from its next rolls. Success: Half damage.",
+     "save": {
+      "ability": "int",
+      "dc": 15,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      30,
+      30
+     ],
+     "damageDice": "7d8",
+     "damageType": "psychic",
+     "rider": "the target subtracts 1d4 from its next rolls",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "cone",
+      "sizeFt": 30,
+      "origin": "self",
+      "targets": "all"
+     }
+    }
+   ],
+   "traits": "Uçma 60 ft. Carrier's Imprint, Wingless Flight. Multiattack: The dragon makes one Bite attack and two Claw attacks.",
+   "immunities": [
+    "psychic"
+   ],
+   "unsupported": [
+    "Boyut: 1×1 = Medium; çok altıgen yalnız multiHex açıkken",
+    "Hız: Hover (motorda yok)",
+    "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
+    "Psychic Breath: sonraki zarlarından 1d4 düşer — yalnız veriyle bağlanan durumlar uygulanır",
+    "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Claw, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
+   ],
+   "creatureType": "dragon",
+   "kaynak": "katalog-f2",
+   "riders": {
+    "Bite": {
+     "extra": [
+      {
+       "dice": "1d6",
+       "type": "psychic"
+      }
+     ],
+     "status": "uygulandı"
+    }
+   }
+  },
+  "deltyr": {
+   "id": "deltyr",
+   "name": "Deltyr",
+   "size": "L",
+   "ac": 20,
+   "hp": 326,
+   "speed": 30,
+   "fly": 80,
+   "avatar": "boss/deltyr.webp",
+   "abilities": {
+    "str": 23,
+    "dex": 12,
+    "con": 21,
+    "int": 18,
+    "wis": 15,
+    "cha": 17
+   },
+   "saves": {
+    "dex": 7,
+    "wis": 8
+   },
+   "skills": {
+    "perception": 14,
+    "stealth": 7
+   },
+   "darkvision": 120,
+   "cr": "18",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 10,
+     "damage": "28 (4d10 + 6) Piercing damage plus 14 (4d6) Psychic damage.",
+     "damageDice": "4d10+6",
+     "damageType": "piercing",
+     "rider": "+ 4d6 psychic",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 1
+    },
+    {
+     "name": "Claw",
+     "bonus": 10,
+     "damage": "28 (5d8 + 6) Slashing damage.",
+     "damageDice": "5d8+6",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 2
+    },
+    {
+     "name": "Psychic Breath",
+     "bonus": 0,
+     "damage": "Intelligence Saving Throw: DC 20, each creature in a 60-foot Cone. Failure: 72 (16d8) Psychic damage, and the target subtracts 1d6 from its next rolls. Success: Half damage.",
+     "save": {
+      "ability": "int",
+      "dc": 20,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      60,
+      60
+     ],
+     "damageDice": "16d8",
+     "damageType": "psychic",
+     "rider": "the target subtracts 1d6 from its next rolls",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "cone",
+      "sizeFt": 60,
+      "origin": "self",
+      "targets": "all"
+     }
+    }
+   ],
+   "traits": "Uçma 80 ft. Carrier's Imprint, Wingless Flight, Mount Bond. Multiattack: The dragon makes one Bite attack and two Claw attacks.",
+   "immunities": [
+    "psychic"
+   ],
+   "unsupported": [
+    "Boyut: 2×2 = Large (3 altıgen); çok altıgen yalnız multiHex açıkken",
+    "Hız: Hover (motorda yok)",
+    "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
+    "Trait: Mount Bond (binek bağı ve binicinin kazanımları)",
+    "Psychic Breath: sonraki zarlarından 1d6 düşer — yalnız veriyle bağlanan durumlar uygulanır",
+    "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Claw, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
+   ],
+   "creatureType": "dragon",
+   "kaynak": "katalog-f2",
+   "riders": {
+    "Bite": {
+     "extra": [
+      {
+       "dice": "4d6",
+       "type": "psychic"
+      }
+     ],
+     "status": "uygulandı"
+    }
+   }
+  },
+  "deltadrake": {
+   "id": "deltadrake",
+   "name": "Deltadrake",
+   "size": "H",
+   "ac": 23,
+   "hp": 545,
+   "speed": 30,
+   "fly": 100,
+   "avatar": "boss/deltadrake.webp",
+   "abilities": {
+    "str": 27,
+    "dex": 14,
+    "con": 25,
+    "int": 20,
+    "wis": 17,
+    "cha": 21
+   },
+   "saves": {
+    "dex": 10,
+    "wis": 11
+   },
+   "skills": {
+    "perception": 19,
+    "stealth": 10
+   },
+   "darkvision": 120,
+   "cr": "27",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 13,
+     "damage": "41 (6d10 + 8) Piercing damage plus 21 (6d6) Psychic damage.",
+     "damageDice": "6d10+8",
+     "damageType": "piercing",
+     "rider": "+ 6d6 psychic",
+     "ranged": false,
+     "reachFt": 15,
+     "repeat": 1
+    },
+    {
+     "name": "Claw",
+     "bonus": 13,
+     "damage": "48 (9d8 + 8) Slashing damage.",
+     "damageDice": "9d8+8",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 15,
+     "repeat": 2
+    },
+    {
+     "name": "Tail",
+     "bonus": 13,
+     "damage": "41 (6d10 + 8) Bludgeoning damage.",
+     "damageDice": "6d10+8",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 20,
+     "repeat": 0
+    },
+    {
+     "name": "Psychic Breath",
+     "bonus": 0,
+     "damage": "Intelligence Saving Throw: DC 24, each creature in a 90-foot Cone. Failure: 99 (18d10) Psychic damage, and the target has the Stunned condition for 1 round and loses all its Resistances for 1 round. Success: Half damage.",
+     "save": {
+      "ability": "int",
+      "dc": 24,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      90,
+      90
+     ],
+     "damageDice": "18d10",
+     "damageType": "psychic",
+     "rider": "the target has the Stunned condition for 1 round and loses all its Resistances for 1 round",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "cone",
+      "sizeFt": 90,
+      "origin": "self",
+      "targets": "all"
+     }
+    }
+   ],
+   "traits": "Uçma 100 ft. Carrier's Imprint, Wingless Flight, Attribute 20 Lock. Multiattack: The dragon makes one Bite attack and two Claw attacks.",
+   "immunities": [
+    "psychic"
+   ],
+   "unsupported": [
+    "Boyut: 3×3 = Huge (7 altıgen); çok altıgen yalnız multiHex açıkken",
+    "Hız: Hover (motorda yok)",
+    "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
+    "Trait: Attribute 20 Lock (Taşıyıcı'nın nitelik pasifi)",
+    "Psychic Breath: 1 tur Stunned olur ve bütün dirençlerini 1 tur kaybeder — yalnız veriyle bağlanan durumlar uygulanır",
+    "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Claw/Tail, Body Sweep/Wing Buffet, Elemental Pulse, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
+   ],
+   "creatureType": "dragon",
+   "kaynak": "katalog-f2",
+   "riders": {
+    "Bite": {
+     "extra": [
+      {
+       "dice": "6d6",
+       "type": "psychic"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Psychic Breath": {
+     "conditions": [
+      {
+       "condition": "Stunned",
+       "owner": "target",
+       "end": "turnEnd",
+       "rounds": 1
+      }
+     ],
+     "status": "kısmen",
+     "unsupported": "direnç kaybı (109: katalog-gucler ekler)"
+    }
+   }
+  },
+  "sigmlet": {
+   "id": "sigmlet",
+   "name": "Sigmlet",
+   "size": "M",
+   "ac": 16,
+   "hp": 120,
+   "speed": 30,
+   "fly": 60,
+   "avatar": "boss/sigmlet.webp",
+   "abilities": {
+    "str": 19,
+    "dex": 14,
+    "con": 17,
+    "int": 12,
+    "wis": 12,
+    "cha": 18
+   },
+   "saves": {
+    "dex": 5,
+    "wis": 4
+   },
+   "skills": {
+    "perception": 7,
+    "stealth": 5
+   },
+   "darkvision": 120,
+   "cr": "5",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 6,
+     "damage": "9 (1d10 + 4) Piercing damage plus 3 (1d6) Radiant damage.",
+     "damageDice": "1d10+4",
+     "damageType": "piercing",
+     "rider": "+ 1d6 radiant",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    },
+    {
+     "name": "Claw",
+     "bonus": 6,
+     "damage": "8 (1d8 + 4) Slashing damage.",
+     "damageDice": "1d8+4",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 2
+    },
+    {
+     "name": "Radiant Breath",
+     "bonus": 0,
+     "damage": "Constitution Saving Throw: DC 15, each creature in a 30-foot Cone. Failure: 27 (6d8) Radiant damage, and the target has the Blinded condition for 1 round. Success: Half damage.",
+     "save": {
+      "ability": "con",
+      "dc": 15,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      30,
+      30
+     ],
+     "damageDice": "6d8",
+     "damageType": "radiant",
+     "rider": "the target has the Blinded condition for 1 round",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "cone",
+      "sizeFt": 30,
+      "origin": "self",
+      "targets": "all"
+     }
+    }
+   ],
+   "traits": "Uçma 60 ft. Carrier's Imprint. Multiattack: The dragon makes one Bite attack and two Claw attacks.",
+   "immunities": [
+    "radiant"
+   ],
+   "unsupported": [
+    "Boyut: 1×1 = Medium; çok altıgen yalnız multiHex açıkken",
+    "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
+    "Radiant Breath: 1 tur Blinded olur — yalnız veriyle bağlanan durumlar uygulanır",
+    "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Claw, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
+   ],
+   "creatureType": "dragon",
+   "kaynak": "katalog-f2",
+   "riders": {
+    "Bite": {
+     "extra": [
+      {
+       "dice": "1d6",
+       "type": "radiant"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Radiant Breath": {
+     "conditions": [
+      {
+       "condition": "Blinded",
+       "owner": "target",
+       "end": "turnEnd",
+       "rounds": 1
+      }
+     ],
+     "status": "uygulandı"
+    }
+   }
+  },
+  "sigmyr": {
+   "id": "sigmyr",
+   "name": "Sigmyr",
+   "size": "L",
+   "ac": 19,
+   "hp": 296,
+   "speed": 40,
+   "fly": 80,
+   "avatar": "boss/sigmyr.webp",
+   "abilities": {
+    "str": 23,
+    "dex": 14,
+    "con": 21,
+    "int": 14,
+    "wis": 13,
+    "cha": 21
+   },
+   "saves": {
+    "dex": 7,
+    "wis": 6
+   },
+   "skills": {
+    "perception": 11,
+    "stealth": 7
+   },
+   "darkvision": 120,
+   "cr": "16",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 9,
+     "damage": "22 (3d10 + 6) Piercing damage plus 10 (3d6) Radiant damage.",
+     "damageDice": "3d10+6",
+     "damageType": "piercing",
+     "rider": "+ 3d6 radiant",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 1
+    },
+    {
+     "name": "Claw",
+     "bonus": 9,
+     "damage": "28 (5d8 + 6) Slashing damage.",
+     "damageDice": "5d8+6",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 2
+    },
+    {
+     "name": "Radiant Breath",
+     "bonus": 0,
+     "damage": "Constitution Saving Throw: DC 19, each creature in a 60-foot Cone. Failure: 63 (14d8) Radiant damage, and the target has the Blinded condition for 1 round. Success: Half damage.",
+     "save": {
+      "ability": "con",
+      "dc": 19,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      60,
+      60
+     ],
+     "damageDice": "14d8",
+     "damageType": "radiant",
+     "rider": "the target has the Blinded condition for 1 round",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "cone",
+      "sizeFt": 60,
+      "origin": "self",
+      "targets": "all"
+     }
+    }
+   ],
+   "traits": "Uçma 80 ft. Carrier's Imprint, Mount Bond. Multiattack: The dragon makes one Bite attack and two Claw attacks.",
+   "immunities": [
+    "radiant"
+   ],
+   "unsupported": [
+    "Boyut: 2×2 = Large (3 altıgen); çok altıgen yalnız multiHex açıkken",
+    "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
+    "Trait: Mount Bond (binek bağı ve binicinin kazanımları)",
+    "Radiant Breath: 1 tur Blinded olur — yalnız veriyle bağlanan durumlar uygulanır",
+    "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Claw, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
+   ],
+   "creatureType": "dragon",
+   "kaynak": "katalog-f2",
+   "riders": {
+    "Bite": {
+     "extra": [
+      {
+       "dice": "3d6",
+       "type": "radiant"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Radiant Breath": {
+     "conditions": [
+      {
+       "condition": "Blinded",
+       "owner": "target",
+       "end": "turnEnd",
+       "rounds": 1
+      }
+     ],
+     "status": "uygulandı"
+    }
+   }
+  },
+  "sigmadrake": {
+   "id": "sigmadrake",
+   "name": "Sigmadrake",
+   "size": "H",
+   "ac": 22,
+   "hp": 480,
+   "speed": 40,
+   "fly": 80,
+   "avatar": "boss/sigmadrake.webp",
+   "abilities": {
+    "str": 27,
+    "dex": 16,
+    "con": 25,
+    "int": 16,
+    "wis": 15,
+    "cha": 25
+   },
+   "saves": {
+    "dex": 11,
+    "wis": 10
+   },
+   "skills": {
+    "perception": 18,
+    "stealth": 11
+   },
+   "darkvision": 120,
+   "cr": "25",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 12,
+     "damage": "35 (5d10 + 8) Piercing damage plus 17 (5d6) Radiant damage.",
+     "damageDice": "5d10+8",
+     "damageType": "piercing",
+     "rider": "+ 5d6 radiant",
+     "ranged": false,
+     "reachFt": 15,
+     "repeat": 1
+    },
+    {
+     "name": "Claw",
+     "bonus": 12,
+     "damage": "39 (7d8 + 8) Slashing damage.",
+     "damageDice": "7d8+8",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 15,
+     "repeat": 2
+    },
+    {
+     "name": "Tail",
+     "bonus": 12,
+     "damage": "35 (5d10 + 8) Bludgeoning damage.",
+     "damageDice": "5d10+8",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 20,
+     "repeat": 0
+    },
+    {
+     "name": "Radiant Breath",
+     "bonus": 0,
+     "damage": "Constitution Saving Throw: DC 23, each creature in a 90-foot Cone. Failure: 88 (16d10) Radiant damage, and the target has the Blinded condition for 1 round. Success: Half damage.",
+     "save": {
+      "ability": "con",
+      "dc": 23,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      90,
+      90
+     ],
+     "damageDice": "16d10",
+     "damageType": "radiant",
+     "rider": "the target has the Blinded condition for 1 round",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "cone",
+      "sizeFt": 90,
+      "origin": "self",
+      "targets": "all"
+     }
+    }
+   ],
+   "traits": "Uçma 80 ft. Carrier's Imprint, Attribute 20 Lock. Multiattack: The dragon makes one Bite attack and two Claw attacks.",
+   "immunities": [
+    "radiant"
+   ],
+   "unsupported": [
+    "Boyut: 3×3 = Huge (7 altıgen); çok altıgen yalnız multiHex açıkken",
+    "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
+    "Trait: Attribute 20 Lock (Taşıyıcı'nın nitelik pasifi)",
+    "Radiant Breath: 1 tur Blinded olur — yalnız veriyle bağlanan durumlar uygulanır",
+    "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Claw/Tail, Body Sweep/Wing Buffet, Elemental Pulse, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
+   ],
+   "creatureType": "dragon",
+   "kaynak": "katalog-f2",
+   "riders": {
+    "Bite": {
+     "extra": [
+      {
+       "dice": "5d6",
+       "type": "radiant"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Radiant Breath": {
+     "conditions": [
+      {
+       "condition": "Blinded",
+       "owner": "target",
+       "end": "turnEnd",
+       "rounds": 1
+      }
+     ],
+     "status": "uygulandı"
+    }
+   }
+  },
+  "gamlet": {
+   "id": "gamlet",
+   "name": "Gamlet",
+   "size": "M",
+   "ac": 18,
+   "hp": 175,
+   "speed": 30,
+   "fly": 60,
+   "avatar": "boss/gamlet.webp",
+   "abilities": {
+    "str": 19,
+    "dex": 12,
+    "con": 17,
+    "int": 14,
+    "wis": 16,
+    "cha": 14
+   },
+   "saves": {
+    "dex": 4,
+    "wis": 6
+   },
+   "skills": {
+    "perception": 9,
+    "stealth": 4
+   },
+   "darkvision": 120,
+   "cr": "8",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 7,
+     "damage": "9 (1d10 + 4) Piercing damage plus 3 (1d6) Force damage.",
+     "damageDice": "1d10+4",
+     "damageType": "piercing",
+     "rider": "+ 1d6 force",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    },
+    {
+     "name": "Claw",
+     "bonus": 7,
+     "damage": "8 (1d8 + 4) Slashing damage.",
+     "damageDice": "1d8+4",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 2
+    },
+    {
+     "name": "Force Breath",
+     "bonus": 0,
+     "damage": "Strength Saving Throw: DC 16, each creature in a 30-foot Cone. Failure: 36 (8d8) Force damage, and the target is pulled 10 feet. Success: Half damage.",
+     "save": {
+      "ability": "str",
+      "dc": 16,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      30,
+      30
+     ],
+     "damageDice": "8d8",
+     "damageType": "force",
+     "rider": "the target is pulled 10 feet",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "cone",
+      "sizeFt": 30,
+      "origin": "self",
+      "targets": "all"
+     }
+    }
+   ],
+   "traits": "Uçma 60 ft. Carrier's Imprint. Multiattack: The dragon makes one Bite attack and two Claw attacks.",
+   "immunities": [
+    "force"
+   ],
+   "unsupported": [
+    "Boyut: 1×1 = Medium; çok altıgen yalnız multiHex açıkken",
+    "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
+    "Force Breath: 10 ft çekilir — yalnız veriyle bağlanan durumlar uygulanır",
+    "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Claw, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
+   ],
+   "creatureType": "dragon",
+   "kaynak": "katalog-f2",
+   "riders": {
+    "Bite": {
+     "extra": [
+      {
+       "dice": "1d6",
+       "type": "force"
+      }
+     ],
+     "status": "uygulandı"
+    }
+   }
+  },
+  "gammyr": {
+   "id": "gammyr",
+   "name": "Gammyr",
+   "size": "L",
+   "ac": 21,
+   "hp": 356,
+   "speed": 40,
+   "fly": 80,
+   "avatar": "boss/gammyr.webp",
+   "abilities": {
+    "str": 23,
+    "dex": 12,
+    "con": 21,
+    "int": 16,
+    "wis": 17,
+    "cha": 17
+   },
+   "saves": {
+    "dex": 7,
+    "wis": 9
+   },
+   "skills": {
+    "perception": 15,
+    "stealth": 7
+   },
+   "darkvision": 120,
+   "cr": "20",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 10,
+     "damage": "28 (4d10 + 6) Piercing damage plus 14 (4d6) Force damage.",
+     "damageDice": "4d10+6",
+     "damageType": "piercing",
+     "rider": "+ 4d6 force",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 1
+    },
+    {
+     "name": "Claw",
+     "bonus": 10,
+     "damage": "33 (6d8 + 6) Slashing damage.",
+     "damageDice": "6d8+6",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 2
+    },
+    {
+     "name": "Force Breath",
+     "bonus": 0,
+     "damage": "Strength Saving Throw: DC 22, each creature in a 60-foot Cone. Failure: 76 (17d8) Force damage, and the target is pulled 15 feet and its Speed becomes 0. Success: Half damage.",
+     "save": {
+      "ability": "str",
+      "dc": 22,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      60,
+      60
+     ],
+     "damageDice": "17d8",
+     "damageType": "force",
+     "rider": "the target is pulled 15 feet and its Speed becomes 0",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "cone",
+      "sizeFt": 60,
+      "origin": "self",
+      "targets": "all"
+     }
+    }
+   ],
+   "traits": "Uçma 80 ft. Carrier's Imprint, Mount Bond. Multiattack: The dragon makes one Bite attack and two Claw attacks.",
+   "immunities": [
+    "force"
+   ],
+   "unsupported": [
+    "Boyut: 2×2 = Large (3 altıgen); çok altıgen yalnız multiHex açıkken",
+    "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
+    "Trait: Mount Bond (binek bağı ve binicinin kazanımları)",
+    "Force Breath: 15 ft çekilir ve hızı 0 olur — yalnız veriyle bağlanan durumlar uygulanır",
+    "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Claw, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
+   ],
+   "creatureType": "dragon",
+   "kaynak": "katalog-f2",
+   "riders": {
+    "Bite": {
+     "extra": [
+      {
+       "dice": "4d6",
+       "type": "force"
+      }
+     ],
+     "status": "uygulandı"
+    }
+   }
+  },
+  "gammadrake": {
+   "id": "gammadrake",
+   "name": "Gammadrake",
+   "size": "H",
+   "ac": 25,
+   "hp": 650,
+   "speed": 40,
+   "fly": 80,
+   "avatar": "boss/gammadrake.webp",
+   "abilities": {
+    "str": 27,
+    "dex": 14,
+    "con": 25,
+    "int": 18,
+    "wis": 19,
+    "cha": 21
+   },
+   "saves": {
+    "dex": 11,
+    "wis": 13
+   },
+   "skills": {
+    "perception": 22,
+    "stealth": 11
+   },
+   "darkvision": 120,
+   "cr": "30",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 14,
+     "damage": "52 (8d10 + 8) Piercing damage plus 24 (7d6) Force damage.",
+     "damageDice": "8d10+8",
+     "damageType": "piercing",
+     "rider": "+ 7d6 force",
+     "ranged": false,
+     "reachFt": 15,
+     "repeat": 1
+    },
+    {
+     "name": "Claw",
+     "bonus": 14,
+     "damage": "57 (11d8 + 8) Slashing damage.",
+     "damageDice": "11d8+8",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 15,
+     "repeat": 2
+    },
+    {
+     "name": "Tail",
+     "bonus": 14,
+     "damage": "52 (8d10 + 8) Bludgeoning damage.",
+     "damageDice": "8d10+8",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 20,
+     "repeat": 0
+    },
+    {
+     "name": "Force Breath",
+     "bonus": 0,
+     "damage": "Strength Saving Throw: DC 26, each creature in a 90-foot Cone. Failure: 110 (20d10) Force damage, and the target is pulled 30 feet, stops flying, and its Speed becomes 0. Success: Half damage.",
+     "save": {
+      "ability": "str",
+      "dc": 26,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      90,
+      90
+     ],
+     "damageDice": "20d10",
+     "damageType": "force",
+     "rider": "the target is pulled 30 feet, stops flying, and its Speed becomes 0",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "cone",
+      "sizeFt": 90,
+      "origin": "self",
+      "targets": "all"
+     }
+    }
+   ],
+   "traits": "Uçma 80 ft. Carrier's Imprint, Attribute 20 Lock. Multiattack: The dragon makes one Bite attack and two Claw attacks.",
+   "immunities": [
+    "force"
+   ],
+   "unsupported": [
+    "Boyut: 3×3 = Huge (7 altıgen); çok altıgen yalnız multiHex açıkken",
+    "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
+    "Trait: Attribute 20 Lock (Taşıyıcı'nın nitelik pasifi)",
+    "Force Breath: 30 ft çekilir, uçuşu biter ve hızı 0 olur — yalnız veriyle bağlanan durumlar uygulanır",
+    "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Claw/Tail, Body Sweep/Wing Buffet, Elemental Pulse, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
+   ],
+   "creatureType": "dragon",
+   "kaynak": "katalog-f2",
+   "riders": {
+    "Bite": {
+     "extra": [
+      {
+       "dice": "7d6",
+       "type": "force"
+      }
+     ],
+     "status": "uygulandı"
+    }
+   }
+  },
+  "ocean-nightmare": {
+   "id": "ocean-nightmare",
+   "name": "Ocean-Nightmare",
+   "size": "G",
+   "ac": 24,
+   "hp": 700,
+   "speed": 30,
+   "swim": 100,
+   "avatar": "boss/ocean-nightmare.webp",
+   "abilities": {
+    "str": 32,
+    "dex": 12,
+    "con": 28,
+    "int": 24,
+    "wis": 24,
+    "cha": 26
+   },
+   "saves": {
+    "str": 20,
+    "con": 18,
+    "int": 16,
+    "wis": 16
+   },
+   "skills": {
+    "perception": 16
+   },
+   "cr": "30",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Tentacle",
+     "bonus": 20,
+     "damage": "29 (4d8 + 11) Bludgeoning damage plus 9 (2d8) Cold damage.",
+     "damageDice": "4d8+11",
+     "damageType": "bludgeoning",
+     "rider": "+ 2d8 cold. The target has the Grappled condition (escape DC 24) and the Restrained condition (up to 8 targets)",
+     "ranged": false,
+     "reachFt": 30,
+     "repeat": 3
+    },
+    {
+     "name": "Fling",
+     "bonus": 0,
+     "damage": "Dexterity Saving Throw: DC 25, the Huge or smaller creature it is grappling, thrown up to 60 feet. Failure: 27 (5d10) Bludgeoning damage, and the target has the Prone condition. Success: Half damage.",
+     "save": {
+      "ability": "dex",
+      "dc": 25,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      60,
+      60
+     ],
+     "damageDice": "5d10",
+     "damageType": "bludgeoning",
+     "rider": "the target has the Prone condition",
+     "repeat": 0
+    },
+    {
+     "name": "Storm Lightning",
+     "bonus": 0,
+     "damage": "Dexterity Saving Throw: DC 25, up to three creatures within 120 feet. Failure: 44 (8d10) Lightning damage. Success: Half damage.",
+     "save": {
+      "ability": "dex",
+      "dc": 25,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      120,
+      120
+     ],
+     "damageDice": "8d10",
+     "damageType": "lightning",
+     "recharge": 5,
+     "repeat": 0
+    }
+   ],
+   "traits": "Amphibious, Siege Monster, Freedom of Movement, Legendary Resistance (3/Day, or 4/Day in Lair), Dread Tide, Alpha Resonance, Hull Crusher, Ship Sinks. Multiattack: The Ocean-Nightmare makes three Tentacle attacks; it can replace one with Fling or Storm Lightning.",
+   "resistances": [
+    "thunder",
+    "fire"
+   ],
+   "immunities": [
+    "cold",
+    "lightning"
+   ],
+   "unsupported": [
+    "Faz 1 / 3 (ayrı harita: gemi güvertesi); fazlar ayrı savaş, motor faz geçişi yapmaz",
+    "Boyut: 19 altıgen (Gargantuan); çok altıgen yalnız multiHex açıkken",
+    "Duyu: Truesight 120 ft, Telepati 1 mil",
+    "Direnç: büyülü olmayan fiziksel hasar (motorda canavar büyüsüz direnci yok)",
+    "Durum bağışıklığı: Frightened, Paralyzed, Restrained (yalnız Dungeondex)",
+    "Trait: Siege Monster, Freedom of Movement, Dread Tide (30 ft aura), Alpha Resonance",
+    "Trait: Hull Crusher (gemi gövdesine vuruş), Ship Sinks (700 HP bitince gemi batar, Faz 2)",
+    "Multiattack (kısmi): yerine geçen seçenekler ayrı eylem; Fling yalnız tuttuğu hedef; Storm Lightning tek hedef (en çok 3)",
+    "Tentacle: aynı anda en çok 8 hedef",
+    "Legendary Actions: Tidal Surge itmesi"
+   ],
+   "creatureType": "monstrosity",
+   "kaynak": "katalog-f2",
+   "riders": {
+    "Tentacle": {
+     "extra": [
+      {
+       "dice": "2d8",
+       "type": "cold"
+      }
+     ],
+     "grapple": {
+      "escapeDc": 24,
+      "restrained": true
+     },
+     "status": "uygulandı"
+    },
+    "Fling": {
+     "prone": {},
+     "status": "kısmen",
+     "unsupported": "fırlatma"
+    }
+   }
+  },
+  "ocean-nightmare-open-sea": {
+   "id": "ocean-nightmare-open-sea",
+   "name": "Ocean-Nightmare (Open Sea)",
+   "size": "G",
+   "ac": 24,
+   "hp": 600,
+   "speed": 30,
+   "swim": 100,
+   "avatar": "boss/ocean-nightmare.webp",
+   "abilities": {
+    "str": 32,
+    "dex": 12,
+    "con": 28,
+    "int": 24,
+    "wis": 24,
+    "cha": 26
+   },
+   "saves": {
+    "str": 20,
+    "con": 18,
+    "int": 16,
+    "wis": 16
+   },
+   "skills": {
+    "perception": 16
+   },
+   "cr": "30",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Tentacle",
+     "bonus": 20,
+     "damage": "29 (4d8 + 11) Bludgeoning damage plus 9 (2d8) Cold damage.",
+     "damageDice": "4d8+11",
+     "damageType": "bludgeoning",
+     "rider": "+ 2d8 cold. The target has the Grappled condition (escape DC 24) and the Restrained condition (up to 8 targets)",
+     "ranged": false,
+     "reachFt": 30,
+     "repeat": 3
+    },
+    {
+     "name": "Fling",
+     "bonus": 0,
+     "damage": "Dexterity Saving Throw: DC 25, the Huge or smaller creature it is grappling, thrown up to 60 feet. Failure: 27 (5d10) Bludgeoning damage, and the target has the Prone condition. Success: Half damage.",
+     "save": {
+      "ability": "dex",
+      "dc": 25,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      60,
+      60
+     ],
+     "damageDice": "5d10",
+     "damageType": "bludgeoning",
+     "rider": "the target has the Prone condition",
+     "repeat": 0
+    },
+    {
+     "name": "Storm Lightning",
+     "bonus": 0,
+     "damage": "Dexterity Saving Throw: DC 25, up to three creatures within 120 feet. Failure: 44 (8d10) Lightning damage. Success: Half damage.",
+     "save": {
+      "ability": "dex",
+      "dc": 25,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      120,
+      120
+     ],
+     "damageDice": "8d10",
+     "damageType": "lightning",
+     "recharge": 5,
+     "repeat": 0
+    },
+    {
+     "name": "Abyssal Swallow",
+     "bonus": 0,
+     "damage": "Dexterity Saving Throw: DC 26, one Huge or smaller creature it is grappling. Failure: 33 (4d10+11) Piercing damage, and the target is swallowed (up to 4): it has the Blinded and Restrained conditions, has Total Cover, and takes 6d6 Acid damage at the start of each turn.",
+     "save": {
+      "ability": "dex",
+      "dc": 26,
+      "halfOnSave": false
+     },
+     "ranged": true,
+     "range": [
+      30,
+      30
+     ],
+     "damageDice": "4d10+11",
+     "damageType": "piercing",
+     "rider": "the target is swallowed (up to 4): it has the Blinded and Restrained conditions, has Total Cover, and takes 6d6 Acid damage at the start of each turn",
+     "repeat": 0
+    },
+    {
+     "name": "Ink Cloud",
+     "bonusAction": true,
+     "bonus": 0,
+     "damage": "Constitution Saving Throw: DC 24, each creature in a 30-foot Emanation originating from the attacker. Failure: The target has the Blinded and Poisoned conditions.",
+     "save": {
+      "ability": "con",
+      "dc": 24,
+      "halfOnSave": false
+     },
+     "ranged": true,
+     "range": [
+      30,
+      30
+     ],
+     "rider": "the target has the Blinded and Poisoned conditions",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 30,
+      "origin": "self",
+      "targets": "all"
+     }
+    }
+   ],
+   "traits": "Amphibious, Siege Monster, Freedom of Movement, Legendary Resistance (3/Day, or 4/Day in Lair), Dread Tide, Alpha Resonance, Wounded Dreamer, Dreamer Stirs. Multiattack: The Ocean-Nightmare makes three Tentacle attacks; it can replace one with Fling, Storm Lightning, or Abyssal Swallow.",
+   "resistances": [
+    "thunder",
+    "fire"
+   ],
+   "immunities": [
+    "cold",
+    "lightning"
+   ],
+   "unsupported": [
+    "Faz 2 / 3 (ayrı harita: açık deniz / enkaz); fazlar ayrı savaş, motor faz geçişi yapmaz",
+    "Boyut: 19 altıgen (Gargantuan); çok altıgen yalnız multiHex açıkken",
+    "Duyu: Truesight 120 ft, Telepati 1 mil",
+    "Direnç: büyülü olmayan fiziksel hasar (motorda canavar büyüsüz direnci yok)",
+    "Durum bağışıklığı: Frightened, Paralyzed, Restrained (yalnız Dungeondex)",
+    "Trait: Siege Monster, Freedom of Movement, Dread Tide (30 ft aura), Alpha Resonance",
+    "Trait: Wounded Dreamer, Dreamer Stirs (0 HP'de ölmez; Faz 3 Titan of Nightmare)",
+    "Abyssal Swallow: yutma ve kusma yok; Ink Cloud kalıcı bulut değil (tek seferlik kurtarma)",
+    "Multiattack (kısmi): yerine geçen seçenekler ayrı eylem; Fling yalnız tuttuğu hedef; Storm Lightning tek hedef (en çok 3)",
+    "Tentacle: aynı anda en çok 8 hedef",
+    "Legendary Actions: Tidal Surge itmesi"
+   ],
+   "creatureType": "monstrosity",
+   "kaynak": "katalog-f2",
+   "riders": {
+    "Tentacle": {
+     "extra": [
+      {
+       "dice": "2d8",
+       "type": "cold"
+      }
+     ],
+     "grapple": {
+      "escapeDc": 24,
+      "restrained": true
+     },
+     "status": "uygulandı"
+    },
+    "Fling": {
+     "prone": {},
+     "status": "kısmen",
+     "unsupported": "fırlatma"
+    },
+    "Ink Cloud": {
+     "conditions": [
+      {
+       "condition": "Blinded",
+       "owner": "target",
+       "end": "turnEnd",
+       "rounds": 1
+      },
+      {
+       "condition": "Poisoned",
+       "owner": "target",
+       "end": "turnEnd",
+       "rounds": 1
+      }
+     ],
+     "status": "kısmen",
+     "unsupported": "kalıcı bulut"
+    }
+   }
+  }
+ },
+ "efsanevi": {
+  "cimbombom": {
+   "uses": 3,
+   "srd": "KATALOG-1 F (özgün; harita/belgeler/KATALOG-F-TASARIM.md §5)",
+   "actions": [
+    {
+     "id": "ember-halo",
+     "tr": "Kor Halesi",
+     "en": "Ember Halo",
+     "kind": "save",
+     "save": "dex",
+     "dc": 21,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 10,
+      "origin": "self"
+     },
+     "damage": "4d8",
+     "damageType": "fire",
+     "half": true,
+     "oncePerTurn": true
+    },
+    {
+     "id": "flame-spit",
+     "tr": "Alev Tükürüğü",
+     "en": "Flame Spit",
+     "kind": "rays",
+     "count": 1,
+     "dice": "6d10",
+     "damageType": "fire",
+     "bonus": 12,
+     "rangeFt": 120,
+     "oncePerTurn": true
+    },
+    {
+     "id": "tail-sweep",
+     "tr": "Kuyruk Süpürmesi",
+     "en": "Tail Sweep",
+     "kind": "save",
+     "save": "dex",
+     "dc": 21,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 10,
+      "origin": "self"
+     },
+     "damage": "2d8+10",
+     "damageType": "bludgeoning",
+     "half": true,
+     "oncePerTurn": true,
+     "conditions": [
+      "Prone"
+     ]
+    }
+   ]
+  },
+  "kongark": {
+   "uses": 3,
+   "srd": "KATALOG-1 F (özgün; harita/belgeler/KATALOG-F-TASARIM.md §5)",
+   "actions": [
+    {
+     "id": "gravity-ring",
+     "tr": "Yerçekimi Halkası",
+     "en": "Gravity Ring",
+     "kind": "save",
+     "save": "str",
+     "dc": 21,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 10,
+      "origin": "self"
+     },
+     "damage": "4d8",
+     "damageType": "force",
+     "half": true,
+     "oncePerTurn": true,
+     "conditions": [
+      "Prone"
+     ]
+    },
+    {
+     "id": "void-stone",
+     "tr": "Boşluk Taşı",
+     "en": "Void Stone",
+     "kind": "rays",
+     "count": 1,
+     "dice": "6d10",
+     "damageType": "force",
+     "bonus": 12,
+     "rangeFt": 120,
+     "oncePerTurn": true
+    },
+    {
+     "id": "back-sweep",
+     "tr": "Arka Kol Savuruşu",
+     "en": "Backhand Sweep",
+     "kind": "save",
+     "save": "dex",
+     "dc": 21,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 10,
+      "origin": "self"
+     },
+     "damage": "1d8+10",
+     "damageType": "bludgeoning",
+     "half": true,
+     "oncePerTurn": true,
+     "push": 15
+    }
+   ]
+  },
+  "cerbones": {
+   "uses": 3,
+   "srd": "KATALOG-1 F (özgün; harita/belgeler/KATALOG-F-TASARIM.md §5)",
+   "actions": [
+    {
+     "id": "ash-halo",
+     "tr": "Kül Halesi",
+     "en": "Ash Halo",
+     "kind": "save",
+     "save": "con",
+     "dc": 21,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 10,
+      "origin": "self"
+     },
+     "damage": "3d8",
+     "damageType": "necrotic",
+     "half": true,
+     "oncePerTurn": true
+    },
+    {
+     "id": "black-spark",
+     "tr": "Kara Kıvılcım",
+     "en": "Black Spark",
+     "kind": "rays",
+     "count": 1,
+     "dice": "5d10",
+     "damageType": "necrotic",
+     "bonus": 12,
+     "rangeFt": 120,
+     "oncePerTurn": true
+    },
+    {
+     "id": "tail-sweep",
+     "tr": "Kuyruk Süpürmesi",
+     "en": "Tail Sweep",
+     "kind": "save",
+     "save": "dex",
+     "dc": 21,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 10,
+      "origin": "self"
+     },
+     "damage": "1d8+10",
+     "damageType": "bludgeoning",
+     "half": true,
+     "oncePerTurn": true,
+     "conditions": [
+      "Prone"
+     ]
+    }
+   ]
+  },
+  "mirage": {
+   "uses": 3,
+   "srd": "KATALOG-1 F (özgün; harita/belgeler/KATALOG-F-TASARIM.md §5)",
+   "actions": [
+    {
+     "id": "mirror-scream",
+     "tr": "Ayna Çığlığı",
+     "en": "Mirror Scream",
+     "kind": "save",
+     "save": "int",
+     "dc": 21,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 10,
+      "origin": "self"
+     },
+     "damage": "3d8",
+     "damageType": "psychic",
+     "half": true,
+     "oncePerTurn": true,
+     "conditions": [
+      "Stunned"
+     ]
+    },
+    {
+     "id": "mind-needle",
+     "tr": "Zihin İğnesi",
+     "en": "Mind Needle",
+     "kind": "rays",
+     "count": 1,
+     "dice": "5d10",
+     "damageType": "psychic",
+     "bonus": 12,
+     "rangeFt": 120,
+     "oncePerTurn": true
+    },
+    {
+     "id": "reflection-sweep",
+     "tr": "Yansıma Süpürmesi",
+     "en": "Reflection Sweep",
+     "kind": "save",
+     "save": "dex",
+     "dc": 21,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 10,
+      "origin": "self"
+     },
+     "damage": "1d8+10",
+     "damageType": "slashing",
+     "half": true,
+     "oncePerTurn": true,
+     "push": 10
+    }
+   ]
+  },
+  "gongar": {
+   "uses": 3,
+   "srd": "KATALOG-1 F (özgün; harita/belgeler/KATALOG-F-TASARIM.md §5)",
+   "actions": [
+    {
+     "id": "bell-tremor",
+     "tr": "Çan Titreşimi",
+     "en": "Bell Tremor",
+     "kind": "save",
+     "save": "con",
+     "dc": 20,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 10,
+      "origin": "self"
+     },
+     "damage": "3d8",
+     "damageType": "thunder",
+     "half": true,
+     "oncePerTurn": true,
+     "conditions": [
+      "Deafened"
+     ]
+    },
+    {
+     "id": "echo-shot",
+     "tr": "Yankı Mermisi",
+     "en": "Echo Shot",
+     "kind": "rays",
+     "count": 1,
+     "dice": "5d10",
+     "damageType": "thunder",
+     "bonus": 11,
+     "rangeFt": 120,
+     "oncePerTurn": true
+    },
+    {
+     "id": "shell-spin",
+     "tr": "Kabuk Dönüşü",
+     "en": "Shell Spin",
+     "kind": "save",
+     "save": "dex",
+     "dc": 20,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 10,
+      "origin": "self"
+     },
+     "damage": "1d8+9",
+     "damageType": "bludgeoning",
+     "half": true,
+     "oncePerTurn": true,
+     "conditions": [
+      "Prone"
+     ]
+    }
+   ]
+  },
+  "lightaur": {
+   "uses": 3,
+   "srd": "KATALOG-1 F (özgün; harita/belgeler/KATALOG-F-TASARIM.md §5)",
+   "actions": [
+    {
+     "id": "halo-flare",
+     "tr": "Hale Parıltısı",
+     "en": "Halo Flare",
+     "kind": "save",
+     "save": "con",
+     "dc": 20,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 10,
+      "origin": "self"
+     },
+     "damage": "3d8",
+     "damageType": "radiant",
+     "half": true,
+     "oncePerTurn": true,
+     "conditions": [
+      "Blinded"
+     ]
+    },
+    {
+     "id": "ray-spear",
+     "tr": "Işın Mızrağı",
+     "en": "Ray Spear",
+     "kind": "rays",
+     "count": 1,
+     "dice": "5d10",
+     "damageType": "radiant",
+     "bonus": 11,
+     "rangeFt": 120,
+     "oncePerTurn": true
+    },
+    {
+     "id": "rear-hoof",
+     "tr": "Arka Toynak",
+     "en": "Rear Hoof",
+     "kind": "save",
+     "save": "dex",
+     "dc": 20,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 10,
+      "origin": "self"
+     },
+     "damage": "1d8+9",
+     "damageType": "bludgeoning",
+     "half": true,
+     "oncePerTurn": true,
+     "push": 10
+    }
+   ]
+  },
+  "hydraxe": {
+   "uses": 3,
+   "srd": "KATALOG-1 F (özgün; harita/belgeler/KATALOG-F-TASARIM.md §5)",
+   "actions": [
+    {
+     "id": "acid-drool",
+     "tr": "Asit Salyası",
+     "en": "Acid Drool",
+     "kind": "save",
+     "save": "dex",
+     "dc": 20,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 10,
+      "origin": "self"
+     },
+     "damage": "3d8",
+     "damageType": "acid",
+     "half": true,
+     "oncePerTurn": true
+    },
+    {
+     "id": "acid-spit",
+     "tr": "Asit Tükürüğü",
+     "en": "Acid Spit",
+     "kind": "rays",
+     "count": 1,
+     "dice": "4d10",
+     "damageType": "acid",
+     "bonus": 11,
+     "rangeFt": 120,
+     "oncePerTurn": true
+    },
+    {
+     "id": "tail-sweep",
+     "tr": "Kuyruk Süpürmesi",
+     "en": "Tail Sweep",
+     "kind": "save",
+     "save": "dex",
+     "dc": 20,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 10,
+      "origin": "self"
+     },
+     "damage": "1d8+9",
+     "damageType": "bludgeoning",
+     "half": true,
+     "oncePerTurn": true,
+     "conditions": [
+      "Prone"
+     ]
+    }
+   ]
+  },
+  "mothraq": {
+   "uses": 3,
+   "srd": "KATALOG-1 F (özgün; harita/belgeler/KATALOG-F-TASARIM.md §5)",
+   "actions": [
+    {
+     "id": "spore-burst",
+     "tr": "Spor Patlaması",
+     "en": "Spore Burst",
+     "kind": "save",
+     "save": "con",
+     "dc": 20,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 10,
+      "origin": "self"
+     },
+     "damage": "3d8",
+     "damageType": "poison",
+     "half": true,
+     "oncePerTurn": true,
+     "conditions": [
+      "Poisoned"
+     ]
+    },
+    {
+     "id": "venom-needle",
+     "tr": "Zehir İğnesi",
+     "en": "Venom Needle",
+     "kind": "rays",
+     "count": 1,
+     "dice": "4d10",
+     "damageType": "poison",
+     "bonus": 11,
+     "rangeFt": 120,
+     "oncePerTurn": true
+    },
+    {
+     "id": "wing-sweep",
+     "tr": "Kanat Süpürmesi",
+     "en": "Wing Sweep",
+     "kind": "save",
+     "save": "dex",
+     "dc": 20,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 10,
+      "origin": "self"
+     },
+     "damage": "1d8+9",
+     "damageType": "bludgeoning",
+     "half": true,
+     "oncePerTurn": true,
+     "push": 10
+    }
+   ]
+  },
+  "stormer": {
+   "uses": 3,
+   "srd": "KATALOG-1 F (özgün; harita/belgeler/KATALOG-F-TASARIM.md §5)",
+   "actions": [
+    {
+     "id": "thunder-hoof",
+     "tr": "Şimşek Toynağı",
+     "en": "Thunder Hoof",
+     "kind": "save",
+     "save": "dex",
+     "dc": 20,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 10,
+      "origin": "self"
+     },
+     "damage": "2d8",
+     "damageType": "lightning",
+     "half": true,
+     "oncePerTurn": true
+    },
+    {
+     "id": "chain-lightning",
+     "tr": "Zincir Şimşek",
+     "en": "Chain Lightning",
+     "kind": "rays",
+     "count": 3,
+     "dice": "2d6",
+     "damageType": "lightning",
+     "bonus": 11,
+     "rangeFt": 120,
+     "oncePerTurn": true
+    },
+    {
+     "id": "back-kick",
+     "tr": "Arka Tekme",
+     "en": "Back Kick",
+     "kind": "save",
+     "save": "dex",
+     "dc": 20,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 10,
+      "origin": "self"
+     },
+     "damage": "1d8+9",
+     "damageType": "bludgeoning",
+     "half": true,
+     "oncePerTurn": true,
+     "push": 10
+    }
+   ]
+  },
+  "wolfgang": {
+   "uses": 3,
+   "srd": "KATALOG-1 F (özgün; harita/belgeler/KATALOG-F-TASARIM.md §5)",
+   "actions": [
+    {
+     "id": "frost-halo",
+     "tr": "Ayaz Halesi",
+     "en": "Frost Halo",
+     "kind": "save",
+     "save": "con",
+     "dc": 19,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 10,
+      "origin": "self"
+     },
+     "damage": "2d8",
+     "damageType": "cold",
+     "half": true,
+     "oncePerTurn": true,
+     "effect": {
+      "speedMult": 0.5
+     }
+    },
+    {
+     "id": "ice-spear",
+     "tr": "Buz Mızrağı",
+     "en": "Ice Spear",
+     "kind": "rays",
+     "count": 1,
+     "dice": "3d10",
+     "damageType": "cold",
+     "bonus": 10,
+     "rangeFt": 120,
+     "oncePerTurn": true
+    },
+    {
+     "id": "tail-sweep",
+     "tr": "Kuyruk Süpürmesi",
+     "en": "Tail Sweep",
+     "kind": "save",
+     "save": "dex",
+     "dc": 19,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 10,
+      "origin": "self"
+     },
+     "damage": "1d8+8",
+     "damageType": "bludgeoning",
+     "half": true,
+     "oncePerTurn": true,
+     "conditions": [
+      "Prone"
+     ]
+    }
+   ]
+  },
+  "alphadrake": {
+   "uses": 2,
+   "srd": "KATALOG-F2 (KATALOG-F2-OZELLIKLER.md §6): Yetişkin Efsanevi Eylem hakkı 2/tur; SRD 5.2.1: her eylem 1 hak (KATALOG-LA-SRD: belgedeki 3 puan bedelliyle eş hasar için 3 → 2); değerler türetildi",
+   "actions": [
+    {
+     "id": "tail",
+     "tr": "Kuyruk",
+     "en": "Tail",
+     "kind": "strike",
+     "attack": "Tail"
+    },
+    {
+     "id": "body-sweep",
+     "tr": "Gövde Savuruşu",
+     "en": "Body Sweep",
+     "kind": "save",
+     "oncePerTurn": true,
+     "save": "dex",
+     "dc": 25,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 10,
+      "origin": "self"
+     },
+     "damage": "9d8+10",
+     "damageType": "bludgeoning",
+     "conditions": [
+      "Prone"
+     ]
+    },
+    {
+     "id": "elemental-pulse",
+     "tr": "Element Nabzı",
+     "en": "Elemental Pulse",
+     "kind": "save",
+     "oncePerTurn": true,
+     "save": "con",
+     "dc": 25,
+     "half": true,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 20,
+      "origin": "self"
+     },
+     "damage": "5d10",
+     "damageType": "thunder"
+    }
+   ]
+  },
+  "omegadrake": {
+   "uses": 2,
+   "srd": "KATALOG-F2 (KATALOG-F2-OZELLIKLER.md §6): Yetişkin Efsanevi Eylem hakkı 2/tur; SRD 5.2.1: her eylem 1 hak (KATALOG-LA-SRD: belgedeki 3 puan bedelliyle eş hasar için 3 → 2); değerler türetildi",
+   "actions": [
+    {
+     "id": "tail",
+     "tr": "Kuyruk",
+     "en": "Tail",
+     "kind": "strike",
+     "attack": "Tail"
+    },
+    {
+     "id": "body-sweep",
+     "tr": "Gövde Savuruşu",
+     "en": "Body Sweep",
+     "kind": "save",
+     "oncePerTurn": true,
+     "save": "dex",
+     "dc": 24,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 10,
+      "origin": "self"
+     },
+     "damage": "8d8+8",
+     "damageType": "bludgeoning",
+     "conditions": [
+      "Prone"
+     ]
+    },
+    {
+     "id": "elemental-pulse",
+     "tr": "Element Nabzı",
+     "en": "Elemental Pulse",
+     "kind": "save",
+     "oncePerTurn": true,
+     "save": "con",
+     "dc": 24,
+     "half": true,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 20,
+      "origin": "self"
+     },
+     "damage": "4d10",
+     "damageType": "necrotic"
+    }
+   ]
+  },
+  "deltadrake": {
+   "uses": 2,
+   "srd": "KATALOG-F2 (KATALOG-F2-OZELLIKLER.md §6): Yetişkin Efsanevi Eylem hakkı 2/tur; SRD 5.2.1: her eylem 1 hak (KATALOG-LA-SRD: belgedeki 3 puan bedelliyle eş hasar için 3 → 2); değerler türetildi",
+   "actions": [
+    {
+     "id": "tail",
+     "tr": "Kuyruk",
+     "en": "Tail",
+     "kind": "strike",
+     "attack": "Tail"
+    },
+    {
+     "id": "body-sweep",
+     "tr": "Gövde Savuruşu",
+     "en": "Body Sweep",
+     "kind": "save",
+     "oncePerTurn": true,
+     "save": "dex",
+     "dc": 24,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 10,
+      "origin": "self"
+     },
+     "damage": "9d8+8",
+     "damageType": "bludgeoning",
+     "conditions": [
+      "Prone"
+     ]
+    },
+    {
+     "id": "elemental-pulse",
+     "tr": "Element Nabzı",
+     "en": "Elemental Pulse",
+     "kind": "save",
+     "oncePerTurn": true,
+     "save": "con",
+     "dc": 24,
+     "half": true,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 20,
+      "origin": "self"
+     },
+     "damage": "5d10",
+     "damageType": "psychic"
+    }
+   ]
+  },
+  "sigmadrake": {
+   "uses": 2,
+   "srd": "KATALOG-F2 (KATALOG-F2-OZELLIKLER.md §6): Yetişkin Efsanevi Eylem hakkı 2/tur; SRD 5.2.1: her eylem 1 hak (KATALOG-LA-SRD: belgedeki 3 puan bedelliyle eş hasar için 3 → 2); değerler türetildi",
+   "actions": [
+    {
+     "id": "tail",
+     "tr": "Kuyruk",
+     "en": "Tail",
+     "kind": "strike",
+     "attack": "Tail"
+    },
+    {
+     "id": "wing-buffet",
+     "tr": "Kanat Darbesi",
+     "en": "Wing Buffet",
+     "kind": "save",
+     "oncePerTurn": true,
+     "save": "dex",
+     "dc": 23,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 10,
+      "origin": "self"
+     },
+     "damage": "7d8+8",
+     "damageType": "bludgeoning",
+     "conditions": [
+      "Prone"
+     ]
+    },
+    {
+     "id": "elemental-pulse",
+     "tr": "Element Nabzı",
+     "en": "Elemental Pulse",
+     "kind": "save",
+     "oncePerTurn": true,
+     "save": "con",
+     "dc": 23,
+     "half": true,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 20,
+      "origin": "self"
+     },
+     "damage": "4d10",
+     "damageType": "radiant"
+    }
+   ]
+  },
+  "gammadrake": {
+   "uses": 2,
+   "srd": "KATALOG-F2 (KATALOG-F2-OZELLIKLER.md §6): Yetişkin Efsanevi Eylem hakkı 2/tur; SRD 5.2.1: her eylem 1 hak (KATALOG-LA-SRD: belgedeki 3 puan bedelliyle eş hasar için 3 → 2); değerler türetildi",
+   "actions": [
+    {
+     "id": "tail",
+     "tr": "Kuyruk",
+     "en": "Tail",
+     "kind": "strike",
+     "attack": "Tail"
+    },
+    {
+     "id": "wing-buffet",
+     "tr": "Kanat Darbesi",
+     "en": "Wing Buffet",
+     "kind": "save",
+     "oncePerTurn": true,
+     "save": "dex",
+     "dc": 26,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 10,
+      "origin": "self"
+     },
+     "damage": "11d8+8",
+     "damageType": "bludgeoning",
+     "conditions": [
+      "Prone"
+     ]
+    },
+    {
+     "id": "elemental-pulse",
+     "tr": "Element Nabzı",
+     "en": "Elemental Pulse",
+     "kind": "save",
+     "oncePerTurn": true,
+     "save": "con",
+     "dc": 26,
+     "half": true,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 20,
+      "origin": "self"
+     },
+     "damage": "5d10",
+     "damageType": "force"
+    }
+   ]
+  },
+  "ocean-nightmare": {
+   "uses": 2,
+   "srd": "KATALOG-F2 (KATALOG-F2-OZELLIKLER.md §4a): Efsanevi Eylem hakkı 2/tur; SRD 5.2.1: her eylem 1 hak (KATALOG-LA-SRD: belgedeki 3 puan bedelliyle eş hasar için 3 → 2)",
+   "actions": [
+    {
+     "id": "tentacle",
+     "tr": "Dokunaç",
+     "en": "Tentacle",
+     "kind": "strike",
+     "attack": "Tentacle"
+    },
+    {
+     "id": "storm-bolt",
+     "tr": "Fırtına Şimşeği",
+     "en": "Storm Bolt",
+     "kind": "save",
+     "save": "dex",
+     "dc": 25,
+     "rangeFt": 120,
+     "damage": "5d10",
+     "damageType": "lightning"
+    },
+    {
+     "id": "tidal-surge",
+     "tr": "Gelgit Dalgası",
+     "en": "Tidal Surge",
+     "kind": "save",
+     "oncePerTurn": true,
+     "save": "str",
+     "dc": 26,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 15,
+      "origin": "self"
+     },
+     "damage": "4d8",
+     "damageType": "bludgeoning",
+     "conditions": [
+      "Prone"
+     ],
+     "push": 15
+    }
+   ]
+  },
+  "ocean-nightmare-open-sea": {
+   "uses": 2,
+   "srd": "KATALOG-F2 (KATALOG-F2-OZELLIKLER.md §4a): Efsanevi Eylem hakkı 2/tur; SRD 5.2.1: her eylem 1 hak (KATALOG-LA-SRD: belgedeki 3 puan bedelliyle eş hasar için 3 → 2)",
+   "actions": [
+    {
+     "id": "tentacle",
+     "tr": "Dokunaç",
+     "en": "Tentacle",
+     "kind": "strike",
+     "attack": "Tentacle"
+    },
+    {
+     "id": "storm-bolt",
+     "tr": "Fırtına Şimşeği",
+     "en": "Storm Bolt",
+     "kind": "save",
+     "save": "dex",
+     "dc": 25,
+     "rangeFt": 120,
+     "damage": "5d10",
+     "damageType": "lightning"
+    },
+    {
+     "id": "tidal-surge",
+     "tr": "Gelgit Dalgası",
+     "en": "Tidal Surge",
+     "kind": "save",
+     "oncePerTurn": true,
+     "save": "str",
+     "dc": 26,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 15,
+      "origin": "self"
+     },
+     "damage": "4d8",
+     "damageType": "bludgeoning",
+     "conditions": [
+      "Prone"
+     ],
+     "push": 15
+    }
+   ]
+  }
+ }
+}

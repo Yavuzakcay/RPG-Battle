@@ -4,6 +4,7 @@
  * (Volkan `lairEruption`): tur başında (inisiyatif 20) lav püskürmesi. Uçan boss yapay zekâsı `ai.ts`'te
  * (`bossFlightMove`). Hepsi Game Master anahtarı; eski savaşlar (sürüm < 11) birebir aynı.
  */
+import { bossDengeLegendary } from './bossDenge';
 import { gucKimligi, k109Legendary } from './katalog109Data';
 import { k109LegendaryEvents } from './katalog109Leg';
 import { forcedMove, MOTION_VERSION } from './motion';
@@ -73,7 +74,8 @@ export function legendaryOf(state: BattleState, c: Combatant): LegendarySpec | n
   // Görev WS91: Polymorph biçimindeki canavarın efsanevi eylemleri yok (biçimin stat bloğu).
   const id = formMonsterId(c);
   if (id && DATA.monsters[id]) {
-    const spec = DATA.monsters[id] as LegendarySpec;
+    // Görev MONSTER-BOSS-DENGE (120): 119 ve altında değişen katalog bosslarının eski efsanevi kaydı.
+    const spec = bossDengeLegendary<LegendarySpec>(id, ruleVersion(state)) ?? (DATA.monsters[id] as LegendarySpec);
     if (spec.k19 && !globalRule(state, 'srdK19')) return null;
     // KAPSAM103: sürümlü eylemler (Weight of Years 103+) eski savaşta yok.
     const spec2 = spec.actions.some((a) => a.surum) ? { ...spec, actions: spec.actions.filter((a) => !a.surum || ruleVersion(state) >= a.surum) } : spec;

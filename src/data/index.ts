@@ -55,11 +55,14 @@ export const muhurMonsters = (): Monster[] => katalogMonsters.filter((m) => m.ka
 export const attackRiders: Record<string, unknown> = {};
 /** Kuyruk 19: SRD canavar büyüleri (`data/canavar-buyuleri.json`, betik üretir); canavarlarla birlikte yüklenir. */
 export const monsterSpells: Record<string, unknown> = {};
+/** Görev MONSTER-BOSS-DENGE: değişen katalog bosslarının 119 ve altındaki kaydı ve efsanevi eylemleri (`data/boss-denge-eski.json`; `battle/bossDenge.ts`). */
+export const bossDengeEski: { canavarlar: Record<string, Monster>; efsanevi: Record<string, unknown> } = { canavarlar: {}, efsanevi: {} };
 let monstersLoading: Promise<Monster[]> | null = null;
 export const monstersLoaded = () => monsters.length > 0;
 export function loadMonsters(): Promise<Monster[]> {
   monstersLoading ??= Promise.all([import('../../data/monsters.json'), import('../../data/attack-riders.json'), import('../../data/canavar-buyuleri.json'), import('../../data/bosslar-muhur.json'),
-    import('../../data/canavarlar-kadim.json')]).then(([m, r, sp, k, kd]) => {
+    import('../../data/canavarlar-kadim.json'), import('../../data/boss-denge-eski.json')]).then(([m, r, sp, k, kd, be]) => {
+    Object.assign(bossDengeEski, { canavarlar: (be.default as unknown as typeof bossDengeEski).canavarlar, efsanevi: (be.default as unknown as typeof bossDengeEski).efsanevi });
     if (monsters.length === 0) monsters.push(...(m.default as Monster[]));
     Object.assign(monsterSpells, sp.default);
     Object.assign(attackRiders, (r.default as { attacks: Record<string, unknown> }).attacks);
