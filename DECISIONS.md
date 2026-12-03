@@ -2,6 +2,19 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## DENGE-DUZELT 1: Tarvok'un sınıf güçleri ve Reckless Attack kararı (2026-12-04; kural sürümü 121)
+
+- **Tanı:** Tarvok Rage, Reckless Attack ve Action Surge'ü kullanıyordu (20 savaş, 12. seviye boss-hedef: Rage 24, Reckless 130,
+  Action Surge 20; ilk Rage ort. 1,75. tur). BOSS-CAN-EK'teki "hiç kullanılmıyor" `moraTamGuc` sayım hatasıydı: kendi komutu olan
+  özellikler (`rage`, `reckless`, `action_surge`, `second_wind`…) yalnız `use_feature` ile eşleniyordu. Araç düzeltildi
+  (`ownCommand`: komut adı özelliğin kimliğiyle başlıyorsa; genel komutlar hariç). Parti tarafı: Fighter (Bor) Action Surge 20/20;
+  barbar partisinde Grum Rage 31, Reckless 45 (ilk Rage 1,65. tur). Kâğıt düşmanın sınıf sezgileri zaten parti yoluyla (`sheetFoe`).
+- **Düzeltme (121, yalnız YZ, iki taraf, kimliğe özel koşul yok):** Reckless Attack yalnız yakın dövüş STR silah saldırısında ve o
+  saldırı zaten avantajlı değilse (kuru çalıştırmadaki `attack_resolved.mode`); eskiden fırlatma/menzilli STR saldırısında ve
+  avantaj zaten varken de açılıyordu. HP > yarı koşulu aynı. Rage (10 ft içinde düşman ya da yaralı) ve Action Surge (eylem bitti,
+  hâlâ saldırabilir) beklenen davranışla örtüşüyordu, değişmedi. Sonuç (20 savaş, barbar partisi): Tarvok Reckless 167 → 55, Grum 45 → 16.
+- Regresyon `src/sim/yz121Regresyon.test.ts`: 120 imzaları (kâğıt bosslar tohum 7, Çöl/Kale/Mağara/Orman) değişiklik öncesi ağaçla aynı.
+
 ## DENGE-DEVAM 6: kâğıt boss can eki ölçümü (2026-12-03; veri değişmedi)
 
 - Ölçüm `harita/belgeler/BOSS-CAN-EK.md`; `canEk` parametreyle verildi, `bossProfili.canEk` veriye yazılmadı (görev).

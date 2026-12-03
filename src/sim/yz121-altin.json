@@ -1,0 +1,14 @@
+{
+ "_aciklama": "DENGE-DUZELT 1 öncesi ağaçta 120 imzaları (kâğıt boss tohum 7; Çöl/Kale/Mağara/Orman 1 tohum).",
+ "bosslar": {
+  "mora": "b2ac7188",
+  "tarvok": "a53a1cf5",
+  "hex": "c81833cb"
+ },
+ "senaryolar": {
+  "col": "1a0eb5a9b82e",
+  "kale": "051f5fe7e414",
+  "magara": "256c522cd5ef",
+  "orman": "54d545add574"
+ }
+}

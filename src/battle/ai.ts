@@ -136,6 +136,7 @@ import { bonusPoolCands } from './ai/behaviors';
 import { aiStats, previewCommand } from './ai/preview';
 import { kalan100On } from './kalan100Surum';
 import { sheetFoe } from './create';
+import { yz121On } from './yz121Surum';
 
 const noRoll = () => 0.5;
 const ctxOf = (c: Combatant): CommandContext =>
@@ -2290,7 +2291,15 @@ function decide(state: BattleState, actor: Combatant, end: Command): Command {
   // Reckless Attack (basit kural): HP yarıdan fazlaysa ve şu an yapılacak en iyi şey STR ile silah saldırısıysa.
   if (pcSide(actor) && actor.canReckless && actor.hp > actor.maxHp / 2 && recklessProblem(actor) === null) {
     const first = bestNow(state, actor);
-    if (first?.type === 'attack' && first.option.ability === 'str' && !first.option.spell) return { type: 'reckless', actorId };
+    // Görev DENGE-DUZELT 1 (121+): yalnız yakın dövüş ve saldırı zaten avantajlı değilse.
+    const melee121 = (c: Command) => {
+      if (!yz121On(state)) return true;
+      if (c.type !== 'attack' || c.option.ranged) return false;
+      const r = tryCmd(state, actor, c);
+      const ev = r.ok ? r.events.find((e) => e.type === 'attack_resolved') : undefined;
+      return !ev || ev.type !== 'attack_resolved' || ev.mode !== 'advantage';
+    };
+    if (first?.type === 'attack' && first.option.ability === 'str' && !first.option.spell && melee121(first)) return { type: 'reckless', actorId };
   }
 
   // Haritasız savaş: düşman en düşük HP oranlıya saldırır; parti en iyi seçeneği seçer.

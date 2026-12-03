@@ -75,6 +75,17 @@ const classes = sheet.classes?.length ? sheet.classes : [{ classId: sheet.classI
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9ğüşıöç]+/g, '');
 /** Yapısal ad eşleşmesi: komutun düğme adı ya da olayın `name`/`label` alanı güç adına eşit (içerme değil). */
 const textHas = (u: Use, name: string) => u.text.some((t) => norm(t) === norm(name));
+/**
+ * DENGE-DUZELT 1: kendi komutu olan sınıf özellikleri (Rage → `rage`, Reckless Attack → `reckless`, Action Surge → `action_surge`,
+ * Second Wind, Steady Aim, Horde Breaker…) `use_feature` değil, adı özelliğin kimliğiyle başlayan komutla kullanılır; eskiden
+ * sayılmıyor ve "yapay zekâ seçmiyor" görünüyordu. Genel komutlar (saldırı, hareket…) eşlenmez.
+ */
+const GENERIC_CMDS = new Set(['attack', 'move', 'end_turn', 'dash', 'dodge', 'disengage', 'hide', 'help', 'jump', 'climb', 'use_feature', 'cast_spell', 'monster_attack']);
+const ownCommand = (type: string, featureId: string): boolean => {
+  if (GENERIC_CMDS.has(type)) return false;
+  const t = type.replace(/_/g, '-');
+  return featureId === t || featureId.startsWith(`${t}-`);
+};
 for (const c of classes) {
   const sub = c.subclassId ? findSubclass(c.classId, c.subclassId) : undefined;
   if (c.subclassId && !sub) missing.push(`${c.classId} ${c.level}: alt sınıf "${subName(c.subclassId)}" (\`${c.subclassId}\`) ve bütün özellikleri`);
@@ -85,7 +96,8 @@ for (const c of classes) {
     powers.push({ key: `${f.from}:${c.classId}/${f.id}`, kind: f.from === 'class' ? 'sınıf' : 'alt sınıf', name: `${f.name} (${c.classId} ${f.level})`,
       passive: passive && !none, note: m ? `${m.type}/${m.status}` : 'mekanik yok',
       reason: none ? 'veride bağlı değil' : m?.type === 'reaction' ? 'koşul oluşmuyor' : 'yapay zekâ seçmiyor',
-      match: (u) => (u.cmd?.type === 'use_feature' && u.cmd.feature.includes(f.id)) || (u.ev?.type === 'reaction_used' && norm(u.ev.name).includes(norm(f.name))) });
+      match: (u) => (u.cmd?.type === 'use_feature' && u.cmd.feature.includes(f.id)) || (u.ev?.type === 'reaction_used' && norm(u.ev.name).includes(norm(f.name)))
+        || (!!u.cmd && ownCommand(u.cmd.type, f.id)) });
   }
 }
 const allSpells = [...new Set([...(sheet.spellNames ?? []), ...Object.values(sheet.magicInitiate ?? {}).flatMap((m) => [...(m.cantrips ?? []), ...(m.spell ? [m.spell] : [])])])];
