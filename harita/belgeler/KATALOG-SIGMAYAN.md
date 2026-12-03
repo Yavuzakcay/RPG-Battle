@@ -51,3 +51,17 @@ sürümü 110, `data/katalog-gucler.json` `s110` katmanı) ⚠ düzeltmelerini v
 | Dragon of Hexonia a/b | Yön işareti (a sağa, b sola) | Yan tabloda `yon` | Görseller gelince jeton yön alanı |
 | Yetişkin mücevher | Body Sweep / Wing Buffet, Elemental Pulse | Değerler türetildi | PDF yalnız adları ve puanları veriyor |
 | Ember Wing Flap | Kurtarma | DC 27 DEX türetildi | PDF kurtarma vermiyor |
+
+## Mora imza eşyaları (MORA-GUC-BAGLA B4, kural sürümü 119)
+
+Bağlanan: Filakteri Sarkacı **Korku Beslemesi** ilk yarısı (`paket.s119` aura: 60 ft, Frightened düşmanın kendi tur başında 1d8 psişik; aura
+ilkeline `hedefDurum` alanı eklendi, motorun K54b `requires` alanına yazılır). Kalanlar mevcut ilkellerle kurulamıyor:
+
+| Eşya | Güç | Bugün | Eksik ilkel / alan |
+|---|---|---|---|
+| Filakteri Sarkacı | Korku Beslemesi: Frightened hedefe psişik/nekrotik büyülere +1d8 | Yok | `ekHasar` yalnız saldırı zarlı yolda (save'li büyü hasarında koşullu ek zar yok) ve büyünün hasar türüne göre süzgeç yok |
+| Filakteri Sarkacı | Kadim İrade Kıran: Frightened bağışıklığını delip yalnız kurtulma avantajına indirme | Yok | Durum bağışıklığını hedef başına "avantajlı kurtulma"ya çeviren ilkel yok (`grantsAfterImmunity` bağışıklığı yalnız düşürür) |
+| Filakteri Sarkacı | Büyü odağı: Frightened/Charmed/Unconscious hedefe DC +3 | DC +2 | Hedef durumuna bağlı DC eki yok |
+| Filakteri Sarkacı | Korku Yükleri: yük kazancı nadir | `kaynakYenile` `dusmanOlayi` metne uygun çalışıyor | Neden (tanı, Çöl, 16. seviye, 10 savaş, 119): 39–47 düşüşün yalnız 2–3'ü korkmuşken ve 30 ft içinde; doğal 1 atan korkmuş düşman 0. Ölümleri çoğunlukla korkusuz hedeflerde ve uzakta Psişik Mızrak ve zincir konağı veriyor. Korku Beslemesi aurası kazancı belirgin artırmadı (2 → 1). Kazancı artıracak metin içi kaynak Set Sinerjisi (aşağıda) |
+| Kör Nokta Cübbesi | Set Sinerjisi: Gölge Kayması sureti bir düşmanı korkutunca sarkaca +1 Korku Yükü | Yok | `kaynakYenile` başka eşyanın kaynağına yazamıyor (kaynak kimliği eşya önekli) ve "suret korkuttu" tetiği yok |
+| Kör Nokta Cübbesi | Set Sinerjisi: sana karşı Counterspell ve Dispel Magic zarlarına dezavantaj | Yok | Sahibini hedef alan belirli büyülerin zarına dezavantaj ilkeli yok (`zarEtkisi` yalnız genel kurtulma/saldırı) |

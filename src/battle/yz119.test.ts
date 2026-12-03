@@ -1,8 +1,12 @@
-import { describe, it, expect } from 'vitest';
-import { execute, startBattle } from './index';
+import { afterEach, describe, it, expect } from 'vitest';
+import registry from '../../data/kagit-dusmanlar.json';
+import katalog from '../../data/items-katalog.json';
+import { combatantFromSheet, execute, setDefaultRuleVersion, startBattle } from './index';
+import { CURRENT_RULES } from './ruleVersion';
+import type { CharacterSheet } from '../rules/stats';
 import type { BattleState, Combatant, Command } from './index';
 import type { Offset } from '../rules/hex';
-import { P1, dice, mk, scripted } from './fixtures';
+import { GM, P1, dice, mk, scripted } from './fixtures';
 import { immuneToAll, withoutLr } from './effectDice';
 import { expectedTurns, nativeOverUpcast, spellSure } from './ai/evaluate';
 import type { Scored } from './ai/evaluate';
@@ -78,5 +82,30 @@ describe('B2: yukarı yuva yerine yuvanın kendi büyüsü (119+)', () => {
     const t = spellSure({ ...s, kuralSurumu: 119 }, cmd);
     expect(t?.repeat).toBe(true);
     expect(t?.n).toBeGreaterThanOrEqual(1);
+  });
+});
+
+describe('B4: Filakteri Sarkacı Korku Beslemesi (paket.s119)', () => {
+  const K = (registry as unknown as { kagitlar: Record<string, { sheet: CharacterSheet }> }).kagitlar;
+  const PEND = (katalog as unknown as { esyalar: Array<{ id: string; name: string }> }).esyalar.find((i) => i.id === 'abandoned-phylactery-pendulum')!.name;
+  const sheet = Object.values(K).find((k) => k.sheet.itemNames.includes(PEND))!.sheet;
+  afterEach(() => setDefaultRuleVersion(CURRENT_RULES));
+  const run = (ver: number, frightened: boolean, at: Offset) => {
+    setDefaultRuleVersion(ver);
+    const M = combatantFromSheet(sheet, { id: 'M', ownerId: '', side: 'enemies' });
+    const E = mk('E', { ownerId: 'p1', hp: 60, maxHp: 60, conditions: frightened ? ['Frightened'] : [] });
+    const { state } = startBattle('b', 'd-z-zemin', [M, E].map((c) => ({ ...c, initiativeBonus: 0 })), () => 0.5, { map: { id: 'kale' } });
+    const combatants = { ...state.combatants, M: { ...state.combatants.M!, pos: o(2, 5) }, E: { ...state.combatants.E!, pos: at } };
+    const map = { ...(state.map as NonNullable<BattleState['map']>), tiles: Array.from({ length: 11 }, () => '.'.repeat(21)), objects: [], zones: [] };
+    const s: BattleState = { ...state, status: 'active', order: ['M', 'E'], turnIndex: 0, combatants, map, kuralSurumu: ver };
+    const r = execute(s, { type: 'end_turn', actorId: 'M' }, GM, () => 0.5);
+    if (!r.ok) throw new Error(r.error);
+    return JSON.stringify(r.events).includes('Korku Beslemesi');
+  };
+  it('119: 60 ft içindeki Frightened düşman tur başında hasar alır; korkmamış ya da uzak olan almaz; 118\'de yok', () => {
+    expect(run(119, true, o(12, 5))).toBe(true);
+    expect(run(119, false, o(12, 5))).toBe(false);
+    expect(run(119, true, o(16, 5))).toBe(false);
+    expect(run(118, true, o(12, 5))).toBe(false);
   });
 });

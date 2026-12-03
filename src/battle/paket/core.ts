@@ -278,7 +278,8 @@ export function auraSpec(p: Ilkel, c: Combatant, i: number): Record<string, unkn
                     : etki === 'kurtulmaDezavantaji' ? { kind: 'saveDis' } : { kind: 'moral', amount: n() };
   const save = p.save as Record<string, unknown> | undefined;
   return { id: `pk-aura:${c.id}:${i}`, name: (p.ad as string | undefined) ?? 'Aura', radius: Math.max(0, Math.floor(flatNum(p.yaricapFt, c) / 5)), filter, trigger, effect,
-    ...(save ? { save: { ability: save.yetenek, dc: dcOf(save, c) } } : {}), ...(p.cesaret !== undefined ? { cesaret: p.cesaret } : {}) };
+    ...(save ? { save: { ability: save.yetenek, dc: dcOf(save, c) } } : {}), ...(p.cesaret !== undefined ? { cesaret: p.cesaret } : {}),
+    ...(typeof p.hedefDurum === 'string' ? { requires: p.hedefDurum } : {}) };
 }
 
 /** Tepki ilkeli → `ReactionSpec` (banaIsabet/hasarAldim; dostaIsabet kanca ile). */

@@ -2,6 +2,14 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## MORA-GUC-BAGLA B4: Mora imza eşyaları ve Korku Yükleri (2026-12-03; kural sürümü 119, kayıt sürümü aynı)
+
+- **Korku Beslemesi (ilk yarı) bağlandı:** Filakteri Sarkacı `paket.s119` (yalnız 119+ kurulan savaşçıya; `paket/bag.ts` `itemBag`): `aura` 60 ft, düşmanlar, `turBasi`, 1d8 psişik, yalnız Frightened. Aura ilkeline isteğe bağlı `hedefDurum` alanı eklendi (`ilkelSema.ts`; `paket/core.ts` `auraSpec` → K54b `AuraSpec.requires`); belge `PAKET-ILKELLER.md` yeniden üretildi. Durum `planli` → `kismi`.
+- **Bağlanamayanlar** (eksik ilkel, `harita/belgeler/KATALOG-SIGMAYAN.md` "Mora imza eşyaları"): Korku Beslemesi'nin büyü +1d8'i (save'li büyü hasarında koşullu ek zar ve hasar türü süzgeci yok), Kadim İrade Kıran (bağışıklığı avantaja indirme yok), Set Sinerjisi'nin iki parçası (başka eşyanın kaynağına yük ve "suret korkuttu" tetiği; Counterspell/Dispel Magic zarına dezavantaj). Katalog notları güncellendi.
+- **Korku Yükleri neden dolmuyor:** kural metne uygun çalışıyor (30 ft içinde Frightened düşman 0 HP'ye düşer ya da kurtulmada doğal 1 atar). Tanı (Çöl, 16. seviye, 10 tohum, 119): 39 düşüşün yalnız 2'si korkmuşken ve 30 ft içinde; 16 doğal 1'in hiçbiri korkmuş düşmanda. Ölümleri çoğunlukla korkusuz ve uzak hedeflerde Psişik Mızrak ve zincirdeki konak veriyor. Korku Beslemesi eklenince de değişmedi (47 düşüşten 3'ü korkmuş, 1 yük). Kazancı artırabilecek metin içi kaynak Set Sinerjisi, ama bağlanamıyor. Karar bekliyor: menzili gövde yerine zihnin bulunduğu konaktan ölçmek, kazanç olaylarını genişletmek ya da Set Sinerjisi ilkeli.
+- **Mind Change (wizard 14) ve Telepathic Intuition (sorcerer 1)** `icerik/` paketinde `status: "hikaye"`, ilkelsiz (dosyalara dokunulmadı). Mind Change savaş sonrası tutum (savaş dışı). Telepathic Intuition ya arayüz bilgisidir (düşmanın sonraki eylem türü) ya da tepkiyle dezavantajdır ("veya"). Metin hangisi olduğunu söylemiyor; ikincisi için `tepki` `hedefAlindi` + dezavantaj etkisi de yok (yalnız `avantajSifirla`).
+- Test `src/battle/yz119.test.ts` (60 ft içinde korkmuş: hasar; korkusuz/uzak/118: yok); 118 imzaları değişmedi (`yz119Regresyon`).
+
 ## MORA-GUC-BAGLA B2–B3: yapay zekâ yuva seçimi ve sonuçsuz LR (2026-12-03; kural sürümü 119, kayıt sürümü aynı)
 
 - **Tek sabit** `src/battle/yz119Surum.ts` `YZ119_VERSION` (`yz119On`); parametreler `data/yapay-zeka.json` `yz119`. Zincir DC'si 18 kaldı (dokunulmadı).

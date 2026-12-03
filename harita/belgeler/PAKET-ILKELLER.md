@@ -155,6 +155,7 @@ Sahibiyle yürüyen aura (dost ya da düşmanlara etki).
 | `save` | nesne | hayır | — | Kurtulma: `{ "yetenek": "wis", "dc": "buyu" \| 14 \| ["wis","cha"], "yari": false }`. dc: "buyu" büyü DC'si (yoksa 8 + PB + en iyi INT/WIS/CHA), sayı sabit, liste 8 + PB + listedeki en iyi değiştirici. `yari`: başarıda yarım hasar. |
 | `cesaret` | tamsayı | hayır | — | Kurtulmayı başaran bu auraya N tur bağışık (Cesaret sayacı). |
 | `sure` | süre | hayır | `10` | Eylem/bonus ile açılan auranın süresi. |
+| `hedefDurum` | durum | hayır | — | MORA-GUC-BAGLA (119): yalnız bu durumdaki yaratıklar (K54b `requires`; Korku Beslemesi: Frightened). |
 
 Örnek:
 

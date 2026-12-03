@@ -9606,14 +9606,14 @@
      {
       "ad": "Korku Beslemesi",
       "metin": "60 ft içindeki Frightened her düşman tur başında 1d8 psişik hasarı alır; bu hedeflere attığın tüm psişik ve nekrotik büyüleri +1d8 ek hasar vurur.",
-      "durum": "planli",
-      "not": "yeni kanca ya da paket ilkeli gerekir (KATALOG-2)"
+      "durum": "kismi",
+      "not": "MORA-GUC-BAGLA B4 (kural sürümü 119, paket.s119): 60 ft içindeki Frightened düşman kendi tur başında 1d8 psişik hasarı alır (aura `hedefDurum`). Frightened hedefe psişik/nekrotik büyülerde +1d8 yok (save'li büyü hasarına koşullu ek zar ve büyü hasar türü süzgeci ilkeli yok; KATALOG-SIGMAYAN)."
      },
      {
       "ad": "Kadim İrade Kıran",
       "metin": "Frightened bağışıklığı olan yaratıklara karşı bu bağışıklığı delerek yalnızca kurtarma zarı Avantajı'na indirger.",
       "durum": "planli",
-      "not": "yeni kanca ya da paket ilkeli gerekir (KATALOG-2)"
+      "not": "MORA-GUC-BAGLA B4: bağlanmadı; durum bağışıklığını kurtulma avantajına indiren ilkel yok (KATALOG-SIGMAYAN)."
      },
      {
       "ad": "Korku Yükleri (6 yük, UD 1d4+2; 30 ft içinde korkmuş düşman ölünce veya kritik başarısız save atınca +1 yük)",
@@ -9784,6 +9784,21 @@
        ]
       }
      ]
+    },
+    "s119": {
+     "ilkeller": [
+      {
+       "tur": "aura",
+       "ad": "Korku Beslemesi",
+       "yaricapFt": 60,
+       "suzgec": "dusmanlar",
+       "zaman": "turBasi",
+       "etki": "hasar",
+       "zar": "1d8",
+       "hasarTuru": "psychic",
+       "hedefDurum": "Frightened"
+      }
+     ]
     }
    }
   },
@@ -9810,8 +9825,8 @@
      "Charmed",
      "Frightened"
     ],
-   "attackedDisFromFt": 30,
-   "attackedDisFromFtFrightened": 15
+    "attackedDisFromFt": 30,
+    "attackedDisFromFtFrightened": 15
    },
    "katalog": {
     "ref": "BOSS#2",
@@ -9865,7 +9880,7 @@
       "ad": "Set Sinerjisi (Filakteri Sarkacı ile)",
       "metin": "Gölge Kayması sureti bir düşmanı korkuttuğunda sarkaç +1 Korku Yükü kazanır; sana karşı atılan Counterspell ve Dispel Magic zarları Dezavantajlı olur.",
       "durum": "planli",
-      "not": "yeni kanca ya da paket ilkeli gerekir (KATALOG-2)"
+      "not": "MORA-GUC-BAGLA B4: bağlanmadı; başka eşyanın kaynağına yük ekleyen tetik (suret korkutunca) ve sahibine karşı atılan Counterspell/Dispel Magic zarına dezavantaj ilkeli yok (KATALOG-SIGMAYAN)."
      }
     ],
     "riskler": "Silik Varlık: Dost olmayan NPC'lerle Persuasion kontrollerinde Dezavantaj (Stealth ve Intimidation için Avantaj) verir. Kozmik Alev Çatlağı: Ateş ve ışıltı hasarını birlikte içeren kozmik bir etki (Anka alevi) altında o turun sonuna dek Algıdan Silinme ile Zihin Perdesi kapanır ve +3 Konsantrasyon bonusu işlemez.",

@@ -170,6 +170,7 @@ export const ILKELLER: Record<string, IlkelSpec> = {
       save: SAVE,
       cesaret: N('Kurtulmayı başaran bu auraya N tur bağışık (Cesaret sayacı).'),
       sure: { ...SURE, not: 'Eylem/bonus ile açılan auranın süresi.' },
+      hedefDurum: { tip: 'durum', not: 'MORA-GUC-BAGLA (119): yalnız bu durumdaki yaratıklar (K54b `requires`; Korku Beslemesi: Frightened).' },
     },
     sistem: 'K53 aura altyapısı (`auraCore.ts`; süren etkide `auras`, en güçlüsü uygulanır, turda bir). GM anahtarı `auraCore` kapalıysa sessiz etkisiz.',
     ornek: { tur: 'aura', yaricapFt: 10, suzgec: 'dostlar', etki: 'kurtulmaBonusu', miktar: '$cha' },
