@@ -47,6 +47,8 @@ const bossId = opt('--boss') ?? 'mora';
 const out = opt('--yaz');
 /** MORA-GUC-BAGLA B5: zincir DC'si yalnız bu ölçümde (veri değişmez; `--zincir-dc 16`). */
 const dcOverride = opt('--zincir-dc') !== undefined ? Number(opt('--zincir-dc')) : undefined;
+/** BOSS-CAN-EK-OLCUM: bossa ölçümde can eki (`--can-ek N`; profilin `canEk` alanıyla aynı etki: en yüksek ve başlangıç HP'ye; veriye yazılmaz). */
+const canEk = opt('--can-ek') !== undefined ? Number(opt('--can-ek')) : 0;
 /** MORA-GUC-BAGLA B5: özet satırı (JSON) bu dosyaya eklenir (`--ozet <yol>`). */
 const ozet = opt('--ozet');
 setPartyKind(party as never);
@@ -130,6 +132,8 @@ const slotTally = new Map<string, Tally>();
 const resTally = new Map<string, { battles: number; spent: number; gained: number; start: number }>();
 const extraKeys = new Map<string, string>();
 let wins = 0, rounds = 0, dead = 0;
+// BOSS-CAN-EK-OLCUM: kaybedilen (parti kazanmadığı) savaşlarda bossun kalan canı; bossun en yüksek canı.
+let lostN = 0, lostHp = 0, lostHpMax = 0;
 const dump: string[] = [];
 const sideOf = (s: BattleState, id: string) => { const c = s.combatants[id]; return c ? homeSide(c) : '?'; };
 for (const sid of scenarios) {
@@ -143,6 +147,10 @@ for (const sid of scenarios) {
     if (!B) throw new Error('boss savaşta yok');
     if (dcOverride !== undefined && B.bossProfil?.zihinAtlama) {
       B = { ...B, bossProfil: { ...B.bossProfil, zihinAtlama: { ...B.bossProfil.zihinAtlama, dc: dcOverride } } };
+      state = { ...state, combatants: { ...state.combatants, [B.id]: B } };
+    }
+    if (canEk > 0 && B.bossProfil) {
+      B = { ...B, maxHp: B.maxHp + canEk, hp: B.hp + canEk, bossProfil: { ...B.bossProfil, canEk: (B.bossProfil.canEk ?? 0) + canEk } };
       state = { ...state, combatants: { ...state.combatants, [B.id]: B } };
     }
     if (i === 0 && sid === scenarios[0]) addRuntimePowers(B);
@@ -233,6 +241,8 @@ for (const sid of scenarios) {
     for (const [k, r] of resSeen) { const t = resTally.get(k) ?? { battles: 0, spent: 0, gained: 0, start: 0 }; t.battles++; t.spent += r.spent; t.gained += r.gained; resTally.set(k, t); }
     for (const [k, n] of Object.entries(B.resources ?? {})) { const t = resTally.get(k) ?? { battles: 0, spent: 0, gained: 0, start: 0 }; t.start = Math.max(t.start, n as number); resTally.set(k, t); }
     if (state.winner === 'party') wins++;
+    else { lostN++; lostHp += Math.max(0, end.hp); }
+    lostHpMax = end.maxHp;
     rounds += state.round;
     dead += Object.values(state.combatants).filter((c) => homeSide(c) === 'party' && !c.summon && !c.civilian && c.life === 'dead').length;
     if (doDump) log(`Sonuç: ${state.status === 'finished' ? (state.winner === 'party' ? 'parti kazandı' : 'boss kazandı') : 'tur sınırı'}, tur ${state.round}, ${B.name} HP ${end.hp}/${end.maxHp}.`);
@@ -282,7 +292,7 @@ lines.push('');
 lines.push(`Kurulum: \`npx vite-node src/sim/moraTamGuc.ts -- ${runs} --seviye ${level} --parti ${party} --senaryo ${scenarios.join(',')} --boss ${bossId}\` (`
   + `\`data/sim-boss.json\` \`${bossId}\` satırı, eşliksiz, Normal; tohum 1–${runs}; iki taraf yapay zekâ). Kural sürümü güncel.`);
 lines.push('');
-lines.push(`Sonuç: parti kazanımı %${Math.round((100 * wins) / N)} (${wins}/${N}), ort. tur ${(rounds / N).toFixed(1).replace('.', ',')}, ölen karakter / savaş ${(dead / N).toFixed(2).replace('.', ',')}.`);
+lines.push(`Sonuç: parti kazanımı %${Math.round((100 * wins) / N)} (${wins}/${N}), ort. tur ${(rounds / N).toFixed(1).replace('.', ',')}, ölen karakter / savaş ${(dead / N).toFixed(2).replace('.', ',')}${canEk ? `, can eki +${canEk}` : ''}${lostN ? `, kaybedilen savaşta bossun kalan canı ort. ${Math.round(lostHp / lostN)}/${lostHpMax}` : ''}.`);
 lines.push('');
 lines.push('## 1–2. Güçler ve kullanım');
 lines.push('');
@@ -332,6 +342,6 @@ if (ozet) {
   const per = (k: string) => +(((tally.get(k)?.times ?? 0) / N).toFixed(2));
   const res = Object.fromEntries([...resTally].map(([k, t]) => [k, { start: t.start, harcama: +(t.spent / N).toFixed(2), kazanma: +(t.gained / N).toFixed(2) }]));
   appendFileSync(ozet, JSON.stringify({ seviye: level, dc: dcOverride ?? sheet.bossProfili?.zihinAtlama?.dc, parti: party, senaryo: scenarios.join(','), savas: N, kazanim: wins,
-    tur: +(rounds / N).toFixed(1), olen: +(dead / N).toFixed(2), atlama: per('zihin:atla'), basari: per('zihin:basari'), res }) + '\n');
+    tur: +(rounds / N).toFixed(1), olen: +(dead / N).toFixed(2), canEk, bossHp: lostHpMax, kayipKalanHp: lostN ? Math.round(lostHp / lostN) : null, atlama: per('zihin:atla'), basari: per('zihin:basari'), res }) + '\n');
 }
 if (out) { const { writeFileSync } = await import('node:fs'); writeFileSync(out, text); console.log(`yazıldı: ${out}`); } else console.log(text);

@@ -36,7 +36,7 @@ describe('BOSS-GORSEL-1', () => {
 /**
  * GORSEL-MUCEVHER-EJDERHA: 15 mücevher ejderhası (`boss-gorsel.json` `mucevher`, kimlikler `canavarlar-kadim.json` `hatlar`).
  * Her kimliğin görseli var, savaş jetonu/Dungeondex vitrini `avatar` aynı dosya, jeton ölçeği yazılmaz (boyut sınıfından).
- * Alfa Yetişkin `dragon-alpha-adult-a`dan; `-b` bağlanmaz. Görseller teste girmez: yalnız dosya adları.
+ * Alfa, Sigma ve Gamma Yetişkin `-a` hamından; `-b` bağlanmaz (SIGMA-GAMMA-YENI-BICIM). Görseller teste girmez: yalnız dosya adları.
  */
 const K = kadim as unknown as { hatlar: Record<string, { kimlikler: string[] }>; canavarlar: Array<{ id: string; size: string; avatar?: string; jetonOlcek?: number }> };
 type MuG = Record<string, { dosya: string | null; hat: string; evre: number; kaynak: string; bagli?: boolean }>;
@@ -48,8 +48,8 @@ const KAYNAK: Record<string, string> = {
   alphlet: 'dragon-alpha-yavru', alphyr: 'dragon-alpha-genc', alphadrake: 'dragon-alpha-adult-a',
   omeglet: 'dragon-omega-yavru', omegyr: 'dragon-omega-genc', omegadrake: 'dragon-omega-adult',
   deltlet: 'dragon-delta-yavru', deltyr: 'dragon-delta-genc', deltadrake: 'dragon-delta-adult',
-  sigmlet: 'dragon-sigma-yavru', sigmyr: 'dragon-sigma-genc', sigmadrake: 'dragon-sigma-adult',
-  gamlet: 'dragon-gamma-yavru', gammyr: 'dragon-gamma-genc', gammadrake: 'dragon-gamma-adult',
+  sigmlet: 'dragon-sigma-yavru', sigmyr: 'dragon-sigma-genc', sigmadrake: 'dragon-sigma-adult-a',
+  gamlet: 'dragon-gamma-yavru', gammyr: 'dragon-gamma-genc', gammadrake: 'dragon-gamma-adult-a',
   alphawyrm: 'dragon-alpha-ancient-a', omegawyrm: 'dragon-omega-ancient', deltawyrm: 'dragon-delta-ancient',
   sigmawyrm: 'dragon-sigma-ancient', gammawyrm: 'dragon-gamma-ancient',
 };
@@ -85,7 +85,7 @@ describe('GORSEL-MUCEVHER-EJDERHA', () => {
       expect(files.has(`boss/${id}.webp`), id).toBe(true);
       expect(MU[id]!.kaynak.replace(/\.[^.]+$/, ''), id).toBe(KAYNAK[id]);
     }
-    expect(Object.values(MU).some((g) => /dragon-alpha-(adult|ancient)-b/.test(g.kaynak))).toBe(false);
+    expect(Object.values(MU).some((g) => /dragon-(alpha|sigma|gamma)-(adult|ancient)-b/.test(g.kaynak))).toBe(false);
   });
   it('savaş jetonu ve Dungeondex vitrini aynı görsel; ölçek boyut sınıfından (jetonOlcek yok)', () => {
     for (const id of ids) {

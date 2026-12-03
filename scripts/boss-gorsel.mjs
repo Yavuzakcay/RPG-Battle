@@ -54,7 +54,9 @@ const EVRE = ['yavru', 'genc', 'adult'];
 // kullanıcı kararı bekliyor): `boss-gorsel.json` `kadimEjderha` bölümünde `bagli`; -b sürümleri `bagli: false`. Alfa'da `-a` (kare) bağlı sürüm; `-b`
 // (geniş) `<kimlik>-b` adıyla kesilir, bağlanmaz.
 const KADIM_EJDERHA = { alphawyrm: 'dragon-alpha-ancient-a', omegawyrm: 'dragon-omega-ancient', deltawyrm: 'dragon-delta-ancient',
-  sigmawyrm: 'dragon-sigma-ancient', gammawyrm: 'dragon-gamma-ancient', 'alphadrake-b': 'dragon-alpha-adult-b', 'alphawyrm-b': 'dragon-alpha-ancient-b' };
+  sigmawyrm: 'dragon-sigma-ancient', gammawyrm: 'dragon-gamma-ancient', 'alphadrake-b': 'dragon-alpha-adult-b', 'alphawyrm-b': 'dragon-alpha-ancient-b',
+  // SIGMA-GAMMA-YENI-BICIM: Sigma (kristal couatl) ve Gamma (ametist basilisk) Yetişkin'in geniş ikinci sürümü (Alfa'daki gibi bağlı değil).
+  'sigmadrake-b': 'dragon-sigma-adult-b', 'gammadrake-b': 'dragon-gamma-adult-b' };
 const lumOf = (r, g, b) => 0.299 * r + 0.587 * g + 0.114 * b;
 const chromaOf = (r, g, b) => Math.max(r, g, b) - Math.min(r, g, b);
 /**
@@ -62,21 +64,21 @@ const chromaOf = (r, g, b) => Math.max(r, g, b) - Math.min(r, g, b);
  * taşan efekt (`renk(r,g,b,zeminL)`, kapama yarıçapı `r`, isteğe bağlı kaynak kutusu `alan` 0–1). `kopuk`: kopuk küçük parçalar.
  */
 const DUZELT = {
-  gamlet: { zemin: 'izgara' },
   // Ayak altındaki çizilmiş oval gölge: nötr, zeminden koyu ama kontur siyahından açık.
   omegadrake: { efekt: [{ renk: (r, g, b, L) => chromaOf(r, g, b) < 22 && lumOf(r, g, b) > 30 && lumOf(r, g, b) < L - 3, r: 5, alan: [0, 0.6, 1, 1] }] },
   // Başı saran mor dış hale (eldeki yeşil küre kalır).
   deltadrake: { efekt: [{ renk: (r, g, b) => Math.min(r, b) - g > 12 && Math.abs(r - b) < 90, r: 7 }] },
   deltawyrm: { efekt: [{ renk: (r, g, b) => Math.min(r, b) - g > 12 && Math.abs(r - b) < 90, r: 7 }] },
-  // Ağızdan taşan turuncu parıltı (gökkuşağı) ve gövde dışındaki parıltı yıldızları.
-  sigmadrake: { efekt: [{ renk: (r, g, b) => r - b > 14, r: 6, alan: [0.86, 0.28, 1, 0.45] }], kopuk: true },
   // Ağızdan çıkan şimşek: gövdeye bağlı değil.
   // Şimşek ve mavi parıltısı; çenenin koyu konturu sınır (yalnız dış zemine bağlı pikseller silinir).
   alphadrake: { efekt: [{ renk: (r, g, b, L) => (lumOf(r, g, b) > L + 6 && b > r + 8) || lumOf(r, g, b) > 165, r: 1, alan: [0.83, 0.3, 1, 0.47] }], kopuk: true },
 };
-/** Kimlik → ham dosya adı (uzantısız). Alfa Yetişkin'de iki seçenek var: `-a` bağlanır, `dragon-alpha-adult-b` yedek kalır. */
+/**
+ * Kimlik → ham dosya adı (uzantısız). Alfa, Sigma ve Gamma Yetişkin'de iki seçenek var: `-a` (kare) bağlanır, `-b` (geniş) yedek kalır.
+ * SIGMA-GAMMA-YENI-BICIM (2026-12-03): Sigma ve Gamma hatları yeniden çizildi (v2); eski hamlar assets-ham/dragon/eski/.
+ */
 const MUCEVHER_DOSYA = Object.fromEntries(Object.entries(MUCEVHER).flatMap(([hat, ids]) =>
-  ids.map((id, i) => [id, `dragon-${hat}-${EVRE[i]}${hat === 'alpha' && i === 2 ? '-a' : ''}`])));
+  ids.map((id, i) => [id, `dragon-${hat}-${EVRE[i]}${['alpha', 'sigma', 'gamma'].includes(hat) && i === 2 ? '-a' : ''}`])));
 // Kadim yaratıklar (data/canavarlar-kadim.json): görseli olanlar. Ember Egg'in kendi çizimi yok: jetonu eşya ikonu (KADIM_ESYA).
 const KADIM = ['tutsak-dragon', 'dragon-of-hexonia-a', 'dragon-of-hexonia-b', 'kozmik-anka', 'kozmik-anka-savas', 'ocean-nightmare', 'titan-of-nightmare'];
 /** Görseli başka bir kaydınkiyle aynı olan varyantlar (kimlik → görselin sahibi). */
@@ -194,7 +196,7 @@ if (!DRY) {
   }
   const order = (o, list) => Object.fromEntries(list.filter((id) => o[id]).map((id) => [id, o[id]]));
   const out = {
-    _not: 'BOSS-GORSEL-1: Mühür Ruhu yaratık görselleri; scripts/boss-gorsel.mjs üretir (kaynak depo dışı assets-ham/boss/; ejderhalar assets-ham/dragon/), elle düzenlenmez. `dosya` public/ altındaki yol; görsel yoksa null (jeton yedek görünüme düşer). `olcek`: jeton görsel boyutu boss yüksekliğine göre (Sv.1 0.25, Sv.2 0.6, Sv.3 1); görsele gömülmez. `mucevher` (GORSEL-MUCEVHER-EJDERHA): 15 mücevher ejderhası (`hat`, `evre` 1 Yavru / 2 Genç / 3 Yetişkin, `kaynak` ham dosya); ölçek yok, jeton boyutu boyut sınıfından; scripts/katalog-f2-kadim.mjs `avatar` olarak bağlar. `kadim` (KATALOG-DEX-DENGE-HAZIRLIK): kadim yaratıklar, aynı biçim; `ortak` = görseli paylaşılan kaydın kimliği (ayrı dosya yok); `esya` (IKON-KUCUK-TUR) = jetonu eşya ikonu olan kayıt (Ember Egg → Kor Yumurtası); `ayna`: kaynak yatay aynalandı (yan tabloda `yon: sol`). `ana` (BOSS-IMZA-GORSEL): üç ana boss (hex = Hex, Princeps Tenebrarum; tarvok = Dağezen Tarvok; mora = Al-İha Mora; adlar i18n `dex.pro.anaBoss`), `icBosluk` iç boşluk kipi (yok: yalnız kenardan; saf: kapalı alanda yalnız saf #FF00FF). `kadimEjderha` (EJDERHA-ICE-AKTAR): beş kadim taş ejderhası (`evre` 4) ve Alfa `-b` (geniş) sürümleri; kesildi; beş kadim ejderha MONSTER-BOSS-DENGE'den beri Kadim evre olarak bağlı (`bagli: true`), `-b` sürümleri bağlı değil. Ejderha hamları assets-ham/dragon/. Kontrol: harita/belgeler/BOSS-GORSEL-KONTROL.md.',
+    _not: 'BOSS-GORSEL-1: Mühür Ruhu yaratık görselleri; scripts/boss-gorsel.mjs üretir (kaynak depo dışı assets-ham/boss/; ejderhalar assets-ham/dragon/), elle düzenlenmez. `dosya` public/ altındaki yol; görsel yoksa null (jeton yedek görünüme düşer). `olcek`: jeton görsel boyutu boss yüksekliğine göre (Sv.1 0.25, Sv.2 0.6, Sv.3 1); görsele gömülmez. `mucevher` (GORSEL-MUCEVHER-EJDERHA): 15 mücevher ejderhası (`hat`, `evre` 1 Yavru / 2 Genç / 3 Yetişkin, `kaynak` ham dosya); ölçek yok, jeton boyutu boyut sınıfından; scripts/katalog-f2-kadim.mjs `avatar` olarak bağlar. `kadim` (KATALOG-DEX-DENGE-HAZIRLIK): kadim yaratıklar, aynı biçim; `ortak` = görseli paylaşılan kaydın kimliği (ayrı dosya yok); `esya` (IKON-KUCUK-TUR) = jetonu eşya ikonu olan kayıt (Ember Egg → Kor Yumurtası); `ayna`: kaynak yatay aynalandı (yan tabloda `yon: sol`). `ana` (BOSS-IMZA-GORSEL): üç ana boss (hex = Hex, Princeps Tenebrarum; tarvok = Dağezen Tarvok; mora = Al-İha Mora; adlar i18n `dex.pro.anaBoss`), `icBosluk` iç boşluk kipi (yok: yalnız kenardan; saf: kapalı alanda yalnız saf #FF00FF). `kadimEjderha` (EJDERHA-ICE-AKTAR): beş kadim taş ejderhası (`evre` 4) ve Alfa `-b` (geniş) sürümleri; kesildi; beş kadim ejderha MONSTER-BOSS-DENGE’den beri Kadim evre olarak bağlı (`bagli: true`), `-b` sürümleri (Alfa Yetişkin ve Kadim, SIGMA-GAMMA-YENI-BICIM’den beri Sigma ve Gamma Yetişkin geniş sürümleri) bağlı değil. SIGMA-GAMMA-YENI-BICIM: Sigma kristal couatl, Gamma ametist basilisk (v2 hamlar; eskiler assets-ham/dragon/eski/). Ejderha hamları assets-ham/dragon/. Kontrol: harita/belgeler/BOSS-GORSEL-KONTROL.md.',
     olcek: OLCEK,
     gorseller: order(gorseller, [...MUHUR_IDS, ...Object.keys(gorseller).filter((id) => !MUHUR_IDS.includes(id))]),
     mucevher: order(mucevher, MUCEVHER_IDS),
