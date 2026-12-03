@@ -2,6 +2,19 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: MORA-GUC-BAGLA B5 (2026-12-03, kural sürümü 119) — eşliksiz Mora, yerel `icerik/` ile; zincir DC 18 (veri) ve 16 (yalnız ölçüm)
+
+Kurulum: `npx vite-node src/sim/moraTamGuc.ts -- 100 --seviye <15|16|17> --parti boss-hedef --senaryo col [--zincir-dc 16]` (Çöl, Normal,
+tohum 1–100). Hedef (BOSS-AYAR-2): 16. seviyede ≈ %20, kabul %15–30. Ayrıntı ve güç dökümü `harita/belgeler/MORA-TAM-GUC.md`.
+
+| Sv. | DC 18: kazanım | ort. tur | başarılı atlama / savaş | DC 16: kazanım | ort. tur | başarılı atlama / savaş |
+|---|---|---|---|---|---|---|
+| 15 | %25 | 11,2 | 11,5 | %34 | 11,3 | 7,3 |
+| 16 | **%33** (kabulün 3 puan üstü) | 12,1 | 12,1 | %55 | 12,9 | 8,4 |
+| 17 | %63 | 11,6 | 8,4 | %74 | 10,6 | 5,4 |
+
+DC değişmedi (18). Aralık dışı: 16. seviye %33 (kabul üst sınırı %30); karar bekliyor.
+
 ## Not: MORA-CUBBE-VE-DENGE 3 (2026-11-30, kural sürümü 118) — eşliksiz Mora; **icerik/ olmadan, fikstürle ölçüldü; yerelde yeniden ölçülecek**
 
 > ⚠ Bulut ortamında yerel `icerik/` yok: alt sınıflar test fikstüründen (SRD 12). Mora'nın paket alt sınıfları (Wizard `aldatma-ogretisi`,

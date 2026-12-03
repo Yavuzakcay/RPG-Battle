@@ -45,6 +45,10 @@ const party = opt('--parti') ?? 'boss-hedef';
 const scenarios = (opt('--senaryo') ?? 'col').split(',');
 const bossId = opt('--boss') ?? 'mora';
 const out = opt('--yaz');
+/** MORA-GUC-BAGLA B5: zincir DC'si yalnız bu ölçümde (veri değişmez; `--zincir-dc 16`). */
+const dcOverride = opt('--zincir-dc') !== undefined ? Number(opt('--zincir-dc')) : undefined;
+/** MORA-GUC-BAGLA B5: özet satırı (JSON) bu dosyaya eklenir (`--ozet <yol>`). */
+const ozet = opt('--ozet');
 setPartyKind(party as never);
 type Boss = { id: string; normal: Record<string, number> };
 const row = (data.bosslar as unknown as Boss[]).find((b) => b.id === bossId);
@@ -135,8 +139,12 @@ for (const sid of scenarios) {
   for (let i = 0; i < runs; i++) {
     const rng = seeded(1 + i);
     let state: BattleState = setupBattle(sc, rng, level);
-    const B = Object.values(state.combatants).find((c) => c.bossProfil?.zihinAtlama) ?? Object.values(state.combatants).find((c) => c.bossProfil);
+    let B = Object.values(state.combatants).find((c) => c.bossProfil?.zihinAtlama) ?? Object.values(state.combatants).find((c) => c.bossProfil);
     if (!B) throw new Error('boss savaşta yok');
+    if (dcOverride !== undefined && B.bossProfil?.zihinAtlama) {
+      B = { ...B, bossProfil: { ...B.bossProfil, zihinAtlama: { ...B.bossProfil.zihinAtlama, dc: dcOverride } } };
+      state = { ...state, combatants: { ...state.combatants, [B.id]: B } };
+    }
     if (i === 0 && sid === scenarios[0]) addRuntimePowers(B);
     const seen = new Map<string, number>();
     const slotSeen = new Map<string, number>();
@@ -319,4 +327,11 @@ lines.push('```');
 lines.push(...dump);
 lines.push('```');
 const text = lines.join('\n') + '\n';
+if (ozet) {
+  const { appendFileSync } = await import('node:fs');
+  const per = (k: string) => +(((tally.get(k)?.times ?? 0) / N).toFixed(2));
+  const res = Object.fromEntries([...resTally].map(([k, t]) => [k, { start: t.start, harcama: +(t.spent / N).toFixed(2), kazanma: +(t.gained / N).toFixed(2) }]));
+  appendFileSync(ozet, JSON.stringify({ seviye: level, dc: dcOverride ?? sheet.bossProfili?.zihinAtlama?.dc, parti: party, senaryo: scenarios.join(','), savas: N, kazanim: wins,
+    tur: +(rounds / N).toFixed(1), olen: +(dead / N).toFixed(2), atlama: per('zihin:atla'), basari: per('zihin:basari'), res }) + '\n');
+}
 if (out) { const { writeFileSync } = await import('node:fs'); writeFileSync(out, text); console.log(`yazıldı: ${out}`); } else console.log(text);

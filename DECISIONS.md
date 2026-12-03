@@ -2,6 +2,18 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## MORA-GUC-BAGLA B5: ölçüm (2026-12-03; kural sürümü 119, veri değişmedi)
+
+- **Ölçüm aracı:** `src/sim/moraTamGuc.ts` iki seçenek aldı (yalnız sim): `--zincir-dc N` (savaş başında bossun `bossProfil.zihinAtlama.dc`'si
+  ezilir; veri değişmez) ve `--ozet <dosya>` (savaş başına özet satırı JSON: kazanım, tur, ölen, atlama, kaynak harcama/kazanma).
+- **Sonuç (Çöl, boss-hedef, 100 tohum, yerel `icerik/`):** DC 18: 15 %25, 16 %33, 17 %63; DC 16: 15 %34, 16 %55, 17 %74. Tablo
+  `harita/belgeler/MORA-TAM-GUC.md` başında ve `DENGE.md`'de. Zincir DC'si 18 kaldı (görev kuralı). 16. seviye %33, kabulün (%15–30) 3 puan
+  üstü: karar bekliyor.
+- **112 imzası iddiası doğrulandı:** okunmayan profil alanının 112 imzasını değiştirmesi davranış farkı değil; `bossSignature` olay
+  günlüğünün JSON'unu özetliyor ve kurulum olayları savaşçının kopyasını (`bossProfil` dahil) taşıyor. Sonuç imzası (can/yaşam/konum) aynı.
+  Önbellek ya da sıralama anahtarı yok. Öneri: davranış regresyonunda sonuç imzası (`mc3EskiYeni.ts` `signature` biçimi).
+- `MORA-TAM-GUC.md` 16. seviye DC 18 savaşlarının güç dökümüyle yeniden yazıldı (B1 sayacı: komut/olay akışından).
+
 ## MORA-GUC-BAGLA B4: Mora imza eşyaları ve Korku Yükleri (2026-12-03; kural sürümü 119, kayıt sürümü aynı)
 
 - **Korku Beslemesi (ilk yarı) bağlandı:** Filakteri Sarkacı `paket.s119` (yalnız 119+ kurulan savaşçıya; `paket/bag.ts` `itemBag`): `aura` 60 ft, düşmanlar, `turBasi`, 1d8 psişik, yalnız Frightened. Aura ilkeline isteğe bağlı `hedefDurum` alanı eklendi (`ilkelSema.ts`; `paket/core.ts` `auraSpec` → K54b `AuraSpec.requires`); belge `PAKET-ILKELLER.md` yeniden üretildi. Durum `planli` → `kismi`.
