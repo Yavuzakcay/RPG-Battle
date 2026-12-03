@@ -12,6 +12,9 @@ import { AYAR, crAyar, egri, zarHedef } from './lib/boss-egri.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const P = (p) => path.join(ROOT, p);
+// DENGE-DUZELT 5: nefes eklerinin saldırı eki tablosunda yazılmayan parçası (itme, çekme, konsantrasyon kaybı, iyileşme engeli,
+// direnç kaybı) 109+ `data/katalog-gucler.json` `ekler` katmanında savaşta uygulanır; kayıttaki not ve ek durumu bunu yazar.
+const KATALOG_GUC = fs.existsSync(P('data/katalog-gucler.json')) ? JSON.parse(fs.readFileSync(P('data/katalog-gucler.json'), 'utf8')).canavarlar ?? {} : {};
 const KAYNAK = 'katalog-f2';
 /** Önceki F2 sürümünün kimlikleri (KATALOG-F2-DUZELT öncesi; veriden ve açıklamalardan silinir). */
 const ESKI = /^(continent-dragon|ancient-continent-spirit|cosmic-phoenix|abyssal-star-nightmare|(young-|adult-)?(alpha|omega|delta|sigma|gamma)-jewel-dragon(-wyrmling)?)$/;
@@ -87,6 +90,9 @@ const HATLAR = {
     kimlik: ['gamlet', 'gammyr', 'gammadrake', 'gammawyrm'],
     // MONSTER-BOSS-DENGE: Gamma bütün evrelerde uçmaz (uçuş hızı kalktı; Sigma uçar).
     hiz: { yurume: [30, 40, 40] }, kanatsiz: true, bacaksiz: true,
+    // DENGE-DUZELT 3: Yetişkin ve Kadim efsanevi Tail turda en çok bir kez (`oncePerTurn`; Gammadrake/Gammawyrm turda 3 Tail ile
+    // savaşı tek başına bitiriyordu). Yavru ve Genç'te efsanevi eylem yok.
+    kuyrukTurdaBir: true,
     evre: [{ cr: '8', ac: 18, hp: 175, dc: 16, yet: 'str', zar: '8d8' }, { cr: '20', ac: 21, hp: 340, dc: 22, yet: 'str', zar: '12d8' }, { cr: '30', ac: 25, hp: 650, dc: 26, yet: 'str', zar: '20d10' }],
     ek: [{ tr: ' ve 10 ft çekilir', en: 'is pulled 10 feet' },
       { tr: ', 15 ft çekilir ve hızı 0 olur', en: 'is pulled 15 feet and its Speed becomes 0' },
@@ -547,6 +553,8 @@ function gemDragon(hat, i) {
   const adult = i >= 2;
   const tail = adult ? melee('Tail', bonus, biteDice, 'bludgeoning', 20, 0) : null;
   const breathName = `${EN_TUR(type)} Breath`;
+  // Nefes ekinin tamamı savaşta: saldırı eki + 109+ katalog-gucler `ekler` (ya da ek yalnız saldırı eki tablosunda ve eksiği yok).
+  const katmanli = !!KATALOG_GUC[id]?.ekler?.[breathName] || (!!H.ekVeri[j] && !H.ekEksik?.[j]);
   const ek = H.ek[j];
   const breath = saveAttack(breathName, { ability: E.yet, dc: E.dc, dice: zar, type, recharge: 5,
     area: { shape: 'cone', sizeFt: S.cone, origin: 'self', targets: 'all' }, failText: `the target ${ek.en}` });
@@ -573,7 +581,7 @@ function gemDragon(hat, i) {
     ['action', `${breathName} (Recharge 5–6)`, `${S.cone} ft konideki herkes DC ${E.dc} ${E.yet.toUpperCase()} kurtarma zarı atar; kaybeden ${zar} ${trT} hasarı alır${ek.tr}, başaran yarısını.${sonra ? ` ${sonra.tr}` : ''}`,
       `${breath.damage}${sonra ? ` ${sonra.en}` : ''}`],
     ...(adult ? [
-      ['legendary', 'Tail', 'Bir Tail saldırısı yapar.', 'The dragon makes one Tail attack.'],
+      ['legendary', 'Tail', `Bir Tail saldırısı yapar${H.kuyrukTurdaBir ? ' (turda en çok bir kez)' : ''}.`, `The dragon makes one Tail attack${H.kuyrukTurdaBir ? ' (at most once per round)' : ''}.`],
       ['legendary', sweepName, `10 ft içindekiler DC ${E.dc} DEX kurtarma zarı atar; kaybeden ${spaced(clawDice)} ezici hasar alır ve Prone olur.${H.kanatsiz ? ' Gövdesini savurur (kanatsız).' : ' Kanat çırpar.'}`,
         `Dexterity Saving Throw: DC ${E.dc}, each creature within 10 feet. Failure: ${spaced(clawDice)} Bludgeoning damage and the Prone condition.`],
       ['legendary', 'Elemental Pulse', `20 ft içindekiler DC ${E.dc} CON kurtarma zarı atar; kaybeden ${pulseDice} ${trT} hasarı alır, başaran yarısını.`,
@@ -595,13 +603,13 @@ function gemDragon(hat, i) {
       ...(H.amfibi ? ['Trait: Sea Camouflage (suda gizlenme avantajı)'] : []),
       ...(i === 1 ? ['Trait: Mount Bond (binek bağı ve binicinin kazanımları)'] : []),
       ...(adult ? ['Trait: Attribute 20 Lock (Taşıyıcı\'nın nitelik pasifi)'] : []),
-      `${breathName}: ${ek.tr.replace(/^, /, '').replace(/^ ve /, '')} — yalnız veriyle bağlanan durumlar uygulanır`,
+      ...(katmanli ? [] : [`${breathName}: ${ek.tr.replace(/^, /, '').replace(/^ ve /, '')} — yalnız veriyle bağlanan durumlar uygulanır`]),
       `Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/${clawName}${adult ? '/Tail, Body Sweep/Wing Buffet, Elemental Pulse' : ''}, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar`,
     ],
-    riders: { Bite: bite.ek, ...(H.ekVeri[j] ? { [breathName]: { ...H.ekVeri[j], ...(H.ekEksik?.[j] ? { status: 'kısmen', unsupported: H.ekEksik[j] } : { status: 'uygulandı' }) } } : {}) },
+    riders: { Bite: bite.ek, ...(H.ekVeri[j] ? { [breathName]: { ...H.ekVeri[j], ...(H.ekEksik?.[j] && !katmanli ? { status: 'kısmen', unsupported: H.ekEksik[j] } : { status: 'uygulandı' }) } } : {}) },
     dex: { type: 'dragon', alignment: H.hizalanma, conditionImmunities: [], ...(climb ? { tirmanma: climb } : {}), ...(H.suzulme ? { suzulme: true } : {}) },
     ...(adult ? { efsanevi: { uses: 3, srd: 'KATALOG-F2 (KATALOG-F2-OZELLIKLER.md §6): Yetişkin ve Kadim Efsanevi Eylem hakkı 3/tur (MONSTER-BOSS-DENGE, kural sürümü 120; önce 2); SRD 5.2.1: her eylem 1 hak; değerler türetildi', actions: [
-      { id: 'tail', tr: 'Kuyruk', en: 'Tail', kind: 'strike', attack: 'Tail' },
+      { id: 'tail', tr: 'Kuyruk', en: 'Tail', kind: 'strike', attack: 'Tail', ...(H.kuyrukTurdaBir ? { oncePerTurn: true } : {}) },
       { id: slug(sweepName), tr: H.kanatsiz ? 'Gövde Savuruşu' : 'Kanat Darbesi', en: sweepName, kind: 'save', oncePerTurn: true, save: 'dex', dc: E.dc, area: { shape: 'emanation', sizeFt: 10, origin: 'self' }, damage: clawDice, damageType: 'bludgeoning', conditions: ['Prone'] },
       { id: 'elemental-pulse', tr: 'Element Nabzı', en: 'Elemental Pulse', kind: 'save', oncePerTurn: true, save: 'con', dc: E.dc, half: true, area: { shape: 'emanation', sizeFt: 20, origin: 'self' }, damage: pulseDice, damageType: type },
     ] } } : {}),
@@ -695,7 +703,12 @@ fs.writeFileSync(gp, g);
 // MONSTER-BOSS-DENGE Bölüm 4: sim:boss satırları, evre başına eşliksiz (Normal = Kolay = tek ejderha; karar bekliyor: eşlik yok).
 // Parti seviyesi Yavru 5, Genç 10, Yetişkin 15, Kadim 20; senaryo hattın hasar türüne göre Mühür Ruhu çizgisinin haritası.
 const SIM_SENARYO = { radiant: 'k35-kasaba-demirci-tapinak', necrotic: 'orman-kemik', psychic: 'k29-col-sutun-harabesi', thunder: 'k29-col-kanyon-nehri', force: 'k29-dag-karakol' };
+// DENGE-DUZELT 4: Sigma, Omega, Delta Yavru ve Genç hedef parti seviyesi +2 (7, 12); Alfa ve Gamma aynı.
 const SIM_SEVIYE = [5, 10, 15, 20];
+// DENGE-DUZELT 5: Alfa deniz ejderi; ölçüm derin suyu en çok olan mevcut haritada (Bataklık Adaları, 132 derin su altıgeni; önce
+// Kanyon Nehri, karada yakın dövüşe yetişemiyordu). Statlar aynı.
+const SIM_SENARYO_HAT = { alpha: 'k29-batak-adalar' };
+const SIM_SEVIYE_HAT = { sigma: [7, 12, 15, 20], omega: [7, 12, 15, 20], delta: [7, 12, 15, 20] };
 {
   const sp = P('data/sim-boss.json');
   const sb = JSON.parse(fs.readFileSync(sp, 'utf8'));
@@ -703,7 +716,7 @@ const SIM_SEVIYE = [5, 10, 15, 20];
   for (const hat of ['sigma', 'omega', 'delta', 'alpha', 'gamma']) {
     HATLAR[hat].kimlik.forEach((id, i) => {
       const nm = out.canavarlar.find((x) => x.id === id)?.name ?? id;
-      sb.bosslar.push({ id, ad: `${nm} (${STAGES[i].tr})`, senaryo: SIM_SENARYO[HATLAR[hat].hasar], seviye: SIM_SEVIYE[i], normal: { [id]: 1 }, kolay: { [id]: 1 }, element: HATLAR[hat].hasar, hat, evre: i + 1, mucevher: true });
+      sb.bosslar.push({ id, ad: `${nm} (${STAGES[i].tr})`, senaryo: SIM_SENARYO_HAT[hat] ?? SIM_SENARYO[HATLAR[hat].hasar], seviye: (SIM_SEVIYE_HAT[hat] ?? SIM_SEVIYE)[i], normal: { [id]: 1 }, kolay: { [id]: 1 }, element: HATLAR[hat].hasar, hat, evre: i + 1, mucevher: true });
     });
   }
   fs.writeFileSync(sp, `${JSON.stringify(sb, null, 2)}

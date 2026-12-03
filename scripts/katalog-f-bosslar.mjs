@@ -324,7 +324,7 @@ JSON.parse(efsText);
 fs.writeFileSync('data/efsanevi.json', efsText);
 // canavar-yetenekleri.json tek boşluk girintili, sonda satır sonu yok (özgün biçim).
 fs.writeFileSync('data/canavar-yetenekleri.json', JSON.stringify(yetenek, null, 1));
-// sim:boss satırları (§7): çizgi başına Sv.1 (3. seviye), Sv.2 (9. seviye), Sv.3 (20. seviye; 12 sınıflık duman partileri).
+// sim:boss satırları (§7): çizgi başına Sv.1 (3. seviye), Sv.2 (11. seviye; DENGE-DUZELT 4, önce 9), Sv.3 (20. seviye; 12 sınıflık duman partileri).
 const SENARYO = { ates: 'volkan', soguk: 'k29-buzul-kayalik', yildirim: 'k29-dag-kayalik', gurultu: 'k29-col-kanyon-nehri', asit: 'k29-batak-cukur',
   zehir: 'derin-mantar', isilti: 'k35-kasaba-demirci-tapinak', nekrotik: 'orman-kemik', psisik: 'k29-col-sutun-harabesi', kuvvet: 'k29-dag-karakol' };
 const simBoss = read('data/sim-boss.json');
@@ -338,7 +338,7 @@ for (const b of B) {
   const sen = SENARYO[b.cizgi];
   simBoss.bosslar.push(
     { id: s1.id, ad: `${cap(s1.id)} (Sv.1)`, senaryo: sen, seviye: 3, normal: { [s1.id]: 2 }, kolay: { [s1.id]: 1 }, element: b.el, cizgi: b.cizgi, katalog: true },
-    { id: s2.id, ad: `${cap(s2.id)} (Sv.2)`, senaryo: sen, seviye: 9, normal: { [s2.id]: 1, [s1.id]: 2 }, kolay: { [s2.id]: 1 }, element: b.el, cizgi: b.cizgi, katalog: true },
+    { id: s2.id, ad: `${cap(s2.id)} (Sv.2)`, senaryo: sen, seviye: 11, normal: { [s2.id]: 1, [s1.id]: 2 }, kolay: { [s2.id]: 1 }, element: b.el, cizgi: b.cizgi, katalog: true },
     { id: b.id, ad: `${b.ad} (Sv.3)`, senaryo: sen, seviye: sv3Seviye(b.cr), normal: { [b.id]: 1, [s2.id]: 1 }, kolay: { [b.id]: 1 }, element: b.el, cizgi: b.cizgi, katalog: true },
   );
 }

@@ -2,6 +2,16 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## DENGE-DUZELT 3: Gamma Yetişkin ve Kadim efsanevi kuyruğu turda bir (2026-12-04; kural sürümü değişmedi)
+
+- Üretici `katalog-f2-kadim.mjs` Gamma hattında `kuyrukTurdaBir`: Gammadrake ve Gammawyrm efsanevi Tail eyleminde `oncePerTurn` (motorda
+  zaten olan alan; Yavru/Genç'te efsanevi eylem yok). Efsanevi eylemler veri sırasıyla denendiği için Tail (20 ft erişim) her hakkı
+  alıyordu; artık turdaki 2. ve 3. hak Body Sweep ya da Elemental Pulse (Gammawyrm 5 savaş: Tail 29, Body Sweep 22, Pulse 40).
+- 100 tohum (hazırlıklı, Normal, iki parti): Gammadrake %23 → %20 (yalnız sınır), Gammawyrm %1 → %1. Tek CR turu: Gammadrake 22 → 20
+  (−2), Gammawyrm 29 → 26 (−3); evre sırası Gammyr 19 < 20 < 26. Sonuç: **Gammadrake %62** (aralıkta), **Gammawyrm %6** (aralık dışı;
+  tur sınırı doldu). Gammawyrm'de parti bossa savaş başına ≈300 hasar verebiliyor (can 669 → 26 CR'de 585); k18 partisi 20. seviyede
+  5. seviye seçimleriyle kuruluyor (DENGE-DUZELT 2 açığı), karar bekliyor.
+
 ## DENGE-DUZELT 2: Mora'da 20. seviyenin 18'den zor çıkması (2026-12-04; kural sürümü değişmedi)
 
 - **Tanı (20 tohum, eşliksiz Mora, Çöl, zincir DC 18):** 18. seviye %80, 20. seviye %25. 20'de Mora'nın zincir atlaması 23,95 / 11,30,

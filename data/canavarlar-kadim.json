@@ -1558,7 +1558,6 @@
     "Boyut: 1×1 = Medium; çok altıgen yalnız multiHex açıkken",
     "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
     "Trait: Sea Camouflage (suda gizlenme avantajı)",
-    "Thunder Breath: 10 ft itilir ve Prone olur — yalnız veriyle bağlanan durumlar uygulanır",
     "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Claw, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
    ],
    "creatureType": "dragon",
@@ -1575,8 +1574,7 @@
     },
     "Thunder Breath": {
      "prone": {},
-     "status": "kısmen",
-     "unsupported": "itme (109: katalog-gucler ekler)"
+     "status": "uygulandı"
     }
    }
   },
@@ -1666,7 +1664,6 @@
     "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
     "Trait: Sea Camouflage (suda gizlenme avantajı)",
     "Trait: Mount Bond (binek bağı ve binicinin kazanımları)",
-    "Thunder Breath: 15 ft itilir ve Prone olur — yalnız veriyle bağlanan durumlar uygulanır",
     "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Claw, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
    ],
    "creatureType": "dragon",
@@ -1683,8 +1680,7 @@
     },
     "Thunder Breath": {
      "prone": {},
-     "status": "kısmen",
-     "unsupported": "itme (109: katalog-gucler ekler)"
+     "status": "uygulandı"
     }
    }
   },
@@ -1784,7 +1780,6 @@
     "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
     "Trait: Sea Camouflage (suda gizlenme avantajı)",
     "Trait: Attribute 20 Lock (Taşıyıcı'nın nitelik pasifi)",
-    "Thunder Breath: 30 ft itilir, Prone olur ve konsantrasyonu bozulur — yalnız veriyle bağlanan durumlar uygulanır",
     "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Claw/Tail, Body Sweep/Wing Buffet, Elemental Pulse, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
    ],
    "creatureType": "dragon",
@@ -1801,8 +1796,7 @@
     },
     "Thunder Breath": {
      "prone": {},
-     "status": "kısmen",
-     "unsupported": "itme ve konsantrasyon kaybı (109: katalog-gucler ekler)"
+     "status": "uygulandı"
     }
    }
   },
@@ -1902,7 +1896,6 @@
     "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
     "Trait: Sea Camouflage (suda gizlenme avantajı)",
     "Trait: Attribute 20 Lock (Taşıyıcı'nın nitelik pasifi)",
-    "Thunder Breath: 30 ft itilir, Prone olur ve konsantrasyonu bozulur — yalnız veriyle bağlanan durumlar uygulanır",
     "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Claw/Tail, Body Sweep/Wing Buffet, Elemental Pulse, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
    ],
    "creatureType": "dragon",
@@ -1919,8 +1912,7 @@
     },
     "Thunder Breath": {
      "prone": {},
-     "status": "kısmen",
-     "unsupported": "itme ve konsantrasyon kaybı (109: katalog-gucler ekler)"
+     "status": "uygulandı"
     }
    }
   },
@@ -1929,7 +1921,7 @@
    "name": "Omeglet",
    "size": "M",
    "ac": 18,
-   "hp": 178,
+   "hp": 159,
    "speed": 40,
    "avatar": "boss/omeglet.webp",
    "abilities": {
@@ -1949,25 +1941,25 @@
     "stealth": 5
    },
    "darkvision": 120,
-   "cr": "10",
+   "cr": "9",
    "multiattack": true,
    "attacks": [
     {
      "name": "Bite",
-     "bonus": 10,
-     "damage": "9 (1d10 + 4) Piercing damage plus 7 (2d6) Necrotic damage.",
-     "damageDice": "1d10+4",
+     "bonus": 9,
+     "damage": "20 (3d10 + 4) Piercing damage plus 3 (1d6) Necrotic damage.",
+     "damageDice": "3d10+4",
      "damageType": "piercing",
-     "rider": "+ 2d6 necrotic",
+     "rider": "+ 1d6 necrotic",
      "ranged": false,
      "reachFt": 5,
      "repeat": 1
     },
     {
      "name": "Claw",
-     "bonus": 10,
-     "damage": "17 (3d8 + 4) Slashing damage.",
-     "damageDice": "3d8+4",
+     "bonus": 9,
+     "damage": "13 (2d8 + 4) Slashing damage.",
+     "damageDice": "2d8+4",
      "damageType": "slashing",
      "ranged": false,
      "reachFt": 5,
@@ -1976,10 +1968,10 @@
     {
      "name": "Necrotic Breath",
      "bonus": 0,
-     "damage": "Constitution Saving Throw: DC 17, each creature in a 30-foot Cone. Failure: 54 (12d8) Necrotic damage, and the target can't regain Hit Points for 1 round. Success: Half damage.",
+     "damage": "Constitution Saving Throw: DC 16, each creature in a 30-foot Cone. Failure: 49 (11d8) Necrotic damage, and the target can't regain Hit Points for 1 round. Success: Half damage.",
      "save": {
       "ability": "con",
-      "dc": 17,
+      "dc": 16,
       "halfOnSave": true
      },
      "ranged": true,
@@ -1987,7 +1979,7 @@
       30,
       30
      ],
-     "damageDice": "12d8",
+     "damageDice": "11d8",
      "damageType": "necrotic",
      "rider": "the target can't regain Hit Points for 1 round",
      "recharge": 5,
@@ -2008,7 +2000,6 @@
     "Boyut: 1×1 = Medium; çok altıgen yalnız multiHex açıkken",
     "Hız: Climb 30 ft (motorda yok)",
     "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
-    "Necrotic Breath: 1 tur iyileşemez — yalnız veriyle bağlanan durumlar uygulanır",
     "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Claw, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
    ],
    "creatureType": "dragon",
@@ -2017,7 +2008,7 @@
     "Bite": {
      "extra": [
       {
-       "dice": "2d6",
+       "dice": "1d6",
        "type": "necrotic"
       }
      ],
@@ -2030,7 +2021,7 @@
    "name": "Omegyr",
    "size": "L",
    "ac": 19,
-   "hp": 230,
+   "hp": 210,
    "speed": 40,
    "avatar": "boss/omegyr.webp",
    "abilities": {
@@ -2050,23 +2041,23 @@
     "stealth": 6
    },
    "darkvision": 120,
-   "cr": "16",
+   "cr": "15",
    "multiattack": true,
    "attacks": [
     {
      "name": "Bite",
-     "bonus": 13,
-     "damage": "22 (3d10 + 6) Piercing damage plus 3 (1d6) Necrotic damage.",
-     "damageDice": "3d10+6",
+     "bonus": 12,
+     "damage": "17 (2d10 + 6) Piercing damage plus 7 (2d6) Necrotic damage.",
+     "damageDice": "2d10+6",
      "damageType": "piercing",
-     "rider": "+ 1d6 necrotic",
+     "rider": "+ 2d6 necrotic",
      "ranged": false,
      "reachFt": 10,
      "repeat": 1
     },
     {
      "name": "Claw",
-     "bonus": 13,
+     "bonus": 12,
      "damage": "19 (3d8 + 6) Slashing damage.",
      "damageDice": "3d8+6",
      "damageType": "slashing",
@@ -2077,10 +2068,10 @@
     {
      "name": "Necrotic Breath",
      "bonus": 0,
-     "damage": "Constitution Saving Throw: DC 20, each creature in a 60-foot Cone. Failure: 58 (13d8) Necrotic damage, and the target can't regain Hit Points for 1 round. Success: Half damage.",
+     "damage": "Constitution Saving Throw: DC 19, each creature in a 60-foot Cone. Failure: 58 (13d8) Necrotic damage, and the target can't regain Hit Points for 1 round. Success: Half damage.",
      "save": {
       "ability": "con",
-      "dc": 20,
+      "dc": 19,
       "halfOnSave": true
      },
      "ranged": true,
@@ -2110,7 +2101,6 @@
     "Hız: Climb 40 ft (motorda yok)",
     "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
     "Trait: Mount Bond (binek bağı ve binicinin kazanımları)",
-    "Necrotic Breath: 1 tur iyileşemez — yalnız veriyle bağlanan durumlar uygulanır",
     "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Claw, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
    ],
    "creatureType": "dragon",
@@ -2119,7 +2109,7 @@
     "Bite": {
      "extra": [
       {
-       "dice": "1d6",
+       "dice": "2d6",
        "type": "necrotic"
       }
      ],
@@ -2222,7 +2212,6 @@
     "Hız: Climb 40 ft (motorda yok)",
     "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
     "Trait: Attribute 20 Lock (Taşıyıcı'nın nitelik pasifi)",
-    "Necrotic Breath: 1 tur iyileşemez ve en yüksek canı aldığı hasar kadar düşer — yalnız veriyle bağlanan durumlar uygulanır",
     "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Claw/Tail, Body Sweep/Wing Buffet, Elemental Pulse, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
    ],
    "creatureType": "dragon",
@@ -2239,8 +2228,7 @@
     },
     "Necrotic Breath": {
      "drainMax": {},
-     "status": "kısmen",
-     "unsupported": "iyileşme engeli (109: katalog-gucler ekler)"
+     "status": "uygulandı"
     }
    }
   },
@@ -2339,7 +2327,6 @@
     "Hız: Climb 40 ft (motorda yok)",
     "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
     "Trait: Attribute 20 Lock (Taşıyıcı'nın nitelik pasifi)",
-    "Necrotic Breath: 1 tur iyileşemez ve en yüksek canı aldığı hasar kadar düşer — yalnız veriyle bağlanan durumlar uygulanır",
     "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Claw/Tail, Body Sweep/Wing Buffet, Elemental Pulse, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
    ],
    "creatureType": "dragon",
@@ -2356,8 +2343,7 @@
     },
     "Necrotic Breath": {
      "drainMax": {},
-     "status": "kısmen",
-     "unsupported": "iyileşme engeli (109: katalog-gucler ekler)"
+     "status": "uygulandı"
     }
    }
   },
@@ -2366,7 +2352,7 @@
    "name": "Deltlet",
    "size": "M",
    "ac": 18,
-   "hp": 178,
+   "hp": 159,
    "speed": 30,
    "fly": 60,
    "avatar": "boss/deltlet.webp",
@@ -2387,25 +2373,25 @@
     "stealth": 5
    },
    "darkvision": 120,
-   "cr": "10",
+   "cr": "9",
    "multiattack": true,
    "attacks": [
     {
      "name": "Bite",
-     "bonus": 10,
-     "damage": "9 (1d10 + 4) Piercing damage plus 7 (2d6) Psychic damage.",
-     "damageDice": "1d10+4",
+     "bonus": 9,
+     "damage": "20 (3d10 + 4) Piercing damage plus 3 (1d6) Psychic damage.",
+     "damageDice": "3d10+4",
      "damageType": "piercing",
-     "rider": "+ 2d6 psychic",
+     "rider": "+ 1d6 psychic",
      "ranged": false,
      "reachFt": 5,
      "repeat": 1
     },
     {
      "name": "Claw",
-     "bonus": 10,
-     "damage": "17 (3d8 + 4) Slashing damage.",
-     "damageDice": "3d8+4",
+     "bonus": 9,
+     "damage": "13 (2d8 + 4) Slashing damage.",
+     "damageDice": "2d8+4",
      "damageType": "slashing",
      "ranged": false,
      "reachFt": 5,
@@ -2414,10 +2400,10 @@
     {
      "name": "Psychic Breath",
      "bonus": 0,
-     "damage": "Intelligence Saving Throw: DC 17, each creature in a 30-foot Cone. Failure: 54 (12d8) Psychic damage, and the target subtracts 1d4 from its next rolls. Success: Half damage.",
+     "damage": "Intelligence Saving Throw: DC 16, each creature in a 30-foot Cone. Failure: 49 (11d8) Psychic damage, and the target subtracts 1d4 from its next rolls. Success: Half damage.",
      "save": {
       "ability": "int",
-      "dc": 17,
+      "dc": 16,
       "halfOnSave": true
      },
      "ranged": true,
@@ -2425,7 +2411,7 @@
       30,
       30
      ],
-     "damageDice": "12d8",
+     "damageDice": "11d8",
      "damageType": "psychic",
      "rider": "the target subtracts 1d4 from its next rolls",
      "recharge": 5,
@@ -2446,7 +2432,6 @@
     "Boyut: 1×1 = Medium; çok altıgen yalnız multiHex açıkken",
     "Hız: Hover (motorda yok)",
     "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
-    "Psychic Breath: sonraki zarlarından 1d4 düşer — yalnız veriyle bağlanan durumlar uygulanır",
     "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Claw, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
    ],
    "creatureType": "dragon",
@@ -2455,7 +2440,7 @@
     "Bite": {
      "extra": [
       {
-       "dice": "2d6",
+       "dice": "1d6",
        "type": "psychic"
       }
      ],
@@ -2468,7 +2453,7 @@
    "name": "Deltyr",
    "size": "L",
    "ac": 19,
-   "hp": 250,
+   "hp": 230,
    "speed": 30,
    "fly": 80,
    "avatar": "boss/deltyr.webp",
@@ -2481,31 +2466,31 @@
     "cha": 17
    },
    "saves": {
-    "dex": 7,
-    "wis": 8
+    "dex": 6,
+    "wis": 7
    },
    "skills": {
-    "perception": 14,
-    "stealth": 7
+    "perception": 12,
+    "stealth": 6
    },
    "darkvision": 120,
-   "cr": "17",
+   "cr": "16",
    "multiattack": true,
    "attacks": [
     {
      "name": "Bite",
-     "bonus": 14,
-     "damage": "17 (2d10 + 6) Piercing damage plus 10 (3d6) Psychic damage.",
-     "damageDice": "2d10+6",
+     "bonus": 13,
+     "damage": "22 (3d10 + 6) Piercing damage plus 3 (1d6) Psychic damage.",
+     "damageDice": "3d10+6",
      "damageType": "piercing",
-     "rider": "+ 3d6 psychic",
+     "rider": "+ 1d6 psychic",
      "ranged": false,
      "reachFt": 10,
      "repeat": 1
     },
     {
      "name": "Claw",
-     "bonus": 14,
+     "bonus": 13,
      "damage": "19 (3d8 + 6) Slashing damage.",
      "damageDice": "3d8+6",
      "damageType": "slashing",
@@ -2516,10 +2501,10 @@
     {
      "name": "Psychic Breath",
      "bonus": 0,
-     "damage": "Intelligence Saving Throw: DC 21, each creature in a 60-foot Cone. Failure: 63 (14d8) Psychic damage, and the target subtracts 1d6 from its next rolls. Success: Half damage.",
+     "damage": "Intelligence Saving Throw: DC 20, each creature in a 60-foot Cone. Failure: 58 (13d8) Psychic damage, and the target subtracts 1d6 from its next rolls. Success: Half damage.",
      "save": {
       "ability": "int",
-      "dc": 21,
+      "dc": 20,
       "halfOnSave": true
      },
      "ranged": true,
@@ -2527,7 +2512,7 @@
       60,
       60
      ],
-     "damageDice": "14d8",
+     "damageDice": "13d8",
      "damageType": "psychic",
      "rider": "the target subtracts 1d6 from its next rolls",
      "recharge": 5,
@@ -2549,7 +2534,6 @@
     "Hız: Hover (motorda yok)",
     "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
     "Trait: Mount Bond (binek bağı ve binicinin kazanımları)",
-    "Psychic Breath: sonraki zarlarından 1d6 düşer — yalnız veriyle bağlanan durumlar uygulanır",
     "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Claw, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
    ],
    "creatureType": "dragon",
@@ -2558,7 +2542,7 @@
     "Bite": {
      "extra": [
       {
-       "dice": "3d6",
+       "dice": "1d6",
        "type": "psychic"
       }
      ],
@@ -2662,7 +2646,6 @@
     "Hız: Hover (motorda yok)",
     "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
     "Trait: Attribute 20 Lock (Taşıyıcı'nın nitelik pasifi)",
-    "Psychic Breath: 1 tur Stunned olur ve bütün dirençlerini 1 tur kaybeder — yalnız veriyle bağlanan durumlar uygulanır",
     "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Claw/Tail, Body Sweep/Wing Buffet, Elemental Pulse, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
    ],
    "creatureType": "dragon",
@@ -2686,8 +2669,7 @@
        "rounds": 1
       }
      ],
-     "status": "kısmen",
-     "unsupported": "direnç kaybı (109: katalog-gucler ekler)"
+     "status": "uygulandı"
     }
    }
   },
@@ -2787,7 +2769,6 @@
     "Hız: Hover (motorda yok)",
     "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
     "Trait: Attribute 20 Lock (Taşıyıcı'nın nitelik pasifi)",
-    "Psychic Breath: 1 tur Stunned olur ve bütün dirençlerini 1 tur kaybeder — yalnız veriyle bağlanan durumlar uygulanır",
     "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Claw/Tail, Body Sweep/Wing Buffet, Elemental Pulse, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
    ],
    "creatureType": "dragon",
@@ -2811,8 +2792,7 @@
        "rounds": 1
       }
      ],
-     "status": "kısmen",
-     "unsupported": "direnç kaybı (109: katalog-gucler ekler)"
+     "status": "uygulandı"
     }
    }
   },
@@ -2820,8 +2800,8 @@
    "id": "sigmlet",
    "name": "Sigmlet",
    "size": "M",
-   "ac": 18,
-   "hp": 159,
+   "ac": 17,
+   "hp": 140,
    "speed": 30,
    "fly": 60,
    "avatar": "boss/sigmlet.webp",
@@ -2834,31 +2814,31 @@
     "cha": 18
    },
    "saves": {
-    "dex": 6,
-    "wis": 5
+    "dex": 5,
+    "wis": 4
    },
    "skills": {
-    "perception": 9,
-    "stealth": 6
+    "perception": 7,
+    "stealth": 5
    },
    "darkvision": 120,
-   "cr": "9",
+   "cr": "8",
    "multiattack": true,
    "attacks": [
     {
      "name": "Bite",
-     "bonus": 9,
-     "damage": "20 (3d10 + 4) Piercing damage plus 3 (1d6) Radiant damage.",
-     "damageDice": "3d10+4",
+     "bonus": 8,
+     "damage": "15 (2d10 + 4) Piercing damage plus 7 (2d6) Radiant damage.",
+     "damageDice": "2d10+4",
      "damageType": "piercing",
-     "rider": "+ 1d6 radiant",
+     "rider": "+ 2d6 radiant",
      "ranged": false,
      "reachFt": 5,
      "repeat": 1
     },
     {
      "name": "Tail Lash",
-     "bonus": 9,
+     "bonus": 8,
      "damage": "13 (2d8 + 4) Slashing damage.",
      "damageDice": "2d8+4",
      "damageType": "slashing",
@@ -2869,10 +2849,10 @@
     {
      "name": "Radiant Breath",
      "bonus": 0,
-     "damage": "Constitution Saving Throw: DC 16, each creature in a 30-foot Cone. Failure: 49 (11d8) Radiant damage, and the target has the Blinded condition for 1 round. Success: Half damage.",
+     "damage": "Constitution Saving Throw: DC 15, each creature in a 30-foot Cone. Failure: 45 (10d8) Radiant damage, and the target has the Blinded condition for 1 round. Success: Half damage.",
      "save": {
       "ability": "con",
-      "dc": 16,
+      "dc": 15,
       "halfOnSave": true
      },
      "ranged": true,
@@ -2880,7 +2860,7 @@
       30,
       30
      ],
-     "damageDice": "11d8",
+     "damageDice": "10d8",
      "damageType": "radiant",
      "rider": "the target has the Blinded condition for 1 round",
      "recharge": 5,
@@ -2900,7 +2880,6 @@
    "unsupported": [
     "Boyut: 1×1 = Medium; çok altıgen yalnız multiHex açıkken",
     "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
-    "Radiant Breath: 1 tur Blinded olur — yalnız veriyle bağlanan durumlar uygulanır",
     "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Tail Lash, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
    ],
    "creatureType": "dragon",
@@ -2909,7 +2888,7 @@
     "Bite": {
      "extra": [
       {
-       "dice": "1d6",
+       "dice": "2d6",
        "type": "radiant"
       }
      ],
@@ -2933,7 +2912,7 @@
    "name": "Sigmyr",
    "size": "L",
    "ac": 19,
-   "hp": 210,
+   "hp": 200,
    "speed": 40,
    "fly": 80,
    "avatar": "boss/sigmyr.webp",
@@ -2954,16 +2933,16 @@
     "stealth": 7
    },
    "darkvision": 120,
-   "cr": "15",
+   "cr": "14",
    "multiattack": true,
    "attacks": [
     {
      "name": "Bite",
      "bonus": 12,
-     "damage": "17 (2d10 + 6) Piercing damage plus 7 (2d6) Radiant damage.",
+     "damage": "17 (2d10 + 6) Piercing damage plus 3 (1d6) Radiant damage.",
      "damageDice": "2d10+6",
      "damageType": "piercing",
-     "rider": "+ 2d6 radiant",
+     "rider": "+ 1d6 radiant",
      "ranged": false,
      "reachFt": 10,
      "repeat": 1
@@ -2981,7 +2960,7 @@
     {
      "name": "Radiant Breath",
      "bonus": 0,
-     "damage": "Constitution Saving Throw: DC 19, each creature in a 60-foot Cone. Failure: 58 (13d8) Radiant damage, and the target has the Blinded condition for 1 round. Success: Half damage.",
+     "damage": "Constitution Saving Throw: DC 19, each creature in a 60-foot Cone. Failure: 54 (12d8) Radiant damage, and the target has the Blinded condition for 1 round. Success: Half damage.",
      "save": {
       "ability": "con",
       "dc": 19,
@@ -2992,7 +2971,7 @@
       60,
       60
      ],
-     "damageDice": "13d8",
+     "damageDice": "12d8",
      "damageType": "radiant",
      "rider": "the target has the Blinded condition for 1 round",
      "recharge": 5,
@@ -3013,7 +2992,6 @@
     "Boyut: 2×2 = Large (3 altıgen); çok altıgen yalnız multiHex açıkken",
     "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
     "Trait: Mount Bond (binek bağı ve binicinin kazanımları)",
-    "Radiant Breath: 1 tur Blinded olur — yalnız veriyle bağlanan durumlar uygulanır",
     "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Tail Lash, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
    ],
    "creatureType": "dragon",
@@ -3022,7 +3000,7 @@
     "Bite": {
      "extra": [
       {
-       "dice": "2d6",
+       "dice": "1d6",
        "type": "radiant"
       }
      ],
@@ -3136,7 +3114,6 @@
     "Boyut: 3×3 = Huge (7 altıgen); çok altıgen yalnız multiHex açıkken",
     "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
     "Trait: Attribute 20 Lock (Taşıyıcı'nın nitelik pasifi)",
-    "Radiant Breath: 1 tur Blinded olur — yalnız veriyle bağlanan durumlar uygulanır",
     "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Tail Lash/Tail, Body Sweep/Wing Buffet, Elemental Pulse, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
    ],
    "creatureType": "dragon",
@@ -3259,7 +3236,6 @@
     "Boyut: 4×4 = Gargantuan (19 altıgen); çok altıgen yalnız multiHex açıkken",
     "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
     "Trait: Attribute 20 Lock (Taşıyıcı'nın nitelik pasifi)",
-    "Radiant Breath: 1 tur Blinded olur — yalnız veriyle bağlanan durumlar uygulanır",
     "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Tail Lash/Tail, Body Sweep/Wing Buffet, Elemental Pulse, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
    ],
    "creatureType": "dragon",
@@ -3370,7 +3346,6 @@
    "unsupported": [
     "Boyut: 1×1 = Medium; çok altıgen yalnız multiHex açıkken",
     "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
-    "Force Breath: 10 ft çekilir — yalnız veriyle bağlanan durumlar uygulanır",
     "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Tail Lash, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
    ],
    "creatureType": "dragon",
@@ -3471,7 +3446,6 @@
     "Boyut: 2×2 = Large (3 altıgen); çok altıgen yalnız multiHex açıkken",
     "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
     "Trait: Mount Bond (binek bağı ve binicinin kazanımları)",
-    "Force Breath: 15 ft çekilir ve hızı 0 olur — yalnız veriyle bağlanan durumlar uygulanır",
     "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Tail Lash, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
    ],
    "creatureType": "dragon",
@@ -3492,8 +3466,8 @@
    "id": "gammadrake",
    "name": "Gammadrake",
    "size": "H",
-   "ac": 21,
-   "hp": 420,
+   "ac": 20,
+   "hp": 335,
    "speed": 40,
    "avatar": "boss/gammadrake.webp",
    "abilities": {
@@ -3505,31 +3479,31 @@
     "cha": 21
    },
    "saves": {
-    "dex": 9,
-    "wis": 11
+    "dex": 8,
+    "wis": 10
    },
    "skills": {
-    "perception": 18,
-    "stealth": 9
+    "perception": 16,
+    "stealth": 8
    },
    "darkvision": 120,
-   "cr": "22",
+   "cr": "20",
    "multiattack": true,
    "attacks": [
     {
      "name": "Bite",
-     "bonus": 15,
-     "damage": "24 (3d10 + 8) Piercing damage plus 17 (5d6) Force damage.",
+     "bonus": 14,
+     "damage": "24 (3d10 + 8) Piercing damage plus 10 (3d6) Force damage.",
      "damageDice": "3d10+8",
      "damageType": "piercing",
-     "rider": "+ 5d6 force",
+     "rider": "+ 3d6 force",
      "ranged": false,
      "reachFt": 15,
      "repeat": 1
     },
     {
      "name": "Tail Lash",
-     "bonus": 15,
+     "bonus": 14,
      "damage": "26 (4d8 + 8) Slashing damage.",
      "damageDice": "4d8+8",
      "damageType": "slashing",
@@ -3539,7 +3513,7 @@
     },
     {
      "name": "Tail",
-     "bonus": 15,
+     "bonus": 14,
      "damage": "24 (3d10 + 8) Bludgeoning damage.",
      "damageDice": "3d10+8",
      "damageType": "bludgeoning",
@@ -3550,10 +3524,10 @@
     {
      "name": "Force Breath",
      "bonus": 0,
-     "damage": "Strength Saving Throw: DC 22, each creature in a 90-foot Cone. Failure: 77 (14d10) Force damage, and the target is pulled 30 feet, stops flying, and its Speed becomes 0. Success: Half damage.",
+     "damage": "Strength Saving Throw: DC 21, each creature in a 90-foot Cone. Failure: 66 (12d10) Force damage, and the target is pulled 30 feet, stops flying, and its Speed becomes 0. Success: Half damage.",
      "save": {
       "ability": "str",
-      "dc": 22,
+      "dc": 21,
       "halfOnSave": true
      },
      "ranged": true,
@@ -3561,7 +3535,7 @@
       90,
       90
      ],
-     "damageDice": "14d10",
+     "damageDice": "12d10",
      "damageType": "force",
      "rider": "the target is pulled 30 feet, stops flying, and its Speed becomes 0",
      "recharge": 5,
@@ -3582,7 +3556,6 @@
     "Boyut: 3×3 = Huge (7 altıgen); çok altıgen yalnız multiHex açıkken",
     "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
     "Trait: Attribute 20 Lock (Taşıyıcı'nın nitelik pasifi)",
-    "Force Breath: 30 ft çekilir, uçuşu biter ve hızı 0 olur — yalnız veriyle bağlanan durumlar uygulanır",
     "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Tail Lash/Tail, Body Sweep/Wing Buffet, Elemental Pulse, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
    ],
    "creatureType": "dragon",
@@ -3591,7 +3564,7 @@
     "Bite": {
      "extra": [
       {
-       "dice": "5d6",
+       "dice": "3d6",
        "type": "force"
       }
      ],
@@ -3603,8 +3576,8 @@
    "id": "gammawyrm",
    "name": "Gammawyrm",
    "size": "G",
-   "ac": 25,
-   "hp": 669,
+   "ac": 23,
+   "hp": 585,
    "speed": 40,
    "avatar": "boss/gammawyrm.webp",
    "abilities": {
@@ -3616,20 +3589,20 @@
     "cha": 23
    },
    "saves": {
-    "dex": 9,
-    "wis": 14
+    "dex": 8,
+    "wis": 13
    },
    "skills": {
-    "perception": 23,
-    "stealth": 9
+    "perception": 21,
+    "stealth": 8
    },
    "darkvision": 120,
-   "cr": "29",
+   "cr": "26",
    "multiattack": true,
    "attacks": [
     {
      "name": "Bite",
-     "bonus": 19,
+     "bonus": 18,
      "damage": "32 (4d10 + 10) Piercing damage plus 17 (5d6) Force damage.",
      "damageDice": "4d10+10",
      "damageType": "piercing",
@@ -3640,9 +3613,9 @@
     },
     {
      "name": "Tail Lash",
-     "bonus": 19,
-     "damage": "41 (7d8 + 10) Slashing damage.",
-     "damageDice": "7d8+10",
+     "bonus": 18,
+     "damage": "32 (5d8 + 10) Slashing damage.",
+     "damageDice": "5d8+10",
      "damageType": "slashing",
      "ranged": false,
      "reachFt": 15,
@@ -3650,7 +3623,7 @@
     },
     {
      "name": "Tail",
-     "bonus": 19,
+     "bonus": 18,
      "damage": "32 (4d10 + 10) Bludgeoning damage.",
      "damageDice": "4d10+10",
      "damageType": "bludgeoning",
@@ -3661,10 +3634,10 @@
     {
      "name": "Force Breath",
      "bonus": 0,
-     "damage": "Strength Saving Throw: DC 27, each creature in a 90-foot Cone. Failure: 104 (19d10) Force damage, and the target is pulled 30 feet, stops flying, and its Speed becomes 0. Success: Half damage.",
+     "damage": "Strength Saving Throw: DC 25, each creature in a 90-foot Cone. Failure: 93 (17d10) Force damage, and the target is pulled 30 feet, stops flying, and its Speed becomes 0. Success: Half damage.",
      "save": {
       "ability": "str",
-      "dc": 27,
+      "dc": 25,
       "halfOnSave": true
      },
      "ranged": true,
@@ -3672,7 +3645,7 @@
       90,
       90
      ],
-     "damageDice": "19d10",
+     "damageDice": "17d10",
      "damageType": "force",
      "rider": "the target is pulled 30 feet, stops flying, and its Speed becomes 0",
      "recharge": 5,
@@ -3693,7 +3666,6 @@
     "Boyut: 4×4 = Gargantuan (19 altıgen); çok altıgen yalnız multiHex açıkken",
     "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
     "Trait: Attribute 20 Lock (Taşıyıcı'nın nitelik pasifi)",
-    "Force Breath: 30 ft çekilir, uçuşu biter ve hızı 0 olur — yalnız veriyle bağlanan durumlar uygulanır",
     "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Tail Lash/Tail, Body Sweep/Wing Buffet, Elemental Pulse, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
    ],
    "creatureType": "dragon",

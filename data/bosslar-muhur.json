@@ -209,8 +209,8 @@
       "id": "cimbom",
       "name": "Cimbom",
       "size": "L",
-      "ac": 19,
-      "hp": 200,
+      "ac": 18,
+      "hp": 190,
       "speed": 50,
       "abilities": {
         "str": 22,
@@ -221,11 +221,11 @@
         "cha": 8
       },
       "darkvision": 60,
-      "cr": "14",
+      "cr": "13",
       "attacks": [
         {
           "name": "Bite",
-          "bonus": 12,
+          "bonus": 11,
           "damage": "2d8+6 Piercing plus 3d8 Fire damage.",
           "damageDice": "2d8+6",
           "damageType": "piercing",
@@ -236,12 +236,12 @@
         {
           "name": "Lesser Hellfire Roar",
           "bonus": 0,
-          "damage": "Dex Saving Throw: DC 19. Failure: 16d6 Fire damage. Success: Half damage.",
-          "damageDice": "16d6",
+          "damage": "Dex Saving Throw: DC 18. Failure: 15d6 Fire damage. Success: Half damage.",
+          "damageDice": "15d6",
           "damageType": "fire",
           "save": {
             "ability": "dex",
-            "dc": 19,
+            "dc": 18,
             "halfOnSave": true
           },
           "area": {
@@ -520,7 +520,7 @@
       "name": "Kongilla",
       "size": "L",
       "ac": 18,
-      "hp": 190,
+      "hp": 186,
       "speed": 40,
       "abilities": {
         "str": 20,
@@ -531,7 +531,7 @@
         "cha": 8
       },
       "darkvision": 60,
-      "cr": "13",
+      "cr": "12",
       "attacks": [
         {
           "name": "Fist",
@@ -804,7 +804,7 @@
       "name": "Cerbedo",
       "size": "L",
       "ac": 18,
-      "hp": 190,
+      "hp": 186,
       "speed": 50,
       "abilities": {
         "str": 20,
@@ -815,7 +815,7 @@
         "cha": 8
       },
       "darkvision": 60,
-      "cr": "13",
+      "cr": "12",
       "attacks": [
         {
           "name": "Bite",
@@ -1089,7 +1089,7 @@
       "name": "Mirath",
       "size": "M",
       "ac": 18,
-      "hp": 190,
+      "hp": 186,
       "speed": 40,
       "abilities": {
         "str": 20,
@@ -1100,7 +1100,7 @@
         "cha": 8
       },
       "darkvision": 60,
-      "cr": "13",
+      "cr": "12",
       "attacks": [
         {
           "name": "Soul Claw",
@@ -1406,7 +1406,7 @@
       "name": "Gongi",
       "size": "L",
       "ac": 18,
-      "hp": 190,
+      "hp": 186,
       "speed": 30,
       "abilities": {
         "str": 20,
@@ -1417,7 +1417,7 @@
         "cha": 8
       },
       "darkvision": 60,
-      "cr": "13",
+      "cr": "12",
       "attacks": [
         {
           "name": "Bell Slam",
@@ -1749,7 +1749,7 @@
       "name": "Lighty",
       "size": "L",
       "ac": 18,
-      "hp": 190,
+      "hp": 186,
       "speed": 50,
       "abilities": {
         "str": 20,
@@ -1760,7 +1760,7 @@
         "cha": 8
       },
       "darkvision": 60,
-      "cr": "13",
+      "cr": "12",
       "attacks": [
         {
           "name": "Gore",
@@ -2038,7 +2038,7 @@
       "name": "Hydras",
       "size": "L",
       "ac": 18,
-      "hp": 186,
+      "hp": 182,
       "speed": 30,
       "abilities": {
         "str": 20,
@@ -2049,11 +2049,11 @@
         "cha": 8
       },
       "darkvision": 60,
-      "cr": "12",
+      "cr": "11",
       "attacks": [
         {
           "name": "Bite",
-          "bonus": 11,
+          "bonus": 10,
           "damage": "3d8+5 Piercing plus 2d8 Acid damage.",
           "damageDice": "3d8+5",
           "damageType": "piercing",
@@ -2064,12 +2064,12 @@
         {
           "name": "Lesser Sulphur Spray",
           "bonus": 0,
-          "damage": "Dex Saving Throw: DC 18. Failure: 15d6 Acid damage. Success: Half damage.",
+          "damage": "Dex Saving Throw: DC 17. Failure: 15d6 Acid damage. Success: Half damage.",
           "damageDice": "15d6",
           "damageType": "acid",
           "save": {
             "ability": "dex",
-            "dc": 18,
+            "dc": 17,
             "halfOnSave": true
           },
           "area": {
@@ -2358,7 +2358,7 @@
       "name": "Mothcoon",
       "size": "L",
       "ac": 18,
-      "hp": 186,
+      "hp": 182,
       "speed": 20,
       "fly": 50,
       "abilities": {
@@ -2370,11 +2370,11 @@
         "cha": 8
       },
       "darkvision": 60,
-      "cr": "12",
+      "cr": "11",
       "attacks": [
         {
           "name": "Proboscis",
-          "bonus": 11,
+          "bonus": 10,
           "damage": "3d8+5 Piercing plus 2d8 Poison damage.",
           "damageDice": "3d8+5",
           "damageType": "piercing",
@@ -2385,12 +2385,12 @@
         {
           "name": "Lesser Spore Storm",
           "bonus": 0,
-          "damage": "Con Saving Throw: DC 18. Failure: 15d6 Poison damage. Success: Half damage.",
+          "damage": "Con Saving Throw: DC 17. Failure: 15d6 Poison damage. Success: Half damage.",
           "damageDice": "15d6",
           "damageType": "poison",
           "save": {
             "ability": "con",
-            "dc": 18,
+            "dc": 17,
             "halfOnSave": true
           },
           "area": {
@@ -2655,7 +2655,7 @@
       "name": "Thunderse",
       "size": "L",
       "ac": 18,
-      "hp": 186,
+      "hp": 182,
       "speed": 70,
       "abilities": {
         "str": 20,
@@ -2666,11 +2666,11 @@
         "cha": 8
       },
       "darkvision": 60,
-      "cr": "12",
+      "cr": "11",
       "attacks": [
         {
           "name": "Hoof",
-          "bonus": 11,
+          "bonus": 10,
           "damage": "3d8+5 Bludgeoning plus 2d8 Lightning damage.",
           "damageDice": "3d8+5",
           "damageType": "bludgeoning",
@@ -2681,12 +2681,12 @@
         {
           "name": "Lesser Lightning Gale",
           "bonus": 0,
-          "damage": "Dex Saving Throw: DC 18. Failure: 15d6 Lightning damage. Success: Half damage.",
+          "damage": "Dex Saving Throw: DC 17. Failure: 15d6 Lightning damage. Success: Half damage.",
           "damageDice": "15d6",
           "damageType": "lightning",
           "save": {
             "ability": "dex",
-            "dc": 18,
+            "dc": 17,
             "halfOnSave": true
           },
           "area": {
@@ -2974,7 +2974,7 @@
       "name": "Wolfie",
       "size": "L",
       "ac": 18,
-      "hp": 186,
+      "hp": 182,
       "speed": 50,
       "abilities": {
         "str": 20,
@@ -2985,11 +2985,11 @@
         "cha": 8
       },
       "darkvision": 60,
-      "cr": "12",
+      "cr": "11",
       "attacks": [
         {
           "name": "Bite",
-          "bonus": 11,
+          "bonus": 10,
           "damage": "3d8+5 Piercing plus 2d8 Cold damage.",
           "damageDice": "3d8+5",
           "damageType": "piercing",
@@ -3000,12 +3000,12 @@
         {
           "name": "Lesser Blizzard Breath",
           "bonus": 0,
-          "damage": "Con Saving Throw: DC 18. Failure: 15d6 Cold damage. Success: Half damage.",
+          "damage": "Con Saving Throw: DC 17. Failure: 15d6 Cold damage. Success: Half damage.",
           "damageDice": "15d6",
           "damageType": "cold",
           "save": {
             "ability": "con",
-            "dc": 18,
+            "dc": 17,
             "halfOnSave": true
           },
           "area": {

@@ -86,7 +86,7 @@
       "id": "cimbom",
       "ad": "Cimbom (Sv.2)",
       "senaryo": "volkan",
-      "seviye": 9,
+      "seviye": 11,
       "normal": {
         "cimbom": 1,
         "cim": 2
@@ -133,7 +133,7 @@
       "id": "kongilla",
       "ad": "Kongilla (Sv.2)",
       "senaryo": "k29-dag-karakol",
-      "seviye": 9,
+      "seviye": 11,
       "normal": {
         "kongilla": 1,
         "kongcuk": 2
@@ -180,7 +180,7 @@
       "id": "cerbedo",
       "ad": "Cerbedo (Sv.2)",
       "senaryo": "orman-kemik",
-      "seviye": 9,
+      "seviye": 11,
       "normal": {
         "cerbedo": 1,
         "cerbit": 2
@@ -227,7 +227,7 @@
       "id": "mirath",
       "ad": "Mirath (Sv.2)",
       "senaryo": "k29-col-sutun-harabesi",
-      "seviye": 9,
+      "seviye": 11,
       "normal": {
         "mirath": 1,
         "mirit": 2
@@ -274,7 +274,7 @@
       "id": "gongi",
       "ad": "Gongi (Sv.2)",
       "senaryo": "k29-col-kanyon-nehri",
-      "seviye": 9,
+      "seviye": 11,
       "normal": {
         "gongi": 1,
         "twinkle": 2
@@ -321,7 +321,7 @@
       "id": "lighty",
       "ad": "Lighty (Sv.2)",
       "senaryo": "k35-kasaba-demirci-tapinak",
-      "seviye": 9,
+      "seviye": 11,
       "normal": {
         "lighty": 1,
         "lumbo": 2
@@ -368,7 +368,7 @@
       "id": "hydras",
       "ad": "Hydras (Sv.2)",
       "senaryo": "k29-batak-cukur",
-      "seviye": 9,
+      "seviye": 11,
       "normal": {
         "hydras": 1,
         "hydrop": 2
@@ -415,7 +415,7 @@
       "id": "mothcoon",
       "ad": "Mothcoon (Sv.2)",
       "senaryo": "derin-mantar",
-      "seviye": 9,
+      "seviye": 11,
       "normal": {
         "mothcoon": 1,
         "sporlet": 2
@@ -462,7 +462,7 @@
       "id": "thunderse",
       "ad": "Thunderse (Sv.2)",
       "senaryo": "k29-dag-kayalik",
-      "seviye": 9,
+      "seviye": 11,
       "normal": {
         "thunderse": 1,
         "sparkle": 2
@@ -509,7 +509,7 @@
       "id": "wolfie",
       "ad": "Wolfie (Sv.2)",
       "senaryo": "k29-buzul-kayalik",
-      "seviye": 9,
+      "seviye": 11,
       "normal": {
         "wolfie": 1,
         "doggie": 2
@@ -577,7 +577,7 @@
       "id": "sigmlet",
       "ad": "Sigmlet (Yavru)",
       "senaryo": "k35-kasaba-demirci-tapinak",
-      "seviye": 5,
+      "seviye": 7,
       "normal": {
         "sigmlet": 1
       },
@@ -593,7 +593,7 @@
       "id": "sigmyr",
       "ad": "Sigmyr (Genç)",
       "senaryo": "k35-kasaba-demirci-tapinak",
-      "seviye": 10,
+      "seviye": 12,
       "normal": {
         "sigmyr": 1
       },
@@ -641,7 +641,7 @@
       "id": "omeglet",
       "ad": "Omeglet (Yavru)",
       "senaryo": "orman-kemik",
-      "seviye": 5,
+      "seviye": 7,
       "normal": {
         "omeglet": 1
       },
@@ -657,7 +657,7 @@
       "id": "omegyr",
       "ad": "Omegyr (Genç)",
       "senaryo": "orman-kemik",
-      "seviye": 10,
+      "seviye": 12,
       "normal": {
         "omegyr": 1
       },
@@ -705,7 +705,7 @@
       "id": "deltlet",
       "ad": "Deltlet (Yavru)",
       "senaryo": "k29-col-sutun-harabesi",
-      "seviye": 5,
+      "seviye": 7,
       "normal": {
         "deltlet": 1
       },
@@ -721,7 +721,7 @@
       "id": "deltyr",
       "ad": "Deltyr (Genç)",
       "senaryo": "k29-col-sutun-harabesi",
-      "seviye": 10,
+      "seviye": 12,
       "normal": {
         "deltyr": 1
       },
@@ -768,7 +768,7 @@
     {
       "id": "alphlet",
       "ad": "Alphlet (Yavru)",
-      "senaryo": "k29-col-kanyon-nehri",
+      "senaryo": "k29-batak-adalar",
       "seviye": 5,
       "normal": {
         "alphlet": 1
@@ -784,7 +784,7 @@
     {
       "id": "alphyr",
       "ad": "Alphyr (Genç)",
-      "senaryo": "k29-col-kanyon-nehri",
+      "senaryo": "k29-batak-adalar",
       "seviye": 10,
       "normal": {
         "alphyr": 1
@@ -800,7 +800,7 @@
     {
       "id": "alphadrake",
       "ad": "Alphadrake (Yetişkin)",
-      "senaryo": "k29-col-kanyon-nehri",
+      "senaryo": "k29-batak-adalar",
       "seviye": 15,
       "normal": {
         "alphadrake": 1
@@ -816,7 +816,7 @@
     {
       "id": "alphawyrm",
       "ad": "Alphawyrm (Kadim)",
-      "senaryo": "k29-col-kanyon-nehri",
+      "senaryo": "k29-batak-adalar",
       "seviye": 20,
       "normal": {
         "alphawyrm": 1
