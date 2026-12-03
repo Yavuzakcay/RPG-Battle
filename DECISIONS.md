@@ -2,6 +2,21 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## DENGE-DUZELT 2: Mora'da 20. seviyenin 18'den zor çıkması (2026-12-04; kural sürümü değişmedi)
+
+- **Tanı (20 tohum, eşliksiz Mora, Çöl, zincir DC 18):** 18. seviye %80, 20. seviye %25. 20'de Mora'nın zincir atlaması 23,95 / 11,30,
+  başarılı atlama 12,35 / 4,85 (başarı oranı %52 / %43), Hypnotic Pattern 1,65 / 0,55. Parti 20. seviyede 18'den zayıf kuruluyordu:
+  Sela can 183 → 143, Bor 220 → 184, Tavi 183 → 143, AC ve WIS kurtarma 1 düşük. Neden: `boss-hedef` üyelerinin `levels` verisi
+  18'de bitiyordu; `memberAt` verisi olmayan seviyede 5. seviye kâğıdını alıp yalnız seviyeyi değiştirir (6–18 ASI'leri, büyüler
+  ve silah ustalıkları kaybolur). Tasarım sonucu değil, ölçüm verisi hatası.
+- **Düzeltme (yalnız sim verisi):** `data/sim-partiler.json` `bh-*` üyelerine 19 ve 20 (18'in seçimleri + 19. seviye Epic Boon
+  yuvasına ASI (General; SRD 5.2.1 izinli): Bor CON +2, Sela DEX +2, Tavi WIS +2, Mira INT/CON +1; Tavi ve Mira'ya tablo kadar
+  hazır büyü: Revivify, Beacon of Hope; Counterspell, Haste). `balance.test.ts` boss-hedef eksiksizlik denetimi 19–20'yi de kapsar.
+- **Karar bekliyor (büyük açık):** `k18-*` partilerinin (bütün Mühür Ruhu ve mücevher ejderhası ölçümleri bunlarla) verisi 9. seviyede
+  bitiyor; 10, 11, 12, 15 ve 20. seviye ölçümleri 5. seviye seçimleriyle (yalnız can ve yetkinlik büyür; 6+ ASI ve 4.+ seviye büyü
+  yok) yapıldı. Ya üyelere 10–20 verisi yazılır ya `memberAt` en yakın alt seviyenin verisine düşer; ikisi de bütün boss tabanını
+  değiştirir, CR ayarları yeniden ölçülmeli.
+
 ## DENGE-DUZELT 1: Tarvok'un sınıf güçleri ve Reckless Attack kararı (2026-12-04; kural sürümü 121)
 
 - **Tanı:** Tarvok Rage, Reckless Attack ve Action Surge'ü kullanıyordu (20 savaş, 12. seviye boss-hedef: Rage 24, Reckless 130,
