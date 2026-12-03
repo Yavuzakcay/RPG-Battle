@@ -57,8 +57,8 @@ birebir; hızlar görev metninden. Yavru 30 ft, Genç 60 ft, Yetişkin 90 ft kon
 | Alfa (`alpha`) | mavi | thunder | deniz ejderi, Amphibious, Sea Camouflage | yürüme 20/30/30, yüzme 60/80/90 | yok (Body Sweep) |
 | Omega (`omega`) | kırmızı | necrotic | kara ejderi | yürüme 40/40/50, tırmanma 30/40/40 | yok (Body Sweep) |
 | Delta (`delta`) | yeşil | psychic | Doğu ejderi, Wingless Flight | yürüme 30, uçuş (hover) 60/80/100 | yok (Body Sweep) |
-| Sigma (`sigma`) | kristal | radiant | gök ejderi | yürüme 30/40/40, uçuş 60/80/80 | var (Wing Buffet) |
-| Gamma (`gamma`) | ametist | force | gök ejderi | yürüme 30/40/40, uçuş 60/80/80 | var (Wing Buffet) |
+| Sigma (`sigma`) | kristal | radiant | couatl: tüy kanatlı, bacaksız yılan ejder (SIGMA-GAMMA-YENI-BICIM; önce gök ejderi) | yürüme 30/40/40(/40), uçuş 60/80/80(/80) | var, tüy (Wing Buffet) |
+| Gamma (`gamma`) | ametist | force | basilisk: kanatsız, bacaksız dev yılan ejder (SIGMA-GAMMA-YENI-BICIM; önce gök ejderi) | yürüme 30/40/40(/40); uçuş yok (MONSTER-BOSS-DENGE) | yok (Body Sweep; önce Wing Buffet) |
 
 Genç: Mount Bond (belgedeki bağ metni). Yetişkin: Attribute 20 Lock (belgedeki pasif), 2 efsanevi eylem hakkı (SRD 5.2.1: her eylem 1 hak; KATALOG-LA-SRD:
 belgedeki 3 puanın bedelli hasarına (Tail 1, Body Sweep/Wing Buffet 2, Elemental Pulse 2) ±%15 içinde eş olsun diye 3 → 2). Ertelenenler: yumurta kuluçka sistemi, Taşıyıcı'ya göre Save DC, Mühür taşları.

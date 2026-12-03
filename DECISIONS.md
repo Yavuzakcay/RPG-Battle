@@ -2,6 +2,25 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## DENGE-DEVAM 4: boss dengesinin ayar düğmesi CR (2026-12-03; kural sürümü 120, değişmedi)
+
+- **Düğme:** `data/boss-cr-ayar.json` `kaydir` (kimlik → CR farkı), okuyan `scripts/lib/boss-egri.mjs` `AYAR`/`crAyar`; üreticiler
+  `katalog-f-bosslar.mjs` ve `katalog-f2-kadim.mjs` kaydırılan bossun AC/HP/saldırı/DC/tur hasarı/nefesini ayarlı CR'nin eğrisinden
+  yeniden üretir (Sv.2 de; kaydırılmayan Sv.2 eskisi gibi). Boss çarpanı ve LR kuralları aynı. Mücevher hattında evre sırası üreticide
+  denetlenir (bozulursa hata). Carrier's Imprint metnindeki evre CR aralıkları artık ayarlı CR'lerden (`EVRE_CR`).
+- **Parti seviyesi sabit** (kullanıcı): Sv.2 → 9, Sv.3 → 20 (`sim-boss.json`; Bölüm 1'deki CR'ye göre 17–20 kalktı), mücevher 5/10/15/20.
+- **İki tur** (25 tohum; 1. tur ±3 basamak tablosu, 2. tur ±1), son tablo 100 tohum: `harita/belgeler/DENGE.md` "DENGE-DEVAM 4".
+  Sonuç: Sv.3 8/10, Yetişkin/Kadim 7/10, Gamma Yavru/Genç aralıkta; Sv.2'nin hepsi, Mothraq, Stormer ve Sigma/Omega/Delta Yavru/Genç
+  kolay kaldı (iki tur sınırı). Karar bekliyor: Sv.2 hedef seviyesi ya da eşlik sayısı.
+- **Alpha hattı ve Gammadrake/Gammawyrm kaydırılmadı** (görev: neden çalışmayan ya da tek başına savaşı bitiren yetenekse CR'yle
+  örtme): Alpha karada yavaş, çoklu saldırıya yetişemiyor, Body Sweep kullanılmıyor, Thunder Breath eki kısmen bağlı; Gamma'nın
+  efsanevi Tail'i turda 3 kez, kadim hasarının ≈%43'ü. İkisi de karar bekliyor (DENGE.md'de çözüm adayları).
+- **Testler (veri farkı, bilerek):** `katalogF2` §6.4 sayıları ve nefes satırları veriden; `bosslarMuhur` "Cimbombom zirvede" tasarım
+  CR'sine bakar (kayıt CR − kaydırma), HP karşılaştırması kalktı (HP ayarlı CR'nin eğrisinden), Cimbombom element zarı 3d10;
+  `bossDengeRegresyon` Wolfgang 120 değerleri 525/22 (119 imzaları altınla aynı); Dungeondex Cimbombom kartı CR 24.
+- **Araç:** `src/sim/bossUcTani.ts` (uç tanı: tur başına boss hasarı, kaynak tablosu, kullanılmayan efsanevi/yetenek, bağlı olmayanlar,
+  döküm). Mevcut `bossTani.ts` (tek tohum) değişmedi.
+
 ## MONSTER-BOSS-DENGE: Mühür Ruhu ve taş ejderhaları SRD 5.2.1 boss çizgisine (2026-12-03; kural sürümü 120)
 
 - **Bölüm 0:** saldırı ekinin ek hasarı hedefin direncini zaten okuyor: 4fb1f5d6 (2026-11-27, KATALOG-ON-HAZIRLIK, kural sürümü 108,

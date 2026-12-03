@@ -2,6 +2,80 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: DENGE-DEVAM 4 (2026-12-03, kural sürümü 120) — Mühür Ruhu ve taş ejderhaları, ayar düğmesi CR
+
+Hazırlıklı kol (partiye bossun elementine direnç), Normal liste, iki parti ortalaması (`k18-fighter`, `k18-wizard`), `src/sim/bossRun.ts`;
+hızlı turlar 25 tohum, son tablo 100 tohum, en çok 4 süreç. Parti seviyesi sabit: Mühür Sv.2 → 9, Sv.3 → 20; Yavru 5, Genç 10,
+Yetişkin 15, Kadim 20. Hedef: parti kazanımı %45–65. Düğme `data/boss-cr-ayar.json` `kaydir` (kimlik → CR farkı; 1. tur ≥90 +3,
+75–89 +2, 66–74 +1, 35–44 −1, 15–34 −2, <15 −3; 2. tur en çok ±1); kaydırılan bossun AC/HP/saldırı/DC/tur hasarı/nefesi yeni CR'nin
+eğrisinden (`scripts/lib/boss-egri.mjs` `crAyar`), boss çarpanı ve LR kuralları aynı. "Önce" sütunu kaydırma öncesi 25 tohum.
+
+| Boss | Kimlik | Parti sv. | CR eski → yeni | Önce (25 tohum) | 1. tur (25) | Sonra (100) | Hedef 45–65 |
+|---|---|---|---|---|---|---|---|
+| Cimbom (Sv.2) | `cimbom` | 9 | 10 → 14 (+4) | 98% | 96% | **96%** | kolay |
+| Cimbombom (Sv.3) | `cimbombom` | 20 | 26 → 24 (-2) | 42% | 44% | **46%** | aralıkta |
+| Kongilla (Sv.2) | `kongilla` | 9 | 9 → 13 (+4) | 100% | 98% | **99%** | kolay |
+| Kongark (Sv.3) | `kongark` | 20 | 25 → 21 (-4) | 4% | 40% | **52%** | aralıkta |
+| Cerbedo (Sv.2) | `cerbedo` | 9 | 9 → 13 (+4) | 100% | 100% | **100%** | kolay |
+| Cerbones (Sv.3) | `cerbones` | 20 | 24 → 23 (-1) | 30% | 76% | **52%** | aralıkta |
+| Mirath (Sv.2) | `mirath` | 9 | 9 → 13 (+4) | 100% | 100% | **100%** | kolay |
+| Mirage (Sv.3) | `mirage` | 20 | 24 → 24 | 60% | — | **57%** | aralıkta |
+| Gongi (Sv.2) | `gongi` | 9 | 9 → 13 (+4) | 100% | 100% | **100%** | kolay |
+| Gongar (Sv.3) | `gongar` | 20 | 23 → 27 (+4) | 92% | 66% | **48%** | aralıkta |
+| Lighty (Sv.2) | `lighty` | 9 | 9 → 13 (+4) | 96% | 90% | **90%** | kolay |
+| Lightaur (Sv.3) | `lightaur` | 20 | 23 → 19 (-4) | 6% | 40% | **49%** | aralıkta |
+| Hydras (Sv.2) | `hydras` | 9 | 8 → 12 (+4) | 100% | 100% | **100%** | kolay |
+| Hydraxe (Sv.3) | `hydraxe` | 20 | 22 → 23 (+1) | 82% | 40% | **60%** | aralıkta |
+| Mothcoon (Sv.2) | `mothcoon` | 9 | 8 → 12 (+4) | 100% | 100% | **100%** | kolay |
+| Mothraq (Sv.3) | `mothraq` | 20 | 22 → 25 (+3) | 84% | 84% | **77%** | kolay |
+| Thunderse (Sv.2) | `thunderse` | 9 | 8 → 12 (+4) | 100% | 100% | **100%** | kolay |
+| Stormer (Sv.3) | `stormer` | 20 | 21 → 25 (+4) | 98% | 84% | **69%** | kolay |
+| Wolfie (Sv.2) | `wolfie` | 9 | 8 → 12 (+4) | 100% | 100% | **100%** | kolay |
+| Wolfgang (Sv.3) | `wolfgang` | 20 | 20 → 24 (+4) | 100% | 70% | **50%** | aralıkta |
+| Sigmlet (Yavru) | `sigmlet` | 5 | 5 → 9 (+4) | 96% | 82% | **75%** | kolay |
+| Sigmyr (Genç) | `sigmyr` | 10 | 11 → 15 (+4) | 100% | 100% | **92%** | kolay |
+| Sigmadrake (Yetişkin) | `sigmadrake` | 15 | 18 → 22 (+4) | 100% | 72% | **53%** | aralıkta |
+| Sigmawyrm (Kadim) | `sigmawyrm` | 20 | 25 → 26 (+1) | 74% | 50% | **51%** | aralıkta |
+| Omeglet (Yavru) | `omeglet` | 5 | 6 → 10 (+4) | 100% | 82% | **79%** | kolay |
+| Omegyr (Genç) | `omegyr` | 10 | 12 → 16 (+4) | 100% | 98% | **99%** | kolay |
+| Omegadrake (Yetişkin) | `omegadrake` | 15 | 19 → 22 (+3) | 100% | 62% | **61%** | aralıkta |
+| Omegawyrm (Kadim) | `omegawyrm` | 20 | 26 → 26 | 54% | — | **59%** | aralıkta |
+| Deltlet (Yavru) | `deltlet` | 5 | 6 → 10 (+4) | 100% | 84% | **80%** | kolay |
+| Deltyr (Genç) | `deltyr` | 10 | 13 → 17 (+4) | 96% | 96% | **82%** | kolay |
+| Deltadrake (Yetişkin) | `deltadrake` | 15 | 20 → 20 | 60% | — | **60%** | aralıkta |
+| Deltawyrm (Kadim) | `deltawyrm` | 20 | 27 → 24 (-3) | 22% | 44% | **46%** | aralıkta |
+| Alphlet (Yavru) | `alphlet` | 5 | 7 → 7 | 100% | — | **100%** | kolay |
+| Alphyr (Genç) | `alphyr` | 10 | 14 → 14 | 100% | — | **100%** | kolay |
+| Alphadrake (Yetişkin) | `alphadrake` | 15 | 21 → 21 | 100% | — | **100%** | kolay |
+| Alphawyrm (Kadim) | `alphawyrm` | 20 | 28 → 28 | 100% | — | **97%** | kolay |
+| Gamlet (Yavru) | `gamlet` | 5 | 8 → 11 (+3) | 96% | 62% | **64%** | aralıkta |
+| Gammyr (Genç) | `gammyr` | 10 | 15 → 19 (+4) | 92% | 86% | **62%** | aralıkta |
+| Gammadrake (Yetişkin) | `gammadrake` | 15 | 22 → 22 | 26% | — | **23%** | zor |
+| Gammawyrm (Kadim) | `gammawyrm` | 20 | 29 → 29 | 0% | — | **1%** | zor |
+
+**Aralıkta:** Sv.3'ün 8/10'u, mücevher Yetişkin/Kadim'in 7/10'u, Gamma Yavru ve Genç.
+
+**Aralık dışı (iki tur sınırı doldu):**
+- **Bütün Sv.2 (90–100%):** +4 CR'de bile 9. seviye parti iki Sv.1 eşliğindeki Sv.2'yi kolay yener. Sv.2'nin tur hasarı ve HP'si
+  CR'yle yükselse de tek boss + iki zayıf eşlik 9. seviye iki kişilik partinin kaynaklarına yetişmiyor. Karar bekliyor: Sv.2'nin
+  hedef seviyesi (9 yerine 11–12) ya da listeye üçüncü eşlik; CR'yi daha da itmek (≥ +6) Sv.3 ile sırayı bozar.
+- **Mothraq 77, Stormer 69:** iki turda +3/+4; üçüncü tur yok.
+- **Yavru ve Genç (Sigma, Omega, Delta) 75–99%:** +4 sınırında. Omegyr 99, Sigmyr 92: tek düşman ve 10. seviye; ayrıca hat sırasında
+  Genç CR'si Yetişkin'e yaklaşıyor (Delta 17 → 20, Gamma 19 → 22).
+- **Alpha hattı (97–100%), kaydırılmadı — çalışmayan yetenek, CR'yle örtülmedi.** Tanı (`npx vite-node src/sim/bossUcTani.ts -- 10
+  --boss alphadrake|alphawyrm --parti k18-fighter --dokum`, Kanyon Nehri): Bite/Claw çoklu saldırısı savaş başına 0,1 kez; Alpha
+  amfibik ve kanatsız, karada hızı 20–30 ft, Kanyon Nehri'nde yakın dövüşe çoğu tur yetişemiyor; Thunder Breath (hazırlıklı parti yarı
+  hasar) ve 20 ft erişimli tek Tail'e kalıyor. Tur hasarı ≈25–70, eğri hedefi ≈99–127. Body Sweep hiç kullanılmıyor; Thunder Breath eki
+  ("30 ft itilir, Prone, konsantrasyon bozulur") kısmen bağlı. Çözüm adayı (karar bekliyor): karada yüzme hızına yakın yürüme ya da
+  su altıgeni olan bir senaryo, Body Sweep'in YZ'de seçilmesi.
+- **Gammadrake 23, Gammawyrm 1, kaydırılmadı — tek yetenek savaşı bitiriyor.** Tanı (Dağ Karakolu, 10 tohum): efsanevi Tail turda 3 kez
+  (savaş başına 13–15), en büyük hasar kaynağı (Yetişkin 362, Kadim 490 hasar/savaş; Kadim'de toplamın ≈%43'ü); boss yüksek zemine
+  zıplayıp avantaj alıyor ve AC 12 büyücüyü (Mira) odaklıyor; partinin iyileştirme gidip gelmesiyle parti çıktısı ≈30 hasar/tur. Force
+  Breath eki ("çekilir, uçuşu biter, hız 0") yalnız veriyle bağlanan kısım. Body Sweep hiç kullanılmıyor. Karar bekliyor: efsanevi eylem
+  hakkının (3) aynı eyleme tek turda harcanmaması ya da Gamma Tail'in hasarı.
+- **Araç notu:** tanı ilk çalıştırmada Elemental Pulse'ı da "kullanılmayan" sayıyordu (TR adı küçük harfe çevrilirken eşleşmiyordu);
+  `bossUcTani` artık `toLocaleLowerCase('tr')` ile eşler. Kullanılmayan efsanevi eylem dört kayıtta da yalnız Body Sweep.
+
 ## Not: MORA-GUC-BAGLA B5 (2026-12-03, kural sürümü 119) — eşliksiz Mora, yerel `icerik/` ile; zincir DC 18 (veri) ve 16 (yalnız ölçüm)
 
 Kurulum: `npx vite-node src/sim/moraTamGuc.ts -- 100 --seviye <15|16|17> --parti boss-hedef --senaryo col [--zincir-dc 16]` (Çöl, Normal,

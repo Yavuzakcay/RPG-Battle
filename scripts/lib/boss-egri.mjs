@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 // Görev MONSTER-BOSS-DENGE: SRD 5.2.1 boss çizgisi (kullanıcının hedef eğrisi). Ara CR'ler doğrusal ara değer; sonuç tamsayıya
 // yuvarlanır (yarım yukarı). CR 5 tablonun altında: CR 6–8 eğimiyle uzatılır (yalnız Sigma Yavru). Boss evresi (`boss: true`)
 // tur hasarını × 1,15 alır; nefes ve diğer değerler aynı.
@@ -57,3 +58,12 @@ export function vurusOlcekle(fiz, el, hedef) {
   }
   return { fiz: best.fiz, el: best.el };
 }
+
+/**
+ * MONSTER-BOSS-DENGE Bölüm 5 (DENGE-DEVAM, kullanıcı kararı 2026-12-03): ayar düğmesi CR. `data/boss-cr-ayar.json` `kaydir`:
+ * kimlik → CR farkı (en çok iki tur; ilk ±3, ikinci ±1). Kaydırılan bossun AC, HP, saldırı, DC, tur hasarı ve nefesi yeni CR'nin
+ * eğri değerinden yeniden üretilir; boss çarpanı ve Legendary Resistance kuralları aynı. Turlar ve gerekçe: harita/belgeler/DENGE.md.
+ */
+export const AYAR = JSON.parse(fs.readFileSync(new URL('../../data/boss-cr-ayar.json', import.meta.url), 'utf8')).kaydir;
+/** Ayarlı CR (dize): `cr` + kaydırma. */
+export const crAyar = (id, cr) => String(Number(cr) + (AYAR[id] ?? 0));

@@ -101,7 +101,7 @@ describe('Dungeondex kataloğu', () => {
   // KATALOG-DEX-DENGE-HAZIRLIK: Mühür Ruhu kartı: evrim çizgisi Sv.1 → Sv.2 → Sv.3, tür, hasar bağışıklığı/zayıflık, eylemler, Faz 2.
   it('Mühür Ruhu kartı: evrim sırası, savunma satırları, eylemler ve Faz 2 notu', () => {
     const c = dex.canavar.find((e) => e.id === 'cimbombom')!;
-    expect(c.header).toMatch(/CR 26/);
+    expect(c.header).toMatch(/CR 24/); // DENGE-DEVAM 4: Cimbombom CR 26 → 24 (data/boss-cr-ayar.json)
     expect(c.header).toContain('İblis'); // DUNGEONDEX-CILA K1: tür etiketi arayüz dilinde (Fiend → İblis)
     const facts = Object.fromEntries(c.facts);
     expect(facts['Evrim']).toBe('Sv.3 · Ateş çizgisi');

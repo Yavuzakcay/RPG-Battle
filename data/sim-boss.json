@@ -196,7 +196,7 @@
       "id": "cerbones",
       "ad": "Cerbones (Sv.3)",
       "senaryo": "orman-kemik",
-      "seviye": 19,
+      "seviye": 20,
       "normal": {
         "cerbones": 1,
         "cerbedo": 1
@@ -243,7 +243,7 @@
       "id": "mirage",
       "ad": "Mirage (Sv.3)",
       "senaryo": "k29-col-sutun-harabesi",
-      "seviye": 19,
+      "seviye": 20,
       "normal": {
         "mirage": 1,
         "mirath": 1
@@ -290,7 +290,7 @@
       "id": "gongar",
       "ad": "Gongar (Sv.3)",
       "senaryo": "k29-col-kanyon-nehri",
-      "seviye": 18,
+      "seviye": 20,
       "normal": {
         "gongar": 1,
         "gongi": 1
@@ -337,7 +337,7 @@
       "id": "lightaur",
       "ad": "Lightaur (Sv.3)",
       "senaryo": "k35-kasaba-demirci-tapinak",
-      "seviye": 18,
+      "seviye": 20,
       "normal": {
         "lightaur": 1,
         "lighty": 1
@@ -384,7 +384,7 @@
       "id": "hydraxe",
       "ad": "Hydraxe (Sv.3)",
       "senaryo": "k29-batak-cukur",
-      "seviye": 18,
+      "seviye": 20,
       "normal": {
         "hydraxe": 1,
         "hydras": 1
@@ -431,7 +431,7 @@
       "id": "mothraq",
       "ad": "Mothraq (Sv.3)",
       "senaryo": "derin-mantar",
-      "seviye": 18,
+      "seviye": 20,
       "normal": {
         "mothraq": 1,
         "mothcoon": 1
@@ -478,7 +478,7 @@
       "id": "stormer",
       "ad": "Stormer (Sv.3)",
       "senaryo": "k29-dag-kayalik",
-      "seviye": 17,
+      "seviye": 20,
       "normal": {
         "stormer": 1,
         "thunderse": 1
@@ -525,7 +525,7 @@
       "id": "wolfgang",
       "ad": "Wolfgang (Sv.3)",
       "senaryo": "k29-buzul-kayalik",
-      "seviye": 17,
+      "seviye": 20,
       "normal": {
         "wolfgang": 1,
         "wolfie": 1
@@ -572,6 +572,326 @@
       "kolay": {
         "kagit:hex": 1
       }
+    },
+    {
+      "id": "sigmlet",
+      "ad": "Sigmlet (Yavru)",
+      "senaryo": "k35-kasaba-demirci-tapinak",
+      "seviye": 5,
+      "normal": {
+        "sigmlet": 1
+      },
+      "kolay": {
+        "sigmlet": 1
+      },
+      "element": "radiant",
+      "hat": "sigma",
+      "evre": 1,
+      "mucevher": true
+    },
+    {
+      "id": "sigmyr",
+      "ad": "Sigmyr (Genç)",
+      "senaryo": "k35-kasaba-demirci-tapinak",
+      "seviye": 10,
+      "normal": {
+        "sigmyr": 1
+      },
+      "kolay": {
+        "sigmyr": 1
+      },
+      "element": "radiant",
+      "hat": "sigma",
+      "evre": 2,
+      "mucevher": true
+    },
+    {
+      "id": "sigmadrake",
+      "ad": "Sigmadrake (Yetişkin)",
+      "senaryo": "k35-kasaba-demirci-tapinak",
+      "seviye": 15,
+      "normal": {
+        "sigmadrake": 1
+      },
+      "kolay": {
+        "sigmadrake": 1
+      },
+      "element": "radiant",
+      "hat": "sigma",
+      "evre": 3,
+      "mucevher": true
+    },
+    {
+      "id": "sigmawyrm",
+      "ad": "Sigmawyrm (Kadim)",
+      "senaryo": "k35-kasaba-demirci-tapinak",
+      "seviye": 20,
+      "normal": {
+        "sigmawyrm": 1
+      },
+      "kolay": {
+        "sigmawyrm": 1
+      },
+      "element": "radiant",
+      "hat": "sigma",
+      "evre": 4,
+      "mucevher": true
+    },
+    {
+      "id": "omeglet",
+      "ad": "Omeglet (Yavru)",
+      "senaryo": "orman-kemik",
+      "seviye": 5,
+      "normal": {
+        "omeglet": 1
+      },
+      "kolay": {
+        "omeglet": 1
+      },
+      "element": "necrotic",
+      "hat": "omega",
+      "evre": 1,
+      "mucevher": true
+    },
+    {
+      "id": "omegyr",
+      "ad": "Omegyr (Genç)",
+      "senaryo": "orman-kemik",
+      "seviye": 10,
+      "normal": {
+        "omegyr": 1
+      },
+      "kolay": {
+        "omegyr": 1
+      },
+      "element": "necrotic",
+      "hat": "omega",
+      "evre": 2,
+      "mucevher": true
+    },
+    {
+      "id": "omegadrake",
+      "ad": "Omegadrake (Yetişkin)",
+      "senaryo": "orman-kemik",
+      "seviye": 15,
+      "normal": {
+        "omegadrake": 1
+      },
+      "kolay": {
+        "omegadrake": 1
+      },
+      "element": "necrotic",
+      "hat": "omega",
+      "evre": 3,
+      "mucevher": true
+    },
+    {
+      "id": "omegawyrm",
+      "ad": "Omegawyrm (Kadim)",
+      "senaryo": "orman-kemik",
+      "seviye": 20,
+      "normal": {
+        "omegawyrm": 1
+      },
+      "kolay": {
+        "omegawyrm": 1
+      },
+      "element": "necrotic",
+      "hat": "omega",
+      "evre": 4,
+      "mucevher": true
+    },
+    {
+      "id": "deltlet",
+      "ad": "Deltlet (Yavru)",
+      "senaryo": "k29-col-sutun-harabesi",
+      "seviye": 5,
+      "normal": {
+        "deltlet": 1
+      },
+      "kolay": {
+        "deltlet": 1
+      },
+      "element": "psychic",
+      "hat": "delta",
+      "evre": 1,
+      "mucevher": true
+    },
+    {
+      "id": "deltyr",
+      "ad": "Deltyr (Genç)",
+      "senaryo": "k29-col-sutun-harabesi",
+      "seviye": 10,
+      "normal": {
+        "deltyr": 1
+      },
+      "kolay": {
+        "deltyr": 1
+      },
+      "element": "psychic",
+      "hat": "delta",
+      "evre": 2,
+      "mucevher": true
+    },
+    {
+      "id": "deltadrake",
+      "ad": "Deltadrake (Yetişkin)",
+      "senaryo": "k29-col-sutun-harabesi",
+      "seviye": 15,
+      "normal": {
+        "deltadrake": 1
+      },
+      "kolay": {
+        "deltadrake": 1
+      },
+      "element": "psychic",
+      "hat": "delta",
+      "evre": 3,
+      "mucevher": true
+    },
+    {
+      "id": "deltawyrm",
+      "ad": "Deltawyrm (Kadim)",
+      "senaryo": "k29-col-sutun-harabesi",
+      "seviye": 20,
+      "normal": {
+        "deltawyrm": 1
+      },
+      "kolay": {
+        "deltawyrm": 1
+      },
+      "element": "psychic",
+      "hat": "delta",
+      "evre": 4,
+      "mucevher": true
+    },
+    {
+      "id": "alphlet",
+      "ad": "Alphlet (Yavru)",
+      "senaryo": "k29-col-kanyon-nehri",
+      "seviye": 5,
+      "normal": {
+        "alphlet": 1
+      },
+      "kolay": {
+        "alphlet": 1
+      },
+      "element": "thunder",
+      "hat": "alpha",
+      "evre": 1,
+      "mucevher": true
+    },
+    {
+      "id": "alphyr",
+      "ad": "Alphyr (Genç)",
+      "senaryo": "k29-col-kanyon-nehri",
+      "seviye": 10,
+      "normal": {
+        "alphyr": 1
+      },
+      "kolay": {
+        "alphyr": 1
+      },
+      "element": "thunder",
+      "hat": "alpha",
+      "evre": 2,
+      "mucevher": true
+    },
+    {
+      "id": "alphadrake",
+      "ad": "Alphadrake (Yetişkin)",
+      "senaryo": "k29-col-kanyon-nehri",
+      "seviye": 15,
+      "normal": {
+        "alphadrake": 1
+      },
+      "kolay": {
+        "alphadrake": 1
+      },
+      "element": "thunder",
+      "hat": "alpha",
+      "evre": 3,
+      "mucevher": true
+    },
+    {
+      "id": "alphawyrm",
+      "ad": "Alphawyrm (Kadim)",
+      "senaryo": "k29-col-kanyon-nehri",
+      "seviye": 20,
+      "normal": {
+        "alphawyrm": 1
+      },
+      "kolay": {
+        "alphawyrm": 1
+      },
+      "element": "thunder",
+      "hat": "alpha",
+      "evre": 4,
+      "mucevher": true
+    },
+    {
+      "id": "gamlet",
+      "ad": "Gamlet (Yavru)",
+      "senaryo": "k29-dag-karakol",
+      "seviye": 5,
+      "normal": {
+        "gamlet": 1
+      },
+      "kolay": {
+        "gamlet": 1
+      },
+      "element": "force",
+      "hat": "gamma",
+      "evre": 1,
+      "mucevher": true
+    },
+    {
+      "id": "gammyr",
+      "ad": "Gammyr (Genç)",
+      "senaryo": "k29-dag-karakol",
+      "seviye": 10,
+      "normal": {
+        "gammyr": 1
+      },
+      "kolay": {
+        "gammyr": 1
+      },
+      "element": "force",
+      "hat": "gamma",
+      "evre": 2,
+      "mucevher": true
+    },
+    {
+      "id": "gammadrake",
+      "ad": "Gammadrake (Yetişkin)",
+      "senaryo": "k29-dag-karakol",
+      "seviye": 15,
+      "normal": {
+        "gammadrake": 1
+      },
+      "kolay": {
+        "gammadrake": 1
+      },
+      "element": "force",
+      "hat": "gamma",
+      "evre": 3,
+      "mucevher": true
+    },
+    {
+      "id": "gammawyrm",
+      "ad": "Gammawyrm (Kadim)",
+      "senaryo": "k29-dag-karakol",
+      "seviye": 20,
+      "normal": {
+        "gammawyrm": 1
+      },
+      "kolay": {
+        "gammawyrm": 1
+      },
+      "element": "force",
+      "hat": "gamma",
+      "evre": 4,
+      "mucevher": true
     }
   ]
 }

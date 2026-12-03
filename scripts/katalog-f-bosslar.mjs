@@ -4,7 +4,7 @@
 //   data/efsanevi.json `monsters.<boss>` (3 efsanevi eylem), data/canavar-yetenekleri.json `<kimlik>` (sanat, çekme, pasifler)
 // Betik idempotenttir (aynı anahtarları yeniden yazar). Çalıştırma: node scripts/katalog-f-bosslar.mjs
 import fs from 'node:fs';
-import { egri, ort, vurusOlcekle, zarHedef } from './lib/boss-egri.mjs';
+import { AYAR, crAyar, egri, ort, vurusOlcekle, zarHedef } from './lib/boss-egri.mjs';
 
 const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const write = (p, o) => fs.writeFileSync(p, JSON.stringify(o, null, 2) + '\n');
@@ -141,14 +141,16 @@ function laTavan(dice, count, tavan) {
   return `${n}d${die}${flat ? `+${flat}` : ''}`;
 }
 function dengeSv3(b) {
-  const E = egri(b.cr, { boss: true });
+  // Bölüm 5 (DENGE-DEVAM): CR kaydırması (data/boss-cr-ayar.json); bütün değerler ayarlı CR'nin eğrisinden.
+  const cr = crAyar(b.id, b.cr);
+  const E = egri(cr, { boss: true });
   const vurus = b.ma.reduce((n, x) => n + x[3], 0);
   const { fiz, el } = vurusOlcekle(b.ma[0][1], b.elHit, E.tur / vurus);
   const tavan = ort(fiz) + ort(el);
   const brDie = Number(/d(\d+)/.exec(b.br.damageDice)[1]);
   const brDice = zarHedef(E.nefes, brDie);
   return {
-    ...b, ac: E.ac, hp: E.hp, atkB: E.atk, dc: E.dc, elHit: el,
+    ...b, cr, ac: E.ac, hp: E.hp, atkB: E.atk, dc: E.dc, elHit: el,
     ma: b.ma.map(([n, , t, rep]) => [n, fiz, t, rep]),
     riders: dcTasi(b.riders, b.dc, E.dc), brRider: dcTasi(b.brRider, b.dc, E.dc),
     br: breath(b.br.name, b.br.area, b.br.save.ability, E.dc, brDice, b.br.damageType),
@@ -156,10 +158,22 @@ function dengeSv3(b) {
     eski: { cr: b.cr, ac: b.ac, hp: b.hp, atk: b.atkB, dc: b.dc, tur: b.ma.reduce((n, x) => n + x[3] * (ort(x[1]) + ort(b.elHit)), 0), nefes: ort(b.br.damageDice), lr: 3 },
   };
 }
-/** Sv.3 sim satırının parti seviyesi (CR'ye göre). */
-const sv3Seviye = (cr) => (Number(cr) <= 21 ? 17 : Number(cr) <= 23 ? 18 : Number(cr) === 24 ? 19 : 20);
-/** Sv.2: AC, saldırı, DC ve nefes eğriden; HP ve tur hasarı aynı. */
-const dengeSv2 = (t, cr) => { const E = egri(cr); return { ...t, ac: E.ac, atk: E.atk, dc: E.dc, br: zarHedef(E.nefes, 6) }; };
+/** Sv.3 sim satırının parti seviyesi: sabit 20 (DENGE-DEVAM, kullanıcı kararı 2026-12-03; önceden CR'ye göre 17–20). */
+const sv3Seviye = () => 20;
+/**
+ * Sv.2: AC, saldırı, DC ve nefes eğriden; HP ve tur hasarı aynı. Bölüm 5 (DENGE-DEVAM): CR'si kaydırılan Sv.2'de HP ve tur hasarı
+ * da ayarlı CR'nin eğrisinden (vuruş sayısı ve element oranı aynı).
+ */
+const dengeSv2 = (t, cr0, id) => {
+  const cr = crAyar(id, cr0);
+  const E = egri(cr);
+  const out = { ...t, cr, ac: E.ac, atk: E.atk, dc: E.dc, br: zarHedef(E.nefes, 6) };
+  if (AYAR[id]) {
+    out.hpAyar = E.hp;
+    const v = vurusOlcekle(t.phys, t.el, E.tur / t.n); out.phys = v.fiz; out.el = v.el;
+  }
+  return out;
+};
 export const DENGE_TABLO = [];
 
 // ------------------------------------------------------------------ evrim çizgileri (§8)
@@ -245,8 +259,8 @@ for (const b0 of B) {
   const line2 = L[b.cizgi];
   for (const [k, e] of line2.entries()) {
     const t0 = TIER[e.cr];
-    const t = k === 1 ? dengeSv2(t0, e.cr) : t0;
-    if (k === 1) DENGE_TABLO.push({ id: e.id, kademe: 2, eski: { cr: String(e.cr), ac: t0.ac, hp: HP_DUZELT[e.id] ?? t0.hp, atk: t0.atk, dc: t0.dc, nefes: ort(t0.br) }, yeni: { cr: String(e.cr), ac: t.ac, hp: HP_DUZELT[e.id] ?? t.hp, atk: t.atk, dc: t.dc, nefes: ort(t.br) } });
+    const t = k === 1 ? dengeSv2(t0, e.cr, e.id) : t0;
+    if (k === 1) DENGE_TABLO.push({ id: e.id, kademe: 2, eski: { cr: String(e.cr), ac: t0.ac, hp: HP_DUZELT[e.id] ?? t0.hp, atk: t0.atk, dc: t0.dc, nefes: ort(t0.br) }, yeni: { cr: t.cr ?? String(e.cr), ac: t.ac, hp: t.hpAyar ?? HP_DUZELT[e.id] ?? t.hp, atk: t.atk, dc: t.dc, nefes: ort(t.br) } });
     const [nm, pt] = ATK_NAMES[b.cizgi];
     const attacks2 = [atk(nm, t.atk, t.phys, pt, 5, t.n, { dice: t.el, type: b.el })];
     const riders2 = { [nm]: { extra: [{ dice: t.el, type: b.el }], status: 'uygulandı' } };
@@ -258,8 +272,8 @@ for (const b0 of B) {
     }
     const [s1, d1, c1] = t.ab;
     const o = {
-      id: e.id, name: cap(e.id), size: e.size ?? (k === 0 ? 'S' : 'L'), ac: t.ac, hp: HP_DUZELT[e.id] ?? t.hp, speed: e.speed, fly: e.fly, el: b.el, vuln: b.vuln, type: b.type,
-      ab: { str: s1, dex: d1, con: c1, int: 6, wis: 12, cha: 8 }, cr: String(e.cr), dv: 60, attacks: attacks2, regen: e.regen, bonusActions: e.bonusActions, swim: e.swim,
+      id: e.id, name: cap(e.id), size: e.size ?? (k === 0 ? 'S' : 'L'), ac: t.ac, hp: t.hpAyar ?? HP_DUZELT[e.id] ?? t.hp, speed: e.speed, fly: e.fly, el: b.el, vuln: b.vuln, type: b.type,
+      ab: { str: s1, dex: d1, con: c1, int: 6, wis: 12, cha: 8 }, cr: t.cr ?? String(e.cr), dv: 60, attacks: attacks2, regen: e.regen, bonusActions: e.bonusActions, swim: e.swim,
       traits: 'Mühür Ruhu (KATALOG-1 F).',
       unsupported: unsupportedOf({ condImm: k === 1 ? b.condImm : e.poisonedImm ? ['Poisoned'] : undefined, senses: e.senses, climb: e.climb, iceWalk: e.iceWalk, illumination: e.illumination }),
     };

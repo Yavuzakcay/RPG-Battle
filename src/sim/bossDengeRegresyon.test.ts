@@ -24,7 +24,8 @@ describe('Kural sürümü 120 (MONSTER-BOSS-DENGE) eski = yeni', () => {
     expect(eski.resources.legendaryResistance).toBe(3);
     expect(yeni.resources.legendaryResistance).toBe(4);
     expect([eski.maxHp, eski.ac]).toEqual([319, 19]);
-    expect([yeni.maxHp, yeni.ac]).toEqual([335, 20]);
+    // DENGE-DEVAM 4: Wolfgang CR 20 → 24 (data/boss-cr-ayar.json).
+    expect([yeni.maxHp, yeni.ac]).toEqual([525, 22]);
     expect(combatantFromMonster(getMonster('alphadrake'), { id: 'A', kuralSurumu: 119 }).maxHp).toBe(585);
   });
   for (const id of Object.keys(AT)) {

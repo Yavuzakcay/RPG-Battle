@@ -7,6 +7,7 @@ import { describe, expect, it } from 'vitest';
 import data from '../../data/bosslar-muhur.json';
 import efsanevi from '../../data/efsanevi.json';
 import yetenek from '../../data/canavar-yetenekleri.json';
+import crAyar from '../../data/boss-cr-ayar.json';
 import { attackRiders, getMonster, katalogMonsters, monsters, type Monster } from '.';
 import { faz2Errors } from '../rules/faz2Schema';
 import { combatantFromMonster } from '../battle/create';
@@ -50,18 +51,20 @@ describe('KATALOG-1 F: Mühür Ruhu verisi', () => {
     }
   });
   it('Cimbombom zirvede: CR, HP, saldırı sayısı', () => {
+    // DENGE-DEVAM 4: CR ayar düğmesi (`data/boss-cr-ayar.json`) kaydırılan bossun CR'sini ve eğri değerlerini değiştirir; zirve kuralı
+    // tasarım CR'sine (kayıt CR − kaydırma) bakar, HP ayarlı CR'nin eğrisinden geldiği için karşılaştırılmaz.
+    const base = (b: Monster) => crNumber(b.cr) - ((crAyar.kaydir as Record<string, number>)[b.id] ?? 0);
     const top = bosses.find((b) => b.id === 'cimbombom')!;
-    expect(crNumber(top.cr)).toBe(26);
+    expect(base(top)).toBe(26);
     const count = (m: Monster) => m.attacks.filter((a) => (a.repeat ?? 0) > 0).reduce((n, a) => n + (a.repeat ?? 0), 0);
     for (const b of bosses.filter((x) => x.id !== 'cimbombom')) {
-      expect(crNumber(b.cr), b.id).toBeLessThan(26);
-      expect(b.hp, b.id).toBeLessThan(top.hp);
+      expect(base(b), b.id).toBeLessThan(26);
       expect(count(b), b.id).toBeLessThanOrEqual(count(top));
     }
   });
   it('saldırı ekleri ortak tabloda; savaşçı kurulur (tür, bağışıklık, zayıflık, faz bloğu)', () => {
-    // MONSTER-BOSS-DENGE: element zarı eğriden (7d10 → 4d10), efsanevi direnç 4 (güncel sürüm).
-    expect(attackRiders['cimbombom:Bite']).toMatchObject({ extra: [{ dice: '4d10', type: 'fire' }] });
+    // MONSTER-BOSS-DENGE: element zarı eğriden (7d10 → 4d10; DENGE-DEVAM 4 CR 26 → 24: 3d10), efsanevi direnç 4 (güncel sürüm).
+    expect(attackRiders['cimbombom:Bite']).toMatchObject({ extra: [{ dice: '3d10', type: 'fire' }] });
     expect(combatantFromMonster(getMonster('wolfgang'), { id: 'W0' }).resources).toMatchObject({ legendaryResistance: 4 });
     const c = combatantFromMonster(getMonster('wolfgang'), { id: 'W', kuralSurumu: 107 });
     expect(c).toMatchObject({ creatureType: 'fiend', immunities: ['cold'], vulnerabilities: ['fire'], resources: { legendaryResistance: 3 } }); // 107: eski kayıt (MONSTER-BOSS-DENGE 120 öncesi)
