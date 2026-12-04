@@ -20,6 +20,10 @@
     "giant-fire-beetle": [
       2,
       2
+    ],
+    "emberscorp": [
+      2,
+      2
     ]
   },
   "atlama": {
@@ -45,6 +49,10 @@
     },
     "cat": {
       "dex": true
+    },
+    "hornfang": {
+      "long": 25,
+      "running": true
     }
   },
   "bilesim": {

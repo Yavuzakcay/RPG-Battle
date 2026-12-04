@@ -73,7 +73,8 @@ let monstersLoading: Promise<Monster[]> | null = null;
 export const monstersLoaded = () => monsters.length > 0;
 export function loadMonsters(): Promise<Monster[]> {
   monstersLoading ??= Promise.all([import('../../data/monsters.json'), import('../../data/attack-riders.json'), import('../../data/canavar-buyuleri.json'), import('../../data/bosslar-muhur.json'),
-    import('../../data/canavarlar-kadim.json'), import('../../data/boss-denge-eski.json'), import('../../data/canavarlar-yeni.json')]).then(([m, r, sp, k, kd, be, yn]) => {
+    import('../../data/canavarlar-kadim.json'), import('../../data/boss-denge-eski.json'), import('../../data/canavarlar-yeni.json'),
+    import('../../data/canavarlar-fuzyon.json')]).then(([m, r, sp, k, kd, be, yn, fz]) => {
     Object.assign(bossDengeEski, { canavarlar: (be.default as unknown as typeof bossDengeEski).canavarlar, efsanevi: (be.default as unknown as typeof bossDengeEski).efsanevi });
     if (monsters.length === 0) monsters.push(...(m.default as Monster[]));
     Object.assign(monsterSpells, sp.default);
@@ -82,12 +83,18 @@ export function loadMonsters(): Promise<Monster[]> {
     // KATALOG-F2: Kadim Yaratıklar ve mücevher ejderhaları da aynı dizide (`data/canavarlar-kadim.json`, `kaynak: katalog-f2`).
     if (katalogMonsters.length === 0) {
       // Görev KESIM-VE-EKLEME: yeni yaratıklar (`kaynak: yeni-1`) da aynı dizide; grup ve ortamları `katalogEnvs`'e.
-      const yeni = yn.default as unknown as { canavarlar: Monster[]; yer: Record<string, { tema: string; ortam: string[] }> };
-      const list = [...(k.default as unknown as { canavarlar: Monster[] }).canavarlar, ...(kd.default as unknown as { canavarlar: Monster[] }).canavarlar, ...yeni.canavarlar];
+      // Füzyon hayvanlar (`kaynak: fuzyon`, `data/canavarlar-fuzyon.json`) da; grupları "Füzyon".
+      type Ek = { canavarlar: Monster[]; yer: Record<string, { tema: string; ortam: string[] }> };
+      const ekler = [yn.default as unknown as Ek, fz.default as unknown as Ek];
+      const list = [...(k.default as unknown as { canavarlar: Monster[] }).canavarlar, ...(kd.default as unknown as { canavarlar: Monster[] }).canavarlar,
+        ...ekler.flatMap((e) => e.canavarlar)];
       katalogMonsters.push(...list);
-      for (const c of yeni.canavarlar) {
-        const y = yeni.yer[c.id];
-        if (y) katalogEnvs.set(c.id, { id: c.id, ad: c.name, cr: c.cr, crSayi: Number(c.cr), tema: y.tema, ortam: y.ortam });
+      const crSayi = (cr: string) => { const [a, b] = cr.split('/').map(Number); return b ? (a ?? 0) / b : (a ?? 0); };
+      for (const e of ekler) {
+        for (const c of e.canavarlar) {
+          const y = e.yer[c.id];
+          if (y) katalogEnvs.set(c.id, { id: c.id, ad: c.name, cr: c.cr, crSayi: crSayi(c.cr), tema: y.tema, ortam: y.ortam });
+        }
       }
       for (const c of list) for (const [atk, spec] of Object.entries(c.riders ?? {})) attackRiders[`${c.id}:${atk}`] = spec;
       // Görev BOSS-ADLARI-DEX: eski saldırı adıyla da (yarım kalmış kayıtlı savaştaki savaşçı eski adı taşır).

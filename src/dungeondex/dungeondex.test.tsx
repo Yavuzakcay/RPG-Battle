@@ -5,7 +5,7 @@
  */
 import { beforeAll, describe, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { armor, classes, items, kadimMonsters, loadMonsters, muhurMonsters, monsters, races, spells, weapons, yeniMonsters } from '../data';
+import { armor, classes, fuzyonMonsters, items, kadimMonsters, loadMonsters, muhurMonsters, monsters, races, spells, weapons, yeniMonsters } from '../data';
 import { subclassesOf } from '../rules/classFeatures';
 import { looksEnglish } from '../data/aciklamaDil';
 import { setLang, t } from '../i18n';
@@ -45,11 +45,12 @@ describe('Dungeondex kataloğu', () => {
     expect(muhur.size).toBe(30);
     const boss = new Set(['hex', 'tarvok', 'mora']);
     // Görev KESIM-VE-EKLEME: + 35 yeni yaratık (`data/canavarlar-yeni.json`; Kaşgarlı Mamut NPC, kaydı yok).
-    const yeni = new Set(yeniMonsters().map((m) => m.id));
-    expect(yeni.size).toBe(35);
+    // Görev KESIM-VE-EKLEME B: + 26 füzyon (`data/canavarlar-fuzyon.json`); hiçbir SRD hayvanı düşmez.
+    const yeni = new Set([...yeniMonsters(), ...fuzyonMonsters()].map((m) => m.id));
+    expect(yeni.size).toBe(35 + 26);
     expect(dex.canavar).toHaveLength(330 + muhur.size + kadim.size + boss.size + yeni.size);
     // MONSTER-BOSS-DENGE: + 5 Kadim mücevher evresi; toplam 390. KESIM-VE-EKLEME: + 35.
-    expect(dex.canavar).toHaveLength(390 + 35);
+    expect(dex.canavar).toHaveLength(390 + 35 + 26);
     expect(dex.canavar.filter((e) => gizli.has(e.id))).toEqual([]);
     for (const e of dex.canavar) if (!kadim.has(e.id) && !muhur.has(e.id) && !boss.has(e.id) && !yeni.has(e.id)) expect((srdMonsters.monsters as Record<string, unknown>)[e.id], e.id).toBeDefined();
     const armorCount = armor.filter((a) => (a as { srd?: string }).srd).length;

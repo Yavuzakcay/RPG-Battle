@@ -85,3 +85,48 @@ Görseller `node scripts/yeni-canavar-gorsel.mjs` ile kesilir (`data/yeni-canava
 - `taban` yan tablosu DC'yi taşır; imza özellikleri (kurtarma DC'li güçler) bu DC'yi kullanır.
 - `gorunumler`: savaşta görünüm değişimi (Yâr-ı Kadim dost → düşman, Mora Bölüğü ve Boğulmuş Tayfa tam → yarım) bu tablodan bağlanabilir.
 - Bükrek Yavrusu → Gonca-i Bükrek evrim çizgisi: DEX-EVRIM-CIZGISI görevi henüz yok; hat verisi gelince eklenir.
+
+## 5. Füzyon hayvanlar (B)
+
+Kullanıcının kuralı: kıtanın hayvanları iki hayvanın karışımıdır. 26 füzyon `data/canavarlar-fuzyon.json`'da (`kaynak: fuzyon`, tür Beast, grup "Füzyon"); üretici `npx vite-node scripts/fuzyon-canavarlar.ts`, kural `src/rules/fuzyon.ts` (elle sayı yok):
+
+- Altı yetenek puanı, AC, can: iki ebeveynin ortalaması, buçuk yukarı. Hızlar 5 ft basamağında ortalama (buçuk yukarı; altıgen 5 ft); ikinci hız türü yalnız birinde varsa aynen.
+- Duyular: birinde varsa aynen, ikisinde de varsa büyük olan.
+- Her ebeveynden stat bloğundaki ilk özellik ve ortalama hasarı (ek zarlar dahil) en yüksek saldırı; yeniden dolan (Recharge) saldırı her tur kullanılamadığı için seçilmez. Saldırı bonusu (yeterlilik CR etiketinden) ve hasar değiştiricisi ortalama yeteneklerle; zarlar ve ek etkiler ebeveyninki. Sabit hasar (zarsız "1") sabit kalır. Aynı adlı iki saldırı ebeveynin adıyla ayrılır.
+- Ebeveynlerden birinde Multiattack varsa füzyonda iki saldırıdan birer; yoksa tur başına bir saldırı.
+- Boyut büyük olan; ortam iki ebeveynin ortam listelerinin birleşimi. CR etiketi ebeveyn CR ortalamasına en yakın basamak (eşitlikte büyük olan); CR tahmini `data/cr-tahmini.json` ile.
+- Vekiller (yalnız sayı ve özellik kaynağı; Dungeondex'te gerçek hayvan adı yazar): altın köpek → Mastiff; kivi → Owl (uçma ve Flyby alınmaz); penguen → Crab; yunus → Reef Shark; fener balığı → Piranha.
+- Wild Shape ve Polymorph biçim havuzları yalnız SRD listesinden (`monsters`) okunur; füzyonlar `katalogMonsters`'ta olduğu için girmez (bayrak gerekmedi).
+
+<!-- uret:fuzyon-stat -->
+| kimlik | ad | ebeveynler | boyut | AC | can | hız (ft) | saldırılar | özellikler | CR etiketi | CR tahmini |
+|---|---|---|---|---|---|---|---|---|---|---|
+| tuskwolf | Azılı Kurt | Wolf + Boar | M | 12 | 12 | 40 | Bite +4 1d6+2; Gore +4 1d6+2 | Pack Tactics, Bloodied Fury | 1/4 | 1/4 |
+| finjaw | Yüzgeçli Timsah | Crocodile + Reef Shark | L | 12 | 18 | 15, yüzme 30 | Bite (Crocodile) +4 1d8+2; Bite (Reef Shark) +4 2d4+2 | Hold Breath, Pack Tactics | 1/2 | 1/4 |
+| sky-jackal | Kanatlı Çakal | Jackal + Blood Hawk | S | 12 | 5 | 25, uçma 60 | Bite +0 1d4-2; Beak +4 1d4+2 | Pack Tactics | 1/8 | 1/8 |
+| stingbadger | Akrep Porsuk | Giant Badger + Scorpion | M | 12 | 8 | 20, kazma 10 | Bite +1 2d4-1; Sting +2 1 | — | 1/8 | 1/8 |
+| hornbear | Boynuzlu Ayı | Black Bear + Giant Goat | L | 11 | 19 | 35, yüzme 30, tırmanma 30 | Rend +5 1d6+3; Ram +5 1d6+3 (Multiattack) | — | 1/2 | 1 |
+| snapjaw | Kapan Çene | Archelon + Giant Crocodile | H | 16 | 88 | 25, yüzme 65 | Bite (Archelon) +8 3d6+5; Bite (Giant Crocodile) +8 3d10+5 (Multiattack) | Amphibious, Hold Breath | 5 | 4 |
+| rat-hyena | Sıçan Sırtlan | Hyena + Giant Rat | M | 12 | 6 | 40, tırmanma 30 | Bite (Hyena) +1 1d6-1; Bite (Giant Rat) +4 1d4+2 | Pack Tactics | 1/8 | 1/8 |
+| bogmaw | Batak Ağzı | Hippopotamus + Giant Frog | L | 13 | 50 | 30, yüzme 30 | Bite (Hippopotamus) +5 2d10+3; Bite (Giant Frog) +5 1d6+3 (Multiattack) | Hold Breath, Amphibious | 2 | 2 |
+| reachhorse | Kollu Denizatı | Giant Seahorse + Octopus | L | 13 | 10 | 5, yüzme 35 | Ram +2 2d6; Tentacles +4 1 | Water Breathing, Compression | 1/4 | 1/4 |
+| tuskbear | Mamut Ayı | Mammoth + Brown Bear | H | 12 | 74 | 45, tırmanma 30 | Gore +7 2d10+5; Bite +7 1d8+5 (Multiattack) | — | 4 | 2 |
+| owlwolf | Baykuş Kurt | Dire Wolf + Owl | L | 13 | 12 | 30, uçma 60 | Bite +2 1d10; Talons +4 1 | Pack Tactics, Flyby | 1/2 | 1/4 |
+| skyelk | Kanatlı Geyik | Elk + Eagle | L | 11 | 8 | 30, uçma 60 | Ram +2 1d6; Talons +3 1d4+1 | — | 1/8 | 1/8 |
+| hornfang | Boynuzlu Kılıçdiş | Saber-Toothed Tiger + Goat | L | 12 | 28 | 40, tırmanma 30 | Rend +4 2d6+2; Ram +4 1 (Multiattack) | Running Leap | 1 | 1/2 |
+| burrowboar | Kazıcı Domuz | Giant Boar + Badger | L | 12 | 24 | 30, kazma 5 | Gore +4 2d6+2; Bite +4 1 | Bloodied Fury | 1 | 1/2 |
+| chameleape | Bukalemun Maymun | Ape + Lizard | M | 11 | 11 | 25, tırmanma 25 | Fist +1 1d4-1; Bite +3 1 (Multiattack) | Spider Climb | 1/4 | 0 |
+| carrion-raptor | Leş Yırtıcısı | Allosaurus + Vulture | L | 12 | 28 | 35, uçma 50 | Bite +3 2d10+1; Beak +3 1d4+1 | Pack Tactics | 1 | 1/2 |
+| ravenbaboon | Kuzgun Şebek | Baboon + Raven | S | 12 | 3 | 20, uçma 50, tırmanma 30 | Bite -1 1d4-3; Beak +4 1 | Pack Tactics, Mimicry | 0 | 0 |
+| emberscorp | Kor Akrep | Giant Scorpion + Giant Fire Beetle | L | 14 | 28 | 35, tırmanma 30 | Sting +3 1d8+1; Bite +3 1 (Multiattack) | Illumination | 2 | 1 |
+| silkbat | İp Yarasası | Bat + Spider | T | 12 | 1 | 15, uçma 30, tırmanma 20 | Bite (Bat) +4 1; Bite (Spider) +4 1 | Spider Climb | 0 | 1/8 |
+| horned-tyrant | Boynuzlu Tiran | Tyrannosaurus Rex + Triceratops | H | 14 | 125 | 50 | Bite +10 4d12+7; Gore +10 2d12+7 (Multiattack) | — | 7 | 6 |
+| lanternfin | Fener Yunusu | Yunus (vekil Reef Shark) + Fener balığı (vekil Piranha) | M | 13 | 12 | 5, yüzme 35 | Bite (Dolphin) +1 2d4-1; Bite (Anglerfish) +5 1 | Pack Tactics, Water Breathing | 1/4 | 1/8 |
+| kiwi-camel | Kivi Deve | Camel + Kivi (vekil Owl) | L | 11 | 9 | 30 | Bite +1 1d4-1; Talons +2 1 | — | 1/8 | 0 |
+| bearhound | Ayı Köpek | Polar Bear + Altın köpek (vekil Mastiff) | L | 12 | 24 | 40, yüzme 40 | Rend +5 1d8+3; Bite +5 1d6+3 (Multiattack) | — | 1 | 1 |
+| trunk-penguin | Hortumlu Penguen | Elephant + Penguen (vekil Crab) | H | 12 | 40 | 30, yüzme 20 | Gore +4 2d8+2; Claw +2 1 (Multiattack) | Amphibious | 2 | 1/2 |
+| hornback-ape | Gergedan Maymun | Giant Ape + Rhinoceros | H | 13 | 107 | 40, tırmanma 40 | Fist +9 3d10+6; Gore +9 2d8+6 (Multiattack) | — | 5 | 4 |
+| dusk-panther | Yarasa Panter | Panther + Giant Bat | L | 13 | 18 | 30, uçma 60, tırmanma 40 | Rend +5 1d6+3; Bite +5 1d6+3 | — | 1/4 | 1/2 |
+
+Motorda çalışmayan, yalnız metin olarak duran ebeveyn özellikleri (2. görev): finjaw: Hold Breath; snapjaw: Hold Breath; bogmaw: Hold Breath; reachhorse: Compression; ravenbaboon: Mimicry.
+<!-- /uret:fuzyon-stat -->

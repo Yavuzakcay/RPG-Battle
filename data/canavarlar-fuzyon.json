@@ -1,0 +1,3229 @@
+{
+ "_not": "Görev KESIM-VE-EKLEME B: 26 füzyon hayvanın taban kaydı (iki ebeveynin ortalaması; kural src/rules/fuzyon.ts, tablo harita/belgeler/YENI-CANAVARLAR-TASARIM.md §5). `npx vite-node scripts/fuzyon-canavarlar.ts` üretir, elle düzenlenmez. `canavarlar`: Monster biçimi (`kaynak: fuzyon`, tür Beast); `loadMonsters` `katalogMonsters` dizisine ekler (SRD listesi 330 kalır; Wild Shape/Polymorph havuzları yalnız SRD listesinden, füzyon girmez). `kaynak`: iki ebeveynin kimliği (vekilde vekil kaydın kimliği, `vekil` gerçek hayvan adı). `yer`: grup \"Füzyon\" ve ortam (ebeveyn ortamlarının birleşimi). `dex`: Dungeondex yan tablosu. `adlar`: TR/EN ad. `ebeveyn`: Dungeondex'te yazan ebeveyn adları. `ozellikler`: Dungeondex özellik/eylem listesi. `cr`: etiket ve CR tahmincisi (data/cr-tahmini.json).",
+ "canavarlar": [
+  {
+   "id": "tuskwolf",
+   "name": "Tuskwolf",
+   "size": "M",
+   "ac": 12,
+   "hp": 12,
+   "speed": 40,
+   "avatar": "boss/tuskwolf.webp",
+   "abilities": {
+    "str": 14,
+    "dex": 13,
+    "con": 13,
+    "int": 3,
+    "wis": 11,
+    "cha": 6
+   },
+   "darkvision": 60,
+   "cr": "1/4",
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 4,
+     "damage": "5 (1d6 + 2) Piercing damage. If the target is a Medium or smaller creature, it has the Prone condition.",
+     "damageDice": "1d6+2",
+     "damageType": "piercing",
+     "rider": "(hedef Medium veya küçükse Prone)",
+     "ranged": false,
+     "reachFt": 5
+    },
+    {
+     "name": "Gore",
+     "bonus": 4,
+     "damage": "5 (1d6 + 2) Piercing damage. If the target is a Medium or smaller creature and the tuskwolf moved 20+ feet straight toward it immediately before the hit, the target takes an extra 3 (1d6) Piercing damage and has the Prone condition.",
+     "damageDice": "1d6+2",
+     "damageType": "piercing",
+     "rider": "If the target is a Medium or smaller creature and the boar moved 20+ feet straight toward it immediately before the hit, the target takes an extra 3 (1d6) Piercing damage and has the Prone condition.",
+     "ranged": false,
+     "reachFt": 5
+    }
+   ],
+   "traits": "Pack Tactics, Bloodied Fury",
+   "packTactics": true,
+   "unsupported": [
+    "Trait: Bloodied Fury"
+   ],
+   "creatureType": "beast",
+   "kaynak": "fuzyon",
+   "riders": {
+    "Bite": {
+     "prone": {
+      "maxSize": "M"
+     },
+     "status": "uygulandı"
+    },
+    "Gore": {
+     "charge": {
+      "feet": 20,
+      "maxSize": "M",
+      "extra": [
+       {
+        "dice": "1d6",
+        "type": "piercing"
+       }
+      ],
+      "prone": true
+     },
+     "status": "uygulandı"
+    }
+   }
+  },
+  {
+   "id": "finjaw",
+   "name": "Finjaw",
+   "size": "L",
+   "ac": 12,
+   "hp": 18,
+   "speed": 15,
+   "swim": 30,
+   "avatar": "boss/finjaw.webp",
+   "abilities": {
+    "str": 15,
+    "dex": 13,
+    "con": 13,
+    "int": 2,
+    "wis": 10,
+    "cha": 5
+   },
+   "cr": "1/2",
+   "attacks": [
+    {
+     "name": "Bite (Crocodile)",
+     "bonus": 4,
+     "damage": "6 (1d8 + 2) Piercing damage. If the target is a Medium or smaller creature, it has the Grappled condition (escape DC 12). While Grappled, the target has the Restrained condition.",
+     "damageDice": "1d8+2",
+     "damageType": "piercing",
+     "rider": "If the target is a Medium or smaller creature, it has the Grappled condition (escape DC 12). While Grappled, the target has the Restrained condition.",
+     "ranged": false,
+     "reachFt": 5
+    },
+    {
+     "name": "Bite (Reef Shark)",
+     "bonus": 4,
+     "damage": "7 (2d4 + 2) Piercing damage.",
+     "damageDice": "2d4+2",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 5
+    }
+   ],
+   "traits": "Hold Breath, Pack Tactics",
+   "packTactics": true,
+   "unsupported": [
+    "Duyu: Blindsight 30 ft",
+    "Trait: Hold Breath"
+   ],
+   "creatureType": "beast",
+   "kaynak": "fuzyon",
+   "riders": {
+    "Bite (Crocodile)": {
+     "grapple": {
+      "escapeDc": 12,
+      "restrained": true,
+      "maxSize": "M"
+     },
+     "status": "uygulandı"
+    }
+   }
+  },
+  {
+   "id": "sky-jackal",
+   "name": "Sky Jackal",
+   "size": "S",
+   "ac": 12,
+   "hp": 5,
+   "speed": 25,
+   "fly": 60,
+   "avatar": "boss/sky-jackal.webp",
+   "abilities": {
+    "str": 7,
+    "dex": 15,
+    "con": 11,
+    "int": 3,
+    "wis": 13,
+    "cha": 6
+   },
+   "darkvision": 90,
+   "cr": "1/8",
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 0,
+     "damage": "1 (1d4 - 2) Piercing damage.",
+     "damageDice": "1d4-2",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 5
+    },
+    {
+     "name": "Beak",
+     "bonus": 4,
+     "damage": "4 (1d4 + 2) Piercing damage.",
+     "damageDice": "1d4+2",
+     "damageType": "piercing",
+     "rider": ", or 6 (1d8 + 2) Piercing damage if the target is Bloodied.",
+     "ranged": false,
+     "reachFt": 5
+    }
+   ],
+   "traits": "Pack Tactics",
+   "packTactics": true,
+   "creatureType": "beast",
+   "kaynak": "fuzyon",
+   "riders": {
+    "Beak": {
+     "replace": {
+      "when": "targetBloodied",
+      "dice": "1d8+2",
+      "type": "piercing"
+     },
+     "status": "uygulandı"
+    }
+   }
+  },
+  {
+   "id": "stingbadger",
+   "name": "Stingbadger",
+   "size": "M",
+   "ac": 12,
+   "hp": 8,
+   "speed": 20,
+   "avatar": "boss/stingbadger.webp",
+   "abilities": {
+    "str": 8,
+    "dex": 11,
+    "con": 13,
+    "int": 2,
+    "wis": 10,
+    "cha": 4
+   },
+   "darkvision": 60,
+   "cr": "1/8",
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 1,
+     "damage": "4 (2d4 - 1) Piercing damage.",
+     "damageDice": "2d4-1",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 5
+    },
+    {
+     "name": "Sting",
+     "bonus": 2,
+     "damage": "1 Piercing damage.",
+     "damageDice": "1",
+     "damageType": "piercing",
+     "rider": "+ 1d6 poison",
+     "ranged": false,
+     "reachFt": 5
+    }
+   ],
+   "traits": "",
+   "unsupported": [
+    "Hız: Burrow 10 ft (yalnızca yürüme/uçma kullanılır)",
+    "Duyu: Blindsight 10 ft"
+   ],
+   "creatureType": "beast",
+   "kaynak": "fuzyon",
+   "riders": {
+    "Sting": {
+     "extra": [
+      {
+       "dice": "1d6",
+       "type": "poison"
+      }
+     ],
+     "status": "uygulandı"
+    }
+   }
+  },
+  {
+   "id": "hornbear",
+   "name": "Hornbear",
+   "size": "L",
+   "ac": 11,
+   "hp": 19,
+   "speed": 35,
+   "swim": 30,
+   "avatar": "boss/hornbear.webp",
+   "abilities": {
+    "str": 16,
+    "dex": 13,
+    "con": 13,
+    "int": 3,
+    "wis": 12,
+    "cha": 7
+   },
+   "darkvision": 60,
+   "cr": "1/2",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Rend",
+     "bonus": 5,
+     "damage": "6 (1d6 + 3) Slashing damage.",
+     "damageDice": "1d6+3",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    },
+    {
+     "name": "Ram",
+     "bonus": 5,
+     "damage": "6 (1d6 + 3) Bludgeoning damage. If the target is a Large or smaller creature and the hornbear moved 20+ feet straight toward it immediately before the hit, the target takes an extra 5 (2d4) Bludgeoning damage and has the Prone condition.",
+     "damageDice": "1d6+3",
+     "damageType": "bludgeoning",
+     "rider": "If the target is a Large or smaller creature and the goat moved 20+ feet straight toward it immediately before the hit, the target takes an extra 5 (2d4) Bludgeoning damage and has the Prone condition.",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    }
+   ],
+   "traits": "Multiattack: The Hornbear makes one Rend attack and one Ram attack.",
+   "unsupported": [
+    "Hız: Climb 30 ft (yalnızca yürüme/uçma kullanılır)"
+   ],
+   "creatureType": "beast",
+   "kaynak": "fuzyon",
+   "riders": {
+    "Ram": {
+     "charge": {
+      "feet": 20,
+      "maxSize": "L",
+      "extra": [
+       {
+        "dice": "2d4",
+        "type": "bludgeoning"
+       }
+      ],
+      "prone": true
+     },
+     "status": "uygulandı"
+    }
+   }
+  },
+  {
+   "id": "snapjaw",
+   "name": "Snapjaw",
+   "size": "H",
+   "ac": 16,
+   "hp": 88,
+   "speed": 25,
+   "swim": 65,
+   "avatar": "boss/snapjaw.webp",
+   "abilities": {
+    "str": 20,
+    "dex": 13,
+    "con": 15,
+    "int": 3,
+    "wis": 12,
+    "cha": 7
+   },
+   "cr": "5",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Bite (Archelon)",
+     "bonus": 8,
+     "damage": "15 (3d6 + 5) Piercing damage.",
+     "damageDice": "3d6+5",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    },
+    {
+     "name": "Bite (Giant Crocodile)",
+     "bonus": 8,
+     "damage": "21 (3d10 + 5) Piercing damage. If the target is a Large or smaller creature, it has the Grappled condition (escape DC 15). While Grappled, the target has the Restrained condition.",
+     "damageDice": "3d10+5",
+     "damageType": "piercing",
+     "rider": "If the target is a Large or smaller creature, it has the Grappled condition (escape DC 15). While Grappled, the target has the Restrained condition and can’t be targeted by the crocodile’s Tail.",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    }
+   ],
+   "traits": "Amphibious, Hold Breath. Multiattack: The Snapjaw makes one Bite (Archelon) attack and one Bite (Giant Crocodile) attack.",
+   "unsupported": [
+    "Trait: Amphibious",
+    "Trait: Hold Breath"
+   ],
+   "creatureType": "beast",
+   "kaynak": "fuzyon",
+   "riders": {
+    "Bite (Giant Crocodile)": {
+     "grapple": {
+      "escapeDc": 15,
+      "restrained": true,
+      "maxSize": "L"
+     },
+     "status": "uygulandı"
+    }
+   }
+  },
+  {
+   "id": "rat-hyena",
+   "name": "Rat Hyena",
+   "size": "M",
+   "ac": 12,
+   "hp": 6,
+   "speed": 40,
+   "avatar": "boss/rat-hyena.webp",
+   "abilities": {
+    "str": 9,
+    "dex": 15,
+    "con": 12,
+    "int": 2,
+    "wis": 11,
+    "cha": 5
+   },
+   "darkvision": 60,
+   "cr": "1/8",
+   "attacks": [
+    {
+     "name": "Bite (Hyena)",
+     "bonus": 1,
+     "damage": "2 (1d6 - 1) Piercing damage.",
+     "damageDice": "1d6-1",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 5
+    },
+    {
+     "name": "Bite (Giant Rat)",
+     "bonus": 4,
+     "damage": "4 (1d4 + 2) Piercing damage.",
+     "damageDice": "1d4+2",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 5
+    }
+   ],
+   "traits": "Pack Tactics",
+   "packTactics": true,
+   "unsupported": [
+    "Hız: Climb 30 ft (yalnızca yürüme/uçma kullanılır)"
+   ],
+   "creatureType": "beast",
+   "kaynak": "fuzyon"
+  },
+  {
+   "id": "bogmaw",
+   "name": "Bogmaw",
+   "size": "L",
+   "ac": 13,
+   "hp": 50,
+   "speed": 30,
+   "swim": 30,
+   "avatar": "boss/bogmaw.webp",
+   "abilities": {
+    "str": 17,
+    "dex": 10,
+    "con": 13,
+    "int": 2,
+    "wis": 11,
+    "cha": 4
+   },
+   "darkvision": 30,
+   "cr": "2",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Bite (Hippopotamus)",
+     "bonus": 5,
+     "damage": "14 (2d10 + 3) Piercing damage.",
+     "damageDice": "2d10+3",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    },
+    {
+     "name": "Bite (Giant Frog)",
+     "bonus": 5,
+     "damage": "6 (1d6 + 3) Piercing damage. If the target is a Medium or smaller creature, it has the Grappled condition (escape DC 11).",
+     "damageDice": "1d6+3",
+     "damageType": "piercing",
+     "rider": "If the target is a Medium or smaller creature, it has the Grappled condition (escape DC 11).",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    }
+   ],
+   "traits": "Hold Breath, Amphibious. Multiattack: The Bogmaw makes one Bite (Hippopotamus) attack and one Bite (Giant Frog) attack.",
+   "unsupported": [
+    "Trait: Hold Breath",
+    "Trait: Amphibious"
+   ],
+   "creatureType": "beast",
+   "kaynak": "fuzyon",
+   "riders": {
+    "Bite (Giant Frog)": {
+     "grapple": {
+      "escapeDc": 11,
+      "restrained": false,
+      "maxSize": "M"
+     },
+     "status": "uygulandı"
+    }
+   }
+  },
+  {
+   "id": "reachhorse",
+   "name": "Reachhorse",
+   "size": "L",
+   "ac": 13,
+   "hp": 10,
+   "speed": 5,
+   "swim": 35,
+   "avatar": "boss/reachhorse.webp",
+   "abilities": {
+    "str": 10,
+    "dex": 14,
+    "con": 11,
+    "int": 3,
+    "wis": 11,
+    "cha": 5
+   },
+   "darkvision": 30,
+   "cr": "1/4",
+   "attacks": [
+    {
+     "name": "Ram",
+     "bonus": 2,
+     "damage": "7 (2d6) Bludgeoning damage.",
+     "damageDice": "2d6",
+     "damageType": "bludgeoning",
+     "rider": ", or 11 (2d8 + 2) Bludgeoning damage if the seahorse moved 20+ feet straight toward the target immediately before the hit.",
+     "ranged": false,
+     "reachFt": 5
+    },
+    {
+     "name": "Tentacles",
+     "bonus": 4,
+     "damage": "1 Bludgeoning damage.",
+     "damageDice": "1",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 5
+    }
+   ],
+   "traits": "Water Breathing, Compression",
+   "unsupported": [
+    "Trait: Water Breathing",
+    "Trait: Compression"
+   ],
+   "creatureType": "beast",
+   "kaynak": "fuzyon",
+   "riders": {
+    "Ram": {
+     "replace": {
+      "when": "charge",
+      "dice": "2d8+2",
+      "type": "bludgeoning",
+      "feet": 20
+     },
+     "status": "uygulandı"
+    }
+   }
+  },
+  {
+   "id": "tuskbear",
+   "name": "Tuskbear",
+   "size": "H",
+   "ac": 12,
+   "hp": 74,
+   "speed": 45,
+   "avatar": "boss/tuskbear.webp",
+   "abilities": {
+    "str": 21,
+    "dex": 11,
+    "con": 18,
+    "int": 3,
+    "wis": 12,
+    "cha": 7
+   },
+   "darkvision": 60,
+   "cr": "4",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Gore",
+     "bonus": 7,
+     "damage": "16 (2d10 + 5) Piercing damage. If the target is a Huge or smaller creature and the tuskbear moved 20+ feet straight toward it immediately before the hit, the target has the Prone condition.",
+     "damageDice": "2d10+5",
+     "damageType": "piercing",
+     "rider": "If the target is a Huge or smaller creature and the mammoth moved 20+ feet straight toward it immediately before the hit, the target has the Prone condition.",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 1
+    },
+    {
+     "name": "Bite",
+     "bonus": 7,
+     "damage": "9 (1d8 + 5) Piercing damage.",
+     "damageDice": "1d8+5",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    }
+   ],
+   "traits": "Multiattack: The Tuskbear makes one Gore attack and one Bite attack.",
+   "unsupported": [
+    "Hız: Climb 30 ft (yalnızca yürüme/uçma kullanılır)"
+   ],
+   "creatureType": "beast",
+   "kaynak": "fuzyon",
+   "riders": {
+    "Gore": {
+     "charge": {
+      "feet": 20,
+      "maxSize": "H",
+      "prone": true
+     },
+     "status": "uygulandı"
+    }
+   }
+  },
+  {
+   "id": "owlwolf",
+   "name": "Owlwolf",
+   "size": "L",
+   "ac": 13,
+   "hp": 12,
+   "speed": 30,
+   "fly": 60,
+   "avatar": "boss/owlwolf.webp",
+   "abilities": {
+    "str": 10,
+    "dex": 14,
+    "con": 12,
+    "int": 3,
+    "wis": 12,
+    "cha": 7
+   },
+   "darkvision": 120,
+   "cr": "1/2",
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 2,
+     "damage": "5 (1d10) Piercing damage. If the target is a Large or smaller creature, it has the Prone condition.",
+     "damageDice": "1d10",
+     "damageType": "piercing",
+     "rider": "If the target is a Large or smaller creature, it has the Prone condition.",
+     "ranged": false,
+     "reachFt": 5
+    },
+    {
+     "name": "Talons",
+     "bonus": 4,
+     "damage": "1 Slashing damage.",
+     "damageDice": "1",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 5
+    }
+   ],
+   "traits": "Pack Tactics, Flyby",
+   "packTactics": true,
+   "unsupported": [
+    "Trait: Flyby"
+   ],
+   "creatureType": "beast",
+   "kaynak": "fuzyon",
+   "riders": {
+    "Bite": {
+     "prone": {
+      "maxSize": "L"
+     },
+     "status": "uygulandı"
+    }
+   }
+  },
+  {
+   "id": "skyelk",
+   "name": "Skyelk",
+   "size": "L",
+   "ac": 11,
+   "hp": 8,
+   "speed": 30,
+   "fly": 60,
+   "avatar": "boss/skyelk.webp",
+   "abilities": {
+    "str": 11,
+    "dex": 13,
+    "con": 12,
+    "int": 2,
+    "wis": 12,
+    "cha": 7
+   },
+   "darkvision": 60,
+   "cr": "1/8",
+   "attacks": [
+    {
+     "name": "Ram",
+     "bonus": 2,
+     "damage": "3 (1d6) Bludgeoning damage. If the target is a Large or smaller creature and the skyelk moved 20+ feet straight toward it immediately before the hit, the target takes an extra 3 (1d6) Bludgeoning damage and has the Prone condition.",
+     "damageDice": "1d6",
+     "damageType": "bludgeoning",
+     "rider": "If the target is a Large or smaller creature and the elk moved 20+ feet straight toward it immediately before the hit, the target takes an extra 3 (1d6) Bludgeoning damage and has the Prone condition.",
+     "ranged": false,
+     "reachFt": 5
+    },
+    {
+     "name": "Talons",
+     "bonus": 3,
+     "damage": "3 (1d4 + 1) Slashing damage.",
+     "damageDice": "1d4+1",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 5
+    }
+   ],
+   "traits": "",
+   "creatureType": "beast",
+   "kaynak": "fuzyon",
+   "riders": {
+    "Ram": {
+     "charge": {
+      "feet": 20,
+      "maxSize": "L",
+      "extra": [
+       {
+        "dice": "1d6",
+        "type": "bludgeoning"
+       }
+      ],
+      "prone": true
+     },
+     "status": "uygulandı"
+    }
+   }
+  },
+  {
+   "id": "hornfang",
+   "name": "Hornfang",
+   "size": "L",
+   "ac": 12,
+   "hp": 28,
+   "speed": 40,
+   "avatar": "boss/hornfang.webp",
+   "abilities": {
+    "str": 15,
+    "dex": 14,
+    "con": 13,
+    "int": 3,
+    "wis": 11,
+    "cha": 7
+   },
+   "darkvision": 60,
+   "cr": "1",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Rend",
+     "bonus": 4,
+     "damage": "9 (2d6 + 2) Slashing damage.",
+     "damageDice": "2d6+2",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    },
+    {
+     "name": "Ram",
+     "bonus": 4,
+     "damage": "1 Bludgeoning damage.",
+     "damageDice": "1",
+     "damageType": "bludgeoning",
+     "rider": ", or 2 (1d4) Bludgeoning damage if the goat moved 20+ feet straight toward the target immediately before the hit.",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    }
+   ],
+   "traits": "Running Leap. Multiattack: The Hornfang makes one Rend attack and one Ram attack.",
+   "unsupported": [
+    "Hız: Climb 30 ft (yalnızca yürüme/uçma kullanılır)",
+    "Trait: Running Leap"
+   ],
+   "creatureType": "beast",
+   "kaynak": "fuzyon",
+   "riders": {
+    "Ram": {
+     "replace": {
+      "when": "charge",
+      "dice": "1d4",
+      "type": "bludgeoning",
+      "feet": 20
+     },
+     "status": "uygulandı"
+    }
+   }
+  },
+  {
+   "id": "burrowboar",
+   "name": "Burrowboar",
+   "size": "L",
+   "ac": 12,
+   "hp": 24,
+   "speed": 30,
+   "avatar": "boss/burrowboar.webp",
+   "abilities": {
+    "str": 14,
+    "dex": 11,
+    "con": 16,
+    "int": 2,
+    "wis": 10,
+    "cha": 5
+   },
+   "darkvision": 30,
+   "cr": "1",
+   "attacks": [
+    {
+     "name": "Gore",
+     "bonus": 4,
+     "damage": "9 (2d6 + 2) Piercing damage. If the target is a Large or smaller creature and the burrowboar moved 20+ feet straight toward it immediately before the hit, the target takes an extra 7 (2d6) Piercing damage and has the Prone condition.",
+     "damageDice": "2d6+2",
+     "damageType": "piercing",
+     "rider": "If the target is a Large or smaller creature and the boar moved 20+ feet straight toward it immediately before the hit, the target takes an extra 7 (2d6) Piercing damage and has the Prone condition.",
+     "ranged": false,
+     "reachFt": 5
+    },
+    {
+     "name": "Bite",
+     "bonus": 4,
+     "damage": "1 Piercing damage.",
+     "damageDice": "1",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 5
+    }
+   ],
+   "traits": "Bloodied Fury",
+   "unsupported": [
+    "Hız: Burrow 5 ft (yalnızca yürüme/uçma kullanılır)",
+    "Trait: Bloodied Fury"
+   ],
+   "creatureType": "beast",
+   "kaynak": "fuzyon",
+   "riders": {
+    "Gore": {
+     "charge": {
+      "feet": 20,
+      "maxSize": "L",
+      "extra": [
+       {
+        "dice": "2d6",
+        "type": "piercing"
+       }
+      ],
+      "prone": true
+     },
+     "status": "uygulandı"
+    }
+   }
+  },
+  {
+   "id": "chameleape",
+   "name": "Chameleape",
+   "size": "M",
+   "ac": 11,
+   "hp": 11,
+   "speed": 25,
+   "avatar": "boss/chameleape.webp",
+   "abilities": {
+    "str": 9,
+    "dex": 13,
+    "con": 12,
+    "int": 4,
+    "wis": 10,
+    "cha": 5
+   },
+   "darkvision": 30,
+   "cr": "1/4",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Fist",
+     "bonus": 1,
+     "damage": "1 (1d4 - 1) Bludgeoning damage.",
+     "damageDice": "1d4-1",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    },
+    {
+     "name": "Bite",
+     "bonus": 3,
+     "damage": "1 Piercing damage.",
+     "damageDice": "1",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    }
+   ],
+   "traits": "Spider Climb. Multiattack: The Chameleape makes one Fist attack and one Bite attack.",
+   "unsupported": [
+    "Hız: Climb 25 ft (yalnızca yürüme/uçma kullanılır)",
+    "Trait: Spider Climb"
+   ],
+   "creatureType": "beast",
+   "kaynak": "fuzyon"
+  },
+  {
+   "id": "carrion-raptor",
+   "name": "Carrion Raptor",
+   "size": "L",
+   "ac": 12,
+   "hp": 28,
+   "speed": 35,
+   "fly": 50,
+   "avatar": "boss/carrion-raptor.webp",
+   "abilities": {
+    "str": 13,
+    "dex": 12,
+    "con": 15,
+    "int": 2,
+    "wis": 12,
+    "cha": 5
+   },
+   "cr": "1",
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 3,
+     "damage": "12 (2d10 + 1) Piercing damage.",
+     "damageDice": "2d10+1",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 5
+    },
+    {
+     "name": "Beak",
+     "bonus": 3,
+     "damage": "3 (1d4 + 1) Piercing damage.",
+     "damageDice": "1d4+1",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 5
+    }
+   ],
+   "traits": "Pack Tactics",
+   "packTactics": true,
+   "creatureType": "beast",
+   "kaynak": "fuzyon"
+  },
+  {
+   "id": "ravenbaboon",
+   "name": "Ravenbaboon",
+   "size": "S",
+   "ac": 12,
+   "hp": 3,
+   "speed": 20,
+   "fly": 50,
+   "avatar": "boss/ravenbaboon.webp",
+   "abilities": {
+    "str": 5,
+    "dex": 14,
+    "con": 11,
+    "int": 5,
+    "wis": 13,
+    "cha": 6
+   },
+   "cr": "0",
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": -1,
+     "damage": "1 (1d4 - 3) Piercing damage.",
+     "damageDice": "1d4-3",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 5
+    },
+    {
+     "name": "Beak",
+     "bonus": 4,
+     "damage": "1 Piercing damage.",
+     "damageDice": "1",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 5
+    }
+   ],
+   "traits": "Pack Tactics, Mimicry",
+   "packTactics": true,
+   "unsupported": [
+    "Hız: Climb 30 ft (yalnızca yürüme/uçma kullanılır)",
+    "Trait: Mimicry"
+   ],
+   "creatureType": "beast",
+   "kaynak": "fuzyon"
+  },
+  {
+   "id": "emberscorp",
+   "name": "Emberscorp",
+   "size": "L",
+   "ac": 14,
+   "hp": 28,
+   "speed": 35,
+   "avatar": "boss/emberscorp.webp",
+   "abilities": {
+    "str": 12,
+    "dex": 12,
+    "con": 14,
+    "int": 1,
+    "wis": 8,
+    "cha": 3
+   },
+   "cr": "2",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Sting",
+     "bonus": 3,
+     "damage": "5 (1d8 + 1) Piercing damage.",
+     "damageDice": "1d8+1",
+     "damageType": "piercing",
+     "rider": "+ 2d10 poison",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    },
+    {
+     "name": "Bite",
+     "bonus": 3,
+     "damage": "1 Fire damage.",
+     "damageDice": "1",
+     "damageType": "fire",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    }
+   ],
+   "traits": "Illumination. Multiattack: The Emberscorp makes one Sting attack and one Bite attack.",
+   "unsupported": [
+    "Hız: Climb 30 ft (yalnızca yürüme/uçma kullanılır)",
+    "Duyu: Blindsight 60 ft",
+    "Trait: Illumination"
+   ],
+   "creatureType": "beast",
+   "kaynak": "fuzyon",
+   "riders": {
+    "Sting": {
+     "extra": [
+      {
+       "dice": "2d10",
+       "type": "poison"
+      }
+     ],
+     "status": "uygulandı"
+    }
+   }
+  },
+  {
+   "id": "silkbat",
+   "name": "Silkbat",
+   "size": "T",
+   "ac": 12,
+   "hp": 1,
+   "speed": 15,
+   "fly": 30,
+   "avatar": "boss/silkbat.webp",
+   "abilities": {
+    "str": 2,
+    "dex": 15,
+    "con": 8,
+    "int": 2,
+    "wis": 11,
+    "cha": 3
+   },
+   "darkvision": 30,
+   "cr": "0",
+   "attacks": [
+    {
+     "name": "Bite (Bat)",
+     "bonus": 4,
+     "damage": "1 Piercing damage.",
+     "damageDice": "1",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 5
+    },
+    {
+     "name": "Bite (Spider)",
+     "bonus": 4,
+     "damage": "1 Piercing damage.",
+     "damageDice": "1",
+     "damageType": "piercing",
+     "rider": "+ 1d4 poison",
+     "ranged": false,
+     "reachFt": 5
+    }
+   ],
+   "traits": "Spider Climb",
+   "unsupported": [
+    "Hız: Climb 20 ft (yalnızca yürüme/uçma kullanılır)",
+    "Duyu: Blindsight 60 ft",
+    "Trait: Spider Climb"
+   ],
+   "creatureType": "beast",
+   "kaynak": "fuzyon",
+   "riders": {
+    "Bite (Spider)": {
+     "extra": [
+      {
+       "dice": "1d4",
+       "type": "poison"
+      }
+     ],
+     "status": "uygulandı"
+    }
+   }
+  },
+  {
+   "id": "horned-tyrant",
+   "name": "Horned Tyrant",
+   "size": "H",
+   "ac": 14,
+   "hp": 125,
+   "speed": 50,
+   "avatar": "boss/horned-tyrant.webp",
+   "abilities": {
+    "str": 24,
+    "dex": 10,
+    "con": 18,
+    "int": 2,
+    "wis": 12,
+    "cha": 7
+   },
+   "cr": "7",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 10,
+     "damage": "33 (4d12 + 7) Piercing damage. If the target is a Large or smaller creature, it has the Grappled condition (escape DC 17). While Grappled, the target has the Restrained condition.",
+     "damageDice": "4d12+7",
+     "damageType": "piercing",
+     "rider": "If the target is a Large or smaller creature, it has the Grappled condition (escape DC 17). While Grappled, the target has the Restrained condition and can’t be targeted by the tyrannosaurus’s Tail.",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 1
+    },
+    {
+     "name": "Gore",
+     "bonus": 10,
+     "damage": "20 (2d12 + 7) Piercing damage. If the target is Huge or smaller and the horned tyrant moved 20+ feet straight toward it immediately before the hit, the target takes an extra 9 (2d8) Piercing damage and has the Prone condition.",
+     "damageDice": "2d12+7",
+     "damageType": "piercing",
+     "rider": "If the target is Huge or smaller and the triceratops moved 20+ feet straight toward it immediately before the hit, the target takes an extra 9 (2d8) Piercing damage and has the Prone condition.",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    }
+   ],
+   "traits": "Multiattack: The Horned Tyrant makes one Bite attack and one Gore attack.",
+   "creatureType": "beast",
+   "kaynak": "fuzyon",
+   "riders": {
+    "Bite": {
+     "grapple": {
+      "escapeDc": 17,
+      "restrained": true,
+      "maxSize": "L"
+     },
+     "status": "uygulandı"
+    },
+    "Gore": {
+     "charge": {
+      "feet": 20,
+      "maxSize": "H",
+      "extra": [
+       {
+        "dice": "2d8",
+        "type": "piercing"
+       }
+      ],
+      "prone": true
+     },
+     "status": "uygulandı"
+    }
+   }
+  },
+  {
+   "id": "lanternfin",
+   "name": "Lanternfin",
+   "size": "M",
+   "ac": 13,
+   "hp": 12,
+   "speed": 5,
+   "swim": 35,
+   "avatar": "boss/lanternfin.webp",
+   "abilities": {
+    "str": 8,
+    "dex": 16,
+    "con": 11,
+    "int": 1,
+    "wis": 9,
+    "cha": 3
+   },
+   "darkvision": 60,
+   "cr": "1/4",
+   "attacks": [
+    {
+     "name": "Bite (Dolphin)",
+     "bonus": 1,
+     "damage": "4 (2d4 - 1) Piercing damage.",
+     "damageDice": "2d4-1",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 5
+    },
+    {
+     "name": "Bite (Anglerfish)",
+     "bonus": 5,
+     "damage": "1 Piercing damage.",
+     "damageDice": "1",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 5
+    }
+   ],
+   "traits": "Pack Tactics, Water Breathing",
+   "packTactics": true,
+   "unsupported": [
+    "Duyu: Blindsight 30 ft",
+    "Trait: Water Breathing"
+   ],
+   "creatureType": "beast",
+   "kaynak": "fuzyon"
+  },
+  {
+   "id": "kiwi-camel",
+   "name": "Kiwi Camel",
+   "size": "L",
+   "ac": 11,
+   "hp": 9,
+   "speed": 30,
+   "avatar": "boss/kiwi-camel.webp",
+   "abilities": {
+    "str": 9,
+    "dex": 11,
+    "con": 13,
+    "int": 2,
+    "wis": 12,
+    "cha": 6
+   },
+   "darkvision": 120,
+   "cr": "1/8",
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 1,
+     "damage": "1 (1d4 - 1) Bludgeoning damage.",
+     "damageDice": "1d4-1",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 5
+    },
+    {
+     "name": "Talons",
+     "bonus": 2,
+     "damage": "1 Slashing damage.",
+     "damageDice": "1",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 5
+    }
+   ],
+   "traits": "",
+   "creatureType": "beast",
+   "kaynak": "fuzyon"
+  },
+  {
+   "id": "bearhound",
+   "name": "Bearhound",
+   "size": "L",
+   "ac": 12,
+   "hp": 24,
+   "speed": 40,
+   "swim": 40,
+   "avatar": "boss/bearhound.webp",
+   "abilities": {
+    "str": 17,
+    "dex": 14,
+    "con": 14,
+    "int": 3,
+    "wis": 13,
+    "cha": 7
+   },
+   "darkvision": 60,
+   "cr": "1",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Rend",
+     "bonus": 5,
+     "damage": "7 (1d8 + 3) Slashing damage.",
+     "damageDice": "1d8+3",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    },
+    {
+     "name": "Bite",
+     "bonus": 5,
+     "damage": "6 (1d6 + 3) Piercing damage. If the target is a Medium or smaller creature, it has the Prone condition.",
+     "damageDice": "1d6+3",
+     "damageType": "piercing",
+     "rider": "If the target is a Medium or smaller creature, it has the Prone condition.",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    }
+   ],
+   "traits": "Multiattack: The Bearhound makes one Rend attack and one Bite attack.",
+   "creatureType": "beast",
+   "kaynak": "fuzyon",
+   "riders": {
+    "Bite": {
+     "prone": {
+      "maxSize": "M"
+     },
+     "status": "uygulandı"
+    }
+   }
+  },
+  {
+   "id": "trunk-penguin",
+   "name": "Trunk Penguin",
+   "size": "H",
+   "ac": 12,
+   "hp": 40,
+   "speed": 30,
+   "swim": 20,
+   "avatar": "boss/trunk-penguin.webp",
+   "abilities": {
+    "str": 14,
+    "dex": 10,
+    "con": 15,
+    "int": 2,
+    "wis": 10,
+    "cha": 4
+   },
+   "cr": "2",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Gore",
+     "bonus": 4,
+     "damage": "11 (2d8 + 2) Piercing damage. If the target is a Huge or smaller creature and the trunk penguin moved 20+ feet straight toward it immediately before the hit, the target has the Prone condition.",
+     "damageDice": "2d8+2",
+     "damageType": "piercing",
+     "rider": "If the target is a Huge or smaller creature and the elephant moved 20+ feet straight toward it immediately before the hit, the target has the Prone condition.",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    },
+    {
+     "name": "Claw",
+     "bonus": 2,
+     "damage": "1 Bludgeoning damage.",
+     "damageDice": "1",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    }
+   ],
+   "traits": "Amphibious. Multiattack: The Trunk Penguin makes one Gore attack and one Claw attack.",
+   "unsupported": [
+    "Duyu: Blindsight 30 ft",
+    "Trait: Amphibious"
+   ],
+   "creatureType": "beast",
+   "kaynak": "fuzyon",
+   "riders": {
+    "Gore": {
+     "charge": {
+      "feet": 20,
+      "maxSize": "H",
+      "prone": true
+     },
+     "status": "uygulandı"
+    }
+   }
+  },
+  {
+   "id": "hornback-ape",
+   "name": "Hornback Ape",
+   "size": "H",
+   "ac": 13,
+   "hp": 107,
+   "speed": 40,
+   "avatar": "boss/hornback-ape.webp",
+   "abilities": {
+    "str": 22,
+    "dex": 11,
+    "con": 17,
+    "int": 4,
+    "wis": 12,
+    "cha": 7
+   },
+   "cr": "5",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Fist",
+     "bonus": 9,
+     "damage": "22 (3d10 + 6) Bludgeoning damage.",
+     "damageDice": "3d10+6",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 1
+    },
+    {
+     "name": "Gore",
+     "bonus": 9,
+     "damage": "15 (2d8 + 6) Piercing damage. If target is a Large or smaller creature and the hornback ape moved 20+ feet straight toward it immediately before the hit, the target takes an extra 9 (2d8) Piercing damage and has the Prone condition.",
+     "damageDice": "2d8+6",
+     "damageType": "piercing",
+     "rider": "If target is a Large or smaller creature and the rhinoceros moved 20+ feet straight toward it immediately before the hit, the target takes an extra 9 (2d8) Piercing damage and has the Prone condition.",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    }
+   ],
+   "traits": "Multiattack: The Hornback Ape makes one Fist attack and one Gore attack.",
+   "unsupported": [
+    "Hız: Climb 40 ft (yalnızca yürüme/uçma kullanılır)"
+   ],
+   "creatureType": "beast",
+   "kaynak": "fuzyon",
+   "riders": {
+    "Gore": {
+     "charge": {
+      "feet": 20,
+      "maxSize": "L",
+      "extra": [
+       {
+        "dice": "2d8",
+        "type": "piercing"
+       }
+      ],
+      "prone": true
+     },
+     "status": "uygulandı"
+    }
+   }
+  },
+  {
+   "id": "dusk-panther",
+   "name": "Dusk Panther",
+   "size": "L",
+   "ac": 13,
+   "hp": 18,
+   "speed": 30,
+   "fly": 60,
+   "avatar": "boss/dusk-panther.webp",
+   "abilities": {
+    "str": 15,
+    "dex": 16,
+    "con": 11,
+    "int": 3,
+    "wis": 13,
+    "cha": 7
+   },
+   "darkvision": 60,
+   "cr": "1/4",
+   "attacks": [
+    {
+     "name": "Rend",
+     "bonus": 5,
+     "damage": "6 (1d6 + 3) Slashing damage.",
+     "damageDice": "1d6+3",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 5
+    },
+    {
+     "name": "Bite",
+     "bonus": 5,
+     "damage": "6 (1d6 + 3) Piercing damage.",
+     "damageDice": "1d6+3",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 5
+    }
+   ],
+   "traits": "",
+   "unsupported": [
+    "Hız: Climb 40 ft (yalnızca yürüme/uçma kullanılır)",
+    "Duyu: Blindsight 120 ft"
+   ],
+   "creatureType": "beast",
+   "kaynak": "fuzyon"
+  }
+ ],
+ "kaynak": {
+  "tuskwolf": [
+   "wolf",
+   "boar"
+  ],
+  "finjaw": [
+   "crocodile",
+   "reef-shark"
+  ],
+  "sky-jackal": [
+   "jackal",
+   "blood-hawk"
+  ],
+  "stingbadger": [
+   "giant-badger",
+   "scorpion"
+  ],
+  "hornbear": [
+   "black-bear",
+   "giant-goat"
+  ],
+  "snapjaw": [
+   "archelon",
+   "giant-crocodile"
+  ],
+  "rat-hyena": [
+   "hyena",
+   "giant-rat"
+  ],
+  "bogmaw": [
+   "hippopotamus",
+   "giant-frog"
+  ],
+  "reachhorse": [
+   "giant-seahorse",
+   "octopus"
+  ],
+  "tuskbear": [
+   "mammoth",
+   "brown-bear"
+  ],
+  "owlwolf": [
+   "dire-wolf",
+   "owl"
+  ],
+  "skyelk": [
+   "elk",
+   "eagle"
+  ],
+  "hornfang": [
+   "saber-toothed-tiger",
+   "goat"
+  ],
+  "burrowboar": [
+   "giant-boar",
+   "badger"
+  ],
+  "chameleape": [
+   "ape",
+   "lizard"
+  ],
+  "carrion-raptor": [
+   "allosaurus",
+   "vulture"
+  ],
+  "ravenbaboon": [
+   "baboon",
+   "raven"
+  ],
+  "emberscorp": [
+   "giant-scorpion",
+   "giant-fire-beetle"
+  ],
+  "silkbat": [
+   "bat",
+   "spider"
+  ],
+  "horned-tyrant": [
+   "tyrannosaurus-rex",
+   "triceratops"
+  ],
+  "lanternfin": [
+   "reef-shark",
+   "piranha"
+  ],
+  "kiwi-camel": [
+   "camel",
+   "owl"
+  ],
+  "bearhound": [
+   "polar-bear",
+   "mastiff"
+  ],
+  "trunk-penguin": [
+   "elephant",
+   "crab"
+  ],
+  "hornback-ape": [
+   "giant-ape",
+   "rhinoceros"
+  ],
+  "dusk-panther": [
+   "panther",
+   "giant-bat"
+  ]
+ },
+ "vekil": {
+  "lanternfin": {
+   "reef-shark": {
+    "tr": "Yunus",
+    "en": "Dolphin"
+   },
+   "piranha": {
+    "tr": "Fener balığı",
+    "en": "Anglerfish"
+   }
+  },
+  "kiwi-camel": {
+   "owl": {
+    "tr": "Kivi",
+    "en": "Kiwi"
+   }
+  },
+  "bearhound": {
+   "mastiff": {
+    "tr": "Altın köpek",
+    "en": "Golden dog"
+   }
+  },
+  "trunk-penguin": {
+   "crab": {
+    "tr": "Penguen",
+    "en": "Penguin"
+   }
+  }
+ },
+ "yer": {
+  "tuskwolf": {
+   "tema": "Füzyon",
+   "ortam": [
+    "orman",
+    "dag",
+    "duz-zemin",
+    "orman-yolu",
+    "orman-oduncu-kampi",
+    "orman-ork-kampi",
+    "orman-kemik-acikligi",
+    "buzul-kamp",
+    "buzul-kayalik",
+    "buzul-acik",
+    "buzul-tapinak",
+    "dag-karakol",
+    "dag-kayalik",
+    "dag-kopru",
+    "dag-nobetci",
+    "orman-heykel-golu"
+   ]
+  },
+  "finjaw": {
+   "tema": "Füzyon",
+   "ortam": [
+    "bataklik",
+    "ada",
+    "orman-heykel-golu",
+    "batak-kamp",
+    "batak-kale",
+    "batak-adalar",
+    "batak-cukur",
+    "yeralti-nehri",
+    "orman-oduncu-kampi",
+    "orman-ork-kampi",
+    "orman-kemik-acikligi",
+    "orman-heykel-magarasi",
+    "gemi"
+   ]
+  },
+  "sky-jackal": {
+   "tema": "Füzyon",
+   "ortam": [
+    "col",
+    "duz-zemin",
+    "col-gemi-enkazi",
+    "col-sutun-harabesi",
+    "col-vaha",
+    "col-kanyon-nehri",
+    "dag",
+    "buzul-kamp",
+    "buzul-kayalik",
+    "buzul-acik",
+    "buzul-tapinak",
+    "dag-karakol",
+    "dag-kayalik",
+    "dag-kopru",
+    "dag-nobetci"
+   ]
+  },
+  "stingbadger": {
+   "tema": "Füzyon",
+   "ortam": [
+    "orman",
+    "dag",
+    "duz-zemin",
+    "orman-yolu",
+    "buzul-kamp",
+    "buzul-kayalik",
+    "buzul-acik",
+    "buzul-tapinak",
+    "dag-karakol",
+    "dag-kayalik",
+    "dag-kopru",
+    "dag-nobetci",
+    "col",
+    "col-gemi-enkazi",
+    "col-sutun-harabesi",
+    "col-vaha",
+    "col-kanyon-nehri"
+   ]
+  },
+  "hornbear": {
+   "tema": "Füzyon",
+   "ortam": [
+    "orman",
+    "dag",
+    "orman-yolu",
+    "orman-oduncu-kampi",
+    "buzul-kamp",
+    "buzul-kayalik",
+    "buzul-acik",
+    "buzul-tapinak",
+    "dag-karakol",
+    "dag-kayalik",
+    "dag-kopru",
+    "dag-nobetci",
+    "orman-heykel-golu",
+    "orman-ork-kampi",
+    "orman-kemik-acikligi"
+   ]
+  },
+  "snapjaw": {
+   "tema": "Füzyon",
+   "ortam": [
+    "gemi",
+    "ada",
+    "orman-heykel-golu",
+    "bataklik",
+    "batak-kamp",
+    "batak-kale",
+    "batak-adalar",
+    "batak-cukur"
+   ]
+  },
+  "rat-hyena": {
+   "tema": "Füzyon",
+   "ortam": [
+    "col",
+    "duz-zemin",
+    "col-gemi-enkazi",
+    "col-sutun-harabesi",
+    "col-vaha",
+    "col-kanyon-nehri",
+    "sehir-meydani",
+    "dungeon",
+    "taverna",
+    "magara",
+    "magara-genis",
+    "kale-onu",
+    "kale-ic-avlu",
+    "kale-taht-salonu",
+    "kasaba-han",
+    "beyaz-sehir-dis-kapi",
+    "beyaz-sehir-saray-avlusu",
+    "kasaba-demirci-tapinak",
+    "kasaba-lagim",
+    "hapishane-dis-halka",
+    "hapishane-hucre-platformu",
+    "hapishane-mudur-kulesi",
+    "hapishane-iskele",
+    "derinlikler-lav-salonu",
+    "derinlikler-magara-karakol",
+    "derinlikler-mezar-labirenti",
+    "derinlikler-mantar-magarasi",
+    "orman-heykel-magarasi",
+    "yeralti-nehri"
+   ]
+  },
+  "bogmaw": {
+   "tema": "Füzyon",
+   "ortam": [
+    "bataklik",
+    "ada",
+    "batak-kamp",
+    "batak-kale",
+    "batak-adalar",
+    "batak-cukur",
+    "orman-heykel-golu",
+    "yeralti-nehri",
+    "orman-oduncu-kampi",
+    "orman-ork-kampi",
+    "orman-kemik-acikligi",
+    "orman-heykel-magarasi"
+   ]
+  },
+  "reachhorse": {
+   "tema": "Füzyon",
+   "ortam": [
+    "gemi",
+    "ada",
+    "orman-heykel-golu"
+   ]
+  },
+  "tuskbear": {
+   "tema": "Füzyon",
+   "ortam": [
+    "dag",
+    "buzul-kamp",
+    "buzul-kayalik",
+    "buzul-acik",
+    "buzul-tapinak",
+    "dag-karakol",
+    "dag-kayalik",
+    "dag-kopru",
+    "dag-nobetci",
+    "orman",
+    "orman-yolu",
+    "orman-oduncu-kampi",
+    "orman-heykel-golu",
+    "orman-ork-kampi",
+    "orman-kemik-acikligi"
+   ]
+  },
+  "owlwolf": {
+   "tema": "Füzyon",
+   "ortam": [
+    "orman",
+    "dag",
+    "orman-yolu",
+    "orman-oduncu-kampi",
+    "orman-ork-kampi",
+    "orman-kemik-acikligi",
+    "buzul-kamp",
+    "buzul-kayalik",
+    "buzul-acik",
+    "buzul-tapinak",
+    "dag-karakol",
+    "dag-kayalik",
+    "dag-kopru",
+    "dag-nobetci",
+    "orman-heykel-golu"
+   ]
+  },
+  "skyelk": {
+   "tema": "Füzyon",
+   "ortam": [
+    "orman",
+    "duz-zemin",
+    "dag",
+    "orman-yolu",
+    "buzul-kamp",
+    "buzul-kayalik",
+    "buzul-acik",
+    "buzul-tapinak",
+    "dag-karakol",
+    "dag-kayalik",
+    "dag-kopru",
+    "dag-nobetci"
+   ]
+  },
+  "hornfang": {
+   "tema": "Füzyon",
+   "ortam": [
+    "dag",
+    "orman",
+    "orman-yolu",
+    "buzul-kamp",
+    "buzul-kayalik",
+    "buzul-acik",
+    "buzul-tapinak",
+    "dag-karakol",
+    "dag-kayalik",
+    "dag-kopru",
+    "dag-nobetci",
+    "duz-zemin"
+   ]
+  },
+  "burrowboar": {
+   "tema": "Füzyon",
+   "ortam": [
+    "orman",
+    "orman-yolu",
+    "duz-zemin"
+   ]
+  },
+  "chameleape": {
+   "tema": "Füzyon",
+   "ortam": [
+    "ada",
+    "orman",
+    "orman-yolu",
+    "orman-heykel-golu",
+    "col",
+    "bataklik",
+    "col-gemi-enkazi",
+    "col-sutun-harabesi",
+    "col-vaha",
+    "col-kanyon-nehri",
+    "batak-kamp",
+    "batak-kale",
+    "batak-adalar",
+    "batak-cukur"
+   ]
+  },
+  "carrion-raptor": {
+   "tema": "Füzyon",
+   "ortam": [
+    "ada",
+    "orman",
+    "duz-zemin",
+    "orman-yolu",
+    "orman-heykel-golu",
+    "col",
+    "col-gemi-enkazi",
+    "col-sutun-harabesi",
+    "col-vaha",
+    "col-kanyon-nehri"
+   ]
+  },
+  "ravenbaboon": {
+   "tema": "Füzyon",
+   "ortam": [
+    "ada",
+    "orman",
+    "orman-yolu",
+    "orman-heykel-golu",
+    "sehir-meydani",
+    "kale-avlu",
+    "kale-baskini",
+    "kale-onu",
+    "kale-ic-avlu",
+    "kale-taht-salonu",
+    "kasaba-han",
+    "beyaz-sehir-dis-kapi",
+    "beyaz-sehir-saray-avlusu",
+    "kasaba-demirci-tapinak",
+    "kasaba-lagim",
+    "hapishane-dis-halka",
+    "hapishane-hucre-platformu",
+    "hapishane-mudur-kulesi",
+    "hapishane-iskele",
+    "taverna"
+   ]
+  },
+  "emberscorp": {
+   "tema": "Füzyon",
+   "ortam": [
+    "col",
+    "col-gemi-enkazi",
+    "col-sutun-harabesi",
+    "col-vaha",
+    "col-kanyon-nehri",
+    "magara",
+    "dungeon",
+    "volkan",
+    "magara-genis",
+    "isinlanma-salonu",
+    "lav-tapinagi",
+    "kanyon-koprusu",
+    "volkanik-demirhane",
+    "derinlikler-lav-salonu",
+    "derinlikler-magara-karakol",
+    "derinlikler-mezar-labirenti",
+    "derinlikler-mantar-magarasi",
+    "orman-heykel-magarasi",
+    "yeralti-nehri"
+   ]
+  },
+  "silkbat": {
+   "tema": "Füzyon",
+   "ortam": [
+    "magara",
+    "dungeon",
+    "orman",
+    "orman-yolu",
+    "magara-genis",
+    "derinlikler-lav-salonu",
+    "derinlikler-magara-karakol",
+    "derinlikler-mezar-labirenti",
+    "derinlikler-mantar-magarasi",
+    "orman-heykel-magarasi",
+    "yeralti-nehri"
+   ]
+  },
+  "horned-tyrant": {
+   "tema": "Füzyon",
+   "ortam": [
+    "ada",
+    "orman",
+    "bataklik",
+    "orman-yolu",
+    "batak-kamp",
+    "batak-kale",
+    "batak-adalar",
+    "batak-cukur",
+    "orman-heykel-golu",
+    "duz-zemin"
+   ]
+  },
+  "lanternfin": {
+   "tema": "Füzyon",
+   "ortam": [
+    "gemi",
+    "ada",
+    "orman-heykel-golu",
+    "bataklik",
+    "batak-kamp",
+    "batak-kale",
+    "batak-adalar",
+    "batak-cukur"
+   ]
+  },
+  "kiwi-camel": {
+   "tema": "Füzyon",
+   "ortam": [
+    "col",
+    "col-gemi-enkazi",
+    "col-sutun-harabesi",
+    "col-vaha",
+    "col-kanyon-nehri",
+    "orman",
+    "orman-yolu"
+   ]
+  },
+  "bearhound": {
+   "tema": "Füzyon",
+   "ortam": [
+    "dag",
+    "buzul-kamp",
+    "buzul-kayalik",
+    "buzul-acik",
+    "buzul-tapinak",
+    "dag-karakol",
+    "dag-kayalik",
+    "dag-kopru",
+    "dag-nobetci",
+    "sehir-meydani",
+    "taverna",
+    "duz-zemin",
+    "kale-avlu",
+    "kale-baskini",
+    "kale-onu",
+    "kale-ic-avlu",
+    "kale-taht-salonu",
+    "kasaba-han",
+    "beyaz-sehir-dis-kapi",
+    "beyaz-sehir-saray-avlusu",
+    "kasaba-demirci-tapinak",
+    "kasaba-lagim",
+    "hapishane-dis-halka",
+    "hapishane-hucre-platformu",
+    "hapishane-mudur-kulesi",
+    "hapishane-iskele"
+   ]
+  },
+  "trunk-penguin": {
+   "tema": "Füzyon",
+   "ortam": [
+    "col",
+    "ada",
+    "duz-zemin",
+    "col-gemi-enkazi",
+    "col-sutun-harabesi",
+    "col-vaha",
+    "col-kanyon-nehri",
+    "orman-heykel-golu",
+    "gemi"
+   ]
+  },
+  "hornback-ape": {
+   "tema": "Füzyon",
+   "ortam": [
+    "ada",
+    "orman-heykel-golu",
+    "col",
+    "duz-zemin",
+    "col-gemi-enkazi",
+    "col-sutun-harabesi",
+    "col-vaha",
+    "col-kanyon-nehri"
+   ]
+  },
+  "dusk-panther": {
+   "tema": "Füzyon",
+   "ortam": [
+    "orman",
+    "ada",
+    "orman-yolu",
+    "orman-heykel-golu",
+    "magara",
+    "dungeon",
+    "magara-genis",
+    "derinlikler-lav-salonu",
+    "derinlikler-magara-karakol",
+    "derinlikler-mezar-labirenti",
+    "derinlikler-mantar-magarasi",
+    "orman-heykel-magarasi",
+    "yeralti-nehri"
+   ]
+  }
+ },
+ "dex": {
+  "tuskwolf": {
+   "type": "beast",
+   "conditionImmunities": []
+  },
+  "finjaw": {
+   "type": "beast",
+   "conditionImmunities": []
+  },
+  "sky-jackal": {
+   "type": "beast",
+   "conditionImmunities": []
+  },
+  "stingbadger": {
+   "type": "beast",
+   "conditionImmunities": [],
+   "kazma": 10
+  },
+  "hornbear": {
+   "type": "beast",
+   "conditionImmunities": [],
+   "tirmanma": 30
+  },
+  "snapjaw": {
+   "type": "beast",
+   "conditionImmunities": []
+  },
+  "rat-hyena": {
+   "type": "beast",
+   "conditionImmunities": [],
+   "tirmanma": 30
+  },
+  "bogmaw": {
+   "type": "beast",
+   "conditionImmunities": []
+  },
+  "reachhorse": {
+   "type": "beast",
+   "conditionImmunities": []
+  },
+  "tuskbear": {
+   "type": "beast",
+   "conditionImmunities": [],
+   "tirmanma": 30
+  },
+  "owlwolf": {
+   "type": "beast",
+   "conditionImmunities": []
+  },
+  "skyelk": {
+   "type": "beast",
+   "conditionImmunities": []
+  },
+  "hornfang": {
+   "type": "beast",
+   "conditionImmunities": [],
+   "tirmanma": 30
+  },
+  "burrowboar": {
+   "type": "beast",
+   "conditionImmunities": [],
+   "kazma": 5
+  },
+  "chameleape": {
+   "type": "beast",
+   "conditionImmunities": [],
+   "tirmanma": 25
+  },
+  "carrion-raptor": {
+   "type": "beast",
+   "conditionImmunities": []
+  },
+  "ravenbaboon": {
+   "type": "beast",
+   "conditionImmunities": [],
+   "tirmanma": 30
+  },
+  "emberscorp": {
+   "type": "beast",
+   "conditionImmunities": [],
+   "tirmanma": 30
+  },
+  "silkbat": {
+   "type": "beast",
+   "conditionImmunities": [],
+   "tirmanma": 20
+  },
+  "horned-tyrant": {
+   "type": "beast",
+   "conditionImmunities": []
+  },
+  "lanternfin": {
+   "type": "beast",
+   "conditionImmunities": []
+  },
+  "kiwi-camel": {
+   "type": "beast",
+   "conditionImmunities": []
+  },
+  "bearhound": {
+   "type": "beast",
+   "conditionImmunities": []
+  },
+  "trunk-penguin": {
+   "type": "beast",
+   "conditionImmunities": []
+  },
+  "hornback-ape": {
+   "type": "beast",
+   "conditionImmunities": [],
+   "tirmanma": 40
+  },
+  "dusk-panther": {
+   "type": "beast",
+   "conditionImmunities": [],
+   "tirmanma": 40
+  }
+ },
+ "adlar": {
+  "tuskwolf": {
+   "tr": "Azılı Kurt",
+   "en": "Tuskwolf"
+  },
+  "finjaw": {
+   "tr": "Yüzgeçli Timsah",
+   "en": "Finjaw"
+  },
+  "sky-jackal": {
+   "tr": "Kanatlı Çakal",
+   "en": "Sky Jackal"
+  },
+  "stingbadger": {
+   "tr": "Akrep Porsuk",
+   "en": "Stingbadger"
+  },
+  "hornbear": {
+   "tr": "Boynuzlu Ayı",
+   "en": "Hornbear"
+  },
+  "snapjaw": {
+   "tr": "Kapan Çene",
+   "en": "Snapjaw"
+  },
+  "rat-hyena": {
+   "tr": "Sıçan Sırtlan",
+   "en": "Rat Hyena"
+  },
+  "bogmaw": {
+   "tr": "Batak Ağzı",
+   "en": "Bogmaw"
+  },
+  "reachhorse": {
+   "tr": "Kollu Denizatı",
+   "en": "Reachhorse"
+  },
+  "tuskbear": {
+   "tr": "Mamut Ayı",
+   "en": "Tuskbear"
+  },
+  "owlwolf": {
+   "tr": "Baykuş Kurt",
+   "en": "Owlwolf"
+  },
+  "skyelk": {
+   "tr": "Kanatlı Geyik",
+   "en": "Skyelk"
+  },
+  "hornfang": {
+   "tr": "Boynuzlu Kılıçdiş",
+   "en": "Hornfang"
+  },
+  "burrowboar": {
+   "tr": "Kazıcı Domuz",
+   "en": "Burrowboar"
+  },
+  "chameleape": {
+   "tr": "Bukalemun Maymun",
+   "en": "Chameleape"
+  },
+  "carrion-raptor": {
+   "tr": "Leş Yırtıcısı",
+   "en": "Carrion Raptor"
+  },
+  "ravenbaboon": {
+   "tr": "Kuzgun Şebek",
+   "en": "Ravenbaboon"
+  },
+  "emberscorp": {
+   "tr": "Kor Akrep",
+   "en": "Emberscorp"
+  },
+  "silkbat": {
+   "tr": "İp Yarasası",
+   "en": "Silkbat"
+  },
+  "horned-tyrant": {
+   "tr": "Boynuzlu Tiran",
+   "en": "Horned Tyrant"
+  },
+  "lanternfin": {
+   "tr": "Fener Yunusu",
+   "en": "Lanternfin"
+  },
+  "kiwi-camel": {
+   "tr": "Kivi Deve",
+   "en": "Kiwi Camel"
+  },
+  "bearhound": {
+   "tr": "Ayı Köpek",
+   "en": "Bearhound"
+  },
+  "trunk-penguin": {
+   "tr": "Hortumlu Penguen",
+   "en": "Trunk Penguin"
+  },
+  "hornback-ape": {
+   "tr": "Gergedan Maymun",
+   "en": "Hornback Ape"
+  },
+  "dusk-panther": {
+   "tr": "Yarasa Panter",
+   "en": "Dusk Panther"
+  }
+ },
+ "ebeveyn": {
+  "tuskwolf": [
+   {
+    "tr": "Wolf",
+    "en": "Wolf"
+   },
+   {
+    "tr": "Boar",
+    "en": "Boar"
+   }
+  ],
+  "finjaw": [
+   {
+    "tr": "Crocodile",
+    "en": "Crocodile"
+   },
+   {
+    "tr": "Reef Shark",
+    "en": "Reef Shark"
+   }
+  ],
+  "sky-jackal": [
+   {
+    "tr": "Jackal",
+    "en": "Jackal"
+   },
+   {
+    "tr": "Blood Hawk",
+    "en": "Blood Hawk"
+   }
+  ],
+  "stingbadger": [
+   {
+    "tr": "Giant Badger",
+    "en": "Giant Badger"
+   },
+   {
+    "tr": "Scorpion",
+    "en": "Scorpion"
+   }
+  ],
+  "hornbear": [
+   {
+    "tr": "Black Bear",
+    "en": "Black Bear"
+   },
+   {
+    "tr": "Giant Goat",
+    "en": "Giant Goat"
+   }
+  ],
+  "snapjaw": [
+   {
+    "tr": "Archelon",
+    "en": "Archelon"
+   },
+   {
+    "tr": "Giant Crocodile",
+    "en": "Giant Crocodile"
+   }
+  ],
+  "rat-hyena": [
+   {
+    "tr": "Hyena",
+    "en": "Hyena"
+   },
+   {
+    "tr": "Giant Rat",
+    "en": "Giant Rat"
+   }
+  ],
+  "bogmaw": [
+   {
+    "tr": "Hippopotamus",
+    "en": "Hippopotamus"
+   },
+   {
+    "tr": "Giant Frog",
+    "en": "Giant Frog"
+   }
+  ],
+  "reachhorse": [
+   {
+    "tr": "Giant Seahorse",
+    "en": "Giant Seahorse"
+   },
+   {
+    "tr": "Octopus",
+    "en": "Octopus"
+   }
+  ],
+  "tuskbear": [
+   {
+    "tr": "Mammoth",
+    "en": "Mammoth"
+   },
+   {
+    "tr": "Brown Bear",
+    "en": "Brown Bear"
+   }
+  ],
+  "owlwolf": [
+   {
+    "tr": "Dire Wolf",
+    "en": "Dire Wolf"
+   },
+   {
+    "tr": "Owl",
+    "en": "Owl"
+   }
+  ],
+  "skyelk": [
+   {
+    "tr": "Elk",
+    "en": "Elk"
+   },
+   {
+    "tr": "Eagle",
+    "en": "Eagle"
+   }
+  ],
+  "hornfang": [
+   {
+    "tr": "Saber-Toothed Tiger",
+    "en": "Saber-Toothed Tiger"
+   },
+   {
+    "tr": "Goat",
+    "en": "Goat"
+   }
+  ],
+  "burrowboar": [
+   {
+    "tr": "Giant Boar",
+    "en": "Giant Boar"
+   },
+   {
+    "tr": "Badger",
+    "en": "Badger"
+   }
+  ],
+  "chameleape": [
+   {
+    "tr": "Ape",
+    "en": "Ape"
+   },
+   {
+    "tr": "Lizard",
+    "en": "Lizard"
+   }
+  ],
+  "carrion-raptor": [
+   {
+    "tr": "Allosaurus",
+    "en": "Allosaurus"
+   },
+   {
+    "tr": "Vulture",
+    "en": "Vulture"
+   }
+  ],
+  "ravenbaboon": [
+   {
+    "tr": "Baboon",
+    "en": "Baboon"
+   },
+   {
+    "tr": "Raven",
+    "en": "Raven"
+   }
+  ],
+  "emberscorp": [
+   {
+    "tr": "Giant Scorpion",
+    "en": "Giant Scorpion"
+   },
+   {
+    "tr": "Giant Fire Beetle",
+    "en": "Giant Fire Beetle"
+   }
+  ],
+  "silkbat": [
+   {
+    "tr": "Bat",
+    "en": "Bat"
+   },
+   {
+    "tr": "Spider",
+    "en": "Spider"
+   }
+  ],
+  "horned-tyrant": [
+   {
+    "tr": "Tyrannosaurus Rex",
+    "en": "Tyrannosaurus Rex"
+   },
+   {
+    "tr": "Triceratops",
+    "en": "Triceratops"
+   }
+  ],
+  "lanternfin": [
+   {
+    "tr": "Yunus",
+    "en": "Dolphin"
+   },
+   {
+    "tr": "Fener balığı",
+    "en": "Anglerfish"
+   }
+  ],
+  "kiwi-camel": [
+   {
+    "tr": "Camel",
+    "en": "Camel"
+   },
+   {
+    "tr": "Kivi",
+    "en": "Kiwi"
+   }
+  ],
+  "bearhound": [
+   {
+    "tr": "Polar Bear",
+    "en": "Polar Bear"
+   },
+   {
+    "tr": "Altın köpek",
+    "en": "Golden dog"
+   }
+  ],
+  "trunk-penguin": [
+   {
+    "tr": "Elephant",
+    "en": "Elephant"
+   },
+   {
+    "tr": "Penguen",
+    "en": "Penguin"
+   }
+  ],
+  "hornback-ape": [
+   {
+    "tr": "Giant Ape",
+    "en": "Giant Ape"
+   },
+   {
+    "tr": "Rhinoceros",
+    "en": "Rhinoceros"
+   }
+  ],
+  "dusk-panther": [
+   {
+    "tr": "Panther",
+    "en": "Panther"
+   },
+   {
+    "tr": "Giant Bat",
+    "en": "Giant Bat"
+   }
+  ]
+ },
+ "ozellikler": {
+  "tuskwolf": [
+   {
+    "anahtar": "tuskwolf/trait:pack-tactics",
+    "ad": "Pack Tactics",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "tuskwolf/trait:bloodied-fury",
+    "ad": "Bloodied Fury",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "tuskwolf/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   },
+   {
+    "anahtar": "tuskwolf/action:gore",
+    "ad": "Gore",
+    "tur": "action"
+   }
+  ],
+  "finjaw": [
+   {
+    "anahtar": "finjaw/trait:hold-breath",
+    "ad": "Hold Breath",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "finjaw/trait:pack-tactics",
+    "ad": "Pack Tactics",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "finjaw/action:bite-crocodile",
+    "ad": "Bite (Crocodile)",
+    "tur": "action"
+   },
+   {
+    "anahtar": "finjaw/action:bite-reef-shark",
+    "ad": "Bite (Reef Shark)",
+    "tur": "action"
+   }
+  ],
+  "sky-jackal": [
+   {
+    "anahtar": "sky-jackal/trait:pack-tactics",
+    "ad": "Pack Tactics",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "sky-jackal/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   },
+   {
+    "anahtar": "sky-jackal/action:beak",
+    "ad": "Beak",
+    "tur": "action"
+   }
+  ],
+  "stingbadger": [
+   {
+    "anahtar": "stingbadger/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   },
+   {
+    "anahtar": "stingbadger/action:sting",
+    "ad": "Sting",
+    "tur": "action"
+   }
+  ],
+  "hornbear": [
+   {
+    "anahtar": "hornbear/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "hornbear/action:rend",
+    "ad": "Rend",
+    "tur": "action"
+   },
+   {
+    "anahtar": "hornbear/action:ram",
+    "ad": "Ram",
+    "tur": "action"
+   }
+  ],
+  "snapjaw": [
+   {
+    "anahtar": "snapjaw/trait:amphibious",
+    "ad": "Amphibious",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "snapjaw/trait:hold-breath",
+    "ad": "Hold Breath",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "snapjaw/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "snapjaw/action:bite-archelon",
+    "ad": "Bite (Archelon)",
+    "tur": "action"
+   },
+   {
+    "anahtar": "snapjaw/action:bite-giant-crocodile",
+    "ad": "Bite (Giant Crocodile)",
+    "tur": "action"
+   }
+  ],
+  "rat-hyena": [
+   {
+    "anahtar": "rat-hyena/trait:pack-tactics",
+    "ad": "Pack Tactics",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "rat-hyena/action:bite-hyena",
+    "ad": "Bite (Hyena)",
+    "tur": "action"
+   },
+   {
+    "anahtar": "rat-hyena/action:bite-giant-rat",
+    "ad": "Bite (Giant Rat)",
+    "tur": "action"
+   }
+  ],
+  "bogmaw": [
+   {
+    "anahtar": "bogmaw/trait:hold-breath",
+    "ad": "Hold Breath",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "bogmaw/trait:amphibious",
+    "ad": "Amphibious",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "bogmaw/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "bogmaw/action:bite-hippopotamus",
+    "ad": "Bite (Hippopotamus)",
+    "tur": "action"
+   },
+   {
+    "anahtar": "bogmaw/action:bite-giant-frog",
+    "ad": "Bite (Giant Frog)",
+    "tur": "action"
+   }
+  ],
+  "reachhorse": [
+   {
+    "anahtar": "reachhorse/trait:water-breathing",
+    "ad": "Water Breathing",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "reachhorse/trait:compression",
+    "ad": "Compression",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "reachhorse/action:ram",
+    "ad": "Ram",
+    "tur": "action"
+   },
+   {
+    "anahtar": "reachhorse/action:tentacles",
+    "ad": "Tentacles",
+    "tur": "action"
+   }
+  ],
+  "tuskbear": [
+   {
+    "anahtar": "tuskbear/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "tuskbear/action:gore",
+    "ad": "Gore",
+    "tur": "action"
+   },
+   {
+    "anahtar": "tuskbear/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   }
+  ],
+  "owlwolf": [
+   {
+    "anahtar": "owlwolf/trait:pack-tactics",
+    "ad": "Pack Tactics",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "owlwolf/trait:flyby",
+    "ad": "Flyby",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "owlwolf/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   },
+   {
+    "anahtar": "owlwolf/action:talons",
+    "ad": "Talons",
+    "tur": "action"
+   }
+  ],
+  "skyelk": [
+   {
+    "anahtar": "skyelk/action:ram",
+    "ad": "Ram",
+    "tur": "action"
+   },
+   {
+    "anahtar": "skyelk/action:talons",
+    "ad": "Talons",
+    "tur": "action"
+   }
+  ],
+  "hornfang": [
+   {
+    "anahtar": "hornfang/trait:running-leap",
+    "ad": "Running Leap",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "hornfang/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "hornfang/action:rend",
+    "ad": "Rend",
+    "tur": "action"
+   },
+   {
+    "anahtar": "hornfang/action:ram",
+    "ad": "Ram",
+    "tur": "action"
+   }
+  ],
+  "burrowboar": [
+   {
+    "anahtar": "burrowboar/trait:bloodied-fury",
+    "ad": "Bloodied Fury",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "burrowboar/action:gore",
+    "ad": "Gore",
+    "tur": "action"
+   },
+   {
+    "anahtar": "burrowboar/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   }
+  ],
+  "chameleape": [
+   {
+    "anahtar": "chameleape/trait:spider-climb",
+    "ad": "Spider Climb",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "chameleape/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "chameleape/action:fist",
+    "ad": "Fist",
+    "tur": "action"
+   },
+   {
+    "anahtar": "chameleape/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   }
+  ],
+  "carrion-raptor": [
+   {
+    "anahtar": "carrion-raptor/trait:pack-tactics",
+    "ad": "Pack Tactics",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "carrion-raptor/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   },
+   {
+    "anahtar": "carrion-raptor/action:beak",
+    "ad": "Beak",
+    "tur": "action"
+   }
+  ],
+  "ravenbaboon": [
+   {
+    "anahtar": "ravenbaboon/trait:pack-tactics",
+    "ad": "Pack Tactics",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "ravenbaboon/trait:mimicry",
+    "ad": "Mimicry",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "ravenbaboon/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   },
+   {
+    "anahtar": "ravenbaboon/action:beak",
+    "ad": "Beak",
+    "tur": "action"
+   }
+  ],
+  "emberscorp": [
+   {
+    "anahtar": "emberscorp/trait:illumination",
+    "ad": "Illumination",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "emberscorp/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "emberscorp/action:sting",
+    "ad": "Sting",
+    "tur": "action"
+   },
+   {
+    "anahtar": "emberscorp/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   }
+  ],
+  "silkbat": [
+   {
+    "anahtar": "silkbat/trait:spider-climb",
+    "ad": "Spider Climb",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "silkbat/action:bite-bat",
+    "ad": "Bite (Bat)",
+    "tur": "action"
+   },
+   {
+    "anahtar": "silkbat/action:bite-spider",
+    "ad": "Bite (Spider)",
+    "tur": "action"
+   }
+  ],
+  "horned-tyrant": [
+   {
+    "anahtar": "horned-tyrant/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "horned-tyrant/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   },
+   {
+    "anahtar": "horned-tyrant/action:gore",
+    "ad": "Gore",
+    "tur": "action"
+   }
+  ],
+  "lanternfin": [
+   {
+    "anahtar": "lanternfin/trait:pack-tactics",
+    "ad": "Pack Tactics",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "lanternfin/trait:water-breathing",
+    "ad": "Water Breathing",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "lanternfin/action:bite-dolphin",
+    "ad": "Bite (Dolphin)",
+    "tur": "action"
+   },
+   {
+    "anahtar": "lanternfin/action:bite-anglerfish",
+    "ad": "Bite (Anglerfish)",
+    "tur": "action"
+   }
+  ],
+  "kiwi-camel": [
+   {
+    "anahtar": "kiwi-camel/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   },
+   {
+    "anahtar": "kiwi-camel/action:talons",
+    "ad": "Talons",
+    "tur": "action"
+   }
+  ],
+  "bearhound": [
+   {
+    "anahtar": "bearhound/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "bearhound/action:rend",
+    "ad": "Rend",
+    "tur": "action"
+   },
+   {
+    "anahtar": "bearhound/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   }
+  ],
+  "trunk-penguin": [
+   {
+    "anahtar": "trunk-penguin/trait:amphibious",
+    "ad": "Amphibious",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "trunk-penguin/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "trunk-penguin/action:gore",
+    "ad": "Gore",
+    "tur": "action"
+   },
+   {
+    "anahtar": "trunk-penguin/action:claw",
+    "ad": "Claw",
+    "tur": "action"
+   }
+  ],
+  "hornback-ape": [
+   {
+    "anahtar": "hornback-ape/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "hornback-ape/action:fist",
+    "ad": "Fist",
+    "tur": "action"
+   },
+   {
+    "anahtar": "hornback-ape/action:gore",
+    "ad": "Gore",
+    "tur": "action"
+   }
+  ],
+  "dusk-panther": [
+   {
+    "anahtar": "dusk-panther/action:rend",
+    "ad": "Rend",
+    "tur": "action"
+   },
+   {
+    "anahtar": "dusk-panther/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   }
+  ]
+ },
+ "cr": {
+  "tuskwolf": {
+   "etiket": "1/4",
+   "tahmin": "1/4",
+   "savunma": "1/8",
+   "saldiri": "1/2"
+  },
+  "finjaw": {
+   "etiket": "1/2",
+   "tahmin": "1/4",
+   "savunma": "1/8",
+   "saldiri": "1/2"
+  },
+  "sky-jackal": {
+   "etiket": "1/8",
+   "tahmin": "1/8",
+   "savunma": "0",
+   "saldiri": "1/4"
+  },
+  "stingbadger": {
+   "etiket": "1/8",
+   "tahmin": "1/8",
+   "savunma": "1/8",
+   "saldiri": "1/4"
+  },
+  "hornbear": {
+   "etiket": "1/2",
+   "tahmin": "1",
+   "savunma": "0",
+   "saldiri": "2"
+  },
+  "snapjaw": {
+   "etiket": "5",
+   "tahmin": "4",
+   "savunma": "3",
+   "saldiri": "6"
+  },
+  "rat-hyena": {
+   "etiket": "1/8",
+   "tahmin": "1/8",
+   "savunma": "0",
+   "saldiri": "1/4"
+  },
+  "bogmaw": {
+   "etiket": "2",
+   "tahmin": "2",
+   "savunma": "1/2",
+   "saldiri": "3"
+  },
+  "reachhorse": {
+   "etiket": "1/4",
+   "tahmin": "1/4",
+   "savunma": "1/8",
+   "saldiri": "1/2"
+  },
+  "tuskbear": {
+   "etiket": "4",
+   "tahmin": "2",
+   "savunma": "1",
+   "saldiri": "4"
+  },
+  "owlwolf": {
+   "etiket": "1/2",
+   "tahmin": "1/4",
+   "savunma": "1/8",
+   "saldiri": "1/2"
+  },
+  "skyelk": {
+   "etiket": "1/8",
+   "tahmin": "1/8",
+   "savunma": "0",
+   "saldiri": "1/4"
+  },
+  "hornfang": {
+   "etiket": "1",
+   "tahmin": "1/2",
+   "savunma": "1/8",
+   "saldiri": "1"
+  },
+  "burrowboar": {
+   "etiket": "1",
+   "tahmin": "1/2",
+   "savunma": "1/8",
+   "saldiri": "1"
+  },
+  "chameleape": {
+   "etiket": "1/4",
+   "tahmin": "0",
+   "savunma": "0",
+   "saldiri": "0"
+  },
+  "carrion-raptor": {
+   "etiket": "1",
+   "tahmin": "1/2",
+   "savunma": "1/8",
+   "saldiri": "1"
+  },
+  "ravenbaboon": {
+   "etiket": "0",
+   "tahmin": "0",
+   "savunma": "0",
+   "saldiri": "0"
+  },
+  "emberscorp": {
+   "etiket": "2",
+   "tahmin": "1",
+   "savunma": "1/8",
+   "saldiri": "2"
+  },
+  "silkbat": {
+   "etiket": "0",
+   "tahmin": "1/8",
+   "savunma": "0",
+   "saldiri": "1/4"
+  },
+  "horned-tyrant": {
+   "etiket": "7",
+   "tahmin": "6",
+   "savunma": "4",
+   "saldiri": "9"
+  },
+  "lanternfin": {
+   "etiket": "1/4",
+   "tahmin": "1/8",
+   "savunma": "1/8",
+   "saldiri": "1/8"
+  },
+  "kiwi-camel": {
+   "etiket": "1/8",
+   "tahmin": "0",
+   "savunma": "0",
+   "saldiri": "0"
+  },
+  "bearhound": {
+   "etiket": "1",
+   "tahmin": "1",
+   "savunma": "1/8",
+   "saldiri": "2"
+  },
+  "trunk-penguin": {
+   "etiket": "2",
+   "tahmin": "1/2",
+   "savunma": "1/4",
+   "saldiri": "1"
+  },
+  "hornback-ape": {
+   "etiket": "5",
+   "tahmin": "4",
+   "savunma": "3",
+   "saldiri": "6"
+  },
+  "dusk-panther": {
+   "etiket": "1/4",
+   "tahmin": "1/2",
+   "savunma": "1/8",
+   "saldiri": "1"
+  }
+ }
+}

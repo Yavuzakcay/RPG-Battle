@@ -154,15 +154,15 @@ export async function loadDexExtras(): Promise<Omit<DexExtras, 'mapNames'>> {
     loadEnMonsterDescriptions().then(() => enDescriptions as unknown as Record<string, Record<string, string>>),
     import('../../data/srd/classes.json'),
   ]);
-  const [feats, kadimJson, yeniJson] = await Promise.all([import('../../data/canavar-ozellik.json'), import('../../data/canavarlar-kadim.json'),
-    import('../../data/canavarlar-yeni.json'), loadMonsterDescriptions()]);
+  const [feats, kadimJson, yeniJson, fuzyonJson] = await Promise.all([import('../../data/canavar-ozellik.json'), import('../../data/canavarlar-kadim.json'),
+    import('../../data/canavarlar-yeni.json'), import('../../data/canavarlar-fuzyon.json'), loadMonsterDescriptions()]);
   const placeList = places.default as unknown as Array<{ id: string; tema?: string; ortam?: string[] }>;
   // KATALOG-F2: kadim yaratıkların yan tabloları (tür/hizalanma/durum bağışıklığı, tema, özellik listesi) SRD tablolarıyla aynı biçimde.
   const kadim = kadimJson.default as unknown as { dex: DexExtras['srdMonsters']; yer: DexExtras['monsterPlaces']; ozellikler: DexExtras['monsterFeatures']; dexGizli: string[] };
-  // Görev KESIM-VE-EKLEME: yeni yaratıklar aynı biçimde (tema/ortam, tür, özellikler) + ad, görünüm ve giriş kartı tabloları.
+  // Görev KESIM-VE-EKLEME: yeni yaratıklar ve füzyonlar aynı biçimde (tema/ortam, tür, özellikler) + ad, görünüm, giriş kartı ve ebeveyn tabloları.
   type KatalogJson = { dex: DexExtras['srdMonsters']; yer: DexExtras['monsterPlaces']; ozellikler: DexExtras['monsterFeatures']; adlar: NonNullable<DexExtras['katalogAdlar']>;
     gorunumler?: DexExtras['katalogViews']; giris?: DexExtras['katalogBanner']; ebeveyn?: DexExtras['fuzyonEbeveyn'] };
-  const ekler = [yeniJson.default as unknown as KatalogJson];
+  const ekler = [yeniJson.default as unknown as KatalogJson, fuzyonJson.default as unknown as KatalogJson];
   return {
     srdMonsters: { ...(srd.default as unknown as { monsters: DexExtras['srdMonsters'] }).monsters, ...kadim.dex, ...Object.assign({}, ...ekler.map((e) => e.dex)) },
     monsterTypes: (types.default as unknown as { types: Record<string, string> }).types,
