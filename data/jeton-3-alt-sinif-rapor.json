@@ -1,0 +1,792 @@
+{
+ "_not": "scripts/jeton-3-alt-sinif.py raporu (Görev JETON-3-ALT-SINIF)",
+ "jetonlar": {
+  "human-erkek-ranger-ID10": {
+   "sayfa": "dalgic-erkek.jpg",
+   "hucre": 1,
+   "olcek": 0.4159,
+   "cepPx": 160,
+   "ayristirPx": 9670,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1271
+   ],
+   "uyari": []
+  },
+  "elf-erkek-ranger-ID10": {
+   "sayfa": "dalgic-erkek.jpg",
+   "hucre": 2,
+   "olcek": 0.4348,
+   "cepPx": 60,
+   "ayristirPx": 8964,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1271
+   ],
+   "uyari": []
+  },
+  "dwarf-erkek-ranger-ID10": {
+   "sayfa": "dalgic-erkek.jpg",
+   "hucre": 3,
+   "olcek": 0.4348,
+   "cepPx": 115,
+   "ayristirPx": 8715,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1244
+   ],
+   "uyari": []
+  },
+  "halfling-erkek-ranger-ID10": {
+   "sayfa": "dalgic-erkek.jpg",
+   "hucre": 4,
+   "olcek": 0.4211,
+   "cepPx": 60,
+   "ayristirPx": 9566,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1254
+   ],
+   "uyari": []
+  },
+  "gnome-erkek-ranger-ID10": {
+   "sayfa": "dalgic-erkek.jpg",
+   "hucre": 5,
+   "olcek": 0.4293,
+   "cepPx": 57,
+   "ayristirPx": 9141,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1271
+   ],
+   "uyari": []
+  },
+  "orc-erkek-ranger-ID10": {
+   "sayfa": "dalgic-erkek.jpg",
+   "hucre": 6,
+   "olcek": 0.4103,
+   "cepPx": 59,
+   "ayristirPx": 9542,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1224
+   ],
+   "uyari": []
+  },
+  "goliath-erkek-ranger-ID10": {
+   "sayfa": "dalgic-erkek.jpg",
+   "hucre": 7,
+   "olcek": 0.4159,
+   "cepPx": 43,
+   "ayristirPx": 8439,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1239
+   ],
+   "uyari": []
+  },
+  "tiefling-erkek-ranger-ID10": {
+   "sayfa": "dalgic-erkek.jpg",
+   "hucre": 8,
+   "olcek": 0.4082,
+   "cepPx": 37,
+   "ayristirPx": 13688,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1519
+   ],
+   "uyari": []
+  },
+  "celestial-erkek-ranger-ID10": {
+   "sayfa": "dalgic-erkek.jpg",
+   "hucre": 9,
+   "olcek": 0.4478,
+   "cepPx": 130,
+   "ayristirPx": 8297,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1285
+   ],
+   "uyari": []
+  },
+  "human-kadin-ranger-ID10": {
+   "sayfa": "dalgic-kadin.jpg",
+   "hucre": 1,
+   "olcek": 0.4188,
+   "cepPx": 62,
+   "ayristirPx": 8746,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1227
+   ],
+   "uyari": []
+  },
+  "elf-kadin-ranger-ID10": {
+   "sayfa": "dalgic-kadin.jpg",
+   "hucre": 2,
+   "olcek": 0.434,
+   "cepPx": 68,
+   "ayristirPx": 8707,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1268
+   ],
+   "uyari": []
+  },
+  "dwarf-kadin-ranger-ID10": {
+   "sayfa": "dalgic-kadin.jpg",
+   "hucre": 3,
+   "olcek": 0.4152,
+   "cepPx": 93,
+   "ayristirPx": 8488,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1162
+   ],
+   "uyari": []
+  },
+  "halfling-kadin-ranger-ID10": {
+   "sayfa": "dalgic-kadin.jpg",
+   "hucre": 4,
+   "olcek": 0.4203,
+   "cepPx": 47,
+   "ayristirPx": 9139,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1257
+   ],
+   "uyari": []
+  },
+  "gnome-kadin-ranger-ID10": {
+   "sayfa": "dalgic-kadin.jpg",
+   "hucre": 5,
+   "olcek": 0.4293,
+   "cepPx": 111,
+   "ayristirPx": 8730,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1255
+   ],
+   "uyari": []
+  },
+  "orc-kadin-ranger-ID10": {
+   "sayfa": "dalgic-kadin.jpg",
+   "hucre": 6,
+   "olcek": 0.4103,
+   "cepPx": 54,
+   "ayristirPx": 8528,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1216
+   ],
+   "uyari": []
+  },
+  "goliath-kadin-ranger-ID10": {
+   "sayfa": "dalgic-kadin.jpg",
+   "hucre": 7,
+   "olcek": 0.4145,
+   "cepPx": 45,
+   "ayristirPx": 8369,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1188
+   ],
+   "uyari": []
+  },
+  "tiefling-kadin-ranger-ID10": {
+   "sayfa": "dalgic-kadin.jpg",
+   "hucre": 8,
+   "olcek": 0.424,
+   "cepPx": 46,
+   "ayristirPx": 12499,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1493
+   ],
+   "uyari": []
+  },
+  "celestial-kadin-ranger-ID10": {
+   "sayfa": "dalgic-kadin.jpg",
+   "hucre": 9,
+   "olcek": 0.4624,
+   "cepPx": 135,
+   "ayristirPx": 7960,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1256
+   ],
+   "uyari": []
+  },
+  "human-erkek-ranger-ID9": {
+   "sayfa": "cuggul-korucusu-erkek.jpg",
+   "hucre": 1,
+   "olcek": 0.4203,
+   "cepPx": 132,
+   "ayristirPx": 8472,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1318
+   ],
+   "uyari": []
+  },
+  "elf-erkek-ranger-ID9": {
+   "sayfa": "cuggul-korucusu-erkek.jpg",
+   "hucre": 2,
+   "olcek": 0.4293,
+   "cepPx": 12,
+   "ayristirPx": 7858,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1227
+   ],
+   "uyari": []
+  },
+  "dwarf-erkek-ranger-ID9": {
+   "sayfa": "cuggul-korucusu-erkek.jpg",
+   "hucre": 3,
+   "olcek": 0.4372,
+   "cepPx": 4,
+   "ayristirPx": 7836,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1289
+   ],
+   "uyari": []
+  },
+  "halfling-erkek-ranger-ID9": {
+   "sayfa": "cuggul-korucusu-erkek.jpg",
+   "hucre": 4,
+   "olcek": 0.438,
+   "cepPx": 136,
+   "ayristirPx": 8211,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1303
+   ],
+   "uyari": []
+  },
+  "gnome-erkek-ranger-ID9": {
+   "sayfa": "cuggul-korucusu-erkek.jpg",
+   "hucre": 5,
+   "olcek": 0.4453,
+   "cepPx": 242,
+   "ayristirPx": 8157,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1326
+   ],
+   "uyari": []
+  },
+  "orc-erkek-ranger-ID9": {
+   "sayfa": "cuggul-korucusu-erkek.jpg",
+   "hucre": 6,
+   "olcek": 0.4324,
+   "cepPx": 264,
+   "ayristirPx": 8599,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1385
+   ],
+   "uyari": []
+  },
+  "goliath-erkek-ranger-ID9": {
+   "sayfa": "cuggul-korucusu-erkek.jpg",
+   "hucre": 7,
+   "olcek": 0.424,
+   "cepPx": 96,
+   "ayristirPx": 8866,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1403
+   ],
+   "uyari": []
+  },
+  "tiefling-erkek-ranger-ID9": {
+   "sayfa": "cuggul-korucusu-erkek.jpg",
+   "hucre": 8,
+   "olcek": 0.4196,
+   "cepPx": 304,
+   "ayristirPx": 12288,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1615
+   ],
+   "uyari": []
+  },
+  "celestial-erkek-ranger-ID9": {
+   "sayfa": "cuggul-korucusu-erkek.jpg",
+   "hucre": 9,
+   "olcek": 0.452,
+   "cepPx": 196,
+   "ayristirPx": 7793,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1363
+   ],
+   "uyari": []
+  },
+  "human-kadin-ranger-ID9": {
+   "sayfa": "cuggul-korucusu-kadin.jpg",
+   "hucre": 1,
+   "olcek": 0.4233,
+   "cepPx": 27,
+   "ayristirPx": 7119,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1239
+   ],
+   "uyari": []
+  },
+  "elf-kadin-ranger-ID9": {
+   "sayfa": "cuggul-korucusu-kadin.jpg",
+   "hucre": 2,
+   "olcek": 0.4364,
+   "cepPx": 3,
+   "ayristirPx": 7097,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1254
+   ],
+   "uyari": []
+  },
+  "dwarf-kadin-ranger-ID9": {
+   "sayfa": "cuggul-korucusu-kadin.jpg",
+   "hucre": 3,
+   "olcek": 0.4233,
+   "cepPx": 1,
+   "ayristirPx": 6980,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1224
+   ],
+   "uyari": []
+  },
+  "halfling-kadin-ranger-ID9": {
+   "sayfa": "cuggul-korucusu-kadin.jpg",
+   "hucre": 4,
+   "olcek": 0.4372,
+   "cepPx": 246,
+   "ayristirPx": 7224,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1310
+   ],
+   "uyari": []
+  },
+  "gnome-kadin-ranger-ID9": {
+   "sayfa": "cuggul-korucusu-kadin.jpg",
+   "hucre": 5,
+   "olcek": 0.4444,
+   "cepPx": 14,
+   "ayristirPx": 7111,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1320
+   ],
+   "uyari": []
+  },
+  "orc-kadin-ranger-ID9": {
+   "sayfa": "cuggul-korucusu-kadin.jpg",
+   "hucre": 6,
+   "olcek": 0.4286,
+   "cepPx": 247,
+   "ayristirPx": 7351,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1288
+   ],
+   "uyari": []
+  },
+  "goliath-kadin-ranger-ID9": {
+   "sayfa": "cuggul-korucusu-kadin.jpg",
+   "hucre": 7,
+   "olcek": 0.4412,
+   "cepPx": 75,
+   "ayristirPx": 6883,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1386
+   ],
+   "uyari": []
+  },
+  "tiefling-kadin-ranger-ID9": {
+   "sayfa": "cuggul-korucusu-kadin.jpg",
+   "hucre": 8,
+   "olcek": 0.4309,
+   "cepPx": 27,
+   "ayristirPx": 9178,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1543
+   ],
+   "uyari": []
+  },
+  "celestial-kadin-ranger-ID9": {
+   "sayfa": "cuggul-korucusu-kadin.jpg",
+   "hucre": 9,
+   "olcek": 0.4563,
+   "cepPx": 8,
+   "ayristirPx": 6267,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1282
+   ],
+   "uyari": []
+  },
+  "human-erkek-fighter-ID8": {
+   "sayfa": "yeniceri-erkek.jpg",
+   "hucre": 1,
+   "olcek": 0.4047,
+   "cepPx": 162,
+   "ayristirPx": 5582,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    985
+   ],
+   "uyari": []
+  },
+  "elf-erkek-fighter-ID8": {
+   "sayfa": "yeniceri-erkek.jpg",
+   "hucre": 2,
+   "olcek": 0.4047,
+   "cepPx": 333,
+   "ayristirPx": 5668,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    984
+   ],
+   "uyari": []
+  },
+  "dwarf-erkek-fighter-ID8": {
+   "sayfa": "yeniceri-erkek.jpg",
+   "hucre": 3,
+   "olcek": 0.4124,
+   "cepPx": 348,
+   "ayristirPx": 5411,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    993
+   ],
+   "uyari": []
+  },
+  "halfling-erkek-fighter-ID8": {
+   "sayfa": "yeniceri-erkek.jpg",
+   "hucre": 4,
+   "olcek": 0.4054,
+   "cepPx": 27,
+   "ayristirPx": 6376,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1044
+   ],
+   "uyari": []
+  },
+  "gnome-erkek-fighter-ID8": {
+   "sayfa": "yeniceri-erkek.jpg",
+   "hucre": 5,
+   "olcek": 0.411,
+   "cepPx": 40,
+   "ayristirPx": 6193,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1070
+   ],
+   "uyari": []
+  },
+  "orc-erkek-fighter-ID8": {
+   "sayfa": "yeniceri-erkek.jpg",
+   "hucre": 6,
+   "olcek": 0.3909,
+   "cepPx": 33,
+   "ayristirPx": 6231,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1039
+   ],
+   "uyari": []
+  },
+  "goliath-erkek-fighter-ID8": {
+   "sayfa": "yeniceri-erkek.jpg",
+   "hucre": 7,
+   "olcek": 0.3909,
+   "cepPx": 65,
+   "ayristirPx": 6159,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1056
+   ],
+   "uyari": []
+  },
+  "tiefling-erkek-fighter-ID8": {
+   "sayfa": "yeniceri-erkek.jpg",
+   "hucre": 8,
+   "olcek": 0.3941,
+   "cepPx": 52,
+   "ayristirPx": 7830,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1279
+   ],
+   "uyari": []
+  },
+  "celestial-erkek-fighter-ID8": {
+   "sayfa": "yeniceri-erkek.jpg",
+   "hucre": 9,
+   "olcek": 0.4061,
+   "cepPx": 62,
+   "ayristirPx": 5916,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1046
+   ],
+   "uyari": []
+  },
+  "human-kadin-fighter-ID8": {
+   "sayfa": "yeniceri-kadin.jpg",
+   "hucre": 1,
+   "olcek": 0.4027,
+   "cepPx": 66,
+   "ayristirPx": 7175,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1021
+   ],
+   "uyari": []
+  },
+  "elf-kadin-fighter-ID8": {
+   "sayfa": "yeniceri-kadin.jpg",
+   "hucre": 2,
+   "olcek": 0.4047,
+   "cepPx": 51,
+   "ayristirPx": 6989,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1025
+   ],
+   "uyari": []
+  },
+  "dwarf-kadin-fighter-ID8": {
+   "sayfa": "yeniceri-kadin.jpg",
+   "hucre": 3,
+   "olcek": 0.4034,
+   "cepPx": 41,
+   "ayristirPx": 7007,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1034
+   ],
+   "uyari": []
+  },
+  "halfling-kadin-fighter-ID8": {
+   "sayfa": "yeniceri-kadin.jpg",
+   "hucre": 4,
+   "olcek": 0.3974,
+   "cepPx": 34,
+   "ayristirPx": 7651,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1032
+   ],
+   "uyari": []
+  },
+  "gnome-kadin-fighter-ID8": {
+   "sayfa": "yeniceri-kadin.jpg",
+   "hucre": 5,
+   "olcek": 0.4061,
+   "cepPx": 20,
+   "ayristirPx": 7683,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1047
+   ],
+   "uyari": []
+  },
+  "orc-kadin-fighter-ID8": {
+   "sayfa": "yeniceri-kadin.jpg",
+   "hucre": 6,
+   "olcek": 0.3947,
+   "cepPx": 30,
+   "ayristirPx": 7648,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1035
+   ],
+   "uyari": []
+  },
+  "goliath-kadin-fighter-ID8": {
+   "sayfa": "yeniceri-kadin.jpg",
+   "hucre": 7,
+   "olcek": 0.3947,
+   "cepPx": 18,
+   "ayristirPx": 7251,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1041
+   ],
+   "uyari": []
+  },
+  "tiefling-kadin-fighter-ID8": {
+   "sayfa": "yeniceri-kadin.jpg",
+   "hucre": 8,
+   "olcek": 0.3974,
+   "cepPx": 26,
+   "ayristirPx": 9772,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1250
+   ],
+   "uyari": []
+  },
+  "celestial-kadin-fighter-ID8": {
+   "sayfa": "yeniceri-kadin.jpg",
+   "hucre": 9,
+   "olcek": 0.4167,
+   "cepPx": 20,
+   "ayristirPx": 6982,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1058
+   ],
+   "uyari": []
+  },
+  "dragonborn-erkek-ranger-ID10": {
+   "sayfa": "uc-alt-sinif-dragonborn.jpg",
+   "hucre": 1,
+   "olcek": 0.3306,
+   "cepPx": 714,
+   "ayristirPx": 12114,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1728
+   ],
+   "uyari": []
+  },
+  "dragonborn-erkek-ranger-ID9": {
+   "sayfa": "uc-alt-sinif-dragonborn.jpg",
+   "hucre": 2,
+   "olcek": 0.3333,
+   "cepPx": 281,
+   "ayristirPx": 11553,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1703
+   ],
+   "uyari": []
+  },
+  "dragonborn-erkek-fighter-ID8": {
+   "sayfa": "uc-alt-sinif-dragonborn.jpg",
+   "hucre": 3,
+   "olcek": 0.3196,
+   "cepPx": 79,
+   "ayristirPx": 9752,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1369
+   ],
+   "uyari": []
+  },
+  "dragonborn-kadin-ranger-ID10": {
+   "sayfa": "uc-alt-sinif-dragonborn.jpg",
+   "hucre": 4,
+   "olcek": 0.3297,
+   "cepPx": 589,
+   "ayristirPx": 11627,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1628
+   ],
+   "uyari": []
+  },
+  "dragonborn-kadin-ranger-ID9": {
+   "sayfa": "uc-alt-sinif-dragonborn.jpg",
+   "hucre": 5,
+   "olcek": 0.3333,
+   "cepPx": 634,
+   "ayristirPx": 11178,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1625
+   ],
+   "uyari": []
+  },
+  "dragonborn-kadin-fighter-ID8": {
+   "sayfa": "uc-alt-sinif-dragonborn.jpg",
+   "hucre": 6,
+   "olcek": 0.3166,
+   "cepPx": 29,
+   "ayristirPx": 9351,
+   "sacak": 0.0,
+   "sacakPx": [
+    0,
+    1259
+   ],
+   "uyari": []
+  }
+ },
+ "elle": [],
+ "eksik": [],
+ "ozet": {
+  "jeton": 60,
+  "enKotuSacak": 0.0,
+  "ortSacak": 0.0
+ }
+}
