@@ -271,6 +271,9 @@ export function weaponAttackEvents(
   if (option.heavyDis && globalRule(state, 'srdK19')) sources.push({ effect: 'disadvantage', reason: 'Heavy' });
   // Görev F: Steady Aim, Precise Hunter, Escape the Horde; Elusive avantajı düşürür.
   const traitSrc = traitSources(state, actor, target, { opportunity });
+  // KANCA-122 D (122+): silaha bağlı eşyanın pasif avantajı yalnız o silahla (`attackAdvWeapon`; Bükrek Dişi Kurtuluş Dişi).
+  const boundAdv = option.weaponId ? actor.effects?.find((e) => !!e.attackAdvWeapon && e.attackAdvWeapon === option.weaponId) : undefined;
+  if (boundAdv) traitSrc.push({ effect: 'advantage', reason: boundAdv.name });
   const steadyUsed = traitSrc.some((s) => s.reason === 'Steady Aim');
   const filtered = elusiveFilter(target, [...sources, ...traitSrc]);
   sources.length = 0;

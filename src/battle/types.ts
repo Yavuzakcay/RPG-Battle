@@ -404,6 +404,8 @@ export interface ActiveEffect {
   authority?: number;
   passCreatures?: boolean;
   attackAdv?: boolean;
+  /** KANCA-122 D (122+): yalnız bu silahla (`weaponId`) saldırı avantajlı: silaha bağlı eşya özelliğinin pasif avantajı (`attackAdv` yerine; '' = uygun silah yok). */
+  attackAdvWeapon?: string;
   berserk?: boolean;
   swallowedBy?: string;
   /**

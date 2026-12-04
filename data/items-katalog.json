@@ -16583,18 +16583,41 @@
      {
       "ad": "İkiz Bağı",
       "metin": "Aynı turda Gündüz İkizi ve Gece İkizi aynı hedefe isabet ederse hedef bir sonraki turunun başına kadar tepki kullanamaz.",
-      "durum": "planli",
-      "not": "KANCA-121 (kural sürümü 121 kancaları) yapılmadı: iki eşyanın aynı turdaki isabetini sayan işaret yolu yok (Gündüz İkizi tek başına sayılır)"
+      "durum": "calisir",
+      "not": "`paket.s122` (kural sürümü 122+): isabette hedefe bu turluk ikiz işareti (`isaret` `ikiz-gunduz`, `sure: tur`), ikizin işareti bu tur hedefteyse `zarEtkisi` `tepkiYok` (hedefin bir sonraki turunun başına dek tepki yok); işaretler saldırana göre, yalnız bağlı silahla"
      },
      {
       "ad": "Tek Uyum",
       "metin": "İkizler tek eşya sayılır ve tek uyum yuvası kullanır.",
       "durum": "planli",
-      "not": "motor bir eşyayı tek silaha bağlar (KARAR104 A10): ikizler iki ayrı kayıt, her biri kendi uyumunu ister"
+      "not": "motor bir eşyayı tek silaha bağlar (KARAR104 A10): ikizler iki ayrı kayıt, her biri kendi uyumunu ister (KANCA-122 D'de değişmedi; iki silahı tek uyumla bağlayan eşya modeli yok)"
      }
     ],
     "riskler": "İkiz Bağı yalnız iki ikiz birlikte kullanılınca işler; ikisi ayrı uyum yuvası ister.",
     "kimlerKullanamaz": "Uyum yapmayan karakter büyülü özelliklerini açamaz; Martial silah yetkinliği olmayan saldırı zarına yetkinlik bonusunu ekleyemez."
+   },
+   "paket": {
+    "s122": {
+     "ilkeller": [
+      {
+       "tur": "zarEtkisi",
+       "tetik": "isabet",
+       "hedef": "vurulan",
+       "tepkiYok": true,
+       "kosul": [
+        "isaretli:ikiz-gece"
+       ]
+      },
+      {
+       "tur": "isaret",
+       "id": "ikiz-gunduz",
+       "tetik": "isabet",
+       "hedef": "vurulan",
+       "sure": "tur",
+       "avantaj": "yok"
+      }
+     ]
+    }
    }
   },
   {
@@ -16645,18 +16668,41 @@
      {
       "ad": "İkiz Bağı",
       "metin": "Aynı turda Gündüz İkizi ve Gece İkizi aynı hedefe isabet ederse hedef bir sonraki turunun başına kadar tepki kullanamaz.",
-      "durum": "planli",
-      "not": "KANCA-121 (kural sürümü 121 kancaları) yapılmadı: iki eşyanın aynı turdaki isabetini sayan işaret yolu yok (Gece İkizi tek başına sayılır)"
+      "durum": "calisir",
+      "not": "`paket.s122` (kural sürümü 122+): isabette hedefe bu turluk ikiz işareti (`isaret` `ikiz-gece`, `sure: tur`), ikizin işareti bu tur hedefteyse `zarEtkisi` `tepkiYok` (hedefin bir sonraki turunun başına dek tepki yok); işaretler saldırana göre, yalnız bağlı silahla"
      },
      {
       "ad": "Tek Uyum",
       "metin": "İkizler tek eşya sayılır ve tek uyum yuvası kullanır.",
       "durum": "planli",
-      "not": "motor bir eşyayı tek silaha bağlar (KARAR104 A10): ikizler iki ayrı kayıt, her biri kendi uyumunu ister"
+      "not": "motor bir eşyayı tek silaha bağlar (KARAR104 A10): ikizler iki ayrı kayıt, her biri kendi uyumunu ister (KANCA-122 D'de değişmedi; iki silahı tek uyumla bağlayan eşya modeli yok)"
      }
     ],
     "riskler": "İkiz Bağı yalnız iki ikiz birlikte kullanılınca işler; ikisi ayrı uyum yuvası ister.",
     "kimlerKullanamaz": "Uyum yapmayan karakter büyülü özelliklerini açamaz; Martial silah yetkinliği olmayan saldırı zarına yetkinlik bonusunu ekleyemez."
+   },
+   "paket": {
+    "s122": {
+     "ilkeller": [
+      {
+       "tur": "zarEtkisi",
+       "tetik": "isabet",
+       "hedef": "vurulan",
+       "tepkiYok": true,
+       "kosul": [
+        "isaretli:ikiz-gunduz"
+       ]
+      },
+      {
+       "tur": "isaret",
+       "id": "ikiz-gece",
+       "tetik": "isabet",
+       "hedef": "vurulan",
+       "sure": "tur",
+       "avantaj": "yok"
+      }
+     ]
+    }
    }
   },
   {
@@ -16675,7 +16721,8 @@
     "type": "necrotic",
     "label": "Under Flame",
     "weaponId": "longsword",
-    "replaceType": true
+    "replaceType": true,
+    "forceType": "necrotic"
    },
    "katalog": {
     "ref": "OZGUN#4",
@@ -16702,26 +16749,26 @@
      {
       "ad": "Kara Ateş",
       "metin": "Kılıcın silah hasarı kesici değil nekrotiktir.",
-      "durum": "kismi",
-      "not": "eşyanın `onHit` tür değişimi (`replaceType`, Javelin of Lightning gibi): hasar kesici ya da nekrotikten hedefe en çok işleyeni; zorunlu tür değişimi (`forceType`) KANCA-121 (kural sürümü 121 kancaları) yapılmadı"
+      "durum": "calisir",
+      "not": "kural sürümü 122+: eşyanın `onHit.forceType: necrotic` (bağlı uzun kılıcın bütün silah hasarı nekrotik); 99–121 savaşta eski `replaceType` (kesici ya da nekrotikten hedefe en çok işleyeni)"
      },
      {
       "ad": "Söndüren Yara",
       "metin": "Canının yarısı ya da altındaki hedefe isabette ek 2d10 nekrotik hasarı verir.",
       "durum": "calisir",
-      "not": "`paket.s110` ekHasar, koşul `hedefYariCan` (kural sürümü 110+); eşya kancası bağlı silaha süzülmez, bütün silah saldırılarında"
+      "not": "`paket.s110` ekHasar, koşul `hedefYariCan` (kural sürümü 110+); 122+ yalnız bağlı silahla (KANCA-122 A1b), 110–121 bütün silah saldırılarında"
      },
      {
       "ad": "Kapanmayan Yara",
       "metin": "Kılıcın isabet ettiği yaratık bir sonraki turunun başına kadar can kazanamaz.",
-      "durum": "planli",
-      "not": "`iyilesmeYok`: KANCA-121 (kural sürümü 121 kancaları) yapılmadı"
+      "durum": "calisir",
+      "not": "`paket.s122` `iyilesmeYok` (kural sürümü 122+), `sure: hedefTurBasi` (hedefin bir sonraki turunun başına dek can kazanamaz), yalnız bağlı silahla"
      },
      {
       "ad": "Can Çalma",
       "metin": "Turda bir kez, kılıcın verdiği nekrotik hasarın yarısı kadar can kazanırsın.",
-      "durum": "planli",
-      "not": "`canCal { necrotic, 0.5, turdaBir }`: KANCA-121 (kural sürümü 121 kancaları) yapılmadı"
+      "durum": "calisir",
+      "not": "`paket.s122` `canCal { hasarTuru: necrotic, oran: 0.5, turdaBir }` (kural sürümü 122+): o isabette hedefe uygulanan nekrotik hasarın (silah + Söndüren Yara) yarısı, yalnız bağlı silahla"
      }
     ],
     "riskler": "Nekrotik hasara dirençli ya da bağışık yaratıklara (çoğu Undead) karşı kara ateş işe yaramaz.",
@@ -16738,6 +16785,23 @@
        "kosul": [
         "hedefYariCan"
        ]
+      }
+     ]
+    },
+    "s122": {
+     "ilkeller": [
+      {
+       "tur": "iyilesmeYok",
+       "tetik": "isabet",
+       "hedef": "vurulan",
+       "sure": "hedefTurBasi"
+      },
+      {
+       "tur": "canCal",
+       "tetik": "isabet",
+       "hasarTuru": "necrotic",
+       "oran": 0.5,
+       "turdaBir": true
       }
      ]
     }
@@ -16761,7 +16825,8 @@
      "fiend",
      "undead"
     ],
-    "label": "Sacred Yataghan"
+    "label": "Sacred Yataghan",
+    "forceType": "radiant"
    },
    "passive": {
     "light": 6,
@@ -16794,8 +16859,8 @@
      {
       "ad": "Nur Ağzı",
       "metin": "Yatağanın silah hasarı kesici değil ışıltıdır.",
-      "durum": "planli",
-      "not": "`forceType: radiant`: KANCA-121 (kural sürümü 121 kancaları) yapılmadı (eşyanın tek `onHit` alanı Kutsal Öfke'de)"
+      "durum": "calisir",
+      "not": "kural sürümü 122+: eşyanın `onHit.forceType: radiant` (Kutsal Öfke ile aynı `onHit`; tür değişimi zardan bağımsız, bağlı uzun kılıcın bütün silah hasarı ışıltı)"
      },
      {
       "ad": "Kutsal Öfke",
@@ -16812,14 +16877,14 @@
      {
       "ad": "Göz Kamaştırma",
       "metin": "Kritik vuruşta hedef DC 18 CON kurtarma zarı atar; başaramazsa bir sonraki turunun sonuna dek Blinded olur.",
-      "durum": "planli",
-      "not": "`kritik` + durumUygula: KANCA-121 (kural sürümü 121 kancaları) yapılmadı (isabet sonrası ilkellerde kritik koşulu okunmuyor)"
+      "durum": "calisir",
+      "not": "`paket.s122` `durumUygula` Blinded, koşul `kritik`, DC 18 CON, `sure: hedefTurSonu` (kural sürümü 122+), yalnız bağlı silahla"
      },
      {
       "ad": "Nur Patlaması",
       "metin": "Günde bir kez eylemle 30 ft yayılımda kutsal ışık patlatırsın: alandaki düşmanlar DC 18 CON kurtarma zarı atar, başaramayan 6d8 ışıltı hasarı alır, başaran yarısını. Undead ve Fiend bu kurtarma zarında dezavantajlıdır.",
-      "durum": "kismi",
-      "not": "`paket.s113` alanKurtulma (kural sürümü 113+), yük 1, uzun dinlenmede dolar; Undead/Fiend dezavantajı (`dezavantajTur`): KANCA-121 (kural sürümü 121 kancaları) yapılmadı"
+      "durum": "calisir",
+      "not": "`paket.s113` alanKurtulma (kural sürümü 113+), yük 1, uzun dinlenmede dolar; Undead/Fiend dezavantajı `dezavantajTur` kural sürümü 122+ (113–121 dezavantajsız)"
      }
     ],
     "riskler": "Işığı kapatılamaz; parlak ışık taşıyanın gizlenmesini zorlaştırır. Nur Patlaması yalnız düşmanlara işler.",
@@ -16859,8 +16924,30 @@
          "kaynak": {
           "id": "nur-patlamasi",
           "maliyet": 1
-         }
+         },
+         "dezavantajTur": [
+          "fiend",
+          "undead"
+         ]
         }
+       ]
+      }
+     ]
+    },
+    "s122": {
+     "ilkeller": [
+      {
+       "tur": "durumUygula",
+       "tetik": "isabet",
+       "hedef": "vurulan",
+       "durum": "Blinded",
+       "save": {
+        "yetenek": "con",
+        "dc": 18
+       },
+       "sure": "hedefTurSonu",
+       "kosul": [
+        "kritik"
        ]
       }
      ]
@@ -16916,24 +17003,61 @@
      {
       "ad": "Kurtuluş Dişi",
       "metin": "Grappled ya da Restrained iken ya da bir yaratık seni yutmuşken bu hançerle saldırı zarların avantajlıdır.",
-      "durum": "planli",
-      "not": "`zarEtkisi` + `kendiDurum:Grappled/Restrained` ya da `yutuldu`: KANCA-121 (kural sürümü 121 kancaları) yapılmadı"
+      "durum": "calisir",
+      "not": "`paket.s122` iki koşullu pasif `zarEtkisi` avantaj (`kendiDurum:Grappled/Restrained`, `yutuldu`; kural sürümü 122+); silaha bağlı özelliğin pasif avantajı yalnız bağlı hançerle (`attackAdvWeapon`)"
      },
      {
       "ad": "Eriten Diş",
       "metin": "Seni tutan yaratığa isabette ek 2d6 asit hasarı verir.",
-      "durum": "planli",
-      "not": "`ekHasar` + `hedefTutan`: KANCA-121 (kural sürümü 121 kancaları) yapılmadı"
+      "durum": "calisir",
+      "not": "`paket.s122` `ekHasar` 2d6 asit, koşul `hedefTutan` (seni tutan yaratık; kural sürümü 122+), yalnız bağlı silahla"
      },
      {
       "ad": "Kum Duyusu",
       "metin": "Hançeri taşırken 30 ft Tremorsense kazanırsın.",
       "durum": "planli",
-      "not": "eşyanın süren etki Tremorsense'i kural sürümü 96+ savaşta işlemez (görme sayılmaz; yer bulma yalnız canavar duyusundan okunuyor); eşya duyusu kancası gerekir"
+      "not": "eşyanın süren etki Tremorsense'i kural sürümü 96+ savaşta işlemez (görme sayılmaz; yer bulma yalnız canavar duyusundan okunuyor); eşya duyusu kancası gerekir (KANCA-122 A'da yok, D'de bağlanmadı)"
      }
     ],
     "riskler": "Asit Salgısı aside dirençli ya da bağışık yaratıklara karşı zayıftır; Kurtuluş Dişi ve Eriten Diş yalnız tutulmuş ya da yutulmuşken işe yarar.",
     "kimlerKullanamaz": "Uyum yapmayan karakter büyülü özelliklerini açamaz."
+   },
+   "paket": {
+    "s122": {
+     "ilkeller": [
+      {
+       "tur": "zarEtkisi",
+       "tetik": "pasif",
+       "hedef": "kendi",
+       "avantaj": [
+        "saldiri"
+       ],
+       "kosul": [
+        "kendiDurum:Grappled/Restrained"
+       ]
+      },
+      {
+       "tur": "zarEtkisi",
+       "tetik": "pasif",
+       "hedef": "kendi",
+       "avantaj": [
+        "saldiri"
+       ],
+       "kosul": [
+        "yutuldu"
+       ]
+      },
+      {
+       "tur": "ekHasar",
+       "zar": "2d6",
+       "hasarTuru": "acid",
+       "saldiri": "silah",
+       "kosul": [
+        "hedefTutan"
+       ]
+      }
+     ]
+    }
    }
   },
   {
@@ -16973,13 +17097,13 @@
       "ad": "Dev Eriten",
       "metin": "Huge ya da daha büyük hedefe isabette ek 2d10 asit hasarı verir.",
       "durum": "calisir",
-      "not": "`paket.s110` ekHasar, koşul `hedefBoyut:H` (kural sürümü 110+); eşya kancası bağlı silaha süzülmez, bütün silah saldırılarında"
+      "not": "`paket.s110` ekHasar, koşul `hedefBoyut:H` (kural sürümü 110+); 122+ yalnız bağlı silahla (KANCA-122 A1b), 110–121 bütün silah saldırılarında"
      },
      {
       "ad": "Zırh Çürüten",
       "metin": "Kritik vuruşta hedefin AC'si bir sonraki turunun sonuna dek 2 düşer.",
-      "durum": "planli",
-      "not": "`kritik` + zarEtkisi `acBonusu: -2`: KANCA-121 (kural sürümü 121 kancaları) yapılmadı (isabet sonrası ilkellerde kritik koşulu okunmuyor)"
+      "durum": "calisir",
+      "not": "`paket.s122` `zarEtkisi` `acBonusu: -2`, koşul `kritik`, `sure: hedefTurSonu` (kural sürümü 122+), yalnız bağlı silahla"
      }
     ],
     "riskler": "Heavy özelliği nedeniyle STR skoru 13 altındaki karakterler saldırı zarlarında dezavantaj alır; kalkanla birlikte kullanılamaz.",
@@ -16995,6 +17119,20 @@
        "saldiri": "silah",
        "kosul": [
         "hedefBoyut:H"
+       ]
+      }
+     ]
+    },
+    "s122": {
+     "ilkeller": [
+      {
+       "tur": "zarEtkisi",
+       "tetik": "isabet",
+       "hedef": "vurulan",
+       "acBonusu": -2,
+       "sure": "hedefTurSonu",
+       "kosul": [
+        "kritik"
        ]
       }
      ]

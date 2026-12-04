@@ -92,7 +92,7 @@ export function itemBag(names: string[], /** GECE-KATALOG-KALAN: savaşın kural
   const resources: Record<string, number> = {};
   for (const n of names) {
     const it = items.find((i) => i.name === n) as ({ id: string; name: string; paket?: { ilkeller?: Ilkel[]; yaratiklar?: Array<Record<string, unknown>>; s110?: { ilkeller: Ilkel[] };
-      s113?: { ilkeller?: Ilkel[]; ozellikler?: Array<{ id: string; ad: string; ilkeller: Ilkel[] }> }; s114?: { ilkeller?: Ilkel[] }; s119?: { ilkeller?: Ilkel[] } } } | undefined);
+      s113?: { ilkeller?: Ilkel[]; ozellikler?: Array<{ id: string; ad: string; ilkeller: Ilkel[] }> }; s114?: { ilkeller?: Ilkel[] }; s119?: { ilkeller?: Ilkel[] }; s122?: { ilkeller?: Ilkel[] } } } | undefined);
     // GECE-KATALOG-KALAN (kural sürümü 110): katalog kanca listesinin 2. turu `paket.s110` (109 ve altında yüklenmez).
     // Görev BOSS-ESYA-KANCA (113): `paket.s113` (ilkeller eşyanın özelliğine; `ozellikler` ayrı düğmeli özellikler, kaynaklar ortak).
     const s113 = ruleVersion >= BOSS_ESYA113_VERSION ? it?.paket?.s113 : undefined;
@@ -100,7 +100,9 @@ export function itemBag(names: string[], /** GECE-KATALOG-KALAN: savaşın kural
     const s114 = ruleVersion >= YZ114_VERSION ? it?.paket?.s114?.ilkeller ?? [] : [];
     // Görev MORA-GUC-BAGLA B4 (119): `paket.s119` (Filakteri Sarkacı Korku Beslemesi).
     const s119 = ruleVersion >= YZ119_VERSION ? it?.paket?.s119?.ilkeller ?? [] : [];
-    const all = [...(it?.paket?.ilkeller ?? []), ...(ruleVersion >= KATALOG110_VERSION ? it?.paket?.s110?.ilkeller ?? [] : []), ...(s113?.ilkeller ?? []), ...s114, ...s119];
+    // Görev KANCA-122 D (122): `paket.s122` (KESIM-VE-EKLEME silahlarının A alanlarıyla bağlanan güçleri; 121 ve altında yüklenmez).
+    const s122 = ruleVersion >= KANCA122_VERSION ? it?.paket?.s122?.ilkeller ?? [] : [];
+    const all = [...(it?.paket?.ilkeller ?? []), ...(ruleVersion >= KATALOG110_VERSION ? it?.paket?.s110?.ilkeller ?? [] : []), ...(s113?.ilkeller ?? []), ...s114, ...s119, ...s122];
     if (!it || (!all.length && !s113?.ozellikler?.length)) continue;
     const ref = (id: string) => `${it.id}-${id}`;
     for (const y of it.paket?.yaratiklar ?? []) yaratiklar[ref(y.id as string)] = { ...y, id: ref(y.id as string) };

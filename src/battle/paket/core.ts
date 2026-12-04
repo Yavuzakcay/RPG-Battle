@@ -260,6 +260,16 @@ export const p10On = (state: Pick<BattleState, 'kuralSurumu'>): boolean => ruleV
 /** Kuyruk P9: koşulsuz pasif `zarEtkisi.inisiyatifAvantaji` (savaş başında, paket henüz eşitlenmeden). */
 export const paketInitAdv = (c: Combatant): boolean => !!c.paket?.ozellikler.some((f) => f.ilkeller.some((p) => p.tur === 'zarEtkisi' && p.inisiyatifAvantaji === true && tetikOf(p) === 'pasif' && !p.kosul));
 
+/**
+ * KANCA-122 D (122+): silaha bağlı eşya özelliğinin pasif saldırı avantajı yalnız o silahla (`attackAdvWeapon`; Bükrek Dişi
+ * Kurtuluş Dişi). Bağsız özellik ve 121 ve altı: gövde aynen (`attackAdv` bütün saldırılara).
+ */
+export function boundPassive(state: BattleState, feat: Pick<PaketOzellik, 'silah'>, body: Partial<ActiveEffect> | null): Partial<ActiveEffect> | null {
+  if (!body?.attackAdv || feat.silah === undefined || !kanca122On(state)) return body;
+  const { attackAdv: _a, ...rest } = body;
+  return { ...rest, attackAdvWeapon: feat.silah ?? '' };
+}
+
 /** zarEtkisi alanları → süren etki. */
 export function zarBody(p: Ilkel, c: Combatant): Partial<ActiveEffect> {
   const out: Record<string, unknown> = {};
@@ -390,7 +400,7 @@ export function withPaket(state: BattleState): BattleState {
       if (p.tur === 'ekSaldiri' && typeof p.saldiriSayisi === 'number') attacks = Math.max(attacks, p.saldiriSayisi);
       if (p.tur === 'zarEtkisi' && p.inisiyatifBonusu !== undefined) init += flatNum(p.inisiyatifBonusu, c);
       if (p.tur === 'canArtisi' && p9On(state)) hpPlus += Math.max(0, flatNum(p.miktar, c));
-      const body = passiveBody(p, c, state);
+      const body = boundPassive(state, f, passiveBody(p, c, state));
       if (body && Object.keys(body).length) effects.push({ ...body, id: effId(f.key, i), name: (p.ad as string | undefined) ?? f.ad, sourceId: c.id } as ActiveEffect);
     });
     combatants[id] = {

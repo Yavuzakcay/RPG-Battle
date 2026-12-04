@@ -87,7 +87,7 @@ const F = (not: string, extra: Partial<AlanSpec> = {}): AlanSpec => ({ tip: 'for
 const N = (not: string, extra: Partial<AlanSpec> = {}): AlanSpec => ({ tip: 'tamsayi', not, ...extra });
 const B = (not: string, varsayilan = false, extra: Partial<AlanSpec> = {}): AlanSpec => ({ tip: 'bool', not, varsayilan, ...extra });
 const E = (degerler: readonly string[], not: string, extra: Partial<AlanSpec> = {}): AlanSpec => ({ tip: 'enum', degerler, varsayilan: degerler[0], not, ...extra });
-const SURE: AlanSpec = { tip: 'sure', varsayilan: 10, not: 'Süre: tur sayısı (1 tur = 6 sn), "kalici" (savaş boyu) ya da KANCA-122 (122+): "tur" (yalnız bu tur: sahibinin bu turunun sonunda biter; `isaret`, `zarEtkisi`).' };
+const SURE: AlanSpec = { tip: 'sure', varsayilan: 10, not: 'Süre: tur sayısı (1 tur = 6 sn), "kalici" (savaş boyu) ya da KANCA-122 (122+): "tur" (yalnız bu tur: sahibinin bu turunun sonunda biter; `isaret`, `zarEtkisi`), "hedefTurBasi" / "hedefTurSonu" (etkiyi taşıyanın bir sonraki turunun başına / sonuna dek; `durumUygula`, `zarEtkisi`, `isaret`, `iyilesmeYok`; 121 ve altı yalnız bu tur).' };
 const MENZIL: AlanSpec = N('Hedef menzili (ft).', { varsayilan: 30 });
 const YARICAP: AlanSpec = N('Alan/çoklu hedef yarıçapı (ft; `dostlar`, `dusmanlar`, `alan` hedefinde).', { varsayilan: 10 });
 const SAVE: AlanSpec = { tip: 'save', not: 'Kurtulma: `{ "yetenek": "wis", "dc": "buyu" | 14 | ["wis","cha"], "yari": false }`. dc: "buyu" büyü DC\'si (yoksa 8 + PB + en iyi INT/WIS/CHA), sayı sabit, liste 8 + PB + listedeki en iyi değiştirici. `yari`: başarıda yarım hasar.' };
@@ -672,8 +672,8 @@ export const ILKELLER: Record<string, IlkelSpec> = {
     ornek: { tur: 'tasYankisi', ekZar: '1d8', oran: 0.5, hasarTuru: 'thunder' },
   },
   iyilesmeYok: {
-    not: '122: isabet edilen hedef, kullananın bir sonraki turunun sonuna kadar can kazanamaz.', tetikler: ['isabet'], hedefler: ['vurulan'],
-    alanlar: {},
+    not: '122: isabet edilen hedef, kullananın bir sonraki turunun sonuna kadar (ya da `sure` ile hedefin bir sonraki turunun başına / sonuna kadar) can kazanamaz.', tetikler: ['isabet'], hedefler: ['vurulan'],
+    alanlar: { sure: { tip: 'sure', not: 'KANCA-122 D: "hedefTurBasi" ya da "hedefTurSonu" (yoksa kullananın bir sonraki turunun sonu).' } },
     sistem: 'Hedefte süren etki `noHeal` + `endAfterSourceTurn` (reducer `healed` olayını yok sayar; `effects.ts` kaynağın tur sonu). 121 ve altı savaşta çalışmaz.',
     ornek: { tur: 'iyilesmeYok', tetik: 'isabet', hedef: 'vurulan' },
   },
@@ -807,7 +807,7 @@ function alanHatasi(spec: AlanSpec, v: unknown, ctx: Ctx): boolean {
     case 'durumlar': return !Array.isArray(v) || v.length === 0 || v.some((x) => !(CONDITIONS as readonly string[]).includes(x as string));
     case 'yetenek': return typeof v !== 'string' || !(ABILITY_IDS as readonly string[]).includes(v);
     case 'yetenekler': return !Array.isArray(v) || v.length === 0 || v.some((x) => !(ABILITY_IDS as readonly string[]).includes(x as string));
-    case 'sure': return !(v === 'kalici' || v === 'tur' || (Number.isInteger(v) && (v as number) >= 1 && (v as number) <= 100));
+    case 'sure': return !(v === 'kalici' || v === 'tur' || v === 'hedefTurBasi' || v === 'hedefTurSonu' || (Number.isInteger(v) && (v as number) >= 1 && (v as number) <= 100));
     case 'yaratikRef': return typeof v !== 'string' || !ctx.yaratiklar.has(v);
     case 'yaratikRefler': return !Array.isArray(v) || v.length === 0 || v.length > 12 || v.some((x) => typeof x !== 'string' || !ctx.yaratiklar.has(x));
     case 'buyular': return !Array.isArray(v) || v.length === 0 || v.some((n) => typeof n !== 'string' || !spells.some((s) => s.name === n));

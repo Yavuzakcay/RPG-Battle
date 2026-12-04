@@ -46,7 +46,7 @@ import type { ActiveEffect, BattleEvent, BattleState, Combatant, Command, ExtraD
 import {
   alive, amount, canPay, costOf, dcOf, dugmeNeeds, dugmeOf, effId, flatNum, formId, formul, kosulOk, markId, passiveBody, resKey, tetikOf,
   auraSpec, p10On, p9On, usedKey, usedThisTurn, val, within, zarBody, type Dugme, type Ilkel, type PaketOzellik,
-  paketLevel, featWeaponOk,
+  paketLevel, featWeaponOk, boundPassive,
 } from './core';
 import { kanca122On } from '../kanca122Surum';
 import './p9';
@@ -79,9 +79,12 @@ interface Ctx {
 
 const nameOf = (c: Ctx) => (c.p.ad as string | undefined) ?? c.feat.ad;
 const untilOf = (state: BattleState, p: Ilkel): Partial<ActiveEffect> => {
-  const s = val<number | 'kalici' | 'tur' | undefined>(p, 'sure');
+  const s = val<number | 'kalici' | 'tur' | 'hedefTurBasi' | 'hedefTurSonu' | undefined>(p, 'sure');
   // KANCA-122 (122+): "tur": sahibinin bu turunun sonunda biter (`effects.ts` kaynağın tur sonu; yedek `until`).
   if (s === 'tur') return { endAfterSourceTurn: state.round - 1, until: state.round + 1 };
+  // KANCA-122 D (122+): etkinin taşıyıcısının (hedefin) bir sonraki turunun başına / sonuna dek; 121 ve altı bu tur.
+  if (s === 'hedefTurBasi' || s === 'hedefTurSonu') return !kanca122On(state) ? { until: state.round }
+    : { ...(s === 'hedefTurBasi' ? { untilOwnTurnStart: true } : { untilOwnTurnEnd: true }), until: state.round + 1 };
   return s === 'kalici' || s === undefined ? {} : { until: state.round + s - 1 };
 };
 const foesOf = (state: BattleState, a: Combatant) => Object.values(state.combatants).filter((c) => alive(c) && c.side !== a.side && !c.civilian);
@@ -419,7 +422,10 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
       if (!kanca122On(state)) return [];
       const v = c.hit;
       if (!v || v.hp <= 0 || v.life === 'dead') return [];
-      return [{ type: 'effect_added', targetId: v.id, effect: { id, name, sourceId: a.id, noHeal: true, endAfterSourceTurn: state.round, until: state.round + 2, icon: '🩸' } }];
+      // KANCA-122 D: `sure: hedefTurBasi|hedefTurSonu` ile hedefin sonraki turunun başı/sonu (Alevaltı Kapanmayan Yara).
+      const s = val<string>(p, 'sure');
+      const span = s === 'hedefTurBasi' || s === 'hedefTurSonu' ? untilOf(state, p) : { endAfterSourceTurn: state.round, until: state.round + 2 };
+      return [{ type: 'effect_added', targetId: v.id, effect: { id, name, sourceId: a.id, noHeal: true, ...span, icon: '🩸' } }];
     }
     // KANCA-122 (122+): isabette uygulanan `hasarTuru` hasarının `oran` katı kadar can.
     case 'canCal': {
@@ -871,7 +877,7 @@ registerCommandEnd((before, next, events0, cmd, rng) => {
       if (tetikOf(p) === 'pasif' && p.kosul) {
         const want = me.hp > 0 && kosulOk(cur, me, p);
         if (want && !has) {
-          const body = passiveBody(p, me, cur);
+          const body = boundPassive(cur, feat, passiveBody(p, me, cur));
           if (body && Object.keys(body).length) push([{ type: 'effect_added', targetId: me.id, effect: { ...body, id: eid, name: (p.ad as string | undefined) ?? feat.ad, sourceId: me.id } as ActiveEffect }]);
         } else if (!want && has) push([{ type: 'effect_ended', targetId: me.id, effectId: eid, name: (p.ad as string | undefined) ?? feat.ad, reason: 'expired' }]);
       }
