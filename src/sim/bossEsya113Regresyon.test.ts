@@ -30,6 +30,9 @@ function fnv(s: string): string {
 /** Kâğıt bossun kısa savaşı (20. seviye standart parti, Çöl, 3 tur): olay akışının imzası. */
 export function bossSignature(sheet: CharacterSheet, seed: number, version: number): { sig: string; session: Session } {
   setDefaultRuleVersion(version);
+  // Görev DENGE-DUZELT-2: Mora'nın veriye yazılan can eki (`bossProfili.canEk`, 118+ okunur) motor regresyonu değil, veri farkı;
+  // altın imzalar can ekisiz kâğıtla alındı, karşılaştırma da onunla.
+  if (sheet.bossProfili?.canEk) { const { canEk: _c, ...bp } = sheet.bossProfili; sheet = { ...sheet, bossProfili: bp }; }
   const heroes = partyAt(20, 'standart');
   const session = createMapBattle(planParticipants({ party: heroes.map((s, i) => ({ id: `k${i + 1}`, sheet: s })), enemies: [],
     sheetEnemies: [{ id: 'b', sheet }], mapId: 'col', variantId: 'gunduz' }), { mapId: 'col', variantId: 'gunduz' }, seededRng(seed));
