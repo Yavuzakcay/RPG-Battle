@@ -49,7 +49,7 @@ describe('GECE-KATALOG-KALAN: kanca listesi 2. tur', () => {
       expect(ilkelErrors(list, x.id, { kaynaklar: own, sinifKaynaklari: new Set(['channelDivinity']), yaratiklar: new Set() }), x.id).toEqual([]);
       n++;
     }
-    expect(n).toBe(30);
+    expect(n).toBe(32); // KESIM-VE-EKLEME C: + Under Flame, Bükrek Blade
     expect(KAT.flatMap((x) => x.katalog.ozellikler).filter((o) => o.not?.startsWith('GECE-KATALOG-KALAN'))).toHaveLength(32);
   });
 

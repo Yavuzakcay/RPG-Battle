@@ -2063,6 +2063,66 @@
    ]
   },
   {
+   "dosya": "esya-cifte-kilic.jpg",
+   "kolon": 1,
+   "satir": 1,
+   "not": "KESIM-VE-EKLEME C: Gece ve Gündüz İkizleri (çapraz iki kılıç tek görsel); Twin of Night aynı ikonu `ayniGorsel` ile alır.",
+   "ogeler": [
+    {
+     "id": "twins-of-night-and-day-day",
+     "ad": "Twin of Day"
+    }
+   ]
+  },
+  {
+   "dosya": "esya-burgu-kilic.jpg",
+   "kolon": 1,
+   "satir": 1,
+   "not": "KESIM-VE-EKLEME C: tek nesne, düz macenta.",
+   "ogeler": [
+    {
+     "id": "under-flame",
+     "ad": "Under Flame"
+    }
+   ]
+  },
+  {
+   "dosya": "esya-yaprak-kilic.jpg",
+   "kolon": 1,
+   "satir": 1,
+   "not": "KESIM-VE-EKLEME C: tek nesne, düz macenta.",
+   "ogeler": [
+    {
+     "id": "sacred-yataghan",
+     "ad": "Sacred Yataghan"
+    }
+   ]
+  },
+  {
+   "dosya": "esya-bukrek-hancer.jpg",
+   "kolon": 1,
+   "satir": 1,
+   "not": "KESIM-VE-EKLEME C: tek nesne, düz macenta, geniş kaynak (2752×1536; nesne kutusundan).",
+   "ogeler": [
+    {
+     "id": "bukrek-fang",
+     "ad": "Bükrek Fang"
+    }
+   ]
+  },
+  {
+   "dosya": "esya-bukrek-kilici.jpg",
+   "kolon": 1,
+   "satir": 1,
+   "not": "KESIM-VE-EKLEME C: tek nesne, düz macenta.",
+   "ogeler": [
+    {
+     "id": "bukrek-blade",
+     "ad": "Bükrek Blade"
+    }
+   ]
+  },
+  {
    "dosya": "katalog-duzeltme-01.jpg",
    "kolon": 4,
    "satir": 4,
@@ -2747,6 +2807,9 @@
   ],
   "umbral-sigil-stone": [
    "radiant-sigil-stone"
+  ],
+  "twins-of-night-and-day-day": [
+   "twins-of-night-and-day-night"
   ]
  },
  "zeminMesru": {

@@ -164,6 +164,12 @@
     "crimson-needle-rapier": ["rapier"],
     "abandoned-phylactery-pendulum": ["quarterstaff"],
     "mountain-crushers-chained-monolith": ["maul"],
-    "kaltakkirans-maw-chain-greatsword": ["greatsword"]
+    "kaltakkirans-maw-chain-greatsword": ["greatsword"],
+    "twins-of-night-and-day-day": ["scimitar"],
+    "twins-of-night-and-day-night": ["shortsword"],
+    "under-flame": ["longsword"],
+    "sacred-yataghan": ["longsword"],
+    "bukrek-fang": ["dagger"],
+    "bukrek-blade": ["greatsword"]
   }
 }

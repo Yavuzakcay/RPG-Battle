@@ -16,7 +16,13 @@
    "potion-of-healing": "When you drink this potion, you regain 2d4 + 2 Hit Points. In combat it is drunk as a Bonus Action; you can drink it yourself or give it to an adjacent ally.",
    "shield-1": "A magic Shield: while holding it, you have a +1 bonus to Armor Class in addition to the Shield's normal bonus.",
    "shield-2": "A magic Shield: while holding it, you have a +2 bonus to Armor Class in addition to the Shield's normal bonus.",
-   "shield-3": "A magic Shield: while holding it, you have a +3 bonus to Armor Class in addition to the Shield's normal bonus."
+   "shield-3": "A magic Shield: while holding it, you have a +3 bonus to Armor Class in addition to the Shield's normal bonus.",
+   "twins-of-night-and-day-day": "The day half of the Twins of Night and Day, an ivory-hilted scimitar. A +1 magic weapon; a hit deals an extra 1d4 Fire damage. When both twins hit the same target in the same turn, it can't take Reactions until the start of its next turn.",
+   "twins-of-night-and-day-night": "The night half of the Twins of Night and Day, a black-hilted shortsword carried in the off hand. A +1 magic weapon; a hit deals an extra 1d4 Cold damage. When both twins hit the same target in the same turn, it can't take Reactions until the start of its next turn.",
+   "under-flame": "A twisted longsword forged in black fire. A +3 magic weapon; its damage is Necrotic, it deals an extra 2d10 Necrotic damage to a target at half its Hit Points or fewer, its wounds can't be healed, and once per turn it steals Hit Points for its wielder.",
+   "sacred-yataghan": "A leaf-bladed holy yataghan. A +3 magic weapon with the Finesse property; its damage is Radiant, it deals an extra 2d10 Radiant damage to Fiends and Undead, sheds Bright Light in a 30 ft radius, blinds on a Critical Hit, and once per day releases a 30 ft burst of holy light.",
+   "bukrek-fang": "A dagger carved from a tooth of Gonca-i Bükrek. A +2 magic weapon; a hit deals an extra 1d6 Acid damage, it attacks with Advantage while you are grappled, restrained or swallowed, deals an extra 2d6 Acid damage to whoever grapples you, and grants Tremorsense 30 ft.",
+   "bukrek-blade": "A greatsword cut from a tooth of Gonca-i Bükrek. A +3 magic weapon; it deals an extra 2d10 Acid damage to Huge or larger targets, and on a Critical Hit the target's AC drops by 2 for a turn."
   },
   "altsinif": {
    "bard/imza_sair:pens-power": "At level 3, you gain proficiency in two more skills.",

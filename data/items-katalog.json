@@ -16534,6 +16534,472 @@
     "riskler": "Alevi söndürülemediği için ışığı da kapatılamaz; parlak ışık taşıyanın gizlenmesini zorlaştırır.",
     "kimlerKullanamaz": "Yalnız Anka Çemberi (Circle of the Phoenix) Druid'i kullanabilir; başka karakterlerin özel eşyası değildir."
    }
+  },
+  {
+   "id": "twins-of-night-and-day-day",
+   "name": "Twin of Day",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Gece ve Gündüz İkizleri'nin gündüz yarısı: kırmızı iple ikizine bağlı fildişi kabzalı pala; saldırı ve hasar zarlarına +1 bonus verir, isabette ateşle yakar ve ikiziyle aynı hedefi vurunca hedefin tepkisini keser.",
+   "effects": {},
+   "weight": 3,
+   "bonus": {
+    "weapon": 1
+   },
+   "onHit": {
+    "dice": "1d4",
+    "type": "fire",
+    "label": "Twin of Day",
+    "weaponId": "scimitar"
+   },
+   "katalog": {
+    "ref": "OZGUN#2",
+    "tr": "Gece ve Gündüz İkizleri: Gündüz",
+    "nadirlik": "nadir",
+    "tur": "silah",
+    "yuva": "Savaş silahı (yakın dövüş, ana el)",
+    "fiyatGp": 1600,
+    "taban": "scimitar",
+    "hasar": "1d6 + 1 kesici + 1d4 ateş",
+    "ustalik": "Nick",
+    "silahOzellikleri": [
+     "Finesse",
+     "Light"
+    ],
+    "bonus": "+1 saldırı ve hasar",
+    "ozet": "Gece ve Gündüz İkizleri'nin gündüz yarısı: kırmızı iple ikizine bağlı fildişi kabzalı pala; saldırı ve hasar zarlarına +1 bonus verir, isabette ateşle yakar ve ikiziyle aynı hedefi vurunca hedefin tepkisini keser.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Hasar: 1d6 + 1 kesici hasarı; Finesse ve Light özelliklidir, Nick ustalığıyla yan el saldırısı Attack eyleminin içinde.",
+      "durum": "calisir"
+     },
+     {
+      "ad": "Gün Alevi",
+      "metin": "Bu palayla isabette ek 1d4 ateş hasarı verir.",
+      "durum": "calisir",
+      "not": "eşyanın `onHit` alanı, silah süzgeci `weaponId: scimitar` ve bağlı silah (KARAR104 A10)"
+     },
+     {
+      "ad": "İkiz Bağı",
+      "metin": "Aynı turda Gündüz İkizi ve Gece İkizi aynı hedefe isabet ederse hedef bir sonraki turunun başına kadar tepki kullanamaz.",
+      "durum": "planli",
+      "not": "KANCA-121 (kural sürümü 121 kancaları) yapılmadı: iki eşyanın aynı turdaki isabetini sayan işaret yolu yok (Gündüz İkizi tek başına sayılır)"
+     },
+     {
+      "ad": "Tek Uyum",
+      "metin": "İkizler tek eşya sayılır ve tek uyum yuvası kullanır.",
+      "durum": "planli",
+      "not": "motor bir eşyayı tek silaha bağlar (KARAR104 A10): ikizler iki ayrı kayıt, her biri kendi uyumunu ister"
+     }
+    ],
+    "riskler": "İkiz Bağı yalnız iki ikiz birlikte kullanılınca işler; ikisi ayrı uyum yuvası ister.",
+    "kimlerKullanamaz": "Uyum yapmayan karakter büyülü özelliklerini açamaz; Martial silah yetkinliği olmayan saldırı zarına yetkinlik bonusunu ekleyemez."
+   }
+  },
+  {
+   "id": "twins-of-night-and-day-night",
+   "name": "Twin of Night",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Gece ve Gündüz İkizleri'nin gece yarısı: yan elde taşınan siyah kabzalı kısa kılıç; saldırı ve hasar zarlarına +1 bonus verir, isabette ayazla dondurur ve ikiziyle aynı hedefi vurunca hedefin tepkisini keser.",
+   "effects": {},
+   "weight": 2,
+   "bonus": {
+    "weapon": 1
+   },
+   "onHit": {
+    "dice": "1d4",
+    "type": "cold",
+    "label": "Twin of Night",
+    "weaponId": "shortsword"
+   },
+   "katalog": {
+    "ref": "OZGUN#3",
+    "tr": "Gece ve Gündüz İkizleri: Gece",
+    "nadirlik": "nadir",
+    "tur": "silah",
+    "yuva": "Savaş silahı (yakın dövüş, yan el)",
+    "fiyatGp": 1600,
+    "taban": "shortsword",
+    "hasar": "1d6 + 1 delici + 1d4 soğuk",
+    "ustalik": "Vex",
+    "silahOzellikleri": [
+     "Finesse",
+     "Light"
+    ],
+    "bonus": "+1 saldırı ve hasar",
+    "ozet": "Gece ve Gündüz İkizleri'nin gece yarısı: yan elde taşınan siyah kabzalı kısa kılıç; saldırı ve hasar zarlarına +1 bonus verir, isabette ayazla dondurur ve ikiziyle aynı hedefi vurunca hedefin tepkisini keser.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Hasar: 1d6 + 1 delici hasarı; Finesse ve Light özelliklidir, yan elde kullanılmak üzere dövülmüştür (yan el saldırısı karakterin yan el seçimiyle).",
+      "durum": "calisir"
+     },
+     {
+      "ad": "Gece Ayazı",
+      "metin": "Bu kısa kılıçla isabette ek 1d4 soğuk hasarı verir.",
+      "durum": "calisir",
+      "not": "eşyanın `onHit` alanı, silah süzgeci `weaponId: shortsword` ve bağlı silah (KARAR104 A10)"
+     },
+     {
+      "ad": "İkiz Bağı",
+      "metin": "Aynı turda Gündüz İkizi ve Gece İkizi aynı hedefe isabet ederse hedef bir sonraki turunun başına kadar tepki kullanamaz.",
+      "durum": "planli",
+      "not": "KANCA-121 (kural sürümü 121 kancaları) yapılmadı: iki eşyanın aynı turdaki isabetini sayan işaret yolu yok (Gece İkizi tek başına sayılır)"
+     },
+     {
+      "ad": "Tek Uyum",
+      "metin": "İkizler tek eşya sayılır ve tek uyum yuvası kullanır.",
+      "durum": "planli",
+      "not": "motor bir eşyayı tek silaha bağlar (KARAR104 A10): ikizler iki ayrı kayıt, her biri kendi uyumunu ister"
+     }
+    ],
+    "riskler": "İkiz Bağı yalnız iki ikiz birlikte kullanılınca işler; ikisi ayrı uyum yuvası ister.",
+    "kimlerKullanamaz": "Uyum yapmayan karakter büyülü özelliklerini açamaz; Martial silah yetkinliği olmayan saldırı zarına yetkinlik bonusunu ekleyemez."
+   }
+  },
+  {
+   "id": "under-flame",
+   "name": "Under Flame",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Alevin altında yanan kara ateşle dövülmüş burgulu uzun kılıç: saldırı ve hasar zarlarına +3 bonus verir, nekrotik ateşle keser, canı yarıya inmiş düşmanı söndürür, yarasını kapanmaz kılar ve sahibine can çalar.",
+   "effects": {},
+   "weight": 3,
+   "bonus": {
+    "weapon": 3
+   },
+   "onHit": {
+    "dice": "1d8",
+    "type": "necrotic",
+    "label": "Under Flame",
+    "weaponId": "longsword",
+    "replaceType": true
+   },
+   "katalog": {
+    "ref": "OZGUN#4",
+    "tr": "Alevaltı",
+    "nadirlik": "efsanevi",
+    "tur": "silah",
+    "yuva": "Savaş silahı (yakın dövüş)",
+    "fiyatGp": 25000,
+    "taban": "longsword",
+    "tabanFarki": "hasar türü nekrotik",
+    "hasar": "1d8 + 3 nekrotik (iki elle 1d10 + 3)",
+    "ustalik": "Sap",
+    "silahOzellikleri": [
+     "Versatile"
+    ],
+    "bonus": "+3 saldırı ve hasar",
+    "ozet": "Alevin altında yanan kara ateşle dövülmüş burgulu uzun kılıç: saldırı ve hasar zarlarına +3 bonus verir, nekrotik ateşle keser, canı yarıya inmiş düşmanı söndürür, yarasını kapanmaz kılar ve sahibine can çalar.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Hasar: tek elle 1d8 + 3, iki elle 1d10 + 3 hasarı; Versatile özelliklidir, Sap ustalığıyla isabet ettiği hedef bir sonraki saldırı zarında dezavantajlıdır.",
+      "durum": "calisir"
+     },
+     {
+      "ad": "Kara Ateş",
+      "metin": "Kılıcın silah hasarı kesici değil nekrotiktir.",
+      "durum": "kismi",
+      "not": "eşyanın `onHit` tür değişimi (`replaceType`, Javelin of Lightning gibi): hasar kesici ya da nekrotikten hedefe en çok işleyeni; zorunlu tür değişimi (`forceType`) KANCA-121 (kural sürümü 121 kancaları) yapılmadı"
+     },
+     {
+      "ad": "Söndüren Yara",
+      "metin": "Canının yarısı ya da altındaki hedefe isabette ek 2d10 nekrotik hasarı verir.",
+      "durum": "calisir",
+      "not": "`paket.s110` ekHasar, koşul `hedefYariCan` (kural sürümü 110+); eşya kancası bağlı silaha süzülmez, bütün silah saldırılarında"
+     },
+     {
+      "ad": "Kapanmayan Yara",
+      "metin": "Kılıcın isabet ettiği yaratık bir sonraki turunun başına kadar can kazanamaz.",
+      "durum": "planli",
+      "not": "`iyilesmeYok`: KANCA-121 (kural sürümü 121 kancaları) yapılmadı"
+     },
+     {
+      "ad": "Can Çalma",
+      "metin": "Turda bir kez, kılıcın verdiği nekrotik hasarın yarısı kadar can kazanırsın.",
+      "durum": "planli",
+      "not": "`canCal { necrotic, 0.5, turdaBir }`: KANCA-121 (kural sürümü 121 kancaları) yapılmadı"
+     }
+    ],
+    "riskler": "Nekrotik hasara dirençli ya da bağışık yaratıklara (çoğu Undead) karşı kara ateş işe yaramaz.",
+    "kimlerKullanamaz": "Uyum yapmayan karakter büyülü özelliklerini açamaz; Martial silah yetkinliği olmayan saldırı zarına yetkinlik bonusunu ekleyemez."
+   },
+   "paket": {
+    "s110": {
+     "ilkeller": [
+      {
+       "tur": "ekHasar",
+       "zar": "2d10",
+       "hasarTuru": "necrotic",
+       "saldiri": "silah",
+       "kosul": [
+        "hedefYariCan"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "sacred-yataghan",
+   "name": "Sacred Yataghan",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Yaprak biçimli, kutsal ışık saçan yatağan: saldırı ve hasar zarlarına +3 bonus verir, iblislere ve ölümsüzlere ek ışıltı hasarı vurur, kritik vuruşta gözleri kamaştırır ve günde bir kez çevresine kutsal ışık patlaması salar.",
+   "effects": {},
+   "weight": 3,
+   "bonus": {
+    "weapon": 3
+   },
+   "onHit": {
+    "dice": "2d10",
+    "type": "radiant",
+    "vs": [
+     "fiend",
+     "undead"
+    ],
+    "label": "Sacred Yataghan"
+   },
+   "passive": {
+    "light": 6,
+    "lightDim": 6
+   },
+   "katalog": {
+    "ref": "OZGUN#5",
+    "tr": "Kutsal Yatağan",
+    "nadirlik": "efsanevi",
+    "tur": "silah",
+    "yuva": "Savaş silahı (yakın dövüş)",
+    "fiyatGp": 25000,
+    "taban": "longsword",
+    "tabanFarki": "+Finesse, hasar türü ışıltı",
+    "hasar": "1d8 + 3 ışıltı (iki elle 1d10 + 3)",
+    "ustalik": "Sap",
+    "silahOzellikleri": [
+     "Finesse",
+     "Versatile"
+    ],
+    "bonus": "+3 saldırı ve hasar",
+    "ozet": "Yaprak biçimli, kutsal ışık saçan yatağan: saldırı ve hasar zarlarına +3 bonus verir, iblislere ve ölümsüzlere ek ışıltı hasarı vurur, kritik vuruşta gözleri kamaştırır ve günde bir kez çevresine kutsal ışık patlaması salar.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Hasar: tek elle 1d8 + 3, iki elle 1d10 + 3 hasarı; Finesse ve Versatile özelliklidir, Sap ustalığı.",
+      "durum": "kismi",
+      "not": "taban silah longsword; fark henüz oyunda yok: +Finesse"
+     },
+     {
+      "ad": "Nur Ağzı",
+      "metin": "Yatağanın silah hasarı kesici değil ışıltıdır.",
+      "durum": "planli",
+      "not": "`forceType: radiant`: KANCA-121 (kural sürümü 121 kancaları) yapılmadı (eşyanın tek `onHit` alanı Kutsal Öfke'de)"
+     },
+     {
+      "ad": "Kutsal Öfke",
+      "metin": "Fiend ya da Undead hedefe isabette ek 2d10 ışıltı hasarı verir.",
+      "durum": "calisir",
+      "not": "eşyanın `onHit` alanı, Holy Avenger düzeni (`vs: fiend, undead`), yalnız bağlı silahla"
+     },
+     {
+      "ad": "Kutsal Işık",
+      "metin": "30 ft parlak ışık ve ondan sonraki 30 ft loş ışık yayar.",
+      "durum": "calisir",
+      "not": "eşyanın `passive` ışığı (6 + 6 altıgen; Sun Blade, Phoenix Flame Torch gibi)"
+     },
+     {
+      "ad": "Göz Kamaştırma",
+      "metin": "Kritik vuruşta hedef DC 18 CON kurtarma zarı atar; başaramazsa bir sonraki turunun sonuna dek Blinded olur.",
+      "durum": "planli",
+      "not": "`kritik` + durumUygula: KANCA-121 (kural sürümü 121 kancaları) yapılmadı (isabet sonrası ilkellerde kritik koşulu okunmuyor)"
+     },
+     {
+      "ad": "Nur Patlaması",
+      "metin": "Günde bir kez eylemle 30 ft yayılımda kutsal ışık patlatırsın: alandaki düşmanlar DC 18 CON kurtarma zarı atar, başaramayan 6d8 ışıltı hasarı alır, başaran yarısını. Undead ve Fiend bu kurtarma zarında dezavantajlıdır.",
+      "durum": "kismi",
+      "not": "`paket.s113` alanKurtulma (kural sürümü 113+), yük 1, uzun dinlenmede dolar; Undead/Fiend dezavantajı (`dezavantajTur`): KANCA-121 (kural sürümü 121 kancaları) yapılmadı"
+     }
+    ],
+    "riskler": "Işığı kapatılamaz; parlak ışık taşıyanın gizlenmesini zorlaştırır. Nur Patlaması yalnız düşmanlara işler.",
+    "kimlerKullanamaz": "Uyum yapmayan karakter büyülü özelliklerini açamaz; Martial silah yetkinliği olmayan saldırı zarına yetkinlik bonusunu ekleyemez."
+   },
+   "paket": {
+    "ilkeller": [
+     {
+      "tur": "kaynak",
+      "id": "nur-patlamasi",
+      "sayi": 1,
+      "yenilenme": "uzun"
+     }
+    ],
+    "s113": {
+     "ozellikler": [
+      {
+       "id": "nur",
+       "ad": "Nur Patlaması",
+       "ilkeller": [
+        {
+         "tur": "alanKurtulma",
+         "tetik": "eylem",
+         "sekil": "yayilim",
+         "boyFt": 30,
+         "save": {
+          "yetenek": "con",
+          "dc": 18,
+          "yari": true
+         },
+         "hasarlar": [
+          {
+           "zar": "6d8",
+           "hasarTuru": "radiant"
+          }
+         ],
+         "kaynak": {
+          "id": "nur-patlamasi",
+          "maliyet": 1
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "bukrek-fang",
+   "name": "Bükrek Fang",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Gonca-i Bükrek'in dişinden oyulmuş hançer: saldırı ve hasar zarlarına +2 bonus verir, isabette asitle yakar, tutulmuşken ya da yutulmuşken daha isabetli vurur, seni tutan yaratığı eritir ve toprağın titreşimini duyurur.",
+   "effects": {},
+   "weight": 1,
+   "bonus": {
+    "weapon": 2
+   },
+   "onHit": {
+    "dice": "1d6",
+    "type": "acid",
+    "label": "Bükrek Fang"
+   },
+   "katalog": {
+    "ref": "OZGUN#6",
+    "tr": "Bükrek Dişi",
+    "nadirlik": "cokNadir",
+    "tur": "silah",
+    "yuva": "Basit silah (yakın dövüş, fırlatılabilir)",
+    "fiyatGp": 7500,
+    "taban": "dagger",
+    "hasar": "1d4 + 2 delici + 1d6 asit",
+    "menzil": "20/60 ft",
+    "ustalik": "Nick",
+    "silahOzellikleri": [
+     "Finesse",
+     "Light",
+     "Thrown"
+    ],
+    "bonus": "+2 saldırı ve hasar",
+    "ozet": "Gonca-i Bükrek'in dişinden oyulmuş hançer: saldırı ve hasar zarlarına +2 bonus verir, isabette asitle yakar, tutulmuşken ya da yutulmuşken daha isabetli vurur, seni tutan yaratığı eritir ve toprağın titreşimini duyurur.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Hasar: 1d4 + 2 delici hasarı; Finesse, Light ve Thrown (20/60 ft) özelliklidir, Nick ustalığı.",
+      "durum": "calisir"
+     },
+     {
+      "ad": "Asit Salgısı",
+      "metin": "İsabette ek 1d6 asit hasarı verir.",
+      "durum": "calisir",
+      "not": "eşyanın `onHit` alanı, yalnız bağlı silahla"
+     },
+     {
+      "ad": "Kurtuluş Dişi",
+      "metin": "Grappled ya da Restrained iken ya da bir yaratık seni yutmuşken bu hançerle saldırı zarların avantajlıdır.",
+      "durum": "planli",
+      "not": "`zarEtkisi` + `kendiDurum:Grappled/Restrained` ya da `yutuldu`: KANCA-121 (kural sürümü 121 kancaları) yapılmadı"
+     },
+     {
+      "ad": "Eriten Diş",
+      "metin": "Seni tutan yaratığa isabette ek 2d6 asit hasarı verir.",
+      "durum": "planli",
+      "not": "`ekHasar` + `hedefTutan`: KANCA-121 (kural sürümü 121 kancaları) yapılmadı"
+     },
+     {
+      "ad": "Kum Duyusu",
+      "metin": "Hançeri taşırken 30 ft Tremorsense kazanırsın.",
+      "durum": "planli",
+      "not": "eşyanın süren etki Tremorsense'i kural sürümü 96+ savaşta işlemez (görme sayılmaz; yer bulma yalnız canavar duyusundan okunuyor); eşya duyusu kancası gerekir"
+     }
+    ],
+    "riskler": "Asit Salgısı aside dirençli ya da bağışık yaratıklara karşı zayıftır; Kurtuluş Dişi ve Eriten Diş yalnız tutulmuş ya da yutulmuşken işe yarar.",
+    "kimlerKullanamaz": "Uyum yapmayan karakter büyülü özelliklerini açamaz."
+   }
+  },
+  {
+   "id": "bukrek-blade",
+   "name": "Bükrek Blade",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Gonca-i Bükrek'in dişinden biçilmiş büyük kılıç: saldırı ve hasar zarlarına +3 bonus verir, devasa yaratıkları asidiyle eritir ve kritik vuruşta zırhı çürütür.",
+   "effects": {},
+   "weight": 6,
+   "bonus": {
+    "weapon": 3
+   },
+   "katalog": {
+    "ref": "OZGUN#7",
+    "tr": "Bükrek Kılıcı",
+    "nadirlik": "efsanevi",
+    "tur": "silah",
+    "yuva": "Savaş silahı (yakın dövüş)",
+    "fiyatGp": 25000,
+    "taban": "greatsword",
+    "hasar": "2d6 + 3 kesici",
+    "ustalik": "Graze",
+    "silahOzellikleri": [
+     "Heavy",
+     "Two-Handed"
+    ],
+    "bonus": "+3 saldırı ve hasar",
+    "ozet": "Gonca-i Bükrek'in dişinden biçilmiş büyük kılıç: saldırı ve hasar zarlarına +3 bonus verir, devasa yaratıkları asidiyle eritir ve kritik vuruşta zırhı çürütür.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Hasar: 2d6 + 3 kesici hasarı; Heavy ve Two-Handed özelliklidir; Graze ustalığıyla ıskaladığında hedef STR değiştiricin kadar kesici hasarı alır.",
+      "durum": "calisir"
+     },
+     {
+      "ad": "Dev Eriten",
+      "metin": "Huge ya da daha büyük hedefe isabette ek 2d10 asit hasarı verir.",
+      "durum": "calisir",
+      "not": "`paket.s110` ekHasar, koşul `hedefBoyut:H` (kural sürümü 110+); eşya kancası bağlı silaha süzülmez, bütün silah saldırılarında"
+     },
+     {
+      "ad": "Zırh Çürüten",
+      "metin": "Kritik vuruşta hedefin AC'si bir sonraki turunun sonuna dek 2 düşer.",
+      "durum": "planli",
+      "not": "`kritik` + zarEtkisi `acBonusu: -2`: KANCA-121 (kural sürümü 121 kancaları) yapılmadı (isabet sonrası ilkellerde kritik koşulu okunmuyor)"
+     }
+    ],
+    "riskler": "Heavy özelliği nedeniyle STR skoru 13 altındaki karakterler saldırı zarlarında dezavantaj alır; kalkanla birlikte kullanılamaz.",
+    "kimlerKullanamaz": "Uyum yapmayan karakter büyülü özelliklerini açamaz; Martial silah yetkinliği olmayan saldırı zarına yetkinlik bonusunu ekleyemez."
+   },
+   "paket": {
+    "s110": {
+     "ilkeller": [
+      {
+       "tur": "ekHasar",
+       "zar": "2d10",
+       "hasarTuru": "acid",
+       "saldiri": "silah",
+       "kosul": [
+        "hedefBoyut:H"
+       ]
+      }
+     ]
+    }
+   }
   }
  ]
 }

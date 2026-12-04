@@ -516,7 +516,13 @@
   "wand-of-magic-detection": "3 yük. Tutarken 1 yük harcayıp Detect Magic yaparsın. Her şafakta 1d3 yük geri gelir.",
   "wand-of-magic-missiles": "7 yükü vardır; her yük bir Magic Missile büyüsü yapar (1. seviye, yük başına +1 seviye için 1 yük daha). Her gün şafakta yükler kısmen yenilenir. Etkisi bu sürümde nesne olarak yalnız taşınır.",
   "wand-of-secrets": "3 yük. Magic eylemi ve 1 yükle 60 ft içinde gizli kapı ya da tuzak varsa değnek titreyip en yakınını gösterir. Şafakta 1d3 yük döner.",
-  "waterskin": "Su matarası. 4 pint'e kadar su taşır. Yeterince su içmezsen susuzluk riski olur."
+  "waterskin": "Su matarası. 4 pint'e kadar su taşır. Yeterince su içmezsen susuzluk riski olur.",
+  "twins-of-night-and-day-day": "Gece ve Gündüz İkizleri'nin gündüz yarısı, fildişi kabzalı pala. +1 büyülü silahtır; isabette ek 1d4 ateş hasarı verir. İkiziyle aynı turda aynı hedefi vurunca hedefin tepkisini keser.",
+  "twins-of-night-and-day-night": "Gece ve Gündüz İkizleri'nin gece yarısı, yan elde taşınan siyah kabzalı kısa kılıç. +1 büyülü silahtır; isabette ek 1d4 soğuk hasarı verir. İkiziyle aynı turda aynı hedefi vurunca hedefin tepkisini keser.",
+  "under-flame": "Kara ateşle dövülmüş burgulu uzun kılıç. +3 büyülü silahtır; hasarı nekrotiktir, canı yarıya inmiş hedefe ek 2d10 nekrotik hasar verir, yarasını kapanmaz kılar ve turda bir kez sahibine can çalar.",
+  "sacred-yataghan": "Yaprak biçimli kutsal yatağan. +3 büyülü silahtır, Finesse özelliklidir; hasarı ışıltıdır, Fiend ve Undead'e ek 2d10 ışıltı verir, 30 ft parlak ışık saçar, kritikte kör eder, günde bir 30 ft ışık patlaması salar.",
+  "bukrek-fang": "Gonca-i Bükrek'in dişinden oyulmuş hançer. +2 büyülü silahtır; isabette ek 1d6 asit verir, tutulmuşken ya da yutulmuşken avantajla vurur, seni tutana ek 2d6 asit verir, 30 ft Tremorsense kazandırır.",
+  "bukrek-blade": "Gonca-i Bükrek'in dişinden biçilmiş büyük kılıç. +3 büyülü silahtır; Huge ve daha büyük hedefe ek 2d10 asit hasarı verir, kritik vuruşta hedefin AC'sini bir tur 2 düşürür."
  },
  "tur": {
   "dragonborn/draconic-ancestry": "Bir ejderha atası seçersin. Bu seçim Breath Weapon'ının hasar türünü, Damage Resistance'ın hangi hasara karşı olduğunu ve görünüşünü belirler.",

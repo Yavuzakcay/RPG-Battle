@@ -24,7 +24,7 @@ import type { CharacterSheet } from '../rules/stats';
 import { GM, P1, mk } from './fixtures';
 
 const K = (registry as unknown as { kagitlar: Record<string, { sheet: CharacterSheet }> }).kagitlar;
-const ITEMS = (katalog as unknown as { esyalar: Array<{ id: string; name: string; paket?: { s113?: { ilkeller?: Array<Record<string, unknown>>; ozellikler?: Array<{ id: string; ilkeller: Array<Record<string, unknown>> }> } } }> }).esyalar;
+const ITEMS = (katalog as unknown as { esyalar: Array<{ id: string; name: string; paket?: { ilkeller?: Array<Record<string, unknown>>; s113?: { ilkeller?: Array<Record<string, unknown>>; ozellikler?: Array<{ id: string; ilkeller: Array<Record<string, unknown>> }> } } }> }).esyalar;
 /** Eşya adı → bu eşyayı taşıyan boss kâğıdı (veriden). */
 const sheetWith = (itemId: string): CharacterSheet => {
   const name = ITEMS.find((i) => i.id === itemId)!.name;
@@ -75,11 +75,12 @@ describe('BOSS-ESYA-KANCA: veri ve sürüm kapısı', () => {
     for (const it of ITEMS.filter((x) => x.paket?.s113)) {
       const s = it.paket!.s113!;
       const all = [...(s.ilkeller ?? []), ...(s.ozellikler ?? []).flatMap((x) => x.ilkeller)];
-      const own = new Set(all.filter((p) => p.tur === 'kaynak').map((p) => p.id as string));
+      // KESIM-VE-EKLEME C: uzun dinlenmeli yük taban katmanda (`paket.ilkeller`; eşya yükü karakter durumunda) olabilir.
+      const own = new Set([...all, ...(it.paket!.ilkeller ?? [])].filter((p) => p.tur === 'kaynak').map((p) => p.id as string));
       if (s.ilkeller?.length) expect(ilkelErrors(s.ilkeller, it.id, { kaynaklar: own, sinifKaynaklari: new Set(), yaratiklar: new Set() }), it.id).toEqual([]);
       for (const f of s.ozellikler ?? []) expect(ilkelErrors(f.ilkeller, `${it.id}/${f.id}`, { kaynaklar: own, sinifKaynaklari: new Set(), yaratiklar: new Set() }), f.id).toEqual([]);
     }
-    expect(ITEMS.filter((x) => x.paket?.s113).map((x) => x.id).sort()).toEqual([PEND, MONO, HARN, ROBE].sort());
+    expect(ITEMS.filter((x) => x.paket?.s113).map((x) => x.id).sort()).toEqual([PEND, MONO, HARN, ROBE, 'sacred-yataghan'].sort());
   });
   it('112: s113 kancaları ve Hükümdar Vuruşu turda bir sınırı yüklenmez; 113: yüklenir', () => {
     const m112 = bossOf(sheetWith(PEND), 'M', 112);
