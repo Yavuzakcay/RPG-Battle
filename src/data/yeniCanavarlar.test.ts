@@ -163,6 +163,25 @@ describe('KESIM-VE-EKLEME: yeni yaratık kayıtları', () => {
     expect(Object.fromEntries(gonca.facts)['Hız']).toContain('kazma 40 ft');
   });
 
+  it('ANLATI-VE-MEKANIK 6: her yeni yaratık ve füzyonun TR/EN anlatısı; Dungeondex kartında açıklama; Ayı Köpek beyaz', async () => {
+    const F = (await import('../../data/canavarlar-fuzyon.json')).default as unknown as { canavarlar: Monster[]; anlati: Record<string, { tr: string; en: string }> };
+    const A = (yeniJson as unknown as { anlati: Record<string, { tr: string; en: string }> }).anlati;
+    const cumle = (t: string) => t.split(/(?<=[.!?])\s+/).filter(Boolean).length;
+    for (const m of Y.canavarlar) {
+      const a = A[m.id]!;
+      expect(a?.tr && a.en, m.id).toBeTruthy();
+      expect(cumle(a.tr), m.id).toBeGreaterThanOrEqual(2);
+      expect(cumle(a.tr), m.id).toBeLessThanOrEqual(4);
+      expect(dex.find((x) => x.id === m.id)!.desc?.tr, m.id).toBe(a.tr);
+    }
+    for (const m of F.canavarlar) {
+      expect(F.anlati[m.id]?.tr && F.anlati[m.id]?.en, m.id).toBeTruthy();
+      expect(cumle(F.anlati[m.id]!.tr), m.id).toBe(1);
+      expect(dex.find((x) => x.id === m.id)!.desc?.en, m.id).toBe(F.anlati[m.id]!.en);
+    }
+    expect(F.anlati.bearhound!.tr).toContain('beyaz');
+  });
+
   it('Kara Malek (yedi renk) ve Kaşgarlı Mamut (iki görünüm) yalnız görsel, bağlanmamış', () => {
     const km = Object.entries(G.karaMalek!);
     expect(km.map(([id]) => id).sort()).toEqual(['kara-malek', 'kara-malek-ak', 'kara-malek-kara', 'kara-malek-kizil', 'kara-malek-mor', 'kara-malek-sari', 'kara-malek-yesil']);

@@ -4400,6 +4400,148 @@
  "giris": {
   "gonca-i-bukrek": "boss-giris/gonca-i-bukrek.webp"
  },
+ "anlati": {
+  "scarecrow": {
+   "tr": "Tarla kenarında kollarını açmış bekleyen bir korkuluk. Kimse ona bakmadığında başı döner; yolcu yaklaşınca saman göğsünün altında bir şey kıpırdar.",
+   "en": "A scarecrow waiting at the edge of a field with its arms spread wide. When no one is looking its head turns, and when a traveler comes close, something stirs beneath its straw chest."
+  },
+  "orc-hornblower": {
+   "tr": "Ork kampının borusunu taşıyan savaşçı. Borusu öttükçe çadırlardan yeni ork sürüleri çıkar; onu susturmayan kampı hiç boşaltamaz.",
+   "en": "The warrior who carries the orc camp's horn. Each time the horn sounds, fresh bands of orcs pour from the tents; whoever fails to silence it never empties the camp."
+  },
+  "snatcher": {
+   "tr": "Yol kesip insan kaçıran haydut. Kurbanını bir çuval gibi omzuna atar ve kimse arkasından yetişemeden ormana karışır.",
+   "en": "A highwayman who ambushes roads and carries people away. It throws its victim over a shoulder like a sack and vanishes into the woods before anyone can catch up."
+  },
+  "yeti": {
+   "tr": "Buzulların beyaz postlu dev avcısı. Bakışı kanı dondurur; donup kalanı sakin sakin sırtına alıp mağarasına götürür.",
+   "en": "A huge white-furred hunter of the glaciers. Its gaze freezes the blood, and it calmly carries whoever stands frozen back to its cave."
+  },
+  "quill-pard": {
+   "tr": "Sırtı ok gibi dikenlerle kaplı bir dağ parsı. Sürüyle avlanır; dikenlerini savurduğunda kaya yamacı ok yağmuruna döner.",
+   "en": "A mountain pard whose back bristles with arrow-like quills. It hunts in packs, and when it flings its quills the rocky slope becomes a rain of arrows."
+  },
+  "lake-horse": {
+   "tr": "Göl kıyısında duran uysal, eyersiz bir at. Sırtına binen bir daha inemez; at hiç acele etmeden suya yürür ve gölün dibine iner.",
+   "en": "A gentle, saddleless horse standing on the lakeshore. Whoever climbs onto its back can never get down again; the horse walks unhurried into the water and down to the bottom of the lake."
+  },
+  "bone-serpent": {
+   "tr": "Mezar dehlizlerinde kıvrılan, kemikten örülmüş bir yılan. Duvardaki kemik yığınlarından ayırt edilmez; ancak ısırdığında fark edilir.",
+   "en": "A serpent woven of bones, coiling through the burial tunnels. It cannot be told apart from the bone heaps along the walls until it bites."
+  },
+  "bukrek-yavrusu": {
+   "tr": "Çölün altındaki dev solucanın yavrusu; başı henüz açmamıştır. Kumun altında titreşimi dinler ve üstünde duranı aşağıdan kavrar.",
+   "en": "A hatchling of the giant worm beneath the desert; its head has not yet opened. It listens for tremors under the sand and seizes whoever stands above from below."
+  },
+  "ice-lurker": {
+   "tr": "Donmuş göllerin altında bekleyen yaratık. Buzun üstünde yürüyenin gölgesini izler; buz çatladığında kurbanı karanlık suya çeker.",
+   "en": "A creature waiting beneath frozen lakes. It follows the shadows of those who walk on the ice, and when the ice cracks it drags its prey into the dark water."
+  },
+  "ash-reptile": {
+   "tr": "Lav kenarlarında sürüyle dolaşan kül rengi sürüngen. Ağzında kor taşır; tehdit edildiğinde kızgın kül püskürtür.",
+   "en": "An ash-grey reptile that roams the lava's edge in packs. It carries embers in its mouth and spits scorching ash when threatened."
+  },
+  "nazire": {
+   "tr": "Karşısındakini taklit eden yaratık. Yüzünü, sesini, hatta dövüş biçimini kopyalar; savaşın sonunda hangisinin asıl olduğunu kestirmek güçleşir.",
+   "en": "A creature that imitates whoever stands before it. It copies the face, the voice, even the fighting style; by the end of a fight it is hard to tell which one is real."
+  },
+  "mora-company": {
+   "tr": "Mora'nın şehirlerdeki askerleri: mor kuşaklı, yüzleri kapalı miğferli bir bölük. Tek bir beden gibi yürürler ve kalkanlarını aynı anda kaldırırlar.",
+   "en": "Mora's soldiers in the cities: a company with violet sashes and closed-faced helmets. They march as a single body and raise their shields at the same moment."
+  },
+  "moss-giant": {
+   "tr": "Bataklıkta yarı gömülü uyuyan, sırtını yosun kaplamış bir dev. Uyandığında çamurdan bir tepe ayağa kalkmış gibi görünür.",
+   "en": "A giant half-buried and asleep in the swamp, its back overgrown with moss. When it wakes, it looks as if a hill of mud has risen to its feet."
+  },
+  "yar-i-kadim": {
+   "tr": "Herkesin tanıdığını sandığı yolcu. Kamp ateşine oturur, eski bir dost gibi konuşur; ne zaman tanıştığınızı kimse hatırlamaz.",
+   "en": "A traveler everyone believes they already know. It sits by the campfire and talks like an old friend, yet no one remembers when you first met."
+  },
+  "han-i-yagma": {
+   "tr": "Yol kenarında sıcak ışıklı, davetkâr bir han. İçine gireni bırakmaz: kapılar kilitlenir, duvarlar daralır ve han kendi misafirini yer.",
+   "en": "A warm-lit, inviting inn by the roadside. It does not let its guests leave: the doors lock, the walls close in, and the inn devours those who stay."
+  },
+  "drowned-crew": {
+   "tr": "Batan bir geminin tayfası. Fenerleri hâlâ yanar; kıyıya sisle birlikte çıkarlar ve kancalarıyla yeni tayfa toplarlar.",
+   "en": "The crew of a sunken ship. Their lanterns still burn; they come ashore with the fog and gather new hands with their hooks."
+  },
+  "bone-keeper": {
+   "tr": "Ormanın kemik açıklığını bekleyen dev iskelet. Açıklıkta kemikleri dağınık yatanlar onun nöbetinden geçemeyenlerdir.",
+   "en": "A giant skeleton guarding the forest's clearing of bones. The scattered bones in the clearing belong to those who could not get past its watch."
+  },
+  "statue-golem": {
+   "tr": "Çöl harabelerinde zincirlere vurulmuş dev bir heykel. Zincirlerini savurarak çevresini temizler; zincirleri koptuğunda daha da hızlanır.",
+   "en": "A colossal statue bound in chains among the desert ruins. It sweeps its surroundings with its chains, and once they break it only moves faster."
+  },
+  "mire-catfish": {
+   "tr": "Bataklığın dibinde çamura gömülü yatan dev yayın. Sırtında saz biter, küçük bir ada sanılır. Çarptığında bütün su titrer.",
+   "en": "A giant catfish lying buried in mud at the bottom of the swamp. Reeds grow on its back and it is mistaken for a small island. When it strikes, all the water trembles."
+  },
+  "cursed-gladiator": {
+   "tr": "Dağ eteklerindeki arenada dövüşen, Mora'nın cezalandırdığı bir gladyatör; arena gizli bir zindanın üstüne kuruludur. Seyirci gitmiş olsa da dövüş bitmez. Üstünde Mora'nın işareti taşınır: mor bir ışık, yazılı bir bez ve pirinç bir sarkaç.",
+   "en": "A gladiator punished by Mora, fighting in the arena on the mountain foothills, built over a hidden dungeon. The crowd is long gone, yet the fight never ends. It bears Mora's mark: a violet light, a written cloth and a brass pendulum."
+  },
+  "cursed-king": {
+   "tr": "Eskiden Mora'nın düşmanı olan bir soylu ya da kral. Şimdi çölün altındaki kütüphanede tahtına bağlı bekler ve feryadıyla davetsiz okuyucuları kovar. Üstünde Mora'nın işareti taşınır: mor bir ışık, yazılı bir bez ve pirinç bir sarkaç.",
+   "en": "A noble or king who was once Mora's enemy. Now it waits bound to its throne in the library beneath the desert, driving off uninvited readers with its wail. It bears Mora's mark: a violet light, a written cloth and a brass pendulum."
+  },
+  "zulmet": {
+   "tr": "Işığı söndüren karanlık. Yaklaştıkça meşaleler kısılır, büyülü ışıklar titrer; tam karanlıkta onu hiçbir göz bulamaz.",
+   "en": "A darkness that snuffs out light. As it draws near, torches dim and magical lights flicker; in total darkness no eye can find it."
+  },
+  "hullworm": {
+   "tr": "Batık gemilerin omurgasında yaşayan dev kurt. Taşıdığı kiriş en son yediği gemiden kalmadır ve onu silah gibi savurur.",
+   "en": "A giant worm living in the keels of sunken ships. The beam it carries is left over from the last ship it ate, and it swings it like a weapon."
+  },
+  "cursed-oathbreaker": {
+   "tr": "Yeminini bozmuş bir paladin; Mora'nın cezasıyla atıyla tek beden olmuştur. Yolların üstünde dörtnala gelir ve durmaz. Üstünde Mora'nın işareti taşınır: mor bir ışık, yazılı bir bez ve pirinç bir sarkaç.",
+   "en": "A paladin who broke its oath; by Mora's punishment it has become one body with its horse. It comes galloping down the roads and does not stop. It bears Mora's mark: a violet light, a written cloth and a brass pendulum."
+  },
+  "taht-i-yagma": {
+   "tr": "Taht salonunun başköşesindeki boş taht. Salona gireni bırakmaz; oturanı da oturmayanı da kendine çeker.",
+   "en": "The empty throne at the head of the throne room. It does not let anyone who enters the hall leave; it draws in those who sit and those who do not alike."
+  },
+  "leech-mother": {
+   "tr": "Bataklığın sülüklerinin anası. Yavrularını sırtındaki kesede taşır, kavradığı avın kanını emerken onları da salar.",
+   "en": "The mother of the swamp's leeches. It carries its brood in a pouch on its back and lets them loose while it drains the blood of whatever it grips."
+  },
+  "cursed-executioner": {
+   "tr": "İdam festivalinde infazı yapan cellat. Kendi başı yoktur; başı idam meydanında bir yerde saklıdır ve o durdukça Cellat ölmez. Üstünde Mora'nın işareti taşınır: mor bir ışık, yazılı bir bez ve pirinç bir sarkaç.",
+   "en": "The executioner who carries out the sentence at the execution festival. It has no head of its own; its head is hidden somewhere in the execution square, and while it remains the Executioner cannot die. It bears Mora's mark: a violet light, a written cloth and a brass pendulum."
+  },
+  "efsunbaga": {
+   "tr": "Büyüyü yiyen dev kurbağa. Havada bir büyü örüldüğünde dili fırlar; yuttuğu büyüyle daha da şişer.",
+   "en": "A giant toad that eats magic. When a spell is woven in the air its tongue lashes out, and it swells larger with every spell it swallows."
+  },
+  "horned-huntsman": {
+   "tr": "Sonbaharda ormandan boru sesi gelir; Boynuzlu Avcı ava çıkmıştır. Avı hayvan değildir. Azılı kurtlar onun sürüsüdür.",
+   "en": "In autumn a horn sounds from the forest: the Horned Huntsman is on the hunt. Its prey is not an animal. The tuskwolves are its pack."
+  },
+  "cursed-judge": {
+   "tr": "Hükmü veren Kadı. Fermanı okunduğunda suçlu Zindancı'ya, oradan Cellat'a gider. Üstünde Mora'nın işareti taşınır: mor bir ışık, yazılı bir bez ve pirinç bir sarkaç.",
+   "en": "The Judge who passes the sentence. Once its decree is read, the guilty go to the Jailer, and from there to the Executioner. It bears Mora's mark: a violet light, a written cloth and a brass pendulum."
+  },
+  "maelstrom-maw": {
+   "tr": "Denizciler onu girdap sanır. Dişlerine takılı çapalar ona yakalanan gemilerindir; yaklaşanı akıntısıyla ağzına çeker.",
+   "en": "Sailors mistake it for a whirlpool. The anchors caught in its teeth belong to the ships it has seized, and it pulls those who come near into its mouth with its current."
+  },
+  "walking-grove": {
+   "tr": "Yerini değiştiren koru. Haritacılar aynı koruyu iki ayrı yerde çizer; içinden geçen yolcu kökler arasında yolunu kaybeder.",
+   "en": "A grove that changes its place. Mapmakers draw the same grove in two different spots, and travelers who pass through lose their way among the roots."
+  },
+  "cursed-jailer": {
+   "tr": "Büyük suçluları kafeslerde taşıyan Zindancı. Mahkûmlarını şehirde teşhir yürüyüşüne çıkarır, zinciriyle kaçanı geri çeker. Üstünde Mora'nın işareti taşınır: mor bir ışık, yazılı bir bez ve pirinç bir sarkaç.",
+   "en": "The Jailer who hauls great criminals in cages. It parades its prisoners through the city and drags back any who flee with its chain. It bears Mora's mark: a violet light, a written cloth and a brass pendulum."
+  },
+  "koro-yi-nisyan": {
+   "tr": "Bir kasabanın altında yaşar; dokuz halktan birer yüz taşır ve durmadan tek bir nota söyler. Şarkıyı duyan ona dokunamaz, aldıklarını da hatırlamaz; geriye fazladan bir tabak, sahibi bilinmeyen bir oda kalır. Kulağı duymayan etkilenmez.",
+   "en": "It lives beneath a town, bearing one face from each of nine peoples and singing a single unending note. Those who hear the song cannot touch it, nor remember what it took; all that remains is an extra plate, a room whose owner no one knows. Those who cannot hear are not affected."
+  },
+  "gonca-i-bukrek": {
+   "tr": "Çölün altındaki dev solucan. Halk adını anmaktan çekinir; kum dalga gibi kabardığında çöl köyleri ışıklarını söndürür. Başı açtığında bir çiçek gibi açılır.",
+   "en": "The giant worm beneath the desert. People are wary of speaking its name; when the sand swells like a wave, the desert villages put out their lights. When its head opens, it blooms like a flower."
+  }
+ },
  "taban": {
   "scarecrow": {
    "cr": 1,

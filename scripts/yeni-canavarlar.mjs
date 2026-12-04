@@ -8,6 +8,7 @@
 // Görseller: data/yeni-canavar-gorsel.json (scripts/yeni-canavar-gorsel.mjs keser).
 import fs from 'node:fs';
 import { egri } from './lib/boss-egri.mjs';
+import { ANLATI } from './lib/yeni-anlati.mjs';
 import { EN_TUR, P, aciklamaYaz, avg, belgeBolumu, damageText, efsaneviYaz, featKey, mod, profOf, slug, spaced, TR_TUR, zarYaz } from './lib/katalog-cikti.mjs';
 import { IMZA } from './lib/yeni-imza.mjs';
 
@@ -358,6 +359,8 @@ const out = {
   ozellikler: Object.fromEntries(DEFS.map((d) => [d.y.id, d.features.map((f) => ({ anahtar: featKey(d.y.id, f), ad: f[1], tur: f[0] }))])),
   gorunumler,
   giris,
+  // ANLATI-VE-MEKANIK 6: anlatı metni (Dungeondex kartının açıklaması; tek kaynak scripts/lib/yeni-anlati.mjs).
+  anlati: Object.fromEntries(DEFS.map((d) => [d.y.id, ANLATI[d.y.id]])),
   taban: Object.fromEntries(DEFS.map((d) => [d.y.id, { cr: d.y.cr, rol: d.y.rol, ...d.T, turGercek: d.turHasar, ...(d.lr ? { lr: d.lr } : {}) }])),
 };
 fs.writeFileSync(P('data/canavarlar-yeni.json'), `${JSON.stringify(out, null, 1)}\n`);
