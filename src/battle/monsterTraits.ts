@@ -7,6 +7,7 @@
  *   dezavantajı), Illumination (ışık), Flyby (uçarken fırsat saldırısı almaz), Fire Aura (dokunana/başlayana 1d10
  *   Fire), Stench (5 ft'te tur başlayan CON save ya da Poisoned), Spider Climb, Ice Walk (buz/kar) / Web Walker (ağ).
  */
+import { notesOf, ozelKapali } from './ozelCanavar';
 import { ws92On } from './ws92Surum';
 import ws92Data from '../../data/ws92.json';
 import { getMonster, monsterSpells, spells, type Monster } from '../data';
@@ -27,7 +28,8 @@ export function monsterTraitParts(state: BattleState, c: Combatant, m0?: Monster
   try { m = m0 ?? getMonster(c.monsterId); } catch { return out; }
   // Görev D1: veri savaşın kural sürümünde (85 ve altı: eksik durum bağışıklığı notları SRD düzeltmesi öncesi gibi yok).
   m = monsterAt(m, state.kuralSurumu ?? 1);
-  const u = (m.unsupported ?? []) as string[];
+  // Görev BOSS-ATOLYESI (B, 122+): kayıtlı canavarda kaydın kendi notları (hız, durum bağışıklığı, açık bırakılan özellikler).
+  const u = notesOf(c, m);
   const fx: Partial<ActiveEffect> = {};
   for (const s of u) {
     // Görev WS91 (91+; SRD s. 305 Archmage "Charmed (with Mind Blank)"): koşullu bağışıklık, koşulun büyüsü stat bloğunda
@@ -97,6 +99,8 @@ type MonsterSpellRec = {
  * büyüler (6.+ seviye; görev 3+6) ve savaş dışı büyüler listeye girmez; "included in AC" (Mage Armor) zaten AC'de.
  */
 export function monsterSpellParts(c: Combatant): Partial<Combatant> | null {
+  // Görev BOSS-ATOLYESI (B, 122+): kayıtlı canavarda şablonun büyüleri kapatılabilir (`buyu`).
+  if (ozelKapali(c, 'buyu')) return null;
   const rec = c.monsterId ? (monsterSpells[c.monsterId] as MonsterSpellRec | undefined) : undefined;
   if (!rec) return null;
   const known = (r: SpellRef) => { const sp = spells.find((x) => x.name === r.name); return sp && !sp.mechanics.offCombat && r.note !== 'included in AC' ? sp : undefined; };

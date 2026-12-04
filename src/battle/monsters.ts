@@ -1,4 +1,5 @@
 /** Canavar saldırıları: şablondan gelen saldırılar, nefes (save), Recharge ve Multiattack. */
+import { ozelOf } from './ozelCanavar';
 import { reactedTarget } from './bossEsya113';
 import { dominantType } from './sakatlik';
 import { gucOf } from './katalog109Data';
@@ -340,7 +341,8 @@ export interface MultiSpec {
 export function multiSpecOf(state: BattleState, actor: Combatant): MultiSpec | null {
   // Görev WS91: biçimdeyken (Polymorph) biçimin planı.
   const id = formMonsterId(actor);
-  if (!id || !globalRule(state, 'srdK19')) return null;
+  // Görev BOSS-ATOLYESI (B, 122+): kayıtlı canavarın Multiattack'ı saldırıların tekrar sayısıyla (şablonun planı değil).
+  if (!id || !globalRule(state, 'srdK19') || ozelOf(actor)) return null;
   // Görev D1: plan savaşın kural sürümünde (85 ve altı: Clay Golem hep 3).
   const rec = (multiData as Record<string, unknown>)[id] as MultiSpec | undefined;
   const at = rec ? srdKayit('data/multiattack.json', id, rec, state.kuralSurumu ?? 1) : null;
@@ -350,7 +352,7 @@ export function multiSpecOf(state: BattleState, actor: Combatant): MultiSpec | n
 /** Görev WS87 (87+): Multiattack seçenekleri (`srdK19`'dan bağımsız: plansız düğme SRD sayısını yapar). */
 export function multiOptionsAt(state: BattleState, actor: Combatant): Array<Record<string, number>> | null {
   const id = formMonsterId(actor);
-  if (!id || !ws87On(state)) return null;
+  if (!id || !ws87On(state) || ozelOf(actor)) return null;
   return ((multiData as Record<string, unknown>)[id] as MultiSpec | undefined)?.secenekler ?? null;
 }
 /** Görev D1: koşullu yetenek (Hasten) bu tur kullanıldı mı (`trait_turn` `mab:<ability>`). */

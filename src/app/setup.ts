@@ -5,7 +5,7 @@
 import { allyOnlyMonster } from '../battle/katalog109Data';
 import { characterHouseRules } from './features';
 import type { CarryRule } from '../rules/carry';
-import { CUSTOM_ATTACK_MAX, CUSTOM_NAME_MAX, MAX_PARTY } from './limits';
+import { CUSTOM_ATTACK_MAX, CUSTOM_HP_MAX, CUSTOM_IMAGE_MAX, CUSTOM_NAME_MAX, MAX_PARTY } from './limits';
 import { CR_STEPS, estimateCr, type CrEstimate } from '../rules/crEstimate';
 import { withStatus } from './partyStatus';
 import { sheetFoeCombatant } from './sheetFoe';
@@ -42,8 +42,8 @@ export interface CustomMonsterInput {
   image?: string;
 }
 
-/** Kuyruk 18 H10: yerel görselin en büyük boyutu (data URL karakteri). */
-export const CUSTOM_IMAGE_MAX = 200_000;
+/** Kuyruk 18 H10: yerel görselin en büyük boyutu (data URL karakteri; Görev BOSS-ATOLYESI: 200.000 → 400.000, `limits.ts`). */
+export { CUSTOM_IMAGE_MAX };
 
 /** Özel canavarın sorunları; boşsa geçerli. */
 export function customMonsterProblems(m: CustomMonsterInput): string[] {
@@ -52,7 +52,7 @@ export function customMonsterProblems(m: CustomMonsterInput): string[] {
   if (m.name.length > CUSTOM_NAME_MAX) out.push(`Ad en fazla ${CUSTOM_NAME_MAX} karakter olabilir.`);
   if (m.image !== undefined && (!m.image.startsWith('data:image/') || m.image.length > CUSTOM_IMAGE_MAX)) out.push('Görsel geçersiz ya da çok büyük.');
   if (!Number.isInteger(m.ac) || m.ac < 1 || m.ac > 30) out.push('AC 1–30 olmalı.');
-  if (!Number.isInteger(m.hp) || m.hp < 1 || m.hp > 999) out.push('HP 1–999 olmalı.');
+  if (!Number.isInteger(m.hp) || m.hp < 1 || m.hp > CUSTOM_HP_MAX) out.push(`HP 1–${CUSTOM_HP_MAX} olmalı.`);
   if (!Number.isInteger(m.speed) || m.speed < 0 || m.speed > 120 || m.speed % 5 !== 0) out.push('Hız 0–120 ft, 5\'in katı olmalı.');
   if (!Number.isInteger(m.attackBonus) || m.attackBonus < -5 || m.attackBonus > 20) out.push('Saldırı bonusu −5..+20 olmalı.');
   if (m.attackName.length > CUSTOM_ATTACK_MAX) out.push(`Saldırı en fazla ${CUSTOM_ATTACK_MAX} karakter olabilir.`);

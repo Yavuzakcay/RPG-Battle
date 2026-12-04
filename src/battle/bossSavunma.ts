@@ -16,7 +16,6 @@
 import data from '../../data/boss-savunma.json';
 import { spells } from '../data';
 import { bossAtolyeOn } from './bossAtolyeSurum';
-import { activeBuffs } from './divine';
 import { isMagicStriker } from './magicStrike';
 import type { AttackOption, BattleEvent, BattleState, Combatant, CombatantAttack, Command, ExtraDamage, Side, SpellZone } from './types';
 import { adjustDamage, type DamageProfile } from '../rules/damage';
@@ -40,7 +39,8 @@ export function magicalOption(state: BattleState, actor: Combatant, option: Atta
   }
   // Silahı güçlendiren güçlendirme (Magic Weapon, Sacred Weapon…): silah saldırısına uygulanıyorsa (`withBuffs` ile aynı süzgeç).
   if (option.beast || wid === 'unarmed-strike') return false;
-  return activeBuffs(state, actor).some((b) => (!b.meleeOnly || !option.ranged) && (!b.enchantBy || wid === b.enchantBy)
+  // `divine.ts` `activeBuffs` ile aynı (içe aktarılmaz: features → bossSavunma → divine döngüsü, modül başlatma sırası).
+  return (actor.buffs ?? []).filter((b) => b.until >= state.round).some((b) => (!b.meleeOnly || !option.ranged) && (!b.enchantBy || wid === b.enchantBy)
     && ((b.attackBonus ?? 0) > 0 || (b.damageBonus ?? 0) > 0 || !!b.radiant || !!b.enchantBy || MAGIC_SOURCES.has(b.source)));
 }
 

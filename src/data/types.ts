@@ -1234,6 +1234,13 @@ export interface Monster {
   /** Görev BOSS-ATOLYESI (A2, 122+): bu seviye ve altında yapılan (karşı taraftan) büyülere bağışık (0 = yalnız cantrip). */
   buyuSeviyeBagisik?: number;
   /**
+   * Görev BOSS-ATOLYESI (B, 122+): Game Master'ın kayıtlı canavarının şablonu (SRD ya da özgün canavar kimliği). Savaşçının
+   * `monsterId`'si bu olur; değerler kaydın kendisinden. Yoksa sıfırdan kurulmuş.
+   */
+  sablon?: string;
+  /** Kapatılan şablon yetenekleri (`trait:<ad>`, `ozellik:<ad>`, `yetenek:<id>`, `pasif`, `efsanevi:<id>`, `tepki:<id>`, `buyu`). */
+  kapali?: string[];
+  /**
    * KATALOG-1 F: özgün katalog canavarı (`data/bosslar-muhur.json`; SRD tablosu `canavar-turleri.json`/`yuzme-hizi.json` dışında):
    * yaratık türü ve yüzme hızı (ft) kendi kaydında; saldırı ekleri `riders` (anahtar saldırı adı, `attack-riders.json` biçimi).
    */

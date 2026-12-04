@@ -22,6 +22,7 @@ import { k73cOn } from './k73cSurum';
 import type { Offset } from '../rules/hex';
 import type { BattleState, Combatant } from './types';
 import { formMonsterId } from './shapeMonsterCore';
+import { ozelOf } from './ozelCanavar';
 
 const W = (dikeyData as unknown as { suAlti: { derinlikFt: number; yuzmeCarpani: number; dakikaTur: number; enAzTur: number; soluyanNotlar: string[] } }).suAlti;
 export const DIVE_MAX_FT = W.derinlikFt;
@@ -56,6 +57,9 @@ export function breathesWater(c: Combatant): boolean {
   // Görev WS91: Wild Shape/Polymorph biçiminde biçimin notu.
   const id = formMonsterId(c);
   if (!id) return false;
+  // Görev BOSS-ATOLYESI (B): kayıtlı canavarda kaydın kendi notları.
+  const o = ozelOf(c);
+  if (o) return o.notlar.some((u) => W.soluyanNotlar.some((n) => u.includes(n)));
   let b = breathers.get(id);
   if (b === undefined) {
     let notes: string[] = [];
@@ -75,6 +79,8 @@ export function waterOnlyBreather(c: Combatant): boolean {
   if (c.effects?.some((e) => e.id.includes('water-breathing'))) return false;
   const id = formMonsterId(c);
   if (!id) return false;
+  const o = ozelOf(c);
+  if (o) return o.notlar.includes('Trait: Water Breathing');
   let b = waterOnly.get(id);
   if (b === undefined) {
     let notes: string[] = [];

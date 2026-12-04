@@ -1,0 +1,38 @@
+/* Görev BOSS-ATOLYESI (B): Boss atölyesi (tembel parça). */
+.boss-atolye { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+.boss-atolye .at-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.boss-atolye .at-top h3 { margin: 0; }
+.boss-atolye .at-msg { padding: 6px 8px; border-radius: 8px; background: var(--panel); }
+.boss-atolye .at-msg ul { margin: 4px 0 0; padding-left: 18px; font-size: 0.9em; }
+.boss-atolye .at-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.boss-atolye .at-import { position: relative; cursor: pointer; display: inline-flex; align-items: center; }
+.boss-atolye .at-import input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+.boss-atolye .at-row { flex-wrap: wrap; }
+.boss-atolye .at-row img { border-radius: 50%; vertical-align: middle; margin-right: 6px; object-fit: cover; }
+.boss-atolye .at-row-btns { display: flex; flex-wrap: wrap; gap: 4px; }
+.boss-atolye .at-head { display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; margin: 0; }
+.boss-atolye .at-cr { flex-basis: 100%; }
+.boss-atolye .at-sec { border: 1px solid var(--line); border-radius: 10px; padding: 4px 8px; }
+.boss-atolye .at-sec > summary { cursor: pointer; font-weight: 600; padding: 4px 0; min-height: 32px; }
+.boss-atolye .at-body { display: flex; flex-direction: column; gap: 8px; padding-bottom: 6px; }
+.boss-atolye .form-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; border: 0; margin: 0; padding: 0; }
+.boss-atolye .form-row legend { font-size: 0.9em; color: var(--mute); }
+.boss-atolye input[type='number'] { width: 70px; }
+.boss-atolye .at-ab input[type='number'] { width: 52px; }
+.boss-atolye .at-atk, .boss-atolye .at-faz { display: flex; flex-wrap: wrap; gap: 6px; align-items: end; padding: 6px; border: 1px dashed var(--line); border-radius: 8px; }
+.boss-atolye .at-faz { flex-direction: column; align-items: stretch; }
+.boss-atolye .at-atk input:not([type]) { width: 120px; }
+.boss-atolye .at-kept { flex-basis: 100%; }
+.boss-atolye .at-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 4px 12px; }
+.boss-atolye .at-grid label { display: grid; grid-template-columns: minmax(0, 1fr) 120px; gap: 6px; align-items: center; }
+.boss-atolye .at-grid select { width: 100%; min-width: 0; }
+.boss-atolye .at-chips { display: flex; flex-wrap: wrap; gap: 4px 10px; border: 0; padding: 0; margin: 0; }
+.boss-atolye .at-abl { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 2px 10px; }
+.boss-atolye .at-img { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.boss-atolye .at-img img { border-radius: 8px; object-fit: cover; }
+.boss-atolye .at-template input[type='search'] { width: min(320px, 100%); }
+@media (max-width: 520px) {
+  .boss-atolye { padding: 8px; }
+  .boss-atolye .at-grid { grid-template-columns: 1fr; }
+  .boss-atolye .at-abl { grid-template-columns: 1fr; }
+}

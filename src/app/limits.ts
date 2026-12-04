@@ -8,6 +8,10 @@ export const CUSTOM_ATTACK_MAX = 300;
 
 /** Özel canavarın adında en fazla karakter (Görev U): yeni girişte ve listeye eklerken; eski kayıtlardaki uzun adlar kırpılmaz. */
 export const CUSTOM_NAME_MAX = 50;
+/** Görev BOSS-ATOLYESI (B): özel canavarın can üst sınırı (eskiden 999). */
+export const CUSTOM_HP_MAX = 2500;
+/** Görev BOSS-ATOLYESI (B2): tek görselin en büyük boyutu (data URL karakteri; eskiden 200.000, ≤ 512 px küçültülmüş görsel için). */
+export const CUSTOM_IMAGE_MAX = 400_000;
 
 /**
  * Karakter seviye sınırı (tek sabit): 20, SRD'nin tamamı. Kullanıcı kararı 2026-11-19: Kuyruk 38'in 5. seviye sınırı ve

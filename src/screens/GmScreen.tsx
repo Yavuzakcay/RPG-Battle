@@ -4,7 +4,7 @@
  */
 import { sheetClassLevel } from '../ui/classLabel';
 import { storedCarryRule } from '../ui/carrySetting';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { classes, monsters, type Monster } from '../data';
 import type { DragonWakeMode } from '../battle/types';
 import { isWideMap, maps, pickerVisible, variantLabel } from '../map/maps';
@@ -55,6 +55,14 @@ import { hasHeroic } from '../rules/heroicInspiration';
 
 const BASE = import.meta.env.BASE_URL;
 const className = (id: string) => classes.find((c) => c.id === id)?.name ?? id;
+
+/** Görev BOSS-ATOLYESI (B): Boss atölyesi ve kayıtlı canavarlar (tembel parça). */
+const BossAtolye = lazy(() => import('./BossAtolye'));
+/** Kayıtlı canavarlar motor kaydı olarak (tembel: model ve depolama Game Master parçasına girmez). */
+async function loadStoredMonsters(): Promise<Monster[]> {
+  const [st, md] = await Promise.all([import('../app/bossAtolyeStore'), import('../app/bossAtolye')]);
+  return (await st.canavarlarimYukle()).map((k) => md.kayittanCanavar(k));
+}
 
 const BLANK_MONSTER: CustomMonsterInput = {
   name: '', ac: 12, hp: 15, speed: 30, attackName: 'Saldırı', attackBonus: 3, damage: '1d6+1', damageType: 'slashing', ranged: false,
@@ -130,7 +138,12 @@ export function GmScreen(props: {
   // Görev DUSMAN-KAGIT-1: düşman olarak seçilen kayıtlı karakterler (karakter kimliği → adet).
   const [foeChars, setFoeChars] = useState<Record<string, number>>({});
   const foeCrs = useMemo(() => Object.fromEntries(valid.map((c) => [c.id, foeCr(c.sheet)])), [props.characters]);
+  // Görev BOSS-ATOLYESI (B3): Game Master'ın kayıtlı canavarları (kalıcı; eski "sıfırdan" formu da buraya yazar).
   const [customs, setCustoms] = useState<Monster[]>([]);
+  const [showAtolye, setShowAtolye] = useState(false);
+  const [storeError, setStoreError] = useState<string | null>(null);
+  const reloadCustoms = () => { void loadStoredMonsters().then(setCustoms).catch(() => undefined); };
+  useEffect(reloadCustoms, []);
   const blankMonster = (): CustomMonsterInput => ({ ...BLANK_MONSTER, attackName: t().gm.custom.defaultAttack });
   const [draft, setDraft] = useState<CustomMonsterInput>(blankMonster);
   const [showCustom, setShowCustom] = useState(false);
@@ -267,9 +280,10 @@ export function GmScreen(props: {
   const monsterRow = (m: Monster) => (
           <div className="monster-row" key={m.id}>
             <span><b>{m.name}</b>{winterPick(m.id, variant.id) && <span className="winter" title={G.winter}> ❄</span>}{multiHex && smallMap && m.size === 'G' && <span className="garg-small" title={G.multiHex.gargantuanSmall}> ⚠</span>} <small>CR {m.cr} · HP {m.hp} · AC {m.ac}{monsterEnv(m.id) ? ` · ${monsterEnv(m.id)?.tema}` : ''}</small></span>
-            {customs.includes(m) && (confirmDelete === m.id
+            {customs.some((x) => x.id === m.id) && (confirmDelete === m.id
               ? <span className="confirm">
                   <button className="danger" onClick={() => {
+                    void import('../app/bossAtolyeStore').then((st) => st.canavarSil(m.id)).then(reloadCustoms);
                     setCustoms((c) => c.filter((x) => x.id !== m.id));
                     setCounts((c) => { const n = { ...c }; delete n[m.id]; return n; });
                     setConfirmDelete(null);
@@ -525,7 +539,17 @@ export function GmScreen(props: {
               </div>
             </details>
           )}
-          <button className="ghost" onClick={() => setShowCustom((x) => !x)}>{G.customToggle(showCustom)}</button>
+          <div className="form-row">
+            <button className="ghost" onClick={() => setShowCustom((x) => !x)}>{G.customToggle(showCustom)}</button>
+            <button className="ghost" aria-expanded={showAtolye} onClick={() => setShowAtolye((x) => !x)}>{L.atolyeUi.open}</button>
+          </div>
+          {storeError && <p className="error">{storeError}</p>}
+          {showAtolye && (
+            <Suspense fallback={null}>
+              <BossAtolye onClose={() => setShowAtolye(false)} onChanged={reloadCustoms} picked={counts}
+                onPick={(id) => { reloadCustoms(); setCount(id, Math.max(1, counts[id] ?? 0)); }} />
+            </Suspense>
+          )}
           {showCustom && (
             <div className="custom-monster">
               <div className="form-row">
@@ -575,6 +599,12 @@ export function GmScreen(props: {
                 const m = customMonster(draft, `ozel-${newId()}`);
                 setCustoms((c) => [...c, m]);
                 setCount(m.id, 1);
+                // Görev BOSS-ATOLYESI (B3): bir kez eklenen canavar kayıtlı kalır (Boss atölyesindeki kayıtlı canavarlar).
+                const input = draft;
+                void Promise.all([import('../app/bossAtolyeStore'), import('../app/bossAtolye')])
+                  .then(([st, md]) => st.canavarKaydet(md.formdanKayit(input, m.id))
+                    .then((err) => (err === 'sinir' ? L.atolyeUi.errors.sinir(st.CANAVARLARIM_MAX) : err ? L.atolyeUi.errors[err] : null)))
+                  .then((e) => { setStoreError(e); if (!e) reloadCustoms(); });
                 setDraft(blankMonster());
                 setShowCustom(false);
               }}>{G.custom.add}</button>

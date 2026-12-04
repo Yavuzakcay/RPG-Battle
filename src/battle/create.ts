@@ -92,8 +92,9 @@ type MonsterReaction = ReactionMechanic & { id: string; name: string; status: st
 export function monsterReactionsOf(monsterId: string): MonsterReaction[] {
   return ((monsterReactions.monsters as unknown as Record<string, MonsterReaction[]>)[monsterId] ?? []);
 }
-function monsterReactionFields(monsterId: string): Partial<Combatant> {
-  const list = monsterReactionsOf(monsterId).filter((r) => r.status !== 'none')
+function monsterReactionFields(monsterId: string, kapali: readonly string[] = []): Partial<Combatant> {
+  // Görev BOSS-ATOLYESI (B): kayıtlı canavarda kapatılan şablon tepkileri (`tepki:<id>`) yok.
+  const list = monsterReactionsOf(monsterId).filter((r) => r.status !== 'none' && !kapali.includes(`tepki:${r.id}`))
     .map(({ status: _s, note: _n, ...r }) => r as ReactionSpec);
   if (list.length === 0) return {};
   const uses: Record<string, number> = {};
@@ -644,9 +645,13 @@ export function combatantFromMonster(
   const mods = {} as Scores;
   for (const a of ABILITIES) mods[a as Ability] = abilityModifier(monster.abilities[a]);
   const who = { skills: monster.skills ?? {}, modifiers: mods };
+  // Görev BOSS-ATOLYESI (B, 122+): Game Master'ın kayıtlı canavarı şablonun kimliğiyle savaşır (şablonun yetenek/tepki/efsanevi/
+  // büyü/ek verisi); değerler kaydın kendisinden (kopya: savaş kaydı kayıtlı canavardan bağımsız). 121 ve altı: kendi kimliği.
+  const sablon = v >= BOSS_ATOLYE_VERSION && monster.sablon ? monster.sablon : undefined;
   return {
     id: opts.id,
-    monsterId: monster.id,
+    monsterId: sablon ?? monster.id,
+    ...(sablon ? { ozel: { id: monster.id, kapali: [...(monster.kapali ?? [])], notlar: [...(monster.unsupported ?? [])] } } : {}),
     ...(monster.egitimli ? { egitimli: true as const } : {}),
     // SRD yaratık türü (Divine Smite, Protection from Evil and Good; data/canavar-turleri.json; Görev D1: sürüme göre).
     ...(type ? { creatureType: type } : {}),
@@ -736,7 +741,7 @@ export function combatantFromMonster(
     sneakAttackDice: 0,
     sneakTurn: null,
     // Tepkiler (Görev R1): Parry, Protective Magic… (data/monster-reactions.json).
-    ...monsterReactionFields(monster.id),
+    ...monsterReactionFields(sablon ?? monster.id, sablon ? monster.kapali : undefined),
     size: monster.size ?? 'M',
     proficiency: crProficiency(monster.cr),
   };

@@ -1061,6 +1061,13 @@ export interface Combatant {
   giant?: import('../data').GiantAncestry;
   /** Canavardan geldiyse canavar kimliği (saldırı etkileri `data/condition-effects.json` için). */
   monsterId?: string;
+  /**
+   * Görev BOSS-ATOLYESI (B, 122+): Game Master'ın kayıtlı canavarı. `monsterId` şablonun kimliğidir (şablonun yetenek, tepki,
+   * efsanevi eylem, büyü ve saldırı eki verisi bu kimlikle bulunur); burada kaydın kimliği, kapatılan şablon yetenekleri
+   * (`src/app/bossAtolye.ts` `sablonYetenekleri` anahtarları) ve kaydın kendi notları (hız, durum bağışıklığı, özellikler;
+   * şablonun notlarının yerine). Okuma `src/battle/ozelCanavar.ts`.
+   */
+  ozel?: { id: string; kapali: string[]; notlar: string[] };
   /** Kuyruk 33: kalan efsanevi eylem kullanımı (yoksa tam) ve bu tur kullanılan tekrarlanmaz eylemler. */
   legendaryLeft?: number;
   /**
