@@ -4,7 +4,7 @@
  *   npm run sim:imza -- 100 --alt imza_ciftci [--seviye 7] [--senaryo col,kale,magara,orman]
  */
 import { loadTrExtra } from '../i18n';
-import { classData, loadClassData, loadMonsters } from '../data';
+import { classData, classes, loadClassData, loadMonsters } from '../data';
 import { defaultSubclass } from '../rules/classFeatures';
 import { findSubclass } from '../rules/subclasses';
 await Promise.all([loadMonsters(), loadClassData(), loadTrExtra()]);
@@ -19,7 +19,8 @@ const runs = Number(args.find((a, i) => /^\d+$/.test(a) && !(args[i - 1] ?? '').
 const levels = (opt('--seviye') ?? '7').split(',').map(Number);
 const ids = (opt('--senaryo') ?? 'col,kale,magara,orman').split(',');
 const alt = opt('--alt');
-const sub = classData.subclasses.find((s) => s.id === alt);
+// Görev KANCA-122 B2: imza listesinde yoksa paket alt sınıfı (ör. Fighter `samuray` Yeniçeri); SRD karşılığı yine varsayılan.
+const sub = classData.subclasses.find((s) => s.id === alt) ?? classes.map((c) => findSubclass(c.id, alt ?? '')).find((s) => !!s);
 if (!sub) throw new Error(`imza alt sınıfı yok: ${alt}`);
 const srd = findSubclass(sub.class, defaultSubclass(sub.class)); // Görev AS2: SRD karşılığı dış pakette (varsayılan eşleme)
 if (!srd) throw new Error(`SRD alt sınıfı yok: ${sub.class}`);

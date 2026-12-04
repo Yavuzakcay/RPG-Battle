@@ -1,5 +1,5 @@
 {
- "aciklama": "Görev KANCA-122 B2: Fighter alt sınıfı `samuray` (eski Ronin) → Yeniçeri / Janissary. Alt sınıf kimliği ve eşleşen özellik kimlikleri aynı (kaynak `dovus-ruhu` Gülbank'ın havuzu); özellik listesi bu yamadakiyle değişir. Metinler bu görevin tasarımı (paket metni değil). Uygulama: node scripts/ek-yama.mjs docs/ek-yama/kanca122.yama.json; ardından npm run check:icerik. Yeni alanlar (`ekSaldiri.silah`, `ekSaldiri.avantajTakasi`, `olumdenDon.avantajTur`) yalnız kural sürümü 122+ savaşta çalışır; eski kayıtlar savaşçıdaki paket kopyasıyla eski mekaniği korur.",
+ "aciklama": "Görev KANCA-122 B2: Fighter alt sınıfı `samuray` (eski Ronin) → Yeniçeri / Janissary. Alt sınıf kimliği ve eşleşen özellik kimlikleri aynı (kaynak `dovus-ruhu` Gülbank'ın havuzu); özellik listesi bu yamadakiyle değişir. Metinler bu görevin tasarımı (paket metni değil). Uygulama: node scripts/ek-yama.mjs docs/ek-yama/kanca122.yama.json; ardından npm run check:icerik. Yeni alanlar (`ekSaldiri.silah`, `ekSaldiri.avantajTakasi`, `olumdenDon.avantajTur`) yalnız kural sürümü 122+ savaşta çalışır; eski kayıtlar savaşçıdaki paket kopyasıyla eski mekaniği korur. Denge (KANCA-122 B2, tek ayar turu): Gülbank 3 → 2 kullanım (5. seviye Champion'a göre +7,8 → +6,0; harita/belgeler/DENGE.md).",
  "girdiler": [],
  "altSiniflar": [
   {
@@ -28,12 +28,12 @@
      "id": "savasci-ruhu", "level": 3,
      "name": { "tr": "Gülbank", "en": "Gülbank (War Cry)" },
      "description": {
-      "tr": "Bonus eylemle gülbank çekersin: bu tur bütün saldırıların avantajlıdır; sen ve 10 ft içindeki dostların 5 geçici can kazanır (10. seviyede 10, 15. seviyede 15). Uzun dinlenmede yenilenen 3 kullanım.",
-      "en": "As a bonus action you raise the war cry: all your attacks this turn have advantage; you and allies within 10 ft gain 5 temporary hit points (10 at 10th level, 15 at 15th). 3 uses, regained on a long rest."
+      "tr": "Bonus eylemle gülbank çekersin: bu tur bütün saldırıların avantajlıdır; sen ve 10 ft içindeki dostların 5 geçici can kazanır (10. seviyede 10, 15. seviyede 15). Uzun dinlenmede yenilenen 2 kullanım.",
+      "en": "As a bonus action you raise the war cry: all your attacks this turn have advantage; you and allies within 10 ft gain 5 temporary hit points (10 at 10th level, 15 at 15th). 2 uses, regained on a long rest."
      },
      "status": "calisir",
      "ilkeller": [
-      { "tur": "kaynak", "id": "dovus-ruhu", "sayi": 3, "yenilenme": "uzun" },
+      { "tur": "kaynak", "id": "dovus-ruhu", "sayi": 2, "yenilenme": "uzun" },
       { "tur": "zarEtkisi", "tetik": "bonus", "hedef": "kendi", "avantaj": ["saldiri"], "sure": "tur", "kaynak": { "id": "dovus-ruhu", "maliyet": 1 } },
       { "tur": "gecicCan", "tetik": "bonus", "hedef": "dostlar", "yaricapFt": 10, "miktar": { "3": "5", "10": "10", "15": "15" } }
      ]

@@ -34,8 +34,8 @@ Bonus eylemler değerlendiricide (kuru çalıştırma puanı); Ağla Bir ipucu `
 yaralı dost; `src/battle/imzaAi.ts`). Savunma Sporu tepkisi önerisi: saldıran zaten zehirli ya da Poisoned'a bağışık değilse.
 
 ## Denge
-Hunter ile 100 tohum, S3/S7/S11/S15, ±5 hedef; S11/S15 satırları "parti verisi 9'da bitiyor, sonuç güvenilmez". Sonuç
-`harita/belgeler/DENGE.md` (KANCA-122).
+Hunter ile 100 tohum × 4 senaryo, ±5 hedef: S3 %30,8 / %34,0 (−3,2), S7 %5,0 / %4,0 (+1,0; parti tabanda): aralıkta, ayar yok.
+S11 −0,4, S15 +0,5: parti verisi 9'da bitiyor, sonuç güvenilmez. Tablo `harita/belgeler/DENGE.md` (KANCA-122).
 
 ---
 

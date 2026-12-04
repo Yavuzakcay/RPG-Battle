@@ -21,6 +21,58 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   kesiliyor, şapka kesilmiyor; `badgeFit` verisi değişmedi. Temas sayfası `npx vite-node scripts/jeton-3-alt-sinif-temas.ts` →
   `docs/sabah/jeton-3-alt-sinif/temas.webp`. Testler `src/battle/jeton3AltSinif.test.ts`; `baglamaKq6` Dragonborn jeton sayısı 266 → 268.
 
+## KANCA-122: eşya/aura kancaları, iki imza alt sınıf, Dalgıç, ateşli silahlar ve KESIM silahlarının güçleri (2026-12-04; kural sürümü 122, kayıt sürümü 31 değişmedi)
+
+- **Kapsam** (A `08036665`, C `abd34d6c`, D `0173f17b`, B `f5d0c998`): tek sabit `src/battle/kanca122Surum.ts` (`KANCA122_VERSION`,
+  `kanca122On`); 121 ve altı savaş (eski kayıt, replay) eski davranışta. 121'in Reckless Attack kuralına (DENGE-DUZELT 1) dokunulmadı.
+  Yeni olay türü yok.
+- **A1 eşya kancaları (122+):** kritik bilgisi bütün isabet ilkellerinin koşuluna (A1a); silaha bağlı eşyanın (`data/esya-silah-bagi.json`)
+  isabet ilkelleri yalnız bağlı silahla (A1b; paket özelliğinde `silah` alanı yalnız 122+); `onHit.forceType` bağlı silahın hasar türünü
+  değiştirir (A1c). **A1d listesi** `harita/belgeler/KANCA122-ESYA-TARAMA.md` (`npx vite-node scripts/kanca122-tara.ts`):
+  - A1b: 16 eşyada 18 ilkel **zayıfladı** (önce bütün silah saldırılarına, şimdi yalnız bağlı silaha): Giantbreaker Blade, Seeping
+    Knife, Spellbreaker Battleaxe, Tidecaller Trident, Skylight Longbow, Mirefang Scimitar, Webrender Longsword, Sunstar Morningstar,
+    Vaulting Pike, Crimson Whisper (2), Ambusher's Shortsword, Sorrowthorn Dagger (2), Mindrend Shortsword, Banshee's Wail Shortbow,
+    Under Flame, Bükrek Blade. Tek silahla savaşan karakterde fark yok; ikinci silah, yan el, Unarmed Strike ve büyü saldırısı artık
+    tetiklemez. KESIM-VE-EKLEME'nin "s110 ek hasarı her silaha işliyor" açığı bununla kapandı.
+  - A1a: 0 ilkel (kritik koşulu yazılmış isabet sonrası ilkel yoktu; yeni D güçleri ilk kullanıcı).
+- **A2 aura ve ortak alanlar (122+):** aura `duyma` (Deafened ya da Silence içindekine işlemez), `dcKademe` (sahibinin canı düştükçe DC
+  azalır), canavar `ozel.relentless`, ilkeller `iyilesmeYok` ve `canCal` (ilkel sayısı 57 → 59), `alanKurtulma.dezavantajTur`, koşullar
+  `kendiDurum:`, `yutuldu`, `hedefTutan`, `dostBitisik`, ikiz yolu (`zarEtkisi.tepkiYok`, işaret süresi `tur`). Tek kaynak
+  `src/content/ilkelSema.ts`, belge `harita/belgeler/PAKET-ILKELLER.md` yeniden üretildi.
+- **B1 Çiftçi → Cuggul Korucusu** (Ranger imzası, kimlik `imza_ciftci` aynı, eski ad kayıtta `eskiAd`): tarım teması yerine mantar ağı
+  bekçisi (Spor Kesesi, Savunma Sporu tepkisi, Spor Bulutu, Mantar Kanı, Olgun Spor, Ağın Sezgisi, Ağla Bir). İmza verisinde
+  `surumMin: 122`; 121 kaydı Çiftçi mekaniğiyle (Hasat: Orakla). ⚠ Ağın Sezgisi kısmi: 30 ft Tremorsense var, zemin üzerinden
+  gizlenmiş yaratığı sezme koşulu sonraki göreve. Belge `docs/imza-alt-siniflar/imza-ranger-ciftci.md` (eski tasarım altta kayıtlı).
+- **B2 Ronin → Yeniçeri** (Fighter paket alt sınıfı `samuray`, kimlik ve özellik kimlikleri aynı): yama `docs/ek-yama/kanca122.yama.json`
+  (yalnız bu görevin tasarım metni; `node scripts/ek-yama.mjs` yeni `altSiniflar` alanı: ad, rol, `eskiAd`, özellik listesi). Tek Atım
+  (`ekSaldiri.silah`, bitişik düşman dezavantajı yok `noAdjacentDis`), Gülbank, Ocak Terbiyesi, Saf Tutmak, Ulufe, Yaylım
+  (`ekSaldiri.avantajTakasi`), Kazan Başı, Serdengeçti (`olumdenDon.avantajTur`). Yeni alanlar yalnız 122+; eski savaşçı paket
+  kopyasıyla eski mekanik (yorumlayıcı `src/battle/paket/p122.ts`). Yerel `icerik/` yamayla güncellenir; depo paket metni taşımaz.
+- **B3 Dalgıç** (`imza_dalgic`, yeni Ranger imzası; ev kuralı değil, her zaman seçilebilir, cinsiyet kısıtı yok): alt sınıf sayısı
+  **121 = 108 paket + 13 bizim** (12 imza + Karadul). Bu görevde jeton dosyası eklenmedi: görsel envanterde jeton tablosunda olmayan alt sınıf sınıfın taban
+  jetonuyla (`scripts/lib/gorsel-envanter.ts`); Dalgıç'ın kendi jetonu sonra JETON-3-ALT-SINIF'te (ranger ID10). Zıpkın Tabancası bir özelliktir, envanter silahı ya da ateşli silah değildir. ⚠ Tasma
+  Dalgıç'ın sonraki turunun sonunda biter (tepkiyle takılırsa bir tur uzun sürebilir); batak (`b`) maliyeti kalkar, saplanma ve zehir
+  sürer. Belge `docs/imza-alt-siniflar/imza-ranger-dalgic.md`.
+- **C ateşli silahlar gizli** (kullanıcı kararı): Musket ve Pistol `data/weapons.json` `gizli: true`, tek yardımcı `obtainable`.
+  Oluşturucu, önerilen donanım, ustalık listesi, eşya bağı (`any`/`melee`) ve Dungeondex'te yok; kimlik ve SRD kaydı kalır, eski karakter
+  savaşta kullanır ("artık edinilemez" notu). **Yerine konan bir şey yok:** dükkân, ödül, Game Master eşya aracı, sim partileri ve
+  fikstürlerde ateşli silah zaten yoktu; ayrı "Firearm Bullets" eşyası yok (cephane türü `bullet` Sling ile ortak).
+- **D KESIM silahlarının güçleri** (eşya katmanı `paket.s122`, `src/battle/paket/bag.ts`; 121 ve altında yüklenmez): İkiz Bağı
+  (işaret + `zarEtkisi.tepkiYok`, ⚠ iki ikizi aynı yaratık taşımalı: işaret saldırana göre), Under Flame (Kara Ateş `forceType`
+  necrotic, Kapanmayan Yara `iyilesmeYok`, Can Çalma `canCal`), Sacred Yataghan (Nur Ağzı `forceType` radiant, Göz Kamaştırma kritikte
+  Blinded, Nur Patlaması Fiend/Undead dezavantajı), Bükrek Fang (Kurtuluş Dişi koşullu pasif avantaj, Eriten Diş `hedefTutan` ek
+  hasarı), Bükrek Blade (Zırh Çürüten kritikte AC −2). Ortak parçalar: süre `hedefTurBasi`/`hedefTurSonu`, silaha bağlı pasif avantaj
+  `attackAdvWeapon`. **Planlı kalanlar:** Twins "Tek Uyum" (motor bir eşyayı tek silaha bağlar; iki silahı tek uyumla bağlayan model
+  yok), Bükrek Fang "Kum Duyusu" (eşyanın Tremorsense kancası yok); Sacred Yataghan "Silah" kısmi (+Finesse oyunda yok). Sayılar
+  değişmedi, yaratıklara dokunulmadı.
+- **Denge** (100 tohum, Çöl/Kale/Mağara/Orman, `k18-*` partileri; tablo `harita/belgeler/DENGE.md` KANCA-122): Cuggul Korucusu ve Dalgıç 3. ve 7. seviyede
+  Hunter'a göre ±5 içinde (Cuggul −3,2 / +1,0; Dalgıç +0,8 / +0,2), ayar yok; 11/15 "parti verisi 9'da bitiyor, sonuç güvenilmez".
+  Yeniçeri 5. seviyede Champion'a göre +7,8 → **tek ayar turu: Gülbank 3 → 2 kullanım** → +6,0 (aralığın 1 puan dışında, standart
+  hata ≈3,4; ikinci tur yapılmadı, öneri DENGE.md'de); 11. seviye +1,7 → −1,5. Dalgıç duman (derin su, 20 savaş): boğulma ve nefes 0,
+  su altı dezavantajı 0, 3 dalış. `src/sim/imzaRun.ts` paket alt sınıfını da kabul eder (Yeniçeri ölçümü için).
+- **Doğrulama:** typecheck, ilgili testler, build. `check:harita` ve `check:ses` bu görevde çalıştırılmadı (kullanıcı kararı
+  2026-11-30: gün sonu tam test turuna).
+
 ## KESIM-VE-EKLEME: yeni görseller kesildi, 35 yaratık, 26 füzyon, 5 silah ve boss giriş kartı (2026-12-04; kural sürümü 121 ve kayıt sürümü 31 değişmedi)
 
 - **Kapsam** (A1 `9f9b8590`, A2 `b184b8b1`, B `48b639ef`, C `268a46ae`, D `5fe9b7cd`, F):

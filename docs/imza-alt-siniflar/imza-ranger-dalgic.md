@@ -1,6 +1,6 @@
 # Dalgıç / Diver: Ranger imza alt sınıfı (Görev KANCA-122 B3, 2026-12-04)
 
-Kimlik `imza_dalgic`. Ev kuralı değil: her zaman seçilebilir, cinsiyet kısıtı yok. Jeton dosyası yok: Ranger'ın taban jetonu.
+Kimlik `imza_dalgic`. Ev kuralı değil: her zaman seçilebilir, cinsiyet kısıtı yok. Jeton: bu görevde dosya eklenmedi (Ranger'ın taban jetonu); sonra JETON-3-ALT-SINIF ranger ID10'a bağladı.
 Bütün mekanik kural sürümü 122'den (pasif ve eylemler `surumMin: 122`); 121 ve altı savaşta (eski kayıt, replay) özellik yok.
 
 ## Kimlik
@@ -49,5 +49,6 @@ yüzme hızı olduğu için K73e su kararı (`ai.ts` `waterCommand65`: menzilli 
 - Batak (`b`) maliyeti kalkar ama batağa saplanma (`bog` girişi) ve zehir kuralı sürer (yalnız hareket maliyeti istendi).
 
 ## Denge
-Hunter ile 100 tohum, S3/S7 (±5 hedef, en çok bir ayar turu: Zıpkın zarı ya da Ağ At kullanımı); S11/S15 "parti verisi 9'da
-bitiyor, sonuç güvenilmez". Sonuç `harita/belgeler/DENGE.md` (KANCA-122).
+Hunter ile 100 tohum × 4 senaryo, ±5 hedef: S3 %34,8 / %34,0 (+0,8), S7 %4,2 / %4,0 (+0,2; parti tabanda): aralıkta, ayar yapılmadı
+(düğmeler Zıpkın zarı ve Ağ At kullanımı). S11 +1,8, S15 −4,0: parti verisi 9'da bitiyor, sonuç güvenilmez. Duman (derin su, 20 savaş):
+boğulma ve nefes 0, su altı dezavantajı 0, 3 dalış, 9 batık saldırı, 115 Zıpkın isabeti. Tablo `harita/belgeler/DENGE.md` (KANCA-122).

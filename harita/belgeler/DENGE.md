@@ -2,6 +2,37 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: KANCA-122 (2026-12-04/05, kural sürümü 122) — Cuggul Korucusu, Dalgıç, Yeniçeri ↔ SRD karşılığı
+
+Yöntem: `npx vite-node src/sim/imzaRun.ts -- 100 --alt <kimlik> --seviye N --senaryo <senaryo> --yalniz <alt sınıf>` (senaryo başına
+ayrı süreç, 8 paralel), 100 tohum × Çöl/Kale/Mağara/Orman = 400 savaş; parti `k18-ranger` / `k18-fighter`, karşılık
+`data/alt-sinif-gorunum.json` `varsayilan` (Ranger: Hunter, Fighter: Champion (paket adı Gladyatör)). Hedef: fark ±5. `imzaRun.ts`
+KANCA-122'den beri paket alt sınıfını da kabul eder (Yeniçeri = paket `samuray`). 400 savaşta iki oran farkının standart hatası ≈3–3,5 puan.
+
+| Alt sınıf | Karşılık | Sv | Alt sınıf Ç / K / M / O | Karşılık Ç / K / M / O | Alt sınıf | Karşılık | Fark | Durum |
+|---|---|---|---|---|---|---|---|---|
+| Cuggul Korucusu | Hunter | 3 | 7 / 75 / 30 / 11 | 16 / 81 / 24 / 15 | 30,8% | 34,0% | −3,2 | aralıkta |
+| Cuggul Korucusu | Hunter | 7 | 16 / 4 / 0 / 0 | 11 / 5 / 0 / 0 | 5,0% | 4,0% | +1,0 | aralıkta (parti tabanda) |
+| Cuggul Korucusu | Hunter | 11 | 42 / 8 / 0 / 57 | 44 / 13 / 0 / 52 | 26,8% | 27,2% | −0,4 | parti verisi 9'da bitiyor, sonuç güvenilmez |
+| Cuggul Korucusu | Hunter | 15 | 31 / 11 / 8 / 86 | 24 / 17 / 8 / 85 | 34,0% | 33,5% | +0,5 | parti verisi 9'da bitiyor, sonuç güvenilmez |
+| Dalgıç | Hunter | 3 | 8 / 75 / 28 / 28 | 16 / 81 / 24 / 15 | 34,8% | 34,0% | +0,8 | aralıkta |
+| Dalgıç | Hunter | 7 | 13 / 4 / 0 / 0 | 11 / 5 / 0 / 0 | 4,2% | 4,0% | +0,2 | aralıkta (parti tabanda) |
+| Dalgıç | Hunter | 11 | 47 / 16 / 0 / 53 | 44 / 13 / 0 / 52 | 29,0% | 27,2% | +1,8 | parti verisi 9'da bitiyor, sonuç güvenilmez |
+| Dalgıç | Hunter | 15 | 15 / 16 / 4 / 83 | 24 / 17 / 8 / 85 | 29,5% | 33,5% | −4,0 | parti verisi 9'da bitiyor, sonuç güvenilmez |
+| Yeniçeri (Gülbank 3) | Champion | 5 | 46 / 8 / 61 / 40 | 38 / 8 / 51 / 27 | 38,8% | 31,0% | +7,8 | **aralık dışı** → ayar turu |
+| Yeniçeri (Gülbank 3) | Champion | 11 | 88 / 59 / 97 / 57 | 75 / 45 / 97 / 77 | 75,2% | 73,5% | +1,7 | aralıkta; 11. seviye: `k18-fighter` verisi 9'da bitiyor |
+| **Yeniçeri (Gülbank 2, son)** | Champion | 5 | 43 / 8 / 57 / 40 | 38 / 8 / 51 / 27 | **37,0%** | 31,0% | **+6,0** | **aralık dışı (1 puan)**; tek ayar turu kullanıldı |
+| **Yeniçeri (Gülbank 2, son)** | Champion | 11 | 84 / 51 / 97 / 56 | 75 / 45 / 97 / 77 | **72,0%** | 73,5% | −1,5 | aralıkta; 11. seviye: `k18-fighter` verisi 9'da bitiyor |
+
+- **Ayar (tek tur):** yalnız Yeniçeri, Gülbank 3 → 2 kullanım (`docs/ek-yama/kanca122.yama.json`, `node scripts/ek-yama.mjs`). 5. seviye
+  +7,8 → +6,0, 11. seviye +1,7 → −1,5. Kalan +6,0 standart hata içinde; ikinci tur yapılmadı (görev sınırı). Sonraki adım için öneri
+  (uygulanmadı): Tek Atım 1d10 → 1d8 ya da Gülbank geçici canı 10 ft dostlar yerine yalnız kendine.
+- Cuggul Korucusu ve Dalgıç 3. ve 7. seviyede aralıkta, ayar yapılmadı (Dalgıç düğmeleri Zıpkın zarı ve Ağ At kullanımı dokunulmadan).
+  7. seviyede `k18-ranger` partisi bu dört senaryoda %4–5'te: fark tabanda ölçülüyor, karşılaştırma zayıf.
+- **Dalgıç duman** (derin sulu harita, `$env:DALGIC_TOHUM=20; npx vitest run src/sim/dalgicDuman.test.ts`, `k73d-kiyi` Mielikki Gölü
+  kıyısı, 7. seviye, 20 savaş): kazanma %5; dalış 3, batıkken saldırı 9, su altı dezavantajı 0, nefes sayacı en çok 0, boğulma
+  (Exhaustion) 0, Zıpkın isabeti 115, Halatı Çek 75, Ağ At 1. Dalış seyrek (yapay zekâ yalnız K73e su kararıyla dalar).
+
 ## Not: DENGE-DUZELT 6 (2026-12-04, kural sürümü 121) — Tarvok ve Mora can eki ızgarası yeniden (yalnız ölçüm)
 
 Tablolar `harita/belgeler/BOSS-CAN-EK.md` (boss-hedef, Çöl, eşliksiz, Normal, 100 tohum; can eki parametreyle, veriye yazılmadı).
