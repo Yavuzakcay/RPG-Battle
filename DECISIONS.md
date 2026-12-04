@@ -2,6 +2,25 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## JETON-3-ALT-SINIF: Dalgıç, Cuggul Korucusu ve Yeniçeri jetonları (2026-12-05; yalnız görünüm, kural ve kayıt sürümü değişmedi)
+
+- **Kesim** (A `e30b267d`): 60 jeton (10 ırk × 2 cinsiyet × 3) `scripts/jeton-3-alt-sinif.py`, çekirdek `scripts/toplu-kesim.py`
+  (`components_of_sheet`, `render`); yeni düzenler 3×3 ırk ve Dragonborn 3×2. Ölçek figür başına (boy ≤ 240, en ≤ 252, ayak y = 247),
+  yön sağ. Kapalı macenta cepleri (ağ gözenekleri) saydam, kenarın 4 px içinde macenta karışımı ayrıştırılır (halat ve ağ ipleri kalır;
+  kırmızı ten/kaftan R ≈ B koşuluyla dokunulmaz). Saçak 60 jetonda %0 (`data/jeton-3-alt-sinif-rapor.json`), elle düzeltme gereken kare yok.
+- **Bağlama** (B): Cuggul Korucusu eski Çiftçi hücresi ranger ID9, Yeniçeri eski Ronin hücresi fighter ID8 (kimlikler aynı), Dalgıç
+  sıradaki boş hücre ranger ID10 (`data/ranger-jeton.json` `imza_dalgic`; KANCA-122'nin "sınıfın taban jetonu" genel satırından çıktı).
+  Eski 40 Çiftçi/Ronin jetonu, küçük kopyaları ve maskeleri git dışı `public/characters/_yedek-ciftci-ronin-2026-12-04/`. Eski kesim
+  betikleri (`toplu-kesim.py`, `cc-kesim.py`) bu 60 jetonu ezmez (`KORUNAN`).
+- **Maskeler:** 7 ırkın 42 jetonu `scripts/maske-duzelt.py` kaydıyla (`data/maske-duzelt.json`; Yeniçeri beyaz şapka ve düğme ilmekleri,
+  Tiefling kırmızı kaftanı dışlandı); Halfling ve Celestial jetonlarında ten maskesi yok (hattın kuralı, diğer jetonları gibi; yedek
+  filtreye düşen yok). Dragonborn 6 pul maskesi, kanat kökü 6, Celestial hale konumu 6 kayıt (yalnız yeni kayıtlar; tam yeniden üretim
+  diğer jetonların değerlerini kaydırdığından eklenmedi). Kısmi kalanlar: Goliath dövmeli yüzlerde ten maskesi kısmi, Tiefling Yeniçeri
+  sol eli ve Dragonborn Cuggul/Yeniçeri silah tutan beyaz eller boyanmaz (elle maske gerekir).
+- **Rozet çerçevesi:** Yeniçeri 20 jeton × 4 görünüş ölçüldü (`scripts/rozet-cerceve.ts`): 44 px rozette toplam 23 px, 84 px'te 11 px
+  kesiliyor, şapka kesilmiyor; `badgeFit` verisi değişmedi. Temas sayfası `npx vite-node scripts/jeton-3-alt-sinif-temas.ts` →
+  `docs/sabah/jeton-3-alt-sinif/temas.webp`. Testler `src/battle/jeton3AltSinif.test.ts`; `baglamaKq6` Dragonborn jeton sayısı 266 → 268.
+
 ## KESIM-VE-EKLEME: yeni görseller kesildi, 35 yaratık, 26 füzyon, 5 silah ve boss giriş kartı (2026-12-04; kural sürümü 121 ve kayıt sürümü 31 değişmedi)
 
 - **Kapsam** (A1 `9f9b8590`, A2 `b184b8b1`, B `48b639ef`, C `268a46ae`, D `5fe9b7cd`, F):
