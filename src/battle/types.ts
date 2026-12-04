@@ -761,6 +761,8 @@ export interface CombatantAttack {
   reachFt?: number;
   /** Normal ve uzun menzil (ft). */
   range?: [number, number];
+  /** Görev BOSS-ATOLYESI (A1, 122+): büyülü saldırı (büyüsüz silah savunmasını aşar). */
+  buyulu?: boolean;
   /** Orijinal hasar metni. */
   text: string;
   /** Alanlı save saldırısı (nefes, Cone/Line…; Görev R4): metinden ya da çağırma verisinden. */
@@ -962,6 +964,8 @@ export interface Combatant {
   itemHits?: Array<{ label: string; dice: string; type: string; vs?: string[]; ranged?: boolean; melee?: boolean; critOnly?: boolean; /** Görev TE99 */ ammo?: boolean; weaponId?: string; replaceType?: boolean; /** Görev KARAR104 (A10) */ bound?: string | null;
     /** Görev BOSS-ESYA-KANCA (113): turda bir (`traitTurns` anahtarı) ve seçilebilir türler (Hükümdar Vuruşu: kaynaşmış taşların türleri). */ turdaBir?: string; secim?: string[] }>;
   itemCasts?: Record<string, { dc?: number; attack?: number }>;
+  /** Görev BOSS-ATOLYESI (A1, 122+): büyülü eşyanın bağlı olduğu silahlar (silah kimlikleri; büyüsüz silah savunmasını aşar). */
+  buyuluSilahlar?: string[];
   itemOnlySpells?: string[];
   itemTraits?: string[];
   /** Kuyruk 19 (Mounted Combat): bindiği yaratık ve üstündeki binici. */
@@ -1064,7 +1068,17 @@ export interface Combatant {
    * geçildiyse `faz: 2` (geri dönmez), Faz 2'nin Recharge'lı alan çarpanı ve tur başına ek efsanevi eylem hakkı.
    */
   faz2?: import('../data').Faz2Block;
-  faz?: 2;
+  /** Şu anki faz (2'den başlar; Görev BOSS-ATOLYESI 122+: 2–4). Yoksa faz 1. */
+  faz?: number;
+  /**
+   * Görev BOSS-ATOLYESI (A3, 122+): sıralı faz geçişleri (kopya; görseller çözülmüş `public/` yolu ya da data URL). Varsa `faz2`
+   * yerine bunlar işler; 121 ve altı savaşta taşınmaz.
+   */
+  fazlar?: import('../data').FazBlock[];
+  /** Görev BOSS-ATOLYESI (A1, 122+): büyüsüz silah saldırısının B/P/S hasarına bağışıklık ya da direnç (faz değiştirebilir). */
+  buyusuzSilah?: import('../data').BuyusuzSilah;
+  /** Görev BOSS-ATOLYESI (A2, 122+): bu seviye ve altında yapılan, karşı taraftan gelen büyülere bağışık (faz değiştirebilir). */
+  buyuSeviyeBagisik?: number;
   /**
    * Görev DUSMAN-KAGIT-2 (A): kâğıttan kurulan düşmanın boss profili (kâğıdın `bossProfili` kopyası; yalnız düşman tarafında).
    * Efsanevi eylemler (`legendaryOf`), YZ bayrakları, tetikler, görsel ve CR buradan okunur (`bossProfil.ts`).
@@ -2095,6 +2109,8 @@ export type BattleEvent =
   | { type: 'ready_lapsed'; actorId: string; reason: 'turnStart' | 'concentration' | 'incapacitated' | 'died' | 'gone'; label: string }
   | {
       type: 'attack_resolved';
+      /** Görev BOSS-ATOLYESI (A1, 122+): hedefin büyüsüz silah savunması bu isabette işledi (yalnız günlük/önizleme nedeni). */
+      guard?: 'bagisik' | 'direnc';
       /** Kuyruk 18 H3: Brutal Strike etkisi (avantajdan vazgeçildi; isabette +1d10). */
       brutal?: 'forceful' | 'hamstring' | 'staggering' | 'sundering';
       actorId: string;
@@ -2302,9 +2318,18 @@ export type BattleEvent =
    * Görev KATALOG-F0 (107+, kayıt sürümü 28): yarı can fazı (Faz 2). Çözülmüş değerler (atılmış geçici HP dahil); reducer zar atmaz.
    * `effect`: süresiz etki (AC, saldırı/hasar zarı, eklenen direnç/zayıflık/bağışıklık); `remove`: savaşçının temel dizilerinden çıkarılanlar.
    */
-  | { type: 'phase_changed'; targetId: string; phase: 2; tempHp?: number; effect?: ActiveEffect;
+  | { type: 'phase_changed'; targetId: string; phase: number; tempHp?: number; effect?: ActiveEffect;
       remove?: { resistances?: string[]; vulnerabilities?: string[]; immunities?: string[] };
-      rechargeReset?: boolean; areaScale?: number; legendaryExtra?: number; note?: { tr: string; en: string } }
+      rechargeReset?: boolean; areaScale?: number; legendaryExtra?: number; note?: { tr: string; en: string };
+      /**
+       * Görev BOSS-ATOLYESI (A3, 122+, kayıt sürümü 33): çok fazlı geçiş. `image`: jeton görseli savaşçının kopyasındaki
+       * `fazlar[phase − 2].gorsel` olur (olay görseli taşımaz); `speedDelta`: yürüme hızı farkı (ft); `guard`: açılan/kapanan
+       * savunmalar (`null` kapatır).
+       */
+      image?: true; speedDelta?: number;
+      guard?: { buyusuzSilah?: import('../data').BuyusuzSilah | null; buyuSeviyeBagisik?: number | null } }
+  /** Görev BOSS-ATOLYESI (A2, 122+, kayıt sürümü 33): büyü seviyesi bağışıklığı bu hedefte büyüyü etkisiz bıraktı (yalnız günlük ve önizleme). */
+  | { type: 'spell_immune'; actorId: string; targetId: string; label: string; level: number; immuneTo: number }
   | {
       type: 'map_effect'; rule: string; targetId: string; text: string;
       roll?: { label: string; dc: number; d20: number[]; natural: number; total: number; success: boolean; mode: RollMode };

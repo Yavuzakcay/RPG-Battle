@@ -8,7 +8,8 @@ import table from '../../data/neden-metinleri.json';
 type Lang = 'tr' | 'en';
 interface Row { tr: string; en: string }
 interface Pattern { kalip: string; bayrak?: string; en: string }
-const T = table as { genel: Row; arayuz: Record<string, Row>; motor: Pattern[]; tamamla: Array<{ kalip: string; tr: string; en: string }>; saveKipi: Record<string, Row | string> };
+const T = table as unknown as { genel: Row; arayuz: Record<string, Row>; motor: Pattern[]; tamamla: Array<{ kalip: string; tr: string; en: string }>; saveKipi: Record<string, Row | string>;
+  bossSavunma: Record<string, Row | string> & { ozellikSilahTur: { tr: Record<string, string>; en: Record<string, string> } } };
 const completed = T.tamamla.map((p) => ({ re: new RegExp(p.kalip), tr: p.tr, en: p.en }));
 const compiled = T.motor.map((p) => ({ re: new RegExp(p.kalip, p.bayrak ?? ''), en: p.en }));
 
@@ -63,3 +64,16 @@ export function saveWhyParts(why: ReadonlyArray<{ kip: 'adv' | 'dis'; key: strin
   if (adv.length && dis.length) return { kind: 'cancel', names: `${uniq(adv.map(label)).join(', ')} / ${uniq(dis.map(label)).join(', ')}` };
   return { kind: adv.length ? 'adv' : 'dis', names: uniq((adv.length ? adv : dis).map(label)).join(', ') };
 }
+
+/** Görev BOSS-ATOLYESI (122+): savunma nedeni ve özellik satırları (`data/neden-metinleri.json` `bossSavunma`). */
+export type DefenseKey = 'silahBagisik' | 'silahDirenc' | 'buyuBagisik' | 'ozellikBuyu' | 'ozellikBuyuSifir' | 'faz';
+export function defenseReason(key: DefenseKey, lang: Lang, vars: Record<string, string | number> = {}): string {
+  const row = T.bossSavunma[key] as Row;
+  return row[lang].replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? ''));
+}
+/** Büyüsüz silah savunmasının özellik satırı. */
+export function weaponDefenseLine(kind: 'bagisik' | 'direnc', lang: Lang): string {
+  return (T.bossSavunma.ozellikSilah as Row)[lang].replace('{tur}', T.bossSavunma.ozellikSilahTur[lang][kind] ?? kind);
+}
+/** Büyü seviyesi bağışıklığının özellik satırı. */
+export const spellDefenseLine = (n: number, lang: Lang): string => (n === 0 ? defenseReason('ozellikBuyuSifir', lang) : defenseReason('ozellikBuyu', lang, { n }));

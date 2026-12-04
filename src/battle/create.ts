@@ -12,6 +12,8 @@ import { TE99_VERSION, te99On } from './te99Surum';
 import { KARAR101_VERSION } from './karar101Surum';
 import { KAPSAM103_VERSION } from './kapsam103Surum';
 import { FAZ2_VERSION } from './faz2Surum';
+import { BOSS_ATOLYE_VERSION } from './bossAtolyeSurum';
+import { bossGuardsOf, stripBossGuards } from './bossFazlar';
 import { withBossProfil } from './bossProfil';
 import { STONE_ID } from './karar101';
 import srdSpells from '../../data/srd/spells.json';
@@ -227,6 +229,17 @@ function withSockets(sheet: CharacterSheet, c: Combatant): Combatant {
 }
 
 function combatantFromSheet0(
+  sheet: CharacterSheet,
+  opts: { id: string; ownerId: string; height?: Height; carryRule?: CarryRule },
+): Combatant {
+  const c = combatantFromSheet0Items(sheet, opts);
+  // Görev BOSS-ATOLYESI (A1, 122+): büyülü eşyanın bağlı olduğu silahlar (eşya kancası ya da bonusu olmasa da büyülü; 121 ve
+  // altı savaşta `startBattle` çıkarır).
+  const magicW = [...new Set(activeItemNames(sheet).filter(bindableItem).map((n) => boundWeaponId(sheet, n)).filter((x): x is string => !!x))];
+  return magicW.length ? { ...c, buyuluSilahlar: magicW } : c;
+}
+
+function combatantFromSheet0Items(
   sheet: CharacterSheet,
   opts: { id: string; ownerId: string; height?: Height; carryRule?: CarryRule },
 ): Combatant {
@@ -677,6 +690,8 @@ export function combatantFromMonster(
     packTactics: monster.packTactics ?? false,
     // Görev KATALOG-F0 (107+): yarı can fazı bloğu (kopya; replay veri dosyasından bağımsız).
     ...(monster.faz2 && v >= FAZ2_VERSION ? { faz2: { ...monster.faz2 } } : {}),
+    // Görev BOSS-ATOLYESI (122+): sıralı fazlar (görseller çözülür) ve iki savunma (kopya; replay veri dosyasından bağımsız).
+    ...(v >= BOSS_ATOLYE_VERSION ? bossGuardsOf(monster) : {}),
     ...(monsterPhase(monster.traits) ? { phase: monsterPhase(monster.traits) } : {}),
     // Kuyruk 19: özel duyular (SRD; verideki "Duyu: Blindsight 30 ft…" notundan): görüş kuralları ve yapay zekâ.
     ...(monsterSenses(monster) ? { senses: monsterSenses(monster) } : {}),
@@ -698,6 +713,7 @@ export function combatantFromMonster(
       recharge: a.recharge,
       repeat: a.repeat ?? 1,
       ...(a.bonusAction ? { bonusAction: true } : {}),
+      ...(a.buyulu ? { buyulu: true } : {}),
       ranged: a.ranged ?? false,
       ...(a.reachFt !== undefined ? { reachFt: a.reachFt } : {}),
       ...(a.range ? { range: a.range } : {}),
@@ -955,6 +971,8 @@ export function startBattle(
   if (rules >= KAPSAM103_VERSION) participants = participants.map((p) => ({ ...p, k103: true }));
   // Görev KATALOG-F0: 106 ve altı savaşta yarı can fazı bloğu taşınmaz (eski kurallar aynen).
   if (rules < FAZ2_VERSION) participants = participants.map((p) => (p.faz2 ? (({ faz2: _f, ...rest }) => rest)(p) : p));
+  // Görev BOSS-ATOLYESI: 121 ve altı savaşta fazlar ve iki savunma taşınmaz (eski kurallar aynen).
+  if (rules < BOSS_ATOLYE_VERSION) participants = participants.map(stripBossGuards);
   // Görev TE99 (99+, SRD 5.2.1 s. 90 Two-Handed): kalkan takılıyken iki elli silah seçeneği saldırı listesinden çıkar
   // (yapay zekâ, fırsat saldırısı, Hazırla aynı listeden); arayüz nedeniyle gösterir (`shieldBlocked`).
   // Görev TE99: eşya bonusu bağı (`te99Alt`) sürüme göre; Javelin of Lightning (99+) Javelin seçeneğine Lightning türü.

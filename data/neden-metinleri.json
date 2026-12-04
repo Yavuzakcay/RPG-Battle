@@ -170,5 +170,16 @@
     "aura": { "tr": "Düşman aurası", "en": "Enemy aura" },
     "pkSpell": { "tr": "Büyücünün özelliği (ek paket)", "en": "Caster's feature (add-on)" },
     "bilinmeyen": { "tr": "Bilinmeyen kaynak", "en": "Unknown source" }
+  },
+  "bossSavunma": {
+    "_aciklama": "Görev BOSS-ATOLYESI (kural sürümü 122+): iki savunmanın hasarı/etkiyi sıfırladığı ya da yarıya indirdiği yerde günlük ve hamle önizleme kartı nedeni, hedef bilgisi ve Dungeondex özellik satırları (`src/ui/reasons.ts` `defenseReason`). {seviye}: büyünün yapıldığı seviye, {n}: bağışıklığın üst seviyesi.",
+    "silahBagisik": { "tr": "Büyüsüz silaha bağışık: B/P/S hasarı işlemedi", "en": "Immune to nonmagical weapons: no B/P/S damage" },
+    "silahDirenc": { "tr": "Büyüsüz silaha dirençli: B/P/S hasarı yarıya indi", "en": "Resistant to nonmagical weapons: B/P/S damage halved" },
+    "buyuBagisik": { "tr": "{seviye}. seviye büyüye bağışık ({n}. seviye ve altı): etkisiz", "en": "Immune to level {seviye} spells (level {n} and below): no effect" },
+    "ozellikSilah": { "tr": "Büyüsüz silaha {tur}", "en": "{tur} to nonmagical weapons" },
+    "ozellikSilahTur": { "tr": { "bagisik": "bağışık", "direnc": "dirençli" }, "en": { "bagisik": "Immune", "direnc": "Resistant" } },
+    "ozellikBuyu": { "tr": "{n}. seviye ve altı büyülere bağışık", "en": "Immune to spells of level {n} and below" },
+    "ozellikBuyuSifir": { "tr": "Cantrip'lere bağışık", "en": "Immune to cantrips" },
+    "faz": { "tr": "Faz {n}/{toplam}", "en": "Phase {n}/{toplam}" }
   }
 }

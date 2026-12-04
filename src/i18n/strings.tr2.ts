@@ -422,7 +422,7 @@ export const TR_EXTRA = {
     timeStop: (who: string, n: number) => `${who}: Time Stop — art arda ${n} tur.`,
     timeStopEnded: (who: string) => `${who}: Time Stop sona erdi.`,
     legendaryUsed: (who: string, what: string, left: number) => `Efsanevi eylem: ${who} — ${what} (kalan ${left}).`,
-    phaseChanged: (who: string, note: string | null) => (note ? `${who}: Faz 2 — ${note}` : `${who}: yarı canda Faz 2'ye geçti.`),
+    phaseChanged: (who: string, note: string | null, phase = 2) => (note ? `${who}: Faz ${phase} — ${note}` : phase === 2 ? `${who}: yarı canda Faz 2'ye geçti.` : `${who}: Faz ${phase}'e geçti.`),
     shoveWhat: (push: boolean): string => (push ? '5 ft itme' : 'yere düşürme'),
     shoveAuto: 'otomatik başarısız', shoveRoll: (d20: string, total: number | null) => `zar ${d20}, toplam ${total ?? 0}`,
     shove: (a: string, b: string, what: string, ab: string, roll: string, dc: number, result: string) => `${a} → ${b}: itme (${what}). ${ab} kurtarma zarı ${roll} / DC ${dc}: ${result}.`,
@@ -929,7 +929,7 @@ export const TR_EXTRA = {
       incapacitated: 'Etkisiz (Incapacitated): eylem, bonus eylem ve tepki yok; konsantrasyon kesilir',
       broken: 'Çökmüş (Moral 0): hareket ve eylem yok; ona saldırı avantajlı; bir dost toparlayabilir',
       bleeding: 'Kanıyor', restrained: 'Bağlandı (Restrained)', charmed: 'Büyülendi (Charmed)', frightened: 'Korkuyor (Frightened)',
-      exhaustion: (n: number) => `Bitkinlik ${n}`, flying: 'Uçuyor', mounted: 'Biniyor (bineğin üstünde)', ridden: 'Üstünde binici var', swallowed: (by: string) => `Yutuldu (${by} midesinde)`, swallowing: (who: string) => `Yuttu: ${who}`, hovering: 'Süzülüyor (yere değmez)', burrowed: 'Yer altında (kazarak): hedeflenemez', invisible: 'Görünmez (Invisible)', deafened: 'Sağır (Deafened)', readied: 'Hazır (Ready): tepkisini ayırdı', phase2: 'Faz 2: yarı canda güçlendi' },
+      exhaustion: (n: number) => `Bitkinlik ${n}`, flying: 'Uçuyor', mounted: 'Biniyor (bineğin üstünde)', ridden: 'Üstünde binici var', swallowed: (by: string) => `Yutuldu (${by} midesinde)`, swallowing: (who: string) => `Yuttu: ${who}`, hovering: 'Süzülüyor (yere değmez)', burrowed: 'Yer altında (kazarak): hedeflenemez', invisible: 'Görünmez (Invisible)', deafened: 'Sağır (Deafened)', readied: 'Hazır (Ready): tepkisini ayırdı', phase2: 'Faz 2: yarı canda güçlendi', phaseN: (n: number) => `Faz ${n}: boss yeni evresinde` },
     outcome: { crit: 'Kritik', hit: 'İsabet', miss: 'Iska', saved: 'Kurtardı', failed: 'Kurtaramadı', resisted: 'Direndi', prone: 'Yere düştü',
       pushed: 'İtildi', escaped: 'Kurtuldu', stuck: 'Kurtulamadı', success: 'Başarılı', failure: 'Başarısız', jumped: 'Atladı', burned: 'Yandı', fell: 'Düştü' },
   },
@@ -971,7 +971,7 @@ export const TR_EXTRA = {
     speedKind: { fly: 'uçuş', swim: 'yüzme', climb: 'tırmanma', hover: 'süzülür' } as Record<string, string>, footprint: 'Kaplama', hexes: (n: number) => `${n} altıgen`,
     /** KATALOG-DEX-DENGE-HAZIRLIK: katalog canavarı kartı (Mühür Ruhu evrim çizgisi, hasar bağışıklığı/zayıflık, eylem satırları, Faz 2). */
     kat: {
-      evo: 'Evrim', sv: (n: number) => `Sv.${n}`, line: (dmg: string) => `${dmg} çizgisi`, immune: 'Hasar bağışıklığı', vuln: 'Zayıflık',
+      evo: 'Evrim', sv: (n: number) => `Sv.${n}`, line: (dmg: string) => `${dmg} çizgisi`, immune: 'Hasar bağışıklığı', vuln: 'Zayıflık', defense: 'Savunma', phases: 'Fazlar',
       phase2: 'Faz 2 (yarı can)', melee: 'Yakın dövüş saldırısı', ranged: 'Menzilli saldırı', reach: (ft: number) => `erişim ${ft} ft`,
       range: (ft: number) => `menzil ${ft} ft`, hit: 'İsabet', plus: ' + ', times: (n: number) => ` Turda ${n} kez (Multiattack).`,
       save: (ab: string, dc: number) => `${ab} kurtarma zarı, DC ${dc}`, half: ' Başarıda yarısı.', recharge: (n: number) => ` Yeniden dolar: ${n}–6.`,

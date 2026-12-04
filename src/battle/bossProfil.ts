@@ -16,9 +16,10 @@
  * - `katalog`: `data/katalog-gucler.json` canavar kaydı bağlantısı (Görev DUSMAN-KAGIT-2B): savaşçıya `katalogId`; güçler
  *   `gucKimligi` ile (aura/pasif, Faz 2 eklemeleri, Rebirth, Soul Bond, LR temizliği, yakalama sınırı, efsanevi yamalar).
  */
-import gorselData from '../../data/boss-gorsel.json';
-import type { Faz2Block } from '../data';
-import { faz2Errors } from '../rules/faz2Schema';
+import type { BuyusuzSilah, Faz2Block, FazBlock } from '../data';
+import { buyuSeviyeErrors, buyusuzSilahErrors, faz2Errors, fazlarErrors } from '../rules/faz2Schema';
+import { bossGorsel, bossGuardsOf, fazGorselOk } from './bossFazlar';
+import { BOSS_ATOLYE_VERSION } from './bossAtolyeSurum';
 import type { LegendaryAction, LegendarySpec } from './boss';
 import { FAZ2_VERSION } from './faz2Surum';
 import { BOSS_ESYA113_VERSION } from './bossEsya113Surum';
@@ -60,6 +61,12 @@ export interface BossProfil {
    * kâğıdın türetilmiş canının üstüne, denge kolu). 1–500.
    */
   canEk?: number;
+  /** Görev BOSS-ATOLYESI (A3, kural sürümü 122+): sıralı faz geçişleri (en çok 3; varsa `faz2` yerine). */
+  fazlar?: FazBlock[];
+  /** Görev BOSS-ATOLYESI (A1, 122+): büyüsüz silah saldırısının B/P/S hasarına bağışıklık ya da direnç. */
+  buyusuzSilah?: BuyusuzSilah;
+  /** Görev BOSS-ATOLYESI (A2, 122+): bu seviye ve altında yapılan, karşı taraftan gelen büyülere bağışık. */
+  buyuSeviyeBagisik?: number;
 }
 
 /**
@@ -119,7 +126,7 @@ function zihinHatalari(z: unknown, where: string): string[] {
   return out;
 }
 
-const KNOWN = new Set(['efsanevi', 'lr', 'faz2', 'yz', 'tetikler', 'katalog', 'gorsel', 'cr', 'zihinAtlama', 'canEk']);
+const KNOWN = new Set(['efsanevi', 'lr', 'faz2', 'yz', 'tetikler', 'katalog', 'gorsel', 'cr', 'zihinAtlama', 'canEk', 'fazlar', 'buyusuzSilah', 'buyuSeviyeBagisik']);
 /** Görev BOSS-ESYA-KANCA (113): YZ rolleri (`ai/evaluate.ts` `AI_ROLES` ile aynı) ve kaynak kuralı. */
 export type BossYzRol = 'hasarci' | 'kontrolcu' | 'destek' | 'tank';
 export const BOSS_YZ_ROLLERI: readonly BossYzRol[] = ['hasarci', 'kontrolcu', 'destek', 'tank'];
@@ -166,18 +173,7 @@ function yzHatalari(y: Record<string, unknown>, where: string): string[] {
 const KINDS = new Set<LegendaryAction['kind']>(['strike', 'rays', 'command', 'spell', 'save', 'teleport', 'buff', 'quake', 'drain', 'heal', 'seal', 'pull']);
 const CR_RE = /^(0|1\/8|1\/4|1\/2|[1-9]|[12]\d|30)$/;
 
-type GorselKaydi = { dosya?: string | null; ortak?: string; olcek?: number };
-const GORSEL = gorselData as unknown as Record<string, unknown>;
-const SECTIONS = ['ana', 'gorseller', 'kadim', 'mucevher'] as const;
-
-/** `boss-gorsel.json` anahtarının kaydı (bölümler sırayla; `ortak` bir kez izlenir). */
-export function bossGorsel(key: string): GorselKaydi | undefined {
-  for (const s of SECTIONS) {
-    const e = (GORSEL[s] as Record<string, GorselKaydi> | undefined)?.[key];
-    if (e) return e.ortak && e.ortak !== key ? bossGorsel(e.ortak) ?? e : e;
-  }
-  return undefined;
-}
+export { bossGorsel } from './bossFazlar';
 
 /** Profilin hataları (boş: geçerli). `where`: hata metnindeki konum. */
 export function bossProfilHatalari(p: unknown, where = 'bossProfili'): string[] {
@@ -196,6 +192,10 @@ export function bossProfilHatalari(p: unknown, where = 'bossProfili'): string[] 
   }
   if (b.lr !== undefined && !(Number.isInteger(b.lr) && (b.lr as number) >= 0 && (b.lr as number) <= 10)) out.push(`${where}.lr: 0–10 tam sayı olmalı`);
   if (b.faz2 !== undefined) out.push(...faz2Errors(b.faz2, `${where}.faz2`));
+  // Görev BOSS-ATOLYESI (122+): fazlar ve iki savunma.
+  if (b.fazlar !== undefined) out.push(...fazlarErrors(b.fazlar, `${where}.fazlar`, fazGorselOk));
+  if (b.buyusuzSilah !== undefined) out.push(...buyusuzSilahErrors(b.buyusuzSilah, `${where}.buyusuzSilah`));
+  if (b.buyuSeviyeBagisik !== undefined) out.push(...buyuSeviyeErrors(b.buyuSeviyeBagisik, `${where}.buyuSeviyeBagisik`));
   if (b.yz !== undefined) {
     const y = b.yz as Record<string, unknown> | null;
     if (!y || typeof y !== 'object' || Array.isArray(y)) out.push(`${where}.yz: nesne olmalı`);
@@ -241,6 +241,8 @@ export function withBossProfil(c: Combatant, p: BossProfil | undefined, rules: n
     // Görev MORA-CUBBE-VE-DENGE 3d (118+): can eki.
     ...(copy.canEk && rules >= MORA_DENGE_VERSION ? { maxHp: c.maxHp + copy.canEk, hp: c.hp + copy.canEk } : {}),
     ...(copy.faz2 && rules >= FAZ2_VERSION ? { faz2: { ...copy.faz2 } } : {}),
+    // Görev BOSS-ATOLYESI (122+): fazlar (görseller çözülür) ve iki savunma; canavardaki gibi.
+    ...(rules >= BOSS_ATOLYE_VERSION ? bossGuardsOf(copy) : {}),
     // Görev BOSS-ESYA-KANCA (113+): YZ rolü (Game Master'ın sonradan seçtiği rol `set_ai_role` ile ezer).
     ...(copy.yz?.rol && rules >= BOSS_ESYA113_VERSION && !c.aiRole ? { aiRole: copy.yz.rol } : {}),
     // Görev DUSMAN-KAGIT-2B: katalog bağlantısı (güçler kural sürümü 109+'da `gucOf` ile; kurulum `monsterAbilitySetup`).

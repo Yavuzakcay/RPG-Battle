@@ -58,6 +58,7 @@ import { gazeBreakEvents, karadulHit, karadulOn, kissReady, snareReady } from '.
 import { imzaHit } from './imza';
 import { hitHookResults } from './hitHooks';
 import { nonmagicalProfile } from './magicStrike';
+import { guardExtras, guardedType, magicalOption, spellImmuneTo, strikeGuard, withGuard } from './bossSavunma';
 import { edictEvents, sealAutoHit, sealBonus } from './imzaK54c';
 import { brutalAfterEvents, brutalExtra, brutalOptions, brutalReady, type BrutalBlow } from './brutal';
 import { canSee, isUnderwater } from './maprules';
@@ -195,7 +196,8 @@ export function hitExtras(
   // Görev SORCERER: saldırının kendi ek zarı (True Strike).
   if (w?.hitExtra) add(w.hitExtra.label, w.hitExtra.expr, w.hitExtra.type);
   const c = actor.concentration;
-  if (c && c.targetId === target.id && spellOf(c.spell)?.mechanics.kind === 'mark') {
+  // Görev BOSS-ATOLYESI (A2, 122+): işaret büyüsünün (Hex, Hunter's Mark) ek zarı bağışık hedefe işlemez.
+  if (c && c.targetId === target.id && spellOf(c.spell)?.mechanics.kind === 'mark' && !spellImmuneTo(state, target, actor.side, c.slotLevel)) {
     const m = spellOf(c.spell)?.mechanics;
     // Foe Slayer (Görev F): zar d10.
     add(c.spell, markDie(actor, m?.damage ?? '1d6'), m?.damageType ?? 'force');
@@ -317,7 +319,9 @@ export function weaponAttackEvents(
   // Kuyruk 19 (SRD Underwater Combat): tamamen su altındaki yaratık Fire hasarına dirençli.
   const tprof1 = k19i && isUnderwater(state, target) && !tprof0.resistances.includes('fire') ? { ...tprof0, resistances: [...tprof0.resistances, 'fire'] } : tprof0;
   // Görev P7: büyüsüz saldırıya direnç (büyülü vuruş aşar).
-  const tprof = nonmagicalProfile(actor, target, dmgType, tprof1, !!option.spell);
+  // Görev BOSS-ATOLYESI (A1, 122+): büyüsüz silah savunması (B/P/S bağışıklığı ya da direnci; aynı türdeki ek zarlar da).
+  const guard = strikeGuard(state, target, magicalOption(state, actor, option));
+  const tprof = withGuard(nonmagicalProfile(actor, target, dmgType, tprof1, !!option.spell), guard);
   const adjusted = result.hit ? adjustDamage(rawDamage, dmgType, tprof) : { amount: 0, note: null };
   let bonus: ReturnType<typeof hitExtras> = result.hit
     ? hitExtras(state, actor, target, { mode, critical: result.critical, weapon: option, ...(opts.cunning ? { cunning: opts.cunning } : {}) }, rng)
@@ -371,6 +375,8 @@ export function weaponAttackEvents(
     bonus = { ...bonus, extras: [...bonus.extras, { label: oh.label, rolls: od.rolls, raw: od.total, applied: oa.amount, type: oh.type, note: oa.note }] };
   }
   if (brutal && result.hit) bonus = { ...bonus, extras: [...bonus.extras, brutalExtra(target, dmgType ?? '', result.critical, rng, profileOf(target), actor)] };
+  // Görev BOSS-ATOLYESI (A1, 122+): B/P/S türündeki ek zarlar (Sneak Attack, Colossus Slayer, Brutal Strike…) da savunmaya.
+  if (guard && result.hit) bonus = { ...bonus, extras: guardExtras(bonus.extras, guard, profileOf(target)) };
   // Hedefin isabet tepkisi (Görev R1): Shield/Parry ıskalatabilir; Uncanny Dodge, Deflect Attacks hasarı azaltır.
   const melee = !option.ranged;
   const hr = result.hit ? hitReactions(state, {
@@ -391,6 +397,8 @@ export function weaponAttackEvents(
     targetAc: hr?.ac ?? targetAc, hit, critical: hit && result.critical, fumble: result.fumble,
     damageRolls: hit ? result.damage?.rolls ?? [] : [], rawDamage: hit ? rawDamage : 0, appliedDamage: total,
     damageType: dmgType ?? '', damageNote: hit ? adjusted.note : null, targetHpAfter: fx.hpAfter, effects: fx.effects,
+    // Görev BOSS-ATOLYESI (A1): savunma bu isabette işledi (günlük ve önizleme nedeni).
+    ...(guard && hit && (guardedType(dmgType) || bonus.extras.some((x) => guardedType(x.type))) ? { guard } : {}),
     ...(reach.cover ? { cover: reach.cover } : {}), ...(reach.autoMiss ? { autoMiss: reach.autoMiss } : {}),
     ...(hit && penalty?.note ? { penalty: penalty.note } : {}),
     ...(bonus.extras.length > 0 ? { extra: bonus.extras } : {}),

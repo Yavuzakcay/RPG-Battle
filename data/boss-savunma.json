@@ -1,0 +1,5 @@
+{
+  "_not": "Görev BOSS-ATOLYESI (kural sürümü 122+; src/battle/bossSavunma.ts): büyüsüz silah savunmasını (A1 `buyusuzSilah`) aşan güçlendirmelerin kaynak adları. Silahın kendisi büyülüyse (+N, eşya bağı, katalog silahı) ya da saldırı büyü saldırısıysa liste gerekmez. Yapısal kural ayrıca: saldırı/hasar bonusu veren ya da hasarı Radiant yapabilen güçlendirme (`Buff`), silahı değiştiren etki (`weaponOverride`, Shillelagh), eşyanın silah bonusu (`weaponPlus`, Oil of Sharpness), paket büyülü vuruşu (`pkMagic`). Liste yeni güçler içindir (yalnız ad eşleşmesi).",
+  "buyuluKaynaklar": ["Magic Weapon", "Sacred Weapon", "Elemental Weapon", "Holy Weapon", "Shillelagh", "Flame Blade", "Spiritual Weapon", "Arcane Sword"],
+  "bps": ["bludgeoning", "piercing", "slashing"]
+}

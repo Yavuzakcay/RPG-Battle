@@ -294,7 +294,7 @@ export const en: Strings = {
     speedKind: { fly: 'fly', swim: 'swim', climb: 'climb', hover: 'hover' } as Record<string, string>, footprint: 'Footprint', hexes: (n: number) => `${n} hexes`,
     /** KATALOG-DEX-DENGE-HAZIRLIK: catalog monster card (Seal Spirit evolution line, damage immunity/vulnerability, action rows, Phase 2). */
     kat: {
-      evo: 'Evolution', sv: (n: number) => `Lv.${n}`, line: (dmg: string) => `${dmg} line`, immune: 'Damage immunities', vuln: 'Vulnerabilities',
+      evo: 'Evolution', sv: (n: number) => `Lv.${n}`, line: (dmg: string) => `${dmg} line`, immune: 'Damage immunities', vuln: 'Vulnerabilities', defense: 'Defenses', phases: 'Phases',
       phase2: 'Phase 2 (half HP)', melee: 'Melee attack', ranged: 'Ranged attack', reach: (ft: number) => `reach ${ft} ft`,
       range: (ft: number) => `range ${ft} ft`, hit: 'Hit', plus: ' plus ', times: (n: number) => ` ${n} times per turn (Multiattack).`,
       save: (ab: string, dc: number) => `${ab} saving throw, DC ${dc}`, half: ' Half damage on a success.', recharge: (n: number) => ` Recharge ${n}–6.`,
@@ -1189,7 +1189,7 @@ export const en: Strings = {
     timeStop: (who: string, n: number) => `${who}: Time Stop — ${n} turns in a row.`,
     timeStopEnded: (who: string) => `${who}: Time Stop ends.`,
     legendaryUsed: (who: string, what: string, left: number) => `Legendary action: ${who} — ${what} (${left} left).`,
-    phaseChanged: (who: string, note: string | null) => (note ? `${who}: Phase 2 — ${note}` : `${who} enters Phase 2 at half health.`),
+    phaseChanged: (who: string, note: string | null, phase = 2) => (note ? `${who}: Phase ${phase} — ${note}` : phase === 2 ? `${who} enters Phase 2 at half health.` : `${who} enters Phase ${phase}.`),
     shoveWhat: (push: boolean) => (push ? '5 ft push' : 'knock prone'),
     shoveAuto: 'fails automatically', shoveRoll: (d20: string, total: number | null) => `roll ${d20}, total ${total ?? 0}`,
     shove: (a: string, b: string, what: string, ab: string, roll: string, dc: number, result: string) => `${a} → ${b}: shove (${what}). ${ab} saving throw ${roll} / DC ${dc}: ${result}.`,
@@ -1790,7 +1790,7 @@ export const en: Strings = {
       incapacitated: 'Incapacitated: no action, Bonus Action or Reaction; Concentration is broken',
       broken: 'Broken (Morale 0): cannot move or act; attacks against it have Advantage; an ally can rally it',
       bleeding: 'Bleeding', restrained: 'Restrained', charmed: 'Charmed', frightened: 'Frightened',
-      exhaustion: (n: number) => `Exhaustion ${n}`, flying: 'Flying', mounted: 'Riding (on a mount)', ridden: 'Has a rider', swallowed: (by: string) => `Swallowed (inside ${by})`, swallowing: (who: string) => `Has swallowed: ${who}`, hovering: 'Hovering (off the ground)', burrowed: 'Underground (burrowing): can\'t be targeted', invisible: 'Invisible', deafened: 'Deafened', readied: 'Readied: holding their reaction', phase2: 'Phase 2: empowered at half health' },
+      exhaustion: (n: number) => `Exhaustion ${n}`, flying: 'Flying', mounted: 'Riding (on a mount)', ridden: 'Has a rider', swallowed: (by: string) => `Swallowed (inside ${by})`, swallowing: (who: string) => `Has swallowed: ${who}`, hovering: 'Hovering (off the ground)', burrowed: 'Underground (burrowing): can\'t be targeted', invisible: 'Invisible', deafened: 'Deafened', readied: 'Readied: holding their reaction', phase2: 'Phase 2: empowered at half health', phaseN: (n: number) => `Phase ${n}: the boss entered a new stage` },
     outcome: { crit: 'Critical', hit: 'Hit', miss: 'Miss', saved: 'Saved', failed: 'Failed', resisted: 'Resisted', prone: 'Knocked down',
       pushed: 'Pushed', escaped: 'Escaped', stuck: 'Still held', success: 'Success', failure: 'Failure', jumped: 'Jumped', burned: 'Burned', fell: 'Fell' },
   },

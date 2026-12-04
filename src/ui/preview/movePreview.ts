@@ -11,6 +11,7 @@ import type { BattleEvent, BattleState, Command, CommandContext } from '../../ba
 import { visibleReactions, type DiscoveryStore, type PreviewSettings } from '../../app/discovery';
 
 import { flySpeed } from '../../battle/flight';
+import type { DefenseKey } from '../reasons';
 import { walkBudgetHexes } from '../../battle/karar101Surum';
 
 export interface TargetLine {
@@ -33,6 +34,8 @@ export interface TargetLine {
   reasons: string[];
   /** Hedefe gelen hasar türleri (kuru çalıştırma olaylarının `damageType`'ı; çip, ortak simgeli). */
   dtypes: string[];
+  /** Görev BOSS-ATOLYESI (122+): hasarı/etkiyi sıfırlayan ya da yarıya indiren savunma (büyüsüz silah, büyü seviyesi). */
+  defense?: Array<{ key: DefenseKey; vars?: Record<string, number> }>;
 }
 
 export interface MovePreview {
@@ -86,6 +89,16 @@ const reasonsOf = (events: BattleEvent[], targetId: string): string[] => {
   return [...out];
 };
 
+/** Görev BOSS-ATOLYESI: kuru çalıştırmada hedefin savunma nedenleri (`attack_resolved.guard`, `spell_immune`). */
+export function defenseOf(events: BattleEvent[], targetId: string): NonNullable<TargetLine['defense']> {
+  const out = new Map<string, { key: DefenseKey; vars?: Record<string, number> }>();
+  for (const e of events) {
+    if (e.type === 'attack_resolved' && e.targetId === targetId && e.guard) out.set(e.guard, { key: e.guard === 'bagisik' ? 'silahBagisik' : 'silahDirenc' });
+    if (e.type === 'spell_immune' && e.targetId === targetId) out.set('buyu', { key: 'buyuBagisik', vars: { seviye: e.level, n: e.immuneTo } });
+  }
+  return [...out.values()];
+}
+
 /** Fırsat saldırılarının terk edilen altıgeni: yürüyüş yolunda saldıranın erişiminden çıkılan son altıgen. */
 function oaHexes(state: BattleState, cmd: Command, events: BattleEvent[]): Array<{ attackerId: string; at?: Offset }> {
   const mover = 'actorId' in cmd ? cmd.actorId : undefined;
@@ -102,6 +115,17 @@ function oaHexes(state: BattleState, cmd: Command, events: BattleEvent[]): Array
   return out;
 }
 
+/** Görev BOSS-ATOLYESI: büyüden hiç etkilenmeyen (yalnız `spell_immune` olayı olan) hedefin satırı. */
+function immuneOnly(state: BattleState, p: CommandPreview): TargetLine[] {
+  const zero = { min: 0, avg: 0, max: 0 };
+  const seen = new Set(p.targets.map((t) => t.id));
+  const actor = state.combatants[(p.events.find((e) => e.type === 'spell_immune') as { actorId?: string } | undefined)?.actorId ?? ''];
+  return p.events.filter((e): e is Extract<BattleEvent, { type: 'spell_immune' }> => e.type === 'spell_immune' && !seen.has(e.targetId))
+    .filter((e, i, xs) => xs.findIndex((x) => x.targetId === e.targetId) === i)
+    .map((e) => ({ id: e.targetId, name: state.combatants[e.targetId]?.name ?? e.targetId, ally: !!actor && state.combatants[e.targetId]?.side === actor.side, self: false,
+      damage: zero, healing: zero, killP: 0, conditions: [], reasons: [], dtypes: [], defense: defenseOf(p.events, e.targetId) }));
+}
+
 /** Tepkimesiz durum (keşfedilmemiş tepkimenin sonucu sızmasın). */
 const noReactions = (s: BattleState): BattleState => ({ ...s, yuzeyEtkilesimi: false });
 
@@ -114,7 +138,7 @@ export function movePreview(state: BattleState, cmd: Command, ctx: CommandContex
   const oa = oaHexes(state, cmd, p.events);
   return {
     ok: p.ok, ...(p.error ? { error: p.error } : {}),
-    lines: p.targets.map((t) => {
+    lines: p.targets.map((t): TargetLine => {
       const sv = p.events.find((e): e is Extract<BattleEvent, { type: 'save_resolved' }> => e.type === 'save_resolved' && e.targetId === t.id);
       return {
         id: t.id, name: state.combatants[t.id]?.name ?? t.id, ally: t.ally, self: t.self,
@@ -125,8 +149,9 @@ export function movePreview(state: BattleState, cmd: Command, ctx: CommandContex
         ...(t.movedTo ? { movedTo: t.movedTo } : {}), ...(t.teleportedTo ? { teleportedTo: t.teleportedTo } : {}),
         reasons: reasonsOf(p.events, t.id),
         dtypes: t.damage.max > 0 ? damageTypesOf(p.events, t.id) : [],
+        ...(defenseOf(p.events, t.id).length ? { defense: defenseOf(p.events, t.id) } : {}),
       };
-    }),
+    }).concat(immuneOnly(state, p)),
     friendlyFire: p.friendlyFire, selfDamage: p.selfDamage,
     opportunity: p.opportunity.map((o, i) => ({ ...o, ...(oa[i]?.at ? { at: oa[i]?.at } : {}) })),
     reactions: vis.shown, mystery: vis.hidden.length > 0 && set.hints,

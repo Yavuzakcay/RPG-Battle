@@ -82,7 +82,7 @@ export function k109PhaseEvents(state: BattleState, c: Combatant): BattleEvent[]
 /** Faz 2'deki bossun tur başı çağrısı (en çok `max` canlı çağrı). */
 export function phaseTurnStartEvents(state: BattleState, id: string): BattleEvent[] {
   const c = state.combatants[id];
-  if (!c || !katalog109On(state) || c.faz !== 2 || c.hp <= 0) return [];
+  if (!c || !katalog109On(state) || (c.faz ?? 1) < 2 || c.hp <= 0) return [];
   const t = gucOf(state, gucKimligi(c))?.faz2?.turBasiCagir;
   if (!t) return [];
   const alive = Object.values(state.combatants).filter((o) => o.summon?.by === c.id && o.summon.spellId === `k109:faz2t-${t.monster}` && o.hp > 0 && !o.summon.gone).length;
