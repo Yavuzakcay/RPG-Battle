@@ -185,6 +185,8 @@ import { battleSoundScene, leaveBattleEnd, playEndJingle, useSceneRequest } from
 import { liveFinish } from './ui/audio/battleEnd';
 import { endVideoPlan, type EndVideoPlan } from './ui/endVideoPlan';
 import { storedEndVideo } from './ui/endVideoSetting';
+import { bossIntroPlan } from './ui/bossIntroPlan';
+import { storedBossIntro } from './ui/bossIntroSetting';
 import { SoundPanel } from './ui/SoundPanel';
 
 // Zar tepsisi (animasyon) ayrı, tembel parça: ilk zar atılınca yüklenir.
@@ -199,6 +201,7 @@ const EndFx = lazy(() => import('./ui/EndFx'));
 const FxShots = lazy(() => import('./ui/fx/FxLayer').then((m) => ({ default: m.FxShots })));
 const FxGround = lazy(() => import('./ui/fx/FxLayer').then((m) => ({ default: m.FxGround })));
 const EndVideo = lazy(() => import('./ui/EndVideo'));
+const BossIntro = lazy(() => import('./ui/BossIntro'));
 // Görev SWARM95: sürü parçacıkları (yalnız görünüm, tembel parça).
 const SwarmMotes = lazy(() => import('./ui/SwarmMotes'));
 // Kuyruk K58: hamle önizleme kartı (tembel).
@@ -919,6 +922,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const [endFx, setEndFx] = useState<'victory' | 'defeat' | null>(null);
   // Görev U3: canlı bitişte sonuç ekranından önce başlık videosu (müzik söndükten sonra açılır; bitince ya da dokununca kapanır).
   const [endVideo, setEndVideo] = useState<{ plan: EndVideoPlan; shown: boolean } | null>(null);
+  // Görev KESIM-VE-EKLEME D: boss giriş kartı, ekran açılırken bir kez (yeni savaşta; savaşa, kayda ve replay'e girmez).
+  const [bossIntro, setBossIntro] = useState(() => bossIntroPlan(state, { enabled: storedBossIntro(), reducedMotion: reduceMotion }));
   const lastStatus = useRef(state.status);
   // Görev U2: ezgi bu ekran açılışı için bir kez (savaş kimliği her savaşta aynı olabilir); ekran kapanınca ezgi kısılır.
   const endKey = useRef(`${state.id}:${Date.now()}:${Math.random()}`);
@@ -3703,6 +3708,11 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
 {inPt(<>
           {setup && <button className="hud-cta" data-testid="battle-start" onClick={startBattle}>{B.start}</button>}
           </>, ptBar)}
+          {bossIntro && (
+            <Suspense fallback={<div className="boss-intro-cover" aria-hidden="true" />}>
+              <BossIntro plan={bossIntro} label={B.bossIntroSkip} onDone={() => setBossIntro(null)} />
+            </Suspense>
+          )}
           {endVideo?.shown && state.status === 'finished' && (
             <Suspense fallback={null}>
               <EndVideo plan={endVideo.plan} label={B.endVideoSkip} stopJingle={leaveBattleEnd} onDone={() => setEndVideo(null)} />

@@ -60,6 +60,8 @@ export const selectableKatalogMonsters = (): Monster[] => katalogMonsters.filter
  * ile aynı biçim. `loadMonsters` doldurur; `data/monsterEnv.ts` `monsterEnv`/`fitsMap` SRD tablosunda olmayan kimliği buradan okur.
  */
 export const katalogEnvs = new Map<string, { id: string; ad: string; cr: string; crSayi: number; tema: string; ortam: string[] }>();
+/** Görev KESIM-VE-EKLEME D: boss giriş kartı görseli (canavar kimliği → `public/` yolu; ek canavar dosyalarının `giris` alanı), `loadMonsters` doldurur. */
+export const bossGiris = new Map<string, string>();
 /**
  * Canavar saldırı ek etkileri (`data/attack-riders.json`, battle/riders.ts okur). Yalnızca canavarlarla
  * birlikte gerekir; aynı tembel yüklemede doldurulur.
@@ -84,13 +86,14 @@ export function loadMonsters(): Promise<Monster[]> {
     if (katalogMonsters.length === 0) {
       // Görev KESIM-VE-EKLEME: yeni yaratıklar (`kaynak: yeni-1`) da aynı dizide; grup ve ortamları `katalogEnvs`'e.
       // Füzyon hayvanlar (`kaynak: fuzyon`, `data/canavarlar-fuzyon.json`) da; grupları "Füzyon".
-      type Ek = { canavarlar: Monster[]; yer: Record<string, { tema: string; ortam: string[] }> };
+      type Ek = { canavarlar: Monster[]; yer: Record<string, { tema: string; ortam: string[] }>; giris?: Record<string, string> };
       const ekler = [yn.default as unknown as Ek, fz.default as unknown as Ek];
       const list = [...(k.default as unknown as { canavarlar: Monster[] }).canavarlar, ...(kd.default as unknown as { canavarlar: Monster[] }).canavarlar,
         ...ekler.flatMap((e) => e.canavarlar)];
       katalogMonsters.push(...list);
       const crSayi = (cr: string) => { const [a, b] = cr.split('/').map(Number); return b ? (a ?? 0) / b : (a ?? 0); };
       for (const e of ekler) {
+        for (const [id, img] of Object.entries(e.giris ?? {})) bossGiris.set(id, img);
         for (const c of e.canavarlar) {
           const y = e.yer[c.id];
           if (y) katalogEnvs.set(c.id, { id: c.id, ad: c.name, cr: c.cr, crSayi: crSayi(c.cr), tema: y.tema, ortam: y.ortam });

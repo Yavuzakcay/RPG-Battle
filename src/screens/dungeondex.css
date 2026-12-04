@@ -24,6 +24,8 @@
 .dex-hp { white-space: nowrap; } /* DEX-TUR-AD-SON: başlık parçası kırılmaz, satır yalnız " · " ayracında kırılır */
 .dex-row.on { border-color: var(--acc); box-shadow: inset 4px 0 0 var(--acc); }
 .dex-more { width: 100%; margin-top: 8px; min-height: 48px; }
+/* Görev KESIM-VE-EKLEME D: boss giriş görseli kartın üst bandı (geniş görsel, ortadan kırpılır). */
+.dex-banner { display: block; width: 100%; aspect-ratio: 16 / 6; object-fit: cover; object-position: 60% 50%; border-radius: 10px; margin: 0 0 8px; background: #000; }
 .dex-card h2 { margin: 2px 0 0; font-size: 22px; }
 .dex-alt { margin: 0; color: var(--mute); }
 .dex-header { margin: 4px 0 6px; font-weight: 600; color: var(--acc); }

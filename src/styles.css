@@ -738,6 +738,20 @@ li.soft-warn { color: #9a7a3a; border-left: 3px dashed #c9a24d; padding-left: 8p
 @keyframes end-video-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes end-video-out { from { opacity: 1; } to { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .end-video-dim, .end-video.blend .end-video-media { animation: none; } }
+/* Görev KESIM-VE-EKLEME D: boss giriş kartı (tam ekran görsel + ad, haritadan önce; dokununca geçer; yalnız görünüm). */
+.boss-intro, .boss-intro-cover { position: fixed; inset: 0; z-index: 70; background: #000; }
+.boss-intro { cursor: pointer; overflow: hidden; display: flex; align-items: flex-end; justify-content: center; outline: none; animation: boss-intro-in var(--boss-intro-fade, 450ms) ease both; }
+.boss-intro-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; animation: boss-intro-zoom var(--boss-intro-hold, 2600ms) ease-out both; }
+.boss-intro::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0) 45%); pointer-events: none; }
+.boss-intro-name { position: relative; z-index: 1; margin: 0 16px calc(6vh + env(safe-area-inset-bottom, 0px)); font-size: clamp(30px, 6vw, 64px); font-weight: 700; letter-spacing: 0.04em; color: #f4e6c4; text-shadow: 0 2px 14px #000, 0 0 3px #000; text-align: center; animation: boss-intro-name 700ms ease-out 250ms both; }
+.boss-intro.leaving { animation: boss-intro-out var(--boss-intro-fade, 450ms) ease both; }
+.boss-intro.still, .boss-intro.still .boss-intro-img, .boss-intro.still .boss-intro-name { animation: none; }
+@media (orientation: portrait) { .boss-intro-img { object-fit: contain; } }
+@keyframes boss-intro-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes boss-intro-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes boss-intro-zoom { from { transform: scale(1.08); } to { transform: scale(1); } }
+@keyframes boss-intro-name { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .boss-intro, .boss-intro-img, .boss-intro-name { animation: none; } }
 .end-fx { position: absolute; inset: 0; z-index: 8; pointer-events: none; overflow: hidden; }
 .end-fx-glow { position: absolute; inset: 0; opacity: 0; animation: endfx-glow 3.6s ease-out forwards; }
 .end-fx.victory .end-fx-glow { background: radial-gradient(circle at 50% 40%, rgba(255, 212, 0, 0.45), rgba(255, 212, 0, 0) 60%); }

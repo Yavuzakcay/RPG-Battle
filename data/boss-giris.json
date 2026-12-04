@@ -1,0 +1,6 @@
+{
+ "_not": "Görev KESIM-VE-EKLEME D: boss giriş kartı (yalnız arayüz; savaş durumuna, kayda ve replay'e girmez). Savaş ekranı açılırken (kurulum ya da 1. tur) düşman tarafında `giris` görseli olan bir canavar varsa harita görünmeden tam ekran görsel + boss adı; `sureMs` sonra ya da dokununca geçer. Hareketi azalt: hareketsiz kare `azaltMs`. Görsel eşlemesi canavar dosyasında (`data/canavarlar-yeni.json` `giris`, kimlik → public/ yolu). Ayar: Ayarlar ▸ Savaş ekranı ▸ Boss giriş kartı (`src/ui/bossIntroSetting.ts`).",
+ "sureMs": 2600,
+ "azaltMs": 1500,
+ "gecisMs": 450
+}

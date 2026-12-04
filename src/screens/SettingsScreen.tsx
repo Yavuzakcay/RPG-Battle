@@ -12,6 +12,7 @@ import { useState } from 'react';
 import { LANGS, getLang, setLang, t, useLang } from '../i18n';
 import { textOf } from '../rules/subclasses';
 import { saveEndVideo, storedEndVideo } from '../ui/endVideoSetting';
+import { saveBossIntro, storedBossIntro } from '../ui/bossIntroSetting';
 import { saveMapTint, storedMapTint } from '../ui/mapTintSetting';
 import { saveCityView, storedCityView } from '../ui/cityViewSetting';
 import { saveGlyphs, storedGlyphs } from '../ui/glyphSetting';
@@ -44,6 +45,7 @@ export function SettingsScreen(props: { onBack: () => void; onChanged?: () => vo
   const [rows, setRows] = useState<PackRow[]>(() => applyStoredContent());
   const [results, setResults] = useState<ImportResult[]>([]);
   const [video, setVideo] = useState<boolean>(storedEndVideo);
+  const [bossIntro, setBossIntro] = useState<boolean>(storedBossIntro);
   const [seruvenMenu, setSeruvenMenu] = useState<boolean>(seruvenMenuEnabled);
   // SADE-6: Yolculuk cihaz ayarı (eskiden oda kurallarında); oda örtüsünden değil cihazdan okunur.
   const [journey, setJourney] = useState<boolean>(journeyEnabled);
@@ -104,6 +106,7 @@ export function SettingsScreen(props: { onBack: () => void; onChanged?: () => vo
           {pv.on && <div className="set-sub"><SegRow label={U.detail} value={pv.detail} options={[{ value: 'kisa', label: U.short }, { value: 'tam', label: U.full }]} onChange={(detail) => setPvs({ detail })} /></div>}
           <OnOffRow label={U.glyphs} help={U.glyphsHelp} value={glyphs} on={U.on} off={U.off} onChange={(on) => { saveGlyphs(on); setGlyphs(on); }} />
           <OnOffRow label={U.video} help={U.videoHelp} value={video} on={U.on} off={U.off} onChange={(on) => { saveEndVideo(on); setVideo(on); }} />
+          <OnOffRow label={U.bossIntro} help={U.bossIntroHelp} value={bossIntro} on={U.on} off={U.off} onChange={(on) => { saveBossIntro(on); setBossIntro(on); }} />
           <div className="set-row">
             <div className="set-text"><strong>{U.book}</strong></div>
             <div className="set-seg"><button type="button" className="ghost" onClick={() => setView('book')}>{U.bookOpen} {found.found}/{found.total}</button></div>

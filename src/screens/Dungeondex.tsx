@@ -368,6 +368,8 @@ function Card(props: { entry: DexEntry; onLink: (l: DexLink) => void }) {
   const pro = proSections(e, lang);
   return (
     <article className="dex-card" data-testid="dex-card" aria-label={e.name}>
+      {/* Görev KESIM-VE-EKLEME D: boss giriş kartının görseli sayfanın üst bandı (yalnız görünüm). */}
+      {e.banner && <img className="dex-banner" data-testid="dex-banner" src={`${BASE}${e.banner}`} alt="" decoding="async" draggable={false} />}
       <h2>{e.name}<GlyphBadges list={e.glif} /></h2>
       {e.alt && <p className="dex-alt">{e.alt}</p>}
       <p className="dex-header">{keepStats(e.header)}</p>

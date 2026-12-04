@@ -217,6 +217,12 @@ describe('Dungeondex ekranı', () => {
       expect(e).toContain('Spells');
     } finally { setLang('tr'); }
   });
+  it('KESIM-VE-EKLEME D: boss giriş görseli Gonca-i Bükrek sayfasının üst bandı; diğer kartlarda bant yok', () => {
+    const m = html({ cat: 'canavar', id: 'gonca-i-bukrek' });
+    expect(m).toContain('data-testid="dex-banner"');
+    expect(m).toContain('boss-giris/gonca-i-bukrek.webp');
+    expect(html({ cat: 'canavar', id: 'goblin' })).not.toContain('dex-banner');
+  });
   it('alt sınıf listesi: yüklü sayı beklenenin altındaysa "içerik eksik" notu, çökmez', () => {
     const m = html({ cat: 'altsinif', id: null });
     if (dex.altsinif.length < 120) expect(m).toContain('İçerik eksik');
