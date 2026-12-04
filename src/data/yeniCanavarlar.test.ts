@@ -15,6 +15,10 @@ import { getMonster, katalogEnvs, loadMonsters, monsters, selectableKatalogMonst
 import yeniJson from '../../data/canavarlar-yeni.json';
 import gorselJson from '../../data/yeni-canavar-gorsel.json';
 import efsanevi from '../../data/efsanevi.json';
+import crAyar from '../../data/boss-cr-ayar.json';
+
+/** ANLATI-VE-MEKANIK 7: ölçüm ayar turu (düğme CR, `data/boss-cr-ayar.json` `kaydir`); tablo CR'si + kaydırma. */
+const KAYDIR = (crAyar as unknown as { kaydir: Record<string, number> }).kaydir;
 
 type Yer = { tema: string; ortam: string[] };
 type Gorunum = { id: string; ad: { tr: string; en: string }; dosya: string; savas?: boolean };
@@ -56,7 +60,7 @@ describe('KESIM-VE-EKLEME: yeni yaratık kayıtları', () => {
       const [rol, size, tur, cr] = TABLO[m.id]!;
       expect(m.id, m.id).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
       expect(monsters.some((x) => x.id === m.id), m.id).toBe(false);
-      expect([m.size, m.creatureType, m.cr, Y.taban[m.id]!.rol], m.id).toEqual([size, tur, String(cr), rol]);
+      expect([m.size, m.creatureType, m.cr, Y.taban[m.id]!.rol], m.id).toEqual([size, tur, String(cr + (KAYDIR[m.id] ?? 0)), rol]);
       expect(getMonster(m.id).kaynak, m.id).toBe('yeni-1');
       // ANLATI-VE-MEKANIK 1: imzalar `scripts/lib/yeni-imza.mjs`'ten yazıldı; "bekliyor" kalmadı.
       expect(m.imza, m.id).toBe('var');

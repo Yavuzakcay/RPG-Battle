@@ -2,6 +2,23 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: ANLATI-VE-MEKANIK 7 (2026-12-04, kural sürümü 122) — yeni yaratık bossları, ayar düğmesi CR (tek tur)
+
+`npm run sim:liste`, 100 tohum, eşliksiz, Normal, `boss-hedef`; harita yaratığın bölgesinden; parti seviyesi CR'den. Ayar turu: ≥%90 → +3
+(`data/boss-cr-ayar.json`). Özel kuralı planlı olan bosslar ölçülmedi. Ayrıntı `harita/belgeler/YENI-YARATIK-MEKANIK.md` §7.
+
+| Boss | Harita | Parti sv. | CR önce → sonra | Önce | Sonra | Hedef | Durum |
+|---|---|---|---|---|---|---|---|
+| Kemik Bekçisi | Orman — Kemik Açıklığı | 8 | 10 → 13 | 98% | **95%** | 45–65 | kolay; parti verisi eksik (levels.8 yok), güvenilmez |
+| Zincirli Heykel | Çöl | 8 | 10 → 13 | 94% | **87%** | 45–65 | kolay; parti verisi eksik, güvenilmez |
+| Lanetli Kral | Çöl | 10 | 12 → 15 | 100% | **98%** | 45–65 | kolay |
+| Girdap Ağzı | Gemi Enkazı | 12 | 15 → 18 | 100% | **100%** | 45–65 | kolay |
+| Yürüyen Koru | Orman | 12 | 15 → 18 | 100% | **100%** | 45–65 | kolay |
+| Lanetli Zindancı | Çöl | 13 | 16 → 19 | 100% | **100%** | 45–65 | kolay |
+| Gonca-i Bükrek | Çöl | 20 | 27 (onaylı sabit) | 16% | — | 35–50 | zor; ayarlanmadı |
+
+Hepsi aralık dışı; DENGE-DUZELT 4'teki gibi orta seviyede tek boss eğriyle kolay (≈+8 CR gerekir). Karar bekliyor (DECISIONS.md ANLATI-VE-MEKANIK).
+
 ## Not: DENGE-DUZELT 6 (2026-12-04, kural sürümü 121) — Tarvok ve Mora can eki ızgarası yeniden (yalnız ölçüm)
 
 Tablolar `harita/belgeler/BOSS-CAN-EK.md` (boss-hedef, Çöl, eşliksiz, Normal, 100 tohum; can eki parametreyle, veriye yazılmadı).

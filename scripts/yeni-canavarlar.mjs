@@ -7,7 +7,7 @@
 // Bu görevde imza özellik, özel kural ve yeni mekanik YOK; 2. görev (ANLATI-VE-MEKANIK) bu tabloyu ve belgeyi genişletir.
 // Görseller: data/yeni-canavar-gorsel.json (scripts/yeni-canavar-gorsel.mjs keser).
 import fs from 'node:fs';
-import { egri } from './lib/boss-egri.mjs';
+import { AYAR, egri } from './lib/boss-egri.mjs';
 import { ANLATI } from './lib/yeni-anlati.mjs';
 import { EN_TUR, P, aciklamaYaz, avg, belgeBolumu, damageText, efsaneviYaz, featKey, mod, profOf, slug, spaced, TR_TUR, zarYaz } from './lib/katalog-cikti.mjs';
 import { IMZA } from './lib/yeni-imza.mjs';
@@ -324,7 +324,9 @@ function kayit(y) {
 
 // ------------------------------------------------------------------ çıktı
 const GORSEL = JSON.parse(fs.readFileSync(P('data/yeni-canavar-gorsel.json'), 'utf8'));
-const DEFS = YARATIKLAR.map(kayit);
+// ANLATI-VE-MEKANIK 7: ölçüm ayar turu, düğme CR (`data/boss-cr-ayar.json` `kaydir`; DENGE-DEVAM ile aynı düğme). Kaydırılan kaydın
+// bütün değerleri yeni CR'nin eğrisinden; sabit sayılı kayıt (Gonca-i Bükrek) kaydırılmaz.
+const DEFS = YARATIKLAR.map((y) => kayit(AYAR[y.id] && !y.sabit ? { ...y, cr: y.cr + AYAR[y.id] } : y));
 for (const d of DEFS) {
   const g = GORSEL.yaratik?.[d.y.id];
   if (!g) { console.warn(`görsel yok: ${d.y.id}`); continue; }

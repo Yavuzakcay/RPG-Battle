@@ -2,6 +2,33 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ANLATI-VE-MEKANIK: yeni yaratık imzaları, D1–D15 denetimi, kum pususu yaratığı (kural sürümü 122), anlatı ve ölçüm (2026-12-04; kayıt sürümü 31 değişmedi)
+
+- **İmzalar veride** (`scripts/lib/yeni-imza.mjs` tek kaynak, üretici `node scripts/yeni-canavarlar.mjs` → `data/canavarlar-yeni.json`
+  `imza: var`, `canavar-yetenekleri.json`, `katalog-gucler.json` (`python scripts/katalog-gucler.py` `gucler` tablosunu birleştirir),
+  `efsanevi.json`, `monster-reactions.json`, açıklamalar TR/EN). Yeni motor mekaniği yok: yalnız mevcut kancalar (rider, A2 eki,
+  canavar yeteneği, K109 aura/bağlı alan, tepki, faz 2, efsanevi eylem). Sayılar eğriden; ek hasar ve yeni saldırılar tur hasarını
+  eğride tutar. Motor karşılığı olmayan 31 parça "(planlı)" satırı (Dungeondex'te görünür); yaratık o kısım olmadan dövüşür.
+  KANCA-122 bitmediği için `canCal`, `dcKademe`, `ozel.relentless` isteyenler planlı. Ayrıntı `harita/belgeler/YENI-YARATIK-MEKANIK.md`.
+- **Sekiz Claude önerisi imza** (Göl Atı, Batak Yayını, Sülük Anası, Boğulmuş Tayfa, Gemi Kurdu, Girdap Ağzı, Yürüyen Koru, Boynuzlu
+  Avcı) kullanıcı onayı bekliyor. Sülük Anası'nın çağrısı `swarm-of-insects` ×2 (SRD'de sülük sürüsü yok).
+- **D1–D15:** hiçbiri "yalnız veri" değil (D14'ün pusu kısmı veriyle yazılabilir ama yaratık seçimi denge kararı; dokunulmadı).
+  Önerilen sıra raporda.
+- **Füzyonlar Wild Shape havuzu dışında** (D12: havuzlar yalnız SRD `monsters` listesini görür; kod gerekir, dokunulmadı).
+- **Kural sürümü 122** (`src/battle/kumPusu122Surum.ts`): `wormAmbush` yaratığı kuralın `canavar` parametresinden (varsayılan
+  Ankheg); Vaha Bükrek Yavrusu; 121 ve altı Ankheg. Regresyon: Çöl/Kale/Mağara 121 = 122, Vaha %100 → %90.
+- **Anlatı** TR/EN (`scripts/lib/yeni-anlati.mjs` → `anlati` tabloları; Dungeondex kart açıklaması `katalogAnlati`). Ayı Köpek beyaz.
+- **CR tespiti** (`npx vite-node scripts/yeni-cr-tablo.ts`): statlar değişmedi; bossların tahminci sapması efsanevi eylem/LR'nin
+  sayılmamasından.
+- **Ölçüm** (planlı kuralı olmayan 6 boss + Gonca-i Bükrek, 100 tohum, `boss-hedef`): tek ayar turu, düğme CR (`data/boss-cr-ayar.json`
+  `kaydir` +3; üretici kaydırılan kaydı yeni CR'nin eğrisinden üretir, Gonca'nın sabit sayıları hariç). Sonra da altısı %87–100
+  (kolay), Gonca %16 (zor); hepsi DENGE.md'de, karar kullanıcıda. CR 10 satırları 8. seviyede ölçüldü: hiçbir partide `levels.8` yok,
+  "parti verisi eksik, güvenilmez".
+- **İleride:** planlı kurallar (D1–D15 ve KANCA-122 alanları; raporun §1 ve §3), idam festivali, çöl altı kütüphanesi, dağ eteklerindeki
+  arena ve altındaki gizli dungeon, ejder mezarı haritası, Koro-yı Nisyan'ın kasabadaki ipucu sahneleri, Yâr-ı Kadim'in kamp ateşi
+  sahnesi, Serüven'de Büyük suç → Kadı → Zindancı → Cellat zinciri, silahların Serüven'deki yerleri, Cuggul ve iblis statları,
+  `boss-hedef` partisine 8. seviye yaması.
+
 ## KESIM-VE-EKLEME: yeni görseller kesildi, 35 yaratık, 26 füzyon, 5 silah ve boss giriş kartı (2026-12-04; kural sürümü 121 ve kayıt sürümü 31 değişmedi)
 
 - **Kapsam** (A1 `9f9b8590`, A2 `b184b8b1`, B `48b639ef`, C `268a46ae`, D `5fe9b7cd`, F):

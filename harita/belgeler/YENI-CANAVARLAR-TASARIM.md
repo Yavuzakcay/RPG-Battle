@@ -59,11 +59,11 @@ Görseller `node scripts/yeni-canavar-gorsel.mjs` ile kesilir (`data/yeni-canava
 | yar-i-kadim | Old Friend / Yâr-ı Kadim | tekil | M | aberration | 9 | 18 | 159 | +9 | 16 | 50 / 49 | 30 ft | Walking Stick 6d6+5; Clutching Hands 4d8+5 | — | Kamp ateşi |
 | han-i-yagma | The Hungry Inn / Han-ı Yağma | boss | H | construct | 9 | 18 | 159 | +9 | 16 | 57 / 58 | 0 ft | Bite 4d12+5; Tongue 5d8+5 | 1 | Yerleşimler |
 | drowned-crew | Drowned Crew / Boğulmuş Tayfa | bölük | H | undead | 9 | 18 | 159 | +9 | 16 | 50 / 49 | 40 ft, yüzme 30 | Cutlass 4d8+5; Hook 6d6+5 | — | Deniz |
-| bone-keeper | Bone Keeper / Kemik Bekçisi | boss | H | undead | 10 | 18 | 178 | +10 | 17 | 60 / 56 | 40 ft | Claw 5d8+6; Antler Gore 4d10+6 | 1 | Orman |
-| statue-golem | Chained Colossus / Zincirli Heykel | boss | H | construct | 10 | 18 | 178 | +10 | 17 | 60 / 56 | 40 ft | Slam 4d10+6 ×2; Chain Sweep 12d8 (tek) | 1 | Çöl |
+| bone-keeper | Bone Keeper / Kemik Bekçisi | boss | H | undead | 13 | 18 | 190 | +11 | 18 | 67 / 70 | 40 ft | Claw 4d8+6 ×2; Antler Gore 3d10+6 | 2 | Orman |
+| statue-golem | Chained Colossus / Zincirli Heykel | boss | H | construct | 13 | 18 | 190 | +11 | 18 | 67 / 66 | 40 ft | Slam 3d10+6 ×3; Chain Sweep 13d8 (tek) | 2 | Çöl |
 | mire-catfish | Mire Catfish / Batak Yayını | pusu | H | monstrosity | 10 | 18 | 178 | +10 | 17 | 52 / 49 | 40 ft, yüzme 40 | Bite 3d12+6; Tail 4d8+6; Shock 9d10 (tek) | — | Bataklık |
 | cursed-gladiator | Cursed Gladiator / Lanetli Gladyatör | boss | L | monstrosity | 11 | 18 | 182 | +10 | 17 | 62 / 63 | 40 ft | Stocks 3d10+6 ×2; Fist 3d8+6 | 1 | Lanetliler |
-| cursed-king | Cursed King / Lanetli Kral | boss | M | undead | 12 | 18 | 186 | +11 | 18 | 64 / 61 | 30 ft | Rotting Fist 3d8+7 ×2; Claw 4d6+7; Wail 11d8 (tek) | 1 | Lanetliler |
+| cursed-king | Cursed King / Lanetli Kral | boss | M | undead | 15 | 19 | 210 | +12 | 19 | 71 / 74 | 30 ft | Rotting Fist 4d8+7 ×2; Claw 5d6+7; Wail 12d8 (tek) | 2 | Lanetliler |
 | zulmet | Zulmet / Zulmet | boss | L | aberration | 12 | 18 | 186 | +11 | 18 | 64 / 63 | 40 ft | Claw 3d8+7 ×2; Bite 3d10+7 | 1 | Derinlikler |
 | hullworm | Hullworm / Gemi Kurdu | tekil | H | monstrosity | 12 | 20 | 167 | +11 | 18 | 56 / 58 | 40 ft, yüzme 40 | Bite 2d12+7 ×2; Ram 2d10+7; Beam Sweep 10d10 (tek) | — | Deniz |
 | cursed-oathbreaker | Cursed Oathbreaker / Lanetli Yemin Bozan | boss | L | undead | 13 | 18 | 190 | +11 | 18 | 67 / 62 | 60 ft | Longsword 2d8+6 ×2; Hooves 4d8+6 | 2 | Lanetliler |
@@ -73,9 +73,9 @@ Görseller `node scripts/yeni-canavar-gorsel.mjs` ile kesilir (`data/yeni-canava
 | efsunbaga | Spelltoad / Efsunbağa | boss | H | monstrosity | 14 | 19 | 200 | +12 | 19 | 69 / 65 | 40 ft | Bite 2d12+7 ×2; Tongue 4d8+7 | 2 | Buzul |
 | horned-huntsman | Horned Huntsman / Boynuzlu Avcı | boss | M | fey | 14 | 19 | 200 | +12 | 19 | 69 / 75 | 30 ft | Longbow 4d8+7 ×3; Hunting Knife 5d6+7 (tek) | 2 | Orman |
 | cursed-judge | Cursed Judge / Lanetli Kadı | boss | L | undead | 15 | 19 | 210 | +12 | 19 | 71 / 74 | 40 ft | Scepter 4d8+7 ×2; Grasp 5d6+7 | 2 | Lanetliler |
-| maelstrom-maw | Maelstrom Maw / Girdap Ağzı | boss | H | monstrosity | 15 | 19 | 210 | +12 | 19 | 71 / 77 | 5 ft, yüzme 20 | Bite 3d12+7 ×2; Tendril 4d8+7; Anchor Fling 3d10+7 (tek) | 2 | Deniz |
-| walking-grove | Walking Grove / Yürüyen Koru | boss | H | plant | 15 | 19 | 210 | +12 | 19 | 71 / 71 | 40 ft | Branch Slam 3d10+7 ×2; Root Lash 4d8+7; Boulder Throw 3d10+7 (tek) | 2 | Orman |
-| cursed-jailer | Cursed Jailer / Lanetli Zindancı | boss | H | aberration | 16 | 19 | 230 | +13 | 20 | 74 / 74 | 40 ft | Cage Slam 3d10+8 ×2; Chain 4d8+8 | 2 | Lanetliler |
+| maelstrom-maw | Maelstrom Maw / Girdap Ağzı | boss | H | monstrosity | 18 | 19 | 278 | +14 | 21 | 79 / 84 | 5 ft, yüzme 20 | Bite 2d12+8 ×2; Tendril 3d8+8 ×2; Anchor Fling 2d10+8 (tek) | 3 | Deniz |
+| walking-grove | Walking Grove / Yürüyen Koru | boss | H | plant | 18 | 19 | 278 | +14 | 21 | 79 / 80 | 40 ft | Branch Slam 2d10+8 ×2; Root Lash 3d8+8 ×2; Boulder Throw 2d10+8 (tek) | 3 | Orman |
+| cursed-jailer | Cursed Jailer / Lanetli Zindancı | boss | H | aberration | 19 | 20 | 307 | +14 | 21 | 83 / 80 | 40 ft | Cage Slam 2d10+8 ×2; Chain 3d8+8 ×2 | 3 | Lanetliler |
 | koro-yi-nisyan | Choir of Oblivion / Koro-yı Nisyan | boss | H | aberration | 17 | 19 | 250 | +14 | 21 | 76 / 72 | 40 ft | Bite 2d10+8 ×2; Slam 2d8+8 ×2; Frost Breath 17d8 (tek) | 3 | Yerleşimler |
 | gonca-i-bukrek | Gonca-i Bükrek / Gonca-i Bükrek | büyük boss | G | monstrosity | 27 | 24 | 610 | +18 | 25 | 120 / 122 | 50 ft, kazma 40 | Bite 3d12+10 ×2; Body Slam 4d10+10 ×2; Sand Spray 22d10 (tek) | 4 | Çöl |
 <!-- /uret:yeni-stat -->

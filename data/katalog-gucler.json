@@ -2486,7 +2486,7 @@
      "trigger": "turnStart",
      "save": {
       "ability": "str",
-      "dc": 19
+      "dc": 21
      },
      "cesaret": 0,
      "effect": {
@@ -2498,8 +2498,8 @@
    "ekler": {
     "Bite": {
      "swallow": {
-      "dice": "8d6",
-      "escapeDc": 19,
+      "dice": "9d6",
+      "escapeDc": 21,
       "type": "acid",
       "escapeDamage": 40,
       "maxSize": "L",

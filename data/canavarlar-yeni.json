@@ -1012,51 +1012,51 @@
    "name": "Bone Keeper",
    "size": "H",
    "ac": 18,
-   "hp": 178,
+   "hp": 190,
    "speed": 40,
    "avatar": "boss/bone-keeper.webp",
    "abilities": {
     "str": 22,
     "dex": 8,
-    "con": 23,
+    "con": 24,
     "int": 8,
     "wis": 12,
     "cha": 8
    },
    "saves": {
-    "str": 10,
-    "con": 10,
-    "wis": 5
+    "str": 11,
+    "con": 12,
+    "wis": 6
    },
    "skills": {
-    "perception": 5
+    "perception": 6
    },
    "darkvision": 60,
-   "cr": "10",
+   "cr": "13",
    "multiattack": true,
    "attacks": [
     {
      "name": "Claw",
-     "bonus": 10,
-     "damage": "28 (5d8 + 6) Slashing damage.",
-     "damageDice": "5d8+6",
+     "bonus": 11,
+     "damage": "24 (4d8 + 6) Slashing damage.",
+     "damageDice": "4d8+6",
      "damageType": "slashing",
      "ranged": false,
      "reachFt": 15,
-     "repeat": 1
+     "repeat": 2
     },
     {
      "name": "Antler Gore",
-     "bonus": 10,
-     "damage": "28 (4d10 + 6) Piercing damage.",
-     "damageDice": "4d10+6",
+     "bonus": 11,
+     "damage": "22 (3d10 + 6) Piercing damage.",
+     "damageDice": "3d10+6",
      "damageType": "piercing",
      "ranged": false,
      "reachFt": 10,
      "repeat": 1
     }
    ],
-   "traits": "Legendary Resistance (1/Day). Multiattack: The Bone Keeper makes one Claw attack and one Antler Gore attack.",
+   "traits": "Legendary Resistance (2/Day). Multiattack: The Bone Keeper makes two Claw attacks and one Antler Gore attack.",
    "immunities": [
     "poison"
    ],
@@ -1073,27 +1073,27 @@
    "name": "Chained Colossus",
    "size": "H",
    "ac": 18,
-   "hp": 178,
+   "hp": 190,
    "speed": 40,
    "avatar": "boss/statue-golem.webp",
    "abilities": {
     "str": 22,
     "dex": 8,
-    "con": 23,
+    "con": 24,
     "int": 3,
     "wis": 12,
     "cha": 3
    },
    "saves": {
-    "str": 10,
-    "con": 10,
-    "wis": 5
+    "str": 11,
+    "con": 12,
+    "wis": 6
    },
    "skills": {
-    "perception": 5
+    "perception": 6
    },
    "darkvision": 60,
-   "cr": "10",
+   "cr": "13",
    "multiattack": true,
    "faz2": {
     "ac": -2,
@@ -1105,21 +1105,21 @@
    "attacks": [
     {
      "name": "Slam",
-     "bonus": 10,
-     "damage": "28 (4d10 + 6) Bludgeoning damage.",
-     "damageDice": "4d10+6",
+     "bonus": 11,
+     "damage": "22 (3d10 + 6) Bludgeoning damage.",
+     "damageDice": "3d10+6",
      "damageType": "bludgeoning",
      "ranged": false,
      "reachFt": 10,
-     "repeat": 2
+     "repeat": 3
     },
     {
      "name": "Chain Sweep",
      "bonus": 0,
-     "damage": "Dexterity Saving Throw: DC 17, each creature in a 10-foot Emanation originating from it. Failure: 54 (12d8) Bludgeoning damage. Success: Half damage.",
+     "damage": "Dexterity Saving Throw: DC 18, each creature in a 10-foot Emanation originating from it. Failure: 58 (13d8) Bludgeoning damage. Success: Half damage.",
      "save": {
       "ability": "dex",
-      "dc": 17,
+      "dc": 18,
       "halfOnSave": true
      },
      "ranged": true,
@@ -1127,7 +1127,7 @@
       10,
       10
      ],
-     "damageDice": "12d8",
+     "damageDice": "13d8",
      "damageType": "bludgeoning",
      "recharge": 5,
      "repeat": 0,
@@ -1139,7 +1139,7 @@
      }
     }
    ],
-   "traits": "Legendary Resistance (1/Day), Magic Resistance, Broken Chains. Multiattack: The Chained Colossus makes two Slam attacks.",
+   "traits": "Legendary Resistance (2/Day), Magic Resistance, Broken Chains. Multiattack: The Chained Colossus makes three Slam attacks.",
    "immunities": [
     "poison",
     "psychic"
@@ -1332,35 +1332,35 @@
    "id": "cursed-king",
    "name": "Cursed King",
    "size": "M",
-   "ac": 18,
-   "hp": 186,
+   "ac": 19,
+   "hp": 210,
    "speed": 30,
    "avatar": "boss/cursed-king.webp",
    "abilities": {
     "str": 24,
     "dex": 12,
-    "con": 18,
+    "con": 19,
     "int": 8,
     "wis": 12,
     "cha": 8
    },
    "saves": {
-    "str": 11,
-    "con": 8,
-    "wis": 5
+    "str": 12,
+    "con": 9,
+    "wis": 6
    },
    "skills": {
-    "perception": 5
+    "perception": 6
    },
    "darkvision": 60,
-   "cr": "12",
+   "cr": "15",
    "multiattack": true,
    "attacks": [
     {
      "name": "Rotting Fist",
-     "bonus": 11,
-     "damage": "20 (3d8 + 7) Bludgeoning damage.",
-     "damageDice": "3d8+7",
+     "bonus": 12,
+     "damage": "25 (4d8 + 7) Bludgeoning damage.",
+     "damageDice": "4d8+7",
      "damageType": "bludgeoning",
      "ranged": false,
      "reachFt": 5,
@@ -1368,9 +1368,9 @@
     },
     {
      "name": "Claw",
-     "bonus": 11,
-     "damage": "21 (4d6 + 7) Necrotic damage.",
-     "damageDice": "4d6+7",
+     "bonus": 12,
+     "damage": "24 (5d6 + 7) Necrotic damage.",
+     "damageDice": "5d6+7",
      "damageType": "necrotic",
      "ranged": false,
      "reachFt": 5,
@@ -1379,10 +1379,10 @@
     {
      "name": "Wail",
      "bonus": 0,
-     "damage": "Wisdom Saving Throw: DC 18, each enemy in a 30-foot Cone. Failure: 49 (11d8) Psychic damage and the Frightened condition until the end of its next turn. Success: Half damage.",
+     "damage": "Wisdom Saving Throw: DC 19, each enemy in a 30-foot Cone. Failure: 54 (12d8) Psychic damage and the Frightened condition until the end of its next turn. Success: Half damage.",
      "save": {
       "ability": "wis",
-      "dc": 18,
+      "dc": 19,
       "halfOnSave": true
      },
      "ranged": true,
@@ -1390,7 +1390,7 @@
       30,
       30
      ],
-     "damageDice": "11d8",
+     "damageDice": "12d8",
      "damageType": "psychic",
      "recharge": 5,
      "repeat": 0,
@@ -1402,7 +1402,7 @@
      }
     }
    ],
-   "traits": "Legendary Resistance (1/Day). Multiattack: The Cursed King makes two Rotting Fist attacks and one Claw attack.",
+   "traits": "Legendary Resistance (2/Day). Multiattack: The Cursed King makes two Rotting Fist attacks and one Claw attack.",
    "resistances": [
     "necrotic"
    ],
@@ -2028,57 +2028,57 @@
    "name": "Maelstrom Maw",
    "size": "H",
    "ac": 19,
-   "hp": 210,
+   "hp": 278,
    "speed": 5,
    "swim": 20,
    "avatar": "boss/maelstrom-maw.webp",
    "abilities": {
-    "str": 24,
+    "str": 26,
     "dex": 8,
-    "con": 25,
+    "con": 26,
     "int": 4,
     "wis": 14,
     "cha": 8
    },
    "saves": {
-    "str": 12,
-    "con": 12,
-    "wis": 7
+    "str": 14,
+    "con": 14,
+    "wis": 8
    },
    "skills": {
-    "perception": 7
+    "perception": 8
    },
    "darkvision": 60,
-   "cr": "15",
+   "cr": "18",
    "multiattack": true,
    "attacks": [
     {
      "name": "Bite",
-     "bonus": 12,
-     "damage": "26 (3d12 + 7) Piercing damage.",
-     "damageDice": "3d12+7",
+     "bonus": 14,
+     "damage": "21 (2d12 + 8) Piercing damage.",
+     "damageDice": "2d12+8",
      "damageType": "piercing",
-     "rider": "The target has the Grappled condition (escape DC 19)",
+     "rider": "The target has the Grappled condition (escape DC 21)",
      "ranged": false,
      "reachFt": 10,
      "repeat": 2
     },
     {
      "name": "Tendril",
-     "bonus": 12,
-     "damage": "25 (4d8 + 7) Bludgeoning damage.",
-     "damageDice": "4d8+7",
+     "bonus": 14,
+     "damage": "21 (3d8 + 8) Bludgeoning damage.",
+     "damageDice": "3d8+8",
      "damageType": "bludgeoning",
-     "rider": "The target has the Grappled condition (escape DC 19)",
+     "rider": "The target has the Grappled condition (escape DC 21)",
      "ranged": false,
      "reachFt": 15,
-     "repeat": 1
+     "repeat": 2
     },
     {
      "name": "Anchor Fling",
-     "bonus": 12,
-     "damage": "23 (3d10 + 7) Bludgeoning damage.",
-     "damageDice": "3d10+7",
+     "bonus": 14,
+     "damage": "19 (2d10 + 8) Bludgeoning damage.",
+     "damageDice": "2d10+8",
      "damageType": "bludgeoning",
      "ranged": true,
      "range": [
@@ -2088,7 +2088,7 @@
      "repeat": 0
     }
    ],
-   "traits": "Amphibious, Legendary Resistance (2/Day), Maelstrom, Swallow. Multiattack: The Maelstrom Maw makes two Bite attacks and one Tendril attack.",
+   "traits": "Amphibious, Legendary Resistance (3/Day), Maelstrom, Swallow. Multiattack: The Maelstrom Maw makes two Bite attacks and two Tendril attacks.",
    "unsupported": [
     "Trait: Amphibious"
    ],
@@ -2097,19 +2097,19 @@
    "riders": {
     "Bite": {
      "grapple": {
-      "escapeDc": 19,
+      "escapeDc": 21,
       "restrained": false,
       "maxSize": "L"
      },
-     "text": "The target has the Grappled condition (escape DC 19)",
+     "text": "The target has the Grappled condition (escape DC 21)",
      "status": "uygulandı"
     },
     "Tendril": {
      "grapple": {
-      "escapeDc": 19,
+      "escapeDc": 21,
       "restrained": false
      },
-     "text": "The target has the Grappled condition (escape DC 19)",
+     "text": "The target has the Grappled condition (escape DC 21)",
      "status": "uygulandı"
     }
    },
@@ -2120,34 +2120,34 @@
    "name": "Walking Grove",
    "size": "H",
    "ac": 19,
-   "hp": 210,
+   "hp": 278,
    "speed": 40,
    "avatar": "boss/walking-grove.webp",
    "abilities": {
-    "str": 24,
+    "str": 26,
     "dex": 8,
-    "con": 25,
+    "con": 26,
     "int": 4,
     "wis": 14,
     "cha": 8
    },
    "saves": {
-    "str": 12,
-    "con": 12,
-    "wis": 7
+    "str": 14,
+    "con": 14,
+    "wis": 8
    },
    "skills": {
-    "perception": 7
+    "perception": 8
    },
    "darkvision": 60,
-   "cr": "15",
+   "cr": "18",
    "multiattack": true,
    "attacks": [
     {
      "name": "Branch Slam",
-     "bonus": 12,
-     "damage": "23 (3d10 + 7) Bludgeoning damage.",
-     "damageDice": "3d10+7",
+     "bonus": 14,
+     "damage": "19 (2d10 + 8) Bludgeoning damage.",
+     "damageDice": "2d10+8",
      "damageType": "bludgeoning",
      "ranged": false,
      "reachFt": 15,
@@ -2155,20 +2155,20 @@
     },
     {
      "name": "Root Lash",
-     "bonus": 12,
-     "damage": "25 (4d8 + 7) Bludgeoning damage.",
-     "damageDice": "4d8+7",
+     "bonus": 14,
+     "damage": "21 (3d8 + 8) Bludgeoning damage.",
+     "damageDice": "3d8+8",
      "damageType": "bludgeoning",
-     "rider": "The target has the Grappled condition (escape DC 19) and the Restrained condition while grappled",
+     "rider": "The target has the Grappled condition (escape DC 21) and the Restrained condition while grappled",
      "ranged": false,
      "reachFt": 10,
-     "repeat": 1
+     "repeat": 2
     },
     {
      "name": "Boulder Throw",
-     "bonus": 12,
-     "damage": "23 (3d10 + 7) Bludgeoning damage.",
-     "damageDice": "3d10+7",
+     "bonus": 14,
+     "damage": "19 (2d10 + 8) Bludgeoning damage.",
+     "damageDice": "2d10+8",
      "damageType": "bludgeoning",
      "ranged": true,
      "range": [
@@ -2178,7 +2178,7 @@
      "repeat": 0
     }
    ],
-   "traits": "Legendary Resistance (2/Day), Tangled Roots, Root Snare. Multiattack: The Walking Grove makes two Branch Slam attacks and one Root Lash attack.",
+   "traits": "Legendary Resistance (3/Day), Tangled Roots, Root Snare. Multiattack: The Walking Grove makes two Branch Slam attacks and two Root Lash attacks.",
    "resistances": [
     "bludgeoning",
     "piercing"
@@ -2192,10 +2192,10 @@
    "riders": {
     "Root Lash": {
      "grapple": {
-      "escapeDc": 19,
+      "escapeDc": 21,
       "restrained": true
      },
-     "text": "The target has the Grappled condition (escape DC 19) and the Restrained condition while grappled",
+     "text": "The target has the Grappled condition (escape DC 21) and the Restrained condition while grappled",
      "status": "uygulandı"
     }
    },
@@ -2205,35 +2205,35 @@
    "id": "cursed-jailer",
    "name": "Cursed Jailer",
    "size": "H",
-   "ac": 19,
-   "hp": 230,
+   "ac": 20,
+   "hp": 307,
    "speed": 40,
    "avatar": "boss/cursed-jailer.webp",
    "abilities": {
     "str": 26,
     "dex": 8,
-    "con": 25,
+    "con": 26,
     "int": 14,
     "wis": 16,
     "cha": 14
    },
    "saves": {
-    "str": 13,
-    "con": 12,
-    "wis": 8
+    "str": 14,
+    "con": 14,
+    "wis": 9
    },
    "skills": {
-    "perception": 8
+    "perception": 9
    },
    "darkvision": 120,
-   "cr": "16",
+   "cr": "19",
    "multiattack": true,
    "attacks": [
     {
      "name": "Cage Slam",
-     "bonus": 13,
-     "damage": "24 (3d10 + 8) Bludgeoning damage.",
-     "damageDice": "3d10+8",
+     "bonus": 14,
+     "damage": "19 (2d10 + 8) Bludgeoning damage.",
+     "damageDice": "2d10+8",
      "damageType": "bludgeoning",
      "ranged": false,
      "reachFt": 10,
@@ -2241,17 +2241,17 @@
     },
     {
      "name": "Chain",
-     "bonus": 13,
-     "damage": "26 (4d8 + 8) Bludgeoning damage.",
-     "damageDice": "4d8+8",
+     "bonus": 14,
+     "damage": "21 (3d8 + 8) Bludgeoning damage.",
+     "damageDice": "3d8+8",
      "damageType": "bludgeoning",
-     "rider": "The target has the Grappled condition (escape DC 20) and the Restrained condition while grappled",
+     "rider": "The target has the Grappled condition (escape DC 21) and the Restrained condition while grappled",
      "ranged": false,
      "reachFt": 15,
-     "repeat": 1
+     "repeat": 2
     }
    ],
-   "traits": "Legendary Resistance (2/Day), Cage, Blindsight. Multiattack: The Cursed Jailer makes two Cage Slam attacks and one Chain attack.",
+   "traits": "Legendary Resistance (3/Day), Cage, Blindsight. Multiattack: The Cursed Jailer makes two Cage Slam attacks and two Chain attacks.",
    "unsupported": [
     "Durum bağışıklığı: Blinded, Charmed",
     "Duyu: Blindsight 60 ft"
@@ -2261,11 +2261,11 @@
    "riders": {
     "Chain": {
      "grapple": {
-      "escapeDc": 20,
+      "escapeDc": 21,
       "restrained": true,
       "maxSize": "M"
      },
-     "text": "The target has the Grappled condition (escape DC 20) and the Restrained condition while grappled",
+     "text": "The target has the Grappled condition (escape DC 21) and the Restrained condition while grappled",
      "status": "uygulandı"
     }
    },
@@ -3533,7 +3533,7 @@
   "bone-keeper": [
    {
     "anahtar": "bone-keeper/trait:legendary-resistance",
-    "ad": "Legendary Resistance (1/Day)",
+    "ad": "Legendary Resistance (2/Day)",
     "tur": "trait"
    },
    {
@@ -3565,7 +3565,7 @@
   "statue-golem": [
    {
     "anahtar": "statue-golem/trait:legendary-resistance",
-    "ad": "Legendary Resistance (1/Day)",
+    "ad": "Legendary Resistance (2/Day)",
     "tur": "trait"
    },
    {
@@ -3686,7 +3686,7 @@
   "cursed-king": [
    {
     "anahtar": "cursed-king/trait:legendary-resistance",
-    "ad": "Legendary Resistance (1/Day)",
+    "ad": "Legendary Resistance (2/Day)",
     "tur": "trait"
    },
    {
@@ -4071,7 +4071,7 @@
    },
    {
     "anahtar": "maelstrom-maw/trait:legendary-resistance",
-    "ad": "Legendary Resistance (2/Day)",
+    "ad": "Legendary Resistance (3/Day)",
     "tur": "trait"
    },
    {
@@ -4118,7 +4118,7 @@
   "walking-grove": [
    {
     "anahtar": "walking-grove/trait:legendary-resistance",
-    "ad": "Legendary Resistance (2/Day)",
+    "ad": "Legendary Resistance (3/Day)",
     "tur": "trait"
    },
    {
@@ -4165,7 +4165,7 @@
   "cursed-jailer": [
    {
     "anahtar": "cursed-jailer/trait:legendary-resistance",
-    "ad": "Legendary Resistance (2/Day)",
+    "ad": "Legendary Resistance (3/Day)",
     "tur": "trait"
    },
    {
@@ -4712,28 +4712,28 @@
    "turGercek": 49
   },
   "bone-keeper": {
-   "cr": 10,
+   "cr": 13,
    "rol": "boss",
    "ac": 18,
-   "hp": 178,
-   "atk": 10,
-   "dc": 17,
-   "tur": 60,
-   "nefes": 52,
-   "turGercek": 56,
-   "lr": 1
+   "hp": 190,
+   "atk": 11,
+   "dc": 18,
+   "tur": 67,
+   "nefes": 54,
+   "turGercek": 70,
+   "lr": 2
   },
   "statue-golem": {
-   "cr": 10,
+   "cr": 13,
    "rol": "boss",
    "ac": 18,
-   "hp": 178,
-   "atk": 10,
-   "dc": 17,
-   "tur": 60,
-   "nefes": 52,
-   "turGercek": 56,
-   "lr": 1
+   "hp": 190,
+   "atk": 11,
+   "dc": 18,
+   "tur": 67,
+   "nefes": 54,
+   "turGercek": 66,
+   "lr": 2
   },
   "mire-catfish": {
    "cr": 10,
@@ -4759,16 +4759,16 @@
    "lr": 1
   },
   "cursed-king": {
-   "cr": 12,
+   "cr": 15,
    "rol": "boss",
-   "ac": 18,
-   "hp": 186,
-   "atk": 11,
-   "dc": 18,
-   "tur": 64,
-   "nefes": 53,
-   "turGercek": 61,
-   "lr": 1
+   "ac": 19,
+   "hp": 210,
+   "atk": 12,
+   "dc": 19,
+   "tur": 71,
+   "nefes": 57,
+   "turGercek": 74,
+   "lr": 2
   },
   "zulmet": {
    "cr": 12,
@@ -4878,40 +4878,40 @@
    "lr": 2
   },
   "maelstrom-maw": {
-   "cr": 15,
+   "cr": 18,
    "rol": "boss",
    "ac": 19,
-   "hp": 210,
-   "atk": 12,
-   "dc": 19,
-   "tur": 71,
-   "nefes": 57,
-   "turGercek": 77,
-   "lr": 2
+   "hp": 278,
+   "atk": 14,
+   "dc": 21,
+   "tur": 79,
+   "nefes": 63,
+   "turGercek": 84,
+   "lr": 3
   },
   "walking-grove": {
-   "cr": 15,
+   "cr": 18,
    "rol": "boss",
    "ac": 19,
-   "hp": 210,
-   "atk": 12,
-   "dc": 19,
-   "tur": 71,
-   "nefes": 57,
-   "turGercek": 71,
-   "lr": 2
+   "hp": 278,
+   "atk": 14,
+   "dc": 21,
+   "tur": 79,
+   "nefes": 63,
+   "turGercek": 80,
+   "lr": 3
   },
   "cursed-jailer": {
-   "cr": 16,
+   "cr": 19,
    "rol": "boss",
-   "ac": 19,
-   "hp": 230,
-   "atk": 13,
-   "dc": 20,
-   "tur": 74,
-   "nefes": 60,
-   "turGercek": 74,
-   "lr": 2
+   "ac": 20,
+   "hp": 307,
+   "atk": 14,
+   "dc": 21,
+   "tur": 83,
+   "nefes": 65,
+   "turGercek": 80,
+   "lr": 3
   },
   "koro-yi-nisyan": {
    "cr": 17,
@@ -5002,7 +5002,7 @@
      "trigger": "turnStart",
      "save": {
       "ability": "str",
-      "dc": 19
+      "dc": 21
      },
      "cesaret": 0,
      "effect": {
@@ -5014,8 +5014,8 @@
    "ekler": {
     "Bite": {
      "swallow": {
-      "dice": "8d6",
-      "escapeDc": 19,
+      "dice": "9d6",
+      "escapeDc": 21,
       "type": "acid",
       "escapeDamage": 40,
       "maxSize": "L",
