@@ -2,6 +2,20 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: DENGE-DUZELT 5 (2026-12-04, kural sürümü 121) — Alfa hattı Bataklık Adaları'nda (statlar aynı)
+
+Hazırlıklı kol, Normal, iki parti (`k18-fighter`, `k18-wizard`), 100 tohum; senaryo Kanyon Nehri → Bataklık Adaları (en çok derin su).
+
+| Boss | Parti sv. | CR | Önce (Kanyon Nehri, 100) | Sonra (Bataklık Adaları, 100) | Hedef 45–65 |
+|---|---|---|---|---|---|
+| Alphlet (Yavru) | 5 | 7 | 100% | **94%** | kolay |
+| Alphyr (Genç) | 10 | 14 | 100% | **99%** | kolay |
+| Alphadrake (Yetişkin) | 15 | 21 | 100% | **51%** | aralıkta |
+| Alphawyrm (Kadim) | 20 | 28 | 97% | **11%** | zor |
+
+Thunder Breath itme/Prone/konsantrasyon uygulanıyor (etiket eskiydi); Body Sweep veri sırasında Tail'in arkasında kaldığı için seçilmiyor
+(karar bekliyor, DECISIONS.md DENGE-DUZELT 5).
+
 ## Not: DENGE-DEVAM 6 / BOSS-CAN-EK (2026-12-03, kural sürümü 120) — Tarvok ve Mora can eki, yalnız ölçüm
 
 Tablolar `harita/belgeler/BOSS-CAN-EK.md` (boss-hedef, Çöl, eşliksiz, Normal, 100 tohum; can eki parametreyle, veriye yazılmadı).

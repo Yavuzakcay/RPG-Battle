@@ -2,6 +2,21 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## DENGE-DUZELT 5: Alfa hattı, en çok derin sulu haritada yeniden ölçüm (2026-12-04; kural sürümü değişmedi, statlara dokunulmadı)
+
+- Ölçüm senaryosu Kanyon Nehri → **Bataklık Adaları** (`k29-batak-adalar`, 132 derin su altıgeni, mevcut haritalar arasında en çok);
+  üretici `katalog-f2-kadim.mjs` `SIM_SENARYO_HAT.alpha` (yalnız `data/sim-boss.json` satırı; Alpha'nın değerleri aynı).
+- 100 tohum (hazırlıklı, Normal, iki parti): Alphlet %100 → **%94**, Alphyr %100 → **%99**, Alphadrake %100 → **%51** (aralıkta),
+  Alphawyrm %97 → **%11** (zor). Su altıgeni Alpha'yı yakın dövüşe taşıyor; Yetişkin/Kadim'de fark büyük, Yavru/Genç'te küçük.
+- **Thunder Breath eki "kısmen bağlı" etiketi eskiydi.** İtme, Prone ve konsantrasyon bozulması 109+ katalog güç katmanından
+  (`data/katalog-gucler.json` `ekler`) uygulanıyor (5 savaş, 26 nefes: 45 `pushed`, 37 `condition_changed`, 5 `concentration_ended`).
+  Üretici etiketi artık bu katmana bakıyor (`KATALOG_GUC`); veri ya da motor değişmedi.
+- **Body Sweep neden kullanılmıyor:** efsanevi eylemler veri sırasıyla deneniyor; önde duran Tail (20 ft erişim) her hakkı alıyor,
+  Body Sweep 10 ft yayılım ve Alpha o kadar nadiren yaklaşıyor (Alphadrake 5 savaş: Tail 39, Pulse 10, Body Sweep 0). Veriyle
+  bağlanabilecek bir eksik değil (Gamma'daki gibi Tail'i turda bire indirmek görev kapsamında yalnız Gamma için istendi): **karar
+  bekliyor** — Alpha'da da `kuyrukTurdaBir` ya da YZ'nin efsanevi eylem seçimini puanlaması (yeni motor işi, yazılmadı).
+- Açık: Alphawyrm %11 (statlara dokunma yasağı, CR turu yapılmadı), Alphlet/Alphyr kolay.
+
 ## DENGE-DUZELT 3: Gamma Yetişkin ve Kadim efsanevi kuyruğu turda bir (2026-12-04; kural sürümü değişmedi)
 
 - Üretici `katalog-f2-kadim.mjs` Gamma hattında `kuyrukTurdaBir`: Gammadrake ve Gammawyrm efsanevi Tail eyleminde `oncePerTurn` (motorda
