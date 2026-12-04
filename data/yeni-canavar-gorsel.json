@@ -1,0 +1,1585 @@
+{
+ "_not": "Görev KESIM-VE-EKLEME: yeni yaratıkların, Kara Malek'in ve füzyon hayvanlarının görselleri; node scripts/yeni-canavar-gorsel.mjs üretir (kaynak depo dışı assets-ham/boss/, assets-ham/fuzyon/), elle düzenlenmez. `dosya` public/ altındaki yol (Dungeondex vitrini ve savaş jetonu; jeton ölçeği boyut sınıfından). `yaratik`: kayıt kimliği → ilk görünüm (savaşta kullanılan); `jeton` farklı harita jetonu (Gonca-i Bükrek: yalnız kumdan fırlamış baş), `gorunum` iki görünümlü kayıtta görünüm adı. `ikinci`: ikinci görünümler (yalnız Dungeondex; `kayit` bağlı kayıt; görünüm değişimi 2. görevde). `npc`: Kaşgarlı Mamut (stat yok, bağlanmaz). `giris`: boss giriş kartı görseli (kesilmez). `karaMalek`: yedi renk, aynı siluet (`maske: ortak` = kara-malek.jpg'nin maskesi, `uyum` maskenin dosyaya uyumu %); bağlanmaz (3. görev). `fuzyon`: 26 füzyon hayvanı (`hucre` 2×2 sayfadaki yer, `kutu` kolajdaki panel kutusu kaynak px; `ton: altin` Ayı Köpek kürkü). `ayna`: kaynak sola bakıyordu, yatay aynalandı. Kontrol: harita/belgeler/yeni-canavar-kontrol/.",
+ "yaratik": {
+  "scarecrow": {
+   "dosya": "boss/scarecrow.webp",
+   "kaynak": "korkuluk.jpg",
+   "boyut": [
+    512,
+    469
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#d830c8",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 36,
+   "atilanParca": 48,
+   "kenarSizinti": 0
+  },
+  "orc-hornblower": {
+   "dosya": "boss/orc-hornblower.webp",
+   "kaynak": "ork-borucu.jpg",
+   "boyut": [
+    510,
+    512
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#494949",
+   "esik": [
+    10,
+    45
+   ],
+   "icBosluk": 7,
+   "atilanParca": 1113,
+   "kenarSizinti": 0
+  },
+  "snatcher": {
+   "dosya": "boss/snatcher.webp",
+   "kaynak": "kacirici.jpg",
+   "ayna": true,
+   "boyut": [
+    500,
+    512
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#fb01fd",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 265,
+   "atilanParca": 7,
+   "kenarSizinti": 0
+  },
+  "yeti": {
+   "dosya": "boss/yeti.webp",
+   "kaynak": "yeti.jpg",
+   "boyut": [
+    445,
+    512
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#4e4d4d",
+   "esik": [
+    10,
+    45
+   ],
+   "icBosluk": 0,
+   "atilanParca": 597,
+   "kenarSizinti": 0
+  },
+  "quill-pard": {
+   "dosya": "boss/quill-pard.webp",
+   "kaynak": "quill-pard.jpg",
+   "boyut": [
+    512,
+    329
+   ],
+   "hamBoyut": [
+    2400,
+    1792
+   ],
+   "zemin": "#4b4b4b",
+   "esik": [
+    10,
+    45
+   ],
+   "icBosluk": 0,
+   "atilanParca": 136,
+   "kenarSizinti": 0
+  },
+  "lake-horse": {
+   "dosya": "boss/lake-horse.webp",
+   "kaynak": "gol-ati.jpg",
+   "boyut": [
+    468,
+    512
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#4b4a4a",
+   "esik": [
+    10,
+    45
+   ],
+   "icBosluk": 3,
+   "atilanParca": 58,
+   "kenarSizinti": 0
+  },
+  "bone-serpent": {
+   "dosya": "boss/bone-serpent.webp",
+   "kaynak": "bone-serpent.jpg",
+   "boyut": [
+    512,
+    501
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#4f4f4f",
+   "esik": [
+    10,
+    45
+   ],
+   "icBosluk": 19,
+   "atilanParca": 940,
+   "kenarSizinti": 0
+  },
+  "bukrek-yavrusu": {
+   "dosya": "boss/bukrek-yavrusu.webp",
+   "kaynak": "sand-worm-yavru.jpg",
+   "boyut": [
+    509,
+    512
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#4c4b4b",
+   "esik": [
+    10,
+    45
+   ],
+   "icBosluk": 0,
+   "atilanParca": 146,
+   "kenarSizinti": 0
+  },
+  "ice-lurker": {
+   "dosya": "boss/ice-lurker.webp",
+   "kaynak": "buz-alti-kapani.jpg",
+   "boyut": [
+    512,
+    469
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#4e4e4e",
+   "esik": [
+    10,
+    45
+   ],
+   "icBosluk": 2,
+   "atilanParca": 90,
+   "kenarSizinti": 0
+  },
+  "ash-reptile": {
+   "dosya": "boss/ash-reptile.webp",
+   "kaynak": "ash-reptile.jpg",
+   "boyut": [
+    502,
+    512
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#f434fb",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 3,
+   "atilanParca": 2,
+   "kenarSizinti": 0
+  },
+  "nazire": {
+   "dosya": "boss/nazire.webp",
+   "kaynak": "nazire.jpg",
+   "boyut": [
+    301,
+    512
+   ],
+   "hamBoyut": [
+    1856,
+    2304
+   ],
+   "zemin": "#ed34f2",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 35,
+   "atilanParca": 6,
+   "kenarSizinti": 0
+  },
+  "mora-company": {
+   "dosya": "boss/mora-company.webp",
+   "kaynak": "boluk-tam.jpg",
+   "gorunum": "tam",
+   "boyut": [
+    508,
+    512
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#05f309",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 64,
+   "atilanParca": 198,
+   "kenarSizinti": 0
+  },
+  "moss-giant": {
+   "dosya": "boss/moss-giant.webp",
+   "kaynak": "moss-giant.jpg",
+   "boyut": [
+    487,
+    512
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#fb23fd",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 6,
+   "atilanParca": 84,
+   "kenarSizinti": 0
+  },
+  "yar-i-kadim": {
+   "dosya": "boss/yar-i-kadim.webp",
+   "kaynak": "yar-i-kadim-dost.jpg",
+   "gorunum": "dost",
+   "boyut": [
+    448,
+    512
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#ec15eb",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 29,
+   "atilanParca": 15,
+   "kenarSizinti": 0
+  },
+  "han-i-yagma": {
+   "dosya": "boss/han-i-yagma.webp",
+   "kaynak": "han-i-yagma.jpg",
+   "gorunum": "yagma",
+   "boyut": [
+    512,
+    504
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#fc0dfe",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 17,
+   "atilanParca": 4,
+   "kenarSizinti": 0,
+   "efektSilinen": 22625
+  },
+  "drowned-crew": {
+   "dosya": "boss/drowned-crew.webp",
+   "kaynak": "bogulmus-tayfa.jpg",
+   "gorunum": "tam",
+   "boyut": [
+    505,
+    512
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#4c4c4c",
+   "esik": [
+    10,
+    45
+   ],
+   "icBosluk": 141,
+   "atilanParca": 1160,
+   "kenarSizinti": 0
+  },
+  "bone-keeper": {
+   "dosya": "boss/bone-keeper.webp",
+   "kaynak": "bone-keeper.jpg",
+   "boyut": [
+    388,
+    512
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#fc00fb",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 29,
+   "atilanParca": 80,
+   "kenarSizinti": 0
+  },
+  "statue-golem": {
+   "dosya": "boss/statue-golem.webp",
+   "kaynak": "statue-golem.jpg",
+   "boyut": [
+    512,
+    488
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#4a4a4a",
+   "esik": [
+    10,
+    45
+   ],
+   "icBosluk": 3,
+   "atilanParca": 5,
+   "kenarSizinti": 0
+  },
+  "mire-catfish": {
+   "dosya": "boss/mire-catfish.webp",
+   "kaynak": "batak-yayini.jpg",
+   "boyut": [
+    512,
+    492
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#f400fd",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 81,
+   "atilanParca": 20,
+   "kenarSizinti": 0,
+   "efektSilinen": 19606
+  },
+  "cursed-gladiator": {
+   "dosya": "boss/cursed-gladiator.webp",
+   "kaynak": "cursed-gladiator.jpg",
+   "boyut": [
+    512,
+    508
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#fc00fc",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 42,
+   "atilanParca": 6,
+   "kenarSizinti": 0
+  },
+  "cursed-king": {
+   "dosya": "boss/cursed-king.webp",
+   "kaynak": "cursed-mummy.jpg",
+   "boyut": [
+    483,
+    512
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#fe00a6",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 64,
+   "atilanParca": 2,
+   "kenarSizinti": 0
+  },
+  "zulmet": {
+   "dosya": "boss/zulmet.webp",
+   "kaynak": "zulmet.jpg",
+   "boyut": [
+    512,
+    494
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#f102f7",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 31,
+   "atilanParca": 7,
+   "kenarSizinti": 0,
+   "efektSilinen": 43406
+  },
+  "hullworm": {
+   "dosya": "boss/hullworm.webp",
+   "kaynak": "gemi-kurdu.jpg",
+   "boyut": [
+    512,
+    347
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#4d4d4d",
+   "esik": [
+    10,
+    45
+   ],
+   "icBosluk": 0,
+   "atilanParca": 42,
+   "kenarSizinti": 0
+  },
+  "cursed-oathbreaker": {
+   "dosya": "boss/cursed-oathbreaker.webp",
+   "kaynak": "cursed-oathbreaker.jpg",
+   "boyut": [
+    470,
+    512
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#08ec0a",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 29,
+   "atilanParca": 0,
+   "kenarSizinti": 0
+  },
+  "taht-i-yagma": {
+   "dosya": "boss/taht-i-yagma.webp",
+   "kaynak": "taht-i-yagma.jpg",
+   "boyut": [
+    396,
+    512
+   ],
+   "hamBoyut": [
+    1856,
+    2304
+   ],
+   "zemin": "#fc03fc",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 17,
+   "atilanParca": 10,
+   "kenarSizinti": 0
+  },
+  "leech-mother": {
+   "dosya": "boss/leech-mother.webp",
+   "kaynak": "suluk-anasi.jpg",
+   "boyut": [
+    512,
+    470
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#fa01fd",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 0,
+   "atilanParca": 0,
+   "kenarSizinti": 0
+  },
+  "cursed-executioner": {
+   "dosya": "boss/cursed-executioner.webp",
+   "kaynak": "cursed-executioner.jpg",
+   "boyut": [
+    512,
+    507
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#fb01fe",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 48,
+   "atilanParca": 15,
+   "kenarSizinti": 0
+  },
+  "efsunbaga": {
+   "dosya": "boss/efsunbaga.webp",
+   "kaynak": "efsunbaga.jpg",
+   "boyut": [
+    455,
+    512
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#4e4d4e",
+   "esik": [
+    10,
+    45
+   ],
+   "icBosluk": 0,
+   "atilanParca": 24,
+   "kenarSizinti": 0
+  },
+  "horned-huntsman": {
+   "dosya": "boss/horned-huntsman.webp",
+   "kaynak": "boynuzlu-avci.jpg",
+   "boyut": [
+    473,
+    512
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#fd02fc",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 16,
+   "atilanParca": 81,
+   "kenarSizinti": 0
+  },
+  "cursed-judge": {
+   "dosya": "boss/cursed-judge.webp",
+   "kaynak": "cursed-judge.jpg",
+   "boyut": [
+    460,
+    512
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#09dc3a",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 4,
+   "atilanParca": 0,
+   "kenarSizinti": 0
+  },
+  "maelstrom-maw": {
+   "dosya": "boss/maelstrom-maw.webp",
+   "kaynak": "girdap-agzi.jpg",
+   "boyut": [
+    434,
+    512
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#fd01fc",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 25,
+   "atilanParca": 3,
+   "kenarSizinti": 0
+  },
+  "walking-grove": {
+   "dosya": "boss/walking-grove.webp",
+   "kaynak": "yuruyen-koru.jpg",
+   "boyut": [
+    480,
+    512
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#4e4c4f",
+   "esik": [
+    10,
+    45
+   ],
+   "icBosluk": 5,
+   "atilanParca": 29,
+   "kenarSizinti": 0
+  },
+  "cursed-jailer": {
+   "dosya": "boss/cursed-jailer.webp",
+   "kaynak": "cursed-jailer.jpg",
+   "boyut": [
+    412,
+    512
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#4d4d4d",
+   "esik": [
+    10,
+    45
+   ],
+   "icBosluk": 23,
+   "atilanParca": 14,
+   "kenarSizinti": 0
+  },
+  "koro-yi-nisyan": {
+   "dosya": "boss/koro-yi-nisyan.webp",
+   "kaynak": "koro-yi-nisyan.jpg",
+   "boyut": [
+    512,
+    481
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#f40198",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 13,
+   "atilanParca": 0,
+   "kenarSizinti": 0
+  },
+  "gonca-i-bukrek": {
+   "jeton": "boss/gonca-i-bukrek-bas.webp",
+   "jetonKaynak": "sand-worm-bas.jpg",
+   "dosya": "boss/gonca-i-bukrek.webp",
+   "kaynak": "sand-worm.jpg",
+   "boyut": [
+    508,
+    512
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#4b4a4b",
+   "esik": [
+    10,
+    45
+   ],
+   "icBosluk": 1,
+   "atilanParca": 76,
+   "kenarSizinti": 0
+  }
+ },
+ "ikinci": {
+  "mora-company-yarim": {
+   "kayit": "mora-company",
+   "bagli": false,
+   "dosya": "boss/mora-company-yarim.webp",
+   "kaynak": "boluk-yarim.jpg",
+   "gorunum": "yarim",
+   "boyut": [
+    512,
+    383
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#07ed0c",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 71,
+   "atilanParca": 3,
+   "kenarSizinti": 0
+  },
+  "yar-i-kadim-dusman": {
+   "kayit": "yar-i-kadim",
+   "bagli": false,
+   "dosya": "boss/yar-i-kadim-dusman.webp",
+   "kaynak": "yar-i-kadim-dusman.jpg",
+   "gorunum": "dusman",
+   "boyut": [
+    452,
+    512
+   ],
+   "hamBoyut": [
+    2048,
+    2168
+   ],
+   "zemin": "#e900e8",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 13,
+   "atilanParca": 7,
+   "kenarSizinti": 0
+  },
+  "han-i-yagma-masum": {
+   "kayit": "han-i-yagma",
+   "bagli": false,
+   "dosya": "boss/han-i-yagma-masum.webp",
+   "kaynak": "han-i-yagma-masum.jpg",
+   "gorunum": "masum",
+   "boyut": [
+    343,
+    512
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#fd04fd",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 6,
+   "atilanParca": 5,
+   "kenarSizinti": 0
+  },
+  "drowned-crew-yarim": {
+   "kayit": "drowned-crew",
+   "bagli": false,
+   "dosya": "boss/drowned-crew-yarim.webp",
+   "kaynak": "bogulmus-tayfa-yarim.jpg",
+   "gorunum": "yarim",
+   "boyut": [
+    425,
+    512
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#4a4a4a",
+   "esik": [
+    10,
+    45
+   ],
+   "icBosluk": 173,
+   "atilanParca": 747,
+   "kenarSizinti": 0
+  }
+ },
+ "npc": {
+  "kasgarli-mamut": {
+   "kayit": "kasgarli-mamut",
+   "bagli": false,
+   "dosya": "boss/kasgarli-mamut.webp",
+   "kaynak": "kasgarli-mamut.jpg",
+   "gorunum": "alim",
+   "boyut": [
+    371,
+    512
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#464646",
+   "esik": [
+    10,
+    45
+   ],
+   "icBosluk": 1,
+   "atilanParca": 11,
+   "kenarSizinti": 0
+  },
+  "kasgarli-mamut-arena": {
+   "kayit": "kasgarli-mamut",
+   "bagli": false,
+   "dosya": "boss/kasgarli-mamut-arena.webp",
+   "kaynak": "kasgarli-mamut-arena.jpg",
+   "gorunum": "arena",
+   "boyut": [
+    468,
+    512
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#464646",
+   "esik": [
+    10,
+    45
+   ],
+   "icBosluk": 2,
+   "atilanParca": 218,
+   "kenarSizinti": 0
+  }
+ },
+ "giris": {
+  "gonca-i-bukrek": {
+   "dosya": "boss-giris/gonca-i-bukrek.webp",
+   "kaynak": "sand-worm-giris.jpg",
+   "boyut": [
+    1600,
+    893
+   ],
+   "hamBoyut": [
+    2752,
+    1536
+   ]
+  }
+ },
+ "karaMalek": {
+  "kara-malek": {
+   "dosya": "boss/kara-malek.webp",
+   "kaynak": "kara-malek.jpg",
+   "bagli": false,
+   "maske": "ortak",
+   "uyum": 99.71,
+   "boyut": [
+    482,
+    512
+   ],
+   "zemin": "#fc00fd"
+  },
+  "kara-malek-kizil": {
+   "dosya": "boss/kara-malek-kizil.webp",
+   "kaynak": "kara-malek-bordo.jpg",
+   "bagli": false,
+   "maske": "ortak",
+   "uyum": 99.7,
+   "boyut": [
+    482,
+    512
+   ],
+   "zemin": "#fc00fd"
+  },
+  "kara-malek-ak": {
+   "dosya": "boss/kara-malek-ak.webp",
+   "kaynak": "kara-malek-kul.jpg",
+   "bagli": false,
+   "maske": "ortak",
+   "uyum": 99.7,
+   "boyut": [
+    482,
+    512
+   ],
+   "zemin": "#fc00fd"
+  },
+  "kara-malek-sari": {
+   "dosya": "boss/kara-malek-sari.webp",
+   "kaynak": "kara-malek-hardal.jpg",
+   "bagli": false,
+   "maske": "ortak",
+   "uyum": 99.7,
+   "boyut": [
+    482,
+    512
+   ],
+   "zemin": "#fc00fd"
+  },
+  "kara-malek-yesil": {
+   "dosya": "boss/kara-malek-yesil.webp",
+   "kaynak": "kara-malek-yesil.jpg",
+   "bagli": false,
+   "maske": "ortak",
+   "uyum": 99.7,
+   "boyut": [
+    482,
+    512
+   ],
+   "zemin": "#fc00fd"
+  },
+  "kara-malek-kara": {
+   "dosya": "boss/kara-malek-kara.webp",
+   "kaynak": "kara-malek-komur.jpg",
+   "bagli": false,
+   "maske": "ortak",
+   "uyum": 99.7,
+   "boyut": [
+    482,
+    512
+   ],
+   "zemin": "#fc00fd"
+  },
+  "kara-malek-mor": {
+   "dosya": "boss/kara-malek-mor.webp",
+   "kaynak": "kara-malek-mor.jpg",
+   "bagli": false,
+   "maske": "ortak",
+   "uyum": 99.77,
+   "boyut": [
+    482,
+    512
+   ],
+   "zemin": "#00ff01",
+   "yesilTemiz": 41355
+  }
+ },
+ "fuzyon": {
+  "tuskwolf": {
+   "dosya": "boss/tuskwolf.webp",
+   "kaynak": "fuzyon-kolaj-kara.jpg",
+   "kutu": [
+    20,
+    40,
+    800,
+    770
+   ],
+   "boyut": [
+    512,
+    459
+   ],
+   "hamBoyut": [
+    780,
+    730
+   ],
+   "zemin": "#525151",
+   "esik": [
+    10,
+    45
+   ],
+   "icBosluk": 0,
+   "atilanParca": 287,
+   "kenarSizinti": 0
+  },
+  "finjaw": {
+   "dosya": "boss/finjaw.webp",
+   "kaynak": "fuzyon-kolaj-kara.jpg",
+   "kutu": [
+    880,
+    10,
+    1720,
+    740
+   ],
+   "boyut": [
+    512,
+    471
+   ],
+   "hamBoyut": [
+    840,
+    730
+   ],
+   "zemin": "#515151",
+   "esik": [
+    16,
+    51
+   ],
+   "icBosluk": 0,
+   "atilanParca": 55,
+   "kenarSizinti": 0
+  },
+  "sky-jackal": {
+   "dosya": "boss/sky-jackal.webp",
+   "kaynak": "fuzyon-kolaj-kara.jpg",
+   "kutu": [
+    1815,
+    395,
+    2565,
+    1165
+   ],
+   "boyut": [
+    511,
+    512
+   ],
+   "hamBoyut": [
+    750,
+    770
+   ],
+   "zemin": "#4d4d4d",
+   "esik": [
+    10,
+    45
+   ],
+   "icBosluk": 0,
+   "atilanParca": 184,
+   "kenarSizinti": 0
+  },
+  "stingbadger": {
+   "dosya": "boss/stingbadger.webp",
+   "kaynak": "fuzyon-kolaj-kara.jpg",
+   "kutu": [
+    20,
+    775,
+    810,
+    1530
+   ],
+   "boyut": [
+    487,
+    512
+   ],
+   "hamBoyut": [
+    790,
+    755
+   ],
+   "zemin": "#515151",
+   "esik": [
+    10,
+    45
+   ],
+   "icBosluk": 1,
+   "atilanParca": 333,
+   "kenarSizinti": 0
+  },
+  "hornbear": {
+   "dosya": "boss/hornbear.webp",
+   "kaynak": "fuzyon-kolaj-kara.jpg",
+   "kutu": [
+    930,
+    790,
+    1720,
+    1530
+   ],
+   "ayna": true,
+   "boyut": [
+    512,
+    457
+   ],
+   "hamBoyut": [
+    790,
+    740
+   ],
+   "zemin": "#50504f",
+   "esik": [
+    14,
+    49
+   ],
+   "icBosluk": 2,
+   "atilanParca": 37,
+   "kenarSizinti": 0
+  },
+  "snapjaw": {
+   "dosya": "boss/snapjaw.webp",
+   "kaynak": "fuzyon-kolaj-su.jpg",
+   "kutu": [
+    10,
+    10,
+    1115,
+    1040
+   ],
+   "boyut": [
+    512,
+    383
+   ],
+   "hamBoyut": [
+    1105,
+    1030
+   ],
+   "zemin": "#fd01fd",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 1,
+   "atilanParca": 1,
+   "kenarSizinti": 0
+  },
+  "rat-hyena": {
+   "dosya": "boss/rat-hyena.webp",
+   "kaynak": "fuzyon-kolaj-su.jpg",
+   "kutu": [
+    1137,
+    10,
+    2245,
+    1045
+   ],
+   "boyut": [
+    512,
+    351
+   ],
+   "hamBoyut": [
+    1108,
+    1035
+   ],
+   "zemin": "#4c4c4c",
+   "esik": [
+    10,
+    45
+   ],
+   "icBosluk": 0,
+   "atilanParca": 141,
+   "kenarSizinti": 0
+  },
+  "bogmaw": {
+   "dosya": "boss/bogmaw.webp",
+   "kaynak": "fuzyon-kolaj-su.jpg",
+   "kutu": [
+    10,
+    1135,
+    1110,
+    2180
+   ],
+   "boyut": [
+    512,
+    416
+   ],
+   "hamBoyut": [
+    1100,
+    1045
+   ],
+   "zemin": "#4e4c4d",
+   "esik": [
+    10,
+    45
+   ],
+   "icBosluk": 0,
+   "atilanParca": 54,
+   "kenarSizinti": 0
+  },
+  "reachhorse": {
+   "dosya": "boss/reachhorse.webp",
+   "kaynak": "fuzyon-kolaj-su.jpg",
+   "kutu": [
+    1120,
+    1135,
+    2040,
+    2180
+   ],
+   "boyut": [
+    414,
+    512
+   ],
+   "hamBoyut": [
+    920,
+    1045
+   ],
+   "zemin": "#4e4c4d",
+   "esik": [
+    10,
+    45
+   ],
+   "icBosluk": 1,
+   "atilanParca": 193,
+   "kenarSizinti": 0
+  },
+  "tuskbear": {
+   "dosya": "boss/tuskbear.webp",
+   "kaynak": "fuzyon-6.jpg",
+   "hucre": 0,
+   "boyut": [
+    512,
+    425
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#4d4c4d",
+   "esik": [
+    10,
+    45
+   ],
+   "icBosluk": 3,
+   "atilanParca": 191,
+   "kenarSizinti": 0
+  },
+  "owlwolf": {
+   "dosya": "boss/owlwolf.webp",
+   "kaynak": "fuzyon-6.jpg",
+   "hucre": 1,
+   "boyut": [
+    512,
+    431
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#4d4c4d",
+   "esik": [
+    10,
+    45
+   ],
+   "icBosluk": 3,
+   "atilanParca": 149,
+   "kenarSizinti": 0
+  },
+  "skyelk": {
+   "dosya": "boss/skyelk.webp",
+   "kaynak": "fuzyon-6.jpg",
+   "hucre": 2,
+   "boyut": [
+    512,
+    485
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#4d4c4d",
+   "esik": [
+    10,
+    45
+   ],
+   "icBosluk": 3,
+   "atilanParca": 358,
+   "kenarSizinti": 0
+  },
+  "hornfang": {
+   "dosya": "boss/hornfang.webp",
+   "kaynak": "fuzyon-6.jpg",
+   "hucre": 3,
+   "boyut": [
+    486,
+    512
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#4d4c4d",
+   "esik": [
+    10,
+    45
+   ],
+   "icBosluk": 3,
+   "atilanParca": 106,
+   "kenarSizinti": 0
+  },
+  "burrowboar": {
+   "dosya": "boss/burrowboar.webp",
+   "kaynak": "fuzyon-7.jpg",
+   "hucre": 0,
+   "boyut": [
+    512,
+    436
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#fc1cfc",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 34,
+   "atilanParca": 10,
+   "kenarSizinti": 0
+  },
+  "chameleape": {
+   "dosya": "boss/chameleape.webp",
+   "kaynak": "fuzyon-7.jpg",
+   "hucre": 1,
+   "boyut": [
+    512,
+    456
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#fc1cfc",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 34,
+   "atilanParca": 5,
+   "kenarSizinti": 0
+  },
+  "carrion-raptor": {
+   "dosya": "boss/carrion-raptor.webp",
+   "kaynak": "fuzyon-7.jpg",
+   "hucre": 2,
+   "boyut": [
+    512,
+    453
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#fc1cfc",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 34,
+   "atilanParca": 30,
+   "kenarSizinti": 0
+  },
+  "ravenbaboon": {
+   "dosya": "boss/ravenbaboon.webp",
+   "kaynak": "fuzyon-7.jpg",
+   "hucre": 3,
+   "boyut": [
+    462,
+    512
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#fc1cfc",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 34,
+   "atilanParca": 11,
+   "kenarSizinti": 0
+  },
+  "emberscorp": {
+   "dosya": "boss/emberscorp.webp",
+   "kaynak": "fuzyon-9.jpg",
+   "hucre": 0,
+   "boyut": [
+    512,
+    465
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#fc00fd",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 18,
+   "atilanParca": 25,
+   "kenarSizinti": 0,
+   "efektSilinen": 2203
+  },
+  "silkbat": {
+   "dosya": "boss/silkbat.webp",
+   "kaynak": "fuzyon-9.jpg",
+   "hucre": 1,
+   "boyut": [
+    512,
+    476
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#fc00fd",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 18,
+   "atilanParca": 6,
+   "kenarSizinti": 0
+  },
+  "horned-tyrant": {
+   "dosya": "boss/horned-tyrant.webp",
+   "kaynak": "fuzyon-9.jpg",
+   "hucre": 2,
+   "boyut": [
+    512,
+    470
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#fc00fd",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 18,
+   "atilanParca": 1,
+   "kenarSizinti": 0
+  },
+  "lanternfin": {
+   "dosya": "boss/lanternfin.webp",
+   "kaynak": "fuzyon-kolaj-3.jpg",
+   "kutu": [
+    20,
+    10,
+    1005,
+    840
+   ],
+   "boyut": [
+    512,
+    426
+   ],
+   "hamBoyut": [
+    985,
+    830
+   ],
+   "zemin": "#fd0efe",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 2,
+   "atilanParca": 56,
+   "kenarSizinti": 0,
+   "efektSilinen": 11846
+  },
+  "kiwi-camel": {
+   "dosya": "boss/kiwi-camel.webp",
+   "kaynak": "fuzyon-kolaj-3.jpg",
+   "kutu": [
+    1010,
+    10,
+    1815,
+    790
+   ],
+   "boyut": [
+    512,
+    468
+   ],
+   "hamBoyut": [
+    805,
+    780
+   ],
+   "zemin": "#fd0dfe",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 1,
+   "atilanParca": 9,
+   "kenarSizinti": 0
+  },
+  "bearhound": {
+   "dosya": "boss/bearhound.webp",
+   "kaynak": "fuzyon-kolaj-3.jpg",
+   "kutu": [
+    20,
+    800,
+    1005,
+    1565
+   ],
+   "boyut": [
+    512,
+    470
+   ],
+   "hamBoyut": [
+    985,
+    765
+   ],
+   "zemin": "#fd0efe",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 1,
+   "atilanParca": 1,
+   "kenarSizinti": 0,
+   "ton": 217633
+  },
+  "trunk-penguin": {
+   "dosya": "boss/trunk-penguin.webp",
+   "kaynak": "fuzyon-kolaj-3.jpg",
+   "kutu": [
+    1015,
+    780,
+    1815,
+    1565
+   ],
+   "boyut": [
+    397,
+    512
+   ],
+   "hamBoyut": [
+    800,
+    785
+   ],
+   "zemin": "#fd0dfe",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 1,
+   "atilanParca": 3,
+   "kenarSizinti": 0
+  },
+  "hornback-ape": {
+   "dosya": "boss/hornback-ape.webp",
+   "kaynak": "fuzyon-kolaj-3.jpg",
+   "kutu": [
+    1835,
+    10,
+    2570,
+    720
+   ],
+   "boyut": [
+    512,
+    455
+   ],
+   "hamBoyut": [
+    735,
+    710
+   ],
+   "zemin": "#4a4a4a",
+   "esik": [
+    10,
+    45
+   ],
+   "icBosluk": 0,
+   "atilanParca": 119,
+   "kenarSizinti": 0
+  },
+  "dusk-panther": {
+   "dosya": "boss/dusk-panther.webp",
+   "kaynak": "fuzyon-kolaj-3.jpg",
+   "kutu": [
+    1835,
+    740,
+    2570,
+    1565
+   ],
+   "boyut": [
+    512,
+    479
+   ],
+   "hamBoyut": [
+    735,
+    825
+   ],
+   "zemin": "#515151",
+   "esik": [
+    10,
+    45
+   ],
+   "icBosluk": 0,
+   "atilanParca": 204,
+   "kenarSizinti": 0
+  }
+ }
+}

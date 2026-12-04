@@ -1,0 +1,425 @@
+// Görev KESIM-VE-EKLEME: yeni yaratıklar (assets-ham/boss/), Kara Malek'in yedi rengi ve 26 füzyon hayvanı (assets-ham/fuzyon/) kesimi.
+//   node scripts/yeni-canavar-gorsel.mjs [--grup yaratik|karaMalek|fuzyon|giris] [--kimlik a,b] [--kuru]
+// Çıktı: public/boss/<görsel kimliği>.webp (uzun kenar 512, sıkı kırpım; hem Dungeondex vitrini hem savaş jetonu, ölçek boyut
+// sınıfından: data/token-sizes.json), public/boss-giris/<kimlik>.webp (boss giriş kartı; kesilmez), data/yeni-canavar-gorsel.json,
+// kontrol sayfaları harita/belgeler/yeni-canavar-kontrol/. Kaynaklar depo dışı (ana checkout'ta assets-ham/).
+// Zemin ayırma boss hattının çekirdeği (lib/zemin-kesim.mjs `zeminAyir`): zemin her dosyada (ya da kolajda her figürün kendi kutusunda)
+// dört köşeden ölçülür; gri ≈ 74–78, macenta bazılarında pembeye kayık, bazıları yeşil. İşlem boyu kaynağın kendi boyu (ince mızrak,
+// kiriş, ok kopmasın). Bileşen kuralı kayıt başına (`parca`): `varsayilan` (boss-gorsel: zemine yakın renkli küçük kopuk parça atılır),
+// `enBuyuk` (yalnız en büyük bileşen ve ona göre `oran`dan büyükler: Batak Yayını'nın kopuk şimşekleri, Göl Atı'nın damlaları,
+// Gemi Kurdu'nun kıymıkları), `hepsi` (kopuk ama yaratığa dahil: Yâr-ı Kadim'in çizmeleri, Koro'nun salyası, Yemin Bozan'ın kılıç
+// parıltısı, Bükrek başının kum halkası). İç zemin adacıkları çekirdeğin iç boşluk kuralıyla (zemine çok yakın kapalı bölge; figürün
+// kendi pembesi zemine uzak kalır); Sülük Anası'nda iç boşluk kapalı (`icKip: yok`, yarı saydam pembe kese silinmez).
+// Özel durumlar: Han-ı Yağma'nın baca dumanı çokgenle (`silPoligon`, kaynak px; baca dış çizgisinin 3–4 px dışı); ışıma halesi macentayla
+// karışıp pembe/mor kalan ince ışıklarda ışık dekontaminasyonu (`isik`: zemin→ışık rengi doğrusuna izdüşüm; Zulmet'in altın ipliği,
+// Batak Yayını'nın şimşekleri; `sil` eşiğiyle hale tamamen atılır: Kor Akrep'in iğnesi, Fener Yunusu'nun feneri).
+// Kara Malek: maske kara-malek.jpg'den çıkar, yedi dosyaya aynı maske (yarı saydam kenar her dosyanın kendi zemininden
+// dekontamine; yeşil zeminli mor sürümde kenar bandında yeşil taşma kırpılır); maske bir dosyada tutmazsa o dosya kendi zemininden
+// kesilir ve raporlanır. kara-malek-yanki.jpg yok sayılır (kopya).
+// Füzyon: 2×2 sayfalar (fuzyon-6/7/9) bağlı bileşenle (`figurler`, ızgara 2×2); kolajlarda zemin panel panel değiştiği için her figür
+// kendi panelinin içindeki kutudan (`kutu`, kaynak px) kesilir. Ayı Köpek'in kürküne altın sarısı ton (yalnız açık, doygunluğu düşük
+// kürk pikselleri; kaynak dosyaya dokunulmaz).
+// Yön: kaynak sağa bakmalı (sprite kuralı, src/ui/tokenFacing.ts); sola bakan figür (`ayna`) yatay aynalanır.
+import fs from 'node:fs';
+import path from 'node:path';
+import sharp from 'sharp';
+import { zeminAyir, bilesenler, figurler, figurTampon, kutu, kirp, hex } from './lib/zemin-kesim.mjs';
+
+const args = process.argv.slice(2);
+const opt = (n) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : undefined; };
+const DRY = args.includes('--kuru');
+const GRUP = opt('--grup');
+const ONLY = opt('--kimlik')?.split(',');
+const SRC_BOSS = opt('--kaynak') ?? 'assets-ham/boss';
+const SRC_FUZ = opt('--fuzyon-kaynak') ?? 'assets-ham/fuzyon';
+const OUT = 'public/boss';
+const OUT_GIRIS = 'public/boss-giris';
+const OUT_PX = 512;
+const KONTROL = 'harita/belgeler/yeni-canavar-kontrol';
+const JSON_YOL = 'data/yeni-canavar-gorsel.json';
+
+/**
+ * Yaratıklar. `id`: görsel kimliği (dosya adı); `kayit`: bağlandığı kayıt (yoksa id); `gorunum`: iki görünümlü kayıtta görünüm adı
+ * (ilki savaşta kullanılır; ikincisi `ikinci: true`, yalnız Dungeondex); `rol: jeton` harita jetonu (Gonca-i Bükrek başı).
+ */
+const YARATIK = [
+  { id: 'scarecrow', dosya: 'korkuluk' },
+  { id: 'orc-hornblower', dosya: 'ork-borucu' },
+  { id: 'snatcher', dosya: 'kacirici', ayna: true, holeMin: 3 },
+  { id: 'yeti', dosya: 'yeti' },
+  { id: 'quill-pard', dosya: 'quill-pard' },
+  { id: 'lake-horse', dosya: 'gol-ati', parca: 'enBuyuk', oran: 0.02 },
+  { id: 'bone-serpent', dosya: 'bone-serpent' },
+  { id: 'bukrek-yavrusu', dosya: 'sand-worm-yavru' },
+  { id: 'ice-lurker', dosya: 'buz-alti-kapani' },
+  { id: 'ash-reptile', dosya: 'ash-reptile' },
+  // Sağ üstteki kopuk mor duman lekesi atılır (yalnız en büyük bileşen ve büyük parçalar).
+  { id: 'nazire', dosya: 'nazire', parca: 'enBuyuk', oran: 0.03 },
+  { id: 'mora-company', dosya: 'boluk-tam', gorunum: 'tam' },
+  { id: 'mora-company-yarim', kayit: 'mora-company', dosya: 'boluk-yarim', gorunum: 'yarim', ikinci: true },
+  { id: 'moss-giant', dosya: 'moss-giant' },
+  { id: 'yar-i-kadim', dosya: 'yar-i-kadim-dost', gorunum: 'dost', parca: 'hepsi' },
+  { id: 'yar-i-kadim-dusman', kayit: 'yar-i-kadim', dosya: 'yar-i-kadim-dusman', gorunum: 'dusman', ikinci: true, parca: 'hepsi' },
+  // Bacadan çıkan duman atılır: baca başlığının üst ve sağ dış çizgisinin 3–4 px dışından çizilen çokgen (kaynak px).
+  { id: 'han-i-yagma', dosya: 'han-i-yagma', gorunum: 'yagma', parca: 'enBuyuk', oran: 0.02,
+    silPoligon: [[1590, 0], [2048, 0], [2048, 340], [1732, 340], [1729, 300], [1725, 260], [1719, 220], [1713, 180], [1708, 150], [1702, 133], [1692, 121], [1680, 112], [1640, 99], [1600, 88], [1590, 85]] },
+  { id: 'han-i-yagma-masum', kayit: 'han-i-yagma', dosya: 'han-i-yagma-masum', gorunum: 'masum', ikinci: true },
+  { id: 'drowned-crew', dosya: 'bogulmus-tayfa', gorunum: 'tam', holeMin: 40 },
+  { id: 'drowned-crew-yarim', kayit: 'drowned-crew', dosya: 'bogulmus-tayfa-yarim', gorunum: 'yarim', ikinci: true, holeMin: 40 },
+  { id: 'bone-keeper', dosya: 'bone-keeper' },
+  { id: 'statue-golem', dosya: 'statue-golem' },
+  // Gövdeye değen şimşekler kalır; zeminde kopuk duranlar atılır.
+  // İnce beyaz şimşeklerin mavi ışıması macenta zeminle karışıp mora kaçıyordu: ışık dekontaminasyonu (`isik`).
+  { id: 'mire-catfish', dosya: 'batak-yayini', parca: 'enBuyuk', oran: 0.05, isik: [{ renk: [170, 190, 255] }] },
+  { id: 'cursed-gladiator', dosya: 'cursed-gladiator' },
+  { id: 'cursed-king', dosya: 'cursed-mummy' },
+  // Küreye giden altın ışık ipliği ve kıvılcımlar kalır; ışıması macentayla karışıp pembe kalıyordu: ışık dekontaminasyonu.
+  { id: 'zulmet', dosya: 'zulmet', isik: [{ renk: [255, 190, 90], alan: [0.76, 0.1, 0.96, 0.46] }] },
+  { id: 'hullworm', dosya: 'gemi-kurdu', parca: 'enBuyuk', oran: 0.02 },
+  { id: 'cursed-oathbreaker', dosya: 'cursed-oathbreaker', parca: 'hepsi' },
+  { id: 'taht-i-yagma', dosya: 'taht-i-yagma' },
+  { id: 'leech-mother', dosya: 'suluk-anasi', icKip: 'yok' },
+  { id: 'cursed-executioner', dosya: 'cursed-executioner' },
+  { id: 'efsunbaga', dosya: 'efsunbaga' },
+  { id: 'horned-huntsman', dosya: 'boynuzlu-avci' },
+  { id: 'cursed-judge', dosya: 'cursed-judge' },
+  { id: 'maelstrom-maw', dosya: 'girdap-agzi' },
+  { id: 'walking-grove', dosya: 'yuruyen-koru' },
+  { id: 'cursed-jailer', dosya: 'cursed-jailer' },
+  { id: 'koro-yi-nisyan', dosya: 'koro-yi-nisyan', parca: 'hepsi' },
+  { id: 'gonca-i-bukrek', dosya: 'sand-worm' },
+  { id: 'gonca-i-bukrek-bas', kayit: 'gonca-i-bukrek', dosya: 'sand-worm-bas', rol: 'jeton', parca: 'hepsi' },
+  // Kaşgarlı Mamut: NPC, stat yok; tek kimlik, iki görünüm (bağlanmaz).
+  { id: 'kasgarli-mamut', dosya: 'kasgarli-mamut', gorunum: 'alim', npc: true },
+  { id: 'kasgarli-mamut-arena', kayit: 'kasgarli-mamut', dosya: 'kasgarli-mamut-arena', gorunum: 'arena', npc: true, ikinci: true },
+];
+/** Boss giriş görselleri (kesilmez; geniş sahne). */
+const GIRIS = [{ id: 'gonca-i-bukrek', dosya: 'sand-worm-giris' }];
+/** Kara Malek: görsel kimliği → dosya (ilki maskenin kaynağı). */
+const KARA_MALEK = [
+  ['kara-malek', 'kara-malek'], ['kara-malek-kizil', 'kara-malek-bordo'], ['kara-malek-ak', 'kara-malek-kul'], ['kara-malek-sari', 'kara-malek-hardal'],
+  ['kara-malek-yesil', 'kara-malek-yesil'], ['kara-malek-kara', 'kara-malek-komur'], ['kara-malek-mor', 'kara-malek-mor'],
+];
+/**
+ * Füzyonlar. Sayfa (2×2, bağlı bileşen): `hucre` 0 sol üst, 1 sağ üst, 2 sol alt, 3 sağ alt. Kolaj: `kutu` [x0, y0, x1, y1] kaynak px,
+ * figürün panelinin içinde (köşeler o panelin zemini).
+ */
+const FUZYON = [
+  { id: 'tuskwolf', dosya: 'fuzyon-kolaj-kara', kutu: [20, 40, 800, 770] },
+  { id: 'finjaw', dosya: 'fuzyon-kolaj-kara', kutu: [880, 10, 1720, 740] },
+  { id: 'sky-jackal', dosya: 'fuzyon-kolaj-kara', kutu: [1815, 395, 2565, 1165] },
+  { id: 'stingbadger', dosya: 'fuzyon-kolaj-kara', kutu: [20, 775, 810, 1530] },
+  { id: 'hornbear', dosya: 'fuzyon-kolaj-kara', kutu: [930, 790, 1720, 1530], ayna: true },
+  { id: 'snapjaw', dosya: 'fuzyon-kolaj-su', kutu: [10, 10, 1115, 1040] },
+  { id: 'rat-hyena', dosya: 'fuzyon-kolaj-su', kutu: [1137, 10, 2245, 1045] },
+  { id: 'bogmaw', dosya: 'fuzyon-kolaj-su', kutu: [10, 1135, 1110, 2180] },
+  { id: 'reachhorse', dosya: 'fuzyon-kolaj-su', kutu: [1120, 1135, 2040, 2180] },
+  { id: 'tuskbear', dosya: 'fuzyon-6', hucre: 0 },
+  { id: 'owlwolf', dosya: 'fuzyon-6', hucre: 1 },
+  { id: 'skyelk', dosya: 'fuzyon-6', hucre: 2 },
+  { id: 'hornfang', dosya: 'fuzyon-6', hucre: 3 },
+  { id: 'burrowboar', dosya: 'fuzyon-7', hucre: 0 },
+  { id: 'chameleape', dosya: 'fuzyon-7', hucre: 1 },
+  { id: 'carrion-raptor', dosya: 'fuzyon-7', hucre: 2 },
+  { id: 'ravenbaboon', dosya: 'fuzyon-7', hucre: 3 },
+  // İğne ucundaki turuncu ışıma halesi atılır.
+  { id: 'emberscorp', dosya: 'fuzyon-9', hucre: 0, isik: [{ renk: [255, 150, 50], alan: [0.29, 0.03, 0.38, 0.13], sil: 0.75 }] },
+  // İpek ipliğinin yalnız kısa bir parçası kalır (sayfanın üst %5'i silinir).
+  { id: 'silkbat', dosya: 'fuzyon-9', hucre: 1, ustKes: 0.05 },
+  { id: 'horned-tyrant', dosya: 'fuzyon-9', hucre: 2 },
+  // Fenerin ışığı (pembe-beyaz hale) atılır; fener topu ve sapı kalır.
+  { id: 'lanternfin', dosya: 'fuzyon-kolaj-3', kutu: [20, 10, 1005, 840], isik: [{ renk: [255, 250, 215], alan: [0.8, 0.15, 1, 0.45], sil: 0.9 }] },
+  { id: 'kiwi-camel', dosya: 'fuzyon-kolaj-3', kutu: [1010, 10, 1815, 790] },
+  { id: 'bearhound', dosya: 'fuzyon-kolaj-3', kutu: [20, 800, 1005, 1565], ton: 'altin' },
+  { id: 'trunk-penguin', dosya: 'fuzyon-kolaj-3', kutu: [1015, 780, 1815, 1565] },
+  { id: 'hornback-ape', dosya: 'fuzyon-kolaj-3', kutu: [1835, 10, 2570, 720] },
+  { id: 'dusk-panther', dosya: 'fuzyon-kolaj-3', kutu: [1835, 740, 2570, 1565] },
+];
+
+
+const resolveSrc = (dir, ad) => {
+  for (const ext of ['.jpg', '.jpeg', '.png', '.webp']) { const p = path.join(dir, ad + ext); if (fs.existsSync(p)) return p; }
+  // Türkçe harf kalmış dosya adı (ç, ğ, ş, ü…): ASCII karşılığıyla eşleşen dosya.
+  const ascii = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ı/g, 'i').toLowerCase();
+  const f = fs.existsSync(dir) ? fs.readdirSync(dir).find((x) => ascii(x.replace(/\.[^.]+$/, '')) === ad) : undefined;
+  return f ? path.join(dir, f) : null;
+};
+
+/** Bileşen kuralı: tutulacak bileşenler. */
+function tutulan(comps, w, h, dist, T1, { parca = 'varsayilan', oran = 0.02 } = {}) {
+  const sorted = [...comps].sort((a, b) => b.n - a.n);
+  const big = sorted[0];
+  if (!big) return [];
+  if (parca === 'hepsi') return sorted.filter((c) => c === big || c.n >= w * h * 0.00005);
+  if (parca === 'enBuyuk') return sorted.filter((c) => c === big || c.n >= big.n * oran);
+  return sorted.filter((c) => {
+    if (c === big) return true;
+    const md = c.px.reduce((n, j) => n + dist[j], 0) / c.n;
+    return !(c.n < w * h * 0.0015 && md < T1 + 40);
+  });
+}
+
+/** Nokta çokgenin içinde mi (çift-tek kuralı). */
+function icinde(P, x, y) {
+  let ic = false;
+  for (let i = 0, j = P.length - 1; i < P.length; j = i++) {
+    const [xi, yi] = P[i], [xj, yj] = P[j];
+    if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) ic = !ic;
+  }
+  return ic;
+}
+/**
+ * Işık dekontaminasyonu: zemin (B) ile ışığın rengi (F) arasındaki doğruya yakın (artık < `tol`) görünür pikselde alfa = doğru
+ * üstündeki oran t, renk = (c − (1 − t)·B) / t; t < `sil` olan (hale) tamamen saydam. Işıma halesi zeminin rengini taşımaz (pembe/mor saçak kalmaz); çekirdek (doğrudan
+ * uzak, beyaz) ve gövde pikselleri değişmez. `alan` kesir kutusu [x0, y0, x1, y1] (yoksa bütün görsel).
+ */
+function isikDekontamine(px, raw, w, h, B, { renk: F, alan, tol = 36, sil = 0.1 }) {
+  const [x0, y0, x1, y1] = alan ? [alan[0] * w, alan[1] * h, alan[2] * w, alan[3] * h].map(Math.round) : [0, 0, w, h];
+  const d = [F[0] - B[0], F[1] - B[1], F[2] - B[2]], dd = d[0] ** 2 + d[1] ** 2 + d[2] ** 2;
+  let n = 0;
+  for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
+    const j = y * w + x, o = j * 4, i = j * 3;
+    if (!px[o + 3]) continue;
+    const c = [raw[i] - B[0], raw[i + 1] - B[1], raw[i + 2] - B[2]];
+    const t = (c[0] * d[0] + c[1] * d[1] + c[2] * d[2]) / dd;
+    if (t > 1.05) continue;
+    const r = Math.hypot(c[0] - t * d[0], c[1] - t * d[1], c[2] - t * d[2]);
+    if (r > tol) continue;
+    if (t < sil) { px[o + 3] = 0; n++; continue; }
+    const a = Math.min(1, t);
+    for (let k = 0; k < 3; k++) px[o + k] = Math.max(0, Math.min(255, Math.round((raw[i + k] - (1 - a) * B[k]) / a)));
+    px[o + 3] = Math.min(px[o + 3], Math.round(a * 255));
+    n++;
+  }
+  return n;
+}
+
+/** RGB → HSL (0–360, 0–1, 0–1). */
+function hsl(r, g, b) {
+  r /= 255; g /= 255; b /= 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2; let hh = 0, s = 0;
+  if (mx !== mn) { const d = mx - mn; s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn); hh = mx === r ? ((g - b) / d + (g < b ? 6 : 0)) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; hh *= 60; }
+  return [hh, s, l];
+}
+function rgb(hh, s, l) {
+  const q = l < 0.5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q, k = hh / 360;
+  const f = (t) => { t = (t + 1) % 1; return t < 1 / 6 ? p + (q - p) * 6 * t : t < 1 / 2 ? q : t < 2 / 3 ? p + (q - p) * (2 / 3 - t) * 6 : p; };
+  return [f(k + 1 / 3) * 255, f(k) * 255, f(k - 1 / 3) * 255];
+}
+/**
+ * Ayı Köpek: beyaz kürke altın sarısı ton (golden retriever, ton 36°): açık, doygunluğu düşük pikseller ve beyaz kürkün mavimsi
+ * gölgeleri; açıklık ×0,76, doygunluk 0,65. Göz, burun, pençe (koyu) ve pembe dil/ağız tonlanmaz; kaynak dosya değişmez.
+ */
+function altinTon(px, w, h) {
+  let n = 0;
+  for (let j = 0; j < w * h; j++) {
+    const i = j * 4; if (px[i + 3] < 8) continue;
+    const [hh, , l] = hsl(px[i], px[i + 1], px[i + 2]);
+    const kroma = (Math.max(px[i], px[i + 1], px[i + 2]) - Math.min(px[i], px[i + 1], px[i + 2])) / 255; // HSL doygunluğu beyaza yakın pikselde şişer
+    if (l < 0.25 || kroma > 0.35) continue;
+    if (kroma > 0.08 && !(hh >= 15 && hh <= 75) && !(hh >= 190 && hh <= 290)) continue; // pembe dil, kırmızımsı tonlar
+    const k = Math.min(1, (l - 0.25) / 0.2); // koyu gölgeye doğru yumuşak geçiş
+    const [r2, g2, b2] = rgb(36, 0.65, l * 0.76);
+    for (let c = 0; c < 3; c++) px[i + c] = Math.round(px[i + c] * (1 - k) + [r2, g2, b2][c] * k);
+    n++;
+  }
+  return n;
+}
+
+/** Bir kayıt: zemin ayır → çokgen silme / ışık dekontaminasyonu / üst kesme → bileşen kuralı → kırp → 512 → (ayna) WebP. `girdi`: dosya yolu ya da { buf } (kolaj kutusu). */
+async function kes(girdi, kayit, { onceki } = {}) {
+  const z = onceki ?? await zeminAyir(girdi, { work: 4096, icKip: kayit.icKip ?? 'varsayilan', ...(kayit.holeMin ? { holeMin: kayit.holeMin } : {}) });
+  const { px, w, h, dist, T1 } = z;
+  let efektSilinen = 0;
+  if (kayit.silPoligon) {
+    const s = w / z.meta.width, P = kayit.silPoligon.map(([x, y]) => [x * s, y * s]);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (icinde(P, x + 0.5, y + 0.5)) { const o = (y * w + x) * 4; if (px[o + 3]) efektSilinen++; px[o + 3] = 0; }
+  }
+  if (kayit.isik) {
+    const { data } = await sharp(girdi ?? z.kaynakBuf).removeAlpha().resize(w, h).raw().toBuffer({ resolveWithObject: true });
+    for (const e of kayit.isik) efektSilinen += isikDekontamine(px, data, w, h, z.zemin, e);
+  }
+  if (kayit.ustKes) for (let y = 0; y < Math.round(h * kayit.ustKes); y++) for (let x = 0; x < w; x++) px[(y * w + x) * 4 + 3] = 0;
+  const { comps } = bilesenler(px, w, h);
+  const keep = tutulan(comps, w, h, dist, T1, kayit);
+  const buf = figurTampon(px, w, h, { parcalar: keep });
+  const ton = kayit.ton === 'altin' ? altinTon(buf, w, h) : 0;
+  const k = kutu(buf, w, h, 4);
+  const cw = k.x1 - k.x0 + 1, ch = k.y1 - k.y0 + 1, s = Math.min(1, OUT_PX / Math.max(cw, ch));
+  const ow = Math.round(cw * s), oh = Math.round(ch * s);
+  let img = kirp(buf, w, h, k).resize(ow, oh, { kernel: 'lanczos3' });
+  if (kayit.ayna) img = img.flop();
+  const webp = await img.webp({ quality: 90, alphaQuality: 100 }).toBuffer();
+  return {
+    webp, boyut: [ow, oh], hamBoyut: [z.meta.width, z.meta.height], zemin: hex(z.zemin), esik: [Math.round(z.T0), Math.round(z.T1)], icBosluk: z.holes,
+    atilanParca: comps.length - keep.length, kenarSizinti: Number((z.edge ? z.leak / z.edge : 0).toFixed(3)), ...(efektSilinen ? { efektSilinen } : {}), ...(ton ? { ton } : {}),
+  };
+}
+
+const yaz = (dir, id, b) => { if (!DRY) { fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, `${id}.webp`), b); } };
+const prev = fs.existsSync(JSON_YOL) ? JSON.parse(fs.readFileSync(JSON_YOL, 'utf8')) : {};
+const veri = { yaratik: { ...(prev.yaratik ?? {}) }, ikinci: { ...(prev.ikinci ?? {}) }, npc: { ...(prev.npc ?? {}) }, giris: { ...(prev.giris ?? {}) },
+  karaMalek: { ...(prev.karaMalek ?? {}) }, fuzyon: { ...(prev.fuzyon ?? {}) } };
+const atlanan = [];
+const kontrol = { yaratik: [], karaMalek: [], fuzyon: [] };
+const secili = (id) => !ONLY || ONLY.includes(id);
+
+if (!GRUP || GRUP === 'yaratik') for (const y of YARATIK.filter((q) => secili(q.id))) {
+  const src = resolveSrc(SRC_BOSS, y.dosya);
+  if (!src) { atlanan.push(`${y.id}: kaynak yok (${y.dosya})`); continue; }
+  const r = await kes(src, y);
+  yaz(OUT, y.id, r.webp);
+  const { webp, ...olc } = r;
+  const satir = { dosya: `boss/${y.id}.webp`, kaynak: path.basename(src), ...(y.gorunum ? { gorunum: y.gorunum } : {}), ...(y.ayna ? { ayna: true } : {}), ...olc };
+  if (y.npc) veri.npc[y.id] = { kayit: y.kayit ?? y.id, bagli: false, ...satir };
+  else if (y.ikinci) veri.ikinci[y.id] = { kayit: y.kayit, bagli: false, ...satir };
+  else if (y.rol === 'jeton') veri.yaratik[y.kayit] = { ...(veri.yaratik[y.kayit] ?? {}), jeton: satir.dosya, jetonKaynak: satir.kaynak };
+  else veri.yaratik[y.id] = { ...(veri.yaratik[y.id]?.jeton ? { jeton: veri.yaratik[y.id].jeton, jetonKaynak: veri.yaratik[y.id].jetonKaynak } : {}), ...satir };
+  kontrol.yaratik.push([y.id, webp]);
+  console.log(y.id.padEnd(24), r.boyut.join('x').padEnd(9), 'zemin', r.zemin, 'atılan', r.atilanParca, 'sızıntı', r.kenarSizinti, r.efektSilinen ? `efekt ${r.efektSilinen}` : '');
+}
+if (!GRUP || GRUP === 'giris') for (const g of GIRIS.filter((q) => secili(q.id))) {
+  const src = resolveSrc(SRC_BOSS, g.dosya);
+  if (!src) { atlanan.push(`${g.id} giriş: kaynak yok (${g.dosya})`); continue; }
+  const meta = await sharp(src).metadata();
+  const b = await sharp(src).resize({ width: Math.min(1600, meta.width) }).webp({ quality: 82 }).toBuffer();
+  yaz(OUT_GIRIS, g.id, b);
+  const m2 = await sharp(b).metadata();
+  veri.giris[g.id] = { dosya: `boss-giris/${g.id}.webp`, kaynak: path.basename(src), boyut: [m2.width, m2.height], hamBoyut: [meta.width, meta.height] };
+  console.log('giriş', g.id, `${m2.width}x${m2.height}`);
+}
+
+/** Kara Malek: maske ilk dosyadan, aynı maske yedisine. */
+if (!GRUP || GRUP === 'karaMalek') {
+  const [baseId, baseFile] = KARA_MALEK[0];
+  const baseSrc = resolveSrc(SRC_BOSS, baseFile);
+  if (!baseSrc) atlanan.push('kara-malek: maske kaynağı yok');
+  else {
+    const z = await zeminAyir(baseSrc, { work: 4096 });
+    const { comps } = bilesenler(z.px, z.w, z.h);
+    const keep = tutulan(comps, z.w, z.h, z.dist, z.T1, {});
+    const maske = figurTampon(z.px, z.w, z.h, { parcalar: keep });
+    const { w, h } = z;
+    const A = new Uint8Array(w * h); for (let j = 0; j < w * h; j++) A[j] = maske[j * 4 + 3];
+    const k = kutu(maske, w, h, 4);
+    for (const [id, file] of KARA_MALEK) {
+      if (!secili(id)) continue;
+      const src = resolveSrc(SRC_BOSS, file);
+      if (!src) { atlanan.push(`${id}: kaynak yok (${file})`); continue; }
+      const meta = await sharp(src).metadata();
+      let px, zemin, uyum = 1, kendi = false, yesilTemiz = 0;
+      if (meta.width !== w || meta.height !== h) { kendi = true; }
+      else {
+        const { data } = await sharp(src).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+        // Dosyanın kendi zemini (dört köşe medyanı) ve maskeyle uyumu: maske dışı zemine yakın, maske içi (tam opak) zeminden uzak olmalı.
+        const zz = await zeminAyir(src, { work: 4096 });
+        zemin = zz.zemin;
+        const d = (i) => Math.hypot(data[i] - zemin[0], data[i + 1] - zemin[1], data[i + 2] - zemin[2]);
+        let bad = 0, tot = 0;
+        for (let j = 0; j < w * h; j++) { const a = A[j]; if (a > 0 && a < 255) continue; tot++; const dd = d(j * 3); if ((a === 255 && dd < zz.T0) || (a === 0 && dd > zz.T1 + 20)) bad++; }
+        uyum = 1 - bad / tot;
+        px = new Uint8ClampedArray(w * h * 4);
+        for (let j = 0; j < w * h; j++) {
+          const i = j * 3, o = j * 4, a = A[j] / 255;
+          if (!a) continue;
+          for (let c = 0; c < 3; c++) px[o + c] = a >= 1 ? data[i + c] : Math.max(0, Math.min(255, (data[i + c] - (1 - a) * zemin[c]) / a));
+          px[o + 3] = A[j];
+        }
+        if (uyum < 0.995) kendi = true;
+        // Yeşil zeminli dosyada (kara-malek-mor) maskenin kenar bandındaki yeşil taşması: g, max(r, b)'ye kırpılır (figürün kendi
+        // yeşili/camgöbeği iç bölgede kalır; bant = 5×5 komşuluğunda yarı saydamdan az opak piksel bulunan opak pikseller).
+        if (zemin[1] > zemin[0] + 100 && zemin[1] > zemin[2] + 100) {
+          let ds = 0;
+          for (let y = 2; y < h - 2; y++) for (let x = 2; x < w - 2; x++) {
+            const o = (y * w + x) * 4; if (!px[o + 3]) continue;
+            let kenar = false;
+            for (let dy = -2; dy <= 2 && !kenar; dy++) for (let dx = -2; dx <= 2; dx++) if (A[(y + dy) * w + x + dx] < 128) { kenar = true; break; }
+            if (!kenar) continue;
+            const m = Math.max(px[o], px[o + 2]) + 6;
+            if (px[o + 1] > m) { px[o + 1] = m; ds++; }
+          }
+          yesilTemiz = ds;
+        }
+      }
+      let webp, boyut;
+      if (kendi) {
+        const r = await kes(src, {});
+        webp = r.webp; boyut = r.boyut; zemin = r.zemin;
+        atlanan.push(`${id}: ortak maske tutmadı (uyum ${(uyum * 100).toFixed(2)} %), kendi zemininden kesildi`);
+      } else {
+        const cw = k.x1 - k.x0 + 1, ch = k.y1 - k.y0 + 1, s = Math.min(1, OUT_PX / Math.max(cw, ch));
+        boyut = [Math.round(cw * s), Math.round(ch * s)];
+        webp = await kirp(px, w, h, k).resize(boyut[0], boyut[1], { kernel: 'lanczos3' }).webp({ quality: 90, alphaQuality: 100 }).toBuffer();
+        zemin = hex(zemin);
+      }
+      yaz(OUT, id, webp);
+      veri.karaMalek[id] = { dosya: `boss/${id}.webp`, kaynak: path.basename(src), bagli: false, maske: kendi ? 'kendi' : 'ortak', uyum: Number((uyum * 100).toFixed(2)), boyut, zemin, ...(yesilTemiz ? { yesilTemiz } : {}) };
+      kontrol.karaMalek.push([id, webp]);
+      console.log(id.padEnd(20), boyut.join('x'), kendi ? 'KENDİ' : 'ortak maske', `uyum ${(uyum * 100).toFixed(2)} %`);
+    }
+  }
+}
+
+if (!GRUP || GRUP === 'fuzyon') {
+  const sayfaOnbellek = new Map();
+  for (const f of FUZYON.filter((q) => secili(q.id))) {
+    const src = resolveSrc(SRC_FUZ, f.dosya);
+    if (!src) { atlanan.push(`${f.id}: kaynak yok (${f.dosya})`); continue; }
+    let r;
+    if (f.kutu) {
+      const [x0, y0, x1, y1] = f.kutu;
+      const buf = await sharp(src).extract({ left: x0, top: y0, width: x1 - x0, height: y1 - y0 }).png().toBuffer();
+      r = await kes(buf, f);
+    } else {
+      // 2×2 sayfa: bütün sayfa bir kez ayrılır; figür bağlı bileşenle (en büyük bileşenler, ızgaradaki yerine göre).
+      if (!sayfaOnbellek.has(src)) {
+        const z = await zeminAyir(src, { work: 4096 });
+        const adet = FUZYON.filter((q) => q.dosya === f.dosya).length;
+        const { comps } = bilesenler(z.px, z.w, z.h);
+        const { figs } = figurler(comps, z.w, z.h, adet, { pay: 3, tutAlan: Math.round(z.w * z.h * 0.002) });
+        sayfaOnbellek.set(src, { z, figs });
+      }
+      const { z, figs } = sayfaOnbellek.get(src);
+      const sira = FUZYON.filter((q) => q.dosya === f.dosya).sort((a, b) => a.hucre - b.hucre).findIndex((q) => q.id === f.id);
+      const fig = figs[sira];
+      const px = figurTampon(z.px, z.w, z.h, fig);
+      r = await kes(src, f, { onceki: { ...z, px } });
+    }
+    yaz(OUT, f.id, r.webp);
+    const { webp, ...olc } = r;
+    veri.fuzyon[f.id] = { dosya: `boss/${f.id}.webp`, kaynak: path.basename(src), ...(f.kutu ? { kutu: f.kutu } : { hucre: f.hucre }), ...(f.ayna ? { ayna: true } : {}), ...olc };
+    kontrol.fuzyon.push([f.id, webp]);
+    console.log(f.id.padEnd(18), r.boyut.join('x').padEnd(9), 'zemin', r.zemin, 'atılan', r.atilanParca, r.efektSilinen ? `efekt ${r.efektSilinen}` : '', r.ton ? `ton ${r.ton}` : '');
+  }
+}
+
+if (!DRY) {
+  const sirali = (o, list) => Object.fromEntries([...list.filter((id) => o[id]), ...Object.keys(o).filter((id) => !list.includes(id))].map((id) => [id, o[id]]));
+  fs.writeFileSync(JSON_YOL, `${JSON.stringify({
+    _not: 'Görev KESIM-VE-EKLEME: yeni yaratıkların, Kara Malek\'in ve füzyon hayvanlarının görselleri; node scripts/yeni-canavar-gorsel.mjs üretir (kaynak depo dışı assets-ham/boss/, assets-ham/fuzyon/), elle düzenlenmez. `dosya` public/ altındaki yol (Dungeondex vitrini ve savaş jetonu; jeton ölçeği boyut sınıfından). `yaratik`: kayıt kimliği → ilk görünüm (savaşta kullanılan); `jeton` farklı harita jetonu (Gonca-i Bükrek: yalnız kumdan fırlamış baş), `gorunum` iki görünümlü kayıtta görünüm adı. `ikinci`: ikinci görünümler (yalnız Dungeondex; `kayit` bağlı kayıt; görünüm değişimi 2. görevde). `npc`: Kaşgarlı Mamut (stat yok, bağlanmaz). `giris`: boss giriş kartı görseli (kesilmez). `karaMalek`: yedi renk, aynı siluet (`maske: ortak` = kara-malek.jpg\'nin maskesi, `uyum` maskenin dosyaya uyumu %); bağlanmaz (3. görev). `fuzyon`: 26 füzyon hayvanı (`hucre` 2×2 sayfadaki yer, `kutu` kolajdaki panel kutusu kaynak px; `ton: altin` Ayı Köpek kürkü). `ayna`: kaynak sola bakıyordu, yatay aynalandı. Kontrol: harita/belgeler/yeni-canavar-kontrol/.',
+    yaratik: sirali(veri.yaratik, YARATIK.filter((y) => !y.ikinci && !y.npc && y.rol !== 'jeton').map((y) => y.id)),
+    ikinci: sirali(veri.ikinci, YARATIK.filter((y) => y.ikinci && !y.npc).map((y) => y.id)),
+    npc: sirali(veri.npc, YARATIK.filter((y) => y.npc).map((y) => y.id)),
+    giris: veri.giris,
+    karaMalek: sirali(veri.karaMalek, KARA_MALEK.map(([id]) => id)),
+    fuzyon: sirali(veri.fuzyon, FUZYON.map((f) => f.id)),
+  }, null, 1)}\n`);
+  // Kontrol sayfaları: koyu ve açık zeminde ızgara (grup başına).
+  fs.mkdirSync(KONTROL, { recursive: true });
+  const T = 200, G = 6, SUT = 8;
+  for (const [grup, list] of Object.entries(kontrol)) {
+    if (!list.length) continue;
+    for (const [ad, bg, fg] of [['koyu', '#1c1f26', '#ddd'], ['acik', '#f2efe6', '#222']]) {
+      const comps = [];
+      for (let i = 0; i < list.length; i++) {
+        const [id, b] = list[i];
+        const x = G + (i % SUT) * (T + G), y = G + Math.floor(i / SUT) * (T + 26 + G);
+        comps.push({ input: await sharp(b).resize(T, T, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer(), left: x, top: y });
+        comps.push({ input: Buffer.from(`<svg width="${T}" height="22"><text x="2" y="16" font-size="13" font-family="sans-serif" fill="${fg}">${id}</text></svg>`), left: x, top: y + T + 2 });
+      }
+      const satir = Math.ceil(list.length / SUT);
+      await sharp({ create: { width: G + SUT * (T + G), height: G + satir * (T + 26 + G), channels: 3, background: bg } }).composite(comps).jpeg({ quality: 85 })
+        .toFile(path.join(KONTROL, `${grup}-${ad}.jpg`));
+    }
+  }
+}
+if (atlanan.length) console.log('ATLANAN / NOT:', atlanan.join(' | '));
