@@ -8,6 +8,7 @@ import { startBattle } from './create';
 import { GM, P1, mk } from './fixtures';
 import { applyEvents, replay } from './reduce';
 import { ruleOf } from './maprules';
+import { getMonster } from '../data';
 import { desertEnterEvents, desertRoundEvents, stormAgainstWind, stormName, stormRangeBonusFt } from './desert';
 import type { Offset } from '../rules/hex';
 import type { Rng } from '../rules/dice';
@@ -106,6 +107,15 @@ describe('Kum pususu (Vaha)', () => {
     const noSand = { ...battle('col-vaha', { A: o(11, 5) }), round: 3 };
     expect(desertRoundEvents(noSand, low)).toHaveLength(0);
     expect(desertRoundEvents({ ...battle('col-vaha', pos, { toggles: { wormAmbush: false } }), round: 3 }, low)).toHaveLength(0);
+  });
+});
+
+describe('ANLATI-VE-MEKANIK 4: kum pususu yaratığı kuraldan (122+)', () => {
+  const pos = { A: o(3, 7), B: o(20, 10) };
+  const worm = (v?: number) => { const s3 = { ...battle('col-vaha', pos, v ? { v } : {}), round: 3 }; return C(applyEvents(s3, desertRoundEvents(s3, low)), 'kum-solucani'); };
+  it('122+: Vaha Bükrek Yavrusu; 121 ve altı Ankheg', () => {
+    expect(worm()?.name).toBe(`${getMonster('bukrek-yavrusu').name} (kumdan)`);
+    expect(worm(121)?.name).toBe(`${getMonster('ankheg').name} (kumdan)`);
   });
 });
 

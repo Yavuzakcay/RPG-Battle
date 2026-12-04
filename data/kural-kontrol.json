@@ -73,7 +73,7 @@
         { "key": "damage", "type": "dice", "tr": "Hasar", "en": "Damage" }, { "key": "dir", "type": "dir", "tr": "Akış yönü", "en": "Flow direction" } ] },
     "rottenDeck": { "surum": 9, "tr": "Çürük güverte (tahta çöker: DEX save, gizli bölme)", "en": "Rotten deck (planks give way: DEX save, hidden compartment)",
       "params": [ { "key": "dc", "type": "int", "min": 5, "max": 25, "tr": "DEX DC", "en": "DEX DC" }, { "key": "damage", "type": "dice", "tr": "Hasar", "en": "Damage" } ] },
-    "wormAmbush": { "surum": 9, "tr": "Kum pususu (kumdan Ankheg çıkar; Algı ile sezilir)", "en": "Sand ambush (an Ankheg bursts from the sand; Perception to notice)",
+    "wormAmbush": { "surum": 9, "tr": "Kum pususu (kumdan bir yaratık çıkar: Vaha'da Bükrek Yavrusu, 121 ve altında Ankheg; Algı ile sezilir)", "en": "Sand ambush (a creature bursts from the sand: Bukrek Hatchling at the Oasis, Ankheg before rules version 122; Perception to notice)",
       "params": [ { "key": "emergeRound", "type": "int", "min": 2, "max": 20, "tr": "Çıkış turu", "en": "Emerge round" }, { "key": "dc", "type": "int", "min": 5, "max": 25, "tr": "Algı DC", "en": "Perception DC" },
         { "key": "escapeDc", "type": "int", "min": 5, "max": 25, "tr": "Kaçış DC", "en": "Escape DC" } ] },
     "snowfall": { "surum": 8, "tr": "Kar yağışı (orta+ görüşü kısaltır, şiddetli açık karı zorlu yapar; taş dibi korunur)", "en": "Snowfall (moderate+ limits sight, heavy makes open snow difficult; windbreak stones shelter)",
