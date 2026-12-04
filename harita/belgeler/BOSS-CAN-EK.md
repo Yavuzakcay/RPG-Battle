@@ -71,4 +71,9 @@ en büyük çalışmayan güç (direnç ve hasar eki yok); CR ya da can ekiyle �
 **Tuhaflık (karar bekliyor):** 20. seviye 18'den zor (+0: %83 → %35); boss-hedef partisinin 20. seviye kurulumu ya da Mora'nın zihin
 atlamasının yüksek seviye partide daha sık tutması incelenmedi. 16 → 18 sıçraması da büyük (%33 → %83).
 
+## DENGE-DUZELT-2 (2026-12-04): veriye yazılan
+
+- Mora: `canEk` 115 veride (`data/kagit-dusmanlar.json` boss profili). Yeniden ölçüm (16, boss-hedef, 100 tohum, bulut/fikstür): **%17**.
+- Tarvok: can eki yok; hedef parti seviyesi `data/sim-boss.json` 13 (bulut/fikstür: 13 %54, 14 %56; yerelde doğrulanacak).
+
 Ham çıktılar depo dışı (`../bd-canek/`).

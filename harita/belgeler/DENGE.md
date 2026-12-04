@@ -2,6 +2,38 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: DENGE-DUZELT-2 (2026-12-04, kural sürümü 121, değişmedi) — boss dengesi veriyle
+
+Yöntem: katalog bossları `sim:boss` (hazırlıklı, Normal, `k18-fighter` + `k18-wizard` ortalaması, 100 tohum); kâğıt bosslar
+`moraTamGuc.ts` (boss-hedef, Çöl, eşliksiz, Normal, 100 tohum). **Parti değişti:** `k18-fighter`/`k18-wizard` artık `bh-*` üyeleriyle
+(aynı kâğıtlar; 10, 11, 12, 15, 20'de gerçek seviye verisi, eskiden 5. seviye seçimleri). "Önce" sütunları eski partiyle; fark büyük
+ölçüde partiden (Gammawyrm'de boss verisi aynıyken %6 → %55).
+
+| Boss | Parti sv. | Değişiklik | Önce | Sonra (100) | Hedef | Durum |
+|---|---|---|---|---|---|---|
+| Mora | 16 | `canEk` 115 veriye | %17 (ölçüm, +115) | **%17** | ≈%20 (±5) | hedefte |
+| Tarvok | 12 | yok (kalibrasyon) | %13 (icerik/) | %26 (fikstür) | — | karşılaştırılamaz |
+| Tarvok | 13 | hedef seviye 20 → 13 (`sim-boss.json`) | — | **%54** (fikstür) | ≈%30 | yerelde yeniden ölçülmeli |
+| Tarvok | 14 | — | — | %56 (fikstür) | ≈%30 | — |
+| Alphlet (Yavru) | 5 | Tail turda bir (Yavru'da efsanevi yok) | %94 | **%94** | 45–65 | kolay |
+| Alphyr (Genç) | 10 | aynı (Genç'te efsanevi yok) | %99 | **%100** | 45–65 | kolay |
+| Alphadrake (Yetişkin) | 15 | efsanevi Tail turda bir | %51 | **%81** | 45–65 | kolay |
+| Alphawyrm (Kadim) | 20 | efsanevi Tail turda bir | %11 | **%60** | 45–65 | aralıkta |
+| Gammawyrm (Kadim) | 20 | yok | %6 | **%55** | 45–65 | aralıkta |
+| Kongilla (Sv.2) | 11 | yok | %100 | **%98** | 45–65 | kolay |
+| Cerbedo (Sv.2) | 11 | yok | %100 | **%98** | 45–65 | kolay |
+| Mirath (Sv.2) | 11 | yok | %100 | **%100** | 45–65 | kolay |
+| Gongi (Sv.2) | 11 | yok | %100 | **%100** | 45–65 | kolay |
+| Hydras (Sv.2) | 11 | yok | %100 | **%100** | 45–65 | kolay |
+| Mothcoon (Sv.2) | 11 | yok | %100 | **%100** | 45–65 | kolay |
+| Thunderse (Sv.2) | 11 | yok | %100 | **%100** | 45–65 | kolay |
+| Wolfie (Sv.2) | 11 | yok | %100 | **%100** | 45–65 | kolay |
+
+Mora ve Tarvok ölçümleri bulutta, `icerik/` yokken (bossların paket alt sınıfları yüklenmedi, fikstür). Mora 16 + 115 yereldeki
+ölçümle aynı çıktı (%17), Tarvok değil (12. sv. %13 → %26): Tarvok'un 13. seviye değeri yerelde doğrulanmalı. Alfa Yetişkin'de Body
+Sweep artık seçiliyor (3 savaş: Tail 14, Pulse 17, Body Sweep 5; önce 0). Alphadrake %51 → %81 ve Alphawyrm %11 → %60 farkının çoğu
+parti verisinden (aynı partiyle Tail-öncesi ölçüm yapılmadı).
+
 ## Not: DENGE-DUZELT 4 (2026-12-04, kural sürümü 121) — Mühür Sv.2 ve Sigma/Omega/Delta Yavru/Genç, hedef parti seviyesi +2
 
 Aynı yöntem (hazırlıklı, Normal, iki parti); kaydırmalar sıfırlandı (0. tur), 1. tur +3, 2. tur +1. "Önce" = DENGE-DEVAM 4 son tablosu

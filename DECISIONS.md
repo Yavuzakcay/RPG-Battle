@@ -2,6 +2,29 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## DENGE-DUZELT-2: boss dengesi veriyle (2026-12-04; kural ve kayıt sürümü değişmedi)
+
+- **Parti verisi:** `boss-hedef` üyelerine 8. seviye (9'un yuvaları, 7'nin büyüleri + Guardian of Faith / Wall of Fire; SRD tablo
+  kadar). Boss ölçümleri (`sim:boss`) `k18-fighter`/`k18-wizard` kullanıyor; o iki parti artık `bh-*` üyeleriyle (kâğıtlar ve 7/9
+  verisi birebir aynı, 10–20 gerçek veri). Ortak `bor/tavi/sela/mira` üyelerine 10+ eklemek `standart` partiyi (20. seviye
+  regresyon imzaları) değiştiriyordu, yapılmadı. Diğer `k18-*` partileri (sim:imza, sim:karadul) 9'da bitmeye devam ediyor: boss
+  ölçümleri onlara bağlı değil, uzatılmadı.
+- **Mora:** `bossProfili.canEk` 115 (BOSS-CAN-EK 16. seviye hücresi; 118+ okunur). 100 tohum %17 (hedef ≈%20, ±5 içinde; ek hücre
+  denenmedi). 118–121 kayıtlarında Mora artık +115 canla kurulur (veri farkı; regresyon testleri altın imzayı can ekisiz kâğıtla
+  karşılaştırır, `bossSignature`).
+- **Tarvok:** cana dokunulmadı; hedef parti seviyesinin tek veri yeri `data/sim-boss.json` `tarvok.seviye` 20 → **13**. Bulut
+  ölçümü (fikstür, `icerik/` yok): 13 → %54, 14 → %56, 12 → %26 (yerelde %13). Yerel eğri 12 %13 / 15 %74 olduğundan 13 hedefe
+  daha yakın; **yerelde yeniden ölçülmeli** (`npx vite-node src/sim/moraTamGuc.ts -- 100 --boss tarvok --seviye 13 --parti boss-hedef --senaryo col`).
+  Mora'nın `sim-boss.json` seviyesi (20) görev kapsamı dışında, değişmedi.
+- **Alfa:** üretici `katalog-f2-kadim.mjs` Alpha hattında `kuyrukTurdaBir` (Gamma'daki alan): Yetişkin/Kadim efsanevi Tail
+  `oncePerTurn`, Body Sweep seçiliyor. Yavru/Genç'te efsanevi eylem yok (değişiklik yok). `data/efsanevi.json` sürümsüz okunduğu
+  için 120–121 Alfa savaşlarında da geçerli (DENGE-DUZELT 3 Gamma emsali).
+- Ölçümler ve öneriler `harita/belgeler/DENGE.md` "DENGE-DUZELT-2". Hedef dışı (kolay) kalanlar: 8 Sv.2 (%98–100), Alphlet %94,
+  Alphyr %100, Alphadrake %81. Öneri (uygulanmadı): Sv.2'ye eşlik muhafızı (CR ≈ parti sv./2, 2 adet) ya da tek efsanevi eylem
+  hakkı (1/tur, Tail/Pulse benzeri) — CR'yi +8 itmek evre sırasını bozuyor; Alphadrake'e efsanevi hak 3 → 4 ya da Recharge 5–6 →
+  4–6 nefes; Alphlet/Alphyr'e (efsanevisiz) 2 muhafız ya da LR 1.
+- Kod gerekir: yok (bütün maddeler mevcut veri alanlarıyla çözüldü).
+
 ## DENGE-DUZELT 4: Sv.2 ve Sigma/Omega/Delta Yavru/Genç hedef parti seviyesi +2 (2026-12-04; kural sürümü değişmedi)
 
 - Üreticiler: `katalog-f-bosslar.mjs` Sv.2 ölçüm satırı parti 9 → 11, `katalog-f2-kadim.mjs` `SIM_SEVIYE_HAT` Sigma/Omega/Delta
