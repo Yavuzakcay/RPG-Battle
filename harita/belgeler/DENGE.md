@@ -2,6 +2,35 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: DENGE-DUZELT 4 (2026-12-04, kural sürümü 121) — Mühür Sv.2 ve Sigma/Omega/Delta Yavru/Genç, hedef parti seviyesi +2
+
+Aynı yöntem (hazırlıklı, Normal, iki parti); kaydırmalar sıfırlandı (0. tur), 1. tur +3, 2. tur +1. "Önce" = DENGE-DEVAM 4 son tablosu
+(eski parti seviyesi, aynı CR). Mothraq ve Stormer'a dokunulmadı.
+
+| Boss | Parti sv. eski → yeni | CR (kaydırmasız → son) | Önce (eski sv., 100) | 0. tur (25) | 1. tur +3 (25) | Sonra +4 (100) | Hedef 45–65 |
+|---|---|---|---|---|---|---|---|
+| Cimbom (Sv.2) | 9 → 11 | 10 → 14 | 96% | 100% | 100% | **98%** | kolay |
+| Kongilla (Sv.2) | 9 → 11 | 9 → 13 | 99% | 100% | 100% | **100%** | kolay |
+| Cerbedo (Sv.2) | 9 → 11 | 9 → 13 | 100% | 100% | 100% | **100%** | kolay |
+| Mirath (Sv.2) | 9 → 11 | 9 → 13 | 100% | 100% | 100% | **100%** | kolay |
+| Gongi (Sv.2) | 9 → 11 | 9 → 13 | 100% | 100% | 100% | **100%** | kolay |
+| Lighty (Sv.2) | 9 → 11 | 9 → 13 | 90% | 98% | 98% | **98%** | kolay |
+| Hydras (Sv.2) | 9 → 11 | 8 → 12 | 100% | 100% | 100% | **100%** | kolay |
+| Mothcoon (Sv.2) | 9 → 11 | 8 → 12 | 100% | 100% | 100% | **100%** | kolay |
+| Thunderse (Sv.2) | 9 → 11 | 8 → 12 | 100% | 100% | 100% | **100%** | kolay |
+| Wolfie (Sv.2) | 9 → 11 | 8 → 12 | 100% | 100% | 100% | **100%** | kolay |
+| Sigmlet (Yavru) | 5 → 7 | 5 → 9 | 75% | 100% | 100% | **97%** | kolay |
+| Sigmyr (Genç) | 10 → 12 | 11 → 15 | 92% | 100% | 100% | **98%** | kolay |
+| Omeglet (Yavru) | 5 → 7 | 6 → 10 | 79% | 100% | 100% | **97%** | kolay |
+| Omegyr (Genç) | 10 → 12 | 12 → 16 | 99% | 100% | 100% | **100%** | kolay |
+| Deltlet (Yavru) | 5 → 7 | 6 → 10 | 80% | 100% | 100% | **99%** | kolay |
+| Deltyr (Genç) | 10 → 12 | 13 → 17 | 82% | 100% | 100% | **98%** | kolay |
+
+Son CR'ler DENGE-DEVAM 4'tekiyle aynı (+4); fark yalnız parti seviyesi. Hedef seviyeyi yükseltmek bu bossları **kolaylaştırdı**: iki
+tur sınırında (+4) hiçbiri aralığa girmedi. Aralığa girmek için CR'nin ≈+8 itilmesi gerekir; bu Sv.2 < Sv.3 ve Yavru < Genç < Yetişkin
+sırasını bozar (Deltyr 17, Deltadrake 20). Ayrıca `k18-*` partilerinin verisi 9. seviyede bitiyor: 11/12. seviye ölçümü 5. seviye
+seçimleriyle (DENGE-DUZELT 2 açığı). Karar bekliyor (DECISIONS.md DENGE-DUZELT 4).
+
 ## Not: DENGE-DUZELT 5 (2026-12-04, kural sürümü 121) — Alfa hattı Bataklık Adaları'nda (statlar aynı)
 
 Hazırlıklı kol, Normal, iki parti (`k18-fighter`, `k18-wizard`), 100 tohum; senaryo Kanyon Nehri → Bataklık Adaları (en çok derin su).

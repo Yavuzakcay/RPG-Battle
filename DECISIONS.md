@@ -2,6 +2,19 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## DENGE-DUZELT 4: Sv.2 ve Sigma/Omega/Delta Yavru/Genç hedef parti seviyesi +2 (2026-12-04; kural sürümü değişmedi)
+
+- Üreticiler: `katalog-f-bosslar.mjs` Sv.2 ölçüm satırı parti 9 → 11, `katalog-f2-kadim.mjs` `SIM_SEVIYE_HAT` Sigma/Omega/Delta
+  [7, 12, 15, 20] (Yetişkin/Kadim aynı). `data/boss-cr-ayar.json` bu 16 bossun kaydırması sıfırlandı, iki tur: +3, +1 (`tur: 2`).
+  Mothraq, Stormer, Gamlet, Gammyr, Yetişkin/Kadim kaydırmaları aynı.
+- 100 tohum son tablo: **16 bossun hepsi %97–100, aralık dışı (kolay)**; son CR'ler eski +4'le aynı, yani yalnız parti güçlendi.
+  Tablo `harita/belgeler/DENGE.md` "DENGE-DUZELT 4".
+- **Karar bekliyor:** (a) hedef seviyeyi eski hâline (9; 5/10) döndürmek ya da daha da yükseltmek yerine düşürmek (seviye artışı bossu
+  kolaylaştırıyor); (b) CR sınırını aşmak (≈+8) ve evre sırasını gevşetmek; (c) Sv.2 listesine üçüncü eşlik; (d) `k18-*` partilerine 10+
+  seviye verisi (şu an 11/12. seviye 5. seviye seçimleriyle kuruluyor). En az değişiklik olarak istenen hedef seviye ve iki tur
+  kaydırması veride bırakıldı.
+- Test: `katalogF2.test.ts` §6.4 CR/HP/AC/nefes satırları üreticiden (veri farkı).
+
 ## DENGE-DUZELT 5: Alfa hattı, en çok derin sulu haritada yeniden ölçüm (2026-12-04; kural sürümü değişmedi, statlara dokunulmadı)
 
 - Ölçüm senaryosu Kanyon Nehri → **Bataklık Adaları** (`k29-batak-adalar`, 132 derin su altıgeni, mevcut haritalar arasında en çok);

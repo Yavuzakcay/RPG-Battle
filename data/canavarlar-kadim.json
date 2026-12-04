@@ -1921,7 +1921,7 @@
    "name": "Omeglet",
    "size": "M",
    "ac": 18,
-   "hp": 159,
+   "hp": 178,
    "speed": 40,
    "avatar": "boss/omeglet.webp",
    "abilities": {
@@ -1941,25 +1941,25 @@
     "stealth": 5
    },
    "darkvision": 120,
-   "cr": "9",
+   "cr": "10",
    "multiattack": true,
    "attacks": [
     {
      "name": "Bite",
-     "bonus": 9,
-     "damage": "20 (3d10 + 4) Piercing damage plus 3 (1d6) Necrotic damage.",
-     "damageDice": "3d10+4",
+     "bonus": 10,
+     "damage": "9 (1d10 + 4) Piercing damage plus 7 (2d6) Necrotic damage.",
+     "damageDice": "1d10+4",
      "damageType": "piercing",
-     "rider": "+ 1d6 necrotic",
+     "rider": "+ 2d6 necrotic",
      "ranged": false,
      "reachFt": 5,
      "repeat": 1
     },
     {
      "name": "Claw",
-     "bonus": 9,
-     "damage": "13 (2d8 + 4) Slashing damage.",
-     "damageDice": "2d8+4",
+     "bonus": 10,
+     "damage": "17 (3d8 + 4) Slashing damage.",
+     "damageDice": "3d8+4",
      "damageType": "slashing",
      "ranged": false,
      "reachFt": 5,
@@ -1968,10 +1968,10 @@
     {
      "name": "Necrotic Breath",
      "bonus": 0,
-     "damage": "Constitution Saving Throw: DC 16, each creature in a 30-foot Cone. Failure: 49 (11d8) Necrotic damage, and the target can't regain Hit Points for 1 round. Success: Half damage.",
+     "damage": "Constitution Saving Throw: DC 17, each creature in a 30-foot Cone. Failure: 54 (12d8) Necrotic damage, and the target can't regain Hit Points for 1 round. Success: Half damage.",
      "save": {
       "ability": "con",
-      "dc": 16,
+      "dc": 17,
       "halfOnSave": true
      },
      "ranged": true,
@@ -1979,7 +1979,7 @@
       30,
       30
      ],
-     "damageDice": "11d8",
+     "damageDice": "12d8",
      "damageType": "necrotic",
      "rider": "the target can't regain Hit Points for 1 round",
      "recharge": 5,
@@ -2008,7 +2008,7 @@
     "Bite": {
      "extra": [
       {
-       "dice": "1d6",
+       "dice": "2d6",
        "type": "necrotic"
       }
      ],
@@ -2021,7 +2021,7 @@
    "name": "Omegyr",
    "size": "L",
    "ac": 19,
-   "hp": 210,
+   "hp": 230,
    "speed": 40,
    "avatar": "boss/omegyr.webp",
    "abilities": {
@@ -2041,23 +2041,23 @@
     "stealth": 6
    },
    "darkvision": 120,
-   "cr": "15",
+   "cr": "16",
    "multiattack": true,
    "attacks": [
     {
      "name": "Bite",
-     "bonus": 12,
-     "damage": "17 (2d10 + 6) Piercing damage plus 7 (2d6) Necrotic damage.",
-     "damageDice": "2d10+6",
+     "bonus": 13,
+     "damage": "22 (3d10 + 6) Piercing damage plus 3 (1d6) Necrotic damage.",
+     "damageDice": "3d10+6",
      "damageType": "piercing",
-     "rider": "+ 2d6 necrotic",
+     "rider": "+ 1d6 necrotic",
      "ranged": false,
      "reachFt": 10,
      "repeat": 1
     },
     {
      "name": "Claw",
-     "bonus": 12,
+     "bonus": 13,
      "damage": "19 (3d8 + 6) Slashing damage.",
      "damageDice": "3d8+6",
      "damageType": "slashing",
@@ -2068,10 +2068,10 @@
     {
      "name": "Necrotic Breath",
      "bonus": 0,
-     "damage": "Constitution Saving Throw: DC 19, each creature in a 60-foot Cone. Failure: 58 (13d8) Necrotic damage, and the target can't regain Hit Points for 1 round. Success: Half damage.",
+     "damage": "Constitution Saving Throw: DC 20, each creature in a 60-foot Cone. Failure: 58 (13d8) Necrotic damage, and the target can't regain Hit Points for 1 round. Success: Half damage.",
      "save": {
       "ability": "con",
-      "dc": 19,
+      "dc": 20,
       "halfOnSave": true
      },
      "ranged": true,
@@ -2109,7 +2109,7 @@
     "Bite": {
      "extra": [
       {
-       "dice": "2d6",
+       "dice": "1d6",
        "type": "necrotic"
       }
      ],
@@ -2352,7 +2352,7 @@
    "name": "Deltlet",
    "size": "M",
    "ac": 18,
-   "hp": 159,
+   "hp": 178,
    "speed": 30,
    "fly": 60,
    "avatar": "boss/deltlet.webp",
@@ -2373,25 +2373,25 @@
     "stealth": 5
    },
    "darkvision": 120,
-   "cr": "9",
+   "cr": "10",
    "multiattack": true,
    "attacks": [
     {
      "name": "Bite",
-     "bonus": 9,
-     "damage": "20 (3d10 + 4) Piercing damage plus 3 (1d6) Psychic damage.",
-     "damageDice": "3d10+4",
+     "bonus": 10,
+     "damage": "9 (1d10 + 4) Piercing damage plus 7 (2d6) Psychic damage.",
+     "damageDice": "1d10+4",
      "damageType": "piercing",
-     "rider": "+ 1d6 psychic",
+     "rider": "+ 2d6 psychic",
      "ranged": false,
      "reachFt": 5,
      "repeat": 1
     },
     {
      "name": "Claw",
-     "bonus": 9,
-     "damage": "13 (2d8 + 4) Slashing damage.",
-     "damageDice": "2d8+4",
+     "bonus": 10,
+     "damage": "17 (3d8 + 4) Slashing damage.",
+     "damageDice": "3d8+4",
      "damageType": "slashing",
      "ranged": false,
      "reachFt": 5,
@@ -2400,10 +2400,10 @@
     {
      "name": "Psychic Breath",
      "bonus": 0,
-     "damage": "Intelligence Saving Throw: DC 16, each creature in a 30-foot Cone. Failure: 49 (11d8) Psychic damage, and the target subtracts 1d4 from its next rolls. Success: Half damage.",
+     "damage": "Intelligence Saving Throw: DC 17, each creature in a 30-foot Cone. Failure: 54 (12d8) Psychic damage, and the target subtracts 1d4 from its next rolls. Success: Half damage.",
      "save": {
       "ability": "int",
-      "dc": 16,
+      "dc": 17,
       "halfOnSave": true
      },
      "ranged": true,
@@ -2411,7 +2411,7 @@
       30,
       30
      ],
-     "damageDice": "11d8",
+     "damageDice": "12d8",
      "damageType": "psychic",
      "rider": "the target subtracts 1d4 from its next rolls",
      "recharge": 5,
@@ -2440,7 +2440,7 @@
     "Bite": {
      "extra": [
       {
-       "dice": "1d6",
+       "dice": "2d6",
        "type": "psychic"
       }
      ],
@@ -2453,7 +2453,7 @@
    "name": "Deltyr",
    "size": "L",
    "ac": 19,
-   "hp": 230,
+   "hp": 250,
    "speed": 30,
    "fly": 80,
    "avatar": "boss/deltyr.webp",
@@ -2466,31 +2466,31 @@
     "cha": 17
    },
    "saves": {
-    "dex": 6,
-    "wis": 7
+    "dex": 7,
+    "wis": 8
    },
    "skills": {
-    "perception": 12,
-    "stealth": 6
+    "perception": 14,
+    "stealth": 7
    },
    "darkvision": 120,
-   "cr": "16",
+   "cr": "17",
    "multiattack": true,
    "attacks": [
     {
      "name": "Bite",
-     "bonus": 13,
-     "damage": "22 (3d10 + 6) Piercing damage plus 3 (1d6) Psychic damage.",
-     "damageDice": "3d10+6",
+     "bonus": 14,
+     "damage": "17 (2d10 + 6) Piercing damage plus 10 (3d6) Psychic damage.",
+     "damageDice": "2d10+6",
      "damageType": "piercing",
-     "rider": "+ 1d6 psychic",
+     "rider": "+ 3d6 psychic",
      "ranged": false,
      "reachFt": 10,
      "repeat": 1
     },
     {
      "name": "Claw",
-     "bonus": 13,
+     "bonus": 14,
      "damage": "19 (3d8 + 6) Slashing damage.",
      "damageDice": "3d8+6",
      "damageType": "slashing",
@@ -2501,10 +2501,10 @@
     {
      "name": "Psychic Breath",
      "bonus": 0,
-     "damage": "Intelligence Saving Throw: DC 20, each creature in a 60-foot Cone. Failure: 58 (13d8) Psychic damage, and the target subtracts 1d6 from its next rolls. Success: Half damage.",
+     "damage": "Intelligence Saving Throw: DC 21, each creature in a 60-foot Cone. Failure: 63 (14d8) Psychic damage, and the target subtracts 1d6 from its next rolls. Success: Half damage.",
      "save": {
       "ability": "int",
-      "dc": 20,
+      "dc": 21,
       "halfOnSave": true
      },
      "ranged": true,
@@ -2512,7 +2512,7 @@
       60,
       60
      ],
-     "damageDice": "13d8",
+     "damageDice": "14d8",
      "damageType": "psychic",
      "rider": "the target subtracts 1d6 from its next rolls",
      "recharge": 5,
@@ -2542,7 +2542,7 @@
     "Bite": {
      "extra": [
       {
-       "dice": "1d6",
+       "dice": "3d6",
        "type": "psychic"
       }
      ],
@@ -2800,8 +2800,8 @@
    "id": "sigmlet",
    "name": "Sigmlet",
    "size": "M",
-   "ac": 17,
-   "hp": 140,
+   "ac": 18,
+   "hp": 159,
    "speed": 30,
    "fly": 60,
    "avatar": "boss/sigmlet.webp",
@@ -2814,31 +2814,31 @@
     "cha": 18
    },
    "saves": {
-    "dex": 5,
-    "wis": 4
+    "dex": 6,
+    "wis": 5
    },
    "skills": {
-    "perception": 7,
-    "stealth": 5
+    "perception": 9,
+    "stealth": 6
    },
    "darkvision": 120,
-   "cr": "8",
+   "cr": "9",
    "multiattack": true,
    "attacks": [
     {
      "name": "Bite",
-     "bonus": 8,
-     "damage": "15 (2d10 + 4) Piercing damage plus 7 (2d6) Radiant damage.",
-     "damageDice": "2d10+4",
+     "bonus": 9,
+     "damage": "20 (3d10 + 4) Piercing damage plus 3 (1d6) Radiant damage.",
+     "damageDice": "3d10+4",
      "damageType": "piercing",
-     "rider": "+ 2d6 radiant",
+     "rider": "+ 1d6 radiant",
      "ranged": false,
      "reachFt": 5,
      "repeat": 1
     },
     {
      "name": "Tail Lash",
-     "bonus": 8,
+     "bonus": 9,
      "damage": "13 (2d8 + 4) Slashing damage.",
      "damageDice": "2d8+4",
      "damageType": "slashing",
@@ -2849,10 +2849,10 @@
     {
      "name": "Radiant Breath",
      "bonus": 0,
-     "damage": "Constitution Saving Throw: DC 15, each creature in a 30-foot Cone. Failure: 45 (10d8) Radiant damage, and the target has the Blinded condition for 1 round. Success: Half damage.",
+     "damage": "Constitution Saving Throw: DC 16, each creature in a 30-foot Cone. Failure: 49 (11d8) Radiant damage, and the target has the Blinded condition for 1 round. Success: Half damage.",
      "save": {
       "ability": "con",
-      "dc": 15,
+      "dc": 16,
       "halfOnSave": true
      },
      "ranged": true,
@@ -2860,7 +2860,7 @@
       30,
       30
      ],
-     "damageDice": "10d8",
+     "damageDice": "11d8",
      "damageType": "radiant",
      "rider": "the target has the Blinded condition for 1 round",
      "recharge": 5,
@@ -2888,7 +2888,7 @@
     "Bite": {
      "extra": [
       {
-       "dice": "2d6",
+       "dice": "1d6",
        "type": "radiant"
       }
      ],
@@ -2912,7 +2912,7 @@
    "name": "Sigmyr",
    "size": "L",
    "ac": 19,
-   "hp": 200,
+   "hp": 210,
    "speed": 40,
    "fly": 80,
    "avatar": "boss/sigmyr.webp",
@@ -2933,16 +2933,16 @@
     "stealth": 7
    },
    "darkvision": 120,
-   "cr": "14",
+   "cr": "15",
    "multiattack": true,
    "attacks": [
     {
      "name": "Bite",
      "bonus": 12,
-     "damage": "17 (2d10 + 6) Piercing damage plus 3 (1d6) Radiant damage.",
+     "damage": "17 (2d10 + 6) Piercing damage plus 7 (2d6) Radiant damage.",
      "damageDice": "2d10+6",
      "damageType": "piercing",
-     "rider": "+ 1d6 radiant",
+     "rider": "+ 2d6 radiant",
      "ranged": false,
      "reachFt": 10,
      "repeat": 1
@@ -2960,7 +2960,7 @@
     {
      "name": "Radiant Breath",
      "bonus": 0,
-     "damage": "Constitution Saving Throw: DC 19, each creature in a 60-foot Cone. Failure: 54 (12d8) Radiant damage, and the target has the Blinded condition for 1 round. Success: Half damage.",
+     "damage": "Constitution Saving Throw: DC 19, each creature in a 60-foot Cone. Failure: 58 (13d8) Radiant damage, and the target has the Blinded condition for 1 round. Success: Half damage.",
      "save": {
       "ability": "con",
       "dc": 19,
@@ -2971,7 +2971,7 @@
       60,
       60
      ],
-     "damageDice": "12d8",
+     "damageDice": "13d8",
      "damageType": "radiant",
      "rider": "the target has the Blinded condition for 1 round",
      "recharge": 5,
@@ -3000,7 +3000,7 @@
     "Bite": {
      "extra": [
       {
-       "dice": "1d6",
+       "dice": "2d6",
        "type": "radiant"
       }
      ],
