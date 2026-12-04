@@ -428,6 +428,7 @@ const tr = {
     miLevel: (n: number) => `${n}. seviye Magic Initiate`,
   },
   equip: {
+    noLongerObtainable: 'artık edinilemez',
     none: 'Zırhsız', armorType: { none: 'Zırh yok', light: 'Hafif zırh', medium: 'Orta zırh', heavy: 'Ağır zırh' },
     acLight: (base: number) => `AC ${base} + DEX`, acMedium: (base: number) => `AC ${base} + DEX (en çok +2)`, acHeavy: (base: number) => `AC ${base} (DEX eklenmez)`,
     acNone: 'AC 10 + DEX', strength: (n: number) => `Güç ${n}`, stealthDis: 'Gizlenmede dezavantaj',

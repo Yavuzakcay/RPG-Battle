@@ -584,6 +584,7 @@
   },
   {
     "id": "musket",
+    "gizli": true,
     "name": "Musket",
     "srd": "weapons:musket",
     "damage": "1d12",
@@ -605,6 +606,7 @@
   },
   {
     "id": "pistol",
+    "gizli": true,
     "name": "Pistol",
     "srd": "weapons:pistol",
     "damage": "1d10",

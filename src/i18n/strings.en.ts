@@ -861,6 +861,7 @@ export const en: Strings = {
     miLevel: (n: number) => `Level ${n} Magic Initiate`,
   },
   equip: {
+    noLongerObtainable: 'no longer obtainable',
     none: 'No armor', armorType: { none: 'No armor', light: 'Light armor', medium: 'Medium armor', heavy: 'Heavy armor' },
     acLight: (base: number) => `AC ${base} + DEX`, acMedium: (base: number) => `AC ${base} + DEX (max +2)`, acHeavy: (base: number) => `AC ${base} (no DEX)`,
     acNone: 'AC 10 + DEX', strength: (n: number) => `Str ${n}`, stealthDis: 'Stealth disadvantage',

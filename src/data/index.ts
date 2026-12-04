@@ -22,6 +22,8 @@ export const armor = (armorJson as Array<Omit<Armor, 'type'> & { type: string }>
 /** Görev TE99 (K-Z3): kalkanın verisi (SRD 5.2.1 s. 92 Shield: +2 AC, 6 lb); davranış eskisiyle aynı. */
 export const SHIELD = (armorJson as Array<{ type: string; baseAc: number; weight?: number }>).find((a) => a.type === 'shield') ?? { type: 'shield', baseAc: 2, weight: 6 };
 export const weapons = weaponsJson as Weapon[];
+/** Görev KANCA-122 C: silah edinilebilir mi (`gizli` değil). Seçim listeleri bununla süzer; arama/çizim bütün listeyi kullanır. */
+export const obtainable = (w: Pick<Weapon, 'gizli'> | undefined): boolean => !!w && !w.gizli;
 /**
  * Büyüler: Kuyruk K57'den beri 0–3. seviye de (`data/spells.json`, ~120 kB) `loadClassData()` ile gelir (ana parça
  * bütçesi); 4.–5. (Kuyruk 40) ve 6.–9. seviye (Kuyruk 19) ardından. Dizi aynı nesnedir, yüklenince içi dolar. Giriş ekranı

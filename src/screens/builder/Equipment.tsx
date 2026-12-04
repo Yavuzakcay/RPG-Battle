@@ -10,7 +10,7 @@
  * kartlar "Zırhı değiştir" katında; Yuvalar taş takılı değilken katlı.
  */
 import { useState } from 'react';
-import { armor, weapons, items } from '../../data';
+import { armor, obtainable, weapons, items } from '../../data';
 import { masteryDescription, propertyDescription, weaponPropertyKeys } from '../../ui/descriptions';
 import { carryLoad, type CarryLoad, type CarryRule } from '../../rules/carry';
 import { MAX_ATTUNED, armorProficient, type CharacterSheet } from '../../rules/stats';
@@ -39,7 +39,7 @@ type SetFn = (patch: Partial<CharacterSheet>) => void;
 /** Silahın tek satırlık özeti: hasar + tür + yakın/menzilli (özellik terimleri ⓘ'de). */
 function weaponLine(w: (typeof weapons)[number]): string {
   const e = t().equip;
-  return `${w.damage} ${e.damageType[w.damageType] ?? w.damageType} · ${w.ranged ? e.ranged : e.melee}`;
+  return `${w.damage} ${e.damageType[w.damageType] ?? w.damageType} · ${w.ranged ? e.ranged : e.melee}${obtainable(w) ? '' : ` · ${e.noLongerObtainable}`}`;
 }
 
 /** Silahın ⓘ metni: İngilizce adı, özellik terimleri ve ustalığı (düz açıklamalarıyla). */
@@ -87,7 +87,7 @@ export function EquipmentStep({ sheet: s, set, carryRule }: { sheet: CharacterSh
   const shieldOk = trained('shield') || !!s.shield;
 
   const chosenWeapons = (s.weapons ?? []).map((x) => weapons.find((w) => w.name === x.name)).filter((w): w is (typeof weapons)[number] => !!w);
-  const addable = weapons.filter((w) => !chosenWeapons.some((c) => c.name === w.name));
+  const addable = weapons.filter((w) => obtainable(w) && !chosenWeapons.some((c) => c.name === w.name));
   const [onlyProficient, setOnlyProficient] = useState(true);
   const addShown = addable.filter((w) => !onlyProficient || weaponProficient(s.classId, w, s.featureChoices, s));
   const setWeapon = (w: (typeof weapons)[number], on: boolean) => set({

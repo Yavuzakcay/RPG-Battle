@@ -4,7 +4,7 @@
  * ustalığın oyunda çalışıp çalışmadığı `data/class-features.json` "masteries"ten. Kodda sınıf adıyla koşul yok.
  * Saf fonksiyonlar; veri `loadClassData()` ile yüklenmiş olmalı.
  */
-import { classData, getClass, weapons, type MasteryId, type MasteryMechanic, type SrdMastery, type Weapon } from '../data';
+import { classData, getClass, obtainable, weapons, type MasteryId, type MasteryMechanic, type SrdMastery, type Weapon } from '../data';
 import { classKit, optionTraining, packTraining } from './classFeatures';
 import type { CharacterSheet } from './stats';
 import { I } from './issueText';
@@ -52,7 +52,8 @@ export const masteryRight = (sheet: CharacterSheet) => (isMultiSheet(sheet) ? mc
 export function masteryOptions(sheet: CharacterSheet): Weapon[] {
   const right = masteryRight(sheet);
   if (!right) return [];
-  return weapons.filter((w) => sheetWeaponProficient(sheet, w) && (!right.melee || !w.ranged) && !!weaponMasteryId(w.id));
+  // Görev KANCA-122 C: edinilemez silah (ateşli) listede yok; eski kayıtta seçili olan kalır.
+  return weapons.filter((w) => (obtainable(w) || !!sheet.weaponMasteries?.includes(w.id)) && sheetWeaponProficient(sheet, w) && (!right.melee || !w.ranged) && !!weaponMasteryId(w.id));
 }
 
 /** Seçim sorunları: hak yok, fazla seçim, uygun olmayan silah. Boşsa geçerli. */

@@ -5,7 +5,7 @@
  */
 import { beforeAll, describe, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { armor, classes, fuzyonMonsters, items, kadimMonsters, loadMonsters, muhurMonsters, monsters, races, spells, weapons, yeniMonsters } from '../data';
+import { armor, classes, fuzyonMonsters, items, kadimMonsters, loadMonsters, muhurMonsters, monsters, obtainable, races, spells, weapons, yeniMonsters } from '../data';
 import { subclassesOf } from '../rules/classFeatures';
 import { looksEnglish } from '../data/aciklamaDil';
 import { setLang, t } from '../i18n';
@@ -54,7 +54,8 @@ describe('Dungeondex kataloğu', () => {
     expect(dex.canavar.filter((e) => gizli.has(e.id))).toEqual([]);
     for (const e of dex.canavar) if (!kadim.has(e.id) && !muhur.has(e.id) && !boss.has(e.id) && !yeni.has(e.id)) expect((srdMonsters.monsters as Record<string, unknown>)[e.id], e.id).toBeDefined();
     const armorCount = armor.filter((a) => (a as { srd?: string }).srd).length;
-    expect(dex.esya).toHaveLength(items.length + weapons.length + armorCount);
+    // KANCA-122 C: ateşli silahlar (Musket, Pistol; `gizli`) Dungeondex'te yok.
+    expect(dex.esya).toHaveLength(items.length + weapons.filter(obtainable).length + armorCount);
     expect(dex.tur.map((e) => e.id).sort()).toEqual(races.map((r) => r.id).sort());
     // DUNGEONDEX-CILA K3: Celestial'ın 3 Göksel Uyanış seçeneği alt soy listesinden çıktı, Celestial tür kartında bölüm (41 → 38).
     expect(dex.altsoy).toHaveLength(38);
@@ -95,7 +96,7 @@ describe('Dungeondex kataloğu', () => {
     expect(dexSearch(dex.buyu, '', { level: '3' }).every((e) => e.f.level === '3')).toBe(true);
     expect(dexSearch(dex.buyu, '', { cls: 'wizard' }).length).toBeGreaterThan(50);
     expect(dexSearch(dex.canavar, '', { type: 'dragon' }).length).toBeGreaterThan(10);
-    expect(dexSearch(dex.esya, '', { kind: 'weapon' })).toHaveLength(weapons.length);
+    expect(dexSearch(dex.esya, '', { kind: 'weapon' })).toHaveLength(weapons.filter(obtainable).length);
     const sf = dexFilters('buyu', dex.buyu);
     expect(sf.map((f) => f.key)).toEqual(['level', 'school', 'cls']);
     expect(sf[0]!.options).toHaveLength(10);

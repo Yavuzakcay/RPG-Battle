@@ -4,7 +4,7 @@
  * adlar İngilizce (alt sınıf ve Geçmiş adı Türkçe), açıklamalar Türkçe; SRD'nin İngilizce ham metni (`text`, `raw`)
  * hiçbir kartta kullanılmaz. Tembel parça: yalnız `src/screens/Dungeondex.tsx` içe aktarır.
  */
-import { armor, classes, isMagicItem, items, katalogMonsters, MUHUR_KAYNAK, monsters, races, spells, spellDescriptions, trAciklama, weapons, classData, enDescriptions, loadMonsterDescriptions, loadEnMonsterDescriptions, loadClassData } from '../data';
+import { armor, classes, isMagicItem, items, katalogMonsters, MUHUR_KAYNAK, monsters, obtainable, races, spells, spellDescriptions, trAciklama, weapons, classData, enDescriptions, loadMonsterDescriptions, loadEnMonsterDescriptions, loadClassData } from '../data';
 import type { Item, Monster, Spell, SubclassDef, Weapon } from '../data';
 import { allFeats } from '../rules/advancement';
 import { backgrounds } from '../rules/backgrounds';
@@ -435,7 +435,8 @@ export function buildDex(x: DexExtras): Record<DexCat, DexEntry[]> {
       links: (i.spells ?? []).flatMap((s) => { const sp = spellsByName.get(spellKey(s.name)); return sp ? [{ cat: 'buyu' as const, id: sp.id, label: sp.name }] : []; }),
       tags: [], f: { kind: itemKind(i) }, sort: i.name, glif: itemGlyphs(i),
     })),
-    ...weapons.map((w): DexEntry => {
+    // Görev KANCA-122 C: edinilemez silahlar (ateşli) Dungeondex'te yok.
+    ...weapons.filter(obtainable).map((w): DexEntry => {
       const m = masteryOf(w);
       return {
         cat: 'esya', id: w.id, name: w.name, header: `${L.itemKind.weapon} · ${L.weaponCat[w.category] ?? w.category}`,

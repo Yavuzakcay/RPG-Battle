@@ -7,7 +7,7 @@ import { resourceLabel } from '../ui/classLabel';
 import { sheetClassName } from '../ui/classLabel';
 import { alignmentLongRest } from '../rules/alignmentRest';
 import { lazy, Suspense, useEffect, useState } from 'react';
-import { classes, races, weapons } from '../data';
+import { classes, obtainable, races, weapons } from '../data';
 import { lineageLine } from '../ui/lineageText';
 import { carriedWeight, carryLoad, type LoadLevel } from '../rules/carry';
 import { storedCarryRule } from '../ui/carrySetting';
@@ -178,9 +178,10 @@ function masteryList(sheet: SavedCharacter['sheet']): string {
   const P = t().player;
   return (sheet.weaponMasteries ?? []).map((id) => {
     const m = weaponMasteryId(id);
-    const name = weapons.find((w) => w.id === id)?.name ?? id;
+    const w = weapons.find((x) => x.id === id);
+    const name = w?.name ?? id;
     const label = m ? masteryText(m)?.name ?? m : '?';
-    return `${name}: ${label}${m && !masteryWorks(m) ? ` (${P.notWorking})` : ''}`;
+    return `${name}: ${label}${m && !masteryWorks(m) ? ` (${P.notWorking})` : ''}${w && !obtainable(w) ? ` (${t().equip.noLongerObtainable})` : ''}`;
   }).join(', ');
 }
 

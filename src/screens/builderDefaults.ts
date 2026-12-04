@@ -3,7 +3,7 @@
  * eklemez). Yeni karakterde ad, sınıf becerileri, geçmiş bonusu ve donanım hazır gelir: "Devam"a basınca makul bir
  * karakter çıkar. Kullanıcı seçimini değiştirdiyse sınıf ya da geçmiş değişince ezilmez (`isAuto…`).
  */
-import { armor, classes, getClass, races, weapons } from '../data';
+import { armor, classes, getClass, obtainable, races, weapons } from '../data';
 import { ABILITIES, type Ability } from '../rules/abilities';
 import { SKILLS, SKILL_IDS, type Skill } from '../rules/skills';
 import { backgroundById, backgroundSkills, magicInitiateOf, magicInitiateOptions, originFeatOf, type Background } from '../rules/backgrounds';
@@ -42,7 +42,7 @@ export function recommendedKit(classId: string): RecommendedKit {
   return {
     armorName: armor.some((a) => a.name === k.zirh) ? k.zirh : 'Zırhsız',
     shield: k.kalkan,
-    weapons: k.silahlar.filter((n) => weapons.some((w) => w.name === n)).map((name) => ({ name })),
+    weapons: k.silahlar.filter((n) => obtainable(weapons.find((w) => w.name === n))).map((name) => ({ name })),
   };
 }
 

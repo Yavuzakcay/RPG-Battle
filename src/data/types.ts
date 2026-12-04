@@ -191,6 +191,12 @@ export interface Weapon {
   twoHandedUnlessMounted?: boolean;
   /** Görev K5: ağırlık (lb; SRD Weapons tablosu). */
   weight?: number;
+  /**
+   * Görev KANCA-122 C: artık edinilemez (ateşli silahlar: Musket, Pistol). Seçim listelerinde (oluşturucu, önerilen donanım,
+   * ustalık, eşya bağı, Dungeondex) görünmez; kayıt ve SRD kimliği kalır, eski karakterde savaşta çalışır. Tek yardımcı
+   * `obtainable` (`src/data/index.ts`).
+   */
+  gizli?: boolean;
 }
 
 export interface SpellUpcast {

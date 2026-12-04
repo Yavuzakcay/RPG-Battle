@@ -5,7 +5,7 @@
  * geçersizse ana silah (sayfadaki ilk uygun silah). Uygun silah taşımayan karakterde eşya hiçbir silaha bağlı değil. Saf.
  */
 import data from '../../data/esya-silah-bagi.json';
-import { items, weapons } from '../data';
+import { items, obtainable, weapons } from '../data';
 import type { CharacterSheet } from './stats';
 
 type Rule = 'any' | 'melee' | string[];
@@ -22,8 +22,9 @@ export function eligibleWeaponIds(itemName: string): string[] {
   const id = items.find((i) => i.name === itemName)?.id;
   const rule = id ? RULES[id] : undefined;
   if (!rule) return [];
-  if (rule === 'any') return weapons.map((w) => w.id);
-  if (rule === 'melee') return weapons.filter((w) => !w.ranged).map((w) => w.id);
+  // Görev KANCA-122 C: edinilemez silahlar (ateşli) bağ seçeneği değil.
+  if (rule === 'any') return weapons.filter(obtainable).map((w) => w.id);
+  if (rule === 'melee') return weapons.filter((w) => obtainable(w) && !w.ranged).map((w) => w.id);
   return [...rule];
 }
 
