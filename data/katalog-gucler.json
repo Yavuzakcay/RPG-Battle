@@ -2421,6 +2421,153 @@
      "Unconscious"
     ]
    }
+  },
+  "quill-pard": {
+   "pasif": {
+    "k109": {
+     "meleeRetaliate": {
+      "dice": "1d6",
+      "type": "piercing"
+     }
+    }
+   }
+  },
+  "drowned-crew": {
+   "ekler": {
+    "Hook": {
+     "push": {
+      "mode": "pull",
+      "ft": 10
+     },
+     "tur": "cekme"
+    }
+   }
+  },
+  "statue-golem": {
+   "faz2": {
+    "etki": {
+     "speedFt": 10
+    }
+   }
+  },
+  "mire-catfish": {
+   "ekler": {
+    "Bite": {
+     "swallow": {
+      "dice": "6d6",
+      "escapeDc": 17,
+      "type": "acid",
+      "escapeDamage": 30,
+      "maxSize": "M",
+      "grappledOnly": true
+     },
+     "tur": "yutma"
+    },
+    "Shock": {
+     "effect": {
+      "name": "Çarpma",
+      "noReactions": true,
+      "sure": "sourceTurnStart"
+     },
+     "tur": "etki"
+    }
+   }
+  },
+  "hullworm": {
+   "kusatma": true
+  },
+  "maelstrom-maw": {
+   "auralar": [
+    {
+     "id": "maelstrom",
+     "name": "Maelstrom",
+     "radius": 6,
+     "filter": "enemies",
+     "trigger": "turnStart",
+     "save": {
+      "ability": "str",
+      "dc": 19
+     },
+     "cesaret": 0,
+     "effect": {
+      "kind": "pull",
+      "ft": 10
+     }
+    }
+   ],
+   "ekler": {
+    "Bite": {
+     "swallow": {
+      "dice": "8d6",
+      "escapeDc": 19,
+      "type": "acid",
+      "escapeDamage": 40,
+      "maxSize": "L",
+      "grappledOnly": true
+     },
+     "tur": "yutma"
+    }
+   }
+  },
+  "walking-grove": {
+   "bagliAlanlar": [
+    {
+     "name": "Tangled Roots",
+     "radius": 2,
+     "spec": {
+      "difficult": 2,
+      "difficultFor": "enemies",
+      "targets": "all",
+      "color": "#4f7a3a",
+      "icon": "🌿"
+     }
+    }
+   ]
+  },
+  "cursed-jailer": {
+   "yakalamaSiniri": 2
+  },
+  "koro-yi-nisyan": {
+   "auralar": [
+    {
+     "id": "nisyan-song",
+     "name": "Song of Oblivion",
+     "radius": 12,
+     "filter": "enemies",
+     "trigger": "turnStart",
+     "save": {
+      "ability": "wis",
+      "dc": 21
+     },
+     "cesaret": 0,
+     "effect": {
+      "kind": "effect",
+      "rounds": 1,
+      "effect": {
+       "name": "Nisyan",
+       "icon": "🎵",
+       "charm": true,
+       "attackDisVs": "$owner",
+       "attackedAdvBy": "$owner"
+      }
+     }
+    }
+   ]
+  },
+  "gonca-i-bukrek": {
+   "ekler": {
+    "Bite": {
+     "swallow": {
+      "dice": "10d6",
+      "escapeDc": 25,
+      "type": "acid",
+      "escapeDamage": 60,
+      "maxSize": "H",
+      "grappledOnly": true
+     },
+     "tur": "yutma"
+    }
+   }
   }
  }
 }

@@ -19,7 +19,7 @@ Görseller `node scripts/yeni-canavar-gorsel.mjs` ile kesilir (`data/yeni-canava
 
 - 35 yaratık + Kaşgarlı Mamut (NPC, iki görünüm, stat yok; oyunda NPC kişi kaydı düzeni olmadığı için yalnız görsel eşlemesinde, bağlanmamış).
 - Bu görevde **imza özellik, özel kural, yeni motor mekaniği ve denge ölçümü yok**. Kural sürümü ve kayıt sürümü değişmedi. `data/monsters.json` değişmedi.
-- Her kayıtta `imza: "bekliyor"`; Dungeondex kartında "İmza özellikleri: yakında".
+- KESIM-VE-EKLEME'de her kayıtta `imza: "bekliyor"` idi; ANLATI-VE-MEKANIK 1'den beri `imza: "var"` (§4).
 - İki görünümlü kayıtlar savaşta ilk görünümle oynar; görünüm değişimi 2. görevde. İkinci görünümler Dungeondex vitrininde seçilir (`gorunumler`). Han-ı Yağma'nın masum görünümü yalnız Dungeondex'te ("Önce"); savaş haritasında masum jeton yok.
 - Gonca-i Bükrek: savaş jetonu kumdan fırlamış baş (`avatar` = `boss/gonca-i-bukrek-bas.webp`, `jetonOlcek` 3,3: altıgen tabanından biraz taşar), Dungeondex vitrini tam boy, giriş kartı `boss-giris/gonca-i-bukrek.webp`.
 
@@ -46,41 +46,44 @@ Görseller `node scripts/yeni-canavar-gorsel.mjs` ile kesilir (`data/yeni-canava
 | scarecrow | Scarecrow / Korkuluk | pusu | M | construct | 1 | 13 | 26 | +5 | 11 | 9 / 8 | 30 ft | Sickle 2d4+3 | — | Batı Kıyısı |
 | orc-hornblower | Orc Hornblower / Ork Borucu | destek | M | humanoid | 1 | 13 | 26 | +5 | 11 | 9 / 10 | 30 ft | Handaxe 2d6+3 | — | Orman |
 | snatcher | Snatcher / Kaçırıcı | kaçak | M | humanoid | 2 | 14 | 45 | +5 | 12 | 15 / 13 | 30 ft | Club 3d6+3 | — | Yollar |
-| yeti | Yeti / Yeti | sıradan | L | monstrosity | 3 | 15 | 64 | +6 | 13 | 21 / 22 | 40 ft | Claw 2d6+4 ×2 | — | Buzul |
+| yeti | Yeti / Yeti | sıradan | L | monstrosity | 3 | 15 | 64 | +6 | 13 | 21 / 22 | 40 ft | Claw 2d6+4 ×2; Chilling Gaze 3d8 (tek) | — | Buzul |
 | quill-pard | Quill Pard / Dikenli Pars | sürü | L | monstrosity | 4 | 15 | 82 | +6 | 13 | 28 / 27 | 50 ft | Bite 2d8+4; Claw 3d6+4 | — | Dağ |
 | lake-horse | Lake Horse / Göl Atı | pusu | L | fey | 4 | 15 | 82 | +6 | 13 | 28 / 27 | 60 ft, yüzme 60 | Hooves 2d8+4; Bite 3d6+4 | — | Göl ve nehir kıyıları |
 | bone-serpent | Bone Serpent / Kemik Yılanı | pusu | L | undead | 5 | 16 | 101 | +7 | 14 | 34 / 32 | 40 ft | Bite 2d10+4; Tail 3d8+4 | — | Derinlikler |
 | bukrek-yavrusu | Bükrek Hatchling / Bükrek Yavrusu | pusu | L | monstrosity | 5 | 16 | 101 | +7 | 14 | 34 / 32 | 40 ft, kazma 30 | Bite 2d10+4; Mandibles 3d8+4 | — | Çöl |
 | ice-lurker | Ice Lurker / Buz Altı Kapanı | pusu | L | monstrosity | 5 | 16 | 101 | +7 | 14 | 34 / 32 | 40 ft, yüzme 40 | Bite 2d10+4; Claw 3d8+4 | — | Buzul |
-| ash-reptile | Ash Reptile / Kül Sürüngeni | sürü | M | monstrosity | 6 | 17 | 120 | +7 | 15 | 40 / 43 | 30 ft | Bite 4d8+4; Claw 5d6+4 | — | Volkan |
+| ash-reptile | Ash Reptile / Kül Sürüngeni | sürü | M | monstrosity | 6 | 17 | 120 | +7 | 15 | 40 / 41 | 30 ft | Bite 2d8+4; Claw 5d6+4; Ember Spit 11d6 (tek) | — | Volkan |
 | nazire | Nazire / Nazire | tekil | M | monstrosity | 6 | 17 | 120 | +7 | 15 | 40 / 43 | 30 ft | Longsword 4d8+4; Slam 5d6+4 | — | Yollar |
 | mora-company | Mora's Company / Mora Bölüğü | bölük | H | humanoid | 7 | 17 | 130 | +8 | 15 | 44 / 45 | 40 ft | Spear 4d8+5; Shield Bash 5d6+5 | — | Yerleşimler |
-| moss-giant | Moss Giant / Yosun Devi | tekil | H | giant | 8 | 17 | 140 | +8 | 15 | 48 / 42 | 40 ft | Slam 3d10+5 ×2 | — | Bataklık |
+| moss-giant | Moss Giant / Yosun Devi | tekil | H | giant | 8 | 17 | 140 | +8 | 15 | 48 / 42 | 40 ft | Slam 3d10+5 ×2; Log Throw 3d10+5 (tek) | — | Bataklık |
 | yar-i-kadim | Old Friend / Yâr-ı Kadim | tekil | M | aberration | 9 | 18 | 159 | +9 | 16 | 50 / 49 | 30 ft | Walking Stick 6d6+5; Clutching Hands 4d8+5 | — | Kamp ateşi |
 | han-i-yagma | The Hungry Inn / Han-ı Yağma | boss | H | construct | 9 | 18 | 159 | +9 | 16 | 57 / 58 | 0 ft | Bite 4d12+5; Tongue 5d8+5 | 1 | Yerleşimler |
 | drowned-crew | Drowned Crew / Boğulmuş Tayfa | bölük | H | undead | 9 | 18 | 159 | +9 | 16 | 50 / 49 | 40 ft, yüzme 30 | Cutlass 4d8+5; Hook 6d6+5 | — | Deniz |
 | bone-keeper | Bone Keeper / Kemik Bekçisi | boss | H | undead | 10 | 18 | 178 | +10 | 17 | 60 / 56 | 40 ft | Claw 5d8+6; Antler Gore 4d10+6 | 1 | Orman |
-| statue-golem | Chained Colossus / Zincirli Heykel | boss | H | construct | 10 | 18 | 178 | +10 | 17 | 60 / 56 | 40 ft | Slam 4d10+6 ×2 | 1 | Çöl |
-| mire-catfish | Mire Catfish / Batak Yayını | pusu | H | monstrosity | 10 | 18 | 178 | +10 | 17 | 52 / 49 | 40 ft, yüzme 40 | Bite 3d12+6; Tail 4d8+6 | — | Bataklık |
+| statue-golem | Chained Colossus / Zincirli Heykel | boss | H | construct | 10 | 18 | 178 | +10 | 17 | 60 / 56 | 40 ft | Slam 4d10+6 ×2; Chain Sweep 12d8 (tek) | 1 | Çöl |
+| mire-catfish | Mire Catfish / Batak Yayını | pusu | H | monstrosity | 10 | 18 | 178 | +10 | 17 | 52 / 49 | 40 ft, yüzme 40 | Bite 3d12+6; Tail 4d8+6; Shock 9d10 (tek) | — | Bataklık |
 | cursed-gladiator | Cursed Gladiator / Lanetli Gladyatör | boss | L | monstrosity | 11 | 18 | 182 | +10 | 17 | 62 / 63 | 40 ft | Stocks 3d10+6 ×2; Fist 3d8+6 | 1 | Lanetliler |
-| cursed-king | Cursed King / Lanetli Kral | boss | M | undead | 12 | 18 | 186 | +11 | 18 | 64 / 61 | 30 ft | Rotting Fist 3d8+7 ×2; Claw 4d6+7 | 1 | Lanetliler |
+| cursed-king | Cursed King / Lanetli Kral | boss | M | undead | 12 | 18 | 186 | +11 | 18 | 64 / 61 | 30 ft | Rotting Fist 3d8+7 ×2; Claw 4d6+7; Wail 11d8 (tek) | 1 | Lanetliler |
 | zulmet | Zulmet / Zulmet | boss | L | aberration | 12 | 18 | 186 | +11 | 18 | 64 / 63 | 40 ft | Claw 3d8+7 ×2; Bite 3d10+7 | 1 | Derinlikler |
-| hullworm | Hullworm / Gemi Kurdu | tekil | H | monstrosity | 12 | 18 | 186 | +11 | 18 | 56 / 58 | 40 ft, yüzme 40 | Bite 2d12+7 ×2; Ram 2d10+7 | — | Deniz |
-| cursed-oathbreaker | Cursed Oathbreaker / Lanetli Yemin Bozan | boss | L | undead | 13 | 18 | 190 | +11 | 18 | 67 / 72 | 60 ft | Longsword 4d8+6 ×2; Hooves 4d8+6 | 2 | Lanetliler |
+| hullworm | Hullworm / Gemi Kurdu | tekil | H | monstrosity | 12 | 20 | 167 | +11 | 18 | 56 / 58 | 40 ft, yüzme 40 | Bite 2d12+7 ×2; Ram 2d10+7; Beam Sweep 10d10 (tek) | — | Deniz |
+| cursed-oathbreaker | Cursed Oathbreaker / Lanetli Yemin Bozan | boss | L | undead | 13 | 18 | 190 | +11 | 18 | 67 / 62 | 60 ft | Longsword 2d8+6 ×2; Hooves 4d8+6 | 2 | Lanetliler |
 | taht-i-yagma | The Hungry Throne / Taht-ı Yağma | boss | H | construct | 13 | 18 | 190 | +11 | 18 | 67 / 74 | 0 ft | Bite 3d12+6 ×2; Carpet Tongue 4d8+6 | 2 | Yerleşimler |
 | leech-mother | Leech Mother / Sülük Anası | boss | H | monstrosity | 13 | 18 | 190 | +11 | 18 | 67 / 66 | 40 ft, yüzme 30 | Bite 3d10+6 ×2; Body Slam 3d10+6 | 2 | Bataklık |
 | cursed-executioner | Cursed Executioner / Lanetli Cellat | boss | L | undead | 14 | 19 | 200 | +12 | 19 | 69 / 65 | 40 ft | Greataxe 2d12+7 ×2; Chain 4d8+7 | 2 | Lanetliler |
 | efsunbaga | Spelltoad / Efsunbağa | boss | H | monstrosity | 14 | 19 | 200 | +12 | 19 | 69 / 65 | 40 ft | Bite 2d12+7 ×2; Tongue 4d8+7 | 2 | Buzul |
 | horned-huntsman | Horned Huntsman / Boynuzlu Avcı | boss | M | fey | 14 | 19 | 200 | +12 | 19 | 69 / 75 | 30 ft | Longbow 4d8+7 ×3; Hunting Knife 5d6+7 (tek) | 2 | Orman |
 | cursed-judge | Cursed Judge / Lanetli Kadı | boss | L | undead | 15 | 19 | 210 | +12 | 19 | 71 / 74 | 40 ft | Scepter 4d8+7 ×2; Grasp 5d6+7 | 2 | Lanetliler |
-| maelstrom-maw | Maelstrom Maw / Girdap Ağzı | boss | H | monstrosity | 15 | 19 | 210 | +12 | 19 | 71 / 77 | 5 ft, yüzme 20 | Bite 3d12+7 ×2; Tendril 4d8+7 | 2 | Deniz |
-| walking-grove | Walking Grove / Yürüyen Koru | boss | H | plant | 15 | 19 | 210 | +12 | 19 | 71 / 71 | 40 ft | Branch Slam 3d10+7 ×2; Root Lash 4d8+7 | 2 | Orman |
-| cursed-jailer | Cursed Jailer / Lanetli Zindancı | boss | H | aberration | 16 | 19 | 230 | +13 | 20 | 74 / 74 | 40 ft | Cage Slam 3d10+8 ×2; Claw 4d8+8 | 2 | Lanetliler |
-| koro-yi-nisyan | Choir of Oblivion / Koro-yı Nisyan | boss | H | aberration | 17 | 19 | 250 | +14 | 21 | 76 / 72 | 40 ft | Bite 2d10+8 ×2; Slam 2d8+8 ×2 | 3 | Yerleşimler |
-| gonca-i-bukrek | Gonca-i Bükrek / Gonca-i Bükrek | büyük boss | G | monstrosity | 27 | 24 | 610 | +18 | 25 | 120 / 122 | 50 ft, kazma 40 | Bite 3d12+10 ×2; Body Slam 4d10+10 ×2 | 4 | Çöl |
+| maelstrom-maw | Maelstrom Maw / Girdap Ağzı | boss | H | monstrosity | 15 | 19 | 210 | +12 | 19 | 71 / 77 | 5 ft, yüzme 20 | Bite 3d12+7 ×2; Tendril 4d8+7; Anchor Fling 3d10+7 (tek) | 2 | Deniz |
+| walking-grove | Walking Grove / Yürüyen Koru | boss | H | plant | 15 | 19 | 210 | +12 | 19 | 71 / 71 | 40 ft | Branch Slam 3d10+7 ×2; Root Lash 4d8+7; Boulder Throw 3d10+7 (tek) | 2 | Orman |
+| cursed-jailer | Cursed Jailer / Lanetli Zindancı | boss | H | aberration | 16 | 19 | 230 | +13 | 20 | 74 / 74 | 40 ft | Cage Slam 3d10+8 ×2; Chain 4d8+8 | 2 | Lanetliler |
+| koro-yi-nisyan | Choir of Oblivion / Koro-yı Nisyan | boss | H | aberration | 17 | 19 | 250 | +14 | 21 | 76 / 72 | 40 ft | Bite 2d10+8 ×2; Slam 2d8+8 ×2; Frost Breath 17d8 (tek) | 3 | Yerleşimler |
+| gonca-i-bukrek | Gonca-i Bükrek / Gonca-i Bükrek | büyük boss | G | monstrosity | 27 | 24 | 610 | +18 | 25 | 120 / 122 | 50 ft, kazma 40 | Bite 3d12+10 ×2; Body Slam 4d10+10 ×2; Sand Spray 22d10 (tek) | 4 | Çöl |
 <!-- /uret:yeni-stat -->
 
 ## 4. 2. görev için notlar
+
+**ANLATI-VE-MEKANIK 1 (imzalar):** imzaların tek kaynağı `scripts/lib/yeni-imza.mjs` (`IMZA`): direnç/bağışıklık/zayıflık, durum bağışıklığı, duyular, saldırı başına tür değişimi + ek hasar payı + rider (yakalama, hücum) + A2 eki, yeni kurtarma zarlı ve menzilli saldırılar, canavar yetenekleri (`data/canavar-yetenekleri.json`), K109 güçleri (aura, bağlı alan, faz 2 etkisi; `canavarlar-yeni.json` `gucler` → `python scripts/katalog-gucler.py`), tepki (`data/monster-reactions.json`), faz 2, efsanevi eylemler (3 hak, imzalardan) ve motor karşılığı olmayan **planlı** satırlar (Dungeondex'te "(planlı)" eki; ayrıntı `harita/belgeler/YENI-YARATIK-MEKANIK.md`). Sayılar eğriden: ek hasar ve yeni saldırılar tur hasarını eğride tutar (`taban.turGercek` ek zarı da sayar); kurtarma DC'si `taban.dc`. Üretici `node scripts/yeni-canavarlar.mjs` idempotent.
+
 
 - `taban` yan tablosu DC'yi taşır; imza özellikleri (kurtarma DC'li güçler) bu DC'yi kullanır.
 - `gorunumler`: savaşta görünüm değişimi (Yâr-ı Kadim dost → düşman, Mora Bölüğü ve Boğulmuş Tayfa tam → yarım) bu tablodan bağlanabilir.

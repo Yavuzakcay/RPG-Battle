@@ -1821,5 +1821,131 @@
     "attack": true
    }
   }
+ },
+ "scarecrow": {
+  "abilities": [
+   {
+    "id": "terrifying-glare",
+    "en": "Terrifying Glare",
+    "tr": "Korkutan Bakış",
+    "cost": "action",
+    "kind": "save",
+    "save": "wis",
+    "dc": 11,
+    "rangeFt": 30,
+    "conditions": [
+     "Frightened"
+    ],
+    "noHalf": true
+   }
+  ]
+ },
+ "snatcher": {
+  "passive": {
+   "abduct": true
+  }
+ },
+ "bone-keeper": {
+  "abilities": [
+   {
+    "id": "raise-bones",
+    "en": "Raise the Bones",
+    "tr": "Kemikleri Kaldır",
+    "cost": "action",
+    "kind": "summon",
+    "recharge": 5,
+    "monster": "skeleton",
+    "count": 2,
+    "adjacent": true
+   }
+  ]
+ },
+ "cursed-oathbreaker": {
+  "passive": {
+   "auras": [
+    {
+     "name": "Aura of Dread",
+     "radiusFt": 10,
+     "save": "wis",
+     "dc": 18,
+     "conditions": [
+      "Frightened"
+     ],
+     "on": [
+      "start"
+     ],
+     "targets": "enemies"
+    }
+   ]
+  }
+ },
+ "leech-mother": {
+  "abilities": [
+   {
+    "id": "release-brood",
+    "en": "Release the Brood",
+    "tr": "Yavruları Sal",
+    "cost": "action",
+    "kind": "summon",
+    "recharge": 5,
+    "monster": "swarm-of-insects",
+    "count": 2,
+    "adjacent": true
+   }
+  ],
+  "passive": {
+   "ownerTurn": [
+    {
+     "when": "start",
+     "grappled": true,
+     "dice": "4d6",
+     "type": "necrotic",
+     "name": "Kan Emme"
+    }
+   ]
+  }
+ },
+ "horned-huntsman": {
+  "abilities": [
+   {
+    "id": "hunters-mark",
+    "en": "Quarry Mark",
+    "tr": "Av İşareti",
+    "cost": "bonus",
+    "kind": "spell",
+    "spell": "Hunter's Mark"
+   },
+   {
+    "id": "hunting-horn",
+    "en": "Hunting Horn",
+    "tr": "Av Borusu",
+    "cost": "action",
+    "kind": "summon",
+    "uses": 1,
+    "monster": "tuskwolf",
+    "count": 3,
+    "adjacent": true
+   }
+  ],
+  "passive": {
+   "bonusGrant": [
+    "hide"
+   ]
+  }
+ },
+ "walking-grove": {
+  "abilities": [
+   {
+    "id": "release-birds",
+    "en": "Release the Birds",
+    "tr": "Kuşları Sal",
+    "cost": "action",
+    "kind": "summon",
+    "recharge": 5,
+    "monster": "swarm-of-ravens",
+    "count": 1,
+    "adjacent": true
+   }
+  ]
  }
 }

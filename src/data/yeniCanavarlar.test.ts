@@ -48,7 +48,7 @@ beforeAll(async () => {
 });
 
 describe('KESIM-VE-EKLEME: yeni yaratık kayıtları', () => {
-  it('35 kayıt, görev tablosundaki kimlik, boyut, tür ve CR; SRD ile çakışmaz; imza bekliyor', () => {
+  it('35 kayıt, görev tablosundaki kimlik, boyut, tür ve CR; SRD ile çakışmaz; imza yazıldı (ANLATI-VE-MEKANIK)', () => {
     expect(Y.canavarlar.map((m) => m.id).sort()).toEqual(Object.keys(TABLO).sort());
     expect(yeniMonsters().map((m) => m.id)).toEqual(Y.canavarlar.map((m) => m.id));
     expect(monsters).toHaveLength(330);
@@ -58,7 +58,8 @@ describe('KESIM-VE-EKLEME: yeni yaratık kayıtları', () => {
       expect(monsters.some((x) => x.id === m.id), m.id).toBe(false);
       expect([m.size, m.creatureType, m.cr, Y.taban[m.id]!.rol], m.id).toEqual([size, tur, String(cr), rol]);
       expect(getMonster(m.id).kaynak, m.id).toBe('yeni-1');
-      expect(m.imza, m.id).toBe('bekliyor');
+      // ANLATI-VE-MEKANIK 1: imzalar `scripts/lib/yeni-imza.mjs`'ten yazıldı; "bekliyor" kalmadı.
+      expect(m.imza, m.id).toBe('var');
       expect(Y.adlar[m.id]!.en, m.id).toBe(m.name);
     }
     expect(Y.canavarlar.some((m) => m.id === 'kasgarli-mamut')).toBe(false);
@@ -109,17 +110,17 @@ describe('KESIM-VE-EKLEME: yeni yaratık kayıtları', () => {
       const T = Y.taban[m.id]!;
       const boss = T.rol === 'boss' || T.rol === 'buyukBoss';
       expect([m.ac, m.hp], m.id).toEqual([T.ac, T.hp]);
-      for (const a of m.attacks) expect(a.bonus, `${m.id}/${a.name}`).toBe(T.atk);
+      // Kurtarma zarlı imza saldırıları (nefes, bakış) isabet bonusu taşımaz; DC eğriden.
+      for (const a of m.attacks) expect(a.save ? a.save.dc : a.bonus, `${m.id}/${a.name}`).toBe(a.save ? T.dc : T.atk);
       expect(Math.abs(T.turGercek - T.tur) / T.tur, m.id).toBeLessThan(0.15);
       const lr = Number(/Legendary Resistance \((\d+)\/Day/.exec(m.traits)?.[1] ?? 0);
       expect(lr, m.id).toBe(boss ? lrBeklenen(T.cr) : 0);
       const ef = EF[m.id];
       if (!boss) { expect(ef, m.id).toBeUndefined(); continue; }
       expect(ef?.uses, m.id).toBe(3);
-      expect(ef!.actions, m.id).toHaveLength(1);
-      expect(ef!.actions[0]!.kind, m.id).toBe('strike');
-      const atk = m.attacks.find((a) => a.name === ef!.actions[0]!.attack);
-      expect(atk?.ranged, m.id).toBe(false);
+      // ANLATI-VE-MEKANIK 1: efsanevi eylemler imzalardan seçilir (1–3 eylem); strike eylemleri kaydın saldırısına bağlı.
+      expect(ef!.actions.length, m.id).toBeGreaterThan(0);
+      for (const a of ef!.actions.filter((x) => x.kind === 'strike')) expect(m.attacks.some((x) => x.name === a.attack), `${m.id}/${a.attack}`).toBe(true);
     }
     // Gonca-i Bükrek: kullanıcı onaylı sayılar (AC 24, can 610, saldırı +18, DC 25, tur hasarı ≈ 120).
     const g = Y.taban['gonca-i-bukrek']!;
@@ -143,14 +144,16 @@ describe('KESIM-VE-EKLEME: yeni yaratık kayıtları', () => {
     expect([getMonster('han-i-yagma').speed, getMonster('taht-i-yagma').speed, getMonster('maelstrom-maw').speed, getMonster('cursed-oathbreaker').speed]).toEqual([0, 0, 5, 60]);
   });
 
-  it('Dungeondex: hepsi Canavarlar listesinde, "İmza özellikleri: yakında", grup etiketi, TR ad, görünüm seçici ve giriş bandı', () => {
+  it('Dungeondex: hepsi Canavarlar listesinde, "yakında" satırı yok, planlı imzalar satırda, grup etiketi, TR ad, görünüm seçici ve giriş bandı', () => {
     for (const m of Y.canavarlar) {
       const e = dex.find((x) => x.id === m.id);
       expect(e, m.id).toBeDefined();
-      expect(Object.fromEntries(e!.facts)['İmza özellikleri'], m.id).toBe('yakında');
+      expect(Object.fromEntries(e!.facts)['İmza özellikleri'], m.id).toBeUndefined();
       expect(e!.tags[0], m.id).toBe(Y.yer[m.id]!.tema);
       if (Y.adlar[m.id]!.tr !== m.name) expect(e!.alt, m.id).toBe(Y.adlar[m.id]!.tr);
     }
+    const naz = dex.find((x) => x.id === 'nazire')!;
+    expect(naz.sections.flatMap((x) => x.rows).some((r) => /planlı/.test(r.name))).toBe(true);
     const han = dex.find((x) => x.id === 'han-i-yagma')!;
     expect(han.views?.map((v) => v.label)).toEqual(['Önce', 'Sonra']);
     expect(han.img).toBe('boss/han-i-yagma.webp');

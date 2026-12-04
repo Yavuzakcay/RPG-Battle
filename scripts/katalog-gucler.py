@@ -217,6 +217,11 @@ faz2_110('cimbombom', yuzey={"kind": "fire", "radiusFt": 30, "rounds": 3, "kenar
 # Lightaur Taş Uyanışı: harita parlak ışıkla dolar (bütün harita ışık alanı; savaş boyu).
 faz2_110('lightaur', alan={"name": "Kör Güneş Işığı", "radiusFt": 1000, "rounds": 100000, "spec": {"light": 1, "targets": "all"}})
 
+# ANLATI-VE-MEKANIK: yeni yaratıkların güç verisi (tek kaynak scripts/lib/yeni-imza.mjs; `node scripts/yeni-canavarlar.mjs` hem bu tabloyu
+# hem katalog-gucler.json'daki kendi satırlarını yazar). Burada yalnız birleştirilir; yeniden çalışınca kaybolmasın.
+for mid, g in json.load(open('data/canavarlar-yeni.json', encoding='utf-8')).get('gucler', {}).items():
+    C[mid] = g
+
 out = {"_not": "Görev KATALOG-GUC-TAM (kural sürümü 109): KATALOG-SIGMAYAN.md güçlerinin verisi, canavar kimliğine göre (src/battle/katalog109Types.ts K109Monster). 108 ve altında okunmaz. Elle düzenlenir; aura yarıçapı altıgen (5 ft). Kaynak harita/belgeler/KATALOG-F2-OZELLIKLER.md, KATALOG-F-TASARIM.md.", "canavarlar": C}
 json.dump(out, open('data/katalog-gucler.json','w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(len(C), 'canavar yazıldı')

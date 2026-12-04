@@ -75,6 +75,9 @@
     ],
     "shield-guardian": [
       { "id": "shield-guardian:protection", "name": "Protection", "status": "ok", "note": "Muska kavramı yok: 5 ft içindeki bir dosta isabet edince o dosta muhafızın sonraki turuna dek AC +5 (srdK19)", "kind": "guard", "acBonus": 5 }
+    ],
+    "koro-yi-nisyan": [
+      { "id": "koro-yi-nisyan:burning-note", "name": "Burning Note", "status": "ok", "kind": "rebuke", "dc": 21, "save": "dex", "rangeFt": 60, "note": "Hasar alınca hasar verene DEX save, 2d10 Fire (Hellish Rebuke kalıbı)" }
     ]
   }
 }
