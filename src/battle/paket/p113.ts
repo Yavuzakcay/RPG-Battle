@@ -15,6 +15,7 @@
 import { gap64 } from '../adjacency';
 import { bestAim, pickArea, type AreaTargetSpec } from '../areaAttack';
 import { BOSS_ESYA113_VERSION, bossEsya113On } from '../bossEsya113Surum';
+import { kanca122On } from '../kanca122Surum';
 import { saveDamage } from '../classTraits';
 import { damageProfile as profileOf, isTargetable } from '../common';
 import { damageEffects } from '../damage-effects';
@@ -98,7 +99,9 @@ export function alanKurtulmaRun(state: BattleState, a: Combatant, p: Record<stri
     const rolls = inBranch && branch ? branch : main;
     const autoFail = (ab === 'str' || ab === 'dex') && autoFailsStrDexSave(t0.conditions);
     const cov = ab === 'dex' ? cover : 0;
-    const mode = saveMode('normal', t0, ab, a, { ...(rolls[0] ? { damage: rolls[0].hasarTuru } : {}), genis: true });
+    // KANCA-122 (122+): `dezavantajTur`: bu yaratık türleri kurtulmayı dezavantajla atar (Fiend/Undead…).
+    const disTur = kanca122On(state) && Array.isArray(p.dezavantajTur) && (p.dezavantajTur as string[]).includes((t0.creatureType ?? '').toLowerCase());
+    const mode = saveMode(disTur ? 'disadvantage' : 'normal', t0, ab, a, { ...(rolls[0] ? { damage: rolls[0].hasarTuru } : {}), genis: true });
     const r = resolveSave({ extra: saveDice(t0, ab), modifier: t0.saves[ab] + cov, dc, mode, autoFail }, rollTag(rng, { by: t0.id }));
     const local: BattleEvent[] = [];
     const first = rolls[0];

@@ -15,6 +15,7 @@ import { u1aOn, ucusAt, ucusBody } from '../flightPrim';
 import { ruleVersion } from '../ruleVersion';
 import { BOOK, hasBook, p12Features, twinSchoolOf } from './p12core';
 import { p12On } from './p12surum';
+import { kanca122On } from '../kanca122Surum';
 import { rollDice, rollTag, type Rng } from '../../rules/dice';
 import type { ActiveEffect, BattleState, Combatant, ReactionSpec, UsableFeature } from '../types';
 import type { Ilkel, PaketBag, PaketOzellik } from './bag';
@@ -102,6 +103,22 @@ function mapRegion(state: BattleState): string | undefined {
   try { return getMap(state.map.id).bolge; } catch { return undefined; }
 }
 
+/** KANCA-122: 5 ft içinde bilinci açık (Unconscious değil, ayakta) bir dost. */
+export function allyNear(state: BattleState, actor: Combatant): boolean {
+  return Object.values(state.combatants).some((o) => o.id !== actor.id && o.side === actor.side && alive(o) && !o.conditions.includes('Unconscious')
+    && !o.summon?.intangible && !!o.pos && !!actor.pos && gap64(state, o, actor) <= 1);
+}
+/** KANCA-122: bir yaratık tarafından yutulmuş (Swallow etkisi `swallowedBy`; yutan ölüp ceset kalmışsa değil). */
+export const swallowedNow = (c: Combatant): boolean => !!c.effects?.some((e) => !!e.swallowedBy && !e.swallow?.corpse);
+/**
+ * KANCA-122 (A1b, 122+): eşya özelliği bir silaha bağlıysa (`silah`: KARAR104 bağı; null = uygun silah yok) isabet ilkelleri yalnız o
+ * silahla yapılan saldırıda. Bağsız özellik (alt sınıf, yüzük, zırh…) ve 121 ve altı: her saldırı.
+ */
+export function featWeaponOk(state: BattleState, feat: Pick<PaketOzellik, 'silah'>, weaponId: string | undefined): boolean {
+  if (feat.silah === undefined || !kanca122On(state)) return true;
+  return feat.silah !== null && weaponId === feat.silah;
+}
+
 /** Koşullar (hepsi). `target`: isabet/hedef; `adv`: saldırı avantajlıydı. */
 export function kosulOk(state: BattleState, actor: Combatant, p: Ilkel, target?: Combatant, adv = false, /** GECE-KATALOG-KALAN (110): isabet kritik. */ crit = false): boolean {
   for (const k of (p.kosul as string[] | undefined) ?? []) {
@@ -121,7 +138,13 @@ export function kosulOk(state: BattleState, actor: Combatant, p: Ilkel, target?:
     if (k === 'zirhsiz' && !actor.paket?.zirhsiz) return false;
     if (k === 'avantajli' && !adv) return false;
     if (k === 'konsantrasyon' && !actor.concentration) return false;
+    // KANCA-122 (122+): hedefsiz bağlamda (pasif, düğme) `dostBitisik` = senin 5 ft içinde bilinci açık bir dost.
+    if (k === 'dostBitisik' && !target && kanca122On(state)) { if (!allyNear(state, actor)) return false; continue; }
     if (k === 'dostBitisik' && !(target && Object.values(state.combatants).some((o) => o.id !== actor.id && o.side === actor.side && alive(o) && o.pos && target.pos && gap64(state, o, target) <= 1))) return false;
+    // KANCA-122 (122+): kendinde durumlardan biri; seni yutan yaratığın içindesin; hedef seni tutuyor (Grappled kaynağı).
+    if (k.startsWith('kendiDurum:') && !(kanca122On(state) && k.slice(11).split('/').some((x) => actor.conditions.includes(x)))) return false;
+    if (k === 'yutuldu' && !(kanca122On(state) && swallowedNow(actor))) return false;
+    if (k === 'hedefTutan' && !(kanca122On(state) && !!target && actor.grapple?.by === target.id)) return false;
     if (k.startsWith('bicim:') && !actor.effects?.some((e) => e.id === formId(actor.id, k.slice(6)))) return false;
     if (k.startsWith('isaretli:') && !target?.effects?.some((e) => e.id === markId(actor.id, k.slice(9)))) return false;
     // P6: bu tur büyü (her büyü: komut sonu işareti `pk-buyu`; slotlu: `economy.slotTurn`), harita bölgesi.
@@ -253,6 +276,8 @@ export function zarBody(p: Ilkel, c: Combatant): Partial<ActiveEffect> {
   // P6: d20 alt sınırı ve kritik eşiği.
   if (typeof p.d20AltSinir === 'number') out.pkD20Min = { value: p.d20AltSinir, on: (val<string[]>(p, 'd20Icin') ?? ['saldiri', 'kurtulma', 'kontrol']).map((x) => (x === 'saldiri' ? 'attack' : x === 'kurtulma' ? 'save' : 'check')) };
   if (typeof p.kritikAralik === 'number') out.pkCritOn = p.kritikAralik;
+  // KANCA-122 (122+ verisi): bir sonraki turunun başına kadar tepki yok.
+  if (p.tepkiYok === true) { out.noReactions = true; out.untilOwnTurnStart = true; }
   if (p.zar !== undefined) {
     const on = ((val<string[]>(p, 'zarIcin')) ?? ['saldiri', 'kurtulma']).map((x) => (x === 'saldiri' ? 'attack' : x === 'kurtulma' ? 'save' : 'check'));
     out.dice = { die: formul(p.zar, c), sign: val<string>(p, 'zarYonu') === 'eksi' ? -1 : 1, on };
@@ -279,7 +304,9 @@ export function auraSpec(p: Ilkel, c: Combatant, i: number): Record<string, unkn
   const save = p.save as Record<string, unknown> | undefined;
   return { id: `pk-aura:${c.id}:${i}`, name: (p.ad as string | undefined) ?? 'Aura', radius: Math.max(0, Math.floor(flatNum(p.yaricapFt, c) / 5)), filter, trigger, effect,
     ...(save ? { save: { ability: save.yetenek, dc: dcOf(save, c) } } : {}), ...(p.cesaret !== undefined ? { cesaret: p.cesaret } : {}),
-    ...(typeof p.hedefDurum === 'string' ? { requires: p.hedefDurum } : {}) };
+    ...(typeof p.hedefDurum === 'string' ? { requires: p.hedefDurum } : {}),
+    // KANCA-122 (122+ okunur, `auraCore.ts`): duyulan aura ve sahibinin canına bağlı DC kademesi.
+    ...(p.duyma === true ? { duyma: true } : {}), ...(typeof p.dcKademe === 'number' && p.dcKademe > 0 ? { dcKademe: p.dcKademe } : {}) };
 }
 
 /** Tepki ilkeli → `ReactionSpec` (banaIsabet/hasarAldim; dostaIsabet kanca ile). */

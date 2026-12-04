@@ -60,7 +60,8 @@ function ongoingEvents(c: Combatant, e: ActiveEffect, rng: Rng): BattleEvent[] {
 export function effectTurnStartEvents(state: BattleState, id: string, rng: Rng): { events: BattleEvent[]; skip: boolean } {
   // Görev B1: koyanın sonraki turunun başına dek süren etkiler (Heat Metal dezavantajı, Ray of Enfeeblement başarısı).
   const events: BattleEvent[] = Object.values(state.combatants).flatMap((x) => (x.effects ?? [])
-    .filter((e) => e.untilSourceTurn && e.sourceId === id)
+    // KANCA-122: taşıyanın kendi tur başında biten etki (`untilOwnTurnStart`; yalnız 122+ verisinden gelir).
+    .filter((e) => (e.untilSourceTurn && e.sourceId === id) || (e.untilOwnTurnStart && x.id === id))
     .map((e): BattleEvent => ({ type: 'effect_ended', targetId: x.id, effectId: e.id, name: e.name, reason: 'expired' })));
   let current = applyEvents(state, events);
   // Kuyruk 19: Aura of Life: 0 HP'deki dost auranın içinde turuna başlarsa 1 HP kazanır.

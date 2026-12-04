@@ -1,0 +1,220 @@
+{
+ "format": "rpg-battle-icerik",
+ "version": 1,
+ "id": "k122-kancalar",
+ "name": {
+  "tr": "KANCA-122 kancaları (kurgusal)",
+  "en": "KANCA-122 hooks (fictional)"
+ },
+ "author": "Test",
+ "subclasses": [
+  {
+   "id": "kanca-muhafizi",
+   "class": "fighter",
+   "name": {
+    "tr": "Kanca Muhafızı",
+    "en": "Hook Warden"
+   },
+   "role": {
+    "tr": "Kurgusal muhafız (test)",
+    "en": "Fictional warden (test)"
+   },
+   "features": [
+    {
+     "id": "kanca-cigligi",
+     "level": 3,
+     "name": {
+      "tr": "Kanca Cigligi",
+      "en": "kanca-cigligi"
+     },
+     "description": {
+      "tr": "Kurgusal test özelliği.",
+      "en": "Fictional test feature."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "aura",
+       "ad": "Kanca Çığlığı",
+       "yaricapFt": 10,
+       "suzgec": "dusmanlar",
+       "zaman": "turBasi",
+       "etki": "durum",
+       "durum": "Frightened",
+       "save": {
+        "yetenek": "wis",
+        "dc": 15
+       },
+       "duyma": true,
+       "dcKademe": 4
+      }
+     ]
+    },
+    {
+     "id": "kapanmayan-yara",
+     "level": 3,
+     "name": {
+      "tr": "Kapanmayan Yara",
+      "en": "kapanmayan-yara"
+     },
+     "description": {
+      "tr": "Kurgusal test özelliği.",
+      "en": "Fictional test feature."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "iyilesmeYok",
+       "tetik": "isabet",
+       "hedef": "vurulan"
+      }
+     ]
+    },
+    {
+     "id": "kan-emme",
+     "level": 3,
+     "name": {
+      "tr": "Kan Emme",
+      "en": "kan-emme"
+     },
+     "description": {
+      "tr": "Kurgusal test özelliği.",
+      "en": "Fictional test feature."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "canCal",
+       "tetik": "isabet",
+       "hasarTuru": "slashing",
+       "oran": 0.5,
+       "turdaBir": true
+      }
+     ]
+    },
+    {
+     "id": "kanca-izi",
+     "level": 3,
+     "name": {
+      "tr": "Kanca Izi",
+      "en": "kanca-izi"
+     },
+     "description": {
+      "tr": "Kurgusal test özelliği.",
+      "en": "Fictional test feature."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "zarEtkisi",
+       "tetik": "isabet",
+       "hedef": "vurulan",
+       "tepkiYok": true,
+       "kosul": [
+        "isaretli:iz"
+       ]
+      },
+      {
+       "tur": "isaret",
+       "id": "iz",
+       "tetik": "isabet",
+       "hedef": "vurulan",
+       "sure": "tur",
+       "avantaj": "yok"
+      }
+     ]
+    },
+    {
+     "id": "kritik-darbe",
+     "level": 3,
+     "name": {
+      "tr": "Kritik Darbe",
+      "en": "kritik-darbe"
+     },
+     "description": {
+      "tr": "Kurgusal test özelliği.",
+      "en": "Fictional test feature."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "durumUygula",
+       "tetik": "isabet",
+       "hedef": "vurulan",
+       "durum": "Blinded",
+       "sure": 1,
+       "kosul": [
+        "kritik"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "kurtulus-vurusu",
+     "level": 3,
+     "name": {
+      "tr": "Kurtulus Vurusu",
+      "en": "kurtulus-vurusu"
+     },
+     "description": {
+      "tr": "Kurgusal test özelliği.",
+      "en": "Fictional test feature."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "ekHasar",
+       "zar": "2d6",
+       "hasarTuru": "acid",
+       "saldiri": "silah",
+       "kosul": [
+        "kendiDurum:Grappled/Restrained"
+       ]
+      },
+      {
+       "tur": "ekHasar",
+       "zar": "1d6",
+       "hasarTuru": "acid",
+       "saldiri": "silah",
+       "kosul": [
+        "yutuldu"
+       ]
+      },
+      {
+       "tur": "ekHasar",
+       "zar": "1d8",
+       "hasarTuru": "acid",
+       "saldiri": "silah",
+       "kosul": [
+        "hedefTutan"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "saf-tutmak",
+     "level": 3,
+     "name": {
+      "tr": "Saf Tutmak",
+      "en": "saf-tutmak"
+     },
+     "description": {
+      "tr": "Kurgusal test özelliği.",
+      "en": "Fictional test feature."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "zarEtkisi",
+       "hedef": "kendi",
+       "acBonusu": 1,
+       "kosul": [
+        "dostBitisik"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

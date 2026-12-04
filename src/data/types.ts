@@ -1086,7 +1086,12 @@ export interface Item {
   onHit?: { dice: string; type: string; vs?: string[]; ranged?: boolean; melee?: boolean; label?: string; /** yalnızca doğal 20 */ critOnly?: boolean;
     /** Görev TE99 (99+): yalnız cephaneli silahın isabetinde (Ammunition of Slaying). */ ammo?: boolean;
     /** Görev TE99 (99+): eşyanın kendisi bu silah (Javelin of Lightning: `javelin`). */ weaponId?: string;
-    /** Görev TE99 (99+): ek hasar değil, o silahın hasar türü `type` olabilir (Javelin of Lightning "Lightning damage instead of Piercing"). */ replaceType?: boolean };
+    /** Görev TE99 (99+): ek hasar değil, o silahın hasar türü `type` olabilir (Javelin of Lightning "Lightning damage instead of Piercing"). */ replaceType?: boolean;
+    /**
+     * KANCA-122 (122+): zorunlu tür: eşyanın silahının (bağlı silah, yoksa `weaponId`) bütün hasarı bu türde (en iyi tür karşılaştırması
+     * yok; `replaceType`'ın seçeneği kalkar). Ek hasar zarı (`dice`) ayrıca işler, `replaceType` varsa işlemez.
+     */
+    forceType?: string };
   /** Kuyruk 19: yüklü büyüler (değnek, asa, yüzük): her yapım `cost` yük harcar; DC/saldırı eşyanınki (yoksa büyücününki). */
   spells?: Array<{ name: string; cost?: number; level?: number }>;
   charges?: number;
@@ -1202,6 +1207,11 @@ export interface Monster {
   id: string;
   /** Görev KATALOG-F0: yarı can fazı (107+). */
   faz2?: Faz2Block;
+  /**
+   * KANCA-122 (122+): özel kurallar. `relentless`: savaşta bir kez 0 HP'ye düşecekken 1 HP'de kalır (anında ölümde değil;
+   * Relentless Endurance yolu: işaret `relentless-endurance`, kaynak `relentlessEndurance` 1).
+   */
+  ozel?: { relentless?: boolean };
   /**
    * KATALOG-1 F: özgün katalog canavarı (`data/bosslar-muhur.json`; SRD tablosu `canavar-turleri.json`/`yuzme-hizi.json` dışında):
    * yaratık türü ve yüzme hızı (ft) kendi kaydında; saldırı ekleri `riders` (anahtar saldırı adı, `attack-riders.json` biçimi).

@@ -15,6 +15,7 @@ import motion from '../../data/hareket.json';
 import { globalRule } from './ruleControl';
 import { ruleVersion } from './ruleVersion';
 import { MOTION_VERSION, forcedMove } from './motion';
+import { kanca122On } from './kanca122Surum';
 import { auraDist } from './adjacency';
 import { damageEffect } from './maprules';
 import { saveDice } from './effectDice';
@@ -76,6 +77,15 @@ export interface AuraSpec {
    * Boşluk Çekimi "her 2 turda bir"). Sayaç sahibin `traitTurns` alanında `aura-every:<id>` = `r<tur>`.
    */
   everyRounds?: number;
+  /**
+   * KANCA-122 (122+): duyulan aura: Deafened ya da sessizlikteki (`silenced`, Silence alanı) yaratığa işlemez (121 ve altı alan yok sayılır).
+   */
+  duyma?: boolean;
+  /**
+   * KANCA-122 (122+): DC kademesi: sahibi canının her 1/N'ini yitirdikçe DC 1 düşer (`⌊(maxHp − hp) × N / maxHp⌋`; durumdan hesaplanır,
+   * kayda girmez). Ör. 4: can %75'in altına inince −1, %50 → −2, %25 → −3.
+   */
+  dcKademe?: number;
 }
 
 export const AURA = motion.aura;
@@ -105,7 +115,8 @@ const passes = (spec: AuraSpec, owner: Combatant, v: Combatant) =>
 export function aurasOn(state: BattleState, v: Combatant, at: Offset | null = v.pos): Array<{ owner: Combatant; spec: AuraSpec }> {
   if (!at || !auraCoreOn(state)) return [];
   const probe = at === v.pos ? v : { ...v, pos: at };
-  return activeAuras(state).filter(({ owner, spec }) => passes(spec, owner, v) && (!spec.requires || v.conditions.includes(spec.requires))
+  const deaf = kanca122On(state) && (v.conditions.includes('Deafened') || !!v.silenced);
+  return activeAuras(state).filter(({ owner, spec }) => passes(spec, owner, v) && (!spec.requires || v.conditions.includes(spec.requires)) && !(spec.duyma && deaf)
     && (!spec.requiresItem || !!v.carried?.some((x) => spec.requiresItem!.some((p) => x === p || x.startsWith(p)))) && auraDist(state, owner, probe) <= spec.radius);
 }
 
@@ -167,6 +178,14 @@ function everyGate(state: BattleState, owner: Combatant, spec: AuraSpec): Battle
   return [{ type: 'trait_turn', actorId: owner.id, trait: mark, key: `r${state.round}` }];
 }
 
+/** Auranın kurtulma DC'si; KANCA-122 (122+) `dcKademe`: sahibinin yitirdiği can kademesi kadar düşer (en az 1). */
+export function auraDc(state: BattleState, owner: Combatant, spec: AuraSpec): number {
+  const base = spec.save?.dc ?? owner.spellSaveDc ?? 8 + (owner.proficiency ?? 2);
+  const n = spec.dcKademe;
+  if (!n || n <= 0 || !kanca122On(state) || owner.maxHp <= 0) return base;
+  return Math.max(1, base - Math.floor(Math.max(0, owner.maxHp - Math.max(0, owner.hp)) * n / owner.maxHp));
+}
+
 /** Bir auranın bir yaratığa işlemesi: turda bir işareti, save, etki (tetikten bağımsız gövde). */
 function fireAura(state: BattleState, owner: Combatant, spec: AuraSpec, v: Combatant, rng: Rng): BattleEvent[] {
   const key = turnKey(state);
@@ -180,7 +199,7 @@ function fireAura(state: BattleState, owner: Combatant, spec: AuraSpec, v: Comba
     out.push({ type: 'trait_turn', actorId: v.id, trait: mark, key });
     let failed = true;
     if (spec.save) {
-      const dc = spec.save.dc ?? owner.spellSaveDc ?? 8 + (owner.proficiency ?? 2);
+      const dc = auraDc(state, owner, spec);
       const r = resolveSave({ extra: saveDice(v, spec.save.ability), modifier: v.saves[spec.save.ability], dc, mode: saveMode('normal', v, spec.save.ability) }, rollTag(rng, { by: v.id }));
       out.push({ type: 'map_note', text: `${v.name}: ${spec.name} ${spec.save.ability.toUpperCase()} save ${r.total}/${dc} — ${r.success ? 'başardı' : 'başaramadı'}` });
       failed = !r.success;
@@ -236,6 +255,7 @@ export function auraOwnerTurnEvents(state: BattleState, ownerId: string, rng: Rn
     if (spec.trigger !== 'ownerTurnStart') continue;
     const pool = Object.values(state.combatants).filter((v) => v.hp > 0 && !!v.pos && !v.summon?.gone && !v.offFloor && passes(spec, owner, v)
       && (!spec.requires || v.conditions.includes(spec.requires)) && auraDist(state, owner, v) <= spec.radius
+      && !(spec.duyma && kanca122On(state) && (v.conditions.includes('Deafened') || !!v.silenced))
       && v.traitTurns?.[`aura:${spec.id}:${owner.id}`] !== key && !hasResistImmunity(v, 'aura', spec.id, owner.id)
       && !(spec.effect.kind === 'condition' && v.conditions.includes(spec.effect.condition)))
       .sort((a, b) => a.id.localeCompare(b.id));

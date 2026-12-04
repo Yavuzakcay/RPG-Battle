@@ -16,9 +16,24 @@ export interface HitContext {
   /** Görev P7: saldırının hasar zarları (atılan değerler) ve zar ifadesi (`zarDegistir`). */
   rolls?: number[];
   dice?: string;
+  /** KANCA-122 (A1b): saldırının silahı (`AttackOption.weaponId`; bağlı eşya süzgeci). */
+  weaponId?: string;
 }
+/** KANCA-122 (A3, `canCal`): isabetin uygulanan hasarı türlere göre (direnç sonrası; isabet tepkisi sonrası toplamla sınırlı). */
+export interface HitDealt { total: number; byType: Record<string, number> }
 /** `after`: saldırı olayı uygulanmış durumda üretilir (hedef düşmüş olabilir). */
-export type HitAfter = (state: BattleState) => BattleEvent[];
+export type HitAfter = (state: BattleState, dealt?: HitDealt) => BattleEvent[];
+/** KANCA-122: saldırı olayından uygulanan hasar dökümü (silahın kendi payı = toplam − ekler; tür başına, toplamla sınırlı). */
+export function dealtOf(ev: { appliedDamage: number; damageType: string; extra?: ExtraDamage[] }): HitDealt {
+  const extras = ev.extra ?? [];
+  const extraSum = extras.reduce((n, x) => n + x.applied, 0);
+  const byType: Record<string, number> = {};
+  const add = (t: string, n: number) => { if (n > 0) byType[t] = (byType[t] ?? 0) + n; };
+  add(ev.damageType, Math.max(0, ev.appliedDamage - extraSum));
+  for (const x of extras) add(x.type, x.applied);
+  for (const t of Object.keys(byType)) byType[t] = Math.min(byType[t] as number, ev.appliedDamage);
+  return { total: ev.appliedDamage, byType };
+}
 export type HitHook = (state: BattleState, actor: Combatant, target: Combatant, ctx: HitContext, rng: Rng) => { extras: ExtraDamage[]; after: HitAfter[] } | null;
 const HOOKS: HitHook[] = [];
 export const registerHitHook = (h: HitHook): void => { if (!HOOKS.includes(h)) HOOKS.push(h); };

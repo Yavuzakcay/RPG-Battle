@@ -37,9 +37,11 @@ export const KOSULLAR = ['ofke', 'yarimCanAlti', 'zirhsiz', 'avantajli', 'dostBi
    * kalkansız; hedefin canı yarısı ya da altı, hedef tam canda, kritik vuruş, hedef bu savaşın 1. turunda henüz oynamadı.
    * Önekliler: `hedefDurum:<A>/<B>` (hedefte durumlardan biri), `hedefTur:<a>/<b>` (yaratık türü), `hedefBoyut:<T|S|M|L|H|G>` (en az).
    */
-  'yariCan', 'yarali', 'kalkansiz', 'hedefYariCan', 'hedefTamCan', 'kritik', 'hedefOynamadi'] as const;
-/** GECE-KATALOG-KALAN (110): önekli hedef koşulları. */
-export const KOSUL_ONEKLERI = /^(hedefDurum:[A-Z][A-Za-z]+(\/[A-Z][A-Za-z]+)*|hedefTur:[a-z]+(\/[a-z]+)*|hedefBoyut:[TSMLHG])$/;
+  'yariCan', 'yarali', 'kalkansiz', 'hedefYariCan', 'hedefTamCan', 'kritik', 'hedefOynamadi',
+  /** KANCA-122 (kural sürümü 122): bir yaratığın midesindesin (Swallow); hedef seni tutuyor (Grappled kaynağı). */
+  'yutuldu', 'hedefTutan'] as const;
+/** GECE-KATALOG-KALAN (110): önekli hedef koşulları; KANCA-122 (122): `kendiDurum:<A>/<B>` (kendinde durumlardan biri). */
+export const KOSUL_ONEKLERI = /^(hedefDurum:[A-Z][A-Za-z]+(\/[A-Z][A-Za-z]+)*|kendiDurum:[A-Z][A-Za-z]+(\/[A-Z][A-Za-z]+)*|hedefTur:[a-z]+(\/[a-z]+)*|hedefBoyut:[TSMLHG])$/;
 /** P6: `harita:<bölge>` koşulunun bölgeleri (`harita/_ortak/harita-bolgeleri.json`). */
 export const HARITA_TEMALARI: readonly string[] = ((bolgeler as { bolgeler?: Array<{ id: string }> }).bolgeler ?? []).map((b) => b.id);
 export const HEDEFLER = ['kendi', 'dost', 'dostVeyaKendi', 'dostlar', 'dusman', 'dusmanlar', 'bitisikDusmanlar', 'alan', 'vurulan'] as const;
@@ -85,7 +87,7 @@ const F = (not: string, extra: Partial<AlanSpec> = {}): AlanSpec => ({ tip: 'for
 const N = (not: string, extra: Partial<AlanSpec> = {}): AlanSpec => ({ tip: 'tamsayi', not, ...extra });
 const B = (not: string, varsayilan = false, extra: Partial<AlanSpec> = {}): AlanSpec => ({ tip: 'bool', not, varsayilan, ...extra });
 const E = (degerler: readonly string[], not: string, extra: Partial<AlanSpec> = {}): AlanSpec => ({ tip: 'enum', degerler, varsayilan: degerler[0], not, ...extra });
-const SURE: AlanSpec = { tip: 'sure', varsayilan: 10, not: 'Süre: tur sayısı (1 tur = 6 sn) ya da "kalici" (savaş boyu).' };
+const SURE: AlanSpec = { tip: 'sure', varsayilan: 10, not: 'Süre: tur sayısı (1 tur = 6 sn), "kalici" (savaş boyu) ya da KANCA-122 (122+): "tur" (yalnız bu tur: sahibinin bu turunun sonunda biter; `isaret`, `zarEtkisi`).' };
 const MENZIL: AlanSpec = N('Hedef menzili (ft).', { varsayilan: 30 });
 const YARICAP: AlanSpec = N('Alan/çoklu hedef yarıçapı (ft; `dostlar`, `dusmanlar`, `alan` hedefinde).', { varsayilan: 10 });
 const SAVE: AlanSpec = { tip: 'save', not: 'Kurtulma: `{ "yetenek": "wis", "dc": "buyu" | 14 | ["wis","cha"], "yari": false }`. dc: "buyu" büyü DC\'si (yoksa 8 + PB + en iyi INT/WIS/CHA), sayı sabit, liste 8 + PB + listedeki en iyi değiştirici. `yari`: başarıda yarım hasar.' };
@@ -125,7 +127,7 @@ export const ORTAK_ALANLAR: Record<string, AlanSpec> = {
   tetik: { tip: 'enum', degerler: TETIKLER, not: 'Ne zaman çalışır (ilkelin izin verdikleri; yazılmazsa ilki).' },
   hedef: { tip: 'enum', degerler: HEDEFLER, not: 'Kime (ilkelin izin verdikleri; yazılmazsa ilki).' },
   kaynak: { tip: 'kaynakRef', not: 'Harcanan kaynak: `{ "id": "<kaynak ilkeli id ya da sınıf kaynağı (rage, focus, channelDivinity…)>", "maliyet": 1 }`. Düğmede yalnızca ilk kaynaklı ilkel harcar (düğme başına bir kez).' },
-  kosul: { tip: 'kosullar', not: 'Hepsi doğruysa çalışır: ofke, yarimCanAlti, zirhsiz, avantajli (isabet), dostBitisik (hedefe bitişik dost), konsantrasyon, buyuTurunda (bu tur büyü yaptın), seviyeliBuyuTurunda (bu tur slotlu büyü), hedefBuyuk (hedef senden büyük), bicim:<id>, isaretli:<id> (hedef bu işaretle işaretli), harita:<bölge> (savaş haritasının bölgesi); P9: flurryVurusu (bu tur Flurry of Blows kullanıldı), ilkTur (savaşın 1. turu); P11: zarYarisi (hedefe karşı `zarYarisi` kazanıldı); 110: yariCan (canın yarısı ya da altı), yarali, kalkansiz, hedefYariCan, hedefTamCan, kritik (isabet kritik), hedefOynamadi (savaşın 1. turunda hedef henüz oynamadı), hedefDurum:<A>/<B>, hedefTur:<a>/<b>, hedefBoyut:<boy> (en az).' },
+  kosul: { tip: 'kosullar', not: 'Hepsi doğruysa çalışır: ofke, yarimCanAlti, zirhsiz, avantajli (isabet), dostBitisik (hedefe bitişik dost), konsantrasyon, buyuTurunda (bu tur büyü yaptın), seviyeliBuyuTurunda (bu tur slotlu büyü), hedefBuyuk (hedef senden büyük), bicim:<id>, isaretli:<id> (hedef bu işaretle işaretli), harita:<bölge> (savaş haritasının bölgesi); P9: flurryVurusu (bu tur Flurry of Blows kullanıldı), ilkTur (savaşın 1. turu); P11: zarYarisi (hedefe karşı `zarYarisi` kazanıldı); 110: yariCan (canın yarısı ya da altı), yarali, kalkansiz, hedefYariCan, hedefTamCan, kritik (isabet kritik), hedefOynamadi (savaşın 1. turunda hedef henüz oynamadı), hedefDurum:<A>/<B>, hedefTur:<a>/<b>, hedefBoyut:<boy> (en az); 122: kendiDurum:<A>/<B> (kendinde durumlardan biri), yutuldu (bir yaratığın midesindesin), hedefTutan (hedef seni tutuyor), hedefsiz bağlamda (pasif, düğme) dostBitisik = senin 5 ft içinde bilinci açık bir dost.' },
   turdaBir: B('Turda en çok bir kez (her savaşçının kendi turu sayılır).'),
   ad: { tip: 'metin', not: 'Düğme/günlük adı (yoksa özelliğin TR adı).' },
 };
@@ -171,6 +173,8 @@ export const ILKELLER: Record<string, IlkelSpec> = {
       cesaret: N('Kurtulmayı başaran bu auraya N tur bağışık (Cesaret sayacı).'),
       sure: { ...SURE, not: 'Eylem/bonus ile açılan auranın süresi.' },
       hedefDurum: { tip: 'durum', not: 'MORA-GUC-BAGLA (119): yalnız bu durumdaki yaratıklar (K54b `requires`; Korku Beslemesi: Frightened).' },
+      duyma: B('KANCA-122 (122+): duyulan aura; Deafened ya da sessizlikteki (Silence) yaratığa işlemez.'),
+      dcKademe: N('KANCA-122 (122+): sahibi canının her 1/N kadarını yitirdikçe kurtulma DC değeri 1 düşer (ör. 4: %75 altı −1, %50 −2, %25 −3).'),
     },
     sistem: 'K53 aura altyapısı (`auraCore.ts`; süren etkide `auras`, en güçlüsü uygulanır, turda bir). GM anahtarı `auraCore` kapalıysa sessiz etkisiz.',
     ornek: { tur: 'aura', yaricapFt: 10, suzgec: 'dostlar', etki: 'kurtulmaBonusu', miktar: '$cha' },
@@ -330,6 +334,7 @@ export const ILKELLER: Record<string, IlkelSpec> = {
       d20AltSinir: N('d20 alt sınırı: doğal zar bundan küçükse bu sayılır (başarıya çevirecekse uygulanır).'),
       d20Icin: { tip: 'enumListe', degerler: ['saldiri', 'kurtulma', 'kontrol'], varsayilan: ['saldiri', 'kurtulma', 'kontrol'], not: 'd20AltSinir hangi testlerde.' },
       kritikAralik: N('Saldırıda doğal zar bu değer ve üstüyse kritik (ör. 19).'),
+      tepkiYok: B('KANCA-122 (122+): hedef bir sonraki turunun başına kadar tepki kullanamaz (`noReactions`; `sure` yok sayılır).'),
       sure: SURE, menzilFt: MENZIL, yaricapFt: YARICAP,
     },
     sistem: 'Süren etki alanları `ac`, `saveMod`, `saveAdv`, `attackAdv`, `checkAdv`, `attackDis`, `saveDis`, `dice` (`effectDice.ts`); inisiyatif `initiativeBonus`.',
@@ -648,6 +653,8 @@ export const ILKELLER: Record<string, IlkelSpec> = {
       durumluysa: OBJ('Komuttan önce `durum`daki hedefin dalı (`hasarlar`, `durumlar`, `uyku`: `{ "sure", "turBasiZar", "turBasiHasarTuru", "uyandiranTurler" }`; uyku: Unconscious, tur başı hasar uyandırmaz, yalnız `uyandiranTurler` hasarı ya da dost sarsması uyandırır).', durumluHata),
       zemin: OBJ('Alan `sure` tur kalır; içindekilerin `kurtulmaZari` (`{ "yetenek": "wis", "zar": "-1d4" }`) kurtarmalarına eklenir.', zeminHata),
       secilenCek: N('Seçilen (komutun hedefi) alandaki düşman kurtulmadan bağımsız sana doğru bu kadar ft çekilir.'),
+      dezavantajTur: { tip: 'enumListe', degerler: ['aberration', 'beast', 'celestial', 'construct', 'dragon', 'elemental', 'fey', 'fiend', 'giant', 'humanoid', 'monstrosity', 'ooze', 'plant', 'undead'],
+        not: 'KANCA-122 (122+): bu yaratık türleri kurtulmayı dezavantajlı atar (ör. `["undead", "fiend"]`).' },
     },
     sistem: '`rules/area.ts` alan altıgenleri (`areaAttack.ts` `pickArea`, `bestAim`), kurtulma `resolveSave` + `saveDice`, hasar `adjustDamage` + `damageEffects`, ikinci tür `map_effect`; durum süren etki `grants`; itme `motion.ts` `forcedMove`; zemin `SpellZone.p113` (komut sonu ve tur başında eşitlenir). Yorumlayıcı `src/battle/paket/p113.ts`.',
     ornek: { tur: 'alanKurtulma', tetik: 'eylem', sekil: 'yayilim', boyFt: 15, save: { yetenek: 'str', dc: 15, yari: true }, hasarlar: [{ zar: '3d8', hasarTuru: 'bludgeoning' }], itme: { yon: 'it', mesafeFt: 10 }, yereSer: true },
@@ -663,6 +670,22 @@ export const ILKELLER: Record<string, IlkelSpec> = {
     },
     sistem: 'KARAR101 her hasarda tepki (`karar101.ts` `stoneEnduranceFx`, kayıt `registerDamageReduceHook`) + komut sonu (`paket/p113.ts`; geri dönen hasar `map_effect`).',
     ornek: { tur: 'tasYankisi', ekZar: '1d8', oran: 0.5, hasarTuru: 'thunder' },
+  },
+  iyilesmeYok: {
+    not: '122: isabet edilen hedef, kullananın bir sonraki turunun sonuna kadar can kazanamaz.', tetikler: ['isabet'], hedefler: ['vurulan'],
+    alanlar: {},
+    sistem: 'Hedefte süren etki `noHeal` + `endAfterSourceTurn` (reducer `healed` olayını yok sayar; `effects.ts` kaynağın tur sonu). 121 ve altı savaşta çalışmaz.',
+    ornek: { tur: 'iyilesmeYok', tetik: 'isabet', hedef: 'vurulan' },
+  },
+  canCal: {
+    not: '122: o isabette hedefe UYGULANAN (direnç sonrası) `hasarTuru` hasarının `oran` katı (aşağı) kadar can kazanırsın. (Görevdeki `canCal: { tur, oran, turdaBir }`: `tur` ilkel adıyla çakıştığı için alan adı `hasarTuru`; turda bir ortak `turdaBir` alanı.)',
+    tetikler: ['isabet'],
+    alanlar: {
+      hasarTuru: { tip: 'hasarTuru', zorunlu: true, not: 'Sayılan hasar türü (silahın kendi payı ve aynı türdeki ekler).' },
+      oran: { tip: 'sayi', varsayilan: 0.5, not: 'Uygulanan hasarın kazanılan oranı (0–1).' },
+    },
+    sistem: 'İsabet kancasının `after` dökümü (`hitHooks.ts` `dealtOf`: silahın payı = uygulanan toplam − ekler; tür başına), `healed` olayı. 121 ve altı savaşta çalışmaz.',
+    ornek: { tur: 'canCal', tetik: 'isabet', hasarTuru: 'necrotic', oran: 0.5, turdaBir: true },
   },
 };
 export const ILKEL_ADLARI = Object.keys(ILKELLER);
@@ -784,7 +807,7 @@ function alanHatasi(spec: AlanSpec, v: unknown, ctx: Ctx): boolean {
     case 'durumlar': return !Array.isArray(v) || v.length === 0 || v.some((x) => !(CONDITIONS as readonly string[]).includes(x as string));
     case 'yetenek': return typeof v !== 'string' || !(ABILITY_IDS as readonly string[]).includes(v);
     case 'yetenekler': return !Array.isArray(v) || v.length === 0 || v.some((x) => !(ABILITY_IDS as readonly string[]).includes(x as string));
-    case 'sure': return !(v === 'kalici' || (Number.isInteger(v) && (v as number) >= 1 && (v as number) <= 100));
+    case 'sure': return !(v === 'kalici' || v === 'tur' || (Number.isInteger(v) && (v as number) >= 1 && (v as number) <= 100));
     case 'yaratikRef': return typeof v !== 'string' || !ctx.yaratiklar.has(v);
     case 'yaratikRefler': return !Array.isArray(v) || v.length === 0 || v.length > 12 || v.some((x) => typeof x !== 'string' || !ctx.yaratiklar.has(x));
     case 'buyular': return !Array.isArray(v) || v.length === 0 || v.some((n) => typeof n !== 'string' || !spells.some((s) => s.name === n));

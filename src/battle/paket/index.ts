@@ -25,7 +25,7 @@ import { barrierEvents } from '../barriers';
 import { sizeRank } from '../forced';
 import { combatantFromMonster } from '../create';
 import { registerSummonRider } from '../riders';
-import { registerHitHook, type HitAfter } from '../hitHooks';
+import { registerHitHook, type HitAfter, type HitDealt } from '../hitHooks';
 import { registerCommandEnd, registerTurnStart } from '../turnHooks';
 import { registerAction } from '../ai/actions';
 import { bondRecallEvents } from '../heldItems';
@@ -46,8 +46,9 @@ import type { ActiveEffect, BattleEvent, BattleState, Combatant, Command, ExtraD
 import {
   alive, amount, canPay, costOf, dcOf, dugmeNeeds, dugmeOf, effId, flatNum, formId, formul, kosulOk, markId, passiveBody, resKey, tetikOf,
   auraSpec, p10On, p9On, usedKey, usedThisTurn, val, within, zarBody, type Dugme, type Ilkel, type PaketOzellik,
-  paketLevel,
+  paketLevel, featWeaponOk,
 } from './core';
+import { kanca122On } from '../kanca122Surum';
 import './p9';
 import './p10';
 import './p11hooks';
@@ -72,11 +73,15 @@ interface Ctx {
   hit?: Combatant;
   /** Düğmeyle mi (hedef komutta) yoksa otomatik tetikle mi. */
   manual: boolean;
+  /** KANCA-122 (`canCal`): isabetin uygulanan hasar dökümü. */
+  dealt?: HitDealt;
 }
 
 const nameOf = (c: Ctx) => (c.p.ad as string | undefined) ?? c.feat.ad;
 const untilOf = (state: BattleState, p: Ilkel): Partial<ActiveEffect> => {
-  const s = val<number | 'kalici' | undefined>(p, 'sure');
+  const s = val<number | 'kalici' | 'tur' | undefined>(p, 'sure');
+  // KANCA-122 (122+): "tur": sahibinin bu turunun sonunda biter (`effects.ts` kaynağın tur sonu; yedek `until`).
+  if (s === 'tur') return { endAfterSourceTurn: state.round - 1, until: state.round + 1 };
   return s === 'kalici' || s === undefined ? {} : { until: state.round + s - 1 };
 };
 const foesOf = (state: BattleState, a: Combatant) => Object.values(state.combatants).filter((c) => alive(c) && c.side !== a.side && !c.civilian);
@@ -409,6 +414,20 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
     // P7: kaynak geri kazanma (üst sınır: verilen ya da savaş başındaki değer).
     // Görev BOSS-ESYA-KANCA (113): alan kurtulması (`paket/p113.ts`).
     case 'alanKurtulma': return alanKurtulmaRun(state, a, p, name, `${id}:${state.round}`, rng, c.to, c.targetId);
+    // KANCA-122 (122+): vurulan hedef, kullananın bir sonraki turunun sonuna kadar can kazanamaz.
+    case 'iyilesmeYok': {
+      if (!kanca122On(state)) return [];
+      const v = c.hit;
+      if (!v || v.hp <= 0 || v.life === 'dead') return [];
+      return [{ type: 'effect_added', targetId: v.id, effect: { id, name, sourceId: a.id, noHeal: true, endAfterSourceTurn: state.round, until: state.round + 2, icon: '🩸' } }];
+    }
+    // KANCA-122 (122+): isabette uygulanan `hasarTuru` hasarının `oran` katı kadar can.
+    case 'canCal': {
+      if (!kanca122On(state) || !c.dealt || a.hp <= 0) return [];
+      const got = Math.floor((c.dealt.byType[p.hasarTuru as string] ?? 0) * Math.max(0, Math.min(1, Number(val<number>(p, 'oran')) || 0)));
+      const n = Math.max(0, Math.min(got, a.maxHp - a.hp));
+      return n > 0 ? [{ type: 'healed', actorId: a.id, targetId: a.id, label: name, amount: n, targetHpAfter: a.hp + n }] : [];
+    }
     case 'kaynakYenile': {
       const r = p.yenile as { id: string; maliyet?: number };
       const id = resKey(a, r.id);
@@ -622,16 +641,17 @@ export function executePaket(state: BattleState, actor: Combatant, f: UsableFeat
 // ------------------------------------------------------------------ otomatik tetikler
 
 /** Bir yaratığın verilen tetikli ilkelleri (koşul, kaynak, turda bir). */
-function autoEvents(state: BattleState, actorId: string, tetik: string, rng: Rng, hit?: Combatant, only?: (p: Ilkel) => boolean): BattleEvent[] {
+function autoEvents(state: BattleState, actorId: string, tetik: string, rng: Rng, hit?: Combatant, only?: (p: Ilkel) => boolean,
+  /** KANCA-122 (isabet): kritik (122+ `kritik` koşulu), özellik süzgeci (bağlı silah) ve uygulanan hasar dökümü (`canCal`). */ opt: { crit?: boolean; featOk?: (f: PaketOzellik) => boolean; dealt?: HitDealt } = {}): BattleEvent[] {
   const out: BattleEvent[] = [];
   let cur = state;
   const a0 = state.combatants[actorId];
   for (const feat of a0?.paket?.ozellikler ?? []) feat.ilkeller.forEach((p, i) => {
     const a = cur.combatants[actorId];
-    if (!a || tetikOf(p) !== tetik || (only && !only(p))) return;
+    if (!a || tetikOf(p) !== tetik || (only && !only(p)) || (opt.featOk && !opt.featOk(feat))) return;
     if (a.hp <= 0 && tetik !== 'sifirCan') return;
-    if (!kosulOk(cur, a, p, hit) || !canPay(a, p) || (p.turdaBir && usedThisTurn(cur, a, feat.key, i))) return;
-    const r = runPrim(cur, { actor: a, feat, p, i, rng, hit, manual: false });
+    if (!kosulOk(cur, a, p, hit, false, !!opt.crit) || !canPay(a, p) || (p.turdaBir && usedThisTurn(cur, a, feat.key, i))) return;
+    const r = runPrim(cur, { actor: a, feat, p, i, rng, hit, manual: false, ...(opt.dealt ? { dealt: opt.dealt } : {}) });
     if (typeof r === 'string' || !r.length) return;
     const k = costOf(a, p);
     const evs: BattleEvent[] = [
@@ -651,8 +671,10 @@ registerHitHook((state, actor, target, ctx, rng) => {
   const extras: ExtraDamage[] = [];
   const marks: BattleEvent[] = [];
   let any = false;
+  // KANCA-122 (A1b, 122+): silaha bağlı eşya özelliği yalnız o silahla.
+  const featOk = (f: PaketOzellik) => featWeaponOk(state, f, ctx.weaponId);
   for (const feat of actor.paket.ozellikler) feat.ilkeller.forEach((p, i) => {
-    if (tetikOf(p) !== 'isabet') return;
+    if (tetikOf(p) !== 'isabet' || !featOk(feat)) return;
     any = true;
     if (p.tur === 'zarDegistir') { const x = diceChange(state, actor, target, feat, p, i, ctx, rng); if (x) { extras.push(x.extra); marks.push(...x.marks); } return; }
     if (p.tur !== 'ekHasar') return;
@@ -675,7 +697,10 @@ registerHitHook((state, actor, target, ctx, rng) => {
     if (p.turdaBir) marks.push({ type: 'trait_turn', actorId: actor.id, trait: usedKey(feat.key, i), key: turnKey(state) });
   });
   if (!extras.length && !any) return null;
-  const after: HitAfter[] = [() => marks, (s) => autoEvents(s, actor.id, 'isabet', rng, s.combatants[target.id], (p) => p.tur !== 'ekHasar' && p.tur !== 'zarDegistir')];
+  // KANCA-122 (A1a, 122+): isabet sonrası ilkeller kritik bilgisini görür (`kritik` koşulu).
+  const crit = kanca122On(state) && ctx.critical;
+  const after: HitAfter[] = [() => marks, (s, dealt) => autoEvents(s, actor.id, 'isabet', rng, s.combatants[target.id], (p) => p.tur !== 'ekHasar' && p.tur !== 'zarDegistir',
+    { crit, featOk, ...(dealt ? { dealt } : {}) })];
   return { extras, after };
 });
 
@@ -691,7 +716,7 @@ function attackKindOk(p: Ilkel, ctx: { spell: boolean; melee: boolean; ranged: b
  */
 function diceChange(state: BattleState, actor: Combatant, target: Combatant, feat: PaketOzellik, p: Ilkel, i: number,
   ctx: { spell: boolean; melee: boolean; ranged: boolean; critical: boolean; advantage: boolean; weaponType: string; rolls?: number[]; dice?: string }, rng: Rng): { extra: ExtraDamage; marks: BattleEvent[] } | null {
-  if (!attackKindOk(p, ctx) || !kosulOk(state, actor, p, target, ctx.advantage) || !canPay(actor, p) || (p.turdaBir && usedThisTurn(state, actor, feat.key, i))) return null;
+  if (!attackKindOk(p, ctx) || !kosulOk(state, actor, p, target, ctx.advantage, kanca122On(state) && ctx.critical) || !canPay(actor, p) || (p.turdaBir && usedThisTurn(state, actor, feat.key, i))) return null;
   const types = p.hasarTurleri as string[] | undefined;
   if (types && !types.includes(ctx.weaponType)) return null;
   const sides = Number(/d(\d+)/.exec(ctx.dice ?? '')?.[1] ?? 0);

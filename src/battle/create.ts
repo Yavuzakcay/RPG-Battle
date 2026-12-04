@@ -9,6 +9,7 @@ import { KARAR104_VERSION } from './karar104Surum';
 import { bindableItem, boundWeaponId } from '../rules/itemBinding';
 import { SINIF97_VERSION } from './sinif97Surum';
 import { TE99_VERSION, te99On } from './te99Surum';
+import { KANCA122_VERSION } from './kanca122Surum';
 import { KARAR101_VERSION } from './karar101Surum';
 import { KAPSAM103_VERSION } from './kapsam103Surum';
 import { FAZ2_VERSION } from './faz2Surum';
@@ -233,7 +234,8 @@ function combatantFromSheet0(
   // Kuyruk AS1b: savaş sürümü < 71'de oluşan savaşçıda alt soy mekaniği kapalı (türetme `lineageEtki`).
   const c0 = combatantFromSheetBase(defaultRuleVersion() < ALT_SOY_VERSION ? { ...sheet, soyKapali: true } : sheet, opts);
   // Görev P7: eşya kancaları (eşyanın paket ilkelleri savaşçının paketine).
-  const ib = itemBag(activeItemNames(sheet), defaultRuleVersion());
+  // KANCA-122 (A1b): eşya özelliğine bağlı silah (122+ savaşta isabet ilkelleri yalnız onunla; `featWeaponOk`).
+  const ib = itemBag(activeItemNames(sheet), defaultRuleVersion(), (n) => (bindableItem(n) ? boundWeaponId(sheet, n) : undefined));
   const c = ib ? { ...c0, paket: mergeBags(c0.paket, ib.bag), resources: { ...c0.resources, ...ib.resources } } : c0;
   // Görev KARAR104 (A10): silah eşyasının bağlı silahı (yalnız 104+ savaşta kullanılır: `k104Alt`, `k104` işareti).
   const p = itemParts(activeItemNames(sheet), opts.id, (n) => (bindableItem(n) ? boundWeaponId(sheet, n) : undefined));
@@ -631,6 +633,7 @@ export function combatantFromMonster(
   const mods = {} as Scores;
   for (const a of ABILITIES) mods[a as Ability] = abilityModifier(monster.abilities[a]);
   const who = { skills: monster.skills ?? {}, modifiers: mods };
+  const relentless = !!monster.ozel?.relentless && v >= KANCA122_VERSION;
   return {
     id: opts.id,
     monsterId: monster.id,
@@ -716,7 +719,9 @@ export function combatantFromMonster(
     weaponOptions: [],
     concentration: null,
     // Kuyruk 43: Legendary Resistance (N/Day) stat bloğundan.
-    resources: ((n) => (n > 0 ? { legendaryResistance: n } : NO_RESOURCES))(Number(/Legendary Resistance \((\d+)\/Day/.exec(monster.traits ?? '')?.[1] ?? 0)),
+    resources: ((n) => (n > 0 || relentless ? { ...(n > 0 ? { legendaryResistance: n } : {}), ...(relentless ? { relentlessEndurance: 1 } : {}) } : NO_RESOURCES))(Number(/Legendary Resistance \((\d+)\/Day/.exec(monster.traits ?? '')?.[1] ?? 0)),
+    // KANCA-122 (122+): `ozel.relentless` savaşta bir kez 0 → 1 HP (Relentless Endurance yolu, `damage-effects.ts`).
+    ...(relentless ? { traits: ['relentless-endurance'] } : {}),
     sneakAttackDice: 0,
     sneakTurn: null,
     // Tepkiler (Görev R1): Parry, Protective Magic… (data/monster-reactions.json).
@@ -973,6 +978,14 @@ export function startBattle(
     if (swap.length) p = { ...p, weaponOptions: p.weaponOptions.map((o) => { const h = swap.find((x) => x.weaponId === o.weaponId); return h ? { ...o, altDamageType: h.type } : o; }) };
     const blocked = p.weaponOptions.filter((o) => o.shieldBusy);
     return blocked.length ? { ...p, weaponOptions: p.weaponOptions.filter((o) => !o.shieldBusy), shieldBlocked: blocked } : p;
+  });
+  // KANCA-122 (A1c, 122+): eşyanın zorunlu türü (`onHit.forceType`): bağlı silahın (yoksa `weaponId`) seçeneklerinde hasar türü o,
+  // tür seçeneği (`altDamageType`, TE99 `replaceType`) kalkar; 121 ve altı en iyi tür karşılaştırması aynen.
+  if (rules >= KANCA122_VERSION) participants = participants.map((p) => {
+    const force = (p.itemHits ?? []).filter((h) => h.forceType);
+    if (!force.length) return p;
+    const forced = (o: AttackOption) => { const h = force.find((x) => !!o.weaponId && (x.bound !== undefined ? x.bound : x.weaponId) === o.weaponId); if (!h) return o; const { altDamageType: _a, ...rest } = o; return { ...rest, damageType: h.forceType as string }; };
+    return { ...p, weaponOptions: p.weaponOptions.map(forced), ...(p.shieldBlocked ? { shieldBlocked: p.shieldBlocked.map(forced) } : {}) };
   });
   // Görev B94 (sürüm 94+, SRD 5.2.1 s. 46 Natural Recovery: "a spell … from your Circle Spells feature"): seçili arazinin dışındaki
   // daire büyüleri slotsuz yapılmaz. 93 ve altı savaşta eski liste (`freeSpellsPre94` geri eklenir).

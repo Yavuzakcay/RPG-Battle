@@ -6,6 +6,7 @@
 import { BOSS_ESYA113_VERSION } from '../bossEsya113Surum';
 import { YZ114_VERSION } from '../yz114Surum';
 import { YZ119_VERSION } from '../yz119Surum';
+import { KANCA122_VERSION } from '../kanca122Surum';
 import { getProgression, items } from '../../data';
 import { findSubclass } from '../../rules/subclasses';
 import { ILKELLER, kullanimKaynak, paketKaynakId } from '../../content/ilkelSema';
@@ -18,6 +19,11 @@ export interface PaketOzellik {
   key: string;
   ad: string;
   ilkeller: Ilkel[];
+  /**
+   * KANCA-122 (A1b): eşya özelliğinin bağlı olduğu silah (KARAR104 bağı, `rules/itemBinding.ts`): silah kimliği, `null` uygun silah yok;
+   * yoksa (alt sınıf ya da silaha bağlanmayan eşya) süzgeç yok. 122+ savaşta isabet ilkelleri yalnız bu silahla (`featWeaponOk`).
+   */
+  silah?: string | null;
 }
 export interface PaketBag {
   altSinif: string;
@@ -78,7 +84,8 @@ export function paketBag(sheet: Pick<CharacterSheet, 'classId' | 'subclassId' | 
  * Speed → `ekSaldiri`) savaşçının paketine eklenir. Özellik anahtarı `esya:<eşya>`, yaratık ve kaynak kimlikleri eşya
  * kimliğiyle öneklenir (çakışmaz); kaynaklar sınıf tablosunda değil, savaşçıda başlar (her savaş dolu; dinlenme takibi yok).
  */
-export function itemBag(names: string[], /** GECE-KATALOG-KALAN: savaşın kural sürümü (110+ `paket.s110` ilkelleri eklenir). */ ruleVersion = 0): { bag: PaketBag; resources: Record<string, number> } | undefined {
+export function itemBag(names: string[], /** GECE-KATALOG-KALAN: savaşın kural sürümü (110+ `paket.s110` ilkelleri eklenir). */ ruleVersion = 0,
+  /** KANCA-122: eşyanın bağlı silahı (`undefined` bağlanmayan tür, `null` uygun silah yok); özelliğe `silah` olarak yazılır. */ bind: (itemName: string) => string | null | undefined = () => undefined): { bag: PaketBag; resources: Record<string, number> } | undefined {
   const ozellikler: PaketOzellik[] = [];
   const yaratiklar: Record<string, Record<string, unknown>> = {};
   const kaynaklar: Record<string, string> = {};
@@ -108,13 +115,16 @@ export function itemBag(names: string[], /** GECE-KATALOG-KALAN: savaşın kural
       }
       return q;
     });
-    if (ilkeller.length) ozellikler.push({ key: `esya:${it.id}`, ad: it.name, ilkeller });
+    // KANCA-122: bağ yalnız 122+ savaşta yazılır (121 ve altında savaşçı kopyası, kayıt ve replay birebir eski).
+    const silah = ruleVersion >= KANCA122_VERSION ? bind(it.name) : undefined;
+    const bound = silah !== undefined ? { silah } : {};
+    if (ilkeller.length) ozellikler.push({ key: `esya:${it.id}`, ad: it.name, ilkeller, ...bound });
     for (const o of s113?.ozellikler ?? []) {
       const list = o.ilkeller.filter((p) => !!ILKELLER[p.tur]).map((p) => {
         if (p.tur === 'kaynak' && typeof p.id === 'string') { const key = `pk-esya-${it.id}-${p.id}`; kaynaklar[p.id] = key; resources[key] = typeof p.sayi === 'number' ? p.sayi : 1; }
         return { ...p };
       });
-      ozellikler.push({ key: `esya:${it.id}/${o.id}`, ad: o.ad, ilkeller: list });
+      ozellikler.push({ key: `esya:${it.id}/${o.id}`, ad: o.ad, ilkeller: list, ...bound });
     }
   }
   if (!ozellikler.length) return undefined;

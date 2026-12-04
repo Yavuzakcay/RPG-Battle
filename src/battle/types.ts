@@ -512,6 +512,8 @@ export interface ActiveEffect {
   deathWard?: boolean;
   /** Görev B2: kendi turunun sonunda biter (Stinking Cloud: o turun sonuna dek Poisoned). */
   untilOwnTurnEnd?: boolean;
+  /** KANCA-122: taşıyanın bir sonraki turunun başında biter (zarEtkisi `tepkiYok`: "bir sonraki turunun başına kadar"). */
+  untilOwnTurnStart?: boolean;
   /** Kuyruk 41b: Dikkat dağıt: pasif Algı cezası (gizlenme ve alarm). */
   perceptionPenalty?: number;
   /** Görev B1: jetondaki simge (seçenekli biçimde; verilmezse büyünün simgesi). */
@@ -959,7 +961,7 @@ export interface Combatant {
   fateBy?: string;
   fateFoe?: string;
   /** Kuyruk 19 (SRD denetimi): eşya isabet ekleri, yüklü büyülerin DC/saldırısı (kaynak → değer), yalnızca eşyadan bilinen büyüler. */
-  itemHits?: Array<{ label: string; dice: string; type: string; vs?: string[]; ranged?: boolean; melee?: boolean; critOnly?: boolean; /** Görev TE99 */ ammo?: boolean; weaponId?: string; replaceType?: boolean; /** Görev KARAR104 (A10) */ bound?: string | null;
+  itemHits?: Array<{ label: string; dice: string; type: string; vs?: string[]; ranged?: boolean; melee?: boolean; critOnly?: boolean; /** Görev TE99 */ ammo?: boolean; weaponId?: string; replaceType?: boolean; /** Görev KARAR104 (A10) */ bound?: string | null; /** KANCA-122 */ forceType?: string;
     /** Görev BOSS-ESYA-KANCA (113): turda bir (`traitTurns` anahtarı) ve seçilebilir türler (Hükümdar Vuruşu: kaynaşmış taşların türleri). */ turdaBir?: string; secim?: string[] }>;
   itemCasts?: Record<string, { dc?: number; attack?: number }>;
   itemOnlySpells?: string[];

@@ -14,7 +14,9 @@ export type ItemHit = { label: string; dice: string; type: string; vs?: string[]
   /** Görev KARAR104 (A10, 104+ `k104` işareti): eşyanın bağlı silahı (null: uygun silah yok, ek işlemez); yoksa eski davranış. */
   bound?: string | null;
   /** Görev BOSS-ESYA-KANCA (113): turda bir (`traitTurns` anahtarı) ve seçilebilir hasar türleri (Hükümdar Vuruşu). */
-  turdaBir?: string; secim?: string[] };
+  turdaBir?: string; secim?: string[];
+  /** KANCA-122 (122+): bağlı silahın (yoksa `weaponId`) bütün hasarı bu türde (`create.ts` savaş başında seçeneğe yazar). */
+  forceType?: string };
 
 /** Bu saldırıya uygulanacak eşya isabet ekleri. */
 export function itemHitsFor(actor: Combatant, option: AttackOption, target: Combatant, natural20 = false): ItemHit[] {
@@ -75,7 +77,7 @@ export function itemParts(owned: string[], ownerId: string, bind: BindFn = () =>
     }
     if (it.onHit) hits.push({ label: it.onHit.label ?? it.name, dice: it.onHit.dice, type: it.onHit.type, ...(it.onHit.vs ? { vs: it.onHit.vs } : {}), ...(it.onHit.ranged ? { ranged: true } : {}), ...(it.onHit.melee ? { melee: true } : {}), ...(it.onHit.critOnly ? { critOnly: true } : {}),
       ...(it.onHit.ammo ? { ammo: true } : {}), ...(it.onHit.weaponId ? { weaponId: it.onHit.weaponId } : {}), ...(it.onHit.replaceType ? { replaceType: true } : {}),
-      ...(bound !== undefined ? { bound } : {}) });
+      ...(it.onHit.forceType ? { forceType: it.onHit.forceType } : {}), ...(bound !== undefined ? { bound } : {}) });
     if (it.bonus?.weapon && !it.bonus.ammoOnly) {
       if (bound === undefined) looseBonus = Math.max(looseBonus, it.bonus.weapon);
       else if (bound) boundBonus[bound] = Math.max(boundBonus[bound] ?? 0, it.bonus.weapon);
