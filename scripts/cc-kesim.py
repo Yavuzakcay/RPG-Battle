@@ -38,6 +38,7 @@ def ledger():
 
 def write_token(L, name, img, kaynak, dosya, hucre, rep):
     """Öncelik kuralı: kayıtlı kaynağın önceliği bu adımınkinden yüksekse yazmaz (çakışma raporlanır)."""
+    if name in tk.KORUNAN: rep['ezilmedi'].append(name); return False   # JETON-3-ALT-SINIF: scripts/jeton-3-alt-sinif.py yazar
     j = L['jetonlar'].setdefault(name, {'gecmis': []})
     cur = j.get('kazanan')
     if cur and ONCELIK[cur['kaynak']] > ONCELIK[kaynak]:

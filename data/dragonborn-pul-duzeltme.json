@@ -633,26 +633,6 @@
    "secenek": "b",
    "neden": "kör topal (b): yeşil ten, kabuk gövde; baş ve el"
   },
-  "dragonborn-kadin-fighter-ID8": {
-   "ornek": [
-    [150, 100, 165, 115]
-   ],
-   "alan": [
-    [112, 78, 182, 138],
-    [
-     [25, 140],
-     [55, 140],
-     [60, 175],
-     [90, 200],
-     [95, 215],
-     [45, 218],
-     [25, 180]
-    ],
-    [148, 148, 172, 175]
-   ],
-   "secenek": "b",
-   "neden": "kör topal (b): samuray zırhı, başta miğfer; yüz, kuyruk, el"
-  },
   "dragonborn-kadin-rogue-GR": {
    "ornek": [
     [35, 165, 46, 195]

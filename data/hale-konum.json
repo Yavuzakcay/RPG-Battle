@@ -509,9 +509,9 @@
    "olcek": 1.25
   },
   "erkek-fighter-ID8": {
-   "x": 141,
-   "y": 18,
-   "olcek": 0.98
+   "x": 113,
+   "y": 8,
+   "olcek": 1.25
   },
   "erkek-fighter-ID9": {
    "x": 122,
@@ -553,6 +553,11 @@
    "y": 11,
    "olcek": 0.94
   },
+  "erkek-ranger-ID10": {
+   "x": 117,
+   "y": 8,
+   "olcek": 1.25
+  },
   "erkek-ranger-ID3": {
    "x": 108,
    "y": 32,
@@ -562,6 +567,11 @@
    "x": 124,
    "y": 31,
    "olcek": 1.03
+  },
+  "erkek-ranger-ID9": {
+   "x": 135,
+   "y": 8,
+   "olcek": 1.25
   },
   "erkek-rogue-ID1": {
    "x": 146,
@@ -758,6 +768,11 @@
    "y": 30,
    "olcek": 1.25
   },
+  "kadin-fighter-ID8": {
+   "x": 114,
+   "y": 8,
+   "olcek": 1.25
+  },
   "kadin-monk-ID10": {
    "x": 134,
    "y": 17,
@@ -803,6 +818,11 @@
    "y": 11,
    "olcek": 0.95
   },
+  "kadin-ranger-ID10": {
+   "x": 138,
+   "y": 8,
+   "olcek": 1.25
+  },
   "kadin-ranger-ID3": {
    "x": 109,
    "y": 28,
@@ -811,6 +831,11 @@
   "kadin-ranger-ID4": {
    "x": 140,
    "y": 22,
+   "olcek": 1.25
+  },
+  "kadin-ranger-ID9": {
+   "x": 140,
+   "y": 8,
    "olcek": 1.25
   },
   "kadin-rogue-ID1": {

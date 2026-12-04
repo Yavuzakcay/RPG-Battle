@@ -316,8 +316,8 @@
    172
   ],
   "erkek-fighter-ID8": [
-   81,
-   178
+   80,
+   174
   ],
   "erkek-fighter-ID9": [
    92,
@@ -391,6 +391,10 @@
    111,
    174
   ],
+  "erkek-ranger-ID10": [
+   94,
+   170
+  ],
   "erkek-ranger-ID2": [
    88,
    166
@@ -408,8 +412,8 @@
    172
   ],
   "erkek-ranger-ID9": [
-   107,
-   162
+   85,
+   167
   ],
   "erkek-rogue-ID1": [
    113,
@@ -663,6 +667,10 @@
    104,
    172
   ],
+  "kadin-fighter-ID8": [
+   79,
+   166
+  ],
   "kadin-fighter-ID9": [
    92,
    157
@@ -719,6 +727,10 @@
    79,
    165
   ],
+  "kadin-ranger-ID10": [
+   97,
+   157
+  ],
   "kadin-ranger-ID2": [
    74,
    161
@@ -740,8 +752,8 @@
    172
   ],
   "kadin-ranger-ID9": [
-   100,
-   162
+   83,
+   155
   ],
   "kadin-rogue-ID1": [
    109,

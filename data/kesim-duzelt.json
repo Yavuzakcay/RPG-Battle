@@ -1,5 +1,5 @@
 {
- "_not": "KESIM-DUZELT (2026-11-22): scripts/kesim-yenile.py uygula bu işleri yapar (gruplar: a kesim yarığı, b yanlış oran, c kesik şapka, d düz kesik kanat/kalkan, e eski Tiefling Druid kesimi). yerlesim: eski = eski jetona kayıt + yalnız geri gelen pikseller; sayfa = sayfa ölçeği (olcekHedef irk: sayfanın ortanca figürü ırk/cinsiyet ortancası); kardes = kardeş ortanca boyu; sigdir = eski boy, tuvale sığmazsa küçülür. Kaynak JETON-DENETIM.md (1a, 1b, 2a) ve kullanıcı listesi.",
+ "_not": "KESIM-DUZELT (2026-11-22): scripts/kesim-yenile.py uygula bu işleri yapar (gruplar: a kesim yarığı, b yanlış oran, c kesik şapka, d düz kesik kanat/kalkan, e eski Tiefling Druid kesimi). yerlesim: eski = eski jetona kayıt + yalnız geri gelen pikseller; sayfa = sayfa ölçeği (olcekHedef irk: sayfanın ortanca figürü ırk/cinsiyet ortancası); kardes = kardeş ortanca boyu; sigdir = eski boy, tuvale sığmazsa küçülür. Kaynak JETON-DENETIM.md (1a, 1b, 2a) ve kullanıcı listesi. JETON-3-ALT-SINIF (2026-12-04): Çiftçi (ranger ID9) ve Ronin (fighter ID8) işleri kaldırıldı; o jetonlar yeni çizim (scripts/jeton-3-alt-sinif.py).",
  "isler": [
   {
    "jeton": "celestial-erkek-barbarian-GR",
@@ -104,16 +104,6 @@
    "hucre": 3,
    "yerlesim": "eski",
    "not": "kesim yarığı yatay 26 px (satır/sütun 164); defter: taban hale-gemini-sayfa-29.png h3"
-  },
-  {
-   "jeton": "dragonborn-erkek-fighter-ID8",
-   "grup": "a",
-   "kesici": "sayfa",
-   "sayfa": "fighter-male-dragonborn.jpg",
-   "duzen": "fighter",
-   "hucre": 8,
-   "yerlesim": "eski",
-   "not": "kesim yarığı yatay 14 px (satır/sütun 209); Dragonborn sınıf sayfası (e6b1fc3a)"
   },
   {
    "jeton": "dragonborn-erkek-monk-ID9",
@@ -1930,17 +1920,6 @@
    "not": "KESIM-TEPE 2026-11-23: üst kontur/tepe geri (48 px; iou 0.9882)"
   },
   {
-   "jeton": "dragonborn-erkek-ranger-ID9",
-   "grup": "tepe",
-   "kesici": "sayfa",
-   "sayfa": "ranger-male-dragonborn.jpg",
-   "hucre": 9,
-   "duzen": "ranger",
-   "yerlesim": "eski",
-   "cizgiSuz": true,
-   "not": "KESIM-TEPE 2026-11-23: üst kontur/tepe geri (132 px; iou 0.9817)"
-  },
-  {
    "jeton": "dragonborn-erkek-rogue-ID10",
    "grup": "tepe",
    "kesici": "sayfa",
@@ -2445,17 +2424,6 @@
    "yerlesim": "eski",
    "cizgiSuz": true,
    "not": "KESIM-TEPE 2026-11-23: üst kontur/tepe geri (81 px; iou 0.9876)"
-  },
-  {
-   "jeton": "dragonborn-kadin-ranger-ID9",
-   "grup": "tepe",
-   "kesici": "sayfa",
-   "sayfa": "ranger-female-dragonborn.jpg",
-   "hucre": 9,
-   "duzen": "ranger",
-   "yerlesim": "eski",
-   "cizgiSuz": true,
-   "not": "KESIM-TEPE 2026-11-23: üst kontur/tepe geri (60 px; iou 0.9914)"
   },
   {
    "jeton": "dragonborn-kadin-rogue-ID10",
@@ -3673,17 +3641,6 @@
    "not": "KESIM-TEPE 2026-11-23: üst kontur/tepe geri (34 px; iou 0.9873)"
   },
   {
-   "jeton": "gnome-erkek-fighter-ID8",
-   "grup": "tepe",
-   "kesici": "sayfa",
-   "sayfa": "fighter-male-gnome.jpg",
-   "hucre": 8,
-   "duzen": "fighter",
-   "yerlesim": "eski",
-   "cizgiSuz": true,
-   "not": "KESIM-TEPE 2026-11-23: üst kontur/tepe geri (9 px; iou 0.9884)"
-  },
-  {
    "jeton": "gnome-erkek-paladin-ID1",
    "grup": "tepe",
    "kesici": "sayfa",
@@ -4543,17 +4500,6 @@
    "not": "KESIM-TEPE 2026-11-23: üst kontur/tepe geri (198 px; iou 0.9832)"
   },
   {
-   "jeton": "human-erkek-fighter-ID8",
-   "grup": "tepe",
-   "kesici": "sayfa",
-   "sayfa": "fighter-male-human.jpg",
-   "hucre": 8,
-   "duzen": "fighter",
-   "yerlesim": "eski",
-   "cizgiSuz": true,
-   "not": "KESIM-TEPE 2026-11-23: üst kontur/tepe geri (18 px; iou 0.9777)"
-  },
-  {
    "jeton": "human-erkek-fighter-ID9",
    "grup": "tepe",
    "kesici": "sayfa",
@@ -4860,17 +4806,6 @@
    "yerlesim": "eski",
    "cizgiSuz": true,
    "not": "KESIM-TEPE 2026-11-23: üst kontur/tepe geri (24 px; iou 0.9812)"
-  },
-  {
-   "jeton": "human-kadin-fighter-ID8",
-   "grup": "tepe",
-   "kesici": "sayfa",
-   "sayfa": "fighter-female-human.jpg",
-   "hucre": 8,
-   "duzen": "fighter",
-   "yerlesim": "eski",
-   "cizgiSuz": true,
-   "not": "KESIM-TEPE 2026-11-23: üst kontur/tepe geri (7 px; iou 0.972)"
   },
   {
    "jeton": "human-kadin-fighter-ID9",
@@ -5586,17 +5521,6 @@
    "yerlesim": "eski",
    "cizgiSuz": true,
    "not": "KESIM-TEPE 2026-11-23: üst kontur/tepe geri (13 px; iou 0.9871)"
-  },
-  {
-   "jeton": "tiefling-erkek-ranger-ID9",
-   "grup": "tepe",
-   "kesici": "sayfa",
-   "sayfa": "ranger-male-tiefling.jpg",
-   "hucre": 9,
-   "duzen": "ranger",
-   "yerlesim": "eski",
-   "cizgiSuz": true,
-   "not": "KESIM-TEPE 2026-11-23: üst kontur/tepe geri (31 px; iou 0.981)"
   },
   {
    "jeton": "tiefling-erkek-rogue-ID1",

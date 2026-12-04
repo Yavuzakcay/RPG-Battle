@@ -25,10 +25,10 @@ CLASSES = {
  'bard': (3, 3, 'ID', ['Bilgi', 'Ağıt', 'Akrobat', 'Arzu', 'Harp', 'Hatip', 'Islık', 'Varoluş', 'Şair'], {}),
  'cleric': (3, 3, 'ID', ['Yaşam', 'Aydın', 'Barış', 'Demirci', 'Fırtına', 'Mezar', 'Savaş', 'Yakamoz', 'Birlik Manastırı'], {}),
  'druid': (4, 2, 'ID', ['Toprak', 'Anka', 'Çağrı', 'Çürüyüş', 'Element', 'Feza', 'Uyku', 'Karadul'], {'erkek': [8]}),
- 'fighter': (4, 3, 'ID', ['Şahin Gözlü', 'Hat Bekçisi', 'Hissi Kablel', 'Pehlivan', 'Pehlivan (dev hali)', 'Ninja', 'Çift Dikiş', 'Ronin', 'Hokkabaz', 'Sancaktar', 'İmparator'], {'kadin': [11]}),
+ 'fighter': (4, 3, 'ID', ['Şahin Gözlü', 'Hat Bekçisi', 'Hissi Kablel', 'Pehlivan', 'Pehlivan (dev hali)', 'Ninja', 'Çift Dikiş', 'Ronin (eski; ID8 artık Yeniçeri, KORUNAN)', 'Hokkabaz', 'Sancaktar', 'İmparator'], {'kadin': [11]}),
  'monk': (4, 3, 'ID', ['Açık El', 'Yıldız Ruhu', 'Diyojen', 'Azizlik', 'Ejderha', 'Element', 'Işık', 'Karanlık', 'Keskinlik', 'Ölümsüzlük', 'Yaşlı Bilge'], {}),
  'paladin': (4, 3, 'ID', ['Bağlılık', 'Antik', 'Asi', 'Biat', 'Fetih', 'İntikam', 'Kefaret', 'Muhafız', 'Zafer', 'Hızır'], {}),
- 'ranger': (3, 3, 'ID', ['Avcı', 'Avare', 'Çoban', 'Ejder Muhafızı', 'İbliskıran', 'İzci', 'Kovancı', 'Seyyah', 'Çiftçi'], {}),
+ 'ranger': (3, 3, 'ID', ['Avcı', 'Avare', 'Çoban', 'Ejder Muhafızı', 'İbliskıran', 'İzci', 'Kovancı', 'Seyyah', 'Çiftçi (eski; ID9 artık Cuggul Korucusu, KORUNAN)'], {}),
  'rogue': (4, 3, 'ID', ['Hırsız', 'Dedektif', 'İllüzyonist', 'Kamufle', 'Öncü', 'Psişik Kirpi', 'Silahşör', 'Sessiz Ecel', 'Taktisyen', 'İnfazcı'], {}),
 }
 TALL = {'warlock': 8}  # kendi boyuna göre ölçeklenen uzun hücre
@@ -314,6 +314,7 @@ def process(job):
         tok, nh, shifted = render(rgba, bb, sc, rgba.shape[1] / 2)
         code = f'{pre}{n}'
         name = f'{race}-{gen}-{cls}-{code}.webp'
+        if name[:-5] in KORUNAN: res['uyari'].append(f'hücre {n} korunuyor (JETON-3-ALT-SINIF), yazılmadı'); continue
         tok.save(f'{OUT}/{name}', 'WEBP', quality=92, alpha_quality=100, method=4)
         tok.resize((96, 96), Image.LANCZOS).save(f'{OUT}/kucuk/{name}', 'WEBP', quality=82, method=4)
         res['kesilen'].append(n)
@@ -342,6 +343,10 @@ def check_images(cls, results):
 # ---------------------------------------------------------------------------------------------------------------------
 # İŞ 1: bağlı bileşen tabanlı kesim (`--yeni`); eski ızgara yöntemi (`process`) yedekte. Parametreler data/kesim-parametre.json.
 KP = json.load(open('data/kesim-parametre.json', encoding='utf-8'))   # Windows varsayılanı cp1254; dosya UTF-8
+# JETON-3-ALT-SINIF (2026-12-04): Çiftçi (ranger ID9) ve Ronin (fighter ID8) hücrelerinin yerini Cuggul Korucusu ve Yeniçeri aldı, Dalgıç
+# ranger ID10; bu 60 jeton yalnız scripts/jeton-3-alt-sinif.py ile yazılır. Eski sınıf sayfalarından kesen yollar (process, cc-kesim
+# write_token, kesim-duzelt iş listesi) bunları ezmez.
+KORUNAN = set(json.load(open('data/jeton-3-alt-sinif-rapor.json', encoding='utf-8'))['jetonlar']) if os.path.exists('data/jeton-3-alt-sinif-rapor.json') else set()
 
 def detect_grid(img, cols, rows):
     """Sayfadaki gerçek ızgara çizgileri (koyu sütun/satırlar) → (x sınırları, y sınırları); bulunamazsa None (orantılı bölme)."""

@@ -89,7 +89,7 @@
    "5": "Pehlivan (dev/büyüme hali)",
    "6": "Ninja",
    "7": "Çift Dikiş",
-   "8": "Ronin",
+   "8": "Yeniçeri (eski Ronin; JETON-3-ALT-SINIF, sayfa yeniceri-*.jpg)",
    "9": "Hokkabaz",
    "10": "Sancaktar",
    "11": "İmparator",
@@ -129,7 +129,8 @@
    "6": "İzci",
    "7": "Kovancı",
    "8": "Seyyah",
-   "9": "Çiftçi"
+   "9": "Cuggul Korucusu (eski Çiftçi; JETON-3-ALT-SINIF, sayfa cuggul-korucusu-*.jpg)",
+   "10": "Dalgıç (JETON-3-ALT-SINIF, sayfa dalgic-*.jpg)"
   },
   "rogue": {
    "1": "Hırsız",

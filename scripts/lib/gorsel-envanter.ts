@@ -327,7 +327,8 @@ export function subclassRows(): { rows: GRow[]; loaded: number; total: number } 
         ...(missing.length ? { eksik: `${missing.length} jeton yok`, oneri: missing.slice(0, 3).join(' ') } : shared.length ? { eksik: `hücre paylaşılıyor (${shared.join(', ')})`, oneri: `characters/<ırk>-<cinsiyet>-${T.sinif}-<yeni hücre>.webp` } : {}) });
     }
   }
-  // Görev KANCA-122 B3: jeton tablosunda hücresi olmayan yüklü alt sınıf (Dalgıç) oyunda sınıfın taban jetonunu kullanır.
+  // Görev KANCA-122 B3: jeton tablosunda hücresi olmayan yüklü alt sınıf oyunda sınıfın taban jetonunu kullanır (Dalgıç JETON-3-ALT-SINIF'ten beri
+  // kendi hücresinde, ranger ID10; satır başka hücresiz alt sınıflar için kalır).
   const seen = new Set(rows.map((r) => r.id));
   for (const [sid, L] of loaded) {
     if (seen.has(sid) || KALDIRILAN.has(sid)) continue;
