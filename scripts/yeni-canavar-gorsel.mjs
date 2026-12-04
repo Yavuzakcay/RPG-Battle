@@ -17,8 +17,8 @@
 // dekontamine; yeşil zeminli mor sürümde kenar bandında yeşil taşma kırpılır); maske bir dosyada tutmazsa o dosya kendi zemininden
 // kesilir ve raporlanır. kara-malek-yanki.jpg yok sayılır (kopya).
 // Füzyon: 2×2 sayfalar (fuzyon-6/7/9) bağlı bileşenle (`figurler`, ızgara 2×2); kolajlarda zemin panel panel değiştiği için her figür
-// kendi panelinin içindeki kutudan (`kutu`, kaynak px) kesilir. Ayı Köpek'in kürküne altın sarısı ton (yalnız açık, doygunluğu düşük
-// kürk pikselleri; kaynak dosyaya dokunulmaz).
+// kendi panelinin içindeki kutudan (`kutu`, kaynak px) kesilir. Ayı Köpek beyaz kalır (kullanıcı kararı 2026-12-04; A1'deki altın
+// ton geri alındı).
 // Yön: kaynak sağa bakmalı (sprite kuralı, src/ui/tokenFacing.ts); sola bakan figür (`ayna`) yatay aynalanır.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -130,7 +130,7 @@ const FUZYON = [
   // Fenerin ışığı (pembe-beyaz hale) atılır; fener topu ve sapı kalır.
   { id: 'lanternfin', dosya: 'fuzyon-kolaj-3', kutu: [20, 10, 1005, 840], isik: [{ renk: [255, 250, 215], alan: [0.8, 0.15, 1, 0.45], sil: 0.9 }] },
   { id: 'kiwi-camel', dosya: 'fuzyon-kolaj-3', kutu: [1010, 10, 1815, 790] },
-  { id: 'bearhound', dosya: 'fuzyon-kolaj-3', kutu: [20, 800, 1005, 1565], ton: 'altin' },
+  { id: 'bearhound', dosya: 'fuzyon-kolaj-3', kutu: [20, 800, 1005, 1565] },
   { id: 'trunk-penguin', dosya: 'fuzyon-kolaj-3', kutu: [1015, 780, 1815, 1565] },
   { id: 'hornback-ape', dosya: 'fuzyon-kolaj-3', kutu: [1835, 10, 2570, 720] },
   { id: 'dusk-panther', dosya: 'fuzyon-kolaj-3', kutu: [1835, 740, 2570, 1565] },
@@ -194,37 +194,6 @@ function isikDekontamine(px, raw, w, h, B, { renk: F, alan, tol = 36, sil = 0.1 
   return n;
 }
 
-/** RGB → HSL (0–360, 0–1, 0–1). */
-function hsl(r, g, b) {
-  r /= 255; g /= 255; b /= 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2; let hh = 0, s = 0;
-  if (mx !== mn) { const d = mx - mn; s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn); hh = mx === r ? ((g - b) / d + (g < b ? 6 : 0)) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; hh *= 60; }
-  return [hh, s, l];
-}
-function rgb(hh, s, l) {
-  const q = l < 0.5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q, k = hh / 360;
-  const f = (t) => { t = (t + 1) % 1; return t < 1 / 6 ? p + (q - p) * 6 * t : t < 1 / 2 ? q : t < 2 / 3 ? p + (q - p) * (2 / 3 - t) * 6 : p; };
-  return [f(k + 1 / 3) * 255, f(k) * 255, f(k - 1 / 3) * 255];
-}
-/**
- * Ayı Köpek: beyaz kürke altın sarısı ton (golden retriever, ton 36°): açık, doygunluğu düşük pikseller ve beyaz kürkün mavimsi
- * gölgeleri; açıklık ×0,76, doygunluk 0,65. Göz, burun, pençe (koyu) ve pembe dil/ağız tonlanmaz; kaynak dosya değişmez.
- */
-function altinTon(px, w, h) {
-  let n = 0;
-  for (let j = 0; j < w * h; j++) {
-    const i = j * 4; if (px[i + 3] < 8) continue;
-    const [hh, , l] = hsl(px[i], px[i + 1], px[i + 2]);
-    const kroma = (Math.max(px[i], px[i + 1], px[i + 2]) - Math.min(px[i], px[i + 1], px[i + 2])) / 255; // HSL doygunluğu beyaza yakın pikselde şişer
-    if (l < 0.25 || kroma > 0.35) continue;
-    if (kroma > 0.08 && !(hh >= 15 && hh <= 75) && !(hh >= 190 && hh <= 290)) continue; // pembe dil, kırmızımsı tonlar
-    const k = Math.min(1, (l - 0.25) / 0.2); // koyu gölgeye doğru yumuşak geçiş
-    const [r2, g2, b2] = rgb(36, 0.65, l * 0.76);
-    for (let c = 0; c < 3; c++) px[i + c] = Math.round(px[i + c] * (1 - k) + [r2, g2, b2][c] * k);
-    n++;
-  }
-  return n;
-}
-
 /** Bir kayıt: zemin ayır → çokgen silme / ışık dekontaminasyonu / üst kesme → bileşen kuralı → kırp → 512 → (ayna) WebP. `girdi`: dosya yolu ya da { buf } (kolaj kutusu). */
 async function kes(girdi, kayit, { onceki } = {}) {
   const z = onceki ?? await zeminAyir(girdi, { work: 4096, icKip: kayit.icKip ?? 'varsayilan', ...(kayit.holeMin ? { holeMin: kayit.holeMin } : {}) });
@@ -242,7 +211,6 @@ async function kes(girdi, kayit, { onceki } = {}) {
   const { comps } = bilesenler(px, w, h);
   const keep = tutulan(comps, w, h, dist, T1, kayit);
   const buf = figurTampon(px, w, h, { parcalar: keep });
-  const ton = kayit.ton === 'altin' ? altinTon(buf, w, h) : 0;
   const k = kutu(buf, w, h, 4);
   const cw = k.x1 - k.x0 + 1, ch = k.y1 - k.y0 + 1, s = Math.min(1, OUT_PX / Math.max(cw, ch));
   const ow = Math.round(cw * s), oh = Math.round(ch * s);
@@ -251,7 +219,7 @@ async function kes(girdi, kayit, { onceki } = {}) {
   const webp = await img.webp({ quality: 90, alphaQuality: 100 }).toBuffer();
   return {
     webp, boyut: [ow, oh], hamBoyut: [z.meta.width, z.meta.height], zemin: hex(z.zemin), esik: [Math.round(z.T0), Math.round(z.T1)], icBosluk: z.holes,
-    atilanParca: comps.length - keep.length, kenarSizinti: Number((z.edge ? z.leak / z.edge : 0).toFixed(3)), ...(efektSilinen ? { efektSilinen } : {}), ...(ton ? { ton } : {}),
+    atilanParca: comps.length - keep.length, kenarSizinti: Number((z.edge ? z.leak / z.edge : 0).toFixed(3)), ...(efektSilinen ? { efektSilinen } : {}),
   };
 }
 
@@ -388,14 +356,14 @@ if (!GRUP || GRUP === 'fuzyon') {
     const { webp, ...olc } = r;
     veri.fuzyon[f.id] = { dosya: `boss/${f.id}.webp`, kaynak: path.basename(src), ...(f.kutu ? { kutu: f.kutu } : { hucre: f.hucre }), ...(f.ayna ? { ayna: true } : {}), ...olc };
     kontrol.fuzyon.push([f.id, webp]);
-    console.log(f.id.padEnd(18), r.boyut.join('x').padEnd(9), 'zemin', r.zemin, 'atılan', r.atilanParca, r.efektSilinen ? `efekt ${r.efektSilinen}` : '', r.ton ? `ton ${r.ton}` : '');
+    console.log(f.id.padEnd(18), r.boyut.join('x').padEnd(9), 'zemin', r.zemin, 'atılan', r.atilanParca, r.efektSilinen ? `efekt ${r.efektSilinen}` : '');
   }
 }
 
 if (!DRY) {
   const sirali = (o, list) => Object.fromEntries([...list.filter((id) => o[id]), ...Object.keys(o).filter((id) => !list.includes(id))].map((id) => [id, o[id]]));
   fs.writeFileSync(JSON_YOL, `${JSON.stringify({
-    _not: 'Görev KESIM-VE-EKLEME: yeni yaratıkların, Kara Malek\'in ve füzyon hayvanlarının görselleri; node scripts/yeni-canavar-gorsel.mjs üretir (kaynak depo dışı assets-ham/boss/, assets-ham/fuzyon/), elle düzenlenmez. `dosya` public/ altındaki yol (Dungeondex vitrini ve savaş jetonu; jeton ölçeği boyut sınıfından). `yaratik`: kayıt kimliği → ilk görünüm (savaşta kullanılan); `jeton` farklı harita jetonu (Gonca-i Bükrek: yalnız kumdan fırlamış baş), `gorunum` iki görünümlü kayıtta görünüm adı. `ikinci`: ikinci görünümler (yalnız Dungeondex; `kayit` bağlı kayıt; görünüm değişimi 2. görevde). `npc`: Kaşgarlı Mamut (stat yok, bağlanmaz). `giris`: boss giriş kartı görseli (kesilmez). `karaMalek`: yedi renk, aynı siluet (`maske: ortak` = kara-malek.jpg\'nin maskesi, `uyum` maskenin dosyaya uyumu %); bağlanmaz (3. görev). `fuzyon`: 26 füzyon hayvanı (`hucre` 2×2 sayfadaki yer, `kutu` kolajdaki panel kutusu kaynak px; `ton: altin` Ayı Köpek kürkü). `ayna`: kaynak sola bakıyordu, yatay aynalandı. Kontrol: harita/belgeler/yeni-canavar-kontrol/.',
+    _not: 'Görev KESIM-VE-EKLEME: yeni yaratıkların, Kara Malek\'in ve füzyon hayvanlarının görselleri; node scripts/yeni-canavar-gorsel.mjs üretir (kaynak depo dışı assets-ham/boss/, assets-ham/fuzyon/), elle düzenlenmez. `dosya` public/ altındaki yol (Dungeondex vitrini ve savaş jetonu; jeton ölçeği boyut sınıfından). `yaratik`: kayıt kimliği → ilk görünüm (savaşta kullanılan); `jeton` farklı harita jetonu (Gonca-i Bükrek: yalnız kumdan fırlamış baş), `gorunum` iki görünümlü kayıtta görünüm adı. `ikinci`: ikinci görünümler (yalnız Dungeondex; `kayit` bağlı kayıt; görünüm değişimi 2. görevde). `npc`: Kaşgarlı Mamut (stat yok, bağlanmaz). `giris`: boss giriş kartı görseli (kesilmez). `karaMalek`: yedi renk, aynı siluet (`maske: ortak` = kara-malek.jpg\'nin maskesi, `uyum` maskenin dosyaya uyumu %); bağlanmaz (3. görev). `fuzyon`: 26 füzyon hayvanı (`hucre` 2×2 sayfadaki yer, `kutu` kolajdaki panel kutusu kaynak px; Ayı Köpek beyaz). `ayna`: kaynak sola bakıyordu, yatay aynalandı. Kontrol: harita/belgeler/yeni-canavar-kontrol/.',
     yaratik: sirali(veri.yaratik, YARATIK.filter((y) => !y.ikinci && !y.npc && y.rol !== 'jeton').map((y) => y.id)),
     ikinci: sirali(veri.ikinci, YARATIK.filter((y) => y.ikinci && !y.npc).map((y) => y.id)),
     npc: sirali(veri.npc, YARATIK.filter((y) => y.npc).map((y) => y.id)),

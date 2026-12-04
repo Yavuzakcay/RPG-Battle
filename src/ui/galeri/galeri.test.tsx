@@ -27,9 +27,10 @@ describe('görsel galerisi', () => {
     expect(tabRecords('metamagic')).toHaveLength(10);
     expect(tabRecords('buyu')).toHaveLength(339);
     expect(new Set(tabRecords('esya').map(([id]) => id))).toEqual(esyaKimlikleri()); // sayı veriden (KATALOG-1 ile 449 → 771)
-    expect(tabRecords('canavar')).toHaveLength(390); // KATALOG-F2(-DUZELT): 330 SRD + 22 Dungeondex kadim kaydı (MONSTER-BOSS-DENGE: + 5 Kadim evre = 27); KATALOG-DEX-DENGE-HAZIRLIK: + 30 Mühür Ruhu; BOSS-ADLARI-DEX: + 3 kâğıt boss (Hex, Tarvok, Mora)
+    expect(tabRecords('canavar')).toHaveLength(451); // KATALOG-F2(-DUZELT): 330 SRD + 22 Dungeondex kadim kaydı (MONSTER-BOSS-DENGE: + 5 Kadim evre = 27); KATALOG-DEX-DENGE-HAZIRLIK: + 30 Mühür Ruhu; BOSS-ADLARI-DEX: + 3 kâğıt boss (Hex, Tarvok, Mora); KESIM-VE-EKLEME: + 35 yeni yaratık, + 26 füzyon (veri farkı; A2/B'de güncellenmemişti)
     // IBLIS-CUGGUL-KES: bağlanmamış kesimler 7 iblis + 7 sunak + 32 Cuggul + 7 kadim taş ejderhası (EJDERHA-ICE-AKTAR; MONSTER-BOSS-DENGE: 5 Kadim evre bağlandı, SIGMA-GAMMA-YENI-BICIM: + sigmadrake-b, gammadrake-b)
-    expect(tabRecords('bagsiz')).toHaveLength(50);
+    // KESIM-VE-EKLEME: + 7 Kara Malek rengi + 2 Kaşgarlı Mamut görünümü (bağlanmadı; veri farkı, A1'de güncellenmemişti)
+    expect(tabRecords('bagsiz')).toHaveLength(59);
     expect(tabRecords('altsinif')).toHaveLength(120);
     expect(tabRecords('nesne').length).toBeGreaterThan(30);
   });

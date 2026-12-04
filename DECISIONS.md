@@ -2,6 +2,43 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## KESIM-VE-EKLEME: yeni görseller kesildi, 35 yaratık, 26 füzyon, 5 silah ve boss giriş kartı (2026-12-04; kural sürümü 121 ve kayıt sürümü 31 değişmedi)
+
+- **Kapsam** (A1 `9f9b8590`, A2 `b184b8b1`, B `48b639ef`, C `268a46ae`, D `5fe9b7cd`, F):
+  - **75 görsel** `public/boss/` (`node scripts/yeni-canavar-gorsel.mjs`, eşleme `data/yeni-canavar-gorsel.json`): 42 yaratık görseli
+    (35 kayıt + Gonca-i Bükrek başı harita jetonu + 4 ikinci görünüm + Kaşgarlı Mamut'un 2 görünümü), Kara Malek'in 7 rengi,
+    26 füzyon; ayrıca Gonca-i Bükrek giriş görseli `public/boss-giris/` (kesilmez). Atlanan kaynak yok.
+  - **35 yeni yaratık** taban kaydı (`data/canavarlar-yeni.json`, kaynak `yeni-1`, imza özellikleri 2. görevde; Game Master
+    seçicisi ve Dungeondex). Kaşgarlı Mamut NPC: stat yok, kayıt yok.
+  - **26 füzyon hayvan** (`data/canavarlar-fuzyon.json`, kaynak `fuzyon`, tür Beast).
+  - **5 silah = 6 katalog kaydı** (OZGUN#2–7). Twins of Night and Day **iki kayıt** (Twin of Day Scimitar, Twin of Night
+    Shortsword): motor bir eşyayı tek silaha bağlıyor (KARAR104 A10, `data/esya-silah-bagi.json`); iki kaydın uyumu ayrı,
+    "Tek Uyum" ve İkiz Bağı veride `planli`, ikon ortak (`ayniGorsel`).
+  - **Boss giriş kartı** (yalnız arayüz; savaşa, kayda, replay'e girmez): ilk kullanıcı Gonca-i Bükrek; aynı görsel Dungeondex
+    sayfasının üst bandı. Süreler `data/boss-giris.json`; Ayarlar açık/kapalı (varsayılan açık).
+- **CR eğrisi (A2):** CR ≥ 6 DENGE-DEVAM boss çizgisi (`scripts/lib/boss-egri.mjs`); CR 1–5 (CR 1–4 yaratıklar ve CR 5) eğrinin
+  altında olduğundan SRD 5.2.1 CR 1 canavarlarının ortancası (AC 13, can 26, saldırı +5, DC 11, tur hasarı 9) çapa alınıp CR 6
+  eğri değerine doğrusal (`scripts/yeni-canavarlar.mjs` `CR1`). Boss ×1,15, Legendary Resistance ve 3 haklı efsanevi saldırı;
+  Gonca-i Bükrek onaylı sayılarla.
+- **Füzyon değer kuralı (B, `src/rules/fuzyon.ts`, tablo `harita/belgeler/YENI-CANAVARLAR-TASARIM.md` §5):** yetenek, AC ve can
+  ebeveyn ortalaması (buçuk yukarı); hızlar 5 ft basamağında; duyular büyük olan; her ebeveynden ilk özellik ve en yüksek
+  ortalamalı (Recharge'sız) saldırı, bonus ve hasar değiştiricisi ortalama yeteneklerle; Multiattack ebeveynden; CR etiketi
+  `cr-tahmini`. Kimliğe bağlı ebeveyn özellikleri veriyle (Bloodied Fury, Running Leap, Illumination).
+- **Vekiller (SRD'de olmayan ebeveynler):** altın köpek → Mastiff, kivi → Owl (uçma ve Flyby yok), penguen → Crab, yunus → Reef
+  Shark, fener balığı → Piranha. Dungeondex'te gerçek hayvan adı yazılır.
+- **Hiçbir SRD hayvanı oyundan düşmez:** füzyonlar ek kayıt; SRD canavar listesi 330 kalır, Wild Shape ve Polymorph havuzları yalnız
+  SRD listesinden (füzyon girmez).
+- **Kara Malek'in yedi görseli:** aynı siluet, tek ortak maskeyle kesildi (`maske: ortak`, `uyum` %); hiçbir kayda bağlanmadı,
+  3. görev KARA-MALEK-KAGIT'i bekliyor. Kaşgarlı Mamut görselleri de bağlanmadı (oyunda NPC kaydı düzeni yok).
+- **Ayı Köpek beyaz kalır** (kullanıcı kararı 2026-12-04): A1'deki altın ton geri alındı (`yeni-canavar-gorsel.mjs`, yalnız
+  `bearhound.webp` yeniden kesildi).
+- **Bekleyen silah güçleri (KANCA-122):** forceType, iyilesmeYok, canCal, hedefTutan, kendiDurum, dezavantajTur, kritikte durum,
+  İkiz Bağı (veride `planli`/`kismi`). Bilinen açık: `paket.s110` ek hasarı (Under Flame, Bükrek Blade) bağlı silaha sınırlı
+  değil, her silah saldırısına işler; burada düzeltilmedi, KANCA-122'de.
+- **DEX-EVRIM-CIZGISI çalışmadığı için** "Bükrek Yavrusu → Gonca-i Bükrek" evrim hattı eklenmedi (E atlandı).
+- Kontrol: `harita/belgeler/yeni-canavar-kontrol/` (grup ızgaraları) ve `temas/` (`node scripts/kesim-temas.mjs`: 75 görsel koyu/açık,
+  jetonlar savaştaki ölçüde altıgen üstünde, Gonca-i Bükrek başı parti jetonunun yanında, Kara Malek yedi renk, 26 füzyon, giriş kartı).
+
 ## DENGE-DUZELT 6: Tarvok ve Mora can eki ızgarası, 1–2 sonrası (2026-12-04; yalnız ölçüm, veri değişmedi)
 
 - Aynı ızgara (Tarvok 12/15/18 × 0/+90/+180, Mora 16/18/20 × 0/+115/+230, zincir DC 18), kural sürümü 121 ve boss-hedef 19–20 verisiyle.
