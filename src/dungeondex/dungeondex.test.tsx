@@ -62,7 +62,7 @@ describe('Dungeondex kataloğu', () => {
     expect(dex.feat).toHaveLength(17);
     expect(dex.gecmis).toHaveLength(12);
     expect(dex.durum.map((e) => e.id).sort()).toEqual([...CONDITION_IDS].sort());
-    // Yüklü her alt sınıf görünür (bulutta fikstür + bizim; yerelde 120).
+    // Yüklü her alt sınıf görünür (bulutta fikstür + bizim; yerelde 121, KANCA-122 B3: + Dalgıç).
     expect(dex.altsinif.map((e) => e.id).sort()).toEqual(classes.flatMap((c) => subclassesOf(c.id).map((s) => s.id)).sort());
     for (const c of DEX_CATS) expect(new Set(dex[c].map((e) => e.id)).size, c).toBe(dex[c].length);
   });
@@ -226,7 +226,7 @@ describe('Dungeondex ekranı', () => {
   });
   it('alt sınıf listesi: yüklü sayı beklenenin altındaysa "içerik eksik" notu, çökmez', () => {
     const m = html({ cat: 'altsinif', id: null });
-    if (dex.altsinif.length < 120) expect(m).toContain('İçerik eksik');
+    if (dex.altsinif.length < 121) expect(m).toContain('İçerik eksik');
     else expect(m).not.toContain('İçerik eksik');
   });
 });

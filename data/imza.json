@@ -4,6 +4,7 @@
  "surumK54": 25,
  "surumK54b": 27,
  "surumK54c": 28,
+ "surumK122": 122,
  "kapaliOrtam": {
   "bolgeler": [
    "derinlikler",
@@ -256,82 +257,282 @@
    "ev": true,
    "evKurali": "imza_ciftci",
    "name": {
-    "tr": "Çiftçi",
-    "en": "Farmer"
+    "tr": "Cuggul Korucusu",
+    "en": "Cuggul Warden"
    },
    "role": {
-    "tr": "Ürünüyle besleyen, mantarıyla zehirleyen",
-    "en": "Feeds with grain, poisons with fungus"
+    "tr": "Mantar ağının bekçisi: sporlarıyla iyileştirir, zehirler ve kök saldırır",
+    "en": "Warden of the fungal web: heals, poisons and roots with spores"
    },
    "features": [
     {
      "id": "farm-lore",
      "level": 3,
      "name": {
-      "tr": "Çiftlik Bilgisi",
-      "en": "Farm Lore"
+      "tr": "Ağ Bilgisi",
+      "en": "Web Lore"
      },
      "status": "calisir",
      "description": {
-      "tr": "Doğa'da ustalık (Hayvan Bakımı yerine varsayılan) ve Şifacı Takımı.",
-      "en": "Nature proficiency (default over Animal Handling) and the Herbalism Kit."
+      "tr": "Doğa becerisinde uzmanlık (yetkinlik bonusunun iki katı; Hayvan Bakımı yerine varsayılan) ve Şifacı Takımı.",
+      "en": "Expertise in Nature (twice your proficiency bonus; default over Animal Handling) and the Herbalism Kit."
      }
     },
     {
      "id": "provisions",
      "level": 3,
      "name": {
-      "tr": "Erzak",
-      "en": "Provisions"
+      "tr": "Spor Kesesi",
+      "en": "Spore Pouch"
      },
      "status": "calisir",
      "description": {
-      "tr": "Dinlenirken ürün hazırlarsın: başak dostunu iyileştirir, mantar düşmanını zehirler ve yavaşlatır.",
-      "en": "You prepare produce while resting: grain heals an ally, fungus poisons and slows a foe."
+      "tr": "Uzun dinlenmede yeterlilik bonusun kadar spor toplarsın. Bonus eylemle bir spor harcarsın: Şifa Sporu (30 ft içinde bir dost ya da kendin 1d4 + WIS iyileşir) ya da Zehir Sporu (30 ft içinde bir düşmana 1d4 zehir hasarı; sonraki turuna dek hızı yarıya iner).",
+      "en": "You gather spores equal to your proficiency bonus on a long rest. As a bonus action spend one: Healing Spore (an ally within 30 ft or you regains 1d4 + WIS) or Poison Spore (a foe within 30 ft takes 1d4 Poison damage and has half speed until its next turn)."
+     }
+    },
+    {
+     "id": "defensive-spores",
+     "level": 7,
+     "name": {
+      "tr": "Savunma Sporu",
+      "en": "Defensive Spores"
+     },
+     "status": "calisir",
+     "description": {
+      "tr": "Yakın dövüşte hasar aldığında tepkinle bir spor harcarsın: saldıran CON kurtulması yapar (DC 8 + yeterlilik + WIS); başaramazsa sonraki turunun sonuna dek Poisoned olur.",
+      "en": "When melee damage hits you, use your reaction and one spore: the attacker makes a CON save (DC 8 + proficiency + WIS) or is Poisoned until the end of its next turn."
      }
     },
     {
      "id": "harvest",
      "level": 7,
      "name": {
-      "tr": "Hasat",
-      "en": "Harvest"
+      "tr": "Spor Bulutu",
+      "en": "Spore Cloud"
      },
      "status": "calisir",
      "description": {
-      "tr": "İki ürünü birden harca: yakındaki dostları iyileştirir, yanındaki düşmanları oraklarsın ya da mantar sporlarını saçıp zehirlersin.",
-      "en": "Spend two produce: heal nearby allies, scythe adjacent foes or scatter poisoning spores."
+      "tr": "Bonus eylemle iki spor harcarsın (turda bir): Şifa Bulutu (30 ft içindeki dostlar 2d6 + WIS iyileşir), Kök Sal (yanındaki düşmanlar STR kurtulması yapar; başaramayan sonraki turunun sonuna dek Restrained) ya da Spor Saç (yanındaki düşmanlar CON kurtulması yapar: 2d6 zehir hasarı ve 2 tur Poisoned; başarıda yarı hasar, durum yok).",
+      "en": "As a bonus action spend two spores (once per turn): Healing Cloud (allies within 30 ft regain 2d6 + WIS), Take Root (adjacent foes make a STR save or are Restrained until the end of their next turn) or Spore Burst (adjacent foes make a CON save: 2d6 Poison damage and Poisoned for 2 rounds; half damage and no condition on a success)."
      }
     },
     {
      "id": "spore-hardened",
      "level": 7,
      "name": {
-      "tr": "Mantar Tutkunu",
-      "en": "Spore-Hardened"
+      "tr": "Mantar Kanı",
+      "en": "Fungal Blood"
      },
      "status": "calisir",
      "description": {
-      "tr": "Zehirden etkilenmezsin.",
-      "en": "Poison does not affect you."
+      "tr": "Zehir hasarına ve Poisoned durumuna bağışıksın.",
+      "en": "You are immune to Poison damage and the Poisoned condition."
      }
     },
     {
      "id": "bounty",
      "level": 11,
      "name": {
-      "tr": "Bereket",
-      "en": "Bounty"
+      "tr": "Olgun Spor",
+      "en": "Ripe Spores"
      },
      "status": "calisir",
      "description": {
-      "tr": "Ürünlerin daha güçlüdür; başağı yiyen dostların bir süre zehire karşı dirençli olur.",
-      "en": "Your produce is stronger; grain grants poison resistance for a while."
+      "tr": "Spor zarların 1d8 olur; Şifa Sporu ayrıca 10 tur zehir direnci ve Poisoned'a karşı kurtulma avantajı verir.",
+      "en": "Your spore dice become 1d8; Healing Spore also grants Poison resistance and advantage on saves against Poisoned for 10 rounds."
+     }
+    },
+    {
+     "id": "web-sense",
+     "level": 11,
+     "name": {
+      "tr": "Ağın Sezgisi",
+      "en": "Web Sense"
+     },
+     "status": "kismi",
+     "description": {
+      "tr": "30 ft titreşim algısı (Tremorsense): yere değen yaratıkları mantar ağı üzerinden sezersin; yer altındakileri de hedef alabilirsin.",
+      "en": "30 ft Tremorsense: you sense creatures touching the ground through the fungal web and can target burrowed ones."
+     }
+    },
+    {
+     "id": "one-with-web",
+     "level": 15,
+     "name": {
+      "tr": "Ağla Bir",
+      "en": "One with the Web"
+     },
+     "status": "calisir",
+     "description": {
+      "tr": "Uzun dinlenmede bir kez, eylemle 1 dakika (10 tur) boyunca seninle yürüyen 15 ft spor aurası: auradaki düşmanlar kendi turlarının başında CON kurtulması yapar (başaramayan 2d6 zehir hasarı alır ve 1 tur Poisoned olur), dostlar 1d8 iyileşir.",
+      "en": "Once per long rest, as an action, a 15 ft spore aura moves with you for 1 minute (10 rounds): foes in it make a CON save at the start of their turns (2d6 Poison damage and Poisoned for 1 round on a failure), allies regain 1d8."
      }
     }
    ],
    "ekBeceriler": [
     "nature"
+   ],
+   "ekUzmanlik": [
+    "nature"
+   ],
+   "eskiAd": {
+    "tr": "Çiftçi",
+    "en": "Farmer"
+   }
+  },
+  {
+   "id": "imza_dalgic",
+   "class": "ranger",
+   "ev": true,
+   "evKurali": null,
+   "name": {
+    "tr": "Dalgıç",
+    "en": "Diver"
+   },
+   "role": {
+    "tr": "Derinlerin avcısı: zıpkın, halat ve ağla dövüşür",
+    "en": "Hunter of the deep: fights with harpoon, line and net"
+   },
+   "features": [
+    {
+     "id": "deep-breath",
+     "level": 3,
+     "name": {
+      "tr": "Derin Nefes",
+      "en": "Deep Breath"
+     },
+     "status": "calisir",
+     "description": {
+      "tr": "Yüzme hızın yürüme hızına eşittir; su altında nefesin tükenmez (boğulmazsın); batıkken silah saldırılarında su altı dezavantajı yoktur; çok derin su seni durdurmaz.",
+      "en": "Your swimming speed equals your walking speed; you never run out of breath underwater; while submerged your weapon attacks have no underwater disadvantage; very deep water does not stop you."
+     }
+    },
+    {
+     "id": "harpoon-gun",
+     "level": 3,
+     "name": {
+      "tr": "Zıpkın Tabancası",
+      "en": "Harpoon Gun"
+     },
+     "status": "calisir",
+     "description": {
+      "tr": "Tabanca kabzalı, yaylı ve halatlı zıpkın fırlatıcın bir özelliktir, envanter silahı değildir (ateşli silah değil). Zıpkını saplayıp halatla kendini çekerek tırmanırsın: yürüme hızına eşit tırmanma hızın vardır; duvar, sur ve uçurumda tırmanma kontrolü atmazsın.",
+      "en": "Your pistol-gripped, spring-loaded, line-fed harpoon launcher is a feature, not an inventory weapon (not a firearm). You climb by planting the harpoon and hauling yourself up: you have a climbing speed equal to your walking speed and make no climbing checks on walls, ramparts and cliffs."
+     }
+    },
+    {
+     "id": "harpoon",
+     "level": 3,
+     "name": {
+      "tr": "Zıpkın",
+      "en": "Harpoon"
+     },
+     "status": "calisir",
+     "description": {
+      "tr": "Turda bir kez silah saldırın isabet edince hedef 1d6 ek delici hasar alır ve zıpkınlı olur: senin bir sonraki turunun sonuna dek senden 30 ft'ten fazla uzaklaşamaz. Aynı anda tek zıpkınlı hedefin olur.",
+      "en": "Once per turn when your weapon attack hits, the target takes 1d6 extra piercing damage and is harpooned: until the end of your next turn it cannot move more than 30 ft away from you. You can have one harpooned target at a time."
+     }
+    },
+    {
+     "id": "reel-in",
+     "level": 3,
+     "name": {
+      "tr": "Halatı Çek",
+      "en": "Reel In"
+     },
+     "status": "calisir",
+     "description": {
+      "tr": "Bonus eylemle halatı çekersin: zıpkınlı hedef STR kurtulması yapar (DC 8 + yeterlilik + WIS); başaramayan Large ya da daha küçük hedef 15 ft sana doğru çekilir. Hedef Huge ya da daha büyükse kurtulma olmaz: sen ona doğru 15 ft çekilirsin ve bu hareket fırsat saldırısı tetiklemez.",
+      "en": "As a bonus action you reel in: the harpooned target makes a STR save (DC 8 + proficiency + WIS); a Large or smaller target that fails is pulled 15 ft toward you. If the target is Huge or larger there is no save: you are pulled 15 ft toward it, and this movement provokes no opportunity attacks."
+     }
+    },
+    {
+     "id": "diver-spells",
+     "level": 3,
+     "name": {
+      "tr": "Dalgıç Büyüleri",
+      "en": "Diver Spells"
+     },
+     "status": "calisir",
+     "description": {
+      "tr": "Her zaman hazır büyüler: 3. seviyede Fog Cloud, 5. Silence, 9. Water Breathing, 13. Control Water, 17. Cone of Cold.",
+      "en": "Always prepared spells: Fog Cloud at 3rd level, Silence at 5th, Water Breathing at 9th, Control Water at 13th, Cone of Cold at 17th."
+     },
+     "effect": {
+      "type": "passive",
+      "status": "ok",
+      "alwaysPrepared": {
+       "3": [
+        "Fog Cloud"
+       ],
+       "5": [
+        "Silence"
+       ],
+       "9": [
+        "Water Breathing"
+       ],
+       "13": [
+        "Control Water"
+       ],
+       "17": [
+        "Cone of Cold"
+       ]
+      }
+     }
+    },
+    {
+     "id": "pressure-born",
+     "level": 7,
+     "name": {
+      "tr": "Basınca Alışkın",
+      "en": "Pressure-Born"
+     },
+     "status": "calisir",
+     "description": {
+      "tr": "Soğuk hasarına dirençlisin; Grappled ve Restrained durumundan kurtulma kontrollerinde avantajlısın; sığ su, çamur ve bataklık zemini sana ek hareket maliyeti getirmez; 60 ft karanlık görüşün olur (zaten varsa +30 ft).",
+      "en": "You resist cold damage; you have advantage on checks to escape the Grappled and Restrained conditions; shallow water, mud and swamp cost you no extra movement; you gain 60 ft darkvision (+30 ft if you already have it)."
+     }
+    },
+    {
+     "id": "net-cast",
+     "level": 7,
+     "name": {
+      "tr": "Ağ At",
+      "en": "Cast Net"
+     },
+     "status": "calisir",
+     "description": {
+      "tr": "Bonus eylemle 15 ft içindeki Large ya da daha küçük bir yaratığa ağ atarsın: DEX kurtulması (aynı DC); başaramayan 1 dakika Restrained olur. Ağdaki yaratık eylemiyle aynı DC'ye karşı STR (Athletics) kontrolüyle kurtulur. WIS değiştiricin kadar kullanım (en az 1), uzun dinlenmede yenilenir.",
+      "en": "As a bonus action you throw a net at a Large or smaller creature within 15 ft: DEX save (same DC); on a failure it is Restrained for 1 minute. A netted creature escapes with an action and a STR (Athletics) check against the same DC. Uses equal to your WIS modifier (minimum 1), regained on a long rest."
+     }
+    },
+    {
+     "id": "twin-line",
+     "level": 11,
+     "name": {
+      "tr": "Çift Halat",
+      "en": "Twin Line"
+     },
+     "status": "calisir",
+     "description": {
+      "tr": "Zıpkın turda iki kez ayrı hedeflere işler ve ek hasarı 1d8 olur; aynı anda iki zıpkınlı hedefin olabilir. Halatı Çek ikisini birden çeker (her biri ayrı kurtulur).",
+      "en": "Harpoon applies twice per turn to different targets and its extra damage becomes 1d8; you can have two harpooned targets at a time. Reel In pulls both (each saves separately)."
+     }
+    },
+    {
+     "id": "vurgun",
+     "level": 15,
+     "name": {
+      "tr": "Vurgun",
+      "en": "The Bends"
+     },
+     "status": "calisir",
+     "description": {
+      "tr": "Halatı Çek ile çektiğin hedefe vurgun indirebilirsin: CON kurtulması (aynı DC); başaramayan 4d8 kuvvet hasarı alır ve bir sonraki turunun sonuna dek Stunned olur, başaran yarı hasar alır. Kullanıp kullanmayacağın çekme başarılı olunca sorulur. WIS değiştiricin kadar kullanım (en az 1), uzun dinlenmede yenilenir.",
+      "en": "When Reel In pulls a target you can inflict the bends: CON save (same DC); on a failure it takes 4d8 force damage and is Stunned until the end of its next turn, on a success half damage. You are asked once the pull succeeds. Uses equal to your WIS modifier (minimum 1), regained on a long rest."
+     }
+    }
    ]
   },
   {
@@ -1227,13 +1428,38 @@
    }
   },
   "imzaUrun": {
-   "name": "Başak",
+   "name": "Şifa Sporu",
    "feature": [
     "ranger/imza_ciftci:provisions",
     "ranger/imza_ciftci:harvest"
    ],
    "uses": {
     "proficiency": true
+   },
+   "recharge": {
+    "long": "all"
+   }
+  },
+  "imzaAglaBir": {
+   "name": "Ağla Bir",
+   "feature": [
+    "ranger/imza_ciftci:one-with-web"
+   ],
+   "uses": {
+    "fixed": 1
+   },
+   "recharge": {
+    "long": "all"
+   }
+  },
+  "imzaAg": {
+   "name": "Ağ At",
+   "feature": [
+    "ranger/imza_dalgic:net-cast"
+   ],
+   "uses": {
+    "abilityMod": "wis",
+    "min": 1
    },
    "recharge": {
     "long": "all"
@@ -1444,6 +1670,19 @@
    ],
    "uses": {
     "fixed": 1
+   },
+   "recharge": {
+    "long": "all"
+   }
+  },
+  "imzaVurgun": {
+   "name": "vurgun",
+   "feature": [
+    "ranger/imza_dalgic:vurgun"
+   ],
+   "uses": {
+    "abilityMod": "wis",
+    "min": 1
    },
    "recharge": {
     "long": "all"
@@ -1741,7 +1980,7 @@
    },
    "etkiSeviye": {
     "11": {
-     "name": "Bereket",
+     "name": "Olgun Spor",
      "sure": 10,
      "resist": [
       "poison"
@@ -1749,10 +1988,10 @@
      "saveAdvVs": [
       "Poisoned"
      ],
-     "icon": "🌾"
+     "icon": "🍄"
     }
    },
-   "ad": "Başak"
+   "ad": "Şifa Sporu"
   },
   "imza:imza_ciftci/fungus": {
    "sinif": "imza_ciftci",
@@ -1774,12 +2013,12 @@
     "tur": "poison"
    },
    "etki": {
-    "name": "Mantar",
+    "name": "Zehir Sporu",
     "sure": 1,
     "speedMult": 0.5,
     "icon": "🍄"
    },
-   "ad": "Mantar"
+   "ad": "Zehir Sporu"
   },
   "imza:imza_ciftci/feed": {
    "sinif": "imza_ciftci",
@@ -1798,7 +2037,7 @@
    "iyilestir": {
     "7": "2d6+$wis"
    },
-   "ad": "Hasat: Besle"
+   "ad": "Spor Bulutu: Şifa Bulutu"
   },
   "imza:imza_ciftci/scythe": {
    "sinif": "imza_ciftci",
@@ -1825,7 +2064,39 @@
     },
     "tur": "slashing"
    },
-   "ad": "Hasat: Orakla"
+   "ad": "Hasat: Orakla",
+   "not": "Yalnız 121 ve altı savaş (eski Çiftçi); 122+ yerine Kök Sal.",
+   "surumMax": 121
+  },
+  "imza:imza_ciftci/root": {
+   "sinif": "imza_ciftci",
+   "ozellik": "harvest",
+   "seviye": 7,
+   "tur": "bonus",
+   "kaynak": {
+    "id": "imzaUrun",
+    "sayi": "pb",
+    "yenilenme": "long"
+   },
+   "maliyet": 2,
+   "hedef": "adjEnemies",
+   "save": {
+    "yetenek": "str",
+    "dc": [
+     "wis"
+    ]
+   },
+   "etki": {
+    "name": "Kök Sal",
+    "sure": 1,
+    "grants": [
+     "Restrained"
+    ],
+    "icon": "🌱"
+   },
+   "ad": "Spor Bulutu: Kök Sal",
+   "not": "Restrained 1 tur (sonraki turunun sonuna dek; tur sınırlı süre).",
+   "surumMin": 122
   },
   "imza:imza_ciftci/spores": {
    "sinif": "imza_ciftci",
@@ -1853,15 +2124,116 @@
     "tur": "poison"
    },
    "etki": {
-    "name": "Spor",
+    "name": "Spor Saç",
     "sure": 2,
     "grants": [
      "Poisoned"
     ],
     "icon": "🍄"
    },
-   "ad": "Hasat: Spor Saç",
+   "ad": "Spor Bulutu: Spor Saç",
    "not": "\"En az bir Mantar\" koşulu yok (ürün türü ayrımı tutulmaz; tek sayaç)."
+  },
+  "imza:imza_ciftci/one-with-web": {
+   "sinif": "imza_ciftci",
+   "ozellik": "one-with-web",
+   "seviye": 15,
+   "tur": "action",
+   "kaynak": {
+    "id": "imzaAglaBir",
+    "sayi": 1,
+    "yenilenme": "long"
+   },
+   "hedef": "self",
+   "ad": "Ağla Bir",
+   "yz": "aglaBir",
+   "kendiEtki": {
+    "name": "Ağla Bir",
+    "sure": 10,
+    "icon": "🍄",
+    "auras": [
+     {
+      "id": "agla-bir",
+      "name": "Ağla Bir",
+      "radius": 3,
+      "filter": "enemies",
+      "trigger": "turnStart",
+      "save": {
+       "ability": "con",
+       "dcAb": [
+        "wis"
+       ]
+      },
+      "cesaret": 0,
+      "effect": {
+       "kind": "effect",
+       "rounds": 1,
+       "dice": "2d6",
+       "type": "poison",
+       "effect": {
+        "name": "Ağla Bir",
+        "grants": [
+         "Poisoned"
+        ],
+        "icon": "🍄"
+       }
+      }
+     },
+     {
+      "id": "agla-bir-sifa",
+      "name": "Ağla Bir",
+      "radius": 3,
+      "filter": "allies",
+      "trigger": "turnStart",
+      "effect": {
+       "kind": "heal",
+       "dice": "1d8"
+      }
+     }
+    ]
+   },
+   "not": "15 ft aura 10 tur seninle yürür; tur başı düşmana CON kurtulması (Cesaret yok), dostlara 1d8 iyileşme (sen dahil).",
+   "surumMin": 122
+  },
+  "imza:imza_dalgic/reel-in": {
+   "sinif": "imza_dalgic",
+   "ozellik": "reel-in",
+   "seviye": 3,
+   "tur": "bonus",
+   "hedef": "self",
+   "ozel": "halat",
+   "ad": "Halatı Çek",
+   "yz": "halat",
+   "not": "Zıpkınlı hedef(ler): L ve küçüğü STR kurtulamazsa 15 ft çekilir; H ve büyüğüne Dalgıç 15 ft çekilir (fırsat saldırısı yok). 15+: çekilen hedefe Vurgun sorulur.",
+   "surumMin": 122
+  },
+  "imza:imza_dalgic/net-cast": {
+   "sinif": "imza_dalgic",
+   "ozellik": "net-cast",
+   "seviye": 7,
+   "tur": "bonus",
+   "kaynak": {
+    "id": "imzaAg",
+    "sayi": "wis",
+    "yenilenme": "long"
+   },
+   "hedef": "enemy",
+   "menzilFt": 15,
+   "save": {
+    "yetenek": "dex",
+    "dc": [
+     "wis"
+    ]
+   },
+   "ozel": "ag",
+   "param": {
+    "boyutEnCok": "L",
+    "sure": 10
+   },
+   "ad": "Ağ At",
+   "yz": "agAt",
+   "not": "Large ve küçüğü; başarısız DEX: 10 tur Restrained, eylemle STR (Athletics) kurtulma aynı DC (escapeCheck).",
+   "surumMin": 122
   },
   "imza:imza_dunganga/lullaby": {
    "sinif": "imza_dunganga",
@@ -3111,7 +3483,7 @@
    "ozellik": "spore-hardened",
    "seviye": 7,
    "etki": {
-    "name": "Mantar Tutkunu",
+    "name": "Mantar Kanı",
     "immune": [
      "Poisoned"
     ],
@@ -3120,6 +3492,137 @@
     ],
     "icon": "🍄"
    }
+  },
+  {
+   "sinif": "imza_ciftci",
+   "ozellik": "defensive-spores",
+   "seviye": 7,
+   "etki": {
+    "savunmaSporu": {
+     "kaynak": "imzaUrun",
+     "maliyet": 1,
+     "save": "con",
+     "dc": [
+      "wis"
+     ],
+     "durum": "Poisoned",
+     "sure": 1
+    }
+   },
+   "not": "Tepki (src/battle/imza122.ts): yakın dövüş isabetiyle hasar alınca 1 spor; saldırana CON kurtulması, başarısızsa sonraki turunun sonuna dek Poisoned.",
+   "surumMin": 122
+  },
+  {
+   "sinif": "imza_ciftci",
+   "ozellik": "web-sense",
+   "seviye": 11,
+   "etki": {
+    "duyular": {
+     "tremorsense": 30
+    }
+   },
+   "not": "Savaşçının duyularına 30 ft Tremorsense (yer altındakini hedefleme, yapay zekâ); gizlenmişi sezmesi yok (zemine bağlı duyu koşulu ertelendi).",
+   "surumMin": 122
+  },
+  {
+   "sinif": "imza_dalgic",
+   "ozellik": "deep-breath",
+   "seviye": 3,
+   "etki": {
+    "name": "Derin Nefes",
+    "swim": true,
+    "waterBreathing": true,
+    "suAltiSaldiri": true,
+    "normalTiles": [
+     "w"
+    ],
+    "icon": "🤿"
+   },
+   "not": "Yüzme hızı (etki `swim`: derin su sınırı, yüzücü), su soluma (nefes sayacı yok), batıkken silah saldırısında su altı dezavantajı yok (menzil ötesi ıska kalır), derin suda zorlu arazi yok (yüzme).",
+   "surumMin": 122
+  },
+  {
+   "sinif": "imza_dalgic",
+   "ozellik": "harpoon-gun",
+   "seviye": 3,
+   "etki": {
+    "name": "Zıpkın Tabancası",
+    "climb": true,
+    "icon": "🪝"
+   },
+   "not": "Tırmanma hızı (etki `climb`): tırmanma kontrolü yok.",
+   "surumMin": 122
+  },
+  {
+   "sinif": "imza_dalgic",
+   "ozellik": "harpoon",
+   "seviye": 3,
+   "etki": {
+    "zipkin": {
+     "zar": {
+      "3": "1d6",
+      "11": "1d8"
+     },
+     "tur": "piercing",
+     "tasmaFt": 30,
+     "hedef": {
+      "3": 1,
+      "11": 2
+     },
+     "cekFt": 15,
+     "save": "str",
+     "dc": [
+      "wis"
+     ]
+    }
+   },
+   "not": "İsabet kancası (imzaHit → imza122.ts): turda bir (11+: iki, ayrı hedef), tasma etkisi Dalgıç'ın sonraki turunun sonuna dek.",
+   "surumMin": 122
+  },
+  {
+   "sinif": "imza_dalgic",
+   "ozellik": "pressure-born",
+   "seviye": 7,
+   "etki": {
+    "name": "Basınca Alışkın",
+    "resist": [
+     "cold"
+    ],
+    "escapeAdv": true,
+    "normalTiles": [
+     "n",
+     "b"
+    ],
+    "darkvisionPlus": {
+     "yoksa": 60,
+     "varsa": 30
+    },
+    "icon": "🌊"
+   },
+   "not": "Soğuk direnci, kurtulma kontrolünde avantaj (yakalama ve escapeCheck), sığ su/çamur/batakta zorlu arazi yok, karanlık görüş 60 (varsa +30).",
+   "surumMin": 122
+  },
+  {
+   "sinif": "imza_dalgic",
+   "ozellik": "vurgun",
+   "seviye": 15,
+   "etki": {
+    "vurgun": {
+     "zar": "4d8",
+     "tur": "force",
+     "save": "con",
+     "dc": [
+      "wis"
+     ]
+    },
+    "kaynak": {
+     "id": "imzaVurgun",
+     "sayi": "wis",
+     "yenilenme": "long"
+    }
+   },
+   "not": "Halatı Çek ile çekilen hedefe (seçim istemi; yapay zekâ canı en yüksek zıpkınlıya).",
+   "surumMin": 122
   },
   {
    "sinif": "imza_dunganga",

@@ -342,6 +342,16 @@ function subclassSkills(sheet: CharacterSheet): Skill[] {
   return extra.length ? [...own, ...extra] : own;
 }
 
+/** Görev KANCA-122: alt sınıfın beceri uzmanlığı (`ekUzmanlik`; alt sınıf seviyesinden, yetkin olunan beceride). */
+function subclassExpertise(sheet: CharacterSheet, skills: Skill[]): Skill[] {
+  const own = sheet.expertise ?? [];
+  const subs = isMultiSheet(sheet)
+    ? classesOf(sheet).map((e) => (e.subclassId && e.level >= 3 ? findSubclass(e.classId, e.subclassId) : undefined))
+    : [sheet.subclassId && sheet.level >= 3 ? findSubclass(sheet.classId, sheet.subclassId) : undefined];
+  const extra = subs.flatMap((sub) => sub?.ekUzmanlik ?? []).filter((s): s is Skill => isSkill(s) && skills.includes(s) && !own.includes(s));
+  return extra.length ? [...own, ...new Set(extra)] : own;
+}
+
 /** Beceri listeleri geçerli mi: bilinen adlar, tekrar yok, uzmanlık yalnızca yetkin olunanlarda. */
 function checkSkills(sheet: CharacterSheet): void {
   const skills = sheet.skills ?? [];
@@ -494,7 +504,7 @@ export function deriveStats(sheet: CharacterSheet): DerivedStats {
     saves,
     ...(saveBonus ? { itemSaveBonus: saveBonus } : {}),
     saveProficiencies: [...cls.saves, ...kitSaves.filter((a) => !cls.saves.includes(a))],
-    skills: withSoySkills(skillTable(modifiers, prof, subclassSkills(sheet), sheet.expertise ?? []), modifiers, jack, soyEtki?.beceri),
+    skills: withSoySkills(((sk) => skillTable(modifiers, prof, sk, subclassExpertise(sheet, sk)))(subclassSkills(sheet)), modifiers, jack, soyEtki?.beceri),
     spellSaveDc: castCls?.casting ? 8 + prof + castMod : null,
     spellAttack: castCls?.casting ? prof + castMod : null,
     spellSlots: casting ? casting.slots : spellSlotsFor(cls.id, level),

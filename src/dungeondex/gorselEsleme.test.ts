@@ -71,7 +71,7 @@ describe('Dungeondex görsel eşlemesi', () => {
     for (const v of allInvocations()) expect(E.kategoriler.invocation[v.id]?.ref, v.id).toBe('yedek:invocation');
     expect(Object.values(E.kategoriler.metamagic).every((r) => r.ref === 'yedek:metamagic')).toBe(true);
     for (const c of classes) for (const s of subclassesOf(c.id)) has('altsinif', s.id);
-    expect(Object.keys(E.kategoriler.altsinif)).toHaveLength(120);
+    expect(Object.keys(E.kategoriler.altsinif)).toHaveLength(121); // KANCA-122 B3: + Dalgıç
     expect(classData.feats.every((f) => E.kategoriler.feat[f.id])).toBe(true);
   });
 

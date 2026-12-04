@@ -85,7 +85,8 @@ export function executeEscapeGrapple(state: BattleState, actor: Combatant, rng: 
   const pb = actor.raceId === 'goliath' && !!globalRule(state, 'powerfulBuild');
   const mode0 = checkMode(actor, skill, checkBase(state, actor, 'normal', skill));
   // Avantaj ile dezavantaj birbirini götürür (SRD).
-  const mode: RollMode = !pb ? mode0 : mode0 === 'disadvantage' ? 'normal' : 'advantage';
+  // KANCA-122 B3 (Dalgıç Basınca Alışkın): etkiden kurtulma avantajı (`escapeAdv`).
+  const mode: RollMode = !(pb || actor.effects?.some((e) => e.escapeAdv)) ? mode0 : mode0 === 'disadvantage' ? 'normal' : 'advantage';
   const d = rollD20(mode, rollTag(rng, { kind: 'check', by: actor.id, bonus: Math.max(ath, acr) }));
   const { total: total0, extra } = finishCheck(actor, skill, d.kept, Math.max(ath, acr), g.escapeDc, mode, rng);
   // Görev B94 (sürüm 94+): Cutting Words başarılı kontrolü çevirebilir.

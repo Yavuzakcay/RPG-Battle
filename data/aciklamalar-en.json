@@ -610,7 +610,7 @@
  },
  "altsinif": {
   "bard/imza_sair:pens-power": "At level 3, you gain proficiency in two more skills.",
-  "ranger/imza_ciftci:spore-hardened": "From level 7, you are unaffected by the Poisoned condition and by Poison damage; fungal spores have no effect on you."
+  "ranger/imza_ciftci:spore-hardened": "From level 7, you are immune to Poison damage and the Poisoned condition; the fungal web in your blood shrugs off poison."
  },
  "invocation": {
   "agonizing-blast": "Prerequisite: Level 2+ Warlock, a Warlock Cantrip That Deals Damage\nChoose one of your known Warlock cantrips that deals damage. You can add your Charisma modifier to that spell’s damage rolls.\nRepeatable. You can gain this invocation more than once. Each time you do so, choose a different eligible cantrip.",

@@ -16,6 +16,8 @@ SURUM_K54 = 25
 SURUM_K54B = 27
 # Kuyruk K54c: ikinci yarı (kural sürümü 28; `k54c=True` → `surumMin: 28`, `eski28=True` → `surumMax: 27`).
 SURUM_K54C = 28
+# Görev KANCA-122: Cuggul Korucusu ve Dalgıç (kural sürümü 122; `k122=True` → `surumMin: 122`, `eski122=True` → `surumMax: 121`).
+SURUM_K122 = 122
 
 def F(fid, level, tr, en, dtr, den, status='calisir'):
     return {'id': fid, 'level': level, 'name': {'tr': tr, 'en': en}, 'status': status, 'description': {'tr': dtr, 'en': den}}
@@ -24,10 +26,16 @@ alt = []
 eylem = {}
 pasif = []
 
-def sub(sid, cls, tr, en, rtr, ren, feats, beceri=None, kural=True, cinsiyet=None):
+def sub(sid, cls, tr, en, rtr, ren, feats, beceri=None, kural=True, cinsiyet=None, uzmanlik=None, eskiAd=None):
     d = {'id': sid, 'class': cls, 'ev': True, 'evKurali': sid if kural else None, 'name': {'tr': tr, 'en': en}, 'role': {'tr': rtr, 'en': ren}, 'features': feats}
     if beceri:
         d['ekBeceriler'] = beceri
+    # Görev KANCA-122: alt sınıf seviyesinde beceri uzmanlığı (yetkinlik iki kat; `ekBeceriler` yetkinliğini verir).
+    if uzmanlik:
+        d['ekUzmanlik'] = uzmanlik
+    # Görev KANCA-122: yeniden adlandırılan alt sınıfın eski adı (eski kayıt ve belgeler için kayıt).
+    if eskiAd:
+        d['eskiAd'] = eskiAd
     # Görev AS2: cinsiyet kuralı alt sınıfın kendisinde (oluşturucuda yalnız bu cinsiyette görünür).
     if cinsiyet:
         d['cinsiyet'] = cinsiyet
@@ -44,11 +52,15 @@ def act(sid, fid, **spec):
         spec['surumMin'] = SURUM_K54C
     if spec.pop('eski28', False):
         spec['surumMax'] = SURUM_K54C - 1
+    if spec.pop('k122', False):
+        spec['surumMin'] = SURUM_K122
+    if spec.pop('eski122', False):
+        spec['surumMax'] = SURUM_K122 - 1
     eylem[f'imza:{sid}/{fid}'] = {'sinif': sid, 'ozellik': spec.pop('ozellikAdi', fid), **spec}
 
-def pas(sid, fid, seviye, etki, not_=None, k54=False, k54b=False, k54c=False):
+def pas(sid, fid, seviye, etki, not_=None, k54=False, k54b=False, k54c=False, k122=False):
     pasif.append({'sinif': sid, 'ozellik': fid, 'seviye': seviye, 'etki': etki, **({'not': not_} if not_ else {}), **({'k54': True} if k54 else {}),
-                  **({'surumMin': SURUM_K54B} if k54b else {}), **({'surumMin': SURUM_K54C} if k54c else {})})
+                  **({'surumMin': SURUM_K54B} if k54b else {}), **({'surumMin': SURUM_K54C} if k54c else {}), **({'surumMin': SURUM_K122} if k122 else {})})
 
 PB = {'sayi': 'pb', 'yenilenme': 'short'}
 
@@ -104,27 +116,77 @@ pas(s, 'intervention', 9, {'mudahale': {'menzilFt': 30}}, 'Tepki: hükümlü 30 
 pas(s, 'relentless-pursuit', 13, {'takip': {'bilFt': 60}}, '60 ft içindeki hükümlünün yeri bilinir (gizli/görünmez de hedef alınır); hükümlü yürüyüp uzaklaşınca tepkisiz hızın yarısı kadar peşinden (turda bir).', k54b=True)
 pas(s, 'execution', 17, {'kaynak': {'id': 'imzaInfaz', 'sayi': 1, 'yenilenme': 'long'}}, 'Hükümlüye Sneak Attack isabetinde: zarlar en yüksek; canı Rogue seviyesi × 4 altındaysa ve efsanevi değilse CON kurtulması, başarısızsa ölür (kritik sayılmaz).')
 
-# ---------------- Ranger: Çiftçi ----------------
+# ---------------- Ranger: Cuggul Korucusu (eski Çiftçi; Görev KANCA-122) ----------------
+# Kimlik `imza_ciftci` ve özellik/eylem kimlikleri aynı (eski kayıt). Yeniden adlandırılanların mekaniği aynı; Hasat: Orakla yalnız
+# 121 ve altı savaşta (`eski122`), yerine Kök Sal; Savunma Sporu, Ağın Sezgisi, Ağla Bir yalnız 122+ (`k122`).
 s = 'imza_ciftci'
-sub(s, 'ranger', 'Çiftçi', 'Farmer', 'Ürünüyle besleyen, mantarıyla zehirleyen', 'Feeds with grain, poisons with fungus', [
-    F('farm-lore', 3, 'Çiftlik Bilgisi', 'Farm Lore', "Doğa'da ustalık (Hayvan Bakımı yerine varsayılan) ve Şifacı Takımı.", 'Nature proficiency (default over Animal Handling) and the Herbalism Kit.'),
-    F('provisions', 3, 'Erzak', 'Provisions', 'Dinlenirken ürün hazırlarsın: başak dostunu iyileştirir, mantar düşmanını zehirler ve yavaşlatır.', 'You prepare produce while resting: grain heals an ally, fungus poisons and slows a foe.'),
-    F('harvest', 7, 'Hasat', 'Harvest', 'İki ürünü birden harca: yakındaki dostları iyileştirir, yanındaki düşmanları oraklarsın ya da mantar sporlarını saçıp zehirlersin.', 'Spend two produce: heal nearby allies, scythe adjacent foes or scatter poisoning spores.'),
-    F('spore-hardened', 7, 'Mantar Tutkunu', 'Spore-Hardened', 'Zehirden etkilenmezsin.', 'Poison does not affect you.'),
-    F('bounty', 11, 'Bereket', 'Bounty', 'Ürünlerin daha güçlüdür; başağı yiyen dostların bir süre zehire karşı dirençli olur.', 'Your produce is stronger; grain grants poison resistance for a while.'),
-], beceri=['nature'])
+sub(s, 'ranger', 'Cuggul Korucusu', 'Cuggul Warden', 'Mantar ağının bekçisi: sporlarıyla iyileştirir, zehirler ve kök saldırır', 'Warden of the fungal web: heals, poisons and roots with spores', [
+    F('farm-lore', 3, 'Ağ Bilgisi', 'Web Lore', "Doğa becerisinde uzmanlık (yetkinlik bonusunun iki katı; Hayvan Bakımı yerine varsayılan) ve Şifacı Takımı.", 'Expertise in Nature (twice your proficiency bonus; default over Animal Handling) and the Herbalism Kit.'),
+    F('provisions', 3, 'Spor Kesesi', 'Spore Pouch', 'Uzun dinlenmede yeterlilik bonusun kadar spor toplarsın. Bonus eylemle bir spor harcarsın: Şifa Sporu (30 ft içinde bir dost ya da kendin 1d4 + WIS iyileşir) ya da Zehir Sporu (30 ft içinde bir düşmana 1d4 zehir hasarı; sonraki turuna dek hızı yarıya iner).', 'You gather spores equal to your proficiency bonus on a long rest. As a bonus action spend one: Healing Spore (an ally within 30 ft or you regains 1d4 + WIS) or Poison Spore (a foe within 30 ft takes 1d4 Poison damage and has half speed until its next turn).'),
+    F('defensive-spores', 7, 'Savunma Sporu', 'Defensive Spores', 'Yakın dövüşte hasar aldığında tepkinle bir spor harcarsın: saldıran CON kurtulması yapar (DC 8 + yeterlilik + WIS); başaramazsa sonraki turunun sonuna dek Poisoned olur.', 'When melee damage hits you, use your reaction and one spore: the attacker makes a CON save (DC 8 + proficiency + WIS) or is Poisoned until the end of its next turn.'),
+    F('harvest', 7, 'Spor Bulutu', 'Spore Cloud', 'Bonus eylemle iki spor harcarsın (turda bir): Şifa Bulutu (30 ft içindeki dostlar 2d6 + WIS iyileşir), Kök Sal (yanındaki düşmanlar STR kurtulması yapar; başaramayan sonraki turunun sonuna dek Restrained) ya da Spor Saç (yanındaki düşmanlar CON kurtulması yapar: 2d6 zehir hasarı ve 2 tur Poisoned; başarıda yarı hasar, durum yok).', 'As a bonus action spend two spores (once per turn): Healing Cloud (allies within 30 ft regain 2d6 + WIS), Take Root (adjacent foes make a STR save or are Restrained until the end of their next turn) or Spore Burst (adjacent foes make a CON save: 2d6 Poison damage and Poisoned for 2 rounds; half damage and no condition on a success).'),
+    F('spore-hardened', 7, 'Mantar Kanı', 'Fungal Blood', 'Zehir hasarına ve Poisoned durumuna bağışıksın.', 'You are immune to Poison damage and the Poisoned condition.'),
+    F('bounty', 11, 'Olgun Spor', 'Ripe Spores', "Spor zarların 1d8 olur; Şifa Sporu ayrıca 10 tur zehir direnci ve Poisoned'a karşı kurtulma avantajı verir.", 'Your spore dice become 1d8; Healing Spore also grants Poison resistance and advantage on saves against Poisoned for 10 rounds.'),
+    F('web-sense', 11, 'Ağın Sezgisi', 'Web Sense', '30 ft titreşim algısı (Tremorsense): yere değen yaratıkları mantar ağı üzerinden sezersin; yer altındakileri de hedef alabilirsin.', '30 ft Tremorsense: you sense creatures touching the ground through the fungal web and can target burrowed ones.', 'kismi'),
+    F('one-with-web', 15, 'Ağla Bir', 'One with the Web', 'Uzun dinlenmede bir kez, eylemle 1 dakika (10 tur) boyunca seninle yürüyen 15 ft spor aurası: auradaki düşmanlar kendi turlarının başında CON kurtulması yapar (başaramayan 2d6 zehir hasarı alır ve 1 tur Poisoned olur), dostlar 1d8 iyileşir.', 'Once per long rest, as an action, a 15 ft spore aura moves with you for 1 minute (10 rounds): foes in it make a CON save at the start of their turns (2d6 Poison damage and Poisoned for 1 round on a failure), allies regain 1d8.'),
+], beceri=['nature'], uzmanlik=['nature'], eskiAd={'tr': 'Çiftçi', 'en': 'Farmer'})
 URUN = {'id': 'imzaUrun', 'sayi': 'pb', 'yenilenme': 'long'}
 act(s, 'grain', seviye=3, tur='bonus', kaynak=URUN, hedef='allyOrSelf', menzilFt=30, iyilestir={'3': '1d4+$wis', '11': '1d8+$wis'},
-    etkiSeviye={'11': {'name': 'Bereket', 'sure': 10, 'resist': ['poison'], 'saveAdvVs': ['Poisoned'], 'icon': '🌾'}}, ad='Başak', ozellikAdi='provisions')
+    etkiSeviye={'11': {'name': 'Olgun Spor', 'sure': 10, 'resist': ['poison'], 'saveAdvVs': ['Poisoned'], 'icon': '🍄'}}, ad='Şifa Sporu', ozellikAdi='provisions')
 act(s, 'fungus', seviye=3, tur='bonus', kaynak=URUN, hedef='enemy', menzilFt=30, hasar={'zar': {'3': '1d4', '11': '1d8'}, 'tur': 'poison'},
-    etki={'name': 'Mantar', 'sure': 1, 'speedMult': 0.5, 'icon': '🍄'}, ad='Mantar', ozellikAdi='provisions')
-act(s, 'feed', seviye=7, tur='bonus', kaynak=URUN, maliyet=2, hedef='allies', yaricapFt=30, kendisi=True, iyilestir={'7': '2d6+$wis'}, ad='Hasat: Besle', ozellikAdi='harvest')
+    etki={'name': 'Zehir Sporu', 'sure': 1, 'speedMult': 0.5, 'icon': '🍄'}, ad='Zehir Sporu', ozellikAdi='provisions')
+act(s, 'feed', seviye=7, tur='bonus', kaynak=URUN, maliyet=2, hedef='allies', yaricapFt=30, kendisi=True, iyilestir={'7': '2d6+$wis'}, ad='Spor Bulutu: Şifa Bulutu', ozellikAdi='harvest')
 act(s, 'scythe', seviye=7, tur='bonus', kaynak=URUN, maliyet=2, hedef='adjEnemies', save={'yetenek': 'dex', 'dc': ['wis']}, yari=True,
-    hasar={'zar': {'7': '2d6+$wis'}, 'tur': 'slashing'}, ad='Hasat: Orakla', ozellikAdi='harvest')
+    hasar={'zar': {'7': '2d6+$wis'}, 'tur': 'slashing'}, ad='Hasat: Orakla', ozellikAdi='harvest', eski122=True, not_='Yalnız 121 ve altı savaş (eski Çiftçi); 122+ yerine Kök Sal.')
+act(s, 'root', seviye=7, tur='bonus', kaynak=URUN, maliyet=2, hedef='adjEnemies', save={'yetenek': 'str', 'dc': ['wis']},
+    etki={'name': 'Kök Sal', 'sure': 1, 'grants': ['Restrained'], 'icon': '🌱'}, ad='Spor Bulutu: Kök Sal', ozellikAdi='harvest', k122=True,
+    not_='Restrained 1 tur (sonraki turunun sonuna dek; tur sınırlı süre).')
 act(s, 'spores', seviye=7, tur='bonus', kaynak=URUN, maliyet=2, hedef='adjEnemies', save={'yetenek': 'con', 'dc': ['wis']}, yari=True,
-    hasar={'zar': {'7': '2d6'}, 'tur': 'poison'}, etki={'name': 'Spor', 'sure': 2, 'grants': ['Poisoned'], 'icon': '🍄'}, ad='Hasat: Spor Saç', ozellikAdi='harvest',
+    hasar={'zar': {'7': '2d6'}, 'tur': 'poison'}, etki={'name': 'Spor Saç', 'sure': 2, 'grants': ['Poisoned'], 'icon': '🍄'}, ad='Spor Bulutu: Spor Saç', ozellikAdi='harvest',
     not_='"En az bir Mantar" koşulu yok (ürün türü ayrımı tutulmaz; tek sayaç).')
-pas(s, 'spore-hardened', 7, {'name': 'Mantar Tutkunu', 'immune': ['Poisoned'], 'immuneDamage': ['poison'], 'icon': '🍄'})
+act(s, 'one-with-web', seviye=15, tur='action', kaynak={'id': 'imzaAglaBir', 'sayi': 1, 'yenilenme': 'long'}, hedef='self', ad='Ağla Bir', yz='aglaBir', k122=True,
+    kendiEtki={'name': 'Ağla Bir', 'sure': 10, 'icon': '🍄', 'auras': [
+        {'id': 'agla-bir', 'name': 'Ağla Bir', 'radius': 3, 'filter': 'enemies', 'trigger': 'turnStart', 'save': {'ability': 'con', 'dcAb': ['wis']}, 'cesaret': 0,
+         'effect': {'kind': 'effect', 'rounds': 1, 'dice': '2d6', 'type': 'poison', 'effect': {'name': 'Ağla Bir', 'grants': ['Poisoned'], 'icon': '🍄'}}},
+        {'id': 'agla-bir-sifa', 'name': 'Ağla Bir', 'radius': 3, 'filter': 'allies', 'trigger': 'turnStart', 'effect': {'kind': 'heal', 'dice': '1d8'}}]},
+    not_='15 ft aura 10 tur seninle yürür; tur başı düşmana CON kurtulması (Cesaret yok), dostlara 1d8 iyileşme (sen dahil).')
+pas(s, 'spore-hardened', 7, {'name': 'Mantar Kanı', 'immune': ['Poisoned'], 'immuneDamage': ['poison'], 'icon': '🍄'})
+pas(s, 'defensive-spores', 7, {'savunmaSporu': {'kaynak': 'imzaUrun', 'maliyet': 1, 'save': 'con', 'dc': ['wis'], 'durum': 'Poisoned', 'sure': 1}},
+    'Tepki (src/battle/imza122.ts): yakın dövüş isabetiyle hasar alınca 1 spor; saldırana CON kurtulması, başarısızsa sonraki turunun sonuna dek Poisoned.', k122=True)
+pas(s, 'web-sense', 11, {'duyular': {'tremorsense': 30}},
+    'Savaşçının duyularına 30 ft Tremorsense (yer altındakini hedefleme, yapay zekâ); gizlenmişi sezmesi yok (zemine bağlı duyu koşulu ertelendi).', k122=True)
+
+# ---------------- Ranger: Dalgıç (Görev KANCA-122 B3; kural sürümü 122+) ----------------
+# Yeni alt sınıf (ev kuralı değil, her zaman seçilebilir; cinsiyet kısıtı yok). Bütün eylem ve pasifler 122+ savaşta; mekanik
+# `src/battle/imza122.ts` (zıpkın, Halatı Çek, Vurgun, Ağ At) ve ortak etki alanları (swim, climb, waterBreathing, suAltiSaldiri,
+# normalTiles, escapeAdv, darkvisionPlus). Kaynak belge docs/imza-alt-siniflar/imza-ranger-dalgic.md.
+s = 'imza_dalgic'
+sub(s, 'ranger', 'Dalgıç', 'Diver', 'Derinlerin avcısı: zıpkın, halat ve ağla dövüşür', 'Hunter of the deep: fights with harpoon, line and net', [
+    F('deep-breath', 3, 'Derin Nefes', 'Deep Breath', 'Yüzme hızın yürüme hızına eşittir; su altında nefesin tükenmez (boğulmazsın); batıkken silah saldırılarında su altı dezavantajı yoktur; çok derin su seni durdurmaz.', 'Your swimming speed equals your walking speed; you never run out of breath underwater; while submerged your weapon attacks have no underwater disadvantage; very deep water does not stop you.'),
+    F('harpoon-gun', 3, 'Zıpkın Tabancası', 'Harpoon Gun', 'Tabanca kabzalı, yaylı ve halatlı zıpkın fırlatıcın bir özelliktir, envanter silahı değildir (ateşli silah değil). Zıpkını saplayıp halatla kendini çekerek tırmanırsın: yürüme hızına eşit tırmanma hızın vardır; duvar, sur ve uçurumda tırmanma kontrolü atmazsın.', 'Your pistol-gripped, spring-loaded, line-fed harpoon launcher is a feature, not an inventory weapon (not a firearm). You climb by planting the harpoon and hauling yourself up: you have a climbing speed equal to your walking speed and make no climbing checks on walls, ramparts and cliffs.'),
+    F('harpoon', 3, 'Zıpkın', 'Harpoon', "Turda bir kez silah saldırın isabet edince hedef 1d6 ek delici hasar alır ve zıpkınlı olur: senin bir sonraki turunun sonuna dek senden 30 ft'ten fazla uzaklaşamaz. Aynı anda tek zıpkınlı hedefin olur.", 'Once per turn when your weapon attack hits, the target takes 1d6 extra piercing damage and is harpooned: until the end of your next turn it cannot move more than 30 ft away from you. You can have one harpooned target at a time.'),
+    F('reel-in', 3, 'Halatı Çek', 'Reel In', "Bonus eylemle halatı çekersin: zıpkınlı hedef STR kurtulması yapar (DC 8 + yeterlilik + WIS); başaramayan Large ya da daha küçük hedef 15 ft sana doğru çekilir. Hedef Huge ya da daha büyükse kurtulma olmaz: sen ona doğru 15 ft çekilirsin ve bu hareket fırsat saldırısı tetiklemez.", 'As a bonus action you reel in: the harpooned target makes a STR save (DC 8 + proficiency + WIS); a Large or smaller target that fails is pulled 15 ft toward you. If the target is Huge or larger there is no save: you are pulled 15 ft toward it, and this movement provokes no opportunity attacks.'),
+    F('diver-spells', 3, 'Dalgıç Büyüleri', 'Diver Spells', 'Her zaman hazır büyüler: 3. seviyede Fog Cloud, 5. Silence, 9. Water Breathing, 13. Control Water, 17. Cone of Cold.', 'Always prepared spells: Fog Cloud at 3rd level, Silence at 5th, Water Breathing at 9th, Control Water at 13th, Cone of Cold at 17th.'),
+    F('pressure-born', 7, 'Basınca Alışkın', 'Pressure-Born', "Soğuk hasarına dirençlisin; Grappled ve Restrained durumundan kurtulma kontrollerinde avantajlısın; sığ su, çamur ve bataklık zemini sana ek hareket maliyeti getirmez; 60 ft karanlık görüşün olur (zaten varsa +30 ft).", 'You resist cold damage; you have advantage on checks to escape the Grappled and Restrained conditions; shallow water, mud and swamp cost you no extra movement; you gain 60 ft darkvision (+30 ft if you already have it).'),
+    F('net-cast', 7, 'Ağ At', 'Cast Net', "Bonus eylemle 15 ft içindeki Large ya da daha küçük bir yaratığa ağ atarsın: DEX kurtulması (aynı DC); başaramayan 1 dakika Restrained olur. Ağdaki yaratık eylemiyle aynı DC'ye karşı STR (Athletics) kontrolüyle kurtulur. WIS değiştiricin kadar kullanım (en az 1), uzun dinlenmede yenilenir.", 'As a bonus action you throw a net at a Large or smaller creature within 15 ft: DEX save (same DC); on a failure it is Restrained for 1 minute. A netted creature escapes with an action and a STR (Athletics) check against the same DC. Uses equal to your WIS modifier (minimum 1), regained on a long rest.'),
+    F('twin-line', 11, 'Çift Halat', 'Twin Line', 'Zıpkın turda iki kez ayrı hedeflere işler ve ek hasarı 1d8 olur; aynı anda iki zıpkınlı hedefin olabilir. Halatı Çek ikisini birden çeker (her biri ayrı kurtulur).', 'Harpoon applies twice per turn to different targets and its extra damage becomes 1d8; you can have two harpooned targets at a time. Reel In pulls both (each saves separately).'),
+    F('vurgun', 15, 'Vurgun', 'The Bends', 'Halatı Çek ile çektiğin hedefe vurgun indirebilirsin: CON kurtulması (aynı DC); başaramayan 4d8 kuvvet hasarı alır ve bir sonraki turunun sonuna dek Stunned olur, başaran yarı hasar alır. Kullanıp kullanmayacağın çekme başarılı olunca sorulur. WIS değiştiricin kadar kullanım (en az 1), uzun dinlenmede yenilenir.', 'When Reel In pulls a target you can inflict the bends: CON save (same DC); on a failure it takes 4d8 force damage and is Stunned until the end of its next turn, on a success half damage. You are asked once the pull succeeds. Uses equal to your WIS modifier (minimum 1), regained on a long rest.'),
+], kural=False)
+act(s, 'reel-in', seviye=3, tur='bonus', hedef='self', ozel='halat', ad='Halatı Çek', yz='halat', k122=True,
+    not_='Zıpkınlı hedef(ler): L ve küçüğü STR kurtulamazsa 15 ft çekilir; H ve büyüğüne Dalgıç 15 ft çekilir (fırsat saldırısı yok). 15+: çekilen hedefe Vurgun sorulur.')
+act(s, 'net-cast', seviye=7, tur='bonus', kaynak={'id': 'imzaAg', 'sayi': 'wis', 'yenilenme': 'long'}, hedef='enemy', menzilFt=15,
+    save={'yetenek': 'dex', 'dc': ['wis']}, ozel='ag', param={'boyutEnCok': 'L', 'sure': 10}, ad='Ağ At', yz='agAt', k122=True,
+    not_='Large ve küçüğü; başarısız DEX: 10 tur Restrained, eylemle STR (Athletics) kurtulma aynı DC (escapeCheck).')
+pas(s, 'deep-breath', 3, {'name': 'Derin Nefes', 'swim': True, 'waterBreathing': True, 'suAltiSaldiri': True, 'normalTiles': ['w'], 'icon': '🤿'},
+    'Yüzme hızı (etki `swim`: derin su sınırı, yüzücü), su soluma (nefes sayacı yok), batıkken silah saldırısında su altı dezavantajı yok (menzil ötesi ıska kalır), derin suda zorlu arazi yok (yüzme).', k122=True)
+pas(s, 'harpoon-gun', 3, {'name': 'Zıpkın Tabancası', 'climb': True, 'icon': '🪝'}, 'Tırmanma hızı (etki `climb`): tırmanma kontrolü yok.', k122=True)
+pas(s, 'harpoon', 3, {'zipkin': {'zar': {'3': '1d6', '11': '1d8'}, 'tur': 'piercing', 'tasmaFt': 30, 'hedef': {'3': 1, '11': 2}, 'cekFt': 15, 'save': 'str', 'dc': ['wis']}},
+    'İsabet kancası (imzaHit → imza122.ts): turda bir (11+: iki, ayrı hedef), tasma etkisi Dalgıç\'ın sonraki turunun sonuna dek.', k122=True)
+pas(s, 'diver-spells', 3, {'alwaysPrepared': {'3': ['Fog Cloud'], '5': ['Silence'], '9': ['Water Breathing'], '13': ['Control Water'], '17': ['Cone of Cold']}})
+pas(s, 'pressure-born', 7, {'name': 'Basınca Alışkın', 'resist': ['cold'], 'escapeAdv': True, 'normalTiles': ['n', 'b'], 'darkvisionPlus': {'yoksa': 60, 'varsa': 30}, 'icon': '🌊'},
+    'Soğuk direnci, kurtulma kontrolünde avantaj (yakalama ve escapeCheck), sığ su/çamur/batakta zorlu arazi yok, karanlık görüş 60 (varsa +30).', k122=True)
+pas(s, 'vurgun', 15, {'vurgun': {'zar': '4d8', 'tur': 'force', 'save': 'con', 'dc': ['wis']}, 'kaynak': {'id': 'imzaVurgun', 'sayi': 'wis', 'yenilenme': 'long'}},
+    'Halatı Çek ile çekilen hedefe (seçim istemi; yapay zekâ canı en yüksek zıpkınlıya).', k122=True)
 
 # ---------------- Sorcerer: Dunganga ----------------
 s = 'imza_dunganga'
@@ -405,6 +467,7 @@ out = {
     'surumK54': SURUM_K54,
     'surumK54b': SURUM_K54B,
     'surumK54c': SURUM_K54C,
+    'surumK122': SURUM_K122,
     'kapaliOrtam': {'bolgeler': ['derinlikler', 'yeralti', 'hapishane'], 'varyantSozcukleri': ['karanlik', 'los', 'ic'], 'haritalar': ['kale-taht-salonu', 'kasaba-lagim', 'magara', 'magara-genis', 'dungeon', 'orman-heykel-magarasi', 'yeralti-nehri']},
     'eskiKimlik': {'baris-alani': 'imza_birlik'},
     'altSiniflar': alt,

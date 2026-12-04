@@ -31,7 +31,7 @@ describe('görsel galerisi', () => {
     // IBLIS-CUGGUL-KES: bağlanmamış kesimler 7 iblis + 7 sunak + 32 Cuggul + 7 kadim taş ejderhası (EJDERHA-ICE-AKTAR; MONSTER-BOSS-DENGE: 5 Kadim evre bağlandı, SIGMA-GAMMA-YENI-BICIM: + sigmadrake-b, gammadrake-b)
     // KESIM-VE-EKLEME: + 7 Kara Malek rengi + 2 Kaşgarlı Mamut görünümü (bağlanmadı; veri farkı, A1'de güncellenmemişti)
     expect(tabRecords('bagsiz')).toHaveLength(59);
-    expect(tabRecords('altsinif')).toHaveLength(120);
+    expect(tabRecords('altsinif')).toHaveLength(121); // KANCA-122 B3: + Dalgıç (sınıfın taban jetonu)
     expect(tabRecords('nesne').length).toBeGreaterThan(30);
   });
 

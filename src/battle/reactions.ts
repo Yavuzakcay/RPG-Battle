@@ -35,7 +35,7 @@ import { canSeeTarget } from './sight';
 import { applyEvents } from './reduce';
 import { mirrorImageHit } from './mind';
 import { freeSpellResource } from '../rules/classFeatures';
-import type { BattleEvent, BattleState, Combatant, CunningOption, ReactionSpec } from './types';
+import type { AttackOption, BattleEvent, BattleState, Combatant, CunningOption, ReactionSpec } from './types';
 import { globalRule } from './ruleControl';
 import { b94On } from './b94Surum';
 import { gap64 } from './adjacency';
@@ -684,9 +684,10 @@ export function targetedReactions(state: BattleState, attacker: Combatant, targe
  */
 export interface Strikes {
   /** Saldıran hedefe yakın dövüşle erişiyor mu. */
-  can: (state: BattleState, attackerId: string, targetId: string) => boolean;
-  /** Yakın dövüş saldırısı (`attack` verilirse o adlı canavar saldırısı). */
-  strike: (state: BattleState, attackerId: string, targetId: string, rng: Rng, attack?: string) => BattleEvent[];
+  /** KANCA-122: `option` verilirse o saldırı seçeneğinin erişimi/menzili. */
+  can: (state: BattleState, attackerId: string, targetId: string, option?: AttackOption) => boolean;
+  /** Yakın dövüş saldırısı (`attack` verilirse o adlı canavar saldırısı; KANCA-122: saldırı seçeneği verilirse o silah saldırısı). */
+  strike: (state: BattleState, attackerId: string, targetId: string, rng: Rng, attack?: string | AttackOption) => BattleEvent[];
 }
 let strikes: Strikes | null = null;
 export const registerStrikes = (s: Strikes): void => { strikes = s; };

@@ -1,4 +1,45 @@
-# Çiftçi / Farmer: Ranger imza alt sınıfı (ev kuralı, v1.3, 2026-11-05)
+# Cuggul Korucusu / Cuggul Warden: Ranger imza alt sınıfı (eski Çiftçi; Görev KANCA-122, 2026-12-04)
+
+Kimlik aynı: `imza_ciftci` (eski kayıt bozulmaz). Eski ad Çiftçi / Farmer kayıtta `eskiAd`. Kural sürümü 122'den beri bu tasarım;
+121 ve altı savaş (eski kayıt, replay) eski Çiftçi mekaniğiyle (Hasat: Orakla; Savunma Sporu, Ağın Sezgisi, Ağla Bir yok).
+Eski tasarım (v1.3) aşağıda "Eski tasarım" başlığında kayıt olarak durur.
+
+## Kimlik
+Mantar ağının (Cuggul) bekçisi: ağdan topladığı sporlarla dostlarını iyileştirir, düşmanlarını zehirler, köklerle bağlar; zehir
+kanına işlemez, ağ üzerinden yere değeni sezer.
+
+## Özellikler (TR / EN; sayılar `scripts/k50-imza-veri.py`)
+DC: 8 + yeterlilik + WIS. Kaynak: Spor (`imzaUrun`, uzun dinlenmede yeterlilik bonusu kadar).
+
+- **S3 · Ağ Bilgisi / Web Lore:** Doğa becerisinde uzmanlık (`ekBeceriler` + `ekUzmanlik`) ve Şifacı Takımı (hikâye).
+- **S3 · Spor Kesesi / Spore Pouch** (bonus eylem, 1 spor):
+  - *Şifa Sporu / Healing Spore:* 30 ft içinde bir dost ya da sen 1d4 + WIS iyileşir.
+  - *Zehir Sporu / Poison Spore:* 30 ft içinde bir düşmana 1d4 zehir hasarı; sonraki turuna dek hızı yarı.
+- **S7 · Savunma Sporu / Defensive Spores** (tepki, 1 spor): yakın dövüş isabetiyle hasar alınca saldıran CON kurtulması yapar;
+  başaramazsa sonraki turunun sonuna dek Poisoned (`src/battle/imza122.ts`).
+- **S7 · Spor Bulutu / Spore Cloud** (bonus eylem, 2 spor, turda bir):
+  - *Şifa Bulutu:* 30 ft içindeki dostlar 2d6 + WIS iyileşir.
+  - *Kök Sal / Take Root:* bitişik düşmanlar STR kurtulması; başaramayan sonraki turunun sonuna dek Restrained.
+  - *Spor Saç / Spore Burst:* bitişik düşmanlar CON kurtulması: 2d6 zehir + 2 tur Poisoned; başarıda yarı hasar, durum yok.
+- **S7 · Mantar Kanı / Fungal Blood:** zehir hasarına ve Poisoned durumuna bağışıklık.
+- **S11 · Olgun Spor / Ripe Spores:** spor zarları 1d8; Şifa Sporu ayrıca 10 tur zehir direnci ve Poisoned kurtulmasında avantaj.
+- **S11 · Ağın Sezgisi / Web Sense:** 30 ft Tremorsense (savaşçının duyuları; yer altındakini hedefleme ve yapay zekâ). Kısmi:
+  gizlenmiş yaratığı zemin üzerinden sezme (zemine bağlı duyu koşulu) sonraki göreve kaldı.
+- **S15 · Ağla Bir / One with the Web** (eylem, uzun dinlenmede 1): 10 tur seninle yürüyen 15 ft aura; auradaki düşmanlar kendi
+  turlarının başında CON kurtulması (başaramayan 2d6 zehir + 1 tur Poisoned; Cesaret bağışıklığı yok), dostlar (sen dahil) 1d8
+  iyileşir (aura etkisi `heal`, `auraCore.ts`, 122+).
+
+## Yapay zekâ
+Bonus eylemler değerlendiricide (kuru çalıştırma puanı); Ağla Bir ipucu `aglaBir` (15 ft içinde 2+ düşman ya da bir düşman ve
+yaralı dost; `src/battle/imzaAi.ts`). Savunma Sporu tepkisi önerisi: saldıran zaten zehirli ya da Poisoned'a bağışık değilse.
+
+## Denge
+Hunter ile 100 tohum, S3/S7/S11/S15, ±5 hedef; S11/S15 satırları "parti verisi 9'da bitiyor, sonuç güvenilmez". Sonuç
+`harita/belgeler/DENGE.md` (KANCA-122).
+
+---
+
+## Eski tasarım (Çiftçi v1.3; 121 ve altı savaş)
 
 ## Çerçeve
 - Ev kuralı: `houseRule("imza_ciftci")`, varsayılan KAPALI. Ad ve metin özgün; yalnız güç bütçesi SRD Ranger alt sınıfı (Hunter) ile kıyaslanır.

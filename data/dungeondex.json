@@ -4,7 +4,7 @@
   "sayfa": 40,
   "sayfaKalanEnCok": 5,
   "gorunurSuzgec": 6,
-  "altSinifBeklenen": 120,
+  "altSinifBeklenen": 121,
   "buyuSiniflari": { "Brd": "bard", "Clr": "cleric", "Drd": "druid", "Pal": "paladin", "Rgr": "ranger", "Sor": "sorcerer", "Wlk": "warlock", "Wiz": "wizard" },
   "durumlar": [
     { "id": "blinded", "ad": "Blinded" }, { "id": "charmed", "ad": "Charmed" }, { "id": "deafened", "ad": "Deafened" },

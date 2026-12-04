@@ -26,7 +26,7 @@
   },
   "altsinif": {
    "bard/imza_sair:pens-power": "At level 3, you gain proficiency in two more skills.",
-   "ranger/imza_ciftci:spore-hardened": "From level 7, you are unaffected by the Poisoned condition and by Poison damage; fungal spores have no effect on you."
+   "ranger/imza_ciftci:spore-hardened": "From level 7, you are immune to Poison damage and the Poisoned condition; the fungal web in your blood shrugs off poison."
   },
   "buyuSecenek": {
    "control-water/whirlpool": "A whirlpool forms in the target creature's hex (house rule: no water needed). It makes a Strength saving throw when it enters and at the start of its turn; on a failure it takes damage and is grappled (escape with Athletics), on a success it takes half damage.",

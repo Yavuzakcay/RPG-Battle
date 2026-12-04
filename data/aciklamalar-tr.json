@@ -573,7 +573,7 @@
  },
  "altsinif": {
   "bard/imza_sair:pens-power": "3. seviyede iki beceride daha yetkin olursun.",
-  "ranger/imza_ciftci:spore-hardened": "7. seviyeden sonra Poisoned durumundan ve zehir hasarından etkilenmezsin; mantar sporları sana işlemez."
+  "ranger/imza_ciftci:spore-hardened": "7. seviyeden sonra zehir hasarına ve Poisoned durumuna bağışıksın; kanına karışan mantar ağı zehri sana işlemez."
  },
  "invocation": {
   "ascendant-step": "En az 5. seviye Warlock iken Levitate büyüsünü kendine büyü yuvası harcamadan yapabilirsin; kendini havaya kaldırırsın.",

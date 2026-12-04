@@ -43,6 +43,7 @@ import { k73cOn } from './k73cSurum';
 import { breathesWater, breathLimit, deepWaterHex, inWater, mapHasDeepWater, submerged } from './underwaterCore';
 import { BURROW_DEPTH_FT, canBurrow, diggable, tremorsenseFt } from './burrow';
 import { hasSwimSpeed } from './deepWater';
+import { kanca122On } from './kanca122Surum';
 import { k73bOn } from './adjacency';
 import { cageAim, freeShapeAim, freeShapeFor, freeShapeOf, wallAim } from './freeShape';
 import { fissureAim, fissureBudget, fissureClimbCommand } from './fissure';
@@ -2370,6 +2371,9 @@ function decide(state: BattleState, actor: Combatant, end: Command): Command {
   // aşağı atlar (canı en kötü düşme hasarını kaldırıyorsa).
   const dropped = k73bOn(state) ? dropCommand(state, actor, now, canAct) : null;
   if (dropped) return dropped;
+  // Görev KANCA-122 B3 (122+): Dalgıç derin suda yüzeyde, 30 ft içinde suda düşman varken dalar (yalnız Dalgıç).
+  const dove = dalgicDive(state, actor);
+  if (dove) return dove;
   // Kuyruk K73c (sürüm 64+): batık nefesi tükenmeden ya da saldıramıyorsa yüzeye; kazan düşman yalnız hedefe ulaşmak için kazar.
   // Kuyruk K73e (sürüm 65+): YZ kazma (yaklaşma, kaçış, çıkış) ve dalış (kaçınma, yaklaşma, nefes sınırının yarısında çıkış).
   const k73c = k73eOn(state) ? waterCommand65(state, actor, now) ?? burrowCommand65(state, actor, now, canAct)
@@ -3143,6 +3147,16 @@ function burrowCommand65(state: BattleState, actor: Combatant, now: Command | nu
  *   kuralı batık hedefte dezavantaj/ıska); (b) YAKLAŞMA: en yakın düşman batıksa dalar.
  * Süzülen ve uçan su altı sayılmaz (`inWater`).
  */
+/** Görev KANCA-122 B3: Dalgıç dalışı (122+): derin suda yüzeyde, yüzme hızlı, 30 ft içinde suda bir düşman varken −5 ft. */
+function dalgicDive(state: BattleState, actor: Combatant): Command | null {
+  if (actor.imza !== 'imza_dalgic' || !kanca122On(state) || !actor.pos || !mapHasDeepWater(state)) return null;
+  if (!inWater(state, actor) || altitudeOf(actor) !== 0 || !hasSwimSpeed(actor, state)) return null;
+  const pos = actor.pos;
+  if (!foesOf(state, actor).some((f) => f.pos && inWater(state, f) && distance(f.pos, pos) <= 6)) return null;
+  const dive: Command = { type: 'vertical_move', actorId: actor.id, toFt: -5 };
+  return tryCmd(state, actor, dive).ok ? dive : null;
+}
+
 function waterCommand65(state: BattleState, actor: Combatant, now: Command | null): Command | null {
   if (!actor.pos || !mapHasDeepWater(state)) return null;
   if (submerged(state, actor)) {

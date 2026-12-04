@@ -1,0 +1,118 @@
+{
+ "aciklama": "Görev KANCA-122 B2: Fighter alt sınıfı `samuray` (eski Ronin) → Yeniçeri / Janissary. Alt sınıf kimliği ve eşleşen özellik kimlikleri aynı (kaynak `dovus-ruhu` Gülbank'ın havuzu); özellik listesi bu yamadakiyle değişir. Metinler bu görevin tasarımı (paket metni değil). Uygulama: node scripts/ek-yama.mjs docs/ek-yama/kanca122.yama.json; ardından npm run check:icerik. Yeni alanlar (`ekSaldiri.silah`, `ekSaldiri.avantajTakasi`, `olumdenDon.avantajTur`) yalnız kural sürümü 122+ savaşta çalışır; eski kayıtlar savaşçıdaki paket kopyasıyla eski mekaniği korur.",
+ "girdiler": [],
+ "altSiniflar": [
+  {
+   "sinif": "fighter",
+   "altSinif": "samuray",
+   "ad": { "tr": "Yeniçeri", "en": "Janissary" },
+   "rol": { "tr": "Ocak askeri / atış ve saf düzeni", "en": "Corps soldier / volley and battle line" },
+   "eskiAd": { "tr": "Ronin", "en": "Ronin" },
+   "ozellikler": [
+    {
+     "id": "tek-atim", "level": 3,
+     "name": { "tr": "Tek Atım", "en": "Single Shot" },
+     "description": {
+      "tr": "Bonus eylemle bir menzilli saldırı yaparsın (30/90 ft, yetkin; isabette 1d10 + DEX delici hasar). Yanında düşman varken bu saldırı dezavantajlı değildir. Kısa ya da uzun dinlenmede yenilenen 1 kullanım; 10. seviyede 2.",
+      "en": "As a bonus action you make one ranged attack (30/90 ft, proficient; on a hit 1d10 + DEX piercing damage). This attack has no disadvantage for an adjacent enemy. 1 use, regained on a short or long rest; 2 uses at 10th level."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      { "tur": "kaynak", "id": "tek-atim", "sayi": { "3": 1, "10": 2 }, "yenilenme": "kisa" },
+      { "tur": "ekSaldiri", "tetik": "bonus", "hedef": "dusman", "menzilFt": 90,
+        "silah": { "ad": "Tek Atım", "zar": "1d10", "hasarTuru": "piercing", "menzil": [30, 90], "yetenek": "dex", "yakinDezavantajYok": true },
+        "kaynak": { "id": "tek-atim", "maliyet": 1 } }
+     ]
+    },
+    {
+     "id": "savasci-ruhu", "level": 3,
+     "name": { "tr": "Gülbank", "en": "Gülbank (War Cry)" },
+     "description": {
+      "tr": "Bonus eylemle gülbank çekersin: bu tur bütün saldırıların avantajlıdır; sen ve 10 ft içindeki dostların 5 geçici can kazanır (10. seviyede 10, 15. seviyede 15). Uzun dinlenmede yenilenen 3 kullanım.",
+      "en": "As a bonus action you raise the war cry: all your attacks this turn have advantage; you and allies within 10 ft gain 5 temporary hit points (10 at 10th level, 15 at 15th). 3 uses, regained on a long rest."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      { "tur": "kaynak", "id": "dovus-ruhu", "sayi": 3, "yenilenme": "uzun" },
+      { "tur": "zarEtkisi", "tetik": "bonus", "hedef": "kendi", "avantaj": ["saldiri"], "sure": "tur", "kaynak": { "id": "dovus-ruhu", "maliyet": 1 } },
+      { "tur": "gecicCan", "tetik": "bonus", "hedef": "dostlar", "yaricapFt": 10, "miktar": { "3": "5", "10": "10", "15": "15" } }
+     ]
+    },
+    {
+     "id": "saray-adabi", "level": 7,
+     "name": { "tr": "Ocak Terbiyesi", "en": "Corps Discipline" },
+     "description": {
+      "tr": "WIS kurtulmalarında yetkinsin (yeterlilik bonusun eklenir). Ocağın adabı sana İkna becerisi kazandırır (hikâye).",
+      "en": "You are proficient in WIS saving throws (your proficiency bonus is added). The corps' etiquette grants you Persuasion (story)."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      { "tur": "zarEtkisi", "tetik": "pasif", "kurtulmaBonusu": "$pb", "kurtulmalar": ["wis"] }
+     ]
+    },
+    {
+     "id": "saf-tutmak", "level": 7,
+     "name": { "tr": "Saf Tutmak", "en": "Holding the Line" },
+     "description": {
+      "tr": "5 ft içinde bilinci açık bir dostun varken AC'ne +1.",
+      "en": "+1 AC while a conscious ally is within 5 ft of you."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      { "tur": "zarEtkisi", "tetik": "pasif", "acBonusu": 1, "kosul": ["dostBitisik"] }
+     ]
+    },
+    {
+     "id": "yorulmaz-ruh-hizli-hamle", "level": 10,
+     "name": { "tr": "Ulufe", "en": "Ulufe (Pay Day)" },
+     "description": {
+      "tr": "İnisiyatif atıldığında Gülbank kullanımın kalmamışsa 1 kullanım kazanırsın.",
+      "en": "When you roll initiative and have no uses of Gülbank left, you regain 1 use."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      { "tur": "kaynakYenile", "tetik": "savasBasi", "yenile": { "id": "dovus-ruhu", "maliyet": 1 }, "enCok": 1 }
+     ]
+    },
+    {
+     "id": "yaylim", "level": 10,
+     "name": { "tr": "Yaylım", "en": "Volley" },
+     "description": {
+      "tr": "Turda bir kez, Saldırı eyleminin avantajlı bir saldırısında avantajdan vazgeçersen aynı eylemde bir ek saldırı yaparsın.",
+      "en": "Once per turn, when you make an attack with advantage as part of the Attack action, you can forgo the advantage to make one extra attack as part of the same action."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      { "tur": "ekSaldiri", "tetik": "pasif", "avantajTakasi": true, "turdaBir": true }
+     ]
+    },
+    {
+     "id": "kazan-basi", "level": 15,
+     "name": { "tr": "Kazan Başı", "en": "Around the Cauldron" },
+     "description": {
+      "tr": "10 ft içindeki dostların Frightened durumuna bağışıktır ve ölüm kurtulmalarında avantajlıdır.",
+      "en": "Allies within 10 ft of you are immune to the Frightened condition and have advantage on death saving throws."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      { "tur": "aura", "yaricapFt": 10, "suzgec": "dostlar", "etki": "durumBagisikligi", "durumlar": ["Frightened"] },
+      { "tur": "aura", "yaricapFt": 10, "suzgec": "dostlar", "etki": "olumKurtulmaAvantaji" }
+     ]
+    },
+    {
+     "id": "son-nefes", "level": 18,
+     "name": { "tr": "Serdengeçti", "en": "Serdengeçti (Forlorn Hope)" },
+     "description": {
+      "tr": "Uzun dinlenmede bir kez, 0 cana düşecekken 1 canla ayakta kalırsın; bir sonraki turunun sonuna dek saldırıların avantajlıdır.",
+      "en": "Once per long rest, when you would drop to 0 hit points you drop to 1 instead; your attacks have advantage until the end of your next turn."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      { "tur": "kaynak", "id": "serdengecti", "sayi": 1, "yenilenme": "uzun" },
+      { "tur": "olumdenDon", "hp": "1", "avantajTur": 1, "kaynak": { "id": "serdengecti", "maliyet": 1 } }
+     ]
+    }
+   ]
+  }
+ ]
+}

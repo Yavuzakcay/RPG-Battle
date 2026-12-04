@@ -16,6 +16,7 @@ import { globalRule } from './ruleControl';
 import { ruleVersion } from './ruleVersion';
 import { MOTION_VERSION, forcedMove } from './motion';
 import { kanca122On } from './kanca122Surum';
+import { healRoll } from './healMax';
 import { auraDist } from './adjacency';
 import { damageEffect } from './maprules';
 import { saveDice } from './effectDice';
@@ -57,7 +58,9 @@ export type AuraEffect =
   | { kind: 'pull'; ft: number }
   /** Pasif: aldığı iyileşme bu katsayıyla (Cerbones Faz 2; en düşüğü). */
   | { kind: 'healMult'; mult: number }
-  | { kind: 'cleanse'; conditions: string[]; dice?: string; type?: string };
+  | { kind: 'cleanse'; conditions: string[]; dice?: string; type?: string }
+  /** KANCA-122 (122+): auradaki yaratık iyileşir (Cuggul Korucusu Ağla Bir; 121 ve altı işlemez). */
+  | { kind: 'heal'; dice: string };
 export interface AuraSpec {
   id: string;
   name: string;
@@ -238,6 +241,12 @@ function fireAura(state: BattleState, owner: Combatant, spec: AuraSpec, v: Comba
       if (to !== now) out.push({ type: 'moral_changed', targetId: v.id, delta: to - now, moral: to, reason: 'toparlama', byId: owner.id });
     }
     if (e.kind === 'tempHp' && (!e.belowHalf || v.hp < v.maxHp / 2) && e.amount > (v.tempHp ?? 0)) out.push({ type: 'temp_hp', targetId: v.id, amount: e.amount, label: spec.name });
+    // KANCA-122 (122+): iyileştiren aura (eksik canı olan, ölmemiş yaratık).
+    if (e.kind === 'heal' && kanca122On(state) && v.life !== 'dead' && v.hp < v.maxHp) {
+      const now = Math.max(0, v.hp);
+      const amount = Math.max(0, Math.min(healRoll(state, v, e.dice, rng, owner.id), v.maxHp - now));
+      if (amount > 0) out.push({ type: 'healed', actorId: owner.id, targetId: v.id, label: spec.name, amount, targetHpAfter: now + amount });
+    }
   }
   return out;
 }

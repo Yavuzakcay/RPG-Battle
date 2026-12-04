@@ -60,6 +60,8 @@ import { dealtOf, hitHookResults } from './hitHooks';
 import { nonmagicalProfile } from './magicStrike';
 import { edictEvents, sealAutoHit, sealBonus } from './imzaK54c';
 import { brutalAfterEvents, brutalExtra, brutalOptions, brutalReady, type BrutalBlow } from './brutal';
+import { askChoice } from '../rules/choice';
+import { yaylimReady } from './paket/p122';
 import { canSee, isUnderwater } from './maprules';
 import { distance as hexDistance } from '../rules/hex';
 import { markSources, masteryEvents } from './mastery';
@@ -212,7 +214,7 @@ export function hitExtras(
 /** Silah saldırısı (Attack eylemi veya fırsat saldırısı). */
 export function weaponAttackEvents(
   state: BattleState, actor: Combatant, target: Combatant, base: AttackOption, rng: Rng, opportunity = false, redirected = false,
-  opts: { cunning?: CunningOption[]; traitTurns?: Record<string, string>; brutal?: BrutalBlow; brutal2?: BrutalBlow } = {},
+  opts: { cunning?: CunningOption[]; traitTurns?: Record<string, string>; brutal?: BrutalBlow; brutal2?: BrutalBlow; /** KANCA-122: Saldırı eyleminin saldırısı (`attack` komutu). */ action?: boolean } = {},
 ): { ok: true; events: BattleEvent[] } | Failure {
   // Rage: STR saldırısının hasarına Rage hasarı eklenir (isabette). Güçlendirmeler (Sacred Weapon, Magic Weapon):
   // saldırı/hasar bonusu; Radiant seçeneğinde hedefe göre en iyi hasar türü.
@@ -251,7 +253,9 @@ export function weaponAttackEvents(
   // Kuyruk K73c (sürüm 64+, tam SRD): yüzme hızı (SRD listesi dahil) istisnası; hedef batıksa saldıran su dışında olsa da.
   const v64 = k73cOn(state);
   const swimmer = !option.ranged && (v64 ? hasSwimSpeed(actor, state) : !!globalRule(state, 'srdK19') && swimsByTrait(actor, state));
-  const water = (isUnderwater(state, actor) || (v64 && submerged(state, target))) && !swimmer ? underwaterSources(option.ranged, option.damageType, beyond) : { sources: [], autoMiss: false };
+  const water0 = (isUnderwater(state, actor) || (v64 && submerged(state, target))) && !swimmer ? underwaterSources(option.ranged, option.damageType, beyond) : { sources: [], autoMiss: false };
+  // KANCA-122 B3 (Dalgıç Derin Nefes): su altı dezavantajı yok; menzil ötesi ıska (autoMiss) kalır.
+  const water = water0.sources.length && actor.effects?.some((e) => e.suAltiSaldiri) && !option.spell ? { ...water0, sources: [] } : water0;
   const sources = [
     ...environmentSources(env, option.tag, { weapon: true, ranged: option.ranged }),
     ...attackSources({
@@ -281,6 +285,11 @@ export function weaponAttackEvents(
   // Kuyruk 18 H3: Brutal Strike: Reckless sürerken bir STR saldırısında avantajdan vazgeçilir (dezavantajlı olmamalı).
   const brutal = opts.brutal && !opportunity && brutalReady(state, actor, option) && !sources.some((x) => x.effect === 'disadvantage') ? opts.brutal : undefined;
   if (brutal) { const keep = sources.filter((x) => x.effect !== 'advantage'); sources.length = 0; sources.push(...keep); }
+  // Görev KANCA-122 (122+, paket `ekSaldiri.avantajTakasi`, Yeniçeri Yaylım): Saldırı eyleminin avantajlı (dezavantajsız) saldırısında
+  // avantajdan vazgeçilir (oyuncuya sorulur), aynı eylemde bir ek saldırı (`yaylimSpent`). Turda bir.
+  const yayKey = opts.action && !opportunity && !brutal && sources.some((x) => x.effect === 'advantage') && !sources.some((x) => x.effect === 'disadvantage') ? yaylimReady(state, actor) : null;
+  const yaylim = yayKey && askChoice(rng, { actorId: actor.id, label: 'Yaylım: avantajdan vazgeç, ek saldırı', sourceId: target.id, options: [{ id: 'yaylim', label: 'Ek saldırı' }], suggested: 'yaylim' }) === 'yaylim' ? yayKey : null;
+  if (yaylim) { const keep = sources.filter((x) => x.effect !== 'advantage'); sources.length = 0; sources.push(...keep); }
   // Kuyruk K48 (ev kuralı): Karadul Tatlı Tuzak: dönüşülen turun ilk ısırığı büyülü hedefe avantajlı.
   if (snareReady(state, actor, target, option)) sources.push({ effect: 'advantage', reason: 'Tatlı Tuzak' });
   const mode = combineModes(sources);
@@ -336,7 +345,7 @@ export function weaponAttackEvents(
   const widow = result.hit ? karadulHit(state, actor, target, option, { critical: result.critical, weaponRaw: rawDamage }, rng) : null;
   if (widow) bonus = { ...bonus, extras: [...bonus.extras, ...widow.extras], traitTurns: { ...bonus.traitTurns, ...widow.traitTurns } };
   // Kuyruk K50 (ev kuralı): Hüküm, İnfaz, Yıpranmışlığın Gücü (imza alt sınıf saldırı kancası).
-  const sig = result.hit && !option.spell && actor.imza ? imzaHit(state, actor, target, bonus.extras, rawDamage, rng) : null;
+  const sig = result.hit && !option.spell && actor.imza ? imzaHit(state, actor, target, bonus.extras, rawDamage, rng, result.critical) : null;
   if (sig) bonus = { ...bonus, extras: [...bonus.extras, ...sig.extras] };
   // Görev P0: kayıtlı isabet kancaları (ek paket ilkelleri: ek hasar; zorla hareket, durum, işaret saldırıdan sonra).
   const hooked = result.hit && (actor.paket || actor.effects?.some((e) => e.inspireUses?.length)) ? hitHookResults(state, actor, target, { spell: !!option.spell, melee: !option.ranged && !option.spell, ranged: !!option.ranged && !option.spell,
@@ -400,7 +409,7 @@ export function weaponAttackEvents(
     ...(bonus.extras.length > 0 ? { extra: bonus.extras } : {}),
     ...('sneakTurn' in bonus && bonus.sneakTurn ? { sneakTurn: bonus.sneakTurn } : {}),
     ...('frenzyTurn' in bonus && bonus.frenzyTurn ? { frenzyTurn: bonus.frenzyTurn } : {}),
-    ...(bonus.traitTurns || opts.traitTurns || (hit && result.savage) || brutal || sealed || (hit && Object.keys(onceTurns).length) ? { traitTurns: { ...opts.traitTurns, ...bonus.traitTurns, ...(hit ? onceTurns : {}), ...(sealed ? { 'imza:muhur': turnKey(state) } : {}), ...(hit && result.savage ? { 'savage-attacker': turnKey(state) } : {}), ...(brutal ? { 'brutal-strike': turnKey(state) } : {}) } } : {}),
+    ...(bonus.traitTurns || opts.traitTurns || (hit && result.savage) || brutal || sealed || yaylim || (hit && Object.keys(onceTurns).length) ? { traitTurns: { ...opts.traitTurns, ...bonus.traitTurns, ...(hit ? onceTurns : {}), ...(sealed ? { 'imza:muhur': turnKey(state) } : {}), ...(hit && result.savage ? { 'savage-attacker': turnKey(state) } : {}), ...(brutal ? { 'brutal-strike': turnKey(state) } : {}), ...(yaylim ? { [yaylim]: turnKey(state) } : {}) } } : {}),
     ...(brutal ? { brutal } : {}),
     ...(hit && result.savage ? { savage: result.savage } : {}),
     ...(steadyUsed ? { steadyAim: true } : {}),
@@ -832,16 +841,18 @@ function strikeReach(a: Combatant, attack?: string): { option?: AttackOption; in
 
 // Retaliation ve Riposte'un saldırısı (reactions.ts saldırı modüllerini içe aktarmaz).
 registerStrikes({
-  can: (s, attackerId, targetId) => {
+  can: (s, attackerId, targetId, option) => {
     const a = s.combatants[attackerId];
     const t = s.combatants[targetId];
-    const how = a ? strikeReach(a) : null;
+    const how = a ? (option ? { reach: optionReach(option) } : strikeReach(a)) : null;
     return !!a && !!t && !!how && able(a) && isTargetable(t) && checkReach(s, a, t, how.reach).ok;
   },
   strike: (s, attackerId, targetId, rng, attack) => {
     const a = s.combatants[attackerId];
     const t = s.combatants[targetId];
-    const how = a ? strikeReach(a, attack) : null;
+    // KANCA-122: paketin kendi saldırı seçeneği (Tek Atım).
+    if (a && t && attack && typeof attack === 'object') { const r = weaponAttackEvents(s, a, t, attack, rng); return r.ok ? r.events : []; }
+    const how = a ? strikeReach(a, attack as string | undefined) : null;
     if (!a || !t || !how) return [];
     const r = how.option ? weaponAttackEvents(s, a, t, how.option, rng) : monsterAttackEvents(s, a, t, how.index ?? 0, rng);
     return r.ok ? r.events : [];

@@ -8,6 +8,7 @@ import { burrowTargetProblem } from './burrow';
 import { adjacent3D, k73bOn, separated } from './adjacency';
 import { cageBoxBlock } from './forcecage';
 import { inProtectiveAura } from './ruleVersion';
+import { kanca122On } from './kanca122Surum';
 import { matrisOn } from './matrisSurum';
 import { canSeeTarget, knowsWhere } from './sight';
 import { genel96On } from './genel96Surum';
@@ -33,7 +34,8 @@ export type Reach =
   /** Yakın dövüş (ft): 5 = 1 altıgen, uzun erişim 10 = 2 altıgen. */
   | { kind: 'melee'; reachFt: number }
   /** Saldırı zarlı menzilli saldırı: normal menzil ötesi dezavantaj, uzun menzil ötesi yok. */
-  | { kind: 'ranged'; normalFt: number; longFt: number; spell?: boolean; /** Kuyruk S2: saldırının adı (Wind Wall kuşatma mermisi). */ label?: string }
+  | { kind: 'ranged'; normalFt: number; longFt: number; spell?: boolean; /** Kuyruk S2: saldırının adı (Wind Wall kuşatma mermisi). */ label?: string;
+    /** KANCA-122 (122+): yanında düşman varken dezavantaj yok (paket Tek Atım). */ noAdjacentDis?: boolean }
   /** Saldırı zarı olmayan etki (save'li büyü, nefes, iyileştirme): yalnızca menzil sınırı. */
   | { kind: 'effect'; rangeFt: number; /** Mekanik matris K01 (sürüm 83): hedefe zarar vermeyen büyü (`spellHarms`). */ harmless?: boolean };
 
@@ -126,7 +128,7 @@ export function checkReach(
     if (ft > reach.longFt) return fail(`Hedef menzil dışında: ${feetText(d)}, en uzak menzil ${reach.longFt} ft.`);
     // Kuyruk 26: 2+ seviye üstten menzilli saldırıda normal menzil uzar (yükseklik katmanı, yüksek zemin anahtarı).
     if (ft > reach.normalFt + rangeBonusFt(state, attacker.pos, target.pos, { a: attacker, t: target }) + stormRangeBonusFt(state, attacker.pos, target.pos)) sources.push({ effect: 'disadvantage', reason: 'Uzun menzil' });
-    if (enemyAdjacent(state, attacker)) sources.push({ effect: 'disadvantage', reason: 'Yanında düşman (menzilli saldırı)' });
+    if (enemyAdjacent(state, attacker) && !(reach.noAdjacentDis && kanca122On(state))) sources.push({ effect: 'disadvantage', reason: 'Yanında düşman (menzilli saldırı)' });
     // Gece kuyruğu 2 (K28 ortak): şiddetli rüzgâra karşı menzilli saldırı (Game Master: rüzgâr şiddeti; kural sürümü 7).
     if (againstStrongWind(state, attacker.pos, target.pos)) sources.push({ effect: 'disadvantage', reason: 'Şiddetli rüzgâra karşı' });
   }
@@ -151,10 +153,10 @@ export function checkReach(
 }
 
 /** Karakter saldırı seçeneğinin erişimi. Menzil bilgisi olmayan menzilli seçenek sınırsız sayılır. */
-export function optionReach(o: { ranged: boolean; reachFt?: number; range?: [number, number]; label?: string }): Reach {
+export function optionReach(o: { ranged: boolean; reachFt?: number; range?: [number, number]; label?: string; noAdjacentDis?: boolean }): Reach {
   if (!o.ranged) return { kind: 'melee', reachFt: o.reachFt ?? 5 };
   const [normalFt, longFt] = o.range ?? [Infinity, Infinity];
-  return { kind: 'ranged', normalFt, longFt, ...(o.label ? { label: o.label } : {}) };
+  return { kind: 'ranged', normalFt, longFt, ...(o.label ? { label: o.label } : {}), ...(o.noAdjacentDis ? { noAdjacentDis: true } : {}) };
 }
 
 /** Canavar saldırısının erişimi: save'li etki, menzilli saldırı veya yakın dövüş. */

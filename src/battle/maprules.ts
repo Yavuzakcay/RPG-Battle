@@ -839,13 +839,13 @@ export function mapHideSources(state: BattleState): ModeSource[] {
  * Harita kurallarının yürüme maliyeti: tırmanma (`climb`, çıkılan her seviye için) ve derin
  * batak (`bog`, `moveCostPerHex`). Zemin maliyetinden büyükse o geçer.
  */
-export function mapEnterCost(state: BattleState, from: Offset, to: Offset, base: number, climber = false): number {
+export function mapEnterCost(state: BattleState, from: Offset, to: Offset, base: number, climber = false, noBog = false): number {
   let cost = base;
   const climb = ruleOf(state, 'climb');
   const up = tileAt(state, to).height - tileAt(state, from).height;
   if (climb && up > 0 && !climber) cost = Math.max(cost, num(climb, 'heightDiffCost') * up);
   const bog = ruleOf(state, 'bog');
-  if (bog && isBog(state, to)) cost = Math.max(cost, num(bog, 'moveCostPerHex'));
+  if (bog && isBog(state, to) && !noBog) cost = Math.max(cost, num(bog, 'moveCostPerHex'));
   // Kuyruk 29 K28b: şiddetli kar yağışında açık kar zorlu zemin.
   cost = Math.max(cost, snowMoveCost(state, to));
   return cost;

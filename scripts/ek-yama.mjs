@@ -3,6 +3,9 @@
  * `icerik/*.json` paketlerine yazar: sınıf + alt sınıf kimliği (eşit ya da birbirini içeren) + seviye + TR ad eşleşen
  * özelliğin `status` ve `ilkeller` alanı. `$kaynak` belirteci alt sınıfın ilk `kaynak` ilkelinin kimliğine çözülür (yoksa
  * girdi "planli" yazılır). Paket dosyasının önceki hâli `icerik/yama/yedek/` altına kopyalanır. Paket metni okunmaz/yazılmaz.
+ * Görev KANCA-122: yamada isteğe bağlı `altSiniflar` (`sinif`, `altSinif` tam kimlik, `ad`, `rol`, `eskiAd`, `ozellikler`):
+ * alt sınıfın adı/rolü değişir, eski ad `eskiAd` alanına yazılır, özellik listesi yamadakiyle değişir (kimlikler yamada; metin
+ * yamanın kendi tasarım metni). Aynı yama ikinci kez uygulanırsa sonuç aynı.
  * Çalıştırma: `node scripts/ek-yama.mjs [yama.json ...] [--kuru]`; ardından `npm run check:icerik`.
  */
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -45,6 +48,17 @@ for (const y of yamalar) {
     }
     f.status = durum;
     if (ilkeller) f.ilkeller = ilkeller; else if (durum !== 'calisir' && durum !== 'kismi') delete f.ilkeller;
+    touched.add(p);
+    ok++;
+  }
+  for (const a of yama.altSiniflar ?? []) {
+    const hit = packs.flatMap((p) => (p.data.subclasses ?? []).map((s) => ({ p, s }))).find((x) => x.s.class === a.sinif && x.s.id === a.altSinif);
+    if (!hit) { missing.push(`${a.sinif}/${a.altSinif} (alt sınıf)`); continue; }
+    const { p, s } = hit;
+    if (a.ad) s.name = a.ad;
+    if (a.rol) s.role = a.rol;
+    if (a.eskiAd) s.eskiAd = a.eskiAd;
+    s.features = JSON.parse(JSON.stringify(a.ozellikler));
     touched.add(p);
     ok++;
   }

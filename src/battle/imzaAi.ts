@@ -5,17 +5,21 @@
  * - duvar: büyücüye 2–5 altıgen uzaktaki en yakın düşmanla büyücü arasına (düşmanın bir adım önüne) duvar.
  * - zeminDusman: içinde en az 3 düşman olup dost olmayan alan (merkez bir düşman).
  * - cagri: 30 ft içinde en az 2 düşman (Dunganga Çağrısı).
+ * - aglaBir: 15 ft içinde en az 2 düşman ya da bir düşman ve yaralı bir dost (Cuggul Korucusu Ağla Bir; KANCA-122).
  * - plan: 60 ft içinde en az 3 dost (kendisi dahil) varken.
  * - kontrol: düşman sayısı en az 2 ise (Ninni); tek hedefli kontrolde en güçlü (en çok canlı) düşman (Sepet).
  * - hukum: hükümlü yokken en düşük canlı görülen düşman.
  * - ovgu / hiciv (Şair Mısra): yarı canın altındaki ya da çökmüş dosta Övgü; en düşük canlı düşmana Hiciv.
  * - fal / falDusman (Astrolog Yıldız Falı): Uğurlu olmayan en çok saldırılı dost; Uğursuz olmayan en canlı düşman.
  * - bag: bağ yokken 2+ dost yakınken; nobet: bağlı dostlardan biri yaralıyken.
+ * - halat (Dalgıç Halatı Çek; KANCA-122): zıpkınlı hedef varken her tur (zıpkın isabette kendiliğinden; dalış K73e su kararında).
+ * - agAt (Dalgıç Ağ At): 15 ft içinde ağa sığan, ağda olmayan menzilli saldırılı ya da kaçan (canı ≤ %25 ya da Frightened) düşman.
  * Saf.
  */
 import { distance, line, type Offset } from '../rules/hex';
 import { occupantAt, terrainAt } from './movement';
 import type { ImzaSpec } from './imza';
+import { harpoonedBy } from './imza122';
 import type { BattleState, Combatant, Command } from './types';
 
 const zonesOf = (s: BattleState, owner: string, spellId: string) => (s.map?.zones ?? []).filter((z) => z.casterId === owner && z.spellId === spellId);
@@ -29,7 +33,7 @@ export function imzaHintCmds(state: BattleState, actor: Combatant, key: string, 
   // Eylem harcayan kontrol/zemin ipuçları güçlü büyünün yerine geçmesin: 3.+ seviye slot dururken yalnız çok hedefte.
   const bigSlots = actor.spellSlots.slice(2).some((n) => n > 0);
   // Y1: değerlendirici (`ai/evaluate.ts`) slotla imza eylemini puanla karşılaştırır; kapı yalnız eski kural zincirinde.
-  if (opts.gate !== false && spec.tur === 'action' && bigSlots && spec.yz !== 'cagri' && spec.yz !== 'plan' && spec.yz !== 'nobet') {
+  if (opts.gate !== false && spec.tur === 'action' && bigSlots && spec.yz !== 'cagri' && spec.yz !== 'aglaBir' && spec.yz !== 'plan' && spec.yz !== 'nobet') {
     const r = Math.floor(Number(spec.yaricapFt ?? spec.param?.yaricapFt ?? 30) / 5);
     if (spec.hedef === 'enemy' || spec.yz === 'duvar' || near(me, r).length < 3) return [];
   }
@@ -56,6 +60,11 @@ export function imzaHintCmds(state: BattleState, actor: Combatant, key: string, 
     }
     case 'cagri':
       return near(me, 6).length >= 2 ? [cmd({})] : [];
+    case 'aglaBir': {
+      const n = near(me, 3).length;
+      const hurt = allies.some((a) => a.pos && distance(me, a.pos) <= 3 && a.hp <= a.maxHp * 0.6);
+      return n >= 2 || (n >= 1 && hurt) ? [cmd({})] : [];
+    }
     case 'plan':
       return allies.filter((a) => a.pos && distance(me, a.pos) <= 12).length >= 3 ? [cmd({})] : [];
     case 'kontrol': {
@@ -95,6 +104,14 @@ export function imzaHintCmds(state: BattleState, actor: Combatant, key: string, 
     case 'nobet': {
       const bonded = allies.filter((c) => c.effects?.some((e) => e.id === `imza:imza_birlik/forge-bond:${actor.id}`));
       return bonded.length >= 2 && bonded.some((c) => c.hp <= c.maxHp * 0.5 && !(c.tempHp ?? 0)) ? [cmd({})] : [];
+    }
+    case 'halat':
+      return harpoonedBy(state, actor.id).length ? [cmd({})] : [];
+    case 'agAt': {
+      const ranged = (f: Combatant) => !!f.weaponOptions?.some((o) => o.ranged) || f.spellSlots.some((n) => n > 0);
+      const fleeing = (f: Combatant) => f.hp <= f.maxHp * 0.25 || f.conditions.includes('Frightened');
+      return foes.filter((f) => f.pos && distance(me, f.pos) <= 3 && !f.conditions.includes('Restrained') && (ranged(f) || fleeing(f)))
+        .sort((a, b) => b.hp - a.hp).slice(0, 3).map((f) => cmd({ targetId: f.id }));
     }
     default:
       return [];

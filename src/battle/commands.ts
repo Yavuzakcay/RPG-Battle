@@ -98,6 +98,7 @@ import './katalog109';
 import './katalog109Alan';
 import { executeDropItem, executePickUp, unconsciousDropEvents } from './heldItems';
 import { allyStoredOwner } from './paket/p11cast';
+import { yaylimSpent } from './paket/p122';
 import { executeDropBlade } from './s2spells';
 import { spendSlot } from './slots';
 import { heldFollow, mechanicsAt } from './spellVersion';
@@ -261,6 +262,8 @@ function executeBase(state: BattleState, cmd: Command, ctx: CommandContext, rng:
   let { state: next, events } = result;
   if (sanct && !sanct.blocked) { next = applyEvents(state, [...sanct.events, ...events]); events = [...sanct.events, ...events]; }
   if (spent) {
+    // Görev KANCA-122 (122+): avantaj takası (paket Yaylım) yapıldıysa aynı eylemde bir ek saldırı.
+    if (cmd.type === 'attack') spent = yaylimSpent(state, spent, events);
     next = applyEvents(next, [spent]);
     events = [...events, spent];
   }
@@ -1042,7 +1045,7 @@ function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, r
   // Kuyruk 18 H3: Tactical Master (Fighter 9): ustalığı olan silahta saldırı başına Push, Sap ya da Slow.
   const tm = cmd.mastery && TACTICAL.includes(cmd.mastery) && actor.traits?.includes('tactical-master') && cmd.option.mastery && globalRule(state, 'tacticalMaster');
   const option = tm ? { ...cmd.option, mastery: cmd.mastery as NonNullable<typeof cmd.option.mastery> } : cmd.option;
-  const r = weaponAttackEvents(state, actor, target, option, rng, false, false, { ...(cmd.cunning?.length ? { cunning: cmd.cunning } : {}), ...(cmd.brutal ? { brutal: cmd.brutal } : {}), ...(cmd.brutal2 ? { brutal2: cmd.brutal2 } : {}) });
+  const r = weaponAttackEvents(state, actor, target, option, rng, false, false, { ...(cmd.cunning?.length ? { cunning: cmd.cunning } : {}), ...(cmd.brutal ? { brutal: cmd.brutal } : {}), ...(cmd.brutal2 ? { brutal2: cmd.brutal2 } : {}), action: true });
   if (!r.ok) return r;
   // Kuyruk 19: Grappler feat'i Punch and Grab: Attack eylemindeki Unarmed Strike isabetinde hasar + Grapple (turda bir kez).
   if (cmd.grab && punchAndGrabReady(state, actor, option) && r.events.some((e) => e.type === 'attack_resolved' && e.hit && e.targetId === target.id)) {

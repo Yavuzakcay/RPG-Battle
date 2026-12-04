@@ -55,7 +55,10 @@ export function executeEscape(state: BattleState, actor: Combatant, rng: Rng): C
     // Kuyruk A6: Phantasmal Force'ta Study eylemi INT (Investigation).
     const skill = held.escapeCheck.skill ?? 'athletics';
     const bonus = skillBonus(actor, skill);
-    const mode = checkMode(actor, skill, checkBase(state, actor, 'normal', skill));
+    const mode0 = checkMode(actor, skill, checkBase(state, actor, 'normal', skill));
+    // KANCA-122 B3 (Dalgıç Basınca Alışkın): Restrained kurtulmasında avantaj (avantaj ile dezavantaj birbirini götürür).
+    const adv = skill !== 'investigation' && !!actor.effects?.some((e) => e.escapeAdv);
+    const mode = !adv ? mode0 : mode0 === 'disadvantage' ? 'normal' : 'advantage';
     const d = rollD20(mode, rollTag(rng, { kind: 'check', by: actor.id, bonus }));
     const { total: total0, extra } = finishCheck(actor, skill, d.kept, bonus, dc, mode, rng);
     // Görev B94 (sürüm 94+): Cutting Words başarılı kontrolü çevirebilir.

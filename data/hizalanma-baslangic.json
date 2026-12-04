@@ -321,8 +321,16 @@
    "duzen": 5,
    "iyilik": 10,
    "gerekce": {
-    "tr": "Tarla ve komşu",
-    "en": "Field and neighbour"
+    "tr": "Mantar ağı ve komşu",
+    "en": "Fungal web and neighbour"
+   }
+  },
+  "imza_dalgic": {
+   "duzen": 0,
+   "iyilik": 5,
+   "gerekce": {
+    "tr": "Deniz, av ve tayfa",
+    "en": "Sea, hunt and crew"
    }
   },
   "imza_dunganga": {

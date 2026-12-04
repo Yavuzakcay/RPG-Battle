@@ -327,6 +327,16 @@ export function subclassRows(): { rows: GRow[]; loaded: number; total: number } 
         ...(missing.length ? { eksik: `${missing.length} jeton yok`, oneri: missing.slice(0, 3).join(' ') } : shared.length ? { eksik: `hücre paylaşılıyor (${shared.join(', ')})`, oneri: `characters/<ırk>-<cinsiyet>-${T.sinif}-<yeni hücre>.webp` } : {}) });
     }
   }
+  // Görev KANCA-122 B3: jeton tablosunda hücresi olmayan yüklü alt sınıf (Dalgıç) oyunda sınıfın taban jetonunu kullanır.
+  const seen = new Set(rows.map((r) => r.id));
+  for (const [sid, L] of loaded) {
+    if (seen.has(sid) || KALDIRILAN.has(sid)) continue;
+    const nm = displayName(L.s.name, L.c);
+    const file = `human-male-${L.c}.webp`;
+    rows.push({ cat: 'altsinif', id: sid, ad: nm?.tr || nm?.en || sid, kaynak: 'jeton', ref: `characters/${file}`, durum: chars.has(file) ? 'genel' : 'yedek',
+      gorunum: { raceId: 'human', classId: L.c, subclassId: sid, gender: 'erkek' }, tur: `${L.c} alt sınıfı`, not: 'alt sınıf jetonu yok: sınıfın taban jetonu',
+      eksik: 'alt sınıf jetonu yok', oneri: `characters/<ırk>-<cinsiyet>-${L.c}-<yeni hücre>.webp` });
+  }
   return { rows: rows.sort((a, b) => a.id.localeCompare(b.id)), loaded: rows.filter((r) => loaded.has(r.id)).length, total: rows.length };
 }
 

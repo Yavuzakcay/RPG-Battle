@@ -1,5 +1,5 @@
 /**
- * Görev AS2: 120 alt sınıf (108 paket + 12 bizim: 11 imza + Karadul Çemberi). Sayım yerel `icerik/ek-<sınıf>.json`
+ * Görev AS2: 121 alt sınıf (108 paket + 13 bizim: 12 imza + Karadul Çemberi; KANCA-122 B3: + Dalgıç). Sayım yerel `icerik/ek-<sınıf>.json`
  * dosyalarıyla (depoya girmez; klasör yoksa CI ve temiz kopyada atlanır). Paket dosyalarında 108 alt sınıf: yalnız Barış Alanı
  * (2026-11-21 ad temizliği; kimliği `eskiKimlik` ile Birlik Manastırı'na yönlenir) paket dosyasında yok. Yaşam Manastırı
  * (`life-domain`) pakette kalır (2026-11-22 kullanıcı kararı: yalnız Barış Alanı kaldırılmıştı). Ayrıca SRD'nin 12
@@ -23,11 +23,11 @@ const SRD = (fixture as unknown as { subclasses: SubclassDef[] }).subclasses;
 /** Görev kararı: sınıf başına yerelleştirilen (paket) + bizim (imza/Karadul). */
 const EXPECTED: Record<string, [number, number]> = {
   barbarian: [8, 1], bard: [8, 1], cleric: [7, 1], druid: [7, 1], fighter: [10, 1], monk: [10, 1],
-  paladin: [9, 1], ranger: [8, 1], rogue: [9, 1], sorcerer: [8, 1], warlock: [10, 1], wizard: [14, 1],
+  paladin: [9, 1], ranger: [8, 2], rogue: [9, 1], sorcerer: [8, 1], warlock: [10, 1], wizard: [14, 1],
 };
 const mem = () => { const m = new Map<string, string>(); return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => { m.set(k, v); } }; };
 
-describe.skipIf(!HAS)('Görev AS2: 120 alt sınıf (yerel icerik/)', () => {
+describe.skipIf(!HAS)('Görev AS2: 121 alt sınıf (yerel icerik/)', () => {
   const saved = [...classData.subclasses];
   let rows: ReturnType<typeof applyStoredContent> = [];
   beforeAll(async () => {
@@ -48,14 +48,14 @@ describe.skipIf(!HAS)('Görev AS2: 120 alt sınıf (yerel icerik/)', () => {
     expect(rows.some((r) => r.pack.subclasses.some((s) => s.id === 'baris-alani'))).toBe(false);
     expect(rows.some((r) => r.pack.subclasses.some((s) => s.id === 'life-domain'))).toBe(true);
   });
-  it('108 + 12 = 120, sınıf başına beklenen sayılar; Barış Alanı listede yok', () => {
+  it('108 + 13 = 121, sınıf başına beklenen sayılar; Barış Alanı listede yok', () => {
     let total = 0;
     for (const [cls, [pack, own]] of Object.entries(EXPECTED)) {
       const list = visibleSubclasses(cls);
       expect([cls, list.filter((s) => !s.ev).length, list.filter((s) => s.ev).length]).toEqual([cls, pack, own]);
       total += list.length;
     }
-    expect(total).toBe(120);
+    expect(total).toBe(121);
     expect(Object.values(EXPECTED).reduce((n, [p]) => n + p, 0)).toBe(108);
     expect(visibleSubclasses('cleric').some((s) => s.id === 'baris-alani')).toBe(false);
     expect(findSubclass('cleric', 'baris-alani')?.id).toBe('imza_birlik');

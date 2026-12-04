@@ -516,6 +516,16 @@ export interface ActiveEffect {
   untilOwnTurnEnd?: boolean;
   /** KANCA-122: taşıyanın bir sonraki turunun başında biter (zarEtkisi `tepkiYok`: "bir sonraki turunun başına kadar"). */
   untilOwnTurnStart?: boolean;
+  /** KANCA-122 B3 (Dalgıç Derin Nefes): su soluma (nefes sayacı yok; `breathesWater`). */
+  waterBreathing?: boolean;
+  /** KANCA-122 B3 (Dalgıç Derin Nefes): batıkken/suda silah saldırısında su altı dezavantajı yok (menzil ötesi ıska kalır). */
+  suAltiSaldiri?: boolean;
+  /** KANCA-122 B3 (Dalgıç): bu zemin harflerinde zorlu arazi ve harita yürüme ek maliyeti (batak) yok. */
+  normalTiles?: string[];
+  /** KANCA-122 B3 (Dalgıç Basınca Alışkın): Grappled/Restrained kurtulma kontrollerinde avantaj. */
+  escapeAdv?: boolean;
+  /** KANCA-122 B3: savaşçıyı zıpkınlayan Dalgıç ve zıpkının tur anahtarı (`imza122.ts`). */
+  zipkin?: { by: string; turn: string };
   /** Kuyruk 41b: Dikkat dağıt: pasif Algı cezası (gizlenme ve alarm). */
   perceptionPenalty?: number;
   /** Görev B1: jetondaki simge (seçenekli biçimde; verilmezse büyünün simgesi). */
@@ -1760,6 +1770,8 @@ export interface AttackOption {
   enchant?: number;
   /** Görev SORCERER: bu saldırının isabetinde ek zar (True Strike 5+ seviye Radiant). */
   hitExtra?: { label: string; expr: string; type: string };
+  /** Görev KANCA-122 (122+; paket `ekSaldiri.silah.yakinDezavantajYok`): yanında düşman varken menzilli saldırı dezavantajsız. */
+  noAdjacentDis?: boolean;
 }
 
 /** Görev DRUID: Wild Shape biçiminin savaş değerleri. */

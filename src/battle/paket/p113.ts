@@ -315,6 +315,11 @@ export function deathReturnExtras(state: BattleState, me: Combatant, feat: Paket
     const n = Math.max(0, rollDice(formul(p.gecicCan, me), rollTag(rng, { by: me.id })).total);
     if (n > 0) out.push({ type: 'temp_hp', targetId: me.id, amount: n, label: name });
   }
+  // KANCA-122 (122+): ayakta kalınca bir sonraki turunun sonuna dek saldırıları avantajlı (Yeniçeri Serdengeçti).
+  if (typeof p.avantajTur === 'number' && p.avantajTur > 0 && kanca122On(state)) {
+    out.push({ type: 'effect_added', targetId: me.id, effect: { id: `pk-avantajTur:${feat.key}#${i}:${me.id}`, name, sourceId: me.id, attackAdv: true,
+      until: state.round + p.avantajTur, untilOwnTurnEnd: true, icon: '⚔' } });
+  }
   if (p.patlama && typeof p.patlama === 'object') {
     const s1 = applyEvents(state, out);
     const r = alanKurtulmaRun(s1, s1.combatants[me.id] as Combatant, p.patlama as Record<string, unknown>, name, `p113:${feat.key}#${i}`, rng);

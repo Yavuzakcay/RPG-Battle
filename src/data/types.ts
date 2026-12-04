@@ -1354,6 +1354,10 @@ export interface SubclassDef {
   replaces?: string[];
   /** Kuyruk K48: alt sınıf seviyesinde ek beceri yetkinlikleri. */
   ekBeceriler?: string[];
+  /** Görev KANCA-122: alt sınıf seviyesinde beceri uzmanlığı (yetkinlik bonusu iki kat; Cuggul Korucusu: Nature). */
+  ekUzmanlik?: string[];
+  /** Görev KANCA-122: yeniden adlandırılan alt sınıfın eski adı (kayıt; Çiftçi → Cuggul Korucusu). Yalnız bilgi. */
+  eskiAd?: LocalText;
   /** Kuyruk K50: imza alt sınıfın ev kuralı kimliği (`imza_<ad>`); null her zaman açık (Birlik Manastırı). Görev AS2: yalnız
    * kural sürümü < 78 savaşta (eski kayıt/replay) kapı; 78+ hep açık. */
   evKurali?: string | null;

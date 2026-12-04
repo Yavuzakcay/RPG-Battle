@@ -51,8 +51,8 @@ function arena(a: Combatant, opts: { on?: boolean; kuralSurumu?: number; mapId?:
 const use = (feature: string, targetId?: string): Command => ({ type: 'use_feature', actorId: 'A', feature, ...(targetId ? { targetId } : {}) });
 
 describe('imza: kayıt ve kural', () => {
-  it('11 alt sınıf kayıtta; Birlik Manastırı eski "baris-alani" kimliğiyle de bulunur', () => {
-    expect(classData.subclasses.filter((s) => s.evKurali !== undefined)).toHaveLength(11);
+  it('12 alt sınıf kayıtta (KANCA-122: + Dalgıç); Birlik Manastırı eski "baris-alani" kimliğiyle de bulunur', () => {
+    expect(classData.subclasses.filter((s) => s.evKurali !== undefined)).toHaveLength(12); // KANCA-122 B3: + Dalgıç
     expect(findSubclass('cleric', 'baris-alani')?.id).toBe('imza_birlik');
   });
   it('kural kapalıyken (sürüm 77) ya da eski sürümde (22) özellik yok; 78+ kapı yok; Birlik Manastırı kuralsız ama sürüme bağlı', () => {
@@ -77,7 +77,7 @@ describe('imza: kayıt ve kural', () => {
 });
 
 describe('imza: alt sınıf eylemleri', () => {
-  it('Çiftçi: Başak iyileştirir, Mantar zehirler ve yavaşlatır, Mantar Tutkunu zehir bağışıklığı; replay aynı', () => {
+  it('Cuggul Korucusu (eski Çiftçi): Şifa Sporu iyileştirir, Zehir Sporu zehirler ve yavaşlatır, Mantar Kanı zehir bağışıklığı; replay aynı', () => {
     const r = arena(hero('ranger', 'imza_ciftci', 7));
     expect(r.c('A').effects?.some((e) => e.immune?.includes('Poisoned'))).toBe(true);
     const n0 = r.c('A').resources.imzaUrun ?? 0;
@@ -87,7 +87,7 @@ describe('imza: alt sınıf eylemleri', () => {
     r.state = { ...r.state, combatants: { ...r.state.combatants, A: { ...r.c('A'), economy: { ...r.c('A').economy, bonus: false } } } };
     r.do(use('imza:imza_ciftci/fungus', 'B'));
     expect(r.c('B').hp).toBeLessThan(60);
-    expect(r.c('B').effects?.some((e) => e.name === 'Mantar' && e.speedMult === 0.5)).toBe(true);
+    expect(r.c('B').effects?.some((e) => e.name === 'Zehir Sporu' && e.speedMult === 0.5)).toBe(true);
     expect(r.c('A').resources.imzaUrun).toBe(n0 - 2);
     expect(replay(r.events)).toEqual(r.state);
   });

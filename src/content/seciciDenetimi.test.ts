@@ -30,18 +30,19 @@ describe('alt sınıf seçici denetimi (fikstür)', () => {
     for (const gender of ['erkek', 'kadin']) expect(subclassesOf('cleric').filter((x) => genderVisible(x, { gender })).map((x) => x.id)).toEqual(expect.arrayContaining(['life-domain', 'imza_birlik']));
     expect(defaultSubclass('cleric')).toBe('life-domain');
   });
-  it('sınıf başına sayı: fikstür + bizim imza (+ Karadul Druid\'te, yalnız kadına); toplam 12 SRD + 12 bizim', () => {
+  it('sınıf başına sayı: fikstür + bizim imza (+ Karadul Druid\'te, yalnız kadına); toplam 12 SRD + 13 bizim (KANCA-122 B3: Ranger: Cuggul Korucusu + Dalgıç)', () => {
     let total = 0;
     for (const cls of CLASSES) {
       const all = visibleSubclasses(cls);
       expect(all.filter((s) => !s.ev).length, cls).toBe(1);
-      expect(all.filter((s) => s.ev).length, cls).toBe(1);
+      const own = cls === 'ranger' ? 2 : 1;
+      expect(all.filter((s) => s.ev).length, cls).toBe(own);
       total += all.length;
       // Cinsiyet kuralı yalnız Karadul (kadın) ve İmparator (erkek): öteki sınıflarda iki cinsiyet aynı listeyi görür.
       const m = all.filter((s) => genderVisible(s, { gender: 'erkek' })).length, f = all.filter((s) => genderVisible(s, { gender: 'kadin' })).length;
-      expect([cls, m, f]).toEqual([cls, cls === 'druid' ? 1 : 2, cls === 'fighter' ? 1 : 2]);
+      expect([cls, m, f]).toEqual([cls, cls === 'druid' ? 1 : 1 + own, cls === 'fighter' ? 1 : 1 + own]);
     }
-    expect(total).toBe(24);
+    expect(total).toBe(25);
   });
   it('adlar: kimlik başına TR ve EN ad dolu, görünen ad boş değil, sınıf içinde yinelenen kimlik ve görünen ad yok; Barış Alanı seçicide yok', () => {
     for (const cls of CLASSES) {

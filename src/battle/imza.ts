@@ -29,6 +29,7 @@ import { k54Problem, k54Special } from './imza54x';
 import { unbrokenGuard } from './imzaBirlik';
 import { freeVerdict } from './imzaInfazci';
 import { woundedHeartPatch } from './imzaK54c';
+import { darkvisionPlusFt, halatEvents, halatProblem, harpoonHit, netEvents, netProblem } from './imza122';
 import type { Offset } from '../rules/hex';
 import { resolveSave } from '../rules/attack';
 import { adjustDamage } from '../rules/damage';
@@ -47,7 +48,7 @@ export interface ImzaSpec {
   yalnizIsaretli?: string; save?: { yetenek: Ability; dc: Ability[]; dezVs?: string[]; dezEtki?: string[] }; yari?: boolean; cesaret?: number;
   hasar?: { zar: Record<string, string>; tur: string }; hasarHep?: boolean; iyilestir?: Record<string, string>; tempHp?: string; moral?: number;
   etki?: Etki; etkiSeviye?: Record<string, Etki>; kendiEtki?: Etki; temizle?: string[]; itme?: number; bag?: boolean;
-  ozel?: 'buyruk' | 'buyrukYer' | 'havuz' | 'zihin' | 'zihinNesne' | 'firlat' | 'duvar' | 'isaret' | 'zemin' | 'plan' | 'ferman' | 'yolAdimi';
+  ozel?: 'buyruk' | 'buyrukYer' | 'havuz' | 'zihin' | 'zihinNesne' | 'firlat' | 'duvar' | 'isaret' | 'zemin' | 'plan' | 'ferman' | 'yolAdimi' | 'halat' | 'ag';
   acikHava?: boolean; dostlarDahil?: boolean; efsaneviBasariSure?: number;
   /** Kuyruk K54 (sürüm 25+): yeni eylem; eski savaşta yok. `etki25` sürüm 25'te `etki` yerine (Son Ders aurası). */
   k54?: boolean; etki25?: Etki; menzilSeviye?: Record<string, number>; boyutEnCok?: string; kip?: string; mesafe?: number;
@@ -128,8 +129,20 @@ export function withImza(state: BattleState): BattleState {
     const feats = feats0.filter((f) => specLive(IMZA_SPECS[f.key], v));
     if (feats.length !== feats0.length) c = { ...c, features: feats };
     const adds: ActiveEffect[] = pasifler(c).filter((p) => typeof p.etki.name === 'string' && !(old && p.k54) && v >= (p.surumMin ?? 0))
-      .map((p) => { const out: Record<string, unknown> = { ...p.etki, id: `imza:${p.sinif}/${p.ozellik}`, name: p.etki.name as string, sourceId: c.id }; resolveAuras(out, c); return out as unknown as ActiveEffect; });
-    const withFx = adds.length ? { ...c, effects: [...(c.effects ?? []), ...adds] } : c;
+      .map((p) => {
+        const out: Record<string, unknown> = { ...p.etki, id: `imza:${p.sinif}/${p.ozellik}`, name: p.etki.name as string, sourceId: c.id };
+        resolveAuras(out, c);
+        // Görev KANCA-122 B3 (Dalgıç Basınca Alışkın): karanlık görüş yoksa 60 ft, varsa +30 ft.
+        if (out.darkvisionPlus) { out.darkvision = darkvisionPlusFt(c, out.darkvisionPlus as { yoksa: number; varsa: number }); delete out.darkvisionPlus; }
+        return out as unknown as ActiveEffect;
+      });
+    const withFx0 = adds.length ? { ...c, effects: [...(c.effects ?? []), ...adds] } : c;
+    // Görev KANCA-122 (122+): pasif duyular (Cuggul Korucusu Ağın Sezgisi: Tremorsense; en büyüğü).
+    const duyu = pasifler(c).filter((p) => p.etki.duyular && v >= (p.surumMin ?? 0)).map((p) => p.etki.duyular as Record<string, number>);
+    const withFx = duyu.length ? { ...withFx0, senses: duyu.reduce<NonNullable<Combatant['senses']>>((acc, d) => {
+      for (const [k, ft] of Object.entries(d)) (acc as Record<string, number>)[k] = Math.max((acc as Record<string, number>)[k] ?? 0, ft);
+      return acc;
+    }, { ...(withFx0.senses ?? {}) }) } : withFx0;
     // Kuyruk K54c: Yaralı Kalp tavanı (Moral kapalıyken Yıpranma havuzu aynı alanlarla).
     const wh = woundedHeartPatch(state, withFx);
     combatants[id] = wh ? { ...withFx, ...wh } : withFx;
@@ -244,6 +257,9 @@ export function imzaProblem(state: BattleState, actor: Combatant, f: UsableFeatu
     if (!canReact(ally0)) return `${nm} tepkisini kullandı.`;
   }
   if (spec.ozel === 'buyrukYer') return decreeMoveProblem(state, t[0], to);
+  // Görev KANCA-122 B3 (Dalgıç): Halatı Çek zıpkınlı hedef ister; Ağ At boyut sınırı.
+  if (spec.ozel === 'halat') return halatProblem(state, actor);
+  if (spec.ozel === 'ag') return netProblem(t[0], spec.param);
   return k54Problem(state, actor, spec, t, to);
 }
 
@@ -306,6 +322,9 @@ export function executeImza(state: BattleState, actor: Combatant, f: UsableFeatu
     const guard = unbrokenGuard(state, actor);
     return finish(state, [...events, { type: 'hp_pool_created', poolId: `imza-birlik-${actor.id}`, memberIds: ids, hp, max, label: spec.ad, ...(guard ? { guard } : {}) }]);
   }
+  // Görev KANCA-122 B3 (Dalgıç): Halatı Çek (zıpkınlı hedefleri çek; 15+ Vurgun) ve Ağ At.
+  if (spec.ozel === 'halat') { const s1 = applyEvents(state, events); return finish(state, [...events, ...halatEvents(s1, s1.combatants[actor.id] as Combatant, rng)]); }
+  if (spec.ozel === 'ag' && spec.save && targets[0]) return finish(state, [...events, ...netEvents(state, actor, targets[0], spec.save, spec.param, rng)]);
   const dc = spec.save ? imzaDc(actor, spec.save.dc) : 0;
   // Kuyruk K54: altıgen/özel eylemler (Zihin Gücü nesne ve fırlatma, Çizili Duvar, Mevzi İşareti, Kuşbakışı…).
   const special = k54Special(state, actor, spec, f.key, targets, to, dc, rng);
@@ -424,7 +443,7 @@ function decreeMoveProblem(state: BattleState, ally: Combatant | undefined, to: 
  * (hükümlüye Sneak Attack'lı isabet, uzun dinlenmede bir: zarlar en yüksek ve eşikte CON kurtulması ya da ölüm),
  * Yıpranmışlığın Gücü (öfkedeyken +min(PB, ⌊eksik puan / 2⌋)).
  */
-export function imzaHit(state: BattleState, actor: Combatant, target: Combatant, extras: ExtraDamage[], weaponRaw: number, rng: Rng): { extras: ExtraDamage[]; after: BattleEvent[] } | null {
+export function imzaHit(state: BattleState, actor: Combatant, target: Combatant, extras: ExtraDamage[], weaponRaw: number, rng: Rng, critical = false): { extras: ExtraDamage[]; after: BattleEvent[] } | null {
   const sub = imzaOf(actor);
   if (!sub || !imzaOn(state, sub)) return null;
   const out: ExtraDamage[] = [];
@@ -458,6 +477,9 @@ export function imzaHit(state: BattleState, actor: Combatant, target: Combatant,
     const bonus = Math.min(actor.proficiency, Math.floor((cap - now) * y.carpan));
     if (bonus > 0) out.push({ label: 'Yıpranmışlığın Gücü', rolls: [], raw: bonus, applied: adjustDamage(bonus, extras[0]?.type ?? '', profileOf(target)).amount, type: extras[0]?.type ?? '', note: null });
   }
+  // Görev KANCA-122 B3 (Dalgıç, 122+): Zıpkın (turda bir, 11+ iki ayrı hedef): ek delici hasar + tasma.
+  const harpoon = harpoonHit(state, actor, target, critical, rng);
+  if (harpoon) { out.push(...harpoon.extras); after.push(...harpoon.after); }
   return out.length || after.length ? { extras: out, after } : null;
 }
 

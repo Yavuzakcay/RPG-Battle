@@ -215,6 +215,208 @@
      ]
     }
    ]
+  },
+  {
+   "id": "ocak-bekcisi",
+   "class": "fighter",
+   "name": {
+    "tr": "Ocak Bekçisi",
+    "en": "Hearth Keeper"
+   },
+   "role": {
+    "tr": "Kurgusal bekçi (test)",
+    "en": "Fictional keeper (test)"
+   },
+   "features": [
+    {
+     "id": "tek-ok",
+     "level": 3,
+     "name": {
+      "tr": "Tek Ok",
+      "en": "tek-ok"
+     },
+     "description": {
+      "tr": "Kurgusal test özelliği.",
+      "en": "Fictional test feature."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "kaynak",
+       "id": "tek-ok",
+       "sayi": {
+        "3": 1,
+        "10": 2
+       },
+       "yenilenme": "kisa"
+      },
+      {
+       "tur": "ekSaldiri",
+       "tetik": "bonus",
+       "hedef": "dusman",
+       "menzilFt": 90,
+       "silah": {
+        "ad": "Tek Ok",
+        "zar": "1d10",
+        "hasarTuru": "piercing",
+        "menzil": [
+         30,
+         90
+        ],
+        "yetenek": "dex",
+        "yakinDezavantajYok": true
+       },
+       "kaynak": {
+        "id": "tek-ok",
+        "maliyet": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "haykiris",
+     "level": 3,
+     "name": {
+      "tr": "Haykiris",
+      "en": "haykiris"
+     },
+     "description": {
+      "tr": "Kurgusal test özelliği.",
+      "en": "Fictional test feature."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "kaynak",
+       "id": "haykiris",
+       "sayi": 3,
+       "yenilenme": "uzun"
+      },
+      {
+       "tur": "zarEtkisi",
+       "tetik": "bonus",
+       "hedef": "kendi",
+       "avantaj": [
+        "saldiri"
+       ],
+       "sure": "tur",
+       "kaynak": {
+        "id": "haykiris",
+        "maliyet": 1
+       }
+      },
+      {
+       "tur": "gecicCan",
+       "tetik": "bonus",
+       "hedef": "dostlar",
+       "yaricapFt": 10,
+       "miktar": {
+        "3": "5",
+        "10": "10",
+        "15": "15"
+       }
+      }
+     ]
+    },
+    {
+     "id": "yan-yana",
+     "level": 3,
+     "name": {
+      "tr": "Yan Yana",
+      "en": "yan-yana"
+     },
+     "description": {
+      "tr": "Kurgusal test özelliği.",
+      "en": "Fictional test feature."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "zarEtkisi",
+       "tetik": "pasif",
+       "acBonusu": 1,
+       "kosul": [
+        "dostBitisik"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "maas",
+     "level": 3,
+     "name": {
+      "tr": "Maas",
+      "en": "maas"
+     },
+     "description": {
+      "tr": "Kurgusal test özelliği.",
+      "en": "Fictional test feature."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "kaynakYenile",
+       "tetik": "savasBasi",
+       "yenile": {
+        "id": "haykiris",
+        "maliyet": 1
+       },
+       "enCok": 1
+      }
+     ]
+    },
+    {
+     "id": "takas",
+     "level": 3,
+     "name": {
+      "tr": "Takas",
+      "en": "takas"
+     },
+     "description": {
+      "tr": "Kurgusal test özelliği.",
+      "en": "Fictional test feature."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "ekSaldiri",
+       "tetik": "pasif",
+       "avantajTakasi": true,
+       "turdaBir": true
+      }
+     ]
+    },
+    {
+     "id": "son-hamle",
+     "level": 3,
+     "name": {
+      "tr": "Son Hamle",
+      "en": "son-hamle"
+     },
+     "description": {
+      "tr": "Kurgusal test özelliği.",
+      "en": "Fictional test feature."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "kaynak",
+       "id": "son-hamle",
+       "sayi": 1,
+       "yenilenme": "uzun"
+      },
+      {
+       "tur": "olumdenDon",
+       "hp": "1",
+       "avantajTur": 1,
+       "kaynak": {
+        "id": "son-hamle",
+        "maliyet": 1
+       }
+      }
+     ]
+    }
+   ]
   }
  ]
 }

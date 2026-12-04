@@ -49,6 +49,7 @@ import {
   paketLevel, featWeaponOk, boundPassive,
 } from './core';
 import { kanca122On } from '../kanca122Surum';
+import { paketWeapon, type PaketSilah } from './p122';
 import './p9';
 import './p10';
 import './p11hooks';
@@ -345,11 +346,14 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
         const react = reactionUsed(ally, { id: usedKey(key, c.i), name }, 'ally', a.id);
         return [react, ...api.strike(applyEvents(state, [react]), ally.id, foe.id, rng)];
       }
+      // KANCA-122 (122+): paketin kendi saldırı seçeneği (`silah`; Yeniçeri Tek Atım); 121 ve altında yok.
+      if (p.silah && !kanca122On(state)) return 'Bu saldırı kural sürümü 122 ile gelir.';
+      const opt = p.silah && kanca122On(state) ? paketWeapon(a, p.silah as PaketSilah, name) : undefined;
       const foe = c.manual && c.targetId ? state.combatants[c.targetId]
-        : foesOf(state, a).filter((f) => api.can(state, a.id, f.id)).sort((x, y) => x.hp - y.hp)[0];
+        : foesOf(state, a).filter((f) => api.can(state, a.id, f.id, opt)).sort((x, y) => x.hp - y.hp)[0];
       if (!foe || !alive(foe) || foe.side === a.side) return 'Bir düşman seç.';
-      if (!api.can(state, a.id, foe.id)) return 'Hedef erişimde değil.';
-      return api.strike(state, a.id, foe.id, rng);
+      if (!api.can(state, a.id, foe.id, opt)) return opt ? 'Hedef menzil dışında.' : 'Hedef erişimde değil.';
+      return api.strike(state, a.id, foe.id, rng, opt);
     }
     case 'cagir': return summonEvents(state, c);
     // P9 (sürüm 38+): düşmanı yönet (taraf değiştirme `dominate`; türe göre süzgeç, kurtulmalı).
