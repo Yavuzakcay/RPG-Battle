@@ -51,12 +51,19 @@ export interface DexEntry {
   sort: string;
   /** Görev BOSS-ADLARI-DEX: canavar vitrininin görseli (`public/` yolu; kâğıt bossun portresi). Yoksa canavar jetonu. */
   img?: string;
+  /**
+   * Görev KESIM-VE-EKLEME: canavarın vitrin görünümleri (iki görünümlü yeni yaratıklar; `data/canavarlar-yeni.json` `gorunumler`).
+   * Birden çoksa vitrinde seçici; `battle` savaşta kullanılan görünüm (varsayılan seçim).
+   */
+  views?: Array<{ id: string; label: string; img: string; battle?: boolean }>;
+  /** Görev KESIM-VE-EKLEME: sayfanın üst bandı (boss giriş kartı görseli; `public/` yolu). */
+  banner?: string;
 }
 export interface DexFilter { key: string; label: string; options: Array<{ value: string; label: string }> }
 
 /** Ek veri (canavar ayrıntıları; `loadDexExtras` doldurur). */
 export interface DexExtras {
-  srdMonsters: Record<string, { alignment?: string; type?: string; conditionImmunities?: string[]; size?: string[]; tirmanma?: number; suzulme?: boolean }>;
+  srdMonsters: Record<string, { alignment?: string; type?: string; conditionImmunities?: string[]; size?: string[]; tirmanma?: number; suzulme?: boolean; kazma?: number }>;
   monsterTypes: Record<string, string>;
   monsterSpells: Record<string, { spellcasting?: { atWill?: Array<{ name: string }>; daily?: Array<{ spells: Array<{ name: string }> }> } }>;
   monsterPlaces: Record<string, { tema?: string; ortam?: string[] }>;
@@ -78,6 +85,14 @@ export interface DexExtras {
    * motorsuz), savaş motoruyla türetilen değerler gelince tam kayıt (`DexBoss`).
    */
   bosslar?: Array<DexBoss | DexBossStub>;
+  /**
+   * Görev KESIM-VE-EKLEME: yeni yaratıklar ve füzyonların yan tabloları: TR/EN ad (`adlar`), vitrin görünümleri, giriş kartı görseli
+   * (sayfanın üst bandı) ve füzyon ebeveynleri (TR/EN ad).
+   */
+  katalogAdlar?: Record<string, { tr: string; en: string }>;
+  katalogViews?: Record<string, Array<{ id: string; ad: { tr: string; en: string }; dosya: string; savas?: boolean }>>;
+  katalogBanner?: Record<string, string>;
+  fuzyonEbeveyn?: Record<string, Array<{ tr: string; en: string }>>;
 }
 
 /** Efsanevi eylem ya da canavar yeteneği (kartta gösterilen alanlar). */
@@ -139,20 +154,29 @@ export async function loadDexExtras(): Promise<Omit<DexExtras, 'mapNames'>> {
     loadEnMonsterDescriptions().then(() => enDescriptions as unknown as Record<string, Record<string, string>>),
     import('../../data/srd/classes.json'),
   ]);
-  const [feats, kadimJson] = await Promise.all([import('../../data/canavar-ozellik.json'), import('../../data/canavarlar-kadim.json'), loadMonsterDescriptions()]);
+  const [feats, kadimJson, yeniJson] = await Promise.all([import('../../data/canavar-ozellik.json'), import('../../data/canavarlar-kadim.json'),
+    import('../../data/canavarlar-yeni.json'), loadMonsterDescriptions()]);
   const placeList = places.default as unknown as Array<{ id: string; tema?: string; ortam?: string[] }>;
   // KATALOG-F2: kadim yaratıkların yan tabloları (tür/hizalanma/durum bağışıklığı, tema, özellik listesi) SRD tablolarıyla aynı biçimde.
   const kadim = kadimJson.default as unknown as { dex: DexExtras['srdMonsters']; yer: DexExtras['monsterPlaces']; ozellikler: DexExtras['monsterFeatures']; dexGizli: string[] };
+  // Görev KESIM-VE-EKLEME: yeni yaratıklar aynı biçimde (tema/ortam, tür, özellikler) + ad, görünüm ve giriş kartı tabloları.
+  type KatalogJson = { dex: DexExtras['srdMonsters']; yer: DexExtras['monsterPlaces']; ozellikler: DexExtras['monsterFeatures']; adlar: NonNullable<DexExtras['katalogAdlar']>;
+    gorunumler?: DexExtras['katalogViews']; giris?: DexExtras['katalogBanner']; ebeveyn?: DexExtras['fuzyonEbeveyn'] };
+  const ekler = [yeniJson.default as unknown as KatalogJson];
   return {
-    srdMonsters: { ...(srd.default as unknown as { monsters: DexExtras['srdMonsters'] }).monsters, ...kadim.dex },
+    srdMonsters: { ...(srd.default as unknown as { monsters: DexExtras['srdMonsters'] }).monsters, ...kadim.dex, ...Object.assign({}, ...ekler.map((e) => e.dex)) },
     monsterTypes: (types.default as unknown as { types: Record<string, string> }).types,
     monsterSpells: sp.default as unknown as DexExtras['monsterSpells'],
-    monsterPlaces: { ...Object.fromEntries(placeList.map((p) => [p.id, p])), ...kadim.yer },
+    monsterPlaces: { ...Object.fromEntries(placeList.map((p) => [p.id, p])), ...kadim.yer, ...Object.assign({}, ...ekler.map((e) => e.yer)) },
     en,
-    monsterFeatures: { ...(feats.default as unknown as { canavarlar: DexExtras['monsterFeatures'] }).canavarlar, ...kadim.ozellikler },
+    monsterFeatures: { ...(feats.default as unknown as { canavarlar: DexExtras['monsterFeatures'] }).canavarlar, ...kadim.ozellikler, ...Object.assign({}, ...ekler.map((e) => e.ozellikler)) },
     classPrimary: Object.fromEntries((srdClasses.default as unknown as { classes: Array<{ id: string; core: Record<string, string> }> }).classes
       .map((c) => [c.id, c.core['Primary Ability'] ?? ''])),
-    katalogDex: Object.keys(kadim.dex).filter((id) => !kadim.dexGizli.includes(id)),
+    katalogDex: [...Object.keys(kadim.dex).filter((id) => !kadim.dexGizli.includes(id)), ...ekler.flatMap((e) => Object.keys(e.dex))],
+    katalogAdlar: Object.assign({}, ...ekler.map((e) => e.adlar)),
+    katalogViews: Object.assign({}, ...ekler.map((e) => e.gorunumler ?? {})),
+    katalogBanner: Object.assign({}, ...ekler.map((e) => e.giris ?? {})),
+    fuzyonEbeveyn: Object.assign({}, ...ekler.map((e) => e.ebeveyn ?? {})),
     ...(await loadKatalogExtras()),
   };
 }
@@ -459,13 +483,22 @@ export function buildDex(x: DexExtras): Record<DexCat, DexEntry[]> {
     const speed0 = typeof m.speed === 'number' ? L.ft(m.speed) : String(m.speed);
     // KATALOG-F2: katalog canavarında uçuş, yüzme, tırmanma ve süzülme de yazılır.
     const speed = !kat ? speed0 : [speed0, ...(m.fly ? [`${L.speedKind.fly} ${L.ft(m.fly)}`] : []), ...(m.swim ? [`${L.speedKind.swim} ${L.ft(m.swim)}`] : []),
-      ...(srd?.tirmanma ? [`${L.speedKind.climb} ${L.ft(srd.tirmanma)}`] : []), ...(srd?.suzulme ? [L.speedKind.hover] : [])].join(' · ');
+      ...(srd?.tirmanma ? [`${L.speedKind.climb} ${L.ft(srd.tirmanma)}`] : []), ...(srd?.kazma ? [`${L.speedKind.burrow} ${L.ft(srd.kazma)}`] : []),
+      ...(srd?.suzulme ? [L.speedKind.hover] : [])].join(' · ');
+    // Görev KESIM-VE-EKLEME: yeni yaratık ve füzyonun TR adı (TR arayüzde ikinci satır), vitrin görünümleri, giriş kartı bandı, ebeveynler.
+    const lang = getLang();
+    const adlar = x.katalogAdlar?.[m.id];
+    const views = (x.katalogViews?.[m.id] ?? []).map((v) => ({ id: v.id, label: lang === 'en' ? v.ad.en : v.ad.tr, img: v.dosya, ...(v.savas ? { battle: true } : {}) }));
+    const ebeveyn = x.fuzyonEbeveyn?.[m.id];
     return {
       // DUNGEONDEX-CILA K1: boyut ve tür etiketi arayüz dilinde ("Orta İnsansı" / "Medium Humanoid"); canavar adı İngilizce.
-      cat: 'canavar', id: m.id, name: m.name, header: `${size} ${typeName(type)} · CR ${m.cr}`,
+      cat: 'canavar', id: m.id, name: m.name, ...(lang === 'tr' && adlar && adlar.tr !== m.name ? { alt: adlar.tr } : {}), header: `${size} ${typeName(type)} · CR ${m.cr}`,
+      ...(views.length ? { views, img: (views.find((v) => v.battle) ?? views[0])!.img } : {}),
+      ...(x.katalogBanner?.[m.id] ? { banner: x.katalogBanner[m.id] } : {}),
       summary: { ui: L.monsterSummary(size, typeName(type), m.cr, m.ac, m.hp) },
       facts: [
         ...(srd?.alignment ? [[L.fact.alignment, srd.alignment] as [string, string]] : []),
+        ...(ebeveyn?.length ? [[L.yeni.ebeveyn, ebeveyn.map((e) => (lang === 'en' ? e.en : e.tr)).join(' + ')] as [string, string]] : []),
         [L.fact.ac, String(m.ac)], [L.fact.hp, String(m.hp)], [L.fact.speed, speed],
         ...(kat ? [[L.footprint, L.hexes(hexCount(m.size ?? 'M'))] as [string, string]] : []),
         // KATALOG-DEX-DENGE-HAZIRLIK: katalog canavarında hasar bağışıklığı, direnç ve zayıflık; Mühür Ruhu'nda evrim basamağı.
@@ -476,6 +509,7 @@ export function buildDex(x: DexExtras): Record<DexCat, DexEntry[]> {
         [L.fact.abilities, ['str', 'dex', 'con', 'int', 'wis', 'cha'].map((k) => `${k.toUpperCase()} ${ab[k] ?? '—'}`).join(' · ')],
         ...(m.darkvision ? [[L.fact.darkvision, L.ft(m.darkvision)] as [string, string]] : []),
         ...(m.attacks?.length ? [[L.fact.attacks, m.attacks.map((a) => a.name).join(', ')] as [string, string]] : []),
+        ...(m.imza === 'bekliyor' ? [[L.yeni.imza, L.yeni.yakinda] as [string, string]] : []),
       ],
       // Kuyruk A İş 4: özellik ve eylemler (ad İngilizce, açıklama Türkçe `aciklamalar-tr-canavar.json`, `loadMonsterDescriptions`); eksikte "henüz yok".
       sections: mc ? mc.sections : (x.monsterFeatures[m.id] ?? []).length ? [{ title: L.sec.monsterFeatures, rows: (x.monsterFeatures[m.id] ?? []).map((ft): DexRow => {

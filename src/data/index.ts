@@ -48,6 +48,18 @@ export const kadimMonsters = (): Monster[] => katalogMonsters.filter((m) => m.ka
 /** KATALOG-1 F: Mühür Ruhu kayıtlarının `kaynak` değeri (`data/bosslar-muhur.json`); Dungeondex'te görünür (KATALOG-DEX-DENGE-HAZIRLIK). */
 export const MUHUR_KAYNAK = 'katalog-1';
 export const muhurMonsters = (): Monster[] => katalogMonsters.filter((m) => m.kaynak === MUHUR_KAYNAK);
+/** Görev KESIM-VE-EKLEME: yeni yaratıklar (`data/canavarlar-yeni.json`, `scripts/yeni-canavarlar.mjs`) ve füzyon hayvanlar (`data/canavarlar-fuzyon.json`). */
+export const YENI_KAYNAK = 'yeni-1';
+export const FUZYON_KAYNAK = 'fuzyon';
+export const yeniMonsters = (): Monster[] => katalogMonsters.filter((m) => m.kaynak === YENI_KAYNAK);
+export const fuzyonMonsters = (): Monster[] => katalogMonsters.filter((m) => m.kaynak === FUZYON_KAYNAK);
+/** Game Master düşman seçicisinde SRD listesinin yanında görünen katalog canavarları (yeni yaratıklar ve füzyonlar). */
+export const selectableKatalogMonsters = (): Monster[] => katalogMonsters.filter((m) => m.kaynak === YENI_KAYNAK || m.kaynak === FUZYON_KAYNAK);
+/**
+ * Görev KESIM-VE-EKLEME: seçilebilir katalog canavarlarının grubu (tema) ve ortamı (harita kimlikleri); `data/monster-ortamlari.json`
+ * ile aynı biçim. `loadMonsters` doldurur; `data/monsterEnv.ts` `monsterEnv`/`fitsMap` SRD tablosunda olmayan kimliği buradan okur.
+ */
+export const katalogEnvs = new Map<string, { id: string; ad: string; cr: string; crSayi: number; tema: string; ortam: string[] }>();
 /**
  * Canavar saldırı ek etkileri (`data/attack-riders.json`, battle/riders.ts okur). Yalnızca canavarlarla
  * birlikte gerekir; aynı tembel yüklemede doldurulur.
@@ -61,7 +73,7 @@ let monstersLoading: Promise<Monster[]> | null = null;
 export const monstersLoaded = () => monsters.length > 0;
 export function loadMonsters(): Promise<Monster[]> {
   monstersLoading ??= Promise.all([import('../../data/monsters.json'), import('../../data/attack-riders.json'), import('../../data/canavar-buyuleri.json'), import('../../data/bosslar-muhur.json'),
-    import('../../data/canavarlar-kadim.json'), import('../../data/boss-denge-eski.json')]).then(([m, r, sp, k, kd, be]) => {
+    import('../../data/canavarlar-kadim.json'), import('../../data/boss-denge-eski.json'), import('../../data/canavarlar-yeni.json')]).then(([m, r, sp, k, kd, be, yn]) => {
     Object.assign(bossDengeEski, { canavarlar: (be.default as unknown as typeof bossDengeEski).canavarlar, efsanevi: (be.default as unknown as typeof bossDengeEski).efsanevi });
     if (monsters.length === 0) monsters.push(...(m.default as Monster[]));
     Object.assign(monsterSpells, sp.default);
@@ -69,8 +81,14 @@ export function loadMonsters(): Promise<Monster[]> {
     // KATALOG-1 F: Mühür Ruhu katalog canavarları ayrı dizide (SRD listesi 330 kalır); saldırı ekleri ortak tabloya.
     // KATALOG-F2: Kadim Yaratıklar ve mücevher ejderhaları da aynı dizide (`data/canavarlar-kadim.json`, `kaynak: katalog-f2`).
     if (katalogMonsters.length === 0) {
-      const list = [...(k.default as unknown as { canavarlar: Monster[] }).canavarlar, ...(kd.default as unknown as { canavarlar: Monster[] }).canavarlar];
+      // Görev KESIM-VE-EKLEME: yeni yaratıklar (`kaynak: yeni-1`) da aynı dizide; grup ve ortamları `katalogEnvs`'e.
+      const yeni = yn.default as unknown as { canavarlar: Monster[]; yer: Record<string, { tema: string; ortam: string[] }> };
+      const list = [...(k.default as unknown as { canavarlar: Monster[] }).canavarlar, ...(kd.default as unknown as { canavarlar: Monster[] }).canavarlar, ...yeni.canavarlar];
       katalogMonsters.push(...list);
+      for (const c of yeni.canavarlar) {
+        const y = yeni.yer[c.id];
+        if (y) katalogEnvs.set(c.id, { id: c.id, ad: c.name, cr: c.cr, crSayi: Number(c.cr), tema: y.tema, ortam: y.ortam });
+      }
       for (const c of list) for (const [atk, spec] of Object.entries(c.riders ?? {})) attackRiders[`${c.id}:${atk}`] = spec;
       // Görev BOSS-ADLARI-DEX: eski saldırı adıyla da (yarım kalmış kayıtlı savaştaki savaşçı eski adı taşır).
       for (const c of list) {

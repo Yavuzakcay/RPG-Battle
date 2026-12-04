@@ -291,7 +291,7 @@ export const en: Strings = {
     noDesc: 'No Turkish description yet.',
     monsterSummary: (size: string, type: string, cr: string, ac: number, hp: number) => `${size} ${type}; CR ${cr}, AC ${ac}, ${hp} HP.`,
     /** KATALOG-F2: catalog monster speed kinds and map footprint (hexes). */
-    speedKind: { fly: 'fly', swim: 'swim', climb: 'climb', hover: 'hover' } as Record<string, string>, footprint: 'Footprint', hexes: (n: number) => `${n} hexes`,
+    speedKind: { fly: 'fly', swim: 'swim', climb: 'climb', hover: 'hover', burrow: 'burrow' } as Record<string, string>, footprint: 'Footprint', hexes: (n: number) => `${n} hexes`,
     /** KATALOG-DEX-DENGE-HAZIRLIK: catalog monster card (Seal Spirit evolution line, damage immunity/vulnerability, action rows, Phase 2). */
     kat: {
       evo: 'Evolution', sv: (n: number) => `Lv.${n}`, line: (dmg: string) => `${dmg} line`, immune: 'Damage immunities', vuln: 'Vulnerabilities',
@@ -310,6 +310,8 @@ export const en: Strings = {
     /** Görev BOSS-ADLARI-DEX: sheet bosses in the Dungeondex (data/dungeondex-bosslar.json). */
     boss: { tag: 'Main boss', loading: 'Loading stats…', cls: 'Class', species: 'Species', lr: 'Legendary Resistance', lrN: (n: number) => `${n}/Day`, items: 'Items',
       attacks: 'Attacks', spells: (n: number) => `${n} spells`, tempHp: (d: string) => `Temporary Hit Points: ${d}.` },
+    /** Görev KESIM-VE-EKLEME: new creature (signature features in the next task) and fusion animal card. */
+    yeni: { imza: 'Signature features', yakinda: 'coming soon', ebeveyn: 'Parents', gorunum: 'Appearance' },
     pro: {
       sec: { ne: 'What it does', nasil: 'How to use', etken: 'Active ingredients', risk: 'Risks', kimler: 'Who cannot use it', maliyet: 'Cost and weight', durum: 'In-game status', malzeme: 'Material and cost' } as Record<string, string>,
       badge: { ok: 'Works in combat', part: 'Partly works', gm: 'Game Master handles', off: 'Out of combat', none: 'Description only' } as Record<string, string>,
@@ -419,6 +421,21 @@ export const en: Strings = {
       "Göksel varlıklar": "Celestials",
       "Kadim Yaratıklar": "Ancient Creatures",
       "Mühür Ruhu": "Seal Spirits",
+      "Lanetliler": "The Cursed",
+      "Füzyon": "Fusions",
+      "Batı Kıyısı": "West Coast",
+      "Orman": "Forest",
+      "Yollar": "Roads",
+      "Buzul": "Glacier",
+      "Dağ": "Mountains",
+      "Göl ve nehir kıyıları": "Lake and river shores",
+      "Derinlikler": "The Depths",
+      "Çöl": "Desert",
+      "Volkan": "Volcano",
+      "Yerleşimler": "Settlements",
+      "Bataklık": "Swamp",
+      "Deniz": "Sea",
+      "Kamp ateşi": "Campfire",
     } as Record<string, string>,
   },
   home: {

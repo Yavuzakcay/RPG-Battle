@@ -968,7 +968,7 @@ export const TR_EXTRA = {
     noDesc: 'Türkçe açıklama henüz yok.',
     monsterSummary: (size: string, type: string, cr: string, ac: number, hp: number) => `${size} ${type}; CR ${cr}, AC ${ac}, ${hp} HP.`,
     /** KATALOG-F2: katalog canavarının hız türleri ve haritadaki kaplaması (altıgen). */
-    speedKind: { fly: 'uçuş', swim: 'yüzme', climb: 'tırmanma', hover: 'süzülür' } as Record<string, string>, footprint: 'Kaplama', hexes: (n: number) => `${n} altıgen`,
+    speedKind: { fly: 'uçuş', swim: 'yüzme', climb: 'tırmanma', hover: 'süzülür', burrow: 'kazma' } as Record<string, string>, footprint: 'Kaplama', hexes: (n: number) => `${n} altıgen`,
     /** KATALOG-DEX-DENGE-HAZIRLIK: katalog canavarı kartı (Mühür Ruhu evrim çizgisi, hasar bağışıklığı/zayıflık, eylem satırları, Faz 2). */
     kat: {
       evo: 'Evrim', sv: (n: number) => `Sv.${n}`, line: (dmg: string) => `${dmg} çizgisi`, immune: 'Hasar bağışıklığı', vuln: 'Zayıflık',
@@ -987,6 +987,8 @@ export const TR_EXTRA = {
     /** Görev BOSS-ADLARI-DEX: Dungeondex'teki kâğıt bosslar (data/dungeondex-bosslar.json). */
     boss: { tag: 'Ana boss', loading: 'Değerler yükleniyor…', cls: 'Sınıf', species: 'Tür', lr: 'Legendary Resistance', lrN: (n: number) => `günde ${n}`, items: 'Eşyalar',
       attacks: 'Saldırılar', spells: (n: number) => `${n} büyü`, tempHp: (d: string) => `Geçici can: ${d}.` },
+    /** Görev KESIM-VE-EKLEME: yeni yaratık (imza özellikleri 2. görevde) ve füzyon hayvan kartı. */
+    yeni: { imza: 'İmza özellikleri', yakinda: 'yakında', ebeveyn: 'Ebeveynler', gorunum: 'Görünüm' },
     /** Dungeondex prospektüsü (harita/belgeler/DUNGEONDEX-PROSPEKTUS.md): bölüm başlıkları ve veriden üretilen satırlar. */
     pro: {
       sec: { ne: 'Ne işe yarar', nasil: 'Nasıl kullanılır', etken: 'Etken içerik', risk: 'Riskler', kimler: 'Kimler kullanamaz', maliyet: 'Maliyet ve ağırlık', durum: 'Oyundaki durum', malzeme: 'Malzeme ve bedel' } as Record<string, string>,
@@ -1105,6 +1107,21 @@ export const TR_EXTRA = {
       "Göksel varlıklar": "Göksel varlıklar",
       "Kadim Yaratıklar": "Kadim Yaratıklar",
       "Mühür Ruhu": "Mühür Ruhu",
+      "Lanetliler": "Lanetliler",
+      "Füzyon": "Füzyon",
+      "Batı Kıyısı": "Batı Kıyısı",
+      "Orman": "Orman",
+      "Yollar": "Yollar",
+      "Buzul": "Buzul",
+      "Dağ": "Dağ",
+      "Göl ve nehir kıyıları": "Göl ve nehir kıyıları",
+      "Derinlikler": "Derinlikler",
+      "Çöl": "Çöl",
+      "Volkan": "Volkan",
+      "Yerleşimler": "Yerleşimler",
+      "Bataklık": "Bataklık",
+      "Deniz": "Deniz",
+      "Kamp ateşi": "Kamp ateşi",
     } as Record<string, string>,
   },
 };

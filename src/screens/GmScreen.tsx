@@ -5,7 +5,7 @@
 import { sheetClassLevel } from '../ui/classLabel';
 import { storedCarryRule } from '../ui/carrySetting';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { classes, monsters, type Monster } from '../data';
+import { classes, monsters, selectableKatalogMonsters, type Monster } from '../data';
 import type { DragonWakeMode } from '../battle/types';
 import { isWideMap, maps, pickerVisible, variantLabel } from '../map/maps';
 import { alignmentEnabled, characterHouseRules } from '../app/features';
@@ -168,7 +168,8 @@ export function GmScreen(props: {
     dragonKey.current = `${mapId}/${variantId}`;
     setDragon(null); setDragonWake(null); setDragonChance(null);
   }, [mapId, variantId]);
-  const all = useMemo(() => [...monsters, ...customs], [customs]);
+  // Görev KESIM-VE-EKLEME: yeni yaratıklar ve füzyonlar SRD listesinin yanında (grubu satırda: "Lanetliler", "Füzyon"…).
+  const all = useMemo(() => [...monsters, ...selectableKatalogMonsters(), ...customs], [customs]);
   // 330 canavar: varsayılan olarak seçili haritaya uyanlar (ortam listesi), "Tüm canavarlar" ile hepsi;
   // ada ya da "CR 5" yazarak süz; seçilenler hep görünür. Liste güç kademelerine ayrılır, CR'a göre sıralı.
   const [query, setQuery] = useState('');

@@ -4,6 +4,7 @@
  * gösterilir, "Tüm canavarlar" ile hepsi. Kademe her zaman `monsters.json`'daki gerçek CR'dan hesaplanır.
  */
 import envJson from '../../data/monster-ortamlari.json';
+import { katalogEnvs } from './index';
 
 export interface MonsterEnv {
   id: string;
@@ -29,7 +30,8 @@ export function envProblems(entries: readonly MonsterEnv[], mapIds: readonly str
 export const MONSTER_ENVS: readonly MonsterEnv[] = envJson as MonsterEnv[];
 const byId = new Map(MONSTER_ENVS.map((m) => [m.id, m]));
 
-export const monsterEnv = (id: string): MonsterEnv | undefined => byId.get(id);
+/** Görev KESIM-VE-EKLEME: SRD tablosunda olmayan seçilebilir katalog canavarı (yeni yaratık, füzyon) `katalogEnvs`'ten (`loadMonsters` doldurur). */
+export const monsterEnv = (id: string): MonsterEnv | undefined => byId.get(id) ?? katalogEnvs.get(id);
 
 export interface Tier { id: string; name: string; label: string; min: number; max: number }
 
@@ -57,6 +59,6 @@ export const winterPick = (monsterId: string, variantId: string): boolean => var
 
 /** Canavar bu haritaya uyuyor mu (ortam listesinde yoksa, örn. özel canavar, her haritada gösterilir). */
 export function fitsMap(monsterId: string, mapId: string): boolean {
-  const e = byId.get(monsterId);
+  const e = monsterEnv(monsterId);
   return !e || e.ortam.includes(mapId);
 }

@@ -86,7 +86,8 @@ describe('KATALOG-F2: kadim yaratık kayıtları', () => {
     expect(kadimMonsters().map((m) => m.id)).toEqual(ids());
     expect(monsters).toHaveLength(330);
     expect(katalogMonsters.filter((m) => m.kaynak === 'katalog-1')).toHaveLength(30);
-    expect(katalogMonsters).toHaveLength(30 + 29);
+    // Görev KESIM-VE-EKLEME: aynı dizide yeni yaratıklar ve füzyonlar da (`kaynak: yeni-1` / `fuzyon`; kendi testleri); Mühür Ruhu + kadim sayısı aynı.
+    expect(katalogMonsters.filter((m) => m.kaynak === 'katalog-1' || m.kaynak === 'katalog-f2')).toHaveLength(30 + 29);
     // SRD ve Mühür Ruhu araması (birleşmeden sonra).
     expect(getMonster('goblin-warrior').id).toBe('goblin-warrior');
     expect(getMonster('kraken').name).toBe('Kraken');

@@ -1,0 +1,292 @@
+// Görev KESIM-VE-EKLEME A2: yeni yaratıkların taban kayıtları (35 kayıt; Kaşgarlı Mamut NPC, stat yok) + Dungeondex yan tabloları.
+// KAYNAK BELGE: harita/belgeler/YENI-CANAVARLAR-TASARIM.md (kurallar; üretilen stat tablosu bu betiğin yazdığı bölümde).
+// Çalıştırma: node scripts/yeni-canavarlar.mjs   (tekrar çalıştırılabilir; aynı çıktıyı üretir)
+// Yazar:  data/canavarlar-yeni.json (Monster kayıtları `kaynak: yeni-1`, `imza: bekliyor`; Dungeondex/GM yan tabloları),
+//         data/aciklamalar-tr-canavar.json ve data/aciklamalar-en-canavar.json (yalnız bu kimliklerin anahtarları),
+//         data/efsanevi.json (yalnız bu kimliklerin satırları), belgenin `<!-- uret:yeni-stat -->` bölümü.
+// Bu görevde imza özellik, özel kural ve yeni mekanik YOK; 2. görev (ANLATI-VE-MEKANIK) bu tabloyu ve belgeyi genişletir.
+// Görseller: data/yeni-canavar-gorsel.json (scripts/yeni-canavar-gorsel.mjs keser).
+import fs from 'node:fs';
+import { egri } from './lib/boss-egri.mjs';
+import { P, aciklamaYaz, avg, belgeBolumu, damageText, efsaneviYaz, featKey, mod, profOf, slug, spaced, TR_TUR, zarYaz } from './lib/katalog-cikti.mjs';
+
+export const KAYNAK = 'yeni-1';
+const BELGE = 'harita/belgeler/YENI-CANAVARLAR-TASARIM.md';
+
+// ------------------------------------------------------------------ yaratık tablosu (TEK YER)
+// rol: pusu | destek | kacak | siradan | suru | tekil | boluk | boss | buyukBoss. tur: SRD yaratık türü (küçük harf).
+// tema: GM seçicisindeki ve Dungeondex'teki grup; ortam: harita kimlikleri (data/monster-ortamlari.json ile aynı biçim).
+// saldiri: [ad EN, ad TR (efsanevi eylem günlüğü), hasar türü, zar yüzü, { erisim, menzil, tek } ]; ilk saldırı ana saldırı.
+// ana: saldırı yeteneği (str | dex). hiz: yürüme (yoksa boyuttan), yuzme, kazma (ft).
+const BATI_KIYISI = ['orman-yolu', 'kale-onu', 'duz-zemin'];
+const ORMAN = ['orman', 'orman-yolu', 'orman-oduncu-kampi', 'orman-ork-kampi', 'orman-kemik-acikligi', 'orman-heykel-golu'];
+const BUZUL = ['buzul-kamp', 'buzul-kayalik', 'buzul-acik', 'buzul-tapinak'];
+const DAG = ['dag', 'dag-karakol', 'dag-kayalik', 'dag-kopru', 'dag-nobetci'];
+const BATAKLIK = ['bataklik', 'batak-kamp', 'batak-kale', 'batak-adalar', 'batak-cukur'];
+const COL = ['col', 'col-gemi-enkazi', 'col-sutun-harabesi', 'col-vaha', 'col-kanyon-nehri'];
+const DERINLIK = ['derinlikler-mezar-labirenti', 'derinlikler-magara-karakol', 'derinlikler-mantar-magarasi', 'derinlikler-lav-salonu', 'dungeon'];
+const VOLKAN = ['volkan', 'isinlanma-salonu', 'lav-tapinagi', 'kanyon-koprusu', 'volkanik-demirhane', 'derinlikler-lav-salonu'];
+const DENIZ = ['gemi', 'ada', 'col-gemi-enkazi'];
+const YERLESIM = ['kale-onu', 'kale-ic-avlu', 'kale-avlu', 'sehir-meydani', 'beyaz-sehir-dis-kapi', 'beyaz-sehir-saray-avlusu'];
+const BEYAZ_SEHIR = ['beyaz-sehir-dis-kapi', 'beyaz-sehir-saray-avlusu', 'sehir-meydani'];
+const YOLLAR = ['orman-yolu', 'kale-onu', 'sehir-meydani', 'duz-zemin'];
+const LANETLI = 'Lanetliler';
+
+export const YARATIKLAR = [
+  { id: 'scarecrow', en: 'Scarecrow', tr: 'Korkuluk', rol: 'pusu', size: 'M', tur: 'construct', cr: 1, tema: 'Batı Kıyısı', ortam: BATI_KIYISI,
+    saldiri: [['Sickle', 'Orak', 'slashing', 4]] },
+  { id: 'orc-hornblower', en: 'Orc Hornblower', tr: 'Ork Borucu', rol: 'destek', size: 'M', tur: 'humanoid', cr: 1, tema: 'Orman', karanlikGorus: 60,
+    ortam: ['orman-ork-kampi', 'orman-oduncu-kampi', 'orman', 'batak-kamp', 'buzul-kamp'], saldiri: [['Handaxe', 'El Baltası', 'slashing', 6]] },
+  { id: 'snatcher', en: 'Snatcher', tr: 'Kaçırıcı', rol: 'kacak', size: 'M', tur: 'humanoid', cr: 2, tema: 'Yollar', ortam: [...YOLLAR, 'kasaba-han'],
+    saldiri: [['Club', 'Sopa', 'bludgeoning', 6]] },
+  { id: 'yeti', en: 'Yeti', tr: 'Yeti', rol: 'siradan', size: 'L', tur: 'monstrosity', cr: 3, tema: 'Buzul', ortam: BUZUL,
+    saldiri: [['Claw', 'Pençe', 'slashing', 6]] },
+  { id: 'quill-pard', en: 'Quill Pard', tr: 'Dikenli Pars', rol: 'suru', size: 'L', tur: 'monstrosity', cr: 4, tema: 'Dağ', ortam: DAG, ana: 'dex', hiz: { yurume: 50 },
+    saldiri: [['Bite', 'Isırık', 'piercing', 8], ['Claw', 'Pençe', 'slashing', 6]] },
+  { id: 'lake-horse', en: 'Lake Horse', tr: 'Göl Atı', rol: 'pusu', size: 'L', tur: 'fey', cr: 4, tema: 'Göl ve nehir kıyıları',
+    ortam: ['orman-heykel-golu', 'orman', 'bataklik', 'batak-adalar'], hiz: { yurume: 60, yuzme: 60 },
+    saldiri: [['Hooves', 'Toynak', 'bludgeoning', 8], ['Bite', 'Isırık', 'piercing', 6]] },
+  { id: 'bone-serpent', en: 'Bone Serpent', tr: 'Kemik Yılanı', rol: 'pusu', size: 'L', tur: 'undead', cr: 5, tema: 'Derinlikler', ortam: DERINLIK,
+    saldiri: [['Bite', 'Isırık', 'piercing', 10], ['Tail', 'Kuyruk', 'bludgeoning', 8, { erisim: 10 }]] },
+  { id: 'bukrek-yavrusu', en: 'Bükrek Hatchling', tr: 'Bükrek Yavrusu', rol: 'pusu', size: 'L', tur: 'monstrosity', cr: 5, tema: 'Çöl', ortam: COL, hiz: { kazma: 30 },
+    saldiri: [['Bite', 'Isırık', 'piercing', 10], ['Mandibles', 'Çeneler', 'slashing', 8]] },
+  { id: 'ice-lurker', en: 'Ice Lurker', tr: 'Buz Altı Kapanı', rol: 'pusu', size: 'L', tur: 'monstrosity', cr: 5, tema: 'Buzul', ortam: ['buzul-acik', 'buzul-kayalik', 'buzul-kamp'],
+    hiz: { yuzme: 40 }, saldiri: [['Bite', 'Isırık', 'piercing', 10], ['Claw', 'Pençe', 'slashing', 8]] },
+  { id: 'ash-reptile', en: 'Ash Reptile', tr: 'Kül Sürüngeni', rol: 'suru', size: 'M', tur: 'monstrosity', cr: 6, tema: 'Volkan', ortam: VOLKAN, ana: 'dex',
+    saldiri: [['Bite', 'Isırık', 'piercing', 8], ['Claw', 'Pençe', 'slashing', 6]] },
+  { id: 'nazire', en: 'Nazire', tr: 'Nazire', rol: 'tekil', size: 'M', tur: 'monstrosity', cr: 6, tema: 'Yollar', ortam: [...YOLLAR, 'col', 'dag'],
+    saldiri: [['Longsword', 'Uzun Kılıç', 'slashing', 8], ['Slam', 'Darbe', 'bludgeoning', 6]] },
+  { id: 'mora-company', en: "Mora's Company", tr: 'Mora Bölüğü', rol: 'boluk', size: 'H', tur: 'humanoid', cr: 7, tema: 'Yerleşimler', ortam: YERLESIM,
+    saldiri: [['Spear', 'Mızrak', 'piercing', 8], ['Shield Bash', 'Kalkan Darbesi', 'bludgeoning', 6]],
+    gorunum: [['tam', 'Tam bölük', 'Full company'], ['yarim', 'Yarım bölük', 'Half company', 'boss/mora-company-yarim.webp']] },
+  { id: 'moss-giant', en: 'Moss Giant', tr: 'Yosun Devi', rol: 'tekil', size: 'H', tur: 'giant', cr: 8, tema: 'Bataklık', ortam: BATAKLIK,
+    saldiri: [['Slam', 'Darbe', 'bludgeoning', 10]] },
+  { id: 'yar-i-kadim', en: 'Old Friend', tr: 'Yâr-ı Kadim', rol: 'tekil', size: 'M', tur: 'aberration', cr: 9, tema: 'Kamp ateşi',
+    ortam: ['orman-oduncu-kampi', 'buzul-kamp', 'batak-kamp', 'duz-zemin'],
+    saldiri: [['Walking Stick', 'Değnek', 'bludgeoning', 6], ['Clutching Hands', 'Kavrayan Eller', 'slashing', 8]],
+    gorunum: [['dost', 'Dost', 'Friend'], ['dusman', 'Düşman', 'Foe', 'boss/yar-i-kadim-dusman.webp']] },
+  { id: 'han-i-yagma', en: 'The Hungry Inn', tr: 'Han-ı Yağma', rol: 'boss', size: 'H', tur: 'construct', cr: 9, tema: 'Yerleşimler', ortam: ['kasaba-han'],
+    hiz: { yurume: 0 }, saldiri: [['Bite', 'Isırık', 'piercing', 12], ['Tongue', 'Dil', 'bludgeoning', 8, { erisim: 15 }]],
+    // Masum görünüm yalnız Dungeondex'te ("önce"); savaş haritasında masum jeton yok.
+    gorunum: [['masum', 'Önce', 'Before', 'boss/han-i-yagma-masum.webp'], ['tam', 'Sonra', 'After']] },
+  { id: 'drowned-crew', en: 'Drowned Crew', tr: 'Boğulmuş Tayfa', rol: 'boluk', size: 'H', tur: 'undead', cr: 9, tema: 'Deniz', ortam: DENIZ, hiz: { yuzme: 30 },
+    saldiri: [['Cutlass', 'Pala', 'slashing', 8], ['Hook', 'Kanca', 'piercing', 6]],
+    gorunum: [['tam', 'Tam tayfa', 'Full crew'], ['yarim', 'Yarım tayfa', 'Half crew', 'boss/drowned-crew-yarim.webp']] },
+  { id: 'bone-keeper', en: 'Bone Keeper', tr: 'Kemik Bekçisi', rol: 'boss', size: 'H', tur: 'undead', cr: 10, tema: 'Orman', ortam: ['orman-kemik-acikligi', 'orman'],
+    saldiri: [['Claw', 'Pençe', 'slashing', 8], ['Antler Gore', 'Boynuz Darbesi', 'piercing', 10]] },
+  { id: 'statue-golem', en: 'Chained Colossus', tr: 'Zincirli Heykel', rol: 'boss', size: 'H', tur: 'construct', cr: 10, tema: 'Çöl', ortam: ['col-sutun-harabesi', 'col', 'dungeon'],
+    saldiri: [['Slam', 'Darbe', 'bludgeoning', 10]] },
+  { id: 'mire-catfish', en: 'Mire Catfish', tr: 'Batak Yayını', rol: 'pusu', size: 'H', tur: 'monstrosity', cr: 10, tema: 'Bataklık', ortam: BATAKLIK, hiz: { yuzme: 40 },
+    saldiri: [['Bite', 'Isırık', 'piercing', 12], ['Tail', 'Kuyruk', 'bludgeoning', 8]] },
+  { id: 'cursed-gladiator', en: 'Cursed Gladiator', tr: 'Lanetli Gladyatör', rol: 'boss', size: 'L', tur: 'monstrosity', cr: 11, tema: LANETLI, ortam: DAG,
+    saldiri: [['Stocks', 'Boyunduruk', 'bludgeoning', 10], ['Fist', 'Yumruk', 'bludgeoning', 8]] },
+  { id: 'cursed-king', en: 'Cursed King', tr: 'Lanetli Kral', rol: 'boss', size: 'M', tur: 'undead', cr: 12, tema: LANETLI, ortam: ['col-sutun-harabesi', 'col', 'dungeon'],
+    saldiri: [['Rotting Fist', 'Çürük Yumruk', 'bludgeoning', 8], ['Claw', 'Pençe', 'slashing', 6]] },
+  { id: 'zulmet', en: 'Zulmet', tr: 'Zulmet', rol: 'boss', size: 'L', tur: 'aberration', cr: 12, tema: 'Derinlikler', ortam: DERINLIK,
+    saldiri: [['Claw', 'Pençe', 'slashing', 8], ['Bite', 'Isırık', 'piercing', 10]] },
+  { id: 'hullworm', en: 'Hullworm', tr: 'Gemi Kurdu', rol: 'tekil', size: 'H', tur: 'monstrosity', cr: 12, tema: 'Deniz', ortam: DENIZ, hiz: { yuzme: 40 },
+    saldiri: [['Bite', 'Isırık', 'piercing', 12], ['Ram', 'Toslama', 'bludgeoning', 10]] },
+  { id: 'cursed-oathbreaker', en: 'Cursed Oathbreaker', tr: 'Lanetli Yemin Bozan', rol: 'boss', size: 'L', tur: 'undead', cr: 13, tema: LANETLI, ortam: BATI_KIYISI,
+    hiz: { yurume: 60 }, saldiri: [['Longsword', 'Uzun Kılıç', 'slashing', 8], ['Hooves', 'Toynak', 'bludgeoning', 8]] },
+  { id: 'taht-i-yagma', en: 'The Hungry Throne', tr: 'Taht-ı Yağma', rol: 'boss', size: 'H', tur: 'construct', cr: 13, tema: 'Yerleşimler', ortam: ['kale-taht-salonu'],
+    hiz: { yurume: 0 }, saldiri: [['Bite', 'Isırık', 'piercing', 12], ['Carpet Tongue', 'Halı Dil', 'bludgeoning', 8, { erisim: 15 }]] },
+  { id: 'leech-mother', en: 'Leech Mother', tr: 'Sülük Anası', rol: 'boss', size: 'H', tur: 'monstrosity', cr: 13, tema: 'Bataklık', ortam: BATAKLIK, hiz: { yuzme: 30 },
+    saldiri: [['Bite', 'Isırık', 'piercing', 10], ['Body Slam', 'Gövde Darbesi', 'bludgeoning', 10]] },
+  { id: 'cursed-executioner', en: 'Cursed Executioner', tr: 'Lanetli Cellat', rol: 'boss', size: 'L', tur: 'undead', cr: 14, tema: LANETLI, ortam: BEYAZ_SEHIR,
+    saldiri: [['Greataxe', 'Büyük Balta', 'slashing', 12], ['Chain', 'Zincir', 'bludgeoning', 8, { erisim: 10 }]] },
+  { id: 'efsunbaga', en: 'Spelltoad', tr: 'Efsunbağa', rol: 'boss', size: 'H', tur: 'monstrosity', cr: 14, tema: 'Buzul', ortam: BUZUL,
+    saldiri: [['Bite', 'Isırık', 'piercing', 12], ['Tongue', 'Dil', 'bludgeoning', 8, { erisim: 15 }]] },
+  { id: 'horned-huntsman', en: 'Horned Huntsman', tr: 'Boynuzlu Avcı', rol: 'boss', size: 'M', tur: 'fey', cr: 14, tema: 'Orman', ortam: ORMAN, ana: 'dex',
+    // Uzun yay ana saldırı (Multiattack); Av Bıçağı yakın dövüş için tek saldırı ve efsanevi eylem.
+    saldiri: [['Longbow', 'Uzun Yay', 'piercing', 8, { menzil: [150, 600] }], ['Hunting Knife', 'Av Bıçağı', 'piercing', 6, { tek: true }]] },
+  { id: 'cursed-judge', en: 'Cursed Judge', tr: 'Lanetli Kadı', rol: 'boss', size: 'L', tur: 'undead', cr: 15, tema: LANETLI, ortam: BEYAZ_SEHIR,
+    saldiri: [['Scepter', 'Asa', 'bludgeoning', 8], ['Grasp', 'Kavrayış', 'bludgeoning', 6]] },
+  { id: 'maelstrom-maw', en: 'Maelstrom Maw', tr: 'Girdap Ağzı', rol: 'boss', size: 'H', tur: 'monstrosity', cr: 15, tema: 'Deniz', ortam: DENIZ, hiz: { yurume: 5, yuzme: 20 },
+    saldiri: [['Bite', 'Isırık', 'piercing', 12], ['Tendril', 'Dokunaç', 'bludgeoning', 8, { erisim: 15 }]] },
+  { id: 'walking-grove', en: 'Walking Grove', tr: 'Yürüyen Koru', rol: 'boss', size: 'H', tur: 'plant', cr: 15, tema: 'Orman', ortam: ORMAN,
+    saldiri: [['Branch Slam', 'Dal Darbesi', 'bludgeoning', 10, { erisim: 15 }], ['Root Lash', 'Kök Kırbacı', 'bludgeoning', 8]] },
+  { id: 'cursed-jailer', en: 'Cursed Jailer', tr: 'Lanetli Zindancı', rol: 'boss', size: 'H', tur: 'aberration', cr: 16, tema: LANETLI,
+    ortam: [...BEYAZ_SEHIR, 'hapishane-dis-halka', 'hapishane-hucre-platformu', 'hapishane-mudur-kulesi', 'hapishane-iskele'],
+    saldiri: [['Cage Slam', 'Kafes Darbesi', 'bludgeoning', 10], ['Claw', 'Pençe', 'slashing', 8]] },
+  { id: 'koro-yi-nisyan', en: 'Choir of Oblivion', tr: 'Koro-yı Nisyan', rol: 'boss', size: 'H', tur: 'aberration', cr: 17, tema: 'Yerleşimler', ortam: ['kasaba-lagim'],
+    saldiri: [['Bite', 'Isırık', 'piercing', 10], ['Slam', 'Darbe', 'bludgeoning', 8]] },
+  // Kullanıcı onaylı sayılar: AC 24, can ≈ 610, saldırı +18, DC 25, tur hasarı ≈ 120. Savaş jetonu kumdan fırlamış baş.
+  { id: 'gonca-i-bukrek', en: 'Gonca-i Bükrek', tr: 'Gonca-i Bükrek', rol: 'buyukBoss', size: 'G', tur: 'monstrosity', cr: 27, tema: 'Çöl', ortam: COL, hiz: { kazma: 40 },
+    sabit: { ac: 24, hp: 610, atk: 18, dc: 25, tur: 120 }, jeton: { dosya: 'boss/gonca-i-bukrek-bas.webp', olcek: 3.3 },
+    saldiri: [['Bite', 'Isırık', 'piercing', 12], ['Body Slam', 'Gövde Darbesi', 'bludgeoning', 10, { erisim: 15 }]] },
+];
+
+// ------------------------------------------------------------------ kurallar (belge §2)
+/** CR 1 çapası: SRD 5.2.1 CR 1 canavarlarının ortancası (AC 13, can 26, saldırı +5, DC 11, tur hasarı 9). */
+const CR1 = { ac: 13, hp: 26, atk: 5, dc: 11, tur: 9 };
+const r = (x) => Math.floor(x + 0.5);
+/** CR'nin eğri değerleri: CR ≥ 6 DENGE-DEVAM boss çizgisi (`boss-egri.mjs`), CR 1–5 CR 1 çapasından CR 6'ya doğrusal. */
+export function taban(cr, boss = false) {
+  if (cr >= 6) return egri(cr, { boss });
+  const e6 = egri(6), t = (cr - 1) / 5;
+  return Object.fromEntries(Object.keys(CR1).map((k) => [k, r(CR1[k] + (e6[k] - CR1[k]) * t)]));
+}
+/** Tur başına isabet sayısı (Multiattack): CR ≤ 2 → 1, 3–10 → 2, 11–16 → 3, 17+ → 4. */
+export const vurus = (cr) => (cr <= 2 ? 1 : cr <= 10 ? 2 : cr <= 16 ? 3 : 4);
+/** Legendary Resistance: CR 9–12 → 1, 13–16 → 2, 17–20 → 3, 27 → 4. */
+export const lrOf = (cr) => (cr >= 27 ? 4 : cr >= 17 ? 3 : cr >= 13 ? 2 : cr >= 9 ? 1 : 0);
+const BOSS = new Set(['boss', 'buyukBoss']);
+/** Boyut şablonu (STR, DEX, CON, INT, WIS, CHA) ve yürüme hızı, varsayılan erişim. */
+const BOYUT = {
+  M: { ab: [12, 12, 12, 8, 10, 8], hiz: 30, erisim: 5 },
+  L: { ab: [16, 12, 14, 6, 12, 8], hiz: 40, erisim: 5 },
+  H: { ab: [20, 8, 18, 6, 12, 8], hiz: 40, erisim: 10 },
+  G: { ab: [26, 6, 22, 4, 12, 8], hiz: 50, erisim: 15 },
+};
+/** Türün zihin puanları (INT, WIS, CHA). */
+const ZIHIN = { construct: [3, 10, 1], humanoid: [10, 11, 10], monstrosity: [4, 12, 6], fey: [10, 14, 14], undead: [8, 10, 6], giant: [8, 10, 8],
+  aberration: [14, 14, 12], plant: [4, 12, 6] };
+/** Rol eki (yetenek → artı). */
+const ROL_EK = { pusu: { dex: 4 }, kacak: { dex: 4 }, suru: { dex: 2, wis: 2 }, destek: { wis: 2, cha: 4 }, boluk: { con: 2 }, boss: { con: 2, wis: 2, cha: 2 },
+  buyukBoss: { con: 2, wis: 2, cha: 2 }, tekil: {}, siradan: {} };
+const ROL_AD = { pusu: 'pusu', kacak: 'kaçak', suru: 'sürü', destek: 'destek', boluk: 'bölük', boss: 'boss', buyukBoss: 'büyük boss', tekil: 'tekil', siradan: 'sıradan' };
+const ABL = ['str', 'dex', 'con', 'int', 'wis', 'cha'];
+const SAYI_EN = ['zero', 'one', 'two', 'three', 'four'];
+const SAYI_TR = ['sıfır', 'bir', 'iki', 'üç', 'dört'];
+
+function yetenekler(y, atkMod) {
+  const B = BOYUT[y.size];
+  const ab = Object.fromEntries(ABL.map((k, i) => [k, B.ab[i]]));
+  const [i, w, c] = ZIHIN[y.tur];
+  Object.assign(ab, { int: i, wis: w, cha: c });
+  for (const [k, v] of Object.entries(ROL_EK[y.rol])) ab[k] += v;
+  ab.con = Math.min(28, ab.con + Math.floor(y.cr / 3));
+  ab[y.ana ?? 'str'] = 10 + 2 * atkMod;
+  return ab;
+}
+
+/** Bir yaratığın kaydı ve Dungeondex özellikleri. */
+function kayit(y) {
+  const boss = BOSS.has(y.rol);
+  const T = y.sabit ?? taban(y.cr, boss);
+  const pb = profOf(y.cr);
+  const am = T.atk - pb; // saldırı yeteneğinin değiştiricisi (saldırı bonusu = değiştirici + yeterlilik)
+  const ab = yetenekler(y, am);
+  const B = BOYUT[y.size];
+  const n = vurus(y.cr);
+  const coklu = y.saldiri.filter((s) => !s[4]?.tek);
+  // Vuruşların saldırılara dağılımı: tek saldırı türünde hepsi onda; iki türde ana saldırıya fazlası (2 → 1/1, 3 → 2/1, 4 → 2/2).
+  const tekrar = coklu.length === 1 ? [n] : [Math.ceil(n / 2), Math.floor(n / 2)];
+  const vurusBasina = T.tur / n;
+  const attacks = y.saldiri.map((s, k) => {
+    const [ad, , tur, yuz, o = {}] = s;
+    const zarN = Math.max(1, Math.round((vurusBasina - am) / ((yuz + 1) / 2)));
+    const dice = zarYaz(zarN, yuz, am);
+    const rep = o.tek ? 0 : (tekrar[coklu.indexOf(s)] ?? 1);
+    return { name: ad, bonus: T.atk, damage: damageText(dice, tur), damageDice: dice, damageType: tur,
+      ...(o.menzil ? { ranged: true, range: o.menzil } : { ranged: false, reachFt: o.erisim ?? B.erisim }), repeat: rep, _k: k };
+  });
+  const turHasar = attacks.reduce((t, a) => t + (a.repeat * avg(a.damageDice)), 0);
+  const lr = boss ? lrOf(y.cr) : 0;
+  const yuzucu = !!y.hiz?.yuzme;
+  const hiz = y.hiz?.yurume ?? B.hiz;
+  const multi = n > 1;
+  const cokluMetin = (dil) => {
+    const parts = attacks.filter((a) => a.repeat > 0).map((a) => (dil === 'en' ? `${SAYI_EN[a.repeat]} ${a.name} attack${a.repeat > 1 ? 's' : ''}` : `${SAYI_TR[a.repeat]} ${a.name}`));
+    return dil === 'en' ? `The ${y.en} makes ${parts.join(' and ')}.` : `${parts.join(' ve ')} saldırısı yapar.`.replace(/^./, (c) => c.toUpperCase());
+  };
+  const trSaldiri = (a) => (a.ranged
+    ? `Menzilli saldırı +${a.bonus}, menzil ${a.range[0]}/${a.range[1]} ft; isabette ${spaced(a.damageDice)} ${TR_TUR[a.damageType]} hasar.`
+    : `Yakın dövüş saldırısı +${a.bonus}, erişim ${a.reachFt} ft; isabette ${spaced(a.damageDice)} ${TR_TUR[a.damageType]} hasar.`);
+  const enSaldiri = (a) => (a.ranged ? `Ranged Attack Roll: +${a.bonus}, range ${a.range[0]}/${a.range[1]} ft. Hit: ${a.damage}` : `Melee Attack Roll: +${a.bonus}, reach ${a.reachFt} ft. Hit: ${a.damage}`);
+  const efsAtk = attacks.find((a) => !a.ranged) ?? attacks[0];
+  const efsTr = y.saldiri[efsAtk._k][1];
+  const features = [
+    ...(yuzucu ? [['trait', 'Amphibious', 'Hem havada hem suda soluyabilir.', 'It can breathe air and water.']] : []),
+    ...(lr ? [['trait', `Legendary Resistance (${lr}/Day)`, `Başarısız olduğu kurtarma zarını başarılı sayar (günde ${lr} kez).`,
+      `If the ${y.en} fails a saving throw, it can choose to succeed instead (${lr}/Day).`, 'legendary-resistance']] : []),
+    ...(multi ? [['action', 'Multiattack', cokluMetin('tr'), cokluMetin('en')]] : []),
+    ...attacks.map((a) => ['action', a.name, trSaldiri(a), enSaldiri(a)]),
+    ...(boss ? [['legendary', efsAtk.name, `Bir ${efsAtk.name} saldırısı yapar.`, `The ${y.en} makes one ${efsAtk.name} attack.`]] : []),
+  ];
+  const traits = features.filter((f) => f[0] === 'trait').map((f) => f[1]);
+  const kazma = y.hiz?.kazma;
+  return {
+    y, T, turHasar, lr,
+    rec: {
+      id: y.id, name: y.en, size: y.size, ac: T.ac, hp: T.hp, speed: hiz, ...(yuzucu ? { swim: y.hiz.yuzme } : {}),
+      ...(y.jeton ? { avatar: y.jeton.dosya, jetonOlcek: y.jeton.olcek } : {}),
+      abilities: ab,
+      ...(boss ? { saves: Object.fromEntries([y.ana ?? 'str', 'con', 'wis'].map((k) => [k, mod(ab[k]) + pb])) } : {}),
+      skills: { perception: mod(ab.wis) + pb, ...(['pusu', 'kacak', 'suru'].includes(y.rol) ? { stealth: mod(ab.dex) + pb } : {}) },
+      darkvision: y.karanlikGorus ?? (y.tur === 'humanoid' ? 0 : y.tur === 'aberration' ? 120 : 60),
+      cr: String(y.cr), multiattack: multi,
+      attacks: attacks.map(({ _k, ...a }) => a),
+      traits: [traits.join(', '), multi ? `Multiattack: ${cokluMetin('en')}` : ''].filter(Boolean).join('. '),
+      unsupported: [
+        ...(kazma ? [`Hız: Burrow ${kazma} ft (yalnızca yürüme/uçma kullanılır)`] : []),
+        ...(yuzucu ? ['Trait: Amphibious'] : []),
+        'İmza özellikleri bekliyor (2. görev ANLATI-VE-MEKANIK); bu kayıt taban stat bloğu (harita/belgeler/YENI-CANAVARLAR-TASARIM.md)',
+      ],
+      creatureType: y.tur, kaynak: KAYNAK, imza: 'bekliyor',
+    },
+    dex: { type: y.tur, conditionImmunities: [], ...(kazma ? { kazma } : {}) },
+    features,
+    ...(boss ? { efsanevi: { uses: 3, srd: 'KESIM-VE-EKLEME (taban; harita/belgeler/YENI-CANAVARLAR-TASARIM.md §2): 3 hak, ana yakın dövüş saldırısını yineleyen tek eylem; imza eylemleri 2. görevde',
+      actions: [{ id: slug(efsAtk.name), tr: efsTr, en: efsAtk.name, kind: 'strike', attack: efsAtk.name }] } } : {}),
+  };
+}
+
+// ------------------------------------------------------------------ çıktı
+const GORSEL = JSON.parse(fs.readFileSync(P('data/yeni-canavar-gorsel.json'), 'utf8'));
+const DEFS = YARATIKLAR.map(kayit);
+for (const d of DEFS) {
+  const g = GORSEL.yaratik?.[d.y.id];
+  if (!g) { console.warn(`görsel yok: ${d.y.id}`); continue; }
+  if (!d.rec.avatar && fs.existsSync(P(`public/${g.dosya}`))) d.rec.avatar = g.dosya;
+}
+const ids = new Set(DEFS.map((d) => d.y.id));
+const ours = (id) => ids.has(id);
+
+// Görünümler (Dungeondex vitrini): ilk savaş görünümü kaydın görseli; ikinci görünümler `yeni-canavar-gorsel.json` `ikinci`.
+const gorunumler = {};
+for (const d of DEFS) {
+  const g = GORSEL.yaratik?.[d.y.id];
+  if (d.y.gorunum) {
+    gorunumler[d.y.id] = d.y.gorunum.map(([id, tr, en, dosya]) => ({ id, ad: { tr, en }, dosya: dosya ?? g.dosya, ...(dosya ? {} : { savas: true }) }));
+  } else if (g && d.rec.avatar !== g.dosya) {
+    // Gonca-i Bükrek: savaş jetonu baş, Dungeondex vitrini tam boy.
+    gorunumler[d.y.id] = [{ id: 'tam', ad: { tr: 'Tam boy', en: 'Full body' }, dosya: g.dosya }];
+  }
+}
+const giris = Object.fromEntries(Object.entries(GORSEL.giris ?? {}).filter(([id, v]) => ids.has(id) && fs.existsSync(P(`public/${v.dosya}`))).map(([id, v]) => [id, v.dosya]));
+
+const MONSTER_KEYS = ['id', 'name', 'size', 'ac', 'hp', 'speed', 'fly', 'swim', 'avatar', 'jetonOlcek', 'abilities', 'saves', 'skills', 'darkvision', 'cr', 'multiattack',
+  'attacks', 'traits', 'resistances', 'immunities', 'vulnerabilities', 'unsupported', 'creatureType', 'kaynak', 'imza'];
+const pick = (o, keys) => Object.fromEntries(keys.filter((k) => o[k] !== undefined).map((k) => [k, o[k]]));
+
+const out = {
+  _not: 'Görev KESIM-VE-EKLEME A2: yeni yaratıkların taban kayıtları (35; kaynak belge harita/belgeler/YENI-CANAVARLAR-TASARIM.md). `node scripts/yeni-canavarlar.mjs` üretir, elle düzenlenmez. `canavarlar`: Monster biçimi (`kaynak: yeni-1`, `imza: bekliyor`); `loadMonsters` `katalogMonsters` dizisine ekler, Game Master seçicisinde ve Dungeondex\'te görünür. `yer`: tema (grup) ve ortam (harita kimlikleri). `dex`: Dungeondex yan tablosu (tür, kazma). `adlar`: TR/EN ad. `ozellikler`: Dungeondex özellik/eylem listesi. `gorunumler`: Dungeondex vitrin görünümleri (`savas`: savaşta kullanılan). `giris`: boss giriş kartı görseli. `taban`: CR eğrisi değerleri ve rol (2. görevin imza özellikleri DC\'yi buradan alır).',
+  canavarlar: DEFS.map((d) => pick(d.rec, MONSTER_KEYS)),
+  yer: Object.fromEntries(DEFS.map((d) => [d.y.id, { tema: d.y.tema, ortam: d.y.ortam }])),
+  dex: Object.fromEntries(DEFS.map((d) => [d.y.id, d.dex])),
+  adlar: Object.fromEntries(DEFS.map((d) => [d.y.id, { tr: d.y.tr, en: d.y.en }])),
+  ozellikler: Object.fromEntries(DEFS.map((d) => [d.y.id, d.features.map((f) => ({ anahtar: featKey(d.y.id, f), ad: f[1], tur: f[0] }))])),
+  gorunumler,
+  giris,
+  taban: Object.fromEntries(DEFS.map((d) => [d.y.id, { cr: d.y.cr, rol: d.y.rol, ...d.T, turGercek: d.turHasar, ...(d.lr ? { lr: d.lr } : {}) }])),
+};
+fs.writeFileSync(P('data/canavarlar-yeni.json'), `${JSON.stringify(out, null, 1)}\n`);
+aciklamaYaz(DEFS.map((d) => ({ id: d.y.id, features: d.features })), ours);
+const efs = efsaneviYaz(DEFS.map((d) => ({ id: d.y.id, efsanevi: d.efsanevi })), ours);
+
+// Belgenin üretilen bölümü: taban stat tablosu.
+const satir = (d) => {
+  const R = d.rec;
+  const hiz = [`${R.speed} ft`, ...(R.swim ? [`yüzme ${R.swim}`] : []), ...(d.dex.kazma ? [`kazma ${d.dex.kazma}`] : [])].join(', ');
+  const atk = R.attacks.map((a) => `${a.name} ${a.damageDice}${a.repeat > 1 ? ` ×${a.repeat}` : a.repeat === 0 ? ' (tek)' : ''}`).join('; ');
+  return `| ${d.y.id} | ${d.y.en} / ${d.y.tr} | ${ROL_AD[d.y.rol]} | ${d.y.size} | ${d.y.tur} | ${d.y.cr} | ${R.ac} | ${R.hp} | +${d.T.atk} | ${d.T.dc} | ${d.T.tur} / ${d.turHasar} | ${hiz} | ${atk} | ${d.lr || '—'} | ${d.y.tema} |`;
+};
+belgeBolumu(BELGE, 'yeni-stat', [
+  '| kimlik | ad (EN / TR) | rol | boyut | tür | CR | AC | can | saldırı | DC | tur hasarı (eğri / gerçek) | hız | saldırılar | LR | grup |',
+  '|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|',
+  ...DEFS.map(satir),
+].join('\n'));
+
+console.log(`KESIM-VE-EKLEME A2: ${DEFS.length} kayıt, ${Object.values(out.ozellikler).flat().length} özellik/eylem, ${efs} efsanevi kayıt, ${Object.keys(gorunumler).length} çok görünümlü, ${Object.keys(giris).length} giriş görseli.`);
+if (process.argv.includes('--tablo')) console.table(DEFS.map((d) => ({ id: d.y.id, cr: d.y.cr, ac: d.rec.ac, hp: d.rec.hp, atk: d.T.atk, egri: d.T.tur, gercek: d.turHasar, ab: Object.values(d.rec.abilities).join('/') })));

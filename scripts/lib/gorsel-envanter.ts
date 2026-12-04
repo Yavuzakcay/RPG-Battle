@@ -10,7 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
-import { armor, classes, classData, isMagicItem, items, kadimMonsters, katalogMonsters, MUHUR_KAYNAK, monsters, races, spells, weapons } from '../../src/data';
+import { armor, classes, classData, isMagicItem, items, kadimMonsters, katalogMonsters, MUHUR_KAYNAK, monsters, races, selectableKatalogMonsters, spells, weapons } from '../../src/data';
 import type { Spell } from '../../src/data/types';
 import { buildDex, loadDexExtras, type DexCat } from '../../src/dungeondex/catalog';
 import { observeSpell } from '../../src/ui/fx/e2Verify';
@@ -216,7 +216,8 @@ export async function monsterRows(): Promise<{ rows: GRow[]; info: MonsterInfo }
   for (const ids of byHash.values()) if (ids.length > 1) for (const id of ids) sameAs.set(id, ids.filter((x) => x !== id));
   // KATALOG-F2: Dungeondex'teki kadim yaratıklar da (gizli varyantlar hariç); KATALOG-DEX-DENGE-HAZIRLIK: Mühür Ruhu da (30).
   const gizli = new Set(read<{ dexGizli: string[] }>('data/canavarlar-kadim.json').dexGizli);
-  const rows = [...monsters, ...katalogMonsters.filter((m) => m.kaynak === MUHUR_KAYNAK), ...kadimMonsters().filter((m) => !gizli.has(m.id))].map((m): GRow => {
+  // Görev KESIM-VE-EKLEME: yeni yaratıklar ve füzyonlar da (hepsi Dungeondex'te).
+  const rows = [...monsters, ...katalogMonsters.filter((m) => m.kaynak === MUHUR_KAYNAK), ...kadimMonsters().filter((m) => !gizli.has(m.id)), ...selectableKatalogMonsters()].map((m): GRow => {
     const ref = (m.avatar ?? `monsters/${m.id}.webp`).replace(/^\//, '');
     const same = (sameAs.get(m.id) ?? []).filter((x) => !x.endsWith('-uyku'));
     const size = m.size ?? 'M';
@@ -414,6 +415,10 @@ export function unboundRows(): GRow[] {
   ekle('sunak', ic.sunak, 'sunak hayvanı');
   ekle('cuggul', ic.cuggul, 'Cuggul');
   ekle('kadim ejderha', read<Record<string, Record<string, K>>>('data/boss-gorsel.json').kadimEjderha, 'kadim taş ejderhası');
+  // Görev KESIM-VE-EKLEME: Kara Malek'in yedi rengi (3. görev KARA-MALEK-KAGIT bağlayacak) ve Kaşgarlı Mamut (NPC; kişi kaydı düzeni yok).
+  const yg = fs.existsSync(path.join(ROOT, 'data/yeni-canavar-gorsel.json')) ? read<Record<string, Record<string, K>>>('data/yeni-canavar-gorsel.json') : {};
+  ekle('Kara Malek', yg.karaMalek, 'Kara Malek (karakter kâğıdı bekliyor)');
+  ekle('NPC', yg.npc, 'Kaşgarlı Mamut (NPC)');
   return out;
 }
 

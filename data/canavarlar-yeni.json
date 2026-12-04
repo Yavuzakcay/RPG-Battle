@@ -1,0 +1,3743 @@
+{
+ "_not": "Görev KESIM-VE-EKLEME A2: yeni yaratıkların taban kayıtları (35; kaynak belge harita/belgeler/YENI-CANAVARLAR-TASARIM.md). `node scripts/yeni-canavarlar.mjs` üretir, elle düzenlenmez. `canavarlar`: Monster biçimi (`kaynak: yeni-1`, `imza: bekliyor`); `loadMonsters` `katalogMonsters` dizisine ekler, Game Master seçicisinde ve Dungeondex'te görünür. `yer`: tema (grup) ve ortam (harita kimlikleri). `dex`: Dungeondex yan tablosu (tür, kazma). `adlar`: TR/EN ad. `ozellikler`: Dungeondex özellik/eylem listesi. `gorunumler`: Dungeondex vitrin görünümleri (`savas`: savaşta kullanılan). `giris`: boss giriş kartı görseli. `taban`: CR eğrisi değerleri ve rol (2. görevin imza özellikleri DC'yi buradan alır).",
+ "canavarlar": [
+  {
+   "id": "scarecrow",
+   "name": "Scarecrow",
+   "size": "M",
+   "ac": 13,
+   "hp": 26,
+   "speed": 30,
+   "avatar": "boss/scarecrow.webp",
+   "abilities": {
+    "str": 16,
+    "dex": 16,
+    "con": 12,
+    "int": 3,
+    "wis": 10,
+    "cha": 1
+   },
+   "skills": {
+    "perception": 2,
+    "stealth": 5
+   },
+   "darkvision": 60,
+   "cr": "1",
+   "multiattack": false,
+   "attacks": [
+    {
+     "name": "Sickle",
+     "bonus": 5,
+     "damage": "8 (2d4 + 3) Slashing damage.",
+     "damageDice": "2d4+3",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    }
+   ],
+   "traits": "",
+   "unsupported": [
+    "İmza özellikleri bekliyor (2. görev ANLATI-VE-MEKANIK); bu kayıt taban stat bloğu (harita/belgeler/YENI-CANAVARLAR-TASARIM.md)"
+   ],
+   "creatureType": "construct",
+   "kaynak": "yeni-1",
+   "imza": "bekliyor"
+  },
+  {
+   "id": "orc-hornblower",
+   "name": "Orc Hornblower",
+   "size": "M",
+   "ac": 13,
+   "hp": 26,
+   "speed": 30,
+   "avatar": "boss/orc-hornblower.webp",
+   "abilities": {
+    "str": 16,
+    "dex": 12,
+    "con": 12,
+    "int": 10,
+    "wis": 13,
+    "cha": 14
+   },
+   "skills": {
+    "perception": 3
+   },
+   "darkvision": 60,
+   "cr": "1",
+   "multiattack": false,
+   "attacks": [
+    {
+     "name": "Handaxe",
+     "bonus": 5,
+     "damage": "10 (2d6 + 3) Slashing damage.",
+     "damageDice": "2d6+3",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    }
+   ],
+   "traits": "",
+   "unsupported": [
+    "İmza özellikleri bekliyor (2. görev ANLATI-VE-MEKANIK); bu kayıt taban stat bloğu (harita/belgeler/YENI-CANAVARLAR-TASARIM.md)"
+   ],
+   "creatureType": "humanoid",
+   "kaynak": "yeni-1",
+   "imza": "bekliyor"
+  },
+  {
+   "id": "snatcher",
+   "name": "Snatcher",
+   "size": "M",
+   "ac": 14,
+   "hp": 45,
+   "speed": 30,
+   "avatar": "boss/snatcher.webp",
+   "abilities": {
+    "str": 16,
+    "dex": 16,
+    "con": 12,
+    "int": 10,
+    "wis": 11,
+    "cha": 10
+   },
+   "skills": {
+    "perception": 2,
+    "stealth": 5
+   },
+   "darkvision": 0,
+   "cr": "2",
+   "multiattack": false,
+   "attacks": [
+    {
+     "name": "Club",
+     "bonus": 5,
+     "damage": "13 (3d6 + 3) Bludgeoning damage.",
+     "damageDice": "3d6+3",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    }
+   ],
+   "traits": "",
+   "unsupported": [
+    "İmza özellikleri bekliyor (2. görev ANLATI-VE-MEKANIK); bu kayıt taban stat bloğu (harita/belgeler/YENI-CANAVARLAR-TASARIM.md)"
+   ],
+   "creatureType": "humanoid",
+   "kaynak": "yeni-1",
+   "imza": "bekliyor"
+  },
+  {
+   "id": "yeti",
+   "name": "Yeti",
+   "size": "L",
+   "ac": 15,
+   "hp": 64,
+   "speed": 40,
+   "avatar": "boss/yeti.webp",
+   "abilities": {
+    "str": 18,
+    "dex": 12,
+    "con": 15,
+    "int": 4,
+    "wis": 12,
+    "cha": 6
+   },
+   "skills": {
+    "perception": 3
+   },
+   "darkvision": 60,
+   "cr": "3",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Claw",
+     "bonus": 6,
+     "damage": "11 (2d6 + 4) Slashing damage.",
+     "damageDice": "2d6+4",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 2
+    }
+   ],
+   "traits": "Multiattack: The Yeti makes two Claw attacks.",
+   "unsupported": [
+    "İmza özellikleri bekliyor (2. görev ANLATI-VE-MEKANIK); bu kayıt taban stat bloğu (harita/belgeler/YENI-CANAVARLAR-TASARIM.md)"
+   ],
+   "creatureType": "monstrosity",
+   "kaynak": "yeni-1",
+   "imza": "bekliyor"
+  },
+  {
+   "id": "quill-pard",
+   "name": "Quill Pard",
+   "size": "L",
+   "ac": 15,
+   "hp": 82,
+   "speed": 50,
+   "avatar": "boss/quill-pard.webp",
+   "abilities": {
+    "str": 16,
+    "dex": 18,
+    "con": 15,
+    "int": 4,
+    "wis": 14,
+    "cha": 6
+   },
+   "skills": {
+    "perception": 4,
+    "stealth": 6
+   },
+   "darkvision": 60,
+   "cr": "4",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 6,
+     "damage": "13 (2d8 + 4) Piercing damage.",
+     "damageDice": "2d8+4",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    },
+    {
+     "name": "Claw",
+     "bonus": 6,
+     "damage": "14 (3d6 + 4) Slashing damage.",
+     "damageDice": "3d6+4",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    }
+   ],
+   "traits": "Multiattack: The Quill Pard makes one Bite attack and one Claw attack.",
+   "unsupported": [
+    "İmza özellikleri bekliyor (2. görev ANLATI-VE-MEKANIK); bu kayıt taban stat bloğu (harita/belgeler/YENI-CANAVARLAR-TASARIM.md)"
+   ],
+   "creatureType": "monstrosity",
+   "kaynak": "yeni-1",
+   "imza": "bekliyor"
+  },
+  {
+   "id": "lake-horse",
+   "name": "Lake Horse",
+   "size": "L",
+   "ac": 15,
+   "hp": 82,
+   "speed": 60,
+   "swim": 60,
+   "avatar": "boss/lake-horse.webp",
+   "abilities": {
+    "str": 18,
+    "dex": 16,
+    "con": 15,
+    "int": 10,
+    "wis": 14,
+    "cha": 14
+   },
+   "skills": {
+    "perception": 4,
+    "stealth": 5
+   },
+   "darkvision": 60,
+   "cr": "4",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Hooves",
+     "bonus": 6,
+     "damage": "13 (2d8 + 4) Bludgeoning damage.",
+     "damageDice": "2d8+4",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    },
+    {
+     "name": "Bite",
+     "bonus": 6,
+     "damage": "14 (3d6 + 4) Piercing damage.",
+     "damageDice": "3d6+4",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    }
+   ],
+   "traits": "Amphibious. Multiattack: The Lake Horse makes one Hooves attack and one Bite attack.",
+   "unsupported": [
+    "Trait: Amphibious",
+    "İmza özellikleri bekliyor (2. görev ANLATI-VE-MEKANIK); bu kayıt taban stat bloğu (harita/belgeler/YENI-CANAVARLAR-TASARIM.md)"
+   ],
+   "creatureType": "fey",
+   "kaynak": "yeni-1",
+   "imza": "bekliyor"
+  },
+  {
+   "id": "bone-serpent",
+   "name": "Bone Serpent",
+   "size": "L",
+   "ac": 16,
+   "hp": 101,
+   "speed": 40,
+   "avatar": "boss/bone-serpent.webp",
+   "abilities": {
+    "str": 18,
+    "dex": 16,
+    "con": 15,
+    "int": 8,
+    "wis": 10,
+    "cha": 6
+   },
+   "skills": {
+    "perception": 3,
+    "stealth": 6
+   },
+   "darkvision": 60,
+   "cr": "5",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 7,
+     "damage": "15 (2d10 + 4) Piercing damage.",
+     "damageDice": "2d10+4",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    },
+    {
+     "name": "Tail",
+     "bonus": 7,
+     "damage": "17 (3d8 + 4) Bludgeoning damage.",
+     "damageDice": "3d8+4",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 1
+    }
+   ],
+   "traits": "Multiattack: The Bone Serpent makes one Bite attack and one Tail attack.",
+   "unsupported": [
+    "İmza özellikleri bekliyor (2. görev ANLATI-VE-MEKANIK); bu kayıt taban stat bloğu (harita/belgeler/YENI-CANAVARLAR-TASARIM.md)"
+   ],
+   "creatureType": "undead",
+   "kaynak": "yeni-1",
+   "imza": "bekliyor"
+  },
+  {
+   "id": "bukrek-yavrusu",
+   "name": "Bükrek Hatchling",
+   "size": "L",
+   "ac": 16,
+   "hp": 101,
+   "speed": 40,
+   "avatar": "boss/bukrek-yavrusu.webp",
+   "abilities": {
+    "str": 18,
+    "dex": 16,
+    "con": 15,
+    "int": 4,
+    "wis": 12,
+    "cha": 6
+   },
+   "skills": {
+    "perception": 4,
+    "stealth": 6
+   },
+   "darkvision": 60,
+   "cr": "5",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 7,
+     "damage": "15 (2d10 + 4) Piercing damage.",
+     "damageDice": "2d10+4",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    },
+    {
+     "name": "Mandibles",
+     "bonus": 7,
+     "damage": "17 (3d8 + 4) Slashing damage.",
+     "damageDice": "3d8+4",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    }
+   ],
+   "traits": "Multiattack: The Bükrek Hatchling makes one Bite attack and one Mandibles attack.",
+   "unsupported": [
+    "Hız: Burrow 30 ft (yalnızca yürüme/uçma kullanılır)",
+    "İmza özellikleri bekliyor (2. görev ANLATI-VE-MEKANIK); bu kayıt taban stat bloğu (harita/belgeler/YENI-CANAVARLAR-TASARIM.md)"
+   ],
+   "creatureType": "monstrosity",
+   "kaynak": "yeni-1",
+   "imza": "bekliyor"
+  },
+  {
+   "id": "ice-lurker",
+   "name": "Ice Lurker",
+   "size": "L",
+   "ac": 16,
+   "hp": 101,
+   "speed": 40,
+   "swim": 40,
+   "avatar": "boss/ice-lurker.webp",
+   "abilities": {
+    "str": 18,
+    "dex": 16,
+    "con": 15,
+    "int": 4,
+    "wis": 12,
+    "cha": 6
+   },
+   "skills": {
+    "perception": 4,
+    "stealth": 6
+   },
+   "darkvision": 60,
+   "cr": "5",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 7,
+     "damage": "15 (2d10 + 4) Piercing damage.",
+     "damageDice": "2d10+4",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    },
+    {
+     "name": "Claw",
+     "bonus": 7,
+     "damage": "17 (3d8 + 4) Slashing damage.",
+     "damageDice": "3d8+4",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    }
+   ],
+   "traits": "Amphibious. Multiattack: The Ice Lurker makes one Bite attack and one Claw attack.",
+   "unsupported": [
+    "Trait: Amphibious",
+    "İmza özellikleri bekliyor (2. görev ANLATI-VE-MEKANIK); bu kayıt taban stat bloğu (harita/belgeler/YENI-CANAVARLAR-TASARIM.md)"
+   ],
+   "creatureType": "monstrosity",
+   "kaynak": "yeni-1",
+   "imza": "bekliyor"
+  },
+  {
+   "id": "ash-reptile",
+   "name": "Ash Reptile",
+   "size": "M",
+   "ac": 17,
+   "hp": 120,
+   "speed": 30,
+   "avatar": "boss/ash-reptile.webp",
+   "abilities": {
+    "str": 12,
+    "dex": 18,
+    "con": 14,
+    "int": 4,
+    "wis": 14,
+    "cha": 6
+   },
+   "skills": {
+    "perception": 5,
+    "stealth": 7
+   },
+   "darkvision": 60,
+   "cr": "6",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 7,
+     "damage": "22 (4d8 + 4) Piercing damage.",
+     "damageDice": "4d8+4",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    },
+    {
+     "name": "Claw",
+     "bonus": 7,
+     "damage": "21 (5d6 + 4) Slashing damage.",
+     "damageDice": "5d6+4",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    }
+   ],
+   "traits": "Multiattack: The Ash Reptile makes one Bite attack and one Claw attack.",
+   "unsupported": [
+    "İmza özellikleri bekliyor (2. görev ANLATI-VE-MEKANIK); bu kayıt taban stat bloğu (harita/belgeler/YENI-CANAVARLAR-TASARIM.md)"
+   ],
+   "creatureType": "monstrosity",
+   "kaynak": "yeni-1",
+   "imza": "bekliyor"
+  },
+  {
+   "id": "nazire",
+   "name": "Nazire",
+   "size": "M",
+   "ac": 17,
+   "hp": 120,
+   "speed": 30,
+   "avatar": "boss/nazire.webp",
+   "abilities": {
+    "str": 18,
+    "dex": 12,
+    "con": 14,
+    "int": 4,
+    "wis": 12,
+    "cha": 6
+   },
+   "skills": {
+    "perception": 4
+   },
+   "darkvision": 60,
+   "cr": "6",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Longsword",
+     "bonus": 7,
+     "damage": "22 (4d8 + 4) Slashing damage.",
+     "damageDice": "4d8+4",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    },
+    {
+     "name": "Slam",
+     "bonus": 7,
+     "damage": "21 (5d6 + 4) Bludgeoning damage.",
+     "damageDice": "5d6+4",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    }
+   ],
+   "traits": "Multiattack: The Nazire makes one Longsword attack and one Slam attack.",
+   "unsupported": [
+    "İmza özellikleri bekliyor (2. görev ANLATI-VE-MEKANIK); bu kayıt taban stat bloğu (harita/belgeler/YENI-CANAVARLAR-TASARIM.md)"
+   ],
+   "creatureType": "monstrosity",
+   "kaynak": "yeni-1",
+   "imza": "bekliyor"
+  },
+  {
+   "id": "mora-company",
+   "name": "Mora's Company",
+   "size": "H",
+   "ac": 17,
+   "hp": 130,
+   "speed": 40,
+   "avatar": "boss/mora-company.webp",
+   "abilities": {
+    "str": 20,
+    "dex": 8,
+    "con": 22,
+    "int": 10,
+    "wis": 11,
+    "cha": 10
+   },
+   "skills": {
+    "perception": 3
+   },
+   "darkvision": 0,
+   "cr": "7",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Spear",
+     "bonus": 8,
+     "damage": "23 (4d8 + 5) Piercing damage.",
+     "damageDice": "4d8+5",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 1
+    },
+    {
+     "name": "Shield Bash",
+     "bonus": 8,
+     "damage": "22 (5d6 + 5) Bludgeoning damage.",
+     "damageDice": "5d6+5",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 1
+    }
+   ],
+   "traits": "Multiattack: The Mora's Company makes one Spear attack and one Shield Bash attack.",
+   "unsupported": [
+    "İmza özellikleri bekliyor (2. görev ANLATI-VE-MEKANIK); bu kayıt taban stat bloğu (harita/belgeler/YENI-CANAVARLAR-TASARIM.md)"
+   ],
+   "creatureType": "humanoid",
+   "kaynak": "yeni-1",
+   "imza": "bekliyor"
+  },
+  {
+   "id": "moss-giant",
+   "name": "Moss Giant",
+   "size": "H",
+   "ac": 17,
+   "hp": 140,
+   "speed": 40,
+   "avatar": "boss/moss-giant.webp",
+   "abilities": {
+    "str": 20,
+    "dex": 8,
+    "con": 20,
+    "int": 8,
+    "wis": 10,
+    "cha": 8
+   },
+   "skills": {
+    "perception": 3
+   },
+   "darkvision": 60,
+   "cr": "8",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Slam",
+     "bonus": 8,
+     "damage": "21 (3d10 + 5) Bludgeoning damage.",
+     "damageDice": "3d10+5",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 2
+    }
+   ],
+   "traits": "Multiattack: The Moss Giant makes two Slam attacks.",
+   "unsupported": [
+    "İmza özellikleri bekliyor (2. görev ANLATI-VE-MEKANIK); bu kayıt taban stat bloğu (harita/belgeler/YENI-CANAVARLAR-TASARIM.md)"
+   ],
+   "creatureType": "giant",
+   "kaynak": "yeni-1",
+   "imza": "bekliyor"
+  },
+  {
+   "id": "yar-i-kadim",
+   "name": "Old Friend",
+   "size": "M",
+   "ac": 18,
+   "hp": 159,
+   "speed": 30,
+   "avatar": "boss/yar-i-kadim.webp",
+   "abilities": {
+    "str": 20,
+    "dex": 12,
+    "con": 15,
+    "int": 14,
+    "wis": 14,
+    "cha": 12
+   },
+   "skills": {
+    "perception": 6
+   },
+   "darkvision": 120,
+   "cr": "9",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Walking Stick",
+     "bonus": 9,
+     "damage": "26 (6d6 + 5) Bludgeoning damage.",
+     "damageDice": "6d6+5",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    },
+    {
+     "name": "Clutching Hands",
+     "bonus": 9,
+     "damage": "23 (4d8 + 5) Slashing damage.",
+     "damageDice": "4d8+5",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    }
+   ],
+   "traits": "Multiattack: The Old Friend makes one Walking Stick attack and one Clutching Hands attack.",
+   "unsupported": [
+    "İmza özellikleri bekliyor (2. görev ANLATI-VE-MEKANIK); bu kayıt taban stat bloğu (harita/belgeler/YENI-CANAVARLAR-TASARIM.md)"
+   ],
+   "creatureType": "aberration",
+   "kaynak": "yeni-1",
+   "imza": "bekliyor"
+  },
+  {
+   "id": "han-i-yagma",
+   "name": "The Hungry Inn",
+   "size": "H",
+   "ac": 18,
+   "hp": 159,
+   "speed": 0,
+   "avatar": "boss/han-i-yagma.webp",
+   "abilities": {
+    "str": 20,
+    "dex": 8,
+    "con": 23,
+    "int": 3,
+    "wis": 12,
+    "cha": 3
+   },
+   "saves": {
+    "str": 9,
+    "con": 10,
+    "wis": 5
+   },
+   "skills": {
+    "perception": 5
+   },
+   "darkvision": 60,
+   "cr": "9",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 9,
+     "damage": "31 (4d12 + 5) Piercing damage.",
+     "damageDice": "4d12+5",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 1
+    },
+    {
+     "name": "Tongue",
+     "bonus": 9,
+     "damage": "27 (5d8 + 5) Bludgeoning damage.",
+     "damageDice": "5d8+5",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 15,
+     "repeat": 1
+    }
+   ],
+   "traits": "Legendary Resistance (1/Day). Multiattack: The The Hungry Inn makes one Bite attack and one Tongue attack.",
+   "unsupported": [
+    "İmza özellikleri bekliyor (2. görev ANLATI-VE-MEKANIK); bu kayıt taban stat bloğu (harita/belgeler/YENI-CANAVARLAR-TASARIM.md)"
+   ],
+   "creatureType": "construct",
+   "kaynak": "yeni-1",
+   "imza": "bekliyor"
+  },
+  {
+   "id": "drowned-crew",
+   "name": "Drowned Crew",
+   "size": "H",
+   "ac": 18,
+   "hp": 159,
+   "speed": 40,
+   "swim": 30,
+   "avatar": "boss/drowned-crew.webp",
+   "abilities": {
+    "str": 20,
+    "dex": 8,
+    "con": 23,
+    "int": 8,
+    "wis": 10,
+    "cha": 6
+   },
+   "skills": {
+    "perception": 4
+   },
+   "darkvision": 60,
+   "cr": "9",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Cutlass",
+     "bonus": 9,
+     "damage": "23 (4d8 + 5) Slashing damage.",
+     "damageDice": "4d8+5",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 1
+    },
+    {
+     "name": "Hook",
+     "bonus": 9,
+     "damage": "26 (6d6 + 5) Piercing damage.",
+     "damageDice": "6d6+5",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 1
+    }
+   ],
+   "traits": "Amphibious. Multiattack: The Drowned Crew makes one Cutlass attack and one Hook attack.",
+   "unsupported": [
+    "Trait: Amphibious",
+    "İmza özellikleri bekliyor (2. görev ANLATI-VE-MEKANIK); bu kayıt taban stat bloğu (harita/belgeler/YENI-CANAVARLAR-TASARIM.md)"
+   ],
+   "creatureType": "undead",
+   "kaynak": "yeni-1",
+   "imza": "bekliyor"
+  },
+  {
+   "id": "bone-keeper",
+   "name": "Bone Keeper",
+   "size": "H",
+   "ac": 18,
+   "hp": 178,
+   "speed": 40,
+   "avatar": "boss/bone-keeper.webp",
+   "abilities": {
+    "str": 22,
+    "dex": 8,
+    "con": 23,
+    "int": 8,
+    "wis": 12,
+    "cha": 8
+   },
+   "saves": {
+    "str": 10,
+    "con": 10,
+    "wis": 5
+   },
+   "skills": {
+    "perception": 5
+   },
+   "darkvision": 60,
+   "cr": "10",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Claw",
+     "bonus": 10,
+     "damage": "28 (5d8 + 6) Slashing damage.",
+     "damageDice": "5d8+6",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 1
+    },
+    {
+     "name": "Antler Gore",
+     "bonus": 10,
+     "damage": "28 (4d10 + 6) Piercing damage.",
+     "damageDice": "4d10+6",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 1
+    }
+   ],
+   "traits": "Legendary Resistance (1/Day). Multiattack: The Bone Keeper makes one Claw attack and one Antler Gore attack.",
+   "unsupported": [
+    "İmza özellikleri bekliyor (2. görev ANLATI-VE-MEKANIK); bu kayıt taban stat bloğu (harita/belgeler/YENI-CANAVARLAR-TASARIM.md)"
+   ],
+   "creatureType": "undead",
+   "kaynak": "yeni-1",
+   "imza": "bekliyor"
+  },
+  {
+   "id": "statue-golem",
+   "name": "Chained Colossus",
+   "size": "H",
+   "ac": 18,
+   "hp": 178,
+   "speed": 40,
+   "avatar": "boss/statue-golem.webp",
+   "abilities": {
+    "str": 22,
+    "dex": 8,
+    "con": 23,
+    "int": 3,
+    "wis": 12,
+    "cha": 3
+   },
+   "saves": {
+    "str": 10,
+    "con": 10,
+    "wis": 5
+   },
+   "skills": {
+    "perception": 5
+   },
+   "darkvision": 60,
+   "cr": "10",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Slam",
+     "bonus": 10,
+     "damage": "28 (4d10 + 6) Bludgeoning damage.",
+     "damageDice": "4d10+6",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 2
+    }
+   ],
+   "traits": "Legendary Resistance (1/Day). Multiattack: The Chained Colossus makes two Slam attacks.",
+   "unsupported": [
+    "İmza özellikleri bekliyor (2. görev ANLATI-VE-MEKANIK); bu kayıt taban stat bloğu (harita/belgeler/YENI-CANAVARLAR-TASARIM.md)"
+   ],
+   "creatureType": "construct",
+   "kaynak": "yeni-1",
+   "imza": "bekliyor"
+  },
+  {
+   "id": "mire-catfish",
+   "name": "Mire Catfish",
+   "size": "H",
+   "ac": 18,
+   "hp": 178,
+   "speed": 40,
+   "swim": 40,
+   "avatar": "boss/mire-catfish.webp",
+   "abilities": {
+    "str": 22,
+    "dex": 12,
+    "con": 21,
+    "int": 4,
+    "wis": 12,
+    "cha": 6
+   },
+   "skills": {
+    "perception": 5,
+    "stealth": 5
+   },
+   "darkvision": 60,
+   "cr": "10",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 10,
+     "damage": "25 (3d12 + 6) Piercing damage.",
+     "damageDice": "3d12+6",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 1
+    },
+    {
+     "name": "Tail",
+     "bonus": 10,
+     "damage": "24 (4d8 + 6) Bludgeoning damage.",
+     "damageDice": "4d8+6",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 1
+    }
+   ],
+   "traits": "Amphibious. Multiattack: The Mire Catfish makes one Bite attack and one Tail attack.",
+   "unsupported": [
+    "Trait: Amphibious",
+    "İmza özellikleri bekliyor (2. görev ANLATI-VE-MEKANIK); bu kayıt taban stat bloğu (harita/belgeler/YENI-CANAVARLAR-TASARIM.md)"
+   ],
+   "creatureType": "monstrosity",
+   "kaynak": "yeni-1",
+   "imza": "bekliyor"
+  },
+  {
+   "id": "cursed-gladiator",
+   "name": "Cursed Gladiator",
+   "size": "L",
+   "ac": 18,
+   "hp": 182,
+   "speed": 40,
+   "avatar": "boss/cursed-gladiator.webp",
+   "abilities": {
+    "str": 22,
+    "dex": 12,
+    "con": 19,
+    "int": 4,
+    "wis": 14,
+    "cha": 8
+   },
+   "saves": {
+    "str": 10,
+    "con": 8,
+    "wis": 6
+   },
+   "skills": {
+    "perception": 6
+   },
+   "darkvision": 60,
+   "cr": "11",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Stocks",
+     "bonus": 10,
+     "damage": "22 (3d10 + 6) Bludgeoning damage.",
+     "damageDice": "3d10+6",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 2
+    },
+    {
+     "name": "Fist",
+     "bonus": 10,
+     "damage": "19 (3d8 + 6) Bludgeoning damage.",
+     "damageDice": "3d8+6",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    }
+   ],
+   "traits": "Legendary Resistance (1/Day). Multiattack: The Cursed Gladiator makes two Stocks attacks and one Fist attack.",
+   "unsupported": [
+    "İmza özellikleri bekliyor (2. görev ANLATI-VE-MEKANIK); bu kayıt taban stat bloğu (harita/belgeler/YENI-CANAVARLAR-TASARIM.md)"
+   ],
+   "creatureType": "monstrosity",
+   "kaynak": "yeni-1",
+   "imza": "bekliyor"
+  },
+  {
+   "id": "cursed-king",
+   "name": "Cursed King",
+   "size": "M",
+   "ac": 18,
+   "hp": 186,
+   "speed": 30,
+   "avatar": "boss/cursed-king.webp",
+   "abilities": {
+    "str": 24,
+    "dex": 12,
+    "con": 18,
+    "int": 8,
+    "wis": 12,
+    "cha": 8
+   },
+   "saves": {
+    "str": 11,
+    "con": 8,
+    "wis": 5
+   },
+   "skills": {
+    "perception": 5
+   },
+   "darkvision": 60,
+   "cr": "12",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Rotting Fist",
+     "bonus": 11,
+     "damage": "20 (3d8 + 7) Bludgeoning damage.",
+     "damageDice": "3d8+7",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 2
+    },
+    {
+     "name": "Claw",
+     "bonus": 11,
+     "damage": "21 (4d6 + 7) Slashing damage.",
+     "damageDice": "4d6+7",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    }
+   ],
+   "traits": "Legendary Resistance (1/Day). Multiattack: The Cursed King makes two Rotting Fist attacks and one Claw attack.",
+   "unsupported": [
+    "İmza özellikleri bekliyor (2. görev ANLATI-VE-MEKANIK); bu kayıt taban stat bloğu (harita/belgeler/YENI-CANAVARLAR-TASARIM.md)"
+   ],
+   "creatureType": "undead",
+   "kaynak": "yeni-1",
+   "imza": "bekliyor"
+  },
+  {
+   "id": "zulmet",
+   "name": "Zulmet",
+   "size": "L",
+   "ac": 18,
+   "hp": 186,
+   "speed": 40,
+   "avatar": "boss/zulmet.webp",
+   "abilities": {
+    "str": 24,
+    "dex": 12,
+    "con": 20,
+    "int": 14,
+    "wis": 16,
+    "cha": 14
+   },
+   "saves": {
+    "str": 11,
+    "con": 9,
+    "wis": 7
+   },
+   "skills": {
+    "perception": 7
+   },
+   "darkvision": 120,
+   "cr": "12",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Claw",
+     "bonus": 11,
+     "damage": "20 (3d8 + 7) Slashing damage.",
+     "damageDice": "3d8+7",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 2
+    },
+    {
+     "name": "Bite",
+     "bonus": 11,
+     "damage": "23 (3d10 + 7) Piercing damage.",
+     "damageDice": "3d10+7",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    }
+   ],
+   "traits": "Legendary Resistance (1/Day). Multiattack: The Zulmet makes two Claw attacks and one Bite attack.",
+   "unsupported": [
+    "İmza özellikleri bekliyor (2. görev ANLATI-VE-MEKANIK); bu kayıt taban stat bloğu (harita/belgeler/YENI-CANAVARLAR-TASARIM.md)"
+   ],
+   "creatureType": "aberration",
+   "kaynak": "yeni-1",
+   "imza": "bekliyor"
+  },
+  {
+   "id": "hullworm",
+   "name": "Hullworm",
+   "size": "H",
+   "ac": 18,
+   "hp": 186,
+   "speed": 40,
+   "swim": 40,
+   "avatar": "boss/hullworm.webp",
+   "abilities": {
+    "str": 24,
+    "dex": 8,
+    "con": 22,
+    "int": 4,
+    "wis": 12,
+    "cha": 6
+   },
+   "skills": {
+    "perception": 5
+   },
+   "darkvision": 60,
+   "cr": "12",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 11,
+     "damage": "20 (2d12 + 7) Piercing damage.",
+     "damageDice": "2d12+7",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 2
+    },
+    {
+     "name": "Ram",
+     "bonus": 11,
+     "damage": "18 (2d10 + 7) Bludgeoning damage.",
+     "damageDice": "2d10+7",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 1
+    }
+   ],
+   "traits": "Amphibious. Multiattack: The Hullworm makes two Bite attacks and one Ram attack.",
+   "unsupported": [
+    "Trait: Amphibious",
+    "İmza özellikleri bekliyor (2. görev ANLATI-VE-MEKANIK); bu kayıt taban stat bloğu (harita/belgeler/YENI-CANAVARLAR-TASARIM.md)"
+   ],
+   "creatureType": "monstrosity",
+   "kaynak": "yeni-1",
+   "imza": "bekliyor"
+  },
+  {
+   "id": "cursed-oathbreaker",
+   "name": "Cursed Oathbreaker",
+   "size": "L",
+   "ac": 18,
+   "hp": 190,
+   "speed": 60,
+   "avatar": "boss/cursed-oathbreaker.webp",
+   "abilities": {
+    "str": 22,
+    "dex": 12,
+    "con": 20,
+    "int": 8,
+    "wis": 12,
+    "cha": 8
+   },
+   "saves": {
+    "str": 11,
+    "con": 10,
+    "wis": 6
+   },
+   "skills": {
+    "perception": 6
+   },
+   "darkvision": 60,
+   "cr": "13",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Longsword",
+     "bonus": 11,
+     "damage": "24 (4d8 + 6) Slashing damage.",
+     "damageDice": "4d8+6",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 2
+    },
+    {
+     "name": "Hooves",
+     "bonus": 11,
+     "damage": "24 (4d8 + 6) Bludgeoning damage.",
+     "damageDice": "4d8+6",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    }
+   ],
+   "traits": "Legendary Resistance (2/Day). Multiattack: The Cursed Oathbreaker makes two Longsword attacks and one Hooves attack.",
+   "unsupported": [
+    "İmza özellikleri bekliyor (2. görev ANLATI-VE-MEKANIK); bu kayıt taban stat bloğu (harita/belgeler/YENI-CANAVARLAR-TASARIM.md)"
+   ],
+   "creatureType": "undead",
+   "kaynak": "yeni-1",
+   "imza": "bekliyor"
+  },
+  {
+   "id": "taht-i-yagma",
+   "name": "The Hungry Throne",
+   "size": "H",
+   "ac": 18,
+   "hp": 190,
+   "speed": 0,
+   "avatar": "boss/taht-i-yagma.webp",
+   "abilities": {
+    "str": 22,
+    "dex": 8,
+    "con": 24,
+    "int": 3,
+    "wis": 12,
+    "cha": 3
+   },
+   "saves": {
+    "str": 11,
+    "con": 12,
+    "wis": 6
+   },
+   "skills": {
+    "perception": 6
+   },
+   "darkvision": 60,
+   "cr": "13",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 11,
+     "damage": "25 (3d12 + 6) Piercing damage.",
+     "damageDice": "3d12+6",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 2
+    },
+    {
+     "name": "Carpet Tongue",
+     "bonus": 11,
+     "damage": "24 (4d8 + 6) Bludgeoning damage.",
+     "damageDice": "4d8+6",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 15,
+     "repeat": 1
+    }
+   ],
+   "traits": "Legendary Resistance (2/Day). Multiattack: The The Hungry Throne makes two Bite attacks and one Carpet Tongue attack.",
+   "unsupported": [
+    "İmza özellikleri bekliyor (2. görev ANLATI-VE-MEKANIK); bu kayıt taban stat bloğu (harita/belgeler/YENI-CANAVARLAR-TASARIM.md)"
+   ],
+   "creatureType": "construct",
+   "kaynak": "yeni-1",
+   "imza": "bekliyor"
+  },
+  {
+   "id": "leech-mother",
+   "name": "Leech Mother",
+   "size": "H",
+   "ac": 18,
+   "hp": 190,
+   "speed": 40,
+   "swim": 30,
+   "avatar": "boss/leech-mother.webp",
+   "abilities": {
+    "str": 22,
+    "dex": 8,
+    "con": 24,
+    "int": 4,
+    "wis": 14,
+    "cha": 8
+   },
+   "saves": {
+    "str": 11,
+    "con": 12,
+    "wis": 7
+   },
+   "skills": {
+    "perception": 7
+   },
+   "darkvision": 60,
+   "cr": "13",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 11,
+     "damage": "22 (3d10 + 6) Piercing damage.",
+     "damageDice": "3d10+6",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 2
+    },
+    {
+     "name": "Body Slam",
+     "bonus": 11,
+     "damage": "22 (3d10 + 6) Bludgeoning damage.",
+     "damageDice": "3d10+6",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 1
+    }
+   ],
+   "traits": "Amphibious, Legendary Resistance (2/Day). Multiattack: The Leech Mother makes two Bite attacks and one Body Slam attack.",
+   "unsupported": [
+    "Trait: Amphibious",
+    "İmza özellikleri bekliyor (2. görev ANLATI-VE-MEKANIK); bu kayıt taban stat bloğu (harita/belgeler/YENI-CANAVARLAR-TASARIM.md)"
+   ],
+   "creatureType": "monstrosity",
+   "kaynak": "yeni-1",
+   "imza": "bekliyor"
+  },
+  {
+   "id": "cursed-executioner",
+   "name": "Cursed Executioner",
+   "size": "L",
+   "ac": 19,
+   "hp": 200,
+   "speed": 40,
+   "avatar": "boss/cursed-executioner.webp",
+   "abilities": {
+    "str": 24,
+    "dex": 12,
+    "con": 20,
+    "int": 8,
+    "wis": 12,
+    "cha": 8
+   },
+   "saves": {
+    "str": 12,
+    "con": 10,
+    "wis": 6
+   },
+   "skills": {
+    "perception": 6
+   },
+   "darkvision": 60,
+   "cr": "14",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Greataxe",
+     "bonus": 12,
+     "damage": "20 (2d12 + 7) Slashing damage.",
+     "damageDice": "2d12+7",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 2
+    },
+    {
+     "name": "Chain",
+     "bonus": 12,
+     "damage": "25 (4d8 + 7) Bludgeoning damage.",
+     "damageDice": "4d8+7",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 1
+    }
+   ],
+   "traits": "Legendary Resistance (2/Day). Multiattack: The Cursed Executioner makes two Greataxe attacks and one Chain attack.",
+   "unsupported": [
+    "İmza özellikleri bekliyor (2. görev ANLATI-VE-MEKANIK); bu kayıt taban stat bloğu (harita/belgeler/YENI-CANAVARLAR-TASARIM.md)"
+   ],
+   "creatureType": "undead",
+   "kaynak": "yeni-1",
+   "imza": "bekliyor"
+  },
+  {
+   "id": "efsunbaga",
+   "name": "Spelltoad",
+   "size": "H",
+   "ac": 19,
+   "hp": 200,
+   "speed": 40,
+   "avatar": "boss/efsunbaga.webp",
+   "abilities": {
+    "str": 24,
+    "dex": 8,
+    "con": 24,
+    "int": 4,
+    "wis": 14,
+    "cha": 8
+   },
+   "saves": {
+    "str": 12,
+    "con": 12,
+    "wis": 7
+   },
+   "skills": {
+    "perception": 7
+   },
+   "darkvision": 60,
+   "cr": "14",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 12,
+     "damage": "20 (2d12 + 7) Piercing damage.",
+     "damageDice": "2d12+7",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 2
+    },
+    {
+     "name": "Tongue",
+     "bonus": 12,
+     "damage": "25 (4d8 + 7) Bludgeoning damage.",
+     "damageDice": "4d8+7",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 15,
+     "repeat": 1
+    }
+   ],
+   "traits": "Legendary Resistance (2/Day). Multiattack: The Spelltoad makes two Bite attacks and one Tongue attack.",
+   "unsupported": [
+    "İmza özellikleri bekliyor (2. görev ANLATI-VE-MEKANIK); bu kayıt taban stat bloğu (harita/belgeler/YENI-CANAVARLAR-TASARIM.md)"
+   ],
+   "creatureType": "monstrosity",
+   "kaynak": "yeni-1",
+   "imza": "bekliyor"
+  },
+  {
+   "id": "horned-huntsman",
+   "name": "Horned Huntsman",
+   "size": "M",
+   "ac": 19,
+   "hp": 200,
+   "speed": 30,
+   "avatar": "boss/horned-huntsman.webp",
+   "abilities": {
+    "str": 12,
+    "dex": 24,
+    "con": 18,
+    "int": 10,
+    "wis": 16,
+    "cha": 16
+   },
+   "saves": {
+    "dex": 12,
+    "con": 9,
+    "wis": 8
+   },
+   "skills": {
+    "perception": 8
+   },
+   "darkvision": 60,
+   "cr": "14",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Longbow",
+     "bonus": 12,
+     "damage": "25 (4d8 + 7) Piercing damage.",
+     "damageDice": "4d8+7",
+     "damageType": "piercing",
+     "ranged": true,
+     "range": [
+      150,
+      600
+     ],
+     "repeat": 3
+    },
+    {
+     "name": "Hunting Knife",
+     "bonus": 12,
+     "damage": "24 (5d6 + 7) Piercing damage.",
+     "damageDice": "5d6+7",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 0
+    }
+   ],
+   "traits": "Legendary Resistance (2/Day). Multiattack: The Horned Huntsman makes three Longbow attacks.",
+   "unsupported": [
+    "İmza özellikleri bekliyor (2. görev ANLATI-VE-MEKANIK); bu kayıt taban stat bloğu (harita/belgeler/YENI-CANAVARLAR-TASARIM.md)"
+   ],
+   "creatureType": "fey",
+   "kaynak": "yeni-1",
+   "imza": "bekliyor"
+  },
+  {
+   "id": "cursed-judge",
+   "name": "Cursed Judge",
+   "size": "L",
+   "ac": 19,
+   "hp": 210,
+   "speed": 40,
+   "avatar": "boss/cursed-judge.webp",
+   "abilities": {
+    "str": 24,
+    "dex": 12,
+    "con": 21,
+    "int": 8,
+    "wis": 12,
+    "cha": 8
+   },
+   "saves": {
+    "str": 12,
+    "con": 10,
+    "wis": 6
+   },
+   "skills": {
+    "perception": 6
+   },
+   "darkvision": 60,
+   "cr": "15",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Scepter",
+     "bonus": 12,
+     "damage": "25 (4d8 + 7) Bludgeoning damage.",
+     "damageDice": "4d8+7",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 2
+    },
+    {
+     "name": "Grasp",
+     "bonus": 12,
+     "damage": "24 (5d6 + 7) Bludgeoning damage.",
+     "damageDice": "5d6+7",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    }
+   ],
+   "traits": "Legendary Resistance (2/Day). Multiattack: The Cursed Judge makes two Scepter attacks and one Grasp attack.",
+   "unsupported": [
+    "İmza özellikleri bekliyor (2. görev ANLATI-VE-MEKANIK); bu kayıt taban stat bloğu (harita/belgeler/YENI-CANAVARLAR-TASARIM.md)"
+   ],
+   "creatureType": "undead",
+   "kaynak": "yeni-1",
+   "imza": "bekliyor"
+  },
+  {
+   "id": "maelstrom-maw",
+   "name": "Maelstrom Maw",
+   "size": "H",
+   "ac": 19,
+   "hp": 210,
+   "speed": 5,
+   "swim": 20,
+   "avatar": "boss/maelstrom-maw.webp",
+   "abilities": {
+    "str": 24,
+    "dex": 8,
+    "con": 25,
+    "int": 4,
+    "wis": 14,
+    "cha": 8
+   },
+   "saves": {
+    "str": 12,
+    "con": 12,
+    "wis": 7
+   },
+   "skills": {
+    "perception": 7
+   },
+   "darkvision": 60,
+   "cr": "15",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 12,
+     "damage": "26 (3d12 + 7) Piercing damage.",
+     "damageDice": "3d12+7",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 2
+    },
+    {
+     "name": "Tendril",
+     "bonus": 12,
+     "damage": "25 (4d8 + 7) Bludgeoning damage.",
+     "damageDice": "4d8+7",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 15,
+     "repeat": 1
+    }
+   ],
+   "traits": "Amphibious, Legendary Resistance (2/Day). Multiattack: The Maelstrom Maw makes two Bite attacks and one Tendril attack.",
+   "unsupported": [
+    "Trait: Amphibious",
+    "İmza özellikleri bekliyor (2. görev ANLATI-VE-MEKANIK); bu kayıt taban stat bloğu (harita/belgeler/YENI-CANAVARLAR-TASARIM.md)"
+   ],
+   "creatureType": "monstrosity",
+   "kaynak": "yeni-1",
+   "imza": "bekliyor"
+  },
+  {
+   "id": "walking-grove",
+   "name": "Walking Grove",
+   "size": "H",
+   "ac": 19,
+   "hp": 210,
+   "speed": 40,
+   "avatar": "boss/walking-grove.webp",
+   "abilities": {
+    "str": 24,
+    "dex": 8,
+    "con": 25,
+    "int": 4,
+    "wis": 14,
+    "cha": 8
+   },
+   "saves": {
+    "str": 12,
+    "con": 12,
+    "wis": 7
+   },
+   "skills": {
+    "perception": 7
+   },
+   "darkvision": 60,
+   "cr": "15",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Branch Slam",
+     "bonus": 12,
+     "damage": "23 (3d10 + 7) Bludgeoning damage.",
+     "damageDice": "3d10+7",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 15,
+     "repeat": 2
+    },
+    {
+     "name": "Root Lash",
+     "bonus": 12,
+     "damage": "25 (4d8 + 7) Bludgeoning damage.",
+     "damageDice": "4d8+7",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 1
+    }
+   ],
+   "traits": "Legendary Resistance (2/Day). Multiattack: The Walking Grove makes two Branch Slam attacks and one Root Lash attack.",
+   "unsupported": [
+    "İmza özellikleri bekliyor (2. görev ANLATI-VE-MEKANIK); bu kayıt taban stat bloğu (harita/belgeler/YENI-CANAVARLAR-TASARIM.md)"
+   ],
+   "creatureType": "plant",
+   "kaynak": "yeni-1",
+   "imza": "bekliyor"
+  },
+  {
+   "id": "cursed-jailer",
+   "name": "Cursed Jailer",
+   "size": "H",
+   "ac": 19,
+   "hp": 230,
+   "speed": 40,
+   "avatar": "boss/cursed-jailer.webp",
+   "abilities": {
+    "str": 26,
+    "dex": 8,
+    "con": 25,
+    "int": 14,
+    "wis": 16,
+    "cha": 14
+   },
+   "saves": {
+    "str": 13,
+    "con": 12,
+    "wis": 8
+   },
+   "skills": {
+    "perception": 8
+   },
+   "darkvision": 120,
+   "cr": "16",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Cage Slam",
+     "bonus": 13,
+     "damage": "24 (3d10 + 8) Bludgeoning damage.",
+     "damageDice": "3d10+8",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 2
+    },
+    {
+     "name": "Claw",
+     "bonus": 13,
+     "damage": "26 (4d8 + 8) Slashing damage.",
+     "damageDice": "4d8+8",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 1
+    }
+   ],
+   "traits": "Legendary Resistance (2/Day). Multiattack: The Cursed Jailer makes two Cage Slam attacks and one Claw attack.",
+   "unsupported": [
+    "İmza özellikleri bekliyor (2. görev ANLATI-VE-MEKANIK); bu kayıt taban stat bloğu (harita/belgeler/YENI-CANAVARLAR-TASARIM.md)"
+   ],
+   "creatureType": "aberration",
+   "kaynak": "yeni-1",
+   "imza": "bekliyor"
+  },
+  {
+   "id": "koro-yi-nisyan",
+   "name": "Choir of Oblivion",
+   "size": "H",
+   "ac": 19,
+   "hp": 250,
+   "speed": 40,
+   "avatar": "boss/koro-yi-nisyan.webp",
+   "abilities": {
+    "str": 26,
+    "dex": 8,
+    "con": 25,
+    "int": 14,
+    "wis": 16,
+    "cha": 14
+   },
+   "saves": {
+    "str": 14,
+    "con": 13,
+    "wis": 9
+   },
+   "skills": {
+    "perception": 9
+   },
+   "darkvision": 120,
+   "cr": "17",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 14,
+     "damage": "19 (2d10 + 8) Piercing damage.",
+     "damageDice": "2d10+8",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 2
+    },
+    {
+     "name": "Slam",
+     "bonus": 14,
+     "damage": "17 (2d8 + 8) Bludgeoning damage.",
+     "damageDice": "2d8+8",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 2
+    }
+   ],
+   "traits": "Legendary Resistance (3/Day). Multiattack: The Choir of Oblivion makes two Bite attacks and two Slam attacks.",
+   "unsupported": [
+    "İmza özellikleri bekliyor (2. görev ANLATI-VE-MEKANIK); bu kayıt taban stat bloğu (harita/belgeler/YENI-CANAVARLAR-TASARIM.md)"
+   ],
+   "creatureType": "aberration",
+   "kaynak": "yeni-1",
+   "imza": "bekliyor"
+  },
+  {
+   "id": "gonca-i-bukrek",
+   "name": "Gonca-i Bükrek",
+   "size": "G",
+   "ac": 24,
+   "hp": 610,
+   "speed": 50,
+   "avatar": "boss/gonca-i-bukrek-bas.webp",
+   "jetonOlcek": 3.3,
+   "abilities": {
+    "str": 30,
+    "dex": 6,
+    "con": 28,
+    "int": 4,
+    "wis": 14,
+    "cha": 8
+   },
+   "saves": {
+    "str": 18,
+    "con": 17,
+    "wis": 10
+   },
+   "skills": {
+    "perception": 10
+   },
+   "darkvision": 60,
+   "cr": "27",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 18,
+     "damage": "29 (3d12 + 10) Piercing damage.",
+     "damageDice": "3d12+10",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 15,
+     "repeat": 2
+    },
+    {
+     "name": "Body Slam",
+     "bonus": 18,
+     "damage": "32 (4d10 + 10) Bludgeoning damage.",
+     "damageDice": "4d10+10",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 15,
+     "repeat": 2
+    }
+   ],
+   "traits": "Legendary Resistance (4/Day). Multiattack: The Gonca-i Bükrek makes two Bite attacks and two Body Slam attacks.",
+   "unsupported": [
+    "Hız: Burrow 40 ft (yalnızca yürüme/uçma kullanılır)",
+    "İmza özellikleri bekliyor (2. görev ANLATI-VE-MEKANIK); bu kayıt taban stat bloğu (harita/belgeler/YENI-CANAVARLAR-TASARIM.md)"
+   ],
+   "creatureType": "monstrosity",
+   "kaynak": "yeni-1",
+   "imza": "bekliyor"
+  }
+ ],
+ "yer": {
+  "scarecrow": {
+   "tema": "Batı Kıyısı",
+   "ortam": [
+    "orman-yolu",
+    "kale-onu",
+    "duz-zemin"
+   ]
+  },
+  "orc-hornblower": {
+   "tema": "Orman",
+   "ortam": [
+    "orman-ork-kampi",
+    "orman-oduncu-kampi",
+    "orman",
+    "batak-kamp",
+    "buzul-kamp"
+   ]
+  },
+  "snatcher": {
+   "tema": "Yollar",
+   "ortam": [
+    "orman-yolu",
+    "kale-onu",
+    "sehir-meydani",
+    "duz-zemin",
+    "kasaba-han"
+   ]
+  },
+  "yeti": {
+   "tema": "Buzul",
+   "ortam": [
+    "buzul-kamp",
+    "buzul-kayalik",
+    "buzul-acik",
+    "buzul-tapinak"
+   ]
+  },
+  "quill-pard": {
+   "tema": "Dağ",
+   "ortam": [
+    "dag",
+    "dag-karakol",
+    "dag-kayalik",
+    "dag-kopru",
+    "dag-nobetci"
+   ]
+  },
+  "lake-horse": {
+   "tema": "Göl ve nehir kıyıları",
+   "ortam": [
+    "orman-heykel-golu",
+    "orman",
+    "bataklik",
+    "batak-adalar"
+   ]
+  },
+  "bone-serpent": {
+   "tema": "Derinlikler",
+   "ortam": [
+    "derinlikler-mezar-labirenti",
+    "derinlikler-magara-karakol",
+    "derinlikler-mantar-magarasi",
+    "derinlikler-lav-salonu",
+    "dungeon"
+   ]
+  },
+  "bukrek-yavrusu": {
+   "tema": "Çöl",
+   "ortam": [
+    "col",
+    "col-gemi-enkazi",
+    "col-sutun-harabesi",
+    "col-vaha",
+    "col-kanyon-nehri"
+   ]
+  },
+  "ice-lurker": {
+   "tema": "Buzul",
+   "ortam": [
+    "buzul-acik",
+    "buzul-kayalik",
+    "buzul-kamp"
+   ]
+  },
+  "ash-reptile": {
+   "tema": "Volkan",
+   "ortam": [
+    "volkan",
+    "isinlanma-salonu",
+    "lav-tapinagi",
+    "kanyon-koprusu",
+    "volkanik-demirhane",
+    "derinlikler-lav-salonu"
+   ]
+  },
+  "nazire": {
+   "tema": "Yollar",
+   "ortam": [
+    "orman-yolu",
+    "kale-onu",
+    "sehir-meydani",
+    "duz-zemin",
+    "col",
+    "dag"
+   ]
+  },
+  "mora-company": {
+   "tema": "Yerleşimler",
+   "ortam": [
+    "kale-onu",
+    "kale-ic-avlu",
+    "kale-avlu",
+    "sehir-meydani",
+    "beyaz-sehir-dis-kapi",
+    "beyaz-sehir-saray-avlusu"
+   ]
+  },
+  "moss-giant": {
+   "tema": "Bataklık",
+   "ortam": [
+    "bataklik",
+    "batak-kamp",
+    "batak-kale",
+    "batak-adalar",
+    "batak-cukur"
+   ]
+  },
+  "yar-i-kadim": {
+   "tema": "Kamp ateşi",
+   "ortam": [
+    "orman-oduncu-kampi",
+    "buzul-kamp",
+    "batak-kamp",
+    "duz-zemin"
+   ]
+  },
+  "han-i-yagma": {
+   "tema": "Yerleşimler",
+   "ortam": [
+    "kasaba-han"
+   ]
+  },
+  "drowned-crew": {
+   "tema": "Deniz",
+   "ortam": [
+    "gemi",
+    "ada",
+    "col-gemi-enkazi"
+   ]
+  },
+  "bone-keeper": {
+   "tema": "Orman",
+   "ortam": [
+    "orman-kemik-acikligi",
+    "orman"
+   ]
+  },
+  "statue-golem": {
+   "tema": "Çöl",
+   "ortam": [
+    "col-sutun-harabesi",
+    "col",
+    "dungeon"
+   ]
+  },
+  "mire-catfish": {
+   "tema": "Bataklık",
+   "ortam": [
+    "bataklik",
+    "batak-kamp",
+    "batak-kale",
+    "batak-adalar",
+    "batak-cukur"
+   ]
+  },
+  "cursed-gladiator": {
+   "tema": "Lanetliler",
+   "ortam": [
+    "dag",
+    "dag-karakol",
+    "dag-kayalik",
+    "dag-kopru",
+    "dag-nobetci"
+   ]
+  },
+  "cursed-king": {
+   "tema": "Lanetliler",
+   "ortam": [
+    "col-sutun-harabesi",
+    "col",
+    "dungeon"
+   ]
+  },
+  "zulmet": {
+   "tema": "Derinlikler",
+   "ortam": [
+    "derinlikler-mezar-labirenti",
+    "derinlikler-magara-karakol",
+    "derinlikler-mantar-magarasi",
+    "derinlikler-lav-salonu",
+    "dungeon"
+   ]
+  },
+  "hullworm": {
+   "tema": "Deniz",
+   "ortam": [
+    "gemi",
+    "ada",
+    "col-gemi-enkazi"
+   ]
+  },
+  "cursed-oathbreaker": {
+   "tema": "Lanetliler",
+   "ortam": [
+    "orman-yolu",
+    "kale-onu",
+    "duz-zemin"
+   ]
+  },
+  "taht-i-yagma": {
+   "tema": "Yerleşimler",
+   "ortam": [
+    "kale-taht-salonu"
+   ]
+  },
+  "leech-mother": {
+   "tema": "Bataklık",
+   "ortam": [
+    "bataklik",
+    "batak-kamp",
+    "batak-kale",
+    "batak-adalar",
+    "batak-cukur"
+   ]
+  },
+  "cursed-executioner": {
+   "tema": "Lanetliler",
+   "ortam": [
+    "beyaz-sehir-dis-kapi",
+    "beyaz-sehir-saray-avlusu",
+    "sehir-meydani"
+   ]
+  },
+  "efsunbaga": {
+   "tema": "Buzul",
+   "ortam": [
+    "buzul-kamp",
+    "buzul-kayalik",
+    "buzul-acik",
+    "buzul-tapinak"
+   ]
+  },
+  "horned-huntsman": {
+   "tema": "Orman",
+   "ortam": [
+    "orman",
+    "orman-yolu",
+    "orman-oduncu-kampi",
+    "orman-ork-kampi",
+    "orman-kemik-acikligi",
+    "orman-heykel-golu"
+   ]
+  },
+  "cursed-judge": {
+   "tema": "Lanetliler",
+   "ortam": [
+    "beyaz-sehir-dis-kapi",
+    "beyaz-sehir-saray-avlusu",
+    "sehir-meydani"
+   ]
+  },
+  "maelstrom-maw": {
+   "tema": "Deniz",
+   "ortam": [
+    "gemi",
+    "ada",
+    "col-gemi-enkazi"
+   ]
+  },
+  "walking-grove": {
+   "tema": "Orman",
+   "ortam": [
+    "orman",
+    "orman-yolu",
+    "orman-oduncu-kampi",
+    "orman-ork-kampi",
+    "orman-kemik-acikligi",
+    "orman-heykel-golu"
+   ]
+  },
+  "cursed-jailer": {
+   "tema": "Lanetliler",
+   "ortam": [
+    "beyaz-sehir-dis-kapi",
+    "beyaz-sehir-saray-avlusu",
+    "sehir-meydani",
+    "hapishane-dis-halka",
+    "hapishane-hucre-platformu",
+    "hapishane-mudur-kulesi",
+    "hapishane-iskele"
+   ]
+  },
+  "koro-yi-nisyan": {
+   "tema": "Yerleşimler",
+   "ortam": [
+    "kasaba-lagim"
+   ]
+  },
+  "gonca-i-bukrek": {
+   "tema": "Çöl",
+   "ortam": [
+    "col",
+    "col-gemi-enkazi",
+    "col-sutun-harabesi",
+    "col-vaha",
+    "col-kanyon-nehri"
+   ]
+  }
+ },
+ "dex": {
+  "scarecrow": {
+   "type": "construct",
+   "conditionImmunities": []
+  },
+  "orc-hornblower": {
+   "type": "humanoid",
+   "conditionImmunities": []
+  },
+  "snatcher": {
+   "type": "humanoid",
+   "conditionImmunities": []
+  },
+  "yeti": {
+   "type": "monstrosity",
+   "conditionImmunities": []
+  },
+  "quill-pard": {
+   "type": "monstrosity",
+   "conditionImmunities": []
+  },
+  "lake-horse": {
+   "type": "fey",
+   "conditionImmunities": []
+  },
+  "bone-serpent": {
+   "type": "undead",
+   "conditionImmunities": []
+  },
+  "bukrek-yavrusu": {
+   "type": "monstrosity",
+   "conditionImmunities": [],
+   "kazma": 30
+  },
+  "ice-lurker": {
+   "type": "monstrosity",
+   "conditionImmunities": []
+  },
+  "ash-reptile": {
+   "type": "monstrosity",
+   "conditionImmunities": []
+  },
+  "nazire": {
+   "type": "monstrosity",
+   "conditionImmunities": []
+  },
+  "mora-company": {
+   "type": "humanoid",
+   "conditionImmunities": []
+  },
+  "moss-giant": {
+   "type": "giant",
+   "conditionImmunities": []
+  },
+  "yar-i-kadim": {
+   "type": "aberration",
+   "conditionImmunities": []
+  },
+  "han-i-yagma": {
+   "type": "construct",
+   "conditionImmunities": []
+  },
+  "drowned-crew": {
+   "type": "undead",
+   "conditionImmunities": []
+  },
+  "bone-keeper": {
+   "type": "undead",
+   "conditionImmunities": []
+  },
+  "statue-golem": {
+   "type": "construct",
+   "conditionImmunities": []
+  },
+  "mire-catfish": {
+   "type": "monstrosity",
+   "conditionImmunities": []
+  },
+  "cursed-gladiator": {
+   "type": "monstrosity",
+   "conditionImmunities": []
+  },
+  "cursed-king": {
+   "type": "undead",
+   "conditionImmunities": []
+  },
+  "zulmet": {
+   "type": "aberration",
+   "conditionImmunities": []
+  },
+  "hullworm": {
+   "type": "monstrosity",
+   "conditionImmunities": []
+  },
+  "cursed-oathbreaker": {
+   "type": "undead",
+   "conditionImmunities": []
+  },
+  "taht-i-yagma": {
+   "type": "construct",
+   "conditionImmunities": []
+  },
+  "leech-mother": {
+   "type": "monstrosity",
+   "conditionImmunities": []
+  },
+  "cursed-executioner": {
+   "type": "undead",
+   "conditionImmunities": []
+  },
+  "efsunbaga": {
+   "type": "monstrosity",
+   "conditionImmunities": []
+  },
+  "horned-huntsman": {
+   "type": "fey",
+   "conditionImmunities": []
+  },
+  "cursed-judge": {
+   "type": "undead",
+   "conditionImmunities": []
+  },
+  "maelstrom-maw": {
+   "type": "monstrosity",
+   "conditionImmunities": []
+  },
+  "walking-grove": {
+   "type": "plant",
+   "conditionImmunities": []
+  },
+  "cursed-jailer": {
+   "type": "aberration",
+   "conditionImmunities": []
+  },
+  "koro-yi-nisyan": {
+   "type": "aberration",
+   "conditionImmunities": []
+  },
+  "gonca-i-bukrek": {
+   "type": "monstrosity",
+   "conditionImmunities": [],
+   "kazma": 40
+  }
+ },
+ "adlar": {
+  "scarecrow": {
+   "tr": "Korkuluk",
+   "en": "Scarecrow"
+  },
+  "orc-hornblower": {
+   "tr": "Ork Borucu",
+   "en": "Orc Hornblower"
+  },
+  "snatcher": {
+   "tr": "Kaçırıcı",
+   "en": "Snatcher"
+  },
+  "yeti": {
+   "tr": "Yeti",
+   "en": "Yeti"
+  },
+  "quill-pard": {
+   "tr": "Dikenli Pars",
+   "en": "Quill Pard"
+  },
+  "lake-horse": {
+   "tr": "Göl Atı",
+   "en": "Lake Horse"
+  },
+  "bone-serpent": {
+   "tr": "Kemik Yılanı",
+   "en": "Bone Serpent"
+  },
+  "bukrek-yavrusu": {
+   "tr": "Bükrek Yavrusu",
+   "en": "Bükrek Hatchling"
+  },
+  "ice-lurker": {
+   "tr": "Buz Altı Kapanı",
+   "en": "Ice Lurker"
+  },
+  "ash-reptile": {
+   "tr": "Kül Sürüngeni",
+   "en": "Ash Reptile"
+  },
+  "nazire": {
+   "tr": "Nazire",
+   "en": "Nazire"
+  },
+  "mora-company": {
+   "tr": "Mora Bölüğü",
+   "en": "Mora's Company"
+  },
+  "moss-giant": {
+   "tr": "Yosun Devi",
+   "en": "Moss Giant"
+  },
+  "yar-i-kadim": {
+   "tr": "Yâr-ı Kadim",
+   "en": "Old Friend"
+  },
+  "han-i-yagma": {
+   "tr": "Han-ı Yağma",
+   "en": "The Hungry Inn"
+  },
+  "drowned-crew": {
+   "tr": "Boğulmuş Tayfa",
+   "en": "Drowned Crew"
+  },
+  "bone-keeper": {
+   "tr": "Kemik Bekçisi",
+   "en": "Bone Keeper"
+  },
+  "statue-golem": {
+   "tr": "Zincirli Heykel",
+   "en": "Chained Colossus"
+  },
+  "mire-catfish": {
+   "tr": "Batak Yayını",
+   "en": "Mire Catfish"
+  },
+  "cursed-gladiator": {
+   "tr": "Lanetli Gladyatör",
+   "en": "Cursed Gladiator"
+  },
+  "cursed-king": {
+   "tr": "Lanetli Kral",
+   "en": "Cursed King"
+  },
+  "zulmet": {
+   "tr": "Zulmet",
+   "en": "Zulmet"
+  },
+  "hullworm": {
+   "tr": "Gemi Kurdu",
+   "en": "Hullworm"
+  },
+  "cursed-oathbreaker": {
+   "tr": "Lanetli Yemin Bozan",
+   "en": "Cursed Oathbreaker"
+  },
+  "taht-i-yagma": {
+   "tr": "Taht-ı Yağma",
+   "en": "The Hungry Throne"
+  },
+  "leech-mother": {
+   "tr": "Sülük Anası",
+   "en": "Leech Mother"
+  },
+  "cursed-executioner": {
+   "tr": "Lanetli Cellat",
+   "en": "Cursed Executioner"
+  },
+  "efsunbaga": {
+   "tr": "Efsunbağa",
+   "en": "Spelltoad"
+  },
+  "horned-huntsman": {
+   "tr": "Boynuzlu Avcı",
+   "en": "Horned Huntsman"
+  },
+  "cursed-judge": {
+   "tr": "Lanetli Kadı",
+   "en": "Cursed Judge"
+  },
+  "maelstrom-maw": {
+   "tr": "Girdap Ağzı",
+   "en": "Maelstrom Maw"
+  },
+  "walking-grove": {
+   "tr": "Yürüyen Koru",
+   "en": "Walking Grove"
+  },
+  "cursed-jailer": {
+   "tr": "Lanetli Zindancı",
+   "en": "Cursed Jailer"
+  },
+  "koro-yi-nisyan": {
+   "tr": "Koro-yı Nisyan",
+   "en": "Choir of Oblivion"
+  },
+  "gonca-i-bukrek": {
+   "tr": "Gonca-i Bükrek",
+   "en": "Gonca-i Bükrek"
+  }
+ },
+ "ozellikler": {
+  "scarecrow": [
+   {
+    "anahtar": "scarecrow/action:sickle",
+    "ad": "Sickle",
+    "tur": "action"
+   }
+  ],
+  "orc-hornblower": [
+   {
+    "anahtar": "orc-hornblower/action:handaxe",
+    "ad": "Handaxe",
+    "tur": "action"
+   }
+  ],
+  "snatcher": [
+   {
+    "anahtar": "snatcher/action:club",
+    "ad": "Club",
+    "tur": "action"
+   }
+  ],
+  "yeti": [
+   {
+    "anahtar": "yeti/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "yeti/action:claw",
+    "ad": "Claw",
+    "tur": "action"
+   }
+  ],
+  "quill-pard": [
+   {
+    "anahtar": "quill-pard/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "quill-pard/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   },
+   {
+    "anahtar": "quill-pard/action:claw",
+    "ad": "Claw",
+    "tur": "action"
+   }
+  ],
+  "lake-horse": [
+   {
+    "anahtar": "lake-horse/trait:amphibious",
+    "ad": "Amphibious",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "lake-horse/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "lake-horse/action:hooves",
+    "ad": "Hooves",
+    "tur": "action"
+   },
+   {
+    "anahtar": "lake-horse/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   }
+  ],
+  "bone-serpent": [
+   {
+    "anahtar": "bone-serpent/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "bone-serpent/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   },
+   {
+    "anahtar": "bone-serpent/action:tail",
+    "ad": "Tail",
+    "tur": "action"
+   }
+  ],
+  "bukrek-yavrusu": [
+   {
+    "anahtar": "bukrek-yavrusu/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "bukrek-yavrusu/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   },
+   {
+    "anahtar": "bukrek-yavrusu/action:mandibles",
+    "ad": "Mandibles",
+    "tur": "action"
+   }
+  ],
+  "ice-lurker": [
+   {
+    "anahtar": "ice-lurker/trait:amphibious",
+    "ad": "Amphibious",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "ice-lurker/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "ice-lurker/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   },
+   {
+    "anahtar": "ice-lurker/action:claw",
+    "ad": "Claw",
+    "tur": "action"
+   }
+  ],
+  "ash-reptile": [
+   {
+    "anahtar": "ash-reptile/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "ash-reptile/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   },
+   {
+    "anahtar": "ash-reptile/action:claw",
+    "ad": "Claw",
+    "tur": "action"
+   }
+  ],
+  "nazire": [
+   {
+    "anahtar": "nazire/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "nazire/action:longsword",
+    "ad": "Longsword",
+    "tur": "action"
+   },
+   {
+    "anahtar": "nazire/action:slam",
+    "ad": "Slam",
+    "tur": "action"
+   }
+  ],
+  "mora-company": [
+   {
+    "anahtar": "mora-company/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "mora-company/action:spear",
+    "ad": "Spear",
+    "tur": "action"
+   },
+   {
+    "anahtar": "mora-company/action:shield-bash",
+    "ad": "Shield Bash",
+    "tur": "action"
+   }
+  ],
+  "moss-giant": [
+   {
+    "anahtar": "moss-giant/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "moss-giant/action:slam",
+    "ad": "Slam",
+    "tur": "action"
+   }
+  ],
+  "yar-i-kadim": [
+   {
+    "anahtar": "yar-i-kadim/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "yar-i-kadim/action:walking-stick",
+    "ad": "Walking Stick",
+    "tur": "action"
+   },
+   {
+    "anahtar": "yar-i-kadim/action:clutching-hands",
+    "ad": "Clutching Hands",
+    "tur": "action"
+   }
+  ],
+  "han-i-yagma": [
+   {
+    "anahtar": "han-i-yagma/trait:legendary-resistance",
+    "ad": "Legendary Resistance (1/Day)",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "han-i-yagma/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "han-i-yagma/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   },
+   {
+    "anahtar": "han-i-yagma/action:tongue",
+    "ad": "Tongue",
+    "tur": "action"
+   },
+   {
+    "anahtar": "han-i-yagma/legendary:bite",
+    "ad": "Bite",
+    "tur": "legendary"
+   }
+  ],
+  "drowned-crew": [
+   {
+    "anahtar": "drowned-crew/trait:amphibious",
+    "ad": "Amphibious",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "drowned-crew/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "drowned-crew/action:cutlass",
+    "ad": "Cutlass",
+    "tur": "action"
+   },
+   {
+    "anahtar": "drowned-crew/action:hook",
+    "ad": "Hook",
+    "tur": "action"
+   }
+  ],
+  "bone-keeper": [
+   {
+    "anahtar": "bone-keeper/trait:legendary-resistance",
+    "ad": "Legendary Resistance (1/Day)",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "bone-keeper/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "bone-keeper/action:claw",
+    "ad": "Claw",
+    "tur": "action"
+   },
+   {
+    "anahtar": "bone-keeper/action:antler-gore",
+    "ad": "Antler Gore",
+    "tur": "action"
+   },
+   {
+    "anahtar": "bone-keeper/legendary:claw",
+    "ad": "Claw",
+    "tur": "legendary"
+   }
+  ],
+  "statue-golem": [
+   {
+    "anahtar": "statue-golem/trait:legendary-resistance",
+    "ad": "Legendary Resistance (1/Day)",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "statue-golem/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "statue-golem/action:slam",
+    "ad": "Slam",
+    "tur": "action"
+   },
+   {
+    "anahtar": "statue-golem/legendary:slam",
+    "ad": "Slam",
+    "tur": "legendary"
+   }
+  ],
+  "mire-catfish": [
+   {
+    "anahtar": "mire-catfish/trait:amphibious",
+    "ad": "Amphibious",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "mire-catfish/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "mire-catfish/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   },
+   {
+    "anahtar": "mire-catfish/action:tail",
+    "ad": "Tail",
+    "tur": "action"
+   }
+  ],
+  "cursed-gladiator": [
+   {
+    "anahtar": "cursed-gladiator/trait:legendary-resistance",
+    "ad": "Legendary Resistance (1/Day)",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cursed-gladiator/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cursed-gladiator/action:stocks",
+    "ad": "Stocks",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cursed-gladiator/action:fist",
+    "ad": "Fist",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cursed-gladiator/legendary:stocks",
+    "ad": "Stocks",
+    "tur": "legendary"
+   }
+  ],
+  "cursed-king": [
+   {
+    "anahtar": "cursed-king/trait:legendary-resistance",
+    "ad": "Legendary Resistance (1/Day)",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cursed-king/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cursed-king/action:rotting-fist",
+    "ad": "Rotting Fist",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cursed-king/action:claw",
+    "ad": "Claw",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cursed-king/legendary:rotting-fist",
+    "ad": "Rotting Fist",
+    "tur": "legendary"
+   }
+  ],
+  "zulmet": [
+   {
+    "anahtar": "zulmet/trait:legendary-resistance",
+    "ad": "Legendary Resistance (1/Day)",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "zulmet/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "zulmet/action:claw",
+    "ad": "Claw",
+    "tur": "action"
+   },
+   {
+    "anahtar": "zulmet/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   },
+   {
+    "anahtar": "zulmet/legendary:claw",
+    "ad": "Claw",
+    "tur": "legendary"
+   }
+  ],
+  "hullworm": [
+   {
+    "anahtar": "hullworm/trait:amphibious",
+    "ad": "Amphibious",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "hullworm/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "hullworm/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   },
+   {
+    "anahtar": "hullworm/action:ram",
+    "ad": "Ram",
+    "tur": "action"
+   }
+  ],
+  "cursed-oathbreaker": [
+   {
+    "anahtar": "cursed-oathbreaker/trait:legendary-resistance",
+    "ad": "Legendary Resistance (2/Day)",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cursed-oathbreaker/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cursed-oathbreaker/action:longsword",
+    "ad": "Longsword",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cursed-oathbreaker/action:hooves",
+    "ad": "Hooves",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cursed-oathbreaker/legendary:longsword",
+    "ad": "Longsword",
+    "tur": "legendary"
+   }
+  ],
+  "taht-i-yagma": [
+   {
+    "anahtar": "taht-i-yagma/trait:legendary-resistance",
+    "ad": "Legendary Resistance (2/Day)",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "taht-i-yagma/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "taht-i-yagma/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   },
+   {
+    "anahtar": "taht-i-yagma/action:carpet-tongue",
+    "ad": "Carpet Tongue",
+    "tur": "action"
+   },
+   {
+    "anahtar": "taht-i-yagma/legendary:bite",
+    "ad": "Bite",
+    "tur": "legendary"
+   }
+  ],
+  "leech-mother": [
+   {
+    "anahtar": "leech-mother/trait:amphibious",
+    "ad": "Amphibious",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "leech-mother/trait:legendary-resistance",
+    "ad": "Legendary Resistance (2/Day)",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "leech-mother/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "leech-mother/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   },
+   {
+    "anahtar": "leech-mother/action:body-slam",
+    "ad": "Body Slam",
+    "tur": "action"
+   },
+   {
+    "anahtar": "leech-mother/legendary:bite",
+    "ad": "Bite",
+    "tur": "legendary"
+   }
+  ],
+  "cursed-executioner": [
+   {
+    "anahtar": "cursed-executioner/trait:legendary-resistance",
+    "ad": "Legendary Resistance (2/Day)",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cursed-executioner/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cursed-executioner/action:greataxe",
+    "ad": "Greataxe",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cursed-executioner/action:chain",
+    "ad": "Chain",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cursed-executioner/legendary:greataxe",
+    "ad": "Greataxe",
+    "tur": "legendary"
+   }
+  ],
+  "efsunbaga": [
+   {
+    "anahtar": "efsunbaga/trait:legendary-resistance",
+    "ad": "Legendary Resistance (2/Day)",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "efsunbaga/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "efsunbaga/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   },
+   {
+    "anahtar": "efsunbaga/action:tongue",
+    "ad": "Tongue",
+    "tur": "action"
+   },
+   {
+    "anahtar": "efsunbaga/legendary:bite",
+    "ad": "Bite",
+    "tur": "legendary"
+   }
+  ],
+  "horned-huntsman": [
+   {
+    "anahtar": "horned-huntsman/trait:legendary-resistance",
+    "ad": "Legendary Resistance (2/Day)",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "horned-huntsman/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "horned-huntsman/action:longbow",
+    "ad": "Longbow",
+    "tur": "action"
+   },
+   {
+    "anahtar": "horned-huntsman/action:hunting-knife",
+    "ad": "Hunting Knife",
+    "tur": "action"
+   },
+   {
+    "anahtar": "horned-huntsman/legendary:hunting-knife",
+    "ad": "Hunting Knife",
+    "tur": "legendary"
+   }
+  ],
+  "cursed-judge": [
+   {
+    "anahtar": "cursed-judge/trait:legendary-resistance",
+    "ad": "Legendary Resistance (2/Day)",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cursed-judge/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cursed-judge/action:scepter",
+    "ad": "Scepter",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cursed-judge/action:grasp",
+    "ad": "Grasp",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cursed-judge/legendary:scepter",
+    "ad": "Scepter",
+    "tur": "legendary"
+   }
+  ],
+  "maelstrom-maw": [
+   {
+    "anahtar": "maelstrom-maw/trait:amphibious",
+    "ad": "Amphibious",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "maelstrom-maw/trait:legendary-resistance",
+    "ad": "Legendary Resistance (2/Day)",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "maelstrom-maw/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "maelstrom-maw/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   },
+   {
+    "anahtar": "maelstrom-maw/action:tendril",
+    "ad": "Tendril",
+    "tur": "action"
+   },
+   {
+    "anahtar": "maelstrom-maw/legendary:bite",
+    "ad": "Bite",
+    "tur": "legendary"
+   }
+  ],
+  "walking-grove": [
+   {
+    "anahtar": "walking-grove/trait:legendary-resistance",
+    "ad": "Legendary Resistance (2/Day)",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "walking-grove/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "walking-grove/action:branch-slam",
+    "ad": "Branch Slam",
+    "tur": "action"
+   },
+   {
+    "anahtar": "walking-grove/action:root-lash",
+    "ad": "Root Lash",
+    "tur": "action"
+   },
+   {
+    "anahtar": "walking-grove/legendary:branch-slam",
+    "ad": "Branch Slam",
+    "tur": "legendary"
+   }
+  ],
+  "cursed-jailer": [
+   {
+    "anahtar": "cursed-jailer/trait:legendary-resistance",
+    "ad": "Legendary Resistance (2/Day)",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cursed-jailer/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cursed-jailer/action:cage-slam",
+    "ad": "Cage Slam",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cursed-jailer/action:claw",
+    "ad": "Claw",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cursed-jailer/legendary:cage-slam",
+    "ad": "Cage Slam",
+    "tur": "legendary"
+   }
+  ],
+  "koro-yi-nisyan": [
+   {
+    "anahtar": "koro-yi-nisyan/trait:legendary-resistance",
+    "ad": "Legendary Resistance (3/Day)",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "koro-yi-nisyan/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "koro-yi-nisyan/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   },
+   {
+    "anahtar": "koro-yi-nisyan/action:slam",
+    "ad": "Slam",
+    "tur": "action"
+   },
+   {
+    "anahtar": "koro-yi-nisyan/legendary:bite",
+    "ad": "Bite",
+    "tur": "legendary"
+   }
+  ],
+  "gonca-i-bukrek": [
+   {
+    "anahtar": "gonca-i-bukrek/trait:legendary-resistance",
+    "ad": "Legendary Resistance (4/Day)",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "gonca-i-bukrek/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "gonca-i-bukrek/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   },
+   {
+    "anahtar": "gonca-i-bukrek/action:body-slam",
+    "ad": "Body Slam",
+    "tur": "action"
+   },
+   {
+    "anahtar": "gonca-i-bukrek/legendary:bite",
+    "ad": "Bite",
+    "tur": "legendary"
+   }
+  ]
+ },
+ "gorunumler": {
+  "mora-company": [
+   {
+    "id": "tam",
+    "ad": {
+     "tr": "Tam bölük",
+     "en": "Full company"
+    },
+    "dosya": "boss/mora-company.webp",
+    "savas": true
+   },
+   {
+    "id": "yarim",
+    "ad": {
+     "tr": "Yarım bölük",
+     "en": "Half company"
+    },
+    "dosya": "boss/mora-company-yarim.webp"
+   }
+  ],
+  "yar-i-kadim": [
+   {
+    "id": "dost",
+    "ad": {
+     "tr": "Dost",
+     "en": "Friend"
+    },
+    "dosya": "boss/yar-i-kadim.webp",
+    "savas": true
+   },
+   {
+    "id": "dusman",
+    "ad": {
+     "tr": "Düşman",
+     "en": "Foe"
+    },
+    "dosya": "boss/yar-i-kadim-dusman.webp"
+   }
+  ],
+  "han-i-yagma": [
+   {
+    "id": "masum",
+    "ad": {
+     "tr": "Önce",
+     "en": "Before"
+    },
+    "dosya": "boss/han-i-yagma-masum.webp"
+   },
+   {
+    "id": "tam",
+    "ad": {
+     "tr": "Sonra",
+     "en": "After"
+    },
+    "dosya": "boss/han-i-yagma.webp",
+    "savas": true
+   }
+  ],
+  "drowned-crew": [
+   {
+    "id": "tam",
+    "ad": {
+     "tr": "Tam tayfa",
+     "en": "Full crew"
+    },
+    "dosya": "boss/drowned-crew.webp",
+    "savas": true
+   },
+   {
+    "id": "yarim",
+    "ad": {
+     "tr": "Yarım tayfa",
+     "en": "Half crew"
+    },
+    "dosya": "boss/drowned-crew-yarim.webp"
+   }
+  ],
+  "gonca-i-bukrek": [
+   {
+    "id": "tam",
+    "ad": {
+     "tr": "Tam boy",
+     "en": "Full body"
+    },
+    "dosya": "boss/gonca-i-bukrek.webp"
+   }
+  ]
+ },
+ "giris": {
+  "gonca-i-bukrek": "boss-giris/gonca-i-bukrek.webp"
+ },
+ "taban": {
+  "scarecrow": {
+   "cr": 1,
+   "rol": "pusu",
+   "ac": 13,
+   "hp": 26,
+   "atk": 5,
+   "dc": 11,
+   "tur": 9,
+   "turGercek": 8
+  },
+  "orc-hornblower": {
+   "cr": 1,
+   "rol": "destek",
+   "ac": 13,
+   "hp": 26,
+   "atk": 5,
+   "dc": 11,
+   "tur": 9,
+   "turGercek": 10
+  },
+  "snatcher": {
+   "cr": 2,
+   "rol": "kacak",
+   "ac": 14,
+   "hp": 45,
+   "atk": 5,
+   "dc": 12,
+   "tur": 15,
+   "turGercek": 13
+  },
+  "yeti": {
+   "cr": 3,
+   "rol": "siradan",
+   "ac": 15,
+   "hp": 64,
+   "atk": 6,
+   "dc": 13,
+   "tur": 21,
+   "turGercek": 22
+  },
+  "quill-pard": {
+   "cr": 4,
+   "rol": "suru",
+   "ac": 15,
+   "hp": 82,
+   "atk": 6,
+   "dc": 13,
+   "tur": 28,
+   "turGercek": 27
+  },
+  "lake-horse": {
+   "cr": 4,
+   "rol": "pusu",
+   "ac": 15,
+   "hp": 82,
+   "atk": 6,
+   "dc": 13,
+   "tur": 28,
+   "turGercek": 27
+  },
+  "bone-serpent": {
+   "cr": 5,
+   "rol": "pusu",
+   "ac": 16,
+   "hp": 101,
+   "atk": 7,
+   "dc": 14,
+   "tur": 34,
+   "turGercek": 32
+  },
+  "bukrek-yavrusu": {
+   "cr": 5,
+   "rol": "pusu",
+   "ac": 16,
+   "hp": 101,
+   "atk": 7,
+   "dc": 14,
+   "tur": 34,
+   "turGercek": 32
+  },
+  "ice-lurker": {
+   "cr": 5,
+   "rol": "pusu",
+   "ac": 16,
+   "hp": 101,
+   "atk": 7,
+   "dc": 14,
+   "tur": 34,
+   "turGercek": 32
+  },
+  "ash-reptile": {
+   "cr": 6,
+   "rol": "suru",
+   "ac": 17,
+   "hp": 120,
+   "atk": 7,
+   "dc": 15,
+   "tur": 40,
+   "nefes": 40,
+   "turGercek": 43
+  },
+  "nazire": {
+   "cr": 6,
+   "rol": "tekil",
+   "ac": 17,
+   "hp": 120,
+   "atk": 7,
+   "dc": 15,
+   "tur": 40,
+   "nefes": 40,
+   "turGercek": 43
+  },
+  "mora-company": {
+   "cr": 7,
+   "rol": "boluk",
+   "ac": 17,
+   "hp": 130,
+   "atk": 8,
+   "dc": 15,
+   "tur": 44,
+   "nefes": 43,
+   "turGercek": 45
+  },
+  "moss-giant": {
+   "cr": 8,
+   "rol": "tekil",
+   "ac": 17,
+   "hp": 140,
+   "atk": 8,
+   "dc": 15,
+   "tur": 48,
+   "nefes": 46,
+   "turGercek": 42
+  },
+  "yar-i-kadim": {
+   "cr": 9,
+   "rol": "tekil",
+   "ac": 18,
+   "hp": 159,
+   "atk": 9,
+   "dc": 16,
+   "tur": 50,
+   "nefes": 49,
+   "turGercek": 49
+  },
+  "han-i-yagma": {
+   "cr": 9,
+   "rol": "boss",
+   "ac": 18,
+   "hp": 159,
+   "atk": 9,
+   "dc": 16,
+   "tur": 57,
+   "nefes": 49,
+   "turGercek": 58,
+   "lr": 1
+  },
+  "drowned-crew": {
+   "cr": 9,
+   "rol": "boluk",
+   "ac": 18,
+   "hp": 159,
+   "atk": 9,
+   "dc": 16,
+   "tur": 50,
+   "nefes": 49,
+   "turGercek": 49
+  },
+  "bone-keeper": {
+   "cr": 10,
+   "rol": "boss",
+   "ac": 18,
+   "hp": 178,
+   "atk": 10,
+   "dc": 17,
+   "tur": 60,
+   "nefes": 52,
+   "turGercek": 56,
+   "lr": 1
+  },
+  "statue-golem": {
+   "cr": 10,
+   "rol": "boss",
+   "ac": 18,
+   "hp": 178,
+   "atk": 10,
+   "dc": 17,
+   "tur": 60,
+   "nefes": 52,
+   "turGercek": 56,
+   "lr": 1
+  },
+  "mire-catfish": {
+   "cr": 10,
+   "rol": "pusu",
+   "ac": 18,
+   "hp": 178,
+   "atk": 10,
+   "dc": 17,
+   "tur": 52,
+   "nefes": 52,
+   "turGercek": 49
+  },
+  "cursed-gladiator": {
+   "cr": 11,
+   "rol": "boss",
+   "ac": 18,
+   "hp": 182,
+   "atk": 10,
+   "dc": 17,
+   "tur": 62,
+   "nefes": 53,
+   "turGercek": 63,
+   "lr": 1
+  },
+  "cursed-king": {
+   "cr": 12,
+   "rol": "boss",
+   "ac": 18,
+   "hp": 186,
+   "atk": 11,
+   "dc": 18,
+   "tur": 64,
+   "nefes": 53,
+   "turGercek": 61,
+   "lr": 1
+  },
+  "zulmet": {
+   "cr": 12,
+   "rol": "boss",
+   "ac": 18,
+   "hp": 186,
+   "atk": 11,
+   "dc": 18,
+   "tur": 64,
+   "nefes": 53,
+   "turGercek": 63,
+   "lr": 1
+  },
+  "hullworm": {
+   "cr": 12,
+   "rol": "tekil",
+   "ac": 18,
+   "hp": 186,
+   "atk": 11,
+   "dc": 18,
+   "tur": 56,
+   "nefes": 53,
+   "turGercek": 58
+  },
+  "cursed-oathbreaker": {
+   "cr": 13,
+   "rol": "boss",
+   "ac": 18,
+   "hp": 190,
+   "atk": 11,
+   "dc": 18,
+   "tur": 67,
+   "nefes": 54,
+   "turGercek": 72,
+   "lr": 2
+  },
+  "taht-i-yagma": {
+   "cr": 13,
+   "rol": "boss",
+   "ac": 18,
+   "hp": 190,
+   "atk": 11,
+   "dc": 18,
+   "tur": 67,
+   "nefes": 54,
+   "turGercek": 74,
+   "lr": 2
+  },
+  "leech-mother": {
+   "cr": 13,
+   "rol": "boss",
+   "ac": 18,
+   "hp": 190,
+   "atk": 11,
+   "dc": 18,
+   "tur": 67,
+   "nefes": 54,
+   "turGercek": 66,
+   "lr": 2
+  },
+  "cursed-executioner": {
+   "cr": 14,
+   "rol": "boss",
+   "ac": 19,
+   "hp": 200,
+   "atk": 12,
+   "dc": 19,
+   "tur": 69,
+   "nefes": 56,
+   "turGercek": 65,
+   "lr": 2
+  },
+  "efsunbaga": {
+   "cr": 14,
+   "rol": "boss",
+   "ac": 19,
+   "hp": 200,
+   "atk": 12,
+   "dc": 19,
+   "tur": 69,
+   "nefes": 56,
+   "turGercek": 65,
+   "lr": 2
+  },
+  "horned-huntsman": {
+   "cr": 14,
+   "rol": "boss",
+   "ac": 19,
+   "hp": 200,
+   "atk": 12,
+   "dc": 19,
+   "tur": 69,
+   "nefes": 56,
+   "turGercek": 75,
+   "lr": 2
+  },
+  "cursed-judge": {
+   "cr": 15,
+   "rol": "boss",
+   "ac": 19,
+   "hp": 210,
+   "atk": 12,
+   "dc": 19,
+   "tur": 71,
+   "nefes": 57,
+   "turGercek": 74,
+   "lr": 2
+  },
+  "maelstrom-maw": {
+   "cr": 15,
+   "rol": "boss",
+   "ac": 19,
+   "hp": 210,
+   "atk": 12,
+   "dc": 19,
+   "tur": 71,
+   "nefes": 57,
+   "turGercek": 77,
+   "lr": 2
+  },
+  "walking-grove": {
+   "cr": 15,
+   "rol": "boss",
+   "ac": 19,
+   "hp": 210,
+   "atk": 12,
+   "dc": 19,
+   "tur": 71,
+   "nefes": 57,
+   "turGercek": 71,
+   "lr": 2
+  },
+  "cursed-jailer": {
+   "cr": 16,
+   "rol": "boss",
+   "ac": 19,
+   "hp": 230,
+   "atk": 13,
+   "dc": 20,
+   "tur": 74,
+   "nefes": 60,
+   "turGercek": 74,
+   "lr": 2
+  },
+  "koro-yi-nisyan": {
+   "cr": 17,
+   "rol": "boss",
+   "ac": 19,
+   "hp": 250,
+   "atk": 14,
+   "dc": 21,
+   "tur": 76,
+   "nefes": 62,
+   "turGercek": 72,
+   "lr": 3
+  },
+  "gonca-i-bukrek": {
+   "cr": 27,
+   "rol": "buyukBoss",
+   "ac": 24,
+   "hp": 610,
+   "atk": 18,
+   "dc": 25,
+   "tur": 120,
+   "turGercek": 122,
+   "lr": 4
+  }
+ }
+}

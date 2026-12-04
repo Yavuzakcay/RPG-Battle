@@ -217,6 +217,8 @@ function Vitrine(props: { entry: DexEntry | null }) {
   if (e.cat === 'canavar') {
     // Katalog canavarları (kadim yaratıklar, mücevher ejderhaları) da: jetonları `avatar` (ör. boss/<kimlik>.webp).
     // Görev BOSS-ADLARI-DEX: kâğıt bossun portresi kayıtta (`img`).
+    // Görev KESIM-VE-EKLEME: iki görünümlü yeni yaratıkta görünüm seçici (varsayılan savaştaki görünüm).
+    if ((e.views?.length ?? 0) > 1) return <MonsterViews key={e.id} entry={e} />;
     const src = e.img ?? (monsters.find((m) => m.id === e.id) ?? katalogMonsters.find((m) => m.id === e.id))?.avatar ?? `monsters/${e.id}.webp`;
     return broken !== src ? <img src={`${BASE}${src}`} alt={e.name} onError={() => setBroken(src)} /> : <VitrineFallback entry={e} />;
   }
@@ -254,6 +256,25 @@ function VitrineFallback(props: { entry: DexEntry; fb?: { glyph: string; label: 
       </span>
       <strong>{label}</strong>
       <small>{L.noPreview}</small>
+    </div>
+  );
+}
+
+/** Görev KESIM-VE-EKLEME: iki görünümlü canavarın vitrini (seçili görünüm ve altında görünüm düğmeleri; eşya varyant seçicisiyle aynı çizim). */
+function MonsterViews(props: { entry: DexEntry }) {
+  const L = t().dex;
+  const views = props.entry.views ?? [];
+  const [pick, setPick] = useState<string>(() => (views.find((v) => v.battle) ?? views[0])?.id ?? '');
+  const cur = views.find((v) => v.id === pick) ?? views[0];
+  if (!cur) return null;
+  return (
+    <div className="ddk-vitrin-vis dex-variant" data-testid="dex-monster-views">
+      <img src={`${BASE}${cur.img}`} alt={`${props.entry.name}: ${cur.label}`} />
+      <div className="dex-variant-pick" role="radiogroup" aria-label={L.yeni.gorunum}>
+        {views.map((v) => (
+          <button key={v.id} type="button" role="radio" aria-checked={v.id === cur.id} className={v.id === cur.id ? 'on' : ''} onClick={() => setPick(v.id)}>{v.label}</button>
+        ))}
+      </div>
     </div>
   );
 }

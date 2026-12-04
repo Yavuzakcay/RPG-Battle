@@ -4,6 +4,8 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { GmScreen } from './GmScreen';
 import { demoCharacters } from './fixtures';
 import { MAX_PARTY } from '../app/limits';
+import { selectableKatalogMonsters } from '../data';
+import { fitsMap } from '../data/monsterEnv';
 
 const html = (initial: Parameters<typeof GmScreen>[0]['initial']) =>
   renderToStaticMarkup(<GmScreen characters={[]} onStart={() => {}} onBack={() => {}} initial={initial} />);
@@ -53,17 +55,24 @@ describe('GM kurulum ekranı: canavar listesi', () => {
     expect(tiers(m)).toEqual(['Giriş Seviye', 'Orta', 'Güçlü', 'Boss', 'Efsanevi']);
     expect(names.indexOf('Lemure')).toBeLessThan(names.indexOf('Hell Hound'));
     expect(names.indexOf('Hell Hound')).toBeLessThan(names.indexOf('Tarrasque'));
-    expect(m).toContain('Lav Adaları haritasına uyanlar (40)');
+    // Görev KESIM-VE-EKLEME: SRD'nin 40 canavarına Volkan'a uyan yeni yaratıklar ve füzyonlar eklenir (Kül Sürüngeni…).
+    const ek = selectableKatalogMonsters().filter((x) => fitsMap(x.id, 'volkan')).length;
+    expect(names).toContain('Ash Reptile');
+    expect(m).toContain(`Lav Adaları haritasına uyanlar (${40 + ek})`);
     expect(m).toMatch(/<input type="checkbox" aria-label="Tüm canavarlar"\/>/);
   });
   it('Taverna: Giriş Seviye, Orta, Güçlü kademeleri; boss yok', () => {
     expect(tiers(html({ mapId: 'taverna' }))).toEqual(['Giriş Seviye', 'Orta', 'Güçlü']);
   });
-  it('"Tüm canavarlar" açıkken 330 canavarın hepsi', () => {
+  it('"Tüm canavarlar" açıkken 330 SRD canavarının hepsi + yeni yaratıklar ve füzyonlar', () => {
     const m = html({ mapId: 'volkan', allMonsters: true });
-    expect(rows(m).length).toBe(330);
+    // Görev KESIM-VE-EKLEME: + 35 yeni yaratık (ve füzyonlar); SRD listesi aynı.
+    const ek = selectableKatalogMonsters().length;
+    expect(ek).toBeGreaterThanOrEqual(35);
+    expect(rows(m).length).toBe(330 + ek);
     expect(rows(m)).toContain('Commoner');
-    expect(m).toContain('Tüm canavarlar (330)');
+    expect(rows(m)).toContain('Gonca-i Bükrek');
+    expect(m).toContain(`Tüm canavarlar (${330 + ek})`);
   });
 });
 

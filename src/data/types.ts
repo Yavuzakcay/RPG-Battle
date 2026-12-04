@@ -1215,6 +1215,11 @@ export interface Monster {
    * eski adı taşır; ekler (`riders`, `data/katalog-gucler.json`) eski adla da bulunur. Görünen ad ve kimlikler yeni kayıtta.
    */
   eskiAdlar?: Record<string, string>;
+  /**
+   * Görev KESIM-VE-EKLEME: yeni yaratığın imza özellikleri durumu (`data/canavarlar-yeni.json`, `kaynak: yeni-1`). `bekliyor`: kayıt
+   * taban stat bloğu, imza özellikleri 2. görevde (ANLATI-VE-MEKANIK); Dungeondex "İmza özellikleri: yakında" yazar. Motor okumaz.
+   */
+  imza?: 'bekliyor' | 'var';
   name: string;
   /** KAPSAM103 (kural sürümü 103+): SRD stat bloğundaki "Initiative +X" (`scripts/srd-canavar.mjs`; yoksa DEX değiştiricisi). */
   initiative?: number;
