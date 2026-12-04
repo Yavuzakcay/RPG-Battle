@@ -2,6 +2,15 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: DENGE-DUZELT 6 (2026-12-04, kural sürümü 121) — Tarvok ve Mora can eki ızgarası yeniden (yalnız ölçüm)
+
+Tablolar `harita/belgeler/BOSS-CAN-EK.md` (boss-hedef, Çöl, eşliksiz, Normal, 100 tohum; can eki parametreyle, veriye yazılmadı).
+
+| Boss | Hedef | Önce (120, en yakın hücre) | Sonra (121, en yakın hücre ★) | Not |
+|---|---|---|---|---|
+| Dağezen Tarvok | 11–13 ≈%30 | 12 / +0 → %13 | 12 / +0 → **%16** | can eki uzaklaştırır; 15. seviye %69–71 |
+| Al-İha Mora | 15–17 ≈%20 | 16 / +115 → %17 | 16 / +115 → **%17** | 20. seviye artık 18'den kolay (+0: %90 / %83) |
+
 ## Not: DENGE-DUZELT 4 (2026-12-04, kural sürümü 121) — Mühür Sv.2 ve Sigma/Omega/Delta Yavru/Genç, hedef parti seviyesi +2
 
 Aynı yöntem (hazırlıklı, Normal, iki parti); kaydırmalar sıfırlandı (0. tur), 1. tur +3, 2. tur +1. "Önce" = DENGE-DEVAM 4 son tablosu

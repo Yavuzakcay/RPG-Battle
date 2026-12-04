@@ -2,6 +2,21 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## DENGE-DUZELT 6: Tarvok ve Mora can eki ızgarası, 1–2 sonrası (2026-12-04; yalnız ölçüm, veri değişmedi)
+
+- Aynı ızgara (Tarvok 12/15/18 × 0/+90/+180, Mora 16/18/20 × 0/+115/+230, zincir DC 18), kural sürümü 121 ve boss-hedef 19–20 verisiyle.
+- Hedefe en yakın: **Tarvok 12. seviye +0 → %16** (hedef ≈%30; can eki kazanımı düşürüyor, hedefe can ekiyle ulaşılmıyor);
+  **Mora 16. seviye +115 → %17** (hedef ≈%20). Veriye yazılmadı; karar kullanıcıda.
+- Mora 20. seviye: %35 → %90 (+0); 20 > 18 tuhaflığı DENGE-DUZELT 2'nin veri açığıydı, kapandı.
+
+### DENGE-DUZELT açık işler (karar bekliyor)
+
+- `k18-*` partilerinin verisi 9. seviyede bitiyor; 10+ seviye boss ölçümleri 5. seviye seçimleriyle (DENGE-DUZELT 2).
+- Sv.2 ve Sigma/Omega/Delta Yavru/Genç: hedef seviye +2 bossları kolaylaştırdı, iki turda hepsi %97–100 (DENGE-DUZELT 4).
+- Gammawyrm %6 (tur sınırı doldu; DENGE-DUZELT 3). Alphawyrm %11, Alphlet %94, Alphyr %99 (statlara dokunulmadı; DENGE-DUZELT 5).
+- Alpha Body Sweep'in seçilmemesi (Tail'i turda bire indirmek ya da YZ'nin efsanevi eylem puanlaması; DENGE-DUZELT 5).
+- Tarvok hedefi: can eki yerine hedef seviye (≈13–14) ya da vuruş (DENGE-DUZELT 6).
+
 ## DENGE-DUZELT 4: Sv.2 ve Sigma/Omega/Delta Yavru/Genç hedef parti seviyesi +2 (2026-12-04; kural sürümü değişmedi)
 
 - Üreticiler: `katalog-f-bosslar.mjs` Sv.2 ölçüm satırı parti 9 → 11, `katalog-f2-kadim.mjs` `SIM_SEVIYE_HAT` Sigma/Omega/Delta
