@@ -180,10 +180,6 @@
       ],
       "effects": [
         {
-          "type": "dust",
-          "intensity": 0.3
-        },
-        {
           "type": "birdShadow",
           "intensity": 0.6
         }
@@ -242,16 +238,7 @@
           "note": "Gizli niş: heykelin kılıcının gösterdiği kayada; sandık pasif Algıyla (DC 15) bulunur ya da bulmaca açar."
         }
       ],
-      "effects": [
-        {
-          "type": "fog",
-          "intensity": 0.5
-        },
-        {
-          "type": "motes",
-          "intensity": 0.6
-        }
-      ]
+      "effects": []
     }
   ],
   "notes": {

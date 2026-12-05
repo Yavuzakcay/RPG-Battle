@@ -72,18 +72,6 @@
           }
         },
         {
-          "type": "fallingLeaves",
-          "intensity": 1,
-          "speed": 0.8,
-          "scale": "strong",
-          "params": {
-            "count": 10,
-            "shapes": 4,
-            "alpha": 0.9,
-            "size": 2
-          }
-        },
-        {
           "type": "birdShadow",
           "intensity": 1,
           "scale": "strong",

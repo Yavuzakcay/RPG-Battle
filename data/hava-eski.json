@@ -1,0 +1,1191 @@
+{
+ "_aciklama": "Görev HAVA-H3: haritalardan taşınan eski hava kuralları ve efektleri (anahtar \"<harita kimliği>/<varyant>\"; `sira` varyant listesindeki eski yeri). Yalnız kural sürümü < 125 savaşta okunur (src/map/havaEski.ts). Elle düzenlenmez: node scripts/hava-eski.mjs.",
+ "kurallar": {
+  "ada/firtina": [
+   {
+    "sira": 1,
+    "kural": {
+     "id": "storm",
+     "rangedDisadvantageBeyondHexes": 4,
+     "fireSpellsDisadvantage": true
+    }
+   }
+  ],
+  "batak-adalar/gece": [
+   {
+    "sira": 3,
+    "kural": {
+     "id": "fog",
+     "surum": 8,
+     "severity": 2,
+     "note": "Sis: görüş menzili (şiddet 1: 6, 2: 4, 3: 2 altıgen); yarısından uzağa menzilli saldırı dezavantajlı."
+    }
+   }
+  ],
+  "batak-adalar/gunduz": [
+   {
+    "sira": 2,
+    "kural": {
+     "id": "fog",
+     "surum": 8,
+     "severity": 1,
+     "note": "Sis: görüş menzili (şiddet 1: 6, 2: 4, 3: 2 altıgen); yarısından uzağa menzilli saldırı dezavantajlı."
+    }
+   }
+  ],
+  "batak-cukur/gece": [
+   {
+    "sira": 3,
+    "kural": {
+     "id": "fog",
+     "surum": 8,
+     "severity": 2,
+     "note": "Sis: görüş menzili (şiddet 1: 6, 2: 4, 3: 2 altıgen); yarısından uzağa menzilli saldırı dezavantajlı."
+    }
+   }
+  ],
+  "batak-cukur/gunduz": [
+   {
+    "sira": 2,
+    "kural": {
+     "id": "fog",
+     "surum": 8,
+     "severity": 1,
+     "note": "Sis: görüş menzili (şiddet 1: 6, 2: 4, 3: 2 altıgen); yarısından uzağa menzilli saldırı dezavantajlı."
+    }
+   }
+  ],
+  "batak-kale/gece": [
+   {
+    "sira": 3,
+    "kural": {
+     "id": "fog",
+     "surum": 8,
+     "severity": 2,
+     "note": "Sis: görüş menzili (şiddet 1: 6, 2: 4, 3: 2 altıgen); yarısından uzağa menzilli saldırı dezavantajlı."
+    }
+   }
+  ],
+  "batak-kale/gunduz": [
+   {
+    "sira": 2,
+    "kural": {
+     "id": "fog",
+     "surum": 8,
+     "severity": 1,
+     "note": "Sis: görüş menzili (şiddet 1: 6, 2: 4, 3: 2 altıgen); yarısından uzağa menzilli saldırı dezavantajlı."
+    }
+   }
+  ],
+  "batak-kamp/gece": [
+   {
+    "sira": 3,
+    "kural": {
+     "id": "fog",
+     "surum": 8,
+     "severity": 2,
+     "note": "Sis: görüş menzili (şiddet 1: 6, 2: 4, 3: 2 altıgen); yarısından uzağa menzilli saldırı dezavantajlı."
+    }
+   }
+  ],
+  "batak-kamp/gunduz": [
+   {
+    "sira": 2,
+    "kural": {
+     "id": "fog",
+     "surum": 8,
+     "severity": 1,
+     "note": "Sis: görüş menzili (şiddet 1: 6, 2: 4, 3: 2 altıgen); yarısından uzağa menzilli saldırı dezavantajlı."
+    }
+   }
+  ],
+  "buzul-acik/gece": [
+   {
+    "sira": 2,
+    "kural": {
+     "id": "snowfall",
+     "surum": 8,
+     "severity": 2,
+     "note": "Kar yağışı: 0 kapalı, 1 hafif, 2 orta (6 altıgen görüş), 3 şiddetli (3 altıgen, açık kar zorlu). Rüzgâr kıran taş (k) dibi korunur."
+    }
+   }
+  ],
+  "buzul-acik/gunduz": [
+   {
+    "sira": 1,
+    "kural": {
+     "id": "snowfall",
+     "surum": 8,
+     "severity": 2,
+     "note": "Kar yağışı: 0 kapalı, 1 hafif, 2 orta (6 altıgen görüş), 3 şiddetli (3 altıgen, açık kar zorlu). Rüzgâr kıran taş (k) dibi korunur."
+    }
+   }
+  ],
+  "buzul-kamp/gece": [
+   {
+    "sira": 2,
+    "kural": {
+     "id": "snowfall",
+     "surum": 8,
+     "severity": 1,
+     "note": "Kar yağışı: 0 kapalı, 1 hafif, 2 orta (6 altıgen görüş), 3 şiddetli (3 altıgen, açık kar zorlu). Rüzgâr kıran taş (k) dibi korunur."
+    }
+   }
+  ],
+  "buzul-kamp/gunduz": [
+   {
+    "sira": 1,
+    "kural": {
+     "id": "snowfall",
+     "surum": 8,
+     "severity": 1,
+     "note": "Kar yağışı: 0 kapalı, 1 hafif, 2 orta (6 altıgen görüş), 3 şiddetli (3 altıgen, açık kar zorlu). Rüzgâr kıran taş (k) dibi korunur."
+    }
+   }
+  ],
+  "buzul-kayalik/gece": [
+   {
+    "sira": 2,
+    "kural": {
+     "id": "snowfall",
+     "surum": 8,
+     "severity": 1,
+     "note": "Kar yağışı: 0 kapalı, 1 hafif, 2 orta (6 altıgen görüş), 3 şiddetli (3 altıgen, açık kar zorlu). Rüzgâr kıran taş (k) dibi korunur."
+    }
+   },
+   {
+    "sira": 4,
+    "kural": {
+     "id": "sandstorm",
+     "surum": 9,
+     "kind": "kar",
+     "visibilityHexes": 6,
+     "rangedDisadvantageBeyondHexes": 3,
+     "downwindRangeHexes": 2,
+     "hideCheckAdvantage": true,
+     "note": "Kar fırtınası (kar körlüğü): 6 altıgen görüş, 3 ötesine menzilli dezavantaj; rüzgâr yönüne atış +10 ft, rüzgâra karşı dezavantajlı."
+    }
+   },
+   {
+    "sira": 5,
+    "kural": {
+     "id": "wind",
+     "surum": 9,
+     "dir": "S",
+     "strength": 1
+    }
+   }
+  ],
+  "buzul-kayalik/gunduz": [
+   {
+    "sira": 1,
+    "kural": {
+     "id": "snowfall",
+     "surum": 8,
+     "severity": 1,
+     "note": "Kar yağışı: 0 kapalı, 1 hafif, 2 orta (6 altıgen görüş), 3 şiddetli (3 altıgen, açık kar zorlu). Rüzgâr kıran taş (k) dibi korunur."
+    }
+   }
+  ],
+  "col-sutun-harabesi/gunduz": [
+   {
+    "sira": 1,
+    "kural": {
+     "id": "sandstorm",
+     "surum": 9,
+     "kind": "kum",
+     "visibilityHexes": 8,
+     "rangedDisadvantageBeyondHexes": 4,
+     "downwindRangeHexes": 2,
+     "hideCheckAdvantage": true,
+     "note": "Kum fırtınası: 8 altıgen görüş, 4 altıgen ötesine menzilli dezavantaj; rüzgâr yönüne atış +10 ft, rüzgâra karşı dezavantajlı."
+    }
+   },
+   {
+    "sira": 2,
+    "kural": {
+     "id": "wind",
+     "surum": 9,
+     "dir": "SE",
+     "strength": 1
+    }
+   }
+  ],
+  "col/aksam": [
+   {
+    "sira": 0,
+    "kural": {
+     "id": "sandstorm",
+     "rangedDisadvantageBeyondHexes": 4,
+     "visibilityHexes": 8,
+     "hideCheckAdvantage": true
+    }
+   },
+   {
+    "sira": 1,
+    "kural": {
+     "id": "wind",
+     "kind": "sand",
+     "dir": "NE",
+     "surum": 3,
+     "note": "Kuyruk 24: ortak rüzgâr kuralı (tür parametresi kind: sand | fire). Çöl akşamında kum fırtınasının yönü; Game Master kurulumda değiştirir. Şimdilik kum fırtınasının etkisini değiştirmez (çöl paketi bağlayacak); Ork kampında aynı kural çadır yangınını taşır."
+    }
+   }
+  ],
+  "dag-karakol/gece": [
+   {
+    "sira": 1,
+    "kural": {
+     "id": "fog",
+     "surum": 8,
+     "severity": 1,
+     "note": "Sis: görüş menzili (şiddet 1: 6, 2: 4, 3: 2 altıgen); yarısından uzağa menzilli saldırı dezavantajlı."
+    }
+   }
+  ],
+  "dag-kayalik/gece": [
+   {
+    "sira": 2,
+    "kural": {
+     "id": "fog",
+     "surum": 8,
+     "severity": 1,
+     "note": "Sis: görüş menzili (şiddet 1: 6, 2: 4, 3: 2 altıgen); yarısından uzağa menzilli saldırı dezavantajlı."
+    }
+   }
+  ],
+  "dag-kopru/gece": [
+   {
+    "sira": 3,
+    "kural": {
+     "id": "fog",
+     "surum": 8,
+     "severity": 2,
+     "note": "Sis: görüş menzili (şiddet 1: 6, 2: 4, 3: 2 altıgen); yarısından uzağa menzilli saldırı dezavantajlı."
+    }
+   }
+  ],
+  "gemi/firtina": [
+   {
+    "sira": 2,
+    "kural": {
+     "id": "storm",
+     "rangedDisadvantageBeyondHexes": 4,
+     "fireSpellsDisadvantage": true
+    }
+   }
+  ]
+ },
+ "efektler": {
+  "ada/firtina": [
+   {
+    "sira": 0,
+    "efekt": {
+     "type": "rain",
+     "intensity": 0.8
+    }
+   },
+   {
+    "sira": 1,
+    "efekt": {
+     "type": "lightning",
+     "intensity": 0.5
+    }
+   }
+  ],
+  "batak-adalar/gece": [
+   {
+    "sira": 0,
+    "efekt": {
+     "type": "groundFog",
+     "intensity": 1
+    }
+   },
+   {
+    "sira": 1,
+    "efekt": {
+     "type": "fireflies",
+     "intensity": 0.8
+    }
+   }
+  ],
+  "batak-adalar/gunduz": [
+   {
+    "sira": 0,
+    "efekt": {
+     "type": "groundFog",
+     "intensity": 0.8
+    }
+   }
+  ],
+  "batak-cukur/gece": [
+   {
+    "sira": 0,
+    "efekt": {
+     "type": "groundFog",
+     "intensity": 1
+    }
+   },
+   {
+    "sira": 1,
+    "efekt": {
+     "type": "fireflies",
+     "intensity": 0.8
+    }
+   }
+  ],
+  "batak-cukur/gunduz": [
+   {
+    "sira": 0,
+    "efekt": {
+     "type": "groundFog",
+     "intensity": 0.8
+    }
+   }
+  ],
+  "batak-kale/gece": [
+   {
+    "sira": 0,
+    "efekt": {
+     "type": "groundFog",
+     "intensity": 1
+    }
+   },
+   {
+    "sira": 1,
+    "efekt": {
+     "type": "fireflies",
+     "intensity": 0.8
+    }
+   }
+  ],
+  "batak-kale/gunduz": [
+   {
+    "sira": 0,
+    "efekt": {
+     "type": "groundFog",
+     "intensity": 0.8
+    }
+   }
+  ],
+  "batak-kamp/gece": [
+   {
+    "sira": 0,
+    "efekt": {
+     "type": "groundFog",
+     "intensity": 1
+    }
+   },
+   {
+    "sira": 1,
+    "efekt": {
+     "type": "fireflies",
+     "intensity": 0.8
+    }
+   }
+  ],
+  "batak-kamp/gunduz": [
+   {
+    "sira": 0,
+    "efekt": {
+     "type": "groundFog",
+     "intensity": 0.8
+    }
+   }
+  ],
+  "bataklik/bataklik": [
+   {
+    "sira": 0,
+    "efekt": {
+     "type": "fog",
+     "intensity": 0.5
+    }
+   },
+   {
+    "sira": 2,
+    "efekt": {
+     "type": "fireflies",
+     "intensity": 0.5
+    }
+   }
+  ],
+  "buzul-acik/gece": [
+   {
+    "sira": 0,
+    "efekt": {
+     "type": "snow",
+     "intensity": 0.5
+    }
+   }
+  ],
+  "buzul-acik/gunduz": [
+   {
+    "sira": 0,
+    "efekt": {
+     "type": "snow",
+     "intensity": 0.6
+    }
+   }
+  ],
+  "buzul-kamp/gece": [
+   {
+    "sira": 0,
+    "efekt": {
+     "type": "snow",
+     "intensity": 0.5
+    }
+   }
+  ],
+  "buzul-kamp/gunduz": [
+   {
+    "sira": 0,
+    "efekt": {
+     "type": "snow",
+     "intensity": 0.6
+    }
+   }
+  ],
+  "buzul-kayalik/gece": [
+   {
+    "sira": 0,
+    "efekt": {
+     "type": "snow",
+     "intensity": 0.5
+    }
+   }
+  ],
+  "buzul-kayalik/gunduz": [
+   {
+    "sira": 0,
+    "efekt": {
+     "type": "snow",
+     "intensity": 0.6
+    }
+   }
+  ],
+  "buzul-tapinak/gece": [
+   {
+    "sira": 0,
+    "efekt": {
+     "type": "snow",
+     "intensity": 0.5
+    }
+   }
+  ],
+  "buzul-tapinak/gunduz": [
+   {
+    "sira": 0,
+    "efekt": {
+     "type": "snow",
+     "intensity": 0.6
+    }
+   }
+  ],
+  "col-gemi-enkazi/gece": [
+   {
+    "sira": 0,
+    "efekt": {
+     "type": "motes",
+     "intensity": 0.8
+    }
+   }
+  ],
+  "col-gemi-enkazi/gunduz": [
+   {
+    "sira": 1,
+    "efekt": {
+     "type": "dust",
+     "intensity": 0.3
+    }
+   }
+  ],
+  "col-kanyon-nehri/gece": [
+   {
+    "sira": 0,
+    "efekt": {
+     "type": "motes",
+     "intensity": 0.8
+    }
+   }
+  ],
+  "col-kanyon-nehri/gunduz": [
+   {
+    "sira": 1,
+    "efekt": {
+     "type": "dust",
+     "intensity": 0.3
+    }
+   }
+  ],
+  "col-sutun-harabesi/gece": [
+   {
+    "sira": 0,
+    "efekt": {
+     "type": "motes",
+     "intensity": 0.8
+    }
+   }
+  ],
+  "col-sutun-harabesi/gunduz": [
+   {
+    "sira": 1,
+    "efekt": {
+     "type": "dust",
+     "intensity": 0.3
+    }
+   }
+  ],
+  "col-vaha/gece": [
+   {
+    "sira": 0,
+    "efekt": {
+     "type": "motes",
+     "intensity": 0.8
+    }
+   }
+  ],
+  "col-vaha/gunduz": [
+   {
+    "sira": 1,
+    "efekt": {
+     "type": "dust",
+     "intensity": 0.3
+    }
+   }
+  ],
+  "col/aksam": [
+   {
+    "sira": 0,
+    "efekt": {
+     "type": "sandstorm",
+     "intensity": 0.8
+    }
+   },
+   {
+    "sira": 1,
+    "efekt": {
+     "type": "dust",
+     "intensity": 0.5
+    }
+   }
+  ],
+  "col/gunduz": [
+   {
+    "sira": 1,
+    "efekt": {
+     "type": "dust",
+     "intensity": 0.3
+    }
+   }
+  ],
+  "dag-karakol/gece": [
+   {
+    "sira": 0,
+    "efekt": {
+     "type": "fog",
+     "intensity": 0.5
+    }
+   },
+   {
+    "sira": 1,
+    "efekt": {
+     "type": "motes",
+     "intensity": 0.6
+    }
+   }
+  ],
+  "dag-karakol/gunduz": [
+   {
+    "sira": 0,
+    "efekt": {
+     "type": "dust",
+     "intensity": 0.3
+    }
+   }
+  ],
+  "dag-kayalik/gece": [
+   {
+    "sira": 0,
+    "efekt": {
+     "type": "fog",
+     "intensity": 0.5
+    }
+   },
+   {
+    "sira": 1,
+    "efekt": {
+     "type": "motes",
+     "intensity": 0.6
+    }
+   }
+  ],
+  "dag-kayalik/gunduz": [
+   {
+    "sira": 0,
+    "efekt": {
+     "type": "dust",
+     "intensity": 0.3
+    }
+   }
+  ],
+  "dag-kopru/gece": [
+   {
+    "sira": 0,
+    "efekt": {
+     "type": "fog",
+     "intensity": 0.5
+    }
+   },
+   {
+    "sira": 1,
+    "efekt": {
+     "type": "motes",
+     "intensity": 0.6
+    }
+   }
+  ],
+  "dag-kopru/gunduz": [
+   {
+    "sira": 0,
+    "efekt": {
+     "type": "dust",
+     "intensity": 0.3
+    }
+   }
+  ],
+  "dag-nobetci/gece": [
+   {
+    "sira": 0,
+    "efekt": {
+     "type": "fog",
+     "intensity": 0.5
+    }
+   },
+   {
+    "sira": 1,
+    "efekt": {
+     "type": "motes",
+     "intensity": 0.6
+    }
+   }
+  ],
+  "dag-nobetci/gunduz": [
+   {
+    "sira": 0,
+    "efekt": {
+     "type": "dust",
+     "intensity": 0.3
+    }
+   }
+  ],
+  "dag/kis": [
+   {
+    "sira": 0,
+    "efekt": {
+     "type": "snow",
+     "intensity": 0.6
+    }
+   }
+  ],
+  "dag/yaz": [
+   {
+    "sira": 0,
+    "efekt": {
+     "type": "fog",
+     "intensity": 0.5
+    }
+   }
+  ],
+  "derinlikler-lav-salonu/varsayilan": [
+   {
+    "sira": 1,
+    "efekt": {
+     "type": "sparks",
+     "intensity": 0.5
+    }
+   }
+  ],
+  "derinlikler-magara-karakol/varsayilan": [
+   {
+    "sira": 0,
+    "efekt": {
+     "type": "dust",
+     "intensity": 0.4
+    }
+   }
+  ],
+  "derinlikler-mantar-magarasi/varsayilan": [
+   {
+    "sira": 1,
+    "efekt": {
+     "type": "motes",
+     "intensity": 0.5
+    }
+   }
+  ],
+  "derinlikler-mezar-labirenti/varsayilan": [
+   {
+    "sira": 0,
+    "efekt": {
+     "type": "groundFog",
+     "intensity": 0.5
+    }
+   },
+   {
+    "sira": 1,
+    "efekt": {
+     "type": "dust",
+     "intensity": 0.3
+    }
+   }
+  ],
+  "dungeon/hazine": [
+   {
+    "sira": 0,
+    "efekt": {
+     "type": "dust",
+     "intensity": 0.4
+    }
+   }
+  ],
+  "dungeon/merdiven-yuruyen": [
+   {
+    "sira": 0,
+    "efekt": {
+     "type": "dust",
+     "intensity": 0.4
+    }
+   }
+  ],
+  "dungeon/mesale": [
+   {
+    "sira": 1,
+    "efekt": {
+     "type": "dust",
+     "intensity": 0.4
+    }
+   }
+  ],
+  "gemi/firtina": [
+   {
+    "sira": 0,
+    "efekt": {
+     "type": "rain",
+     "intensity": 0.9
+    }
+   },
+   {
+    "sira": 1,
+    "efekt": {
+     "type": "lightning",
+     "intensity": 0.6
+    }
+   }
+  ],
+  "isinlanma-salonu/varsayilan": [
+   {
+    "sira": 1,
+    "efekt": {
+     "type": "sparks",
+     "intensity": 0.5
+    }
+   }
+  ],
+  "kale-avlu/gunduz": [
+   {
+    "sira": 0,
+    "efekt": {
+     "type": "dust",
+     "intensity": 0.2
+    }
+   }
+  ],
+  "kale-baskini/gunduz": [
+   {
+    "sira": 0,
+    "efekt": {
+     "type": "dust",
+     "intensity": 0.15
+    }
+   }
+  ],
+  "kanyon-koprusu/varsayilan": [
+   {
+    "sira": 1,
+    "efekt": {
+     "type": "sparks",
+     "intensity": 0.5
+    }
+   }
+  ],
+  "lav-tapinagi/varsayilan": [
+   {
+    "sira": 1,
+    "efekt": {
+     "type": "sparks",
+     "intensity": 0.5
+    }
+   }
+  ],
+  "orman-heykel-golu/gece": [
+   {
+    "sira": 0,
+    "efekt": {
+     "type": "groundFog",
+     "intensity": 1,
+     "speed": 0.7,
+     "scale": "strong",
+     "params": {
+      "count": 6,
+      "band": [
+       0.55,
+       1
+      ],
+      "alpha": 0.11
+     }
+    }
+   },
+   {
+    "sira": 1,
+    "efekt": {
+     "type": "fireflies",
+     "intensity": 0.8
+    }
+   },
+   {
+    "sira": 2,
+    "efekt": {
+     "type": "motes",
+     "intensity": 1,
+     "scale": "strong",
+     "params": {
+      "count": 10,
+      "alpha": 0.32,
+      "size": 2
+     }
+    }
+   }
+  ],
+  "orman-heykel-golu/gunduz": [
+   {
+    "sira": 1,
+    "efekt": {
+     "type": "fallingLeaves",
+     "intensity": 1,
+     "speed": 0.8,
+     "scale": "strong",
+     "params": {
+      "count": 8,
+      "shapes": 4,
+      "alpha": 0.9,
+      "size": 2
+     }
+    }
+   }
+  ],
+  "orman-heykel-magarasi/karanlik": [
+   {
+    "sira": 1,
+    "efekt": {
+     "type": "motes",
+     "intensity": 0.4
+    }
+   }
+  ],
+  "orman-kemik-acikligi/gece": [
+   {
+    "sira": 0,
+    "efekt": {
+     "type": "groundFog",
+     "intensity": 1,
+     "speed": 0.7,
+     "scale": "strong",
+     "params": {
+      "count": 6,
+      "band": [
+       0.55,
+       1
+      ],
+      "alpha": 0.11
+     }
+    }
+   },
+   {
+    "sira": 1,
+    "efekt": {
+     "type": "fireflies",
+     "intensity": 0.8
+    }
+   },
+   {
+    "sira": 2,
+    "efekt": {
+     "type": "motes",
+     "intensity": 1,
+     "scale": "strong",
+     "params": {
+      "count": 10,
+      "alpha": 0.32,
+      "size": 2
+     }
+    }
+   }
+  ],
+  "orman-kemik-acikligi/gunduz": [
+   {
+    "sira": 1,
+    "efekt": {
+     "type": "fallingLeaves",
+     "intensity": 1,
+     "speed": 0.8,
+     "scale": "strong",
+     "params": {
+      "count": 8,
+      "shapes": 4,
+      "alpha": 0.9,
+      "size": 2
+     }
+    }
+   }
+  ],
+  "orman-oduncu-kampi/gece": [
+   {
+    "sira": 0,
+    "efekt": {
+     "type": "groundFog",
+     "intensity": 1,
+     "speed": 0.7,
+     "scale": "strong",
+     "params": {
+      "count": 6,
+      "band": [
+       0.55,
+       1
+      ],
+      "alpha": 0.11
+     }
+    }
+   },
+   {
+    "sira": 1,
+    "efekt": {
+     "type": "fireflies",
+     "intensity": 0.8
+    }
+   },
+   {
+    "sira": 2,
+    "efekt": {
+     "type": "motes",
+     "intensity": 1,
+     "scale": "strong",
+     "params": {
+      "count": 10,
+      "alpha": 0.32,
+      "size": 2
+     }
+    }
+   }
+  ],
+  "orman-oduncu-kampi/gunduz": [
+   {
+    "sira": 1,
+    "efekt": {
+     "type": "fallingLeaves",
+     "intensity": 1,
+     "speed": 0.8,
+     "scale": "strong",
+     "params": {
+      "count": 8,
+      "shapes": 4,
+      "alpha": 0.9,
+      "size": 2
+     }
+    }
+   }
+  ],
+  "orman-ork-kampi/gece": [
+   {
+    "sira": 0,
+    "efekt": {
+     "type": "groundFog",
+     "intensity": 1,
+     "speed": 0.7,
+     "scale": "strong",
+     "params": {
+      "count": 6,
+      "band": [
+       0.55,
+       1
+      ],
+      "alpha": 0.11
+     }
+    }
+   },
+   {
+    "sira": 1,
+    "efekt": {
+     "type": "fireflies",
+     "intensity": 0.8
+    }
+   },
+   {
+    "sira": 2,
+    "efekt": {
+     "type": "motes",
+     "intensity": 1,
+     "scale": "strong",
+     "params": {
+      "count": 10,
+      "alpha": 0.32,
+      "size": 2
+     }
+    }
+   }
+  ],
+  "orman-ork-kampi/gunduz": [
+   {
+    "sira": 1,
+    "efekt": {
+     "type": "fallingLeaves",
+     "intensity": 1,
+     "speed": 0.8,
+     "scale": "strong",
+     "params": {
+      "count": 8,
+      "shapes": 4,
+      "alpha": 0.9,
+      "size": 2
+     }
+    }
+   }
+  ],
+  "orman-yolu/gunduz": [
+   {
+    "sira": 1,
+    "efekt": {
+     "type": "fallingLeaves",
+     "intensity": 1,
+     "speed": 0.8,
+     "scale": "strong",
+     "params": {
+      "count": 10,
+      "shapes": 4,
+      "alpha": 0.9,
+      "size": 2
+     }
+    }
+   }
+  ],
+  "orman/gece": [
+   {
+    "sira": 0,
+    "efekt": {
+     "type": "groundFog",
+     "intensity": 1,
+     "speed": 0.7,
+     "scale": "strong",
+     "params": {
+      "count": 6,
+      "band": [
+       0.55,
+       1
+      ],
+      "alpha": 0.11
+     }
+    }
+   },
+   {
+    "sira": 1,
+    "efekt": {
+     "type": "motes",
+     "intensity": 1,
+     "scale": "strong",
+     "params": {
+      "count": 10,
+      "alpha": 0.32,
+      "size": 2
+     }
+    }
+   },
+   {
+    "sira": 2,
+    "efekt": {
+     "type": "fallingLeaves",
+     "intensity": 1,
+     "speed": 0.6,
+     "color": "#4f6a34",
+     "scale": "strong",
+     "params": {
+      "count": 1,
+      "shapes": 3,
+      "alpha": 0.55,
+      "size": 2
+     }
+    }
+   }
+  ],
+  "orman/orman": [
+   {
+    "sira": 1,
+    "efekt": {
+     "type": "fallingLeaves",
+     "intensity": 1,
+     "speed": 0.8,
+     "scale": "strong",
+     "params": {
+      "count": 10,
+      "shapes": 4,
+      "alpha": 0.9,
+      "size": 2
+     }
+    }
+   }
+  ],
+  "sehir-meydani/gun": [
+   {
+    "sira": 0,
+    "efekt": {
+     "type": "dust",
+     "intensity": 0.2
+    }
+   }
+  ],
+  "taverna/ic-mekan": [
+   {
+    "sira": 2,
+    "efekt": {
+     "type": "dust",
+     "intensity": 0.4
+    }
+   }
+  ],
+  "volkan/normal": [
+   {
+    "sira": 1,
+    "efekt": {
+     "type": "sparks",
+     "intensity": 0.6
+    }
+   }
+  ],
+  "volkan/uyuyan-ejderha": [
+   {
+    "sira": 1,
+    "efekt": {
+     "type": "sparks",
+     "intensity": 0.6
+    }
+   }
+  ],
+  "volkanik-demirhane/varsayilan": [
+   {
+    "sira": 1,
+    "efekt": {
+     "type": "sparks",
+     "intensity": 0.5
+    }
+   }
+  ]
+ }
+}

@@ -20,14 +20,14 @@ const LOW = { str: -10, dex: -10, con: -10, int: -10, wis: -10, cha: -10 };
 const club: AttackOption = { label: 'Sopa', attackBonus: 20, damage: '1d2+40', damageType: 'bludgeoning', ranged: false, spell: false, tag: 'x' };
 const bow: AttackOption = { ...club, label: 'Yay', ranged: true, range: [600, 600] };
 
-interface Opt { variant?: string; v?: number; toggles?: Record<string, boolean>; params?: Record<string, Record<string, number | string>>; a?: Partial<Combatant>; b?: Partial<Combatant> }
+interface Opt { weather?: string; variant?: string; v?: number; toggles?: Record<string, boolean>; params?: Record<string, Record<string, number | string>>; a?: Partial<Combatant>; b?: Partial<Combatant> }
 function battle(mapId: string, pos: Record<string, Offset>, opt: Opt = {}): BattleState {
   const parts = [
     mk('A', { ownerId: 'p1', hp: 60, maxHp: 60, saves: LOW, skills: { history: 10, athletics: -10 }, weaponOptions: [club, bow], ...opt.a }),
     mk('B', { side: 'enemies', hp: 60, maxHp: 60, ac: 5, saves: LOW, ...opt.b }),
   ];
   const st = startBattle('k28b', 'dag', parts, () => 0.5, {
-    map: { id: mapId, ...(opt.variant ? { variantId: opt.variant } : {}), ...(opt.toggles ? { ruleToggles: opt.toggles } : {}), ...(opt.params ? { ruleParams: opt.params } : {}) },
+    map: { id: mapId, ...(opt.weather ? { weather: opt.weather } : {}), ...(opt.variant ? { variantId: opt.variant } : {}), ...(opt.toggles ? { ruleToggles: opt.toggles } : {}), ...(opt.params ? { ruleParams: opt.params } : {}) },
     ...(opt.v ? { kuralSurumu: opt.v } : {}),
   }).state;
   const combatants = Object.fromEntries(Object.entries(st.combatants).map(([id, c]) => [id, { ...(c as Combatant), pos: pos[id] ?? null }]));
@@ -41,32 +41,35 @@ const replays = (start: BattleState, ...steps: Array<{ state: BattleState; event
   expect(replay([{ type: 'battle_started', state: start }, ...steps.flatMap((x) => x.events)])).toEqual(steps[steps.length - 1]?.state);
 const effects = (evs: BattleEvent[]) => evs.filter((e) => e.type === 'map_effect');
 
-describe('Ortak: kar yağışı ve sis', () => {
+/** Görev HAVA-H3: haritanın kendi hava kuralları yalnız kural sürümü < 125 savaşta (data/hava-eski.json). */
+const old = (mapId: string, pos: Record<string, Offset>, opt: Opt = {}) => battle(mapId, pos, { v: 124, ...opt });
+
+describe('Ortak: kar yağışı ve sis (124: haritanın eski hava kuralı)', () => {
   it('orta kar (Açık Buzul): 6 altıgenden uzak hedef seçilmez, 3 üstü menzilli dezavantajlı; taş dibi korur', () => {
-    const s = battle('buzul-acik', { A: o(2, 6), B: o(10, 6) });
+    const s = old('buzul-acik', { A: o(2, 6), B: o(10, 6) });
     expect(weatherAttack(s, C(s, 'A'), C(s, 'B'), true).fail).toMatch(/Kar yağışı/);
-    const near = battle('buzul-acik', { A: o(2, 6), B: o(6, 7) });
+    const near = old('buzul-acik', { A: o(2, 6), B: o(6, 7) });
     expect(weatherAttack(near, C(near, 'A'), C(near, 'B'), true).sources).toHaveLength(1);
-    const shelter = battle('buzul-acik', { A: o(3, 6), B: o(7, 7) });
+    const shelter = old('buzul-acik', { A: o(3, 6), B: o(7, 7) });
     expect(weatherAttack(shelter, C(shelter, 'A'), C(shelter, 'B'), true).sources).toHaveLength(0);
   });
   it('şiddetli kar açık karı zorlu yapar; Game Master şiddeti 0 yapınca ya da kapatınca etkisiz; eski savaşta yok', () => {
-    expect(snowMoveCost(battle('buzul-acik', {}, { params: { snowfall: { severity: 3 } } }), o(12, 5))).toBe(2);
-    expect(snowMoveCost(battle('buzul-acik', {}), o(12, 5))).toBe(1);
-    expect(weatherOf(battle('buzul-acik', {}, { params: { snowfall: { severity: 0 } } }))).toBeNull();
-    expect(weatherOf(battle('buzul-acik', {}, { toggles: { snowfall: false } }))).toBeNull();
-    expect(weatherOf(battle('buzul-acik', {}, { v: 7 }))).toBeNull();
+    expect(snowMoveCost(old('buzul-acik', {}, { params: { snowfall: { severity: 3 } } }), o(12, 5))).toBe(2);
+    expect(snowMoveCost(old('buzul-acik', {}), o(12, 5))).toBe(1);
+    expect(weatherOf(old('buzul-acik', {}, { params: { snowfall: { severity: 0 } } }))).toBeNull();
+    expect(weatherOf(old('buzul-acik', {}, { toggles: { snowfall: false } }))).toBeNull();
+    expect(weatherOf(old('buzul-acik', {}, { v: 7 }))).toBeNull();
   });
   it('sis: Batık Çukur gecesi 4 altıgen; Dağ gündüz sissiz, gece sisli', () => {
-    expect(weatherOf(battle('batak-cukur', {}, { variant: 'gece' }))?.sight).toBe(4);
-    expect(weatherOf(battle('dag-karakol', {}))).toBeNull();
-    expect(weatherOf(battle('dag-karakol', {}, { variant: 'gece' }))?.label).toBe('Sis');
+    expect(weatherOf(old('batak-cukur', {}, { variant: 'gece' }))?.sight).toBe(4);
+    expect(weatherOf(old('dag-karakol', {}))).toBeNull();
+    expect(weatherOf(old('dag-karakol', {}, { variant: 'gece' }))?.label).toBe('Sis');
   });
   it('sis menzilli saldırıyı gerçek komutta engeller', () => {
-    const s = battle('batak-cukur', { A: o(0, 0), B: o(10, 0) }, { variant: 'gece' });
+    const s = old('batak-cukur', { A: o(0, 0), B: o(10, 0) }, { variant: 'gece' });
     const r = execute(s, { type: 'attack', actorId: 'A', targetId: 'B', option: bow }, P1, high);
     expect(r.ok ? '' : r.error).toMatch(/Sis/);
-    const off = battle('batak-cukur', { A: o(0, 0), B: o(10, 0) }, { variant: 'gece', toggles: { fog: false } });
+    const off = old('batak-cukur', { A: o(0, 0), B: o(10, 0) }, { variant: 'gece', toggles: { fog: false } });
     expect(execute(off, { type: 'attack', actorId: 'A', targetId: 'B', option: bow }, P1, high).ok).toBe(true);
   });
 });

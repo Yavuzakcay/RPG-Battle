@@ -4,8 +4,13 @@ import {
   EFFECT_TYPES, MAX_SCALED_ALPHA, effectErrors, effectHexes, effectPoints, effectiveIntensity, particleCount, scaledAlpha, scaledInterval, type MapEffect,
 } from './effects';
 
-const types = (mapId: string, variantId: string) =>
-  maps.find((m) => m.id === mapId)?.variants.find((v) => v.id === variantId)?.effects?.map((e) => e.type) ?? [];
+import { withOldWeatherEffects } from './havaEski';
+import hava from '../../data/hava.json';
+
+/** Görev HAVA-H3: hava efektleri haritadan data/hava-eski.json'a taşındı; kural sürümü < 125 savaşın gördüğü liste. */
+const fxOf = (mapId: string, variantId: string): MapEffect[] =>
+  withOldWeatherEffects(mapId, variantId, maps.find((m) => m.id === mapId)?.variants.find((v) => v.id === variantId)?.effects ?? []);
+const types = (mapId: string, variantId: string) => fxOf(mapId, variantId).map((e) => e.type);
 
 describe('harita efektleri verisi', () => {
   it('23 efekt türü; bütün varyantların efektleri geçerli', () => {
@@ -32,8 +37,13 @@ describe('harita efektleri verisi', () => {
     expect(types('volkan', 'normal')).toEqual(['lavaGlow', 'sparks', 'heatHaze']);
     expect(types('col', 'aksam')).toEqual(['sandstorm', 'dust']);
   });
+  it('HAVA-H3: harita verisinde hava efekti kalmadı (125+ savaş çizmez; hava Game Master\'ın seçimi)', () => {
+    const weatherFx = new Set(hava.eski.efektler);
+    for (const m of maps) for (const v of m.variants) for (const e of v.effects ?? []) expect(weatherFx.has(e.type), `${m.id}/${v.id} ${e.type}`).toBe(false);
+    expect(maps.find((m) => m.id === 'ada')?.variants.find((v) => v.id === 'firtina')?.effects).toEqual([]);
+  });
   it('Orman gecesinde parlak ya da yanıp sönen efekt yok; sis ve noktalar soluk', () => {
-    const night = maps.find((m) => m.id === 'orman')?.variants.find((v) => v.id === 'gece')?.effects ?? [];
+    const night = fxOf('orman', 'gece');
     expect(night.some((e) => ['fireflies', 'flicker', 'lightShafts', 'lightning', 'sparks', 'crystalFlicker'].includes(e.type))).toBe(false);
     for (const e of night) expect(e.params?.alpha ?? 1).toBeLessThanOrEqual(0.55);
     const fog = night.find((e) => e.type === 'groundFog');
@@ -46,7 +56,7 @@ describe('harita efektleri verisi', () => {
     }
   });
   it('Görev M2: Orman güçlü ölçek 1× / 2× / 3,5×; çöl ve volkan eski ölçekte', () => {
-    const fx = (map: string, variant: string) => maps.find((m) => m.id === map)?.variants.find((v) => v.id === variant)?.effects ?? [];
+    const fx = fxOf;
     for (const e of [...fx('orman', 'orman'), ...fx('orman', 'gece')]) expect(e.scale).toBe('strong');
     for (const [m, v] of [['col', 'gunduz'], ['col', 'aksam'], ['volkan', 'normal'], ['volkan', 'uyuyan-ejderha']] as const) {
       for (const e of fx(m, v)) expect(e.scale).toBeUndefined();

@@ -194,10 +194,6 @@
           "intensity": 0.7
         },
         {
-          "type": "sparks",
-          "intensity": 0.6
-        },
-        {
           "type": "heatHaze",
           "intensity": 0.4
         }
@@ -322,10 +318,6 @@
         {
           "type": "lavaGlow",
           "intensity": 0.7
-        },
-        {
-          "type": "sparks",
-          "intensity": 0.6
         },
         {
           "type": "heatHaze",

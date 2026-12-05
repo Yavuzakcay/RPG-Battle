@@ -802,7 +802,7 @@ export interface MapChoice {
   /** Kuyruk 24: Game Master'ın harita mekaniği anahtarları ve parametreleri (`ruleControl.ts`). */
   ruleToggles?: Record<string, boolean>;
   ruleParams?: Record<string, Record<string, number | string>>;
-  /** HAVA-H1: Game Master'ın seçtiği hava (yalnız görsel; "yok" ya da boş: alan yazılmaz). */
+  /** HAVA-H1: Game Master'ın seçtiği hava ("yok" ya da boş: alan yazılmaz). HAVA-H3: 125+ savaşta mekaniği `hava.ts`. */
   weather?: string;
 }
 

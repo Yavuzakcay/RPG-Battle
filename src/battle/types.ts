@@ -1386,7 +1386,8 @@ export interface MapState {
   mirrored: boolean;
   /**
    * HAVA-H1 (sürümsüz, yalnız görsel): Game Master'ın seçtiği hava (`data/hava.json` kimliği). Yoksa "Yok": hava
-   * çizilmez. Başlangıç olayının durumunda taşınır (kayıt sürümü değişmez); mekanik H3'te.
+   * çizilmez. Başlangıç olayının durumunda taşınır (kayıt sürümü değişmez). HAVA-H3 (kural sürümü 125): mekaniği bu alandan
+   * (`src/battle/hava.ts`, `havaTur.ts`); 124 ve altında yalnız görsel.
    */
   weather?: string;
   /** Satır satır zemin harfleri (lav yükselmesi gibi kurallarla değişebilir). */

@@ -243,10 +243,6 @@
      "intensity": 0.6
     },
     {
-     "type": "sparks",
-     "intensity": 0.5
-    },
-    {
      "type": "heatHaze",
      "intensity": 0.4
     }

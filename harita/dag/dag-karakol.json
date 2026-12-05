@@ -177,10 +177,6 @@
       ],
       "effects": [
         {
-          "type": "dust",
-          "intensity": 0.3
-        },
-        {
           "type": "birdShadow",
           "intensity": 0.6
         }
@@ -212,12 +208,6 @@
           "note": "Gece: yalnızca ışık kaynaklarının çevresi aydınlık. Işıksız altıgende gizlenene karşı karanlık görüşü olmayan gözcünün pasif Algısı −5, Gizlen zarı avantajlı."
         },
         {
-          "id": "fog",
-          "surum": 8,
-          "severity": 1,
-          "note": "Sis: görüş menzili (şiddet 1: 6, 2: 4, 3: 2 altıgen); yarısından uzağa menzilli saldırı dezavantajlı."
-        },
-        {
           "id": "gateLever",
           "surum": 12,
           "lever": "kol",
@@ -236,16 +226,7 @@
           "note": "Balista (kuzey kule): bitişikteki yaratık eylemle yükler, eylemle ateşler; +6, 3d10 delici, 120/480 ft."
         }
       ],
-      "effects": [
-        {
-          "type": "fog",
-          "intensity": 0.5
-        },
-        {
-          "type": "motes",
-          "intensity": 0.6
-        }
-      ]
+      "effects": []
     }
   ],
   "notes": {

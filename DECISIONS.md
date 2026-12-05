@@ -2,6 +2,45 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## HAVA-H3: hava mekaniği ve eski hava kurallarının tek yere taşınması (2026-12-05; kural sürümü 125, kayıt sürümü 34, değişmedi)
+
+- Kullanıcı kararları (2026-12-05): hava yalnız Game Master seçer (`map.weather`); seçilmediyse harita saf oynanır. 125+ savaşta haritanın
+  hava kuralları yok, hava yalnız `map.weather`'dan; eski tanımlar silinmez, kural sürümü < 125 savaşta eskisi gibi okunur.
+- Tek sabit `src/battle/havaSurum.ts` `HAVA_VERSION` 125 (`data/kural-surumu.json`). Kayıt sürümü 34 kalır: yeni olay türü yok, olay
+  biçimi aynı (şimşek `map_note` + `map_effect` `rule: havaSimsek` + `effect_added`).
+- **Taşınan kurallar** (harita verisinden `data/hava-eski.json`'a, `node scripts/hava-eski.mjs`; idempotent, biçimi koruyan çıkarma,
+  `sira` eski yer): `fog` (11 varyant: Bataklık 4 harita × 2, Dağ Karakol/Kayalık/Köprü gecesi), `snowfall` (6: Buzul Açık/Kamp/Kayalık ×
+  2), `sandstorm` (3: Çöl klasik akşam, Sütun Harabesi gündüz, Buzul Kayalık gecesi kar fırtınası), `storm` (2: Deniz ada/gemi fırtına),
+  `wind` yalnız `sandstorm`/`storm` olan varyantta (3: aynı üç kum/kar fırtınası). Toplam 21 varyant. Efektler: `rain`, `lightning`,
+  `fog`, `groundFog`, `snow`, `sandstorm`, `dust`, `sparks`, `motes`, `fireflies`, `fallingLeaves` (68 varyant; liste `data/hava.json`
+  `eski.efektler`); yerel efektler kaldı (lavaGlow, flicker, waveGlint, bubbles, iceGlint, lightShafts, heatHaze, drip, crystalFlicker,
+  birdShadow). 124 ve altı: `activeRules` ve `controllableRules(…, surum)` eski kuralları eski yerlerine koyar, `MapBattle` eski efektleri
+  çizer (`src/map/havaEski.ts`).
+- **Dokunulmayanlar (hava değil ya da belirsiz, rapor):** `coldExposure`, `cold` (Dağ klasik kış: tur sonu soğuk hasarı, sıcaklık),
+  `heat` (Çöl gündüz sıcağı), `bridgeGust` (Dağ Köprüsü'nde yerel sert rüzgâr), Ork Kampı `wind` (çadır yangını yönü; tipi/kum seçilince
+  şiddet birleşir), `night`/`darkness`, `stormRules` (global anahtar; eski haritalı ve Kum/Tipi rüzgârında aynen). `sparks` (Volkan) ve
+  `motes` efektlerini kullanıcının "kıvılcım" ve H1 incelemesinin hava ailesi listesiyle hava saydım; yerel sayılmaları istenirse
+  `data/hava.json` `eski.efektler`'den çıkarılıp betik geri yazamaz (taşınan girdiler hava-eski'de), elle geri konur.
+- **Mekanik** (`src/battle/hava.ts`, tur başı `src/battle/havaTur.ts`; sayılar `data/hava.json` `mekanik`; global Game Master anahtarları,
+  sürüm 125; kapalıyken hava yalnız görsel): Sis `havaSis` (fog 2: görüş 4 altıgen; saldıranın Blindsight/Truesight/Tremorsense (yerdeki
+  hedef) menzilinde etkisiz, `fogSenses`), Kar/Tipi `havaKar` (snowfall 2/3, tipide `wind` 2), Kum `havaKum` (sandstorm + wind SE 1; eski
+  Sütun Harabesi değerleri), Yağmur `havaYagmur` (görmeye dayalı pasif Algı −5, hafif örtü gibi birikmez; tur başı alev yüzeyleri `fire`,
+  `burningWeb` (Grease yangını dahil) yarı yarıya söner; çadır yangını, meşale/mangal/kamp ateşi nesneleri, Wall of Fire ve lav yüzey değil,
+  sönmez), Fırtına `havaFirtina` (yağmur; alevin hepsi söner; menzilli saldırı dezavantajı ve uçuş ×2 stormRules'a bakmadan; tur başı d6 =
+  6 şimşek: bütün yaratıklar WIS DC 12, başarısız 1 tur Frightened, hasar yok), Zehir `havaZehir` (varsayılan kapalı; tur başı 1d4
+  poison, CON DC 12'de yarı), Spor `havaSpor` (varsayılan kapalı; CON DC 12, başarısız 1 tur Poisoned). Kül, toz, yaprak yalnız görsel.
+  Enjekte kural varyantta aynı kimlikle varsa varyantınki kalır, `wind`'de şiddet yükseği.
+- Parti ve düşman aynı kural; bağışıklık mevcut veriden: zehir hasarı bağışıklığı (`damageProfile`; zehir ve spor hiç save atmaz), Poisoned
+  ve Frightened durum bağışıklığı (`effectImmune`; Cuggul Korucusu "Mantar Kanı" zaten ikisini de verir). Tur başı = yeni tur (1. tur
+  başında yok). İç mekân/tavan muafiyeti yok (karar verilmedi).
+- Şimşek zarı savaşın Rng'si (`rollTag`); görsel parlama `WeatherLayer` `strikes` = günlükteki şimşek notu sayısı (açılışta var olan sayı
+  parlatmaz). H1'in tarayıcı zamanlayıcısı ve `aralikSn` kalktı.
+- YZ değişmedi (hava etkilerini cezaya saymaz).
+- Regresyon `src/sim/havaRegresyon.test.ts`: Çöl, Kale ve avlu, Mağara, Orman (hava kuralsız) 124 = 125 = taban ağaç 124 imzası;
+  Buzul Açık, Batık Çukur, Sütun Harabesi (eski hava kuralı) 124 = taban ağaç, 125 çökmesiz (hava kuralı yok). Davranış testleri
+  `src/battle/hava125.test.ts`; eski kuralı sınayan testler (`wilds`, `desert`, `ruleControl`, `effects`, `maps`) 124'e bağlandı.
+- Kalan: Serüven/sefer düğümünde hava, H2 sprite'ları, YZ'nin havayı tartması, yağmurda aktif Algı (Ara) dezavantajı.
+
 ## HAVA-KARAR: hava yalnız Game Master seçer; H1 görsel katman (2026-12-05; kural sürümü 124, kayıt sürümü 34, değişmedi)
 
 - Kullanıcı kararı (2026-12-05): hava **yalnız Game Master savaş kurulumunda** seçilir; varsayılan **Yok** (hiçbir hava çizilmez,

@@ -224,11 +224,6 @@
           "note": "Sığ su n: zorlu zemin. Derin su w: yüzme, zorlu zemin."
         },
         {
-          "id": "storm",
-          "rangedDisadvantageBeyondHexes": 4,
-          "fireSpellsDisadvantage": true
-        },
-        {
           "id": "swell",
           "optional": true,
           "everyRounds": 3,
@@ -238,16 +233,7 @@
           "note": "GM tetikler."
         }
       ],
-      "effects": [
-        {
-          "type": "rain",
-          "intensity": 0.9
-        },
-        {
-          "type": "lightning",
-          "intensity": 0.6
-        }
-      ]
+      "effects": []
     }
   ],
   "notes": "Oyuncular kıçta (solda, h), düşmanlar baş tarafta (sağda, h). w hexleri denizdir: güverteden itilen/düşen buraya girer."
