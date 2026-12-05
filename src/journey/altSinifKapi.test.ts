@@ -89,8 +89,10 @@ describe('ALT-SINIF-KAPI-2: gerçek veri (data/alt-sinif-kapilari.json)', () => 
     expect(say.toplam.kapili + say.toplam.kapali).toBe(say.toplam.yuklu);
     const yukluKapili = KAPI_VERISI.kapilar.length - say.yuklenmemis;
     expect(say.toplam.kapili).toBe(yukluKapili);
-    // Depodaki (bizim) alt sınıflar her zaman yüklü.
-    expect(classData.subclasses.filter((s) => s.ev).every((s) => kapiDurumu(s.class, s.id) !== 'yok')).toBe(true);
+    // Depodaki (bizim: imza + Karadul) alt sınıflar her zaman yüklü ve ALT-SINIF-KAPI-5'ten beri hepsinin kapısı var.
+    const bizim = classData.subclasses.filter((s) => s.ev);
+    expect(bizim.length).toBeGreaterThan(0);
+    expect(bizim.filter((s) => kapiDurumu(s.class, s.id) !== 'var').map((s) => s.id)).toEqual([]);
   });
 });
 
@@ -104,6 +106,10 @@ describe.skipIf(!HAS)('ALT-SINIF-KAPI-2: paket kimlikleri (yerel icerik/)', () =
   afterAll(() => { classData.subclasses = saved; setExternalSubclasses([]); });
   it('her kapının alt sınıfı yüklü pakette ya da depoda; yüklenmemiş kapı yok', () => {
     expect(kapiKimlikSorunlari(KAPI_VERISI.kapilar, bilinen(true))).toEqual([]);
-    expect(kapiSayimi(classes.map((c) => c.id)).yuklenmemis).toBe(0);
+    const say = kapiSayimi(classes.map((c) => c.id));
+    expect(say.yuklenmemis).toBe(0);
+    // ALT-SINIF-KAPI-5: yüklü her alt sınıfın kapısı var (kapalı yok); sayı veriden.
+    expect(say.toplam.kapali).toBe(0);
+    expect(say.toplam.kapili).toBe(KAPI_VERISI.kapilar.length);
   });
 });

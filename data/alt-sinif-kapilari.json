@@ -1,5 +1,1700 @@
 {
   "_not": "ALT-SINIF-KAPI-2: Serüven'de alt sınıfa geçiş kapıları (kullanıcı kararı 2026-12-05). Kayıt başına: altSinif (alt sınıf kimliği; eskiKimlik değil), sinif, tur (esya | mentor), ad TR/EN, nerede (Serüven sayfa kimliği), aciklama TR/EN (tek cümle). Kapısı yazılmamış alt sınıf Serüven'de kapalı (hata değil, sayım). Eşya kapısı: Serüven envanterinde `kapi:<altSinif>`; mentor kapısı: Serüven bayrağı `kapi:<altSinif>`. Doğrulayıcı src/journey/altSinifKapi.ts, şema harita/belgeler/ALT-SINIF-KAPI-SEMA.md.",
   "surum": 1,
-  "kapilar": []
+  "kapilar": [
+    {
+      "altSinif": "element-yolu",
+      "sinif": "barbarian",
+      "tur": "esya",
+      "ad": {
+        "tr": "Dört Rüzgâr Bileziği",
+        "en": "Bracelet of Four Winds"
+      },
+      "nerede": "buzul",
+      "aciklama": {
+        "tr": "Fırtınaya bırakılmış bir bilezik; takan, doğanın hışmını kendi öfkesine katar.",
+        "en": "A bracelet left to the storm; its wearer joins nature's wrath to their own."
+      }
+    },
+    {
+      "altSinif": "heybet-yolu",
+      "sinif": "barbarian",
+      "tur": "esya",
+      "ad": {
+        "tr": "Dev Kemerinin Tokası",
+        "en": "Giant's Belt Buckle"
+      },
+      "nerede": "bati-kiyisi",
+      "aciklama": {
+        "tr": "Kıyıya vurmuş bir dev iskeletinin kemerinden kalan ağır bir toka.",
+        "en": "A heavy buckle from the belt of a giant skeleton washed ashore."
+      }
+    },
+    {
+      "altSinif": "ilkelligin-yolu",
+      "sinif": "barbarian",
+      "tur": "esya",
+      "ad": {
+        "tr": "Taşlaşmış Pençe",
+        "en": "Petrified Claw"
+      },
+      "nerede": "derinlikler",
+      "aciklama": {
+        "tr": "Unutulmuş bir yaratığın pençesi; dokunanın kanında eski bir açlık uyanır.",
+        "en": "The claw of a forgotten beast; an ancient hunger wakes in the blood of whoever touches it."
+      }
+    },
+    {
+      "altSinif": "imza_geride_kalan",
+      "sinif": "barbarian",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Son Kalan Nöbetçi",
+        "en": "Last Standing Sentry"
+      },
+      "nerede": "buzul",
+      "aciklama": {
+        "tr": "Yıkılmış bir karakolun tek sağ kalanı, ayakta kalmanın yolunu gösterir.",
+        "en": "The sole survivor of a ruined outpost shows the way to keep standing."
+      }
+    },
+    {
+      "altSinif": "kaos-yolu",
+      "sinif": "barbarian",
+      "tur": "esya",
+      "ad": {
+        "tr": "Çatlak Kemik Zar",
+        "en": "Cracked Bone Die"
+      },
+      "nerede": "bataklik",
+      "aciklama": {
+        "tr": "Bataklık falcısının attığı ve hiç aynı yüzü göstermeyen bir kemik zar.",
+        "en": "A bone die cast by a swamp seer that never shows the same face twice."
+      }
+    },
+    {
+      "altSinif": "path-of-the-berserker",
+      "sinif": "barbarian",
+      "tur": "esya",
+      "ad": {
+        "tr": "Kızıl Öfke Tılsımı",
+        "en": "Red Fury Talisman"
+      },
+      "nerede": "volkan",
+      "aciklama": {
+        "tr": "Lav çatlağında soğumuş bir kan damlası; taşıyanın öfkesini ateş gibi körükler.",
+        "en": "A drop of blood cooled in a lava crack; it stokes its bearer's rage like fire."
+      }
+    },
+    {
+      "altSinif": "saman-yolu",
+      "sinif": "barbarian",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Kurt Postlu Şaman",
+        "en": "Wolf-Pelt Shaman"
+      },
+      "nerede": "orman",
+      "aciklama": {
+        "tr": "Ateş başında hayvan ruhlarıyla konuşan bir şaman, onları duyabilecek birini bekliyor.",
+        "en": "A shaman who speaks with animal spirits by the fire waits for someone who can hear them."
+      }
+    },
+    {
+      "altSinif": "vahset-yolu",
+      "sinif": "barbarian",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Sürgün Tapınak Muhafızı",
+        "en": "Exiled Temple Warden"
+      },
+      "nerede": "col",
+      "aciklama": {
+        "tr": "Kum tapınağından kovulmuş bir muhafız, öfkeyi duaya bağlamayı öğretir.",
+        "en": "A warden cast out of a sand temple teaches how to bind rage to prayer."
+      }
+    },
+    {
+      "altSinif": "varis-yolu",
+      "sinif": "barbarian",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Yaşlı Kalkan Annesi",
+        "en": "Old Shield Mother"
+      },
+      "nerede": "dag",
+      "aciklama": {
+        "tr": "Dağ köyünün kalkan duvarını yıllarca tutan kadın, mirasını devredecek birini arıyor.",
+        "en": "The woman who held the mountain village's shield wall for years seeks an heir to her legacy."
+      }
+    },
+    {
+      "altSinif": "agit-koleji",
+      "sinif": "bard",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Mezarlık Ağıtçısı",
+        "en": "Graveyard Mourner"
+      },
+      "nerede": "bataklik",
+      "aciklama": {
+        "tr": "Ölülere şarkı söyleyen kadın, ağıdını sürdürecek bir ses bekliyor.",
+        "en": "A woman who sings to the dead waits for a voice to carry on her lament."
+      }
+    },
+    {
+      "altSinif": "akrobat-koleji",
+      "sinif": "bard",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Gezgin Cambaz",
+        "en": "Wandering Tightrope Walker"
+      },
+      "nerede": "dag",
+      "aciklama": {
+        "tr": "Geçitler arasına ip geren bir cambaz, düşmeden dövüşmeyi öğretir.",
+        "en": "A tightrope walker who strings ropes across passes teaches how to fight without falling."
+      }
+    },
+    {
+      "altSinif": "arzu-koleji",
+      "sinif": "bard",
+      "tur": "esya",
+      "ad": {
+        "tr": "Gül Kokulu Mektup",
+        "en": "Rose-Scented Letter"
+      },
+      "nerede": "orman",
+      "aciklama": {
+        "tr": "Ağaç kovuğuna bırakılmış, okuyanı yazanına bağlayan imzasız bir mektup.",
+        "en": "An unsigned letter left in a tree hollow that ties its reader to its writer."
+      }
+    },
+    {
+      "altSinif": "college-of-lore",
+      "sinif": "bard",
+      "tur": "esya",
+      "ad": {
+        "tr": "Gömülü Kütüphane Mührü",
+        "en": "Seal of the Buried Library"
+      },
+      "nerede": "derinlikler",
+      "aciklama": {
+        "tr": "Yerin altına gömülmüş bir kütüphanenin kapısını açan bakır mühür.",
+        "en": "A copper seal that opens the door of a library buried beneath the earth."
+      }
+    },
+    {
+      "altSinif": "harp-koleji",
+      "sinif": "bard",
+      "tur": "esya",
+      "ad": {
+        "tr": "Savaş Davulu Tokmağı",
+        "en": "War Drum Mallet"
+      },
+      "nerede": "volkan",
+      "aciklama": {
+        "tr": "Vurulduğunda yürekleri hizaya sokan, kurumla kararmış bir tokmak.",
+        "en": "A soot-blackened mallet that brings hearts into line when it strikes."
+      }
+    },
+    {
+      "altSinif": "hatip-koleji",
+      "sinif": "bard",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Kervansaray Hatibi",
+        "en": "Caravanserai Orator"
+      },
+      "nerede": "col",
+      "aciklama": {
+        "tr": "Kalabalıkları tek sözle susturan yaşlı hatip, sesini emanet edecek birini arıyor.",
+        "en": "An old orator who silences crowds with one word seeks someone to entrust his voice to."
+      }
+    },
+    {
+      "altSinif": "imza_sair",
+      "sinif": "bard",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Saz Ustası Âşık",
+        "en": "Lute-Master Minstrel"
+      },
+      "nerede": "orman",
+      "aciklama": {
+        "tr": "Yaşlı bir âşık, yarım kalan dörtlüğünü tamamlayana yolunu açar.",
+        "en": "An aged minstrel opens his path to whoever completes his unfinished verse."
+      }
+    },
+    {
+      "altSinif": "islik-koleji",
+      "sinif": "bard",
+      "tur": "esya",
+      "ad": {
+        "tr": "Buzda Donmuş Düdük",
+        "en": "Ice-Bound Whistle"
+      },
+      "nerede": "buzul",
+      "aciklama": {
+        "tr": "Buzun içinde bulunan, rüzgârda kendi kendine öten kemik bir düdük.",
+        "en": "A bone whistle found in the ice that sings by itself in the wind."
+      }
+    },
+    {
+      "altSinif": "varolus-koleji",
+      "sinif": "bard",
+      "tur": "esya",
+      "ad": {
+        "tr": "İpsiz Kukla",
+        "en": "Stringless Puppet"
+      },
+      "nerede": "bati-kiyisi",
+      "aciklama": {
+        "tr": "Liman pazarında bulunan, iplerini kimsenin göremediği tahta bir kukla.",
+        "en": "A wooden puppet from the harbor market whose strings no one can see."
+      }
+    },
+    {
+      "altSinif": "aydin-alani",
+      "sinif": "cleric",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Güneş Saatinin Rahibi",
+        "en": "Priest of the Sundial"
+      },
+      "nerede": "col",
+      "aciklama": {
+        "tr": "Kumdaki dev güneş saatini bekleyen rahip, ışığın dilini öğretir.",
+        "en": "The priest who keeps a giant sundial in the sand teaches the language of light."
+      }
+    },
+    {
+      "altSinif": "demirci-alani",
+      "sinif": "cleric",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Kutsal Örsün Ustası",
+        "en": "Master of the Holy Anvil"
+      },
+      "nerede": "volkan",
+      "aciklama": {
+        "tr": "Lavla ısıtılan bir örsün başındaki usta, dua ederek dövmeyi öğretir.",
+        "en": "The master of an anvil heated by lava teaches how to forge while praying."
+      }
+    },
+    {
+      "altSinif": "firtina-alani",
+      "sinif": "cleric",
+      "tur": "esya",
+      "ad": {
+        "tr": "Yıldırım Çanı",
+        "en": "Thunder Bell"
+      },
+      "nerede": "buzul",
+      "aciklama": {
+        "tr": "Zirvedeki tapınaktan düşmüş, çaldığında gök gürleyen bir çan.",
+        "en": "A bell fallen from a summit shrine that makes the sky rumble when rung."
+      }
+    },
+    {
+      "altSinif": "imza_birlik",
+      "sinif": "cleric",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Birlik Ocağı Rahibesi",
+        "en": "Priestess of the Unity Hearth"
+      },
+      "nerede": "derinlikler",
+      "aciklama": {
+        "tr": "Yeraltı halklarını aynı ocakta buluşturan rahibe, bağ kurmayı öğretir.",
+        "en": "The priestess who gathers underground peoples at one hearth teaches how to form bonds."
+      }
+    },
+    {
+      "altSinif": "life-domain",
+      "sinif": "cleric",
+      "tur": "esya",
+      "ad": {
+        "tr": "Şifa Kuyusu Kovası",
+        "en": "Healing Well Bucket"
+      },
+      "nerede": "orman",
+      "aciklama": {
+        "tr": "Kurumayan bir kuyudan su çeken, eli ısıtan eski bir kova.",
+        "en": "An old bucket that draws water from a well that never runs dry and warms the hand."
+      }
+    },
+    {
+      "altSinif": "mezar-alani",
+      "sinif": "cleric",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Kemik Bekçisi",
+        "en": "Keeper of Bones"
+      },
+      "nerede": "bataklik",
+      "aciklama": {
+        "tr": "Batık mezarların bekçisi, ölümün eşiğinde durmayı öğretir.",
+        "en": "The keeper of sunken graves teaches how to stand at the threshold of death."
+      }
+    },
+    {
+      "altSinif": "savas-alani",
+      "sinif": "cleric",
+      "tur": "esya",
+      "ad": {
+        "tr": "Kırık Sancak Ucu",
+        "en": "Broken Banner Spear-Tip"
+      },
+      "nerede": "dag",
+      "aciklama": {
+        "tr": "Eski bir savaş alanında taşa saplanmış, hâlâ titreyen bir sancak ucu.",
+        "en": "A banner spear-tip stuck in stone on an old battlefield that still trembles."
+      }
+    },
+    {
+      "altSinif": "yakamoz-alani",
+      "sinif": "cleric",
+      "tur": "esya",
+      "ad": {
+        "tr": "Yakamoz Kandili",
+        "en": "Sea-Glow Lantern"
+      },
+      "nerede": "bati-kiyisi",
+      "aciklama": {
+        "tr": "Gece denizinin ışığını içinde tutan, ağlarla kıyıya çıkmış bir kandil.",
+        "en": "A lantern hauled ashore in fishing nets that holds the night sea's glow inside."
+      }
+    },
+    {
+      "altSinif": "anka-cemberi",
+      "sinif": "druid",
+      "tur": "esya",
+      "ad": {
+        "tr": "Anka Tüyü",
+        "en": "Phoenix Feather"
+      },
+      "nerede": "volkan",
+      "aciklama": {
+        "tr": "Lav gölünün kıyısında bulunan, hiç sönmeyen bir tüy.",
+        "en": "A feather found on the shore of a lava lake that never goes out."
+      }
+    },
+    {
+      "altSinif": "cagri-cemberi",
+      "sinif": "druid",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Totem Oymacısı",
+        "en": "Totem Carver"
+      },
+      "nerede": "dag",
+      "aciklama": {
+        "tr": "Hayvan ruhlarını tahtaya oyan bir oymacı, çağrıyı duyacak birini arıyor.",
+        "en": "A carver who cuts animal spirits into wood seeks someone who will hear the call."
+      }
+    },
+    {
+      "altSinif": "circle-of-the-land",
+      "sinif": "druid",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Toprak Ana Kocakarısı",
+        "en": "Earth-Mother Crone"
+      },
+      "nerede": "orman",
+      "aciklama": {
+        "tr": "Köklerin arasında yaşayan yaşlı kadın, toprağın sesini dinlemeyi öğretir.",
+        "en": "An old woman who lives among the roots teaches how to listen to the voice of the soil."
+      }
+    },
+    {
+      "altSinif": "curuyus-cemberi",
+      "sinif": "druid",
+      "tur": "esya",
+      "ad": {
+        "tr": "Mantar Kalbi",
+        "en": "Fungal Heart"
+      },
+      "nerede": "derinlikler",
+      "aciklama": {
+        "tr": "Mağara duvarında atan, sporları dokunanı çağıran bir mantar yumrusu.",
+        "en": "A fungal lump that beats on a cave wall and whose spores call to whoever touches it."
+      }
+    },
+    {
+      "altSinif": "element-cemberi",
+      "sinif": "druid",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Dört Unsur Ermişi",
+        "en": "Saint of the Four Elements"
+      },
+      "nerede": "buzul",
+      "aciklama": {
+        "tr": "Buzla ateşi aynı avuçta tutan bir ermiş, dönüşümün sırrını paylaşır.",
+        "en": "A saint who holds ice and fire in the same palm shares the secret of transformation."
+      }
+    },
+    {
+      "altSinif": "feza-cemberi",
+      "sinif": "druid",
+      "tur": "esya",
+      "ad": {
+        "tr": "Yıldız Haritası Taşı",
+        "en": "Star-Chart Stone"
+      },
+      "nerede": "col",
+      "aciklama": {
+        "tr": "Çöl gecesinde yıldızları kendi üstünde dolaştıran yassı bir taş.",
+        "en": "A flat stone on which the stars of the desert night move about."
+      }
+    },
+    {
+      "altSinif": "karadul-cemberi",
+      "sinif": "druid",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Ağ Örücü Yaşlı Kadın",
+        "en": "Old Web-Weaving Woman"
+      },
+      "nerede": "bataklik",
+      "aciklama": {
+        "tr": "Sisli kulübesinde ağ ören bir kadın, yalnız kadın çırak kabul eder.",
+        "en": "A woman weaving webs in her misty hut accepts only female apprentices."
+      }
+    },
+    {
+      "altSinif": "uyku-cemberi",
+      "sinif": "druid",
+      "tur": "esya",
+      "ad": {
+        "tr": "Haşhaş Yastığı",
+        "en": "Poppy Pillow"
+      },
+      "nerede": "bataklik",
+      "aciklama": {
+        "tr": "Bataklık çiçekleriyle doldurulmuş, üstünde uyuyanı başka bir yere götüren yastık.",
+        "en": "A pillow stuffed with swamp flowers that carries its sleeper somewhere else."
+      }
+    },
+    {
+      "altSinif": "capkin-kavalye",
+      "sinif": "fighter",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Geçit Muhafızı",
+        "en": "Pass Warden"
+      },
+      "nerede": "buzul",
+      "aciklama": {
+        "tr": "Tek bir geçidi yıllarca tutan muhafız, çizgiyi korumayı öğretir.",
+        "en": "A warden who held a single pass for years teaches how to hold the line."
+      }
+    },
+    {
+      "altSinif": "champion",
+      "sinif": "fighter",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Emekli Arena Şampiyonu",
+        "en": "Retired Arena Champion"
+      },
+      "nerede": "bati-kiyisi",
+      "aciklama": {
+        "tr": "Liman arenasının eski şampiyonu, bedeni kusursuz bir silaha çevirmeyi öğretir.",
+        "en": "The harbor arena's former champion teaches how to turn the body into a flawless weapon."
+      }
+    },
+    {
+      "altSinif": "cift-dikis",
+      "sinif": "fighter",
+      "tur": "esya",
+      "ad": {
+        "tr": "İkiz İğne",
+        "en": "Twin Needle"
+      },
+      "nerede": "bati-kiyisi",
+      "aciklama": {
+        "tr": "Yelkenci terzisinden kalan, gölgeyi bedene diken iki uçlu bir iğne.",
+        "en": "A two-pointed needle from a sailmaker that stitches a shadow to the body."
+      }
+    },
+    {
+      "altSinif": "hissi-kablel",
+      "sinif": "fighter",
+      "tur": "esya",
+      "ad": {
+        "tr": "Önsezi Kristali",
+        "en": "Foresight Crystal"
+      },
+      "nerede": "derinlikler",
+      "aciklama": {
+        "tr": "Karanlıkta gelecek darbeyi bir an önce parlatan bir kristal.",
+        "en": "A crystal that flashes a moment before the next blow lands in the dark."
+      }
+    },
+    {
+      "altSinif": "hokkabaz",
+      "sinif": "fighter",
+      "tur": "esya",
+      "ad": {
+        "tr": "Rün Kakmalı Kabza",
+        "en": "Rune-Inlaid Hilt"
+      },
+      "nerede": "volkan",
+      "aciklama": {
+        "tr": "Kılıca takılınca rünleri ateşle parlayan bir kabza.",
+        "en": "A hilt whose runes glow with fire when fitted to a blade."
+      }
+    },
+    {
+      "altSinif": "imza_imparator",
+      "sinif": "fighter",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Tahtsız Hükümdar",
+        "en": "Throneless Sovereign"
+      },
+      "nerede": "col",
+      "aciklama": {
+        "tr": "Tahtını kumlara kaptırmış bir hükümdar, yalnız erkek bir varis arıyor.",
+        "en": "A sovereign who lost his throne to the sands seeks only a male heir."
+      }
+    },
+    {
+      "altSinif": "ninja",
+      "sinif": "fighter",
+      "tur": "esya",
+      "ad": {
+        "tr": "Gölge Parşömeni",
+        "en": "Shadow Scroll"
+      },
+      "nerede": "derinlikler",
+      "aciklama": {
+        "tr": "Taktik hareketleri resimlerle anlatan, ışıkta silinen bir parşömen.",
+        "en": "A scroll that teaches tactical moves in pictures and fades in the light."
+      }
+    },
+    {
+      "altSinif": "pehlivan",
+      "sinif": "fighter",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Yağlı Güreş Başpehlivanı",
+        "en": "Oil-Wrestling Grand Champion"
+      },
+      "nerede": "orman",
+      "aciklama": {
+        "tr": "Er meydanının başpehlivanı, yere basmayı ve büyümeyi öğretir.",
+        "en": "The grand champion of the wrestling field teaches how to stand firm and grow."
+      }
+    },
+    {
+      "altSinif": "sahin-gozlu",
+      "sinif": "fighter",
+      "tur": "esya",
+      "ad": {
+        "tr": "Şahin Gözü Nişangâhı",
+        "en": "Hawk-Eye Sight"
+      },
+      "nerede": "dag",
+      "aciklama": {
+        "tr": "Uçurum yuvasında bulunan, uzaktakini yakına getiren bir nişangâh.",
+        "en": "A sight found in a cliff nest that brings the distant close."
+      }
+    },
+    {
+      "altSinif": "samuray",
+      "sinif": "fighter",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Ocak Ağası",
+        "en": "Hearth Commander"
+      },
+      "nerede": "col",
+      "aciklama": {
+        "tr": "Kervan yolunu koruyan bir ocak ağası, saf düzenini ve atışı öğretir.",
+        "en": "A corps commander guarding the caravan road teaches rank discipline and marksmanship."
+      }
+    },
+    {
+      "altSinif": "sancaktar",
+      "sinif": "fighter",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Yaşlı Sancak Beyi",
+        "en": "Old Banner Lord"
+      },
+      "nerede": "dag",
+      "aciklama": {
+        "tr": "Bir ordunun sancağını taşımış bir bey, takımı ayakta tutmayı öğretir.",
+        "en": "A lord who once carried an army's banner teaches how to keep a company standing."
+      }
+    },
+    {
+      "altSinif": "astral-disiplini",
+      "sinif": "monk",
+      "tur": "esya",
+      "ad": {
+        "tr": "Yıldız Tespihi",
+        "en": "Star Prayer Beads"
+      },
+      "nerede": "col",
+      "aciklama": {
+        "tr": "Her tanesi bir yıldızı tutan, gece kumda ışıldayan bir tespih.",
+        "en": "Prayer beads that each hold a star and glow on the sand at night."
+      }
+    },
+    {
+      "altSinif": "ayyaslik-disiplini",
+      "sinif": "monk",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Fıçıdaki Bilge",
+        "en": "Sage in the Barrel"
+      },
+      "nerede": "bati-kiyisi",
+      "aciklama": {
+        "tr": "Liman kenarındaki fıçıda yaşayan bilge, yolun dışına çıkmayı öğretir.",
+        "en": "A sage living in a barrel by the harbor teaches how to step off the path."
+      }
+    },
+    {
+      "altSinif": "azizlik-disiplini",
+      "sinif": "monk",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Zehir Tadan Aziz",
+        "en": "Poison-Tasting Saint"
+      },
+      "nerede": "orman",
+      "aciklama": {
+        "tr": "Her otu tadarak şifa bulan aziz, iyileştirmeyi ve zehri birlikte öğretir.",
+        "en": "A saint who finds cures by tasting every herb teaches healing and poison together."
+      }
+    },
+    {
+      "altSinif": "ejderha-disiplini",
+      "sinif": "monk",
+      "tur": "esya",
+      "ad": {
+        "tr": "Ejder Pulu Kuşağı",
+        "en": "Dragon-Scale Sash"
+      },
+      "nerede": "volkan",
+      "aciklama": {
+        "tr": "Lav mağarasında dökülmüş pullardan örülmüş bir kuşak.",
+        "en": "A sash woven from scales shed in a lava cave."
+      }
+    },
+    {
+      "altSinif": "element-disiplini",
+      "sinif": "monk",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Dört Nefes Keşişi",
+        "en": "Monk of Four Breaths"
+      },
+      "nerede": "volkan",
+      "aciklama": {
+        "tr": "Kraterin kenarında nefesle ateşi yönlendiren keşiş, unsurları öğretir.",
+        "en": "A monk who steers fire with breath on the crater's rim teaches the elements."
+      }
+    },
+    {
+      "altSinif": "imza_bilge",
+      "sinif": "monk",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Yüz Yaşındaki Bilge",
+        "en": "Hundred-Year Sage"
+      },
+      "nerede": "buzul",
+      "aciklama": {
+        "tr": "Buz mağarasında yüz kış geçirmiş bir bilge, sabrın gücünü öğretir.",
+        "en": "A sage who has spent a hundred winters in an ice cave teaches the strength of patience."
+      }
+    },
+    {
+      "altSinif": "isik-disiplini",
+      "sinif": "monk",
+      "tur": "esya",
+      "ad": {
+        "tr": "Güneş Taşı Yüzük",
+        "en": "Sunstone Ring"
+      },
+      "nerede": "col",
+      "aciklama": {
+        "tr": "Öğle güneşini içinde biriktiren, açılan avuçtan ışın salan bir yüzük.",
+        "en": "A ring that gathers the noon sun and releases a beam from an open palm."
+      }
+    },
+    {
+      "altSinif": "karanlik-disiplini",
+      "sinif": "monk",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Işıksız Keşiş",
+        "en": "Lightless Monk"
+      },
+      "nerede": "derinlikler",
+      "aciklama": {
+        "tr": "Hiç güneş görmemiş bir keşiş, gölgede yürümeyi öğretir.",
+        "en": "A monk who has never seen the sun teaches how to walk within shadow."
+      }
+    },
+    {
+      "altSinif": "keskinlik-disiplini",
+      "sinif": "monk",
+      "tur": "esya",
+      "ad": {
+        "tr": "Çelik Fırça",
+        "en": "Steel Brush"
+      },
+      "nerede": "dag",
+      "aciklama": {
+        "tr": "Kılıç gibi keskin, yazı yazdıkça bileyi eğiten bir fırça.",
+        "en": "A brush as keen as a sword that trains the wrist as it writes."
+      }
+    },
+    {
+      "altSinif": "olumsuzluk-disiplini",
+      "sinif": "monk",
+      "tur": "esya",
+      "ad": {
+        "tr": "Soluk Maske",
+        "en": "Pale Mask"
+      },
+      "nerede": "bataklik",
+      "aciklama": {
+        "tr": "Bataklık sisinde bulunan, takanın yüzünü korkuya çeviren bir maske.",
+        "en": "A mask found in swamp mist that turns its wearer's face into fear."
+      }
+    },
+    {
+      "altSinif": "warrior-of-the-open-hand",
+      "sinif": "monk",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Çıplak El Ustası",
+        "en": "Bare-Hand Master"
+      },
+      "nerede": "dag",
+      "aciklama": {
+        "tr": "Zirve manastırında yaşayan usta, eli sadeliğe teslim etmeyi öğretir.",
+        "en": "A master of a summit monastery teaches how to surrender the hand to simplicity."
+      }
+    },
+    {
+      "altSinif": "antik-yemin",
+      "sinif": "paladin",
+      "tur": "esya",
+      "ad": {
+        "tr": "Yosunlu Kalkan",
+        "en": "Moss-Grown Shield"
+      },
+      "nerede": "orman",
+      "aciklama": {
+        "tr": "Asırlık bir ağacın gövdesine gömülmüş, büyüye direnen bir kalkan.",
+        "en": "A shield sunk into an ancient tree trunk that resists magic."
+      }
+    },
+    {
+      "altSinif": "asi-yemin-bozan",
+      "sinif": "paladin",
+      "tur": "esya",
+      "ad": {
+        "tr": "Kırık Yemin Halkası",
+        "en": "Broken Oath Ring"
+      },
+      "nerede": "derinlikler",
+      "aciklama": {
+        "tr": "İkiye bölünmüş, takana ölümsüz bir efendinin fısıltısını getiren bir halka.",
+        "en": "A ring split in two that brings an undying master's whisper to its wearer."
+      }
+    },
+    {
+      "altSinif": "biat-yemini",
+      "sinif": "paladin",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Saray Kalkancısı",
+        "en": "Palace Shieldbearer"
+      },
+      "nerede": "bati-kiyisi",
+      "aciklama": {
+        "tr": "Hükümdarını hiç bırakmamış bir kalkancı, biatın anlamını öğretir.",
+        "en": "A shieldbearer who never left his ruler teaches the meaning of allegiance."
+      }
+    },
+    {
+      "altSinif": "fetih-yemini",
+      "sinif": "paladin",
+      "tur": "esya",
+      "ad": {
+        "tr": "Fatihin Miğferi",
+        "en": "Conqueror's Helm"
+      },
+      "nerede": "buzul",
+      "aciklama": {
+        "tr": "Buzun altında bulunan, takana bakanı titreten paslı bir miğfer.",
+        "en": "A rusted helm found under the ice that makes those who look at its wearer tremble."
+      }
+    },
+    {
+      "altSinif": "imza_hizir",
+      "sinif": "paladin",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Yeşil Cübbeli Yolcu",
+        "en": "Green-Robed Traveler"
+      },
+      "nerede": "bati-kiyisi",
+      "aciklama": {
+        "tr": "Darda kalana yetişen gizemli bir yolcu, yardımın yolunu gösterir.",
+        "en": "A mysterious traveler who reaches those in need shows the way of help."
+      }
+    },
+    {
+      "altSinif": "intikam-yemini",
+      "sinif": "paladin",
+      "tur": "esya",
+      "ad": {
+        "tr": "Kanlı Yemin Taşı",
+        "en": "Blood-Oath Stone"
+      },
+      "nerede": "col",
+      "aciklama": {
+        "tr": "Üstüne bir ad kazınınca sahibine o adın izini gösteren bir taş.",
+        "en": "A stone that, once a name is carved on it, shows its owner that name's trail."
+      }
+    },
+    {
+      "altSinif": "kefaret-yemini",
+      "sinif": "paladin",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Tövbekâr Keşiş",
+        "en": "Penitent Hermit"
+      },
+      "nerede": "bataklik",
+      "aciklama": {
+        "tr": "Geçmiş suçlarının kefaretini ödeyen bir münzevi, barışı yansıtmayı öğretir.",
+        "en": "A hermit atoning for past crimes teaches how to reflect peace."
+      }
+    },
+    {
+      "altSinif": "muhafiz-yemini",
+      "sinif": "paladin",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Eşik Muhafızı",
+        "en": "Threshold Guardian"
+      },
+      "nerede": "volkan",
+      "aciklama": {
+        "tr": "Başka düzlemlere açılan kapıyı bekleyen muhafız, sınırı korumayı öğretir.",
+        "en": "A guardian who watches a gate to other planes teaches how to guard the border."
+      }
+    },
+    {
+      "altSinif": "oath-of-devotion",
+      "sinif": "paladin",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Sadık Şövalye Ninesi",
+        "en": "Loyal Knight Grandmother"
+      },
+      "nerede": "orman",
+      "aciklama": {
+        "tr": "Yemininden hiç dönmemiş yaşlı bir şövalye, sadakatin bedelini anlatır.",
+        "en": "An old knight who never broke her vow speaks of the price of loyalty."
+      }
+    },
+    {
+      "altSinif": "zafer-yemini",
+      "sinif": "paladin",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Akıncı Başbuğu",
+        "en": "Raider Chief"
+      },
+      "nerede": "dag",
+      "aciklama": {
+        "tr": "Hızıyla ünlü bir akıncı başbuğu, durmadan saldırmayı öğretir.",
+        "en": "A raider chief famed for speed teaches how to strike without stopping."
+      }
+    },
+    {
+      "altSinif": "avare",
+      "sinif": "ranger",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Peri Yolunun Gezgini",
+        "en": "Wanderer of the Fey Road"
+      },
+      "nerede": "bataklik",
+      "aciklama": {
+        "tr": "Sis içinden geçen gizli yolu bilen bir gezgin, aklı büyülemeyi öğretir.",
+        "en": "A wanderer who knows the hidden road through the mist teaches how to beguile the mind."
+      }
+    },
+    {
+      "altSinif": "coban",
+      "sinif": "ranger",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Yayla Çobanı",
+        "en": "Highland Shepherd"
+      },
+      "nerede": "dag",
+      "aciklama": {
+        "tr": "Sürüsünü kurtlardan koruyan bir çoban, hayvanlarla dost olmayı öğretir.",
+        "en": "A shepherd who guards his flock from wolves teaches how to befriend animals."
+      }
+    },
+    {
+      "altSinif": "ejder-muhafizi",
+      "sinif": "ranger",
+      "tur": "esya",
+      "ad": {
+        "tr": "Ejder Yumurtası Kabuğu",
+        "en": "Dragon Eggshell"
+      },
+      "nerede": "buzul",
+      "aciklama": {
+        "tr": "Buzulda bulunan, hâlâ sıcak olan bir ejder yumurtasının kabuğu.",
+        "en": "The still-warm shell of a dragon egg found in the glacier."
+      }
+    },
+    {
+      "altSinif": "hunter",
+      "sinif": "ranger",
+      "tur": "esya",
+      "ad": {
+        "tr": "Avcı Boynuzu",
+        "en": "Hunter's Horn"
+      },
+      "nerede": "orman",
+      "aciklama": {
+        "tr": "Üflendiğinde av hayvanlarını durduran eski bir boynuz.",
+        "en": "An old horn that stops game animals in their tracks when blown."
+      }
+    },
+    {
+      "altSinif": "ibliskiran",
+      "sinif": "ranger",
+      "tur": "esya",
+      "ad": {
+        "tr": "Büyü Kıran Ok Ucu",
+        "en": "Spellbreaker Arrowhead"
+      },
+      "nerede": "volkan",
+      "aciklama": {
+        "tr": "İblis kanıyla dövülmüş, büyüyü delen bir ok ucu.",
+        "en": "An arrowhead forged in fiend blood that pierces magic."
+      }
+    },
+    {
+      "altSinif": "imza_ciftci",
+      "sinif": "ranger",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Cuggul Korucubaşı",
+        "en": "Cuggul Head Warden"
+      },
+      "nerede": "col",
+      "aciklama": {
+        "tr": "Vaha tarlalarını koruyan korucubaşı, toprağı ve sınırı birlikte gözetmeyi öğretir.",
+        "en": "The head warden guarding the oasis fields teaches how to watch over land and border together."
+      }
+    },
+    {
+      "altSinif": "imza_dalgic",
+      "sinif": "ranger",
+      "tur": "esya",
+      "ad": {
+        "tr": "Sedef Dalış Taşı",
+        "en": "Nacre Diving Stone"
+      },
+      "nerede": "bati-kiyisi",
+      "aciklama": {
+        "tr": "Dalgıçların dibe inmek için tuttuğu, nefesi uzatan sedef kakmalı bir taş.",
+        "en": "A nacre-inlaid stone divers hold to sink deep, which lengthens the breath."
+      }
+    },
+    {
+      "altSinif": "izci",
+      "sinif": "ranger",
+      "tur": "esya",
+      "ad": {
+        "tr": "Karanlık Pelerini",
+        "en": "Dusk Cloak"
+      },
+      "nerede": "derinlikler",
+      "aciklama": {
+        "tr": "Mağara karanlığında dokunmuş, ışığı içine çeken bir pelerin.",
+        "en": "A cloak woven in cave darkness that swallows the light."
+      }
+    },
+    {
+      "altSinif": "kovanci",
+      "sinif": "ranger",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Arıcı Dede",
+        "en": "Old Beekeeper"
+      },
+      "nerede": "orman",
+      "aciklama": {
+        "tr": "Kovanlarını ormanın derinine kurmuş bir dede, sürüyle konuşmayı öğretir.",
+        "en": "An old man who keeps hives deep in the forest teaches how to speak with the swarm."
+      }
+    },
+    {
+      "altSinif": "seyyah",
+      "sinif": "ranger",
+      "tur": "esya",
+      "ad": {
+        "tr": "Pusulasız Harita",
+        "en": "Compassless Map"
+      },
+      "nerede": "bati-kiyisi",
+      "aciklama": {
+        "tr": "Her açılışta başka bir kıyıyı gösteren, deniz tuzuna bulanmış bir harita.",
+        "en": "A sea-salted map that shows a different shore each time it is unrolled."
+      }
+    },
+    {
+      "altSinif": "dedektif",
+      "sinif": "rogue",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Emekli Sorgucu",
+        "en": "Retired Investigator"
+      },
+      "nerede": "buzul",
+      "aciklama": {
+        "tr": "Donmuş bir kasabada her sırrı çözmüş sorgucu, ipucu okumayı öğretir.",
+        "en": "An investigator who solved every secret in a frozen town teaches how to read clues."
+      }
+    },
+    {
+      "altSinif": "illuzyonist",
+      "sinif": "rogue",
+      "tur": "esya",
+      "ad": {
+        "tr": "Görünmez Eldiven",
+        "en": "Unseen Glove"
+      },
+      "nerede": "orman",
+      "aciklama": {
+        "tr": "Ağaç dalına asılı bulunan, takan elin hareketini gizleyen bir eldiven.",
+        "en": "A glove found hanging from a branch that hides the moves of the hand inside it."
+      }
+    },
+    {
+      "altSinif": "imza_infazci",
+      "sinif": "rogue",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Maskeli Yargıç",
+        "en": "Masked Judge"
+      },
+      "nerede": "derinlikler",
+      "aciklama": {
+        "tr": "Yasanın ulaşamadığı yerde hüküm veren maskeli biri, adaleti kendi eliyle öğretir.",
+        "en": "A masked figure who judges where the law cannot reach teaches justice by one's own hand."
+      }
+    },
+    {
+      "altSinif": "kamufle",
+      "sinif": "rogue",
+      "tur": "esya",
+      "ad": {
+        "tr": "Ruh Kristali Kolye",
+        "en": "Soul-Crystal Pendant"
+      },
+      "nerede": "derinlikler",
+      "aciklama": {
+        "tr": "Karanlıkta soluk yeşil parlayan, içinde bir fısıltı taşıyan kolye.",
+        "en": "A pendant that glows pale green in the dark and carries a whisper inside."
+      }
+    },
+    {
+      "altSinif": "kasif",
+      "sinif": "rogue",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Yol Açan Kılavuz",
+        "en": "Trailblazer Guide"
+      },
+      "nerede": "volkan",
+      "aciklama": {
+        "tr": "Lav tarlalarında yol bulan bir kılavuz, çevik kalmayı öğretir.",
+        "en": "A guide who finds paths across lava fields teaches how to stay nimble."
+      }
+    },
+    {
+      "altSinif": "psisik-hancerler-kirpi",
+      "sinif": "rogue",
+      "tur": "esya",
+      "ad": {
+        "tr": "Diken Taç",
+        "en": "Thorn Circlet"
+      },
+      "nerede": "bataklik",
+      "aciklama": {
+        "tr": "Takanın düşüncelerini bıçağa çeviren dikenli bir taç.",
+        "en": "A thorned circlet that turns its wearer's thoughts into blades."
+      }
+    },
+    {
+      "altSinif": "silahsor",
+      "sinif": "rogue",
+      "tur": "esya",
+      "ad": {
+        "tr": "Düellocu Eldiveni",
+        "en": "Duelist's Gauntlet"
+      },
+      "nerede": "bataklik",
+      "aciklama": {
+        "tr": "Atıldığı yerde bir düello başlatan, kenarları kesik bir eldiven.",
+        "en": "A notched gauntlet that starts a duel wherever it is thrown down."
+      }
+    },
+    {
+      "altSinif": "suikastci",
+      "sinif": "rogue",
+      "tur": "esya",
+      "ad": {
+        "tr": "Sessiz Ecel Hançeri",
+        "en": "Silent Death Dagger"
+      },
+      "nerede": "col",
+      "aciklama": {
+        "tr": "Kumun altında gömülü bulunan, saplandığında ses çıkarmayan bir hançer.",
+        "en": "A dagger found buried in the sand that makes no sound when it strikes."
+      }
+    },
+    {
+      "altSinif": "taktisyen",
+      "sinif": "rogue",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Kör Stratejist",
+        "en": "Blind Strategist"
+      },
+      "nerede": "dag",
+      "aciklama": {
+        "tr": "Gözleri görmeyen ama her savaşı önceden okuyan bir stratejist.",
+        "en": "A strategist who cannot see yet reads every battle before it begins."
+      }
+    },
+    {
+      "altSinif": "thief",
+      "sinif": "rogue",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Hırsızlar Loncası Kâhyası",
+        "en": "Thieves' Guild Steward"
+      },
+      "nerede": "bati-kiyisi",
+      "aciklama": {
+        "tr": "Liman loncasının kâhyası, iyi bir ganimetin peşine düşmeyi öğretir.",
+        "en": "The harbor guild's steward teaches how to chase a good haul."
+      }
+    },
+    {
+      "altSinif": "alevbaz",
+      "sinif": "sorcerer",
+      "tur": "esya",
+      "ad": {
+        "tr": "Kor Kalp Taşı",
+        "en": "Ember-Heart Stone"
+      },
+      "nerede": "volkan",
+      "aciklama": {
+        "tr": "İçinde hiç sönmeyen bir kor taşıyan, avucu yakan bir taş.",
+        "en": "A stone that carries an ember that never dies and burns the palm."
+      }
+    },
+    {
+      "altSinif": "ceren-urperten",
+      "sinif": "sorcerer",
+      "tur": "esya",
+      "ad": {
+        "tr": "Ceylan Boynuzu Asası",
+        "en": "Gazelle-Horn Wand"
+      },
+      "nerede": "col",
+      "aciklama": {
+        "tr": "Çöl rüzgârında titreyen, tutanı bir anlığına başka yere kaydıran bir asa.",
+        "en": "A wand that trembles in the desert wind and slips its holder elsewhere for a moment."
+      }
+    },
+    {
+      "altSinif": "draconic-sorcery",
+      "sinif": "sorcerer",
+      "tur": "esya",
+      "ad": {
+        "tr": "Ejder Kanlı Mühür",
+        "en": "Dragon-Blood Signet"
+      },
+      "nerede": "volkan",
+      "aciklama": {
+        "tr": "Krater dibinde bulunan, takanın damarlarında pul kıpırtısı uyandıran bir mühür.",
+        "en": "A signet found at the crater's bottom that stirs scales in its wearer's veins."
+      }
+    },
+    {
+      "altSinif": "ilahi-kan",
+      "sinif": "sorcerer",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Melek Soylu Dul",
+        "en": "Angel-Born Widow"
+      },
+      "nerede": "bati-kiyisi",
+      "aciklama": {
+        "tr": "Soyunda bir meleğin kanı taşıyan yaşlı dul, şifalı kanı uyandırmayı öğretir.",
+        "en": "An old widow with an angel's blood in her line teaches how to wake the healing blood."
+      }
+    },
+    {
+      "altSinif": "imza_dunganga",
+      "sinif": "sorcerer",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Dunganga Kâhini",
+        "en": "Dunganga Seer"
+      },
+      "nerede": "orman",
+      "aciklama": {
+        "tr": "Ormanın kadim kâhini, içteki ritmi büyüye çevirmeyi öğretir.",
+        "en": "The forest's ancient seer teaches how to turn the rhythm within into magic."
+      }
+    },
+    {
+      "altSinif": "lanetli",
+      "sinif": "sorcerer",
+      "tur": "esya",
+      "ad": {
+        "tr": "Kara Tazı Tasması",
+        "en": "Black Hound Collar"
+      },
+      "nerede": "bataklik",
+      "aciklama": {
+        "tr": "Sahibi olmayan bir gölge tazısının boynundan düşmüş bir tasma.",
+        "en": "A collar fallen from the neck of an ownerless shadow hound."
+      }
+    },
+    {
+      "altSinif": "otonom-evren",
+      "sinif": "sorcerer",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Saatçi Münzevi",
+        "en": "Clockmaker Hermit"
+      },
+      "nerede": "derinlikler",
+      "aciklama": {
+        "tr": "Her şeyi bir düzene bağlayan bir saatçi, kendi evrenini kurmayı öğretir.",
+        "en": "A clockmaker who binds everything to order teaches how to build one's own universe."
+      }
+    },
+    {
+      "altSinif": "paratoner",
+      "sinif": "sorcerer",
+      "tur": "esya",
+      "ad": {
+        "tr": "Yıldırım Çubuğu",
+        "en": "Lightning Rod"
+      },
+      "nerede": "buzul",
+      "aciklama": {
+        "tr": "Fırtınalı tepeye çakılı, her şimşeği kendine çeken demir bir çubuk.",
+        "en": "An iron rod driven into a stormy hilltop that draws every bolt to itself."
+      }
+    },
+    {
+      "altSinif": "titan-kani",
+      "sinif": "sorcerer",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Dağ Devinin Torunu",
+        "en": "Mountain Giant's Grandchild"
+      },
+      "nerede": "dag",
+      "aciklama": {
+        "tr": "Soyu dağ devlerine uzanan biri, yeri sarsan kanı uyandırmayı öğretir.",
+        "en": "A descendant of mountain giants teaches how to wake the blood that shakes the ground."
+      }
+    },
+    {
+      "altSinif": "cin",
+      "sinif": "warlock",
+      "tur": "esya",
+      "ad": {
+        "tr": "Pirinç Lamba",
+        "en": "Brass Lamp"
+      },
+      "nerede": "col",
+      "aciklama": {
+        "tr": "Kumların arasında bulunan, ovulmayı bekleyen tozlu bir lamba.",
+        "en": "A dusty lamp found among the dunes, waiting to be rubbed."
+      }
+    },
+    {
+      "altSinif": "fiend-patron",
+      "sinif": "warlock",
+      "tur": "esya",
+      "ad": {
+        "tr": "Kükürt Sözleşmesi",
+        "en": "Brimstone Contract"
+      },
+      "nerede": "volkan",
+      "aciklama": {
+        "tr": "Kenarları yanmış, imzalanmayı bekleyen bir sözleşme.",
+        "en": "A contract with burnt edges, waiting to be signed."
+      }
+    },
+    {
+      "altSinif": "gulyabani",
+      "sinif": "warlock",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Mezarlık Gulyabanisi",
+        "en": "Graveyard Ghoul"
+      },
+      "nerede": "col",
+      "aciklama": {
+        "tr": "Terk edilmiş bir çöl mezarlığında dolaşan bir varlık, dehşetini kiralar.",
+        "en": "A creature roaming an abandoned desert graveyard lends out its dread."
+      }
+    },
+    {
+      "altSinif": "hortlak",
+      "sinif": "warlock",
+      "tur": "esya",
+      "ad": {
+        "tr": "Mezar Toprağı Kesesi",
+        "en": "Pouch of Grave Soil"
+      },
+      "nerede": "bataklik",
+      "aciklama": {
+        "tr": "Taşıyanı ölümden geri çağıran, nemli mezar toprağıyla dolu bir kese.",
+        "en": "A pouch of damp grave soil that calls its bearer back from death."
+      }
+    },
+    {
+      "altSinif": "imza_astrolog",
+      "sinif": "warlock",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Rasathane Hocası",
+        "en": "Observatory Master"
+      },
+      "nerede": "buzul",
+      "aciklama": {
+        "tr": "Buz tepesindeki rasathanede yıldızları okuyan hoca, göğe sözleşmeyi öğretir.",
+        "en": "The master reading the stars at an icy hilltop observatory teaches a pact with the sky."
+      }
+    },
+    {
+      "altSinif": "kargisci",
+      "sinif": "warlock",
+      "tur": "esya",
+      "ad": {
+        "tr": "Lanetli Kılıç Kını",
+        "en": "Cursed Scabbard"
+      },
+      "nerede": "bataklik",
+      "aciklama": {
+        "tr": "İçine giren her kılıcı bir lanetle bileyen kararmış bir kın.",
+        "en": "A blackened scabbard that whets every blade sheathed in it with a curse."
+      }
+    },
+    {
+      "altSinif": "kraken",
+      "sinif": "warlock",
+      "tur": "esya",
+      "ad": {
+        "tr": "Dokunaçlı Deniz Kabuğu",
+        "en": "Tentacled Seashell"
+      },
+      "nerede": "bati-kiyisi",
+      "aciklama": {
+        "tr": "Kulağa tutulunca derinlerden soğuk bir ses gelen bir deniz kabuğu.",
+        "en": "A seashell that, held to the ear, carries a cold voice from the deep."
+      }
+    },
+    {
+      "altSinif": "melek",
+      "sinif": "warlock",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Kanadı Kırık Melek",
+        "en": "Broken-Winged Angel"
+      },
+      "nerede": "dag",
+      "aciklama": {
+        "tr": "Zirveye düşmüş bir melek, ışığını taşıyacak birine söz verir.",
+        "en": "An angel fallen on a summit promises its light to someone who will carry it."
+      }
+    },
+    {
+      "altSinif": "muhterem",
+      "sinif": "warlock",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Uyuyan Yıldızın Sesi",
+        "en": "Voice of the Sleeping Star"
+      },
+      "nerede": "derinlikler",
+      "aciklama": {
+        "tr": "Yerin dibinde rüya gören bir varlık, zihnine ilk girene teklif yapar.",
+        "en": "A being dreaming at the bottom of the earth makes an offer to the first mind it enters."
+      }
+    },
+    {
+      "altSinif": "paradoks",
+      "sinif": "warlock",
+      "tur": "esya",
+      "ad": {
+        "tr": "Geri İşleyen Kum Saati",
+        "en": "Backward Hourglass"
+      },
+      "nerede": "buzul",
+      "aciklama": {
+        "tr": "Kumu yukarı akan, zamanın kırılmasını fısıldayan bir kum saati.",
+        "en": "An hourglass whose sand flows upward and whispers of broken time."
+      }
+    },
+    {
+      "altSinif": "ruhsar",
+      "sinif": "warlock",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Sis Perisi",
+        "en": "Mist Fairy"
+      },
+      "nerede": "orman",
+      "aciklama": {
+        "tr": "Sabah sisinde beliren bir peri, cazibesini paylaşmak için bir söz ister.",
+        "en": "A fairy who appears in the morning mist asks for a promise in exchange for her charm."
+      }
+    },
+    {
+      "altSinif": "aldatma-ogretisi",
+      "sinif": "wizard",
+      "tur": "esya",
+      "ad": {
+        "tr": "İkiz Yüzlü Ayna",
+        "en": "Two-Faced Mirror"
+      },
+      "nerede": "bati-kiyisi",
+      "aciklama": {
+        "tr": "Bakanı iki ayrı yüzle gösteren, liman tüccarından kalma bir ayna.",
+        "en": "A mirror from a harbor merchant that shows its viewer with two different faces."
+      }
+    },
+    {
+      "altSinif": "anka-ogretisi",
+      "sinif": "wizard",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Küllerden Doğan Büyücü",
+        "en": "Mage Reborn from Ash"
+      },
+      "nerede": "volkan",
+      "aciklama": {
+        "tr": "Kendi küllerinden yeniden doğmuş bir büyücü, döngüsel alevi öğretir.",
+        "en": "A mage reborn from her own ashes teaches the cycling flame."
+      }
+    },
+    {
+      "altSinif": "diriltme-ogretisi",
+      "sinif": "wizard",
+      "tur": "esya",
+      "ad": {
+        "tr": "Kemik Kalem",
+        "en": "Bone Quill"
+      },
+      "nerede": "bataklik",
+      "aciklama": {
+        "tr": "Bataklıkta bulunan, yazdığı adları bir an için canlandıran bir kalem.",
+        "en": "A quill found in the swamp that brings the names it writes to life for a moment."
+      }
+    },
+    {
+      "altSinif": "evoker",
+      "sinif": "wizard",
+      "tur": "esya",
+      "ad": {
+        "tr": "Kavrulmuş Ders Kitabı",
+        "en": "Scorched Textbook"
+      },
+      "nerede": "volkan",
+      "aciklama": {
+        "tr": "Sayfaları kendi kendine tutuşan, patlayıcı büyüleri anlatan bir kitap.",
+        "en": "A book whose pages set themselves alight and describe explosive spells."
+      }
+    },
+    {
+      "altSinif": "harp-ogretisi",
+      "sinif": "wizard",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Savaş Okulu Hocası",
+        "en": "War School Instructor"
+      },
+      "nerede": "buzul",
+      "aciklama": {
+        "tr": "Büyücü birliklerini eğiten bir hoca, savaşta önce davranmayı öğretir.",
+        "en": "An instructor who drills mage companies teaches how to act first in battle."
+      }
+    },
+    {
+      "altSinif": "hattat-ogretisi",
+      "sinif": "wizard",
+      "tur": "esya",
+      "ad": {
+        "tr": "Altın Mürekkep Hokkası",
+        "en": "Golden Ink Pot"
+      },
+      "nerede": "bataklik",
+      "aciklama": {
+        "tr": "Yazılan her harfi büyüye çeviren, kurumayan altın bir mürekkep.",
+        "en": "Golden ink that never dries and turns each written letter into magic."
+      }
+    },
+    {
+      "altSinif": "imza_harita",
+      "sinif": "wizard",
+      "tur": "esya",
+      "ad": {
+        "tr": "Kendini Çizen Harita",
+        "en": "Self-Drawing Map"
+      },
+      "nerede": "bati-kiyisi",
+      "aciklama": {
+        "tr": "Taşıyanın yürüdüğü yolu kendi kendine çizen bir harita.",
+        "en": "A map that draws by itself the road its bearer walks."
+      }
+    },
+    {
+      "altSinif": "kehanet-ogretisi",
+      "sinif": "wizard",
+      "tur": "esya",
+      "ad": {
+        "tr": "Kader Zarı",
+        "en": "Die of Fate"
+      },
+      "nerede": "col",
+      "aciklama": {
+        "tr": "Atılmadan önce düşeceği yüzü fısıldayan fildişi bir zar.",
+        "en": "An ivory die that whispers which face it will land on before it is cast."
+      }
+    },
+    {
+      "altSinif": "kilic-sarkisi-ogretisi",
+      "sinif": "wizard",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Şarkı Söyleyen Kılıççı",
+        "en": "Singing Blade-Mage"
+      },
+      "nerede": "orman",
+      "aciklama": {
+        "tr": "Kılıcıyla şarkı söyleyen bir büyücü, büyüyü çelikle birleştirmeyi öğretir.",
+        "en": "A mage who sings with her sword teaches how to join magic to steel."
+      }
+    },
+    {
+      "altSinif": "serap-ogretisi",
+      "sinif": "wizard",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Serap Dokuyucu",
+        "en": "Mirage Weaver"
+      },
+      "nerede": "col",
+      "aciklama": {
+        "tr": "Sıcak havadan duvarlar ören bir büyücü, gözü yanıltmayı öğretir.",
+        "en": "A mage who weaves walls from shimmering heat teaches how to fool the eye."
+      }
+    },
+    {
+      "altSinif": "siginak-ogretisi",
+      "sinif": "wizard",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Kale Büyücüsü",
+        "en": "Fortress Mage"
+      },
+      "nerede": "dag",
+      "aciklama": {
+        "tr": "Bir kalenin surlarını büyüyle ayakta tutan büyücü, korumayı öğretir.",
+        "en": "A mage who holds a fortress's walls up with magic teaches warding."
+      }
+    },
+    {
+      "altSinif": "simya-ogretisi",
+      "sinif": "wizard",
+      "tur": "esya",
+      "ad": {
+        "tr": "Felsefe Taşı Kırıntısı",
+        "en": "Philosopher's Stone Shard"
+      },
+      "nerede": "derinlikler",
+      "aciklama": {
+        "tr": "Dokunduğu metalin rengini değiştiren küçük, kırmızı bir kırıntı.",
+        "en": "A small red shard that changes the color of any metal it touches."
+      }
+    },
+    {
+      "altSinif": "tezahur-ogretisi",
+      "sinif": "wizard",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Kapı Ustası",
+        "en": "Gate Master"
+      },
+      "nerede": "derinlikler",
+      "aciklama": {
+        "tr": "Taşa kapılar çizip içinden geçen bir usta, yolculuğu öğretir.",
+        "en": "A master who draws doors on stone and walks through them teaches travel."
+      }
+    },
+    {
+      "altSinif": "uzay-bukme-ogretisi",
+      "sinif": "wizard",
+      "tur": "esya",
+      "ad": {
+        "tr": "Kıvrık Pergel",
+        "en": "Bent Compass"
+      },
+      "nerede": "dag",
+      "aciklama": {
+        "tr": "Çizdiği daireyi yerden kaldıran, ağırlığı büken eğri bir pergel.",
+        "en": "A crooked compass that lifts the circle it draws off the ground and bends weight."
+      }
+    },
+    {
+      "altSinif": "zamanalti-ogretisi",
+      "sinif": "wizard",
+      "tur": "esya",
+      "ad": {
+        "tr": "Durmuş Cep Saati",
+        "en": "Stopped Pocket Watch"
+      },
+      "nerede": "buzul",
+      "aciklama": {
+        "tr": "Buzda donmuş bulunan, kurulunca zamanı yavaşlatan bir cep saati.",
+        "en": "A pocket watch found frozen in ice that slows time when wound."
+      }
+    }
+  ]
 }
