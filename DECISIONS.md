@@ -146,6 +146,8 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   su altı dezavantajı 0, 3 dalış. `src/sim/imzaRun.ts` paket alt sınıfını da kabul eder (Yeniçeri ölçümü için).
 - **Doğrulama:** typecheck, ilgili testler, build. `check:harita` ve `check:ses` bu görevde çalıştırılmadı (kullanıcı kararı
   2026-11-30: gün sonu tam test turuna).
+## YARATIK-ONAY (2026-12-05): sekiz yeni yaratığın imzaları ve CR'leri ile füzyon 21–26 onaylandı; Girdap Ağzı ve Yürüyen Koru CR 18 → 15 (ayar geri alındı), Cellat'ın başı tek (AC 15, can 40, bulma DC 15; mekanik D7 planlı), yöre türü atlandı; ayrıntı `harita/belgeler/YENI-YARATIK-MEKANIK.md` §9
+
 ## ANLATI-VE-MEKANIK: yeni yaratık imzaları, D1–D15 denetimi, kum pususu yaratığı (kural sürümü 122), anlatı ve ölçüm (2026-12-04; kayıt sürümü 31 değişmedi)
 
 - **İmzalar veride** (`scripts/lib/yeni-imza.mjs` tek kaynak, üretici `node scripts/yeni-canavarlar.mjs` → `data/canavarlar-yeni.json`

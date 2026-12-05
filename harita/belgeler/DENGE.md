@@ -43,8 +43,8 @@ KANCA-122'den beri paket alt sınıfını da kabul eder (Yeniçeri = paket `samu
 | Kemik Bekçisi | Orman — Kemik Açıklığı | 8 | 10 → 13 | 98% | **95%** | 45–65 | kolay; parti verisi eksik (levels.8 yok), güvenilmez |
 | Zincirli Heykel | Çöl | 8 | 10 → 13 | 94% | **87%** | 45–65 | kolay; parti verisi eksik, güvenilmez |
 | Lanetli Kral | Çöl | 10 | 12 → 15 | 100% | **98%** | 45–65 | kolay |
-| Girdap Ağzı | Gemi Enkazı | 12 | 15 → 18 | 100% | **100%** | 45–65 | kolay |
-| Yürüyen Koru | Orman | 12 | 15 → 18 | 100% | **100%** | 45–65 | kolay |
+| Girdap Ağzı | Gemi Enkazı | 12 | 15 → 18 → **15** | **100%** | (18'de 100%) | 45–65 | kolay; onaylı CR 15'e dönüldü (2026-12-05) |
+| Yürüyen Koru | Orman | 12 | 15 → 18 → **15** | **100%** | (18'de 100%) | 45–65 | kolay; onaylı CR 15'e dönüldü (2026-12-05) |
 | Lanetli Zindancı | Çöl | 13 | 16 → 19 | 100% | **100%** | 45–65 | kolay |
 | Gonca-i Bükrek | Çöl | 20 | 27 (onaylı sabit) | 16% | — | 35–50 | zor; ayarlanmadı |
 

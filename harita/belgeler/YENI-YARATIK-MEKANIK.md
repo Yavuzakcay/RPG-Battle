@@ -119,13 +119,13 @@ Oyunun tahmincisi (`src/rules/crEstimate.ts` `estimateCr`, Game Master'ın özel
 | efsunbaga | 14 | 11 (10 / 12) | 19 | 200 | +12 | 65 | 19 | **-3** |
 | horned-huntsman | 14 | 12 (10 / 14) | 19 | 200 | +12 | 75 | 19 | **-2** |
 | cursed-judge | 15 | 12 (11 / 13) | 19 | 210 | +12 | 74 | 19 | **-3** |
-| maelstrom-maw | 18 | 15 (14 / 16) | 19 | 278 | +14 | 84 | 21 | **-3** |
-| walking-grove | 18 | 14 (14 / 15) | 19 | 278 | +14 | 80 | 21 | **-4** |
+| maelstrom-maw | 15 | 12 (11 / 14) | 19 | 210 | +12 | 77 | 19 | **-3** |
+| walking-grove | 15 | 12 (11 / 13) | 19 | 210 | +12 | 71 | 19 | **-3** |
 | cursed-jailer | 19 | 16 (17 / 15) | 20 | 307 | +14 | 80 | 21 | **-3** |
 | koro-yi-nisyan | 17 | 13 (13 / 14) | 19 | 250 | +14 | 72 | 21 | **-4** |
 | gonca-i-bukrek | 27 | 26 (30 / 23) | 24 | 610 | +18 | 122 | 25 | -1 |
 
-"Hedef CR" ayar turundan sonraki kayıt CR'si: altı ölçülen boss +3 (§7); onların ayar öncesi sapması da −1…−3 idi.
+"Hedef CR" kayıt CR'si: dört ölçülen boss ayar turundan +3 (§7); Girdap Ağzı ve Yürüyen Koru onaylı CR 15'te (ayar geri alındı, §9). Ayar öncesi sapma da −1…−3 idi.
 
 Sapması 2 ve üstü olanlar:
 
@@ -147,8 +147,8 @@ Ayar turu (tek): düğme CR (`data/boss-cr-ayar.json` `kaydir`, DENGE-DEVAM 4 ku
 | Kemik Bekçisi | Orman — Kemik Açıklığı | 8 | 10 → 13 | 98% | **95%** | 6.0 | 45–65 | kolay; **parti verisi eksik, güvenilmez** (8. seviye yaması yok) |
 | Zincirli Heykel | Çöl | 8 | 10 → 13 | 94% | **87%** | 5.1 | 45–65 | kolay; **parti verisi eksik, güvenilmez** |
 | Lanetli Kral | Çöl | 10 | 12 → 15 | 100% | **98%** | 4.5 | 45–65 | kolay |
-| Girdap Ağzı | Gemi Enkazı | 12 | 15 → 18 | 100% | **100%** | 3.9 | 45–65 | kolay |
-| Yürüyen Koru | Orman | 12 | 15 → 18 | 100% | **100%** | 3.5 | 45–65 | kolay |
+| Girdap Ağzı | Gemi Enkazı | 12 | 15 → 18 → **15** | 100% | (18'de 100%) | 3.9 | 45–65 | kolay; onaylı CR 15'e dönüldü (§9), geçerli ölçüm 'Önce' sütunu |
+| Yürüyen Koru | Orman | 12 | 15 → 18 → **15** | 100% | (18'de 100%) | 3.5 | 45–65 | kolay; onaylı CR 15'e dönüldü (§9), geçerli ölçüm 'Önce' sütunu |
 | Lanetli Zindancı | Çöl | 13 | 16 → 19 | 100% | **100%** | 3.5 | 45–65 | kolay |
 | Gonca-i Bükrek | Çöl | 20 | 27 (sabit) | **16%** | — | 8.6 | 35–50 | zor; onaylı sabit sayılar, ayarlanmadı |
 
@@ -158,9 +158,25 @@ sayıları kullanıcı onaylı (AC 24, can 610, +18, DC 25, tur ≈120); 20. sev
 
 ## 8. Kullanıcı kararları
 
-1. **Sekiz yeni yaratığın imzaları (Claude önerisi, onay bekliyor):** Göl Atı (toynak + ısırık, yapışkan deri: vurduğunu Grappled, Cold direnç çalışır; kılık D15, dokunanı yakalama, suya sürükleme D9 ve binek tuzağı D13 planlı), Batak Yayını (Lightning bağışık, ısırık + yutma, Çarpma 20 ft CON + tepki yok çalışır; Gizlen avantajı planlı), Sülük Anası (yapışan ısırık, tur başı Kan Emme 4d6 Necrotic çalışır; iyileşme yarısı KANCA-122 `canCal` planlı; Yavruları Sal `swarm-of-insects` ×2), Boğulmuş Tayfa (pala + kanca, kanca erişim 15 ft + 10 ft çekme çalışır; bölük D8 planlı), Gemi Kurdu (Siege Monster, AC +2 / can ×0,9, Kiriş Savurma çalışır; güverte pusu D14 planlı), Girdap Ağzı (Girdap aurası STR çekme, yutan ısırık, dokunaç yakalama, Çapa Savurma, efsanevi çekme + dokunaç: tam çalışır), Yürüyen Koru (bağlı alan zorlu arazi, dal darbesi, kök sarması, kaya, Kuşları Sal: tam çalışır), Boynuzlu Avcı (yay Multiattack 3, Av İşareti, Av Borusu, efsanevi ok + yer değiştirme çalışır; "yalnız ormanlık zeminde Gizlen" planlı: her zeminde bonus eylemle Gizlen).
+1. **Sekiz yeni yaratığın imzaları (Claude önerisi; ONAYLANDI 2026-12-05, §9):** Göl Atı (toynak + ısırık, yapışkan deri: vurduğunu Grappled, Cold direnç çalışır; kılık D15, dokunanı yakalama, suya sürükleme D9 ve binek tuzağı D13 planlı), Batak Yayını (Lightning bağışık, ısırık + yutma, Çarpma 20 ft CON + tepki yok çalışır; Gizlen avantajı planlı), Sülük Anası (yapışan ısırık, tur başı Kan Emme 4d6 Necrotic çalışır; iyileşme yarısı KANCA-122 `canCal` planlı; Yavruları Sal `swarm-of-insects` ×2), Boğulmuş Tayfa (pala + kanca, kanca erişim 15 ft + 10 ft çekme çalışır; bölük D8 planlı), Gemi Kurdu (Siege Monster, AC +2 / can ×0,9, Kiriş Savurma çalışır; güverte pusu D14 planlı), Girdap Ağzı (Girdap aurası STR çekme, yutan ısırık, dokunaç yakalama, Çapa Savurma, efsanevi çekme + dokunaç: tam çalışır), Yürüyen Koru (bağlı alan zorlu arazi, dal darbesi, kök sarması, kaya, Kuşları Sal: tam çalışır), Boynuzlu Avcı (yay Multiattack 3, Av İşareti, Av Borusu, efsanevi ok + yer değiştirme çalışır; "yalnız ormanlık zeminde Gizlen" planlı: her zeminde bonus eylemle Gizlen).
 2. **D sırası:** önerilen sıra (§3) onaylansın mı; D12 (füzyonları biçim havuzuna "Füzyon" etiketiyle almak) ilk iş olabilir.
 3. **D14 pusu yaratığı:** Gemi Enkazı'na Gemi Kurdu (CR 12) pusu olarak yazılırsa haritanın düşük seviyeli senaryoları bozulur; seviyeye göre yaratık seçimi (küçük kod) mı, yalnız yüksek seviyeli Serüven düğümünde mi?
 4. **Ölçüm dışı kalanlar:** planlı kuralı olan bosslar (D1, D4, D5, D6, D7, Koro'nun üç KANCA-122 kuralı) kuralları gelince ölçülecek.
 5. **Boss ölçümü aralık dışı:** altı boss +3 CR'den sonra da %87–100 (kolay); Gonca-i Bükrek %16 (hedef 35–50, zor). Ayar düğmesi daha ileri itilsin mi (≈+8), yoksa bossa eşlik (muhafız) mı eklensin; Gonca'nın onaylı sayıları düşürülsün mü?
 6. **8. seviye sim verisi:** hiçbir sim partisinde `levels.8` yok; CR 10 bossları için `boss-hedef` partisine 8. seviye yaması eklensin mi?
+
+## 9. Onay notu (kullanıcı, 2026-12-05)
+
+- **Sekiz yeni yaratık imzaları ve CR'leri onaylandı:** Göl Atı 4, Batak Yayını 10, Sülük Anası 13, Boğulmuş Tayfa 9, Gemi Kurdu 12,
+  Girdap Ağzı 15, Yürüyen Koru 15, Boynuzlu Avcı 14. İmzalar §8.1'deki gibi kaldı (`scripts/lib/yeni-imza.mjs` yorumu "onaylı").
+  Girdap Ağzı ve Yürüyen Koru'nun ANLATI-VE-MEKANIK 7 ayar turundaki +3'ü (`data/boss-cr-ayar.json`) kaldırıldı: kayıt CR 15, değerler
+  CR 15 eğrisinden (AC 19, can 210, +12, DC 19; Girdap Ağzı tur 77, Yürüyen Koru 71). İkisi CR 15'te 12. seviye partiye karşı %100 ölçülmüştü
+  (§7 "Önce"); aralığın üstünde kalmaları bilinen durum (§8.5). Diğer altısı zaten onaylı değerde.
+- **Füzyon 21–26 ad ve CR önerileri onaylandı** (Fener Yunusu 1/4, Kivi Deve 1/8, Ayı Köpek 1, Hortumlu Penguen 2, Gergedan Maymun 5,
+  Yarasa Panter 1/4; tablo `YENI-CANAVARLAR-TASARIM.md` §5). Veri değişmedi.
+- **Lanetli Cellat'ın başı tek:** AC 15, can 40, bulma DC 15. Değerler planlı "Hidden Head" satırına yazıldı (Dungeondex'te görünür);
+  mekanik D7 (gizli baş nesnesi, 0 HP'de kalkma) hâlâ planlı, haritada nesne yok.
+- **"Yöre türü" atlandı.** Uygulanmadı.
+- **Kaşgarlı Mamut** stat'sız NPC kalır (görselleri bağlanmamış); bu görevde kayıt eklenmedi.
+- **Lanetli Gladyatör** yalnız düşman: sahne, diyalog ve Serüven düğümü yok (verisi zaten öyle; değişmedi).
+- Kural sürümü (122) ve kayıt sürümü (31) değişmedi.
