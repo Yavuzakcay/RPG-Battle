@@ -147,7 +147,7 @@ describe('Dragonborn eski sınıf-genel jetonu kaldırıldı', () => {
     expect(ddEsleme).not.toMatch(OLD);
     // Kalan her Dragonborn jetonunun pul maskesi ve küçük kopyası var.
     const db = [...BIG].filter((f) => f.startsWith('dragonborn-'));
-    expect(db.length).toBe(266);
+    expect(db.length).toBe(268); // JETON-3-ALT-SINIF A (e30b267d): + Dalgıç (ranger-ID10) erkek/kadın
     for (const f of db) { expect(PUL.has(f.replace('.webp', '.png')), f).toBe(true); expect(SMALL.has(f), f).toBe(true); }
   });
 });
