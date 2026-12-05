@@ -234,10 +234,6 @@
         {
           "type": "heatHaze",
           "intensity": 0.6
-        },
-        {
-          "type": "dust",
-          "intensity": 0.3
         }
       ]
     },
@@ -314,12 +310,7 @@
           "note": "Çürük güverte: işaretli tahtalar ağırlıkla çöker (DEX DC 12; başarısızsa 1d6 + Prone, yürüyüş biter); ortadaki tahtanın altında gizli bölme."
         }
       ],
-      "effects": [
-        {
-          "type": "motes",
-          "intensity": 0.8
-        }
-      ]
+      "effects": []
     }
   ],
   "notes": {

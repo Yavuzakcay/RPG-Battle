@@ -341,10 +341,6 @@
    ],
    "effects": [
     {
-     "type": "dust",
-     "intensity": 0.4
-    },
-    {
      "type": "drip",
      "intensity": 0.4
     }

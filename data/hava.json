@@ -1,10 +1,32 @@
 {
-  "_aciklama": "HAVA-H1 (sürümsüz, yalnız görsel): Game Master'ın seçtiği hava katmanı. `opaklik` başlangıç opaklığı (tek sabit), `azamiPx` doku en büyük kenarı, `karoPx` ekranda bir karonun boyu (ekran pikseli; en çok `azamiPx`). Her hava: `dosya` public/hava/<dosya>.webp (H2'de yerelden eklenecek; `hazir: false` iken yer tutucu doku çizilir), `karisim` screen | normal, `katmanlar` (ölçek: karo çarpanı, sureSn: bir karo kayma süresi, yon: karo adımı [x, y]; kesintisiz döngü için tam sayı), `yerTutucu` (çalışma anında tuvalde üretilen kesintisiz doku: tur nokta | cizgi | bulut | yaprak, renkler, sayi, boy). `firtina.simsek`: düzensiz aralıklı görsel parlama (kayda girmez).",
+  "_aciklama": "HAVA-H1 (sürümsüz, yalnız görsel): Game Master'ın seçtiği hava katmanı. `opaklik` başlangıç opaklığı (tek sabit), `azamiPx` doku en büyük kenarı, `karoPx` ekranda bir karonun boyu (ekran pikseli; en çok `azamiPx`). Her hava: `dosya` public/hava/<dosya>.webp (H2'de yerelden eklenecek; `hazir: false` iken yer tutucu doku çizilir), `karisim` screen | normal, `katmanlar` (ölçek: karo çarpanı, sureSn: bir karo kayma süresi, yon: karo adımı [x, y]; kesintisiz döngü için tam sayı), `yerTutucu` (çalışma anında tuvalde üretilen kesintisiz doku: tur nokta | cizgi | bulut | yaprak, renkler, sayi, boy). `firtina.simsek`: şimşek parlaması (HAVA-H3: motorun şimşek olaylarından; zamanlayıcı yok).",
   "opaklik": 0.25,
   "azamiPx": 1024,
   "karoPx": 512,
   "yerTutucuPx": 256,
   "hazir": false,
+  "eski": {
+    "_aciklama": "HAVA-H3: haritadan data/hava-eski.json'a taşınan hava tanımları (scripts/hava-eski.mjs). `kurallar`: hava kuralı kimlikleri; `ruzgarBagli`: bu kurallardan biri olan varyantta `wind` de hava sayılır (kum/kar fırtınasının yönü; Ork Kampı'nın çadır yangını rüzgârı kalır); `efektler`: hava amaçlı tuval efekt türleri (yerel efektler kalır: lavGlow, flicker, waveGlint, bubbles, iceGlint, lightShafts, heatHaze, drip, crystalFlicker, birdShadow).",
+    "kurallar": ["fog", "snowfall", "sandstorm", "storm"],
+    "ruzgarBagli": ["sandstorm", "storm"],
+    "efektler": ["rain", "lightning", "fog", "groundFog", "snow", "sandstorm", "dust", "sparks", "motes", "fireflies", "fallingLeaves", "leaves"]
+  },
+  "mekanik": {
+    "_aciklama": "HAVA-H3 (kural sürümü 125): havanın mekaniği. Her hava bir Game Master anahtarına (`anahtar`, data/kural-kontrol.json, global, sürüm 125) bağlı; kapalıyken hava yalnız görsel. `kurallar`: hava seçilince savaşa eklenen harita kuralları (mevcut fog/snowfall/sandstorm/wind kodu; varyantta aynı kimlikli kural varsa varyantınki kalır, `wind` için şiddet yüksek olan). Yağmur ve Fırtına: pasif Algı −5 (hafif örtü gibi; başka hafif örtüyle birikmez), tur başında alev yüzeyleri (fire, burningWeb; çadır yangını hariç) söner: yağmurda altıgenlerin yarısı (yukarı yuvarlanır), fırtınada hepsi. Fırtına ayrıca stormRules davranışı (menzilli saldırı dezavantajı, uçuş ×2) ve tur başı şimşek (d6 ≥ `simsek.esik`: herkese WIS save, başarısızsa 1 tur Frightened). Zehir: tur başı herkese `hasar` poison, CON save'de yarı. Spor: tur başı CON save, başarısızsa 1 tur Poisoned. Bağışıklık mevcut veriden (zehir hasarı, Poisoned/Frightened durum bağışıklığı).",
+    "havalar": {
+      "sis": { "anahtar": "havaSis", "kurallar": [{ "id": "fog", "severity": 2 }] },
+      "kar": { "anahtar": "havaKar", "kurallar": [{ "id": "snowfall", "severity": 2 }] },
+      "tipi": { "anahtar": "havaKar", "kurallar": [{ "id": "snowfall", "severity": 3 }, { "id": "wind", "dir": "S", "strength": 2 }] },
+      "kum": { "anahtar": "havaKum", "kurallar": [{ "id": "sandstorm", "kind": "kum", "visibilityHexes": 8, "rangedDisadvantageBeyondHexes": 4, "downwindRangeHexes": 2, "hideCheckAdvantage": true }, { "id": "wind", "dir": "SE", "strength": 1 }] },
+      "yagmur": { "anahtar": "havaYagmur", "yagmur": true, "sonme": "yari" },
+      "firtina": { "anahtar": "havaFirtina", "yagmur": true, "sonme": "hepsi", "firtina": true, "simsek": true },
+      "zehir": { "anahtar": "havaZehir", "zehir": true },
+      "spor": { "anahtar": "havaSpor", "spor": true }
+    },
+    "zehir": { "dc": 12, "hasar": "1d4", "tur": "poison" },
+    "spor": { "dc": 12, "durum": "Poisoned" },
+    "simsek": { "zar": "1d6", "esik": 6, "dc": 12, "durum": "Frightened" }
+  },
   "sira": ["yok", "sis", "zehir", "kar", "tipi", "yagmur", "firtina", "spor", "kum", "kul", "toz", "yaprak"],
   "havalar": {
     "sis": {
@@ -56,7 +78,7 @@
         { "olcek": 0.7, "sureSn": 1.1, "yon": [-1, 4] }
       ],
       "yerTutucu": { "tur": "cizgi", "renkler": ["#bcd2ff"], "sayi": 220, "boy": [10, 24], "aci": 78 },
-      "simsek": { "dosya": "hava-simsek", "aralikSn": [5, 14], "opaklik": 0.55, "sureMs": 450 }
+      "simsek": { "dosya": "hava-simsek", "opaklik": 0.55, "sureMs": 450 }
     },
     "spor": {
       "dosya": "hava-spor", "karisim": "screen",

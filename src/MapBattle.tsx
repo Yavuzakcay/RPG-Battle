@@ -240,6 +240,9 @@ import { DamageChip, GlyphBadges, GlyphText } from './ui/glyph/Glyph';
 import { glyphLabel } from './ui/glyph/glyphs';
 import { ResourceChip, iconed, plain, sharedIcons } from './ui/ResourceChip';
 import { te99On } from './battle/te99Surum';
+import { havaOn } from './battle/havaSurum';
+import { SIMSEK_NOTU } from './battle/havaTur';
+import { withOldWeatherEffects } from './map/havaEski';
 
 /** Görev OD1B: düşman HP görünürlüğü tek çözücüden (`ui/hpVisibility`). */
 const enemyHpFraction = hpFraction;
@@ -960,8 +963,13 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   // Kuyruk K58 G3: açılabilir satırlar, tür renkleri, isteğe bağlı tur özeti (ayar yerelde).
   const [logSummary, setLogSummary] = useState(() => { try { return localStorage.getItem('rpg-battle-tur-ozeti') === '1'; } catch { return false; } });
   const [logOpenRows, setLogOpenRows] = useState<Set<string>>(() => new Set());
+  // Görev HAVA-H3: şimşek parlaması motorun şimşek olaylarından (sayaç; görsel zamanlayıcı yok).
+  const strikes = useMemo(() => session.events.reduce((n, e) => n + (e.type === 'map_note' && e.text === SIMSEK_NOTU ? 1 : 0), 0), [session.events]);
   const logLines = useMemo(() => (logOpen ? logEntries(session.events, state, { summary: logSummary }) : []), [logOpen, session.events, state, lang, logSummary]);
   const variant = maps.find((m) => m.id === state.map?.id)?.variants.find((v) => v.id === state.map?.variantId);
+  // Görev HAVA-H3: 125+ savaşta haritanın hava efektleri çizilmez (hava Game Master'ın seçimi); 124 ve altında eski yerlerinde.
+  const mapEffects = useMemo(() => (!variant || !state.map ? [] : havaOn(state) ? variant.effects ?? [] : withOldWeatherEffects(state.map.id, variant.id, variant.effects ?? [])),
+    [variant, state.map?.id, state.kuralSurumu]);
   const [fxOn, setFxOn] = useEffectsSetting();
   // Kuyruk 15 K15C: yüzey sprite animasyonu (ayar + hareketi azalt; sekme gizliyken durur) ve tek seferlik patlamalar.
   const [spriteAnim, setSpriteAnim] = useSpriteAnimSetting();
@@ -2216,12 +2224,12 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
         )}
         {state.map && variant && (
           <Suspense fallback={null}>
-            <EffectsLayer effects={variant.effects ?? []} tiles={state.map.tiles} mirrored={state.map.mirrored} enabled={fxOn} density={fxDensity} />
+            <EffectsLayer effects={mapEffects} tiles={state.map.tiles} mirrored={state.map.mirrored} enabled={fxOn} density={fxDensity} />
           </Suspense>
         )}
         {state.map?.weather && (
           <Suspense fallback={null}>
-            <WeatherLayer weather={state.map.weather} base={BASE} animate={fxOn && spriteAnim && !reduceMotion && !tabHidden}
+            <WeatherLayer weather={state.map.weather} base={BASE} animate={fxOn && spriteAnim && !reduceMotion && !tabHidden} strikes={strikes}
               win={cam.big ? { x: cam.cam.x * cam.k, y: cam.cam.y * cam.k, w: cam.screen.w, h: cam.screen.h } : null} />
           </Suspense>
         )}

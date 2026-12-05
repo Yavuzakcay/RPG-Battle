@@ -18,9 +18,9 @@ function board(fill: string, patch: Array<[Offset, string]> = []): string[] {
 
 /** Haritalı savaş: verilen harita/varyant ve altıgenler; sıra listedeki ilk savaşçıda. */
 function field(
-  map: { id: string; variantId?: string; options?: string[] }, parts: Combatant[], positions: Record<string, Offset>, tiles: string[],
+  map: { id: string; variantId?: string; options?: string[] }, parts: Combatant[], positions: Record<string, Offset>, tiles: string[], kuralSurumu?: number,
 ): BattleState {
-  const { state } = startBattle('m', 'd-z-zemin', parts, scripted(...parts.map((_, i) => [20, 20 - i] as [number, number])), { map });
+  const { state } = startBattle('m', 'd-z-zemin', parts, scripted(...parts.map((_, i) => [20, 20 - i] as [number, number])), { map, ...(kuralSurumu ? { kuralSurumu } : {}) });
   const combatants = { ...state.combatants };
   for (const [id, pos] of Object.entries(positions)) combatants[id] = { ...(combatants[id] as Combatant), pos };
   return { ...state, status: 'active', combatants, map: { ...(state.map as NonNullable<BattleState['map']>), tiles } };
@@ -67,7 +67,8 @@ describe('Çöl', () => {
     expect(effects(endTurn(light, 'A').events)).toEqual([]);
   });
   it('akşam fırtınası: 8 altıgenden uzağı görülmez, 4 altıgenden uzağa menzilli dezavantaj, gizlenmede avantaj', () => {
-    const s = (bPos: Offset) => field({ id: 'col', variantId: 'aksam' }, [A(), B()], { A: o(1, 3), B: bPos }, board('.'));
+    // Görev HAVA-H3: haritanın kendi kum fırtınası yalnız 124 ve altında (125'te Game Master'ın Kum havası).
+    const s = (bPos: Offset) => field({ id: 'col', variantId: 'aksam' }, [A(), B()], { A: o(1, 3), B: bPos }, board('.'), 124);
     expect(errorOf(execute(s(o(10, 3)), { type: 'attack', actorId: 'A', targetId: 'B', option: bow }, P1, scripted()))).toContain('Kum fırtınası');
     const far = ok(execute(s(o(7, 3)), { type: 'attack', actorId: 'A', targetId: 'B', option: bow }, P1, scripted([20, 15], [20, 3], [8, 1])));
     expect(far.events[0]).toMatchObject({ mode: 'disadvantage' });
@@ -145,7 +146,8 @@ describe('tırmanma ve dalga', () => {
     expect(errorOf(execute(field({ id: 'gemi' }, [A(), B()], {}, board('p')), { type: 'map_trigger', rule: 'swell' }, GM, scripted()))).toContain('olayı yok');
   });
   it('fırtına: 4 altıgenden uzağa menzilli saldırı dezavantajlı', () => {
-    const s = field({ id: 'ada', variantId: 'firtina' }, [A(), B()], { A: o(1, 3), B: o(7, 3) }, board('.'));
+    // Görev HAVA-H3: haritanın kendi fırtına kuralı yalnız 124 ve altında.
+    const s = field({ id: 'ada', variantId: 'firtina' }, [A(), B()], { A: o(1, 3), B: o(7, 3) }, board('.'), 124);
     const r = ok(execute(s, { type: 'attack', actorId: 'A', targetId: 'B', option: bow }, P1, scripted([20, 15], [20, 3], [8, 1])));
     expect(r.events[0]).toMatchObject({ mode: 'disadvantage' });
     expect((r.events[0] as { reasons: string[] }).reasons).toContain('Fırtına');

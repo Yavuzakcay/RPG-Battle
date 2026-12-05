@@ -233,10 +233,6 @@
     {
      "type": "lavaGlow",
      "intensity": 0.6
-    },
-    {
-     "type": "sparks",
-     "intensity": 0.5
     }
    ]
   }

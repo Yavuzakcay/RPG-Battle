@@ -336,16 +336,7 @@
      "note": "Kuyruk 18 H4: batı girişindeki merdiven Maden Ocağı'na çıkar."
     }
    ],
-   "effects": [
-    {
-     "type": "groundFog",
-     "intensity": 0.5
-    },
-    {
-     "type": "dust",
-     "intensity": 0.3
-    }
-   ]
+   "effects": []
   }
  ],
  "notes": {

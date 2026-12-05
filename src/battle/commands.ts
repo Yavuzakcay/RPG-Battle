@@ -40,6 +40,7 @@ import { dropProneEvents, grappleHands, releaseGrappleEvents, shieldToggleProble
 import { anyTurnEndEvents, reactionTurnEndEvents, executeMonsterAbility, monsterAfterEvents, monsterTurnEvents, abilitiesOf } from './monsterAbilities';
 import { concealed } from './hiddenObjects';
 import { waterDecayEvents } from './waterDecay';
+import { weatherRoundEvents } from './havaTur';
 import { collapseFallEvents, executeClimb } from './climb';
 import { executeFissureClimb, executeFissurePlace, fissureClimbApplies, fissureOpenEvents } from './fissure';
 import { quakeTurnEndEvents } from './quake';
@@ -733,6 +734,10 @@ function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, r
         const wet = waterDecayEvents(current);
         events.push(...wet);
         current = applyEvents(current, wet);
+        // Görev HAVA-H3 (sürüm 125): Game Master'ın havası (yağmurda alev söner, şimşek, zehir, spor).
+        const sky = weatherRoundEvents(current, rng);
+        events.push(...sky);
+        current = applyEvents(current, sky);
         // Görev ALEV-YAYILMA (sürüm 115): geçen tur yayılmayla tutuşan alev bir halka yayılır (yağ, gres, ağ).
         const spread = fireSpreadRoundEvents(current, beforeTurn, rng);
         events.push(...spread);

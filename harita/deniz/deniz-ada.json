@@ -160,23 +160,9 @@
             "drownAfterRounds": 3
           },
           "note": "Sığ su n: zorlu zemin. Derin su w: yüzme, zorlu zemin."
-        },
-        {
-          "id": "storm",
-          "rangedDisadvantageBeyondHexes": 4,
-          "fireSpellsDisadvantage": true
         }
       ],
-      "effects": [
-        {
-          "type": "rain",
-          "intensity": 0.8
-        },
-        {
-          "type": "lightning",
-          "intensity": 0.5
-        }
-      ]
+      "effects": []
     }
   ],
   "notes": "Oyuncular soldaki kayalıkta (cols 2-6), düşmanlar sağdaki kayalıkta (cols 10-14). Kıyı sığ su n, uzağı derin su w."

@@ -187,10 +187,6 @@
         {
           "type": "heatHaze",
           "intensity": 0.6
-        },
-        {
-          "type": "dust",
-          "intensity": 0.3
         }
       ]
     },
@@ -220,12 +216,7 @@
           "note": "Ani sel: Game Master tetikler (autoRound > 0 ise o turda kendiliğinden); 1 tur uyarı, nehir 2 altıgen taşar; sudakiler STR DC 12, başarısızsa 1d6 + akışla itilir."
         }
       ],
-      "effects": [
-        {
-          "type": "motes",
-          "intensity": 0.8
-        }
-      ]
+      "effects": []
     }
   ],
   "notes": {

@@ -153,12 +153,7 @@
           "note": "GM sivilleri savaş başında yerleştirir ve kontrol eder."
         }
       ],
-      "effects": [
-        {
-          "type": "dust",
-          "intensity": 0.2
-        }
-      ]
+      "effects": []
     },
     {
       "id": "gece",

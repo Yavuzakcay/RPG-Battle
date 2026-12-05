@@ -27,6 +27,7 @@ import { genel96On } from './genel96Surum';
 import { fail, type CommandResult } from './common';
 import { lineOfFire } from './cover';
 import { globalRule } from './ruleControl';
+import { havaYagmur } from './hava';
 import { canSee, darkvisionOf, dimLightOn, isUnlit, litHexes, mapHideSources, nightStealth, perceivedLevel, ruleNumber, ruleOf, trapHexes } from './maprules';
 import { distance, neighbors } from '../rules/hex';
 import { combineModes } from '../rules/modes';
@@ -88,7 +89,9 @@ export function passivePerception(state: BattleState, watcher: Combatant, at: Of
   // Kuyruk K67a (sürüm 51): gözcünün gördüğü loş ışık (karanlık görüşle karanlık da loş) hafif örtü: görmeye dayalı Algı
   // dezavantajı (pasif −5); Web gibi öteki hafif örtüyle birikmez.
   const dim = dimLightOn(state) && perceivedLevel(state, watcher, at) === 'dim' ? s2rules.hafifOrtu.passivePenalty : 0;
-  const light = Math.max(web, dim);
+  // Görev HAVA-H3 (125+): yağmur havası (Yağmur, Fırtına) görmeye dayalı Algı dezavantajı (pasif −5); hafif örtü gibi, birikmez.
+  const rain = havaYagmur(state) ? s2rules.hafifOrtu.passivePenalty : 0;
+  const light = Math.max(web, dim, rain);
   // Kuyruk AS1b (sürüm 71+ alt soy etkisi): Algı kontrolü dezavantajı pasif Algıyı 5 düşürür (SRD).
   const soyDis = soyCheckDis(state, watcher, 'perception') ? s2rules.hafifOrtu.passivePenalty : 0;
   // GENEL96 F11 (sürüm 96+; SRD 5.2.1 s. 186 Passive Perception): Algı kontrolündeki avantaj +5, dezavantaj −5; kaynaklar tek
