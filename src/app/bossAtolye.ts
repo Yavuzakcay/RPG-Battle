@@ -5,7 +5,7 @@
  * çakışan kimliğe yeni kimlik, hatalı kayıt atlanır). Görseller kayıtta data URL (depolama katmanı `bossAtolyeStore.ts` ayırır).
  *
  * Şablonun özel yetenekleri (canavar özelliği, yetenek, efsanevi eylem, tepki, büyü, pasif) aynen gelir; kapatılanlar `kapali`
- * listesinde. Motor şablonun verisini `Monster.sablon` kimliğiyle arar (kural sürümü 123+, `create.ts` `combatantFromMonster`).
+ * listesinde. Motor şablonun verisini `Monster.sablon` kimliğiyle arar (kural sürümü 124+, `create.ts` `combatantFromMonster`).
  */
 import { estimateCr, averageDamage, CR_STEPS, type CrEstimate } from '../rules/crEstimate';
 import { parseDice } from '../rules/dice';
@@ -49,7 +49,7 @@ export interface AtolyeSaldiri {
   erimFt: number;
   /** Multiattack'ta kaç kez (0 = Multiattack'a girmez). */
   tekrar: number;
-  /** Büyülü saldırı (büyüsüz silah savunmasını aşar; 123+). */
+  /** Büyülü saldırı (büyüsüz silah savunmasını aşar; 124+). */
   buyulu?: boolean;
   /** Şablondaki asıl saldırı (save, alan, Recharge, ek etki korunur). */
   kaynak?: MonsterAttack;

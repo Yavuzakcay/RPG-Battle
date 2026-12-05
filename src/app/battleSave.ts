@@ -41,10 +41,10 @@ export { SAVE_KEY, hasSavedBattle };
  * 31: Görev ZIHIN-ATLAMA-1 (kural sürümü 116): `mind_jump`, `mind_window`, `mind_returned` olayları (zincirli zihin atlama), savaşçıda `zihin`.
  * 32: Görev MORA-CUBBE-VE-DENGE (kural sürümü 117): `mind_jump.acilis` (savaş başındaki açılış hamlesi: zincire girmez, pencere açmaz),
  * savaşçıda `zihin.acilisBonus` (1. turdaki bonus eylem harcandı).
- * 33: Görev BOSS-ATOLYESI (kural sürümü 122; ATOLYE-BIRLESTIR ile 123): `spell_immune` olayı (büyü seviyesi bağışıklığı), `phase_changed.phase` 2–4,
+ * 33: Görev BOSS-ATOLYESI (kural sürümü 122; ATOLYE-BIRLESTIR ile 123, BOSS-ATOLYESI-124 ile 124): `spell_immune` olayı (büyü seviyesi bağışıklığı), `phase_changed.phase` 2–4,
  * `image`, `speedDelta`, `guard`; `attack_resolved.guard` (büyüsüz silaha bağışıklık/direnç); savaşçıda `fazlar`, `buyusuzSilah`,
  * `buyuSeviyeBagisik`, `buyuluSilahlar`.
- * 34: Görev ATOLYE-BIRLESTIR: BOSS-ATOLYESI kendi kural sürümüne (123) ayrıldı; olay biçimi 33 ile aynı (33 kayıtları
+ * 34: Görev ATOLYE-BIRLESTIR: BOSS-ATOLYESI kendi kural sürümüne ayrıldı (BOSS-ATOLYESI-124'ten beri 124); olay biçimi 33 ile aynı (33 kayıtları
  * BIRLESTIR-122'nin ortak 122 sürümüyle yüklenir ve oynar).
  * Eski sürümler oynatılmaz: "yüklenemedi".
  */

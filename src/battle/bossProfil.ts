@@ -61,11 +61,11 @@ export interface BossProfil {
    * kâğıdın türetilmiş canının üstüne, denge kolu). 1–500.
    */
   canEk?: number;
-  /** Görev BOSS-ATOLYESI (A3, kural sürümü 123+): sıralı faz geçişleri (en çok 3; varsa `faz2` yerine). */
+  /** Görev BOSS-ATOLYESI (A3, kural sürümü 124+): sıralı faz geçişleri (en çok 3; varsa `faz2` yerine). */
   fazlar?: FazBlock[];
-  /** Görev BOSS-ATOLYESI (A1, 123+): büyüsüz silah saldırısının B/P/S hasarına bağışıklık ya da direnç. */
+  /** Görev BOSS-ATOLYESI (A1, 124+): büyüsüz silah saldırısının B/P/S hasarına bağışıklık ya da direnç. */
   buyusuzSilah?: BuyusuzSilah;
-  /** Görev BOSS-ATOLYESI (A2, 123+): bu seviye ve altında yapılan, karşı taraftan gelen büyülere bağışık. */
+  /** Görev BOSS-ATOLYESI (A2, 124+): bu seviye ve altında yapılan, karşı taraftan gelen büyülere bağışık. */
   buyuSeviyeBagisik?: number;
 }
 
@@ -192,7 +192,7 @@ export function bossProfilHatalari(p: unknown, where = 'bossProfili'): string[] 
   }
   if (b.lr !== undefined && !(Number.isInteger(b.lr) && (b.lr as number) >= 0 && (b.lr as number) <= 10)) out.push(`${where}.lr: 0–10 tam sayı olmalı`);
   if (b.faz2 !== undefined) out.push(...faz2Errors(b.faz2, `${where}.faz2`));
-  // Görev BOSS-ATOLYESI (123+): fazlar ve iki savunma.
+  // Görev BOSS-ATOLYESI (124+): fazlar ve iki savunma.
   if (b.fazlar !== undefined) out.push(...fazlarErrors(b.fazlar, `${where}.fazlar`, fazGorselOk));
   if (b.buyusuzSilah !== undefined) out.push(...buyusuzSilahErrors(b.buyusuzSilah, `${where}.buyusuzSilah`));
   if (b.buyuSeviyeBagisik !== undefined) out.push(...buyuSeviyeErrors(b.buyuSeviyeBagisik, `${where}.buyuSeviyeBagisik`));
@@ -241,7 +241,7 @@ export function withBossProfil(c: Combatant, p: BossProfil | undefined, rules: n
     // Görev MORA-CUBBE-VE-DENGE 3d (118+): can eki.
     ...(copy.canEk && rules >= MORA_DENGE_VERSION ? { maxHp: c.maxHp + copy.canEk, hp: c.hp + copy.canEk } : {}),
     ...(copy.faz2 && rules >= FAZ2_VERSION ? { faz2: { ...copy.faz2 } } : {}),
-    // Görev BOSS-ATOLYESI (123+): fazlar (görseller çözülür) ve iki savunma; canavardaki gibi.
+    // Görev BOSS-ATOLYESI (124+): fazlar (görseller çözülür) ve iki savunma; canavardaki gibi.
     ...(rules >= BOSS_ATOLYE_VERSION ? bossGuardsOf(copy) : {}),
     // Görev BOSS-ESYA-KANCA (113+): YZ rolü (Game Master'ın sonradan seçtiği rol `set_ai_role` ile ezer).
     ...(copy.yz?.rol && rules >= BOSS_ESYA113_VERSION && !c.aiRole ? { aiRole: copy.yz.rol } : {}),

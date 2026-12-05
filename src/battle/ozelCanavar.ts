@@ -1,5 +1,5 @@
 /**
- * Görev BOSS-ATOLYESI (B, kural sürümü 123+): Game Master'ın kayıtlı canavarı (`src/app/bossAtolye.ts`). Savaşçının `monsterId`'si
+ * Görev BOSS-ATOLYESI (B, kural sürümü 124+): Game Master'ın kayıtlı canavarı (`src/app/bossAtolye.ts`). Savaşçının `monsterId`'si
  * şablonun kimliği; şablonun verisi (yetenekler, pasifler, efsanevi eylemler, tepkiler, büyüler, saldırı ekleri) bu kimlikle
  * bulunur, kapatılanlar burada süzülür. Kaydın kendi notları (hız, durum bağışıklığı, özellikler) şablonunkilerin yerine okunur.
  * Biçim değişince (Wild Shape/Polymorph) biçimin kaydı geçerli, süzgeç yok. Canavar adına özel kod yok.

@@ -235,7 +235,7 @@ function combatantFromSheet0(
   opts: { id: string; ownerId: string; height?: Height; carryRule?: CarryRule },
 ): Combatant {
   const c = combatantFromSheet0Items(sheet, opts);
-  // Görev BOSS-ATOLYESI (A1, 123+): büyülü eşyanın bağlı olduğu silahlar (eşya kancası ya da bonusu olmasa da büyülü; 122 ve
+  // Görev BOSS-ATOLYESI (A1, 124+): büyülü eşyanın bağlı olduğu silahlar (eşya kancası ya da bonusu olmasa da büyülü; 123 ve
   // altı savaşta `startBattle` çıkarır).
   const magicW = [...new Set(activeItemNames(sheet).filter(bindableItem).map((n) => boundWeaponId(sheet, n)).filter((x): x is string => !!x))];
   return magicW.length ? { ...c, buyuluSilahlar: magicW } : c;
@@ -648,8 +648,8 @@ export function combatantFromMonster(
   for (const a of ABILITIES) mods[a as Ability] = abilityModifier(monster.abilities[a]);
   const who = { skills: monster.skills ?? {}, modifiers: mods };
   const relentless = !!monster.ozel?.relentless && v >= KANCA122_VERSION;
-  // Görev BOSS-ATOLYESI (B, 123+): Game Master'ın kayıtlı canavarı şablonun kimliğiyle savaşır (şablonun yetenek/tepki/efsanevi/
-  // büyü/ek verisi); değerler kaydın kendisinden (kopya: savaş kaydı kayıtlı canavardan bağımsız). 122 ve altı: kendi kimliği.
+  // Görev BOSS-ATOLYESI (B, 124+): Game Master'ın kayıtlı canavarı şablonun kimliğiyle savaşır (şablonun yetenek/tepki/efsanevi/
+  // büyü/ek verisi); değerler kaydın kendisinden (kopya: savaş kaydı kayıtlı canavardan bağımsız). 123 ve altı: kendi kimliği.
   const sablon = v >= BOSS_ATOLYE_VERSION && monster.sablon ? monster.sablon : undefined;
   return {
     id: opts.id,
@@ -698,7 +698,7 @@ export function combatantFromMonster(
     packTactics: monster.packTactics ?? false,
     // Görev KATALOG-F0 (107+): yarı can fazı bloğu (kopya; replay veri dosyasından bağımsız).
     ...(monster.faz2 && v >= FAZ2_VERSION ? { faz2: { ...monster.faz2 } } : {}),
-    // Görev BOSS-ATOLYESI (123+): sıralı fazlar (görseller çözülür) ve iki savunma (kopya; replay veri dosyasından bağımsız).
+    // Görev BOSS-ATOLYESI (124+): sıralı fazlar (görseller çözülür) ve iki savunma (kopya; replay veri dosyasından bağımsız).
     ...(v >= BOSS_ATOLYE_VERSION ? bossGuardsOf(monster) : {}),
     ...(monsterPhase(monster.traits) ? { phase: monsterPhase(monster.traits) } : {}),
     // Kuyruk 19: özel duyular (SRD; verideki "Duyu: Blindsight 30 ft…" notundan): görüş kuralları ve yapay zekâ.
@@ -981,7 +981,7 @@ export function startBattle(
   if (rules >= KAPSAM103_VERSION) participants = participants.map((p) => ({ ...p, k103: true }));
   // Görev KATALOG-F0: 106 ve altı savaşta yarı can fazı bloğu taşınmaz (eski kurallar aynen).
   if (rules < FAZ2_VERSION) participants = participants.map((p) => (p.faz2 ? (({ faz2: _f, ...rest }) => rest)(p) : p));
-  // Görev BOSS-ATOLYESI: 122 ve altı savaşta fazlar ve iki savunma taşınmaz (eski kurallar aynen).
+  // Görev BOSS-ATOLYESI: 123 ve altı savaşta fazlar ve iki savunma taşınmaz (eski kurallar aynen).
   if (rules < BOSS_ATOLYE_VERSION) participants = participants.map(stripBossGuards);
   // Görev TE99 (99+, SRD 5.2.1 s. 90 Two-Handed): kalkan takılıyken iki elli silah seçeneği saldırı listesinden çıkar
   // (yapay zekâ, fırsat saldırısı, Hazırla aynı listeden); arayüz nedeniyle gösterir (`shieldBlocked`).

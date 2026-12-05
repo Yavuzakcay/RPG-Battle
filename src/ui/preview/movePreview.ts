@@ -34,7 +34,7 @@ export interface TargetLine {
   reasons: string[];
   /** Hedefe gelen hasar türleri (kuru çalıştırma olaylarının `damageType`'ı; çip, ortak simgeli). */
   dtypes: string[];
-  /** Görev BOSS-ATOLYESI (123+): hasarı/etkiyi sıfırlayan ya da yarıya indiren savunma (büyüsüz silah, büyü seviyesi). */
+  /** Görev BOSS-ATOLYESI (124+): hasarı/etkiyi sıfırlayan ya da yarıya indiren savunma (büyüsüz silah, büyü seviyesi). */
   defense?: Array<{ key: DefenseKey; vars?: Record<string, number> }>;
 }
 

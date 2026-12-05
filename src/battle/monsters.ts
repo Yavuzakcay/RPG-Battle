@@ -225,7 +225,7 @@ export function monsterAttackEvents(
     const zihinPrev = zihinHitBegin(target.id);
     const penalty = hit && raw > 0 ? damagePenalty(actor, raw, true, rng) : null;
     if (penalty) raw = penalty.total;
-    // Görev BOSS-ATOLYESI (A1, 123+): büyüsüz doğal/silah saldırısına savunma (B/P/S; aynı türdeki ekler de).
+    // Görev BOSS-ATOLYESI (A1, 124+): büyüsüz doğal/silah saldırısına savunma (B/P/S; aynı türdeki ekler de).
     const guard = strikeGuard(state, target, magicalMonsterAttack(actor, atk));
     const adj = hit && raw > 0 ? adjustDamage(raw, dmgType, withGuard(nonmagicalProfile(actor, target, dmgType, profileIn(state, target, false, katalog109On(state) ? actor : undefined)), guard)) : { amount: 0, note: null };
     // İsabette ek hasarlar (her zaman olanlar ve koşulu tutanlar); kritikte zarlar ikiye katlanır.
@@ -341,7 +341,7 @@ export interface MultiSpec {
 export function multiSpecOf(state: BattleState, actor: Combatant): MultiSpec | null {
   // Görev WS91: biçimdeyken (Polymorph) biçimin planı.
   const id = formMonsterId(actor);
-  // Görev BOSS-ATOLYESI (B, 123+): kayıtlı canavarın Multiattack'ı saldırıların tekrar sayısıyla (şablonun planı değil).
+  // Görev BOSS-ATOLYESI (B, 124+): kayıtlı canavarın Multiattack'ı saldırıların tekrar sayısıyla (şablonun planı değil).
   if (!id || !globalRule(state, 'srdK19') || ozelOf(actor)) return null;
   // Görev D1: plan savaşın kural sürümünde (85 ve altı: Clay Golem hep 3).
   const rec = (multiData as Record<string, unknown>)[id] as MultiSpec | undefined;

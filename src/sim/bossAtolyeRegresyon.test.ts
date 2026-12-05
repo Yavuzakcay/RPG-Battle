@@ -1,10 +1,11 @@
 /**
- * Görev BOSS-ATOLYESI (kural sürümü 123; ATOLYE-BIRLESTIR'den önce KANCA-122 ile ortak 122) hızlı regresyonu.
+ * Görev BOSS-ATOLYESI (kural sürümü 124; ATOLYE-BIRLESTIR'den önce KANCA-122 ile ortak 122, BOSS-ATOLYESI-124'ten önce 123) hızlı regresyonu.
  * - 121: kâğıt boss kısa savaşı (tohum 7) ve Çöl/Kale/Mağara/Orman (1 tohum) imzaları BOSS-ATOLYESI öncesi ağaçla
  *   (`bossAtolye-altin.json` `bosslar`/`senaryolar`) aynı (BIRLESTIR-122 süzgeci: KANCA-122'nin eşya özelliğine yazdığı bağlı silah,
  *   `paket.ozellikler[].silah`, yalnız ilk olayın savaşçı kopyasında; veri farkı).
- * - 122 (atölyeden önceki sürüm): imzalar birlesik'in ortak 122 ağacındaki 122 imzalarıyla (`surum122`) aynı.
- * - 123 (atölye): var olan veride yeni alan olmadığından imzalar 122 ile aynı (yeni savunmalar ve faz listesi yalnız alanı olan
+ * - 122: imzalar birlesik'in ortak 122 ağacındaki 122 imzalarıyla (`surum122`) aynı.
+ * - 123 (atölyeden önceki sürüm, ANLATI-BIRLESTIR): imzalar birlesik 4c43a13f ağacındaki 123 imzalarıyla (`surum123`) aynı.
+ * - 124 (atölye): var olan veride yeni alan olmadığından imzalar 123 ile aynı (yeni savunmalar ve faz listesi yalnız alanı olan
  *   canavarda çalışır). Kâğıt bossun savaşçı kopyasındaki `buyuluSilahlar` (atölye sürümünde eklenen, bağlı imza eşyasının silahı)
  *   ve savaş durumundaki sürüm sayısı süzülür (veri farkı, davranış farkı değil).
  */
@@ -46,26 +47,29 @@ const K = Object.entries((registry as unknown as { kagitlar: Record<string, { sh
 const GOLD = altin as unknown as {
   bosslar: Record<string, string>; senaryolar: Record<string, string>;
   surum122: { bosslar: Record<string, string>; senaryolar: Record<string, string> };
+  surum123: { bosslar: Record<string, string>; senaryolar: Record<string, string> };
 };
 afterEach(() => setDefaultRuleVersion(CURRENT_RULES));
 
-describe('BOSS-ATOLYESI: 121 öncesiyle, 122 birlesik altınıyla aynı; 123 = 122', () => {
-  it('tek sabit: 123, güncel sürüm', () => {
-    expect(BOSS_ATOLYE_VERSION).toBe(123);
+describe('BOSS-ATOLYESI: 121 öncesiyle, 122/123 birlesik altınıyla aynı; 124 = 123', () => {
+  it('tek sabit: 124, güncel sürüm', () => {
+    expect(BOSS_ATOLYE_VERSION).toBe(124);
     expect(CURRENT_RULES).toBeGreaterThanOrEqual(BOSS_ATOLYE_VERSION);
   });
   for (const [id, k] of K) {
     it(`kâğıt boss ${id} tohum 7`, () => {
       expect(bossSignature(k.sheet, 7, 121).sig).toBe(GOLD.bosslar[id]);
-      expect(sigAt(k.sheet, ONCEKI, 122, false)).toBe(GOLD.surum122.bosslar[id]);
-      expect(sigAt(k.sheet, BOSS_ATOLYE_VERSION, 122, false)).toBe(GOLD.surum122.bosslar[id]);
+      expect(sigAt(k.sheet, 122, 122, false)).toBe(GOLD.surum122.bosslar[id]);
+      expect(sigAt(k.sheet, ONCEKI, ONCEKI, false)).toBe(GOLD.surum123.bosslar[id]);
+      expect(sigAt(k.sheet, BOSS_ATOLYE_VERSION, ONCEKI, false)).toBe(GOLD.surum123.bosslar[id]);
     }, 600_000);
   }
   for (const id of Object.keys(GOLD.senaryolar)) {
     it(`senaryo ${id}`, () => {
       expect(signature(id, 1, 121)).toBe(GOLD.senaryolar[id]);
-      expect(signature(id, 1, ONCEKI)).toBe(GOLD.surum122.senaryolar[id]);
-      expect(signature(id, 1, BOSS_ATOLYE_VERSION)).toBe(GOLD.surum122.senaryolar[id]);
+      expect(signature(id, 1, 122)).toBe(GOLD.surum122.senaryolar[id]);
+      expect(signature(id, 1, ONCEKI)).toBe(GOLD.surum123.senaryolar[id]);
+      expect(signature(id, 1, BOSS_ATOLYE_VERSION)).toBe(GOLD.surum123.senaryolar[id]);
     }, 600_000);
   }
 });

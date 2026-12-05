@@ -97,7 +97,7 @@ const foesOf = (s: BattleState, c: Combatant) =>
 export const entryOf = (c: Combatant, s?: Pick<BattleState, 'kuralSurumu'>): Entry | undefined =>
   // Görev WS91: Wild Shape/Polymorph biçiminde biçimin kaydı (yetenekler ve pasifler).
   ((id) => ozelEntry(c, id ? srdKayit('data/canavar-yetenekleri.json', id, DATA[id], s ? s.kuralSurumu ?? 1 : undefined) : undefined))(formMonsterId(c));
-/** Görev BOSS-ATOLYESI (B, 123+): kayıtlı canavarda kapatılan şablon yetenekleri (`yetenek:<id>`) ve pasifler (`pasif`) yok. */
+/** Görev BOSS-ATOLYESI (B, 124+): kayıtlı canavarda kapatılan şablon yetenekleri (`yetenek:<id>`) ve pasifler (`pasif`) yok. */
 function ozelEntry(c: Combatant, e: Entry | undefined): Entry | undefined {
   const o = ozelOf(c);
   if (!e || !o || !o.kapali.length) return e;
