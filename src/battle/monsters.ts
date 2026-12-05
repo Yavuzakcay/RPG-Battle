@@ -1,4 +1,5 @@
 /** Canavar saldırıları: şablondan gelen saldırılar, nefes (save), Recharge ve Multiattack. */
+import { ozelOf } from './ozelCanavar';
 import { reactedTarget } from './bossEsya113';
 import { dominantType } from './sakatlik';
 import { gucOf } from './katalog109Data';
@@ -10,6 +11,7 @@ import { hasSwimSpeed } from './deepWater';
 import { k73cOn } from './k73cSurum';
 import { globalRule } from './ruleControl';
 import { nonmagicalProfile } from './magicStrike';
+import { guardExtras, guardedType, magicalMonsterAttack, strikeGuard, withGuard } from './bossSavunma';
 import { ruleVersion } from './ruleVersion';
 import { profileIn } from './zones';
 import { sightConditions } from './sight';
@@ -223,7 +225,9 @@ export function monsterAttackEvents(
     const zihinPrev = zihinHitBegin(target.id);
     const penalty = hit && raw > 0 ? damagePenalty(actor, raw, true, rng) : null;
     if (penalty) raw = penalty.total;
-    const adj = hit && raw > 0 ? adjustDamage(raw, dmgType, nonmagicalProfile(actor, target, dmgType, profileIn(state, target, false, katalog109On(state) ? actor : undefined))) : { amount: 0, note: null };
+    // Görev BOSS-ATOLYESI (A1, 122+): büyüsüz doğal/silah saldırısına savunma (B/P/S; aynı türdeki ekler de).
+    const guard = strikeGuard(state, target, magicalMonsterAttack(actor, atk));
+    const adj = hit && raw > 0 ? adjustDamage(raw, dmgType, withGuard(nonmagicalProfile(actor, target, dmgType, profileIn(state, target, false, katalog109On(state) ? actor : undefined)), guard)) : { amount: 0, note: null };
     // İsabette ek hasarlar (her zaman olanlar ve koşulu tutanlar); kritikte zarlar ikiye katlanır.
     let extras = hit ? riderExtras(spec, { mode, critical, actor, target, state }, rollTag(rng, { kind: 'damage', by: actor.id })) : [];
     // Görev P7 (sürüm 34): süren etkinin isabet zarı (`hitDie`: Enlarge, paket çağrı güçlendirmesi) canavar saldırısında da.
@@ -233,6 +237,7 @@ export function monsterAttackEvents(
       const a = adjustDamage(d.total, t, nonmagicalProfile(actor, target, t, profileIn(state, target, false, katalog109On(state) ? actor : undefined)));
       extras = [...extras, { label: e.name, rolls: d.rolls, raw: d.total, applied: a.amount, type: t, note: a.note }];
     }
+    if (guard && hit) extras = guardExtras(extras, guard, profileIn(state, target, false, katalog109On(state) ? actor : undefined));
     // Hedefin isabet tepkisi (Görev R1): Shield ıskalatabilir; Uncanny Dodge, Deflect Attacks hasarı azaltır.
     hr = hit ? hitReactions(state, {
       attacker: actor, target, label: atk.name, total, ac: targetAc, critical, melee: !atk.ranged, ranged: atk.ranged,
@@ -253,6 +258,7 @@ export function monsterAttackEvents(
       damageRolls: rolls, rawDamage: raw, appliedDamage: dealt, damageType: dmgType ?? '',
       damageNote: hit ? adj.note : null, targetHpAfter: fx.hpAfter, effects: fx.effects,
       ...(extras.length > 0 ? { extra: extras } : {}),
+      ...(guard && hit && (guardedType(dmgType) || extras.some((x) => guardedType(x.type))) ? { guard } : {}),
       ...(hit && penalty?.note ? { penalty: penalty.note } : {}),
       ...(atk.rider && hit ? { rider: atk.rider } : {}),
       ...(inReach.cover ? { cover: inReach.cover } : {}), ...(inReach.autoMiss ? { autoMiss: inReach.autoMiss } : {}),
@@ -335,7 +341,8 @@ export interface MultiSpec {
 export function multiSpecOf(state: BattleState, actor: Combatant): MultiSpec | null {
   // Görev WS91: biçimdeyken (Polymorph) biçimin planı.
   const id = formMonsterId(actor);
-  if (!id || !globalRule(state, 'srdK19')) return null;
+  // Görev BOSS-ATOLYESI (B, 122+): kayıtlı canavarın Multiattack'ı saldırıların tekrar sayısıyla (şablonun planı değil).
+  if (!id || !globalRule(state, 'srdK19') || ozelOf(actor)) return null;
   // Görev D1: plan savaşın kural sürümünde (85 ve altı: Clay Golem hep 3).
   const rec = (multiData as Record<string, unknown>)[id] as MultiSpec | undefined;
   const at = rec ? srdKayit('data/multiattack.json', id, rec, state.kuralSurumu ?? 1) : null;
@@ -345,7 +352,7 @@ export function multiSpecOf(state: BattleState, actor: Combatant): MultiSpec | n
 /** Görev WS87 (87+): Multiattack seçenekleri (`srdK19`'dan bağımsız: plansız düğme SRD sayısını yapar). */
 export function multiOptionsAt(state: BattleState, actor: Combatant): Array<Record<string, number>> | null {
   const id = formMonsterId(actor);
-  if (!id || !ws87On(state)) return null;
+  if (!id || !ws87On(state) || ozelOf(actor)) return null;
   return ((multiData as Record<string, unknown>)[id] as MultiSpec | undefined)?.secenekler ?? null;
 }
 /** Görev D1: koşullu yetenek (Hasten) bu tur kullanıldı mı (`trait_turn` `mab:<ability>`). */

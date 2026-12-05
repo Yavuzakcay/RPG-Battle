@@ -1175,6 +1175,11 @@ export interface MonsterAttack {
   range?: [number, number];
   /** Alan (Görev R4): verilmezse save'li saldırının metninden ayrıştırılır (`rules/areaParse.ts`). */
   area?: import('../rules/areaParse').AttackArea;
+  /**
+   * Görev BOSS-ATOLYESI (A1, kural sürümü 122+): bu saldırı büyülü sayılır (büyüsüz silah bağışıklığını/direncini aşar).
+   * Yoksa canavarın doğal ve silah saldırısı büyüsüzdür.
+   */
+  buyulu?: boolean;
 }
 
 /** Yaratık boyutu (SRD 5.2.1): Tiny, Small, Medium, Large, Huge, Gargantuan. */
@@ -1209,10 +1214,43 @@ export interface Faz2Block {
   not?: { tr: string; en: string };
 }
 
+/** Görev BOSS-ATOLYESI (A1): büyüsüz silah saldırısının B/P/S hasarına bağışıklık ya da direnç. */
+export type BuyusuzSilah = 'bagisik' | 'direnc';
+
+/**
+ * Görev BOSS-ATOLYESI (A3, kural sürümü 122+): çok fazlı bossun bir faz geçişi (`fazlar[i]` = faz i + 2; en çok 3 geçiş, toplam
+ * 4 faz). `Faz2Block`'un bütün alanları aynen (eşik, geçici can, AC farkı, efsanevi ek, not, direnç/bağışıklık/zayıflık
+ * ekle/kaldır…) ve ek olarak: jeton görseli, hız farkı, o fazda açılan ya da kapanan iki savunma. Doğrulama
+ * `src/rules/faz2Schema.ts` `fazlarErrors`.
+ */
+export interface FazBlock extends Faz2Block {
+  /** Jeton görseli: `data/boss-gorsel.json` anahtarı, `public/` yolu ya da (Game Master'ın kayıtlı canavarında) data URL. */
+  gorsel?: string;
+  /** Yürüme hızı farkı (ft, 5'in katı; eksi olabilir). */
+  hiz?: number;
+  /** Büyüsüz silah savunması: aç (`bagisik`/`direnc`) ya da kapat (`yok`). Yoksa değişmez. */
+  buyusuzSilah?: BuyusuzSilah | 'yok';
+  /** Büyü seviyesi bağışıklığı: N (0–9) ya da `null` (kapat). Yoksa değişmez. */
+  buyuSeviyeBagisik?: number | null;
+}
+
 export interface Monster {
   id: string;
   /** Görev KATALOG-F0: yarı can fazı (107+). */
   faz2?: Faz2Block;
+  /** Görev BOSS-ATOLYESI (A3, 122+): sıralı faz geçişleri (verilirse `faz2`'nin yerine; en çok 3). */
+  fazlar?: FazBlock[];
+  /** Görev BOSS-ATOLYESI (A1, 122+): büyüsüz silah saldırısının B/P/S hasarına bağışıklık ya da direnç. */
+  buyusuzSilah?: BuyusuzSilah;
+  /** Görev BOSS-ATOLYESI (A2, 122+): bu seviye ve altında yapılan (karşı taraftan) büyülere bağışık (0 = yalnız cantrip). */
+  buyuSeviyeBagisik?: number;
+  /**
+   * Görev BOSS-ATOLYESI (B, 122+): Game Master'ın kayıtlı canavarının şablonu (SRD ya da özgün canavar kimliği). Savaşçının
+   * `monsterId`'si bu olur; değerler kaydın kendisinden. Yoksa sıfırdan kurulmuş.
+   */
+  sablon?: string;
+  /** Kapatılan şablon yetenekleri (`trait:<ad>`, `ozellik:<ad>`, `yetenek:<id>`, `pasif`, `efsanevi:<id>`, `tepki:<id>`, `buyu`). */
+  kapali?: string[];
   /**
    * KANCA-122 (122+): özel kurallar. `relentless`: savaşta bir kez 0 HP'ye düşecekken 1 HP'de kalır (anında ölümde değil;
    * Relentless Endurance yolu: işaret `relentless-endurance`, kaynak `relentlessEndurance` 1).

@@ -2,6 +2,7 @@
  * İstekleri (komutları) doğrular ve çözümler: kim neyi yapabilir, zarlar, kurallar.
  * Sonuç olarak olaylar üretir. Bu kod "yetkili" tarafta (GM'in cihazı veya sunucu) çalışır.
  */
+import { spellImmuneFilter } from './bossSavunma';
 import { resourceLevel } from './classLevel';
 import { executeJumpDown } from './drop';
 import { annotateSaveWhy } from './saveWhy';
@@ -257,7 +258,11 @@ function executeBase(state: BattleState, cmd: Command, ctx: CommandContext, rng:
   if (retargeted && !retargeted.ok) return retargeted;
   // Kuyruk A6 (sürüm 35): başarısız Sanctuary save'inde eylem/saldırı harcanmaz (yeni hedef seçilir).
   if (!retargeted && sanct?.blocked && sanct.events.some((e) => e.type === 'sanctuary_save' && e.retarget)) spent = null;
-  const result = retargeted ?? (sanct?.blocked ? finish(state, sanct.events) : executeCommand(state, cmd, ctx, rng));
+  const result0 = retargeted ?? (sanct?.blocked ? finish(state, sanct.events) : executeCommand(state, cmd, ctx, rng));
+  if (!result0.ok) return result0;
+  // Görev BOSS-ATOLYESI (A2, 122+): büyü seviyesi bağışıklığı: karşı taraftaki bağışık yaratığa dokunan olaylar düşer.
+  const immuneEvents = spellImmuneFilter(state, cmd, result0.events);
+  const result = immuneEvents ? finish(state, immuneEvents) : result0;
   if (!result.ok) return result;
   let { state: next, events } = result;
   if (sanct && !sanct.blocked) { next = applyEvents(state, [...sanct.events, ...events]); events = [...sanct.events, ...events]; }

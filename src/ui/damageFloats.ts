@@ -8,7 +8,8 @@ import type { BattleEvent, Combatant } from '../battle/types';
 import spriteData from '../../data/efekt-sprites.json';
 import spriteMap from '../../data/sprite-esleme.json';
 import baglama from '../../data/efekt-baglama.json';
-import { t } from '../i18n';
+import { getLang, t } from '../i18n';
+import { spellDefenseLine, weaponDefenseLine } from './reasons';
 import { hovers } from '../battle/flight';
 
 export type FloatKind = 'fire' | 'poison' | 'cold' | 'acid' | 'hit';
@@ -98,7 +99,10 @@ function statusBadges(c: Pick<Combatant, 'conditions' | 'mapStatus'> & Partial<P
   // Kuyruk K73c (sürüm 64+): yer altında (kazarak).
   if ((c as { burrowed?: true }).burrowed) out.push({ key: 'burrowed', icon: '⛏', title: S.burrowed });
   // Görev KATALOG-F0: yarı can fazı geçildi (yalnız görünüm).
-  if ((c as { faz?: 2 }).faz === 2) out.push({ key: 'faz2', icon: 'Ⅱ', title: S.phase2 });
+  // Görev BOSS-ATOLYESI: çok fazlı bossta Ⅲ, Ⅳ.
+  const faz = (c as { faz?: number }).faz ?? 1;
+  const toplam = ((c as { fazlar?: unknown[] }).fazlar?.length ?? 0) + 1;
+  if (faz >= 2) out.push({ key: 'faz2', icon: ['Ⅱ', 'Ⅲ', 'Ⅳ'][faz - 2] ?? 'Ⅳ', title: `${faz === 2 && toplam <= 2 ? S.phase2 : S.phaseN(faz)}${toplam > 2 ? ` (${faz}/${toplam})` : ''}` });
   // Görev E1: Deafened rozetle (yalnızca görsel).
   if (c.conditions.includes('Deafened')) out.push({ key: 'deafened', icon: '🔇', title: S.deafened });
   // Hazırla (Ready, sürüm 90): tepkisini ayırdı.
@@ -160,4 +164,16 @@ export function spriteFor(hit: Pick<DamageHit, 'damageType' | 'condition'>): Eff
   const pick = Object.entries(SPRITES.effects).find(([, e]) => hit.condition !== undefined && (e.conditions ?? []).includes(hit.condition))
     ?? Object.entries(SPRITES.effects).find(([, e]) => hit.damageType !== undefined && e.damageTypes.includes(hit.damageType));
   return pick ? (EFFECT_SPRITES.find((s) => s.id === pick[0]) ?? null) : null;
+}
+
+/**
+ * Görev BOSS-ATOLYESI (122+): hedef bilgisinde (çekmece) iki savunma: büyüsüz silaha bağışıklık/direnç, büyü seviyesi bağışıklığı.
+ * Jeton rozetine girmez (yalnız görünüm).
+ */
+export function defenseIcons(c: Pick<Combatant, 'buyusuzSilah' | 'buyuSeviyeBagisik'>): StatusIcon[] {
+  const lang = getLang() === 'en' ? 'en' : 'tr';
+  const out: StatusIcon[] = [];
+  if (c.buyusuzSilah) out.push({ key: 'buyusuzSilah', icon: c.buyusuzSilah === 'bagisik' ? '⛨' : '⛉', title: weaponDefenseLine(c.buyusuzSilah, lang) });
+  if (typeof c.buyuSeviyeBagisik === 'number') out.push({ key: 'buyuSeviye', icon: `✧${c.buyuSeviyeBagisik}`, title: spellDefenseLine(c.buyuSeviyeBagisik, lang) });
+  return out;
 }

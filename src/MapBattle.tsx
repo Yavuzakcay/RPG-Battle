@@ -77,7 +77,8 @@ import type { UzakKomut } from './room/host';
 import type { ReactionAnswer, ReactionRequest } from './rules/reactionChoice';
 import { isRecording } from './rules/manualDice';
 import { getLang, t, useLang } from './i18n';
-import { completeReason, reasonOr, reasonText } from './ui/reasons';
+import { completeReason, defenseReason, reasonOr, reasonText } from './ui/reasons';
+import { fazlarOf } from './battle/bossFazlar';
 /** Motor gerekçesi seçili dile (null kalır). */
 /** SD9: haritanın bölgesi (zar teması ve açılma); bulunamazsa yok. */
 const mapRegionOf = (id: string): string | undefined => { try { return getMap(id).bolge; } catch { return undefined; } };
@@ -134,7 +135,7 @@ import { bossFigure, drawOrder, tokenScale } from './ui/tokenSize';
 import { actionHint, actionTip } from './ui/actionHints';
 import { contextStarters } from './ui/contextActions';
 import { activeSpecialGroups, costOfKey, pageOf, spellGroups, splitMenu, visible, type MenuItem, type SpecialGroup } from './ui/actionMenu';
-import { EFFECT_SPRITES, FLOAT_ICON, OUTCOME_MS, FLOAT_STAGGER_MS, damageHits, outcomeMarks, spriteFor, statusIcons, type DamageHit, type OutcomeMark, type StatusIcon } from './ui/damageFloats';
+import { EFFECT_SPRITES, FLOAT_ICON, OUTCOME_MS, FLOAT_STAGGER_MS, damageHits, outcomeMarks, spriteFor, statusIcons, defenseIcons, type DamageHit, type OutcomeMark, type StatusIcon } from './ui/damageFloats';
 import { hpFraction, hpModeFor, maskHpText } from './ui/hpVisibility';
 import { SpellComps } from './ui/SpellComps';
 import { addDraftGoal, bindObject, clearHexes, hasMapGoals, isPending, needsOf, pendingItems, resolveDraft, toggleHex, type GoalsDraft } from './oda/hedef';
@@ -336,6 +337,12 @@ function Drawer(props: { c: Combatant; state: BattleState; onClose: () => void; 
         return <p className="mount-line">{c.riding ? M.mountLine(displayName(other)) : M.riderLine(displayName(other))} <small className={`mount-badge ${mb}`} title={M.badge[mb]}>{M.badgeShort[mb]}</small></p>; })()}
       {(props.notes ?? []).length > 0 && <ul className="wake-notes">{props.notes?.map((n) => <li key={n}>{n}</li>)}</ul>}
       {c.conditions.filter((x) => !x.startsWith('Immune:')).length > 0 && <p>{D.conditions(c.conditions.filter((x) => !x.startsWith('Immune:')).join(', '))}</p>}
+      {/* Görev BOSS-ATOLYESI (122+): iki savunma (büyüsüz silah, büyü seviyesi) ve çok fazlı bossun etkin fazı. */}
+      {(() => {
+        const toplam = fazlarOf(c).length + 1;
+        const lines = [...(toplam > 1 ? [defenseReason('faz', getLang() === 'en' ? 'en' : 'tr', { n: c.faz ?? 1, toplam })] : []), ...defenseIcons(c).map((d) => `${d.icon} ${d.title}`)];
+        return lines.length ? <p className="boss-defense">{lines.join(' · ')}</p> : null;
+      })()}
       {fxRows.length > 0 && (
         <div className="fx-list"><b>{t().effects.title}</b>
           <ul>{fxRows.map((r) => (

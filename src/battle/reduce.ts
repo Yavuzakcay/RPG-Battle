@@ -913,8 +913,15 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
       const c = state.combatants[event.targetId];
       if (!c) throw new Error(`Savaşçı bulunamadı: ${event.targetId}`);
       const drop = (xs: string[], rm?: string[]) => (rm?.length ? xs.filter((x) => !rm.includes(x)) : xs);
+      // Görev BOSS-ATOLYESI (A3, 122+): çok fazlı geçiş: görsel savaşçının kopyasından, hız farkı, savunmalar (`null` kapatır).
+      const img = event.image ? c.fazlar?.[event.phase - 2]?.gorsel : undefined;
+      const g = event.guard;
       return withCombatant(state, c.id, {
-        faz: 2,
+        faz: event.phase,
+        ...(img ? { avatar: { ...c.avatar, src: img, fallbacks: undefined, asleepSrc: undefined } } : {}),
+        ...(event.speedDelta ? { speed: Math.max(0, c.speed + event.speedDelta) } : {}),
+        ...(g && 'buyusuzSilah' in g ? { buyusuzSilah: g.buyusuzSilah ?? undefined } : {}),
+        ...(g && 'buyuSeviyeBagisik' in g ? { buyuSeviyeBagisik: g.buyuSeviyeBagisik ?? undefined } : {}),
         ...(event.tempHp ? { tempHp: Math.max(c.tempHp ?? 0, event.tempHp) } : {}),
         ...(event.effect ? { effects: [...(c.effects ?? []).filter((e) => e.id !== event.effect!.id), event.effect] } : {}),
         ...(event.remove ? {
@@ -924,9 +931,12 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
         } : {}),
         ...(event.rechargeReset ? { rechargeUsed: [], abilityRecharge: [] } : {}),
         ...(event.areaScale ? { areaScale: event.areaScale } : {}),
-        ...(event.legendaryExtra ? { legendaryExtra: event.legendaryExtra } : {}),
+        ...(event.legendaryExtra ? { legendaryExtra: (event.phase > 2 ? c.legendaryExtra ?? 0 : 0) + event.legendaryExtra } : {}),
       });
     }
+    case 'spell_immune':
+      // Görev BOSS-ATOLYESI (A2): yalnız günlük/önizleme; durum değişmez.
+      return state;
     case 'hp_boosted': {
       const c = state.combatants[event.targetId];
       if (!c) throw new Error(`Savaşçı bulunamadı: ${event.targetId}`);

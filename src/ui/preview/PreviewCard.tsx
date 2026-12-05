@@ -6,7 +6,7 @@
  */
 import { useMemo } from 'react';
 import { getLang, t } from '../../i18n';
-import { completeReason } from '../reasons';
+import { completeReason, defenseReason } from '../reasons';
 import { hexText } from '../log';
 import type { BattleState, Command, CommandContext } from '../../battle/types';
 import type { DiscoveryStore, PreviewSettings } from '../../app/discovery';
@@ -25,7 +25,7 @@ export default function PreviewCard(props: { state: BattleState; cmd: Command | 
   const name = (id: string) => props.state.combatants[id]?.name ?? id;
   return (
     <div className="preview-card" role="status">
-      {mp.lines.filter((l) => !l.self || l.damage.max > 0 || l.healing.max > 0).map((l) => (
+      {mp.lines.filter((l) => !l.self || l.damage.max > 0 || l.healing.max > 0 || l.defense?.length).map((l) => (
         <div key={l.id} className={`pv-line${l.ally && !l.self && l.damage.max > 0 ? ' friendly' : ''}`}>
           <b>{l.name}</b>
           {l.hitP !== undefined && <span>{P.hit(pct(l.hitP))}{l.critP ? ` · ${P.crit(pct(l.critP))}` : ''}</span>}
@@ -37,6 +37,7 @@ export default function PreviewCard(props: { state: BattleState; cmd: Command | 
           {l.teleportedTo && <span>{P.teleport(hexText(l.teleportedTo))}</span>}
           {full && l.conditions.length > 0 && <small>{P.conditions}: {l.conditions.join(', ')}</small>}
           {full && l.reasons.length > 0 && <small>{l.reasons.join(' · ')}</small>}
+          {l.defense?.map((d) => <em key={d.key} className="pv-defense">{defenseReason(d.key, getLang() === 'en' ? 'en' : 'tr', d.vars)}</em>)}
           {l.ally && !l.self && l.damage.max > 0 && <em className="warn">{P.friendly(l.name, Math.round(l.damage.avg))}</em>}
         </div>
       ))}

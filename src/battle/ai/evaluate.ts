@@ -278,7 +278,7 @@ function bossYzParts(state: BattleState, actor: Combatant, cmd: Command, preview
   const g = y.kaynak?.guclu;
   const strong = g ? preview.spent.slots.filter((l) => l >= g.yuvaEnAz) : [];
   if (g && strong.length) {
-    const now = g.zaman === 'hep' || (g.zaman === 'yariCan' && actor.hp <= actor.maxHp / 2) || (g.zaman === 'faz2' && actor.faz === 2);
+    const now = g.zaman === 'hep' || (g.zaman === 'yariCan' && actor.hp <= actor.maxHp / 2) || (g.zaman === 'faz2' && (actor.faz ?? 1) >= 2);
     out.bossGuclu = now ? B.gucluBonus + wKaynak * strong.reduce((s, l) => s + l * C.slotSeviye, 0) : -B.gucluSakla;
   }
   const rank = bossItemRank(actor, cmd);

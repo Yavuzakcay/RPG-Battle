@@ -1,4 +1,5 @@
 /** Olayları insanın okuyacağı satırlara çevirir (geçerli dilde; metinler src/i18n/strings.ts `log`). */
+import { defenseReason } from './reasons';
 import { sakatlikAd, sakatlikBilgi } from '../battle/sakatlik';
 import { featureName, groupName, heldItemName } from './heldItemName';
 import { leafGoals } from '../battle/goals';
@@ -115,6 +116,8 @@ export function describeEvent(event: BattleEvent, state: BattleState): string {
       if (!hideT) for (const x of event.extra ?? []) parts.push(`${x.label}: ${damagePart(x.rolls, x.raw, x.applied, x.type, x.note)}`);
       if (event.savage && !hideT) parts.push(L.savage(event.savage.totals[0], event.savage.totals[1], event.savage.totals[event.savage.kept]));
       if (event.autoMiss) parts.push(L.autoMiss(event.autoMiss));
+      // Görev BOSS-ATOLYESI (A1): büyüsüz silah savunması.
+      if (event.guard) parts.push(defenseReason(event.guard === 'bagisik' ? 'silahBagisik' : 'silahDirenc', getLang() === 'en' ? 'en' : 'tr'));
       if (event.cunning) parts.push(L.cunning(event.cunning.options.join(', '), event.cunning.dice));
       if (event.reacted) parts.push(L.reacted(event.reacted.name, event.reacted.ac ?? 0, event.reacted.reduced ?? 0));
       if (event.bonusDice?.length) parts.push(L.bonusDice(bonusText(event.bonusDice)));
@@ -368,7 +371,10 @@ export function describeEvent(event: BattleEvent, state: BattleState): string {
     case 'legendary_refresh':
       return '';
     case 'phase_changed':
-      return L.phaseChanged(n(event.targetId), event.note ? event.note[getLang() === 'en' ? 'en' : 'tr'] : null);
+      return L.phaseChanged(n(event.targetId), event.note ? event.note[getLang() === 'en' ? 'en' : 'tr'] : null, event.phase);
+    case 'spell_immune':
+      // Görev BOSS-ATOLYESI (A2): büyü seviyesi bağışıklığı.
+      return `${n(event.actorId)} → ${n(event.targetId)}: ${event.label}. ${defenseReason('buyuBagisik', getLang() === 'en' ? 'en' : 'tr', { seviye: event.level, n: event.immuneTo })}`;
     case 'shove_resolved': {
       const push = event.effect === 'push';
       const roll = event.natural === null ? L.shoveAuto : L.shoveRoll(event.d20.join(' / '), event.total);

@@ -8,7 +8,7 @@ Kodda hiçbir boss adı ya da kimliği yok; davranışın tamamı bu veriden. Ye
 çalışan altyapının aynısına gider. Doğrulama `src/battle/bossProfil.ts` `bossProfilHatalari`; **geçersiz profil hiç
 uygulanmaz** (veri testi `src/app/bossProfil.test.ts` kayıt defterindeki profilleri denetler).
 
-Kural sürümü (110) ve kayıt sürümü (28) değişmedi: profil yalnız yeni kurulan kâğıt bosslarda okunur; kayıt olay günlüğü
+Kural sürümü (110) ve kayıt sürümü (28) değişmedi (Görev BOSS-ATOLYESI'nin üç alanı hariç: kural sürümü 122, kayıt sürümü 33; aşağıda): profil yalnız yeni kurulan kâğıt bosslarda okunur; kayıt olay günlüğü
 savaşçının kopyasını taşır, replay veri dosyasından bağımsızdır.
 
 ## Alanlar
@@ -26,6 +26,10 @@ savaşçının kopyasını taşır, replay veri dosyasından bağımsızdır.
 | `cr` | CR basamağı ("1/2", "17") | Serüven XP'si için elle CR; yoksa tahmin (`app/sheetFoe.ts` `sheetFoeCr`). `data/kagit-dusmanlar.json` kaydındaki `cr` bunu ezer | `app/sheetFoe.ts` `combatantCr`, `kagitCr` |
 | `zihinAtlama` | `{ ad?: { tr, en }, dc, yetenek, tavan?, bos?: { kacinma?: { yetenek, dc, esya? } }, acilis?: { eylem: 'bonus' } }` | `ad`: gücün görünen adı (MORA-GUC-ADI; günlük ve rozet, yalnız gösterim; yoksa "Zihin Bükücü"/"Mindbender"). Görev ZIHIN-ATLAMA-1 (kural sürümü 116+; 115 ve altında okunmaz). Zincirli zihin atlama: kendi turunda eylemsiz `mind_jump` komutu başlangıç sırasında sıradaki düşmana (dolanır; ölü, 0 HP, haritada olmayan, `possessionImmune`'unda bu boss olan, Protection from Evil and Good'lu, ele geçirilmiş ve zaten içinde olunan atlanır) `yetenek` save'i (DC `dc`) yaptırır. Başarısız: zihin ona geçer, önceki konak serbest (bağışıklık yok); konak bossun tarafına geçer, o anda ve bossun her tur başında bir Attack eylemi (Extra Attack dahil) + hareket penceresi alır (yalnız `move` ve saldırı, yalnız kendi asıl dostlarına); konağın kendi sırası da bossu yönetenle oynanır (yalnız saldırı/hareket komutları). Başarılı save zinciri o tur keser, zihin olduğu yerde kalır (ilk denemede bossun bedeninde). `tavan`: tur başına en çok deneme (teknik güvenlik tavanı, varsayılan 12, 1–50). Bossun bedeni zihni konaktayken boş: haritada kalır, hedef alınır, sırası atlanmaz; yalnız `mind_jump`/`end_turn`, tepki ve efsanevi eylem yok; her hasara bağışık, yalnız isabetli saldırının (silah, canavar saldırısı, büyü saldırısı) hasarı geçer. `bos.kacinma`: boş bedene her isabette bedenin `yetenek` save'i (DC `dc`; tepki/kaynak harcamaz), başarıda hasar yok; `esya` verilirse yalnız o eşya bedendeyken (eşyanın `item:<kimlik>` etkisi). Konak 0 HP/öldü/haritadan ayrıldı ya da bossun bedeni düştü: zihin bedenine döner. ZIHIN-ATLAMA-2: kaçınma save'i Legendary Resistance'a kapalı; yapay zekâ kendi saldırısından sonra atlar, konakta konağın dostlarına saldırır, gerekirse `mind_return` ile döner (`ai.ts` `mindAiStep`). `acilis` (MORA-CUBBE-VE-DENGE, kural sürümü 117+; 116 ve altında okunmaz): savaş başlar başlamaz, ilk turdan önce boss bonus eylemiyle inisiyatif sırasında ilk oynayacak uygun düşmana aynı save'i yaptırır (uygun değilse sıradaki, kimse uygun değilse hamle yok; menzil/görüş şartı atlamayla aynı: yok); tutmazsa zihin o bedende başlar, tutarsa bedeninde kalır; zincir sayacına ve tavana girmez, pencere açmaz; bossun 1. turdaki bonus eylemi harcanır (olay `mind_jump` `acilis: true`, kayıt sürümü 32) | `zihinAtlama.ts` (`executeMindJump`, `zihinGate`, `zihinCleanup`), `zihinCore.ts` (isabet kapsamı), `common.ts` `damageProfile`, `allegiance.ts` |
 | `katalog` | metin | `data/katalog-gucler.json` canavar kaydı bağlantısı (Görev DUSMAN-KAGIT-2B). Kaydın canavar düzeyindeki güçleri kâğıt bossa gelir: aura ve pasif etkisi, başlangıç etkileri, duyular, kuşatma, binek bağı, bağlı alanlar, Faz 2 eklemeleri ve tur başı çağrısı, Rebirth, Soul Bond, LR temizliği, yakalama sınırı, efsanevi yamalar/eklemeler. Kayıt bulunmalı ve yalnız dost (`yalnizDost`) olmamalı. Kural sürümü 109+ (canavardaki gibi). **Gelmeyenler:** saldırı/yetenek adına bağlı `ekler`, `saveEk`, `hedefSayisi`, `alanBirak`, `yetenekler`, `yetenekEkle` | Kurulumda savaşçıya `katalogId`; okuma `katalog109Data.ts` `gucKimligi` (önce canavar kimliği); kurulum `monsterAbilities.ts` `monsterAbilitySetup` (canavarla aynı geçiş) |
+
+| `fazlar` | `FazBlock[]` (1–3) | Görev BOSS-ATOLYESI (kural sürümü 122+): sıralı faz geçişleri (toplam en çok 4 faz); verilirse `faz2`'nin yerine. Ayrıntı aşağıda "BOSS-ATOLYESI" | `bossFazlar.ts` `bossGuardsOf` → `Combatant.fazlar` → `faz2.ts` |
+| `buyusuzSilah` | `bagisik` \| `direnc` | Görev BOSS-ATOLYESI (122+): büyüsüz silah/doğal saldırının B/P/S hasarına bağışıklık ya da direnç | `Combatant.buyusuzSilah` → `bossSavunma.ts` |
+| `buyuSeviyeBagisik` | 0–9 | Görev BOSS-ATOLYESI (122+): karşı taraftan N. seviye ve altında yapılan büyülere bağışıklık (0 = yalnız cantrip) | `Combatant.buyuSeviyeBagisik` → `bossSavunma.ts` |
 
 `efsanevi` içindeki `strike` eylemi kâğıtta saldırı adı **vermeden** yazılır: en iyi yakın dövüş silahıyla vurur
 (`attack` adı canavar saldırısı arar; kâğıtta bulunmaz).
@@ -80,3 +84,61 @@ Bu örnekte kayıttaki `"cr": "18"` profildeki `"20"`'yi ezer.
 4. **Eşya görseli (isteğe bağlı):** `data/esya-gorsel-varyant.json`'da eşyanın varyantı; profilde `tetikler` "yenildi".
 5. **Katalog güçleri (isteğe bağlı):** profilde `katalog: "<katalog-gucler.json kaydı>"`. Saldırı adına bağlı parçalar gelmez; gerekirse efsanevi eylem olarak profilde yazılır.
 6. **Denge:** `sim:boss` kâğıt düşman kurmaz (kalan iş); denge şimdilik Game Master kurulumunda elle.
+
+## BOSS-ATOLYESI (kural sürümü 122, kayıt sürümü 33)
+
+Görev BOSS-ATOLYESI (DECISIONS.md BOSS-ATOLYESI). Üç alan aynı adla üç yerde: canavar kaydı (`Monster`, `data/*.json` ya da katalog),
+kâğıt bossun profili (`bossProfili`, yukarıdaki tablo) ve Game Master'ın kayıtlı canavarı (Boss atölyesi). Savaşçıya kurulumda
+kopyalanır; 121 ve altı savaşta taşınmaz. Doğrulama `src/rules/faz2Schema.ts` (`fazlarErrors`, `buyusuzSilahErrors`, `buyuSeviyeErrors`).
+
+### `buyusuzSilah` (A1; özgün, SRD 5.2.1'de karşılığı yok)
+
+`bagisik`: isabetli saldırının (silah, silahsız vuruş, doğal saldırı) büyülü değilse Bludgeoning/Piercing/Slashing hasarı 0; `direnc`:
+yarı. Aynı türdeki ek zarlar da (Sneak Attack, Rage, saldırı eki). Büyülü sayılan: büyü saldırısı; +N ya da eşya bağı; savaşçının
+`buyuluSilahlar` listesi; Shillelagh ve silahı değiştiren etkiler; `weaponPlus`; `data/boss-savunma.json` `buyuluKaynaklar`; saldırı/hasar
+bonusu ya da Radiant veren güçlendirme (Magic Weapon, Sacred Weapon…); paket büyülü vuruşu; canavar saldırısında `buyulu: true`.
+Saldırı olmayan hasar (düşme, çarpma, yüzey, alan) etkilenmez.
+
+### `buyuSeviyeBagisik` (A2)
+
+N (0–9): karşı taraftan, yapılış seviyesi N ve altı olan büyünün (kullanılan slot; slotsuzda o yapımdaki seviye; cantrip 0) o yaratığa
+hiçbir etkisi yok; büyü saldırısı ıska sayılır, kalıcı alanın tetiği alanın slot seviyesiyle. Aynı taraftan gelen büyü takılmaz.
+Günlükte `spell_immune`.
+
+### `fazlar` (A3)
+
+| Alan | Tür | Ne yapar |
+|---|---|---|
+| `esik` | 0–1 | Can ⌊maxHp × eşik⌋'e inince geçer; sıradaki geçişin eşiği bir öncekinden küçük olmalı |
+| `faz2` alanları | `Faz2Block` | `geciciCan`, `ac`, `saldiri`, `hasar`/`hasarTuru`, direnç/zayıflık/bağışıklık ekle/kaldır, `nefesDoldur`, `nefesAlan`, `efsaneviEk`, `not` (aynen) |
+| `gorsel` | metin | Jeton görseli: `data/boss-gorsel.json` anahtarı, `public/` yolu ya da (kayıtlı canavarda) data URL |
+| `hiz` | −120..120, 5'in katı | Yürüme hızı farkı |
+| `buyusuzSilah` | `bagisik` \| `direnc` \| `yok` | O fazda A1'i açar ya da kapatır (`yok`); yoksa değişmez |
+| `buyuSeviyeBagisik` | 0–9 \| `null` | O fazda A2'yi açar ya da kapatır (`null`); yoksa değişmez |
+
+Geçişler birikimli (değerler bir önceki fazın üstüne); tek komutta birden çok eşik geçilirse sırayla, her biri kendi `phase_changed`
+olayıyla (`phase` 2–4, `image`, `speedDelta`, `guard`). Eski `faz2` tek geçişli liste gibi okunur.
+
+### Kayıtlı canavar (Boss atölyesi)
+
+Model `src/app/bossAtolye.ts` `KayitliCanavar`, depolama `src/app/bossAtolyeStore.ts`, ekran `src/screens/BossAtolye.tsx`.
+
+| Alan | Tür | Not |
+|---|---|---|
+| `id` | `ozel-…` | Kayıt kimliği |
+| `sablon` | canavar kimliği \| `null` | SRD ya da özgün şablon; `null` sıfırdan |
+| `ad`, `boyut`, `ac`, `hp` | | Ad 1–50, AC 1–30, HP 1–2500 |
+| `hiz` | `{ yurume, ucus, yuzme, tirmanma, kazma }` | 0–120 ft, 5'in katı |
+| `yetenekler`, `kurtarmalar` | 6 puan (1–30), yetkin kurtarmalar | Kurtarma bonusu = değiştirici + CR'nin yeterlik bonusu |
+| `cr` | CR basamağı \| `null` | `null`: canlı tahmin (Multiattack dahil) |
+| `saldirilar` | en çok 10: `{ ad, bonus, hasar, tur, menzilli, erimFt, tekrar, buyulu?, kaynak? }` | `tekrar` Multiattack'taki sayı (0 = girmez); `kaynak` şablonun asıl saldırısı (kurtarma, alan, Recharge, ek etki) |
+| `direnc`, `bagisiklik`, `zayiflik`, `durumBagisiklik` | listeler | 13 hasar türü, 15 durum |
+| `lr` | 0–10 | Legendary Resistance (günde) |
+| `buyusuzSilah`, `buyuSeviyeBagisik`, `fazlar` | yukarıdaki gibi | Faz görselleri data URL |
+| `kapali` | anahtarlar | Kapatılan şablon yetenekleri: `trait:<ad>`, `ozellik:packTactics\|undeadFortitude\|regeneration`, `yetenek:<id>`, `pasif`, `efsanevi:<id>`, `tepki:<id>`, `buyu` |
+| `gorsel` | data URL | Ana jeton görseli (≤ 512 px, ≤ 400.000 karakter) |
+
+Motor (122+): `kayittanCanavar` → `Monster` (`sablon`, `kapali`); savaşçının `monsterId`'si şablon, `ozel: { id, kapali, notlar }`
+(`src/battle/ozelCanavar.ts`). Depolama: localStorage `rpg-battle-canavarlarim` (`{ surum: 1, kayitlar }`, en çok 100), görseller
+IndexedDB `rpg-battle-canavar-gorsel` (yoksa kayıtta gömülü). Paket dosyası: `{ tur: "dice-and-hex-canavar-paketi", surum: 1, ad,
+canavarlar: KayitliCanavar[] }`, en çok 50 canavar, 20 MB.

@@ -5,7 +5,8 @@
  * hiçbir kartta kullanılmaz. Tembel parça: yalnız `src/screens/Dungeondex.tsx` içe aktarır.
  */
 import { armor, classes, isMagicItem, items, katalogMonsters, MUHUR_KAYNAK, monsters, obtainable, races, spells, spellDescriptions, trAciklama, weapons, classData, enDescriptions, loadMonsterDescriptions, loadEnMonsterDescriptions, loadClassData } from '../data';
-import type { Item, Monster, Spell, SubclassDef, Weapon } from '../data';
+import type { BuyusuzSilah, FazBlock, Item, Monster, Spell, SubclassDef, Weapon } from '../data';
+import { defenseReason, spellDefenseLine, weaponDefenseLine } from '../ui/reasons';
 import { allFeats } from '../rules/advancement';
 import { backgrounds } from '../rules/backgrounds';
 import { subclassesOf } from '../rules/classFeatures';
@@ -115,6 +116,8 @@ export interface DexBoss {
   items: string[]; spells: string[]; lr: number; legendary?: { uses?: number; actions: KatAct[] };
   faz2?: { not?: { tr: string; en: string }; geciciCan?: string }; resist: string[]; immune: string[]; img?: string;
   ozet: { tr: string; en: string };
+  /** Görev BOSS-ATOLYESI: profildeki savunmalar ve faz listesi. */
+  buyusuzSilah?: BuyusuzSilah; buyuSeviyeBagisik?: number; fazlar?: FazBlock[];
 }
 /** DEX-DUZELT: boss değerleri gelmeden önceki taslak (yalnız veri dosyalarından: ad, CR, portre, özet). */
 export interface DexBossStub { id: string; name: string; cr: string; img?: string; ozet: { tr: string; en: string }; pending: true }
@@ -216,6 +219,8 @@ export async function loadDexBosses(): Promise<DexBoss[]> {
         spells: [...(c.spellNames ?? [])], lr: c.resources.legendaryResistance ?? 0,
         ...(p?.efsanevi ? { legendary: p.efsanevi as unknown as { uses?: number; actions: KatAct[] } } : {}),
         ...(p?.faz2 ? { faz2: { ...(p.faz2.not ? { not: p.faz2.not } : {}), ...(p.faz2.geciciCan ? { geciciCan: String(p.faz2.geciciCan) } : {}) } } : {}),
+        ...(p?.buyusuzSilah ? { buyusuzSilah: p.buyusuzSilah } : {}), ...(typeof p?.buyuSeviyeBagisik === 'number' ? { buyuSeviyeBagisik: p.buyuSeviyeBagisik } : {}),
+        ...(p?.fazlar?.length ? { fazlar: p.fazlar } : {}),
         resist: [...c.resistances], immune: [...c.immunities], ...(gorsel ? { img: gorsel } : {}), ozet: b.ozet,
       });
     } catch { /* içerik eksik: boss Dungeondex'te gösterilmez */ }
@@ -296,6 +301,29 @@ function bossStubCard(b: DexBossStub): DexEntry {
   };
 }
 
+/** Görev BOSS-ATOLYESI: iki savunmanın özellik satırı (canavar kaydı ya da boss profili). */
+function defenseFacts(src: { buyusuzSilah?: BuyusuzSilah; buyuSeviyeBagisik?: number }, label: string, lang: Lang): Array<[string, string]> {
+  const parts = [src.buyusuzSilah ? weaponDefenseLine(src.buyusuzSilah, lang) : '', typeof src.buyuSeviyeBagisik === 'number' ? spellDefenseLine(src.buyuSeviyeBagisik, lang) : ''].filter(Boolean);
+  return parts.length ? [[label, parts.join(' · ')]] : [];
+}
+
+/** Görev BOSS-ATOLYESI: çok fazlı bossun faz bölümü (faz başına eşik, not, açılan/kapanan savunmalar, AC/hız farkı). */
+function phaseSections(list: FazBlock[] | undefined, title: string, lang: Lang): Array<{ title: string; rows: DexRow[] }> {
+  if (!list?.length) return [];
+  const rows = list.map((f, i): DexRow => {
+    const bits = [
+      `≤ %${Math.round((f.esik ?? 0.5) * 100)} HP`,
+      f.not?.[lang] ?? '',
+      f.ac ? `AC ${f.ac > 0 ? '+' : ''}${f.ac}` : '',
+      f.hiz ? `${f.hiz > 0 ? '+' : ''}${f.hiz} ft` : '',
+      f.buyusuzSilah && f.buyusuzSilah !== 'yok' ? weaponDefenseLine(f.buyusuzSilah, lang) : '',
+      typeof f.buyuSeviyeBagisik === 'number' ? spellDefenseLine(f.buyuSeviyeBagisik, lang) : '',
+    ].filter(Boolean);
+    return { name: defenseReason('faz', lang, { n: i + 2, toplam: list.length + 1 }), text: { ui: bits.join(' · ') } };
+  });
+  return [{ title, rows }];
+}
+
 function bossCard(b: DexBoss, condName: (id: string) => string, typeName: (type: string) => string, spellsByName: Map<string, Spell>): DexEntry {
   const { L, K, dmg, actName, actText } = katFmt(condName, getLang());
   const B = L.boss;
@@ -326,13 +354,14 @@ function bossCard(b: DexBoss, condName: (id: string) => string, typeName: (type:
       ...(b.immune.length ? [[K.immune, dmgList(b.immune)] as [string, string]] : []),
       ...(b.resist.length ? [[L.fact.resist, dmgList(b.resist)] as [string, string]] : []),
       ...(b.lr ? [[B.lr, B.lrN(b.lr)] as [string, string]] : []),
+      ...defenseFacts(b, K.defense, getLang()),
       [L.fact.abilities, ['str', 'dex', 'con', 'int', 'wis', 'cha'].map((k) => `${k.toUpperCase()} ${b.scores[k] ?? '—'}`).join(' · ')],
       ...(b.darkvision ? [[L.fact.darkvision, L.ft(b.darkvision)] as [string, string]] : []),
       ...(b.attacks.length ? [[L.fact.attacks, b.attacks.map((a) => a.label).join(', ')] as [string, string]] : []),
       ...(itemList.length ? [[B.items, itemList.map((i) => i.name).join(', ')] as [string, string]] : []),
       ...(spellList.length ? [[L.fact.spellcasting, B.spells(spellList.length)] as [string, string]] : []),
     ],
-    sections: [{ title: L.sec.monsterFeatures, rows }, ...(f2rows.length ? [{ title: K.phase2, rows: f2rows }] : [])],
+    sections: [{ title: L.sec.monsterFeatures, rows }, ...(b.fazlar?.length ? phaseSections(b.fazlar, K.phases, getLang()) : f2rows.length ? [{ title: K.phase2, rows: f2rows }] : [])],
     links: [
       ...itemList.map((i): DexLink => ({ cat: 'esya', id: i.id, label: i.name })),
       ...spellList.map((s): DexLink => ({ cat: 'buyu', id: s.id, label: s.name })),
@@ -507,16 +536,17 @@ export function buildDex(x: DexExtras): Record<DexCat, DexEntry[]> {
         ...(kat && m.resistances?.length ? [[L.fact.resist, dmgList(m.resistances)] as [string, string]] : []),
         ...(kat && m.vulnerabilities?.length ? [[L.kat.vuln, dmgList(m.vulnerabilities)] as [string, string]] : []),
         ...(mc ? mc.facts : []),
+        ...defenseFacts(m, L.kat.defense, getLang()),
         [L.fact.abilities, ['str', 'dex', 'con', 'int', 'wis', 'cha'].map((k) => `${k.toUpperCase()} ${ab[k] ?? '—'}`).join(' · ')],
         ...(m.darkvision ? [[L.fact.darkvision, L.ft(m.darkvision)] as [string, string]] : []),
         ...(m.attacks?.length ? [[L.fact.attacks, m.attacks.map((a) => a.name).join(', ')] as [string, string]] : []),
         ...(m.imza === 'bekliyor' ? [[L.yeni.imza, L.yeni.yakinda] as [string, string]] : []),
       ],
       // Kuyruk A İş 4: özellik ve eylemler (ad İngilizce, açıklama Türkçe `aciklamalar-tr-canavar.json`, `loadMonsterDescriptions`); eksikte "henüz yok".
-      sections: mc ? mc.sections : (x.monsterFeatures[m.id] ?? []).length ? [{ title: L.sec.monsterFeatures, rows: (x.monsterFeatures[m.id] ?? []).map((ft): DexRow => {
+      sections: [...(mc ? mc.sections : (x.monsterFeatures[m.id] ?? []).length ? [{ title: L.sec.monsterFeatures, rows: (x.monsterFeatures[m.id] ?? []).map((ft): DexRow => {
         const tr = trAciklama('canavar', ft.anahtar);
         return { name: ft.ad, tag: L.monsterKind[ft.tur] ?? ft.tur, glif: actionGlyph(ft.tur), text: tr ? { tr, en: en('canavar', ft.anahtar) } : { ui: L.noDesc } };
-      }) }] : [],
+      }) }] : []), ...phaseSections(m.fazlar, L.kat.phases, getLang())],
       links: [
         ...(mc ? mc.links : []),
         ...immune.map((c): DexLink => ({ cat: 'durum', id: c, label: L.immuneTo(condName(c)) })),

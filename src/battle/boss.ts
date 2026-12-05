@@ -4,6 +4,7 @@
  * (Volkan `lairEruption`): tur başında (inisiyatif 20) lav püskürmesi. Uçan boss yapay zekâsı `ai.ts`'te
  * (`bossFlightMove`). Hepsi Game Master anahtarı; eski savaşlar (sürüm < 11) birebir aynı.
  */
+import { ozelKapali, ozelOf } from './ozelCanavar';
 import { bossDengeLegendary } from './bossDenge';
 import { gucKimligi, k109Legendary } from './katalog109Data';
 import { k109LegendaryEvents } from './katalog109Leg';
@@ -80,7 +81,10 @@ export function legendaryOf(state: BattleState, c: Combatant): LegendarySpec | n
     // KAPSAM103: sürümlü eylemler (Weight of Years 103+) eski savaşta yok.
     const spec2 = spec.actions.some((a) => a.surum) ? { ...spec, actions: spec.actions.filter((a) => !a.surum || ruleVersion(state) >= a.surum) } : spec;
     // Görev KATALOG-GUC-TAM (109+): katalog efsanevi yamaları ve eklemeleri.
-    const acts = k109Legendary(state, id, spec2.actions);
+    const acts0 = k109Legendary(state, id, spec2.actions);
+    // Görev BOSS-ATOLYESI (B, 122+): kayıtlı canavarda kapatılan şablon efsanevi eylemleri (`efsanevi:<id>`); hiçbiri kalmazsa yok.
+    const acts = ozelOf(c, id)?.kapali.length ? acts0.filter((a) => !ozelKapali(c, `efsanevi:${a.id}`, id)) : acts0;
+    if (!acts.length) return null;
     return acts === spec2.actions ? spec2 : { ...spec2, actions: acts };
   }
   if (state.map?.dragon?.id === c.id) return DATA.yuva;

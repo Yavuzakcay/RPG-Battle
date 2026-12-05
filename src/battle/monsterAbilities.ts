@@ -9,6 +9,7 @@
  *   (bağlı alan), Hydra başları, zıplama; tur başı/sonu (`monsterTurnEvents`), ölüm patlaması (`deathBurstEvents`),
  *   hasar tepkileri (`damage-effects.ts`: emme, Freeze, Aversion to Fire).
  */
+import { notesOf, ozelKapali, ozelOf } from './ozelCanavar';
 import { forcedMove, MOTION_VERSION } from './motion';
 import { ruleVersion } from './ruleVersion';
 import data from '../../data/canavar-yetenekleri.json';
@@ -95,13 +96,22 @@ const foesOf = (s: BattleState, c: Combatant) =>
 /** Görev D1: kayıt savaşın kural sürümünde (85 ve altı: SRD düzeltmesi öncesi değerler, `data/srd-duzeltme.json`). */
 export const entryOf = (c: Combatant, s?: Pick<BattleState, 'kuralSurumu'>): Entry | undefined =>
   // Görev WS91: Wild Shape/Polymorph biçiminde biçimin kaydı (yetenekler ve pasifler).
-  ((id) => (id ? srdKayit('data/canavar-yetenekleri.json', id, DATA[id], s ? s.kuralSurumu ?? 1 : undefined) : undefined))(formMonsterId(c));
+  ((id) => ozelEntry(c, id ? srdKayit('data/canavar-yetenekleri.json', id, DATA[id], s ? s.kuralSurumu ?? 1 : undefined) : undefined))(formMonsterId(c));
+/** Görev BOSS-ATOLYESI (B, 122+): kayıtlı canavarda kapatılan şablon yetenekleri (`yetenek:<id>`) ve pasifler (`pasif`) yok. */
+function ozelEntry(c: Combatant, e: Entry | undefined): Entry | undefined {
+  const o = ozelOf(c);
+  if (!e || !o || !o.kapali.length) return e;
+  const { passive, ...rest } = e;
+  return { ...rest, ...(e.abilities ? { abilities: e.abilities.filter((a) => !o.kapali.includes(`yetenek:${a.id}`)) } : {}),
+    ...(passive && !o.kapali.includes('pasif') ? { passive } : {}) };
+}
 export const passiveOf = (s: BattleState, c: Combatant): MonsterPassive | undefined => (on(s) ? entryOf(c, s)?.passive : undefined);
 // Yetenekle çağrılan yaratığın (Animate Trees ağacı) özel yeteneği yok (SRD: yalnızca Slam); zincirleme çağırma olmaz.
 // KAPSAM103: sürümlü yetenekler (`surum`: Cloud Giant Misty Step, Gold Dragon Weakening Breath 103+) eski savaşta yok.
 export const abilitiesOf = (s: BattleState, c: Combatant): MonsterAbility[] => (on(s) && !c.summon?.spellId.startsWith('mab:')
   // Görev KATALOG-GUC-TAM (109+): katalog yetenek yamaları ve eklemeleri (`data/katalog-gucler.json`).
-  ? k109Abilities(s, formMonsterId(c), (entryOf(c, s)?.abilities ?? []).filter((a) => !a.surum || ruleVersion(s) >= a.surum)) : []);
+  ? k109Abilities(s, formMonsterId(c), (entryOf(c, s)?.abilities ?? []).filter((a) => !a.surum || ruleVersion(s) >= a.surum))
+    .filter((a) => !ozelKapali(c, `yetenek:${a.id}`)) : []);
 
 /** Kullanılabilir mi (kullanım hakkı, şarj). */
 export function abilityReady(c: Combatant, a: MonsterAbility): boolean {
@@ -149,7 +159,7 @@ export function monsterAbilitySetup(state: BattleState, c0: Combatant, m0?: Mons
   if (p.authority) fx.authority = p.authority.radiusFt;
   if (p.passCreatures || p.swarm) fx.passCreatures = true;
   // Burrow: yer altında ilerler (yaratıkların altından geçer, zorlu arazi yok); Earth Glide / Tunneler: taş ve kayanın içinden.
-  const burrow = ((m0: string[]) => m0.some((u) => /Burrow \d+ ft/.test(u)))(((() => { try { return (m0 ?? getMonster(c.monsterId as string)).unsupported ?? []; } catch { return []; } })()) as string[]);
+  const burrow = ((m0: string[]) => m0.some((u) => /Burrow \d+ ft/.test(u)))(((() => { try { return notesOf(c, m0 ?? getMonster(c.monsterId as string)); } catch { return []; } })()) as string[]);
   // Burrow yalnızca hareketi etkiler (Freedom of Movement değil): yaratıkların altından geçer, zorlu arazi yok.
   if (burrow) { fx.passCreatures = true; fx.burrow = true; }
   if (p.earthGlide || p.tunneler) fx.phase = { difficult: false } as ActiveEffect['phase'];
@@ -171,10 +181,11 @@ export function monsterAbilitySetup(state: BattleState, c0: Combatant, m0?: Mons
   if (Object.keys(res).length) c.resources = { ...c.resources, ...res };
   // SRD "1/Day" saldırıları (eski veride Recharge 6 yaklaşığı): savaşta bir kez (şarj olmaz).
   let m; try { m = m0 ?? getMonster(c.monsterId as string); } catch { m = undefined; }
-  const daily = (m?.unsupported ?? []).filter((u: string) => /: 1\/Day \(Recharge 6 olarak\)/.test(u)).map((u: string) => u.split(':')[0]!.trim());
+  const notes = m ? notesOf(c, m) : [];
+  const daily = notes.filter((u: string) => /: 1\/Day \(Recharge 6 olarak\)/.test(u)).map((u: string) => u.split(':')[0]!.trim());
   if (daily.length) c.attacks = c.attacks.map((a) => (daily.includes(a.name) ? { ...a, recharge: 7 } : a));
   // "N/Day (Recharge X olarak)" N > 1 (Aboleth Dominate Mind 2/Day): savaşta N kez (kalan hak `mab:day:<ad>`).
-  for (const u of (m?.unsupported ?? []) as string[]) {
+  for (const u of notes) {
     const mm = /^(.+?): (\d)\/Day \(Recharge \d olarak\)/.exec(u);
     if (!mm || Number(mm[2]) < 2) continue;
     c.attacks = c.attacks.map((a) => (a.name === mm[1] ? { ...a, recharge: 7 } : a));
