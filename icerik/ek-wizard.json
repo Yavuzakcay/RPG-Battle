@@ -1,0 +1,1407 @@
+{
+  "format": "rpg-battle-icerik",
+  "version": 1,
+  "id": "ek-wizard",
+  "name": {
+    "tr": "Ek alt sınıflar: Wizard",
+    "en": "Extra subclasses: Wizard"
+  },
+  "author": "Kullanıcı (kendi içeriği)",
+  "subclasses": [
+    {
+      "id": "evoker",
+      "class": "wizard",
+      "name": {
+        "tr": "Azap Öğretisi",
+        "en": "Torment Doctrine"
+      },
+      "role": {
+        "tr": "Patlayıcı element etkileri yaratır",
+        "en": "Create Explosive Elemental Effects"
+      },
+      "features": [
+        {
+          "id": "evocation-savant",
+          "level": 3,
+          "name": {
+            "tr": "Azap Bilgini",
+            "en": "Torment Savant"
+          },
+          "description": {
+            "tr": "Evocation okulundan, her biri en çok 2. seviye iki Wizard büyüsü seç ve ücretsiz olarak spellbook'una ekle.\nAyrıca bu sınıfta her yeni büyü slotu seviyesine eriştiğinde, Evocation okulundan bir Wizard büyüsünü ücretsiz olarak spellbook'una ekleyebilirsin. Seçilen büyü, büyü slotun olan bir seviyede olmalıdır.",
+            "en": "Choose two Wizard spells from the Evocation school, each of which must be no higher than level 2, and add them to your spellbook for free.\nIn addition, whenever you gain access to a new level of spell slots in this class, you can add one Wizard spell from the Evocation school to your spellbook for free. The chosen spell must be of a level for which you have spell slots."
+          },
+          "status": "hikaye"
+        },
+        {
+          "id": "potent-cantrip",
+          "level": 3,
+          "name": {
+            "tr": "Güçlü Hile",
+            "en": "Potent Trick"
+          },
+          "description": {
+            "tr": "Hasar veren cantrip'lerin, etkinin asıl yükünden kaçan yaratıkları bile etkiler. Bir yaratığa cantrip yaptığında saldırı zarın ıskalarsa ya da hedef cantrip'e karşı kurtarma zarını başarırsa, hedef cantrip'in hasarının (varsa) yarısını alır, ama cantrip'in başka bir etkisine uğramaz.",
+            "en": "Your damaging cantrips affect even creatures that avoid the brunt of the effect. When you cast a cantrip at a creature and you miss with the attack roll or the target succeeds on a saving throw against the cantrip, the target takes half the cantrip’s damage (if any) but suffers no additional effect from the cantrip."
+          },
+          "status": "calisir",
+          "effect": {
+            "type": "passive",
+            "status": "ok",
+            "trait": "potent-cantrip",
+            "note": "Save'li cantrip'te başarıda da yarı hasar"
+          }
+        },
+        {
+          "id": "sculpt-spells",
+          "level": 6,
+          "name": {
+            "tr": "Büyü Yontma",
+            "en": "Spell Sculpting"
+          },
+          "description": {
+            "tr": "Evocation büyülerinin etkileri içinde görece güvenli cepler yaratabilirsin. Görebildiğin başka yaratıkları etkileyen bir Evocation büyüsü yaptığında, aralarından 1 + büyünün seviyesi kadarını seçebilirsin. Seçilen yaratıklar büyüye karşı kurtarma zarlarını kendiliğinden başarır ve başarılı kurtarmada normalde yarı hasar alacaklarsa hiç hasar almazlar.",
+            "en": "You can create pockets of relative safety within the effects of your evocations. When you cast an Evocation spell that affects other creatures that you can see, you can choose a number of them equal to 1 plus the spell’s level. The chosen creatures automatically succeed on their saving throws against the spell, and they take no damage if they would normally take half damage on a successful save."
+          },
+          "status": "calisir",
+          "effect": {
+            "type": "passive",
+            "status": "ok",
+            "trait": "sculpt-spells",
+            "note": "Evocation alan büyüsünde 1 + büyü seviyesi kadar dost (büyücü dahil, alandakilerden ilk sıradakiler) etkilenmez; seçim otomatik"
+          }
+        },
+        {
+          "id": "empowered-evocation",
+          "level": 10,
+          "name": {
+            "tr": "Güçlendirilmiş Azap",
+            "en": "Empowered Torment"
+          },
+          "description": {
+            "tr": "Evocation okulundan bir Wizard büyüsü yaptığında, büyünün bir hasar zarına INT değiştiricini ekleyebilirsin.",
+            "en": "Whenever you cast a Wizard spell from the Evocation school, you can add your Intelligence modifier to one damage roll of that spell."
+          },
+          "status": "calisir",
+          "effect": {
+            "type": "passive",
+            "status": "ok",
+            "trait": "empowered-evocation",
+            "note": "Evocation büyülerinin hasarına INT (büyü başına bir kez)"
+          }
+        },
+        {
+          "id": "overchannel",
+          "level": 14,
+          "name": {
+            "tr": "Aşırı Yükleme",
+            "en": "Overload"
+          },
+          "description": {
+            "tr": "Büyülerinin gücünü artırabilirsin. 1–5. seviye bir büyü slotuyla hasar veren bir Wizard büyüsü yaptığında, büyüyü yaptığın turda o büyüyle en yüksek hasarı verebilirsin.\nBunu ilk yaptığında olumsuz bir etki yaşamazsın. Uzun dinlenmeyi bitirmeden bu özelliği yeniden kullanırsan, büyüyü yaptıktan hemen sonra büyü slotunun her seviyesi için 2d12 nekrotik hasar alırsın. Bu hasar direnci ve bağışıklığı yok sayar.\nUzun dinlenmeyi bitirmeden bu özelliği her yeniden kullandığında, büyü seviyesi başına nekrotik hasar 1d12 artar.",
+            "en": "You can increase the power of your spells. When you cast a Wizard spell with a spell slot of levels 1–5 that deals damage, you can deal maximum damage with that spell on the turn you cast it.\nThe first time you do so, you suffer no adverse effect. If you use this feature again before you finish a Long Rest, you take 2d12 Necrotic damage for each level of the spell slot immediately after you cast it. This damage ignores Resistance and Immunity.\nEach time you use this feature again before finishing a Long Rest, the Necrotic damage per spell level increases by 1d12."
+          },
+          "status": "calisir",
+          "effect": {
+            "type": "passive",
+            "status": "ok",
+            "trait": "overchannel",
+            "note": "Kuyruk 19 (featuresK19): 1–5. seviye slotla yapılan hasar veren Wizard büyüsünde hasar zarları en yüksek; uzun dinlenmeden önceki her ek kullanımda büyücü slot seviyesi başına (kullanım sayısı)d12 Necrotic alır (direnç yok sayılır)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "siginak-ogretisi",
+      "class": "wizard",
+      "name": {
+        "tr": "Sığınak Öğretisi",
+        "en": "Shelter Doctrine"
+      },
+      "role": {
+        "tr": "Büyülü Kalkan / Savunma",
+        "en": "Büyülü Kalkan / Savunma"
+      },
+      "features": [
+        {
+          "id": "buyulu-kalkan",
+          "level": 2,
+          "name": {
+            "tr": "Sihir Zırhı",
+            "en": "Magic Armor"
+          },
+          "description": {
+            "tr": "Koruma büyüsü atınca (2xSeviye + Int) HP'li kalkan belirir; hasarı önce o emer.",
+            "en": "Koruma büyüsü atınca (2xSeviye + Int) HP'li kalkan belirir; hasarı önce o emer."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "gecicCan",
+              "tetik": "savasBasi",
+              "miktar": "$lvl+$lvl+$int"
+            }
+          ]
+        },
+        {
+          "id": "kalkan-aktarimi",
+          "level": 6,
+          "name": {
+            "tr": "Siper Uzatma",
+            "en": "Cover Extension"
+          },
+          "description": {
+            "tr": "30 ft içindeki dost hasar aldığında Tepkiyle kalkanını araya sokup hasarı emdirirsin.",
+            "en": "30 ft içindeki dost hasar aldığında Tepkiyle kalkanını araya sokup hasarı emdirirsin."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "tepki",
+              "olay": "dostaIsabet",
+              "etki": "hasarAzalt",
+              "miktar": "$lvl+$lvl+$int",
+              "menzilFt": 30
+            }
+          ]
+        },
+        {
+          "id": "gelismis-koruma",
+          "level": 10,
+          "name": {
+            "tr": "Sağlam Siper",
+            "en": "Sturdy Cover"
+          },
+          "description": {
+            "tr": "Counterspell ve Dispel Magic atarken Proficiency zarına eklenir.",
+            "en": "Counterspell ve Dispel Magic atarken Proficiency zarına eklenir."
+          },
+          "status": "hikaye"
+        },
+        {
+          "id": "buyu-direnci",
+          "level": 14,
+          "name": {
+            "tr": "Muska Sahibi",
+            "en": "Talisman Bearer"
+          },
+          "description": {
+            "tr": "Büyülere karşı kurtarma zarlarına kalıcı Avantaj ve büyü hasarlarına Direnç alırsın.",
+            "en": "Büyülere karşı kurtarma zarlarına kalıcı Avantaj ve büyü hasarlarına Direnç alırsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "zarEtkisi",
+              "tetik": "pasif",
+              "avantaj": [
+                "kurtulma"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kehanet-ogretisi",
+      "class": "wizard",
+      "name": {
+        "tr": "Kehanet Öğretisi",
+        "en": "Prophecy Doctrine"
+      },
+      "role": {
+        "tr": "Kader Mührü / Zar Kontrolü",
+        "en": "Kader Mührü / Zar Kontrolü"
+      },
+      "features": [
+        {
+          "id": "kader-muhru",
+          "level": 2,
+          "name": {
+            "tr": "Kader Mührü",
+            "en": "Seal of Fate"
+          },
+          "description": {
+            "tr": "Uzun dinlenmede havuzda 2 adet d20 saklarsın; görülen bir zar yerine bu zarlardan birini yazdırırsın.",
+            "en": "Uzun dinlenmede havuzda 2 adet d20 saklarsın; görülen bir zar yerine bu zarlardan birini yazdırırsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "zarMuhru",
+              "sayi": 2,
+              "kim": [
+                "kendi",
+                "dost",
+                "dusman"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "uzman-kahin",
+          "level": 6,
+          "name": {
+            "tr": "Uzman Kahin",
+            "en": "Expert Seer"
+          },
+          "description": {
+            "tr": "Kehanet büyüsü attığında, harcanandan daha düşük seviyeli bir büyü yuvasını geri kazanırsın.",
+            "en": "Kehanet büyüsü attığında, harcanandan daha düşük seviyeli bir büyü yuvasını geri kazanırsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "yuvaGeriKazan",
+              "tetik": "buyuYuvasi",
+              "enCokSeviye": 5
+            }
+          ]
+        },
+        {
+          "id": "ucuncu-goz",
+          "level": 10,
+          "name": {
+            "tr": "Beşinci Duyu",
+            "en": "Fifth Sense"
+          },
+          "description": {
+            "tr": "60 ft Darkvision, Görünmezleri Görme veya Ruhani Düzlemi görme duyularını açarsın.",
+            "en": "60 ft Darkvision, Görünmezleri Görme veya Ruhani Düzlemi görme duyularını açarsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "algi",
+              "karanlikGorusFt": 60,
+              "gorunmezGor": true,
+              "sure": "kalici"
+            }
+          ]
+        },
+        {
+          "id": "yuce-kehanet",
+          "level": 14,
+          "name": {
+            "tr": "Ulu Önsezi",
+            "en": "Great Foresight"
+          },
+          "description": {
+            "tr": "Kader Mührü havuzundaki saklanan zar sayısı 2'den 3'e çıkar.",
+            "en": "Kader Mührü havuzundaki saklanan zar sayısı 2'den 3'e çıkar."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "zarMuhru",
+              "sayi": 1,
+              "kim": [
+                "kendi",
+                "dost",
+                "dusman"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diriltme-ogretisi",
+      "class": "wizard",
+      "name": {
+        "tr": "Diriltme Öğretisi",
+        "en": "Resurrection Doctrine"
+      },
+      "role": {
+        "tr": "Ölümsüz Ordusu / Can Emme",
+        "en": "Ölümsüz Ordusu / Can Emme"
+      },
+      "features": [
+        {
+          "id": "karanlik-hasat",
+          "level": 2,
+          "name": {
+            "tr": "Kara Orak",
+            "en": "Black Scythe"
+          },
+          "description": {
+            "tr": "Büyüyle öldürünce (Yuva Seviyesi x 2) can yeniler (Nekromansi ise 3 katı).",
+            "en": "Büyüyle öldürünce (Yuva Seviyesi x 2) can yeniler (Nekromansi ise 3 katı)."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "iyilestirme",
+              "tetik": "oldurunce",
+              "hedef": "kendi",
+              "miktar": "$lvl+$lvl"
+            }
+          ]
+        },
+        {
+          "id": "olumsuz-ordusu",
+          "level": 6,
+          "name": {
+            "tr": "Ölümsüz Ordusu",
+            "en": "Army of the Undead"
+          },
+          "description": {
+            "tr": "Fazladan 1 Zombi kaldırırsın; Zombilerin HP'si +Seviye artar, hasara Prof. eklenir.",
+            "en": "Fazladan 1 Zombi kaldırırsın; Zombilerin HP'si +Seviye artar, hasara Prof. eklenir."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "cagirGuclendir",
+              "gecicCan": "$lvl",
+              "ekHasar": "$pb"
+            }
+          ]
+        },
+        {
+          "id": "ruhani-bagisiklik",
+          "level": 10,
+          "name": {
+            "tr": "Ruhani Bağışıklık",
+            "en": "Spiritual Immunity"
+          },
+          "description": {
+            "tr": "Nekrotik direnci alır, Maksimum HP hiçbir büyüyle düşürülemez.",
+            "en": "Nekrotik direnci alır, Maksimum HP hiçbir büyüyle düşürülemez."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "direnc",
+              "turler": [
+                "necrotic"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "olumsuz-efendisi",
+          "level": 14,
+          "name": {
+            "tr": "Ölümsüz Efendisi",
+            "en": "Master of the Undead"
+          },
+          "description": {
+            "tr": "Karşılaştığı yabancı bir Ölümsüzü kalıcı zihinsel kontrolü altına alabilir.",
+            "en": "Karşılaştığı yabancı bir Ölümsüzü kalıcı zihinsel kontrolü altına alabilir."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "kontrolEt",
+              "tetik": "eylem",
+              "hedef": "dusman",
+              "save": {
+                "yetenek": "wis",
+                "dc": "buyu"
+              },
+              "sure": "kalici",
+              "turler": "undead"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tezahur-ogretisi",
+      "class": "wizard",
+      "name": {
+        "tr": "Tezahür Öğretisi",
+        "en": "Manifestation Doctrine"
+      },
+      "role": {
+        "tr": "Işınlanma / Sağlam Yoldaş",
+        "en": "Işınlanma / Sağlam Yoldaş"
+      },
+      "features": [
+        {
+          "id": "kucuk-cagrim",
+          "level": 2,
+          "name": {
+            "tr": "Çağrı Hüneri",
+            "en": "Summoning Skill"
+          },
+          "description": {
+            "tr": "Eylemle 10 ft mesafede 10 lb altı büyülü cansız bir nesne yoktan var edersin.",
+            "en": "Eylemle 10 ft mesafede 10 lb altı büyülü cansız bir nesne yoktan var edersin."
+          },
+          "status": "hikaye"
+        },
+        {
+          "id": "kutupsal-yer-degisimi",
+          "level": 6,
+          "name": {
+            "tr": "Kutupsal Yer Değişimi",
+            "en": "Polar Swap"
+          },
+          "description": {
+            "tr": "Eylemle 30 ft uzağa ışınlanır veya oradaki razı dostunla anında yer değiştirirsin.",
+            "en": "Eylemle 30 ft uzağa ışınlanır veya oradaki razı dostunla anında yer değiştirirsin."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "isinlan",
+              "tetik": "eylem",
+              "mesafeFt": 30
+            }
+          ]
+        },
+        {
+          "id": "sarsilmaz-odak",
+          "level": 10,
+          "name": {
+            "tr": "Kararlı Çağrı",
+            "en": "Steady Summoning"
+          },
+          "description": {
+            "tr": "Çağırma büyülerine odaklanmışken alınan darbeler konsantrasyonunu asla bozamaz.",
+            "en": "Çağırma büyülerine odaklanmışken alınan darbeler konsantrasyonunu asla bozamaz."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "koruma",
+              "konsantrasyonAvantaji": true,
+              "sure": "kalici"
+            }
+          ]
+        },
+        {
+          "id": "dayanikli-hizmetkar",
+          "level": 14,
+          "name": {
+            "tr": "Sadık Hizmetkar",
+            "en": "Loyal Servant"
+          },
+          "description": {
+            "tr": "Çağırdığın tüm yaratıklar sahaya fazladan 30 Geçici Can (Temp HP) ile çıkar.",
+            "en": "Çağırdığın tüm yaratıklar sahaya fazladan 30 Geçici Can (Temp HP) ile çıkar."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "cagirGuclendir",
+              "gecicCan": "30"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aldatma-ogretisi",
+      "class": "wizard",
+      "name": {
+        "tr": "Aldatma Öğretisi",
+        "en": "Deception Doctrine"
+      },
+      "role": {
+        "tr": "Zihin Kilidi / İkiz Büyüleme",
+        "en": "Zihin Kilidi / İkiz Büyüleme"
+      },
+      "features": [
+        {
+          "id": "hipnotik-bakis",
+          "level": 2,
+          "name": {
+            "tr": "Büyüleyici Nazar",
+            "en": "Bewitching Gaze"
+          },
+          "description": {
+            "tr": "5 ft içindeki hedefe bakar, Wis save atamazsa hızı 0 olur ve Eylemsiz kalır.",
+            "en": "5 ft içindeki hedefe bakar, Wis save atamazsa hızı 0 olur ve Eylemsiz kalır."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "durumUygula",
+              "tetik": "eylem",
+              "hedef": "dusman",
+              "durum": "Incapacitated",
+              "save": {
+                "yetenek": "wis",
+                "dc": "buyu"
+              },
+              "sure": 1
+            }
+          ]
+        },
+        {
+          "id": "icgudusel-sapma",
+          "level": 6,
+          "name": {
+            "tr": "İçgüdüsel Sapma",
+            "en": "Instinctive Deflection"
+          },
+          "description": {
+            "tr": "Saldırgana Tepki atar; save atamazsa saldırıyı menzildeki başka hedefe saptırır.",
+            "en": "Saldırgana Tepki atar; save atamazsa saldırıyı menzildeki başka hedefe saptırır."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "tepki",
+              "olay": "banaIsabet",
+              "etki": "yonlendir",
+              "menzilFt": 30
+            }
+          ]
+        },
+        {
+          "id": "ikiz-buyuleme",
+          "level": 10,
+          "name": {
+            "tr": "Çift Tılsım",
+            "en": "Double Charm"
+          },
+          "description": {
+            "tr": "Tek hedefli Büyüleme büyüsü atınca aynı anda menzildeki 2 hedefe birden vurur.",
+            "en": "Tek hedefli Büyüleme büyüsü atınca aynı anda menzildeki 2 hedefe birden vurur."
+          },
+          "status": "kismi",
+          "ilkeller": [
+            {
+              "tur": "buyuDegisimi",
+              "ikiz": true,
+              "okul": "Enchantment"
+            }
+          ]
+        },
+        {
+          "id": "zihin-degisimi",
+          "level": 14,
+          "name": {
+            "tr": "Zihin Değişimi",
+            "en": "Mind Change"
+          },
+          "description": {
+            "tr": "Büyülenen hedefin büyü bitince sana karşı tehdit/ öfke geliştirmesini engeller.",
+            "en": "Büyülenen hedefin büyü bitince sana karşı tehdit/ öfke geliştirmesini engeller."
+          },
+          "status": "hikaye"
+        }
+      ]
+    },
+    {
+      "id": "serap-ogretisi",
+      "class": "wizard",
+      "name": {
+        "tr": "Serap Öğretisi",
+        "en": "Mirage Doctrine"
+      },
+      "role": {
+        "tr": "Zihin Karışıklığı / Taktiksel Duvar",
+        "en": "Zihin Karışıklığı / Taktiksel Duvar"
+      },
+      "features": [
+        {
+          "id": "gelismis-illuzyon",
+          "level": 2,
+          "name": {
+            "tr": "Usta Aldanış",
+            "en": "Master Delusion"
+          },
+          "description": {
+            "tr": "Küçük İllüzyon büyüsüyle hem ses hem görüntüyü aynı anda yaratabilirsin.",
+            "en": "Küçük İllüzyon büyüsüyle hem ses hem görüntüyü aynı anda yaratabilirsin."
+          },
+          "status": "hikaye"
+        },
+        {
+          "id": "zihin-karisikligi",
+          "level": 6,
+          "name": {
+            "tr": "Zihin Karışıklığı",
+            "en": "Mind Confusion"
+          },
+          "description": {
+            "tr": "Düşmana serap eker; hedef 1 tur Sersemler (Stun) veya dostuna saldırır.",
+            "en": "Düşmana serap eker; hedef 1 tur Sersemler (Stun) veya dostuna saldırır."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "durumUygula",
+              "tetik": "eylem",
+              "hedef": "dusman",
+              "durum": "Stunned",
+              "save": {
+                "yetenek": "wis",
+                "dc": "buyu"
+              },
+              "sure": 1
+            }
+          ]
+        },
+        {
+          "id": "illuzyon-kopya",
+          "level": 10,
+          "name": {
+            "tr": "Sahte Ben",
+            "en": "False Self"
+          },
+          "description": {
+            "tr": "Saldırı isabet ettiğinde Tepkiyle araya kopya sokup saldırıyı OTOMATİK ISKALATIRSIN.",
+            "en": "Saldırı isabet ettiğinde Tepkiyle araya kopya sokup saldırıyı OTOMATİK ISKALATIRSIN."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "tepki",
+              "olay": "banaIsabet",
+              "etki": "iskalat"
+            }
+          ]
+        },
+        {
+          "id": "taktiksel-duvar",
+          "level": 14,
+          "name": {
+            "tr": "Taktiksel Duvar",
+            "en": "Tactical Wall"
+          },
+          "description": {
+            "tr": "İllüzyonu somutlaştırarak haritada 1 dk boyunca geçilmez Fiziksel Engel kurarsın.",
+            "en": "İllüzyonu somutlaştırarak haritada 1 dk boyunca geçilmez Fiziksel Engel kurarsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "yuzeyOlustur",
+              "tetik": "eylem",
+              "yuzey": "engel:cizili-duvar",
+              "yaricapFt": 0,
+              "menzilFt": 30,
+              "sure": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "simya-ogretisi",
+      "class": "wizard",
+      "name": {
+        "tr": "Simya Öğretisi",
+        "en": "Alchemy Doctrine"
+      },
+      "role": {
+        "tr": "Madde Dönüşümü / Felsefe Taşı",
+        "en": "Madde Dönüşümü / Felsefe Taşı"
+      },
+      "features": [
+        {
+          "id": "kucuk-simya",
+          "level": 2,
+          "name": {
+            "tr": "Eser Dönüşümü",
+            "en": "Opus Transmutation"
+          },
+          "description": {
+            "tr": "Ahşap, taş, demir ve gümüş maddeleri ritüelle birbirine dönüştürürsün.",
+            "en": "Ahşap, taş, demir ve gümüş maddeleri ritüelle birbirine dönüştürürsün."
+          },
+          "status": "hikaye"
+        },
+        {
+          "id": "felsefe-tasi",
+          "level": 6,
+          "name": {
+            "tr": "Felsefe Taşı",
+            "en": "Philosopher's Stone"
+          },
+          "description": {
+            "tr": "Taş üretir; taşıyana +10 ft hız, Con save yetkinliği veya element direnci sağlar.",
+            "en": "Taş üretir; taşıyana +10 ft hız, Con save yetkinliği veya element direnci sağlar."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "hiz",
+              "artiFt": 10
+            }
+          ]
+        },
+        {
+          "id": "sekil-degistirici",
+          "level": 10,
+          "name": {
+            "tr": "Çok Yüzlü",
+            "en": "Many-Faced"
+          },
+          "description": {
+            "tr": "Kendine yuva harcamadan Dönüşüm (Polymorph) uygularsın.",
+            "en": "Kendine yuva harcamadan Dönüşüm (Polymorph) uygularsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "kaynak",
+              "id": "bicim",
+              "sayi": 1,
+              "yenilenme": "uzun"
+            },
+            {
+              "tur": "buyuVer",
+              "buyular": [
+                "Polymorph"
+              ],
+              "bedava": {
+                "id": "bicim"
+              },
+              "yalnizKendine": true
+            }
+          ]
+        },
+        {
+          "id": "buyuk-basyapit",
+          "level": 14,
+          "name": {
+            "tr": "Büyük Başyapıt",
+            "en": "Great Masterpiece"
+          },
+          "description": {
+            "tr": "Taşı tüketerek bir nesneyi altına çevirir, lanetleri siler veya ölü diriltirsin.",
+            "en": "Taşı tüketerek bir nesneyi altına çevirir, lanetleri siler veya ölü diriltirsin."
+          },
+          "status": "hikaye"
+        }
+      ]
+    },
+    {
+      "id": "kilic-sarkisi-ogretisi",
+      "class": "wizard",
+      "name": {
+        "tr": "Keskin Ezgi Öğretisi",
+        "en": "Keen Melody Doctrine"
+      },
+      "role": {
+        "tr": "Büyülü Düello / Yakın Dövüş",
+        "en": "Büyülü Düello / Yakın Dövüş"
+      },
+      "features": [
+        {
+          "id": "kilic-sarkisi",
+          "level": 2,
+          "name": {
+            "tr": "Keskin Tını",
+            "en": "Keen Resonance"
+          },
+          "description": {
+            "tr": "Moda geçince AC'ye ve Konsantrasyona Int ekler, yürüme hızı +10 ft artar.",
+            "en": "Moda geçince AC'ye ve Konsantrasyona Int ekler, yürüme hızı +10 ft artar."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "bicim",
+              "id": "sarki",
+              "tetik": "bonus",
+              "sure": 10,
+              "acBonusu": "$int",
+              "hizFt": 10
+            }
+          ]
+        },
+        {
+          "id": "promosyon-saldiri",
+          "level": 6,
+          "name": {
+            "tr": "İkinci Vuruş",
+            "en": "Second Strike"
+          },
+          "description": {
+            "tr": "Turda 2 saldırı yapıp bu vuruşlardan birinin yerine cantrip büyü atabilirsin.",
+            "en": "Turda 2 saldırı yapıp bu vuruşlardan birinin yerine cantrip büyü atabilirsin."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "ekSaldiri",
+              "tetik": "pasif",
+              "saldiriSayisi": 2
+            }
+          ]
+        },
+        {
+          "id": "savunma-sarkisi",
+          "level": 10,
+          "name": {
+            "tr": "Siper Ezgisi",
+            "en": "Cover Melody"
+          },
+          "description": {
+            "tr": "Hasar alınca yuva yakıp (Yuva Seviyesi x 5) kadar hasarı tamamen silersin.",
+            "en": "Hasar alınca yuva yakıp (Yuva Seviyesi x 5) kadar hasarı tamamen silersin."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "tepki",
+              "olay": "banaIsabet",
+              "etki": "iskalat"
+            }
+          ]
+        },
+        {
+          "id": "zafer-sarkisi",
+          "level": 14,
+          "name": {
+            "tr": "Galibiyet Ezgisi",
+            "en": "Melody of Triumph"
+          },
+          "description": {
+            "tr": "Kılıç şarkısındayken yakın dövüş silah hasarına Intelligence modunu eklersin.",
+            "en": "Kılıç şarkısındayken yakın dövüş silah hasarına Intelligence modunu eklersin."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "ekHasar",
+              "zar": "$int",
+              "hasarTuru": "slashing",
+              "saldiri": "silah"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uzay-bukme-ogretisi",
+      "class": "wizard",
+      "name": {
+        "tr": "Uzay Bükme Öğretisi",
+        "en": "Space-Bending Doctrine"
+      },
+      "role": {
+        "tr": "Yerçekimi / Alan Kontrolü",
+        "en": "Yerçekimi / Alan Kontrolü"
+      },
+      "features": [
+        {
+          "id": "yogunluk-ayari",
+          "level": 2,
+          "name": {
+            "tr": "Ağırlık Ayarı",
+            "en": "Weight Adjustment"
+          },
+          "description": {
+            "tr": "Nesne/yaratığın ağırlığını 2 katına çıkarır (hız -10 ft) veya yarıya indirir (zıplama x2).",
+            "en": "Nesne/yaratığın ağırlığını 2 katına çıkarır (hız -10 ft) veya yarıya indirir (zıplama x2)."
+          },
+          "status": "hikaye"
+        },
+        {
+          "id": "yercekimi-itisi",
+          "level": 6,
+          "name": {
+            "tr": "Yerçekimi İtişi",
+            "en": "Gravity Push"
+          },
+          "description": {
+            "tr": "Büyü isabet ettiğinde hedefi istediğin bir yöne 5 ft fiziksel kaydırırsın.",
+            "en": "Büyü isabet ettiğinde hedefi istediğin bir yöne 5 ft fiziksel kaydırırsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "zorlaHareket",
+              "tetik": "isabet",
+              "yon": "it",
+              "mesafeFt": 5,
+              "turdaBir": true
+            }
+          ]
+        },
+        {
+          "id": "siddetli-cekim",
+          "level": 10,
+          "name": {
+            "tr": "Hırçın Çekim",
+            "en": "Unruly Pull"
+          },
+          "description": {
+            "tr": "Vurulan veya düşen hedefe Tepkiyle yerçekimini büküp +2d10 hasar aldırırsın.",
+            "en": "Vurulan veya düşen hedefe Tepkiyle yerçekimini büküp +2d10 hasar aldırırsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "hasar",
+              "tetik": "eylem",
+              "hedef": "dusman",
+              "menzilFt": 60,
+              "zar": "2d10",
+              "hasarTuru": "force"
+            }
+          ]
+        },
+        {
+          "id": "olay-ufku",
+          "level": 14,
+          "name": {
+            "tr": "Dönüşsüz Eşik",
+            "en": "Threshold of No Return"
+          },
+          "description": {
+            "tr": "30 ft yerçekimi kuyusu açar; hız düşer, tur başı 2d10 Güç yer ve hedefler yere serilir.",
+            "en": "30 ft yerçekimi kuyusu açar; hız düşer, tur başı 2d10 Güç yer ve hedefler yere serilir."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "kaynak",
+              "id": "olay-ufku",
+              "sayi": 1,
+              "yenilenme": "uzun"
+            },
+            {
+              "tur": "yuzeyOlustur",
+              "tetik": "eylem",
+              "yuzey": "alan",
+              "yaricapFt": 30,
+              "menzilFt": 60,
+              "sure": 3,
+              "zaman": [
+                "girince",
+                "turBasi"
+              ],
+              "hasar": "2d10",
+              "hasarTuru": "force",
+              "zorluArazi": true,
+              "durum": "Prone",
+              "save": {
+                "yetenek": "str",
+                "dc": "buyu"
+              },
+              "kaynak": {
+                "id": "olay-ufku",
+                "maliyet": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "harp-ogretisi",
+      "class": "wizard",
+      "name": {
+        "tr": "Harp Öğretisi",
+        "en": "War Doctrine"
+      },
+      "role": {
+        "tr": "Taktik Savunma & İnisiyatif",
+        "en": "Taktik Savunma & İnisiyatif"
+      },
+      "features": [
+        {
+          "id": "taktiksel-sapma",
+          "level": 2,
+          "name": {
+            "tr": "Taktiksel Sapma",
+            "en": "Tactical Deflection"
+          },
+          "description": {
+            "tr": "İnisiyatife Int ekler; vurulunca Tepkiyle AC'ye +2 veya Save'e +4 ekler.",
+            "en": "İnisiyatife Int ekler; vurulunca Tepkiyle AC'ye +2 veya Save'e +4 ekler."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "zarEtkisi",
+              "tetik": "pasif",
+              "inisiyatifBonusu": "$int"
+            },
+            {
+              "tur": "tepki",
+              "olay": "banaIsabet",
+              "etki": "acBonusu",
+              "miktar": "2"
+            }
+          ]
+        },
+        {
+          "id": "guc-deposu",
+          "level": 6,
+          "name": {
+            "tr": "Kudret Birikimi",
+            "en": "Power Accumulation"
+          },
+          "description": {
+            "tr": "Karşı büyü yaptıkça güç depolar, hasara (Seviye/2) Güç eklersin.",
+            "en": "Karşı büyü yaptıkça güç depolar, hasara (Seviye/2) Güç eklersin."
+          },
+          "status": "kismi",
+          "ilkeller": [
+            {
+              "tur": "gucDeposu",
+              "olay": "buyuYuvasi",
+              "zar": "1d6",
+              "enCok": 3
+            }
+          ]
+        },
+        {
+          "id": "dayanikli-buyu",
+          "level": 10,
+          "name": {
+            "tr": "Kalıcı Büyü",
+            "en": "Lasting Spell"
+          },
+          "description": {
+            "tr": "Konsantrasyon boyunca kalıcı +2 AC ve tüm kurtarma zarlarına +2 bonus alırsın.",
+            "en": "Konsantrasyon boyunca kalıcı +2 AC ve tüm kurtarma zarlarına +2 bonus alırsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "zarEtkisi",
+              "tetik": "pasif",
+              "acBonusu": "2",
+              "kurtulmaBonusu": "2",
+              "kosul": [
+                "konsantrasyon"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "misillemeli-sapma",
+          "level": 14,
+          "name": {
+            "tr": "Misillemeli Sapma",
+            "en": "Retaliatory Deflection"
+          },
+          "description": {
+            "tr": "Tepki kalkanı açınca 60 ft'teki 3 hedefe (Seviye/2) Güç fırlatırsın.",
+            "en": "Tepki kalkanı açınca 60 ft'teki 3 hedefe (Seviye/2) Güç fırlatırsın."
+          },
+          "status": "hikaye"
+        }
+      ]
+    },
+    {
+      "id": "hattat-ogretisi",
+      "class": "wizard",
+      "name": {
+        "tr": "Hattat Öğretisi",
+        "en": "Calligrapher Doctrine"
+      },
+      "role": {
+        "tr": "Büyülü Kitap / Hasar Dönüşümü",
+        "en": "Büyülü Kitap / Hasar Dönüşümü"
+      },
+      "features": [
+        {
+          "id": "buyulu-kitap",
+          "level": 2,
+          "name": {
+            "tr": "Canlı Kitap",
+            "en": "Living Book"
+          },
+          "description": {
+            "tr": "Kitaptaki aynı seviyeli büyünün hasar türünü (örn: Ateş yerine Şimşek) anlık aktarırsın.",
+            "en": "Kitaptaki aynı seviyeli büyünün hasar türünü (örn: Ateş yerine Şimşek) anlık aktarırsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "buyuDegisimi",
+              "yeniTur": "lightning"
+            }
+          ]
+        },
+        {
+          "id": "kitabin-ruhu",
+          "level": 6,
+          "name": {
+            "tr": "Kitabın Ruhu",
+            "en": "Spirit of the Book"
+          },
+          "description": {
+            "tr": "Kitabın zihnini çağırır, büyüleri kendi durduğun yerden değil kitabın bulunduğu altıgenden ateşlersin.",
+            "en": "Kitabın zihnini çağırır, büyüleri kendi durduğun yerden değil kitabın bulunduğu altıgenden ateşlersin."
+          },
+          "status": "kismi",
+          "ilkeller": [
+            {
+              "tur": "buyuDegisimi",
+              "cikisCagri": true
+            }
+          ]
+        },
+        {
+          "id": "usta-yazici",
+          "level": 10,
+          "name": {
+            "tr": "Baş Kâtip",
+            "en": "Head Scribe"
+          },
+          "description": {
+            "tr": "Her uzun dinlenmede 1. veya 2. seviye bedava Büyü Parşömeni (Scroll) üretirsin.",
+            "en": "Her uzun dinlenmede 1. veya 2. seviye bedava Büyü Parşömeni (Scroll) üretirsin."
+          },
+          "status": "hikaye"
+        },
+        {
+          "id": "zihinsel-fedakarlik",
+          "level": 14,
+          "name": {
+            "tr": "Zihinsel Fedakarlık",
+            "en": "Mental Sacrifice"
+          },
+          "description": {
+            "tr": "Ölümcül hasar alınca kitaptan büyü devre dışı bırakarak TÜM HASARI İPTAL EDERSİN.",
+            "en": "Ölümcül hasar alınca kitaptan büyü devre dışı bırakarak TÜM HASARI İPTAL EDERSİN."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "olumdenDon",
+              "hp": "yari"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zamanalti-ogretisi",
+      "class": "wizard",
+      "name": {
+        "tr": "Zamanaltı Öğretisi",
+        "en": "Undertime Doctrine"
+      },
+      "role": {
+        "tr": "Zamansal Kayma / Dondurma",
+        "en": "Zamansal Kayma / Dondurma"
+      },
+      "features": [
+        {
+          "id": "zamansal-kayma",
+          "level": 2,
+          "name": {
+            "tr": "Vakit Kaydırma",
+            "en": "Time Shifting"
+          },
+          "description": {
+            "tr": "İnisiyatife Int ekler; 30 ft içindeki herhangi bir saldırı/save zarını yeniden attırırsın.",
+            "en": "İnisiyatife Int ekler; 30 ft içindeki herhangi bir saldırı/save zarını yeniden attırırsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "zarEtkisi",
+              "tetik": "pasif",
+              "inisiyatifBonusu": "$int"
+            },
+            {
+              "tur": "tepki",
+              "olay": "zarTesti",
+              "etki": "zorlaSonuc",
+              "sonuc": "basarisiz",
+              "kim": "dusman",
+              "menzilFt": 30
+            }
+          ]
+        },
+        {
+          "id": "anlik-durgunluk",
+          "level": 6,
+          "name": {
+            "tr": "Ani Donuş",
+            "en": "Sudden Freeze"
+          },
+          "description": {
+            "tr": "60 ft içindeki yaratığı Con save atamazsa sonraki turuna kadar zaman küresinde dondurursun.",
+            "en": "60 ft içindeki yaratığı Con save atamazsa sonraki turuna kadar zaman küresinde dondurursun."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "durumUygula",
+              "tetik": "eylem",
+              "hedef": "dusman",
+              "menzilFt": 60,
+              "durum": "Incapacitated",
+              "save": {
+                "yetenek": "con",
+                "dc": "buyu"
+              },
+              "sure": 1
+            }
+          ]
+        },
+        {
+          "id": "buyu-muhurleme",
+          "level": 10,
+          "name": {
+            "tr": "Büyü Mühürleme",
+            "en": "Spell Sealing"
+          },
+          "description": {
+            "tr": "4. seviye altı bir büyüyü boncuğa hapseder; savaş sonuna kadar kendin veya dostun anında patlatır.",
+            "en": "4. seviye altı bir büyüyü boncuğa hapseder; savaş sonuna kadar kendin veya dostun anında patlatır."
+          },
+          "status": "kismi",
+          "ilkeller": [
+            {
+              "tur": "buyuSakla",
+              "ateslemeEylemi": "serbest",
+              "enCokSeviye": 3
+            }
+          ]
+        },
+        {
+          "id": "yakinsayan-gelecek",
+          "level": 14,
+          "name": {
+            "tr": "Birleşen Yarınlar",
+            "en": "Converging Tomorrows"
+          },
+          "description": {
+            "tr": "Gördüğün bir zarın sonucunu doğrudan Başarılı veya Başarısız yaparsın (Bedel: 1 Yorgunluk).",
+            "en": "Gördüğün bir zarın sonucunu doğrudan Başarılı veya Başarısız yaparsın (Bedel: 1 Yorgunluk)."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "tepki",
+              "olay": "zarTesti",
+              "etki": "zorlaSonuc",
+              "sonuc": "basari",
+              "kim": "dost",
+              "menzilFt": 60
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "anka-ogretisi",
+      "class": "wizard",
+      "name": {
+        "tr": "Anka Öğretisi",
+        "en": "Phoenix Doctrine"
+      },
+      "role": {
+        "tr": "Küllerin Şifası / Döngüsel Alev",
+        "en": "Küllerin Şifası / Döngüsel Alev"
+      },
+      "features": [
+        {
+          "id": "kizil-odak",
+          "level": 2,
+          "name": {
+            "tr": "Kızıl Odak",
+            "en": "Crimson Focus"
+          },
+          "description": {
+            "tr": "Alan etkili ateş büyülerinin menzili +30 ft artar; ateşle düşman yere serince sonraki tur hızın +10 ft artar.",
+            "en": "Alan etkili ateş büyülerinin menzili +30 ft artar; ateşle düşman yere serince sonraki tur hızın +10 ft artar."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "buyuDegisimi",
+              "hasarTurleri": [
+                "fire"
+              ],
+              "menzilEkiFt": 30
+            }
+          ]
+        },
+        {
+          "id": "kullerin-sifasi",
+          "level": 6,
+          "name": {
+            "tr": "Küllerin Şifası",
+            "en": "Healing of the Ashes"
+          },
+          "description": {
+            "tr": "Dostun olduğu alana ateş büyüsü atınca dost zarar görmez; harcanan yuva başına 1d6+Int can yeniler.",
+            "en": "Dostun olduğu alana ateş büyüsü atınca dost zarar görmez; harcanan yuva başına 1d6+Int can yeniler."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "iyilestirme",
+              "tetik": "bonus",
+              "hedef": "dostVeyaKendi",
+              "miktar": "1d6+$int"
+            }
+          ]
+        },
+        {
+          "id": "alev-kanatli-kacis",
+          "level": 10,
+          "name": {
+            "tr": "Alev Kanatlı Kaçış",
+            "en": "Flame-Winged Escape"
+          },
+          "description": {
+            "tr": "Hasar alınca Tepkiyle geride 2d8 ateş patlaması bırakıp 30 ft boş kareye fırsatsız ışınlanırsın.",
+            "en": "Hasar alınca Tepkiyle geride 2d8 ateş patlaması bırakıp 30 ft boş kareye fırsatsız ışınlanırsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "isinlan",
+              "tetik": "serbest",
+              "mesafeFt": 30
+            },
+            {
+              "tur": "ucus",
+              "id": "ucus-anka",
+              "tetik": "bonus",
+              "hizFt": "yurume",
+              "sure": 10,
+              "kullanim": {
+                "sayi": 1,
+                "yenilenme": "uzun"
+              }
+            }
+          ]
+        },
+        {
+          "id": "anka-kiyameti",
+          "level": 14,
+          "name": {
+            "tr": "Anka Kıyameti",
+            "en": "Phoenix Apocalypse"
+          },
+          "description": {
+            "tr": "Can 0 olunca infilak edersin (30 ft'e 8d6 Ateş + 4d6 Radiant); sonraki tur küllerden %50 canla dönersin.",
+            "en": "Can 0 olunca infilak edersin (30 ft'e 8d6 Ateş + 4d6 Radiant); sonraki tur küllerden %50 canla dönersin."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "olumdenDon",
+              "hp": "yari"
+            },
+            {
+              "tur": "hasar",
+              "tetik": "eylem",
+              "hedef": "alan",
+              "menzilFt": 0,
+              "yaricapFt": 30,
+              "zar": "8d6",
+              "hasarTuru": "fire",
+              "save": {
+                "yetenek": "dex",
+                "dc": "buyu",
+                "yari": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

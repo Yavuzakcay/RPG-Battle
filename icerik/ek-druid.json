@@ -1,0 +1,1007 @@
+{
+  "format": "rpg-battle-icerik",
+  "version": 1,
+  "id": "ek-druid",
+  "name": {
+    "tr": "Ek alt sınıflar: Druid",
+    "en": "Extra subclasses: Druid"
+  },
+  "author": "Kullanıcı (kendi içeriği)",
+  "subclasses": [
+    {
+      "id": "circle-of-the-land",
+      "class": "druid",
+      "name": {
+        "tr": "Toprak Çemberi",
+        "en": "Circle of the Land"
+      },
+      "role": {
+        "tr": "Doğal dünyayla bağını kutlar",
+        "en": "Celebrate Connection to the Natural World"
+      },
+      "features": [
+        {
+          "id": "circle-of-the-land-spells",
+          "level": 3,
+          "name": {
+            "tr": "Toprak Çemberi Büyüleri",
+            "en": "Circle of the Land Spells"
+          },
+          "description": {
+            "tr": "Her uzun dinlenmeyi bitirdiğinde bir toprak türü seç: kurak (arid), kutup (polar), ılıman (temperate) ya da tropikal (tropical). Seçtiğin türün tablosuna bak; Druid seviyendeki ve daha düşük seviyelerdeki büyüler hazırdır.",
+            "en": "Whenever you finish a Long Rest, choose one type of land: arid, polar, temperate, or tropical. Consult the table below that corresponds to the chosen type; you have the spells listed for your Druid level and lower prepared."
+          },
+          "status": "calisir",
+          "effect": {
+            "type": "passive",
+            "status": "ok",
+            "options": [
+              {
+                "id": "arid",
+                "trait": "land-arid",
+                "alwaysPrepared": {
+                  "3": [
+                    "Blur",
+                    "Burning Hands",
+                    "Fire Bolt"
+                  ],
+                  "5": [
+                    "Fireball"
+                  ],
+                  "7": [
+                    "Blight"
+                  ],
+                  "9": [
+                    "Wall of Stone"
+                  ]
+                },
+                "ward": "fire"
+              },
+              {
+                "id": "polar",
+                "trait": "land-polar",
+                "alwaysPrepared": {
+                  "3": [
+                    "Fog Cloud",
+                    "Hold Person",
+                    "Ray of Frost"
+                  ],
+                  "5": [
+                    "Sleet Storm"
+                  ],
+                  "7": [
+                    "Ice Storm"
+                  ],
+                  "9": [
+                    "Cone of Cold"
+                  ]
+                },
+                "ward": "cold"
+              },
+              {
+                "id": "temperate",
+                "trait": "land-temperate",
+                "alwaysPrepared": {
+                  "3": [
+                    "Misty Step",
+                    "Shocking Grasp",
+                    "Sleep"
+                  ],
+                  "5": [
+                    "Lightning Bolt"
+                  ],
+                  "7": [
+                    "Freedom of Movement"
+                  ],
+                  "9": [
+                    "Tree Stride"
+                  ]
+                },
+                "ward": "lightning"
+              },
+              {
+                "id": "tropical",
+                "trait": "land-tropical",
+                "alwaysPrepared": {
+                  "3": [
+                    "Acid Splash",
+                    "Ray of Sickness",
+                    "Web"
+                  ],
+                  "5": [
+                    "Stinking Cloud"
+                  ],
+                  "7": [
+                    "Polymorph"
+                  ],
+                  "9": [
+                    "Insect Plague"
+                  ]
+                },
+                "ward": "poison"
+              }
+            ],
+            "default": "temperate",
+            "note": "Arazi seçimi (oluşturucuda; uzun dinlenmede değişim = düzenleme): 3., 5., 7. ve 9. seviye büyüleri her zaman hazır (Kuyruk 19: 7./9. satırlar SRD tablosundan)"
+          }
+        },
+        {
+          "id": "lands-aid",
+          "level": 3,
+          "name": {
+            "tr": "Toprağın Yardımı",
+            "en": "Land’s Aid"
+          },
+          "description": {
+            "tr": "Magic eylemiyle bir Wild Shape kullanımı harcayıp 60 ft içinde bir nokta seçebilirsin. O noktayı merkez alan 10 ft yarıçaplı kürede bir anlığına can veren çiçekler ve can emen dikenler belirir. Küredeki seçtiğin her yaratık büyü kurtarma DC'ne karşı CON kurtarma zarı atar; başaramazsa 2d6 nekrotik hasar alır, başarırsa yarısını. Alandaki seçtiğin bir yaratık 2d6 HP kazanır.\nHasar ve iyileştirme Druid seviyesi 10'da (3d6) ve 14'te (4d6) 1d6 artar.",
+            "en": "As a Magic action, you can expend a use of your Wild Shape and choose a point within 60 feet of yourself. Vitality-giving flowers and life-draining thorns appear for a moment in a 10-foot-radius Sphere centered on that point. Each creature of your choice in the Sphere must make a Constitution saving throw against your spell save DC, taking 2d6 Necrotic damage on a failed save or half as much damage on a successful one. One creature of your choice in that area regains 2d6 Hit Points.\nThe damage and healing increase by 1d6 when you reach Druid levels 10 (3d6) and 14 (4d6)."
+          },
+          "status": "calisir",
+          "effect": {
+            "type": "action",
+            "status": "ok",
+            "resource": "wildShape",
+            "effect": {
+              "kind": "landsAid",
+              "rangeFt": 60,
+              "radiusFt": 10,
+              "dice": {
+                "3": 2,
+                "10": 3,
+                "14": 4
+              }
+            },
+            "note": "Eylem, Wild Shape kullanımı: 60 ft içinde 10 ft küre; düşmanlar CON save, 2d6 Necrotic (başarıda yarı); alandaki en yaralı dost 2d6 iyileşir (10: 3d6, 14: 4d6)"
+          }
+        },
+        {
+          "id": "natural-recovery",
+          "level": 6,
+          "name": {
+            "tr": "Doğal Toparlanma",
+            "en": "Natural Recovery"
+          },
+          "description": {
+            "tr": "Toprak Çemberi Büyüleri özelliğinle hazırladığın 1. seviye ve üstü büyülerden birini büyü slotu harcamadan yapabilirsin; bunu yeniden yapmak için uzun dinlenmeyi bitirmen gerekir.\nAyrıca kısa dinlenmeyi bitirdiğinde harcanmış büyü slotlarından geri kazanacaklarını seçebilirsin. Slotların toplam seviyesi Druid seviyenin yarısına (yukarı yuvarlanır) eşit ya da daha az olmalı ve hiçbiri 6. seviye ya da üstü olmamalıdır. Örneğin 6. seviye bir Druid isen en çok üç seviyelik slot geri kazanırsın: bir 3. seviye slot, bir 2. ve bir 1. seviye slot ya da üç 1. seviye slot. Bu özellikle slot geri kazandıktan sonra uzun dinlenmeyi bitirene dek bunu yeniden yapamazsın.",
+            "en": "You can cast one of the level 1+ spells that you have prepared from your Circle Spells feature without expending a spell slot, and you must finish a Long Rest before you do so again.\nIn addition, when you finish a Short Rest, you can choose expended spell slots to recover. The spell slots can have a combined level that is equal to or less than half your Druid level (round up), and none of them can be level 6+. For example, if you’re a level 6 Druid, you can recover up to three levels’ worth of spell slots. You can recover a level 3 spell slot, a level 2 and a level 1 spell slot, or three level 1 spell slots. Once you recover spell slots with this feature, you can’t do so again until you finish a Long Rest."
+          },
+          "status": "calisir",
+          "effect": {
+            "type": "passive",
+            "status": "ok",
+            "resource": "naturalRecovery",
+            "note": "Kısa dinlenmede toplamı seviyenin yarısını (yukarı) aşmayan slotlar (uzun dinlenmede bir kez). Kuyruk 19: hazırlanan bir daire büyüsü (1.+ seviye) uzun dinlenmede bir kez slotsuz (`naturalRecoveryCast`; slot seçilmezse önce bu kullanılır)."
+          }
+        },
+        {
+          "id": "natures-ward",
+          "level": 10,
+          "name": {
+            "tr": "Doğanın Koruması",
+            "en": "Nature’s Ward"
+          },
+          "description": {
+            "tr": "Poisoned durumuna bağışıksın ve Toprak Çemberi Büyüleri özelliğinde şu an seçili toprak türünle ilişkili bir hasar türüne Doğanın Koruması tablosunda gösterildiği gibi dirençlisin.",
+            "en": "You are immune to the Poisoned condition, and you have Resistance to a damage type associated with your current land choice in the Circle Spells feature, as shown in the Nature’s Ward table."
+          },
+          "status": "calisir",
+          "effect": {
+            "type": "passive",
+            "status": "ok",
+            "trait": "natures-ward",
+            "note": "Arazinin türüne direnç (Arid Fire, Polar Cold, Temperate Lightning, Tropical Poison); Kuyruk 18 H3 (kural sürümü 14, anahtar naturesWard): Poisoned bağışıklığı."
+          }
+        },
+        {
+          "id": "natures-sanctuary",
+          "level": 14,
+          "name": {
+            "tr": "Doğanın Sığınağı",
+            "en": "Nature’s Sanctuary"
+          },
+          "description": {
+            "tr": "Magic eylemiyle bir Wild Shape kullanımı harcayıp 120 ft içinde yerdeki 15 ft'lik bir küpte hayalî ağaçlar ve sarmaşıklar belirtebilirsin. Bunlar 1 dakika ya da sen Incapacitated olana veya ölene dek orada kalır. O alandayken sen ve dostların yarım siperden (Half Cover) yararlanırsınız; dostların orada Doğanın Koruması özelliğinin şu anki direncini de kazanır.\nBonus eylemle küpü 120 ft içindeki yere en çok 60 ft taşıyabilirsin.",
+            "en": "As a Magic action, you can expend a use of your Wild Shape and cause spectral trees and vines to appear in a 15-foot Cube on the ground within 120 feet of yourself. They last there for 1 minute or until you have the Incapacitated condition or die. You and your allies have Half Cover while in that area, and your allies gain the current Resistance of your Nature’s Ward while there.\nAs a Bonus Action, you can move the Cube up to 60 feet to ground within 120 feet of yourself."
+          },
+          "status": "calisir",
+          "effect": {
+            "type": "action",
+            "status": "ok",
+            "resource": "wildShape",
+            "effect": {
+              "kind": "sanctuary",
+              "rangeFt": 120,
+              "radius": 1,
+              "rounds": 10,
+              "moveFt": 60
+            },
+            "note": "Kuyruk 19 (featuresK19): eylem + Wild Shape kullanımı: 120 ft içinde 15 ft küp (7 altıgen), 1 dakika: içindeki dostlar yarım siperli ve Nature's Ward direncine sahip. Küp varken bonus eylemle 60 ft taşınır."
+          }
+        }
+      ]
+    },
+    {
+      "id": "uyku-cemberi",
+      "class": "druid",
+      "name": {
+        "tr": "Uyku Çemberi",
+        "en": "Circle of Sleep"
+      },
+      "role": {
+        "tr": "Rüya Şifası & Boyut",
+        "en": "Rüya Şifası & Boyut"
+      },
+      "features": [
+        {
+          "id": "yaz-merhemi",
+          "level": 2,
+          "name": {
+            "tr": "Uyku Merhemi",
+            "en": "Sleep Salve"
+          },
+          "description": {
+            "tr": "Seviyen kadar d6 şifa havuzu kazanır, Bonus eylemle 60 ft'ten can ve Geçici Can basarsın.",
+            "en": "Seviyen kadar d6 şifa havuzu kazanır, Bonus eylemle 60 ft'ten can ve Geçici Can basarsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "kaynak",
+              "id": "merhem",
+              "sayi": "$pb",
+              "yenilenme": "uzun"
+            },
+            {
+              "tur": "iyilestirme",
+              "tetik": "bonus",
+              "hedef": "dostVeyaKendi",
+              "menzilFt": 60,
+              "miktar": "2d6+$wis",
+              "kaynak": {
+                "id": "merhem",
+                "maliyet": 1
+              }
+            },
+            {
+              "tur": "gecicCan",
+              "tetik": "bonus",
+              "hedef": "dostVeyaKendi",
+              "menzilFt": 60,
+              "miktar": "$wis+2"
+            }
+          ]
+        },
+        {
+          "id": "ay-isigi-siginagi",
+          "level": 6,
+          "name": {
+            "tr": "Mehtap Sığınağı",
+            "en": "Moonlight Refuge"
+          },
+          "description": {
+            "tr": "Savaş haritasında 10 ft aura açar; içindeki dostlar Gizlilik ve kurtarma zarlarına +5 bonus alır.",
+            "en": "Savaş haritasında 10 ft aura açar; içindeki dostlar Gizlilik ve kurtarma zarlarına +5 bonus alır."
+          },
+          "status": "hikaye"
+        },
+        {
+          "id": "gizli-patikalar",
+          "level": 10,
+          "name": {
+            "tr": "Örtülü Geçit",
+            "en": "Veiled Passage"
+          },
+          "description": {
+            "tr": "Bonus eylemle kendini 60 ft veya dokunduğun dostunu 30 ft öteye ışınlarsın.",
+            "en": "Bonus eylemle kendini 60 ft veya dokunduğun dostunu 30 ft öteye ışınlarsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "kaynak",
+              "id": "patika",
+              "sayi": "$pb",
+              "yenilenme": "uzun"
+            },
+            {
+              "tur": "isinlan",
+              "tetik": "bonus",
+              "mesafeFt": 60,
+              "kaynak": {
+                "id": "patika",
+                "maliyet": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "dusler-gezgini",
+          "level": 14,
+          "name": {
+            "tr": "Düş Seyyahı",
+            "en": "Dream Traveler"
+          },
+          "description": {
+            "tr": "Yuva harcamadan günde 1 kez haritadaki boş bir noktaya Işınlanma Çemberi açarsın.",
+            "en": "Yuva harcamadan günde 1 kez haritadaki boş bir noktaya Işınlanma Çemberi açarsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "kaynak",
+              "id": "dusler",
+              "sayi": 1,
+              "yenilenme": "uzun"
+            },
+            {
+              "tur": "isinlan",
+              "tetik": "eylem",
+              "mesafeFt": 120,
+              "kaynak": {
+                "id": "dusler",
+                "maliyet": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cagri-cemberi",
+      "class": "druid",
+      "name": {
+        "tr": "Çağrı Çemberi",
+        "en": "Circle of the Call"
+      },
+      "role": {
+        "tr": "Hayvan Çağırma / Totem",
+        "en": "Hayvan Çağırma / Totem"
+      },
+      "features": [
+        {
+          "id": "ruh-totemi",
+          "level": 2,
+          "name": {
+            "tr": "Ata Totemi",
+            "en": "Ancestor Totem"
+          },
+          "description": {
+            "tr": "Ayı (Temp HP), Şahin (Saldırı avantajı), Kurt (Şifa aurası) ile 1 dk alan desteği sağlarsın.",
+            "en": "Ayı (Temp HP), Şahin (Saldırı avantajı), Kurt (Şifa aurası) ile 1 dk alan desteği sağlarsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "gecicCan",
+              "tetik": "bonus",
+              "hedef": "dostlar",
+              "yaricapFt": 30,
+              "miktar": "$lvl",
+              "kaynak": {
+                "id": "wildShape",
+                "maliyet": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "kudretli-suru",
+          "level": 6,
+          "name": {
+            "tr": "Büyüyen Sürü",
+            "en": "Growing Herd"
+          },
+          "description": {
+            "tr": "Çağırdığın yaratıklar ekstra Can kazanır ve vuruşları büyülü sayılır.",
+            "en": "Çağırdığın yaratıklar ekstra Can kazanır ve vuruşları büyülü sayılır."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "buyuluVurus",
+              "kapsam": [
+                "cagrilanlar"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "koruyucu-ruhlar",
+          "level": 10,
+          "name": {
+            "tr": "Bekçi Ruhlar",
+            "en": "Watcher Spirits"
+          },
+          "description": {
+            "tr": "Totem auranın içindeki çağrılan hayvanlar tur başı can yeniler ve güçlenir.",
+            "en": "Totem auranın içindeki çağrılan hayvanlar tur başı can yeniler ve güçlenir."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "cagirGuclendir",
+              "turBasiCan": "$wis"
+            }
+          ]
+        },
+        {
+          "id": "sadik-muhafizlar",
+          "level": 14,
+          "name": {
+            "tr": "Vefalı Nöbetçiler",
+            "en": "Loyal Sentinels"
+          },
+          "description": {
+            "tr": "Canın 0'a düşüp bayılınca seni koruması için anında 4 koruyucu hayvan belirir.",
+            "en": "Canın 0'a düşüp bayılınca seni koruması için anında 4 koruyucu hayvan belirir."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "cagir",
+              "tetik": "sifirCan",
+              "yaratik": "koruyucu-hayvan",
+              "sayi": 4,
+              "sure": 10,
+              "inisiyatif": "sahip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "anka-cemberi",
+      "class": "druid",
+      "name": {
+        "tr": "Anka Çemberi",
+        "en": "Circle of the Phoenix"
+      },
+      "role": {
+        "tr": "Alev Ruhu / Yeniden Doğuş",
+        "en": "Alev Ruhu / Yeniden Doğuş"
+      },
+      "features": [
+        {
+          "id": "alev-ruhu",
+          "level": 2,
+          "name": {
+            "tr": "Alev Ruhu",
+            "en": "Flame Spirit"
+          },
+          "description": {
+            "tr": "Dönüşüm yakıp Alev Ruhu çağırırsın (Belirirken 2d6 Ateş vurur, uzaktan alev sıkar veya ışınlar).",
+            "en": "Dönüşüm yakıp Alev Ruhu çağırırsın (Belirirken 2d6 Ateş vurur, uzaktan alev sıkar veya ışınlar)."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "hasar",
+              "tetik": "bonus",
+              "hedef": "alan",
+              "menzilFt": 0,
+              "yaricapFt": 10,
+              "zar": "2d6",
+              "hasarTuru": "fire",
+              "save": {
+                "yetenek": "dex",
+                "dc": "buyu",
+                "yari": true
+              },
+              "kaynak": {
+                "id": "wildShape",
+                "maliyet": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "alev-bagi",
+          "level": 6,
+          "name": {
+            "tr": "Alev Bağı",
+            "en": "Flame Bond"
+          },
+          "description": {
+            "tr": "Ruh sahadayken attığın Ateş hasarı ve Şifa büyüleri +1d8 ekstra zar kazanır.",
+            "en": "Ruh sahadayken attığın Ateş hasarı ve Şifa büyüleri +1d8 ekstra zar kazanır."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "buyuDegisimi",
+              "hasarEki": "1d8",
+              "hasarTurleri": [
+                "fire"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kozun-sifasi",
+          "level": 10,
+          "name": {
+            "tr": "Közün Şifası",
+            "en": "Healing of the Embers"
+          },
+          "description": {
+            "tr": "Ölen düşman yerde kor bırakır; dost basarsa iyileşir, düşman basarsa Ateş hasarı yer.",
+            "en": "Ölen düşman yerde kor bırakır; dost basarsa iyileşir, düşman basarsa Ateş hasarı yer."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "yuzeyOlustur",
+              "tetik": "oldurunce",
+              "yuzey": "alan",
+              "yaricapFt": 0,
+              "sure": 3,
+              "zaman": [
+                "girince"
+              ],
+              "hedefler": "dostlar",
+              "iyilestir": "$lvl"
+            },
+            {
+              "tur": "yuzeyOlustur",
+              "tetik": "oldurunce",
+              "yuzey": "alan",
+              "yaricapFt": 0,
+              "sure": 3,
+              "zaman": [
+                "girince"
+              ],
+              "hedefler": "dusmanlar",
+              "hasar": "$lvl",
+              "hasarTuru": "fire"
+            }
+          ]
+        },
+        {
+          "id": "kullerden-dogus",
+          "level": 14,
+          "name": {
+            "tr": "Küllerden Doğuş",
+            "en": "Birth from the Ashes"
+          },
+          "description": {
+            "tr": "Can 0 olunca anka patlamasıyla maksimum canının yarısıyla ayakta kalırsın.",
+            "en": "Can 0 olunca anka patlamasıyla maksimum canının yarısıyla ayakta kalırsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "kaynak",
+              "id": "kul",
+              "sayi": 1,
+              "yenilenme": "uzun"
+            },
+            {
+              "tur": "olumdenDon",
+              "hp": "yari",
+              "kaynak": {
+                "id": "kul",
+                "maliyet": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "element-cemberi",
+      "class": "druid",
+      "name": {
+        "tr": "Element Çemberi",
+        "en": "Circle of the Elements"
+      },
+      "role": {
+        "tr": "Savaş Dönüşümü / Tank",
+        "en": "Savaş Dönüşümü / Tank"
+      },
+      "features": [
+        {
+          "id": "savas-donusumu",
+          "level": 2,
+          "name": {
+            "tr": "Yırtıcı Biçim",
+            "en": "Predator Form"
+          },
+          "description": {
+            "tr": "Bonus eylemle yüksek güçlü hayvanlara dönüşürsün; slot yakıp formda can yenilersin.",
+            "en": "Bonus eylemle yüksek güçlü hayvanlara dönüşürsün; slot yakıp formda can yenilersin."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "bicim",
+              "id": "savas",
+              "tetik": "bonus",
+              "sure": 10,
+              "gecicCan": "$lvl+$lvl",
+              "acBonusu": "1",
+              "kaynak": {
+                "id": "wildShape",
+                "maliyet": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "ilkel-vurus",
+          "level": 6,
+          "name": {
+            "tr": "Vahşi Darbe",
+            "en": "Wild Strike"
+          },
+          "description": {
+            "tr": "Hayvan formundaki tüm pençe ve diş vuruşların büyülü sayılır.",
+            "en": "Hayvan formundaki tüm pençe ve diş vuruşların büyülü sayılır."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "buyuluVurus",
+              "kapsam": [
+                "kendi"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "elementel-form",
+          "level": 10,
+          "name": {
+            "tr": "Elemental Kılık",
+            "en": "Elemental Guise"
+          },
+          "description": {
+            "tr": "2 dönüşüm hakkı yakarak Hava, Toprak, Ateş veya Su Elementali formuna geçersin.",
+            "en": "2 dönüşüm hakkı yakarak Hava, Toprak, Ateş veya Su Elementali formuna geçersin."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "bicim",
+              "id": "element",
+              "tetik": "bonus",
+              "sure": 10,
+              "direncler": [
+                "fire",
+                "cold",
+                "lightning"
+              ],
+              "ucusFt": "30",
+              "kaynak": {
+                "id": "wildShape",
+                "maliyet": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "binbir-suret",
+          "level": 14,
+          "name": {
+            "tr": "Kılıktan Kılığa",
+            "en": "From Guise to Guise"
+          },
+          "description": {
+            "tr": "Yuva harcamadan savaşa uygun form değiştirirsin (sualtı nefesi, +1 AC veya Biçim Değişimi).",
+            "en": "Yuva harcamadan savaşa uygun form değiştirirsin (sualtı nefesi, +1 AC veya Biçim Değişimi)."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "bicim",
+              "id": "binbir",
+              "tetik": "bonus",
+              "sure": 10,
+              "acBonusu": "1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "curuyus-cemberi",
+      "class": "druid",
+      "name": {
+        "tr": "Çürüyüş Çemberi",
+        "en": "Circle of Decay"
+      },
+      "role": {
+        "tr": "Mantar / Zombi",
+        "en": "Mantar / Zombi"
+      },
+      "features": [
+        {
+          "id": "spor-halesi",
+          "level": 2,
+          "name": {
+            "tr": "Küf Tacı",
+            "en": "Mold Crown"
+          },
+          "description": {
+            "tr": "Dönüşüm yakıp Seviye x 4 Temp HP alırsın; silahlara +1d6 Necrotic eklenir, yaklaşana spor vurulur.",
+            "en": "Dönüşüm yakıp Seviye x 4 Temp HP alırsın; silahlara +1d6 Necrotic eklenir, yaklaşana spor vurulur."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "bicim",
+              "id": "spor",
+              "tetik": "bonus",
+              "sure": 10,
+              "gecicCan": "$lvl+$lvl+$lvl+$lvl",
+              "ekHasar": "1d6",
+              "hasarTuru": "necrotic",
+              "kaynak": {
+                "id": "wildShape",
+                "maliyet": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "mantar-zombisi",
+          "level": 6,
+          "name": {
+            "tr": "Mantar Zombisi",
+            "en": "Mushroom Zombie"
+          },
+          "description": {
+            "tr": "Yanında ölen yaratığı 1 HP'lik Mantar Zombisi olarak anında ayağa kaldırırsın.",
+            "en": "Yanında ölen yaratığı 1 HP'lik Mantar Zombisi olarak anında ayağa kaldırırsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "cagir",
+              "tetik": "eylem",
+              "mod": "olenden",
+              "taraf": "hepsi",
+              "yaratik": "mantar-zombisi",
+              "sayi": 1,
+              "sure": "kalici",
+              "inisiyatif": "sahip"
+            }
+          ]
+        },
+        {
+          "id": "spor-bulutu",
+          "level": 10,
+          "name": {
+            "tr": "Spor Fırtınası",
+            "en": "Spore Storm"
+          },
+          "description": {
+            "tr": "30 ft öteye kör edici ve hasar verici zehirli spor alanı fırlatırsın.",
+            "en": "30 ft öteye kör edici ve hasar verici zehirli spor alanı fırlatırsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "hasar",
+              "tetik": "eylem",
+              "hedef": "alan",
+              "menzilFt": 30,
+              "yaricapFt": 10,
+              "zar": "3d6",
+              "hasarTuru": "poison",
+              "save": {
+                "yetenek": "con",
+                "dc": "buyu",
+                "yari": true
+              }
+            },
+            {
+              "tur": "durumUygula",
+              "tetik": "eylem",
+              "hedef": "alan",
+              "menzilFt": 30,
+              "yaricapFt": 10,
+              "durum": "Blinded",
+              "save": {
+                "yetenek": "con",
+                "dc": "buyu"
+              },
+              "sure": 1
+            }
+          ]
+        },
+        {
+          "id": "mantar-beden",
+          "level": 14,
+          "name": {
+            "tr": "Küf Beden",
+            "en": "Mold Body"
+          },
+          "description": {
+            "tr": "Kritik vuruşlar sıradan vuruşa döner; Kör/Sağır/Korkma etkilerine bağışıklık.",
+            "en": "Kritik vuruşlar sıradan vuruşa döner; Kör/Sağır/Korkma etkilerine bağışıklık."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "koruma",
+              "kritikBagisikligi": true,
+              "durumAvantaji": [
+                "Blinded",
+                "Deafened",
+                "Frightened"
+              ],
+              "sure": "kalici"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feza-cemberi",
+      "class": "druid",
+      "name": {
+        "tr": "Feza Çemberi",
+        "en": "Circle of the Cosmos"
+      },
+      "role": {
+        "tr": "Yıldız Formları / Uzak Büyücü",
+        "en": "Yıldız Formları / Uzak Büyücü"
+      },
+      "features": [
+        {
+          "id": "takimyildiz-formu",
+          "level": 2,
+          "name": {
+            "tr": "Burç Biçimi",
+            "en": "Zodiac Form"
+          },
+          "description": {
+            "tr": "Okçu (Bonus eylemle 1d8 Radiant), Kadeh (+1d8 şifa), Ejderha (Konsantrasyonda 9 altı zarlar 10 sayılır).",
+            "en": "Okçu (Bonus eylemle 1d8 Radiant), Kadeh (+1d8 şifa), Ejderha (Konsantrasyonda 9 altı zarlar 10 sayılır)."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "bicim",
+              "id": "takimyildiz",
+              "tetik": "bonus",
+              "sure": 10,
+              "ekHasar": "1d8",
+              "hasarTuru": "radiant",
+              "kaynak": {
+                "id": "wildShape",
+                "maliyet": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "kozmik-alamet",
+          "level": 6,
+          "name": {
+            "tr": "Yıldız Falı",
+            "en": "Star Reading"
+          },
+          "description": {
+            "tr": "Zar atan hedefe Tepkiyle +1d6 ekler veya -1d6 düşerek kaderi bükersin.",
+            "en": "Zar atan hedefe Tepkiyle +1d6 ekler veya -1d6 düşerek kaderi bükersin."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "zarEtkisi",
+              "tetik": "bonus",
+              "hedef": "dostVeyaKendi",
+              "zar": "1d6",
+              "zarIcin": [
+                "saldiri",
+                "kurtulma"
+              ],
+              "sure": 1
+            }
+          ]
+        },
+        {
+          "id": "pariltili-suret",
+          "level": 10,
+          "name": {
+            "tr": "Parıltılı Suret",
+            "en": "Glittering Likeness"
+          },
+          "description": {
+            "tr": "Yıldız zarları 2d8 olur; formlar arası her tur başı ücretsiz geçiş yaparsın.",
+            "en": "Yıldız zarları 2d8 olur; formlar arası her tur başı ücretsiz geçiş yaparsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "zarDegistir",
+              "mod": "carpan",
+              "saldiri": "hepsi",
+              "hasarTurleri": [
+                "radiant"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "yildiz-beden",
+          "level": 14,
+          "name": {
+            "tr": "Yıldız Beden",
+            "en": "Star Body"
+          },
+          "description": {
+            "tr": "Formdayken büyülü olmayan fiziksel hasarlara karşı Direnç kazanırsın.",
+            "en": "Formdayken büyülü olmayan fiziksel hasarlara karşı Direnç kazanırsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "direnc",
+              "turler": [
+                "bludgeoning",
+                "piercing",
+                "slashing"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "yaratiklar": [
+    {
+      "id": "mantar-zombisi",
+      "ad": {
+        "tr": "Mantar Zombisi",
+        "en": "Fungal Zombie"
+      },
+      "boyut": "M",
+      "tur": "plant",
+      "ac": "8",
+      "hp": "1",
+      "hiz": {
+        "yurume": 20
+      },
+      "yetenekler": {
+        "str": 13,
+        "dex": 6,
+        "con": 14,
+        "int": 3,
+        "wis": 6,
+        "cha": 3
+      },
+      "saldirilar": [
+        {
+          "ad": "Spor Darbesi",
+          "tur": "yakin",
+          "bonus": "sahip",
+          "hasar": "1d6+$pb",
+          "hasarTuru": "poison"
+        }
+      ],
+      "bagisikliklar": [
+        "poison"
+      ],
+      "jeton": {
+        "gorsel": "zombi",
+        "ton": 110,
+        "halka": "#a6c94a"
+      }
+    },
+    {
+      "id": "koruyucu-hayvan",
+      "ad": {
+        "tr": "Koruyucu Hayvan",
+        "en": "Guardian Beast"
+      },
+      "canavar": "wolf",
+      "jeton": {
+        "gorsel": "kurt",
+        "ton": 120,
+        "halka": "#4a8a3a"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1264 @@
+{
+  "format": "rpg-battle-icerik",
+  "version": 1,
+  "id": "ek-warlock",
+  "name": {
+    "tr": "Ek alt sınıflar: Warlock",
+    "en": "Extra subclasses: Warlock"
+  },
+  "author": "Kullanıcı (kendi içeriği)",
+  "subclasses": [
+    {
+      "id": "fiend-patron",
+      "class": "warlock",
+      "name": {
+        "tr": "Zebani",
+        "en": "Hellwarden"
+      },
+      "role": {
+        "tr": "İblis Hamisi: Alt düzlemlerle anlaşma yapar",
+        "en": "Make a Deal with the Lower Planes"
+      },
+      "features": [
+        {
+          "id": "dark-ones-blessing",
+          "level": 3,
+          "name": {
+            "tr": "Karanlığın Lütfu",
+            "en": "Boon of the Dark"
+          },
+          "description": {
+            "tr": "Bir düşmanı 0 HP'ye düşürdüğünde, CHA değiştiricin + Warlock seviyen kadar geçici HP kazanırsın (en az 1 geçici HP). Başka biri 10 ft içindeki bir düşmanı 0 HP'ye düşürdüğünde de bu yararı kazanırsın.",
+            "en": "When you reduce an enemy to 0 Hit Points, you gain Temporary Hit Points equal to your Charisma modifier plus your Warlock level (minimum of 1 Temporary Hit Point). You also gain this benefit if someone else reduces an enemy within 10 feet of you to 0 Hit Points."
+          },
+          "status": "calisir",
+          "effect": {
+            "type": "passive",
+            "status": "ok",
+            "trait": "dark-ones-blessing",
+            "note": "Düşman 0 HP'ye düşünce (kendisi ya da 10 ft içindeki başkası düşürünce) CHA + Warlock seviyesi geçici HP (en az 1)"
+          }
+        },
+        {
+          "id": "fiend-spells",
+          "level": 3,
+          "name": {
+            "tr": "İblis Büyüleri",
+            "en": "Fiend Spells"
+          },
+          "description": {
+            "tr": "Hamin olan varlığın büyüsü bazı büyülerin her zaman hazır olmasını sağlar; İblis Büyüleri tablosundaki bir Warlock seviyesine ulaştığında, o satırdaki büyüler bundan sonra hep hazırdır.",
+            "en": "The magic of your patron ensures you always have certain spells ready; when you reach a Warlock level specified in the Fiend Spells table, you thereafter always have the listed spells prepared."
+          },
+          "status": "calisir",
+          "effect": {
+            "type": "passive",
+            "status": "ok",
+            "alwaysPrepared": {
+              "3": [
+                "Burning Hands",
+                "Command",
+                "Scorching Ray",
+                "Suggestion"
+              ],
+              "5": [
+                "Fireball",
+                "Stinking Cloud"
+              ],
+              "7": [
+                "Fire Shield",
+                "Wall of Fire"
+              ],
+              "9": [
+                "Geas",
+                "Insect Plague"
+              ]
+            },
+            "note": "3. ve 5. seviye büyüleri her zaman hazır; Kuyruk 19: 7. ve 9. seviye satırları da (SRD tablosu; 4.–5. seviye büyüler Kuyruk 40'tan beri oyunda)"
+          }
+        },
+        {
+          "id": "dark-ones-own-luck",
+          "level": 6,
+          "name": {
+            "tr": "Karanlığın Şansı",
+            "en": "Dark Fortune"
+          },
+          "description": {
+            "tr": "İblis haminden kaderi lehine çevirmesini isteyebilirsin. Bir yetenek kontrolü ya da kurtarma zarı attığında bu özellikle zarına 1d10 ekleyebilirsin. Bunu zarı gördükten sonra, ama zarın sonuçları gerçekleşmeden önce yapabilirsin.\nBu özelliği CHA değiştiricin kadar kullanabilirsin (en az bir kez), ama bir zara en çok bir kez. Harcanan bütün kullanımları uzun dinlenmeyi bitirince geri kazanırsın.",
+            "en": "You can call on your fiendish patron to alter fate in your favor. When you make an ability check or a saving throw, you can use this feature to add 1d10 to your roll. You can do so after seeing the roll but before any of the roll’s effects occur.\nYou can use this feature a number of times equal to your Charisma modifier (minimum of once), but you can use it no more than once per roll. You regain all expended uses when you finish a Long Rest."
+          },
+          "status": "calisir",
+          "effect": {
+            "type": "passive",
+            "status": "ok",
+            "trait": "dark-ones-own-luck",
+            "resource": "darkOnesLuck",
+            "note": "Başarısız yetenek kontrolü ya da save'e 1d10 (tutarsa kullanım harcanır); CHA kadar, uzun dinlenmede"
+          }
+        },
+        {
+          "id": "fiendish-resilience",
+          "level": 10,
+          "name": {
+            "tr": "İblis Dayanıklılığı",
+            "en": "Fiendish Resilience"
+          },
+          "description": {
+            "tr": "Kısa ya da uzun dinlenmeyi her bitirdiğinde kuvvet dışında bir hasar türü seç. Bu özellikle başka bir tür seçene dek o hasar türüne dirençlisin.",
+            "en": "Choose one damage type, other than Force, whenever you finish a Short or Long Rest. You have Resistance to that damage type until you choose a different one with this feature."
+          },
+          "status": "calisir",
+          "effect": {
+            "type": "passive",
+            "status": "ok",
+            "options": [
+              {
+                "id": "acid",
+                "trait": "resilience-acid",
+                "resist": [
+                  "acid"
+                ]
+              },
+              {
+                "id": "bludgeoning",
+                "trait": "resilience-bludgeoning",
+                "resist": [
+                  "bludgeoning"
+                ]
+              },
+              {
+                "id": "cold",
+                "trait": "resilience-cold",
+                "resist": [
+                  "cold"
+                ]
+              },
+              {
+                "id": "fire",
+                "trait": "resilience-fire",
+                "resist": [
+                  "fire"
+                ]
+              },
+              {
+                "id": "lightning",
+                "trait": "resilience-lightning",
+                "resist": [
+                  "lightning"
+                ]
+              },
+              {
+                "id": "necrotic",
+                "trait": "resilience-necrotic",
+                "resist": [
+                  "necrotic"
+                ]
+              },
+              {
+                "id": "piercing",
+                "trait": "resilience-piercing",
+                "resist": [
+                  "piercing"
+                ]
+              },
+              {
+                "id": "poison",
+                "trait": "resilience-poison",
+                "resist": [
+                  "poison"
+                ]
+              },
+              {
+                "id": "psychic",
+                "trait": "resilience-psychic",
+                "resist": [
+                  "psychic"
+                ]
+              },
+              {
+                "id": "radiant",
+                "trait": "resilience-radiant",
+                "resist": [
+                  "radiant"
+                ]
+              },
+              {
+                "id": "slashing",
+                "trait": "resilience-slashing",
+                "resist": [
+                  "slashing"
+                ]
+              },
+              {
+                "id": "thunder",
+                "trait": "resilience-thunder",
+                "resist": [
+                  "thunder"
+                ]
+              }
+            ],
+            "default": "fire",
+            "note": "Seçilen türe (Force dışı) direnç; dinlenmede değiştirilebilir (oluşturucuda)"
+          }
+        },
+        {
+          "id": "hurl-through-hell",
+          "level": 14,
+          "name": {
+            "tr": "Cehenneme Fırlatış",
+            "en": "Hurl Through Hell"
+          },
+          "description": {
+            "tr": "Turda bir kez, bir yaratığı saldırı zarıyla vurduğunda hedefi bir anda Alt Düzlemler'in içinden geçirmeyi deneyebilirsin. Hedef büyü kurtarma DC'ne karşı CHA kurtarma zarını başarmazsa gözden kaybolur ve bir kâbus manzarasının içinden savrulur. Hedef Fiend değilse 8d10 psişik hasar alır ve senin bir sonraki turunun sonuna dek Incapacitated olur; o zaman önceki yerine ya da en yakın boş yere döner.\nBu özelliği kullandıktan sonra uzun dinlenmeyi bitirene dek yeniden kullanamazsın; ancak bir Pact Magic büyü slotu harcayarak (eylem gerekmez) kullanımını geri kazanabilirsin.",
+            "en": "Once per turn when you hit a creature with an attack roll, you can try to instantly transport the target through the Lower Planes. The target must succeed on a Charisma saving throw against your spell save DC, or the target disappears and hurtles through a nightmare landscape. The target takes 8d10 Psychic damage if it isn’t a Fiend, and it has the Incapacitated condition until the end of your next turn, when it returns to the space it previously occupied or the nearest unoccupied space.\nOnce you use this feature, you can’t use it again until you finish a Long Rest unless you expend a Pact Magic spell slot (no action required) to restore your use of it."
+          },
+          "status": "calisir",
+          "effect": {
+            "type": "passive",
+            "status": "ok",
+            "trait": "hurl-through-hell",
+            "note": "Kuyruk 19 (featuresK19): turda bir saldırı isabetinde (uzun dinlenmede bir, kaynak hurlThroughHell) CHA save; başarısızsa Fiend değilse 8d10 Psychic ve büyücünün sonraki turunun sonuna dek Incapacitated. SRD'deki Pact slotuyla yenileme yok."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kargisci",
+      "class": "warlock",
+      "name": {
+        "tr": "Kargışçı",
+        "en": "Curser"
+      },
+      "role": {
+        "tr": "Kılıç & Lanet",
+        "en": "Kılıç & Lanet"
+      },
+      "features": [
+        {
+          "id": "kargis-bagi",
+          "level": 1,
+          "name": {
+            "tr": "Kargış Bağı",
+            "en": "Curse Bond"
+          },
+          "description": {
+            "tr": "Kılıçla Cha ile vurur, lanetli hedefe 19-20'de kritik vurursun; Orta Zırh/Kalkan yetkinliği.",
+            "en": "Kılıçla Cha ile vurur, lanetli hedefe 19-20'de kritik vurursun; Orta Zırh/Kalkan yetkinliği."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "zarEtkisi",
+              "tetik": "pasif",
+              "kritikAralik": 19
+            }
+          ]
+        },
+        {
+          "id": "lanetli-hayalet",
+          "level": 6,
+          "name": {
+            "tr": "Kargış Gölgesi",
+            "en": "Curse Shadow"
+          },
+          "description": {
+            "tr": "Lanetli düşman ölünce ruhunu Hayalet olarak emrine alıp dövüştürürsün.",
+            "en": "Lanetli düşman ölünce ruhunu Hayalet olarak emrine alıp dövüştürürsün."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "cagir",
+              "tetik": "eylem",
+              "mod": "olenden",
+              "taraf": "dusman",
+              "yaratik": "hayalet-hizmetkar",
+              "sayi": 1,
+              "sure": "kalici",
+              "inisiyatif": "sahip"
+            }
+          ]
+        },
+        {
+          "id": "zirh-kiran-lanet",
+          "level": 10,
+          "name": {
+            "tr": "Zırh Kıran Lanet",
+            "en": "Armor-Breaking Curse"
+          },
+          "description": {
+            "tr": "Lanetli saldırınca Tepkiyle d6 atar; 4+ gelirse saldırı otomatik ıskalar.",
+            "en": "Lanetli saldırınca Tepkiyle d6 atar; 4+ gelirse saldırı otomatik ıskalar."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "tepki",
+              "olay": "banaIsabet",
+              "etki": "iskalat"
+            }
+          ]
+        },
+        {
+          "id": "sonsuz-lanet",
+          "level": 14,
+          "name": {
+            "tr": "Sonsuz Lanet",
+            "en": "Endless Curse"
+          },
+          "description": {
+            "tr": "Lanetli ölünce Tepkiyle laneti 30 ft içindeki başka hedefe aktarırsın.",
+            "en": "Lanetli ölünce Tepkiyle laneti 30 ft içindeki başka hedefe aktarırsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "isaret",
+              "id": "kargis",
+              "tetik": "bonus",
+              "sure": 10,
+              "avantaj": "yok",
+              "aktar": true,
+              "menzilFt": 30
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cin",
+      "class": "warlock",
+      "name": {
+        "tr": "Cin",
+        "en": "Djinn"
+      },
+      "role": {
+        "tr": "Lamba / Element / Taktik Büyü",
+        "en": "Lamba / Element / Taktik Büyü"
+      },
+      "features": [
+        {
+          "id": "cin-kabi-darbe",
+          "level": 1,
+          "name": {
+            "tr": "Cin Mühürü ve Darbe",
+            "en": "Djinn Seal and Strike"
+          },
+          "description": {
+            "tr": "Lambaya sığınır, vuruşa Prof. kadar element hasarı eklersin.",
+            "en": "Lambaya sığınır, vuruşa Prof. kadar element hasarı eklersin."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "ekHasar",
+              "zar": "$pb",
+              "hasarTuru": "fire",
+              "saldiri": "silah"
+            }
+          ]
+        },
+        {
+          "id": "elementel-ucus",
+          "level": 6,
+          "name": {
+            "tr": "Elementel Uçuş",
+            "en": "Elemental Flight"
+          },
+          "description": {
+            "tr": "Bonus eylemle 10 dk 30 ft Uçma Hızı ve cin elementine direnç alırsın.",
+            "en": "Bonus eylemle 10 dk 30 ft Uçma Hızı ve cin elementine direnç alırsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "ucus",
+              "tetik": "bonus",
+              "hizFt": 30,
+              "id": "ucus-cin",
+              "sureDakika": 10,
+              "kullanim": {
+                "sayi": 1,
+                "yenilenme": "uzun"
+              }
+            }
+          ]
+        },
+        {
+          "id": "siginak-dinlenmesi",
+          "level": 10,
+          "name": {
+            "tr": "Kap İçi İstirahat",
+            "en": "Rest Inside the Vessel"
+          },
+          "description": {
+            "tr": "Lambaya 5 dostu sokarak kısa dinlenmeyi 10 dakikada tamamlarsın.",
+            "en": "Lambaya 5 dostu sokarak kısa dinlenmeyi 10 dakikada tamamlarsın."
+          },
+          "status": "hikaye"
+        },
+        {
+          "id": "sinirli-dilek",
+          "level": 14,
+          "name": {
+            "tr": "Dile Benden Ne Dilersen",
+            "en": "Ask What You Will"
+          },
+          "description": {
+            "tr": "Hazır 8 taktik büyüden birini yuva yakmadan anında tetikler.",
+            "en": "Hazır 8 taktik büyüden birini yuva yakmadan anında tetikler."
+          },
+          "status": "kismi",
+          "ilkeller": [
+            {
+              "tur": "kaynak",
+              "id": "dilek",
+              "sayi": 1,
+              "yenilenme": "uzun"
+            },
+            {
+              "tur": "buyuVer",
+              "kopyaEnCokSeviye": 5,
+              "kaynak": {
+                "id": "dilek",
+                "maliyet": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ruhsar",
+      "class": "warlock",
+      "name": {
+        "tr": "Ruhsar",
+        "en": "Soul Like"
+      },
+      "role": {
+        "tr": "Peri Cazibesi & Sis",
+        "en": "Peri Cazibesi & Sis"
+      },
+      "features": [
+        {
+          "id": "peri-cazibesi",
+          "level": 1,
+          "name": {
+            "tr": "Peri Cazibesi",
+            "en": "Fairy Allure"
+          },
+          "description": {
+            "tr": "Eylemle 10 ft etrafındakileri Wis save atamazlarsa 1 tur Korkutur veya Büyüler.",
+            "en": "Eylemle 10 ft etrafındakileri Wis save atamazlarsa 1 tur Korkutur veya Büyüler."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "kaynak",
+              "id": "peri",
+              "sayi": "$pb",
+              "yenilenme": "uzun"
+            },
+            {
+              "tur": "durumUygula",
+              "tetik": "eylem",
+              "hedef": "dusmanlar",
+              "yaricapFt": 10,
+              "durum": "Frightened",
+              "save": {
+                "yetenek": "wis",
+                "dc": [
+                  "cha"
+                ]
+              },
+              "sure": 1,
+              "kaynak": {
+                "id": "peri",
+                "maliyet": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "sisli-kacis",
+          "level": 6,
+          "name": {
+            "tr": "Pus Firarı",
+            "en": "Shrouded Flight"
+          },
+          "description": {
+            "tr": "Hasar alınca Tepkiyle Görünmez olur ve 60 ft öteye sis içinde ışınlanırsın.",
+            "en": "Hasar alınca Tepkiyle Görünmez olur ve 60 ft öteye sis içinde ışınlanırsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "isinlan",
+              "tetik": "serbest",
+              "mesafeFt": 60
+            },
+            {
+              "tur": "gorunmezlik",
+              "tetik": "eylem",
+              "sure": 1,
+              "saldirincaBiter": true
+            },
+            {
+              "tur": "ucus",
+              "id": "ucus-ruhsar-suzulme",
+              "tetik": "bonus",
+              "hizCarpani": 1,
+              "sureDakika": 1,
+              "kullanim": {
+                "sayi": 1,
+                "yenilenme": "uzun"
+              },
+              "azamiIrtifaFt": 5,
+              "yeredegmez": true
+            }
+          ]
+        },
+        {
+          "id": "tersine-buyu",
+          "level": 10,
+          "name": {
+            "tr": "Tersine Büyü",
+            "en": "Reverse Charm"
+          },
+          "description": {
+            "tr": "Büyülenmeye bağışıklık alır; seni büyülemeye çalışanın büyüsünü geri yansıtırsın.",
+            "en": "Büyülenmeye bağışıklık alır; seni büyülemeye çalışanın büyüsünü geri yansıtırsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "zarEtkisi",
+              "tetik": "pasif",
+              "avantaj": [
+                "kurtulma"
+              ],
+              "kurtulmalar": [
+                "wis"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "karanlik-hezeyan",
+          "level": 14,
+          "name": {
+            "tr": "Kara Sayıklama",
+            "en": "Dark Delirium"
+          },
+          "description": {
+            "tr": "Hedefi 1 dk illüzyon kafesine kilitler, körleşir ve dehşetle korkar.",
+            "en": "Hedefi 1 dk illüzyon kafesine kilitler, körleşir ve dehşetle korkar."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "durumUygula",
+              "tetik": "eylem",
+              "hedef": "dusman",
+              "durum": "Blinded",
+              "save": {
+                "yetenek": "wis",
+                "dc": [
+                  "cha"
+                ]
+              },
+              "sure": 10
+            },
+            {
+              "tur": "durumUygula",
+              "tetik": "eylem",
+              "hedef": "dusman",
+              "durum": "Frightened",
+              "save": {
+                "yetenek": "wis",
+                "dc": [
+                  "cha"
+                ]
+              },
+              "sure": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kraken",
+      "class": "warlock",
+      "name": {
+        "tr": "Kraken",
+        "en": "Kraken"
+      },
+      "role": {
+        "tr": "Dokunaç / Soğuk Yavaşlatma",
+        "en": "Dokunaç / Soğuk Yavaşlatma"
+      },
+      "features": [
+        {
+          "id": "dokunac-cagrisi",
+          "level": 1,
+          "name": {
+            "tr": "Kraken Dokunacı",
+            "en": "Kraken Tentacle"
+          },
+          "description": {
+            "tr": "Bonus eylemle dokunaç çıkarır (1d8 Soğuk hasarı, hız -10 ft); sualtı nefesi ve yüzme hızı.",
+            "en": "Bonus eylemle dokunaç çıkarır (1d8 Soğuk hasarı, hız -10 ft); sualtı nefesi ve yüzme hızı."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "hasar",
+              "tetik": "bonus",
+              "hedef": "dusman",
+              "menzilFt": 10,
+              "zar": "1d8",
+              "hasarTuru": "cold"
+            }
+          ]
+        },
+        {
+          "id": "koruyucu-dokunac",
+          "level": 6,
+          "name": {
+            "tr": "Siper Dokunacı",
+            "en": "Shield Tentacle"
+          },
+          "description": {
+            "tr": "Dokunaç 30 ft içindeki dosta vurulan hasarı Tepkiyle 1d8 (S10'da 2d8) azaltır.",
+            "en": "Dokunaç 30 ft içindeki dosta vurulan hasarı Tepkiyle 1d8 (S10'da 2d8) azaltır."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "tepki",
+              "olay": "dostaIsabet",
+              "etki": "hasarAzalt",
+              "miktar": {
+                "1": "1d8",
+                "10": "2d8"
+              },
+              "menzilFt": 30
+            }
+          ]
+        },
+        {
+          "id": "okyanusun-kavrayisi",
+          "level": 10,
+          "name": {
+            "tr": "Deniz Kıskacı",
+            "en": "Sea Pincer"
+          },
+          "description": {
+            "tr": "Yuva yakmadan Kara Dokunaçlar atar, konsantrasyonu bozulmaz.",
+            "en": "Yuva yakmadan Kara Dokunaçlar atar, konsantrasyonu bozulmaz."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "kaynak",
+              "id": "kavra",
+              "sayi": 1,
+              "yenilenme": "uzun"
+            },
+            {
+              "tur": "buyuVer",
+              "buyular": [
+                "Black Tentacles"
+              ],
+              "bedava": {
+                "id": "kavra"
+              },
+              "konsantrasyonsuz": true
+            }
+          ]
+        },
+        {
+          "id": "girdap-intikali",
+          "level": 14,
+          "name": {
+            "tr": "Girdap İntikali",
+            "en": "Whirlpool Transfer"
+          },
+          "description": {
+            "tr": "5 dostunla birlikte su noktalarını kullanarak 1 mil uzağa ışınlanırsın.",
+            "en": "5 dostunla birlikte su noktalarını kullanarak 1 mil uzağa ışınlanırsın."
+          },
+          "status": "hikaye"
+        }
+      ]
+    },
+    {
+      "id": "muhterem",
+      "class": "warlock",
+      "name": {
+        "tr": "Muhterem",
+        "en": "The Venerable"
+      },
+      "role": {
+        "tr": "Kozmik Dehşet / Zihin İtaati",
+        "en": "Kozmik Dehşet / Zihin İtaati"
+      },
+      "features": [
+        {
+          "id": "telepatik-zihin",
+          "level": 1,
+          "name": {
+            "tr": "Zihin Köprüsü",
+            "en": "Mind Bridge"
+          },
+          "description": {
+            "tr": "30 ft içindeki yaratıkla dil sınırı olmaksızın zihinsel iletişim kurarsın.",
+            "en": "30 ft içindeki yaratıkla dil sınırı olmaksızın zihinsel iletişim kurarsın."
+          },
+          "status": "hikaye"
+        },
+        {
+          "id": "psisik-kalkan",
+          "level": 6,
+          "name": {
+            "tr": "Psişik Kalkan",
+            "en": "Psychic Shield"
+          },
+          "description": {
+            "tr": "Saldırgana Tepkiyle Dezavantaj verir, ıskalarsa sonraki vuruşa Avantaj alırsın.",
+            "en": "Saldırgana Tepkiyle Dezavantaj verir, ıskalarsa sonraki vuruşa Avantaj alırsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "tepki",
+              "olay": "banaIsabet",
+              "etki": "iskalat"
+            }
+          ]
+        },
+        {
+          "id": "dusunce-kalkani",
+          "level": 10,
+          "name": {
+            "tr": "Zihin Kalesi",
+            "en": "Mind Fortress"
+          },
+          "description": {
+            "tr": "Zihnin okunamaz; Psychic direnci alır ve yediğin zihinsel hasarı aynen yansıtırsın.",
+            "en": "Zihnin okunamaz; Psychic direnci alır ve yediğin zihinsel hasarı aynen yansıtırsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "direnc",
+              "turler": [
+                "psychic"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zihinsel-itaat",
+          "level": 14,
+          "name": {
+            "tr": "Zihinsel İtaat",
+            "en": "Mental Obedience"
+          },
+          "description": {
+            "tr": "Eylemsiz veya baygın düşmanı savaş sonuna kadar müttefik birim olarak yönetirsin.",
+            "en": "Eylemsiz veya baygın düşmanı savaş sonuna kadar müttefik birim olarak yönetirsin."
+          },
+          "status": "hikaye"
+        }
+      ]
+    },
+    {
+      "id": "melek",
+      "class": "warlock",
+      "name": {
+        "tr": "Melek",
+        "en": "Angel"
+      },
+      "role": {
+        "tr": "Işık & Diriliş Şifası",
+        "en": "Işık & Diriliş Şifası"
+      },
+      "features": [
+        {
+          "id": "sifa-pinari",
+          "level": 1,
+          "name": {
+            "tr": "Şifa Pınarı",
+            "en": "Healing Spring"
+          },
+          "description": {
+            "tr": "Seviye+1 adet d6 şifa havuzu kazanır; Bonus eylemle 60 ft'ten can basarsın.",
+            "en": "Seviye+1 adet d6 şifa havuzu kazanır; Bonus eylemle 60 ft'ten can basarsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "kaynak",
+              "id": "pinar",
+              "sayi": "$pb",
+              "yenilenme": "uzun"
+            },
+            {
+              "tur": "iyilestirme",
+              "tetik": "bonus",
+              "hedef": "dostVeyaKendi",
+              "menzilFt": 60,
+              "miktar": "3d6",
+              "kaynak": {
+                "id": "pinar",
+                "maliyet": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "ruhani-ates",
+          "level": 6,
+          "name": {
+            "tr": "Ruhani Ateş",
+            "en": "Spiritual Fire"
+          },
+          "description": {
+            "tr": "Radiant veya Ateş büyülerinin hasarına Charisma bonusunu eklersin.",
+            "en": "Radiant veya Ateş büyülerinin hasarına Charisma bonusunu eklersin."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "buyuDegisimi",
+              "hasarEki": "$cha",
+              "hasarTurleri": [
+                "radiant",
+                "fire"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "goklerin-siperi",
+          "level": 10,
+          "name": {
+            "tr": "Göklerin Siperi",
+            "en": "Cover of the Heavens"
+          },
+          "description": {
+            "tr": "Her dinlenme sonu kendine ve 5 dosta büyük miktarda Geçici Can sağlarsın.",
+            "en": "Her dinlenme sonu kendine ve 5 dosta büyük miktarda Geçici Can sağlarsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "gecicCan",
+              "tetik": "savasBasi",
+              "hedef": "dostlar",
+              "yaricapFt": 30,
+              "miktar": "$lvl+$lvl+$cha"
+            }
+          ]
+        },
+        {
+          "id": "kullerinden-dogus",
+          "level": 14,
+          "name": {
+            "tr": "Küllerinden Doğuş",
+            "en": "Born from Its Ashes"
+          },
+          "description": {
+            "tr": "Can 0 olunca patlamayla yarı canla ayağa kalkar, 2d8+Cha Radiant vurup kör edersin.",
+            "en": "Can 0 olunca patlamayla yarı canla ayağa kalkar, 2d8+Cha Radiant vurup kör edersin."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "olumdenDon",
+              "hp": "yari",
+              "kaynak": {
+                "id": "pinar",
+                "maliyet": 1
+              }
+            },
+            {
+              "tur": "ucus",
+              "tetik": "pasif",
+              "hizFt": "yurume"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gulyabani",
+      "class": "warlock",
+      "name": {
+        "tr": "Gulyabani",
+        "en": "Ghoul"
+      },
+      "role": {
+        "tr": "Dehşet Sureti / Nekrotik",
+        "en": "Dehşet Sureti / Nekrotik"
+      },
+      "features": [
+        {
+          "id": "dehset-sureti",
+          "level": 1,
+          "name": {
+            "tr": "Korku Kılığı",
+            "en": "Guise of Fear"
+          },
+          "description": {
+            "tr": "Bonus eylemle form değiştirir: Geçici Can kazanır, vurduğunu korkutur, Korku'ya bağışıklık alır.",
+            "en": "Bonus eylemle form değiştirir: Geçici Can kazanır, vurduğunu korkutur, Korku'ya bağışıklık alır."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "kaynak",
+              "id": "dehset",
+              "sayi": "$pb",
+              "yenilenme": "uzun"
+            },
+            {
+              "tur": "bicim",
+              "id": "dehset",
+              "tetik": "bonus",
+              "sure": 10,
+              "gecicCan": "$lvl+$cha",
+              "kaynak": {
+                "id": "dehset",
+                "maliyet": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "mezar-dokunusu",
+          "level": 6,
+          "name": {
+            "tr": "Kabir Elleri",
+            "en": "Hands of the Grave"
+          },
+          "description": {
+            "tr": "Vuruşları Nekrotik yapar ve formdayken fazladan +1 hasar zarı ekler.",
+            "en": "Vuruşları Nekrotik yapar ve formdayken fazladan +1 hasar zarı ekler."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "ekHasar",
+              "zar": "1d6",
+              "hasarTuru": "necrotic",
+              "saldiri": "silah"
+            }
+          ]
+        },
+        {
+          "id": "nekrotik-patlama",
+          "level": 10,
+          "name": {
+            "tr": "Nekrotik Patlama",
+            "en": "Necrotic Burst"
+          },
+          "description": {
+            "tr": "0 HP'ye düşünce patlayıp 1 HP'de kalır ve etrafa alan hasarı saçar.",
+            "en": "0 HP'ye düşünce patlayıp 1 HP'de kalır ve etrafa alan hasarı saçar."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "olumdenDon",
+              "hp": "1"
+            }
+          ]
+        },
+        {
+          "id": "ruh-ayrismasi",
+          "level": 14,
+          "name": {
+            "tr": "Ruh Ayrışması",
+            "en": "Soul Separation"
+          },
+          "description": {
+            "tr": "Ruh bedenden ayrılır (uçar, duvardan geçer, vurduğu Nekrotik hasarın yarısı kadar iyileşir).",
+            "en": "Ruh bedenden ayrılır (uçar, duvardan geçer, vurduğu Nekrotik hasarın yarısı kadar iyileşir)."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "ucus",
+              "tetik": "bonus",
+              "hizFt": "yurume",
+              "sure": 10,
+              "id": "ucus-gulyabani",
+              "kullanim": {
+                "sayi": 1,
+                "yenilenme": "uzun"
+              }
+            },
+            {
+              "tur": "engeldenGec",
+              "tetik": "bonus",
+              "sure": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paradoks",
+      "class": "warlock",
+      "name": {
+        "tr": "Paradoks",
+        "en": "Paradox"
+      },
+      "role": {
+        "tr": "Zamansal Kırılma / Gecikme",
+        "en": "Zamansal Kırılma / Gecikme"
+      },
+      "features": [
+        {
+          "id": "kronolojik-yanki",
+          "level": 1,
+          "name": {
+            "tr": "Kronolojik Yankı",
+            "en": "Chronological Echo"
+          },
+          "description": {
+            "tr": "Tur başı başladığın kareye Zaman İzi bırakırsın; Bonus eylemle o kareye fırsatsız dönersin.",
+            "en": "Tur başı başladığın kareye Zaman İzi bırakırsın; Bonus eylemle o kareye fırsatsız dönersin."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "isinlan",
+              "tetik": "bonus",
+              "mesafeFt": 30
+            }
+          ]
+        },
+        {
+          "id": "gecikmeli-darbe",
+          "level": 6,
+          "name": {
+            "tr": "Gecikmeli Darbe",
+            "en": "Delayed Strike"
+          },
+          "description": {
+            "tr": "Vurduğun hedefe Gecikme Mührü koyarsın; hedef turunda +1d10 Güç hasarı patlar ve hızı yarıya iner.",
+            "en": "Vurduğun hedefe Gecikme Mührü koyarsın; hedef turunda +1d10 Güç hasarı patlar ve hızı yarıya iner."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "ekHasar",
+              "zar": "1d10",
+              "hasarTuru": "force",
+              "saldiri": "silah"
+            }
+          ]
+        },
+        {
+          "id": "kader-saptirma",
+          "level": 10,
+          "name": {
+            "tr": "Kader Saptırma",
+            "en": "Fate Deflection"
+          },
+          "description": {
+            "tr": "Sana gelen saldırının sonucunu Tepkiyle 1 tur ertelersin; sonraki tur o kareye vurur.",
+            "en": "Sana gelen saldırının sonucunu Tepkiyle 1 tur ertelersin; sonraki tur o kareye vurur."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "tepki",
+              "olay": "banaIsabet",
+              "etki": "iskalat"
+            }
+          ]
+        },
+        {
+          "id": "zaman-durgunlugu",
+          "level": 14,
+          "name": {
+            "tr": "Zaman Durgunluğu",
+            "en": "Time Stillness"
+          },
+          "description": {
+            "tr": "30 ft alanda zamanı dondurursun (1 tur); mermiler ve düşmanlar asılı kalır.",
+            "en": "30 ft alanda zamanı dondurursun (1 tur); mermiler ve düşmanlar asılı kalır."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "zamanDurdur",
+              "tetik": "eylem",
+              "sayi": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hortlak",
+      "class": "warlock",
+      "name": {
+        "tr": "Hortlak",
+        "en": "Revenant"
+      },
+      "role": {
+        "tr": "Ölüm Direnci / Yenilenme",
+        "en": "Ölüm Direnci / Yenilenme"
+      },
+      "features": [
+        {
+          "id": "olumun-kendisi",
+          "level": 1,
+          "name": {
+            "tr": "Ölümün Kendisi",
+            "en": "Death Itself"
+          },
+          "description": {
+            "tr": "Spare the Dying bedava gelir, Ölümsüzler sana vurmadan önce Wis save atar.",
+            "en": "Spare the Dying bedava gelir, Ölümsüzler sana vurmadan önce Wis save atar."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "buyuVer",
+              "buyular": [
+                "Spare the Dying"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "yeniden-dogus",
+          "level": 6,
+          "name": {
+            "tr": "Yeniden Doğuş",
+            "en": "Rebirth"
+          },
+          "description": {
+            "tr": "Ölüm zarı başardığında veya birini kurtardığında anında HP yenilersin.",
+            "en": "Ölüm zarı başardığında veya birini kurtardığında anında HP yenilersin."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "olumZari",
+              "iyilestir": "$lvl"
+            }
+          ]
+        },
+        {
+          "id": "zamana-meydan-okuma",
+          "level": 10,
+          "name": {
+            "tr": "Zamana Meydan Okuma",
+            "en": "Defying Time"
+          },
+          "description": {
+            "tr": "Nefes ve yemek ihtiyacın biter; Nekrotik hasara kalıcı Direnç alırsın.",
+            "en": "Nefes ve yemek ihtiyacın biter; Nekrotik hasara kalıcı Direnç alırsın."
+          },
+          "status": "hikaye"
+        },
+        {
+          "id": "kopmaz-beden",
+          "level": 14,
+          "name": {
+            "tr": "Kopmaz Beden",
+            "en": "Unbreakable Body"
+          },
+          "description": {
+            "tr": "Bonus eylemle Seviye+Con kadar anında can yeniler ve her tur başı can yenileme (Regen) kazanırsın.",
+            "en": "Bonus eylemle Seviye+Con kadar anında can yeniler ve her tur başı can yenileme (Regen) kazanırsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "kaynak",
+              "id": "kopmaz",
+              "sayi": 1,
+              "yenilenme": "uzun"
+            },
+            {
+              "tur": "iyilestirme",
+              "tetik": "bonus",
+              "hedef": "kendi",
+              "miktar": "$lvl+$con",
+              "kaynak": {
+                "id": "kopmaz",
+                "maliyet": 1
+              }
+            },
+            {
+              "tur": "iyilestirme",
+              "tetik": "turBasi",
+              "hedef": "kendi",
+              "miktar": "$pb",
+              "kosul": [
+                "yarimCanAlti"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "yaratiklar": [
+    {
+      "id": "hayalet-hizmetkar",
+      "ad": {
+        "tr": "Hayalet Hizmetkâr",
+        "en": "Ghostly Servant"
+      },
+      "boyut": "M",
+      "tur": "undead",
+      "ac": "11+$pbYari",
+      "hp": "8+$lvl+$lvl",
+      "hiz": {
+        "yurume": 0,
+        "ucma": 30
+      },
+      "yetenekler": {
+        "str": 6,
+        "dex": 14,
+        "con": 12,
+        "int": 8,
+        "wis": 10,
+        "cha": 12
+      },
+      "saldirilar": [
+        {
+          "ad": "Hayalet Dokunuşu",
+          "tur": "yakin",
+          "bonus": "sahip",
+          "hasar": "1d8+$pb",
+          "hasarTuru": "necrotic"
+        }
+      ],
+      "direncler": [
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ],
+      "bagisikliklar": [
+        "poison",
+        "necrotic"
+      ],
+      "jeton": {
+        "gorsel": "hayalet",
+        "ton": 210,
+        "halka": "#9fd8ff"
+      }
+    }
+  ]
+}

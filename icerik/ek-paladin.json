@@ -1,0 +1,1032 @@
+{
+  "format": "rpg-battle-icerik",
+  "version": 1,
+  "id": "ek-paladin",
+  "name": {
+    "tr": "Ek alt sınıflar: Paladin",
+    "en": "Extra subclasses: Paladin"
+  },
+  "author": "Kullanıcı (kendi içeriği)",
+  "subclasses": [
+    {
+      "id": "oath-of-devotion",
+      "class": "paladin",
+      "name": {
+        "tr": "Sadakat Töresi",
+        "en": "Code of Loyalty"
+      },
+      "role": {
+        "tr": "Adalet ve düzen ülkülerini savunur",
+        "en": "Uphold the Ideals of Justice and Order"
+      },
+      "features": [
+        {
+          "id": "oath-of-devotion-spells",
+          "level": 3,
+          "name": {
+            "tr": "Sadakat Töresi Büyüleri",
+            "en": "Code of Loyalty Spells"
+          },
+          "description": {
+            "tr": "Yemininin büyüsü bazı büyülerin her zaman hazır olmasını sağlar; Sadakat Töresi Büyüleri tablosundaki bir Paladin seviyesine ulaştığında, o satırdaki büyüler bundan sonra hep hazırdır.",
+            "en": "The magic of your oath ensures you always have certain spells ready; when you reach a Paladin level specified in the Code of Loyalty Spells table, you thereafter always have the listed spells prepared."
+          },
+          "status": "calisir",
+          "effect": {
+            "type": "passive",
+            "status": "ok",
+            "alwaysPrepared": {
+              "3": [
+                "Protection from Evil and Good",
+                "Shield of Faith"
+              ],
+              "5": [
+                "Aid",
+                "Zone of Truth"
+              ]
+            },
+            "note": "Yemin büyüleri her zaman hazır (hazır büyü sayısına girmez); büyülerin kendi durumları büyü listesinde"
+          }
+        },
+        {
+          "id": "sacred-weapon",
+          "level": 3,
+          "name": {
+            "tr": "Kutsal Silah",
+            "en": "Sacred Weapon"
+          },
+          "description": {
+            "tr": "Attack eylemini yaptığında bir Channel Divinity kullanımı harcayıp elinde tuttuğun bir yakın dövüş silahına olumlu enerji yükleyebilirsin. 10 dakika boyunca ya da bu özelliği yeniden kullanana dek, o silahla yaptığın saldırı zarlarına CHA değiştiricini eklersin (en az +1) ve onunla her vurduğunda silahın normal hasar türünde ya da ışıltı hasarı verdirirsin.\nSilah ayrıca 20 ft yarıçapta parlak ışık ve onun 20 ft ötesine loş ışık yayar.\nBu etkiyi erken bitirebilirsin (eylem gerekmez). Silahı taşımıyorsan etki de biter.",
+            "en": "When you take the Attack action, you can expend one use of your Channel Divinity to imbue one Melee weapon that you are holding with positive energy. For 10 minutes or until you use this feature again, you add your Charisma modifier to attack rolls you make with that weapon (minimum bonus of +1), and each time you hit with it, you cause it to deal its normal damage type or Radiant damage.\nThe weapon also emits Bright Light in a 20-foot radius and Dim Light 20 feet beyond that.\nYou can end this effect early (no action required). This effect also ends if you aren’t carrying the weapon."
+          },
+          "status": "calisir",
+          "effect": {
+            "type": "free",
+            "status": "ok",
+            "resource": "channelDivinity",
+            "when": "attackAction",
+            "effect": {
+              "kind": "buff",
+              "attackBonusAbility": "cha",
+              "min": 1,
+              "radiant": true,
+              "rounds": 100
+            },
+            "note": "Attack eylemiyle (eylemsiz), Channel Divinity harcar: yakın dövüş silah saldırılarına CHA (en az +1), hasar Radiant olabilir (direnç/bağışıklık varsa Radiant seçilir). Kuyruk 19 (featuresK19): silah 20+20 ft ışık yayar (`light` 8 altıgen)."
+          }
+        },
+        {
+          "id": "aura-of-devotion",
+          "level": 7,
+          "name": {
+            "tr": "Bağlılık Aurası",
+            "en": "Aura of Devotion"
+          },
+          "description": {
+            "tr": "Aura of Protection'ın içindeyken sen ve dostların Charmed durumuna bağışıksınız. Charmed bir dost auraya girerse, orada kaldığı sürece bu durumun ona etkisi olmaz.",
+            "en": "You and your allies have Immunity to the Charmed condition while in your Aura of Protection. If a Charmed ally enters the aura, that condition has no effect on that ally while there."
+          },
+          "status": "calisir",
+          "effect": {
+            "type": "passive",
+            "status": "ok",
+            "trait": "aura-of-devotion",
+            "note": "K17 G2 (kural sürümü 13): Paladin ve 10 ft içindeki dostlar Charmed olmaz (yeni Charmed). Kuyruk 19 (featuresK19): auraya giren Charmed dostun durumu orada etkisiz (büyüleyene saldırabilir). Aura of Courage aynı şekilde Frightened için."
+          }
+        },
+        {
+          "id": "smite-of-protection",
+          "level": 15,
+          "name": {
+            "tr": "Koruyucu Darbe",
+            "en": "Warding Strike"
+          },
+          "description": {
+            "tr": "Büyülü darben artık koruyucu enerji yayar. Divine Smite yaptığında Aura of Protection'ın içindeyken sen ve dostların yarım siperden (Half Cover) yararlanırsınız. Aura bu yararı bir sonraki turunun başına dek sağlar.",
+            "en": "Your magical smite now radiates protective energy. Whenever you cast Divine Smite , you and your allies have Half Cover while in your Aura of Protection. The aura has this benefit until the start of your next turn."
+          },
+          "status": "calisir",
+          "effect": {
+            "type": "passive",
+            "status": "ok",
+            "trait": "smite-of-protection",
+            "note": "Kuyruk 19 (featuresK19): Divine Smite'tan sonra Paladin ve Aura of Protection içindeki dostlar sonraki turunun başına dek yarım siperli."
+          }
+        },
+        {
+          "id": "holy-nimbus",
+          "level": 20,
+          "name": {
+            "tr": "Kutsal Hale",
+            "en": "Holy Nimbus"
+          },
+          "description": {
+            "tr": "Bonus eylemle Aura of Protection'ına kutsal güç yükleyerek 10 dakika boyunca ya da sen bitirene dek (eylem gerekmez) aşağıdaki yararları sağlayabilirsin. Bu özelliği kullandıktan sonra uzun dinlenmeyi bitirene dek yeniden kullanamazsın. Bir 5. seviye büyü slotu harcayarak da (eylem gerekmez) kullanımını geri kazanabilirsin.\nHoly Ward. Bir Fiend ya da Undead'in sana attırdığı her kurtarma zarında avantajlısın.\nRadiant Damage. Bir düşman turuna aurada başladığında CHA değiştiricin + yeterlilik bonusun kadar ışıltı hasarı alır.\nSunlight. Aura, güneş ışığı olan parlak ışıkla dolar.",
+            "en": "As a Bonus Action, you can imbue your Aura of Protection with holy power, granting the benefits below for 10 minutes or until you end them (no action required). Once you use this feature, you can’t use it again until you finish a Long Rest. You can also restore your use of it by expending a level 5 spell slot (no action required).\nHoly Ward. You have Advantage on any saving throw you are forced to make by a Fiend or an Undead.\nRadiant Damage. Whenever an enemy starts its turn in the aura, that creature takes Radiant damage equal to your Charisma modifier plus your Proficiency Bonus.\nSunlight. The aura is filled with Bright Light that is sunlight."
+          },
+          "status": "calisir",
+          "effect": {
+            "type": "bonus",
+            "status": "ok",
+            "resource": "holyNimbus",
+            "effect": {
+              "kind": "nimbus",
+              "radiusFt": 30,
+              "rounds": 100,
+              "types": [
+                "fiend",
+                "undead"
+              ],
+              "light": 6
+            },
+            "note": "Kuyruk 19 (featuresK19): bonus eylem, 10 dakika: Aura of Devotion içinde (30 ft) turuna başlayan düşmana CHA + PB Radiant; parlak ışık; Fiend/Undead etkilerine save'ler avantajlı. Uzun dinlenmede bir (SRD: 5. seviye slotla da yenilenir; burada yalnızca dinlenme)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "asi-yemin-bozan",
+      "class": "paladin",
+      "name": {
+        "tr": "Asi",
+        "en": "Rebel"
+      },
+      "role": {
+        "tr": "Ölümsüz Efendisi",
+        "en": "Ölümsüz Efendisi"
+      },
+      "features": [
+        {
+          "id": "olumsuzu-yonet-dehset",
+          "level": 3,
+          "name": {
+            "tr": "Ölülere Hükmet ve Korku Yayma",
+            "en": "Command the Dead and Spreading Fear"
+          },
+          "description": {
+            "tr": "30 ft içindeki Ölümsüzü emrine alır; düşmanları 1 dk Korkutur.",
+            "en": "30 ft içindeki Ölümsüzü emrine alır; düşmanları 1 dk Korkutur."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "durumUygula",
+              "tetik": "eylem",
+              "hedef": "dusmanlar",
+              "yaricapFt": 30,
+              "durum": "Frightened",
+              "save": {
+                "yetenek": "wis",
+                "dc": [
+                  "cha"
+                ]
+              },
+              "sure": 10,
+              "kaynak": {
+                "id": "channelDivinity",
+                "maliyet": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "nefret-aurasi",
+          "level": 7,
+          "name": {
+            "tr": "Kin Aurası",
+            "en": "Aura of Rancor"
+          },
+          "description": {
+            "tr": "Kendisi ve 10 ft içindeki dost iblis/ölümsüzler silaha Charisma modunu ekler.",
+            "en": "Kendisi ve 10 ft içindeki dost iblis/ölümsüzler silaha Charisma modunu ekler."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "ekHasar",
+              "zar": "$cha",
+              "hasarTuru": "necrotic",
+              "saldiri": "silah"
+            }
+          ]
+        },
+        {
+          "id": "dogaustu-direnc",
+          "level": 15,
+          "name": {
+            "tr": "Gaipten Dayanıklılık",
+            "en": "Resilience from the Unseen"
+          },
+          "description": {
+            "tr": "Büyülü olmayan fiziksel hasarlara kalıcı Direnç kazanır.",
+            "en": "Büyülü olmayan fiziksel hasarlara kalıcı Direnç kazanır."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "direnc",
+              "turler": [
+                "bludgeoning",
+                "piercing",
+                "slashing"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dehset-lordu",
+          "level": 20,
+          "name": {
+            "tr": "Korku Efendisi",
+            "en": "Master of Fear"
+          },
+          "description": {
+            "tr": "30 ft karanlık aura; düşman tur başı 4d10 Psychic yer, saldırıları dezavantaj alır.",
+            "en": "30 ft karanlık aura; düşman tur başı 4d10 Psychic yer, saldırıları dezavantaj alır."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "aura",
+              "tetik": "eylem",
+              "yaricapFt": 30,
+              "suzgec": "dusmanlar",
+              "zaman": "turBasi",
+              "etki": "hasar",
+              "zar": "4d10",
+              "hasarTuru": "psychic",
+              "sure": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biat-yemini",
+      "class": "paladin",
+      "name": {
+        "tr": "Biat Töresi",
+        "en": "Code of Allegiance"
+      },
+      "role": {
+        "tr": "Hükümdar Kalkanı",
+        "en": "Hükümdar Kalkanı"
+      },
+      "features": [
+        {
+          "id": "hukumdar-cagrisi",
+          "level": 3,
+          "name": {
+            "tr": "Hükümdar Çağrısı",
+            "en": "Sovereign's Call"
+          },
+          "description": {
+            "tr": "Düşmanları 30 ft'e kilitler; yarı can altındaki dostlara (1d6+Cha) şifa dağıtır.",
+            "en": "Düşmanları 30 ft'e kilitler; yarı can altındaki dostlara (1d6+Cha) şifa dağıtır."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "iyilestirme",
+              "tetik": "eylem",
+              "hedef": "dostlar",
+              "yaricapFt": 30,
+              "miktar": "1d6+$cha",
+              "kaynak": {
+                "id": "channelDivinity",
+                "maliyet": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "sadakat-aurasi",
+          "level": 7,
+          "name": {
+            "tr": "Sadakat Aurası",
+            "en": "Aura of Loyalty"
+          },
+          "description": {
+            "tr": "5 ft yanındaki dost hasar alacakken Tepkiyle hasarı üstüne çeker.",
+            "en": "5 ft yanındaki dost hasar alacakken Tepkiyle hasarı üstüne çeker."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "tepki",
+              "olay": "dostaIsabet",
+              "etki": "hasarAzalt",
+              "miktar": "$lvl",
+              "menzilFt": 5
+            }
+          ]
+        },
+        {
+          "id": "sarsilmaz-durus",
+          "level": 15,
+          "name": {
+            "tr": "Dik Duruş",
+            "en": "Upright Stance"
+          },
+          "description": {
+            "tr": "Felç (Paralyzed) ve Sersemleme (Stunned) kurtarmalarına avantaj alır.",
+            "en": "Felç (Paralyzed) ve Sersemleme (Stunned) kurtarmalarına avantaj alır."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "zarEtkisi",
+              "tetik": "pasif",
+              "avantaj": [
+                "kurtulma"
+              ],
+              "kurtulmalar": [
+                "con",
+                "wis"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "yuce-muhafiz",
+          "level": 20,
+          "name": {
+            "tr": "Yüce Muhafız",
+            "en": "High Guardian"
+          },
+          "description": {
+            "tr": "Fiziksel hasarlara direnç; 30 ft alandaki dostlara Wis save avantajı.",
+            "en": "Fiziksel hasarlara direnç; 30 ft alandaki dostlara Wis save avantajı."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "direnc",
+              "turler": [
+                "bludgeoning",
+                "piercing",
+                "slashing"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "intikam-yemini",
+      "class": "paladin",
+      "name": {
+        "tr": "İntikam Töresi",
+        "en": "Code of Retribution"
+      },
+      "role": {
+        "tr": "Hedef Odaklı DPS",
+        "en": "Hedef Odaklı DPS"
+      },
+      "features": [
+        {
+          "id": "dusman-yemini",
+          "level": 3,
+          "name": {
+            "tr": "Hedef Ahdi",
+            "en": "Covenant of the Target"
+          },
+          "description": {
+            "tr": "Bonus eylemle hedefi işaretleyip 1 dk boyunca tüm saldırılarına Avantaj alırsın.",
+            "en": "Bonus eylemle hedefi işaretleyip 1 dk boyunca tüm saldırılarına Avantaj alırsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "isaret",
+              "id": "yemin",
+              "tetik": "bonus",
+              "sure": 10,
+              "avantaj": "isaretleyen",
+              "kaynak": {
+                "id": "channelDivinity",
+                "maliyet": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "kacinilmaz-avci",
+          "level": 7,
+          "name": {
+            "tr": "Kaçınılmaz Avcı",
+            "en": "Inescapable Hunter"
+          },
+          "description": {
+            "tr": "Fırsat saldırısı vurunca fırsat yemeden hızının yarısı kadar hareket eder.",
+            "en": "Fırsat saldırısı vurunca fırsat yemeden hızının yarısı kadar hareket eder."
+          },
+          "status": "hikaye"
+        },
+        {
+          "id": "ruhsal-misilleme",
+          "level": 15,
+          "name": {
+            "tr": "Ruhsal Misilleme",
+            "en": "Spiritual Retaliation"
+          },
+          "description": {
+            "tr": "İşaretli düşman vuruş yapınca Tepkiyle araya girip kılıç vurur.",
+            "en": "İşaretli düşman vuruş yapınca Tepkiyle araya girip kılıç vurur."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "tepki",
+              "olay": "isaretliVurdu",
+              "etki": "saldiriYap"
+            }
+          ]
+        },
+        {
+          "id": "intikam-melegi",
+          "level": 20,
+          "name": {
+            "tr": "Kısas Meleği",
+            "en": "Angel of Requital"
+          },
+          "description": {
+            "tr": "60 ft Uçma Hızı alır; etrafındaki düşmanlar dehşetle korkup kaçar.",
+            "en": "60 ft Uçma Hızı alır; etrafındaki düşmanlar dehşetle korkup kaçar."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "ucus",
+              "tetik": "pasif",
+              "hizFt": 60,
+              "sure": "kalici"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "muhafiz-yemini",
+      "class": "paladin",
+      "name": {
+        "tr": "Muhafız Töresi",
+        "en": "Code of the Guardian"
+      },
+      "role": {
+        "tr": "Boyut Karşıtı",
+        "en": "Boyut Karşıtı"
+      },
+      "features": [
+        {
+          "id": "gozcunun-iradesi",
+          "level": 3,
+          "name": {
+            "tr": "Nöbetçi Kudreti",
+            "en": "Sentinel's Might"
+          },
+          "description": {
+            "tr": "Zihinsel save zarlarına avantaj; Aberration, Fiend ve Fey türü yaratıkları kovar (Banish).",
+            "en": "Zihinsel save zarlarına avantaj; Aberration, Fiend ve Fey türü yaratıkları kovar (Banish)."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "zarEtkisi",
+              "tetik": "pasif",
+              "hedef": "kendi",
+              "avantaj": [
+                "kurtulma"
+              ],
+              "kurtulmalar": [
+                "int",
+                "wis",
+                "cha"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "teyakkuz-aurasi",
+          "level": 7,
+          "name": {
+            "tr": "Teyakkuz Aurası",
+            "en": "Aura of Vigilance"
+          },
+          "description": {
+            "tr": "Kendisine ve 10 ft alandaki dostlara İnisiyatife Prof. Bonusu ekletir.",
+            "en": "Kendisine ve 10 ft alandaki dostlara İnisiyatife Prof. Bonusu ekletir."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "zarEtkisi",
+              "tetik": "pasif",
+              "hedef": "kendi",
+              "inisiyatifBonusu": "$pb"
+            }
+          ]
+        },
+        {
+          "id": "boyut-karsiti-vurus",
+          "level": 15,
+          "name": {
+            "tr": "Boyut Karşıtı Vuruş",
+            "en": "Anti-Dimensional Strike"
+          },
+          "description": {
+            "tr": "Düşman büyü başarınca ona anında 2d8+Cha Güç fırlatır.",
+            "en": "Düşman büyü başarınca ona anında 2d8+Cha Güç fırlatır."
+          },
+          "status": "hikaye"
+        },
+        {
+          "id": "boyut-muhafizi",
+          "level": 20,
+          "name": {
+            "tr": "Boyut Muhafızı",
+            "en": "Dimension Guardian"
+          },
+          "description": {
+            "tr": "120 ft Hakiki Görüş (True Sight); yabancı yaratıklara Avantajlı vurur.",
+            "en": "120 ft Hakiki Görüş (True Sight); yabancı yaratıklara Avantajlı vurur."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "algi",
+              "gercekGorusFt": 120,
+              "sure": "kalici"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "antik-yemin",
+      "class": "paladin",
+      "name": {
+        "tr": "Antik Töresi",
+        "en": "Ancient Code"
+      },
+      "role": {
+        "tr": "Büyü Direnci / Doğa",
+        "en": "Büyü Direnci / Doğa"
+      },
+      "features": [
+        {
+          "id": "doganin-gazabi",
+          "level": 3,
+          "name": {
+            "tr": "Kök Hışmı",
+            "en": "Wrath of the Root"
+          },
+          "description": {
+            "tr": "10 ft'teki düşmanı sarmaşıkla kilitler; Peri ve İblisleri alandan kaçırır.",
+            "en": "10 ft'teki düşmanı sarmaşıkla kilitler; Peri ve İblisleri alandan kaçırır."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "durumUygula",
+              "tetik": "eylem",
+              "hedef": "dusmanlar",
+              "yaricapFt": 10,
+              "durum": "Restrained",
+              "save": {
+                "yetenek": "str",
+                "dc": [
+                  "cha"
+                ]
+              },
+              "sure": 10,
+              "kaynak": {
+                "id": "channelDivinity",
+                "maliyet": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "buyu-direnci-aurasi",
+          "level": 7,
+          "name": {
+            "tr": "Büyü Direnci Aurası",
+            "en": "Aura of Spell Resistance"
+          },
+          "description": {
+            "tr": "Kendine ve 10 ft içindeki dostlara büyülerden gelen TÜM hasarlara Direnç verir.",
+            "en": "Kendine ve 10 ft içindeki dostlara büyülerden gelen TÜM hasarlara Direnç verir."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "aura",
+              "yaricapFt": 10,
+              "suzgec": "dostlar",
+              "etki": "direnc",
+              "hasarKaynagi": "buyu"
+            },
+            {
+              "tur": "direnc",
+              "hasarKaynagi": "buyu"
+            }
+          ]
+        },
+        {
+          "id": "olumsuz-nobetci",
+          "level": 15,
+          "name": {
+            "tr": "Ölümsüz Muhafız",
+            "en": "Immortal Guardian"
+          },
+          "description": {
+            "tr": "Can 0 olunca günde 1 kez 1 HP ile ayakta kalır.",
+            "en": "Can 0 olunca günde 1 kez 1 HP ile ayakta kalır."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "kaynak",
+              "id": "nobetci",
+              "sayi": 1,
+              "yenilenme": "uzun"
+            },
+            {
+              "tur": "olumdenDon",
+              "hp": "1",
+              "kaynak": {
+                "id": "nobetci",
+                "maliyet": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "kadim-sampiyon",
+          "level": 20,
+          "name": {
+            "tr": "Kadim Savaşçı",
+            "en": "Ancient Warrior"
+          },
+          "description": {
+            "tr": "1 dk boyunca tur başı 10 HP yeniler, büyüleri Bonus eylemle atar.",
+            "en": "1 dk boyunca tur başı 10 HP yeniler, büyüleri Bonus eylemle atar."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "iyilestirme",
+              "tetik": "turBasi",
+              "hedef": "kendi",
+              "miktar": "10"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zafer-yemini",
+      "class": "paladin",
+      "name": {
+        "tr": "Zafer Töresi",
+        "en": "Code of Victory"
+      },
+      "role": {
+        "tr": "Mobilite / Hızlı Saldırı",
+        "en": "Mobilite / Hızlı Saldırı"
+      },
+      "features": [
+        {
+          "id": "ilham-veren-vurus",
+          "level": 3,
+          "name": {
+            "tr": "Cesaret Aşılayan Darbe",
+            "en": "Courage-Instilling Strike"
+          },
+          "description": {
+            "tr": "Smite vurunca etrafa Geçici Can (Seviye+Cha) dağıtır.",
+            "en": "Smite vurunca etrafa Geçici Can (Seviye+Cha) dağıtır."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "gecicCan",
+              "tetik": "isabet",
+              "hedef": "dostlar",
+              "yaricapFt": 10,
+              "miktar": "$lvl+$cha",
+              "turdaBir": true
+            }
+          ]
+        },
+        {
+          "id": "kahramanlik-aurasi",
+          "level": 7,
+          "name": {
+            "tr": "Kahramanlık Aurası",
+            "en": "Aura of Heroism"
+          },
+          "description": {
+            "tr": "Kendisi ve 10 ft içindeki dostların hareket hızı +10 ft artar.",
+            "en": "Kendisi ve 10 ft içindeki dostların hareket hızı +10 ft artar."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "hiz",
+              "artiFt": 10
+            }
+          ]
+        },
+        {
+          "id": "gorkemli-savunma",
+          "level": 15,
+          "name": {
+            "tr": "Şanlı Siper",
+            "en": "Glorious Bulwark"
+          },
+          "description": {
+            "tr": "Tepkiyle AC'ye Cha mod ekler, ıskalarsa anında karşı vuruş yapar.",
+            "en": "Tepkiyle AC'ye Cha mod ekler, ıskalarsa anında karşı vuruş yapar."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "tepki",
+              "olay": "banaIsabet",
+              "etki": "acBonusu",
+              "miktar": "$cha"
+            }
+          ]
+        },
+        {
+          "id": "yasayan-efsane",
+          "level": 20,
+          "name": {
+            "tr": "Dillere Destan",
+            "en": "Legend on Every Tongue"
+          },
+          "description": {
+            "tr": "Kaçan zarı Tepkiyle başarıya çevirir veya ıskayı yeniden atar.",
+            "en": "Kaçan zarı Tepkiyle başarıya çevirir veya ıskayı yeniden atar."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "tepki",
+              "olay": "zarTesti",
+              "etki": "zorlaSonuc",
+              "sonuc": "basari",
+              "kim": "kendi"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fetih-yemini",
+      "class": "paladin",
+      "name": {
+        "tr": "Fetih Töresi",
+        "en": "Code of Conquest"
+      },
+      "role": {
+        "tr": "Korku / Kitle Kontrol",
+        "en": "Korku / Kitle Kontrol"
+      },
+      "features": [
+        {
+          "id": "dehset-vurusu",
+          "level": 3,
+          "name": {
+            "tr": "Dehşet Vuruşu",
+            "en": "Terror Strike"
+          },
+          "description": {
+            "tr": "30 ft alandakileri korkutur veya saldırı zarına +10 ekler.",
+            "en": "30 ft alandakileri korkutur veya saldırı zarına +10 ekler."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "durumUygula",
+              "tetik": "eylem",
+              "hedef": "dusmanlar",
+              "yaricapFt": 30,
+              "durum": "Frightened",
+              "save": {
+                "yetenek": "wis",
+                "dc": [
+                  "cha"
+                ]
+              },
+              "sure": 3,
+              "kaynak": {
+                "id": "channelDivinity",
+                "maliyet": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "korku-aurasi",
+          "level": 7,
+          "name": {
+            "tr": "Korku Aurası",
+            "en": "Aura of Fear"
+          },
+          "description": {
+            "tr": "Senden korkan düşmanın hızı 10 ft içinde 0 olur, her tur Psychic hasar yer.",
+            "en": "Senden korkan düşmanın hızı 10 ft içinde 0 olur, her tur Psychic hasar yer."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "aura",
+              "yaricapFt": 10,
+              "suzgec": "dusmanlar",
+              "zaman": "turBasi",
+              "etki": "hasar",
+              "zar": "$cha",
+              "hasarTuru": "psychic"
+            }
+          ]
+        },
+        {
+          "id": "yenilmez-azap",
+          "level": 15,
+          "name": {
+            "tr": "Yenilmez Azap",
+            "en": "Invincible Torment"
+          },
+          "description": {
+            "tr": "Sana vuran her düşman anında Cha modu kadar Psychic hasar geri alır.",
+            "en": "Sana vuran her düşman anında Cha modu kadar Psychic hasar geri alır."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "tepki",
+              "olay": "hasarAldim",
+              "etki": "karsiVurus",
+              "miktar": "$cha"
+            }
+          ]
+        },
+        {
+          "id": "demir-hukumdar",
+          "level": 20,
+          "name": {
+            "tr": "Demir Hükümdar",
+            "en": "Iron Sovereign"
+          },
+          "description": {
+            "tr": "1 dk tüm hasarlara direnç alır, ekstra saldırı hakkı kazanır, 19-20 kritik.",
+            "en": "1 dk tüm hasarlara direnç alır, ekstra saldırı hakkı kazanır, 19-20 kritik."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "bicim",
+              "id": "demir",
+              "tetik": "bonus",
+              "sure": 10,
+              "direncler": [
+                "acid",
+                "bludgeoning",
+                "cold",
+                "fire",
+                "lightning",
+                "necrotic",
+                "piercing",
+                "poison",
+                "radiant",
+                "slashing",
+                "thunder",
+                "force"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kefaret-yemini",
+      "class": "paladin",
+      "name": {
+        "tr": "Kefaret Töresi",
+        "en": "Code of Atonement"
+      },
+      "role": {
+        "tr": "Barış & Yansıtma",
+        "en": "Barış & Yansıtma"
+      },
+      "features": [
+        {
+          "id": "baris-elcisi",
+          "level": 3,
+          "name": {
+            "tr": "Sulh Habercisi",
+            "en": "Envoy of Accord"
+          },
+          "description": {
+            "tr": "İkna zarına +10 alır; dosta vurulan hasarı düşmana aynen Radiant olarak geri yansıtır.",
+            "en": "İkna zarına +10 alır; dosta vurulan hasarı düşmana aynen Radiant olarak geri yansıtır."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "tepki",
+              "olay": "dostaVuruldu",
+              "etki": "yansit",
+              "oran": 1
+            }
+          ]
+        },
+        {
+          "id": "kefaret-siperi",
+          "level": 7,
+          "name": {
+            "tr": "Kefaret Siperi",
+            "en": "Atonement Cover"
+          },
+          "description": {
+            "tr": "10 ft içindeki dost hasar aldığında hasarı doğrudan kendi bedenine aktarır.",
+            "en": "10 ft içindeki dost hasar aldığında hasarı doğrudan kendi bedenine aktarır."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "tepki",
+              "olay": "dostaIsabet",
+              "etki": "yariya",
+              "menzilFt": 10
+            }
+          ]
+        },
+        {
+          "id": "koruyucu-yenilenme",
+          "level": 15,
+          "name": {
+            "tr": "Şifalı Kalkan",
+            "en": "Healing Shield"
+          },
+          "description": {
+            "tr": "Canı yarıdan azsa her tur (1d6 + Seviye/2) can yeniler.",
+            "en": "Canı yarıdan azsa her tur (1d6 + Seviye/2) can yeniler."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "iyilestirme",
+              "tetik": "turBasi",
+              "hedef": "kendi",
+              "miktar": {
+                "15": "1d6+7",
+                "16": "1d6+8",
+                "18": "1d6+9",
+                "20": "1d6+10"
+              },
+              "kosul": [
+                "yarimCanAlti"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kutsal-elci",
+          "level": 20,
+          "name": {
+            "tr": "Merhamet Elçisi",
+            "en": "Envoy of Mercy"
+          },
+          "description": {
+            "tr": "Tüm hasarlara Direnç kazanır; vuran düşman hasarın yarısını geri alır.",
+            "en": "Tüm hasarlara Direnç kazanır; vuran düşman hasarın yarısını geri alır."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "direnc",
+              "turler": [
+                "acid",
+                "bludgeoning",
+                "cold",
+                "fire",
+                "lightning",
+                "necrotic",
+                "piercing",
+                "poison",
+                "radiant",
+                "slashing",
+                "thunder",
+                "force"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

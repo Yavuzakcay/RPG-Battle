@@ -1,0 +1,990 @@
+{
+  "format": "rpg-battle-icerik",
+  "version": 1,
+  "id": "ek-barbarian",
+  "name": {
+    "tr": "Ek alt sınıflar: Barbarian",
+    "en": "Extra subclasses: Barbarian"
+  },
+  "author": "Kullanıcı (kendi içeriği)",
+  "subclasses": [
+    {
+      "id": "path-of-the-berserker",
+      "class": "barbarian",
+      "name": {
+        "tr": "Berserker Yolu",
+        "en": "Path of the Berserker"
+      },
+      "role": {
+        "tr": "Öfkeyi şiddetli bir hiddete dönüştürür",
+        "en": "Channel Rage into Violent Fury"
+      },
+      "features": [
+        {
+          "id": "frenzy",
+          "level": 3,
+          "name": {
+            "tr": "Kudurma",
+            "en": "Frenzy"
+          },
+          "description": {
+            "tr": "Öfken (Rage) etkinken Reckless Attack kullanırsan, turunda Güç tabanlı bir saldırıyla vurduğun ilk hedefe ek hasar verirsin. Ek hasarı bulmak için Rage Damage bonusun kadar d6 atıp toplarsın. Hasar, saldırıda kullanılan silahın ya da Unarmed Strike'ın hasar türündendir.",
+            "en": "If you use Reckless Attack while your Rage is active, you deal extra damage to the first target you hit on your turn with a Strength-based attack. To determine the extra damage, roll a number of d6s equal to your Rage Damage bonus, and add them together. The damage has the same type as the weapon or Unarmed Strike used for the attack."
+          },
+          "status": "calisir",
+          "effect": {
+            "type": "passive",
+            "status": "ok",
+            "stat": "frenzy",
+            "note": "Rage sürerken Reckless Attack kullanıldıysa, turunda STR saldırısıyla vurduğun ilk hedefe Rage hasarı kadar d6 ek hasar"
+          }
+        },
+        {
+          "id": "mindless-rage",
+          "level": 6,
+          "name": {
+            "tr": "Akılsız Öfke",
+            "en": "Mindless Rage"
+          },
+          "description": {
+            "tr": "Öfkedeyken Charmed ve Frightened durumlarına bağışıklık; öfkelenince bu durumlar biter.",
+            "en": "You have Immunity to the Charmed and Frightened conditions while your Rage is active. If you’re Charmed or Frightened when you enter your Rage, the condition ends on you."
+          },
+          "status": "calisir",
+          "effect": {
+            "type": "passive",
+            "status": "ok",
+            "trait": "mindless-rage",
+            "note": "K17 G2 (kural sürümü 13): Rage sürerken Charmed ve Frightened olmaz; Kuyruk 18 H3 (kural sürümü 14, anahtar mindlessRageClear): Rage'e girince var olanlar biter."
+          }
+        },
+        {
+          "id": "retaliation",
+          "level": 10,
+          "name": {
+            "tr": "Misilleme",
+            "en": "Retaliation"
+          },
+          "description": {
+            "tr": "5 ft içindeki bir yaratıktan hasar aldığında, tepkini kullanarak o yaratığa silahla ya da Unarmed Strike ile bir yakın dövüş saldırısı yapabilirsin.",
+            "en": "When you take damage from a creature that is within 5 feet of you, you can take a Reaction to make one melee attack against that creature, using a weapon or an Unarmed Strike."
+          },
+          "status": "calisir",
+          "effect": {
+            "type": "reaction",
+            "status": "ok",
+            "reaction": {
+              "kind": "retaliate"
+            },
+            "note": "Tepki (Görev R1): 5 ft içindeki bir yaratıktan hasar alınca ona bir yakın dövüş saldırısı"
+          }
+        },
+        {
+          "id": "intimidating-presence",
+          "level": 14,
+          "name": {
+            "tr": "Korkutucu Varlık",
+            "en": "Intimidating Presence"
+          },
+          "description": {
+            "tr": "Bonus eylemle tehditkâr varlığın ve ilkel gücünle başkalarına dehşet salabilirsin. Bunu yaptığında, senden çıkan 30 ft'lik yayılımdaki (Emanation) seçtiğin her yaratık WIS kurtarma zarı atar (DC 8 + STR değiştiricin + yeterlilik bonusun). Başaramayan yaratık 1 dakika Frightened olur. Frightened yaratık her turunun sonunda kurtarma zarını tekrarlar; başarırsa etki onda biter.\nBu özelliği kullandıktan sonra uzun dinlenmeyi bitirene dek yeniden kullanamazsın; ancak bir Rage kullanımı harcayarak (eylem gerekmez) kullanımını geri kazanabilirsin.",
+            "en": "As a Bonus Action, you can strike terror into others with your menacing presence and primal power. When you do so, each creature of your choice in a 30-foot Emanation originating from you must make a Wisdom saving throw (DC 8 plus your Strength modifier and Proficiency Bonus). On a failed save, a creature has the Frightened condition for 1 minute. At the end of each of the Frightened creature’s turns, the creature repeats the save, ending the effect on itself on a success.\nOnce you use this feature, you can’t use it again until you finish a Long Rest unless you expend a use of your Rage (no action required) to restore your use of it."
+          },
+          "status": "calisir",
+          "effect": {
+            "type": "bonus",
+            "status": "ok",
+            "resource": "intimidatingPresence",
+            "effect": {
+              "kind": "fearAura",
+              "rangeFt": 30,
+              "save": "wis",
+              "dcAbility": "str",
+              "condition": "Frightened",
+              "rounds": 10,
+              "altResource": "rage"
+            },
+            "note": "Kuyruk 19 (featuresK19): bonus eylem, 30 ft içindeki görülen düşmanlar WIS save (DC 8 + STR + PB) ya da 1 dakika Frightened (tur sonunda tekrar save). Uzun dinlenmede bir; kullanım yoksa bir Rage kullanımı harcanır."
+          }
+        }
+      ]
+    },
+    {
+      "id": "varis-yolu",
+      "class": "barbarian",
+      "name": {
+        "tr": "Varis Yolu",
+        "en": "Path of the Heir"
+      },
+      "role": {
+        "tr": "Destek / Tank",
+        "en": "Destek / Tank"
+      },
+      "features": [
+        {
+          "id": "ruhani-korucu",
+          "level": 3,
+          "name": {
+            "tr": "Soy Nöbeti",
+            "en": "Lineage Watch"
+          },
+          "description": {
+            "tr": "Vurulan ilk hedef işaretlenir, senden başkasına saldırırsa Dezavantaj alır, müttefike verdiği hasar yarıya iner (%50 direnç).",
+            "en": "Vurulan ilk hedef işaretlenir, senden başkasına saldırırsa Dezavantaj alır, müttefike verdiği hasar yarıya iner (%50 direnç)."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "zarEtkisi",
+              "tetik": "isabet",
+              "hedef": "vurulan",
+              "dezavantaj": [
+                "saldiri"
+              ],
+              "sure": 2,
+              "kosul": [
+                "ofke"
+              ],
+              "turdaBir": true
+            }
+          ]
+        },
+        {
+          "id": "ruhani-kalkan",
+          "level": 6,
+          "name": {
+            "tr": "Soy Duvarı",
+            "en": "Lineage Wall"
+          },
+          "description": {
+            "tr": "Tepkiyle 30 ft içindeki müttefikin aldığı hasarı 2d6 (S10'da 3d6, S14'te 4d6) azaltırsın.",
+            "en": "Tepkiyle 30 ft içindeki müttefikin aldığı hasarı 2d6 (S10'da 3d6, S14'te 4d6) azaltırsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "tepki",
+              "olay": "dostaIsabet",
+              "etki": "hasarAzalt",
+              "miktar": {
+                "6": "2d6",
+                "10": "3d6",
+                "14": "4d6"
+              },
+              "menzilFt": 30
+            }
+          ]
+        },
+        {
+          "id": "gayba-danisma",
+          "level": 10,
+          "name": {
+            "tr": "Ata Fısıltısı",
+            "en": "Ancestor's Whisper"
+          },
+          "description": {
+            "tr": "Dinlenme sonrası ilk savaşta karşı tarafın saldırılarından kaçma bonusu alırsın: AC +2 ve Dex kurtarma +2 (o savaş boyunca).",
+            "en": "Dinlenme sonrası ilk savaşta karşı tarafın saldırılarından kaçma bonusu alırsın: AC +2 ve Dex kurtarma +2 (o savaş boyunca)."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "zarEtkisi",
+              "tetik": "savasBasi",
+              "hedef": "kendi",
+              "acBonusu": 2,
+              "kurtulmaBonusu": 2,
+              "kurtulmalar": [
+                "dex"
+              ],
+              "sure": "kalici"
+            }
+          ]
+        },
+        {
+          "id": "celik-ayna",
+          "level": 14,
+          "name": {
+            "tr": "Yansıyan Hınç",
+            "en": "Reflected Grudge"
+          },
+          "description": {
+            "tr": "Ruh Kalkanı ile engellediğin hasar kadarını hedefe anında Güç (Force) hasarı yansıtırsın.",
+            "en": "Ruh Kalkanı ile engellediğin hasar kadarını hedefe anında Güç (Force) hasarı yansıtırsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "tepki",
+              "olay": "hasarAldim",
+              "etki": "karsiVurus",
+              "miktar": "$lvl"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "element-yolu",
+      "class": "barbarian",
+      "name": {
+        "tr": "Element Yolu",
+        "en": "Path of the Elements"
+      },
+      "role": {
+        "tr": "Alan Kontrolü",
+        "en": "Alan Kontrolü"
+      },
+      "features": [
+        {
+          "id": "element-aurasi",
+          "level": 3,
+          "name": {
+            "tr": "Element Aurası",
+            "en": "Elemental Aura"
+          },
+          "description": {
+            "tr": "Öfkeliyken 10 ft aura; türü haritaya göre belirlenir: Çöl haritası (düşmana 2 Ateş), Deniz haritası (1 hedefe 1d6 Şimşek), Tundra haritası (dostlara 2 Geçici Can).",
+            "en": "Öfkeliyken 10 ft aura; türü haritaya göre belirlenir: Çöl haritası (düşmana 2 Ateş), Deniz haritası (1 hedefe 1d6 Şimşek), Tundra haritası (dostlara 2 Geçici Can)."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "aura",
+              "yaricapFt": 10,
+              "suzgec": "dusmanlar",
+              "zaman": "turBasi",
+              "etki": "hasar",
+              "zar": "2",
+              "hasarTuru": "fire",
+              "kosul": [
+                "ofke",
+                "harita:col"
+              ]
+            },
+            {
+              "tur": "aura",
+              "yaricapFt": 10,
+              "suzgec": "dusmanlar",
+              "zaman": "turBasi",
+              "etki": "hasar",
+              "zar": "1d6",
+              "hasarTuru": "lightning",
+              "kosul": [
+                "ofke",
+                "harita:deniz"
+              ]
+            },
+            {
+              "tur": "aura",
+              "yaricapFt": 10,
+              "suzgec": "dostlar",
+              "zaman": "turBasi",
+              "etki": "gecicCan",
+              "miktar": "2",
+              "kosul": [
+                "ofke",
+                "harita:buzul"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "element-ruhu",
+          "level": 6,
+          "name": {
+            "tr": "Element Ruhu",
+            "en": "Elemental Spirit"
+          },
+          "description": {
+            "tr": "Pasif direnç haritaya göre: Çöl (Ateş), Deniz (Şimşek ve sualtı nefesi), Tundra (Soğuk).",
+            "en": "Pasif direnç haritaya göre: Çöl (Ateş), Deniz (Şimşek ve sualtı nefesi), Tundra (Soğuk)."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "direnc",
+              "turler": [
+                "fire"
+              ],
+              "kosul": [
+                "harita:col"
+              ]
+            },
+            {
+              "tur": "direnc",
+              "turler": [
+                "lightning"
+              ],
+              "kosul": [
+                "harita:deniz"
+              ]
+            },
+            {
+              "tur": "direnc",
+              "turler": [
+                "cold"
+              ],
+              "kosul": [
+                "harita:buzul"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "element-kalkani",
+          "level": 10,
+          "name": {
+            "tr": "Element Kalkanı",
+            "en": "Elemental Shield"
+          },
+          "description": {
+            "tr": "Seçtiğin element direncini aura içindeki müttefiklerine de aktarırsın.",
+            "en": "Seçtiğin element direncini aura içindeki müttefiklerine de aktarırsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "aura",
+              "yaricapFt": 10,
+              "suzgec": "dostlar",
+              "zaman": "pasif",
+              "etki": "direnc",
+              "turler": [
+                "fire",
+                "lightning",
+                "cold"
+              ],
+              "kosul": [
+                "ofke"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "element-alani",
+          "level": 14,
+          "name": {
+            "tr": "Element Alanı",
+            "en": "Elemental Field"
+          },
+          "description": {
+            "tr": "Çöl (vurana misilleme), Deniz (Şimşek yiyen düşman 1 tur Con save atamazsa Paralize olur), Tundra (auradakilerin hızı 0 olur).",
+            "en": "Çöl (vurana misilleme), Deniz (Şimşek yiyen düşman 1 tur Con save atamazsa Paralize olur), Tundra (auradakilerin hızı 0 olur)."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "tepki",
+              "olay": "hasarAldim",
+              "etki": "karsiVurus",
+              "miktar": "$lvl",
+              "kosul": [
+                "harita:col"
+              ]
+            },
+            {
+              "tur": "aura",
+              "yaricapFt": 10,
+              "suzgec": "dusmanlar",
+              "zaman": "turBasi",
+              "etki": "durum",
+              "durum": "Restrained",
+              "kosul": [
+                "ofke",
+                "harita:buzul"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kaos-yolu",
+      "class": "barbarian",
+      "name": {
+        "tr": "Kaos Yolu",
+        "en": "Path of Chaos"
+      },
+      "role": {
+        "tr": "Rastgele Büyü",
+        "en": "Rastgele Büyü"
+      },
+      "features": [
+        {
+          "id": "vertigo",
+          "level": 3,
+          "name": {
+            "tr": "Vertigo",
+            "en": "Vertigo"
+          },
+          "description": {
+            "tr": "Öfkeye girince d8 atılır: Alan patlaması, ışınlanma, kör edici ışık veya +1 AC sihir tetiklenir.",
+            "en": "Öfkeye girince d8 atılır: Alan patlaması, ışınlanma, kör edici ışık veya +1 AC sihir tetiklenir."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "hasar",
+              "tetik": "bonus",
+              "hedef": "alan",
+              "menzilFt": 0,
+              "yaricapFt": 10,
+              "zar": "1d8",
+              "hasarTuru": "force",
+              "save": {
+                "yetenek": "dex",
+                "dc": [
+                  "str"
+                ],
+                "yari": true
+              },
+              "kosul": [
+                "ofke"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sirt-sivazlama",
+          "level": 6,
+          "name": {
+            "tr": "Sırt Sıvazlama",
+            "en": "Pat on the Back"
+          },
+          "description": {
+            "tr": "Dosta dokunup 1-3. seviye harcanmış büyü yuvası doldurur veya zarına +1d3 eklersin.",
+            "en": "Dosta dokunup 1-3. seviye harcanmış büyü yuvası doldurur veya zarına +1d3 eklersin."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "zarEtkisi",
+              "tetik": "eylem",
+              "hedef": "dost",
+              "zar": "1d3",
+              "sure": 10
+            }
+          ]
+        },
+        {
+          "id": "denge-arayisi",
+          "level": 10,
+          "name": {
+            "tr": "Denge Arayışı",
+            "en": "Search for Balance"
+          },
+          "description": {
+            "tr": "Hasar alınca d8 vertigo etkisini Tepkiyle yeniden atıp değiştirirsin.",
+            "en": "Hasar alınca d8 vertigo etkisini Tepkiyle yeniden atıp değiştirirsin."
+          },
+          "status": "kismi",
+          "ilkeller": [
+            {
+              "tur": "kaynak",
+              "id": "denge",
+              "sayi": "$pb",
+              "yenilenme": "uzun"
+            },
+            {
+              "tur": "zarYenile",
+              "kim": [
+                "kendi"
+              ],
+              "testler": [
+                "kurtulma",
+                "kontrol"
+              ],
+              "mod": "yenidenAt",
+              "kaynak": {
+                "id": "denge",
+                "maliyet": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "kontrol-saglama",
+          "level": 14,
+          "name": {
+            "tr": "Kaosa Dizgin",
+            "en": "Bridle the Chaos"
+          },
+          "description": {
+            "tr": "d8 patlama zarında 2 zar atıp istediğin sonucu seçersin.",
+            "en": "d8 patlama zarında 2 zar atıp istediğin sonucu seçersin."
+          },
+          "status": "kismi",
+          "ilkeller": [
+            {
+              "tur": "kaynak",
+              "id": "kontrol",
+              "sayi": "$pb",
+              "yenilenme": "uzun"
+            },
+            {
+              "tur": "zarYenile",
+              "kim": [
+                "kendi"
+              ],
+              "mod": "ikiAtSec",
+              "kaynak": {
+                "id": "kontrol",
+                "maliyet": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "saman-yolu",
+      "class": "barbarian",
+      "name": {
+        "tr": "Şaman Yolu",
+        "en": "Path of the Shaman"
+      },
+      "role": {
+        "tr": "Hayvan Ruhları",
+        "en": "Hayvan Ruhları"
+      },
+      "features": [
+        {
+          "id": "yasamsal-uyum",
+          "level": 3,
+          "name": {
+            "tr": "Can Bağı",
+            "en": "Life Bond"
+          },
+          "description": {
+            "tr": "Ayı (Psişik hariç tüm hasarlara %50 direnç), Kartal (Bonus eylemle koşu/kaçış), Kurt (Dostlara Avantaj).",
+            "en": "Ayı (Psişik hariç tüm hasarlara %50 direnç), Kartal (Bonus eylemle koşu/kaçış), Kurt (Dostlara Avantaj)."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "direnc",
+              "turler": [
+                "acid",
+                "bludgeoning",
+                "cold",
+                "fire",
+                "lightning",
+                "necrotic",
+                "piercing",
+                "poison",
+                "radiant",
+                "slashing",
+                "thunder",
+                "force"
+              ],
+              "kosul": [
+                "ofke"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fiziksel-uyum",
+          "level": 6,
+          "name": {
+            "tr": "Beden Bağı",
+            "en": "Body Bond"
+          },
+          "description": {
+            "tr": "Ayı (Taşıma x2), Kartal (1 mil görüş), Kurt (normal hızda gizli iz sürme).",
+            "en": "Ayı (Taşıma x2), Kartal (1 mil görüş), Kurt (normal hızda gizli iz sürme)."
+          },
+          "status": "hikaye"
+        },
+        {
+          "id": "ruh-yuruyusu",
+          "level": 10,
+          "name": {
+            "tr": "Yaban Sezgisi",
+            "en": "Wild Intuition"
+          },
+          "description": {
+            "tr": "Doğa ruhlarıyla bağ kurup harita tehlikelerini ve yaratık yerlerini sezersin.",
+            "en": "Doğa ruhlarıyla bağ kurup harita tehlikelerini ve yaratık yerlerini sezersin."
+          },
+          "status": "hikaye"
+        },
+        {
+          "id": "zihinsel-uyum",
+          "level": 14,
+          "name": {
+            "tr": "Ruh Bağı",
+            "en": "Spirit Bond"
+          },
+          "description": {
+            "tr": "Ayı (düşman başkasına vurursa dezavantaj), Kartal (Uçuş), Kurt (Bonus eylemle yere serme).",
+            "en": "Ayı (düşman başkasına vurursa dezavantaj), Kartal (Uçuş), Kurt (Bonus eylemle yere serme)."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "ucus",
+              "tetik": "bonus",
+              "hizFt": "yurume",
+              "sure": 10,
+              "kosul": [
+                "ofke"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ilkelligin-yolu",
+      "class": "barbarian",
+      "name": {
+        "tr": "İlkelliğin Yolu",
+        "en": "Path of Primitiveness"
+      },
+      "role": {
+        "tr": "Mutasyon / Canavar",
+        "en": "Mutasyon / Canavar"
+      },
+      "features": [
+        {
+          "id": "eksik-vicdan",
+          "level": 3,
+          "name": {
+            "tr": "Eksik Vicdan",
+            "en": "Missing Conscience"
+          },
+          "description": {
+            "tr": "Isırık (1d8, yarı canda vurunca can yeniler), Pençe (1d6, ek vuruş), Kuyruk (Tepkiyle d8 AC).",
+            "en": "Isırık (1d8, yarı canda vurunca can yeniler), Pençe (1d6, ek vuruş), Kuyruk (Tepkiyle d8 AC)."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "ekHasar",
+              "zar": "1d8",
+              "hasarTuru": "piercing",
+              "saldiri": "silah",
+              "kosul": [
+                "ofke"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vahsi-doga",
+          "level": 6,
+          "name": {
+            "tr": "Vahşi Doğa",
+            "en": "Wild Nature"
+          },
+          "description": {
+            "tr": "Tırmanma/yüzme hızı ve doğal vuruşlar büyülü sayılır.",
+            "en": "Tırmanma/yüzme hızı ve doğal vuruşlar büyülü sayılır."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "buyuluVurus",
+              "kapsam": [
+                "kendi"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "endemik-ofke",
+          "level": 10,
+          "name": {
+            "tr": "Panik Atak",
+            "en": "Panic Attack"
+          },
+          "description": {
+            "tr": "Hedef Con save atamazsa dostuna saldırır ya da 2d12 Zihinsel hasar alır.",
+            "en": "Hedef Con save atamazsa dostuna saldırır ya da 2d12 Zihinsel hasar alır."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "hasar",
+              "tetik": "bonus",
+              "hedef": "dusman",
+              "menzilFt": 30,
+              "zar": "2d12",
+              "hasarTuru": "psychic",
+              "save": {
+                "yetenek": "con",
+                "dc": [
+                  "str"
+                ],
+                "yari": false
+              },
+              "kosul": [
+                "ofke"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "av-partisi",
+          "level": 14,
+          "name": {
+            "tr": "Av Mevsimi",
+            "en": "Hunting Season"
+          },
+          "description": {
+            "tr": "Dostlara +1d6 hasar zarı verir, katılan müttefik başına +5 Geçici Can kazanırsın.",
+            "en": "Dostlara +1d6 hasar zarı verir, katılan müttefik başına +5 Geçici Can kazanırsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "gecicCan",
+              "tetik": "savasBasi",
+              "hedef": "dostlar",
+              "yaricapFt": 30,
+              "miktar": "5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vahset-yolu",
+      "class": "barbarian",
+      "name": {
+        "tr": "Kutsal Hiddet Yolu",
+        "en": "Path of Holy Fury"
+      },
+      "role": {
+        "tr": "Kutsal Savaşçı",
+        "en": "Kutsal Savaşçı"
+      },
+      "features": [
+        {
+          "id": "kutsal-gazap-dirilis",
+          "level": 3,
+          "name": {
+            "tr": "Kutsal Gazap ve Diriliş",
+            "en": "Holy Wrath and Resurrection"
+          },
+          "description": {
+            "tr": "Turdaki ilk vuruşa 1d6+(Seviye/2) Radiant/Necrotic hasar ekler; diriltme büyüleri sıfır masraflıdır.",
+            "en": "Turdaki ilk vuruşa 1d6+(Seviye/2) Radiant/Necrotic hasar ekler; diriltme büyüleri sıfır masraflıdır."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "ekHasar",
+              "zar": {
+                "3": "1d6+1",
+                "4": "1d6+2",
+                "6": "1d6+3",
+                "8": "1d6+4",
+                "10": "1d6+5",
+                "12": "1d6+6",
+                "14": "1d6+7",
+                "16": "1d6+8",
+                "18": "1d6+9",
+                "20": "1d6+10"
+              },
+              "hasarTuru": "radiant",
+              "saldiri": "silah",
+              "turdaBir": true
+            }
+          ]
+        },
+        {
+          "id": "sarsilmaz-inanc",
+          "level": 6,
+          "name": {
+            "tr": "Sarsılmaz İnanç",
+            "en": "Unshakable Faith"
+          },
+          "description": {
+            "tr": "Öfkeliyken başarısız bir kurtarma zarını öfke başına 1 kez doğrudan başarı sayarsın.",
+            "en": "Öfkeliyken başarısız bir kurtarma zarını öfke başına 1 kez doğrudan başarı sayarsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "tepki",
+              "olay": "zarTesti",
+              "etki": "zorlaSonuc",
+              "sonuc": "basari",
+              "kim": "kendi",
+              "testler": [
+                "kurtulma"
+              ],
+              "kosul": [
+                "ofke"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kutsal-ciglik",
+          "level": 10,
+          "name": {
+            "tr": "Mukaddes Nara",
+            "en": "Sacred Roar"
+          },
+          "description": {
+            "tr": "Narayla 60 ft içindeki 10 dosta bir sonraki saldırı ve save zarlarına Avantaj verirsin.",
+            "en": "Narayla 60 ft içindeki 10 dosta bir sonraki saldırı ve save zarlarına Avantaj verirsin."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "zarEtkisi",
+              "tetik": "bonus",
+              "hedef": "dostlar",
+              "yaricapFt": 60,
+              "avantaj": [
+                "saldiri",
+                "kurtulma"
+              ],
+              "sure": 1,
+              "kosul": [
+                "ofke"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kelle-koltukta-asker",
+          "level": 14,
+          "name": {
+            "tr": "Kelle Koltukta Asker",
+            "en": "Dead Man Marching"
+          },
+          "description": {
+            "tr": "Can 0 olsa dahi bayılmazsın; öfke bitene kadar ölüm zarları atarak savaşırsın.",
+            "en": "Can 0 olsa dahi bayılmazsın; öfke bitene kadar ölüm zarları atarak savaşırsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "olumdenDon",
+              "hp": "1",
+              "kosul": [
+                "ofke"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heybet-yolu",
+      "class": "barbarian",
+      "name": {
+        "tr": "Heybet Yolu",
+        "en": "Path of Majesty"
+      },
+      "role": {
+        "tr": "Dev Cüssesi / Fırlatma",
+        "en": "Dev Cüssesi / Fırlatma"
+      },
+      "features": [
+        {
+          "id": "ulu-sal-paranoya",
+          "level": 3,
+          "name": {
+            "tr": "Ulu'sal Paranoya",
+            "en": "Colossal Paranoia"
+          },
+          "description": {
+            "tr": "Large boyuta geçersin (jeton tek hex kalır, görseli büyür); erişim +5 ft artar, silahlara +1d6 element eklenir.",
+            "en": "Large boyuta geçersin (jeton tek hex kalır, görseli büyür); erişim +5 ft artar, silahlara +1d6 element eklenir."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "boyut",
+              "tetik": "bonus",
+              "boyut": "L",
+              "sure": 10,
+              "ekHasar": "1d6",
+              "erisimFt": 5,
+              "kosul": [
+                "ofke"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "element-runu",
+          "level": 6,
+          "name": {
+            "tr": "Element Rünü",
+            "en": "Elemental Rune"
+          },
+          "description": {
+            "tr": "Silaha fırlatma özelliği eklenir; fırlatılan silah vuruştan sonra anında ele geri döner.",
+            "en": "Silaha fırlatma özelliği eklenir; fırlatılan silah vuruştan sonra anında ele geri döner."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "silahFirlat",
+              "normalFt": 20,
+              "uzunFt": 60
+            }
+          ]
+        },
+        {
+          "id": "guclu-puskurtme",
+          "level": 10,
+          "name": {
+            "tr": "Dev Savuruşu",
+            "en": "Giant's Fling"
+          },
+          "description": {
+            "tr": "Bonus eylemle 30 ft içindeki birimi fırlatırsın (itme; engele çarparsa 2d6 çarpma hasarı veya yere serme).",
+            "en": "Bonus eylemle 30 ft içindeki birimi fırlatırsın (itme; engele çarparsa 2d6 çarpma hasarı veya yere serme)."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "zorlaHareket",
+              "tetik": "bonus",
+              "hedef": "dusman",
+              "yon": "it",
+              "mesafeFt": 15,
+              "boyutSiniri": "L",
+              "menzilFt": 30
+            }
+          ]
+        },
+        {
+          "id": "ulu-sal-kudret",
+          "level": 14,
+          "name": {
+            "tr": "Ulu'sal Kudret",
+            "en": "Colossal Might"
+          },
+          "description": {
+            "tr": "Huge boyuta geçersin; fazladan hasar +2d6'ya çıkar ve erişim menzilin +10 ft olur.",
+            "en": "Huge boyuta geçersin; fazladan hasar +2d6'ya çıkar ve erişim menzilin +10 ft olur."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "boyut",
+              "tetik": "bonus",
+              "boyut": "H",
+              "sure": 10,
+              "ekHasar": "2d6",
+              "erisimFt": 10,
+              "kosul": [
+                "ofke"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

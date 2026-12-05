@@ -1,0 +1,953 @@
+{
+ "format": "rpg-battle-icerik",
+ "version": 1,
+ "id": "ek-cleric",
+ "name": {
+  "tr": "Ek alt sınıflar: Cleric",
+  "en": "Extra subclasses: Cleric"
+ },
+ "author": "Kullanıcı (kendi içeriği)",
+ "subclasses": [
+  {
+   "id": "life-domain",
+   "class": "cleric",
+   "name": {
+    "tr": "Yaşam Manastırı",
+    "en": "Monastery of Life"
+   },
+   "role": {
+    "tr": "Dünyanın yaralarını sarar",
+    "en": "Soothe the Hurts of the World"
+   },
+   "features": [
+    {
+     "id": "disciple-of-life",
+     "level": 3,
+     "name": {
+      "tr": "Yaşamın Müridi",
+      "en": "Disciple of Life"
+     },
+     "description": {
+      "tr": "Büyü slotuyla yaptığın bir büyü bir yaratığın HP'sini geri getirdiğinde, o yaratık büyüyü yaptığın turda ek HP kazanır. Ek HP 2 + büyü slotunun seviyesi kadardır.",
+      "en": "When a spell you cast with a spell slot restores Hit Points to a creature, that creature regains additional Hit Points on the turn you cast the spell. The additional Hit Points equal 2 plus the spell slot’s level."
+     },
+     "status": "calisir",
+     "effect": {
+      "type": "passive",
+      "status": "ok",
+      "trait": "disciple-of-life",
+      "note": "Slotla yapılan iyileştirme büyüsünde her hedefe +2 + slot seviyesi"
+     }
+    },
+    {
+     "id": "life-domain-spells",
+     "level": 3,
+     "name": {
+      "tr": "Yaşam Etki Alanı Büyüleri",
+      "en": "Life Domain Spells"
+     },
+     "description": {
+      "tr": "Bu ilahi alanla bağın, bazı büyülerin her zaman hazır olmasını sağlar. Yaşam Etki Alanı Büyüleri tablosundaki bir Cleric seviyesine ulaştığında, o satırdaki büyüler bundan sonra hep hazırdır.",
+      "en": "Your connection to this divine domain ensures you always have certain spells ready. When you reach a Cleric level specified in the Life Domain Spells table, you thereafter always have the listed spells prepared."
+     },
+     "status": "calisir",
+     "effect": {
+      "type": "passive",
+      "status": "ok",
+      "alwaysPrepared": {
+       "3": [
+        "Aid",
+        "Bless",
+        "Cure Wounds",
+        "Lesser Restoration"
+       ],
+       "5": [
+        "Mass Healing Word",
+        "Revivify"
+       ],
+       "7": [
+        "Aura of Life",
+        "Death Ward"
+       ],
+       "9": [
+        "Greater Restoration",
+        "Mass Cure Wounds"
+       ]
+      },
+      "note": "3. ve 5. seviye büyüleri her zaman hazır; Kuyruk 19: 7. ve 9. seviye satırları da (SRD tablosu; 4.–5. seviye büyüler Kuyruk 40'tan beri oyunda)"
+     }
+    },
+    {
+     "id": "preserve-life",
+     "level": 3,
+     "name": {
+      "tr": "Yaşamı Koru",
+      "en": "Preserve Life"
+     },
+     "description": {
+      "tr": "Magic eylemiyle kutsal sembolünü gösterir ve bir Channel Divinity kullanımı harcayarak, Cleric seviyenin beş katı kadar HP geri getirebilen şifa enerjisi çağırırsın. 30 ft içindeki Bloodied yaratıkları seç (sen de dahil olabilirsin) ve bu HP'yi aralarında paylaştır. Bu özellik bir yaratığı en çok HP üst sınırının yarısına kadar iyileştirebilir.",
+      "en": "As a Magic action, you present your Holy Symbol and expend a use of your Channel Divinity to evoke healing energy that can restore a number of Hit Points equal to five times your Cleric level. Choose Bloodied creatures within 30 feet of yourself (which can include you), and divide those Hit Points among them. This feature can restore a creature to no more than half its Hit Point maximum."
+     },
+     "status": "calisir",
+     "effect": {
+      "type": "action",
+      "status": "ok",
+      "resource": "channelDivinity",
+      "effect": {
+       "kind": "preserveLife",
+       "rangeFt": 30,
+       "perLevel": 5
+      },
+      "note": "Channel Divinity, eylem: 30 ft içindeki Bloodied yaratıklara 5 × Cleric seviyesi HP, en yaralıdan başlayarak; kimse yarı HP'sini aşmaz"
+     }
+    },
+    {
+     "id": "blessed-healer",
+     "level": 6,
+     "name": {
+      "tr": "Kutsanmış Şifacı",
+      "en": "Blessed Healer"
+     },
+     "description": {
+      "tr": "Başkalarına yaptığın şifa büyüleri seni de iyileştirir. Büyü slotuyla, senden başka bir ya da daha fazla yaratığın HP'sini geri getiren bir büyü yaptıktan hemen sonra 2 + büyü slotunun seviyesi kadar HP kazanırsın.",
+      "en": "The healing spells you cast on others heal you as well. Immediately after you cast a spell with a spell slot that restores Hit Points to one or more creatures other than yourself, you regain Hit Points equal to 2 plus the spell slot’s level."
+     },
+     "status": "calisir",
+     "effect": {
+      "type": "passive",
+      "status": "ok",
+      "trait": "blessed-healer",
+      "note": "Slotla başkasını iyileştirince büyücüye 2 + slot seviyesi"
+     }
+    },
+    {
+     "id": "supreme-healing",
+     "level": 17,
+     "name": {
+      "tr": "Yüce Şifa",
+      "en": "Supreme Healing"
+     },
+     "description": {
+      "tr": "Bir büyüyle ya da Channel Divinity ile bir yaratığın HP'sini geri getirmek için normalde bir ya da daha fazla zar atacağın zaman, iyileştirme için bu zarları atmazsın; her zar için olası en yüksek sayıyı kullanırsın. Örneğin bir büyüyle bir yaratığa 2d6 HP geri getirmek yerine 12 HP geri getirirsin.",
+      "en": "When you would normally roll one or more dice to restore Hit Points to a creature with a spell or Channel Divinity, don’t roll those dice for the healing; instead use the highest number possible for each die. For example, instead of restoring 2d6 Hit Points to a creature with a spell, you restore 12."
+     },
+     "status": "calisir",
+     "effect": {
+      "type": "passive",
+      "status": "ok",
+      "trait": "supreme-healing",
+      "note": "Büyü ve Channel Divinity iyileştirme zarları en yüksek değer"
+     }
+    }
+   ]
+  },
+  {
+   "id": "demirci-alani",
+   "class": "cleric",
+   "name": {
+    "tr": "Demirci Manastırı",
+    "en": "Monastery of the Smith"
+   },
+   "role": {
+    "tr": "Ağır Zırh / Silah Güçlendirme",
+    "en": "Ağır Zırh / Silah Güçlendirme"
+   },
+   "features": [
+    {
+     "id": "orsun-kutsamasi",
+     "level": 1,
+     "name": {
+      "tr": "Örs Mührü",
+      "en": "Anvil Seal"
+     },
+     "description": {
+      "tr": "Ağır Zırh yetkinliği; silaha veya zırha çatışma boyunca geçerli kalıcı +1 bonus yüklersin.",
+      "en": "Ağır Zırh yetkinliği; silaha veya zırha çatışma boyunca geçerli kalıcı +1 bonus yüklersin."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "zarEtkisi",
+       "tetik": "pasif",
+       "hedef": "kendi",
+       "acBonusu": 1
+      }
+     ]
+    },
+    {
+     "id": "ilahi-dokum",
+     "level": 2,
+     "name": {
+      "tr": "Döküm Ayini",
+      "en": "Casting Rite"
+     },
+     "description": {
+      "tr": "Ritüelle metal döker veya seçilen silah/kalkana çatışma boyunca +1 Zırh Sınıfı/Hasar eklersin.",
+      "en": "Ritüelle metal döker veya seçilen silah/kalkana çatışma boyunca +1 Zırh Sınıfı/Hasar eklersin."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "zarEtkisi",
+       "tetik": "pasif",
+       "acBonusu": "1"
+      },
+      {
+       "tur": "ekHasar",
+       "zar": "1",
+       "hasarTuru": "bludgeoning",
+       "saldiri": "silah"
+      }
+     ]
+    },
+    {
+     "id": "kullenen-beden",
+     "level": 6,
+     "name": {
+      "tr": "Kor Beden",
+      "en": "Ember Body"
+     },
+     "description": {
+      "tr": "Ateş direnci kazanırsın. Ağır zırh giydiğinde Zırh Sınıfın (AC) +1 artar.",
+      "en": "Ateş direnci kazanırsın. Ağır zırh giydiğinde Zırh Sınıfın (AC) +1 artar."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "direnc",
+       "turler": [
+        "fire"
+       ]
+      },
+      {
+       "tur": "zarEtkisi",
+       "tetik": "pasif",
+       "hedef": "kendi",
+       "acBonusu": 1
+      }
+     ]
+    },
+    {
+     "id": "ilahi-koz",
+     "level": 8,
+     "name": {
+      "tr": "Köz Darbesi",
+      "en": "Cinder Strike"
+     },
+     "description": {
+      "tr": "Silah vuruşuna turda 1 kez +1d8 (S14'te 2d8) Ateş hasarı eklersin.",
+      "en": "Silah vuruşuna turda 1 kez +1d8 (S14'te 2d8) Ateş hasarı eklersin."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "ekHasar",
+       "zar": {
+        "8": "1d8",
+        "14": "2d8"
+       },
+       "hasarTuru": "fire",
+       "saldiri": "silah",
+       "turdaBir": true
+      }
+     ]
+    },
+    {
+     "id": "alev-azizi",
+     "level": 17,
+     "name": {
+      "tr": "Alev Azizi",
+      "en": "Saint of Flame"
+     },
+     "description": {
+      "tr": "Ateş hasarına tam bağışıklık ve büyülü olmayan fiziksel hasarlara kalıcı %50 Direnç alırsın.",
+      "en": "Ateş hasarına tam bağışıklık ve büyülü olmayan fiziksel hasarlara kalıcı %50 Direnç alırsın."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "direnc",
+       "turler": [
+        "fire"
+       ],
+       "tip": "bagisiklik"
+      },
+      {
+       "tur": "direnc",
+       "turler": [
+        "bludgeoning",
+        "piercing",
+        "slashing"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "firtina-alani",
+   "class": "cleric",
+   "name": {
+    "tr": "Fırtına Manastırı",
+    "en": "Monastery of the Storm"
+   },
+   "role": {
+    "tr": "Şimşek / İtme",
+    "en": "Şimşek / İtme"
+   },
+   "features": [
+    {
+     "id": "firtinanin-gazabi",
+     "level": 1,
+     "name": {
+      "tr": "Kasırga Bozgunu",
+      "en": "Hurricane Rout"
+     },
+     "description": {
+      "tr": "Ağır Zırh ve Harp Silahları yetkinliği. Sana vurana Tepkiyle 2d8 Yıldırım veya Ses hasarı vurursun.",
+      "en": "Ağır Zırh ve Harp Silahları yetkinliği. Sana vurana Tepkiyle 2d8 Yıldırım veya Ses hasarı vurursun."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "tepki",
+       "olay": "hasarAldim",
+       "etki": "karsiVurus",
+       "miktar": "2d8"
+      }
+     ]
+    },
+    {
+     "id": "yikici-simsek",
+     "level": 2,
+     "name": {
+      "tr": "Azami Şimşek",
+      "en": "Maximum Lightning"
+     },
+     "description": {
+      "tr": "Yıldırım veya Ses hasarı vurduğunda zar atmaz, doğrudan maksimum hasarı uygularsın.",
+      "en": "Yıldırım veya Ses hasarı vurduğunda zar atmaz, doğrudan maksimum hasarı uygularsın."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "zarDegistir",
+       "mod": "maks",
+       "saldiri": "hepsi",
+       "hasarTurleri": [
+        "lightning",
+        "thunder"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "yildirim-itisi",
+     "level": 6,
+     "name": {
+      "tr": "Gök Savuruşu",
+      "en": "Sky Hurl"
+     },
+     "description": {
+      "tr": "Şimşek hasarı vurduğun Large veya küçük hedefleri 10 ft geriye fırlatırsın.",
+      "en": "Şimşek hasarı vurduğun Large veya küçük hedefleri 10 ft geriye fırlatırsın."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "zorlaHareket",
+       "tetik": "isabet",
+       "yon": "it",
+       "mesafeFt": 10,
+       "boyutSiniri": "L",
+       "turdaBir": true
+      }
+     ]
+    },
+    {
+     "id": "ilahi-vurus",
+     "level": 8,
+     "name": {
+      "tr": "Gök Darbesi",
+      "en": "Sky Strike"
+     },
+     "description": {
+      "tr": "Silah vuruşuna turda 1 kez +1d8 (S14'te 2d8) Şimşek veya Gök Gürültüsü hasarı eklersin.",
+      "en": "Silah vuruşuna turda 1 kez +1d8 (S14'te 2d8) Şimşek veya Gök Gürültüsü hasarı eklersin."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "ekHasar",
+       "zar": {
+        "8": "1d8",
+        "14": "2d8"
+       },
+       "hasarTuru": "lightning",
+       "saldiri": "silah",
+       "turdaBir": true
+      }
+     ]
+    },
+    {
+     "id": "goklerin-azizi",
+     "level": 17,
+     "name": {
+      "tr": "Göklerin Azizi",
+      "en": "Saint of the Skies"
+     },
+     "description": {
+      "tr": "Çatışmada sürekli olarak hızın kadar Uçma Hızı kazanırsın.",
+      "en": "Çatışmada sürekli olarak hızın kadar Uçma Hızı kazanırsın."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "ucus",
+       "tetik": "pasif",
+       "hizFt": "yurume"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aydin-alani",
+   "class": "cleric",
+   "name": {
+    "tr": "Aydın Manastırı",
+    "en": "Monastery of Illumination"
+   },
+   "role": {
+    "tr": "Güneş / Hasar Büyücüsü",
+    "en": "Güneş / Hasar Büyücüsü"
+   },
+   "features": [
+    {
+     "id": "kor-eden-parilti",
+     "level": 1,
+     "name": {
+      "tr": "Kör Eden Parıltı",
+      "en": "Blinding Glare"
+     },
+     "description": {
+      "tr": "Işık büyüsü bedava gelir; saldırganı Tepkiyle kör edip saldırısını dezavantajlı attırırsın.",
+      "en": "Işık büyüsü bedava gelir; saldırganı Tepkiyle kör edip saldırısını dezavantajlı attırırsın."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "tepki",
+       "olay": "banaIsabet",
+       "etki": "iskalat"
+      }
+     ]
+    },
+    {
+     "id": "safak-patlamasi",
+     "level": 2,
+     "name": {
+      "tr": "Seher Işığı",
+      "en": "Dawn Light"
+     },
+     "description": {
+      "tr": "30 ft alandaki büyülü karanlığı siler ve düşmanlara 2d10 + Seviye Radiant vurursun.",
+      "en": "30 ft alandaki büyülü karanlığı siler ve düşmanlara 2d10 + Seviye Radiant vurursun."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "hasar",
+       "tetik": "eylem",
+       "hedef": "alan",
+       "menzilFt": 30,
+       "yaricapFt": 30,
+       "zar": "2d10+$lvl",
+       "hasarTuru": "radiant",
+       "kaynak": {
+        "id": "channelDivinity",
+        "maliyet": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "koruyucu-hale",
+     "level": 6,
+     "name": {
+      "tr": "Koruyucu Hale",
+      "en": "Protective Halo"
+     },
+     "description": {
+      "tr": "Kör etme parıltısını 30 ft içindeki bir müttefikine saldırıldığında onu korumak için de harcarsın.",
+      "en": "Kör etme parıltısını 30 ft içindeki bir müttefikine saldırıldığında onu korumak için de harcarsın."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "tepki",
+       "olay": "dostaIsabet",
+       "etki": "iskalat",
+       "menzilFt": 30
+      }
+     ]
+    },
+    {
+     "id": "guclu-tilsim",
+     "level": 8,
+     "name": {
+      "tr": "Pekişmiş Ayin",
+      "en": "Reinforced Rite"
+     },
+     "description": {
+      "tr": "Ruhban cantrip büyülerine Bilgelik (Wis) modunu hasar olarak eklersin.",
+      "en": "Ruhban cantrip büyülerine Bilgelik (Wis) modunu hasar olarak eklersin."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "buyuDegisimi",
+       "hasarEki": "$wis"
+      }
+     ]
+    },
+    {
+     "id": "isik-azizi",
+     "level": 17,
+     "name": {
+      "tr": "Işık Azizi",
+      "en": "Saint of Light"
+     },
+     "description": {
+      "tr": "60 ft güneş aurası açarsın; içindeki düşmanlar ateş ve ışık kurtarmalarında dezavantaj alır.",
+      "en": "60 ft güneş aurası açarsın; içindeki düşmanlar ateş ve ışık kurtarmalarında dezavantaj alır."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "aura",
+       "yaricapFt": 60,
+       "suzgec": "dusmanlar",
+       "zaman": "pasif",
+       "etki": "kurtulmaDezavantaji"
+      },
+      {
+       "tur": "ucus",
+       "tetik": "pasif",
+       "hizFt": "yurume"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "yakamoz-alani",
+   "class": "cleric",
+   "name": {
+    "tr": "Yakamoz Manastırı",
+    "en": "Monastery of Seaglow"
+   },
+   "role": {
+    "tr": "Gece / Aura Şifası",
+    "en": "Gece / Aura Şifası"
+   },
+   "features": [
+    {
+     "id": "gecenin-gozleri",
+     "level": 1,
+     "name": {
+      "tr": "Gece Sezisi",
+      "en": "Night Sense"
+     },
+     "description": {
+      "tr": "Ağır Zırh; 300 ft Darkvision ve bir müttefikin İnisiyatifine kalıcı avantaj sağlarsın.",
+      "en": "Ağır Zırh; 300 ft Darkvision ve bir müttefikin İnisiyatifine kalıcı avantaj sağlarsın."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "algi",
+       "karanlikGorusFt": 300,
+       "sure": "kalici"
+      }
+     ]
+    },
+    {
+     "id": "alacakaranlik-siginagi",
+     "level": 2,
+     "name": {
+      "tr": "Alaca Barınak",
+      "en": "Gloaming Refuge"
+     },
+     "description": {
+      "tr": "30 ft gece aurası açarak dostlara her tur 1d6+Seviye Temp HP verir veya Korku/Büyülenme silersin.",
+      "en": "30 ft gece aurası açarak dostlara her tur 1d6+Seviye Temp HP verir veya Korku/Büyülenme silersin."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "aura",
+       "tetik": "eylem",
+       "yaricapFt": 30,
+       "suzgec": "dostlar",
+       "zaman": "turBasi",
+       "etki": "gecicCan",
+       "miktar": "$lvl+3",
+       "sure": 10,
+       "kaynak": {
+        "id": "channelDivinity",
+        "maliyet": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "karanlik-adimlari",
+     "level": 6,
+     "name": {
+      "tr": "Karanlık Yürüyüşü",
+      "en": "Dark Walk"
+     },
+     "description": {
+      "tr": "Loş veya karanlık ortamlarda Bonus eylemle 1 dk uçma hızı kazanırsın.",
+      "en": "Loş veya karanlık ortamlarda Bonus eylemle 1 dk uçma hızı kazanırsın."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "ucus",
+       "tetik": "bonus",
+       "hizFt": "yurume",
+       "sure": 10,
+       "id": "ucus-yakamoz",
+       "kullanim": {
+        "sayi": 1,
+        "yenilenme": "uzun"
+       }
+      }
+     ]
+    },
+    {
+     "id": "ilahi-vurus",
+     "level": 8,
+     "name": {
+      "tr": "Gece Darbesi",
+      "en": "Night Strike"
+     },
+     "description": {
+      "tr": "Silah vuruşuna turda 1 kez +1d8 (S14'te 2d8) Radiant hasarı eklersin.",
+      "en": "Silah vuruşuna turda 1 kez +1d8 (S14'te 2d8) Radiant hasarı eklersin."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "ekHasar",
+       "zar": {
+        "8": "1d8",
+        "14": "2d8"
+       },
+       "hasarTuru": "radiant",
+       "saldiri": "silah",
+       "turdaBir": true
+      }
+     ]
+    },
+    {
+     "id": "gece-azizi",
+     "level": 17,
+     "name": {
+      "tr": "Gece Azizi",
+      "en": "Saint of the Night"
+     },
+     "description": {
+      "tr": "Gece aurasındaki tüm dostlara kalıcı Yarı-Siper (+2 AC ve Dex save) sağlarsın.",
+      "en": "Gece aurasındaki tüm dostlara kalıcı Yarı-Siper (+2 AC ve Dex save) sağlarsın."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "zarEtkisi",
+       "tetik": "savasBasi",
+       "hedef": "dostlar",
+       "yaricapFt": 30,
+       "acBonusu": "2",
+       "kurtulmaBonusu": "2",
+       "kurtulmalar": [
+        "dex"
+       ],
+       "sure": "kalici"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mezar-alani",
+   "class": "cleric",
+   "name": {
+    "tr": "Mezar Manastırı",
+    "en": "Monastery of the Grave"
+   },
+   "role": {
+    "tr": "Ölüm Eşiği / Lanet",
+    "en": "Ölüm Eşiği / Lanet"
+   },
+   "features": [
+    {
+     "id": "yasam-dongusu",
+     "level": 1,
+     "name": {
+      "tr": "Yaşam Döngüsü",
+      "en": "Cycle of Life"
+     },
+     "description": {
+      "tr": "0 HP'deki dosta maksimum can basarsın. Spare the Dying Bonus eylemle 30 ft'ten atılır.",
+      "en": "0 HP'deki dosta maksimum can basarsın. Spare the Dying Bonus eylemle 30 ft'ten atılır."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "iyilestirme",
+       "tetik": "bonus",
+       "hedef": "dost",
+       "menzilFt": 30,
+       "miktar": "$lvl+$wis"
+      }
+     ]
+    },
+    {
+     "id": "mezarin-isareti",
+     "level": 2,
+     "name": {
+      "tr": "Mezar Damgası",
+      "en": "Grave Mark"
+     },
+     "description": {
+      "tr": "Düşmanı lanetlersin; hedefe senin veya dostunun yapacağı sonraki ilk vuruş tam 2 katı hasar vurur.",
+      "en": "Düşmanı lanetlersin; hedefe senin veya dostunun yapacağı sonraki ilk vuruş tam 2 katı hasar vurur."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "isaret",
+       "id": "mezar",
+       "tetik": "bonus",
+       "sure": 10,
+       "avantaj": "herkes"
+      }
+     ]
+    },
+    {
+     "id": "kritik-iptali",
+     "level": 6,
+     "name": {
+      "tr": "Kritik İptali",
+      "en": "Critical Cancellation"
+     },
+     "description": {
+      "tr": "30 ft içindeki dosta vurulan Kritik Vuruşu Tepkiyle normal vuruşa çevirirsin.",
+      "en": "30 ft içindeki dosta vurulan Kritik Vuruşu Tepkiyle normal vuruşa çevirirsin."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "tepki",
+       "olay": "dostaIsabet",
+       "etki": "kritikIptal",
+       "menzilFt": 30
+      }
+     ]
+    },
+    {
+     "id": "guclu-tilsim",
+     "level": 8,
+     "name": {
+      "tr": "Gölgeli Ayin",
+      "en": "Shadowed Rite"
+     },
+     "description": {
+      "tr": "Cantriplerine Wisdom modunu hasar olarak eklersin.",
+      "en": "Cantriplerine Wisdom modunu hasar olarak eklersin."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "buyuDegisimi",
+       "hasarEki": "$wis"
+      }
+     ]
+    },
+    {
+     "id": "mezarlik-azizi",
+     "level": 17,
+     "name": {
+      "tr": "Mezarlık Azizi",
+      "en": "Saint of the Graveyard"
+     },
+     "description": {
+      "tr": "Yakınında düşman ölünce onun Can Zarları kadar miktarda canı sahadaki dosta aktarırsın.",
+      "en": "Yakınında düşman ölünce onun Can Zarları kadar miktarda canı sahadaki dosta aktarırsın."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "iyilestirme",
+       "tetik": "oldurunce",
+       "hedef": "dostVeyaKendi",
+       "miktar": "$lvl"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "savas-alani",
+   "class": "cleric",
+   "name": {
+    "tr": "Savaş Manastırı",
+    "en": "Monastery of War"
+   },
+   "role": {
+    "tr": "Harp Silahı / İsabet",
+    "en": "Harp Silahı / İsabet"
+   },
+   "features": [
+    {
+     "id": "savas-rahibi",
+     "level": 1,
+     "name": {
+      "tr": "Silahlı Ruhban",
+      "en": "Armed Clergy"
+     },
+     "description": {
+      "tr": "Ağır Zırh ve Harp Silahları. Bonus eylemle 1 ekstra silah vuruşu yaparsın (Günde Wis mod kadar).",
+      "en": "Ağır Zırh ve Harp Silahları. Bonus eylemle 1 ekstra silah vuruşu yaparsın (Günde Wis mod kadar)."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "kaynak",
+       "id": "savas-rahibi",
+       "sayi": "$wis",
+       "yenilenme": "uzun"
+      },
+      {
+       "tur": "ekSaldiri",
+       "tetik": "bonus",
+       "hedef": "dusman",
+       "kaynak": {
+        "id": "savas-rahibi",
+        "maliyet": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "kesin-vurus",
+     "level": 2,
+     "name": {
+      "tr": "İsabetli Vuruş",
+      "en": "Accurate Strike"
+     },
+     "description": {
+      "tr": "Kendi saldırı (isabet) zarına anında +10 bonus eklersin.",
+      "en": "Kendi saldırı (isabet) zarına anında +10 bonus eklersin."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "zarEtkisi",
+       "tetik": "bonus",
+       "hedef": "kendi",
+       "zar": "10",
+       "zarIcin": [
+        "saldiri"
+       ],
+       "sure": 1,
+       "kaynak": {
+        "id": "channelDivinity",
+        "maliyet": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "savas-tanrisinin-lutfu",
+     "level": 6,
+     "name": {
+      "tr": "Cenk Lütfu",
+      "en": "Grace of Battle"
+     },
+     "description": {
+      "tr": "Müttefikinin ıskalayan saldırı zarına Tepkiyle +10 bonus ekletirsin.",
+      "en": "Müttefikinin ıskalayan saldırı zarına Tepkiyle +10 bonus ekletirsin."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "tepki",
+       "olay": "zarTesti",
+       "etki": "zorlaSonuc",
+       "sonuc": "basari",
+       "kim": "dost",
+       "testler": [
+        "saldiri"
+       ],
+       "kaynak": {
+        "id": "channelDivinity",
+        "maliyet": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "ilahi-vurus",
+     "level": 8,
+     "name": {
+      "tr": "Hakkın Darbesi",
+      "en": "Strike of the Righteous"
+     },
+     "description": {
+      "tr": "Silah vuruşuna turda 1 kez +1d8 (S14'te 2d8) ekstra silah hasarı eklersin.",
+      "en": "Silah vuruşuna turda 1 kez +1d8 (S14'te 2d8) ekstra silah hasarı eklersin."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "ekHasar",
+       "zar": {
+        "8": "1d8",
+        "14": "2d8"
+       },
+       "saldiri": "silah",
+       "turdaBir": true
+      }
+     ]
+    },
+    {
+     "id": "savas-azizi",
+     "level": 17,
+     "name": {
+      "tr": "Savaş Azizi",
+      "en": "Saint of War"
+     },
+     "description": {
+      "tr": "Büyülü olmayan tüm fiziksel hasarlara (Kırma, Kesme, Delme) kalıcı direnç kazanırsın.",
+      "en": "Büyülü olmayan tüm fiziksel hasarlara (Kırma, Kesme, Delme) kalıcı direnç kazanırsın."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "direnc",
+       "turler": [
+        "bludgeoning",
+        "piercing",
+        "slashing"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

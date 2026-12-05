@@ -1,0 +1,1004 @@
+{
+  "format": "rpg-battle-icerik",
+  "version": 1,
+  "id": "ek-bard",
+  "name": {
+    "tr": "Ek alt sınıflar: Bard",
+    "en": "Extra subclasses: Bard"
+  },
+  "author": "Kullanıcı (kendi içeriği)",
+  "subclasses": [
+    {
+      "id": "college-of-lore",
+      "class": "bard",
+      "name": {
+        "tr": "Kadim Bilgi Koleji",
+        "en": "College of Ancient Lore"
+      },
+      "role": {
+        "tr": "Büyülü bilginin derinliklerine iner",
+        "en": "Plumb the Depths of Magical Knowledge"
+      },
+      "features": [
+        {
+          "id": "bonus-proficiencies",
+          "level": 3,
+          "name": {
+            "tr": "Ek Yetkinlikler",
+            "en": "Bonus Proficiencies"
+          },
+          "description": {
+            "tr": "Seçtiğin üç beceride yetkinlik.",
+            "en": "You gain proficiency with three skills of your choice."
+          },
+          "status": "calisir",
+          "effect": {
+            "type": "passive",
+            "status": "ok",
+            "stat": "classSkills",
+            "value": 3,
+            "note": "Üç ek beceri yetkinliği (oluşturucuda beceri adımında)"
+          }
+        },
+        {
+          "id": "cutting-words",
+          "level": 3,
+          "name": {
+            "tr": "Kesici Sözler",
+            "en": "Cutting Words"
+          },
+          "description": {
+            "tr": "Zekânla başkalarını doğaüstü biçimde dağıtmayı, şaşırtmayı, güvenlerini ve becerilerini sarsmayı öğrenirsin. Görebildiğin ve 60 ft içindeki bir yaratık hasar zarı attığında ya da bir yetenek kontrolünde veya saldırı zarında başarılı olduğunda, tepkini kullanarak bir Bardic Inspiration kullanımı harcayabilirsin; Bardic Inspiration zarını atar ve gelen sayıyı yaratığın zarından çıkarırsın. Böylece hasar azalır ya da başarı başarısızlığa dönebilir.",
+            "en": "You learn to use your wit to supernaturally distract, confuse, and otherwise sap the confidence and competence of others. When a creature that you can see within 60 feet of yourself makes a damage roll or succeeds on an ability check or attack roll, you can take a Reaction to expend one use of your Bardic Inspiration; roll your Bardic Inspiration die, and subtract the number rolled from the creature’s roll, reducing the damage or potentially turning the success into a failure."
+          },
+          "status": "calisir",
+          "effect": {
+            "type": "reaction",
+            "status": "ok",
+            "resource": "bardicInspiration",
+            "reaction": {
+              "kind": "cutting",
+              "rangeFt": 60,
+              "resource": "bardicInspiration"
+            },
+            "note": "Tepki, 60 ft içinde: dosta (ya da sana) isabet eden saldırıda Bardic Inspiration zarı; isabeti çevirebiliyorsa saldırı zarından, yoksa hasardan düşülür. Kontrol ve hasar zarına ayrı tetik yok"
+          }
+        },
+        {
+          "id": "magical-discoveries",
+          "level": 6,
+          "name": {
+            "tr": "Büyülü Keşifler",
+            "en": "Magical Discoveries"
+          },
+          "description": {
+            "tr": "Seçtiğin iki büyü öğrenirsin. Bu büyüler Cleric, Druid ya da Wizard büyü listesinden ya da bunların herhangi bir birleşiminden olabilir. Seçtiğin büyü bir cantrip ya da Bard Features tablosuna göre büyü slotun olan seviyede bir büyü olmalıdır.\nSeçtiğin büyüler her zaman hazırdır; her Bard seviyesi kazandığında bunlardan birini bu koşullara uyan başka bir büyüyle değiştirebilirsin.",
+            "en": "You learn two spells of your choice. These spells can come from the Cleric, Druid, or Wizard spell list or any combination thereof (see a class’s section for its spell list). A spell you choose must be a cantrip or a spell for which you have spell slots, as shown in the Bard Features table.\nYou always have the chosen spells prepared, and whenever you gain a Bard level, you can replace one of the spells with another spell that meets these requirements."
+          },
+          "status": "calisir",
+          "effect": {
+            "type": "passive",
+            "status": "ok",
+            "spellLists": [
+              "cleric",
+              "druid",
+              "wizard"
+            ],
+            "discoveries": 2,
+            "note": "Kuyruk 18 H3: Cleric, Druid ve Wizard listelerinden iki büyü (cantrip ya da slotu olan seviye); her zaman hazır, hazırlanan sayısına girmez (oluşturucu sınırı denetler)."
+          }
+        },
+        {
+          "id": "peerless-skill",
+          "level": 14,
+          "name": {
+            "tr": "Eşsiz Beceri",
+            "en": "Peerless Skill"
+          },
+          "description": {
+            "tr": "Başarısız kontrol ya da saldırıya Bardic Inspiration zarı eklersin; yine başarısızsa harcanmaz.",
+            "en": "When you make an ability check or attack roll and fail, you can expend one use of Bardic Inspiration; roll the Bardic Inspiration die, and add the number rolled to the d20, potentially turning a failure into a success. On a failure, the Bardic Inspiration isn’t expended."
+          },
+          "status": "calisir",
+          "effect": {
+            "type": "passive",
+            "status": "ok",
+            "trait": "peerless-skill",
+            "note": "Kuyruk 19 (featuresK19): başarısız kontrol ya da saldırıya Bardic Inspiration zarı eklenir; yine başarısızsa harcanmaz."
+          }
+        }
+      ]
+    },
+    {
+      "id": "varolus-koleji",
+      "class": "bard",
+      "name": {
+        "tr": "Varoluş Koleji",
+        "en": "College of Existence"
+      },
+      "role": {
+        "tr": "Kukla Ustası / Yaratılış",
+        "en": "Kukla Ustası / Yaratılış"
+      },
+      "features": [
+        {
+          "id": "potansiyel-ezgi-tezahur",
+          "level": 3,
+          "name": {
+            "tr": "Filiz Ezgisi ve Tezahür",
+            "en": "Sprout Melody and Manifestation"
+          },
+          "description": {
+            "tr": "İlham alan dost Güç patlatır veya Temp HP alır; boş karede 1 tur süren geçici bir engel hex'i (barikat) var edersin.",
+            "en": "İlham alan dost Güç patlatır veya Temp HP alır; boş karede 1 tur süren geçici bir engel hex'i (barikat) var edersin."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "gecicCan",
+              "tetik": "serbest",
+              "hedef": "dost",
+              "miktar": "1d6+$cha",
+              "menzilFt": 30,
+              "kaynak": {
+                "id": "bardicInspiration",
+                "maliyet": 1
+              }
+            },
+            {
+              "tur": "yuzeyOlustur",
+              "tetik": "bonus",
+              "yuzey": "engel:cizili-duvar",
+              "yaricapFt": 0,
+              "menzilFt": 30,
+              "sure": 1,
+              "kaynak": {
+                "id": "bardicInspiration",
+                "maliyet": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "melodi-muhafizi",
+          "level": 6,
+          "name": {
+            "tr": "Melodi Muhafızı",
+            "en": "Melody Guardian"
+          },
+          "description": {
+            "tr": "Alana bağımsız hareket eden, düşmanı iten ve yavaşlatan Ruhani Melodi Kuklası çağırırsın.",
+            "en": "Alana bağımsız hareket eden, düşmanı iten ve yavaşlatan Ruhani Melodi Kuklası çağırırsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "cagir",
+              "tetik": "bonus",
+              "yaratik": "melodi-kuklasi",
+              "sayi": 1,
+              "sure": 10,
+              "inisiyatif": "sahip",
+              "kaynak": {
+                "id": "bardicInspiration",
+                "maliyet": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "muzikal-uyum",
+          "level": 10,
+          "name": {
+            "tr": "Müzikal Uyum",
+            "en": "Musical Harmony"
+          },
+          "description": {
+            "tr": "Kukla yakındaki dostların kurtarma zarlarına bardın Karizma modunu ekler.",
+            "en": "Kukla yakındaki dostların kurtarma zarlarına bardın Karizma modunu ekler."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "aura",
+              "yaricapFt": 30,
+              "suzgec": "dostlar",
+              "zaman": "pasif",
+              "etki": "kurtulmaBonusu",
+              "miktar": "$cha"
+            }
+          ]
+        },
+        {
+          "id": "yaratilisin-sakirtisi",
+          "level": 14,
+          "name": {
+            "tr": "Yaratılışın Şakırtısı",
+            "en": "Jingle of Creation"
+          },
+          "description": {
+            "tr": "Aynı anda 2 Melodi Kuklası çağırabilir ve kuklaları +10 HP ile güçlendirirsin. (Rol yapma: yaratım eşya sınırları kalkar).",
+            "en": "Aynı anda 2 Melodi Kuklası çağırabilir ve kuklaları +10 HP ile güçlendirirsin. (Rol yapma: yaratım eşya sınırları kalkar)."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "cagirGuclendir",
+              "gecicCan": "10"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hatip-koleji",
+      "class": "bard",
+      "name": {
+        "tr": "Hatip Koleji",
+        "en": "College of the Orator"
+      },
+      "role": {
+        "tr": "Sosyal & Debuff",
+        "en": "Sosyal & Debuff"
+      },
+      "features": [
+        {
+          "id": "yilan-dilli-laf-cambazi",
+          "level": 3,
+          "name": {
+            "tr": "Yılan Dilli ve Laf Cambazı",
+            "en": "Snake-Tongued and Word Acrobat"
+          },
+          "description": {
+            "tr": "İkna ve Kandırmada 9 ve altı gelen her zar 10 sayılır; Bonus eylemle İlham harcayıp düşmanın atacağı kurtarma zarından eksiltirsin.",
+            "en": "İkna ve Kandırmada 9 ve altı gelen her zar 10 sayılır; Bonus eylemle İlham harcayıp düşmanın atacağı kurtarma zarından eksiltirsin."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "zarEtkisi",
+              "tetik": "bonus",
+              "hedef": "dusman",
+              "zar": "1d6",
+              "zarYonu": "eksi",
+              "zarIcin": [
+                "kurtulma"
+              ],
+              "sure": 1,
+              "kaynak": {
+                "id": "bardicInspiration",
+                "maliyet": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "kusursuz-ilham",
+          "level": 6,
+          "name": {
+            "tr": "Boşa Gitmeyen Esin",
+            "en": "Unwasted Inspiration"
+          },
+          "description": {
+            "tr": "Müttefikin kullandığı İlham zarı başarısız olursa zar harcanmaz, dostta kalır.",
+            "en": "Müttefikin kullandığı İlham zarı başarısız olursa zar harcanmaz, dostta kalır."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "ilham",
+              "iade": "hedefte"
+            }
+          ]
+        },
+        {
+          "id": "agir-tahrik",
+          "level": 10,
+          "name": {
+            "tr": "Ağır Tahrik",
+            "en": "Heavy Provocation"
+          },
+          "description": {
+            "tr": "Düşman saldırı yaptığında Tepki ve İlham zarı harcayarak düşmanın İsabet Zarına veya Büyü Zorluk Derecesine (DC) attığın İlham zarı kadar eksi (-) ceza verirsin.",
+            "en": "Düşman saldırı yaptığında Tepki ve İlham zarı harcayarak düşmanın İsabet Zarına veya Büyü Zorluk Derecesine (DC) attığın İlham zarı kadar eksi (-) ceza verirsin."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "zarEtkisi",
+              "tetik": "bonus",
+              "hedef": "dusman",
+              "zar": "1d6",
+              "zarYonu": "eksi",
+              "zarIcin": [
+                "saldiri"
+              ],
+              "sure": 1,
+              "kaynak": {
+                "id": "bardicInspiration",
+                "maliyet": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "mutlak-hitabet",
+          "level": 14,
+          "name": {
+            "tr": "Mutlak Hitabet",
+            "en": "Absolute Oratory"
+          },
+          "description": {
+            "tr": "Sahadaki tüm müttefiklerin 1 tur boyunca attığı tüm yetenek ve kurtarma zarlarındaki başarısızlıkları doğrudan başarıya dönüştürürsün.",
+            "en": "Sahadaki tüm müttefiklerin 1 tur boyunca attığı tüm yetenek ve kurtarma zarlarındaki başarısızlıkları doğrudan başarıya dönüştürürsün."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "tepki",
+              "olay": "zarTesti",
+              "etki": "zorlaSonuc",
+              "sonuc": "basari",
+              "kim": "dost",
+              "menzilFt": 60,
+              "kaynak": {
+                "id": "bardicInspiration",
+                "maliyet": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arzu-koleji",
+      "class": "bard",
+      "name": {
+        "tr": "Arzu Koleji",
+        "en": "College of Desire"
+      },
+      "role": {
+        "tr": "Büyüleme / Kitle Kontrol",
+        "en": "Büyüleme / Kitle Kontrol"
+      },
+      "features": [
+        {
+          "id": "ilham-pelerini-buyuleyici-dans",
+          "level": 3,
+          "name": {
+            "tr": "İlham Hâlesi ve Sihirli Dans",
+            "en": "Halo of Inspiration and Magic Dance"
+          },
+          "description": {
+            "tr": "1 İlhamla dostlara Geçici Can verir, fırsat yemeden kaçırır; dinleyeni büyülersin.",
+            "en": "1 İlhamla dostlara Geçici Can verir, fırsat yemeden kaçırır; dinleyeni büyülersin."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "gecicCan",
+              "tetik": "bonus",
+              "hedef": "dostlar",
+              "yaricapFt": 30,
+              "miktar": "1d6+$cha",
+              "kaynak": {
+                "id": "bardicInspiration",
+                "maliyet": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "hasmet-pelerini",
+          "level": 6,
+          "name": {
+            "tr": "Hükümdar Havası",
+            "en": "Sovereign's Air"
+          },
+          "description": {
+            "tr": "1 dk boyunca her tur Bonus eylemle slot harcamadan Komut (Command) atarsın.",
+            "en": "1 dk boyunca her tur Bonus eylemle slot harcamadan Komut (Command) atarsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "durumUygula",
+              "tetik": "bonus",
+              "hedef": "dusman",
+              "durum": "Prone",
+              "save": {
+                "yetenek": "wis",
+                "dc": [
+                  "cha"
+                ]
+              },
+              "sure": 1
+            }
+          ]
+        },
+        {
+          "id": "buyulu-cazibe-aurasi",
+          "level": 10,
+          "name": {
+            "tr": "Büyülü Cazibe Aurası",
+            "en": "Aura of Magical Allure"
+          },
+          "description": {
+            "tr": "Etrafındaki 10 ft alandaki düşmanlar, Bard'a karşı saldırı yapmadan önce Cha save atmak zorundadır; başarısız olursa saldırı iptal olur.",
+            "en": "Etrafındaki 10 ft alandaki düşmanlar, Bard'a karşı saldırı yapmadan önce Cha save atmak zorundadır; başarısız olursa saldırı iptal olur."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "saldirmadanSave",
+              "save": {
+                "yetenek": "cha",
+                "dc": [
+                  "cha"
+                ]
+              },
+              "sure": "kalici"
+            }
+          ]
+        },
+        {
+          "id": "kirilmaz-hasmet",
+          "level": 14,
+          "name": {
+            "tr": "Taçlı Dokunulmazlık",
+            "en": "Crowned Immunity"
+          },
+          "description": {
+            "tr": "Saldırgan Cha save atamazsa o tur sana saldırmaktan vazgeçmek zorunda kalır.",
+            "en": "Saldırgan Cha save atamazsa o tur sana saldırmaktan vazgeçmek zorunda kalır."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "saldirmadanSave",
+              "save": {
+                "yetenek": "cha",
+                "dc": [
+                  "cha"
+                ]
+              },
+              "sure": "kalici"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "agit-koleji",
+      "class": "bard",
+      "name": {
+        "tr": "Ağıt Koleji",
+        "en": "College of Lament"
+      },
+      "role": {
+        "tr": "Ölüm Ozanı & Zombi Mührü",
+        "en": "Ölüm Ozanı & Zombi Mührü"
+      },
+      "features": [
+        {
+          "id": "yitik-ruhun-cagrisi",
+          "level": 3,
+          "name": {
+            "tr": "Yitik Ruhun Çağrısı",
+            "en": "Call of the Lost Soul"
+          },
+          "description": {
+            "tr": "Ölen 1 birimi Ateş, Soğuk, Zehir ve Yıldırım bağışıklığı olan yarı hızlı bir Ruhani Zombi olarak uyandırırsın. Bard ölmedikçe zombi yok olmaz.",
+            "en": "Ölen 1 birimi Ateş, Soğuk, Zehir ve Yıldırım bağışıklığı olan yarı hızlı bir Ruhani Zombi olarak uyandırırsın. Bard ölmedikçe zombi yok olmaz."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "cagir",
+              "tetik": "eylem",
+              "mod": "olenden",
+              "taraf": "hepsi",
+              "yaratik": "ruhani-zombi",
+              "sayi": 1,
+              "sure": "kalici",
+              "inisiyatif": "sahip",
+              "kaynak": {
+                "id": "bardicInspiration",
+                "maliyet": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "ruh-yankisi",
+          "level": 6,
+          "name": {
+            "tr": "Ruh Yankısı",
+            "en": "Soul Echo"
+          },
+          "description": {
+            "tr": "Ölen yaratığın karesini işaretlersin; 3 tur boyunca oradan geçen dostlara Bard seviyesi kadar Şifa, düşmanlara Psychic hasar verirsin.",
+            "en": "Ölen yaratığın karesini işaretlersin; 3 tur boyunca oradan geçen dostlara Bard seviyesi kadar Şifa, düşmanlara Psychic hasar verirsin."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "yuzeyOlustur",
+              "tetik": "oldurunce",
+              "yuzey": "alan",
+              "yaricapFt": 0,
+              "sure": 3,
+              "zaman": [
+                "girince"
+              ],
+              "hedefler": "dostlar",
+              "iyilestir": "$lvl"
+            },
+            {
+              "tur": "yuzeyOlustur",
+              "tetik": "oldurunce",
+              "yuzey": "alan",
+              "yaricapFt": 0,
+              "sure": 3,
+              "zaman": [
+                "girince"
+              ],
+              "hedefler": "dusmanlar",
+              "hasar": "$lvl",
+              "hasarTuru": "psychic"
+            }
+          ]
+        },
+        {
+          "id": "prangasi-kopanlar",
+          "level": 10,
+          "name": {
+            "tr": "Prangası Kopanlar",
+            "en": "The Unshackled"
+          },
+          "description": {
+            "tr": "Zombinin hızı normale döner ve saldırılarına Bard'ın Karizma modu kadar ek Nekrotik hasar eklenir.",
+            "en": "Zombinin hızı normale döner ve saldırılarına Bard'ın Karizma modu kadar ek Nekrotik hasar eklenir."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "cagirGuclendir",
+              "ekHasar": "$cha"
+            }
+          ]
+        },
+        {
+          "id": "ote-agiti",
+          "level": 14,
+          "name": {
+            "tr": "Öte Ağıtı",
+            "en": "Lament of the Beyond"
+          },
+          "description": {
+            "tr": "Haritada o ana kadar ölmüş en fazla 3 dost veya düşman bedenini bağışıklı Ruhani Zombiler olarak ayağa kaldırırsın.",
+            "en": "Haritada o ana kadar ölmüş en fazla 3 dost veya düşman bedenini bağışıklı Ruhani Zombiler olarak ayağa kaldırırsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "cagir",
+              "tetik": "eylem",
+              "mod": "olenden",
+              "taraf": "hepsi",
+              "yaratik": "ruhani-zombi",
+              "sayi": 3,
+              "sure": "kalici",
+              "inisiyatif": "sahip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "akrobat-koleji",
+      "class": "bard",
+      "name": {
+        "tr": "Akrobat Koleji",
+        "en": "College of the Acrobat"
+      },
+      "role": {
+        "tr": "Yakın Düello",
+        "en": "Yakın Düello"
+      },
+      "features": [
+        {
+          "id": "kilic-gosterisi",
+          "level": 3,
+          "name": {
+            "tr": "Kılıç Raksı",
+            "en": "Sword Dance"
+          },
+          "description": {
+            "tr": "Saldırınca hız +10 ft, İlham harcayıp Savunma (+AC), İtme (5 ft iter) veya Çift Kesik (aynı hedefe 2. saldırı, hasar yarım) seçersin.",
+            "en": "Saldırınca hız +10 ft, İlham harcayıp Savunma (+AC), İtme (5 ft iter) veya Çift Kesik (aynı hedefe 2. saldırı, hasar yarım) seçersin."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "hiz",
+              "artiFt": 10,
+              "sure": 1,
+              "tetik": "bonus"
+            }
+          ]
+        },
+        {
+          "id": "promosyon-saldiri",
+          "level": 6,
+          "name": {
+            "tr": "Promosyon Saldırı",
+            "en": "Two-for-One Strike"
+          },
+          "description": {
+            "tr": "Turunda Eylem harcayıp silahla saldırdığında 1 yerine 2 kez saldırı yaparsın.",
+            "en": "Turunda Eylem harcayıp silahla saldırdığında 1 yerine 2 kez saldırı yaparsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "ekSaldiri",
+              "tetik": "pasif",
+              "saldiriSayisi": 2
+            }
+          ]
+        },
+        {
+          "id": "akrobatik-siper",
+          "level": 10,
+          "name": {
+            "tr": "Akrobatik Siper",
+            "en": "Acrobatic Cover"
+          },
+          "description": {
+            "tr": "Manevra yaptığın tur Zırh Sınıfına ekstradan +2 kalkan bonusu kazanırsın.",
+            "en": "Manevra yaptığın tur Zırh Sınıfına ekstradan +2 kalkan bonusu kazanırsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "zarEtkisi",
+              "tetik": "bonus",
+              "acBonusu": "2",
+              "sure": 1
+            }
+          ]
+        },
+        {
+          "id": "usta-gosterisi",
+          "level": 14,
+          "name": {
+            "tr": "Zirve Raksı",
+            "en": "Summit Dance"
+          },
+          "description": {
+            "tr": "Manevralarda kendi ilham havuzunu harcamak yerine ücretsiz bir d6 zarı kullanırsın.",
+            "en": "Manevralarda kendi ilham havuzunu harcamak yerine ücretsiz bir d6 zarı kullanırsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "ilham",
+              "kaynaksiz": true,
+              "zarBoyu": "d6"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "harp-koleji",
+      "class": "bard",
+      "name": {
+        "tr": "Harp Koleji",
+        "en": "College of War"
+      },
+      "role": {
+        "tr": "Savaş Destek / Zırh",
+        "en": "Savaş Destek / Zırh"
+      },
+      "features": [
+        {
+          "id": "hucum-marsi-harp-egitimi",
+          "level": 3,
+          "name": {
+            "tr": "Hücum Marşı ve Harp Eğitimi",
+            "en": "Charge March and War Training"
+          },
+          "description": {
+            "tr": "Orta zırh, kalkan ve harp silahları; dostlar İlhamı hasara veya AC'ye ekleyebilir.",
+            "en": "Orta zırh, kalkan ve harp silahları; dostlar İlhamı hasara veya AC'ye ekleyebilir."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "ilham",
+              "hedefler": [
+                "hasar",
+                "ac"
+              ]
+            },
+            {
+              "tur": "yetkinlik",
+              "zirhlar": [
+                "orta",
+                "kalkan"
+              ],
+              "silahlar": [
+                "harp"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cifte-hamle",
+          "level": 6,
+          "name": {
+            "tr": "Çifte Hamle",
+            "en": "Double Move"
+          },
+          "description": {
+            "tr": "Turunda Eylem harcayıp silahla saldırdığında 1 yerine 2 kez saldırırsın.",
+            "en": "Turunda Eylem harcayıp silahla saldırdığında 1 yerine 2 kez saldırırsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "ekSaldiri",
+              "tetik": "pasif",
+              "saldiriSayisi": 2
+            }
+          ]
+        },
+        {
+          "id": "savas-cigligi",
+          "level": 10,
+          "name": {
+            "tr": "Savaş Çığlığı",
+            "en": "Battle Cry"
+          },
+          "description": {
+            "tr": "Silahla vurduğunda 30 ft içindeki bir dosta Bonus eylem hakkı kazandırırsın.",
+            "en": "Silahla vurduğunda 30 ft içindeki bir dosta Bonus eylem hakkı kazandırırsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "ekSaldiri",
+              "tetik": "bonus",
+              "hedef": "dost"
+            }
+          ]
+        },
+        {
+          "id": "kombinasyon",
+          "level": 14,
+          "name": {
+            "tr": "Kombinasyon",
+            "en": "Combination"
+          },
+          "description": {
+            "tr": "Büyü attığın tur Bonus eylemle anında 1 ekstra silah saldırısı yaparsın.",
+            "en": "Büyü attığın tur Bonus eylemle anında 1 ekstra silah saldırısı yaparsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "ekSaldiri",
+              "tetik": "bonus"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "islik-koleji",
+      "class": "bard",
+      "name": {
+        "tr": "Islık Koleji",
+        "en": "College of the Whistle"
+      },
+      "role": {
+        "tr": "Gölge & Zihin Avcısı",
+        "en": "Gölge & Zihin Avcısı"
+      },
+      "features": [
+        {
+          "id": "zihinsel-kesik",
+          "level": 3,
+          "name": {
+            "tr": "Zihin Yarığı",
+            "en": "Mind Rift"
+          },
+          "description": {
+            "tr": "Vurunca İlham harcayıp silaha ekstra Zihinsel (Psychic) hasar (2d6 ile başlar, S14'te 5d6) eklersin.",
+            "en": "Vurunca İlham harcayıp silaha ekstra Zihinsel (Psychic) hasar (2d6 ile başlar, S14'te 5d6) eklersin."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "ekHasar",
+              "zar": {
+                "3": "2d6",
+                "14": "5d6"
+              },
+              "hasarTuru": "psychic",
+              "saldiri": "silah",
+              "kaynak": {
+                "id": "bardicInspiration",
+                "maliyet": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "golge-sureti",
+          "level": 6,
+          "name": {
+            "tr": "Gölge Kılığı",
+            "en": "Shadow Guise"
+          },
+          "description": {
+            "tr": "30 ft yakınında ölenin gölgesini yakalayıp 1 saat kılığına girer ve anılarına ulaşırsın.",
+            "en": "30 ft yakınında ölenin gölgesini yakalayıp 1 saat kılığına girer ve anılarına ulaşırsın."
+          },
+          "status": "kismi",
+          "ilkeller": [
+            {
+              "tur": "ucus",
+              "id": "ucus-islik-suzulme",
+              "tetik": "bonus",
+              "hizCarpani": 1,
+              "sureDakika": 1,
+              "kullanim": {
+                "sayi": 1,
+                "yenilenme": "uzun"
+              },
+              "azamiIrtifaFt": 5,
+              "yeredegmez": true
+            }
+          ]
+        },
+        {
+          "id": "kabus-fisiltisi",
+          "level": 10,
+          "name": {
+            "tr": "Kabus Fısıltısı",
+            "en": "Nightmare Whisper"
+          },
+          "description": {
+            "tr": "Hedefe fısıldayarak onu dehşet içinde bırakırsın; savaş sonuna kadar senden korkar.",
+            "en": "Hedefe fısıldayarak onu dehşet içinde bırakırsın; savaş sonuna kadar senden korkar."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "durumUygula",
+              "tetik": "eylem",
+              "hedef": "dusman",
+              "durum": "Frightened",
+              "sure": "kalici",
+              "menzilFt": 30
+            }
+          ]
+        },
+        {
+          "id": "golge-irfani",
+          "level": 14,
+          "name": {
+            "tr": "Gölge İrfanı",
+            "en": "Shadow Gnosis"
+          },
+          "description": {
+            "tr": "Hedef Cha/Wis save atamazsa 3 tur Charmed olur, sana saldıramaz ve tur başı 2d6 Psychic hasar yer.",
+            "en": "Hedef Cha/Wis save atamazsa 3 tur Charmed olur, sana saldıramaz ve tur başı 2d6 Psychic hasar yer."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "durumUygula",
+              "tetik": "eylem",
+              "hedef": "dusman",
+              "durum": "Charmed",
+              "save": {
+                "yetenek": "wis",
+                "dc": "buyu"
+              },
+              "sure": 3,
+              "menzilFt": 30
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "yaratiklar": [
+    {
+      "id": "melodi-kuklasi",
+      "ad": {
+        "tr": "Melodi Kuklası",
+        "en": "Melody Puppet"
+      },
+      "boyut": "S",
+      "tur": "construct",
+      "ac": "12+$pbYari",
+      "hp": "5+$lvl2",
+      "hiz": {
+        "yurume": 30
+      },
+      "yetenekler": {
+        "str": 10,
+        "dex": 14,
+        "con": 12,
+        "int": 6,
+        "wis": 10,
+        "cha": 10
+      },
+      "saldirilar": [
+        {
+          "ad": "Melodi Darbesi",
+          "tur": "yakin",
+          "bonus": "sahip",
+          "hasar": "1d6+$pb",
+          "hasarTuru": "force"
+        }
+      ],
+      "durumBagisikliklari": [
+        "Charmed",
+        "Frightened"
+      ],
+      "jeton": {
+        "gorsel": "kukla",
+        "ton": 260,
+        "halka": "#c78bff"
+      }
+    },
+    {
+      "id": "ruhani-zombi",
+      "ad": {
+        "tr": "Ruhani Zombi",
+        "en": "Spectral Zombie"
+      },
+      "boyut": "M",
+      "tur": "undead",
+      "ac": "8+$pbYari",
+      "hp": "10+$lvl+$lvl",
+      "hiz": {
+        "yurume": 15
+      },
+      "yetenekler": {
+        "str": 13,
+        "dex": 6,
+        "con": 16,
+        "int": 3,
+        "wis": 6,
+        "cha": 5
+      },
+      "saldirilar": [
+        {
+          "ad": "Ruh Darbesi",
+          "tur": "yakin",
+          "bonus": "sahip",
+          "hasar": "1d6+$pb",
+          "hasarTuru": "bludgeoning"
+        }
+      ],
+      "bagisikliklar": [
+        "fire",
+        "cold",
+        "poison",
+        "lightning"
+      ],
+      "jeton": {
+        "gorsel": "zombi",
+        "ton": 200,
+        "halka": "#7fd6c2"
+      }
+    }
+  ]
+}

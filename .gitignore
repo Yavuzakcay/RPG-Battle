@@ -4,9 +4,10 @@ dist/
 test-results/
 sim-sonuc/
 
-# Dış içerik paketleri (Görev E1): depoya girmez.
+# Dış içerik (Görev E1): data/custom/ depoya girmez; icerik/ yalnız kök ek-*.json paketleri depoda (ICERIK-DEPOYA, avukat onayı 2026-12-05), yedek/yama/notlar yerel.
 data/custom/
-icerik/
+icerik/*
+!icerik/ek-*.json
 # Alt sınıf ad temizliği öncesi paket metin yedekleri (yerel).
 _yedek-metin-*/
 

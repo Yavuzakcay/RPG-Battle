@@ -1,0 +1,978 @@
+{
+  "format": "rpg-battle-icerik",
+  "version": 1,
+  "id": "ek-ranger",
+  "name": {
+    "tr": "Ek alt sınıflar: Ranger",
+    "en": "Extra subclasses: Ranger"
+  },
+  "author": "Kullanıcı (kendi içeriği)",
+  "subclasses": [
+    {
+      "id": "hunter",
+      "class": "ranger",
+      "name": {
+        "tr": "Avcı",
+        "en": "Hunter"
+      },
+      "role": {
+        "tr": "Doğayı ve insanları yıkımdan korur",
+        "en": "Protect Nature and People from Destruction"
+      },
+      "features": [
+        {
+          "id": "hunters-lore",
+          "level": 3,
+          "name": {
+            "tr": "Avcı Bilgisi",
+            "en": "Hunter’s Lore"
+          },
+          "description": {
+            "tr": "Hunter's Mark ile işaretli yaratığın bağışıklık, direnç ve zaaflarını öğrenirsin.",
+            "en": "You can call on the forces of nature to reveal certain strengths and weaknesses of your prey. While a creature is marked by your Hunter’s Mark , you know whether that creature has any Immunities, Resistances, or Vulnerabilities, and if the creature has any, you know what they are."
+          },
+          "status": "calisir",
+          "effect": {
+            "type": "passive",
+            "status": "ok",
+            "trait": "hunters-lore",
+            "note": "Kuyruk 19 (featuresK19): Hunter's Mark ile işaretlenen yaratığın bağışıklık, direnç ve zaafları günlüğe yazılır."
+          }
+        },
+        {
+          "id": "hunters-prey",
+          "level": 3,
+          "name": {
+            "tr": "Avcının Avı",
+            "en": "Hunter’s Prey"
+          },
+          "description": {
+            "tr": "Aşağıdaki özellik seçeneklerinden birini seçerek kazanırsın. Kısa ya da uzun dinlenmeyi her bitirdiğinde seçtiğin seçeneği diğeriyle değiştirebilirsin.\nColossus Slayer. Azmin en dayanıklı düşmanı bile yıpratır. Bir yaratığı silahla vurduğunda, hedefin HP'si eksikse silah ona 1d8 ek hasar verir. Bu ek hasarı turda yalnız bir kez verebilirsin.\nHorde Breaker. Turlarının her birinde bir kez, silahla saldırdığında aynı silahla, ilk hedefin 5 ft içindeki, silahın menzilinde olan ve bu tur saldırmadığın başka bir yaratığa bir saldırı daha yapabilirsin.",
+            "en": "You gain one of the following feature options of your choice. Whenever you finish a Short or Long Rest, you can replace the chosen option with the other one.\nColossus Slayer. Your tenacity can wear down even the most resilient foes. When you hit a creature with a weapon, the weapon deals an extra 1d8 damage to the target if it’s missing any of its Hit Points. You can deal this extra damage only once per turn.\nHorde Breaker. Once on each of your turns when you make an attack with a weapon, you can make another attack with the same weapon against a different creature that is within 5 feet of the original target, that is within the weapon’s range, and that you haven’t attacked this turn."
+          },
+          "status": "calisir",
+          "effect": {
+            "type": "passive",
+            "status": "ok",
+            "options": [
+              {
+                "id": "colossus-slayer",
+                "trait": "colossus-slayer"
+              },
+              {
+                "id": "horde-breaker",
+                "trait": "horde-breaker"
+              }
+            ],
+            "default": "colossus-slayer",
+            "note": "Seçim oluşturucuda (dinlenmede değiştirilebilir). Colossus Slayer: turda bir kez, HP'si eksik hedefe +1d8. Horde Breaker: turda bir kez, ilk hedefin 5 ft yakınındaki başka yaratığa aynı silahla ek saldırı"
+          }
+        },
+        {
+          "id": "defensive-tactics",
+          "level": 7,
+          "name": {
+            "tr": "Savunma Taktikleri",
+            "en": "Defensive Tactics"
+          },
+          "description": {
+            "tr": "Aşağıdaki özellik seçeneklerinden birini seçerek kazanırsın. Kısa ya da uzun dinlenmeyi her bitirdiğinde seçtiğin seçeneği diğeriyle değiştirebilirsin.\nEscape the Horde. Sana yapılan fırsat saldırıları dezavantajlıdır.\nMultiattack Defense. Bir yaratık seni saldırı zarıyla vurduğunda, o yaratığın bu tur sana yapacağı diğer bütün saldırı zarları dezavantajlıdır.",
+            "en": "You gain one of the following feature options of your choice. Whenever you finish a Short or Long Rest, you can replace the chosen option with the other one.\nEscape the Horde. Opportunity Attacks have Disadvantage against you.\nMultiattack Defense. When a creature hits you with an attack roll, that creature has Disadvantage on all other attack rolls against you this turn."
+          },
+          "status": "calisir",
+          "effect": {
+            "type": "passive",
+            "status": "ok",
+            "options": [
+              {
+                "id": "escape-the-horde",
+                "trait": "escape-the-horde"
+              },
+              {
+                "id": "multiattack-defense",
+                "trait": "multiattack-defense"
+              }
+            ],
+            "default": "escape-the-horde",
+            "note": "Escape the Horde: ona yapılan fırsat saldırıları dezavantajlı. Multiattack Defense: onu vuran yaratığın bu turdaki diğer saldırıları dezavantajlı"
+          }
+        },
+        {
+          "id": "superior-hunters-prey",
+          "level": 11,
+          "name": {
+            "tr": "Üstün Avcının Avı",
+            "en": "Superior Hunter’s Prey"
+          },
+          "description": {
+            "tr": "Turda bir kez, Hunter's Mark ile işaretlediğin bir yaratığa hasar verdiğinde, o büyünün ek hasarını ilk yaratığın 30 ft içinde görebildiğin başka bir yaratığa da verebilirsin.",
+            "en": "Once per turn when you deal damage to a creature marked by your Hunter’s Mark , you can also deal that spell’s extra damage to a different creature that you can see within 30 feet of the first creature."
+          },
+          "status": "calisir",
+          "effect": {
+            "type": "passive",
+            "status": "ok",
+            "trait": "superior-hunters-prey",
+            "note": "Turda bir kez Hunter's Mark hasarı verince aynı ek hasar 30 ft içindeki başka bir düşmana da (yapay zekâ ve oyuncu için kendiliğinden: en düşük HP'li)"
+          }
+        },
+        {
+          "id": "superior-hunters-defense",
+          "level": 15,
+          "name": {
+            "tr": "Üstün Avcı Savunması",
+            "en": "Superior Hunter’s Defense"
+          },
+          "description": {
+            "tr": "Hasar alınca tepkiyle o hasar türüne tur sonuna dek direnç.",
+            "en": "When you take damage, you can take a Reaction to give yourself Resistance to that damage and any other damage of the same type until the end of the current turn."
+          },
+          "status": "calisir",
+          "effect": {
+            "type": "reaction",
+            "status": "ok",
+            "reaction": {
+              "kind": "resist"
+            },
+            "note": "Tepki: saldırı isabetinde o saldırının hasarı yarılanır; Kuyruk 19 (featuresK19): alan hasarında da (save'li) ve aynı türe geçerli turun sonuna dek direnç."
+          }
+        }
+      ]
+    },
+    {
+      "id": "coban",
+      "class": "ranger",
+      "name": {
+        "tr": "Çoban",
+        "en": "Shepherd"
+      },
+      "role": {
+        "tr": "Hayvan Dostu",
+        "en": "Hayvan Dostu"
+      },
+      "features": [
+        {
+          "id": "sadik-yoldas",
+          "level": 3,
+          "name": {
+            "tr": "Sadık Yoldaş",
+            "en": "Loyal Companion"
+          },
+          "description": {
+            "tr": "Büyülü hayvan çağırır (HP = Seviye x 5); Bonus eylemle saldırı emri verirsin.",
+            "en": "Büyülü hayvan çağırır (HP = Seviye x 5); Bonus eylemle saldırı emri verirsin."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "cagir",
+              "tetik": "eylem",
+              "yaratik": "sadik-yoldas",
+              "sayi": 1,
+              "sure": "kalici",
+              "inisiyatif": "sahip",
+              "komut": "bonus"
+            }
+          ]
+        },
+        {
+          "id": "istisnai-komut",
+          "level": 7,
+          "name": {
+            "tr": "Usta Emir",
+            "en": "Master Command"
+          },
+          "description": {
+            "tr": "Bonus eylemle hayvana Dash/Disengage/Dodge yaptırır; vuruşları büyülü sayılır.",
+            "en": "Bonus eylemle hayvana Dash/Disengage/Dodge yaptırır; vuruşları büyülü sayılır."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "buyuluVurus",
+              "kapsam": [
+                "cagrilanlar"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vahsi-ofke",
+          "level": 11,
+          "name": {
+            "tr": "Vahşi Öfke",
+            "en": "Wild Fury"
+          },
+          "description": {
+            "tr": "Hayvan dostun emredildiğinde turda 1 yerine 2 kez saldırır.",
+            "en": "Hayvan dostun emredildiğinde turda 1 yerine 2 kez saldırır."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "cagirGuclendir",
+              "komutSaldiri": 1
+            }
+          ]
+        },
+        {
+          "id": "buyu-paylasimi",
+          "level": 15,
+          "name": {
+            "tr": "Efsun Ortaklığı",
+            "en": "Spell Partnership"
+          },
+          "description": {
+            "tr": "Kendine attığın büyüyü (örn: Acele / Haste) hayvana da bedava uygularsın.",
+            "en": "Kendine attığın büyüyü (örn: Acele / Haste) hayvana da bedava uygularsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "buyuPaylas",
+              "menzilFt": 30
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seyyah",
+      "class": "ranger",
+      "name": {
+        "tr": "Seyyah",
+        "en": "Wayfarer"
+      },
+      "role": {
+        "tr": "Boyut Sıçraması",
+        "en": "Boyut Sıçraması"
+      },
+      "features": [
+        {
+          "id": "boyut-buyusu-isinlanma-vurusu",
+          "level": 3,
+          "name": {
+            "tr": "Boyut Büyüsü ve Işınlanma Vuruşu",
+            "en": "Dimension Magic and Teleport Strike"
+          },
+          "description": {
+            "tr": "Portal sezer; Bonus eylemle ilk vuruşu Güç yapıp +1d8 (S11'de 2d8) ekler.",
+            "en": "Portal sezer; Bonus eylemle ilk vuruşu Güç yapıp +1d8 (S11'de 2d8) ekler."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "ekHasar",
+              "zar": {
+                "3": "1d8",
+                "11": "2d8"
+              },
+              "hasarTuru": "force",
+              "saldiri": "silah",
+              "turdaBir": true
+            }
+          ]
+        },
+        {
+          "id": "ruhsal-adim",
+          "level": 7,
+          "name": {
+            "tr": "Perde Ötesi Adım",
+            "en": "Step Beyond the Veil"
+          },
+          "description": {
+            "tr": "Bonus eylemle Ethereal Step basıp duvarların ve engellerin içinden geçersin.",
+            "en": "Bonus eylemle Ethereal Step basıp duvarların ve engellerin içinden geçersin."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "engeldenGec",
+              "tetik": "bonus",
+              "sure": 1
+            }
+          ]
+        },
+        {
+          "id": "isinlanan-saldiri",
+          "level": 11,
+          "name": {
+            "tr": "Işınlanan Saldırı",
+            "en": "Teleporting Attack"
+          },
+          "description": {
+            "tr": "Vuruşlardan önce 10 ft ışınlanır; 2 farklı hedefe vurursa 3. ekstra vuruş alır.",
+            "en": "Vuruşlardan önce 10 ft ışınlanır; 2 farklı hedefe vurursa 3. ekstra vuruş alır."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "isinlan",
+              "tetik": "serbest",
+              "mesafeFt": 10
+            }
+          ]
+        },
+        {
+          "id": "boyut-kalkani",
+          "level": 15,
+          "name": {
+            "tr": "Boyut Kalkanı",
+            "en": "Dimension Shield"
+          },
+          "description": {
+            "tr": "Hasar alınca Tepkiyle o turun tüm hasarını yarıya indirir.",
+            "en": "Hasar alınca Tepkiyle o turun tüm hasarını yarıya indirir."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "tepki",
+              "olay": "banaIsabet",
+              "etki": "yariya"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kovanci",
+      "class": "ranger",
+      "name": {
+        "tr": "Kovancı",
+        "en": "Beekeeper"
+      },
+      "role": {
+        "tr": "Böcek Sürüsü / İtme",
+        "en": "Böcek Sürüsü / İtme"
+      },
+      "features": [
+        {
+          "id": "buyulu-suru",
+          "level": 3,
+          "name": {
+            "tr": "Büyülü Sürü",
+            "en": "Magic Swarm"
+          },
+          "description": {
+            "tr": "Vurunca: +1d6 hasar, hedefi 15 ft itme veya sürünün seni 10 ft kaydırması.",
+            "en": "Vurunca: +1d6 hasar, hedefi 15 ft itme veya sürünün seni 10 ft kaydırması."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "ekHasar",
+              "zar": "1d6",
+              "saldiri": "silah",
+              "turdaBir": true
+            },
+            {
+              "tur": "zorlaHareket",
+              "tetik": "isabet",
+              "yon": "it",
+              "mesafeFt": 15,
+              "boyutSiniri": "L",
+              "turdaBir": true
+            }
+          ]
+        },
+        {
+          "id": "suruyle-suzulme",
+          "level": 7,
+          "name": {
+            "tr": "Sürüyle Süzülme",
+            "en": "Gliding with the Swarm"
+          },
+          "description": {
+            "tr": "Bonus eylemle sürünün seni 1 dk boyunca havaya kaldırıp uçurmasını sağlarsın.",
+            "en": "Bonus eylemle sürünün seni 1 dk boyunca havaya kaldırıp uçurmasını sağlarsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "ucus",
+              "tetik": "bonus",
+              "hizFt": "yurume",
+              "sure": 10,
+              "id": "ucus-suru",
+              "kullanim": {
+                "sayi": 1,
+                "yenilenme": "uzun"
+              }
+            }
+          ]
+        },
+        {
+          "id": "guclu-suru",
+          "level": 11,
+          "name": {
+            "tr": "Gür Sürü",
+            "en": "Dense Swarm"
+          },
+          "description": {
+            "tr": "İtme düşmanı yere serer, kaydırma sana +2 AC yarım siper verir.",
+            "en": "İtme düşmanı yere serer, kaydırma sana +2 AC yarım siper verir."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "zorlaHareket",
+              "tetik": "isabet",
+              "yon": "it",
+              "mesafeFt": 10,
+              "sonrasi": "yereSer",
+              "turdaBir": true
+            }
+          ]
+        },
+        {
+          "id": "suru-formu",
+          "level": 15,
+          "name": {
+            "tr": "Sürü Formu",
+            "en": "Swarm Form"
+          },
+          "description": {
+            "tr": "Hasar alınca Tepkiyle Direnç alır ve 30 ft öteye ışınlanırsın.",
+            "en": "Hasar alınca Tepkiyle Direnç alır ve 30 ft öteye ışınlanırsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "isinlan",
+              "tetik": "serbest",
+              "mesafeFt": 30
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "izci",
+      "class": "ranger",
+      "name": {
+        "tr": "İzci",
+        "en": "Scout"
+      },
+      "role": {
+        "tr": "Pusu / Karanlık Görünmezliği",
+        "en": "Pusu / Karanlık Görünmezliği"
+      },
+      "features": [
+        {
+          "id": "pusucu-gece-gorusu",
+          "level": 3,
+          "name": {
+            "tr": "Pusucu ve Gece Görüşü",
+            "en": "Ambusher and Night Vision"
+          },
+          "description": {
+            "tr": "60 ft Darkvision; karanlıkta görene bile Görünmezdir; ilk tur +1d8 vurur.",
+            "en": "60 ft Darkvision; karanlıkta görene bile Görünmezdir; ilk tur +1d8 vurur."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "ekHasar",
+              "zar": "1d8",
+              "hasarTuru": "piercing",
+              "saldiri": "silah",
+              "kosul": [
+                "avantajli"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "demir-zihin",
+          "level": 7,
+          "name": {
+            "tr": "Taş Zihin",
+            "en": "Stone Mind"
+          },
+          "description": {
+            "tr": "Wisdom kurtarma zarı yetkinliği (Proficiency) kazanır.",
+            "en": "Wisdom kurtarma zarı yetkinliği (Proficiency) kazanır."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "zarEtkisi",
+              "tetik": "pasif",
+              "hedef": "kendi",
+              "kurtulmaBonusu": "$pb",
+              "kurtulmalar": [
+                "wis"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "iskalamaz-okcu",
+          "level": 11,
+          "name": {
+            "tr": "Iskalamaz Okçu",
+            "en": "Unmissing Archer"
+          },
+          "description": {
+            "tr": "Iskaladığı saldırı olursa bedava 1 ekstra vuruş daha kazanır.",
+            "en": "Iskaladığı saldırı olursa bedava 1 ekstra vuruş daha kazanır."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "ekSaldiri",
+              "tetik": "bonus"
+            }
+          ]
+        },
+        {
+          "id": "golge-siyrilmasi",
+          "level": 15,
+          "name": {
+            "tr": "Karanlık Geçiş",
+            "en": "Dark Passage"
+          },
+          "description": {
+            "tr": "Saldırgana Tepkiyle dezavantaj verdirir.",
+            "en": "Saldırgana Tepkiyle dezavantaj verdirir."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "tepki",
+              "olay": "banaIsabet",
+              "etki": "iskalat"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "avare",
+      "class": "ranger",
+      "name": {
+        "tr": "Avare",
+        "en": "Vagabond"
+      },
+      "role": {
+        "tr": "Peri Karizması / Zihin",
+        "en": "Peri Karizması / Zihin"
+      },
+      "features": [
+        {
+          "id": "korkunc-vurus-peri-karizmasi",
+          "level": 3,
+          "name": {
+            "tr": "Ürperti Vuruşu ve Peri Cazibesi",
+            "en": "Shiver Strike and Fairy Charm"
+          },
+          "description": {
+            "tr": "Vuruşa +1d4 Zihinsel ekler; Charisma zarlarına Wisdom modunu ekler.",
+            "en": "Vuruşa +1d4 Zihinsel ekler; Charisma zarlarına Wisdom modunu ekler."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "ekHasar",
+              "zar": "1d4",
+              "hasarTuru": "psychic",
+              "saldiri": "silah",
+              "turdaBir": true
+            }
+          ]
+        },
+        {
+          "id": "buyuleyici-yanit",
+          "level": 7,
+          "name": {
+            "tr": "Büyüleyici Yanıt",
+            "en": "Charming Response"
+          },
+          "description": {
+            "tr": "Charmed/Frightened save avantajı; etkiyi Tepkiyle başkasına saptırır.",
+            "en": "Charmed/Frightened save avantajı; etkiyi Tepkiyle başkasına saptırır."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "zarEtkisi",
+              "tetik": "pasif",
+              "avantaj": [
+                "kurtulma"
+              ],
+              "kurtulmalar": [
+                "wis"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "peri-muttefikleri",
+          "level": 11,
+          "name": {
+            "tr": "Orman Müttefikleri",
+            "en": "Forest Allies"
+          },
+          "description": {
+            "tr": "Yuva harcamadan SRD'deki bir peri yaratığını (örn. Sprite) müttefik olarak çağırırsın.",
+            "en": "Yuva harcamadan SRD'deki bir peri yaratığını (örn. Sprite) müttefik olarak çağırırsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "kaynak",
+              "id": "peri-mudahale",
+              "sayi": 1,
+              "yenilenme": "uzun"
+            },
+            {
+              "tur": "cagir",
+              "tetik": "eylem",
+              "yaratik": "peri-muttefik",
+              "sayi": 1,
+              "sure": 10,
+              "inisiyatif": "sahip",
+              "kaynak": {
+                "id": "peri-mudahale",
+                "maliyet": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "sisli-adimlar",
+          "level": 15,
+          "name": {
+            "tr": "Pus Yürüyüşü",
+            "en": "Haze Walk"
+          },
+          "description": {
+            "tr": "Yuva yakmadan Sis Adımı (Misty Step) atar, yanına dost alıp ışınlar.",
+            "en": "Yuva yakmadan Sis Adımı (Misty Step) atar, yanına dost alıp ışınlar."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "kaynak",
+              "id": "sis",
+              "sayi": "$pb",
+              "yenilenme": "uzun"
+            },
+            {
+              "tur": "isinlan",
+              "tetik": "bonus",
+              "mesafeFt": 30,
+              "kaynak": {
+                "id": "sis",
+                "maliyet": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ibliskiran",
+      "class": "ranger",
+      "name": {
+        "tr": "İbliskıran",
+        "en": "Fiendbreaker"
+      },
+      "role": {
+        "tr": "Büyü Bozan Avcı",
+        "en": "Büyü Bozan Avcı"
+      },
+      "features": [
+        {
+          "id": "avci-sezgisi-avci-laneti",
+          "level": 3,
+          "name": {
+            "tr": "Kan Kokusu ve Av Laneti",
+            "en": "Scent of Blood and Hunt Curse"
+          },
+          "description": {
+            "tr": "Yaratığın dirençlerini öğrenir; Bonus eylemle işaretleyip turda ilk vuruşa +1d6 hasar ekler.",
+            "en": "Yaratığın dirençlerini öğrenir; Bonus eylemle işaretleyip turda ilk vuruşa +1d6 hasar ekler."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "isaret",
+              "id": "lanet",
+              "tetik": "bonus",
+              "sure": 10
+            },
+            {
+              "tur": "ekHasar",
+              "zar": "1d6",
+              "saldiri": "silah",
+              "kosul": [
+                "isaretli:lanet"
+              ],
+              "turdaBir": true
+            }
+          ]
+        },
+        {
+          "id": "dogaustu-savunma",
+          "level": 7,
+          "name": {
+            "tr": "Gayb Siperi",
+            "en": "Cover of the Unseen"
+          },
+          "description": {
+            "tr": "İşaretli hedefin kurtarma zarlarına karşı zarlarına +1d6 ekler.",
+            "en": "İşaretli hedefin kurtarma zarlarına karşı zarlarına +1d6 ekler."
+          },
+          "status": "hikaye"
+        },
+        {
+          "id": "buyu-kesen-vurus",
+          "level": 11,
+          "name": {
+            "tr": "Büyü Kesen Vuruş",
+            "en": "Spell-Cutting Strike"
+          },
+          "description": {
+            "tr": "Düşman büyü atarken Tepkiyle vurur; save atamazsa büyü iptal olur.",
+            "en": "Düşman büyü atarken Tepkiyle vurur; save atamazsa büyü iptal olur."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "tepki",
+              "olay": "dusmanBuyuAtiyor",
+              "etki": "saldiriYap",
+              "iptal": true,
+              "menzilFt": 30
+            }
+          ]
+        },
+        {
+          "id": "karsi-darbe",
+          "level": 15,
+          "name": {
+            "tr": "Ters Vuruş",
+            "en": "Backhand Strike"
+          },
+          "description": {
+            "tr": "Hedef sana save attırınca vurursun; tutarsa zarı otomatik başarırsın.",
+            "en": "Hedef sana save attırınca vurursun; tutarsa zarı otomatik başarırsın."
+          },
+          "status": "hikaye"
+        }
+      ]
+    },
+    {
+      "id": "ejder-muhafizi",
+      "class": "ranger",
+      "name": {
+        "tr": "Ejder Muhafızı",
+        "en": "Dragon Guardian"
+      },
+      "role": {
+        "tr": "Ejderha Bineği",
+        "en": "Ejderha Bineği"
+      },
+      "features": [
+        {
+          "id": "ejderha-yoldasi",
+          "level": 3,
+          "name": {
+            "tr": "Yadigar Yoldaşı",
+            "en": "Keepsake Companion"
+          },
+          "description": {
+            "tr": "Küçük Ejderha çağırır; Bonus eylemle ısırtır (1d6), vuruşlara element hasarı ekler.",
+            "en": "Küçük Ejderha çağırır; Bonus eylemle ısırtır (1d6), vuruşlara element hasarı ekler."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "cagir",
+              "tetik": "eylem",
+              "yaratik": "kucuk-ejderha",
+              "sayi": 1,
+              "sure": "kalici",
+              "inisiyatif": "sahip",
+              "komut": "bonus"
+            }
+          ]
+        },
+        {
+          "id": "buyuyen-ejderha",
+          "level": 7,
+          "name": {
+            "tr": "Büyüyen Ejderha",
+            "en": "Growing Dragon"
+          },
+          "description": {
+            "tr": "Ejderha Medium olur ve yanında dövüşür (binek değil); silahlarına +1d6 element eklenir.",
+            "en": "Ejderha Medium olur ve yanında dövüşür (binek değil); silahlarına +1d6 element eklenir."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "ekHasar",
+              "zar": "1d6",
+              "hasarTuru": "fire",
+              "saldiri": "silah"
+            }
+          ]
+        },
+        {
+          "id": "ejderha-nefesi",
+          "level": 11,
+          "name": {
+            "tr": "Yadigar Nefesi",
+            "en": "Keepsake Breath"
+          },
+          "description": {
+            "tr": "30 ft konik alanda 8d6 Elementel Nefes fırlatır.",
+            "en": "30 ft konik alanda 8d6 Elementel Nefes fırlatır."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "kaynak",
+              "id": "nefes",
+              "sayi": 1,
+              "yenilenme": "uzun"
+            },
+            {
+              "tur": "hasar",
+              "tetik": "eylem",
+              "hedef": "alan",
+              "menzilFt": 0,
+              "yaricapFt": 30,
+              "zar": "8d6",
+              "hasarTuru": "fire",
+              "save": {
+                "yetenek": "dex",
+                "dc": [
+                  "wis"
+                ],
+                "yari": true
+              },
+              "kaynak": {
+                "id": "nefes",
+                "maliyet": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "titan-suvarisi",
+          "level": 15,
+          "name": {
+            "tr": "Titan Süvarisi",
+            "en": "Titan Rider"
+          },
+          "description": {
+            "tr": "Ejderha Large boyuta geçer, uçar; koruma ve direnç sağlar.",
+            "en": "Ejderha Large boyuta geçer, uçar; koruma ve direnç sağlar."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "boyut",
+              "tetik": "bonus",
+              "boyut": "L",
+              "sure": 10
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "yaratiklar": [
+    {
+      "id": "sadik-yoldas",
+      "ad": {
+        "tr": "Sadık Yoldaş",
+        "en": "Loyal Companion"
+      },
+      "boyut": "M",
+      "tur": "beast",
+      "ac": "12+$pb",
+      "hp": "$lvl2+$lvl2+$lvl",
+      "hiz": {
+        "yurume": 40
+      },
+      "yetenekler": {
+        "str": 14,
+        "dex": 14,
+        "con": 14,
+        "int": 3,
+        "wis": 12,
+        "cha": 6
+      },
+      "saldirilar": [
+        {
+          "ad": "Isırık",
+          "tur": "yakin",
+          "bonus": "sahip",
+          "hasar": "1d8+$pb",
+          "hasarTuru": "piercing"
+        }
+      ],
+      "jeton": {
+        "gorsel": "kurt",
+        "ton": 60,
+        "halka": "#8bd17c"
+      }
+    },
+    {
+      "id": "kucuk-ejderha",
+      "ad": {
+        "tr": "Küçük Ejderha",
+        "en": "Small Dragon"
+      },
+      "boyut": "S",
+      "tur": "dragon",
+      "ac": "13+$pb",
+      "hp": "$lvl2+$lvl2+$lvl",
+      "hiz": {
+        "yurume": 30,
+        "ucma": 30
+      },
+      "yetenekler": {
+        "str": 12,
+        "dex": 14,
+        "con": 14,
+        "int": 6,
+        "wis": 12,
+        "cha": 10
+      },
+      "saldirilar": [
+        {
+          "ad": "Isırık",
+          "tur": "yakin",
+          "bonus": "sahip",
+          "hasar": "1d6+$pb",
+          "hasarTuru": "fire"
+        }
+      ],
+      "karanlikGorus": 60,
+      "jeton": {
+        "gorsel": "ejderha",
+        "ton": 0,
+        "halka": "#ff9d4a"
+      }
+    },
+    {
+      "id": "peri-muttefik",
+      "ad": {
+        "tr": "Peri Müttefik",
+        "en": "Fey Ally"
+      },
+      "canavar": "sprite",
+      "jeton": {
+        "gorsel": "peri",
+        "ton": 90,
+        "halka": "#6ab04c"
+      }
+    }
+  ]
+}

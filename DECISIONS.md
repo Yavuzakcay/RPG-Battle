@@ -2,6 +2,19 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ICERIK-DEPOYA: alt sınıf paketleri depoda (2026-12-05; kullanıcı kararı, avukat onayı; kural ve kayıt sürümleri değişmedi)
+
+- **Karar (kullanıcı, 5 Aralık 2026):** avukat 108 alt sınıflık paketi onayladı; `icerik/` paketleri depoya girer ve herkese açık
+  sürümde (APK dahil) yer alır. AS2'nin "içerik depoya girmez" ve "mobil/APK'da `icerik/` yok" kuralı kalktı.
+- **Kapsam:** yalnız kökteki 12 `icerik/ek-<sınıf>.json` (≈407 kB). `.gitignore` `icerik/*` + `!icerik/ek-*.json`: yedek
+  klasörleri (`yedek/`, `yedek-durum/`, `_yedek-*`), `yama/` (yama araçları ve uygulanmış yamalar) ve `_*.md` çalışma notları
+  yerelde kalır (onay dışı eski metin).
+- **Yükleme:** `src/content/store.ts` `LOCAL_FOLDER` deseni `icerik/*.json` → `icerik/ek-*.json` (alt klasör zaten özyinelemesiz;
+  kökte paket dışı JSON build'e girmesin). Paketler sınıf başına ayrı tembel parça (`ek-<sınıf>-*.js`); ana parça değişmedi.
+- **Testler:** `src/test-setup.ts` `icerik/` yüklemez (mc2/mc6/bossDenge altınları fikstüre bağlı); `as2.test.ts`,
+  `altSinifKapi.test.ts`, `bossKarakter.test.ts` gibi `icerik/` gerektiren testler artık depoda atlanmadan çalışır.
+  `docs/ornek-paket/` kurgusal örnek olarak kalır.
+
 ## ALT-SINIF-KAPI-3: Serüven'de alt sınıfa geçiş komutu (2026-12-05; kural sürümü ve Serüven kayıt sürümü değişmedi)
 
 - **Komut/olay:** `subclass_gate { memberId, subclassId }` (komut = oyuncunun kabulü) → `seruven_subclass { memberId, classId,

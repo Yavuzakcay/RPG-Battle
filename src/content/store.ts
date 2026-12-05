@@ -88,12 +88,12 @@ export function importTexts(files: Array<{ name: string; text: string; bytes: nu
 // ------------------------------------------------------------------ yerel icerik/ klasörü (Kuyruk 20 A1; Görev AS2)
 
 /**
- * Masaüstünde (`npm run dev` / yerel derleme) depo kökündeki `icerik/*.json` dosyaları derlemeye ham metin olarak
- * tembel girer; klasör yoksa (depo, CI, mobil derleme) liste boş. `.gitignore`'da: içerik depoya girmez. Görev AS2:
+ * Depo kökündeki `icerik/ek-*.json` paketleri derlemeye (APK dahil) ham metin olarak tembel girer; yalnız kök paketler
+ * (alt klasördeki yedekler ve yamalar girmez; ICERIK-DEPOYA: paketler depoda, avukat onayı 2026-12-05). Görev AS2:
  * klasör kalıcı ana kaynak: her açılışta bütün dosyalar okunur, doğrulanır ve uygulanır (localStorage'a kopyalanmaz;
  * eski sürümlerin `source: 'klasor'` kopyaları silinir). Bozuk dosya yalnızca sonuçta hata; uygulama bozulmaz.
  */
-const LOCAL_FOLDER = import.meta.glob('../../icerik/*.json', { query: '?raw', import: 'default' }) as Record<string, () => Promise<string>>;
+const LOCAL_FOLDER = import.meta.glob('../../icerik/ek-*.json', { query: '?raw', import: 'default' }) as Record<string, () => Promise<string>>;
 
 export async function loadLocalFolder(s: Store = store(), loaders: Record<string, () => Promise<string>> = LOCAL_FOLDER): Promise<ImportResult[]> {
   const out: ImportResult[] = [];

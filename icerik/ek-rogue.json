@@ -1,0 +1,900 @@
+{
+  "format": "rpg-battle-icerik",
+  "version": 1,
+  "id": "ek-rogue",
+  "name": {
+    "tr": "Ek alt sınıflar: Rogue",
+    "en": "Extra subclasses: Rogue"
+  },
+  "author": "Kullanıcı (kendi içeriği)",
+  "subclasses": [
+    {
+      "id": "thief",
+      "class": "rogue",
+      "name": {
+        "tr": "Hırsız",
+        "en": "Thief"
+      },
+      "role": {
+        "tr": "Klasik bir maceracı olarak hazine avlar",
+        "en": "Hunt for Treasure as a Classic Adventurer"
+      },
+      "features": [
+        {
+          "id": "fast-hands",
+          "level": 3,
+          "name": {
+            "tr": "Çevik Eller",
+            "en": "Fast Hands"
+          },
+          "description": {
+            "tr": "Bonus eylemle aşağıdakilerden birini yapabilirsin.\nSleight of Hand. Thieves' Tools ile kilit açmak ya da tuzak sökmek veya yankesicilik yapmak için Çeviklik (Sleight of Hand) kontrolü yaparsın.\nUse an Object. Utilize eylemini yaparsın ya da o eylemi gerektiren bir büyülü eşyayı kullanmak için Magic eylemini yaparsın.",
+            "en": "As a Bonus Action, you can do one of the following.\nSleight of Hand. Make a Dexterity (Sleight of Hand) check to pick a lock or disarm a trap with Thieves’ Tools or to pick a pocket.\nUse an Object. Take the Utilize action, or take the Magic action to use a magic item that requires that action."
+          },
+          "status": "calisir",
+          "effect": {
+            "type": "passive",
+            "status": "ok",
+            "trait": "fast-hands",
+            "note": "Kuyruk 19 (featuresK19): Utilize (nesne eylemleri: kilit açma, masa devirme, mangal dökme…) bonus eylemle; iksir kullanımı zaten bonus eylem. Sleight of Hand ve tuzak sökme savaş dışı."
+          }
+        },
+        {
+          "id": "second-story-work",
+          "level": 3,
+          "name": {
+            "tr": "Üst Kat İşi",
+            "en": "Second-Story Work"
+          },
+          "description": {
+            "tr": "Özellikle zor erişilen yerlere girmek için eğitim almışsın; şu yararları kazanırsın.\nClimber. Hızına eşit bir tırmanma hızı kazanırsın.\nJumper. Atlama mesafeni Güç yerine Çevikliğinle belirleyebilirsin.",
+            "en": "You’ve trained to get into especially hard-to-reach places, granting you these benefits.\nClimber. You gain a Climb Speed equal to your Speed.\nJumper. You can determine your jump distance using your Dexterity rather than your Strength."
+          },
+          "status": "calisir",
+          "effect": {
+            "type": "passive",
+            "status": "ok",
+            "trait": "climber",
+            "note": "Climber: tırmanma hızı yürüme hızına eşit (haritadaki tırmanma ek maliyeti yok). Jumper: Kuyruk 19 (featuresK19) atlama mesafesi DEX skoruyla (yüksekse)."
+          }
+        },
+        {
+          "id": "supreme-sneak",
+          "level": 9,
+          "name": {
+            "tr": "Yüce Sinsilik",
+            "en": "Supreme Sneak"
+          },
+          "description": {
+            "tr": "Aşağıdaki Cunning Strike seçeneğini kazanırsın.\nStealth Attack (Bedel: 1d6). Hide eyleminden gelen Invisible durumundaysan, turu dörtte üç siper (Three-Quarters Cover) ya da tam siper (Total Cover) arkasında bitirirsen bu saldırı sendeki durumu bitirmez.",
+            "en": "You gain the following Cunning Strike option.\nStealth Attack (Cost: 1d6). If you have the Hide action’s Invisible condition, this attack doesn’t end that condition on you if you end the turn behind Three-Quarters Cover or Total Cover."
+          },
+          "status": "calisir",
+          "effect": {
+            "type": "passive",
+            "status": "ok",
+            "trait": "supreme-sneak",
+            "note": "Kuyruk 18 H3 (kural sürümü 14, anahtar supremeSneak): Cunning Strike seçeneği Stealth Attack (1d6): gizliyken yapılan saldırı, hedefe göre ¾ ya da tam siperdeyken gizlenmeyi bozmaz (SRD turun sonundaki siper; yaklaşık saldırı anında)."
+          }
+        },
+        {
+          "id": "use-magic-device",
+          "level": 13,
+          "name": {
+            "tr": "Büyülü Eşya Kullanımı",
+            "en": "Use Magic Device"
+          },
+          "description": {
+            "tr": "Büyülü eşyaları en iyi biçimde kullanmayı öğrenmişsin; şu yararları kazanırsın.\nAttunement. Aynı anda en çok dört büyülü eşyaya bağlanabilirsin.\nCharges. Yük harcayan bir büyülü eşya özelliğini her kullandığında 1d6 at. 6 gelirse özelliği yük harcamadan kullanırsın.\nScrolls. Büyü yeteneği olarak Zekâ'yı kullanarak her Spell Scroll'u kullanabilirsin. Büyü bir cantrip ya da 1. seviye büyüyse güvenle yaparsın. Parşömen daha yüksek seviyeli bir büyü içeriyorsa önce bir Zekâ (Arcana) kontrolünü başarman gerekir (DC 10 + büyünün seviyesi). Başarırsan büyüyü parşömenden yaparsın; başaramazsan parşömen ufalanıp yok olur.",
+            "en": "You’ve learned how to maximize use of magic items, granting you the following benefits.\nAttunement. You can attune to up to four magic items at once.\nCharges. Whenever you use a magic item property that expends charges, roll 1d6. On a roll of 6, you use the property without expending the charges.\nScrolls. You can use any Spell Scroll , using Intelligence as your spellcasting ability for the spell. If the spell is a cantrip or a level 1 spell, you can cast it reliably. If the scroll contains a higher-level spell, you must first succeed on an Intelligence (Arcana) check (DC 10 plus the spell’s level). On a successful check, you cast the spell from the scroll. On a failed check, the scroll disintegrates."
+          },
+          "status": "calisir",
+          "effect": {
+            "type": "passive",
+            "status": "ok",
+            "trait": "use-magic-device",
+            "note": "Kuyruk 19 (featuresK19): şarjlı eşya (değnek, asa) özelliği kullanılınca 1d6; 6 gelirse şarj harcanmaz. Ayarlanma sınırı (4) ve büyü parşömeni savaş dışı (eşya ayarlanması ve parşömen okuma kurulumda)."
+          }
+        },
+        {
+          "id": "thiefs-reflexes",
+          "level": 17,
+          "name": {
+            "tr": "Hırsız Refleksleri",
+            "en": "Thief’s Reflexes"
+          },
+          "description": {
+            "tr": "Pusu kurmakta ve tehlikeden hızla sıyrılmakta ustasın. Her savaşın ilk turunda iki tur oynayabilirsin. İlk turunu normal inisiyatifinde, ikincisini inisiyatifin eksi 10'da oynarsın.",
+            "en": "You are adept at laying ambushes and quickly escaping danger. You can take two turns during the first round of any combat. You take your first turn at your normal Initiative and your second turn at your Initiative minus 10."
+          },
+          "status": "calisir",
+          "effect": {
+            "type": "passive",
+            "status": "ok",
+            "trait": "thiefs-reflexes",
+            "note": "Kuyruk 19 (featuresK19): savaşın ilk turunda ikinci tur, inisiyatif − 10'da (Surprised değilken; sıra kaldığı yerden sürer)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "illuzyonist",
+      "class": "rogue",
+      "name": {
+        "tr": "İllüzyonist",
+        "en": "Illusionist"
+      },
+      "role": {
+        "tr": "Büyülü El / Hırsızlık",
+        "en": "Büyülü El / Hırsızlık"
+      },
+      "features": [
+        {
+          "id": "gorunmez-el-illuzyon",
+          "level": 3,
+          "name": {
+            "tr": "Görünmez El ve İllüzyon",
+            "en": "Invisible Hand and Illusion"
+          },
+          "description": {
+            "tr": "Mage Hand görünmez olur; uzaktan kilit açar ve hırsızlık yapar.",
+            "en": "Mage Hand görünmez olur; uzaktan kilit açar ve hırsızlık yapar."
+          },
+          "status": "hikaye"
+        },
+        {
+          "id": "buyulu-pusu",
+          "level": 9,
+          "name": {
+            "tr": "Efsunlu Baskın",
+            "en": "Enchanted Raid"
+          },
+          "description": {
+            "tr": "Turdaki ilk büyünde hedefler kurtarma zarlarını dezavantajlı atar.",
+            "en": "Turdaki ilk büyünde hedefler kurtarma zarlarını dezavantajlı atar."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "zarEtkisi",
+              "tetik": "isabet",
+              "hedef": "vurulan",
+              "dezavantaj": [
+                "kurtulma"
+              ],
+              "sure": 1
+            }
+          ]
+        },
+        {
+          "id": "sasirtmaca",
+          "level": 13,
+          "name": {
+            "tr": "Şaşırtmaca",
+            "en": "Bamboozle"
+          },
+          "description": {
+            "tr": "Mage Hand ile Bonus eylemle dikkat dağıtıp Sinsi Saldırı için Avantaj alırsın.",
+            "en": "Mage Hand ile Bonus eylemle dikkat dağıtıp Sinsi Saldırı için Avantaj alırsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "isaret",
+              "id": "dikkat",
+              "tetik": "bonus",
+              "sure": 1,
+              "avantaj": "isaretleyen",
+              "turdaBir": true
+            }
+          ]
+        },
+        {
+          "id": "buyu-hirsizi",
+          "level": 17,
+          "name": {
+            "tr": "Efsun Çalan",
+            "en": "Arcane Pilferer"
+          },
+          "description": {
+            "tr": "Atılan büyüyü Tepkiyle engeller ve savaş sonuna kadar çalıp kendin atarsın.",
+            "en": "Atılan büyüyü Tepkiyle engeller ve savaş sonuna kadar çalıp kendin atarsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "kaynak",
+              "id": "hirsiz",
+              "sayi": 1,
+              "yenilenme": "uzun"
+            },
+            {
+              "tur": "tepki",
+              "olay": "dusmanBuyuAtiyor",
+              "etki": "buyuIptal",
+              "calar": true,
+              "menzilFt": 60,
+              "kaynak": {
+                "id": "hirsiz",
+                "maliyet": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kamufle",
+      "class": "rogue",
+      "name": {
+        "tr": "Kamufle",
+        "en": "Camouflaged"
+      },
+      "role": {
+        "tr": "Ruh Kristali / Nekrotik",
+        "en": "Ruh Kristali / Nekrotik"
+      },
+      "features": [
+        {
+          "id": "olulerin-fisiltisi",
+          "level": 3,
+          "name": {
+            "tr": "Gölge Islığı",
+            "en": "Shadow Whistle"
+          },
+          "description": {
+            "tr": "Sinsi Saldırı vurunca 30 ft'teki diğer hedefe Sneak zarının yarısı kadar Nekrotik vurursun.",
+            "en": "Sinsi Saldırı vurunca 30 ft'teki diğer hedefe Sneak zarının yarısı kadar Nekrotik vurursun."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "ekHasar",
+              "zar": "2d6",
+              "hasarTuru": "necrotic",
+              "saldiri": "silah"
+            }
+          ]
+        },
+        {
+          "id": "ruh-belirteci",
+          "level": 9,
+          "name": {
+            "tr": "Ruh Belirteci",
+            "en": "Soul Marker"
+          },
+          "description": {
+            "tr": "Ölenin ruhunu kristale hapsedersin; elindeyken Con ve Death save avantajı verir.",
+            "en": "Ölenin ruhunu kristale hapsedersin; elindeyken Con ve Death save avantajı verir."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "zarEtkisi",
+              "tetik": "pasif",
+              "avantaj": [
+                "kurtulma"
+              ],
+              "kurtulmalar": [
+                "con"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hayalet-yuruyusu",
+          "level": 13,
+          "name": {
+            "tr": "Ruh Gezintisi",
+            "en": "Soul Stroll"
+          },
+          "description": {
+            "tr": "Ruh harcayıp uçma hızı alır, duvarların içinden geçersin.",
+            "en": "Ruh harcayıp uçma hızı alır, duvarların içinden geçersin."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "engeldenGec",
+              "tetik": "bonus",
+              "sure": 10
+            },
+            {
+              "tur": "ucus",
+              "tetik": "bonus",
+              "hizFt": "yurume",
+              "sure": 10,
+              "id": "ucus-hayalet",
+              "kullanim": {
+                "sayi": 1,
+                "yenilenme": "uzun"
+              }
+            }
+          ]
+        },
+        {
+          "id": "olumun-dostu",
+          "level": 17,
+          "name": {
+            "tr": "Ecel Kardeşi",
+            "en": "Death’s Twin"
+          },
+          "description": {
+            "tr": "Ruh çığlığında yan hedefe Sneak hasarının TAMAMINI vurursun.",
+            "en": "Ruh çığlığında yan hedefe Sneak hasarının TAMAMINI vurursun."
+          },
+          "status": "hikaye"
+        }
+      ]
+    },
+    {
+      "id": "taktisyen",
+      "class": "rogue",
+      "name": {
+        "tr": "Taktisyen",
+        "en": "Tactician"
+      },
+      "role": {
+        "tr": "Uzak Destek / Analiz",
+        "en": "Uzak Destek / Analiz"
+      },
+      "features": [
+        {
+          "id": "uzaktan-taktik",
+          "level": 3,
+          "name": {
+            "tr": "Uzaktan Taktik",
+            "en": "Remote Tactics"
+          },
+          "description": {
+            "tr": "Bonus eylemle 30 ft uzaktan dosta Yardım (Help) verip vuruşuna Avantaj sağlarsın.",
+            "en": "Bonus eylemle 30 ft uzaktan dosta Yardım (Help) verip vuruşuna Avantaj sağlarsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "zarEtkisi",
+              "tetik": "bonus",
+              "hedef": "dost",
+              "menzilFt": 30,
+              "avantaj": [
+                "saldiri"
+              ],
+              "sure": 1
+            }
+          ]
+        },
+        {
+          "id": "ic-yuz-gozlemi",
+          "level": 9,
+          "name": {
+            "tr": "İç Yüz Gözlemi",
+            "en": "Reading the True Face"
+          },
+          "description": {
+            "tr": "Düşmanı analiz edersin; Int, Wis, Cha skorları ve AC'si GM onayıyla görünür.",
+            "en": "Düşmanı analiz edersin; Int, Wis, Cha skorları ve AC'si GM onayıyla görünür."
+          },
+          "status": "hikaye"
+        },
+        {
+          "id": "golge-kalkani",
+          "level": 13,
+          "name": {
+            "tr": "Gölge Kalkanı",
+            "en": "Shadow Shield"
+          },
+          "description": {
+            "tr": "Vurulurken yanındaki düşmanı Tepkiyle araya sokup hasarı ona aktarırsın.",
+            "en": "Vurulurken yanındaki düşmanı Tepkiyle araya sokup hasarı ona aktarırsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "tepki",
+              "olay": "banaIsabet",
+              "etki": "yonlendir",
+              "menzilFt": 5
+            }
+          ]
+        },
+        {
+          "id": "celik-zihin",
+          "level": 17,
+          "name": {
+            "tr": "Çelik Zihin",
+            "en": "Steel Mind"
+          },
+          "description": {
+            "tr": "Zihnin okunamaz; yalan tespit büyüleri asla gerçeği bulamaz.",
+            "en": "Zihnin okunamaz; yalan tespit büyüleri asla gerçeği bulamaz."
+          },
+          "status": "hikaye"
+        }
+      ]
+    },
+    {
+      "id": "psisik-hancerler-kirpi",
+      "class": "rogue",
+      "name": {
+        "tr": "Psişik Kirpi",
+        "en": "Psychic Hedgehog"
+      },
+      "role": {
+        "tr": "Zihin Bıçakları",
+        "en": "Zihin Bıçakları"
+      },
+      "features": [
+        {
+          "id": "ruh-bicaklari",
+          "level": 3,
+          "name": {
+            "tr": "Zihin Bıçakları",
+            "en": "Mind Knives"
+          },
+          "description": {
+            "tr": "1d6 Zihinsel hasar vuran fırlatılabilir zihin bıçağı çıkarırsın; zarlar başarısız teste eklenir.",
+            "en": "1d6 Zihinsel hasar vuran fırlatılabilir zihin bıçağı çıkarırsın; zarlar başarısız teste eklenir."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "ekHasar",
+              "zar": "1d6",
+              "hasarTuru": "psychic",
+              "saldiri": "silah",
+              "turdaBir": true
+            }
+          ]
+        },
+        {
+          "id": "zihinsel-sicrama",
+          "level": 9,
+          "name": {
+            "tr": "Zihinsel Sıçrama",
+            "en": "Mental Leap"
+          },
+          "description": {
+            "tr": "Bıçağı fırlatıp zar x 10 ft mesafeye ışınlanırsın; dostlarla telepatik bağ.",
+            "en": "Bıçağı fırlatıp zar x 10 ft mesafeye ışınlanırsın; dostlarla telepatik bağ."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "isinlan",
+              "tetik": "bonus",
+              "mesafeFt": 30
+            }
+          ]
+        },
+        {
+          "id": "psiyonik-perde",
+          "level": 13,
+          "name": {
+            "tr": "Düşün Sisi",
+            "en": "Thought Fog"
+          },
+          "description": {
+            "tr": "Eylem harcayarak savaş sonuna kadar tamamen Görünmez (Invisible) olursun.",
+            "en": "Eylem harcayarak savaş sonuna kadar tamamen Görünmez (Invisible) olursun."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "gorunmezlik",
+              "tetik": "eylem",
+              "sure": "kalici",
+              "saldirincaBiter": false
+            }
+          ]
+        },
+        {
+          "id": "zihin-yirtici",
+          "level": 17,
+          "name": {
+            "tr": "Zihin Kesisi",
+            "en": "Mind Cut"
+          },
+          "description": {
+            "tr": "Bıçakla vurduğunda hedef Wis save atamazsa 1 dk Sersemler (Stunned kalır).",
+            "en": "Bıçakla vurduğunda hedef Wis save atamazsa 1 dk Sersemler (Stunned kalır)."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "durumUygula",
+              "tetik": "isabet",
+              "hedef": "vurulan",
+              "durum": "Stunned",
+              "save": {
+                "yetenek": "wis",
+                "dc": [
+                  "dex"
+                ]
+              },
+              "sure": 10,
+              "turdaBir": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dedektif",
+      "class": "rogue",
+      "name": {
+        "tr": "Dedektif",
+        "en": "Detective"
+      },
+      "role": {
+        "tr": "Analitik Teke Tek",
+        "en": "Analitik Teke Tek"
+      },
+      "features": [
+        {
+          "id": "analitik-dovus",
+          "level": 3,
+          "name": {
+            "tr": "Analitik Dövüş",
+            "en": "Analytical Combat"
+          },
+          "description": {
+            "tr": "Bonus eylemle Insight (elle zar) yarıştırıp kazanırsan gizlenmeden savaş sonuna kadar hedefe Sinsi Saldırı vurursun.",
+            "en": "Bonus eylemle Insight (elle zar) yarıştırıp kazanırsan gizlenmeden savaş sonuna kadar hedefe Sinsi Saldırı vurursun."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "zarYarisi",
+              "tetik": "bonus",
+              "hedef": "dusman",
+              "beceri": "Insight",
+              "hedefBeceri": "Deception",
+              "menzilFt": 30
+            }
+          ]
+        },
+        {
+          "id": "keskin-goz",
+          "level": 9,
+          "name": {
+            "tr": "Keskin Göz",
+            "en": "Sharp Eye"
+          },
+          "description": {
+            "tr": "Yarım hızla yürüdüğün tur Algı ve İnceleme zarlarına avantaj alırsın.",
+            "en": "Yarım hızla yürüdüğün tur Algı ve İnceleme zarlarına avantaj alırsın."
+          },
+          "status": "hikaye"
+        },
+        {
+          "id": "illuzyon-avcisi",
+          "level": 13,
+          "name": {
+            "tr": "İllüzyon Avcısı",
+            "en": "Illusion Hunter"
+          },
+          "description": {
+            "tr": "Eylemle 30 ft içindeki tüm illüzyonları ve şekil değiştirenleri tespit edersin.",
+            "en": "Eylemle 30 ft içindeki tüm illüzyonları ve şekil değiştirenleri tespit edersin."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "algi",
+              "gorunmezGor": true,
+              "sure": "kalici"
+            }
+          ]
+        },
+        {
+          "id": "zayiflik-analizi",
+          "level": 17,
+          "name": {
+            "tr": "Açık Arama",
+            "en": "Open Search"
+          },
+          "description": {
+            "tr": "Analiz ettiğin hedefe Sinsi Saldırı vurduğunda ekstra +3d6 eklersin.",
+            "en": "Analiz ettiğin hedefe Sinsi Saldırı vurduğunda ekstra +3d6 eklersin."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "ekHasar",
+              "zar": "3d6",
+              "hasarTuru": "piercing",
+              "saldiri": "silah"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "suikastci",
+      "class": "rogue",
+      "name": {
+        "tr": "Sessiz Ecel",
+        "en": "Silent Death"
+      },
+      "role": {
+        "tr": "Baskın / Tek Darbede İnfaz",
+        "en": "Baskın / Tek Darbede İnfaz"
+      },
+      "features": [
+        {
+          "id": "pusu-vurusu",
+          "level": 3,
+          "name": {
+            "tr": "Pusu Vuruşu",
+            "en": "Ambush Strike"
+          },
+          "description": {
+            "tr": "Turunu oynamamış hedefe Avantajla vurur; Baskın turundaki her vuruş OTOMATİK KRİTİK yapar.",
+            "en": "Turunu oynamamış hedefe Avantajla vurur; Baskın turundaki her vuruş OTOMATİK KRİTİK yapar."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "zarEtkisi",
+              "tetik": "savasBasi",
+              "hedef": "kendi",
+              "avantaj": [
+                "saldiri"
+              ],
+              "sure": 1
+            }
+          ]
+        },
+        {
+          "id": "zehir-ustaligi",
+          "level": 9,
+          "name": {
+            "tr": "Zehir Ustalığı",
+            "en": "Poison Mastery"
+          },
+          "description": {
+            "tr": "Zehir hazırlama süresi kısalır; zehir kurtarma DC'sine DEX mod eklenir.",
+            "en": "Zehir hazırlama süresi kısalır; zehir kurtarma DC'sine DEX mod eklenir."
+          },
+          "status": "hikaye"
+        },
+        {
+          "id": "kusursuz-kimlik",
+          "level": 13,
+          "name": {
+            "tr": "Kusursuz Kimlik",
+            "en": "Flawless Identity"
+          },
+          "description": {
+            "tr": "Sahte kimlik yaratır, ses ve tavrı kusursuz taklit ederek düşman algısını kırar.",
+            "en": "Sahte kimlik yaratır, ses ve tavrı kusursuz taklit ederek düşman algısını kırar."
+          },
+          "status": "hikaye"
+        },
+        {
+          "id": "olum-darbesi",
+          "level": 17,
+          "name": {
+            "tr": "Son Darbe",
+            "en": "Final Blow"
+          },
+          "description": {
+            "tr": "Baskında vurduğunda hedef Con save atamazsa o turdaki TÜM HASAR 2 KATINA ÇIKAR.",
+            "en": "Baskında vurduğunda hedef Con save atamazsa o turdaki TÜM HASAR 2 KATINA ÇIKAR."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "ekHasar",
+              "zar": "4d6",
+              "hasarTuru": "piercing",
+              "saldiri": "silah",
+              "turdaBir": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kasif",
+      "class": "rogue",
+      "name": {
+        "tr": "Öncü",
+        "en": "Vanguard"
+      },
+      "role": {
+        "tr": "Çevik Hareket / Hız",
+        "en": "Çevik Hareket / Hız"
+      },
+      "features": [
+        {
+          "id": "cevik-siyrilma",
+          "level": 3,
+          "name": {
+            "tr": "Çevik Sıyrılma",
+            "en": "Nimble Slip"
+          },
+          "description": {
+            "tr": "Düşman 5 ft'e gelince Tepkiyle fırsat yemeden hızının yarısı kadar kaçarsın.",
+            "en": "Düşman 5 ft'e gelince Tepkiyle fırsat yemeden hızının yarısı kadar kaçarsın."
+          },
+          "status": "hikaye"
+        },
+        {
+          "id": "ustun-intikal",
+          "level": 9,
+          "name": {
+            "tr": "Üstün İntikal",
+            "en": "Superior Mobility"
+          },
+          "description": {
+            "tr": "Yürüme, yüzme ve tırmanma hızın kalıcı olarak +10 ft artar.",
+            "en": "Yürüme, yüzme ve tırmanma hızın kalıcı olarak +10 ft artar."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "hiz",
+              "artiFt": 10
+            }
+          ]
+        },
+        {
+          "id": "pusu-oncusu",
+          "level": 13,
+          "name": {
+            "tr": "Gizli Akıncı",
+            "en": "Hidden Raider"
+          },
+          "description": {
+            "tr": "İnisiyatife avantaj alırsın; ilk tur vurduğun hedefe tüm dostlar Avantajlı vurur.",
+            "en": "İnisiyatife avantaj alırsın; ilk tur vurduğun hedefe tüm dostlar Avantajlı vurur."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "zarEtkisi",
+              "tetik": "pasif",
+              "inisiyatifAvantaji": true
+            }
+          ]
+        },
+        {
+          "id": "cifte-infaz",
+          "level": 17,
+          "name": {
+            "tr": "Çifte İnfaz",
+            "en": "Double Execution"
+          },
+          "description": {
+            "tr": "Turda 2 kez saldırırsın; ikinci hedef farklıysa ona da ekstra Sneak Attack vurursun.",
+            "en": "Turda 2 kez saldırırsın; ikinci hedef farklıysa ona da ekstra Sneak Attack vurursun."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "ekSaldiri",
+              "tetik": "bonus"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "silahsor",
+      "class": "rogue",
+      "name": {
+        "tr": "Silahşör",
+        "en": "Duelist"
+      },
+      "role": {
+        "tr": "Düello / İnisiyatif",
+        "en": "Düello / İnisiyatif"
+      },
+      "features": [
+        {
+          "id": "zarif-dovus",
+          "level": 3,
+          "name": {
+            "tr": "Zarif Dövüş",
+            "en": "Graceful Fighting"
+          },
+          "description": {
+            "tr": "Vurduğun hedeften fırsat yemezsin; İnisiyatife Cha eklersin; teke tekte doğrudan Sneak vurursun.",
+            "en": "Vurduğun hedeften fırsat yemezsin; İnisiyatife Cha eklersin; teke tekte doğrudan Sneak vurursun."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "zarEtkisi",
+              "tetik": "pasif",
+              "hedef": "kendi",
+              "inisiyatifBonusu": "$cha"
+            }
+          ]
+        },
+        {
+          "id": "zarif-tehdit",
+          "level": 9,
+          "name": {
+            "tr": "Zarif Tehdit",
+            "en": "Graceful Threat"
+          },
+          "description": {
+            "tr": "Cha (İkna, elle zar) ile düşmana meydan okur; Wis save atamazsa senden başkasına vuramaz; ya da dostu büyülersin.",
+            "en": "Cha (İkna, elle zar) ile düşmana meydan okur; Wis save atamazsa senden başkasına vuramaz; ya da dostu büyülersin."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "meydanOkuma",
+              "tetik": "bonus",
+              "sure": 1,
+              "menzilFt": 30,
+              "save": {
+                "yetenek": "wis",
+                "dc": [
+                  "cha"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "akrobatik-zarafet",
+          "level": 13,
+          "name": {
+            "tr": "Akrobatik Zarafet",
+            "en": "Acrobatic Grace"
+          },
+          "description": {
+            "tr": "Bonus eylemle o tur atacağın Atletizm veya Akrobasi zarına Avantaj alırsın.",
+            "en": "Bonus eylemle o tur atacağın Atletizm veya Akrobasi zarına Avantaj alırsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "zarEtkisi",
+              "tetik": "bonus",
+              "hedef": "kendi",
+              "avantaj": [
+                "kontrol"
+              ],
+              "kurtulmalar": [
+                "dex",
+                "str"
+              ],
+              "sure": 1
+            }
+          ]
+        },
+        {
+          "id": "usta-duellocu",
+          "level": 17,
+          "name": {
+            "tr": "Kılıç Hocası",
+            "en": "Fencing Master"
+          },
+          "description": {
+            "tr": "Iskaladığın saldırı zarını turlarda Avantajla anında yeniden atarsın.",
+            "en": "Iskaladığın saldırı zarını turlarda Avantajla anında yeniden atarsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "tepki",
+              "olay": "zarTesti",
+              "etki": "zorlaSonuc",
+              "sonuc": "basari",
+              "kim": "kendi",
+              "testler": [
+                "saldiri"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

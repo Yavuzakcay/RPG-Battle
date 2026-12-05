@@ -1,0 +1,1041 @@
+{
+  "format": "rpg-battle-icerik",
+  "version": 1,
+  "id": "ek-sorcerer",
+  "name": {
+    "tr": "Ek alt sınıflar: Sorcerer",
+    "en": "Extra subclasses: Sorcerer"
+  },
+  "author": "Kullanıcı (kendi içeriği)",
+  "subclasses": [
+    {
+      "id": "draconic-sorcery",
+      "class": "sorcerer",
+      "name": {
+        "tr": "Pulkanat",
+        "en": "Scalewing"
+      },
+      "role": {
+        "tr": "Ejderhaların büyüsünü soluğunda taşır",
+        "en": "Breathe the Magic of Dragons"
+      },
+      "features": [
+        {
+          "id": "draconic-resilience",
+          "level": 3,
+          "name": {
+            "tr": "Ejderha Dayanıklılığı",
+            "en": "Draconic Resilience"
+          },
+          "description": {
+            "tr": "Bedenindeki büyü, ejderha armağanının fiziksel izlerini ortaya çıkarır. HP üst sınırın 3 artar ve her yeni Sorcerer seviyesi kazandığında 1 daha artar.\nBedeninin bazı bölgeleri ejderha pullarıyla da kaplıdır. Zırh giymiyorken temel Zırh Sınıfın (AC) 10 + DEX ve CHA değiştiricilerindir.",
+            "en": "The magic in your body manifests physical traits of your draconic gift. Your Hit Point maximum increases by 3, and it increases by 1 whenever you gain another Sorcerer level.\nParts of you are also covered by dragon-like scales. While you aren’t wearing armor, your base Armor Class equals 10 plus your Dexterity and Charisma modifiers."
+          },
+          "status": "calisir",
+          "effect": {
+            "type": "passive",
+            "status": "ok",
+            "stat": "unarmoredDefense",
+            "abilities": [
+              "cha"
+            ],
+            "shield": true,
+            "hpPerLevel": 1,
+            "note": "HP en çoğu Sorcerer seviyesi kadar artar; zırhsızken AC 10 + DEX + CHA"
+          }
+        },
+        {
+          "id": "draconic-spells",
+          "level": 3,
+          "name": {
+            "tr": "Ejderha Büyüleri",
+            "en": "Draconic Spells"
+          },
+          "description": {
+            "tr": "Ejderha Büyüleri tablosundaki bir Sorcerer seviyesine ulaştığında, o satırdaki büyüler bundan sonra hep hazırdır.",
+            "en": "When you reach a Sorcerer level specified in the Draconic Spells table, you thereafter always have the listed spells prepared."
+          },
+          "status": "calisir",
+          "effect": {
+            "type": "passive",
+            "status": "ok",
+            "alwaysPrepared": {
+              "3": [
+                "Alter Self",
+                "Chromatic Orb",
+                "Command",
+                "Dragon's Breath"
+              ],
+              "5": [
+                "Fear",
+                "Fly"
+              ],
+              "7": [
+                "Arcane Eye",
+                "Charm Monster"
+              ],
+              "9": [
+                "Legend Lore",
+                "Summon Dragon"
+              ]
+            },
+            "note": "3., 5. ve 9. seviye (Summon Dragon) büyüleri her zaman hazır; Kuyruk 19: 7. ve 9. seviye satırları da (SRD tablosu; 4.–5. seviye büyüler Kuyruk 40'tan beri oyunda)"
+          }
+        },
+        {
+          "id": "elemental-affinity",
+          "level": 6,
+          "name": {
+            "tr": "Element Yakınlığı",
+            "en": "Elemental Affinity"
+          },
+          "description": {
+            "tr": "Ejderha büyün, ejderhalarla ilişkili bir hasar türüyle yakınlık taşır. Şu türlerden birini seç: asit, soğuk, ateş, yıldırım ya da zehir.\nO hasar türüne dirençlisin ve o türde hasar veren bir büyü yaptığında, büyünün bir hasar zarına CHA değiştiricini ekleyebilirsin.",
+            "en": "Your draconic magic has an affinity with a damage type associated with dragons. Choose one of those types: Acid, Cold, Fire, Lightning, or Poison.\nYou have Resistance to that damage type, and when you cast a spell that deals damage of that type, you can add your Charisma modifier to one damage roll of that spell."
+          },
+          "status": "calisir",
+          "effect": {
+            "type": "passive",
+            "status": "ok",
+            "options": [
+              {
+                "id": "acid",
+                "trait": "affinity-acid",
+                "resist": [
+                  "acid"
+                ]
+              },
+              {
+                "id": "cold",
+                "trait": "affinity-cold",
+                "resist": [
+                  "cold"
+                ]
+              },
+              {
+                "id": "fire",
+                "trait": "affinity-fire",
+                "resist": [
+                  "fire"
+                ]
+              },
+              {
+                "id": "lightning",
+                "trait": "affinity-lightning",
+                "resist": [
+                  "lightning"
+                ]
+              },
+              {
+                "id": "poison",
+                "trait": "affinity-poison",
+                "resist": [
+                  "poison"
+                ]
+              }
+            ],
+            "default": "fire",
+            "note": "Seçilen türe direnç; o türde hasar veren büyünün bir hasar zarına CHA"
+          }
+        },
+        {
+          "id": "dragon-wings",
+          "level": 14,
+          "name": {
+            "tr": "Ejderha Kanatları",
+            "en": "Dragon Wings"
+          },
+          "description": {
+            "tr": "Bonus eylemle sırtında ejderha kanatları belirtebilirsin. Kanatlar 1 saat ya da sen onları kaldırana dek (eylem gerekmez) kalır. Bu süre boyunca 60 ft uçuş hızın olur.\nBu özelliği kullandıktan sonra uzun dinlenmeyi bitirene dek yeniden kullanamazsın; ancak 3 Sorcery Point harcayarak (eylem gerekmez) kullanımını geri kazanabilirsin.",
+            "en": "As a Bonus Action, you can cause draconic wings to appear on your back. The wings last for 1 hour or until you dismiss them (no action required). For the duration, you have a Fly Speed of 60 feet.\nOnce you use this feature, you can’t use it again until you finish a Long Rest unless you spend 3 Sorcery Points (no action required) to restore your use of it."
+          },
+          "status": "calisir",
+          "effect": {
+            "type": "bonus",
+            "status": "ok",
+            "resource": "dragonWings",
+            "effect": {
+              "kind": "wings",
+              "flyFt": 60,
+              "rounds": 600,
+              "altResource": "sorceryPoints",
+              "altCost": 3
+            },
+            "note": "Kuyruk 19 (featuresK19): bonus eylem, 1 saat 60 ft uçuş. Uzun dinlenmede bir; kullanım yoksa 3 Sorcery Point."
+          }
+        },
+        {
+          "id": "dragon-companion",
+          "level": 18,
+          "name": {
+            "tr": "Ejderha Yoldaşı",
+            "en": "Dragon Companion"
+          },
+          "description": {
+            "tr": "Summon Dragon'u malzeme bileşeni olmadan yapabilirsin. Ayrıca onu bir kez büyü slotu olmadan yapabilirsin; bu yolla yapma hakkını uzun dinlenmeyi bitirince geri kazanırsın.\nBüyüyü yapmaya başladığında onu konsantrasyon gerektirmeyecek biçimde değiştirebilirsin. Bunu yaparsan büyünün süresi o yapım için 1 dakika olur.",
+            "en": "You can cast Summon Dragon without a Material component. You can also cast it once without a spell slot, and you regain the ability to cast it in this way when you finish a Long Rest.\nWhenever you start casting the spell, you can modify it so that it doesn’t require Concentration. If you do so, the spell’s duration becomes 1 minute for that casting."
+          },
+          "status": "calisir",
+          "effect": {
+            "type": "passive",
+            "status": "ok",
+            "trait": "dragon-companion",
+            "note": "Kuyruk 19 (featuresK19 dışında, kaynak dragonCompanion): Summon Dragon uzun dinlenmede bir slotsuz ve konsantrasyonsuz (1 dakika); Summon Dragon her zaman hazır.",
+            "resource": "dragonCompanion",
+            "alwaysPrepared": {
+              "18": [
+                "Summon Dragon"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ceren-urperten",
+      "class": "sorcerer",
+      "name": {
+        "tr": "Ceren Ürperten",
+        "en": "Gazelle Shiverer"
+      },
+      "role": {
+        "tr": "Psiyonik / Faz Geçişi",
+        "en": "Psiyonik / Faz Geçişi"
+      },
+      "features": [
+        {
+          "id": "telepatik-sezgi",
+          "level": 1,
+          "name": {
+            "tr": "Telepatik Sezgi",
+            "en": "Telepathic Intuition"
+          },
+          "description": {
+            "tr": "Düşmanın sonraki tur yapacağı eylem türünü arayüzde önceden görürsün (veya Tepkiyle dezavantaj verirsin).",
+            "en": "Düşmanın sonraki tur yapacağı eylem türünü arayüzde önceden görürsün (veya Tepkiyle dezavantaj verirsin)."
+          },
+          "status": "hikaye"
+        },
+        {
+          "id": "psiyonik-buyuculuk",
+          "level": 6,
+          "name": {
+            "tr": "Zihin Büyücülüğü",
+            "en": "Mind Sorcery"
+          },
+          "description": {
+            "tr": "Büyüleri Büyü Puanı ile materyalsiz gizlice atar, Zihinsel (Psychic) direnci alır.",
+            "en": "Büyüleri Büyü Puanı ile materyalsiz gizlice atar, Zihinsel (Psychic) direnci alır."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "direnc",
+              "turler": [
+                "psychic"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "faz-formu",
+          "level": 14,
+          "name": {
+            "tr": "Faz Formu",
+            "en": "Phase Form"
+          },
+          "description": {
+            "tr": "Fırsat yemez, düşman modellerinin ve engellerin içinden cezasız geçersin.",
+            "en": "Fırsat yemez, düşman modellerinin ve engellerin içinden cezasız geçersin."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "engeldenGec",
+              "tetik": "pasif",
+              "sure": "kalici",
+              "zorluArazi": false
+            }
+          ]
+        },
+        {
+          "id": "karadelik-intikali",
+          "level": 18,
+          "name": {
+            "tr": "Karadelik İntikali",
+            "en": "Black Hole Transfer"
+          },
+          "description": {
+            "tr": "5 puanla 120 ft ışınlanır; eski yerinde karadelik açıp düşmanları çeker (3d10 Güç).",
+            "en": "5 puanla 120 ft ışınlanır; eski yerinde karadelik açıp düşmanları çeker (3d10 Güç)."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "isinlan",
+              "tetik": "bonus",
+              "mesafeFt": 120,
+              "kaynak": {
+                "id": "sorceryPoints",
+                "maliyet": 5
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ilahi-kan",
+      "class": "sorcerer",
+      "name": {
+        "tr": "İlahi Kan",
+        "en": "Divine Blood"
+      },
+      "role": {
+        "tr": "Rahip Büyüleri / Şifa",
+        "en": "Rahip Büyüleri / Şifa"
+      },
+      "features": [
+        {
+          "id": "ilahi-koken",
+          "level": 1,
+          "name": {
+            "tr": "İlahi Köken",
+            "en": "Divine Origin"
+          },
+          "description": {
+            "tr": "Rahip büyü listesinden büyü seçer; başarısız kurtarma zarına +2d4 eklersin.",
+            "en": "Rahip büyü listesinden büyü seçer; başarısız kurtarma zarına +2d4 eklersin."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "zarEtkisi",
+              "tetik": "pasif",
+              "zar": "2d4",
+              "zarIcin": [
+                "kurtulma"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kutsanmis-sifa",
+          "level": 6,
+          "name": {
+            "tr": "Kutsanmış Şifa",
+            "en": "Blessed Healing"
+          },
+          "description": {
+            "tr": "Dosta veya kendine atılan kötü şifa zarlarını 1 puan yakarak yeniden attırırsın.",
+            "en": "Dosta veya kendine atılan kötü şifa zarlarını 1 puan yakarak yeniden attırırsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "zarDegistir",
+              "tetik": "pasif",
+              "kapsam": "iyilestirme",
+              "mod": "yenidenAt",
+              "esik": 2,
+              "kaynak": {
+                "id": "sorceryPoints",
+                "maliyet": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "ilahi-kanatlar",
+          "level": 14,
+          "name": {
+            "tr": "Melek Kanadı",
+            "en": "Angel Wing"
+          },
+          "description": {
+            "tr": "Bonus eylemle sırtından kanatlar çıkarıp yürüme hızın kadar uçma hızı kazanırsın.",
+            "en": "Bonus eylemle sırtından kanatlar çıkarıp yürüme hızın kadar uçma hızı kazanırsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "ucus",
+              "tetik": "bonus",
+              "hizFt": "yurume",
+              "sure": 10,
+              "id": "ucus-ilahi-kanat",
+              "kullanim": {
+                "sayi": 1,
+                "yenilenme": "uzun"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mucizevi-yenilenme",
+          "level": 18,
+          "name": {
+            "tr": "Mucizevi Yenilenme",
+            "en": "Miraculous Renewal"
+          },
+          "description": {
+            "tr": "Can yarı altındayken Bonus eylemle MAKSİMUM CANININ YARISINI tek hamlede yenilersin.",
+            "en": "Can yarı altındayken Bonus eylemle MAKSİMUM CANININ YARISINI tek hamlede yenilersin."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "iyilestirme",
+              "tetik": "bonus",
+              "hedef": "kendi",
+              "miktar": "$lvl+$lvl+$lvl+$lvl+$cha",
+              "kosul": [
+                "yarimCanAlti"
+              ],
+              "kaynak": {
+                "id": "sorceryPoints",
+                "maliyet": 5
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lanetli",
+      "class": "sorcerer",
+      "name": {
+        "tr": "Lanetli",
+        "en": "The Cursed"
+      },
+      "role": {
+        "tr": "Gölge Tazısı / Karanlık",
+        "en": "Gölge Tazısı / Karanlık"
+      },
+      "features": [
+        {
+          "id": "gecenin-gozleri",
+          "level": 1,
+          "name": {
+            "tr": "Gecenin Gözleri",
+            "en": "Eyes of Night"
+          },
+          "description": {
+            "tr": "120 ft Darkvision; can 0'a düşecekken Charisma save atarak 1 HP ile ayakta kalır.",
+            "en": "120 ft Darkvision; can 0'a düşecekken Charisma save atarak 1 HP ile ayakta kalır."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "olumdenDon",
+              "hp": "1"
+            }
+          ]
+        },
+        {
+          "id": "ugursuzluk-tazisi",
+          "level": 6,
+          "name": {
+            "tr": "Kara Köpek",
+            "en": "Black Dog"
+          },
+          "description": {
+            "tr": "3 puanla Gölge Tazısı çağırır; tazı hedefin yanındayken save zarları dezavantajlıdır.",
+            "en": "3 puanla Gölge Tazısı çağırır; tazı hedefin yanındayken save zarları dezavantajlıdır."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "cagir",
+              "tetik": "eylem",
+              "yaratik": "golge-tazisi",
+              "sayi": 1,
+              "sure": 10,
+              "inisiyatif": "sahip",
+              "kaynak": {
+                "id": "sorceryPoints",
+                "maliyet": 3
+              }
+            }
+          ]
+        },
+        {
+          "id": "golge-adimi",
+          "level": 14,
+          "name": {
+            "tr": "Gölgeden Gölgeye",
+            "en": "From Shadow to Shadow"
+          },
+          "description": {
+            "tr": "Loş veya karanlık alandayken Bonus eylemle 120 ft ötedeki başka bir karanlığa sınırsız ışınlanır.",
+            "en": "Loş veya karanlık alandayken Bonus eylemle 120 ft ötedeki başka bir karanlığa sınırsız ışınlanır."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "isinlan",
+              "tetik": "bonus",
+              "mesafeFt": 120
+            }
+          ]
+        },
+        {
+          "id": "golge-sureti",
+          "level": 18,
+          "name": {
+            "tr": "Gölge Sureti",
+            "en": "Shadow Likeness"
+          },
+          "description": {
+            "tr": "6 puanla gölge formuna geçer: Güç hariç TÜM HASARLARA direnç alır ve duvardan geçer.",
+            "en": "6 puanla gölge formuna geçer: Güç hariç TÜM HASARLARA direnç alır ve duvardan geçer."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "bicim",
+              "id": "golge",
+              "tetik": "bonus",
+              "sure": 10,
+              "direncler": [
+                "acid",
+                "bludgeoning",
+                "cold",
+                "fire",
+                "lightning",
+                "necrotic",
+                "piercing",
+                "poison",
+                "psychic",
+                "radiant",
+                "slashing",
+                "thunder"
+              ],
+              "kaynak": {
+                "id": "sorceryPoints",
+                "maliyet": 6
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "otonom-evren",
+      "class": "sorcerer",
+      "name": {
+        "tr": "Otonom Evren",
+        "en": "Autonomous Universe"
+      },
+      "role": {
+        "tr": "Nizam / Hasar Kalkanı",
+        "en": "Nizam / Hasar Kalkanı"
+      },
+      "features": [
+        {
+          "id": "dengeyi-geri-yukle",
+          "level": 1,
+          "name": {
+            "tr": "Terazi Ayarı",
+            "en": "Scales Adjustment"
+          },
+          "description": {
+            "tr": "60 ft içindeki hedefin Avantaj veya Dezavantajını Tepkiyle sıfırlar.",
+            "en": "60 ft içindeki hedefin Avantaj veya Dezavantajını Tepkiyle sıfırlar."
+          },
+          "status": "hikaye"
+        },
+        {
+          "id": "koruma-teskilati",
+          "level": 6,
+          "name": {
+            "tr": "Koruma Teşkilatı",
+            "en": "Bureau of Protection"
+          },
+          "description": {
+            "tr": "Büyü Puanı harcayarak d8 zarlarından oluşan hasar emici kalkan yüklersin.",
+            "en": "Büyü Puanı harcayarak d8 zarlarından oluşan hasar emici kalkan yüklersin."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "gecicCan",
+              "tetik": "bonus",
+              "miktar": "2d8",
+              "kaynak": {
+                "id": "sorceryPoints",
+                "maliyet": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "nizam-transi",
+          "level": 14,
+          "name": {
+            "tr": "Kesin Hesap",
+            "en": "Exact Calculation"
+          },
+          "description": {
+            "tr": "1 dk boyunca saldırı, kurtarma ve yetenek zarlarında 9 ve altı gelenleri 10 sayarsın.",
+            "en": "1 dk boyunca saldırı, kurtarma ve yetenek zarlarında 9 ve altı gelenleri 10 sayarsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "zarEtkisi",
+              "tetik": "bonus",
+              "hedef": "kendi",
+              "d20AltSinir": 10,
+              "sure": 10,
+              "kaynak": {
+                "id": "sorceryPoints",
+                "maliyet": 5
+              }
+            }
+          ]
+        },
+        {
+          "id": "duzen-ordusu",
+          "level": 18,
+          "name": {
+            "tr": "Düzen Ordusu",
+            "en": "Army of Order"
+          },
+          "description": {
+            "tr": "30 ft alanda 100 HP şifa dağıtır, 6. seviye altı tüm büyü ve lanetleri silersin.",
+            "en": "30 ft alanda 100 HP şifa dağıtır, 6. seviye altı tüm büyü ve lanetleri silersin."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "iyilestirme",
+              "tetik": "eylem",
+              "hedef": "dostlar",
+              "yaricapFt": 30,
+              "miktar": "100",
+              "kaynak": {
+                "id": "sorceryPoints",
+                "maliyet": 7
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paratoner",
+      "class": "sorcerer",
+      "name": {
+        "tr": "Paratoner",
+        "en": "Lightning Rod"
+      },
+      "role": {
+        "tr": "Fırtına / Yıldırım Rüzgarı",
+        "en": "Fırtına / Yıldırım Rüzgarı"
+      },
+      "features": [
+        {
+          "id": "ruzgar-fisiltisi",
+          "level": 1,
+          "name": {
+            "tr": "Rüzgar Fısıltısı",
+            "en": "Wind Whisper"
+          },
+          "description": {
+            "tr": "1. seviye üstü büyü atınca Bonus eylemle fırsat yemeden 10 ft rüzgarla uçar.",
+            "en": "1. seviye üstü büyü atınca Bonus eylemle fırsat yemeden 10 ft rüzgarla uçar."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "ucus",
+              "tetik": "bonus",
+              "hizFt": 10,
+              "sure": 1
+            }
+          ]
+        },
+        {
+          "id": "firtinanin-gazabi",
+          "level": 6,
+          "name": {
+            "tr": "Yıldırım Gazabı",
+            "en": "Lightning Wrath"
+          },
+          "description": {
+            "tr": "Şimşek/Ses direnci; Yıldırım büyüsü atınca 10 ft etrafa Seviye/2 hasar vurur.",
+            "en": "Şimşek/Ses direnci; Yıldırım büyüsü atınca 10 ft etrafa Seviye/2 hasar vurur."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "direnc",
+              "turler": [
+                "lightning",
+                "thunder"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "firtina-misillemesi",
+          "level": 14,
+          "name": {
+            "tr": "Kasırga Öfkesi",
+            "en": "Hurricane Fury"
+          },
+          "description": {
+            "tr": "Darbe yiyince Tepkiyle saldırgana Seviye kadar Şimşek vurup 20 ft fırlatır.",
+            "en": "Darbe yiyince Tepkiyle saldırgana Seviye kadar Şimşek vurup 20 ft fırlatır."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "tepki",
+              "olay": "hasarAldim",
+              "etki": "karsiVurus",
+              "miktar": "$lvl"
+            }
+          ]
+        },
+        {
+          "id": "firtina-hukumdari",
+          "level": 18,
+          "name": {
+            "tr": "Fırtına Hükümdarı",
+            "en": "Storm Sovereign"
+          },
+          "description": {
+            "tr": "Şimşek ve Ses hasarına TAM BAĞIŞIKLIK; 60 ft uçma hızı ve takıma uçuş verir.",
+            "en": "Şimşek ve Ses hasarına TAM BAĞIŞIKLIK; 60 ft uçma hızı ve takıma uçuş verir."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "direnc",
+              "tip": "bagisiklik",
+              "turler": [
+                "lightning",
+                "thunder"
+              ]
+            },
+            {
+              "tur": "ucus",
+              "tetik": "pasif",
+              "hizFt": 60,
+              "sure": "kalici"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alevbaz",
+      "class": "sorcerer",
+      "name": {
+        "tr": "Alevbaz",
+        "en": "Pyromancer"
+      },
+      "role": {
+        "tr": "Termal Basınç / Aşırı Isınma",
+        "en": "Termal Basınç / Aşırı Isınma"
+      },
+      "features": [
+        {
+          "id": "termal-intikal",
+          "level": 1,
+          "name": {
+            "tr": "Termal İntikal",
+            "en": "Thermal Transfer"
+          },
+          "description": {
+            "tr": "Ateş vurduğunda hedef karede 1 tur Kızgın Kor Alanı kalır; basan Seviye kadar hasar yer, hızı 10 ft düşer.",
+            "en": "Ateş vurduğunda hedef karede 1 tur Kızgın Kor Alanı kalır; basan Seviye kadar hasar yer, hızı 10 ft düşer."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "yuzeyOlustur",
+              "tetik": "buyuYuvasi",
+              "yuzey": "alan",
+              "yaricapFt": 0,
+              "sure": 1,
+              "zaman": [
+                "girince"
+              ],
+              "hasar": "$lvl",
+              "hasarTuru": "fire",
+              "zorluArazi": true
+            }
+          ]
+        },
+        {
+          "id": "kul-zirhi-ates-bukucu",
+          "level": 6,
+          "name": {
+            "tr": "Kül Zırhı ve Ateş Bükücü",
+            "en": "Ash Armor and Fire Bender"
+          },
+          "description": {
+            "tr": "Büyü Puanıyla büyü yapınca Seviye x 3 Temp HP duman kalkanı örer; hedefin Ateş Direncini yok sayarsın.",
+            "en": "Büyü Puanıyla büyü yapınca Seviye x 3 Temp HP duman kalkanı örer; hedefin Ateş Direncini yok sayarsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "gecicCan",
+              "tetik": "bonus",
+              "miktar": "$lvl+$lvl+$lvl",
+              "kaynak": {
+                "id": "sorceryPoints",
+                "maliyet": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "basinc-bosalimi-havale",
+          "level": 14,
+          "name": {
+            "tr": "Basınç Boşalımı ve Havale",
+            "en": "Pressure Release and Delivery"
+          },
+          "description": {
+            "tr": "Yakın temas darbede Tepkiyle Seviye kadar Ateş hasarı vurur; kor alanını patlatırsın.",
+            "en": "Yakın temas darbede Tepkiyle Seviye kadar Ateş hasarı vurur; kor alanını patlatırsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "tepki",
+              "olay": "hasarAldim",
+              "etki": "karsiVurus",
+              "miktar": "$lvl"
+            },
+            {
+              "tur": "ucus",
+              "id": "ucus-alevbaz-suzulme",
+              "tetik": "bonus",
+              "hizCarpani": 1,
+              "sureDakika": 1,
+              "kullanim": {
+                "sayi": 1,
+                "yenilenme": "uzun"
+              },
+              "azamiIrtifaFt": 5,
+              "yeredegmez": true
+            }
+          ]
+        },
+        {
+          "id": "supernova-zirh-eriten",
+          "level": 18,
+          "name": {
+            "tr": "Zırh Eriten Süpernova",
+            "en": "Armor-Melting Supernova"
+          },
+          "description": {
+            "tr": "Ateş bağışıklığı kazanırsın; hedefin bağışıklığı olsa dahi tam/yarı vurur, 20 ft etrafa tur başı Cha hasarı saçar.",
+            "en": "Ateş bağışıklığı kazanırsın; hedefin bağışıklığı olsa dahi tam/yarı vurur, 20 ft etrafa tur başı Cha hasarı saçar."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "direnc",
+              "tip": "bagisiklik",
+              "turler": [
+                "fire"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "titan-kani",
+      "class": "sorcerer",
+      "name": {
+        "tr": "Titan Kanı",
+        "en": "Titan Blood"
+      },
+      "role": {
+        "tr": "Tektonik Yoğunluk / Sismik Şok",
+        "en": "Tektonik Yoğunluk / Sismik Şok"
+      },
+      "features": [
+        {
+          "id": "tektonik-yogunluk",
+          "level": 1,
+          "name": {
+            "tr": "Tektonik Yoğunluk",
+            "en": "Tectonic Density"
+          },
+          "description": {
+            "tr": "Her seviye +1 Max HP; yere devrilme/itilmeye karşı Avantaj; yakın büyü vuruşlarına Con mod ekler.",
+            "en": "Her seviye +1 Max HP; yere devrilme/itilmeye karşı Avantaj; yakın büyü vuruşlarına Con mod ekler."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "canArtisi",
+              "miktar": "$lvl"
+            },
+            {
+              "tur": "koruma",
+              "durumAvantaji": [
+                "Prone"
+              ],
+              "itmeDirenci": true,
+              "sure": "kalici"
+            },
+            {
+              "tur": "buyuDegisimi",
+              "yetenekEki": "con",
+              "menzilEnCokFt": 5
+            }
+          ]
+        },
+        {
+          "id": "sismik-adim",
+          "level": 6,
+          "name": {
+            "tr": "Sismik Adım",
+            "en": "Seismic Step"
+          },
+          "description": {
+            "tr": "Büyü yuvası harcayınca 15 ft zemin 1 tur Zorlu Arazi olur; Str save atamayan yere yıkılır.",
+            "en": "Büyü yuvası harcayınca 15 ft zemin 1 tur Zorlu Arazi olur; Str save atamayan yere yıkılır."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "yuzeyOlustur",
+              "tetik": "buyuYuvasi",
+              "yuzey": "alan",
+              "yaricapFt": 15,
+              "sure": 1,
+              "zaman": [
+                "girince"
+              ],
+              "zorluArazi": true,
+              "durum": "Prone",
+              "save": {
+                "yetenek": "str",
+                "dc": "buyu"
+              }
+            }
+          ]
+        },
+        {
+          "id": "monolit-sureti",
+          "level": 14,
+          "name": {
+            "tr": "Monolit Sureti",
+            "en": "Monolith Likeness"
+          },
+          "description": {
+            "tr": "Bonus eylemle 1 dk Large boyuta geçer; fiziksel hasarlara Direnç alır; büyü menzili 2 katına çıkar.",
+            "en": "Bonus eylemle 1 dk Large boyuta geçer; fiziksel hasarlara Direnç alır; büyü menzili 2 katına çıkar."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "bicim",
+              "id": "monolit",
+              "tetik": "bonus",
+              "sure": 10,
+              "direncler": [
+                "bludgeoning",
+                "piercing",
+                "slashing"
+              ],
+              "kaynak": {
+                "id": "sorceryPoints",
+                "maliyet": 5
+              }
+            },
+            {
+              "tur": "boyut",
+              "tetik": "bonus",
+              "boyut": "L",
+              "sure": 10
+            }
+          ]
+        },
+        {
+          "id": "titanin-cokusu",
+          "level": 18,
+          "name": {
+            "tr": "Titanın Çöküşü",
+            "en": "Fall of the Titan"
+          },
+          "description": {
+            "tr": "60 ft mesafeye meteor gibi iner; 20 ft alandakiler 6d10 Ezilme hasarı yer, 20 ft savrulur ve Sersemler.",
+            "en": "60 ft mesafeye meteor gibi iner; 20 ft alandakiler 6d10 Ezilme hasarı yer, 20 ft savrulur ve Sersemler."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "hasar",
+              "tetik": "eylem",
+              "hedef": "alan",
+              "menzilFt": 60,
+              "yaricapFt": 20,
+              "zar": "6d10",
+              "hasarTuru": "bludgeoning",
+              "save": {
+                "yetenek": "str",
+                "dc": "buyu",
+                "yari": true
+              },
+              "kaynak": {
+                "id": "sorceryPoints",
+                "maliyet": 7
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "yaratiklar": [
+    {
+      "id": "golge-tazisi",
+      "ad": {
+        "tr": "Gölge Tazısı",
+        "en": "Shadow Hound"
+      },
+      "boyut": "M",
+      "tur": "fey",
+      "ac": "13",
+      "hp": "10+$lvl+$lvl",
+      "hiz": {
+        "yurume": 40
+      },
+      "yetenekler": {
+        "str": 12,
+        "dex": 16,
+        "con": 12,
+        "int": 4,
+        "wis": 12,
+        "cha": 6
+      },
+      "saldirilar": [
+        {
+          "ad": "Gölge Isırığı",
+          "tur": "yakin",
+          "bonus": "sahip",
+          "hasar": "1d6+$pb",
+          "hasarTuru": "necrotic"
+        }
+      ],
+      "karanlikGorus": 60,
+      "jeton": {
+        "gorsel": "kopek",
+        "ton": 270,
+        "halka": "#6b3fa0"
+      }
+    }
+  ]
+}

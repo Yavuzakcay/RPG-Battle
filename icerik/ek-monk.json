@@ -1,0 +1,1184 @@
+{
+  "format": "rpg-battle-icerik",
+  "version": 1,
+  "id": "ek-monk",
+  "name": {
+    "tr": "Ek alt sınıflar: Monk",
+    "en": "Extra subclasses: Monk"
+  },
+  "author": "Kullanıcı (kendi içeriği)",
+  "subclasses": [
+    {
+      "id": "warrior-of-the-open-hand",
+      "class": "monk",
+      "name": {
+        "tr": "Sadelik Disiplini",
+        "en": "Discipline of Simplicity"
+      },
+      "role": {
+        "tr": "Silahsız dövüş tekniklerinde ustalaşır",
+        "en": "Master Unarmed Combat Techniques"
+      },
+      "features": [
+        {
+          "id": "open-hand-technique",
+          "level": 3,
+          "name": {
+            "tr": "Açık El Tekniği",
+            "en": "Open Hand Technique"
+          },
+          "description": {
+            "tr": "Flurry of Blows'un verdiği bir saldırıyla bir yaratığı her vurduğunda, o hedefe aşağıdaki etkilerden birini uygulayabilirsin.\nAddle. Hedef bir sonraki turunun başına dek fırsat saldırısı yapamaz.\nPush. Hedef STR kurtarma zarını başarmazsa senden en çok 15 ft uzağa itilir.\nTopple. Hedef DEX kurtarma zarını başarmazsa Prone olur.",
+            "en": "Whenever you hit a creature with an attack granted by your Flurry of Blows, you can impose one of the following effects on that target.\nAddle. The target can’t make Opportunity Attacks until the start of its next turn.\nPush. The target must succeed on a Strength saving throw or be pushed up to 15 feet away from you.\nTopple. The target must succeed on a Dexterity saving throw or have the Prone condition."
+          },
+          "status": "calisir",
+          "effect": {
+            "type": "free",
+            "status": "ok",
+            "openHand": [
+              "addle",
+              "push",
+              "topple"
+            ],
+            "note": "Flurry of Blows isabetinde: Addle (sonraki turunun başına dek fırsat saldırısı yok), Push (STR save, 15 ft), Topple (DEX save, Prone); DC 8 + WIS + yetkinlik"
+          }
+        },
+        {
+          "id": "wholeness-of-body",
+          "level": 6,
+          "name": {
+            "tr": "Bedenin Bütünlüğü",
+            "en": "Wholeness of Body"
+          },
+          "description": {
+            "tr": "Kendini iyileştirme yetisi kazanırsın. Bonus eylemle Martial Arts zarını atarsın; gelen sayı + WIS değiştiricin kadar HP kazanırsın (en az 1 HP).\nBu özelliği WIS değiştiricin kadar kullanabilirsin (en az bir kez); harcanan bütün kullanımları uzun dinlenmeyi bitirince geri kazanırsın.",
+            "en": "You gain the ability to heal yourself. As a Bonus Action, you can roll your Martial Arts die. You regain a number of Hit Points equal to the number rolled plus your Wisdom modifier (minimum of 1 Hit Point regained).\nYou can use this feature a number of times equal to your Wisdom modifier (minimum of once), and you regain all expended uses when you finish a Long Rest."
+          },
+          "status": "calisir",
+          "effect": {
+            "type": "bonus",
+            "status": "ok",
+            "resource": "wholenessOfBody",
+            "effect": {
+              "kind": "selfHeal",
+              "dice": "martial",
+              "ability": "wis",
+              "min": 0
+            },
+            "note": "Kuyruk 18 H3 (kural sürümü 14, anahtar wholenessOfBody): bonus eylem, Martial Arts zarı + WIS (en az 1) kendini iyileştirme; WIS kadar (en az 1) kullanım, uzun dinlenmede dolar."
+          }
+        },
+        {
+          "id": "fleet-step",
+          "level": 11,
+          "name": {
+            "tr": "Çevik Adım",
+            "en": "Fleet Step"
+          },
+          "description": {
+            "tr": "Step of the Wind dışında bir bonus eylem yapınca hemen Step of the Wind da yapabilirsin.",
+            "en": "When you take a Bonus Action other than Step of the Wind, you can also use Step of the Wind immediately after that Bonus Action."
+          },
+          "status": "calisir",
+          "effect": {
+            "type": "passive",
+            "status": "ok",
+            "trait": "fleet-step",
+            "note": "Kuyruk 19 (featuresK19): Step of the Wind dışında bir bonus eylemden sonra Step of the Wind bonus eylemsiz (turda bir; Focus yine harcanır)."
+          }
+        },
+        {
+          "id": "quivering-palm",
+          "level": 17,
+          "name": {
+            "tr": "Titreyen Avuç",
+            "en": "Quivering Palm"
+          },
+          "description": {
+            "tr": "Birinin bedeninde öldürücü titreşimler başlatma yetisi kazanırsın. Bir yaratığı Unarmed Strike ile vurduğunda 4 Focus Point harcayarak fark edilmeyen bu titreşimleri başlatabilirsin; titreşimler Monk seviyen kadar gün sürer. Sen onları bitirmek için bir eylem kullanmadıkça zararsızdır. Ya da kendi turunda Attack eylemini yaptığında saldırılardan birinden vazgeçerek titreşimleri bitirebilirsin. Bitirmek için sen ve hedef aynı varoluş düzleminde olmalısınız. Bitirdiğinde hedef CON kurtarma zarı atar; başaramazsa 10d12 kuvvet hasarı alır, başarırsa yarısını.\nAynı anda bu özelliğin etkisinde yalnız bir yaratık olabilir. Titreşimleri zararsız biçimde bitirebilirsin (eylem gerekmez).",
+            "en": "You gain the ability to set up lethal vibrations in someone’s body. When you hit a creature with an Unarmed Strike, you can expend 4 Focus Points to start these imperceptible vibrations, which last for a number of days equal to your Monk level. The vibrations are harmless unless you take an action to end them. Alternatively, when you take the Attack action on your turn, you can forgo one of the attacks to end the vibrations. To end them, you and the target must be on the same plane of existence. When you end them, the target must make a Constitution saving throw, taking 10d12 Force damage on a failed save or half as much damage on a successful one.\nYou can have only one creature under the effect of this feature at a time. You can end the vibrations harmlessly (no action required)."
+          },
+          "status": "calisir",
+          "effect": {
+            "type": "free",
+            "status": "ok",
+            "resource": "focus",
+            "effect": {
+              "kind": "quiveringPalm",
+              "cost": 4,
+              "dice": "10d12",
+              "save": "con",
+              "damageType": "force"
+            },
+            "note": "Kuyruk 19 (featuresK19): bu tur Unarmed Strike ile vurulan hedefe 4 Focus ile titreşim (eylemsiz); sonra eylemle bitir: CON save, başarısızsa 10d12 Force, başarıda yarısı. SRD'deki 'Attack eyleminde bir saldırının yerine' eylem olarak."
+          }
+        }
+      ]
+    },
+    {
+      "id": "astral-disiplini",
+      "class": "monk",
+      "name": {
+        "tr": "Yıldız Ruhu Disiplini",
+        "en": "Discipline of the Star Soul"
+      },
+      "role": {
+        "tr": "Ruhani Kollar / Uzaklık",
+        "en": "Ruhani Kollar / Uzaklık"
+      },
+      "features": [
+        {
+          "id": "astral-kollar",
+          "level": 3,
+          "name": {
+            "tr": "Hayalet Kollar",
+            "en": "Ghost Arms"
+          },
+          "description": {
+            "tr": "1 Ki ile dev kollar çıkarır, saldırıda Wisdom kullanır, erişim +5 ft artar ve Force vurur.",
+            "en": "1 Ki ile dev kollar çıkarır, saldırıda Wisdom kullanır, erişim +5 ft artar ve Force vurur."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "bicim",
+              "id": "astral",
+              "tetik": "bonus",
+              "sure": 10,
+              "ekHasar": "1d8",
+              "hasarTuru": "force",
+              "kaynak": {
+                "id": "focus",
+                "maliyet": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "astral-maske",
+          "level": 6,
+          "name": {
+            "tr": "Ruh Maskesi",
+            "en": "Spirit Mask"
+          },
+          "description": {
+            "tr": "1 Ki ile 120 ft Darkvision kazanır, Sezgi (Insight) zarlarında avantaj elde eder.",
+            "en": "1 Ki ile 120 ft Darkvision kazanır, Sezgi (Insight) zarlarında avantaj elde eder."
+          },
+          "status": "hikaye"
+        },
+        {
+          "id": "bedenin-uyanisi",
+          "level": 11,
+          "name": {
+            "tr": "Kalkan Beden",
+            "en": "Shield Body"
+          },
+          "description": {
+            "tr": "Gelen element hasarını Tepkiyle azaltır, turda 1 vuruşa ekstra zar ekler.",
+            "en": "Gelen element hasarını Tepkiyle azaltır, turda 1 vuruşa ekstra zar ekler."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "tepki",
+              "olay": "banaIsabet",
+              "etki": "direnc",
+              "turler": [
+                "fire",
+                "cold",
+                "lightning",
+                "acid",
+                "thunder"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tam-astral-suret",
+          "level": 17,
+          "name": {
+            "tr": "Ruhun Tam Hâli",
+            "en": "The Soul Made Whole"
+          },
+          "description": {
+            "tr": "5 Ki ile tam set kuşanıp +2 AC alır ve her tur 3 yerine 4 kez saldırır.",
+            "en": "5 Ki ile tam set kuşanıp +2 AC alır ve her tur 3 yerine 4 kez saldırır."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "bicim",
+              "id": "astral",
+              "tetik": "bonus",
+              "sure": 10,
+              "acBonusu": "2",
+              "kaynak": {
+                "id": "focus",
+                "maliyet": 5
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ayyaslik-disiplini",
+      "class": "monk",
+      "name": {
+        "tr": "Diyojen Disiplini",
+        "en": "Discipline of Diogenes"
+      },
+      "role": {
+        "tr": "Kaçış & Yön Değiştirme",
+        "en": "Kaçış & Yön Değiştirme"
+      },
+      "features": [
+        {
+          "id": "sarhosun-dansi",
+          "level": 3,
+          "name": {
+            "tr": "Fıçı Dansı",
+            "en": "Barrel Dance"
+          },
+          "description": {
+            "tr": "Flurry of Blows yapınca bedava Disengage kazanır ve yürüme hızı +10 ft artar.",
+            "en": "Flurry of Blows yapınca bedava Disengage kazanır ve yürüme hızı +10 ft artar."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "hiz",
+              "artiFt": 10
+            }
+          ]
+        },
+        {
+          "id": "yon-saptirma",
+          "level": 6,
+          "name": {
+            "tr": "Eğilip Bükülme",
+            "en": "Bending and Twisting"
+          },
+          "description": {
+            "tr": "Yere düşünce kalkmak 5 ft harcar; ıskalayan saldırıyı Tepkiyle yanındaki düşmana saptırır.",
+            "en": "Yere düşünce kalkmak 5 ft harcar; ıskalayan saldırıyı Tepkiyle yanındaki düşmana saptırır."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "tepki",
+              "olay": "banaIsabet",
+              "etki": "yonlendir",
+              "menzilFt": 5
+            }
+          ]
+        },
+        {
+          "id": "sansli-sarhos",
+          "level": 11,
+          "name": {
+            "tr": "Talihli Dilenci",
+            "en": "Lucky Beggar"
+          },
+          "description": {
+            "tr": "2 Ki harcayarak kendi zarındaki Dezavantajı silip normale çevirir.",
+            "en": "2 Ki harcayarak kendi zarındaki Dezavantajı silip normale çevirir."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "tepki",
+              "olay": "zarTesti",
+              "etki": "zorlaSonuc",
+              "sonuc": "basari",
+              "kim": "kendi",
+              "testler": [
+                "saldiri",
+                "kurtulma"
+              ],
+              "kaynak": {
+                "id": "focus",
+                "maliyet": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "cilgin-kasirga",
+          "level": 17,
+          "name": {
+            "tr": "Çılgın Kasırga",
+            "en": "Mad Whirlwind"
+          },
+          "description": {
+            "tr": "Farklı hedeflere olmak şartıyla Flurry of Blows ile 2 yerine 5 silahsız vuruş yapar.",
+            "en": "Farklı hedeflere olmak şartıyla Flurry of Blows ile 2 yerine 5 silahsız vuruş yapar."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "flurryEk",
+              "ekVurus": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "olumsuzluk-disiplini",
+      "class": "monk",
+      "name": {
+        "tr": "Ölümsüzlük Disiplini",
+        "en": "Discipline of Immortality"
+      },
+      "role": {
+        "tr": "Korku / Can Emme",
+        "en": "Korku / Can Emme"
+      },
+      "features": [
+        {
+          "id": "olum-dokunusu",
+          "level": 3,
+          "name": {
+            "tr": "Soğuk Dokunuş",
+            "en": "Cold Touch"
+          },
+          "description": {
+            "tr": "5 ft mesafesinde düşman öldürünce (Wisdom + Monk Seviyesi) Geçici Can emer.",
+            "en": "5 ft mesafesinde düşman öldürünce (Wisdom + Monk Seviyesi) Geçici Can emer."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "gecicCan",
+              "tetik": "oldurunce",
+              "miktar": "$wis+$lvl"
+            }
+          ]
+        },
+        {
+          "id": "korku-aurasi",
+          "level": 6,
+          "name": {
+            "tr": "Dehşet Havası",
+            "en": "Air of Dread"
+          },
+          "description": {
+            "tr": "Eylemle 30 ft alandaki tüm yaratıkları korkutur (Frightened).",
+            "en": "Eylemle 30 ft alandaki tüm yaratıkları korkutur (Frightened)."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "durumUygula",
+              "tetik": "eylem",
+              "hedef": "dusmanlar",
+              "yaricapFt": 30,
+              "durum": "Frightened",
+              "save": {
+                "yetenek": "wis",
+                "dc": [
+                  "wis"
+                ]
+              },
+              "sure": 3
+            }
+          ]
+        },
+        {
+          "id": "olume-direnis",
+          "level": 11,
+          "name": {
+            "tr": "Ölüme Direniş",
+            "en": "Resisting Death"
+          },
+          "description": {
+            "tr": "Canı 0'a düşüp bayılacakken 1 Ki harcayarak 1 HP ile ayakta kalır.",
+            "en": "Canı 0'a düşüp bayılacakken 1 Ki harcayarak 1 HP ile ayakta kalır."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "olumdenDon",
+              "hp": "1",
+              "kaynak": {
+                "id": "focus",
+                "maliyet": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "olum-patlamasi",
+          "level": 17,
+          "name": {
+            "tr": "Ölüm Patlaması",
+            "en": "Death Burst"
+          },
+          "description": {
+            "tr": "Dokunup 1-10 Ki harcar; hedef save atamazsa Ki başına 2d10 Nekrotik yer.",
+            "en": "Dokunup 1-10 Ki harcar; hedef save atamazsa Ki başına 2d10 Nekrotik yer."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "hasar",
+              "tetik": "eylem",
+              "hedef": "dusman",
+              "menzilFt": 5,
+              "zar": "10d10",
+              "hasarTuru": "necrotic",
+              "save": {
+                "yetenek": "con",
+                "dc": [
+                  "wis"
+                ]
+              },
+              "kaynak": {
+                "id": "focus",
+                "maliyet": 5
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "element-disiplini",
+      "class": "monk",
+      "name": {
+        "tr": "Element Disiplini",
+        "en": "Discipline of the Elements"
+      },
+      "role": {
+        "tr": "Element Büyüleri",
+        "en": "Element Büyüleri"
+      },
+      "features": [
+        {
+          "id": "element-disiplinleri",
+          "level": 3,
+          "name": {
+            "tr": "Doğa Gücü Hamleleri",
+            "en": "Force of Nature Moves"
+          },
+          "description": {
+            "tr": "Ki harcayarak Ateş Kırbacı (uzaktan ateş), Su Kamçısı (çekme/3d10) veya Hava İtişi kullanır.",
+            "en": "Ki harcayarak Ateş Kırbacı (uzaktan ateş), Su Kamçısı (çekme/3d10) veya Hava İtişi kullanır."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "hasar",
+              "tetik": "eylem",
+              "hedef": "dusman",
+              "menzilFt": 30,
+              "zar": "2d6",
+              "hasarTuru": "fire",
+              "save": {
+                "yetenek": "dex",
+                "dc": [
+                  "wis"
+                ],
+                "yari": true
+              },
+              "kaynak": {
+                "id": "focus",
+                "maliyet": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "ucus-yildirim",
+          "level": 6,
+          "name": {
+            "tr": "Uçuş ve Yıldırım",
+            "en": "Flight and Lightning"
+          },
+          "description": {
+            "tr": "Ki ile Uçuş (Fly) ve Şimşek Adımı büyü disiplinlerini savaşta aktif eder.",
+            "en": "Ki ile Uçuş (Fly) ve Şimşek Adımı büyü disiplinlerini savaşta aktif eder."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "ucus",
+              "tetik": "bonus",
+              "hizFt": "yurume",
+              "sure": 10,
+              "kaynak": {
+                "id": "focus",
+                "maliyet": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "alev-topu",
+          "level": 11,
+          "name": {
+            "tr": "Alev Topu",
+            "en": "Orb of Flame"
+          },
+          "description": {
+            "tr": "Ki harcayarak 3. seviye Ateş Topu (Fireball) alan patlaması fırlatır.",
+            "en": "Ki harcayarak 3. seviye Ateş Topu (Fireball) alan patlaması fırlatır."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "hasar",
+              "tetik": "eylem",
+              "hedef": "alan",
+              "menzilFt": 120,
+              "yaricapFt": 20,
+              "zar": "8d6",
+              "hasarTuru": "fire",
+              "save": {
+                "yetenek": "dex",
+                "dc": [
+                  "wis"
+                ],
+                "yari": true
+              },
+              "kaynak": {
+                "id": "focus",
+                "maliyet": 3
+              }
+            }
+          ]
+        },
+        {
+          "id": "buz-konisi",
+          "level": 17,
+          "name": {
+            "tr": "Buz Konisi",
+            "en": "Ice Cone"
+          },
+          "description": {
+            "tr": "Ki ile devasa alana 8d8 Soğuk hasarı vuran Buz Konisi patlatır.",
+            "en": "Ki ile devasa alana 8d8 Soğuk hasarı vuran Buz Konisi patlatır."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "hasar",
+              "tetik": "eylem",
+              "hedef": "alan",
+              "menzilFt": 0,
+              "yaricapFt": 30,
+              "zar": "8d8",
+              "hasarTuru": "cold",
+              "save": {
+                "yetenek": "con",
+                "dc": [
+                  "wis"
+                ],
+                "yari": true
+              },
+              "kaynak": {
+                "id": "focus",
+                "maliyet": 4
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "keskinlik-disiplini",
+      "class": "monk",
+      "name": {
+        "tr": "Keskinlik Disiplini",
+        "en": "Discipline of Sharpness"
+      },
+      "role": {
+        "tr": "Kensei Silahları / Çelik",
+        "en": "Kensei Silahları / Çelik"
+      },
+      "features": [
+        {
+          "id": "kensei-silahlari",
+          "level": 3,
+          "name": {
+            "tr": "Usta Silahlar",
+            "en": "Master Weapons"
+          },
+          "description": {
+            "tr": "Özel silah seçer; kılıç vurup tekme atarsa +2 AC alır, oka Bonus eylemle +1d4 ekler.",
+            "en": "Özel silah seçer; kılıç vurup tekme atarsa +2 AC alır, oka Bonus eylemle +1d4 ekler."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "zarEtkisi",
+              "tetik": "pasif",
+              "acBonusu": "2"
+            }
+          ]
+        },
+        {
+          "id": "buyulu-celik",
+          "level": 6,
+          "name": {
+            "tr": "Büyülü Çelik",
+            "en": "Magic Steel"
+          },
+          "description": {
+            "tr": "Silahları büyülü sayılır; 1 Ki harcayarak vuruşa Keşiş Zarı kadar hasar ekler.",
+            "en": "Silahları büyülü sayılır; 1 Ki harcayarak vuruşa Keşiş Zarı kadar hasar ekler."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "ekHasar",
+              "zar": "1d6",
+              "hasarTuru": "slashing",
+              "saldiri": "silah",
+              "kaynak": {
+                "id": "focus",
+                "maliyet": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "keskin-bicak",
+          "level": 11,
+          "name": {
+            "tr": "Bilenmiş Ağız",
+            "en": "Honed Edge"
+          },
+          "description": {
+            "tr": "1-3 Ki harcayıp silahına 1 dk boyunca +1, +2 veya +3 isabet/hasar yükler.",
+            "en": "1-3 Ki harcayıp silahına 1 dk boyunca +1, +2 veya +3 isabet/hasar yükler."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "bicim",
+              "id": "keskin",
+              "tetik": "bonus",
+              "sure": 10,
+              "ekHasar": "2",
+              "kaynak": {
+                "id": "focus",
+                "maliyet": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "kusursuz-isabet",
+          "level": 17,
+          "name": {
+            "tr": "İkinci Kesiş",
+            "en": "Second Cut"
+          },
+          "description": {
+            "tr": "Turunda Kensei silahıyla ıskaladığı 1 saldırı zarını her tur yeniden atabilir.",
+            "en": "Turunda Kensei silahıyla ıskaladığı 1 saldırı zarını her tur yeniden atabilir."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "zarYenile",
+              "kim": [
+                "kendi"
+              ],
+              "testler": [
+                "saldiri"
+              ],
+              "mod": "yenidenAt",
+              "turdaBir": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "azizlik-disiplini",
+      "class": "monk",
+      "name": {
+        "tr": "Azizlik Disiplini",
+        "en": "Discipline of Sainthood"
+      },
+      "role": {
+        "tr": "Şifa & Zehir",
+        "en": "Şifa & Zehir"
+      },
+      "features": [
+        {
+          "id": "sifa-ve-zarar-eli",
+          "level": 3,
+          "name": {
+            "tr": "Dokunuşta Şifa ve Zehir",
+            "en": "Healing and Poison in a Touch"
+          },
+          "description": {
+            "tr": "1 Ki ile dokunup Keşiş Zarı + Wis can verir, veya 1 Ki ile Nekrotik vurup hedefe Zehir verir.",
+            "en": "1 Ki ile dokunup Keşiş Zarı + Wis can verir, veya 1 Ki ile Nekrotik vurup hedefe Zehir verir."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "iyilestirme",
+              "tetik": "bonus",
+              "hedef": "dostVeyaKendi",
+              "menzilFt": 5,
+              "miktar": "1d8+$wis",
+              "kaynak": {
+                "id": "focus",
+                "maliyet": 1
+              }
+            },
+            {
+              "tur": "hasar",
+              "tetik": "eylem",
+              "hedef": "dusman",
+              "menzilFt": 5,
+              "zar": "1d8+$wis",
+              "hasarTuru": "necrotic",
+              "kaynak": {
+                "id": "focus",
+                "maliyet": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "hekim-ustaligi",
+          "level": 6,
+          "name": {
+            "tr": "Tabip Sırrı",
+            "en": "Physician's Secret"
+          },
+          "description": {
+            "tr": "Şifa Eli kör/sağır siler; Zarar Eli atılan hedef kurtarma yapmaksızın zehirlenir.",
+            "en": "Şifa Eli kör/sağır siler; Zarar Eli atılan hedef kurtarma yapmaksızın zehirlenir."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "iyilestirme",
+              "tetik": "eylem",
+              "hedef": "dostVeyaKendi",
+              "miktar": "$wis",
+              "durumKaldir": [
+                "Blinded",
+                "Deafened"
+              ],
+              "kaynak": {
+                "id": "focus",
+                "maliyet": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "flurry-sifasi",
+          "level": 11,
+          "name": {
+            "tr": "Seri Şifa",
+            "en": "Rapid Healing"
+          },
+          "description": {
+            "tr": "Flurry of Blows vuruşlarında fazladan Ki harcamadan Şifa veya Zarar Eli uygular.",
+            "en": "Flurry of Blows vuruşlarında fazladan Ki harcamadan Şifa veya Zarar Eli uygular."
+          },
+          "status": "hikaye"
+        },
+        {
+          "id": "son-nefes-diriltmesi",
+          "level": 17,
+          "name": {
+            "tr": "Son Nefes Diriltmesi",
+            "en": "Last-Breath Revival"
+          },
+          "description": {
+            "tr": "5 Ki harcayarak son 1 turda 0 HP'ye düşmüş birini anında tam canla savaşa döndürür.",
+            "en": "5 Ki harcayarak son 1 turda 0 HP'ye düşmüş birini anında tam canla savaşa döndürür."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "iyilestirme",
+              "tetik": "eylem",
+              "hedef": "dost",
+              "miktar": "10d10",
+              "kaynak": {
+                "id": "focus",
+                "maliyet": 5
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ejderha-disiplini",
+      "class": "monk",
+      "name": {
+        "tr": "Ejderha Disiplini",
+        "en": "Discipline of the Dragon"
+      },
+      "role": {
+        "tr": "Nefes & Kanatlar",
+        "en": "Nefes & Kanatlar"
+      },
+      "features": [
+        {
+          "id": "ejderha-nefesi",
+          "level": 3,
+          "name": {
+            "tr": "Ejder Soluğu",
+            "en": "Wyrm’s Breath"
+          },
+          "description": {
+            "tr": "Vuruşunu elemente çevirir; turda 1 vuruşunu 20/30 ft konik Ejderha Nefesine dönüştürür.",
+            "en": "Vuruşunu elemente çevirir; turda 1 vuruşunu 20/30 ft konik Ejderha Nefesine dönüştürür."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "hasar",
+              "tetik": "eylem",
+              "hedef": "alan",
+              "menzilFt": 0,
+              "yaricapFt": 20,
+              "zar": "3d6",
+              "hasarTuru": "fire",
+              "save": {
+                "yetenek": "dex",
+                "dc": [
+                  "wis"
+                ],
+                "yari": true
+              },
+              "kaynak": {
+                "id": "focus",
+                "maliyet": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "ejderha-kanatlari",
+          "level": 6,
+          "name": {
+            "tr": "Kanatlı Sıçrayış",
+            "en": "Winged Leap"
+          },
+          "description": {
+            "tr": "Step of the Wind basınca kanatlar açıp tur sonuna kadar Uçma Hızı kazanırsın.",
+            "en": "Step of the Wind basınca kanatlar açıp tur sonuna kadar Uçma Hızı kazanırsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "ucus",
+              "tetik": "bonus",
+              "hizFt": "yurume",
+              "sure": 1,
+              "kaynak": {
+                "id": "focus",
+                "maliyet": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "ejderha-aurasi",
+          "level": 11,
+          "name": {
+            "tr": "Ejderha Aurası",
+            "en": "Dragon Aura"
+          },
+          "description": {
+            "tr": "1 Ki ile 10 ft aura açar, dostlara element direnci verir, düşmanı korkutursun.",
+            "en": "1 Ki ile 10 ft aura açar, dostlara element direnci verir, düşmanı korkutursun."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "durumUygula",
+              "tetik": "bonus",
+              "hedef": "dusmanlar",
+              "yaricapFt": 10,
+              "durum": "Frightened",
+              "save": {
+                "yetenek": "wis",
+                "dc": [
+                  "wis"
+                ]
+              },
+              "sure": 10,
+              "kaynak": {
+                "id": "focus",
+                "maliyet": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "yuce-ejderha",
+          "level": 17,
+          "name": {
+            "tr": "Yüce Ejderha",
+            "en": "Exalted Dragon"
+          },
+          "description": {
+            "tr": "Nefes 3d10 olur, aura 30 ft'e çıkar ve içindekiler tur başı element hasarı yer.",
+            "en": "Nefes 3d10 olur, aura 30 ft'e çıkar ve içindekiler tur başı element hasarı yer."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "aura",
+              "yaricapFt": 30,
+              "suzgec": "dusmanlar",
+              "zaman": "turBasi",
+              "etki": "hasar",
+              "zar": "$wis",
+              "hasarTuru": "fire"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "karanlik-disiplini",
+      "class": "monk",
+      "name": {
+        "tr": "Karanlık Disiplini",
+        "en": "Discipline of Darkness"
+      },
+      "role": {
+        "tr": "Gölge Suikastçisi",
+        "en": "Gölge Suikastçisi"
+      },
+      "features": [
+        {
+          "id": "golge-sanatlari",
+          "level": 3,
+          "name": {
+            "tr": "Karanlık Hünerler",
+            "en": "Dark Talents"
+          },
+          "description": {
+            "tr": "2 Ki ile malzeme gerekmeden Karanlık, İzsiz Geçiş, Sessizlik, Karanlıkta Görüş atar.",
+            "en": "2 Ki ile malzeme gerekmeden Karanlık, İzsiz Geçiş, Sessizlik, Karanlıkta Görüş atar."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "buyuVer",
+              "buyular": [
+                "Darkness",
+                "Pass without Trace",
+                "Silence",
+                "Darkvision"
+              ],
+              "bedava": {
+                "id": "focus"
+              }
+            }
+          ]
+        },
+        {
+          "id": "golge-adimi",
+          "level": 6,
+          "name": {
+            "tr": "Karanlıkta Sıçrama",
+            "en": "Leap in the Dark"
+          },
+          "description": {
+            "tr": "Loş/karanlık alanda Bonus eylemle 60 ft ötedeki karanlığa ışınlanır, ilk vuruşa Avantaj alır.",
+            "en": "Loş/karanlık alanda Bonus eylemle 60 ft ötedeki karanlığa ışınlanır, ilk vuruşa Avantaj alır."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "isinlan",
+              "tetik": "bonus",
+              "mesafeFt": 60
+            }
+          ]
+        },
+        {
+          "id": "golge-pelerini",
+          "level": 11,
+          "name": {
+            "tr": "Gölge Kefen",
+            "en": "Shadow Shroud"
+          },
+          "description": {
+            "tr": "Karanlıkta Eylem harcayarak tamamen Görünmez (Invisible) olursun.",
+            "en": "Karanlıkta Eylem harcayarak tamamen Görünmez (Invisible) olursun."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "gorunmezlik",
+              "tetik": "eylem",
+              "sure": 10
+            }
+          ]
+        },
+        {
+          "id": "golge-misillemesi",
+          "level": 17,
+          "name": {
+            "tr": "Gölge Misillemesi",
+            "en": "Shadow Retaliation"
+          },
+          "description": {
+            "tr": "5 ft yanındaki hedefe başkası vurduğunda Tepkiyle bedava vuruş yaparsın.",
+            "en": "5 ft yanındaki hedefe başkası vurduğunda Tepkiyle bedava vuruş yaparsın."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "tepki",
+              "olay": "komsuHedefVuruldu",
+              "etki": "saldiriYap",
+              "menzilFt": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "isik-disiplini",
+      "class": "monk",
+      "name": {
+        "tr": "Işık Disiplini",
+        "en": "Discipline of Light"
+      },
+      "role": {
+        "tr": "Güneş Işını / Uzak Vuruş",
+        "en": "Güneş Işını / Uzak Vuruş"
+      },
+      "features": [
+        {
+          "id": "gunes-isini",
+          "level": 3,
+          "name": {
+            "tr": "Parlak Kıvılcım",
+            "en": "Bright Spark"
+          },
+          "description": {
+            "tr": "Yumruklarını 30 ft menzilli Işık Cıvatası yapar; 1 Ki ile uzaktan 2 ekstra cıvata sıkar.",
+            "en": "Yumruklarını 30 ft menzilli Işık Cıvatası yapar; 1 Ki ile uzaktan 2 ekstra cıvata sıkar."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "hasar",
+              "tetik": "eylem",
+              "hedef": "dusman",
+              "menzilFt": 30,
+              "zar": "1d8",
+              "hasarTuru": "radiant",
+              "kaynak": {
+                "id": "focus",
+                "maliyet": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "yakici-alev",
+          "level": 6,
+          "name": {
+            "tr": "Yakıcı Alev",
+            "en": "Searing Flame"
+          },
+          "description": {
+            "tr": "Vuruş sonrası 2 Ki yakarak 15 ft Ateş Konisi (Burning Hands) patlatır.",
+            "en": "Vuruş sonrası 2 Ki yakarak 15 ft Ateş Konisi (Burning Hands) patlatır."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "hasar",
+              "tetik": "eylem",
+              "hedef": "bitisikDusmanlar",
+              "zar": "3d6",
+              "hasarTuru": "fire",
+              "save": {
+                "yetenek": "dex",
+                "dc": [
+                  "wis"
+                ],
+                "yari": true
+              },
+              "kaynak": {
+                "id": "focus",
+                "maliyet": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "gunes-patlamasi",
+          "level": 11,
+          "name": {
+            "tr": "Parıltı Bombası",
+            "en": "Dazzle Bomb"
+          },
+          "description": {
+            "tr": "60 ft öteye 20 ft çapında patlama atıp 2d6 Radiant alan hasarı vurur.",
+            "en": "60 ft öteye 20 ft çapında patlama atıp 2d6 Radiant alan hasarı vurur."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "hasar",
+              "tetik": "eylem",
+              "hedef": "alan",
+              "menzilFt": 60,
+              "yaricapFt": 10,
+              "zar": "2d6",
+              "hasarTuru": "radiant",
+              "save": {
+                "yetenek": "dex",
+                "dc": [
+                  "wis"
+                ],
+                "yari": true
+              },
+              "kaynak": {
+                "id": "focus",
+                "maliyet": 3
+              }
+            }
+          ]
+        },
+        {
+          "id": "gunes-kalkani",
+          "level": 17,
+          "name": {
+            "tr": "Işık Zırhı",
+            "en": "Armor of Light"
+          },
+          "description": {
+            "tr": "30 ft parlak aura açar; sana vuran düşman Tepkisiz (5+Wis) Radiant hasarı yer.",
+            "en": "30 ft parlak aura açar; sana vuran düşman Tepkisiz (5+Wis) Radiant hasarı yer."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "tepki",
+              "olay": "hasarAldim",
+              "etki": "karsiVurus",
+              "miktar": "5+$wis"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

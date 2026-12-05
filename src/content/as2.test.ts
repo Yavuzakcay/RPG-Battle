@@ -1,6 +1,6 @@
 /**
- * Görev AS2: 121 alt sınıf (108 paket + 13 bizim: 12 imza + Karadul Çemberi; KANCA-122 B3: + Dalgıç). Sayım yerel `icerik/ek-<sınıf>.json`
- * dosyalarıyla (depoya girmez; klasör yoksa CI ve temiz kopyada atlanır). Paket dosyalarında 108 alt sınıf: yalnız Barış Alanı
+ * Görev AS2: 121 alt sınıf (108 paket + 13 bizim: 11 imza + Karadul Çemberi + Dalgıç (KANCA-122 B3)). Sayım `icerik/ek-<sınıf>.json`
+ * dosyalarıyla (ICERIK-DEPOYA: depoda; klasör eksikse atlanır). Paket dosyalarında 108 alt sınıf: yalnız Barış Alanı
  * (2026-11-21 ad temizliği; kimliği `eskiKimlik` ile Birlik Manastırı'na yönlenir) paket dosyasında yok. Yaşam Manastırı
  * (`life-domain`) pakette kalır (2026-11-22 kullanıcı kararı: yalnız Barış Alanı kaldırılmıştı). Ayrıca SRD'nin 12
  * alt sınıfının paketteki kaydı mekanikte depodaki fikstürle birebir aynı (özellik, seviye, durum, etki; yalnız TR adlar

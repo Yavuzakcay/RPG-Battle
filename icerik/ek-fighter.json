@@ -1,0 +1,1323 @@
+{
+ "format": "rpg-battle-icerik",
+ "version": 1,
+ "id": "ek-fighter",
+ "name": {
+  "tr": "Ek alt sınıflar: Fighter",
+  "en": "Extra subclasses: Fighter"
+ },
+ "author": "Kullanıcı (kendi içeriği)",
+ "subclasses": [
+  {
+   "id": "champion",
+   "class": "fighter",
+   "name": {
+    "tr": "Gladyatör",
+    "en": "Gladiator"
+   },
+   "role": {
+    "tr": "Arenada pişmiş, bedensel mükemmelliğin peşindeki dövüşçü",
+    "en": "Arena-hardened fighter who chases physical perfection"
+   },
+   "features": [
+    {
+     "id": "improved-critical",
+     "level": 3,
+     "name": {
+      "tr": "Keskin Vuruş",
+      "en": "Keen Strike"
+     },
+     "description": {
+      "tr": "Silahlı ya da silahsız saldırılarında d20'de 19 veya 20 gelirse kritik vurursun.",
+      "en": "When you attack with a weapon or an Unarmed Strike, a natural 19 or 20 on the d20 is a Critical Hit."
+     },
+     "status": "calisir",
+     "effect": {
+      "type": "passive",
+      "status": "ok",
+      "stat": "critOn",
+      "value": 19,
+      "note": "Silah ve Unarmed Strike saldırıları 19–20'de kritik"
+     }
+    },
+    {
+     "id": "remarkable-athlete",
+     "level": 3,
+     "name": {
+      "tr": "Arena Çevikliği",
+      "en": "Arena Agility"
+     },
+     "description": {
+      "tr": "İnisiyatif atışlarında ve Güç (Athletics) kontrollerinde Avantaj alırsın. Kritik vurduktan hemen sonra hızının yarısı kadar hareket edebilirsin; bu hareket fırsat saldırısına yol açmaz.",
+      "en": "You have Advantage on Initiative rolls and Strength (Athletics) checks. Right after you land a Critical Hit, you may move up to half your Speed, and that movement provokes no Opportunity Attacks."
+     },
+     "status": "calisir",
+     "effect": {
+      "type": "passive",
+      "status": "ok",
+      "trait": "remarkable-athlete",
+      "note": "İnisiyatif ve STR (Athletics) kontrolleri avantajlı. Kuyruk 19 (featuresK19): kritik vuruştan hemen sonra yarı hızla fırsat saldırısı almadan kayma (`shift_move`)."
+     }
+    },
+    {
+     "id": "additional-fighting-style",
+     "level": 7,
+     "name": {
+      "tr": "İkinci Okul",
+      "en": "Second Discipline"
+     },
+     "description": {
+      "tr": "Seçeceğin bir Fighting Style feat'ini daha kazanırsın.",
+      "en": "You learn one more Fighting Style feat of your choice."
+     },
+     "status": "calisir",
+     "effect": {
+      "type": "passive",
+      "status": "ok",
+      "stat": "featSlot",
+      "category": "Fighting Style"
+     }
+    },
+    {
+     "id": "heroic-warrior",
+     "level": 10,
+     "name": {
+      "tr": "Kalabalığın Coşkusu",
+      "en": "Crowd's Roar"
+     },
+     "description": {
+      "tr": "Savaşta turun başladığında Heroic Inspiration'ın yoksa onu kendine verirsin.",
+      "en": "In combat, whenever your turn begins and you have no Heroic Inspiration, you grant it to yourself."
+     },
+     "status": "calisir",
+     "effect": {
+      "type": "passive",
+      "status": "ok",
+      "trait": "heroic-warrior",
+      "note": "Kuyruk 18 H3 (kural sürümü 14, anahtar heroicWarrior): savaşta her tur başında Heroic Inspiration yoksa gelir; başarısız saldırı, save ya da kontrol d20'si bir kez yeniden atılır (ilk turunun başından önce yok)."
+     }
+    },
+    {
+     "id": "superior-critical",
+     "level": 15,
+     "name": {
+      "tr": "Usta Vuruş",
+      "en": "Master Strike"
+     },
+     "description": {
+      "tr": "Silahlı ya da silahsız saldırılarında d20'de 18, 19 veya 20 gelirse kritik vurursun.",
+      "en": "Your weapon and Unarmed Strike attacks are Critical Hits on a natural 18, 19, or 20."
+     },
+     "status": "calisir",
+     "effect": {
+      "type": "passive",
+      "status": "ok",
+      "stat": "critOn",
+      "value": 18,
+      "note": "Silah ve Unarmed Strike saldırıları 18–20'de kritik"
+     }
+    },
+    {
+     "id": "survivor",
+     "level": 18,
+     "name": {
+      "tr": "Arenadan Sağ Çıkan",
+      "en": "Arena Survivor"
+     },
+     "description": {
+      "tr": "Ölüm kurtarma zarlarında Avantaj alırsın; 18–20 gelen zar 20 gibi sayılır. Bloodied durumdaysan ve en az 1 HP'in varsa her turunun başında 5 + Dayanıklılık (CON) değiştiricin kadar HP kazanırsın.",
+      "en": "You have Advantage on Death Saving Throws, and a roll of 18–20 counts as a 20. At the start of each of your turns, if you are Bloodied and have at least 1 HP, you regain HP equal to 5 plus your Constitution modifier."
+     },
+     "status": "calisir",
+     "effect": {
+      "type": "passive",
+      "status": "ok",
+      "trait": "survivor",
+      "note": "Defy Death: ölüm save'leri avantajlı, 18–20 doğal 20 sayılır. Heroic Rally: tur başında Bloodied ve en az 1 HP ise 5 + CON HP"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sahin-gozlu",
+   "class": "fighter",
+   "name": {
+    "tr": "Şahin Gözlü",
+    "en": "Hawk-Eyed"
+   },
+   "role": {
+    "tr": "Büyülü Okçu / Menzil",
+    "en": "Büyülü Okçu / Menzil"
+   },
+   "features": [
+    {
+     "id": "buyulu-oklar",
+     "level": 3,
+     "name": {
+      "tr": "Efsun Okları",
+      "en": "Enchanted Arrows"
+     },
+     "description": {
+      "tr": "2 Ok Yuvası: Patlama (2d6 alan), Sarmaşık (hız kilitler), Delici Çizgi.",
+      "en": "2 Ok Yuvası: Patlama (2d6 alan), Sarmaşık (hız kilitler), Delici Çizgi."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "kaynak",
+       "id": "buyu-oku",
+       "sayi": 2,
+       "yenilenme": "uzun"
+      },
+      {
+       "tur": "hasar",
+       "tetik": "eylem",
+       "hedef": "alan",
+       "menzilFt": 60,
+       "yaricapFt": 10,
+       "zar": "2d6",
+       "hasarTuru": "force",
+       "save": {
+        "yetenek": "dex",
+        "dc": "buyu",
+        "yari": true
+       },
+       "kaynak": {
+        "id": "buyu-oku",
+        "maliyet": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "sihirli-yay-kivrilan-ok",
+     "level": 7,
+     "name": {
+      "tr": "Işıltılı Yay ve Yön Değiştiren Ok",
+      "en": "Shimmering Bow and Turning Arrow"
+     },
+     "description": {
+      "tr": "Oklar büyülü sayılır; ıskalayan oku Bonus eylemle yan hedefe yönlendirirsin.",
+      "en": "Oklar büyülü sayılır; ıskalayan oku Bonus eylemle yan hedefe yönlendirirsin."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "buyuluVurus",
+       "kapsam": [
+        "kendi"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "tukenmez-sadak",
+     "level": 15,
+     "name": {
+      "tr": "Dolu Sadak",
+      "en": "Full Quiver"
+     },
+     "description": {
+      "tr": "İnisiyatif atıldığında hiç ok büyün kalmamışsa bedavadan 1 kullanım kazanırsın.",
+      "en": "İnisiyatif atıldığında hiç ok büyün kalmamışsa bedavadan 1 kullanım kazanırsın."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "kaynakYenile",
+       "tetik": "savasBasi",
+       "yenile": {
+        "id": "buyu-oku",
+        "maliyet": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "zirve-efsun",
+     "level": 18,
+     "name": {
+      "tr": "Zirve Efsun",
+      "en": "Peak Enchantment"
+     },
+     "description": {
+      "tr": "Efsunlu okların ek hasar zarları iki katına (4d6) fırlar.",
+      "en": "Efsunlu okların ek hasar zarları iki katına (4d6) fırlar."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "zarDegistir",
+       "mod": "carpan",
+       "saldiri": "menzilli"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "capkin-kavalye",
+   "class": "fighter",
+   "name": {
+    "tr": "Hat Bekçisi",
+    "en": "Line Keeper"
+   },
+   "role": {
+    "tr": "Alan Savunucusu / Tank",
+    "en": "Alan Savunucusu / Tank"
+   },
+   "features": [
+    {
+     "id": "degerli-hedef",
+     "level": 3,
+     "name": {
+      "tr": "Damga",
+      "en": "Brand"
+     },
+     "description": {
+      "tr": "Vurduğunu işaretlersin; başkasına vurursa dezavantaj alır ve sonraki tur senden ek hasar yer.",
+      "en": "Vurduğunu işaretlersin; başkasına vurursa dezavantaj alır ve sonraki tur senden ek hasar yer."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "zarEtkisi",
+       "tetik": "isabet",
+       "hedef": "vurulan",
+       "dezavantaj": [
+        "saldiri"
+       ],
+       "sure": 2,
+       "turdaBir": true
+      }
+     ]
+    },
+    {
+     "id": "kalkan-duvari",
+     "level": 7,
+     "name": {
+      "tr": "Kalkan Duvarı",
+      "en": "Shield Wall"
+     },
+     "description": {
+      "tr": "Dosta vurulurken Tepkiyle 1d8 atıp dostunun AC'sine eklersin.",
+      "en": "Dosta vurulurken Tepkiyle 1d8 atıp dostunun AC'sine eklersin."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "tepki",
+       "olay": "dostaIsabet",
+       "etki": "acBonusu",
+       "miktar": "1d8",
+       "menzilFt": 5
+      }
+     ]
+    },
+    {
+     "id": "durdurucu-hat",
+     "level": 10,
+     "name": {
+      "tr": "Kapanan Yol",
+      "en": "Closing Road"
+     },
+     "description": {
+      "tr": "Yanından geçen fırsat saldırısı yer; vurursan düşmanın hızı anında 0 olur.",
+      "en": "Yanından geçen fırsat saldırısı yer; vurursan düşmanın hızı anında 0 olur."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "tepki",
+       "olay": "firsatSaldirisi",
+       "etki": "hizSifir"
+      }
+     ]
+    },
+    {
+     "id": "uyanik-muhafiz",
+     "level": 18,
+     "name": {
+      "tr": "Gece Nöbeti",
+      "en": "Night Watch"
+     },
+     "description": {
+      "tr": "Her düşman turunda bedava 1 Tepki alıp sürekli fırsat vurursun.",
+      "en": "Her düşman turunda bedava 1 Tepki alıp sürekli fırsat vurursun."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "tepkiHakki",
+       "herTur": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hissi-kablel",
+   "class": "fighter",
+   "name": {
+    "tr": "Hissi Kablel",
+    "en": "Premonition"
+   },
+   "role": {
+    "tr": "Psiyonik Güç",
+    "en": "Psiyonik Güç"
+   },
+   "features": [
+    {
+     "id": "psiyonik-guc",
+     "level": 3,
+     "name": {
+      "tr": "Ruhsal Kudret",
+      "en": "Spiritual Might"
+     },
+     "description": {
+      "tr": "Psiyonik zarlarla (d6-d12) hasarı azaltır, vuruşa Güç hasarı ekler veya iter.",
+      "en": "Psiyonik zarlarla (d6-d12) hasarı azaltır, vuruşa Güç hasarı ekler veya iter."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "kaynak",
+       "id": "psi",
+       "sayi": "$pb",
+       "yenilenme": "kisa"
+      },
+      {
+       "tur": "ekHasar",
+       "zar": {
+        "3": "1d6",
+        "5": "1d8",
+        "11": "1d10",
+        "17": "1d12"
+       },
+       "hasarTuru": "force",
+       "saldiri": "silah",
+       "kaynak": {
+        "id": "psi",
+        "maliyet": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "zihin-ucusu",
+     "level": 7,
+     "name": {
+      "tr": "Zihin Uçuşu",
+      "en": "Mind Flight"
+     },
+     "description": {
+      "tr": "Bonus eylemle uçma hızı alırsın; Güç vurduğun düşmanı 10 ft fırlatır veya serersin.",
+      "en": "Bonus eylemle uçma hızı alırsın; Güç vurduğun düşmanı 10 ft fırlatır veya serersin."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "ucus",
+       "tetik": "bonus",
+       "hizFt": "yurume",
+       "sure": 10,
+       "kaynak": {
+        "id": "psi",
+        "maliyet": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "zihin-siperi",
+     "level": 10,
+     "name": {
+      "tr": "Zihin Siperi",
+      "en": "Mind Cover"
+     },
+     "description": {
+      "tr": "Kendine ve 30 ft içindeki dostlara yarım siper (+2 AC) bariyeri açarsın.",
+      "en": "Kendine ve 30 ft içindeki dostlara yarım siper (+2 AC) bariyeri açarsın."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "zarEtkisi",
+       "tetik": "bonus",
+       "hedef": "dostlar",
+       "yaricapFt": 30,
+       "acBonusu": 2,
+       "sure": 10,
+       "kaynak": {
+        "id": "psi",
+        "maliyet": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "zihin-ustasi",
+     "level": 18,
+     "name": {
+      "tr": "Zihin Ustası",
+      "en": "Mind Master"
+     },
+     "description": {
+      "tr": "Yuva harcamadan doğrudan Zihinsel Taşıma (Telekinesis) atarsın.",
+      "en": "Yuva harcamadan doğrudan Zihinsel Taşıma (Telekinesis) atarsın."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "buyuVer",
+       "buyular": [
+        "Telekinesis"
+       ],
+       "bedava": {
+        "id": "psi"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pehlivan",
+   "class": "fighter",
+   "name": {
+    "tr": "Pehlivan",
+    "en": "Wrestler"
+   },
+   "role": {
+    "tr": "Dev Rünü / Büyüme",
+    "en": "Dev Rünü / Büyüme"
+   },
+   "features": [
+    {
+     "id": "run-ustaligi-dev-heybeti",
+     "level": 3,
+     "name": {
+      "tr": "Rün İşleme ve Titan Hâli",
+      "en": "Rune Carving and Titan State"
+     },
+     "description": {
+      "tr": "Eşyalara rün işler; Bonus eylemle Large boyuta geçer, vuruşa +1d6 hasar eklersin.",
+      "en": "Eşyalara rün işler; Bonus eylemle Large boyuta geçer, vuruşa +1d6 hasar eklersin."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "kaynak",
+       "id": "dev",
+       "sayi": "$pb",
+       "yenilenme": "uzun"
+      },
+      {
+       "tur": "boyut",
+       "tetik": "bonus",
+       "boyut": "L",
+       "sure": 10,
+       "ekHasar": {
+        "3": "1d6",
+        "10": "1d8"
+       },
+       "kaynak": {
+        "id": "dev",
+        "maliyet": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "run-siperi",
+     "level": 7,
+     "name": {
+      "tr": "Taş Perde",
+      "en": "Stone Curtain"
+     },
+     "description": {
+      "tr": "Dosta vurulunca Tepkiyle düşmanın isabet zarını yeniden attırırsın.",
+      "en": "Dosta vurulunca Tepkiyle düşmanın isabet zarını yeniden attırırsın."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "tepki",
+       "olay": "dostaIsabet",
+       "etki": "iskalat",
+       "menzilFt": 30
+      }
+     ]
+    },
+    {
+     "id": "gelismis-dev",
+     "level": 10,
+     "name": {
+      "tr": "Koca Dev",
+      "en": "Huge Giant"
+     },
+     "description": {
+      "tr": "Boyut büyümesindeki ek hasarın 1d8 olur, rün pasifleri güçlenir.",
+      "en": "Boyut büyümesindeki ek hasarın 1d8 olur, rün pasifleri güçlenir."
+     },
+     "status": "hikaye"
+    },
+    {
+     "id": "kudretli-titan",
+     "level": 18,
+     "name": {
+      "tr": "Başpehlivan",
+      "en": "Grand Wrestler"
+     },
+     "description": {
+      "tr": "Huge boyuta geçersin; fazladan hasarın 1d10 olur.",
+      "en": "Huge boyuta geçersin; fazladan hasarın 1d10 olur."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "boyut",
+       "tetik": "bonus",
+       "boyut": "H",
+       "sure": 10,
+       "ekHasar": "1d10",
+       "kaynak": {
+        "id": "dev",
+        "maliyet": 1
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ninja",
+   "class": "fighter",
+   "name": {
+    "tr": "Ninja",
+    "en": "Ninja"
+   },
+   "role": {
+    "tr": "Taktik Manevralar",
+    "en": "Taktik Manevralar"
+   },
+   "features": [
+    {
+     "id": "savas-manevralari",
+     "level": 3,
+     "name": {
+      "tr": "Gölge Hamleleri",
+      "en": "Shadow Moves"
+     },
+     "description": {
+      "tr": "4 adet d8 Üstünlük Zarı. Düşmanı Yere Serme, Silahsızlandırma, İsabet Ekleme.",
+      "en": "4 adet d8 Üstünlük Zarı. Düşmanı Yere Serme, Silahsızlandırma, İsabet Ekleme."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "kaynak",
+       "id": "ustunluk",
+       "sayi": 4,
+       "yenilenme": "kisa"
+      },
+      {
+       "tur": "ekHasar",
+       "zar": {
+        "3": "1d8",
+        "10": "1d10",
+        "15": "1d12"
+       },
+       "saldiri": "silah",
+       "kaynak": {
+        "id": "ustunluk",
+        "maliyet": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "savas-ogrencisi",
+     "level": 7,
+     "name": {
+      "tr": "Sessiz Gözlemci",
+      "en": "Silent Observer"
+     },
+     "description": {
+      "tr": "Düşmanı incelersin (aksiyon/1 dk); AC, HP, Save ve Zayıflıkları GM onayıyla görünür.",
+      "en": "Düşmanı incelersin (aksiyon/1 dk); AC, HP, Save ve Zayıflıkları GM onayıyla görünür."
+     },
+     "status": "hikaye"
+    },
+    {
+     "id": "gelismis-zarlar",
+     "level": 10,
+     "name": {
+      "tr": "Keskinleşen Zarlar",
+      "en": "Sharpening Dice"
+     },
+     "description": {
+      "tr": "Zarlar d10 (S10) ve d12 (S15) olur; inisiyatifte zar yoksa tur başı bedava zar gelir.",
+      "en": "Zarlar d10 (S10) ve d12 (S15) olur; inisiyatifte zar yoksa tur başı bedava zar gelir."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "kaynak",
+       "id": "zar",
+       "sayi": {
+        "10": 4
+       },
+       "yenilenme": "kisa"
+      },
+      {
+       "tur": "zarHavuzu",
+       "zar": {
+        "10": "1d10",
+        "15": "1d12"
+       },
+       "kullanim": [
+        "saldiri",
+        "hasar",
+        "ac"
+       ],
+       "savasBasiEnAz": 1,
+       "kaynak": {
+        "id": "zar",
+        "maliyet": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "ustun-taktik",
+     "level": 18,
+     "name": {
+      "tr": "Usta Hamle",
+      "en": "Master Move"
+     },
+     "description": {
+      "tr": "Manevra havuzu genişler, zarlar maksimum etkiyle patlar.",
+      "en": "Manevra havuzu genişler, zarlar maksimum etkiyle patlar."
+     },
+     "status": "kismi",
+     "ilkeller": [
+      {
+       "tur": "zarHavuzu",
+       "zar": "1d10",
+       "kullanim": [
+        "saldiri",
+        "hasar",
+        "ac"
+       ],
+       "savasBasiEnAz": 2,
+       "kaynak": {
+        "id": "zar",
+        "maliyet": 1
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cift-dikis",
+   "class": "fighter",
+   "name": {
+    "tr": "Çift Dikiş",
+    "en": "Double Stitch"
+   },
+   "role": {
+    "tr": "Ayrı Klon Kontrolü / Çift Sıra",
+    "en": "Ayrı Klon Kontrolü / Çift Sıra"
+   },
+   "features": [
+    {
+     "id": "yanki-cagrimi",
+     "level": 3,
+     "name": {
+      "tr": "Gölge Çağrısı",
+      "en": "Shadow Call"
+     },
+     "description": {
+      "tr": "Bonus eylemle gölge klonunu inisiyatif sırasına sokar, onun karesinden vurursun.",
+      "en": "Bonus eylemle gölge klonunu inisiyatif sırasına sokar, onun karesinden vurursun."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "cagir",
+       "tetik": "bonus",
+       "yaratik": "golge-klon",
+       "sayi": 1,
+       "sure": 10,
+       "inisiyatif": "sahip"
+      }
+     ]
+    },
+    {
+     "id": "golge-casusu",
+     "level": 7,
+     "name": {
+      "tr": "Gölge Keşfi",
+      "en": "Shadow Scouting"
+     },
+     "description": {
+      "tr": "Gölgeyi 1000 ft öteye keşfe gönderirsin; klonun yanından geçene fırsat vurursun.",
+      "en": "Gölgeyi 1000 ft öteye keşfe gönderirsin; klonun yanından geçene fırsat vurursun."
+     },
+     "status": "hikaye"
+    },
+    {
+     "id": "golge-siperi",
+     "level": 10,
+     "name": {
+      "tr": "Gölge Siperi",
+      "en": "Shadow Cover"
+     },
+     "description": {
+      "tr": "Dosta saldırıldığında gölgeyi feda ederek o tur saldırıyı tamamen savuşturursun (+3 AC).",
+      "en": "Dosta saldırıldığında gölgeyi feda ederek o tur saldırıyı tamamen savuşturursun (+3 AC)."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "tepki",
+       "olay": "dostaIsabet",
+       "etki": "acBonusu",
+       "miktar": "3"
+      }
+     ]
+    },
+    {
+     "id": "cift-golge",
+     "level": 18,
+     "name": {
+      "tr": "Çift Gölge",
+      "en": "Double Shadow"
+     },
+     "description": {
+      "tr": "İnisiyatif tablosuna 2 ayrı gölge klonu birden sürüp sahada tam hakimiyet kurarsın.",
+      "en": "İnisiyatif tablosuna 2 ayrı gölge klonu birden sürüp sahada tam hakimiyet kurarsın."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "cagir",
+       "tetik": "bonus",
+       "yaratik": "golge-klon",
+       "sayi": 2,
+       "sure": 10,
+       "inisiyatif": "sahip"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "samuray",
+   "class": "fighter",
+   "name": {
+    "tr": "Yeniçeri",
+    "en": "Janissary"
+   },
+   "role": {
+    "tr": "Ocak askeri / atış ve saf düzeni",
+    "en": "Corps soldier / volley and battle line"
+   },
+   "features": [
+    {
+     "id": "tek-atim",
+     "level": 3,
+     "name": {
+      "tr": "Tek Atım",
+      "en": "Single Shot"
+     },
+     "description": {
+      "tr": "Bonus eylemle bir menzilli saldırı yaparsın (30/90 ft, yetkin; isabette 1d10 + DEX delici hasar). Yanında düşman varken bu saldırı dezavantajlı değildir. Kısa ya da uzun dinlenmede yenilenen 1 kullanım; 10. seviyede 2.",
+      "en": "As a bonus action you make one ranged attack (30/90 ft, proficient; on a hit 1d10 + DEX piercing damage). This attack has no disadvantage for an adjacent enemy. 1 use, regained on a short or long rest; 2 uses at 10th level."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "kaynak",
+       "id": "tek-atim",
+       "sayi": {
+        "3": 1,
+        "10": 2
+       },
+       "yenilenme": "kisa"
+      },
+      {
+       "tur": "ekSaldiri",
+       "tetik": "bonus",
+       "hedef": "dusman",
+       "menzilFt": 90,
+       "silah": {
+        "ad": "Tek Atım",
+        "zar": "1d10",
+        "hasarTuru": "piercing",
+        "menzil": [
+         30,
+         90
+        ],
+        "yetenek": "dex",
+        "yakinDezavantajYok": true
+       },
+       "kaynak": {
+        "id": "tek-atim",
+        "maliyet": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "savasci-ruhu",
+     "level": 3,
+     "name": {
+      "tr": "Gülbank",
+      "en": "Gülbank (War Cry)"
+     },
+     "description": {
+      "tr": "Bonus eylemle gülbank çekersin: bu tur bütün saldırıların avantajlıdır; sen ve 10 ft içindeki dostların 5 geçici can kazanır (10. seviyede 10, 15. seviyede 15). Uzun dinlenmede yenilenen 2 kullanım.",
+      "en": "As a bonus action you raise the war cry: all your attacks this turn have advantage; you and allies within 10 ft gain 5 temporary hit points (10 at 10th level, 15 at 15th). 2 uses, regained on a long rest."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "kaynak",
+       "id": "dovus-ruhu",
+       "sayi": 2,
+       "yenilenme": "uzun"
+      },
+      {
+       "tur": "zarEtkisi",
+       "tetik": "bonus",
+       "hedef": "kendi",
+       "avantaj": [
+        "saldiri"
+       ],
+       "sure": "tur",
+       "kaynak": {
+        "id": "dovus-ruhu",
+        "maliyet": 1
+       }
+      },
+      {
+       "tur": "gecicCan",
+       "tetik": "bonus",
+       "hedef": "dostlar",
+       "yaricapFt": 10,
+       "miktar": {
+        "3": "5",
+        "10": "10",
+        "15": "15"
+       }
+      }
+     ]
+    },
+    {
+     "id": "saray-adabi",
+     "level": 7,
+     "name": {
+      "tr": "Ocak Terbiyesi",
+      "en": "Corps Discipline"
+     },
+     "description": {
+      "tr": "WIS kurtulmalarında yetkinsin (yeterlilik bonusun eklenir). Ocağın adabı sana İkna becerisi kazandırır (hikâye).",
+      "en": "You are proficient in WIS saving throws (your proficiency bonus is added). The corps' etiquette grants you Persuasion (story)."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "zarEtkisi",
+       "tetik": "pasif",
+       "kurtulmaBonusu": "$pb",
+       "kurtulmalar": [
+        "wis"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "saf-tutmak",
+     "level": 7,
+     "name": {
+      "tr": "Saf Tutmak",
+      "en": "Holding the Line"
+     },
+     "description": {
+      "tr": "5 ft içinde bilinci açık bir dostun varken AC'ne +1.",
+      "en": "+1 AC while a conscious ally is within 5 ft of you."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "zarEtkisi",
+       "tetik": "pasif",
+       "acBonusu": 1,
+       "kosul": [
+        "dostBitisik"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "yorulmaz-ruh-hizli-hamle",
+     "level": 10,
+     "name": {
+      "tr": "Ulufe",
+      "en": "Ulufe (Pay Day)"
+     },
+     "description": {
+      "tr": "İnisiyatif atıldığında Gülbank kullanımın kalmamışsa 1 kullanım kazanırsın.",
+      "en": "When you roll initiative and have no uses of Gülbank left, you regain 1 use."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "kaynakYenile",
+       "tetik": "savasBasi",
+       "yenile": {
+        "id": "dovus-ruhu",
+        "maliyet": 1
+       },
+       "enCok": 1
+      }
+     ]
+    },
+    {
+     "id": "yaylim",
+     "level": 10,
+     "name": {
+      "tr": "Yaylım",
+      "en": "Volley"
+     },
+     "description": {
+      "tr": "Turda bir kez, Saldırı eyleminin avantajlı bir saldırısında avantajdan vazgeçersen aynı eylemde bir ek saldırı yaparsın.",
+      "en": "Once per turn, when you make an attack with advantage as part of the Attack action, you can forgo the advantage to make one extra attack as part of the same action."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "ekSaldiri",
+       "tetik": "pasif",
+       "avantajTakasi": true,
+       "turdaBir": true
+      }
+     ]
+    },
+    {
+     "id": "kazan-basi",
+     "level": 15,
+     "name": {
+      "tr": "Kazan Başı",
+      "en": "Around the Cauldron"
+     },
+     "description": {
+      "tr": "10 ft içindeki dostların Frightened durumuna bağışıktır ve ölüm kurtulmalarında avantajlıdır.",
+      "en": "Allies within 10 ft of you are immune to the Frightened condition and have advantage on death saving throws."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "aura",
+       "yaricapFt": 10,
+       "suzgec": "dostlar",
+       "etki": "durumBagisikligi",
+       "durumlar": [
+        "Frightened"
+       ]
+      },
+      {
+       "tur": "aura",
+       "yaricapFt": 10,
+       "suzgec": "dostlar",
+       "etki": "olumKurtulmaAvantaji"
+      }
+     ]
+    },
+    {
+     "id": "son-nefes",
+     "level": 18,
+     "name": {
+      "tr": "Serdengeçti",
+      "en": "Serdengeçti (Forlorn Hope)"
+     },
+     "description": {
+      "tr": "Uzun dinlenmede bir kez, 0 cana düşecekken 1 canla ayakta kalırsın; bir sonraki turunun sonuna dek saldırıların avantajlıdır.",
+      "en": "Once per long rest, when you would drop to 0 hit points you drop to 1 instead; your attacks have advantage until the end of your next turn."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "kaynak",
+       "id": "serdengecti",
+       "sayi": 1,
+       "yenilenme": "uzun"
+      },
+      {
+       "tur": "olumdenDon",
+       "hp": "1",
+       "avantajTur": 1,
+       "kaynak": {
+        "id": "serdengecti",
+        "maliyet": 1
+       }
+      }
+     ]
+    }
+   ],
+   "eskiAd": {
+    "tr": "Ronin",
+    "en": "Ronin"
+   }
+  },
+  {
+   "id": "hokkabaz",
+   "class": "fighter",
+   "name": {
+    "tr": "Hokkabaz",
+    "en": "Trickster"
+   },
+   "role": {
+    "tr": "Büyülü Kılıç",
+    "en": "Büyülü Kılıç"
+   },
+   "features": [
+    {
+     "id": "buyu-silahi-bagi",
+     "level": 3,
+     "name": {
+      "tr": "Çelik Ahit",
+      "en": "Steel Covenant"
+     },
+     "description": {
+      "tr": "Büyücü listesinden büyü atar; 2 silaha mühürlenip silahı eline ışınlarsın.",
+      "en": "Büyücü listesinden büyü atar; 2 silaha mühürlenip silahı eline ışınlarsın."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "silahBagi",
+       "tetik": "bonus"
+      }
+     ]
+    },
+    {
+     "id": "savas-buyusu",
+     "level": 7,
+     "name": {
+      "tr": "Kılıç ve Büyü",
+      "en": "Sword and Spell"
+     },
+     "description": {
+      "tr": "Tılsım attığın tur Bonus eylemle anında 1 silah vuruşu yaparsın.",
+      "en": "Tılsım attığın tur Bonus eylemle anında 1 silah vuruşu yaparsın."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "ekSaldiri",
+       "tetik": "bonus",
+       "kosul": [
+        "buyuTurunda"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "buyu-kirici",
+     "level": 10,
+     "name": {
+      "tr": "Sihir Yarası",
+      "en": "Magic Wound"
+     },
+     "description": {
+      "tr": "Vurduğun hedefe attığın büyüye karşı düşman kurtarma zarını dezavantajlı atar.",
+      "en": "Vurduğun hedefe attığın büyüye karşı düşman kurtarma zarını dezavantajlı atar."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "zarEtkisi",
+       "tetik": "isabet",
+       "hedef": "vurulan",
+       "dezavantaj": [
+        "kurtulma"
+       ],
+       "sure": 1
+      }
+     ]
+    },
+    {
+     "id": "gelismis-savas-buyusu",
+     "level": 18,
+     "name": {
+      "tr": "Usta Kılıç ve Büyü",
+      "en": "Master Sword and Spell"
+     },
+     "description": {
+      "tr": "Seviyeli büyü attığın tur Bonus eylemle anında 1 silah saldırısı yaparsın.",
+      "en": "Seviyeli büyü attığın tur Bonus eylemle anında 1 silah saldırısı yaparsın."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "ekSaldiri",
+       "tetik": "bonus",
+       "kosul": [
+        "seviyeliBuyuTurunda"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sancaktar",
+   "class": "fighter",
+   "name": {
+    "tr": "Sancaktar",
+    "en": "Standard-Bearer"
+   },
+   "role": {
+    "tr": "Komutan / Takım Desteği",
+    "en": "Komutan / Takım Desteği"
+   },
+   "features": [
+    {
+     "id": "ilham-veren-can",
+     "level": 3,
+     "name": {
+      "tr": "Sancak Çağrısı",
+      "en": "Call of the Banner"
+     },
+     "description": {
+      "tr": "İkinci Soluk bastığında 3 dosta da Fighter seviyen kadar can verirsin.",
+      "en": "İkinci Soluk bastığında 3 dosta da Fighter seviyen kadar can verirsin."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "iyilestirme",
+       "tetik": "bonus",
+       "hedef": "dostlar",
+       "yaricapFt": 30,
+       "miktar": "$lvl",
+       "kaynak": {
+        "id": "secondWind",
+        "maliyet": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "kraliyet-elcisi",
+     "level": 7,
+     "name": {
+      "tr": "Elçilik Dili",
+      "en": "Envoy's Tongue"
+     },
+     "description": {
+      "tr": "İkna (Persuasion) yeteneğinde Çifte Yetkinlik (Expertise) kazanırsın.",
+      "en": "İkna (Persuasion) yeteneğinde Çifte Yetkinlik (Expertise) kazanırsın."
+     },
+     "status": "hikaye"
+    },
+    {
+     "id": "ileri-taarruz-saldiri-emri",
+     "level": 10,
+     "name": {
+      "tr": "Hücum Emri",
+      "en": "Order to Charge"
+     },
+     "description": {
+      "tr": "Action Surge bastığında 1 dosta Tepkiyle anında bedava 1 vuruş yaptırırsın.",
+      "en": "Action Surge bastığında 1 dosta Tepkiyle anında bedava 1 vuruş yaptırırsın."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "ekSaldiri",
+       "tetik": "eylem",
+       "hedef": "dost",
+       "kaynak": {
+        "id": "actionSurge",
+        "maliyet": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "sarsilmaz-irade",
+     "level": 15,
+     "name": {
+      "tr": "Çelik İrade",
+      "en": "Steel Will"
+     },
+     "description": {
+      "tr": "Taarruz hakkı kazanan dost sayısı artar; zar yenilemeyi başarısız müttefike aktarırsın.",
+      "en": "Taarruz hakkı kazanan dost sayısı artar; zar yenilemeyi başarısız müttefike aktarırsın."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "zarYenile",
+       "kim": [
+        "dost"
+       ],
+       "testler": [
+        "kurtulma"
+       ],
+       "mod": "yenidenAt",
+       "tepkiyle": true,
+       "menzilFt": 30
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "yaratiklar": [
+  {
+   "id": "golge-klon",
+   "ad": {
+    "tr": "Gölge Klon",
+    "en": "Shadow Clone"
+   },
+   "boyut": "M",
+   "tur": "construct",
+   "ac": "12+$pbYari",
+   "hp": "6+$lvl",
+   "hiz": {
+    "yurume": 30
+   },
+   "yetenekler": {
+    "str": 10,
+    "dex": 14,
+    "con": 10,
+    "int": 6,
+    "wis": 10,
+    "cha": 6
+   },
+   "saldirilar": [
+    {
+     "ad": "Gölge Darbesi",
+     "tur": "yakin",
+     "bonus": "sahip",
+     "hasar": "1d6+$pb",
+     "hasarTuru": "necrotic"
+    }
+   ],
+   "bagisikliklar": [
+    "poison"
+   ],
+   "jeton": {
+    "gorsel": "hayalet",
+    "ton": 240,
+    "halka": "#5b4a8a"
+   }
+  }
+ ]
+}
