@@ -260,7 +260,7 @@ function executeBase(state: BattleState, cmd: Command, ctx: CommandContext, rng:
   if (!retargeted && sanct?.blocked && sanct.events.some((e) => e.type === 'sanctuary_save' && e.retarget)) spent = null;
   const result0 = retargeted ?? (sanct?.blocked ? finish(state, sanct.events) : executeCommand(state, cmd, ctx, rng));
   if (!result0.ok) return result0;
-  // Görev BOSS-ATOLYESI (A2, 122+): büyü seviyesi bağışıklığı: karşı taraftaki bağışık yaratığa dokunan olaylar düşer.
+  // Görev BOSS-ATOLYESI (A2, 124+): büyü seviyesi bağışıklığı: karşı taraftaki bağışık yaratığa dokunan olaylar düşer.
   const immuneEvents = spellImmuneFilter(state, cmd, result0.events);
   const result = immuneEvents ? finish(state, immuneEvents) : result0;
   if (!result.ok) return result;

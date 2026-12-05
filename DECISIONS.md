@@ -2,6 +2,30 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## BOSS-ATOLYESI-124: atölye kural sürümü 124'e (2026-12-05; kural sürümü 124, kayıt sürümü 34)
+
+- Görev: `boss-atolyesi` (PR #10) güncel `birlesik`'e (kural 123 = ANLATI-BIRLESTIR, kayıt 33) rebase edildi. Çakışma yalnız sürüm
+  notlarında (`CLAUDE.md`, `data/kural-surumu.json`); ikisi de ANLATI'nın 123 metni korunarak çözüldü. DECISIONS otomatik birleşti.
+- Sürüm: `BOSS_ATOLYE_VERSION` 123 → 124 (`data/kural-surumu.json` `surum` 124, notta en üstte 124 satırı; 122 satırındaki
+  "aynı sürümde ayrıca BOSS-ATOLYESI" parçası 124'e taşındı). 123 ve altında atölye davranışı yok (A1 büyüsüz silah, A2 büyü seviyesi,
+  A3 faz listesi, kayıtlı canavarın şablon bağı), 124'te var. ANLATI'nın 123'üne dokunulmadı. Kodda yalnız sabit, testler ve yorumlar.
+- Kayıt: `SAVE_VERSION` 34 kalır (birlesik 33), `LOADABLE_VERSIONS` 3–34.
+- Regresyon `src/sim/bossAtolyeRegresyon.test.ts`: 121 altını aynı; 123 = güncel `birlesik` ağacının 123 imzası (`bossAtolye-altin.json`
+  `surum123`), 124 = 123. `anlati123Regresyon` (123 = 122) yeşil.
+
+## ATOLYE-BIRLESTIR: Boss atölyesi kendi kural sürümüne (2026-12-05; kural sürümü 123, kayıt sürümü 34; BOSS-ATOLYESI-124 ile kural sürümü 124)
+
+- Görev: PR #10 (`boss-atolyesi`) dalını güncel `birlesik`'e uyarla, sürüm çakışmasını çöz. Dal zaten BIRLESTIR-122 (`0996351e`) ile
+  `birlesik`'teydi (ortak kural sürümü 122, kayıt 33); dışarıda kalan tek commit belge düzeni (`f24f1356`: kısa DECISIONS girdisi,
+  `harita/belgeler/BOSS-ATOLYESI-RAPOR.md`). Rebase'de DECISIONS kısa maddeleri yanlış başlığa düştü, elle BOSS-ATOLYESI başlığına alındı.
+- Sürüm: `BOSS_ATOLYE_VERSION` 122 → 123 (`data/kural-surumu.json` `surum` 123, notta 122'den ayrı 123 satırı), `SAVE_VERSION` 33 → 34,
+  `LOADABLE_VERSIONS` 3–34 (olay biçimi 33 ile aynı). 122 ve altı savaşta A1 büyüsüz silah, A2 büyü seviyesi, A3 faz listesi ve kayıtlı
+  canavarın şablon bağı çalışmaz. Kodda yalnız sabit ve yorumlar değişti (kapılar zaten tek sabitten).
+- Bilinen etki: `birlesik`'te 122 ile kurulmuş, atölye alanı kullanan (kayıtlı canavar, `fazlar`, iki savunma) bir savaş kaydı yeniden
+  oynatılınca bu alanlar artık işlemez (o kayıtlar ortak 122 döneminden, birkaç saatlik pencere).
+- Regresyon `src/sim/bossAtolyeRegresyon.test.ts`: 121 = BOSS-ATOLYESI öncesi altın, 122 = `birlesik` `5120f17d` ağacındaki 122 imzası
+  (`bossAtolye-altin.json` `surum122`), 123 = 122.
+
 ## ALT-SINIF-KAPI-6: Serüven'de alt sınıf yuvaları ve karakter başına kapı (2026-12-05; kural sürümü 122 ve savaş kayıt sürümü değişmedi)
 
 - **Tanı:** kapının keşif bayrağı (`kapi:<alt sınıf>`) parti düzeyinde `SeruvenState.flags`'te, eşya `items`'ta; geçiş zaten karakter
@@ -47,7 +71,6 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - Girdap Ağzı ve Yürüyen Koru CR'ına dokunulmadı (kullanıcı kararı DENGE-DUZELT-2'den sonra).
 
 ## YARATIK-ONAY (2026-12-05): sekiz yeni yaratığın imzaları ve CR'leri ile füzyon 21–26 onaylandı; Girdap Ağzı ve Yürüyen Koru CR 18 → 15 (ayar geri alındı), Cellat'ın başı tek (AC 15, can 40, bulma DC 15; mekanik D7 planlı), yöre türü atlandı; ayrıntı `harita/belgeler/YENI-YARATIK-MEKANIK.md` §9
-
 ## ICERIK-DEPOYA: alt sınıf paketleri depoda (2026-12-05; kullanıcı kararı, avukat onayı; kural ve kayıt sürümleri değişmedi)
 
 - **Karar (kullanıcı, 5 Aralık 2026):** avukat 108 alt sınıflık paketi onayladı; `icerik/` paketleri depoya girer ve herkese açık
@@ -246,58 +269,14 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - Gammawyrm %6 (tur sınırı doldu; DENGE-DUZELT 3). Alphawyrm %11, Alphlet %94, Alphyr %99 (statlara dokunulmadı; DENGE-DUZELT 5).
 - Alpha Body Sweep'in seçilmemesi (Tail'i turda bire indirmek ya da YZ'nin efsanevi eylem puanlaması; DENGE-DUZELT 5).
 - Tarvok hedefi: can eki yerine hedef seviye (≈13–14) ya da vuruş (DENGE-DUZELT 6).
-## BOSS-ATOLYESI: büyüsüz silah ve büyü seviyesi bağışıklığı, çok fazlı boss, Boss atölyesi (2026-12-04; kural sürümü 122, kayıt sürümü 33)
+## BOSS-ATOLYESI: büyüsüz silah ve büyü seviyesi bağışıklığı, çok fazlı boss, Boss atölyesi (2026-12-04; kural sürümü 122, kayıt sürümü 33; BOSS-ATOLYESI-124'ten beri 124 / 34)
 
-Mekanik donmasına bilinçli istisna (kullanıcı kararı 2026-12-04). Kodda canavar ya da boss adıyla koşul yok: üç genel veri alanı canavar
-kaydında (`Monster`), kâğıt bossun profilinde (`bossProfili`) ve Game Master'ın kayıtlı canavarında. Tek sabit
-`src/battle/bossAtolyeSurum.ts` `BOSS_ATOLYE_VERSION` (122); 121 ve altı (eski kayıt, replay, sim imzaları) aynen. Şema
-`harita/belgeler/BOSS-PROFIL-SEMA.md` "BOSS-ATOLYESI".
+- Mekanik donmasına bilinçli istisna; boss/canavar adıyla kod yok, üç genel alan (`Monster`, `bossProfili`, kayıtlı canavar). Ayrıntı ve yaklaşık parçalar `harita/belgeler/BOSS-ATOLYESI-RAPOR.md`, şema `harita/belgeler/BOSS-PROFIL-SEMA.md`.
+- `buyusuzSilah` (`bagisik`/`direnc`; özgün, SRD 5.2.1'de yok): büyülü olmayan silah, silahsız vuruş ve doğal saldırının B/P/S hasarı (aynı türdeki ek zarlar dahil) 0 ya da yarı. Büyülü: büyü saldırısı, +N/eşya bağı/katalog silahı, silahı güçlendiren ya da değiştiren büyü ve özellik (`data/boss-savunma.json`), veride `buyulu` saldırı. Saldırı olmayan hasar etkilenmez; tek yol hasar profili.
+- `buyuSeviyeBagisik` N: karşı taraftan yapılış seviyesi (kullanılan slot; slotsuzda o yapımdaki seviye; cantrip 0) ≤ N büyünün o yaratığa hiçbir etkisi yok; kalıcı alan slot seviyesini taşır; dost büyüsü ve büyü olmayan güçler takılmaz.
+- `fazlar`: en çok 3 geçiş (4 faz), eşikler azalan, birikimli; fazda görsel, hız, iki savunmayı aç/kapa; eski `faz2` tek geçişli liste; Mora, Tarvok, Hex, Mühür Ruhu verisi aynı.
+- Kayıtlı canavarlar (kullanıcı kararı): silinene dek cihazda (localStorage + IndexedDB görseller), 122+ şablonun kimliğiyle savaşır, kapatılan şablon yetenekleri süzülür; savaş kaydı kendi kopyasını taşır. Dışa/içe aktarma yalnız kullanıcının kendi JSON dosyası (şema doğrulama, 50 canavar / 20 MB, çakışan kimliğe yeni kimlik, hatalı kayıt atlanıp bildirilir); oyun paket indirmez, hazır paketle gelmez.
 
-- **A1 `buyusuzSilah` (`bagisik` | `direnc`; özgün, SRD 5.2.1'de karşılığı yok):** isabetli saldırının (silah, silahsız vuruş, doğal
-  saldırı) büyülü değilse B/P/S hasarı 0 (dirençte yarı); aynı türdeki ek zarlar da (Sneak Attack, Rage, saldırı eki). Büyülü sayılan:
-  büyü saldırısı; +N ya da eşya bağı; savaşçının `buyuluSilahlar` listesindeki silah; silahı değiştiren etki (Shillelagh), `weaponPlus`
-  (Oil of Sharpness), `data/boss-savunma.json` `buyuluKaynaklar` adlı etki; saldırı/hasar bonusu ya da Radiant veren güçlendirme (Magic
-  Weapon, Sacred Weapon…); paket büyülü vuruşu (`pkMagic`); canavar saldırısında veride `buyulu`. Saldırı olmayan hasar (düşme, çarpma,
-  yüzey, alan) etkilenmez. Tek yol: hasar profili (`bossSavunma.ts` `withGuard`), ikinci hasar yolu yok.
-- **A2 `buyuSeviyeBagisik` (N, 0–9):** karşı taraftan, yapılış seviyesi (kullanılan slot; slotsuzda o yapımdaki seviye; cantrip 0) N ve
-  altı olan büyünün o yaratığa hiçbir etkisi yok (hasar, durum, süren etki, itme, ışınlanma, sürgün; büyü saldırısı ıska). Aynı
-  taraftan gelen büyü takılmaz. Komutun olayları tek süzgeçten (`spellImmuneFilter`, `commands.ts` `executeBase`), kalıcı alan tetiği
-  alanın slot seviyesiyle (`zones.ts`), işaret büyüsü ek zarı (`features.ts` `hitExtras`); günlükte `spell_immune`.
-- **A3 `fazlar` (faz listesi):** en çok 3 geçiş (toplam 4 faz), eşikler azalan; her geçiş `Faz2Block`'un bütün alanları + `gorsel`
-  (jeton), `hiz` (fark), `buyusuzSilah` (aç / `yok` ile kapat), `buyuSeviyeBagisik` (N / `null` ile kapat). Geçişler birikimli; tek
-  komutta birden çok eşik geçilirse sırayla, her biri kendi `phase_changed` olayıyla (`phase` 2–4). Eski `faz2` tek geçişli liste gibi
-  okunur; Mora, Tarvok, Hex ve Mühür Ruhu verisine dokunulmadı.
-- **A4:** hamle önizleme kartı ve günlükte neden metni, Dungeondex kartında "Savunma" ve "Fazlar", hedef çekmecesinde "Faz n/toplam"
-  ve savunma simgeleri; yapay zekâ (yalnız karar) bağışık hedefe büyüsüz silahla saldırmaz (`guardFactor`), bağışık hedefe büyü
-  atmaz, gerekirse bağışıklığın üstündeki en ucuz yuvayı dener (`sufficientSlot`).
-- **B Kayıtlı canavarlar (kullanıcı kararı 2026-12-04: bir kez kaydedilen kayıtlı kalır):** Boss atölyesi (`src/screens/BossAtolye.tsx`,
-  tembel) SRD ya da özgün canavardan (kâğıt düşmanlar hariç) ya da sıfırdan kurar; eski "sıfırdan" formu da aynı kayda yazar
-  (`formdanKayit`). Kayıt localStorage `rpg-battle-canavarlarim` (`{ surum: 1, kayitlar }`, en çok 100), görseller tarayıcıda varsa
-  IndexedDB `rpg-battle-canavar-gorsel` (kayıtta `idb:` başvurusu), yoksa gömülü; depolama dolarsa kayıt yazılmaz, hata gösterilir.
-  Can üst sınırı 999 → 2500, tek görsel 200.000 → 400.000 karakter (≤ 512 px'e küçültülür; ana + 3 faz = en çok 4 görsel).
-- **B Motor bağı (122+):** kayıtlı canavar şablonun kimliğiyle savaşır (`Monster.sablon` → savaşçının `monsterId`'si şablon, `ozel`
-  kaydın kimliği, kapatılanlar ve kendi notları; `src/battle/ozelCanavar.ts`): şablonun yetenekleri, pasifleri, efsanevi eylemleri,
-  tepkileri, büyüleri ve saldırı ekleri gelir, kapatılanlar (`kapali`) süzülür; değerler kaydın. Savaş kaydı savaşçının kopyasını
-  taşır (silinen ya da değişen kayıtlı canavar süren savaşı bozmaz). 121 ve altında kayıtlı canavar kendi kimliğiyle (şablon verisi yok).
-- **B Dışa / içe aktarma:** tek JSON (`tur: dice-and-hex-canavar-paketi`, `surum: 1`, `ad`, `canavarlar`, görseller gömülü); yalnız
-  JSON okunur, kod çalıştırılmaz; en çok 50 canavar ve 20 MB; şema temizliği (bilinmeyen alan atılır, eksik alan varsayılan);
-  saldırının şablon kaynağı dosyadan alınmaz (şablonun aynı adlı saldırısı); biçimsiz ya da çakışan kimliğe yeni `ozel-` kimliği;
-  hatalı kayıt atlanır ve nedeniyle bildirilir. Oyun hiçbir paketi kendisi indirmez ve hazır paketle gelmez.
-- **Yaklaşık / yapılmayan:** fiziksel zar kipinde A2'ye bağışık hedefin save zarı yine istenebilir (sonuç uygulanmaz); başka komutun
-  içinde yapılan tepki büyüleri (Hellish Rebuke vb.) A2 süzgecinden geçmez; bağışık hedefe atılan konsantrasyon büyüsünde konsantrasyon
-  büyücüde kalır ve büyünün büyücüye yan etkisi (Vampiric Touch iyileşmesi) kalabilir; Graze ıska hasarına A1 uygulanmaz; Irresistible
-  Offense'in (Overcome Defenses) B/P/S direncini yok sayması A1 direncini kapsamaz (yok sayma A1'den önce). Kayıtlı canavarda Multiattack yalnız saldırıların tekrar sayısıyla (şablonun
-  Multiattack planı ve "ya … ya da" seçenekleri kullanılmaz); yeniden adlandırılan saldırı şablon ekini (rider) kaybeder; "pasif"
-  kapatması şablonun bütün pasiflerini birlikte kapatır; katalog güçlerinin canavar düzeyindeki kısmı (aura, bağlı alan, Faz 2
-  eklemeleri) tek tek kapatılamaz; şablon yüzüyorsa yüzme notu (su soluma) kalır; atlama mesafesi ve Karadul CR karşılaştırması
-  şablonun DEX/CR'sine bakar.
-- **Modül döngüsü:** A'da `bossSavunma.ts` → `divine.ts` içe aktarması `features` girişinde başlatma sırasını bozdu
-  (`modulBaslatma.test.ts`); tek satırlık `activeBuffs` yerinde yazıldı.
-- **Regresyon:** `src/sim/bossAtolyeRegresyon.test.ts` (altın `src/sim/bossAtolye-altin.json`, değişiklik öncesi `eca37e68`): 121
-  imzaları (Mora, Tarvok, Hex kısa savaşı; Çöl/Kale/Mağara/Orman) altınla aynı; 122 aynı (alanlar kullanılmadığında).
-- **Testler:** `src/battle/bossAtolye.test.ts` (A), `src/app/bossAtolye.test.ts` (B model, motor bağı, paket, depolama), arayüz uçtan
-  uca `node scripts/boss-atolye-e2e.mjs [--ekran]` (şablondan kur → kaydet → yenile → duruyor → dışa aktar → sil → içe aktar → savaşa
-  ekle → savaşta), ekran görüntüsü `docs/boss-atolye/atolye.png`.
 ## DENGE-DUZELT-2: boss dengesi veriyle (2026-12-04; kural ve kayıt sürümü değişmedi)
 
 - **Parti verisi:** `boss-hedef` üyelerine 8. seviye (9'un yuvaları, 7'nin büyüleri + Guardian of Faith / Wall of Fire; SRD tablo

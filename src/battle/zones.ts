@@ -120,7 +120,7 @@ export function affects(state: BattleState, z: SpellZone, spec: ZoneSpec, c: Com
   if (spec.targets === 'allies' && c.side !== z.side) return false;
   if (spec.notCaster && c.id === z.casterId) return false;
   if (spec.gate && !globalRule(state, spec.gate)) return false;
-  // Görev BOSS-ATOLYESI (A2, 122+): büyü alanının tetiği, alanı yaratan büyünün yapım seviyesine bağışık yaratığa işlemez
+  // Görev BOSS-ATOLYESI (A2, 124+): büyü alanının tetiği, alanı yaratan büyünün yapım seviyesine bağışık yaratığa işlemez
   // (alanın zemini ve yüzeyi aynen; büyü olmayan alan: yüzey, özellik alanı takılmaz).
   if (zoneSpellImmune(state, z, c)) return false;
   return true;

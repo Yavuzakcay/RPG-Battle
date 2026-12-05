@@ -1,5 +1,5 @@
 /**
- * Görev BOSS-ATOLYESI (A3, kural sürümü 122+): faz listesi ve iki savunmanın savaşçıya kopyalanması (canavar kaydı, `bossProfili`,
+ * Görev BOSS-ATOLYESI (A3, kural sürümü 124+): faz listesi ve iki savunmanın savaşçıya kopyalanması (canavar kaydı, `bossProfili`,
  * Game Master'ın kayıtlı canavarı aynı yoldan). Faz görseli kurulumda çözülür (`boss-gorsel.json` anahtarı → `public/` yolu; yol ya
  * da data URL olduğu gibi); faz olayı görsel taşımaz, reducer savaşçının kopyasından okur (replay veri dosyasından bağımsız). Saf.
  */
@@ -36,7 +36,7 @@ export const fazGorselOk = (g: string): boolean => isPath(g) || !!bossGorsel(g)?
 /** Savunma ve faz alanları olan kaynak (canavar kaydı ya da boss profili). */
 export interface BossGuardSource { fazlar?: FazBlock[]; buyusuzSilah?: BuyusuzSilah; buyuSeviyeBagisik?: number }
 
-/** Savaşçıya kopyalanacak alanlar (122+ çağıran kapılar). */
+/** Savaşçıya kopyalanacak alanlar (124+ çağıran kapılar). */
 export function bossGuardsOf(src: BossGuardSource): Partial<Combatant> {
   return {
     ...(src.fazlar?.length ? { fazlar: src.fazlar.map((f) => { const g = fazGorselSrc(f.gorsel); const { gorsel: _g, ...rest } = f; return { ...rest, ...(g ? { gorsel: g } : {}) }; }) } : {}),
@@ -45,12 +45,12 @@ export function bossGuardsOf(src: BossGuardSource): Partial<Combatant> {
   };
 }
 
-/** 121 ve altı savaşta bu görevin alanları taşınmaz. */
+/** 123 ve altı savaşta bu görevin alanları taşınmaz. */
 export function stripBossGuards(c: Combatant): Combatant {
   if (c.fazlar === undefined && c.buyusuzSilah === undefined && c.buyuSeviyeBagisik === undefined && c.buyuluSilahlar === undefined) return c;
   const { fazlar: _f, buyusuzSilah: _b, buyuSeviyeBagisik: _s, buyuluSilahlar: _m, ...rest } = c;
   return rest;
 }
 
-/** Savaşçının faz geçişleri (122+): `fazlar`, yoksa tek geçişli liste gibi `faz2`. */
+/** Savaşçının faz geçişleri (124+): `fazlar`, yoksa tek geçişli liste gibi `faz2`. */
 export const fazlarOf = (c: Pick<Combatant, 'fazlar' | 'faz2'>): FazBlock[] => c.fazlar ?? (c.faz2 ? [c.faz2] : []);

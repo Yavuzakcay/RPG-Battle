@@ -1,6 +1,6 @@
 /**
- * Görev BOSS-ATOLYESI (kural sürümü 122): büyüsüz silaha bağışıklık/direnç (A1), büyü seviyesi bağışıklığı (A2), çok fazlı boss ve
- * faz görseli (A3). Her maddede 122 davranışı ve 121'de (eski kayıt/replay) çalışmaması.
+ * Görev BOSS-ATOLYESI (kural sürümü 124; BOSS-ATOLYESI-124 öncesi 123): büyüsüz silaha bağışıklık/direnç (A1), büyü seviyesi bağışıklığı (A2), çok fazlı boss ve
+ * faz görseli (A3). Her maddede 124 davranışı ve 123'de (eski kayıt/replay) çalışmaması.
  */
 import { describe, expect, it } from 'vitest';
 import { getMonster, type FazBlock, type Monster } from '../data';
@@ -31,17 +31,17 @@ const swing = (opt: AttackOption, foe: Partial<Combatant>, me: Partial<Combatant
 };
 
 describe('BOSS-ATOLYESI: sürüm', () => {
-  it('tek sabit 122, güncel sürüm; 121 kapalı', () => {
-    expect(BOSS_ATOLYE_VERSION).toBe(122);
-    expect(CURRENT_RULES).toBeGreaterThanOrEqual(122);
-    expect(bossAtolyeOn({ kuralSurumu: 122 })).toBe(true);
-    expect(bossAtolyeOn({ kuralSurumu: 121 })).toBe(false);
+  it('tek sabit 124, güncel sürüm; 123 kapalı', () => {
+    expect(BOSS_ATOLYE_VERSION).toBe(124);
+    expect(CURRENT_RULES).toBeGreaterThanOrEqual(124);
+    expect(bossAtolyeOn({ kuralSurumu: 124 })).toBe(true);
+    expect(bossAtolyeOn({ kuralSurumu: 123 })).toBe(false);
     expect(bossAtolyeOn({})).toBe(false);
   });
 });
 
 describe('A1: büyüsüz silaha bağışıklık / direnç', () => {
-  it('sıradan silah: bağışıkta 0, dirençte yarı; neden olayda; 121\'de tam hasar', () => {
+  it('sıradan silah: bağışıkta 0, dirençte yarı; neden olayda; 123\'de tam hasar', () => {
     const full = swing(sword, {});
     expect(full.hit).toBe(true);
     expect(full.appliedDamage).toBeGreaterThan(0);
@@ -52,7 +52,7 @@ describe('A1: büyüsüz silaha bağışıklık / direnç', () => {
     const res = swing(sword, { buyusuzSilah: 'direnc' });
     expect(res.appliedDamage).toBe(Math.floor(full.appliedDamage / 2));
     expect(res.guard).toBe('direnc');
-    const old = swing(sword, { buyusuzSilah: 'bagisik' }, {}, 121);
+    const old = swing(sword, { buyusuzSilah: 'bagisik' }, {}, 123);
     expect(old.appliedDamage).toBe(full.appliedDamage);
     expect(old.guard).toBeUndefined();
   });
@@ -105,7 +105,7 @@ describe('A1: büyüsüz silaha bağışıklık / direnç', () => {
     expect(run(undefined).appliedDamage).toBe(0);
     expect(run(undefined).guard).toBe('bagisik');
     expect(run(true).appliedDamage).toBeGreaterThan(0);
-    expect(run(undefined, 121).appliedDamage).toBeGreaterThan(0);
+    expect(run(undefined, 123).appliedDamage).toBeGreaterThan(0);
   });
 
   it('saldırı olmayan hasar etkilenmez (Game Master can ayarı / alan hasarı)', () => {
@@ -116,7 +116,7 @@ describe('A1: büyüsüz silaha bağışıklık / direnç', () => {
 });
 
 describe('A2: büyü seviyesi bağışıklığı', () => {
-  it('cantrip (0) bağışık hedefte etkisiz: ıskaya çevrilir, `spell_immune` olayı; 121\'de vurur', () => {
+  it('cantrip (0) bağışık hedefte etkisiz: ıskaya çevrilir, `spell_immune` olayı; 123\'de vurur', () => {
     const a = caster({ spellNames: ['Fire Bolt'] });
     const now = arena(a, [['B', { buyuSeviyeBagisik: 0 }, o(5, 3)]]);
     const evs = now.do({ type: 'cast_spell', actorId: 'A', spellName: 'Fire Bolt', targetId: 'B' });
@@ -126,7 +126,7 @@ describe('A2: büyü seviyesi bağışıklığı', () => {
     expect(h.hit).toBe(false);
     expect(describeEvent(evs.find((e) => e.type === 'spell_immune') as BattleEvent, now.state)).toBeTruthy();
     now.replays();
-    const old = arena(a, [['B', { buyuSeviyeBagisik: 0 }, o(5, 3)]], { rules: 121 });
+    const old = arena(a, [['B', { buyuSeviyeBagisik: 0 }, o(5, 3)]], { rules: 123 });
     old.do({ type: 'cast_spell', actorId: 'A', spellName: 'Fire Bolt', targetId: 'B' });
     expect(old.c('B').hp).toBeLessThan(60);
   });
@@ -157,7 +157,7 @@ describe('A2: büyü seviyesi bağışıklığı', () => {
     expect(spellImmuneTo(r.state, r.c('B'), 'enemies', 1)).toBe(false);
     expect(spellImmuneTo(r.state, r.c('B'), 'party', 5)).toBe(true);
     expect(spellImmuneTo(r.state, r.c('B'), 'party', 6)).toBe(false);
-    expect(spellImmuneTo({ ...r.state, kuralSurumu: 121 }, r.c('B'), 'party', 1)).toBe(false);
+    expect(spellImmuneTo({ ...r.state, kuralSurumu: 123 }, r.c('B'), 'party', 1)).toBe(false);
   });
 
   it('kalıcı alan yapım seviyesini taşır; yüzey etkilenmez', () => {
@@ -243,8 +243,8 @@ describe('A3: çok fazlı boss ve faz görseli', () => {
     expect(Dc(r.state).effects?.some((e) => e.id === 'faz2:D')).toBe(true);
   });
 
-  it('121\'de `fazlar` ve savunmalar savaşçıya geçmez', () => {
-    const { state } = fight(boss(FAZLAR, { buyusuzSilah: 'bagisik', buyuSeviyeBagisik: 3 }), 121);
+  it('123\'de `fazlar` ve savunmalar savaşçıya geçmez', () => {
+    const { state } = fight(boss(FAZLAR, { buyusuzSilah: 'bagisik', buyuSeviyeBagisik: 3 }), 123);
     expect(Dc(state).fazlar).toBeUndefined();
     expect(Dc(state).buyusuzSilah).toBeUndefined();
     expect(Dc(state).buyuSeviyeBagisik).toBeUndefined();
@@ -268,11 +268,11 @@ describe('A4: yapay zekâ (yalnız karar)', () => {
     }
     return chooseCommand(r.state);
   };
-  it('büyüsüz silaha bağışık hedefe büyülü silahı seçer; 121 sürümünde eski seçim (en yüksek ortalama)', () => {
+  it('büyüsüz silaha bağışık hedefe büyülü silahı seçer; 123 sürümünde eski seçim (en yüksek ortalama)', () => {
     const now = pick();
     expect(now.type).toBe('attack');
     expect((now as { option: AttackOption }).option.label).toBe('Dagger +1');
-    const old = pick(121);
+    const old = pick(123);
     expect((old as { option: AttackOption }).option.label).toBe('Longsword');
   });
   it('büyü seviyesi bağışıklığına yetecek en ucuz slot adayı; düşük slotla etkisiz büyü seçilmez', () => {
@@ -280,7 +280,7 @@ describe('A4: yapay zekâ (yalnız karar)', () => {
     const r = arena(a, [['B', { buyuSeviyeBagisik: 1, hp: 80, maxHp: 80 }, o(5, 3)]]);
     expect(sufficientSlot(r.state, r.c('A'), 1, [r.c('B')])).toBe(2);
     expect(sufficientSlot(r.state, r.c('A'), 2, [r.c('B')])).toBeNull();
-    expect(sufficientSlot({ ...r.state, kuralSurumu: 121 }, r.c('A'), 1, [r.c('B')])).toBeNull();
+    expect(sufficientSlot({ ...r.state, kuralSurumu: 123 }, r.c('A'), 1, [r.c('B')])).toBeNull();
     const cmd = chooseCommand(r.state);
     if (cmd.type === 'cast_spell') expect(cmd.slotLevel ?? 1).toBeGreaterThanOrEqual(2);
     const best = scoredCandidates(r.state, r.c('A')).scored[0];

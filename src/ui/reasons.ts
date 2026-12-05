@@ -65,7 +65,7 @@ export function saveWhyParts(why: ReadonlyArray<{ kip: 'adv' | 'dis'; key: strin
   return { kind: adv.length ? 'adv' : 'dis', names: uniq((adv.length ? adv : dis).map(label)).join(', ') };
 }
 
-/** Görev BOSS-ATOLYESI (122+): savunma nedeni ve özellik satırları (`data/neden-metinleri.json` `bossSavunma`). */
+/** Görev BOSS-ATOLYESI (124+): savunma nedeni ve özellik satırları (`data/neden-metinleri.json` `bossSavunma`). */
 export type DefenseKey = 'silahBagisik' | 'silahDirenc' | 'buyuBagisik' | 'ozellikBuyu' | 'ozellikBuyuSifir' | 'faz';
 export function defenseReason(key: DefenseKey, lang: Lang, vars: Record<string, string | number> = {}): string {
   const row = T.bossSavunma[key] as Row;

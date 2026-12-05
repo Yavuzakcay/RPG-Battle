@@ -198,7 +198,7 @@ export function hitExtras(
   // Görev SORCERER: saldırının kendi ek zarı (True Strike).
   if (w?.hitExtra) add(w.hitExtra.label, w.hitExtra.expr, w.hitExtra.type);
   const c = actor.concentration;
-  // Görev BOSS-ATOLYESI (A2, 122+): işaret büyüsünün (Hex, Hunter's Mark) ek zarı bağışık hedefe işlemez.
+  // Görev BOSS-ATOLYESI (A2, 124+): işaret büyüsünün (Hex, Hunter's Mark) ek zarı bağışık hedefe işlemez.
   if (c && c.targetId === target.id && spellOf(c.spell)?.mechanics.kind === 'mark' && !spellImmuneTo(state, target, actor.side, c.slotLevel)) {
     const m = spellOf(c.spell)?.mechanics;
     // Foe Slayer (Görev F): zar d10.
@@ -331,7 +331,7 @@ export function weaponAttackEvents(
   // Kuyruk 19 (SRD Underwater Combat): tamamen su altındaki yaratık Fire hasarına dirençli.
   const tprof1 = k19i && isUnderwater(state, target) && !tprof0.resistances.includes('fire') ? { ...tprof0, resistances: [...tprof0.resistances, 'fire'] } : tprof0;
   // Görev P7: büyüsüz saldırıya direnç (büyülü vuruş aşar).
-  // Görev BOSS-ATOLYESI (A1, 122+): büyüsüz silah savunması (B/P/S bağışıklığı ya da direnci; aynı türdeki ek zarlar da).
+  // Görev BOSS-ATOLYESI (A1, 124+): büyüsüz silah savunması (B/P/S bağışıklığı ya da direnci; aynı türdeki ek zarlar da).
   const guard = strikeGuard(state, target, magicalOption(state, actor, option));
   const tprof = withGuard(nonmagicalProfile(actor, target, dmgType, tprof1, !!option.spell), guard);
   const adjusted = result.hit ? adjustDamage(rawDamage, dmgType, tprof) : { amount: 0, note: null };
@@ -388,7 +388,7 @@ export function weaponAttackEvents(
     bonus = { ...bonus, extras: [...bonus.extras, { label: oh.label, rolls: od.rolls, raw: od.total, applied: oa.amount, type: oh.type, note: oa.note }] };
   }
   if (brutal && result.hit) bonus = { ...bonus, extras: [...bonus.extras, brutalExtra(target, dmgType ?? '', result.critical, rng, profileOf(target), actor)] };
-  // Görev BOSS-ATOLYESI (A1, 122+): B/P/S türündeki ek zarlar (Sneak Attack, Colossus Slayer, Brutal Strike…) da savunmaya.
+  // Görev BOSS-ATOLYESI (A1, 124+): B/P/S türündeki ek zarlar (Sneak Attack, Colossus Slayer, Brutal Strike…) da savunmaya.
   if (guard && result.hit) bonus = { ...bonus, extras: guardExtras(bonus.extras, guard, profileOf(target)) };
   // Hedefin isabet tepkisi (Görev R1): Shield/Parry ıskalatabilir; Uncanny Dodge, Deflect Attacks hasarı azaltır.
   const melee = !option.ranged;

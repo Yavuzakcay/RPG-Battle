@@ -1,6 +1,6 @@
 /**
  * Görev BOSS-ATOLYESI (B): kayıtlı canavar modeli (şablondan kayıt, motor kaydı, CR, paket) ve depolama (localStorage + görsel
- * deposu). Motor bağı kural sürümü 122+: savaşçının `monsterId`'si şablon, kapatılan yetenekler süzülür.
+ * deposu). Motor bağı kural sürümü 124+: savaşçının `monsterId`'si şablon, kapatılan yetenekler süzülür.
  */
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { getMonster } from '../data';
@@ -20,7 +20,7 @@ import { customMonster } from './setup';
 import { CR_STEPS } from '../rules/crEstimate';
 
 const IMG = 'data:image/webp;base64,AAAA';
-const battle = (k: KayitliCanavar, v = 122): { s: BattleState; c: Combatant } => {
+const battle = (k: KayitliCanavar, v = 124): { s: BattleState; c: Combatant } => {
   const c0 = combatantFromMonster(kayittanCanavar(k), { id: 'B', kuralSurumu: v });
   const s = startBattle('w', 'd-z-zemin', [mk('A', { ownerId: 'p1', hp: 30, maxHp: 30 }), c0], () => 0.5, { map: { id: 'col' }, kuralSurumu: v }).state;
   return { s, c: s.combatants.B as Combatant };
@@ -70,7 +70,7 @@ describe('BOSS-ATOLYESI B: şablondan kayıt', () => {
   });
 });
 
-describe('BOSS-ATOLYESI B: motor bağı (122+)', () => {
+describe('BOSS-ATOLYESI B: motor bağı (124+)', () => {
   it('şablonun kimliğiyle savaşır; değerler kayıttan, savunmalar ve fazlar kopya', () => {
     const k = { ...sablondanKayit(getMonster('lich'), 'ozel-5'), ad: 'Kara Büyücü', hp: 999, ac: 19, buyusuzSilah: 'bagisik' as const,
       fazlar: [{ esik: 0.5, ac: 1, gorsel: IMG }] };
@@ -114,8 +114,8 @@ describe('BOSS-ATOLYESI B: motor bağı (122+)', () => {
     expect(c.speed).toBe(40);
   });
 
-  it('121 savaşında kayıtlı canavar kendi kimliğiyle (şablon verisi yok)', () => {
-    const { c } = battle(sablondanKayit(getMonster('lich'), 'ozel-9'), 121);
+  it('123 savaşında kayıtlı canavar kendi kimliğiyle (şablon verisi yok)', () => {
+    const { c } = battle(sablondanKayit(getMonster('lich'), 'ozel-9'), 123);
     expect(c.monsterId).toBe('ozel-9');
     expect(c.ozel).toBeUndefined();
   });
