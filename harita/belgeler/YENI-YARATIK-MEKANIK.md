@@ -208,3 +208,8 @@ Kayıt sürümü 33 aynı (yeni olay yok). Hızlı regresyon `src/sim/anlati123R
 - **Planlı (tek satır):** Polymorph'un arayüzde biçim seçicisi yok (motor kendiliğinden seçer); füzyon Polymorph'ta yalnız
   komutun `choice` alanıyla. Fener ışığı, renk değiştirme ve Karın Kayması yukarıdaki tabloda.
 - Testler `src/battle/fuzyonBicim.test.ts`, `src/battle/desert.test.ts`, `src/sim/anlati123Regresyon.test.ts`.
+- **Doğrulama:** typecheck ve build (ana parça 475,98 kB) temiz. src/battle, src/sim, src/data, src/dungeondex, src/journey,
+  `as2.test`, `srdIds.test` ve biçim seçici arayüz testleri: 419 dosya, 5011 test; 6 kırmızı. Biri bu işten: `src/data/fuzyon.test.ts`
+  "havuza girmez" beklentisi kullanıcı kararıyla güncellendi (veri farkı). Biri test turu sürerken dosya değiştiği için kırmızı
+  (`fuzyonBicim.test.ts`; tek başına yeşil). Dördü `origin/birlesik`'te de kırmızı, bu işle ilgisiz: `freeHexHizli` (yüzey dolgusu 0,26),
+  `k43multihex` (YZ çok altıgen hedef sırası), `mc6Jeton` (jeton özeti altını), `haleVaryant` (Celestial halesiz sprite sayısı).
