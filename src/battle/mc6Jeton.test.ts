@@ -15,7 +15,8 @@ const mc = (classes: ClassEntry[], extra: Partial<CharacterSheet> = {}): Charact
 
 describe('MC6 tek sınıflı jeton değişmez', () => {
   it('9216 ırk × soy × sınıf × cinsiyet × seviye × alt sınıf jetonu MC6 öncesiyle aynı', () => {
-    expect(jetonOzeti()).toEqual({ sayi: 9216, ozet: 'a2de287d' });
+    // KIRMIZI-ALTINLAR-YENILE: eski a2de287d işlenmemiş çalışma kopyasındandı; ce62beb5'in kendi ağacı da 4ccbe421 verir.
+    expect(jetonOzeti()).toEqual({ sayi: 9216, ozet: '4ccbe421' });
   });
   it('tek sınıflı sayfa görünüm sayfasının kendisi', () => {
     const s = base({ classId: 'fighter', level: 5 });
