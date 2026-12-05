@@ -1,4 +1,164 @@
-# Sahne katmanı: ön inceleme (SAHNE-ON-INCELEME)
+# SAHNE-ON-İNCELEME: Serüven sahne ve diyalog altyapısı
+
+Durum: salt okuma incelemesi, ikinci tur (2026-12-05, `birlesik` @ `eca37e68`). Kod, veri, DECISIONS.md, kural sürümü ve kayıt sürümü değişmedi. Seçenek biçimi ve altı slot önerisi kullanıcı onayı bekliyor.
+
+**Önceki inceleme ile ilişki.** Bu adla 2026-11-22 tarihli, satır referanslı ayrıntılı bir inceleme vardı; değiştirilmeden **Ek A**'ya taşındı (satır numaraları ve sürüm sayıları o günün). Bu ana gövde onu 12-05 tasarım kararlarıyla (seçenek biçimi, `izinliBeceriler`, yazarın verdiği `hizalanma`, Düzen seçeneği yok) günceller ve 3–5 sayfalık özettir. 11-22'den beri değişenler: Hizalanma artık her zaman açık (ALIGNMENT-HER-ZAMAN-ACIK; Ek A §3.3'teki "başta kapalı" durumu geçersiz), ana parça ≈436 → ≈476 kB, AYRIM S3 (slot kaydı, `SeruvenState.roster`) hâlâ yapılmadı, şehir görünümünün hiçbir yerleşiminde görsel yok (`data/sehir-gorunum.json` `gorsel` alanı yok, `public/yerlesim/` yok).
+
+## 0. Kısa sonuç
+
+- Sahne işi **savaş motoruna (Command → execute → Events → reducer) değil, Serüven katmanına** (`src/journey/`) aittir. Serüven zaten aynı kalıbı kendi olaylarıyla kullanıyor (`executeSeruven` / `reduceSeruven` / `replaySeruven`).
+- **Kural sürümü gerekmez** (savaşa dokunulmaz). **Kayıt sürümü de gerekmez**: Serüven kaydı olay günlüğüdür, yeni olay türleri ve `SeruvenState`'e isteğe bağlı alanlar eski kayıtları bozmaz (K47 `konum`/`saat` gibi). Yalnız sahne kaydı biçimi bir gün kırılırsa `sahneSurum` alanı eklenir.
+- Yeniden kullanılacak en güçlü parçalar: `bestSkill` (partinin en iyi becerisi), `link_check` kalıbı (zar → olay → bayrak), `flags`, pasif Algı (`passiveHints`), Hizalanma (`addFree`), görevler (`quests`), yerleşim hub'ı ve `SehirGorunum` düğümleri.
+- En büyük boşluklar: diyalog düğüm motoru, sahne veri şeması + doğrulama, sahne ekranı, sahne içi yürünebilir alan. A* yürüme kodu (`src/world/walk.ts`) **dünya ızgarasına bağlı**; sahne için önce parametrelenmesi gerekir.
+
+## 1. Mevcut yapı taşları
+
+| Yapı taşı | Yer | Yeniden kullanım | Boşluk |
+|---|---|---|---|
+| Beceri sınavı (`link_check`) | `src/journey/seruven.ts` (`case 'link_check'`, olay `seruven_link_checked`) | Kalıp aynen: komut zarı taşır (`roll`), motor `bestSkill` ile partinin en iyisini ekler, olay `total/dc/success/by` yazar. Elle/otomatik zar arayüzde. | Tek üyeye bağlı sınav yok (hep partinin en iyisi); avantaj/dezavantaj, Heroic Inspiration, yardım yok. Sahnede "konuşan kahraman" seçimi gerekir. |
+| `bestSkill(state, skills)` | `seruven.ts` | `izinliBeceriler` listesinde en iyi bonus: birebir bu. `combatantFromSheet` + `skillBonus` üzerinden (uzmanlık, alt soy etkisi dahil). | Üye kimliğini döndürmüyor (yalnız ad); kahraman bazlı sürüm (`skillOf(member, skill)`) küçük ek. |
+| Kırmızı/beyaz kontrol | `roam.ts` `world_check` (kırmızı bir kez, beyaz `checkSignature` değişince: seviye, eşya, parti) | Sahne sınavının tekrar kuralı için hazır model (seçenekte `tur`). | — |
+| Pasif Algı | `src/world/roam.ts` `passiveHints` (10 + Algı ≥ `pasifEsik`) | Sahnede gizli nesne/ipucu için aynı formül; `src/battle/hiddenObjects.ts` savaştaki karşılığı. | Sahneye özgü değil; küçük ortak yardımcıya (`pasifDeger(state, beceri)`) çıkarılmalı. |
+| Bayraklar | `SeruvenState.flags`, `JourneyState.flags`, `BattleState.flags` (savaş sonu `battle_result.flags` → Serüven) | Sahne koşulu (`kosul.bayrak`) ve sonucu (`sonuc.bayrak`) doğrudan buraya. Savaştan sahneye köprü hazır. | Bayrak silme yok (yalnız ekleme, `Set`); düz dize ad alanı yok. Öneri: `sahne:`, `bilgi:` önekleri; silme gerekirse ayrı olay. |
+| Hizalanma | `src/rules/alignment.ts` (`addFree(a, eksen, miktar, …)`, `addEvent`), değer `SavedCharacter.hizalanma` (`src/rules/builder.ts`), Moral bağı `src/rules/alignmentMoral.ts` `applyAlignAct` | İd/Ego/Süperego seçenekleri `addFree` ile eksen kaydırır; günlüğe gerekçe düşer. | Serüven kodu `hizalanma`'yı hiç okumuyor/yazmıyor; `JourneyMember` yalnız `sheet` + `status` kopyası, karakter listesine geri yazım yok. **Determinizm:** günlük kimliği `Date` + modül sayacı (`alignment.ts` `entryId`), replay'de farklı kimlik çıkar → olay kimliği ve Serüven saati (`clock`) dışarıdan verilmeli (isteğe bağlı `id` parametresi, küçük ek). Hizalanma profil düzeyinde (`features.ts` `alignmentEnabled`), Serüven anahtarı değil. |
+| Moral | `src/journey/moral.ts` (`moralDeltas`, `moralStatuses`), ev kuralı `moralSistemi` | Başarısız sınav / vicdan çatışması Moral kaybı olarak sonuç türü olabilir; `alignmentMoral.ts` bağı hazır. | Sahne kaynaklı Moral olayı yok; mevcut `seruven_moral` olayı yeniden kullanılabilir. |
+| Dünya A* | `src/world/walk.ts` `findPath` (8 yön, ikili yığın, köşe kesme yasağı, RLE ızgara), `snap`, `roam.ts` (`world_walk`, `nodeTapAction`), `worldData.ts` `inPolygon` | Algoritma doğrudan uygun; dünya ızgarası 429×188 telefonda çalışıyor, sahne ızgarası (1920×1080, 16 px → 120×68) bunun ≈%10'u. | Izgara modül düzeyinde sabit JSON'dan (`yurume-izgara.json`), `costs` önbelleği tekil. Sahne için `findPathOn(grid, from, to)` biçiminde ızgaradan bağımsız çekirdek gerekir (davranış değişmeden refaktör, test `roam.test.ts`). |
+| Serbest gezinti | `roam.ts` komutları, `SeruvenState.konum/saat` | Sahneye giriş düğümü dünyadan (`hublar`, `kontroller`) açılabilir; saat ilerlemesi sahnede de kullanılabilir. | — |
+| Yerleşim hub'ı | `src/yerlesim/yerlesim.ts`, `src/screens/YerlesimHub.tsx`, durum `SeruvenState.yerlesim` | Sahne "hub'ın bir binası" olarak girer; han/dükkân/görev bölümleri sahne sonuçlarına bağlanabilir. | Görevler (`Gorev`) tek adımlı (al → hedef düğüm → ödül); NPC yer tutucu. |
+| Şehir görünümü | `src/yerlesim/sehirGorunum.ts` (`dugumHedefi` → `tur: 'npc'`), `src/screens/SehirGorunum.tsx` | **En doğal giriş noktası**: bugün `npc` düğümü yalnızca "NPC" yazısı gösteriyor (`SehirGorunum.tsx:37`). Sahne prototipi buraya `tur: 'sahne'` ile bağlanır. | Düğüm → sahne eşlemesi yok. |
+| Serüven kaydı | `src/app/seruvenSave.ts` (yolculuk dosyasında `seruven` olay dizisi, `replaySeruven`) | Sahne olayları aynı günlüğe; replay ücretsiz gelir. | Günlük uzarsa boyut; sahne olayları küçük tutulmalı (metin değil kimlik). |
+| Keşif oturumu (altıgen) | `src/app/seruvenBattle.ts` `yerlesimSession`, savaşta `explore_move` | Alternatif: sahneyi altıgen savaş haritasında düşmansız keşif olarak açmak (jeton, kamera hazır). | Kullanıcı kararı "ayrı detaylı üstten sahne" yönünde; altıgen keşif yedek seçenek (bkz. §6). |
+
+## 2. Eksikler ve boyut tahmini
+
+| Eksik | Boyut | Modül önerisi |
+|---|---|---|
+| Diyalog düğüm motoru (koşul, seçenek, sınav, sonuç) | Orta | `src/sahne/diyalog.ts` (saf): `secenekler(state, dugum)`, `secimSonucu(state, secim, roll)` → Serüven olayları |
+| Sahne veri şeması + doğrulama | Orta | `src/sahne/sema.ts` (tip + `sahneHatalari(sahne)`), veri `data/sahne/<id>.json`, test `src/sahne/sahneVeri.test.ts` (bütün dosyalar `import.meta.glob`) |
+| Serüven entegrasyonu (komut/olay) | Küçük | `seruven.ts`'e yalnız yönlendirme (`case 'sahne_*': return sahneExec(...)`), gövde `src/sahne/komut.ts` (hapis örneğindeki gibi ayrı dosya) |
+| Bilgi defteri | Küçük | Ayrı yapı gerekmez: `bilgi:<id>` bayrakları + `data/sahne/bilgi.json` (TR/EN başlık/metin). Ekran listesi sahne parçasında. |
+| Görev günlüğü | Orta | `quests` genişletilir: `Record<id, 'taken'|'done'>` yanına isteğe bağlı `asama` (zincir). Veri `data/sahne/gorevler.json` ya da `yerlesim.json` `gorevler`'e `asamalar`. Eski görevler aynen. |
+| Sahne ekranı (görsel, karakter, NPC/nesne tıklama, diyalog paneli) | Büyük | `src/screens/sahne/SahneEkrani.tsx` (tembel), `DiyalogPaneli.tsx`, `BilgiDefteri.tsx`; CSS ayrı |
+| Yürünebilir alan verisi | Orta | **Çokgenler JSON'da** (`yurunur`, `engel`; 0–1), yüklemede `inPolygon` ile ızgaraya dökülür ve önbelleğe alınır (Ek A §1.3: maske PNG testte okunamaz, editörde çizilemez). `walk.ts` çekirdeği `src/world/astar.ts`'ye çıkarılır. Kamera `src/world/camera.ts` `WORLD` sabitine bağlı → dünya boyutu parametre. |
+| NPC/nesne yerleştirme | Küçük | Sahne JSON'unda `x,y` (0–1, `SehirGorunum` ile aynı biçim) + etkileşim yarıçapı; görsel `public/sahne/<id>/*.webp` |
+| Sahne aracı (editör) | Orta (sonraya) | İlk adımda yok; `npm run seruven-dugum` kalıbında koordinat betiği (`npm run sahne-nokta -- <sahne> <öğe> <x> <y>`), sonra geliştirici sayfası `/onizleme-sahne.html` (tıkla → koordinat, diyalog ağacı görünümü) |
+
+## 3. Mimari
+
+- **Yer:** Serüven katmanı. Sahne durumu `SeruvenState.sahne?: { id: string; dugum: string; konum?: [number, number] } | null` (yerleşimdeki `yerlesim` alanı gibi). Komutlar: `sahne_gir`, `sahne_sec` (`secenek`, `uye`, `roll?`), `sahne_cik`. Olaylar: `seruven_sahne` (giriş/çıkış/düğüm), `seruven_sahne_sinav` (`link_checked` biçimi), ödül/bayrak/XP için mevcut olaylar ya da tek `seruven_sahne_sonuc` yaması (hapisteki `SeruvenPatch` kalıbı).
+- **Savaş sonucu:** `sonuc.savas` mevcut düğüm savaşı yolundan (`seruvenBattle.ts`, `battle_result`) girer; sahne yalnız "savaşa git" olayı üretir, dönüşte bayrakla devam düğümü seçilir.
+- **Zar:** Rng enjeksiyonu kuralına uyar: komut `roll` taşır (link_check gibi); otomatik zarda arayüz `seededRng` ile atar. Sahne motoru `Math.random` çağırmaz.
+- **Hizalanma:** sahne sonucu `hizalanma: { duzen, iyilik }` olayda taşınır (veri sonradan değişse de replay aynı). AYRIM S3'e dek `SeruvenState.sahne.egilim` sayacına yazılır; S3'ten sonra konuşan kahramana `addFree` (deterministik kimlik ile) ve Moral açıkken `applyAlignAct`. Karaktere kalıcı yazım ayrı karar (§6).
+- **Yürüyüş kayda girmez** (kamera gibi yalnız arayüz durumu); sahneye dönüşte giriş noktasında başlanır, günlük şişmez. `sahne_yuru` komutu bu yüzden yok.
+- **AYRIM S3 bağı:** Hizalanmayı "konuşan kahramana" yazmak slot kahramanı (`SERUVEN-AYRIM.md` S3, `roster`) ister. S1–S5 S3'ten bağımsız; hizalanmayı karaktere yazan adım S3'ten sonra (S3'ten önce yazılırsa göç iki kez yapılır).
+- **Kural/kayıt sürümü:** S1–S5 hiçbiri gerektirmez. `JOURNEY_VERSION` (2) değişmez; yeni olaylar bilinmeyen eski istemcide zaten yok. Yalnız sahne verisi sonradan değişip eski kaydın düğüm kimliği kaybolursa: kayıtta sahne düğümü bulunamazsa sahnenin başına dön (geriye uyum kuralı, test ister).
+- **Paket sınırı:** ana parça ≈476/500 kB. Bütün sahne kodu, verisi ve metni Serüven parçasının da dışında **ayrı tembel parça** (`lazy(() => import('./screens/sahne/SahneEkrani'))`); veri `import.meta.glob('../../data/sahne/*.json')` ile sahne başına. `seruven.ts`'e yalnız ince yönlendirme ve tipler girer (Serüven parçası, ana parça değil). Ana parçaya hiçbir şey eklenmemeli; build sonu `paket-siniri.mjs` denetler.
+- **Metin düzeni:** Arayüz kabuğu ("Bilgi defteri", "Sınav: {beceri} DC {dc}", "Başarısız") `strings.ts` + `strings.en.ts` (Serüven bölümü). **Sahne/diyalog metni JSON'da `{ tr, en }`** (yerleşim, Serüven düğümleri, görevler gibi); strings dosyalarına girmez, yoksa ana parça şişer. EN eksikse TR gösterilir ve test uyarır.
+
+## 4. Veri şeması taslağı
+
+`data/sahne/han-ornek.json`:
+
+```json
+{
+  "id": "han-ornek",
+  "ad": { "tr": "Paslı Çapa Hanı", "en": "The Rusty Anchor Inn" },
+  "gorsel": "sahne/han-ornek.webp",
+  "boyut": [1920, 1080],
+  "giris": { "x": 0.5, "y": 0.9 },
+  "yurume": { "hucre": 16, "yurunur": [[[0.05, 0.55], [0.95, 0.55], [0.95, 0.98], [0.05, 0.98]]],
+              "engel": [[[0.40, 0.60], [0.55, 0.60], [0.55, 0.70], [0.40, 0.70]]] },
+  "ogeler": [
+    { "id": "hanci", "tur": "npc", "ad": { "tr": "Hancı Merta", "en": "Merta the Innkeeper" },
+      "x": 0.62, "y": 0.41, "jeton": "npc/hanci.webp", "diyalog": "hanci-1" },
+    { "id": "sandik", "tur": "nesne", "ad": { "tr": "Kilitli sandık", "en": "Locked chest" },
+      "x": 0.18, "y": 0.66, "gizli": { "pasif": "perception", "esik": 13 }, "diyalog": "sandik-1" }
+  ],
+  "dugumler": {
+    "hanci-1": {
+      "konusan": "hanci",
+      "metin": { "tr": "Merta tezgâhı siliyor: \"Kaybolan kervanı soruyorsan, bedeli var.\"", "en": "…" },
+      "secenekler": [
+        { "slot": "id", "metin": { "tr": "Tezgâhı devir, kesesini kap.", "en": "…" },
+          "hizalanma": { "duzen": -3, "iyilik": 0 }, "sonuc": { "savas": "han-kavga", "bayrak": ["sahne:han-kavga"] } },
+        { "slot": "ego", "metin": { "tr": "Bedeli söyle, sonra bakarız.", "en": "…" },
+          "hizalanma": { "duzen": 0, "iyilik": -2 }, "sonuc": { "git": "hanci-pazarlik" } },
+        { "slot": "superego", "metin": { "tr": "Kervandakilerin aileleri bekliyor.", "en": "…" },
+          "hizalanma": { "duzen": 0, "iyilik": 3 }, "sonuc": { "git": "hanci-yumusar" } },
+        { "slot": "sahne", "metin": { "tr": "[İkna] Seni şehir muhafızından korurum.", "en": "…" },
+          "sinav": { "beceri": "persuasion", "dc": 14, "izinli": ["persuasion", "deception"] },
+          "basari": { "git": "hanci-anlatir", "bilgi": ["kervan-yonu"], "xp": 50 },
+          "basarisiz": { "git": "hanci-kapanir", "bayrak": ["sahne:hanci-kizgin"] } },
+        { "slot": "guclu", "metin": { "tr": "[Kendi becerin] …", "en": "…" },
+          "sinav": { "kahraman": "enIyi", "dc": 15 },
+          "basari": { "git": "hanci-anlatir" }, "basarisiz": { "git": "hanci-kapanir" } },
+        { "slot": "bilgi", "kosul": { "bayrak": ["bilgi:kervan-muhur"] },
+          "metin": { "tr": "Mühürdeki kurt başını tanıyorum.", "en": "…" },
+          "sonuc": { "git": "hanci-anlatir", "odul": { "gold": 20 } } }
+      ]
+    }
+  }
+}
+```
+
+Sonuç türleri: `git` (düğüm), `sahne` (başka sahne), `cik`, `savas` (Serüven savaş kimliği: sim senaryosu ya da `<sefer>:<düğüm>`), `bayrak`, `bilgi` (bilgi defterine; `bilgi:` bayrağı), `odul` (`gold`, `potions`, `items` SRD kimliği), `xp`, `gorev` (`{ id, asama }`), `moral` (±), `hasar` (zar; 0 HP'de ölüm kuralı Serüven'in mevcut yolu), `kilit` (bu seçenek bir daha açılmaz). Koşul: `bayrak`, `yokBayrak`, `esya`, `gorev`, `seviye`, `irk`, `sinif`.
+
+**Doğrulama kuralları** (`sahneHatalari`, test bütün dosyaları tarar):
+1. `id` = dosya adı; düğüm, öğe, bilgi ve görev kimlikleri benzersiz; her `git`/`diyalog` var olan düğüme, her `sahne` var olan sahneye, her `savas` var olan senaryoya gider.
+2. Düğüm başına en çok 6 seçenek; slot başına en çok 1; `id/ego/superego` seçeneklerinde `sinav` yok ve `hizalanma` zorunlu; `superego` yalnız `iyilik > 0`, `duzen` 0; `id` `duzen < 0`; `ego` `iyilik < 0` (öneri kuralı; onaydan sonra kesinleşir). Düzen yönünde seçenek yok.
+3. `sinav.beceri` ve `izinli` SRD beceri kimliği; DC 5–30; `sinav` varsa `basari` + `basarisiz` zorunlu, `sonuc` yok.
+4. `bilgi` slotu `kosul.bayrak` içinde en az bir `bilgi:` bayrağı ister.
+5. Her `metin`/`ad` `{ tr, en }` dolu (EN boşsa uyarı, hata değil).
+6. Erişilemeyen düğüm uyarısı; çıkışı olmayan döngü (hiçbir yolda `cik`/`sahne`/`savas` yok) hata.
+7. Öğe koordinatı 0–1 ve yürünebilir hücreye en çok N hücre uzaklıkta (`snap` yarıçapı); çokgenler kapalı, en az 3 nokta, 0–1 içinde; giriş noktası yürünebilir ve her öğeye A* yolu var.
+
+## 5. Adım planı
+
+Hiçbir adım kural sürümü ya da kayıt sürümü gerektirmez (§3). Her adımda hafif doğrulama: typecheck, ilgili testler, build.
+
+| Adım | İş | Dosyalar | Bağımlılık | Test |
+|---|---|---|---|---|
+| **S1** Şema + doğrulama + örnek veri | Tipler, `sahneHatalari`, tek han sahnesi (görselsiz yer tutucu) | `src/sahne/sema.ts`, `data/sahne/han-ornek.json`, `src/sahne/sahneVeri.test.ts` | — | Bütün sahne dosyaları hatasız; bozuk fikstürler (`src/sahne/fixtures/`) her kuralı tetikler |
+| **S2** Diyalog motoru (saf) | Koşul süzme, slot açma (6, 5 kahramana göre), sınav (bestSkill + izinli; kahraman seçimi), sonuç → olay listesi | `src/sahne/diyalog.ts`, `src/sahne/diyalog.test.ts`; `bestSkill`'e üye kimliği döndüren yardımcı | S1 | `scripted` zarla başarı/başarısızlık, koşul, bilgi slotu, hizalanma değeri |
+| **S3** Serüven entegrasyonu | `sahne_gir/sec/cik`, olaylar, reducer, replay; eğilim sayacı; `busy` korumaları (sahnedeyken dünya/yerleşim komutu yok) | `src/sahne/komut.ts`, `seruven.ts` (yönlendirme + `SeruvenState.sahne`) | S2 | Replay = canlı durum; eski kayıt (sahne alanı yok) açılır; savaş sonucuyla dönüş |
+| **S4** En küçük çalışan dilim: sahne ekranı (yürümesiz) | Statik görsel, öğelere dokun → diyalog paneli, sınav zarı (otomatik/elle), bilgi defteri listesi; `SehirGorunum` `npc` düğümünden giriş (`data/sehir-gorunum.json` düğümüne `sahne` alanı) | `src/screens/sahne/*.tsx` (tembel), `strings.ts`/`strings.en.ts` kabuk metinleri | S3 | Tek arayüz testi (dokun → seç → bayrak), tek ekran görüntüsü; paket ölçümü (ana parça değişmemeli) |
+| **S5** Sahne içi yürüme | `walk.ts` çekirdeğini ızgaradan ayır (`findPathOn`), sahne ızgarası, karakter jetonu yürür, öğeye yaklaşınca etkileşim | `src/world/walk.ts` (refaktör), `src/sahne/yurume.ts`, `scripts/sahne-izgara.py` | S4 | `roam.test.ts`/`world.test.ts` aynen geçer (davranış değişmez); sahne ızgarası testi |
+| **S6** Görev günlüğü | Çok aşamalı görev, günlük ekranı, sahne sonucu `gorev` | `yerlesim.ts` `Gorev.asamalar?`, `src/sahne/gorev.ts` | S3 | Eski tek adımlı görevler aynen; aşama ilerlemesi |
+| **S7** Gizli öğe ve pasif Algı, eşya koşulu, hasar sonucu | Ortak `pasifDeger`, `gizli` öğeler | `src/sahne/diyalog.ts`, `roam.ts` (yardımcıyı paylaş) | S4 | Eşik altı/üstü |
+| **S8** Araç | E0: yalnız JSON + doğrulama + `#dugum` benzeri nokta aracı; E1: tembel `#sahne-editor` (görsel yükle, çokgen çiz, nokta koy, A* önizleme, JSON indir; Ek A §6.2). Görsel hattı `npm run sahne-gorsel` (`scripts/sehir-gorunum.mjs` kopyası, `public/sahne/`) | `scripts/sahne-nokta.mjs`, `src/screens/sahne/Editor.tsx` | S4, S5 | — |
+| **S8b** Hizalanma ve Moral bağı | Konuşan kahramana `addFree` (dışarıdan `id`/`zaman`), `applyAlignAct` | `src/rules/alignment.ts` (isteğe bağlı parametre), `src/sahne/komut.ts` | S3 + **AYRIM S3** | Replay'de aynı günlük kimlikleri |
+| **S9** Çoğaltma | 2–3 sahne daha (dükkân, tapınak, lağım girişi), çeviri, denge (XP/ödül tablosu veride) | `data/sahne/*.json` | S1–S7 | Veri testi |
+
+## 6. Riskler ve kullanıcıdan gereken kararlar
+
+**Riskler**
+- `walk.ts` refaktörü dünya yürüyüşünü bozabilir: davranışı değiştirmeyen ayırma + mevcut testler şart (S5).
+- Hizalanma şu an yalnız karakterde; Serüven parti kopyası değişince karakter listesindeki karakterle ayrışır.
+- Serüven olay günlüğü büyüyor; sahne olaylarında metin değil kimlik saklanmalı.
+- Sahne görselleri (üstten detaylı çizim) üretim yükü: şehir görünümünün 12 yerleşiminde de görsel hâlâ yok. Görselsiz yer tutucu (düz renk + çokgen çizimi + öğe simgesi) ile başlanmalı.
+- Editör en pahalı arayüz işi; içerik depoda mı yerelde mi (mobilde `icerik/` yok, AS2'deki sorun) kararı editörün biçimini belirler.
+- Yazım yükü: altı slotlu düğüm başına 6 metin × 2 dil; EN'i ertelemek mümkün (uyarı).
+- "Başarısızlık ölüm olabilir": Serüven'de savaş dışı ölüm yolu yalnız Moral ölümünde var; `hasar` sonucunun 0 HP davranışı tanımlanmalı.
+
+**Kararlar**
+1. Altı slot önerisi ve hizalanma yönleri (İd→Kaos, Ego→Kötülük, Süperego→yalnız İyilik, Düzen yok) onaylanıyor mu? Değerler sabit mi (ör. ±3) yoksa sahne yazarı mı belirler?
+2. Sınavı kim atar: partinin en iyisi (bugünkü `link_check`) mi, oyuncunun seçtiği konuşan kahraman mı? Slot 5 "kendi güçlü becerisi" hangi kahramanın?
+3. Başarısız sınav tekrar denenebilir mi (`link_check` gibi uzun dinlenmeden sonra) yoksa kalıcı mı kapanır?
+4. Sahne içinde değişen hizalanma/XP/eşya Serüven bitince karakter listesine yazılsın mı?
+5. Sahne görünümü: ayrı üstten görsel + serbest yürüme (öneri) mi, yoksa mevcut altıgen keşif haritası (`yerlesimSession`) mi? İkincisi yürüme ve jetonu bedava verir, Disco Elysium havası zayıflar.
+6. Sahnede zaman ilerler mi (`saat`)? Gece/gündüz sahne metnini değiştirir mi?
+7. İlk prototip sahnesi: hangi yerleşimin hanı (öneri: örnek kasaba, `kasaba-han` düğümü)?
+8. Çevrimiçi odada sahne: yalnız tek cihaz (öneri, ilk sürüm) mi?
+9. Sahne içeriği nerede yaşar: depoda (`data/sahne/`, öneri) mi, içe aktarılan yerel içerik mi?
+10. Hizalanmayı karaktere yazan adım AYRIM S3'ü (slot kaydı) bekleyecek mi, yoksa S3'ten önce geçici olarak parti kopyasına mı yazılsın?
+
+---
+
+# Ek A: 2026-11-22 ayrıntılı inceleme (aynen)
+
+Aşağıdaki metin önceki sürümdür; satır numaraları, kural sürümü (103), `SAVE_VERSION` (25) ve paket boyutu (≈436 kB) o günün. Ana gövdeyle çeliştiği yerde ana gövde geçerlidir.
+
+## Sahne katmanı: ön inceleme (SAHNE-ON-INCELEME)
 
 Salt okuma incelemesi, 2026-11-22, `birlesik` @ `ed5d1e39`. Kod, veri, görsel ve test değişmedi; bu belge tek çıktı.
 Test/build çalıştırılmadı. Proje taslağı (`claude/seruven-diyalog-sistemi-taslak.md`) bu oturumdan erişilemedi; görev
@@ -11,7 +171,7 @@ NPC/nesneye dokunulur, diyalog ve beceri sınavı olur; bilgi defteri ve görev 
 ölüm, işi yapamama); kazanım hikâye ilerlemesi, XP ya da bilgi. Sahneleri kullanıcı sahne editörüyle doldurur.
 3D/giydirme yok.
 
-## Kısa sonuç
+### Kısa sonuç
 
 **Yapılabilir; motor işi küçük, asıl iş içerik ve editör.** Serüven zaten komut → olay → reducer + replay kalıbında
 (`src/journey/seruven.ts:234` `executeSeruven`, `:393` `reduceSeruven`, `:457` `replaySeruven`) ve K47 dünya
@@ -42,7 +202,7 @@ görsel). Tahmini **6–8 prompt**; savaş/ölüm dalı, bilgi defteri arayüzü
 
 ---
 
-## 1. Dünya yürüme altyapısı
+### 1. Dünya yürüme altyapısı
 
 ### 1.1 Ne var
 
@@ -90,7 +250,7 @@ yeniden boyutlanınca veri bozulmaz); ızgara hücresi `boyut`'tan türetilir.
 Derinlik (Disco Elysium'daki gibi uzağa giden karakterin küçülmesi): isteğe bağlı `olcek: { ust: 0.7, alt: 1.0 }`
 (y'ye göre doğrusal jeton ölçeği). Yalnız görünüm; S2b'de.
 
-## 2. Sınav ve bayrak altyapısı
+### 2. Sınav ve bayrak altyapısı
 
 ### 2.1 Ne var
 
@@ -140,7 +300,7 @@ Sonuc = { git?: DugumId, bayrak?: string[], bilgi?: string[], xp?, altin?, esya?
   kararına bağlı.
 - **İşi yapamama**: `kapat: true` → diyalog düğümü kilitlenir (bayrak `sahne:<id>/<dugum>:kapali`).
 
-## 3. Hizalanma
+### 3. Hizalanma
 
 ### 3.1 Hazır giriş noktaları
 
@@ -173,7 +333,7 @@ Sonuc = { git?: DugumId, bayrak?: string[], bilgi?: string[], xp?, altin?, esya?
   Hizalanma Kaotik'e kayar. Veride yuva başına varsayılan + seçenek başına ezme (`egilim`) önerilir. → Karar 1.
 - Moral kapalıyken `applyAlignAct(..., ctx: null)` Moral'sız çalışır (`alignmentMoral.ts:41` imzası `ctx | null`).
 
-## 4. Bilgi defteri ve görev günlüğü
+### 4. Bilgi defteri ve görev günlüğü
 
 | Var olan | Uygun mu |
 |---|---|
@@ -192,7 +352,7 @@ Sonuc = { git?: DugumId, bayrak?: string[], bilgi?: string[], xp?, altin?, esya?
   ikinci görev sistemi kurulmaz.
 - Arayüz: defter Serüven ekranında tembel panel (Bilgiler / Görevler sekmeleri).
 
-## 5. Kayıt ve olay modeli
+### 5. Kayıt ve olay modeli
 
 ### 5.1 Hangi model
 
@@ -229,7 +389,7 @@ SeruvenState.bilgi?: Array<{ id, sahne, gun }>
 - AYRIM S3 ile ilişki: alanlar isteğe bağlı olduğundan bugünkü tek yuvaya da eklenebilir; ama Hizalanma (§3.2) slot
   kahramanı gerektirir. **S1–S3 S3'ten bağımsız, S4b (Hizalanma bağı) S3'ten sonra.**
 
-## 6. Sahne editörü
+### 6. Sahne editörü
 
 ### 6.1 Depodaki benzer araçlar
 
@@ -254,7 +414,7 @@ SeruvenState.bilgi?: Array<{ id, sahne, gun }>
 **Öneri:** E0 → E1; diyalog başta JSON'da (doğrulama testi hatayı satırıyla söyler, `check:icerik` kalıbı). E2 ancak
 ilk 2–3 sahneden sonra, gerçek ihtiyaç görülünce.
 
-## 7. Görsel hattı
+### 7. Görsel hattı
 
 | Konu | Bugün | Sahne önerisi |
 |---|---|---|
@@ -266,7 +426,7 @@ ilk 2–3 sahneden sonra, gerçek ihtiyaç görülünce.
 | Testler | Görsel testlere girmez (CLAUDE.md) | Test yalnız dosya adını listeler (`import.meta.glob`), çokgen verisini denetler |
 | Darboğaz kanıtı | 12 yerleşimin 12'si `gorsel: null` (`data/sehir-gorunum.json`) | Yer tutucu zorunlu: görsel yoksa düz renk + çokgen çizimi (şehir `onFail` → eski hub `SehirGorunum.tsx:4` kalıbı) |
 
-## 8. Mobil / dokunmatik
+### 8. Mobil / dokunmatik
 
 | Parça | Kaynak | Sahnede |
 |---|---|---|
@@ -278,7 +438,7 @@ ilk 2–3 sahneden sonra, gerçek ihtiyaç görülünce.
 | Hareketi azalt | WorldMapViewer'da nabız/geçiş yok (`:4-5`) | Yürüyüş animasyonu yerine anında yer değiştirme |
 | Dikey ekran | Savaş: `scaleScreen` (`ui/camera.ts:9-11`) | Görsel yüksekliğe sığar, yatay kaydırma; kamera karaktere yumuşak izler |
 
-## 9. Eksik listesi ve adım planı
+### 9. Eksik listesi ve adım planı
 
 ### 9.1 Eksikler
 
@@ -327,7 +487,7 @@ eğilim sayacını değiştirir, Persuasion sınavı zar ister, başarıda bilgi
 6. yuva ikinci NPC'de bu bilgiyle açılır; kayıt kapatılıp açılınca (replay) aynı durum. Savaş, ölüm, Hizalanma'ya
 yazma ve editör dilimin dışında.
 
-## 10. Karar bekleyen sorular
+### 10. Karar bekleyen sorular
 
 | # | Soru | Önerim |
 |---|---|---|
