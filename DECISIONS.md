@@ -2,6 +2,25 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## HAVA-H3-EK: kapalı mekân muafiyeti, Volkan kıvılcımı, yağmurda aktif Algı (2026-12-05; kural sürümü 125 aynı, kayıt sürümü 34)
+
+1. **Kapalı mekân muafiyeti.** Tavan altındaki altıgende hava işlemez (`src/battle/hava.ts` `havaKapali`). Tavan mevcut veriden
+   ve `ceilingFt` sırasıyla okunur: altıgen `tavan`, oda tavanı (`dikey.odalar`), `tavanBolge`, sonra varyantın `tavanFt`'si.
+   Açık üstlü iç mekânlar (Portal Salonu, Lav Tapınağı, Volkanik Demirhane) tavansızdır, muaf değildir.
+   - Saldırıda (sis/kar, kum, fırtına, rüzgâra karşı, kum rüzgârı menzil eki) iki uç da tavan altındaysa hava yoktur. Biri açıktaysa hava işler (`havaArada`; ⚠ yorum: atış havadan geçer).
+   - Kar zorlu zemini, uçuşta fırtına ×2 ve kum fırtınasında Gizlen avantajı altıgen/yer başınadır.
+   - Tur başında şimşek, zehir ve spor tavan altındaki yaratığa işlemez. Yağmur yalnız açıktaki alev altıgenlerini söndürür.
+   - Tamamen kapalı harita (`tavanFt`): Game Master seçicisinde hava varsayılan kapalıdır. "Kapalı mekânda da uygula" açılırsa `map.weatherIndoor` olur ve muafiyet kalkar (Game Master kararı önde). Karma haritada anahtar yok, muafiyet altıgen başına.
+   - Görsel aynı kurala bağlı (`src/ui/weather/weatherMask.ts`): kapalı haritada katman çizilmez, karmada tavan altı CSS maskesiyle gizlenir.
+   - 124 ve altında mekanik zaten yok. Hava seçilmeyen savaşta hiçbir şey değişmez, bu yüzden dört klasik senaryoda 125 = 124 aynen (`src/sim/havaRegresyon.test.ts`).
+2. **Volkan kıvılcımı hava değil.** `sparks` `data/hava.json` `eski.efektler`'den çıktı. Volkan haritalarına (Lav Adaları iki varyant, Portal Salonu, Lav Tapınağı, Kanyon Köprüsü, Volkanik Demirhane) ve aynı nitelikteki Derinlikler Lav Salonu'na yerel ortam efekti olarak geri kondu (origin/birlesik'teki yerinde). Hava seçiminden bağımsız hep çizilir. `scripts/hava-eski.mjs` artık hava sayılmayan türleri `data/hava-eski.json`'dan düşürür (idempotent). 124 ve altında efekt listesi aynı.
+3. **Yağmurda Algı −5 pasif ve aktif** (kullanıcı kararı 2026-12-05). Tek sorgu: `stealth.ts` `rainPenalty`.
+   - Pasifte puandan, Aramada (`executeSearch`) zara −5. Gizlenen yaratık, gizli alan ve tuzak karşılaştırmasında aranan yere göre uygulanır; olaydaki `total` zar toplamı kalır.
+   - Yalnız görmeye dayalı Algıda uygulanır. Blindsight/Truesight (`sightSenseFt`) menzilinde ve iki uç tavan altındaysa ceza yok. Aramada aktif −5, loş ışık/hafif örtünün ikinci zarıyla birikir (kullanıcı "zara −5" dedi).
+   - Hava etkileri yeni turun başında işler, 1. turda yok (test).
+
+Testler `src/battle/havaEk.test.ts`.
+
 ## HAVA-H3: hava mekaniği ve eski hava kurallarının tek yere taşınması (2026-12-05; kural sürümü 125, kayıt sürümü 34, değişmedi)
 
 - Kullanıcı kararları (2026-12-05): hava yalnız Game Master seçer (`map.weather`); seçilmediyse harita saf oynanır. 125+ savaşta haritanın

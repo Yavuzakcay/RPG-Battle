@@ -30,6 +30,8 @@ import { canControl, fail, finish, isIntangible, isTargetable, type CommandResul
 import { vortexBlocks, zoneMoveCost, zoneStepEvents } from './zones';
 import { monsterStepEvents } from './monsterSteps';
 import { applyEvents, speedHexes } from './reduce';
+import { havaOn } from './havaSurum';
+import { havaKapali } from './hava';
 import { burnEffect, enterHexEvents, isRiskyHex, mapEnterCost, ruleOf, stuckInBog, stormNow } from './maprules';
 import { islandOf, jumpPath, jumpRisk, lavaLine, lavaOver, rollJump } from './jumprisk';
 import { auraSlows, auraStepEvents, opportunityAttacks, withPos } from './features';
@@ -337,6 +339,8 @@ function hexCostFn(state: BattleState, actor: Combatant, dyn?: AltRef): (h: Offs
   // Kuyruk U1a (sürüm 61+): süzülen lav altıgenine girmez (zorlu zemin ve diğer yer etkileri uçan gibi).
   const hov = flying && hovers(actor);
   const stormFly = flying && !aloft && stormNow(state);
+  // Görev HAVA-H3-EK (125+): tavan altında fırtına uçuşu yavaşlatmaz.
+  const havaUnder = (h: Offset) => stormFly && havaOn(state) && havaKapali(state, h);
   // Second-Story Work (Thief) ve Spider Climb (Görev K9c): tırmanma ek maliyeti yok.
   const climber = climbs(actor, state);
   const slowed = auraSlows(state, actor);
@@ -517,7 +521,7 @@ function hexCostFn(state: BattleState, actor: Combatant, dyn?: AltRef): (h: Offs
     // Terrain)"; parantezdeki 2 ek ft zorlu arazinin kendi ekini içerir): sürünme zemine 1 ekler (normal 1 → 2, zorlu 2 → 3);
     // 100 ve altı ×2 (zorluda 4).
     const crawlAdd = crawling && crawl101;
-    const slow = (slowed(h) ? 2 : 1) * (dragging ? 2 : 1) * (crawling && !crawlAdd ? 2 : 1) * (stormFly ? 2 : 1);
+    const slow = (slowed(h) ? 2 : 1) * (dragging ? 2 : 1) * (crawling && !crawlAdd ? 2 : 1) * (stormFly && !havaUnder(h) ? 2 : 1);
     const c101 = cost !== null && crawlAdd ? cost + 1 : cost;
     return c101 === null ? null : c101 * slow * (grip ? 2 : 1) * climbStep;
   };

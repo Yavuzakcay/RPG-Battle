@@ -241,6 +241,7 @@ import { glyphLabel } from './ui/glyph/glyphs';
 import { ResourceChip, iconed, plain, sharedIcons } from './ui/ResourceChip';
 import { te99On } from './battle/te99Surum';
 import { havaOn } from './battle/havaSurum';
+import { weatherMask } from './ui/weather/weatherMask';
 import { SIMSEK_NOTU } from './battle/havaTur';
 import { withOldWeatherEffects } from './map/havaEski';
 
@@ -970,6 +971,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   // Görev HAVA-H3: 125+ savaşta haritanın hava efektleri çizilmez (hava Game Master'ın seçimi); 124 ve altında eski yerlerinde.
   const mapEffects = useMemo(() => (!variant || !state.map ? [] : havaOn(state) ? variant.effects ?? [] : withOldWeatherEffects(state.map.id, variant.id, variant.effects ?? [])),
     [variant, state.map?.id, state.kuralSurumu]);
+  // Görev HAVA-H3-EK: hava görseli tavan altındaki altıgenlerde çizilmez (mekanikle aynı kural).
+  const wMask = useMemo(() => weatherMask(state), [state.map?.id, state.map?.variantId, state.map?.weather, state.map?.weatherIndoor, state.kuralSurumu]);
   const [fxOn, setFxOn] = useEffectsSetting();
   // Kuyruk 15 K15C: yüzey sprite animasyonu (ayar + hareketi azalt; sekme gizliyken durur) ve tek seferlik patlamalar.
   const [spriteAnim, setSpriteAnim] = useSpriteAnimSetting();
@@ -2227,10 +2230,11 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
             <EffectsLayer effects={mapEffects} tiles={state.map.tiles} mirrored={state.map.mirrored} enabled={fxOn} density={fxDensity} />
           </Suspense>
         )}
-        {state.map?.weather && (
+        {state.map?.weather && wMask !== 'none' && (
           <Suspense fallback={null}>
             <WeatherLayer weather={state.map.weather} base={BASE} animate={fxOn && spriteAnim && !reduceMotion && !tabHidden} strikes={strikes}
-              win={cam.big ? { x: cam.cam.x * cam.k, y: cam.cam.y * cam.k, w: cam.screen.w, h: cam.screen.h } : null} />
+              win={cam.big ? { x: cam.cam.x * cam.k, y: cam.cam.y * cam.k, w: cam.screen.w, h: cam.screen.h } : null}
+              mask={wMask ? { image: wMask, size: cam.big ? { w: cam.world.w * cam.k, h: cam.world.h * cam.k } : null } : null} />
           </Suspense>
         )}
         <svg viewBox={`0 0 ${cam.world.w} ${cam.world.h}`} width={cam.big ? cam.world.w * cam.k : box.w} height={cam.big ? cam.world.h * cam.k : box.h} className={`layer${tabHidden || !spriteAnim ? ' sprites-paused' : ''}`} role="img" aria-label={B.mapLabel}>

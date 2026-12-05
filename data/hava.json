@@ -6,10 +6,10 @@
   "yerTutucuPx": 256,
   "hazir": false,
   "eski": {
-    "_aciklama": "HAVA-H3: haritadan data/hava-eski.json'a taşınan hava tanımları (scripts/hava-eski.mjs). `kurallar`: hava kuralı kimlikleri; `ruzgarBagli`: bu kurallardan biri olan varyantta `wind` de hava sayılır (kum/kar fırtınasının yönü; Ork Kampı'nın çadır yangını rüzgârı kalır); `efektler`: hava amaçlı tuval efekt türleri (yerel efektler kalır: lavGlow, flicker, waveGlint, bubbles, iceGlint, lightShafts, heatHaze, drip, crystalFlicker, birdShadow).",
+    "_aciklama": "HAVA-H3: haritadan data/hava-eski.json'a taşınan hava tanımları (scripts/hava-eski.mjs). `kurallar`: hava kuralı kimlikleri; `ruzgarBagli`: bu kurallardan biri olan varyantta `wind` de hava sayılır (kum/kar fırtınasının yönü; Ork Kampı'nın çadır yangını rüzgârı kalır); `efektler`: hava amaçlı tuval efekt türleri (yerel efektler kalır: sparks (HAVA-H3-EK: Volkan ve Lav Salonu kıvılcımı yerel ortam, hava değil), lavGlow, flicker, waveGlint, bubbles, iceGlint, lightShafts, heatHaze, drip, crystalFlicker, birdShadow).",
     "kurallar": ["fog", "snowfall", "sandstorm", "storm"],
     "ruzgarBagli": ["sandstorm", "storm"],
-    "efektler": ["rain", "lightning", "fog", "groundFog", "snow", "sandstorm", "dust", "sparks", "motes", "fireflies", "fallingLeaves", "leaves"]
+    "efektler": ["rain", "lightning", "fog", "groundFog", "snow", "sandstorm", "dust", "motes", "fireflies", "fallingLeaves", "leaves"]
   },
   "mekanik": {
     "_aciklama": "HAVA-H3 (kural sürümü 125): havanın mekaniği. Her hava bir Game Master anahtarına (`anahtar`, data/kural-kontrol.json, global, sürüm 125) bağlı; kapalıyken hava yalnız görsel. `kurallar`: hava seçilince savaşa eklenen harita kuralları (mevcut fog/snowfall/sandstorm/wind kodu; varyantta aynı kimlikli kural varsa varyantınki kalır, `wind` için şiddet yüksek olan). Yağmur ve Fırtına: pasif Algı −5 (hafif örtü gibi; başka hafif örtüyle birikmez), tur başında alev yüzeyleri (fire, burningWeb; çadır yangını hariç) söner: yağmurda altıgenlerin yarısı (yukarı yuvarlanır), fırtınada hepsi. Fırtına ayrıca stormRules davranışı (menzilli saldırı dezavantajı, uçuş ×2) ve tur başı şimşek (d6 ≥ `simsek.esik`: herkese WIS save, başarısızsa 1 tur Frightened). Zehir: tur başı herkese `hasar` poison, CON save'de yarı. Spor: tur başı CON save, başarısızsa 1 tur Poisoned. Bağışıklık mevcut veriden (zehir hasarı, Poisoned/Frightened durum bağışıklığı).",
