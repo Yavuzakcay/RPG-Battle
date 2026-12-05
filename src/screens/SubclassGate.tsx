@@ -4,7 +4,8 @@
  * (pencere kapanır, kartta düğme kalır). Tanımı yüklenmemiş paket alt sınıfı ve kapısı yazılmamış alt sınıf için hiçbir şey
  * çizilmez (`openSubclassGates` onları vermez).
  */
-import { useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { getLang, t } from '../i18n';
 import { kapiOf } from '../journey/altSinifKapi';
 import { openSubclassGates, type SeruvenCommand, type SeruvenState } from '../journey/seruven';
@@ -16,6 +17,9 @@ export function SubclassGate(props: { state: Pick<SeruvenState, 'items' | 'flags
   const gates = openSubclassGates(state, member);
   // Pencere kapıya ilk ulaşıldığında kendiliğinden açık; "Şimdi değil" bu oturumda kapatır (kartta düğme kalır).
   const [closed, setClosed] = useState<string | null>(null);
+  // Pencere parti çubuğunun yığın bağlamından çıkıp `document.body`'ye (haritanın üstüne) taşınır; sunucu çiziminde (test) yerinde.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => { setMounted(true); }, []);
   const sub = gates[0];
   if (!sub) return null;
   const G = t().seruven.gate;
@@ -28,7 +32,7 @@ export function SubclassGate(props: { state: Pick<SeruvenState, 'items' | 'flags
   const broken = def ? notWorkingCount(def) : 0;
   return <>
     {' '}<button type="button" className="cta" onClick={() => setClosed(null)}>✦ {G.open}</button>
-    {open && (
+    {open && onTop(mounted, (
       <div className="subclass-gate-back">
         <section className="panel subclass-gate" role="dialog" aria-modal="true" aria-label={G.title(member.name)}>
           <h3>{G.title(member.name)}</h3>
@@ -43,6 +47,9 @@ export function SubclassGate(props: { state: Pick<SeruvenState, 'items' | 'flags
           </div>
         </section>
       </div>
-    )}
+    ))}
   </>;
 }
+
+const onTop = (mounted: boolean, node: ReactNode): ReactNode =>
+  mounted && typeof document !== 'undefined' ? createPortal(node, document.body) : node;
