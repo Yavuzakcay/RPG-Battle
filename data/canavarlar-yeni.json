@@ -2028,57 +2028,57 @@
    "name": "Maelstrom Maw",
    "size": "H",
    "ac": 19,
-   "hp": 278,
+   "hp": 210,
    "speed": 5,
    "swim": 20,
    "avatar": "boss/maelstrom-maw.webp",
    "abilities": {
-    "str": 26,
+    "str": 24,
     "dex": 8,
-    "con": 26,
+    "con": 25,
     "int": 4,
     "wis": 14,
     "cha": 8
    },
    "saves": {
-    "str": 14,
-    "con": 14,
-    "wis": 8
+    "str": 12,
+    "con": 12,
+    "wis": 7
    },
    "skills": {
-    "perception": 8
+    "perception": 7
    },
    "darkvision": 60,
-   "cr": "18",
+   "cr": "15",
    "multiattack": true,
    "attacks": [
     {
      "name": "Bite",
-     "bonus": 14,
-     "damage": "21 (2d12 + 8) Piercing damage.",
-     "damageDice": "2d12+8",
+     "bonus": 12,
+     "damage": "26 (3d12 + 7) Piercing damage.",
+     "damageDice": "3d12+7",
      "damageType": "piercing",
-     "rider": "The target has the Grappled condition (escape DC 21)",
+     "rider": "The target has the Grappled condition (escape DC 19)",
      "ranged": false,
      "reachFt": 10,
      "repeat": 2
     },
     {
      "name": "Tendril",
-     "bonus": 14,
-     "damage": "21 (3d8 + 8) Bludgeoning damage.",
-     "damageDice": "3d8+8",
+     "bonus": 12,
+     "damage": "25 (4d8 + 7) Bludgeoning damage.",
+     "damageDice": "4d8+7",
      "damageType": "bludgeoning",
-     "rider": "The target has the Grappled condition (escape DC 21)",
+     "rider": "The target has the Grappled condition (escape DC 19)",
      "ranged": false,
      "reachFt": 15,
-     "repeat": 2
+     "repeat": 1
     },
     {
      "name": "Anchor Fling",
-     "bonus": 14,
-     "damage": "19 (2d10 + 8) Bludgeoning damage.",
-     "damageDice": "2d10+8",
+     "bonus": 12,
+     "damage": "23 (3d10 + 7) Bludgeoning damage.",
+     "damageDice": "3d10+7",
      "damageType": "bludgeoning",
      "ranged": true,
      "range": [
@@ -2088,7 +2088,7 @@
      "repeat": 0
     }
    ],
-   "traits": "Amphibious, Legendary Resistance (3/Day), Maelstrom, Swallow. Multiattack: The Maelstrom Maw makes two Bite attacks and two Tendril attacks.",
+   "traits": "Amphibious, Legendary Resistance (2/Day), Maelstrom, Swallow. Multiattack: The Maelstrom Maw makes two Bite attacks and one Tendril attack.",
    "unsupported": [
     "Trait: Amphibious"
    ],
@@ -2097,19 +2097,19 @@
    "riders": {
     "Bite": {
      "grapple": {
-      "escapeDc": 21,
+      "escapeDc": 19,
       "restrained": false,
       "maxSize": "L"
      },
-     "text": "The target has the Grappled condition (escape DC 21)",
+     "text": "The target has the Grappled condition (escape DC 19)",
      "status": "uygulandı"
     },
     "Tendril": {
      "grapple": {
-      "escapeDc": 21,
+      "escapeDc": 19,
       "restrained": false
      },
-     "text": "The target has the Grappled condition (escape DC 21)",
+     "text": "The target has the Grappled condition (escape DC 19)",
      "status": "uygulandı"
     }
    },
@@ -2120,34 +2120,34 @@
    "name": "Walking Grove",
    "size": "H",
    "ac": 19,
-   "hp": 278,
+   "hp": 210,
    "speed": 40,
    "avatar": "boss/walking-grove.webp",
    "abilities": {
-    "str": 26,
+    "str": 24,
     "dex": 8,
-    "con": 26,
+    "con": 25,
     "int": 4,
     "wis": 14,
     "cha": 8
    },
    "saves": {
-    "str": 14,
-    "con": 14,
-    "wis": 8
+    "str": 12,
+    "con": 12,
+    "wis": 7
    },
    "skills": {
-    "perception": 8
+    "perception": 7
    },
    "darkvision": 60,
-   "cr": "18",
+   "cr": "15",
    "multiattack": true,
    "attacks": [
     {
      "name": "Branch Slam",
-     "bonus": 14,
-     "damage": "19 (2d10 + 8) Bludgeoning damage.",
-     "damageDice": "2d10+8",
+     "bonus": 12,
+     "damage": "23 (3d10 + 7) Bludgeoning damage.",
+     "damageDice": "3d10+7",
      "damageType": "bludgeoning",
      "ranged": false,
      "reachFt": 15,
@@ -2155,20 +2155,20 @@
     },
     {
      "name": "Root Lash",
-     "bonus": 14,
-     "damage": "21 (3d8 + 8) Bludgeoning damage.",
-     "damageDice": "3d8+8",
+     "bonus": 12,
+     "damage": "25 (4d8 + 7) Bludgeoning damage.",
+     "damageDice": "4d8+7",
      "damageType": "bludgeoning",
-     "rider": "The target has the Grappled condition (escape DC 21) and the Restrained condition while grappled",
+     "rider": "The target has the Grappled condition (escape DC 19) and the Restrained condition while grappled",
      "ranged": false,
      "reachFt": 10,
-     "repeat": 2
+     "repeat": 1
     },
     {
      "name": "Boulder Throw",
-     "bonus": 14,
-     "damage": "19 (2d10 + 8) Bludgeoning damage.",
-     "damageDice": "2d10+8",
+     "bonus": 12,
+     "damage": "23 (3d10 + 7) Bludgeoning damage.",
+     "damageDice": "3d10+7",
      "damageType": "bludgeoning",
      "ranged": true,
      "range": [
@@ -2178,7 +2178,7 @@
      "repeat": 0
     }
    ],
-   "traits": "Legendary Resistance (3/Day), Tangled Roots, Root Snare. Multiattack: The Walking Grove makes two Branch Slam attacks and two Root Lash attacks.",
+   "traits": "Legendary Resistance (2/Day), Tangled Roots, Root Snare. Multiattack: The Walking Grove makes two Branch Slam attacks and one Root Lash attack.",
    "resistances": [
     "bludgeoning",
     "piercing"
@@ -2192,10 +2192,10 @@
    "riders": {
     "Root Lash": {
      "grapple": {
-      "escapeDc": 21,
+      "escapeDc": 19,
       "restrained": true
      },
-     "text": "The target has the Grappled condition (escape DC 21) and the Restrained condition while grappled",
+     "text": "The target has the Grappled condition (escape DC 19) and the Restrained condition while grappled",
      "status": "uygulandı"
     }
    },
@@ -4071,7 +4071,7 @@
    },
    {
     "anahtar": "maelstrom-maw/trait:legendary-resistance",
-    "ad": "Legendary Resistance (3/Day)",
+    "ad": "Legendary Resistance (2/Day)",
     "tur": "trait"
    },
    {
@@ -4118,7 +4118,7 @@
   "walking-grove": [
    {
     "anahtar": "walking-grove/trait:legendary-resistance",
-    "ad": "Legendary Resistance (3/Day)",
+    "ad": "Legendary Resistance (2/Day)",
     "tur": "trait"
    },
    {
@@ -4878,28 +4878,28 @@
    "lr": 2
   },
   "maelstrom-maw": {
-   "cr": 18,
+   "cr": 15,
    "rol": "boss",
    "ac": 19,
-   "hp": 278,
-   "atk": 14,
-   "dc": 21,
-   "tur": 79,
-   "nefes": 63,
-   "turGercek": 84,
-   "lr": 3
+   "hp": 210,
+   "atk": 12,
+   "dc": 19,
+   "tur": 71,
+   "nefes": 57,
+   "turGercek": 77,
+   "lr": 2
   },
   "walking-grove": {
-   "cr": 18,
+   "cr": 15,
    "rol": "boss",
    "ac": 19,
-   "hp": 278,
-   "atk": 14,
-   "dc": 21,
-   "tur": 79,
-   "nefes": 63,
-   "turGercek": 80,
-   "lr": 3
+   "hp": 210,
+   "atk": 12,
+   "dc": 19,
+   "tur": 71,
+   "nefes": 57,
+   "turGercek": 71,
+   "lr": 2
   },
   "cursed-jailer": {
    "cr": 19,
@@ -5002,7 +5002,7 @@
      "trigger": "turnStart",
      "save": {
       "ability": "str",
-      "dc": 21
+      "dc": 19
      },
      "cesaret": 0,
      "effect": {
@@ -5014,8 +5014,8 @@
    "ekler": {
     "Bite": {
      "swallow": {
-      "dice": "9d6",
-      "escapeDc": 21,
+      "dice": "8d6",
+      "escapeDc": 19,
       "type": "acid",
       "escapeDamage": 40,
       "maxSize": "L",

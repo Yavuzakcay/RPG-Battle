@@ -10,6 +10,7 @@ import { combatantFromMonster } from './create';
 import { shapeOptsAt, shapeStats } from './druid';
 import { creatureTypeAt, monsterAt } from './srdD1';
 import { shapeMonsterPart } from './shapeMonster';
+import { fusionForms, isFusionForm } from './fuzyonBicim';
 import type { BattleEvent, BattleState, Combatant } from './types';
 
 const crValue = (cr: string | number): number => (typeof cr === 'number' ? cr : cr.includes('/') ? Number(cr.split('/')[0]) / Number(cr.split('/')[1]) : Number(cr));
@@ -17,7 +18,9 @@ const crValue = (cr: string | number): number => (typeof cr === 'number' ? cr : 
 /** Hedefin alabileceği Beast biçimleri (CR sınırı). Görev D1: `v` kural sürümü (yoksa güncel tür). */
 export function polymorphForms(target: Combatant, v?: number): Monster[] {
   const limit = target.monsterId ? crValue(monsters.find((m) => m.id === target.monsterId)?.cr ?? 0) : target.level;
-  return monsters.filter((m) => creatureTypeAt(m.id, v) === 'beast' && crValue(m.cr) <= limit).map((m) => monsterAt(m, v));
+  // Görev ANLATI-BIRLESTIR (123+): altı füzyon da biçim havuzunda (`fuzyonBicim.ts`); 122 ve altı yalnız SRD Beast'leri.
+  return [...monsters.filter((m) => creatureTypeAt(m.id, v) === 'beast' && crValue(m.cr) <= limit).map((m) => monsterAt(m, v)),
+    ...fusionForms(v).filter((m) => crValue(m.cr) <= limit)];
 }
 
 export function polymorphForm(caster: Combatant, target: Combatant, choice?: string, v?: number): Monster | undefined {
@@ -25,7 +28,8 @@ export function polymorphForm(caster: Combatant, target: Combatant, choice?: str
   const chosen = choice ? forms.find((m) => m.id === choice) : undefined;
   if (chosen) return chosen;
   const hostile = target.side !== caster.side;
-  return [...forms].sort((a, b) => (hostile ? a.hp - b.hp : crValue(b.cr) - crValue(a.cr) || b.hp - a.hp) || a.id.localeCompare(b.id))[0];
+  // Görev ANLATI-BIRLESTIR (123+): füzyon yalnız seçilince (`choice`); kendiliğinden seçim SRD Beast'lerinden (122 ile aynı).
+  return forms.filter((m) => !isFusionForm(m.id)).sort((a, b) => (hostile ? a.hp - b.hp : crValue(b.cr) - crValue(a.cr) || b.hp - a.hp) || a.id.localeCompare(b.id))[0];
 }
 
 export function polymorphEvents(state: BattleState, caster: Combatant, target: Combatant, choice?: string): BattleEvent[] {

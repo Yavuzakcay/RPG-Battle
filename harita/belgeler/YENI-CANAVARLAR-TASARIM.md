@@ -73,8 +73,8 @@ Görseller `node scripts/yeni-canavar-gorsel.mjs` ile kesilir (`data/yeni-canava
 | efsunbaga | Spelltoad / Efsunbağa | boss | H | monstrosity | 14 | 19 | 200 | +12 | 19 | 69 / 65 | 40 ft | Bite 2d12+7 ×2; Tongue 4d8+7 | 2 | Buzul |
 | horned-huntsman | Horned Huntsman / Boynuzlu Avcı | boss | M | fey | 14 | 19 | 200 | +12 | 19 | 69 / 75 | 30 ft | Longbow 4d8+7 ×3; Hunting Knife 5d6+7 (tek) | 2 | Orman |
 | cursed-judge | Cursed Judge / Lanetli Kadı | boss | L | undead | 15 | 19 | 210 | +12 | 19 | 71 / 74 | 40 ft | Scepter 4d8+7 ×2; Grasp 5d6+7 | 2 | Lanetliler |
-| maelstrom-maw | Maelstrom Maw / Girdap Ağzı | boss | H | monstrosity | 18 | 19 | 278 | +14 | 21 | 79 / 84 | 5 ft, yüzme 20 | Bite 2d12+8 ×2; Tendril 3d8+8 ×2; Anchor Fling 2d10+8 (tek) | 3 | Deniz |
-| walking-grove | Walking Grove / Yürüyen Koru | boss | H | plant | 18 | 19 | 278 | +14 | 21 | 79 / 80 | 40 ft | Branch Slam 2d10+8 ×2; Root Lash 3d8+8 ×2; Boulder Throw 2d10+8 (tek) | 3 | Orman |
+| maelstrom-maw | Maelstrom Maw / Girdap Ağzı | boss | H | monstrosity | 15 | 19 | 210 | +12 | 19 | 71 / 77 | 5 ft, yüzme 20 | Bite 3d12+7 ×2; Tendril 4d8+7; Anchor Fling 3d10+7 (tek) | 2 | Deniz |
+| walking-grove | Walking Grove / Yürüyen Koru | boss | H | plant | 15 | 19 | 210 | +12 | 19 | 71 / 71 | 40 ft | Branch Slam 3d10+7 ×2; Root Lash 4d8+7; Boulder Throw 3d10+7 (tek) | 2 | Orman |
 | cursed-jailer | Cursed Jailer / Lanetli Zindancı | boss | H | aberration | 19 | 20 | 307 | +14 | 21 | 83 / 80 | 40 ft | Cage Slam 2d10+8 ×2; Chain 3d8+8 ×2 | 3 | Lanetliler |
 | koro-yi-nisyan | Choir of Oblivion / Koro-yı Nisyan | boss | H | aberration | 17 | 19 | 250 | +14 | 21 | 76 / 72 | 40 ft | Bite 2d10+8 ×2; Slam 2d8+8 ×2; Frost Breath 17d8 (tek) | 3 | Yerleşimler |
 | gonca-i-bukrek | Gonca-i Bükrek / Gonca-i Bükrek | büyük boss | G | monstrosity | 27 | 24 | 610 | +18 | 25 | 120 / 122 | 50 ft, kazma 40 | Bite 3d12+10 ×2; Body Slam 4d10+10 ×2; Sand Spray 22d10 (tek) | 4 | Çöl |
@@ -99,7 +99,7 @@ Kullanıcının kuralı: kıtanın hayvanları iki hayvanın karışımıdır. 2
 - Ebeveynlerden birinde Multiattack varsa füzyonda iki saldırıdan birer; yoksa tur başına bir saldırı.
 - Boyut büyük olan; ortam iki ebeveynin ortam listelerinin birleşimi. CR etiketi ebeveyn CR ortalamasına en yakın basamak (eşitlikte büyük olan); CR tahmini `data/cr-tahmini.json` ile.
 - Vekiller (yalnız sayı ve özellik kaynağı; Dungeondex'te gerçek hayvan adı yazar): altın köpek → Mastiff; kivi → Owl (uçma ve Flyby alınmaz); penguen → Crab; yunus → Reef Shark; fener balığı → Piranha.
-- Wild Shape ve Polymorph biçim havuzları yalnız SRD listesinden (`monsters`) okunur; füzyonlar `katalogMonsters`'ta olduğu için girmez (bayrak gerekmedi).
+- Wild Shape ve Polymorph biçim havuzları SRD listesinden (`monsters`) okunur; füzyonlar varsayılan girmez. Görev ANLATI-BIRLESTIR (kural sürümü 123, kullanıcı kararı 2026-12-05): yalnız altısı havuzda (`data/fuzyon-bicim.json`, `src/battle/fuzyonBicim.ts`): Fener Yunusu, Mamut Ayı, Gergedan Maymun, Bukalemun Maymun, Boynuzlu Kılıçdiş, Hortumlu Penguen. Ayrıntı `harita/belgeler/YENI-YARATIK-MEKANIK.md` §10.
 
 <!-- uret:fuzyon-stat -->
 | kimlik | ad | ebeveynler | boyut | AC | can | hız (ft) | saldırılar | özellikler | CR etiketi | CR tahmini |
