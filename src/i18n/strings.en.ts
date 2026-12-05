@@ -945,6 +945,8 @@ export const en: Strings = {
       dirs: { N: 'North', NE: 'North-east', SE: 'South-east', S: 'South', SW: 'South-west', NW: 'North-west' } as Record<string, string>,
     },
     aiDifficulty: { label: 'AI difficulty', party: 'Party', enemies: 'Enemies', kolay: 'Easy', normal: 'Normal', usta: 'Master (experimental)' } as Record<string, string>,
+    weather: { label: 'Weather', note: 'Visual only: a drifting weather layer over the map. No mechanical effect.',
+      names: { yok: 'None', sis: 'Fog', zehir: 'Poison', kar: 'Snow', tipi: 'Blizzard', yagmur: 'Rain', firtina: 'Storm', spor: 'Fungal spores', kum: 'Sandstorm', kul: 'Ash and embers', toz: 'Dust', yaprak: 'Leaves and fireflies' } as Record<string, string> },
     multiHex: { label: 'Multi-hex large creatures (experimental)', note: 'Large 3, Huge 7, Gargantuan 19 hexes: movement, reach, areas, terrain, pushes and sight follow the body. Gargantuan only on medium/wide maps (at least 21×11). Off by default.',
       gargantuanSmall: 'Gargantuan (19 hexes) only fits medium/wide maps (at least 21×11): not available on this map while multi-hex is on.' },
     houseRules: { title: (n: number) => `House rules (${n} on)`, note: 'Rules outside SRD 5.2.1; each can be toggled. Adventure rules default on only on adventure maps.', sefer: 'adventure' },
