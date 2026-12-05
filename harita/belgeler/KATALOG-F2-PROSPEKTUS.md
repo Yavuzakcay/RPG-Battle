@@ -30,11 +30,11 @@ Sığmayanlar: `KATALOG-SIGMAYAN.md` "KATALOG-F2". Kararlar: `DECISIONS.md` "KAT
 | `ocean-nightmare` | Ocean-Nightmare | Gargantuan (19) | 30 | 24 | 700 | Faz 1 (gemi); 0 HP'de gemi batar |
 | `ocean-nightmare-open-sea` | Ocean-Nightmare (Open Sea) | Gargantuan (19) | 30 | 24 | 600 | Faz 2 (açık deniz); 0 HP'de ölmez |
 | `titan-of-nightmare` | Titan of Nightmare | Gargantuan (19) | 35 | 26 | 1150 | Faz 3 (ada); tek can çubuğu; yarı canda The Sleeper Awakens |
-| `sigmlet` / `sigmyr` / `sigmadrake` | Sigmlet / Sigmyr / Sigmadrake | M / L / H | 5 / 16 / 25 | 16 / 19 / 22 | 120 / 296 / 480 | mücevher, Sigma (kristal) |
-| `omeglet` / `omegyr` / `omegadrake` | Omeglet / Omegyr / Omegadrake | M / L / H | 6 / 17 / 26 | 16 / 19 / 23 | 135 / 311 / 515 | mücevher, Omega (kırmızı) |
-| `deltlet` / `deltyr` / `deltadrake` | Deltlet / Deltyr / Deltadrake | M / L / H | 6 / 18 / 27 | 17 / 20 / 23 | 140 / 326 / 545 | mücevher, Delta (yeşil) |
-| `alphlet` / `alphyr` / `alphadrake` | Alphlet / Alphyr / Alphadrake | M / L / H | 7 / 19 / 28 | 17 / 20 / 24 | 155 / 341 / 585 | mücevher, Alfa (mavi) |
-| `gamlet` / `gammyr` / `gammadrake` | Gamlet / Gammyr / Gammadrake | M / L / H | 8 / 20 / 30 | 18 / 21 / 25 | 175 / 356 / 650 | mücevher, Gamma (ametist) |
+| `sigmlet` / `sigmyr` / `sigmadrake` | Sigmatiny / Sigmanair / Sigmanite | M / L / H | 5 / 16 / 25 | 16 / 19 / 22 | 120 / 296 / 480 | mücevher, Sigma (kristal) |
+| `omeglet` / `omegyr` / `omegadrake` | Omegatiny / Omeganair / Omeganite | M / L / H | 6 / 17 / 26 | 16 / 19 / 23 | 135 / 311 / 515 | mücevher, Omega (kırmızı) |
+| `deltlet` / `deltyr` / `deltadrake` | Deltatiny / Deltanair / Deltanite | M / L / H | 6 / 18 / 27 | 17 / 20 / 23 | 140 / 326 / 545 | mücevher, Delta (yeşil) |
+| `alphlet` / `alphyr` / `alphadrake` | Alphatiny / Alphanair / Alphanite | M / L / H | 7 / 19 / 28 | 17 / 20 / 24 | 155 / 341 / 585 | mücevher, Alfa (mavi) |
+| `gamlet` / `gammyr` / `gammadrake` | Gammatiny / Gammanair / Gammanite | M / L / H | 8 / 20 / 30 | 18 / 21 / 25 | 175 / 356 / 650 | mücevher, Gamma (ametist) |
 
 \* türetildi (belge vermiyor).
 
