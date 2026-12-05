@@ -553,7 +553,7 @@
       "id": "tarvok",
       "ad": "Dağezen Tarvok (kâğıt boss, 2. ana boss)",
       "senaryo": "col",
-      "seviye": 20,
+      "seviye": 13,
       "normal": {
         "kagit:tarvok": 1
       },

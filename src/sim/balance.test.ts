@@ -63,10 +63,12 @@ describe('denge simülasyonu', () => {
       }
     }
   });
+  // Görev DENGE-DUZELT-2: boss ölçümlerinin partileri (sim:boss --partiler k18-fighter,k18-wizard) 10, 11, 12, 15, 20'de veriden.
+  const K18_UST = ['k18-fighter', 'k18-wizard'];
   it("partiler eksiksiz (Görev B2): köken feat'i, alt sınıf (3+), 4. seviye ASI, 5. seviyede tablo kadar büyü; yuva sorunu yok", () => {
     // Kuyruk 41: Aşama 2 partileri 7. ve 9. seviyede de eksiksiz (8. seviye ASI, 4.–5. seviye büyüler).
     // Görev MC7: çoklu sınıflı parti ayrı testte (sınıf başına).
-    const plan = Object.keys(PARTY_KINDS).filter((kind) => !MC_KINDS.includes(kind)).flatMap((kind) => [1, 3, 5, ...(kind.startsWith('a2-') ? [7, 9] : []), ...(kind === 'boss-hedef' ? [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20] : [])].map((level) => [kind, level] as const));
+    const plan = Object.keys(PARTY_KINDS).filter((kind) => !MC_KINDS.includes(kind)).flatMap((kind) => [1, 3, 5, ...(kind.startsWith('a2-') ? [7, 9] : []), ...(kind === 'boss-hedef' ? [8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20] : []), ...(K18_UST.includes(kind) ? [10, 11, 12, 15, 20] : [])].map((level) => [kind, level] as const));
     for (const [kind, level] of plan) {
       {
         for (const s of partyAt(level, kind)) {

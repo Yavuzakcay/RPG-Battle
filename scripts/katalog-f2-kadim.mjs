@@ -28,6 +28,9 @@ const HATLAR = {
     hizalanma: 'Lawful Neutral', eksen: { tr: 'Yasal Tarafsız', en: 'Lawful Neutral' }, baskin: ['str', 'con'],
     kimlik: ['alphlet', 'alphyr', 'alphadrake', 'alphawyrm'],
     hiz: { yurume: [20, 30, 30], yuzme: [60, 80, 90] }, kanatsiz: true, amfibi: true,
+    // DENGE-DUZELT-2: Yetişkin ve Kadim efsanevi Tail turda en çok bir kez (Gamma'daki gibi); Tail veri sırasında önde olduğu için
+    // her hakkı alıyordu, Body Sweep hiç seçilmiyordu. Artık 2. ve 3. hak Body Sweep (10 ft) ya da Elemental Pulse (20 ft).
+    kuyrukTurdaBir: true,
     evre: [{ cr: '7', ac: 17, hp: 155, dc: 16, yet: 'con', zar: '8d8' }, { cr: '19', ac: 20, hp: 310, dc: 21, yet: 'con', zar: '12d8' }, { cr: '28', ac: 24, hp: 585, dc: 25, yet: 'con', zar: '19d10' }],
     ek: [{ tr: ', 10 ft itilir ve Prone olur', en: 'is pushed 10 feet and has the Prone condition' },
       { tr: ', 15 ft itilir ve Prone olur', en: 'is pushed 15 feet and has the Prone condition' },

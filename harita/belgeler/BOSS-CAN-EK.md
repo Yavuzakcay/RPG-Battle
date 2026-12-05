@@ -75,4 +75,9 @@ ilk ölçümle birebir aynı, 121 Mora'nın kararlarını değiştirmedi). 18. s
 (DENGE-DUZELT 2). Veri eklenince 20. seviye 18'den kolay (+0: %83 → %90). 16 → 18 sıçraması büyük kalıyor (%33 → %83; zincir
 atlaması 23 → 15).
 
+## DENGE-DUZELT-2 (2026-12-04): veriye yazılan
+
+- Mora: `canEk` 115 veride (`data/kagit-dusmanlar.json` boss profili). Yeniden ölçüm (16, boss-hedef, 100 tohum, bulut/fikstür): **%17**.
+- Tarvok: can eki yok; hedef parti seviyesi `data/sim-boss.json` 13 (bulut/fikstür: 13 %54, 14 %56; yerelde doğrulanacak).
+
 Ham çıktılar depo dışı (`../bd-canek/` ilk ölçüm, `../bd-canek2/` DENGE-DUZELT 6).
