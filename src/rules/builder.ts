@@ -17,7 +17,7 @@ import { backgroundById, backgroundOf, backgroundSkills, bonusesOf, magicInitiat
 import { MAX_ATTUNED, bareScores, classSkillProblem, deriveStats, finalScores, requirementMet, spellSlotsFor, type CharacterSheet, type Scores } from './stats';
 import { advancementProblems, featEffects, sheetFeatCtx, sheetFeats } from './advancement';
 import { classesOf, isMultiSheet as isMulticlass, mcImpl } from './mcHook';
-import { classKit, defaultSubclass, gainedFeatures, optionTraining, subclassLevel, subclassesOf, tableValue } from './classFeatures';
+import { classKit, gainedFeatures, optionTraining, subclassLevel, subclassesOf, tableValue } from './classFeatures';
 import { masteryProblems } from './mastery';
 import { carryLoad, type CarryRule } from './carry';
 import { offHandProblem } from './hands';
@@ -481,8 +481,8 @@ export function characterIssues(c0: SavedCharacter, opts: { carryRule?: CarryRul
     // Kayıtta olmayan alt sınıf (dış içerik silindi ya da kapalı; Görev E1) sorun sayılmaz: karakter bozulmaz, alt sınıf
     // özellikleri olmadan oynar, listede "içerik eksik" görünür (`subclassMissing`).
     step = 'character';
-    // Görev MC2: çoklu sınıfta alt sınıf her sınıfın kendi seviyesine göre (o sınıfın alt sınıf seviyesinde).
-    if (!multi && !s.subclassId && needsSubclass(s)) push(I().subclassNeeded(subclassLevel(s.classId) ?? 0));
+    // ALT-SINIF-KAPI-1 (kullanıcı kararı 2026-12-05): alt sınıf zorunlu değil; alt sınıf seviyesinde boş alt sınıf sorun
+    // sayılmaz (kayıt, Game Master ve oda listesi engellenmez). Serüven'de alt sınıfa geçiş kapıyla (ALT-SINIF-KAPI-3).
     // Görev MC2/MC3: ön koşul, sınır, sınıf başına alt sınıf ve büyü hazırlama (tembel çoklu sınıf modülü).
     if (multi) mcImpl().issueTexts(s).forEach(push);
     // Görev MC2: sınıfa bağlı seçimler, o özelliği veren sınıfın kendi seviyesiyle (Metamagic, Invocation, uzmanlık).
@@ -552,21 +552,8 @@ export function needsSubclass(s: Pick<CharacterSheet, 'classId' | 'level'>): boo
   return at !== null && s.level >= at && subclassesOf(s.classId).length > 0;
 }
 
-/**
- * Eski kayıtlar (Görev P-Paladin): alt sınıf seviyesine ulaşmış ama alt sınıfı boş karakterlere SRD'deki tek alt
- * sınıf atanır; kimlere atandığı döner (kullanıcıya bildirilir). Değişiklik yoksa aynı liste.
- */
-export function migrateSubclasses(list: SavedCharacter[]): { list: SavedCharacter[]; assigned: Array<{ name: string; subclass: string }> } {
-  const assigned: Array<{ name: string; subclass: string }> = [];
-  const out = list.map((c) => {
-    if (c.sheet.subclassId || !needsSubclass(c.sheet)) return c;
-    const id = defaultSubclass(c.sheet.classId);
-    if (!id) return c;
-    assigned.push({ name: c.sheet.name, subclass: subclassesOf(c.sheet.classId).find((x) => x.id === id)?.name.en ?? id });
-    return { ...c, sheet: { ...c.sheet, subclassId: id } };
-  });
-  return { list: assigned.length > 0 ? out : list, assigned };
-}
+// ALT-SINIF-KAPI-1: eski "alt sınıfsız 3+ karaktere varsayılan alt sınıf ata" göçü (`migrateSubclasses`) kaldırıldı;
+// alt sınıfsız karakter olduğu gibi kalır, dolu alt sınıf hiç değişmez.
 
 /** Oluşturucunun formu kayıtlı karaktere çevirmesi: beceri listesi sınıf + diğerleri. */
 /** Görev K20: Skilled'ın gerektirdiği beceri sayısı (seçili feat'lerden; sınıf bilinmiyorsa 0). */

@@ -20,7 +20,7 @@ import { offHandAttackOption, weaponAttackOption } from '../battle/weapons';
 import { ABILITIES, abilityModifier, type Ability } from '../rules/abilities';
 import {
   POINT_BUY_BUDGET, STANDARD_ARRAY, alternativeCantrips, tomeCantrips, assignScore, resetScores, suggestScores, rollAbilityScores, rolledScores, backgroundPattern, canRaiseBonus, characterIssues, discoveryCap, discoveredSpells, secretsOpen, pointBuyCost, spellCounts, usesStandardArray, spellLimits, spellOptions, suggestedScores,
-  classScoped, featSkillCount, needsSubclass, normalizeFeatSkills, otherSkillsOf, savableCharacter, switchClass, withSkills, type BuilderStep, type SavedCharacter,
+  classScoped, featSkillCount, normalizeFeatSkills, otherSkillsOf, savableCharacter, switchClass, withSkills, type BuilderStep, type SavedCharacter,
 } from '../rules/builder';
 import { averageDamage } from '../rules/crEstimate';
 import { I } from '../rules/issueText';
@@ -193,9 +193,8 @@ export function Builder(props: { initial: SavedCharacter; onSave: (c: SavedChara
   const allIssues = characterIssues(final, { carryRule });
   // Görev B93: seçim kipinde açılıştaki sorunlar (sayfada tutulmayan sınıf becerileri gibi) sayılmaz.
   const [baseIssues] = useState(() => (props.choices ? new Set(characterIssues(withSkills(boot.character), { carryRule: storedCarryRule() }).map((x) => x.text)) : null));
-  // Görev B95 (A): seçim kipinde eksik alt sınıf açılışta da olsa istenir (Serüven'de otomatik atanmaz).
-  const subNeed = props.choices && !s.subclassId && needsSubclass(s) ? I().subclassNeeded(subclassLevel(s.classId) ?? 0) : null;
-  const issues = baseIssues ? allIssues.filter((x) => !baseIssues.has(x.text) || x.text === subNeed) : allIssues;
+  // ALT-SINIF-KAPI-1: alt sınıf zorunlu değil (B95'in seçim kipinde alt sınıf isteği kalktı).
+  const issues = baseIssues ? allIssues.filter((x) => !baseIssues.has(x.text)) : allIssues;
   const problems = issues.map((x) => x.text);
   const derived = useMemo(() => {
     try { return deriveStats(final.sheet); } catch { return null; }

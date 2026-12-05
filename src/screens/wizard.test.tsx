@@ -26,8 +26,7 @@ describe('sihirbaz adımları ve eksikler', () => {
     expect(issues.find((x) => x.text === 'Ad boş olamaz.')?.step).toBe('character');
     expect(issues.find((x) => x.text.startsWith('Sınıf becerileri'))?.step).toBe('skills');
     expect(characterIssues(fighter()).length).toBe(0);
-    const noSub = characterIssues(fighter({ level: 3 }));
-    expect(noSub).toEqual([expect.objectContaining({ step: 'character', text: expect.stringMatching(/Alt sınıf seçilmeli/) })]);
+    expect(characterIssues(fighter({ level: 3 }))).toEqual([]); // ALT-SINIF-KAPI-1: alt sınıf zorunlu değil
     const pb = characterIssues({ ...fighter(), method: 'pointBuy', sheet: { ...fighter().sheet, baseScores: { str: 15, dex: 15, con: 15, int: 15, wis: 8, cha: 8 } } });
     expect(pb.some((x) => x.step === 'scores')).toBe(true);
     expect(characterIssues(fighter({ armorName: 'Yok' })).some((x) => x.step === 'equipment')).toBe(true);
@@ -40,11 +39,11 @@ describe('sihirbaz adımları ve eksikler', () => {
       const m = html(fighter({ level: 5 }), 'character');
       expect(m).toContain('coming-soon');
       expect(m).toContain('Bu sınıfın alt sınıfları henüz oyunda yok');
-      expect(m).not.toContain('Seçilmedi (zorunlu)');
+      expect(m).not.toContain('Şimdi seçme');
     } finally {
       classData.subclasses = saved;
     }
-    expect(html(fighter({ level: 5 }), 'character')).toContain('Seçilmedi (zorunlu)');
+    expect(html(fighter({ level: 5 }), 'character')).toContain('Şimdi seçme');
   });
   it('kayıtlı geçersiz alt sınıf açılırken boşa çevrilir ve bir kerelik not düşülür', () => {
     const bad = fighter({ level: 3, subclassId: 'evoker' });

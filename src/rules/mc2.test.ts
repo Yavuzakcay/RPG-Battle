@@ -135,7 +135,7 @@ describe('MC2 SRD 5.2.1 çoklu sınıf türetmesi', () => {
     const sheet = mc([{ classId: 'fighter', level: 3, subclassId: c.sheet.subclassId }, { classId: 'rogue', level: 3 }], { str: 13, dex: 12 });
     const texts = characterIssues({ ...c, sheet }).map((x) => x.text);
     expect(texts.some((t) => t.includes('Çoklu sınıf ön koşulu') && t.includes('Rogue') && t.includes('DEX'))).toBe(true);
-    expect(texts.some((t) => t.includes('Rogue için alt sınıf seçilmeli'))).toBe(true);
+    expect(texts.some((t) => t.includes('alt sınıf seçilmeli'))).toBe(false); // ALT-SINIF-KAPI-1
     const scoped = classScoped({ ...sheet, featureChoices: { 'rogue:x': 'a', 'cleric:y': 'b' } });
     expect(scoped.featureChoices).toEqual({ 'rogue:x': 'a' });
   });

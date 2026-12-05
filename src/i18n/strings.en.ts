@@ -17,7 +17,6 @@ const GM_OPTION_EN: Record<string, string> = {
 
 export const en: Strings = {
   mcIssues: {
-    mcSubclass: (cls: string, lvl: number) => `Pick a ${cls} subclass (at ${cls} level ${lvl}).`,
     mcTooMany: (max: number, n: number) => `At most ${max} classes (${n} chosen).`,
     mcDuplicate: (cls: string) => `${cls} is chosen twice.`,
     mcLevel: (cls: string, lvl: number) => `${cls} level must be at least 1 (${lvl}).`,
@@ -289,7 +288,6 @@ export const en: Strings = {
     descTrOnly: 'Description available in Turkish only.',
     home: 'Home', cancel: 'Cancel', save: 'Save', edit: 'Edit', delete: 'Delete', confirmDelete: 'Delete? Yes',
     close: 'Close', all: 'All', loading: 'Loading…', loadingMonsters: 'Loading monsters…', monsterLoadError: 'Monster data could not be loaded; reload the page.', classLoadError: 'Class data could not be loaded; reload the page.',
-    subclassAssigned: (list: string) => `Characters without a subclass were given the SRD subclass (${list}). You can change it in the builder.`,
     lineageAssigned: (list: string) => `Characters without a lineage were given the first lineage (${list}). You can change it in the builder.`,
     // Kuyruk AS1a: species with an optional lineage (Dwarf, Halfling, Orc, Human) keep old saves lineage-less; one-time notice.
     lineagePick: (list: string) => `Pick a sub-lineage: ${list}. Until you do, no sub-lineage effect applies. You can pick it in the builder.`,
@@ -640,7 +638,7 @@ export const en: Strings = {
     sumScores: 'Scores', sumSaves: 'Saving throws', sumSkills: 'Skills',
     sumSpellDc: (dc: number, atk: string) => `Spell DC ${dc} · attack ${atk}`,
     sumEquip: 'Equipment effects',
-    subclass: 'Subclass', subclassAt: (lvl: number) => `Chosen at level ${lvl}.`, subclassNone: 'Not chosen (required)',
+    subclass: 'Subclass', subclassAt: (lvl: number) => `Chosen at level ${lvl}.`, subclassNone: 'Choose later',
     subclassNotWorking: (n: number) => `${n} features not working`, karadulWarn: 'Circle of the Black Widow removes Wild Shape; Spider Shape replaces it. Subclass DC uses CHA.',
     karadulSwap: (rows: string) => `Spider form scores: ${rows}`,
     subclassExternal: 'external content', subclassMissing: (id: string) => `${id} (content missing)`,
@@ -863,7 +861,6 @@ export const en: Strings = {
     bookSchool: (school: string, n: number) => `The ${n} extra spellbook spells must be from the ${school} school (Evocation Savant).`,
     bookSchoolLow: (school: string, n: number, lv: number) => `Evocation Savant's first ${n} free spells must be ${school} spells of level ${lv} or lower.`,
     bookOver: (n: number, lim: number) => `Spellbook too big (${n} / ${lim}).`, notInBook: (sp: string) => `${sp} is not in the spellbook.`,
-    subclassNeeded: (lvl: number) => `Pick a subclass (at level ${lvl}).`,
     metamagicCount: (count: number, n: number) => `Metamagic: pick ${count} options (${n} chosen).`, metamagicUnknown: 'Metamagic: unknown option.',
     pactBlade: 'Pact of the Blade: pick a carried melee weapon as the pact weapon.',
     expertiseMax: (max: number, n: number) => `Expertise in at most ${max} skills (${n} chosen).`,

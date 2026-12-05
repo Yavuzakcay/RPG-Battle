@@ -1,5 +1,5 @@
 /**
- * Görev B95 (A): Serüven seçim kipi (Builder `choices`): eksik alt sınıf açılışta da olsa istenir (otomatik atanmaz),
+ * Görev B95 (A): Serüven seçim kipi (Builder `choices`): ALT-SINIF-KAPI-1'den beri alt sınıf istenmez (zorunlu değil),
  * Weapon Mastery seçimi bu kipte de yapılır (donanım adımı yok).
  */
 import { describe, expect, it } from 'vitest';
@@ -14,10 +14,10 @@ const ch = (patch: Partial<SavedCharacter['sheet']>): SavedCharacter => {
 const html = (c: SavedCharacter, step: BuilderStep) => renderToStaticMarkup(<Builder choices initial={c} onSave={() => {}} onCancel={() => {}} step={step} />);
 
 describe('B95 A: Serüven seçim kipi', () => {
-  it('3. seviyede alt sınıfı boş Fighter: alt sınıf eksik olarak istenir', () => {
+  it('3. seviyede alt sınıfı boş Fighter: alt sınıf eksik sayılmaz (ALT-SINIF-KAPI-1)', () => {
     const m = html(ch({ classId: 'fighter', level: 3, advancements: [{ level: 1, featId: 'defense' }], weaponMasteries: ['longsword', 'greatsword', 'shortbow'] }), 'summary');
-    expect(m).toContain('Alt sınıf seçilmeli (3. seviyede).');
-    expect(m).toContain('1 eksik');
+    expect(m).not.toContain('Alt sınıf seçilmeli');
+    expect(m).not.toContain('1 eksik');
   });
   it('alt sınıfı seçili karakterde eksik yok; ustalık yuvaları karakter adımında hak kadar', () => {
     const c = ch({ classId: 'fighter', level: 4, subclassId: 'champion', advancements: [{ level: 1, featId: 'defense' }], weaponMasteries: ['longsword', 'greatsword', 'shortbow'] });

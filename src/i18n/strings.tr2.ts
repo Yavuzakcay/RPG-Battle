@@ -10,7 +10,6 @@ const OBJ_TR: Record<string, string> = { oilBarrel: 'yağ fıçısı', powderKeg
 export const TR_EXTRA = {
   /** Görev MC2/MC3: çoklu sınıf oluşturucu sorunları (SRD 5.2.1 s. 24–26; yalnız tembel `rules/mcImpl.ts` okur, `IMc()`). */
   mcIssues: {
-    mcSubclass: (cls: string, lvl: number) => `${cls} için alt sınıf seçilmeli (${cls} ${lvl}. seviyede).`,
     mcTooMany: (max: number, n: number) => `En çok ${max} sınıf olabilir (${n} seçili).`,
     mcDuplicate: (cls: string) => `${cls} iki kez seçilmiş.`,
     mcLevel: (cls: string, lvl: number) => `${cls} seviyesi en az 1 olmalı (${lvl}).`,

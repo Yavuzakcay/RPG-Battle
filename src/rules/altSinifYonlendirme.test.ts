@@ -6,7 +6,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { findSubclass, visibleSubclasses } from './subclasses';
-import { blankCharacter, migrateSubclasses, suggestedScores } from './builder';
+import { blankCharacter, suggestedScores } from './builder';
 import { defaultSubclass } from './classFeatures';
 import { combatantFromSheet } from '../battle/create';
 
@@ -27,12 +27,8 @@ describe('alt sınıf yönlendirmesi: yalnız Barış Alanı', () => {
     expect(ids).toContain('imza_birlik');
     expect(defaultSubclass('cleric')).toBe('life-domain');
   });
-  it('eski kayıtta life-domain olduğu gibi kalır (yeniden yazılmaz, bildirim yok)', () => {
-    const list = [rahip('life-domain')];
-    const m = migrateSubclasses(list);
-    expect(m.assigned).toEqual([]);
-    expect(m.list).toBe(list);
-    expect(m.list[0]!.sheet.subclassId).toBe('life-domain');
+  it('eski kayıtta life-domain olduğu gibi kalır (yeniden yazılmaz; ALT-SINIF-KAPI-1: göç yok)', () => {
+    expect(findSubclass('cleric', rahip('life-domain').sheet.subclassId)?.id).toBe('life-domain');
   });
   it('life-domain ile kurulan savaşçı Yaşam Manastırı mekaniğiyle (imza yok)', () => {
     const c = combatantFromSheet(rahip('life-domain').sheet, { id: 'A', ownerId: 'p1' });

@@ -14,9 +14,8 @@ import { multiclassInfo, multiclassProblems, type MulticlassProblem } from './mu
 import { rollDie, type Rng } from './dice';
 import type { RestState } from './rest';
 import type { CharacterStatus } from './characterRest';
-import { alternativeCantrips, needsSubclass, spellLimits, spellOptions, tomeCantrips } from './builder';
+import { alternativeCantrips, spellLimits, spellOptions, tomeCantrips } from './builder';
 import { advancementSlots, casterCtx, type AdvancementSlot, type FeatCtx } from './advancement';
-import { subclassLevel } from './classFeatures';
 import { SKILLS } from './skills';
 import { I, IMc } from './issueText';
 
@@ -340,7 +339,7 @@ export const MC_IMPL = {
    */
   issueTexts(s: CharacterSheet): string[] {
     const out: string[] = [];
-    for (const e of classesOf(s)) if (!e.subclassId && needsSubclass(e)) out.push(IMc().mcSubclass(className(e.classId), subclassLevel(e.classId) ?? 0));
+    // ALT-SINIF-KAPI-1: sınıf başına alt sınıf da zorunlu değil (eski `mcSubclass` sorunu kalktı).
     try { out.push(...MC_IMPL.problems(s, finalScores(s)).map(problemText)); } catch (e) { out.push(e instanceof Error ? e.message : String(e)); }
     const skip = new Set([...alternativeCantrips(s).options, ...tomeCantrips(s).options]);
     out.push(...MC_IMPL.spellProblems(s, skip).map(spellText));

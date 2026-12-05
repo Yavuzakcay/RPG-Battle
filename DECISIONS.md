@@ -2,6 +2,23 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ALT-SINIF-KAPI-1: alt sınıf zorunlu değil (2026-12-05; kullanıcı kararı, kural ve kayıt sürümü değişmedi)
+
+- **Karar (kullanıcı):** alt sınıf hiçbir yerde zorunlu değil. Karakterlerim'de alt sınıf serbest (seçilir ya da "Şimdi seçme");
+  Serüven'de alt sınıfa geçiş yalnız kapıyla (eşya ya da mentor, oyuncu kabul ederse; ALT-SINIF-KAPI-3). Denetim
+  `harita/belgeler/ALT-SINIF-KAPI-DENETIM.md` (dal `alt-sinif-kapi-denetim`).
+- **Değişen:** `characterIssues` alt sınıf seviyesinde boş alt sınıfı sorun saymaz (tek sınıf `subclassNeeded`, çoklu sınıf `mcSubclass`
+  metinleri kalktı); böylece kayıt, Game Master ve oda listesi süzgeci (`characterProblems`) alt sınıfsız karakteri düşürmez. Açılıştaki
+  "alt sınıfsız 3+ karaktere varsayılan alt sınıf ata" göçü (`migrateSubclasses`, `App.tsx`) ve bildirimi (`common.subclassAssigned`)
+  kaldırıldı: boş alt sınıf boş kalır, dolu alt sınıf hiç değişmez. Oluşturucuda boş seçenek "Şimdi seçme" / "Choose later"
+  (`subclassNone`). Serüven seçim kipinde (B95) alt sınıf isteği kalktı.
+- **Değişmeyen:** sihirbaz önerisi (`withClassChoices`, `recommendedSubclassId`) yeni karakterde alt sınıf önermeye devam eder (oyuncu
+  "Şimdi seçme" ile boşaltabilir). Motor alt sınıfsız karakteri zaten oynatıyordu (savaş, dinlenme, seviye atlama; test
+  `src/rules/altSinifKapi1.test.ts`). Jeton kuralı (Gariban ilk 3 seviye, 3+ seviyede sınıf-genel; Dragonborn kuralı) aynı.
+- **Test:** `src/rules/mc2.test.ts` "eski = yeni" altını bu değişiklikten önce de kırmızıydı (116 fark + 4 yeni anahtar; sim partileri
+  ve KANCA-122 birleştirmesi); bu görev `yeni/<sınıf>/≥3` durumlarının sorun listesine beklenen fark ekler. Altın yeniden üretilmedi
+  (kullanıcı kararı gerekir: `npx vite-node scripts/mc2-eski-yeni.ts`).
+
 ## JETON-3-ALT-SINIF: Dalgıç, Cuggul Korucusu ve Yeniçeri jetonları (2026-12-05; yalnız görünüm, kural ve kayıt sürümü değişmedi)
 
 - **Kesim** (A `e30b267d`): 60 jeton (10 ırk × 2 cinsiyet × 3) `scripts/jeton-3-alt-sinif.py`, çekirdek `scripts/toplu-kesim.py`

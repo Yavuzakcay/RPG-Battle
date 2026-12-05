@@ -7,7 +7,7 @@ import { hasSavedBattle } from './app/saveKey';
 import { journeyEnabled } from './app/features';
 import type { BattleState } from './battle/types';
 import { applyBattleResult } from './app/partyStatus';
-import { migrateSubclasses, newCharacter, type SavedCharacter } from './rules/builder';
+import { newCharacter, type SavedCharacter } from './rules/builder';
 import { migrateLineages } from './rules/lineage';
 import { migrateItemNames } from './rules/itemRename';
 import { newPendingLineages } from './app/lineageNotice';
@@ -188,23 +188,22 @@ function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen)
   const [sheetFor, setSheetFor] = useState<SavedCharacter | null>(null);
   const home = () => setScreen({ name: 'home' });
   const [resumeError, setResumeError] = useState<string | null>(null);
-  // Eski kayıtlar: alt sınıf seviyesindeki karakterin alt sınıfı boşsa SRD'deki tek alt sınıf atanır ve bildirilir.
+  // Eski kayıt düzeltmeleri bildirimi (soy, slot). ALT-SINIF-KAPI-1: alt sınıfsız karaktere varsayılan alt sınıf atanmaz.
   const [subclassNotice, setSubclassNotice] = useState<string | null>(null);
   useEffect(() => {
     if (!classInfo.ready) return;
     // Görev BOSS-IMZA-GORSEL: adı değişen eşyalar (Kaltakkıran → Hex'in zırhı, kılıç Kaltakkıran) eski kayıtta yeni ada çevrilir.
-    const m = migrateSubclasses(migrateItemNames(characters));
+    const m = { list: migrateItemNames(characters) };
     // Görev K3: soyu boş (ya da bulunmayan) Elf/Gnome/Goliath/Tiefling/Dragonborn karakterlere ilk soy (bir kerelik not).
     const g = migrateLineages(m.list);
     // H-SLOT: eski kayıtlı durumda (slot en çoğu yok) slotlar sınıf ve seviyenin tablosuna tamamlanır.
     const r = repairSlots(g.list);
     // Kuyruk AS1a: soyu isteğe bağlı türdeki eski kayıtlar soysuz kalır; her karakter için yalnızca bir kez bildirilir.
     const pick = newPendingLineages(g.pending);
-    if (m.list === characters && m.assigned.length === 0 && g.assigned.length === 0 && r.list === g.list && pick.length === 0) return;
+    if (m.list === characters && g.assigned.length === 0 && r.list === g.list && pick.length === 0) return;
     store(r.list);
-    if (m.assigned.length === 0 && g.assigned.length === 0 && r.repaired.length === 0 && pick.length === 0) return;
+    if (g.assigned.length === 0 && r.repaired.length === 0 && pick.length === 0) return;
     setSubclassNotice([
-      m.assigned.length ? t().common.subclassAssigned(m.assigned.map((a) => `${a.name}: ${a.subclass}`).join(', ')) : '',
       g.assigned.length ? t().common.lineageAssigned(g.assigned.map((a) => `${a.name}: ${a.lineage}`).join(', ')) : '',
       r.repaired.length ? t().common.slotsRepaired(r.repaired.join(', ')) : '',
       pick.length ? t().common.lineagePick(pick.map((p) => `${p.name} (${p.race})`).join(', ')) : '',

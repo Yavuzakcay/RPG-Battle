@@ -10,7 +10,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { Builder } from './Builder';
 import { SheetView } from './sheet/SheetView';
 import { setSubTokenWarnings, sheetAvatar, subclassTokenFile } from '../battle/avatar';
-import { blankCharacter, migrateSubclasses, type SavedCharacter } from '../rules/builder';
+import { blankCharacter, type SavedCharacter } from '../rules/builder';
 import { findSubclass } from '../rules/subclasses';
 import { loadCharacters } from '../app/storage';
 import cleric from '../../data/cleric-jeton.json';
@@ -95,8 +95,7 @@ describe('eski kayıt ve özellik adı', () => {
     vi.stubGlobal('localStorage', { getItem: (k: string) => mem.get(k) ?? null, setItem: (k: string, v: string) => { mem.set(k, v); }, removeItem: (k: string) => { mem.delete(k); } });
     const old = (id: string, subclassId: string, level: number) => { const c = blankCharacter(id); return { ...c, surum: 2, sheet: { ...c.sheet, name: id, raceId: 'elf', lineageId: 'high-elf', gender: 'kadin', classId: 'cleric', subclassId, level } }; };
     localStorage.setItem('rpg-battle-characters', JSON.stringify([old('a', 'baris-alani', 17), old('b', 'imza_birlik', 9)]));
-    const { list, assigned } = migrateSubclasses(loadCharacters());
-    expect(assigned).toEqual([]);
+    const list = loadCharacters(); // ALT-SINIF-KAPI-1: alt sınıf göçü yok, kayıt olduğu gibi
     expect(list.map((c) => c.sheet.subclassId)).toEqual(['baris-alani', 'imza_birlik']);
     expect(list.map((c) => findSubclass('cleric', c.sheet.subclassId)?.id)).toEqual(['imza_birlik', 'imza_birlik']);
     expect(list.map((c) => sheetAvatar(c.sheet).src)).toEqual(['characters/elf-kadin-cleric-ID9.webp', 'characters/elf-kadin-cleric-ID3.webp']);
