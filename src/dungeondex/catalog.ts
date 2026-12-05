@@ -94,6 +94,8 @@ export interface DexExtras {
   katalogViews?: Record<string, Array<{ id: string; ad: { tr: string; en: string }; dosya: string; savas?: boolean }>>;
   katalogBanner?: Record<string, string>;
   fuzyonEbeveyn?: Record<string, Array<{ tr: string; en: string }>>;
+  /** ANLATI-VE-MEKANIK 6: yeni yaratık ve füzyonun anlatı metni (TR/EN; kartın açıklaması). */
+  katalogAnlati?: Record<string, { tr: string; en: string }>;
 }
 
 /** Efsanevi eylem ya da canavar yeteneği (kartta gösterilen alanlar). */
@@ -164,7 +166,7 @@ export async function loadDexExtras(): Promise<Omit<DexExtras, 'mapNames'>> {
   const kadim = kadimJson.default as unknown as { dex: DexExtras['srdMonsters']; yer: DexExtras['monsterPlaces']; ozellikler: DexExtras['monsterFeatures']; dexGizli: string[] };
   // Görev KESIM-VE-EKLEME: yeni yaratıklar ve füzyonlar aynı biçimde (tema/ortam, tür, özellikler) + ad, görünüm, giriş kartı ve ebeveyn tabloları.
   type KatalogJson = { dex: DexExtras['srdMonsters']; yer: DexExtras['monsterPlaces']; ozellikler: DexExtras['monsterFeatures']; adlar: NonNullable<DexExtras['katalogAdlar']>;
-    gorunumler?: DexExtras['katalogViews']; giris?: DexExtras['katalogBanner']; ebeveyn?: DexExtras['fuzyonEbeveyn'] };
+    gorunumler?: DexExtras['katalogViews']; giris?: DexExtras['katalogBanner']; ebeveyn?: DexExtras['fuzyonEbeveyn']; anlati?: DexExtras['katalogAnlati'] };
   const ekler = [yeniJson.default as unknown as KatalogJson, fuzyonJson.default as unknown as KatalogJson];
   return {
     srdMonsters: { ...(srd.default as unknown as { monsters: DexExtras['srdMonsters'] }).monsters, ...kadim.dex, ...Object.assign({}, ...ekler.map((e) => e.dex)) },
@@ -180,6 +182,7 @@ export async function loadDexExtras(): Promise<Omit<DexExtras, 'mapNames'>> {
     katalogViews: Object.assign({}, ...ekler.map((e) => e.gorunumler ?? {})),
     katalogBanner: Object.assign({}, ...ekler.map((e) => e.giris ?? {})),
     fuzyonEbeveyn: Object.assign({}, ...ekler.map((e) => e.ebeveyn ?? {})),
+    katalogAnlati: Object.assign({}, ...ekler.map((e) => e.anlati ?? {})),
     ...(await loadKatalogExtras()),
   };
 }
@@ -526,6 +529,7 @@ export function buildDex(x: DexExtras): Record<DexCat, DexEntry[]> {
       ...(views.length ? { views, img: (views.find((v) => v.battle) ?? views[0])!.img } : {}),
       ...(x.katalogBanner?.[m.id] ? { banner: x.katalogBanner[m.id] } : {}),
       summary: { ui: L.monsterSummary(size, typeName(type), m.cr, m.ac, m.hp) },
+      ...(x.katalogAnlati?.[m.id] ? { desc: { tr: x.katalogAnlati[m.id]!.tr, en: x.katalogAnlati[m.id]!.en } } : {}),
       facts: [
         ...(srd?.alignment ? [[L.fact.alignment, srd.alignment] as [string, string]] : []),
         ...(ebeveyn?.length ? [[L.yeni.ebeveyn, ebeveyn.map((e) => (lang === 'en' ? e.en : e.tr)).join(' + ')] as [string, string]] : []),

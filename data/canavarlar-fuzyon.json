@@ -2574,6 +2574,112 @@
    }
   ]
  },
+ "anlati": {
+  "tuskwolf": {
+   "tr": "Kurdun sürü aklını ve yaban domuzunun azı dişlerini taşır; orman ve dağ yamaçlarında sürüyle dolaşır.",
+   "en": "It has the wolf's pack cunning and the boar's tusks, and roams forests and mountain slopes in packs."
+  },
+  "finjaw": {
+   "tr": "Timsahın çenesini ve köpekbalığının yüzgecini taşır; bataklıklarda ve ada kıyılarında avlanır.",
+   "en": "It has the crocodile's jaws and the shark's fin, and hunts in swamps and along island shores."
+  },
+  "sky-jackal": {
+   "tr": "Çakalın leş kokusunu alan burnunu ve şahinin kanatlarını taşır; çölün üstünde süzülür.",
+   "en": "It has the jackal's nose for carrion and the hawk's wings, and glides above the desert."
+  },
+  "stingbadger": {
+   "tr": "Porsuğun kazıcı pençelerini ve akrebin iğneli kuyruğunu taşır; orman ve dağ topraklarında yuva kazar.",
+   "en": "It has the badger's digging claws and the scorpion's stinging tail, and burrows in forest and mountain soil."
+  },
+  "hornbear": {
+   "tr": "Ayının gücünü ve dağ keçisinin kıvrık boynuzlarını taşır; ormanlık dağ yollarında yaşar.",
+   "en": "It has the bear's strength and the mountain goat's curled horns, and lives along wooded mountain paths."
+  },
+  "snapjaw": {
+   "tr": "Dev kaplumbağanın kabuğunu ve dev timsahın çenesini taşır; deniz kıyılarında ve göllerde bekler.",
+   "en": "It has the giant turtle's shell and the giant crocodile's jaws, and lies in wait along coasts and lakes."
+  },
+  "rat-hyena": {
+   "tr": "Sırtlanın gülüşünü ve sıçanın her deliğe sığan çevikliğini taşır; çöl ve düzlüklerde leş arar.",
+   "en": "It has the hyena's laugh and the rat's knack for squeezing into any hole, and scavenges deserts and plains."
+  },
+  "bogmaw": {
+   "tr": "Su aygırının iriliğini ve kurbağanın yapışkan dilini taşır; bataklık sularında yarı batık yatar.",
+   "en": "It has the hippopotamus's bulk and the frog's sticky tongue, and lies half-sunk in swamp waters."
+  },
+  "reachhorse": {
+   "tr": "Denizatının uysal gövdesini ve ahtapotun kollarını taşır; deniz ve göl kıyılarında yaşar.",
+   "en": "It has the seahorse's gentle body and the octopus's arms, and lives along sea and lake shores."
+  },
+  "tuskbear": {
+   "tr": "Mamutun hortumunu ve dişlerini, boz ayının pençelerini taşır; buzul ve dağ kamplarının çevresinde dolaşır.",
+   "en": "It has the mammoth's trunk and tusks and the brown bear's claws, and roams around glacier and mountain camps."
+  },
+  "owlwolf": {
+   "tr": "Dev kurdun gövdesini ve baykuşun gece gözlerini taşır; ormanda karanlıkta avlanır.",
+   "en": "It has the dire wolf's body and the owl's night eyes, and hunts the forest in darkness."
+  },
+  "skyelk": {
+   "tr": "Geyiğin boynuzlarını ve kartalın kanatlarını taşır; orman açıklıkları ile dağ arasında uçar.",
+   "en": "It has the elk's antlers and the eagle's wings, and flies between forest clearings and the mountains."
+  },
+  "hornfang": {
+   "tr": "Kılıçdişin dişlerini ve keçinin boynuzlarını taşır; dağ ve orman yollarında pusu kurar.",
+   "en": "It has the saber-tooth's fangs and the goat's horns, and lays ambushes along mountain and forest trails."
+  },
+  "burrowboar": {
+   "tr": "Dev yaban domuzunun hücumunu ve porsuğun kazma pençelerini taşır; orman toprağının altında tünel açar.",
+   "en": "It has the giant boar's charge and the badger's digging claws, and tunnels beneath the forest floor."
+  },
+  "chameleape": {
+   "tr": "Maymunun ellerini ve kertenkelenin renk değiştiren derisini taşır; ada ormanlarında ağaçlara karışır.",
+   "en": "It has the ape's hands and the lizard's color-shifting skin, and blends into the trees of island forests."
+  },
+  "carrion-raptor": {
+   "tr": "Dev kertenkelenin koşusunu ve akbabanın leş gözünü taşır; ada ve orman düzlüklerinde avlanır.",
+   "en": "It has the great lizard's stride and the vulture's eye for carrion, and hunts island and forest plains."
+  },
+  "ravenbaboon": {
+   "tr": "Şebeğin el becerisini ve kuzgunun taklit eden sesini taşır; ada ormanlarında sürü hâlinde yaşar.",
+   "en": "It has the baboon's nimble hands and the raven's mimicking voice, and lives in troops in island forests."
+  },
+  "emberscorp": {
+   "tr": "Dev akrebin kıskaçlarını ve ateş böceğinin parlayan bezelerini taşır; çöl harabelerinde ışık saçar.",
+   "en": "It has the giant scorpion's pincers and the fire beetle's glowing glands, and casts light among desert ruins."
+  },
+  "silkbat": {
+   "tr": "Yarasanın kanatlarını ve örümceğin ipini taşır; mağara tavanlarında ağ gerer.",
+   "en": "It has the bat's wings and the spider's silk, and strings webs across cave ceilings."
+  },
+  "horned-tyrant": {
+   "tr": "Tiranın çenesini ve üç boynuzlunun boynuzlu kalkanını taşır; ada ormanlarının en büyük avcısıdır.",
+   "en": "It has the tyrant's jaws and the three-horn's horned frill, and is the greatest hunter of the island forests."
+  },
+  "lanternfin": {
+   "tr": "Yunusun zekâsını ve fener balığının ışığını taşır; gece denizlerinde gemilere eşlik eder.",
+   "en": "It has the dolphin's wit and the anglerfish's lantern, and escorts ships through night seas."
+  },
+  "kiwi-camel": {
+   "tr": "Devenin dayanıklılığını ve kivinin uzun gagasını taşır; çöl kumunda yem arar.",
+   "en": "It has the camel's endurance and the kiwi's long beak, and forages in the desert sand."
+  },
+  "bearhound": {
+   "tr": "Beyaz ayının iriliğini ve kalın beyaz kürkünü, altın köpeğin sadakatini taşır; dağ ve buzul kamplarının yanında yaşar.",
+   "en": "It has the white bear's bulk and thick white fur, and the golden dog's loyalty, and lives beside mountain and glacier camps."
+  },
+  "trunk-penguin": {
+   "tr": "Filin hortumunu ve iriliğini, penguenin yürüyüşünü taşır; kıyılarda ve düzlüklerde paytak paytak dolaşır.",
+   "en": "It has the elephant's trunk and size and the penguin's waddle, and toddles along coasts and plains."
+  },
+  "hornback-ape": {
+   "tr": "Dev maymunun kollarını ve gergedanın boynuzunu taşır; ada ve göl kıyılarında hüküm sürer.",
+   "en": "It has the giant ape's arms and the rhinoceros's horn, and rules island and lakeside shores."
+  },
+  "dusk-panther": {
+   "tr": "Panterin sessiz adımlarını ve dev yarasanın kanatlarını taşır; alacakaranlıkta orman üstünde avlanır.",
+   "en": "It has the panther's silent tread and the giant bat's wings, and hunts above the forest at dusk."
+  }
+ },
  "ozellikler": {
   "tuskwolf": [
    {

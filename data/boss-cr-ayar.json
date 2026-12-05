@@ -1,5 +1,5 @@
 {
-  "_not": "MONSTER-BOSS-DENGE Bölüm 5 (DENGE-DEVAM): kimlik → CR kaydırması (scripts/lib/boss-egri.mjs AYAR). Kaydırılan bossun değerleri yeni CR'nin eğrisinden. Turlar: harita/belgeler/DENGE.md. DENGE-DUZELT 4: Sv.2 (parti 11) ve Sigma/Omega/Delta Yavru/Genç (parti 7/12) kaydırmaları sıfırlandı, yeniden ayarlanıyor.",
+  "_not": "MONSTER-BOSS-DENGE Bölüm 5 (DENGE-DEVAM): kimlik → CR kaydırması (scripts/lib/boss-egri.mjs AYAR). Kaydırılan bossun değerleri yeni CR'nin eğrisinden. Turlar: harita/belgeler/DENGE.md. DENGE-DUZELT 4: Sv.2 (parti 11) ve Sigma/Omega/Delta Yavru/Genç (parti 7/12) kaydırmaları sıfırlandı, yeniden ayarlanıyor. ANLATI-VE-MEKANIK 7: yeni yaratık bosslarının tek ayar turu (≥%90 → +3; scripts/yeni-canavarlar.mjs).",
   "kaydir": {
     "cerbones": -1,
     "cimbombom": -2,
@@ -33,7 +33,13 @@
     "sigmlet": 4,
     "sigmyr": 4,
     "thunderse": 4,
-    "wolfie": 4
+    "wolfie": 4,
+    "bone-keeper": 3,
+    "statue-golem": 3,
+    "cursed-king": 3,
+    "maelstrom-maw": 3,
+    "walking-grove": 3,
+    "cursed-jailer": 3
   },
   "tur": 2
 }

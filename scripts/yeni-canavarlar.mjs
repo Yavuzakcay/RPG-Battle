@@ -7,8 +7,10 @@
 // Bu görevde imza özellik, özel kural ve yeni mekanik YOK; 2. görev (ANLATI-VE-MEKANIK) bu tabloyu ve belgeyi genişletir.
 // Görseller: data/yeni-canavar-gorsel.json (scripts/yeni-canavar-gorsel.mjs keser).
 import fs from 'node:fs';
-import { egri } from './lib/boss-egri.mjs';
-import { P, aciklamaYaz, avg, belgeBolumu, damageText, efsaneviYaz, featKey, mod, profOf, slug, spaced, TR_TUR, zarYaz } from './lib/katalog-cikti.mjs';
+import { AYAR, egri } from './lib/boss-egri.mjs';
+import { ANLATI } from './lib/yeni-anlati.mjs';
+import { EN_TUR, P, aciklamaYaz, avg, belgeBolumu, damageText, efsaneviYaz, featKey, mod, profOf, slug, spaced, TR_TUR, zarYaz } from './lib/katalog-cikti.mjs';
+import { IMZA } from './lib/yeni-imza.mjs';
 
 export const KAYNAK = 'yeni-1';
 const BELGE = 'harita/belgeler/YENI-CANAVARLAR-TASARIM.md';
@@ -107,7 +109,7 @@ export const YARATIKLAR = [
     saldiri: [['Branch Slam', 'Dal Darbesi', 'bludgeoning', 10, { erisim: 15 }], ['Root Lash', 'Kök Kırbacı', 'bludgeoning', 8]] },
   { id: 'cursed-jailer', en: 'Cursed Jailer', tr: 'Lanetli Zindancı', rol: 'boss', size: 'H', tur: 'aberration', cr: 16, tema: LANETLI,
     ortam: [...BEYAZ_SEHIR, 'hapishane-dis-halka', 'hapishane-hucre-platformu', 'hapishane-mudur-kulesi', 'hapishane-iskele'],
-    saldiri: [['Cage Slam', 'Kafes Darbesi', 'bludgeoning', 10], ['Claw', 'Pençe', 'slashing', 8]] },
+    saldiri: [['Cage Slam', 'Kafes Darbesi', 'bludgeoning', 10], ['Chain', 'Zincir', 'bludgeoning', 8, { erisim: 15 }]] },
   { id: 'koro-yi-nisyan', en: 'Choir of Oblivion', tr: 'Koro-yı Nisyan', rol: 'boss', size: 'H', tur: 'aberration', cr: 17, tema: 'Yerleşimler', ortam: ['kasaba-lagim'],
     saldiri: [['Bite', 'Isırık', 'piercing', 10], ['Slam', 'Darbe', 'bludgeoning', 8]] },
   // Kullanıcı onaylı sayılar: AC 24, can ≈ 610, saldırı +18, DC 25, tur hasarı ≈ 120. Savaş jetonu kumdan fırlamış baş.
@@ -160,10 +162,46 @@ function yetenekler(y, atkMod) {
   return ab;
 }
 
+const ABIL_EN = { str: 'Strength', dex: 'Dexterity', con: 'Constitution', int: 'Intelligence', wis: 'Wisdom', cha: 'Charisma' };
+function alanEn(a) {
+  const who = a.targets === 'enemies' ? 'each enemy' : 'each creature';
+  if (a.shape === 'line') return `${who} in a ${a.sizeFt}-foot-long, ${a.widthFt}-foot-wide Line`;
+  if (a.shape === 'cone') return `${who} in a ${a.sizeFt}-foot Cone`;
+  if (a.shape === 'emanation') return `${who} in a ${a.sizeFt}-foot Emanation originating from it`;
+  return `${who} in a ${a.sizeFt}-foot-radius Sphere`;
+}
+/** İmza saldırı ekinin `attack-riders` biçimi (kayıtta `riders`). DC ve kaçış DC'si `taban.dc`. */
+function riderYaz(im, ekZar, T, vurus) {
+  const r = im.rider ?? {};
+  const out = {};
+  const text = [];
+  if (ekZar) { out.extra = [{ dice: ekZar, type: im.ek.tur }]; }
+  if (r.grapple) {
+    out.grapple = { escapeDc: T.dc, restrained: !!r.grapple.restrained, ...(r.grapple.maxSize ? { maxSize: r.grapple.maxSize } : {}) };
+    text.push(`The target has the Grappled condition (escape DC ${T.dc})${r.grapple.restrained ? ' and the Restrained condition while grappled' : ''}`);
+  }
+  if (r.charge) {
+    const n = Math.max(1, Math.round((vurus * r.charge.extraFrac) / 4.5));
+    out.charge = { feet: r.charge.feet, extra: [{ dice: `${n}d8`, type: 'bludgeoning' }], ...(r.charge.prone ? { prone: true } : {}), ...(r.charge.save ? { save: { ability: r.charge.save, dc: T.dc } } : {}) };
+    text.push(`If it moved at least ${r.charge.feet} feet straight toward the target, +${n}d8 Bludgeoning and a DC ${T.dc} Strength save or Prone`);
+  }
+  if (!Object.keys(out).length) return undefined;
+  return { ...out, ...(text.length ? { text: text.join('. ') } : {}), status: 'uygulandı' };
+}
+/** A2 eki (109+ `data/katalog-gucler.json` `ekler`): yutma zarı ve kaçış DC'si eğriden. */
+function a2Yaz(e, T) {
+  if (!e.swallow) return e;
+  const { diceFrac, ...sw } = e.swallow;
+  return { ...e, swallow: { dice: `${Math.max(2, Math.round((T.tur * diceFrac) / 3.5))}d6`, escapeDc: T.dc, ...sw } };
+}
+
 /** Bir yaratığın kaydı ve Dungeondex özellikleri. */
 function kayit(y) {
   const boss = BOSS.has(y.rol);
-  const T = y.sabit ?? taban(y.cr, boss);
+  const T0 = y.sabit ?? taban(y.cr, boss);
+  // ANLATI-VE-MEKANIK: imza kaydı (scripts/lib/yeni-imza.mjs); fonksiyon alanları eğri değerleriyle çözülür.
+  const I = Object.fromEntries(Object.entries(IMZA[y.id] ?? {}).map(([k, v]) => [k, typeof v === 'function' ? v(T0) : v]));
+  const T = { ...T0, ...(I.stat ? { ac: T0.ac + (I.stat.acEk ?? 0), hp: Math.round(T0.hp * (I.stat.hpCarpan ?? 1)) } : {}) };
   const pb = profOf(y.cr);
   const am = T.atk - pb; // saldırı yeteneğinin değiştiricisi (saldırı bonusu = değiştirici + yeterlilik)
   const ab = yetenekler(y, am);
@@ -173,15 +211,45 @@ function kayit(y) {
   // Vuruşların saldırılara dağılımı: tek saldırı türünde hepsi onda; iki türde ana saldırıya fazlası (2 → 1/1, 3 → 2/1, 4 → 2/2).
   const tekrar = coklu.length === 1 ? [n] : [Math.ceil(n / 2), Math.floor(n / 2)];
   const vurusBasina = T.tur / n;
+  const riders = {};
+  const a2 = {};
   const attacks = y.saldiri.map((s, k) => {
-    const [ad, , tur, yuz, o = {}] = s;
-    const zarN = Math.max(1, Math.round((vurusBasina - am) / ((yuz + 1) / 2)));
+    const [ad, , tur0, yuz, o = {}] = s;
+    const im = I.saldiri?.[ad] ?? {};
+    const tur = im.tur ?? tur0;
+    // İmza eki: vuruş başına hasarın `pay` kadarı ikinci türde (toplam eğride kalır).
+    const ekOrt = im.ek ? vurusBasina * im.ek.pay : 0;
+    const ekZar = im.ek ? `${Math.max(1, Math.round(ekOrt / ((im.ek.yuz + 1) / 2)))}d${im.ek.yuz}` : undefined;
+    const zarN = Math.max(1, Math.round((vurusBasina - ekOrt - am) / ((yuz + 1) / 2)));
     const dice = zarYaz(zarN, yuz, am);
     const rep = o.tek ? 0 : (tekrar[coklu.indexOf(s)] ?? 1);
-    return { name: ad, bonus: T.atk, damage: damageText(dice, tur), damageDice: dice, damageType: tur,
-      ...(o.menzil ? { ranged: true, range: o.menzil } : { ranged: false, reachFt: o.erisim ?? B.erisim }), repeat: rep, _k: k };
+    const r = riderYaz(im, ekZar, T, vurusBasina);
+    if (r) riders[ad] = r;
+    if (im.a2) a2[ad] = a2Yaz(im.a2, T);
+    const ekMetin = ekZar ? ` plus ${avg(ekZar)} (${ekZar}) ${EN_TUR(im.ek.tur)} damage` : '';
+    return { _ek: ekZar ? `${ekZar} ${TR_TUR[im.ek.tur]}` : undefined, _ekZar: ekZar, name: ad, bonus: T.atk, damage: ekMetin ? damageText(dice, tur).replace(/ damage\.$/, ` damage${ekMetin}.`) : damageText(dice, tur), damageDice: dice, damageType: tur,
+      ...(r?.text ? { rider: r.text } : {}),
+      ...(o.menzil ? { ranged: true, range: o.menzil } : { ranged: false, reachFt: im.erisim ?? o.erisim ?? B.erisim }), repeat: rep, _k: k };
   });
-  const turHasar = attacks.reduce((t, a) => t + (a.repeat * avg(a.damageDice)), 0);
+  // Yeni imza saldırıları: kurtarma zarlı (nefes, bakış…; Recharge) ve menzilli tek saldırı (Multiattack dışı).
+  const yeniSaldiri = (I.yeni ?? []).map((n) => {
+    if (n.kind === 'menzil') {
+      const dice = zarYaz(Math.max(1, Math.round((vurusBasina - am) / ((n.zar + 1) / 2))), n.zar, am);
+      return { atk: { name: n.ad, bonus: T.atk, damage: damageText(dice, n.tur), damageDice: dice, damageType: n.tur, ranged: true, range: n.menzil, repeat: 0 }, n };
+    }
+    const dice = n.oran ? `${Math.max(1, Math.round((T.tur * n.oran) / ((n.zar + 1) / 2)))}d${n.zar}` : undefined;
+    const half = n.half !== false && !!dice;
+    const r = n.alan.origin === 'point' ? n.alan.rangeFt : n.alan.sizeFt;
+    const kosulTxt = (n.kosul ?? []).map((c) => `the ${c.condition} condition${c.saveEnds ? ' (repeat the save at the end of each turn)' : ' until the end of its next turn'}`).join(', ');
+    const atk = { name: n.ad, bonus: 0,
+      damage: `${ABIL_EN[n.yetenek]} Saving Throw: DC ${T.dc}, ${alanEn(n.alan)}. Failure: ${dice ? `${avg(dice)} (${dice}) ${EN_TUR(n.tur)} damage` : 'no damage'}${kosulTxt ? ` and ${kosulTxt}` : ''}.${half ? ' Success: Half damage.' : ''}`,
+      save: { ability: n.yetenek, dc: T.dc, halfOnSave: half }, ranged: true, range: [r, r], ...(dice ? { damageDice: dice, damageType: n.tur } : {}),
+      ...(n.recharge ? { recharge: n.recharge } : {}), repeat: 0, area: n.alan };
+    if (n.kosul?.length) riders[n.ad] = { conditions: n.kosul.map((c) => ({ condition: c.condition, owner: 'target', ...(c.saveEnds ? { saveEnds: { ability: n.yetenek, dc: T.dc }, maxRounds: c.maxRounds ?? 10 } : { end: c.end ?? 'turnEnd', rounds: c.rounds ?? 1 }) })), status: 'uygulandı' };
+    if (n.a2) a2[n.ad] = n.a2;
+    return { atk, n };
+  });
+  const turHasar = attacks.reduce((t, a) => t + (a.repeat * (avg(a.damageDice) + (a._ekZar ? avg(a._ekZar) : 0))), 0);
   const lr = boss ? lrOf(y.cr) : 0;
   const yuzucu = !!y.hiz?.yuzme;
   const hiz = y.hiz?.yurume ?? B.hiz;
@@ -192,7 +260,7 @@ function kayit(y) {
   };
   const trSaldiri = (a) => (a.ranged
     ? `Menzilli saldırı +${a.bonus}, menzil ${a.range[0]}/${a.range[1]} ft; isabette ${spaced(a.damageDice)} ${TR_TUR[a.damageType]} hasar.`
-    : `Yakın dövüş saldırısı +${a.bonus}, erişim ${a.reachFt} ft; isabette ${spaced(a.damageDice)} ${TR_TUR[a.damageType]} hasar.`);
+    : `Yakın dövüş saldırısı +${a.bonus}, erişim ${a.reachFt} ft; isabette ${spaced(a.damageDice)} ${TR_TUR[a.damageType]}${a._ek ? `, ayrıca ${a._ek}` : ''} hasar.`);
   const enSaldiri = (a) => (a.ranged ? `Ranged Attack Roll: +${a.bonus}, range ${a.range[0]}/${a.range[1]} ft. Hit: ${a.damage}` : `Melee Attack Roll: +${a.bonus}, reach ${a.reachFt} ft. Hit: ${a.damage}`);
   const efsAtk = attacks.find((a) => !a.ranged) ?? attacks[0];
   const efsTr = y.saldiri[efsAtk._k][1];
@@ -202,7 +270,19 @@ function kayit(y) {
       `If the ${y.en} fails a saving throw, it can choose to succeed instead (${lr}/Day).`, 'legendary-resistance']] : []),
     ...(multi ? [['action', 'Multiattack', cokluMetin('tr'), cokluMetin('en')]] : []),
     ...attacks.map((a) => ['action', a.name, trSaldiri(a), enSaldiri(a)]),
-    ...(boss ? [['legendary', efsAtk.name, `Bir ${efsAtk.name} saldırısı yapar.`, `The ${y.en} makes one ${efsAtk.name} attack.`]] : []),
+    ...yeniSaldiri.filter((x) => x.n.kind === 'menzil').map((x) => ['action', x.atk.name, trSaldiri(x.atk), enSaldiri(x.atk)]),
+    // Kurtarma zarlı imza saldırısının satırı: DC ve zar metne eklenir (açıklama ile veri aynı sayıyı söyler).
+    ...(I.calisan ?? []).map((f) => {
+      const x = yeniSaldiri.find((y2) => y2.n.kind !== 'menzil' && f[0] === 'action' && f[1].replace(/ \(.*$/, '') === y2.atk.name);
+      if (!x) return f;
+      const d = x.atk.damageDice;
+      return [f[0], f[1], `${f[2]} Kurtarma DC ${x.atk.save.dc}${d ? `; hasar ${spaced(d)}` : ''}.`, `${f[3]} Save DC ${x.atk.save.dc}${d ? `; damage ${avg(d)} (${d})` : ''}.`, ...f.slice(4)];
+    }),
+    ...(boss && !I.efsanevi ? [['legendary', efsAtk.name, `Bir ${efsAtk.name} saldırısı yapar.`, `The ${y.en} makes one ${efsAtk.name} attack.`]] : []),
+    ...(boss && I.efsanevi ? I.efsanevi.filter((e) => e.kind === 'strike' && !(I.calisan ?? []).some((f) => f[0] === 'legendary' && f[1] === e.en))
+      .map((e) => ['legendary', e.en, `Bir ${e.attack} saldırısı yapar.`, `The ${y.en} makes one ${e.attack} attack.`]) : []),
+    // Planlı parçalar: Dungeondex'te "(planlı)"; savaşta yok, yaratık taban saldırılarıyla dövüşür.
+    ...(I.planli ?? []).map(([ad, tr, en]) => ['trait', `${ad} (planlı)`, `Planlı: ${tr}`, `Planned: ${en}`, `planli-${slug(ad)}`]),
   ];
   const traits = features.filter((f) => f[0] === 'trait').map((f) => f[1]);
   const kazma = y.hiz?.kazma;
@@ -214,27 +294,39 @@ function kayit(y) {
       abilities: ab,
       ...(boss ? { saves: Object.fromEntries([y.ana ?? 'str', 'con', 'wis'].map((k) => [k, mod(ab[k]) + pb])) } : {}),
       skills: { perception: mod(ab.wis) + pb, ...(['pusu', 'kacak', 'suru'].includes(y.rol) ? { stealth: mod(ab.dex) + pb } : {}) },
-      darkvision: y.karanlikGorus ?? (y.tur === 'humanoid' ? 0 : y.tur === 'aberration' ? 120 : 60),
+      darkvision: I.darkvision ?? y.karanlikGorus ?? (y.tur === 'humanoid' ? 0 : y.tur === 'aberration' ? 120 : 60),
       cr: String(y.cr), multiattack: multi,
-      attacks: attacks.map(({ _k, ...a }) => a),
+      attacks: [...attacks.map(({ _k, _ek, _ekZar, ...a }) => a), ...yeniSaldiri.map((x) => x.atk)],
       traits: [traits.join(', '), multi ? `Multiattack: ${cokluMetin('en')}` : ''].filter(Boolean).join('. '),
+      ...(I.direnc ? { resistances: I.direnc } : {}), ...(I.bagisik ? { immunities: I.bagisik } : {}), ...(I.zayif ? { vulnerabilities: I.zayif } : {}),
+      ...(I.pack ? { packTactics: true } : {}),
+      ...(I.faz2 ? { faz2: I.faz2 } : {}),
+      ...(Object.keys(riders).length ? { riders } : {}),
+      // `unsupported`: srdK19 canavar özelliği ayrıştırıcısının okuduğu iz satırları (durum bağışıklığı, duyular, Magic Resistance) + planlılar.
       unsupported: [
         ...(kazma ? [`Hız: Burrow ${kazma} ft (yalnızca yürüme/uçma kullanılır)`] : []),
         ...(yuzucu ? ['Trait: Amphibious'] : []),
-        'İmza özellikleri bekliyor (2. görev ANLATI-VE-MEKANIK); bu kayıt taban stat bloğu (harita/belgeler/YENI-CANAVARLAR-TASARIM.md)',
+        ...(I.durum?.length ? [`Durum bağışıklığı: ${I.durum.join(', ')}`] : []),
+        ...Object.entries(I.duyu ?? {}).map(([k, v]) => `Duyu: ${k[0].toUpperCase()}${k.slice(1)} ${v} ft`),
+        ...(I.iz ?? []),
+        ...(I.planli ?? []).map(([ad, , , neden]) => `Planlı: ${ad} — ${neden}`),
       ],
-      creatureType: y.tur, kaynak: KAYNAK, imza: 'bekliyor',
+      creatureType: y.tur, kaynak: KAYNAK, imza: 'var',
     },
-    dex: { type: y.tur, conditionImmunities: [], ...(kazma ? { kazma } : {}) },
+    dex: { type: y.tur, conditionImmunities: I.durum ?? [], ...(kazma ? { kazma } : {}) },
     features,
-    ...(boss ? { efsanevi: { uses: 3, srd: 'KESIM-VE-EKLEME (taban; harita/belgeler/YENI-CANAVARLAR-TASARIM.md §2): 3 hak, ana yakın dövüş saldırısını yineleyen tek eylem; imza eylemleri 2. görevde',
-      actions: [{ id: slug(efsAtk.name), tr: efsTr, en: efsAtk.name, kind: 'strike', attack: efsAtk.name }] } } : {}),
+    imzaOzet: { calisan: [...(I.calisan ?? []).map((f) => f[1])], planli: (I.planli ?? []).map((p) => ({ ad: p[0], neden: p[3] })) },
+    a2, yetenek: I.yetenek, guc: I.guc, tepki: I.tepki,
+    ...(boss ? { efsanevi: { uses: 3, srd: I.efsanevi ? 'ANLATI-VE-MEKANIK (harita/belgeler/YENI-YARATIK-MEKANIK.md): 3 hak, imza eylemleri' : 'KESIM-VE-EKLEME (taban; harita/belgeler/YENI-CANAVARLAR-TASARIM.md §2): 3 hak, ana yakın dövüş saldırısını yineleyen tek eylem',
+      actions: I.efsanevi ?? [{ id: slug(efsAtk.name), tr: efsTr, en: efsAtk.name, kind: 'strike', attack: efsAtk.name }] } } : {}),
   };
 }
 
 // ------------------------------------------------------------------ çıktı
 const GORSEL = JSON.parse(fs.readFileSync(P('data/yeni-canavar-gorsel.json'), 'utf8'));
-const DEFS = YARATIKLAR.map(kayit);
+// ANLATI-VE-MEKANIK 7: ölçüm ayar turu, düğme CR (`data/boss-cr-ayar.json` `kaydir`; DENGE-DEVAM ile aynı düğme). Kaydırılan kaydın
+// bütün değerleri yeni CR'nin eğrisinden; sabit sayılı kayıt (Gonca-i Bükrek) kaydırılmaz.
+const DEFS = YARATIKLAR.map((y) => kayit(AYAR[y.id] && !y.sabit ? { ...y, cr: y.cr + AYAR[y.id] } : y));
 for (const d of DEFS) {
   const g = GORSEL.yaratik?.[d.y.id];
   if (!g) { console.warn(`görsel yok: ${d.y.id}`); continue; }
@@ -257,7 +349,7 @@ for (const d of DEFS) {
 const giris = Object.fromEntries(Object.entries(GORSEL.giris ?? {}).filter(([id, v]) => ids.has(id) && fs.existsSync(P(`public/${v.dosya}`))).map(([id, v]) => [id, v.dosya]));
 
 const MONSTER_KEYS = ['id', 'name', 'size', 'ac', 'hp', 'speed', 'fly', 'swim', 'avatar', 'jetonOlcek', 'abilities', 'saves', 'skills', 'darkvision', 'cr', 'multiattack',
-  'attacks', 'traits', 'resistances', 'immunities', 'vulnerabilities', 'unsupported', 'creatureType', 'kaynak', 'imza'];
+  'packTactics', 'faz2', 'attacks', 'traits', 'resistances', 'immunities', 'vulnerabilities', 'unsupported', 'creatureType', 'kaynak', 'riders', 'imza'];
 const pick = (o, keys) => Object.fromEntries(keys.filter((k) => o[k] !== undefined).map((k) => [k, o[k]]));
 
 const out = {
@@ -269,10 +361,56 @@ const out = {
   ozellikler: Object.fromEntries(DEFS.map((d) => [d.y.id, d.features.map((f) => ({ anahtar: featKey(d.y.id, f), ad: f[1], tur: f[0] }))])),
   gorunumler,
   giris,
+  // ANLATI-VE-MEKANIK 6: anlatı metni (Dungeondex kartının açıklaması; tek kaynak scripts/lib/yeni-anlati.mjs).
+  anlati: Object.fromEntries(DEFS.map((d) => [d.y.id, ANLATI[d.y.id]])),
   taban: Object.fromEntries(DEFS.map((d) => [d.y.id, { cr: d.y.cr, rol: d.y.rol, ...d.T, turGercek: d.turHasar, ...(d.lr ? { lr: d.lr } : {}) }])),
 };
 fs.writeFileSync(P('data/canavarlar-yeni.json'), `${JSON.stringify(out, null, 1)}\n`);
 aciklamaYaz(DEFS.map((d) => ({ id: d.y.id, features: d.features })), ours);
+
+// ANLATI-VE-MEKANIK: imza verisi ortak tablolara (yalnız bu kimliklerin satırları silinip yazılır; dosyanın geri kalanı aynı).
+// - data/katalog-gucler.json `canavarlar.<id>` (109+ katalog güç katmanı: auralar, pasif, A2 ekleri `ekler`, faz2 eklemeleri, bağlı alan,
+//   kuşatma, yakalama sınırı). `scripts/katalog-gucler.py` yeniden çalışınca `canavarlar-yeni.json` `gucler` tablosundan birleştirir.
+// - data/canavar-yetenekleri.json `<id>` (srdK19 canavar yetenekleri ve pasifleri).
+// - data/monster-reactions.json `monsters.<id>` (tepkiler).
+const gucler = {};
+for (const d of DEFS) {
+  const g = { ...(d.guc ?? {}), ...(Object.keys(d.a2).length ? { ekler: d.a2 } : {}) };
+  if (Object.keys(g).length) gucler[d.y.id] = g;
+}
+out.gucler = gucler;
+fs.writeFileSync(P('data/canavarlar-yeni.json'), `${JSON.stringify(out, null, 1)}\n`);
+{
+  const f = P('data/katalog-gucler.json');
+  const j = JSON.parse(fs.readFileSync(f, 'utf8'));
+  j.canavarlar = { ...Object.fromEntries(Object.entries(j.canavarlar).filter(([k]) => !ours(k))), ...gucler };
+  fs.writeFileSync(f, JSON.stringify(j, null, 1));
+}
+{
+  const f = P('data/canavar-yetenekleri.json');
+  const j = JSON.parse(fs.readFileSync(f, 'utf8'));
+  const kept = Object.fromEntries(Object.entries(j).filter(([k]) => !ours(k)));
+  for (const d of DEFS) if (d.yetenek) kept[d.y.id] = d.yetenek;
+  fs.writeFileSync(f, JSON.stringify(kept, null, 1));
+}
+{
+  // El yazımı biçim korunur (tepki başına tek satır): yalnız bu kimliklerin blokları silinip `monsters` sonuna eklenir.
+  const f = P('data/monster-reactions.json');
+  const lines = fs.readFileSync(f, 'utf8').replace(/\r\n/g, '\n').split('\n');
+  const keep = [];
+  for (let n = 0; n < lines.length; n++) {
+    const m = /^ {4}"([^"]+)": \[$/.exec(lines[n]);
+    if (m && ours(m[1])) { while (n < lines.length && !/^ {4}\],?$/.test(lines[n])) n++; continue; }
+    keep.push(lines[n]);
+  }
+  let txt = keep.join('\n');
+  const close = txt.lastIndexOf('\n  }\n}');
+  const head = txt.slice(0, close).replace(/,\s*$/, '');
+  const rows = DEFS.filter((d) => d.tepki).map((d) => `    "${d.y.id}": [\n${d.tepki.map((r) => `      ${JSON.stringify(r).replace(/":/g, '": ').replace(/,"/g, ', "').replace(/^\{/, '{ ').replace(/\}$/, ' }')}`).join(',\n')}\n    ]`);
+  txt = rows.length ? `${head},\n${rows.join(',\n')}${txt.slice(close)}` : `${head}${txt.slice(close)}`;
+  JSON.parse(txt);
+  fs.writeFileSync(f, txt);
+}
 const efs = efsaneviYaz(DEFS.map((d) => ({ id: d.y.id, efsanevi: d.efsanevi })), ours);
 
 // Belgenin üretilen bölümü: taban stat tablosu.

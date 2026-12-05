@@ -2,6 +2,8 @@
 //   npx vite-node scripts/fuzyon-canavarlar.ts            → data/canavarlar-fuzyon.json + açıklamalar (TR/EN) + belge bölümü
 //   npx vite-node scripts/fuzyon-canavarlar.ts -- --tablo → yalnız tabloyu yazdırır
 // Ebeveyn adları SRD 5.2.1 canavar adları; SRD'de olmayan hayvanlar için stat vekili (vekil yalnız sayı/özellik kaynağı, ad olarak geçmez).
+// @ts-expect-error: .mjs tablo modülü (tip bildirimi yok)
+import { FUZYON_ANLATI } from './lib/yeni-anlati.mjs';
 import fs from 'node:fs';
 import { P, aciklamaYaz, belgeBolumu, featKey } from './lib/katalog-cikti.mjs';
 import type { Monster } from '../src/data/types';
@@ -179,6 +181,8 @@ const cikti = {
   dex: Object.fromEntries(DEFS.map((d) => [d.t.id, { type: 'beast', conditionImmunities: [], ...(d.s.hiz.climb ? { tirmanma: d.s.hiz.climb } : {}), ...(d.s.hiz.burrow ? { kazma: d.s.hiz.burrow } : {}) }])),
   adlar: Object.fromEntries(DEFS.map((d) => [d.t.id, { tr: d.t.tr, en: d.t.en }])),
   ebeveyn: Object.fromEntries(DEFS.map((d) => [d.t.id, [d.A, d.B].map((e) => (e.vekil ? { ...e.vekil } : { tr: e.m.name, en: e.m.name }))])),
+  // ANLATI-VE-MEKANIK 6: tek cümlelik betimleme (iki ebeveynden ne aldığı + yaşadığı yer; scripts/lib/yeni-anlati.mjs).
+  anlati: Object.fromEntries(DEFS.map((d) => [d.t.id, FUZYON_ANLATI[d.t.id as keyof typeof FUZYON_ANLATI]])),
   ozellikler: Object.fromEntries(DEFS.map((d) => [d.t.id, d.features.map((f) => ({ anahtar: featKey(d.t.id, f), ad: f[1], tur: f[0] }))])),
   cr: Object.fromEntries(DEFS.map((d) => [d.t.id, { etiket: d.s.crEtiket, tahmin: d.s.crTahmin.cr, savunma: d.s.crTahmin.defensive, saldiri: d.s.crTahmin.offensive }])),
 };
