@@ -1335,6 +1335,8 @@ body:has(.home-screen) .menu-bg-shade { display: none; }
 .subclass-gate { margin: 0; padding: 16px; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 8px 32px rgb(0 0 0 / 0.5); width: min(420px, 100%); max-height: calc(100dvh - 24px); overflow-y: auto; overflow-wrap: anywhere; box-sizing: border-box; }
 .subclass-gate h3 { margin-top: 0; }
 .subclass-gate-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.subclass-slots { display: inline-block; }
+.subclass-slots ul { margin: 4px 0; padding-left: 16px; }
 .seruven-rules { left: 12px; right: auto; display: flex; flex-direction: column; gap: 6px; }
 .seruven-tool { left: 12px; right: auto; bottom: auto; top: 56px; }
 .seruven-tool pre { white-space: pre-wrap; font-size: 0.7rem; max-height: 30vh; overflow: auto; }

@@ -12,7 +12,7 @@ import { openSubclassGates, type SeruvenCommand, type SeruvenState } from '../jo
 import type { JourneyMember } from '../journey/types';
 import { findSubclass, notWorkingCount, packExperimental, subclassPlainName } from '../rules/subclasses';
 
-export function SubclassGate(props: { state: Pick<SeruvenState, 'items' | 'flags'>; member: JourneyMember; run: (c: SeruvenCommand) => boolean }) {
+export function SubclassGate(props: { state: Pick<SeruvenState, 'items' | 'flags' | 'altSinifYuva'>; member: JourneyMember; run: (c: SeruvenCommand) => boolean }) {
   const { state, member } = props;
   const gates = openSubclassGates(state, member);
   // Pencere kapıya ilk ulaşıldığında kendiliğinden açık; "Şimdi değil" bu oturumda kapatır (kartta düğme kalır).
@@ -25,7 +25,7 @@ export function SubclassGate(props: { state: Pick<SeruvenState, 'items' | 'flags
   const G = t().seruven.gate;
   const lang = getLang();
   const k = kapiOf(sub)!;
-  const def = findSubclass(member.sheet.classId, sub);
+  const def = findSubclass(k.sinif, sub);
   const subName = def ? subclassPlainName(def.name, lang, def.class) : sub;
   const gateName = lang === 'en' ? k.ad.en : k.ad.tr;
   const open = closed !== gates.join(',');
@@ -36,7 +36,7 @@ export function SubclassGate(props: { state: Pick<SeruvenState, 'items' | 'flags
       <div className="subclass-gate-back">
         <section className="panel subclass-gate" role="dialog" aria-modal="true" aria-label={G.title(member.name)}>
           <h3>{G.title(member.name)}</h3>
-          <p>{k.tur === 'esya' ? G.item(gateName) : G.mentor(gateName)}</p>
+          <p>{k.tur === 'esya' ? G.item(gateName) : k.tur === 'olay' ? G.event(gateName) : G.mentor(gateName)}</p>
           <p className="mute">{lang === 'en' ? k.aciklama.en : k.aciklama.tr}</p>
           <p><b>{G.offer(subName)}</b>{def && packExperimental(def) ? <> <span className="tag">{G.experimental}</span></> : null}</p>
           {broken > 0 && <p className="warn">{G.notWorking(broken)}</p>}
