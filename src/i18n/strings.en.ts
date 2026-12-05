@@ -639,6 +639,7 @@ export const en: Strings = {
     sumSpellDc: (dc: number, atk: string) => `Spell DC ${dc} · attack ${atk}`,
     sumEquip: 'Equipment effects',
     subclass: 'Subclass', subclassAt: (lvl: number) => `Chosen at level ${lvl}.`, subclassNone: 'Choose later',
+    subclassGateOnly: 'In the Adventure a subclass opens only through its gate (an item or a mentor).',
     subclassNotWorking: (n: number) => `${n} features not working`, karadulWarn: 'Circle of the Black Widow removes Wild Shape; Spider Shape replaces it. Subclass DC uses CHA.',
     karadulSwap: (rows: string) => `Spider form scores: ${rows}`,
     subclassExternal: 'external content', subclassMissing: (id: string) => `${id} (content missing)`,

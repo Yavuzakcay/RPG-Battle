@@ -2,6 +2,26 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ALT-SINIF-KAPI-3: Serüven'de alt sınıfa geçiş komutu (2026-12-05; kural sürümü ve Serüven kayıt sürümü değişmedi)
+
+- **Komut/olay:** `subclass_gate { memberId, subclassId }` (komut = oyuncunun kabulü) → `seruven_subclass { memberId, classId,
+  subclassId, kapi, spent? }` (`src/journey/seruven.ts`). Koşul (`subclassGateProblem`): üye canlı, alt sınıfı boş, ilk sınıfında
+  alt sınıf seviyesi (en az 3), kapı yazılmış ve alt sınıf tanımı yüklü (`kapiDurumu` `var`; `yok`: "içeriği yüklü değil",
+  `yazilmamis`: "kapısı yok"), cinsiyet kuralı (AS2), eşya kapısında Serüven envanterinde `kapi:<alt sınıf>`, mentor kapısında bayrak
+  `kapi:<alt sınıf>`. Açılabilecek kapılar `openSubclassGates` (arayüz bunu çizer).
+- **Kararlar (kullanıcı başında değildi; en makul yorum):** eşya kapısı geçişte **harcanır** (envanterden bir adet düşer; ikinci aynı
+  sınıflı üye ikinci eşya ister), mentor bayrağı kalır (mentor birden çok üyeyi kabul edebilir). Alt sınıflı giren ya da kapıdan geçen
+  üyenin kapısı geçilmiş sayılır (`subclassGatePassed`: alt sınıf dolu); geri alma/değiştirme yok.
+- **set_choices:** Serüven'de alt sınıf alanını reddeder (boştan seçime ve değişime; "yalnız kapıyla"); `CHOICE_FIELDS`'tan
+  `subclassId` çıktı, `pendingChoices` boş alt sınıfı bekleyen saymaz. Builder seçim kipinde (Serüven) alt sınıf seçicisi kapalı +
+  not (`subclassGateOnly`). Karakterlerim serbest (ALT-SINIF-KAPI-1).
+- **Kaynak:** reducer üyenin durumunu `currentStatus(yeniSayfa, durum)` ile tamamlar: yeni alt sınıfın kaynağı dolu gelir (K10).
+- **Kayıt sürümü:** `JOURNEY_VERSION` 2 kaldı. Gerekçe: yalnız yeni bir Serüven olayı eklendi; eski kayıtlarda bu olay yok ve aynen
+  yüklenir (`seruven` günlüğü `replaySeruven`; olay doğrulaması/beyaz listesi yok, `src/app/seruvenSave.ts`). Olay alt sınıf
+  kimliğini taşıdığından replay kapı verisi değişse de aynı sonucu verir. Eski kayıttaki `seruven_choices` yamasında alt sınıf varsa
+  olduğu gibi uygulanır (reducer süzmez).
+- **Açık:** çoklu sınıfın ikinci/üçüncü sınıfına alt sınıf bu yoldan seçilemez (yalnız ilk sınıf).
+
 ## ALT-SINIF-KAPI-1: alt sınıf zorunlu değil (2026-12-05; kullanıcı kararı, kural ve kayıt sürümü değişmedi)
 
 - **Karar (kullanıcı):** alt sınıf hiçbir yerde zorunlu değil. Karakterlerim'de alt sınıf serbest (seçilir ya da "Şimdi seçme");

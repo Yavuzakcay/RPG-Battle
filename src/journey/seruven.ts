@@ -7,7 +7,7 @@
 import { reduceRoam, roamEvents, type RoamCommand, type RoamEvent } from '../world/roam';
 import { withFog } from '../world/seruvenFog';
 import data from '../../data/seruven.json';
-import { longRestStatus, zeroHpWakeHours } from '../rules/characterRest';
+import { currentStatus, longRestStatus, zeroHpWakeHours } from '../rules/characterRest';
 import { grantHeroic, hasHeroic, withHeroic } from '../rules/heroicInspiration';
 import { seededRng } from '../rules/dice';
 import type { CharacterStatus } from '../rules/characterRest';
@@ -30,6 +30,10 @@ import { moralDeltas, moralStatuses, reviveCaster, revivedStatus, type MoralReas
 import { MORAL } from '../rules/moral';
 import { addUse, changeCounts, choicesBound, fitChanges, pickChoiceFields, type ChoiceUse, type ChoiceWindow } from '../rules/levelChoices';
 import { blankCharacter, characterIssues, classScoped } from '../rules/builder';
+import { kapiAnahtari, kapiDurumu, kapiOf, type KapiTuru } from './altSinifKapi';
+import { classesOf } from '../rules/mcHook';
+import { subclassLevel } from '../rules/classFeatures';
+import { findSubclass, genderVisible } from '../rules/subclasses';
 
 export interface SeruvenNode {
   id: string; x: number; y: number; requires: string[]; all?: boolean; optional?: boolean; boss?: boolean; zorluk?: number;
@@ -172,6 +176,11 @@ export type SeruvenCommand =
   | { type: 'form_swap'; memberId: string; from: string | null; to: string }
   /** Görev B93 (A2): seviye atlama / uzun dinlenme seçimleri (yalnız seçim alanları, `CHOICE_FIELDS`). */
   | { type: 'set_choices'; memberId: string; sheet: Partial<CharacterSheet> }
+  /**
+   * ALT-SINIF-KAPI-3: alt sınıfsız üye kapıdan alt sınıfa geçer (komut = oyuncunun kabulü). Koşul: alt sınıf seviyesi, kapı
+   * yazılmış ve tanım yüklü, eşya envanterde (`kapi:<alt sınıf>`) ya da mentor bayrağı. Boştan seçime tek yol bu komut.
+   */
+  | { type: 'subclass_gate'; memberId: string; subclassId: string }
   /** K47: dünya haritasında yürü, hızlı seyahat (gemi/uçuş), yumuşak kilit kontrolü (`src/world/roam.ts`). */
   | RoamCommand;
 
@@ -204,6 +213,8 @@ export type SeruvenEvent =
   | { type: 'seruven_forms'; memberId: string; forms: string[]; swap: boolean }
   /** Görev B93 (A2): üyenin seçim alanları değişti; `use` açık pencerelerde harcanan değişimler. */
   | { type: 'seruven_choices'; memberId: string; patch: Partial<CharacterSheet>; use: ChoiceUse }
+  /** ALT-SINIF-KAPI-3: üye kapıdan alt sınıfa geçti (alt sınıf olayda; eşya kapısında eşya harcanır). */
+  | { type: 'seruven_subclass'; memberId: string; classId: string; subclassId: string; kapi: KapiTuru; spent?: string }
   | { type: 'seruven_link_checked'; link: string; total: number; dc: number; success: boolean; by: string }
   | { type: 'seruven_link_crossed'; link: string; page: string; node: string; flags?: string[]; statuses?: Record<string, CharacterStatus> }
   | { type: 'seruven_yerlesim'; yerlesim: { id: string; map: string | null; from: string | null; seen: string[] } | null; statuses?: Record<string, CharacterStatus> }
@@ -420,6 +431,7 @@ export function executeSeruven(state: SeruvenState | null, cmd: SeruvenCommand):
     case 'sakatlik_sifa': return injuryCampHeal(state, cmd);
     case 'form_swap': return formSwap(state, cmd);
     case 'set_choices': return setChoices(state, cmd);
+    case 'subclass_gate': return subclassGate(state, cmd);
     case 'world_walk': case 'fast_travel': case 'world_check': {
       const r = roamEvents(state, cmd, (k) => toggleOn(state, k), bestSkill, heavyArmorMember);
       return typeof r === 'string' ? fail(r) : done(state, r);
@@ -493,6 +505,16 @@ function reduceBase(s: SeruvenState | null, e: SeruvenEvent): SeruvenState | nul
         choiceUse: { ...(s.choiceUse ?? {}), [e.memberId]: {
           ...(sum.seviye ? { seviye: [s.level, sum.seviye] as [number, Record<string, number>] } : {}),
           ...(sum.dinlenme ? { dinlenme: [s.rests ?? 0, sum.dinlenme] as [number, Record<string, number>] } : {}) } } };
+    }
+    case 'seruven_subclass': {
+      const i = e.spent ? s.items.indexOf(e.spent) : -1;
+      return { ...s, items: i >= 0 ? [...s.items.slice(0, i), ...s.items.slice(i + 1)] : s.items,
+        party: s.party.map((m) => {
+          if (m.id !== e.memberId) return m;
+          const sheet = withGateSubclass(m.sheet, e.classId, e.subclassId);
+          // Yeni alt sınıfın kaynakları dolu gelir (K10: `currentStatus` yeni kaynağı en çok değerle ekler).
+          return { ...m, sheet, status: currentStatus(sheet, m.status) };
+        }) };
     }
     case 'seruven_leveled': return { ...s, level: e.level, levelGained: e.level, party: s.party.map((m) => (m.sheet.level < e.level ? { ...m, sheet: leveledSheet(m.sheet, e.level, e.classOf?.[m.id]) } : m)) };
     case 'seruven_link_checked': return e.success ? { ...s, links: [...new Set([...(s.links ?? []), e.link])] } : { ...s, linkTry: { ...(s.linkTry ?? {}), [e.link]: s.rests ?? 0 } };
@@ -984,6 +1006,8 @@ export function choiceIssues(sheet: CharacterSheet): string[] {
 function setChoices(state: SeruvenState, cmd: Extract<SeruvenCommand, { type: 'set_choices' }>): SeruvenResult {
   const m = state.party.find((x) => x.id === cmd.memberId);
   if (!m) return fail('Üye yok.');
+  // ALT-SINIF-KAPI-3: Serüven'de alt sınıf seçimle değişmez; boştan seçime yalnız kapıdan (`subclass_gate`).
+  if ('subclassId' in cmd.sheet && (cmd.sheet.subclassId ?? undefined) !== (m.sheet.subclassId ?? undefined)) return fail(GATE_ONLY);
   if (!choicesBound(m.sheet.classId)) return fail('Bu sınıfın seçim değişimi henüz bağlı değil.');
   const patch = pickChoiceFields(cmd.sheet);
   const next: CharacterSheet = { ...m.sheet, ...patch };
@@ -996,6 +1020,75 @@ function setChoices(state: SeruvenState, cmd: Extract<SeruvenCommand, { type: 's
   const fresh = choiceIssues(next).filter((x) => !before.has(x));
   if (fresh.length) return fail(fresh[0]!);
   return done(state, [{ type: 'seruven_choices', memberId: m.id, patch, use: fit.use }]);
+}
+
+const GATE_ONLY = 'Serüven\'de alt sınıf yalnız kapıyla (eşya ya da mentor) seçilir.';
+
+/**
+ * ALT-SINIF-KAPI-3: üyenin kapı sınıfı (ilk sınıfı) ve o sınıftaki seviyesi. Çoklu sınıfın ikinci/üçüncü sınıfının alt sınıfı
+ * bu yoldan seçilmez (açık kalan; ALT-SINIF-KAPI-KUYRUK-NOT.md).
+ */
+function gateClass(sheet: CharacterSheet): { classId: string; level: number; subclassId?: string } {
+  const e = classesOf(sheet)[0];
+  return e ? { classId: e.classId, level: e.level, subclassId: e.subclassId } : { classId: sheet.classId, level: sheet.level, subclassId: sheet.subclassId };
+}
+
+/** Alt sınıfı ilk sınıfa yazar (tek sınıfta `subclassId`; çoklu sınıfta `classes[0]` ve aynası `subclassId`). */
+function withGateSubclass(sheet: CharacterSheet, classId: string, subclassId: string): CharacterSheet {
+  const list = sheet.classes;
+  if (!list || list.length < 2) return { ...sheet, subclassId };
+  return { ...sheet, subclassId, classes: list.map((x, i) => (i === 0 && x.classId === classId ? { ...x, subclassId } : x)) };
+}
+
+/** ALT-SINIF-KAPI-3: üyenin kapısı geçilmiş mi (alt sınıflı giren ya da kapıdan geçen üye: alt sınıfı dolu). */
+export const subclassGatePassed = (m: Pick<JourneyMember, 'sheet'>): boolean => !!gateClass(m.sheet).subclassId;
+
+/**
+ * ALT-SINIF-KAPI-3: üyenin şimdi açılabilecek alt sınıf kapıları (alt sınıfsız, alt sınıf seviyesinde, kapı yazılmış ve
+ * tanım yüklü, cinsiyet kuralı, eşya envanterde ya da mentor bayrağı). Arayüz onay penceresi bunu çizer.
+ */
+export function openSubclassGates(state: Pick<SeruvenState, 'items' | 'flags'>, m: Pick<JourneyMember, 'sheet' | 'status'>): string[] {
+  const g = gateClass(m.sheet);
+  if (g.subclassId || m.status.dead) return [];
+  const at = subclassLevel(g.classId);
+  if (at === null || g.level < Math.max(3, at)) return [];
+  const out: string[] = [];
+  for (const id of new Set([...state.items, ...state.flags])) {
+    if (!id.startsWith('kapi:')) continue;
+    const sub = id.slice('kapi:'.length);
+    if (subclassGateProblem(state, m, sub) === null) out.push(sub);
+  }
+  return out;
+}
+
+/** ALT-SINIF-KAPI-3: kapıdan geçişin engeli (yoksa null). */
+export function subclassGateProblem(state: Pick<SeruvenState, 'items' | 'flags'>, m: Pick<JourneyMember, 'sheet' | 'status'>, subclassId: string): string | null {
+  const g = gateClass(m.sheet);
+  if (m.status.dead) return 'Ölü üye alt sınıfa geçemez.';
+  if (g.subclassId) return 'Üyenin alt sınıfı zaten var (kapı geçilmiş).';
+  const at = subclassLevel(g.classId);
+  if (at === null || g.level < Math.max(3, at)) return `Alt sınıf ${Math.max(3, at ?? 3)}. seviyede açılır.`;
+  const durum = kapiDurumu(g.classId, subclassId);
+  if (durum === 'yok') return 'Bu alt sınıfın içeriği yüklü değil.';
+  if (durum === 'yazilmamis') return 'Bu alt sınıfın kapısı yok.';
+  const def = findSubclass(g.classId, subclassId);
+  // Cinsiyet kuralı (AS2: Karadul kadın, İmparator erkek).
+  if (!def || !genderVisible(def, { gender: m.sheet.gender })) return 'Bu alt sınıf bu karaktere açık değil.';
+  const k = kapiOf(subclassId)!;
+  const key = kapiAnahtari(subclassId);
+  if (k.tur === 'esya' && !state.items.includes(key)) return 'Kapı eşyası envanterde yok.';
+  if (k.tur === 'mentor' && !state.flags.includes(key)) return 'Mentor henüz bulunmadı.';
+  return null;
+}
+
+function subclassGate(state: SeruvenState, cmd: Extract<SeruvenCommand, { type: 'subclass_gate' }>): SeruvenResult {
+  const m = state.party.find((x) => x.id === cmd.memberId);
+  if (!m) return fail('Üye yok.');
+  const why = subclassGateProblem(state, m, cmd.subclassId);
+  if (why) return fail(why);
+  const k = kapiOf(cmd.subclassId)!;
+  return done(state, [{ type: 'seruven_subclass', memberId: m.id, classId: gateClass(m.sheet).classId, subclassId: cmd.subclassId, kapi: k.tur,
+    ...(k.tur === 'esya' ? { spent: kapiAnahtari(cmd.subclassId) } : {}) }]);
 }
 
 /**

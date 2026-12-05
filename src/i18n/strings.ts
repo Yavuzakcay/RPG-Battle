@@ -156,6 +156,7 @@ const tr = {
     sumSpellDc: (dc: number, atk: string) => `Büyü DC ${dc} · saldırı ${atk}`,
     sumEquip: 'Donanımın etkisi',
     subclass: 'Alt sınıf', subclassAt: (lvl: number) => `${lvl}. seviyede seçilir.`, subclassNone: 'Şimdi seçme',
+    subclassGateOnly: "Serüven'de alt sınıf yalnız kapıyla açılır (eşya ya da mentor).",
     subclassNotWorking: (n: number) => `${n} özellik çalışmıyor`, karadulWarn: 'Karadul Çemberi Wild Shape\'i kaldırır; yerine Örümcek Biçimi gelir. Alt sınıf DC\'si CHA ile.',
     karadulSwap: (rows: string) => `Örümcek biçiminde skorlar: ${rows}`,
     subclassExternal: 'dış içerik', subclassMissing: (id: string) => `${id} (içerik eksik)`,

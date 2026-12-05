@@ -9,7 +9,7 @@ import data from '../../data/secim-degisim.json';
 import { spells } from '../data';
 import type { CharacterSheet } from './stats';
 import { advancementSlots, isStyleChoice } from './advancement';
-import { classKit, subclassesOf, subclassLevel } from './classFeatures';
+import { classKit } from './classFeatures';
 
 export type Allow = number | 'hepsi';
 export interface ChangeRule { seviye?: Allow; dinlenme?: Allow }
@@ -17,9 +17,12 @@ export type ChoiceWindow = 'seviye' | 'dinlenme';
 /** Pencerede kullanılmış değişim sayıları (anahtar → sayı). */
 export type ChoiceUse = Partial<Record<ChoiceWindow, Record<string, number>>>;
 
-/** Seviye atlamada/dinlenmede değişebilen sayfa alanları (Serüven `set_choices` yalnız bunları yazar). */
+/**
+ * Seviye atlamada/dinlenmede değişebilen sayfa alanları (Serüven `set_choices` yalnız bunları yazar). ALT-SINIF-KAPI-3: alt sınıf
+ * yok (Serüven'de yalnız kapıyla, `subclass_gate`).
+ */
 export const CHOICE_FIELDS = ['spellNames', 'spellbook', 'invocations', 'metamagic', 'expertise', 'featureChoices', 'advancements',
-  'subclassId', 'pactWeapon', 'weaponMasteries'] as const;
+  'pactWeapon', 'weaponMasteries'] as const;
 export type ChoiceField = (typeof CHOICE_FIELDS)[number];
 
 interface ClassRules { [key: string]: ChangeRule | Record<string, ChangeRule> | undefined; secenek?: Record<string, ChangeRule> }
@@ -112,17 +115,16 @@ export function addUse(a: ChoiceUse, b: ChoiceUse): ChoiceUse {
 }
 
 /** Görev B95 (A): seviye atlamada istenen eksik seçimlerin türü. */
-export type PendingChoice = 'subclassId' | 'advancements' | 'weaponMasteries' | 'expertise';
+export type PendingChoice = 'advancements' | 'weaponMasteries' | 'expertise';
 
 /**
- * Görev B95 (A): sayfada boş kalan, istenmesi gereken seçimler (sınıf adsız, sınıf ve seviye verisinden): alt sınıf
- * seviyesine ulaşıp alt sınıfı boş (otomatik atanmaz), doldurulmamış ASI/feat/Epic Boon/Fighting Style yuvası, ustalık
+ * Görev B95 (A): sayfada boş kalan, istenmesi gereken seçimler (sınıf adsız, sınıf ve seviye verisinden): doldurulmamış
+ * ASI/feat/Epic Boon/Fighting Style yuvası, ustalık
  * hakkından az seçim, Expertise hakkından az seçim. Saf.
  */
 export function pendingChoices(s: CharacterSheet): PendingChoice[] {
   const out: PendingChoice[] = [];
-  const at = subclassLevel(s.classId);
-  if (!s.subclassId && at !== null && s.level >= at && subclassesOf(s.classId).length > 0) out.push('subclassId');
+  // ALT-SINIF-KAPI-3: boş alt sınıf bekleyen seçim değil (alt sınıf zorunlu değil; Serüven'de kapıyla).
   if (advancementSlots(s.classId, s.level, s.subclassId).length > (s.advancements ?? []).length) out.push('advancements');
   const kit = classKit(s.classId, s.level, s.subclassId);
   if (kit.weaponMastery && (s.weaponMasteries ?? []).length < kit.weaponMastery.count) out.push('weaponMasteries');

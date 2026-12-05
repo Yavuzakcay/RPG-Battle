@@ -821,7 +821,8 @@ function ClassStep({ c, setC, set, suggest, taken, lockClass }: StepProps & { /*
       {subLevel !== null && subs.length > 0 && s.level >= subLevel && (<>
         <RecoBar part="class" />
         <label>{T.subclass}{reco?.subclass && reco.subclass === s.subclassId ? <RecoTag show /> : null}
-          <select value={s.subclassId ?? ''} onChange={(e: { target: { value: string } }) => set({ subclassId: e.target.value || undefined })}>
+          {/* ALT-SINIF-KAPI-3: Serüven seçim kipinde alt sınıf değişmez (yalnız kapıyla). */}
+          <select value={s.subclassId ?? ''} disabled={lockClass} onChange={(e: { target: { value: string } }) => set({ subclassId: e.target.value || undefined })}>
             <option value="">{T.subclassNone}</option>
             {subs.map((x) => <option key={x.id} value={x.id}>{subclassPlainName(x.name, getLang(), x.class)}</option>)}
             {/* Kuyruk K49 B5: listeden kaldırılmış alt sınıfı seçili eski karakter açılır (seçimi görünür kalır). */}
@@ -832,6 +833,7 @@ function ClassStep({ c, setC, set, suggest, taken, lockClass }: StepProps & { /*
           </select>
         </label>
       </>)}
+      {lockClass && subLevel !== null && subs.length > 0 && s.level >= subLevel && <p className="mute">{T.subclassGateOnly}</p>}
       {swap && <p className="warn">{T.karadulWarn} {T.karadulSwap(swap)}</p>}
       {subLevel !== null && subs.length > 0 && s.level < subLevel && <p className="mute">{T.subclass}: {T.subclassAt(subLevel)}</p>}
       <FeaturesPanel classId={s.classId} level={s.level} subclassId={s.subclassId} experimentalFrom={experimentalFrom(s.classId, s.subclassId)}

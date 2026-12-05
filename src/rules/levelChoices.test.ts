@@ -152,7 +152,7 @@ describe('Görev B95 (A): Barbarian, Fighter, Monk, Rogue Serüven seviye atlama
     }
   });
 
-  it('3. seviyede alt sınıf otomatik atanmaz, istenir; seçilince karaktere yazılır (dört sınıf)', () => {
+  it('3. seviyede alt sınıf otomatik atanmaz, beklenmez; set_choices ile seçilemez (ALT-SINIF-KAPI-3: yalnız kapıyla; dört sınıf)', () => {
     const subs: Record<string, string> = { barbarian: 'path-of-the-berserker', fighter: 'champion', monk: 'warrior-of-the-open-hand', rogue: 'thief' };
     for (const [c, sub] of Object.entries(subs)) {
       const s = levelUp(begin(sheetOf(c, 2, { subclassId: undefined, ...(c === 'fighter' ? { advancements: [{ level: 1, featId: 'defense' }] } : {}),
@@ -160,15 +160,8 @@ describe('Görev B95 (A): Barbarian, Fighter, Monk, Rogue Serüven seviye atlama
       const m = s.party[0]!.sheet;
       expect(m.level).toBe(3);
       expect(m.subclassId).toBeUndefined();
-      expect(pendingChoices(m)).toContain('subclassId');
-      const r = choose(s, { subclassId: sub });
-      expect(r.ok).toBe(true);
-      if (!r.ok) continue;
-      expect(r.state.party[0]!.sheet.subclassId).toBe(sub);
-      expect(pendingChoices(r.state.party[0]!.sheet)).not.toContain('subclassId');
-      // Seçilen alt sınıf sonraki seviyede değiştirilemez (yalnız eklenir).
-      const other = levelUp(r.state);
-      expect(choose(other, { subclassId: Object.values(subs).find((x) => x !== sub) }).ok).toBe(false);
+      expect(pendingChoices(m)).not.toContain('subclassId');
+      expect(choose(s, { subclassId: sub }).ok).toBe(false);
     }
   });
 
