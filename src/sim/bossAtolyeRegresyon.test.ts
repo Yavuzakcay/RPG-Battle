@@ -3,7 +3,8 @@
  * Çöl/Kale/Mağara/Orman (1 tohum) 121 imzaları değişiklik öncesi ağaçla (`bossAtolye-altin.json`) aynı. Var olan veride yeni alan
  * olmadığından 122 imzaları da aynı (yeni savunmalar ve faz listesi yalnız alanı olan canavarda çalışır); kâğıt bossun savaşçı
  * kopyasındaki `buyuluSilahlar` (122'de eklenen, bağlı imza eşyasının silahı) ve savaş durumundaki sürüm sayısı süzülür (veri farkı,
- * davranış farkı değil).
+ * davranış farkı değil). BIRLESTIR-122: KANCA-122'nin 122'de eşya özelliğine yazdığı bağlı silah (`paket.ozellikler[].silah`; Mora
+ * quarterstaff, Tarvok maul) da süzülür: yalnız ilk olayın savaşçı kopyasında, sonraki olaylar 121 ile aynı (veri farkı).
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import registry from '../../data/kagit-dusmanlar.json';
@@ -21,9 +22,15 @@ function fnv(s: string): string {
   for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
   return (h >>> 0).toString(16);
 }
-/** `bossSignature` ile aynı süzgeç + 122'de eklenen savaşçı alanı. */
-const strip = (k: string, v: unknown) => {
+/** Paket özelliği (eşya kancası) mı: `esya:` anahtarlı ve ilkel listeli nesne. */
+const paketOzelligi = (o: unknown): boolean => {
+  const r = o as { key?: unknown; ilkeller?: unknown } | null;
+  return !!r && typeof r.key === 'string' && r.key.startsWith('esya:') && Array.isArray(r.ilkeller);
+};
+/** `bossSignature` ile aynı süzgeç + 122'de eklenen savaşçı alanları. */
+const strip = function (this: unknown, k: string, v: unknown) {
   if (k === 'zihinAtlama' || k === 'buyuluSilahlar') return undefined;
+  if (k === 'silah' && paketOzelligi(this)) return undefined;
   if (k === 'kuralSurumu') return 121;
   if (k !== 'yz' || !v || typeof v !== 'object') return v;
   const { rol: _r, kaynak: _k, esyaOnceligi: _e, ...rest } = v as Record<string, unknown>;
