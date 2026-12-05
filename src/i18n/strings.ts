@@ -687,6 +687,12 @@ const tr = {
     // Görev WS92: Wild Shape biçim listesi (SRD: uzun dinlenmede bir biçim değişir).
     forms: (n: number, max: number) => `Biçimler ${n}/${max}`, formsTitle: (name: string) => `${name}: Wild Shape biçimleri`,
     choices: 'Seçimler', choicesOpen: 'Seçimler (değişim açık)', choicesPending: 'Seçimler (seçim bekliyor)', choicesHelp: 'Seviye atlama ve uzun dinlenme seçimleri: yeni seçim her zaman; var olan seçimi değiştirmek sınıfın izin verdiği yerde (seviye atlayınca / uzun dinlenmeden sonra).',
+    // ALT-SINIF-KAPI-4: alt sınıf kapısı onay penceresi.
+    gate: { open: 'Alt sınıf kapısı', title: (name: string) => `${name}: alt sınıf kapısı`,
+      item: (item: string) => `Envanterdeki ${item} sana bir yol açıyor.`, mentor: (who: string) => `${who} seni çırağı olarak kabul etmeye hazır.`,
+      offer: (sub: string) => `Kabul edersen alt sınıfın ${sub} olur. Bu seçim kalıcıdır.`, itemSpent: 'Eşya bu geçişte harcanır.',
+      notWorking: (n: number) => `${n} özelliği oyunda henüz çalışmıyor.`, experimental: 'Deneysel',
+      accept: 'Kabul et', later: 'Şimdi değil' },
     formsFrom: 'Çıkacak biçim', formsTo: 'Yeni biçim', formsAdd: 'Boş yere ekle', formsGo: 'Değiştir', formsAddGo: 'Ekle',
     formsNote: 'Boş yere her zaman eklenir; dolu listede uzun dinlenmeden sonra bir biçim değişir. Biçim savaş sonunda biter.',
     formsWait: 'Bu dinlenmede biçim değiştirildi: sonraki uzun dinlenmeyi bekle.',

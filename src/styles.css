@@ -1330,6 +1330,11 @@ body:has(.home-screen) .menu-bg-shade { display: none; }
 .seruven-party { font-size: 1.5rem; color: #ffd166; text-shadow: 0 0 6px #000; pointer-events: none; transition-property: left, top; transition-timing-function: ease-in-out; margin-top: -1.6em; }
 .seruven-pick { width: 1.4em; height: 1.4em; border-radius: 50%; background: #e05a47; color: #fff; font-size: 0.7rem; display: grid; place-items: center; pointer-events: none; }
 .seruven-card, .seruven-rules, .seruven-tool, .seruven-end { position: fixed; right: 12px; bottom: 56px; max-width: min(360px, calc(100vw - 24px)); z-index: 20; }
+/* ALT-SINIF-KAPI-4: alt sınıf kapısı onay penceresi (dar telefonda taşmaz). */
+.subclass-gate-back { position: fixed; inset: 0; z-index: 40; display: flex; align-items: center; justify-content: center; padding: 12px; background: rgb(0 0 0 / 0.55); }
+.subclass-gate { width: min(420px, 100%); max-height: calc(100dvh - 24px); overflow-y: auto; overflow-wrap: anywhere; box-sizing: border-box; }
+.subclass-gate h3 { margin-top: 0; }
+.subclass-gate-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
 .seruven-rules { left: 12px; right: auto; display: flex; flex-direction: column; gap: 6px; }
 .seruven-tool { left: 12px; right: auto; bottom: auto; top: 56px; }
 .seruven-tool pre { white-space: pre-wrap; font-size: 0.7rem; max-height: 30vh; overflow: auto; }

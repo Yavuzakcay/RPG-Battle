@@ -1382,6 +1382,12 @@ export const en: Strings = {
     // Görev WS92: Wild Shape known forms (SRD: replace one form after a Long Rest).
     forms: (n: number, max: number) => `Forms ${n}/${max}`, formsTitle: (name: string) => `${name}: Wild Shape forms`,
     choices: 'Choices', choicesOpen: 'Choices (swap open)', choicesPending: 'Choices (pick needed)', choicesHelp: 'Level-up and long-rest choices: new picks any time; replacing an existing pick only as the class allows (on gaining a level / after a long rest).',
+    // ALT-SINIF-KAPI-4: subclass gate confirmation.
+    gate: { open: 'Subclass gate', title: (name: string) => `${name}: subclass gate`,
+      item: (item: string) => `The ${item} in your pack opens a path for you.`, mentor: (who: string) => `${who} is ready to take you on as an apprentice.`,
+      offer: (sub: string) => `If you accept, your subclass becomes ${sub}. This choice is permanent.`, itemSpent: 'The item is used up by this step.',
+      notWorking: (n: number) => `${n} of its features do not work in the game yet.`, experimental: 'Experimental',
+      accept: 'Accept', later: 'Not now' },
     formsFrom: 'Form to replace', formsTo: 'New form', formsAdd: 'Empty slot', formsGo: 'Replace', formsAddGo: 'Add',
     formsNote: 'Empty slots can be filled any time; with a full list one form can be replaced after a Long Rest. A form ends when the battle ends.',
     formsWait: 'A form was already replaced this rest: wait for the next Long Rest.',

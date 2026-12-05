@@ -17,6 +17,7 @@ import type { JourneyMember } from '../journey/types';
 import { clearSeruven, loadSeruven, saveSeruven } from '../app/seruvenSave';
 import { isNight, prisonerLook, linkCrossCommand, linkSession, nightVariant, nodeJourney, hapisResultCommands, hapisSession, seruvenBattleSession, seruvenResultCommand, seruvenSkipCommand, sucResultCommand, sucSession, yerlesimCrossCommand, yerlesimSession } from '../app/seruvenBattle';
 import { YerlesimHub } from './YerlesimHub';
+import { SubclassGate } from './SubclassGate';
 import { SehirGorunumEkrani } from './SehirGorunum';
 import { sehirHazir } from '../yerlesim/sehirGorunum';
 import { yerlesimIkonu } from '../journey/kitaIzgara';
@@ -452,6 +453,8 @@ export function PageView(props: { state: SeruvenState; run: (c: SeruvenCommand) 
             {temple && <> <button type="button" className="ghost" disabled={state.gold < MORAL.dirilme.tapinakUcreti} onClick={() => run({ type: 'moral_dirilt', memberId: m.id, yol: 'tapinak' })}>{t().view.moral.reviveTemple(MORAL.dirilme.tapinakUcreti)}</button></>}
             {caster && <> <button type="button" className="ghost" disabled={state.gold < caster.gold} onClick={() => run({ type: 'moral_dirilt', memberId: m.id, yol: 'buyu' })}>{t().view.moral.reviveSpell(caster.spell, caster.gold)}</button></>}
             {!m.status.dead && <FormSwap state={state} member={m} run={run} />}
+            {/* ALT-SINIF-KAPI-4: alt sınıfsız üye kapısına ulaşınca onay penceresi. */}
+            {!m.status.dead && <SubclassGate state={state} member={m} run={run} />}
             {/* Görev B95 (A): eksik seçim (alt sınıf, boş yuva, ustalık, Expertise) varsa düğme öne çıkar ve seçim ister. */}
             {!m.status.dead && choicesBound(m.sheet.classId) && <> <button type="button" className={pendingChoices(m.sheet).length ? 'cta' : 'ghost'} title={S.choicesHelp} onClick={() => setEdit(m.id)}>
               {pendingChoices(m.sheet).length ? S.choicesPending : choiceWindows(state).seviye || choiceWindows(state).dinlenme ? S.choicesOpen : S.choices}</button></>}
