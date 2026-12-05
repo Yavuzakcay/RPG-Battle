@@ -2,6 +2,27 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: DENGE-KARARLARI-ONAY (2026-12-05, kural sürümü 124) — Tarvok yerel ölçüm, Alfa Tail önce/sonra
+
+Tarvok: `npx vite-node src/sim/moraTamGuc.ts -- 100 --boss tarvok --seviye N --parti boss-hedef --senaryo col` (yerel `icerik/`).
+Alfa: `npm run sim:boss -- 100 --boss <kimlik> --partiler k18-fighter,k18-wizard --kol hazırlıklı --zorluk normal` (Bataklık Adaları);
+"önce" = aynı parti, `efsanevi.json` Tail `oncePerTurn` geçici olarak kaldırılmış (ölçüm sonrası geri alındı).
+
+| Boss | Parti sv. | Değişiklik | Önce | Sonra (100) | Hedef | Durum |
+|---|---|---|---|---|---|---|
+| Tarvok | 13 | yok (hedef seviye 13 doğrulandı) | — | **%35** | ≈%30 | hedefe yakın |
+| Tarvok | 14 | — | — | %51 | ≈%30 | kolay |
+| Alphatiny (Yavru) | 5 | yok (efsanevi yok) | — | **%94** (93 / 94) | 45–65 | kolay |
+| Alphanair (Genç) | 10 | yok (efsanevi yok) | — | **%100** (100 / 99) | 45–65 | kolay |
+| Alphanite (Yetişkin) | 15 | efsanevi Tail turda bir | %79 (84 / 74) | **%81** (83 / 79) | 45–65 | kolay |
+| Alphazar (Kadim) | 20 | efsanevi Tail turda bir | %59 (47 / 71, z1) | **%60** (53 / 67) | 45–65 | aralıkta |
+
+Parantez içi: k18-fighter / k18-wizard. Tail kısıtının etkisi küçük (+1/+2 puan); DENGE-DUZELT-2'deki büyük fark parti verisinden.
+Regresyon `bossAtolyeRegresyon.test.ts` 12/12.
+
+**Açık not (TAM-TEST öncesi ayrı inceleme):** k18-wizard partisi Alphazar'a karşı bir savaşı tur sınırına yakın uzatıyor (olası
+kilitlenme ya da etkisiz tur döngüsü): "önce" koşusu 3,3 saat (bir savaş zaman aşımı, z1), "sonra" 20 dakika; k18-fighter 12–18 dakika.
+
 ## Not: KANCA-122 (2026-12-04/05, kural sürümü 122) — Cuggul Korucusu, Dalgıç, Yeniçeri ↔ SRD karşılığı
 
 Yöntem: `npx vite-node src/sim/imzaRun.ts -- 100 --alt <kimlik> --seviye N --senaryo <senaryo> --yalniz <alt sınıf>` (senaryo başına
