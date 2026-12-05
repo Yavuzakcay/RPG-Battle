@@ -87,7 +87,7 @@ Bu örnekte kayıttaki `"cr": "18"` profildeki `"20"`'yi ezer.
 
 ## BOSS-ATOLYESI (kural sürümü 122, kayıt sürümü 33)
 
-Görev BOSS-ATOLYESI (DECISIONS.md BOSS-ATOLYESI). Üç alan aynı adla üç yerde: canavar kaydı (`Monster`, `data/*.json` ya da katalog),
+Görev BOSS-ATOLYESI (DECISIONS.md BOSS-ATOLYESI, rapor `harita/belgeler/BOSS-ATOLYESI-RAPOR.md`). Üç alan aynı adla üç yerde: canavar kaydı (`Monster`, `data/*.json` ya da katalog),
 kâğıt bossun profili (`bossProfili`, yukarıdaki tablo) ve Game Master'ın kayıtlı canavarı (Boss atölyesi). Savaşçıya kurulumda
 kopyalanır; 121 ve altı savaşta taşınmaz. Doğrulama `src/rules/faz2Schema.ts` (`fazlarErrors`, `buyusuzSilahErrors`, `buyuSeviyeErrors`).
 
@@ -110,7 +110,7 @@ Günlükte `spell_immune`.
 | Alan | Tür | Ne yapar |
 |---|---|---|
 | `esik` | 0–1 | Can ⌊maxHp × eşik⌋'e inince geçer; sıradaki geçişin eşiği bir öncekinden küçük olmalı |
-| `faz2` alanları | `Faz2Block` | `geciciCan`, `ac`, `saldiri`, `hasar`/`hasarTuru`, direnç/zayıflık/bağışıklık ekle/kaldır, `nefesDoldur`, `nefesAlan`, `efsaneviEk`, `not` (aynen) |
+| `faz2` alanları | `Faz2Block` | `geciciCan`, `ac`, `saldiri`, `hasar`/`hasarTuru`, direnç/zayıflık/bağışıklık ekle/kaldır, `nefesDoldur`, `nefesAlan`, `efsaneviEk`, `not` ({ tr, en }) |
 | `gorsel` | metin | Jeton görseli: `data/boss-gorsel.json` anahtarı, `public/` yolu ya da (kayıtlı canavarda) data URL |
 | `hiz` | −120..120, 5'in katı | Yürüme hızı farkı |
 | `buyusuzSilah` | `bagisik` \| `direnc` \| `yok` | O fazda A1'i açar ya da kapatır (`yok`); yoksa değişmez |
