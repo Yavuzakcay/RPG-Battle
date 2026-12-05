@@ -690,7 +690,7 @@ const tr = {
     // ALT-SINIF-KAPI-4: alt sınıf kapısı onay penceresi.
     gate: { open: 'Alt sınıf kapısı', title: (name: string) => `${name}: alt sınıf kapısı`,
       item: (item: string) => `Envanterdeki ${item} sana bir yol açıyor.`, mentor: (who: string) => `${who} seni çırağı olarak kabul etmeye hazır.`,
-      offer: (sub: string) => `Kabul edersen alt sınıfın ${sub} olur. Bu seçim kalıcıdır.`, itemSpent: 'Eşya bu geçişte harcanır.',
+      offer: (sub: string) => `Kabul edersen alt sınıfın ${sub} olur. Bu seçim kalıcıdır.`, itemSpent: 'Eşya bu geçişte harcanır.', offerSlot: (sub: string) => `Kabul edersen ${sub} sende kalıcı açılır; yuvandaki alt sınıf değişmez, istediğinde yuva panelinden değiştirirsin.`,
       notWorking: (n: number) => `${n} özelliği oyunda henüz çalışmıyor.`, experimental: 'Deneysel',
       accept: 'Kabul et', later: 'Şimdi değil', event: (what: string) => `${what}: bu olay sana bir yol açtı.` },
     slots: { title: 'Alt sınıf yuvaları', main: 'ana', open: 'açık', closed: 'kapalı', empty: '(boş)',

@@ -14,7 +14,8 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   için bir kez. Açılmış yuva ve açılmış alt sınıf kalıcı (ölüm, mentorun/eşyanın gitmesi kapatmaz). X'in yuvası yalnız X'in alt sınıfı.
 - **Komutlar/olaylar:** `subclass_slot_open { memberId, classId, yer }` → `seruven_slot_opened`; `subclass_slot_assign { memberId,
   classId, subclassId | null }` → `seruven_slot_assigned` (açılmış alt sınıflar arasında serbest ve bedava; null yuvayı boşaltır).
-  Dolu yuvada kapı geçilmez (ALT-SINIF-KAPI-3 davranışı); yuva boşaltılınca o sınıfın yeni kapısı geçilebilir, eskisi açık kalır.
+  Kapı geçişi yuvadan bağımsız (ALT-SINIF-KAPI-7 düzeltmesi): yuva dolu olsa da geçilir, alt sınıf açık listeye kalıcı girer; yuva boşsa
+  atanır, doluysa değişmez. Aynı alt sınıfın kapısı ikinci kez reddedilir (zaten açık; eşya harcanmaz, durum değişmez).
   Kapı artık kapının sınıfına (`kapi.sinif`) yazar: çoklu sınıfın ek sınıfı da kapıdan alt sınıf açar (yuvası açıksa ve boşsa yazılır,
   değilse yalnız açılır). `set_choices` alt sınıfı yine reddeder (çakışma yok).
 - **Savaş dışı:** Serüven durumu savaşı tutmaz; Serüven ekranı savaşta çizilmez, panelin `savasta` özelliği seçicileri kapatır.

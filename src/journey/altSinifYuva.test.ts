@@ -78,15 +78,19 @@ describe('ALT-SINIF-KAPI-6: kapı karakter başına', () => {
 });
 
 describe('ALT-SINIF-KAPI-6: yuvalar', () => {
-  it('açılan alt sınıf kalıcı: yuva boşaltılıp kapıdan yenisi alınınca eskisi geri atanabilir; ölümde de kalır; replay aynı', () => {
+  it('kapı yuvadan bağımsız: dolu yuvada geçilir, yuva değişmez; atama serbest; ikinci geçiş zararsız; ölümde kalır; replay aynı', () => {
     const [a] = fighterSubs();
     expect(a).toBeTruthy();
-    const b = begin([sheetOf('fighter', 3, { subclassId: a })], { items: [kapiAnahtari('champion')] });
-    // Dolu yuvada kapı geçilmez (ALT-SINIF-KAPI-3 davranışı).
-    expect(err(b.state, { type: 'subclass_gate', memberId: 'p1', subclassId: 'champion' })).toBe('Üyenin alt sınıfı zaten var (kapı geçilmiş).');
+    const b = begin([sheetOf('fighter', 3, { subclassId: a })], { items: [kapiAnahtari('champion'), kapiAnahtari('champion')] });
+    const g = run(b.state, [{ type: 'subclass_gate', memberId: 'p1', subclassId: 'champion' }]).state;
+    expect(g.party[0]!.sheet.subclassId).toBe(a);
+    expect(g.items).toEqual([kapiAnahtari('champion')]);
+    // Aynı kapı ikinci kez: zaten açık, eşya harcanmaz.
+    expect(err(g, { type: 'subclass_gate', memberId: 'p1', subclassId: 'champion' })).toContain('zaten açık');
+    expect(openSubclassGates(g, g.party[0]!)).toEqual([]);
     const r = run(b.state, [
-      { type: 'subclass_slot_assign', memberId: 'p1', classId: 'fighter', subclassId: null },
       { type: 'subclass_gate', memberId: 'p1', subclassId: 'champion' },
+      { type: 'subclass_slot_assign', memberId: 'p1', classId: 'fighter', subclassId: 'champion' },
     ]);
     expect(r.state.party[0]!.sheet.subclassId).toBe('champion');
     expect(memberSlots(r.state, r.state.party[0]!).acik.sort()).toEqual([`fighter/${a}`, 'fighter/champion'].sort());

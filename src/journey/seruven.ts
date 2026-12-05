@@ -1080,7 +1080,7 @@ export const subclassGatePassed = (m: Pick<JourneyMember, 'sheet'>): boolean => 
 type GateState = Pick<SeruvenState, 'items' | 'flags'> & Partial<Pick<SeruvenState, 'altSinifYuva'>>;
 
 /**
- * ALT-SINIF-KAPI-3/6: üyenin şimdi geçebileceği alt sınıf kapıları (kapının sınıfı üyede, o sınıfın yuvası boş, alt sınıf
+ * ALT-SINIF-KAPI-3/6/7: üyenin şimdi geçebileceği alt sınıf kapıları (kapının sınıfı üyede (yuvası dolu da olabilir), alt sınıf
  * seviyesinde, kapı yazılmış ve tanım yüklü, cinsiyet kuralı, eşya envanterde ya da mentor/olay bayrağı, bu karakterde açık
  * değil). Arayüz onay penceresi bunu çizer.
  */
@@ -1097,7 +1097,8 @@ export function openSubclassGates(state: GateState, m: Pick<JourneyMember, 'id' 
 
 /**
  * ALT-SINIF-KAPI-3/6: kapıdan geçişin engeli (yoksa null). Kapı karakter başınadır: mentor/olay bayrağı partide kalır, başka
- * üye de geçebilir; geçiş yalnız geçen üyeye yazılır. Eşya kapısı tek kişilik (eşya geçişte harcanır).
+ * üye de geçebilir; geçiş yalnız geçen üyeye yazılır. Eşya kapısı tek kişilik (eşya geçişte harcanır). ALT-SINIF-KAPI-7: geçiş
+ * yuvadan bağımsız; alt sınıf açık listeye kalıcı girer, yuva boşsa atanır, doluysa yuva değişmez (reducer).
  */
 export function subclassGateProblem(state: GateState, m: Pick<JourneyMember, 'id' | 'sheet' | 'status'>, subclassId: string): string | null {
   const list = classesOf(m.sheet);
@@ -1106,7 +1107,6 @@ export function subclassGateProblem(state: GateState, m: Pick<JourneyMember, 'id
   const g = list.find((c) => c.classId === sinif);
   if (m.status.dead) return 'Ölü üye alt sınıfa geçemez.';
   if (!g) return 'Bu alt sınıf bu karaktere açık değil.';
-  if (g.subclassId) return 'Üyenin alt sınıfı zaten var (kapı geçilmiş).';
   const at = subclassLevel(g.classId);
   if (at === null || g.level < Math.max(3, at)) return `Alt sınıf ${Math.max(3, at ?? 3)}. seviyede açılır.`;
   const durum = kapiDurumu(g.classId, subclassId);
@@ -1115,7 +1115,7 @@ export function subclassGateProblem(state: GateState, m: Pick<JourneyMember, 'id
   const def = findSubclass(g.classId, subclassId);
   // Cinsiyet kuralı (AS2: Karadul kadın, İmparator erkek).
   if (!def || !genderVisible(def, { gender: m.sheet.gender })) return 'Bu alt sınıf bu karaktere açık değil.';
-  if (acikAltSiniflar(memberSlots(state, m), g.classId).includes(subclassId)) return 'Bu alt sınıf bu karakterde zaten açık (yuvaya ata).';
+  if (acikAltSiniflar(memberSlots(state, m), g.classId).includes(subclassId)) return 'Bu alt sınıf bu karakterde zaten açık (eşya harcanmadı; yuva panelinden ata).';
   const k = k0!;
   const key = kapiAnahtari(subclassId);
   if (k.tur === 'esya' && !state.items.includes(key)) return 'Kapı eşyası envanterde yok.';

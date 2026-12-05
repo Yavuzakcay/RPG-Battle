@@ -7,7 +7,7 @@ import { blankCharacter, suggestedScores } from '../rules/builder';
 import { pendingChoices } from '../rules/levelChoices';
 import type { CharacterSheet } from '../rules/stats';
 import { KAPI_VERISI, kapiAnahtari, type AltSinifKapisi } from './altSinifKapi';
-import { executeSeruven, openSubclassGates, replaySeruven, subclassGatePassed, type SeruvenEvent, type SeruvenState } from './seruven';
+import { executeSeruven, memberSlots, openSubclassGates, replaySeruven, subclassGatePassed, type SeruvenEvent, type SeruvenState } from './seruven';
 
 const KAPILAR: AltSinifKapisi[] = [
   { altSinif: 'imza_birlik', sinif: 'cleric', tur: 'mentor', ad: { tr: 'Deneme Rahibi', en: 'Test Priest' }, nerede: 'dag', aciklama: { tr: 'Kurgusal.', en: 'Fictional.' } },
@@ -60,11 +60,16 @@ describe('ALT-SINIF-KAPI-3: alt sınıfa geçiş', () => {
     expect(m.status.resources.imzaBag).toBeGreaterThan(0);
     expect(m.status.resources.imzaBag).toBe(m.status.resourceMax?.imzaBag);
   });
-  it('alt sınıfla giren üyenin kapısı geçilmiş: yeni kapı açılmaz', () => {
+  it('alt sınıfla giren üye: kapı yine geçilir (ALT-SINIF-KAPI-7), yuva değişmez, yeni alt sınıf açık listede', () => {
     const b = begin(sheetOf('fighter', 3, { subclassId: 'battle-master' }), { items: [kapiAnahtari('champion')] });
     expect(subclassGatePassed(b.state.party[0]!)).toBe(true);
-    expect(gate(b.state, 'champion')).toEqual({ ok: false, error: 'Üyenin alt sınıfı zaten var (kapı geçilmiş).' });
-    expect(openSubclassGates(b.state, b.state.party[0]!)).toEqual([]);
+    expect(openSubclassGates(b.state, b.state.party[0]!)).toEqual(['champion']);
+    const r = gate(b.state, 'champion');
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.state.party[0]!.sheet.subclassId).toBe('battle-master');
+    expect(r.state.items).toEqual([]);
+    expect(memberSlots(r.state, r.state.party[0]!).acik).toContain('fighter/champion');
   });
   it('tanımı yüklenmemiş (paket yok) alt sınıfın kapısı red ve listede yok; kapısı yazılmamış alt sınıf red', () => {
     const b = begin(sheetOf('fighter', 3), { items: [kapiAnahtari('uydurma-alt')] });

@@ -8,6 +8,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { getLang, t } from '../i18n';
 import { kapiOf } from '../journey/altSinifKapi';
+import { yuvadaki } from '../journey/altSinifYuva';
 import { openSubclassGates, type SeruvenCommand, type SeruvenState } from '../journey/seruven';
 import type { JourneyMember } from '../journey/types';
 import { findSubclass, notWorkingCount, packExperimental, subclassPlainName } from '../rules/subclasses';
@@ -38,7 +39,7 @@ export function SubclassGate(props: { state: Pick<SeruvenState, 'items' | 'flags
           <h3>{G.title(member.name)}</h3>
           <p>{k.tur === 'esya' ? G.item(gateName) : k.tur === 'olay' ? G.event(gateName) : G.mentor(gateName)}</p>
           <p className="mute">{lang === 'en' ? k.aciklama.en : k.aciklama.tr}</p>
-          <p><b>{G.offer(subName)}</b>{def && packExperimental(def) ? <> <span className="tag">{G.experimental}</span></> : null}</p>
+          <p><b>{yuvadaki(member.sheet, k.sinif) ? G.offerSlot(subName) : G.offer(subName)}</b>{def && packExperimental(def) ? <> <span className="tag">{G.experimental}</span></> : null}</p>
           {broken > 0 && <p className="warn">{G.notWorking(broken)}</p>}
           {k.tur === 'esya' && <p className="mute">{G.itemSpent}</p>}
           <div className="subclass-gate-actions">

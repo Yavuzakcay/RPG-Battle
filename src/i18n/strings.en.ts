@@ -1385,7 +1385,7 @@ export const en: Strings = {
     // ALT-SINIF-KAPI-4: subclass gate confirmation.
     gate: { open: 'Subclass gate', title: (name: string) => `${name}: subclass gate`,
       item: (item: string) => `The ${item} in your pack opens a path for you.`, mentor: (who: string) => `${who} is ready to take you on as an apprentice.`,
-      offer: (sub: string) => `If you accept, your subclass becomes ${sub}. This choice is permanent.`, itemSpent: 'The item is used up by this step.',
+      offer: (sub: string) => `If you accept, your subclass becomes ${sub}. This choice is permanent.`, itemSpent: 'The item is used up by this step.', offerSlot: (sub: string) => `If you accept, ${sub} is permanently unlocked for you; your slot keeps its subclass, and you can switch it from the slot panel any time.`,
       notWorking: (n: number) => `${n} of its features do not work in the game yet.`, experimental: 'Experimental',
       accept: 'Accept', later: 'Not now', event: (what: string) => `${what}: this event opened a path for you.` },
     slots: { title: 'Subclass slots', main: 'main', open: 'open', closed: 'closed', empty: '(empty)',
