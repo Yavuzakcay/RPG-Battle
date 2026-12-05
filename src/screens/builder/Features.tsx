@@ -7,6 +7,7 @@
 import { useEffect, useState } from 'react';
 import { eligibleForms, shapeLimits } from '../../battle/druid';
 import { creatureTypeAt, swimSpeedAt } from '../../battle/srdD1';
+import { fusionPurpose, isFusionForm } from '../../battle/fuzyonBicim';
 import { eligibleCantrips, invocationKit, invocationSlots, LESSON_FEATS, parseInvocation } from '../../rules/invocations';
 import { loadMonsters, monsters, monstersLoaded, spells, weapons } from '../../data';
 import { featureSummary } from '../../ui/descriptions';
@@ -140,7 +141,7 @@ export function FormPicker(props: { classId: string; level: number; subclassId?:
           <button key={m.id} type="button" className={`form-card${on ? ' on' : ''}`} aria-pressed={on} disabled={!on && full}
             onClick={() => props.onForms(on ? props.forms.filter((x) => x !== m.id) : [...props.forms, m.id])}>
             <AvatarBadge avatar={monsterAvatar(m)} size={32} />
-            <span><b>{m.name}</b><small>CR {m.cr} · {speed(m)}</small></span>
+            <span><b>{m.name}</b><small>CR {m.cr} · {speed(m)}{isFusionForm(m.id) ? ` · ${T.formFusion}: ${fusionPurpose(m.id, getLang()) ?? ''}` : ''}</small></span>
           </button>
         );
       })}

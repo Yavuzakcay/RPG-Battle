@@ -30,6 +30,7 @@ import { bicimYuzmeOn, WS87_VERSION, ws87On } from './wildShape87Surum';
 import { srdD3On } from './srdD3Surum';
 import { ws92On } from './ws92Surum';
 import { shapeMonsterPart } from './shapeMonster';
+import { bicimKaydi, fusionBeastAt, isFusionForm, withFusionForms } from './fuzyonBicim';
 import { SKILLS, type Skill } from '../rules/skills';
 import { CURRENT_RULES } from './ruleVersion';
 import { fail, finish, type CommandResult } from './common';
@@ -53,11 +54,15 @@ export function shapeLimits(f: UsableFeature, level: number): { known: number; m
   return row ? { known: row[0], maxCr: crValue(row[1]), fly: row[2] } : null;
 }
 
-/** Bu seviyede alınabilen Beast biçimleri (SRD canavarlarından). Görev D1: `v` kural sürümü (yoksa güncel tür). */
+/**
+ * Bu seviyede alınabilen Beast biçimleri (SRD canavarlarından). Görev D1: `v` kural sürümü (yoksa güncel tür).
+ * Görev ANLATI-BIRLESTIR (123+): havuza altı füzyon da girer (`fuzyonBicim.ts`; CR/uçuş kuralı aynı); 122 ve altı yalnız SRD.
+ */
 export function eligibleForms(monsters: Monster[], f: UsableFeature, level: number, v?: number): Monster[] {
   const lim = shapeLimits(f, level);
   if (!lim) return [];
-  return monsters.filter((m) => creatureTypeAt(m.id, v) === 'beast' && crValue(m.cr) <= lim.maxCr && (lim.fly || !m.fly));
+  return withFusionForms(monsters, v).filter((m) => (creatureTypeAt(m.id, v) === 'beast' || fusionBeastAt(m, v))
+    && crValue(m.cr) <= lim.maxCr && (lim.fly || !m.fly));
 }
 
 /**
@@ -162,7 +167,8 @@ export function wildShapeProblem(state: BattleState, actor: Combatant, form: str
 /** `wild_shape`: biçime gir (`form`) ya da bırak (`form` yok). Eylem ekonomisi `economy.ts`'te (bonus eylem). */
 export function executeWildShape(state: BattleState, actor: Combatant, form: string | undefined): CommandResult {
   // Görev D1: biçimin değerleri savaşın kural sürümündeki veriden (85 ve altı: SRD düzeltmesi öncesi).
-  const monsters = form ? [getMonster(form)].filter((x): x is Monster => !!x).map((m) => monsterAt(m, state.kuralSurumu ?? 1)) : [];
+  const monsters = form ? [getMonster(form)].filter((x): x is Monster => !!x).map((m) => bicimKaydi(monsterAt(m, state.kuralSurumu ?? 1), state.kuralSurumu ?? 1)) : [];
+  // Görev ANLATI-BIRLESTIR (123+): füzyon biçiminde amaç becerileri havuz kopyasından (`bicimKaydi`).
   const why = wildShapeProblem(state, actor, form, monsters);
   if (why) return fail(why);
   if (form === undefined) return finish(state, [{ type: 'shape_changed', actorId: actor.id, stats: null, reason: 'bıraktı' }]);
@@ -294,5 +300,6 @@ export function availableForms(monsters: Monster[], c: Combatant, v?: number): M
   // Kural sürümü 87: geçersiz seçili biçimler sayılmaz; geçerli seçim kalmadıysa seçimsiz gibi en güçlüleri.
   const chosen = all.filter((m) => c.wildShapeForms?.includes(m.id));
   if (c.wildShapeForms?.length && (chosen.length || (v ?? CURRENT_RULES) < WS87_VERSION)) return chosen;
-  return [...all].sort((a, b) => crValue(b.cr) - crValue(a.cr) || b.hp - a.hp).slice(0, lim.known);
+  // Görev ANLATI-BIRLESTIR (123+): füzyon yalnız seçilince; seçimsiz (sim, yapay zekâ) en güçlüler SRD Beast'lerinden (122 ile aynı).
+  return all.filter((m) => !isFusionForm(m.id)).sort((a, b) => crValue(b.cr) - crValue(a.cr) || b.hp - a.hp).slice(0, lim.known);
 }

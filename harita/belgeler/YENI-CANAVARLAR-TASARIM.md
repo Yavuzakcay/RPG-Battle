@@ -99,7 +99,7 @@ Kullanıcının kuralı: kıtanın hayvanları iki hayvanın karışımıdır. 2
 - Ebeveynlerden birinde Multiattack varsa füzyonda iki saldırıdan birer; yoksa tur başına bir saldırı.
 - Boyut büyük olan; ortam iki ebeveynin ortam listelerinin birleşimi. CR etiketi ebeveyn CR ortalamasına en yakın basamak (eşitlikte büyük olan); CR tahmini `data/cr-tahmini.json` ile.
 - Vekiller (yalnız sayı ve özellik kaynağı; Dungeondex'te gerçek hayvan adı yazar): altın köpek → Mastiff; kivi → Owl (uçma ve Flyby alınmaz); penguen → Crab; yunus → Reef Shark; fener balığı → Piranha.
-- Wild Shape ve Polymorph biçim havuzları yalnız SRD listesinden (`monsters`) okunur; füzyonlar `katalogMonsters`'ta olduğu için girmez (bayrak gerekmedi).
+- Wild Shape ve Polymorph biçim havuzları SRD listesinden (`monsters`) okunur; füzyonlar varsayılan girmez. Görev ANLATI-BIRLESTIR (kural sürümü 123, kullanıcı kararı 2026-12-05): yalnız altısı havuzda (`data/fuzyon-bicim.json`, `src/battle/fuzyonBicim.ts`): Fener Yunusu, Mamut Ayı, Gergedan Maymun, Bukalemun Maymun, Boynuzlu Kılıçdiş, Hortumlu Penguen. Ayrıntı `harita/belgeler/YENI-YARATIK-MEKANIK.md` §10.
 
 <!-- uret:fuzyon-stat -->
 | kimlik | ad | ebeveynler | boyut | AC | can | hız (ft) | saldırılar | özellikler | CR etiketi | CR tahmini |
