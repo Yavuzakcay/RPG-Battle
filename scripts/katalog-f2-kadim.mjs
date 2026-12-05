@@ -27,8 +27,8 @@ const HATLAR = {
     ad: { tr: 'Alfa', en: 'Alpha' }, renk: { tr: 'mavi', en: 'blue' }, hasar: 'thunder', tip: { tr: 'deniz ejderi', en: 'sea dragon' },
     hizalanma: 'Lawful Neutral', eksen: { tr: 'Yasal Tarafsız', en: 'Lawful Neutral' }, baskin: ['str', 'con'],
     kimlik: ['alphlet', 'alphyr', 'alphadrake', 'alphawyrm'],
-    // EJDERHA-AD-YENILE (2026-12-05): görünen evre adları (kimlik aynı): Yavru -tiny, Genç -nair, Yetişkin -nite, Kadim -zard.
-    adlar: ['Alphatiny', 'Alphanair', 'Alphanite', 'Alphazard'],
+    // EJDERHA-AD-YENILE (2026-12-05): görünen evre adları (kimlik aynı): Yavru -tiny, Genç -nair, Yetişkin -nite, Kadim -zar (EJDERHA-AD-DUZELT).
+    adlar: ['Alphatiny', 'Alphanair', 'Alphanite', 'Alphazar'],
     hiz: { yurume: [20, 30, 30], yuzme: [60, 80, 90] }, kanatsiz: true, amfibi: true,
     // DENGE-DUZELT-2: Yetişkin ve Kadim efsanevi Tail turda en çok bir kez (Gamma'daki gibi); Tail veri sırasında önde olduğu için
     // her hakkı alıyordu, Body Sweep hiç seçilmiyordu. Artık 2. ve 3. hak Body Sweep (10 ft) ya da Elemental Pulse (20 ft).
@@ -47,8 +47,8 @@ const HATLAR = {
     ad: { tr: 'Omega', en: 'Omega' }, renk: { tr: 'kırmızı', en: 'red' }, hasar: 'necrotic', tip: { tr: 'kara ejderi', en: 'land dragon' },
     hizalanma: 'Chaotic Neutral', eksen: { tr: 'Kaotik Tarafsız', en: 'Chaotic Neutral' }, baskin: ['con', 'cha'],
     kimlik: ['omeglet', 'omegyr', 'omegadrake', 'omegawyrm'],
-    // EJDERHA-AD-YENILE (2026-12-05): görünen evre adları (kimlik aynı): Yavru -tiny, Genç -nair, Yetişkin -nite, Kadim -zard.
-    adlar: ['Omegatiny', 'Omeganair', 'Omeganite', 'Omegazard'],
+    // EJDERHA-AD-YENILE (2026-12-05): görünen evre adları (kimlik aynı): Yavru -tiny, Genç -nair, Yetişkin -nite, Kadim -zar (EJDERHA-AD-DUZELT).
+    adlar: ['Omegatiny', 'Omeganair', 'Omeganite', 'Omegazar'],
     hiz: { yurume: [40, 40, 50], tirmanma: [30, 40, 40] }, kanatsiz: true,
     evre: [{ cr: '6', ac: 16, hp: 135, dc: 15, yet: 'con', zar: '7d8' }, { cr: '17', ac: 19, hp: 265, dc: 20, yet: 'con', zar: '11d8' }, { cr: '26', ac: 23, hp: 515, dc: 24, yet: 'con', zar: '17d10' }],
     ek: [{ tr: ' ve 1 tur iyileşemez', en: 'can\'t regain Hit Points for 1 round' },
@@ -63,8 +63,8 @@ const HATLAR = {
     ad: { tr: 'Delta', en: 'Delta' }, renk: { tr: 'yeşil', en: 'green' }, hasar: 'psychic', tip: { tr: 'Doğu ejderi', en: 'eastern dragon' },
     hizalanma: 'Lawful Neutral', eksen: { tr: 'Yasal Tarafsız', en: 'Lawful Neutral' }, baskin: ['int', 'wis'],
     kimlik: ['deltlet', 'deltyr', 'deltadrake', 'deltawyrm'],
-    // EJDERHA-AD-YENILE (2026-12-05): görünen evre adları (kimlik aynı): Yavru -tiny, Genç -nair, Yetişkin -nite, Kadim -zard.
-    adlar: ['Deltatiny', 'Deltanair', 'Deltanite', 'Deltazard'],
+    // EJDERHA-AD-YENILE (2026-12-05): görünen evre adları (kimlik aynı): Yavru -tiny, Genç -nair, Yetişkin -nite, Kadim -zar (EJDERHA-AD-DUZELT).
+    adlar: ['Deltatiny', 'Deltanair', 'Deltanite', 'Deltazar'],
     hiz: { yurume: [30, 30, 30], ucus: [60, 80, 100] }, kanatsiz: true, suzulme: true,
     evre: [{ cr: '6', ac: 17, hp: 140, dc: 15, yet: 'int', zar: '7d8' }, { cr: '18', ac: 20, hp: 285, dc: 20, yet: 'int', zar: '11d8' }, { cr: '27', ac: 23, hp: 545, dc: 24, yet: 'int', zar: '18d10' }],
     ek: [{ tr: ' ve sonraki zarlarından 1d4 düşer', en: 'subtracts 1d4 from its next rolls' },
@@ -81,8 +81,8 @@ const HATLAR = {
     tip: { tr: 'couatl: tüy kanatlı, bacaksız yılan ejder', en: 'couatl: a feather-winged, legless serpent dragon' },
     hizalanma: 'Chaotic Neutral', eksen: { tr: 'Kaotik Tarafsız', en: 'Chaotic Neutral' }, baskin: ['cha', 'dex'],
     kimlik: ['sigmlet', 'sigmyr', 'sigmadrake', 'sigmawyrm'],
-    // EJDERHA-AD-YENILE (2026-12-05): görünen evre adları (kimlik aynı): Yavru -tiny, Genç -nair, Yetişkin -nite, Kadim -zard.
-    adlar: ['Sigmatiny', 'Sigmanair', 'Sigmanite', 'Sigmazard'],
+    // EJDERHA-AD-YENILE (2026-12-05): görünen evre adları (kimlik aynı): Yavru -tiny, Genç -nair, Yetişkin -nite, Kadim -zar (EJDERHA-AD-DUZELT).
+    adlar: ['Sigmatiny', 'Sigmanair', 'Sigmanite', 'Sigmazar'],
     hiz: { yurume: [30, 40, 40], ucus: [60, 80, 80] }, bacaksiz: true,
     evre: [{ cr: '5', ac: 16, hp: 120, dc: 15, yet: 'con', zar: '6d8' }, { cr: '16', ac: 19, hp: 240, dc: 19, yet: 'con', zar: '10d8' }, { cr: '25', ac: 22, hp: 480, dc: 23, yet: 'con', zar: '16d10' }],
     ek: [{ tr: ' ve 1 tur Blinded olur', en: 'has the Blinded condition for 1 round' },
@@ -99,11 +99,11 @@ const HATLAR = {
     tip: { tr: 'basilisk: kanatsız, bacaksız dev yılan ejder', en: 'basilisk: a wingless, legless giant serpent dragon' },
     hizalanma: 'True Neutral', eksen: { tr: 'Gerçek Tarafsız', en: 'True Neutral' }, baskin: ['wis', 'int'],
     kimlik: ['gamlet', 'gammyr', 'gammadrake', 'gammawyrm'],
-    // EJDERHA-AD-YENILE (2026-12-05): görünen evre adları (kimlik aynı): Yavru -tiny, Genç -nair, Yetişkin -nite, Kadim -zard.
-    adlar: ['Gammatiny', 'Gammanair', 'Gammanite', 'Gammazard'],
+    // EJDERHA-AD-YENILE (2026-12-05): görünen evre adları (kimlik aynı): Yavru -tiny, Genç -nair, Yetişkin -nite, Kadim -zar (EJDERHA-AD-DUZELT).
+    adlar: ['Gammatiny', 'Gammanair', 'Gammanite', 'Gammazar'],
     // MONSTER-BOSS-DENGE: Gamma bütün evrelerde uçmaz (uçuş hızı kalktı; Sigma uçar).
     hiz: { yurume: [30, 40, 40] }, kanatsiz: true, bacaksiz: true,
-    // DENGE-DUZELT 3: Yetişkin ve Kadim efsanevi Tail turda en çok bir kez (`oncePerTurn`; Gammanite/Gammazard (eski Gammadrake/Gammawyrm) turda 3 Tail ile
+    // DENGE-DUZELT 3: Yetişkin ve Kadim efsanevi Tail turda en çok bir kez (`oncePerTurn`; Gammanite/Gammazar (eski Gammadrake/Gammawyrm) turda 3 Tail ile
     // savaşı tek başına bitiriyordu). Yavru ve Genç'te efsanevi eylem yok.
     kuyrukTurdaBir: true,
     evre: [{ cr: '8', ac: 18, hp: 175, dc: 16, yet: 'str', zar: '8d8' }, { cr: '20', ac: 21, hp: 340, dc: 22, yet: 'str', zar: '12d8' }, { cr: '30', ac: 25, hp: 650, dc: 26, yet: 'str', zar: '20d10' }],

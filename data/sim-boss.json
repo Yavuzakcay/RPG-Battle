@@ -623,7 +623,7 @@
     },
     {
       "id": "sigmawyrm",
-      "ad": "Sigmazard (Kadim)",
+      "ad": "Sigmazar (Kadim)",
       "senaryo": "k35-kasaba-demirci-tapinak",
       "seviye": 20,
       "normal": {
@@ -687,7 +687,7 @@
     },
     {
       "id": "omegawyrm",
-      "ad": "Omegazard (Kadim)",
+      "ad": "Omegazar (Kadim)",
       "senaryo": "orman-kemik",
       "seviye": 20,
       "normal": {
@@ -751,7 +751,7 @@
     },
     {
       "id": "deltawyrm",
-      "ad": "Deltazard (Kadim)",
+      "ad": "Deltazar (Kadim)",
       "senaryo": "k29-col-sutun-harabesi",
       "seviye": 20,
       "normal": {
@@ -815,7 +815,7 @@
     },
     {
       "id": "alphawyrm",
-      "ad": "Alphazard (Kadim)",
+      "ad": "Alphazar (Kadim)",
       "senaryo": "k29-batak-adalar",
       "seviye": 20,
       "normal": {
@@ -879,7 +879,7 @@
     },
     {
       "id": "gammawyrm",
-      "ad": "Gammazard (Kadim)",
+      "ad": "Gammazar (Kadim)",
       "senaryo": "k29-dag-karakol",
       "seviye": 20,
       "normal": {

@@ -25,7 +25,7 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - Kalan: H2 gerçek sprite'lar, H3 mekanik (sürüm 125), Serüven sahne verisinde hava.
 ## EJDERHA-AD-YENILE: taş ejderhası evre adları (2026-12-05; yalnız görünen ad, kural ve kayıt sürümü değişmedi)
 
-- Kullanıcı kararı: Yavru -let → -tiny, Genç -yr → -nair, Yetişkin -drake → -nite, Kadim -wyrm → -zard. Gerçek eski adlar: Alphlet/Alphyr/Alphadrake/Alphawyrm, Omeglet/Omegyr, Deltlet/Deltyr, Sigmlet/Sigmyr, Gamlet/Gammyr (+ -drake/-wyrm). Yeni adlar Alphatiny…Gammazard.
+- Kullanıcı kararı: Yavru -let → -tiny, Genç -yr → -nair, Yetişkin -drake → -nite, Kadim -wyrm → -zar (EJDERHA-AD-DUZELT; ilk hâli -zard). Gerçek eski adlar: Alphlet/Alphyr/Alphadrake/Alphawyrm, Omeglet/Omegyr, Deltlet/Deltyr, Sigmlet/Sigmyr, Gamlet/Gammyr (+ -drake/-wyrm). Yeni adlar Alphatiny…Gammazar.
 - Ad artık kimlikten türetilmez (`cap(id)`): üreticide hat başına `adlar` (`scripts/katalog-f2-kadim.mjs`); kimlikler, görsel dosya adları ve eşleme anahtarları aynı. Üretici `canavarlar-kadim.json`, `sim-boss.json`, `dungeondex-gorsel-esleme.json`'u yeniden yazdı (efsanevi/açıklama dosyalarında yalnız sıra farkı çıktı, içerik aynı olduğu için alınmadı).
 - `data/boss-denge-eski.json` donmuş kayıt (üreticisi yok): yalnız `name` alanları yeni adlara. Belgelerdeki tablolar yeni adla; DECISIONS/DENGE.md'deki geçmiş kayıtlar eski adla kalır.
 

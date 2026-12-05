@@ -1802,7 +1802,7 @@
   },
   {
    "id": "alphawyrm",
-   "name": "Alphazard",
+   "name": "Alphazar",
    "size": "G",
    "ac": 24,
    "hp": 640,
@@ -2234,7 +2234,7 @@
   },
   {
    "id": "omegawyrm",
-   "name": "Omegazard",
+   "name": "Omegazar",
    "size": "G",
    "ac": 23,
    "hp": 585,
@@ -2675,7 +2675,7 @@
   },
   {
    "id": "deltawyrm",
-   "name": "Deltazard",
+   "name": "Deltazar",
    "size": "G",
    "ac": 22,
    "hp": 525,
@@ -3143,7 +3143,7 @@
   },
   {
    "id": "sigmawyrm",
-   "name": "Sigmazard",
+   "name": "Sigmazar",
    "size": "G",
    "ac": 23,
    "hp": 585,
@@ -3574,7 +3574,7 @@
   },
   {
    "id": "gammawyrm",
-   "name": "Gammazard",
+   "name": "Gammazar",
    "size": "G",
    "ac": 23,
    "hp": 585,

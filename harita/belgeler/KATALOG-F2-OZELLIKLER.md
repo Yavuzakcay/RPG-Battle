@@ -250,7 +250,7 @@ değerler `scripts/lib/boss-egri.mjs` eğrisinden (tablo KATALOG-F-TASARIM §13)
 - **Yavru:** HP yukarıdaki tablodan; AC, saldırı, DC, tur hasarı, nefes eğriden.
 - **Genç:** hepsi eğriden; Legendary Resistance ve efsanevi eylem yok.
 - **Yetişkin:** hepsi eğriden, tur hasarı × 1,15 (boss); Legendary Resistance 3/Day, efsanevi eylem hakkı 3 (önce 2).
-- **Kadim (yeni):** Sigmazard, Omegazard, Deltazard, Alphazard, Gammazard; Gargantuan (4×4, 19 altıgen), hepsi eğriden + boss; Legendary
+- **Kadim (yeni):** Sigmazar, Omegazar, Deltazar, Alphazar, Gammazar; Gargantuan (4×4, 19 altıgen), hepsi eğriden + boss; Legendary
   Resistance 4/Day, hak 3. Saldırı adları, nefes türü ve ekleri, efsanevi eylemler ve 20 nitelik kilidi Yetişkin'den. Görseller
   `kadimEjderha` (EJDERHA-ICE-AKTAR'da kesilmişti).
 - **Tur hasarı** = Bite (%40, üçte biri hattın türünde d6) + iki Claw (%30'ar), bütün vuruşlar isabet; zar sayıları hedefin ±1'i içinde
@@ -275,11 +275,11 @@ değerler `scripts/lib/boss-egri.mjs` eğrisinden (tablo KATALOG-F-TASARIM §13)
 | `gamlet` | Gammatiny | 8 | 18 → **17** | 175 | 7 → **8** | 16 → **15** | 30 → **48** | 36 → **45** | 0 | 0 |
 | `gammyr` | Gammanair | 20 → **15** | 21 → **19** | 356 → **210** | 10 → **12** | 22 → **19** | 108 → **63** | 76,5 → **58,5** | 0 | 0 |
 | `gammadrake` | Gammanite | 30 → **22** | 25 → **21** | 650 → **420** | 14 → **15** | 26 → **22** | 191,5 → **94** | 110 → **77** | 0 → **3** | 2 → **3** |
-| `alphawyrm` | Alphazard | **28** (yeni) | **24** (yeni) | **640** (yeni) | **+18** | **26** (yeni) | **125,5** (yeni) | **99** (yeni) | **4** (yeni) | **3** (yeni) |
-| `omegawyrm` | Omegazard | **26** (yeni) | **23** (yeni) | **585** (yeni) | **+18** | **25** (yeni) | **114,5** (yeni) | **93,5** (yeni) | **4** (yeni) | **3** (yeni) |
-| `deltawyrm` | Deltazard | **27** (yeni) | **24** (yeni) | **613** (yeni) | **+18** | **26** (yeni) | **120** (yeni) | **93,5** (yeni) | **4** (yeni) | **3** (yeni) |
-| `sigmawyrm` | Sigmazard | **25** (yeni) | **23** (yeni) | **555** (yeni) | **+18** | **25** (yeni) | **107,5** (yeni) | **88** (yeni) | **4** (yeni) | **3** (yeni) |
-| `gammawyrm` | Gammazard | **29** (yeni) | **25** (yeni) | **669** (yeni) | **+19** | **27** (yeni) | **132,5** (yeni) | **104,5** (yeni) | **4** (yeni) | **3** (yeni) |
+| `alphawyrm` | Alphazar | **28** (yeni) | **24** (yeni) | **640** (yeni) | **+18** | **26** (yeni) | **125,5** (yeni) | **99** (yeni) | **4** (yeni) | **3** (yeni) |
+| `omegawyrm` | Omegazar | **26** (yeni) | **23** (yeni) | **585** (yeni) | **+18** | **25** (yeni) | **114,5** (yeni) | **93,5** (yeni) | **4** (yeni) | **3** (yeni) |
+| `deltawyrm` | Deltazar | **27** (yeni) | **24** (yeni) | **613** (yeni) | **+18** | **26** (yeni) | **120** (yeni) | **93,5** (yeni) | **4** (yeni) | **3** (yeni) |
+| `sigmawyrm` | Sigmazar | **25** (yeni) | **23** (yeni) | **555** (yeni) | **+18** | **25** (yeni) | **107,5** (yeni) | **88** (yeni) | **4** (yeni) | **3** (yeni) |
+| `gammawyrm` | Gammazar | **29** (yeni) | **25** (yeni) | **669** (yeni) | **+19** | **27** (yeni) | **132,5** (yeni) | **104,5** (yeni) | **4** (yeni) | **3** (yeni) |
 
 ---
 
