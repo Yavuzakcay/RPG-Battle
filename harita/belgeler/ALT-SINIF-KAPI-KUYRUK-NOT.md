@@ -53,8 +53,9 @@ Her görevde typecheck, o görevin testleri ve build yeşil (ana parça 475,95 k
 
 ## Açık kalanlar
 
-- **Çoklu sınıfta ikinci ve üçüncü sınıfın alt sınıfı.** Kapıyla seçilemiyor; Serüven'de `set_choices` de reddediyor. Bu
-  sınıfların alt sınıfı ancak Karakterlerim'de seçilebilir. İleride kapıya sınıf seçimi (`classId`) eklenmeli.
+- **Çoklu sınıfta ikinci ve üçüncü sınıfın alt sınıfı.** ALT-SINIF-KAPI-6'da kapandı: kapı kapının sınıfına yazar, ek sınıf
+  yuvaları (`subclass_slot_open`/`subclass_slot_assign`, `src/journey/altSinifYuva.ts`). Yuva açma yerleri
+  (`data/alt-sinif-yuva-yerleri.json`) henüz boş.
 - **`src/rules/mc2.test.ts` "eski = yeni" altın testi** bu kuyruktan önce de kırmızıydı (116 fark + 4 yeni anahtar).
   Yeniden üretilmedi.
 - **`src/battle/mc6Jeton.test.ts` jeton özeti:** beklenen `a2de287d`, çıkan `4ccbe421` (sayı 9216 aynı).

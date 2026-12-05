@@ -2,6 +2,29 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ALT-SINIF-KAPI-6: Serüven'de alt sınıf yuvaları ve karakter başına kapı (2026-12-05; kural sürümü 122 ve savaş kayıt sürümü değişmedi)
+
+- **Tanı:** kapının keşif bayrağı (`kapi:<alt sınıf>`) parti düzeyinde `SeruvenState.flags`'te, eşya `items`'ta; geçiş zaten karakter
+  başınaydı (yalnız geçen üyenin sayfasına yazılıyordu). Eksik olan, açılan alt sınıfın karakterde kalıcı kaydıydı: eklendi
+  (`SeruvenState.altSinifYuva`, üye → `{ acik, ek }`; `src/journey/altSinifYuva.ts`). Mentor ve olay kapısında bayrak kalır, her üye
+  kendisi geçer; eşya kapısı tek kişilik, geçen için harcanır. Yeni kapı türü `olay` (bayrakla, mentor gibi; şema kabul eder).
+- **Yuva modeli (karakter başına):** her sınıfın bir alt sınıf yuvası; ana (ilk) sınıfın yuvası hep açık. En çok 2 ek yuva
+  (`EK_YUVA_EN_COK` = `MAX_CLASSES` − 1); ek yuva karakterin ek sınıfı için, bir "yuva açma yerinde" (`data/alt-sinif-yuva-yerleri.json`:
+  `id`, `ad`, isteğe bağlı `sayfa`/`dugum`/`bayrak`; liste şimdilik boş, sayı ve yerler sonra) bir kez açılır; bir yer bir karakter
+  için bir kez. Açılmış yuva ve açılmış alt sınıf kalıcı (ölüm, mentorun/eşyanın gitmesi kapatmaz). X'in yuvası yalnız X'in alt sınıfı.
+- **Komutlar/olaylar:** `subclass_slot_open { memberId, classId, yer }` → `seruven_slot_opened`; `subclass_slot_assign { memberId,
+  classId, subclassId | null }` → `seruven_slot_assigned` (açılmış alt sınıflar arasında serbest ve bedava; null yuvayı boşaltır).
+  Dolu yuvada kapı geçilmez (ALT-SINIF-KAPI-3 davranışı); yuva boşaltılınca o sınıfın yeni kapısı geçilebilir, eskisi açık kalır.
+  Kapı artık kapının sınıfına (`kapi.sinif`) yazar: çoklu sınıfın ek sınıfı da kapıdan alt sınıf açar (yuvası açıksa ve boşsa yazılır,
+  değilse yalnız açılır). `set_choices` alt sınıfı yine reddeder (çakışma yok).
+- **Savaş dışı:** Serüven durumu savaşı tutmaz; Serüven ekranı savaşta çizilmez, panelin `savasta` özelliği seçicileri kapatır.
+- **Oluşturucudan gelen karakter:** etkin kayıt = saklanan ∪ sayfadan türetilen: sayfadaki her alt sınıf açık, alt sınıfı dolu ek sınıfın
+  yuvası açık (`yer: olusturucu`). Kayıt değişmeden önce etkin hâli saklanır. Karakter oluşturmadaki ayna açılışı yalnız animasyon.
+- **Kayıt:** Serüven'in kendi kayıt sürümü yok (`JOURNEY_VERSION` yolculuk kaydına ait) ve artırılmadı: yeni alan isteğe bağlı, eski
+  kayıtlar türetmeyle göçsüz açılır. Reducer bilinmeyen olay türünü yok sayar (`default: return s`; eski APK yeni olayda çökmez).
+- **Arayüz:** `src/screens/SubclassSlots.tsx` (parti çubuğunda "Alt sınıf yuvaları"; tek sınıflı ve tek açık alt sınıflı üyede çizilmez).
+  Testler `src/journey/altSinifYuva.test.ts`.
+
 ## ICERIK-DEPOYA: alt sınıf paketleri depoda (2026-12-05; kullanıcı kararı, avukat onayı; kural ve kayıt sürümleri değişmedi)
 
 - **Karar (kullanıcı, 5 Aralık 2026):** avukat 108 alt sınıflık paketi onayladı; `icerik/` paketleri depoya girer ve herkese açık

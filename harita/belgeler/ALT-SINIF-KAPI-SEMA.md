@@ -14,7 +14,7 @@ geçiş yalnız kapıyla (eşya ya da mentor, oyuncu kabul ederse). Karakterleri
     {
       "altSinif": "<alt sınıf kimliği>",
       "sinif": "<sınıf kimliği>",
-      "tur": "esya | mentor",
+      "tur": "esya | mentor | olay",
       "ad": { "tr": "…", "en": "…" },
       "nerede": "<Serüven sayfa kimliği>",
       "aciklama": { "tr": "<tek cümle>", "en": "<one sentence>" }
@@ -27,7 +27,7 @@ geçiş yalnız kapıyla (eşya ya da mentor, oyuncu kabul ederse). Karakterleri
 |---|---|
 | `altSinif` | Görünen alt sınıf kimliği (`eskiKimlik` değil); alt sınıf başına en çok bir kapı |
 | `sinif` | Alt sınıfın sınıfı; başka sınıfın kimliği reddedilir |
-| `tur` | `esya` (eşya) ya da `mentor` |
+| `tur` | `esya` (eşya, geçen için harcanır), `mentor` ya da `olay` (bayrak; kalır, her karakter kendisi geçer; ALT-SINIF-KAPI-6) |
 | `ad` | Eşyanın ya da mentorun adı; TR ve EN dolu; dil başına yinelenmez (büyük/küçük harf duyarsız) |
 | `nerede` | `data/seruven.json` sayfa sırasındaki (gizli olmayan) sayfa: `buzul`, `dag`, `orman`, `bataklik`, `col`, `bati-kiyisi`, `derinlikler`, `volkan` |
 | `aciklama` | Tek cümle; TR ve EN dolu |
