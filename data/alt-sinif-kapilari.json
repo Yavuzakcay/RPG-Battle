@@ -1,0 +1,5 @@
+{
+  "_not": "ALT-SINIF-KAPI-2: Serüven'de alt sınıfa geçiş kapıları (kullanıcı kararı 2026-12-05). Kayıt başına: altSinif (alt sınıf kimliği; eskiKimlik değil), sinif, tur (esya | mentor), ad TR/EN, nerede (Serüven sayfa kimliği), aciklama TR/EN (tek cümle). Kapısı yazılmamış alt sınıf Serüven'de kapalı (hata değil, sayım). Eşya kapısı: Serüven envanterinde `kapi:<altSinif>`; mentor kapısı: Serüven bayrağı `kapi:<altSinif>`. Doğrulayıcı src/journey/altSinifKapi.ts, şema harita/belgeler/ALT-SINIF-KAPI-SEMA.md.",
+  "surum": 1,
+  "kapilar": []
+}
