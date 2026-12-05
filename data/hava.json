@@ -1,0 +1,103 @@
+{
+  "_aciklama": "HAVA-H1 (sürümsüz, yalnız görsel): Game Master'ın seçtiği hava katmanı. `opaklik` başlangıç opaklığı (tek sabit), `azamiPx` doku en büyük kenarı, `karoPx` ekranda bir karonun boyu (ekran pikseli; en çok `azamiPx`). Her hava: `dosya` public/hava/<dosya>.webp (H2'de yerelden eklenecek; `hazir: false` iken yer tutucu doku çizilir), `karisim` screen | normal, `katmanlar` (ölçek: karo çarpanı, sureSn: bir karo kayma süresi, yon: karo adımı [x, y]; kesintisiz döngü için tam sayı), `yerTutucu` (çalışma anında tuvalde üretilen kesintisiz doku: tur nokta | cizgi | bulut | yaprak, renkler, sayi, boy). `firtina.simsek`: düzensiz aralıklı görsel parlama (kayda girmez).",
+  "opaklik": 0.25,
+  "azamiPx": 1024,
+  "karoPx": 512,
+  "yerTutucuPx": 256,
+  "hazir": false,
+  "sira": ["yok", "sis", "zehir", "kar", "tipi", "yagmur", "firtina", "spor", "kum", "kul", "toz", "yaprak"],
+  "havalar": {
+    "sis": {
+      "dosya": "hava-sis", "karisim": "normal",
+      "katmanlar": [
+        { "olcek": 1.5, "sureSn": 90, "yon": [1, 0] },
+        { "olcek": 1, "sureSn": 60, "yon": [-1, 0] }
+      ],
+      "yerTutucu": { "tur": "bulut", "renkler": ["#d8dde2"], "sayi": 14, "boy": [40, 90] }
+    },
+    "zehir": {
+      "dosya": "hava-zehir", "karisim": "normal",
+      "katmanlar": [
+        { "olcek": 1.5, "sureSn": 80, "yon": [1, 0] },
+        { "olcek": 1, "sureSn": 55, "yon": [-1, 1] }
+      ],
+      "yerTutucu": { "tur": "bulut", "renkler": ["#8fbf3a", "#6f9a2a"], "sayi": 14, "boy": [40, 90] }
+    },
+    "kar": {
+      "dosya": "hava-kar", "karisim": "screen",
+      "katmanlar": [
+        { "olcek": 1, "sureSn": 24, "yon": [0, 1] },
+        { "olcek": 0.6, "sureSn": 14, "yon": [1, 2] },
+        { "olcek": 1.6, "sureSn": 36, "yon": [-1, 2] }
+      ],
+      "yerTutucu": { "tur": "nokta", "renkler": ["#ffffff"], "sayi": 160, "boy": [1, 3] }
+    },
+    "tipi": {
+      "dosya": "hava-tipi", "karisim": "screen",
+      "katmanlar": [
+        { "olcek": 1, "sureSn": 6, "yon": [2, 1] },
+        { "olcek": 0.6, "sureSn": 4, "yon": [3, 1] },
+        { "olcek": 1.6, "sureSn": 9, "yon": [2, 1] }
+      ],
+      "yerTutucu": { "tur": "cizgi", "renkler": ["#ffffff"], "sayi": 220, "boy": [3, 10], "aci": 20 }
+    },
+    "yagmur": {
+      "dosya": "hava-yagmur", "karisim": "screen",
+      "katmanlar": [
+        { "olcek": 1, "sureSn": 3, "yon": [-1, 3] },
+        { "olcek": 0.6, "sureSn": 2, "yon": [-1, 3] }
+      ],
+      "yerTutucu": { "tur": "cizgi", "renkler": ["#bcd2ff"], "sayi": 160, "boy": [8, 18], "aci": 72 }
+    },
+    "firtina": {
+      "dosya": "hava-yagmur", "karisim": "screen", "opaklik": 0.35,
+      "katmanlar": [
+        { "olcek": 1, "sureSn": 1.6, "yon": [-1, 4] },
+        { "olcek": 0.7, "sureSn": 1.1, "yon": [-1, 4] }
+      ],
+      "yerTutucu": { "tur": "cizgi", "renkler": ["#bcd2ff"], "sayi": 220, "boy": [10, 24], "aci": 78 },
+      "simsek": { "dosya": "hava-simsek", "aralikSn": [5, 14], "opaklik": 0.55, "sureMs": 450 }
+    },
+    "spor": {
+      "dosya": "hava-spor", "karisim": "screen",
+      "katmanlar": [
+        { "olcek": 1, "sureSn": 50, "yon": [1, -1] },
+        { "olcek": 0.6, "sureSn": 35, "yon": [-1, -1] }
+      ],
+      "yerTutucu": { "tur": "nokta", "renkler": ["#c9e46a", "#9fd6c8"], "sayi": 90, "boy": [1, 3] }
+    },
+    "kum": {
+      "dosya": "hava-kum", "karisim": "screen",
+      "katmanlar": [
+        { "olcek": 1, "sureSn": 4, "yon": [3, 0] },
+        { "olcek": 0.6, "sureSn": 2.5, "yon": [3, 1] },
+        { "olcek": 1.6, "sureSn": 6, "yon": [3, 0] }
+      ],
+      "yerTutucu": { "tur": "cizgi", "renkler": ["#e0b878", "#c8965a"], "sayi": 240, "boy": [4, 14], "aci": 4 }
+    },
+    "kul": {
+      "dosya": "hava-kul", "karisim": "screen",
+      "katmanlar": [
+        { "olcek": 1, "sureSn": 20, "yon": [1, -2] },
+        { "olcek": 0.6, "sureSn": 12, "yon": [0, -2] }
+      ],
+      "yerTutucu": { "tur": "nokta", "renkler": ["#ff8a2a", "#ffd27a", "#9a9a9a"], "sayi": 110, "boy": [1, 3] }
+    },
+    "toz": {
+      "dosya": "hava-toz", "karisim": "screen",
+      "katmanlar": [
+        { "olcek": 1, "sureSn": 40, "yon": [1, 0] },
+        { "olcek": 0.6, "sureSn": 26, "yon": [1, 1] }
+      ],
+      "yerTutucu": { "tur": "nokta", "renkler": ["#d6c2a0"], "sayi": 120, "boy": [1, 2] }
+    },
+    "yaprak": {
+      "dosya": "hava-yaprak", "karisim": "screen",
+      "katmanlar": [
+        { "olcek": 1, "sureSn": 30, "yon": [1, 2] },
+        { "olcek": 0.6, "sureSn": 45, "yon": [-1, 1] }
+      ],
+      "yerTutucu": { "tur": "yaprak", "renkler": ["#c88a30", "#9a6a28", "#e0f070"], "sayi": 40, "boy": [3, 6] }
+    }
+  }
+}

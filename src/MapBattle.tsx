@@ -197,6 +197,8 @@ const DiceTray = lazy(() => import('./ui/DiceTray'));
 const DismountPicker = lazy(() => import('./ui/DismountPicker'));
 // Hareketli harita katmanı (Adım 10c, Görev M): ayrı parça, savaş ekranı açılınca yüklenir.
 const EffectsLayer = lazy(() => import('./ui/EffectsLayer'));
+// HAVA-H1: Game Master'ın seçtiği hava katmanı (yalnız görsel; tembel parça).
+const WeatherLayer = lazy(() => import('./ui/weather/WeatherLayer'));
 // Savaş sonu efekti (Görev U): yalnızca savaş bu ekranda bitince yüklenir.
 const EndFx = lazy(() => import('./ui/EndFx'));
 // Görev E1: efekt katmanları (tek seferlik vuruş/alan/ışın…, aura ve duvar) ayrı parça.
@@ -2215,6 +2217,12 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
         {state.map && variant && (
           <Suspense fallback={null}>
             <EffectsLayer effects={variant.effects ?? []} tiles={state.map.tiles} mirrored={state.map.mirrored} enabled={fxOn} density={fxDensity} />
+          </Suspense>
+        )}
+        {state.map?.weather && (
+          <Suspense fallback={null}>
+            <WeatherLayer weather={state.map.weather} base={BASE} animate={fxOn && spriteAnim && !reduceMotion && !tabHidden}
+              win={cam.big ? { x: cam.cam.x * cam.k, y: cam.cam.y * cam.k, w: cam.screen.w, h: cam.screen.h } : null} />
           </Suspense>
         )}
         <svg viewBox={`0 0 ${cam.world.w} ${cam.world.h}`} width={cam.big ? cam.world.w * cam.k : box.w} height={cam.big ? cam.world.h * cam.k : box.h} className={`layer${tabHidden || !spriteAnim ? ' sprites-paused' : ''}`} role="img" aria-label={B.mapLabel}>

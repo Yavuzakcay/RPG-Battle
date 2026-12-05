@@ -2,6 +2,28 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## HAVA-KARAR: hava yalnız Game Master seçer; H1 görsel katman (2026-12-05; kural sürümü 124, kayıt sürümü 34, değişmedi)
+
+- Kullanıcı kararı (2026-12-05): hava **yalnız Game Master savaş kurulumunda** seçilir; varsayılan **Yok** (hiçbir hava çizilmez,
+  harita saf oynanır). Seçenekler: Yok, Sis, Zehir, Kar, Tipi, Yağmur, Fırtına, Mantar sporu, Kum fırtınası, Kül ve kıvılcım, Toz,
+  Yaprak ve ateş böceği; hepsi her haritada seçilebilir. Serüven'de hava sahne verisinde yazılacak (sonra); şimdilik yalnız
+  `map.weather` okunur.
+- H1 (bu görev; sürümsüz, yalnız görsel): seçim savaş başı durumuna `map.weather` (yoksa Yok; başlangıç olayında taşınır, kayıt
+  sürümü gerekmez, yeni olay/komut yok; eski kayıt ve replay etkilenmez). Katman `src/ui/weather/WeatherLayer.tsx` (tembel parça):
+  harita efekt tuvalinin hemen üstünde, ızgara ve jetonların altında; kesintisiz dokunun 2–3 katmanı CSS transform ile kayar
+  (eksen başına bir karo döngüsü, katman kamera penceresi + bir karo), karo en çok 1024 px. Karışım kar, tipi, yağmur, kül, toz,
+  yaprak, spor, kum `screen`; sis ve zehir normal. Opaklık tek veri sabiti `data/hava.json` `opaklik` 0,25 (Fırtına 0,35).
+  Fırtınada düzensiz aralıklı görsel şimşek (tarayıcı zamanlayıcısı; savaş Rng'si kullanılmaz, kayda girmez). Efekt animasyonu
+  kapalı, harita efektleri kapalı, hareketi azalt ya da sekme gizliyken tek sabit kare. Sprite'lar kullanıcının bilgisayarında
+  (`assets-ham/efekt-v2/hazir/hava-*.jpg`): H2'de `public/hava/<dosya>.webp` olarak eklenecek, `data/hava.json` `hazir: true`
+  olunca kullanılır; o zamana dek çalışma anında tuvalde üretilen yer tutucu doku (veride `yerTutucu`). Dosya adları şimdiden
+  veride: hava-sis, hava-zehir, hava-kar, hava-tipi, hava-yagmur (Fırtına da), hava-simsek, hava-spor, hava-kum, hava-kul,
+  hava-toz, hava-yaprak.
+- Haritanın kendi efektleri (`effects`) ve harita içi hava kuralları (`snowfall`, `fog`, `sandstorm`…, `kural-kontrol.json`)
+  H1'de değişmez; **H3'te silinecek ve sürümlü** olacak: eski tanımlar sürüm kapısı arkasında kalır, 124 ve altı kayıtlar bozulmaz.
+- Hava etkileri (H3+) düşmanları da etkiler, bağışıklığa göre (ör. Poisoned/Poison bağışıklığı).
+- Kalan: H2 gerçek sprite'lar, H3 mekanik (sürüm 125), Serüven sahne verisinde hava.
+
 ## BOSS-ATOLYESI-124: atölye kural sürümü 124'e (2026-12-05; kural sürümü 124, kayıt sürümü 34)
 
 - Görev: `boss-atolyesi` (PR #10) güncel `birlesik`'e (kural 123 = ANLATI-BIRLESTIR, kayıt 33) rebase edildi. Çakışma yalnız sürüm

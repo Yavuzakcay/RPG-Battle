@@ -1,0 +1,14 @@
+/* HAVA-H1: kayan hava katmanı (yalnız görsel; tembel parça). Grup karışım modunu alttaki harita görseline uygular;
+   katmanlar grubun içinde aynı karışımla üst üste biner (siyah zemin screen'de kaybolur). */
+.weather-box { position: absolute; overflow: hidden; pointer-events: none; }
+.weather-group { position: absolute; inset: 0; }
+.weather-group.blend-screen, .weather-group.blend-screen .weather-slide { mix-blend-mode: screen; }
+.weather-slide { position: absolute; will-change: transform; }
+.weather-tile { position: absolute; inset: 0; background-repeat: repeat; will-change: transform; }
+@keyframes weather-x { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(var(--wtile), 0, 0); } }
+@keyframes weather-x-neg { from { transform: translate3d(var(--wtile), 0, 0); } to { transform: translate3d(0, 0, 0); } }
+@keyframes weather-y { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, var(--wtile), 0); } }
+@keyframes weather-y-neg { from { transform: translate3d(0, var(--wtile), 0); } to { transform: translate3d(0, 0, 0); } }
+.weather-flash { position: absolute; inset: 0; background: #fff center / cover no-repeat; mix-blend-mode: screen; opacity: 0;
+  animation: weather-flash 450ms ease-out 1 forwards; }
+@keyframes weather-flash { 0% { opacity: var(--wflash); } 15% { opacity: 0.1; } 30% { opacity: var(--wflash); } 100% { opacity: 0; } }

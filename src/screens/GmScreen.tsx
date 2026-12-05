@@ -2,6 +2,8 @@
  * Game Master ekranı: harita, düşmanlar, masumlar ve parti seçilip savaş kurulur. Ayrı parça (tembel yüklenir;
  * savaş kurma kodu ve harita verisi giriş ekranını yavaşlatmasın).
  */
+import { WeatherPicker } from '../ui/gm/WeatherPicker';
+import { NO_WEATHER } from '../map/weather';
 import { sheetClassLevel } from '../ui/classLabel';
 import { storedCarryRule } from '../ui/carrySetting';
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
@@ -194,6 +196,8 @@ export function GmScreen(props: {
   const [multiHexLocal, setMultiHexLocal] = useState(false);
   const multiHex = room ? room.ayarlar.gelismis.cokAltigen : multiHexLocal;
   const setMultiHex = (v: boolean) => (room ? rm((o) => ({ ...o, ayarlar: { ...o.ayarlar, gelismis: { ...o.ayarlar.gelismis, cokAltigen: v } } })) : setMultiHexLocal(v));
+  // HAVA-H1: hava (yalnız görsel; varsayılan Yok).
+  const [weather, setWeather] = useState<string>(NO_WEATHER);
   const [aiDiffLocal, setAiDiff] = useState<{ party: AiDiff; enemies: AiDiff }>({ party: 'normal', enemies: 'normal' });
   const aiDiff = room ? room.ayarlar.zorluk : aiDiffLocal;
   // Görev K13B: ev kuralları (haritanın sefer bayrağıyla varsayılan; Game Master değiştirir).
@@ -622,6 +626,7 @@ export function GmScreen(props: {
             </select>
           </label>}
           {!room && diceMode !== 'auto' && <p className="mute">{D.mode.note}</p>}
+          <WeatherPicker value={weather} onChange={setWeather} />
           {!room && <fieldset className="ai-difficulty"><legend>{G.aiDifficulty.label}</legend>
             {(['party', 'enemies'] as const).map((side) => (
               <label key={side}>{G.aiDifficulty[side]}{' '}
@@ -678,7 +683,7 @@ export function GmScreen(props: {
               const participants = planParticipants(plan);
               starting.current = participants;
               pendingRef.current = hasMapGoals(goalDraft) ? goalDraft ?? undefined : undefined;
-              dice.play((rng) => createMapBattle(participants, { ...plan, civilianArtSeed: seed, diceMode, ruleToggles, ruleParams, houseRules: houseRules ?? houseRuleDefaults(mapSefer, characterHouseRules()), ...(multiHex ? { multiHex: true } : {}), ...(aiDiff.party !== 'normal' || aiDiff.enemies !== 'normal' ? { yz: { zorluk: { ...(aiDiff.party !== 'normal' ? { party: aiDiff.party } : {}), ...(aiDiff.enemies !== 'normal' ? { enemies: aiDiff.enemies } : {}) } } } : {}), ...(resolved.goals !== undefined ? { goals: resolved.goals } : {}), ...(Object.keys(groupStates).length ? { groupStates } : {}) }, rng));
+              dice.play((rng) => createMapBattle(participants, { ...plan, civilianArtSeed: seed, diceMode, ruleToggles, ruleParams, houseRules: houseRules ?? houseRuleDefaults(mapSefer, characterHouseRules()), ...(multiHex ? { multiHex: true } : {}), ...(weather !== NO_WEATHER ? { weather } : {}), ...(aiDiff.party !== 'normal' || aiDiff.enemies !== 'normal' ? { yz: { zorluk: { ...(aiDiff.party !== 'normal' ? { party: aiDiff.party } : {}), ...(aiDiff.enemies !== 'normal' ? { enemies: aiDiff.enemies } : {}) } } } : {}), ...(resolved.goals !== undefined ? { goals: resolved.goals } : {}), ...(Object.keys(groupStates).length ? { groupStates } : {}) }, rng));
             }}>{G.setup}</button>
         </div>
       </main>

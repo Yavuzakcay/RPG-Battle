@@ -1384,6 +1384,11 @@ export interface MapState {
   /** Kuyruk K72 (sürüm 60+): çöken kat döşemesi altıgenleri ("katId|sütun,satır"; Earthquake). */
   katCokuk?: string[];
   mirrored: boolean;
+  /**
+   * HAVA-H1 (sürümsüz, yalnız görsel): Game Master'ın seçtiği hava (`data/hava.json` kimliği). Yoksa "Yok": hava
+   * çizilmez. Başlangıç olayının durumunda taşınır (kayıt sürümü değişmez); mekanik H3'te.
+   */
+  weather?: string;
   /** Satır satır zemin harfleri (lav yükselmesi gibi kurallarla değişebilir). */
   tiles: string[];
   /** Açılmış isteğe bağlı kurallar (karanlık, masumları koru); GM tetiklemeli olanlar komutla. */

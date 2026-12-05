@@ -477,6 +477,8 @@ const tr = {
     },
     /** Kuyruk K58 G5: yapay zekâ zorluğu (taraf başına; parti yapay zekâsı da). */
     aiDifficulty: { label: 'Yapay zekâ zorluğu', party: 'Parti', enemies: 'Düşmanlar', kolay: 'Kolay', normal: 'Normal', usta: 'Usta (deneysel)' } as Record<string, string>,
+    weather: { label: 'Hava', note: 'Yalnız görsel: haritanın üstünde kayan hava katmanı. Mekanik etkisi yok.',
+      names: { yok: 'Yok', sis: 'Sis', zehir: 'Zehir', kar: 'Kar', tipi: 'Tipi', yagmur: 'Yağmur', firtina: 'Fırtına', spor: 'Mantar sporu', kum: 'Kum fırtınası', kul: 'Kül ve kıvılcım', toz: 'Toz', yaprak: 'Yaprak ve ateş böceği' } as Record<string, string> },
     multiHex: { label: 'Çok altıgenli büyük yaratıklar (deneysel)', note: 'Large 3, Huge 7, Gargantuan 19 altıgen kaplar: hareket, erişim, alanlar, zemin, itme ve görüş gövdeye göre. Gargantuan yalnız orta/geniş haritada (en az 21×11). Varsayılan kapalı.',
       gargantuanSmall: 'Gargantuan (19 altıgen) yalnız orta/geniş haritada (en az 21×11): bu haritada çok altıgen açıkken seçilemez.' },
     houseRules: { title: (n: number) => `Ev kuralları (${n} açık)`, note: 'SRD 5.2.1 dışı kurallar; her biri ayrı açılıp kapanır. Serüven kuralları yalnızca serüven haritalarında açık gelir.', sefer: 'serüven' },
