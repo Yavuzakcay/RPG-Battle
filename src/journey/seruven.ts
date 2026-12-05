@@ -34,6 +34,7 @@ import { kapiAnahtari, kapiDurumu, kapiOf, type KapiTuru } from './altSinifKapi'
 import { classesOf } from '../rules/mcHook';
 import { subclassLevel } from '../rules/classFeatures';
 import { findSubclass, genderVisible } from '../rules/subclasses';
+import { acikAltSiniflar, acikAnahtar, etkinYuva, withClassSubclass, yuvaAcik, yuvaAcmaSorunu, yuvadaki, type UyeYuva } from './altSinifYuva';
 
 export interface SeruvenNode {
   id: string; x: number; y: number; requires: string[]; all?: boolean; optional?: boolean; boss?: boolean; zorluk?: number;
@@ -120,6 +121,11 @@ export interface SeruvenState {
   konum?: [number, number]; saat?: number; hublar?: string[]; kontroller?: Record<string, { ok: boolean; durum: string }>;
   /** K47: son yürüyüş/seyahatte karşılaşma (altyapı; savaş bağlantısı denge turuna kadar bildirim). */
   karsilasma?: { bolge: string | null; at: [number, number] | null } | null;
+  /**
+   * ALT-SINIF-KAPI-6: üye başına alt sınıf yuva kaydı (açılmış alt sınıflar, açılmış ek yuvalar; `src/journey/altSinifYuva.ts`).
+   * Yoksa sayfadan türetilir (eski kayıt göçsüz açılır).
+   */
+  altSinifYuva?: Record<string, UyeYuva>;
 }
 
 /** Kuyruk 36: hapis olaylarının durum yaması (yalnızca verilen alanlar değişir; replay güvenli). */
@@ -181,6 +187,10 @@ export type SeruvenCommand =
    * yazılmış ve tanım yüklü, eşya envanterde (`kapi:<alt sınıf>`) ya da mentor bayrağı. Boştan seçime tek yol bu komut.
    */
   | { type: 'subclass_gate'; memberId: string; subclassId: string }
+  /** ALT-SINIF-KAPI-6: ek sınıfın alt sınıf yuvasını bir yuva açma yerinde aç (kalıcı; en çok 2 ek yuva). */
+  | { type: 'subclass_slot_open'; memberId: string; classId: string; yer: string }
+  /** ALT-SINIF-KAPI-6: açık yuvaya açılmış alt sınıfı ata (null: yuvayı boşalt); savaş dışında, bedava. */
+  | { type: 'subclass_slot_assign'; memberId: string; classId: string; subclassId: string | null }
   /** K47: dünya haritasında yürü, hızlı seyahat (gemi/uçuş), yumuşak kilit kontrolü (`src/world/roam.ts`). */
   | RoamCommand;
 
@@ -215,6 +225,9 @@ export type SeruvenEvent =
   | { type: 'seruven_choices'; memberId: string; patch: Partial<CharacterSheet>; use: ChoiceUse }
   /** ALT-SINIF-KAPI-3: üye kapıdan alt sınıfa geçti (alt sınıf olayda; eşya kapısında eşya harcanır). */
   | { type: 'seruven_subclass'; memberId: string; classId: string; subclassId: string; kapi: KapiTuru; spent?: string }
+  /** ALT-SINIF-KAPI-6: ek yuva açıldı; yuvaya atandı (null: boşaltıldı). */
+  | { type: 'seruven_slot_opened'; memberId: string; classId: string; yer: string }
+  | { type: 'seruven_slot_assigned'; memberId: string; classId: string; subclassId: string | null }
   | { type: 'seruven_link_checked'; link: string; total: number; dc: number; success: boolean; by: string }
   | { type: 'seruven_link_crossed'; link: string; page: string; node: string; flags?: string[]; statuses?: Record<string, CharacterStatus> }
   | { type: 'seruven_yerlesim'; yerlesim: { id: string; map: string | null; from: string | null; seen: string[] } | null; statuses?: Record<string, CharacterStatus> }
@@ -432,6 +445,8 @@ export function executeSeruven(state: SeruvenState | null, cmd: SeruvenCommand):
     case 'form_swap': return formSwap(state, cmd);
     case 'set_choices': return setChoices(state, cmd);
     case 'subclass_gate': return subclassGate(state, cmd);
+    case 'subclass_slot_open': return slotOpen(state, cmd);
+    case 'subclass_slot_assign': return slotAssign(state, cmd);
     case 'world_walk': case 'fast_travel': case 'world_check': {
       const r = roamEvents(state, cmd, (k) => toggleOn(state, k), bestSkill, heavyArmorMember);
       return typeof r === 'string' ? fail(r) : done(state, r);
@@ -508,13 +523,28 @@ function reduceBase(s: SeruvenState | null, e: SeruvenEvent): SeruvenState | nul
     }
     case 'seruven_subclass': {
       const i = e.spent ? s.items.indexOf(e.spent) : -1;
+      const m = s.party.find((x) => x.id === e.memberId);
+      if (!m) return s;
+      // ALT-SINIF-KAPI-6: kapıdan geçilen alt sınıf bu karakterde kalıcı açılır; yuva açık ve boşsa yuvaya yazılır.
+      const y0 = memberSlots(s, m);
+      const y: UyeYuva = { ...y0, acik: [...new Set([...y0.acik, acikAnahtar(e.classId, e.subclassId)])] };
+      const fill = yuvaAcik(y, m.sheet, e.classId) && !yuvadaki(m.sheet, e.classId);
       return { ...s, items: i >= 0 ? [...s.items.slice(0, i), ...s.items.slice(i + 1)] : s.items,
-        party: s.party.map((m) => {
-          if (m.id !== e.memberId) return m;
-          const sheet = withGateSubclass(m.sheet, e.classId, e.subclassId);
-          // Yeni alt sınıfın kaynakları dolu gelir (K10: `currentStatus` yeni kaynağı en çok değerle ekler).
-          return { ...m, sheet, status: currentStatus(sheet, m.status) };
-        }) };
+        altSinifYuva: { ...(s.altSinifYuva ?? {}), [m.id]: y },
+        party: fill ? withMemberSubclass(s.party, m.id, e.classId, e.subclassId) : s.party };
+    }
+    case 'seruven_slot_opened': {
+      const m = s.party.find((x) => x.id === e.memberId);
+      if (!m) return s;
+      const y = memberSlots(s, m);
+      return { ...s, altSinifYuva: { ...(s.altSinifYuva ?? {}), [m.id]: { ...y, ek: [...y.ek, { sinif: e.classId, yer: e.yer }] } } };
+    }
+    case 'seruven_slot_assigned': {
+      const m = s.party.find((x) => x.id === e.memberId);
+      if (!m) return s;
+      // Önce etkin kayıt saklanır: yuvadan çıkan alt sınıf açık kalır, oluşturucudan gelen ek yuva kapanmaz.
+      return { ...s, altSinifYuva: { ...(s.altSinifYuva ?? {}), [m.id]: memberSlots(s, m) },
+        party: withMemberSubclass(s.party, m.id, e.classId, e.subclassId ?? undefined) };
     }
     case 'seruven_leveled': return { ...s, level: e.level, levelGained: e.level, party: s.party.map((m) => (m.sheet.level < e.level ? { ...m, sheet: leveledSheet(m.sheet, e.level, e.classOf?.[m.id]) } : m)) };
     case 'seruven_link_checked': return e.success ? { ...s, links: [...new Set([...(s.links ?? []), e.link])] } : { ...s, linkTry: { ...(s.linkTry ?? {}), [e.link]: s.rests ?? 0 } };
@@ -535,6 +565,8 @@ function reduceBase(s: SeruvenState | null, e: SeruvenEvent): SeruvenState | nul
       ...s, page: e.page, at: e.node, flags: [...new Set([...s.flags, ...(e.flags ?? [])])],
       ...(e.statuses ? { party: s.party.map((m) => ({ ...m, status: e.statuses?.[m.id] ?? m.status })) } : {}),
     };
+    // ALT-SINIF-KAPI-6: bilinmeyen olay (daha yeni sürümün kaydı) durumu değiştirmez; eski APK çökmez.
+    default: return s;
   }
 }
 
@@ -1024,34 +1056,36 @@ function setChoices(state: SeruvenState, cmd: Extract<SeruvenCommand, { type: 's
 
 const GATE_ONLY = 'Serüven\'de alt sınıf yalnız kapıyla (eşya ya da mentor) seçilir.';
 
-/**
- * ALT-SINIF-KAPI-3: üyenin kapı sınıfı (ilk sınıfı) ve o sınıftaki seviyesi. Çoklu sınıfın ikinci/üçüncü sınıfının alt sınıfı
- * bu yoldan seçilmez (açık kalan; ALT-SINIF-KAPI-KUYRUK-NOT.md).
- */
+/** ALT-SINIF-KAPI-3: üyenin ana (ilk) sınıfı, o sınıftaki seviyesi ve alt sınıfı. */
 function gateClass(sheet: CharacterSheet): { classId: string; level: number; subclassId?: string } {
   const e = classesOf(sheet)[0];
   return e ? { classId: e.classId, level: e.level, subclassId: e.subclassId } : { classId: sheet.classId, level: sheet.level, subclassId: sheet.subclassId };
 }
 
-/** Alt sınıfı ilk sınıfa yazar (tek sınıfta `subclassId`; çoklu sınıfta `classes[0]` ve aynası `subclassId`). */
-function withGateSubclass(sheet: CharacterSheet, classId: string, subclassId: string): CharacterSheet {
-  const list = sheet.classes;
-  if (!list || list.length < 2) return { ...sheet, subclassId };
-  return { ...sheet, subclassId, classes: list.map((x, i) => (i === 0 && x.classId === classId ? { ...x, subclassId } : x)) };
+/** ALT-SINIF-KAPI-6: üyenin etkin yuva kaydı (saklanan ∪ sayfadan türetilen). */
+export const memberSlots = (s: Pick<SeruvenState, 'altSinifYuva'>, m: Pick<JourneyMember, 'id' | 'sheet'>): UyeYuva => etkinYuva(s.altSinifYuva?.[m.id], m.sheet);
+
+/** Üyenin sınıfına alt sınıf yazar; yeni alt sınıfın kaynakları dolu gelir (K10: `currentStatus`). */
+function withMemberSubclass(party: JourneyMember[], memberId: string, classId: string, subclassId: string | undefined): JourneyMember[] {
+  return party.map((m) => {
+    if (m.id !== memberId) return m;
+    const sheet = withClassSubclass(m.sheet, classId, subclassId);
+    return { ...m, sheet, status: currentStatus(sheet, m.status) };
+  });
 }
 
-/** ALT-SINIF-KAPI-3: üyenin kapısı geçilmiş mi (alt sınıflı giren ya da kapıdan geçen üye: alt sınıfı dolu). */
+/** ALT-SINIF-KAPI-3: üyenin kapısı geçilmiş mi (alt sınıflı giren ya da kapıdan geçen üye: ana sınıfın alt sınıfı dolu). */
 export const subclassGatePassed = (m: Pick<JourneyMember, 'sheet'>): boolean => !!gateClass(m.sheet).subclassId;
 
+type GateState = Pick<SeruvenState, 'items' | 'flags'> & Partial<Pick<SeruvenState, 'altSinifYuva'>>;
+
 /**
- * ALT-SINIF-KAPI-3: üyenin şimdi açılabilecek alt sınıf kapıları (alt sınıfsız, alt sınıf seviyesinde, kapı yazılmış ve
- * tanım yüklü, cinsiyet kuralı, eşya envanterde ya da mentor bayrağı). Arayüz onay penceresi bunu çizer.
+ * ALT-SINIF-KAPI-3/6: üyenin şimdi geçebileceği alt sınıf kapıları (kapının sınıfı üyede, o sınıfın yuvası boş, alt sınıf
+ * seviyesinde, kapı yazılmış ve tanım yüklü, cinsiyet kuralı, eşya envanterde ya da mentor/olay bayrağı, bu karakterde açık
+ * değil). Arayüz onay penceresi bunu çizer.
  */
-export function openSubclassGates(state: Pick<SeruvenState, 'items' | 'flags'>, m: Pick<JourneyMember, 'sheet' | 'status'>): string[] {
-  const g = gateClass(m.sheet);
-  if (g.subclassId || m.status.dead) return [];
-  const at = subclassLevel(g.classId);
-  if (at === null || g.level < Math.max(3, at)) return [];
+export function openSubclassGates(state: GateState, m: Pick<JourneyMember, 'id' | 'sheet' | 'status'>): string[] {
+  if (m.status.dead) return [];
   const out: string[] = [];
   for (const id of new Set([...state.items, ...state.flags])) {
     if (!id.startsWith('kapi:')) continue;
@@ -1061,10 +1095,17 @@ export function openSubclassGates(state: Pick<SeruvenState, 'items' | 'flags'>, 
   return out;
 }
 
-/** ALT-SINIF-KAPI-3: kapıdan geçişin engeli (yoksa null). */
-export function subclassGateProblem(state: Pick<SeruvenState, 'items' | 'flags'>, m: Pick<JourneyMember, 'sheet' | 'status'>, subclassId: string): string | null {
-  const g = gateClass(m.sheet);
+/**
+ * ALT-SINIF-KAPI-3/6: kapıdan geçişin engeli (yoksa null). Kapı karakter başınadır: mentor/olay bayrağı partide kalır, başka
+ * üye de geçebilir; geçiş yalnız geçen üyeye yazılır. Eşya kapısı tek kişilik (eşya geçişte harcanır).
+ */
+export function subclassGateProblem(state: GateState, m: Pick<JourneyMember, 'id' | 'sheet' | 'status'>, subclassId: string): string | null {
+  const list = classesOf(m.sheet);
+  const k0 = kapiOf(subclassId);
+  const sinif = k0?.sinif ?? list[0]!.classId;
+  const g = list.find((c) => c.classId === sinif);
   if (m.status.dead) return 'Ölü üye alt sınıfa geçemez.';
+  if (!g) return 'Bu alt sınıf bu karaktere açık değil.';
   if (g.subclassId) return 'Üyenin alt sınıfı zaten var (kapı geçilmiş).';
   const at = subclassLevel(g.classId);
   if (at === null || g.level < Math.max(3, at)) return `Alt sınıf ${Math.max(3, at ?? 3)}. seviyede açılır.`;
@@ -1074,10 +1115,12 @@ export function subclassGateProblem(state: Pick<SeruvenState, 'items' | 'flags'>
   const def = findSubclass(g.classId, subclassId);
   // Cinsiyet kuralı (AS2: Karadul kadın, İmparator erkek).
   if (!def || !genderVisible(def, { gender: m.sheet.gender })) return 'Bu alt sınıf bu karaktere açık değil.';
-  const k = kapiOf(subclassId)!;
+  if (acikAltSiniflar(memberSlots(state, m), g.classId).includes(subclassId)) return 'Bu alt sınıf bu karakterde zaten açık (yuvaya ata).';
+  const k = k0!;
   const key = kapiAnahtari(subclassId);
   if (k.tur === 'esya' && !state.items.includes(key)) return 'Kapı eşyası envanterde yok.';
   if (k.tur === 'mentor' && !state.flags.includes(key)) return 'Mentor henüz bulunmadı.';
+  if (k.tur === 'olay' && !state.flags.includes(key)) return 'Kapı olayı henüz yaşanmadı.';
   return null;
 }
 
@@ -1087,8 +1130,39 @@ function subclassGate(state: SeruvenState, cmd: Extract<SeruvenCommand, { type: 
   const why = subclassGateProblem(state, m, cmd.subclassId);
   if (why) return fail(why);
   const k = kapiOf(cmd.subclassId)!;
-  return done(state, [{ type: 'seruven_subclass', memberId: m.id, classId: gateClass(m.sheet).classId, subclassId: cmd.subclassId, kapi: k.tur,
+  return done(state, [{ type: 'seruven_subclass', memberId: m.id, classId: k.sinif, subclassId: cmd.subclassId, kapi: k.tur,
     ...(k.tur === 'esya' ? { spent: kapiAnahtari(cmd.subclassId) } : {}) }]);
+}
+
+/** ALT-SINIF-KAPI-6: ek yuva açma (yuva açma yerinde; kalıcı). */
+function slotOpen(state: SeruvenState, cmd: Extract<SeruvenCommand, { type: 'subclass_slot_open' }>): SeruvenResult {
+  const m = state.party.find((x) => x.id === cmd.memberId);
+  if (!m) return fail('Üye yok.');
+  if (m.status.dead) return fail('Ölü üye yuva açamaz.');
+  const why = yuvaAcmaSorunu(state, memberSlots(state, m), m.sheet, cmd.classId, cmd.yer);
+  if (why) return fail(why);
+  return done(state, [{ type: 'seruven_slot_opened', memberId: m.id, classId: cmd.classId, yer: cmd.yer }]);
+}
+
+/** ALT-SINIF-KAPI-6: yuvaya atamanın engeli (yoksa null). Savaş dışında serbest ve bedava (Serüven ekranı savaşta çizilmez). */
+export function slotAssignProblem(state: Pick<SeruvenState, 'altSinifYuva'>, m: Pick<JourneyMember, 'id' | 'sheet'>, classId: string, subclassId: string | null): string | null {
+  if (!classesOf(m.sheet).some((c) => c.classId === classId)) return 'Karakterin bu sınıfı yok.';
+  const y = memberSlots(state, m);
+  if (!yuvaAcik(y, m.sheet, classId)) return 'Bu sınıfın yuvası kapalı.';
+  if ((yuvadaki(m.sheet, classId) ?? null) === subclassId) return 'Yuvada zaten bu var.';
+  if (subclassId === null) return null;
+  const def = findSubclass(classId, subclassId);
+  if (!def || def.class !== classId || def.id !== subclassId) return 'Bu alt sınıf bu sınıfın yuvasına konmaz.';
+  if (!acikAltSiniflar(y, classId).includes(subclassId)) return 'Bu alt sınıf bu karakterde açılmamış.';
+  return null;
+}
+
+function slotAssign(state: SeruvenState, cmd: Extract<SeruvenCommand, { type: 'subclass_slot_assign' }>): SeruvenResult {
+  const m = state.party.find((x) => x.id === cmd.memberId);
+  if (!m) return fail('Üye yok.');
+  const why = slotAssignProblem(state, m, cmd.classId, cmd.subclassId);
+  if (why) return fail(why);
+  return done(state, [{ type: 'seruven_slot_assigned', memberId: m.id, classId: cmd.classId, subclassId: cmd.subclassId }]);
 }
 
 /**

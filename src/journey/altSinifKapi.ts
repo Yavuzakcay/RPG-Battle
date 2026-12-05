@@ -10,7 +10,7 @@ import veri from '../../data/alt-sinif-kapilari.json';
 import seruvenVeri from '../../data/seruven.json';
 import { findSubclass, visibleSubclasses } from '../rules/subclasses';
 
-export type KapiTuru = 'esya' | 'mentor';
+export type KapiTuru = 'esya' | 'mentor' | 'olay';
 export interface AltSinifKapisi {
   /** Alt sınıf kimliği (görünen kimlik; `eskiKimlik` değil). */
   altSinif: string;
@@ -30,7 +30,7 @@ export const KAPI_VERISI = veri as unknown as KapiVerisi;
 /** Geçerli `nerede` değerleri: sayfa sırasındaki (gizli olmayan) Serüven sayfaları. */
 export const KAPI_YERLERI: readonly string[] = (seruvenVeri as unknown as { pages: Array<{ id: string; gizli?: boolean }> }).pages
   .filter((p) => !p.gizli).map((p) => p.id);
-export const KAPI_TURLERI: readonly KapiTuru[] = ['esya', 'mentor'];
+export const KAPI_TURLERI: readonly KapiTuru[] = ['esya', 'mentor', 'olay'];
 
 /** Kapının Serüven anahtarı: eşya kapısında envanterdeki eşya kimliği, mentor kapısında bayrak. */
 export const kapiAnahtari = (altSinif: string): string => `kapi:${altSinif}`;
@@ -54,7 +54,7 @@ export function kapiSemaSorunlari(v: unknown, yerler: readonly string[] = KAPI_Y
     if (!k || typeof k !== 'object') { out.push(`${at}: nesne değil`); return; }
     if (!yazi(k.altSinif)) out.push(`${at}: altSinif boş`);
     if (!yazi(k.sinif)) out.push(`${at}: sinif boş`);
-    if (!KAPI_TURLERI.includes(k.tur as KapiTuru)) out.push(`${at}: tur esya | mentor değil (${String(k.tur)})`);
+    if (!KAPI_TURLERI.includes(k.tur as KapiTuru)) out.push(`${at}: tur esya | mentor | olay değil (${String(k.tur)})`);
     if (!yazi(k.nerede) || !yerler.includes(k.nerede)) out.push(`${at}: nerede geçersiz (${String(k.nerede)})`);
     for (const alan of ['ad', 'aciklama'] as const) {
       const t = k[alan];

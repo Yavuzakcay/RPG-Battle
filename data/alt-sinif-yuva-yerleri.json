@@ -1,0 +1,5 @@
+{
+  "_not": "ALT-SINIF-KAPI-6: Serüven'de ek alt sınıf yuvası açma yerleri (karakter başına en çok 2 ek yuva; ana sınıf yuvası hep açık). Kayıt: id (sabit), ad TR/EN, isteğe bağlı koşullar: sayfa (data/seruven.json pages[].id), dugum (parti bu düğümde), bayrak (Serüven bayrağı). Bir yer bir karakter için bir kez yuva açar. Sayı ve yerler sonra karar verilecek: liste şimdilik boş. Kod src/journey/altSinifYuva.ts.",
+  "surum": 1,
+  "yerler": []
+}
