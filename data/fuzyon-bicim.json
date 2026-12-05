@@ -1,0 +1,29 @@
+{
+  "_not": "Görev ANLATI-BIRLESTIR (kural sürümü 123; kullanıcı kararı 2026-12-05): Druid Wild Shape ve Polymorph biçim havuzuna giren füzyonlar. Diğer 20 füzyon havuz dışı (Serüven düşmanı ve Game Master listesinde normal). Okuyan src/battle/fuzyonBicim.ts. Statlar (AC, can, yetenek, hız, saldırı, CR) canavar kaydından aynen; Wild Shape'in CR/uçuş/yüzme kuralı aynen. `beceri`: amacın verisi, yalnız biçim havuzundaki kopyaya eklenen stat bloğu becerileri (Monster.skills; Wild Shape'te druid'in değerinden yüksekse o, Polymorph'ta bütünüyle; düşman kaydı değişmez). Bonus = yetenek değiştiricisi + yeterlilik (CR'den), amacın becerisinde iki kat. `mevcut`: amaca hizmet eden, kayıtta zaten çalışan parçalar (yalnız bilgi). `planli`: kod isteyen tek satır (Dungeondex/rapor).",
+  "bicimler": [
+    { "id": "lanternfin", "beceri": { "perception": 3 },
+      "amac": { "tr": "Suda bir şey bulma", "en": "Finding things underwater" },
+      "mevcut": ["yüzme 35 ft", "su soluma (Water Breathing)", "Blindsight 30 ft", "karanlık görüş 60 ft"],
+      "planli": { "tr": "Fener: biçimdeyken ışık (Illumination); kayda yazılırsa düşman Fener Yunusu da ışık saçar, biçime özgü ışık kod ister.", "en": "Lantern: shed light while in this form (Illumination); writing it to the record would light the enemy too, a form-only light needs code." } },
+    { "id": "tuskbear", "beceri": { "athletics": 9 },
+      "amac": { "tr": "Güç", "en": "Strength" },
+      "mevcut": ["STR 21", "Gore hücumu (20 ft, Prone)", "tırmanma 30 ft"],
+      "planli": null },
+    { "id": "hornback-ape", "beceri": { "athletics": 12 },
+      "amac": { "tr": "Güç", "en": "Strength" },
+      "mevcut": ["STR 22", "Gore hücumu (20 ft, +2d8, Prone)", "tırmanma 40 ft"],
+      "planli": null },
+    { "id": "chameleape", "beceri": { "stealth": 5 },
+      "amac": { "tr": "Gizlilik (gerçek Invisible yok)", "en": "Stealth (no true Invisible)" },
+      "mevcut": ["Spider Climb (duvar ve tavan)"],
+      "planli": { "tr": "Renk değiştirme: hareketsizken Gizlen avantajı; canavar özelliği olarak Gizlen avantajı kancası yok.", "en": "Colour shift: advantage on Hide while still; there is no Hide-advantage hook for a monster trait." } },
+    { "id": "hornfang", "beceri": { "acrobatics": 6, "stealth": 4 },
+      "amac": { "tr": "Çeviklik (DEX)", "en": "Agility (DEX)" },
+      "mevcut": ["DEX 14", "Running Leap (25 ft uzun atlama, data/canavar-yetenekleri.json)", "Ram hücumu (20 ft)", "tırmanma 30 ft"],
+      "planli": null },
+    { "id": "trunk-penguin", "beceri": { "performance": 1, "athletics": 4 },
+      "amac": { "tr": "Komedi: yüzme ve sevimli imza", "en": "Comedy: swimming and a cute signature" },
+      "mevcut": ["yüzme 20 ft", "Amphibious (su soluma)", "Gore hücumu (20 ft, Prone)"],
+      "planli": { "tr": "Karın Kayması: buzda ya da suda kayarak iki kat hareket; zemin türüne bağlı hız kancası yok.", "en": "Belly Slide: double movement sliding on ice or water; there is no terrain-based speed hook." } }
+  ]
+}

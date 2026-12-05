@@ -177,12 +177,16 @@ describe('KESIM-VE-EKLEME B: füzyon kayıtları', () => {
     expect(getMonster('emberscorp').unsupported).toContain('Trait: Illumination');
   });
 
-  it('Wild Shape ve Polymorph havuzlarına girmez (havuzlar yalnız SRD listesinden)', () => {
+  // Görev ANLATI-BIRLESTIR (kural sürümü 123; kullanıcı kararı 2026-12-05): altı füzyon havuza girer, diğer 20'si girmez;
+  // 122 ve altı havuz yalnız SRD. SRD listesi (monsters) füzyon içermez. Ayrıntı src/battle/fuzyonBicim.test.ts.
+  it('Wild Shape ve Polymorph havuzu: 123+ yalnız altı füzyon, 122 ve altı hiç (SRD listesi füzyonsuz)', () => {
     const ids = new Set(F.canavarlar.map((m) => m.id));
+    const alti = ['chameleape', 'hornback-ape', 'hornfang', 'lanternfin', 'trunk-penguin', 'tuskbear'];
     expect(monsters.some((m) => ids.has(m.id))).toBe(false);
-    const forms = polymorphForms({ level: 30 } as Combatant);
+    const forms = polymorphForms({ level: 30 } as Combatant, 123);
     expect(forms.length).toBeGreaterThan(50);
-    expect(forms.some((m) => ids.has(m.id))).toBe(false);
+    expect(forms.filter((m) => ids.has(m.id)).map((m) => m.id).sort()).toEqual(alti);
+    expect(polymorphForms({ level: 30 } as Combatant, 122).some((m) => ids.has(m.id))).toBe(false);
   });
 
   it('Dungeondex: "Füzyon" grubu, iki ebeveynin adı (vekilde gerçek hayvan), TR ad', () => {

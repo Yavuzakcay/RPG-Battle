@@ -168,7 +168,7 @@ export const IMZA = {
       'Savaş başında ortak can havuzuyla ek gövde kurma yok (hpPool yalnız Game Master komutu; küçük kod)']],
   },
 
-  // ------------------------------------------------------------------ yeni sekiz (Claude önerisi; kullanıcı onayı bekliyor)
+  // ------------------------------------------------------------------ yeni sekiz (Claude önerisi; kullanıcı onayı 2026-12-05)
   'lake-horse': {
     direnc: ['cold'],
     saldiri: { Bite: { rider: { grapple: {} } } },
@@ -265,7 +265,7 @@ export const IMZA = {
   zulmet: { planli: [['Lightless', 'Karanlıkta hedef alınamaz, ışıkları söndürür.', 'It can\'t be targeted in darkness and snuffs out lights.', 'D6']] },
 };
 // Lanetli Cellat ve Kadı: özel kuralları planlı.
-IMZA['cursed-executioner'].planli = [['Hidden Head', 'Başı idam meydanında saklıdır; baş durdukça Cellat ölmez.', 'Its head is hidden at the execution square; while the head lasts, it can\'t die.', 'D7']];
+IMZA['cursed-executioner'].planli = [['Hidden Head', 'Tek başı idam meydanında saklıdır (AC 15, can 40, bulma DC 15); baş durdukça Cellat ölmez.', 'Its single head is hidden at the execution square (AC 15, 40 Hit Points, DC 15 to find); while the head lasts, it can\'t die.', 'D7']];
 IMZA['cursed-judge'].planli = [['Edict', 'Her tur bir ferman ilan eder; çiğneyen psişik hasar alır.', 'Each round it proclaims an edict; breakers take Psychic damage.', 'D1']];
 for (const k of ['cursed-executioner', 'cursed-judge']) {
   IMZA[k].durum = uniq([...LANETLI_DURUM, 'Exhaustion', 'Poisoned']);

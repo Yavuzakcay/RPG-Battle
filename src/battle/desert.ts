@@ -13,7 +13,7 @@
  *   kaçış DC). Bir tur önce "yer titriyor" notu. Kumda kimse yoksa ilk uygun turu bekler.
  * Saf; zarlar rng'den.
  */
-import { kumPusu122On } from './kumPusu122Surum';
+import { kumPusu123On } from './anlati123Surum';
 import { touchesHexes } from './body';
 import { distance, neighbors, sameHex, type Offset } from '../rules/hex';
 import type { Rng } from '../rules/dice';
@@ -140,8 +140,8 @@ function wormEvents(state: BattleState, r: Record<string, unknown>, rng: Rng): B
   const spot = neighbors(target.pos as Offset, sizeOf(s)).find((h) => sand.has(tileCh(s, h)) && !standing(s).some((c) => sameHex(c.pos as Offset, h)))
     ?? nearestSolid(s, target.pos as Offset, target.id);
   if (!spot) return out;
-  // ANLATI-VE-MEKANIK 4 (122+): yaratık kuralın `canavar` parametresinden; 121 ve altı her zaman Ankheg.
-  const mon = getMonster(kumPusu122On(state) ? str(r.canavar, 'ankheg') : 'ankheg');
+  // ANLATI-VE-MEKANIK 4 (ANLATI-BIRLESTIR: 123+): yaratık kuralın `canavar` parametresinden; 122 ve altı her zaman Ankheg.
+  const mon = getMonster(kumPusu123On(state) ? str(r.canavar, 'ankheg') : 'ankheg');
   const worm = { ...combatantFromMonster(mon, { id: WORM_ID, name: `${mon.name} (kumdan)`, kuralSurumu: state.kuralSurumu ?? 1 }), side: 'enemies' as const, pos: spot, initiative: 0 };
   out.push({ type: 'map_note', text: sense.roll?.success ? `${target.name} titreşimi sezdi: kumdan çıkan yaratıktan sıçrayıp kurtuldu!` : `Kumdan bir yaratık fırladı ve ${target.name} hedefini yakaladı!` },
     // Görev D2 (88+): savaş başındaki gibi canavar özellikleri ve yetenekleri (Ankheg).

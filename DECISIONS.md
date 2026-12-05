@@ -25,6 +25,28 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   kayıtlar türetmeyle göçsüz açılır. Reducer bilinmeyen olay türünü yok sayar (`default: return s`; eski APK yeni olayda çökmez).
 - **Arayüz:** `src/screens/SubclassSlots.tsx` (parti çubuğunda "Alt sınıf yuvaları"; tek sınıflı ve tek açık alt sınıflı üyede çizilmez).
   Testler `src/journey/altSinifYuva.test.ts`.
+## ANLATI-BIRLESTIR: PR #9 ve #15 güncel birlesik'e uyarlandı, kum pususu kural sürümü 123'e, Wild Shape füzyon havuzu (2026-12-05; kural sürümü 123, kayıt sürümü 33 değişmedi)
+
+- **Birleştirme:** PR #9 (anlati-ve-mekanik) birlesik'e zaten birleşmişti (BIRLESTIR-122, kural sürümü 122'yi KANCA-122 ve
+  BOSS-ATOLYESI ile paylaşarak). `yaratik-onay` (PR #15) güncel birlesik üzerine rebase edildi, çakışma çıkmadı; PR #15'in tabanı
+  `birlesik`. Üreticiler (`yeni-canavarlar.mjs`, `katalog-gucler.py`, `fuzyon-canavarlar.ts`) rebase sonrası aynı veriyi üretti.
+- **Sürüm (kullanıcı kuralı: güncel sürümün bir fazlası):** birlesik'te kural sürümü 122, kayıt sürümü 33. ANLATI-VE-MEKANIK 4'ün
+  kum pususu kendi sürümü **123**'e taşındı (`src/battle/anlati123Surum.ts` `ANLATI123_VERSION`, `kumPusu123On`; `kumPusu122Surum.ts`
+  silindi): 122 ve altı her zaman Ankheg, 123+ kuralın `canavar` parametresi (Vaha: Bükrek Yavrusu). Yeni olay yok, kayıt sürümü
+  33 aynı, `LOADABLE_VERSIONS` değişmedi. 122 (KANCA-122 + BOSS-ATOLYESI) davranışı aynen.
+- **Wild Shape / Polymorph füzyon havuzu (kullanıcı kararı 2026-12-05; kural sürümü 123):** füzyonlar varsayılan girmez; yalnız
+  altısı (`data/fuzyon-bicim.json`, okuyucu `src/battle/fuzyonBicim.ts`): Fener Yunusu (suda bulma), Mamut Ayı ve Gergedan Maymun
+  (güç), Bukalemun Maymun (gizlilik; gerçek Invisible yok), Boynuzlu Kılıçdiş (DEX), Hortumlu Penguen (komedi: yüzme + sevimli
+  imza). Amaç verisi mevcut alan `Monster.skills` (yalnız havuz kopyasına; Wild Shape'te druid'inkinden yüksekse o): statlar ve
+  düşman kaydı aynen. Wild Shape CR/uçuş/yüzme kuralı aynen (Druid'e CR ≤ 1 olanlar: Fener Yunusu, Bukalemun Maymun, Boynuzlu
+  Kılıçdiş; Mamut Ayı, Gergedan Maymun ve Hortumlu Penguen yalnız Polymorph'ta ya da varsa CR sınırını yükselten alt sınıfta). Seçicide
+  "Füzyon" etiketi ve amaç (oluşturucu, savaş menüsü). **Füzyon yalnız seçilince:** seçimsiz druid (sim partisi Yara, yapay
+  zekâ) ve kendiliğinden Polymorph seçimi SRD Beast'lerinden; sim partilerinin biçimleri değişmez. Kod isteyen parçalar planlı
+  (fener ışığı, renk değiştirme, karın kayması; Polymorph'un arayüzde biçim seçicisi yok). Ayrıntı
+  `harita/belgeler/YENI-YARATIK-MEKANIK.md` §10.
+- Girdap Ağzı ve Yürüyen Koru CR'ına dokunulmadı (kullanıcı kararı DENGE-DUZELT-2'den sonra).
+
+## YARATIK-ONAY (2026-12-05): sekiz yeni yaratığın imzaları ve CR'leri ile füzyon 21–26 onaylandı; Girdap Ağzı ve Yürüyen Koru CR 18 → 15 (ayar geri alındı), Cellat'ın başı tek (AC 15, can 40, bulma DC 15; mekanik D7 planlı), yöre türü atlandı; ayrıntı `harita/belgeler/YENI-YARATIK-MEKANIK.md` §9
 
 ## ICERIK-DEPOYA: alt sınıf paketleri depoda (2026-12-05; kullanıcı kararı, avukat onayı; kural ve kayıt sürümleri değişmedi)
 
@@ -159,7 +181,7 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **D1–D15:** hiçbiri "yalnız veri" değil (D14'ün pusu kısmı veriyle yazılabilir ama yaratık seçimi denge kararı; dokunulmadı).
   Önerilen sıra raporda.
 - **Füzyonlar Wild Shape havuzu dışında** (D12: havuzlar yalnız SRD `monsters` listesini görür; kod gerekir, dokunulmadı).
-- **Kural sürümü 122** (`src/battle/kumPusu122Surum.ts`): `wormAmbush` yaratığı kuralın `canavar` parametresinden (varsayılan
+- **Kural sürümü 122** (ANLATI-BIRLESTIR'de 123'e taşındı: `src/battle/anlati123Surum.ts`; ilk hâli `kumPusu122Surum.ts`): `wormAmbush` yaratığı kuralın `canavar` parametresinden (varsayılan
   Ankheg); Vaha Bükrek Yavrusu; 121 ve altı Ankheg. Regresyon: Çöl/Kale/Mağara 121 = 122, Vaha %100 → %90.
 - **Anlatı** TR/EN (`scripts/lib/yeni-anlati.mjs` → `anlati` tabloları; Dungeondex kart açıklaması `katalogAnlati`). Ayı Köpek beyaz.
 - **CR tespiti** (`npx vite-node scripts/yeni-cr-tablo.ts`): statlar değişmedi; bossların tahminci sapması efsanevi eylem/LR'nin

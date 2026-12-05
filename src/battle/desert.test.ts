@@ -110,11 +110,13 @@ describe('Kum pususu (Vaha)', () => {
   });
 });
 
-describe('ANLATI-VE-MEKANIK 4: kum pususu yaratığı kuraldan (122+)', () => {
+describe('ANLATI-VE-MEKANIK 4: kum pususu yaratığı kuraldan (ANLATI-BIRLESTIR: 123+)', () => {
   const pos = { A: o(3, 7), B: o(20, 10) };
   const worm = (v?: number) => { const s3 = { ...battle('col-vaha', pos, v ? { v } : {}), round: 3 }; return C(applyEvents(s3, desertRoundEvents(s3, low)), 'kum-solucani'); };
-  it('122+: Vaha Bükrek Yavrusu; 121 ve altı Ankheg', () => {
+  it('123+: Vaha Bükrek Yavrusu; 122 ve altı Ankheg', () => {
     expect(worm()?.name).toBe(`${getMonster('bukrek-yavrusu').name} (kumdan)`);
+    expect(worm(123)?.name).toBe(`${getMonster('bukrek-yavrusu').name} (kumdan)`);
+    expect(worm(122)?.name).toBe(`${getMonster('ankheg').name} (kumdan)`);
     expect(worm(121)?.name).toBe(`${getMonster('ankheg').name} (kumdan)`);
   });
 });
