@@ -376,7 +376,7 @@ function partyOptions(actor: Combatant, target: Combatant, state?: BattleState):
     const opens = !!off && !!o.light && o.weaponId !== off.weaponId && !actor.economy.offhandUsed && (!!actor.nickOffhand || !actor.economy.bonus);
     // K13: Attack eylemi pact silahıyla başlarsa Thirsting Blade'in ek saldırıları da gelir.
     const pactExtra = o.pact && actor.economy.attacksLeft <= 0 ? Math.max(0, (actor.pactAttacks ?? 0) - actor.attacksPerAction) * avg(o.damage) : 0;
-    // Görev BOSS-ATOLYESI (122+): büyüsüz silaha bağışık/dirençli hedefe büyüsüz silahın puanı 0 / yarı (büyülü silah öne geçer).
+    // Görev BOSS-ATOLYESI (123+): büyüsüz silaha bağışık/dirençli hedefe büyüsüz silahın puanı 0 / yarı (büyülü silah öne geçer).
     const base = (avg(o.damage) + mastery + pactExtra + (opens && off ? avg(off.damage) : 0)) * (state ? guardFactor(state, actor, target, o) : 1);
     out.push({ cmd: { type: 'attack', actorId: actor.id, targetId: target.id, option: o }, score: target.regeneration > 0 && cutsRegen(o.damageType) ? base * REGEN_CUT : base });
   }
@@ -384,7 +384,7 @@ function partyOptions(actor: Combatant, target: Combatant, state?: BattleState):
     const m = s.mechanics;
     if (s.area || !m.damage || (m.kind !== 'attack' && m.kind !== 'auto' && m.kind !== 'save')) continue;
     if (s.level > 0 && target.hp < 12) continue; // slotu küçük hedefe harcama
-    // Görev BOSS-ATOLYESI (122+): büyü seviyesi bağışıklığına takılan büyü (yukarı slot adayı `withUpcast`'te).
+    // Görev BOSS-ATOLYESI (123+): büyü seviyesi bağışıklığına takılan büyü (yukarı slot adayı `withUpcast`'te).
     if (state && spellImmuneTo(state, target, actor.side, s.level)) continue;
     // Eldritch Blast'in ışınları seviyeyle; Agonizing Blast (Görev WARLOCK) her ışına büyü yeteneği.
     const rays = m.raysByLevel ? 1 + (actor.level >= 5 ? 1 : 0) + (actor.level >= 11 ? 1 : 0) + (actor.level >= 17 ? 1 : 0) : (m as { rays?: number }).rays ?? 1;
@@ -3754,7 +3754,7 @@ function withUpcast(state: BattleState, actor: Combatant, cands: Candidate[]): C
       if (!seen.has(k)) { seen.add(k); extra.push({ cmd, desc: c.desc }); }
     }
   }
-  // Görev BOSS-ATOLYESI (122+): büyü seviyesi bağışıklığı olan hedefe yetecek en ucuz slot (yukarı slot etkisi olmasa da).
+  // Görev BOSS-ATOLYESI (123+): büyü seviyesi bağışıklığı olan hedefe yetecek en ucuz slot (yukarı slot etkisi olmasa da).
   for (const c of cands) {
     if (c.cmd.type !== 'cast_spell' || c.cmd.slotLevel !== undefined) continue;
     const sp = spells.find((s) => s.name === (c.cmd as { spellName: string }).spellName);

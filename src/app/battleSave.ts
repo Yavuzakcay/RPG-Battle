@@ -41,20 +41,22 @@ export { SAVE_KEY, hasSavedBattle };
  * 31: Görev ZIHIN-ATLAMA-1 (kural sürümü 116): `mind_jump`, `mind_window`, `mind_returned` olayları (zincirli zihin atlama), savaşçıda `zihin`.
  * 32: Görev MORA-CUBBE-VE-DENGE (kural sürümü 117): `mind_jump.acilis` (savaş başındaki açılış hamlesi: zincire girmez, pencere açmaz),
  * savaşçıda `zihin.acilisBonus` (1. turdaki bonus eylem harcandı).
- * 33: Görev BOSS-ATOLYESI (kural sürümü 122): `spell_immune` olayı (büyü seviyesi bağışıklığı), `phase_changed.phase` 2–4,
+ * 33: Görev BOSS-ATOLYESI (kural sürümü 122; ATOLYE-BIRLESTIR ile 123): `spell_immune` olayı (büyü seviyesi bağışıklığı), `phase_changed.phase` 2–4,
  * `image`, `speedDelta`, `guard`; `attack_resolved.guard` (büyüsüz silaha bağışıklık/direnç); savaşçıda `fazlar`, `buyusuzSilah`,
  * `buyuSeviyeBagisik`, `buyuluSilahlar`.
+ * 34: Görev ATOLYE-BIRLESTIR: BOSS-ATOLYESI kendi kural sürümüne (123) ayrıldı; olay biçimi 33 ile aynı (33 kayıtları
+ * BIRLESTIR-122'nin ortak 122 sürümüyle yüklenir ve oynar).
  * Eski sürümler oynatılmaz: "yüklenemedi".
  */
-export const SAVE_VERSION = 33;
+export const SAVE_VERSION = 34;
 /**
- * Yüklenebilen sürümler: her sürümün olayları bir sonrakinin alt kümesi. 3–32: boss savunma ve çok faz alanları yok (reducer aynı okur). 3–31: açılış hamlesi alanı yok (reducer aynı okur). 3–30: zihin atlama olayları yok (reducer aynı okur). 3–29: Heroic Inspiration verme olayı yok (reducer aynı okur). 3–28: sakatlık alanı yok (reducer aynı okur). 3–27: yarı can fazı olayı yok (reducer aynı okur). 3–26: Pact havuzu olayı yok (reducer aynı okur). 3–25: KARAR104 olayları yok (reducer aynı okur). 3–24: KARAR101 olayları yok (reducer aynı okur). 3–23: Ready olayı yok (reducer aynı okur). 3–22: nesne ağırlığı/ortak taşıma yok (reducer aynı okur; kural sürümü 79 ve altı eski kurallar). 3: görünümü olmayan masumlar tohumlu
+ * Yüklenebilen sürümler: her sürümün olayları bir sonrakinin alt kümesi. 33–34: aynı olay biçimi (34 yalnız kural sürümü ayrımı). 3–32: boss savunma ve çok faz alanları yok (reducer aynı okur). 3–31: açılış hamlesi alanı yok (reducer aynı okur). 3–30: zihin atlama olayları yok (reducer aynı okur). 3–29: Heroic Inspiration verme olayı yok (reducer aynı okur). 3–28: sakatlık alanı yok (reducer aynı okur). 3–27: yarı can fazı olayı yok (reducer aynı okur). 3–26: Pact havuzu olayı yok (reducer aynı okur). 3–25: KARAR104 olayları yok (reducer aynı okur). 3–24: KARAR101 olayları yok (reducer aynı okur). 3–23: Ready olayı yok (reducer aynı okur). 3–22: nesne ağırlığı/ortak taşıma yok (reducer aynı okur; kural sürümü 79 ve altı eski kurallar). 3: görünümü olmayan masumlar tohumlu
  * varsayılana düşer. 3–4: zar modu yok (otomatik), zar kaydı yok. 3–6: kaynaklar üç alanlı nesne (sıfırlar dahil);
  * yeni kayıt biçimiyle aynı okunur (olmayan kaynak 0). 3–7: ustalık olayı yok (savaşçılarda işaret yok). 3–8: Rage olayları yok
  * (Barbarian savaşçısında Rage alanları yok: Rage düğmesi görünmez). 3–9: yan el yok. 3–10: Paladin alanları yok (özellik düğmeleri görünmez). 3–11: Monk alanları yok.
  * 3–21: dikkat dağıtma, eşya kullanımı ve Legendary Resistance yok (reducer aynı okur). 3–20: doğaçlama silah ve anahtar nesnesi yok (reducer aynı okur). 3–19: geçmiş yok (savaşçılarda `backgroundId` yok; eski karakterler geçmişsiz oynar). 3–18: büyü alanı yok (haritada `zones` yok). 3–17: Görev F alanları yok (savaşçılarda işaret yok: özellikler çalışmaz, eski davranış). 3–16: `content` yok (dış içerik yoktu). 3–15: alan olayı yok (nefesler tek hedefli `save_resolved`; reducer aynı okur). 3–14: çağrılmış yaratık yok. 3–13: etki alanları yok (Bless vb. çalışmıyordu; savaşçılarda `effects` yok). 3–12: tepki alanları yok (fırsat saldırısı ve Deflect Attacks `action_used`/`deflected` ile harcanmış; reducer ikisini de okur).
  */
-export const LOADABLE_VERSIONS: readonly number[] = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33];
+export const LOADABLE_VERSIONS: readonly number[] = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34];
 
 /** `hp`: düşman HP görünürlüğü (Görev OD1B; yalnız görünüm, olay biçimi aynı: sürüm artmaz; yoksa Tam). */
 interface SaveFile { version: number; savedAt: string; events: BattleEvent[]; content?: string[]; hp?: HpVis }

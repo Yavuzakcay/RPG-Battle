@@ -47,6 +47,18 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - Girdap Ağzı ve Yürüyen Koru CR'ına dokunulmadı (kullanıcı kararı DENGE-DUZELT-2'den sonra).
 
 ## YARATIK-ONAY (2026-12-05): sekiz yeni yaratığın imzaları ve CR'leri ile füzyon 21–26 onaylandı; Girdap Ağzı ve Yürüyen Koru CR 18 → 15 (ayar geri alındı), Cellat'ın başı tek (AC 15, can 40, bulma DC 15; mekanik D7 planlı), yöre türü atlandı; ayrıntı `harita/belgeler/YENI-YARATIK-MEKANIK.md` §9
+## ATOLYE-BIRLESTIR: Boss atölyesi kendi kural sürümüne (2026-12-05; kural sürümü 123, kayıt sürümü 34)
+
+- Görev: PR #10 (`boss-atolyesi`) dalını güncel `birlesik`'e uyarla, sürüm çakışmasını çöz. Dal zaten BIRLESTIR-122 (`0996351e`) ile
+  `birlesik`'teydi (ortak kural sürümü 122, kayıt 33); dışarıda kalan tek commit belge düzeni (`f24f1356`: kısa DECISIONS girdisi,
+  `harita/belgeler/BOSS-ATOLYESI-RAPOR.md`). Rebase'de DECISIONS kısa maddeleri yanlış başlığa düştü, elle BOSS-ATOLYESI başlığına alındı.
+- Sürüm: `BOSS_ATOLYE_VERSION` 122 → 123 (`data/kural-surumu.json` `surum` 123, notta 122'den ayrı 123 satırı), `SAVE_VERSION` 33 → 34,
+  `LOADABLE_VERSIONS` 3–34 (olay biçimi 33 ile aynı). 122 ve altı savaşta A1 büyüsüz silah, A2 büyü seviyesi, A3 faz listesi ve kayıtlı
+  canavarın şablon bağı çalışmaz. Kodda yalnız sabit ve yorumlar değişti (kapılar zaten tek sabitten).
+- Bilinen etki: `birlesik`'te 122 ile kurulmuş, atölye alanı kullanan (kayıtlı canavar, `fazlar`, iki savunma) bir savaş kaydı yeniden
+  oynatılınca bu alanlar artık işlemez (o kayıtlar ortak 122 döneminden, birkaç saatlik pencere).
+- Regresyon `src/sim/bossAtolyeRegresyon.test.ts`: 121 = BOSS-ATOLYESI öncesi altın, 122 = `birlesik` `5120f17d` ağacındaki 122 imzası
+  (`bossAtolye-altin.json` `surum122`), 123 = 122.
 
 ## ICERIK-DEPOYA: alt sınıf paketleri depoda (2026-12-05; kullanıcı kararı, avukat onayı; kural ve kayıt sürümleri değişmedi)
 
@@ -246,7 +258,7 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - Gammawyrm %6 (tur sınırı doldu; DENGE-DUZELT 3). Alphawyrm %11, Alphlet %94, Alphyr %99 (statlara dokunulmadı; DENGE-DUZELT 5).
 - Alpha Body Sweep'in seçilmemesi (Tail'i turda bire indirmek ya da YZ'nin efsanevi eylem puanlaması; DENGE-DUZELT 5).
 - Tarvok hedefi: can eki yerine hedef seviye (≈13–14) ya da vuruş (DENGE-DUZELT 6).
-## BOSS-ATOLYESI: büyüsüz silah ve büyü seviyesi bağışıklığı, çok fazlı boss, Boss atölyesi (2026-12-04; kural sürümü 122, kayıt sürümü 33)
+## BOSS-ATOLYESI: büyüsüz silah ve büyü seviyesi bağışıklığı, çok fazlı boss, Boss atölyesi (2026-12-04; kural sürümü 122, kayıt sürümü 33; ATOLYE-BIRLESTIR'den beri 123 / 34)
 
 - Mekanik donmasına bilinçli istisna; boss/canavar adıyla kod yok, üç genel alan (`Monster`, `bossProfili`, kayıtlı canavar). Ayrıntı ve yaklaşık parçalar `harita/belgeler/BOSS-ATOLYESI-RAPOR.md`, şema `harita/belgeler/BOSS-PROFIL-SEMA.md`.
 - `buyusuzSilah` (`bagisik`/`direnc`; özgün, SRD 5.2.1'de yok): büyülü olmayan silah, silahsız vuruş ve doğal saldırının B/P/S hasarı (aynı türdeki ek zarlar dahil) 0 ya da yarı. Büyülü: büyü saldırısı, +N/eşya bağı/katalog silahı, silahı güçlendiren ya da değiştiren büyü ve özellik (`data/boss-savunma.json`), veride `buyulu` saldırı. Saldırı olmayan hasar etkilenmez; tek yol hasar profili.

@@ -1176,7 +1176,7 @@ export interface MonsterAttack {
   /** Alan (Görev R4): verilmezse save'li saldırının metninden ayrıştırılır (`rules/areaParse.ts`). */
   area?: import('../rules/areaParse').AttackArea;
   /**
-   * Görev BOSS-ATOLYESI (A1, kural sürümü 122+): bu saldırı büyülü sayılır (büyüsüz silah bağışıklığını/direncini aşar).
+   * Görev BOSS-ATOLYESI (A1, kural sürümü 123+): bu saldırı büyülü sayılır (büyüsüz silah bağışıklığını/direncini aşar).
    * Yoksa canavarın doğal ve silah saldırısı büyüsüzdür.
    */
   buyulu?: boolean;
@@ -1218,7 +1218,7 @@ export interface Faz2Block {
 export type BuyusuzSilah = 'bagisik' | 'direnc';
 
 /**
- * Görev BOSS-ATOLYESI (A3, kural sürümü 122+): çok fazlı bossun bir faz geçişi (`fazlar[i]` = faz i + 2; en çok 3 geçiş, toplam
+ * Görev BOSS-ATOLYESI (A3, kural sürümü 123+): çok fazlı bossun bir faz geçişi (`fazlar[i]` = faz i + 2; en çok 3 geçiş, toplam
  * 4 faz). `Faz2Block`'un bütün alanları aynen (eşik, geçici can, AC farkı, efsanevi ek, not, direnç/bağışıklık/zayıflık
  * ekle/kaldır…) ve ek olarak: jeton görseli, hız farkı, o fazda açılan ya da kapanan iki savunma. Doğrulama
  * `src/rules/faz2Schema.ts` `fazlarErrors`.
@@ -1238,14 +1238,14 @@ export interface Monster {
   id: string;
   /** Görev KATALOG-F0: yarı can fazı (107+). */
   faz2?: Faz2Block;
-  /** Görev BOSS-ATOLYESI (A3, 122+): sıralı faz geçişleri (verilirse `faz2`'nin yerine; en çok 3). */
+  /** Görev BOSS-ATOLYESI (A3, 123+): sıralı faz geçişleri (verilirse `faz2`'nin yerine; en çok 3). */
   fazlar?: FazBlock[];
-  /** Görev BOSS-ATOLYESI (A1, 122+): büyüsüz silah saldırısının B/P/S hasarına bağışıklık ya da direnç. */
+  /** Görev BOSS-ATOLYESI (A1, 123+): büyüsüz silah saldırısının B/P/S hasarına bağışıklık ya da direnç. */
   buyusuzSilah?: BuyusuzSilah;
-  /** Görev BOSS-ATOLYESI (A2, 122+): bu seviye ve altında yapılan (karşı taraftan) büyülere bağışık (0 = yalnız cantrip). */
+  /** Görev BOSS-ATOLYESI (A2, 123+): bu seviye ve altında yapılan (karşı taraftan) büyülere bağışık (0 = yalnız cantrip). */
   buyuSeviyeBagisik?: number;
   /**
-   * Görev BOSS-ATOLYESI (B, 122+): Game Master'ın kayıtlı canavarının şablonu (SRD ya da özgün canavar kimliği). Savaşçının
+   * Görev BOSS-ATOLYESI (B, 123+): Game Master'ın kayıtlı canavarının şablonu (SRD ya da özgün canavar kimliği). Savaşçının
    * `monsterId`'si bu olur; değerler kaydın kendisinden. Yoksa sıfırdan kurulmuş.
    */
   sablon?: string;

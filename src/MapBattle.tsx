@@ -338,7 +338,7 @@ function Drawer(props: { c: Combatant; state: BattleState; onClose: () => void; 
         return <p className="mount-line">{c.riding ? M.mountLine(displayName(other)) : M.riderLine(displayName(other))} <small className={`mount-badge ${mb}`} title={M.badge[mb]}>{M.badgeShort[mb]}</small></p>; })()}
       {(props.notes ?? []).length > 0 && <ul className="wake-notes">{props.notes?.map((n) => <li key={n}>{n}</li>)}</ul>}
       {c.conditions.filter((x) => !x.startsWith('Immune:')).length > 0 && <p>{D.conditions(c.conditions.filter((x) => !x.startsWith('Immune:')).join(', '))}</p>}
-      {/* Görev BOSS-ATOLYESI (122+): iki savunma (büyüsüz silah, büyü seviyesi) ve çok fazlı bossun etkin fazı. */}
+      {/* Görev BOSS-ATOLYESI (123+): iki savunma (büyüsüz silah, büyü seviyesi) ve çok fazlı bossun etkin fazı. */}
       {(() => {
         const toplam = fazlarOf(c).length + 1;
         const lines = [...(toplam > 1 ? [defenseReason('faz', getLang() === 'en' ? 'en' : 'tr', { n: c.faz ?? 1, toplam })] : []), ...defenseIcons(c).map((d) => `${d.icon} ${d.title}`)];

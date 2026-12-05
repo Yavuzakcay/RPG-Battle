@@ -167,7 +167,7 @@ export function spriteFor(hit: Pick<DamageHit, 'damageType' | 'condition'>): Eff
 }
 
 /**
- * Görev BOSS-ATOLYESI (122+): hedef bilgisinde (çekmece) iki savunma: büyüsüz silaha bağışıklık/direnç, büyü seviyesi bağışıklığı.
+ * Görev BOSS-ATOLYESI (123+): hedef bilgisinde (çekmece) iki savunma: büyüsüz silaha bağışıklık/direnç, büyü seviyesi bağışıklığı.
  * Jeton rozetine girmez (yalnız görünüm).
  */
 export function defenseIcons(c: Pick<Combatant, 'buyusuzSilah' | 'buyuSeviyeBagisik'>): StatusIcon[] {

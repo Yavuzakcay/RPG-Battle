@@ -27,7 +27,7 @@ export function faz2Due(c: Combatant): boolean {
 }
 
 /**
- * Görev BOSS-ATOLYESI (122+): sıradaki faz geçişi (faz numarası ve bloğu) şu an işlemeli mi. `faz`: şu anki faz (1'den).
+ * Görev BOSS-ATOLYESI (123+): sıradaki faz geçişi (faz numarası ve bloğu) şu an işlemeli mi. `faz`: şu anki faz (1'den).
  * Liste `fazlar` (yoksa tek geçişli `faz2`); eşik dahil, 0 HP'de ve biçim değişiminde değil.
  */
 export function nextPhaseDue(c: Combatant, faz = c.faz ?? 1): { phase: number; block: FazBlock } | null {
@@ -41,7 +41,7 @@ const nonEmpty = (xs: string[] | undefined): string[] | undefined => (xs?.length
 
 /** Faz bloğundan olay (geçici HP burada atılır). */
 export function phaseChangedEvent(c: Combatant, f: FazBlock, rng: Rng, /** Görev KATALOG-GUC-TAM: savaşın kural sürümü. */ k109v = 0,
-  /** Görev BOSS-ATOLYESI (122+): girilen faz (2–4). */ phase = 2): BattleEvent {
+  /** Görev BOSS-ATOLYESI (123+): girilen faz (2–4). */ phase = 2): BattleEvent {
   const tempHp = f.geciciCan !== undefined ? Math.max(0, rollDice(asDice(f.geciciCan), rollTag(rng, { by: c.id })).total) : 0;
   const fx: Partial<ActiveEffect> = {
     ...(f.ac ? { ac: f.ac } : {}),
@@ -64,7 +64,7 @@ export function phaseChangedEvent(c: Combatant, f: FazBlock, rng: Rng, /** Göre
     const kk = { ...((k.etki?.k109 as object) ?? {}), ...(k.tekrar ? { repeat: k.tekrar } : {}), ...(k.oncelik ? { order: k.oncelik } : {}), ...(k.efsaneviOnce ? { legendFirst: k.efsaneviOnce } : {}) };
     if (Object.keys(kk).length) fx.k109 = kk;
   }
-  // Görev BOSS-ATOLYESI (122+): faz görseli (savaşçının kopyasında çözülmüş), hız farkı, açılan/kapanan savunmalar.
+  // Görev BOSS-ATOLYESI (123+): faz görseli (savaşçının kopyasında çözülmüş), hız farkı, açılan/kapanan savunmalar.
   const guard = {
     ...(f.buyusuzSilah !== undefined ? { buyusuzSilah: f.buyusuzSilah === 'yok' ? null : f.buyusuzSilah } : {}),
     ...(f.buyuSeviyeBagisik !== undefined ? { buyuSeviyeBagisik: f.buyuSeviyeBagisik } : {}),
@@ -101,7 +101,7 @@ export function faz2Events(state: BattleState, rng: Rng): BattleEvent[] {
 }
 
 /**
- * Görev BOSS-ATOLYESI (122+): sıralı fazlar. Tek komutta birden çok eşik geçildiyse geçişler sırayla (her biri kendi olayı).
+ * Görev BOSS-ATOLYESI (123+): sıralı fazlar. Tek komutta birden çok eşik geçildiyse geçişler sırayla (her biri kendi olayı).
  * Faz 2'nin katalog eklemeleri ve Rebirth kuralı eskisi gibi yalnız ilk geçişte.
  */
 function fazlarEvents(state: BattleState, rng: Rng): BattleEvent[] {

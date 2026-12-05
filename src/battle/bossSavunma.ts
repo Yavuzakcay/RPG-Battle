@@ -1,5 +1,5 @@
 /**
- * Görev BOSS-ATOLYESI (kural sürümü 122+; DECISIONS.md BOSS-ATOLYESI): iki genel savunma. Kodda canavar ya da boss adıyla koşul yok;
+ * Görev BOSS-ATOLYESI (kural sürümü 123+; DECISIONS.md BOSS-ATOLYESI): iki genel savunma. Kodda canavar ya da boss adıyla koşul yok;
  * alanlar savaşçıda (`Combatant.buyusuzSilah`, `buyuSeviyeBagisik`), canavar kaydı / `bossProfili` / Game Master'ın kayıtlı canavarı
  * kopyalar, faz geçişi açar/kapatır.
  *
@@ -47,7 +47,7 @@ export function magicalOption(state: BattleState, actor: Combatant, option: Atta
 /** Canavar saldırısı büyülü mü: veride `buyulu` ya da saldırganın büyülü vuruşu (paket). */
 export const magicalMonsterAttack = (actor: Combatant, atk: Pick<CombatantAttack, 'buyulu'>): boolean => !!atk.buyulu || isMagicStriker(actor);
 
-/** Bu isabete A1 savunması işler mi (122+; hedefte alan var, saldırı büyüsüz). */
+/** Bu isabete A1 savunması işler mi (123+; hedefte alan var, saldırı büyüsüz). */
 export function strikeGuard(state: BattleState, target: Combatant, magical: boolean): StrikeGuard | null {
   if (!bossAtolyeOn(state) || magical) return null;
   return target.buyusuzSilah ?? null;
@@ -74,7 +74,7 @@ export function guardExtras(extras: ExtraDamage[], guard: StrikeGuard | null, pr
   });
 }
 
-/** Yapay zekâ (yalnız karar): silah seçeneğinin bu hedefe hasar çarpanı (bağışık 0, dirençli 0,5; 121 ve altı hep 1). */
+/** Yapay zekâ (yalnız karar): silah seçeneğinin bu hedefe hasar çarpanı (bağışık 0, dirençli 0,5; 122 ve altı hep 1). */
 export function guardFactor(state: BattleState, actor: Combatant, target: Combatant, option: AttackOption): number {
   if (!target.buyusuzSilah || !guardedType(option.damageType)) return 1;
   const g = strikeGuard(state, target, magicalOption(state, actor, option));
@@ -83,7 +83,7 @@ export function guardFactor(state: BattleState, actor: Combatant, target: Combat
 
 // ---- A2: büyü seviyesi bağışıklığı ----
 
-/** Hedef bu seviyedeki (karşı taraftan) büyüye bağışık mı (122+). Aynı taraftan gelen büyü takılmaz. */
+/** Hedef bu seviyedeki (karşı taraftan) büyüye bağışık mı (123+). Aynı taraftan gelen büyü takılmaz. */
 export function spellImmuneTo(state: BattleState, target: Combatant | undefined, casterSide: Side | undefined, level: number): boolean {
   if (!target || !bossAtolyeOn(state)) return false;
   const n = target.buyuSeviyeBagisik;
@@ -154,7 +154,7 @@ export function spellImmuneFilter(before: BattleState, cmd: Command, events: rea
 }
 
 /**
- * Yapay zekâ (yalnız karar, 122+): bağışıklığı olan hedefe büyünün yetecek en düşük slotu (bağışıklığın bir üstündeki en ucuz
+ * Yapay zekâ (yalnız karar, 123+): bağışıklığı olan hedefe büyünün yetecek en düşük slotu (bağışıklığın bir üstündeki en ucuz
  * dolu yuva; yoksa `null`). `targets`: büyünün hedef(ler)i; en yüksek bağışıklık belirler.
  */
 export function sufficientSlot(state: BattleState, actor: Combatant, spellLevel: number, targets: Combatant[]): number | null {

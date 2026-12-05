@@ -28,7 +28,7 @@ export function monsterTraitParts(state: BattleState, c: Combatant, m0?: Monster
   try { m = m0 ?? getMonster(c.monsterId); } catch { return out; }
   // Görev D1: veri savaşın kural sürümünde (85 ve altı: eksik durum bağışıklığı notları SRD düzeltmesi öncesi gibi yok).
   m = monsterAt(m, state.kuralSurumu ?? 1);
-  // Görev BOSS-ATOLYESI (B, 122+): kayıtlı canavarda kaydın kendi notları (hız, durum bağışıklığı, açık bırakılan özellikler).
+  // Görev BOSS-ATOLYESI (B, 123+): kayıtlı canavarda kaydın kendi notları (hız, durum bağışıklığı, açık bırakılan özellikler).
   const u = notesOf(c, m);
   const fx: Partial<ActiveEffect> = {};
   for (const s of u) {
@@ -99,7 +99,7 @@ type MonsterSpellRec = {
  * büyüler (6.+ seviye; görev 3+6) ve savaş dışı büyüler listeye girmez; "included in AC" (Mage Armor) zaten AC'de.
  */
 export function monsterSpellParts(c: Combatant): Partial<Combatant> | null {
-  // Görev BOSS-ATOLYESI (B, 122+): kayıtlı canavarda şablonun büyüleri kapatılabilir (`buyu`).
+  // Görev BOSS-ATOLYESI (B, 123+): kayıtlı canavarda şablonun büyüleri kapatılabilir (`buyu`).
   if (ozelKapali(c, 'buyu')) return null;
   const rec = c.monsterId ? (monsterSpells[c.monsterId] as MonsterSpellRec | undefined) : undefined;
   if (!rec) return null;

@@ -913,7 +913,7 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
       const c = state.combatants[event.targetId];
       if (!c) throw new Error(`Savaşçı bulunamadı: ${event.targetId}`);
       const drop = (xs: string[], rm?: string[]) => (rm?.length ? xs.filter((x) => !rm.includes(x)) : xs);
-      // Görev BOSS-ATOLYESI (A3, 122+): çok fazlı geçiş: görsel savaşçının kopyasından, hız farkı, savunmalar (`null` kapatır).
+      // Görev BOSS-ATOLYESI (A3, 123+): çok fazlı geçiş: görsel savaşçının kopyasından, hız farkı, savunmalar (`null` kapatır).
       const img = event.image ? c.fazlar?.[event.phase - 2]?.gorsel : undefined;
       const g = event.guard;
       return withCombatant(state, c.id, {

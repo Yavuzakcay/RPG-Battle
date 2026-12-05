@@ -1,5 +1,5 @@
 {
- "_aciklama": "Görev BOSS-ATOLYESI öncesi ağaçta (eca37e68) 121 imzaları (kâğıt boss tohum 7; Çöl/Kale/Mağara/Orman 1 tohum).",
+ "_aciklama": "Görev BOSS-ATOLYESI öncesi ağaçta (eca37e68) 121 imzaları (kâğıt boss tohum 7; Çöl/Kale/Mağara/Orman 1 tohum). Görev ATOLYE-BIRLESTIR: `surum122` = birlesik 5120f17d ağacında (atölye ayrılmadan önce, ortak 122) 122 imzaları; kâğıt bossta savaşçı kopyasındaki `buyuluSilahlar` ve savaş durumundaki sürüm sayısı süzülmüş.",
  "bosslar": {
   "mora": "67a4b95f",
   "tarvok": "b76ab868",
@@ -10,5 +10,18 @@
   "kale": "051f5fe7e414",
   "magara": "256c522cd5ef",
   "orman": "54d545add574"
+ },
+ "surum122": {
+  "bosslar": {
+   "mora": "140c56b8",
+   "tarvok": "993400b5",
+   "hex": "7230fff1"
+  },
+  "senaryolar": {
+   "col": "1a0eb5a9b82e",
+   "kale": "051f5fe7e414",
+   "magara": "256c522cd5ef",
+   "orman": "54d545add574"
+  }
  }
 }
