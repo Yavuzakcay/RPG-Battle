@@ -56,10 +56,10 @@ Kazma hızı hiçbir kayıtta yok. Bağışıklık her kayıtta tek tür: hattı
 | Amphibious | Alfa | bağlı (yüzme hızı, su soluma) |
 | Sea Camouflage (suda Gizlenme avantajı) | Alfa | **hiç** (`unsupported`) |
 | Carrier's Imprint (yumurta, Taşıyıcı'ya göre DC) | hepsi | **hiç** (DC kayıtta sabit) |
-| Mount Bond (binek bağı) | Genç | **hiç** (yalnız `ozel.binekBag` direnci veride) |
-| Attribute 20 Lock (Taşıyıcı pasifi) | Yetişkin, Kadim | **hiç** |
+| Mount Bond (binek bağı) | Genç (bağ Yetişkin ve Kadim'de de) | kısmen: eğitimli (kontrollü) binek + biniciye element direnci (`katalog-gucler` `ozel.binekBag`); tasarımdaki ek kazanımlar yok (düzeltme: TAS-EJDERHA-OZELLIK) |
+| Attribute 20 Lock (Taşıyıcı pasifi) | Yetişkin, Kadim | kısmen: Sigma (dostlara Blinded/Charmed bağışıklığı) ve Delta (düşman Invisible açığa + 1d8 psişik) auraları bağlı; Alfa, Omega, Gamma **hiç** (düzeltme: TAS-EJDERHA-OZELLIK) |
 | Tırmanma hızı | Omega | **hiç** ("motorda yok") |
-| Süzülme (Hover) | Delta | **hiç** ("motorda yok"; uçuş var) |
+| Süzülme (Hover) | Delta | bağlı (`katalog-gucler` `pasif.hover`; kayıttaki "motorda yok" notu eski) (düzeltme: TAS-EJDERHA-OZELLIK) |
 | Çok altıgen boy (L 3, H 7, G 19 altıgen) | Genç'ten itibaren | kısmen: yalnız `multiHex` açıkken; sim'de kapalı, tek altıgen |
 
 ## 3. Son ölçüm (kazanım)
