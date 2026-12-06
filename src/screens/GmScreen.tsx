@@ -7,7 +7,7 @@ import { NO_WEATHER } from '../map/weather';
 import { sheetClassLevel } from '../ui/classLabel';
 import { storedCarryRule } from '../ui/carrySetting';
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
-import { classes, monsters, selectableKatalogMonsters, type Monster } from '../data';
+import { classes, FUZYON_KAYNAK, monsters, selectableKatalogMonsters, type Monster } from '../data';
 import type { DragonWakeMode } from '../battle/types';
 import { isWideMap, maps, pickerVisible, variantLabel } from '../map/maps';
 import { alignmentEnabled, characterHouseRules } from '../app/features';
@@ -240,7 +240,10 @@ export function GmScreen(props: {
     return all.filter((m) => (counts[m.id] ?? 0) > 0 || (pool.includes(m) && hit(m) && tierOk(m)))
       .sort((a, b) => cold(a) - cold(b) || crNumber(a.cr) - crNumber(b.cr) || a.name.localeCompare(b.name));
   }, [all, pool, query, counts, variant, tierFilter]);
-  const tiers = TIERS.map((t) => ({ tier: t, list: shown.filter((m) => tierOf(m.cr) === t) })).filter((g) => g.list.length > 0);
+  // FUZYON-KUYRUK 2: füzyonlar kademelerin dışında kendi katında (tek veri işareti `kaynak: fuzyon`; arama, kademe süzgeci ve "Tüm canavarlar" aynı).
+  const isFusion = (m: Monster) => m.kaynak === FUZYON_KAYNAK;
+  const tiers = TIERS.map((t) => ({ tier: t, list: shown.filter((m) => !isFusion(m) && tierOf(m.cr) === t) })).filter((g) => g.list.length > 0);
+  const fusions = shown.filter(isFusion);
   const resolved = resolveDraft(goalDraft);
   if (!map || !variant) return null;
   const optional = optionalRules(map.id, variant.id);
@@ -524,6 +527,12 @@ export function GmScreen(props: {
                 {list.map((m) => monsterRow(m))}
               </details>
             ))}
+            {((fl) => fl.length > 0 && (
+              <details key="k-fuzyon" className="tier-fold fusion-fold" open={searching}>
+                <summary><h3 className="monster-tier">{G.fusionGroup} <small>· {fl.length}</small></h3></summary>
+                {fl.map((m) => monsterRow(m))}
+              </details>
+            ))(fusions.filter((m) => !picked.includes(m)))}
           </div>
           {valid.length > 0 && (
             <details className="sheet-foes" open={plan.sheetEnemies.length > 0}>

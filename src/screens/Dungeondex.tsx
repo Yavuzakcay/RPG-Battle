@@ -9,7 +9,7 @@ import { t, useLang, type Lang } from '../i18n';
 import { APP_NAME } from '../app/appName';
 import notice from '../../NOTICE?raw';
 import {
-  buildDex, dexFilters, dexSearch, loadDexExtras, loadDexBosses, loadDexBossStubs, shownText, dexVisibleCount, DEX_CATS, DEX_PAGE, DEX_SUBCLASS_EXPECTED, DEX_VISIBLE_FILTERS,
+  buildDex, dexFilters, dexSearch, DEX_FUSION, DEX_TAB_KEY, loadDexExtras, loadDexBosses, loadDexBossStubs, shownText, dexVisibleCount, DEX_CATS, DEX_PAGE, DEX_SUBCLASS_EXPECTED, DEX_VISIBLE_FILTERS,
   type DexCat, type DexEntry, type DexExtras, type DexLink, type DexText,
 } from '../dungeondex/catalog';
 import { BookFrame, DexCover, PlateText, useCover } from '../dungeondex/book/Book';
@@ -140,6 +140,17 @@ export function Dungeondex(props: { onBack: () => void; /** Testler: hazır ek v
           <section className="dex-list" aria-label={title}>
             <input className="dex-search" type="search" value={query} placeholder={L.search} aria-label={L.search}
               onChange={(e) => { setQuery(e.target.value); setShown(DEX_PAGE); }} />
+            {view.cat === 'canavar' && (
+              <div className="dex-tabs" role="tablist" aria-label={L.cat.canavar}>
+                {(['', DEX_FUSION] as const).map((g) => (
+                  <button key={g || 'all'} type="button" role="tab" aria-selected={(sel[DEX_TAB_KEY] ?? '') === g} data-testid={`dex-tab-${g || 'all'}`}
+                    className={`dex-tab${(sel[DEX_TAB_KEY] ?? '') === g ? ' on' : ''}`}
+                    onClick={() => { setSel({ ...sel, [DEX_TAB_KEY]: g }); setShown(DEX_PAGE); }}>
+                    {g ? L.monsterTabs.fusion : L.monsterTabs.all} <small>({g ? list.filter((e) => e.f[DEX_TAB_KEY] === g).length : list.length})</small>
+                  </button>
+                ))}
+              </div>
+            )}
             {filters.length > 0 && <Filters filters={filters} sel={sel} onChange={(s) => { setSel(s); setShown(DEX_PAGE); }} />}
             {view.cat === 'altsinif' && list.length < DEX_SUBCLASS_EXPECTED && <p className="dex-note" role="status">{L.contentMissing(list.length, DEX_SUBCLASS_EXPECTED)}</p>}
             <p className="mute dex-count">{L.count(found.length)}</p>

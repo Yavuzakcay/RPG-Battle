@@ -94,6 +94,11 @@ describe('Dungeondex kataloğu', () => {
     expect(dexSearch(dex.durum, 'sağır', {}).map((e) => e.id)).toEqual(['deafened']);
     expect(dexSearch(dex.durum, 'SAGIR', {}).map((e) => e.id)).toEqual(['deafened']);
     expect(dexSearch(dex.buyu, '', { level: '3' }).every((e) => e.f.level === '3')).toBe(true);
+    // FUZYON-KUYRUK 2: Füzyon sekmesi tek veri işaretinden (`kaynak: fuzyon`): 26 kayıt, arama sekmede de çalışır.
+    expect(dexSearch(dex.canavar, '', { grup: 'fuzyon' }).map((e) => e.id).sort()).toEqual(fuzyonMonsters().map((m) => m.id).sort());
+    expect(dexSearch(dex.canavar, '', { grup: 'fuzyon' })).toHaveLength(26);
+    expect(dexSearch(dex.canavar, 'deve kusu', { grup: 'fuzyon' }).map((e) => e.id)).toEqual(['kiwi-camel']);
+    expect(dexSearch(dex.canavar, 'wolf', { grup: 'fuzyon' }).every((e) => e.f.grup === 'fuzyon')).toBe(true);
     expect(dexSearch(dex.buyu, '', { cls: 'wizard' }).length).toBeGreaterThan(50);
     expect(dexSearch(dex.canavar, '', { type: 'dragon' }).length).toBeGreaterThan(10);
     expect(dexSearch(dex.esya, '', { kind: 'weapon' })).toHaveLength(weapons.filter(obtainable).length);
@@ -153,6 +158,10 @@ describe('Dungeondex kataloğu', () => {
     // Arama ada göre bulur; Mora'nın ışınlanan efsanevi eylemi okunur.
     expect(dexSearch(cv, 'princeps', {}).map((x) => x.id)).toEqual(['hex']);
     expect(cv.find((x) => x.id === 'mora')!.sections[0]!.rows.find((r) => r.name === 'Gölge Kayması')?.text?.ui).toBe('30 ft ışınlanır.');
+    // FUZYON-KUYRUK 3: Zihin Bükücü kartta (ad ve değerler boss profilinden); Hex ve Tarvok'ta yok.
+    const zihin = cv.find((x) => x.id === 'mora')!.sections[0]!.rows.find((r) => r.name === 'Zihin Bükücü');
+    expect(zihin?.text?.ui).toMatch(/WIS DC \d+ kurtarma.*DEX DC 14/);
+    for (const id of ['hex', 'tarvok']) expect(cv.find((x) => x.id === id)!.sections[0]!.rows.some((r) => r.name === 'Zihin Bükücü'), id).toBe(false);
   }, 90_000); // Savaş motorunun ilk içe aktarımı paralel koşuda 30 sn'yi aşabiliyor (yalnız bu test motoru yükler).
 
   it('DEX-DUZELT: liste motoru beklemez; boss taslağı ad, CR, portre ve özetle, değerler yerine "yükleniyor"', () => {

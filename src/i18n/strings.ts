@@ -570,7 +570,7 @@ const tr = {
     enemies: (n: number) => `Düşmanlar (${n})`,
     search: (n: number) => `Ara: ad ya da "CR 5" (${n} canavar)`, searchLabel: 'Canavar ara',
     tier: 'Güç seviyesi', tierOptions: 'Güç seviyesi seçenekleri', tierSummary: (names: string) => `Güç: ${names}`,
-    allMonsters: 'Tüm canavarlar', scopeAll: (n: number) => `Tüm canavarlar (${n})`,
+    allMonsters: 'Tüm canavarlar', fusionGroup: 'Füzyon', scopeAll: (n: number) => `Tüm canavarlar (${n})`,
     scopeMap: (map: string, n: number) => `${map} haritasına uyanlar (${n}); seçilenler hep listede.`,
     winter: 'Kış canavarı',
     dec: (name: string) => `${name} azalt`, inc: (name: string) => `${name} artır`, del: (name: string) => `${name} sil`,

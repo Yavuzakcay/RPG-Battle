@@ -985,7 +985,7 @@ export const TR_EXTRA = {
     licenseNote: 'Kurallar Dungeons & Dragons 5. sürümünün SRD 5.2.1 metnine dayanır; D&D adı yalnız mekaniğin kaynağını belirtmek için anılır. Bu uygulama Wizards of the Coast ürünü değildir, onunla bağlantılı ya da onun onayladığı bir ürün değildir.',
     licenseLink: 'Lisans: Creative Commons Attribution 4.0 International (CC-BY-4.0)',
     count: (n: number) => `${n} kayıt`, empty: 'Eşleşen kayıt yok.', more: (n: number) => `Daha fazla göster (${n} kaldı)`,
-    all: 'Tümü', moreFilters: (n: number) => `Diğer süzgeçler (${n})`, clear: 'Temizle', pick: 'Soldan bir kayıt seç.',
+    all: 'Tümü', monsterTabs: { all: 'Tüm canavarlar', fusion: 'Füzyon' }, moreFilters: (n: number) => `Diğer süzgeçler (${n})`, clear: 'Temizle', pick: 'Soldan bir kayıt seç.',
     filter: { level: 'Seviye', school: 'Okul', cls: 'Sınıf', cr: 'CR', type: 'Tür', kind: 'Eşya türü', species: 'Tür', category: 'Kategori', classKind: 'Kayıt türü' },
     cantrip: 'Cantrip', level: (n: number) => `${n}. seviye`, ft: (n: number) => `${n} ft`, lb: (n: number) => `${n} lb`,
     self: 'Kendi', touch: 'Dokunma', yes: 'Evet', disadvantage: 'dezavantaj',
@@ -1025,7 +1025,10 @@ export const TR_EXTRA = {
     },
     /** Görev BOSS-ADLARI-DEX: Dungeondex'teki kâğıt bosslar (data/dungeondex-bosslar.json). */
     boss: { tag: 'Ana boss', loading: 'Değerler yükleniyor…', cls: 'Sınıf', species: 'Tür', lr: 'Legendary Resistance', lrN: (n: number) => `günde ${n}`, items: 'Eşyalar',
-      attacks: 'Saldırılar', spells: (n: number) => `${n} büyü`, tempHp: (d: string) => `Geçici can: ${d}.` },
+      attacks: 'Saldırılar', spells: (n: number) => `${n} büyü`, tempHp: (d: string) => `Geçici can: ${d}.`,
+      // FUZYON-KUYRUK 3: Zihin Bükücü satırı (değerler boss profilinden).
+      mind: { name: 'Zihin Bükücü', text: (ab: string, dc: number, kAb: string, kDc: number, acilis: boolean) =>
+        `Zihnini görebildiği bir düşmanın zihnine atlatır: hedef ${ab} DC ${dc} kurtarma zarı atar; başarısızsa onun yönetimine geçer ve kendi dostlarına saldırır. Zincir sıradaki düşmanla sürer, başarılı kurtarma zinciri keser; zihin bedenine dönebilir.${kDc ? ` Boş beden yalnız isabetli saldırıdan hasar alır; isabette ${kAb} DC ${kDc} kaçınma zarını geçerse hasar almaz.` : ''}${acilis ? ' Savaş başında bonus eylemiyle ilk oynayacak düşmanın zihnine uzanır.' : ''}` } },
     /** Görev KESIM-VE-EKLEME: yeni yaratık (imza özellikleri 2. görevde) ve füzyon hayvan kartı. */
     yeni: { imza: 'İmza özellikleri', yakinda: 'yakında', ebeveyn: 'Ebeveynler', gorunum: 'Görünüm' },
     /** Dungeondex prospektüsü (harita/belgeler/DUNGEONDEX-PROSPEKTUS.md): bölüm başlıkları ve veriden üretilen satırlar. */
