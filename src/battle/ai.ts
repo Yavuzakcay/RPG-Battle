@@ -21,6 +21,7 @@
  * fırsat saldırısı yiyecek yürüyüşten önce bonus eylemle ayrılır (Cunning Action). Konsantre
  * olan büyücü yeni bir konsantrasyon büyüsü yapmaz.
  */
+import { dalisAiCommand, dalisSpec } from './dalis';
 import { ownDroppedNear } from './heldItems';
 import { TRANSMUTE_TYPES } from './sorcerer';
 import { buyucu93On } from './buyucu93Surum';
@@ -2366,6 +2367,9 @@ function decide(state: BattleState, actor: Combatant, end: Command): Command {
   // yere yürür (orada da eylem yapabiliyorsa o yer önce; yoksa en güvenlisi).
   const leave = state.yz?.eski ? null : leaveHazard(state, actor);
   if (leave) return leave;
+  // Görev ALPHAZAR-DALIS (126+): işaretli canavar batıksa turunun başında yüzeye çıkar, eylemini kullandıysa bonus eylemle dalar.
+  const dalis = dalisAiCommand(state, actor, (c) => tryCmd(state, actor, c).ok);
+  if (dalis) return dalis;
   const now = evaluatedNow(state, actor);
   // Kuyruk K73a (sürüm 62+): menzilli uçan parti üyesi yerdeki yakın dövüşçülerin erişiminin üstüne yükselir; menzilli
   // yürüyen sur tepesine tırmanır (uçan konar): saldırmadan önce, bitişikte düşman yokken, oradan da saldırabiliyorsa.
@@ -2380,7 +2384,8 @@ function decide(state: BattleState, actor: Combatant, end: Command): Command {
   if (dove) return dove;
   // Kuyruk K73c (sürüm 64+): batık nefesi tükenmeden ya da saldıramıyorsa yüzeye; kazan düşman yalnız hedefe ulaşmak için kazar.
   // Kuyruk K73e (sürüm 65+): YZ kazma (yaklaşma, kaçış, çıkış) ve dalış (kaçınma, yaklaşma, nefes sınırının yarısında çıkış).
-  const k73c = k73eOn(state) ? waterCommand65(state, actor, now) ?? burrowCommand65(state, actor, now, canAct)
+  // Görev ALPHAZAR-DALIS (126+): işaretli canavarda K73e dalışı kapalı (yukarıdaki döngü yerine geçer).
+  const k73c = k73eOn(state) ? (dalisSpec(state, actor) ? null : waterCommand65(state, actor, now)) ?? burrowCommand65(state, actor, now, canAct)
     : k73cOn(state) ? waterCommand(state, actor, now) ?? burrowCommand(state, actor, now, canAct) : null;
   if (k73c) return k73c;
   // Parti: bu tur yürüyerek çok daha iyi bir saldırı yapabiliyorsa (en az %25 fazla ortalama

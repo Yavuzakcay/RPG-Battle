@@ -2,6 +2,36 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ALPHAZAR-DALIS: Alphazar'ın bonus eylemli dalışı ve tepkiyle yakalama (2026-12-06; kural sürümü 126, kayıt sürümü 35)
+
+Kullanıcı onayı: mekanik donması bu iş için kalktı.
+
+1. **Mekanik** (`src/battle/dalis.ts`, sürüm kapısı `src/battle/dalisSurum.ts` `DALIS_VERSION` 126, veri `data/dalis.json`).
+   - Komut `dive` (bonus eylem) yalnız veride işaretli canavarda (`canavarlar`; şimdilik yalnız `alphawyrm`). Başka canavarda
+     reddedilir.
+   - Koşullar: derin su altıgeninde yüzeyde (irtifa 0), yüzme hızı var, bu turun eylemini kullanmış.
+   - Dalmadan önce erişimindeki her karşı taraf yaratığı (kendi yakın dövüş erişimi, 3B `gap3D`; sıra düzeninde), tepkisi
+     duruyorsa, karar verir (`askReaction`, tetik `dive`). Elle zar modunda soru `NeedReaction` ile gelir. Karar verirse
+     tepkisini harcar ve Athletics kontrolü atar (DC 18; olay `dive_grab`).
+   - İlk başarıda dalış iptal olur: bonus eylem harcanmış kalır, canavar yüzeydedir. Kimse başaramazsa canavar 5 ft dalar
+     (`altitude_changed`; mevcut K73c su altı).
+   - DC, beceri, derinlik ve yapay zekânın deneme eşiği (`yzEsik`: başarı olasılığı ≥ %25 ise dener) veride.
+2. **"Saldırı eylemini yapınca" yorumu:** eylemini kullanmış olması (`economy.action`) yeterli sayıldı ⚠. Saldırı dışı
+   eylemden sonra da dalabilir; Alphazar'ın yapay zekâsı eylemde zaten saldırır.
+3. **Grappled verilmedi:** SRD 5.2.1 yakalamada hedef yakalayandan en çok bir boy büyük olabilir. Gargantuan Alphazar'ı
+   Medium karakter yakalayamaz; kısa süreli Grappled bu kuralla çelişeceği için eklenmedi.
+4. **Yapay zekâ** (yalnız Alphazar): batıksa turunun başında yüzeye çıkar (`vertical_move` 0), saldırır, sonra dalar. K73e
+   `waterCommand65` (tehdit sürerken batık kalma) işaretli canavarda 126+'da çalışmaz. Parti tarafında yakalama denemesi
+   önerisi (`suggested`) `yzEsik`'e göre.
+5. **Kayıt sürümü 35:** yeni olay `dive_grab` (reducer durumu değiştirmez; günlükte satır). 3–34 yüklenir.
+6. **Eski kayıt:** 125 ve altında `dive` yok, yapay zekâ eski davranışta (`waterCommand65`).
+7. **Sınır:** Game Master'ın elle yönettiği Alphazar için savaş menüsünde "Dal" düğmesi yok; komut yalnız yapay zekâ ve
+   motordan. Gerekirse ayrı arayüz görevi.
+8. Testler: `src/battle/dalis.test.ts` (başarı, başarısızlık, elle zar sorusu + replay, tepkisiz/erişim dışı dalış, başka
+   canavar, 125 eski davranış, YZ).
+9. **Ölçüm** (100 tohum, k18-fighter / k18-wizard): önce (125) %97 / %99, sonra (126) %94 / %98. Hedef %45–65'in dışında;
+   düşman listesi ya da senaryo haritası önerisi `harita/belgeler/DENGE.md` "ALPHAZAR-DALIS" notunda, uygulanmadı.
+
 ## HAVA-H3-EK: kapalı mekân muafiyeti, Volkan kıvılcımı, yağmurda aktif Algı (2026-12-05; kural sürümü 125 aynı, kayıt sürümü 34)
 
 1. **Kapalı mekân muafiyeti.** Tavan altındaki altıgende hava işlemez (`src/battle/hava.ts` `havaKapali`). Tavan mevcut veriden

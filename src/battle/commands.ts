@@ -2,6 +2,7 @@
  * İstekleri (komutları) doğrular ve çözümler: kim neyi yapabilir, zarlar, kurallar.
  * Sonuç olarak olaylar üretir. Bu kod "yetkili" tarafta (GM'in cihazı veya sunucu) çalışır.
  */
+import { executeDive } from './dalis';
 import { spellImmuneFilter } from './bossSavunma';
 import { resourceLevel } from './classLevel';
 import { executeJumpDown } from './drop';
@@ -789,6 +790,8 @@ function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, r
   // Kuyruk K64a: bedenin Multiattack'ı ele geçirenin saldırılarıyla (ev sahibinin SRD planı geçmez).
   if (cmd.type === 'multiattack') return executeMultiattack(state, actor, cmd.targetId, rng, actor.shape?.possession ? undefined : cmd.plan);
 
+  // Görev ALPHAZAR-DALIS (126+): işaretli canavarın bonus eylemli dalışı (tepkiyle yakalama denemeleri).
+  if (cmd.type === 'dive') return executeDive(state, actor, rng);
   // KARAR101 (101+; SRD 5.2.1 s. 14 Dropping Prone): eylemsiz, hızsız; hız 0 iken olmaz.
   if (cmd.type === 'drop_prone') {
     const r = dropProneEvents(state, actor, speedHexes(actor));

@@ -1344,6 +1344,7 @@ export const en: Strings = {
       corpse: (a: string) => `The swallower died: ${a} is no longer Restrained and can escape from the corpse next turn.`,
       exited: (a: string) => `${a} escapes from the corpse using 5 feet of movement, Prone.`,
     } as Record<string, (a: string, by: string) => string>,
+    diveGrab: (a: string, b: string, skill: string, d20: string, total: number, dc: number, ok: boolean) => `${a} tried to hold the diving ${b}: ${skill} roll ${d20}, total ${total} / DC ${dc}: ${ok ? 'held it, the dive stops' : 'failed'}.`,
     grappleEscape: (a: string, skill: string, d20: string, total: number, dc: number, ok: boolean) => `${a} tried to escape: ${skill} roll ${d20}, total ${total} / DC ${dc}: ${ok ? 'escaped' : 'failed'}.`,
   },
   alarm: {
@@ -1929,6 +1930,7 @@ export const en: Strings = {
       inspire: (label: string, total: number, need: number) => `${label}: you rolled ${total}, you need ${need}. Use the Inspiration die?`,
       boon: (label: string, total: number, need: number) => `${label}: you rolled ${total}, you need ${need}. Use it?`,
       giant: (label: string) => `Hit: use ${label}?`,
+      dive: (src: string) => `${src} is about to dive: spend your reaction and try to hold it with an Athletics check?`,
     } as Record<string, (...a: never[]) => string>,
     slot: (n: number) => `level ${n} slot`,
     choice: { attack: 'subtract from the attack roll', damage: 'subtract from the damage', hurl: 'use', 'hurl-slot': 'expend a Pact Magic slot (restores the use)' } as Record<string, string>,

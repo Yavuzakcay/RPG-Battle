@@ -1762,6 +1762,7 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
       return { ...state, combatants: { ...state.combatants, [c.id]: { ...rest, conditions: c.conditions.filter((x) => !drop.includes(x)) } } };
     }
     case 'grapple_escape':
+    case 'dive_grab':
       return state;
     case 'condition_ended': {
       const c = state.combatants[event.targetId];

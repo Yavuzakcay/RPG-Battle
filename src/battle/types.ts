@@ -2058,6 +2058,8 @@ export type Command =
   | { type: 'stand_up'; actorId: string }
   /** KARAR101 (sürüm 101+; SRD 5.2.1 s. 14 Dropping Prone): kendi turunda eylemsiz, hızsız yere yat (hız 0 iken olmaz). */
   | { type: 'drop_prone'; actorId: string }
+  /** Görev ALPHAZAR-DALIS (126+): veride işaretli canavarın bonus eylemli dalışı (`src/battle/dalis.ts`, `data/dalis.json`). */
+  | { type: 'dive'; actorId: string }
   /** Yakalamadan kaçmaya çalış (eylem; Athletics ya da Acrobatics vs kaçış DC'si). */
   | { type: 'escape_grapple'; actorId: string }
   /** Yardım (Help): bitişik düşmana karşı tarafının ilk saldırısı avantajlı (sonraki turunun başına dek). */
@@ -2477,6 +2479,8 @@ export type BattleEvent =
   /** KARAR101 (sürüm 101+): kalkan takıldı (`on`) ya da çıkarıldı; AC `shieldAc` kadar değişir, Two-Handed seçenekleri açılır/kapanır. */
   | { type: 'shield_changed'; actorId: string; on: boolean }
   /** Kaçış denemesi: Athletics ya da Acrobatics (yüksek olan) vs kaçış DC'si. */
+  /** Görev ALPHAZAR-DALIS (126+, kayıt sürümü 35): dalan canavarı tepkiyle yakalama denemesi (`targetId` dalan); başarı dalışı iptal eder. */
+  | { type: 'dive_grab'; actorId: string; targetId: string; skill: 'athletics' | 'acrobatics'; d20: number[]; total: number; dc: number; success: boolean; bonusDice?: RolledExtra[] }
   | { type: 'grapple_escape'; actorId: string; skill: 'athletics' | 'acrobatics' | 'investigation'; d20: number[]; total: number; dc: number; success: boolean; bonusDice?: RolledExtra[] }
   /** İtme: hedefin save'i ve sonucu; başarısızsa `effect` uygulanır (`to`: itileceği altıgen). */
   | {
