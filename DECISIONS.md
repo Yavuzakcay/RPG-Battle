@@ -2,6 +2,14 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## HAVA-ESKI-DUZELT: hava-eski betiği Windows yolu ve idempotentlik (2026-12-06; kural ve kayıt sürümü aynı)
+
+1. `scripts/hava-eski.mjs` kök yolunu `fileURLToPath(import.meta.url)` ile bulur (Windows'ta `URL.pathname` `/C:/…` verip yolu bozuyordu).
+2. Betik idempotent: aynı `<harita>/<varyant>` için aynı kural/efekt (JSON eşitliği) `data/hava-eski.json`'da zaten varsa ikinci kez
+   eklenmez; harita üreticisi hava girdisini geri koyup betik yeniden çalışınca girdi haritadan yine çıkar ama kayıt yinelenmez.
+   `sira` karşılaştırmaya girmez (aynı efekt başka yerde geri konsa da tek kayıt). Veri dosyası değişmedi.
+3. Test `scripts/hava-eski.test.mjs`: geçici kopyada hava girdileri geri konmuş haritayla iki kez çalıştırır; çıktı aynı, yinelenen yok.
+
 ## HAVA-H3-EK: kapalı mekân muafiyeti, Volkan kıvılcımı, yağmurda aktif Algı (2026-12-05; kural sürümü 125 aynı, kayıt sürümü 34)
 
 1. **Kapalı mekân muafiyeti.** Tavan altındaki altıgende hava işlemez (`src/battle/hava.ts` `havaKapali`). Tavan mevcut veriden
