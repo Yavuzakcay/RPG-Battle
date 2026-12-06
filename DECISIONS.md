@@ -2,6 +2,46 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## HAVA-H2: hava sprite'ları oyuna bağlandı (2026-12-05; yalnız görsel, kural/kayıt sürümü ve olay değişmedi)
+
+- Kaynak: kullanıcının hazır 11 JPG'si (`assets-ham/efekt-v2/hazir/`, depo dışı). `npm run hava-sprite [-- --kaynak <klasör>]`
+  (`scripts/hava-sprite.mjs`) → `public/hava/<ad>.webp`, en uzun kenar ≤ 1024 px, hepsi ≤ 150 kB (en büyük kum 82 kB), siyah zemin
+  olduğu gibi (alfa yok). `hava-simsek` 2×2 sayfası `hava-simsek-1..4`. Boyutlar `data/hava-sprite.json`.
+- Karar: **sis ve zehir de screen** (H1'de saydam zeminli `normal` varsayılmıştı; gelen dokular siyah zeminli). Test buna göre güncellendi.
+- Karo oranı dokudan (`layerPlans` `tileH`; dokular 16:9, toz/yaprak dik); `karoPx` artık karo eni.
+- Yer tutucu doku kaldırıldı (`yerTutucu`, `yerTutucuPx`, `placeholderParticles`, tuval çizimi). Genel `hazir` yerine hava başına
+  `hazir: true`; doku yüklenemezse katman çizilmez.
+- Şimşek: `simsek.dosyalar` çakış sırasıyla döner, beyaz parlama (`parlama` 0,25) + şimşek görseli (`opaklik` 0,9; sol/orta/sağ), 700 ms.
+- Dikişsizleştirme (kullanıcı kararı 2026-12-06; görsellere dokunulmaz, `hava-sprite` çıktısında): dikiş çizgisi (sarma kenarı ya da
+  orta çizgi) çevresinde görsel ¼ boy kaydırılmış kopyasıyla smoothstep ağırlıklı karışır (kopyanın dikişleri bandın dışında; yarı boy
+  kaydırma kenar ile orta çizgiyi yer değiştireceğinden ikisi de dikişli dokularda ¼ seçildi). Çizgiler ve bant betikteki `DIKIS`
+  tablosunda: kenar kum, spor, toz, yaprak, kar, kül; orta çizgi yağmur (y), sis (x), zehir (x, y), ölçümde görülen tipi (y), kar (y).
+- Dikiş oranı (çizgideki komşu fark / yakın çizgilerin ortalaması; ≈1 dikişsiz, > 2 belirgin), önce → sonra:
+  kum x0 2,50 → 1,02, y0 1,98 → 1,11; spor x0 4,57 → 1,18, y0 6,75 → 1,07; toz x0 7,01 → 1,17; yaprak y0 3,67 → 1,43;
+  kar x0 1,96 → 1,54, y½ 2,01 → 1,26; kül x0 1,58 → 0,62, y0 1,69 → 1,39; yağmur y½ 2,56 → 0,99; sis x½ 3,02 → 1,16;
+  zehir x½ 2,41 → 1,08, y½ 2,36 → 1,07; tipi y½ 1,65 → 0,82. Toz y0 1,58 → 1,84 ve y½ 1,67 seyrek parçacıkta gürültü (gözle dikiş yok).
+- Gözle (2×2 döşeme): sert dikiş çizgisi kalmadı. Yaprak ve karda karışım bandında soluk ikinci parçacıklar (hayalet) görülüyor;
+  rahatsız ederse bu ikisi yeniden üretilmeli.
+
+## HAVA-H3-EK: kapalı mekân muafiyeti, Volkan kıvılcımı, yağmurda aktif Algı (2026-12-05; kural sürümü 125 aynı, kayıt sürümü 34)
+
+1. **Kapalı mekân muafiyeti.** Tavan altındaki altıgende hava işlemez (`src/battle/hava.ts` `havaKapali`). Tavan mevcut veriden
+   ve `ceilingFt` sırasıyla okunur: altıgen `tavan`, oda tavanı (`dikey.odalar`), `tavanBolge`, sonra varyantın `tavanFt`'si.
+   Açık üstlü iç mekânlar (Portal Salonu, Lav Tapınağı, Volkanik Demirhane) tavansızdır, muaf değildir.
+   - Saldırıda (sis/kar, kum, fırtına, rüzgâra karşı, kum rüzgârı menzil eki) iki uç da tavan altındaysa hava yoktur. Biri açıktaysa hava işler (`havaArada`; ⚠ yorum: atış havadan geçer).
+   - Kar zorlu zemini, uçuşta fırtına ×2 ve kum fırtınasında Gizlen avantajı altıgen/yer başınadır.
+   - Tur başında şimşek, zehir ve spor tavan altındaki yaratığa işlemez. Yağmur yalnız açıktaki alev altıgenlerini söndürür.
+   - Tamamen kapalı harita (`tavanFt`): Game Master seçicisinde hava varsayılan kapalıdır. "Kapalı mekânda da uygula" açılırsa `map.weatherIndoor` olur ve muafiyet kalkar (Game Master kararı önde). Karma haritada anahtar yok, muafiyet altıgen başına.
+   - Görsel aynı kurala bağlı (`src/ui/weather/weatherMask.ts`): kapalı haritada katman çizilmez, karmada tavan altı CSS maskesiyle gizlenir.
+   - 124 ve altında mekanik zaten yok. Hava seçilmeyen savaşta hiçbir şey değişmez, bu yüzden dört klasik senaryoda 125 = 124 aynen (`src/sim/havaRegresyon.test.ts`).
+2. **Volkan kıvılcımı hava değil.** `sparks` `data/hava.json` `eski.efektler`'den çıktı. Volkan haritalarına (Lav Adaları iki varyant, Portal Salonu, Lav Tapınağı, Kanyon Köprüsü, Volkanik Demirhane) ve aynı nitelikteki Derinlikler Lav Salonu'na yerel ortam efekti olarak geri kondu (origin/birlesik'teki yerinde). Hava seçiminden bağımsız hep çizilir. `scripts/hava-eski.mjs` artık hava sayılmayan türleri `data/hava-eski.json`'dan düşürür (idempotent). 124 ve altında efekt listesi aynı.
+3. **Yağmurda Algı −5 pasif ve aktif** (kullanıcı kararı 2026-12-05). Tek sorgu: `stealth.ts` `rainPenalty`.
+   - Pasifte puandan, Aramada (`executeSearch`) zara −5. Gizlenen yaratık, gizli alan ve tuzak karşılaştırmasında aranan yere göre uygulanır; olaydaki `total` zar toplamı kalır.
+   - Yalnız görmeye dayalı Algıda uygulanır. Blindsight/Truesight (`sightSenseFt`) menzilinde ve iki uç tavan altındaysa ceza yok. Aramada aktif −5, loş ışık/hafif örtünün ikinci zarıyla birikir (kullanıcı "zara −5" dedi).
+   - Hava etkileri yeni turun başında işler, 1. turda yok (test).
+
+Testler `src/battle/havaEk.test.ts`.
+
 ## DENGE-KARARLARI-ONAY: DENGE-DUZELT sonrası altı karar (2026-12-05; kullanıcı onayı; kural sürümü 124 ve kayıt sürümü 34 değişmedi)
 
 1. **Tarvok:** hedef parti seviyesi 13 (`data/sim-boss.json` `tarvok.seviye`; DENGE-DUZELT-2'de 20 → 13 yapılmıştı, can eki yok).
@@ -24,67 +64,6 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 **Açık not (TAM-TEST öncesi ayrı inceleme):** k18-wizard partisi Alphazar'a karşı bir savaşı tur sınırına yakın uzatıyor (olası
 kilitlenme ya da etkisiz tur döngüsü): "önce" koşusu 3,3 saat sürdü ve bir savaş zaman aşımına düştü (z1); aynı koşu "sonra"
 20 dakikada bitti. k18-fighter aynı işi 12–18 dakikada yapıyor.
-
-## EJDERHA-AD-YENILE: taş ejderhası evre adları (2026-12-05; yalnız görünen ad, kural ve kayıt sürümü değişmedi)
-
-- Kullanıcı kararı: Yavru -let → -tiny, Genç -yr → -nair, Yetişkin -drake → -nite, Kadim -wyrm → -zar (EJDERHA-AD-DUZELT; ilk hâli -zard). Gerçek eski adlar: Alphlet/Alphyr/Alphadrake/Alphawyrm, Omeglet/Omegyr, Deltlet/Deltyr, Sigmlet/Sigmyr, Gamlet/Gammyr (+ -drake/-wyrm). Yeni adlar Alphatiny…Gammazar.
-- Ad artık kimlikten türetilmez (`cap(id)`): üreticide hat başına `adlar` (`scripts/katalog-f2-kadim.mjs`); kimlikler, görsel dosya adları ve eşleme anahtarları aynı. Üretici `canavarlar-kadim.json`, `sim-boss.json`, `dungeondex-gorsel-esleme.json`'u yeniden yazdı (efsanevi/açıklama dosyalarında yalnız sıra farkı çıktı, içerik aynı olduğu için alınmadı).
-- `data/boss-denge-eski.json` donmuş kayıt (üreticisi yok): yalnız `name` alanları yeni adlara. Belgelerdeki tablolar yeni adla; DECISIONS/DENGE.md'deki geçmiş kayıtlar eski adla kalır.
-## HAVA-H3-EK: kapalı mekân muafiyeti, Volkan kıvılcımı, yağmurda aktif Algı (2026-12-05; kural sürümü 125 aynı, kayıt sürümü 34)
-
-1. **Kapalı mekân muafiyeti.** Tavan altındaki altıgende hava işlemez (`src/battle/hava.ts` `havaKapali`). Tavan mevcut veriden
-   ve `ceilingFt` sırasıyla okunur: altıgen `tavan`, oda tavanı (`dikey.odalar`), `tavanBolge`, sonra varyantın `tavanFt`'si.
-   Açık üstlü iç mekânlar (Portal Salonu, Lav Tapınağı, Volkanik Demirhane) tavansızdır, muaf değildir.
-   - Saldırıda (sis/kar, kum, fırtına, rüzgâra karşı, kum rüzgârı menzil eki) iki uç da tavan altındaysa hava yoktur. Biri açıktaysa hava işler (`havaArada`; ⚠ yorum: atış havadan geçer).
-   - Kar zorlu zemini, uçuşta fırtına ×2 ve kum fırtınasında Gizlen avantajı altıgen/yer başınadır.
-   - Tur başında şimşek, zehir ve spor tavan altındaki yaratığa işlemez. Yağmur yalnız açıktaki alev altıgenlerini söndürür.
-   - Tamamen kapalı harita (`tavanFt`): Game Master seçicisinde hava varsayılan kapalıdır. "Kapalı mekânda da uygula" açılırsa `map.weatherIndoor` olur ve muafiyet kalkar (Game Master kararı önde). Karma haritada anahtar yok, muafiyet altıgen başına.
-   - Görsel aynı kurala bağlı (`src/ui/weather/weatherMask.ts`): kapalı haritada katman çizilmez, karmada tavan altı CSS maskesiyle gizlenir.
-   - 124 ve altında mekanik zaten yok. Hava seçilmeyen savaşta hiçbir şey değişmez, bu yüzden dört klasik senaryoda 125 = 124 aynen (`src/sim/havaRegresyon.test.ts`).
-2. **Volkan kıvılcımı hava değil.** `sparks` `data/hava.json` `eski.efektler`'den çıktı. Volkan haritalarına (Lav Adaları iki varyant, Portal Salonu, Lav Tapınağı, Kanyon Köprüsü, Volkanik Demirhane) ve aynı nitelikteki Derinlikler Lav Salonu'na yerel ortam efekti olarak geri kondu (origin/birlesik'teki yerinde). Hava seçiminden bağımsız hep çizilir. `scripts/hava-eski.mjs` artık hava sayılmayan türleri `data/hava-eski.json`'dan düşürür (idempotent). 124 ve altında efekt listesi aynı.
-3. **Yağmurda Algı −5 pasif ve aktif** (kullanıcı kararı 2026-12-05). Tek sorgu: `stealth.ts` `rainPenalty`.
-   - Pasifte puandan, Aramada (`executeSearch`) zara −5. Gizlenen yaratık, gizli alan ve tuzak karşılaştırmasında aranan yere göre uygulanır; olaydaki `total` zar toplamı kalır.
-   - Yalnız görmeye dayalı Algıda uygulanır. Blindsight/Truesight (`sightSenseFt`) menzilinde ve iki uç tavan altındaysa ceza yok. Aramada aktif −5, loş ışık/hafif örtünün ikinci zarıyla birikir (kullanıcı "zara −5" dedi).
-   - Hava etkileri yeni turun başında işler, 1. turda yok (test).
-
-Testler `src/battle/havaEk.test.ts`.
-## FUZYON-KUYRUK: füzyon adları, Füzyon sekmesi, Mora kartı, Dungeondex kontrolü (2026-12-05; kural ve kayıt sürümü değişmedi, mekanik yok)
-
-- **Ad değişiklikleri (kimlik ve statlar aynı):** "Dikenli Pars / Quill Pard" (`quill-pard`) → **Dikenli Kaplan / Thorned Tiger**
-  (görevde "Dikenli Panter" yazıyordu; depoda o ad yok, "Dikenli" adlı tek yaratık bu: görsel kılıç dişli kaplana benziyor); anlatıda
-  "dağ parsı" → "dağ kaplanı". "Kivi Deve / Kiwi Camel" (`kiwi-camel`) → **Deve Kuşu / Camel Bird** (ebeveyn adı "Kivi" aynı).
-  Üreticiler (`scripts/yeni-canavarlar.mjs`, `scripts/fuzyon-canavarlar.ts`, `scripts/lib/yeni-anlati.mjs`) ve üretilmiş veri birlikte
-  değişti (üretici yeniden çalıştırılmadı: başka farkı olmasın diye); Multiattack metni, EN açıklama, görsel eşlemesi, belgeler.
-  Savaşçı adı kayıttan kurulurken alındığı için eski kayıtlı savaş eski adı gösterir, mekanik kimlikle çalışır.
-- **Füzyon sekmesi:** yeni `fuzyon: true` alanı açılmadı; 26 kaydın hepsinde zaten tek veri işareti `kaynak: "fuzyon"` var
-  (`FUZYON_KAYNAK`, `fuzyonMonsters`), ad kalıbına bakılmıyor; ikinci işaret çift kaynak olurdu. Game Master listesi: füzyonlar güç
-  kademelerinin dışında sonda "Füzyon" katında (arama, kademe süzgeci, harita uyumu ve "Tüm canavarlar" aynı). Dungeondex canavar
-  listesi: "Tüm canavarlar (N) / Füzyon (N)" sekmeleri, süzgeç anahtarı `grup` (`DEX_TAB_KEY`), `dexSearch` aynen.
-- **Mora kartı:** `bossCard` profilin `zihinAtlama` alanını okumuyordu; kartta "Zihin Bükücü" satırı (ad ve DC'ler profilden). Veri
-  (zincir WIS DC 18, MORA-CUBBE-VE-DENGE (c)) değiştirilmedi; görevin beklediği 16 ile fark raporda.
-- **Faz 2 kartı:** Mühür Ruhu dışındaki 4 canavarın `faz2` notu kartta görünmüyordu; bölüm eklendi.
-- **Kontrol:** `scripts/dungeondex-kontrol.ts`, sonuç `harita/belgeler/DUNGEONDEX-KONTROL.md`.
-
-## HAVA-H2: hava sprite'ları oyuna bağlandı (2026-12-05; yalnız görsel, kural/kayıt sürümü ve olay değişmedi)
-
-- Kaynak: kullanıcının hazır 11 JPG'si (`assets-ham/efekt-v2/hazir/`, depo dışı). `npm run hava-sprite [-- --kaynak <klasör>]`
-  (`scripts/hava-sprite.mjs`) → `public/hava/<ad>.webp`, en uzun kenar ≤ 1024 px, hepsi ≤ 150 kB (en büyük kum 82 kB), siyah zemin
-  olduğu gibi (alfa yok). `hava-simsek` 2×2 sayfası `hava-simsek-1..4`. Boyutlar `data/hava-sprite.json`.
-- Karar: **sis ve zehir de screen** (H1'de saydam zeminli `normal` varsayılmıştı; gelen dokular siyah zeminli). Test buna göre güncellendi.
-- Karo oranı dokudan (`layerPlans` `tileH`; dokular 16:9, toz/yaprak dik); `karoPx` artık karo eni.
-- Yer tutucu doku kaldırıldı (`yerTutucu`, `yerTutucuPx`, `placeholderParticles`, tuval çizimi). Genel `hazir` yerine hava başına
-  `hazir: true`; doku yüklenemezse katman çizilmez.
-- Şimşek: `simsek.dosyalar` çakış sırasıyla döner, beyaz parlama (`parlama` 0,25) + şimşek görseli (`opaklik` 0,9; sol/orta/sağ), 700 ms.
-- Dikişsizleştirme (kullanıcı kararı 2026-12-06; görsellere dokunulmaz, `hava-sprite` çıktısında): dikiş çizgisi (sarma kenarı ya da
-  orta çizgi) çevresinde görsel ¼ boy kaydırılmış kopyasıyla smoothstep ağırlıklı karışır (kopyanın dikişleri bandın dışında; yarı boy
-  kaydırma kenar ile orta çizgiyi yer değiştireceğinden ikisi de dikişli dokularda ¼ seçildi). Çizgiler ve bant betikteki `DIKIS`
-  tablosunda: kenar kum, spor, toz, yaprak, kar, kül; orta çizgi yağmur (y), sis (x), zehir (x, y), ölçümde görülen tipi (y), kar (y).
-- Dikiş oranı (çizgideki komşu fark / yakın çizgilerin ortalaması; ≈1 dikişsiz, > 2 belirgin), önce → sonra:
-  kum x0 2,50 → 1,02, y0 1,98 → 1,11; spor x0 4,57 → 1,18, y0 6,75 → 1,07; toz x0 7,01 → 1,17; yaprak y0 3,67 → 1,43;
-  kar x0 1,96 → 1,54, y½ 2,01 → 1,26; kül x0 1,58 → 0,62, y0 1,69 → 1,39; yağmur y½ 2,56 → 0,99; sis x½ 3,02 → 1,16;
-  zehir x½ 2,41 → 1,08, y½ 2,36 → 1,07; tipi y½ 1,65 → 0,82. Toz y0 1,58 → 1,84 ve y½ 1,67 seyrek parçacıkta gürültü (gözle dikiş yok).
-- Gözle (2×2 döşeme): sert dikiş çizgisi kalmadı. Yaprak ve karda karışım bandında soluk ikinci parçacıklar (hayalet) görülüyor;
-  rahatsız ederse bu ikisi yeniden üretilmeli.
 
 ## HAVA-H3: hava mekaniği ve eski hava kurallarının tek yere taşınması (2026-12-05; kural sürümü 125, kayıt sürümü 34, değişmedi)
 
@@ -124,6 +103,11 @@ Testler `src/battle/havaEk.test.ts`.
   Buzul Açık, Batık Çukur, Sütun Harabesi (eski hava kuralı) 124 = taban ağaç, 125 çökmesiz (hava kuralı yok). Davranış testleri
   `src/battle/hava125.test.ts`; eski kuralı sınayan testler (`wilds`, `desert`, `ruleControl`, `effects`, `maps`) 124'e bağlandı.
 - Kalan: Serüven/sefer düğümünde hava, H2 sprite'ları, YZ'nin havayı tartması, yağmurda aktif Algı (Ara) dezavantajı.
+## EJDERHA-AD-YENILE: taş ejderhası evre adları (2026-12-05; yalnız görünen ad, kural ve kayıt sürümü değişmedi)
+
+- Kullanıcı kararı: Yavru -let → -tiny, Genç -yr → -nair, Yetişkin -drake → -nite, Kadim -wyrm → -zar (EJDERHA-AD-DUZELT; ilk hâli -zard). Gerçek eski adlar: Alphlet/Alphyr/Alphadrake/Alphawyrm, Omeglet/Omegyr, Deltlet/Deltyr, Sigmlet/Sigmyr, Gamlet/Gammyr (+ -drake/-wyrm). Yeni adlar Alphatiny…Gammazar.
+- Ad artık kimlikten türetilmez (`cap(id)`): üreticide hat başına `adlar` (`scripts/katalog-f2-kadim.mjs`); kimlikler, görsel dosya adları ve eşleme anahtarları aynı. Üretici `canavarlar-kadim.json`, `sim-boss.json`, `dungeondex-gorsel-esleme.json`'u yeniden yazdı (efsanevi/açıklama dosyalarında yalnız sıra farkı çıktı, içerik aynı olduğu için alınmadı).
+- `data/boss-denge-eski.json` donmuş kayıt (üreticisi yok): yalnız `name` alanları yeni adlara. Belgelerdeki tablolar yeni adla; DECISIONS/DENGE.md'deki geçmiş kayıtlar eski adla kalır.
 
 ## HAVA-KARAR: hava yalnız Game Master seçer; H1 görsel katman (2026-12-05; kural sürümü 124, kayıt sürümü 34, değişmedi)
 
