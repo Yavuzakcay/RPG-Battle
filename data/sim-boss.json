@@ -575,7 +575,7 @@
     },
     {
       "id": "sigmlet",
-      "ad": "Sigmlet (Yavru)",
+      "ad": "Sigmatiny (Yavru)",
       "senaryo": "k35-kasaba-demirci-tapinak",
       "seviye": 7,
       "normal": {
@@ -591,7 +591,7 @@
     },
     {
       "id": "sigmyr",
-      "ad": "Sigmyr (Genç)",
+      "ad": "Sigmanair (Genç)",
       "senaryo": "k35-kasaba-demirci-tapinak",
       "seviye": 12,
       "normal": {
@@ -607,7 +607,7 @@
     },
     {
       "id": "sigmadrake",
-      "ad": "Sigmadrake (Yetişkin)",
+      "ad": "Sigmanite (Yetişkin)",
       "senaryo": "k35-kasaba-demirci-tapinak",
       "seviye": 15,
       "normal": {
@@ -623,7 +623,7 @@
     },
     {
       "id": "sigmawyrm",
-      "ad": "Sigmawyrm (Kadim)",
+      "ad": "Sigmazar (Kadim)",
       "senaryo": "k35-kasaba-demirci-tapinak",
       "seviye": 20,
       "normal": {
@@ -639,7 +639,7 @@
     },
     {
       "id": "omeglet",
-      "ad": "Omeglet (Yavru)",
+      "ad": "Omegatiny (Yavru)",
       "senaryo": "orman-kemik",
       "seviye": 7,
       "normal": {
@@ -655,7 +655,7 @@
     },
     {
       "id": "omegyr",
-      "ad": "Omegyr (Genç)",
+      "ad": "Omeganair (Genç)",
       "senaryo": "orman-kemik",
       "seviye": 12,
       "normal": {
@@ -671,7 +671,7 @@
     },
     {
       "id": "omegadrake",
-      "ad": "Omegadrake (Yetişkin)",
+      "ad": "Omeganite (Yetişkin)",
       "senaryo": "orman-kemik",
       "seviye": 15,
       "normal": {
@@ -687,7 +687,7 @@
     },
     {
       "id": "omegawyrm",
-      "ad": "Omegawyrm (Kadim)",
+      "ad": "Omegazar (Kadim)",
       "senaryo": "orman-kemik",
       "seviye": 20,
       "normal": {
@@ -703,7 +703,7 @@
     },
     {
       "id": "deltlet",
-      "ad": "Deltlet (Yavru)",
+      "ad": "Deltatiny (Yavru)",
       "senaryo": "k29-col-sutun-harabesi",
       "seviye": 7,
       "normal": {
@@ -719,7 +719,7 @@
     },
     {
       "id": "deltyr",
-      "ad": "Deltyr (Genç)",
+      "ad": "Deltanair (Genç)",
       "senaryo": "k29-col-sutun-harabesi",
       "seviye": 12,
       "normal": {
@@ -735,7 +735,7 @@
     },
     {
       "id": "deltadrake",
-      "ad": "Deltadrake (Yetişkin)",
+      "ad": "Deltanite (Yetişkin)",
       "senaryo": "k29-col-sutun-harabesi",
       "seviye": 15,
       "normal": {
@@ -751,7 +751,7 @@
     },
     {
       "id": "deltawyrm",
-      "ad": "Deltawyrm (Kadim)",
+      "ad": "Deltazar (Kadim)",
       "senaryo": "k29-col-sutun-harabesi",
       "seviye": 20,
       "normal": {
@@ -767,7 +767,7 @@
     },
     {
       "id": "alphlet",
-      "ad": "Alphlet (Yavru)",
+      "ad": "Alphatiny (Yavru)",
       "senaryo": "k29-batak-adalar",
       "seviye": 5,
       "normal": {
@@ -783,7 +783,7 @@
     },
     {
       "id": "alphyr",
-      "ad": "Alphyr (Genç)",
+      "ad": "Alphanair (Genç)",
       "senaryo": "k29-batak-adalar",
       "seviye": 10,
       "normal": {
@@ -799,7 +799,7 @@
     },
     {
       "id": "alphadrake",
-      "ad": "Alphadrake (Yetişkin)",
+      "ad": "Alphanite (Yetişkin)",
       "senaryo": "k29-batak-adalar",
       "seviye": 15,
       "normal": {
@@ -815,7 +815,7 @@
     },
     {
       "id": "alphawyrm",
-      "ad": "Alphawyrm (Kadim)",
+      "ad": "Alphazar (Kadim)",
       "senaryo": "k29-batak-adalar",
       "seviye": 20,
       "normal": {
@@ -831,7 +831,7 @@
     },
     {
       "id": "gamlet",
-      "ad": "Gamlet (Yavru)",
+      "ad": "Gammatiny (Yavru)",
       "senaryo": "k29-dag-karakol",
       "seviye": 5,
       "normal": {
@@ -847,7 +847,7 @@
     },
     {
       "id": "gammyr",
-      "ad": "Gammyr (Genç)",
+      "ad": "Gammanair (Genç)",
       "senaryo": "k29-dag-karakol",
       "seviye": 10,
       "normal": {
@@ -863,7 +863,7 @@
     },
     {
       "id": "gammadrake",
-      "ad": "Gammadrake (Yetişkin)",
+      "ad": "Gammanite (Yetişkin)",
       "senaryo": "k29-dag-karakol",
       "seviye": 15,
       "normal": {
@@ -879,7 +879,7 @@
     },
     {
       "id": "gammawyrm",
-      "ad": "Gammawyrm (Kadim)",
+      "ad": "Gammazar (Kadim)",
       "senaryo": "k29-dag-karakol",
       "seviye": 20,
       "normal": {

@@ -115,7 +115,7 @@ Savaşta kullanılan 225 büyüden 159'u büyüye özel efekt oynatıyor, **62's
 
 - **Görselsiz tek canavar:** `ember-egg` (Kozmik Anka'nın yeniden doğuş yumurtası; savaşta jeton, Dungeondex'te `yedek:nesne`).
 - **İsteğe bağlı yeniden üretim** (`BOSS-GORSEL-KONTROL.md`, hepsi kabul edilebilir durumda): Cerbit (göğüs kafesi içi düz koyu gölge), Hydraxe (daha kalın asit damlaları), Sparkle ve Thunderse (daha kalın şimşek).
-- **Bekleyen ham:** `assets-ham/boss/dragon-alpha-adult-b.jpg` (Alphadrake'in yedek çizimi, bağlanmadı).
+- **Bekleyen ham:** `assets-ham/boss/dragon-alpha-adult-b.jpg` (Alphanite'in yedek çizimi, bağlanmadı).
 - **Araç:** `node scripts/boss-gorsel.mjs --kaynak <assets-ham/boss> --grup <gorseller|kadim|mucevher|ana>`; bağlama `scripts/katalog-f-bosslar.mjs` / `katalog-f2-kadim.mjs`.
 - **Gemini için gereken prompt:** yeniden üretim için depoda yazılı prompt yok, yalnız düzeltme notları var. Yazmam için ilgili mevcut görselin referans olarak yüklenmesi ve "aynı yaratık, yalnız şu değişiklik, zemin `#FF00FF`" kalıbı yeterli.
 
