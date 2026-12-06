@@ -696,15 +696,6 @@
     }
    }
   ],
-  "derinlikler-lav-salonu/varsayilan": [
-   {
-    "sira": 1,
-    "efekt": {
-     "type": "sparks",
-     "intensity": 0.5
-    }
-   }
-  ],
   "derinlikler-magara-karakol/varsayilan": [
    {
     "sira": 0,
@@ -782,15 +773,6 @@
     }
    }
   ],
-  "isinlanma-salonu/varsayilan": [
-   {
-    "sira": 1,
-    "efekt": {
-     "type": "sparks",
-     "intensity": 0.5
-    }
-   }
-  ],
   "kale-avlu/gunduz": [
    {
     "sira": 0,
@@ -806,24 +788,6 @@
     "efekt": {
      "type": "dust",
      "intensity": 0.15
-    }
-   }
-  ],
-  "kanyon-koprusu/varsayilan": [
-   {
-    "sira": 1,
-    "efekt": {
-     "type": "sparks",
-     "intensity": 0.5
-    }
-   }
-  ],
-  "lav-tapinagi/varsayilan": [
-   {
-    "sira": 1,
-    "efekt": {
-     "type": "sparks",
-     "intensity": 0.5
     }
    }
   ],
@@ -1157,33 +1121,6 @@
     "efekt": {
      "type": "dust",
      "intensity": 0.4
-    }
-   }
-  ],
-  "volkan/normal": [
-   {
-    "sira": 1,
-    "efekt": {
-     "type": "sparks",
-     "intensity": 0.6
-    }
-   }
-  ],
-  "volkan/uyuyan-ejderha": [
-   {
-    "sira": 1,
-    "efekt": {
-     "type": "sparks",
-     "intensity": 0.6
-    }
-   }
-  ],
-  "volkanik-demirhane/varsayilan": [
-   {
-    "sira": 1,
-    "efekt": {
-     "type": "sparks",
-     "intensity": 0.5
     }
    }
   ]

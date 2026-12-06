@@ -8,13 +8,14 @@
  *   ve lav yüzey değildir, sönmez.
  * - Fırtına: şimşek (d6 ≥ eşik): bütün yaratıklar WIS save, başarısızsa 1 tur Frightened; hasar yok.
  * - Zehir: bütün yaratıklar CON save, 1d4 poison, başarıda yarı. Spor: CON save, başarısızsa 1 tur Poisoned.
+ * HAVA-H3-EK: tavan altındaki yaratıklar ve alev altıgenleri muaf (`havaKapali`).
  * Saf.
  */
 import { applyEvents } from './reduce';
 import { damageProfile } from './common';
 import { saveEffect } from './maprules';
 import { effectImmune } from './srdD3';
-import { HAVA_MEKANIK, havaMekanik } from './hava';
+import { HAVA_MEKANIK, havaKapali, havaMekanik } from './hava';
 import { rollDice, rollTag, type Rng } from '../rules/dice';
 import type { BattleEvent, BattleState, Combatant, SpellZone } from './types';
 
@@ -23,8 +24,9 @@ export const SIMSEK_NOTU = 'Şimşek çaktı!';
 export const SIMSEK_KURALI = 'havaSimsek';
 const FIRE = new Set(['fire', 'burningWeb']);
 
+/** Havaya açık yaratıklar (HAVA-H3-EK: tavan altındakiler muaf). */
 const creatures = (s: BattleState): Combatant[] =>
-  Object.values(s.combatants).filter((c) => !!c.pos && c.hp > 0 && !c.summon?.gone && !c.offFloor);
+  Object.values(s.combatants).filter((c) => !!c.pos && c.hp > 0 && !c.summon?.gone && !c.offFloor && !havaKapali(s, c.pos));
 const poisonImmune = (c: Combatant): boolean => damageProfile(c).immunities.includes('poison');
 
 /** Söndürülecek alev yüzeyi mi (çadır yangını, yürüyen alan hariç). */
@@ -44,7 +46,12 @@ export function weatherRoundEvents(state: BattleState, rng: Rng): BattleEvent[] 
     const evs: BattleEvent[] = [];
     for (const z of s.map?.zones ?? []) {
       if (!flame(s, z)) continue;
-      const keep = m.sonme === 'hepsi' ? [] : [...z.hexes].sort((a, b) => a.row - b.row || a.col - b.col).slice(Math.ceil(z.hexes.length / 2));
+      // HAVA-H3-EK: tavan altındaki alev altıgenleri sönmez; yağmur yalnız açıktaki altıgenlere.
+      const under = z.hexes.filter((h) => havaKapali(s, h));
+      const open = under.length ? z.hexes.filter((h) => !havaKapali(s, h)) : z.hexes;
+      if (!open.length) continue;
+      const wet = m.sonme === 'hepsi' ? [] : [...open].sort((a, b) => a.row - b.row || a.col - b.col).slice(Math.ceil(open.length / 2));
+      const keep = under.length ? z.hexes.filter((h) => under.includes(h) || wet.includes(h)) : wet;
       evs.push(keep.length ? { type: 'zone_moved', zoneId: z.id, hexes: keep } : { type: 'zone_ended', zoneId: z.id, name: z.name, reason: 'expired' });
     }
     if (evs.length) push([{ type: 'map_note', text: m.sonme === 'hepsi' ? 'Sağanak alevleri söndürdü.' : 'Yağmur alevleri söndürüyor.' }, ...evs]);

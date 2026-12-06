@@ -8,7 +8,9 @@
 import data from '../../data/hava.json';
 import { globalRule } from './ruleControl';
 import { havaOn } from './havaSurum';
-import type { MapRuleData } from '../map/maps';
+import { maps, type MapRuleData } from '../map/maps';
+import { tavanEzme } from './vertical';
+import type { Offset } from '../rules/hex';
 import type { BattleState } from './types';
 
 export interface HavaMekanik {
@@ -60,3 +62,28 @@ export function withWeatherRules(state: S, rules: MapRuleData[]): MapRuleData[] 
 export const havaYagmur = (state: S): boolean => !!havaMekanik(state)?.yagmur;
 /** Fırtına: stormRules davranışı (menzilli saldırı dezavantajı, uçuş ×2). */
 export const havaFirtina = (state: S): boolean => !!havaMekanik(state)?.firtina;
+
+// --- Görev HAVA-H3-EK: kapalı mekân muafiyeti ------------------------------------------------------------------------------
+
+/** Varyantın harita geneli tavanı var mı (`tavanFt`): tamamen kapalı harita (Game Master seçicisinde hava varsayılan kapalı). */
+export function kapaliHarita(mapId: string | undefined, variantId: string | undefined): boolean {
+  const m = maps.find((x) => x.id === mapId);
+  const v = m?.variants.find((x) => x.id === variantId) ?? m?.variants[0];
+  return v?.tavanFt != null;
+}
+
+/**
+ * Altıgen tavan altında mı (hava etkisi işlemez): altıgen tavanı, oda tavanı, tavan bölgesi, yoksa varyantın `tavanFt`'si
+ * (`altitude.ts` `ceilingFt` ile aynı sıra; açık üstlü iç mekânlar tavansız). Game Master kapalı haritada havayı bilerek
+ * açtıysa (`map.weatherIndoor`) hiçbir altıgen muaf değil. Yalnız 125+ hava mekaniği için.
+ */
+export function havaKapali(state: S, at: Offset | null | undefined): boolean {
+  if (!state.map || !at || state.map.weatherIndoor) return false;
+  const e = tavanEzme(state, at);
+  if (e !== undefined) return e !== null;
+  return kapaliHarita(state.map.id, state.map.variantId);
+}
+
+/** Hava iki uç arasında işler mi: biri açıktaysa evet (ikisi de tavan altındaysa muaf). */
+export const havaArada = (state: S, a: Offset | null | undefined, b: Offset | null | undefined): boolean =>
+  !havaKapali(state, a) || !havaKapali(state, b);

@@ -13,6 +13,12 @@ const EFFECTS = new Set(HAVA.eski.efektler);
 const OUT = path.join(ROOT, 'data/hava-eski.json');
 const old = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : { kurallar: {}, efektler: {} };
 const out = { _aciklama: 'Görev HAVA-H3: haritalardan taşınan eski hava kuralları ve efektleri (anahtar "<harita kimliği>/<varyant>"; `sira` varyant listesindeki eski yeri). Yalnız kural sürümü < 125 savaşta okunur (src/map/havaEski.ts). Elle düzenlenmez: node scripts/hava-eski.mjs.', kurallar: { ...old.kurallar }, efektler: { ...old.efektler } };
+// Görev HAVA-H3-EK: artık hava sayılmayan efekt türleri (`data/hava.json` `eski.efektler` dışında kalan: Volkan/Lav Salonu
+// kıvılcımı `sparks`) taşınmış listeden düşer; harita verisindeki yerlerine bir kez elle geri kondu (origin/birlesik'ten).
+for (const [key, list] of Object.entries(out.efektler)) {
+  const keep = list.filter((e) => EFFECTS.has(e.efekt.type));
+  if (keep.length) out.efektler[key] = keep; else delete out.efektler[key];
+}
 
 const files = fs.readdirSync(path.join(ROOT, 'harita'), { withFileTypes: true })
   .filter((d) => d.isDirectory() && d.name !== 'belgeler' && d.name !== '_ortak')

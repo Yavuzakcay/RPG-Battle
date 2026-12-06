@@ -27,7 +27,8 @@ import { genel96On } from './genel96Surum';
 import { fail, type CommandResult } from './common';
 import { lineOfFire } from './cover';
 import { globalRule } from './ruleControl';
-import { havaYagmur } from './hava';
+import { havaArada, havaYagmur } from './hava';
+import { sightSenseFt } from './sight';
 import { canSee, darkvisionOf, dimLightOn, isUnlit, litHexes, mapHideSources, nightStealth, perceivedLevel, ruleNumber, ruleOf, trapHexes } from './maprules';
 import { distance, neighbors } from '../rules/hex';
 import { combineModes } from '../rules/modes';
@@ -78,6 +79,17 @@ export function hideSpotBonus(state: BattleState, at: Offset): number | null {
 const watching = (w: Combatant, of: Combatant): boolean =>
   w.side !== of.side && !w.civilian && w.hp > 0 && !w.asleep && !!w.pos && !isIncapacitated(w.conditions);
 
+/**
+ * Görev HAVA-H3 / HAVA-H3-EK (125+): yağmur havasının görmeye dayalı Algı cezası (hafif örtü gibi, 5): pasifte puandan, aktif
+ * Aramada zara. Gözcü ile yer arasında hava yoksa (ikisi de tavan altında) ya da yer gözcünün Blindsight/Truesight (`sightSenseFt`)
+ * menzilindeyse 0.
+ */
+export function rainPenalty(state: BattleState, watcher: Combatant, at: Offset): number {
+  if (!havaYagmur(state) || !havaArada(state, watcher.pos, at)) return 0;
+  const ft = watcher.pos ? sightSenseFt(state, watcher) : 0;
+  return ft > 0 && watcher.pos && distance(watcher.pos, at) * 5 <= ft ? 0 : s2rules.hafifOrtu.passivePenalty;
+}
+
 /** Gözcünün pasif Algısı (10 + Algı); gece ışıksız altıgendeki hedefe karşı karanlık görüşsüzse ceza. */
 export function passivePerception(state: BattleState, watcher: Combatant, at: Offset, lit = litHexes(state)): number {
   const night = nightStealth(state);
@@ -90,7 +102,8 @@ export function passivePerception(state: BattleState, watcher: Combatant, at: Of
   // dezavantajı (pasif −5); Web gibi öteki hafif örtüyle birikmez.
   const dim = dimLightOn(state) && perceivedLevel(state, watcher, at) === 'dim' ? s2rules.hafifOrtu.passivePenalty : 0;
   // Görev HAVA-H3 (125+): yağmur havası (Yağmur, Fırtına) görmeye dayalı Algı dezavantajı (pasif −5); hafif örtü gibi, birikmez.
-  const rain = havaYagmur(state) ? s2rules.hafifOrtu.passivePenalty : 0;
+  // HAVA-H3-EK: iki uç da tavan altındaysa ya da Blindsight/Truesight menzilindeyse yok (`rainPenalty`).
+  const rain = rainPenalty(state, watcher, at);
   const light = Math.max(web, dim, rain);
   // Kuyruk AS1b (sürüm 71+ alt soy etkisi): Algı kontrolü dezavantajı pasif Algıyı 5 düşürür (SRD).
   const soyDis = soyCheckDis(state, watcher, 'perception') ? s2rules.hafifOrtu.passivePenalty : 0;
@@ -171,7 +184,7 @@ export function executeHide(state: BattleState, actor: Combatant, rng: Rng): Com
     ...(checkBase(state, actor) === 'disadvantage' ? [{ effect: 'disadvantage' as const, reason: 'Frightened' }] : []),
     // Kuyruk AS1b (sürüm 71+ alt soy etkisi): Gizlen kontrolü dezavantajı (Blue, Storm; karanlıkta Parlayan Ruh).
     ...(soyCheckDis(state, actor, 'stealth') ? [{ effect: 'disadvantage' as const, reason: 'Alt soy' }] : []),
-    ...mapHideSources(state),
+    ...mapHideSources(state, actor.pos),
     ...(check.advantage ? [{ effect: 'advantage' as const, reason: 'Karanlık (gece)' }] : []),
     // Rage + Primal Knowledge: Stealth STR ile yapılırsa Strength avantajı.
     ...(strCheckAdvantage(actor, 'stealth') ? [{ effect: 'advantage' as const, reason: 'Rage' }] : []),
@@ -209,23 +222,26 @@ export function executeSearch(state: BattleState, actor: Combatant, rng: Rng): C
   const pmode = checkMode(actor, 'perception', checkBase(state, actor, 'normal', 'perception'));
   const roll = rollD20(pmode, rollTag(rng, { kind: 'check', by: actor.id, bonus: skillBonus(actor, 'perception') }));
   const { total, extra } = finishCheck(actor, 'perception', roll.kept, skillBonus(actor, 'perception'), null, pmode, rng);
+  // Görev HAVA-H3-EK (125+, kullanıcı kararı 2026-12-05): yağmur havasında görmeye dayalı aktif Algı −5 (aranan yere göre:
+  // tavan altı ve Blindsight/Truesight menzili muaf). Olaydaki toplam zarın toplamı; ceza karşılaştırmada.
+  const rainAt = (at: Offset | null | undefined) => (at ? rainPenalty(state, actor, at) : 0);
   // Kuyruk S2 (sürüm 41, Web): hafif örtülü alandaki gizlenen için Arama dezavantajlı (ikinci zarın düşüğü).
   // Kuyruk K67a (sürüm 51): gözcünün gördüğü loş ışıktaki gizlenen de (birikmez: tek ikinci zar).
   const obscured = (at: Offset) => lightlyObscured(state, at) || (dimLightOn(state) && perceivedLevel(state, actor, at) === 'dim');
   const lowTotal = ruleVersion(state) >= 41 && Object.values(state.combatants).some((c) => c.hidden && c.pos && obscured(c.pos))
     ? Math.min(total, rollD20('normal', rollTag(rng, { kind: 'check', by: actor.id })).kept + (total - roll.kept)) : total;
   const found = Object.values(state.combatants)
-    .filter((c) => c.side !== actor.side && c.hidden && c.hidden.dc <= (c.pos && lowTotal !== total && obscured(c.pos) ? lowTotal : total) && !lineOfFire(state, actor, c).blocked)
+    .filter((c) => c.side !== actor.side && c.hidden && c.hidden.dc <= (c.pos && lowTotal !== total && obscured(c.pos) ? lowTotal : total) - rainAt(c.pos) && !lineOfFire(state, actor, c).blocked)
     .map((c) => c.id);
   const events: BattleEvent[] = [{ type: 'searched', actorId: actor.id, natural: roll.kept, total, found, ...(extra.length ? { bonusDice: extra } : {}) }];
   // Kuyruk S2 (sürüm 41): gizli alanlar (Spike Growth) da aranır.
-  if (ruleVersion(state) >= 41) events.push(...searchZoneEvents(state, actor, total));
+  if (ruleVersion(state) >= 41) events.push(...searchZoneEvents(state, actor, total - rainAt(actor.pos)));
   // Tuzaklar (Adım 8): 6 altıgen içindeki, bulunmamış ve tetiklenmemiş tuzak Perception DC'sine karşı.
   const trap = ruleOf(state, 'trap');
   const known = new Set([...(state.map.trapsFound ?? []), ...(state.map.trapsSprung ?? [])]);
   const pos = actor.pos;
   for (const h of trapHexes(state)) {
-    if (trap && !known.has(`${h.col},${h.row}`) && distance(pos, h) <= 6 && total >= ruleNumber(trap, 'perceptionDc')) {
+    if (trap && !known.has(`${h.col},${h.row}`) && distance(pos, h) <= 6 && total - rainAt(h) >= ruleNumber(trap, 'perceptionDc')) {
       events.push({ type: 'map_note', text: `${actor.name} bir tuzak buldu (${h.col + 1},${h.row + 1}).`, trapFound: h });
     }
   }

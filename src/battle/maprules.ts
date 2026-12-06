@@ -41,7 +41,7 @@ import { groundBound, hovers, isAirborne } from './flight';
 import { standingOn } from './stand';
 import { soyFallMult } from './altSoySurum';
 import { havaOn } from './havaSurum';
-import { havaFirtina, withWeatherRules } from './hava';
+import { havaArada, havaFirtina, havaKapali, withWeatherRules } from './hava';
 import { withOldWeatherRules } from '../map/havaEski';
 
 // ---------------------------------------------------------------------------------------------
@@ -808,7 +808,9 @@ export function mapAttackSources(
     }
   }
   // Kuyruk 19 (stormRules): fırtına ve kuvvetli rüzgârda menzilli saldırı dezavantajlı.
-  if (ranged && stormNow(state)) sources.push({ effect: 'disadvantage', reason: 'Fırtına' });
+  // Görev HAVA-H3-EK (125+): iki uç da tavan altındaysa hava (fırtına, kum, tipi) işlemez.
+  const havaAcik = !havaOn(state) || havaArada(state, attacker.pos, target.pos);
+  if (ranged && havaAcik && stormNow(state)) sources.push({ effect: 'disadvantage', reason: 'Fırtına' });
   const crenel = ruleOf(state, 'crenel');
   if (crenel && ranged) {
     const from = (crenel.fromTerrain as string[] | undefined) ?? [];
@@ -821,7 +823,7 @@ export function mapAttackSources(
   const weather = weatherAttack(state, attacker, target, ranged);
   if (weather.fail) return fail(weather.fail);
   sources.push(...weather.sources);
-  const sand = ruleOf(state, 'sandstorm');
+  const sand = havaAcik ? ruleOf(state, 'sandstorm') : undefined;
   if (sand) {
     const sight = num(sand, 'visibilityHexes');
     const name = stormName(sand);
@@ -830,7 +832,7 @@ export function mapAttackSources(
     // Kuyruk 29 K22: fırtınada rüzgâra karşı atış dezavantajlı (kural sürümü 9; rüzgâr yönü `wind`).
     if (ranged && stormAgainstWind(state, attacker.pos, target.pos)) sources.push({ effect: 'disadvantage', reason: `${name}: rüzgâra karşı` });
   }
-  const storm = ruleOf(state, 'storm');
+  const storm = havaAcik ? ruleOf(state, 'storm') : undefined;
   if (storm && ranged && d > num(storm, 'rangedDisadvantageBeyondHexes')) {
     sources.push({ effect: 'disadvantage', reason: 'Fırtına' });
   }
@@ -838,7 +840,9 @@ export function mapAttackSources(
 }
 
 /** Gizlenme zarına harita etkisi (kum fırtınası: avantaj). */
-export function mapHideSources(state: BattleState): ModeSource[] {
+export function mapHideSources(state: BattleState, at?: Offset | null): ModeSource[] {
+  // Görev HAVA-H3-EK (125+): tavan altında kum fırtınası yok.
+  if (havaOn(state) && havaKapali(state, at)) return [];
   const sand = ruleOf(state, 'sandstorm');
   return sand && sand.hideCheckAdvantage === true ? [{ effect: 'advantage', reason: stormName(sand) }] : [];
 }

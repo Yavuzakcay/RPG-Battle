@@ -1390,6 +1390,8 @@ export interface MapState {
    * (`src/battle/hava.ts`, `havaTur.ts`); 124 ve altında yalnız görsel.
    */
   weather?: string;
+  /** HAVA-H3-EK: Game Master kapalı (tavanlı) haritada havayı bilerek açtı: tavan altı muafiyeti yok (`hava.ts` `havaKapali`). */
+  weatherIndoor?: boolean;
   /** Satır satır zemin harfleri (lav yükselmesi gibi kurallarla değişebilir). */
   tiles: string[];
   /** Açılmış isteğe bağlı kurallar (karanlık, masumları koru); GM tetiklemeli olanlar komutla. */

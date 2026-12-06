@@ -35,6 +35,8 @@ import { isAirborne } from './flight';
 import { isIncapacitated } from '../rules/conditions';
 import { areaDamageOf, surfaceEvent } from './surfaces';
 import { terrainOf } from '../map/terrain';
+import { havaOn } from './havaSurum';
+import { havaArada } from './hava';
 import type { BattleEvent, BattleState, Combatant, MapObject, ObjectAction } from './types';
 
 const FLOW: Record<string, number> = { SE: 0, NE: 1, N: 2, NW: 3, SW: 4, S: 5 };
@@ -145,6 +147,8 @@ export function windDir(state: BattleState): string | null {
  */
 export function againstStrongWind(state: BattleState, from: Offset, to: Offset): boolean {
   if ((state.kuralSurumu ?? 1) < 7) return false;
+  // Görev HAVA-H3-EK (125+): iki uç da tavan altındaysa rüzgâr işlemez.
+  if (havaOn(state) && !havaArada(state, from, to)) return false;
   const w = ruleOf(state, 'wind');
   if (!w || num(w.strength, 0) < 2) return false;
   const v = typeof w.dir === 'string' ? WIND_VEC[w.dir] : undefined;

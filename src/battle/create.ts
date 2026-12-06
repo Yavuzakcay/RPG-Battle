@@ -804,6 +804,8 @@ export interface MapChoice {
   ruleParams?: Record<string, Record<string, number | string>>;
   /** HAVA-H1: Game Master'ın seçtiği hava ("yok" ya da boş: alan yazılmaz). HAVA-H3: 125+ savaşta mekaniği `hava.ts`. */
   weather?: string;
+  /** HAVA-H3-EK: kapalı haritada hava Game Master kararıyla tavan altında da işler. */
+  weatherIndoor?: boolean;
 }
 
 /**
@@ -932,7 +934,10 @@ export function startBattle(
     const variant = opts.map.variantId ? m.variants.find((v) => v.id === opts.map?.variantId) : m.variants[0];
     if (!variant) throw new Error(`Harita varyantı bulunamadı: "${opts.map.variantId ?? ''}"`);
     map = buildMapState(m, variant.id, opts.map.ruleToggles ?? defaultRuleToggles(), opts.map.ruleParams, opts.map.options, opts.kuralSurumu ?? defaultRuleVersion());
-    if (opts.map.weather && opts.map.weather !== 'yok') map.weather = opts.map.weather;
+    if (opts.map.weather && opts.map.weather !== 'yok') {
+      map.weather = opts.map.weather;
+      if (opts.map.weatherIndoor) map.weatherIndoor = true;
+    }
     env = environmentFor(m, variant.id);
     if (opts.goals === undefined && m.goals) goals = goalsFromData(m.goals);
     groups = groupsFrom(m.groups, opts.groupStates);

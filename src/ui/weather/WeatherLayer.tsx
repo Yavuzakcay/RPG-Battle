@@ -83,7 +83,10 @@ function useFlash(strikes: number, animate: boolean): number {
   return animate && strikes > seen.current ? strikes : 0;
 }
 
-export default function WeatherLayer(props: { weather?: string | null; win: WeatherWindow | null; animate: boolean; base: string; strikes?: number }) {
+/** HAVA-H3-EK: tavan altı maskesi (`weatherMask.ts`): CSS `mask-image`; `size` dünya katmanının piksel boyu (kamera), yoksa kutu. */
+export interface WeatherMask { image: string; size: { w: number; h: number } | null }
+
+export default function WeatherLayer(props: { weather?: string | null; win: WeatherWindow | null; animate: boolean; base: string; strikes?: number; mask?: WeatherMask | null }) {
   const def = weatherDef(props.weather);
   const tex = useTexture(def, props.base);
   const flashes = useFlash(props.strikes ?? 0, props.animate);
@@ -92,6 +95,12 @@ export default function WeatherLayer(props: { weather?: string | null; win: Weat
   const box: CSSProperties = props.win
     ? { left: props.win.x, top: props.win.y, width: props.win.w, height: props.win.h }
     : { left: 0, top: 0, width: '100%', height: '100%' };
+  if (props.mask) {
+    const size = props.mask.size ? `${props.mask.size.w}px ${props.mask.size.h}px` : '100% 100%';
+    const pos = props.win && props.mask.size ? `${-props.win.x}px ${-props.win.y}px` : '0 0';
+    Object.assign(box, { maskImage: props.mask.image, WebkitMaskImage: props.mask.image, maskSize: size, WebkitMaskSize: size,
+      maskPosition: pos, WebkitMaskPosition: pos, maskRepeat: 'no-repeat', WebkitMaskRepeat: 'no-repeat' });
+  }
   const flashFile = def.simsek ? weatherSprite(def.simsek.dosya) : null;
   return (
     <div className="weather-box" style={box} aria-hidden="true" data-weather={props.weather ?? ''}>
