@@ -367,18 +367,6 @@
      }
     },
     {
-     "type": "fallingLeaves",
-     "intensity": 1,
-     "speed": 0.8,
-     "scale": "strong",
-     "params": {
-      "count": 8,
-      "shapes": 4,
-      "alpha": 0.9,
-      "size": 2
-     }
-    },
-    {
      "type": "birdShadow",
      "intensity": 1,
      "scale": "strong",
@@ -529,36 +517,7 @@
      "note": "Gece: yalnızca ışık kaynaklarının çevresi aydınlık. Işıksız altıgende gizlenene karşı karanlık görüşü olmayan gözcünün pasif Algısı −5, Gizlen zarı avantajlı."
     }
    ],
-   "effects": [
-    {
-     "type": "groundFog",
-     "intensity": 1,
-     "speed": 0.7,
-     "scale": "strong",
-     "params": {
-      "count": 6,
-      "band": [
-       0.55,
-       1
-      ],
-      "alpha": 0.11
-     }
-    },
-    {
-     "type": "fireflies",
-     "intensity": 0.8
-    },
-    {
-     "type": "motes",
-     "intensity": 1,
-     "scale": "strong",
-     "params": {
-      "count": 10,
-      "alpha": 0.32,
-      "size": 2
-     }
-    }
-   ]
+   "effects": []
   }
  ],
  "notes": {

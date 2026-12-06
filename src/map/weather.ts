@@ -34,7 +34,7 @@ export interface WeatherDef {
   opaklik?: number;
   katmanlar: WeatherLayerSpec[];
   yerTutucu: PlaceholderSpec;
-  simsek?: { dosya: string; aralikSn: [number, number]; opaklik: number; sureMs: number };
+  simsek?: { dosya: string; opaklik: number; sureMs: number };
 }
 
 interface WeatherData {

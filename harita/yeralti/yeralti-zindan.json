@@ -216,10 +216,6 @@
               501
             ]
           ]
-        },
-        {
-          "type": "dust",
-          "intensity": 0.4
         }
       ]
     },
@@ -377,12 +373,7 @@
           "note": "Kuyruk 21 D2b (ev kuralı): sağdaki kısa kol (Y) aşağı (güneye) akar. Yokuş yukarı adım atan bir altıgen geri kayar; uçan ve ışınlanan muaf; atlayışla Y'ye inen kayar. Alt sahanlıktaki kol (14,6) çekilince durur."
         }
       ],
-      "effects": [
-        {
-          "type": "dust",
-          "intensity": 0.4
-        }
-      ],
+      "effects": [],
       "nameEn": "Conveyor stairs",
       "objects": [
         {
@@ -546,12 +537,7 @@
           "note": "Hazine kürsüsü (h) ve altın yığınları (k): yalnızca bilgi, GM hikâyede işler."
         }
       ],
-      "effects": [
-        {
-          "type": "dust",
-          "intensity": 0.4
-        }
-      ]
+      "effects": []
     }
   ],
   "notes": "Dar salon 3-4 altıgen genişliğinde. Nişler (4,1 12,1) ve hücre kapısı (8,6): pusu noktaları. Duvar # dışı oynanmaz."

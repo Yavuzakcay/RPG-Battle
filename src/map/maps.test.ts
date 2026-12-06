@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { withOldWeatherRules } from './havaEski';
 import regionData from '../../harita/_ortak/harita-bolgeleri.json';
 import stealthJson from '../../data/stealth.json';
 import { distance, neighbors, type Offset } from '../rules/hex';
@@ -230,7 +231,8 @@ describe('yeni haritalar (GOREV-YENI-HARITALAR.md)', () => {
     expect(validateMap(bad).some((e) => e.includes('varyantının ortamı bulunamadı'))).toBe(true);
   });
   it('yeni kural kimlikleri JSON\'da duruyor (motor davranışı Adım 8; HS1: `gate` kuralı yalnız silinen klasik Kale\'deydi, motor desteği fikstürle sınanır)', () => {
-    const ids = new Set(maps.flatMap((m) => m.variants.flatMap((v) => v.rules.map((r) => r.id))));
+    // Görev HAVA-H3: `storm` gibi hava kuralları data/hava-eski.json'da (kural sürümü < 125 savaş eski yerinden okur).
+    const ids = new Set(maps.flatMap((m) => m.variants.flatMap((v) => withOldWeatherRules(m.id, v.id, v.rules).map((r) => r.id))));
     for (const id of ['bog', 'deepWater', 'ice', 'cold', 'storm', 'darkness', 'trap', 'stealth', 'crenel', 'objective']) {
       expect(ids.has(id)).toBe(true);
     }

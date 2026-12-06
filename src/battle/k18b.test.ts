@@ -145,7 +145,8 @@ describe.each(MODES)('K18b etkileşimleri (%s)', (_, opts) => {
   });
   it('Rüzgâr + Bulut: tur başı rüzgâr yönünde sürüklenir, şiddetlide süre kısalır', () => {
     const base = arena('mixWindClouds', opts, 'aksam');
-    const withWind = { ...base, map: { ...(base.map as NonNullable<BattleState['map']>), ruleParams: { wind: { dir: 'S', strength: 2 } } } };
+    // Görev HAVA-H3: çöl akşamının rüzgârı yalnız 124 ve altında; 125'te rüzgârı Game Master'ın Tipi havası verir (S, şiddet 2).
+    const withWind = { ...base, map: { ...(base.map as NonNullable<BattleState['map']>), weather: 'tipi', ruleParams: { wind: { dir: 'S', strength: 2 } } } };
     const s = place(withWind, 'poison', [o(8, 2)]).state;
     const evs = windDriftEvents(s);
     expect(evs.some((e) => e.type === 'zone_moved' && e.hexes.some((h) => h.row === 3))).toBe(yes);

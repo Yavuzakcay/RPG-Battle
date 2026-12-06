@@ -173,16 +173,8 @@
       ],
       "effects": [
         {
-          "type": "fog",
-          "intensity": 0.5
-        },
-        {
           "type": "bubbles",
           "intensity": 0.6
-        },
-        {
-          "type": "fireflies",
-          "intensity": 0.5
         }
       ]
     }

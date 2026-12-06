@@ -121,9 +121,9 @@ describe('ANLATI-VE-MEKANIK 4: kum pususu yaratığı kuraldan (ANLATI-BIRLESTIR
   });
 });
 
-describe('Fırtınada rüzgâr (kum ve kar)', () => {
+describe('Fırtınada rüzgâr (kum ve kar; HAVA-H3: haritanın eski kuralı yalnız 124 ve altında)', () => {
   it('rüzgâr yönüne atış +10 ft, rüzgâra karşı dezavantaj; eski savaşta yok', () => {
-    const s = battle('col-sutun-harabesi', {});
+    const s = battle('col-sutun-harabesi', {}, { v: 124 });
     expect(stormRangeBonusFt(s, o(4, 4), o(7, 6))).toBe(10);
     expect(stormAgainstWind(s, o(4, 4), o(7, 6))).toBe(false);
     expect(stormAgainstWind(s, o(7, 6), o(4, 4))).toBe(true);
@@ -133,12 +133,12 @@ describe('Fırtınada rüzgâr (kum ve kar)', () => {
     expect(stormRangeBonusFt(old, o(4, 4), o(7, 6))).toBe(0);
   });
   it('kar körlüğü: Buzul Kayalıkları gecesi kar fırtınası', () => {
-    const s = battle('buzul-kayalik', {}, { variant: 'gece' });
+    const s = battle('buzul-kayalik', {}, { variant: 'gece', v: 124 });
     expect(stormName(ruleOf(s, 'sandstorm'))).toBe('Kar fırtınası');
-    expect(ruleOf(battle('buzul-kayalik', {}), 'sandstorm')).toBeUndefined();
+    expect(ruleOf(battle('buzul-kayalik', {}, { v: 124 }), 'sandstorm')).toBeUndefined();
   });
   it('gerçek saldırıda rüzgâra karşı dezavantaj kaynağı', () => {
-    const s = battle('col-sutun-harabesi', { A: o(7, 6), B: o(4, 4) });
+    const s = battle('col-sutun-harabesi', { A: o(7, 6), B: o(4, 4) }, { v: 124 });
     const bow = { label: 'Yay', attackBonus: 5, damage: '1d6', damageType: 'piercing', ranged: true, spell: false, tag: 'x', range: [80, 320] as [number, number] };
     const r = execute(s, { type: 'attack', actorId: 'A', targetId: 'B', option: bow }, P1, high);
     if (!r.ok) throw new Error(r.error);

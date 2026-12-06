@@ -2,11 +2,11 @@
  * HAVA-H1 (sürümsüz, yalnız görsel): Game Master'ın seçtiği hava (`map.weather`). Harita efekt tuvalinin hemen üstünde,
  * ızgaranın ve jetonların altında; dokunmayı engellemez. Kesintisiz döşenen dokunun 2–3 katmanı CSS transform ile kayar
  * (React yeniden çizimi yok), katman yalnız kamera penceresi kadar (+ bir karo). Doku `public/hava/` (H2); yoksa
- * çalışma anında tuvalde üretilen yer tutucu doku. Fırtınada düzensiz aralıklı görsel şimşek (kayda girmez; savaş
- * Rng'si kullanılmaz). Animasyon kapalıyken (ayar, hareketi azalt, sekme gizli) tek sabit kare, şimşek yok.
+ * çalışma anında tuvalde üretilen yer tutucu doku. Fırtınada şimşek parlaması (HAVA-H3) motorun şimşek olaylarından
+ * (`strikes`). Animasyon kapalıyken (ayar, hareketi azalt, sekme gizli) tek sabit kare, şimşek yok.
  * Savaş parçasından ayrı, tembel yüklenen parça.
  */
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { WEATHER, layerPlans, placeholderParticles, weatherDef, weatherOpacity, weatherSprite, type PlaceholderSpec, type WeatherDef } from '../../map/weather';
 import './weather.css';
 
@@ -74,32 +74,33 @@ function useTexture(def: WeatherDef | null, base: string): string | null {
   return url;
 }
 
-/** Fırtınada düzensiz aralıklı görsel şimşek: tarayıcı zamanlayıcısı, kayda girmez. */
-function useFlash(def: WeatherDef | null, animate: boolean): number {
-  const [n, setN] = useState(0);
-  const flash = def?.simsek;
-  useEffect(() => {
-    if (!flash || !animate) return;
-    let timer = 0;
-    const next = () => {
-      const [lo, hi] = flash.aralikSn;
-      timer = window.setTimeout(() => { setN((x) => x + 1); next(); }, (lo + Math.random() * (hi - lo)) * 1000);
-    };
-    next();
-    return () => window.clearTimeout(timer);
-  }, [flash, animate]);
-  return animate ? n : 0;
+/**
+ * Görev HAVA-H3: şimşek parlaması motorun şimşek olaylarından (`strikes`: savaş günlüğündeki şimşek sayısı). Katman açıldığında
+ * var olan sayı parlatmaz (kayıt yükleme); yalnız sonradan gelen çakış. Tarayıcı zamanlayıcısı yok.
+ */
+function useFlash(strikes: number, animate: boolean): number {
+  const seen = useRef(strikes);
+  return animate && strikes > seen.current ? strikes : 0;
 }
 
-export default function WeatherLayer(props: { weather?: string | null; win: WeatherWindow | null; animate: boolean; base: string }) {
+/** HAVA-H3-EK: tavan altı maskesi (`weatherMask.ts`): CSS `mask-image`; `size` dünya katmanının piksel boyu (kamera), yoksa kutu. */
+export interface WeatherMask { image: string; size: { w: number; h: number } | null }
+
+export default function WeatherLayer(props: { weather?: string | null; win: WeatherWindow | null; animate: boolean; base: string; strikes?: number; mask?: WeatherMask | null }) {
   const def = weatherDef(props.weather);
   const tex = useTexture(def, props.base);
-  const flashes = useFlash(def, props.animate);
+  const flashes = useFlash(props.strikes ?? 0, props.animate);
   if (!def) return null;
   const blend = def.karisim;
   const box: CSSProperties = props.win
     ? { left: props.win.x, top: props.win.y, width: props.win.w, height: props.win.h }
     : { left: 0, top: 0, width: '100%', height: '100%' };
+  if (props.mask) {
+    const size = props.mask.size ? `${props.mask.size.w}px ${props.mask.size.h}px` : '100% 100%';
+    const pos = props.win && props.mask.size ? `${-props.win.x}px ${-props.win.y}px` : '0 0';
+    Object.assign(box, { maskImage: props.mask.image, WebkitMaskImage: props.mask.image, maskSize: size, WebkitMaskSize: size,
+      maskPosition: pos, WebkitMaskPosition: pos, maskRepeat: 'no-repeat', WebkitMaskRepeat: 'no-repeat' });
+  }
   const flashFile = def.simsek ? weatherSprite(def.simsek.dosya) : null;
   return (
     <div className="weather-box" style={box} aria-hidden="true" data-weather={props.weather ?? ''}>

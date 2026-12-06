@@ -2,6 +2,25 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## HAVA-H3-EK: kapalı mekân muafiyeti, Volkan kıvılcımı, yağmurda aktif Algı (2026-12-05; kural sürümü 125 aynı, kayıt sürümü 34)
+
+1. **Kapalı mekân muafiyeti.** Tavan altındaki altıgende hava işlemez (`src/battle/hava.ts` `havaKapali`). Tavan mevcut veriden
+   ve `ceilingFt` sırasıyla okunur: altıgen `tavan`, oda tavanı (`dikey.odalar`), `tavanBolge`, sonra varyantın `tavanFt`'si.
+   Açık üstlü iç mekânlar (Portal Salonu, Lav Tapınağı, Volkanik Demirhane) tavansızdır, muaf değildir.
+   - Saldırıda (sis/kar, kum, fırtına, rüzgâra karşı, kum rüzgârı menzil eki) iki uç da tavan altındaysa hava yoktur. Biri açıktaysa hava işler (`havaArada`; ⚠ yorum: atış havadan geçer).
+   - Kar zorlu zemini, uçuşta fırtına ×2 ve kum fırtınasında Gizlen avantajı altıgen/yer başınadır.
+   - Tur başında şimşek, zehir ve spor tavan altındaki yaratığa işlemez. Yağmur yalnız açıktaki alev altıgenlerini söndürür.
+   - Tamamen kapalı harita (`tavanFt`): Game Master seçicisinde hava varsayılan kapalıdır. "Kapalı mekânda da uygula" açılırsa `map.weatherIndoor` olur ve muafiyet kalkar (Game Master kararı önde). Karma haritada anahtar yok, muafiyet altıgen başına.
+   - Görsel aynı kurala bağlı (`src/ui/weather/weatherMask.ts`): kapalı haritada katman çizilmez, karmada tavan altı CSS maskesiyle gizlenir.
+   - 124 ve altında mekanik zaten yok. Hava seçilmeyen savaşta hiçbir şey değişmez, bu yüzden dört klasik senaryoda 125 = 124 aynen (`src/sim/havaRegresyon.test.ts`).
+2. **Volkan kıvılcımı hava değil.** `sparks` `data/hava.json` `eski.efektler`'den çıktı. Volkan haritalarına (Lav Adaları iki varyant, Portal Salonu, Lav Tapınağı, Kanyon Köprüsü, Volkanik Demirhane) ve aynı nitelikteki Derinlikler Lav Salonu'na yerel ortam efekti olarak geri kondu (origin/birlesik'teki yerinde). Hava seçiminden bağımsız hep çizilir. `scripts/hava-eski.mjs` artık hava sayılmayan türleri `data/hava-eski.json`'dan düşürür (idempotent). 124 ve altında efekt listesi aynı.
+3. **Yağmurda Algı −5 pasif ve aktif** (kullanıcı kararı 2026-12-05). Tek sorgu: `stealth.ts` `rainPenalty`.
+   - Pasifte puandan, Aramada (`executeSearch`) zara −5. Gizlenen yaratık, gizli alan ve tuzak karşılaştırmasında aranan yere göre uygulanır; olaydaki `total` zar toplamı kalır.
+   - Yalnız görmeye dayalı Algıda uygulanır. Blindsight/Truesight (`sightSenseFt`) menzilinde ve iki uç tavan altındaysa ceza yok. Aramada aktif −5, loş ışık/hafif örtünün ikinci zarıyla birikir (kullanıcı "zara −5" dedi).
+   - Hava etkileri yeni turun başında işler, 1. turda yok (test).
+
+Testler `src/battle/havaEk.test.ts`.
+
 ## DENGE-KARARLARI-ONAY: DENGE-DUZELT sonrası altı karar (2026-12-05; kullanıcı onayı; kural sürümü 124 ve kayıt sürümü 34 değişmedi)
 
 1. **Tarvok:** hedef parti seviyesi 13 (`data/sim-boss.json` `tarvok.seviye`; DENGE-DUZELT-2'de 20 → 13 yapılmıştı, can eki yok).
@@ -25,6 +44,44 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 kilitlenme ya da etkisiz tur döngüsü): "önce" koşusu 3,3 saat sürdü ve bir savaş zaman aşımına düştü (z1); aynı koşu "sonra"
 20 dakikada bitti. k18-fighter aynı işi 12–18 dakikada yapıyor.
 
+## HAVA-H3: hava mekaniği ve eski hava kurallarının tek yere taşınması (2026-12-05; kural sürümü 125, kayıt sürümü 34, değişmedi)
+
+- Kullanıcı kararları (2026-12-05): hava yalnız Game Master seçer (`map.weather`); seçilmediyse harita saf oynanır. 125+ savaşta haritanın
+  hava kuralları yok, hava yalnız `map.weather`'dan; eski tanımlar silinmez, kural sürümü < 125 savaşta eskisi gibi okunur.
+- Tek sabit `src/battle/havaSurum.ts` `HAVA_VERSION` 125 (`data/kural-surumu.json`). Kayıt sürümü 34 kalır: yeni olay türü yok, olay
+  biçimi aynı (şimşek `map_note` + `map_effect` `rule: havaSimsek` + `effect_added`).
+- **Taşınan kurallar** (harita verisinden `data/hava-eski.json`'a, `node scripts/hava-eski.mjs`; idempotent, biçimi koruyan çıkarma,
+  `sira` eski yer): `fog` (11 varyant: Bataklık 4 harita × 2, Dağ Karakol/Kayalık/Köprü gecesi), `snowfall` (6: Buzul Açık/Kamp/Kayalık ×
+  2), `sandstorm` (3: Çöl klasik akşam, Sütun Harabesi gündüz, Buzul Kayalık gecesi kar fırtınası), `storm` (2: Deniz ada/gemi fırtına),
+  `wind` yalnız `sandstorm`/`storm` olan varyantta (3: aynı üç kum/kar fırtınası). Toplam 21 varyant. Efektler: `rain`, `lightning`,
+  `fog`, `groundFog`, `snow`, `sandstorm`, `dust`, `sparks`, `motes`, `fireflies`, `fallingLeaves` (68 varyant; liste `data/hava.json`
+  `eski.efektler`); yerel efektler kaldı (lavaGlow, flicker, waveGlint, bubbles, iceGlint, lightShafts, heatHaze, drip, crystalFlicker,
+  birdShadow). 124 ve altı: `activeRules` ve `controllableRules(…, surum)` eski kuralları eski yerlerine koyar, `MapBattle` eski efektleri
+  çizer (`src/map/havaEski.ts`).
+- **Dokunulmayanlar (hava değil ya da belirsiz, rapor):** `coldExposure`, `cold` (Dağ klasik kış: tur sonu soğuk hasarı, sıcaklık),
+  `heat` (Çöl gündüz sıcağı), `bridgeGust` (Dağ Köprüsü'nde yerel sert rüzgâr), Ork Kampı `wind` (çadır yangını yönü; tipi/kum seçilince
+  şiddet birleşir), `night`/`darkness`, `stormRules` (global anahtar; eski haritalı ve Kum/Tipi rüzgârında aynen). `sparks` (Volkan) ve
+  `motes` efektlerini kullanıcının "kıvılcım" ve H1 incelemesinin hava ailesi listesiyle hava saydım; yerel sayılmaları istenirse
+  `data/hava.json` `eski.efektler`'den çıkarılıp betik geri yazamaz (taşınan girdiler hava-eski'de), elle geri konur.
+- **Mekanik** (`src/battle/hava.ts`, tur başı `src/battle/havaTur.ts`; sayılar `data/hava.json` `mekanik`; global Game Master anahtarları,
+  sürüm 125; kapalıyken hava yalnız görsel): Sis `havaSis` (fog 2: görüş 4 altıgen; saldıranın Blindsight/Truesight/Tremorsense (yerdeki
+  hedef) menzilinde etkisiz, `fogSenses`), Kar/Tipi `havaKar` (snowfall 2/3, tipide `wind` 2), Kum `havaKum` (sandstorm + wind SE 1; eski
+  Sütun Harabesi değerleri), Yağmur `havaYagmur` (görmeye dayalı pasif Algı −5, hafif örtü gibi birikmez; tur başı alev yüzeyleri `fire`,
+  `burningWeb` (Grease yangını dahil) yarı yarıya söner; çadır yangını, meşale/mangal/kamp ateşi nesneleri, Wall of Fire ve lav yüzey değil,
+  sönmez), Fırtına `havaFirtina` (yağmur; alevin hepsi söner; menzilli saldırı dezavantajı ve uçuş ×2 stormRules'a bakmadan; tur başı d6 =
+  6 şimşek: bütün yaratıklar WIS DC 12, başarısız 1 tur Frightened, hasar yok), Zehir `havaZehir` (varsayılan kapalı; tur başı 1d4
+  poison, CON DC 12'de yarı), Spor `havaSpor` (varsayılan kapalı; CON DC 12, başarısız 1 tur Poisoned). Kül, toz, yaprak yalnız görsel.
+  Enjekte kural varyantta aynı kimlikle varsa varyantınki kalır, `wind`'de şiddet yükseği.
+- Parti ve düşman aynı kural; bağışıklık mevcut veriden: zehir hasarı bağışıklığı (`damageProfile`; zehir ve spor hiç save atmaz), Poisoned
+  ve Frightened durum bağışıklığı (`effectImmune`; Cuggul Korucusu "Mantar Kanı" zaten ikisini de verir). Tur başı = yeni tur (1. tur
+  başında yok). İç mekân/tavan muafiyeti yok (karar verilmedi).
+- Şimşek zarı savaşın Rng'si (`rollTag`); görsel parlama `WeatherLayer` `strikes` = günlükteki şimşek notu sayısı (açılışta var olan sayı
+  parlatmaz). H1'in tarayıcı zamanlayıcısı ve `aralikSn` kalktı.
+- YZ değişmedi (hava etkilerini cezaya saymaz).
+- Regresyon `src/sim/havaRegresyon.test.ts`: Çöl, Kale ve avlu, Mağara, Orman (hava kuralsız) 124 = 125 = taban ağaç 124 imzası;
+  Buzul Açık, Batık Çukur, Sütun Harabesi (eski hava kuralı) 124 = taban ağaç, 125 çökmesiz (hava kuralı yok). Davranış testleri
+  `src/battle/hava125.test.ts`; eski kuralı sınayan testler (`wilds`, `desert`, `ruleControl`, `effects`, `maps`) 124'e bağlandı.
+- Kalan: Serüven/sefer düğümünde hava, H2 sprite'ları, YZ'nin havayı tartması, yağmurda aktif Algı (Ara) dezavantajı.
 ## EJDERHA-AD-YENILE: taş ejderhası evre adları (2026-12-05; yalnız görünen ad, kural ve kayıt sürümü değişmedi)
 
 - Kullanıcı kararı: Yavru -let → -tiny, Genç -yr → -nair, Yetişkin -drake → -nite, Kadim -wyrm → -zar (EJDERHA-AD-DUZELT; ilk hâli -zard). Gerçek eski adlar: Alphlet/Alphyr/Alphadrake/Alphawyrm, Omeglet/Omegyr, Deltlet/Deltyr, Sigmlet/Sigmyr, Gamlet/Gammyr (+ -drake/-wyrm). Yeni adlar Alphatiny…Gammazar.

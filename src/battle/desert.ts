@@ -25,6 +25,8 @@ import { isAirborne } from './flight';
 import { forcedMoveEvents, pushOutcome } from './forced';
 import { WIND_VEC, windDir } from './forest';
 import { downwind } from './wilds';
+import { havaOn } from './havaSurum';
+import { havaArada } from './hava';
 import type { BattleEvent, BattleState, Combatant } from './types';
 import { lateSummonEvents } from './monsterSetup';
 
@@ -44,6 +46,8 @@ const center = (h: Offset) => ({ x: 1.5 * h.col, y: Math.sqrt(3) * (h.row + (h.c
 /** Atışın rüzgârla hizası (−1 karşı … 1 arkadan); fırtına + rüzgâr yoksa null. */
 function stormAlign(state: BattleState, from: Offset, to: Offset): number | null {
   if (!v9(state) || !ruleOf(state, 'sandstorm')) return null;
+  // Görev HAVA-H3-EK (125+): iki uç da tavan altındaysa kum fırtınasının rüzgârı işlemez.
+  if (havaOn(state) && !havaArada(state, from, to)) return null;
   const dir = windDir(state);
   const v = dir ? WIND_VEC[dir] : undefined;
   if (!v) return null;

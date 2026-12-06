@@ -168,12 +168,6 @@
           "note": "Buz (i): girince DEX DC 10, başarısızsa Prone ve hareket biter (mevcut buz kuralı)."
         },
         {
-          "id": "snowfall",
-          "surum": 8,
-          "severity": 1,
-          "note": "Kar yağışı: 0 kapalı, 1 hafif, 2 orta (6 altıgen görüş), 3 şiddetli (3 altıgen, açık kar zorlu). Rüzgâr kıran taş (k) dibi korunur."
-        },
-        {
           "id": "avalanche",
           "surum": 8,
           "warnRounds": 2,
@@ -268,10 +262,6 @@
       ],
       "effects": [
         {
-          "type": "snow",
-          "intensity": 0.6
-        },
-        {
           "type": "iceGlint",
           "intensity": 0.6
         }
@@ -299,12 +289,6 @@
           "passivePerceptionPenalty": 5,
           "hideAdvantage": true,
           "note": "Gece: yalnızca ışık kaynaklarının çevresi aydınlık. Işıksız altıgende gizlenene karşı karanlık görüşü olmayan gözcünün pasif Algısı −5, Gizlen zarı avantajlı."
-        },
-        {
-          "id": "snowfall",
-          "surum": 8,
-          "severity": 1,
-          "note": "Kar yağışı: 0 kapalı, 1 hafif, 2 orta (6 altıgen görüş), 3 şiddetli (3 altıgen, açık kar zorlu). Rüzgâr kıran taş (k) dibi korunur."
         },
         {
           "id": "avalanche",
@@ -399,10 +383,6 @@
         }
       ],
       "effects": [
-        {
-          "type": "snow",
-          "intensity": 0.5
-        },
         {
           "type": "iceGlint",
           "intensity": 0.4

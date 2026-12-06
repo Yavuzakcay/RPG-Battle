@@ -167,10 +167,6 @@
       ],
       "effects": [
         {
-          "type": "dust",
-          "intensity": 0.3
-        },
-        {
           "type": "birdShadow",
           "intensity": 0.6
         }
@@ -196,24 +192,9 @@
           "dc": 13,
           "damage": "3d6",
           "length": 4
-        },
-        {
-          "id": "fog",
-          "surum": 8,
-          "severity": 1,
-          "note": "Sis: görüş menzili (şiddet 1: 6, 2: 4, 3: 2 altıgen); yarısından uzağa menzilli saldırı dezavantajlı."
         }
       ],
-      "effects": [
-        {
-          "type": "fog",
-          "intensity": 0.5
-        },
-        {
-          "type": "motes",
-          "intensity": 0.6
-        }
-      ]
+      "effects": []
     }
   ],
   "notes": {

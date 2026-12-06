@@ -1386,9 +1386,12 @@ export interface MapState {
   mirrored: boolean;
   /**
    * HAVA-H1 (sürümsüz, yalnız görsel): Game Master'ın seçtiği hava (`data/hava.json` kimliği). Yoksa "Yok": hava
-   * çizilmez. Başlangıç olayının durumunda taşınır (kayıt sürümü değişmez); mekanik H3'te.
+   * çizilmez. Başlangıç olayının durumunda taşınır (kayıt sürümü değişmez). HAVA-H3 (kural sürümü 125): mekaniği bu alandan
+   * (`src/battle/hava.ts`, `havaTur.ts`); 124 ve altında yalnız görsel.
    */
   weather?: string;
+  /** HAVA-H3-EK: Game Master kapalı (tavanlı) haritada havayı bilerek açtı: tavan altı muafiyeti yok (`hava.ts` `havaKapali`). */
+  weatherIndoor?: boolean;
   /** Satır satır zemin harfleri (lav yükselmesi gibi kurallarla değişebilir). */
   tiles: string[];
   /** Açılmış isteğe bağlı kurallar (karanlık, masumları koru); GM tetiklemeli olanlar komutla. */

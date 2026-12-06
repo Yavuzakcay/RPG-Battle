@@ -32,16 +32,18 @@ describe('harita mekaniği anahtarları (Kuyruk 24)', () => {
     expect(controlState('col', 'gunduz', {}, { heat: { dc: 12, damage: 'abc' } })).toEqual({});
   });
   it('sürüm 3 kuralı (rüzgâr) eski kural sürümünde çalışmaz; varsayılanı kapalı kural açılmadıkça yok', () => {
-    expect(ruleOf(start({ id: 'col', variantId: 'aksam' }), 'wind')).toMatchObject({ kind: 'sand', dir: 'NE' });
+    // Görev HAVA-H3: çöl akşamının kum fırtınası ve rüzgârı haritadan taşındı; yalnız 124 ve altında (data/hava-eski.json).
+    expect(ruleOf(start({ id: 'col', variantId: 'aksam' }, 124), 'wind')).toMatchObject({ kind: 'sand', dir: 'NE' });
+    expect(ruleOf(start({ id: 'col', variantId: 'aksam' }), 'wind')).toBeUndefined();
     expect(ruleOf(start({ id: 'col', variantId: 'aksam' }, 2), 'wind')).toBeUndefined();
-    expect(ruleOf(start({ id: 'col', variantId: 'aksam', ruleParams: { wind: { dir: 'S' } } }), 'wind')?.dir).toBe('S');
+    expect(ruleOf(start({ id: 'col', variantId: 'aksam', ruleParams: { wind: { dir: 'S' } } }, 124), 'wind')?.dir).toBe('S');
     expect(ruleEnabled({}, 'riverBlocked')).toBe(false);
     expect(ruleEnabled({ ruleToggles: { riverBlocked: true } }, 'riverBlocked')).toBe(true);
   });
   it('simülasyon varsayılanı (--kural-kapali)', () => {
     setDefaultRuleToggles({ sandstorm: false });
-    try { expect(ruleOf(start({ id: 'col', variantId: 'aksam' }), 'sandstorm')).toBeUndefined(); } finally { setDefaultRuleToggles({}); }
-    expect(ruleOf(start({ id: 'col', variantId: 'aksam' }), 'sandstorm')).toBeTruthy();
+    try { expect(ruleOf(start({ id: 'col', variantId: 'aksam' }, 124), 'sandstorm')).toBeUndefined(); } finally { setDefaultRuleToggles({}); }
+    expect(ruleOf(start({ id: 'col', variantId: 'aksam' }, 124), 'sandstorm')).toBeTruthy();
   });
   it('mevcut mekanikler denetlenir: sıcak, kum fırtınası, lav kenarı, patlama, lav yükselmesi; parametreler kuralda var', () => {
     for (const id of ['heat', 'sandstorm', 'lavaEdge', 'eruption', 'lavaRise']) expect(RULE_CONTROL[id], id).toBeTruthy();

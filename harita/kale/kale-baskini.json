@@ -248,12 +248,7 @@
           "coverVsRangedFromBelow": "three-quarters"
         }
       ],
-      "effects": [
-        {
-          "type": "dust",
-          "intensity": 0.15
-        }
-      ]
+      "effects": []
     }
   ],
   "hide": {

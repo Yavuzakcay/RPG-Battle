@@ -175,12 +175,6 @@
           "note": "Sığ su ve çamur: zorlu zemin, hasar yok."
         },
         {
-          "id": "fog",
-          "surum": 8,
-          "severity": 1,
-          "note": "Sis: görüş menzili (şiddet 1: 6, 2: 4, 3: 2 altıgen); yarısından uzağa menzilli saldırı dezavantajlı."
-        },
-        {
           "id": "pitGas",
           "surum": 8,
           "interval": 3,
@@ -224,10 +218,6 @@
       ],
       "effects": [
         {
-          "type": "groundFog",
-          "intensity": 0.8
-        },
-        {
           "type": "bubbles",
           "intensity": 0.6
         }
@@ -263,12 +253,6 @@
           "passivePerceptionPenalty": 5,
           "hideAdvantage": true,
           "note": "Gece: yalnızca ışık kaynaklarının çevresi aydınlık. Işıksız altıgende gizlenene karşı karanlık görüşü olmayan gözcünün pasif Algısı −5, Gizlen zarı avantajlı."
-        },
-        {
-          "id": "fog",
-          "surum": 8,
-          "severity": 2,
-          "note": "Sis: görüş menzili (şiddet 1: 6, 2: 4, 3: 2 altıgen); yarısından uzağa menzilli saldırı dezavantajlı."
         },
         {
           "id": "pitGas",
@@ -311,16 +295,7 @@
           ]
         }
       ],
-      "effects": [
-        {
-          "type": "groundFog",
-          "intensity": 1
-        },
-        {
-          "type": "fireflies",
-          "intensity": 0.8
-        }
-      ]
+      "effects": []
     }
   ],
   "notes": {

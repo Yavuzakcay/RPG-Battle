@@ -33,6 +33,9 @@ import { WIND_VEC, windDir } from './forest';
 import { avalancheSweep, avalancheWarnEvents, k26On } from './highlands';
 import { lateSummonEvents } from './monsterSetup';
 import type { BattleEvent, BattleState, Combatant, MapObject, ObjectAction } from './types';
+import { sightSenseFt } from './sight';
+import { havaOn } from './havaSurum';
+import { havaArada, havaKapali } from './hava';
 
 const num = (v: unknown, d: number): number => (typeof v === 'number' ? v : d);
 const str = (v: unknown, d: string): string => (typeof v === 'string' ? v : d);
@@ -50,9 +53,9 @@ const SNOW = [null, null, { sight: 6, dis: 3 }, { sight: 3, dis: 1 }];
 const FOG = [null, { sight: 6, dis: 3 }, { sight: 4, dis: 2 }, { sight: 2, dis: 1 }];
 
 /** Bu savaştaki kar/sis görüş sınırları (ikisi de varsa sıkı olanı); yoksa null. */
-export function weatherOf(state: BattleState): Weather | null {
+export function weatherOf(state: BattleState, noFog = false): Weather | null {
   const snow = ruleOf(state, 'snowfall');
-  const fog = ruleOf(state, 'fog');
+  const fog = noFog ? undefined : ruleOf(state, 'fog');
   const s = snow ? SNOW[Math.max(0, Math.min(3, num(snow.severity, 1)))] : null;
   const f = fog ? FOG[Math.max(1, Math.min(3, num(fog.severity, 1)))] : null;
   if (!s && !f) return null;
@@ -67,7 +70,10 @@ export const sheltered = (state: BattleState, h: Offset): boolean => neighbors(h
 /** Saldırıya hava etkisi: görüş dışı hedef seçilemez; uzak menzilli atış dezavantajlı (kar yağışında taş dibinden atan hariç). */
 export function weatherAttack(state: BattleState, attacker: Combatant, target: Combatant, ranged: boolean):
   { sources: Array<{ effect: 'disadvantage'; reason: string }>; fail?: string } {
-  const w = weatherOf(state);
+  // Görev HAVA-H3-EK (125+): iki uç da tavan altındaysa hava işlemez.
+  if (havaOn(state) && !havaArada(state, attacker.pos, target.pos)) return { sources: [] };
+  // Görev HAVA-H3 (125+): sis Blindsight/Truesight/Tremorsense menzilindeki hedefte etkisiz.
+  const w = weatherOf(state, havaOn(state) && !!attacker.pos && !!target.pos && fogSenses(state, attacker, target));
   if (!w || !attacker.pos || !target.pos) return { sources: [] };
   const d = distance(attacker.pos, target.pos);
   if (d > w.sight) return { sources: [], fail: `${w.label}: ${w.sight} altıgenden uzağı görülmez (${d}).` };
@@ -75,8 +81,18 @@ export function weatherAttack(state: BattleState, attacker: Combatant, target: C
   return { sources: ranged && d > w.disBeyond && !cover ? [{ effect: 'disadvantage', reason: w.label }] : [] };
 }
 
+/** Görev HAVA-H3: gözcü hedefi görmeye bağlı olmayan duyuyla (Blindsight, Truesight, Tremorsense: yerdeki hedef) sezer mi. */
+export function fogSenses(state: BattleState, o: Combatant, t: Combatant): boolean {
+  if (!o.pos || !t.pos) return false;
+  const tremor = isAirborne(t) ? 0 : Math.max(o.senses?.tremorsense ?? 0, ...(o.effects ?? []).map((e) => e.tremorsense ?? 0));
+  const ft = Math.max(sightSenseFt(state, o), o.senses?.blindsight ?? 0, o.senses?.truesight ?? 0, tremor);
+  return ft > 0 && distance(o.pos, t.pos) * 5 <= ft;
+}
+
 /** Şiddetli karda açık kar (.) zorlu zemin (taş dibi hariç). */
 export function snowMoveCost(state: BattleState, to: Offset): number {
+  // Görev HAVA-H3-EK (125+): tavan altında kar yok.
+  if (havaOn(state) && havaKapali(state, to)) return 1;
   const w = weatherOf(state);
   return w?.snowDifficult && tileCh(state, to) === '.' && !sheltered(state, to) ? 2 : 1;
 }

@@ -9,6 +9,8 @@ import data from '../../data/kural-kontrol.json';
 import surumData from '../../data/kural-surumu.json';
 import { getMap, type MapRuleData } from '../map/maps';
 import type { BattleState, MapState } from './types';
+import { HAVA_VERSION } from './havaSurum';
+import { withOldWeatherRules } from '../map/havaEski';
 
 export type RuleParamType = 'int' | 'dice' | 'dir';
 export interface RuleParamSpec { key: string; type: RuleParamType; min?: number; max?: number; tr: string; en: string }
@@ -56,10 +58,13 @@ const GLOBAL_RULES = (layered = false): Array<{ rule: MapRuleData; spec: RuleCon
   Object.entries(RULE_CONTROL).filter(([, spec]) => spec.global && (!spec.heights || layered)).map(([id, spec]) => ({ rule: { id, ...(spec.defaults ?? {}) }, spec }));
 
 /** Varyantın Game Master'ın denetleyebildiği kuralları (kurulum paneli) + harita bağımsız mekanikler. */
-export function controllableRules(mapId: string, variantId: string): Array<{ rule: MapRuleData; spec: RuleControlSpec }> {
+export function controllableRules(mapId: string, variantId: string, surum?: number): Array<{ rule: MapRuleData; spec: RuleControlSpec }> {
   const map = getMap(mapId);
   const variant = map.variants.find((v) => v.id === variantId) ?? map.variants[0];
-  return [...(variant?.rules ?? []).filter((r) => RULE_CONTROL[r.id] && !RULE_CONTROL[r.id]?.global).map((r) => ({ rule: r, spec: RULE_CONTROL[r.id] as RuleControlSpec })), ...GLOBAL_RULES(!!map.heights)];
+  // Görev HAVA-H3: kural sürümü < 125 savaşta haritanın taşınmış eski hava kuralları da denetlenir (kayıt/replay aynı).
+  const own = variant?.rules ?? [];
+  const rules = surum !== undefined && surum < HAVA_VERSION && variant ? withOldWeatherRules(map.id, variant.id, own) : own;
+  return [...rules.filter((r) => RULE_CONTROL[r.id] && !RULE_CONTROL[r.id]?.global).map((r) => ({ rule: r, spec: RULE_CONTROL[r.id] as RuleControlSpec })), ...GLOBAL_RULES(!!map.heights)];
 }
 
 /**
@@ -87,7 +92,7 @@ export function validParam(spec: RuleParamSpec, v: unknown): boolean {
 export function controlState(mapId: string, variantId: string, toggles: Record<string, boolean> | undefined, params: RuleParams | undefined, surum?: number):
   { ruleToggles?: Record<string, boolean>; ruleParams?: RuleParams } {
   const out: { ruleToggles?: Record<string, boolean>; ruleParams?: RuleParams } = {};
-  for (const { rule, spec } of controllableRules(mapId, variantId)) {
+  for (const { rule, spec } of controllableRules(mapId, variantId, surum)) {
     const on = toggles?.[rule.id];
     if (on !== undefined && on !== specDefault(spec, surum)) out.ruleToggles = { ...out.ruleToggles, [rule.id]: on };
     for (const ps of spec.params) {

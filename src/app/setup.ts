@@ -280,8 +280,10 @@ export function createMapBattle(
     multiHex?: boolean;
     /** Kuyruk K58 G5: yapay zekâ zorluğu (taraf başına). */
     yz?: BattleState['yz'];
-    /** HAVA-H1: Game Master'ın seçtiği hava (yalnız görsel; varsayılan "yok"). */
+    /** HAVA-H1: Game Master'ın seçtiği hava (varsayılan "yok"; HAVA-H3: 125+ mekanik). */
     weather?: string;
+    /** HAVA-H3-EK: kapalı haritada hava tavan altında da işler (Game Master kararı). */
+    weatherIndoor?: boolean;
   },
   rng: Rng,
 ): Session {
@@ -297,7 +299,7 @@ export function createMapBattle(
       ...(choice.dragonWakeChance !== undefined ? { dragonWakeChance: choice.dragonWakeChance } : {}),
       ...(choice.civilianArtSeed !== undefined ? { civilianArtSeed: choice.civilianArtSeed } : {}),
       ...(choice.ruleToggles ? { ruleToggles: choice.ruleToggles } : {}), ...(choice.ruleParams ? { ruleParams: choice.ruleParams } : {}),
-      ...(choice.weather && choice.weather !== 'yok' ? { weather: choice.weather } : {}),
+      ...(choice.weather && choice.weather !== 'yok' ? { weather: choice.weather, ...(choice.weatherIndoor ? { weatherIndoor: true } : {}) } : {}),
     },
     ...(choice.diceMode ? { diceMode: choice.diceMode } : {}),
     ...(choice.carryRule ? { tasima: choice.carryRule } : {}),

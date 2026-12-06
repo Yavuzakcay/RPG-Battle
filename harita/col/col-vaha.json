@@ -194,10 +194,6 @@
         {
           "type": "heatHaze",
           "intensity": 0.6
-        },
-        {
-          "type": "dust",
-          "intensity": 0.3
         }
       ]
     },
@@ -234,12 +230,7 @@
           "note": "Kum pususu: 3. turda kumda duran, yuvaya en yakın parti üyesinin yanından Bükrek Yavrusu çıkar (kural sürümü 123+; daha eski savaşta Ankheg); Algı DC 12 sezerse kurtulur, sezmezse yakalanır (kaçış DC 13)."
         }
       ],
-      "effects": [
-        {
-          "type": "motes",
-          "intensity": 0.8
-        }
-      ]
+      "effects": []
     }
   ],
   "notes": {

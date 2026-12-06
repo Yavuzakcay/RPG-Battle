@@ -40,6 +40,9 @@ import type { BattleEvent, BattleState, Combatant } from './types';
 import { groundBound, hovers, isAirborne } from './flight';
 import { standingOn } from './stand';
 import { soyFallMult } from './altSoySurum';
+import { havaOn } from './havaSurum';
+import { havaArada, havaFirtina, havaKapali, withWeatherRules } from './hava';
+import { withOldWeatherRules } from '../map/havaEski';
 
 // ---------------------------------------------------------------------------------------------
 // Kural verisi
@@ -55,11 +58,16 @@ export function activeRules(state: BattleState): MapRuleData[] {
   const options = state.map.options ?? [];
   const v = ruleVersion(state);
   const m = state.map;
+  // Görev HAVA-H3 (sürüm 125): hava yalnız Game Master'ın seçtiği `map.weather`'dan (`hava.ts`); 124 ve altında haritanın
+  // taşınmış eski hava kuralları eski yerlerinde (`havaEski.ts`).
+  const own = variant?.rules ?? [];
+  const base = havaOn(state) ? own : withOldWeatherRules(m.id, variant?.id ?? m.variantId, own);
   // Kuyruk 24: kural sürümü (`surum`), Game Master anahtarı ve parametreleri (`ruleControl.ts`).
-  return (variant?.rules ?? []).filter(
+  const list = base.filter(
     (r) => (r.optional !== true || (TRIGGERED as readonly string[]).includes(r.id) || options.includes(r.id))
       && (typeof r.surum !== 'number' || v >= r.surum) && ruleEnabled(m, r.id, v),
   ).map((r) => withParams(r, m.ruleParams));
+  return havaOn(state) ? withWeatherRules(state, list) : list;
 }
 
 /** Varyantın isteğe bağlı edilgen kuralları (kurulumda açılıp kapatılır). */
@@ -800,7 +808,9 @@ export function mapAttackSources(
     }
   }
   // Kuyruk 19 (stormRules): fırtına ve kuvvetli rüzgârda menzilli saldırı dezavantajlı.
-  if (ranged && stormNow(state)) sources.push({ effect: 'disadvantage', reason: 'Fırtına' });
+  // Görev HAVA-H3-EK (125+): iki uç da tavan altındaysa hava (fırtına, kum, tipi) işlemez.
+  const havaAcik = !havaOn(state) || havaArada(state, attacker.pos, target.pos);
+  if (ranged && havaAcik && stormNow(state)) sources.push({ effect: 'disadvantage', reason: 'Fırtına' });
   const crenel = ruleOf(state, 'crenel');
   if (crenel && ranged) {
     const from = (crenel.fromTerrain as string[] | undefined) ?? [];
@@ -813,7 +823,7 @@ export function mapAttackSources(
   const weather = weatherAttack(state, attacker, target, ranged);
   if (weather.fail) return fail(weather.fail);
   sources.push(...weather.sources);
-  const sand = ruleOf(state, 'sandstorm');
+  const sand = havaAcik ? ruleOf(state, 'sandstorm') : undefined;
   if (sand) {
     const sight = num(sand, 'visibilityHexes');
     const name = stormName(sand);
@@ -822,7 +832,7 @@ export function mapAttackSources(
     // Kuyruk 29 K22: fırtınada rüzgâra karşı atış dezavantajlı (kural sürümü 9; rüzgâr yönü `wind`).
     if (ranged && stormAgainstWind(state, attacker.pos, target.pos)) sources.push({ effect: 'disadvantage', reason: `${name}: rüzgâra karşı` });
   }
-  const storm = ruleOf(state, 'storm');
+  const storm = havaAcik ? ruleOf(state, 'storm') : undefined;
   if (storm && ranged && d > num(storm, 'rangedDisadvantageBeyondHexes')) {
     sources.push({ effect: 'disadvantage', reason: 'Fırtına' });
   }
@@ -830,7 +840,9 @@ export function mapAttackSources(
 }
 
 /** Gizlenme zarına harita etkisi (kum fırtınası: avantaj). */
-export function mapHideSources(state: BattleState): ModeSource[] {
+export function mapHideSources(state: BattleState, at?: Offset | null): ModeSource[] {
+  // Görev HAVA-H3-EK (125+): tavan altında kum fırtınası yok.
+  if (havaOn(state) && havaKapali(state, at)) return [];
   const sand = ruleOf(state, 'sandstorm');
   return sand && sand.hideCheckAdvantage === true ? [{ effect: 'advantage', reason: stormName(sand) }] : [];
 }
@@ -922,9 +934,13 @@ export { obj as ruleObject, num as ruleNumber, text as ruleText, ability as rule
  * kat; fırtına (yağmur) görüşe dayalı Algıya dezavantaj (pasif Algı −5).
  */
 export function stormNow(state: BattleState): boolean {
+  // Görev HAVA-H3 (125+): Fırtına havası (anahtar `havaFirtina`) stormRules'a bakmadan; Kum/Tipi'nin rüzgârı eskisi gibi
+  // stormRules açıkken.
+  if (havaFirtina(state)) return true;
   if (!globalRule(state, 'stormRules')) return false;
   const wind = ruleOf(state, 'wind');
   return !!ruleOf(state, 'storm') || !!ruleOf(state, 'sandstorm') || (!!wind && Number(wind.strength ?? 0) >= 2);
 }
-export const stormRain = (state: BattleState): boolean => !!globalRule(state, 'stormRules') && !!ruleOf(state, 'storm');
+/** 124 ve altı: fırtınalı haritada gece pasif Algı −5. 125+: yağmur havası `passivePerception`'da hafif örtü gibi (`havaYagmur`). */
+export const stormRain = (state: BattleState): boolean => !havaOn(state) && !!globalRule(state, 'stormRules') && !!ruleOf(state, 'storm');
 
