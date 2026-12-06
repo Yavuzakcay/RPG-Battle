@@ -1,23 +1,16 @@
 {
- "_not": "Kuyruk 21 D2: görselden elle. Lav sütun 9–11; köprüler satır 2, 5 (yıkık, moloz) ve 8.",
+ "_not": "DERINLIKLER-BAGLA: v2 görselinden elle (izometrik/üstten çizim; altıgen merkezine göre). Lav sütun 10–12; köprüler satır 3 ve 9 sağlam, 6 yıkık (moloz); batı kapısı 2,5–2,6; doğu rün duvarı 21,6 gizli kapı (Maden Ocağı'na, bayrakla).",
  "satirlar": {
   "1": "sssssssss~~~sssssssss",
-  "2": "s....r...~~~........s",
-  "3": "s........ppp......r.s",
-  "4": "s......m.~~~.m......s",
-  "5": "s........~~~..r.pppps",
-  "6": "o........ttt....ppppo",
-  "7": "s........~~~....pppps",
-  "8": "s.....rm.~~~.m......s",
-  "9": "s........ppp..r.....s",
-  "10": "s........~~~......r.s",
+  "2": "sssssssss~~~sssssssss",
+  "3": "ss.tt..m.ppp.m....t.s",
+  "4": "ss.....m.~~~.mt...t.s",
+  "5": "so.......~~~..t.....s",
+  "6": "so.......ptt........s",
+  "7": "ss.....t.~~~........s",
+  "8": "ss....mt.~~~.mt.....s",
+  "9": "ss.......ppp..t.....s",
+  "10": "ss.......~~~......tts",
   "11": "sssssssss~~~sssssssss"
- },
- "hucreler": [
-  {
-   "col": 4,
-   "row": 6,
-   "zemin": "j"
-  }
- ]
+ }
 }

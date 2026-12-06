@@ -320,9 +320,13 @@ export function objectRisk(state: BattleState, h: Offset): number {
 }
 
 /** Görev S2: haritanın hazır nesneleri (savaş başında; kimlik tür + sıra). */
-export function presetObjects(list: Array<{ id?: string; kind: string; at: Offset; state?: string; lockDc?: number; gizli?: boolean; bulDc?: number; flag?: string; agirlikLb?: number }>): MapObject[] {
+/**
+ * DERINLIKLER-BAGLA: `bayrak`lı nesne (ör. Mora ölünce açılan Lav kapısı `mora-oldu`) yalnız savaşın bayrakları onu
+ * içeriyorsa kurulur; yoksa hiç yoktur (görünmez, geçilmez: altıgen haritanın kendi zemini kalır).
+ */
+export function presetObjects(list: Array<{ id?: string; kind: string; at: Offset; state?: string; lockDc?: number; gizli?: boolean; bulDc?: number; flag?: string; agirlikLb?: number; bayrak?: string }>, flags: readonly string[] = []): MapObject[] {
   const n: Record<string, number> = {};
-  return list.filter((o) => OBJECTS[o.kind as ObjectKind]).map((o) => {
+  return list.filter((o) => OBJECTS[o.kind as ObjectKind] && (!o.bayrak || flags.includes(o.bayrak))).map((o) => {
     const kind = o.kind as ObjectKind;
     n[kind] = (n[kind] ?? 0) + 1;
     const st = (o.state as ObjectState | undefined) ?? OBJECTS[kind].defaultState;

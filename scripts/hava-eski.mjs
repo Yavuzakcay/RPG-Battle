@@ -4,8 +4,9 @@
 // k22-col-mekanikler.py) yeniden çalıştırılırsa bu betik ardından çalıştırılmalı: node scripts/hava-eski.mjs
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const HAVA = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/hava.json'), 'utf8'));
 const RULES = new Set(HAVA.eski.kurallar);
 const WIND_WITH = new Set(HAVA.eski.ruzgarBagli);
