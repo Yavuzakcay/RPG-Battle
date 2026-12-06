@@ -11,7 +11,6 @@
  * Yapay zekâ kararı (`dalisAiCommand`): batıksa turunun başında yüzeye çıkar; yüzeyde eylemini kullandıysa dalar.
  * Saf; zarlar rng'den.
  */
-import data from '../../data/dalis.json';
 import { askReaction, type ReactionRequest } from '../rules/reactionChoice';
 import { rollD20, rollTag, type Rng } from '../rules/dice';
 import { checkMode, skillBonus, type Skill } from '../rules/skills';
@@ -20,23 +19,14 @@ import { gap3D } from './adjacency';
 import { altitudeOf } from './altitude';
 import { fail, finish, type CommandResult } from './common';
 import { hasSwimSpeed } from './deepWater';
-import { dalisOn } from './dalisSurum';
+import { dalisSpec, type DalisSpec } from './dalisCore';
 import { finishCheck } from './effectDice';
 import { canReact, reactionUsed } from './reactions';
 import { checkBase } from './ruleVersion';
-import { formMonsterId } from './shapeMonsterCore';
 import { deepWaterHex, inWater, submerged } from './underwaterCore';
 import type { BattleEvent, BattleState, Combatant, Command } from './types';
 
-export interface DalisSpec { dc: number; beceri: 'athletics' | 'acrobatics'; derinlikFt: number; yzEsik: number }
-const SPECS = data.canavarlar as unknown as Record<string, DalisSpec>;
-
-/** Veride işaretli canavarın dalış ayarı (126+); başka yaratıkta null. */
-export function dalisSpec(state: Pick<BattleState, 'kuralSurumu'>, c: Combatant): DalisSpec | null {
-  if (!dalisOn(state)) return null;
-  const id = formMonsterId(c);
-  return id ? SPECS[id] ?? null : null;
-}
+export { dalisSpec, type DalisSpec };
 
 /** Dalış neden yapılamaz (null: yapılabilir). */
 export function diveProblem(state: BattleState, actor: Combatant): string | null {

@@ -594,6 +594,8 @@ export interface Economy {
   surged: boolean;
   /** Son kez slotlu büyü yaptığı tur ("tur:sıra"); turda yalnızca bir slot harcanır. */
   slotTurn: string | null;
+  /** Görev ALPHAZAR-HAREKET-SETI (127+): işaretli canavar bu tur yakın dövüş saldırısı yaptı; dalış yapılabiliyorsa turu dalmadan bitemez. */
+  dalisZorunlu?: boolean;
   /** Görev B93 (Quickened Spell): bu tur 1+ seviye büyü yapıldı / Quickened Spell kullanıldı. */
   leveledCast?: boolean;
   /** Görev TE99: bu turun eylemi Attack ya da Magic eylemiydi (Blink Steps). */

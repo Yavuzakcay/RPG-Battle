@@ -2,6 +2,30 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: ALPHAZAR-HAREKET-SETI (2026-12-06, kural sürümü 127) — buz nefesi, zorunlu dalış, su altı kuralları önce/sonra
+
+Komut: `npm run sim:boss -- 100 --boss alphawyrm --partiler k18-wizard,k18-fighter --kol hazırlıklı --zorluk normal`
+(Bataklık Adaları, seviye 20). "Önce" = ALPHAZAR-DALIS "sonra" ölçümü (126, aynı komut, aynı kod tabanı); yeniden koşulmadı.
+
+| Boss | Parti sv. | Değişiklik | Önce (126) | Sonra (127) | Hedef | Durum |
+|---|---|---|---|---|---|---|
+| Alphazar (Kadim) | 20 | buz nefesi (18d10 soğuk, ≥ 2 hedefte öncelikli), yakın dövüşten sonra zorunlu dalış, batık hedefe yalnız batık yakın dövüş, batığa gelen her hasar yarı | %96 (94 / 98), ort. tur 11,2 / 11,3 | **%20** (18 / 22), ort. tur 11,6 / 11,1 | 45–65 | **zor, aralık dışı** |
+
+Parantez içi: k18-fighter / k18-wizard. Zaman aşımı yok (18,6 dk). Yeni düşman listesi denenmedi.
+
+Neden (çıkarım ⚠, ayrı ölçülmedi):
+1. **Hasar yarılanması:** boss her turun sonunda batık. Partinin bütün hasarı (menzilli, büyü) batık boss'a yarı gidiyor.
+   Yakın dövüşçü yüzeyden vuramıyor; etkili HP ≈ 1280.
+2. **Hazırlıklı kol artık korumuyor:** `sim-boss.json` elementi thunder. Parti thunder direnci alıyor, ama asıl hasar artık soğuk
+   buz nefesi (18d10, ort. 99, ≥ 2 hedefte).
+
+**Öneri (uygulanmadı; kullanıcı kararı):** etki büyükten küçüğe tahmini sıra:
+1. **Hazırlıklı kolun elementi `cold`** (`data/sim-boss.json` `alphawyrm`): ölçüm kolu nefese uyar. Tek başına aralığa
+   yaklaştırabilir.
+2. **HP 640 → ≈ 450** (yarılanmayla etkili ≈ 900) ya da **nefes zarı 18d10 → 14d10**.
+3. **Eşlikçi eklenmez:** boss zaten fazla güçlü; liste değişikliği yönü ters.
+Ölçüm, seçilen ayardan sonra 100 tohumla.
+
 ## Not: ALPHAZAR-DALIS (2026-12-06, kural sürümü 126) — Alphazar dalış önce/sonra
 
 Komut: `npm run sim:boss -- 100 --boss alphawyrm --partiler k18-wizard,k18-fighter --kol hazırlıklı --zorluk normal`

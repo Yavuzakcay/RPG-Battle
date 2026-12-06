@@ -1271,7 +1271,9 @@ function areaAttack(state: BattleState, actor: Combatant): Command | null {
     const reach = Math.floor(area.sizeFt / 5) + Math.floor((area.rangeFt ?? 0) / 5) + 1;
     if (!foes.some((f) => f.pos && gap(state, f, actor) <= reach)) continue;
     const best = bestAim(state, actor, area, area.rangeFt ?? 0, (c) => visible.has(c.id));
-    if (!best || best.allies > 0 || best.foes < (a.recharge !== undefined ? 1 : 2)) continue;
+    // Görev ALPHAZAR-HAREKET-SETI (127+): işaretli canavarın nefesi konide en az `nefesEnAzHedef` düşmanda (yoksa yakın dövüş).
+    const minFoes = a.recharge !== undefined ? dalisSpec(state, actor)?.nefesEnAzHedef ?? 1 : 2;
+    if (!best || best.allies > 0 || best.foes < minFoes) continue;
     const cmd: Command = { type: 'monster_attack', actorId: actor.id, targetId: '', attackIndex: i, ...(best.aim ? { targetHex: best.aim } : {}) };
     if (tryCmd(state, actor, cmd).ok) return cmd;
   }

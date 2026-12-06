@@ -5,7 +5,14 @@
       "dc": 18,
       "beceri": "athletics",
       "derinlikFt": 5,
-      "yzEsik": 0.25
+      "yzEsik": 0.25,
+      "zorunluDalis": true,
+      "nefesEnAzHedef": 2
     }
+  },
+  "_aciklama127": "Görev ALPHAZAR-HAREKET-SETI (kural sürümü 127; DECISIONS.md): `zorunluDalis`: kendi turunda yakın dövüş saldırısı yapan canavar, dalış yapılabiliyorsa (bonus eylem duruyor, derin suyun yüzeyinde) turunu dalmadan bitiremez; nefes turunda dalış isteğe bağlı. `nefesEnAzHedef`: yapay zekâ Recharge'lı nefesi koninin en az bu kadar düşmanı kapsadığında öncelikli kullanır (yoksa yakın dövüş). `suAlti`: herkes için su altı kuralları (yalnız işaretli canavara değil): `yakinBatikSart` batık hedefe yakın dövüş için saldırgan da batık olmalı; `hasarYari` batık yaratık her hasara dirençli (yarı, aşağı yuvarlanır; SRD dirençleri birikmez: ateş direnciyle aynı direnç).",
+  "suAlti": {
+    "yakinBatikSart": true,
+    "hasarYari": true
   }
 }

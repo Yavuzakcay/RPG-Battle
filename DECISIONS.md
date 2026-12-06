@@ -2,6 +2,53 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ALPHAZAR-HAREKET-SETI: Alphazar buz nefesi, zorunlu dalış ve genel su altı kuralları (2026-12-06; kural sürümü 127)
+
+**Kullanıcı kararı:** "Canavar verisini denge için değiştirme" kuralı bu iş için AÇIKÇA kaldırıldı (Alphazar özgün bir canavar,
+SRD değil). Taban: `alphazar-dalis` dalı (`birlesik`'e henüz birleşmedi); bu dal onun üstüne.
+
+1. **Buz nefesi (veri).**
+   - Alphazar'ın (`alphawyrm`) nefesi `Ice Breath`: soğuk, DC 26 CON, 18d10, 90 ft koni, Recharge 5–6, başarıda yarı. Zar, DC,
+     alan ve yeniden dolum eski Thunder Breath'le aynı (taş ejderha eğrisi, `scripts/katalog-f2-kadim.mjs` `HATLAR.alpha.kadimNefes`).
+   - Ek etki: itme / Prone / konsantrasyon kaybı yerine hız ejderhanın sonraki turunun başına dek yarıya iner (soğuk nefes
+     kalıbı; `scripts/katalog-gucler.py` `alphawyrm` `ekler`).
+   - Kalanlar: thunder bağışıklığı, Bite thunder eki, thunder Elemental Pulse ve binek bağı direnci aynen; yalnız nefes değişti.
+     `data/sim-boss.json` elementi thunder kaldı. "Hazırlıklı" kol partiye thunder direnci veriyor, buz nefesine değil ⚠.
+     Kullanıcı sorusu: hazırlıklı kolun elementi soğuk mu olmalı?
+   - Veri değişikliği sürümsüz (katalog ve Gamma emsali): eski kayıt ve replay `battle_started` durumundan aynen. Eski kural
+     sürümüyle başlatılan yeni savaş da Ice Breath alır ⚠.
+   - Hareket seti: Multiattack aynı biçimde (1 Bite + 2 Claw, Tail ayrı). Nefes ayrı Recharge eylemi. `multiattack.json`
+     `secenekler` biçimi kullanılmadı, çünkü alan nefesi Multiattack planına giremiyor (plan yalnız tek hedefli saldırı).
+     "Yakın dövüş ya da nefes" seçimini yapay zekâ veriyle yapar.
+2. **Yapay zekâ nefesi:** `areaAttack` (`ai.ts`) yakın dövüşten önce. Recharge'lı alan saldırısında en az hedef sayısı
+   `data/dalis.json` `nefesEnAzHedef` (2). Dost vurmayan ve ≥ 2 düşman kapsayan yön varsa nefes öncelikli: yüzeydeyken ya da
+   dalmadan önce. Diğer canavarlar eskisi gibi (Recharge'lı alanda 1).
+3. **Zorunlu dalış** (`dalis.json` `zorunluDalis`):
+   - Yakın dövüş saldırısı (menzilsiz `attack_resolved`, fırsat saldırısı hariç) yapan Alphazar o tur dalmak zorunda
+     (`economy.dalisZorunlu`, reducer).
+   - Dalış mümkünken (`diveProblem` boş) `end_turn` reddedilir. Mümkün değilse (bonus eylem yok, derin suda değil) zorlanmaz.
+   - Yakalama başarılı olursa dalış iptal olur, tur bitebilir. Parti tepkisi + Athletics DC 18 aynen.
+   - Buz nefesi turunda dalış isteğe bağlı; yapay zekâ yine dalar.
+4. **Su altı kuralları (genel, herkes için; `src/battle/suAlti127Surum.ts` 127).** Kullanıcı metni "batık olan herkes için"
+   dediğinden belirsizlik görülmedi, durulmadı.
+   - (a) **Yakın dövüş:** batık hedefe yakın dövüş saldırısı yalnız batık saldırgandan (`range.ts` `checkReach`). Erişim zaten
+     3B (`gap3D`). Menzilli saldırı ve büyülerin batık hedefi seçmesi K73c'deki gibi.
+     Fırsat saldırısı da `checkReach`'ten geçtiği için (`features.ts`) aynı kurala uyar.
+   - (b) **Hasar yarıya:** batık yaratığa gelen her tür hasar yarıya iner (aşağı yuvarla). Model: on üç hasar türüne direnç
+     (`auras.ts` `auraResistOf`, `syncAuras`). Silah, büyü, nefes, alan ve yüzey hasarı aynı `damageProfile` yolundan geçer.
+   - **Çakışma:**
+     - K73c'nin su altı ateş direnci de bir direnç. Dirençler birikmediğinden (SRD) batık yaratığa ateş hasarı yarı olur,
+       dörtte bir olmaz.
+     - Zayıflık varsa direnç ve zayıflık birbirini götürür (sürüm 96 sırası) ⚠.
+     - Bağışıklık önceliklidir.
+     - Alternatif (uygulanmadı): ayrı bir ×½ çarpanla birikme. Bu durumda ateş dörtte bir olur, zayıflık tam hasar alır.
+       Kullanıcı isterse değişir.
+5. **Eski kayıt:** 126 ve altında zorunlu dalış, yakın dövüş şartı ve hasar yarılanması yok (`dalisCore.ts` `dalisSpec` 127
+   alanlarını siler). Kayıt sürümü değişmedi (yeni olay yok; yeni alan `economy.dalisZorunlu`).
+6. **Kod:** yaprak modül `src/battle/dalisCore.ts`. Reducer döngüsel içe aktarmasın diye `dalis.ts` veriyi buradan alır.
+   Test: `src/battle/alphazar127.test.ts`. `src/data/katalogF2.test.ts` Kadim Alfa'nın nefes türünü soğuk bekler.
+7. **Ölçüm:** %96 (126) → **%20** (127; 18 / 22), hedef 45–65, zor. Öneriler `harita/belgeler/DENGE.md` "ALPHAZAR-HAREKET-SETI".
+
 ## ALPHAZAR-DALIS: Alphazar'ın bonus eylemli dalışı ve tepkiyle yakalama (2026-12-06; kural sürümü 126, kayıt sürümü 35)
 
 Kullanıcı onayı: mekanik donması bu iş için kalktı.

@@ -2,7 +2,7 @@
  * İstekleri (komutları) doğrular ve çözümler: kim neyi yapabilir, zarlar, kurallar.
  * Sonuç olarak olaylar üretir. Bu kod "yetkili" tarafta (GM'in cihazı veya sunucu) çalışır.
  */
-import { executeDive } from './dalis';
+import { diveProblem, executeDive } from './dalis';
 import { spellImmuneFilter } from './bossSavunma';
 import { resourceLevel } from './classLevel';
 import { executeJumpDown } from './drop';
@@ -654,6 +654,8 @@ function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, r
   if (actor.unaware && cmd.type !== 'end_turn' && !(cmd.type === 'move' && patrolOf(state, actor))) return fail(`${actor.name} habersiz: alarm verilene dek turunu atlar.`);
   // Masumlar hiçbir eylem yapmaz: yerinde durur, sırası atlanır (hasar alabilir).
   if (actor.civilian && cmd.type !== 'end_turn') return fail(`${actor.name} masum: eylem yapmaz, sırası atlanır.`);
+  // Görev ALPHAZAR-HAREKET-SETI (127+): yakın dövüş saldırısı yapan işaretli canavar dalış yapılabiliyorsa turu dalmadan bitiremez.
+  if (cmd.type === 'end_turn' && actor.economy.dalisZorunlu && diveProblem(state, actor) === null) return fail(`${actor.name} yakın dövüş saldırısından sonra dalmak zorunda (bonus eylem: dal).`);
   if (cmd.type === 'rouse_dragon') return executeRouse(state, actor, rng);
   // Rage: büyü yapılamaz ve konsantrasyon sürdürülemez (SRD 5.2.1).
   if ((cmd.type === 'cast_spell' || cmd.type === 'spell_followup') && actor.rage) return fail('Rage sürerken büyü yapılamaz.');

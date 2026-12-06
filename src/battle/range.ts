@@ -5,6 +5,9 @@
  */
 import { kalan100On } from './kalan100Surum';
 import { burrowTargetProblem } from './burrow';
+import { SU_ALTI } from './dalisCore';
+import { suAlti127On } from './suAlti127Surum';
+import { submerged } from './underwaterCore';
 import { adjacent3D, k73bOn, separated } from './adjacency';
 import { cageBoxBlock } from './forcecage';
 import { inProtectiveAura } from './ruleVersion';
@@ -104,6 +107,10 @@ export function checkReach(
   // Kuyruk K73c (sürüm 64+): yer altındaki saldıramaz; yer altındakini yalnız kazan ya da tremorsense'i olan hedefler.
   const dig = burrowTargetProblem(state, attacker, target, reachFt(state, attacker, target, gap(state, attacker, target) * 5));
   if (dig) return fail(dig);
+  // Görev ALPHAZAR-HAREKET-SETI (127+): batık hedefe yakın dövüş saldırısı yalnız batık saldırgandan (menzilli/büyü K73c aynen).
+  if (reach.kind === 'melee' && suAlti127On(state) && SU_ALTI.yakinBatikSart && submerged(state, target) && !submerged(state, attacker)) {
+    return fail(`${target.name} su altında: yalnız batık bir saldırgan yakın dövüş saldırısı yapabilir.`);
+  }
   // Kuyruk K73b (sürüm 63+): kat döşemesi ya da Forcecage kutusu iki yaratığı ayırıyorsa erişim ve menzil yok.
   if (k73bOn(state) && separated(state, attacker, target)) return fail(`${target.name}: arada kat döşemesi ya da Forcecage kutusu var.`);
   // Görev P6: ek paket erişim eki (`boyut.erisimFt`; süren etki `reachPlus`) yakın dövüşe.
