@@ -1475,7 +1475,7 @@
   },
   {
    "id": "alphlet",
-   "name": "Alphlet",
+   "name": "Alphatiny",
    "size": "M",
    "ac": 17,
    "hp": 155,
@@ -1580,7 +1580,7 @@
   },
   {
    "id": "alphyr",
-   "name": "Alphyr",
+   "name": "Alphanair",
    "size": "L",
    "ac": 19,
    "hp": 200,
@@ -1686,7 +1686,7 @@
   },
   {
    "id": "alphadrake",
-   "name": "Alphadrake",
+   "name": "Alphanite",
    "size": "H",
    "ac": 21,
    "hp": 378,
@@ -1802,7 +1802,7 @@
   },
   {
    "id": "alphawyrm",
-   "name": "Alphawyrm",
+   "name": "Alphazar",
    "size": "G",
    "ac": 24,
    "hp": 640,
@@ -1918,7 +1918,7 @@
   },
   {
    "id": "omeglet",
-   "name": "Omeglet",
+   "name": "Omegatiny",
    "size": "M",
    "ac": 18,
    "hp": 178,
@@ -2018,7 +2018,7 @@
   },
   {
    "id": "omegyr",
-   "name": "Omegyr",
+   "name": "Omeganair",
    "size": "L",
    "ac": 19,
    "hp": 230,
@@ -2119,7 +2119,7 @@
   },
   {
    "id": "omegadrake",
-   "name": "Omegadrake",
+   "name": "Omeganite",
    "size": "H",
    "ac": 21,
    "hp": 420,
@@ -2234,7 +2234,7 @@
   },
   {
    "id": "omegawyrm",
-   "name": "Omegawyrm",
+   "name": "Omegazar",
    "size": "G",
    "ac": 23,
    "hp": 585,
@@ -2349,7 +2349,7 @@
   },
   {
    "id": "deltlet",
-   "name": "Deltlet",
+   "name": "Deltatiny",
    "size": "M",
    "ac": 18,
    "hp": 178,
@@ -2450,7 +2450,7 @@
   },
   {
    "id": "deltyr",
-   "name": "Deltyr",
+   "name": "Deltanair",
    "size": "L",
    "ac": 19,
    "hp": 250,
@@ -2552,7 +2552,7 @@
   },
   {
    "id": "deltadrake",
-   "name": "Deltadrake",
+   "name": "Deltanite",
    "size": "H",
    "ac": 20,
    "hp": 335,
@@ -2675,7 +2675,7 @@
   },
   {
    "id": "deltawyrm",
-   "name": "Deltawyrm",
+   "name": "Deltazar",
    "size": "G",
    "ac": 22,
    "hp": 525,
@@ -2798,7 +2798,7 @@
   },
   {
    "id": "sigmlet",
-   "name": "Sigmlet",
+   "name": "Sigmatiny",
    "size": "M",
    "ac": 18,
    "hp": 159,
@@ -2909,7 +2909,7 @@
   },
   {
    "id": "sigmyr",
-   "name": "Sigmyr",
+   "name": "Sigmanair",
    "size": "L",
    "ac": 19,
    "hp": 210,
@@ -3021,7 +3021,7 @@
   },
   {
    "id": "sigmadrake",
-   "name": "Sigmadrake",
+   "name": "Sigmanite",
    "size": "H",
    "ac": 21,
    "hp": 420,
@@ -3143,7 +3143,7 @@
   },
   {
    "id": "sigmawyrm",
-   "name": "Sigmawyrm",
+   "name": "Sigmazar",
    "size": "G",
    "ac": 23,
    "hp": 585,
@@ -3265,7 +3265,7 @@
   },
   {
    "id": "gamlet",
-   "name": "Gamlet",
+   "name": "Gammatiny",
    "size": "M",
    "ac": 18,
    "hp": 182,
@@ -3364,7 +3364,7 @@
   },
   {
    "id": "gammyr",
-   "name": "Gammyr",
+   "name": "Gammanair",
    "size": "L",
    "ac": 20,
    "hp": 307,
@@ -3464,7 +3464,7 @@
   },
   {
    "id": "gammadrake",
-   "name": "Gammadrake",
+   "name": "Gammanite",
    "size": "H",
    "ac": 20,
    "hp": 335,
@@ -3574,7 +3574,7 @@
   },
   {
    "id": "gammawyrm",
-   "name": "Gammawyrm",
+   "name": "Gammazar",
    "size": "G",
    "ac": 23,
    "hp": 585,

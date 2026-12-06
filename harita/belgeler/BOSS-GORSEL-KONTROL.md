@@ -132,5 +132,5 @@ eşlemesi `kaynak: jeton`); Dungeondex vitrini katalog canavarının `avatar`ın
 - **Görselsiz:** `ember-egg` (yedek simge).
 - **Zemin:** macenta (Captive Dragon, Hexonia, Ocean-Nightmare, Titan) ve yeşil (Kozmik Anka); renkli zemin eşiği. Yarı saydam piksel oranı %6–14
   (Kozmik Anka savaş biçiminde alev dilleri doğal yarı saydam).
-- **Dungeondex ekranı (375 px):** `harita/belgeler/katalog-dex-ekran/` (Cimbombom, Cosmic Phoenix, Alphadrake).
+- **Dungeondex ekranı (375 px):** `harita/belgeler/katalog-dex-ekran/` (Cimbombom, Cosmic Phoenix, Alphanite).
 

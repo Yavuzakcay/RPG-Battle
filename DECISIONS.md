@@ -36,6 +36,47 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   feat 17, geçmiş 12 (yedek). Kimlik listesi `harita/belgeler/DUNGEONDEX-KONTROL.md` "Ek"te.
 - **Faz 2 kartı:** Mühür Ruhu dışındaki 4 canavarın `faz2` notu kartta görünmüyordu; bölüm eklendi.
 - **Kontrol:** `scripts/dungeondex-kontrol.ts`, sonuç `harita/belgeler/DUNGEONDEX-KONTROL.md`.
+## HAVA-H3-EK: kapalı mekân muafiyeti, Volkan kıvılcımı, yağmurda aktif Algı (2026-12-05; kural sürümü 125 aynı, kayıt sürümü 34)
+
+1. **Kapalı mekân muafiyeti.** Tavan altındaki altıgende hava işlemez (`src/battle/hava.ts` `havaKapali`). Tavan mevcut veriden
+   ve `ceilingFt` sırasıyla okunur: altıgen `tavan`, oda tavanı (`dikey.odalar`), `tavanBolge`, sonra varyantın `tavanFt`'si.
+   Açık üstlü iç mekânlar (Portal Salonu, Lav Tapınağı, Volkanik Demirhane) tavansızdır, muaf değildir.
+   - Saldırıda (sis/kar, kum, fırtına, rüzgâra karşı, kum rüzgârı menzil eki) iki uç da tavan altındaysa hava yoktur. Biri açıktaysa hava işler (`havaArada`; ⚠ yorum: atış havadan geçer).
+   - Kar zorlu zemini, uçuşta fırtına ×2 ve kum fırtınasında Gizlen avantajı altıgen/yer başınadır.
+   - Tur başında şimşek, zehir ve spor tavan altındaki yaratığa işlemez. Yağmur yalnız açıktaki alev altıgenlerini söndürür.
+   - Tamamen kapalı harita (`tavanFt`): Game Master seçicisinde hava varsayılan kapalıdır. "Kapalı mekânda da uygula" açılırsa `map.weatherIndoor` olur ve muafiyet kalkar (Game Master kararı önde). Karma haritada anahtar yok, muafiyet altıgen başına.
+   - Görsel aynı kurala bağlı (`src/ui/weather/weatherMask.ts`): kapalı haritada katman çizilmez, karmada tavan altı CSS maskesiyle gizlenir.
+   - 124 ve altında mekanik zaten yok. Hava seçilmeyen savaşta hiçbir şey değişmez, bu yüzden dört klasik senaryoda 125 = 124 aynen (`src/sim/havaRegresyon.test.ts`).
+2. **Volkan kıvılcımı hava değil.** `sparks` `data/hava.json` `eski.efektler`'den çıktı. Volkan haritalarına (Lav Adaları iki varyant, Portal Salonu, Lav Tapınağı, Kanyon Köprüsü, Volkanik Demirhane) ve aynı nitelikteki Derinlikler Lav Salonu'na yerel ortam efekti olarak geri kondu (origin/birlesik'teki yerinde). Hava seçiminden bağımsız hep çizilir. `scripts/hava-eski.mjs` artık hava sayılmayan türleri `data/hava-eski.json`'dan düşürür (idempotent). 124 ve altında efekt listesi aynı.
+3. **Yağmurda Algı −5 pasif ve aktif** (kullanıcı kararı 2026-12-05). Tek sorgu: `stealth.ts` `rainPenalty`.
+   - Pasifte puandan, Aramada (`executeSearch`) zara −5. Gizlenen yaratık, gizli alan ve tuzak karşılaştırmasında aranan yere göre uygulanır; olaydaki `total` zar toplamı kalır.
+   - Yalnız görmeye dayalı Algıda uygulanır. Blindsight/Truesight (`sightSenseFt`) menzilinde ve iki uç tavan altındaysa ceza yok. Aramada aktif −5, loş ışık/hafif örtünün ikinci zarıyla birikir (kullanıcı "zara −5" dedi).
+   - Hava etkileri yeni turun başında işler, 1. turda yok (test).
+
+Testler `src/battle/havaEk.test.ts`.
+
+## DENGE-KARARLARI-ONAY: DENGE-DUZELT sonrası altı karar (2026-12-05; kullanıcı onayı; kural sürümü 124 ve kayıt sürümü 34 değişmedi)
+
+1. **Tarvok:** hedef parti seviyesi 13 (`data/sim-boss.json` `tarvok.seviye`; DENGE-DUZELT-2'de 20 → 13 yapılmıştı, can eki yok).
+   Yerel ölçüm (`icerik/` yüklü, `moraTamGuc.ts`, boss-hedef, Çöl, eşliksiz, Normal, 100 tohum): 13 → **%35**, 14 → %51. Hedef ≈%30'a
+   13 daha yakın; değer değişmedi. Gerekçe: seviyeyi yükseltmek partiyi güçlendirir, can eki eğriyi uzaklaştırıyordu (DENGE-DUZELT 6).
+2. **Mora:** değişiklik yok (16. seviye + 115 can %17; hedef ≈%20 ±5 kabul).
+3. **Gama:** değişiklik yok. Gammanite %62 aralıkta, Gammazar %6 şimdilik kabul.
+4. **On altı boss (%97–100):** değişiklik yok; oyunda "kolay boss" katmanı olarak kalır (Sv.2 ve Yavru/Genç evrelerin çoğu).
+5. **Alfa:** Yetişkin/Kadim efsanevi Tail turda en çok bir kez (Gama ile aynı alan `oncePerTurn`, üreticide `kuyrukTurdaBir`) zaten
+   DENGE-DUZELT-2 C'de (a879fe5b) uygulanmıştı. Gama'daki değişiklik (DENGE-DUZELT 3, 38769ce0) kural sürümüne bağlanmadığı için Alfa da
+   bağlanmadı: **sürüm gerekmedi, 125 kullanılmadı** (sıradaki numara hava mekaniğine kalır). `data/efsanevi.json` sürümsüz okunur;
+   119 ve altı `boss-denge-eski.json`'dan (Alphanite eski kaydı, oncePerTurn'süz) aynı kalır, 120–124 Alfa/Gama Yetişkin-Kadim
+   savaşlarının replay'i Gama emsalindeki gibi değişmiş olabilir. Ölçüm (Bataklık Adaları, hazırlıklı, Normal, k18-fighter + k18-wizard,
+   100 tohum; "önce" = aynı parti, Tail sınırsız): Alphatiny %94, Alphanair %100, Alphanite %79 → **%81**, Alphazar %59 → **%60**.
+   Tail kısıtının etkisi küçük; DENGE-DUZELT-2'deki %51 → %81 ve %11 → %60 farkının neredeyse tamamı parti verisinden.
+   Hızlı regresyon `src/sim/bossAtolyeRegresyon.test.ts` 12/12 (121/122/123 altınları, 124 = 123).
+6. **k18-* parti verisi 9. seviyede bitiyor:** düzeltme yapılmadı. **TAM-TEST öncesi ayrı görev:** parti verisini 20'ye tamamla ve
+   10+ ölçümlerini yenile; 1. ve 4. maddelerdeki ayarlar o ölçümden sonra kesinleşir.
+
+**Açık not (TAM-TEST öncesi ayrı inceleme):** k18-wizard partisi Alphazar'a karşı bir savaşı tur sınırına yakın uzatıyor (olası
+kilitlenme ya da etkisiz tur döngüsü): "önce" koşusu 3,3 saat sürdü ve bir savaş zaman aşımına düştü (z1); aynı koşu "sonra"
+20 dakikada bitti. k18-fighter aynı işi 12–18 dakikada yapıyor.
 
 ## HAVA-H3: hava mekaniği ve eski hava kurallarının tek yere taşınması (2026-12-05; kural sürümü 125, kayıt sürümü 34, değişmedi)
 
@@ -75,6 +116,11 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   Buzul Açık, Batık Çukur, Sütun Harabesi (eski hava kuralı) 124 = taban ağaç, 125 çökmesiz (hava kuralı yok). Davranış testleri
   `src/battle/hava125.test.ts`; eski kuralı sınayan testler (`wilds`, `desert`, `ruleControl`, `effects`, `maps`) 124'e bağlandı.
 - Kalan: Serüven/sefer düğümünde hava, H2 sprite'ları, YZ'nin havayı tartması, yağmurda aktif Algı (Ara) dezavantajı.
+## EJDERHA-AD-YENILE: taş ejderhası evre adları (2026-12-05; yalnız görünen ad, kural ve kayıt sürümü değişmedi)
+
+- Kullanıcı kararı: Yavru -let → -tiny, Genç -yr → -nair, Yetişkin -drake → -nite, Kadim -wyrm → -zar (EJDERHA-AD-DUZELT; ilk hâli -zard). Gerçek eski adlar: Alphlet/Alphyr/Alphadrake/Alphawyrm, Omeglet/Omegyr, Deltlet/Deltyr, Sigmlet/Sigmyr, Gamlet/Gammyr (+ -drake/-wyrm). Yeni adlar Alphatiny…Gammazar.
+- Ad artık kimlikten türetilmez (`cap(id)`): üreticide hat başına `adlar` (`scripts/katalog-f2-kadim.mjs`); kimlikler, görsel dosya adları ve eşleme anahtarları aynı. Üretici `canavarlar-kadim.json`, `sim-boss.json`, `dungeondex-gorsel-esleme.json`'u yeniden yazdı (efsanevi/açıklama dosyalarında yalnız sıra farkı çıktı, içerik aynı olduğu için alınmadı).
+- `data/boss-denge-eski.json` donmuş kayıt (üreticisi yok): yalnız `name` alanları yeni adlara. Belgelerdeki tablolar yeni adla; DECISIONS/DENGE.md'deki geçmiş kayıtlar eski adla kalır.
 
 ## HAVA-KARAR: hava yalnız Game Master seçer; H1 görsel katman (2026-12-05; kural sürümü 124, kayıt sürümü 34, değişmedi)
 
@@ -97,7 +143,6 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   H1'de değişmez; **H3'te silinecek ve sürümlü** olacak: eski tanımlar sürüm kapısı arkasında kalır, 124 ve altı kayıtlar bozulmaz.
 - Hava etkileri (H3+) düşmanları da etkiler, bağışıklığa göre (ör. Poisoned/Poison bağışıklığı).
 - Kalan: H2 gerçek sprite'lar, H3 mekanik (sürüm 125), Serüven sahne verisinde hava.
-
 ## BOSS-ATOLYESI-124: atölye kural sürümü 124'e (2026-12-05; kural sürümü 124, kayıt sürümü 34)
 
 - Görev: `boss-atolyesi` (PR #10) güncel `birlesik`'e (kural 123 = ANLATI-BIRLESTIR, kayıt 33) rebase edildi. Çakışma yalnız sürüm

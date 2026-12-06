@@ -2369,7 +2369,7 @@
   },
   "alphlet": {
    "id": "alphlet",
-   "name": "Alphlet",
+   "name": "Alphatiny",
    "size": "M",
    "ac": 17,
    "hp": 155,
@@ -2476,7 +2476,7 @@
   },
   "alphyr": {
    "id": "alphyr",
-   "name": "Alphyr",
+   "name": "Alphanair",
    "size": "L",
    "ac": 20,
    "hp": 341,
@@ -2584,7 +2584,7 @@
   },
   "alphadrake": {
    "id": "alphadrake",
-   "name": "Alphadrake",
+   "name": "Alphanite",
    "size": "H",
    "ac": 24,
    "hp": 585,
@@ -2702,7 +2702,7 @@
   },
   "omeglet": {
    "id": "omeglet",
-   "name": "Omeglet",
+   "name": "Omegatiny",
    "size": "M",
    "ac": 16,
    "hp": 135,
@@ -2803,7 +2803,7 @@
   },
   "omegyr": {
    "id": "omegyr",
-   "name": "Omegyr",
+   "name": "Omeganair",
    "size": "L",
    "ac": 19,
    "hp": 311,
@@ -2905,7 +2905,7 @@
   },
   "omegadrake": {
    "id": "omegadrake",
-   "name": "Omegadrake",
+   "name": "Omeganite",
    "size": "H",
    "ac": 23,
    "hp": 515,
@@ -3022,7 +3022,7 @@
   },
   "deltlet": {
    "id": "deltlet",
-   "name": "Deltlet",
+   "name": "Deltatiny",
    "size": "M",
    "ac": 17,
    "hp": 140,
@@ -3124,7 +3124,7 @@
   },
   "deltyr": {
    "id": "deltyr",
-   "name": "Deltyr",
+   "name": "Deltanair",
    "size": "L",
    "ac": 20,
    "hp": 326,
@@ -3227,7 +3227,7 @@
   },
   "deltadrake": {
    "id": "deltadrake",
-   "name": "Deltadrake",
+   "name": "Deltanite",
    "size": "H",
    "ac": 23,
    "hp": 545,
@@ -3352,7 +3352,7 @@
   },
   "sigmlet": {
    "id": "sigmlet",
-   "name": "Sigmlet",
+   "name": "Sigmatiny",
    "size": "M",
    "ac": 16,
    "hp": 120,
@@ -3464,7 +3464,7 @@
   },
   "sigmyr": {
    "id": "sigmyr",
-   "name": "Sigmyr",
+   "name": "Sigmanair",
    "size": "L",
    "ac": 19,
    "hp": 296,
@@ -3577,7 +3577,7 @@
   },
   "sigmadrake": {
    "id": "sigmadrake",
-   "name": "Sigmadrake",
+   "name": "Sigmanite",
    "size": "H",
    "ac": 22,
    "hp": 480,
@@ -3700,7 +3700,7 @@
   },
   "gamlet": {
    "id": "gamlet",
-   "name": "Gamlet",
+   "name": "Gammatiny",
    "size": "M",
    "ac": 18,
    "hp": 175,
@@ -3801,7 +3801,7 @@
   },
   "gammyr": {
    "id": "gammyr",
-   "name": "Gammyr",
+   "name": "Gammanair",
    "size": "L",
    "ac": 21,
    "hp": 356,
@@ -3903,7 +3903,7 @@
   },
   "gammadrake": {
    "id": "gammadrake",
-   "name": "Gammadrake",
+   "name": "Gammanite",
    "size": "H",
    "ac": 25,
    "hp": 650,
