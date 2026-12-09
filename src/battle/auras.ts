@@ -7,7 +7,9 @@
  * (global, kural sürümü 14); kapalıyken yalnızca Paladin'in kendi bonusu.
  */
 import { featureLevel } from './classLevel';
-import { inWater } from './underwaterCore';
+import { inWater, submerged } from './underwaterCore';
+import { SU_ALTI } from './dalisCore';
+import { suAlti127On } from './suAlti127Surum';
 import { k73cOn } from './k73cSurum';
 import { anyPaketSans, paketSansOf } from './paket/sans';
 import { groundWardSave } from './groundWard';
@@ -28,6 +30,8 @@ import { genel96On } from './genel96Surum';
 import { silencedAt, zoneSpecOf } from './zones';
 import { fateHolder, shadowyFormResist } from './boons';
 import type { BattleState, Combatant } from './types';
+/** Görev ALPHAZAR-HAREKET-SETI (127+): batık yaratığın direnç listesi (bütün hasar türleri). */
+const ALL_DAMAGE_127 = ['acid', 'bludgeoning', 'cold', 'fire', 'force', 'lightning', 'necrotic', 'piercing', 'poison', 'psychic', 'radiant', 'slashing', 'thunder'];
 
 const TRAIT = 'aura-of-protection';
 /** Kuyruk 19 (11–20): durum bilmeyen yollarda `featuresK19` gereken işaretler (savaşçıda `k19Traits`). */
@@ -87,6 +91,8 @@ export function auraResistOf(state: BattleState, c: Combatant): string[] {
   }
   // Kuyruk K73c (sürüm 64+, SRD Underwater Combat): su altındaki (derin suda, uçmayan) her şey ateşe dirençli.
   if (k73cOn(state) && inWater(state, c)) out.add('fire');
+  // Görev ALPHAZAR-HAREKET-SETI (127+): batık yaratık her hasar türüne dirençli (yarı, aşağı); dirençler birikmez (ateş dahil).
+  if (suAlti127On(state) && SU_ALTI.hasarYari && submerged(state, c)) for (const t of ALL_DAMAGE_127) out.add(t);
   // Kuyruk 19 (Epic Boon): Night Spirit / Shadowy Form: loş ışıkta ya da karanlıkta Psychic ve Radiant dışı direnç.
   for (const r of shadowyFormResist(state, c)) out.add(r);
   // Kuyruk 19 (11–20): Nature's Sanctuary: alandaki dostlara Nature's Ward direnci.

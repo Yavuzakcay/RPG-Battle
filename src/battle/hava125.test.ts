@@ -42,7 +42,7 @@ function battle(mapId: string, pos: Record<string, Offset>, opt: Opt = {}): Batt
 }
 
 describe('HAVA-H3: haritanın eski hava kuralları yalnız 124 ve altında', () => {
-  it('tek sabit güncel sürüm', () => expect(CURRENT_RULES).toBe(HAVA_VERSION));
+  it('tek sabit, güncel sürüm', () => expect(CURRENT_RULES).toBeGreaterThanOrEqual(HAVA_VERSION));
   it('harita verisinde hava kuralı kalmadı; eski tanımlar data/hava-eski.json\'da', () => {
     const ids = new Set(hava.eski.kurallar);
     expect(oldWeatherRuleKeys().length).toBe(21);

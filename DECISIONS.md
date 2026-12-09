@@ -36,6 +36,82 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   feat 17, geçmiş 12 (yedek). Kimlik listesi `harita/belgeler/DUNGEONDEX-KONTROL.md` "Ek"te.
 - **Faz 2 kartı:** Mühür Ruhu dışındaki 4 canavarın `faz2` notu kartta görünmüyordu; bölüm eklendi.
 - **Kontrol:** `scripts/dungeondex-kontrol.ts`, sonuç `harita/belgeler/DUNGEONDEX-KONTROL.md`.
+## ALPHAZAR-HAREKET-SETI: Alphazar buz nefesi, zorunlu dalış ve genel su altı kuralları (2026-12-06; kural sürümü 127)
+
+**Kullanıcı kararı:** "Canavar verisini denge için değiştirme" kuralı bu iş için AÇIKÇA kaldırıldı (Alphazar özgün bir canavar,
+SRD değil). Taban: `alphazar-dalis` dalı (`birlesik`'e henüz birleşmedi); bu dal onun üstüne.
+
+1. **Buz nefesi (veri).**
+   - Alphazar'ın (`alphawyrm`) nefesi `Ice Breath`: soğuk, DC 26 CON, 18d10, 90 ft koni, Recharge 5–6, başarıda yarı. Zar, DC,
+     alan ve yeniden dolum eski Thunder Breath'le aynı (taş ejderha eğrisi, `scripts/katalog-f2-kadim.mjs` `HATLAR.alpha.kadimNefes`).
+   - Ek etki: itme / Prone / konsantrasyon kaybı yerine hız ejderhanın sonraki turunun başına dek yarıya iner (soğuk nefes
+     kalıbı; `scripts/katalog-gucler.py` `alphawyrm` `ekler`).
+   - Kalanlar: thunder bağışıklığı, Bite thunder eki, thunder Elemental Pulse ve binek bağı direnci aynen; yalnız nefes değişti.
+     `data/sim-boss.json` elementi thunder kaldı. "Hazırlıklı" kol partiye thunder direnci veriyor, buz nefesine değil ⚠.
+     Kullanıcı sorusu: hazırlıklı kolun elementi soğuk mu olmalı?
+   - Veri değişikliği sürümsüz (katalog ve Gamma emsali): eski kayıt ve replay `battle_started` durumundan aynen. Eski kural
+     sürümüyle başlatılan yeni savaş da Ice Breath alır ⚠.
+   - Hareket seti: Multiattack aynı biçimde (1 Bite + 2 Claw, Tail ayrı). Nefes ayrı Recharge eylemi. `multiattack.json`
+     `secenekler` biçimi kullanılmadı, çünkü alan nefesi Multiattack planına giremiyor (plan yalnız tek hedefli saldırı).
+     "Yakın dövüş ya da nefes" seçimini yapay zekâ veriyle yapar.
+2. **Yapay zekâ nefesi:** `areaAttack` (`ai.ts`) yakın dövüşten önce. Recharge'lı alan saldırısında en az hedef sayısı
+   `data/dalis.json` `nefesEnAzHedef` (2). Dost vurmayan ve ≥ 2 düşman kapsayan yön varsa nefes öncelikli: yüzeydeyken ya da
+   dalmadan önce. Diğer canavarlar eskisi gibi (Recharge'lı alanda 1).
+3. **Zorunlu dalış** (`dalis.json` `zorunluDalis`):
+   - Yakın dövüş saldırısı (menzilsiz `attack_resolved`, fırsat saldırısı hariç) yapan Alphazar o tur dalmak zorunda
+     (`economy.dalisZorunlu`, reducer).
+   - Dalış mümkünken (`diveProblem` boş) `end_turn` reddedilir. Mümkün değilse (bonus eylem yok, derin suda değil) zorlanmaz.
+   - Yakalama başarılı olursa dalış iptal olur, tur bitebilir. Parti tepkisi + Athletics DC 18 aynen.
+   - Buz nefesi turunda dalış isteğe bağlı; yapay zekâ yine dalar.
+4. **Su altı kuralları (genel, herkes için; `src/battle/suAlti127Surum.ts` 127).** Kullanıcı metni "batık olan herkes için"
+   dediğinden belirsizlik görülmedi, durulmadı.
+   - (a) **Yakın dövüş:** batık hedefe yakın dövüş saldırısı yalnız batık saldırgandan (`range.ts` `checkReach`). Erişim zaten
+     3B (`gap3D`). Menzilli saldırı ve büyülerin batık hedefi seçmesi K73c'deki gibi.
+     Fırsat saldırısı da `checkReach`'ten geçtiği için (`features.ts`) aynı kurala uyar.
+   - (b) **Hasar yarıya:** batık yaratığa gelen her tür hasar yarıya iner (aşağı yuvarla). Model: on üç hasar türüne direnç
+     (`auras.ts` `auraResistOf`, `syncAuras`). Silah, büyü, nefes, alan ve yüzey hasarı aynı `damageProfile` yolundan geçer.
+   - **Çakışma:**
+     - K73c'nin su altı ateş direnci de bir direnç. Dirençler birikmediğinden (SRD) batık yaratığa ateş hasarı yarı olur,
+       dörtte bir olmaz.
+     - Zayıflık varsa direnç ve zayıflık birbirini götürür (sürüm 96 sırası) ⚠.
+     - Bağışıklık önceliklidir.
+     - Alternatif (uygulanmadı): ayrı bir ×½ çarpanla birikme. Bu durumda ateş dörtte bir olur, zayıflık tam hasar alır.
+       Kullanıcı isterse değişir.
+5. **Eski kayıt:** 126 ve altında zorunlu dalış, yakın dövüş şartı ve hasar yarılanması yok (`dalisCore.ts` `dalisSpec` 127
+   alanlarını siler). Kayıt sürümü değişmedi (yeni olay yok; yeni alan `economy.dalisZorunlu`).
+6. **Kod:** yaprak modül `src/battle/dalisCore.ts`. Reducer döngüsel içe aktarmasın diye `dalis.ts` veriyi buradan alır.
+   Test: `src/battle/alphazar127.test.ts`. `src/data/katalogF2.test.ts` Kadim Alfa'nın nefes türünü soğuk bekler.
+7. **Ölçüm:** %96 (126) → **%20** (127; 18 / 22), hedef 45–65, zor. Öneriler `harita/belgeler/DENGE.md` "ALPHAZAR-HAREKET-SETI".
+
+## ALPHAZAR-DALIS: Alphazar'ın bonus eylemli dalışı ve tepkiyle yakalama (2026-12-06; kural sürümü 126, kayıt sürümü 35)
+
+Kullanıcı onayı: mekanik donması bu iş için kalktı.
+
+1. **Mekanik** (`src/battle/dalis.ts`, sürüm kapısı `src/battle/dalisSurum.ts` `DALIS_VERSION` 126, veri `data/dalis.json`).
+   - Komut `dive` (bonus eylem) yalnız veride işaretli canavarda (`canavarlar`; şimdilik yalnız `alphawyrm`). Başka canavarda
+     reddedilir.
+   - Koşullar: derin su altıgeninde yüzeyde (irtifa 0), yüzme hızı var, bu turun eylemini kullanmış.
+   - Dalmadan önce erişimindeki her karşı taraf yaratığı (kendi yakın dövüş erişimi, 3B `gap3D`; sıra düzeninde), tepkisi
+     duruyorsa, karar verir (`askReaction`, tetik `dive`). Elle zar modunda soru `NeedReaction` ile gelir. Karar verirse
+     tepkisini harcar ve Athletics kontrolü atar (DC 18; olay `dive_grab`).
+   - İlk başarıda dalış iptal olur: bonus eylem harcanmış kalır, canavar yüzeydedir. Kimse başaramazsa canavar 5 ft dalar
+     (`altitude_changed`; mevcut K73c su altı).
+   - DC, beceri, derinlik ve yapay zekânın deneme eşiği (`yzEsik`: başarı olasılığı ≥ %25 ise dener) veride.
+2. **"Saldırı eylemini yapınca" yorumu:** eylemini kullanmış olması (`economy.action`) yeterli sayıldı ⚠. Saldırı dışı
+   eylemden sonra da dalabilir; Alphazar'ın yapay zekâsı eylemde zaten saldırır.
+3. **Grappled verilmedi:** SRD 5.2.1 yakalamada hedef yakalayandan en çok bir boy büyük olabilir. Gargantuan Alphazar'ı
+   Medium karakter yakalayamaz; kısa süreli Grappled bu kuralla çelişeceği için eklenmedi.
+4. **Yapay zekâ** (yalnız Alphazar): batıksa turunun başında yüzeye çıkar (`vertical_move` 0), saldırır, sonra dalar. K73e
+   `waterCommand65` (tehdit sürerken batık kalma) işaretli canavarda 126+'da çalışmaz. Parti tarafında yakalama denemesi
+   önerisi (`suggested`) `yzEsik`'e göre.
+5. **Kayıt sürümü 35:** yeni olay `dive_grab` (reducer durumu değiştirmez; günlükte satır). 3–34 yüklenir.
+6. **Eski kayıt:** 125 ve altında `dive` yok, yapay zekâ eski davranışta (`waterCommand65`).
+7. **Sınır:** Game Master'ın elle yönettiği Alphazar için savaş menüsünde "Dal" düğmesi yok; komut yalnız yapay zekâ ve
+   motordan. Gerekirse ayrı arayüz görevi.
+8. Testler: `src/battle/dalis.test.ts` (başarı, başarısızlık, elle zar sorusu + replay, tepkisiz/erişim dışı dalış, başka
+   canavar, 125 eski davranış, YZ).
+9. **Ölçüm** (100 tohum, k18-fighter / k18-wizard): önce (125) %97 / %99, sonra (126) %94 / %98. Hedef %45–65'in dışında;
+   düşman listesi ya da senaryo haritası önerisi `harita/belgeler/DENGE.md` "ALPHAZAR-DALIS" notunda, uygulanmadı.
 ## HAVA-H2: hava sprite'ları oyuna bağlandı (2026-12-05; yalnız görsel, kural/kayıt sürümü ve olay değişmedi)
 
 - Kaynak: kullanıcının hazır 11 JPG'si (`assets-ham/efekt-v2/hazir/`, depo dışı). `npm run hava-sprite [-- --kaynak <klasör>]`

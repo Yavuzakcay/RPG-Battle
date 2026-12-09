@@ -558,6 +558,7 @@ export const TR_EXTRA = {
       corpse: (a: string) => `Yutan öldü: ${a} artık Restrained değil; sonraki turunda cesetten çıkabilir.`,
       exited: (a: string) => `${a} 5 ft hareketle cesetten çıktı, Prone.`,
     } as Record<string, (a: string, by: string) => string>,
+    diveGrab: (a: string, b: string, skill: string, d20: string, total: number, dc: number, ok: boolean) => `${a}, dalan ${b} yaratığını yakalamaya çalıştı: ${skill} zar ${d20}, toplam ${total} / DC ${dc}: ${ok ? 'tuttu, dalış durdu' : 'tutamadı'}.`,
     grappleEscape: (a: string, skill: string, d20: string, total: number, dc: number, ok: boolean) => `${a} kaçmaya çalıştı: ${skill} zar ${d20}, toplam ${total} / DC ${dc}: ${ok ? 'kurtuldu' : 'kurtulamadı'}.`,
   },
   battle: {

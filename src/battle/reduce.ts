@@ -2,6 +2,7 @@
  * Olayları duruma uygular. Saf fonksiyondur: aynı olaylar aynı sırayla uygulanınca
  * her cihazda ve sunucuda tamamen aynı durum çıkar.
  */
+import { dalisSpec } from './dalisCore';
 import { b94On, weaponBase } from './b94Surum';
 import { sourceDown } from './sourceDown';
 import nesneAgirlik from '../../data/nesne-agirlik.json';
@@ -664,6 +665,12 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
             // Görev B94 (94+): Horde Breaker'ın "bu tur saldırmadığın" ve "aynı silah" şartları.
             ...(b94On(state) ? { attackedIds: [...new Set([...(att.economy.attackedIds ?? []), event.targetId])], lastWeapon: weaponBase(event.label) } : {}) } } : {}),
         });
+      }
+      // Görev ALPHAZAR-HAREKET-SETI (127+): işaretli canavar kendi turunda yakın dövüş saldırısı yaptı: turu dalmadan bitemez.
+      const diver = next.combatants[event.actorId];
+      if (diver && !event.opportunity && next.order[next.turnIndex] === diver.id && dalisSpec(next, diver)?.zorunluDalis
+        && diver.attacks.some((a) => a.name === event.label && !a.ranged) && !diver.economy.dalisZorunlu) {
+        next = withCombatant(next, diver.id, { economy: { ...diver.economy, dalisZorunlu: true } });
       }
       next = refreshRage(next, event.actorId, event.targetId);
       // Yakın dövüş silah isabeti: bu tur smite büyüleri bu hedefe yapılabilir.
@@ -1762,6 +1769,7 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
       return { ...state, combatants: { ...state.combatants, [c.id]: { ...rest, conditions: c.conditions.filter((x) => !drop.includes(x)) } } };
     }
     case 'grapple_escape':
+    case 'dive_grab':
       return state;
     case 'condition_ended': {
       const c = state.combatants[event.targetId];
