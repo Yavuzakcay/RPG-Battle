@@ -340,6 +340,12 @@ function withEffects(state: BattleState, id: string, effects: DamageEffect[]): B
       const h = next.combatants[id];
       if (h?.effects) next = withCombatant(next, id, { effects: h.effects.map((x) => (x.id === e.effectId && x.reduce ? { ...x, reduce: { ...x.reduce, spent: true } } : x)) });
     }
+    // Görev GEM-IMZA-HAREKET (130+): kalkanın kalanı; kırılınca biter.
+    if (e.kind === 'gem_kalkan') {
+      const h = next.combatants[id];
+      if (h?.effects) next = e.left > 0 ? withCombatant(next, id, { effects: h.effects.map((x) => (x.id === e.effectId ? { ...x, gemKalkan: e.left } : x)) })
+        : dropEffects(next, id, (x) => x.id === e.effectId);
+    }
     if (e.kind === 'concentration' && !e.success) next = endConcentration(next, id);
     // Görev B3: hasarla yeniden save başarılı (Hideous Laughter): etki ve verdiği durumlar biter.
     if (e.kind === 'effect_save' && e.success) next = dropEffects(next, id, (x) => x.id === e.effectId);

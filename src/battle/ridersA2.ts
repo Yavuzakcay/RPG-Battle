@@ -7,6 +7,7 @@
  * (`swallowedBy`, monsterAbilities.ts) ve Corrosive Form cezası (`corroded`). Çağrı yeri `riderConditionEvents` (isabet,
  * tek hedefli save ve alan save'i yolları) ve hasar eklentisi için `withA2Extras`/`a2AreaDamage`. Saf.
  */
+import { omegaNoHealDropped } from './gemImzaCore';
 import { gucOf } from './katalog109Data';
 import { karar104On } from './karar104Surum';
 import { ws92On } from './ws92Surum';
@@ -73,7 +74,9 @@ export const A2_RIDERS = (data as unknown as { ekler: Record<string, A2Spec> }).
 export function a2Of(state: Pick<BattleState, 'kuralSurumu'>, monsterId: string | undefined, attackName: string): A2Spec | undefined {
   const a0 = monsterId && ridersA2On(state) ? A2_RIDERS[`${monsterId}:${attackName}`] : undefined;
   // Görev KATALOG-GUC-TAM (109+): katalog canavarlarının A2 ekleri `data/katalog-gucler.json` `ekler` (aynı biçim).
-  const k = gucOf(state, monsterId)?.ekler?.[attackName] as A2Spec | undefined;
+  const k0 = gucOf(state, monsterId)?.ekler?.[attackName] as A2Spec | undefined;
+  // Görev GEM-IMZA-HAREKET (130+): Omega nefesinin iyileşme engeli Gamma'nın imzasına taşındı (yalnız en yüksek can düşüşü kalır).
+  const k = k0?.effect?.noHeal && omegaNoHealDropped(state, monsterId) ? (({ effect: _e, ...r }) => r as A2Spec)(k0) : k0;
   const a = k ? { ...(a0 ?? {}), ...k } as A2Spec : a0;
   // Görev WS92: sonradan eklenen ek, kaydındaki kural sürümünden önceki savaşta yok sayılır (`surum`).
   return a && (a.surum ?? 0) > ruleVersion(state) ? undefined : a;
