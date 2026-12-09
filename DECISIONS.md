@@ -174,6 +174,71 @@ Testler `src/battle/havaEk.test.ts`.
 **Açık not (TAM-TEST öncesi ayrı inceleme):** k18-wizard partisi Alphazar'a karşı bir savaşı tur sınırına yakın uzatıyor (olası
 kilitlenme ya da etkisiz tur döngüsü): "önce" koşusu 3,3 saat sürdü ve bir savaş zaman aşımına düştü (z1); aynı koşu "sonra"
 20 dakikada bitti. k18-fighter aynı işi 12–18 dakikada yapıyor.
+## DERINLIKLER-GERI-AL: Derinlikler üç harita eski hâline döndü, yeni Kripta Kompleksi tasarımı için ayrı iş (2026-12-06; kural ve kayıt sürümü değişmedi)
+
+- Yalnız Lav Salonu'nun v2 görseli onaylıydı. Maden Ocağı, Mezar Labirenti, Mantar Mağarası'nın görseli, webp'si, zemini
+  (`tiles`), `duzeltme/` ve `onizleme/` dosyaları ve harita JSON'unun görselle değişen alanları (başlangıçlar, nesneler, hedefler,
+  yüzeyler, notlar) HEAD'e döndü (dosya dosya `git show HEAD:<dosya>`); DERINLIKLER-BAGLA hâli yedekte:
+  `D:\Yavuz\Projeler\RPG-Battlessets-ham\harita-v2\derinlikler\geri-alinan\`. Üretici (`scripts/derinlikler-haritalar.py`)
+  üç harita için eski bloklarla, Lav için v2 bloğuyla; üç harita yeniden üretilince zemin HEAD ile aynı çıkıyor.
+- Görselden bağımsız bağlar korundu, uçları eski zemine göre (1 tabanlı; `scripts/k18-kat-merdiveni.py`):
+
+  | Harita JSON'u | `floorLink` | Not |
+  |---|---|---|
+  | `derinlikler-magara-karakol.json` | merdiven 15,9–16,9 → Mezar Labirenti (varış 2–4,8–9) | **geçici floorLink**; ETKILESIM-1'de raylı maden arabası yerini alır, başka geçiş yok |
+  | `derinlikler-magara-karakol.json` | sol üst köşe duvarı 2,2 → Lav Salonu (varış 19–20,5–7); nesne `lav-kapisi` | `bayrak: mora-oldu` |
+  | `derinlikler-mezar-labirenti.json` | batı 2,8–2,9 → Maden Ocağı (varış 14–19,10) | HEAD'deki bağ |
+  | `derinlikler-mezar-labirenti.json` | doğu kapısı 31,14–31,15 → Mantar Mağarası (varış batı başlangıcı) | |
+  | `derinlikler-mantar-magarasi.json` | batı başlangıcı 1,8–1,9 → Mezar Labirenti (varış 27–31,13–15) | |
+  | `derinlikler-lav-salonu.json` | doğu rün duvarı 21,6 → Maden Ocağı (varış 2–5,3–5); nesne `lav-kapisi` | `bayrak: mora-oldu`, v2 zemini |
+
+- Mantar sandığı (mimic) → yeraltı zindan zinciri bu işte yok (hiçbir dosyaya yazılmadı; YERALTI-ZINDAN-3-BAGLA görselleri bekliyor).
+  Bağ uçları yeni görseller gelince ayrı işte yeniden yerleşecek.
+- Testler: `k18h4`, `srdD2`, `srdD2Regresyon` HEAD'e döndü (eski altın aynen geçiyor: üç harita ve motor değişikliği eski davranışta);
+  `genis` yalnız Lav kapısı satırı; `derinliklerBagla` eski uçlarla.
+- Yan bulgu: `node scripts/hava-eski.mjs` Windows'ta `URL.pathname` yüzünden açılmıyordu (`fileURLToPath` ile düzeltildi); üretici
+  yeniden çalıştıktan sonra efekt girdilerini `data/hava-eski.json`'a ikinci kez ekliyor (idempotent değil). Bu işte dosya HEAD'e
+  döndürüldü; betik düzeltmesi ayrı iş.
+
+## DERINLIKLER-BAGLA: Derinlikler'in dört haritası v2 görselleriyle, kat bağları ve Mora kapısı (2026-12-06; kural ve kayıt sürümü değişmedi)
+
+> DERINLIKLER-GERI-AL ile kısmen geri alındı: yalnız Lav Salonu v2'de kaldı; aşağıdaki tablo ve sapmalar yalnız Lav ve motor için geçerli.
+
+- **Görseller ve boyut:** v2 görselleri `assets-ham/harita-v2/derinlikler/` → `harita/derinlikler/gorsel/<ad>.jpg` (q90) → `npm run
+  harita-gorsel` (ortadan kırpma: 2592×1632'den 16 px, Lav 2624×1600'den 12 px). Boyutlar aynı: Maden Ocağı, Mezar Labirenti,
+  Mantar Mağarası 31×17, Lav Salonu 21×11. Mantar 31×17 kaldı: görselin oranı (1,588) 31×17'nin (1,568) en yakın kademesi, 21×11
+  (1,625) mağaranın ayrıntısını yarıya düşürürdü. Kimlikler aynı.
+- **Zemin:** `harita-zemin` k-means önerisi bu görsellerde işe yaramadı (her yer `.`); zemin `duzeltme/<ad>.json` `satirlar`ında
+  bütün satırlar elle, ızgara bindirmesiyle (siyah = duvar `s`). Mezar Labirenti'nin sol üst mezar odası kapısız: üretici ulaşılmaz
+  diye duvara çevirir.
+- **Bağlantı tablosu** (1 tabanlı [sütun, satır]; `scripts/k18-kat-merdiveni.py`, kural `floorLink`):
+
+  | Nereden | `at` | Nereye | `arrive` | Not |
+  |---|---|---|---|---|
+  | Maden Ocağı | 21,16–21,17 (rayların ucu) | Mezar Labirenti | 3,9 3,10 4,10 2,9 4,11 3,11 (sol uç) | **geçici floorLink**: ETKILESIM-1'de maden arabası/ray nesnesi yerini alır; ilk inişte 3 iskelet + 1 gulyabani (`enemyAt` 17,11 16,13 12,9 19,8) |
+  | Mezar Labirenti | 2,7–2,8 (sarı kapı, merdiven) | Maden Ocağı | 21,15 20,15 22,15 20,16 22,16 21,14 | |
+  | Mezar Labirenti | 31,15–31,16 (GD mağara ağzı) | Mantar Mağarası | 3,10 3,9 2,10 3,11 4,11 2,11 | |
+  | Mantar Mağarası | 1,9–2,9 (merdivenli giriş) | Mezar Labirenti | 29,15 29,16 30,14 28,15 28,16 30,17 | |
+  | Maden Ocağı | 13,2 (sol üst mağara ağzı) | Lav Salonu | 20,6 20,5 20,7 19,6 19,5 19,7 | `bayrak: mora-oldu` |
+  | Lav Salonu | 21,6 (doğu rün duvarı) | Maden Ocağı | 13,3 12,3 14,3 13,4 12,4 14,4 | `bayrak: mora-oldu` |
+
+- **Mora kapısı:** bayrak adı `mora-oldu` (kullanıcı kararı; seferde/Serüvende Mora'nın ölüm bayrağı ve haritası yoktu). Kapı
+  altıgeni haritada duvar (`s`); `lav-kapisi` kapı nesnesi (`bayrak: mora-oldu`, açık) ve iki `floorLink` yalnız savaşın bayrakları
+  `mora-oldu` içeriyorsa vardır: nesne kurulur, altıgen geçit (`o`) olur, bağ açılır (`buildMapState`/`presetObjects` `flags`,
+  `floors.ts` `floorLinksOf`). Bayrak savaşa yolculuk/Serüven bayraklarından girer (`startBattle`/`createMapBattle` `flags`,
+  `journeyBattleSession`, `seruvenBattle`; başlangıç olayının içinde, replay aynı). Bayrağı henüz kimse koymuyor (Mora savaşı ve
+  ölüm bayrağı ayrı görev). `hiddenObjects` (yakınlık/Algı) kullanılmadı: kapı Mora ölmeden görünmez ve geçilmez olmalıydı.
+- **Motor (sürümsüz):** bir haritada birden çok `floorLink` (savaşçının durduğu `at` seçilir; tek bağlı haritada eskisiyle aynı),
+  isteğe bağlı `bayrak` ve `enemyAt` (ilk inişte gelen düşmanların çıkışı; yoksa eski sağ kenar ortası). `floorLink` yalnız
+  Derinlikler'de; kural sürümü artırılmadı. ⚠ Yarıda kalmış eski Derinlikler savaşı kayıtları eski zemini taşır, kurallar ise canlı
+  harita verisinden okunur: yeni bağ koordinatları eski zemine düşebilir.
+- **Sapmalar:** sefer kenarı `mezar → lav` (`seferler.json`) ve Serüven düğümleri aynen kaldı; ek görevdeki Lav ↔ Maden Ocağı bağı
+  yalnız harita içi kat bağı. Mezar Labirenti'nin eski batı çıkışı hedefi (`mezar-bati`) kalktı (batı artık Maden Ocağı'na kat bağı);
+  hedef VEYA iki seçenek. `who: all` ulaşma hedeflerinde altıgen sayısı 6'ya çıktı (eski 2–3 altıgenli hedefe 5 kişilik parti
+  sığmıyordu, simde 20 tur berabere). Maden Ocağı'nın eski parmaklık kapısı ve iç mangalı görselde olmadığı için yok.
+- **Test güncellemeleri:** `k18h4`, `srdD2` (yeni merdiven/rayların ucu koordinatları), `genis` (iki hedef seçeneği, Lav kapısı),
+  `srdD2Regresyon` `derin-karakol` sürüm 87 altını yeniden ölçüldü (harita verisi değişti, motor değil: 1 tohum `98aa1a46ccb3`,
+  3 tohum `425f44e85ad2`). Yeni `src/battle/derinliklerBagla.test.ts` (dört bağ, iki yön, replay; Mora kapısı bayraklı/bayraksız).
 
 ## HAVA-H3: hava mekaniği ve eski hava kurallarının tek yere taşınması (2026-12-05; kural sürümü 125, kayıt sürümü 34, değişmedi)
 

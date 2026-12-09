@@ -1,7 +1,8 @@
 /**
  * Kuyruk 18 H4: savaş içi kat değişimi (Derinlikler merdiveni). Harita kuralı `floorLink` (varyantta; kural sürümü 15,
  * Game Master anahtarı): `at` merdiven altıgenleri (1 tabanlı [sütun, satır]), `to`/`toVariant` öbür kat, `arrive`
- * öbür kattaki iniş altıgenleri, `enemies` öbür katta ilk inişte gelen düşmanlar (canavar kimliği → sayı).
+ * öbür kattaki iniş altıgenleri, `enemies` öbür katta ilk inişte gelen düşmanlar (canavar kimliği → sayı; DERINLIKLER-BAGLA:
+ * isteğe bağlı `enemyAt` yerleşme çıkışı, `bayrak` yalnız o savaş bayrağıyla açılan bağ; bir haritada birden çok bağ).
  *
  * Merdivendeki parti üyesi `change_floor` ile bütün partiyi (ölü olmayan parti savaşçıları ve çağrıları) öbür kata
  * taşır: tek savaş durumu, tek inisiyatif sırası. Etkin kat `state.map`; bırakılan katın haritası `state.floors[id]`
@@ -15,26 +16,43 @@ import { environmentFor, getMap } from '../map/maps';
 import { getMonster } from '../data';
 import { buildMapState, combatantFromMonster } from './create';
 import { fail, finish, type CommandResult } from './common';
-import { ruleOf } from './maprules';
+import { activeRules } from './maprules';
 import { moveCostFn, speedHexes } from './movement';
 import type { BattleEvent, BattleState, Combatant } from './types';
 import { lateMonster } from './monsterSetup';
 
-export interface FloorLink { to: string; toVariant?: string; at: Offset[]; arrive: Offset[]; enemies?: Record<string, number> }
+export interface FloorLink { to: string; toVariant?: string; at: Offset[]; arrive: Offset[]; enemies?: Record<string, number>; bayrak?: string;
+  /** DERINLIKLER-BAGLA: ilk inişte gelen düşmanların yerleşme çıkışı (yoksa eskisi gibi sağ kenarın ortası). */ enemyAt?: Offset[] }
 
 const toOffset = (h: unknown): Offset | null => (Array.isArray(h) && typeof h[0] === 'number' && typeof h[1] === 'number' ? { col: h[0] - 1, row: h[1] - 1 } : null);
 
-/** Etkin katın merdiven bağı (kural yoksa, kapalıysa ya da eski sürümde null). */
-export function floorLinkOf(state: BattleState): FloorLink | null {
-  const r = ruleOf(state, 'floorLink');
-  if (!r || typeof r.to !== 'string') return null;
+/**
+ * DERINLIKLER-BAGLA: etkin katın bütün merdiven bağları (bir haritada birden çok `floorLink`; her biri ayrı `at`).
+ * `bayrak`lı bağ yalnız savaşın bayrakları onu içeriyorsa vardır (ör. Mora ölünce açılan Lav kapısı `mora-oldu`).
+ * Tek bağlı haritada eskisiyle aynı (kural sürümü değişmedi).
+ */
+export function floorLinksOf(state: BattleState): FloorLink[] {
   const list = (v: unknown) => (Array.isArray(v) ? v.map(toOffset).filter((x): x is Offset => !!x) : []);
-  return { to: r.to, ...(typeof r.toVariant === 'string' ? { toVariant: r.toVariant } : {}), at: list(r.at), arrive: list(r.arrive),
-    ...(r.enemies && typeof r.enemies === 'object' ? { enemies: r.enemies as Record<string, number> } : {}) };
+  return activeRules(state).filter((r) => r.id === 'floorLink' && typeof r.to === 'string'
+    && (typeof r.bayrak !== 'string' || (state.flags ?? []).includes(r.bayrak)))
+    .map((r) => ({ to: r.to as string, ...(typeof r.toVariant === 'string' ? { toVariant: r.toVariant } : {}), at: list(r.at), arrive: list(r.arrive),
+      ...(r.enemies && typeof r.enemies === 'object' ? { enemies: r.enemies as Record<string, number> } : {}),
+      ...(typeof r.bayrak === 'string' ? { bayrak: r.bayrak } : {}),
+      ...(Array.isArray(r.enemyAt) ? { enemyAt: list(r.enemyAt) } : {}) }));
+}
+
+/** Etkin katın merdiven bağı: savaşçı verilirse onun durduğu bağ, yoksa ilk bağ (kural yoksa, kapalıysa ya da eski sürümde null). */
+export function floorLinkOf(state: BattleState, actor?: Combatant): FloorLink | null {
+  const links = floorLinksOf(state);
+  if (actor?.pos) {
+    const at = links.find((l) => l.at.some((h) => hexKey(h) === hexKey(actor.pos as Offset)));
+    if (at) return at;
+  }
+  return links[0] ?? null;
 }
 
 export function changeFloorProblem(state: BattleState, actor: Combatant): string | null {
-  const link = floorLinkOf(state);
+  const link = floorLinkOf(state, actor);
   if (!link) return 'Burada kat merdiveni yok.';
   if (actor.side !== 'party' || actor.summon) return 'Merdiveni yalnızca parti üyesi kullanır.';
   if (!actor.pos || !link.at.some((h) => hexKey(h) === hexKey(actor.pos as Offset))) return 'Merdiven altıgeninde değilsin.';
@@ -62,12 +80,12 @@ function landing(s: BattleState, start: Offset[], count: number, mover: Combatan
 export function executeChangeFloor(state: BattleState, actor: Combatant, rng: Rng): CommandResult {
   const why = changeFloorProblem(state, actor);
   if (why) return fail(why);
-  const link = floorLinkOf(state) as FloorLink;
+  const link = floorLinkOf(state, actor) as FloorLink;
   const from = state.map?.id as string;
   const stored = state.floors?.[link.to];
   const m = getMap(link.to, link.toVariant ? { variantId: link.toVariant } : {});
   const variantId = link.toVariant ?? m.variants[0]?.id ?? '';
-  const map = stored ?? buildMapState(m, variantId, state.map?.ruleToggles ?? {}, state.map?.ruleParams, undefined, state.kuralSurumu ?? 1);
+  const map = stored ?? buildMapState(m, variantId, state.map?.ruleToggles ?? {}, state.map?.ruleParams, undefined, state.kuralSurumu ?? 1, state.flags ?? []);
   const env = environmentFor(m, variantId);
   // Taşınanlar: ölü olmayan parti savaşçıları ve çağrıları (bu kattakiler).
   const here = Object.values(state.combatants).filter((c) => !c.offFloor);
@@ -82,7 +100,7 @@ export function executeChangeFloor(state: BattleState, actor: Combatant, rng: Rn
   // İlk inişte gelen düşmanlar: iniş yerinden en uzak boş altıgenlere, inisiyatifleri burada atılır.
   const added: Combatant[] = [];
   if (!stored && link.enemies) {
-    const pool = landing(probe, [{ col: (map.tiles[0]?.length ?? 1) - 2, row: Math.floor(map.tiles.length / 2) }], Object.values(link.enemies).reduce((a, b) => a + b, 0) * 3, actor, taken)
+    const pool = landing(probe, link.enemyAt?.length ? link.enemyAt : [{ col: (map.tiles[0]?.length ?? 1) - 2, row: Math.floor(map.tiles.length / 2) }], Object.values(link.enemies).reduce((a, b) => a + b, 0) * 3, actor, taken)
       .sort((a, b) => Math.min(...link.arrive.map((x) => distance(x, b))) - Math.min(...link.arrive.map((x) => distance(x, a))));
     let n = 0;
     for (const [id, count] of Object.entries(link.enemies)) {
