@@ -1,6 +1,6 @@
 # V2 harita envanteri (Görev V2-HARITA-INCELEME)
 
-Yalnız ölçüm; hiçbir harita, görsel, veri ya da kod değişmedi. Tarih 2026-12-05, dal `birlesik`. Makine okunur tablo: `v2-harita-envanter.csv` (varyant başına bir satır). Hex bağımlılıkları: `V2-HEX-BAGIMLILIK.md`.
+Yalnız ölçüm; hiçbir harita, görsel, veri ya da kod değişmedi. Tarih 2026-12-05, dal `birlesik`. Bölüm 6 (v2 görselleri, `v2_*` CSV sütunları) Görev V2-HARITA A, 2026-12-10. Makine okunur tablo: `v2-harita-envanter.csv` (varyant başına bir satır). Hex bağımlılıkları: `V2-HEX-BAGIMLILIK.md`.
 
 Yöntem: `harita/*/*.json` (belgeler ve _ortak hariç) betikle okundu (betik depoya girmedi). Zemin harfi anlamları `src/map/terrain.ts`. Kullanım izi yapısal kaynaklardan: `data/sim-senaryolar.json` (senaryo → harita), `data/seferler.json`, `data/seruven.json` (`scenario`, `sefer`, `gece`), `data/yerlesim.json`, `data/hapishane.json`, `data/bolge-karsilasma.json`, `data/sim-boss.json`, `data/sim-a2.json`, `data/ses.json` `maps`, `data/efekt-baglama.json` `su`; testler `src/**/*.test.ts(x)` içinde kimlik/senaryo adının geçtiği dosya sayısı (kaba; kısa kimliklerde `col`, `orman`, `magara`, `volkan` sayı şişkindir).
 
@@ -250,3 +250,138 @@ Gruplar envanterden (öncelik D > E > C > B > A; bir harita tek gruba yazılır,
 - Prompt'u olmayan 21 varyant için (klasik 15×7 + kale-taht-salonu) prompt taslakları yazmak; mevcut 71 prompt'u 50–59° kamera şartnamesine göre gözden geçirmek.
 - Her bölgenin kaynak görsellerinin (`harita/<bolge>/gorsel/`) eksiklerini (20 varyant kaynaksız) kapatmak ya da kaldırma kararını beklemek.
 - `npm run harita-zemin` aracını v2 ızgara parametresiyle (hex boyutu) çalışacak şekilde tasarlamak için gereksinim yazmak (`harita/_ortak/zemin-renkleri.json` mevcut).
+
+## 6. V2 görselleri (Görev V2-HARITA A, Aşama 0)
+
+Kaynak: `assets-ham/harita-v2/<bolge>/` (depo dışı). Tarih 2026-12-10, dal `v2-harita-a`. `greybox/`, `kroki/`, `geri-alinan/` alt klasörleri sayılmadı. **Açı** kameranın yere göre yükselişi (90 = tam tepeden), gözle tahmin ±10°. **Düzenli** = tek düz zemin düzlemi, 4 köşe homografisi yeter; "hayır" = çok düzeyli/uçurum/düzensiz dış sınır (yükseklik, rampa ya da maske poligonu gerekir). **v1 JSON** = `harita/<bolge>/<ad>.json` var mı; **ızgara** = `harita/<bolge>/izgara/<kimlik>.json` (Aşama 1) var mı. Sunaklar (26), Malek (7) ve Mezar Labirenti 3D'de kaldı: listede yok. CSV'de aynı bilgi `v2_*` sütunlarında (v1 varyant satırına bağlı; bağlanmayanlar dosyanın sonunda ayrı satır, v1 sütunları boş).
+
+| ölçü | değer |
+|---|---|
+| v2 harita görseli (sayılan) | 110 |
+| harita | 84 |
+| alt durum (kademe, kapı/portal) | 10 |
+| taslak / eski deneme | 12 |
+| diyorama (savaş haritası değil) | 4 |
+| düzenli (harita + alt durum) | 55 |
+| v1 karşılığı olmayan harita görseli | 14 |
+| v2 görseli olmayan v1 varyantı | 25 |
+| ızgara taslağı olan (Aşama 1 pilotu) | 4 görsel, 3 harita |
+
+| v2 görseli | tür | açı | düzenli | boyut | oran | v1 karşılığı | v1 JSON | ızgara | durum | not |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `bataklik/batak-adalar-gece.jpg` | harita | 45° | evet | 2576×1571 | 1.64 | batak-adalar/gece | evet | hayır | görsel var, ızgara yok |  |
+| `bataklik/batak-adalar.jpg` | harita | 45° | evet | 2576×1571 | 1.64 | batak-adalar/gunduz | evet | hayır | görsel var, ızgara yok |  |
+| `bataklik/batak-cukur-gece.jpg` | harita | 50° | evet | 2576×1571 | 1.64 | batak-cukur/gece | evet | hayır | görsel var, ızgara yok |  |
+| `bataklik/batak-cukur.jpg` | harita | 50° | evet | 2576×1571 | 1.64 | batak-cukur/gunduz | evet | hayır | görsel var, ızgara yok | çukur kenarı tek basamak |
+| `bataklik/batak-kale-gece.jpg` | harita | 45° | evet | 2576×1571 | 1.64 | batak-kale/gece | evet | hayır | görsel var, ızgara yok |  |
+| `bataklik/batak-kale.jpg` | harita | 45° | evet | 2576×1571 | 1.64 | batak-kale/gunduz | evet | hayır | görsel var, ızgara yok | yıkık sur ince duvar |
+| `bataklik/batak-kamp-gece.jpg` | harita | 50° | evet | 2576×1571 | 1.64 | batak-kamp/gece | evet | hayır | görsel var, ızgara yok |  |
+| `bataklik/batak-kamp.jpg` | harita | 50° | evet | 2576×1571 | 1.64 | batak-kamp/gunduz | evet | hayır | görsel var, ızgara yok |  |
+| `buzul/buzul-acik-gece.jpg` | harita | 50° | evet | 2576×1571 | 1.64 | buzul-acik/gece | evet | hayır | görsel var, ızgara yok |  |
+| `buzul/buzul-acik.jpg` | harita | 50° | evet | 2576×1571 | 1.64 | buzul-acik/gunduz | evet | hayır | görsel var, ızgara yok | yarıklar |
+| `buzul/buzul-kamp-gece.jpg` | harita | 55° | hayır | 2576×1571 | 1.64 | buzul-kamp/gece | evet | hayır | görsel var, ızgara yok |  |
+| `buzul/buzul-kamp.jpg` | harita | 55° | hayır | 2576×1571 | 1.64 | buzul-kamp/gunduz | evet | hayır | görsel var, ızgara yok | uçurum + şelale, iki düzey |
+| `buzul/buzul-kayalik-gece.jpg` | harita | 60° | hayır | 2576×1571 | 1.64 | buzul-kayalik/gece | evet | hayır | görsel var, ızgara yok |  |
+| `buzul/buzul-kayalik.jpg` | harita | 60° | hayır | 2576×1571 | 1.64 | buzul-kayalik/gunduz | evet | hayır | görsel var, ızgara yok | kaya kütleleri yükselti |
+| `buzul/buzul-tapinak-gece.jpg` | harita | 75° | evet | 2576×1571 | 1.64 | buzul-tapinak/gece | evet | hayır | görsel var, ızgara yok |  |
+| `buzul/buzul-tapinak.jpg` | harita | 75° | evet | 2576×1571 | 1.64 | buzul-tapinak/gunduz | evet | hayır | görsel var, ızgara yok | neredeyse tepeden |
+| `col/col-ejder-mezari-gece.jpg` | harita | 40° | evet | 2576×1622 | 1.588 | — (yeni: `col-ejder-mezari`) | hayır | hayır | görsel var, ızgara yok | v1 karşılığı yok (yeni) |
+| `col/col-ejder-mezari.jpg` | harita | 40° | evet | 2576×1622 | 1.588 | — (yeni: `col-ejder-mezari`) | hayır | hayır | görsel var, ızgara yok | v1 karşılığı yok (yeni) |
+| `col/col-gemi-enkazi-gece.jpg` | harita | 40° | evet | 2576×1571 | 1.64 | col-gemi-enkazi/gece | evet | hayır | görsel var, ızgara yok |  |
+| `col/col-gemi-enkazi.jpg` | harita | 40° | evet | 2576×1571 | 1.64 | col-gemi-enkazi/gunduz | evet | hayır | görsel var, ızgara yok |  |
+| `col/col-kanyon-nehri-gece.jpg` | harita | 45° | hayır | 2576×1571 | 1.64 | col-kanyon-nehri/gece | evet | hayır | görsel var, ızgara yok |  |
+| `col/col-kanyon-nehri.jpg` | harita | 45° | hayır | 2576×1571 | 1.64 | col-kanyon-nehri/gunduz | evet | hayır | görsel var, ızgara yok | kanyon duvarı üst kenarda |
+| `col/col-klasik.jpg` | harita | 45° | evet | 2576×1438 | 1.791 | col/gunduz | evet | hayır | görsel var, ızgara yok | akşam görseli yok |
+| `col/col-sutun-harabesi-gece-kapali.jpg` | alt-varyant | 40° | evet | 2576×1571 | 1.64 | col-sutun-harabesi/gece | evet | hayır | görsel var, ızgara yok (alt durum görseli) | kapı kapalı durumu (v1 varyantı yok) |
+| `col/col-sutun-harabesi-gece-portal.jpg` | alt-varyant | 40° | evet | 2576×1571 | 1.64 | col-sutun-harabesi/gece | evet | hayır | görsel var, ızgara yok (alt durum görseli) | portal açık durumu (v1 varyantı yok) |
+| `col/col-sutun-harabesi-gece.jpg` | harita | 40° | evet | 2576×1571 | 1.64 | col-sutun-harabesi/gece | evet | hayır | görsel var, ızgara yok |  |
+| `col/col-sutun-harabesi.jpg` | harita | 40° | evet | 2576×1571 | 1.64 | col-sutun-harabesi/gunduz | evet | hayır | görsel var, ızgara yok |  |
+| `col/col-vaha-gece.jpg` | harita | 45° | evet | 2576×1571 | 1.64 | col-vaha/gece | evet | hayır | görsel var, ızgara yok |  |
+| `col/col-vaha.jpg` | harita | 45° | evet | 2576×1571 | 1.64 | col-vaha/gunduz | evet | hayır | görsel var, ızgara yok |  |
+| `col/col-yeralti-nehri.jpg` | harita | 60° | hayır | 2576×1571 | 1.64 | yeralti-nehri/gunduz | evet | hayır | görsel var, ızgara yok | siyah dış alan maske dışı |
+| `dag/dag-arena-v1.jpg` | taslak | 50° | hayır | 2480×1664 | 1.49 | — (yeni: `dag-arena`) | hayır | hayır | taslak / eski deneme | basamaklı tribün; kum zemini düz |
+| `dag/dag-arena-v2-heybetli.jpg` | taslak | 50° | hayır | 2480×1664 | 1.49 | — (yeni: `dag-arena`) | hayır | hayır | taslak / eski deneme |  |
+| `dag/dag-arena-v3-kum-desenli.jpg` | taslak | 50° | hayır | 2480×1664 | 1.49 | — (yeni: `dag-arena`) | hayır | hayır | taslak / eski deneme |  |
+| `dag/dag-karakol-gece.jpg` | harita | 50° | hayır | 2576×1602 | 1.608 | dag-karakol/gece | evet | hayır | görsel var, ızgara yok |  |
+| `dag/dag-karakol.jpg` | harita | 50° | hayır | 2576×1571 | 1.64 | dag-karakol/gunduz | evet | hayır | görsel var, ızgara yok | uçurum kenarı |
+| `dag/dag-kayalik-gece.jpg` | harita | 50° | hayır | 2576×1571 | 1.64 | dag-kayalik/gece | evet | hayır | görsel var, ızgara yok |  |
+| `dag/dag-kayalik.jpg` | harita | 50° | hayır | 2576×1571 | 1.64 | dag-kayalik/gunduz | evet | hayır | görsel var, ızgara yok | sırt + uçurum |
+| `dag/dag-kopru-gece.jpg` | harita | 55° | hayır | 2576×1571 | 1.64 | dag-kopru/gece | evet | hayır | görsel var, ızgara yok |  |
+| `dag/dag-kopru.jpg` | harita | 55° | hayır | 2576×1571 | 1.64 | dag-kopru/gunduz | evet | hayır | görsel var, ızgara yok | yarık + asma köprü |
+| `dag/dag-nobetci-gece.jpg` | harita | 50° | hayır | 2576×1571 | 1.64 | dag-nobetci/gece | evet | hayır | görsel var, ızgara yok |  |
+| `dag/dag-nobetci.jpg` | harita | 50° | hayır | 2576×1571 | 1.64 | dag-nobetci/gunduz | evet | hayır | görsel var, ızgara yok | uçurum, sis |
+| `deniz/deniz-acik-alttan-bakis.jpg` | taslak | 25° | evet | 2480×1664 | 1.49 | — (yeni: `deniz-acik`) | hayır | hayır | taslak / eski deneme | önceki deneme; su-alti-gunduz ile aynı sahne |
+| `deniz/deniz-acik-su-alti-gece.jpg` | harita | 25° | evet | 2480×1664 | 1.49 | — (yeni: `deniz-acik`) | hayır | evet | Aşama 1 pilotu: ızgara taslağı (onay bekliyor) | Aşama 1 pilotu (gece) |
+| `deniz/deniz-acik-su-alti-gunduz.jpg` | harita | 25° | evet | 2480×1664 | 1.49 | — (yeni: `deniz-acik`) | hayır | evet | Aşama 1 pilotu: ızgara taslağı (onay bekliyor) | alttan bakış; ızgara su yüzeyi (tavan) düzleminde; Aşama 1 pilotu |
+| `deniz/deniz-acik-su-alti-yan-gorunum.jpg` | taslak | 5° | hayır | 2480×1664 | 1.49 | — (yeni: `deniz-acik`) | hayır | hayır | taslak / eski deneme | yan görünüm; hex ızgarasına uygun değil |
+| `deniz/deniz-ada-gece.jpg` | harita | 70° | evet | 2480×1664 | 1.49 | ada | evet | hayır | görsel var, ızgara yok | v1 varyantı firtina; gece varyantı yok |
+| `deniz/deniz-ada.jpg` | harita | 70° | evet | 2480×1664 | 1.49 | ada/gunes | evet | hayır | görsel var, ızgara yok |  |
+| `deniz/deniz-gemi-taslak.jpg` | taslak | 50° | evet | 2480×1664 | 1.49 | gemi | evet | hayır | taslak / eski deneme |  |
+| `deniz/deniz-gemi.jpg` | harita | 55° | evet | 2480×1664 | 1.49 | gemi/gunes | evet | hayır | görsel var, ızgara yok | güverte kırpılmış (gemi kenarı görselden taşıyor) |
+| `derinlikler/derinlikler-isinlanma-salonu.jpg` | harita | 55° | evet | 2571×1568 | 1.64 | isinlanma-salonu | evet | hayır | görsel var, ızgara yok | adı ışınlanma salonu, sahne lav köprülü salon; v1 karşılığı doğrulanmalı |
+| `derinlikler/derinlikler-kripta-buz.jpg` | harita | 60° | evet | 2528×1696 | 1.491 | — (yeni: `derinlikler-kripta-buz`) | hayır | hayır | görsel var, ızgara yok | Kripta planı (yeni) |
+| `derinlikler/derinlikler-kripta-donen-zemin.jpg` | harita | 70° | evet | 2496×1664 | 1.5 | — (yeni: `derinlikler-kripta-donen-zemin`) | hayır | hayır | görsel var, ızgara yok | Kripta planı (yeni) |
+| `derinlikler/derinlikler-kripta-galeri-a-ham.jpg` | taslak | 70° | evet | 2528×1696 | 1.491 | — (yeni: `derinlikler-kripta-galeri-a`) | hayır | hayır | taslak / eski deneme | ham sürüm |
+| `derinlikler/derinlikler-kripta-galeri-a.jpg` | harita | 70° | evet | 2528×1696 | 1.491 | — (yeni: `derinlikler-kripta-galeri-a`) | hayır | hayır | görsel var, ızgara yok | Kripta planı (yeni) |
+| `derinlikler/derinlikler-kripta-galeri-b.jpg` | harita | 70° | evet | 2528×1696 | 1.491 | — (yeni: `derinlikler-kripta-galeri-b`) | hayır | hayır | görsel var, ızgara yok | Kripta planı (yeni) |
+| `derinlikler/derinlikler-kripta-kaya-yuvarlama.jpg` | harita | 60° | evet | 2528×1696 | 1.491 | — (yeni: `derinlikler-kripta-kaya-yuvarlama`) | hayır | hayır | görsel var, ızgara yok | Kripta planı (yeni) |
+| `derinlikler/derinlikler-kripta-sahte-duvarlar.jpg` | harita | 70° | evet | 2528×1696 | 1.491 | — (yeni: `derinlikler-kripta-sahte-duvarlar`) | hayır | hayır | görsel var, ızgara yok | Kripta planı (yeni) |
+| `derinlikler/derinlikler-lav-salonu.jpg` | harita | 55° | evet | 2624×1600 | 1.64 | derinlikler-lav-salonu/varsayilan | evet | hayır | görsel var, ızgara yok |  |
+| `derinlikler/derinlikler-magara-karakol-v1.jpg` | taslak | 45° | hayır | 2528×1696 | 1.491 | derinlikler-magara-karakol | evet | hayır | taslak / eski deneme |  |
+| `derinlikler/derinlikler-magara-karakol-v2.jpg` | taslak | 45° | hayır | 2576×1602 | 1.608 | derinlikler-magara-karakol | evet | hayır | taslak / eski deneme |  |
+| `derinlikler/derinlikler-magara-karakol.jpg` | harita | 45° | hayır | 2592×1632 | 1.588 | derinlikler-magara-karakol/varsayilan | evet | hayır | görsel var, ızgara yok | mağara duvarı düzensiz |
+| `derinlikler/derinlikler-mantar-magarasi.jpg` | harita | 65° | hayır | 2592×1632 | 1.588 | derinlikler-mantar-magarasi/varsayilan | evet | hayır | görsel var, ızgara yok | siyah dış alan maske dışı |
+| `orman/orman-genis-yol-gece.jpg` | harita | 50° | evet | 2576×1622 | 1.588 | orman-yolu | evet | hayır | görsel var, ızgara yok | v1 gece varyantı yok |
+| `orman/orman-genis-yol.jpg` | harita | 50° | evet | 2576×1622 | 1.588 | orman-yolu/gunduz | evet | hayır | görsel var, ızgara yok |  |
+| `orman/orman-heykel-golu-gece.jpg` | harita | 45° | evet | 2576×1622 | 1.588 | orman-heykel-golu/gece | evet | hayır | görsel var, ızgara yok |  |
+| `orman/orman-heykel-golu.jpg` | harita | 45° | evet | 2576×1622 | 1.588 | orman-heykel-golu/gunduz | evet | hayır | görsel var, ızgara yok |  |
+| `orman/orman-heykel-magarasi.jpg` | harita | 50° | hayır | 2576×1571 | 1.64 | orman-heykel-magarasi/karanlik | evet | hayır | görsel var, ızgara yok | mağara duvarı düzensiz |
+| `orman/orman-kemik-acikligi-gece.jpg` | harita | 40° | evet | 2576×1602 | 1.608 | orman-kemik-acikligi/gece | evet | hayır | görsel var, ızgara yok |  |
+| `orman/orman-kemik-acikligi.jpg` | harita | 40° | evet | 2576×1571 | 1.64 | orman-kemik-acikligi/gunduz | evet | hayır | görsel var, ızgara yok |  |
+| `orman/orman-oduncu-kampi-gece.jpg` | harita | 50° | hayır | 2576×1622 | 1.588 | orman-oduncu-kampi/gece | evet | hayır | görsel var, ızgara yok |  |
+| `orman/orman-oduncu-kampi.jpg` | harita | 50° | hayır | 2576×1622 | 1.588 | orman-oduncu-kampi/gunduz | evet | hayır | görsel var, ızgara yok | yarık |
+| `orman/orman-ork-kampi-gece.jpg` | harita | 50° | evet | 2576×1571 | 1.64 | orman-ork-kampi/gece | evet | hayır | görsel var, ızgara yok |  |
+| `orman/orman-ork-kampi.jpg` | harita | 50° | evet | 2576×1571 | 1.64 | orman-ork-kampi/gunduz | evet | hayır | görsel var, ızgara yok |  |
+| `orman/orman-yol-gece.jpg` | harita | 45° | evet | 2576×1438 | 1.791 | orman/gece | evet | hayır | görsel var, ızgara yok |  |
+| `orman/orman-yol.jpg` | harita | 45° | evet | 2576×1438 | 1.791 | orman/orman | evet | hayır | görsel var, ızgara yok |  |
+| `volkan/volkan-boss.jpg` | harita | 50° | hayır | 2528×1696 | 1.491 | volkan/normal | evet | hayır | görsel var, ızgara yok | lav adaları, ayrı yükseklikler |
+| `volkan/volkan-demirhane.jpg` | harita | 45° | hayır | 2528×1696 | 1.491 | volkanik-demirhane/varsayilan | evet | hayır | görsel var, ızgara yok | sahanlık + merdiven |
+| `volkan/volkan-hazine.jpg` | harita | 45° | hayır | 2528×1696 | 1.491 | — (yeni: `volkan-hazine`) | hayır | hayır | görsel var, ızgara yok | v1 karşılığı yok (yeni) |
+| `volkan/volkan-kopru.jpg` | harita | 45° | hayır | 2528×1696 | 1.491 | kanyon-koprusu/varsayilan | evet | hayır | görsel var, ızgara yok | kemer köprü + uçurum |
+| `volkan/volkan-portal-salonu.jpg` | harita | 50° | hayır | 2528×1696 | 1.491 | isinlanma-salonu/varsayilan | evet | hayır | görsel var, ızgara yok | platform + merdiven |
+| `volkan/volkan-tapinak.jpg` | harita | 45° | hayır | 2528×1696 | 1.491 | lav-tapinagi/varsayilan | evet | hayır | görsel var, ızgara yok | merdivenler |
+| `yerlesim/beyaz-sehir-3d-b1.png` | diorama | 35° | hayır | 2480×1664 | 1.49 | — (yeni: `beyaz-sehir-3d`) | hayır | hayır | oyun haritası değil | şehir diyoraması; savaş haritası değil |
+| `yerlesim/beyaz-sehir-3d-b2.png` | diorama | 35° | hayır | 2480×1664 | 1.49 | — (yeni: `beyaz-sehir-3d`) | hayır | hayır | oyun haritası değil |  |
+| `yerlesim/beyaz-sehir-saray-avlusu-gece.jpg` | harita | 55° | evet | 2480×1664 | 1.49 | beyaz-sehir-saray-avlusu/gece | evet | hayır | görsel var, ızgara yok |  |
+| `yerlesim/beyaz-sehir-saray-avlusu.jpg` | harita | 55° | evet | 2480×1664 | 1.49 | beyaz-sehir-saray-avlusu/gunduz | evet | hayır | görsel var, ızgara yok | üstte merdiven |
+| `yerlesim/kale-altigen-3d-v2.jpg` | diorama | 40° | hayır | 2480×1664 | 1.49 | — (yeni: `kale-esas`) | hayır | hayır | oyun haritası değil |  |
+| `yerlesim/kale-altigen-3d.jpg` | diorama | 40° | hayır | 2480×1664 | 1.49 | — (yeni: `kale-esas`) | hayır | hayır | oyun haritası değil | kale diyoraması |
+| `yerlesim/kale-altigen-harita.jpg` | taslak | 40° | hayır | 2480×1664 | 1.49 | — (yeni: `kale-esas`) | hayır | hayır | taslak / eski deneme | izometrik kale, zeminli |
+| `yerlesim/kale-avlu.jpg` | harita | 60° | hayır | 2480×1664 | 1.49 | kale-ic-avlu/gunduz | evet | hayır | görsel var, ızgara yok | surlar + merdiven |
+| `yerlesim/kale-esas-gece-acik.jpg` | harita | 65° | hayır | 2052×1984 | 1.034 | — (yeni: `kale-esas`) | hayır | hayır | görsel var, ızgara yok |  |
+| `yerlesim/kale-esas-gece-kademe1-kopru-kalkik.jpg` | alt-varyant | 40° | hayır | 2480×1664 | 1.49 | — (yeni: `kale-esas`) | hayır | hayır | görsel var, ızgara yok (alt durum görseli) | izometrik kademe görseli |
+| `yerlesim/kale-esas-gece-kademe2-kepenk-inik.jpg` | alt-varyant | 40° | hayır | 2480×1664 | 1.49 | — (yeni: `kale-esas`) | hayır | hayır | görsel var, ızgara yok (alt durum görseli) |  |
+| `yerlesim/kale-esas-gece-kademe3-kapi-kapali.jpg` | alt-varyant | 40° | hayır | 2480×1664 | 1.49 | — (yeni: `kale-esas`) | hayır | hayır | görsel var, ızgara yok (alt durum görseli) |  |
+| `yerlesim/kale-esas-gece-kademe4-acik.jpg` | alt-varyant | 40° | hayır | 2480×1664 | 1.49 | — (yeni: `kale-esas`) | hayır | hayır | görsel var, ızgara yok (alt durum görseli) |  |
+| `yerlesim/kale-esas-gece-kapi-kapali-taslak.jpg` | taslak | 65° | hayır | 2052×1984 | 1.034 | — (yeni: `kale-esas`) | hayır | hayır | taslak / eski deneme |  |
+| `yerlesim/kale-esas-gece-kepenk-inik.jpg` | alt-varyant | 65° | hayır | 2052×1984 | 1.034 | — (yeni: `kale-esas`) | hayır | hayır | görsel var, ızgara yok (alt durum görseli) | kepenk inik |
+| `yerlesim/kale-esas.png` | harita | 65° | hayır | 2052×1984 | 1.034 | — (yeni: `kale-esas`) | hayır | hayır | görsel var, ızgara yok | sur içi avlu, kademeli |
+| `yerlesim/kale-ic-avlu-gece-kademe2-kepenk-inik.jpg` | alt-varyant | 65° | hayır | 2052×1984 | 1.034 | kale-ic-avlu/gece | evet | hayır | görsel var, ızgara yok (alt durum görseli) | kademe durumu |
+| `yerlesim/kale-ic-avlu-gece-kademe3-kapi-kapali.jpg` | alt-varyant | 65° | hayır | 2052×1984 | 1.034 | kale-ic-avlu/gece | evet | hayır | görsel var, ızgara yok (alt durum görseli) |  |
+| `yerlesim/kale-ic-avlu-gece-kademe4-acik.jpg` | alt-varyant | 65° | hayır | 2052×1984 | 1.034 | kale-ic-avlu/gece | evet | hayır | görsel var, ızgara yok (alt durum görseli) |  |
+| `yerlesim/kale-onu-gece.jpg` | harita | 50° | evet | 2480×1664 | 1.49 | kale-onu/gece | evet | hayır | görsel var, ızgara yok |  |
+| `yerlesim/kale-onu.jpg` | harita | 50° | evet | 2480×1664 | 1.49 | kale-onu/gunduz | evet | hayır | görsel var, ızgara yok | hendek + köprü |
+| `yerlesim/kale-taht-salonu-izometrik.jpg` | harita | 35° | hayır | 2576×1449 | 1.778 | kale-taht-salonu | evet | evet | Aşama 1 pilotu: ızgara taslağı (onay bekliyor) | izometrik; podyum + iki merdiven; Aşama 1 pilotu |
+| `yerlesim/kale-taht-salonu-uyanik-ornek.jpg` | taslak | 75° | evet | 2480×1664 | 1.49 | kale-taht-salonu | evet | hayır | taslak / eski deneme | uyanık boss örneği |
+| `yerlesim/kale-taht-salonu.jpg` | harita | 75° | evet | 2480×1664 | 1.49 | kale-taht-salonu/ic-mekan | evet | hayır | görsel var, ızgara yok | tepeden (eski açı) |
+| `yerlesim/kasaba-demirci-tapinak-gece.jpg` | harita | 50° | evet | 2480×1664 | 1.49 | kasaba-demirci-tapinak/gece | evet | hayır | görsel var, ızgara yok |  |
+| `yerlesim/kasaba-demirci-tapinak.jpg` | harita | 50° | evet | 2480×1664 | 1.49 | kasaba-demirci-tapinak/gunduz | evet | hayır | görsel var, ızgara yok |  |
+| `yerlesim/kasaba-han-gece.jpg` | harita | 50° | evet | 2480×1664 | 1.49 | kasaba-han/gece | evet | hayır | görsel var, ızgara yok |  |
+| `yerlesim/kasaba-han-ici.jpg` | harita | 60° | hayır | 2528×1412 | 1.79 | — (yeni: `kasaba-han-ici`) | hayır | evet | Aşama 1 pilotu: ızgara taslağı (onay bekliyor) | düzensiz oda, siyah dış alan maske dışı; Aşama 1 pilotu |
+| `yerlesim/kasaba-han.jpg` | harita | 50° | evet | 2480×1664 | 1.49 | kasaba-han/gunduz | evet | hayır | görsel var, ızgara yok |  |
+
+**Görsel yok** (v2 görseli olmayan v1 varyantları; JSON uydurulmadı): ada/firtina, bataklik/bataklik, beyaz-sehir-dis-kapi/gece, beyaz-sehir-dis-kapi/gunduz, col/aksam, dag/kis, dag/yaz, dungeon/hazine, dungeon/merdiven-yuruyen, dungeon/mesale, gemi/firtina, hapishane-dis-halka/los, hapishane-hucre-platformu/los, hapishane-iskele/los, hapishane-mudur-kulesi/los, kale-avlu/gunduz, kale-baskini/gunduz, kale-ic-avlu/gece, kasaba-lagim/karanlik, magara/magara, magara-genis/magara, sehir-meydani/gece, sehir-meydani/gun, taverna/ic-mekan, volkan/uyuyan-ejderha.
+
+**Sayılmayan dosyalar:** `dag/arena-seyirci-sayfa-a-kadin-arka.jpg` (seyirci sprite sayfası (harita değil)); `dag/arena-seyirci-sayfa-a-kadin.jpg` (seyirci sprite sayfası (harita değil)); `dag/arena-seyirci-sayfa-b-erkek-arka.jpg` (seyirci sprite sayfası (harita değil)); `dag/arena-seyirci-sayfa-b-erkek.jpg` (seyirci sprite sayfası (harita değil)); `deniz/deniz-acik-alttan-bakis-izgara-onizleme.jpg` (eski ızgara önizlemesi (referans)); `deniz/deniz-acik-su-alti-gece-izgara-onizleme.jpg` (eski ızgara önizlemesi (referans)); `deniz/deniz-acik-su-alti-gunduz-izgara-onizleme.jpg` (eski ızgara önizlemesi (referans)); `derinlikler/derinlikler-mezar-labirenti.jpg` (3D'de kaldı (kullanıcı kararı; listeye alınmadı)); `derinlikler/galeri-a-isaretli.jpg` (referans / harita değil); `derinlikler/kripta-baglanti-haritasi.png` (referans / harita değil); `derinlikler/stil-dokusu.png` (referans / harita değil); `gri-kutu/acik-deniz-gri-izgarasiz.png` (gri kutu (ızgarasız renk) referansı); `gri-kutu/arena-gri-izgarasiz.png` (gri kutu (ızgarasız renk) referansı); `gri-kutu/deniz-ada-izgarasiz.png` (gri kutu (ızgarasız renk) referansı); `gri-kutu/deniz-gemi-izgarasiz.png` (gri kutu (ızgarasız renk) referansı); `gri-kutu/kale-taht-salonu-izgarasiz.png` (gri kutu (ızgarasız renk) referansı); `yerlesim/kita-siluet-parsomen.png` (referans / harita değil).
+
+Gözlemler: v2 görsellerinin çoğu 2480×1664 (oran 1,49; v1 21×11 hedefi 1781×1096 = 1,625 ve 31×17 hedefi 1,568 ile aynı değil), izometrik taht salonu 2576×1449 ve Han İçi 2528×1412 (≈1,78). Açılar 25° (deniz alttan) ile 75° (buzul tapınak, eski taht) arasında; 40–55° çoğunluk. Aynı haritanın gündüz/gece görselleri aynı kamerayla: ızgara (köşeler, maske, engeller) varyant başına değil harita başına tutulur.
