@@ -334,6 +334,49 @@
       ]
      ],
      "note": "Kuyruk 18 H4: batı girişindeki merdiven Maden Ocağı'na çıkar."
+    },
+    {
+     "id": "floorLink",
+     "surum": 15,
+     "to": "derinlikler-mantar-magarasi",
+     "toVariant": "varsayilan",
+     "at": [
+      [
+       31,
+       14
+      ],
+      [
+       31,
+       15
+      ]
+     ],
+     "arrive": [
+      [
+       1,
+       9
+      ],
+      [
+       1,
+       8
+      ],
+      [
+       2,
+       9
+      ],
+      [
+       1,
+       10
+      ],
+      [
+       3,
+       9
+      ],
+      [
+       2,
+       10
+      ]
+     ],
+     "note": "DERINLIKLER-BAGLA: doğu kapısı Mantar Mağarası'nın batı girişine."
     }
    ],
    "effects": []

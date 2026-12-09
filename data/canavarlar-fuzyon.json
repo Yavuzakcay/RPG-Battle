@@ -1213,7 +1213,7 @@
   },
   {
    "id": "kiwi-camel",
-   "name": "Kiwi Camel",
+   "name": "Camel Bird",
    "size": "L",
    "ac": 11,
    "hp": 9,
@@ -2292,8 +2292,8 @@
    "en": "Lanternfin"
   },
   "kiwi-camel": {
-   "tr": "Kivi Deve",
-   "en": "Kiwi Camel"
+   "tr": "Deve Kuşu",
+   "en": "Camel Bird"
   },
   "bearhound": {
    "tr": "Ayı Köpek",

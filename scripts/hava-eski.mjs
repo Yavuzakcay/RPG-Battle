@@ -4,8 +4,9 @@
 // k22-col-mekanikler.py) yeniden çalıştırılırsa bu betik ardından çalıştırılmalı: node scripts/hava-eski.mjs
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const HAVA = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/hava.json'), 'utf8'));
 const RULES = new Set(HAVA.eski.kurallar);
 const WIND_WITH = new Set(HAVA.eski.ruzgarBagli);
@@ -24,6 +25,10 @@ const files = fs.readdirSync(path.join(ROOT, 'harita'), { withFileTypes: true })
   .filter((d) => d.isDirectory() && d.name !== 'belgeler' && d.name !== '_ortak')
   .flatMap((d) => fs.readdirSync(path.join(ROOT, 'harita', d.name)).filter((f) => f.endsWith('.json')).map((f) => path.join(ROOT, 'harita', d.name, f)));
 let moved = 0;
+// HAVA-ESKI-DUZELT: aynı harita+varyant için aynı kural/efekt (JSON eşitliği) zaten taşınmışsa ikinci kez eklenmez
+// (harita üreticileri yeniden çalışıp hava girdisini geri koyduğunda eskiden yinelenmiş kayıt yazılıyordu).
+const sameAs = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const addNew = (list, items, field) => [...list, ...items.filter((t) => !list.some((o) => sameAs(o[field], t[field])))];
 for (const f of files.sort()) {
   const raw = fs.readFileSync(f, 'utf8');
   const map = JSON.parse(raw);
@@ -35,16 +40,20 @@ for (const f of files.sort()) {
     const weatherWind = rules.some((r) => WIND_WITH.has(r.id));
     const take = rules.map((r, i) => ({ sira: i, kural: r })).filter(({ kural: r }) => RULES.has(r.id) || (r.id === 'wind' && weatherWind));
     if (take.length) {
-      out.kurallar[key] = [...(out.kurallar[key] ?? []), ...take];
+      const before = (out.kurallar[key] ?? []).length;
+      out.kurallar[key] = addNew(out.kurallar[key] ?? [], take, 'kural');
+      moved += out.kurallar[key].length - before;
       for (const t of [...take].reverse()) text = removeAt(text, ['variants', vi, 'rules'], t.sira);
-      changed = true; moved += take.length;
+      changed = true;
     }
     const effs = v.effects ?? [];
     const takeE = effs.map((e, i) => ({ sira: i, efekt: e })).filter(({ efekt: e }) => EFFECTS.has(e.type));
     if (takeE.length) {
-      out.efektler[key] = [...(out.efektler[key] ?? []), ...takeE];
+      const before = (out.efektler[key] ?? []).length;
+      out.efektler[key] = addNew(out.efektler[key] ?? [], takeE, 'efekt');
+      moved += out.efektler[key].length - before;
       for (const t of [...takeE].reverse()) text = removeAt(text, ['variants', vi, 'effects'], t.sira);
-      changed = true; moved += takeE.length;
+      changed = true;
     }
   });
   if (changed) {

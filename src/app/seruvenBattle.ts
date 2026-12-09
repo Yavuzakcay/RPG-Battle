@@ -110,6 +110,7 @@ export function seruvenBattleSession(s: SeruvenState, nodeId: string, rng: Rng):
     ...p.scenario.map, ...(night ? { variantId: 'gece' } : {}), mirrored: false, ...(goals ? { goals } : {}), ...seruvenHouse(s),
     ...(partyStart ? { partyStart } : {}),
     ...(toggleOn(s, 'kesfeDevam') ? { explore: { exits } } : {}),
+    ...(s.flags.length ? { flags: s.flags } : {}),
   }, rng);
 }
 
