@@ -56,6 +56,7 @@ export function journeyBattleSession(j: JourneyState, rng: Rng): Session | null 
   return createMapBattle(p.participants, {
     ...p.scenario.map, mirrored: false, ...(goals ? { goals } : {}),
     ...(stop?.partyStart ? { partyStart: stop.partyStart.map(([c, r]) => ({ col: c - 1, row: r - 1 })) } : {}),
+    ...(j.flags?.length ? { flags: j.flags } : {}),
   }, rng);
 }
 

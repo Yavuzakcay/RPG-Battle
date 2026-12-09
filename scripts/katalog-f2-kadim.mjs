@@ -40,6 +40,9 @@ const HATLAR = {
     ekVeri: [{ prone: {} }, { prone: {} }, { prone: {} }],
     // Rider tablosunda yazılmayan parça (109+ katalog-gucler.json `ekler` katmanında); yoksa ek tam ('uygulandı').
     ekEksik: ['itme (109: katalog-gucler ekler)', 'itme (109: katalog-gucler ekler)', 'itme ve konsantrasyon kaybı (109: katalog-gucler ekler)'],
+    // ALPHAZAR-HAREKET-SETI (kullanıcı kararı 2026-12-06): yalnız Kadim (Alphazar) nefesi buz; zar, DC, koni ve Recharge hattın eğrisinden aynen.
+    // Ek (hız yarı) data/katalog-gucler.json `ekler` (scripts/katalog-gucler.py). Bite eki, Elemental Pulse ve bağışıklık hattın türünde kalır.
+    kadimNefes: { hasar: 'cold', ek: { tr: ' ve hızı ejderhanın sonraki turunun başına dek yarıya iner', en: 'has its Speed halved until the start of the dragon\'s next turn' } },
     bag: { tr: 'Binicisine gök gürültüsü direnci verir; tepkisiyle bir müttefik saldırısı yapar.', en: 'Grants its rider Resistance to Thunder damage; it makes an ally attack as a Reaction.' },
     pasif: { tr: 'Taşıyıcının STR ya da CON puanı 20 olunca: Far Realm yaratıklarına +2d10 hasar, dostlara AC +2.', en: 'When the carrier\'s Strength or Constitution is 20: +2d10 damage against Far Realm creatures and +2 AC for allies.' },
   },
@@ -565,11 +568,15 @@ function gemDragon(hat, i) {
   const claw = melee(clawName, bonus, clawDice, 'slashing', S.reach, 2);
   const adult = i >= 2;
   const tail = adult ? melee('Tail', bonus, biteDice, 'bludgeoning', 20, 0) : null;
-  const breathName = `${EN_TUR(type)} Breath`;
+  // ALPHAZAR-HAREKET-SETI: Kadim evrede hattın nefes türü `kadimNefes` ile değişebilir (yalnız Alfa: Ice Breath).
+  const KN = i === 3 ? H.kadimNefes : undefined;
+  const btype = KN?.hasar ?? type, trB = TR_TUR[btype];
+  const breathName = KN ? (btype === 'cold' ? 'Ice Breath' : `${EN_TUR(btype)} Breath`) : `${EN_TUR(type)} Breath`;
+  const ekVeri = KN ? null : H.ekVeri[j];
   // Nefes ekinin tamamı savaşta: saldırı eki + 109+ katalog-gucler `ekler` (ya da ek yalnız saldırı eki tablosunda ve eksiği yok).
-  const katmanli = !!KATALOG_GUC[id]?.ekler?.[breathName] || (!!H.ekVeri[j] && !H.ekEksik?.[j]);
-  const ek = H.ek[j];
-  const breath = saveAttack(breathName, { ability: E.yet, dc: E.dc, dice: zar, type, recharge: 5,
+  const katmanli = !!KATALOG_GUC[id]?.ekler?.[breathName] || (!!ekVeri && !H.ekEksik?.[j]);
+  const ek = KN?.ek ?? H.ek[j];
+  const breath = saveAttack(breathName, { ability: E.yet, dc: E.dc, dice: zar, type: btype, recharge: 5,
     area: { shape: 'cone', sizeFt: S.cone, origin: 'self', targets: 'all' }, failText: `the target ${ek.en}` });
   const sonra = adult ? H.sonra : undefined;
   const sweepName = H.kanatsiz ? 'Body Sweep' : 'Wing Buffet';
@@ -591,7 +598,7 @@ function gemDragon(hat, i) {
     ['action', 'Bite', trMelee(bonus, S.reach, biteDice, 'piercing', [{ dice: elem, type }]), enMelee(bite.atk)],
     ['action', clawName, trMelee(bonus, S.reach, clawDice, 'slashing'), enMelee(claw.atk)],
     ...(adult ? [['action', 'Tail', trMelee(bonus, 20, biteDice, 'bludgeoning'), enMelee(tail.atk)]] : []),
-    ['action', `${breathName} (Recharge 5–6)`, `${S.cone} ft konideki herkes DC ${E.dc} ${E.yet.toUpperCase()} kurtarma zarı atar; kaybeden ${zar} ${trT} hasarı alır${ek.tr}, başaran yarısını.${sonra ? ` ${sonra.tr}` : ''}`,
+    ['action', `${breathName} (Recharge 5–6)`, `${S.cone} ft konideki herkes DC ${E.dc} ${E.yet.toUpperCase()} kurtarma zarı atar; kaybeden ${zar} ${trB} hasarı alır${ek.tr}, başaran yarısını.${sonra ? ` ${sonra.tr}` : ''}`,
       `${breath.damage}${sonra ? ` ${sonra.en}` : ''}`],
     ...(adult ? [
       ['legendary', 'Tail', `Bir Tail saldırısı yapar${H.kuyrukTurdaBir ? ' (turda en çok bir kez)' : ''}.`, `The dragon makes one Tail attack${H.kuyrukTurdaBir ? ' (at most once per round)' : ''}.`],
@@ -619,7 +626,7 @@ function gemDragon(hat, i) {
       ...(katmanli ? [] : [`${breathName}: ${ek.tr.replace(/^, /, '').replace(/^ ve /, '')} — yalnız veriyle bağlanan durumlar uygulanır`]),
       `Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/${clawName}${adult ? '/Tail, Body Sweep/Wing Buffet, Elemental Pulse' : ''}, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar`,
     ],
-    riders: { Bite: bite.ek, ...(H.ekVeri[j] ? { [breathName]: { ...H.ekVeri[j], ...(H.ekEksik?.[j] && !katmanli ? { status: 'kısmen', unsupported: H.ekEksik[j] } : { status: 'uygulandı' }) } } : {}) },
+    riders: { Bite: bite.ek, ...(ekVeri ? { [breathName]: { ...ekVeri, ...(H.ekEksik?.[j] && !katmanli ? { status: 'kısmen', unsupported: H.ekEksik[j] } : { status: 'uygulandı' }) } } : {}) },
     dex: { type: 'dragon', alignment: H.hizalanma, conditionImmunities: [], ...(climb ? { tirmanma: climb } : {}), ...(H.suzulme ? { suzulme: true } : {}) },
     ...(adult ? { efsanevi: { uses: 3, srd: 'KATALOG-F2 (KATALOG-F2-OZELLIKLER.md §6): Yetişkin ve Kadim Efsanevi Eylem hakkı 3/tur (MONSTER-BOSS-DENGE, kural sürümü 120; önce 2); SRD 5.2.1: her eylem 1 hak; değerler türetildi', actions: [
       { id: 'tail', tr: 'Kuyruk', en: 'Tail', kind: 'strike', attack: 'Tail', ...(H.kuyrukTurdaBir ? { oncePerTurn: true } : {}) },

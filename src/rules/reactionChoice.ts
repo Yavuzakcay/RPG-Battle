@@ -32,7 +32,9 @@ export type ReactionTrigger = 'hit' | 'targeted' | 'leave' | 'cast' | 'damaged' 
   /** Görev TE99: Peerless Aim, Improve Fate, Heroic Inspiration kullanma kararı (d20 sonucu görüldükten sonra; tepki harcanmaz). */
   | 'boon'
   /** Görev TE99: Giant Ancestry isabet yeteneği (Fire's Burn, Frost's Chill, Hill's Tumble) kullanma kararı. */
-  | 'giant';
+  | 'giant'
+  /** Görev ALPHAZAR-DALIS (126+): işaretli canavar dalıyor; tepkiyle Athletics kontrolü yapıp yakalamayı dene. */
+  | 'dive';
 
 export interface ReactionRequest {
   /** Tepkiyi verecek yaratık. */

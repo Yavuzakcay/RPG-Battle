@@ -26,8 +26,8 @@ export const ANLATI = {
     en: 'A huge white-furred hunter of the glaciers. Its gaze freezes the blood, and it calmly carries whoever stands frozen back to its cave.',
   },
   'quill-pard': {
-    tr: 'Sırtı ok gibi dikenlerle kaplı bir dağ parsı. Sürüyle avlanır; dikenlerini savurduğunda kaya yamacı ok yağmuruna döner.',
-    en: 'A mountain pard whose back bristles with arrow-like quills. It hunts in packs, and when it flings its quills the rocky slope becomes a rain of arrows.',
+    tr: 'Sırtı ok gibi dikenlerle kaplı bir dağ kaplanı. Sürüyle avlanır; dikenlerini savurduğunda kaya yamacı ok yağmuruna döner.',
+    en: 'A mountain tiger whose back bristles with arrow-like quills. It hunts in packs, and when it flings its quills the rocky slope becomes a rain of arrows.',
   },
   'lake-horse': {
     tr: 'Göl kıyısında duran uysal, eyersiz bir at. Sırtına binen bir daha inemez; at hiç acele etmeden suya yürür ve gölün dibine iner.',

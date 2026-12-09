@@ -1473,7 +1473,7 @@
   "alphawyrm/action:bite": "Yakın dövüş saldırısı +18, erişim 15 ft; isabette 5d10 + 10 delici hasar, ayrıca 4d6 gök gürültüsü hasarı.",
   "alphawyrm/action:claw": "Yakın dövüş saldırısı +18, erişim 15 ft; isabette 6d8 + 10 kesici hasar.",
   "alphawyrm/action:tail": "Yakın dövüş saldırısı +18, erişim 20 ft; isabette 5d10 + 10 ezici hasar.",
-  "alphawyrm/action:thunder-breath": "90 ft konideki herkes DC 26 CON kurtarma zarı atar; kaybeden 18d10 gök gürültüsü hasarı alır, 30 ft itilir, Prone olur ve konsantrasyonu bozulur, başaran yarısını.",
+  "alphawyrm/action:ice-breath": "90 ft konideki herkes DC 26 CON kurtarma zarı atar; kaybeden 18d10 soğuk hasarı alır ve hızı ejderhanın sonraki turunun başına dek yarıya iner, başaran yarısını.",
   "alphawyrm/legendary:tail": "Bir Tail saldırısı yapar (turda en çok bir kez).",
   "alphawyrm/legendary:body-sweep": "10 ft içindekiler DC 26 DEX kurtarma zarı atar; kaybeden 6d8 + 10 ezici hasar alır ve Prone olur. Gövdesini savurur (kanatsız).",
   "alphawyrm/legendary:elemental-pulse": "20 ft içindekiler DC 26 CON kurtarma zarı atar; kaybeden 5d10 gök gürültüsü hasarı alır, başaran yarısını.",
