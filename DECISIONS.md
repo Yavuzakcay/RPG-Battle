@@ -2,6 +2,40 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## FUZYON-KUYRUK: füzyon adları, Füzyon sekmesi, Mora kartı, Dungeondex kontrolü (2026-12-05; kural ve kayıt sürümü değişmedi, mekanik yok)
+
+- **Ad değişiklikleri (kimlik ve statlar aynı):** "Dikenli Pars / Quill Pard" (`quill-pard`) → **Dikenli Kaplan / Thorned Tiger**
+  (görevde "Dikenli Panter" yazıyordu; depoda o ad yok, "Dikenli" adlı tek yaratık bu: görsel kılıç dişli kaplana benziyor); anlatıda
+  "dağ parsı" → "dağ kaplanı". "Kivi Deve / Kiwi Camel" (`kiwi-camel`) → **Deve Kuşu / Camel Bird** (ebeveyn adı "Kivi" aynı).
+  Üreticiler (`scripts/yeni-canavarlar.mjs`, `scripts/fuzyon-canavarlar.ts`, `scripts/lib/yeni-anlati.mjs`) ve üretilmiş veri birlikte
+  değişti (üretici yeniden çalıştırılmadı: başka farkı olmasın diye); Multiattack metni, EN açıklama, görsel eşlemesi, belgeler.
+  Savaşçı adı kayıttan kurulurken alındığı için eski kayıtlı savaş eski adı gösterir, mekanik kimlikle çalışır.
+- **Füzyon sekmesi:** yeni `fuzyon: true` alanı açılmadı; 26 kaydın hepsinde zaten tek veri işareti `kaynak: "fuzyon"` var
+  (`FUZYON_KAYNAK`, `fuzyonMonsters`), ad kalıbına bakılmıyor; ikinci işaret çift kaynak olurdu. Game Master listesi: füzyonlar güç
+  kademelerinin dışında sonda "Füzyon" katında (arama, kademe süzgeci, harita uyumu ve "Tüm canavarlar" aynı). Dungeondex canavar
+  listesi: "Tüm canavarlar (N) / Füzyon (N)" sekmeleri, süzgeç anahtarı `grup` (`DEX_TAB_KEY`), `dexSearch` aynen.
+- **Mora kartı:** `bossCard` profilin `zihinAtlama` alanını okumuyordu; kartta "Zihin Bükücü" satırı (ad ve DC'ler profilden).
+- **Mora zincir DC'si 18 → 16 (kullanıcı kararı 2026-12-06; yalnız veri):** `data/kagit-dusmanlar.json` `mora.sheet.bossProfili.zihinAtlama.dc`.
+  18 önerisi daha önce reddedilmişti; MORA-CUBBE-VE-DENGE (c) sapması kapandı. Kural ve kayıt sürümü değişmedi. Eski kayıt ve replay
+  etkilenmez: kural savaşçının kendi `bossProfil` kopyasından okunur (`zihinAtlama.ts` `zihinSpecOf`), kopya kurulum olayıyla
+  günlükte; veri yalnız yeni savaşa girer. Kart DC'yi veriden yazar (test: "WIS DC 16"). Kaçınma DEX DC 14 ve açılış aynı.
+- **Mora sim altınları güncellendi (kullanıcı onayı 2026-12-06):** eski kural sürümüyle yeni başlayan Mora simi DC 16'yı okur, bu
+  yüzden `kâğıt boss mora tohum 7` imzaları değişti (yalnız Mora; diğer boss ve senaryolar aynı). Kanıt: DC geçici 18'e çevrilince
+  üç regresyon eski altınlarla geçti, 16'da kırıldı. Yeni imzalar: `yz119-altin.json` 118 `c0e760b4` → `8d491aff`,
+  `yz121-altin.json` 120 `b2ac7188` → `26a8034b`, `bossAtolye-altin.json` 121 `67a4b95f` → `9bfaa30c`, `surum122` `140c56b8` →
+  `74ea7a5b`, `surum123` (124 = 123) `76d7e04f` → `1826079c`. Kayıtlı savaş ve replay etkilenmez; kural sürümü artırılmadı.
+- **Not (iş yapılmadı) 1, YZ/denge turuna:** Mora'nın yapay zekâsı büyü seçmiyor: `npx vite-node src/sim/moraTamGuc.ts -- 1 --seviye 16
+  --parti boss-hedef --senaryo col` (tek tohum) "yapay zekâ seçmiyor" listesinde Forcecage, Dominate Person, Mass Suggestion, Hypnotic
+  Pattern dışı birçok büyü; zincir (savaş başına ~39 deneme) eylem ekonomisini dolduruyor, `yz.buyuOnceligi` adaylarını öne alsa da
+  kullanılmıyor. Çok tohumlu ölçüm ve öncelik/zincir dengesi YZ/denge turunda.
+- **Not 2, 500 kayıt hedefi:** Dungeondex 451 canavar; depoda 500 hedefi tanımlı değil, eksik 49. Elde olan adaylar 10: Kara Malek'in 7
+  rengi (`kara-malek`, `-kizil`, `-ak`, `-sari`, `-yesil`, `-kara`, `-mor`; `data/yeni-canavar-gorsel.json` `karaMalek`, görsel var,
+  stat bloğu ve kayıt yok), Kaşgarlı Mamut (`kasgarli-mamut`, `-arena` görünümü; NPC, stat yok) 1, Dungeondex'te gizli savaş varyantları
+  2 (`dragon-of-hexonia-b`, `kozmik-anka-savas`; ayrı kart olarak açılırsa). Kalan 39 için kaynak yok (yeni yaratık/boss tasarımı gerekir).
+- **Not 3, görseli bekleyen 223 kayıt (canavar dışı):** büyü 149 (genel 40, yedek 109), alt soy 7 (genel), Invocation 28, Metamagic 10,
+  feat 17, geçmiş 12 (yedek). Kimlik listesi `harita/belgeler/DUNGEONDEX-KONTROL.md` "Ek"te.
+- **Faz 2 kartı:** Mühür Ruhu dışındaki 4 canavarın `faz2` notu kartta görünmüyordu; bölüm eklendi.
+- **Kontrol:** `scripts/dungeondex-kontrol.ts`, sonuç `harita/belgeler/DUNGEONDEX-KONTROL.md`.
 ## ALPHAZAR-HAREKET-SETI: Alphazar buz nefesi, zorunlu dalış ve genel su altı kuralları (2026-12-06; kural sürümü 127)
 
 **Kullanıcı kararı:** "Canavar verisini denge için değiştirme" kuralı bu iş için AÇIKÇA kaldırıldı (Alphazar özgün bir canavar,
@@ -913,7 +947,7 @@ kilitlenme ya da etkisiz tur döngüsü): "önce" koşusu 3,3 saat sürdü ve bi
   bonusu; `combatantFromSheet`, çoklu sınıfın sınıf başına değerleri dahil): Filakteri Sarkacı +3 / +2 (PDF). Süren etkide
   `attackedDisFromFt` / `attackedDisFromFtFrightened`: Kör Nokta Cübbesi "Algıdan Silinme" 30 ft ve ötesinden saldırıya dezavantaj
   (saldıran Frightened ise 15 ft; `divine.ts` `wardSources`, yatay gövde aralığı × 5 ft). Sarkacın koşullu DC +3'ü yok (kısmi).
-- **(c) PDF'ten sapma, geçici:** zincir WIS DC 16 → 18 (kullanıcı daha önce DC 16'yı yeterli bulmuştu; yerel ölçüme kadar).
+- **(c) PDF'ten sapma, geçici:** zincir WIS DC 16 → 18 (kullanıcı daha önce DC 16'yı yeterli bulmuştu; yerel ölçüme kadar). **Kapandı (FUZYON-KUYRUK, 2026-12-06): DC 16'ya döndü.**
 - **(d) PDF'ten sapma, geçici:** Faz 2 geçici can 6d10 → 30d10 (kullanıcı kararı; bulutta %20'ye tam oturtulmadı, yerelde Mora daha
   güçlü). Efsanevi hak 3 → 4 denendi, etkisiz (hak tavanına ulaşılmıyor), değişmedi. HP için genel `bossProfili.canEk` (118+) eklendi,
   kullanılmıyor.

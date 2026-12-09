@@ -33,7 +33,7 @@ Görseller `node scripts/yeni-canavar-gorsel.mjs` ile kesilir (`data/yeni-canava
 - **Yetenek puanları:** boyut şablonu (M 12/12/12/8/10/8, L 16/12/14/6/12/8, H 20/8/18/6/12/8, G 26/6/22/4/12/8), türün zihin puanları (INT/WIS/CHA), rol eki (pusu ve kaçak DEX +4; sürü DEX +2, WIS +2; destek WIS +2, CHA +4; bölük CON +2; boss CON/WIS/CHA +2), CON + ⌊CR / 3⌋ (en çok 28), saldırı yeteneği eğriden.
 - **Kurtarma ve beceri:** boss saldırı yeteneği, CON ve WIS kurtarmasında yetkin; herkes Algı'da, pusu/kaçak/sürü Gizlilik'te yetkin.
 - **Karanlık görüş:** Humanoid yok (Ork Borucu 60 ft), Aberration 120 ft, diğerleri 60 ft.
-- **Hareket (görev metni):** yüzme Göl Atı 60, Batak Yayını 40, Buz Altı Kapanı 40, Boğulmuş Tayfa 30, Gemi Kurdu 40, Girdap Ağzı 20, Sülük Anası 30 (hepsi `Amphibious`: havada ve suda solur); kazma Bükrek Yavrusu 30, Gonca-i Bükrek 40 (motorun "Hız: Burrow" notu); hız 0 Han-ı Yağma ve Taht-ı Yağma; hız 5 ft Girdap Ağzı; hız 60 ft Lanetli Yemin Bozan. Diğer hızlar boyuttan (M 30, L 40, H 40, G 50; Dikenli Pars 50, Göl Atı 60).
+- **Hareket (görev metni):** yüzme Göl Atı 60, Batak Yayını 40, Buz Altı Kapanı 40, Boğulmuş Tayfa 30, Gemi Kurdu 40, Girdap Ağzı 20, Sülük Anası 30 (hepsi `Amphibious`: havada ve suda solur); kazma Bükrek Yavrusu 30, Gonca-i Bükrek 40 (motorun "Hız: Burrow" notu); hız 0 Han-ı Yağma ve Taht-ı Yağma; hız 5 ft Girdap Ağzı; hız 60 ft Lanetli Yemin Bozan. Diğer hızlar boyuttan (M 30, L 40, H 40, G 50; Dikenli Kaplan 50, Göl Atı 60).
 - **Saldırılar:** görsele uyan sıradan yakın dövüş saldırıları (ısırık, pençe, darbe ya da elindeki silah); Boynuzlu Avcı uzun yay (Multiattack) + av bıçağı (tek saldırı ve efsanevi eylem), Kaçırıcı ağ yerine sopa. Ek hasar, durum ve alan yok.
 - **Gruplar ve ortam:** altı lanetli (Gladyatör, Kral, Yemin Bozan, Cellat, Kadı, Zindancı) "Lanetliler" grubunda, ortamları mekânlarının haritaları; diğerleri mekân sütunundaki bölgenin grubunda ve haritalarında (Deniz: SRD deniz canlılarının ortamı `gemi`, `ada`). Hepsi Game Master düşman seçicisinde (grup adıyla) ve Dungeondex Canavarlar listesinde.
 - **Tur hasarı (gerçek):** zar yuvarlaması yüzünden eğriden birkaç puan sapabilir; §3'te ikisi birlikte.
@@ -47,7 +47,7 @@ Görseller `node scripts/yeni-canavar-gorsel.mjs` ile kesilir (`data/yeni-canava
 | orc-hornblower | Orc Hornblower / Ork Borucu | destek | M | humanoid | 1 | 13 | 26 | +5 | 11 | 9 / 10 | 30 ft | Handaxe 2d6+3 | — | Orman |
 | snatcher | Snatcher / Kaçırıcı | kaçak | M | humanoid | 2 | 14 | 45 | +5 | 12 | 15 / 13 | 30 ft | Club 3d6+3 | — | Yollar |
 | yeti | Yeti / Yeti | sıradan | L | monstrosity | 3 | 15 | 64 | +6 | 13 | 21 / 22 | 40 ft | Claw 2d6+4 ×2; Chilling Gaze 3d8 (tek) | — | Buzul |
-| quill-pard | Quill Pard / Dikenli Pars | sürü | L | monstrosity | 4 | 15 | 82 | +6 | 13 | 28 / 27 | 50 ft | Bite 2d8+4; Claw 3d6+4 | — | Dağ |
+| quill-pard | Thorned Tiger / Dikenli Kaplan | sürü | L | monstrosity | 4 | 15 | 82 | +6 | 13 | 28 / 27 | 50 ft | Bite 2d8+4; Claw 3d6+4 | — | Dağ |
 | lake-horse | Lake Horse / Göl Atı | pusu | L | fey | 4 | 15 | 82 | +6 | 13 | 28 / 27 | 60 ft, yüzme 60 | Hooves 2d8+4; Bite 3d6+4 | — | Göl ve nehir kıyıları |
 | bone-serpent | Bone Serpent / Kemik Yılanı | pusu | L | undead | 5 | 16 | 101 | +7 | 14 | 34 / 32 | 40 ft | Bite 2d10+4; Tail 3d8+4 | — | Derinlikler |
 | bukrek-yavrusu | Bükrek Hatchling / Bükrek Yavrusu | pusu | L | monstrosity | 5 | 16 | 101 | +7 | 14 | 34 / 32 | 40 ft, kazma 30 | Bite 2d10+4; Mandibles 3d8+4 | — | Çöl |
@@ -125,7 +125,7 @@ Kullanıcının kuralı: kıtanın hayvanları iki hayvanın karışımıdır. 2
 | silkbat | İp Yarasası | Bat + Spider | T | 12 | 1 | 15, uçma 30, tırmanma 20 | Bite (Bat) +4 1; Bite (Spider) +4 1 | Spider Climb | 0 | 1/8 |
 | horned-tyrant | Boynuzlu Tiran | Tyrannosaurus Rex + Triceratops | H | 14 | 125 | 50 | Bite +10 4d12+7; Gore +10 2d12+7 (Multiattack) | — | 7 | 6 |
 | lanternfin | Fener Yunusu | Yunus (vekil Reef Shark) + Fener balığı (vekil Piranha) | M | 13 | 12 | 5, yüzme 35 | Bite (Dolphin) +1 2d4-1; Bite (Anglerfish) +5 1 | Pack Tactics, Water Breathing | 1/4 | 1/8 |
-| kiwi-camel | Kivi Deve | Camel + Kivi (vekil Owl) | L | 11 | 9 | 30 | Bite +1 1d4-1; Talons +2 1 | — | 1/8 | 0 |
+| kiwi-camel | Deve Kuşu | Camel + Kivi (vekil Owl) | L | 11 | 9 | 30 | Bite +1 1d4-1; Talons +2 1 | — | 1/8 | 0 |
 | bearhound | Ayı Köpek | Polar Bear + Altın köpek (vekil Mastiff) | L | 12 | 24 | 40, yüzme 40 | Rend +5 1d8+3; Bite +5 1d6+3 (Multiattack) | — | 1 | 1 |
 | trunk-penguin | Hortumlu Penguen | Elephant + Penguen (vekil Crab) | H | 12 | 40 | 30, yüzme 20 | Gore +4 2d8+2; Claw +2 1 (Multiattack) | Amphibious | 2 | 1/2 |
 | hornback-ape | Gergedan Maymun | Giant Ape + Rhinoceros | H | 13 | 107 | 40, tırmanma 40 | Fist +9 3d10+6; Gore +9 2d8+6 (Multiattack) | — | 5 | 4 |
