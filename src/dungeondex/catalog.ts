@@ -4,7 +4,7 @@
  * adlar İngilizce (alt sınıf ve Geçmiş adı Türkçe), açıklamalar Türkçe; SRD'nin İngilizce ham metni (`text`, `raw`)
  * hiçbir kartta kullanılmaz. Tembel parça: yalnız `src/screens/Dungeondex.tsx` içe aktarır.
  */
-import { armor, classes, isMagicItem, items, katalogMonsters, MUHUR_KAYNAK, monsters, obtainable, races, spells, spellDescriptions, trAciklama, weapons, classData, enDescriptions, loadMonsterDescriptions, loadEnMonsterDescriptions, loadClassData } from '../data';
+import { armor, classes, FUZYON_KAYNAK, isMagicItem, items, katalogMonsters, MUHUR_KAYNAK, monsters, obtainable, races, spells, spellDescriptions, trAciklama, weapons, classData, enDescriptions, loadMonsterDescriptions, loadEnMonsterDescriptions, loadClassData } from '../data';
 import type { BuyusuzSilah, FazBlock, Item, Monster, Spell, SubclassDef, Weapon } from '../data';
 import { defenseReason, spellDefenseLine, weaponDefenseLine } from '../ui/reasons';
 import { allFeats } from '../rules/advancement';
@@ -31,6 +31,9 @@ export const dexVisibleCount = (total: number, shown: number): number => (total 
 export const DEX_VISIBLE_FILTERS = cfg.gorunurSuzgec;
 export const DEX_SUBCLASS_EXPECTED = cfg.altSinifBeklenen;
 export const CONDITION_IDS = cfg.durumlar.map((d) => d.id);
+/** FUZYON-KUYRUK 2: canavar kategorisinin sekme süzgeci (`f.grup`); `dexFilters` seçicisine girmez, sekme düğmeleri seçer. */
+export const DEX_FUSION = 'fuzyon';
+export const DEX_TAB_KEY = 'grup';
 
 /**
  * Açıklama metni dil anahtarlı: `tr` / `en` verideki açıklama (şimdilik yalnız tr; `data/aciklamalar-en.json` aynı
@@ -120,6 +123,8 @@ export interface DexBoss {
   ozet: { tr: string; en: string };
   /** Görev BOSS-ATOLYESI: profildeki savunmalar ve faz listesi. */
   buyusuzSilah?: BuyusuzSilah; buyuSeviyeBagisik?: number; fazlar?: FazBlock[];
+  /** FUZYON-KUYRUK 3: zihin atlama (Zihin Bükücü; `bossProfili.zihinAtlama`), kartta özellik satırı. */
+  zihin?: { ad?: { tr: string; en: string }; dc: number; yetenek: string; kacinma?: { yetenek: string; dc: number }; acilis?: boolean };
 }
 /** DEX-DUZELT: boss değerleri gelmeden önceki taslak (yalnız veri dosyalarından: ad, CR, portre, özet). */
 export interface DexBossStub { id: string; name: string; cr: string; img?: string; ozet: { tr: string; en: string }; pending: true }
@@ -224,6 +229,9 @@ export async function loadDexBosses(): Promise<DexBoss[]> {
         ...(p?.faz2 ? { faz2: { ...(p.faz2.not ? { not: p.faz2.not } : {}), ...(p.faz2.geciciCan ? { geciciCan: String(p.faz2.geciciCan) } : {}) } } : {}),
         ...(p?.buyusuzSilah ? { buyusuzSilah: p.buyusuzSilah } : {}), ...(typeof p?.buyuSeviyeBagisik === 'number' ? { buyuSeviyeBagisik: p.buyuSeviyeBagisik } : {}),
         ...(p?.fazlar?.length ? { fazlar: p.fazlar } : {}),
+        ...(p?.zihinAtlama ? { zihin: { ...(p.zihinAtlama.ad ? { ad: p.zihinAtlama.ad } : {}), dc: p.zihinAtlama.dc, yetenek: p.zihinAtlama.yetenek,
+          ...(p.zihinAtlama.bos?.kacinma ? { kacinma: { yetenek: p.zihinAtlama.bos.kacinma.yetenek, dc: p.zihinAtlama.bos.kacinma.dc } } : {}),
+          ...(p.zihinAtlama.acilis ? { acilis: true } : {}) } } : {}),
         resist: [...c.resistances], immune: [...c.immunities], ...(gorsel ? { img: gorsel } : {}), ozet: b.ozet,
       });
     } catch { /* içerik eksik: boss Dungeondex'te gösterilmez */ }
@@ -328,8 +336,10 @@ function phaseSections(list: FazBlock[] | undefined, title: string, lang: Lang):
 }
 
 function bossCard(b: DexBoss, condName: (id: string) => string, typeName: (type: string) => string, spellsByName: Map<string, Spell>): DexEntry {
-  const { L, K, dmg, actName, actText } = katFmt(condName, getLang());
+  const { L, K, dmg, ab, actName, actText } = katFmt(condName, getLang());
   const B = L.boss;
+  const lang = getLang();
+  const z = b.zihin;
   const size = L.size[b.size] ?? b.size;
   const race = races.find((r) => r.id === b.raceId);
   const lineage = race?.lineages?.find((l) => l.id === b.lineageId)?.name;
@@ -340,6 +350,9 @@ function bossCard(b: DexBoss, condName: (id: string) => string, typeName: (type:
     ...b.attacks.map((a): DexRow => ({ name: a.label, tag: L.monsterKind.action, glif: actionGlyph('action'),
       text: { ui: `${a.ranged ? K.ranged : K.melee}: +${a.attackBonus}, ${a.ranged ? K.range(a.rangeFt ?? 0) : K.reach(a.reachFt ?? 5)}. ${K.hit}: ${a.damage} ${dmg(a.damageType)}.` } })),
     ...(b.legendary?.actions ?? []).map((a): DexRow => ({ name: actName(a), tag: K.legendary(b.legendary?.uses ?? 3), glif: actionGlyph('legendary'), text: { ui: actText(a) } })),
+    // FUZYON-KUYRUK 3: Zihin Bükücü (adı ve değerleri profilden; metin arayüz dilinde).
+    ...(z ? [{ name: z.ad?.[lang] ?? B.mind.name, tag: L.monsterKind.trait, glif: actionGlyph('trait'),
+      text: { ui: B.mind.text(ab(z.yetenek), z.dc, z.kacinma ? ab(z.kacinma.yetenek) : '', z.kacinma?.dc ?? 0, !!z.acilis) } } as DexRow] : []),
   ];
   const f2rows: DexRow[] = b.faz2 ? [
     ...(b.faz2.not ? [{ name: K.phase2, text: { tr: b.faz2.not.tr, en: b.faz2.not.en } }] : []),
@@ -550,7 +563,10 @@ export function buildDex(x: DexExtras): Record<DexCat, DexEntry[]> {
       sections: [...(mc ? mc.sections : (x.monsterFeatures[m.id] ?? []).length ? [{ title: L.sec.monsterFeatures, rows: (x.monsterFeatures[m.id] ?? []).map((ft): DexRow => {
         const tr = trAciklama('canavar', ft.anahtar);
         return { name: ft.ad, tag: L.monsterKind[ft.tur] ?? ft.tur, glif: actionGlyph(ft.tur), text: tr ? { tr, en: en('canavar', ft.anahtar) } : { ui: L.noDesc } };
-      }) }] : []), ...phaseSections(m.fazlar, L.kat.phases, getLang())],
+      }) }] : []), ...phaseSections(m.fazlar, L.kat.phases, getLang()),
+      // FUZYON-KUYRUK 4: Mühür Ruhu dışındaki `faz2` bloğu da kartta (önceden yalnız `muhurCard` yazıyordu; Zincirli Heykel (Chained Colossus), Gonca-i Bükrek, Cosmic Phoenix (Kozmik Anka), Titan of Nightmare).
+      // Notun kendisi geçici canı da yazar (Kozmik Anka), ayrı sayı satırı yok.
+      ...(!mc && !m.fazlar?.length && m.faz2?.not ? [{ title: L.kat.phase2, rows: [{ name: L.kat.phase2, text: { tr: m.faz2.not.tr, en: m.faz2.not.en } }] }] : [])],
       links: [
         ...(mc ? mc.links : []),
         ...immune.map((c): DexLink => ({ cat: 'durum', id: c, label: L.immuneTo(condName(c)) })),
@@ -559,7 +575,8 @@ export function buildDex(x: DexExtras): Record<DexCat, DexEntry[]> {
       tags: isMuhur
         ? [L.monsterThemes['Mühür Ruhu'] ?? 'Mühür Ruhu', ...((m as Monster & { ortam?: string[] }).ortam ?? []).flatMap((o) => (x.mapNames[o] ? [x.mapNames[o]!] : []))]
         : [...(place?.tema ? [L.monsterThemes[place.tema] ?? place.tema] : []), ...(place?.ortam ?? []).flatMap((o) => (x.mapNames[o] ? [x.mapNames[o]!] : []))],
-      f: { cr: crBand(m.cr), type }, sort: `${String(crNum(m.cr)).padStart(6, '0')}${m.name}`,
+      // FUZYON-KUYRUK 2: füzyon sekmesi tek veri işaretinden (`kaynak: fuzyon`; ad kalıbına bakılmaz), `dexSearch` süzgeci gibi.
+      f: { cr: crBand(m.cr), type, ...(m.kaynak === FUZYON_KAYNAK ? { grup: DEX_FUSION } : {}) }, sort: `${String(crNum(m.cr)).padStart(6, '0')}${m.name}`,
     };
   });
   // Görev BOSS-ADLARI-DEX: kâğıt bosslar (Hex, Tarvok, Mora; yalnız Dungeondex, savaştaki canavar listesinde yok).

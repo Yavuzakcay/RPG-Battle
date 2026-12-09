@@ -5,9 +5,9 @@
  * ekranı tembel).
  */
 import data from '../../data/hava.json';
+import spriteData from '../../data/hava-sprite.json';
 
 export type WeatherBlend = 'screen' | 'normal';
-export type PlaceholderKind = 'nokta' | 'cizgi' | 'bulut' | 'yaprak';
 
 export interface WeatherLayerSpec {
   /** Karo çarpanı (karo = `karoPx` × ölçek, dünya pikseli). */
@@ -18,36 +18,36 @@ export interface WeatherLayerSpec {
   yon: [number, number];
 }
 
-export interface PlaceholderSpec {
-  tur: PlaceholderKind;
-  renkler: string[];
-  sayi: number;
-  boy: [number, number];
-  /** Çizgi açısı (derece, yataydan). */
-  aci?: number;
-}
-
 export interface WeatherDef {
   dosya: string;
+  /** HAVA-H2: doku `public/hava/` altında hazır (yoksa bu hava çizilmez). */
+  hazir?: boolean;
   karisim: WeatherBlend;
   /** Bu havaya özel opaklık (yoksa genel `opaklik`). */
   opaklik?: number;
   katmanlar: WeatherLayerSpec[];
-  yerTutucu: PlaceholderSpec;
-  simsek?: { dosya: string; opaklik: number; sureMs: number };
+  /** Şimşek: görseller (çakış sırasıyla döner), görsel opaklığı, beyaz parlama opaklığı, süre. */
+  simsek?: { dosyalar: string[]; opaklik: number; parlama: number; sureMs: number };
 }
 
 interface WeatherData {
   opaklik: number;
   azamiPx: number;
   karoPx: number;
-  yerTutucuPx: number;
-  hazir: boolean;
   sira: string[];
   havalar: Record<string, WeatherDef>;
 }
 
 export const WEATHER = data as unknown as WeatherData;
+
+/** HAVA-H2: sprite boyutları [en, boy] (`npm run hava-sprite`). */
+const SPRITE_SIZE = (spriteData as unknown as { boyut: Record<string, [number, number]> }).boyut;
+
+/** Dokunun boy / en oranı (boyut kaydı yoksa kare). */
+export const spriteAspect = (file: string): number => {
+  const b = SPRITE_SIZE[file];
+  return b ? b[1] / b[0] : 1;
+};
 
 /** Seçici sırası: "Yok" ilk. */
 export const WEATHER_IDS = WEATHER.sira as readonly string[];
@@ -64,8 +64,9 @@ export function weatherDef(id: string | undefined | null): WeatherDef | null {
 export const weatherOpacity = (def: WeatherDef): number => def.opaklik ?? WEATHER.opaklik;
 
 export interface LayerPlan {
-  /** Karo boyu (ekran pikseli, en çok `azamiPx`). */
+  /** Karo eni ve boyu (ekran pikseli; dokunun oranıyla, en uzun kenar en çok `azamiPx`). */
   tile: number;
+  tileH: number;
   /**
    * Eksen başına bir karo kayma süresi (sn; 0 = o eksende kayma yok) ve yön işareti. İki eksen ayrı döngü (iç içe iki
    * öğe): her biri yalnız bir karo kayar, katman pencereden yalnız bir karo taşar (bellek), birleşik hız `yon` yönünde.
@@ -80,12 +81,17 @@ const sign = (n: number): -1 | 0 | 1 => (n > 0 ? 1 : n < 0 ? -1 : 0);
 
 /** Katmanların döşeme ve kayma planı: `yon` karo adımı `sureSn × en uzun adım` sürede alınır. */
 export function layerPlans(def: WeatherDef): LayerPlan[] {
+  const aspect = spriteAspect(def.dosya);
   return def.katmanlar.map((l) => {
-    const tile = Math.min(WEATHER.azamiPx, WEATHER.karoPx * l.olcek);
+    const w = WEATHER.karoPx * l.olcek;
+    const k = Math.min(1, WEATHER.azamiPx / Math.max(w, w * aspect));
+    const tile = Math.round(w * k);
+    const tileH = Math.round(w * aspect * k);
     const steps = Math.max(1, Math.abs(l.yon[0]), Math.abs(l.yon[1]));
     const total = l.sureSn * steps;
     return {
       tile,
+      tileH,
       xSec: l.yon[0] ? total / Math.abs(l.yon[0]) : 0,
       ySec: l.yon[1] ? total / Math.abs(l.yon[1]) : 0,
       xDir: sign(l.yon[0]),
@@ -94,23 +100,11 @@ export function layerPlans(def: WeatherDef): LayerPlan[] {
   });
 }
 
-/** Doku adresi (H2'de `hazir: true`; o zamana dek yer tutucu). */
-export const weatherSprite = (file: string): string | null => (WEATHER.hazir ? `hava/${file}.webp` : null);
+/** Doku adresi (HAVA-H2: `hazir` havada `public/hava/<dosya>.webp`; değilse null, katman çizilmez). */
+export const weatherSprite = (def: WeatherDef): string | null => (def.hazir ? `hava/${def.dosya}.webp` : null);
 
-export interface Particle { x: number; y: number; size: number; color: string; angle: number }
-
-/**
- * Yer tutucu dokunun parçacıkları (deterministik; görsel, savaş Rng'sine dokunmaz): `px` boyutlu karede.
- * Kesintisiz döşenmesi için çizim karo kenarında sarar.
- */
-export function placeholderParticles(spec: PlaceholderSpec, px: number, seed = 1): Particle[] {
-  let s = seed >>> 0 || 1;
-  const rnd = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 0x100000000; };
-  return Array.from({ length: spec.sayi }, () => ({
-    x: rnd() * px,
-    y: rnd() * px,
-    size: spec.boy[0] + rnd() * (spec.boy[1] - spec.boy[0]),
-    color: spec.renkler[Math.floor(rnd() * spec.renkler.length)] ?? '#ffffff',
-    angle: spec.aci ?? rnd() * 180,
-  }));
-}
+/** Şimşek görseli: `n`. çakışın dosyası (sırayla döner). */
+export const lightningSprite = (def: WeatherDef, n: number): string | null => {
+  const files = def.simsek?.dosyalar ?? [];
+  return files.length ? `hava/${files[(Math.max(1, n) - 1) % files.length]}.webp` : null;
+};

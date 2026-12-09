@@ -1,0 +1,61 @@
+{
+  "_aciklama": "HAVA-H2: public/hava/<ad>.webp boyutları [en, boy] (npm run hava-sprite üretir; elle düzenlenmez). Katman planı karo oranını buradan okur.",
+  "boyut": {
+    "hava-sis": [
+      1024,
+      590
+    ],
+    "hava-zehir": [
+      1024,
+      590
+    ],
+    "hava-kar": [
+      1024,
+      572
+    ],
+    "hava-tipi": [
+      1024,
+      590
+    ],
+    "hava-yagmur": [
+      1024,
+      590
+    ],
+    "hava-spor": [
+      1024,
+      590
+    ],
+    "hava-kum": [
+      1024,
+      590
+    ],
+    "hava-kul": [
+      1024,
+      590
+    ],
+    "hava-toz": [
+      888,
+      1024
+    ],
+    "hava-yaprak": [
+      888,
+      1024
+    ],
+    "hava-simsek-1": [
+      1024,
+      590
+    ],
+    "hava-simsek-2": [
+      1024,
+      590
+    ],
+    "hava-simsek-3": [
+      1024,
+      590
+    ],
+    "hava-simsek-4": [
+      1024,
+      590
+    ]
+  }
+}

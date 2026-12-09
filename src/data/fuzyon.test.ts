@@ -38,7 +38,7 @@ const TABLO: Record<string, [string, string, string]> = {
   hornfang: ['Boynuzlu Kılıçdiş', 'saber-toothed-tiger', 'goat'], burrowboar: ['Kazıcı Domuz', 'giant-boar', 'badger'], chameleape: ['Bukalemun Maymun', 'ape', 'lizard'],
   'carrion-raptor': ['Leş Yırtıcısı', 'allosaurus', 'vulture'], ravenbaboon: ['Kuzgun Şebek', 'baboon', 'raven'], emberscorp: ['Kor Akrep', 'giant-scorpion', 'giant-fire-beetle'],
   silkbat: ['İp Yarasası', 'bat', 'spider'], 'horned-tyrant': ['Boynuzlu Tiran', 'tyrannosaurus-rex', 'triceratops'], lanternfin: ['Fener Yunusu', 'reef-shark', 'piranha'],
-  'kiwi-camel': ['Kivi Deve', 'camel', 'owl'], bearhound: ['Ayı Köpek', 'polar-bear', 'mastiff'], 'trunk-penguin': ['Hortumlu Penguen', 'elephant', 'crab'],
+  'kiwi-camel': ['Deve Kuşu', 'camel', 'owl'], bearhound: ['Ayı Köpek', 'polar-bear', 'mastiff'], 'trunk-penguin': ['Hortumlu Penguen', 'elephant', 'crab'],
   'hornback-ape': ['Gergedan Maymun', 'giant-ape', 'rhinoceros'], 'dusk-panther': ['Yarasa Panter', 'panther', 'giant-bat'],
 };
 

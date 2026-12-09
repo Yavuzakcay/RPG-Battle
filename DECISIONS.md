@@ -2,6 +2,137 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## FUZYON-KUYRUK: füzyon adları, Füzyon sekmesi, Mora kartı, Dungeondex kontrolü (2026-12-05; kural ve kayıt sürümü değişmedi, mekanik yok)
+
+- **Ad değişiklikleri (kimlik ve statlar aynı):** "Dikenli Pars / Quill Pard" (`quill-pard`) → **Dikenli Kaplan / Thorned Tiger**
+  (görevde "Dikenli Panter" yazıyordu; depoda o ad yok, "Dikenli" adlı tek yaratık bu: görsel kılıç dişli kaplana benziyor); anlatıda
+  "dağ parsı" → "dağ kaplanı". "Kivi Deve / Kiwi Camel" (`kiwi-camel`) → **Deve Kuşu / Camel Bird** (ebeveyn adı "Kivi" aynı).
+  Üreticiler (`scripts/yeni-canavarlar.mjs`, `scripts/fuzyon-canavarlar.ts`, `scripts/lib/yeni-anlati.mjs`) ve üretilmiş veri birlikte
+  değişti (üretici yeniden çalıştırılmadı: başka farkı olmasın diye); Multiattack metni, EN açıklama, görsel eşlemesi, belgeler.
+  Savaşçı adı kayıttan kurulurken alındığı için eski kayıtlı savaş eski adı gösterir, mekanik kimlikle çalışır.
+- **Füzyon sekmesi:** yeni `fuzyon: true` alanı açılmadı; 26 kaydın hepsinde zaten tek veri işareti `kaynak: "fuzyon"` var
+  (`FUZYON_KAYNAK`, `fuzyonMonsters`), ad kalıbına bakılmıyor; ikinci işaret çift kaynak olurdu. Game Master listesi: füzyonlar güç
+  kademelerinin dışında sonda "Füzyon" katında (arama, kademe süzgeci, harita uyumu ve "Tüm canavarlar" aynı). Dungeondex canavar
+  listesi: "Tüm canavarlar (N) / Füzyon (N)" sekmeleri, süzgeç anahtarı `grup` (`DEX_TAB_KEY`), `dexSearch` aynen.
+- **Mora kartı:** `bossCard` profilin `zihinAtlama` alanını okumuyordu; kartta "Zihin Bükücü" satırı (ad ve DC'ler profilden).
+- **Mora zincir DC'si 18 → 16 (kullanıcı kararı 2026-12-06; yalnız veri):** `data/kagit-dusmanlar.json` `mora.sheet.bossProfili.zihinAtlama.dc`.
+  18 önerisi daha önce reddedilmişti; MORA-CUBBE-VE-DENGE (c) sapması kapandı. Kural ve kayıt sürümü değişmedi. Eski kayıt ve replay
+  etkilenmez: kural savaşçının kendi `bossProfil` kopyasından okunur (`zihinAtlama.ts` `zihinSpecOf`), kopya kurulum olayıyla
+  günlükte; veri yalnız yeni savaşa girer. Kart DC'yi veriden yazar (test: "WIS DC 16"). Kaçınma DEX DC 14 ve açılış aynı.
+- **Mora sim altınları güncellendi (kullanıcı onayı 2026-12-06):** eski kural sürümüyle yeni başlayan Mora simi DC 16'yı okur, bu
+  yüzden `kâğıt boss mora tohum 7` imzaları değişti (yalnız Mora; diğer boss ve senaryolar aynı). Kanıt: DC geçici 18'e çevrilince
+  üç regresyon eski altınlarla geçti, 16'da kırıldı. Yeni imzalar: `yz119-altin.json` 118 `c0e760b4` → `8d491aff`,
+  `yz121-altin.json` 120 `b2ac7188` → `26a8034b`, `bossAtolye-altin.json` 121 `67a4b95f` → `9bfaa30c`, `surum122` `140c56b8` →
+  `74ea7a5b`, `surum123` (124 = 123) `76d7e04f` → `1826079c`. Kayıtlı savaş ve replay etkilenmez; kural sürümü artırılmadı.
+- **Not (iş yapılmadı) 1, YZ/denge turuna:** Mora'nın yapay zekâsı büyü seçmiyor: `npx vite-node src/sim/moraTamGuc.ts -- 1 --seviye 16
+  --parti boss-hedef --senaryo col` (tek tohum) "yapay zekâ seçmiyor" listesinde Forcecage, Dominate Person, Mass Suggestion, Hypnotic
+  Pattern dışı birçok büyü; zincir (savaş başına ~39 deneme) eylem ekonomisini dolduruyor, `yz.buyuOnceligi` adaylarını öne alsa da
+  kullanılmıyor. Çok tohumlu ölçüm ve öncelik/zincir dengesi YZ/denge turunda.
+- **Not 2, 500 kayıt hedefi:** Dungeondex 451 canavar; depoda 500 hedefi tanımlı değil, eksik 49. Elde olan adaylar 10: Kara Malek'in 7
+  rengi (`kara-malek`, `-kizil`, `-ak`, `-sari`, `-yesil`, `-kara`, `-mor`; `data/yeni-canavar-gorsel.json` `karaMalek`, görsel var,
+  stat bloğu ve kayıt yok), Kaşgarlı Mamut (`kasgarli-mamut`, `-arena` görünümü; NPC, stat yok) 1, Dungeondex'te gizli savaş varyantları
+  2 (`dragon-of-hexonia-b`, `kozmik-anka-savas`; ayrı kart olarak açılırsa). Kalan 39 için kaynak yok (yeni yaratık/boss tasarımı gerekir).
+- **Not 3, görseli bekleyen 223 kayıt (canavar dışı):** büyü 149 (genel 40, yedek 109), alt soy 7 (genel), Invocation 28, Metamagic 10,
+  feat 17, geçmiş 12 (yedek). Kimlik listesi `harita/belgeler/DUNGEONDEX-KONTROL.md` "Ek"te.
+- **Faz 2 kartı:** Mühür Ruhu dışındaki 4 canavarın `faz2` notu kartta görünmüyordu; bölüm eklendi.
+- **Kontrol:** `scripts/dungeondex-kontrol.ts`, sonuç `harita/belgeler/DUNGEONDEX-KONTROL.md`.
+## ALPHAZAR-HAREKET-SETI: Alphazar buz nefesi, zorunlu dalış ve genel su altı kuralları (2026-12-06; kural sürümü 127)
+
+**Kullanıcı kararı:** "Canavar verisini denge için değiştirme" kuralı bu iş için AÇIKÇA kaldırıldı (Alphazar özgün bir canavar,
+SRD değil). Taban: `alphazar-dalis` dalı (`birlesik`'e henüz birleşmedi); bu dal onun üstüne.
+
+1. **Buz nefesi (veri).**
+   - Alphazar'ın (`alphawyrm`) nefesi `Ice Breath`: soğuk, DC 26 CON, 18d10, 90 ft koni, Recharge 5–6, başarıda yarı. Zar, DC,
+     alan ve yeniden dolum eski Thunder Breath'le aynı (taş ejderha eğrisi, `scripts/katalog-f2-kadim.mjs` `HATLAR.alpha.kadimNefes`).
+   - Ek etki: itme / Prone / konsantrasyon kaybı yerine hız ejderhanın sonraki turunun başına dek yarıya iner (soğuk nefes
+     kalıbı; `scripts/katalog-gucler.py` `alphawyrm` `ekler`).
+   - Kalanlar: thunder bağışıklığı, Bite thunder eki, thunder Elemental Pulse ve binek bağı direnci aynen; yalnız nefes değişti.
+     `data/sim-boss.json` elementi thunder kaldı. "Hazırlıklı" kol partiye thunder direnci veriyor, buz nefesine değil ⚠.
+     Kullanıcı sorusu: hazırlıklı kolun elementi soğuk mu olmalı?
+   - Veri değişikliği sürümsüz (katalog ve Gamma emsali): eski kayıt ve replay `battle_started` durumundan aynen. Eski kural
+     sürümüyle başlatılan yeni savaş da Ice Breath alır ⚠.
+   - Hareket seti: Multiattack aynı biçimde (1 Bite + 2 Claw, Tail ayrı). Nefes ayrı Recharge eylemi. `multiattack.json`
+     `secenekler` biçimi kullanılmadı, çünkü alan nefesi Multiattack planına giremiyor (plan yalnız tek hedefli saldırı).
+     "Yakın dövüş ya da nefes" seçimini yapay zekâ veriyle yapar.
+2. **Yapay zekâ nefesi:** `areaAttack` (`ai.ts`) yakın dövüşten önce. Recharge'lı alan saldırısında en az hedef sayısı
+   `data/dalis.json` `nefesEnAzHedef` (2). Dost vurmayan ve ≥ 2 düşman kapsayan yön varsa nefes öncelikli: yüzeydeyken ya da
+   dalmadan önce. Diğer canavarlar eskisi gibi (Recharge'lı alanda 1).
+3. **Zorunlu dalış** (`dalis.json` `zorunluDalis`):
+   - Yakın dövüş saldırısı (menzilsiz `attack_resolved`, fırsat saldırısı hariç) yapan Alphazar o tur dalmak zorunda
+     (`economy.dalisZorunlu`, reducer).
+   - Dalış mümkünken (`diveProblem` boş) `end_turn` reddedilir. Mümkün değilse (bonus eylem yok, derin suda değil) zorlanmaz.
+   - Yakalama başarılı olursa dalış iptal olur, tur bitebilir. Parti tepkisi + Athletics DC 18 aynen.
+   - Buz nefesi turunda dalış isteğe bağlı; yapay zekâ yine dalar.
+4. **Su altı kuralları (genel, herkes için; `src/battle/suAlti127Surum.ts` 127).** Kullanıcı metni "batık olan herkes için"
+   dediğinden belirsizlik görülmedi, durulmadı.
+   - (a) **Yakın dövüş:** batık hedefe yakın dövüş saldırısı yalnız batık saldırgandan (`range.ts` `checkReach`). Erişim zaten
+     3B (`gap3D`). Menzilli saldırı ve büyülerin batık hedefi seçmesi K73c'deki gibi.
+     Fırsat saldırısı da `checkReach`'ten geçtiği için (`features.ts`) aynı kurala uyar.
+   - (b) **Hasar yarıya:** batık yaratığa gelen her tür hasar yarıya iner (aşağı yuvarla). Model: on üç hasar türüne direnç
+     (`auras.ts` `auraResistOf`, `syncAuras`). Silah, büyü, nefes, alan ve yüzey hasarı aynı `damageProfile` yolundan geçer.
+   - **Çakışma:**
+     - K73c'nin su altı ateş direnci de bir direnç. Dirençler birikmediğinden (SRD) batık yaratığa ateş hasarı yarı olur,
+       dörtte bir olmaz.
+     - Zayıflık varsa direnç ve zayıflık birbirini götürür (sürüm 96 sırası) ⚠.
+     - Bağışıklık önceliklidir.
+     - Alternatif (uygulanmadı): ayrı bir ×½ çarpanla birikme. Bu durumda ateş dörtte bir olur, zayıflık tam hasar alır.
+       Kullanıcı isterse değişir.
+5. **Eski kayıt:** 126 ve altında zorunlu dalış, yakın dövüş şartı ve hasar yarılanması yok (`dalisCore.ts` `dalisSpec` 127
+   alanlarını siler). Kayıt sürümü değişmedi (yeni olay yok; yeni alan `economy.dalisZorunlu`).
+6. **Kod:** yaprak modül `src/battle/dalisCore.ts`. Reducer döngüsel içe aktarmasın diye `dalis.ts` veriyi buradan alır.
+   Test: `src/battle/alphazar127.test.ts`. `src/data/katalogF2.test.ts` Kadim Alfa'nın nefes türünü soğuk bekler.
+7. **Ölçüm:** %96 (126) → **%20** (127; 18 / 22), hedef 45–65, zor. Öneriler `harita/belgeler/DENGE.md` "ALPHAZAR-HAREKET-SETI".
+
+## ALPHAZAR-DALIS: Alphazar'ın bonus eylemli dalışı ve tepkiyle yakalama (2026-12-06; kural sürümü 126, kayıt sürümü 35)
+
+Kullanıcı onayı: mekanik donması bu iş için kalktı.
+
+1. **Mekanik** (`src/battle/dalis.ts`, sürüm kapısı `src/battle/dalisSurum.ts` `DALIS_VERSION` 126, veri `data/dalis.json`).
+   - Komut `dive` (bonus eylem) yalnız veride işaretli canavarda (`canavarlar`; şimdilik yalnız `alphawyrm`). Başka canavarda
+     reddedilir.
+   - Koşullar: derin su altıgeninde yüzeyde (irtifa 0), yüzme hızı var, bu turun eylemini kullanmış.
+   - Dalmadan önce erişimindeki her karşı taraf yaratığı (kendi yakın dövüş erişimi, 3B `gap3D`; sıra düzeninde), tepkisi
+     duruyorsa, karar verir (`askReaction`, tetik `dive`). Elle zar modunda soru `NeedReaction` ile gelir. Karar verirse
+     tepkisini harcar ve Athletics kontrolü atar (DC 18; olay `dive_grab`).
+   - İlk başarıda dalış iptal olur: bonus eylem harcanmış kalır, canavar yüzeydedir. Kimse başaramazsa canavar 5 ft dalar
+     (`altitude_changed`; mevcut K73c su altı).
+   - DC, beceri, derinlik ve yapay zekânın deneme eşiği (`yzEsik`: başarı olasılığı ≥ %25 ise dener) veride.
+2. **"Saldırı eylemini yapınca" yorumu:** eylemini kullanmış olması (`economy.action`) yeterli sayıldı ⚠. Saldırı dışı
+   eylemden sonra da dalabilir; Alphazar'ın yapay zekâsı eylemde zaten saldırır.
+3. **Grappled verilmedi:** SRD 5.2.1 yakalamada hedef yakalayandan en çok bir boy büyük olabilir. Gargantuan Alphazar'ı
+   Medium karakter yakalayamaz; kısa süreli Grappled bu kuralla çelişeceği için eklenmedi.
+4. **Yapay zekâ** (yalnız Alphazar): batıksa turunun başında yüzeye çıkar (`vertical_move` 0), saldırır, sonra dalar. K73e
+   `waterCommand65` (tehdit sürerken batık kalma) işaretli canavarda 126+'da çalışmaz. Parti tarafında yakalama denemesi
+   önerisi (`suggested`) `yzEsik`'e göre.
+5. **Kayıt sürümü 35:** yeni olay `dive_grab` (reducer durumu değiştirmez; günlükte satır). 3–34 yüklenir.
+6. **Eski kayıt:** 125 ve altında `dive` yok, yapay zekâ eski davranışta (`waterCommand65`).
+7. **Sınır:** Game Master'ın elle yönettiği Alphazar için savaş menüsünde "Dal" düğmesi yok; komut yalnız yapay zekâ ve
+   motordan. Gerekirse ayrı arayüz görevi.
+8. Testler: `src/battle/dalis.test.ts` (başarı, başarısızlık, elle zar sorusu + replay, tepkisiz/erişim dışı dalış, başka
+   canavar, 125 eski davranış, YZ).
+9. **Ölçüm** (100 tohum, k18-fighter / k18-wizard): önce (125) %97 / %99, sonra (126) %94 / %98. Hedef %45–65'in dışında;
+   düşman listesi ya da senaryo haritası önerisi `harita/belgeler/DENGE.md` "ALPHAZAR-DALIS" notunda, uygulanmadı.
+## HAVA-H2: hava sprite'ları oyuna bağlandı (2026-12-05; yalnız görsel, kural/kayıt sürümü ve olay değişmedi)
+
+- Kaynak: kullanıcının hazır 11 JPG'si (`assets-ham/efekt-v2/hazir/`, depo dışı). `npm run hava-sprite [-- --kaynak <klasör>]`
+  (`scripts/hava-sprite.mjs`) → `public/hava/<ad>.webp`, en uzun kenar ≤ 1024 px, hepsi ≤ 150 kB (en büyük kum 82 kB), siyah zemin
+  olduğu gibi (alfa yok). `hava-simsek` 2×2 sayfası `hava-simsek-1..4`. Boyutlar `data/hava-sprite.json`.
+- Karar: **sis ve zehir de screen** (H1'de saydam zeminli `normal` varsayılmıştı; gelen dokular siyah zeminli). Test buna göre güncellendi.
+- Karo oranı dokudan (`layerPlans` `tileH`; dokular 16:9, toz/yaprak dik); `karoPx` artık karo eni.
+- Yer tutucu doku kaldırıldı (`yerTutucu`, `yerTutucuPx`, `placeholderParticles`, tuval çizimi). Genel `hazir` yerine hava başına
+  `hazir: true`; doku yüklenemezse katman çizilmez.
+- Şimşek: `simsek.dosyalar` çakış sırasıyla döner, beyaz parlama (`parlama` 0,25) + şimşek görseli (`opaklik` 0,9; sol/orta/sağ), 700 ms.
+- Dikişsizleştirme (kullanıcı kararı 2026-12-06; görsellere dokunulmaz, `hava-sprite` çıktısında): dikiş çizgisi (sarma kenarı ya da
+  orta çizgi) çevresinde görsel ¼ boy kaydırılmış kopyasıyla smoothstep ağırlıklı karışır (kopyanın dikişleri bandın dışında; yarı boy
+  kaydırma kenar ile orta çizgiyi yer değiştireceğinden ikisi de dikişli dokularda ¼ seçildi). Çizgiler ve bant betikteki `DIKIS`
+  tablosunda: kenar kum, spor, toz, yaprak, kar, kül; orta çizgi yağmur (y), sis (x), zehir (x, y), ölçümde görülen tipi (y), kar (y).
+- Dikiş oranı (çizgideki komşu fark / yakın çizgilerin ortalaması; ≈1 dikişsiz, > 2 belirgin), önce → sonra:
+  kum x0 2,50 → 1,02, y0 1,98 → 1,11; spor x0 4,57 → 1,18, y0 6,75 → 1,07; toz x0 7,01 → 1,17; yaprak y0 3,67 → 1,43;
+  kar x0 1,96 → 1,54, y½ 2,01 → 1,26; kül x0 1,58 → 0,62, y0 1,69 → 1,39; yağmur y½ 2,56 → 0,99; sis x½ 3,02 → 1,16;
+  zehir x½ 2,41 → 1,08, y½ 2,36 → 1,07; tipi y½ 1,65 → 0,82. Toz y0 1,58 → 1,84 ve y½ 1,67 seyrek parçacıkta gürültü (gözle dikiş yok).
+- Gözle (2×2 döşeme): sert dikiş çizgisi kalmadı. Yaprak ve karda karışım bandında soluk ikinci parçacıklar (hayalet) görülüyor;
+  rahatsız ederse bu ikisi yeniden üretilmeli.
+
 ## HAVA-H3-EK: kapalı mekân muafiyeti, Volkan kıvılcımı, yağmurda aktif Algı (2026-12-05; kural sürümü 125 aynı, kayıt sürümü 34)
 
 1. **Kapalı mekân muafiyeti.** Tavan altındaki altıgende hava işlemez (`src/battle/hava.ts` `havaKapali`). Tavan mevcut veriden
@@ -43,6 +174,71 @@ Testler `src/battle/havaEk.test.ts`.
 **Açık not (TAM-TEST öncesi ayrı inceleme):** k18-wizard partisi Alphazar'a karşı bir savaşı tur sınırına yakın uzatıyor (olası
 kilitlenme ya da etkisiz tur döngüsü): "önce" koşusu 3,3 saat sürdü ve bir savaş zaman aşımına düştü (z1); aynı koşu "sonra"
 20 dakikada bitti. k18-fighter aynı işi 12–18 dakikada yapıyor.
+## DERINLIKLER-GERI-AL: Derinlikler üç harita eski hâline döndü, yeni Kripta Kompleksi tasarımı için ayrı iş (2026-12-06; kural ve kayıt sürümü değişmedi)
+
+- Yalnız Lav Salonu'nun v2 görseli onaylıydı. Maden Ocağı, Mezar Labirenti, Mantar Mağarası'nın görseli, webp'si, zemini
+  (`tiles`), `duzeltme/` ve `onizleme/` dosyaları ve harita JSON'unun görselle değişen alanları (başlangıçlar, nesneler, hedefler,
+  yüzeyler, notlar) HEAD'e döndü (dosya dosya `git show HEAD:<dosya>`); DERINLIKLER-BAGLA hâli yedekte:
+  `D:\Yavuz\Projeler\RPG-Battlessets-ham\harita-v2\derinlikler\geri-alinan\`. Üretici (`scripts/derinlikler-haritalar.py`)
+  üç harita için eski bloklarla, Lav için v2 bloğuyla; üç harita yeniden üretilince zemin HEAD ile aynı çıkıyor.
+- Görselden bağımsız bağlar korundu, uçları eski zemine göre (1 tabanlı; `scripts/k18-kat-merdiveni.py`):
+
+  | Harita JSON'u | `floorLink` | Not |
+  |---|---|---|
+  | `derinlikler-magara-karakol.json` | merdiven 15,9–16,9 → Mezar Labirenti (varış 2–4,8–9) | **geçici floorLink**; ETKILESIM-1'de raylı maden arabası yerini alır, başka geçiş yok |
+  | `derinlikler-magara-karakol.json` | sol üst köşe duvarı 2,2 → Lav Salonu (varış 19–20,5–7); nesne `lav-kapisi` | `bayrak: mora-oldu` |
+  | `derinlikler-mezar-labirenti.json` | batı 2,8–2,9 → Maden Ocağı (varış 14–19,10) | HEAD'deki bağ |
+  | `derinlikler-mezar-labirenti.json` | doğu kapısı 31,14–31,15 → Mantar Mağarası (varış batı başlangıcı) | |
+  | `derinlikler-mantar-magarasi.json` | batı başlangıcı 1,8–1,9 → Mezar Labirenti (varış 27–31,13–15) | |
+  | `derinlikler-lav-salonu.json` | doğu rün duvarı 21,6 → Maden Ocağı (varış 2–5,3–5); nesne `lav-kapisi` | `bayrak: mora-oldu`, v2 zemini |
+
+- Mantar sandığı (mimic) → yeraltı zindan zinciri bu işte yok (hiçbir dosyaya yazılmadı; YERALTI-ZINDAN-3-BAGLA görselleri bekliyor).
+  Bağ uçları yeni görseller gelince ayrı işte yeniden yerleşecek.
+- Testler: `k18h4`, `srdD2`, `srdD2Regresyon` HEAD'e döndü (eski altın aynen geçiyor: üç harita ve motor değişikliği eski davranışta);
+  `genis` yalnız Lav kapısı satırı; `derinliklerBagla` eski uçlarla.
+- Yan bulgu: `node scripts/hava-eski.mjs` Windows'ta `URL.pathname` yüzünden açılmıyordu (`fileURLToPath` ile düzeltildi); üretici
+  yeniden çalıştıktan sonra efekt girdilerini `data/hava-eski.json`'a ikinci kez ekliyor (idempotent değil). Bu işte dosya HEAD'e
+  döndürüldü; betik düzeltmesi ayrı iş.
+
+## DERINLIKLER-BAGLA: Derinlikler'in dört haritası v2 görselleriyle, kat bağları ve Mora kapısı (2026-12-06; kural ve kayıt sürümü değişmedi)
+
+> DERINLIKLER-GERI-AL ile kısmen geri alındı: yalnız Lav Salonu v2'de kaldı; aşağıdaki tablo ve sapmalar yalnız Lav ve motor için geçerli.
+
+- **Görseller ve boyut:** v2 görselleri `assets-ham/harita-v2/derinlikler/` → `harita/derinlikler/gorsel/<ad>.jpg` (q90) → `npm run
+  harita-gorsel` (ortadan kırpma: 2592×1632'den 16 px, Lav 2624×1600'den 12 px). Boyutlar aynı: Maden Ocağı, Mezar Labirenti,
+  Mantar Mağarası 31×17, Lav Salonu 21×11. Mantar 31×17 kaldı: görselin oranı (1,588) 31×17'nin (1,568) en yakın kademesi, 21×11
+  (1,625) mağaranın ayrıntısını yarıya düşürürdü. Kimlikler aynı.
+- **Zemin:** `harita-zemin` k-means önerisi bu görsellerde işe yaramadı (her yer `.`); zemin `duzeltme/<ad>.json` `satirlar`ında
+  bütün satırlar elle, ızgara bindirmesiyle (siyah = duvar `s`). Mezar Labirenti'nin sol üst mezar odası kapısız: üretici ulaşılmaz
+  diye duvara çevirir.
+- **Bağlantı tablosu** (1 tabanlı [sütun, satır]; `scripts/k18-kat-merdiveni.py`, kural `floorLink`):
+
+  | Nereden | `at` | Nereye | `arrive` | Not |
+  |---|---|---|---|---|
+  | Maden Ocağı | 21,16–21,17 (rayların ucu) | Mezar Labirenti | 3,9 3,10 4,10 2,9 4,11 3,11 (sol uç) | **geçici floorLink**: ETKILESIM-1'de maden arabası/ray nesnesi yerini alır; ilk inişte 3 iskelet + 1 gulyabani (`enemyAt` 17,11 16,13 12,9 19,8) |
+  | Mezar Labirenti | 2,7–2,8 (sarı kapı, merdiven) | Maden Ocağı | 21,15 20,15 22,15 20,16 22,16 21,14 | |
+  | Mezar Labirenti | 31,15–31,16 (GD mağara ağzı) | Mantar Mağarası | 3,10 3,9 2,10 3,11 4,11 2,11 | |
+  | Mantar Mağarası | 1,9–2,9 (merdivenli giriş) | Mezar Labirenti | 29,15 29,16 30,14 28,15 28,16 30,17 | |
+  | Maden Ocağı | 13,2 (sol üst mağara ağzı) | Lav Salonu | 20,6 20,5 20,7 19,6 19,5 19,7 | `bayrak: mora-oldu` |
+  | Lav Salonu | 21,6 (doğu rün duvarı) | Maden Ocağı | 13,3 12,3 14,3 13,4 12,4 14,4 | `bayrak: mora-oldu` |
+
+- **Mora kapısı:** bayrak adı `mora-oldu` (kullanıcı kararı; seferde/Serüvende Mora'nın ölüm bayrağı ve haritası yoktu). Kapı
+  altıgeni haritada duvar (`s`); `lav-kapisi` kapı nesnesi (`bayrak: mora-oldu`, açık) ve iki `floorLink` yalnız savaşın bayrakları
+  `mora-oldu` içeriyorsa vardır: nesne kurulur, altıgen geçit (`o`) olur, bağ açılır (`buildMapState`/`presetObjects` `flags`,
+  `floors.ts` `floorLinksOf`). Bayrak savaşa yolculuk/Serüven bayraklarından girer (`startBattle`/`createMapBattle` `flags`,
+  `journeyBattleSession`, `seruvenBattle`; başlangıç olayının içinde, replay aynı). Bayrağı henüz kimse koymuyor (Mora savaşı ve
+  ölüm bayrağı ayrı görev). `hiddenObjects` (yakınlık/Algı) kullanılmadı: kapı Mora ölmeden görünmez ve geçilmez olmalıydı.
+- **Motor (sürümsüz):** bir haritada birden çok `floorLink` (savaşçının durduğu `at` seçilir; tek bağlı haritada eskisiyle aynı),
+  isteğe bağlı `bayrak` ve `enemyAt` (ilk inişte gelen düşmanların çıkışı; yoksa eski sağ kenar ortası). `floorLink` yalnız
+  Derinlikler'de; kural sürümü artırılmadı. ⚠ Yarıda kalmış eski Derinlikler savaşı kayıtları eski zemini taşır, kurallar ise canlı
+  harita verisinden okunur: yeni bağ koordinatları eski zemine düşebilir.
+- **Sapmalar:** sefer kenarı `mezar → lav` (`seferler.json`) ve Serüven düğümleri aynen kaldı; ek görevdeki Lav ↔ Maden Ocağı bağı
+  yalnız harita içi kat bağı. Mezar Labirenti'nin eski batı çıkışı hedefi (`mezar-bati`) kalktı (batı artık Maden Ocağı'na kat bağı);
+  hedef VEYA iki seçenek. `who: all` ulaşma hedeflerinde altıgen sayısı 6'ya çıktı (eski 2–3 altıgenli hedefe 5 kişilik parti
+  sığmıyordu, simde 20 tur berabere). Maden Ocağı'nın eski parmaklık kapısı ve iç mangalı görselde olmadığı için yok.
+- **Test güncellemeleri:** `k18h4`, `srdD2` (yeni merdiven/rayların ucu koordinatları), `genis` (iki hedef seçeneği, Lav kapısı),
+  `srdD2Regresyon` `derin-karakol` sürüm 87 altını yeniden ölçüldü (harita verisi değişti, motor değil: 1 tohum `98aa1a46ccb3`,
+  3 tohum `425f44e85ad2`). Yeni `src/battle/derinliklerBagla.test.ts` (dört bağ, iki yön, replay; Mora kapısı bayraklı/bayraksız).
 
 ## HAVA-H3: hava mekaniği ve eski hava kurallarının tek yere taşınması (2026-12-05; kural sürümü 125, kayıt sürümü 34, değişmedi)
 
@@ -816,7 +1012,7 @@ kilitlenme ya da etkisiz tur döngüsü): "önce" koşusu 3,3 saat sürdü ve bi
   bonusu; `combatantFromSheet`, çoklu sınıfın sınıf başına değerleri dahil): Filakteri Sarkacı +3 / +2 (PDF). Süren etkide
   `attackedDisFromFt` / `attackedDisFromFtFrightened`: Kör Nokta Cübbesi "Algıdan Silinme" 30 ft ve ötesinden saldırıya dezavantaj
   (saldıran Frightened ise 15 ft; `divine.ts` `wardSources`, yatay gövde aralığı × 5 ft). Sarkacın koşullu DC +3'ü yok (kısmi).
-- **(c) PDF'ten sapma, geçici:** zincir WIS DC 16 → 18 (kullanıcı daha önce DC 16'yı yeterli bulmuştu; yerel ölçüme kadar).
+- **(c) PDF'ten sapma, geçici:** zincir WIS DC 16 → 18 (kullanıcı daha önce DC 16'yı yeterli bulmuştu; yerel ölçüme kadar). **Kapandı (FUZYON-KUYRUK, 2026-12-06): DC 16'ya döndü.**
 - **(d) PDF'ten sapma, geçici:** Faz 2 geçici can 6d10 → 30d10 (kullanıcı kararı; bulutta %20'ye tam oturtulmadı, yerelde Mora daha
   güçlü). Efsanevi hak 3 → 4 denendi, etkisiz (hak tavanına ulaşılmıyor), değişmedi. HP için genel `bossProfili.canEk` (118+) eklendi,
   kullanılmıyor.

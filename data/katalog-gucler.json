@@ -2043,29 +2043,6 @@
     }
    }
   },
-  "alphawyrm": {
-   "ekler": {
-    "Thunder Breath": {
-     "push": {
-      "mode": "push",
-      "ft": 30
-     },
-     "dropConc": true,
-     "tur": "nefes"
-    }
-   },
-   "ozel": {
-    "binekBag": {
-     "name": "Mücevher Binek Bağı",
-     "etki": {
-      "resist": [
-       "thunder"
-      ],
-      "icon": "💎"
-     }
-    }
-   }
-  },
   "gamlet": {
    "ekler": {
     "Force Breath": {
@@ -2159,6 +2136,29 @@
      "etki": {
       "resist": [
        "force"
+      ],
+      "icon": "💎"
+     }
+    }
+   }
+  },
+  "alphawyrm": {
+   "ekler": {
+    "Ice Breath": {
+     "effect": {
+      "name": "Buz Nefesi",
+      "sure": "sourceTurnStart",
+      "speedMult": 0.5
+     },
+     "tur": "nefes"
+    }
+   },
+   "ozel": {
+    "binekBag": {
+     "name": "Mücevher Binek Bağı",
+     "etki": {
+      "resist": [
+       "thunder"
       ],
       "icon": "💎"
      }

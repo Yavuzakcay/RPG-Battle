@@ -1,10 +1,11 @@
 /**
- * HAVA-H1: hava verisi şeması, katman planı, katman bileşeni, Game Master seçicisi ve savaş durumuna yazımı
+ * HAVA-H1 / HAVA-H2: hava verisi (H2: gerçek sprite'lar public/hava/, siyah zeminli screen; yer tutucu doku kalktı) şeması, katman planı, katman bileşeni, Game Master seçicisi ve savaş durumuna yazımı
  * (yalnız görsel; kural/kayıt sürümü değişmez).
  */
 import { describe, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { WEATHER, WEATHER_IDS, layerPlans, placeholderParticles, weatherDef, weatherOpacity } from '../../map/weather';
+import { WEATHER, WEATHER_IDS, layerPlans, lightningSprite, spriteAspect, weatherDef, weatherOpacity, weatherSprite } from '../../map/weather';
+import spriteData from '../../../data/hava-sprite.json';
 import WeatherLayer from './WeatherLayer';
 import { WeatherPicker } from '../gm/WeatherPicker';
 import { startBattle, replay } from '../../battle/index';
@@ -13,7 +14,9 @@ import { t } from '../../i18n';
 import { en } from '../../i18n/strings.en';
 
 const IDS = ['yok', 'sis', 'zehir', 'kar', 'tipi', 'yagmur', 'firtina', 'spor', 'kum', 'kul', 'toz', 'yaprak'];
-const FILES = ['hava-sis', 'hava-zehir', 'hava-kar', 'hava-tipi', 'hava-yagmur', 'hava-simsek', 'hava-spor', 'hava-kum', 'hava-kul', 'hava-toz', 'hava-yaprak'];
+const FILES = ['hava-sis', 'hava-zehir', 'hava-kar', 'hava-tipi', 'hava-yagmur', 'hava-simsek-1', 'hava-simsek-2', 'hava-simsek-3', 'hava-simsek-4', 'hava-spor', 'hava-kum', 'hava-kul', 'hava-toz', 'hava-yaprak'];
+/** public/hava/ dosya adları (görseller okunmaz; yalnız liste). */
+const PUBLIC = Object.keys(import.meta.glob('../../../public/hava/*.webp')).map((f) => f.replace(/^.*\//, '').replace(/\.webp$/, ''));
 
 describe('HAVA-H1: data/hava.json', () => {
   it('12 seçenek, Yok ilk; her hava tanımlı', () => {
@@ -28,8 +31,11 @@ describe('HAVA-H1: data/hava.json', () => {
     for (const id of IDS.slice(1)) {
       const d = weatherDef(id)!;
       files.add(d.dosya);
-      if (d.simsek) files.add(d.simsek.dosya);
-      expect(d.karisim, id).toBe(id === 'sis' || id === 'zehir' ? 'normal' : 'screen');
+      for (const f of d.simsek?.dosyalar ?? []) files.add(f);
+      // HAVA-H2: bütün dokular siyah zeminli (sis ve zehir de): screen.
+      expect(d.karisim, id).toBe('screen');
+      expect(d.hazir, id).toBe(true);
+      expect(weatherSprite(d), id).toBe(`hava/${d.dosya}.webp`);
       expect(d.katmanlar.length, id).toBeGreaterThanOrEqual(2);
       expect(d.katmanlar.length, id).toBeLessThanOrEqual(3);
       for (const l of d.katmanlar) {
@@ -47,22 +53,26 @@ describe('HAVA-H1: data/hava.json', () => {
     expect(storm.katmanlar).toHaveLength(2);
     expect(Math.max(...storm.katmanlar.map((l) => l.sureSn))).toBeLessThan(Math.min(...rain.katmanlar.map((l) => l.sureSn)));
     expect(weatherOpacity(storm)).toBeGreaterThan(WEATHER.opaklik);
-    expect(storm.simsek?.dosya).toBe('hava-simsek');
+    expect(storm.simsek?.dosyalar).toEqual(['hava-simsek-1', 'hava-simsek-2', 'hava-simsek-3', 'hava-simsek-4']);
+    expect(lightningSprite(storm, 1)).toBe('hava/hava-simsek-1.webp');
+    expect(lightningSprite(storm, 6)).toBe('hava/hava-simsek-2.webp');
+  });
+  it('HAVA-H2: her doku public/hava/ altında, boyut kaydı en çok azamiPx', () => {
+    const size = (spriteData as unknown as { boyut: Record<string, [number, number]> }).boyut;
+    expect(Object.keys(size).sort()).toEqual([...FILES].sort());
+    expect(PUBLIC.sort()).toEqual([...FILES].sort());
+    for (const [w, h] of Object.values(size)) expect(Math.max(w, h)).toBeLessThanOrEqual(WEATHER.azamiPx);
   });
   it('katman planı: karo en çok azamiPx, eksen döngüleri', () => {
     for (const id of IDS.slice(1)) {
       for (const p of layerPlans(weatherDef(id)!)) {
-        expect(p.tile).toBeLessThanOrEqual(WEATHER.azamiPx);
+        expect(Math.max(p.tile, p.tileH)).toBeLessThanOrEqual(WEATHER.azamiPx);
+        expect(p.tileH / p.tile).toBeCloseTo(spriteAspect(weatherDef(id)!.dosya), 1);
         expect(p.xSec > 0 || p.ySec > 0).toBe(true);
       }
     }
     const [l] = layerPlans(weatherDef('yagmur')!); // yon [-1, 3], 3 sn
     expect(l).toMatchObject({ xDir: -1, yDir: 1, xSec: 9, ySec: 3 });
-  });
-  it('yer tutucu parçacıkları deterministik', () => {
-    const spec = weatherDef('kar')!.yerTutucu;
-    expect(placeholderParticles(spec, 256)).toEqual(placeholderParticles(spec, 256));
-    expect(placeholderParticles(spec, 256)).toHaveLength(spec.sayi);
   });
 });
 
@@ -77,7 +87,7 @@ describe('HAVA-H1: katman ve seçici', () => {
     expect(html).toContain('width:400px');
     expect(html).toContain('blend-screen');
     expect(html).not.toContain('weather-flash');
-    expect(renderToStaticMarkup(<WeatherLayer weather="sis" win={null} animate base="/" />)).toContain('blend-normal');
+    expect(renderToStaticMarkup(<WeatherLayer weather="sis" win={null} animate base="/" />)).toContain('blend-screen');
   });
   it('Game Master seçicisi: 12 seçenek, varsayılan Yok; TR ve EN adlar', () => {
     const html = renderToStaticMarkup(<WeatherPicker value="yok" onChange={() => {}} />);

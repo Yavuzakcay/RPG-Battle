@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { GmScreen } from './GmScreen';
 import { demoCharacters } from './fixtures';
 import { MAX_PARTY } from '../app/limits';
-import { selectableKatalogMonsters } from '../data';
+import { fuzyonMonsters, selectableKatalogMonsters } from '../data';
 import { fitsMap } from '../data/monsterEnv';
 
 const html = (initial: Parameters<typeof GmScreen>[0]['initial']) =>
@@ -52,7 +52,13 @@ describe('GM kurulum ekranı: canavar listesi', () => {
     expect(names).toContain('Ancient Red Dragon');
     expect(names).not.toContain('Commoner');
     expect(names).toContain('Wolf'); // başlangıçta seçili (2 Wolf), Volkan'a uymasa da görünür
-    expect(tiers(m)).toEqual(['Giriş Seviye', 'Orta', 'Güçlü', 'Boss', 'Efsanevi']);
+    // FUZYON-KUYRUK 2: füzyonlar kademelerin dışında kendi katında ("Füzyon", sonda); katta yalnız füzyonlar.
+    expect(tiers(m)).toEqual(['Giriş Seviye', 'Orta', 'Güçlü', 'Boss', 'Efsanevi', 'Füzyon']);
+    const fold = /<details class="tier-fold fusion-fold">([\s\S]*?)<\/details>/.exec(m)?.[1] ?? '';
+    const fusionNames = new Set(fuzyonMonsters().map((x) => x.name));
+    expect(rows(fold).length).toBeGreaterThan(0);
+    for (const n of rows(fold)) expect(fusionNames.has(n!), n).toBe(true);
+    for (const n of rows(m.replace(fold, ''))) expect(fusionNames.has(n!), n).toBe(false);
     expect(names.indexOf('Lemure')).toBeLessThan(names.indexOf('Hell Hound'));
     expect(names.indexOf('Hell Hound')).toBeLessThan(names.indexOf('Tarrasque'));
     // Görev KESIM-VE-EKLEME: SRD'nin 40 canavarına Volkan'a uyan yeni yaratıklar ve füzyonlar eklenir (Kül Sürüngeni…).
@@ -62,7 +68,7 @@ describe('GM kurulum ekranı: canavar listesi', () => {
     expect(m).toMatch(/<input type="checkbox" aria-label="Tüm canavarlar"\/>/);
   });
   it('Taverna: Giriş Seviye, Orta, Güçlü kademeleri; boss yok', () => {
-    expect(tiers(html({ mapId: 'taverna' }))).toEqual(['Giriş Seviye', 'Orta', 'Güçlü']);
+    expect(tiers(html({ mapId: 'taverna' }))).toEqual(['Giriş Seviye', 'Orta', 'Güçlü', 'Füzyon']);
   });
   it('"Tüm canavarlar" açıkken 330 SRD canavarının hepsi + yeni yaratıklar ve füzyonlar', () => {
     const m = html({ mapId: 'volkan', allMonsters: true });
