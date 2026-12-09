@@ -4,6 +4,7 @@
  * Böylece hareket, örtü, görüş ve yapay zekâ tek yerden etkilenir.
  */
 import data from '../../data/nesneler.json';
+import kaleKapi from '../../data/kale-kapi.json';
 import type { TerrainType } from '../map/terrain';
 import type { BattleState, MapObject, ObjectKind, ObjectState } from './types';
 import type { Offset } from '../rules/hex';
@@ -15,9 +16,12 @@ export interface ObjectDef {
   flammable?: boolean; carryable?: boolean; door?: boolean; /** Kuyruk 36 */ key?: boolean; weapon?: { damage: string; damageType: string; /** Görev TE99: gerçek silahın eşdeğeri (SRD "Weapon Equivalents"; zarı korunur). */ equivalent?: string }; explodes?: boolean; ignites?: boolean; onBreak?: 'oil' | 'fire'; defaultState?: ObjectState;
   /** Görev K26: iki kat hasar alınan türler (buz: ateş). */ vulnerable?: string[];
   /** Kuyruk K68a (sürüm 52): yapı yüksekliği (ft; Earthquake çöküşü). Yoksa yapı değil. */ yukseklikFt?: number;
+  /** Görev KALE-GECE-KAPISI: yalnız bu hasar türlerinden hasar alır (zincir: kesici, ateş, yıldırım, soğuk). */ yalnizHasar?: string[];
+  /** Görev KALE-GECE-KAPISI: silahla saldırılmaz (kepenk, asma köprü). */ saldirilmaz?: boolean;
   terrain: ObjectTerrain; states?: Partial<Record<ObjectState, ObjectTerrain>>;
 }
-export const OBJECTS = data.kinds as unknown as Record<ObjectKind, ObjectDef>;
+/** Görev KALE-GECE-KAPISI: kale gece kapısının nesne türleri `data/kale-kapi.json` `nesneler`'den eklenir (zincir, köprü, kepenk, kapı). */
+export const OBJECTS = { ...data.kinds, ...kaleKapi.nesneler } as unknown as Record<ObjectKind, ObjectDef>;
 export const OBJECT_KINDS = Object.keys(OBJECTS) as ObjectKind[];
 export const OBJECT_DATA = data as unknown as {
   oilSpill: number; lockDc: number;
