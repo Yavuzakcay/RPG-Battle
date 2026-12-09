@@ -1481,7 +1481,7 @@
   "alphawyrm/action:bite": "Melee Attack Roll: +18, reach 15 ft. Hit: 37 (5d10 + 10) Piercing damage plus 14 (4d6) Thunder damage.",
   "alphawyrm/action:claw": "Melee Attack Roll: +18, reach 15 ft. Hit: 37 (6d8 + 10) Slashing damage.",
   "alphawyrm/action:tail": "Melee Attack Roll: +18, reach 20 ft. Hit: 37 (5d10 + 10) Bludgeoning damage.",
-  "alphawyrm/action:thunder-breath": "Constitution Saving Throw: DC 26, each creature in a 90-foot Cone. Failure: 99 (18d10) Thunder damage, and the target is pushed 30 feet, has the Prone condition, and loses Concentration. Success: Half damage.",
+  "alphawyrm/action:ice-breath": "Constitution Saving Throw: DC 26, each creature in a 90-foot Cone. Failure: 99 (18d10) Cold damage, and the target has its Speed halved until the start of the dragon's next turn. Success: Half damage.",
   "alphawyrm/legendary:tail": "The dragon makes one Tail attack (at most once per round).",
   "alphawyrm/legendary:body-sweep": "Dexterity Saving Throw: DC 26, each creature within 10 feet. Failure: 6d8 + 10 Bludgeoning damage and the Prone condition.",
   "alphawyrm/legendary:elemental-pulse": "Constitution Saving Throw: DC 26, each creature within 20 feet. Failure: 5d10 Thunder damage. Success: Half damage.",
