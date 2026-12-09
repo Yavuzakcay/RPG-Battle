@@ -518,6 +518,8 @@ export function describeEvent(event: BattleEvent, state: BattleState): string {
       return event.reason === 'released' ? L.grappleReleased(n(event.targetId)) : L.grappleEnded(n(event.targetId), event.reason);
     case 'shield_changed':
       return L.shieldChanged(n(event.actorId), event.on);
+    case 'dive_grab':
+      return L.diveGrab(n(event.actorId), n(event.targetId), skillLabel(event.skill), event.d20.join(' / '), event.total, event.dc, event.success);
     case 'grapple_escape':
       return L.grappleEscape(n(event.actorId), skillLabel(event.skill), event.d20.join(' / '), event.total, event.dc, event.success);
   }

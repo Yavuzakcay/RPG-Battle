@@ -14,7 +14,7 @@ Kaynaklar: imzalar `scripts/lib/yeni-imza.mjs` (tek kaynak; üretici `node scrip
 | orc-hornblower | Ork Borucu | destek | 1 | Handaxe | War Horn — D10 |
 | snatcher | Kaçırıcı | kacak | 2 | Club, Abduct | Kidnap — D11 (YZ ve hedef bağlantısı) |
 | yeti | Yeti | siradan | 3 | Claw, Chilling Gaze (Recharge 6) | Snow Camouflage — Zemine bağlı Gizlen avantajı için canavar verisinde alan yok (küçük kod) |
-| quill-pard | Dikenli Pars | suru | 4 | Bite, Claw, Pack Tactics, Pounce, Quills | — |
+| quill-pard | Dikenli Kaplan | suru | 4 | Bite, Claw, Pack Tactics, Pounce, Quills | — |
 | lake-horse | Göl Atı | pusu | 4 | Hooves, Bite, Adhesive Hide | False Appearance — Kılık (D15); Adhesive Hide: Touch — Yakın dövüşle vurana durum veren pasif yok (küçük kod); Drag Under — YZ davranışı (D9/D13); Lure — Düşman bineğe binme yok (D13) |
 | bone-serpent | Kemik Yılanı | pusu | 5 | Bite, Tail, Constrict | False Appearance — Kılık (D15) |
 | bukrek-yavrusu | Bükrek Yavrusu | pusu | 5 | Bite, Mandibles, Eyeless | — |
@@ -172,7 +172,7 @@ sayıları kullanıcı onaylı (AC 24, can 610, +18, DC 25, tur ≈120); 20. sev
   Girdap Ağzı ve Yürüyen Koru'nun ANLATI-VE-MEKANIK 7 ayar turundaki +3'ü (`data/boss-cr-ayar.json`) kaldırıldı: kayıt CR 15, değerler
   CR 15 eğrisinden (AC 19, can 210, +12, DC 19; Girdap Ağzı tur 77, Yürüyen Koru 71). İkisi CR 15'te 12. seviye partiye karşı %100 ölçülmüştü
   (§7 "Önce"); aralığın üstünde kalmaları bilinen durum (§8.5). Diğer altısı zaten onaylı değerde.
-- **Füzyon 21–26 ad ve CR önerileri onaylandı** (Fener Yunusu 1/4, Kivi Deve 1/8, Ayı Köpek 1, Hortumlu Penguen 2, Gergedan Maymun 5,
+- **Füzyon 21–26 ad ve CR önerileri onaylandı** (Fener Yunusu 1/4, Deve Kuşu 1/8, Ayı Köpek 1, Hortumlu Penguen 2, Gergedan Maymun 5,
   Yarasa Panter 1/4; tablo `YENI-CANAVARLAR-TASARIM.md` §5). Veri değişmedi.
 - **Lanetli Cellat'ın başı tek:** AC 15, can 40, bulma DC 15. Değerler planlı "Hidden Head" satırına yazıldı (Dungeondex'te görünür);
   mekanik D7 (gizli baş nesnesi, 0 HP'de kalkma) hâlâ planlı, haritada nesne yok.

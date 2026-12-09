@@ -50,7 +50,7 @@ const TANIMLAR: Tanim[] = [
   { id: 'silkbat', en: 'Silkbat', tr: 'İp Yarasası', a: 'bat', b: 'spider' },
   { id: 'horned-tyrant', en: 'Horned Tyrant', tr: 'Boynuzlu Tiran', a: 'tyrannosaurus-rex', b: 'triceratops' },
   { id: 'lanternfin', en: 'Lanternfin', tr: 'Fener Yunusu', a: VEKIL.yunus, b: VEKIL.fenerBaligi },
-  { id: 'kiwi-camel', en: 'Kiwi Camel', tr: 'Kivi Deve', a: 'camel', b: VEKIL.kivi },
+  { id: 'kiwi-camel', en: 'Camel Bird', tr: 'Deve Kuşu', a: 'camel', b: VEKIL.kivi },
   { id: 'bearhound', en: 'Bearhound', tr: 'Ayı Köpek', a: 'polar-bear', b: VEKIL.altinKopek },
   { id: 'trunk-penguin', en: 'Trunk Penguin', tr: 'Hortumlu Penguen', a: 'elephant', b: VEKIL.penguen },
   { id: 'hornback-ape', en: 'Hornback Ape', tr: 'Gergedan Maymun', a: 'giant-ape', b: 'rhinoceros' },

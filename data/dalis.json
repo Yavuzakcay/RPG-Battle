@@ -1,0 +1,18 @@
+{
+  "_aciklama": "Görev ALPHAZAR-DALIS (kural sürümü 126; src/battle/dalis.ts, DECISIONS.md ALPHAZAR-DALIS): işaretli canavar eylemini kullandıktan sonra bonus eylemiyle derin suya dalar (yüzeyden −5 ft, K73c su altı). Dalmadan önce erişimindeki her karşı taraf yaratığı tepkisini harcayıp `beceri` kontrolüyle (DC `dc`) onu yakalamayı dener; ilk başarı dalışı iptal eder (bonus eylem harcanmış kalır, canavar yüzeyde). Yalnız burada listelenen canavarlar (`canavarlar` anahtarı = canavar kimliği). yzEsik: yapay zekânın (ve öneri olarak oyuncunun) yakalamayı denemesi için en az başarı olasılığı. Grappled verilmez: SRD 5.2.1 yakalama hedefi en çok bir boy büyük olabilir, Gargantuan Alphazar Medium yaratıkça yakalanamaz (DECISIONS.md).",
+  "canavarlar": {
+    "alphawyrm": {
+      "dc": 18,
+      "beceri": "athletics",
+      "derinlikFt": 5,
+      "yzEsik": 0.25,
+      "zorunluDalis": true,
+      "nefesEnAzHedef": 2
+    }
+  },
+  "_aciklama127": "Görev ALPHAZAR-HAREKET-SETI (kural sürümü 127; DECISIONS.md): `zorunluDalis`: kendi turunda yakın dövüş saldırısı yapan canavar, dalış yapılabiliyorsa (bonus eylem duruyor, derin suyun yüzeyinde) turunu dalmadan bitiremez; nefes turunda dalış isteğe bağlı. `nefesEnAzHedef`: yapay zekâ Recharge'lı nefesi koninin en az bu kadar düşmanı kapsadığında öncelikli kullanır (yoksa yakın dövüş). `suAlti`: herkes için su altı kuralları (yalnız işaretli canavara değil): `yakinBatikSart` batık hedefe yakın dövüş için saldırgan da batık olmalı; `hasarYari` batık yaratık her hasara dirençli (yarı, aşağı yuvarlanır; SRD dirençleri birikmez: ateş direnciyle aynı direnç).",
+  "suAlti": {
+    "yakinBatikSart": true,
+    "hasarYari": true
+  }
+}

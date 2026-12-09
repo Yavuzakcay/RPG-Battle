@@ -236,6 +236,49 @@
      "lights": [],
      "unseenTargetsUntargetable": true,
      "unseenAttackerAdvantage": true
+    },
+    {
+     "id": "floorLink",
+     "surum": 15,
+     "to": "derinlikler-mezar-labirenti",
+     "toVariant": "varsayilan",
+     "at": [
+      [
+       1,
+       8
+      ],
+      [
+       1,
+       9
+      ]
+     ],
+     "arrive": [
+      [
+       30,
+       15
+      ],
+      [
+       29,
+       15
+      ],
+      [
+       30,
+       14
+      ],
+      [
+       28,
+       15
+      ],
+      [
+       27,
+       15
+      ],
+      [
+       31,
+       13
+      ]
+     ],
+     "note": "DERINLIKLER-BAGLA: batı girişi Mezar Labirenti'nin doğu kapısına."
     }
    ],
    "effects": [

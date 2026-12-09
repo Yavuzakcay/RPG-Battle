@@ -1861,9 +1861,9 @@
      "repeat": 0
     },
     {
-     "name": "Thunder Breath",
+     "name": "Ice Breath",
      "bonus": 0,
-     "damage": "Constitution Saving Throw: DC 26, each creature in a 90-foot Cone. Failure: 99 (18d10) Thunder damage, and the target is pushed 30 feet, has the Prone condition, and loses Concentration. Success: Half damage.",
+     "damage": "Constitution Saving Throw: DC 26, each creature in a 90-foot Cone. Failure: 99 (18d10) Cold damage, and the target has its Speed halved until the start of the dragon's next turn. Success: Half damage.",
      "save": {
       "ability": "con",
       "dc": 26,
@@ -1875,8 +1875,8 @@
       90
      ],
      "damageDice": "18d10",
-     "damageType": "thunder",
-     "rider": "the target is pushed 30 feet, has the Prone condition, and loses Concentration",
+     "damageType": "cold",
+     "rider": "the target has its Speed halved until the start of the dragon's next turn",
      "recharge": 5,
      "repeat": 0,
      "area": {
@@ -1908,10 +1908,6 @@
        "type": "thunder"
       }
      ],
-     "status": "uygulandı"
-    },
-    "Thunder Breath": {
-     "prone": {},
      "status": "uygulandı"
     }
    }
@@ -4847,8 +4843,8 @@
     "tur": "action"
    },
    {
-    "anahtar": "alphawyrm/action:thunder-breath",
-    "ad": "Thunder Breath (Recharge 5–6)",
+    "anahtar": "alphawyrm/action:ice-breath",
+    "ad": "Ice Breath (Recharge 5–6)",
     "tur": "action"
    },
    {
