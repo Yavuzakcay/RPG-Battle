@@ -9,6 +9,14 @@
 @keyframes weather-x-neg { from { transform: translate3d(var(--wtile), 0, 0); } to { transform: translate3d(0, 0, 0); } }
 @keyframes weather-y { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, var(--wtile), 0); } }
 @keyframes weather-y-neg { from { transform: translate3d(0, var(--wtile), 0); } to { transform: translate3d(0, 0, 0); } }
-.weather-flash { position: absolute; inset: 0; background: #fff center / cover no-repeat; mix-blend-mode: screen; opacity: 0;
-  animation: weather-flash 450ms ease-out 1 forwards; }
-@keyframes weather-flash { 0% { opacity: var(--wflash); } 15% { opacity: 0.1; } 30% { opacity: var(--wflash); } 100% { opacity: 0; } }
+.weather-strike { position: absolute; inset: 0; }
+.weather-flash, .weather-bolt { mix-blend-mode: screen; }
+.weather-flash { position: absolute; inset: 0; background: #fff; opacity: 0; animation: weather-flash var(--wms, 450ms) ease-out 1 forwards; }
+@keyframes weather-flash { 0% { opacity: var(--wflash); } 15% { opacity: 0.05; } 30% { opacity: var(--wflash); } 100% { opacity: 0; } }
+/* HAVA-H2: şimşek görseli (siyah zeminli, screen); çakışa göre sol/orta/sağ, pencerenin üst kısmında. */
+.weather-bolt { position: absolute; top: 0; width: 60%; height: 85%; background: center top / contain no-repeat; opacity: 0;
+  animation: weather-bolt var(--wms, 450ms) ease-out 1 forwards; }
+.weather-bolt.at-0 { left: 0; }
+.weather-bolt.at-1 { left: 20%; }
+.weather-bolt.at-2 { left: 40%; }
+@keyframes weather-bolt { 0% { opacity: var(--wbolt); } 12% { opacity: 0.2; } 25% { opacity: var(--wbolt); } 70% { opacity: var(--wbolt); } 100% { opacity: 0; } }
