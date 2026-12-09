@@ -571,7 +571,7 @@ const tr = {
     enemies: (n: number) => `Düşmanlar (${n})`,
     search: (n: number) => `Ara: ad ya da "CR 5" (${n} canavar)`, searchLabel: 'Canavar ara',
     tier: 'Güç seviyesi', tierOptions: 'Güç seviyesi seçenekleri', tierSummary: (names: string) => `Güç: ${names}`,
-    allMonsters: 'Tüm canavarlar', scopeAll: (n: number) => `Tüm canavarlar (${n})`,
+    allMonsters: 'Tüm canavarlar', fusionGroup: 'Füzyon', scopeAll: (n: number) => `Tüm canavarlar (${n})`,
     scopeMap: (map: string, n: number) => `${map} haritasına uyanlar (${n}); seçilenler hep listede.`,
     winter: 'Kış canavarı',
     dec: (name: string) => `${name} azalt`, inc: (name: string) => `${name} artır`, del: (name: string) => `${name} sil`,
@@ -846,6 +846,7 @@ const tr = {
       inspire: (label: string, total: number, need: number): string => `${label}: zar sonucu ${total}, gereken ${need}. İlham zarını kullan?`,
       boon: (label: string, total: number, need: number): string => `${label}: zar sonucu ${total}, gereken ${need}. Kullanılsın mı?`,
       giant: (label: string): string => `İsabet: ${label} kullanılsın mı?`,
+      dive: (src: string): string => `${src} suya dalmak üzere: tepkini harcayıp Athletics kontrolüyle yakalamayı dene?`,
     } as Record<string, (...a: never[]) => string>,
     slot: (n: number): string => `${n}. seviye slot`,
     /** Görev Z2: Cutting Words zarın uygulanacağı yer (zar atılmadan seçilir). */

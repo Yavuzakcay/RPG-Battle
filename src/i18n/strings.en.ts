@@ -306,7 +306,7 @@ export const en: Strings = {
     licenseNote: 'The rules are based on the SRD 5.2.1 text of the 5th edition of Dungeons & Dragons; the D&D name is mentioned only to state the source of the mechanics. This app is not a Wizards of the Coast product and is not affiliated with or endorsed by it.',
     licenseLink: 'License: Creative Commons Attribution 4.0 International (CC-BY-4.0)',
     count: (n: number) => `${n} entries`, empty: 'No matching entries.', more: (n: number) => `Show more (${n} left)`,
-    all: 'All', moreFilters: (n: number) => `More filters (${n})`, clear: 'Clear', pick: 'Pick an entry on the left.',
+    all: 'All', monsterTabs: { all: 'All monsters', fusion: 'Fusion' }, moreFilters: (n: number) => `More filters (${n})`, clear: 'Clear', pick: 'Pick an entry on the left.',
     filter: { level: 'Level', school: 'School', cls: 'Class', cr: 'CR', type: 'Type', kind: 'Item type', species: 'Species', category: 'Category', classKind: 'Entry type' },
     cantrip: 'Cantrip', level: (n: number) => `Level ${n}`, ft: (n: number) => `${n} ft`, lb: (n: number) => `${n} lb`,
     self: 'Self', touch: 'Touch', yes: 'Yes', disadvantage: 'disadvantage',
@@ -346,7 +346,9 @@ export const en: Strings = {
     },
     /** Görev BOSS-ADLARI-DEX: sheet bosses in the Dungeondex (data/dungeondex-bosslar.json). */
     boss: { tag: 'Main boss', loading: 'Loading stats…', cls: 'Class', species: 'Species', lr: 'Legendary Resistance', lrN: (n: number) => `${n}/Day`, items: 'Items',
-      attacks: 'Attacks', spells: (n: number) => `${n} spells`, tempHp: (d: string) => `Temporary Hit Points: ${d}.` },
+      attacks: 'Attacks', spells: (n: number) => `${n} spells`, tempHp: (d: string) => `Temporary Hit Points: ${d}.`,
+      mind: { name: 'Mindbender', text: (ab: string, dc: number, kAb: string, kDc: number, acilis: boolean) =>
+        `Leaps its mind into the mind of an enemy it can see: the target makes a DC ${dc} ${ab} saving throw; on a failure it falls under the boss's control and attacks its own allies. The chain continues with the next enemy, a successful save breaks it; the mind can return to its body.${kDc ? ` The empty body takes damage only from attacks that hit; on a hit it makes a DC ${kDc} ${kAb} saving throw and takes no damage on a success.` : ''}${acilis ? ' At the start of combat it reaches into the mind of the first enemy to act, as a Bonus Action.' : ''}` } },
     /** Görev KESIM-VE-EKLEME: new creature (signature features in the next task) and fusion animal card. */
     yeni: { imza: 'Signature features', yakinda: 'coming soon', ebeveyn: 'Parents', gorunum: 'Appearance' },
     pro: {
@@ -1037,7 +1039,7 @@ export const en: Strings = {
     enemies: (n: number) => `Enemies (${n})`,
     search: (n: number) => `Search: name or "CR 5" (${n} monsters)`, searchLabel: 'Search monsters',
     tier: 'Power level', tierOptions: 'Power level options', tierSummary: (names: string) => `Power: ${names}`,
-    allMonsters: 'All monsters', scopeAll: (n: number) => `All monsters (${n})`,
+    allMonsters: 'All monsters', fusionGroup: 'Fusion', scopeAll: (n: number) => `All monsters (${n})`,
     scopeMap: (map: string, n: number) => `Fit for ${map} (${n}); chosen ones always stay listed.`,
     winter: 'Winter monster',
     dec: (name: string) => `Fewer ${name}`, inc: (name: string) => `More ${name}`, del: (name: string) => `Delete ${name}`,
@@ -1344,6 +1346,7 @@ export const en: Strings = {
       corpse: (a: string) => `The swallower died: ${a} is no longer Restrained and can escape from the corpse next turn.`,
       exited: (a: string) => `${a} escapes from the corpse using 5 feet of movement, Prone.`,
     } as Record<string, (a: string, by: string) => string>,
+    diveGrab: (a: string, b: string, skill: string, d20: string, total: number, dc: number, ok: boolean) => `${a} tried to hold the diving ${b}: ${skill} roll ${d20}, total ${total} / DC ${dc}: ${ok ? 'held it, the dive stops' : 'failed'}.`,
     grappleEscape: (a: string, skill: string, d20: string, total: number, dc: number, ok: boolean) => `${a} tried to escape: ${skill} roll ${d20}, total ${total} / DC ${dc}: ${ok ? 'escaped' : 'failed'}.`,
   },
   alarm: {
@@ -1929,6 +1932,7 @@ export const en: Strings = {
       inspire: (label: string, total: number, need: number) => `${label}: you rolled ${total}, you need ${need}. Use the Inspiration die?`,
       boon: (label: string, total: number, need: number) => `${label}: you rolled ${total}, you need ${need}. Use it?`,
       giant: (label: string) => `Hit: use ${label}?`,
+      dive: (src: string) => `${src} is about to dive: spend your reaction and try to hold it with an Athletics check?`,
     } as Record<string, (...a: never[]) => string>,
     slot: (n: number) => `level ${n} slot`,
     choice: { attack: 'subtract from the attack roll', damage: 'subtract from the damage', hurl: 'use', 'hurl-slot': 'expend a Pact Magic slot (restores the use)' } as Record<string, string>,

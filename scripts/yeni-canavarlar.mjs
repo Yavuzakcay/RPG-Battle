@@ -43,7 +43,7 @@ export const YARATIKLAR = [
     saldiri: [['Club', 'Sopa', 'bludgeoning', 6]] },
   { id: 'yeti', en: 'Yeti', tr: 'Yeti', rol: 'siradan', size: 'L', tur: 'monstrosity', cr: 3, tema: 'Buzul', ortam: BUZUL,
     saldiri: [['Claw', 'Pençe', 'slashing', 6]] },
-  { id: 'quill-pard', en: 'Quill Pard', tr: 'Dikenli Pars', rol: 'suru', size: 'L', tur: 'monstrosity', cr: 4, tema: 'Dağ', ortam: DAG, ana: 'dex', hiz: { yurume: 50 },
+  { id: 'quill-pard', en: 'Thorned Tiger', tr: 'Dikenli Kaplan', rol: 'suru', size: 'L', tur: 'monstrosity', cr: 4, tema: 'Dağ', ortam: DAG, ana: 'dex', hiz: { yurume: 50 },
     saldiri: [['Bite', 'Isırık', 'piercing', 8], ['Claw', 'Pençe', 'slashing', 6]] },
   { id: 'lake-horse', en: 'Lake Horse', tr: 'Göl Atı', rol: 'pusu', size: 'L', tur: 'fey', cr: 4, tema: 'Göl ve nehir kıyıları',
     ortam: ['orman-heykel-golu', 'orman', 'bataklik', 'batak-adalar'], hiz: { yurume: 60, yuzme: 60 },
