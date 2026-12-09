@@ -2,6 +2,27 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## HAVA-H2: hava sprite'ları oyuna bağlandı (2026-12-05; yalnız görsel, kural/kayıt sürümü ve olay değişmedi)
+
+- Kaynak: kullanıcının hazır 11 JPG'si (`assets-ham/efekt-v2/hazir/`, depo dışı). `npm run hava-sprite [-- --kaynak <klasör>]`
+  (`scripts/hava-sprite.mjs`) → `public/hava/<ad>.webp`, en uzun kenar ≤ 1024 px, hepsi ≤ 150 kB (en büyük kum 82 kB), siyah zemin
+  olduğu gibi (alfa yok). `hava-simsek` 2×2 sayfası `hava-simsek-1..4`. Boyutlar `data/hava-sprite.json`.
+- Karar: **sis ve zehir de screen** (H1'de saydam zeminli `normal` varsayılmıştı; gelen dokular siyah zeminli). Test buna göre güncellendi.
+- Karo oranı dokudan (`layerPlans` `tileH`; dokular 16:9, toz/yaprak dik); `karoPx` artık karo eni.
+- Yer tutucu doku kaldırıldı (`yerTutucu`, `yerTutucuPx`, `placeholderParticles`, tuval çizimi). Genel `hazir` yerine hava başına
+  `hazir: true`; doku yüklenemezse katman çizilmez.
+- Şimşek: `simsek.dosyalar` çakış sırasıyla döner, beyaz parlama (`parlama` 0,25) + şimşek görseli (`opaklik` 0,9; sol/orta/sağ), 700 ms.
+- Dikişsizleştirme (kullanıcı kararı 2026-12-06; görsellere dokunulmaz, `hava-sprite` çıktısında): dikiş çizgisi (sarma kenarı ya da
+  orta çizgi) çevresinde görsel ¼ boy kaydırılmış kopyasıyla smoothstep ağırlıklı karışır (kopyanın dikişleri bandın dışında; yarı boy
+  kaydırma kenar ile orta çizgiyi yer değiştireceğinden ikisi de dikişli dokularda ¼ seçildi). Çizgiler ve bant betikteki `DIKIS`
+  tablosunda: kenar kum, spor, toz, yaprak, kar, kül; orta çizgi yağmur (y), sis (x), zehir (x, y), ölçümde görülen tipi (y), kar (y).
+- Dikiş oranı (çizgideki komşu fark / yakın çizgilerin ortalaması; ≈1 dikişsiz, > 2 belirgin), önce → sonra:
+  kum x0 2,50 → 1,02, y0 1,98 → 1,11; spor x0 4,57 → 1,18, y0 6,75 → 1,07; toz x0 7,01 → 1,17; yaprak y0 3,67 → 1,43;
+  kar x0 1,96 → 1,54, y½ 2,01 → 1,26; kül x0 1,58 → 0,62, y0 1,69 → 1,39; yağmur y½ 2,56 → 0,99; sis x½ 3,02 → 1,16;
+  zehir x½ 2,41 → 1,08, y½ 2,36 → 1,07; tipi y½ 1,65 → 0,82. Toz y0 1,58 → 1,84 ve y½ 1,67 seyrek parçacıkta gürültü (gözle dikiş yok).
+- Gözle (2×2 döşeme): sert dikiş çizgisi kalmadı. Yaprak ve karda karışım bandında soluk ikinci parçacıklar (hayalet) görülüyor;
+  rahatsız ederse bu ikisi yeniden üretilmeli.
+
 ## HAVA-H3-EK: kapalı mekân muafiyeti, Volkan kıvılcımı, yağmurda aktif Algı (2026-12-05; kural sürümü 125 aynı, kayıt sürümü 34)
 
 1. **Kapalı mekân muafiyeti.** Tavan altındaki altıgende hava işlemez (`src/battle/hava.ts` `havaKapali`). Tavan mevcut veriden
