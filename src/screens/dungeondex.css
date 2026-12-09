@@ -10,6 +10,10 @@
 .dex-body { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 10px; }
 .dex-list, .dex-card { background: var(--panel); border-radius: 12px; padding: 10px 12px; min-width: 0; }
 .dex-search { width: 100%; min-height: 48px; font: inherit; font-size: 16px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+/* FUZYON-KUYRUK 2: canavar sekmeleri (Tüm canavarlar / Füzyon). */
+.dex-tabs { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+.dex-tab { padding: 4px 10px; border-radius: 999px; border: 1px solid currentColor; background: transparent; color: inherit; opacity: 0.7; cursor: pointer; }
+.dex-tab.on { opacity: 1; font-weight: 600; background: rgba(255, 255, 255, 0.12); }
 .dex-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; align-items: flex-end; }
 .dex-filter { display: grid; gap: 2px; font-size: 13px; color: var(--mute); flex: 1 1 120px; }
 .dex-filter select { min-height: 44px; font: inherit; font-size: 15px; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 4px 8px; }

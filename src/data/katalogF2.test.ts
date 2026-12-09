@@ -187,7 +187,8 @@ describe('KATALOG-F2: kadim yaratık kayıtları', () => {
       expect(h.kimlikler).toHaveLength(4);
       for (const id of h.kimlikler) {
         const m = getMonster(id);
-        expect(m.attacks.find((a) => a.save)!.damageType, id).toBe(h.hasar);
+        // ALPHAZAR-HAREKET-SETI (kullanıcı kararı 2026-12-06): Alphazar'ın (Kadim Alfa) nefesi buz; bağışıklık ve Elemental Pulse hattın türünde.
+        expect(m.attacks.find((a) => a.save)!.damageType, id).toBe(id === 'alphawyrm' ? 'cold' : h.hasar);
         expect(m.immunities, id).toEqual([h.hasar]);
         expect(m.attacks.map((a) => a.name).slice(0, 2), id).toEqual(['Bite', ['sigma', 'gamma'].includes(hat) ? 'Tail Lash' : 'Claw']); // DENGE-DEVAM 5: bacaksız hatlar
       }

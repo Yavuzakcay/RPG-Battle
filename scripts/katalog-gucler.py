@@ -84,7 +84,11 @@ GEM = {
 for base, (atkn, tiers) in GEM.items():
     for suf, spec in zip(['let', 'yr', 'adrake', 'awyrm'], [*tiers, tiers[2]]):
         mid = {'gammlet': 'gamlet'}.get(base + suf, base + suf)
+        if mid == 'alphawyrm': continue  # ALPHAZAR-HAREKET-SETI: Kadim Alfa'nın nefesi buz (aşağıda)
         put(mid, ekler={atkn: {**spec, "tur": "nefes"}})
+# ALPHAZAR-HAREKET-SETI (kullanıcı kararı 2026-12-06): Alphazar'ın nefesi Ice Breath; başarısızlıkta hız Alphazar'ın sonraki
+# turunun başına dek yarı (Wolfgang Ayaz Pençesi biçimi). İtme/Prone/konsantrasyon kaybı Thunder Breath'le gitti.
+put('alphawyrm', ekler={"Ice Breath": {"effect": fx("Buz Nefesi", "sourceTurnStart", speedMult=0.5), "tur": "nefes"}})
 
 
 # ---------------------------------------------------------------- Grup 3: canavar eylemi (alan bırakma, yamalar, efsanevi türleri)
