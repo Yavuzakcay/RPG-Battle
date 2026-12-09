@@ -135,7 +135,8 @@ export async function processSprite(file, { tol = TOL, shadow = SHADOW, size, in
   let out = sharp(data, { raw: { width: w, height: h, channels: 4 } }).extract({ left, top, width: cw, height: ch });
   if (Math.max(cw, ch) > target) out = out.resize({ width: cw >= ch ? target : undefined, height: ch > cw ? target : undefined, kernel: 'nearest' });
   const webp = await out.webp({ lossless: true }).toBuffer({ resolveWithObject: true });
-  return { buffer: webp.data, width: webp.info.width, height: webp.info.height, warnings, bg };
+  // ARENA-SEYIRCI: kırpma kutusu (kaynak px) da döner; sayfa hücresinde karelerin yerini korumak için.
+  return { buffer: webp.data, width: webp.info.width, height: webp.info.height, warnings, bg, crop: { left, top, width: cw, height: ch } };
 }
 
 /** Opak bileşenleri (8 komşu) etiketler; asıl hücreye değmeyen ya da `minArea`'dan küçük olanları saydamlaştırır. */
