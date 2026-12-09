@@ -2,6 +2,26 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ALPHAZAR-RESTRAINED: başarılı dalış yakalaması Restrained verir, Game Master "Dal" düğmesi (2026-12-10; kural sürümü 129)
+
+Kullanıcı kararı (10 Aralık 2026): Alphazar'ın dalış öncesi yakalama sonucu Restrained olur; Game Master için "Dalış" düğmesi.
+
+1. **Sürüm numarası:** 128 yerelde (kullanıcının makinesinde) kale gece kapısı işine ayrıldı. Bu iş 129'u aldı
+   (`src/battle/alphazarRestrainedSurum.ts` `ALPHAZAR_RESTRAINED_VERSION`, `restrained129On`). `data/kural-surumu.json` `surum` 129.
+   128 birleşince bu dalla çakışmaz: 128 ve altı kayıt bu işin davranışını görmez.
+2. **Mekanik** (`dalis.ts` `executeDive`): ilk başarılı yakalama (Athletics DC 18, tepki) dalışı iptal eder (126'dan beri) ve
+   129+'da dalan canavara veride `yakalamaDurumu` (Restrained) verir: süreli durum (`timedCondition`, sahibi canavar, `turnStart`,
+   kaynak yakalayan). Partinin turlarında sürer (saldırılar avantajlı, canavarın saldırıları ve DEX save'leri dezavantajlı), canavarın
+   sonraki turunun başında biter ⚠ (süre kullanıcı metninde yok; en kısa anlamlı süre seçildi, kaçış eylemi gerekmez). Grappled yine
+   verilmez (boy sınırı, ALPHAZAR-DALIS 3). Yeni olay yok (`condition_changed` + sayaç), kayıt sürümü 35 aynı.
+3. **Game Master düğmesi** (`MapBattle.tsx`, yalnız arayüz): Game Master bağlamında (`contextFor(...).isGm`) dalışlı canavarın
+   (`dalisSpec`) Özel ▸ Dövüş menüsünde "Dal" (bonus eylem rozeti; yapılamıyorsa motorun nedeni). Komut mevcut `dive` (126+).
+   Oyuncu tarafında görünmez. Metin `label.dive` (TR "Dal", EN "Dive").
+4. **Eski kayıt:** 128 ve altında `dalisSpec` `yakalamaDurumu`'nu düşürür; davranış 127 ile aynı.
+5. **Test:** `src/battle/alphazar129.test.ts` (veri kapısı, başarılı yakalama + süre, başarısız, 128 eski davranış).
+6. **Ölçüm** (`harita/belgeler/DENGE.md` "ALPHAZAR-RESTRAINED"): 100 tohum, %20 (18 / 22), 127 ile birebir aynı. Simde yakalama hiç
+   denenmiyor (parti dalış anında 4–5 altıgen uzakta, kıyıda); mekanik Game Master oyununda ya da parti suya girince işler. Ayar yok.
+
 ## HAVA-ESKI-DUZELT: hava-eski betiği Windows yolu ve idempotentlik (2026-12-06; kural ve kayıt sürümü aynı)
 
 1. `scripts/hava-eski.mjs` kök yolunu `fileURLToPath(import.meta.url)` ile bulur (Windows'ta `URL.pathname` `/C:/…` verip yolu bozuyordu).

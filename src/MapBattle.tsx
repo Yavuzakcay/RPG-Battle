@@ -215,6 +215,7 @@ import { movePreview, moveTap, type MovePreview } from './ui/preview/movePreview
 import { CameraHud, WorldLayer, useMapCamera } from './ui/MapCamera';
 import { readableScale, tokenReadability } from './ui/tokenReadability';
 import { abilitiesOf, abilityReady } from './battle/monsterAbilities';
+import { dalisSpec } from './battle/dalisCore';
 import { SurfaceTool, type SurfacePick } from './ui/gm/SurfaceTool';
 import { ObjectPanel, type ObjectPick } from './ui/gm/ObjectPanel';
 import { ObjectCard } from './ui/gm/ObjectCard';
@@ -2125,6 +2126,11 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
       if (left >= (-alt / 5) * 2 + 1) { reset(); setPickHexCmd({ make: (h) => ({ type: 'vertical_move', actorId, toFt: 0, to: h }), hint: B.k66.climbHint }); setMode('pickHex'); setMenuOpen(false); return; }
       run({ type: 'vertical_move', actorId, toFt: Math.min(-5, alt + Math.floor(left / 2) * 5) });
     } }] : []),
+    // Görev ALPHAZAR-RESTRAINED (yalnız arayüz): Game Master'ın yönettiği dalışlı canavar (`data/dalis.json`; Alphazar) için
+    // "Dal" (bonus eylem, mevcut `dive` komutu). Yalnız Game Master bağlamı; yapılamıyorsa motorun nedeni.
+    ...(contextFor(state, actorId).isGm && dalisSpec(state, actor)
+      ? [{ key: 'dive', label: N.dive, cost: 'bonus' as const, reason: why({ type: 'dive', actorId }) ?? undefined,
+        act: () => run({ type: 'dive', actorId }) }] : []),
     // Serüven öncesi (yalnız arayüz): canavar yetenekleri (`monster_ability`, mevcut komut): Wild Shape/Polymorph biçimi, çağrılan
     // yaratık ve Game Master canavarı. Seçili düşman hedefse o, değilse motorun varsayılanı (en yakın görünen düşman); `grant`
     // seçenekleri (Koş/Geri Çekil/Gizlen) ayrı düğme. Yetenek listesi motordan (`abilitiesOf`), hızlı eylem rozeti `cost`tan.

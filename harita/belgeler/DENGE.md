@@ -2,6 +2,20 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: ALPHAZAR-RESTRAINED (2026-12-10, kural sürümü 129) — başarılı dalış yakalaması Restrained, önce/sonra
+
+Komut: `npm run sim:boss -- 100 --boss alphawyrm --partiler k18-fighter,k18-wizard --kol hazırlıklı --zorluk normal`
+(Bataklık Adaları, seviye 20, kol hazırlıklı: thunder direnci). "Önce" = GEM-BASLANGIC ölçümü (127, aynı komut).
+
+| Boss | Parti sv. | Değişiklik | Önce (127) | Sonra (129) | Hedef | Durum |
+|---|---|---|---|---|---|---|
+| Alphazar (Kadim) | 20 | başarılı dalış yakalaması Alphazar'ı kendi sonraki tur başına dek Restrained yapar | %20 (18 / 22), ort. tur 11,6 / 11,1 | **%20** (18 / 22), ort. tur 11,6 / 11,1 | onaylı ≈ %20 | değişmedi |
+
+Parantez içi: k18-fighter / k18-wizard; zaman aşımı yok (16,1 dk). Sonuç birebir aynı, çünkü simde yakalama hiç denenmiyor:
+tanı sayacında (k18-fighter, 5 tohum, yerel betik, depoya girmedi) 30 dalışın 30'unda yakalayabilecek aday 0; parti üyeleri dalış
+anında Alphazar'a 4–5 altıgen (3B) uzakta, kıyıda kalıyor (tepkileri duruyor ama erişim dışında). Yani 129'un mekaniği bu
+senaryoda tetiklenmiyor; Game Master'ın oynadığı ya da partinin suya girdiği savaşta etkili olur. Ayar gerekmedi.
+
 ## Not: ALPHAZAR-HAREKET-SETI (2026-12-06, kural sürümü 127) — buz nefesi, zorunlu dalış, su altı kuralları önce/sonra
 
 Komut: `npm run sim:boss -- 100 --boss alphawyrm --partiler k18-wizard,k18-fighter --kol hazırlıklı --zorluk normal`

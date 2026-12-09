@@ -620,6 +620,7 @@ export const TR_EXTRA = {
       // Serüven öncesi: canavar yetenekleri (`monster_ability`; biçim, çağrı ve Game Master canavarı) Özel ▸ Dövüş'te.
       mab: (name: string, opt?: string) => (opt ? `${name}: ${opt}` : name), mabOpt: { dash: 'Koş', disengage: 'Geri Çekil', hide: 'Gizlen', T: 'Minik', S: 'Küçük', M: 'Orta', L: 'Büyük', H: 'Dev', G: 'Devasa' } as Record<string, string>,
       mabNotReady: 'Kullanım hakkı yok ya da şarj olmadı.',
+      dive: 'Dal',
       floor: 'Merdivenden geç', steady: 'Steady Aim', horde: 'Horde Breaker', cunning: 'Cunning Strike',
       cunningName: { trip: 'Trip', withdraw: 'Withdraw', poison: 'Poison', daze: 'Daze', 'knock-out': 'Knock Out', obscure: 'Obscure' } as Record<string, string>,
       cunningHint: (max: number) => `Sneak Attack tutarsa zarından düşülür; en çok ${max} seçenek.`,
