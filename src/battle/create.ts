@@ -1,4 +1,5 @@
 /** Karakter formundan ve canavar şablonundan savaşçı oluşturma, savaşı başlatma. */
+import { HEX_FEET_DEFAULT } from '../rules/hexScale';
 import { bossDengeMonster } from './bossDenge';
 import { withSakatlikMarks } from './sakatlik';
 import { socketParts } from '../rules/sockets';
@@ -928,6 +929,8 @@ export function startBattle(
   let env = environmentId;
   let goals: Goals | undefined = opts.goals ?? undefined;
   let groups: SleepGroup[] | undefined;
+  // Görev V2-HARITA B: haritanın altıgen genişliği (yalnız 5'ten farklıysa durumda).
+  let hexFeet: number | undefined;
   // Eski kimlik ya da bilinmeyen harita/varyant çökmez, varsayılana düşer.
   if (opts.map) opts = { ...opts, map: { ...opts.map, ...resolveMapChoice(opts.map.id, opts.map.variantId) } };
   if (opts.map) {
@@ -943,6 +946,7 @@ export function startBattle(
       if (opts.map.weatherIndoor) map.weatherIndoor = true;
     }
     env = environmentFor(m, variant.id);
+    hexFeet = m.hexFeet;
     if (opts.goals === undefined && m.goals) goals = goalsFromData(m.goals);
     groups = groupsFrom(m.groups, opts.groupStates);
     const objective = variant.rules.find((r) => r.id === 'objective');
@@ -1066,6 +1070,7 @@ export function startBattle(
     ...(opts.explore ? { explore: opts.explore } : {}),
     ...(opts.flags?.length ? { flags: [...opts.flags] } : {}),
     ...(opts.yz ? { yz: opts.yz } : {}),
+    ...(hexFeet !== undefined && hexFeet !== HEX_FEET_DEFAULT ? { hexFeet } : {}),
     ...(opts.multiHex && map ? { multiHex: true, ...(multiHexWide(map) ? {} : { multiHexMax: 'H' as const }) } : {}),
     // Görev Y1: yüzey etkileşimi varsayılan açık; yalnızca kapatılınca yazılır.
     ...(opts.yuzeyEtkilesimi === false ? { yuzeyEtkilesimi: false } : {}),

@@ -1708,6 +1708,11 @@ export interface BattleState {
    * yok = kapalı (her yaratık tek altıgen).
    */
   multiHex?: boolean;
+  /**
+   * Görev V2-HARITA B (Aşama 1B): altıgen genişliği (ft), haritanın `hexFeet` alanından. Yalnız 5'ten farklıysa yazılır;
+   * yoksa 5 (eski kayıtlar ve bütün v1 haritalar). Okuma tek yerden: `src/rules/hexScale.ts`.
+   */
+  hexFeet?: number;
   /** Kuyruk 18 H4: bırakılan katların haritaları (harita kimliği → harita durumu). */
   floors?: Record<string, NonNullable<BattleState['map']>>;
   /**

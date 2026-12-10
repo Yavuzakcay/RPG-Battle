@@ -1,0 +1,39 @@
+/**
+ * Görev V2-HARITA B (Aşama 1B, PR-B1): ızgara ölçeğinin tek dönüşüm noktası. Bir altıgenin genişliği (ft) savaş durumunda
+ * `BattleState.hexFeet` (haritanın `hexFeet` alanı; yoksa 5). Bütün "ft ↔ altıgen" çevirileri ve "N ft içinde" mesafe
+ * karşılaştırmaları buradan geçer; 5 ft ızgarada sonuçlar eski elle yazılmış `/ 5`, `* 5`, `<= 1`, `<= 12` ile birebir aynı.
+ *
+ * Dikey düzey (prizma hücresi, irtifa) ölçeği bu modülde değildir: irtifa ft'tir ve dikey düzey 5 ft kalır (`cells.ts`).
+ * `Math.floor(x / 5) * 5` gibi ft'yi 5'in katına yuvarlamalar da ft işlemidir, altıgen dönüşümü değildir.
+ *
+ * Saf modül: React, DOM yok. Durum bilinmeyen yerde `null` verilir (standart 5 ft ızgara).
+ */
+
+/** Standart (v1) altıgen genişliği, ft. */
+export const HEX_FEET_DEFAULT = 5;
+/** "5 ft içinde" (SRD bitişiklik ölçüsü). */
+export const ADJACENT_FT = 5;
+
+/** Ölçeği okunacak kaynak: savaş durumu (`hexFeet`), harita ya da durum yoksa `null` (5 ft). */
+export type HexScaleSrc = { readonly hexFeet?: number } | null | undefined;
+
+/** Altıgen genişliği (ft); kaynakta yoksa 5. */
+export const hexFeetOf = (s: HexScaleSrc): number => s?.hexFeet ?? HEX_FEET_DEFAULT;
+
+/** ft → altıgen (ham bölüm; yuvarlama çağıranda: `Math.floor(ftToHex(ft, s))`). */
+export const ftToHex = (ft: number, s: HexScaleSrc): number => ft / hexFeetOf(s);
+
+/** altıgen → ft. */
+export const hexToFt = (hex: number, s: HexScaleSrc): number => hex * hexFeetOf(s);
+
+/** `ft` menziline sığan en büyük altıgen mesafesi (⌊ft / hexFeet⌋; 5 ft ızgarada 60 ft → 12). */
+export const hexesWithin = (ft: number, s: HexScaleSrc): number => Math.floor(ft / hexFeetOf(s));
+
+/** Altıgen mesafesi `d` (merkezden merkeze adım) `ft` içinde mi (5 ft ızgarada `d <= ft / 5`). */
+export const withinFt = (d: number, ft: number, s: HexScaleSrc): boolean => d <= hexesWithin(ft, s);
+
+/** "5 ft içinde" (bitişik ya da aynı altıgen): 5 ft ızgarada `d <= 1`. */
+export const adjacentFt = (d: number, s: HexScaleSrc): boolean => withinFt(d, ADJACENT_FT, s);
+
+/** Bitişikliğin altıgen sınırı (5 ft ızgarada 1). */
+export const adjacentHexes = (s: HexScaleSrc): number => hexesWithin(ADJACENT_FT, s);
