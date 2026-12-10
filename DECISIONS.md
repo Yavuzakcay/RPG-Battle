@@ -46,6 +46,9 @@ Kullanıcı kararları (10 Aralık 2026): her taş ejderha hattının kendi hare
     ve Delta eylemden önce yüzeye/yere iner, eylemden sonra kazar/yükselir. Genel yetenek seçicisi (`abilityCommand`) imzayı atlar.
 11. **Kayıt sürümü 36:** yeni hasar etkisi `gem_kalkan` (olay biçimi); 3–35 yüklenir.
 12. **Test ve ölçüm:** `src/battle/gemImza130.test.ts` (her hat ve evre, 129 kapısı); ölçüm `harita/belgeler/DENGE.md` "GEM-IMZA-HAREKET".
+    100 tohum özeti (kol hazırlıklı, iki parti ortalaması, önce 127 → sonra 130): Kadim Sigmazar 99 → 54, Omegazar 98 → 87,
+    Deltazar 84 → 84, Gammazar 55 → 1; Gamma bütün evrelerde %1–18 (kalkan + aura birlikte; tanıda ikisinden biri kapalıyken yarı
+    yarıya). Ayar yapılmadı; öneriler GEM-KADIM-DENGE'ye (DENGE.md notu).
 13. **Ad taraması:** `data/` (açıklama, efsanevi, Dungeondex, boss görsel eşlemesi), `src/i18n`, `src/dungeondex` taş ejderha
     görünen adlarında eski (-let/-yr/-drake/-wyrm sonekli) ad yok; hepsi EJDERHA-AD-YENILE adları. Kimlik ve dosya adları aynı.
 
