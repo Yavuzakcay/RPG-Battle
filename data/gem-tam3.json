@@ -2,7 +2,7 @@
  "_aciklama": "Görev GEM-TAM Faz 3 (kural sürümü 135; DECISIONS.md GEM-TAM-3): taş ejderha denge katmanı. 135+ savaşta canavar kaydına uygulanır (katalog kaydı değişmez; 134 ve altı aynen). 131'in can çarpanı (gem-imza.json s131.canCarpani) 135'te uygulanmaz (baz çizgi çarpansız). Kollar (her biri en çok ±%25): can (azami can çarpanı), hasar (saldırı ve nefes zarı çarpanı: zar sayısı ve sabit), isabet (saldırı bonusu farkı), dc (kurtarma DC'si farkı), ac (AC farkı).",
  "ayar": {
   "sigmlet": {
-   "can": 0.75,
+   "can": 0.8,
    "hasar": 0.75
   },
   "sigmyr": {
@@ -22,7 +22,7 @@
    "dc": 1
   },
   "omeglet": {
-   "can": 0.8,
+   "can": 0.75,
    "hasar": 0.8,
    "isabet": -1,
    "dc": -1
@@ -62,11 +62,18 @@
    "isabet": 1
   },
   "alphyr": {
-   "can": 1.4,
+   "can": 1.25,
    "hasar": 1.25,
    "isabet": 3,
    "dc": 4,
-   "ac": 4
+   "ac": 4,
+   "saldiri": {
+    "Tidal Surge": {
+     "recharge": 4,
+     "zar": "4d8",
+     "alanFt": 20
+    }
+   }
   },
   "alphadrake": {
    "can": 1.15,
@@ -81,16 +88,13 @@
   "gammawyrm": {
    "can": 0.75,
    "hasar": 0.75,
-   "isabet": -4,
-   "dc": -5,
+   "isabet": -3,
+   "dc": -4,
    "ac": -4
   },
   "gamlet": {
-   "can": 0.9,
-   "hasar": 0.95
+   "can": 0.85,
+   "hasar": 0.9
   }
- },
- "gerekce": {
-  "alphyr.can": "1,4 (±%25'i aşar): Alphanair (Genç) bütün kollar sınırdayken (can/hasar 1,25, isabet +3, DC +4, AC +4) %75; 10. seviye partiye karşı batak adalarda hedef %50–65'e başka kolla inmiyor."
  }
 }
