@@ -171,7 +171,7 @@ export function saveEffect(
 ): BattleEvent {
   const auto = (save === 'str' || save === 'dex') && autoFailsStrDexSave(c.conditions);
   // Görev AS1a (77+): alt soyun hasar/durum kurtarma dezavantajı harita mekaniklerinde de (`genis`).
-  const r = roll(c, `${save.toUpperCase()} save`, c.saves[save], dc, saveMode('normal', c, save, undefined, { ...(opts.hit?.type ? { damage: opts.hit.type } : {}), ...(opts.onFailCondition ? { against: [opts.onFailCondition] } : {}), genis: true }), rng, auto, saveDice(c, save));
+  const r = roll(c, `${save.toUpperCase()} save`, c.saves[save], dc, saveMode('normal', c, save, undefined, { ...(opts.hit?.type ? { damage: opts.hit.type } : {}), ...(opts.onFailCondition ? { against: [opts.onFailCondition] } : {}), ...(rule === 'trap' || rule === 'vineTrap' ? { kind: 'trap' } : {}), genis: true }), rng, auto, saveDice(c, save));
   const ev: Extract<BattleEvent, { type: 'map_effect' }> = { type: 'map_effect', rule, targetId: c.id, text: what, roll: r };
   if (opts.hit && (!r.success || opts.hit.halfOnSave)) Object.assign(ev, hurt(c, opts.hit, r.success, rng));
   if (!r.success && opts.onFailCondition && !c.conditions.includes(opts.onFailCondition)) ev.addCondition = opts.onFailCondition;

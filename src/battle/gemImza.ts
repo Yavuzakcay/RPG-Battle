@@ -28,6 +28,8 @@ import { gemFx131, gemFxId, gemImzaName, gemSpec, GEM_IMZA_ID, type GemImzaSpec 
 import { gemImzaOn } from './gemImzaSurum';
 import { applyEvents } from './reduce';
 import { registerCommandEnd } from './turnHooks';
+// Görev GEM-TAM Faz 1 (132): Omega düşen rakip ve Alfa bağı kancaları (yan etkili içe aktarma).
+import './gemTam';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant, Command } from './types';
 import type { Rng } from '../rules/dice';
 
@@ -47,7 +49,7 @@ export function gemImzaProblem(state: BattleState, actor: Combatant): string | n
     case 'omega':
       if (isBurrowed(state, actor) || hasFx(actor, gemFxId('sig', actor.id))) return 'Zaten toprağın altında.';
       if (isAirborne(actor) || altitudeOf(actor) !== 0) return 'Yerde değil.';
-      if (!diggable(state, actor.pos)) return 'Bu zemin kazılamaz (taş, döşeme, su ya da engel).';
+      if (!diggable(state, actor.pos, actor)) return 'Bu zemin kazılamaz (taş, döşeme, su ya da engel).';
       // Görev GEM-KADIM-DENGE (131+, `tekTur`): yer altından çıktığı turun sonuna dek yeniden kazamaz (bir tur yüzeyde).
       if (spec.tekTur && hasFx(actor, gemFx131('yorgun', actor.id))) return 'Bu tur yüzeyde kalmalı (art arda en çok bir tur yer altında).';
       if (spec.kazi === 'derin') return verticalCellProblem(state, actor, 0, -BURROW_DEPTH_FT);

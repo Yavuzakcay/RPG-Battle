@@ -49,7 +49,7 @@ export { SAVE_KEY, hasSavedBattle };
  * 35: Görev ALPHAZAR-DALIS (kural sürümü 126): `dive_grab` olayı (dalan canavarı tepkiyle yakalama denemesi), komut `dive`.
  * 36: Görev KALE-GECE-KAPISI (kural sürümü 128): kale gece kapısı olayları `gate_stage_changed`, `gate_roll`, `gate_noise`, `bridge_catchers`.
  * 37: Görev GEM-IMZA-HAREKET (kural sürümü 130; dalda 36 idi, KALE-GECE-KAPISI ile çakıştı, birleştirmede 37): hasar etkisi `gem_kalkan` (Gamma kuvvet kalkanı emdi), süren etkide `gemKalkan`.
- * 38: Görev V2-HARITA B (PR-B3, kural sürümü 132): başlangıç durumunda `hexFeet` (ince ızgara; yalnız 5'ten farklıysa) ve ona bağlı
+ * 38: Görev V2-HARITA B (PR-B3, kural sürümü 133): başlangıç durumunda `hexFeet` (ince ızgara; yalnız 5'ten farklıysa) ve ona bağlı
  * varsayılan `multiHex`; olaylardaki altıgen değerleri (hareket, menzil) o ızgaranın altıgenidir. 37 ve altı kayıtta alan yok: 5 ft.
  * Eski sürümler oynatılmaz: "yüklenemedi".
  */

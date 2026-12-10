@@ -110,7 +110,7 @@ Aşama 0 → 1 (pilot, kullanıcı önizlemeyi onaylar) → 2 (biyom biyom) ile 
 ## 2B-1. Aşama 1B alt PR'ları (Görev V2-HARITA B)
 - **PR-B1** (davranış değişmez): `src/rules/hexScale.ts`, `BattleState.hexFeet` (haritanın `hexFeet`; yalnız 5'ten farklıysa durumda), dağınık `/ 5`, `* 5`, mesafe eşikleri bu işlevlere. Kural/kayıt sürümü aynı; altınlar bayt bayt aynı.
 - **PR-B2** (davranış değişmez): hex olarak yazılmış sabitler ft'ye, `data/ayak-izi.json` + `footprint.ts` veriden; `multiHex` yalnız `hexFeet` 3 haritalarda varsayılan açık.
-- **PR-B3** (`HEX_V2`, kural sürümü 132, kayıt sürümü 38): ince ızgara etkin; koordinat dönüştürücü, kamera, altınlar yeniden; B1 ve B2 birleşince açılır.
+- **PR-B3** (`HEX_V2`, kural sürümü 133 (132 GEM-TAM-1), kayıt sürümü 38): ince ızgara etkin; koordinat dönüştürücü, kamera, altınlar yeniden; B1 ve B2 birleşince açılır.
 
 ## 8. Kullanıcıya sorulacaklar (raporun başında)
 Kullanıcı 10 Aralık'ta yanıtladı, soru kalmadı: ayak izi tablosu onaylı (Tiny 1, Small/Medium 3, Large 7, Huge 19, Gargantuan 37); eski kayıtlar eski ızgarayla (`hexFeet: 5`) açılır; Han İçi onaylı; mimic sandık/Mezar Labirenti bu kuyrukta yok; Ejder Mezarı etkileşimi Serüven'de; Buz Kripta çukuru DEX kurtulma zarı + alt kata düşme; Taht Salonu parşömen silüeti yeterli. Not: `gorev-v2-hex-izgara.md` içindeki 21×11 ve "yeni mekanik yok" ifadeleri bu kuyrukla geçersiz; ızgara ince.

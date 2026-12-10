@@ -1171,6 +1171,21 @@
       "icon": "💎"
      }
     }
+   },
+   "s132": {
+    "ozel": {
+     "binekBag": {
+      "name": "Mücevher Binek Bağı",
+      "etki": {
+       "resist": [
+        "radiant"
+       ],
+       "icon": "💎",
+       "gemReroll": true
+      },
+      "yenidenAt": 2
+     }
+    }
    }
   },
   "sigmawyrm": {
@@ -1199,6 +1214,21 @@
        "radiant"
       ],
       "icon": "💎"
+     }
+    }
+   },
+   "s132": {
+    "ozel": {
+     "binekBag": {
+      "name": "Mücevher Binek Bağı",
+      "etki": {
+       "resist": [
+        "radiant"
+       ],
+       "icon": "💎",
+       "gemReroll": true
+      },
+      "yenidenAt": 2
      }
     }
    }
@@ -1250,6 +1280,23 @@
    },
    "pasif": {
     "hover": true
+   },
+   "s132": {
+    "ozel": {
+     "binekBag": {
+      "name": "Mücevher Binek Bağı",
+      "etki": {
+       "resist": [
+        "psychic"
+       ],
+       "icon": "💎",
+       "saveAdvKind": [
+        "trap",
+        "illusion"
+       ]
+      }
+     }
+    }
    }
   },
   "deltawyrm": {
@@ -1299,6 +1346,23 @@
    },
    "pasif": {
     "hover": true
+   },
+   "s132": {
+    "ozel": {
+     "binekBag": {
+      "name": "Mücevher Binek Bağı",
+      "etki": {
+       "resist": [
+        "psychic"
+       ],
+       "icon": "💎",
+       "saveAdvKind": [
+        "trap",
+        "illusion"
+       ]
+      }
+     }
+    }
    }
   },
   "hydraxe": {
@@ -1985,6 +2049,23 @@
    },
    "pasif": {
     "hover": true
+   },
+   "s132": {
+    "ozel": {
+     "binekBag": {
+      "name": "Mücevher Binek Bağı",
+      "etki": {
+       "resist": [
+        "psychic"
+       ],
+       "icon": "💎",
+       "saveAdvKind": [
+        "trap",
+        "illusion"
+       ]
+      }
+     }
+    }
    }
   },
   "alphlet": {
@@ -1995,6 +2076,16 @@
       "ft": 10
      },
      "tur": "nefes"
+    }
+   },
+   "s132": {
+    "pasif": {
+     "checkAdvSkill": [
+      {
+       "skill": "stealth",
+       "when": "water"
+      }
+     ]
     }
    }
   },
@@ -2018,6 +2109,28 @@
       "icon": "💎"
      }
     }
+   },
+   "s132": {
+    "pasif": {
+     "checkAdvSkill": [
+      {
+       "skill": "stealth",
+       "when": "water"
+      }
+     ]
+    },
+    "ozel": {
+     "binekBag": {
+      "name": "Mücevher Binek Bağı",
+      "etki": {
+       "resist": [
+        "thunder"
+       ],
+       "icon": "💎"
+      },
+      "tepkiSaldiri": "Bite"
+     }
+    }
    }
   },
   "alphadrake": {
@@ -2039,6 +2152,109 @@
        "thunder"
       ],
       "icon": "💎"
+     }
+    }
+   },
+   "s132": {
+    "pasif": {
+     "checkAdvSkill": [
+      {
+       "skill": "stealth",
+       "when": "water"
+      }
+     ]
+    },
+    "auralar": [
+     {
+      "id": "attr20-str",
+      "name": "Attribute 20 Lock (STR/CON)",
+      "radiusFt": 60,
+      "filter": "alliesOther",
+      "trigger": "passive",
+      "effect": {
+       "kind": "acBonus",
+       "amount": 2
+      },
+      "cesaret": 0
+     }
+    ],
+    "ozel": {
+     "binekBag": {
+      "name": "Mücevher Binek Bağı",
+      "etki": {
+       "resist": [
+        "thunder"
+       ],
+       "icon": "💎"
+      },
+      "tepkiSaldiri": "Bite"
+     }
+    }
+   }
+  },
+  "alphawyrm": {
+   "ekler": {
+    "Thunder Breath": {
+     "push": {
+      "mode": "push",
+      "ft": 30
+     },
+     "dropConc": true,
+     "tur": "nefes"
+    },
+    "Ice Breath": {
+     "effect": {
+      "name": "Buz Nefesi",
+      "sure": "sourceTurnStart",
+      "speedMult": 0.5
+     },
+     "tur": "nefes"
+    }
+   },
+   "ozel": {
+    "binekBag": {
+     "name": "Mücevher Binek Bağı",
+     "etki": {
+      "resist": [
+       "thunder"
+      ],
+      "icon": "💎"
+     }
+    }
+   },
+   "s132": {
+    "pasif": {
+     "checkAdvSkill": [
+      {
+       "skill": "stealth",
+       "when": "water"
+      }
+     ]
+    },
+    "auralar": [
+     {
+      "id": "attr20-str",
+      "name": "Attribute 20 Lock (STR/CON)",
+      "radiusFt": 60,
+      "filter": "alliesOther",
+      "trigger": "passive",
+      "effect": {
+       "kind": "acBonus",
+       "amount": 2
+      },
+      "cesaret": 0
+     }
+    ],
+    "ozel": {
+     "binekBag": {
+      "name": "Mücevher Binek Bağı",
+      "etki": {
+       "resist": [
+        "thunder"
+       ],
+       "icon": "💎"
+      },
+      "tepkiSaldiri": "Bite"
      }
     }
    }
@@ -2080,6 +2296,20 @@
       "icon": "💎"
      }
     }
+   },
+   "s132": {
+    "ozel": {
+     "binekBag": {
+      "name": "Mücevher Binek Bağı",
+      "etki": {
+       "resist": [
+        "force"
+       ],
+       "icon": "💎",
+       "fallMult": 0
+      }
+     }
+    }
    }
   },
   "gammadrake": {
@@ -2108,6 +2338,33 @@
        "force"
       ],
       "icon": "💎"
+     }
+    }
+   },
+   "s132": {
+    "auralar": [
+     {
+      "id": "attr20-wis",
+      "name": "Attribute 20 Lock (WIS/INT)",
+      "radiusFt": 60,
+      "filter": "enemies",
+      "trigger": "passive",
+      "effect": {
+       "kind": "noTeleport"
+      },
+      "cesaret": 0
+     }
+    ],
+    "ozel": {
+     "binekBag": {
+      "name": "Mücevher Binek Bağı",
+      "etki": {
+       "resist": [
+        "force"
+       ],
+       "icon": "💎",
+       "fallMult": 0
+      }
      }
     }
    }
@@ -2140,27 +2397,31 @@
       "icon": "💎"
      }
     }
-   }
-  },
-  "alphawyrm": {
-   "ekler": {
-    "Ice Breath": {
-     "effect": {
-      "name": "Buz Nefesi",
-      "sure": "sourceTurnStart",
-      "speedMult": 0.5
-     },
-     "tur": "nefes"
-    }
    },
-   "ozel": {
-    "binekBag": {
-     "name": "Mücevher Binek Bağı",
-     "etki": {
-      "resist": [
-       "thunder"
-      ],
-      "icon": "💎"
+   "s132": {
+    "auralar": [
+     {
+      "id": "attr20-wis",
+      "name": "Attribute 20 Lock (WIS/INT)",
+      "radiusFt": 60,
+      "filter": "enemies",
+      "trigger": "passive",
+      "effect": {
+       "kind": "noTeleport"
+      },
+      "cesaret": 0
+     }
+    ],
+    "ozel": {
+     "binekBag": {
+      "name": "Mücevher Binek Bağı",
+      "etki": {
+       "resist": [
+        "force"
+       ],
+       "icon": "💎",
+       "fallMult": 0
+      }
      }
     }
    }
@@ -2401,6 +2662,21 @@
        "radiant"
       ],
       "icon": "💎"
+     }
+    }
+   },
+   "s132": {
+    "ozel": {
+     "binekBag": {
+      "name": "Mücevher Binek Bağı",
+      "etki": {
+       "resist": [
+        "radiant"
+       ],
+       "icon": "💎",
+       "gemReroll": true
+      },
+      "yenidenAt": 2
      }
     }
    }

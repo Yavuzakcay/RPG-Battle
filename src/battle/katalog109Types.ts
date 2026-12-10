@@ -148,4 +148,6 @@ export interface K109Monster {
   kusatma?: boolean;
   /** GECE-KATALOG-KALAN (110): 110+ savaşta bu anahtarlar kaydın aynı anahtarlarının yerine geçer. */
   s110?: Omit<K109Monster, 's110'>;
+  /** Görev GEM-TAM Faz 1 (132+): taş ejderha katmanı (110 birleşik kaydın üstüne). */
+  s132?: Omit<K109Monster, 's110' | 's132'>;
 }

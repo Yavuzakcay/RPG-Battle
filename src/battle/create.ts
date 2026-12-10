@@ -4,6 +4,7 @@ import ayakIzi from '../../data/ayak-izi.json';
 import { HEX_FEET_DEFAULT, dataFt } from '../rules/hexScale';
 import { gargantuanFits } from '../rules/footprint';
 import { bossDengeMonster } from './bossDenge';
+import { gemTamMonster } from './gemTamEski';
 import { withSakatlikMarks } from './sakatlik';
 import { socketParts } from '../rules/sockets';
 import { BOSS_ESYA113_VERSION } from './bossEsya113Surum';
@@ -644,7 +645,7 @@ export function combatantFromMonster(
 ): Combatant {
   const v = opts.kuralSurumu ?? defaultRuleVersion();
   // Görev MONSTER-BOSS-DENGE (120): 119 ve altında değişen katalog bosslarının eski kaydı.
-  const monster = monsterAt(bossDengeMonster(monster0, v), v);
+  const monster = monsterAt(bossDengeMonster(gemTamMonster(monster0, v), v), v);
   // KATALOG-1 F: özgün katalog canavarında (SRD tablosunda yok) tür ve yüzme hızı kendi kaydından.
   const type = creatureTypeAt(monster.id, v) ?? monster.creatureType;
   const swimFt = swimSpeedAt(monster.id, v) ?? monster.swim;
@@ -953,7 +954,7 @@ export function startBattle(
       if (opts.map.weatherIndoor) map.weatherIndoor = true;
     }
     env = environmentFor(m, variant.id);
-    // PR-B3: haritanın altıgen genişliği yalnız 132+ savaşta (131 ve altı 5 ft).
+    // PR-B3: haritanın altıgen genişliği yalnız 133+ savaşta (132 ve altı 5 ft).
     hexFeet = hexV2On({ kuralSurumu: opts.kuralSurumu ?? defaultRuleVersion() }) ? m.hexFeet : undefined;
     if (opts.goals === undefined && m.goals) goals = goalsFromData(m.goals);
     groups = groupsFrom(m.groups, opts.groupStates);

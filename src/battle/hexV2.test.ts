@@ -1,7 +1,7 @@
 /**
- * Görev V2-HARITA B (PR-B3, kural sürümü 132): ince (3 ft) ızgara altyapısı. Fikstür `src/map/fixtures/ucFt.ts` (25×12, hexFeet 3):
- * ölçek durumda (yalnız 132+), çok altıgen varsayılan açık, ayak izi (M 3, L 7), hareket bütçesi, erişim, alan geometrisi,
- * kalkma ve koşu maliyeti, alan sınırları, kayıt sürümü 38 ve replay; 131'de aynı harita 5 ft.
+ * Görev V2-HARITA B (PR-B3, kural sürümü 133): ince (3 ft) ızgara altyapısı. Fikstür `src/map/fixtures/ucFt.ts` (25×12, hexFeet 3):
+ * ölçek durumda (yalnız 133+), çok altıgen varsayılan açık, ayak izi (M 3, L 7), hareket bütçesi, erişim, alan geometrisi,
+ * kalkma ve koşu maliyeti, alan sınırları, kayıt sürümü 38 ve replay; 132'de aynı harita 5 ft.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
 import { mk, P1 } from './fixtures';
@@ -39,7 +39,7 @@ describe('V2-HARITA B3: 3 ft fikstürü', () => {
     expect(validateMap({ ...UC_FT, hexFeet: 4 }).some((e) => e.includes('hexFeet 4'))).toBe(true);
   });
 
-  it('132: ölçek ve çok altıgen durumda; 131: aynı harita 5 ft (alan yok)', () => {
+  it('133: ölçek ve çok altıgen durumda; 132: aynı harita 5 ft (alan yok)', () => {
     const s = battle().state;
     expect(s.hexFeet).toBe(3);
     expect(s.multiHex).toBe(true);

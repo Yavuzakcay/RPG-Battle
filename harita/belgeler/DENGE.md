@@ -2,6 +2,46 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: GEM-TAM Faz 1 (2026-12-10, kural sürümü 132) — taş ejderha yapısı, yalnız ölçüm (ayar yok)
+
+Komut (her satır): `npx vite-node src/sim/bossRun.ts -- 50 --boss <kimlik> --partiler k18-fighter,k18-wizard --kol hazırlıklı --zorluk normal`
+(tohum 1–50; senaryo ve parti seviyeleri `data/sim-boss.json` olduğu gibi: Sigma/Omega/Delta 7/12/15/20, Alfa/Gamma 5/10/15/20).
+"Önce" sütunu GEM-KADIM-DENGE'nin 131 ortalaması (100 tohum); Alfa satırları GEM-BASLANGIC tablosundan (Alphazar 127). Faz 1'de
+ayar yapılmadı; denge Faz 3'te (134).
+
+| Hat | Evre | Kimlik | Parti sv. | k18-fighter | k18-wizard | 132 ort. | Önce ort. | Ort. tur (F / W) |
+|---|---|---|---|---|---|---|---|---|
+| Sigma | Yavru | `sigmlet` | 7 | 70% | 62% | **66%** | 64% | 5,6 / 5,9 |
+| Sigma | Genç | `sigmyr` | 12 | 98% | 100% | **99%** | 100% | 3,8 / 3,8 |
+| Sigma | Yetişkin | `sigmadrake` | 15 | 54% | 60% | **57%** | 58% | 9,0 / 9,2 |
+| Sigma | Kadim | `sigmawyrm` | 20 | 20% | 14% | **17%** | 16% | 10,4 / 10,8 |
+| Omega | Yavru | `omeglet` | 7 | 74% | 70% | **72%** | 68% | 8,6 / 8,9 |
+| Omega | Genç | `omegyr` | 12 | 100% | 100% | **100%** | 100% | 6,2 / 6,5 |
+| Omega | Yetişkin | `omegadrake` | 15 | 0% | 8% | **4%** | 19% | 8,5 / 7,3 |
+| Omega | Kadim | `omegawyrm` | 20 | 0% | 0% | **0%** | 18% | 13,3 / 13,5 |
+| Delta | Yavru | `deltlet` | 7 | 98% | 100% | **99%** | 100% | 3,9 / 3,8 |
+| Delta | Genç | `deltyr` | 12 | 100% | 100% | **100%** | 100% | 6,1 / 6,3 |
+| Delta | Yetişkin | `deltadrake` | 15 | 50% | 50% | **50%** | 58% | 10,5 / 10,4 |
+| Delta | Kadim | `deltawyrm` | 20 | 4% z1 | 0% | **2%** | 16% | 14,6 / 15,7 |
+| Alfa | Yavru | `alphlet` | 5 | 100% | 94% z3 | **97%** | 95% | 13,4 / 13,9 |
+| Alfa | Genç | `alphyr` | 10 | 100% | 100% | **100%** | 100% | 5,9 / 5,7 |
+| Alfa | Yetişkin | `alphadrake` | 15 | 78% z1 | 84% | **81%** | 81% | 16,9 / 16,8 |
+| Alfa | Kadim | `alphawyrm` | 20 | 40% z10 | 44% z6 | **42%** | 20% | 22,9 / 23,7 |
+| Gamma | Yavru | `gamlet` | 5 | 44% | 42% | **43%** | 44% | 8,3 / 8,8 |
+| Gamma | Genç | `gammyr` | 10 | 44% | 42% | **43%** | 46% | 9,1 / 9,1 |
+| Gamma | Yetişkin | `gammadrake` | 15 | 50% | 48% | **49%** | 51% | 10,6 / 10,4 |
+| Gamma | Kadim | `gammawyrm` | 20 | 0% | 0% | **0%** | 16% | 10,3 / 10,5 |
+
+Gözlemler (ayar yok, Faz 3'e not):
+- **Omega Yetişkin/Kadim %4 / %0** (131: %19 / %18): Toprak Bükme zorlu araziyi yok sayar ve kazma dikey listeden bağımsız;
+  olası neden (savaş kaydıyla doğrulanmadı): Yetişkin/Kadim 20-niteliği (düşen rakipten 25 geçici can + yenilenme kilidi);
+  düşen parti üyesi bu savaşta iyileştirilemiyor.
+- **Gamma Kadim %0** (131: %16): olası neden Gamma aurasının ışınlanma engeli + Kadim CR 30 (eğri değerleri). Delta Kadim %2 (131: %16):
+  olası neden Kadim CR 28 eğrisi (doğrulanmadı).
+- **Alfa Kadim %42** (127: %20): Ice Breath → Thunder Breath; hazırlıklı kolun elementi `thunder` olduğundan nefes artık kolun
+  direncine çarpıyor. Ortalama tur 23 (tur sınırı z10/z6: derin su kovalamacası, bilinen).
+- Sigma ve Yavru/Genç satırları gürültü içinde (±5).
+
 ## Not: GEM-KADIM-DENGE (2026-12-10, kural sürümü 131) — taş ejderha imzalarının ayarı, önce/sonra
 
 Komut (her satır): `npm run sim:boss -- 100 --boss <kimlik> --partiler k18-fighter,k18-wizard --kol hazırlıklı --zorluk normal`

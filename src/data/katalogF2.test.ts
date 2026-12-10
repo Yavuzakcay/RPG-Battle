@@ -42,20 +42,20 @@ const DOC: Record<string, { cr: string; ac: number; hp: number; size: string }> 
   'ocean-nightmare-open-sea': { cr: '30', ac: 24, hp: 600, size: 'G' },
   'titan-of-nightmare': { cr: '35', ac: 26, hp: 1150, size: 'G' },
   // MONSTER-BOSS-DENGE (kural sürümü 120): mücevher evreleri SRD 5.2.1 boss çizgisinden (KATALOG-F2-OZELLIKLER §6.4; Kadim evre yeni);
-  // DENGE-DEVAM 4: CR ayar düğmesi data/boss-cr-ayar.json (Alpha hattı, gammadrake, gammawyrm kaydırılmadı).
+  // DENGE-DEVAM 4: CR ayar düğmesi data/boss-cr-ayar.json (Alpha hattı, gammadrake kaydırılmadı). GEM-TAM Faz 1: Kadim CR 26–30 sabit (kaydırmasız).
   sigmlet: { cr: '9', ac: 18, hp: 159, size: 'M' }, sigmyr: { cr: '15', ac: 19, hp: 210, size: 'L' }, sigmadrake: { cr: '22', ac: 21, hp: 420, size: 'H' }, sigmawyrm: { cr: '26', ac: 23, hp: 585, size: 'G' },
-  omeglet: { cr: '10', ac: 18, hp: 178, size: 'M' }, omegyr: { cr: '16', ac: 19, hp: 230, size: 'L' }, omegadrake: { cr: '22', ac: 21, hp: 420, size: 'H' }, omegawyrm: { cr: '26', ac: 23, hp: 585, size: 'G' },
-  deltlet: { cr: '10', ac: 18, hp: 178, size: 'M' }, deltyr: { cr: '17', ac: 19, hp: 250, size: 'L' }, deltadrake: { cr: '20', ac: 20, hp: 335, size: 'H' }, deltawyrm: { cr: '24', ac: 22, hp: 525, size: 'G' },
-  alphlet: { cr: '7', ac: 17, hp: 155, size: 'M' }, alphyr: { cr: '14', ac: 19, hp: 200, size: 'L' }, alphadrake: { cr: '21', ac: 21, hp: 378, size: 'H' }, alphawyrm: { cr: '28', ac: 24, hp: 640, size: 'G' },
-  gamlet: { cr: '11', ac: 18, hp: 182, size: 'M' }, gammyr: { cr: '19', ac: 20, hp: 307, size: 'L' }, gammadrake: { cr: '20', ac: 20, hp: 335, size: 'H' }, gammawyrm: { cr: '26', ac: 23, hp: 585, size: 'G' },
+  omeglet: { cr: '10', ac: 18, hp: 178, size: 'M' }, omegyr: { cr: '16', ac: 19, hp: 230, size: 'L' }, omegadrake: { cr: '22', ac: 21, hp: 420, size: 'H' }, omegawyrm: { cr: '27', ac: 24, hp: 613, size: 'G' },
+  deltlet: { cr: '10', ac: 18, hp: 178, size: 'M' }, deltyr: { cr: '17', ac: 19, hp: 250, size: 'L' }, deltadrake: { cr: '20', ac: 20, hp: 335, size: 'H' }, deltawyrm: { cr: '28', ac: 24, hp: 640, size: 'G' },
+  alphlet: { cr: '7', ac: 17, hp: 155, size: 'M' }, alphyr: { cr: '14', ac: 19, hp: 200, size: 'L' }, alphadrake: { cr: '21', ac: 21, hp: 378, size: 'H' }, alphawyrm: { cr: '29', ac: 25, hp: 669, size: 'G' },
+  gamlet: { cr: '11', ac: 18, hp: 182, size: 'M' }, gammyr: { cr: '19', ac: 20, hp: 307, size: 'L' }, gammadrake: { cr: '20', ac: 20, hp: 335, size: 'H' }, gammawyrm: { cr: '30', ac: 25, hp: 697, size: 'G' },
 };
 /** Nefes: kurtarma yeteneği, DC, zar, koni (ft). */
 const BREATH: Record<string, [string, number, string, number]> = {
   sigmlet: ['con', 16, '11d8', 30], sigmyr: ['con', 19, '13d8', 60], sigmadrake: ['con', 22, '14d10', 90], sigmawyrm: ['con', 25, '17d10', 90],
-  omeglet: ['con', 17, '12d8', 30], omegyr: ['con', 20, '13d8', 60], omegadrake: ['con', 22, '14d10', 90], omegawyrm: ['con', 25, '17d10', 90],
-  deltlet: ['int', 17, '12d8', 30], deltyr: ['int', 21, '14d8', 60], deltadrake: ['int', 21, '12d10', 90], deltawyrm: ['int', 24, '16d10', 90],
-  alphlet: ['con', 15, '10d8', 30], alphyr: ['con', 19, '12d8', 60], alphadrake: ['con', 22, '13d10', 90], alphawyrm: ['con', 26, '18d10', 90],
-  gamlet: ['str', 17, '12d8', 30], gammyr: ['str', 21, '14d8', 60], gammadrake: ['str', 21, '12d10', 90], gammawyrm: ['str', 25, '17d10', 90],
+  omeglet: ['con', 17, '12d8', 30], omegyr: ['con', 20, '13d8', 60], omegadrake: ['con', 22, '14d10', 90], omegawyrm: ['con', 26, '17d10', 90],
+  deltlet: ['int', 17, '12d8', 30], deltyr: ['int', 21, '14d8', 60], deltadrake: ['int', 21, '12d10', 90], deltawyrm: ['int', 26, '18d10', 90],
+  alphlet: ['con', 15, '10d8', 30], alphyr: ['con', 19, '12d8', 60], alphadrake: ['con', 22, '13d10', 90], alphawyrm: ['con', 27, '19d10', 90],
+  gamlet: ['str', 17, '12d8', 30], gammyr: ['str', 21, '14d8', 60], gammadrake: ['str', 21, '12d10', 90], gammawyrm: ['str', 27, '19d10', 90],
 };
 /** Hızlar (ft): yürüme, uçuş, yüzme, tırmanma (Yavru / Genç / Yetişkin / Kadim; MONSTER-BOSS-DENGE: Gamma uçmaz). */
 const SPEED: Record<string, [number, number | undefined, number | undefined, number | undefined]> = {
@@ -187,8 +187,8 @@ describe('KATALOG-F2: kadim yaratık kayıtları', () => {
       expect(h.kimlikler).toHaveLength(4);
       for (const id of h.kimlikler) {
         const m = getMonster(id);
-        // ALPHAZAR-HAREKET-SETI (kullanıcı kararı 2026-12-06): Alphazar'ın (Kadim Alfa) nefesi buz; bağışıklık ve Elemental Pulse hattın türünde.
-        expect(m.attacks.find((a) => a.save)!.damageType, id).toBe(id === 'alphawyrm' ? 'cold' : h.hasar);
+        // GEM-TAM Faz 1 (132): Alphazar'ın buz nefesi (127–131) geri alındı; bütün evrelerde nefes hattın türünde.
+        expect(m.attacks.find((a) => a.save)!.damageType, id).toBe(h.hasar);
         expect(m.immunities, id).toEqual([h.hasar]);
         expect(m.attacks.map((a) => a.name).slice(0, 2), id).toEqual(['Bite', ['sigma', 'gamma'].includes(hat) ? 'Tail Lash' : 'Claw']); // DENGE-DEVAM 5: bacaksız hatlar
       }

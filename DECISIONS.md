@@ -2,16 +2,17 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
-## V2-HARITA B3: ince ızgara altyapısı (Aşama 1B, PR-B3; 2026-12-10; kural sürümü 132, kayıt sürümü 38)
+## V2-HARITA B3: ince ızgara altyapısı (Aşama 1B, PR-B3; 2026-12-10; kural sürümü 133, kayıt sürümü 38)
 
 1. **Kapsam (kullanıcı kararı 2026-12-10):** yalnız altyapı + test fikstürü. Hiçbir gerçek harita 3 ft'e geçirilmedi; Taht Salonu,
    Han İçi, Açık Deniz ızgaraları taslak kalır, oynanır v2 haritalar V2-HARITA C'de. Fikstür `src/map/fixtures/ucFt.ts`
    (`uc-ft-ornek`, 25×12, `hexFeet: 3`; testler `registerFixtureMap` ile kataloğa ekler), testler `src/battle/hexV2.test.ts`.
-2. **Sürüm:** `HEX_V2_VERSION` 132 (`src/battle/hexV2Surum.ts`, `hexV2On`): haritanın `hexFeet`'i yalnız 132+ savaşta duruma
-   yazılır (yine yalnız 5'ten farklıysa); 131 ve altı (eski kayıt, replay, sim `--kural-surumu`) aynı haritayı 5 ft oynar. Bütün
-   gerçek haritalar 5 ft olduğundan 132 = 131. `SAVE_VERSION` 37 → 38 (`hexFeet` başlangıç durumunda; 3–37 yüklenir, alan yoksa 5 ft).
+2. **Sürüm:** `HEX_V2_VERSION` 133 (`src/battle/hexV2Surum.ts`, `hexV2On`): haritanın `hexFeet`'i yalnız 133+ savaşta duruma
+   yazılır (yine yalnız 5'ten farklıysa); 132 ve altı (eski kayıt, replay, sim `--kural-surumu`) aynı haritayı 5 ft oynar. Bütün
+   gerçek haritalar 5 ft olduğundan 133 = 132. B3 ilk olarak 132'yi kullanıyordu; birleşmeden önce `birlesik`'e GEM-TAM-1 (#48)
+   132 ile girdi, B3 birlesik'le birleştirilip 133'e taşındı (GEM-TAM-1'in 132'sine ve sabitine dokunulmadı; kullanıcı kararı). `SAVE_VERSION` 37 → 38 (`hexFeet` başlangıç durumunda; 3–37 yüklenir, alan yoksa 5 ft).
 3. **Kaydın haritası (karar 2):** savaş kaydı haritayı **kendi içinde taşır**: `battle_started` olayının durumu zemini (`map.tiles`),
-   varyantı, nesneleri ve (132+) `hexFeet`'i içerir; yükleme `replay(events)`. Kimlikle yeniden okunan tek şey haritanın kural
+   varyantı, nesneleri ve (133+) `hexFeet`'i içerir; yükleme `replay(events)`. Kimlikle yeniden okunan tek şey haritanın kural
    verisi (`ruleOf`, `variantId` ile) ve aynalama denetimi (`migrateFlippedMaps`). Eski kayıt `hexFeet`'siz: 5 ft. Bir harita v2'ye
    (3 ft) geçince eski kaydı yine kendi 5 ft zeminiyle açılır; ama kural verisi (koordinatlı kurallar, nesne konumları) yeni ızgaraya
    göre yazılırsa eski kayıtta tutmaz: Aşama 2'de o haritanın eski kayıtları "uyumsuz kayıt" diye reddedilebilir (kabul edildi).
@@ -56,6 +57,52 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
     5 ft ort. 63,9 ms / p95 208,5 → 3 ft 184,6 / 862,2 (×2,9 / ×4,1; telefon bütçesini aşan karar %3,0 → %14,2); standart parti
     36,4 / 126,8 → 89,0 / 383,3 (×2,4 / ×3,0). İnce ızgarada yol bulma ve aday alanı büyüdüğü için yavaşlama bekleniyordu; YZ
     optimizasyonu B3 kapsamı dışında, V2-HARITA C'de gerçek v2 haritasıyla yeniden ölçülmeli (açık iş).
+## GEM-TAM-1: taş ejderha hatlarının yapısı ve kaynak eksikleri (2026-12-10; kural sürümü 132, kayıt sürümü aynı)
+
+Görev GEM-TAM Faz 1 (GEM-KAYNAK-A). Tek sabit `src/battle/gemTamSurum.ts` `GEM_TAM1_VERSION` (132). Kaynak
+`harita/belgeler/KATALOG-F2-OZELLIKLER.md` §6 ve `harita/belgeler/TAS-EJDERHA-OZELLIK.md`; izin (kullanıcı, 10 Aralık): bu 5 hat için
+canavar verisi ve yeni mekanik; SRD canavarlarına ve renkli ejderhalara dokunulmadı. Kimlikler aynı. Devam dosyası `harita/belgeler/GEM-TAM-DURUM.md`.
+
+- **Eski katman (131 altını aynı):** 20 taş ejderhanın GEM-TAM öncesi kaydı ve efsanevi eylemi `data/gem-tam-eski.json` (bir kez
+  alındı; betik yazmaz). `src/battle/gemTamEski.ts`: `combatantFromMonster` (`gemTamMonster`), `riderOf` (`gemTamRider`: eski kayıtta
+  ek yoksa ek yok), `legendaryOf` (`gemTamLegendary`) 131 ve altında eski kaydı okur. Katalog güçleri `data/katalog-gucler.json` `s132`
+  katmanı (`katalog109Data.ts` `gucOf`, 110 birleşiminin üstüne), imza verisi `data/gem-imza.json` `s132` (`gemImzaCore.ts` `gemSpec`).
+  Regresyon `src/sim/gemTamRegresyon.test.ts` (7 ejderha × tohum 1: 131 imzası altınla aynı, güncel çökmesiz; altın
+  `src/sim/gemTam131-altin.json` 40 imza, GEM-TAM öncesi `birlesik`'ten `src/sim/gemTamSig.ts --yaz`).
+- **B. Alfa nefesi:** Alphazar'ın Ice Breath'i (127) kalktı, Thunder Breath (itme 30 ft + Prone + konsantrasyon kaybı; `katalog-gucler.py`
+  `alphawyrm` ekleri). Dungeondex/açıklama metinleri üreticiden; sim-boss satırında kol elementi zaten hattın türü (thunder).
+  Dalış (126/127/129) aynen. 127–131 savaşı eski kayıtla Ice Breath'li.
+- **C. Kadim CR:** Sigmazar 26, Omegazar 27, Deltazar 28, Alphazar 29, Gammazar 30 (`katalog-f2-kadim.mjs` `KADIM_CR`; değerler
+  `scripts/lib/boss-egri.mjs` eğrisinden; `data/boss-cr-ayar.json` kaydırması Kadim'e uygulanmaz, dosya değişmedi). LR 4, efsanevi
+  hak 3; Yavru/Genç/Yetişkin aynı.
+- **D. Omega Toprak Bükme (seçim):** motor en az değişiklikle: Omega'nın yürüme hızı Toprak Bükme sayılır (`gem-imza.json` `s132.toprakBukme`,
+  `gemImzaCore.ts` `gemToprakBukme`). `movement.ts` `moveCostFn`: yerde (uçmuyor, havada değil) zorlu arazi normal maliyet, sığ/derin
+  su, nehir ve çukur (`pitFall`) geçilmez; uçurum zaten kapalı; batak çamur toprak sayıldı (⚠ kaynak "su, derin su, boşluk" der).
+  Kazma `burrow.ts` `diggable(…, actor)`: Toprak Bükme'li yaratıkta `data/dikey.json` listesinden bağımsız (taş dahil), su/boşluk hariç.
+  Hız sayıları, speedZero, YZ yol bulma (aynı maliyet işlevi) ve binek bağı aynı yoldan; Dungeondex hız satırı "Toprak Bükme N ft".
+- **E1. Attribute 20 Lock (Yetişkin, Kadim):** Alfa: 60 ft içindeki dostlara (kendisi hariç; yeni aura süzgeci `alliesOther`) AC +2
+  (`auraCore.ts` pasif `acBonus` → `syncAuras` `auraAc` → `divine.ts` `effectiveAc`) ve Far Realm yaratıklarına (⚠ SRD karşılığı
+  Aberration) Bite/Claw/Tail'de +2d10 gök gürültüsü (`riders.ts` koşul `aberration`). Omega: 60 ft içinde 0 HP'ye inen rakipten 25 geçici
+  can (birikmez) ve o rakibe savaş boyu iyileşme kilidi (`noHeal`; ⚠ "yenilenemez" iyileşme engeli olarak okundu: düşen oyuncu
+  büyü/iksirle kaldırılamaz, ölüm save'leri sürer; `src/battle/gemTam.ts` komut sonu kancası). Gamma: 60 ft içindeki düşmanlar
+  ışınlanamaz (pasif `noTeleport` → `auraNoTeleport` → `teleport.ts` `teleportProblem`; yalnız ışınlananın kendi ışınlanması ve
+  aynı denetimi kullanan yollar); Kuvvet bağışıklığı hattın kendi bağışıklığı olarak zaten vardı. Sigma ve Delta pasifleri aynen.
+- **E2. Genç bağları** (Genç, Yetişkin, Kadim; binicinin `binekBag.etki` süren etkisi, `katalog-gucler.py` `BAG132`): Sigma 2/UD d20
+  yeniden atma (hak ejderhanın `gemBagYeniden` kaynağı, `monsterAbilities.ts` kurar; binicide `gemReroll` bayrağı hak kaldıkça,
+  `katalog109Ozel.ts` `mountBondEvents`; `effectDice.ts` ikinci şans); Delta tuzak ve yanılsama kurtarmalarında avantaj (`saveAdvKind`,
+  `SaveCtx.kind`: harita `trap`/`vineTrap` ve `m.illusion` büyüleri; ⚠ alan yanılsamaları ve diğer büyü yolları türü taşımıyor, kısmi);
+  Gamma yerçekimi kaldırma = düşme hasarı yok (`fallMult: 0`; ⚠ yorum); Alfa "tepkiyle müttefik saldırısı" = binicinin yakın dövüş
+  isabetinde Alfa tepkisiyle aynı hedefe Bite (`gemTam.ts`, `registerAfterAttack`; ⚠ yorum). Alfa Sea Camouflage bütün evrelerde
+  suda Gizlen avantajı (`checkAdvSkill`, `stealth.ts`). Omega bağı aynı.
+- **E3. Binek:** bağlı hatlar zaten eğitimli binekti (MB1–MB8; Sigma/Delta uçarak, Alfa yüzerek, Omega Toprak Bükme ile, Gamma
+  yürüyerek taşır); yeni binek altyapısı yazılmadı.
+- **E4. Carrier's Imprint:** saf fonksiyon `src/rules/gemEggLine.ts` (`gemEggLine`, `gemEggScores`, `gemCompanionDc`), tablo
+  `data/gem-yumurta.json`. Puan = hizalanma yakınlığı (1 − uzaklık/141) + baskın niteliklere düşen zar payı (beceri zarı kendi
+  niteliğine; Omega'nın CHA/WIS'i yarım ağırlık); eşitlikte yalnız beceri payı, sonra tablo sırası. Müttefik/binek DC = 8 + yeterlilik
+  + Taşıyıcı'nın hattın baskın nitelikleri arasındaki en yüksek değiştiricisi; düşman sürümünde kayıttaki sabit DC. **Bağlanma noktası
+  (yapılmadı):** yumurta çatlarken Serüven `gemEggLine(karakter.hizalanma, sayac)`; sayacın (yetenek/beceri zarı sayısı) kaydı yok.
+- **E5. Can zarı ve diller:** Dungeondex yan tablosunda `hpZar` (boyut zarı M d8, L d10, H d12, G d20; N = HP / (zar ortalaması + CON),
+  kalan sabit) ve `diller: ['Draconic']` (⚠ katalogda dil yok; kayıtta `unsupported` satırı). HP kartta "HP (zar)", "Diller" satırı TR/EN.
 
 ## V2-HARITA B2: altıgen yazılmış sabitler ft'ye, ayak izi veriden (Aşama 1B, PR-B2; 2026-12-10; davranış, kural sürümü ve kayıt sürümü (37) değişmedi)
 
@@ -88,7 +135,7 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 1. **Kaynak belge önceliği:** `V2-KUYRUK.md` (Bölüm 2B) ile `V2-HEX-IZGARA-GOREV.md` çelişirse kuyruk kazanır: ince ızgara (≈3 ft) bu işte,
    "yeni mekanik yok" donması bu iş için geçersiz (kullanıcı, 2026-12-10).
 2. **Sürüm ayırma:** kural sürümü 132 bu işe (PR-B3 `HEX_V2_VERSION`) ayrıldı; 131 GEM-KADIM-DENGE'nin. `data/kural-surumu.json` B1 açılırken 130, `birlesik`'e GEM-KADIM-DENGE girince 131
-   (132 henüz kullanılmadı: çakışma yok). Kayıt sürümü PR-B3'te 37 → 38. B1 ve B2 hiçbir sürümü artırmaz.
+   (132 henüz kullanılmadı: çakışma yok; sonradan 132'yi GEM-TAM-1 aldı, PR-B3 133'e taşındı). Kayıt sürümü PR-B3'te 37 → 38. B1 ve B2 hiçbir sürümü artırmaz.
 3. **Tek dönüşüm noktası** `src/rules/hexScale.ts`: `ftToHex`, `hexToFt`, `hexesWithin` (⌊ft / hexFeet⌋), `withinFt(d, ft)`,
    `adjacentFt(d)` ("5 ft içinde"), `adjacentHexes`. Ölçek kaynağı savaş durumu (`BattleState.hexFeet`); durumun olmadığı yerde `null`
    (= 5 ft). 5 ft ızgarada her işlev eski elle yazılmış `/ 5`, `* 5`, `<= 1`, `<= 12` ile bayt bayt aynı.

@@ -12,7 +12,7 @@
 import { sizeRank } from './forced';
 import { adjacentFt, hexToFt, withinFt } from '../rules/hexScale';
 import { checkBase, ruleVersion } from './ruleVersion';
-import { soyCheckDis } from './soyEtki';
+import { gemCheckAdv, soyCheckDis } from './soyEtki';
 import { searchZoneEvents } from './hiddenZones';
 import { extrasTotal, rollExtras } from '../rules/attack';
 import { finishCheck } from './effectDice';
@@ -185,6 +185,8 @@ export function executeHide(state: BattleState, actor: Combatant, rng: Rng): Com
     ...(checkBase(state, actor) === 'disadvantage' ? [{ effect: 'disadvantage' as const, reason: 'Frightened' }] : []),
     // Kuyruk AS1b (sürüm 71+ alt soy etkisi): Gizlen kontrolü dezavantajı (Blue, Storm; karanlıkta Parlayan Ruh).
     ...(soyCheckDis(state, actor, 'stealth') ? [{ effect: 'disadvantage' as const, reason: 'Alt soy' }] : []),
+    // Görev GEM-TAM Faz 1 (132+): Alfa Sea Camouflage (suda Gizlen avantajı; süren etkinin `checkAdvSkill` kaydı).
+    ...(gemCheckAdv(state, actor, 'stealth') ? [{ effect: 'advantage' as const, reason: 'Sea Camouflage' }] : []),
     ...mapHideSources(state, actor.pos),
     ...(check.advantage ? [{ effect: 'advantage' as const, reason: 'Karanlık (gece)' }] : []),
     // Rage + Primal Knowledge: Stealth STR ile yapılırsa Strength avantajı.

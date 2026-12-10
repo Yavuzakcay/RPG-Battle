@@ -1010,7 +1010,7 @@ export const TR_EXTRA = {
     fact: { casting: 'Yapım süresi', range: 'Menzil', conc: 'Konsantrasyon', area: 'Alan', ac: 'AC', hp: 'HP', speed: 'Hız', alignment: 'Alignment',
       abilities: 'Yetenekler', darkvision: 'Karanlık görüş', attacks: 'Saldırılar', size: 'Boyut', resist: 'Direnç', damage: 'Hasar', mastery: 'Ustalık',
       weight: 'Ağırlık', attune: 'Uyumlanma', charges: 'Yük', strength: 'Güç şartı', stealth: 'Gizlen', repeatable: 'Tekrar alınabilir',
-      abilityBonus: 'Yetenek artışı', skills: 'Beceriler', tool: 'Alet',
+      abilityBonus: 'Yetenek artışı', skills: 'Beceriler', tool: 'Alet', languages: 'Diller',
       hitDie: 'Can zarı', primary: 'Birincil yetenek', saves: 'Kurtarma yetkinlikleri', armorTraining: 'Zırh eğitimi', weaponProf: 'Silah yetkinliği',
       spellcasting: 'Büyü', minLevel: 'En düşük seviye', cost: 'Bedel' },
     sec: { features: 'Özellikler', traits: 'Tür özellikleri', links: 'İlgili kayıtlar', places: 'Ortamlar', desc: 'Açıklama', buff: 'Artı', debuff: 'Eksi', classFeatures: 'Seviye 1–20 sınıf özellikleri', classOptions: 'Sınıf seçenekleri', monsterFeatures: 'Özellikler ve eylemler' },
@@ -1018,7 +1018,7 @@ export const TR_EXTRA = {
     noDesc: 'Türkçe açıklama henüz yok.',
     monsterSummary: (size: string, type: string, cr: string, ac: number, hp: number) => `${size} ${type}; CR ${cr}, AC ${ac}, ${hp} HP.`,
     /** KATALOG-F2: katalog canavarının hız türleri ve haritadaki kaplaması (altıgen). */
-    speedKind: { fly: 'uçuş', swim: 'yüzme', climb: 'tırmanma', hover: 'süzülür', burrow: 'kazma' } as Record<string, string>, footprint: 'Kaplama', hexes: (n: number) => `${n} altıgen`,
+    speedKind: { fly: 'uçuş', swim: 'yüzme', climb: 'tırmanma', hover: 'süzülür', burrow: 'kazma', earthBend: 'Toprak Bükme' } as Record<string, string>, footprint: 'Kaplama', hexes: (n: number) => `${n} altıgen`,
     /** KATALOG-DEX-DENGE-HAZIRLIK: katalog canavarı kartı (Mühür Ruhu evrim çizgisi, hasar bağışıklığı/zayıflık, eylem satırları, Faz 2). */
     kat: {
       evo: 'Evrim', sv: (n: number) => `Sv.${n}`, line: (dmg: string) => `${dmg} çizgisi`, immune: 'Hasar bağışıklığı', vuln: 'Zayıflık', defense: 'Savunma', phases: 'Fazlar',

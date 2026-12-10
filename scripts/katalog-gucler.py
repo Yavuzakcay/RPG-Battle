@@ -84,10 +84,9 @@ GEM = {
 for base, (atkn, tiers) in GEM.items():
     for suf, spec in zip(['let', 'yr', 'adrake', 'awyrm'], [*tiers, tiers[2]]):
         mid = {'gammlet': 'gamlet'}.get(base + suf, base + suf)
-        if mid == 'alphawyrm': continue  # ALPHAZAR-HAREKET-SETI: Kadim Alfa'nın nefesi buz (aşağıda)
         put(mid, ekler={atkn: {**spec, "tur": "nefes"}})
-# ALPHAZAR-HAREKET-SETI (kullanıcı kararı 2026-12-06): Alphazar'ın nefesi Ice Breath; başarısızlıkta hız Alphazar'ın sonraki
-# turunun başına dek yarı (Wolfgang Ayaz Pençesi biçimi). İtme/Prone/konsantrasyon kaybı Thunder Breath'le gitti.
+# ALPHAZAR-HAREKET-SETI (127–131): Alphazar'ın nefesi Ice Breath idi; GEM-TAM Faz 1 (132) yeniden Thunder Breath (yukarıdaki döngü).
+# Ice Breath eki yalnız 131 ve altı kayıt (data/gem-tam-eski.json, saldırı adı Ice Breath) için kalır.
 put('alphawyrm', ekler={"Ice Breath": {"effect": fx("Buz Nefesi", "sourceTurnStart", speedMult=0.5), "tur": "nefes"}})
 
 
@@ -225,6 +224,35 @@ faz2_110('lightaur', alan={"name": "Kör Güneş Işığı", "radiusFt": 1000, "
 # hem katalog-gucler.json'daki kendi satırlarını yazar). Burada yalnız birleştirilir; yeniden çalışınca kaybolmasın.
 for mid, g in json.load(open('data/canavarlar-yeni.json', encoding='utf-8')).get('gucler', {}).items():
     C[mid] = g
+
+# ---------------------------------------------------------------- GEM-TAM Faz 1 (kural sürümü 132): `s132` katmanı
+# 132+ savaşta `s132` anahtarları 110 birleşik kaydın aynı üst anahtarlarının yerine geçer (131 ve altı aynen; katalog109Data.ts gucOf).
+# Tam değer yazılır (mevcut 110 değeri + ek). Kaynak KATALOG-F2-OZELLIKLER.md §6 (Yetişkin pasifleri, Genç evre bağları).
+def cur132(mid, key):
+    e = C.get(mid, {})
+    return copy.deepcopy(e.get('s110', {}).get(key, e.get(key)))
+def put132(mid, key, value):
+    C.setdefault(mid, {}).setdefault('s132', {})[key] = value
+# Alfa Sea Camouflage (bütün evreler, amfibi): suda Gizlen avantajı.
+for mid in ['alphlet', 'alphyr', 'alphadrake', 'alphawyrm']:
+    put132(mid, 'pasif', {**(cur132(mid, 'pasif') or {}), "checkAdvSkill": [{"skill": "stealth", "when": "water"}]})
+# Attribute 20 Lock (Yetişkin, Kadim): Alfa 60 ft içindeki dostlara (kendisi hariç) AC +2; Gamma 60 ft içindeki düşmanlar ışınlanamaz.
+# (Alfa +2d10 Far Realm eki katalog-f2-kadim.mjs saldırı eklerinde; Omega düşen rakip data/gem-imza.json s132 + src/battle/gemTam.ts;
+# Gamma Kuvvet bağışıklığı hattın kendi bağışıklığı, zaten var.)
+for mid in ['alphadrake', 'alphawyrm']:
+    put132(mid, 'auralar', [*(cur132(mid, 'auralar') or []), dict(id='attr20-str', name='Attribute 20 Lock (STR/CON)', radiusFt=60, filter='alliesOther', trigger='passive', effect={"kind": "acBonus", "amount": 2}, cesaret=0)])
+for mid in ['gammadrake', 'gammawyrm']:
+    put132(mid, 'auralar', [*(cur132(mid, 'auralar') or []), dict(id='attr20-wis', name='Attribute 20 Lock (WIS/INT)', radiusFt=60, filter='enemies', trigger='passive', effect={"kind": "noTeleport"}, cesaret=0)])
+# Genç evre bağları (Genç, Yetişkin, Kadim; binicinin süren etkisi `binekBag.etki`): Sigma 2/UD d20 yeniden atma (hak ejderhada),
+# Delta tuzak ve yanılsama kurtarmalarında avantaj, Gamma yerçekimi kaldırma (düşme hasarı yok), Alfa binicinin yakın dövüş isabetinde
+# tepkiyle Bite (src/battle/gemTam.ts). Omega'nın bağı (direnç + darbede iyileşme engeli) değişmedi.
+BAG132 = {'sigm': ({"yenidenAt": 2}, {"gemReroll": True}), 'delt': ({}, {"saveAdvKind": ["trap", "illusion"]}),
+          'gamm': ({}, {"fallMult": 0}), 'alph': ({"tepkiSaldiri": "Bite"}, {})}
+for base, (bag, etki) in BAG132.items():
+    for mid in (base + 'yr', base + 'adrake', base + 'awyrm'):
+        o = cur132(mid, 'ozel') or {}
+        b = o.get('binekBag', {})
+        put132(mid, 'ozel', {**o, "binekBag": {**b, **bag, "etki": {**b.get('etki', {}), **etki}}})
 
 out = {"_not": "Görev KATALOG-GUC-TAM (kural sürümü 109): KATALOG-SIGMAYAN.md güçlerinin verisi, canavar kimliğine göre (src/battle/katalog109Types.ts K109Monster). 108 ve altında okunmaz. Elle düzenlenir; aura ve bağlı alan yarıçapı ft (`radiusFt`; savaşta ⌊ft / hexFeet⌋ altıgen, Görev V2-HARITA B2). Kaynak harita/belgeler/KATALOG-F2-OZELLIKLER.md, KATALOG-F-TASARIM.md.", "canavarlar": C}
 json.dump(out, open('data/katalog-gucler.json','w', encoding='utf-8'), ensure_ascii=False, indent=1)

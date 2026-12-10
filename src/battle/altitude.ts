@@ -336,7 +336,7 @@ function k73cVerticalMove(state: BattleState, actor: Combatant, cmd: { targetId?
   const to = cmd.toFt;
   if (!Number.isFinite(to) || to % ALT.stepFt !== 0) return null;
   const pos = actor.pos;
-  const digDown = to < 0 && from === 0 && canBurrow(state, actor) && !isAirborne(actor) && !standingOn(state, actor) && diggable(state, pos);
+  const digDown = to < 0 && from === 0 && canBurrow(state, actor) && !isAirborne(actor) && !standingOn(state, actor) && diggable(state, pos, actor);
   // Görev GEM-KADIM-DENGE (131+): Omega Kadim yalnız imzasıyla kazar (art arda bir tur kuralı imzanın işaretine bağlı).
   if (digDown && !actor.burrowed && gemOmegaTekTur(state, actor)) return fail('Bu ejderha yalnız imzasıyla (Toprağa Gömül, bonus eylem) kazar.');
   if (actor.burrowed || digDown) {

@@ -86,6 +86,15 @@ export function soyCheckDis(state: BattleState, c: Combatant, skill: Skill): boo
   return false;
 }
 
+/** Görev GEM-TAM Faz 1 (132+): bu beceri kontrolü süren etkiyle avantajlı mı (`checkAdvSkill`; Alfa Sea Camouflage). */
+export function gemCheckAdv(state: BattleState, c: Combatant, skill: Skill): boolean {
+  for (const e of c.effects ?? []) for (const r of e.checkAdvSkill ?? []) {
+    if (r.skill && r.skill !== skill) continue;
+    if (r.ability && SKILLS[skill].ability !== r.ability) continue;
+    if (whenOk(state, c, r.when)) return true;
+  }
+  return false;
+}
 
 /** İç mekân inisiyatif farkı (savaşçıdan önce zar atılırken; sürüm ≥ 71 ve etki varsa). */
 export function soyInitMod(c: Combatant, state: Pick<BattleState, 'kuralSurumu' | 'map'>): number {

@@ -19,7 +19,7 @@ import { combatantFromMonster } from './create';
 import { lateSummonEvents } from './monsterSetup';
 import { saveEffect } from './maprules';
 import { registerCommandEnd, registerTurnStart } from './turnHooks';
-import type { ActiveEffect, BattleEvent, BattleState, Combatant } from './types';
+import { resourceLeft, type ActiveEffect, type BattleEvent, type BattleState, type Combatant } from './types';
 import { hexToFt, type HexScaleSrc } from '../rules/hexScale';
 
 interface Rebirth { radiusFt: number; dc: number; dice: string; type: string; healAllies: number; egg: string; hp: number; yenile?: string }
@@ -120,8 +120,11 @@ export function mountBondEvents(next: BattleState): BattleEvent[] {
     const mount = r.riding ? next.combatants[r.riding] : undefined;
     const bag = mount ? gucOf(next, gucKimligi(mount))?.ozel?.binekBag as { name: string; etki: Record<string, unknown> } | undefined : undefined;
     const want = mount && bag ? `k109:bag:${mount.id}` : undefined;
-    for (const e of r.effects ?? []) if (e.id.startsWith('k109:bag:') && e.id !== want) out.push({ type: 'effect_ended', targetId: r.id, effectId: e.id, name: e.name, reason: 'expired' });
-    if (want && bag && mount && !r.effects?.some((e) => e.id === want)) out.push({ type: 'effect_added', targetId: r.id, effect: { ...bag.etki, id: want, name: bag.name, sourceId: mount.id } as ActiveEffect });
+    // Görev GEM-TAM Faz 1 (132+): Sigma bağının yeniden atma bayrağı ejderhanın hakkı kaldıkça (`gemBagYeniden`); hak bitince etki bayraksız yenilenir.
+    const etki = bag && mount && bag.etki.gemReroll && resourceLeft(mount, 'gemBagYeniden') <= 0 ? (({ gemReroll: _g, ...x }) => x)(bag.etki) : bag?.etki;
+    const stale = (e: ActiveEffect) => e.id !== want || !!e.gemReroll !== !!etki?.gemReroll;
+    for (const e of r.effects ?? []) if (e.id.startsWith('k109:bag:') && stale(e)) out.push({ type: 'effect_ended', targetId: r.id, effectId: e.id, name: e.name, reason: 'expired' });
+    if (want && bag && mount && !r.effects?.some((e) => !stale(e))) out.push({ type: 'effect_added', targetId: r.id, effect: { ...etki, id: want, name: bag.name, sourceId: mount.id } as ActiveEffect });
   }
   return out;
 }

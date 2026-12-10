@@ -44,7 +44,7 @@ const coklu = flag('--coklu');
 // Kuyruk MB2: `--kontrollu` (binek kontrollü başlar; 74+'da kendi turu yok, binicinin turunda yürür).
 const kontrollu = flag('--kontrollu');
 const surum = opt('--kural-surumu', '');
-// Görev V2-HARITA B (PR-B3): `--ince`: senaryonun düşmanları 3 ft fikstür haritasında (`src/map/fixtures/ucFt.ts`; kural 132+).
+// Görev V2-HARITA B (PR-B3): `--ince`: senaryonun düşmanları 3 ft fikstür haritasında (`src/map/fixtures/ucFt.ts`; kural 133+).
 const ince = flag('--ince');
 if (surum) setDefaultRuleVersion(Number(surum));
 if (!PARTY_KINDS[kind]) throw new Error(`--parti ${Object.keys(PARTY_KINDS).join('|')}`);

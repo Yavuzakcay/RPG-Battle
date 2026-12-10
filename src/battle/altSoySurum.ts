@@ -23,7 +23,7 @@ export const altSoy77On = (s: Pick<BattleState, 'kuralSurumu'>): boolean => (s.k
  * Kurtarma bağlamı (`saveMode` 5. parametresi): etkinin hasar türü ve uyguladığı durumlar. Süren etkilerin `saveDisVs` kaydı
  * (alt soy: "X hasarına/durumuna karşı kurtarma dezavantajı") bununla karşılaştırılır. Yaprak.
  */
-export interface SaveCtx { damage?: string; against?: string[]; /** AS1a (77): yeni kurtarma yolu (yalnız `saveDisVsGenis` etkide). */ genis?: true }
+export interface SaveCtx { damage?: string; against?: string[]; /** GEM-TAM Faz 1 (132+): kurtarmanın türü (`trap`, `illusion`; `saveAdvKind`). */ kind?: string; /** AS1a (77): yeni kurtarma yolu (yalnız `saveDisVsGenis` etkide). */ genis?: true }
 export function saveDisVs(effects: ReadonlyArray<{ saveDisVs?: Array<{ damage?: string; condition?: string }>; saveDisVsGenis?: true }> | undefined, ctx: SaveCtx | undefined): boolean {
   if (!ctx || !effects) return false;
   return effects.some((e) => (!ctx.genis || e.saveDisVsGenis) && e.saveDisVs?.some((r) => (!!r.damage && r.damage === ctx.damage) || (!!r.condition && !!ctx.against?.includes(r.condition))));
