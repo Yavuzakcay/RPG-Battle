@@ -1012,87 +1012,89 @@
  },
  {
   "id": "deltlet",
-  "file": "dragon-delta-yavru.jpg",
+  "file": "dragon-delta-v2-yavru.jpg",
   "ham": [
-   2048,
-   2048
+   2880,
+   1440
   ],
   "cikti": [
    512,
-   506
+   376
   ],
-  "zemin": "#505050",
+  "zemin": "#ff00fe",
   "koseler": [
-   "#505050",
-   "#505050",
-   "#4f4f4f",
-   "#4f4f4f"
+   "#ff00fe",
+   "#ff00fe",
+   "#ff00fe",
+   "#ff00fe"
   ],
-  "gurultu": 2,
+  "gurultu": 1,
   "esik": [
-   10,
-   45
+   28,
+   83
   ],
-  "icBosluk": 1,
+  "icBosluk": 0,
   "silinenParca": 0,
   "kalanParca": 0,
+  "cepSilinen": 4,
   "kenarSizinti": 0
  },
  {
   "id": "deltyr",
-  "file": "dragon-delta-genc.jpg",
+  "file": "dragon-delta-v2-genc.jpg",
   "ham": [
-   2048,
-   2048
+   2880,
+   1440
   ],
   "cikti": [
    512,
-   495
+   244
   ],
-  "zemin": "#4e4e4e",
+  "zemin": "#ff01fe",
   "koseler": [
-   "#4f4f4f",
-   "#4f4e4e",
-   "#4e4d4c",
-   "#4d4d4d"
+   "#ff00fe",
+   "#ff00fe",
+   "#ff01ff",
+   "#ff01fd"
   ],
-  "gurultu": 2,
+  "gurultu": 1,
   "esik": [
-   10,
-   45
+   28,
+   83
   ],
-  "icBosluk": 2,
-  "silinenParca": 16,
+  "icBosluk": 1,
+  "silinenParca": 0,
   "kalanParca": 0,
+  "cepSilinen": 57,
   "kenarSizinti": 0
  },
  {
   "id": "deltadrake",
-  "file": "dragon-delta-adult.jpg",
+  "file": "dragon-delta-v2-adult.jpg",
   "ham": [
-   2048,
-   2048
+   3061,
+   1312
   ],
   "cikti": [
    512,
-   504
+   247
   ],
-  "zemin": "#505050",
+  "zemin": "#ff00fe",
   "koseler": [
-   "#505050",
-   "#515151",
-   "#505050",
-   "#505050"
+   "#ff00fe",
+   "#ff00fe",
+   "#ff00fe",
+   "#ff00fe"
   ],
-  "gurultu": 1,
+  "gurultu": 0,
   "esik": [
-   10,
-   45
+   28,
+   83
   ],
-  "icBosluk": 0,
-  "silinenParca": 32,
+  "icBosluk": 5,
+  "silinenParca": 3,
   "kalanParca": 0,
-  "efektSilinen": 2655,
+  "cepSilinen": 284,
   "kenarSizinti": 0
  },
  {
@@ -1601,31 +1603,31 @@
  },
  {
   "id": "deltawyrm",
-  "file": "dragon-delta-ancient.jpg",
+  "file": "dragon-delta-v2-ancient.jpg",
   "ham": [
-   2048,
-   2048
+   2880,
+   1440
   ],
   "cikti": [
-   511,
-   512
+   512,
+   276
   ],
-  "zemin": "#4a4a4a",
+  "zemin": "#ff00fe",
   "koseler": [
-   "#4a4a4a",
-   "#4a4a4a",
-   "#4a4a4a",
-   "#4a4a4a"
+   "#ff00fe",
+   "#ff00fe",
+   "#ff00fe",
+   "#ff00fe"
   ],
   "gurultu": 1,
   "esik": [
-   10,
-   45
+   28,
+   83
   ],
-  "icBosluk": 2,
-  "silinenParca": 13,
+  "icBosluk": 4,
+  "silinenParca": 0,
   "kalanParca": 0,
-  "efektSilinen": 1958,
+  "cepSilinen": 54,
   "kenarSizinti": 0
  },
  {

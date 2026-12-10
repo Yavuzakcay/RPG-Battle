@@ -38,7 +38,18 @@
     "oran": {
       "boss/hex.webp": 0.998,
       "boss/tarvok.webp": 0.723,
-      "boss/mora.webp": 0.736
+      "boss/mora.webp": 0.736,
+      "boss/deltlet.webp": 1.362,
+      "boss/deltyr.webp": 2.098,
+      "boss/deltadrake.webp": 2.073,
+      "boss/deltawyrm.webp": 1.855
     }
+  },
+  "figurOlcek": {
+    "not": "DELTA-GORSEL (yalnız görünüm): geniş (≈2:1) yılan gövdeli Delta görselleri `bossFigur` yoluyla kırpılmadan sığar (eni jeton kutusu, ayak tabanda); boyu kare görsellerden kısa kaldığı için jeton ölçeği boyut sınıfı ölçeğinin bu çarpanıyla büyür. Çarpan ≈ √(en/boy): figürün alanı aynı boyut sınıfındaki kare görselinkine eşit (görsel en ≈ Yavru 1,17 Medium, Genç 2,2, Yetişkin 2,9 Huge, Kadim 4,1 Gargantuan hex eni). Mekanik boyut, ayak izi ve tıklama alanı değişmez.",
+    "boss/deltlet.webp": 1.17,
+    "boss/deltyr.webp": 1.45,
+    "boss/deltadrake.webp": 1.44,
+    "boss/deltawyrm.webp": 1.36
   }
 }
