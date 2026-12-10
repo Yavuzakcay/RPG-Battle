@@ -29,7 +29,7 @@ import { wardedFrom } from './mind';
 import { effectImmune, grantsAfterImmunity } from './srdD3';
 import { srdD3On } from './srdD3Surum';
 import { k75On } from './k75Surum';
-import { FRESH_ECONOMY, resourceLeft, type ActiveEffect, type BattleEvent, type BattleState, type Combatant, type ConditionTimer, type DamageEffect } from './types';
+import { FRESH_ECONOMY, resourceLeft, type ActiveEffect, type BattleEvent, type BattleState, type Combatant, type ConditionTimer, type DamageEffect, type KapiDurum, type KapiKademe } from './types';
 import { effectSpeedZero, flySpeed } from './flight';
 import { yuzmeOn } from './yuzmeSurum';
 import { waterHexAt } from './yuzme';
@@ -425,6 +425,11 @@ function syncGroupCarry(state: BattleState, event: BattleEvent): BattleState {
     changed = true;
   }
   return changed ? { ...state, combatants } : state;
+}
+
+/** Görev KALE-GECE-KAPISI: kapı durumu; ilk olaydan önce olayın kademesiyle başlar (kural okunmaz; reducer saf kalır). */
+function kapiBase(map: NonNullable<BattleState['map']>, stage: KapiKademe): KapiDurum {
+  return map.kapiGecidi ?? { stage, bridge: stage === 1 ? 'up' : 'down', lockFails: 0 };
 }
 
 export function applyEvent(state: BattleState, event: BattleEvent): BattleState {
@@ -1391,6 +1396,27 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
     }
     case 'object_placed':
       return state.map ? { ...state, map: { ...state.map, objects: [...(state.map.objects ?? []).filter((o) => o.id !== event.object.id), event.object] } } : state;
+    // Görev KALE-GECE-KAPISI (128): kapı durumu (olay yoksa kapının kademesi olayın bağlamından).
+    case 'gate_stage_changed': {
+      if (!state.map) return state;
+      const cur = kapiBase(state.map, event.stage);
+      const bridge = event.bridge ?? (event.stage >= 2 ? 'down' : cur.bridge);
+      return { ...state, map: { ...state.map, kapiGecidi: { ...cur, stage: event.stage, bridge, ...(event.stage > 1 ? { catchers: undefined } : {}) } } };
+    }
+    case 'gate_roll': {
+      if (!state.map) return state;
+      const cur = kapiBase(state.map, event.kind === 'lift' ? 2 : 3);
+      const next = event.kind === 'lift' ? { ...cur, liftRounds: { ...cur.liftRounds, [event.actorId]: event.round } }
+        : { ...cur, lockFails: event.lockFails ?? cur.lockFails, ...(event.lockBroken ? { lockBroken: true } : {}) };
+      return { ...state, map: { ...state.map, kapiGecidi: next } };
+    }
+    case 'gate_noise': {
+      if (!state.map) return state;
+      const cur = kapiBase(state.map, 4);
+      return { ...state, map: { ...state.map, kapiGecidi: { ...cur, noiseRound: cur.noiseRound ?? event.round } } };
+    }
+    case 'bridge_catchers':
+      return state.map ? { ...state, map: { ...state.map, kapiGecidi: { ...kapiBase(state.map, 1), catchers: event.catchers } } } : state;
     case 'object_removed':
     case 'object_destroyed':
       return state.map ? { ...state, map: { ...state.map, objects: (state.map.objects ?? []).filter((o) => o.id !== event.objectId) } } : state;

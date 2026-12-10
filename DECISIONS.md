@@ -2,6 +2,46 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## KALE-GECE-KAPISI: kale gece kapısı mekaniği (2026-12-10; kural sürümü 128, kayıt sürümü 36)
+
+Mekanik çekirdek: `src/battle/kaleKapi.ts` (saf), tek sabit `src/battle/kaleKapiSurum.ts` `KALE_KAPI_VERSION = 128` (`kaleKapiOn`;
+başlarken `data/kural-surumu.json` 127'ydi, 128 boştu), bütün sayılar `data/kale-kapi.json`. 127 ve altı kayıt/replay kapıyı görmez.
+
+1. **Haritaya bağlı değil (kullanıcı kararı 2026-12-10):** v2 gece görselleri (kale esas gece kademe 1–4, iç avlu gece kademe 2–4)
+   henüz ızgaralı harita değil; eski v1 kale haritalarına bağlanmadı. Bağlama harita kuyruğunun Yerleşim aşamasında: varyanta
+   `kapiGecidi` kuralı (`kopru`, `kopruAlti`, `kapiOnu` 1 tabanlı altıgenler, `baslangic`) + kapı nesneleri (`gate_chain` ×2,
+   `gate_bridge`, `gate_portcullis`, `gate_door`; konumlar haritanın nesne verisinde, ızgaradan bağımsız dönüştürülebilir) yeter.
+   Kademe görseli kuralın `gorseller` alanında (kademe → `public/` yolu; savaş ekranı varsa onu, yoksa varyantın görselini çizer).
+   v2 görselleri içeri alınmadı. Testler fikstürle: `src/map/fixtures/kaleKapi.ts` (kural `map.kapiKurali` ezmesiyle).
+2. **Game Master anahtarı `kapiGecidi`** (`data/kural-kontrol.json`, `surum: 128`; görevdeki `kaleKapiGecidi` adı yerine harita
+   kuralının kimliğiyle aynı: anahtar sistemi kural kimliğine bakar). Kapalıyken kapı kuralı yok.
+3. **Kademeler sırayla:** 1 köprü kalkık + 2 zincir → 2 köprü inik, kepenk inik → 3 kepenk kalkık, kapı kilitli → 4 açık. Olay
+   `gate_stage_changed`; durum `map.kapiGecidi` (reducer; ilk olaydan önce kuraldan/nesnelerden). Game Master `gate_gm_open`
+   (`to` ile birden fazla) sessiz açar; köprüyü tutma zarı atılmaz.
+4. **Zincir:** AC 15 / 15 HP, yalnız slashing, fire, lightning, cold hasar alır (`yalnizHasar`), mevcut `attack_object` ve alan
+   hasarı yolundan. Biri kopunca köprü eğilir (nesne `tipped`, `bridge: tilted`), ikisi kopunca düşer. Köprü inince zincire, kepenk
+   inikken kapıya saldırılmaz; kepenk ve asma köprü hiç saldırılmaz (`saldirilmaz`; ⚠ varsayım: kepenk yalnız kaldırılır).
+5. **Köprüyü tutma:** `bridge_catch` (eylemsiz, sıra dışında da; köprü altı altıgende, en çok 3). Düşüşte tek adımda: zinciri
+   kıran hariç her tutan d20 + Athletics atar; toplam ≥ 15 hasarsız, altında (15 − toplam) d6 ezilme (toplam ≤ 0 → 15d6; üst sınır
+   yok). ⚠ Bölüşme yorumu: her tutan **kendi** zarını atar, kendi hasarı tutan sayısına bölünür, yukarı yuvarlanır
+   (`tutma.bolusme: kendi-bolu-sayi`). Tutan varsa sessiz, yoksa gürültü. Köprü altıgenleri `tile_changed` ile `p` olur (nesne zemini
+   suyu yürünür yapamadığı için zemin değişir).
+6. **Kepenk:** `gate_lift` (eylem, bitişik, kademe 2). d20 + Athletics **toplamı** (ham zar değil): ≤ 10 kalkmaz (aynı savaşçı bir
+   sonraki turda yeniden dener: tur başına bir deneme), 11–15 kalkar + gürültü, 16+ sessiz kalkar. Olay `gate_roll`.
+7. **Kapı:** Game Master düğmesi (sessiz), kilit açma `gate_pick` (eylem, bitişik, kademe 3; TE99 kilit açmanın aynısı: Thieves'
+   Tools yetkinliği şart, DEX + yeterlilik, Sleight of Hand yetkinliğinde avantaj, Reliable Talent; DC 15 ya da kapının `lockDc`'si),
+   3 başarısızlıkta kilit bozulur (`lockBroken`; bozulma gürültü değil, kapı artık yalnız kırılır) ya da kırma (silah/büyü hasarı,
+   SRD büyük demir kapı AC 19 / 27 HP, mevcut `gate` türüyle aynı): kırma her zaman gürültü. Kapı için Strength kullanılmaz.
+8. **Gürültü (`gate_noise`, savaşta bir kez):** gizlenmiş parti üyeleri görünür (`revealed`), bütün uyuyan/habersiz gruplar alarm
+   verir (`alarm.ts`, gerekçe "kapı gürültüsü"), sonraki tur başlarından kapı açılana (kademe 4) dek sur savunması (`gateRoundEvents`,
+   ayakta düşman varken): ⚠ varsayım: savunucular haritada jeton değil, sanal (savaşçı eklenmez); `savunma.ok` 2 savunucu × +4,
+   1d8+2 piercing (kapı bölgesindeki parti üyelerine sırayla), `savunma.yag` kapı önünde 2d10 fire, DEX DC 13 yarı. Değerler ilk
+   sürüm, denge ölçülmedi.
+9. **Yapay zekâ** kapıyı kullanmaz (yalnız savunma davranışı tur başında). Ele geçirilmiş beden kapı eylemlerini yapabilir
+   (`BODY_COMMANDS`).
+10. Kayıt sürümü 36: yeni olaylar `gate_stage_changed`, `gate_roll`, `gate_noise`, `bridge_catchers`; 3–35 yüklenir.
+11. Testler `src/battle/kaleKapi.test.ts`, regresyon `src/sim/kaleKapiRegresyon.test.ts` (kapısız 4 klasik senaryoda 127 = 128).
+
 ## HAVA-ESKI-DUZELT: hava-eski betiği Windows yolu ve idempotentlik (2026-12-06; kural ve kayıt sürümü aynı)
 
 1. `scripts/hava-eski.mjs` kök yolunu `fileURLToPath(import.meta.url)` ile bulur (Windows'ta `URL.pathname` `/C:/…` verip yolu bozuyordu).

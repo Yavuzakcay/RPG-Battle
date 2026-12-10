@@ -1360,6 +1360,24 @@ export const en: Strings = {
       links: 'Warns', none: 'No groups on this map.', alarm: (g: string) => `Game Master: alarm group ${g}`,
     },
   },
+  kapi: {
+    stage: { 1: 'Drawbridge raised', 2: 'Drawbridge down, portcullis down', 3: 'Portcullis up, gate closed', 4: 'Gate open' } as Record<number, string>,
+    title: (stage: string) => `Castle gate: ${stage}`,
+    gmOpen: 'Game Master: open the next gate stage (silent)',
+    lift: 'Lift the portcullis', pick: 'Pick the lock', catch: 'Catch the drawbridge', uncatch: 'Stop catching the drawbridge',
+    why: { tried: 'Already tried the portcullis this round.', broken: 'The lock is broken: the gate can only be broken down.', tools: "Picking the lock needs Thieves' Tools." } as Record<string, string>,
+    reason: { gm: 'Game Master', kopru: 'drawbridge fell', zincir: 'a chain snapped, the bridge tilted', kepenk: 'portcullis', kilit: 'lock picked', kirma: 'gate broken' } as Record<string, string>,
+    outcome: { kalkmaz: 'did not budge', sesli: 'rose with a screech', sessiz: 'rose silently', basarili: 'opened', basarisiz: 'held' } as Record<string, string>,
+    log: {
+      stage: (stage: string, reason: string, by: string) => `Castle gate: ${stage} (${reason}${by ? `: ${by}` : ''}).`,
+      tilted: (by: string) => `A chain snapped, the drawbridge tilted${by ? ` (${by})` : ''}.`,
+      lift: (who: string, total: number, outcome: string) => `${who} tried to lift the portcullis: ${total}, it ${outcome}.`,
+      pick: (who: string, total: number, dc: number, outcome: string, fails: number, broken: boolean) =>
+        `${who} tried to pick the lock: ${total} / DC ${dc}, the lock ${outcome}${outcome === 'held' ? ` (failure ${fails})` : ''}${broken ? '; the lock is broken, the gate can only be broken down' : ''}.`,
+      noise: () => 'Noise at the gate! The alarm is raised, the hidden are seen, the defenders answer with arrows and boiling oil.',
+      catchers: (names: string) => (names ? `Ready to catch the drawbridge: ${names}.` : 'Nobody is ready to catch the drawbridge.'),
+    },
+  },
   seruven: {
     world: {
       open: 'World map', title: 'World map', close: 'Close', zoomIn: 'Zoom in', zoomOut: 'Zoom out', fit: 'Whole map',
