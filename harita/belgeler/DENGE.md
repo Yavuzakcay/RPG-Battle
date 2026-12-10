@@ -8,6 +8,7 @@ Komut ve tohumlar RENKLI-KADIM-DENGE'deki gibi: `npm run sim:boss -- 100 --boss 
 (tohum 1–100, iki partinin ortalaması). Ayar yalnız eşlikçi listesi, harita ve (yalnız Kolay'da) parti seviyesiyle; SRD verisi,
 efsanevi veri, gem dosyaları, kural sürümü ve kayıt sürümü değişmedi. Harita taramaları 40 tohum, seçilen satır 100 tohum.
 `sim:boss`a `--seviye N` ve satırda isteğe bağlı `kolaySenaryo` / `kolaySeviye` eklendi (Normal satır aynı kalır).
+Ölçümler kural sürümü 134 üstünde; birlesik'e girerken gelen 135 (GEM-TAM Faz 3) yalnız taş ejderhalarını değiştiriyor, yeniden ölçülmedi.
 
 ### Normal: değişen satırlar (önce → sonra)
 
