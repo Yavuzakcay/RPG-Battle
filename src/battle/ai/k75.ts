@@ -5,6 +5,7 @@
  * İnme: binek ağır yaralıysa (can ≤ `INME_CAN`).
  */
 import { distance } from '../../rules/hex';
+import { adjacentFt, ftToHex } from '../../rules/hexScale';
 import { mountControlled } from '../binekMb2';
 import { k75On } from '../k75Surum';
 import type { BattleState, Combatant, Command } from '../types';
@@ -28,10 +29,10 @@ export function mountDecision(state: BattleState, actor: Combatant, ok: (c: Comm
   if (!foes.length) return null;
   const nearest = Math.min(...foes.map((f) => distance(actor.pos!, f.pos!)));
   // Düşman kendi hızıyla zaten ulaşılabilir uzaklıktaysa binmeye hareket harcanmaz.
-  if (nearest <= Math.floor(actor.speed / 5)) return null;
+  if (nearest <= Math.floor(ftToHex(actor.speed, state))) return null;
   for (const m of Object.values(state.combatants)) {
     if (m.side !== actor.side || m.hp <= 0 || m.rider || m.id === actor.id || !m.pos || !mountControlled(m)) continue;
-    if (distance(actor.pos, m.pos) > 1) continue;
+    if (!adjacentFt(distance(actor.pos, m.pos), state)) continue;
     const cmd: Command = { type: 'mount', actorId: actor.id, mountId: m.id };
     if (ok(cmd)) return cmd;
   }
