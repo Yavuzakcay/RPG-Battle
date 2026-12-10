@@ -31,6 +31,7 @@ import { ruleVersion } from './ruleVersion';
 import { applyEvents } from './reduce';
 import { fail, finish, type CommandResult } from './common';
 import { registerCommandEnd } from './turnHooks';
+import { registerGateGuard } from './moduleHooks';
 import { kaleKapiOn } from './kaleKapiSurum';
 import type { Ability } from '../rules/abilities';
 import type { Skill } from '../rules/skills';
@@ -107,6 +108,9 @@ export function gateAttackProblem(state: BattleState, obj: MapObject): string | 
     acik: 'Kapı zaten açık.',
   }[why] ?? why;
 }
+
+// Görev KALE-DONGU-DUZELT: `objects.ts` korumayı kayıttan okur (ters bağımlılık; döngüsel içe aktarma yok).
+registerGateGuard({ shielded: gateObjectShielded, attackProblem: gateAttackProblem });
 
 // ---------------------------------------------------------------------------------------------
 // Olay yapıcılar

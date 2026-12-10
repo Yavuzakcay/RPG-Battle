@@ -42,7 +42,8 @@ import { p12On } from './paket/p12surum';
 import type { AttackOption, BattleEvent, BattleState, Combatant, Command, MapObject, ObjectAction, ObjectKind, ObjectState } from './types';
 import { te99On } from './te99Surum';
 import { kapsam103On } from './kapsam103Surum';
-import { gateAttackProblem, gateObjectShielded } from './kaleKapi';
+// Görev KALE-DONGU-DUZELT: kapı koruması kayıtla (`kaleKapi.ts` `registerGateGuard`); doğrudan içe aktarma döngü kuruyordu.
+import { moduleSlots } from './moduleHooks';
 
 const sizeOf = (s: BattleState) => ({ cols: s.map?.tiles[0]?.length ?? 0, rows: s.map?.tiles.length ?? 0 });
 const tileOf = (s: BattleState, h: Offset) => terrainOf(s.map?.tiles[h.row]?.[h.col] ?? '#');
@@ -150,7 +151,7 @@ export function damageObjectEvents(state: BattleState, obj: MapObject, damage: n
   const def = OBJECTS[obj.kind];
   // Görev KALE-GECE-KAPISI (128): zincir yalnız `yalnizHasar` türlerinden; kapı parçaları kademesine göre korunur.
   const only = def.yalnizHasar && !def.yalnizHasar.includes(damageType);
-  const amount = IMMUNE.has(damageType) || only || gateObjectShielded(state, obj) ? 0 : Math.max(0, damage) * (def.vulnerable?.includes(damageType) ? 2 : 1);
+  const amount = IMMUNE.has(damageType) || only || moduleSlots.gate?.shielded(state, obj) ? 0 : Math.max(0, damage) * (def.vulnerable?.includes(damageType) ? 2 : 1);
   const ignites = damageType === 'fire' && amount > 0 && !!def.flammable && (def.onBreak === 'oil' || !!def.explodes);
   const hpAfter = ignites ? 0 : Math.max(0, obj.hp - amount);
   const ev: BattleEvent = { type: 'object_damaged', objectId: obj.id, actorId, label, damage: amount, damageType, hpAfter, ...(roll ? { roll } : {}) };
@@ -175,7 +176,7 @@ export function executeAttackObject(state: BattleState, actor: Combatant, object
   if (wall) return fail(`Nesne görünmüyor: araya ${wall} giriyor.`);
   const def = OBJECTS[obj.kind];
   // Görev KALE-GECE-KAPISI (128): kepenk ve köprüye saldırılmaz; zincir köprü inince, kapı kepenk kalkmadan hedef olmaz.
-  const gateWhy = gateAttackProblem(state, obj);
+  const gateWhy = moduleSlots.gate?.attackProblem(state, obj) ?? null;
   if (gateWhy) return fail(gateWhy);
   // Kuyruk S1 (Faerie Fire): parlayan nesneye saldırı avantajlı.
   const lit = obj.outlined !== undefined && obj.outlined >= state.round;

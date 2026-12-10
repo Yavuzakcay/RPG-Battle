@@ -7,6 +7,8 @@
  * - `conjureDebris`: yakında hareketli nesne yoksa zemin türüne göre bir taş/enkaz belirir (`enkazZeminleri`).
  * Saf; `rng` enjekte.
  */
+import { isBurrowed } from './burrow';
+import { gemDengeOn } from './gemDengeSurum';
 import data from '../../data/nesne-hareket.json';
 import { applyEvents } from './reduce';
 import { damageObjectEvents, makeObject } from './objects';
@@ -115,7 +117,9 @@ export function throwObject(state: BattleState, from: Offset, objectId: string, 
   const range = rangeFt ?? throwRangeFt(obj, state);
   if (!range) return { problem: 'Bu nesne fırlatılamaz.' };
   if (hexToFt(distance(from, to), state) > range) return { problem: `En çok ${range} ft fırlatılabilir.` };
-  const target = occupantAt(state, to);
+  const occ = occupantAt(state, to);
+  // Görev GEM-KADIM-DENGE (131+): yer altındaki yaratık fırlatılan nesneden etkilenmez (K73c; nesne yüzeye düşer).
+  const target = occ && gemDengeOn(state) && isBurrowed(state, occ) ? undefined : occ;
   if (!target) {
     const st = objectStep(state, to);
     if (st === 'blocked') return { problem: 'Hedef altıgen dolu.' };

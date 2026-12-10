@@ -5,6 +5,7 @@
 import data from '../../data/gem-imza.json';
 import { ftToHex } from '../rules/hexScale';
 import { gemImzaOn } from './gemImzaSurum';
+import { gemDengeOn } from './gemDengeSurum';
 import type { BattleState, Combatant } from './types';
 
 export type GemHat = 'omega' | 'sigma' | 'delta' | 'gamma';
@@ -24,19 +25,62 @@ export interface GemImzaSpec {
   kalkan?: number;
   recharge?: number;
   auraFt?: number;
+  /** Görev GEM-KADIM-DENGE (131+): Omega art arda en çok bir tur yer altında. */
+  tekTur?: boolean;
+  /** 131+: Sigma görünmezken yeri açığa çıkmamışsa karşı taraf hedef seçemez. */
+  konumGizli?: boolean;
+  /** 131+: Delta bu irtifada (ft) ve üstünde bütün hasara dirençli; dalış ek hasarı ve Prone DC'si. */
+  yariFt?: number;
+  dalisZar?: string;
+  dalisDc?: number;
+  /** 131+: savaş başında azami can çarpanı (sürümlü canavar verisi ayarı; katalog kaydı değişmez). */
+  canCarpani?: number;
 }
-const D = data as unknown as { omegaNefesIyilesmeYok: boolean; canavarlar: Record<string, GemImzaSpec> };
+type GemKayit = GemImzaSpec & { s131?: Partial<GemImzaSpec> };
+const D = data as unknown as { omegaNefesIyilesmeYok: boolean; canavarlar: Record<string, GemKayit> };
 
 /** Yeteneğin kimliği (`monster_ability.abilityId`). */
 export const GEM_IMZA_ID = 'gem-imza';
 /** Süren etki kimlikleri. */
 export const gemFxId = (kind: 'sig' | 'gorunmez' | 'kalkan' | 'aura', id: string): string => `gem130:${kind}:${id}`;
+/**
+ * Görev GEM-KADIM-DENGE (131+) işaret etkileri: Sigma'nın yeri açık (`acik`), Delta bu tur alçaldı (`dalis`), Omega bu tur
+ * kazdı (`kazdi`) ve yüzeyde kalmalı (`yorgun`). Hepsi sahibinin sonraki tur başında biter.
+ */
+export const gemFx131 = (kind: 'acik' | 'dalis' | 'kazdi' | 'yorgun', id: string): string => `gem131:${kind}:${id}`;
 
-/** Canavar kimliğinin imza kaydı (sürümden bağımsız). */
+/** Canavar kimliğinin imza kaydı (sürümden bağımsız; `s131` katmanı birleşmez). */
 export const gemSpecOfId = (monsterId: string | undefined): GemImzaSpec | undefined => (monsterId ? D.canavarlar[monsterId] : undefined);
-/** Savaşçının imzası (129 ve altında yok). Wild Shape/Polymorph biçimi değil, kendi canavar kimliği. */
-export const gemSpec = (state: Pick<BattleState, 'kuralSurumu'> | undefined, c: Pick<Combatant, 'monsterId'> | undefined): GemImzaSpec | undefined =>
-  (gemImzaOn(state) ? gemSpecOfId(c?.monsterId) : undefined);
+/**
+ * Savaşçının imzası (129 ve altında yok). Wild Shape/Polymorph biçimi değil, kendi canavar kimliği. 131+ savaşta kaydın `s131`
+ * katmanı üstüne yazılır (GEM-KADIM-DENGE).
+ */
+export function gemSpec(state: Pick<BattleState, 'kuralSurumu'> | undefined, c: Pick<Combatant, 'monsterId'> | undefined): GemImzaSpec | undefined {
+  if (!gemImzaOn(state) || !c?.monsterId) return undefined;
+  const k = D.canavarlar[c.monsterId];
+  if (!k) return undefined;
+  const { s131, ...base } = k;
+  return s131 && gemDengeOn(state) ? { ...base, ...s131 } : base;
+}
+
+/** 131+: Omega `tekTur` (Kadim): yalnız imzasıyla kazar (genel `vertical_move` kazısı yok), yapay zekâ kazdığı tur yer altında kalır. */
+export const gemOmegaTekTur = (state: Pick<BattleState, 'kuralSurumu'>, c: Pick<Combatant, 'monsterId'>): boolean => !!gemSpec(state, c)?.tekTur;
+
+/** 131+: Delta yarı hasar irtifasında mı (bütün hasara direnç; `auras.ts` `auraResistOf`). */
+export const gemDeltaYari = (state: Pick<BattleState, 'kuralSurumu'>, c: Combatant): boolean => {
+  const s = gemSpec(state, c);
+  return !!s && s.hat === 'delta' && !!s.yariFt && (c.altitudeFt ?? 0) >= s.yariFt;
+};
+
+/**
+ * 131+: Sigma görünmez ve yeri açığa çıkmamış mı (görme denetimi ayrı: `range.ts` `canSeeTarget`; See Invisibility,
+ * Truesight, Blindsight, Faerie Fire görür).
+ */
+export const gemSigmaGizli = (state: Pick<BattleState, 'kuralSurumu'>, c: Combatant): boolean => {
+  const s = gemSpec(state, c);
+  return !!s?.konumGizli && c.conditions.includes('Invisible') && !!c.effects?.some((e) => e.id === gemFxId('gorunmez', c.id))
+    && !c.effects?.some((e) => e.id === gemFx131('acik', c.id));
+};
 /** Omega nefesinin iyileşme engeli bu savaşta kalkar mı (130+ ve veride `omegaNefesIyilesmeYok` false). */
 export const omegaNoHealDropped = (state: Pick<BattleState, 'kuralSurumu'>, monsterId: string | undefined): boolean =>
   gemImzaOn(state) && !D.omegaNefesIyilesmeYok && gemSpecOfId(monsterId)?.hat === 'omega';
@@ -57,6 +101,13 @@ export const gemImzaName = (hat: GemHat): { tr: string; en: string } => NAMES[ha
 export function gemImzaSetup(state: Pick<BattleState, 'kuralSurumu' | 'hexFeet'>, c: Combatant): void {
   const spec = gemSpec(state, c);
   if (!spec) return;
+  // Görev GEM-KADIM-DENGE (131+): sürümlü can çarpanı (katalog kaydı değişmez; 130 ve altı aynen). Bir kez.
+  if (spec.canCarpani && spec.canCarpani !== 1 && !c.gemCan) {
+    const max = Math.round(c.maxHp * spec.canCarpani);
+    c.hp = c.hp === c.maxHp ? max : c.hp;
+    c.maxHp = max;
+    c.gemCan = true;
+  }
   if (spec.kazi === 'derin' && spec.kazmaFt) c.burrowFt = Math.max(c.burrowFt ?? 0, spec.kazmaFt);
   if (spec.tremorsenseFt) c.senses = { ...(c.senses ?? {}), tremorsense: Math.max(c.senses?.tremorsense ?? 0, spec.tremorsenseFt) };
   if (spec.hat === 'gamma' && spec.auraFt) {
@@ -69,14 +120,15 @@ export function gemImzaSetup(state: Pick<BattleState, 'kuralSurumu' | 'hexFeet'>
 }
 
 /** Kart satırının değerleri (arayüz `t().battle.drawer.gemImza`). */
-export type GemLine = { hat: 'omegaSig' } | { hat: 'omegaDerin'; ft: number; zorunlu: boolean } | { hat: 'sigma'; pct: number } | { hat: 'delta'; ft: number } | { hat: 'gamma'; shield: number; aura: number };
+export type GemLine = { hat: 'omegaSig' } | { hat: 'omegaDerin'; ft: number; zorunlu: boolean; tekTur?: boolean } | { hat: 'sigma'; pct: number; gizli?: boolean }
+  | { hat: 'delta'; ft: number; yariFt?: number; zar?: string; dc?: number } | { hat: 'gamma'; shield: number; aura: number; recharge: number };
 export function gemLineOf(state: Pick<BattleState, 'kuralSurumu'>, c: Pick<Combatant, 'monsterId'>): GemLine | null {
   const s = gemSpec(state, c);
   if (!s) return null;
   switch (s.hat) {
-    case 'omega': return s.kazi === 'derin' ? { hat: 'omegaDerin', ft: s.kazmaFt ?? 0, zorunlu: !!s.zorunlu } : { hat: 'omegaSig' };
-    case 'sigma': return { hat: 'sigma', pct: Math.round((s.yansitma ?? 0) * 100) };
-    case 'delta': return { hat: 'delta', ft: s.yukselFt ?? 0 };
-    case 'gamma': return { hat: 'gamma', shield: s.kalkan ?? 0, aura: s.auraFt ?? 0 };
+    case 'omega': return s.kazi === 'derin' ? { hat: 'omegaDerin', ft: s.kazmaFt ?? 0, zorunlu: !!s.zorunlu, ...(s.tekTur ? { tekTur: true } : {}) } : { hat: 'omegaSig' };
+    case 'sigma': return { hat: 'sigma', pct: Math.round((s.yansitma ?? 0) * 100), ...(s.konumGizli ? { gizli: true } : {}) };
+    case 'delta': return { hat: 'delta', ft: s.yukselFt ?? 0, ...(s.yariFt ? { yariFt: s.yariFt } : {}), ...(s.dalisZar ? { zar: s.dalisZar, dc: s.dalisDc ?? 0 } : {}) };
+    case 'gamma': return { hat: 'gamma', shield: s.kalkan ?? 0, aura: s.auraFt ?? 0, recharge: s.recharge ?? 5 };
   }
 }

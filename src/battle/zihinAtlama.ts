@@ -26,7 +26,7 @@ import { saveMode } from './durations';
 import { saveDice } from './effectDice';
 import { BODY_COMMANDS } from './possession';
 import { possessedEffect } from './possessionCore';
-import { registerAllyHit } from './reactions';
+import { registerAllyHit } from './reactionHooks';
 import { registerTurnStart } from './turnHooks';
 import { zihinAcilisOn, zihinOn } from './zihinSurum';
 import type { BattleEvent, BattleState, Combatant, Command, CommandContext } from './types';

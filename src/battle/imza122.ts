@@ -6,7 +6,8 @@
  */
 import { byLevel, imzaLevel, imzaOn, imzaPasifler } from './imzaCore';
 import { kanca122On } from './kanca122Surum';
-import { canReact, reactionUsed, registerAfterAttack } from './reactions';
+import { canReact, reactionUsed } from './reactions';
+import { registerAfterAttack } from './reactionHooks';
 import { saveDice } from './effectDice';
 import { saveMode } from './durations';
 import { effectImmune } from './srdD3';

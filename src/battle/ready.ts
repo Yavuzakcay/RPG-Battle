@@ -31,12 +31,14 @@ import { canSee } from './maprules';
 import { monsterAttackEvents } from './monsters';
 import { executeMove } from './movement';
 import { checkReach, monsterAttackReach, optionReach } from './range';
-import { canReact, feetBetween, reactionUsed, registerAfterAttack } from './reactions';
+import { canReact, feetBetween, reactionUsed } from './reactions';
+import { registerAfterAttack } from './reactionHooks';
 import { readyOn } from './readySurum';
 import { applyEvents } from './reduce';
 import { spendSlot } from './slots';
 import { registerAfterStep, registerCommandEnd, registerTurnStart } from './turnHooks';
 import type { AttackOption, BattleEvent, BattleState, Combatant, Command, ReadiedAction, ReadyResponse } from './types';
+import { moduleSlots } from './moduleHooks';
 
 export type ReadyEventKind = 'adim' | 'saldiri' | 'buyu' | 'hareketBitti';
 export interface ReadyTriggerDef {
@@ -57,10 +59,9 @@ export const holdName = (spellName: string): string => `ready:${spellName}`;
 const holdIntact = (c: Combatant): boolean =>
   c.readied?.response.kind !== 'spell' || c.concentration?.spell === holdName(c.readied.response.spellName);
 
-/** Büyü salma (iç komut) için komut yürütücüsü: `commands.ts` yüklenirken kaydeder (döngüsel içe aktarma yok). */
-type CastExec = (state: BattleState, cmd: Command, rng: Rng) => CommandResult;
-let castExec: CastExec | null = null;
-export const registerReadyCast = (f: CastExec): void => { castExec = f; };
+/** Büyü salma (iç komut) için komut yürütücüsü: `commands.ts` yüklenirken kaydeder; kayıt yaprak modülde (`moduleHooks.ts`). */
+export { registerReadyCast } from './moduleHooks';
+const castExecOf = () => moduleSlots.readyCast;
 
 const DRY: Rng = () => 0.5;
 const ACTION_LABEL: Record<string, string> = { dash: 'Dash', disengage: 'Disengage', dodge: 'Kaçın (Dodge)', help: 'Yardım (Help)', hide: 'Gizlen (Hide)', utilize: 'Utilize' };
@@ -234,20 +235,20 @@ function actionCmd(c: Combatant, r: ReadyResponse): Command | null {
 }
 /** Help yanıtının geçerli hedefleri (kuru çalıştırma; tetikleyen önce, sonra yakınlık). */
 function helpChoices(state: BattleState, c: Combatant): Array<{ id: string; label: string }> {
-  if (!castExec || !c.pos) return [];
+  if (!moduleSlots.readyCast || !c.pos) return [];
   return Object.values(state.combatants)
-    .filter((t) => t.id !== c.id && t.pos && t.hp > 0 && !t.summon?.gone && !t.offFloor && castExec!(state, { type: 'help', actorId: c.id, targetId: t.id }, DRY).ok)
+    .filter((t) => t.id !== c.id && t.pos && t.hp > 0 && !t.summon?.gone && !t.offFloor && moduleSlots.readyCast!(state, { type: 'help', actorId: c.id, targetId: t.id }, DRY).ok)
     .sort((a, b) => distance(c.pos!, a.pos!) - distance(c.pos!, b.pos!))
     .map((t) => ({ id: t.id, label: t.name }));
 }
 
 function spellChoices(state: BattleState, c: Combatant): Array<{ id: string; label: string }> {
-  if (!castExec) return [];
+  if (!moduleSlots.readyCast) return [];
   const cands = ['-', ...Object.values(state.combatants).filter((t) => t.pos && t.hp > 0 && !t.summon?.gone && !t.offFloor).map((t) => t.id)];
   const out: Array<{ id: string; label: string }> = [];
   const sim = withHeldSlot(state, c);
   for (const id of cands) {
-    const r = castExec(sim, spellCmd(sim, sim.combatants[c.id] as Combatant, id), DRY);
+    const r = moduleSlots.readyCast(sim, spellCmd(sim, sim.combatants[c.id] as Combatant, id), DRY);
     if (r.ok) out.push({ id, label: id === '-' ? (c.readied?.response as { spellName: string }).spellName : (state.combatants[id] as Combatant).name });
   }
   // Hedefsiz yapılabiliyorsa yaratık seçimi gerekmez.
@@ -272,7 +273,7 @@ function release(state: BattleState, c: Combatant, ev: Trigger, rng: Rng): Battl
   } else if (r.response.kind !== 'spell') {
     // Görev KARAR104-KALAN A9: hedefsiz eylem yanıtları yapılabiliyorsa (kuru çalıştırma).
     const cmd = actionCmd(c, r.response);
-    if (!cmd || !castExec || !castExec(state, cmd, DRY).ok) return [];
+    if (!cmd || !moduleSlots.readyCast || !moduleSlots.readyCast(state, cmd, DRY).ok) return [];
   } else {
     choices = spellChoices(state, c);
     if (!choices.length) return [];
@@ -304,7 +305,7 @@ function release(state: BattleState, c: Combatant, ev: Trigger, rng: Rng): Battl
   if (resp.kind === 'help' || resp.kind === 'disengage' || resp.kind === 'dodge' || resp.kind === 'hide' || resp.kind === 'utilize') {
     // Görev KARAR104-KALAN A9 (104+): eylemin kendi yürütücüsü (eylem ekonomisi yok: tepkiyle).
     const cmd = resp.kind === 'help' ? { type: 'help' as const, actorId: c.id, targetId: answer.choice ?? '' } : actionCmd(me, resp);
-    const res = cmd && castExec ? castExec(s1, cmd, rng) : null;
+    const res = cmd && moduleSlots.readyCast ? moduleSlots.readyCast(s1, cmd, rng) : null;
     if (!res?.ok) return [];
     return [...head, ...res.events];
   }
@@ -318,9 +319,9 @@ function release(state: BattleState, c: Combatant, ev: Trigger, rng: Rng): Battl
     if (!res.ok) return [];
     return [...head, ...res.events.map((e) => (e.type === 'moved' && e.actorId === c.id ? { ...e, reaction: true } : e))];
   }
-  if (!castExec) return [];
+  if (!moduleSlots.readyCast) return [];
   const sim = withHeldSlot(s1, { ...me, readied: r });
-  const res = castExec(sim, spellCmd(sim, { ...(sim.combatants[c.id] as Combatant), readied: r }, answer.choice ?? '-'), rng);
+  const res = moduleSlots.readyCast(sim, spellCmd(sim, { ...(sim.combatants[c.id] as Combatant), readied: r }, answer.choice ?? '-'), rng);
   if (!res.ok) return [];
   return [...head, ...dropHeldSlot(res.events, c, resp.slotLevel ?? 0)];
 }

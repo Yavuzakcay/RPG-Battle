@@ -5,6 +5,7 @@
  */
 import { kalan100On } from './kalan100Surum';
 import { burrowTargetProblem } from './burrow';
+import { gemSigmaGizli } from './gemImzaCore';
 import { SU_ALTI } from './dalisCore';
 import { suAlti127On } from './suAlti127Surum';
 import { submerged } from './underwaterCore';
@@ -103,6 +104,11 @@ export function checkReach(
     && !(reach.kind === 'effect' && reach.harmless && matrisOn(state))) return fail(`${attacker.name} büyülenmiş (Charmed): ${target.name} hedef alınamaz.`);
   if (target.hidden && target.side !== attacker.side && !knowsWhere(state, attacker, target)) {
     return fail(`${target.name} gizlenmiş: hedef alınamaz, önce Ara ile bulunmalı.`);
+  }
+  // Görev GEM-KADIM-DENGE (131+): görünmez Sigma'nın yeri açığa çıkmamışsa (saldırı/nefes sonraki turuna dek açar) karşı taraf
+  // hedef seçemez; onu gören (See Invisibility, Truesight, Blindsight, Faerie Fire) seçer. Alan hasarı bu yoldan geçmez.
+  if (target.side !== attacker.side && gemSigmaGizli(state, target) && !canSeeTarget(state, attacker, target)) {
+    return fail(`${target.name} görünmez ve yeri bilinmiyor: hedef seçilemez.`);
   }
   if (!state.map || !attacker.pos || !target.pos) return { ok: true, sources: [], cover: 0 };
   // Kuyruk K73c (sürüm 64+): yer altındaki saldıramaz; yer altındakini yalnız kazan ya da tremorsense'i olan hedefler.

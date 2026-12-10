@@ -42,11 +42,11 @@ import { b94On } from './b94Surum';
 import { gap64 } from './adjacency';
 import { hiddenTo } from './k74Surum';
 import { saveVs } from './te99Surum';
+// Görev KALE-DONGU-DUZELT: kanca kayıtları yaprak modülde (`reactionHooks.ts`); eski içe aktarmalar için yeniden dışa aktarılır.
+import { afterHooks, allyHitHooks, castHooks, hookSlots, targetHooks } from './reactionHooks';
+export { registerAfterAttack, registerAllyHit, registerCastHook, registerInk, registerStrikes, registerTargeted, strikeApi } from './reactionHooks';
+export type { AfterAttackHook, AllyHitHook, CastHook, Strikes, TargetedHook } from './reactionHooks';
 
-/** Kuyruk 19 (srdK19): Ink Cloud kancası (`monsterAbilities.ts` yükleyince kaydeder; döngüsel içe aktarma yok). */
-type InkHook = (state: BattleState, id: string, on: 'turnEnd' | 'damaged', rng: Rng) => BattleEvent[];
-let inkHook: InkHook | null = null;
-export const registerInk = (f: InkHook): void => { inkHook = f; };
 /** Kuyruk 19: tepki kullanılabilir mi (havuz, şarj, kaynak; `monsterAbilities.ts` için). */
 export const reactionUsable = (c: Combatant, spec: ReactionSpec): boolean => usable(c, spec);
 
@@ -316,13 +316,6 @@ export function hitReactions(state: BattleState, ctx: HitContext, rng: Rng): Hit
   return after;
 }
 
-/**
- * Kuyruk K54c: dosta isabet eden saldırıyı ıskaya çeviren tepki kancası (isabet ve hasar hesaplandıktan sonra).
- * Görev P6: `damage` verilirse isabet kalır, hasar o olur (0 ya da altı ıska).
- */
-export type AllyHitHook = (state: BattleState, ctx: HitContext, rng: Rng) => { events: BattleEvent[]; name: string; damage?: number } | null;
-const allyHitHooks: AllyHitHook[] = [];
-export function registerAllyHit(h: AllyHitHook): void { if (!allyHitHooks.includes(h)) allyHitHooks.push(h); }
 
 /**
  * Görev BARD: Cutting Words (College of Lore): 60 ft içinde, hedefin tarafından tepkisi olan ve Bardic Inspiration'ı
@@ -423,20 +416,12 @@ function ownHitReactions(state: BattleState, ctx: HitContext, rng: Rng): HitOutc
   };
 }
 
-/** Kuyruk K54: hedef alınma kancaları (saldırı zarından önce; başka bir dost saldırıyı üstlenir). */
-export type TargetedHook = (state: BattleState, attacker: Combatant, target: Combatant, rng: Rng) => { events: BattleEvent[]; targetId: string } | null;
-const targetHooks: TargetedHook[] = [];
-export function registerTargeted(h: TargetedHook): void { if (!targetHooks.includes(h)) targetHooks.push(h); }
 /** Yalnız kayıtlı kancalar (srdK19 kapalıyken canavar saldırısı için). */
 export function targetedHookReactions(state: BattleState, attacker: Combatant, target: Combatant, rng: Rng): { events: BattleEvent[]; targetId: string } {
   if (target.side !== attacker.side) for (const h of targetHooks) { const r = h(state, attacker, target, rng); if (r) return r; }
   return { events: [], targetId: target.id };
 }
 
-/** Kuyruk K54: saldırı sonrası tepki kancaları (imza alt sınıflar; `registerAfterAttack`). */
-export type AfterAttackHook = (state: BattleState, attackerId: string, targetId: string, info: { melee: boolean; damageType: string; dealt: number; hit: boolean }, rng: Rng) => BattleEvent[];
-const afterHooks: AfterAttackHook[] = [];
-export function registerAfterAttack(h: AfterAttackHook): void { if (!afterHooks.includes(h)) afterHooks.push(h); }
 
 /**
  * İsabet tepkisinin ve hasarın ardından: Deflect Attacks'in geri yöneltmesi, Riposte'un karşılık saldırısı, hasar
@@ -453,7 +438,7 @@ export function afterAttackReactions(state: BattleState, attackerId: string, tar
   // Kuyruk 19 (srdK19): Deflect Missile geri yöneltmesi ve Reflexive Antennae.
   if (outcome?.missileBack) add(missileBackEvents(current, targetId, attackerId, outcome.missileBack, rng));
   if (outcome?.hit && info.melee) add(antennaeReaction(current, targetId, attackerId, rng));
-  if (outcome?.counter && strikes && strikes.can(current, targetId, attackerId)) add(strikes.strike(current, targetId, attackerId, rng, outcome.counter));
+  if (outcome?.counter && hookSlots.strikes && hookSlots.strikes.can(current, targetId, attackerId)) add(hookSlots.strikes.strike(current, targetId, attackerId, rng, outcome.counter));
   if (info.dealt > 0) add(damagedReactions(current, targetId, attackerId, rng));
   // Kuyruk 19: Fire Shield: 5 ft içinden yakın dövüşle vurana 2d8 (sıcak kalkan Fire, soğuk kalkan Cold). Anahtar `spellsK19`.
   if (info.melee && info.dealt > 0) add(retortEvents(current, targetId, attackerId, rng));
@@ -679,21 +664,6 @@ export function targetedReactions(state: BattleState, attacker: Combatant, targe
 
 // ---------------------------------------------------------------- hasar alınca (Hellish Rebuke, Retaliation)
 
-/**
- * Saldırı yapan tepkilerin (Retaliation, Riposte) saldırısı. Silah ve canavar saldırısı modülleri bu modülü içe
- * aktardığından saldırı fonksiyonu yüklenirken bir kez kaydedilir (`features.ts`); döngüsel içe aktarma yok.
- */
-export interface Strikes {
-  /** Saldıran hedefe yakın dövüşle erişiyor mu. */
-  /** KANCA-122: `option` verilirse o saldırı seçeneğinin erişimi/menzili. */
-  can: (state: BattleState, attackerId: string, targetId: string, option?: AttackOption) => boolean;
-  /** Yakın dövüş saldırısı (`attack` verilirse o adlı canavar saldırısı; KANCA-122: saldırı seçeneği verilirse o silah saldırısı). */
-  strike: (state: BattleState, attackerId: string, targetId: string, rng: Rng, attack?: string | AttackOption) => BattleEvent[];
-}
-let strikes: Strikes | null = null;
-export const registerStrikes = (s: Strikes): void => { strikes = s; };
-/** Kuyruk 33: efsanevi eylemin saldırısı (boss.ts) aynı kayıtlı saldırıyı kullanır. */
-export const strikeApi = (): Strikes | null => strikes;
 
 /**
  * Hasar alan yaratığın tepkisi (hasar uygulandıktan sonra, ayaktaysa): Hellish Rebuke (60 ft içindeki, gördüğü
@@ -703,8 +673,8 @@ export function damagedReactions(state: BattleState, victimId: string, sourceId:
   const v = state.combatants[victimId];
   const src = state.combatants[sourceId];
   // Kuyruk 19 (srdK19): Giant Octopus Ink Cloud (hasar alınca; `monsterAbilities.ts` kaydeder).
-  if (inkHook && v && v.hp > 0 && globalRule(state, 'srdK19')) {
-    const ink = inkHook(state, victimId, 'damaged', rng);
+  if (hookSlots.ink && v && v.hp > 0 && globalRule(state, 'srdK19')) {
+    const ink = hookSlots.ink(state, victimId, 'damaged', rng);
     if (ink.length) return ink;
   }
   if (!canReact(v) || !src || src.hp <= 0 || src.side === v.side) return [];
@@ -713,7 +683,7 @@ export function damagedReactions(state: BattleState, victimId: string, sourceId:
     if (!usable(v, r)) continue;
     const d = feetBetween(state, v, src);
     if ((r.kind === 'rebuke' || r.kind === 'thunder') && d <= (r.rangeFt ?? 60) && sees(state, v, src)) specs.push(r);
-    if (r.kind === 'retaliate' && d <= 5 && strikes?.can(state, v.id, src.id)) specs.push(r);
+    if (r.kind === 'retaliate' && d <= 5 && hookSlots.strikes?.can(state, v.id, src.id)) specs.push(r);
   }
   if (specs.length === 0) return [];
   const options = specs.map((s) => option(v, s));
@@ -742,7 +712,7 @@ export function damagedReactions(state: BattleState, victimId: string, sourceId:
   }
   events.push(reactionUsed(v, spec, 'damaged', src.id));
   const after = applyEvents(state, events);
-  events.push(...(strikes?.strike(after, v.id, src.id, rng) ?? []));
+  events.push(...(hookSlots.strikes?.strike(after, v.id, src.id, rng) ?? []));
   return events;
 }
 
@@ -793,10 +763,6 @@ export function counterspellCheck(state: BattleState, caster: Combatant, spellNa
   return { countered: false, events };
 }
 
-/** Kuyruk P9: büyü yapılırken (Counterspell anı) kancaları; `countered` büyüyü boşa çıkarır. */
-export type CastHook = (state: BattleState, caster: Combatant, spellName: string, spellLevel: number, rng: Rng) => { countered: boolean; events: BattleEvent[] } | null;
-const castHooks: CastHook[] = [];
-export function registerCastHook(h: CastHook): void { if (!castHooks.includes(h)) castHooks.push(h); }
 
 // ---------------------------------------------------------------- düşme (Slow Fall, Feather Fall)
 

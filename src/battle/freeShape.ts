@@ -6,6 +6,8 @@
  * yerde (`freeShapeProblem`); motor (`spells.ts` `executeAreaCast`), önizleme (`ui/hud.ts`) ve yapay zekâ aynı yolu kullanır.
  * Saf.
  */
+import { isBurrowed } from './burrow';
+import { gemDengeOn } from './gemDengeSurum';
 import type { Spell } from '../data/types';
 import { hexToFt, withinFt } from '../rules/hexScale';
 import { distance, isInside, neighbors, ring, sameHex, hexKey, type Offset } from '../rules/hex';
@@ -95,7 +97,9 @@ export function freeShapeArea(state: BattleState, actor: Combatant, spell: Spell
   const keys = new Set(hexes.map(hexKey));
   const all = spell.area?.targets !== 'enemies';
   const reached = Object.values(state.combatants)
-    .filter((c) => c.pos !== null && isTargetable(c) && !isIntangible(c) && bodyOf(state, c).some((b) => keys.has(hexKey(b))) && (all || c.side !== actor.side))
+    .filter((c) => c.pos !== null && isTargetable(c) && !isIntangible(c) && bodyOf(state, c).some((b) => keys.has(hexKey(b))) && (all || c.side !== actor.side)
+      // Görev GEM-KADIM-DENGE (131+): K73c gereği yer üstü alan yer altındakini etkilemez (130 ve altı serbest şekilde eksikti).
+      && !(gemDengeOn(state) && isBurrowed(state, c)))
     .map((c) => ({ c, cover: 0 as const }));
   return { hexes, origin: hexes[0] as Offset, reached };
 }
