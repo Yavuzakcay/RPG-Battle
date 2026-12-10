@@ -331,7 +331,8 @@ export function effectiveAc(state: BattleState, target: Combatant, attacker?: Co
   const extra = t99 && !target.shape ? target.acExtra ?? 0 : 0;
   const withBase = t99 ? Math.max(target.ac - extra, ...fx.map((e) => e.acBase ?? 0)) + extra : target.ac;
   const base = Math.max(withBase, ...fx.map((e) => (t99 && e.acBase !== undefined ? 0 : e.acMin ?? 0)));
-  return base + shield + fx.reduce((n, e) => n + (e.ac ?? 0), 0) + wardsOn(state, target).reduce((n, w) => n + (w.ward?.ac ?? 0), 0);
+  // Görev GEM-TAM Faz 1 (132+, `syncAuras`): pasif auradan AC eki (Alfa Attribute 20).
+  return base + shield + fx.reduce((n, e) => n + (e.ac ?? 0), 0) + wardsOn(state, target).reduce((n, w) => n + (w.ward?.ac ?? 0), 0) + (target.auraAc ?? 0);
 }
 
 /** Hedefe yapılan saldırıya koruma etkilerinden gelen avantaj/dezavantaj. */

@@ -3135,7 +3135,7 @@ function burrowCommand65(state: BattleState, actor: Combatant, now: Command | nu
     if (tryCmd(state, actor, surface).ok) { k73eStats.surface++; return surface; }
     return null;
   }
-  if (altitudeOf(actor) !== 0 || !diggable(state, pos)) return null;
+  if (altitudeOf(actor) !== 0 || !diggable(state, pos, actor)) return null;
   const dig: Command = { type: 'vertical_move', actorId: actor.id, toFt: -BURROW_DEPTH_FT };
   // (b) kaçış
   // Yalnız turun başında (bu tur hareket ve eylem yok): çıkıp saldırdığı tur yüzeyde kalır, yeniden kazmak sonraki tur.

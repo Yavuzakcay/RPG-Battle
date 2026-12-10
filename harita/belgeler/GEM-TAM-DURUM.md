@@ -1,0 +1,40 @@
+# GEM-TAM durum (devam dosyası)
+
+Görev GEM-TAM: beş taş ejderha hattı (Alfa, Sigma, Omega, Delta, Gamma), üç faz, her faz ayrı PR. Kimlikler
+(alphlet…gammawyrm) değişmez. Kaynak `KATALOG-F2-OZELLIKLER.md` §6, `TAS-EJDERHA-OZELLIK.md`. Kararlar DECISIONS.md
+`GEM-TAM-1` (Faz 2, 3 eklenecek). Her faz sonunda ve ara raporda güncellenir.
+
+## Sürümler
+
+| Faz | Dal | Kural sürümü | Sabit | Durum |
+|---|---|---|---|---|
+| 1 Yapı (GEM-KAYNAK-A) | `gem-tam-1` | 132 | `src/battle/gemTamSurum.ts` `GEM_TAM1_VERSION` | yazıldı, ölçüm ve PR bekliyor |
+| 2 İmza güçleri (GEM-KAYNAK-B) | `gem-tam-2` | 133 | (yeni) | başlamadı |
+| 3 Denge (GEM-EGRI-2) | `gem-tam-3` | 134 | (yeni) | başlamadı |
+
+## Faz 1: bitenler
+
+- B. Alphazar Thunder Breath (Ice Breath kalktı; 127–131 eski kayıtla).
+- C. Kadim CR 26/27/28/29/30 (Sigma/Omega/Delta/Alfa/Gamma), eğriden.
+- D. Omega Toprak Bükme (yürüme hızı; zorlu arazi yok, su/çukur yok; kazma dikey listesinden bağımsız).
+- E1. Attribute 20: Alfa AC +2 dostlara + Aberration'a +2d10; Omega düşen rakipten 25 geçici can + iyileşme kilidi; Gamma ışınlanma engeli.
+- E2. Bağlar: Sigma 2/UD yeniden atma, Delta tuzak/yanılsama avantajı, Gamma düşme hasarı yok, Alfa tepkiyle Bite; Sea Camouflage.
+- E3. Binek: bağlı hatlar zaten eğitimli binek (yeni altyapı yok).
+- E4. `src/rules/gemEggLine.ts` + `data/gem-yumurta.json` + test (Serüven bağı yok).
+- E5. Dungeondex can zarı ve diller (Draconic, ⚠ varsayılan).
+- Eski katman: `data/gem-tam-eski.json`, `src/battle/gemTamEski.ts`; regresyon `src/sim/gemTamRegresyon.test.ts` (131 = altın).
+- Testler: `src/battle/gemTam132.test.ts`, `src/rules/gemEggLine.test.ts`.
+
+## Açık sorular (kullanıcı kararı bekleyen yorumlar, ⚠)
+
+1. "Far Realm yaratıkları" = SRD Aberration türü.
+2. Omega "yenilenme kilidi" = savaş boyu iyileşme engeli (düşen oyuncu iyileştirmeyle kaldırılamaz). Yalnız Regeneration mı kastedildi?
+3. Gamma bağı "yerçekimi kaldırma" = binicinin düşme hasarı yok.
+4. Alfa bağı "tepkiyle müttefik saldırısı" = binicinin yakın dövüş isabetinde Alfa'nın tepkiyle Bite'ı.
+5. Toprak Bükme batak çamura girer (kaynak: su, derin su, boşluk yasak).
+6. Diller: katalogda yok, "Draconic" yazıldı.
+
+## Faz 2 ve 3
+
+Görev metni (kullanıcı, 2026-12-10) DECISIONS.md'ye faz başladıkça yazılır. Faz 3 kuralları: sim-boss seviyeleri 5/10/15/20,
+can sırası ≤ %85, kol başına ±%25, 50 tohum ayar / 100 son ölçüm, hat başına en çok 6 tur.

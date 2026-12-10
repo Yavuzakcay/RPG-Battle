@@ -13,10 +13,12 @@ import { chargeHolds, fitsSize } from './grapple';
 import { rollDice, type Rng, type RollMode } from '../rules/dice';
 import { riderResist108On } from './riderResist108Surum';
 import { bossDengeRider } from './bossDenge';
+import { gemTamRider } from './gemTamEski';
 import { profileIn } from './zones';
 import type { BattleState, Combatant, ExtraDamage } from './types';
 
-type When = 'advantage' | 'targetBloodied' | 'selfBloodied' | 'charge';
+/** `aberration` (GEM-TAM Faz 1, 132+ veride): hedef Aberration (Far Realm yaratığı; Alfa Attribute 20 +2d10). */
+type When = 'advantage' | 'targetBloodied' | 'selfBloodied' | 'charge' | 'aberration';
 interface Part { dice: string; type: string }
 type Save = { ability: Ability; dc: number };
 export interface RiderSpec {
@@ -51,8 +53,13 @@ const RIDERS = attackRiders as Record<string, RiderSpec>;
 const SUMMON_RIDERS: Record<string, RiderSpec> = {};
 export const registerSummonRider = (key: string, spec: RiderSpec): void => { SUMMON_RIDERS[key] = spec; };
 /** `v`: savaşın kural sürümü (Görev MONSTER-BOSS-DENGE: 120 altında değişen katalog bosslarının eski eki; verilmezse güncel). */
-export const riderOf = (monsterId: string | undefined, attackName: string, v?: number): RiderSpec | undefined =>
-  monsterId ? bossDengeRider<RiderSpec>(monsterId, attackName, v) ?? RIDERS[`${monsterId}:${attackName}`] ?? SUMMON_RIDERS[`${monsterId}:${attackName}`] : undefined;
+export const riderOf = (monsterId: string | undefined, attackName: string, v?: number): RiderSpec | undefined => {
+  if (!monsterId) return undefined;
+  // Görev GEM-TAM Faz 1 (132): 131 ve altında taş ejderhaların eski eki (eski kayıtta eki olmayan saldırı: yok).
+  const gem = gemTamRider<RiderSpec>(monsterId, attackName, v);
+  if (gem !== undefined) return gem ?? undefined;
+  return bossDengeRider<RiderSpec>(monsterId, attackName, v) ?? RIDERS[`${monsterId}:${attackName}`] ?? SUMMON_RIDERS[`${monsterId}:${attackName}`];
+};
 export const allRiders = () => RIDERS;
 /**
  * Görev TE99: canavar save saldırısının (başarısızlıkta) verebileceği durumlar (süreli etki + rider): tür save avantajı
@@ -68,6 +75,7 @@ const bloodied = (c: Combatant) => c.hp <= c.maxHp / 2;
 function holds(when: When, mode: RollMode, actor: Combatant, target: Combatant, feet = 20): boolean {
   if (when === 'advantage') return mode === 'advantage';
   if (when === 'charge') return chargeHolds(actor, target, feet);
+  if (when === 'aberration') return (target.creatureType ?? '').toLowerCase() === 'aberration';
   return bloodied(when === 'selfBloodied' ? actor : target);
 }
 

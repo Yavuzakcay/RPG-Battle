@@ -214,6 +214,12 @@ export interface ActiveEffect {
   /** Görev AS1a (sürüm 77+): `saveDisVs` paket/imza/eşya/harita/itme kurtarmalarında da (`SaveCtx.genis`). */
   saveDisVsGenis?: true;
   checkDisSkill?: Array<{ skill?: string; ability?: Ability; when?: 'bright' | 'darkMap' | 'water' | 'settlement' }>;
+  /** Görev GEM-TAM Faz 1 (132+): beceri kontrolünde avantaj, `checkDisSkill` ile aynı koşullar (Alfa Sea Camouflage: suda Gizlen). */
+  checkAdvSkill?: Array<{ skill?: string; ability?: Ability; when?: 'bright' | 'darkMap' | 'water' | 'settlement' }>;
+  /** Görev GEM-TAM Faz 1 (132+): bu türdeki kurtarmalarda avantaj (`SaveCtx.kind`: `trap` harita tuzağı, `illusion` yanılsama büyüsü; Delta bağı). */
+  saveAdvKind?: string[];
+  /** Görev GEM-TAM Faz 1 (132+): bağlı ejderhanın (`sourceId`) d20 yeniden atma hakkı (Sigma bağı; kaynak ejderhada `gemBagYeniden`). */
+  gemReroll?: true;
   fallMult?: number;
   teleportEnds?: true;
   plantWalker?: true;
@@ -891,6 +897,10 @@ export interface Combatant {
   /** Kuyruk K53 S5: pasif auralardan (syncAuras): durum bağışıklığı, can yenileyemez, ölüm save dezavantajı. */
   auraImmune?: string[];
   auraNoHeal?: true;
+  /** Görev GEM-TAM Faz 1 (132+, `syncAuras`): pasif auradan AC eki (Alfa Attribute 20: 60 ft içindeki dostlar +2). */
+  auraAc?: number;
+  /** Görev GEM-TAM Faz 1 (132+, `syncAuras`): pasif aura ışınlanmayı engeller (Gamma Attribute 20: 60 ft içindeki düşmanlar). */
+  auraNoTeleport?: true;
   /** Görev KATALOG-GUC-TAM (109): pasif aura iyileşme çarpanı (`auraCore` `healMult`). */
   auraHealMult?: number;
   auraDeathDis?: true;

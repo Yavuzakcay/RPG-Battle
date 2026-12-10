@@ -36,6 +36,7 @@ import { burnEffect, enterHexEvents, isRiskyHex, mapEnterCost, ruleOf, stuckInBo
 import { islandOf, jumpPath, jumpRisk, lavaLine, lavaOver, rollJump } from './jumprisk';
 import { auraSlows, auraStepEvents, opportunityAttacks, withPos } from './features';
 import { deepWaterBlocks, isLiquidTile, waterWalks } from './deepWater';
+import { gemToprakBukme } from './gemImzaCore';
 import { yuzmeOn } from './yuzmeSurum';
 import { waterHexAt, swimTile } from './yuzme';
 import type { Rng } from '../rules/dice';
@@ -293,7 +294,7 @@ function moveCostFlat(state: BattleState, actor: Combatant, dyn?: AltRef): (h: O
 function moveCostInner(state: BattleState, actor: Combatant, dyn?: AltRef): (h: Offset, prev: Offset) => number | null {
   // Kuyruk K73c (sürüm 64+): yer altındaki (kazan) yalnız kazılabilir altıgenlerde, yaratıkların altından 1'er altıgen; batık
   // (derin suda eksi irtifa) yalnız derin su altıgenlerinde yürür.
-  if (k73cOn(state) && actor.burrowed) return (h, prev) => (diggable(state, h) && !cageCrossed(state, prev, h) ? 1 : null);
+  if (k73cOn(state) && actor.burrowed) return (h, prev) => (diggable(state, h, actor) && !cageCrossed(state, prev, h) ? 1 : null);
   const base0 = moveCostBase(state, actor, dyn);
   const base = k73cOn(state) && (actor.altitudeFt ?? 0) < 0 && !!actor.pos && terrainAt(state, actor.pos).rule === 'deepWater'
     ? (h: Offset, prev: Offset) => (terrainAt(state, h).rule === 'deepWater' ? base0(h, prev) : null) : base0;
@@ -400,6 +401,8 @@ function hexCostFn(state: BattleState, actor: Combatant, dyn?: AltRef): (h: Offs
   // KQ6-8 (sürüm 82): yüzücü canavar için su altıgenleri (derin, sığ, nehir) zorlu zemin değil.
   const swimmer = !!actor.swimFt && yuzmeOn(state);
   const freeMove = !!actor.effects?.some((e) => e.freeMove || e.burrow);
+  // Görev GEM-TAM Faz 1 (132+): Omega Toprak Bükme (yürüyerek): zorlu arazi yok, su/çukur/uçurum yok.
+  const earthBend = !flying && !aloft && gemToprakBukme(state, actor);
   // Kuyruk K54b: Mevzi İşareti / Yol aç / Kuşbakışı Plan: korunan altıgende zor zemin yok.
   const ward = groundWardFn(state, actor);
   // Kuyruk 19 (SRD Ice Walk): buz ve kar zemini zorlu arazi değil.
@@ -495,7 +498,9 @@ function hexCostFn(state: BattleState, actor: Combatant, dyn?: AltRef): (h: Offs
     const overTop = oF > 0 && t0.movement === 'blocked' && !t0.outOfBounds && !t0.flyersPass && oF >= obstacleTopFt(state, h, t0);
     // Kuyruk 19: Water Walk: sıvı zemin normal zemin gibi.
     // Kuyruk 19: Freedom of Movement: zorlu arazi etkilemez.
-    const free = freeMove || (!!ward && ward(h));
+    // GEM-TAM Faz 1 (132+): Toprak Bükme suya (sığ, derin, nehir) ve boşluğa (çukur; uçurum zaten kapalı) geçemez; batak çamur topraktır.
+    if (earthBend && ((isLiquidTile(t0) && t0.rule !== 'bog') || t0.rule === 'pitFall')) return null;
+    const free = freeMove || earthBend || (!!ward && ward(h));
     const t = (walker && isLiquidTile(t0)) || ((free || (iceWalk && (t0.char === 'i' || t0.char === 'q')) || (plantWalk && plantChar(t0.char)) || (swimmer && swimTile(t0.char)) || (!!easyTiles && easyTiles.has(t0.char))) && t0.movement === 'difficult') ? { ...t0, movement: 'normal' as const, ...(walker && isLiquidTile(t0) ? { rule: undefined } : {}) } : t0;
     const wall = (!!phase && t.movement === 'blocked' && !t.outOfBounds && !t.flyersPass && enterCost(t, flying) === null) || (squeeze && doorAt(h));
     const terrain = wall ? through : overTop || climbOver ? 1 : hov && t.movement === 'deadly' ? null : enterCost(t, flying);
@@ -905,7 +910,7 @@ export function underJumpProblem(state: BattleState, actor: Combatant, to: Offse
   const sub = submerged(state, actor);
   if (!sub && !actor.burrowed) return null;
   if (sub && terrainAt(state, to).rule !== 'deepWater') return `Batıkken yalnız derin suya atlanır (${hexLabel(to)}).`;
-  if (actor.burrowed && !diggable(state, to)) return `Yer altındayken yalnız kazılabilir zemine atlanır (${hexLabel(to)}).`;
+  if (actor.burrowed && !diggable(state, to, actor)) return `Yer altındayken yalnız kazılabilir zemine atlanır (${hexLabel(to)}).`;
   const other = occupantAt(state, to, actor.id, bandOf(actor));
   if (other) return `${hexLabel(to)} hücresi dolu (${other.name}, ${actor.altitudeFt ?? 0} ft).`;
   return null;

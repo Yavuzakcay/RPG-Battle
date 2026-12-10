@@ -22,6 +22,8 @@ export function teleportProblem(state: BattleState, actor: Combatant, to: Offset
   const why = placeProblem(state, to);
   if (why) return why;
   if (to.col === actor.pos.col && to.row === actor.pos.row) return 'Zaten oradasın.';
+  // Görev GEM-TAM Faz 1 (132+, `syncAuras`): Gamma Attribute 20 aurasındaki düşman ışınlanamaz.
+  if (actor.auraNoTeleport) return 'Işınlanma engelli (Gamma aurası).';
   // Kuyruk K69 (sürüm 53, çok altıgen): menzil gövdenin en yakın altıgeninden, varışta gövde sığmalı.
   const d = reachToHex(state, actor, to);
   if (d * 5 > spec.rangeFt) return `${hexLabel(to)} menzil dışında (en çok ${spec.rangeFt} ft).`;

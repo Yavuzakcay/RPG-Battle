@@ -6,6 +6,7 @@
  */
 import { ozelKapali, ozelOf } from './ozelCanavar';
 import { bossDengeLegendary } from './bossDenge';
+import { gemTamLegendary } from './gemTamEski';
 import { gucKimligi, k109Legendary } from './katalog109Data';
 import { k109LegendaryEvents } from './katalog109Leg';
 import { forcedMove, MOTION_VERSION } from './motion';
@@ -76,7 +77,7 @@ export function legendaryOf(state: BattleState, c: Combatant): LegendarySpec | n
   const id = formMonsterId(c);
   if (id && DATA.monsters[id]) {
     // Görev MONSTER-BOSS-DENGE (120): 119 ve altında değişen katalog bosslarının eski efsanevi kaydı.
-    const spec = bossDengeLegendary<LegendarySpec>(id, ruleVersion(state)) ?? (DATA.monsters[id] as LegendarySpec);
+    const spec = gemTamLegendary<LegendarySpec>(id, ruleVersion(state)) ?? bossDengeLegendary<LegendarySpec>(id, ruleVersion(state)) ?? (DATA.monsters[id] as LegendarySpec);
     if (spec.k19 && !globalRule(state, 'srdK19')) return null;
     // KAPSAM103: sürümlü eylemler (Weight of Years 103+) eski savaşta yok.
     const spec2 = spec.actions.some((a) => a.surum) ? { ...spec, actions: spec.actions.filter((a) => !a.surum || ruleVersion(state) >= a.surum) } : spec;

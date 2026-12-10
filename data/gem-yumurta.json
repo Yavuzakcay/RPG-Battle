@@ -1,0 +1,11 @@
+{
+  "_not": "Görev GEM-TAM Faz 1 (E4, Carrier's Imprint; kaynak harita/belgeler/KATALOG-F2-OZELLIKLER.md §6, TAS-EJDERHA-OZELLIK.md): mücevher yumurtasının çatlayacağı hat. Saf fonksiyon src/rules/gemEggLine.ts okur; Serüven/arayüz bağı yok (DECISIONS.md GEM-TAM-1 bağlanma noktası). `hizalanma`: hedef nokta (düzen +50 Yasal, −50 Kaotik; iyilik 0 Tarafsız; eksenler src/rules/alignment.ts ±50). `yetenekler`: baskın nitelikler ve ağırlıkları (Omega'nın ikincisi CHA ya da WIS: yarım ağırlıkla ikisi). Puan = hizalanma yakınlığı (0–1) + yetenek/beceri zarı payı (0–1); eşitlikte yalnız beceri zarlarının payı, sonra `sira`.",
+  "sira": ["sigma", "omega", "delta", "alpha", "gamma"],
+  "hatlar": {
+    "sigma": { "hizalanma": { "duzen": -50, "iyilik": 0 }, "etiket": "Chaotic Neutral", "yetenekler": { "cha": 1, "dex": 1 } },
+    "omega": { "hizalanma": { "duzen": -50, "iyilik": 0 }, "etiket": "Chaotic Neutral", "yetenekler": { "con": 1, "cha": 0.5, "wis": 0.5 } },
+    "delta": { "hizalanma": { "duzen": 50, "iyilik": 0 }, "etiket": "Lawful Neutral", "yetenekler": { "int": 1, "wis": 1 } },
+    "alpha": { "hizalanma": { "duzen": 50, "iyilik": 0 }, "etiket": "Lawful Neutral", "yetenekler": { "str": 1, "con": 1 } },
+    "gamma": { "hizalanma": { "duzen": 0, "iyilik": 0 }, "etiket": "True Neutral", "yetenekler": { "wis": 1, "int": 1 } }
+  }
+}

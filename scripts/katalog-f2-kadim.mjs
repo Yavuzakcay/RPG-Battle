@@ -40,9 +40,8 @@ const HATLAR = {
     ekVeri: [{ prone: {} }, { prone: {} }, { prone: {} }],
     // Rider tablosunda yazılmayan parça (109+ katalog-gucler.json `ekler` katmanında); yoksa ek tam ('uygulandı').
     ekEksik: ['itme (109: katalog-gucler ekler)', 'itme (109: katalog-gucler ekler)', 'itme ve konsantrasyon kaybı (109: katalog-gucler ekler)'],
-    // ALPHAZAR-HAREKET-SETI (kullanıcı kararı 2026-12-06): yalnız Kadim (Alphazar) nefesi buz; zar, DC, koni ve Recharge hattın eğrisinden aynen.
-    // Ek (hız yarı) data/katalog-gucler.json `ekler` (scripts/katalog-gucler.py). Bite eki, Elemental Pulse ve bağışıklık hattın türünde kalır.
-    kadimNefes: { hasar: 'cold', ek: { tr: ' ve hızı ejderhanın sonraki turunun başına dek yarıya iner', en: 'has its Speed halved until the start of the dragon\'s next turn' } },
+    // GEM-TAM Faz 1 (kural sürümü 132): ALPHAZAR-HAREKET-SETI'nin (127) Kadim buz nefesi geri alındı; Alphazar da Thunder Breath
+    // (itme + Prone + konsantrasyon kaybı). 131 ve altı eski kayıt data/gem-tam-eski.json'dan (Ice Breath).
     bag: { tr: 'Binicisine gök gürültüsü direnci verir; tepkisiyle bir müttefik saldırısı yapar.', en: 'Grants its rider Resistance to Thunder damage; it makes an ally attack as a Reaction.' },
     pasif: { tr: 'Taşıyıcının STR ya da CON puanı 20 olunca: Far Realm yaratıklarına +2d10 hasar, dostlara AC +2.', en: 'When the carrier\'s Strength or Constitution is 20: +2d10 damage against Far Realm creatures and +2 AC for allies.' },
   },
@@ -519,6 +518,12 @@ const STAGES = [
 // Genç: hepsi eğriden (efsanevi yok). Yetişkin ve Kadim: hepsi eğriden, tur hasarı × 1,15 (boss); Legendary Resistance 3 ve 4,
 // efsanevi eylem hakkı 3. HATLAR `evre` CR/AC/DC/zar değerleri 119 ve altındaki hâl (eski kayıt data/boss-denge-eski.json).
 const DENGE_CR = { sigma: ['5', '11', '18', '25'], omega: ['6', '12', '19', '26'], delta: ['6', '13', '20', '27'], alpha: ['7', '14', '21', '28'], gamma: ['8', '15', '22', '29'] };
+// GEM-TAM Faz 1 (kural sürümü 132; kullanıcı kararı 2026-12-10): Kadim CR'leri sabit 26–30 (Sigmazar 26, Omegazar 27, Deltazar 28,
+// Alphazar 29, Gammazar 30); CR kaydırması (data/boss-cr-ayar.json) Kadim'e uygulanmaz. Değerler eğriden; LR 4, efsanevi hak 3 aynı.
+// Yavru/Genç/Yetişkin CR'leri değişmedi. 131 ve altı eski kayıt data/gem-tam-eski.json'dan.
+const KADIM_CR = { sigma: '26', omega: '27', delta: '28', alpha: '29', gamma: '30' };
+/** Evrenin ayarlı CR'si (dize). */
+const crOf = (hat, i) => (i === 3 ? KADIM_CR[hat] : crAyar(HATLAR[hat].kimlik[i], DENGE_CR[hat][i]));
 const LR = [0, 0, 3, 4];
 const exact = (d) => { const m = /^(\d+)d(\d+)(?:\+(\d+))?$/.exec(d); return (Number(m[1]) * (Number(m[2]) + 1)) / 2 + Number(m[3] ?? 0); };
 const dice = (target, die, flat) => `${Math.max(1, Math.round((target - flat) / ((die + 1) / 2)))}d${die}${flat ? `+${flat}` : ''}`;
@@ -526,7 +531,7 @@ const cap = (s) => s[0].toUpperCase() + s.slice(1);
 export const TURETILEN = [];
 /** Evre başına CR aralığı (ayarlı CR'lerden; DENGE-DEVAM): "7–11" gibi. */
 const EVRE_CR = [0, 1, 2, 3].map((i) => {
-  const v = Object.entries(DENGE_CR).map(([h, l]) => Number(crAyar(HATLAR[h].kimlik[i], l[i])));
+  const v = Object.keys(DENGE_CR).map((h) => Number(crOf(h, i)));
   const lo = Math.min(...v), hi = Math.max(...v);
   return lo === hi ? `${lo}` : `${lo}–${hi}`;
 });
@@ -534,9 +539,9 @@ const EVRE_CR = [0, 1, 2, 3].map((i) => {
 function gemDragon(hat, i) {
   const H = HATLAR[hat], S = STAGES[i], j = Math.min(i, 2);
   // MONSTER-BOSS-DENGE Bölüm 5 (DENGE-DEVAM): CR kaydırması (data/boss-cr-ayar.json); bütün değerler ayarlı CR'nin eğrisinden.
-  const kaydir = AYAR[H.kimlik[i]] ?? 0;
-  const cr = crAyar(H.kimlik[i], DENGE_CR[hat][i]);
-  if (i > 0 && Number(crAyar(H.kimlik[i - 1], DENGE_CR[hat][i - 1])) >= Number(cr)) throw new Error(`${hat}: evre sırası bozuldu (${H.kimlik[i - 1]} ≥ ${H.kimlik[i]})`);
+  const kaydir = i === 3 ? 0 : AYAR[H.kimlik[i]] ?? 0;
+  const cr = crOf(hat, i);
+  if (i > 0 && Number(crOf(hat, i - 1)) >= Number(cr)) throw new Error(`${hat}: evre sırası bozuldu (${H.kimlik[i - 1]} ≥ ${H.kimlik[i]})`);
   const C = egri(cr, { boss: i >= 2 });
   const E = { ...H.evre[j], cr, ac: C.ac, dc: C.dc };
   const id = H.kimlik[i];
@@ -568,14 +573,12 @@ function gemDragon(hat, i) {
   const claw = melee(clawName, bonus, clawDice, 'slashing', S.reach, 2);
   const adult = i >= 2;
   const tail = adult ? melee('Tail', bonus, biteDice, 'bludgeoning', 20, 0) : null;
-  // ALPHAZAR-HAREKET-SETI: Kadim evrede hattın nefes türü `kadimNefes` ile değişebilir (yalnız Alfa: Ice Breath).
-  const KN = i === 3 ? H.kadimNefes : undefined;
-  const btype = KN?.hasar ?? type, trB = TR_TUR[btype];
-  const breathName = KN ? (btype === 'cold' ? 'Ice Breath' : `${EN_TUR(btype)} Breath`) : `${EN_TUR(type)} Breath`;
-  const ekVeri = KN ? null : H.ekVeri[j];
+  const btype = type, trB = TR_TUR[btype];
+  const breathName = `${EN_TUR(type)} Breath`;
+  const ekVeri = H.ekVeri[j];
   // Nefes ekinin tamamı savaşta: saldırı eki + 109+ katalog-gucler `ekler` (ya da ek yalnız saldırı eki tablosunda ve eksiği yok).
   const katmanli = !!KATALOG_GUC[id]?.ekler?.[breathName] || (!!ekVeri && !H.ekEksik?.[j]);
-  const ek = KN?.ek ?? H.ek[j];
+  const ek = H.ek[j];
   const breath = saveAttack(breathName, { ability: E.yet, dc: E.dc, dice: zar, type: btype, recharge: 5,
     area: { shape: 'cone', sizeFt: S.cone, origin: 'self', targets: 'all' }, failText: `the target ${ek.en}` });
   const sonra = adult ? H.sonra : undefined;
@@ -585,11 +588,22 @@ function gemDragon(hat, i) {
   const hiz = H.hiz;
   const walk = hiz.yurume[j], fly = hiz.ucus?.[j], swim = hiz.yuzme?.[j], climb = hiz.tirmanma?.[j];
   TURETILEN.push({ id, cr: E.cr, bonus, T, hp, nefes: zar, bite: `${biteDice} + ${elem} ${type}`, claw: clawDice, ...(adult ? { tail: biteDice, sweep: clawDice, pulse: pulseDice } : {}) });
+  // GEM-TAM Faz 1 (132): Alfa Yetişkin/Kadim Attribute 20: Far Realm (Aberration) yaratıklarına +2d10 (hattın türünde) bütün yakın dövüş vuruşlarında.
+  const farRealmOn = hat === 'alpha' && adult;
+  const farRealm = (ek) => (farRealmOn ? { ...(ek ?? {}), conditional: [{ dice: '2d10', type, when: 'aberration' }] } : ek);
+  // GEM-TAM Faz 1: sabit HP'ye uyan can zarı ifadesi (boyut zarı; N = HP / (zar ortalaması + CON), artı sabit).
+  const hdie = { M: 8, L: 10, H: 12, G: 20 }[S.size];
+  const hdn = Math.max(1, Math.round(hp / ((hdie + 1) / 2 + mod(ab.con))));
+  const hdk = hp - Math.floor(hdn * (hdie + 1) / 2);
+  const hpZar = `${hdn}d${hdie}${hdk ? (hdk > 0 ? ` + ${hdk}` : ` − ${-hdk}`) : ''}`;
   const features = [
     ['trait', 'Carrier\'s Imprint', `${renk} ${H.tip.tr}. Yumurta, Taşıyıcı'nın hizalanma kararlarına (${H.eksen.tr}) ve en sık kullandığı yetenek ve beceri zarlarına (baskın ${H.baskin.map((a) => a.toUpperCase()).join(' + ')}) göre bu hatta çatlar. Nefes kurtarma DC'si Taşıyıcı'nın baskın niteliğine göre ölçeklenir. Evreler: Yavru (1×1, CR ${EVRE_CR[0]}) → Genç (2×2, CR ${EVRE_CR[1]}) → Yetişkin (3×3, CR ${EVRE_CR[2]}, 3 efsanevi eylem hakkı) → Kadim (4×4, CR ${EVRE_CR[3]}, 3 efsanevi eylem hakkı).`,
       `${H.ad.en} line (${H.renk.en}) ${H.tip.en}. The egg hatches into this line based on its Carrier's alignment choices (${H.eksen.en}) and most used ability and skill rolls (dominant ${H.baskin.map((a) => a.toUpperCase()).join(' + ')}). The breath save DC scales with the Carrier's dominant ability. Stages: Wyrmling (1×1, CR ${EVRE_CR[0]}) → Young (2×2, CR ${EVRE_CR[1]}) → Adult (3×3, CR ${EVRE_CR[2]}, 3 Legendary Action uses) → Ancient (4×4, CR ${EVRE_CR[3]}, 3 Legendary Action uses).`],
     ...(H.amfibi ? [['trait', 'Amphibious', 'Hem havada hem suda soluyabilir.', 'It can breathe air and water.'],
       ['trait', 'Sea Camouflage', 'Sudayken gizlenme (Stealth) kontrollerinde avantajlıdır.', 'It has Advantage on Dexterity (Stealth) checks while in water.']] : []),
+    // GEM-TAM Faz 1 (132): Omega yürümez; yürüme hızı Toprak Bükme (zorlu arazi yok, su/boşluk yok; kazma imzası ayrı).
+    ...(hat === 'omega' ? [['trait', 'Earth Bending', `Yürümez: altındaki toprağı bükerek yüzeyde kayar (Toprak Bükme ${walk} ft; zorlu araziyi yok sayar, taş zeminde de çalışır, suya, derin suya ve boşluğa geçemez) ya da kazarak yer altında ilerler.`,
+      `It doesn't walk: it bends the earth beneath it to glide along the surface (Earth Bending ${walk} ft; ignores Difficult Terrain, works on stone, can't cross water, deep water, or chasms) or burrows underground.`]] : []),
     ...(H.suzulme ? [['trait', 'Wingless Flight', 'Kanatsız uçar ve havada süzülür (hover).', 'It flies without wings and can hover.']] : []),
     ...(i === 1 ? [['trait', 'Mount Bond', `Uçan ya da yüzen binek olarak Taşıyıcı'yı taşır. ${H.bag.tr}`, `It carries its Carrier as a mount. ${H.bag.en}`]] : []),
     ...(LR[i] ? [['trait', `Legendary Resistance (${LR[i]}/Day)`, `Başarısız olduğu kurtarma zarını başarılı sayar (günde ${LR[i]} kez).`, `If the dragon fails a saving throw, it can choose to succeed instead (${LR[i]}/Day).`]] : []),
@@ -619,15 +633,14 @@ function gemDragon(hat, i) {
     unsupported: [
       `Boyut: ${['1×1 = Medium', '2×2 = Large (3 altıgen)', '3×3 = Huge (7 altıgen)', '4×4 = Gargantuan (19 altıgen)'][i]}; çok altıgen yalnız multiHex açıkken`,
       ...(climb || H.suzulme ? [`Hız: ${[climb ? `Climb ${climb} ft` : '', H.suzulme ? 'Hover' : ''].filter(Boolean).join(', ')} (motorda yok)`] : []),
-      'Trait: Carrier\'s Imprint (yumurta kuluçka sistemi ve Taşıyıcı\'ya göre Save DC ertelendi; DC kayıtta sabit)',
-      ...(H.amfibi ? ['Trait: Sea Camouflage (suda gizlenme avantajı)'] : []),
-      ...(i === 1 ? ['Trait: Mount Bond (binek bağı ve binicinin kazanımları)'] : []),
-      ...(adult ? ['Trait: Attribute 20 Lock (Taşıyıcı\'nın nitelik pasifi)'] : []),
+      // GEM-TAM Faz 1 (132): Sea Camouflage, Mount Bond ve Attribute 20 Lock savaşta çalışır (katalog-gucler s132, src/battle/gemTam.ts).
+      'Trait: Carrier\'s Imprint (yumurta hattı ve Taşıyıcı DC\'si yalnız saf fonksiyon: src/rules/gemEggLine.ts; Serüven bağı yok, düşman sürümünde DC kayıtta sabit)',
+      'Diller: kaynakta yok; yalnız Draconic varsayıldı (⚠)',
       ...(katmanli ? [] : [`${breathName}: ${ek.tr.replace(/^, /, '').replace(/^ ve /, '')} — yalnız veriyle bağlanan durumlar uygulanır`]),
       `Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/${clawName}${adult ? '/Tail, Body Sweep/Wing Buffet, Elemental Pulse' : ''}, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar`,
     ],
-    riders: { Bite: bite.ek, ...(ekVeri ? { [breathName]: { ...ekVeri, ...(H.ekEksik?.[j] && !katmanli ? { status: 'kısmen', unsupported: H.ekEksik[j] } : { status: 'uygulandı' }) } } : {}) },
-    dex: { type: 'dragon', alignment: H.hizalanma, conditionImmunities: [], ...(climb ? { tirmanma: climb } : {}), ...(H.suzulme ? { suzulme: true } : {}) },
+    riders: { Bite: farRealm(bite.ek), ...(farRealmOn ? { [clawName]: farRealm(claw.ek), Tail: farRealm(tail?.ek) } : {}), ...(ekVeri ? { [breathName]: { ...ekVeri, ...(H.ekEksik?.[j] && !katmanli ? { status: 'kısmen', unsupported: H.ekEksik[j] } : { status: 'uygulandı' }) } } : {}) },
+    dex: { type: 'dragon', alignment: H.hizalanma, conditionImmunities: [], hpZar, diller: ['Draconic'], ...(hat === 'omega' ? { toprakBukme: true } : {}), ...(climb ? { tirmanma: climb } : {}), ...(H.suzulme ? { suzulme: true } : {}) },
     ...(adult ? { efsanevi: { uses: 3, srd: 'KATALOG-F2 (KATALOG-F2-OZELLIKLER.md §6): Yetişkin ve Kadim Efsanevi Eylem hakkı 3/tur (MONSTER-BOSS-DENGE, kural sürümü 120; önce 2); SRD 5.2.1: her eylem 1 hak; değerler türetildi', actions: [
       { id: 'tail', tr: 'Kuyruk', en: 'Tail', kind: 'strike', attack: 'Tail', ...(H.kuyrukTurdaBir ? { oncePerTurn: true } : {}) },
       { id: slug(sweepName), tr: H.kanatsiz ? 'Gövde Savuruşu' : 'Kanat Darbesi', en: sweepName, kind: 'save', oncePerTurn: true, save: 'dex', dc: E.dc, area: { shape: 'emanation', sizeFt: 10, origin: 'self' }, damage: clawDice, damageType: 'bludgeoning', conditions: ['Prone'] },

@@ -73,12 +73,15 @@ export const attackRiders: Record<string, unknown> = {};
 export const monsterSpells: Record<string, unknown> = {};
 /** Görev MONSTER-BOSS-DENGE: değişen katalog bosslarının 119 ve altındaki kaydı ve efsanevi eylemleri (`data/boss-denge-eski.json`; `battle/bossDenge.ts`). */
 export const bossDengeEski: { canavarlar: Record<string, Monster>; efsanevi: Record<string, unknown> } = { canavarlar: {}, efsanevi: {} };
+/** Görev GEM-TAM Faz 1: 20 taş ejderhanın 131 ve altındaki kaydı ve efsanevi eylemleri (`data/gem-tam-eski.json`; `battle/gemTamEski.ts`). */
+export const gemTamEski: { canavarlar: Record<string, Monster>; efsanevi: Record<string, unknown> } = { canavarlar: {}, efsanevi: {} };
 let monstersLoading: Promise<Monster[]> | null = null;
 export const monstersLoaded = () => monsters.length > 0;
 export function loadMonsters(): Promise<Monster[]> {
   monstersLoading ??= Promise.all([import('../../data/monsters.json'), import('../../data/attack-riders.json'), import('../../data/canavar-buyuleri.json'), import('../../data/bosslar-muhur.json'),
     import('../../data/canavarlar-kadim.json'), import('../../data/boss-denge-eski.json'), import('../../data/canavarlar-yeni.json'),
-    import('../../data/canavarlar-fuzyon.json')]).then(([m, r, sp, k, kd, be, yn, fz]) => {
+    import('../../data/canavarlar-fuzyon.json'), import('../../data/gem-tam-eski.json')]).then(([m, r, sp, k, kd, be, yn, fz, ge]) => {
+    Object.assign(gemTamEski, { canavarlar: (ge.default as unknown as typeof gemTamEski).canavarlar, efsanevi: (ge.default as unknown as typeof gemTamEski).efsanevi });
     Object.assign(bossDengeEski, { canavarlar: (be.default as unknown as typeof bossDengeEski).canavarlar, efsanevi: (be.default as unknown as typeof bossDengeEski).efsanevi });
     if (monsters.length === 0) monsters.push(...(m.default as Monster[]));
     Object.assign(monsterSpells, sp.default);
