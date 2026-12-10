@@ -1306,10 +1306,11 @@
     {
       "id": "young-bronze-dragon",
       "ad": "Bronz ejderha (Genç, SRD)",
-      "senaryo": "k29-col-gemi-enkazi",
+      "senaryo": "k36-iskele",
       "seviye": 7,
       "normal": {
-        "young-bronze-dragon": 1
+        "young-bronze-dragon": 1,
+        "bronze-dragon-wyrmling": 5
       },
       "kolay": {
         "young-bronze-dragon": 1
@@ -1322,10 +1323,10 @@
     {
       "id": "adult-bronze-dragon",
       "ad": "Bronz ejderha (Yetişkin, SRD)",
-      "senaryo": "k29-col-gemi-enkazi",
+      "senaryo": "k36-iskele",
       "seviye": 13,
       "normal": {
-        "adult-bronze-dragon": 1
+        "adult-bronze-dragon": 2
       },
       "kolay": {
         "adult-bronze-dragon": 1
@@ -1338,10 +1339,12 @@
     {
       "id": "ancient-bronze-dragon",
       "ad": "Bronz ejderha (Kadim, SRD)",
-      "senaryo": "k29-col-gemi-enkazi",
+      "senaryo": "k36-iskele",
       "seviye": 20,
       "normal": {
-        "ancient-bronze-dragon": 1
+        "ancient-bronze-dragon": 1,
+        "adult-bronze-dragon": 1,
+        "young-bronze-dragon": 2
       },
       "kolay": {
         "ancient-bronze-dragon": 1
@@ -1504,7 +1507,8 @@
       "senaryo": "k29-buzul-tapinak",
       "seviye": 7,
       "normal": {
-        "young-silver-dragon": 1
+        "young-silver-dragon": 1,
+        "silver-dragon-wyrmling": 3
       },
       "kolay": {
         "young-silver-dragon": 1
@@ -1520,7 +1524,8 @@
       "senaryo": "k29-buzul-tapinak",
       "seviye": 13,
       "normal": {
-        "adult-silver-dragon": 1
+        "adult-silver-dragon": 1,
+        "young-silver-dragon": 1
       },
       "kolay": {
         "adult-silver-dragon": 1
