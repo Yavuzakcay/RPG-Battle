@@ -103,7 +103,7 @@ describe('uçuş (Fly, Levitate)', () => {
     const a = A(r.state);
     expect(flySpeed(a)).toBe(60);
     expect(isAirborne(a)).toBe(true);
-    expect(speedHexes(a)).toBe(12);
+    expect(speedHexes(a, state)).toBe(12);
     expect(moveCostFn(r.state, a)(o(5, 3), o(4, 3))).toBe(1);
     expect(moveCostFn(state, A(state))(o(5, 3), o(4, 3))).toBe(2);
     expect(statusIcons(a).map((x) => x.key)).toContain('flying');
@@ -116,7 +116,7 @@ describe('uçuş (Fly, Levitate)', () => {
     const { state } = arena({ spellNames: ['Levitate'] }, {}, { v: 40 }); // S2 öncesi: hız 0 (S2'de tutunarak yarım hız, s2spells.test)
     const r = ok(cast(state, { spellName: 'Levitate', targetIds: ['B'] }, pad([20, 2])));
     expect(isAirborne(B(r.state))).toBe(true);
-    expect(speedHexes(B(r.state))).toBe(0);
+    expect(speedHexes(B(r.state), state)).toBe(0);
     const saved = ok(cast(state, { spellName: 'Levitate', targetIds: ['B'] }, pad([20, 19])));
     expect(isAirborne(B(saved.state))).toBe(false);
   });
@@ -132,7 +132,7 @@ describe('Exhaustion (SRD 5.2.1)', () => {
     const r = ok(execute(state, { type: 'set_exhaustion', targetId: 'A', level: 2 }, GM, pad()));
     const a = A(r.state);
     expect(a.exhaustion).toBe(2);
-    expect(speedHexes(a)).toBe(4);
+    expect(speedHexes(a, state)).toBe(4);
     expect(attackDice(a)).toContainEqual(expect.objectContaining({ label: 'Exhaustion 2', die: '4', sign: -1 }));
     const save = resolveSave({ extra: saveDice(a), modifier: 0, dc: 10, mode: 'normal' }, scripted([20, 12]));
     expect(save.total).toBe(8);
@@ -165,10 +165,10 @@ describe('diğer büyüler', () => {
     const { state } = arena({ spellNames: ['Haste', 'Slow', 'Barkskin', 'Mage Armor'], speed: 30, ac: 12, modifiers: { str: 0, dex: 3, con: 0, int: 0, wis: 0, cha: 0 } }, { ac: 14, speed: 30 });
     const h = ok(cast(state, { spellName: 'Haste', targetIds: ['A'] }));
     expect(effectiveAc(h.state, A(h.state))).toBe(14);
-    expect(speedHexes(A(h.state))).toBe(12);
+    expect(speedHexes(A(h.state), state)).toBe(12);
     const sl = ok(cast(state, { spellName: 'Slow', targetIds: ['B'] }, pad([20, 2])));
     expect(effectiveAc(sl.state, B(sl.state))).toBe(12);
-    expect(speedHexes(B(sl.state))).toBe(3);
+    expect(speedHexes(B(sl.state), state)).toBe(3);
     const bk = ok(cast(state, { spellName: 'Barkskin', targetIds: ['A'] }));
     expect(effectiveAc(bk.state, A(bk.state))).toBe(17);
     const ma = ok(cast(state, { spellName: 'Mage Armor', targetIds: ['A'] }));
@@ -194,7 +194,7 @@ describe('diğer büyüler', () => {
     const fl = ok(cast(state, { spellName: 'False Life', targetIds: ['A'], slotLevel: 2 }, pad([4, 2], [4, 3])));
     expect(A(fl.state).tempHp).toBe(2 + 3 + 4 + 5);
     const ls = ok(cast(state, { spellName: 'Longstrider', targetIds: ['A'] }));
-    expect(speedHexes(A(ls.state))).toBe(8);
+    expect(speedHexes(A(ls.state), state)).toBe(8);
     const ms = ok(cast(state, { spellName: 'Mind Spike', targetId: 'B' }, pad([20, 2], [8, 4], [8, 4], [8, 4])));
     expect(ms.events.find((e) => e.type === 'save_resolved')).toMatchObject({ success: false, appliedDamage: 12, damageType: 'psychic' });
   });

@@ -40,7 +40,7 @@ type M = Spell['mechanics'] & {
 };
 const on = (s: BattleState) => !!globalRule(s, 'spells69');
 const hexOf = (c: Combatant) => c.pos as Offset;
-const ft = (a: Combatant, b: Combatant, S: HexScaleSrc = null) => (a.pos && b.pos ? hexToFt(distance(a.pos, b.pos), S) : Infinity);
+const ft = (a: Combatant, b: Combatant, S: HexScaleSrc) => (a.pos && b.pos ? hexToFt(distance(a.pos, b.pos), S) : Infinity);
 
 /** 6.+ seviye büyü yapılabilir mi (anahtar; Antimagic Field içinde büyü yok). */
 export function spells69Problem(state: BattleState, actor: Combatant, spell: Spell): string | null {

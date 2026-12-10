@@ -83,7 +83,7 @@ export function pickArea(state: BattleState, actor: Combatant, spec: AreaTargetS
     if (wall) return fail(`Nokta görülemiyor: arada ${wall} var.`);
   }
   const origin = spec.origin === 'point' && aim ? aim : actor.pos;
-  const hexes = areaHexes(spec, actor.pos, aim, size);
+  const hexes = areaHexes(spec, actor.pos, aim, size, state);
   // Görev A6: çok altıgenli yaratık gövdesinin bir altıgeni alandaysa etkilenir.
   const inArea = (c: Combatant) => c.pos !== null && bodyOf(state, c).some((b) => hexes.some((h) => sameHex(h, b)));
   const reached = Object.values(state.combatants)

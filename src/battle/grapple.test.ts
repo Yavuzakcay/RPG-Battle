@@ -112,7 +112,7 @@ describe('yere düşme (Prone) ve ayağa kalkma', () => {
   it('kalkmak hızın yarısını harcar; yürürken kendiliğinden kalkar; yerdeyken yakın saldırı avantajlı', () => {
     const s = field([monster('wolf', 'W'), hero()], { W: o(5, 3), A: o(5, 2) });
     const down = endTurn(hit(s, 'W', 'Bite', scripted([20, 15])).state, 'W', GM).state;
-    expect(standUpCost(down.combatants.A as Combatant)).toBe(3);
+    expect(standUpCost(down.combatants.A as Combatant, null)).toBe(3);
     const up = run(down, { type: 'stand_up', actorId: 'A' }, P1);
     expect(up.state.combatants.A).toMatchObject({ movementUsed: 3, conditions: [] });
     expect(execute(up.state, { type: 'stand_up', actorId: 'A' }, P1, scripted()).ok).toBe(false);

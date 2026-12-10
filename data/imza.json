@@ -3303,7 +3303,7 @@
    "ozel": "isaret",
    "param": {
     "menzilFt": 60,
-    "enCokHex": 3,
+    "enCokFt": 15,
     "sure": 10,
     "saveBonus": 1
    },
@@ -3327,7 +3327,7 @@
    "ozel": "duvar",
    "param": {
     "menzilFt": 60,
-    "enCokHex": 3,
+    "enCokFt": 15,
     "sure": 10,
     "engel": "cizili-duvar"
    },

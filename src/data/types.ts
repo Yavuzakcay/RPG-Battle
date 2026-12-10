@@ -480,7 +480,8 @@ export interface SpellMechanics {
   illusionAt?: boolean;
   /** Kuyruk S2: alandan altıgen çıkarılabilir (Plant Growth `cast_spell.excludeHexes`). */
   excludable?: boolean;
-  /** Kuyruk S2: serbest duvar yolu (Wind Wall `cast_spell.targetHexes`, en çok N altıgen). */
+  /** Kuyruk S2: serbest duvar yolu (Wind Wall `cast_spell.targetHexes`). PR-B3: uzunluk ft (`wallPathFt`, okuyan `freeShape.ts` `wallPathOf`); `wallPath` eski 5 ft altıgen. */
+  wallPathFt?: number;
   wallPath?: number;
   /** Kuyruk S2: Flaming Sphere engel/çukur ve yanıcı nesne tutuşturma. */
   sphereTerrain?: boolean;

@@ -79,7 +79,7 @@ describe('geniş haritalar', () => {
     }
     // Alan geometrisi büyük ızgarada kenara taşmadan (31×17 köşesinde 20 ft küre).
     const big = getMap('orman-yolu');
-    const corner = areaHexes({ shape: 'sphere', sizeFt: 20, origin: 'point' }, { col: 30, row: 16 }, { col: 30, row: 16 }, big.size);
+    const corner = areaHexes({ shape: 'sphere', sizeFt: 20, origin: 'point' }, { col: 30, row: 16 }, { col: 30, row: 16 }, big.size, null);
     expect(corner.length).toBeGreaterThan(5);
     for (const h of corner) { expect(h.col).toBeLessThan(31); expect(h.row).toBeLessThan(17); }
   });

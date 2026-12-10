@@ -1,6 +1,8 @@
 /** Karakter formundan ve canavar şablonundan savaşçı oluşturma, savaşı başlatma. */
+import { hexV2On } from './hexV2Surum';
 import ayakIzi from '../../data/ayak-izi.json';
 import { HEX_FEET_DEFAULT, dataFt } from '../rules/hexScale';
+import { gargantuanFits } from '../rules/footprint';
 import { bossDengeMonster } from './bossDenge';
 import { gemTamMonster } from './gemTamEski';
 import { withSakatlikMarks } from './sakatlik';
@@ -886,12 +888,12 @@ export function civilianCombatant(index: number, stats: { hp: number; ac: number
  * Herkes için initiative atar, sıralar ve ilk durumu "battle_started" olayı olarak döndürür.
  * Harita verilirse savaş kurulum aşamasında başlar ve ortam haritadan gelir.
  */
-/** Kuyruk 43: Gargantuan'ın 19 altıgeni yalnızca orta/geniş haritada (en az 21×11). */
+/** Kuyruk 43: Gargantuan'ın 19 altıgeni yalnızca orta/geniş haritada (en az 21×11; V2-HARITA B3: fiziksel sınır, 3 ft'te 35×18). */
 /** Görev V2-HARITA B2: çok altıgen varsayılan açık mı (`data/ayak-izi.json` `cokAltigenVarsayilan`; 5 ft haritada hayır). */
 const multiHexDefault = (hexFeet: number | undefined): boolean => hexFeet !== undefined && (ayakIzi.cokAltigenVarsayilan as number[]).includes(hexFeet);
 
-function multiHexWide(map: { tiles?: string[] }): boolean {
-  return (map.tiles?.length ?? 0) >= 11 && (map.tiles?.[0]?.length ?? 0) >= 21;
+function multiHexWide(map: { tiles?: string[] }, hexFeet: number | undefined): boolean {
+  return gargantuanFits({ cols: map.tiles?.[0]?.length ?? 0, rows: map.tiles?.length ?? 0 }, { hexFeet });
 }
 
 /**
@@ -952,7 +954,8 @@ export function startBattle(
       if (opts.map.weatherIndoor) map.weatherIndoor = true;
     }
     env = environmentFor(m, variant.id);
-    hexFeet = m.hexFeet;
+    // PR-B3: haritanın altıgen genişliği yalnız 133+ savaşta (132 ve altı 5 ft).
+    hexFeet = hexV2On({ kuralSurumu: opts.kuralSurumu ?? defaultRuleVersion() }) ? m.hexFeet : undefined;
     if (opts.goals === undefined && m.goals) goals = goalsFromData(m.goals);
     groups = groupsFrom(m.groups, opts.groupStates);
     const objective = variant.rules.find((r) => r.id === 'objective');
@@ -1077,7 +1080,7 @@ export function startBattle(
     ...(opts.flags?.length ? { flags: [...opts.flags] } : {}),
     ...(opts.yz ? { yz: opts.yz } : {}),
     ...(hexFeet !== undefined && hexFeet !== HEX_FEET_DEFAULT ? { hexFeet } : {}),
-    ...((opts.multiHex ?? multiHexDefault(hexFeet)) && map ? { multiHex: true, ...(multiHexWide(map) ? {} : { multiHexMax: 'H' as const }) } : {}),
+    ...((opts.multiHex ?? multiHexDefault(hexFeet)) && map ? { multiHex: true, ...(multiHexWide(map, hexFeet) ? {} : { multiHexMax: 'H' as const }) } : {}),
     // Görev Y1: yüzey etkileşimi varsayılan açık; yalnızca kapatılınca yazılır.
     ...(opts.yuzeyEtkilesimi === false ? { yuzeyEtkilesimi: false } : {}),
     // Kuyruk 16 K16E: kural sürümü (1 yazılmaz: eski durumla bit bit aynı).

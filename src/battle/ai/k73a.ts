@@ -92,7 +92,7 @@ export function riseFt(state: BattleState, actor: Combatant, foes: Combatant[]):
     const r = Math.max(1, Math.floor(ftToHex(m.reachFt, state)));
     // Dikey erişim düzeyi (prizma düzeyi 5 ft; altıgen ölçeğinden bağımsız).
     const rLvl = Math.max(1, Math.floor(m.reachFt / 5));
-    if (distance(f.pos, pos) > speedHexes(f) + r) continue;
+    if (distance(f.pos, pos) > speedHexes(f, state) + r) continue;
     need = Math.max(need, bandOf(f).hi + rLvl + 1);
   }
   if (need < 0) return null;
@@ -103,13 +103,13 @@ export function riseFt(state: BattleState, actor: Combatant, foes: Combatant[]):
 }
 
 /** Bitişik ya da erişimindeki bir düşman yükselmede fırsat saldırısı yapabilir mi (yaklaşık: yatay 2 altıgen içinde). */
-export function engaged(actor: Combatant, foes: Combatant[]): boolean {
+export function engaged(state: Pick<BattleState, 'hexFeet'>, actor: Combatant, foes: Combatant[]): boolean {
   if (!actor.pos) return false;
   const pos = actor.pos;
   return foes.some((f) => {
     if (!f.pos || f.hp <= 0) return false;
     const m = meleeOf(f);
-    const r = m ? Math.max(1, Math.floor(ftToHex(m.reachFt, null))) : adjacentHexes(null);
+    const r = m ? Math.max(1, Math.floor(ftToHex(m.reachFt, state))) : adjacentHexes(state);
     return distance(f.pos, pos) <= r;
   });
 }

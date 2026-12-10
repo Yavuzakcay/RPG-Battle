@@ -32,7 +32,7 @@ export function executeRage(state: BattleState, actor: Combatant): CommandResult
   // Kuyruk 18 H3 (kural sürümü 14, anahtarlar `instinctivePounce`, `mindlessRageClear`): Instinctive Pounce: Rage'e
   // girerken hızın yarısı kadar ek hareket (bu turda kullanılır; SRD'de bonus eylemin parçası). Mindless Rage: girişte
   // var olan Charmed ve Frightened biter.
-  const pounce = actor.traits?.includes('instinctive-pounce') && globalRule(state, 'instinctivePounce') ? Math.floor(speedHexes(actor) / 2) : 0;
+  const pounce = actor.traits?.includes('instinctive-pounce') && globalRule(state, 'instinctivePounce') ? Math.floor(speedHexes(actor, state) / 2) : 0;
   const cleared = actor.traits?.includes('mindless-rage') && globalRule(state, 'mindlessRageClear')
     ? actor.conditions.filter((c) => c === 'Charmed' || c === 'Frightened') : [];
   return finish(state, [

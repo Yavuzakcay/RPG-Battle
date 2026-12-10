@@ -281,11 +281,11 @@
      "trees": {
       "agac1": {
        "dir": "SE",
-       "length": 5
+       "lengthFt": 25
       },
       "agac2": {
        "dir": "S",
-       "length": 4
+       "lengthFt": 20
       }
      },
      "note": "Kuyruk 24: devrilebilir ağaçlar STR (Athletics) DC 15 ya da HP'si bitince kuraldaki yöne devrilir; hattakiler DEX DC 13 (2d6, başarıda yarım). Gövde yarım siper (k); agac1 uçurumu tek altıgende (9,2) keser: orası geçit (p)."
@@ -415,11 +415,11 @@
      "trees": {
       "agac1": {
        "dir": "SE",
-       "length": 5
+       "lengthFt": 25
       },
       "agac2": {
        "dir": "S",
-       "length": 4
+       "lengthFt": 20
       }
      },
      "note": "Kuyruk 24: devrilebilir ağaçlar STR (Athletics) DC 15 ya da HP'si bitince kuraldaki yöne devrilir; hattakiler DEX DC 13 (2d6, başarıda yarım). Gövde yarım siper (k); agac1 uçurumu tek altıgende (9,2) keser: orası geçit (p)."

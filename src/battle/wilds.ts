@@ -289,7 +289,8 @@ export function executeWildsUse(state: BattleState, actor: Combatant, objectId: 
     const step = AXIAL_DIRECTIONS[dir] as { q: number; r: number };
     const line: Offset[] = [];
     let a = offsetToAxial(obj.at);
-    for (let i = 0; i < num(r.length, 4); i++) { a = addAxial(a, step); line.push(axialToOffset(a)); }
+    // PR-B3: hat uzunluğu ft (`lengthFt`; eski ezme `length` altıgen kazanır).
+    for (let i = 0; i < (dataHexes(r, 'lengthFt', state, 'length') ?? hexesWithin(20, state)); i++) { a = addAxial(a, step); line.push(axialToOffset(a)); }
     const events: BattleEvent[] = [{ type: 'object_removed', objectId: obj.id },
       { type: 'map_note', text: `${actor.name} kaya yığınını yuvarladı!` }];
     for (const c of standing(state)) {

@@ -259,7 +259,7 @@ export function executeFissureClimb(s: BattleState, actor: Combatant, cmd: { toF
     cost += step;
     events.push({ type: 'moved', actorId: actor.id, path: [to], cost: step });
   }
-  const left = speedHexes(actor) - actor.movementUsed;
+  const left = speedHexes(actor, s) - actor.movementUsed;
   if (cost > left) return fail(`Yeterli hareket yok (tırmanma ${climb}${toFt === 0 ? ` + çıkış ${cost - climb}` : ''} altıgen; kalan ${Math.max(0, left)}).`);
   return finish(s, events);
 }
@@ -359,7 +359,7 @@ export function fissureAim(s: BattleState, actor: Combatant, foes: Combatant[]):
 export function fissureClimbCommand(s: BattleState, actor: Combatant, foes: Combatant[]): { toFt: number; to?: Offset } | null {
   if (!inFissure(s, actor) || !actor.pos) return null;
   const alt = altitudeOf(actor);
-  const left = speedHexes(actor) - actor.movementUsed;
+  const left = speedHexes(actor, s) - actor.movementUsed;
   const need = ftToHex(-alt, s) * 2;
   if (left >= need + 1) {
     const cost = moveCostFn(s, actor);

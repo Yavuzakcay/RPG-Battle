@@ -43,7 +43,7 @@ const nonEmpty = (xs: string[] | undefined): string[] | undefined => (xs?.length
 /** Faz bloğundan olay (geçici HP burada atılır). */
 export function phaseChangedEvent(c: Combatant, f: FazBlock, rng: Rng, /** Görev KATALOG-GUC-TAM: savaşın kural sürümü. */ k109v = 0,
   /** Görev BOSS-ATOLYESI (124+): girilen faz (2–4). */ phase = 2,
-  /** Görev V2-HARITA B2: ızgara ölçeği (katalog aura yarıçapı ft → altıgen). */ hex: HexScaleSrc = null): BattleEvent {
+  /** Görev V2-HARITA B2: ızgara ölçeği (katalog aura yarıçapı ft → altıgen). */ hex: HexScaleSrc): BattleEvent {
   const tempHp = f.geciciCan !== undefined ? Math.max(0, rollDice(asDice(f.geciciCan), rollTag(rng, { by: c.id })).total) : 0;
   const fx: Partial<ActiveEffect> = {
     ...(f.ac ? { ac: f.ac } : {}),

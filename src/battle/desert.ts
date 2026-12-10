@@ -14,7 +14,7 @@
  * Saf; zarlar rng'den.
  */
 import { kumPusu123On } from './anlati123Surum';
-import { dataFt } from '../rules/hexScale';
+import { dataFt, dataHexes, hexesWithin } from '../rules/hexScale';
 import { touchesHexes } from './body';
 import { distance, neighbors, sameHex, type Offset } from '../rules/hex';
 import type { Rng } from '../rules/dice';
@@ -87,7 +87,8 @@ function floodWarn(state: BattleState, r: Record<string, unknown>): BattleEvent[
 
 function floodEvents(state: BattleState, r: Record<string, unknown>, rng: Rng): BattleEvent[] {
   const from = str(r.from, 'w');
-  const widen = Math.max(1, num(r.widen, 2));
+  // PR-B3: taşma genişliği ft (`widenFt`; eski kayıt ezmesi `widen` altıgen kazanır), 5 ft ızgarada 2 altıgen.
+  const widen = Math.max(1, dataHexes(r, 'widenFt', state, 'widen') ?? hexesWithin(10, state));
   const size = sizeOf(state);
   const water: Offset[] = [];
   state.map?.tiles.forEach((row, r0) => [...row].forEach((ch, col) => { if (ch === from) water.push({ col, row: r0 }); }));

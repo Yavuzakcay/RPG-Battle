@@ -67,7 +67,7 @@ function toward(state: BattleState, r: Combatant, t: Combatant, steps: number): 
   }
   return best && distance(best, t.pos) < distance(r.pos, t.pos) ? best : null;
 }
-const half = (r: Combatant) => Math.max(1, Math.floor(speedHexes(r) / 2));
+const half = (state: BattleState, r: Combatant) => Math.max(1, Math.floor(speedHexes(r, state) / 2));
 
 // Müdahale: hükümlü dosta isabet ettirdi.
 registerAfterAttack((state, attackerId, targetId, info, rng) => {
@@ -81,7 +81,7 @@ registerAfterAttack((state, attackerId, targetId, info, rng) => {
     if (!prm || hexToFt(distance(r.pos, victim.pos), state) > prm.menzilFt) continue;
     const api = strikeApi();
     if (!api) return [];
-    const spot = besideWithin(state, r, a, half(r));
+    const spot = besideWithin(state, r, a, half(state, r));
     const ans = askReaction(rng, { reactorId: r.id, trigger: 'ally', sourceId: a.id, info: { label: 'Müdahale' }, options: [{ id: 'imza-mudahale', name: 'Müdahale' }],
       suggested: spot || (a.pos && adjacentFt(distance(r.pos, a.pos), state)) ? { option: 'imza-mudahale' } : null });
     if (ans?.option !== 'imza-mudahale') continue;
@@ -104,7 +104,7 @@ registerCommandEnd((before, next, _events, cmd, rng) => {
     if (r.hp <= 0 || !r.pos || r.side === t.side || isIncapacitated(r.conditions) || !condemnedBy(t, r.id)) continue;
     if (!pasif(next, r, 'relentless-pursuit') || r.traitTurns?.['imza:takip'] === String(next.round)) continue;
     if (distance(r.pos, t.pos) <= distance(r.pos, t0.pos) || adjacentFt(distance(r.pos, t.pos), next)) continue;
-    const spot = toward(next, r, t, half(r));
+    const spot = toward(next, r, t, half(next, r));
     if (!spot) continue;
     const ans = askReaction(rng, { reactorId: r.id, trigger: 'ally', sourceId: t.id, info: { label: 'Peşini Bırakmayan' }, options: [{ id: 'imza-takip', name: 'Peşini Bırakmayan' }],
       suggested: { option: 'imza-takip' } });

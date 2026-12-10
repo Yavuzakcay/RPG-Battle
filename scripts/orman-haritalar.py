@@ -152,7 +152,7 @@ put(T, [(1, 1), (5, 2), (29, 9), (28, 12), (27, 11), (19, 16)], 'g')      # çal
 SOUTH = [(15, 16), (14, 16), (16, 16), (12, 16)]
 ODUNCU_RULES = [
   {"id": "treeFell", "surum": 3, "checkDc": 15, "saveDc": 13, "damage": "2d6",
-   "trees": {"agac1": {"dir": "SE", "length": 5}, "agac2": {"dir": "S", "length": 4}},
+   "trees": {"agac1": {"dir": "SE", "lengthFt": 25}, "agac2": {"dir": "S", "lengthFt": 20}},
    "note": "Kuyruk 24: devrilebilir ağaçlar STR (Athletics) DC 15 ya da HP'si bitince kuraldaki yöne devrilir; hattakiler DEX DC 13 (2d6, başarıda yarım). Gövde yarım siper (k); agac1 uçurumu tek altıgende (9,2) keser: orası geçit (p)."},
   {"id": "bridgeBreak", "surum": 3, "bridges": {"kopru1": [one(11, 0), one(12, 0)], "kopru2": [one(7, 4), one(8, 4)],
      "kopru3": [one(c, r) for r in (13, 14, 15) for c in (14, 15)]}, "to": {"kopru1": "u", "kopru2": "u", "kopru3": "w"},

@@ -92,7 +92,7 @@ export function mountProblem(state: BattleState, actor: Combatant, mountId: stri
     const ceil = ceilingOver(state, m);
     if (ceil !== null && (m.altitudeFt ?? 0) + bodyHeightFt(m) + bodyHeightFt(actor) > ceil) return `Tavan alçak (${ceil} ft): binekle birlikte sığmazsın.`;
   }
-  if (actor.movementUsed + halfSpeed(state, actor) > walkBudgetHexes(actor)) return 'Binmek için hızının yarısı kadar hareketin kalmalı.';
+  if (actor.movementUsed + halfSpeed(state, actor) > walkBudgetHexes(actor, state)) return 'Binmek için hızının yarısı kadar hareketin kalmalı.';
   return null;
 }
 
@@ -109,7 +109,7 @@ export function executeDismount(state: BattleState, actor: Combatant, to?: Offse
   if (binekMb3On(state)) return dismount69(state, actor, to, toFt);
   const at = to ?? (actor.pos ? freeNeighbor(state, actor.pos) : null);
   if (!at || (actor.pos && !adjacentFt(distance(actor.pos, at), state)) || occupied(state, at)) return fail('İnmek için bitişik boş bir altıgen seç.');
-  if (actor.movementUsed + halfSpeed(state, actor) > walkBudgetHexes(actor)) return fail('İnmek için hızının yarısı kadar hareketin kalmalı.');
+  if (actor.movementUsed + halfSpeed(state, actor) > walkBudgetHexes(actor, state)) return fail('İnmek için hızının yarısı kadar hareketin kalmalı.');
   return finish(state, [{ type: 'dismounted', actorId: actor.id, at, cost: halfSpeed(state, actor) }]);
 }
 
@@ -146,7 +146,7 @@ function dismount69(state: BattleState, actor: Combatant, to?: Offset, toFt?: nu
 
 function dismountTail(state: BattleState, actor: Combatant, at: Offset, ft: number, alt: number): CommandResult {
   if (ft > 0 && ft > altitudeCapFt(state, { ...actor, pos: at })) return fail('Tavan alçak: o irtifada inilmez.');
-  if (actor.movementUsed + halfSpeed(state, actor) > walkBudgetHexes(actor)) return fail('İnmek için hızının yarısı kadar hareketin kalmalı.');
+  if (actor.movementUsed + halfSpeed(state, actor) > walkBudgetHexes(actor, state)) return fail('İnmek için hızının yarısı kadar hareketin kalmalı.');
   return finish(state, [{ type: 'dismounted', actorId: actor.id, at, cost: halfSpeed(state, actor), ...(ft !== alt ? { toFt: ft } : {}) }]);
 }
 

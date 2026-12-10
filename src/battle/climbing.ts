@@ -189,7 +189,7 @@ export function dexClimbMove(state: BattleState, actor: Combatant, from: number,
   if (!s) return fail('Bu irtifada tutunacak yüzey yok.');
   const d = Math.abs(to - from);
   const cost = climbCostHexes(d, s.carpan);
-  const left = speedHexes(actor) - actor.movementUsed;
+  const left = speedHexes(actor, state) - actor.movementUsed;
   if (cost > left) return fail(`Yeterli hareket yok (${d} ft tırmanma = ${cost} altıgen).`);
   const events: BattleEvent[] = [];
   if (from <= 0 && to > 0) {

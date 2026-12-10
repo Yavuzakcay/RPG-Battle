@@ -62,7 +62,7 @@ function mountLine(state: BattleState, cmd: Command, p: CommandPreview): MovePre
   const e = p.events.find((x) => (x.type === 'mounted' || x.type === 'dismounted') && x.actorId === cmd.actorId) as Extract<BattleEvent, { type: 'mounted' | 'dismounted' }> | undefined;
   const a = state.combatants[cmd.actorId];
   if (!e || !a) return undefined;
-  const budget = walkBudgetHexes(a);
+  const budget = walkBudgetHexes(a, state);
   const left = hexToFt(Math.max(0, budget - a.movementUsed - e.cost), state);
   // Uçamayan binici havadaki binekten inince komut sonunda düşer (MB3).
   const fell = (e.type === 'dismounted' && (e.toFt ?? a.altitudeFt ?? 0) > 0 && flySpeed(a) <= 0) || undefined;

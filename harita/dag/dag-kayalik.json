@@ -161,7 +161,7 @@
           "surum": 8,
           "dc": 13,
           "damage": "3d6",
-          "length": 4,
+          "lengthFt": 20,
           "note": "Kaya yığını: bitişikken itilir; yığının ardındaki 4 altıgende DEX DC 13, 3d6 ezilme (başarılıysa yarım)."
         }
       ],
@@ -191,7 +191,7 @@
           "surum": 8,
           "dc": 13,
           "damage": "3d6",
-          "length": 4
+          "lengthFt": 20
         }
       ],
       "effects": []

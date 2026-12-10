@@ -1,13 +1,14 @@
 /**
  * Kuyruk 30 D2: suda yüzey azalması (harita bağımsız Game Master mekaniği `waterSurfaceDecay`, kural sürümü 10,
  * varsayılan açık). Her yeni tur başında, su altıgenlerindeki (`data/yuzeyler.json` `waterTiles`):
- * - Gres (Grease), yağ ve kaygan yüzeyin sudaki altıgenlerinin yarısı (en az `shrink`, varsayılan 1) kaybolur; kıyıya
+ * - Gres (Grease), yağ ve kaygan yüzeyin sudaki altıgenlerinin yarısı (en az `shrink`, varsayılan 1; 5 ft altıgeni, V2-HARITA B3: ince ızgarada alan oranıyla `areaHexesAt`) kaybolur; kıyıya
  *   (su olmayan zemine) en yakın olanlar önce. Tipik gres 2–3 turda sudan tamamen gider.
  * - Alev ve yanan ağ (yanan yağ/gres dahil) sudaki altıgenlerde bir sonraki tur başında söner.
  * Karadaki altıgenler değişmez; alanın bütün altıgenleri giderse alan biter. Bağlı (yürüyen) alanlara dokunulmaz.
  * Olaylar `zone_moved` ve `zone_ended`. Saf.
  */
 import { distance, type Offset } from '../rules/hex';
+import { areaHexesAt } from '../rules/hexScale';
 import { globalRule } from './ruleControl';
 import { GREASE_SPELL } from './ignite';
 import surfaceData from '../../data/yuzeyler.json';
@@ -38,7 +39,7 @@ export function waterDecayEvents(state: BattleState): BattleEvent[] {
     let drop: Offset[];
     if (kind === 'fire') drop = wet;
     else {
-      const n = Math.max(num(r.shrink, 1), Math.ceil(wet.length / 2));
+      const n = Math.max(areaHexesAt(num(r.shrink, 1), state), Math.ceil(wet.length / 2));
       drop = [...wet].sort((a, b) => toShore(a) - toShore(b) || a.row - b.row || a.col - b.col).slice(0, n);
     }
     const keep = z.hexes.filter((h) => !drop.some((d) => d.col === h.col && d.row === h.row));

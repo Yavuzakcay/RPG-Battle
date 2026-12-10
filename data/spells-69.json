@@ -956,7 +956,7 @@
      }
     }
    },
-   "k65": { "wallPath": 20, "pathRules": { "rangeAll": true, "sightFirst": true } }
+   "k65": { "wallPathFt": 100, "pathRules": { "rangeAll": true, "sightFirst": true } }
  },
   "school": "Evocation",
   "srdPage": 172,

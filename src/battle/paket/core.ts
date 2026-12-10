@@ -19,7 +19,7 @@ import { kanca122On } from '../kanca122Surum';
 import { rollDice, rollTag, type Rng } from '../../rules/dice';
 import type { ActiveEffect, BattleState, Combatant, ReactionSpec, UsableFeature } from '../types';
 import type { Ilkel, PaketBag, PaketOzellik } from './bag';
-import { ftToHex, hexToFt, adjacentFt } from '../../rules/hexScale';
+import { ftToHex, hexToFt, adjacentFt, type HexScaleSrc } from '../../rules/hexScale';
 
 export type { Ilkel, PaketBag, PaketOzellik };
 
@@ -239,7 +239,7 @@ export function passiveBody(p: Ilkel, c: Combatant, state?: BattleState): Partia
     case 'boyut': return { size: 1, ...(p.ekHasar ? { hitDie: formul(p.ekHasar, c) } : {}), ...(typeof p.erisimFt === 'number' ? { reachPlus: p.erisimFt } : {}) };
     // P6: engelden geçme (`phase.ts`; zorlu arazi) ve fırsat saldırısı yok.
     case 'engeldenGec': return { phase: p.zorluArazi === false ? {} : { difficult: true }, ...(p.firsatYok === false ? {} : { noProvoke: true }) };
-    case 'aura': return state && !auraCoreOn(state) ? null : { auras: [auraSpec(p, c, 0)] as unknown as ActiveEffect['auras'] };
+    case 'aura': return state && !auraCoreOn(state) ? null : { auras: [auraSpec(p, c, 0, state)] as unknown as ActiveEffect['auras'] };
     // P7: büyülü vuruş, koruma, algı, saldırmadan kurtulma.
     case 'buyuluVurus': return { pkMagic: val<string[]>(p, 'kapsam') ?? ['kendi'] };
     case 'koruma': return { ...(p.kritikBagisikligi ? { noCrit: true } : {}), ...(typeof p.konsantrasyonBonusu === 'number' ? { concBonus: p.konsantrasyonBonusu } : {}), ...(p.itmeDirenci && (!state || ruleVersion(state) >= 42) ? { pkPushResist: true } : {}), ...(p.konsantrasyonAvantaji ? { concAdv: true } : {}),
@@ -296,7 +296,7 @@ export function zarBody(p: Ilkel, c: Combatant): Partial<ActiveEffect> {
   return out as Partial<ActiveEffect>;
 }
 /** aura ilkeli → K53 `AuraSpec`. */
-export function auraSpec(p: Ilkel, c: Combatant, i: number): Record<string, unknown> {
+export function auraSpec(p: Ilkel, c: Combatant, i: number, s: HexScaleSrc): Record<string, unknown> {
   const zaman = val<string>(p, 'zaman');
   const trigger = zaman === 'turBasi' ? 'turnStart' : zaman === 'turSonu' ? 'turnEnd' : zaman === 'girince' ? 'enter' : 'passive';
   const filter = ({ dostlar: 'allies', dusmanlar: 'enemies', hepsi: 'all', digerleri: 'others' } as Record<string, string>)[val<string>(p, 'suzgec')] ?? 'allies';
@@ -313,7 +313,7 @@ export function auraSpec(p: Ilkel, c: Combatant, i: number): Record<string, unkn
                   : etki === 'direnc' ? { kind: 'resist', types: [...((p.turler as string[] | undefined) ?? []), ...(p.hasarKaynagi === 'buyu' ? ['buyu'] : [])] }
                     : etki === 'kurtulmaDezavantaji' ? { kind: 'saveDis' } : { kind: 'moral', amount: n() };
   const save = p.save as Record<string, unknown> | undefined;
-  return { id: `pk-aura:${c.id}:${i}`, name: (p.ad as string | undefined) ?? 'Aura', radius: Math.max(0, Math.floor(ftToHex(flatNum(p.yaricapFt, c), null))), filter, trigger, effect,
+  return { id: `pk-aura:${c.id}:${i}`, name: (p.ad as string | undefined) ?? 'Aura', radius: Math.max(0, Math.floor(ftToHex(flatNum(p.yaricapFt, c), s))), filter, trigger, effect,
     ...(save ? { save: { ability: save.yetenek, dc: dcOf(save, c) } } : {}), ...(p.cesaret !== undefined ? { cesaret: p.cesaret } : {}),
     ...(typeof p.hedefDurum === 'string' ? { requires: p.hedefDurum } : {}),
     // KANCA-122 (122+ okunur, `auraCore.ts`): duyulan aura ve sahibinin canına bağlı DC kademesi.

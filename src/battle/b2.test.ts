@@ -229,10 +229,10 @@ describe('kalıcı zemin etkileri', () => {
 describe('geçici engel: Wind Wall', () => {
   it('oluşunca içindekiler STR save 4d8; menzilli silah saldırısı duvardan geçerken otomatik ıskalar (büyü geçer); Small uçan giremez; konsantrasyonla kalkar', () => {
     const r = arena({ spellNames: ['Wind Wall', 'Fog Cloud'] }, {}, { size: 'S', fly: 30 }, o(9, 3));
-    const wall = areaHexes({ shape: 'wall', sizeFt: 50, origin: 'point' }, o(3, 3), o(6, 3), { cols: 15, rows: 7 });
+    const wall = areaHexes({ shape: 'wall', sizeFt: 50, origin: 'point' }, o(3, 3), o(6, 3), { cols: 15, rows: 7 }, null);
     // 50 ft = 10 altıgen; 7 satırlık haritada dikey duvar kenarda kırpılır.
     expect(wall.length).toBeGreaterThanOrEqual(7);
-    expect(areaHexes({ shape: 'wall', sizeFt: 50, origin: 'point' }, o(7, 0), o(7, 3), { cols: 15, rows: 7 })).toHaveLength(10);
+    expect(areaHexes({ shape: 'wall', sizeFt: 50, origin: 'point' }, o(7, 0), o(7, 3), { cols: 15, rows: 7 }, null)).toHaveLength(10);
     expect(wall.every((h, i) => i === 0 || wall.slice(0, i).some((p) => distance(p, h) === 1))).toBe(true);
     expect(wall.some((h) => sameHex(h, o(6, 3)))).toBe(true);
     r.cast({ spellName: 'Wind Wall', targetHex: o(6, 3) });
