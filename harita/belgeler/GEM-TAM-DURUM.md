@@ -8,7 +8,7 @@ Görev GEM-TAM: beş taş ejderha hattı (Alfa, Sigma, Omega, Delta, Gamma), ü�
 
 | Faz | Dal | Kural sürümü | Sabit | Durum |
 |---|---|---|---|---|
-| 1 Yapı (GEM-KAYNAK-A) | `gem-tam-1` | 132 | `src/battle/gemTamSurum.ts` `GEM_TAM1_VERSION` | yazıldı, ölçüm ve PR bekliyor |
+| 1 Yapı (GEM-KAYNAK-A) | `gem-tam-1` | 132 | `src/battle/gemTamSurum.ts` `GEM_TAM1_VERSION` | bitti (ölçüm DENGE.md "GEM-TAM Faz 1"; PR birlesik'e) |
 | 2 İmza güçleri (GEM-KAYNAK-B) | `gem-tam-2` | 133 | (yeni) | başlamadı |
 | 3 Denge (GEM-EGRI-2) | `gem-tam-3` | 134 | (yeni) | başlamadı |
 
@@ -24,6 +24,11 @@ Görev GEM-TAM: beş taş ejderha hattı (Alfa, Sigma, Omega, Delta, Gamma), ü�
 - E5. Dungeondex can zarı ve diller (Draconic, ⚠ varsayılan).
 - Eski katman: `data/gem-tam-eski.json`, `src/battle/gemTamEski.ts`; regresyon `src/sim/gemTamRegresyon.test.ts` (131 = altın).
 - Testler: `src/battle/gemTam132.test.ts`, `src/rules/gemEggLine.test.ts`.
+
+## Faz 1 ölçümü (50 tohum, ayar yok)
+
+Kadim: Sigma %17 (131 ile aynı), Omega %0, Delta %2, Alfa %42 (Thunder, kol elementi thunder), Gamma %0. Omega Yetişkin %4.
+Ayrıntı ve olası nedenler DENGE.md "GEM-TAM Faz 1". Ayar Faz 3'te.
 
 ## Açık sorular (kullanıcı kararı bekleyen yorumlar, ⚠)
 
