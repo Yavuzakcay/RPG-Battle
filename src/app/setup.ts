@@ -14,6 +14,7 @@ import { combatantFromMonster, combatantFromSheet, defaultRuleVersion, startBatt
 import type { Monster } from '../data';
 import { getMap, resolveMapChoice } from '../map/maps';
 import { dataHexes, hexesWithin } from '../rules/hexScale';
+import { GARGANTUAN_MIN_5FT, gargantuanFits } from '../rules/footprint';
 import type { Rng } from '../rules/dice';
 import { parseDice, seededRng } from '../rules/dice';
 import { costsFrom, distance, hexKey, type Offset } from '../rules/hex';
@@ -180,13 +181,14 @@ export function mirrorHexes(hexes: Offset[]): Offset[] {
 
 /** Plandaki sorunlar (boşsa savaş kurulabilir). */
 /**
- * Kuyruk K69: çok altıgen açıkken Gargantuan (19 altıgen) yalnız orta/geniş haritaya (en az 21×11) sığar; klasik (15×7)
- * haritada Game Master seçicisi reddeder (motorun yedeği: yine kurulursa Huge şekli, `multiHexMax`).
+ * Kuyruk K69: çok altıgen açıkken Gargantuan (5 ft'te 19 altıgen) yalnız orta/geniş haritaya (en az 21×11) sığar; klasik (15×7)
+ * haritada Game Master seçicisi reddeder (motorun yedeği: yine kurulursa Huge şekli, `multiHexMax`). Görev V2-HARITA B3: sınır
+ * fiziksel (`gargantuanMinGrid`): 3 ft haritada 35×18. `hexFeet` haritanın ölçeği (yoksa 5).
  */
-export const MULTIHEX_GARGANTUAN_MIN = { cols: 21, rows: 11 } as const;
-export function gargantuanTooBig(size: { cols: number; rows: number } | undefined, enemies: ReadonlyArray<{ monster: Pick<Monster, 'size'> }>, multiHex: boolean): boolean {
+export const MULTIHEX_GARGANTUAN_MIN = GARGANTUAN_MIN_5FT;
+export function gargantuanTooBig(size: { cols: number; rows: number } | undefined, enemies: ReadonlyArray<{ monster: Pick<Monster, 'size'> }>, multiHex: boolean, hexFeet?: number): boolean {
   const s = size ?? { cols: 15, rows: 7 };
-  return multiHex && (s.cols < MULTIHEX_GARGANTUAN_MIN.cols || s.rows < MULTIHEX_GARGANTUAN_MIN.rows) && enemies.some((e) => e.monster.size === 'G');
+  return multiHex && !gargantuanFits(s, { hexFeet }) && enemies.some((e) => e.monster.size === 'G');
 }
 
 export function planProblems(plan: BattlePlan): string[] {

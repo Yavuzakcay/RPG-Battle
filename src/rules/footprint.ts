@@ -9,7 +9,7 @@
  */
 import data from '../../data/ayak-izi.json';
 import { axialDistance, axialToOffset, distance, isInside, offsetToAxial, type Axial, type GridSize, type Offset } from './hex';
-import { HEX_FEET_DEFAULT } from './hexScale';
+import { HEX_FEET_DEFAULT, linearHexesAt, type HexScaleSrc } from './hexScale';
 
 export type FootprintSize = 'T' | 'S' | 'M' | 'L' | 'H' | 'G';
 
@@ -77,4 +77,19 @@ export const distanceToHex = (fp: readonly Offset[], h: Offset): number => footp
 /** Ayak izi haritaya sığıyor mu ve her altıgeni `ok` mu. */
 export function fits(anchor: Offset, size: FootprintSize, grid: GridSize, ok: (h: Offset) => boolean = () => true, hexFeet: number = HEX_FEET_DEFAULT): boolean {
   return footprint(anchor, size, hexFeet).every((h) => isInside(h, grid) && ok(h));
+}
+
+/**
+ * Kuyruk K69 / Kuyruk 43: çok altıgen açıkken Gargantuan yalnız en az bu boyutta haritaya sığar (5 ft ızgarada 21×11; daha küçükte
+ * Game Master seçicisi reddeder, motor Huge'a kırpar `multiHexMax`). Görev V2-HARITA B3 (kullanıcı kararı): aynı FİZİKSEL sınır
+ * korunur: 3 ft ızgarada 35×18 (Gargantuan 37 altıgen).
+ */
+export const GARGANTUAN_MIN_5FT = { cols: 21, rows: 11 } as const;
+export function gargantuanMinGrid(s: HexScaleSrc): GridSize {
+  return { cols: Math.round(linearHexesAt(GARGANTUAN_MIN_5FT.cols, s)), rows: Math.round(linearHexesAt(GARGANTUAN_MIN_5FT.rows, s)) };
+}
+/** Harita (sütun × satır) Gargantuan'ın tam gövdesine yetecek kadar geniş mi. */
+export function gargantuanFits(size: GridSize, s: HexScaleSrc): boolean {
+  const m = gargantuanMinGrid(s);
+  return size.cols >= m.cols && size.rows >= m.rows;
 }

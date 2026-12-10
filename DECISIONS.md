@@ -33,15 +33,21 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
    3 ft'te 40 → 111): altıgen alanı ft² ile tam sayı vermediği için ft² yerine bu seçildi. Sayılar değişmez: yaratık/tur/nesne/adım
    sayısı, `oilSpill` adedi, `lairEruption` adedi, `moveCostPerHex` (oran), yapay zekâ ağırlıkları. Üretici betikler ft yazar
    (`k28b-mekanikler.py`, `orman-haritalar.py`, `k22-col-mekanikler.py`, `k50-imza-veri.py`).
-7. **Karar verilemeyenler (kullanıcıya soruldu, B3 beklemedi; şimdilik altıgen):** `waterSurfaceDecay.shrink` (tur başına en az
-   kaybolan su altıgeni: alan mı adet mi), `efekt-baglama.json` `zeminYaricap` (yalnız görsel doku yarıçapı), Game Master seçicisinin
-   Gargantuan sınırı (`gargantuanTooBig`, 21×11; 3 ft'te G 37 altıgen) ve dar haritada G → H kırpması, `MAX_GRID` 48×28
-   (v1 31×17 haritanın 3 ft karşılığı 52×28 olur).
+7. **Kalan dört soru (kullanıcı kararı 2026-12-10, B3 SORULARI):**
+   - `waterSurfaceDecay.shrink` (tur başına en az kaybolan su altıgeni) **alan gibi** ölçeklenir: `areaHexesAt` (3 ft'te 1 → 3).
+   - `efekt-baglama.json` `zeminYaricap` (yalnız görsel doku yarıçapı, 5 ft altıgeni) **uzunluk gibi** ölçeklenir: yeni
+     `linearHexesAt` (n × 5 / hexFeet, yuvarlanmaz; 3 ft'te 1 → 1,67), 3 ft altıgende doku küçük kalmaz.
+   - Gargantuan sınırı **fiziksel**: `src/rules/footprint.ts` `gargantuanMinGrid`/`gargantuanFits` (5 ft 21×11, 3 ft 35×18 =
+     round(21 × 5/3) × round(11 × 5/3)); Game Master seçicisi (`gargantuanTooBig(…, hexFeet)`, GmScreen haritanın `hexFeet`'ini
+     verir) ve motorun Huge'a kırpması (`create.ts` `multiHexWide(map, hexFeet)` → `multiHexMax: 'H'`) aynı sınırı kullanır; 3 ft'te
+     Gargantuan (37 altıgen) 35×18 ve üstünde serbest, altında kırpılır (25×12 fikstür kırpılır). 5 ft'te davranış aynı.
+   - `MAX_GRID` 48×28 → **52×28** (31×17 @5 ft'in 3 ft karşılığı); daha büyüğü yok (YZ süresi ve bellek riski).
 8. **Ayak izi:** motor zaten `hexFeetOf(state)` ile `data/ayak-izi.json`'dan okuyordu (B2); B3'te 3 ft'te çok altıgen varsayılan
    açık, Medium 3 altıgenlik üçgen (eksenel, iki sütun paritesinde bitişik), Large 7. Harita doğrulaması `hexFeet`'in ayak izi
    tablosunda olmasını ister (3, 5).
-9. **Volkan (karar 4):** Volkan Lav Gölü yeni harita `volkan-boss` (`harita/volkan/volkan-boss.json`); klasik `volkan` (Lav Adaları)
-   ayrı, kaderi V2-HARITA C'de. Not: klasik haritanın JSON'u bugün aynı yolda (dosya tabanı `volkan-boss`): C'de yeniden adlandırılmalı.
+9. **Volkan (karar 4, kullanıcı düzeltmesi 2026-12-10):** Volkan Lav Gölü yeni bir harita DEĞİL; klasik `volkan` haritasının
+   kendisi (`harita/volkan/volkan-boss.json`, kimlik `volkan`, görsel `volkan/volkan-boss`). Yalnız görünen ad "Lav Adaları" →
+   "Lav Gölü" olur (Aşama 2/C'de, TR/EN); dosya yeniden adlandırılmaz. Envanter, kuyruk ve CSV notu buna göre düzeltildi.
 10. **Doğrulama:** 144 savaşlık imza taraması (8 parti × 12 senaryo, 5/11/17. seviye, tohum 3, 8 tur; son durumun tam JSON özeti,
     `kuralSurumu` alanı sıfırlanarak) `birlesik` 2ae643c5 (131) ile B3 (132) arasında **0 fark**, 0 hata. İlgili 59 test dosyası
     (1130 test) ve regresyonlar (`mc3`, `yz121`, `k72Duvar`, `heightScene`, `havaRegresyon`, `anlati123`, `bossDenge`, `kanca122`,

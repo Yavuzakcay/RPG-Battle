@@ -273,9 +273,9 @@ export function GmScreen(props: {
     if (at >= 0) setCivilianHexes(civilianHexes.filter((_, i) => i !== at));
     else if (civilianHexes.length < plan.civilians && !civilianHexProblem(map.id, variant.id, false, h)) setCivilianHexes([...civilianHexes, h]);
   };
-  // Kuyruk K69: çok altıgen açıkken Gargantuan (19 altıgen) yalnız orta/geniş haritada (en az 21×11); klasik haritada red.
-  const smallMap = gargantuanTooBig(map?.size, [{ monster: { size: 'G' } }], true);
-  const gargSmall = gargantuanTooBig(map?.size, plan.enemies, multiHex);
+  // Kuyruk K69: çok altıgen açıkken Gargantuan yalnız orta/geniş haritada (5 ft'te en az 21×11, 3 ft'te 35×18); klasik haritada red.
+  const smallMap = gargantuanTooBig(map?.size, [{ monster: { size: 'G' } }], true, map?.hexFeet);
+  const gargSmall = gargantuanTooBig(map?.size, plan.enemies, multiHex, map?.hexFeet);
   const problems = [...planProblems(plan), ...(gargSmall ? [t().gm.multiHex.gargantuanSmall] : [])];
   // Denge turu (madde 6): yenilenen düşman (Troll) varken partide ateş/asit kaynağı yoksa uyarı.
   const regenFoes = plan.enemies.some((e) => (e.monster.regeneration ?? 0) > 0) ? regenWarning(planParticipants(plan)) : [];

@@ -49,7 +49,7 @@ Aynı yöntemle, sırayla; her biyom bitince önizlemeler + kısa rapor, kullan�
 5. Bataklık: Kütük Adaları, Batık Çukur, Batık Kale, Cadının Kampı.
 6. Çöl: Gemi Enkazı, Sütun Harabesi, Vaha, Kanyon Nehri, Ejder Mezarı.
 7. Derinlikler: Mağara Karakolu, Lav Salonu, Mantar Mağarası, Kripta 2B odaları (Kaya Yuvarlama, Dönen Zemin, Buz Kripta). Mezar Labirenti 3D'de kalır (mimic), bu kuyrukta yok.
-8. Volkan: Işınlanma (Portal) Salonu, Lav Tapınağı, Kanyon Köprüsü, Volkanik Demirhane, Hazine Odası (savaş haritası, `volkan-hazine`, yeni), Lav Gölü (`volkan-lav-golu` = `volkan-boss.jpg`). Derinlikler'deki `derinlikler-isinlanma-salonu.jpg` Volkan Portal Salonu değildir: ayrı, yeni harita (Derinlikler listesine; düğümü Serüven aşamasında).
+8. Volkan: Işınlanma (Portal) Salonu, Lav Tapınağı, Kanyon Köprüsü, Volkanik Demirhane, Hazine Odası (savaş haritası, `volkan-hazine`, yeni), Lav Gölü (`volkan-lav-golu` = `volkan-boss.jpg` = klasik `volkan` haritası; yalnız görünen ad değişir). Derinlikler'deki `derinlikler-isinlanma-salonu.jpg` Volkan Portal Salonu değildir: ayrı, yeni harita (Derinlikler listesine; düğümü Serüven aşamasında).
 9. Hapishane Adası: Hücre Platformu, Dış Halka, Müdür Kulesi, İskele.
 10. Deniz: Gemi Güverte, Kaptan Kamarası, Alt Kısım, Ada (Titan finali), Açık Deniz.
 Sunaklar (26) ve Malek (7) 3D'ye kaldı, bu kuyrukta yok. Izgara ince (Aşama 1B ölçüsü): sütun/satır görselin oranından hesaplanır (21×11 yerine ≈ 35×18 civarı, 15×7 → ≈ 25×12, 31×17 → ≈ 52×28; kesin sayı hex genişliği ≈ 3 ft kuralından), her harita için `izgara.sutun/satir` veride.
@@ -83,7 +83,7 @@ Aşağıdaki tablo bilinenleri içerir. CC: önce mevcut kodu/`DECISIONS.md`/`ha
 | Çöl | ani sel, çürük güverte, kum pususu, fırtına; Gemi Enkazı kemiksiz, Ejder Mezarı (Captive Dragon'un annesi) | VAR; Ejder Mezarı etkileşimi Serüven'de (şimdi yalnız görsel/ızgara) |
 | Volkan (5 harita) | lav, ışınlanma portalları (K53), lav animasyonu (LAV-ANIM-1) | VAR + animasyon |
 | Volkan Hazine Odası (`volkan-hazine`) | ejderha iskeleti (engel), ışınlanma çemberi (K53 portal), maden arabası + ray, mavi kristaller, iki köprü girişi, merdivenle çıkılan hazine terası (yükseklik; sandık, yumurta, kapı), yıkık sütunlar | YENİ harita (JSON uydurma; v1 yok) |
-| Volkan Lav Gölü (`volkan-lav-golu`, dosya `volkan-boss.jpg`) | lav gölünde üç kayalık platform + küçük adacıklar; lav, lav atlama | YENİ harita `volkan-boss` (PR-B3 kararı); v1 `volkan` (Lav Adaları) ayrı, kaderi V2-HARITA C'de |
+| Volkan Lav Gölü (`volkan-lav-golu`, dosya `volkan-boss.jpg`) | lav gölünde üç kayalık platform + küçük adacıklar; lav, lav atlama | VAR: klasik `volkan` haritasının kendisi (kimlik `volkan`, `harita/volkan/volkan-boss.json`); görünen ad "Lav Adaları" → "Lav Gölü" Aşama 2/C'de (TR/EN); dosya yeniden adlandırılmaz |
 | Derinlikler Işınlanma Salonu (`derinlikler-isinlanma-salonu`) | lav köprülü salon; Volkan Portal Salonu'ndan ayrı | YENİ harita; sefer düğümü Serüven'de |
 | Hapishane Adası | emanet, tasma, alarm, çukur, distract | VAR; v2 ızgara |
 | Gemi ×3 | `floorLink` kat geçişi, çürük güverte, derin su, fırtına varyantı, bayrak/flama varyantı, ambar su basması (zorlu arazi) | VAR + bağlama |
@@ -103,7 +103,7 @@ Aşama 0 → 1 (pilot, kullanıcı önizlemeyi onaylar) → 2 (biyom biyom) ile 
 
 ## 7B. 10 Aralık 2026 envanter kararları (Görev V2-HARITA B ile işlendi)
 1. Volkan Hazine Odası (`volkan-hazine.jpg`) bir **savaş haritası**: ortada ejderha iskeleti, ışınlanma çemberi, maden arabası ve rayı, mavi kristaller; iki köprü giriş noktası; sağ üstte merdivenle çıkılan hazine terası (sandık, yumurta, kapı) yüksek zemin; yıkık sütunlar. Volkan'ın 5. haritası; v1 karşılığı yok, "yeni harita", JSON uydurulmaz.
-2. Volkan Lav Gölü = `volkan-boss.jpg` (lav gölünde üç kayalık platform ve küçük adacıklar); envanterde `volkan-lav-golu` (dosya adı değişmez, eşleme notu). PR-B3 kararı: yeni harita `volkan-boss` (`harita/volkan/volkan-boss.json`); klasik `volkan` (Lav Adaları) ayrı harita, kaderi V2-HARITA C'de (bugün klasik haritanın dosya tabanı `volkan-boss`: C'de yeniden adlandırılmalı).
+2. Volkan Lav Gölü = `volkan-boss.jpg` (lav gölünde üç kayalık platform ve küçük adacıklar); envanterde `volkan-lav-golu`. Düzeltme (kullanıcı kararı 2026-12-10, B3): yeni harita DEĞİL; klasik `volkan` haritasının kendisi (`harita/volkan/volkan-boss.json`, kimlik `volkan`, görsel `volkan/volkan-boss`). Yalnız görünen ad "Lav Adaları" → "Lav Gölü" (Aşama 2/C, TR/EN); dosya yeniden adlandırılmaz.
 3. `derinlikler-isinlanma-salonu.jpg` ile `volkan-portal-salonu.jpg` farklı iki harita; envanterde ayrı satır. Derinlikler'dekinin sefer düğümüne bağlanması Serüven aşamasında ("yeni harita, düğüm Serüven'de").
 4. Sunaklar (26), Malek (7), Mezar Labirenti 3D'de kalır; bu kuyruğun kapsamı dışı.
 

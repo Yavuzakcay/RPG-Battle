@@ -10,8 +10,10 @@ import { bodyOf, gap, isMultiHex } from './body';
 import { standUpCost } from './grapple';
 import { HEX_V2_VERSION } from './hexV2Surum';
 import { areaHexes } from '../rules/area';
-import { adjacentFt, areaHexesAt, costHexes, hexesWithin, withinFt } from '../rules/hexScale';
-import { validateMap } from '../map/maps';
+import { adjacentFt, areaHexesAt, costHexes, hexesWithin, linearHexesAt, withinFt } from '../rules/hexScale';
+import { gargantuanMinGrid } from '../rules/footprint';
+import { gargantuanTooBig } from '../app/setup';
+import { MAX_GRID, validateMap } from '../map/maps';
 import { registerFixtureMap, UC_FT } from '../map/fixtures/ucFt';
 import { createSession } from '../ui/session';
 import { restoreSession, SAVE_VERSION, serializeSession } from '../app/battleSave';
@@ -101,5 +103,30 @@ describe('V2-HARITA B3: 3 ft fikstürü', () => {
     expect(SAVE_VERSION).toBe(38);
     const back = restoreSession(serializeSession(createSession(state, events)));
     expect(back.ok && back.session.state.hexFeet).toBe(3);
+  });
+
+  it('B3 kararları: su azalması alan oranıyla (1 → 3), doku yarıçapı uzunlukla (1 → 5/3)', () => {
+    const s = battle().state;
+    expect(areaHexesAt(1, s)).toBe(3);
+    expect(areaHexesAt(1, null)).toBe(1);
+    expect(linearHexesAt(1, s)).toBeCloseTo(5 / 3);
+    expect(linearHexesAt(1, null)).toBe(1);
+  });
+
+  it('Gargantuan sınırı fiziksel: 5 ft 21×11, 3 ft 35×18; dar 3 ft fikstürde Huge kırpması', () => {
+    expect(gargantuanMinGrid(null)).toEqual({ cols: 21, rows: 11 });
+    expect(gargantuanMinGrid({ hexFeet: 3 })).toEqual({ cols: 35, rows: 18 });
+    const g = [{ monster: { size: 'G' as const } }];
+    expect(gargantuanTooBig({ cols: 21, rows: 11 }, g, true)).toBe(false);
+    expect(gargantuanTooBig({ cols: 21, rows: 11 }, g, true, 3)).toBe(true);
+    expect(gargantuanTooBig({ cols: 34, rows: 18 }, g, true, 3)).toBe(true);
+    expect(gargantuanTooBig({ cols: 35, rows: 18 }, g, true, 3)).toBe(false);
+    expect(gargantuanTooBig({ cols: 52, rows: 28 }, g, true, 3)).toBe(false);
+    expect(battle().state.multiHexMax).toBe('H');
+  });
+
+  it('en büyük harita 52×28 (31×17 @5 ft, 3 ft karşılığı)', () => {
+    expect(MAX_GRID).toEqual({ cols: 52, rows: 28 });
+    // Kabul / ret (52×28 geçerli, 53 sütun geçersiz) src/ui/camera.test.ts'te MAX_GRID üzerinden.
   });
 });

@@ -94,7 +94,7 @@ describe('harita boyutu doğrulaması', () => {
   it('kademeler geçerli; üst sınır aşılırsa net hata; tablo boyutla uyuşmalı', () => {
     for (const s of Object.values(MAP_SIZES)) expect(validateMap(sized(s.cols, s.rows))).toEqual([]);
     expect(validateMap(sized(MAX_GRID.cols, MAX_GRID.rows))).toEqual([]);
-    expect(validateMap(sized(MAX_GRID.cols + 1, 10)).join()).toMatch(/boyut 49×10 geçersiz \(en az 5×5, en çok 48×28\)/);
+    expect(validateMap(sized(MAX_GRID.cols + 1, 10)).join()).toMatch(/boyut 53×10 geçersiz \(en az 5×5, en çok 52×28\)/);
     const bad = { ...sized(21, 11), tiles: sized(21, 10).tiles };
     expect(validateMap(bad).join()).toMatch(/11 satır olmalı/);
   });

@@ -49,6 +49,12 @@ export function areaHexesAt(n5: number, s: HexScaleSrc): number {
   return hf === HEX_FEET_DEFAULT ? n5 : Math.max(1, Math.round(n5 * (HEX_FEET_DEFAULT / hf) ** 2));
 }
 
+/**
+ * PR-B3: 5 ft ızgara altıgeni cinsinden yazılmış UZUNLUK (ör. efekt doku yarıçapı, Gargantuan için en küçük harita kenarı)
+ * bu ızgarada: aynı fiziksel uzunluk (n × 5 / hexFeet; yuvarlanmaz); 5 ft ızgarada n aynen.
+ */
+export const linearHexesAt = (n5: number, s: HexScaleSrc): number => ftToHex(hexToFt(n5, null), s);
+
 /** Bitişikliğin altıgen sınırı (5 ft ızgarada 1). */
 export const adjacentHexes = (s: HexScaleSrc): number => hexesWithin(ADJACENT_FT, s);
 

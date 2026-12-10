@@ -19,7 +19,7 @@ export const MAP_SIZES = { standard: { cols: 15, rows: 7 }, medium: { cols: 21, 
 /** Görev H2: standart (15×7) pencereden büyük harita (Game Master seçicisinde "Geniş haritalar"). */
 export const isWideMap = (m: { size: GridSize }): boolean => m.size.cols > GRID.cols || m.size.rows > GRID.rows;
 export const MIN_GRID: GridSize = { cols: 5, rows: 5 };
-export const MAX_GRID: GridSize = { cols: 48, rows: 28 };
+export const MAX_GRID: GridSize = { cols: 52, rows: 28 };
 
 /**
  * Harita kuralı: kimliği ve JSON'daki parametreleri (DC, hasar, tur sayısı...). Görev V2-HARITA B2: mesafeler ft olarak yazılır
