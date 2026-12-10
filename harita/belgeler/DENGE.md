@@ -69,6 +69,43 @@ Aralık dışı kalanlar ve neden:
 - Haritanın etkisi büyük: Altın Yetişkin yalnız Kale Önü'nde %17, Kale Avlusu'nda %62, Dağ Karakolu'nda %59; Bronz İskele'de
   2 Genç %40, Gemi Enkazı'nda %96.
 
+## Not: GEM-TAM Faz 3 (2026-12-11, kural sürümü 135) — taş ejderha dengesi
+
+Komut `npx vite-node src/sim/bossRun.ts -- N --boss <kimlik> --partiler k18-fighter,k18-wizard --kol hazırlıklı --zorluk normal`.
+Parti seviyesi beş hatta 5/10/15/20 (Sigma/Omega/Delta Yavru/Genç 7/12 → 5/10; `data/sim-boss.json`). "Önce" = 135 baz çizgisi
+(yeni seviyeler, `data/gem-tam3.json` boş, 131 can çarpanı yok), 50 tohum, #52 (BOSS-DENGE-KATMAN) öncesi. "Sonra" = son ayar,
+#52 sonrası. Son ölçüm (kullanıcının hız isteğiyle sapma): 20 satır 50 tohum; sınırda kalan 3 satır (Omegatiny, Alphanair,
+Gammazar) 100 tohumla yeniden (tabloda 100 tohumluk değer). Kollar `data/gem-tam3.json`, kararlar DECISIONS.md GEM-TAM-3.
+
+| Hat | Evre | Kimlik | Parti sv. | Hedef | Önce | Sonra | Tohum |
+|---|---|---|---|---|---|---|---|
+| Sigma | Yavru | sigmlet | 5 | 65–70 | 42 | 66 | 50 |
+| Sigma | Genç | sigmyr | 10 | 50–65 | 95 | 54 | 50 |
+| Sigma | Yetişkin | sigmadrake | 15 | 30–50 | 72 | 37 | 50 |
+| Sigma | Kadim | sigmawyrm | 20 | 20–30 | 78 | 20 | 50 |
+| Omega | Yavru | omeglet | 5 | 65–70 | 15 | **63** | 100 |
+| Omega | Genç | omegyr | 10 | 50–65 | 89 | 62 | 50 |
+| Omega | Yetişkin | omegadrake | 15 | 30–50 | 7 | 45 | 50 |
+| Omega | Kadim | omegawyrm | 20 | 20–30 | 25 | 25 | 50 |
+| Delta | Yavru | deltlet | 5 | 65–70 | 50 | 67 | 50 |
+| Delta | Genç | deltyr | 10 | 50–65 | 29 | 58 | 50 |
+| Delta | Yetişkin | deltadrake | 15 | 30–50 | 22 | 43 | 50 |
+| Delta | Kadim | deltawyrm | 20 | 20–30 | 0 | 25 | 50 |
+| Alfa | Yavru | alphlet | 5 | 65–70 | 97 | 66 | 50 |
+| Alfa | Genç | alphyr | 10 | 50–65 | 99 | 61 | 100 |
+| Alfa | Yetişkin | alphadrake | 15 | 30–50 | 85 | 36 | 50 |
+| Alfa | Kadim | alphawyrm | 20 | 20–30 | 24 | 24 | 50 |
+| Gamma | Yavru | gamlet | 5 | 65–70 | 64 | 68 | 50 |
+| Gamma | Genç | gammyr | 10 | 50–65 | 43 | 55 | 50 |
+| Gamma | Yetişkin | gammadrake | 15 | 30–50 | 37 | 37 | 50 |
+| Gamma | Kadim | gammawyrm | 20 | 20–30 | 0 | **31** | 100 |
+
+- Sıra (Yavru > Genç > Yetişkin > Kadim) beş hatta tutuyor.
+- **Aralık dışı (gürültü payında):** Omegatiny %63 (50 tohumda %65; 100 tohumda 2 puan altı), Gammazar %31 (50 tohumda %29;
+  100 tohumda 1 puan üstü). Omegatiny 6 tur hakkını doldurdu; Gammazar'da can/hasar/AC kolları sınırda. Ayarsız bırakıldı.
+- Sigmazar ilk koşuda dosya izleme sınırıyla (ENOSPC, 4 süreç aynı anda) çöktü; yeniden koşuldu (ejderha kodu ilgisiz).
+- Alphanair can 1,4 gerekçeli sapma (DECISIONS GEM-TAM-3); Genç bağı sim-boss'ta binici olmadığı için ölçülmüyor.
+
 ## Not: GEM-TAM Faz 2 (2026-12-10, kural sürümü 134) — imza güçleri, yalnız ölçüm (ayar yok)
 
 Komut ve tohumlar Faz 1 ile aynı (50 tohum, `data/sim-boss.json` seviyeleri olduğu gibi). "132 ort." Faz 1 tablosundan. Ayar yapılmadı;

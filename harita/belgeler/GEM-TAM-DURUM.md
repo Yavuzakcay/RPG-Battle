@@ -2,7 +2,7 @@
 
 Görev GEM-TAM: beş taş ejderha hattı (Alfa, Sigma, Omega, Delta, Gamma), üç faz, her faz ayrı PR. Kimlikler
 (alphlet…gammawyrm) değişmez. Kaynak `KATALOG-F2-OZELLIKLER.md` §6, `TAS-EJDERHA-OZELLIK.md`. Kararlar DECISIONS.md
-`GEM-TAM-1`, `GEM-TAM-2` (Faz 3 eklenecek). Her faz sonunda ve ara raporda güncellenir.
+`GEM-TAM-1`, `GEM-TAM-2` `GEM-TAM-3`. Her faz sonunda ve ara raporda güncellenir.
 
 ## Sürümler
 
@@ -10,7 +10,7 @@ Görev GEM-TAM: beş taş ejderha hattı (Alfa, Sigma, Omega, Delta, Gamma), ü�
 |---|---|---|---|---|
 | 1 Yapı (GEM-KAYNAK-A) | `gem-tam-1` | 132 | `src/battle/gemTamSurum.ts` `GEM_TAM1_VERSION` | bitti (PR #48, birlesik'e birleşti) |
 | 2 İmza güçleri (GEM-KAYNAK-B) | `gem-tam-2` | 134 | `src/battle/gemTam2Surum.ts` `GEM_TAM2_VERSION` | bitti (PR #50, birlesik'e birleşti) |
-| 3 Denge (GEM-EGRI-2) | `gem-tam-3` | 135 | `src/battle/gemTam3Surum.ts` `GEM_TAM3_VERSION` | 6 ayar turu bitti; 100 tohum son ölçüm sürüyor |
+| 3 Denge (GEM-EGRI-2) | `gem-tam-3` | 135 | `src/battle/gemTam3Surum.ts` `GEM_TAM3_VERSION` | bitti (18/20 aralıkta; PR gem-tam-3) |
 
 ## Faz 1: bitenler
 
@@ -69,5 +69,5 @@ can sırası ≤ %85, kol başına ±%25, 50 tohum ayar / 100 son ölçüm, hat 
 - Katman `data/gem-tam3.json` (`gemTam3Core.ts`): can, hasar, isabet, DC, AC, saldırı başına (Recharge/zar/alan); ±%25, aşım `gerekce`.
 - 131 can çarpanı 135'te yok; sim-boss Sigma/Omega/Delta 5/10/15/20; can sırası ≤ %85 (Gamma Genç can 0,9).
 - Alphanair can 1,4 (son çare; Tidal Surge Genç ayarıyla birlikte; Genç bağı simde binici olmadığı için ölçülmüyor).
-- 6 tur (50 tohum); 3. turdan itibaren #52 (BOSS-DENGE-KATMAN) sonrası. Son ölçüm 100 tohum, 20 satır: DENGE.md "GEM-TAM Faz 3".
+- 6 tur (50 tohum); 3. turdan itibaren #52 (BOSS-DENGE-KATMAN) sonrası. Son ölçüm 50 tohum (hız isteği), sınırdaki 3 satır 100: DENGE.md "GEM-TAM Faz 3". 18/20 aralıkta; Omegatiny %63, Gammazar %31 gürültü payında dışarıda. Faz 3 bitti.
 - Testler `src/battle/gemTam135.test.ts`; regresyon 134 altını `src/sim/gemTam134-altin.json`.

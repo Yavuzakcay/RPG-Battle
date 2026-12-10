@@ -68,7 +68,8 @@ yaprak `src/battle/gemTam3Core.ts` `gemTam3Monster` (`create.ts`'te `gemTam2Mons
   darbesinde Bite) sim-boss'ta binici olmadığı için ölçüme girmiyor. Can 1,4 + Tidal Surge ayarı %65 (50 tohum); 280 ≤ Yetişkin
   435'in %85'i.
 - **Ayar turları** (50 tohum, hat başına en çok 6): baz → 1. tur (büyük adımlar) → 2–6 (ince). 2. turdan sonra birlesik'e
-  BOSS-DENGE-KATMAN (#52) girdi; 3. turdan itibaren ölçümler onunla. Son ölçüm 100 tohum, #52 sonrası (DENGE.md "GEM-TAM Faz 3").
+  BOSS-DENGE-KATMAN (#52) girdi; 3. turdan itibaren ölçümler onunla. Son ölçüm #52 sonrası, 50 tohum (kullanıcının hız isteğiyle); sınırdaki 3 satır 100 tohumla (DENGE.md "GEM-TAM Faz 3").
+  Sonuç: 18 satır aralıkta, sıra beş hatta tutuyor; Omegatiny %63 ve Gammazar %31 gürültü payında aralık dışı, ayarsız bırakıldı.
 - **Kolların gözlenen etkisi** (50 tohum, ±7 gürültü): can + hasar birlikte ±%10 ≈ 15–30 puan; Yavru'da eşik etkisi (Omegatiny
   hasar 0,80 → 0,75: %63 → %79, zar yuvarlaması). isabet/DC ±1 ≈ 3–8 puan. Kadim'de AC −1…−4 ve isabet/DC −3 birlikte gerekti
   (Deltazar %0 → %25, Gammazar %0 → %29).
