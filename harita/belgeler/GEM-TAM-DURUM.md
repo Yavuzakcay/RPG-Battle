@@ -58,3 +58,8 @@ Faz 2 açık sorular (⚠): 7. Frozen Dread süresi bir tur (Gamma'nın sonraki 
 
 Görev metni (kullanıcı, 2026-12-10) DECISIONS.md'ye faz başladıkça yazılır. Faz 3 kuralları: sim-boss seviyeleri 5/10/15/20,
 can sırası ≤ %85, kol başına ±%25, 50 tohum ayar / 100 son ölçüm, hat başına en çok 6 tur.
+
+
+## Faz 2 ölçümü (2026-12-10)
+
+50 tohum, ayar yok: DENGE.md "GEM-TAM Faz 2". Öne çıkan: Sigma Kadim %78 (sıra bozuk), Delta düştü (81/61/22/0), Alfa Kadim %24. Omega Yetişkin/Kadim satırları Attribute 20 düzeltmesinden önce ölçüldü; Faz 3 baz çizgisinde yeniden ölçülecek.

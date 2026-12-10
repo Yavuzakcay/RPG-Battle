@@ -2,6 +2,45 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: GEM-TAM Faz 2 (2026-12-10, kural sürümü 134) — imza güçleri, yalnız ölçüm (ayar yok)
+
+Komut ve tohumlar Faz 1 ile aynı (50 tohum, `data/sim-boss.json` seviyeleri olduğu gibi). "132 ort." Faz 1 tablosundan. Ayar yapılmadı;
+denge Faz 3'te (135). ⚠ Yetişkin/Kadim satırları Omega Attribute 20 düzeltmesinden (30 ft, yalnız yenilenme kilidi) önce başladı:
+Omega Yetişkin/Kadim eski 60 ft + iyileşme engeliyle ölçüldü (Yavru/Genç'te bu güç yok). Erken başlayan süreçler sürüm 133 olarak
+koştu (kod 134 ile aynı).
+
+| Hat | Evre | Kimlik | Parti sv. | k18-fighter | k18-wizard | 134 ort. | 132 ort. |
+|---|---|---|---|---|---|---|---|
+| Sigma | Yavru | `sigmlet` | 7 | 72% | 72% | **72%** | 66% |
+| Sigma | Genç | `sigmyr` | 12 | 100% | 100% | **100%** | 99% |
+| Sigma | Yetişkin | `sigmadrake` | 15 | 70% | 74% | **72%** | 57% |
+| Sigma | Kadim | `sigmawyrm` | 20 | 64% | 92% | **78%** | 17% |
+| Omega | Yavru | `omeglet` | 7 | 72% | 68% | **70%** | 72% |
+| Omega | Genç | `omegyr` | 12 | 98% | 98% | **98%** | 100% |
+| Omega | Yetişkin | `omegadrake` | 15 | 2% | 6% | **4%** | 4% |
+| Omega | Kadim | `omegawyrm` | 20 | 0% | 0% | **0%** | 0% |
+| Delta | Yavru | `deltlet` | 7 | 80% | 82% | **81%** | 99% |
+| Delta | Genç | `deltyr` | 12 | 70% | 52% | **61%** | 100% |
+| Delta | Yetişkin | `deltadrake` | 15 | 28% | 16% | **22%** | 50% |
+| Delta | Kadim | `deltawyrm` | 20 | 0% z3 | 0% z2 | **0%** | 2% |
+| Alfa | Yavru | `alphlet` | 5 | 100% | 94% z3 | **97%** | 97% |
+| Alfa | Genç | `alphyr` | 10 | 98% | 100% | **99%** | 100% |
+| Alfa | Yetişkin | `alphadrake` | 15 | 86% | 84% | **85%** | 81% |
+| Alfa | Kadim | `alphawyrm` | 20 | 22% | 26% | **24%** | 42% |
+| Gamma | Yavru | `gamlet` | 5 | 62% | 66% | **64%** | 43% |
+| Gamma | Genç | `gammyr` | 10 | 40% | 46% | **43%** | 43% |
+| Gamma | Yetişkin | `gammadrake` | 15 | 42% | 32% | **37%** | 49% |
+| Gamma | Kadim | `gammawyrm` | 20 | 0% | 0% | **0%** | 0% |
+
+Gözlemler (ayar yok, Faz 3'e not; nedenler savaş kaydıyla doğrulanmadı):
+- **Sigma Kadim %78** (132: %17), Yetişkin %72: Prism Ward eski yarı can yansıtmasının yerine yalnız büyü hasarını yansıtıyor;
+  dövüşçü parti artık yansıma almıyor. Sigma hattı Kadim > Yetişkin (sıra bozuk).
+- **Delta düştü** (Yavru %81, Genç %61, Yetişkin %22; 132: 99/100/50): imza nefesi kademesi (Jade Beam tepki kaybı, −1d4/−2d4) ve
+  Storm Veil'in menzilli dezavantajı.
+- **Alfa Kadim %24** (132: %42): Blue Lightning Deafened + Tidal Surge itme/Prone.
+- **Gamma Yavru %64** (132: %43): olası gürültü + nefes kademesi; Yetişkin %37 (Frozen Dread).
+- Omega Yetişkin/Kadim ve Gamma/Delta Kadim %0–4 aynı; Faz 3 baz çizgisi düzeltmeden sonra yeniden ölçülür.
+
 ## Not: GEM-TAM Faz 1 (2026-12-10, kural sürümü 132) — taş ejderha yapısı, yalnız ölçüm (ayar yok)
 
 Komut (her satır): `npx vite-node src/sim/bossRun.ts -- 50 --boss <kimlik> --partiler k18-fighter,k18-wizard --kol hazırlıklı --zorluk normal`
