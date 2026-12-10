@@ -1,6 +1,6 @@
 /** Görev A6: ayak izi geometrisi (sabit şekiller, en yakın altıgen mesafesi, sığma). */
 import { describe, expect, it } from 'vitest';
-import { SHAPES, distanceToHex, fits, footprint, footprintDistance, hexCount } from './footprint';
+import { SHAPES, distanceToHex, fits, footprint, footprintDistance, hexCount, hexCountAt, isMultiSize, shapesFor } from './footprint';
 import { distance, hexKey, neighbors, type Offset } from './hex';
 
 const o = (col: number, row: number): Offset => ({ col, row });
@@ -37,5 +37,26 @@ describe('ayak izi', () => {
     expect(fits(o(13, 5), 'L', G)).toBe(true);
     expect(fits(o(14, 5), 'L', G)).toBe(false);
     expect(fits(o(5, 3), 'L', G, (h) => h.col !== 6)).toBe(false);
+  });
+});
+
+describe('ayak izi ölçeği (Görev V2-HARITA B2, data/ayak-izi.json)', () => {
+  it('5 ft tablosu eski sabit şekillerle aynı', () => {
+    for (const k of ['T', 'S', 'M', 'L', 'H', 'G'] as const) expect(shapesFor(5)[k]).toEqual(SHAPES[k]);
+    expect(shapesFor(5).L).toEqual([{ q: 0, r: 0 }, { q: 1, r: 0 }, { q: 0, r: 1 }]);
+  });
+  it('3 ft: Tiny 1, Small/Medium 3 (üçgen), Large 7, Huge 19, Gargantuan 37; benzersiz ve bağlı', () => {
+    expect((['T', 'S', 'M', 'L', 'H', 'G'] as const).map((k) => hexCountAt(k, 3))).toEqual([1, 3, 3, 7, 19, 37]);
+    expect(shapesFor(3).M).toEqual(SHAPES.L);
+    for (const k of ['S', 'M', 'L', 'H', 'G'] as const) {
+      const fp = footprint(o(10, 10), k, 3);
+      expect(fp[0]).toEqual(o(10, 10));
+      expect(new Set(fp.map((h) => `${h.col},${h.row}`)).size).toBe(fp.length);
+      for (const h of fp.slice(1)) expect(fp.some((x) => distance(x, h) === 1)).toBe(true);
+    }
+    expect(isMultiSize('M', 3)).toBe(true);
+    expect(isMultiSize('M', 5)).toBe(false);
+    expect(isMultiSize('T', 3)).toBe(false);
+    expect(isMultiSize('L')).toBe(true);
   });
 });

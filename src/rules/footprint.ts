@@ -1,12 +1,15 @@
 /**
  * Görev A6: çok altıgenli boyut (ayak izi). Saf geometri; savaş motoru `BattleState.multiHex` açıkken kullanır
- * (harita/belgeler/COKLU-ALTIGEN.md). Şekiller sabit (döndürme yok), çapa altıgenine göre eksenel (axial) göreli konumlar:
- * - Tiny, Small, Medium: 1 altıgen (çapa).
- * - Large: 3 altıgen üçgen: çapa + doğu (q+1) + güneydoğu-altı (r+1); çapa sol üst köşe.
- * - Huge: 7 altıgen çiçek: çapa (orta) + 6 komşu.
- * - Gargantuan: 19 altıgen: çapa (orta) + 2 halka.
+ * (harita/belgeler/COKLU-ALTIGEN.md). Şekiller sabit (döndürme yok), çapa altıgenine göre eksenel (axial) göreli konumlar.
+ * Görev V2-HARITA B (PR-B2): boyut → altıgen sayısı `data/ayak-izi.json`'dan, altıgen genişliğine (ft) göre; şekil sayıdan:
+ * - 1: tek altıgen (çapa).
+ * - 3: üçgen: çapa + doğu (q+1) + güneydoğu-altı (r+1); çapa sol üst köşe.
+ * - 7 / 19 / 37: çapa (orta) + 1 / 2 / 3 halka.
+ * 5 ft ızgarada (v1): T/S/M 1, L 3, H 7, G 19 (eski sabit tabloyla aynı). 3 ft ızgarada: T 1, S/M 3, L 7, H 19, G 37.
  */
+import data from '../../data/ayak-izi.json';
 import { axialDistance, axialToOffset, distance, isInside, offsetToAxial, type Axial, type GridSize, type Offset } from './hex';
+import { HEX_FEET_DEFAULT } from './hexScale';
 
 export type FootprintSize = 'T' | 'S' | 'M' | 'L' | 'H' | 'G';
 
@@ -16,23 +19,45 @@ const ring = (radius: number): Axial[] => {
   return out;
 };
 
-/** Boyuta göre şekil (çapaya göre eksenel ofsetler; ilki her zaman çapa). */
-export const SHAPES: Record<FootprintSize, readonly Axial[]> = {
-  T: [{ q: 0, r: 0 }],
-  S: [{ q: 0, r: 0 }],
-  M: [{ q: 0, r: 0 }],
-  L: [{ q: 0, r: 0 }, { q: 1, r: 0 }, { q: 0, r: 1 }],
-  H: [{ q: 0, r: 0 }, ...ring(1).filter((a) => a.q !== 0 || a.r !== 0)],
-  G: [{ q: 0, r: 0 }, ...ring(2).filter((a) => a.q !== 0 || a.r !== 0)],
-};
+const ORIGIN: Axial = { q: 0, r: 0 };
+/** Altıgen sayısından şekil (ilki çapa). */
+function shapeOfCount(n: number): readonly Axial[] {
+  if (n === 1) return [ORIGIN];
+  if (n === 3) return [ORIGIN, { q: 1, r: 0 }, { q: 0, r: 1 }];
+  const radius = n === 7 ? 1 : n === 19 ? 2 : n === 37 ? 3 : -1;
+  if (radius < 0) throw new Error(`Ayak izi: desteklenmeyen altıgen sayısı ${n}`);
+  return [ORIGIN, ...ring(radius).filter((a) => a.q !== 0 || a.r !== 0)];
+}
 
-/** Kaç altıgen kaplar. */
+const SIZES: readonly FootprintSize[] = ['T', 'S', 'M', 'L', 'H', 'G'];
+const TABLES = (data as { olcekler: Record<string, Record<FootprintSize, number>> }).olcekler;
+const shapeCache = new Map<number, Record<FootprintSize, readonly Axial[]>>();
+
+/** Altıgen genişliği `hexFeet` olan ızgarada boyuta göre şekiller (veride yoksa 5 ft tablosu). */
+export function shapesFor(hexFeet: number = HEX_FEET_DEFAULT): Record<FootprintSize, readonly Axial[]> {
+  let out = shapeCache.get(hexFeet);
+  if (!out) {
+    const t = TABLES[String(hexFeet)] ?? TABLES[String(HEX_FEET_DEFAULT)]!;
+    out = Object.fromEntries(SIZES.map((k) => [k, shapeOfCount(t[k])])) as Record<FootprintSize, readonly Axial[]>;
+    shapeCache.set(hexFeet, out);
+  }
+  return out;
+}
+
+/** Boyuta göre şekil (5 ft ızgara; çapaya göre eksenel ofsetler; ilki her zaman çapa). */
+export const SHAPES: Record<FootprintSize, readonly Axial[]> = shapesFor(HEX_FEET_DEFAULT);
+
+/** Kaç altıgen kaplar (5 ft ızgara; tek parametre: `.map(hexCount)` güvenli). */
 export const hexCount = (size: FootprintSize): number => SHAPES[size].length;
+/** Kaç altıgen kaplar, altıgen genişliği `hexFeet` olan ızgarada. */
+export const hexCountAt = (size: FootprintSize, hexFeet: number): number => shapesFor(hexFeet)[size].length;
+/** Bu boyut bu ızgarada birden çok altıgen kaplar mı (5 ft: L/H/G; 3 ft: S'den büyük ve S/M dahil). */
+export const isMultiSize = (size: FootprintSize | undefined, hexFeet: number = HEX_FEET_DEFAULT): boolean => !!size && hexCountAt(size, hexFeet) > 1;
 
 /** Çapası `anchor` olan yaratığın kapladığı altıgenler (ilki çapa). */
-export function footprint(anchor: Offset, size: FootprintSize): Offset[] {
+export function footprint(anchor: Offset, size: FootprintSize, hexFeet: number = HEX_FEET_DEFAULT): Offset[] {
   const a = offsetToAxial(anchor);
-  return SHAPES[size].map((d) => axialToOffset({ q: a.q + d.q, r: a.r + d.r }));
+  return shapesFor(hexFeet)[size].map((d) => axialToOffset({ q: a.q + d.q, r: a.r + d.r }));
 }
 
 /** İki ayak izi arasındaki mesafe (altıgen): en yakın iki altıgen arası. Tek altıgenlilerde `distance` ile aynı. */
@@ -50,6 +75,6 @@ export function footprintDistance(a: readonly Offset[], b: readonly Offset[]): n
 export const distanceToHex = (fp: readonly Offset[], h: Offset): number => footprintDistance(fp, [h]);
 
 /** Ayak izi haritaya sığıyor mu ve her altıgeni `ok` mu. */
-export function fits(anchor: Offset, size: FootprintSize, grid: GridSize, ok: (h: Offset) => boolean = () => true): boolean {
-  return footprint(anchor, size).every((h) => isInside(h, grid) && ok(h));
+export function fits(anchor: Offset, size: FootprintSize, grid: GridSize, ok: (h: Offset) => boolean = () => true, hexFeet: number = HEX_FEET_DEFAULT): boolean {
+  return footprint(anchor, size, hexFeet).every((h) => isInside(h, grid) && ok(h));
 }

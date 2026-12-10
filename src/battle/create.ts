@@ -1,4 +1,5 @@
 /** Karakter formundan ve canavar şablonundan savaşçı oluşturma, savaşı başlatma. */
+import ayakIzi from '../../data/ayak-izi.json';
 import { HEX_FEET_DEFAULT, hexToFt } from '../rules/hexScale';
 import { bossDengeMonster } from './bossDenge';
 import { withSakatlikMarks } from './sakatlik';
@@ -884,6 +885,9 @@ export function civilianCombatant(index: number, stats: { hp: number; ac: number
  * Harita verilirse savaş kurulum aşamasında başlar ve ortam haritadan gelir.
  */
 /** Kuyruk 43: Gargantuan'ın 19 altıgeni yalnızca orta/geniş haritada (en az 21×11). */
+/** Görev V2-HARITA B2: çok altıgen varsayılan açık mı (`data/ayak-izi.json` `cokAltigenVarsayilan`; 5 ft haritada hayır). */
+const multiHexDefault = (hexFeet: number | undefined): boolean => hexFeet !== undefined && (ayakIzi.cokAltigenVarsayilan as number[]).includes(hexFeet);
+
 function multiHexWide(map: { tiles?: string[] }): boolean {
   return (map.tiles?.length ?? 0) >= 11 && (map.tiles?.[0]?.length ?? 0) >= 21;
 }
@@ -1071,7 +1075,7 @@ export function startBattle(
     ...(opts.flags?.length ? { flags: [...opts.flags] } : {}),
     ...(opts.yz ? { yz: opts.yz } : {}),
     ...(hexFeet !== undefined && hexFeet !== HEX_FEET_DEFAULT ? { hexFeet } : {}),
-    ...(opts.multiHex && map ? { multiHex: true, ...(multiHexWide(map) ? {} : { multiHexMax: 'H' as const }) } : {}),
+    ...((opts.multiHex ?? multiHexDefault(hexFeet)) && map ? { multiHex: true, ...(multiHexWide(map) ? {} : { multiHexMax: 'H' as const }) } : {}),
     // Görev Y1: yüzey etkileşimi varsayılan açık; yalnızca kapatılınca yazılır.
     ...(opts.yuzeyEtkilesimi === false ? { yuzeyEtkilesimi: false } : {}),
     // Kuyruk 16 K16E: kural sürümü (1 yazılmaz: eski durumla bit bit aynı).

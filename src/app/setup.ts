@@ -310,7 +310,8 @@ export function createMapBattle(
     ...(choice.groupStates ? { groupStates: choice.groupStates } : {}),
     ...(choice.explore ? { explore: choice.explore } : {}),
     ...(choice.flags?.length ? { flags: choice.flags } : {}),
-    ...(choice.multiHex ? { multiHex: true } : {}),
+    // Görev V2-HARITA B2: açıkça kapatılan da geçer (3 ft haritada varsayılan açık; 5 ft'te `false` = eski varsayılan).
+    ...(choice.multiHex !== undefined ? { multiHex: choice.multiHex } : {}),
     ...(choice.yz ? { yz: choice.yz } : {}),
   });
   // İnisiyatif zarları (kaydedici Rng ile kurulduysa): animasyon ve elle girilen zarların kaydı için.
