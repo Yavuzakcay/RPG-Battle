@@ -4,6 +4,7 @@
   "_sigma": "Sigma (görünmezlik): bonus eylemle Invisible (süren etki, saldırı/nefesle bitmez: SRD Invisible'dan bilinçli sapma). HP azami HP'nin yarısına (aşağı) inince görünmezlik biter ve bir daha girilemez. Yarı ve altındaki Sigma'ya hasar veren yaratığa net hasarın `yansitma` oranı (aşağı yuvarlanır) aynı türde yansır (yansıyan hasar yansımaz).",
   "_delta": "Delta (yüksel): bonus eylemle `yukselFt` irtifaya (uçuş; tavan ve uçuş sınırı kırpar). Yapay zekâ turunun başında yakın dövüş için iner (vertical_move 0), saldırır, sonra yükselir.",
   "_gamma": "Gamma (kuvvet kalkanı + iyileştirme engeli): bonus eylem, Recharge `recharge`–6: `kalkan` canlık kalkan (hasardan önce emer; kırılınca ya da sonraki kendi tur başında söner). `auraFt` yarıçaplı aura: içindeki (Gamma dışında) hiçbir yaratık HP kazanamaz (`healed` olayı; geçici HP serbest). Omega nefesinin iyileşme engeli 130+'da kalkar (`omegaNefesIyilesmeYok` false), yalnız en yüksek can düşüşü kalır.",
+  "_s131": "Görev GEM-KADIM-DENGE (kural sürümü 131; src/battle/gemDengeSurum.ts): kayıttaki `s131` 131+ savaşta kaydın üstüne yazılır (130 aynen). Gamma `auraFt` 5/10/15/20, `recharge` 6. Sigma `konumGizli`: görünmez ve yeri açığa çıkmamışken (saldırı ya da nefesten sonra sonraki kendi turuna dek açık) karşı taraf hedef seçemez (See Invisibility, Truesight, Blindsight, Faerie Fire görür; alan hasarı işler). Delta: irtifa `yariFt` ve üstündeyken bütün hasar yarı (direnç); bu tur alçalıp yakın dövüşte ilk isabette `dalisZar` bludgeoning + DEX save (`dalisDc`) ya da Prone. Omega Kadim `kazi` derin + `tekTur`: art arda en çok bir tur yer altında (yer altında başladığı turun sonunda kendiliğinden yüzeye çıkar), yüzeye çıktığı turun sonunda yeniden kazamaz.",
   "omegaNefesIyilesmeYok": false,
   "canavarlar": {
     "omeglet": {
@@ -27,63 +28,115 @@
       "kazi": "sig",
       "kazmaFt": 50,
       "tremorsenseFt": 120,
-      "zorunlu": true
+      "zorunlu": true,
+      "s131": {
+        "kazi": "derin",
+        "tekTur": true
+      }
     },
     "sigmlet": {
       "hat": "sigma",
-      "yansitma": 0.25
+      "yansitma": 0.25,
+      "s131": {
+        "konumGizli": true
+      }
     },
     "sigmyr": {
       "hat": "sigma",
-      "yansitma": 0.3
+      "yansitma": 0.3,
+      "s131": {
+        "konumGizli": true
+      }
     },
     "sigmadrake": {
       "hat": "sigma",
-      "yansitma": 0.4
+      "yansitma": 0.4,
+      "s131": {
+        "konumGizli": true
+      }
     },
     "sigmawyrm": {
       "hat": "sigma",
-      "yansitma": 0.5
+      "yansitma": 0.5,
+      "s131": {
+        "konumGizli": true
+      }
     },
     "deltlet": {
       "hat": "delta",
-      "yukselFt": 10
+      "yukselFt": 10,
+      "s131": {
+        "yariFt": 20,
+        "dalisZar": "1d6",
+        "dalisDc": 16
+      }
     },
     "deltyr": {
       "hat": "delta",
-      "yukselFt": 20
+      "yukselFt": 20,
+      "s131": {
+        "yariFt": 20,
+        "dalisZar": "2d6",
+        "dalisDc": 20
+      }
     },
     "deltadrake": {
       "hat": "delta",
-      "yukselFt": 40
+      "yukselFt": 40,
+      "s131": {
+        "yariFt": 20,
+        "dalisZar": "3d6",
+        "dalisDc": 22
+      }
     },
     "deltawyrm": {
       "hat": "delta",
-      "yukselFt": 60
+      "yukselFt": 60,
+      "s131": {
+        "yariFt": 20,
+        "dalisZar": "4d6",
+        "dalisDc": 25
+      }
     },
     "gamlet": {
       "hat": "gamma",
       "kalkan": 20,
       "recharge": 5,
-      "auraFt": 10
+      "auraFt": 10,
+      "s131": {
+        "auraFt": 5,
+        "recharge": 6
+      }
     },
     "gammyr": {
       "hat": "gamma",
       "kalkan": 50,
       "recharge": 5,
-      "auraFt": 20
+      "auraFt": 20,
+      "s131": {
+        "auraFt": 10,
+        "recharge": 6
+      }
     },
     "gammadrake": {
       "hat": "gamma",
       "kalkan": 100,
       "recharge": 5,
-      "auraFt": 40
+      "auraFt": 40,
+      "s131": {
+        "auraFt": 15,
+        "recharge": 6
+      }
     },
     "gammawyrm": {
       "hat": "gamma",
       "kalkan": 200,
       "recharge": 5,
-      "auraFt": 60
+      "auraFt": 60,
+      "s131": {
+        "auraFt": 20,
+        "recharge": 6
+      }
     }
   },
   "_omegaKarar": "Ölçüm kararı (kullanıcı sorusu 4, DECISIONS.md GEM-IMZA-HAREKET 4): Kadim'in derin kazısı (muaf) 20 tohumda %0 (0/20 ve 0/20, 17 tur sınırı aşımı) verdi; Kadim yarı hasara (sığ kazı) düşürüldü, `zorunlu` her tur sonunda sığ kazıyı yeniler. `kazmaFt` yalnız `kazi: derin`de kullanılır (Kadim'de kayıt için). Yetişkin derin kazıda kaldı (20 tohum %32)."
