@@ -14,6 +14,8 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const P = (p) => path.join(ROOT, p);
 // DENGE-DUZELT 5: nefes eklerinin saldırı eki tablosunda yazılmayan parçası (itme, çekme, konsantrasyon kaybı, iyileşme engeli,
 // direnç kaybı) 109+ `data/katalog-gucler.json` `ekler` katmanında savaşta uygulanır; kayıttaki not ve ek durumu bunu yazar.
+// GEM-TAM Faz 2 (134): imza verisi.
+const GEM2 = JSON.parse(fs.readFileSync(P('data/gem-tam2.json'), 'utf8'));
 const KATALOG_GUC = fs.existsSync(P('data/katalog-gucler.json')) ? JSON.parse(fs.readFileSync(P('data/katalog-gucler.json'), 'utf8')).canavarlar ?? {} : {};
 const KAYNAK = 'katalog-f2';
 /** Önceki F2 sürümünün kimlikleri (KATALOG-F2-DUZELT öncesi; veriden ve açıklamalardan silinir). */
@@ -574,13 +576,22 @@ function gemDragon(hat, i) {
   const adult = i >= 2;
   const tail = adult ? melee('Tail', bonus, biteDice, 'bludgeoning', 20, 0) : null;
   const btype = type, trB = TR_TUR[btype];
-  const breathName = `${EN_TUR(type)} Breath`;
+  // GEM-TAM Faz 2 (kural sürümü 134): eylem adı = imza adı (data/gem-tam2.json `nefes`); eski ad `eskiAdlar`la (132 ve altı
+  // savaşçısı eski adla kurulur: src/battle/gemTam2Core.ts gemTam2Monster).
+  const eskiNefes = `${EN_TUR(type)} Breath`;
+  const breathName = GEM2.nefes[hat].ad;
   const ekVeri = H.ekVeri[j];
   // Nefes ekinin tamamı savaşta: saldırı eki + 109+ katalog-gucler `ekler` (ya da ek yalnız saldırı eki tablosunda ve eksiği yok).
-  const katmanli = !!KATALOG_GUC[id]?.ekler?.[breathName] || (!!ekVeri && !H.ekEksik?.[j]);
+  const katmanli = !!(KATALOG_GUC[id]?.ekler?.[breathName] ?? KATALOG_GUC[id]?.ekler?.[eskiNefes]) || (!!ekVeri && !H.ekEksik?.[j]);
   const ek = H.ek[j];
   const breath = saveAttack(breathName, { ability: E.yet, dc: E.dc, dice: zar, type: btype, recharge: 5,
     area: { shape: 'cone', sizeFt: S.cone, origin: 'self', targets: 'all' }, failText: `the target ${ek.en}` });
+  // GEM-TAM Faz 2 (134): Alfa Tidal Surge (eylem, Recharge 5–6): kendi merkezli alan, STR kurtarma; başarısızlıkta itme + Prone +
+  // ezici hasar (nefes zarının ~%25'i); alan 3 tur su yüzeyi (katalog-gucler `ekler`/`alanBirak`).
+  const DG = GEM2.dalga;
+  const surgeDice = `${Math.max(1, Math.round(Number(zar.split('d')[0]) * DG.pay))}d${zar.split('d')[1]}`;
+  const surge = hat === 'alpha' ? saveAttack('Tidal Surge', { ability: 'str', dc: E.dc, dice: surgeDice, type: 'bludgeoning', recharge: DG.recharge, half: false,
+    area: { shape: 'emanation', sizeFt: DG.yaricapFt[i], origin: 'self', targets: 'all' }, failText: `the target is pushed ${DG.itmeFt[i]} feet and has the Prone condition` }) : null;
   const sonra = adult ? H.sonra : undefined;
   const sweepName = H.kanatsiz ? 'Body Sweep' : 'Wing Buffet';
   const pulseDice = `${Math.max(1, Math.round(Number(zar.split('d')[0]) / 4))}d10`;
@@ -612,8 +623,10 @@ function gemDragon(hat, i) {
     ['action', 'Bite', trMelee(bonus, S.reach, biteDice, 'piercing', [{ dice: elem, type }]), enMelee(bite.atk)],
     ['action', clawName, trMelee(bonus, S.reach, clawDice, 'slashing'), enMelee(claw.atk)],
     ...(adult ? [['action', 'Tail', trMelee(bonus, 20, biteDice, 'bludgeoning'), enMelee(tail.atk)]] : []),
-    ['action', `${breathName} (Recharge 5–6)`, `${S.cone} ft konideki herkes DC ${E.dc} ${E.yet.toUpperCase()} kurtarma zarı atar; kaybeden ${zar} ${trB} hasarı alır${ek.tr}, başaran yarısını.${sonra ? ` ${sonra.tr}` : ''}`,
-      `${breath.damage}${sonra ? ` ${sonra.en}` : ''}`],
+    ['action', `${breathName} (Recharge 5–6)`, `İmza nefesi. ${S.cone} ft konideki herkes DC ${E.dc} ${E.yet.toUpperCase()} kurtarma zarı atar; kaybeden ${zar} ${trB} hasarı alır, başaran yarısını. Nefesin ek etkisi (${ek.tr.replace(/^, /, '').replace(/^ ve /, '')}${GEM2.nefes[hat].trEk ?? ''}) değdiği herkese kurtarma toplamına göre: 15 ve üstü ek etki yok, 10–14 bir kat, 10'un altı iki kat (süre, zar ve itme/çekme iki kat).${sonra ? ` ${sonra.tr}` : ''}`,
+      `Signature breath. ${breath.damage} The breath's extra effect applies to every creature it touches by its save total: 15 or higher none, 10–14 once, below 10 doubled (duration, dice and push/pull doubled).${sonra ? ` ${sonra.en}` : ''}`, slug(eskiNefes)],
+    ...(surge ? [['action', 'Tidal Surge (Recharge 5–6)', `Etrafındaki ${DG.yaricapFt[i]} ft içindekiler DC ${E.dc} STR kurtarma zarı atar; kaybeden ${surgeDice} ezici hasar alır, ${DG.itmeFt[i]} ft itilir ve Prone olur. Alan ${DG.suTur} tur su yüzeyi olur (Blue Lightning suyu elektriklendirir).`,
+      `${surge.damage} The area becomes water for ${DG.suTur} rounds.`]] : []),
     ...(adult ? [
       ['legendary', 'Tail', `Bir Tail saldırısı yapar${H.kuyrukTurdaBir ? ' (turda en çok bir kez)' : ''}.`, `The dragon makes one Tail attack${H.kuyrukTurdaBir ? ' (at most once per round)' : ''}.`],
       ['legendary', sweepName, `10 ft içindekiler DC ${E.dc} DEX kurtarma zarı atar; kaybeden ${spaced(clawDice)} ezici hasar alır ve Prone olur.${H.kanatsiz ? ' Gövdesini savurur (kanatsız).' : ' Kanat çırpar.'}`,
@@ -627,7 +640,8 @@ function gemDragon(hat, i) {
     id, name: H.adlar[i], size: S.size, ac: E.ac, hp, speed: walk, ...(fly ? { fly } : {}), ...(swim ? { swim } : {}), abilities: ab,
     saves: { dex: mod(ab.dex) + pb, wis: mod(ab.wis) + pb }, skills: { perception: mod(ab.wis) + 2 * pb, stealth: mod(ab.dex) + pb },
     darkvision: 120, cr: E.cr, multiattack: true, creatureType: 'dragon',
-    attacks: [bite.atk, claw.atk, ...(tail ? [tail.atk] : []), breath],
+    attacks: [bite.atk, claw.atk, ...(tail ? [tail.atk] : []), breath, ...(surge ? [surge] : [])],
+    eskiAdlar: { [eskiNefes]: breathName },
     traits: `${fly ? `Uçma ${fly} ft. ` : ''}${traits.join(', ')}. Multiattack: The dragon makes one Bite attack and two ${clawName} attacks.`,
     immunities: [type],
     unsupported: [
@@ -639,7 +653,7 @@ function gemDragon(hat, i) {
       ...(katmanli ? [] : [`${breathName}: ${ek.tr.replace(/^, /, '').replace(/^ ve /, '')} — yalnız veriyle bağlanan durumlar uygulanır`]),
       `Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/${clawName}${adult ? '/Tail, Body Sweep/Wing Buffet, Elemental Pulse' : ''}, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar`,
     ],
-    riders: { Bite: farRealm(bite.ek), ...(farRealmOn ? { [clawName]: farRealm(claw.ek), Tail: farRealm(tail?.ek) } : {}), ...(ekVeri ? { [breathName]: { ...ekVeri, ...(H.ekEksik?.[j] && !katmanli ? { status: 'kısmen', unsupported: H.ekEksik[j] } : { status: 'uygulandı' }) } } : {}) },
+    riders: { Bite: farRealm(bite.ek), ...(farRealmOn ? { [clawName]: farRealm(claw.ek), Tail: farRealm(tail?.ek) } : {}), ...(surge ? { 'Tidal Surge': { prone: {}, status: 'uygulandı' } } : {}), ...(ekVeri ? { [breathName]: { ...ekVeri, ...(H.ekEksik?.[j] && !katmanli ? { status: 'kısmen', unsupported: H.ekEksik[j] } : { status: 'uygulandı' }) } } : {}) },
     dex: { type: 'dragon', alignment: H.hizalanma, conditionImmunities: [], hpZar, diller: ['Draconic'], ...(hat === 'omega' ? { toprakBukme: true } : {}), ...(climb ? { tirmanma: climb } : {}), ...(H.suzulme ? { suzulme: true } : {}) },
     ...(adult ? { efsanevi: { uses: 3, srd: 'KATALOG-F2 (KATALOG-F2-OZELLIKLER.md §6): Yetişkin ve Kadim Efsanevi Eylem hakkı 3/tur (MONSTER-BOSS-DENGE, kural sürümü 120; önce 2); SRD 5.2.1: her eylem 1 hak; değerler türetildi', actions: [
       { id: 'tail', tr: 'Kuyruk', en: 'Tail', kind: 'strike', attack: 'Tail', ...(H.kuyrukTurdaBir ? { oncePerTurn: true } : {}) },

@@ -6,7 +6,9 @@
  *
  * - Omega Attribute 20 (Yetişkin, Kadim; `data/gem-imza.json` `s132.dusenGecici`): 60 ft içinde düşen (0 HP'ye inen) rakipten
  *   Omega 25 geçici can alır (geçici can birikmez) ve o rakip bu savaş boyunca iyileşemez (`noHeal` etkisi; ⚠ "yenilenme kilidi"
- *   iyileşme engeli olarak okundu: düşen oyuncu büyüyle/iksirle kaldırılamaz, ölüm save'leri sürer).
+ *   iyileşme engeli olarak okundu: düşen oyuncu büyüyle/iksirle kaldırılamaz, ölüm save'leri sürer). Faz 2 (134+): menzil
+ *   30 ft (`data/gem-tam2.json` `kilit`), kilit yalnız yenilenme türü süregelen iyileşme (`noRegen`); iksir, Healing Word,
+ *   Cure Wounds, Lay On Hands, Hit Die, Second Wind çalışır.
  * - Alfa bağı (Genç ve üstü; `binekBag.tepkiSaldiri`): binicisi (Taşıyıcı) yakın dövüşle isabet ettirince Alfa tepkisiyle
  *   aynı hedefe bir Bite saldırısı yapar (erişimi varsa). ⚠ "tepkiyle müttefik saldırısı" bu yorumla.
  * 131 ve altında hiçbiri işlemez (veri `s132` katmanında; kancalar sürüme bakar). Saf.
@@ -15,6 +17,8 @@ import { gap64 } from './adjacency';
 import { hexToFt } from '../rules/hexScale';
 import { gemSpec } from './gemImzaCore';
 import { gemTam1On } from './gemTamSurum';
+import { GEM2 } from './gemTam2Core';
+import { gemTam2On } from './gemTam2Surum';
 import { gucKimligi, gucOf } from './katalog109Data';
 import { applyEvents } from './reduce';
 import { canReact, reactionUsed, strikeApi } from './reactions';
@@ -31,14 +35,16 @@ export function omegaFallenEvents(before: BattleState, next: BattleState): Battl
   for (const o of Object.values(next.combatants)) {
     const spec = gemSpec(next, o);
     if (!spec?.dusenGecici || o.hp <= 0 || !o.pos) continue;
-    const ft = spec.dusenMenzilFt ?? 60;
+    // GEM-TAM Faz 2 (134+): menzil 30 ft, kilit yalnız yenilenme (`noRegen`); 132–133 eski 60 ft + `noHeal`.
+    const v2 = gemTam2On(next);
+    const ft = v2 ? GEM2.kilit.dusenMenzilFt : spec.dusenMenzilFt ?? 60;
     for (const t of Object.values(next.combatants)) {
       const was = before.combatants[t.id];
       if (t.side === o.side || !was || was.hp <= 0 || t.hp > 0 || !t.pos) continue;
       if (hexToFt(gap64(next, o, t), next) > ft) continue;
       out.push({ type: 'temp_hp', targetId: o.id, amount: spec.dusenGecici, label: 'Attribute 20 Lock' });
       if (!t.effects?.some((e) => e.id === gemKilitId(o.id))) {
-        out.push({ type: 'effect_added', targetId: t.id, effect: { id: gemKilitId(o.id), name: 'Yenilenme Kilidi', sourceId: o.id, noHeal: true, icon: '⛔' } });
+        out.push({ type: 'effect_added', targetId: t.id, effect: { id: gemKilitId(o.id), name: 'Yenilenme Kilidi', sourceId: o.id, ...(v2 ? { noRegen: true } : { noHeal: true }), icon: '⛔' } });
       }
     }
   }

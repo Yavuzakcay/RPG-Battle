@@ -138,8 +138,10 @@ const armored = (c: Combatant): boolean => PARTY_LIKE(c) && c.ac > 10 + (c.modif
  * Saldırının A2 ekleri (isabette ya da save başarısızken; `target` saldırı sonrası HP'siyle). `riderConditionEvents`
  * çağırır (0 HP'de de: `zeroHp`).
  */
-export function a2Events(state: BattleState, actor: Combatant, target: Combatant, attackName: string, rng: Rng, monsterId: string | undefined = actor.monsterId): BattleEvent[] {
-  const a = a2Of(state, monsterId, attackName);
+export function a2Events(state: BattleState, actor: Combatant, target: Combatant, attackName: string, rng: Rng, monsterId: string | undefined = actor.monsterId,
+  /** Görev GEM-TAM Faz 2 (134+): imza nefesinin kademeyle ölçeklenmiş eki (`gemTam2Breath.ts`); yoksa veriden. */
+  override?: A2Spec): BattleEvent[] {
+  const a = override ?? a2Of(state, monsterId, attackName);
   if (!a) return [];
   const out: BattleEvent[] = [];
   const label = `${actor.name}: ${attackName}`;

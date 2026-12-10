@@ -588,7 +588,7 @@ export const TR_EXTRA = {
       gemImza: {
         omegaSig: 'Toprağa Gömül (bonus eylem): sığ kazı, sonraki turuna dek bütün hasar yarı',
         omegaDerin: (ft: number, zorunlu: boolean, tekTur?: boolean) => `Toprağa Gömül (bonus eylem): yer altına iner (kazma ${ft} ft), hedeflenemez${zorunlu ? '; turunu yüzeyde bitirirse kendiliğinden yeniden kazar' : ''}${tekTur ? '; art arda en çok bir tur yer altında, sonra bir tur yüzeyde' : ''}`,
-        sigma: (pct: number, gizli?: boolean) => `Kristal Görünmezlik (bonus eylem): saldırınca bitmez${gizli ? ', yeri açığa çıkmadıkça hedef seçilemez (saldırı ya da nefes yerini sonraki turuna dek açar)' : ''}; can yarıya inince kırılır, sonra vurana hasarın %${pct}'i yansır`,
+        sigma: (pct: number, gizli?: boolean, prizma?: boolean) => `Kristal Görünmezlik (bonus eylem): saldırınca bitmez${gizli ? ', yeri açığa çıkmadıkça hedef seçilemez (saldırı ya da nefes yerini sonraki turuna dek açar)' : ''}; can yarıya inince kırılır${prizma ? `. Prism Ward: aldığı büyü hasarının %${pct}'i büyücüye yansır` : `, sonra vurana hasarın %${pct}'i yansır`}`,
         delta: (ft: number, yariFt?: number, zar?: string, dc?: number) => `Yüksel (bonus eylem): ${ft} ft havaya çıkar, yakın dövüşün erişimi dışında${yariFt ? ` · ${yariFt} ft ve üstünde bütün hasar yarı` : ''}${zar ? ` · Dalış: alçalıp ilk yakın dövüş isabetinde +${zar}, DEX ${dc} ya da Prone` : ''}`,
         gamma: (shield: number, aura: number, recharge = 5) => `Kuvvet Kalkanı (bonus eylem, Recharge ${recharge >= 6 ? '6' : `${recharge}–6`}): ${shield} hasar emer · İyileştirme Engeli: ${aura} ft içinde kimse HP kazanamaz`,
       },

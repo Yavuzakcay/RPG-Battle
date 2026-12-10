@@ -1518,7 +1518,7 @@ export const en: Strings = {
       gemImza: {
         omegaSig: 'Burrow In (bonus action): shallow dig, half damage from everything until its next turn',
         omegaDerin: (ft: number, zorunlu: boolean, tekTur?: boolean) => `Burrow In (bonus action): goes underground (burrow ${ft} ft), can't be targeted${zorunlu ? '; if it ends its turn on the surface, it burrows again on its own' : ''}${tekTur ? '; at most one turn underground in a row, then one turn on the surface' : ''}`,
-        sigma: (pct: number, gizli?: boolean) => `Crystal Invisibility (bonus action): doesn't end on attacking${gizli ? ", can't be targeted unless its location is revealed (an attack or breath reveals it until its next turn)" : ''}; breaks at half HP, then ${pct}% of damage is reflected to the attacker`,
+        sigma: (pct: number, gizli?: boolean, prizma?: boolean) => `Crystal Invisibility (bonus action): doesn't end on attacking${gizli ? ", can't be targeted unless its location is revealed (an attack or breath reveals it until its next turn)" : ''}; breaks at half HP${prizma ? `. Prism Ward: ${pct}% of spell damage it takes is reflected to the caster` : `, then ${pct}% of damage is reflected to the attacker`}`,
         delta: (ft: number, yariFt?: number, zar?: string, dc?: number) => `Soar (bonus action): rises ${ft} ft, out of melee reach${yariFt ? ` · half damage from everything at ${yariFt} ft or higher` : ''}${zar ? ` · Dive: after descending, first melee hit +${zar}, DEX ${dc} or Prone` : ''}`,
         gamma: (shield: number, aura: number, recharge = 5) => `Force Shield (bonus action, Recharge ${recharge >= 6 ? '6' : `${recharge}–6`}): absorbs ${shield} damage · Healing Ban: no creature within ${aura} ft regains HP`,
       },

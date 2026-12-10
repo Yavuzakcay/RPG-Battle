@@ -100,7 +100,7 @@ export function damageEffects(
   }
 
   // Yenilenme: 0 HP'de ama acid/fire ile engellenmediyse tur başında ayağa kalkabilir.
-  if (hpAfter === 0 && target.regeneration > 0 && !blockedNow && !target.regenBlocked) {
+  if (hpAfter === 0 && target.regeneration > 0 && !blockedNow && !target.regenBlocked && !target.effects?.some((e) => e.noRegen)) {
     effects.push({ kind: 'regen_pending' });
   }
 

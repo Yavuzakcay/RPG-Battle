@@ -43,7 +43,8 @@ describe('GEM-TAM Faz 1: sürüm ve veri', () => {
     expect(V).toBe(132);
     expect(CURRENT_RULES).toBeGreaterThanOrEqual(V);
     expect(['sigmawyrm', 'omegawyrm', 'deltawyrm', 'alphawyrm', 'gammawyrm'].map((id) => getMonster(id).cr)).toEqual(['26', '27', '28', '29', '30']);
-    expect(getMonster('alphawyrm').attacks.map((a) => a.name)).toContain('Thunder Breath');
+    // GEM-TAM Faz 2 (133): kayıtta imza adı; 132 savaşçısı eski adla.
+    expect(combatantFromMonster(getMonster('alphawyrm'), { id: 'W', kuralSurumu: 132 }).attacks.map((a) => a.name)).toContain('Thunder Breath');
     expect(getMonster('alphawyrm').attacks.map((a) => a.name)).not.toContain('Ice Breath');
   });
 });

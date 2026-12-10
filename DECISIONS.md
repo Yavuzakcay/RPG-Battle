@@ -2,6 +2,59 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## GEM-TAM-2: taş ejderha imza güçleri (2026-12-10; kural sürümü 134, kayıt sürümü aynı)
+
+Görev GEM-TAM Faz 2 (GEM-KAYNAK-B). Tek sabit `src/battle/gemTam2Surum.ts` `GEM_TAM2_VERSION` (134; 133 V2-HARITA B3 ve V2-YZ-HIZ'e ayrıldı, kullanıcı kararı 2026-12-10); veri `data/gem-tam2.json`,
+yaprak `src/battle/gemTam2Core.ts`, nefes kademesi `gemTam2Breath.ts`, tetikli güçler `gemTam2.ts` (tur başı ve komut sonu kancaları
+yapraklardan: `turnHooks.ts`). Kaynak `KATALOG-F2-OZELLIKLER.md` §6, `TAS-EJDERHA-OZELLIK.md`; izin aynı (yalnız bu 5 hat).
+
+- **132 ve altı aynen:** imza adları veride yeni (`eskiAdlar` eski adla açar: saldırı ekleri ve katalog `ekler`), 132 ve altında
+  kurulan savaşçının nefesi eski adla ve Tidal Surge'süz (`gemTam2Monster`, `create.ts`). Regresyon `src/sim/gemTamRegresyon.test.ts`:
+  131 altını (Faz 1) ve 132 altını (`gemTam132-altin.json`, Faz 2 öncesi birlesik ağacından) aynı.
+- **Omega Attribute 20 düzeltmesi (kullanıcı kararı 2026-12-10, 134+):** düşen rakipten 25 geçici can menzili 60 ft → 30 ft
+  (Yetişkin ve Kadim; `data/gem-tam2.json` `kilit.dusenMenzilFt`). "Yenilenme kilidi" yalnız REGENERATION türü süregelen iyileşme:
+  kilit etkisi `noRegen` (eski `noHeal` değil); engellenen yollar canavar Regeneration'ı (tur başı yenilenme ve 0 HP'den kalkma,
+  `commands.ts`, `damage-effects.ts`), süren etkinin `regen`'i (Ring of Regeneration; Regenerate savaşta yapılırsa aynı alanla) ve
+  tur başı iyileştiren aura (`auraCore.ts` `heal`). Anlık iyileştirmeler engellenmez: iksir, Healing Word, Cure Wounds, Lay On Hands,
+  Hit Die, Second Wind. 132–133 savaşları eski davranış (60 ft + `noHeal`; 132 altını aynı). Alfa AC +2 ve Gamma ışınlanma engelinin
+  60 ft menzili değişmedi (ayrı karar bekliyor). Testler `src/battle/gemTam134.test.ts`.
+- **G. İmza nefesi:** eylem adı = imza adı (Alfa Blue Lightning, Omega Crimson Smoke, Delta Jade Beam, Sigma Rainbow Burst, Gamma
+  Violet Soundwave); ayrı Püskürtme eylemi yok. Hasar türü, koni, DC ve zar aynı (hasar kademeden bağımsız, başarıda yarı). Ekler
+  nefesin değdiği herkese (kurtarmayı başarsa da) kurtarma toplamına göre: ≥ 15 yok, 10–14 ×1, < 10 ×2. Birleştirme: var olan ekler
+  (saldırı eki durumları ve Prone, katalog `ekler`: itme/çekme, konsantrasyon kırma, zar cezası, Stunned, hız 0) + imzanın kendi eki
+  (`nefes.durum`/`etki`) tek pakette; ×2'de durum ve etki süreleri, zar sayısı (−1d4 → −2d4) ve itme/çekme ft'si iki kat; "kaynağın
+  tur başına dek" süreler ×2'de 2 tur. İmza ekleri: Alfa Deafened, Omega iyileşme engeli (130'da kalkan nefes `noHeal`'i imzayla
+  geri), Delta tepki kaybı (`noReactions`, kademe kadar tur; ⚠ "bir sonraki tepkiyi kaybetme" süreli tepki yasağı olarak), Sigma'nın
+  yeri zaten 131'den beri nefesle açılır, Gamma çekme + (Genç+) hız 0. ⚠ Omega'nın "en yüksek can düşüşü" (`drainMax`) alan nefesi
+  yolunda önceden de işlemiyordu (yalnız tek hedefli save yolu); değişmedi. Sprite bağlama ayrı görev.
+- **H. Gamma Frozen Dread:** Gamma'nın tur başında menzildeki (10/20/40/60 ft) ve Gamma'yı gören (Blinded değil, görüş hattı, karanlıkta
+  `canSee`) her düşman WIS kurtarma, DC = nefes DC'si. Başarısızsa Frightened + hız 0; ⚠ "o turun sonuna dek" Gamma'nın sonraki tur
+  başına dek (bir tur) okundu (Gamma'nın kendi turunun sonunda bitse düşmanın turuna etkisi olmazdı). Başaran savaş boyu bağışık.
+  Taşlaştırma yok. Aura altyapısı (`auraCore`) her düşmana ayrı save'li tur başı tetiğini vermediği için tur başı kancası kullanıldı.
+- **I. Delta Storm Veil:** Delta merkezli 20/40/80/120 ft. Hava (125) Fırtına davranışının iki parçası yalnız Delta'nın düşmanlarına:
+  örtünün içinden ya da içine menzilli saldırı dezavantajlı (`maprules.ts`), örtüdeki gözcünün pasif Algısı −5 (yağmurla birikmez;
+  `stealth.ts`). ⚠ Fırtınanın uçuş ×2 maliyeti ve şimşeği örtüye taşınmadı. Barış: veride `baris: ["dinginlik"]` (alarm.ts `calm`
+  bağlanma noktası; Serüven UI yok). Simülasyon hep alarmlı (değişiklik gerekmedi).
+- **J. Sigma Prism Ward:** gelen büyü hasarının (net, HP + geçici HP kaybı) %25/33/40/50'si büyücüye aynı türde yansır; büyü = komut
+  `cast_spell`/`spell_followup` ve hasar o komutun sahibinden (⚠ canavarların `monster_ability` büyüleri sayılmaz). Yansıyan hasar
+  olayının sahibi olmadığından yeniden yansımaz. Eski "yarı canda vurana yansıtma" 134+'da kalktı; kalıcı görünmezlik ve yarı canda
+  bitmesi aynen. Barış (Guardian Veil): veride `baris: ["koruma", "charm"]`.
+- **K. Alfa Tidal Surge:** eylem, Recharge 5–6, kendi merkezli 10/15/20/30 ft, STR kurtarma; başarısızlıkta nefes zarının ~%25'i ezici
+  hasar (başarıda yok), 10 ft (Kadim 20) itme + Prone; alan 3 tur su yüzeyi (`alanBirak`). Blue Lightning suyu elektriklendirir: alan
+  kullanımının etiketi Blue Lightning ise yüzey çözücüsüne ek `lightning` elementi (`hexResolver.ts` `incomingOf`, eski `surfaces.ts`;
+  olay biçimi değişmedi).
+- **L. Omega Swallow:** Bite isabetinde hedefi kimse yakalamıyorsa Omega yakalar (kaçış DC = nefes DC'si; ⚠ kaynak yakalamayı
+  söylemiyor, "Grappled hedefi yutar" için Bite yakalar); Omega'nın yakaladığı ve sığan (Genç Small, Yetişkin Medium, Kadim Large ve
+  altı; Yavru yutmaz) hedef yutulur: WS92 yutma yolu (Blinded, Restrained, tam siper, Omega'yla taşınır), Omega'nın tur başında
+  3d6/6d6/10d6 nekrotik; bir turda azami canının %10'u kadar hasar alırsa CON kurtarma, başarısızsa kusar (⚠ DC 15; kaynakta yok).
+- **M. Yoldaş güçleri:** yalnız veri (`yoldas`) + saf fonksiyon `src/rules/gemYoldas.ts` + test; düşman sürümünde ve simülasyonda yok.
+  Bağlanma noktaları (henüz çağıran yok): Sigma Radiant Mending → savaş sonu (`battle_finished` sonrası parti iyileştirme, Serüven
+  zafer adımı), Gamma Force Bulwark → `startBattle` parti geçici canı, Alfa Tide Passage → `deepWater.ts` sınırı ve Serüven `link_check`
+  su sınavı, Omega Earthen Path → `moveCostFn` zorlu arazi ve gizli geçit sınavı, Delta Serene Presence → `characterRest.ts`
+  dinlenmede Exhaustion.
+- **Arayüz:** Sigma kartı Prism Ward oranını gösterir (`gemLineOf` `prizma`); Dungeondex nefes açıklamaları kademeyi anlatır,
+  Tidal Surge eklendi. Sabit anahtar eski ad (açıklama kimliği değişmedi).
+
 ## V2-YZ-HIZ: yapay zekâ hızı, 3 ft ızgara (2026-12-10; kural sürümü ve kayıt sürümü değişmedi, YZ kararı aynı)
 
 1. **Sorun (#47 ölçümü):** 3 ft ızgarada YZ ≈3 kat yavaş. Profil (`node --cpu-prof`, `sim:yz-sure -- 2 kale --parti buyucu --ince`):

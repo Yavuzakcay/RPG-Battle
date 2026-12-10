@@ -19,6 +19,7 @@
  * Zarlar rng'den (`rollTag`; elle zar modunda istenir), sonuç olaylarda: replay aynı durumu verir. Bayrak:
  * `state.yuzeyEtkilesimi === false` tepkimeleri kapatır (yüzeylerin kendi tetikleri çalışır). Saf.
  */
+import { gemYuzeyEk } from './gemTam2Core';
 import { touches } from './body';
 import data from '../../data/yuzeyler.json';
 import { resolveSave } from '../rules/attack';
@@ -121,6 +122,10 @@ function hitsOf(next: BattleState, events: BattleEvent[]): Hit[] {
     } else if (e.type === 'area_used' && e.damageType && ELEMENTS.has(e.damageType)) {
       out.push({ element: e.damageType as Hit['element'], hexes: e.hexes, actorId: e.actorId, dc: e.dc ?? 10,
         damage: firstRaw(i + 1, e.damageType), ...(e.dice ? { dice: e.dice } : {}), hitIds: new Set(e.targetIds), label: e.label });
+    } else if (e.type === 'area_used' && e.damageType && ELEMENTS.has(gemYuzeyEk(next, e.label) ?? '')) {
+      // Görev GEM-TAM Faz 2 (134+): Blue Lightning (gök gürültüsü) suyu elektriklendirir.
+      out.push({ element: gemYuzeyEk(next, e.label) as Hit['element'], hexes: e.hexes, actorId: e.actorId, dc: e.dc ?? 10,
+        damage: firstRaw(i + 1, e.damageType), hitIds: new Set(e.targetIds), label: e.label });
     } else if (e.type === 'attack_resolved' && e.hit && ELEMENTS.has(e.damageType)) {
       const pos = next.combatants[e.targetId]?.pos;
       const actor = next.combatants[e.actorId];
