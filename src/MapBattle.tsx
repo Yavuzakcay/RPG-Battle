@@ -217,6 +217,7 @@ import { CameraHud, WorldLayer, useMapCamera } from './ui/MapCamera';
 import { readableScale, tokenReadability } from './ui/tokenReadability';
 import { abilitiesOf, abilityReady } from './battle/monsterAbilities';
 import { dalisSpec } from './battle/dalisCore';
+import { gemLineOf } from './battle/gemImzaCore';
 import { SurfaceTool, type SurfacePick } from './ui/gm/SurfaceTool';
 import { ObjectPanel, type ObjectPick } from './ui/gm/ObjectPanel';
 import { ObjectCard } from './ui/gm/ObjectCard';
@@ -351,6 +352,15 @@ function Drawer(props: { c: Combatant; state: BattleState; onClose: () => void; 
         const toplam = fazlarOf(c).length + 1;
         const lines = [...(toplam > 1 ? [defenseReason('faz', getLang() === 'en' ? 'en' : 'tr', { n: c.faz ?? 1, toplam })] : []), ...defenseIcons(c).map((d) => `${d.icon} ${d.title}`)];
         return lines.length ? <p className="boss-defense">{lines.join(' · ')}</p> : null;
+      })()}
+      {/* Görev GEM-IMZA-HAREKET (130+): taş ejderha hat imzası. */}
+      {(() => {
+        const g = gemLineOf(props.state, c);
+        if (!g) return null;
+        const G = D.gemImza;
+        const text = g.hat === 'omegaSig' ? G.omegaSig : g.hat === 'omegaDerin' ? G.omegaDerin(g.ft, g.zorunlu) : g.hat === 'sigma' ? G.sigma(g.pct)
+          : g.hat === 'delta' ? G.delta(g.ft) : G.gamma(g.shield, g.aura);
+        return <p className="boss-defense">💎 {text}</p>;
       })()}
       {fxRows.length > 0 && (
         <div className="fx-list"><b>{t().effects.title}</b>

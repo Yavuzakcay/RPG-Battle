@@ -59,6 +59,8 @@ export type DamageEffect =
   | { kind: 'temp_absorbed'; amount: number; left: number }
   /** Hasar azaltma etkisi (Resistance, turda bir): zar ve düşülen. */
   | { kind: 'reduced'; label: string; effectId: string; roll: number; amount: number }
+  /** Görev GEM-IMZA-HAREKET (130+): Gamma kuvvet kalkanı hasarı emdi (kalan; 0'da kalkan biter). */
+  | { kind: 'gem_kalkan'; effectId: string; amount: number; left: number }
   /** Görev B3: hasar alınca etkinin kurtarma zarı (Hideous Laughter); başarıda etki biter. */
   | { kind: 'effect_save'; effectId: string; name: string; dc: number; natural: number; total: number; success: boolean };
 
@@ -338,6 +340,8 @@ export interface ActiveEffect {
   saveDis?: Ability[];
   /** Görev B1: hasar direnci (Protection from Energy seçilen tür; Gaseous Form B/P/S). */
   resist?: string[];
+  /** Görev GEM-IMZA-HAREKET (130+): Gamma kuvvet kalkanının kalan canı (hasarı geçici HP'den önce emer; 0'da biter). */
+  gemKalkan?: number;
   /** Görev B1: bu yaratığa saldırılar dezavantajlı (Blur). */
   attackedDis?: boolean;
   /**

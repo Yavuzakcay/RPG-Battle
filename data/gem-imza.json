@@ -1,0 +1,90 @@
+{
+  "_aciklama": "Görev GEM-IMZA-HAREKET (kural sürümü 130; src/battle/gemImza.ts, gemImzaCore.ts, DECISIONS.md GEM-IMZA-HAREKET): dört özgün taş ejderha hattının (Omega, Sigma, Delta, Gamma; Yavru → Kadim) bonus eylemli imzası, 'korunma durumu' çerçevesi (girme → korunma → açığa çıkma). Canavar yeteneği olarak (`monster_ability`, kimlik `gem-imza`) 130+ savaşta eklenir; Game Master menüsünde ve yapay zekâda. 129 ve altı kayıt/replay aynen. Canavarlar `canavarlar` anahtarında (canavar kimliği). Sayılar başlangıç değeri (GEM-KADIM-DENGE ayarı sonra).",
+  "_omega": "Omega (kazma): `kazi` 'sig' = sığ kazı: hedeflenebilir, bütün hasara dirençli (yarı), sonraki kendi tur başına dek; 'derin' = K73c yer altı (burrow.ts: hedeflenemez, yer üstü alan/nefes işlemez, saldıramaz; tremorsense ve kazan yaratık hedefler), yüzeye çıkış `vertical_move` (kazma hızıyla). `kazmaFt` derin kazının kazma hızı (savaş başında `burrowFt`), `tremorsenseFt` savaş başında duyu. `zorunlu`: kendi tur sonunda yüzeydeyse ve kazılabilir zemindeyse kendiliğinden yeniden kazar (bonus eylemsiz). Kazılabilir zemin `data/dikey.json` `kazma`.",
+  "_sigma": "Sigma (görünmezlik): bonus eylemle Invisible (süren etki, saldırı/nefesle bitmez: SRD Invisible'dan bilinçli sapma). HP azami HP'nin yarısına (aşağı) inince görünmezlik biter ve bir daha girilemez. Yarı ve altındaki Sigma'ya hasar veren yaratığa net hasarın `yansitma` oranı (aşağı yuvarlanır) aynı türde yansır (yansıyan hasar yansımaz).",
+  "_delta": "Delta (yüksel): bonus eylemle `yukselFt` irtifaya (uçuş; tavan ve uçuş sınırı kırpar). Yapay zekâ turunun başında yakın dövüş için iner (vertical_move 0), saldırır, sonra yükselir.",
+  "_gamma": "Gamma (kuvvet kalkanı + iyileştirme engeli): bonus eylem, Recharge `recharge`–6: `kalkan` canlık kalkan (hasardan önce emer; kırılınca ya da sonraki kendi tur başında söner). `auraFt` yarıçaplı aura: içindeki (Gamma dışında) hiçbir yaratık HP kazanamaz (`healed` olayı; geçici HP serbest). Omega nefesinin iyileşme engeli 130+'da kalkar (`omegaNefesIyilesmeYok` false), yalnız en yüksek can düşüşü kalır.",
+  "omegaNefesIyilesmeYok": false,
+  "canavarlar": {
+    "omeglet": {
+      "hat": "omega",
+      "kazi": "sig",
+      "tremorsenseFt": 30
+    },
+    "omegyr": {
+      "hat": "omega",
+      "kazi": "sig",
+      "tremorsenseFt": 60
+    },
+    "omegadrake": {
+      "hat": "omega",
+      "kazi": "derin",
+      "kazmaFt": 40,
+      "tremorsenseFt": 90
+    },
+    "omegawyrm": {
+      "hat": "omega",
+      "kazi": "sig",
+      "kazmaFt": 50,
+      "tremorsenseFt": 120,
+      "zorunlu": true
+    },
+    "sigmlet": {
+      "hat": "sigma",
+      "yansitma": 0.25
+    },
+    "sigmyr": {
+      "hat": "sigma",
+      "yansitma": 0.3
+    },
+    "sigmadrake": {
+      "hat": "sigma",
+      "yansitma": 0.4
+    },
+    "sigmawyrm": {
+      "hat": "sigma",
+      "yansitma": 0.5
+    },
+    "deltlet": {
+      "hat": "delta",
+      "yukselFt": 10
+    },
+    "deltyr": {
+      "hat": "delta",
+      "yukselFt": 20
+    },
+    "deltadrake": {
+      "hat": "delta",
+      "yukselFt": 40
+    },
+    "deltawyrm": {
+      "hat": "delta",
+      "yukselFt": 60
+    },
+    "gamlet": {
+      "hat": "gamma",
+      "kalkan": 20,
+      "recharge": 5,
+      "auraFt": 10
+    },
+    "gammyr": {
+      "hat": "gamma",
+      "kalkan": 50,
+      "recharge": 5,
+      "auraFt": 20
+    },
+    "gammadrake": {
+      "hat": "gamma",
+      "kalkan": 100,
+      "recharge": 5,
+      "auraFt": 40
+    },
+    "gammawyrm": {
+      "hat": "gamma",
+      "kalkan": 200,
+      "recharge": 5,
+      "auraFt": 60
+    }
+  },
+  "_omegaKarar": "Ölçüm kararı (kullanıcı sorusu 4, DECISIONS.md GEM-IMZA-HAREKET 4): Kadim'in derin kazısı (muaf) 20 tohumda %0 (0/20 ve 0/20, 17 tur sınırı aşımı) verdi; Kadim yarı hasara (sığ kazı) düşürüldü, `zorunlu` her tur sonunda sığ kazıyı yeniler. `kazmaFt` yalnız `kazi: derin`de kullanılır (Kadim'de kayıt için). Yetişkin derin kazıda kaldı (20 tohum %32)."
+}

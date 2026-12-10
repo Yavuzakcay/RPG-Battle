@@ -2,6 +2,47 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: GEM-IMZA-HAREKET (2026-12-10, kural sürümü 130) — Sigma, Omega, Delta, Gamma imzaları önce/sonra (ayar yok)
+
+Komut (her satır): `npm run sim:boss -- 100 --boss <kimlik> --partiler k18-fighter,k18-wizard --kol hazırlıklı --zorluk normal`
+(tohum 1–100; senaryolar ve parti seviyeleri GEM-BASLANGIC ile aynı). "Önce" = GEM-BASLANGIC ölçümü (127, aynı komut);
+"sonra" = 130. Zaman aşımı yok. Bu görevde düşman listesi ve imza sayıları **ayarlanmadı**; Kadim %20 hedefi ve evrelerin
+düzeltmesi GEM-KADIM-DENGE'ye kalır.
+
+| Hat | Evre | Kimlik | Parti sv. | k18-fighter | k18-wizard | Sonra ort. | Önce ort. (127) | Ort. tur (F / W) | Durum |
+|---|---|---|---|---|---|---|---|---|---|
+| Sigma | Yavru | `sigmlet` | 7 | 67% | 64% | **66%** | 97% | 6,0 / 6,2 | aralıkta |
+| Sigma | Genç | `sigmyr` | 12 | 99% | 100% | **100%** | 100% | 3,9 / 4,0 | kolay |
+| Sigma | Yetişkin | `sigmadrake` | 15 | 62% | 64% | **63%** | 98% | 9,2 / 9,3 | aralıkta |
+| Sigma | Kadim | `sigmawyrm` | 20 | 53% | 54% | **54%** | 99% | 10,4 / 10,7 | hedef %20'nin üstünde |
+| Omega | Yavru | `omeglet` | 7 | 67% | 68% | **68%** | 97% | 8,9 / 9,0 | aralıkta |
+| Omega | Genç | `omegyr` | 12 | 100% | 100% | **100%** | 100% | 6,2 / 6,4 | kolay |
+| Omega | Yetişkin | `omegadrake` | 15 | 27% | 28% | **28%** | 92% | 12,7 / 12,5 | zor (derin kazı, muaf) |
+| Omega | Kadim | `omegawyrm` | 20 | 88% | 85% | **87%** | 98% | 11,6 / 11,6 | kolay (sığ + zorunlu) |
+| Delta | Yavru | `deltlet` | 7 | 100% | 100% | **100%** | 100% | 3,9 / 3,8 | kolay |
+| Delta | Genç | `deltyr` | 12 | 100% | 100% | **100%** | 100% | 3,3 / 3,5 | kolay |
+| Delta | Yetişkin | `deltadrake` | 15 | 89% | 89% | **89%** | 83% | 6,5 / 6,7 | kolay |
+| Delta | Kadim | `deltawyrm` | 20 | 81% | 87% | **84%** | 84% | 8,4 / 8,3 | kolay (değişmedi) |
+| Gamma | Yavru | `gamlet` | 5 | 15% | 12% | **14%** | 64% | 9,4 / 9,6 | çok zor |
+| Gamma | Genç | `gammyr` | 10 | 12% | 14% | **13%** | 92% | 10,2 / 10,2 | çok zor |
+| Gamma | Yetişkin | `gammadrake` | 15 | 14% | 21% | **18%** | 88% | 10,6 / 11,1 | çok zor |
+| Gamma | Kadim | `gammawyrm` | 20 | 2% | 0% | **1%** | 55% | 11,1 / 11,9 | çok zor |
+
+Okuma:
+- **Omega muafiyet ölçümü (20 tohum, derin kazı Yetişkin ve Kadim'de):** Omeganite %40 / %25 (ort. %32), Omegazar %0 / %0
+  (6 ve 11 savaş tur sınırında, ort. tur 23,4 / 25,4). Kadim bu yüzden sığ kazı + zorunlu yenilemeye alındı (DECISIONS
+  GEM-IMZA-HAREKET 4); 100 tohumda Omeganite derin %28, Omegazar sığ %87.
+- **Gamma çöküşü hata değil:** tanı betiğiyle (geçici, commit edilmedi) Genç Gamma, tohum 1–6, k18-fighter: kalkan + aura birlikte
+  0/6, yalnız aura kapalı 3/6, yalnız kalkan kapalı 3/6. Kalkan büyücünün tek turunu emiyor (tohum 2, 2. tur: Mira'nın 5 isabetinin 50 hasarı kalkana, ejderhaya 1);
+  aura (Genç 20 ft) yakın dövüşteki düşen üyelerin kaldırılmasını engelliyor. 129'da aynı tohumlarda isabet sayısı aynı, parti
+  7–8. turda kazanıyor. GEM-KADIM-DENGE önerisi: aura yarıçapı (10/20/40/60 → 5/10/15/20 ft) ya da kalkanı Recharge 6'ya almak.
+- **Sigma:** yansıtma ve kalıcı görünmezlik Yavru ve Yetişkin'i aralığa çekti; Genç (sv. 12) hâlâ 4 turda düşüyor, Kadim %54.
+- **Delta:** yükselme ölçüme neredeyse girmiyor (Yetişkin +6 puan, Kadim aynı): yapay zekâ saldırı için iniyor, partinin menzilli
+  saldırıları yüksekte de yetişiyor; dalış ek hasarı uygulanmadı (DECISIONS 6).
+- **Kadim %20 hedefi:** yalnız Gamma (%1) altta; Sigma %54, Omega %87, Delta %84 üstte. Ayar GEM-KADIM-DENGE'de, tek seferde.
+- Regresyon (`--kural-surumu 129`, eski ve yeni kod, 20 tohum): Gammatiny fighter %70 (14/20, ort. tur 7,9) ve Omegatiny wizard
+  %100 (ort. tur 4,7) iki ağaçta birebir.
+
 ## Not: ALPHAZAR-RESTRAINED (2026-12-10, kural sürümü 129) — başarılı dalış yakalaması Restrained, önce/sonra
 
 Komut: `npm run sim:boss -- 100 --boss alphawyrm --partiler k18-fighter,k18-wizard --kol hazırlıklı --zorluk normal`

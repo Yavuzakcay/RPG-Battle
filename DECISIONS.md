@@ -2,6 +2,61 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## BIRLESTIR-KAYIT-37: GEM-IMZA-HAREKET kayıt sürümü 37 (2026-12-10; birleştirme, kural sürümü 130 aynı)
+
+- KALE-GECE-KAPISI (PR #34) ve GEM-IMZA-HAREKET (PR #37) ayrı dallarda ikisi de kayıt sürümü 36'yı aldı. Birleştirme sırasında önce giren KALE-GECE-KAPISI 36'da kaldı (`gate_stage_changed`, `gate_roll`, `gate_noise`, `bridge_catchers`); GEM-IMZA-HAREKET'in `gem_kalkan` hasar etkisi sıradaki boş numara 37'yi aldı (`SAVE_VERSION = 37`, `LOADABLE_VERSIONS` 3–37).
+- 36 kayıtlarında kuvvet kalkanı etkisi yok (reducer aynı okur); dalda 36 numarasıyla yazılmış GEM-IMZA-HAREKET kayıtları yalnız yerel denemelerdi.
+
+## GEM-IMZA-HAREKET: Omega, Sigma, Delta, Gamma hat imzaları (2026-12-10; kural sürümü 130, kayıt sürümü 37 (dalda 36))
+
+Kullanıcı kararları (10 Aralık 2026): her taş ejderha hattının kendi hareket imzası, Yavru'dan başlar, Kadim en güçlüsü;
+"korunma durumu" çerçevesi (girme → korunma → açığa çıkma). Sayılar başlangıç değeri; GEM-KADIM-DENGE ayarı sonra, tek seferde.
+
+1. **İzin:** bu dört özgün hat (Sigma/Omega/Delta/Gamma, Yavru → Kadim) için "canavar verisini denge için değiştirme" kuralı
+   kullanıcı tarafından açıkça kaldırıldı (10 Aralık 2026); yeni mekanik yazılabilir. SRD canavarlarına dokunulmadı.
+2. **Sürüm:** 128 yerelde kale gece kapısı işine ayrıldı, 129 ALPHAZAR-RESTRAINED'de; bu iş 130 (`src/battle/gemImzaSurum.ts`
+   `GEM_IMZA_VERSION`, `gemImzaOn`). 129 ve altı kayıt/replay aynen (imza yok, Omega nefesinde iyileşme engeli var).
+3. **Biçim:** imza canavar yeteneği `gem-imza` (bonus eylem; `monsterAbilities.ts` `abilitiesOf` 130+ listeye ekler, `srdK19` açıkken),
+   böylece Game Master menüsü (Özel ▸ Dövüş) ve Recharge altyapısı hazır; veri `data/gem-imza.json`, motor `src/battle/gemImza.ts`,
+   yaprak `gemImzaCore.ts`. Wild Shape/Polymorph biçimi imzayı almaz. Kart (savaş çekmecesi) satırı 💎 TR/EN.
+4. **Omega (kazma):** sığ kazı: bütün hasara direnç (yarı), hedeflenebilir, sonraki kendi tur başına dek. Derin kazı: K73c yer altı
+   (`altitude_changed.burrow`; hedeflenemez, yer üstü alan ve nefes işlemez, saldıramaz; tremorsense'li ve kazan yaratık hedefler),
+   savaş başında kazma hızı (`burrowFt`); yüzeye çıkış mevcut `vertical_move`. Tremorsense 30/60/90/120 ft. Kadim (`zorunlu`) turunu
+   kazısız bitirirse kendiliğinden yeniden kazar (bonus eylemsiz; komut sonu kancası, `end_turn`). Kazılabilir zemin K73c (`diggable`;
+   taş/döşeme/su/engel kazılmaz).
+   **Muafiyet kararı (kullanıcı sorusu 4, ölçümle):** önce Yetişkin ve Kadim derin (muaf) denendi, 20 tohum, kol hazırlıklı:
+   Omeganite %40 / %25 (ort. %32), Omegazar **%0 / %0** (0/20, 0/20; 6 ve 11 savaş tur sınırına takıldı, ort. tur 23,4 / 25,4).
+   Kadim %20'nin altında → Kadim yarı hasara düşürüldü: `kazi: sig` + `zorunlu` (her tur sonu sığ kazıyı yeniler, yani kendi turu
+   dışında hep yarı hasar). Yetişkin derin (muaf) kaldı (%32 ≥ %20). Yavru/Genç sığ.
+5. **Sigma (görünmezlik):** Invisible veren süren etki; saldırı ve nefesle bitmez (SRD Invisible'dan bilinçli sapma). Konum gizleme
+   ("konumu bilinmeyen hedef seçilemez") uygulanmadı ⚠: motorda hedeflenemezlik yalnız Hide (`hidden` + `knowsWhere`); Invisible
+   saldırıları dezavantajlı, Sigma'nın saldırıları avantajlı (`sightConditions`; See Invisibility, Truesight, Faerie Fire bozar, alan
+   hasarı zaten işler). HP azami HP'nin yarısına (aşağı) inince görünmezlik biter ve yeniden girilmez. Yarı ve altındaki Sigma'ya hasar
+   veren yaratığa (olayın `actorId`'si; kullanıcı sorusu 3 varsayılanı) net hasarın (HP + geçici HP kaybı, direnç/kalkan sonrası)
+   %25/30/40/50'si aşağı yuvarlanarak, aynı türde (olayda tür yoksa radiant) save'siz harita hasarı olarak yansır; yansıyan hasarın
+   kaynağı yok, zincir olmaz. Kanca komut sonunda (olay olay yeniden uygulanır).
+6. **Delta (yüksel):** uçuşla 10/20/40/60 ft (tavan ve uçuş sınırı kırpar; hareket harcamaz). Yakın dövüş erişimi K71c bantlarıyla
+   kesilir. Öneri listesindeki dalış saldırısı ek hasarı (Kadim 4d6, Prone) uygulanmadı ⚠: Delta saldırmak için yapay zekâda
+   `vertical_move` 0 ile iner (hareketinden).
+7. **Gamma (kuvvet kalkanı + iyileştirme engeli):** kalkan 20/50/100/200 can, Recharge 5–6; hasar etkisi `gem_kalkan` geçici HP'den
+   önce emer (`damage-effects.ts`), 0'da biter, yoksa sonraki kendi tur başında söner (`untilOwnTurnStart`). Kuvvet bağışıklığı
+   kayıtta zaten var. İyileştirme engeli savaş başında aura (`auraCore` `noHeal`, filtre `others`: Gamma dışındaki herkes, dostları da)
+   10/20/40/60 ft; tek kanca `healed` reducer'ı (iksir, büyü, Lay On Hands, Second Wind, Hit Dice yolu `healed` olayıyla). Geçici HP
+   serbest (kullanıcı sorusu 2 varsayılanı). Yenilenme (`regeneration`), `life_restored`, `hp_boosted` ayrı yollar, engellenmez ⚠.
+8. **Omega nefesi (kullanıcı sorusu 1 varsayılanı):** iyileşme engeli Gamma'nın imzasına taşındı: 130+'da Omega nefesinin
+   `noHeal` eki düşer (`ridersA2.ts` `omegaNoHealDropped`, veri `omegaNefesIyilesmeYok: false`), en yüksek can düşüşü (`drainMax`) kalır.
+9. **Nefes ve korunma:** nefes korunmadan çıkmayı gerektirmez; yalnız derin kazıdaki Omega yer altından saldıramadığı için (K73c)
+   nefesten önce yüzeye çıkar. Sigma görünmezken, Delta havadayken, Gamma kalkanlıyken nefes verebilir.
+10. **Yapay zekâ** (`gemImzaAiCommand`, `ai.ts` dalış kararının ardından): Sigma ve Gamma bonus eylemi turun başında; Omega (derin)
+    ve Delta eylemden önce yüzeye/yere iner, eylemden sonra kazar/yükselir. Genel yetenek seçicisi (`abilityCommand`) imzayı atlar.
+11. **Kayıt sürümü 37** (dalda 36 idi; birleştirmede KALE-GECE-KAPISI 36'yı aldığı için 37, bkz. BIRLESTIR-KAYIT-37): yeni hasar etkisi `gem_kalkan` (olay biçimi); 3–36 yüklenir.
+12. **Test ve ölçüm:** `src/battle/gemImza130.test.ts` (her hat ve evre, 129 kapısı); ölçüm `harita/belgeler/DENGE.md` "GEM-IMZA-HAREKET".
+    100 tohum özeti (kol hazırlıklı, iki parti ortalaması, önce 127 → sonra 130): Kadim Sigmazar 99 → 54, Omegazar 98 → 87,
+    Deltazar 84 → 84, Gammazar 55 → 1; Gamma bütün evrelerde %1–18 (kalkan + aura birlikte; tanıda ikisinden biri kapalıyken yarı
+    yarıya). Ayar yapılmadı; öneriler GEM-KADIM-DENGE'ye (DENGE.md notu).
+13. **Ad taraması:** `data/` (açıklama, efsanevi, Dungeondex, boss görsel eşlemesi), `src/i18n`, `src/dungeondex` taş ejderha
+    görünen adlarında eski (-let/-yr/-drake/-wyrm sonekli) ad yok; hepsi EJDERHA-AD-YENILE adları. Kimlik ve dosya adları aynı.
+
 ## ALPHAZAR-RESTRAINED: başarılı dalış yakalaması Restrained verir, Game Master "Dal" düğmesi (2026-12-10; kural sürümü 129)
 
 Kullanıcı kararı (10 Aralık 2026): Alphazar'ın dalış öncesi yakalama sonucu Restrained olur; Game Master için "Dalış" düğmesi.
