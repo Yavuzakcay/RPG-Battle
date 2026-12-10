@@ -2,6 +2,20 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ARENA-SEYIRCI-DUZELT: seyirci yönü konumdan, ayak dış kenardan içeride (2026-12-10; yalnız görünüm, kural ve kayıt sürümü aynı)
+
+- **Yön:** ön/arka kare artık poligonun bakışından değil, ayak noktasının arena merkezine göre konumundan (`yonSec`): merkez
+  (`tribunler.<anahtar>.merkez`, kaynak px; dag-arena [1236, 800]) ayağın `ayar.yonEsikPx` (120) üstündeyse arka (kameraya yakın,
+  sırtı arenaya), altındaysa ön, arada `ayar.yanYon` ("on"; yan yana duranlar tutarlı). Eskiden güney yan tribünler (`sol`/`sag`)
+  ön/arka karıştırıyordu: alt tribünde yüzü kameraya dönük seyirci buradan geliyordu. Bakış (`sol`/`sag`) yalnız ayna ve kayma.
+- **Konum:** çıpa sprite'ın alt ortası (zaten öyleydi); çizilen ayak noktası (yan kayma dahil) poligonda ve merkezden dışa ışında
+  dış kenara en az tribün kalınlığı × `ayar.icCekme` (0,14) uzakta (dış duvar tepesine basmaz); merkezin üstündeki tribünde başın
+  tepesi de poligonda (dış duvar çizgisini aşmaz). Tek kural `ayakSorunu`; yerleşimde eler. 264 → 213 seyirci.
+- **Denetim:** `seyirciDenetimi` (önizleme sayfası paneli ve testler): ayak dışarıda / dış kenar payında / başı aşan 0; alt
+  tribünlerde ön 0, üstte arka 0. Önizleme görüntüsü `harita/dag/onizleme/arena-seyirci-yerlesim.png`
+  (`npx vite-node scripts/seyirci-yerlesim-onizleme.ts`).
+- Arena harita JSON'u hâlâ yok: `check:harita` dag-arena için çalıştırılamaz (Dağ haritaları denendi).
+
 ## V2-HARITA A: v2 görsel envanteri ve hex ızgara şeması (Aşama 0 + 1; 2026-12-10; oyun kuralı, kural sürümü ve kayıt sürümü aynı)
 
 1. **Ayrı dosya:** v2 ızgarası harita başına `harita/<bolge>/izgara/<kimlik>.json`. v1 harita JSON'una alan eklenmedi; v1 yükleyici

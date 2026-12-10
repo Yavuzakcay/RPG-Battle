@@ -10,7 +10,10 @@ export type Nokta = [number, number];
 
 export interface TribunPoligon {
   id: string;
-  /** Seyircinin baktığı yön: on (uzak tribün, yüzü dönük), arka (yakın tribün, sırtı dönük), sol/sag (yan tribün). */
+  /**
+   * Seyircinin baktığı yön: on (uzak tribün), arka (yakın tribün), sol/sag (yan tribün: ayna ve kayma `ayar.bakislar`).
+   * ARENA-SEYIRCI-DUZELT: ön/arka KARESİ poligondan değil, seyircinin arena merkezine göre konumundan (`yonSec`).
+   */
   bakis: Bakis;
   /** 10 000 kaynak px² başına seyirci. */
   yogunluk: number;
@@ -29,9 +32,11 @@ export interface SeyirciAlani {
   poligonlar: TribunPoligon[];
   /** Seyirci konmayan alanlar (tünel ağzı gibi). */
   haric?: Array<{ id: string; noktalar: Nokta[] }>;
+  /** ARENA-SEYIRCI-DUZELT: arena merkezi (kaynak px); yön ve "dış kenar" (merkezden uzak yan) buna göre. Yoksa görselin ortası. */
+  merkez?: Nokta;
 }
 
-export interface BakisAyar { yonler: SpriteYon[]; ayna?: boolean; /** Sprite genişliğinin oranı (+ sağa). */ kaydir?: number }
+export interface BakisAyar { ayna?: boolean; /** Sprite genişliğinin oranı (+ sağa). */ kaydir?: number }
 
 export interface SeyirciAyar {
   enCokAnimasyonlu: number;
@@ -41,6 +46,18 @@ export interface SeyirciAyar {
   kareMs: number;
   tohum: string;
   bakislar: Record<Bakis, BakisAyar>;
+  /**
+   * ARENA-SEYIRCI-DUZELT: |merkez.y − ayak.y| bu eşiğin (kaynak px) üstündeyse merkez yukarıda → arka kare (sırtı kameraya),
+   * aşağıda → ön kare; altındaysa (yan tribün) hep `yanYon` (yan yana duranlar tutarlı).
+   */
+  yonEsikPx: number;
+  yanYon: SpriteYon;
+  /**
+   * ARENA-SEYIRCI-DUZELT: dış kenar payı: ayak noktası, merkezden dışa doğru ışında poligonun dış kenarına en az
+   * (tribün kalınlığı × `icCekme`) uzakta (poligon dış kenardan içeri çekilmiş gibi). Merkezin üstündeki tribünde (baş dışa
+   * doğru) başın tepesi de poligonun içinde kalır: dış duvar çizgisini aşmaz.
+   */
+  icCekme: number;
 }
 
 /** Kesilmiş atlas (data/sprite-esleme.json `seyirci.atlaslar`). */
@@ -118,11 +135,48 @@ const karistir = <T,>(xs: T[], r: () => number): T[] => {
   return a;
 };
 
-/** Bakışa göre sprite yönü: bakış ayarındaki yönlerden atlası olan biri; hiçbiri yoksa ön (arka sayfa gelmeden önce). */
-export function yonSec(bakis: Bakis, ayar: SeyirciAyar, mevcut: ReadonlySet<SpriteYon>, r: () => number): SpriteYon {
-  const yonler = (ayar.bakislar[bakis]?.yonler ?? ['on']).filter((y) => mevcut.has(y));
-  if (!yonler.length) return mevcut.has('on') ? 'on' : 'arka';
-  return yonler[Math.floor(r() * yonler.length)]!;
+/**
+ * ARENA-SEYIRCI-DUZELT: sprite yönü arena merkezine göre. Merkez ayağın yukarısındaysa (fark eşik üstü) arka kare (seyirci
+ * kameraya yakın, arenaya sırtı dönük), aşağısındaysa ön kare; eşik altında (yan tribün) `yanYon`. Atlas yoksa öbür yön.
+ */
+export function yonSec(ayakY: number, merkezY: number, ayar: SeyirciAyar, mevcut: ReadonlySet<SpriteYon>): SpriteYon {
+  const dy = ayakY - merkezY;
+  const yon: SpriteYon = dy > ayar.yonEsikPx ? 'arka' : dy < -ayar.yonEsikPx ? 'on' : ayar.yanYon;
+  if (mevcut.has(yon)) return yon;
+  return mevcut.has('on') ? 'on' : 'arka';
+}
+
+/** Işın p + t·d'nin poligon kenarını ilk kestiği t (> 0); kesmezse Infinity. d birim vektör → t px. */
+export function isinCikis([px, py]: Nokta, [dx, dy]: Nokta, ps: Nokta[]): number {
+  let en = Infinity;
+  for (let i = 0, j = ps.length - 1; i < ps.length; j = i++) {
+    const [ax, ay] = ps[j]!, [bx, by] = ps[i]!;
+    const ex = bx - ax, ey = by - ay;
+    const den = dx * ey - dy * ex;
+    if (Math.abs(den) < 1e-12) continue;
+    const t = ((ax - px) * ey - (ay - py) * ex) / den;
+    const u = ((ax - px) * dy - (ay - py) * dx) / den;
+    if (t > 1e-9 && u >= 0 && u <= 1 && t < en) en = t;
+  }
+  return en;
+}
+
+export const merkezOf = (alan: SeyirciAlani): Nokta => alan.merkez ?? [alan.boyut[0] / 2, alan.boyut[1] / 2];
+
+/**
+ * ARENA-SEYIRCI-DUZELT: ayak noktası ve sprite yerleşimi geçerli mi. (1) Ayak poligonda; (2) merkezden dışa ışında dış kenara
+ * uzaklık ≥ kalınlık × `icCekme` (kalınlık = dışa + içe çıkış); (3) seyirci merkezin üstündeyse (başı dışa doğru) başın tepesi
+ * (ayak − boy) de poligonda. Neden döner; geçerliyse null.
+ */
+export function ayakSorunu(ayak: Nokta, boy: number, ps: Nokta[], merkez: Nokta, icCekme: number): 'disarida' | 'disKenar' | 'bas' | null {
+  if (!poligondaMi(ayak, ps)) return 'disarida';
+  let ux = ayak[0] - merkez[0], uy = ayak[1] - merkez[1];
+  const l = Math.hypot(ux, uy) || 1;
+  ux /= l; uy /= l;
+  const dis = isinCikis(ayak, [ux, uy], ps), ic = isinCikis(ayak, [-ux, -uy], ps);
+  if (Number.isFinite(dis) && Number.isFinite(ic) && dis < (dis + ic) * icCekme) return 'disKenar';
+  if (uy < 0 && !poligondaMi([ayak[0], ayak[1] - boy], ps)) return 'bas';
+  return null;
 }
 
 /**
@@ -137,6 +191,7 @@ export function seyirciPlani(alan: SeyirciAlani, ayar: SeyirciAyar, atlaslar: Re
   const yonlerOf = (sayfa: string) => new Set(Object.values(atlaslar).filter((a) => a.sayfa === sayfa).map((a) => a.yon));
   const atlasOf = (sayfa: string, yon: SpriteYon) => Object.entries(atlaslar).find(([, a]) => a.sayfa === sayfa && a.yon === yon);
   const haric = alan.haric ?? [];
+  const merkez = merkezOf(alan);
   const out: Seyirci[] = [];
   if (!sayfalar.length) return out;
   for (const p of alan.poligonlar) {
@@ -144,21 +199,25 @@ export function seyirciPlani(alan: SeyirciAlani, ayar: SeyirciAyar, atlaslar: Re
     const hucre = Math.sqrt(10000 / p.yogunluk);
     const xs = p.noktalar.map((n) => n[0]), ys = p.noktalar.map((n) => n[1]);
     const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
-    const b = ayar.bakislar[p.bakis] ?? { yonler: ['on'] };
+    const b = ayar.bakislar[p.bakis] ?? {};
     for (let y = y0; y < y1; y += hucre) for (let x = x0; x < x1; x += hucre) {
       const n: Nokta = [x + r() * hucre, y + r() * hucre];
       // Her hücre aynı sayıda zar çeker (kabul/ret sonraki hücreyi kaydırmaz).
       const rs = [r(), r(), r(), r(), r(), r()];
       if (!poligondaMi(n, p.noktalar) || haric.some((h) => poligondaMi(n, h.noktalar))) continue;
       const sayfa = sayfalar[Math.floor(rs[0]! * sayfalar.length)]!;
-      const yon = yonSec(p.bakis, ayar, yonlerOf(sayfa), () => rs[1]!);
+      const yon = yonSec(n[1], merkez[1], ayar, yonlerOf(sayfa));
       const [id, a] = atlasOf(sayfa, yon)!;
       const boy = ayar.boyPx[0] + (ayar.boyPx[1] - ayar.boyPx[0]) * Math.min(1, Math.max(0, n[1] / H));
       const gen = boy * (a.kare[0] / a.kare[1]);
+      const kaydirPx = (b.kaydir ?? 0) * gen;
+      // Çıpa sprite'ın alt ortası: çizilen ayak noktası (yan bakış kayması dahil) poligonun iç payında olmalı.
+      const ayak: Nokta = [n[0] + kaydirPx, n[1]];
+      if (ayakSorunu(ayak, boy, p.noktalar, merkez, ayar.icCekme) || haric.some((h) => poligondaMi(ayak, h.noktalar))) continue;
       out.push({
         x: n[0], y: n[1], boy, poligon: p.id, bakis: p.bakis, atlas: id, yon,
         satir: Math.floor(rs[2]! * a.satir), kare: Math.floor(rs[3]! * a.kolon), animasyonlu: false,
-        gecikmeMs: Math.floor(rs[4]! * ayar.kareMs * a.kolon), ayna: !!b.ayna, kaydirPx: (b.kaydir ?? 0) * gen,
+        gecikmeMs: Math.floor(rs[4]! * ayar.kareMs * a.kolon), ayna: !!b.ayna, kaydirPx,
       });
     }
   }
@@ -169,6 +228,27 @@ export function seyirciPlani(alan: SeyirciAlani, ayar: SeyirciAyar, atlaslar: Re
   }
   const anim = new Set(karistir(secili.map((_, i) => i), r).slice(0, Math.max(0, ayar.enCokAnimasyonlu)));
   return secili.map((s, i) => ({ ...s, animasyonlu: anim.has(i) })).sort((a, b) => a.y - b.y || a.x - b.x);
+}
+
+/**
+ * ARENA-SEYIRCI-DUZELT: denetim (önizleme sayacı ve testler). Çizilen ayak noktası (x + kaydırma, y) poligonun dışında,
+ * dış kenar payında ya da başı dış kenarı aşan seyirci sayısı (hepsi 0 olmalı) ve poligon başına ön/arka kare dağılımı.
+ */
+export function seyirciDenetimi(alan: SeyirciAlani, ayar: SeyirciAyar, plan: Seyirci[]): {
+  disarida: number; disKenar: number; bas: number; dagilim: Record<string, { on: number; arka: number }>;
+} {
+  const byId = new Map(alan.poligonlar.map((p) => [p.id, p]));
+  const merkez = merkezOf(alan);
+  const d = { disarida: 0, disKenar: 0, bas: 0, dagilim: {} as Record<string, { on: number; arka: number }> };
+  for (const p of alan.poligonlar) d.dagilim[p.id] = { on: 0, arka: 0 };
+  for (const s of plan) {
+    const p = byId.get(s.poligon);
+    const sorun = p ? ayakSorunu([s.x + s.kaydirPx, s.y], s.boy, p.noktalar, merkez, ayar.icCekme) : 'disarida';
+    if (sorun) d[sorun]++;
+    const g = d.dagilim[s.poligon] ??= { on: 0, arka: 0 };
+    g[s.yon]++;
+  }
+  return d;
 }
 
 /**

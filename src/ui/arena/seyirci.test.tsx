@@ -8,7 +8,8 @@ import esleme from '../../../data/sprite-esleme.json';
 import { maps } from '../../map/maps';
 import SeyirciLayer, { SEYIRCI_ATLASLARI, SEYIRCI_AYAR, seyirciAlani } from './SeyirciLayer';
 import {
-  kirpmaEslemesi, poligondaMi, seyirciAnimasyonu, seyirciPlani, tohumSayi, tohumlu, yonSec,
+  ayakSorunu, isinCikis, kirpmaEslemesi, merkezOf, poligondaMi, seyirciAnimasyonu, seyirciDenetimi, seyirciPlani, tohumSayi,
+  tohumlu, yonSec,
   type SeyirciAlani, type SeyirciAtlas, type SeyirciAyar,
 } from './seyirciPlan';
 
@@ -88,14 +89,28 @@ describe('seyirci yerleşimi', () => {
     expect(new Set(ps.filter((s) => s.animasyonlu).map((s) => s.gecikmeMs)).size).toBeGreaterThan(10);
   });
 
-  it('ön/arka seçimi poligon bakışına göre; yan tribün aynası ve kayması; arka sayfa yoksa ön', () => {
+  it('ARENA-SEYIRCI-DUZELT: ön/arka kare arena merkezine göre (alt tribün hep arka, üst hep ön); yan ayna ve kayma; arka sayfa yoksa ön', () => {
     const ps = plan();
+    const [, my] = merkezOf(ARENA);
+    const esik = SEYIRCI_AYAR.yonEsikPx;
+    for (const s of ps) {
+      if (s.y > my + esik) expect(s.yon, `${s.poligon} ${s.y}`).toBe('arka');
+      else if (s.y < my - esik) expect(s.yon, `${s.poligon} ${s.y}`).toBe('on');
+      else expect(s.yon).toBe(SEYIRCI_AYAR.yanYon);
+    }
+    // Poligon başına dağılım: merkezin altındaki (yakın) tribünde ön kare yok, üstündekinde arka kare yok.
+    const { dagilim } = seyirciDenetimi(ARENA, SEYIRCI_AYAR, ps);
+    for (const p of ARENA.poligonlar) {
+      const alt = p.noktalar.reduce((t, n) => t + n[1], 0) / p.noktalar.length > my;
+      expect(dagilim[p.id]![alt ? 'on' : 'arka'], p.id).toBe(0);
+      expect(dagilim[p.id]![alt ? 'arka' : 'on'], p.id).toBeGreaterThan(0);
+    }
     const of = (b: string) => ps.filter((s) => s.bakis === b);
-    expect(of('on').every((s) => s.yon === 'on' && !s.ayna && s.kaydirPx === 0)).toBe(true);
-    expect(of('arka').every((s) => s.yon === 'arka' && !s.ayna)).toBe(true);
+    expect(of('on').every((s) => !s.ayna && s.kaydirPx === 0)).toBe(true);
+    expect(of('arka').every((s) => !s.ayna)).toBe(true);
     for (const b of ['sol', 'sag'] as const) {
       const yan = of(b);
-      expect(new Set(yan.map((s) => s.yon))).toEqual(new Set(['on', 'arka']));
+      expect(yan.length).toBeGreaterThan(0);
       const ba = SEYIRCI_AYAR.bakislar[b];
       expect(yan.every((s) => s.ayna === !!ba.ayna)).toBe(true);
       expect(yan.every((s) => Math.sign(s.kaydirPx) === Math.sign(ba.kaydir ?? 0))).toBe(true);
@@ -104,8 +119,42 @@ describe('seyirci yerleşimi', () => {
     expect(of('sag')[0]!.kaydirPx).toBeGreaterThan(0);
     // Arka sayfa gelmeden önce arka tribün ön kareyi kullanır.
     expect(plan({}, yalnizOn).every((s) => s.yon === 'on')).toBe(true);
-    expect(yonSec('arka', ayar(), new Set(['on']), () => 0)).toBe('on');
-    expect(yonSec('on', ayar(), new Set(['on', 'arka']), () => 0.99)).toBe('on');
+    const iki = new Set(['on', 'arka'] as const);
+    expect(yonSec(1000, 800, ayar(), iki)).toBe('arka');
+    expect(yonSec(500, 800, ayar(), iki)).toBe('on');
+    expect(yonSec(850, 800, ayar({ yanYon: 'arka' }), iki)).toBe('arka');
+    expect(yonSec(850, 800, ayar({ yanYon: 'on' }), iki)).toBe('on');
+    expect(yonSec(1000, 800, ayar(), new Set(['on']))).toBe('on');
+  });
+
+  it('ARENA-SEYIRCI-DUZELT: ayak (çıpa alt orta) poligonda, dış kenar payında değil; merkezin üstünde baş dış kenarı aşmaz', () => {
+    const ps = plan();
+    const d = seyirciDenetimi(ARENA, SEYIRCI_AYAR, ps);
+    expect([d.disarida, d.disKenar, d.bas]).toEqual([0, 0, 0]);
+    const byId = new Map(ARENA.poligonlar.map((p) => [p.id, p]));
+    for (const s of ps) expect(poligondaMi([s.x + s.kaydirPx, s.y], byId.get(s.poligon)!.noktalar)).toBe(true);
+    // İç pay sıfırken daha çok seyirci; pay büyüdükçe azalır (dış kenar payı gerçekten eler).
+    expect(plan({ icCekme: 0 }).length).toBeGreaterThan(ps.length);
+    expect(plan({ icCekme: 0.3 }).length).toBeLessThan(ps.length);
+  });
+
+  it('sentetik: ışın çıkışı ve ayak sorunu (kare halka, merkez ortada)', () => {
+    // 0..100 kare; merkez (50, 200) altta → "dış" yukarı.
+    const kare: Array<[number, number]> = [[0, 0], [100, 0], [100, 100], [0, 100]];
+    expect(isinCikis([50, 50], [0, -1], kare)).toBeCloseTo(50);
+    expect(isinCikis([50, 50], [1, 0], kare)).toBeCloseTo(50);
+    expect(isinCikis([50, 50], [0, 1], kare)).toBeCloseTo(50);
+    const m: [number, number] = [50, 200];
+    expect(ayakSorunu([50, 150], 10, kare, m, 0.14)).toBe('disarida');
+    // Dış kenara 5 px (kalınlık 100 × 0,14 = 14'ten az).
+    expect(ayakSorunu([50, 5], 1, kare, m, 0.14)).toBe('disKenar');
+    // Merkez altta: baş yukarı = dışa; 40 px boy 30'da duran seyircinin başı kenarı aşar.
+    expect(ayakSorunu([50, 30], 40, kare, m, 0.14)).toBe('bas');
+    expect(ayakSorunu([50, 60], 40, kare, m, 0.14)).toBeNull();
+    // Merkez üstte: baş içe doğru; başın poligon dışına taşması sorun değil, dış kenar alt.
+    const mu: [number, number] = [50, -200];
+    expect(ayakSorunu([50, 20], 40, kare, mu, 0.14)).toBeNull();
+    expect(ayakSorunu([50, 95], 10, kare, mu, 0.14)).toBe('disKenar');
   });
 
   it('ortadan kırpma eşlemesi: geniş kaynak yanlardan, uzun kaynak üst/alttan kırpılır', () => {
