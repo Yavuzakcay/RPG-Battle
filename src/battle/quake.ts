@@ -34,7 +34,7 @@ import { fall } from './fall';
 import { katlarOf, landingFt } from './stand';
 import dikeyData from '../../data/dikey.json';
 import type { BattleEvent, BattleState, Combatant, MapObject, SpellZone } from './types';
-import { ftToHex } from '../rules/hexScale';
+import { ftToHex, type HexScaleSrc } from '../rules/hexScale';
 
 type StructSpec = NonNullable<ZoneSpec['structures']>;
 export const QUAKE_VERSION = 50;
@@ -78,12 +78,12 @@ export function collapses(st: Structure, spec: StructSpec): boolean {
   return st.hp - spec.damage * (def.vulnerable?.includes(spec.damageType) ? 2 : 1) <= 0;
 }
 
-/** Çöküş yarıçapı (altıgen): yarı yükseklik / 5 ft, en az 1. */
-export const collapseRadius = (heightFt: number): number => Math.max(1, Math.floor(ftToHex(heightFt / 2, null)));
+/** Çöküş yarıçapı (altıgen): yarı yükseklik / altıgen genişliği (5 ft ızgarada / 5), en az 1. */
+export const collapseRadius = (heightFt: number, s: HexScaleSrc): number => Math.max(1, Math.floor(ftToHex(heightFt / 2, s)));
 
 /** Çöküşün vuracağı yaratıklar (gövdesinin bir altıgeni yarıçap içinde; dokunulamaz çağrı hariç). */
 export function collapseVictims(s: BattleState, at: Offset, heightFt: number): Combatant[] {
-  const r = collapseRadius(heightFt);
+  const r = collapseRadius(heightFt, s);
   return Object.values(s.combatants).filter((c) => c.pos && c.hp > 0 && c.life !== 'dead' && !c.summon?.gone && !isIntangible(c) && !c.offFloor
     && altitudeOf(c) <= heightFt && bodyAt(s, c, c.pos).some((b) => distance(b, at) <= r));
 }

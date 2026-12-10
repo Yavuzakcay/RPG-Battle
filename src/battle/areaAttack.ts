@@ -28,7 +28,7 @@ import { combineModes, environmentSources, invertMode } from '../rules/modes';
 import { getEnvironment } from '../data';
 import type { Cover } from '../map/terrain';
 import { fail, finish, isTargetable, type CommandResult, type Failure, damageProfile, isIntangible } from './common';
-import { coverFrom, sightBlockedBetween } from './cover';
+import { coverFrom, sightBlockedBetween, type LineOfFire } from './cover';
 import { areaOriginFt, areaReachesAltitude } from './altitude';
 import { airPoint } from './airArea';
 import { katmanOn } from './heights';
@@ -62,7 +62,8 @@ const sizeOf = (state: BattleState) => ({ cols: state.map?.tiles[0]?.length ?? 0
  * Alanın kapladığı altıgenler ve etkilenenler. `aim`: noktadan çıkan alanda merkez, yaratıktan çıkanda yön (yaratığın
  * kendi altıgeni olamaz); yayılımda kullanılmaz. `rangeFt`: noktanın en çok uzaklığı.
  */
-export function pickArea(state: BattleState, actor: Combatant, spec: AreaTargetSpec, rangeFt: number, aim: Offset | null, what = 'alan etkisi', airFt?: number): AreaPick | Failure {
+export function pickArea(state: BattleState, actor: Combatant, spec: AreaTargetSpec, rangeFt: number, aim: Offset | null, what = 'alan etkisi', airFt?: number,
+  lofMemo?: Map<string, LineOfFire>): AreaPick | Failure {
   if (!state.map || !actor.pos) return fail('Alan etkisi yalnızca haritalı savaşta.');
   // Kuyruk K73c (sürüm 64+): yer altındaki alan etkisi yapamaz; yer üstü alan yer altındakine işlemez.
   if (isBurrowed(state, actor)) return fail(`${actor.name} yer altında: önce yüzeye çıkmalı.`);
@@ -84,12 +85,22 @@ export function pickArea(state: BattleState, actor: Combatant, spec: AreaTargetS
     if (wall) return fail(`Nokta görülemiyor: arada ${wall} var.`);
   }
   const origin = spec.origin === 'point' && aim ? aim : actor.pos;
-  const hexes = areaHexes(spec, actor.pos, aim, size);
+  const hexes = areaHexes(spec, actor.pos, aim, size, state);
   // Görev A6: çok altıgenli yaratık gövdesinin bir altıgeni alandaysa etkilenir.
-  const inArea = (c: Combatant) => c.pos !== null && bodyOf(state, c).some((b) => hexes.some((h) => sameHex(h, b)));
+  // Görev V2-YZ-HIZ: altıgen kümesi (aynı sonuç, dizi taraması yerine).
+  const inHexes = new Set(hexes.map((h) => (h.col + 1024) * 4096 + (h.row + 1024)));
+  const inArea = (c: Combatant) => c.pos !== null && bodyOf(state, c).some((b) => inHexes.has((b.col + 1024) * 4096 + (b.row + 1024)));
+  // Görev V2-YZ-HIZ: yaratıktan çıkan alanda görüş/siper çıkıştan (yaratığın kendisi) ve nişandan bağımsız: `bestAim` aynı
+  // çağrıdaki yönler arasında hedef başına bir kez hesaplar (`lofMemo`; noktadan çıkan alanda kullanılmaz).
+  const lofOf = (c: Combatant): LineOfFire => {
+    if (spec.origin === 'point' || !lofMemo) return coverFrom(state, origin, c, [actor.id], spec.origin === 'point' ? (airFt ? airPoint(origin, airFt) : null) : actor);
+    let r = lofMemo.get(c.id);
+    if (!r) { r = coverFrom(state, origin, c, [actor.id], actor); lofMemo.set(c.id, r); }
+    return r;
+  };
   const reached = Object.values(state.combatants)
     .filter((c) => isTargetable(c) && !isIntangible(c) && inArea(c) && (spec.targets === 'all' || c.side !== actor.side) && !isBurrowed(state, c))
-    .map((c) => ({ c, lof: coverFrom(state, origin, c, [actor.id], spec.origin === 'point' ? (airFt ? airPoint(origin, airFt) : null) : actor) }))
+    .map((c) => ({ c, lof: lofOf(c) }))
     .filter((x) => !x.lof.blocked)
     .map((x) => ({ c: x.c, cover: x.lof.cover }));
   return { hexes, origin, reached };
@@ -255,6 +266,7 @@ export function bestAim(state: BattleState, actor: Combatant, spec: AreaTargetSp
     return 'ok' in pick ? null : { aim: null, ...count(pick) };
   }
   let best: { aim: Offset; foes: number; allies: number; n: number } | null = null;
+  const lofMemo = new Map<string, LineOfFire>();
   const foeHexes = spec.origin === 'point' && !opts.anyPoint
     ? new Set(Object.values(state.combatants).filter((c) => c.pos && c.side !== actor.side && !c.civilian && c.hp > 0 && sees(c))
       .map((c) => `${(c.pos as Offset).col},${(c.pos as Offset).row}`))
@@ -267,7 +279,7 @@ export function bestAim(state: BattleState, actor: Combatant, spec: AreaTargetSp
       if (spec.origin === 'point' && hexToFt(distance(actor.pos, aim), state) > rangeFt) continue;
       // Yaratıktan çıkan alanda yön için yalnızca alanın boyu kadar uzaklıktaki (ya da kenardaki) altıgenler yeter.
       if (spec.origin === 'self' && distance(actor.pos, aim) > Math.max(1, Math.floor(ftToHex(spec.sizeFt, state)))) continue;
-      const pick = pickArea(state, actor, spec, rangeFt, aim);
+      const pick = pickArea(state, actor, spec, rangeFt, aim, undefined, undefined, lofMemo);
       if ('ok' in pick) continue;
       const c = count(pick);
       const score = (x: { foes: number; allies: number }) => (x.allies === 0 ? 1000 : 0) + x.foes * 10 - x.allies * 20;

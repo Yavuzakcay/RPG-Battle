@@ -41,6 +41,23 @@ Gözlemler (ayar yok, Faz 3'e not; nedenler savaş kaydıyla doğrulanmadı):
 - **Gamma Yavru %64** (132: %43): olası gürültü + nefes kademesi; Yetişkin %37 (Frozen Dread).
 - Omega Yetişkin/Kadim ve Gamma/Delta Kadim %0–4 aynı; Faz 3 baz çizgisi düzeltmeden sonra yeniden ölçülür.
 
+## Not: V2-YZ-HIZ (2026-12-10, kural sürümü 133, değişmedi) — yapay zekâ karar süresi, 3 ft ızgara önce/sonra
+
+Yalnız hız: YZ kararları aynı (aynı tohumla imzalar aynı; 144 savaşlık 5 ft taramada 0 fark), kazanma oranları değişmez, denge
+ölçümü gerekmez. Komut: `npm run sim:yz-sure -- 3 kale --parti <P> [--ince]` (`--ince`: 3 ft fikstür `src/map/fixtures/ucFt.ts`).
+Ayrıntı DECISIONS.md V2-YZ-HIZ.
+
+| Ölçüm (kale, 3 savaş) | Karar | Ort. ms | p95 | p99 | En uç | ×4 ort. (≤ 250) | ×4 p95 (≤ 1500) | ×4 > 1500 ms karar | İmza |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| Büyücü 5 ft, önce | 765 | 68,2 | 223,5 | 838,5 | 4581,5 | 272,8 | 894,2 | 25 (%3,3) | a863899b |
+| Büyücü 5 ft, sonra | 765 | 53,8 | 201,2 | 582,9 | 2658,1 | 215,3 | 804,8 | 16 (%2,1) | a863899b |
+| Büyücü 3 ft, önce | 423 | 199,8 | 952,7 | 1786,1 | 4603,5 | 799,3 | 3810,7 | 57 (%13,5) | 7d496481 |
+| Büyücü 3 ft, sonra | 423 | 63,0 | 256,5 | 441,9 | 795,6 | 252,0 | **1026,0** | 8 (%1,9) | 7d496481 |
+| Standart 5 ft, önce | 894 | 37,2 | 129,3 | 360,4 | 1566,7 | 149,0 | 517,4 | 8 (%0,9) | addd6174 |
+| Standart 5 ft, sonra | 894 | 34,4 | 123,7 | 324,2 | 1305,7 | 137,7 | 494,9 | 8 (%0,9) | addd6174 |
+| Standart 3 ft, önce | 594 | 102,6 | 512,5 | 1167,4 | 1409,1 | 410,4 | 2049,9 | 40 (%6,7) | 667d8a87 |
+| Standart 3 ft, sonra | 594 | 48,5 | 176,1 | 442,3 | 621,5 | 194,1 | **704,5** | 10 (%1,7) | 667d8a87 |
+
 ## Not: GEM-TAM Faz 1 (2026-12-10, kural sürümü 132) — taş ejderha yapısı, yalnız ölçüm (ayar yok)
 
 Komut (her satır): `npx vite-node src/sim/bossRun.ts -- 50 --boss <kimlik> --partiler k18-fighter,k18-wizard --kol hazırlıklı --zorluk normal`

@@ -109,16 +109,16 @@ describe('K68a enkaz altı', () => {
   it('sürüm 52: uçuş hızı olan da hareket edemez (her hız 0); sürüm 51\'de uçarak hareket eder (eski)', () => {
     const f52 = buried(52, { fly: 30 }).combatants.F0 as Combatant;
     expect(isBuried(f52)).toBe(true);
-    expect(speedHexes(f52)).toBe(0);
+    expect(speedHexes(f52, null)).toBe(0);
     const f51 = buried(51, { fly: 30 }).combatants.F0 as Combatant;
     expect(isBuried(f51)).toBe(true);
-    expect(speedHexes(f51)).toBeGreaterThan(0);
+    expect(speedHexes(f51, null)).toBeGreaterThan(0);
   });
   it('sürüm 52: Freedom of Movement hız 0\'ı aşmaz; 5 ft harcayarak eylemsiz kurtulur. Sürüm 51: FoM ile yürür (eski)', () => {
     const fom = { id: 'spells:freedom-of-movement', name: 'Freedom of Movement', sourceId: 'F0', freeMove: true as const };
     const s52 = buried(52, { effects: [fom] });
     const f52 = s52.combatants.F0 as Combatant;
-    expect(speedHexes(f52)).toBe(0);
+    expect(speedHexes(f52, null)).toBe(0);
     const turn = { ...s52, turnIndex: 1 } as BattleState;
     const e = gm(turn, { type: 'escape', actorId: 'F0' } as Command);
     const after = e.state.combatants.F0 as Combatant;
@@ -128,7 +128,7 @@ describe('K68a enkaz altı', () => {
     expect(e.events.some((x) => x.type === 'grapple_escape')).toBe(false);
     const f51 = buried(51, { effects: [fom] }).combatants.F0 as Combatant;
     expect(isBuried(f51)).toBe(true);
-    expect(speedHexes(f51)).toBeGreaterThan(0);
+    expect(speedHexes(f51, null)).toBeGreaterThan(0);
   });
 });
 

@@ -5,6 +5,7 @@
  * bütçesi `data/yapay-zeka.json` `butce`) ve en yavaş 5 karar (tohum, tur, yaratık, komut).
  * Her `chooseCommand` çağrısının süresi (ms): ortalama, p50, p95, en çok; karar başına aday, önizleme (önbellek dışı),
  * kuru çalıştırma (`execute`) ve `tryCmd` sayısı. `--yavas K`: telefon tahmini için süreleri K ile çarpar (varsayılan 4).
+ * Görev V2-HARITA B (PR-B3): `--ince` aynı senaryoyu 3 ft fikstür haritasında oynatır (ince ızgara YZ süresi).
  * Ayrıca aynı tohumla seçilen komut dizisinin özeti (karar imzası) yazılır: önbellek/budama değişikliğinde karşılaştırma.
  */
 import { loadTrExtra } from '../i18n';
@@ -43,12 +44,20 @@ const coklu = flag('--coklu');
 // Kuyruk MB2: `--kontrollu` (binek kontrollü başlar; 74+'da kendi turu yok, binicinin turunda yürür).
 const kontrollu = flag('--kontrollu');
 const surum = opt('--kural-surumu', '');
+// Görev V2-HARITA B (PR-B3): `--ince`: senaryonun düşmanları 3 ft fikstür haritasında (`src/map/fixtures/ucFt.ts`; kural 133+).
+const ince = flag('--ince');
 if (surum) setDefaultRuleVersion(Number(surum));
 if (!PARTY_KINDS[kind]) throw new Error(`--parti ${Object.keys(PARTY_KINDS).join('|')}`);
 setPartyKind(kind);
 const runs = Number(args[0] ?? 5) || 5;
-const sc = SCENARIOS.find((s) => s.id === (args[1] ?? 'kale'));
-if (!sc) throw new Error(`senaryo yok: ${args[1]}`);
+const sc0 = SCENARIOS.find((s) => s.id === (args[1] ?? 'kale'));
+if (!sc0) throw new Error(`senaryo yok: ${args[1]}`);
+let sc = sc0;
+if (ince) {
+  const { UC_FT, registerFixtureMap } = await import('../map/fixtures/ucFt');
+  registerFixtureMap();
+  sc = { ...sc0, id: `${sc0.id}-3ft`, name: `${sc0.name} (3 ft fikstür)`, map: { mapId: UC_FT.id, variantId: 'varsayilan' } };
+}
 
 const times: number[] = [];
 /** En yavaş kararlar (tohum, tur, yaratık, komut). */

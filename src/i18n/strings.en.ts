@@ -3,7 +3,6 @@
  * olmak zorunda (`Strings` tipi).
  */
 import { whyTable } from '../ui/reasons';
-import { hexToFt } from '../rules/hexScale';
 import type { Strings } from './strings';
 
 const OBJ_EN: Record<string, string> = { oilBarrel: 'oil barrel', powderKeg: 'powder keg', chest: 'chest', table: 'table', door: 'door', brazier: 'brazier' };
@@ -1848,7 +1847,7 @@ export const en: Strings = {
       reasons: { dostDustu: 'an ally fell', yenilgi: 'defeat', zafer: 'victory', kamp: 'camp', han: 'inn', gorev: 'quest', beyazKontrol: 'successful check', kirmiziKontrol: 'failed check', korkuYeri: 'dreadful place', hapis: 'prison', siginaksizGece: 'night without shelter' } as Record<string, string>,
       changed: (reasons: string) => `Morale changed: ${reasons}`,
     },
-    distance: (d: number) => `${d} hexes (${hexToFt(d, null)} ft)`, cover: (c: number) => `${c === 5 ? 'three-quarters' : 'half'} cover +${c}`,
+    distance: (d: number, ft: number) => `${d} hexes (${ft} ft)`, cover: (c: number) => `${c === 5 ? 'three-quarters' : 'half'} cover +${c}`,
     highGround: 'high ground: advantage', lowGround: 'from below: disadvantage', adv: 'advantage', dis: 'disadvantage', noRecharge: 'Not recharged', shieldTwoHanded: 'Unavailable: a Two-Handed weapon needs both hands (Shield held)',
     move: { normal: 'normal terrain', difficult: 'difficult terrain (2)', blocked: 'impassable', deadly: 'deadly (lava)' } as Record<string, string>,
     heightLevel: (n: number, ft: number) => `height: ${n} (${ft} ft)`, ramp: 'ramp/stairs (2+ levels crossed normally)',

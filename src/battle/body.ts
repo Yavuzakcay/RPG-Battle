@@ -3,9 +3,9 @@
  * Gargantuan yaratıklar birden çok altıgen kaplar (`src/rules/footprint.ts`, harita/belgeler/COKLU-ALTIGEN.md); kapalıyken
  * (varsayılan) ve Medium ve altında gövde tek altıgendir: bu modülün bütün yardımcıları eski hesapla birebir aynıdır.
  */
-import { footprint, footprintDistance, isMultiSize, type FootprintSize } from '../rules/footprint';
+import { footprint, footprintDistance, isMultiSize, shapesFor, type FootprintSize } from '../rules/footprint';
 import { hexFeetOf } from '../rules/hexScale';
-import { distance, sameHex, type Offset } from '../rules/hex';
+import { distance, offsetToAxial, sameHex, type Offset } from '../rules/hex';
 import { ruleVersion } from './ruleVersion';
 import { binekMb4On } from './binekSurum';
 import type { BattleState, Combatant } from './types';
@@ -42,11 +42,56 @@ export function bodyOf(state: MH, c: Pick<Combatant, 'size' | 'pos'>): Offset[] 
   return c.pos ? bodyAt(state, c, c.pos) : [];
 }
 
-/** Altıgen bu yaratığın gövdesinde mi. */
+/** Görev V2-YZ-HIZ: şeklin çapaya göre eksenel farkları (ızgara ölçeği × boyut başına bir kez). */
+const DELTAS = new Map<string, ReadonlySet<number>>();
+const deltaKey = (dq: number, dr: number): number => dq * 1024 + dr;
+function shapeDeltas(hexFeet: number, size: FootprintSize): ReadonlySet<number> {
+  const k = `${hexFeet}:${size}`;
+  let s = DELTAS.get(k);
+  if (!s) { s = new Set(shapesFor(hexFeet)[size].map((d) => deltaKey(d.q, d.r))); DELTAS.set(k, s); }
+  return s;
+}
+
+/**
+ * Altıgen bu yaratığın gövdesinde mi. Görev V2-YZ-HIZ: çok altıgende ayak izi dizisi kurulmaz; altıgenin çapaya eksenel farkı
+ * şeklin içinde mi (ofset ↔ eksenel birebir: `bodyOf(…).some(sameHex)` ile aynı sonuç).
+ */
 export function covers(state: MH, c: Pick<Combatant, 'size' | 'pos'>, h: Offset): boolean {
   if (!c.pos) return false;
   if (!isMultiHex(state, c)) return sameHex(c.pos, h);
-  return bodyOf(state, c).some((x) => sameHex(x, h));
+  const a = offsetToAxial(c.pos);
+  const b = offsetToAxial(h);
+  const dq = b.q - a.q;
+  const dr = b.r - a.r;
+  if (Math.abs(dq) > 64 || Math.abs(dr) > 64) return false;
+  return shapeDeltas(hexFeetOf(state), bodySize(state, c)).has(deltaKey(dq, dr));
+}
+
+/**
+ * Görev V2-YZ-HIZ: altıgeni gövdesiyle kaplayan konumlu yaratıklar, `Object.values(state.combatants)` sırasıyla (her
+ * `Object.values(…).find((c) => c.pos !== null && covers(state, c, h) && …)` taraması bunun `.find(…)`'ıyla aynı ilk sonucu
+ * verir). Dizin durumun savaşçı nesnesi başına bir kez kurulur (durum değişmez: yeni durum yeni nesne); çok altıgen bayrakları,
+ * ölçek ve kural sürümü anahtarda.
+ */
+const OCC = new WeakMap<object, { key: string; map: Map<number, Combatant[]> }>();
+const NONE: readonly Combatant[] = [];
+export function coveringAt(state: MH & Pick<BattleState, 'combatants'> & Partial<Pick<BattleState, 'kuralSurumu'>>, h: Offset): readonly Combatant[] {
+  const key = `${state.multiHex ? 1 : 0}|${state.multiHexMax ?? ''}|${state.hexFeet ?? ''}|${state.kuralSurumu ?? ''}`;
+  let o = OCC.get(state.combatants);
+  if (!o || o.key !== key) {
+    const map = new Map<number, Combatant[]>();
+    for (const c of Object.values(state.combatants)) {
+      if (c.pos === null) continue;
+      for (const x of bodyOf(state, c)) {
+        const k = (x.col + 1024) * 4096 + (x.row + 1024);
+        const list = map.get(k);
+        if (list) list.push(c); else map.set(k, [c]);
+      }
+    }
+    o = { key, map };
+    OCC.set(state.combatants, o);
+  }
+  return o.map.get((h.col + 1024) * 4096 + (h.row + 1024)) ?? NONE;
 }
 
 /** İki yaratık arasındaki mesafe (altıgen): gövdelerin en yakın iki altıgeni arası; tek altıgenlide `distance`. */

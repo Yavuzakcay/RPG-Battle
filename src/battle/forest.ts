@@ -204,13 +204,14 @@ function tentRoundEvents(state: BattleState, rng: Rng): BattleEvent[] {
 /** Ağacın düşüş hattı (kuraldaki yön ve uzunluk). */
 export function fallLine(state: BattleState, tree: MapObject): Offset[] {
   const r = ruleOf(state, 'treeFell');
-  const spec = (r?.trees as Record<string, { dir?: string; length?: number }> | undefined)?.[tree.id];
+  const spec = (r?.trees as Record<string, { dir?: string; lengthFt?: number; length?: number }> | undefined)?.[tree.id];
   if (!spec) return [];
   const dir = AXIAL_DIRECTIONS[FLOW[spec.dir ?? 'S'] ?? 5] as { q: number; r: number };
   const size = sizeOf(state);
   const out: Offset[] = [];
   let a = offsetToAxial(tree.at);
-  for (let i = 0; i < (spec.length ?? 4); i++) {
+  // PR-B3: düşüş hattı ft (`lengthFt`; eski `length` altıgen).
+  for (let i = 0, n = dataHexes(spec, 'lengthFt', state, 'length') ?? hexesWithin(20, state); i < n; i++) {
     a = addAxial(a, dir);
     const h = axialToOffset(a);
     if (h.col < 0 || h.row < 0 || h.col >= size.cols || h.row >= size.rows) break;

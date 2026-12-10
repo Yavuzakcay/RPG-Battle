@@ -16,7 +16,7 @@ import { katalog109On } from './katalog109Surum';
 import { sourceDown } from './sourceDown';
 import { b94On } from './b94Surum';
 import { isPlantZone, soyPlantWalker } from './altSoySurum';
-import { freeShapeFor, freeShapeProblem, pathProblem } from './freeShape';
+import { freeShapeFor, freeShapeProblem, pathProblem, scaleFreeShape, wallPathOf } from './freeShape';
 import { cageOpenEvents, cageStepBlocked, castCageHexes } from './forcecage';
 import { healRoll } from './healMax';
 import { coverFrom } from './cover';
@@ -623,7 +623,7 @@ function castHexes(state: BattleState, actor: Combatant, spell: Spell, aim: Offs
   const cg = spell.mechanics.zone?.cage;
   // Kuyruk K65b (sürüm 49, `freeShape`): Forcecage serbest şekil: seçilen bitişik altıgenler (kutu en çok 4, kafes 19;
   // menzil her altıgende, görüş ilkinde). Hapis, itme, CHA save ve görüş kesme K62'deki gibi alanın altıgenlerinden.
-  const fs = cg ? spell.mechanics.freeShape : undefined;
+  const fs = cg ? scaleFreeShape(spell.mechanics.freeShape, state) : undefined;
   if (cg && fs) {
     const hexes = cmd?.targetHexes?.length ? cmd.targetHexes : aim ? [aim] : [];
     const why = freeShapeProblem(state, actor, spell, freeShapeFor(fs, cmd?.choice ?? null), hexes);
@@ -643,7 +643,7 @@ function castHexes(state: BattleState, actor: Combatant, spell: Spell, aim: Offs
   }
   if (!spell.area) return fail(`${spell.name}: alan tanımı yok.`);
   // Kuyruk S2 (sürüm 41, Wind Wall `wallPath`): serbest duvar: birbirine bitişik altıgen yolu (en çok N), ilki menzilde.
-  const wp = ruleVersion(state) >= 41 ? spell.mechanics.wallPath : undefined;
+  const wp = ruleVersion(state) >= 41 ? wallPathOf(spell.mechanics, state) : undefined;
   if (wp && cmd?.targetHexes?.length) return wallPathHexes(state, actor, spell, cmd.targetHexes, wp, spell.mechanics.pathRules);
   // Kuyruk S2 (sürüm 41, Plant Growth `excludable`): seçilen altıgenler alanın dışında kalır.
   if (ruleVersion(state) >= 41 && spell.mechanics.excludable && cmd?.excludeHexes?.length) {

@@ -188,7 +188,7 @@ export function monsterAttackEvents(
     // Ek etkiler (rider, data/attack-riders.json): koşulu tutarsa hasar ifadesi değişir (Bloodied sürü, avantajlı Chimera).
     // Kuyruk A2 (sürüm 30+): veriden ek hasar (Kültist +1 nekrotik, Yarı-Ejderha pençesi).
     const spec = withA2Extras(state, riderOf(formMonsterId(actor), atk.name, ruleVersion(state)), formMonsterId(actor), atk.name);
-    const swap = riderReplace(spec, mode, actor, target);
+    const swap = riderReplace(spec, mode, actor, target, state);
     const dmgDice = swap?.dice ?? atk.damageDice;
     const dmgType0 = swap?.type ?? atk.damageType;
     // Kuyruk 19: Investment of the Chain Master: BPS hasarı Necrotic ya da Radiant (hedefe en çok işleyen).

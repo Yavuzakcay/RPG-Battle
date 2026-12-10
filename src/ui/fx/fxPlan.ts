@@ -13,7 +13,7 @@ import esleme from '../../../data/sprite-esleme.json';
 import e2 from '../../../data/efekt-e2.json';
 import baglama from '../../../data/efekt-baglama.json';
 import { distance, neighbors, type Offset } from '../../rules/hex';
-import { ftToHex, hexesWithin, type HexScaleSrc } from '../../rules/hexScale';
+import { ftToHex, hexesWithin, linearHexesAt, type HexScaleSrc } from '../../rules/hexScale';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant, SpellZone } from '../../battle/types';
 import { tokenScale } from '../tokenSize';
 
@@ -431,9 +431,9 @@ export interface GroundWall {
  */
 const SMALL = ((B as unknown as { zeminKucuk?: Record<string, { efekt: string; enCokYaricapFt: number } | string> }).zeminKucuk ?? {});
 const GRID = new Set((B as unknown as { zeminIzgara?: { liste: string[] } }).zeminIzgara?.liste ?? []);
-/** EFEKT-BAGLA: zemin dokusunun en büyük çizim yarıçapı (altıgen; DBF boncuğu patlama alanının merkezinde küçük kalır). */
+/** EFEKT-BAGLA: zemin dokusunun en büyük çizim yarıçapı (5 ft altıgeni; DBF boncuğu patlama alanının merkezinde küçük kalır). V2-HARITA B3: fiziksel uzunluk, ızgaraya `linearHexesAt`. */
 const RADIUS_CAP = ((B as unknown as { zeminYaricap?: Record<string, number> }).zeminYaricap ?? {});
-export function zoneSprite(spellId: string, hexCount: number, Z: Record<string, string>, s: HexScaleSrc = null): string | undefined {
+export function zoneSprite(spellId: string, hexCount: number, Z: Record<string, string>, s: HexScaleSrc): string | undefined {
   const k = SMALL[spellId];
   if (k && typeof k === 'object' && radiusOf(hexCount) <= hexesWithin(k.enCokYaricapFt, s) + 1e-6) return k.efekt;
   return Z[spellId];
@@ -479,7 +479,7 @@ export function groundFx(state: BattleState): { auras: GroundAura[]; walls: Grou
   const Z = (B as unknown as { zemin?: Record<string, string> }).zemin ?? {};
   for (const z of zones) {
     const zs = !z.surface && z.hexes.length ? sp(zoneSprite(z.spellId, z.hexes.length, Z, state)) : null;
-    if (zs) patches.push({ key: `zp:${z.id}`, at: centroid(z.hexes), radius: Math.min(radiusOf(z.hexes.length), RADIUS_CAP[zs.id] ?? Infinity), sprite: zs, hexes: z.hexes, loop: zs.loop, ...(KARO[zs.id] ? { karo: KARO[zs.id]! } : {}), ...(GRID.has(zs.id) ? { grid: true } : {}) });
+    if (zs) patches.push({ key: `zp:${z.id}`, at: centroid(z.hexes), radius: Math.min(radiusOf(z.hexes.length), linearHexesAt(RADIUS_CAP[zs.id] ?? Infinity, state)), sprite: zs, hexes: z.hexes, loop: zs.loop, ...(KARO[zs.id] ? { karo: KARO[zs.id]! } : {}), ...(GRID.has(zs.id) ? { grid: true } : {}) });
     if (z.anchorId && z.radius !== undefined && state.combatants[z.anchorId]?.pos && !z.surface) {
       // EFEKT-BAGLA: yaratığa bağlı alanın (Flaming Sphere, ruh sürüsü, Conjure Elemental) altıgen listesi boş; `zemin` bağlaması
       // varsa doku bağlı yaratıkla yürüyen aura olarak çizilir (varsayılan renkli aura yerine). Bağlı yaratığın `auraBuyu` aurası bu

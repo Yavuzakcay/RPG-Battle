@@ -113,7 +113,7 @@ describe('WS87: biçimin yüzme hızı (`bicimYuzme`)', () => {
     const r = shape(st0, 'crocodile');
     expect(shapeEv(r.events).stats?.swimFt).toBe(30);
     const a = r.state.combatants.A as Combatant;
-    expect([a.swimFt, a.inWater, speedHexes(a), canEnterVeryDeep(a, r.state)]).toEqual([30, true, 6, true]);
+    expect([a.swimFt, a.inWater, speedHexes(a, null), canEnterVeryDeep(a, r.state)]).toEqual([30, true, 6, true]);
     const off = applyEvents(r.state, [{ type: 'shape_changed', actorId: 'A', stats: null, reason: 'bıraktı' }]);
     expect(off.combatants.A?.swimFt).toBeUndefined();
     expect(off.combatants.A?.speed).toBe(base.speed);

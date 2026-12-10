@@ -213,7 +213,7 @@ export function legendaryEvents(state: BattleState, endedId: string, rng: Rng): 
 /** Kuyruk 43: Pounce hareketi: hızın yarısı kadar, en yakın düşmanın bitişiğine (yol bulma, fırsat saldırısı dahil). */
 export function pounceMove(state: BattleState, b: Combatant, foes: Combatant[], rng: Rng, allowFar = false): BattleEvent[] {
   if (!state.map || !b.pos) return [];
-  const budget = Math.floor(speedHexes(b) / 2);
+  const budget = Math.floor(speedHexes(b, state) / 2);
   if (budget <= 0) return [];
   const size = { cols: state.map.tiles[0]?.length ?? 0, rows: state.map.tiles.length };
   const costs = costsFrom(b.pos, size, moveCostFn(state, b), budget);
@@ -228,7 +228,7 @@ export function pounceMove(state: BattleState, b: Combatant, foes: Combatant[], 
   }
   if (!best || (!adjacentFt(best.d, state) && !allowFar)) return [];
   // Hareket bütçesi: kendi turunun dışında; hızın yarısı (yürüyüş sınırı için harcanmış sayılır).
-  const mover = { ...b, movementUsed: speedHexes(b) - budget };
+  const mover = { ...b, movementUsed: speedHexes(b, state) - budget };
   const r = executeMove({ ...state, combatants: { ...state.combatants, [b.id]: mover } }, mover, best.to, rng);
   return r.ok ? r.events : [];
 }
@@ -359,7 +359,7 @@ export function k19Legendary(s: BattleState, b: Combatant, a: LegendaryAction, f
   }
   if (a.kind === 'quake') {
     // World-Shaking Movement: hızı kadar yürür; 60 ft'teki herkes konsantrasyonu kaybeder, Medium ve küçükler Prone.
-    const moved = foes.some((f) => adjacentFt(distance(hexOf(f), hexOf(b)), s)) ? [] : pounceMove({ ...s, combatants: { ...s.combatants, [b.id]: { ...b, movementUsed: -speedHexes(b) } } }, b, foes, rng);
+    const moved = foes.some((f) => adjacentFt(distance(hexOf(f), hexOf(b)), s)) ? [] : pounceMove({ ...s, combatants: { ...s.combatants, [b.id]: { ...b, movementUsed: -speedHexes(b, s) } } }, b, foes, rng);
     const cur = applyEvents(s, moved);
     const me = cur.combatants[b.id] as Combatant;
     const out: BattleEvent[] = [...moved];
@@ -403,7 +403,7 @@ function legendarySpell(s: BattleState, b: Combatant, a: LegendaryAction, foes: 
 /** Uzaklaşma hareketi (Cloaked Flight): hızın yarısı, en yakın düşmandan en uzak altıgen. */
 export function retreatMove(s: BattleState, b: Combatant, foes: Combatant[], rng: Rng): BattleEvent[] {
   if (!s.map || !b.pos) return [];
-  const budget = Math.floor(speedHexes(b) / 2);
+  const budget = Math.floor(speedHexes(b, s) / 2);
   const costs = costsFrom(b.pos, sizeOfMap(s), moveCostFn(s, b), budget);
   let best: { to: Offset; d: number } | null = null;
   for (const [key, cost] of costs) {
@@ -415,7 +415,7 @@ export function retreatMove(s: BattleState, b: Combatant, foes: Combatant[], rng
     if (!best || d > best.d) best = { to, d };
   }
   if (!best) return [];
-  const mover = { ...b, movementUsed: speedHexes(b) - budget, economy: { ...b.economy, disengaged: true } };
+  const mover = { ...b, movementUsed: speedHexes(b, s) - budget, economy: { ...b.economy, disengaged: true } };
   const r = executeMove({ ...s, combatants: { ...s.combatants, [b.id]: mover } }, mover, best.to, rng);
   return r.ok ? r.events : [];
 }
@@ -468,7 +468,7 @@ export function legendarySave(s: BattleState, b: Combatant, a: LegendaryAction, 
       for (const w of heldWeapons(st.combatants[t.id] as Combatant)) { const evs = dropEvents(st, st.combatants[t.id] as Combatant, w, `${a.tr}: silahı düştü`, true); out.push(...evs); st = applyEvents(st, evs); }
     }
   }
-  if (a.moveAfter === 'full') out.push(...pounceMove({ ...applyEvents(s, out), combatants: { ...applyEvents(s, out).combatants, [b.id]: { ...b, movementUsed: -speedHexes(b) } } }, b, foes, rng));
+  if (a.moveAfter === 'full') out.push(...pounceMove({ ...applyEvents(s, out), combatants: { ...applyEvents(s, out).combatants, [b.id]: { ...b, movementUsed: -speedHexes(b, s) } } }, b, foes, rng));
   return out;
 }
 

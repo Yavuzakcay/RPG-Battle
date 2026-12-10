@@ -13,7 +13,7 @@ import { auraDist } from './adjacency';
 import { interposeCover } from './arcaneHand';
 import type { Cover, TerrainType } from '../map/terrain';
 import { distance, line, sameHex, type Offset } from '../rules/hex';
-import { bodyOf, covers, isMultiHex, isMultiHex53 } from './body';
+import { bodyOf, coveringAt, isMultiHex, isMultiHex53 } from './body';
 import { isTargetable } from './common';
 import { insideBlocks } from './swallow92';
 import { solidWallAt, terrainAt } from './movement';
@@ -213,8 +213,9 @@ function evaluateAlt(state: BattleState, path: Offset[], ignore: string[], targe
       } else if (t.blocksSight && !over) over = t.name;
     }
     // Araya giren yaratık yalnız hat onun boyu içinden geçiyorsa yarım siper.
-    const between = Object.values(state.combatants).find(
-      (c) => !ignore.includes(c.id) && c.id !== target.id && c.pos !== null && covers(state, c, h) && isTargetable(c)
+    // Görev V2-YZ-HIZ: altıgen → yaratık dizini (aynı sıra, aynı ilk sonuç).
+    const between = coveringAt(state, h).find(
+      (c) => !ignore.includes(c.id) && c.id !== target.id && isTargetable(c)
         && lh >= altitudeOf(c) && lh <= altitudeOf(c) + bodyHeightFt(c),
     );
     if (between) take(2, between.name);
@@ -253,9 +254,7 @@ function evaluate(state: BattleState, path: Offset[], ignore: string[], target: 
     const t = terrainAt(state, h);
     if (t.blocksSight || t.outOfBounds) return { blocked: true, blockedBy: t.name, cover: 0 };
     take(t.cover, t.name);
-    const between = Object.values(state.combatants).find(
-      (c) => !ignore.includes(c.id) && c.id !== target.id && c.pos !== null && covers(state, c, h) && isTargetable(c),
-    );
+    const between = coveringAt(state, h).find((c) => !ignore.includes(c.id) && c.id !== target.id && isTargetable(c));
     if (between) take(2, between.name);
   }
   if (end) {

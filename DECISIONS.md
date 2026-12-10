@@ -55,6 +55,99 @@ yapraklardan: `turnHooks.ts`). Kaynak `KATALOG-F2-OZELLIKLER.md` §6, `TAS-EJDER
 - **Arayüz:** Sigma kartı Prism Ward oranını gösterir (`gemLineOf` `prizma`); Dungeondex nefes açıklamaları kademeyi anlatır,
   Tidal Surge eklendi. Sabit anahtar eski ad (açıklama kimliği değişmedi).
 
+## V2-YZ-HIZ: yapay zekâ hızı, 3 ft ızgara (2026-12-10; kural sürümü ve kayıt sürümü değişmedi, YZ kararı aynı)
+
+1. **Sorun (#47 ölçümü):** 3 ft ızgarada YZ ≈3 kat yavaş. Profil (`node --cpu-prof`, `sim:yz-sure -- 2 kale --parti buyucu --ince`):
+   sürenin ≈%46'sı görüş/siper (`cover.ts` `coverBetween` → `evaluate`), ≈%32'si alan nişanı (`bestAim` → `pickArea`). Kök neden:
+   3 ft'te Medium da çok altıgenli (3), bu yüzden `lineOfFire` iki gövdenin en yakın 7 × 7 altıgen çiftinde hat dener (5 ft'te tek
+   çift) ve her hattın her altıgeninde bütün yaratıkların ayak izi dizisi yeniden kurulur (`covers` → `bodyOf` → `footprint`).
+   Aday ve kuru çalıştırma sayısı ince ızgarada az artar (büyücü 9,6 → 11,5 aday, 14,4 → 18,1 kuru çalıştırma); asıl artış aday başına.
+2. **Yapılan (hepsi sonucu değiştirmez):**
+   - `body.ts` `covers`: çok altıgende ayak izi dizisi kurulmaz; altıgenin çapaya eksenel farkı şeklin fark kümesinde mi
+     (ölçek × boyut başına bir kez). Ofset ↔ eksenel birebir olduğu için `bodyOf(…).some(sameHex)` ile aynı sonuç.
+   - `body.ts` `coveringAt`: altıgen → onu gövdesiyle kaplayan konumlu yaratıklar dizini, `Object.values(state.combatants)` sırasıyla;
+     savaşçı nesnesi başına bir kez kurulur (WeakMap; çok altıgen bayrakları, ölçek ve kural sürümü anahtarda). `cover.ts`'in iki
+     "araya giren yaratık" taraması (`evaluate`, `evaluateAlt`) bunun `.find`'ıyla: aynı sıra, aynı ilk sonuç.
+   - `areaAttack.ts` `pickArea`: alandaki gövde denetimi altıgen kümesiyle; yaratıktan çıkan alanda (koni, çizgi) hedef başına
+     görüş/siper (`coverFrom`, çıkış yaratığın kendisi) nişandan bağımsız olduğu için `bestAim` aynı çağrıdaki yönler arasında
+     hedef başına bir kez hesaplar (`lofMemo`); noktadan çıkan alanda kullanılmaz.
+3. **Yapılmayan:** kaba-ince alan nişanı taraması ve aday budama. Hedef bunlarsız tuttu; ikisi de seçilen aday sırasını
+   değiştirebilirdi (yeni kural sürümü gerekirdi).
+4. **Doğrulama:** aynı tohumla karar imzaları 8 koşunun hepsinde aynı (5 ft ve 3 ft, büyücü ve standart); 144 savaşlık 5 ft
+   imza taraması (B3 7fd69dfc ↔ YZ-HIZ) 0 fark, 0 hata.
+5. **Önce/sonra** (`npm run sim:yz-sure -- 3 kale --parti <P> [--ince]`, bu makine; ×4 telefon tahmini, bütçe
+   `data/yapay-zeka.json` `butce`: ort. ≤ 250 ms, tek karar ≤ 1500 ms):
+
+| Ölçüm (kale, 3 savaş) | Karar | Ort. ms | p95 | p99 | En uç | ×4 ort. (≤ 250) | ×4 p95 (≤ 1500) | ×4 > 1500 ms karar | İmza |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| Büyücü 5 ft, önce | 765 | 68,2 | 223,5 | 838,5 | 4581,5 | 272,8 | 894,2 | 25 (%3,3) | a863899b |
+| Büyücü 5 ft, sonra | 765 | 53,8 | 201,2 | 582,9 | 2658,1 | 215,3 | 804,8 | 16 (%2,1) | a863899b |
+| Büyücü 3 ft, önce | 423 | 199,8 | 952,7 | 1786,1 | 4603,5 | 799,3 | 3810,7 | 57 (%13,5) | 7d496481 |
+| Büyücü 3 ft, sonra | 423 | 63,0 | 256,5 | 441,9 | 795,6 | 252,0 | **1026,0** | 8 (%1,9) | 7d496481 |
+| Standart 5 ft, önce | 894 | 37,2 | 129,3 | 360,4 | 1566,7 | 149,0 | 517,4 | 8 (%0,9) | addd6174 |
+| Standart 5 ft, sonra | 894 | 34,4 | 123,7 | 324,2 | 1305,7 | 137,7 | 494,9 | 8 (%0,9) | addd6174 |
+| Standart 3 ft, önce | 594 | 102,6 | 512,5 | 1167,4 | 1409,1 | 410,4 | 2049,9 | 40 (%6,7) | 667d8a87 |
+| Standart 3 ft, sonra | 594 | 48,5 | 176,1 | 442,3 | 621,5 | 194,1 | **704,5** | 10 (%1,7) | 667d8a87 |
+
+   3 ft'te p95 telefon bütçesinin altında (büyücü 1026, standart 705 ms). Kalanlar: 3 ft büyücü ortalaması bütçe sınırında
+   (×4 252 ms; 5 ft'te zaten önce de 273 ms'ydi) ve en uç tek karar hâlâ bütçe üstünde (×4: 3 ft 3,2 sn, 5 ft 10,6 sn).
+   Kalan süre motorun genel işi (aura eşitleme `syncAuras`, reducer, `activeRules`), 3 ft'e özgü değil.
+
+## V2-HARITA B3: ince ızgara altyapısı (Aşama 1B, PR-B3; 2026-12-10; kural sürümü 133, kayıt sürümü 38)
+
+1. **Kapsam (kullanıcı kararı 2026-12-10):** yalnız altyapı + test fikstürü. Hiçbir gerçek harita 3 ft'e geçirilmedi; Taht Salonu,
+   Han İçi, Açık Deniz ızgaraları taslak kalır, oynanır v2 haritalar V2-HARITA C'de. Fikstür `src/map/fixtures/ucFt.ts`
+   (`uc-ft-ornek`, 25×12, `hexFeet: 3`; testler `registerFixtureMap` ile kataloğa ekler), testler `src/battle/hexV2.test.ts`.
+2. **Sürüm:** `HEX_V2_VERSION` 133 (`src/battle/hexV2Surum.ts`, `hexV2On`): haritanın `hexFeet`'i yalnız 133+ savaşta duruma
+   yazılır (yine yalnız 5'ten farklıysa); 132 ve altı (eski kayıt, replay, sim `--kural-surumu`) aynı haritayı 5 ft oynar. Bütün
+   gerçek haritalar 5 ft olduğundan 133 = 132. B3 ilk olarak 132'yi kullanıyordu; birleşmeden önce `birlesik`'e GEM-TAM-1 (#48)
+   132 ile girdi, B3 birlesik'le birleştirilip 133'e taşındı (GEM-TAM-1'in 132'sine ve sabitine dokunulmadı; kullanıcı kararı). `SAVE_VERSION` 37 → 38 (`hexFeet` başlangıç durumunda; 3–37 yüklenir, alan yoksa 5 ft).
+3. **Kaydın haritası (karar 2):** savaş kaydı haritayı **kendi içinde taşır**: `battle_started` olayının durumu zemini (`map.tiles`),
+   varyantı, nesneleri ve (133+) `hexFeet`'i içerir; yükleme `replay(events)`. Kimlikle yeniden okunan tek şey haritanın kural
+   verisi (`ruleOf`, `variantId` ile) ve aynalama denetimi (`migrateFlippedMaps`). Eski kayıt `hexFeet`'siz: 5 ft. Bir harita v2'ye
+   (3 ft) geçince eski kaydı yine kendi 5 ft zeminiyle açılır; ama kural verisi (koordinatlı kurallar, nesne konumları) yeni ızgaraya
+   göre yazılırsa eski kayıtta tutmaz: Aşama 2'de o haritanın eski kayıtları "uyumsuz kayıt" diye reddedilebilir (kabul edildi).
+4. **Ölçek durumdan:** B1'in `null` geçtiği bütün çağrılar ölçeği durumdan alır; ilgili işlevlerde ölçek **zorunlu** parametre
+   (sessizce 5 ft'e düşmesin): `speedHexes(c, s)`, `speedHexesNoDash`, `walkBudgetHexes`, `standUpCost`/`standUpProblem`/
+   `standUpEvents`, `chargeHolds` (+ `riderReplace`), `areaHexes(…, s)` (koni, çizgi genişliği, küp, halka duvar 10 ft),
+   `collapseRadius`, `auraSpec`, `objectAttackCommand`, `engaged`, `meleeReachHexes`, `directionAims`, alarm/spells69/katalog109
+   yardımcıları, `auraRadius`, `zoneSprite`, `whirlpoolSize/Spec`, faz2 aurası; `shoveHex` bitişikliği. Metin biçimleyici
+   `view.distance(d, ft)` ft'yi çağırandan alır. Bilerek `null` kalan: `src/sim/matris/girdap.ts` (SRD kahini, 5 ft) ve testler.
+5. **B1 notları:** "5 ft hareket" eşikleri `costHexes(5, s)` (⌈ft / hexFeet⌉: 5 ft ızgarada 1, 3 ft'te 2), koşu "10 ft"
+   `costHexes(10, s)` (High Jump koşusu, uzun atlama), tırmanma bütçesinden irtifa `⌊hexToFt(left) / 5⌋ × 5` (dikey düzey 5 ft),
+   alan taşıma `hexToFt(speedHexes) × 2`, koşucu izleme 60 ft (`hexesWithin(60) + 1`), mürekkep bulutu ve Pursuit iniş yerleri
+   5/10 ft içinden. Dancing Lights bağ metni ve mesafe etiketi ft'den.
+6. **Fiziksel boyut / sayı (karar 3):** fiziksel boyut veride ft, okunurken ölçeklenir; eski altıgen anahtarı okunur (eski kaydın
+   Game Master ezmesi kazanır): kaya yuvarlama ve ağaç düşüş hattı `lengthFt` (20/25), ani sel taşması `widenFt` (10; GM parametresi
+   ft, adım 5), imza duvar/işaret `enCokFt` (15), duvar yolu `wallPathFt` (Wind Wall 50, Wall of Stone/Ice/Force 100), lav atlama DC
+   artışı her 5 ft için `dcPer5Ft` (eski `dcPerExtraHex` aynı anlam). **Alan sınırları** (Fire Storm `maxHexes` 40, Forcecage kutu
+   4 / kafes 19) 5 ft ızgara altıgeni olarak yazılı kalır ve alan oranıyla ölçeklenir (`areaHexesAt`: round(n × (5 / hexFeet)²),
+   3 ft'te 40 → 111): altıgen alanı ft² ile tam sayı vermediği için ft² yerine bu seçildi. Sayılar değişmez: yaratık/tur/nesne/adım
+   sayısı, `oilSpill` adedi, `lairEruption` adedi, `moveCostPerHex` (oran), yapay zekâ ağırlıkları. Üretici betikler ft yazar
+   (`k28b-mekanikler.py`, `orman-haritalar.py`, `k22-col-mekanikler.py`, `k50-imza-veri.py`).
+7. **Kalan dört soru (kullanıcı kararı 2026-12-10, B3 SORULARI):**
+   - `waterSurfaceDecay.shrink` (tur başına en az kaybolan su altıgeni) **alan gibi** ölçeklenir: `areaHexesAt` (3 ft'te 1 → 3).
+   - `efekt-baglama.json` `zeminYaricap` (yalnız görsel doku yarıçapı, 5 ft altıgeni) **uzunluk gibi** ölçeklenir: yeni
+     `linearHexesAt` (n × 5 / hexFeet, yuvarlanmaz; 3 ft'te 1 → 1,67), 3 ft altıgende doku küçük kalmaz.
+   - Gargantuan sınırı **fiziksel**: `src/rules/footprint.ts` `gargantuanMinGrid`/`gargantuanFits` (5 ft 21×11, 3 ft 35×18 =
+     round(21 × 5/3) × round(11 × 5/3)); Game Master seçicisi (`gargantuanTooBig(…, hexFeet)`, GmScreen haritanın `hexFeet`'ini
+     verir) ve motorun Huge'a kırpması (`create.ts` `multiHexWide(map, hexFeet)` → `multiHexMax: 'H'`) aynı sınırı kullanır; 3 ft'te
+     Gargantuan (37 altıgen) 35×18 ve üstünde serbest, altında kırpılır (25×12 fikstür kırpılır). 5 ft'te davranış aynı.
+   - `MAX_GRID` 48×28 → **52×28** (31×17 @5 ft'in 3 ft karşılığı); daha büyüğü yok (YZ süresi ve bellek riski).
+8. **Ayak izi:** motor zaten `hexFeetOf(state)` ile `data/ayak-izi.json`'dan okuyordu (B2); B3'te 3 ft'te çok altıgen varsayılan
+   açık, Medium 3 altıgenlik üçgen (eksenel, iki sütun paritesinde bitişik), Large 7. Harita doğrulaması `hexFeet`'in ayak izi
+   tablosunda olmasını ister (3, 5).
+9. **Volkan (karar 4, kullanıcı düzeltmesi 2026-12-10):** Volkan Lav Gölü yeni bir harita DEĞİL; klasik `volkan` haritasının
+   kendisi (`harita/volkan/volkan-boss.json`, kimlik `volkan`, görsel `volkan/volkan-boss`). Yalnız görünen ad "Lav Adaları" →
+   "Lav Gölü" olur (Aşama 2/C'de, TR/EN); dosya yeniden adlandırılmaz. Envanter, kuyruk ve CSV notu buna göre düzeltildi.
+10. **Doğrulama:** 144 savaşlık imza taraması (8 parti × 12 senaryo, 5/11/17. seviye, tohum 3, 8 tur; son durumun tam JSON özeti,
+    `kuralSurumu` alanı sıfırlanarak) `birlesik` 2ae643c5 (131) ile B3 (132) arasında **0 fark**, 0 hata. İlgili 59 test dosyası
+    (1130 test) ve regresyonlar (`mc3`, `yz121`, `k72Duvar`, `heightScene`, `havaRegresyon`, `anlati123`, `bossDenge`, `kanca122`,
+    `gemDenge131`) yeşil; `modulBaslatma` + `kancaYaprak` yeşil; build ana parça 478,55 kB / 500; `check:harita` 92/92, `check:ses` 15/15.
+11. **YZ süresi (3 ft fikstür, `npm run sim:yz-sure -- 3 kale [--parti P] --ince`; bu makine, ×4 telefon tahmini):** Büyücü partisi
+    5 ft ort. 63,9 ms / p95 208,5 → 3 ft 184,6 / 862,2 (×2,9 / ×4,1; telefon bütçesini aşan karar %3,0 → %14,2); standart parti
+    36,4 / 126,8 → 89,0 / 383,3 (×2,4 / ×3,0). İnce ızgarada yol bulma ve aday alanı büyüdüğü için yavaşlama bekleniyordu; YZ
+    optimizasyonu B3 kapsamı dışında, V2-HARITA C'de gerçek v2 haritasıyla yeniden ölçülmeli (açık iş).
 ## GEM-TAM-1: taş ejderha hatlarının yapısı ve kaynak eksikleri (2026-12-10; kural sürümü 132, kayıt sürümü aynı)
 
 Görev GEM-TAM Faz 1 (GEM-KAYNAK-A). Tek sabit `src/battle/gemTamSurum.ts` `GEM_TAM1_VERSION` (132). Kaynak
@@ -133,7 +226,7 @@ canavar verisi ve yeni mekanik; SRD canavarlarına ve renkli ejderhalara dokunul
 1. **Kaynak belge önceliği:** `V2-KUYRUK.md` (Bölüm 2B) ile `V2-HEX-IZGARA-GOREV.md` çelişirse kuyruk kazanır: ince ızgara (≈3 ft) bu işte,
    "yeni mekanik yok" donması bu iş için geçersiz (kullanıcı, 2026-12-10).
 2. **Sürüm ayırma:** kural sürümü 132 bu işe (PR-B3 `HEX_V2_VERSION`) ayrıldı; 131 GEM-KADIM-DENGE'nin. `data/kural-surumu.json` B1 açılırken 130, `birlesik`'e GEM-KADIM-DENGE girince 131
-   (132 henüz kullanılmadı: çakışma yok). Kayıt sürümü PR-B3'te 37 → 38. B1 ve B2 hiçbir sürümü artırmaz.
+   (132 henüz kullanılmadı: çakışma yok; sonradan 132'yi GEM-TAM-1 aldı, PR-B3 133'e taşındı). Kayıt sürümü PR-B3'te 37 → 38. B1 ve B2 hiçbir sürümü artırmaz.
 3. **Tek dönüşüm noktası** `src/rules/hexScale.ts`: `ftToHex`, `hexToFt`, `hexesWithin` (⌊ft / hexFeet⌋), `withinFt(d, ft)`,
    `adjacentFt(d)` ("5 ft içinde"), `adjacentHexes`. Ölçek kaynağı savaş durumu (`BattleState.hexFeet`); durumun olmadığı yerde `null`
    (= 5 ft). 5 ft ızgarada her işlev eski elle yazılmış `/ 5`, `* 5`, `<= 1`, `<= 12` ile bayt bayt aynı.

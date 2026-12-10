@@ -57,7 +57,7 @@ export function dropPlan(state: BattleState, actor: Combatant, to: Offset): Drop
   if (ft < 5) return 'Düşülecek yükseklik yok.';
   if (!same && occupantAt(state, to, actor.id, bandOf(actor, rel))) return 'Dolu.';
   const cost = same ? 0 : 1;
-  if (cost > speedHexes(actor) - actor.movementUsed) return `Hareket yetmiyor: ${cost} altıgen gerekli.`;
+  if (cost > speedHexes(actor, state) - actor.movementUsed) return `Hareket yetmiyor: ${cost} altıgen gerekli.`;
   return { to, ft, land, dice: ft >= 10 ? `${Math.min(20, Math.floor(ft / 10))}d6` : '', cost };
 }
 

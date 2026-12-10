@@ -139,14 +139,14 @@ describe('ustalıklar savaşta', () => {
   });
   it('Slow: hasarlı isabette hız 10 ft azalır; üst üste binmez; ıskada yok', () => {
     let s = attack(setup(), 'A', 'B', opt('slow'), ...HIT).state;
-    expect(speedHexes(s.combatants.B as Combatant)).toBe(4);
+    expect(speedHexes(s.combatants.B as Combatant, null)).toBe(4);
     s = attack(s, 'C', 'B', opt('slow'), ...HIT).state;
     expect(s.combatants.B?.marks).toHaveLength(2);
-    expect(speedHexes(s.combatants.B as Combatant)).toBe(4);
+    expect(speedHexes(s.combatants.B as Combatant, null)).toBe(4);
     s = applyEvents(s, [{ type: 'turn_ended', actorId: 'B', nextActorId: 'A', round: 1 }]);
-    expect(speedHexes(s.combatants.B as Combatant)).toBe(4);
+    expect(speedHexes(s.combatants.B as Combatant, null)).toBe(4);
     s = applyEvents(s, [{ type: 'turn_ended', actorId: 'A', nextActorId: 'C', round: 1 }]);
-    expect(speedHexes(s.combatants.B as Combatant)).toBe(6);
+    expect(speedHexes(s.combatants.B as Combatant, null)).toBe(6);
     expect(attack(setup(), 'A', 'B', opt('slow'), ...MISS).state.combatants.B?.marks).toBeUndefined();
   });
   it('Topple: isabette CON save (DC 8 + değiştirici + yetkinlik); başarısızsa Prone', () => {

@@ -22,7 +22,7 @@ import type { BattleEvent, BattleState, Combatant, Command, CommandContext, Slee
 import { hexToFt, adjacentFt, type HexScaleSrc } from '../rules/hexScale';
 
 export const ALARM = data;
-const ft = (a: Offset, b: Offset, S: HexScaleSrc = null) => hexToFt(distance(a, b), S);
+const ft = (a: Offset, b: Offset, S: HexScaleSrc) => hexToFt(distance(a, b), S);
 const dormant = (g: SleepGroup) => g.state !== 'alarmed';
 
 /** Savaş başı: grup alanında duran düşmanlar üye olur. */

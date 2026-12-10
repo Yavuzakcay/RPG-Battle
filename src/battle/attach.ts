@@ -30,7 +30,7 @@ import { applyEvents } from './reduce';
 import type { ModeSource } from '../rules/modes';
 import { formMonsterId } from './shapeMonsterCore';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant } from './types';
-import { ftToHex, adjacentFt } from '../rules/hexScale';
+import { ftToHex, adjacentFt, costHexes } from '../rules/hexScale';
 
 export interface AttachSpec {
   maxSize?: string;
@@ -114,7 +114,7 @@ export function attachEvents(state: BattleState, actor: Combatant, target: Comba
 export function detachSelfEvents(state: BattleState, actor: Combatant): BattleEvent[] | string {
   const at = attachedHost(state, actor);
   if (!at || !actor.pos) return [];
-  if (Math.floor(ftToHex(actor.speed, state)) - actor.movementUsed < 1) return `${at.host.name} hedefinden ayrılmak için 5 ft hareket gerekli.`;
+  if (Math.floor(ftToHex(actor.speed, state)) - actor.movementUsed < costHexes(5, state)) return `${at.host.name} hedefinden ayrılmak için 5 ft hareket gerekli.`;
   // KARAR104-KALAN: hız 0 etkisi (Darkmantle) ayrılınca kalkar; "using 5 feet of movement" taban hızdan (hız 0 bağlıyken içindir).
   const hold = actor.effects?.find((e) => e.attachHold === at.host.id);
   return [{ type: 'effect_ended', targetId: at.host.id, effectId: at.effect.id, name: at.effect.name, reason: 'expired' },

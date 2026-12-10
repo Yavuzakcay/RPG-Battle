@@ -98,7 +98,7 @@ export function moveHex(state: BattleState, g: Combatant, from: Combatant, yon: 
 }
 function approachHex(state: BattleState, g: Combatant, from: Combatant): Offset | null {
   if (!state.map || !g.pos || !from.pos) return null;
-  const r = Math.floor(speedHexes(g) / 2);
+  const r = Math.floor(speedHexes(g, state) / 2);
   if (r < 1 || adjacentFt(distance(g.pos, from.pos), state)) return null;
   const size = { cols: state.map.tiles[0]?.length ?? 0, rows: state.map.tiles.length };
   let best: { h: Offset; d: number } | null = null;
@@ -113,7 +113,7 @@ function approachHex(state: BattleState, g: Combatant, from: Combatant): Offset 
 }
 function fleeHex(state: BattleState, g: Combatant, from: Combatant): Offset | null {
   if (!state.map || !g.pos || !from.pos) return null;
-  const r = Math.floor(speedHexes(g) / 2);
+  const r = Math.floor(speedHexes(g, state) / 2);
   if (r < 1) return null;
   const size = { cols: state.map.tiles[0]?.length ?? 0, rows: state.map.tiles.length };
   let best: { h: Offset; d: number } | null = null;

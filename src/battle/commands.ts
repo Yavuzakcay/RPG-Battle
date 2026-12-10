@@ -814,7 +814,7 @@ function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, r
   if (cmd.type === 'dive') return executeDive(state, actor, rng);
   // KARAR101 (101+; SRD 5.2.1 s. 14 Dropping Prone): eylemsiz, hızsız; hız 0 iken olmaz.
   if (cmd.type === 'drop_prone') {
-    const r = dropProneEvents(state, actor, speedHexes(actor));
+    const r = dropProneEvents(state, actor, speedHexes(actor, state));
     return r.ok ? finish(state, r.events) : fail(r.error);
   }
   // KARAR101 (101+; SRD 5.2.1 s. 182): yakalamayı bırakmak eylemsiz.
@@ -905,7 +905,7 @@ function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, r
 
   // Yerdeyken yürüme/atlama: önce otomatik ayağa kalkar (hızın yarısı).
   if (needsStand(actor, cmd)) {
-    const stood = standUpEvents(actor);
+    const stood = standUpEvents(actor, state);
     // Kuyruk 20 A2: kalkacak hareket kalmadıysa (hız 0 değilken) sürünür (SRD 5.2.1 Crawling; kural sürümü 2).
     const crawl = typeof stood === 'string' && cmd.type === 'move' && srdConditions(state) && !speedZero(actor.conditions);
     if (crawl) return executeMove(state, actor, cmd.to, rng);

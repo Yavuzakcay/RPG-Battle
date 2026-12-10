@@ -53,7 +53,7 @@ export interface ImzaSpec {
   acikHava?: boolean; dostlarDahil?: boolean; efsaneviBasariSure?: number;
   /** Kuyruk K54 (sürüm 25+): yeni eylem; eski savaşta yok. `etki25` sürüm 25'te `etki` yerine (Son Ders aurası). */
   k54?: boolean; etki25?: Etki; menzilSeviye?: Record<string, number>; boyutEnCok?: string; kip?: string; mesafe?: number;
-  agirlikSeviye?: Record<string, string[]>; hedefVeHex?: boolean; engel?: string; enCokHex?: number;
+  agirlikSeviye?: Record<string, string[]>; hedefVeHex?: boolean; engel?: string; enCokHex?: number; enCokFt?: number;
   /** Kuyruk K54b: eylemin geçerli olduğu kural sürümü aralığı (eski kayıt kendi sürümünün eylemini görür). */
   surumMin?: number; surumMax?: number;
   /** Kuyruk K54b: özel eylem parametreleri (sayılar veride). */
@@ -438,7 +438,7 @@ function decreeEvents(state: BattleState, actor: Combatant, ally: Combatant, rng
 function decreeMoveProblem(state: BattleState, ally: Combatant | undefined, to: Offset | undefined): string | null {
   if (!ally?.pos) return 'Bir dost seç.';
   if (!to) return 'Varış altıgenini seç.';
-  const half = Math.floor(speedHexes(ally) / 2);
+  const half = Math.floor(speedHexes(ally, state) / 2);
   if (distance(ally.pos, to) > half) return `Dost en çok ${hexToFt(half, state)} ft yer değiştirir.`;
   return teleportProblem(state, ally, to, { rangeFt: 1e6, sight: false });
 }
