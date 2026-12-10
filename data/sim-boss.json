@@ -1,5 +1,5 @@
 {
-  "_aciklama": "Kuyruk 43: boss savaşları dengesi (npm run sim:boss). Her boss: senaryo (data/sim-senaryolar.json), parti seviyesi, Normal ve Kolay düşman listeleri. Hedef Normal %45–65, Kolay %70–85. Savaş motoru kuralı değişmez; yalnızca liste/sayı. BOSS-ESYA-KANCA: düşman listesinde `kagit:<kimlik>` karakter kâğıdı boss (data/kagit-dusmanlar.json; sim yalnız ölçer); `--kural-surumu N` önce/sonra. RENKLI-KADIM-DENGE: `renkli: true` satırlar SRD renkli/metalik ejderhalar (aile, evre 1–4; hedef Yavru ≥%70, Genç %65–70, Yetişkin %50–65, Kadim %30–50, hazırlıklı kol; eşlikçi yalnız aynı aileden; Kolay = yalnız ejderha; Serüven bu satırları boss senaryosu saymaz; DENGE.md).",
+  "_aciklama": "Kuyruk 43: boss savaşları dengesi (npm run sim:boss). Her boss: senaryo (data/sim-senaryolar.json), parti seviyesi, Normal ve Kolay düşman listeleri. Hedef Normal %45–65, Kolay %70–85. Savaş motoru kuralı değişmez; yalnızca liste/sayı. BOSS-ESYA-KANCA: düşman listesinde `kagit:<kimlik>` karakter kâğıdı boss (data/kagit-dusmanlar.json; sim yalnız ölçer); `--kural-surumu N` önce/sonra. RENKLI-KADIM-DENGE: `renkli: true` satırlar SRD renkli/metalik ejderhalar (aile, evre 1–4; hedef Yavru ≥%70, Genç %65–70, Yetişkin %50–65, Kadim %30–50, hazırlıklı kol; eşlikçi yalnız aynı aileden; RENKLI-KADIM-DENGE-2: Kolay listesi ayrı ayarlı, satırda isteğe bağlı `kolaySenaryo` / `kolaySeviye` yalnız Kolay'da okunur; Serüven bu satırları boss senaryosu saymaz; DENGE.md).",
   "bosslar": [
     {
       "id": "beyaz-sehir",
@@ -1414,7 +1414,8 @@
         "copper-dragon-wyrmling": 2
       },
       "kolay": {
-        "young-copper-dragon": 3
+        "young-copper-dragon": 3,
+        "copper-dragon-wyrmling": 1
       },
       "element": "acid",
       "aile": "copper",
