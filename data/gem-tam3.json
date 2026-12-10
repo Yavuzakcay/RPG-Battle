@@ -23,9 +23,9 @@
   },
   "omeglet": {
    "can": 0.75,
-   "hasar": 0.75,
+   "hasar": 0.8,
    "isabet": -1,
-   "dc": -1
+   "dc": -2
   },
   "omegyr": {
    "can": 1.2,
@@ -93,7 +93,7 @@
    "ac": -4
   },
   "gamlet": {
-   "can": 0.9,
+   "can": 0.87,
    "hasar": 0.9
   }
  },
