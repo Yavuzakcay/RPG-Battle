@@ -230,9 +230,9 @@
     {
      "id": "darkness",
      "optional": true,
-     "unlitSightHexes": 3,
-     "darkvisionHexes": 12,
-     "lightRadiusHexes": 4,
+     "unlitSightFt": 15,
+     "darkvisionFt": 60,
+     "lightRadiusFt": 20,
      "lights": [],
      "unseenTargetsUntargetable": true,
      "unseenAttackerAdvantage": true

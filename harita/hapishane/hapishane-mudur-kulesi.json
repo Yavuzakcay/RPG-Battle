@@ -123,11 +123,11 @@
    "rules": [
     {
      "id": "darkness",
-     "unlitSightHexes": 4,
-     "darkvisionHexes": 12,
-     "brightRadiusHexes": 2,
-     "dimRadiusHexes": 1,
-     "lightRadiusHexes": 2,
+     "unlitSightFt": 20,
+     "darkvisionFt": 60,
+     "brightRadiusFt": 10,
+     "dimRadiusFt": 5,
+     "lightRadiusFt": 10,
      "lights": [
       [
        7,

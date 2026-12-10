@@ -13,6 +13,7 @@ import type { CharacterStatus } from '../rules/characterRest';
 import { combatantFromMonster, combatantFromSheet, defaultRuleVersion, startBattle, type BattleEvent, type BattleState, type Combatant } from '../battle';
 import type { Monster } from '../data';
 import { getMap, resolveMapChoice } from '../map/maps';
+import { dataHexes, hexesWithin } from '../rules/hexScale';
 import type { Rng } from '../rules/dice';
 import { parseDice, seededRng } from '../rules/dice';
 import { costsFrom, distance, hexKey, type Offset } from '../rules/hex';
@@ -142,8 +143,9 @@ export const CIVILIAN_LIMIT = 12;
 export function civilianRule(mapId: string, variantId: string): { default: number; hp: number; ac: number; speedHexes: number } | null {
   const map = getMap(mapId);
   const rule = (map.variants.find((v) => v.id === variantId) ?? map.variants[0])?.rules.find((r) => r.id === 'objective');
-  const c = rule?.civilians as { min: number; default?: number; hp: number; ac: number; speedHexes: number } | undefined;
-  return c ? { default: c.default ?? c.min, hp: c.hp, ac: c.ac, speedHexes: c.speedHexes } : null;
+  const c = rule?.civilians as { min: number; default?: number; hp: number; ac: number; speedFt?: number; speedHexes?: number } | undefined;
+  // Görev V2-HARITA B2: hız veride ft (`speedFt`), burada haritanın ızgarasında altıgen.
+  return c ? { default: c.default ?? c.min, hp: c.hp, ac: c.ac, speedHexes: dataHexes(c, 'speedFt', map, 'speedHexes') ?? hexesWithin(30, map) } : null;
 }
 
 /**

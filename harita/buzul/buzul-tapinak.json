@@ -170,10 +170,10 @@
         },
         {
           "id": "brazierLight",
-          "brightRadius": 2,
-          "dimRadius": 1,
+          "brightRadiusFt": 10,
+          "dimRadiusFt": 5,
           "surum": 8,
-          "radius": 2,
+          "radiusFt": 10,
           "note": "Mangallar ışık verir; söndürülen mangal (bitişikken eylem) karanlık bırakır."
         },
         {
@@ -229,24 +229,24 @@
         {
           "id": "night",
           "lights": [],
-          "lightRadiusHexes": 2,
+          "lightRadiusFt": 10,
           "passivePerceptionPenalty": 5,
           "hideAdvantage": true,
           "note": "Gece: yalnızca ışık kaynaklarının çevresi aydınlık. Işıksız altıgende gizlenene karşı karanlık görüşü olmayan gözcünün pasif Algısı −5, Gizlen zarı avantajlı."
         },
         {
           "id": "brazierLight",
-          "brightRadius": 2,
-          "dimRadius": 1,
+          "brightRadiusFt": 10,
+          "dimRadiusFt": 5,
           "surum": 8,
-          "radius": 2
+          "radiusFt": 10
         },
         {
           "id": "darkness",
           "surum": 8,
-          "unlitSightHexes": 3,
-          "darkvisionHexes": 12,
-          "lightRadiusHexes": 2,
+          "unlitSightFt": 15,
+          "darkvisionFt": 60,
+          "lightRadiusFt": 10,
           "lights": [],
           "unseenTargetsUntargetable": true,
           "unseenAttackerAdvantage": true

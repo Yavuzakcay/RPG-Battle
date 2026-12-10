@@ -252,7 +252,7 @@ describe('yeni zemin harfleri', () => {
     // Gizlenme bonusu zemin kataloğunda değil, veride (Görev K): data/stealth.json çalılık +2.
     expect(stealthJson.terrain).toMatchObject({ g: 2, d: 0 });
     expect(terrainOf('x')).toMatchObject({ movement: 'difficult', cover: 2 });
-    expect(terrainOf('e').light).toEqual({ radiusHexes: 4 });
+    expect(terrainOf('e').light).toEqual({ radiusFt: 20 });
     expect(terrainOf('w')).toMatchObject({ movement: 'difficult', rule: 'deepWater' });
     expect([terrainOf('i').rule, terrainOf('b').rule, terrainOf('j').rule]).toEqual(['ice', 'bog', 'trap']);
     expect(terrainOf('j').hidden).toBe(true);

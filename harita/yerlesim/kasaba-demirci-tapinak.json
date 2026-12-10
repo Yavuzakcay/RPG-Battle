@@ -129,9 +129,9 @@
        4
       ]
      ],
-     "brightRadiusHexes": 2,
-     "dimRadiusHexes": 1,
-     "lightRadiusHexes": 2,
+     "brightRadiusFt": 10,
+     "dimRadiusFt": 5,
+     "lightRadiusFt": 10,
      "passivePerceptionPenalty": 5,
      "hideAdvantage": true,
      "note": "Gece: demirci ocağı, fener ve tapınak mumlarının 2 altıgeni aydınlık."

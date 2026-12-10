@@ -15,7 +15,7 @@
       "sis": { "anahtar": "havaSis", "kurallar": [{ "id": "fog", "severity": 2 }] },
       "kar": { "anahtar": "havaKar", "kurallar": [{ "id": "snowfall", "severity": 2 }] },
       "tipi": { "anahtar": "havaKar", "kurallar": [{ "id": "snowfall", "severity": 3 }, { "id": "wind", "dir": "S", "strength": 2 }] },
-      "kum": { "anahtar": "havaKum", "kurallar": [{ "id": "sandstorm", "kind": "kum", "visibilityHexes": 8, "rangedDisadvantageBeyondHexes": 4, "downwindRangeHexes": 2, "hideCheckAdvantage": true }, { "id": "wind", "dir": "SE", "strength": 1 }] },
+      "kum": { "anahtar": "havaKum", "kurallar": [{ "id": "sandstorm", "kind": "kum", "visibilityFt": 40, "rangedDisadvantageBeyondFt": 20, "downwindRangeFt": 10, "hideCheckAdvantage": true }, { "id": "wind", "dir": "SE", "strength": 1 }] },
       "yagmur": { "anahtar": "havaYagmur", "yagmur": true, "sonme": "yari" },
       "firtina": { "anahtar": "havaFirtina", "yagmur": true, "sonme": "hepsi", "firtina": true, "simsek": true },
       "zehir": { "anahtar": "havaZehir", "zehir": true },

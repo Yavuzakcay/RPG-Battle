@@ -38,7 +38,7 @@ import { terrainOf } from '../map/terrain';
 import { havaOn } from './havaSurum';
 import { havaArada } from './hava';
 import type { BattleEvent, BattleState, Combatant, MapObject, ObjectAction } from './types';
-import { adjacentFt } from '../rules/hexScale';
+import { adjacentFt, dataHexes, hexesWithin } from '../rules/hexScale';
 
 const FLOW: Record<string, number> = { SE: 0, NE: 1, N: 2, NW: 3, SW: 4, S: 5 };
 const num = (v: unknown, d: number): number => (typeof v === 'number' ? v : d);
@@ -169,7 +169,8 @@ function tentRoundEvents(state: BattleState, rng: Rng): BattleEvent[] {
   const out: BattleEvent[] = [];
   let s = state;
   const wind = windDir(state);
-  const reach = num(r.spreadHexes, 4);
+  // Görev V2-HARITA B2: yayılma uzaklığı ft (`spreadFt`); eski kayıtların `spreadHexes` ezmesi kazanır.
+  const reach = dataHexes(r, 'spreadFt', state, 'spreadHexes') ?? hexesWithin(20, state);
   // Hasar: yanan çadır altıgenine bitişik ya da içinde (uçmayan, ayakta).
   const hot = burning.flatMap((o) => tents[o.id] ?? []);
   for (const c of standing(s)) {
