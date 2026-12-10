@@ -6,6 +6,7 @@ import { gargantuanFits } from '../rules/footprint';
 import { bossDengeMonster } from './bossDenge';
 import { gemTamMonster } from './gemTamEski';
 import { gemTam2Monster } from './gemTam2Core';
+import { gemTam3Monster } from './gemTam3Core';
 import { withSakatlikMarks } from './sakatlik';
 import { socketParts } from '../rules/sockets';
 import { BOSS_ESYA113_VERSION } from './bossEsya113Surum';
@@ -646,7 +647,7 @@ export function combatantFromMonster(
 ): Combatant {
   const v = opts.kuralSurumu ?? defaultRuleVersion();
   // Görev MONSTER-BOSS-DENGE (120): 119 ve altında değişen katalog bosslarının eski kaydı.
-  const monster = monsterAt(bossDengeMonster(gemTamMonster(gemTam2Monster(monster0, v), v), v), v);
+  const monster = monsterAt(bossDengeMonster(gemTamMonster(gemTam3Monster(gemTam2Monster(monster0, v), v), v), v), v);
   // KATALOG-1 F: özgün katalog canavarında (SRD tablosunda yok) tür ve yüzme hızı kendi kaydından.
   const type = creatureTypeAt(monster.id, v) ?? monster.creatureType;
   const swimFt = swimSpeedAt(monster.id, v) ?? monster.swim;

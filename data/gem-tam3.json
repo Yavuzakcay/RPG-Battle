@@ -1,0 +1,4 @@
+{
+ "_aciklama": "Görev GEM-TAM Faz 3 (kural sürümü 135; DECISIONS.md GEM-TAM-3): taş ejderha denge katmanı. 135+ savaşta canavar kaydına uygulanır (katalog kaydı değişmez; 134 ve altı aynen). 131'in can çarpanı (gem-imza.json s131.canCarpani) 135'te uygulanmaz (baz çizgi çarpansız). Kollar (her biri en çok ±%25): can (azami can çarpanı), hasar (saldırı ve nefes zarı çarpanı: zar sayısı ve sabit), isabet (saldırı bonusu farkı), dc (kurtarma DC'si farkı), ac (AC farkı).",
+ "ayar": {}
+}
