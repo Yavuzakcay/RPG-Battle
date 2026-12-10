@@ -82,6 +82,10 @@ function secondChances(c: Combatant | undefined, on: 'attack' | 'save' | 'check'
   if ((c.hi112 || c.traits?.includes('heroic-warrior') || c.traits?.includes('resourceful')) && resourceLeft(c, 'heroicInspiration') > 0) {
     k18.push({ label: 'Heroic Inspiration', die: 'd20', sign: 1, reroll: 'd20', resource: 'heroicInspiration', holderId: c.id, ...ask });
   }
+  // Görev GEM-TAM Faz 1 (132+): Sigma bağı: binicinin başarısız d20 testi bağlı ejderhanın hakkıyla yeniden atılır (2/UD; hak
+  // `mountBondEvents` biticiye bayrak olarak yansır, harcama ejderhanın `gemBagYeniden` kaynağından).
+  const bagFx = (c.effects ?? []).find((e) => e.gemReroll && e.sourceId);
+  if (bagFx) k18.push({ label: 'Sigma Bağı', die: 'd20', sign: 1, reroll: 'd20', resource: 'gemBagYeniden', holderId: bagFx.sourceId });
   // Görev P6: ek paket girişleri (d20 alt sınırı, zar mührü, zorla sonuç; menzil `syncAuras` → `pkSans`).
   k18.push(...paketChances(c, on));
   // Kuyruk P11: paket zar havuzu (ikinci şans).

@@ -6,6 +6,7 @@ import data from '../../data/gem-imza.json';
 import { ftToHex } from '../rules/hexScale';
 import { gemImzaOn } from './gemImzaSurum';
 import { gemDengeOn } from './gemDengeSurum';
+import { gemTam1On } from './gemTamSurum';
 import type { BattleState, Combatant } from './types';
 
 export type GemHat = 'omega' | 'sigma' | 'delta' | 'gamma';
@@ -15,6 +16,9 @@ export interface GemImzaSpec {
   kazi?: 'sig' | 'derin';
   kazmaFt?: number;
   tremorsenseFt?: number;
+  /** Görev GEM-TAM Faz 1 (132+, Omega Yetişkin/Kadim Attribute 20): menzilde düşen rakipten geçici can (`gemTam.ts`). */
+  dusenGecici?: number;
+  dusenMenzilFt?: number;
   /** Omega Kadim: kendi tur sonunda yüzeydeyse kendiliğinden yeniden kazar. */
   zorunlu?: boolean;
   /** Sigma: yarı can ve altında vurana yansıyan net hasar oranı. */
@@ -35,8 +39,13 @@ export interface GemImzaSpec {
   dalisDc?: number;
   /** 131+: savaş başında azami can çarpanı (sürümlü canavar verisi ayarı; katalog kaydı değişmez). */
   canCarpani?: number;
+  /**
+   * Görev GEM-TAM Faz 1 (132+): Omega "Toprak Bükme": yürüme hızı toprağı bükerek yüzeyde kaymadır; zorlu araziyi yok sayar,
+   * su (derin/sığ/batak/nehir), uçurum ve çukura giremez; taş zeminde de çalışır (`movement.ts`).
+   */
+  toprakBukme?: boolean;
 }
-type GemKayit = GemImzaSpec & { s131?: Partial<GemImzaSpec> };
+type GemKayit = GemImzaSpec & { s131?: Partial<GemImzaSpec>; s132?: Partial<GemImzaSpec> };
 const D = data as unknown as { omegaNefesIyilesmeYok: boolean; canavarlar: Record<string, GemKayit> };
 
 /** Yeteneğin kimliği (`monster_ability.abilityId`). */
@@ -49,7 +58,7 @@ export const gemFxId = (kind: 'sig' | 'gorunmez' | 'kalkan' | 'aura', id: string
  */
 export const gemFx131 = (kind: 'acik' | 'dalis' | 'kazdi' | 'yorgun', id: string): string => `gem131:${kind}:${id}`;
 
-/** Canavar kimliğinin imza kaydı (sürümden bağımsız; `s131` katmanı birleşmez). */
+/** Canavar kimliğinin imza kaydı (sürümden bağımsız; `s131`/`s132` katmanı birleşmez). */
 export const gemSpecOfId = (monsterId: string | undefined): GemImzaSpec | undefined => (monsterId ? D.canavarlar[monsterId] : undefined);
 /**
  * Savaşçının imzası (129 ve altında yok). Wild Shape/Polymorph biçimi değil, kendi canavar kimliği. 131+ savaşta kaydın `s131`
@@ -59,9 +68,13 @@ export function gemSpec(state: Pick<BattleState, 'kuralSurumu'> | undefined, c: 
   if (!gemImzaOn(state) || !c?.monsterId) return undefined;
   const k = D.canavarlar[c.monsterId];
   if (!k) return undefined;
-  const { s131, ...base } = k;
-  return s131 && gemDengeOn(state) ? { ...base, ...s131 } : base;
+  const { s131, s132, ...base } = k;
+  const v131 = s131 && gemDengeOn(state) ? { ...base, ...s131 } : base;
+  // Görev GEM-TAM Faz 1 (132+): `s132` katmanı 131 birleşiminin üstüne.
+  return s132 && gemTam1On(state) ? { ...v131, ...s132 } : v131;
 }
+/** 132+: Omega Toprak Bükme (yürüme = toprağı bükerek kayma). */
+export const gemToprakBukme = (state: Pick<BattleState, 'kuralSurumu'>, c: Pick<Combatant, 'monsterId'>): boolean => !!gemSpec(state, c)?.toprakBukme;
 
 /** 131+: Omega `tekTur` (Kadim): yalnız imzasıyla kazar (genel `vertical_move` kazısı yok), yapay zekâ kazdığı tur yer altında kalır. */
 export const gemOmegaTekTur = (state: Pick<BattleState, 'kuralSurumu'>, c: Pick<Combatant, 'monsterId'>): boolean => !!gemSpec(state, c)?.tekTur;

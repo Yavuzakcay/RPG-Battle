@@ -238,6 +238,9 @@ function k109Setup(state: BattleState, c0: Combatant, c: Combatant): void {
   if (g110?.kusatma) c.traits = [...new Set([...(c.traits ?? []), 'siege-monster'])];
   // Görev KATALOG-GUC-TAM (109+): mücevher binek bağı: eğitimli binek (kontrollü binek turu, MB2).
   if (gucOf(state, gucKimligi(c0))?.ozel?.binekBag) c.egitimli = true;
+  // Görev GEM-TAM Faz 1 (132+): Sigma bağının d20 yeniden atma hakkı ejderhanın kaynağı (`gemBagYeniden`, uzun dinlenmede dolar).
+  const yeniden = (gucOf(state, gucKimligi(c0))?.ozel?.binekBag as { yenidenAt?: number } | undefined)?.yenidenAt;
+  if (yeniden && c.resources?.gemBagYeniden === undefined) c.resources = { ...(c.resources ?? {}), gemBagYeniden: yeniden };
   // Görev GEM-IMZA-HAREKET (130+): Omega kazma hızı ve tremorsense, Gamma iyileştirme engeli aurası.
   if (c0.monsterId) gemImzaSetup(state, c);
   // Savaşta sonradan eklenen canavarın (round > 1) başlangıç etkisi yok.

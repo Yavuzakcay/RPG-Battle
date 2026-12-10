@@ -1556,8 +1556,8 @@
    ],
    "unsupported": [
     "Boyut: 1×1 = Medium; çok altıgen yalnız multiHex açıkken",
-    "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
-    "Trait: Sea Camouflage (suda gizlenme avantajı)",
+    "Trait: Carrier's Imprint (yumurta hattı ve Taşıyıcı DC'si yalnız saf fonksiyon: src/rules/gemEggLine.ts; Serüven bağı yok, düşman sürümünde DC kayıtta sabit)",
+    "Diller: kaynakta yok; yalnız Draconic varsayıldı (⚠)",
     "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Claw, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
    ],
    "creatureType": "dragon",
@@ -1661,9 +1661,8 @@
    ],
    "unsupported": [
     "Boyut: 2×2 = Large (3 altıgen); çok altıgen yalnız multiHex açıkken",
-    "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
-    "Trait: Sea Camouflage (suda gizlenme avantajı)",
-    "Trait: Mount Bond (binek bağı ve binicinin kazanımları)",
+    "Trait: Carrier's Imprint (yumurta hattı ve Taşıyıcı DC'si yalnız saf fonksiyon: src/rules/gemEggLine.ts; Serüven bağı yok, düşman sürümünde DC kayıtta sabit)",
+    "Diller: kaynakta yok; yalnız Draconic varsayıldı (⚠)",
     "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Claw, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
    ],
    "creatureType": "dragon",
@@ -1777,9 +1776,8 @@
    ],
    "unsupported": [
     "Boyut: 3×3 = Huge (7 altıgen); çok altıgen yalnız multiHex açıkken",
-    "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
-    "Trait: Sea Camouflage (suda gizlenme avantajı)",
-    "Trait: Attribute 20 Lock (Taşıyıcı'nın nitelik pasifi)",
+    "Trait: Carrier's Imprint (yumurta hattı ve Taşıyıcı DC'si yalnız saf fonksiyon: src/rules/gemEggLine.ts; Serüven bağı yok, düşman sürümünde DC kayıtta sabit)",
+    "Diller: kaynakta yok; yalnız Draconic varsayıldı (⚠)",
     "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Claw/Tail, Body Sweep/Wing Buffet, Elemental Pulse, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
    ],
    "creatureType": "dragon",
@@ -1790,6 +1788,33 @@
       {
        "dice": "2d6",
        "type": "thunder"
+      }
+     ],
+     "conditional": [
+      {
+       "dice": "2d10",
+       "type": "thunder",
+       "when": "aberration"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Claw": {
+     "conditional": [
+      {
+       "dice": "2d10",
+       "type": "thunder",
+       "when": "aberration"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Tail": {
+     "conditional": [
+      {
+       "dice": "2d10",
+       "type": "thunder",
+       "when": "aberration"
       }
      ],
      "status": "uygulandı"
@@ -1804,8 +1829,8 @@
    "id": "alphawyrm",
    "name": "Alphazar",
    "size": "G",
-   "ac": 24,
-   "hp": 640,
+   "ac": 25,
+   "hp": 669,
    "speed": 30,
    "swim": 90,
    "avatar": "boss/alphawyrm.webp",
@@ -1818,33 +1843,33 @@
     "cha": 23
    },
    "saves": {
-    "dex": 8,
-    "wis": 11
+    "dex": 9,
+    "wis": 12
    },
    "skills": {
-    "perception": 19,
-    "stealth": 8
+    "perception": 21,
+    "stealth": 9
    },
    "darkvision": 120,
-   "cr": "28",
+   "cr": "29",
    "multiattack": true,
    "attacks": [
     {
      "name": "Bite",
-     "bonus": 18,
-     "damage": "37 (5d10 + 10) Piercing damage plus 14 (4d6) Thunder damage.",
-     "damageDice": "5d10+10",
+     "bonus": 19,
+     "damage": "32 (4d10 + 10) Piercing damage plus 17 (5d6) Thunder damage.",
+     "damageDice": "4d10+10",
      "damageType": "piercing",
-     "rider": "+ 4d6 thunder",
+     "rider": "+ 5d6 thunder",
      "ranged": false,
      "reachFt": 15,
      "repeat": 1
     },
     {
      "name": "Claw",
-     "bonus": 18,
-     "damage": "37 (6d8 + 10) Slashing damage.",
-     "damageDice": "6d8+10",
+     "bonus": 19,
+     "damage": "41 (7d8 + 10) Slashing damage.",
+     "damageDice": "7d8+10",
      "damageType": "slashing",
      "ranged": false,
      "reachFt": 15,
@@ -1852,21 +1877,21 @@
     },
     {
      "name": "Tail",
-     "bonus": 18,
-     "damage": "37 (5d10 + 10) Bludgeoning damage.",
-     "damageDice": "5d10+10",
+     "bonus": 19,
+     "damage": "32 (4d10 + 10) Bludgeoning damage.",
+     "damageDice": "4d10+10",
      "damageType": "bludgeoning",
      "ranged": false,
      "reachFt": 20,
      "repeat": 0
     },
     {
-     "name": "Ice Breath",
+     "name": "Thunder Breath",
      "bonus": 0,
-     "damage": "Constitution Saving Throw: DC 26, each creature in a 90-foot Cone. Failure: 99 (18d10) Cold damage, and the target has its Speed halved until the start of the dragon's next turn. Success: Half damage.",
+     "damage": "Constitution Saving Throw: DC 27, each creature in a 90-foot Cone. Failure: 104 (19d10) Thunder damage, and the target is pushed 30 feet, has the Prone condition, and loses Concentration. Success: Half damage.",
      "save": {
       "ability": "con",
-      "dc": 26,
+      "dc": 27,
       "halfOnSave": true
      },
      "ranged": true,
@@ -1874,9 +1899,9 @@
       90,
       90
      ],
-     "damageDice": "18d10",
-     "damageType": "cold",
-     "rider": "the target has its Speed halved until the start of the dragon's next turn",
+     "damageDice": "19d10",
+     "damageType": "thunder",
+     "rider": "the target is pushed 30 feet, has the Prone condition, and loses Concentration",
      "recharge": 5,
      "repeat": 0,
      "area": {
@@ -1893,9 +1918,8 @@
    ],
    "unsupported": [
     "Boyut: 4×4 = Gargantuan (19 altıgen); çok altıgen yalnız multiHex açıkken",
-    "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
-    "Trait: Sea Camouflage (suda gizlenme avantajı)",
-    "Trait: Attribute 20 Lock (Taşıyıcı'nın nitelik pasifi)",
+    "Trait: Carrier's Imprint (yumurta hattı ve Taşıyıcı DC'si yalnız saf fonksiyon: src/rules/gemEggLine.ts; Serüven bağı yok, düşman sürümünde DC kayıtta sabit)",
+    "Diller: kaynakta yok; yalnız Draconic varsayıldı (⚠)",
     "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Claw/Tail, Body Sweep/Wing Buffet, Elemental Pulse, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
    ],
    "creatureType": "dragon",
@@ -1904,10 +1928,41 @@
     "Bite": {
      "extra": [
       {
-       "dice": "4d6",
+       "dice": "5d6",
        "type": "thunder"
       }
      ],
+     "conditional": [
+      {
+       "dice": "2d10",
+       "type": "thunder",
+       "when": "aberration"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Claw": {
+     "conditional": [
+      {
+       "dice": "2d10",
+       "type": "thunder",
+       "when": "aberration"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Tail": {
+     "conditional": [
+      {
+       "dice": "2d10",
+       "type": "thunder",
+       "when": "aberration"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Thunder Breath": {
+     "prone": {},
      "status": "uygulandı"
     }
    }
@@ -1988,14 +2043,15 @@
      }
     }
    ],
-   "traits": "Carrier's Imprint. Multiattack: The dragon makes one Bite attack and two Claw attacks.",
+   "traits": "Carrier's Imprint, Earth Bending. Multiattack: The dragon makes one Bite attack and two Claw attacks.",
    "immunities": [
     "necrotic"
    ],
    "unsupported": [
     "Boyut: 1×1 = Medium; çok altıgen yalnız multiHex açıkken",
     "Hız: Climb 30 ft (motorda yok)",
-    "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
+    "Trait: Carrier's Imprint (yumurta hattı ve Taşıyıcı DC'si yalnız saf fonksiyon: src/rules/gemEggLine.ts; Serüven bağı yok, düşman sürümünde DC kayıtta sabit)",
+    "Diller: kaynakta yok; yalnız Draconic varsayıldı (⚠)",
     "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Claw, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
    ],
    "creatureType": "dragon",
@@ -2088,15 +2144,15 @@
      }
     }
    ],
-   "traits": "Carrier's Imprint, Mount Bond. Multiattack: The dragon makes one Bite attack and two Claw attacks.",
+   "traits": "Carrier's Imprint, Earth Bending, Mount Bond. Multiattack: The dragon makes one Bite attack and two Claw attacks.",
    "immunities": [
     "necrotic"
    ],
    "unsupported": [
     "Boyut: 2×2 = Large (3 altıgen); çok altıgen yalnız multiHex açıkken",
     "Hız: Climb 40 ft (motorda yok)",
-    "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
-    "Trait: Mount Bond (binek bağı ve binicinin kazanımları)",
+    "Trait: Carrier's Imprint (yumurta hattı ve Taşıyıcı DC'si yalnız saf fonksiyon: src/rules/gemEggLine.ts; Serüven bağı yok, düşman sürümünde DC kayıtta sabit)",
+    "Diller: kaynakta yok; yalnız Draconic varsayıldı (⚠)",
     "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Claw, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
    ],
    "creatureType": "dragon",
@@ -2199,15 +2255,15 @@
      }
     }
    ],
-   "traits": "Carrier's Imprint, Legendary Resistance (3/Day), Attribute 20 Lock. Multiattack: The dragon makes one Bite attack and two Claw attacks.",
+   "traits": "Carrier's Imprint, Earth Bending, Legendary Resistance (3/Day), Attribute 20 Lock. Multiattack: The dragon makes one Bite attack and two Claw attacks.",
    "immunities": [
     "necrotic"
    ],
    "unsupported": [
     "Boyut: 3×3 = Huge (7 altıgen); çok altıgen yalnız multiHex açıkken",
     "Hız: Climb 40 ft (motorda yok)",
-    "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
-    "Trait: Attribute 20 Lock (Taşıyıcı'nın nitelik pasifi)",
+    "Trait: Carrier's Imprint (yumurta hattı ve Taşıyıcı DC'si yalnız saf fonksiyon: src/rules/gemEggLine.ts; Serüven bağı yok, düşman sürümünde DC kayıtta sabit)",
+    "Diller: kaynakta yok; yalnız Draconic varsayıldı (⚠)",
     "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Claw/Tail, Body Sweep/Wing Buffet, Elemental Pulse, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
    ],
    "creatureType": "dragon",
@@ -2232,8 +2288,8 @@
    "id": "omegawyrm",
    "name": "Omegazar",
    "size": "G",
-   "ac": 23,
-   "hp": 585,
+   "ac": 24,
+   "hp": 613,
    "speed": 50,
    "avatar": "boss/omegawyrm.webp",
    "abilities": {
@@ -2253,16 +2309,16 @@
     "stealth": 8
    },
    "darkvision": 120,
-   "cr": "26",
+   "cr": "27",
    "multiattack": true,
    "attacks": [
     {
      "name": "Bite",
      "bonus": 18,
-     "damage": "32 (4d10 + 10) Piercing damage plus 17 (5d6) Necrotic damage.",
+     "damage": "32 (4d10 + 10) Piercing damage plus 14 (4d6) Necrotic damage.",
      "damageDice": "4d10+10",
      "damageType": "piercing",
-     "rider": "+ 5d6 necrotic",
+     "rider": "+ 4d6 necrotic",
      "ranged": false,
      "reachFt": 15,
      "repeat": 1
@@ -2270,8 +2326,8 @@
     {
      "name": "Claw",
      "bonus": 18,
-     "damage": "32 (5d8 + 10) Slashing damage.",
-     "damageDice": "5d8+10",
+     "damage": "37 (6d8 + 10) Slashing damage.",
+     "damageDice": "6d8+10",
      "damageType": "slashing",
      "ranged": false,
      "reachFt": 15,
@@ -2290,10 +2346,10 @@
     {
      "name": "Necrotic Breath",
      "bonus": 0,
-     "damage": "Constitution Saving Throw: DC 25, each creature in a 90-foot Cone. Failure: 93 (17d10) Necrotic damage, and the target can't regain Hit Points for 1 round, and its Hit Point maximum decreases by the damage taken. Success: Half damage.",
+     "damage": "Constitution Saving Throw: DC 26, each creature in a 90-foot Cone. Failure: 93 (17d10) Necrotic damage, and the target can't regain Hit Points for 1 round, and its Hit Point maximum decreases by the damage taken. Success: Half damage.",
      "save": {
       "ability": "con",
-      "dc": 25,
+      "dc": 26,
       "halfOnSave": true
      },
      "ranged": true,
@@ -2314,15 +2370,15 @@
      }
     }
    ],
-   "traits": "Carrier's Imprint, Legendary Resistance (4/Day), Attribute 20 Lock. Multiattack: The dragon makes one Bite attack and two Claw attacks.",
+   "traits": "Carrier's Imprint, Earth Bending, Legendary Resistance (4/Day), Attribute 20 Lock. Multiattack: The dragon makes one Bite attack and two Claw attacks.",
    "immunities": [
     "necrotic"
    ],
    "unsupported": [
     "Boyut: 4×4 = Gargantuan (19 altıgen); çok altıgen yalnız multiHex açıkken",
     "Hız: Climb 40 ft (motorda yok)",
-    "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
-    "Trait: Attribute 20 Lock (Taşıyıcı'nın nitelik pasifi)",
+    "Trait: Carrier's Imprint (yumurta hattı ve Taşıyıcı DC'si yalnız saf fonksiyon: src/rules/gemEggLine.ts; Serüven bağı yok, düşman sürümünde DC kayıtta sabit)",
+    "Diller: kaynakta yok; yalnız Draconic varsayıldı (⚠)",
     "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Claw/Tail, Body Sweep/Wing Buffet, Elemental Pulse, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
    ],
    "creatureType": "dragon",
@@ -2331,7 +2387,7 @@
     "Bite": {
      "extra": [
       {
-       "dice": "5d6",
+       "dice": "4d6",
        "type": "necrotic"
       }
      ],
@@ -2427,7 +2483,8 @@
    "unsupported": [
     "Boyut: 1×1 = Medium; çok altıgen yalnız multiHex açıkken",
     "Hız: Hover (motorda yok)",
-    "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
+    "Trait: Carrier's Imprint (yumurta hattı ve Taşıyıcı DC'si yalnız saf fonksiyon: src/rules/gemEggLine.ts; Serüven bağı yok, düşman sürümünde DC kayıtta sabit)",
+    "Diller: kaynakta yok; yalnız Draconic varsayıldı (⚠)",
     "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Claw, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
    ],
    "creatureType": "dragon",
@@ -2528,8 +2585,8 @@
    "unsupported": [
     "Boyut: 2×2 = Large (3 altıgen); çok altıgen yalnız multiHex açıkken",
     "Hız: Hover (motorda yok)",
-    "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
-    "Trait: Mount Bond (binek bağı ve binicinin kazanımları)",
+    "Trait: Carrier's Imprint (yumurta hattı ve Taşıyıcı DC'si yalnız saf fonksiyon: src/rules/gemEggLine.ts; Serüven bağı yok, düşman sürümünde DC kayıtta sabit)",
+    "Diller: kaynakta yok; yalnız Draconic varsayıldı (⚠)",
     "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Claw, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
    ],
    "creatureType": "dragon",
@@ -2640,8 +2697,8 @@
    "unsupported": [
     "Boyut: 3×3 = Huge (7 altıgen); çok altıgen yalnız multiHex açıkken",
     "Hız: Hover (motorda yok)",
-    "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
-    "Trait: Attribute 20 Lock (Taşıyıcı'nın nitelik pasifi)",
+    "Trait: Carrier's Imprint (yumurta hattı ve Taşıyıcı DC'si yalnız saf fonksiyon: src/rules/gemEggLine.ts; Serüven bağı yok, düşman sürümünde DC kayıtta sabit)",
+    "Diller: kaynakta yok; yalnız Draconic varsayıldı (⚠)",
     "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Claw/Tail, Body Sweep/Wing Buffet, Elemental Pulse, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
    ],
    "creatureType": "dragon",
@@ -2673,8 +2730,8 @@
    "id": "deltawyrm",
    "name": "Deltazar",
    "size": "G",
-   "ac": 22,
-   "hp": 525,
+   "ac": 24,
+   "hp": 640,
    "speed": 30,
    "fly": 100,
    "avatar": "boss/deltawyrm.webp",
@@ -2687,33 +2744,33 @@
     "cha": 23
    },
    "saves": {
-    "dex": 7,
-    "wis": 11
+    "dex": 8,
+    "wis": 12
    },
    "skills": {
-    "perception": 18,
-    "stealth": 7
+    "perception": 20,
+    "stealth": 8
    },
    "darkvision": 120,
-   "cr": "24",
+   "cr": "28",
    "multiattack": true,
    "attacks": [
     {
      "name": "Bite",
-     "bonus": 17,
-     "damage": "26 (3d10 + 10) Piercing damage plus 10 (3d6) Psychic damage.",
-     "damageDice": "3d10+10",
+     "bonus": 18,
+     "damage": "37 (5d10 + 10) Piercing damage plus 14 (4d6) Psychic damage.",
+     "damageDice": "5d10+10",
      "damageType": "piercing",
-     "rider": "+ 3d6 psychic",
+     "rider": "+ 4d6 psychic",
      "ranged": false,
      "reachFt": 15,
      "repeat": 1
     },
     {
      "name": "Claw",
-     "bonus": 17,
-     "damage": "32 (5d8 + 10) Slashing damage.",
-     "damageDice": "5d8+10",
+     "bonus": 18,
+     "damage": "37 (6d8 + 10) Slashing damage.",
+     "damageDice": "6d8+10",
      "damageType": "slashing",
      "ranged": false,
      "reachFt": 15,
@@ -2721,9 +2778,9 @@
     },
     {
      "name": "Tail",
-     "bonus": 17,
-     "damage": "26 (3d10 + 10) Bludgeoning damage.",
-     "damageDice": "3d10+10",
+     "bonus": 18,
+     "damage": "37 (5d10 + 10) Bludgeoning damage.",
+     "damageDice": "5d10+10",
      "damageType": "bludgeoning",
      "ranged": false,
      "reachFt": 20,
@@ -2732,10 +2789,10 @@
     {
      "name": "Psychic Breath",
      "bonus": 0,
-     "damage": "Intelligence Saving Throw: DC 24, each creature in a 90-foot Cone. Failure: 88 (16d10) Psychic damage, and the target has the Stunned condition for 1 round and loses all its Resistances for 1 round. Success: Half damage.",
+     "damage": "Intelligence Saving Throw: DC 26, each creature in a 90-foot Cone. Failure: 99 (18d10) Psychic damage, and the target has the Stunned condition for 1 round and loses all its Resistances for 1 round. Success: Half damage.",
      "save": {
       "ability": "int",
-      "dc": 24,
+      "dc": 26,
       "halfOnSave": true
      },
      "ranged": true,
@@ -2743,7 +2800,7 @@
       90,
       90
      ],
-     "damageDice": "16d10",
+     "damageDice": "18d10",
      "damageType": "psychic",
      "rider": "the target has the Stunned condition for 1 round and loses all its Resistances for 1 round",
      "recharge": 5,
@@ -2763,8 +2820,8 @@
    "unsupported": [
     "Boyut: 4×4 = Gargantuan (19 altıgen); çok altıgen yalnız multiHex açıkken",
     "Hız: Hover (motorda yok)",
-    "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
-    "Trait: Attribute 20 Lock (Taşıyıcı'nın nitelik pasifi)",
+    "Trait: Carrier's Imprint (yumurta hattı ve Taşıyıcı DC'si yalnız saf fonksiyon: src/rules/gemEggLine.ts; Serüven bağı yok, düşman sürümünde DC kayıtta sabit)",
+    "Diller: kaynakta yok; yalnız Draconic varsayıldı (⚠)",
     "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Claw/Tail, Body Sweep/Wing Buffet, Elemental Pulse, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
    ],
    "creatureType": "dragon",
@@ -2773,7 +2830,7 @@
     "Bite": {
      "extra": [
       {
-       "dice": "3d6",
+       "dice": "4d6",
        "type": "psychic"
       }
      ],
@@ -2875,7 +2932,8 @@
    ],
    "unsupported": [
     "Boyut: 1×1 = Medium; çok altıgen yalnız multiHex açıkken",
-    "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
+    "Trait: Carrier's Imprint (yumurta hattı ve Taşıyıcı DC'si yalnız saf fonksiyon: src/rules/gemEggLine.ts; Serüven bağı yok, düşman sürümünde DC kayıtta sabit)",
+    "Diller: kaynakta yok; yalnız Draconic varsayıldı (⚠)",
     "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Tail Lash, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
    ],
    "creatureType": "dragon",
@@ -2986,8 +3044,8 @@
    ],
    "unsupported": [
     "Boyut: 2×2 = Large (3 altıgen); çok altıgen yalnız multiHex açıkken",
-    "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
-    "Trait: Mount Bond (binek bağı ve binicinin kazanımları)",
+    "Trait: Carrier's Imprint (yumurta hattı ve Taşıyıcı DC'si yalnız saf fonksiyon: src/rules/gemEggLine.ts; Serüven bağı yok, düşman sürümünde DC kayıtta sabit)",
+    "Diller: kaynakta yok; yalnız Draconic varsayıldı (⚠)",
     "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Tail Lash, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
    ],
    "creatureType": "dragon",
@@ -3108,8 +3166,8 @@
    ],
    "unsupported": [
     "Boyut: 3×3 = Huge (7 altıgen); çok altıgen yalnız multiHex açıkken",
-    "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
-    "Trait: Attribute 20 Lock (Taşıyıcı'nın nitelik pasifi)",
+    "Trait: Carrier's Imprint (yumurta hattı ve Taşıyıcı DC'si yalnız saf fonksiyon: src/rules/gemEggLine.ts; Serüven bağı yok, düşman sürümünde DC kayıtta sabit)",
+    "Diller: kaynakta yok; yalnız Draconic varsayıldı (⚠)",
     "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Tail Lash/Tail, Body Sweep/Wing Buffet, Elemental Pulse, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
    ],
    "creatureType": "dragon",
@@ -3230,8 +3288,8 @@
    ],
    "unsupported": [
     "Boyut: 4×4 = Gargantuan (19 altıgen); çok altıgen yalnız multiHex açıkken",
-    "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
-    "Trait: Attribute 20 Lock (Taşıyıcı'nın nitelik pasifi)",
+    "Trait: Carrier's Imprint (yumurta hattı ve Taşıyıcı DC'si yalnız saf fonksiyon: src/rules/gemEggLine.ts; Serüven bağı yok, düşman sürümünde DC kayıtta sabit)",
+    "Diller: kaynakta yok; yalnız Draconic varsayıldı (⚠)",
     "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Tail Lash/Tail, Body Sweep/Wing Buffet, Elemental Pulse, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
    ],
    "creatureType": "dragon",
@@ -3341,7 +3399,8 @@
    ],
    "unsupported": [
     "Boyut: 1×1 = Medium; çok altıgen yalnız multiHex açıkken",
-    "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
+    "Trait: Carrier's Imprint (yumurta hattı ve Taşıyıcı DC'si yalnız saf fonksiyon: src/rules/gemEggLine.ts; Serüven bağı yok, düşman sürümünde DC kayıtta sabit)",
+    "Diller: kaynakta yok; yalnız Draconic varsayıldı (⚠)",
     "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Tail Lash, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
    ],
    "creatureType": "dragon",
@@ -3440,8 +3499,8 @@
    ],
    "unsupported": [
     "Boyut: 2×2 = Large (3 altıgen); çok altıgen yalnız multiHex açıkken",
-    "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
-    "Trait: Mount Bond (binek bağı ve binicinin kazanımları)",
+    "Trait: Carrier's Imprint (yumurta hattı ve Taşıyıcı DC'si yalnız saf fonksiyon: src/rules/gemEggLine.ts; Serüven bağı yok, düşman sürümünde DC kayıtta sabit)",
+    "Diller: kaynakta yok; yalnız Draconic varsayıldı (⚠)",
     "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Tail Lash, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
    ],
    "creatureType": "dragon",
@@ -3550,8 +3609,8 @@
    ],
    "unsupported": [
     "Boyut: 3×3 = Huge (7 altıgen); çok altıgen yalnız multiHex açıkken",
-    "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
-    "Trait: Attribute 20 Lock (Taşıyıcı'nın nitelik pasifi)",
+    "Trait: Carrier's Imprint (yumurta hattı ve Taşıyıcı DC'si yalnız saf fonksiyon: src/rules/gemEggLine.ts; Serüven bağı yok, düşman sürümünde DC kayıtta sabit)",
+    "Diller: kaynakta yok; yalnız Draconic varsayıldı (⚠)",
     "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Tail Lash/Tail, Body Sweep/Wing Buffet, Elemental Pulse, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
    ],
    "creatureType": "dragon",
@@ -3572,8 +3631,8 @@
    "id": "gammawyrm",
    "name": "Gammazar",
    "size": "G",
-   "ac": 23,
-   "hp": 585,
+   "ac": 25,
+   "hp": 697,
    "speed": 40,
    "avatar": "boss/gammawyrm.webp",
    "abilities": {
@@ -3585,22 +3644,22 @@
     "cha": 23
    },
    "saves": {
-    "dex": 8,
-    "wis": 13
+    "dex": 9,
+    "wis": 14
    },
    "skills": {
-    "perception": 21,
-    "stealth": 8
+    "perception": 23,
+    "stealth": 9
    },
    "darkvision": 120,
-   "cr": "26",
+   "cr": "30",
    "multiattack": true,
    "attacks": [
     {
      "name": "Bite",
-     "bonus": 18,
-     "damage": "32 (4d10 + 10) Piercing damage plus 17 (5d6) Force damage.",
-     "damageDice": "4d10+10",
+     "bonus": 19,
+     "damage": "37 (5d10 + 10) Piercing damage plus 17 (5d6) Force damage.",
+     "damageDice": "5d10+10",
      "damageType": "piercing",
      "rider": "+ 5d6 force",
      "ranged": false,
@@ -3609,9 +3668,9 @@
     },
     {
      "name": "Tail Lash",
-     "bonus": 18,
-     "damage": "32 (5d8 + 10) Slashing damage.",
-     "damageDice": "5d8+10",
+     "bonus": 19,
+     "damage": "41 (7d8 + 10) Slashing damage.",
+     "damageDice": "7d8+10",
      "damageType": "slashing",
      "ranged": false,
      "reachFt": 15,
@@ -3619,9 +3678,9 @@
     },
     {
      "name": "Tail",
-     "bonus": 18,
-     "damage": "32 (4d10 + 10) Bludgeoning damage.",
-     "damageDice": "4d10+10",
+     "bonus": 19,
+     "damage": "37 (5d10 + 10) Bludgeoning damage.",
+     "damageDice": "5d10+10",
      "damageType": "bludgeoning",
      "ranged": false,
      "reachFt": 20,
@@ -3630,10 +3689,10 @@
     {
      "name": "Force Breath",
      "bonus": 0,
-     "damage": "Strength Saving Throw: DC 25, each creature in a 90-foot Cone. Failure: 93 (17d10) Force damage, and the target is pulled 30 feet, stops flying, and its Speed becomes 0. Success: Half damage.",
+     "damage": "Strength Saving Throw: DC 27, each creature in a 90-foot Cone. Failure: 104 (19d10) Force damage, and the target is pulled 30 feet, stops flying, and its Speed becomes 0. Success: Half damage.",
      "save": {
       "ability": "str",
-      "dc": 25,
+      "dc": 27,
       "halfOnSave": true
      },
      "ranged": true,
@@ -3641,7 +3700,7 @@
       90,
       90
      ],
-     "damageDice": "17d10",
+     "damageDice": "19d10",
      "damageType": "force",
      "rider": "the target is pulled 30 feet, stops flying, and its Speed becomes 0",
      "recharge": 5,
@@ -3660,8 +3719,8 @@
    ],
    "unsupported": [
     "Boyut: 4×4 = Gargantuan (19 altıgen); çok altıgen yalnız multiHex açıkken",
-    "Trait: Carrier's Imprint (yumurta kuluçka sistemi ve Taşıyıcı'ya göre Save DC ertelendi; DC kayıtta sabit)",
-    "Trait: Attribute 20 Lock (Taşıyıcı'nın nitelik pasifi)",
+    "Trait: Carrier's Imprint (yumurta hattı ve Taşıyıcı DC'si yalnız saf fonksiyon: src/rules/gemEggLine.ts; Serüven bağı yok, düşman sürümünde DC kayıtta sabit)",
+    "Diller: kaynakta yok; yalnız Draconic varsayıldı (⚠)",
     "Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/Tail Lash/Tail, Body Sweep/Wing Buffet, Elemental Pulse, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar"
    ],
    "creatureType": "dragon",
@@ -3822,110 +3881,194 @@
   "alphlet": {
    "type": "dragon",
    "alignment": "Lawful Neutral",
-   "conditionImmunities": []
+   "conditionImmunities": [],
+   "hpZar": "18d8 + 74",
+   "diller": [
+    "Draconic"
+   ]
   },
   "alphyr": {
    "type": "dragon",
    "alignment": "Lawful Neutral",
-   "conditionImmunities": []
+   "conditionImmunities": [],
+   "hpZar": "17d10 + 107",
+   "diller": [
+    "Draconic"
+   ]
   },
   "alphadrake": {
    "type": "dragon",
    "alignment": "Lawful Neutral",
-   "conditionImmunities": []
+   "conditionImmunities": [],
+   "hpZar": "26d12 + 209",
+   "diller": [
+    "Draconic"
+   ]
   },
   "alphawyrm": {
    "type": "dragon",
    "alignment": "Lawful Neutral",
-   "conditionImmunities": []
+   "conditionImmunities": [],
+   "hpZar": "33d20 + 323",
+   "diller": [
+    "Draconic"
+   ]
   },
   "omeglet": {
    "type": "dragon",
    "alignment": "Chaotic Neutral",
    "conditionImmunities": [],
+   "hpZar": "19d8 + 93",
+   "diller": [
+    "Draconic"
+   ],
+   "toprakBukme": true,
    "tirmanma": 30
   },
   "omegyr": {
    "type": "dragon",
    "alignment": "Chaotic Neutral",
    "conditionImmunities": [],
+   "hpZar": "18d10 + 131",
+   "diller": [
+    "Draconic"
+   ],
+   "toprakBukme": true,
    "tirmanma": 40
   },
   "omegadrake": {
    "type": "dragon",
    "alignment": "Chaotic Neutral",
    "conditionImmunities": [],
+   "hpZar": "27d12 + 245",
+   "diller": [
+    "Draconic"
+   ],
+   "toprakBukme": true,
    "tirmanma": 40
   },
   "omegawyrm": {
    "type": "dragon",
    "alignment": "Chaotic Neutral",
    "conditionImmunities": [],
+   "hpZar": "30d20 + 298",
+   "diller": [
+    "Draconic"
+   ],
+   "toprakBukme": true,
    "tirmanma": 40
   },
   "deltlet": {
    "type": "dragon",
    "alignment": "Lawful Neutral",
    "conditionImmunities": [],
+   "hpZar": "24d8 + 70",
+   "diller": [
+    "Draconic"
+   ],
    "suzulme": true
   },
   "deltyr": {
    "type": "dragon",
    "alignment": "Lawful Neutral",
    "conditionImmunities": [],
+   "hpZar": "24d10 + 118",
+   "diller": [
+    "Draconic"
+   ],
    "suzulme": true
   },
   "deltadrake": {
    "type": "dragon",
    "alignment": "Lawful Neutral",
    "conditionImmunities": [],
+   "hpZar": "25d12 + 173",
+   "diller": [
+    "Draconic"
+   ],
    "suzulme": true
   },
   "deltawyrm": {
    "type": "dragon",
    "alignment": "Lawful Neutral",
    "conditionImmunities": [],
+   "hpZar": "33d20 + 294",
+   "diller": [
+    "Draconic"
+   ],
    "suzulme": true
   },
   "sigmlet": {
    "type": "dragon",
    "alignment": "Chaotic Neutral",
-   "conditionImmunities": []
+   "conditionImmunities": [],
+   "hpZar": "21d8 + 65",
+   "diller": [
+    "Draconic"
+   ]
   },
   "sigmyr": {
    "type": "dragon",
    "alignment": "Chaotic Neutral",
-   "conditionImmunities": []
+   "conditionImmunities": [],
+   "hpZar": "20d10 + 100",
+   "diller": [
+    "Draconic"
+   ]
   },
   "sigmadrake": {
    "type": "dragon",
    "alignment": "Chaotic Neutral",
-   "conditionImmunities": []
+   "conditionImmunities": [],
+   "hpZar": "31d12 + 219",
+   "diller": [
+    "Draconic"
+   ]
   },
   "sigmawyrm": {
    "type": "dragon",
    "alignment": "Chaotic Neutral",
-   "conditionImmunities": []
+   "conditionImmunities": [],
+   "hpZar": "30d20 + 270",
+   "diller": [
+    "Draconic"
+   ]
   },
   "gamlet": {
    "type": "dragon",
    "alignment": "True Neutral",
-   "conditionImmunities": []
+   "conditionImmunities": [],
+   "hpZar": "24d8 + 74",
+   "diller": [
+    "Draconic"
+   ]
   },
   "gammyr": {
    "type": "dragon",
    "alignment": "True Neutral",
-   "conditionImmunities": []
+   "conditionImmunities": [],
+   "hpZar": "29d10 + 148",
+   "diller": [
+    "Draconic"
+   ]
   },
   "gammadrake": {
    "type": "dragon",
    "alignment": "True Neutral",
-   "conditionImmunities": []
+   "conditionImmunities": [],
+   "hpZar": "25d12 + 173",
+   "diller": [
+    "Draconic"
+   ]
   },
   "gammawyrm": {
    "type": "dragon",
    "alignment": "True Neutral",
-   "conditionImmunities": []
+   "conditionImmunities": [],
+   "hpZar": "36d20 + 319",
+   "diller": [
+    "Draconic"
+   ]
   }
  },
  "yer": {
@@ -4843,8 +4986,8 @@
     "tur": "action"
    },
    {
-    "anahtar": "alphawyrm/action:ice-breath",
-    "ad": "Ice Breath (Recharge 5–6)",
+    "anahtar": "alphawyrm/action:thunder-breath",
+    "ad": "Thunder Breath (Recharge 5–6)",
     "tur": "action"
    },
    {
@@ -4867,6 +5010,11 @@
    {
     "anahtar": "omeglet/trait:carriers-imprint",
     "ad": "Carrier's Imprint",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "omeglet/trait:earth-bending",
+    "ad": "Earth Bending",
     "tur": "trait"
    },
    {
@@ -4894,6 +5042,11 @@
    {
     "anahtar": "omegyr/trait:carriers-imprint",
     "ad": "Carrier's Imprint",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "omegyr/trait:earth-bending",
+    "ad": "Earth Bending",
     "tur": "trait"
    },
    {
@@ -4926,6 +5079,11 @@
    {
     "anahtar": "omegadrake/trait:carriers-imprint",
     "ad": "Carrier's Imprint",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "omegadrake/trait:earth-bending",
+    "ad": "Earth Bending",
     "tur": "trait"
    },
    {
@@ -4983,6 +5141,11 @@
    {
     "anahtar": "omegawyrm/trait:carriers-imprint",
     "ad": "Carrier's Imprint",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "omegawyrm/trait:earth-bending",
+    "ad": "Earth Bending",
     "tur": "trait"
    },
    {

@@ -60,12 +60,17 @@ export type AuraEffect =
   | { kind: 'healMult'; mult: number }
   | { kind: 'cleanse'; conditions: string[]; dice?: string; type?: string }
   /** KANCA-122 (122+): auradaki yaratık iyileşir (Cuggul Korucusu Ağla Bir; 121 ve altı işlemez). */
-  | { kind: 'heal'; dice: string };
+  | { kind: 'heal'; dice: string }
+  /** GEM-TAM Faz 1 (132+): pasif AC eki (`syncAuras` → `auraAc`; `effectiveAc`). */
+  | { kind: 'acBonus'; amount: number }
+  /** GEM-TAM Faz 1 (132+): pasif ışınlanma engeli (`syncAuras` → `auraNoTeleport`; `teleportProblem`). */
+  | { kind: 'noTeleport' };
 export interface AuraSpec {
   id: string;
   name: string;
   radius: number;
-  filter: 'enemies' | 'allies' | 'all' | 'others';
+  /** `alliesOther` (GEM-TAM Faz 1, 132+): sahibi dışındaki dostlar. */
+  filter: 'enemies' | 'allies' | 'all' | 'others' | 'alliesOther';
   trigger: AuraTrigger;
   effect: AuraEffect;
   save?: { ability: Ability; dc?: number };
@@ -112,7 +117,8 @@ function activeAuras(state: BattleState): Array<{ owner: Combatant; spec: AuraSp
   return out;
 }
 const passes = (spec: AuraSpec, owner: Combatant, v: Combatant) =>
-  spec.filter === 'enemies' ? v.side !== owner.side : spec.filter === 'allies' ? v.side === owner.side : spec.filter === 'others' ? v.id !== owner.id : true;
+  spec.filter === 'enemies' ? v.side !== owner.side : spec.filter === 'allies' ? v.side === owner.side : spec.filter === 'others' ? v.id !== owner.id
+    : spec.filter === 'alliesOther' ? v.side === owner.side && v.id !== owner.id : true;
 
 /** Bu yaratığı (isteğe bağlı başka konumda) kapsayan auralar. */
 export function aurasOn(state: BattleState, v: Combatant, at: Offset | null = v.pos): Array<{ owner: Combatant; spec: AuraSpec }> {
@@ -126,7 +132,7 @@ export function aurasOn(state: BattleState, v: Combatant, at: Offset | null = v.
 /** Etki gücü (en güçlüsü seçimi için): hasarda ortalama zar, bonusta miktar, diğerlerinde 1. */
 function power(e: AuraEffect): number {
   if (e.kind === 'damage') { const m = /^(\d+)d(\d+)(?:\s*\+\s*(\d+))?$/.exec(e.dice.replace(/\s/g, '')); return m ? Number(m[1]) * (Number(m[2]) + 1) / 2 + Number(m[3] ?? 0) : 0; }
-  if (e.kind === 'saveBonus') return e.amount;
+  if (e.kind === 'saveBonus' || e.kind === 'acBonus') return e.amount;
   if (e.kind === 'effect' && e.dice) return power({ kind: 'damage', dice: e.dice, type: e.type ?? '' });
   return 1;
 }
@@ -144,9 +150,9 @@ export function strongest(list: Array<{ owner: Combatant; spec: AuraSpec }>): Ar
 }
 
 /** Pasif aura alanları (syncAuras): save bonusu, durum bağışıklığı, can yenileyemez, ölüm save dezavantajı. */
-export function passiveAuraOf(state: BattleState, v: Combatant): { saveBonus: number; immune: string[]; noHeal: boolean; deathDis: boolean; deathAdv: boolean; resist: string[]; saveDis: boolean; healMult: number } {
+export function passiveAuraOf(state: BattleState, v: Combatant): { saveBonus: number; immune: string[]; noHeal: boolean; deathDis: boolean; deathAdv: boolean; resist: string[]; saveDis: boolean; healMult: number; ac: number; noTeleport: boolean } {
   const list = strongest(aurasOn(state, v).filter((x) => x.spec.trigger === 'passive'));
-  const out = { saveBonus: 0, immune: [] as string[], noHeal: false, deathDis: false, deathAdv: false, resist: [] as string[], saveDis: false, healMult: 1 };
+  const out = { saveBonus: 0, immune: [] as string[], noHeal: false, deathDis: false, deathAdv: false, resist: [] as string[], saveDis: false, healMult: 1, ac: 0, noTeleport: false };
   for (const { spec } of list) {
     const e = spec.effect;
     if (e.kind === 'saveBonus') out.saveBonus = Math.max(out.saveBonus, e.amount);
@@ -155,6 +161,8 @@ export function passiveAuraOf(state: BattleState, v: Combatant): { saveBonus: nu
     else if (e.kind === 'healMult') out.healMult = Math.min(out.healMult, e.mult);
     else if (e.kind === 'resist') out.resist = [...new Set([...out.resist, ...e.types])];
     else if (e.kind === 'saveDis') out.saveDis = true;
+    else if (e.kind === 'acBonus') out.ac = Math.max(out.ac, e.amount);
+    else if (e.kind === 'noTeleport') out.noTeleport = true;
     else if (e.kind === 'deathSaveDis') out.deathDis = true;
     else if (e.kind === 'deathSaveAdv' && (!e.belowHalf || v.hp < v.maxHp / 2)) out.deathAdv = true;
   }

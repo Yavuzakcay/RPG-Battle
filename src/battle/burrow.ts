@@ -13,6 +13,7 @@
 import dikeyData from '../../data/dikey.json';
 import { terrainAt } from './movement';
 import { k73cOn } from './k73cSurum';
+import { gemToprakBukme } from './gemImzaCore';
 import type { Offset } from '../rules/hex';
 import type { BattleState, Combatant } from './types';
 import { binekMb3On } from './binekSurum';
@@ -30,8 +31,13 @@ export const canBurrow = (state: Pick<BattleState, 'kuralSurumu'>, c: Pick<Comba
 export const isBurrowed = (state: Pick<BattleState, 'kuralSurumu'>, c: Pick<Combatant, 'burrowed'> | undefined): boolean => !!c?.burrowed && k73cOn(state);
 
 /** Altıgen kazılabilir mi: kazılabilir harf, kaya ortamında açık zemin değil, geçilmez nesne/engel değil. */
-export function diggable(state: BattleState, h: Offset): boolean {
+export function diggable(state: BattleState, h: Offset, actor?: Pick<Combatant, 'monsterId'>): boolean {
   const ch = state.map?.tiles[h.row]?.[h.col];
+  // Görev GEM-TAM Faz 1 (132+): Omega Toprak Bükme kazısı `data/dikey.json` listesinden bağımsız (taş dahil); su ve boşluk hariç.
+  if (actor && ch && gemToprakBukme(state, actor)) {
+    const t = terrainAt(state, h);
+    return !t.outOfBounds && t.movement !== 'blocked' && t.movement !== 'deadly' && t.rule !== 'deepWater' && t.rule !== 'pitFall' && t.char !== 'n' && t.char !== 'R';
+  }
   if (!ch || !DIG.has(ch)) return false;
   if (ROCK_ENV.has(state.environmentId) && ROCK_LETTER.has(ch)) return false;
   const t = terrainAt(state, h);

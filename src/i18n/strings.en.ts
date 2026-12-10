@@ -321,7 +321,7 @@ export const en: Strings = {
     fact: { casting: 'Casting time', range: 'Range', conc: 'Concentration', area: 'Area', ac: 'AC', hp: 'HP', speed: 'Speed', alignment: 'Alignment',
       abilities: 'Abilities', darkvision: 'Darkvision', attacks: 'Attacks', size: 'Size', resist: 'Resistance', damage: 'Damage', mastery: 'Mastery',
       weight: 'Weight', attune: 'Attunement', charges: 'Charges', strength: 'Strength', stealth: 'Stealth', repeatable: 'Repeatable',
-      abilityBonus: 'Ability increase', skills: 'Skills', tool: 'Tool',
+      abilityBonus: 'Ability increase', skills: 'Skills', tool: 'Tool', languages: 'Languages',
       hitDie: 'Hit Point Die', primary: 'Primary ability', saves: 'Saving throw proficiencies', armorTraining: 'Armor training', weaponProf: 'Weapon proficiencies',
       spellcasting: 'Spellcasting', minLevel: 'Minimum level', cost: 'Cost' },
     sec: { features: 'Features', traits: 'Species traits', links: 'Related entries', places: 'Environments', desc: 'Description', buff: 'Boon', debuff: 'Drawback', classFeatures: 'Class features, levels 1–20', classOptions: 'Class options', monsterFeatures: 'Traits and actions' },
@@ -329,7 +329,7 @@ export const en: Strings = {
     noDesc: 'No Turkish description yet.',
     monsterSummary: (size: string, type: string, cr: string, ac: number, hp: number) => `${size} ${type}; CR ${cr}, AC ${ac}, ${hp} HP.`,
     /** KATALOG-F2: catalog monster speed kinds and map footprint (hexes). */
-    speedKind: { fly: 'fly', swim: 'swim', climb: 'climb', hover: 'hover', burrow: 'burrow' } as Record<string, string>, footprint: 'Footprint', hexes: (n: number) => `${n} hexes`,
+    speedKind: { fly: 'fly', swim: 'swim', climb: 'climb', hover: 'hover', burrow: 'burrow', earthBend: 'Earth Bending' } as Record<string, string>, footprint: 'Footprint', hexes: (n: number) => `${n} hexes`,
     /** KATALOG-DEX-DENGE-HAZIRLIK: catalog monster card (Seal Spirit evolution line, damage immunity/vulnerability, action rows, Phase 2). */
     kat: {
       evo: 'Evolution', sv: (n: number) => `Lv.${n}`, line: (dmg: string) => `${dmg} line`, immune: 'Damage immunities', vuln: 'Vulnerabilities', defense: 'Defenses', phases: 'Phases',

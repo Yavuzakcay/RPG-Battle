@@ -67,7 +67,9 @@ export interface DexFilter { key: string; label: string; options: Array<{ value:
 
 /** Ek veri (canavar ayrıntıları; `loadDexExtras` doldurur). */
 export interface DexExtras {
-  srdMonsters: Record<string, { alignment?: string; type?: string; conditionImmunities?: string[]; size?: string[]; tirmanma?: number; suzulme?: boolean; kazma?: number }>;
+  srdMonsters: Record<string, { alignment?: string; type?: string; conditionImmunities?: string[]; size?: string[]; tirmanma?: number; suzulme?: boolean; kazma?: number;
+    /** GEM-TAM Faz 1: Omega Toprak Bükme (yürüme hızının adı), can zarı ifadesi, diller (`*` işaretli: katalogda yok, varsayılan). */
+    toprakBukme?: boolean; hpZar?: string; diller?: string[] }>;
   monsterTypes: Record<string, string>;
   monsterSpells: Record<string, { spellcasting?: { atWill?: Array<{ name: string }>; daily?: Array<{ spells: Array<{ name: string }> }> } }>;
   monsterPlaces: Record<string, { tema?: string; ortam?: string[] }>;
@@ -526,7 +528,8 @@ export function buildDex(x: DexExtras): Record<DexCat, DexEntry[]> {
     const ab = m.abilities as unknown as Record<string, number>;
     const kat = katalogDex.has(m.id) || isMuhur;
     const dmgList = (l?: string[]) => (l ?? []).map((d) => L.pro.dmg[d] ?? d).join(', ');
-    const speed0 = typeof m.speed === 'number' ? L.ft(m.speed) : String(m.speed);
+    // GEM-TAM Faz 1: Omega'nın yürüme hızı Toprak Bükme (toprağı bükerek kayma).
+    const speed0 = typeof m.speed === 'number' ? (srd?.toprakBukme ? `${L.speedKind.earthBend} ${L.ft(m.speed)}` : L.ft(m.speed)) : String(m.speed);
     // KATALOG-F2: katalog canavarında uçuş, yüzme, tırmanma ve süzülme de yazılır.
     const speed = !kat ? speed0 : [speed0, ...(m.fly ? [`${L.speedKind.fly} ${L.ft(m.fly)}`] : []), ...(m.swim ? [`${L.speedKind.swim} ${L.ft(m.swim)}`] : []),
       ...(srd?.tirmanma ? [`${L.speedKind.climb} ${L.ft(srd.tirmanma)}`] : []), ...(srd?.kazma ? [`${L.speedKind.burrow} ${L.ft(srd.kazma)}`] : []),
@@ -546,7 +549,8 @@ export function buildDex(x: DexExtras): Record<DexCat, DexEntry[]> {
       facts: [
         ...(srd?.alignment ? [[L.fact.alignment, srd.alignment] as [string, string]] : []),
         ...(ebeveyn?.length ? [[L.yeni.ebeveyn, ebeveyn.map((e) => (lang === 'en' ? e.en : e.tr)).join(' + ')] as [string, string]] : []),
-        [L.fact.ac, String(m.ac)], [L.fact.hp, String(m.hp)], [L.fact.speed, speed],
+        [L.fact.ac, String(m.ac)], [L.fact.hp, srd?.hpZar ? `${m.hp} (${srd.hpZar})` : String(m.hp)], [L.fact.speed, speed],
+        ...(srd?.diller?.length ? [[L.fact.languages, srd.diller.join(', ')] as [string, string]] : []),
         ...(kat ? [[L.footprint, L.hexes(hexCount(m.size ?? 'M'))] as [string, string]] : []),
         // KATALOG-DEX-DENGE-HAZIRLIK: katalog canavarında hasar bağışıklığı, direnç ve zayıflık; Mühür Ruhu'nda evrim basamağı.
         ...(kat && m.immunities?.length ? [[L.kat.immune, dmgList(m.immunities)] as [string, string]] : []),

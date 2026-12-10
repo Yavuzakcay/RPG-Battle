@@ -137,7 +137,7 @@ export function dodgeActive(conds: string[]): boolean {
 
 /** Kurtarma zarını yapan: durumları, avantajlı save'leri (Danger Sense) ve Rage (STR avantajı). */
 export type SaveSubject = { conditions: string[]; saveAdvantage?: Ability[]; packStrAdv?: boolean; rage?: unknown; rageStrAdvantage?: boolean; hp?: number; maxHp?: number; authorityAdv?: boolean; auraSaveDis?: boolean; srd83?: true; srd96?: true; allyAura?: { saveAdvAll?: true };
-  effects?: Array<{ name?: string; saveDisVs?: Array<{ damage?: string; condition?: string }>; saveDisVsGenis?: true; saveAdv?: Ability[]; saveDis?: Ability[]; saveDisAll?: boolean; saveAdvVs?: string[]; bloodiedAdv?: { save?: boolean }; firstRoll?: { mode: 'advantage' | 'disadvantage'; on: Array<'attack' | 'save'> }; speedZero?: boolean }> };
+  effects?: Array<{ name?: string; saveDisVs?: Array<{ damage?: string; condition?: string }>; saveDisVsGenis?: true; saveAdv?: Ability[]; saveDis?: Ability[]; saveDisAll?: boolean; saveAdvVs?: string[]; saveAdvKind?: string[]; bloodiedAdv?: { save?: boolean }; firstRoll?: { mode: 'advantage' | 'disadvantage'; on: Array<'attack' | 'save'> }; speedZero?: boolean }> };
 
 /**
  * G01 (yalnız görünüm): save kipinin bir kaynağı. `key` `data/neden-metinleri.json` `saveKipi` anahtarı; `name` kaynağın adı
@@ -171,6 +171,8 @@ export function saveModeWhy(base: RollMode, who: string[] | SaveSubject, ability
   if (ability === 'str' && s.packStrAdv) A('pack');
   // Görev B1: süren etkilerin save avantajı (Haste DEX, Beacon of Hope WIS, Gaseous Form, Enlarge STR).
   for (const e of fx) if (e.saveAdv?.includes(ability)) A('effect', e.name);
+  // Görev GEM-TAM Faz 1 (132+): türlü kurtarma avantajı (Delta bağı: tuzak, yanılsama).
+  if (ctx?.kind) for (const e of fx) if (e.saveAdvKind?.includes(ctx.kind)) A('effect', e.name);
   // Kuyruk 19 (SRD canavar yetenekleri): Bloodied Frenzy (Bloodied'da save avantajı), Aura of Authority.
   if (s.hp !== undefined && s.hp <= (s.maxHp ?? 0) / 2) for (const e of fx) if (e.bloodiedAdv?.save) A('bloodied', e.name);
   if (s.authorityAdv) A('authority');
