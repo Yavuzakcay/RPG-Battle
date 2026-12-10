@@ -50,6 +50,7 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
     5 ft ort. 63,9 ms / p95 208,5 → 3 ft 184,6 / 862,2 (×2,9 / ×4,1; telefon bütçesini aşan karar %3,0 → %14,2); standart parti
     36,4 / 126,8 → 89,0 / 383,3 (×2,4 / ×3,0). İnce ızgarada yol bulma ve aday alanı büyüdüğü için yavaşlama bekleniyordu; YZ
     optimizasyonu B3 kapsamı dışında, V2-HARITA C'de gerçek v2 haritasıyla yeniden ölçülmeli (açık iş).
+
 ## V2-HARITA B2: altıgen yazılmış sabitler ft'ye, ayak izi veriden (Aşama 1B, PR-B2; 2026-12-10; davranış, kural sürümü ve kayıt sürümü (37) değişmedi)
 
 1. **Kural:** mesafe olan her veri değeri ft yazılır (`…Ft`, değer = eski altıgen × 5), okunurken `hexesWithin(ft, state)` (⌊ft / hexFeet⌋)
