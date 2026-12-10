@@ -10,6 +10,8 @@ import { looksEnglish, looksTurkish } from './aciklamaDil';
 import { faz2Errors } from '../rules/faz2Schema';
 import { fits, hexCount } from '../rules/footprint';
 import { combatantFromMonster } from '../battle/create';
+import { gemTam3Monster } from '../battle/gemTam3Core';
+import { CURRENT_RULES } from '../battle/ruleVersion';
 import { MULTIHEX_GARGANTUAN_MIN } from '../app/setup';
 import kadimJson from '../../data/canavarlar-kadim.json';
 import trJson from '../../data/aciklamalar-tr-canavar.json';
@@ -210,7 +212,8 @@ describe('KATALOG-F2: kadim yaratık kayıtları', () => {
     for (const h of Object.values(K.hatlar)) { LR[h.kimlikler[2]!] = 3; LR[h.kimlikler[3]!] = 4; }
     for (const m of K.canavarlar) {
       const c = combatantFromMonster(m, { id: 'X', name: m.name });
-      expect(c.maxHp, m.id).toBe(m.hp);
+      // GEM-TAM Faz 3 (135): taş ejderhalarda sürümlü denge katmanı (`data/gem-tam3.json`; katalog kaydı aynı).
+      expect(c.maxHp, m.id).toBe(gemTam3Monster(m, CURRENT_RULES).hp);
       expect(c.creatureType, m.id).toBe(m.creatureType);
       expect(c.resources.legendaryResistance ?? 0, m.id).toBe(LR[m.id] ?? 0);
       const spec = EF[m.id];
