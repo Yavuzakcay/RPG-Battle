@@ -32,6 +32,8 @@ const hasTrait = (c: Pick<Combatant, 'traits'>, t: string): boolean => !!c.trait
 
 const ACTION_NAMES: Partial<Record<Command['type'], string>> = {
   moral_rally: 'Toparla',
+  gate_lift: 'Kepenk',
+  gate_pick: 'Kilit',
   attack: 'Attack',
   monster_attack: 'saldırı',
   multiattack: 'Multiattack',
@@ -295,6 +297,9 @@ function baseCost(state: BattleState, actor: Combatant, cmd: Command): Cost {
     case 'help':
     case 'distract':
     case 'moral_rally':
+    // Görev KALE-GECE-KAPISI (128): kepenk kaldırma ve kilit açma eylemdir.
+    case 'gate_lift':
+    case 'gate_pick':
       return spend(actor, 'action', ACTION_NAMES[cmd.type] ?? cmd.type);
     case 'monster_ability': {
       // Kuyruk 19: SRD canavar yeteneği (eylem ya da bonus eylem; `monsterAbilities.ts`).

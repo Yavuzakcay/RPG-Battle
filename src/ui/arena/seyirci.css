@@ -1,0 +1,12 @@
+/* ARENA-SEYIRCI: tribün seyircileri (yalnız görünüm). Tıklama almaz; jetonların ve ızgaranın altında. */
+.seyirci-layer { pointer-events: none; overflow: hidden; }
+.seyirci { position: absolute; background-repeat: no-repeat; pointer-events: none; }
+/* Atlas satırında kareler: background-position-x 0 → kolon/(kolon−1)·100% `steps(kolon)` ile (son değer satır içi değişkenle). */
+.seyirci.oynar { animation-name: seyirci-tezahurat; animation-iteration-count: infinite; }
+@keyframes seyirci-tezahurat {
+  from { background-position-x: 0%; }
+  to { background-position-x: var(--seyirci-son, 133.333%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .seyirci.oynar { animation: none; }
+}

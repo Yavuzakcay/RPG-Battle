@@ -1,0 +1,11 @@
+{
+  "_aciklama": "Görev LAV-ANIM-1 (yalnız görünüm): harita görselinden lav maskesi (npm run lav-maske). HSV'de çekirdek bant (`cekirdek`: turuncu-kırmızı, yüksek doygunluk ve parlaklık; ton derece, 0–360, `tonMin` > `tonMax` ise 0'dan sarar) açma (`acmaPx`: ince rün çizgisi, kırmızı ışın, meşale alevi gider) ve alan eşiğinden (`enAzAlan`: görsel alanına oran) geçen bileşenler tohumdur; gevşek bant (`gevsek`: sarı-beyaz sıcak çekirdek, koyu kabuk) tohumdan en çok `buyumePx` uzaklıkta ve ona bağlıysa eklenir (altın, lava değen meşale alevi eklenmez). Sonra kapama (`kapamaPx`) ve yumuşatma (`yumusatmaPx`). `en` maskenin eni (px; boy harita oranında). Ölçüler 768 px ene göre; başka ende orantılanır. Elle düzeltme harita/<bolge>/duzeltme/<ad>-lav-maske.png (beyaz = lav) varsa otomatik maske yerine o kullanılır.",
+  "en": 768,
+  "cekirdek": { "tonMin": 345, "tonMax": 36, "doygunluk": 0.88, "parlaklik": 0.3 },
+  "gevsek": { "tonMin": 340, "tonMax": 50, "doygunluk": 0.8, "parlaklik": 0.22 },
+  "acmaPx": 2,
+  "enAzAlan": 0.0025,
+  "buyumePx": 4,
+  "kapamaPx": 3,
+  "yumusatmaPx": 2
+}

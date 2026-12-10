@@ -140,6 +140,7 @@ import { checkMode } from '../rules/skills';
 import { genel96On } from './genel96Surum';
 import { te99On } from './te99Surum';
 import { heroic112On } from './heroic112Surum';
+import { executeBridgeCatch, executeGateGmOpen, executeGateLift, executeGatePick, gateRoundEvents } from './kaleKapi';
 
 export type { CommandResult } from './common';
 export { canControl, currentActorId } from './common';
@@ -614,6 +615,15 @@ function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, r
   if (cmd.type === 'skill_check') return executeSkillCheck(state, cmd.actorId, cmd.skill, cmd.dc, ctx.isGm, rng);
   if (cmd.type === 'map_trigger') return executeMapTrigger(state, cmd.rule, cmd.at, ctx.isGm, rng);
   if (cmd.type === 'gate') return executeGate(state, cmd.at, cmd.open, ctx.isGm);
+  // Görev KALE-GECE-KAPISI (128): Game Master kapıyı açar; köprüyü tutmaya hazırlanmak eylemsiz, sıra dışında da.
+  if (cmd.type === 'gate_gm_open') return executeGateGmOpen(state, cmd.to, ctx.isGm, rng);
+  if (cmd.type === 'bridge_catch') {
+    if (state.status !== 'active') return fail('Savaş bitti.');
+    const who = state.combatants[cmd.actorId];
+    if (!who) return fail('Savaşçı bulunamadı.');
+    if (!ctx.isGm && !canControl(who, ctx)) return fail('Bu savaşçıyı yönetme yetkin yok.');
+    return executeBridgeCatch(state, cmd.actorId, cmd.on);
+  }
   if (cmd.type === 'wake_dragon') return executeWakeDragon(state, ctx);
   if (cmd.type === 'alarm_group') return executeAlarmGroup(state, cmd.groupId, ctx, rng);
 
@@ -745,6 +755,10 @@ function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, r
         const spread = fireSpreadRoundEvents(current, beforeTurn, rng);
         events.push(...spread);
         current = applyEvents(current, spread);
+        // Görev KALE-GECE-KAPISI (sürüm 128): gürültüden sonra kapı açılana dek surdan ok ve kızgın yağ.
+        const sur = gateRoundEvents(current, rng);
+        events.push(...sur);
+        current = applyEvents(current, sur);
         // Kuyruk 33: in olayı (inisiyatif 20 = tur başı): Volkan'da boss'un lav püskürmesi.
         const lair = lairEvents(current, rng);
         events.push(...lair);
@@ -937,6 +951,9 @@ function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, r
   if (cmd.type === 'escape_grapple') return executeEscapeGrapple(state, actor, rng);
   if (cmd.type === 'hide') return executeHide(state, actor, rng);
   if (cmd.type === 'search') return executeSearch(state, actor, rng);
+  // Görev KALE-GECE-KAPISI (128): kepengi kaldır, kilidi aç (eylem).
+  if (cmd.type === 'gate_lift') return executeGateLift(state, actor, rng);
+  if (cmd.type === 'gate_pick') return executeGatePick(state, actor, rng);
   if (cmd.type === 'pull') return executePull(state, actor, cmd.targetId, rng);
   if (cmd.type === 'escape') return executeEscape(state, actor, rng);
   if (cmd.type === 'summon_move') return executeSummonMove(state, actor, cmd.to, cmd.ramId, rng, cmd.hand);

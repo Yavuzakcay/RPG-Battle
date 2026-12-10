@@ -8,7 +8,8 @@ import dikeyData from '../../data/dikey.json';
 import { environments } from '../data';
 import { neighbors, type GridSize, type Offset } from '../rules/hex';
 import { TERRAIN, isSafeStart, terrainOf, type TerrainType } from './terrain';
-import { effectErrors, type MapEffect } from './effects';
+import { effectErrors, type MapEffectEntry } from './effects';
+import type { SeyirciAlani } from '../ui/arena/seyirciPlan';
 
 /** Standart ızgara: 15 sütun × 7 satır (Klasik haritalar; ekran penceresi bu boyutta). */
 export const GRID: GridSize = { cols: 15, rows: 7 };
@@ -38,7 +39,7 @@ export interface MapVariant {
   environmentId?: string;
   rules: MapRuleData[];
   /** Hareketli görsel katman (Adım 10c); kurallara dokunmaz. */
-  effects?: MapEffect[];
+  effects?: MapEffectEntry[];
   /**
    * Varyantın kendi düzeni (Dağ yaz/kış gibi): verilirse haritanınkini ezer. Aynalama
    * varyantın kendi zemini ve başlangıç bölgeleriyle yapılır.
@@ -53,6 +54,11 @@ export interface MapVariant {
   ucusUstFt?: number;
   /** Kuyruk K71a: dikey ezmeler (yalnız kural sürümü 56+; `scripts/k71-dikey.py` `ONAYLI` yazar). */
   dikey?: MapDikey;
+  /**
+   * ARENA-SEYIRCI (yalnız görünüm): tribün seyircileri: `data/seyirci.json` `tribunler` anahtarı ya da gömülü alan (poligonlar
+   * kaynak görselin pikselinde, ızgaradan bağımsız). Haritanınkini ezer.
+   */
+  seyirci?: string | SeyirciAlani;
 }
 
 /**
@@ -124,6 +130,8 @@ export interface RawMap {
   tiles: string[];
   startZones: { players: RawZone; enemies: RawZone; note?: string };
   variants: MapVariant[];
+  /** ARENA-SEYIRCI: bütün varyantların tribün seyircileri (varyantın `seyirci`'si ezer). */
+  seyirci?: string | SeyirciAlani;
   /** Haritaya özel gizlenme yerleri (data/stealth.json'daki genel kurallara ek; Görev K). */
   hide?: RawHide;
   /** Görev K13B: sefer haritası: açtığı ev kuralları (`data/ev-kurallari.json`, `sefer: true` olanlar). */
@@ -191,6 +199,8 @@ export interface BattleMap {
   /** Satır satır zemin harfleri (aynalanmışsa aynalı hâli). */
   tiles: string[];
   variants: MapVariant[];
+  /** ARENA-SEYIRCI: haritanın tribün seyircileri (yalnız görünüm). */
+  seyirci?: string | SeyirciAlani;
   /** Yatay aynalı mı (arayüz görseli de çevirmeli). Kuyruk 19: yalnızca eski kayıtlar (kural sürümü < 16). */
   mirrored: boolean;
   /** 1 tabanlı sütun aralıkları (aynalamada değişmez: oyuncular hep solda). */
@@ -429,6 +439,7 @@ function build(base: RawMap, variantId: string | undefined, mirrored: boolean): 
     hexFeet: raw.hexFeet,
     tiles,
     variants: raw.variants,
+    ...(raw.seyirci ? { seyirci: raw.seyirci } : {}),
     mirrored,
     zoneRanges,
     startZones: {

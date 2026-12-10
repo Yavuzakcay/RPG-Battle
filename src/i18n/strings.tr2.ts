@@ -425,6 +425,7 @@ export const TR_EXTRA = {
     bonusDice: (list: string) => `ek zar: ${list}`,
     savage: (a: number, b: number, kept: number) => `Savage Attacker: hasar iki kez atıldı (${a} / ${b}), ${kept} kullanıldı`,
     tempAbsorbed: (n: number, left: number) => `geçici HP ${n} hasarı karşıladı (kalan ${left})`,
+    gemShield: (n: number, left: number) => `kuvvet kalkanı ${n} hasarı emdi (kalan ${left})`,
     reducedBy: (label: string, roll: number, amount: number) => `${label}: 1d4 = ${roll}, hasar −${amount}`,
     effectAdded: (who: string, name: string, src: string) => `${who}: ${name} etkisi (${src}).`,
     effectEnded: (who: string, name: string, why: string) => `${who}: ${name} bitti (${why}).`,
@@ -583,6 +584,14 @@ export const TR_EXTRA = {
       exhaustionUp: 'Bitkinliği artır (Game Master)', exhaustionDown: 'Bitkinliği azalt (Game Master)',
       asleep: 'Uyuyor (Zzz):', asleepText: 'turunu atlar, hareket etmez, yakın dövüş saldırıları avantajlı.',
       reactions: (ready: boolean, list: string) => `Tepki: ${ready ? 'hazır' : 'kullanıldı'}${list ? ` · ${list}` : ''}`,
+      // Görev GEM-IMZA-HAREKET (130+): taş ejderha imzası (kart satırı).
+      gemImza: {
+        omegaSig: 'Toprağa Gömül (bonus eylem): sığ kazı, sonraki turuna dek bütün hasar yarı',
+        omegaDerin: (ft: number, zorunlu: boolean) => `Toprağa Gömül (bonus eylem): yer altına iner (kazma ${ft} ft), hedeflenemez${zorunlu ? '; turunu yüzeyde bitirirse kendiliğinden yeniden kazar' : ''}`,
+        sigma: (pct: number) => `Kristal Görünmezlik (bonus eylem): saldırınca bitmez; can yarıya inince kırılır, sonra vurana hasarın %${pct}'i yansır`,
+        delta: (ft: number) => `Yüksel (bonus eylem): ${ft} ft havaya çıkar, yakın dövüşün erişimi dışında`,
+        gamma: (shield: number, aura: number) => `Kuvvet Kalkanı (bonus eylem, Recharge 5–6): ${shield} hasar emer · İyileştirme Engeli: ${aura} ft içinde kimse HP kazanamaz`,
+      },
       conditions: (list: string) => `Durumlar: ${list}`, hidden: (dc: number) => `Gizli (Stealth: ${dc}; bulmak için Algı ${dc})`,
       moved: (n: number) => `Bu tur hareket: ${n} altıgen harcandı`,
       skills: 'Beceriler', noSkills: 'yetkinlik yok',
@@ -620,6 +629,7 @@ export const TR_EXTRA = {
       // Serüven öncesi: canavar yetenekleri (`monster_ability`; biçim, çağrı ve Game Master canavarı) Özel ▸ Dövüş'te.
       mab: (name: string, opt?: string) => (opt ? `${name}: ${opt}` : name), mabOpt: { dash: 'Koş', disengage: 'Geri Çekil', hide: 'Gizlen', T: 'Minik', S: 'Küçük', M: 'Orta', L: 'Büyük', H: 'Dev', G: 'Devasa' } as Record<string, string>,
       mabNotReady: 'Kullanım hakkı yok ya da şarj olmadı.',
+      dive: 'Dal',
       floor: 'Merdivenden geç', steady: 'Steady Aim', horde: 'Horde Breaker', cunning: 'Cunning Strike',
       cunningName: { trip: 'Trip', withdraw: 'Withdraw', poison: 'Poison', daze: 'Daze', 'knock-out': 'Knock Out', obscure: 'Obscure' } as Record<string, string>,
       cunningHint: (max: number) => `Sneak Attack tutarsa zarından düşülür; en çok ${max} seçenek.`,
