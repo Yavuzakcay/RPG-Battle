@@ -9,8 +9,8 @@ Görev GEM-TAM: beş taş ejderha hattı (Alfa, Sigma, Omega, Delta, Gamma), ü�
 | Faz | Dal | Kural sürümü | Sabit | Durum |
 |---|---|---|---|---|
 | 1 Yapı (GEM-KAYNAK-A) | `gem-tam-1` | 132 | `src/battle/gemTamSurum.ts` `GEM_TAM1_VERSION` | bitti (PR #48, birlesik'e birleşti) |
-| 2 İmza güçleri (GEM-KAYNAK-B) | `gem-tam-2` | 134 | `src/battle/gemTam2Surum.ts` `GEM_TAM2_VERSION` | yazıldı; ölçüm sürüyor, PR bekliyor |
-| 3 Denge (GEM-EGRI-2) | `gem-tam-3` | 135 | (yeni) | başlamadı |
+| 2 İmza güçleri (GEM-KAYNAK-B) | `gem-tam-2` | 134 | `src/battle/gemTam2Surum.ts` `GEM_TAM2_VERSION` | bitti (PR #50, birlesik'e birleşti) |
+| 3 Denge (GEM-EGRI-2) | `gem-tam-3` | 135 | `src/battle/gemTam3Surum.ts` `GEM_TAM3_VERSION` | 6 ayar turu bitti; 100 tohum son ölçüm sürüyor |
 
 ## Faz 1: bitenler
 
@@ -63,3 +63,11 @@ can sırası ≤ %85, kol başına ±%25, 50 tohum ayar / 100 son ölçüm, hat 
 ## Faz 2 ölçümü (2026-12-10)
 
 50 tohum, ayar yok: DENGE.md "GEM-TAM Faz 2". Öne çıkan: Sigma Kadim %78 (sıra bozuk), Delta düştü (81/61/22/0), Alfa Kadim %24. Omega Yetişkin/Kadim satırları Attribute 20 düzeltmesinden önce ölçüldü; Faz 3 baz çizgisinde yeniden ölçülecek.
+
+## Faz 3 (kural sürümü 135)
+
+- Katman `data/gem-tam3.json` (`gemTam3Core.ts`): can, hasar, isabet, DC, AC, saldırı başına (Recharge/zar/alan); ±%25, aşım `gerekce`.
+- 131 can çarpanı 135'te yok; sim-boss Sigma/Omega/Delta 5/10/15/20; can sırası ≤ %85 (Gamma Genç can 0,9).
+- Alphanair can 1,4 (son çare; Tidal Surge Genç ayarıyla birlikte; Genç bağı simde binici olmadığı için ölçülmüyor).
+- 6 tur (50 tohum); 3. turdan itibaren #52 (BOSS-DENGE-KATMAN) sonrası. Son ölçüm 100 tohum, 20 satır: DENGE.md "GEM-TAM Faz 3".
+- Testler `src/battle/gemTam135.test.ts`; regresyon 134 altını `src/sim/gemTam134-altin.json`.

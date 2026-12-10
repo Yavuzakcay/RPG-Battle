@@ -47,6 +47,32 @@ değişmedi: eski sürümün davranışı GEM-TAM öncesine döner (`bossDengeRe
 - Görev başında #43 GEM-KADIM-DENGE birleşmemişti; dal birlesik'ten açıldı, 5. turdan önce birlesik (#43 dahil) birleştirildi:
   bütün 100 tohumluk "sonra" ölçümleri 131 üstünde; PR öncesi gelen 132–134 (GEM-TAM, V2-HARITA B3, V2-YZ-HIZ) renkli ejderhalara dokunmuyor, yeniden ölçülmedi.
 
+## GEM-TAM-3: taş ejderha dengesi (2026-12-11; kural sürümü 135, kayıt sürümü aynı)
+
+Görev GEM-TAM Faz 3 (GEM-EGRI-2). Tek sabit `src/battle/gemTam3Surum.ts` `GEM_TAM3_VERSION` (135); katman `data/gem-tam3.json`,
+yaprak `src/battle/gemTam3Core.ts` `gemTam3Monster` (`create.ts`'te `gemTam2Monster`'dan sonra). 134 ve altı kayıt/replay aynen
+(regresyon `src/sim/gemTamRegresyon.test.ts`: 131, 132 ve 134 altını; 134 altını Faz 3 öncesi birlesik 88bef5e7 ağacından).
+
+- **sim-boss seviyeleri:** Sigma/Omega/Delta parti seviyesi 7/12 → 5/10 (Yavru/Genç); beş hat 5/10/15/20 (`data/sim-boss.json`,
+  yalnız simülasyon verisi). Önceki ölçümler (Faz 1–2) 7/12 ile; 135 baz çizgisi yeni seviyelerle.
+- **Baz çizgi çarpansız:** 131'in can çarpanı (`gem-imza.json` `s131.canCarpani`: Omegazar 1,6, Deltazar 1,3) 135'te uygulanmaz
+  (`gemImzaSetup`); bütün can ayarı katmanda.
+- **Kollar** (canavar kaydına, savaş kurulumunda): `can` (azami can çarpanı), `hasar` (saldırı ve nefes zarı: zar sayısı ve sabit,
+  `scaleDice`; saldırı eki zarları (`riders`) ölçeklenmez ⚠), `isabet` (saldırı bonusu), `dc` (kurtarma DC'si; imza nefesi DC'si
+  saldırının DC'sinden), `ac`, `saldiri` (ada göre Recharge, zar, alan). Her kol baz değerin en çok ±%25'i (`gemTam135.test.ts`);
+  aşım yalnız `gerekce` ile.
+- **Can sırası:** 135'te her evrenin canı bir üstünün en çok %85'i (test). Baz çizgide tek ihlal Gamma Genç 307 / Yetişkin 335;
+  Gammanair can 0,9 → 276.
+- **Gerekçeli sapma (kullanıcı onayıyla son çare):** Alphanair (Alfa Genç) can 1,4. Önce bütün kollar sınırda (can/hasar 1,25,
+  isabet +3, DC +4, AC +4) %75; Tidal Surge Genç ayarı (Recharge 5 → 4, 3d8 → 4d8, 15 → 20 ft) eklenince %76. Genç bağı (binici
+  darbesinde Bite) sim-boss'ta binici olmadığı için ölçüme girmiyor. Can 1,4 + Tidal Surge ayarı %65 (50 tohum); 280 ≤ Yetişkin
+  435'in %85'i.
+- **Ayar turları** (50 tohum, hat başına en çok 6): baz → 1. tur (büyük adımlar) → 2–6 (ince). 2. turdan sonra birlesik'e
+  BOSS-DENGE-KATMAN (#52) girdi; 3. turdan itibaren ölçümler onunla. Son ölçüm 100 tohum, #52 sonrası (DENGE.md "GEM-TAM Faz 3").
+- **Kolların gözlenen etkisi** (50 tohum, ±7 gürültü): can + hasar birlikte ±%10 ≈ 15–30 puan; Yavru'da eşik etkisi (Omegatiny
+  hasar 0,80 → 0,75: %63 → %79, zar yuvarlaması). isabet/DC ±1 ≈ 3–8 puan. Kadim'de AC −1…−4 ve isabet/DC −3 birlikte gerekti
+  (Deltazar %0 → %25, Gammazar %0 → %29).
+
 ## GEM-TAM-2: taş ejderha imza güçleri (2026-12-10; kural sürümü 134, kayıt sürümü aynı)
 
 Görev GEM-TAM Faz 2 (GEM-KAYNAK-B). Tek sabit `src/battle/gemTam2Surum.ts` `GEM_TAM2_VERSION` (134; 133 V2-HARITA B3 ve V2-YZ-HIZ'e ayrıldı, kullanıcı kararı 2026-12-10); veri `data/gem-tam2.json`,
