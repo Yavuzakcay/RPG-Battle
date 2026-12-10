@@ -1,14 +1,14 @@
 // ARENA-SEYIRCI-DUZELT: seyirci yerleşiminin önizleme görüntüsü (yalnız görünüm; elle bakmak için).
 //   npx vite-node scripts/seyirci-yerlesim-onizleme.ts [tribün=dag-arena]
-// Kaynak görsel (data/seyirci.json `tribunler.<anahtar>.gorsel`, depo dışı) üstüne `seyirciPlani` ile aynı seyirciler (sabit kare,
-// ayna, yan kayma; çıpa sprite alt ortası) ve ince poligon çizgileri basılır → harita/<bölge>/onizleme/<önizleme adı>-yerlesim.png
+// Kaynak görsel (data/seyirci.json `tribunler.<anahtar>.gorsel`, depo dışı) üstüne seyirci SIRALARI (yumuşatılmış eğri, tribün başına
+// renk; ARENA-SEYIRCI-SIRA) ve `seyirciPlani` ile aynı seyirciler (sabit kare, ayna, yan kayma; çıpa sprite alt ortası) basılır → harita/<bölge>/onizleme/<önizleme adı>-yerlesim.png
 // (yarı boy). Denetim sayaçları ve poligon başına ön/arka dağılımı konsola yazılır.
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 import veri from '../data/seyirci.json';
 import esleme from '../data/sprite-esleme.json';
-import { seyirciDenetimi, seyirciPlani, type SeyirciAlani, type SeyirciAtlas, type SeyirciAyar } from '../src/ui/arena/seyirciPlan';
+import { egri, seyirciDenetimi, seyirciPlani, type SeyirciAlani, type SeyirciAtlas, type SeyirciAyar } from '../src/ui/arena/seyirciPlan';
 
 const anahtar = process.argv[2] ?? 'dag-arena';
 const alan = (veri.tribunler as unknown as Record<string, SeyirciAlani>)[anahtar];
@@ -35,11 +35,12 @@ for (const s of plan) {
   if (left < 0 || top < 0) continue;
   parcalar.push({ input: await kare.png().toBuffer(), left, top });
 }
-const nk = (ps: Array<[number, number]>) => ps.map(([x, y]) => `${x * OLCEK},${y * OLCEK}`).join(' ');
-const cizgi = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W * OLCEK}" height="${H * OLCEK}">${alan.poligonlar
-  .map((p) => `<polygon points="${nk(p.noktalar)}" fill="none" stroke="${p.bakis === 'arka' || p.noktalar.reduce((t, n) => t + n[1], 0) / p.noktalar.length > (alan.merkez?.[1] ?? H / 2) ? '#39f' : '#3c3'}" stroke-width="1.5" stroke-opacity="0.7"/>`).join('')}</svg>`);
+const RENK = ['#00e5ff', '#ffd400', '#ff4fd8', '#7cff4f', '#ff8a00', '#4f8bff', '#ff4f4f'];
+const nk = (ps: Array<[number, number]>) => ps.map(([x, y]) => `${(x * OLCEK).toFixed(1)},${(y * OLCEK).toFixed(1)}`).join(' ');
+const cizgi = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W * OLCEK}" height="${H * OLCEK}">${(alan.siralar ?? [])
+  .map((s) => `<polyline points="${nk(egri(s.noktalar, ayar.egriAdim))}" fill="none" stroke="${RENK[alan.poligonlar.findIndex((p) => p.id === s.tribun) % RENK.length]}" stroke-width="2.5" stroke-opacity="0.75" stroke-linecap="round"/>`).join('')}</svg>`);
 const hedef = (alan.onizleme ?? `harita/onizleme/${anahtar}.png`).replace(/\.png$/, '-yerlesim.png');
 await sharp(alan.gorsel).resize(Math.round(W * OLCEK), Math.round(H * OLCEK)).composite([{ input: cizgi, left: 0, top: 0 }, ...parcalar]).png({ compressionLevel: 9, palette: true, quality: 90, effort: 10 }).toFile(hedef);
 console.log(`${anahtar}: ${plan.length} seyirci → ${hedef}`);
-console.log(`ayak çokgen dışında ${d.disarida}, dış kenar payında ${d.disKenar}, başı dış kenarı aşan ${d.bas}`);
-for (const [id, g] of Object.entries(d.dagilim)) console.log(`  ${id.padEnd(15)} ön ${String(g.on).padStart(3)}  arka ${String(g.arka).padStart(3)}`);
+console.log(`çizgi dışında seyirci ${d.cizgiDisi}`);
+for (const [id, g] of Object.entries(d.bolgeler)) console.log(`  ${id.padEnd(15)} sıra ${g.sira}  seyirci ${String(g.seyirci).padStart(3)}  ön ${String(g.on).padStart(3)}  arka ${String(g.arka).padStart(3)}`);
