@@ -2,6 +2,21 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## VOLKAN-V2-GORSEL: v2 görseller kırpmasız alındı, haritalara bağlanmadı (2026-12-10; mekanik, kural ve kayıt sürümü değişmedi)
+
+- **Kullanıcı kararı (2026-12-10):** Volkan v2 görselleri ortadan kırpılmaz; hex ızgarası görselin kendi oranında (3:2, 1,49)
+  v2 ızgarasıyla kurulacak (harita kuyruğu Aşama 2). Eski 21×11 (1,625) / 31×17 (1,568) oran zorlaması uygulanmadı. Kırpma
+  denemesinde kesilen: portal salonu rün kapısının kemer üstü, portal salonu/tapınak/köprü merdivenlerinin son basamakları
+  (21×11'de üst ve alttan %4,1, 31×17'de %2,5).
+- **Yapılan:** `npm run harita-gorsel -- <kimlik> --oran-koru` (yeni seçenek): kaynak `harita/volkan/gorsel/v2/<ad>.jpg` →
+  `public/maps/volkan/v2/<ad>.webp`, kırpmasız, en hedef ene (büyütmesiz): portal salonu, tapınak, köprü 1781×1195, demirhane
+  2528×1696. Harita kayıtları, eski görseller (`harita/volkan/gorsel/*.jpg`, `public/maps/volkan/*.webp`), zemin, yerleşim,
+  hedef ve bağlar değişmedi (eski ızgara yeni orana uymadığı için oyundaki görsel değiştirilmedi; `gorsel/eski/` taşıması
+  bağlama ile Aşama 2'ye kaldı).
+- **Bekleyen:** Hazine (ödül sahnesi arka planı olarak değiştirilmesi) kullanıcı onayı bekliyor, dokunulmadı. Lav Gölü (yeni
+  harita) kullanıcı yanıtı bekliyor; ham klasördeki `volkan-boss.jpg` kullanılmadı. Zemin ızgarası, kuru çalıştırma ve
+  `sim:zincir` Aşama 2'ye.
+
 ## HAVA-ESKI-DUZELT: hava-eski betiği Windows yolu ve idempotentlik (2026-12-06; kural ve kayıt sürümü aynı)
 
 1. `scripts/hava-eski.mjs` kök yolunu `fileURLToPath(import.meta.url)` ile bulur (Windows'ta `URL.pathname` `/C:/…` verip yolu bozuyordu).
