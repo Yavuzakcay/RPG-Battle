@@ -7,6 +7,7 @@ import { ftToHex } from '../rules/hexScale';
 import { gemImzaOn } from './gemImzaSurum';
 import { gemDengeOn } from './gemDengeSurum';
 import { gemTam1On } from './gemTamSurum';
+import { gemTam3On } from './gemTam3Surum';
 import { GEM2, gem2Of } from './gemTam2Core';
 import type { BattleState, Combatant } from './types';
 
@@ -116,7 +117,8 @@ export function gemImzaSetup(state: Pick<BattleState, 'kuralSurumu' | 'hexFeet'>
   const spec = gemSpec(state, c);
   if (!spec) return;
   // Görev GEM-KADIM-DENGE (131+): sürümlü can çarpanı (katalog kaydı değişmez; 130 ve altı aynen). Bir kez.
-  if (spec.canCarpani && spec.canCarpani !== 1 && !c.gemCan) {
+  // GEM-TAM Faz 3 (135+): 131 can çarpanı yok (baz çizgi çarpansız; denge `data/gem-tam3.json`).
+  if (spec.canCarpani && spec.canCarpani !== 1 && !c.gemCan && !gemTam3On(state)) {
     const max = Math.round(c.maxHp * spec.canCarpani);
     c.hp = c.hp === c.maxHp ? max : c.hp;
     c.maxHp = max;

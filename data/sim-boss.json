@@ -577,7 +577,7 @@
       "id": "sigmlet",
       "ad": "Sigmatiny (Yavru)",
       "senaryo": "k35-kasaba-demirci-tapinak",
-      "seviye": 7,
+      "seviye": 5,
       "normal": {
         "sigmlet": 1
       },
@@ -593,7 +593,7 @@
       "id": "sigmyr",
       "ad": "Sigmanair (Genç)",
       "senaryo": "k35-kasaba-demirci-tapinak",
-      "seviye": 12,
+      "seviye": 10,
       "normal": {
         "sigmyr": 1
       },
@@ -641,7 +641,7 @@
       "id": "omeglet",
       "ad": "Omegatiny (Yavru)",
       "senaryo": "orman-kemik",
-      "seviye": 7,
+      "seviye": 5,
       "normal": {
         "omeglet": 1
       },
@@ -657,7 +657,7 @@
       "id": "omegyr",
       "ad": "Omeganair (Genç)",
       "senaryo": "orman-kemik",
-      "seviye": 12,
+      "seviye": 10,
       "normal": {
         "omegyr": 1
       },
@@ -705,7 +705,7 @@
       "id": "deltlet",
       "ad": "Deltatiny (Yavru)",
       "senaryo": "k29-col-sutun-harabesi",
-      "seviye": 7,
+      "seviye": 5,
       "normal": {
         "deltlet": 1
       },
@@ -721,7 +721,7 @@
       "id": "deltyr",
       "ad": "Deltanair (Genç)",
       "senaryo": "k29-col-sutun-harabesi",
-      "seviye": 12,
+      "seviye": 10,
       "normal": {
         "deltyr": 1
       },
