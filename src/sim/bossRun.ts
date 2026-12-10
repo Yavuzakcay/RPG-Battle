@@ -22,7 +22,7 @@ const opt = (n: string) => { const i = args.indexOf(n); return i >= 0 ? args[i +
 const runs = Number(args.find((a) => /^\d+$/.test(a)) ?? 200);
 // Görev BOSS-ESYA-KANCA: `--kural-surumu N` (önce/sonra ölçümü; yoksa güncel).
 if (opt('--kural-surumu')) (await import('../battle/create')).setDefaultRuleVersion(Number(opt('--kural-surumu')));
-type Boss = { id: string; ad: string; senaryo: string; seviye: number; normal: Record<string, number>; kolay: Record<string, number>; element?: string; cizgi?: string };
+type Boss = { id: string; ad: string; senaryo: string; seviye: number; normal: Record<string, number>; kolay: Record<string, number>; element?: string; cizgi?: string; kolaySenaryo?: string; kolaySeviye?: number };
 const list = (data.bosslar as unknown as Boss[]).filter((b) => (!opt('--boss') || b.id === opt('--boss')) && (!opt('--cizgi') || b.cizgi === opt('--cizgi')));
 const diffs = opt('--zorluk') ? [opt('--zorluk') as 'normal' | 'kolay'] : (['normal', 'kolay'] as const);
 const partyArg = opt('--partiler');
@@ -33,27 +33,30 @@ const kollar = (b: Boss): Array<'dirençsiz' | 'hazırlıklı'> => (!b.element ?
 const t0 = Date.now();
 for (const b of list) {
   // Görev YZ-DUZELT: `--senaryo <kimlik>` boss satırının senaryosunu ezer (açık/kapalı harita karşılaştırması).
-  const base = SCENARIOS.find((s) => s.id === (opt('--senaryo') ?? b.senaryo));
-  if (!base) throw new Error(`senaryo yok: ${b.senaryo}`);
   for (const kol of kollar(b)) {
     setPartyResist(kol === 'hazırlıklı' && b.element ? [b.element] : null);
     for (const d of diffs) {
+      // RENKLI-KADIM-DENGE-2: Kolay'da satırın isteğe bağlı `kolaySenaryo`/`kolaySeviye` alanı; `--seviye N` ayar turu için ezer.
+      const senId = opt('--senaryo') ?? (d === 'kolay' && b.kolaySenaryo ? b.kolaySenaryo : b.senaryo);
+      const base = SCENARIOS.find((s) => s.id === senId);
+      if (!base) throw new Error(`senaryo yok: ${senId}`);
+      const sv = opt('--seviye') ? Number(opt('--seviye')) : d === 'kolay' && b.kolaySeviye ? b.kolaySeviye : b.seviye;
       // RENKLI-KADIM-DENGE: `--liste '{"…":1}'` satırın listesini ezer (ayar turu; veri yazılmaz).
       const liste = opt('--liste') ? JSON.parse(opt('--liste') as string) as Record<string, number> : b[d];
-      const s = { ...base, byLevel: { ...base.byLevel, [b.seviye]: liste } };
+      const s = { ...base, byLevel: { ...base.byLevel, [sv]: liste } };
       const pcts: number[] = [];
       for (const p of parties) {
         setPartyKind(p);
         const t = Date.now();
-        const r = measure(s, runs, 1, b.seviye);
+        const r = measure(s, runs, 1, sv);
         const pct = Math.round((100 * r.partyWins) / r.runs);
         pcts.push(pct);
         const extra = parties.length > 1 || b.element ? ` | ${p} | ${kol}` : '';
-        console.log(`| ${b.ad} | ${b.seviye}${extra} | ${d === 'kolay' ? 'Kolay' : 'Normal'} | ${pct}% (${r.partyWins}/${r.runs})${r.timeouts ? ` z${r.timeouts}` : ''} | ort. tur ${r.avgRounds.toFixed(1)} | ${((Date.now() - t) / 1000).toFixed(0)} sn |`);
+        console.log(`| ${b.ad} | ${sv}${extra} | ${d === 'kolay' ? 'Kolay' : 'Normal'} | ${pct}% (${r.partyWins}/${r.runs})${r.timeouts ? ` z${r.timeouts}` : ''} | ort. tur ${r.avgRounds.toFixed(1)} | ${((Date.now() - t) / 1000).toFixed(0)} sn |`);
       }
       if (parties.length > 1) {
         const mean = Math.round(pcts.reduce((a, x) => a + x, 0) / pcts.length);
-        console.log(`| **${b.ad}** | ${b.seviye} | **ortalama ${parties.length} parti** | ${kol} | ${d === 'kolay' ? 'Kolay' : 'Normal'} | **${mean}%** (en düşük ${Math.min(...pcts)}%, en yüksek ${Math.max(...pcts)}%) | |`);
+        console.log(`| **${b.ad}** | ${sv} | **ortalama ${parties.length} parti** | ${kol} | ${d === 'kolay' ? 'Kolay' : 'Normal'} | **${mean}%** (en düşük ${Math.min(...pcts)}%, en yüksek ${Math.max(...pcts)}%) | |`);
       }
     }
   }
