@@ -983,8 +983,10 @@
         "blue-dragon-wyrmling": 4
       },
       "kolay": {
-        "young-blue-dragon": 1
+        "young-blue-dragon": 1,
+        "blue-dragon-wyrmling": 4
       },
+      "kolaySenaryo": "k29-col-sutun-harabesi",
       "element": "lightning",
       "aile": "blue",
       "evre": 2,
@@ -1000,8 +1002,10 @@
         "young-blue-dragon": 3
       },
       "kolay": {
-        "adult-blue-dragon": 1
+        "adult-blue-dragon": 1,
+        "young-blue-dragon": 3
       },
+      "kolaySeviye": 14,
       "element": "lightning",
       "aile": "blue",
       "evre": 3,
@@ -1017,7 +1021,8 @@
         "young-blue-dragon": 1
       },
       "kolay": {
-        "ancient-blue-dragon": 1
+        "ancient-blue-dragon": 1,
+        "adult-blue-dragon": 2
       },
       "element": "lightning",
       "aile": "blue",
@@ -1043,15 +1048,17 @@
     {
       "id": "young-green-dragon",
       "ad": "Yeşil ejderha (Genç, SRD)",
-      "senaryo": "orman",
+      "senaryo": "orman-kemik",
       "seviye": 7,
       "normal": {
         "young-green-dragon": 2,
         "green-dragon-wyrmling": 2
       },
       "kolay": {
-        "young-green-dragon": 1
+        "young-green-dragon": 2,
+        "green-dragon-wyrmling": 2
       },
+      "kolaySenaryo": "orman",
       "element": "poison",
       "aile": "green",
       "evre": 2,
@@ -1067,7 +1074,8 @@
         "young-green-dragon": 1
       },
       "kolay": {
-        "adult-green-dragon": 1
+        "adult-green-dragon": 2,
+        "green-dragon-wyrmling": 2
       },
       "element": "poison",
       "aile": "green",
@@ -1085,7 +1093,9 @@
         "young-green-dragon": 1
       },
       "kolay": {
-        "ancient-green-dragon": 1
+        "ancient-green-dragon": 1,
+        "adult-green-dragon": 1,
+        "young-green-dragon": 2
       },
       "element": "poison",
       "aile": "green",
@@ -1118,8 +1128,10 @@
         "red-dragon-wyrmling": 2
       },
       "kolay": {
-        "young-red-dragon": 1
+        "young-red-dragon": 1,
+        "red-dragon-wyrmling": 2
       },
+      "kolaySeviye": 8,
       "element": "fire",
       "aile": "red",
       "evre": 2,
@@ -1135,7 +1147,8 @@
         "red-dragon-wyrmling": 4
       },
       "kolay": {
-        "adult-red-dragon": 1
+        "adult-red-dragon": 1,
+        "red-dragon-wyrmling": 3
       },
       "element": "fire",
       "aile": "red",
@@ -1153,7 +1166,8 @@
         "red-dragon-wyrmling": 2
       },
       "kolay": {
-        "ancient-red-dragon": 1
+        "ancient-red-dragon": 1,
+        "young-red-dragon": 1
       },
       "element": "fire",
       "aile": "red",
@@ -1185,7 +1199,8 @@
         "young-white-dragon": 2
       },
       "kolay": {
-        "young-white-dragon": 1
+        "young-white-dragon": 1,
+        "white-dragon-wyrmling": 4
       },
       "element": "cold",
       "aile": "white",
@@ -1202,7 +1217,9 @@
         "young-white-dragon": 2
       },
       "kolay": {
-        "adult-white-dragon": 1
+        "adult-white-dragon": 1,
+        "young-white-dragon": 1,
+        "white-dragon-wyrmling": 1
       },
       "element": "cold",
       "aile": "white",
@@ -1212,15 +1229,18 @@
     {
       "id": "ancient-white-dragon",
       "ad": "Beyaz ejderha (Kadim, SRD)",
-      "senaryo": "k29-buzul-kamp",
+      "senaryo": "k29-buzul-kayalik",
       "seviye": 20,
       "normal": {
         "ancient-white-dragon": 1,
         "adult-white-dragon": 2
       },
       "kolay": {
-        "ancient-white-dragon": 1
+        "ancient-white-dragon": 1,
+        "adult-white-dragon": 1,
+        "young-white-dragon": 1
       },
+      "kolaySenaryo": "k29-buzul-tapinak",
       "element": "cold",
       "aile": "white",
       "evre": 4,
@@ -1251,8 +1271,9 @@
         "young-brass-dragon": 2
       },
       "kolay": {
-        "young-brass-dragon": 1
+        "young-brass-dragon": 2
       },
+      "kolaySeviye": 8,
       "element": "fire",
       "aile": "brass",
       "evre": 2,
@@ -1268,7 +1289,8 @@
         "young-brass-dragon": 4
       },
       "kolay": {
-        "adult-brass-dragon": 1
+        "adult-brass-dragon": 1,
+        "young-brass-dragon": 3
       },
       "element": "fire",
       "aile": "brass",
@@ -1312,15 +1334,17 @@
     {
       "id": "young-bronze-dragon",
       "ad": "Bronz ejderha (Genç, SRD)",
-      "senaryo": "k36-iskele",
+      "senaryo": "k36-dis-halka",
       "seviye": 7,
       "normal": {
         "young-bronze-dragon": 1,
         "bronze-dragon-wyrmling": 5
       },
       "kolay": {
-        "young-bronze-dragon": 1
+        "young-bronze-dragon": 1,
+        "bronze-dragon-wyrmling": 5
       },
+      "kolaySenaryo": "k36-iskele",
       "element": "lightning",
       "aile": "bronze",
       "evre": 2,
@@ -1335,8 +1359,9 @@
         "adult-bronze-dragon": 2
       },
       "kolay": {
-        "adult-bronze-dragon": 1
+        "adult-bronze-dragon": 2
       },
+      "kolaySeviye": 14,
       "element": "lightning",
       "aile": "bronze",
       "evre": 3,
@@ -1353,8 +1378,11 @@
         "young-bronze-dragon": 2
       },
       "kolay": {
-        "ancient-bronze-dragon": 1
+        "ancient-bronze-dragon": 1,
+        "adult-bronze-dragon": 1,
+        "young-bronze-dragon": 2
       },
+      "kolaySenaryo": "k29-col-gemi-enkazi",
       "element": "lightning",
       "aile": "bronze",
       "evre": 4,
@@ -1386,7 +1414,7 @@
         "copper-dragon-wyrmling": 2
       },
       "kolay": {
-        "young-copper-dragon": 1
+        "young-copper-dragon": 3
       },
       "element": "acid",
       "aile": "copper",
@@ -1402,8 +1430,9 @@
         "adult-copper-dragon": 2
       },
       "kolay": {
-        "adult-copper-dragon": 1
+        "adult-copper-dragon": 2
       },
+      "kolaySeviye": 14,
       "element": "acid",
       "aile": "copper",
       "evre": 3,
@@ -1419,7 +1448,9 @@
         "adult-copper-dragon": 2
       },
       "kolay": {
-        "ancient-copper-dragon": 1
+        "ancient-copper-dragon": 1,
+        "adult-copper-dragon": 1,
+        "young-copper-dragon": 1
       },
       "element": "acid",
       "aile": "copper",
@@ -1445,15 +1476,17 @@
     {
       "id": "young-gold-dragon",
       "ad": "Altın ejderha (Genç, SRD)",
-      "senaryo": "k34-kale-onu",
+      "senaryo": "k34-kale-ic-avlu",
       "seviye": 7,
       "normal": {
         "young-gold-dragon": 1,
         "gold-dragon-wyrmling": 3
       },
       "kolay": {
-        "young-gold-dragon": 1
+        "young-gold-dragon": 1,
+        "gold-dragon-wyrmling": 3
       },
+      "kolaySenaryo": "k34-kale-onu",
       "element": "fire",
       "aile": "gold",
       "evre": 2,
@@ -1470,6 +1503,7 @@
       "kolay": {
         "adult-gold-dragon": 1
       },
+      "kolaySenaryo": "col",
       "element": "fire",
       "aile": "gold",
       "evre": 3,
@@ -1486,6 +1520,7 @@
       "kolay": {
         "ancient-gold-dragon": 1
       },
+      "kolaySenaryo": "k34-kale-ic-avlu",
       "element": "fire",
       "aile": "gold",
       "evre": 4,
@@ -1517,7 +1552,8 @@
         "silver-dragon-wyrmling": 3
       },
       "kolay": {
-        "young-silver-dragon": 1
+        "young-silver-dragon": 1,
+        "silver-dragon-wyrmling": 2
       },
       "element": "cold",
       "aile": "silver",
@@ -1534,7 +1570,8 @@
         "young-silver-dragon": 1
       },
       "kolay": {
-        "adult-silver-dragon": 1
+        "adult-silver-dragon": 1,
+        "silver-dragon-wyrmling": 3
       },
       "element": "cold",
       "aile": "silver",
