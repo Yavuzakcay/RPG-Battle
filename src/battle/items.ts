@@ -25,6 +25,7 @@ import type { ActiveEffect, BattleEvent, BattleState, Combatant } from './types'
 import { saveVs } from './te99Surum';
 import { te99On } from './te99Surum';
 import { srd106On } from './srd106Surum';
+import { hexToFt } from '../rules/hexScale';
 
 /** Kullanılabilecek sarf eşyaları (adı, adedi). */
 export function consumablesOf(c: Combatant): Array<{ id: string; name: string; count: number }> {
@@ -45,13 +46,13 @@ export function useItemProblem(state: BattleState, actor: Combatant, itemId: str
     // Görev OYUNCU-HEDEF-DOST: onaylı dost hedefe de (SRD "a creature").
     if (t.side === actor.side && !cross) return 'Fırlatma bir düşmana.';
     if (!isTargetable(t)) return 'Hedef alınamaz.';
-    if (state.map && (!t.pos || !actor.pos || distance(t.pos, actor.pos) * 5 > u.rangeFt)) return `Hedef ${u.rangeFt} ft içinde olmalı.`;
+    if (state.map && (!t.pos || !actor.pos || hexToFt(distance(t.pos, actor.pos), state) > u.rangeFt)) return `Hedef ${u.rangeFt} ft içinde olmalı.`;
     return null;
   }
   if (u.kind === 'coat') return t.id === actor.id ? null : 'Silahını zehirlemek için kendini seç.';
   // Görev OYUNCU-HEDEF-DOST: iksir "administer it to another creature" (onaylı karşı taraf da).
   if (t.side !== actor.side && !cross) return 'Yalnızca kendine ya da bir dosta.';
-  if (t.id !== actor.id && state.map && (!t.pos || !actor.pos || distance(t.pos, actor.pos) * 5 > u.reachFt)) return `Hedef ${u.reachFt} ft içinde olmalı.`;
+  if (t.id !== actor.id && state.map && (!t.pos || !actor.pos || hexToFt(distance(t.pos, actor.pos), state) > u.reachFt)) return `Hedef ${u.reachFt} ft içinde olmalı.`;
   return null;
 }
 

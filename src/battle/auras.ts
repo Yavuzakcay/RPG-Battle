@@ -30,6 +30,7 @@ import { genel96On } from './genel96Surum';
 import { silencedAt, zoneSpecOf } from './zones';
 import { fateHolder, shadowyFormResist } from './boons';
 import type { BattleState, Combatant } from './types';
+import { hexToFt, adjacentFt } from '../rules/hexScale';
 /** Görev ALPHAZAR-HAREKET-SETI (127+): batık yaratığın direnç listesi (bütün hasar türleri). */
 const ALL_DAMAGE_127 = ['acid', 'bludgeoning', 'cold', 'fire', 'force', 'lightning', 'necrotic', 'piercing', 'poison', 'psychic', 'radiant', 'slashing', 'thunder'];
 
@@ -87,7 +88,7 @@ export function auraResistOf(state: BattleState, c: Combatant): string[] {
   const out = new Set<string>();
   for (const p of Object.values(state.combatants)) {
     if (p.side !== c.side || p.hp <= 0 || !p.pos) continue;
-    for (const e of p.effects ?? []) if (e.auraLife && auraDist(state, p, c) * 5 <= e.auraLife.radiusFt) for (const r of e.auraLife.resist) out.add(r);
+    for (const e of p.effects ?? []) if (e.auraLife && hexToFt(auraDist(state, p, c), state) <= e.auraLife.radiusFt) for (const r of e.auraLife.resist) out.add(r);
   }
   // Kuyruk K73c (sürüm 64+, SRD Underwater Combat): su altındaki (derin suda, uçmayan) her şey ateşe dirençli.
   if (k73cOn(state) && inWater(state, c)) out.add('fire');
@@ -110,7 +111,7 @@ export function burstOf(state: BattleState, c: Combatant): Combatant['burstBy'] 
     const spec = b.reactions?.find((r) => r.kind === 'burst');
     if (!spec?.pool) continue;
     const left = b.reactionUses?.[spec.pool] ?? spec.uses ?? 0;
-    if (left <= 0 || (b.id !== c.id && gap64(state, b, c) * 5 > (spec.rangeFt ?? 30))) continue;
+    if (left <= 0 || (b.id !== c.id && hexToFt(gap64(state, b, c), state) > (spec.rangeFt ?? 30))) continue;
     return { id: b.id, pool: { id: spec.pool, remaining: left - 1 } };
   }
   return undefined;
@@ -129,7 +130,7 @@ export function allyAuraOf(state: BattleState, c: Combatant): Combatant['allyAur
     if (p.side !== c.side || !p.pos || p.hp <= 0) continue;
     for (const e of p.effects ?? []) {
       const a = e.allyAura;
-      if (!a || (p.id !== c.id && auraDist(state, p, c) * 5 > a.radiusFt)) continue;
+      if (!a || (p.id !== c.id && hexToFt(auraDist(state, p, c), state) > a.radiusFt)) continue;
       if (best && (best.blindRetort?.dc ?? 0) >= (a.blindRetort?.dc ?? 0)) continue;
       best = { by: p.id, srd: e.id, name: e.name, ...(a.saveAdvAll ? { saveAdvAll: true as const } : {}), ...(a.attackedDis ? { attackedDis: true as const } : {}),
         ...(a.blindRetort ? { blindRetort: a.blindRetort } : {}) };
@@ -176,7 +177,7 @@ export function syncAuras(state: BattleState): BattleState {
     const aa = anyAllyAura ? allyAuraOf(state, c) : undefined;
     const pkSans = anyPk ? paketSansOf(state, c) : [];
     const hush = anySilence && !!c.pos && !!silencedAt(state, c.pos);
-    const pack = anyPack && Object.values(state.combatants).some((p) => p.summon?.withOwner && p.summon.by === c.id && !p.summon.gone && p.hp > 0 && gap(state, p, c) <= 1);
+    const pack = anyPack && Object.values(state.combatants).some((p) => p.summon?.withOwner && p.summon.by === c.id && !p.summon.gone && p.hp > 0 && adjacentFt(gap(state, p, c), state));
     const core = anyCore ? passiveAuraOf(state, c) : null;
     // Görev B94: save'lere yazılmamış kendi aurası anahtar kapalıyken de (eskiden sheet'te; kapalıyken yalnız kendi bonusu).
     const mine = ownAuraOf(state, c);

@@ -18,6 +18,7 @@ import { spendSlot, concentrationEvent } from './slots';
 import { newZoneId } from './zones';
 import type { BattleEvent, BattleState, Combatant, Command } from './types';
 import type { Spell } from '../data';
+import { hexToFt, withinFt, adjacentFt, adjacentHexes } from '../rules/hexScale';
 
 type CastCommand = Extract<Command, { type: 'cast_spell' }>;
 const STONE = new Set(['s', 'c', 'v', 'm']);
@@ -50,19 +51,19 @@ export function executeTerraform(state: BattleState, actor: Combatant, cmd: Cast
   const at = cmd.targetHex;
   if (!at) return fail('Hedef altıgeni seç.');
   const range = spell.rangeFt;
-  if (distance(actor.pos, at) * 5 > Math.max(5, range)) return fail(`Menzil dışında (en çok ${range} ft).`);
+  if (hexToFt(distance(actor.pos, at), state) > Math.max(5, range)) return fail(`Menzil dışında (en çok ${range} ft).`);
   const tiles: Array<{ at: Offset; to: string; from: string }> = [];
   let zoneExtra: Partial<import('./types').SpellZone> | null = null;
   if (mode === 'passwall') {
     if (!WOOD_OR_STONE.has(tileAt(state, at))) return fail('Passwall taş ya da ahşap bir yüzeye yapılır.');
     const wall = sightBlockedBetween(state, actor.pos, at, { from: actor });
-    if (wall && distance(actor.pos, at) > 1) return fail(`Yüzey görülmüyor (${wall}).`);
+    if (wall && !adjacentFt(distance(actor.pos, at), state)) return fail(`Yüzey görülmüyor (${wall}).`);
     for (const h of lineFrom(state, actor.pos, at, 4)) {
       if (!WOOD_OR_STONE.has(tileAt(state, h))) break;
       tiles.push({ at: h, to: '.', from: tileAt(state, h) });
     }
   } else if (mode === 'stoneShape') {
-    if (distance(actor.pos, at) !== 1) return fail('Stone Shape dokunmayla (bitişik).');
+    if (distance(actor.pos, at) !== adjacentHexes(state)) return fail('Stone Shape dokunmayla (bitişik).');
     if (cmd.choice === 'seal') {
       if (tileAt(state, at) !== 'O') return fail('Mühürlenecek kapalı kapı yok.');
       tiles.push({ at, to: 's', from: 'O' });
@@ -72,7 +73,7 @@ export function executeTerraform(state: BattleState, actor: Combatant, cmd: Cast
     }
   } else if (mode === 'controlWater') {
     const choice = cmd.choice ?? 'whirlpool';
-    const area = (h: Offset) => distance(h, at) <= 10;
+    const area = (h: Offset) => withinFt(distance(h, at), 50, state);
     const all: Offset[] = [];
     for (let row = 0; row < state.map.tiles.length; row++) for (let col = 0; col < (state.map.tiles[0]?.length ?? 0); col++) if (area({ col, row })) all.push({ col, row });
     if (choice === 'flood') {
@@ -80,12 +81,12 @@ export function executeTerraform(state: BattleState, actor: Combatant, cmd: Cast
       if (!tiles.length) return fail('Alanda yükselecek durgun (sığ) su yok.');
     } else if (choice === 'part') {
       const strip = lineFrom(state, actor.pos, at, 20);
-      const wide = [...strip, ...strip.flatMap((h) => neighbors(h, { cols: state.map!.tiles[0]?.length ?? 0, rows: state.map!.tiles.length }).filter((n) => distance(n, at) <= 10).slice(0, 1))];
+      const wide = [...strip, ...strip.flatMap((h) => neighbors(h, { cols: state.map!.tiles[0]?.length ?? 0, rows: state.map!.tiles.length }).filter((n) => withinFt(distance(n, at), 50, state)).slice(0, 1))];
       for (const h of wide) if (tileAt(state, h) === 'w' && !tiles.some((t) => sameHex(t.at, h))) tiles.push({ at: h, to: '.', from: 'w' });
       if (!tiles.length) return fail('Yarılacak derin su yok.');
     } else {
       if (tileAt(state, at) !== 'w') return fail('Girdap derin suyun ortasında olmalı.');
-      const ring = all.filter((h) => distance(h, at) <= 5);
+      const ring = all.filter((h) => withinFt(distance(h, at), 25, state));
       zoneExtra = { hexes: ring, center: at };
     }
   } else return fail('Bilinmeyen biçim.');

@@ -20,6 +20,7 @@ import { collisionDice, collisionOn, MOTION_VERSION, type ForcedMode, type Force
 import { formatDice, parseDice, rollDice, rollTag, type Rng } from '../rules/dice';
 import { distance, neighbors, offsetToAxial, type Offset } from '../rules/hex';
 import type { BattleEvent, BattleState, Combatant, MapObject } from './types';
+import { ftToHex, hexToFt, adjacentFt, type HexScaleSrc } from '../rules/hexScale';
 
 export const OBJECT_MOTION = data;
 type Weight = keyof typeof data.agirlik;
@@ -51,7 +52,7 @@ function objectStep(s: BattleState, h: Offset): 'ok' | 'lava' | 'blocked' | { cr
   return 'ok';
 }
 
-function nextFor(at: Offset, mode: ForcedMode, o: ForcedOptions, size: { cols: number; rows: number }): Offset | null {
+function nextFor(at: Offset, mode: ForcedMode, o: ForcedOptions, size: { cols: number; rows: number }, sc: HexScaleSrc): Offset | null {
   const origin = o.origin ?? at;
   const d0 = distance(origin, at);
   const a0 = offsetToAxial(origin), a1 = offsetToAxial(at);
@@ -59,7 +60,7 @@ function nextFor(at: Offset, mode: ForcedMode, o: ForcedOptions, size: { cols: n
   const dot = (h: Offset) => { const a = offsetToAxial(h); const dq = a.q - a1.q, dr = a.r - a1.r; return dq * v.q + dr * v.r + (-dq - dr) * (-v.q - v.r); };
   const ns = neighbors(at, size);
   if (mode === 'push') return ns.filter((h) => distance(origin, h) > d0).sort((x, y) => dot(y) - dot(x))[0] ?? null;
-  if (mode === 'pull') return d0 <= 1 ? null : ns.filter((h) => distance(origin, h) < d0).sort((x, y) => dot(x) - dot(y))[0] ?? null;
+  if (mode === 'pull') return adjacentFt(d0, sc) ? null : ns.filter((h) => distance(origin, h) < d0).sort((x, y) => dot(x) - dot(y))[0] ?? null;
   if (mode === 'free') return o.to && !same(o.to, at) ? ns.sort((x, y) => distance(x, o.to as Offset) - distance(y, o.to as Offset))[0] ?? null : null;
   return ns.filter((h) => distance(origin, h) === d0)[0] ?? null;
 }
@@ -73,12 +74,12 @@ export function forcedMoveObject(state: BattleState, objectId: string, mode: For
   const obj = objOf(state, objectId);
   const w = obj ? weightOf(obj, state) : null;
   if (!obj || !w) return [];
-  const steps = Math.floor(Math.floor(feet / 5) * data.agirlik[w].itmeCarpani);
+  const steps = Math.floor(Math.floor(ftToHex(feet, state)) * data.agirlik[w].itmeCarpani);
   const out: BattleEvent[] = [];
   let cur = state;
   let at = obj.at;
   for (let i = 0; i < steps; i++) {
-    const nx = nextFor(at, mode, o, sizeOf(cur));
+    const nx = nextFor(at, mode, o, sizeOf(cur), cur);
     if (!nx) break;
     const r = objectStep(cur, nx);
     if (r === 'ok') {
@@ -113,7 +114,7 @@ export function throwObject(state: BattleState, from: Offset, objectId: string, 
   if (!obj) return { problem: 'Nesne yok.' };
   const range = rangeFt ?? throwRangeFt(obj, state);
   if (!range) return { problem: 'Bu nesne fırlatılamaz.' };
-  if (distance(from, to) * 5 > range) return { problem: `En çok ${range} ft fırlatılabilir.` };
+  if (hexToFt(distance(from, to), state) > range) return { problem: `En çok ${range} ft fırlatılabilir.` };
   const target = occupantAt(state, to);
   if (!target) {
     const st = objectStep(state, to);
@@ -141,7 +142,7 @@ export function throwObject(state: BattleState, from: Offset, objectId: string, 
 export function throwProblem(state: BattleState, actor: Combatant, obj: MapObject | undefined): string | null {
   if (!objectMotionOn(state)) return 'Nesne hareketi kapalı (Game Master anahtarı "Nesne hareketi").';
   if (!obj || obj.carriedBy || !state.map?.objects?.some((o) => o.id === obj.id)) return 'Nesne yok.';
-  if (!actor.pos || distance(actor.pos, obj.at) > 1) return 'Nesneye bitişik olmalısın.';
+  if (!actor.pos || !adjacentFt(distance(actor.pos, obj.at), state)) return 'Nesneye bitişik olmalısın.';
   const w = weightOf(obj, state);
   if (!w) return 'Bu nesne fırlatılamaz.';
   if (!(data.oyuncuFirlatma as Record<string, unknown>)[w]) return 'Bu nesne fırlatılamayacak kadar ağır.';

@@ -30,6 +30,7 @@ import { applyEvents } from './reduce';
 import type { AttackOption, BattleEvent, BattleState, Combatant, MasteryMark } from './types';
 import { hiddenTo } from './k74Surum';
 import { te99On } from './te99Surum';
+import { adjacentFt } from '../rules/hexScale';
 
 const profileOf = (c: Combatant) => damageProfile(c);
 const alive = (c: Combatant | undefined): c is Combatant => !!c && c.hp > 0 && isTargetable(c);
@@ -77,7 +78,7 @@ function cleaveTarget(state: BattleState, actor: Combatant, first: Combatant, op
     .filter((c): c is Combatant => alive(c) && c.id !== first.id && c.id !== actor.id && c.side !== actor.side && !c.civilian && !hiddenTo(state, actor, c))
     .filter((c) => (state.map
       // Kuyruk K73b (sürüm 63+): 3B bitişiklik.
-      ? !!c.pos && !!first.pos && (k73bOn(state) ? adjacent3D(state, c, first) : distance(c.pos, first.pos) <= 1)
+      ? !!c.pos && !!first.pos && (k73bOn(state) ? adjacent3D(state, c, first) : adjacentFt(distance(c.pos, first.pos), state))
       : heightOf(state, c) === heightOf(state, first)))
     .filter((c) => checkReach(state, actor, c, optionReach(option)).ok)
     .sort((a, b) => a.hp - b.hp)[0];

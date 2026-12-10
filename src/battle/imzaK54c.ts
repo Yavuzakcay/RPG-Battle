@@ -20,10 +20,11 @@ import { askReaction } from '../rules/reactionChoice';
 import { isIncapacitated } from '../rules/conditions';
 import { distance } from '../rules/hex';
 import { resourceLeft, type ActiveEffect, type BattleEvent, type BattleState, type Combatant } from './types';
+import { hexToFt, type HexScaleSrc } from '../rules/hexScale';
 
 export const K54C_VERSION = 28;
 type Etki = Record<string, unknown>;
-const ftOf = (a: Combatant, b: Combatant) => (a.pos && b.pos ? distance(a.pos, b.pos) * 5 : 0);
+const ftOf = (a: Combatant, b: Combatant, s: HexScaleSrc) => (a.pos && b.pos ? hexToFt(distance(a.pos, b.pos), s) : 0);
 const alive = (c: Combatant | undefined): c is Combatant => !!c && c.hp > 0 && c.life !== 'dead' && !c.summon?.gone;
 /** K54c pasifinin etkisi (alt sınıf, seviye, sürüm 28+, ev kuralı). */
 export function pasif28(state: BattleState, c: Combatant | undefined, ozellik: string): Etki | null {
@@ -41,8 +42,8 @@ export function edictEvents(state: BattleState, emperor: Combatant): BattleEvent
   const p = pasif28(state, emperor, 'edict')?.ferman as { menzilFt: number; kaynak: string } | undefined;
   if (!p || resourceLeft(emperor, p.kaynak) < 1) return [];
   const ally = Object.values(state.combatants).filter((c) => alive(c) && c.id !== emperor.id && c.side === emperor.side && !c.civilian && !isIncapacitated(c.conditions)
-    && ftOf(emperor, c) <= p.menzilFt && !c.effects?.some((e) => e.extraActionOnce))
-    .sort((a, b) => b.attacksPerAction - a.attacksPerAction || ftOf(emperor, a) - ftOf(emperor, b) || a.id.localeCompare(b.id))[0];
+    && ftOf(emperor, c, state) <= p.menzilFt && !c.effects?.some((e) => e.extraActionOnce))
+    .sort((a, b) => b.attacksPerAction - a.attacksPerAction || ftOf(emperor, a, state) - ftOf(emperor, b, state) || a.id.localeCompare(b.id))[0];
   if (!ally) return [];
   return [used(emperor, p.kaynak), fx(ally, { id: `imza:ferman:${emperor.id}`, name: 'Ferman', until: state.round + 1, extraAction: true, extraActionOnce: true, icon: '📜' } as ActiveEffect, emperor)];
 }
@@ -54,7 +55,7 @@ registerAllyHit((state, ctx, rng) => {
   for (const a of Object.values(state.combatants)) {
     if (a.id === t.id || a.side !== t.side || !alive(a) || !canReact(a)) continue;
     const p = pasif28(state, a, 'fate-turned')?.yazgi as { menzilFt: number; kaynak: string } | undefined;
-    if (!p || resourceLeft(a, p.kaynak) < 1 || ftOf(a, t) > p.menzilFt) continue;
+    if (!p || resourceLeft(a, p.kaynak) < 1 || ftOf(a, t, state) > p.menzilFt) continue;
     const heavy = ctx.damage >= Math.max(6, Math.ceil(t.hp / 3)) || ctx.damage >= t.hp || ctx.critical;
     const ans = askReaction(rng, { reactorId: a.id, trigger: 'ally', sourceId: ctx.attacker.id, info: { label: 'Yazgı Değişir', total: ctx.total, ac: ctx.ac, damage: ctx.damage },
       options: [{ id: 'imza-yazgi', name: 'Yazgı Değişir' }], suggested: heavy ? { option: 'imza-yazgi' } : null });
@@ -109,7 +110,7 @@ registerCommandEnd((before, next, events, _cmd, rng) => {
     for (const b of Object.values(next.combatants)) {
       if (b.id === a.id || b.side !== a.side || !alive(b) || !canReact(b)) continue;
       const p = pasif28(next, b, 'undying-verse')?.olumsuz as { menzilFt: number; kaynak: string } | undefined;
-      if (!p || resourceLeft(b, p.kaynak) < 1 || ftOf(b, a) > p.menzilFt) continue;
+      if (!p || resourceLeft(b, p.kaynak) < 1 || ftOf(b, a, next) > p.menzilFt) continue;
       const ans = askReaction(rng, { reactorId: b.id, trigger: 'ally', sourceId: a.id, info: { label: 'Ölümsüz Dize' }, options: [{ id: 'imza-olumsuz-dize', name: 'Ölümsüz Dize' }], suggested: { option: 'imza-olumsuz-dize' } });
       if (ans?.option !== 'imza-olumsuz-dize') continue;
       out.push(used(b, p.kaynak), reactionUsed(b, { id: 'imza-olumsuz-dize', name: 'Ölümsüz Dize' }, 'ally', a.id),
@@ -122,7 +123,7 @@ registerCommandEnd((before, next, events, _cmd, rng) => {
     for (const g of Object.values(next.combatants)) {
       if (g.id === a.id || g.side !== a.side || !alive(g) || !canReact(g) || out.some((e) => e.type === 'reaction_used' && e.actorId === g.id)) continue;
       const p = pasif28(next, g, 'mourning-wrath')?.yas as { menzilFt: number; kaynak: string } | undefined;
-      if (!p || resourceLeft(g, p.kaynak) < 1 || ftOf(g, a) > p.menzilFt) continue;
+      if (!p || resourceLeft(g, p.kaynak) < 1 || ftOf(g, a, next) > p.menzilFt) continue;
       const ans = askReaction(rng, { reactorId: g.id, trigger: 'ally', sourceId: a.id, info: { label: 'Dostunun Yası' }, options: [{ id: 'imza-yas', name: 'Dostunun Yası' }], suggested: { option: 'imza-yas' } });
       if (ans?.option !== 'imza-yas') continue;
       const r = freeRage(g);
@@ -138,14 +139,14 @@ registerCommandEnd((before, next, events, _cmd, rng) => {
       const r = freeRage(c);
       if (r) out.push(r);
       for (const a of Object.values(next.combatants)) {
-        if (a.id === c.id || a.side !== c.side || !alive(a) || ftOf(c, a) > 30) continue;
+        if (a.id === c.id || a.side !== c.side || !alive(a) || ftOf(c, a, next) > 30) continue;
         const m = moraleOn(next) ? moralEv(a, 1, 'toparlama', c.id) : null;
         out.push(m ?? { type: 'temp_hp', targetId: a.id, amount: imzaLevel(c), label: 'Küllerden Doğan' });
       }
     }
     if (had('imza:imza_imparator/undying-throne') && pasif28(next, c, 'undying-throne-allies')) {
       for (const a of Object.values(next.combatants)) {
-        if (a.id === c.id || a.side !== c.side || !alive(a) || ftOf(c, a) > 30) continue;
+        if (a.id === c.id || a.side !== c.side || !alive(a) || ftOf(c, a, next) > 30) continue;
         out.push(fx(a, { id: `imza:olumsuz-taht:${c.id}`, name: 'Ölümsüz Taht', until: next.round + 10, firstRoll: { mode: 'advantage', on: ['attack'] }, icon: '👑' } as ActiveEffect, c));
       }
     }

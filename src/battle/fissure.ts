@@ -42,6 +42,7 @@ import { moveCostFn, occupantAt, terrainAt } from './movement';
 import { registerCommandEnd } from './turnHooks';
 import { zoneSpecOf } from './zones';
 import type { BattleEvent, BattleState, Combatant, SpellZone } from './types';
+import { ftToHex, hexToFt, adjacentHexes } from '../rules/hexScale';
 
 export const FISSURE_VERSION = 50;
 export const fissureOn = (s: Pick<BattleState, 'kuralSurumu'>): boolean => ruleVersion(s) >= FISSURE_VERSION;
@@ -238,13 +239,13 @@ export function executeFissureClimb(s: BattleState, actor: Combatant, cmd: { toF
   if (!Number.isFinite(toFt) || toFt % 5 !== 0 || toFt <= from || toFt > 0) return fail(`Yarıktan tırman: ${from} ft'ten 0 ft'e dek, 5 ft adımla.`);
   if (speedZero(actor.conditions) || effectSpeedZero(actor)) return fail('Hareket edemiyor: hızı 0.');
   if (!actor.pos) return fail('Konum yok.');
-  const climb = ((toFt - from) / 5) * 2;
+  const climb = ftToHex(toFt - from, s) * 2;
   const events: BattleEvent[] = [{ type: 'altitude_changed', targetId: actor.id, altitudeFt: toFt, label: 'yarıkta tırmanma', cost: climb, byId: actor.id }];
   let cost = climb;
   if (toFt === 0) {
     const to = cmd.to;
     if (!to) return fail('Yarıktan çıkmak için bitişik bir zemin altıgeni seç.');
-    if (distance(actor.pos, to) !== 1 || !isInside(to, sizeOf(s))) return fail('Çıkış altıgeni bitişik olmalı.');
+    if (distance(actor.pos, to) !== adjacentHexes(s) || !isInside(to, sizeOf(s))) return fail('Çıkış altıgeni bitişik olmalı.');
     if (fissureAt(s, to)) return fail('Çıkış altıgeni yarık olmamalı.');
     if (occupantAt(s, to, actor.id)) return fail('Çıkış altıgeni dolu.');
     const step = moveCostFn(s, actor)(to, actor.pos);
@@ -353,7 +354,7 @@ export function fissureClimbCommand(s: BattleState, actor: Combatant, foes: Comb
   if (!inFissure(s, actor) || !actor.pos) return null;
   const alt = altitudeOf(actor);
   const left = speedHexes(actor) - actor.movementUsed;
-  const need = (-alt / 5) * 2;
+  const need = ftToHex(-alt, s) * 2;
   if (left >= need + 1) {
     const cost = moveCostFn(s, actor);
     const exits = neighbors(actor.pos, sizeOf(s)).filter((h) => !fissureAt(s, h) && !occupantAt(s, h, actor.id) && cost(h, actor.pos as Offset) !== null
@@ -362,7 +363,7 @@ export function fissureClimbCommand(s: BattleState, actor: Combatant, foes: Comb
     const to = exits.sort((a, b) => near(a) - near(b) || a.row - b.row || a.col - b.col)[0];
     if (to) return { toFt: 0, to };
   }
-  const up = Math.min(-5, alt + Math.floor(left / 2) * 5);
+  const up = Math.min(-5, alt + hexToFt(Math.floor(left / 2), s));
   return up > alt ? { toFt: up } : null;
 }
 

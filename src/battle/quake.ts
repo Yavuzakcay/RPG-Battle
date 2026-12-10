@@ -34,6 +34,7 @@ import { fall } from './fall';
 import { katlarOf, landingFt } from './stand';
 import dikeyData from '../../data/dikey.json';
 import type { BattleEvent, BattleState, Combatant, MapObject, SpellZone } from './types';
+import { ftToHex } from '../rules/hexScale';
 
 type StructSpec = NonNullable<ZoneSpec['structures']>;
 export const QUAKE_VERSION = 50;
@@ -78,7 +79,7 @@ export function collapses(st: Structure, spec: StructSpec): boolean {
 }
 
 /** Çöküş yarıçapı (altıgen): yarı yükseklik / 5 ft, en az 1. */
-export const collapseRadius = (heightFt: number): number => Math.max(1, Math.floor(heightFt / 2 / 5));
+export const collapseRadius = (heightFt: number): number => Math.max(1, Math.floor(ftToHex(heightFt / 2, null)));
 
 /** Çöküşün vuracağı yaratıklar (gövdesinin bir altıgeni yarıçap içinde; dokunulamaz çağrı hariç). */
 export function collapseVictims(s: BattleState, at: Offset, heightFt: number): Combatant[] {

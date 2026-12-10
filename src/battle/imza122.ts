@@ -24,6 +24,7 @@ import { adjustDamage } from '../rules/damage';
 import { rollDice, rollTag, type RollMode, type Rng } from '../rules/dice';
 import type { Ability } from '../rules/abilities';
 import { resourceLeft, type ActiveEffect, type BattleEvent, type BattleState, type Combatant, type ExtraDamage } from './types';
+import { ftToHex } from '../rules/hexScale';
 
 interface SavunmaSporu { kaynak: string; maliyet: number; save: Ability; dc: Ability[]; durum: string; sure: number }
 const SPEC = { id: 'imza-savunma-sporu', name: 'Savunma Sporu' };
@@ -115,7 +116,7 @@ export function harpoonHit(state: BattleState, actor: Combatant, target: Combata
   const others = harpoonedBy(state, actor.id).filter((c) => c.id !== target.id);
   for (const c of others.slice(0, Math.max(0, others.length - cap + 1))) after.push({ type: 'effect_ended', targetId: c.id, effectId: harpoonId(actor.id), name: 'Zıpkın', reason: 'used' });
   after.push({ type: 'effect_added', targetId: target.id, effect: { id: harpoonId(actor.id), name: 'Zıpkın', sourceId: actor.id,
-    leash: { centerId: actor.id, radius: Math.floor(z.tasmaFt / 5) }, endAfterSourceTurn: state.round, until: state.round + 2, zipkin: { by: actor.id, turn }, icon: '🪝' } });
+    leash: { centerId: actor.id, radius: Math.floor(ftToHex(z.tasmaFt, state)) }, endAfterSourceTurn: state.round, until: state.round + 2, zipkin: { by: actor.id, turn }, icon: '🪝' } });
   return { extras: [{ label: 'Zıpkın', rolls: d.rolls, raw: d.total, applied: adj.amount, type: z.tur, note: adj.note }], after };
 }
 
