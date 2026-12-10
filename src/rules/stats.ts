@@ -265,6 +265,11 @@ export function bareScores(sheet: CharacterSheet): Scores {
 export function finalScores(sheet: CharacterSheet): Scores {
   const s = bareScores(sheet);
   // "Skoru en az X yap" etkisi olan itemler (sınır 20'yi aşabilir); şartlı eşya yalnız çıplak puan şartı tutuyorsa (`activeItemNames`).
+  // YAKINDA-SIFIR Tur 4: önce eklenen skor (en çok 20), sonra "en az X".
+  for (const name of activeItemNames(sheet)) {
+    const add = findItem(name).effects.addAbility;
+    if (add) for (const a of ABILITIES) { const v = add[a]; if (v !== undefined && s[a] < 20) s[a] = Math.min(20, s[a] + v); }
+  }
   for (const name of activeItemNames(sheet)) {
     const set = findItem(name).effects.setAbility;
     if (!set) continue;

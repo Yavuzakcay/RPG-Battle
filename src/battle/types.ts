@@ -319,6 +319,14 @@ export interface ActiveEffect {
   jumpFt?: number;
   /** Görev YAKINDA-SIFIR (136 verisi): uzun ve yüksek atlama mesafesine eklenen ft (paket `hiz.ziplamaFt`). */
   jumpPlus136?: number;
+  /** Görev YAKINDA-SIFIR (136 verisi; paket `beceriBonusu`): beceri kontrollerine sabit ek. */
+  skillPlus136?: Record<string, number>;
+  /** Görev YAKINDA-SIFIR Tur 4 (136 verisi; paket `zarEtkisi.iyilestirmeEki`): verdiği büyü/özellik iyileştirmesine sabit ek. */
+  healPlus136?: number;
+  /** YAKINDA-SIFIR Tur 4 (paket `koruma.itmeAzaltFt`): zorla hareket mesafesi bu kadar ft kısalır. */
+  pushShorten136?: number;
+  /** YAKINDA-SIFIR Tur 4 (paket `koruma.carpmaEk`): bu yaratığın ittiği yaratık çarpınca ek ezici hasar (zar) ve ikisi de Prone. */
+  carpmaEk136?: string;
   /** Görev WS92 (92+): canavar atlama özelliği (Standing Leap, Running Leap, Jumper): uzun atlama en az `long` ft (`running`: yalnız koşarak), yerinde yüksek atlama `high` ft, mesafe DEX skoruyla (`dex`). */
   leap?: { long?: number; high?: number; running?: boolean; dex?: boolean };
   /** Kuyruk 19: Compulsion: tur başında bu yönde (AXIAL_DIRECTIONS indeksi; yoksa büyücüden uzağa) yürür. */
@@ -986,6 +994,8 @@ export interface Combatant {
   auraResist?: string[];
   /** Görev P7: aura içinde kurtulmalar dezavantajlı (`syncAuras`). */
   auraSaveDis?: boolean;
+  /** YAKINDA-SIFIR Tur 4 (paket aura `kurtulmaDezavantaji.durumlar`): yalnız bu durumlara karşı kurtarmalar dezavantajlı. */
+  auraSaveDisVs?: string[];
   /** Kuyruk A6 (sürüm 35; `syncAuras`): Silence alanının içinde (Deafened sayılır, sözlü tepki büyüsü yok). */
   silenced?: boolean;
   /** Kuyruk A6 (sürüm 35; Conjure Animals, `syncAuras`): kendi ruh sürüsünün 5 ft içinde (STR save avantajı). */
@@ -1075,6 +1085,8 @@ export interface Combatant {
   pkSelfOnly?: string[];
   /** Kuyruk P11 (paket `buyuDegisimi.ikiz`): Twinned Spell yolu paket kaynağıyla. */
   pkTwin?: { resource?: string; cost: number };
+  /** YAKINDA-SIFIR Tur 4 (paket `buyuDegisimi.ceviklik`): Quickened Spell paket kaynağıyla (`metamagic.quickened` 0); yalnız cantrip (`seviyeli` değilse), okul süzgeci, bu tur saldırıdan sonra. */
+  pkQuick?: { resource?: string; cost: number; cantripOnly: boolean; schools?: string[]; afterAttack?: boolean };
   /** Kuyruk P12 (paket `buyuDegisimi.ikizOkul`, sürüm 43): bu okulun tek hedefli büyüsü iki hedefe (kaynaksız). */
   pkTwinSchool?: string;
   /** Uçuş hızı (ft), yoksa 0. Uçan yaratık lav ve zorlu zeminden etkilenmez. */

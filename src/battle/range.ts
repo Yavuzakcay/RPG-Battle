@@ -13,6 +13,11 @@ import { adjacent3D, k73bOn, separated } from './adjacency';
 import { cageBoxBlock } from './forcecage';
 import { inProtectiveAura } from './ruleVersion';
 import { kanca122On } from './kanca122Surum';
+import { yakindaOn } from './yakindaSurum';
+
+/** Görev YAKINDA-SIFIR Tur 4 (136+, paket `buyuGucu.yakinDezYok`): yanında düşman varken menzilli büyü saldırısı dezavantajsız. */
+const spellNoAdjDis136 = (state: BattleState, c: Combatant): boolean => yakindaOn(state)
+  && !!c.paket?.ozellikler.some((f) => f.ilkeller.some((p) => p.tur === 'buyuGucu' && p.yakinDezYok === true));
 import { matrisOn } from './matrisSurum';
 import { canSeeTarget, knowsWhere } from './sight';
 import { genel96On } from './genel96Surum';
@@ -142,7 +147,7 @@ export function checkReach(
     if (ft > reach.longFt) return fail(`Hedef menzil dışında: ${feetText(d, state)}, en uzak menzil ${reach.longFt} ft.`);
     // Kuyruk 26: 2+ seviye üstten menzilli saldırıda normal menzil uzar (yükseklik katmanı, yüksek zemin anahtarı).
     if (ft > reach.normalFt + rangeBonusFt(state, attacker.pos, target.pos, { a: attacker, t: target }) + stormRangeBonusFt(state, attacker.pos, target.pos)) sources.push({ effect: 'disadvantage', reason: 'Uzun menzil' });
-    if (enemyAdjacent(state, attacker) && !(reach.noAdjacentDis && kanca122On(state))) sources.push({ effect: 'disadvantage', reason: 'Yanında düşman (menzilli saldırı)' });
+    if (enemyAdjacent(state, attacker) && !(reach.noAdjacentDis && kanca122On(state)) && !(reach.spell && spellNoAdjDis136(state, attacker))) sources.push({ effect: 'disadvantage', reason: 'Yanında düşman (menzilli saldırı)' });
     // Gece kuyruğu 2 (K28 ortak): şiddetli rüzgâra karşı menzilli saldırı (Game Master: rüzgâr şiddeti; kural sürümü 7).
     if (againstStrongWind(state, attacker.pos, target.pos)) sources.push({ effect: 'disadvantage', reason: 'Şiddetli rüzgâra karşı' });
   }

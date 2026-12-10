@@ -40,7 +40,7 @@ import { isIncapacitated, type Height } from '../rules/conditions';
 import type { Offset } from '../rules/hex';
 import { rollD20, rollDie, rollTag, type Rng } from '../rules/dice';
 import type { DiceMode } from '../rules/manualDice';
-import { SKILLS, skillBonus, type Skill } from '../rules/skills';
+import { skillBonus, type Skill } from '../rules/skills';
 import { activeItemNames, armorProficient, deriveStats, raceResistances, type CharacterSheet, type Scores } from '../rules/stats';
 import { armor, getClass, getMonster, getRace, items, spells, weapons, type Lineage, type Monster, type ReactionMechanic } from '../data';
 import { lineageOf, lineageSpells, raceDarkvision } from '../rules/lineage';
@@ -56,7 +56,7 @@ import { celestialFeatures, withCelestial } from './celestial';
 import { withMorale } from './morale';
 import { karadulFeatures, withKaradul } from './karadul';
 import { imzaFeatures, imzaId, isImza, withImza } from './imza';
-import { itemBag, itemStat136, mergeBags, paketBag, weaponProps136, type PaketBag, type WeaponProps136 } from './paket/bag';
+import { itemBag, itemSpells136, itemStat136, mergeBags, paketBag, weaponProps136, type PaketBag, type WeaponProps136 } from './paket/bag';
 import { YAKINDA_VERSION } from './yakindaSurum';
 import { paketInitAdv, withPaket } from './paket/core';
 import { withMonsterTraits } from './monsterTraits';
@@ -259,18 +259,19 @@ function combatantFromSheet0Items(
   // KANCA-122 (A1b): eşya özelliğine bağlı silah (122+ savaşta isabet ilkelleri yalnız onunla; `featWeaponOk`).
   const ib = itemBag(activeItemNames(sheet), defaultRuleVersion(), (n) => (bindableItem(n) ? boundWeaponId(sheet, n) : undefined));
   const c1 = ib ? { ...c0, paket: mergeBags(c0.paket, ib.bag), resources: { ...c0.resources, ...ib.resources } } : c0;
-  // Görev YAKINDA-SIFIR (136+): eşya güçlerinin büyü DC'si / büyü saldırısı ve beceri ekleri (`buyuGucu`, `beceriBonusu`).
+  // Görev YAKINDA-SIFIR (136+): eşya güçlerinin büyü DC'si / büyü saldırısı (`buyuGucu`; beceri ekleri süren etkiyle, `passiveBody`).
   const st = defaultRuleVersion() >= YAKINDA_VERSION && ib ? itemStat136(ib.bag) : null;
-  const skills136 = st && Object.keys(st.skills).length
-    ? { ...c1.skills, ...Object.fromEntries(Object.entries(st.skills).filter(([k]) => k in SKILLS).map(([k, n]) => [k, skillBonus(c1, k as Skill) + n])) } : null;
   const wp = st ? weaponProps136(ib?.bag) : [];
-  const c2 = wp.length ? { ...c1, weaponOptions: c1.weaponOptions.map((o) => withWeaponProps136(o, c1, wp)) } : c1;
+  const c2a = wp.length ? { ...c1, weaponOptions: c1.weaponOptions.map((o) => withWeaponProps136(o, c1, wp)) } : c1;
+  // Tur 4 (`zarEtkisi.yanElDegistirici`): yan el saldırısının hasarına artı yetenek değiştiricisi (Two-Weapon Fighting yoksa).
+  const c2 = st?.offhand && !featEffects(sheetFeats(sheet)).offhandModifier && c2a.offHandOption
+    ? { ...c2a, offHandOption: withOffhandMod136(c2a.offHandOption) } : c2a;
   const c = !st ? c2 : {
     ...c2,
     ...(st.dc && c1.spellSaveDc !== null ? { spellSaveDc: c1.spellSaveDc + st.dc } : {}),
     ...(st.atk && c1.spellAttack !== null ? { spellAttack: c1.spellAttack + st.atk } : {}),
-    ...(skills136 ? { skills: skills136 } : {}),
-    ...(st.adv.length ? { effects: [...(c1.effects ?? []), { id: `pk136-beceri:${opts.id}`, name: 'Eşya', sourceId: opts.id, checkAdvSkill: st.adv.filter((k) => k in SKILLS).map((skill) => ({ skill })) } as ActiveEffect] } : {}),
+    // Eşya gücünün verdiği büyüler (`buyuVer`): bilinen büyülere (cantrip sınırsız; seviyeliler yuvayla).
+    ...(itemSpells136(ib?.bag, c2.spellNames).length ? { spellNames: [...c2.spellNames, ...itemSpells136(ib?.bag, c2.spellNames)] } : {}),
   };
   // Görev KARAR104 (A10): silah eşyasının bağlı silahı (yalnız 104+ savaşta kullanılır: `k104Alt`, `k104` işareti).
   const p = itemParts(activeItemNames(sheet), opts.id, (n) => (bindableItem(n) ? boundWeaponId(sheet, n) : undefined));
@@ -1164,6 +1165,15 @@ function arcanumPicks(sheet: CharacterSheet): string[] {
   return out;
 }
 
+
+/** YAKINDA-SIFIR Tur 4: yan el seçeneğinin hasarına artı yetenek değiştiricisi (yalnız "XdY±N" biçiminde; eksi değiştirici eklenmez). */
+function withOffhandMod136(o: AttackOption): AttackOption {
+  const m = /^(\d+d\d+)([+-]\d+)?$/.exec(o.damage);
+  const mod = o.abilityMod ?? 0;
+  if (!m || mod <= 0) return o;
+  const flat = Number(m[2] ?? 0) + mod;
+  return { ...o, damage: `${m[1]}${flat > 0 ? '+' : ''}${flat === 0 ? '' : flat}` };
+}
 
 /**
  * Görev YAKINDA-SIFIR (136+): eşya silahının özellik değişimi (`silahOzelligi`; bağlı silahın seçeneklerine, sürüm seçenekleri dahil):

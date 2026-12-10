@@ -20,6 +20,9 @@ export interface PkSans {
   kind: 'muhur' | 'zorla' | 'yenile';
   /** P9 yenile: iki zar, iyisi. */
   twice?: boolean;
+  /** YAKINDA-SIFIR Tur 4 (zarYenile `mod: arti`): başarısız zara sabit ek (yalnız başarıya çevirecekse) ya da zar. */
+  plus?: number;
+  plusDie?: string;
   /** Testi atan, sahibin dostu (kendisi dahil) mi düşmanı mı. */
   foe: boolean;
   on: On[];
@@ -65,7 +68,9 @@ export function paketSansOf(state: BattleState, c: Combatant): PkSans[] {
       const k = p.kaynak as { id: string } | undefined;
       if (k && (h.resources[resKey(h, k.id)] ?? 0) <= 0) continue;
       const on = ((p.testler as string[] | undefined) ?? ['saldiri', 'kurtulma', 'kontrol']).map((x) => ON[x] as On);
+      const arti = p.mod === 'arti' ? p.miktar : undefined;
       out.push({ holderId: h.id, kind: 'yenile', foe: false, on, label: (p.ad as string | undefined) ?? f.ad, ...(p.mod === 'ikiAtSec' ? { twice: true } : {}),
+        ...(typeof arti === 'number' ? { plus: arti } : typeof arti === 'string' && arti ? { plusDie: arti } : {}),
         ...(tepki ? { reaction: true } : {}), ...(k ? { resource: resKey(h, k.id) } : {}) });
     }
     if (h.economy.reaction || h.reactionLocked) continue;
@@ -90,6 +95,12 @@ export function paketChances(c: Combatant, on: On): ExtraDie[] {
   }
   for (const s of c.pkSans ?? []) {
     if (!s.on.includes(on)) continue;
+    if (s.kind === 'yenile' && (s.plus !== undefined || s.plusDie)) {
+      // Tur 4: başarısız zara ek (sabit: yalnız başarıya çevirecekse; zar: atılır, tutarsa kaynak harcanır).
+      const common = { label: s.label, sign: 1 as const, holderId: s.holderId, ...(s.reaction ? { reaction: true } : {}), ...(s.resource ? { resource: s.resource } : {}) };
+      out.push(s.plusDie ? { ...common, die: s.plusDie, reroll: 'onFail' } : { ...common, die: `+${s.plus}`, reroll: 'plus', rerollBonus: s.plus });
+      continue;
+    }
     if (s.kind === 'yenile') {
       out.push({ label: s.label, die: s.twice ? '2d20↑' : 'd20', sign: 1, reroll: 'd20', ...(s.twice ? { rerollMode: 'advantage' as const } : {}), holderId: s.holderId,
         ...(s.reaction ? { reaction: true } : {}), ...(s.resource ? { resource: s.resource } : {}) });

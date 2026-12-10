@@ -242,10 +242,13 @@ function zoneSyncEvents(state: BattleState): BattleEvent[] {
 
 // ------------------------------------------------------------------ her hasarda yarılama (Gölge Kayması)
 
-registerDamageReduceHook((target, applied, rng) => {
+registerDamageReduceHook((target, applied, rng, damageType) => {
   if (applied <= 0 || !canReact(target)) return null;
   for (const r of refs(target, (p) => p.tur === 'tepki' && p.olay === 'hasarAlinca' && p.etki === 'yariya')) {
     if (!canPay(target, r.p)) continue;
+    // YAKINDA-SIFIR Tur 4 (yalnız 136 verisi `turler` taşır): yalnız bu hasar türlerinde.
+    const turler = r.p.turler as string[] | undefined;
+    if (turler?.length && !(damageType && turler.includes(damageType))) continue;
     const opt = { id: `p113:${usedKey(r.feat.key, r.i)}`, name: nameOf(r) };
     const ans = askReaction(rng, { reactorId: target.id, trigger: 'damaged', info: { damage: applied, label: opt.name }, options: [opt], suggested: { option: opt.id } });
     if (ans?.option !== opt.id) continue;

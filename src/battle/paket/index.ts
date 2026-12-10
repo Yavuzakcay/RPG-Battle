@@ -156,6 +156,8 @@ function targetsOf(state: BattleState, c: Ctx): Combatant[] | string {
     case 'olaydaki': {
       const v = c.manual ? t : c.hit;
       if (!v || v.life === 'dead') return 'Hedef yok.';
+      // Tur 4: menzil verilmişse olaydaki yaratık o kadar ft içinde olmalı (uzaktan ıskalayana karşılık).
+      if (p.menzilFt !== undefined && !within(state, a, v, menzil)) return `${menzil} ft içinde olmalı.`;
       return [v];
     }
     case 'vurulanCevresi': {
@@ -217,6 +219,8 @@ function failExtras(state: BattleState, c: Ctx, targetId: string): BattleEvent[]
   if (p.basarisizAc !== undefined) body.ac = flatNum(p.basarisizAc, a);
   if (p.basarisizKonsDez === true) body.concDis = true;
   if (p.basarisizSaldiriDez === true) body.attackDis = {};
+  // YAKINDA-SIFIR Tur 4: hız çarpanı (yarı / durur).
+  if (typeof p.basarisizHizCarpan === 'number') body.speedMult = p.basarisizHizCarpan;
   if (Object.keys(body).length) {
     const until = untilOf(state, { tur: 'x', sure: p.basarisizSure ?? 1 });
     out.push({ type: 'effect_added', targetId: t.id, effect: { ...body, id: `${effId(c.feat.key, c.i, a.id)}:fx`, name: nameOf(c), sourceId: a.id, ...until } as ActiveEffect });
@@ -265,8 +269,13 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
         if (p.tur === 'gecicCan') { const n = amount(p.miktar, a, rng); if (n > 0) out.push({ type: 'temp_hp', targetId: t.id, amount: n, label: name }); }
         if (p.tur === 'iyilestirme') {
           if (t.life === 'dead') continue;
+          // YAKINDA-SIFIR Tur 4: sen hariç; yalnız yaralı ve en az 1 canı olan.
+          if (p.haricKendi === true && t.id === a.id) continue;
+          if (p.yalnizYarali === true && (t.hp <= 0 || t.hp >= t.maxHp)) continue;
           // Kuyruk K70 (sürüm 54): Beacon of Hope altındaki hedefe en yüksek değer (tek kural `healMax.ts`).
-          const n = Math.max(0, Math.min(beaconMax(state, t, formul(p.miktar, a), BEACON_K70_VERSION) ?? amount(p.miktar, a, rng), t.maxHp - t.hp));
+          // YAKINDA-SIFIR Tur 4: iyileştirme eki (`healPlus136`).
+          const plus = Math.max(0, ...(a.effects ?? []).map((e) => e.healPlus136 ?? 0));
+          const n = Math.max(0, Math.min((beaconMax(state, t, formul(p.miktar, a), BEACON_K70_VERSION) ?? amount(p.miktar, a, rng)) + plus, t.maxHp - t.hp));
           out.push({ type: 'healed', actorId: a.id, targetId: t.id, label: name, amount: n, targetHpAfter: t.hp + n });
           for (const d of (p.durumKaldir as string[] | undefined) ?? []) if (t.conditions.includes(d)) out.push({ type: 'condition_ended', targetId: t.id, condition: d, reason: name });
         }
@@ -371,6 +380,8 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
       if (p.direncler) body.resist = p.direncler;
       if (p.ekHasar !== undefined) { body.hitDie = formul(p.ekHasar, a); if (p.hasarTuru && p.hasarTuru !== 'silah') body.hitType = p.hasarTuru; }
       if (p.saldiriAvantaji) body.attackAdv = true;
+      // YAKINDA-SIFIR (136 verisi): biçimin erişim eki.
+      if (typeof p.erisimFt === 'number') body.reachPlus = p.erisimFt;
       out.push(effect(a, { ...body, icon: '✦' } as Partial<ActiveEffect>, formId(a.id, p.id as string)));
       if (p.gecicCan !== undefined) { const n = amount(p.gecicCan, a, rng); if (n > 0) out.push({ type: 'temp_hp', targetId: a.id, amount: n, label: name }); }
       return out;
@@ -401,6 +412,13 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
         // P6: verilen süre yüzeyin veri süresinin yerine (kalıcı: süresiz).
         if (ev.type === 'zone_created' && s0 !== undefined) { const { until: _u, ...z } = ev.zone; evs.push({ ...ev, zone: s0 === 'kalici' ? z : { ...z, until: state.round + s0 - 1 } }); } else evs.push(ev);
       }
+      // YAKINDA-SIFIR Tur 4 (136+): büyülü karanlık (Darkness büyüsünün alan kuralıyla: yoğun örtü, ışıkları kapatır; konsantrasyonsuz).
+      if (p.karanlik === true && yakindaOn(state)) {
+        let n = 1;
+        while ((state.map.zones ?? []).some((z) => z.id === `pk-karanlik:${a.id}:${n}`)) n++;
+        evs.push({ type: 'zone_created', zone: { id: `pk-karanlik:${a.id}:${n}`, spellId: 'darkness', name, casterId: a.id, side: a.side, dc: 0, slotLevel: 2, hexes,
+          ...(s0 === undefined ? { until: state.round + 9 } : s0 === 'kalici' ? {} : { until: state.round + s0 - 1 }) } });
+      }
       // P6: zemin etkisi (satır içi kurallı alan: tur başı/sonu/giriş, kurtulma, hasar, durum, zorlu arazi).
       const zaman = (p.zaman as string[] | undefined) ?? [];
       if (zaman.length || p.zorluArazi || p.hasar !== undefined || p.durum !== undefined || p.iyilestir !== undefined) {
@@ -422,6 +440,14 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
     case 'ekSaldiri': {
       const api = strikeApi();
       if (!api) return 'Saldırı yok.';
+      // Görev YAKINDA-SIFIR Tur 4 (136+): olaydaki yaratığa (ıskalayan saldırgana karşılık; özelliğin silahıyla, `bag: silahsiz` Unarmed Strike).
+      if (val<string>(p, 'hedef') === 'olaydaki' && yakindaOn(state)) {
+        const foe = c.hit;
+        if (!foe || !alive(foe) || foe.side === a.side) return 'Hedef yok.';
+        const wopt = c.feat.silah ? a.weaponOptions.find((o) => o.weaponId === c.feat.silah && !o.ranged) : undefined;
+        if (!api.can(state, a.id, foe.id, wopt)) return 'Hedef erişimde değil.';
+        return api.strike(state, a.id, foe.id, rng, wopt);
+      }
       if (val<string>(p, 'hedef') === 'dost') {
         const ally = c.manual && c.targetId ? state.combatants[c.targetId] : undefined;
         if (!ally || !alive(ally) || ally.side !== a.side || ally.id === a.id) return 'Bir dost seç.';
@@ -862,7 +888,7 @@ registerHitHook((state, actor, target, ctx, rng) => {
     if (p.tur === 'zarDegistir') { const x = diceChange(state, actor, target, feat, p, i, ctx, rng); if (x) { extras.push(x.extra); marks.push(...x.marks); } return; }
     if (p.tur !== 'ekHasar') return;
     const s = val<string>(p, 'saldiri');
-    const okKind = s === 'hepsi' || (s === 'buyu' ? ctx.spell : !ctx.spell && (s === 'silah' || (s === 'yakin' && ctx.melee) || (s === 'menzilli' && ctx.ranged)));
+    const okKind = s === 'hepsi' || (s === 'buyu' ? ctx.spell : !ctx.spell && (s === 'silah' || (s === 'yakin' && ctx.melee) || (s === 'menzilli' && ctx.ranged) || (s === 'firlatma' && !!ctx.thrown)));
     const bagli = v136 && p.bagli === true;
     if (bagli && !fired.has(feat.key)) return;
     if (!okKind || !kosulOk(state, actor, p, target, ctx.advantage, ctx.critical) || (!bagli && !canPay(actor, p)) || (p.turdaBir && usedThisTurn(state, actor, feat.key, i))) return;

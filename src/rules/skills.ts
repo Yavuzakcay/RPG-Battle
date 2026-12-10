@@ -69,7 +69,7 @@ export interface SkillUser {
   /** Görev F: pasif özellik işaretleri (Remarkable Athlete: Athletics avantajı). */
   traits?: string[];
   /** Görev B5: süren etkiler (Enhance Ability: seçilen yetenekte kontrollere avantaj). */
-  effects?: Array<{ checkAdv?: Ability[]; checkDis?: Ability[] }>;
+  effects?: Array<{ checkAdv?: Ability[]; checkDis?: Ability[]; skillPlus136?: Record<string, number> }>;
 }
 
 /** Normal bonus: yetkinlik varsa kayıtlı toplam, yoksa yetenek değiştiricisi. */
@@ -83,7 +83,9 @@ export function primalStrength(who: SkillUser, skill: Skill): boolean {
 }
 
 export function skillBonus(who: SkillUser, skill: Skill): number {
-  const normal = plainBonus(who, skill);
+  // Görev YAKINDA-SIFIR (136 verisi): süren etkinin beceri eki (paket `beceriBonusu`; etki yalnız 136+ savaşta oluşur).
+  const plus = (who.effects ?? []).reduce((n, e) => n + (e.skillPlus136?.[skill] ?? 0), 0);
+  const normal = plainBonus(who, skill) + plus;
   // Primal Knowledge: aynı yetkinlikle, yetenek değiştiricisi yerine STR.
   return primalStrength(who, skill) ? normal - who.modifiers[SKILLS[skill].ability] + who.modifiers.str : normal;
 }

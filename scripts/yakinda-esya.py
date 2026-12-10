@@ -132,7 +132,8 @@ def main():
     for iid, alan in ESYA.items():
         e = esya[iid]
         for k, v in alan.items():
-            e[k] = v
+            # Sözlük alanları birleşir (eşyanın `effects`'i gibi); diğerleri yerini alır.
+            e[k] = {**e[k], **v} if isinstance(v, dict) and isinstance(e.get(k), dict) else v
     txt = json.dumps(j, ensure_ascii=False, indent=1)
     open(YOL, 'w', encoding='utf-8').write(txt)
     print(f"s136: {len(G)} güç ({sayac['calisir']} çalışır, {sayac['kismi']} kısmi), {len(EK)} taban farkı, {len(ESYA)} eşya alanı")

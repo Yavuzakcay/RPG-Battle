@@ -262,7 +262,9 @@ export function healDice(actor: Combatant, expr: string, rng: Rng): number {
 
 /** Disciple of Life: slotla yapılan iyileştirme büyüsüne 2 + slot seviyesi. */
 export const healBonus = (actor: Combatant, slotLevel: number | null): number =>
-  has(actor, 'disciple-of-life') && slotLevel ? 2 + slotLevel : 0;
+  (has(actor, 'disciple-of-life') && slotLevel ? 2 + slotLevel : 0)
+  // YAKINDA-SIFIR Tur 4 (136 verisi; paket `zarEtkisi.iyilestirmeEki`, Kök Tutuşu Yüzüğü): her iyileştirme büyüsüne sabit ek.
+  + Math.max(0, ...(actor.effects ?? []).map((e) => e.healPlus136 ?? 0));
 
 /** Blessed Healer: slotla başkasını iyileştirince büyücü 2 + slot seviyesi HP kazanır (olay ya da boş). */
 export function healSelfAfter(actor: Combatant, slotLevel: number | null, healedOthers: boolean, label: string): BattleEvent[] {
