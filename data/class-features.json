@@ -1287,6 +1287,7 @@
     "rogue:thieves-cant": {
       "type": "passive",
       "status": "none",
+      "story": true,
       "note": "Savaş dışı (hikâye): gizli dil; savaşta mekanik karşılığı yok."
     },
     "rogue:cunning-action": {

@@ -1,5 +1,5 @@
 {
-  "_aciklama": "Canavar tepkileri (Görev R1; SRD 5.2.1 canavar blokları, 'Reactions'). Anahtar canavar kimliği (data/monsters.json); her tepkinin kimliği '<canavar>:<tepki>'. Mekanik türleri data/types.ts ReactionMechanic. 'status': ok (tam), partial (kısmen; 'note' eksik kısmı söyler), none (oyunda çalışmıyor; 'note' nedeni). Canavar verisi değiştirilmez; desteklenen tepkiler canavarın 'unsupported' notundan sayılmaz.",
+  "_aciklama": "Canavar tepkileri (Görev R1; SRD 5.2.1 canavar blokları, 'Reactions'). Anahtar canavar kimliği (data/monsters.json); her tepkinin kimliği '<canavar>:<tepki>'. Mekanik türleri data/types.ts ReactionMechanic. 'status': ok (tam), partial (kısmen; 'note' eksik kısmı söyler), none (tepki yolunda yok; 'note' nedeni; 'baskaYol' varsa başka yoldan çalışır: 'yetenek' canavar yeteneği, 'alarm' alarm gürültüsü). Canavar verisi değiştirilmez; desteklenen tepkiler canavarın 'unsupported' notundan sayılmaz.",
   "monsters": {
     "bandit-captain": [
       { "id": "bandit-captain:parry", "name": "Parry", "status": "ok", "kind": "parry", "acBonus": 2, "melee": true, "note": "Silah tutarken yakın dövüş isabetinde o saldırıya AC +2" }
@@ -56,16 +56,16 @@
       { "id": "giant-octopus:ink-cloud", "name": "Ink Cloud", "status": "ok", "note": "Hasar alınca (su altında): 10 ft küp yoğun örtü 10 tur, yüzme hızı kadar uzaklaşır (1/Day, srdK19)", "kind": "ink", "pool": "giant-octopus:ink", "uses": 1, "sizeFt": 10, "on": "damaged" }
     ],
     "ochre-jelly": [
-      { "id": "ochre-jelly:split", "name": "Split", "status": "none", "note": "Tepki listesinde yok; Split srdK19 anahtarıyla canavar yeteneği olarak çalışır (src/battle/monsterAbilities.ts, data/canavar-yetenekleri.json)" }
+      { "id": "ochre-jelly:split", "name": "Split", "status": "none", "baskaYol": "yetenek", "note": "Tepki listesinde yok; Split srdK19 anahtarıyla canavar yeteneği olarak çalışır (src/battle/monsterAbilities.ts, data/canavar-yetenekleri.json)" }
     ],
     "black-pudding": [
-      { "id": "black-pudding:split", "name": "Split", "status": "none", "note": "Tepki listesinde yok; Split srdK19 anahtarıyla canavar yeteneği olarak çalışır (src/battle/monsterAbilities.ts, data/canavar-yetenekleri.json)" }
+      { "id": "black-pudding:split", "name": "Split", "status": "none", "baskaYol": "yetenek", "note": "Tepki listesinde yok; Split srdK19 anahtarıyla canavar yeteneği olarak çalışır (src/battle/monsterAbilities.ts, data/canavar-yetenekleri.json)" }
     ],
     "nalfeshnee": [
       { "id": "nalfeshnee:pursuit", "name": "Pursuit", "status": "ok", "note": "120 ft içinde gördüğü bir düşman hareketli turunu bitirince ona 10 ft içindeki boş altıgene ışınlanır (srdK19)", "kind": "pursuit", "rangeFt": 120 }
     ],
     "shrieker-fungus": [
-      { "id": "shrieker-fungus:shriek", "name": "Shriek", "status": "none", "note": "Savaşta mekanik etkisi yok (300 ft duyulan çığlık)" }
+      { "id": "shrieker-fungus:shriek", "name": "Shriek", "status": "none", "baskaYol": "alarm", "note": "Tepki listesinde değil: kural sürümü 136+ alarm gürültüsü olarak çalışır (bir yaratık 30 ft içine girince 300 ft duyulan çığlık uyuyan/habersiz grupları uyandırır; src/battle/alarm.ts, data/alarm.json shriek)" }
     ],
     "rust-monster": [
       { "id": "rust-monster:reflexive-antennae", "name": "Reflexive Antennae", "status": "ok", "note": "Yakın dövüş isabetinde saldıranın silahına Antennae: DEX 11 ya da silah saldırılarına −1 (birikir, −5'te durur; srdK19)", "kind": "antennae", "dc": 11 }

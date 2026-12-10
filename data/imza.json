@@ -710,10 +710,10 @@
       "tr": "Gök Rehberi",
       "en": "Sky Guide"
      },
-     "status": "planli",
+     "status": "calisir",
      "description": {
-      "tr": "Arcana becerisinde ustasın. Yıldızlı gecede dinlenmek partinin cesaretini artırır.",
-      "en": "You gain Arcana proficiency. Resting under stars lifts the party."
+      "tr": "Arcana becerisinde ustasın. Açık havada kamp dinlenmesi bütün partiye +1 Moral verir (Moral açıkken).",
+      "en": "You gain Arcana proficiency. A camp rest in the open air gives the whole party +1 Morale (with Morale on)."
      }
     },
     {
@@ -995,10 +995,10 @@
       "tr": "Gece Şiiri",
       "en": "Night Verse"
      },
-     "status": "planli",
+     "status": "calisir",
      "description": {
-      "tr": "Dinlenirken şiir okursun, dostlarının Motivasyonu daha çok yenilenir.",
-      "en": "Your poetry at rest restores more heart."
+      "tr": "Kamp dinlenmesinde şiir okursun: dostların +1 Moral kazanır (Moral açıkken; han zaten doldurur).",
+      "en": "You recite at a camp rest: your allies gain +1 Morale (with Morale on; an inn already fills it)."
      }
     },
     {

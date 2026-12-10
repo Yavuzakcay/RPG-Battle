@@ -27,12 +27,15 @@ export type ChoiceField = (typeof CHOICE_FIELDS)[number];
 
 interface ClassRules { [key: string]: ChangeRule | Record<string, ChangeRule> | undefined; secenek?: Record<string, ChangeRule> }
 const RULES = (data as { siniflar: Record<string, ClassRules> }).siniflar;
+/** Görev YAKINDA-SIFIR: türe/soya bağlı seçimler (sınıftan bağımsız; High Elf cantrip'i). */
+const TUR = (data as { tur?: { secenek?: Record<string, ChangeRule> } }).tur?.secenek ?? {};
 
 /** Sınıf seçim değişimine bağlı mı (verisi var mı). */
 export const choicesBound = (classId: string): boolean => RULES[classId] !== undefined;
 
 /** Anahtarın kuralı (yazılmayan: yalnız eklenir). `secenek:<anahtar>` featureChoices anahtarıdır. */
 export function ruleFor(classId: string, key: string): ChangeRule {
+  if (key.startsWith('secenek:tur:')) return Object.entries(TUR).find(([p]) => key.slice('secenek:'.length).startsWith(p))?.[1] ?? {};
   const r = RULES[classId];
   if (!r) return {};
   if (key.startsWith('secenek:')) {

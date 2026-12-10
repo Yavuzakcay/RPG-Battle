@@ -2,6 +2,31 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## YAKINDA-SIFIR: göstermelik özellik kalmayacak (2026-12-10; kural sürümü 136, kayıt sürümü aynı)
+
+- **Ölçüt:** `src/data/gostermelik.ts` (envanter `npx vite-node scripts/yakinda-envanter.ts` → `harita/belgeler/YAKINDA-ENVANTER.md`).
+  Göstermelik = kartta/listede görünüp oyunda karşılığı olmayan kayıt (oluşturucunun "yakında" etiketi, `planli`/`calismiyor`,
+  büyüde `unsupported`, Dungeondex "Yalnız açıklama"/"Game Master işler", günlükte "ek etki uygulanmadı"). Kısmi serbest; hikâye /
+  savaş dışı kartta öyle yazdığı için göstermelik değil. Başlangıç: 538 göstermelik (katalog eşyası 423, alt sınıf 79, canavar eki 19,
+  eşya 11, canavar tepkisi 3, soy 2, sınıf 1).
+- **Kural sürümü 136** (`src/battle/yakindaSurum.ts` `YAKINDA_VERSION`, `yakindaOn`): bu görevin bütün sürümlü mekaniği bu tek sabitle;
+  135 ve altı kayıt/replay aynen.
+- **Tur 1 (alt sınıf, sınıf, soy, canavar tepkisi; 538 → 453):**
+  - İmza ve Karadul özellikleri motorda çalışıyordu (`imza.ts` eylem/pasif, Karadul kancaları) ama kayıtta `effect` yoktu, oluşturucu
+    "yakında" diyordu: `bindImzaMechanics` (`src/data/index.ts`) imza özelliğine eylem türünü `data/imza.json` `eylemler`'den bağlar;
+    Karadul'a `effect` veride. Yalnız görünüm (kaynak çipleri de görünür); sürümsüz.
+  - Ozan Gece Şiiri ve Astrolog Gök Rehberi `planli` → `calisir`: Moral açıkken (Serüven `moralSistemi`) kamp dinlenmesinde
+    (`src/journey/moral.ts` `imzaRestGain`, sayılar `data/moral.json` `imzaDinlenme`) şair dostlara +1, astrolog açık havada (yeraltı,
+    Derinlikler, hapishane hariç) bütün partiye +1 Moral. **Yorum:** "dinlenme" = kamp (yarım) dinlenmesi; han zaten doldurur.
+  - Shrieker Fungus "Shriek" tepkisi (136): 30 ft içine giren yaratık 300 ft'lik alarm gürültüsü (`alarm.ts`, `data/alarm.json`
+    `shriek`). **Yorum:** SRD tepkisi oyunda tepki hakkı değil, alarm gürültüsü. Split (Ochre Jelly, Black Pudding) canavar yeteneği
+    yolundan çalışıyordu: tepki kaydında `baskaYol` (göstermelik sayılmaz).
+  - High Elf "Cantrip değiştirme": oluşturucuda soy cantrip'i (Prestidigitation) Wizard cantrip listesinden seçilebilir
+    (`lineageSwapKey`, `featureChoices`), Serüven'de uzun dinlenmede değiştirilir (`data/secim-degisim.json` `tur`). **Yorum:** SRD'deki
+    "uzun dinlenmede değiştir" Serüven seçim değişimi kuralıyla.
+  - Rock Gnome "Mekanik aletler" savaş dışı (`status: off`, kartta "savaş dışı"); Rogue Thieves' Cant `story` (Dungeondex rozeti
+    "Savaş dışı", oluşturucuda "Hikâye").
+
 ## RENKLI-KADIM-DENGE-2: renkli ejderha boss satırlarının ikinci turu, Kolay listeleri (2026-12-10; kural ve kayıt sürümü aynı)
 
 - **Kapsam:** yalnız `data/sim-boss.json` (eşlikçi listesi ve harita) ve sim aracı; SRD canavar verisi, efsanevi veri ve gem dosyaları

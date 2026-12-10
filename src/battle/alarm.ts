@@ -20,6 +20,7 @@ import { passivePerception } from './stealth';
 import { applyEvents } from './reduce';
 import type { BattleEvent, BattleState, Combatant, Command, CommandContext, SleepGroup } from './types';
 import { hexToFt, adjacentFt, type HexScaleSrc } from '../rules/hexScale';
+import { yakindaOn } from './yakindaSurum';
 
 export const ALARM = data;
 const ft = (a: Offset, b: Offset, S: HexScaleSrc) => hexToFt(distance(a, b), S);
@@ -87,6 +88,19 @@ function noises(before: BattleState, after: BattleState, events: BattleEvent[], 
       const o = before.map?.objects?.find((x) => x.id === e.objectId) ?? after.map?.objects?.find((x) => x.id === e.objectId);
       if (o && OBJECTS[o.kind]?.door) out.push({ at: o.at, ft: ALARM.noise.doorBreakFt, label: 'kapı kırıldı' });
       if (o?.kind === 'powderKeg' && houseRule(after, 'barutPatlama')) out.push({ at: o.at, ft: ALARM.noise.explosionFt, label: 'patlama' });
+    }
+  }
+  // Görev YAKINDA-SIFIR (136): Shrieker Fungus çığlığı (SRD tepkisi: bir yaratık 30 ft içine girer); alarm gürültüsü.
+  if (yakindaOn(after)) {
+    const S = ALARM.shriek;
+    for (const sh of Object.values(after.combatants)) {
+      if (!sh.pos || sh.hp <= 0 || !sh.monsterId || !S.canavarlar.includes(sh.monsterId)) continue;
+      const near = Object.values(after.combatants).some((c) => {
+        const was = before.combatants[c.id]?.pos;
+        if (c.id === sh.id || !c.pos || c.hp <= 0 || (was && was.col === c.pos.col && was.row === c.pos.row)) return false;
+        return ft(c.pos, sh.pos as Offset, after) <= S.tetikFt && (!was || ft(was, sh.pos as Offset, after) > S.tetikFt);
+      });
+      if (near) out.push({ at: sh.pos, ft: S.sesFt, label: 'çığlık' });
     }
   }
   return out;

@@ -395,7 +395,8 @@
         "spells": [
           {
             "name": "Prestidigitation",
-            "level": 1
+            "level": 1,
+            "degistir": "Wiz"
           },
           {
             "name": "Detect Magic",
@@ -414,10 +415,10 @@
               "tr": "Cantrip değiştirme",
               "en": "Cantrip swap"
             },
-            "status": "none",
+            "status": "ok",
             "note": {
-              "tr": "Uzun dinlenmede Prestidigitation yerine başka bir Wizard cantrip'i seçme henüz oyunda yok",
-              "en": "Swapping Prestidigitation for another Wizard cantrip on a long rest is not in the game yet"
+              "tr": "Prestidigitation yerine başka bir Wizard cantrip'i oluşturucuda seçilir; Serüven'de uzun dinlenmeden sonra değiştirilebilir",
+              "en": "Another Wizard cantrip can be picked in place of Prestidigitation in the builder; in an Adventure it can be changed after a long rest"
             }
           }
         ],
@@ -542,10 +543,10 @@
               "tr": "Mekanik aletler",
               "en": "Clockwork devices"
             },
-            "status": "none",
+            "status": "off",
             "note": {
-              "tr": "Prestidigitation'la küçük mekanik alet yapma (en çok 3) henüz oyunda yok",
-              "en": "Building tiny clockwork devices with Prestidigitation (up to 3) is not in the game yet"
+              "tr": "Savaş dışı: Prestidigitation'la 10 dakikada küçük mekanik alet (Ateş Yakıcı, Müzik Kutusu, Kurmalı Oyuncak; en çok 3) yapma; savaşta mekanik karşılığı yok, Game Master anlatır",
+              "en": "Out of combat: building a tiny clockwork device (Fire Starter, Music Box, Clockwork Toy; up to 3) with 10 minutes of Prestidigitation; no combat mechanics, the Game Master narrates"
             }
           }
         ],

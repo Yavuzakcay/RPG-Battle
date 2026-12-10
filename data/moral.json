@@ -6,7 +6,7 @@
     "yariOran": 0.5, "yariCeza": 1, "yariYetenekler": ["wis", "cha"],
     "ucteBirOran": 0.3334, "ucteBirDezavantaj": ["Frightened", "Charmed"]
   },
-  "cokmus": { "saldiriAvantaj": true },
+  "imzaDinlenme": {"not": "Görev YAKINDA-SIFIR: imza alt sınıfların dinlenme güçleri (Serüven kamp dinlenmesi = uzun dinlenme). Gece Şiiri (Şair Koleji 3+): kamp dinlenmesinde öbür dostlara +geceSiiri (han zaten doldurur); Gök Rehberi (Astrolog 3+): açık havada (`kapali` sayfaları dışında; imza.json kapaliOrtam.bolgeler ile aynı) kamp dinlenmesinde bütün partiye +gokRehberi. Birden çok Şair/Astrolog birikmez.", "geceSiiri": 1, "gokRehberi": 1, "seviye": 3, "sair": "imza_sair", "astrolog": "imza_astrolog", "kapali": ["derinlikler", "yeralti", "hapishane"]}, "cokmus": { "saldiriAvantaj": true },
   "bunalmis": { "hizCarpani": 0.5 },
   "zafer": { "odul": 1, "cokmusOdul": 2 },
   "moralToparlamaEylem": { "miktar": 1, "menzilFt": 30, "ekBonus": { "ozellikler": ["bard:bardic-inspiration", "cleric:channel-divinity"], "miktar": 1 } },

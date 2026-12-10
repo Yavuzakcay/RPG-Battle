@@ -13,7 +13,7 @@ const GIANT_STATUS: Record<NonNullable<Lineage['giant']>, 'ok' | 'partial'> = {
 };
 
 /** Seçili soyun bu seviyedeki yetenekleri ("Drow: Faerie Fire"), notlarıyla. */
-export function lineageAbilityList(sheet: Pick<CharacterSheet, 'raceId' | 'lineageId' | 'level'>): LineageAbility[] {
+export function lineageAbilityList(sheet: Pick<CharacterSheet, 'raceId' | 'lineageId' | 'level' | 'featureChoices'>): LineageAbility[] {
   const W = t().builder.wiz;
   const giant = Object.fromEntries(Object.entries(GIANT_STATUS).map(([k, status]) => [k, { status, ...(W.giantNote[k] ? { note: W.giantNote[k] } : {}) }]));
   return lineageAbilities(sheet, getLang(), { notInGame: W.notInGame, offCombat: W.offCombat, giant: giant as never });

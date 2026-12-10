@@ -236,7 +236,7 @@ s = 'imza_astrolog'
 sub(s, 'warlock', 'Astrolog', 'Astrologer', 'Yıldızlardan yazgı okuyan', 'Reads and bends fate from the stars', [
     F('expanded', 3, 'Genişletilmiş büyüler', 'Expanded Spells', 'Işık, ay ve kehanet büyüleri listene eklenir.', 'Light, moon and divination spells join your list.'),
     F('star-reading', 3, 'Yıldız Falı', 'Star Reading', 'Bir dostuna uğur, bir düşmanına uğursuzluk getir: ilk zarı daha iyi ya da daha kötü gelir.', 'Bring luck to an ally or ill luck to a foe: their first roll goes better or worse.'),
-    F('sky-guide', 3, 'Gök Rehberi', 'Sky Guide', 'Arcana becerisinde ustasın. Yıldızlı gecede dinlenmek partinin cesaretini artırır.', 'You gain Arcana proficiency. Resting under stars lifts the party.', 'planli'),
+    F('sky-guide', 3, 'Gök Rehberi', 'Sky Guide', 'Arcana becerisinde ustasın. Açık havada kamp dinlenmesi bütün partiye +1 Moral verir (Moral açıkken).', 'You gain Arcana proficiency. A camp rest in the open air gives the whole party +1 Morale (with Morale on).', 'calisir'),
     F('fate-turned', 6, 'Yazgı Değişir', 'Fate Turned', 'Bir dostuna isabet eden saldırıyı iskaya çevirirsin; karşılığında sonraki turunda vurmak zorlaşır.', 'Turn a hit on an ally into a miss; your own attacks suffer next turn.'),
     F('comet', 10, 'Kuyruklu Yıldız', 'Comet', 'Açık havada gökten yıldız düşür: alandakiler ışıkla yanar. Kapalı yerde çalışmaz.', 'Under open sky, call down a star: all in the area burn with light.'),
     F('seal-of-fate', 14, 'Yazgı Mührü', 'Seal of Fate', 'Açık havada bir düşmanın yazgısını mühürle: ona vurmak kolaylaşır, o ise zor kurtulur.', 'Under open sky, seal a foe’s fate: easier to hit, harder to resist.'),
@@ -314,7 +314,7 @@ s = 'imza_sair'
 sub(s, 'bard', 'Şair Koleji', 'College of Poets', 'Övgüyle kaldıran, hicivle sarsan', 'Lifts with praise, shakes with satire', [
     F('verse', 3, 'Mısra', 'Verse', 'Bir dize söyle: dostuna dayanıklılık ve umut verir, düşmanı sözlerinle sarsar; direnemezse hasar görür ve bir sonraki saldırısını kötü yapar.', 'Speak a verse: an ally gains resilience and heart, or a foe is shaken, taking damage and fumbling its next attack.'),
     F('pens-power', 3, 'Kalemin Gücü', "Pen's Power", 'İki becerinde daha usta olursun.', 'You gain two more skill proficiencies.'),
-    F('night-verse', 3, 'Gece Şiiri', 'Night Verse', 'Dinlenirken şiir okursun, dostlarının Motivasyonu daha çok yenilenir.', 'Your poetry at rest restores more heart.', 'planli'),
+    F('night-verse', 3, 'Gece Şiiri', 'Night Verse', 'Kamp dinlenmesinde şiir okursun: dostların +1 Moral kazanır (Moral açıkken; han zaten doldurur).', 'You recite at a camp rest: your allies gain +1 Morale (with Morale on; an inn already fills it).', 'calisir'),
     F('refrain', 6, 'Nakarat', 'Refrain', 'Dizen ikinci bir kişiye de ulaşır, ama etkisi daha zayıftır.', 'Your verse reaches a second target, more weakly.'),
     F('undying-verse', 14, 'Ölümsüz Dize', 'Undying Verse', 'Bir dostun ölecekken dizenle ayakta kalır.', 'An ally about to fall stays up with your verse.'),
     F('master-poet', 14, 'Usta Şair', 'Master Poet', 'Bir mısra için artık ilham zarı harcamazsın (kısa dinlenmede bir kez).', 'Once per short rest a verse costs no inspiration.'),

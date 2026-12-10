@@ -9,5 +9,6 @@
   "aiHide": true,
   "patrolPauseRounds": 1,
   "kegMinFoes": 2,
-  "noise": { "thunderFt": 100, "doorBreakFt": 60, "explosionFt": 120 }
+  "noise": { "thunderFt": 100, "doorBreakFt": 60, "explosionFt": 120 },
+  "shriek": { "not": "Görev YAKINDA-SIFIR (kural sürümü 136): SRD 5.2.1 Shrieker Fungus Shriek (tepki: bir yaratık 30 ft içine girince 300 ft duyulan çığlık). Oyunda alarm gürültüsüdür: uyuyan/habersiz grupları uyandırır. Turda bir kez (tepki).", "canavarlar": ["shrieker-fungus"], "tetikFt": 30, "sesFt": 300 }
 }
