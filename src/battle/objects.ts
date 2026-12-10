@@ -42,6 +42,8 @@ import { p12On } from './paket/p12surum';
 import type { AttackOption, BattleEvent, BattleState, Combatant, Command, MapObject, ObjectAction, ObjectKind, ObjectState } from './types';
 import { te99On } from './te99Surum';
 import { kapsam103On } from './kapsam103Surum';
+import { yakindaOn } from './yakindaSurum';
+import { a2Of } from './ridersA2';
 // Görev KALE-DONGU-DUZELT: kapı koruması kayıtla (`kaleKapi.ts` `registerGateGuard`); doğrudan içe aktarma döngü kuruyordu.
 import { moduleSlots } from './moduleHooks';
 
@@ -184,7 +186,15 @@ export function executeAttackObject(state: BattleState, actor: Combatant, object
   // Kuyruk 19 (srdK19 Siege Monster): nesnelere ve yapılara çift hasar.
   const dealt = (r.hit ? r.damage?.total ?? 0 : 0) * (actor.traits?.includes('siege-monster') ? 2 : 1);
   const roll = { d20: r.d20.kept, total: r.total, ac: def.ac, hit: r.hit };
-  return finish(state, damageObjectEvents(state, obj, dealt, option.damageType ?? 'bludgeoning', actor.id, `${actor.name}: ${option.label}`, rng, 0, roll));
+  const evs = damageObjectEvents(state, obj, dealt, option.damageType ?? 'bludgeoning', actor.id, `${actor.name}: ${option.label}`, rng, 0, roll);
+  // Görev YAKINDA-SIFIR (136): "If the target is a flammable object that isn't being worn or carried, it starts burning" (Hurl Flame):
+  // yıkılmayan yanıcı nesnenin altıgeni alev yüzeyi olur.
+  if (r.hit && yakindaOn(state) && OBJECTS[obj.kind]?.flammable && a2Of(state, actor.monsterId, option.label)?.tutustur && !evs.some((e) => e.type === 'object_destroyed')) {
+    const s1 = applyEvents(state, evs);
+    const lit = surfaceEvent(s1, 'fire', [obj.at], actor.id, actor.side);
+    evs.push(lit, ...elementReactionEvents(applyEvents(s1, [lit]), 'fire', [obj.at], actor.id, `${actor.name}: ${option.label}`, rng));
+  }
+  return finish(state, evs);
 }
 
 /** Kuyruk 36: doğaçlama silah saldırısı (STR değiştiricisi; yetkinlik eklenmez). */

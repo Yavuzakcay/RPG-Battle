@@ -23,6 +23,8 @@ export function withStatus(c: Combatant, ch: Pick<SavedCharacter, 'sheet' | 'sta
   return { ...c, hp: Math.max(1, s.hp), resources: { ...c.resources, ...s.resources }, spellSlots: [...s.slots], ...(s.exhaustion ? { exhaustion: s.exhaustion } : {}),
     // Görev KARAR104-KALAN: likantrop laneti savaşa taşınır (savaşta 104+ dönüşüm; 103'te etkisiz işaret).
     ...(s.lanet?.likantrop && !c.effects?.some((e) => e.lycanthropy) ? { effects: [...(c.effects ?? []), { id: 'likantropi', name: `Likantropi (${s.lanet.likantrop})`, sourceId: '', until: 1_000_000, lycanthropy: s.lanet.likantrop }] } : {}),
+    // Görev YAKINDA-SIFIR (136): dinlenme laneti ve hastalık savaşa etki olarak taşınır (Remove Curse / zehir iyileştirmesi kaldırır).
+    ...carriedCurse(c, s),
     // Kuyruk K48: kayıtlı Moral (savaş başında kural kapalıysa `withMorale` siler).
     ...(s.moral !== undefined ? { moral: s.moral } : {}),
     // Görev SAKATLIK-S2: kayıtlı sakatlıklar savaşçıya (etkileri savaş başında `withSakatlikMarks`; kural kapalıyken etkisiz durur).
@@ -32,6 +34,26 @@ export function withStatus(c: Combatant, ch: Pick<SavedCharacter, 'sheet' | 'sta
     ...(c.hitDice ? { hitDice: c.hitDice.pool ? mcImpl().battleHitDice(ch.sheet, s) : { ...c.hitDice, left: Math.max(0, ch.sheet.level - s.hitDiceSpent) } } : {}),
     // Görev MC3: çoklu sınıfın ayrı Pact havuzu kayıtlı durumdan.
     ...(c.pactSlots ? { pactSlots: { ...c.pactSlots, left: Math.min(c.pactSlots.max, s.pactSlots ?? c.pactSlots.max) } } : {}) };
+}
+
+/** Görev YAKINDA-SIFIR (136): kayıtlı lanet/hastalık → savaşçı etkisi (zehir: Poisoned) ve hastalığın azalttığı azami HP. */
+export const CURSE_EFFECT = 'lanet:dinlenme';
+export const DISEASE_EFFECT = 'hastalik';
+function carriedCurse(c: Combatant, s: CharacterStatus): Partial<Combatant> {
+  const out: Partial<Combatant> = {};
+  const fx = [...(c.effects ?? [])];
+  if (s.dinlenmeLaneti && !fx.some((e) => e.restCurse)) {
+    fx.push({ id: CURSE_EFFECT, name: `Lanet: dinlenme yok (${s.dinlenmeLaneti.kaynak})`, sourceId: '', until: 1_000_000, curse: true,
+      restCurse: { ...(s.dinlenmeLaneti.kisa ? { kisa: true } : {}), ...(s.dinlenmeLaneti.uzun ? { uzun: true } : {}) } });
+  }
+  if (s.hastalik && !fx.some((e) => e.hastalik)) {
+    const { ad, dc, zar } = s.hastalik;
+    fx.push({ id: DISEASE_EFFECT, name: `${ad}: zehir`, sourceId: '', until: 1_000_000, hastalik: { ad, dc, zar } });
+    if (!c.conditions.includes('Poisoned')) out.conditions = [...c.conditions, 'Poisoned'];
+    if (s.hastalik.hpAzalma > 0) out.maxHp = Math.max(1, c.maxHp - s.hastalik.hpAzalma);
+  }
+  if (fx.length !== (c.effects ?? []).length) out.effects = fx;
+  return out;
 }
 
 /** Savaşa girebilir mi: ölü ya da 0 HP'deki karakter önce dinlenmeli (ölü diriltilmeli). */
@@ -50,6 +72,18 @@ function moralResult(c: Combatant, prev: CharacterStatus): Pick<CharacterStatus,
   if (c.moralMax === undefined) return prev.moral !== undefined ? { moral: prev.moral, ...(prev.moralOlum ? { moralOlum: true } : {}) } : {};
   const moral = Math.max(0, c.moral ?? 0);
   return { moral, ...(moral <= 0 && c.life !== 'dead' ? { dead: true, moralOlum: true } : {}) };
+}
+
+/** Görev YAKINDA-SIFIR (136): savaşçının lanet/hastalık etkisi → kayıt (etki kalktıysa kayıttan da kalkar). */
+function curseResult(c: Combatant, prev: CharacterStatus): Pick<CharacterStatus, 'dinlenmeLaneti' | 'hastalik'> {
+  const rc = c.effects?.find((e) => e.restCurse);
+  const hs = c.effects?.find((e) => e.hastalik);
+  const sick = hs?.hastalik && c.conditions.includes('Poisoned') && c.life !== 'dead';
+  return {
+    ...(rc?.restCurse && c.life !== 'dead' ? { dinlenmeLaneti: { ...(rc.restCurse.kisa ? { kisa: true as const } : {}), ...(rc.restCurse.uzun ? { uzun: true as const } : {}),
+      kaynak: prev.dinlenmeLaneti?.kaynak ?? rc.name.split(':')[0] ?? rc.name } } : {}),
+    ...(sick && hs?.hastalik ? { hastalik: { ...hs.hastalik, hpAzalma: prev.hastalik?.hpAzalma ?? 0 } } : {}),
+  };
 }
 
 /** Biten savaştan karakterlerin yeni durumu (sahibi karakterin kimliği olan oyuncu savaşçıları). */
@@ -99,6 +133,8 @@ export function applyBattleResult(characters: SavedCharacter[], state: BattleSta
         const turned = !!kind && (c.offFloor === 'likantrop' || c.hp <= 0) ? { donustu: true as const } : {};
         return kind ? { lanet: { likantrop: kind, ...(prev.lanet?.donustu ? { donustu: true as const } : {}), ...turned } } : prev.lanet ? { lanet: { ...prev.lanet } } : {};
       })(),
+      // Görev YAKINDA-SIFIR (136): savaş sonunda süren dinlenme laneti ve Poisoned sürdükçe hastalık karaktere yazılır.
+      ...curseResult(c, prev),
       // Görev SAKATLIK-S2: savaşta yazılan sakatlıklar kalıcı (ölen, likantrop dönüşen dahil: G10, G11); savaşçıda kayıt yoksa önceki.
       ...((): Partial<CharacterStatus> => {
         const list = c.sakatliklar ?? prev.sakatliklar;

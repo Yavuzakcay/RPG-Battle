@@ -11,6 +11,7 @@ import { omegaNoHealDropped } from './gemImzaCore';
 import { hexToFt } from '../rules/hexScale';
 import { gucOf } from './katalog109Data';
 import { karar104On } from './karar104Surum';
+import { yakindaOn } from './yakindaSurum';
 import { ws92On } from './ws92Surum';
 import data from '../../data/canavar-ekleri-a2.json';
 import type { Ability } from '../rules/abilities';
@@ -64,6 +65,16 @@ export interface A2Spec {
    */
   splash?: { radiusFt: number; pushFt: number; prone?: boolean };
   dropConc?: boolean;
+  /** Görev YAKINDA-SIFIR (136): bilgi eki (Sprite Heart Sight: hedefin duyguları günlüğe; `map_note`). */
+  bilgi?: 'duygu';
+  /** Görev YAKINDA-SIFIR (136): dinlenme laneti (Rakshasa Cursed Touch, Incubus Restless Touch); `kaynakOlunce`: kaynak düşünce biter. */
+  dinlenmeLaneti?: { kisa?: boolean; uzun?: boolean; kaynakOlunce?: boolean };
+  /** Görev YAKINDA-SIFIR (136): uzun dinlenmeye bağlı hastalık (Otyugh Bite; savaş sonunda Poisoned sürüyorsa karaktere). */
+  hastalik?: { ad: string; dc: number; zar: string };
+  /** Görev YAKINDA-SIFIR (136): Humanoid bu saldırıyla 0 HP'ye düşerse ölümünde bu canavar olarak kalkar (Vampire Bite). */
+  vampirTohumu?: string;
+  /** Görev YAKINDA-SIFIR (136): giyilmeyen yanıcı nesneye isabet onu tutuşturur (Hurl Flame; `objects.ts`). */
+  tutustur?: boolean;
   tur: string;
   /** Görev WS92: bu kural sürümünden itibaren (yoksa A2'den beri). */
   surum?: number;
@@ -81,6 +92,17 @@ export function a2Of(state: Pick<BattleState, 'kuralSurumu'>, monsterId: string 
   const a = k ? { ...(a0 ?? {}), ...k } as A2Spec : a0;
   // Görev WS92: sonradan eklenen ek, kaydındaki kural sürümünden önceki savaşta yok sayılır (`surum`).
   return a && (a.surum ?? 0) > ruleVersion(state) ? undefined : a;
+}
+
+/**
+ * Görev YAKINDA-SIFIR: saldırının eki motorda bağlı mı (A2/katalog eki, katalog alan bırakma ya da save eki). Bağlıysa günlük
+ * "ek etki uygulanmadı" demez (`ui/log.ts` `riderPart`); kalan kısım veride `kalan`.
+ */
+export function riderHandled(state: Pick<BattleState, 'kuralSurumu'>, monsterId: string | undefined, attackName: string): boolean {
+  if (!monsterId) return false;
+  if (a2Of(state, monsterId, attackName)) return true;
+  const g = gucOf(state, monsterId) as { alanBirak?: Record<string, unknown>; saveEk?: Record<string, unknown> } | undefined;
+  return !!(g?.alanBirak?.[attackName] || g?.saveEk?.[attackName]);
 }
 
 /** İsabette ek hasar (rider `extra`'sına eklenir); sürüm 30 altında aynen döner. */
@@ -131,6 +153,34 @@ function lycanthropyEvents(state: BattleState, actor: Combatant, target: Combata
   return out;
 }
 
+/** Görev YAKINDA-SIFIR (136): hedefin görünen duygusu (Heart Sight; durumlardan ve candan). */
+function emotionOf(t: Combatant): string {
+  if (t.conditions.includes('Frightened')) return 'korku';
+  if (t.conditions.includes('Charmed')) return 'hayranlık';
+  if (t.hp <= 0) return 'çaresizlik';
+  if (t.hp * 2 <= t.maxHp) return 'acı ve öfke';
+  return 'kararlılık';
+}
+
+function yakindaA2Events(state: BattleState, actor: Combatant, target: Combatant, a: A2Spec): BattleEvent[] {
+  const out: BattleEvent[] = [];
+  if (a.bilgi === 'duygu') out.push({ type: 'map_note', text: `${actor.name}, ${target.name} adlı yaratığın duygularını okur: ${emotionOf(target)}.` });
+  if (a.dinlenmeLaneti && target.life !== 'dead' && !target.effects?.some((e) => e.restCurse && (e.restCurse.uzun || !a.dinlenmeLaneti?.uzun))) {
+    const l = a.dinlenmeLaneti;
+    out.push({ type: 'effect_added', targetId: target.id, effect: { id: `lanet:dinlenme:${actor.id}`, name: `${actor.name}: lanet (dinlenme yok)`, sourceId: actor.id,
+      until: state.round + 1_000_000, curse: true, restCurse: { ...(l.kisa ? { kisa: true } : {}), ...(l.uzun ? { uzun: true } : {}) },
+      ...(l.kaynakOlunce ? { endsIfSourceDown: true } : {}), icon: '☠' } as ActiveEffect });
+  }
+  if (a.hastalik && target.hp > 0 && PARTY_LIKE(target) && !target.effects?.some((e) => e.hastalik)) {
+    out.push({ type: 'effect_added', targetId: target.id, effect: { id: 'hastalik', name: `${a.hastalik.ad}: zehir`, sourceId: actor.id, until: state.round + 1_000_000, hastalik: { ...a.hastalik } } });
+  }
+  if (a.vampirTohumu && target.hp <= 0 && target.life !== 'dead' && humanoid(target) && !target.effects?.some((e) => e.vampir)) {
+    out.push({ type: 'effect_added', targetId: target.id, effect: { id: 'vampir', name: `${actor.name}: vampir ısırığı`, sourceId: actor.id, until: state.round + 1_000_000,
+      vampir: { canavar: a.vampirTohumu, tur: state.round } } });
+  }
+  return out;
+}
+
 /** Zırhlı mı (yaklaşım: canavar giydiği zırh sayılmaz; karakterde AC > 10 + DEX). */
 const armored = (c: Combatant): boolean => PARTY_LIKE(c) && c.ac > 10 + (c.modifiers?.dex ?? 0);
 
@@ -147,6 +197,8 @@ export function a2Events(state: BattleState, actor: Combatant, target: Combatant
   const label = `${actor.name}: ${attackName}`;
   const key = `a2:${monsterId}:${attackName}:${actor.id}`;
   if (a.lanet && karar104On(state)) out.push(...lycanthropyEvents(state, actor, target, a.lanet, rng));
+  // Görev YAKINDA-SIFIR (136): bilgi, dinlenme laneti, hastalık işareti, vampir tohumu (0 HP'de de).
+  if (yakindaOn(state)) out.push(...yakindaA2Events(state, actor, target, a));
   // 0 HP'de tetiklenen (bu saldırı düşürdüyse): ölüm ya da Stable + durumlar.
   if (target.hp <= 0) {
     const z = a.zeroHp;

@@ -26,6 +26,20 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
     "uzun dinlenmede değiştir" Serüven seçim değişimi kuralıyla.
   - Rock Gnome "Mekanik aletler" savaş dışı (`status: off`, kartta "savaş dışı"); Rogue Thieves' Cant `story` (Dungeondex rozeti
     "Savaş dışı", oluşturucuda "Hikâye").
+- **Tur 2 (canavar ekleri; 453 → 434):** günlük "ek etki uygulanmadı" yalnız bağlanmamış ekte (`ridersA2.ts` `riderHandled`: A2/katalog
+  eki, katalog alan bırakma, save eki; `ui/log.ts` `riderPart`). Yeni A2 ekleri (veride `surum: 136`):
+  - Rakshasa Cursed Touch / Incubus Restless Touch: dinlenme laneti (`restCurse` etkisi, Remove Curse kaldırır; savaş sonunda
+    `CharacterStatus.dinlenmeLaneti`, sonraki savaşa etki olarak taşınır; `characterRest.ts` kısa/uzun dinlenme işlemez). **Yorum:**
+    Incubus'un "24 saat"i ilk uzun dinlenmede biter; "incubus ölünce" savaşta `endsIfSourceDown` (Incapacitated olunca da biter).
+  - Otyugh Bite: Poisoned sürdükçe hastalık (`CharacterStatus.hastalik`; uzun dinlenmede CON 15: başarısız azami HP −1d10, başarı
+    biter; sonraki savaşta Poisoned + düşük azami HP).
+  - Vampire Bite: ısırıkla 0 HP'ye düşen Humanoid ölürse sonraki turun başında vampirin tarafında Vampire Spawn (`lycanthrope.ts`
+    `vampireRiseEvents`; işaret ölümde kalır, iyileşince biter). **Yorum:** "gömülür ve gün batımında kalkar" savaşa sıkıştırıldı.
+  - Sprite Heart Sight: save başarısızsa duygular günlüğe (`map_note`; hizalanma savaş verisinde yok, kısmi).
+  - Aboleth Dominate Mind: Charmed + taraf değiştirme + hasar alınca WIS 16 tekrar (kısmi: 60 ft sınırı, telepati yok).
+  - Barbed/Horned Devil Hurl Flame: yanıcı nesneye isabet (`attack_object`) altıgenini alev yüzeyi yapar (`objects.ts`).
+  - Likantrop eklerindeki "0 HP'de dönüşme yok" notu bayattı (KARAR104-KALAN uyguluyor): düzeltildi. `riders.test.ts`'in "uygulanmadı"
+    sınaması A2 öncesi sürüme (103) taşındı; güncel sürümde bağlı ek "uygulanmadı" demez.
 
 ## RENKLI-KADIM-DENGE-2: renkli ejderha boss satırlarının ikinci turu, Kolay listeleri (2026-12-10; kural ve kayıt sürümü aynı)
 

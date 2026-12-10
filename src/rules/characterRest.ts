@@ -11,7 +11,7 @@ import { lineageOf } from './lineage';
 import { featResources } from './backgrounds';
 import { itemResources, rechargeItems } from './itemCharges';
 import { getClass } from '../data';
-import { rollDice } from './dice';
+import { rollDice, seededRng } from './dice';
 import { classResources, depotStart, rechargeResources, resourceDef } from './classFeatures';
 import { longRest, shortRest, type RestState } from './rest';
 import { MAX_EXHAUSTION, exhaustionAfterLongRest } from './exhaustion';
@@ -70,17 +70,47 @@ export interface CharacterStatus {
    * uygulanır). Kısa/uzun dinlenme ve diriltme silmez; yalnız tapınak tedavisi (S3: büyüler). Yoksa yazılmaz (eski kayıt aynı).
    */
   sakatliklar?: SakatlikKaydi[];
+  /**
+   * Görev YAKINDA-SIFIR (136): canavar laneti (Rakshasa Cursed Touch: kısa + uzun dinlenme işlemez; Incubus Restless Touch: kısa
+   * dinlenme işlemez, ilk uzun dinlenmede biter: SRD 24 saat). Savaşta Remove Curse kaldırır (sonraki savaşa etki olarak taşınır).
+   */
+  dinlenmeLaneti?: { kisa?: true; uzun?: true; kaynak: string };
+  /**
+   * Görev YAKINDA-SIFIR (136): Otyugh Bite zehri (SRD 5.2.1): her uzun dinlenmede CON save; başarısızlık azami HP'yi zar kadar
+   * düşürür (zehir sürdükçe), başarı zehri ve azalmayı bitirir. Savaşta Poisoned olarak taşınır; zehri savaşta iyileştirmek bitirir.
+   */
+  hastalik?: { ad: string; dc: number; zar: string; hpAzalma: number };
 }
 
 /** Görev SAKATLIK-S2: sakatlıkların azami HP'den düşürdüğü toplam (dinlenme bu sınırın üstüne iyileştirmez). */
 export const sakatlikHp = (s: Pick<CharacterStatus, 'sakatliklar'> | undefined): number =>
   (s?.sakatliklar ?? []).reduce((n, r) => n + (r.hp ?? 0), 0);
-const capHp = (hp: number, sheet: CharacterSheet, s: CharacterStatus): number =>
-  (s.sakatliklar?.length ? Math.min(hp, Math.max(1, fullStatus(sheet).hp - sakatlikHp(s))) : hp);
+const capHp = (hp: number, sheet: CharacterSheet, s: CharacterStatus): number => {
+  // Görev YAKINDA-SIFIR (136): hastalığın azalttığı azami HP de dinlenme sınırı.
+  const cut = sakatlikHp(s) + (s.hastalik?.hpAzalma ?? 0);
+  return s.sakatliklar?.length || cut > 0 ? Math.min(hp, Math.max(1, fullStatus(sheet).hp - cut)) : hp;
+};
+
+/** Tohumlu zar, dizgeden (FNV-1a): zarsız çağrıda aynı durum aynı sonuç. */
+function seededFrom(key: string): Rng {
+  let h = 2166136261;
+  for (let i = 0; i < key.length; i++) h = Math.imul(h ^ key.charCodeAt(i), 16777619);
+  return seededRng(h >>> 0);
+}
+
+/** Görev YAKINDA-SIFIR (136): uzun dinlenmede hastalık save'i (CON; kâğıdın save bonusu). Döner: yeni hastalık (yoksa bitti). */
+export function diseaseAfterLongRest(sheet: CharacterSheet, h: NonNullable<CharacterStatus['hastalik']>, rng: Rng): CharacterStatus['hastalik'] {
+  const d20 = rollDice('1d20', rng).total;
+  if (d20 + (deriveStats(sheet).saves.con ?? 0) >= h.dc) return undefined;
+  return { ...h, hpAzalma: h.hpAzalma + rollDice(h.zar, rng).total };
+}
 
 /** Kuyruk K48: Moral alanları olduğu gibi taşınır (yoksa yazılmaz; eski kayıt aynı). */
-const moralPart = (s: CharacterStatus): Pick<CharacterStatus, 'moral' | 'moralOlum' | 'lanet' | 'sakatliklar'> =>
+const moralPart = (s: CharacterStatus): Pick<CharacterStatus, 'moral' | 'moralOlum' | 'lanet' | 'sakatliklar' | 'dinlenmeLaneti' | 'hastalik'> =>
   ({ ...(s.moral !== undefined ? { moral: s.moral } : {}), ...(s.moralOlum ? { moralOlum: true as const } : {}),
+    // Görev YAKINDA-SIFIR (136): lanet ve hastalık dinlenmelerde kalır (uzun dinlenme kendi kuralıyla değiştirir).
+    ...(s.dinlenmeLaneti ? { dinlenmeLaneti: { ...s.dinlenmeLaneti } } : {}),
+    ...(s.hastalik ? { hastalik: { ...s.hastalik } } : {}),
     // Görev KARAR104 (A4): lanet işareti dinlenmelerde kalır.
     ...(s.lanet ? { lanet: { ...s.lanet } } : {}),
     // Görev SAKATLIK-S2: sakatlıklar dinlenmelerde kalır.
@@ -224,6 +254,8 @@ export function shortRestStatus(sheet: CharacterSheet, status: CharacterStatus |
   const s = currentStatus(sheet, status);
   // GENEL-SAVAS-DENETIM G1 (SRD 5.2.1 s. 187): kısa dinlenmeye başlamak için en az 1 HP; 0 HP'de hiçbir kazanç yok.
   if (s.dead || s.hp < 1) return { status: s, rolls: [], healed: 0 };
+  // Görev YAKINDA-SIFIR (136): lanetli karakter kısa dinlenmeden yararlanamaz (Rakshasa, Incubus).
+  if (s.dinlenmeLaneti?.kisa) return { status: s, rolls: [], healed: 0 };
   const r0 = isMultiSheet(sheet) ? mcImpl().shortRest(sheet, s, restState(sheet, s), dice, rng, byDie) : { ...shortRest(restState(sheet, s), dice, rng), spentBy: undefined };
   // Görev WIZARD: Arcane Recovery (kaynak `arcaneRecovery`, uzun dinlenmede bir kez): toplamı seviyenin yarısını (yukarı)
   // aşmayan, 6. seviyenin altındaki slotlar en yüksekten başlayarak. Görev B93: oyuncu seçer ya da ertelerse kullanılmaz.
@@ -330,7 +362,18 @@ export function longRestStatus(sheet: CharacterSheet, status: CharacterStatus | 
   const s = currentStatus(sheet, status);
   if (s.dead) return s;
   if (s.hp <= 0 && zeroHp === 'srd') return { ...s, hp: 1 };
+  // Görev YAKINDA-SIFIR (136): Rakshasa laneti: uzun dinlenmeden de yararlanamaz.
+  if (s.dinlenmeLaneti?.uzun) return s;
   const r = longRest(restState(sheet, s));
+  // Hastalık (Otyugh): dinlenme sonunda CON save; Incubus laneti (yalnız kısa) ilk uzun dinlenmede biter (SRD 24 saat, yorum).
+  const sick = s.hastalik ? diseaseAfterLongRest(sheet, s.hastalik, rng ?? seededFrom(`${sheet.name}|hastalik|${s.hastalik.hpAzalma}|${s.hp}`)) : undefined;
+  const after: CharacterStatus = { ...s, ...(sick ? { hastalik: sick } : {}) };
+  if (!sick) delete after.hastalik;
+  delete after.dinlenmeLaneti;
+  return longRestFrom(sheet, after, r, rng);
+}
+
+function longRestFrom(sheet: CharacterSheet, s: CharacterStatus, r: ReturnType<typeof longRest>, rng?: Rng): CharacterStatus {
   return {
     hp: capHp(r.hp, sheet, s), hitDiceSpent: sheet.level - r.hitDiceLeft, slots: r.spellSlots, slotMax: s.slotMax ?? [], resourceMax: s.resourceMax ?? {}, hpMax: s.hpMax ?? r.hp,
     // Görev MC3: ayrı Pact havuzu uzun dinlenmede dolar.

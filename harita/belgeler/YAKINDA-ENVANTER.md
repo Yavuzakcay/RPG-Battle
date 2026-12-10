@@ -10,7 +10,7 @@ savaş günlüğünde "ek etki uygulanmadı". **Kısmi** serbesttir (bir parças
 
 ## Özet
 
-Toplam kayıt: 836 · göstermelik **453** · kısmi 194 · hikâye 39 · savaş dışı 150
+Toplam kayıt: 757 · göstermelik **434** · kısmi 134 · hikâye 39 · savaş dışı 150
 
 | Kategori | göstermelik | kısmi | hikâye | savaş dışı |
 |---|---|---|---|---|
@@ -18,7 +18,7 @@ Toplam kayıt: 836 · göstermelik **453** · kısmi 194 · hikâye 39 · savaş
 | Sınıf özelliği (SRD) | 0 | 2 | 1 | 0 |
 | Eşya (SRD / donanım) | 11 | 0 | 0 | 149 |
 | Katalog eşyası özelliği | 423 | 104 | 0 | 0 |
-| Canavar saldırı eki | 19 | 78 | 0 | 0 |
+| Canavar saldırı eki | 0 | 18 | 0 | 0 |
 | Tür soyu eki | 0 | 0 | 0 | 1 |
 
 Tam çalışan kayıtlar listelenmez (büyü: 339 büyüden `unsupported` 0; feat, Invocation, silah ustalığı: göstermelik 0).
@@ -471,33 +471,7 @@ Uygulama yöntemi: Paket ilkeli (eşya `paket.s136` katmanı, kural sürümü 13
 | twins-of-night-and-day-night | Twin of Night: Tek Uyum (`twins-of-night-and-day-night#3`) |  | motor bir eşyayı tek silaha bağlar (KARAR104 A10): ikizler iki ayrı kayıt, her biri kendi uyumunu ister (KANCA-122 D'de değişmedi; iki silahı tek uyumla bağlayan eşya modeli yok) |
 | bukrek-fang | Bükrek Fang: Kum Duyusu (`bukrek-fang#4`) |  | eşyanın süren etki Tremorsense'i kural sürümü 96+ savaşta işlemez (görme sayılmaz; yer bulma yalnız canavar duyusundan okunuyor); eşya duyusu kancası gerekir (KANCA-122 A'da yok, D'de bağlanmadı) |
 
-## Canavar saldırı eki: göstermelik (19)
-
-Uygulama yöntemi: Saldırı eki A2 biçimiyle (`data/canavar-ekleri-a2.json`) ya da katalog gücü (`data/katalog-gucler.json`), sürüm 136.
-
-| Kaynak | Özellik | Seviye | Neden çalışmıyor |
-|---|---|---|---|
-| sprite | Heart Sight (`sprite:Heart Sight`) |  | özel metin etkisi uygulanmıyor |
-| incubus | Restless Touch (`incubus:Restless Touch`) |  | lanet/kalıcı etki uygulanmıyor; HP eşiğiyle öldürme uygulanmıyor |
-| barbed-devil | Hurl Flame (`barbed-devil:Hurl Flame`) |  | özel metin etkisi uygulanmıyor |
-| aboleth | Dominate Mind (`aboleth:Dominate Mind`) |  | HP eşiğiyle öldürme uygulanmıyor; durum etkisi uygulanmıyor (süresi ayrıştırılamadı) |
-| horned-devil | Hurl Flame (`horned-devil:Hurl Flame`) |  | özel metin etkisi uygulanmıyor |
-| rakshasa | Cursed Touch (`rakshasa:Cursed Touch`) |  | lanet/kalıcı etki uygulanmıyor |
-| otyugh | Bite (`otyugh:Bite`) |  | özel hasar metni uygulanmıyor |
-| vampire | Bite (`vampire:Bite`) |  | 0 HP'de tetiklenen etki uygulanmıyor |
-| tutsak-dragon | Continent Roar Breath (`tutsak-dragon:Continent Roar Breath`) |  | ikinci hasar, savrulma, yüzey |
-| dragon-of-hexonia-a | Landslide Tail (`dragon-of-hexonia-a:Landslide Tail`) |  | savurma |
-| dragon-of-hexonia-b | Landslide Tail (`dragon-of-hexonia-b:Landslide Tail`) |  | savurma |
-| ocean-nightmare | Fling (`ocean-nightmare:Fling`) |  | fırlatma |
-| ocean-nightmare-open-sea | Fling (`ocean-nightmare-open-sea:Fling`) |  | fırlatma |
-| ocean-nightmare-open-sea | Ink Cloud (`ocean-nightmare-open-sea:Ink Cloud`) |  | kalıcı bulut |
-| titan-of-nightmare | Cosmic Fling (`titan-of-nightmare:Cosmic Fling`) |  | ikinci hasar, fırlatma |
-| dragon-of-hexonia-a | Continent Tail (`dragon-of-hexonia-a:Continent Tail`) |  | savurma |
-| dragon-of-hexonia-a | Tectonic Tail (`dragon-of-hexonia-a:Tectonic Tail`) |  | savurma |
-| dragon-of-hexonia-b | Continent Tail (`dragon-of-hexonia-b:Continent Tail`) |  | savurma |
-| dragon-of-hexonia-b | Tectonic Tail (`dragon-of-hexonia-b:Tectonic Tail`) |  | savurma |
-
-## Kısmi (194)
+## Kısmi (134)
 
 Bir parçası çalışır; neden sütunu verideki nottur.
 
@@ -619,84 +593,24 @@ Bir parçası çalışır; neden sütunu verideki nottur.
 | Katalog eşyası özelliği | strong-will-draught | Strong Will Draught: Nasıl kullanılır (`strong-will-draught#0`) | 3 tur Frightened/Charmed/Blinded bağışıklığı ve 10 geçici can çalışır; üzerindeki bu durumların anında kalkması eşya yolunda yok (cureOnCast yalnız büyüde işler); geçici canın süre sonunda bitmesi motorda yok (use.effect geçici canı kalıcı verir) |
 | Katalog eşyası özelliği | emerald-tea-brew | Emerald Tea Brew: Nasıl kullanılır (`emerald-tea-brew#0`) | 2 tur her tur +1 bonus eylem (extraBonus) ve +10 ft yürüme hızı çalışır; eylemsiz (serbest) içme motorda yok: use_item bonus eylem harcar (KATALOG-2) |
 | Katalog eşyası özelliği | sacred-yataghan | Sacred Yataghan: Silah (`sacred-yataghan#0`) | taban silah longsword; fark henüz oyunda yok: +Finesse |
-| Canavar saldırı eki | brass-dragon-wyrmling | Sleep Breath (`brass-dragon-wyrmling:Sleep Breath`) | A2 bağlı; günlük hâlâ "ikinci aşama (second failure) uygulanmıyor; durum etkisi uygulanmıyor (süresi ayrıştırılamadı)" yazıyor |
-| Canavar saldırı eki | bronze-dragon-wyrmling | Repulsion Breath (`bronze-dragon-wyrmling:Repulsion Breath`) | A2 bağlı; günlük hâlâ "itme/çekme uygulanmıyor" yazıyor |
-| Canavar saldırı eki | copper-dragon-wyrmling | Slowing Breath (`copper-dragon-wyrmling:Slowing Breath`) | A2 bağlı; günlük hâlâ "hız/eylem kısıtı uygulanmıyor" yazıyor |
-| Canavar saldırı eki | gold-dragon-wyrmling | Weakening Breath (`gold-dragon-wyrmling:Weakening Breath`) | A2 bağlı; günlük hâlâ "özel hasar metni uygulanmıyor" yazıyor |
-| Canavar saldırı eki | silver-dragon-wyrmling | Paralyzing Breath (`silver-dragon-wyrmling:Paralyzing Breath`) | A2 bağlı; günlük hâlâ "ikinci aşama (second failure) uygulanmıyor; durum etkisi uygulanmıyor (süresi ayrıştırılamadı)" yazıyor |
-| Canavar saldırı eki | young-brass-dragon | Sleep Breath (`young-brass-dragon:Sleep Breath`) | A2 bağlı; günlük hâlâ "ikinci aşama (second failure) uygulanmıyor; durum etkisi uygulanmıyor (süresi ayrıştırılamadı)" yazıyor |
-| Canavar saldırı eki | young-bronze-dragon | Repulsion Breath (`young-bronze-dragon:Repulsion Breath`) | A2 bağlı; günlük hâlâ "itme/çekme uygulanmıyor" yazıyor |
-| Canavar saldırı eki | young-copper-dragon | Slowing Breath (`young-copper-dragon:Slowing Breath`) | A2 bağlı; günlük hâlâ "hız/eylem kısıtı uygulanmıyor" yazıyor |
-| Canavar saldırı eki | young-gold-dragon | Weakening Breath (`young-gold-dragon:Weakening Breath`) | A2 bağlı; günlük hâlâ "özel hasar metni uygulanmıyor" yazıyor |
-| Canavar saldırı eki | young-silver-dragon | Paralyzing Breath (`young-silver-dragon:Paralyzing Breath`) | A2 bağlı; günlük hâlâ "ikinci aşama (second failure) uygulanmıyor; durum etkisi uygulanmıyor (süresi ayrıştırılamadı)" yazıyor |
-| Canavar saldırı eki | adult-brass-dragon | Sleep Breath (`adult-brass-dragon:Sleep Breath`) | A2 bağlı; günlük hâlâ "ikinci aşama (second failure) uygulanmıyor; durum etkisi uygulanmıyor (süresi ayrıştırılamadı)" yazıyor |
-| Canavar saldırı eki | adult-bronze-dragon | Repulsion Breath (`adult-bronze-dragon:Repulsion Breath`) | A2 bağlı; günlük hâlâ "itme/çekme uygulanmıyor" yazıyor |
-| Canavar saldırı eki | adult-copper-dragon | Slowing Breath (`adult-copper-dragon:Slowing Breath`) | A2 bağlı; günlük hâlâ "hız/eylem kısıtı uygulanmıyor" yazıyor |
-| Canavar saldırı eki | adult-gold-dragon | Spellcasting (`adult-gold-dragon:Spellcasting`) | A2 bağlı; günlük hâlâ "özel hasar metni uygulanmıyor" yazıyor |
-| Canavar saldırı eki | adult-gold-dragon | Weakening Breath (`adult-gold-dragon:Weakening Breath`) | A2 bağlı; günlük hâlâ "özel hasar metni uygulanmıyor" yazıyor |
-| Canavar saldırı eki | adult-silver-dragon | Paralyzing Breath (`adult-silver-dragon:Paralyzing Breath`) | A2 bağlı; günlük hâlâ "ikinci aşama (second failure) uygulanmıyor; durum etkisi uygulanmıyor (süresi ayrıştırılamadı)" yazıyor |
-| Canavar saldırı eki | ancient-brass-dragon | Sleep Breath (`ancient-brass-dragon:Sleep Breath`) | A2 bağlı; günlük hâlâ "ikinci aşama (second failure) uygulanmıyor; durum etkisi uygulanmıyor (süresi ayrıştırılamadı)" yazıyor |
-| Canavar saldırı eki | ancient-bronze-dragon | Repulsion Breath (`ancient-bronze-dragon:Repulsion Breath`) | A2 bağlı; günlük hâlâ "itme/çekme uygulanmıyor" yazıyor |
-| Canavar saldırı eki | ancient-copper-dragon | Slowing Breath (`ancient-copper-dragon:Slowing Breath`) | A2 bağlı; günlük hâlâ "hız/eylem kısıtı uygulanmıyor" yazıyor |
-| Canavar saldırı eki | ancient-gold-dragon | Spellcasting (`ancient-gold-dragon:Spellcasting`) | A2 bağlı; günlük hâlâ "özel hasar metni uygulanmıyor" yazıyor |
-| Canavar saldırı eki | ancient-gold-dragon | Weakening Breath (`ancient-gold-dragon:Weakening Breath`) | A2 bağlı; günlük hâlâ "özel hasar metni uygulanmıyor" yazıyor |
-| Canavar saldırı eki | ancient-silver-dragon | Paralyzing Breath (`ancient-silver-dragon:Paralyzing Breath`) | A2 bağlı; günlük hâlâ "ikinci aşama (second failure) uygulanmıyor; durum etkisi uygulanmıyor (süresi ayrıştırılamadı)" yazıyor |
-| Canavar saldırı eki | merfolk-skirmisher | Ocean Spear (`merfolk-skirmisher:Ocean Spear`) | A2 bağlı; günlük hâlâ "hız/eylem kısıtı uygulanmıyor" yazıyor |
-| Canavar saldırı eki | merfolk-skirmisher | Ocean Spear (menzilli) (`merfolk-skirmisher:Ocean Spear (menzilli)`) | A2 bağlı; günlük hâlâ "hız/eylem kısıtı uygulanmıyor" yazıyor |
-| Canavar saldırı eki | stirge | Proboscis (`stirge:Proboscis`) | A2 bağlı; günlük hâlâ "yapışma/ele geçirme uygulanmıyor; sürekli hasar (her tur) uygulanmıyor" yazıyor |
-| Canavar saldırı eki | dretch | Fetid Cloud (`dretch:Fetid Cloud`) | A2 bağlı; günlük hâlâ "hız/eylem kısıtı uygulanmıyor" yazıyor |
-| Canavar saldırı eki | steam-mephit | Steam Breath (`steam-mephit:Steam Breath`) | A2 bağlı; günlük hâlâ "hız/eylem kısıtı uygulanmıyor" yazıyor |
-| Canavar saldırı eki | darkmantle | Crush (`darkmantle:Crush`) | A2 bağlı; günlük hâlâ "yapışma/ele geçirme uygulanmıyor; durum etkisi uygulanmıyor (süresi ayrıştırılamadı)" yazıyor |
-| Canavar saldırı eki | satyr | Hooves (`satyr:Hooves`) | A2 bağlı; günlük hâlâ "özel metin etkisi uygulanmıyor" yazıyor |
-| Canavar saldırı eki | harpy | Luring Song (`harpy:Luring Song`) | A2 bağlı; günlük hâlâ "durum etkisi uygulanmıyor (süresi ayrıştırılamadı)" yazıyor |
-| Canavar saldırı eki | gibbering-mouther | Bite (`gibbering-mouther:Bite`) | A2 bağlı; günlük hâlâ "HP eşiğiyle öldürme uygulanmıyor; 0 HP'de tetiklenen etki uygulanmıyor" yazıyor |
-| Canavar saldırı eki | merrow | Harpoon (`merrow:Harpoon`) | A2 bağlı; günlük hâlâ "itme/çekme uygulanmıyor" yazıyor |
-| Canavar saldırı eki | merrow | Harpoon (menzilli) (`merrow:Harpoon (menzilli)`) | A2 bağlı; günlük hâlâ "itme/çekme uygulanmıyor" yazıyor |
-| Canavar saldırı eki | sea-hag | Death Glare (`sea-hag:Death Glare`) | A2 bağlı; günlük hâlâ "HP eşiğiyle öldürme uygulanmıyor" yazıyor |
-| Canavar saldırı eki | wererat | Bite (`wererat:Bite`) | A2 bağlı; günlük hâlâ "lanet/kalıcı etki uygulanmıyor" yazıyor |
-| Canavar saldırı eki | mummy | Rotting Fist (`mummy:Rotting Fist`) | A2 bağlı; günlük hâlâ "lanet/kalıcı etki uygulanmıyor; HP eşiğiyle öldürme uygulanmıyor" yazıyor |
-| Canavar saldırı eki | vampire-familiar | Umbral Dagger (`vampire-familiar:Umbral Dagger`) | A2 bağlı; günlük hâlâ "0 HP'de tetiklenen etki uygulanmıyor; durum etkisi uygulanmıyor (süresi ayrıştırılamadı)" yazıyor |
-| Canavar saldırı eki | vampire-familiar | Umbral Dagger (menzilli) (`vampire-familiar:Umbral Dagger (menzilli)`) | A2 bağlı; günlük hâlâ "0 HP'de tetiklenen etki uygulanmıyor; durum etkisi uygulanmıyor (süresi ayrıştırılamadı)" yazıyor |
-| Canavar saldırı eki | werewolf | Bite (`werewolf:Bite`) | A2 bağlı; günlük hâlâ "lanet/kalıcı etki uygulanmıyor" yazıyor |
-| Canavar saldırı eki | tough-boss | Warhammer (`tough-boss:Warhammer`) | A2 bağlı; günlük hâlâ "özel metin etkisi uygulanmıyor" yazıyor |
-| Canavar saldırı eki | wereboar | Gore (`wereboar:Gore`) | A2 bağlı; günlük hâlâ "lanet/kalıcı etki uygulanmıyor" yazıyor |
-| Canavar saldırı eki | weretiger | Bite (`weretiger:Bite`) | A2 bağlı; günlük hâlâ "lanet/kalıcı etki uygulanmıyor" yazıyor |
-| Canavar saldırı eki | air-elemental | Whirlwind (`air-elemental:Whirlwind`) | A2 bağlı; günlük hâlâ "itme/çekme uygulanmıyor" yazıyor |
-| Canavar saldırı eki | gorgon | Petrifying Breath (`gorgon:Petrifying Breath`) | A2 bağlı; günlük hâlâ "ikinci aşama (second failure) uygulanmıyor; durum etkisi uygulanmıyor (süresi ayrıştırılamadı)" yazıyor |
-| Canavar saldırı eki | half-dragon | Claw (`half-dragon:Claw`) | A2 bağlı; günlük hâlâ "özel hasar metni uygulanmıyor" yazıyor |
-| Canavar saldırı eki | half-dragon | Dragon’s Breath (`half-dragon:Dragon’s Breath`) | A2 bağlı; günlük hâlâ "özel hasar metni uygulanmıyor" yazıyor |
-| Canavar saldırı eki | werebear | Bite (`werebear:Bite`) | A2 bağlı; günlük hâlâ "lanet/kalıcı etki uygulanmıyor" yazıyor |
-| Canavar saldırı eki | invisible-stalker | Vortex (`invisible-stalker:Vortex`) | A2 bağlı; günlük hâlâ "sürekli hasar (her tur) uygulanmıyor" yazıyor |
-| Canavar saldırı eki | pirate-captain | Rapier (`pirate-captain:Rapier`) | A2 bağlı; günlük hâlâ "özel metin etkisi uygulanmıyor" yazıyor |
-| Canavar saldırı eki | cloaker | Attach (`cloaker:Attach`) | A2 bağlı; günlük hâlâ "yapışma/ele geçirme uygulanmıyor; durum etkisi uygulanmıyor (süresi ayrıştırılamadı)" yazıyor |
-| Canavar saldırı eki | frost-giant | Great Bow (`frost-giant:Great Bow`) | A2 bağlı; günlük hâlâ "hız/eylem kısıtı uygulanmıyor" yazıyor |
-| Canavar saldırı eki | fire-giant | Hammer Throw (`fire-giant:Hammer Throw`) | A2 bağlı; günlük hâlâ "itme/çekme uygulanmıyor" yazıyor |
-| Canavar saldırı eki | djinni | Create Whirlwind (`djinni:Create Whirlwind`) | A2 bağlı; günlük hâlâ "sürekli hasar (her tur) uygulanmıyor; durum etkisi uygulanmıyor (süresi ayrıştırılamadı)" yazıyor |
-| Canavar saldırı eki | erinyes | Entangling Rope (`erinyes:Entangling Rope`) | A2 bağlı; günlük hâlâ "durum etkisi uygulanmıyor (süresi ayrıştırılamadı)" yazıyor |
-| Canavar saldırı eki | ice-devil | Ice Spear (`ice-devil:Ice Spear`) | A2 bağlı; günlük hâlâ "hız/eylem kısıtı uygulanmıyor" yazıyor |
-| Canavar saldırı eki | ice-devil | Ice Spear (menzilli) (`ice-devil:Ice Spear (menzilli)`) | A2 bağlı; günlük hâlâ "hız/eylem kısıtı uygulanmıyor" yazıyor |
-| Canavar saldırı eki | mummy-lord | Rotting Fist (`mummy-lord:Rotting Fist`) | A2 bağlı; günlük hâlâ "lanet/kalıcı etki uygulanmıyor; HP eşiğiyle öldürme uygulanmıyor; 0 HP'de tetiklenen etki uygulanmıyor" yazıyor |
-| Canavar saldırı eki | balor | Flame Whip (`balor:Flame Whip`) | A2 bağlı; günlük hâlâ "itme/çekme uygulanmıyor" yazıyor |
-| Canavar saldırı eki | balor | Lightning Blade (`balor:Lightning Blade`) | A2 bağlı; günlük hâlâ "hız/eylem kısıtı uygulanmıyor" yazıyor |
-| Canavar saldırı eki | solar | Slaying Bow (`solar:Slaying Bow`) | A2 bağlı; günlük hâlâ "HP eşiğiyle öldürme uygulanmıyor" yazıyor |
-| Canavar saldırı eki | kraken | Swallow (`kraken:Swallow`) | A2 bağlı; günlük hâlâ "yutma/içine alma uygulanmıyor; sürekli hasar (her tur) uygulanmıyor; durum etkisi uygulanmıyor (süresi ayrıştırılamadı)" yazıyor |
-| Canavar saldırı eki | cultist | Ritual Sickle (`cultist:Ritual Sickle`) | A2 bağlı; günlük hâlâ "özel metin etkisi uygulanmıyor" yazıyor |
-| Canavar saldırı eki | gray-ooze | Pseudopod (`gray-ooze:Pseudopod`) | A2 bağlı; günlük hâlâ "özel metin etkisi uygulanmıyor" yazıyor |
-| Canavar saldırı eki | magmin | Touch (`magmin:Touch`) | A2 bağlı; günlük hâlâ "özel metin etkisi uygulanmıyor" yazıyor |
-| Canavar saldırı eki | rust-monster | Antennae (`rust-monster:Antennae`) | A2 bağlı; günlük hâlâ "özel metin etkisi uygulanmıyor" yazıyor |
-| Canavar saldırı eki | worg | Bite (`worg:Bite`) | A2 bağlı; günlük hâlâ "özel metin etkisi uygulanmıyor" yazıyor |
-| Canavar saldırı eki | death-dog | Bite (`death-dog:Bite`) | A2 bağlı; günlük hâlâ "lanet/kalıcı etki uygulanmıyor; ikinci aşama (second failure) uygulanmıyor; durum etkisi uygulanmıyor (süresi ayrıştırılamadı)" yazıyor |
-| Canavar saldırı eki | animated-rug-of-smothering | Smother (`animated-rug-of-smothering:Smother`) | A2 bağlı; günlük hâlâ "sürekli hasar (her tur) uygulanmıyor; durum etkisi uygulanmıyor (süresi ayrıştırılamadı)" yazıyor |
-| Canavar saldırı eki | gelatinous-cube | Engulf (`gelatinous-cube:Engulf`) | A2 bağlı; günlük hâlâ "yutma/içine alma uygulanmıyor; sürekli hasar (her tur) uygulanmıyor; durum etkisi uygulanmıyor (süresi ayrıştırılamadı)" yazıyor |
-| Canavar saldırı eki | phase-spider | Bite (`phase-spider:Bite`) | A2 bağlı; günlük hâlâ "0 HP'de tetiklenen etki uygulanmıyor" yazıyor |
-| Canavar saldırı eki | black-pudding | Dissolving Pseudopod (`black-pudding:Dissolving Pseudopod`) | A2 bağlı; günlük hâlâ "özel metin etkisi uygulanmıyor" yazıyor |
-| Canavar saldırı eki | ettin | Morningstar (`ettin:Morningstar`) | A2 bağlı; günlük hâlâ "özel metin etkisi uygulanmıyor" yazıyor |
-| Canavar saldırı eki | lamia | Corrupting Touch (`lamia:Corrupting Touch`) | A2 bağlı; günlük hâlâ "lanet/kalıcı etki uygulanmıyor; durum etkisi uygulanmıyor (süresi ayrıştırılamadı)" yazıyor |
-| Canavar saldırı eki | fire-elemental | Burn (`fire-elemental:Burn`) | A2 bağlı; günlük hâlâ "özel metin etkisi uygulanmıyor" yazıyor |
-| Canavar saldırı eki | roper | Tentacle (`roper:Tentacle`) | A2 bağlı; günlük hâlâ "durum etkisi uygulanmıyor (süresi ayrıştırılamadı)" yazıyor |
-| Canavar saldırı eki | shambling-mound | Charged Tendril (`shambling-mound:Charged Tendril`) | A2 bağlı; günlük hâlâ "itme/çekme uygulanmıyor" yazıyor |
-| Canavar saldırı eki | shambling-mound | Engulf (`shambling-mound:Engulf`) | A2 bağlı; günlük hâlâ "itme/çekme uygulanmıyor; sürekli hasar (her tur) uygulanmıyor; durum etkisi uygulanmıyor (süresi ayrıştırılamadı)" yazıyor |
-| Canavar saldırı eki | water-elemental | Whelm (`water-elemental:Whelm`) | A2 bağlı; günlük hâlâ "sürekli hasar (her tur) uygulanmıyor" yazıyor |
+| Canavar saldırı eki | sprite | Heart Sight (`sprite:Heart Sight`) | hizalanma savaş verisinde yok |
+| Canavar saldırı eki | darkmantle | Crush (`darkmantle:Crush`) | Darkmantle hızı 0 ve hız bonusu yok sayılmadı (hareket edince ayrılır); paylaşılan hasar türsüz. |
+| Canavar saldırı eki | harpy | Luring Song (`harpy:Luring Song`) | harpiye doğru yürüme ve 'şarkı bitince' (harpi konsantrasyonu) yok. |
+| Canavar saldırı eki | mummy | Rotting Fist (`mummy:Rotting Fist`) | 24 saatte bir HP maksimumu azalması savaş dışı. |
+| Canavar saldırı eki | invisible-stalker | Vortex (`invisible-stalker:Vortex`) | sözlü bileşenli büyü yasağı yok. |
+| Canavar saldırı eki | cloaker | Attach (`cloaker:Attach`) | Darkmantle hızı 0 ve hız bonusu yok sayılmadı (hareket edince ayrılır); paylaşılan hasar türsüz. |
+| Canavar saldırı eki | aboleth | Dominate Mind (`aboleth:Dominate Mind`) | 60 ft denetim sınırı ve telepati yok; aboleth Incapacitated olunca da biter |
+| Canavar saldırı eki | djinni | Create Whirlwind (`djinni:Create Whirlwind`) | hedef kasırgayla birlikte hareket etmez. |
+| Canavar saldırı eki | erinyes | Entangling Rope (`erinyes:Entangling Rope`) | ipin AC/HP'si ve bonus eylemle serbest bırakma yok. |
+| Canavar saldırı eki | ice-devil | Ice Spear (`ice-devil:Ice Spear`) | 'hareket ya da eylem, ikisi değil' kısıtı yok (yeni ekonomi kuralı). |
+| Canavar saldırı eki | ice-devil | Ice Spear (menzilli) (`ice-devil:Ice Spear (menzilli)`) | 'hareket ya da eylem, ikisi değil' kısıtı yok (yeni ekonomi kuralı). |
+| Canavar saldırı eki | mummy-lord | Rotting Fist (`mummy-lord:Rotting Fist`) | 24 saatte bir HP maksimumu azalması ve uzun dinlenme yasağı savaş dışı. |
+| Canavar saldırı eki | death-dog | Bite (`death-dog:Bite`) | Uzun dinlenmede HP maksimumu dönmemesi ve 24 saatte bir tekrar save savaş dışı. |
+| Canavar saldırı eki | animated-rug-of-smothering | Smother (`animated-rug-of-smothering:Smother`) | 'hasar yerine yakalama' seçimi yok (boğulma 104'te, KARAR104 A3). |
+| Canavar saldırı eki | gelatinous-cube | Engulf (`gelatinous-cube:Engulf`) | sözlü bileşen yasağı ve küple birlikte taşınma yok (yutulan hedef alınamaz); boğulma 104'te (KARAR104 A3). |
+| Canavar saldırı eki | roper | Tentacle (`roper:Tentacle`) | dokunaçların AC/HP'si yok. |
+| Canavar saldırı eki | shambling-mound | Engulf (`shambling-mound:Engulf`) | yığının altıgenine girme ve birlikte taşınma yok (sürükleme mevcut yakalama kuralıyla). |
+| Canavar saldırı eki | water-elemental | Whelm (`water-elemental:Whelm`) | boğulma 104'te (KARAR104 A3; su soluyan etkilenmez). |
 
 ## Hikâye ve savaş dışı (189)
 
