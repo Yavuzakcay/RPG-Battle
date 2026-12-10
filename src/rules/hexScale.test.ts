@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { adjacentFt, adjacentHexes, ftToHex, hexFeetOf, hexesWithin, hexToFt, withinFt } from './hexScale';
+import { adjacentFt, adjacentHexes, dataFt, dataHexes, ftToHex, hexFeetOf, hexesWithin, hexToFt, withinFt } from './hexScale';
 
 describe('hexScale (Görev V2-HARITA B1)', () => {
   it('kaynaksız ya da hexFeet yoksa 5 ft', () => {
@@ -30,5 +30,15 @@ describe('hexScale (Görev V2-HARITA B1)', () => {
     expect(withinFt(20, 60, s)).toBe(true);
     expect(withinFt(21, 60, s)).toBe(false);
     expect(hexToFt(10, s)).toBe(30);
+  });
+});
+
+describe('dataFt / dataHexes (Görev V2-HARITA B2)', () => {
+  it('ft anahtarı okunur; eski altıgen anahtarı (kayıt ezmesi) önce gelir', () => {
+    expect(dataFt({ lightRadiusFt: 20 }, 'lightRadiusFt', 'lightRadiusHexes')).toBe(20);
+    expect(dataFt({ lightRadiusFt: 20, lightRadiusHexes: 2 }, 'lightRadiusFt', 'lightRadiusHexes')).toBe(10);
+    expect(dataFt({}, 'lightRadiusFt', 'lightRadiusHexes')).toBeUndefined();
+    expect(dataHexes({ lightRadiusFt: 20 }, 'lightRadiusFt', null)).toBe(4);
+    expect(dataHexes({ lightRadiusFt: 20 }, 'lightRadiusFt', { hexFeet: 3 })).toBe(6);
   });
 });
