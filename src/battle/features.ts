@@ -10,6 +10,7 @@
  * (bkz. DECISIONS.md).
  */
 import { dominantType } from './sakatlik';
+import { adjacentFt, ftToHex, hexToFt, type HexScaleSrc } from '../rules/hexScale';
 import { resourceLevel } from './classLevel';
 import { karar104On } from './karar104Surum';
 import { b98On } from './b98Surum';
@@ -133,7 +134,7 @@ function allyNextTo(state: BattleState, actor: Combatant, target: Combatant): bo
   return Object.values(state.combatants).some((c) => {
     if (c.id === actor.id || c.id === target.id || c.side !== actor.side || !able(c)) return false;
     // Kuyruk K73b (sürüm 63+): 3B bitişiklik (hedefin 30 ft üstünde uçan dost sayılmaz; döşeme keser).
-    if (state.map && c.pos && target.pos) return k73bOn(state) ? adjacent3D(state, c, target) : gap(state, c, target) <= 1;
+    if (state.map && c.pos && target.pos) return k73bOn(state) ? adjacent3D(state, c, target) : adjacentFt(gap(state, c, target), state);
     return !state.map && heightOf(state, c) === heightOf(state, target) && meleeOf(c) !== null;
   });
 }
@@ -251,7 +252,7 @@ export function weaponAttackEvents(
   const env = getEnvironment(state.environmentId);
   const allyAlive = Object.values(state.combatants).some((c) => c.id !== actor.id && c.side === actor.side && c.hp > 0);
   // Su altında (derin suda) SRD'nin su altı kuralları ortamdan bağımsız işler.
-  const beyond = !!option.range && !!actor.pos && !!target.pos && hexDistance(actor.pos, target.pos) * 5 > option.range[0];
+  const beyond = !!option.range && !!actor.pos && !!target.pos && hexToFt(hexDistance(actor.pos, target.pos), state) > option.range[0];
   // Kuyruk 19 (SRD Underwater Combat, `srdK19`): yüzme hızı olanın yakın dövüşü dezavantajsız.
   // Kuyruk K73c (sürüm 64+, tam SRD): yüzme hızı (SRD listesi dahil) istisnası; hedef batıksa saldıran su dışında olsa da.
   const v64 = k73cOn(state);
@@ -506,7 +507,7 @@ const withPos = (state: BattleState, id: string, pos: Offset | null): BattleStat
 /** Bu yaratık, savaşçının `from` → `to` hareketinde erişimden çıkıyor mu (haritalı savaş). */
 function leavesReach(state: BattleState, o: Combatant, mover: Combatant, reachFt: number, from: Offset, to: Offset, fromAlt?: number, toAlt?: number): boolean {
   if (!o.pos) return false;
-  const r = Math.max(1, Math.floor(reachFt / 5));
+  const r = Math.max(1, Math.floor(ftToHex(reachFt, state)));
   // Kuyruk K71c (sürüm 58+, K9): 3B erişim: max(gövde aralığı, hücre bandı aralığı); dikey hareket (aynı altıgen) de çıkar.
   // Kuyruk K71d (sürüm 59+, K9): katmanlı haritada her zaman 3B, bantlar mutlak yükseklikten (zemin + irtifa).
   const k9 = k9On(state);
@@ -592,20 +593,20 @@ export function opportunityAttacks(
 // ---------------------------------------------------------------- Spirit Guardians
 
 /** Yayılımı olan büyünün yarıçapı (altıgen); yoksa null. */
-function auraRadius(c: Combatant): number | null {
+function auraRadius(c: Combatant, s: HexScaleSrc = null): number | null {
   const spell = spellOf(c.concentration?.spell);
   if (spell?.mechanics.lingering !== 'aura') return null;
-  return Math.floor((spell.area?.sizeFt ?? 15) / 5);
+  return Math.floor(ftToHex(spell.area?.sizeFt ?? 15, s));
 }
 
 /** Bu yaratığı etkileyen yayılımların büyücüleri (büyücünün düşmanları etkilenir). */
 export function hostileAuras(state: BattleState, victim: Combatant): Combatant[] {
-  return Object.values(state.combatants).filter((c) => c.side !== victim.side && c.hp > 0 && auraRadius(c) !== null);
+  return Object.values(state.combatants).filter((c) => c.side !== victim.side && c.hp > 0 && auraRadius(c, state) !== null);
 }
 
 /** Yaratık (verilen yerde) büyücünün yayılımının içinde mi. Haritasız: aynı yükseklik. */
 export function inAura(state: BattleState, caster: Combatant, victimAt: Offset | null, victim: Combatant, casterAt = caster.pos): boolean {
-  const r = auraRadius(caster);
+  const r = auraRadius(caster, state);
   if (r === null) return false;
   if (!state.map) return heightOf(state, caster) === heightOf(state, victim);
   return !!victimAt && !!casterAt && distance(victimAt, casterAt) <= r;
@@ -677,7 +678,7 @@ export function auraStepEvents(state: BattleState, moverId: string, from: Offset
       makers.push((s) => auraSave(s, s.combatants[caster.id] as Combatant, s.combatants[moverId] as Combatant, rng));
     }
   }
-  if (auraRadius(mover) !== null) {
+  if (auraRadius(mover, state) !== null) {
     for (const v of Object.values(state.combatants)) {
       if (v.side === mover.side || !isTargetable(v) || v.hp <= 0) continue;
       const nowIn = inAura(state, mover, v.pos, v, to);
@@ -769,7 +770,7 @@ export function executeFollowup(state: BattleState, actor: Combatant, targetId: 
   if (spell.mechanics.lingering !== 'weapon') return fail(`${spell.name} bonus eylemle sürdürülmez.`);
   if (conc.turn === turnKey(state)) return fail(`${spell.name} sonraki turlarda sürdürülür.`);
   // Kuyruk A6: gücün/ruhun yer değiştirme menzili veride (`lingerMoveFt`; Spiritual Weapon 20 ft, Conjure Fey 30 ft).
-  const reachHex = (spell.mechanics.lingerMoveFt ?? 20) / 5 + 1;
+  const reachHex = ftToHex(spell.mechanics.lingerMoveFt ?? 20, state) + 1;
   if (state.map && conc.pos && target.pos && distance(conc.pos, target.pos) > reachHex) {
     return fail(`Hedef güce uzak: güç ${spell.mechanics.lingerMoveFt ?? 20} ft gidip yanındakine saldırır (${distance(conc.pos, target.pos)} altıgen).`);
   }

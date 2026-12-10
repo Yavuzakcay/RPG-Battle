@@ -26,6 +26,7 @@ import { CLIMB_CLASSES, climbAttempt, climbCheckEvent, climbCostHexes, climbOn, 
 import { hasStandData, landingFt, standHeights, standingOn, surTop } from './stand';
 import { bandOf } from './cells';
 import dikeyData from '../../data/dikey.json';
+import { adjacentHexes } from '../rules/hexScale';
 
 const CLIFF = dikeyData.tirmanma.katmanUcurum;
 
@@ -51,7 +52,7 @@ export function climbTargets(state: BattleState, actor: Combatant): Offset[] {
   if (!heightMoveRule(state) || !climbUser(state, actor)) return out;
   state.map?.tiles.forEach((row, r) => [...row].forEach((_, c) => {
     const h = { col: c, row: r };
-    if (distance(from, h) !== 1 || !isCliff(state, from, h)) return;
+    if (distance(from, h) !== adjacentHexes(state) || !isCliff(state, from, h)) return;
     if (enterCost(terrainAt(state, h), false) === null || occupantAt(state, h, actor.id)) return;
     out.push(h);
   }));
@@ -164,13 +165,13 @@ export function executeClimb(state: BattleState, actor: Combatant, to: Offset, r
   const from = checkMover(state, actor, to);
   if ('ok' in from) return from;
   // Kuyruk K72 (sürüm 60+, K5): sur tepesine çıkış/iniş (katmansız haritada da).
-  if (hasStandData(state) && !fliesOrHovers(actor) && !climbs(actor, state) && distance(from, to) === 1) {
+  if (hasStandData(state) && !fliesOrHovers(actor) && !climbs(actor, state) && distance(from, to) === adjacentHexes(state)) {
     const kind = wallClimbKind(state, actor, from, to);
     if (kind) return executeWallClimb(state, actor, from, to, kind, rng);
   }
   if (!heightMoveRule(state)) return fail('Tırmanma yalnızca yükseklik katmanlı haritada (Game Master anahtarı açık).');
   if (!climbUser(state, actor)) return fail('Uçan ya da tırmanıcı yaratık normal yürür.');
-  if (distance(from, to) !== 1) return fail('Tırmanma ve atlama yalnızca bitişik altıgene.');
+  if (distance(from, to) !== adjacentHexes(state)) return fail('Tırmanma ve atlama yalnızca bitişik altıgene.');
   if (!isCliff(state, from, to)) return fail('Burası normal yürünür (seviye farkı 1 ya da rampa).');
   const t = terrainAt(state, to);
   if (enterCost(t, false) === null) return fail(`${t.name} girilemez.`);

@@ -9,13 +9,14 @@ import { distance, type Offset } from '../rules/hex';
 import { isIncapacitated } from '../rules/conditions';
 import { fail, finish, type CommandResult } from './common';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant } from './types';
+import { hexToFt } from '../rules/hexScale';
 
 const D = (stealthJson as unknown as { distract: { rangeHexes: number; radiusHexes: number; penalty: number } }).distract;
 
 /** Dikkat dağıtılabilecek altıgen mi (sorun yoksa null). */
 export function distractProblem(state: BattleState, actor: Combatant, at: Offset): string | null {
   if (!state.map || !actor.pos) return 'Dikkat dağıtmak için harita gerekir.';
-  if (distance(actor.pos, at) > D.rangeHexes) return `En çok ${D.rangeHexes * 5} ft uzağa.`;
+  if (distance(actor.pos, at) > D.rangeHexes) return `En çok ${hexToFt(D.rangeHexes, state)} ft uzağa.`;
   return null;
 }
 

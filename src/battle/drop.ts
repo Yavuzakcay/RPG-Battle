@@ -25,6 +25,7 @@ import { heightFallRule, katmanOn } from './heights';
 import { distance, neighbors, sameHex, type Offset } from '../rules/hex';
 import type { Rng } from '../rules/dice';
 import type { BattleEvent, BattleState, Combatant } from './types';
+import { adjacentHexes } from '../rules/hexScale';
 
 /** Bir gönüllü düşmenin önizlemesi: varış altıgeni, düşülen ft, iniş yüksekliği (varışın zemininden), hasar zarı. */
 export interface DropPlan { to: Offset; ft: number; land: number; dice: string; cost: number }
@@ -41,7 +42,7 @@ export function dropPlan(state: BattleState, actor: Combatant, to: Offset): Drop
   const from = actor.pos;
   const same = sameHex(from, to);
   if (same && !actor.climbing) return 'Kendi altıgenine yalnız duvarda tutunurken bırakılır.';
-  if (!same && distance(from, to) !== 1) return 'Yalnız bitişik altıgene atlanır.';
+  if (!same && distance(from, to) !== adjacentHexes(state)) return 'Yalnız bitişik altıgene atlanır.';
   const alt = altitudeOf(actor);
   // Varışın zemininden yükseklik: K9 yüksekliği (katmanlı haritada `heightMove` açıkken zemin dahil; kapalıyken uçurum
   // yürünür, yalnız irtifa).

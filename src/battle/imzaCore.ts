@@ -10,6 +10,7 @@ import { houseRule, type HouseRuleId } from './houseRules';
 import { isIncapacitated } from '../rules/conditions';
 import type { Ability } from '../rules/abilities';
 import type { BattleState, Combatant } from './types';
+import { hexToFt } from '../rules/hexScale';
 
 interface Pasif { sinif: string; ozellik: string; seviye: number; etki: Record<string, unknown>; k54?: boolean; surumMin?: number }
 interface AltSinif { id: string; evKurali: string | null }
@@ -47,7 +48,7 @@ export function imzaAuraBonus(state: BattleState, c: Combatant, ability: Ability
       const a = p.etki.aura as { yaricapFt: Record<string, number>; save: Record<string, number>; yetenekler: string[] } | undefined;
       if (!a || !a.yetenekler.includes(ability)) continue;
       const ft = byLevel(a.yaricapFt, imzaLevel(o)) ?? 0;
-      if (state.map && o.pos && c.pos && gap64(state, o, c) * 5 > ft) continue;
+      if (state.map && o.pos && c.pos && hexToFt(gap64(state, o, c), state) > ft) continue;
       best = Math.max(best, byLevel(a.save, imzaLevel(o)) ?? 0);
     }
   }

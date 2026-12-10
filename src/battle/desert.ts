@@ -14,6 +14,7 @@
  * Saf; zarlar rng'den.
  */
 import { kumPusu123On } from './anlati123Surum';
+import { hexToFt } from '../rules/hexScale';
 import { touchesHexes } from './body';
 import { distance, neighbors, sameHex, type Offset } from '../rules/hex';
 import type { Rng } from '../rules/dice';
@@ -58,7 +59,7 @@ function stormAlign(state: BattleState, from: Offset, to: Offset): number | null
 /** Rüzgâr yönüne atış: normal menzil eki (ft). */
 export function stormRangeBonusFt(state: BattleState, from: Offset, to: Offset): number {
   const a = stormAlign(state, from, to);
-  return a !== null && a > 0.5 ? num(ruleOf(state, 'sandstorm')?.downwindRangeHexes, 2) * 5 : 0;
+  return a !== null && a > 0.5 ? hexToFt(num(ruleOf(state, 'sandstorm')?.downwindRangeHexes, 2), state) : 0;
 }
 /** Fırtınada rüzgâra karşı atış (dezavantaj). */
 export const stormAgainstWind = (state: BattleState, from: Offset, to: Offset): boolean => {

@@ -15,6 +15,7 @@
  * Yön (koni, çizgi) kapsam dışı. Saf.
  */
 import { distance, type Offset } from '../rules/hex';
+import { hexToFt } from '../rules/hexScale';
 import type { Spell, ZoneSpec } from '../data/types';
 import { k73cOn } from './k73cSurum';
 import { bandOf, bandsOverlap, levelOf, type Band } from './cells';
@@ -86,7 +87,7 @@ export function airCenterProblem(state: BattleState, actor: Combatant, area: Are
   const ceil = ceilingFt(state, aim);
   const cap = ceil ?? flyCapFt(state);
   if (targetFt > cap) return ceil !== null ? `Tavan ${ceil} ft: merkez daha yükseğe konamaz.` : `Merkez en çok ${cap} ft yükseğe konur.`;
-  const flat = reachToHex(state, actor, aim) * 5;
+  const flat = hexToFt(reachToHex(state, actor, aim), state);
   const up = Math.abs(airCenterAbsFt(state, aim, targetFt) - k9Ft(state, actor));
   const d = Math.max(flat, up);
   if (d > rangeFt) return `Nokta menzil dışında: ${d} ft (3B), menzil ${rangeFt} ft.`;

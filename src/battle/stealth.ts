@@ -10,6 +10,7 @@
  * Gece (`night` kuralı): ışıksız altıgende karanlık görüşü olmayan gözcünün pasif Algısı düşer, Stealth avantajlı.
  */
 import { sizeRank } from './forced';
+import { adjacentFt, hexToFt, withinFt } from '../rules/hexScale';
 import { checkBase, ruleVersion } from './ruleVersion';
 import { soyCheckDis } from './soyEtki';
 import { searchZoneEvents } from './hiddenZones';
@@ -87,7 +88,7 @@ const watching = (w: Combatant, of: Combatant): boolean =>
 export function rainPenalty(state: BattleState, watcher: Combatant, at: Offset): number {
   if (!havaYagmur(state) || !havaArada(state, watcher.pos, at)) return 0;
   const ft = watcher.pos ? sightSenseFt(state, watcher) : 0;
-  return ft > 0 && watcher.pos && distance(watcher.pos, at) * 5 <= ft ? 0 : s2rules.hafifOrtu.passivePenalty;
+  return ft > 0 && watcher.pos && hexToFt(distance(watcher.pos, at), state) <= ft ? 0 : s2rules.hafifOrtu.passivePenalty;
 }
 
 /** Gözcünün pasif Algısı (10 + Algı); gece ışıksız altıgendeki hedefe karşı karanlık görüşsüzse ceza. */
@@ -139,7 +140,7 @@ export function hideCheck(state: BattleState, actor: Combatant, at: Offset | nul
   if (!state.map || !at) return base;
   // Kuyruk 19 (Halfling Naturally Stealthy): en az bir boy büyük bir yaratığın yanında da gizlenebilir.
   const shield = actor.traits?.includes('naturally-stealthy') && Object.values(state.combatants).some((o) => o.id !== actor.id && o.hp > 0 && !!o.pos
-    && distance(o.pos, at) <= 1 && sizeRank(o.size) > sizeRank(actor.size));
+    && adjacentFt(distance(o.pos, at), state) && sizeRank(o.size) > sizeRank(actor.size));
   const spot = hideSpot(state, at) ?? (shield ? { bonus: 0, char: 'creature', adjacent: true } : null);
   const lit = litHexes(state);
   const unlit = isUnlit(state, at, lit);
@@ -147,7 +148,7 @@ export function hideCheck(state: BattleState, actor: Combatant, at: Offset | nul
   const me = { ...actor, pos: at };
   const foes = Object.values(state.combatants).filter((w) => w.id !== actor.id && watching(w, actor));
   const adjacent = stealthJson.adjacentEnemyNotices
-    ? foes.find((w) => distance(w.pos as Offset, at) <= 1 && canSee(state, w, me, lit)) : undefined;
+    ? foes.find((w) => adjacentFt(distance(w.pos as Offset, at), state) && canSee(state, w, me, lit)) : undefined;
   let watcher: HideCheck['watcher'] = null;
   for (const w of foes) {
     if (!canSee(state, w, me, lit) || lineOfFire(state, w, me).blocked) continue;
@@ -209,7 +210,7 @@ export function noticeEvents(state: BattleState, c: Combatant): BattleEvent[] {
   if (!Object.values(state.combatants).some((h) => h.hidden)) return [];
   const lit = litHexes(state);
   return Object.values(state.combatants)
-    .filter((h) => h.hidden && h.pos && watching(c, h) && distance(h.pos, c.pos as Offset) <= 1 && canSee(state, c, h, lit))
+    .filter((h) => h.hidden && h.pos && watching(c, h) && adjacentFt(distance(h.pos, c.pos as Offset), state) && canSee(state, c, h, lit))
     .map((h) => ({ type: 'revealed', actorId: h.id, reason: `${c.name} yanı başında fark etti` }));
 }
 
@@ -241,7 +242,7 @@ export function executeSearch(state: BattleState, actor: Combatant, rng: Rng): C
   const known = new Set([...(state.map.trapsFound ?? []), ...(state.map.trapsSprung ?? [])]);
   const pos = actor.pos;
   for (const h of trapHexes(state)) {
-    if (trap && !known.has(`${h.col},${h.row}`) && distance(pos, h) <= 6 && total - rainAt(h) >= ruleNumber(trap, 'perceptionDc')) {
+    if (trap && !known.has(`${h.col},${h.row}`) && withinFt(distance(pos, h), 30, state) && total - rainAt(h) >= ruleNumber(trap, 'perceptionDc')) {
       events.push({ type: 'map_note', text: `${actor.name} bir tuzak buldu (${h.col + 1},${h.row + 1}).`, trapFound: h });
     }
   }

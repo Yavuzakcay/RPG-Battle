@@ -37,10 +37,11 @@ import { alive, dcOf, flatNum, formul, resKey, usedKey, usedThisTurn, val } from
 import {
   DILEK, VERTIGO, VERTIGO_FX, p12On, p12Ref, refsOf, rowName, vertigoRow, vertigoSides, wishCount, wishList, type Ref, type VertigoRow,
 } from './p12core';
+import { ftToHex, hexToFt, adjacentFt, type HexScaleSrc } from '../../rules/hexScale';
 
 const nameOf = (r: Ref): string => (r.p.ad as string | undefined) ?? r.feat.ad;
 const foesOf = (state: BattleState, a: Combatant) => Object.values(state.combatants).filter((c) => alive(c) && c.side !== a.side && !c.civilian);
-const feetTo = (a: Combatant, b: { pos?: Offset | null }) => (a.pos && b.pos ? distance(a.pos, b.pos) * 5 : 0);
+const feetTo = (a: Combatant, b: { pos?: Offset | null }, s: HexScaleSrc) => (a.pos && b.pos ? hexToFt(distance(a.pos, b.pos), s) : 0);
 
 // ------------------------------------------------------------------ güç deposu (kaynaklı sayaç)
 
@@ -148,7 +149,7 @@ export function wishSpellValid(state: BattleState, a: Combatant, s: Spell): bool
   if (m.offCombat) return false;
   if (s.area?.origin === 'self' || s.rangeFt === 0) return true;
   const reach = Math.max(5, s.rangeFt) + (s.area ? s.area.sizeFt : 0);
-  const inReach = (t: Combatant) => !state.map || feetTo(a, t) <= reach;
+  const inReach = (t: Combatant) => !state.map || feetTo(a, t, state) <= reach;
   const allies = Object.values(state.combatants).filter((t) => t.side === a.side && !t.summon?.gone && inReach(t));
   switch (m.kind) {
     case 'attack': case 'save': case 'auto': case 'sleep': case 'mark':
@@ -208,7 +209,7 @@ function dilekExecute(state: BattleState, a: Combatant, r: Ref, rng: Rng): Comma
 const kontrol = (c: Combatant | undefined, mod: string): Ref | undefined => refsOf(c, 'vertigoKontrol').find((x) => x.p.mod === mod);
 const rowRank = (row: VertigoRow | undefined, state: BattleState, c: Combatant): number => {
   if (!row) return 0;
-  const r = Math.floor((row.yaricapFt ?? 10) / 5);
+  const r = Math.floor(ftToHex(row.yaricapFt ?? 10, state));
   const foes = foesOf(state, c).filter((f) => f.pos && c.pos && distance(f.pos, c.pos) <= r).length;
   if (row.etki === 'patlama' || row.etki === 'isik') return foes * 2 + (row.tekrar ? 1 : 0);
   if (row.etki === 'acBonusu') return 1.5;
@@ -233,7 +234,7 @@ function vertigoFace(state: BattleState, c: Combatant, r: Ref, rng: Rng): number
 /** Satırın anlık etkisi (patlama / ışık): alandakilere. */
 function rowBurst(state: BattleState, c: Combatant, r: Ref, row: VertigoRow, rng: Rng): BattleEvent[] {
   if (row.etki !== 'patlama' && row.etki !== 'isik') return [];
-  const rad = Math.floor((row.yaricapFt ?? 10) / 5);
+  const rad = Math.floor(ftToHex(row.yaricapFt ?? 10, state));
   const name = `${nameOf(r)}: ${rowName(row)}`;
   const pool = row.suzgec === 'hepsi' ? Object.values(state.combatants).filter((t) => alive(t) && t.id !== c.id && !t.civilian) : foesOf(state, c);
   const ts = pool.filter((t) => !state.map || (t.pos && c.pos && distance(t.pos, c.pos) <= rad));
@@ -390,8 +391,8 @@ registerAction({
       const mode = f.key.slice(f.key.lastIndexOf(':') + 1);
       if (mode === 'tekrar' && !p12Problem(state, actor, f) && rowBurstWorth(state, actor, act.row)) out.push({ type: 'use_feature' as const, actorId: actor.id, feature: f.key });
       if ((mode === 'isinlan' || mode === 'hemen') && actor.pos && state.map) {
-        const foe = foesOf(state, actor).filter((x) => x.pos).sort((x, y) => feetTo(actor, x) - feetTo(actor, y))[0];
-        if (!foe?.pos || distance(foe.pos, actor.pos) <= 1) continue;
+        const foe = foesOf(state, actor).filter((x) => x.pos).sort((x, y) => feetTo(actor, x, state) - feetTo(actor, y, state))[0];
+        if (!foe?.pos || adjacentFt(distance(foe.pos, actor.pos), state)) continue;
         const spot = [...neighbors(foe.pos)].sort((p, q) => distance(p, actor.pos as Offset) - distance(q, actor.pos as Offset)).find((h) => !p12Problem(state, actor, f, undefined, h));
         if (spot) out.push({ type: 'use_feature' as const, actorId: actor.id, feature: f.key, to: spot });
       }
@@ -400,7 +401,7 @@ registerAction({
   },
 });
 const rowBurstWorth = (state: BattleState, c: Combatant, row: VertigoRow) => {
-  const rad = Math.floor((row.yaricapFt ?? 10) / 5);
+  const rad = Math.floor(ftToHex(row.yaricapFt ?? 10, state));
   return foesOf(state, c).some((f) => f.pos && c.pos && distance(f.pos, c.pos) <= rad);
 };
 

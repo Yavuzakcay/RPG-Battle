@@ -3,6 +3,7 @@
  * `src/i18n/index.ts` `loadTrExtra` ilk çizimden önce yükleyip `STRINGS_TR`'ye ekler (davranış aynı).
  */
 import { whyTable } from '../ui/reasons';
+import { hexToFt } from '../rules/hexScale';
 import { trAciklama } from '../data';
 /** Görev S2: nesne adları (günlük). */
 const OBJ_TR: Record<string, string> = { oilBarrel: 'yağ fıçısı', powderKeg: 'barut fıçısı', chest: 'sandık', table: 'masa', door: 'kapı', brazier: 'mangal' };
@@ -932,7 +933,7 @@ export const TR_EXTRA = {
       reasons: { dostDustu: 'dost düştü', yenilgi: 'yenilgi', zafer: 'zafer', kamp: 'kamp', han: 'han', gorev: 'görev', beyazKontrol: 'başarılı kontrol', kirmiziKontrol: 'başarısız kontrol', korkuYeri: 'korkunç yer', hapis: 'hapis', siginaksizGece: 'sığınaksız gece' } as Record<string, string>,
       changed: (reasons: string) => `Moral değişti: ${reasons}`,
     },
-    distance: (d: number) => `${d} altıgen (${d * 5} ft)`, cover: (c: number) => `${c === 5 ? '3/4' : 'yarım'} siper +${c}`,
+    distance: (d: number) => `${d} altıgen (${hexToFt(d, null)} ft)`, cover: (c: number) => `${c === 5 ? '3/4' : 'yarım'} siper +${c}`,
     highGround: 'yüksekten: avantaj', lowGround: 'alçaktan: dezavantaj', adv: 'avantaj', dis: 'dezavantaj', noRecharge: 'Şarj olmadı', shieldTwoHanded: 'Kalkan takılıyken iki elli silah kullanılamaz (SRD: Two-Handed)',
     move: { normal: 'normal zemin', difficult: 'zorlu zemin (2)', blocked: 'geçilmez', deadly: 'ölümcül (lav)' } as Record<string, string>,
     heightLevel: (n: number, ft: number) => `yükseklik: ${n} (${ft} ft)`, ramp: 'rampa/merdiven (2+ seviye normal geçilir)',

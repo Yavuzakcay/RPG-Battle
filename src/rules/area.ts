@@ -18,6 +18,7 @@
 import {
   axialToOffset, distance, isInside, line, offsetToAxial, ring, sameHex, withinRange, type GridSize, type Offset,
 } from './hex';
+import { ftToHex } from './hexScale';
 
 /** Görev KATALOG-GUC-TAM (109): `cylinder` haritada küre gibi (yerde daire; yükseklik `heightFt`). */
 export type AreaShape = 'sphere' | 'cube' | 'cone' | 'line' | 'emanation' | 'wall' | 'cylinder';
@@ -174,7 +175,7 @@ function wall(caster: Offset, aim: Offset, count: number): Offset[] {
  * çıkan alanlarda merkez, büyücüden çıkanlarda yön). Yayılımda `aim` kullanılmaz.
  */
 export function areaHexes(spec: AreaSpec, caster: Offset, aim: Offset | null, size: GridSize): Offset[] {
-  const hexes = spec.sizeFt / 5;
+  const hexes = ftToHex(spec.sizeFt, null);
   const inGrid = (xs: Offset[]) => xs.filter((h) => isInside(h, size));
   if (spec.shape === 'emanation') return withinRange(caster, Math.floor(hexes), size).filter((h) => !sameHex(h, caster));
   if (!aim) return [];
@@ -182,19 +183,19 @@ export function areaHexes(spec: AreaSpec, caster: Offset, aim: Offset | null, si
   if (spec.shape === 'wall' && spec.bend === 'ring') return ring(aim, 2, size);
   if (spec.shape === 'wall') return inGrid(spec.bend === 'arc' ? wallArc(caster, aim, Math.floor(hexes)) : wall(caster, aim, Math.floor(hexes)));
   if (spec.origin === 'point') {
-    const radius = spec.shape === 'cube' ? Math.floor(spec.sizeFt / 10) : Math.floor(hexes);
+    const radius = spec.shape === 'cube' ? Math.floor(ftToHex(spec.sizeFt / 2, null)) : Math.floor(hexes);
     return withinRange(aim, radius, size);
   }
   if (sameHex(aim, caster)) return [];
   if (spec.shape === 'cone') return cone(caster, aim, Math.floor(hexes), size);
   if (spec.shape === 'line') {
-    const width = Math.max(1, Math.round((spec.widthFt ?? 5) / 5));
+    const width = Math.max(1, Math.round(ftToHex(spec.widthFt ?? 5, null)));
     if (width > 1) return wideLine(caster, aim, Math.floor(hexes), width, size);
     const end = stepToward(caster, aim, Math.floor(hexes));
     return inGrid(line(caster, end).slice(1));
   }
   // Büyücüden çıkan küp (Thunderwave) veya küre: hedef yönünde ileride bir öbek.
-  const radius = spec.shape === 'cube' ? Math.floor(spec.sizeFt / 10) : Math.floor(hexes);
-  const mid = stepToward(caster, aim, Math.ceil(spec.sizeFt / 10));
+  const radius = spec.shape === 'cube' ? Math.floor(ftToHex(spec.sizeFt / 2, null)) : Math.floor(hexes);
+  const mid = stepToward(caster, aim, Math.ceil(ftToHex(spec.sizeFt / 2, null)));
   return withinRange(mid, radius, size).filter((h) => !sameHex(h, caster));
 }

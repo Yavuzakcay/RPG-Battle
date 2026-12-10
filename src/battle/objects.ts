@@ -19,6 +19,7 @@
  * Bütün sonuçlar olaylarda; zarlar rng'den (zar defteri, replay). Saf.
  */
 import { carriersOf, liftPlan, nesneOn, putEvents } from './nesneAgirlik';
+import { adjacentFt, hexToFt } from '../rules/hexScale';
 import { executeAttackPanel, panelAreaEvents } from './walls';
 import { resolveAttack, resolveSave } from '../rules/attack';
 import { adjustDamage } from '../rules/damage';
@@ -168,8 +169,8 @@ export function executeAttackObject(state: BattleState, actor: Combatant, object
   if (!actor.pos) return fail('Konum yok.');
   const d = distance(actor.pos, obj.at);
   if (option.ranged) {
-    if (d * 5 > (option.range?.[1] ?? Infinity)) return fail(`Nesne menzil dışında (${d * 5} ft).`);
-  } else if (d * 5 > (option.reachFt ?? 5)) return fail(`Nesne erişim dışında (${d * 5} ft).`);
+    if (hexToFt(d, state) > (option.range?.[1] ?? Infinity)) return fail(`Nesne menzil dışında (${hexToFt(d, state)} ft).`);
+  } else if (hexToFt(d, state) > (option.reachFt ?? 5)) return fail(`Nesne erişim dışında (${hexToFt(d, state)} ft).`);
   // Görev KB: görüş hattı (duvar, kapalı kapı arkasındaki nesneye saldırılmaz).
   const wall = sightBlockedBetween(state, actor.pos, obj.at, { from: actor });
   if (wall) return fail(`Nesne görünmüyor: araya ${wall} giriyor.`);
@@ -208,7 +209,7 @@ export function executeObjectUse(state: BattleState, actor: Combatant, objectId:
     if (obj.carriedBy !== actor.id || !actor.pos) return fail('Nesneyi taşımıyorsun.');
     return finish(state, [{ type: 'object_changed', objectId: obj.id, carriedBy: null, at: actor.pos, label: `${actor.name}: ${OBJECTS[obj.kind].tr} bırakıldı` }]);
   }
-  if (!actor.pos || distance(actor.pos, obj.at) > 1) return fail('Nesneye bitişik olmalısın.');
+  if (!actor.pos || !adjacentFt(distance(actor.pos, obj.at), state)) return fail('Nesneye bitişik olmalısın.');
   const def = OBJECTS[obj.kind];
   const name = `${actor.name}: ${def.tr}`;
   if (def.door) {
@@ -345,7 +346,7 @@ export function presetObjects(list: Array<{ id?: string; kind: string; at: Offse
 /** Nesneye vurulacak silah komutu: menzildeki ilk silah seçeneği (yakın dövüşte erişim, menzillide uzun menzil). */
 export function objectAttackCommand(actor: Combatant, obj: MapObject): Command | null {
   if (!actor.pos || obj.carriedBy) return null;
-  const d = distance(actor.pos, obj.at) * 5;
+  const d = hexToFt(distance(actor.pos, obj.at), null);
   const option = actor.weaponOptions.find((o) => (o.ranged ? d <= (o.range?.[1] ?? 0) : d <= (o.reachFt ?? 5)));
   return option ? { type: 'attack_object', actorId: actor.id, objectId: obj.id, option } : null;
 }

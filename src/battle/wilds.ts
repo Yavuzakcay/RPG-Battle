@@ -36,6 +36,7 @@ import type { BattleEvent, BattleState, Combatant, MapObject, ObjectAction } fro
 import { sightSenseFt } from './sight';
 import { havaOn } from './havaSurum';
 import { havaArada, havaKapali } from './hava';
+import { hexToFt, adjacentFt } from '../rules/hexScale';
 
 const num = (v: unknown, d: number): number => (typeof v === 'number' ? v : d);
 const str = (v: unknown, d: string): string => (typeof v === 'string' ? v : d);
@@ -86,7 +87,7 @@ export function fogSenses(state: BattleState, o: Combatant, t: Combatant): boole
   if (!o.pos || !t.pos) return false;
   const tremor = isAirborne(t) ? 0 : Math.max(o.senses?.tremorsense ?? 0, ...(o.effects ?? []).map((e) => e.tremorsense ?? 0));
   const ft = Math.max(sightSenseFt(state, o), o.senses?.blindsight ?? 0, o.senses?.truesight ?? 0, tremor);
-  return ft > 0 && distance(o.pos, t.pos) * 5 <= ft;
+  return ft > 0 && hexToFt(distance(o.pos, t.pos), state) <= ft;
 }
 
 /** Şiddetli karda açık kar (.) zorlu zemin (taş dibi hariç). */
@@ -263,7 +264,7 @@ export function executeWildsUse(state: BattleState, actor: Combatant, objectId: 
   const obj = state.map?.objects?.find((o) => o.id === objectId && !o.carriedBy);
   if (!obj || !['plaque', 'boulderPile', 'cauldron', 'brazier'].includes(obj.kind)) return null;
   if (obj.kind === 'brazier' && action !== 'douse') return null;
-  if (!actor.pos || distance(actor.pos, obj.at) > 1) return fail('Nesneye bitişik olmalısın.');
+  if (!actor.pos || !adjacentFt(distance(actor.pos, obj.at), state)) return fail('Nesneye bitişik olmalısın.');
   if (obj.kind === 'plaque' && action === 'read') {
     const r = ruleOf(state, 'sentinelPuzzle');
     if (!r) return fail(OFF);

@@ -19,9 +19,10 @@ import { lineOfFire } from './cover';
 import { passivePerception } from './stealth';
 import { applyEvents } from './reduce';
 import type { BattleEvent, BattleState, Combatant, Command, CommandContext, SleepGroup } from './types';
+import { hexToFt, adjacentFt, type HexScaleSrc } from '../rules/hexScale';
 
 export const ALARM = data;
-const ft = (a: Offset, b: Offset) => distance(a, b) * 5;
+const ft = (a: Offset, b: Offset, S: HexScaleSrc = null) => hexToFt(distance(a, b), S);
 const dormant = (g: SleepGroup) => g.state !== 'alarmed';
 
 /** Savaş başı: grup alanında duran düşmanlar üye olur. */
@@ -64,10 +65,10 @@ export function notices(state: BattleState, w: Combatant, c: Combatant): boolean
   if (!w.pos || !c.pos || w.hp <= 0) return false;
   const passive = passivePerception(state, w, c.pos) - (w.asleep ? ALARM.asleepPassivePenalty : 0);
   if (w.asleep) {
-    if (ft(w.pos, c.pos) > ALARM.asleepHearFt) return false;
+    if (ft(w.pos, c.pos, state) > ALARM.asleepHearFt) return false;
     return passive >= (c.hidden ? c.hidden.dc : ALARM.asleepNoticeDc);
   }
-  if (ft(w.pos, c.pos) > ALARM.calmSightFt || !canSee(state, w, c) || lineOfFire(state, w, c).blocked) return false;
+  if (ft(w.pos, c.pos, state) > ALARM.calmSightFt || !canSee(state, w, c) || lineOfFire(state, w, c).blocked) return false;
   return c.hidden ? passive >= c.hidden.dc : true;
 }
 
@@ -107,7 +108,7 @@ export function alarmEvents(before: BattleState, after: BattleState, events: Bat
       const m = after.combatants[id];
       if (!m || !was) continue;
       if (m.hp < was.hp) { why.set(g.id, { reason: 'hasar', ...(byId ? { byId } : {}) }); break; }
-      const loud = m.pos ? sounds.find((n) => ft(n.at, m.pos as Offset) <= n.ft) : undefined;
+      const loud = m.pos ? sounds.find((n) => ft(n.at, m.pos as Offset, after) <= n.ft) : undefined;
       if (loud) { why.set(g.id, { reason: loud.label, ...(byId ? { byId } : {}) }); break; }
       const seen = party.find((c) => notices(after, m, c));
       if (seen) { why.set(g.id, { reason: m.asleep ? 'uykusunda duydu' : 'gördü', byId: seen.id }); break; }
@@ -157,7 +158,7 @@ export function patrolEvents(before: BattleState, after: BattleState, cmd: Comma
   if (cmd.type === 'end_turn' && before.round < (g.waitUntil ?? 0)) return [];
   const i = g.routeIndex ?? 0;
   const target = g.route[i % g.route.length] as Offset;
-  if (distance(c.pos, target) > 1) return [];
+  if (!adjacentFt(distance(c.pos, target), after)) return [];
   return [{ type: 'patrol_moved', groupId: g.id, index: (i + 1) % g.route.length, waitUntil: before.round + (g.pause ?? ALARM.patrolPauseRounds) }];
 }
 

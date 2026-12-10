@@ -39,6 +39,7 @@ import { distance, isInside, type Offset } from '../../rules/hex';
 import type { Ability } from '../../rules/abilities';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant, DamageEffect, SpellZone } from '../types';
 import { alive, canPay, costOf, dcOf, flatNum, formul, resKey, usedKey, val, type Ilkel, type PaketOzellik } from './core';
+import { ftToHex, hexToFt, adjacentFt } from '../../rules/hexScale';
 
 type Ref = { feat: PaketOzellik; p: Ilkel; i: number };
 const refs = (c: Combatant | undefined, pred: (p: Ilkel) => boolean): Ref[] =>
@@ -229,7 +230,7 @@ function damageFx(e: BattleEvent): { targetId: string; sourceId?: string; effect
 function escapeHex(state: BattleState, c: Combatant, feet: number): Offset | null {
   if (!state.map || !c.pos) return null;
   const size = { cols: state.map.tiles[0]?.length ?? 0, rows: state.map.tiles.length };
-  const r = Math.floor(feet / 5);
+  const r = Math.floor(ftToHex(feet, state));
   const foes = foesOf(state, c).filter((f) => f.pos);
   let best: { at: Offset; d: number } | null = null;
   for (let row = c.pos.row - r - 1; row <= c.pos.row + r + 1; row++) for (let col = c.pos.col - r - 1; col <= c.pos.col + r + 1; col++) {
@@ -362,7 +363,7 @@ registerCommandEnd((before, next, events0, cmd, rng) => {
       }
       const echo = refs(me, (p) => p.tur === 'tasYankisi')[0];
       const src = d.sourceId ? cur.combatants[d.sourceId] : undefined;
-      if (echo && src && alive(src) && src.side !== me.side && fx.amount > 0 && gap64(cur, me, src) * 5 <= flatNum(val(echo.p, 'menzilFt'), me)) {
+      if (echo && src && alive(src) && src.side !== me.side && fx.amount > 0 && hexToFt(gap64(cur, me, src), cur) <= flatNum(val(echo.p, 'menzilFt'), me)) {
         const n = Math.floor(fx.amount * Number(val(echo.p, 'oran') ?? 0.5));
         if (n > 0) push([damageEffect(src, 'p113', nameOf(echo), { dice: String(n), type: val<string>(echo.p, 'hasarTuru') ?? 'thunder' }, () => 0)]);
       }
@@ -375,7 +376,7 @@ registerCommandEnd((before, next, events0, cmd, rng) => {
       const olaylar = (val<string[]>(r.p, 'olaylar') ?? ['olum', 'kritikKurtulma']);
       const feet = flatNum(val(r.p, 'menzilFt'), owner);
       const cond = r.p.hedefDurum as string | undefined;
-      const near = (c: Combatant) => !!cur.map && !!owner.pos && !!c.pos ? gap64(cur, owner, c) * 5 <= feet : true;
+      const near = (c: Combatant) => !!cur.map && !!owner.pos && !!c.pos ? hexToFt(gap64(cur, owner, c), cur) <= feet : true;
       let gain = 0;
       if (olaylar.includes('olum')) for (const c of Object.values(before.combatants)) {
         const now = cur.combatants[c.id];
@@ -422,7 +423,7 @@ registerTurnStart((state, id, rng) => {
   for (const e of me?.effects?.filter((x) => x.p113?.suret) ?? []) {
     const s = e.p113!.suret!;
     for (const f of foesOf(cur, me as Combatant)) {
-      if (!f.pos || distance(f.pos, s.at) > 1) continue;
+      if (!f.pos || !adjacentFt(distance(f.pos, s.at), state)) continue;
       const t = cur.combatants[f.id] as Combatant;
       const mode = saveMode('normal', t, s.ability, me, { damage: s.type, genis: true });
       const sv = resolveSave({ extra: saveDice(t, s.ability), modifier: t.saves[s.ability], dc: s.dc, mode }, rollTag(rng, { by: t.id }));

@@ -32,6 +32,7 @@ import { zoneAttackSources } from './zones';
 import { lineOfFire } from './cover';
 import { mapAttackSources } from './maprules';
 import type { BattleState, Combatant } from './types';
+import { hexToFt, adjacentHexes, type HexScaleSrc } from '../rules/hexScale';
 
 /** Bir saldırının veya etkinin ulaşabildiği uzaklık. */
 export type Reach =
@@ -51,7 +52,7 @@ export function enemyAdjacent(state: BattleState, c: Combatant): boolean {
   return Object.values(state.combatants).some(
     (o) => o.side !== c.side && o.pos !== null && isTargetable(o) && o.hp > 0 && !isIncapacitated(o.conditions) && !isIntangible(o)
       // Kuyruk K73b (sürüm 63+): 3B bitişiklik (hemen üstteki/altındaki aynı altıgende de; döşeme keser).
-      && (k73bOn(state) ? adjacent3D(state, c, o) : gap(state, { ...c, pos }, o) === 1 && reachFt(state, c, o, 5) <= 5)
+      && (k73bOn(state) ? adjacent3D(state, c, o) : gap(state, { ...c, pos }, o) === adjacentHexes(state) && reachFt(state, c, o, 5) <= 5)
       // GENEL96 C8 (sürüm 96+; SRD 5.2.1 s. 15 "within 5 feet of an enemy who can see you"): seni göremeyen (Blinded,
       // görünmezliğini göremeyen) düşman dezavantaj vermez.
       && (!g96 || canSeeTarget(state, o, c)),
@@ -71,7 +72,7 @@ export function charmedAgainst(state: BattleState, attacker: Combatant, target: 
     && !attacker.effects?.some((e) => e.suppressed?.some((x) => x.condition === 'Charmed'));
 }
 
-const feetText = (hexes: number) => `${hexes} altıgen (${hexes * 5} ft)`;
+const feetText = (hexes: number, s: HexScaleSrc) => `${hexes} altıgen (${hexToFt(hexes, s)} ft)`;
 
 export interface Targeting {
   ok: true;
@@ -111,7 +112,7 @@ export function checkReach(
   }
   if (!state.map || !attacker.pos || !target.pos) return { ok: true, sources: [], cover: 0 };
   // Kuyruk K73c (sürüm 64+): yer altındaki saldıramaz; yer altındakini yalnız kazan ya da tremorsense'i olan hedefler.
-  const dig = burrowTargetProblem(state, attacker, target, reachFt(state, attacker, target, gap(state, attacker, target) * 5));
+  const dig = burrowTargetProblem(state, attacker, target, reachFt(state, attacker, target, hexToFt(gap(state, attacker, target), state)));
   if (dig) return fail(dig);
   // Görev ALPHAZAR-HAREKET-SETI (127+): batık hedefe yakın dövüş saldırısı yalnız batık saldırgandan (menzilli/büyü K73c aynen).
   if (reach.kind === 'melee' && suAlti127On(state) && SU_ALTI.yakinBatikSart && submerged(state, target) && !submerged(state, attacker)) {
@@ -129,16 +130,16 @@ export function checkReach(
   const hj = reach.kind === 'melee' ? highJumpReachFt(state, attacker) : 0;
   // Kuyruk K71d (sürüm 59+, K9): mutlak yükseklik farkı (katmanlı haritada zemin dahil).
   const up = k9Ft(state, target) - k9Ft(state, attacker);
-  const ft = hj && up > 0 ? Math.max(d * 5, up - hj) : reachFt(state, attacker, target, d * 5);
+  const ft = hj && up > 0 ? Math.max(hexToFt(d, state), up - hj) : reachFt(state, attacker, target, hexToFt(d, state));
   const sources: ModeSource[] = [];
   // Gizlenmiş saldıran görünmez sayılır: saldırı zarında avantaj (ardından ortaya çıkar).
   if (attacker.hidden) sources.push({ effect: 'advantage', reason: 'Gizlenmiş saldıran' });
   if (reach.kind === 'melee') {
-    if (ft > reach.reachFt) return fail(`Hedef erişim dışında: ${feetText(d)}, erişim ${reach.reachFt} ft.`);
+    if (ft > reach.reachFt) return fail(`Hedef erişim dışında: ${feetText(d, state)}, erişim ${reach.reachFt} ft.`);
   } else if (reach.kind === 'effect') {
-    if (ft > reach.rangeFt) return fail(`Hedef menzil dışında: ${feetText(d)}, menzil ${reach.rangeFt} ft.`);
+    if (ft > reach.rangeFt) return fail(`Hedef menzil dışında: ${feetText(d, state)}, menzil ${reach.rangeFt} ft.`);
   } else {
-    if (ft > reach.longFt) return fail(`Hedef menzil dışında: ${feetText(d)}, en uzak menzil ${reach.longFt} ft.`);
+    if (ft > reach.longFt) return fail(`Hedef menzil dışında: ${feetText(d, state)}, en uzak menzil ${reach.longFt} ft.`);
     // Kuyruk 26: 2+ seviye üstten menzilli saldırıda normal menzil uzar (yükseklik katmanı, yüksek zemin anahtarı).
     if (ft > reach.normalFt + rangeBonusFt(state, attacker.pos, target.pos, { a: attacker, t: target }) + stormRangeBonusFt(state, attacker.pos, target.pos)) sources.push({ effect: 'disadvantage', reason: 'Uzun menzil' });
     if (enemyAdjacent(state, attacker) && !(reach.noAdjacentDis && kanca122On(state))) sources.push({ effect: 'disadvantage', reason: 'Yanında düşman (menzilli saldırı)' });

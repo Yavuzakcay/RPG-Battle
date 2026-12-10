@@ -9,6 +9,7 @@ import { DODGE_SAVE_SUFFIX, MIND_SAVE_LABEL } from '../battle/zihinCore';
 import type { BattleEvent, BattleState } from '../battle/types';
 import { describeEvent } from './log';
 import { hpModeFor } from './hpVisibility';
+import { hexToFt } from '../rules/hexScale';
 
 export type LogKind = 'normal' | 'reaction' | 'surface' | 'moral' | 'summary' | 'round' | 'mind';
 export interface LogEntry { key: string; head: string; detail: string[]; kind: LogKind; /** Verilen hasarın türleri (çip, ortak simgeli). */ dtypes?: string[];
@@ -89,7 +90,7 @@ function mountDetail(events: BattleEvent[], i: number, e: BattleEvent, state: Ba
   const out: string[] = [];
   if (m) out.push(m.hp <= 0 ? D.down(m.name) : D.mount(m.name));
   if (e.fell) out.push(D.prone);
-  else if (e.cost > 0) out.push(D.cost(e.cost * 5));
+  else if (e.cost > 0) out.push(D.cost(hexToFt(e.cost, state)));
   if (e.toFt !== undefined) out.push(D.alt(e.toFt));
   return out;
 }

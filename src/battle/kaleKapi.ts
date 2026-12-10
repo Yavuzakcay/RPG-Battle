@@ -18,6 +18,7 @@
  * Saf; zarlar rng'den, sonuçlar olaylarda (replay).
  */
 import data from '../../data/kale-kapi.json';
+import { adjacentFt, type HexScaleSrc } from '../rules/hexScale';
 import { adjustDamage } from '../rules/damage';
 import { rollD20, rollDice, rollTag, type Rng } from '../rules/dice';
 import { distance, hexKey, type Offset } from '../rules/hex';
@@ -81,7 +82,7 @@ export const bridgeHexes = (state: BattleState, rule = gateRule(state)): Offset[
 export const gateFrontHexes = (state: BattleState, rule = gateRule(state)): Offset[] => hexesOf(state, rule?.kapiOnu);
 
 const standing = (c: Combatant | undefined): c is Combatant => !!c && !!c.pos && c.life !== 'dead' && c.hp > 0 && !c.summon?.gone && !c.offFloor;
-const adjacentTo = (c: Combatant, o: MapObject | undefined) => !!o && !!c.pos && distance(c.pos, o.at) <= 1;
+const adjacentTo = (c: Combatant, o: MapObject | undefined, s: HexScaleSrc) => !!o && !!c.pos && adjacentFt(distance(c.pos, o.at), s);
 
 /**
  * Kapı nesnesine hasar işlemez mi (nesnenin kendi türü dışında): zincir yalnız köprü kalkıkken, kapı yalnız kepenk
@@ -245,7 +246,7 @@ export function executeGateLift(state: BattleState, actor: Combatant, rng: Rng):
   const st = gateState(state, rule);
   if (st.stage !== 2) return fail(st.stage < 2 ? 'Önce köprü inmeli.' : 'Kepenk zaten kalkık.');
   const p = objectsOf(state, 'gate_portcullis')[0];
-  if (!adjacentTo(actor, p)) return fail('Kepengi kaldırmak için bitişik olmalı.');
+  if (!adjacentTo(actor, p, state)) return fail('Kepengi kaldırmak için bitişik olmalı.');
   if (st.liftRounds?.[actor.id] === state.round) return fail(`${actor.name} bu tur kepengi zaten denedi.`);
   const k = KALE_KAPI.kepenk;
   const dc = (k.araliklar[0]?.enCok ?? 10) + 1;
@@ -269,7 +270,7 @@ export function executeGatePick(state: BattleState, actor: Combatant, rng: Rng):
   if (st.stage !== 3) return fail(st.stage < 3 ? 'Önce kepenk kalkmalı.' : 'Kapı zaten açık.');
   if (st.lockBroken) return fail('Kilit bozuldu: kapı artık yalnız kırılarak açılır.');
   const door = objectsOf(state, 'gate_door')[0];
-  if (!adjacentTo(actor, door)) return fail('Kilidi açmak için kapıya bitişik olmalı.');
+  if (!adjacentTo(actor, door, state)) return fail('Kilidi açmak için kapıya bitişik olmalı.');
   const tool = !!actor.toolProfs?.includes('thieves-tools');
   if (!tool) return fail("Kilit açmak için Thieves' Tools gerekir.");
   const k = KALE_KAPI.kilit;
@@ -382,10 +383,10 @@ export function gateActionsFor(state: BattleState, actor: Combatant): Array<{ ki
     if (ready) out.push({ kind: 'uncatch', why: null });
     else if (keysOf(underBridgeHexes(state, rule)).has(hexKey(actor.pos))) out.push({ kind: 'catch', why: null });
   }
-  if (st.stage === 2 && adjacentTo(actor, objectsOf(state, 'gate_portcullis')[0])) {
+  if (st.stage === 2 && adjacentTo(actor, objectsOf(state, 'gate_portcullis')[0], state)) {
     out.push({ kind: 'lift', why: st.liftRounds?.[actor.id] === state.round ? 'tried' : null });
   }
-  if (st.stage === 3 && adjacentTo(actor, objectsOf(state, 'gate_door')[0])) {
+  if (st.stage === 3 && adjacentTo(actor, objectsOf(state, 'gate_door')[0], state)) {
     out.push({ kind: 'pick', why: st.lockBroken ? 'broken' : actor.toolProfs?.includes('thieves-tools') ? null : 'tools' });
   }
   return out;

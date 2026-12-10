@@ -15,6 +15,7 @@ import { fail, finish, type CommandResult } from './common';
 import { OBJECTS } from './objectData';
 import { nesneOn } from './nesneSurum';
 import type { BattleEvent, BattleState, Combatant, MapObject } from './types';
+import { adjacentFt } from '../rules/hexScale';
 
 export const AGIRLIK = data;
 export { nesneOn };
@@ -70,7 +71,7 @@ export function liftPlan(state: BattleState, actor: Combatant, obj: MapObject): 
   const mine = freeOf(state, actor, obj.id);
   if (w <= mine) return { helpers: [] };
   const near = Object.values(state.combatants)
-    .filter((c) => c.id !== actor.id && c.side === actor.side && canCarry(c) && c.pos && actor.pos && obj.at && distance(c.pos, obj.at) <= 1 && distance(c.pos, actor.pos) <= 1)
+    .filter((c) => c.id !== actor.id && c.side === actor.side && canCarry(c) && c.pos && actor.pos && obj.at && adjacentFt(distance(c.pos, obj.at), state) && adjacentFt(distance(c.pos, actor.pos), state))
     .sort((a, b) => freeOf(state, b, obj.id) - freeOf(state, a, obj.id));
   const helpers: string[] = [];
   let sum = mine;

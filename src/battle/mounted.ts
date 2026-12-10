@@ -44,9 +44,10 @@ import { slabsAt } from './stand';
 import { anyRiders, bodyOutsideSpots, fallOffSpot, riderOnMount } from './riderCore';
 import { bodyAt, covers, isMultiHex53 } from './body';
 import type { BattleEvent, BattleState, Combatant } from './types';
+import { adjacentFt, adjacentHexes, ftToHex } from '../rules/hexScale';
 
 /** Binme/inme maliyeti (altıgen). 68+: hızın yarısı 5 ft'e aşağı, en az 1 altıgen (B3); öncesi yukarı yuvarlama. */
-const halfSpeed = (state: Pick<BattleState, 'kuralSurumu'>, c: Combatant) => (binekOn(state) ? Math.max(1, Math.floor(c.speed / 10)) : Math.ceil(c.speed / 10));
+const halfSpeed = (state: Pick<BattleState, 'kuralSurumu' | 'hexFeet'>, c: Combatant) => (binekOn(state) ? Math.max(1, Math.floor(ftToHex(c.speed / 2, state))) : Math.ceil(ftToHex(c.speed / 2, state)));
 const occupied = (state: BattleState, h: Offset) => Object.values(state.combatants).some((o) => o.hp > 0 && !!o.pos && sameHex(o.pos, h) && !o.summon?.gone);
 
 function freeNeighbor(state: BattleState, at: Offset): Offset | null {
@@ -84,7 +85,7 @@ export function mountProblem(state: BattleState, actor: Combatant, mountId: stri
     const under = binekMb4On(state) && isMultiHex53(state, m) ? bodyAt(state, m, m.pos).flatMap((h) => slabsAt(state, h)) : slabsAt(state, m.pos);
     const slab = under.find((f) => f > (m.altitudeFt ?? 0) && f < top);
     if (slab !== undefined) return `Kat döşemesi alçak (${slab} ft): binekle birlikte sığmazsın.`;
-  } else if (state.map && (!actor.pos || !m.pos || distance(actor.pos, m.pos) > 1)) return 'Bineğe bitişik olmalısın.';
+  } else if (state.map && (!actor.pos || !m.pos || !adjacentFt(distance(actor.pos, m.pos), state))) return 'Bineğe bitişik olmalısın.';
   if (binekOn(state)) {
     if (actor.conditions.includes('Prone')) return 'Yerde yatarken binilmez: önce kalk.';
     // B11 (⚠ SRD'de boy yok): bineğin boyu + binicinin boyu tavanın altına sığmalı.
@@ -107,7 +108,7 @@ export function executeDismount(state: BattleState, actor: Combatant, to?: Offse
   if (!actor.riding) return fail('Bir bineğin üstünde değilsin.');
   if (binekMb3On(state)) return dismount69(state, actor, to, toFt);
   const at = to ?? (actor.pos ? freeNeighbor(state, actor.pos) : null);
-  if (!at || (actor.pos && distance(actor.pos, at) > 1) || occupied(state, at)) return fail('İnmek için bitişik boş bir altıgen seç.');
+  if (!at || (actor.pos && !adjacentFt(distance(actor.pos, at), state)) || occupied(state, at)) return fail('İnmek için bitişik boş bir altıgen seç.');
   if (actor.movementUsed + halfSpeed(state, actor) > walkBudgetHexes(actor)) return fail('İnmek için hızının yarısı kadar hareketin kalmalı.');
   return finish(state, [{ type: 'dismounted', actorId: actor.id, at, cost: halfSpeed(state, actor) }]);
 }
@@ -139,7 +140,7 @@ function dismount69(state: BattleState, actor: Combatant, to?: Offset, toFt?: nu
     return dismountTail(state, actor, at, ft, alt);
   }
   const at = to ?? (actor.pos ? neighbors(actor.pos, size).find(free) ?? null : null);
-  if (!at || !actor.pos || distance(actor.pos, at) !== 1 || !free(at)) return fail('İnmek için bitişik boş bir altıgen seç.');
+  if (!at || !actor.pos || distance(actor.pos, at) !== adjacentHexes(state) || !free(at)) return fail('İnmek için bitişik boş bir altıgen seç.');
   return dismountTail(state, actor, at, ft, alt);
 }
 

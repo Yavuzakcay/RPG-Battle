@@ -24,6 +24,7 @@ import { resolveSave } from '../rules/attack';
 import { rollDice, rollTag, type Rng } from '../rules/dice';
 import { distance, neighbors, type Offset } from '../rules/hex';
 import { resourceLeft, type BattleEvent, type BattleState, type Combatant } from './types';
+import { hexToFt, adjacentFt } from '../rules/hexScale';
 
 export const K54_VERSION = (data as { surumK54?: number }).surumK54 ?? 25;
 /** K54 özellikleri bu savaşta mı (sürüm 25+ ve alt sınıfın ev kuralı açık). */
@@ -46,7 +47,7 @@ export function mindObjectProblem(state: BattleState, actor: Combatant, to: Offs
   if (!o) return 'Orada nesne yok.';
   const w = weightOf(o, state);
   if (!w || !allowed.includes(w)) return 'Bu nesne zihinle taşınamayacak kadar ağır ya da sabit.';
-  if (actor.pos && distance(actor.pos, to) * 5 > range) return `${range} ft içinde olmalı.`;
+  if (actor.pos && hexToFt(distance(actor.pos, to), state) > range) return `${range} ft içinde olmalı.`;
   return null;
 }
 export function mindObjectEvents(state: BattleState, actor: Combatant, to: Offset, feet: number, rng: Rng): BattleEvent[] {
@@ -115,9 +116,9 @@ const sizeOf = (s: BattleState) => ({ cols: s.map?.tiles[0]?.length ?? 0, rows: 
 /** Dostun yanındaki boş varış altıgeni (yakın dövüşte saldırganın erişiminde); zaten yanındaysa kendi yeri. */
 function spotBeside(state: BattleState, p: Combatant, ally: Combatant, attacker: Combatant | null, rangeFt: number): Offset | null {
   if (!p.pos || !ally.pos) return null;
-  const melee = !!attacker?.pos && distance(attacker.pos, ally.pos) <= 1;
-  const okFor = (h: Offset) => !melee || distance(h, attacker!.pos!) <= 1;
-  if (distance(p.pos, ally.pos) <= 1 && okFor(p.pos)) return p.pos;
+  const melee = !!attacker?.pos && adjacentFt(distance(attacker.pos, ally.pos), state);
+  const okFor = (h: Offset) => !melee || adjacentFt(distance(h, attacker!.pos!), state);
+  if (adjacentFt(distance(p.pos, ally.pos), state) && okFor(p.pos)) return p.pos;
   return neighbors(ally.pos, sizeOf(state)).filter((h) => okFor(h) && !occupantAt(state, h) && !teleportProblem(state, p, h, { rangeFt: rangeFt + 5, sight: false }))
     .sort((a, b) => distance(a, p.pos!) - distance(b, p.pos!) || a.row - b.row || a.col - b.col)[0] ?? null;
 }
@@ -133,7 +134,7 @@ registerTargeted((state, attacker, target, rng) => {
   for (const p of Object.values(state.combatants)) {
     if (p.id === target.id || p.side !== target.side || p.hp <= 0 || !p.pos || !target.pos || !canReact(p)) continue;
     const prm = pasifOf(state, p, 'just-in-time')?.tamZamaninda as { menzilFt: number; kaynak: string } | undefined;
-    if (!prm || resourceLeft(p, prm.kaynak) < 1 || distance(p.pos, target.pos) * 5 > prm.menzilFt) continue;
+    if (!prm || resourceLeft(p, prm.kaynak) < 1 || hexToFt(distance(p.pos, target.pos), state) > prm.menzilFt) continue;
     const spot = spotBeside(state, p, target, attacker, prm.menzilFt);
     if (!spot) continue;
     // Öneri (yapay zekâ): dostun canı paladininkinden azsa üstlen.
@@ -168,7 +169,7 @@ function miracleEvents(state: BattleState, allyId: string, attackerId: string, d
   for (const p of Object.values(state.combatants)) {
     if (p.id === a.id || p.side !== a.side || p.hp <= 0 || !p.pos || !a.pos || !canReact(p)) continue;
     const prm = pasifOf(state, p, 'miracle-in-time')?.mucize as { menzilFt: number; kaynak: string; pay: number; tavanSeviye: number } | undefined;
-    if (!prm || resourceLeft(p, prm.kaynak) < 1 || distance(p.pos, a.pos) * 5 > prm.menzilFt) continue;
+    if (!prm || resourceLeft(p, prm.kaynak) < 1 || hexToFt(distance(p.pos, a.pos), state) > prm.menzilFt) continue;
     const spot = spotBeside(state, p, a, null, prm.menzilFt);
     if (!spot) continue;
     const ans = askReaction(rng, { reactorId: p.id, trigger: 'ally', sourceId: attackerId, info: { label: 'Yetişen Mucize' },
@@ -230,7 +231,7 @@ export function needSensed(state: BattleState, c: Combatant): boolean {
   if (c.life === 'dead' || !c.pos || !(c.hp <= 0 || (c.moralMax !== undefined && (c.moral ?? c.moralMax) <= 0))) return false;
   return Object.values(state.combatants).some((p) => {
     const prm = p.id !== c.id && p.side === c.side && p.hp > 0 && p.pos ? pasifOf(state, p, 'sense-of-need')?.muhtac as { menzilFt: number } | undefined : undefined;
-    return !!prm && distance(p.pos!, c.pos!) * 5 <= prm.menzilFt;
+    return !!prm && hexToFt(distance(p.pos!, c.pos!), state) <= prm.menzilFt;
   });
 }
 /** Muhtaç Sezgisi: Elle Şifa ile iyileştirilen Çökmüş dost Motivasyon kazanır (Moral tam modu). */

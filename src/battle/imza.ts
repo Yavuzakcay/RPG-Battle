@@ -38,6 +38,7 @@ import { isIncapacitated } from '../rules/conditions';
 import type { Ability } from '../rules/abilities';
 import type { CharacterSheet } from '../rules/stats';
 import { resourceLeft, type ActiveEffect, type BattleEvent, type BattleState, type Combatant, type ExtraDamage, type UsableFeature } from './types';
+import { hexToFt } from '../rules/hexScale';
 
 type Etki = Record<string, unknown> & { name: string; sure: number; sureEfsanevi?: number; icon?: string };
 export interface ImzaSpec {
@@ -169,7 +170,7 @@ const bondedOf = (state: BattleState, actor: Combatant) => Object.values(state.c
 
 function within(state: BattleState, a: Combatant, b: Combatant, ft: number | undefined): boolean {
   if (ft === undefined || !state.map || !a.pos || !b.pos) return true;
-  return gap64(state, a, b) * 5 <= ft;
+  return hexToFt(gap64(state, a, b), state) <= ft;
 }
 const alive = (c: Combatant) => c.hp > 0 && c.life !== 'dead' && !c.summon?.gone && isTargetable(c);
 
@@ -404,7 +405,7 @@ function refrainTarget(state: BattleState, actor: Combatant, spec: ImzaSpec, tar
   const p = imzaPasifler(actor).find((x) => x.ozellik === 'refrain')?.etki.nakarat as { menzilFt: number } | undefined;
   if (!p) return null;
   return Object.values(state.combatants).filter((c) => alive(c) && c.id !== first.id && c.id !== actor.id && c.side === first.side && c.pos
-    && gap64(state, first, c) * 5 <= p.menzilFt).sort((a, b) => gap64(state, first, a) - gap64(state, first, b) || a.id.localeCompare(b.id))[0] ?? null;
+    && hexToFt(gap64(state, first, c), state) <= p.menzilFt).sort((a, b) => gap64(state, first, a) - gap64(state, first, b) || a.id.localeCompare(b.id))[0] ?? null;
 }
 
 /** Aynı adlı etkilerin sınırı: sınırı aşacak kadar eskisi biter (en erken biteni önce). */
@@ -434,7 +435,7 @@ function decreeMoveProblem(state: BattleState, ally: Combatant | undefined, to: 
   if (!ally?.pos) return 'Bir dost seç.';
   if (!to) return 'Varış altıgenini seç.';
   const half = Math.floor(speedHexes(ally) / 2);
-  if (distance(ally.pos, to) > half) return `Dost en çok ${half * 5} ft yer değiştirir.`;
+  if (distance(ally.pos, to) > half) return `Dost en çok ${hexToFt(half, state)} ft yer değiştirir.`;
   return teleportProblem(state, ally, to, { rangeFt: 1e6, sight: false });
 }
 

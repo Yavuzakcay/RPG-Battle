@@ -14,6 +14,7 @@ import { objectAt } from './objectData';
 import { terrainAt } from './movement';
 import { terrainOf } from '../map/terrain';
 import type { BattleEvent, BattleState, Combatant, MapObject } from './types';
+import { adjacentFt } from '../rules/hexScale';
 
 const num = (v: unknown, d: number): number => (typeof v === 'number' ? v : d);
 
@@ -35,7 +36,7 @@ function foundEvents(state: BattleState, c: Combatant, o: MapObject, how: string
 /** Parti üyesi `at` altıgenine girdi: komşudaki gizli nesneler bulunur. */
 export function discoverOnEnter(state: BattleState, c: Combatant, at: Offset): BattleEvent[] {
   if (!seeker(c) || !hiddenObjectsActive(state)) return [];
-  return (state.map?.objects ?? []).filter((o) => concealed(state, o) && distance(o.at, at) <= 1)
+  return (state.map?.objects ?? []).filter((o) => concealed(state, o) && adjacentFt(distance(o.at, at), state))
     .flatMap((o) => foundEvents(state, c, o, 'gizli nesneyi fark etti (yanında).'));
 }
 
@@ -48,7 +49,7 @@ export function discoverOnTurnStart(state: BattleState, c: Combatant): BattleEve
   for (const o of state.map?.objects ?? []) {
     if (!concealed(state, o)) continue;
     const d = distance(o.at, c.pos);
-    if (d <= 1) out.push(...foundEvents(state, c, o, 'gizli nesneyi fark etti (yanında).'));
+    if (adjacentFt(d, state)) out.push(...foundEvents(state, c, o, 'gizli nesneyi fark etti (yanında).'));
     else if (d <= num(r.radius, 3) && passive >= (o.findDc ?? num(r.dc, 12))) out.push(...foundEvents(state, c, o, `gizli nesneyi fark etti (pasif Algı ${passive}).`));
   }
   return out;

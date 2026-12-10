@@ -14,6 +14,7 @@
  * Saf; zar atmaz.
  */
 import { hexKey, neighbors, type Offset } from '../rules/hex';
+import { hexToFt } from '../rules/hexScale';
 import { terrainOf } from '../map/terrain';
 import { globalRule } from './ruleControl';
 import { k73cOn } from './k73cSurum';
@@ -21,7 +22,7 @@ import { body64At, footSize } from './bodyLeaf';
 import dikeyData from '../../data/dikey.json';
 import type { BattleState, Combatant } from './types';
 
-type St = Pick<BattleState, 'map' | 'kuralSurumu'>;
+type St = Pick<BattleState, 'map' | 'kuralSurumu' | 'hexFeet'>;
 
 /**
  * Kuyruk K71d (kural sürümü 59+; `harita/belgeler/K71D-DENETIM.md`): katman ile irtifa tek mutlak yükseklikte (zemin +
@@ -122,10 +123,10 @@ export function rangeBonusFt(state: St, from: Offset, to: Offset, who?: { a: Pic
   if (katmanOn(state)) {
     if ((who?.a.altitudeFt ?? 0) !== 0 || (who?.t.altitudeFt ?? 0) !== 0) return 0;
     if ((heightAt(state, from) - heightAt(state, to)) * levelFeet(state) < HG.menzilEkiFt) return 0;
-    return num(r.rangeBonusHexes, 1) * 5;
+    return hexToFt(num(r.rangeBonusHexes, 1), state);
   }
   if (heightAt(state, from) - heightAt(state, to) < 2) return 0;
-  return num(r.rangeBonusHexes, 1) * 5;
+  return hexToFt(num(r.rangeBonusHexes, 1), state);
 }
 
 /**

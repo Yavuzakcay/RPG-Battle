@@ -20,12 +20,13 @@ import { lateSummonEvents } from './monsterSetup';
 import { saveEffect } from './maprules';
 import { registerCommandEnd, registerTurnStart } from './turnHooks';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant } from './types';
+import { hexToFt, type HexScaleSrc } from '../rules/hexScale';
 
 interface Rebirth { radiusFt: number; dc: number; dice: string; type: string; healAllies: number; egg: string; hp: number; yenile?: string }
 interface SoulBond { sinif: string; radiusFt: number; pay: number }
 const rebirthOf = (s: BattleState, c: Combatant) => gucOf(s, gucKimligi(c))?.ozel?.rebirth as Rebirth | undefined;
 const bondOf = (s: Pick<BattleState, 'kuralSurumu'>, c: Combatant) => gucOf(s, gucKimligi(c))?.ozel?.soulBond as SoulBond | undefined;
-const near = (a: Combatant, b: Combatant, ft: number) => !!a.pos && !!b.pos && distance(a.pos, b.pos) * 5 <= ft;
+const near = (a: Combatant, b: Combatant, ft: number, S: HexScaleSrc = null) => !!a.pos && !!b.pos && hexToFt(distance(a.pos, b.pos), S) <= ft;
 const MARK = 'k109:rebirth';
 
 /** Faz 2 bloğu bu yaratıkta yeniden doğuşla değişti mi (faz2.ts atlar). */
@@ -41,7 +42,7 @@ export function rebirthEvents(state: BattleState, rng: import('../rules/dice').R
     out.push({ type: 'trait_turn', actorId: c.id, trait: MARK, key: `r${state.round}` },
       { type: 'map_note', text: `${c.name}: Rebirth from Ashes — Supernova!` });
     for (const o of Object.values(state.combatants)) {
-      if (o.id === c.id || o.hp <= 0 || !near(c, o, r.radiusFt) || o.summon?.gone) continue;
+      if (o.id === c.id || o.hp <= 0 || !near(c, o, r.radiusFt, state) || o.summon?.gone) continue;
       if (o.side === c.side) {
         const amount = Math.min(o.maxHp - o.hp, r.healAllies);
         if (amount > 0) out.push({ type: 'healed', actorId: c.id, targetId: o.id, label: 'Supernova', amount, targetHpAfter: o.hp + amount });
@@ -100,7 +101,7 @@ export function soulShareEvents(before: BattleState, next: BattleState): BattleE
     const b = hid ? bondOf(next, c) : undefined;
     const h0 = hid ? before.combatants[hid] : undefined;
     const h = hid ? next.combatants[hid] : undefined;
-    if (!b || !h0 || !h || c.hp <= 0 || !near(c, h, b.radiusFt)) continue;
+    if (!b || !h0 || !h || c.hp <= 0 || !near(c, h, b.radiusFt, next)) continue;
     const lost = h0.hp - h.hp;
     const share = Math.min(Math.floor(lost * b.pay), c.hp - 1);
     if (lost <= 0 || share <= 0) continue;

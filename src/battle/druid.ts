@@ -40,6 +40,7 @@ import { saveMode } from './durations';
 import { monsterAvatar } from './avatar';
 import { turnKey } from './economy';
 import { resourceLeft, type AttackOption, type BattleEvent, type BattleState, type Combatant, type ShapeStats, type UsableFeature } from './types';
+import { hexToFt } from '../rules/hexScale';
 
 const crValue = (cr: string) => (cr.includes('/') ? Number(cr.split('/')[0]) / Number(cr.split('/')[1]) : Number(cr));
 
@@ -235,7 +236,7 @@ export function landsAidProblem(state: BattleState, actor: Combatant, f: UsableF
   if (f.resource && resourceLeft(actor, f.resource) <= 0) return `${f.name}: Wild Shape kullanımı kalmadı.`;
   if (!state.map) return null;
   if (!to) return 'Bir nokta seçmelisin.';
-  if (actor.pos && distance(actor.pos, to) * 5 > e.rangeFt) return `${e.rangeFt} ft içinde olmalı.`;
+  if (actor.pos && hexToFt(distance(actor.pos, to), state) > e.rangeFt) return `${e.rangeFt} ft içinde olmalı.`;
   return null;
 }
 
@@ -245,7 +246,7 @@ export function executeLandsAid(state: BattleState, actor: Combatant, f: UsableF
   const e = f.effect;
   if (e.kind !== 'landsAid') return fail('Land\'s Aid yok.');
   const n = Object.entries(e.dice).filter(([l]) => featureLevel(actor, f.key) >= Number(l)).reduce((m, [, v]) => Math.max(m, v), 0);
-  const inside = (c: Combatant) => !state.map || (!!to && !!c.pos && distance(c.pos, to) * 5 <= e.radiusFt);
+  const inside = (c: Combatant) => !state.map || (!!to && !!c.pos && hexToFt(distance(c.pos, to), state) <= e.radiusFt);
   const living = Object.values(state.combatants).filter((c) => c.hp > 0 && !c.civilian && !c.summon?.gone && inside(c));
   const events: BattleEvent[] = [];
   if (f.resource) events.push({ type: 'feature_used', actorId: actor.id, feature: f.resource, remaining: resourceLeft(actor, f.resource) - 1 });

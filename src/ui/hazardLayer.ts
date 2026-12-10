@@ -5,6 +5,7 @@
  * hız + erişim), K74: çamur/batak zemini (harita kuralının zemin harfi). Yalnız gösterim: motor sorgusu, durum değişmez. Saf.
  */
 import { distance, hexKey, neighbors, type Offset } from '../rules/hex';
+import { ftToHex } from '../rules/hexScale';
 import { canReact } from '../battle/reactions';
 import { zoneHexes } from '../battle/zones';
 import type { BattleState, Combatant } from '../battle/types';
@@ -20,7 +21,7 @@ const FLAMMABLE = new Set(['oil', 'slick', 'burningWeb']);
 /** Yakın dövüş erişimi (altıgen): en uzun yakın dövüş saldırısının erişimi, yoksa 5 ft. */
 export function meleeReachHexes(c: Combatant): number {
   const ft = Math.max(5, ...c.attacks.filter((a) => !a.ranged).map((a) => a.reachFt ?? 5), ...c.weaponOptions.filter((o) => !o.ranged).map((o) => o.reachFt ?? 5));
-  return Math.max(1, Math.round(ft / 5));
+  return Math.max(1, Math.round(ftToHex(ft, null)));
 }
 
 const live = (c: Combatant) => !!c.pos && c.hp > 0 && c.life === 'alive' && !c.summon?.gone && !c.summon?.intangible;
@@ -61,7 +62,7 @@ export function hazardHexes(state: BattleState, o: { actorId?: string; movable?:
     }
   }
   const th = o.threatId ? state.combatants[o.threatId] : undefined;
-  if (th?.pos && live(th)) ringsAround(th.pos, Math.ceil(Math.max(th.speed, th.fly ?? 0) / 5) + meleeReachHexes(th)).forEach((h) => add(h, 'threat'));
+  if (th?.pos && live(th)) ringsAround(th.pos, Math.ceil(ftToHex(Math.max(th.speed, th.fly ?? 0), state)) + meleeReachHexes(th)).forEach((h) => add(h, 'threat'));
   const g = gridOf(state);
   if (g) for (const k of [...out.keys()]) { const [c, r] = k.split(',').map(Number) as [number, number]; if (c >= g.cols || r >= g.rows) out.delete(k); }
   return out;

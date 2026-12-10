@@ -2,6 +2,32 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## V2-HARITA B1: ızgara ölçeğinin tek dönüşüm noktası `hexScale.ts` (Aşama 1B, PR-B1; 2026-12-10; davranış, kural sürümü ve kayıt sürümü (37) değişmedi)
+
+1. **Kaynak belge önceliği:** `V2-KUYRUK.md` (Bölüm 2B) ile `V2-HEX-IZGARA-GOREV.md` çelişirse kuyruk kazanır: ince ızgara (≈3 ft) bu işte,
+   "yeni mekanik yok" donması bu iş için geçersiz (kullanıcı, 2026-12-10).
+2. **Sürüm ayırma:** kural sürümü 132 bu işe (PR-B3 `HEX_V2_VERSION`) ayrıldı; 131 GEM-KADIM-DENGE'nin. `data/kural-surumu.json` B1 açılırken 130, `birlesik`'e GEM-KADIM-DENGE girince 131
+   (132 henüz kullanılmadı: çakışma yok). Kayıt sürümü PR-B3'te 37 → 38. B1 ve B2 hiçbir sürümü artırmaz.
+3. **Tek dönüşüm noktası** `src/rules/hexScale.ts`: `ftToHex`, `hexToFt`, `hexesWithin` (⌊ft / hexFeet⌋), `withinFt(d, ft)`,
+   `adjacentFt(d)` ("5 ft içinde"), `adjacentHexes`. Ölçek kaynağı savaş durumu (`BattleState.hexFeet`); durumun olmadığı yerde `null`
+   (= 5 ft). 5 ft ızgarada her işlev eski elle yazılmış `/ 5`, `* 5`, `<= 1`, `<= 12` ile bayt bayt aynı.
+4. **`BattleState.hexFeet`**: haritanın `hexFeet` alanı `startBattle`'da okunur, **yalnız 5'ten farklıysa** duruma yazılır (yoksa 5).
+   Böylece bütün v1 haritalarda başlangıç durumu ve olay günlüğü bayt bayt aynı (durum özetini imzalayan regresyonlar dahil).
+5. **Dikey ölçek ayrı:** irtifa ft'tir; prizma düzeyi (⌊irtifa / 5⌋, `cells.ts`) ve ft'yi 5'in katına yuvarlamalar (`Math.floor(x / 5) * 5`)
+   ızgara ölçeğinden bağımsızdır, dönüştürülmedi. İrtifa değişiminin hareket bütçesindeki altıgen maliyeti yatay birimdir: dönüştürüldü.
+6. **Kapsam dışı (B2):** hex olarak yazılmış sabitler (ışık yarıçapları, `darkvisionHexes`, `DANCE_LINK_HEXES`, `footprint.ts` tablosu,
+   JSON değerleri). **Kapsam dışı (B3):** `null` geçilen yerler (durum kapsamda yok) ince ızgarada durumu taşımalı; liste PR açıklamasında.
+   `src/sim/` (ölçüm ve SRD kahini) ve testler dönüştürülmedi.
+7. **Sayılar:** 131 dosyada `hexScale` işlevlerine 494 çağrı (≈500 yer: yapay zekâ 110, savaş modülleri ≈350, arayüz/geometri 39).
+   23 çağrı `null` (durum kapsamda değil: `area.ts` geometri, metin biçimleyiciler, `speedHexes`, `walkBudgetHexes`, `collapseRadius`,
+   `shoveHex`, `standUpCost`, `auraSpec`, `engaged`, `whirlpoolSize`, `objectAttackCommand`, `meleeReachHexes`, `directionAims`,
+   `civilianCombatant`, `chargeHolds`). Bilerek kalan `/ 5` 13, `* 5` 26: dikey düzey, ft'yi 5'in katına yuvarlama, zar ve ft karşılaştırması.
+8. **Doğrulama:** 144 savaşlık tarama (8 parti × 12 senaryo, 5/11/17. seviye, tohum 3, 8 tur; son durumun tam JSON özeti) dönüşüm
+   öncesi ağaçla 0 fark; `mc3Regresyon`, `yz121Regresyon`, `k72Duvar`, `heightScene` altınları aynı.
+9. **B3'e notlar (5 ft'te etkisiz, ince ızgarada ele alınacak):** hareket sayacı eşikleri (`movementUsed < 1` "5 ft hareket", koşu
+   `>= 2` "10 ft"), tırmanma bütçesinden irtifaya ters dönüşüm (`left * 5`, motor `toFt % 5` istiyor), `spells.ts` taşıma
+   `speedHexes(actor) * 10`, Dancing Lights bağ metni `DANCE_LINK_HEXES * 5`, `mapView` mesafe etiketi (`null`), kod içi altıgen
+   sabitleri (`withinRange(.., 3)`, `ring(aim, 2)`, `bestD = 13`).
 ## KALE-DONGU-DUZELT: döngüsel içe aktarma başlatma hatası (2026-12-10; kural ve kayıt sürümü aynı)
 
 - **Sorun:** #34 KALE-GECE-KAPISI'dan sonra `MapBattle` döngüsel bileşene `kaleKapi.ts`'ten (→ `divine`/`maprules` → … ) giriyordu;

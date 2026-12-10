@@ -15,6 +15,7 @@ import { canReact, reactionUsed, strikeApi } from './reactions';
 import { globalRule } from './ruleControl';
 import type { BattleEvent, BattleState, Combatant } from './types';
 import { distance } from '../rules/hex';
+import { adjacentFt, withinFt } from '../rules/hexScale';
 
 export const CHAIN_FORMS = ['imp', 'pseudodragon', 'quasit', 'skeleton', 'sphinx-of-wonder', 'sprite', 'venomous-snake'];
 export const chainOn = (state: BattleState) => !!globalRule(state, 'invocationsK19');
@@ -79,7 +80,7 @@ export function executeGaze(state: BattleState, owner: Combatant, allyId: string
   const a = state.combatants[allyId];
   const cur = owner.effects?.find((e) => e.gazeAt);
   if (!a || a.id === owner.id || a.side !== owner.side || a.hp <= 0 || !a.pos || !owner.pos) return fail('Gönüllü bir dost seç.');
-  if (cur?.gazeAt !== a.id && distance(a.pos, owner.pos) > 1) return fail('İlk bağ için dokunmak gerekir (5 ft).');
+  if (cur?.gazeAt !== a.id && !adjacentFt(distance(a.pos, owner.pos), state)) return fail('İlk bağ için dokunmak gerekir (5 ft).');
   return finish(state, [{ type: 'effect_added', targetId: owner.id, effect: { id: 'gaze-of-two-minds', name: `Gaze of Two Minds (${a.name})`, sourceId: owner.id, gazeAt: a.id,
     until: state.round + 1, untilOwnTurnEnd: true, icon: '👁' } }]);
 }
@@ -88,5 +89,5 @@ export function executeGaze(state: BattleState, owner: Combatant, allyId: string
 export function gazePos(state: BattleState, c: Combatant): import('../rules/hex').Offset | null {
   const e = c.effects?.find((x) => x.gazeAt);
   const a = e?.gazeAt ? state.combatants[e.gazeAt] : undefined;
-  return a?.pos && c.pos && a.hp > 0 && distance(a.pos, c.pos) <= 12 ? a.pos : null;
+  return a?.pos && c.pos && a.hp > 0 && withinFt(distance(a.pos, c.pos), 60, state) ? a.pos : null;
 }

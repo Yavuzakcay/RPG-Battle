@@ -13,6 +13,7 @@ import esleme from '../../../data/sprite-esleme.json';
 import e2 from '../../../data/efekt-e2.json';
 import baglama from '../../../data/efekt-baglama.json';
 import { distance, neighbors, type Offset } from '../../rules/hex';
+import { ftToHex } from '../../rules/hexScale';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant, SpellZone } from '../../battle/types';
 import { tokenScale } from '../tokenSize';
 
@@ -451,7 +452,7 @@ export function groundFx(state: BattleState): { auras: GroundAura[]; walls: Grou
     for (const id of own) {
       const a = AB[id];
       const s = a && sp(a.sprite);
-      if (s) auras.push({ key: `${c.id}:buyu:${id}`, ownerId: c.id, radius: Math.max(1, Math.round(a.ft / 5)), sprite: s });
+      if (s) auras.push({ key: `${c.id}:buyu:${id}`, ownerId: c.id, radius: Math.max(1, Math.round(ftToHex(a.ft, state))), sprite: s });
     }
     // Kuyruk E4b: durum halkası (Petrified → taş halka; Flesh to Stone'un üçüncü başarısızlığı ve her taşlaşma).
     const H = (B as unknown as { durumHalka?: Record<string, string> }).durumHalka ?? {};

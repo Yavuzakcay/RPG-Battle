@@ -12,6 +12,7 @@
  * İsteğe bağlı edilgen kurallar (karanlık, masumları koru) kurulumda `MapState.options` ile açılır.
  */
 import { bodyOf, gap, isMultiHex53 } from './body';
+import { ftToHex, hexToFt, hexesWithin } from '../rules/hexScale';
 import { discoverOnEnter, discoverOnTurnStart } from './hiddenObjects';
 import { desertEnterEvents, floodTrigger, stormAgainstWind, stormName } from './desert';
 import { avalancheTrigger, brazierLights, snowMoveCost, weatherAttack, wildsEnterEvents, wildsTurnEndEvents, wildsTurnStartEvents } from './wilds';
@@ -689,14 +690,14 @@ export function perceivedLevel(state: BattleState, observer: Combatant, at: Offs
   const lv = lightLevelAt(state, at);
   if (lv === 'bright' || !observer.pos) return lv;
   const d = distance(observer.pos, at);
-  if (observer.traits?.includes('devils-sight') && d * 5 <= 120) return 'bright';
+  if (observer.traits?.includes('devils-sight') && hexToFt(d, state) <= 120) return 'bright';
   // Kuyruk K67b: Blindsight (fiziksel görmeye dayanmaz) ve Truesight (normal ve büyülü karanlığı deler) menzilinde ceza yok.
   const sense = sightSenseFt(state, observer);
-  if (sense > 0 && d * 5 <= sense) return 'bright';
+  if (sense > 0 && hexToFt(d, state) <= sense) return 'bright';
   if (magicDarkHexes(state).has(`${at.col},${at.row}`)) return 'dark';
   const dv = darkvisionOf(observer);
   const dark = darkRule(state);
-  const dvHexes = globalRule(state, 'darkvisionRange') || !dark ? Math.floor(dv / 5) : num(dark, 'darkvisionHexes');
+  const dvHexes = globalRule(state, 'darkvisionRange') || !dark ? Math.floor(ftToHex(dv, state)) : num(dark, 'darkvisionHexes');
   if (dv > 0 && d <= dvHexes) return lv === 'dark' ? 'dim' : 'bright';
   return lv;
 }
@@ -781,10 +782,10 @@ export function canSee(state: BattleState, observer: Combatant, target: Combatan
   // Denge turu (kural sürümü 17, `darkvisionRange`): karanlık görüş menzili yaratığın kendi değeri (SRD: 60/90/120… ft);
   // eski savaşlarda kuraldaki sabit `darkvisionHexes` (12 altıgen = 60 ft).
   const dv = darkvisionOf(observer);
-  const dvHexes = globalRule(state, 'darkvisionRange') ? Math.floor(dv / 5) : num(dark, 'darkvisionHexes');
+  const dvHexes = globalRule(state, 'darkvisionRange') ? Math.floor(ftToHex(dv, state)) : num(dark, 'darkvisionHexes');
   const range = dv > 0 && (!magicDark || !!observer.traits?.includes('devils-sight')) ? dvHexes : num(dark, 'unlitSightHexes');
   // Feral Senses (Ranger; Görev F): 30 ft Blindsight (karanlıkta 6 altıgen içi görülür).
-  return gap(state, observer, target) <= (observer.traits?.includes('feral-senses') ? Math.max(range, 6) : range);
+  return gap(state, observer, target) <= (observer.traits?.includes('feral-senses') ? Math.max(range, hexesWithin(30, state)) : range);
 }
 
 /** Haritadan gelen saldırı etkileri ve siper; görülemeyen hedefte hata. */

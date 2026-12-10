@@ -1,4 +1,5 @@
 /** Karakter formundan ve canavar şablonundan savaşçı oluşturma, savaşı başlatma. */
+import { HEX_FEET_DEFAULT, hexToFt } from '../rules/hexScale';
 import { bossDengeMonster } from './bossDenge';
 import { withSakatlikMarks } from './sakatlik';
 import { socketParts } from '../rules/sockets';
@@ -865,7 +866,7 @@ export function civilianCombatant(index: number, stats: { hp: number; ac: number
   return {
     id: `masum${index}`, name: `Masum ${index}`, avatar: { src: look?.image ?? 'avatars/masum.webp', bg: '#8a7a4a', label: 'M' },
     ...(look ? { gorselId: look.id } : {}),
-    side: 'party', ownerId: null, civilian: true, ac: stats.ac, hp: stats.hp, maxHp: stats.hp, speed: stats.speedHexes * 5,
+    side: 'party', ownerId: null, civilian: true, ac: stats.ac, hp: stats.hp, maxHp: stats.hp, speed: hexToFt(stats.speedHexes, null),
     initiativeBonus: 0, initiative: 0, height: 0, pos: null, movementUsed: 0, fly: 0, strScore: 10, run: null, hidden: null,
     stealthDisadvantage: false, darkvision: 0, heavyArmor: false, mapStatus: FRESH_MAP_STATUS, economy: FRESH_ECONOMY,
     attacksPerAction: 1, bonusActions: [], conditions: [],
@@ -928,6 +929,8 @@ export function startBattle(
   let env = environmentId;
   let goals: Goals | undefined = opts.goals ?? undefined;
   let groups: SleepGroup[] | undefined;
+  // Görev V2-HARITA B: haritanın altıgen genişliği (yalnız 5'ten farklıysa durumda).
+  let hexFeet: number | undefined;
   // Eski kimlik ya da bilinmeyen harita/varyant çökmez, varsayılana düşer.
   if (opts.map) opts = { ...opts, map: { ...opts.map, ...resolveMapChoice(opts.map.id, opts.map.variantId) } };
   if (opts.map) {
@@ -943,6 +946,7 @@ export function startBattle(
       if (opts.map.weatherIndoor) map.weatherIndoor = true;
     }
     env = environmentFor(m, variant.id);
+    hexFeet = m.hexFeet;
     if (opts.goals === undefined && m.goals) goals = goalsFromData(m.goals);
     groups = groupsFrom(m.groups, opts.groupStates);
     const objective = variant.rules.find((r) => r.id === 'objective');
@@ -1066,6 +1070,7 @@ export function startBattle(
     ...(opts.explore ? { explore: opts.explore } : {}),
     ...(opts.flags?.length ? { flags: [...opts.flags] } : {}),
     ...(opts.yz ? { yz: opts.yz } : {}),
+    ...(hexFeet !== undefined && hexFeet !== HEX_FEET_DEFAULT ? { hexFeet } : {}),
     ...(opts.multiHex && map ? { multiHex: true, ...(multiHexWide(map) ? {} : { multiHexMax: 'H' as const }) } : {}),
     // Görev Y1: yüzey etkileşimi varsayılan açık; yalnızca kapatılınca yazılır.
     ...(opts.yuzeyEtkilesimi === false ? { yuzeyEtkilesimi: false } : {}),
