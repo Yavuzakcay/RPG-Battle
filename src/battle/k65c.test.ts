@@ -33,7 +33,7 @@ const err = (s: BattleState, cmd: Command) => { const r = execute(s, cmd, P1, se
 describe('K65c veri ve sürüm', () => {
   it('sürüm 49\'da üç duvarda 20 altıgenlik yol (10 panel × 2), menzil her altıgende, görüş ilkinde; 48\'de yok', () => {
     for (const n of WALLS) {
-      expect(mechanicsAt(setup(), SP(n))).toMatchObject({ wallPath: 20, pathRules: { rangeAll: true, sightFirst: true } });
+      expect(mechanicsAt(setup(), SP(n))).toMatchObject({ wallPathFt: 100, pathRules: { rangeAll: true, sightFirst: true } });
       expect(mechanicsAt(setup(48), SP(n)).pathRules).toBeUndefined();
     }
   });

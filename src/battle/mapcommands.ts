@@ -15,7 +15,7 @@ import { checkEffect, nearestSolid, ruleHex, ruleObject, ruleOf, ruleNumber, rul
 import { occupantAt } from './movement';
 import { applyEvents } from './reduce';
 import type { AttackOption, BattleEvent, BattleState, Combatant } from './types';
-import { ftToHex, hexToFt, adjacentHexes } from '../rules/hexScale';
+import { ftToHex, hexToFt, adjacentHexes, costHexes } from '../rules/hexScale';
 
 /** Bataktan çıkış başarılıysa: en yakın sağlam altıgen, sayaç sıfır, kalıcı zehir başlar. */
 function freed(state: BattleState, ev: Extract<BattleEvent, { type: 'map_effect' }>, who: Combatant, near?: Offset): string | null {
@@ -33,7 +33,7 @@ export function executeEscape(state: BattleState, actor: Combatant, rng: Rng): C
   // Kuyruk K68a (sürüm 52): Freedom of Movement enkazı büyüsüz kısıtlama sayar: 5 ft hareket harcayarak kendiliğinden kurtulur
   // (eylem yok; SRD "spend 5 feet of movement to automatically escape from nonmagical restraints").
   if (held?.pinned && actor.pos && actor.effects?.some((e) => e.freeMove) && ruleVersion(state) >= 52) {
-    if (Math.floor(ftToHex(actor.speed, state)) - actor.movementUsed < 1) return fail('Freedom of Movement: kurtulmak için 5 ft hareket gerekli.');
+    if (Math.floor(ftToHex(actor.speed, state)) - actor.movementUsed < costHexes(5, state)) return fail('Freedom of Movement: kurtulmak için 5 ft hareket gerekli.');
     const events: BattleEvent[] = [{ type: 'moved', actorId: actor.id, path: [actor.pos], cost: 1 }, { type: 'effect_ended', targetId: actor.id, effectId: held.id, name: held.name, reason: 'save' }];
     return { ok: true, state: applyEvents(state, events), events };
   }

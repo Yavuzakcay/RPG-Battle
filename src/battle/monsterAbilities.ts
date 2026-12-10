@@ -10,7 +10,7 @@
  *   hasar tepkileri (`damage-effects.ts`: emme, Freeze, Aversion to Fire).
  */
 import { notesOf, ozelKapali, ozelOf } from './ozelCanavar';
-import { adjacentFt, ftToHex, hexToFt, withinFt } from '../rules/hexScale';
+import { adjacentFt, adjacentHexes, ftToHex, hexesWithin, hexToFt, withinFt } from '../rules/hexScale';
 import { forcedMove, MOTION_VERSION } from './motion';
 import { ruleVersion } from './ruleVersion';
 import data from '../../data/canavar-yetenekleri.json';
@@ -591,7 +591,7 @@ function swimDashEvents(state: BattleState, actor: Combatant, kind: 'full' | 'ha
     }
   }
   if (!dest) return [];
-  const mover = { ...actor, movementUsed: speedHexes(actor) - budget, economy: { ...actor.economy, disengaged: true } };
+  const mover = { ...actor, movementUsed: speedHexes(actor, state) - budget, economy: { ...actor.economy, disengaged: true } };
   const r = executeMove({ ...state, combatants: { ...state.combatants, [actor.id]: mover } }, mover, dest, rng);
   return r.ok ? r.events.map((e) => (e.type === 'moved' && e.actorId === actor.id ? { ...e, free: true } : e)) : [];
 }
@@ -830,7 +830,8 @@ export function inkEvents(state: BattleState, id: string, on: 'turnEnd' | 'damag
   const spec = (o.reactions ?? []).find((r) => r.kind === 'ink' && (r.on ?? 'turnEnd') === on && reactionUsable(o, r));
   if (!spec) return [];
   const size = { cols: state.map.tiles[0]?.length ?? 0, rows: state.map.tiles.length };
-  const hexes = (spec.sizeFt ?? 5) >= 10 ? [o.pos, ...ring(o.pos, 1, size)] : [o.pos];
+  // PR-B3: 10 ft ve üstü bulut kendi altıgeni + 5 ft içindekiler (5 ft ızgarada bir halka).
+  const hexes = (spec.sizeFt ?? 5) >= 10 ? [o.pos, ...Array.from({ length: adjacentHexes(state) }, (_, i) => ring(o.pos as Offset, i + 1, size)).flat()] : [o.pos];
   const zone: SpellZone = { id: `ink:${o.id}:${state.round}`, spellId: 'ink-cloud', name: spec.name, casterId: o.id, side: o.side, dc: 0, slotLevel: 0, hexes,
     until: state.round + 10, spec: { obscured: 'heavy', color: '#1d1a2e', icon: '🦑' } } as SpellZone;
   const out: BattleEvent[] = [reactionUsed(o, spec, on === 'damaged' ? 'damaged' : 'turnStart'), { type: 'zone_created', zone }];
@@ -838,7 +839,7 @@ export function inkEvents(state: BattleState, id: string, on: 'turnEnd' | 'damag
   const me = after.combatants[o.id] as Combatant;
   const foes = Object.values(after.combatants).filter((c) => c.side !== o.side && c.hp > 0 && c.pos);
   // Yüzme hızı kadar: geri çekilme yarım hız kullanır; harcanmış hareket eksiye çekilerek bütçe ikiye katlanır.
-  out.push(...retreatMove(after, { ...me, movementUsed: -speedHexes(me) }, foes, rng));
+  out.push(...retreatMove(after, { ...me, movementUsed: -speedHexes(me, state) }, foes, rng));
   return out;
 }
 registerInk(inkEvents);
@@ -867,7 +868,8 @@ export function reactionTurnEndEvents(state: BattleState, enderId: string, rng: 
     const d = distance(me.pos, ender.pos);
     if (hexToFt(d, cur) > (spec.rangeFt ?? 120) || withinFt(d, 10, cur)) continue;
     const size = { cols: cur.map!.tiles[0]?.length ?? 0, rows: cur.map!.tiles.length };
-    const spots = [...ring(ender.pos, 1, size), ...ring(ender.pos, 2, size)]
+    // PR-B3: 10 ft içindeki altıgenler (5 ft ızgarada 1. ve 2. halka).
+    const spots = Array.from({ length: hexesWithin(10, cur) }, (_, i) => ring(ender.pos as Offset, i + 1, size)).flat()
       .filter((h) => !occupantAt(cur, h, me.id) && terrainAt(cur, h).movement === 'normal')
       .sort((a, b) => distance(a, ender.pos as Offset) - distance(b, ender.pos as Offset) || distance(a, me.pos as Offset) - distance(b, me.pos as Offset));
     const to = spots[0];

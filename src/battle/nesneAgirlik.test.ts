@@ -94,9 +94,9 @@ describe('NA1 ortak taşıma', () => {
     expect(obj(r.state).carriedBy).toBe('P0');
     expect(obj(r.state).carriers).toEqual(['P1']);
     expect(JSON.stringify(r.events)).toContain('yük paylaşıldı');
-    const base = speedHexes(s.combatants.P0 as Combatant);
-    expect(speedHexes(r.state.combatants.P0 as Combatant)).toBe(Math.floor(base / 2));
-    expect(speedHexes(r.state.combatants.P1 as Combatant)).toBe(Math.floor(speedHexes(s.combatants.P1 as Combatant) / 2));
+    const base = speedHexes(s.combatants.P0 as Combatant, null);
+    expect(speedHexes(r.state.combatants.P0 as Combatant, null)).toBe(Math.floor(base / 2));
+    expect(speedHexes(r.state.combatants.P1 as Combatant, null)).toBe(Math.floor(speedHexes(s.combatants.P1 as Combatant, null) / 2));
     // Al ve çıkar: taşıyanlardan biri çıkışa varınca tamam
     const goal = { id: 'g', kind: 'retrieve' as const, objectId: obj(s).id, hexes: [o(9, 3)] };
     const withGoal: BattleState = { ...r.state, goals: { mode: 'all', list: [goal] } };

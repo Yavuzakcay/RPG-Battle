@@ -35,6 +35,20 @@ export const withinFt = (d: number, ft: number, s: HexScaleSrc): boolean => d <=
 /** "5 ft içinde" (bitişik ya da aynı altıgen): 5 ft ızgarada `d <= 1`. */
 export const adjacentFt = (d: number, s: HexScaleSrc): boolean => withinFt(d, ADJACENT_FT, s);
 
+/**
+ * PR-B3: `ft` hareketin altıgen maliyeti (⌈ft / hexFeet⌉): "5 ft hareket" 5 ft ızgarada 1, 3 ft ızgarada 2 altıgen; "10 ft koşu" 2 / 4.
+ */
+export const costHexes = (ft: number, s: HexScaleSrc): number => Math.ceil(ft / hexFeetOf(s));
+
+/**
+ * PR-B3: 5 ft ızgara altıgeni cinsinden yazılmış ALAN sınırı (ör. Fire Storm `maxHexes` 40 = on 10 ft küp, Forcecage kutu 4 / kafes 19)
+ * bu ızgarada: alan oranıyla ölçeklenir (round(n × (5 / hexFeet)²)); 5 ft ızgarada n aynen.
+ */
+export function areaHexesAt(n5: number, s: HexScaleSrc): number {
+  const hf = hexFeetOf(s);
+  return hf === HEX_FEET_DEFAULT ? n5 : Math.max(1, Math.round(n5 * (HEX_FEET_DEFAULT / hf) ** 2));
+}
+
 /** Bitişikliğin altıgen sınırı (5 ft ızgarada 1). */
 export const adjacentHexes = (s: HexScaleSrc): number => hexesWithin(ADJACENT_FT, s);
 

@@ -9,7 +9,7 @@
 import { isBurrowed } from './burrow';
 import { gemDengeOn } from './gemDengeSurum';
 import type { Spell } from '../data/types';
-import { hexToFt, withinFt } from '../rules/hexScale';
+import { areaHexesAt, dataHexes, hexFeetOf, hexToFt, withinFt, HEX_FEET_DEFAULT, type HexScaleSrc } from '../rules/hexScale';
 import { distance, isInside, neighbors, ring, sameHex, hexKey, type Offset } from '../rules/hex';
 import type { AreaPick } from './areaAttack';
 import { bodyOf } from './body';
@@ -38,9 +38,22 @@ export function freeShapeFor(fs: FreeShape, choice?: string | null): FreeShape {
   return max !== undefined ? { ...fs, maxHexes: max } : fs;
 }
 
-/** Büyünün bu savaşın kural sürümündeki serbest şekli (yalnızca `k65` bloğu, sürüm 49+). */
-export const freeShapeOf = (state: Pick<BattleState, 'kuralSurumu'>, spell: Spell): FreeShape | undefined =>
-  mechanicsAt(state, spell).freeShape as FreeShape | undefined;
+/**
+ * PR-B3: serbest şeklin alan sınırları (`maxHexes`, `maxByChoice`; 5 ft ızgara altıgeni) bu ızgarada (`areaHexesAt`, alan oranı).
+ * 5 ft ızgarada aynı nesne döner.
+ */
+export function scaleFreeShape<T extends FreeShape | undefined>(fs: T, s: HexScaleSrc): T {
+  if (!fs || hexFeetOf(s) === HEX_FEET_DEFAULT) return fs;
+  const by = fs.maxByChoice ? Object.fromEntries(Object.entries(fs.maxByChoice).map(([k, v]) => [k, areaHexesAt(v, s)])) : undefined;
+  return { ...fs, maxHexes: areaHexesAt(fs.maxHexes, s), ...(by ? { maxByChoice: by } : {}) };
+}
+
+/** PR-B3: büyünün serbest duvar yolu (altıgen): veride ft (`wallPathFt`; eski anahtar `wallPath` 5 ft altıgen). */
+export const wallPathOf = (m: { wallPathFt?: number; wallPath?: number }, s: HexScaleSrc): number | undefined => dataHexes(m, 'wallPathFt', s, 'wallPath');
+
+/** Büyünün bu savaşın kural sürümündeki serbest şekli (yalnızca `k65` bloğu, sürüm 49+; PR-B3: ızgaraya ölçekli). */
+export const freeShapeOf = (state: Pick<BattleState, 'kuralSurumu' | 'hexFeet'>, spell: Spell): FreeShape | undefined =>
+  scaleFreeShape(mechanicsAt(state, spell).freeShape as FreeShape | undefined, state);
 
 const sizeOf = (state: BattleState) => ({ cols: state.map?.tiles[0]?.length ?? 0, rows: state.map?.tiles.length ?? 0 });
 

@@ -64,7 +64,7 @@ export function beadAfterEvents(state: BattleState, rng: Rng): BattleEvent[] {
 function explodeEvents(state: BattleState, z: SpellZone, rng: Rng): BattleEvent[] {
   const at = centerOf(z);
   const caster = state.combatants[z.casterId];
-  const hexes = areaHexes({ shape: 'sphere', sizeFt: 20, origin: 'point', targets: 'all' } as never, at, at, sizeOf(state));
+  const hexes = areaHexes({ shape: 'sphere', sizeFt: 20, origin: 'point', targets: 'all' } as never, at, at, sizeOf(state), state);
   const keys = new Set(hexes.map(hexKey));
   const reached = Object.values(state.combatants)
     .filter((c) => c.pos && c.hp > 0 && c.life !== 'dead' && keys.has(hexKey(c.pos)))
@@ -120,7 +120,7 @@ export function beadThrowLanding(state: BattleState, actor: Pick<Combatant, 'id'
     land = h;
     if (occupantAt(state, h, actor.id)) { hit = true; break; }
   }
-  return { land, hit, hexes: areaHexes({ shape: 'sphere', sizeFt: 20, origin: 'point', targets: 'all' } as never, land, land, size) };
+  return { land, hit, hexes: areaHexes({ shape: 'sphere', sizeFt: 20, origin: 'point', targets: 'all' } as never, land, land, size, state) };
 }
 
 /** Arayüz: yaratığın dokunabileceği (altıgeninde ya da bitişiğinde) boncuklar. */

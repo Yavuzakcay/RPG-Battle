@@ -48,7 +48,7 @@ import { BURROW_DEPTH_FT, canBurrow, diggable, tremorsenseFt } from './burrow';
 import { hasSwimSpeed } from './deepWater';
 import { kanca122On } from './kanca122Surum';
 import { k73bOn } from './adjacency';
-import { cageAim, freeShapeAim, freeShapeFor, freeShapeOf, wallAim } from './freeShape';
+import { cageAim, freeShapeAim, freeShapeFor, freeShapeOf, wallAim, wallPathOf } from './freeShape';
 import { fissureAim, fissureBudget, fissureClimbCommand } from './fissure';
 import { quakeForecast } from './quake';
 import { aiLeaveWanted, controlConditions, possessSpecOf, possessionProblem } from './possession';
@@ -803,8 +803,9 @@ function climbAwayCmd(state: BattleState, actor: Combatant, foes: Combatant[]): 
   const me = actor.pos;
   const melee = foes.filter((f) => f.pos && f.hp > 0 && !isAirborne(f) && (f.altitudeFt ?? 0) <= 0 && adjacentFt(distance(me, f.pos), state));
   if (!melee.length) return null;
-  const left = speedHexes(actor) - actor.movementUsed;
-  const to = Math.min(climbCapFt(state, actor), alt + left * 5);
+  const left = speedHexes(actor, state) - actor.movementUsed;
+  // PR-B3: kalan altıgen → ft, dikey düzey 5 ft'in katına (5 ft ızgarada left * 5).
+  const to = Math.min(climbCapFt(state, actor), alt + Math.floor(hexToFt(left, state) / 5) * 5);
   if (to < 10 || to <= alt) return null;
   const cmd: Command = { type: 'vertical_move', actorId: actor.id, toFt: to };
   return tryCmd(state, actor, cmd).ok ? cmd : null;
@@ -822,8 +823,9 @@ function wallCommand(state: BattleState, actor: Combatant, foes: Combatant[]): C
   if (close.length < 2 || close.some((f) => distance(me, f.pos as Offset) < hexesWithin(15, state))) return null;
   for (const s of castable(actor)) {
     const m = mechanicsAt(state, s);
-    if (!m.pathRules || !m.wallPath) continue;
-    const path = wallAim(state, actor, s, m.wallPath, m.pathRules, foes);
+    const wp = wallPathOf(m, state);
+    if (!m.pathRules || !wp) continue;
+    const path = wallAim(state, actor, s, wp, m.pathRules, foes);
     if (!path || path.length < 4) continue;
     const cmd: Command = { type: 'cast_spell', actorId: actor.id, spellName: s.name, targetHex: path[0] as Offset, targetHexes: path, choice: 'far' };
     if (tryCmd(state, actor, cmd).ok) return cmd;
@@ -1353,7 +1355,7 @@ function jumps(state: BattleState, actor: Combatant): Spot[] {
   const out: Spot[] = [];
   const critical = actor.hp <= actor.maxHp * 0.4;
   // Ada atlaması: arayüzle aynı kaynak (`jumpTargets`); hareketin yerine geçer (bu tur yürünmemiş olmalı).
-  if (ruleOf(state, 'lavJump') !== undefined && actor.movementUsed === 0 && speedHexes(actor) > 0) {
+  if (ruleOf(state, 'lavJump') !== undefined && actor.movementUsed === 0 && speedHexes(actor, state) > 0) {
     for (const t of jumpTargets(state, actor)) {
       if (t.risk && (critical || t.risk.pSafe < MIN_JUMP_SAFE)) continue;
       // Uyuyan ejderhanın yanına (herkes) ya da Algı menziline (parti) atlamaz.
@@ -1382,7 +1384,7 @@ function reachable(state: BattleState, actor: Combatant): Spot[] {
   // Kuyruk MB5 (sürüm 73+): binici bineğin hareketiyle taşınır, kendi yürüyüş/atlama yeri yok.
   if (riderStays(state, actor)) return [];
   const size = { cols: state.map.tiles[0]?.length ?? 0, rows: state.map.tiles.length };
-  const budget = speedHexes(actor) - actor.movementUsed;
+  const budget = speedHexes(actor, state) - actor.movementUsed;
   if (budget <= 0) return [];
   const costs = costsFrom(actor.pos, size, moveCostFn(state, actor), budget);
   const out: Spot[] = [];
@@ -1445,7 +1447,7 @@ function airSpots(state: BattleState, actor: Combatant, ground: Spot[]): Spot[] 
   const cur = levelOf(actor.altitudeFt ?? 0);
   if (cur <= 0) return [];
   airAiStats.calls++;
-  const budget = speedHexes(actor) - actor.movementUsed;
+  const budget = speedHexes(actor, state) - actor.movementUsed;
   if (budget <= 0) return [];
   const cap = levelOf(altitudeCapFt(state, actor));
   const low = Math.min(cap, lowLevel(state, actor));
@@ -1508,7 +1510,7 @@ function airLowSpots(state: BattleState, actor: Combatant, ground: Spot[]): Spot
   if (!airSide(state, actor) || actor.civilian || !actor.pos || !state.map || !canAirMove(state, actor)) return [];
   airAiStats.calls++;
   const size = { cols: state.map.tiles[0]?.length ?? 0, rows: state.map.tiles.length };
-  const budget = speedHexes(actor) - actor.movementUsed;
+  const budget = speedHexes(actor, state) - actor.movementUsed;
   const l = Math.min(levelOf(altitudeCapFt(state, actor)), lowLevel(state, actor));
   if (budget <= 0 || l <= 0) return [];
   const ft = levelToFt(l);
@@ -1536,7 +1538,7 @@ function airLowSpots(state: BattleState, actor: Combatant, ground: Spot[]): Spot
 function cruiseMove(state: BattleState, actor: Combatant, near: (h: Offset) => number, here: number): Command | null {
   if (!airSide(state, actor) || actor.civilian || !actor.pos || !state.map || !canAirMove(state, actor)) return null;
   const size = { cols: state.map.tiles[0]?.length ?? 0, rows: state.map.tiles.length };
-  const budget = speedHexes(actor) - actor.movementUsed;
+  const budget = speedHexes(actor, state) - actor.movementUsed;
   const cur = levelOf(actor.altitudeFt ?? 0);
   // Kuyruk K73a (sürüm 62+): konsantrasyonlu uçuşta (Fly) düşme riski sınırı.
   const concCap = k73aOn(state) && concentrationFlight(actor) ? levelOf(K73A.konsantrasyonUstFt) : 6;
@@ -1924,7 +1926,7 @@ export function chooseCommand(state: BattleState): Command {
  */
 function dashCommand(state: BattleState, actor: Combatant): Command | null {
   if (actor.civilian || !actor.pos || actor.economy.action || actor.economy.dashes > 0 || actor.movementUsed <= 0) return null;
-  const sp = speedHexes(actor);
+  const sp = speedHexes(actor, state);
   if (sp <= 0 || actor.movementUsed < sp) return null;
   const foes = foesOf(state, actor).filter((f) => f.pos && f.hp > 0);
   if (!foes.length || foes.some((f) => adjacentFt(gap(state, f, actor), state))) return null;
@@ -2058,7 +2060,7 @@ function bossFlightMove(state: BattleState, actor: Combatant): Command | null {
   const threat = (h: Offset) => ground.some((f) => adjacentFt(distance(f.pos as Offset, h), state));
   if (!threat(actor.pos)) return null;
   const size = { cols: state.map.tiles[0]?.length ?? 0, rows: state.map.tiles.length };
-  const budget = speedHexes(actor) - actor.movementUsed;
+  const budget = speedHexes(actor, state) - actor.movementUsed;
   if (budget <= 0) return null;
   const near = (h: Offset) => Math.min(...ground.map((f) => distance(f.pos as Offset, h)));
   const spots = [...costsFrom(actor.pos, size, moveCostFn(state, actor), budget)]
@@ -2336,7 +2338,7 @@ function decide(state: BattleState, actor: Combatant, end: Command): Command {
   // CILA: büyünün tuttuğu yaratık (Entangle, Web) da önce eylemiyle kurtulmayı dener.
   const free: Command = { type: 'escape', actorId };
   if (actor.effects?.some((e) => e.escapeCheck) && !actor.economy.action && tryCmd(state, actor, free).ok) return free;
-  if (actor.conditions.includes('Prone') && standUpProblem(actor) === null) return { type: 'stand_up', actorId };
+  if (actor.conditions.includes('Prone') && standUpProblem(actor, state) === null) return { type: 'stand_up', actorId };
 
   // Masum: hiçbir şey yapmaz (sırası motor tarafından atlanır).
   if (actor.civilian) return end;
@@ -2403,7 +2405,7 @@ function decide(state: BattleState, actor: Combatant, end: Command): Command {
   if (k73c) return k73c;
   // Parti: bu tur yürüyerek çok daha iyi bir saldırı yapabiliyorsa (en az %25 fazla ortalama
   // hasar; örn. savaşçı arbalet yerine kılıç) önce oraya yürür. Güvenli ve en ucuz yerler.
-  if (now && canAct && pcSide(actor) && !actor.civilian && actor.movementUsed < speedHexes(actor)) {
+  if (now && canAct && pcSide(actor) && !actor.civilian && actor.movementUsed < speedHexes(actor, state)) {
     // Y2: karşılaştırma iki uçta aynı ölçüyle (`bestNow`): değerlendiricinin buradaki seçimi ile eski kuralın oradaki
     // seçimi farklı komutlar olunca iki altıgen arasında ileri-geri yürüyordu (Mağara beraberlikleri; YZ-DENETIM Y2).
     const legacyHere = state.yz?.eski ? null : bestNow(state, actor);
@@ -2441,7 +2443,7 @@ function decide(state: BattleState, actor: Combatant, end: Command): Command {
   // değerlendirici puanı şimdikinin `yerDegistir` katıysa önce oraya yürür (odaklı saldırı: yaralı/öldürülebilir hedef).
   // Ölçüm (K59): düşman tarafında zayıflattı (parti %72,8 → %75,3), parti tarafında güçlendirdi (+5): veride taraf listesi.
   const ustaNow = !state.yz?.eski && difficultyOf(state, actor.side) === 'usta' && USTA.yerDegistirTaraf.includes(actor.side) ? USTA : null;
-  if (ustaNow && now && canAct && !actor.civilian && actor.pos && actor.movementUsed < speedHexes(actor)
+  if (ustaNow && now && canAct && !actor.civilian && actor.pos && actor.movementUsed < speedHexes(actor, state)
     && !foesOf(state, actor).some((f) => f.pos && adjacentFt(gap(state, f, actor), state))) {
     const here = scoredCandidates(state, actor).scored[0]?.score ?? 0;
     if (here > 0) {
@@ -2617,7 +2619,8 @@ export function objectiveRunner(state: BattleState): (Combatant & { exit: Offset
     if (carrier) return { ...carrier, exit: g.hexes as Offset[] };
   }
   let best: (Combatant & { exit: Offset[] }) | null = null;
-  let bestD = 13;
+  // PR-B3: koşucu en çok 60 ft uzakta izlenir (5 ft ızgarada 12 altıgen).
+  let bestD = hexesWithin(60, state) + 1;
   for (const g of open) {
     for (const c of heroes) {
       const d = Math.min(...(g.hexes as Offset[]).map((h) => distance(h, c.pos as Offset)));
@@ -2664,7 +2667,7 @@ function enemyKeg(state: BattleState, actor: Combatant): Command | null {
     const foes = Object.values(state.combatants).filter((c) => c.side === 'party' && !c.civilian && inBlast(c)).length;
     const friends = Object.values(state.combatants).filter((c) => c.side === 'enemies' && inBlast(c)).length;
     if (foes < ALARM.kegMinFoes || friends > 0) continue;
-    const cmd = objectAttackCommand(actor, ob);
+    const cmd = objectAttackCommand(actor, ob, state);
     if (cmd && tryCmd(state, actor, cmd).ok) return cmd;
   }
   return null;
@@ -2693,7 +2696,7 @@ function partyTent(state: BattleState, actor: Combatant): Command | null {
   const foes = foesOf(state, actor);
   if (foes.length > 2 || foes.some((f) => f.pos && withinFt(distance(f.pos, pos), 20, state))) return null;
   for (const t of near) {
-    const cmd = objectAttackCommand(actor, t);
+    const cmd = objectAttackCommand(actor, t, state);
     if (cmd && tryCmd(state, actor, cmd).ok) return cmd;
   }
   const first = near[0];
@@ -2763,7 +2766,7 @@ function climbToward(state: BattleState, actor: Combatant, near: (h: Offset) => 
   // değil: aynı tırmanışın turlara bölünmesi); sonraki tur `climb` kalanı tamamlar.
   if (katmanOn(state) && opts.length) {
     const face = surfacesNear(state, actor).filter((s) => s.cliff && opts.some((o) => sameHex(o, s.hex))).sort((a, b) => a.carpan - b.carpan)[0];
-    const left = speedHexes(actor) - actor.movementUsed;
+    const left = speedHexes(actor, state) - actor.movementUsed;
     const alt = actor.altitudeFt ?? 0;
     if (face) {
       const toFt = Math.min(face.topFt, alt + Math.floor(left / face.carpan) * 5);
@@ -2794,12 +2797,12 @@ function goalCommand(state: BattleState, actor: Combatant, canAct: boolean): Com
     return !watchers.some((w) => noticesHero(state, w, me));
   };
   if (watchers.length && !engaged) {
-    const close = watchers.some((w) => hexToFt(distance(w.pos as Offset, pos), state) <= ALARM.calmSightFt + hexToFt(speedHexes(actor), state));
+    const close = watchers.some((w) => hexToFt(distance(w.pos as Offset, pos), state) <= ALARM.calmSightFt + hexToFt(speedHexes(actor, state), state));
     if (close && !actor.hidden) {
       const hide: Command = { type: 'hide', actorId: actor.id, ...(actor.economy.action && bonusOptionsOf(actor).includes('hide') ? { bonus: true } : {}) };
       if (hideCheck(state, actor).ok && tryCmd(state, actor, hide).ok) return hide;
       // Buradan gizlenilemiyorsa: fark edilmeyen bir gizlenme yerine yürü (sonra gizlenir).
-      if (!actor.economy.action && actor.movementUsed < speedHexes(actor)) {
+      if (!actor.economy.action && actor.movementUsed < speedHexes(actor, state)) {
         const spots = reachable(state, actor)
           .filter((sp) => risk(state, actor, sp.to) < 50 && unseen(sp.to) && hideCheck(at(state, actor, sp.to), { ...actor, pos: sp.to }).ok)
           .sort((a, b) => a.cost - b.cost);
@@ -2833,7 +2836,7 @@ function goalCommand(state: BattleState, actor: Combatant, canAct: boolean): Com
       if (!engaged) { const near = (sneak && moveToward(state, actor, g.hexes, sneak)) || moveToward(state, actor, g.hexes); if (near) return near; }
     }
     if (g.kind === 'destroy' && ob && !ob.carriedBy) {
-      const hit = canAct ? objectAttackCommand(actor, ob) : null;
+      const hit = canAct ? objectAttackCommand(actor, ob, state) : null;
       if (hit && tryCmd(state, actor, hit).ok) return hit;
       if (canAct && !engaged && !adjacentFt(distance(pos, ob.at), state)) {
         const size = { cols: state.map.tiles[0]?.length ?? 0, rows: state.map.tiles.length };
@@ -2937,7 +2940,7 @@ function riseCommand(state: BattleState, actor: Combatant, now: Command | null, 
   // Kuyruk K73b (sürüm 63+, Görev 5): düşman tarafındaki uçan menzilli de (aynı parametreler).
   if (!canAct || (actor.side !== 'party' && !k73bOn(state)) || actor.civilian || !actor.pos || !state.map || !canAirMove(state, actor) || !rangedCommand(now, state, actor)) return null;
   const foes = foesOf(state, actor);
-  if (engaged(actor, foes)) return null;
+  if (engaged(state, actor, foes)) return null;
   const ft = riseFt(state, actor, foes);
   if (ft === null) return null;
   const cmd: Command = { type: 'vertical_move', actorId: actor.id, toFt: ft };
@@ -2964,7 +2967,7 @@ function perchCommand(state: BattleState, actor: Combatant, now: Command | null,
   if (!rangedish || (now && !rangedCommand(now))) return null;
   if (climbingAloft(actor)) return v63 ? perchContinue(state, actor) : null;
   const foes = foesOf(state, actor);
-  if (!foes.length || engaged(actor, foes) || highGroundBonus(state, actor, foes, actor.pos, altitudeOf(actor)) > 0) return null;
+  if (!foes.length || engaged(state, actor, foes) || highGroundBonus(state, actor, foes, actor.pos, altitudeOf(actor)) > 0) return null;
   const pos = actor.pos;
   const cur = now ? commandScore(state, actor, now) : 0;
   const cands: Command[] = [];
@@ -2989,7 +2992,7 @@ function perchCommand(state: BattleState, actor: Combatant, now: Command | null,
       const surf = top !== null ? surfaceAt(state, h) : null;
       if (!surf || climbOdds(actor, surf.dc) < K73A.surBasari) continue;
       // Kuyruk K73b (sürüm 63+): bu tura sığmayan tırmanış çok turlu başlar (tepe getirisi varsayımsal durumda ölçülür).
-      if (v63 && top !== null && 1 + climbCostHexes(top - altitudeOf(actor), surf.carpan) > speedHexes(actor) - actor.movementUsed) {
+      if (v63 && top !== null && 1 + climbCostHexes(top - altitudeOf(actor), surf.carpan) > speedHexes(actor, state) - actor.movementUsed) {
         const multi = perchMulti(state, actor, h, top, surf.carpan, cur);
         if (multi) return multi;
         continue;
@@ -3040,7 +3043,7 @@ function burrowCommand(state: BattleState, actor: Combatant, now: Command | null
   if (actor.burrowed) {
     const near = (h: Offset) => Math.min(...foes.map((f) => distance(h, f.pos as Offset)));
     if (adjacentFt(near(pos), state)) return tryCmd(state, actor, surface).ok ? surface : null;
-    const left = speedHexes(actor) - actor.movementUsed;
+    const left = speedHexes(actor, state) - actor.movementUsed;
     const spots = reachable(state, actor).filter((sp) => sp.cost <= left - 1 && near(sp.to) < near(pos))
       .sort((a, b) => near(a.to) - near(b.to) || a.cost - b.cost);
     const go = firstMove(state, actor, spots);
@@ -3124,7 +3127,7 @@ function burrowCommand65(state: BattleState, actor: Combatant, now: Command | nu
       if (actor.movementUsed === 0) { if (tryCmd(state, actor, surface).ok) { k73eStats.surface++; return surface; } return null; }
       // Bu tur kazdı ya da yer altında yürüdü: yalnız uzaklaşır (en uzak), uzaklaşamıyorsa yer altında kalır (yaklaşma ve
       // çıkış yok: aynı tur kaz-çık ya da kaç-yaklaş salınımı olmaz).
-      const left = speedHexes(actor) - actor.movementUsed;
+      const left = speedHexes(actor, state) - actor.movementUsed;
       const away = reachable(state, actor).filter((sp) => sp.cost <= left && near(sp.to) > near(pos))
         .sort((a, b) => near(b.to) - near(a.to) || a.cost - b.cost || a.to.row - b.to.row || a.to.col - b.to.col);
       const go = firstMove(state, actor, away);
@@ -3132,7 +3135,7 @@ function burrowCommand65(state: BattleState, actor: Combatant, now: Command | nu
       return go;
     }
     if (adjacentFt(near(pos), state)) { if (tryCmd(state, actor, surface).ok) { k73eStats.surface++; return surface; } return null; }
-    const left = speedHexes(actor) - actor.movementUsed;
+    const left = speedHexes(actor, state) - actor.movementUsed;
     const spots = reachable(state, actor).filter((sp) => sp.cost <= left - 1 && near(sp.to) < near(pos))
       .sort((a, b) => near(a.to) - near(b.to) || a.cost - b.cost);
     const go = firstMove(state, actor, spots);
@@ -3144,13 +3147,13 @@ function burrowCommand65(state: BattleState, actor: Combatant, now: Command | nu
   const dig: Command = { type: 'vertical_move', actorId: actor.id, toFt: -BURROW_DEPTH_FT };
   // (b) kaçış
   // Yalnız turun başında (bu tur hareket ve eylem yok): çıkıp saldırdığı tur yüzeyde kalır, yeniden kazmak sonraki tur.
-  if (low && !sensed && !actor.economy.action && actor.movementUsed === 0 && (engaged(actor, foes) || rangedThreat(state, actor))) {
+  if (low && !sensed && !actor.economy.action && actor.movementUsed === 0 && (engaged(state, actor, foes) || rangedThreat(state, actor))) {
     if (tryCmd(state, actor, dig).ok) { k73eStats.digFlee++; return dig; }
   }
   // (a) yaklaşma (66+: kaçış kipinde yaklaşmak için kazmaz; yer altında uzaklaşma kipine girerdi)
   if (now || !canAct || fleeing) return null;
   const walk = approachField(state, actor, foes)(pos);
-  const walkTurns = walk / Math.max(1, speedHexes({ ...actor, burrowed: undefined }));
+  const walkTurns = walk / Math.max(1, speedHexes({ ...actor, burrowed: undefined }, state));
   const digHexes = Math.max(1, Math.floor(ftToHex(actor.burrowFt ?? 0, state)));
   // Erken çıkış: yer altı yolu en az en yakın düşmana uzaklık − 1 (alan hesabı gerekmez).
   if (Number.isFinite(walk) && (near(pos) - 1 + 2) / digHexes > walkTurns * K73E.kazmaOrani) return null;
@@ -3228,7 +3231,7 @@ function dropCommand(state: BattleState, actor: Combatant, now: Command | null, 
   if (!standing && !(altitudeOf(actor) > 0 && climbingAloft(actor))) return null;
   const foes = foesOf(state, actor);
   if (!foes.length) return null;
-  const flee = engaged(actor, foes) && actor.hp <= actor.maxHp / 3;
+  const flee = engaged(state, actor, foes) && actor.hp <= actor.maxHp / 3;
   // Duvarda tutunanın yolu K15 kuralında (in / ilerle / tepeye çık); bırakma yalnız kaçarken.
   if (!flee && (now || !canAct || !standing)) return null;
   const plans = dropTargets(state, actor).filter((p) => actor.hp > K73B.dusmeCanPayi * 6 * (p.ft >= 10 ? Math.min(20, Math.floor(p.ft / 10)) : 0))
@@ -3244,7 +3247,7 @@ function dropCommand(state: BattleState, actor: Combatant, now: Command | null, 
     const me = r.state.combatants[actor.id] as Combatant;
     if (!me.pos || me.hp <= 0) continue;
     if (flee) {
-      if (!engaged(me, foesOf(r.state, me))) return cmd;
+      if (!engaged(r.state, me, foesOf(r.state, me))) return cmd;
       continue;
     }
     if (bestNow(r.state, me) !== null || approachField(r.state, me, foesOf(r.state, me))(me.pos) < here) return cmd;
@@ -3260,7 +3263,7 @@ function dropCommand(state: BattleState, actor: Combatant, now: Command | null, 
  * Bitişikte/erişimde düşman yokken (`perchCommand` önce eler).
  */
 function perchMulti(state: BattleState, actor: Combatant, h: Offset, top: number, carpan: number, cur: number): Command | null {
-  const speed = speedHexes(actor);
+  const speed = speedHexes(actor, state);
   const left = speed - actor.movementUsed;
   const need = 1 + climbCostHexes(top - altitudeOf(actor), carpan);
   const turns = 1 + Math.ceil((need - left) / speed);
@@ -3281,7 +3284,7 @@ function perchMulti(state: BattleState, actor: Combatant, h: Offset, top: number
  * Bitişikte/erişimde düşman varsa sürdürmez (dikey hareket 3B erişimden çıkar, fırsat saldırısı).
  */
 function perchContinue(state: BattleState, actor: Combatant): Command | null {
-  if (engaged(actor, foesOf(state, actor))) return null;
+  if (engaged(state, actor, foesOf(state, actor))) return null;
   const alt = altitudeOf(actor);
   for (const h of climbTargets(state, actor)) {
     const top = surTop(state, h);
@@ -3346,7 +3349,7 @@ function companionCommand(state: BattleState, actor: Combatant, canAct: boolean,
   const score = (h: Offset) => foes.filter((f) => f.pos && distance(f.pos, h) <= radius).length * 10
     - (enemyOnly ? 0 : friends.filter((f) => f.pos && distance(f.pos as Offset, h) <= radius).length * 15)
     - (foes.length ? Math.min(...foes.map((f) => distance(f.pos as Offset, h))) : 0) * 0.1;
-  if (actor.pos && actor.movementUsed < speedHexes(actor)) {
+  if (actor.pos && actor.movementUsed < speedHexes(actor, state)) {
     const here = score(actor.pos);
     const spots = reachable(state, actor).filter((sp) => sp.kind === 'move').map((sp) => ({ ...sp, s: score(sp.to) }))
       .filter((sp) => sp.s > here).sort((a, b) => b.s - a.s || a.cost - b.cost);
@@ -3799,7 +3802,7 @@ export function scoredCandidates(state: BattleState, actor: Combatant) {
 
 /** K59: `yzYaklas` işaretli imza eylemi için yaklaşma (bkz. `decide`). */
 function nearImzaMove(state: BattleState, actor: Combatant, canAct: boolean, now: Command | null): Command | null {
-  if (!canAct || state.yz?.eski || actor.civilian || !actor.pos || !state.map || actor.movementUsed >= speedHexes(actor)) return null;
+  if (!canAct || state.yz?.eski || actor.civilian || !actor.pos || !state.map || actor.movementUsed >= speedHexes(actor, state)) return null;
   const keys = (actor.features ?? []).filter((f) => (IMZA_SPECS[f.key] as { yzYaklas?: boolean } | undefined)?.yzYaklas).map((f) => f.key);
   if (!keys.length) return null;
   const foes = foesOf(state, actor);
@@ -3879,7 +3882,7 @@ function evaluatedNow(state: BattleState, actor: Combatant): Command | null {
 
 /** Y1 G2: tehlikeli altıgenden çıkış (risk ≥ 20): eylem yapılabilen daha güvenli yer önce, yoksa en güvenli yer. */
 function leaveHazard(state: BattleState, actor: Combatant): Command | null {
-  if (!state.map || !actor.pos || actor.civilian || actor.movementUsed >= speedHexes(actor)) return null;
+  if (!state.map || !actor.pos || actor.civilian || actor.movementUsed >= speedHexes(actor, state)) return null;
   const here = risk(state, actor, actor.pos);
   if (here < 20) return null;
   const safer = reachable(state, actor).filter((sp) => sp.kind === 'move' && risk(state, actor, sp.to) < here / 2)

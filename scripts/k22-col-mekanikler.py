@@ -6,7 +6,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 S = 9
 def one(c, r): return [c + 1, r + 1]
 def R(id, **kw): return {"id": id, "surum": S, **kw}
-FLOOD = R('flashFlood', warnRounds=1, autoRound=0, widen=2, dc=12, damage='1d6', dir='SE',
+FLOOD = R('flashFlood', warnRounds=1, autoRound=0, widenFt=10, dc=12, damage='1d6', dir='SE',
           note="Ani sel: Game Master tetikler (autoRound > 0 ise o turda kendiliğinden); 1 tur uyarı, nehir 2 altıgen taşar; sudakiler STR DC 12, başarısızsa 1d6 + akışla itilir.")
 def deck(tiles):
   hexes = [(c, r) for r in (4, 5) for c in (10, 11, 12) if tiles[r][c] == 'p'] + [(c, r) for r in (7, 8) for c in (3, 4, 5) if tiles[r][c] == 'p']

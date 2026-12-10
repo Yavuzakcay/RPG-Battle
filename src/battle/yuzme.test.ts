@@ -48,14 +48,14 @@ describe('KQ6-8: yüzücü canavarlar', () => {
       if (!started.ok) throw new Error(started.error);
       const c = foe(started.state);
       expect(c.inWater).toBe(true);
-      expect(speedHexes(c)).toBe(ft / 5);
+      expect(speedHexes(c, null)).toBe(ft / 5);
       const cost = moveCostFn(started.state, c)(waterHex(started.state, 'n'), w);
       expect(cost, id).toBe(1);
       expect(replay([{ type: 'battle_started', state: s0 } as never, ...placed.events, ...started.events])).toEqual(started.state);
     }
     const old = { ...sess('octopus', 81) };
     const c81 = foe(old);
-    expect(c81.inWater).toBeUndefined(); expect(speedHexes(c81)).toBe(1);
+    expect(c81.inWater).toBeUndefined(); expect(speedHexes(c81, null)).toBe(1);
     expect(moveCostFn(old, c81)(waterHex(old), { col: 0, row: 0 })).toBe(2);
     expect(terrainAt(old, waterHex(old)).rule).toBe('deepWater');
   });

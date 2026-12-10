@@ -275,7 +275,7 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
       return evs;
     }
     case 'boyut': case 'aura': case 'engeldenGec': case 'koruma': case 'algi': case 'saldirmadanSave': {
-      const body = p.tur === 'aura' ? { auras: [auraSpec(p, a, c.i)] } : passiveBody(p, a);
+      const body = p.tur === 'aura' ? { auras: [auraSpec(p, a, c.i, state)] } : passiveBody(p, a);
       return body ? [effect(a, body as Partial<ActiveEffect>)] : [];
     }
     case 'bicim': {

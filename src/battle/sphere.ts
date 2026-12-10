@@ -17,7 +17,7 @@ export function executeSphereRoll(state: BattleState, actor: Combatant, to: Offs
   const e = sealedOf(actor);
   if (!e || !actor.pos) return fail('Kürenin içinde değilsin.');
   if (e.carriedBy) return fail('Küre taşınıyor.');
-  const budget = Math.floor(speedHexes({ ...actor, effects: (actor.effects ?? []).filter((x) => !x.sealed) }) / 2);
+  const budget = Math.floor(speedHexes({ ...actor, effects: (actor.effects ?? []).filter((x) => !x.sealed) }, state) / 2);
   const costs = costsFrom(actor.pos, sizeOf(state), moveCostFn(state, { ...actor, effects: (actor.effects ?? []).filter((x) => !x.sealed) }), budget);
   if (!costs.has(hexKey(to)) || occupantAt(state, to, actor.id)) return fail(`Küre oraya yuvarlanamaz (en çok ${hexToFt(budget, state)} ft).`);
   return finish(state, [{ type: 'action_used', actorId: actor.id, kind: 'action', what: 'Küreyi yuvarla' }, { type: 'pushed', targetId: actor.id, from: actor.pos, to, by: actor.id }]);

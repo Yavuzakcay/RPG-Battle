@@ -1,4 +1,5 @@
 /** Karakter formundan ve canavar şablonundan savaşçı oluşturma, savaşı başlatma. */
+import { hexV2On } from './hexV2Surum';
 import ayakIzi from '../../data/ayak-izi.json';
 import { HEX_FEET_DEFAULT, dataFt } from '../rules/hexScale';
 import { bossDengeMonster } from './bossDenge';
@@ -951,7 +952,8 @@ export function startBattle(
       if (opts.map.weatherIndoor) map.weatherIndoor = true;
     }
     env = environmentFor(m, variant.id);
-    hexFeet = m.hexFeet;
+    // PR-B3: haritanın altıgen genişliği yalnız 132+ savaşta (131 ve altı 5 ft).
+    hexFeet = hexV2On({ kuralSurumu: opts.kuralSurumu ?? defaultRuleVersion() }) ? m.hexFeet : undefined;
     if (opts.goals === undefined && m.goals) goals = goalsFromData(m.goals);
     groups = groupsFrom(m.groups, opts.groupStates);
     const objective = variant.rules.find((r) => r.id === 'objective');

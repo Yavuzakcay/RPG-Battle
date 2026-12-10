@@ -35,7 +35,7 @@ import type { BattleEvent, BattleState, Combatant, Command } from './types';
 import { flySpeed } from './flight';
 import { globalRule } from './ruleControl';
 import { saveVs } from './te99Surum';
-import { ftToHex, hexToFt, adjacentFt, adjacentHexes } from '../rules/hexScale';
+import { ftToHex, hexToFt, adjacentFt, adjacentHexes, costHexes, type HexScaleSrc } from '../rules/hexScale';
 
 const SIZES = ['T', 'S', 'M', 'L', 'H', 'G'] as const;
 /** Hedef boyut sınırına uyuyor mu ("Large or smaller"). */
@@ -46,27 +46,27 @@ export const fitsSize = (target: Combatant, max?: string) => !max || SIZES.index
  * s. 186 Prone "half your Speed (round down)"): şu anki hızdan (Exhaustion, Slow, Haste, Longstrider sayılır; Dash katı
  * sayılmaz). 95 ve altı: temel hızdan.
  */
-export const standUpCost = (c: Combatant) => (c.srd96
-  ? Math.ceil((c.economy.dashFt !== undefined ? speedHexesNoDash(c) : Math.floor(speedHexes(c) / (1 + c.economy.dashes))) / 2)
-  : Math.ceil(Math.floor(ftToHex(flySpeed(c) > 0 ? flySpeed(c) : c.speed, null)) / 2));
+export const standUpCost = (c: Combatant, s: HexScaleSrc) => (c.srd96
+  ? Math.ceil((c.economy.dashFt !== undefined ? speedHexesNoDash(c, s) : Math.floor(speedHexes(c, s) / (1 + c.economy.dashes))) / 2)
+  : Math.ceil(Math.floor(ftToHex(flySpeed(c) > 0 ? flySpeed(c) : c.speed, s)) / 2));
 
 /** Ayağa kalkabilir mi; değilse neden. */
-export function standUpProblem(c: Combatant): string | null {
+export function standUpProblem(c: Combatant, s: HexScaleSrc): string | null {
   if (!c.conditions.includes('Prone')) return 'Yerde değil.';
   if (speedZero(c.conditions)) return 'Hızı 0 (Grappled, Restrained, Paralyzed…): ayağa kalkamaz.';
   // GENEL96 (sürüm 96+): etkiden gelen hız 0'da da kalkılamaz (SRD 5.2.1 s. 186 "If your Speed is 0, you can't right yourself").
-  if (c.srd96 && speedHexes(c) === 0) return 'Hızı 0: ayağa kalkamaz.';
-  if (c.movementUsed + standUpCost(c) > speedHexes(c)) return 'Ayağa kalkacak kadar hareket kalmadı (hızın yarısı gerekir).';
+  if (c.srd96 && speedHexes(c, s) === 0) return 'Hızı 0: ayağa kalkamaz.';
+  if (c.movementUsed + standUpCost(c, s) > speedHexes(c, s)) return 'Ayağa kalkacak kadar hareket kalmadı (hızın yarısı gerekir).';
   return null;
 }
 
-export function standUpEvents(c: Combatant): BattleEvent[] | string {
-  const why = standUpProblem(c);
-  return why ?? [{ type: 'stood_up', actorId: c.id, cost: standUpCost(c) }];
+export function standUpEvents(c: Combatant, s: HexScaleSrc): BattleEvent[] | string {
+  const why = standUpProblem(c, s);
+  return why ?? [{ type: 'stood_up', actorId: c.id, cost: standUpCost(c, s) }];
 }
 
 export function executeStandUp(state: BattleState, actor: Combatant): CommandResult {
-  const ev = standUpEvents(actor);
+  const ev = standUpEvents(actor, state);
   return typeof ev === 'string' ? fail(ev) : finish(state, ev);
 }
 
@@ -76,7 +76,7 @@ export function executeEscapeGrapple(state: BattleState, actor: Combatant, rng: 
   if (!g) return fail('Yakalanmış değil.');
   // Kuyruk 19: Freedom of Movement: 5 ft hareket harcayarak büyüsüz yakalamadan kendiliğinden kurtulur (eylem yok).
   if (actor.effects?.some((e) => e.freeMove) && actor.pos) {
-    if (speedHexes(actor) - actor.movementUsed < 1) return fail('Freedom of Movement: kurtulmak için 5 ft hareket gerekli.');
+    if (speedHexes(actor, state) - actor.movementUsed < costHexes(5, state)) return fail('Freedom of Movement: kurtulmak için 5 ft hareket gerekli.');
     return finish(state, [{ type: 'moved', actorId: actor.id, path: [actor.pos], cost: 1 }, { type: 'grapple_ended', targetId: actor.id, reason: 'Freedom of Movement' }]);
   }
   const ath = skillBonus(actor, 'athletics');
@@ -159,9 +159,9 @@ function dragSpot(state: BattleState, g: Combatant, c: Combatant, prefer: Offset
 }
 
 /** Hücum tutuyor mu: turdaki son düz koşu en az `feet` ve hedef o yönde bitişik. */
-export function chargeHolds(actor: Combatant, target: Combatant, feet: number): boolean {
-  if (!actor.run || !actor.pos || !target.pos || distance(actor.pos, target.pos) !== adjacentHexes(null)) return false;
-  return hexToFt(actor.run.hexes, null) >= feet && directionTo(actor.pos, target.pos) === actor.run.dir;
+export function chargeHolds(actor: Combatant, target: Combatant, feet: number, s: HexScaleSrc): boolean {
+  if (!actor.run || !actor.pos || !target.pos || distance(actor.pos, target.pos) !== adjacentHexes(s)) return false;
+  return hexToFt(actor.run.hexes, s) >= feet && directionTo(actor.pos, target.pos) === actor.run.dir;
 }
 
 function saveFails(target: Combatant, save: { ability: Ability; dc: number }, rng: Rng, events: BattleEvent[], condition: string): boolean {
@@ -203,7 +203,7 @@ export function riderConditionEvents(
     out.push({ type: 'condition_changed', targetId: target.id, condition: 'Prone', present: true, reason: why });
   };
   if (spec.prone) proneBy(label, spec.prone.maxSize, spec.prone.save);
-  if (spec.charge?.prone && fitsSize(target, spec.charge.maxSize) && chargeHolds(actor, target, spec.charge.feet)) proneBy(`${label} (hücum)`, undefined, spec.charge.save);
+  if (spec.charge?.prone && fitsSize(target, spec.charge.maxSize) && chargeHolds(actor, target, spec.charge.feet, state)) proneBy(`${label} (hücum)`, undefined, spec.charge.save);
   // GECE-KATALOG-KALAN (110+): dokunaç hedef sınırı (`yakalamaSiniri`; Ocean-Nightmare 8, Titan 12).
   if (spec.grapple && !target.grapple && fitsSize(target, spec.grapple.maxSize) && !grappleCapReached(state, actor)) {
     out.push({ type: 'grappled', targetId: target.id, by: actor.id, escapeDc: spec.grapple.escapeDc, restrained: spec.grapple.restrained, label });

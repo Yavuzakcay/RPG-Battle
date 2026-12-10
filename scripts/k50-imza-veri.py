@@ -418,10 +418,10 @@ act(s, 'rewrite-clear', **ZEMIN, param={'kip': 'temizle', 'yaricapFt': 20, 'menz
 act(s, 'rewrite-ice', **ZEMIN, param={'kip': 'buz', 'yaricapFt': 20, 'menzilFt': 60, 'sure': 10}, ad='Zemin: Buz',
     not_='Buz yüzeyi 10 tur (K55 çözücüsü: ateş eritir, su donar…). Çamur/taş ayrı kip değil (zor zemin kipi).')
 act(s, 'mark-the-ground', seviye=3, tur='bonus', kaynak={'id': 'imzaMevzi', 'sayi': 'pb', 'yenilenme': 'long'}, hedef='hex', menzilFt=60, ozel='isaret',
-    param={'menzilFt': 60, 'enCokHex': 3, 'sure': 10, 'saveBonus': 1}, ad='Mevzi İşareti', yz='mevzi', k54b=True,
+    param={'menzilFt': 60, 'enCokFt': 15, 'sure': 10, 'saveBonus': 1}, ad='Mevzi İşareti', yz='mevzi', k54b=True,
     not_='Seçilen altıgen + büyücüye göre iki yan altıgen; yeni işaret eskisinin yerine.')
 act(s, 'drawn-wall', seviye=10, tur='action', kaynak={'id': 'imzaDuvar', 'sayi': 2, 'yenilenme': 'long'}, hedef='hex', menzilFt=60, ozel='duvar',
-    param={'menzilFt': 60, 'enCokHex': 3, 'sure': 10, 'engel': 'cizili-duvar'}, ad='Çizili Duvar', yz='duvar', k54b=True,
+    param={'menzilFt': 60, 'enCokFt': 15, 'sure': 10, 'engel': 'cizili-duvar'}, ad='Çizili Duvar', yz='duvar', k54b=True,
     not_='K53 geçici engeli (data/engeller.json cizili-duvar): seçilen altıgen + iki yan altıgen, yaratık üstüne çizilmez.')
 act(s, 'birds-eye', seviye=14, tur='action', kaynak={'id': 'imzaPlan', 'sayi': 1, 'yenilenme': 'long'}, hedef='allies', yaricapFt=60, kendisi=True,
     etki={'name': 'Kuşbakışı Plan', 'sure': 10, 'groundWard': True, 'icon': '🦅'}, ad='Kuşbakışı Plan', yz='plan', k54b=True,

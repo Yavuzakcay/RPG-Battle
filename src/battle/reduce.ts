@@ -43,7 +43,7 @@ import { te99On } from './te99Surum';
 import { karar101On } from './karar101Surum';
 import { syncKarar101 } from './karar101';
 import { sakatlikEffect, sakatlikKaldirPatch, sakatlikPatch } from './sakatlik';
-import { ftToHex, hexToFt, withinFt } from '../rules/hexScale';
+import { ftToHex, hexToFt, withinFt, type HexScaleSrc } from '../rules/hexScale';
 
 /** Yürüyüşün sonundaki düz koşuyu bulur; önceki koşu aynı yönde sürüyorsa üstüne ekler. */
 function runAfter(start: Offset, path: Offset[], before: Combatant['run']): Combatant['run'] {
@@ -61,7 +61,7 @@ function runAfter(start: Offset, path: Offset[], before: Combatant['run']): Comb
  * Bir turdaki hareket bütçesi (altıgen): uçan yaratık uçuş hızını kullanır, Dash bir kat ekler. Slow ustalığı hızı
  * 10 ft azaltır (Dash azalmış hızı ekler).
  */
-export function speedHexes(c: Combatant): number {
+export function speedHexes(c: Combatant, /** PR-B3: ızgara ölçeği (savaş durumu). */ s: HexScaleSrc): number {
   // Hızı 0 olan durumlar (Grappled, Restrained, Paralyzed, Petrified, Unconscious; Görev H).
   // Görev S1: uçuş hızı etkiden de gelir (Fly); bitkinlik seviye başına 5 ft düşürür.
   const fly = flySpeed(c);
@@ -84,19 +84,19 @@ export function speedHexes(c: Combatant): number {
   // s. 180 Dash "The increase equals your Speed … If you have a special speed … you can use that speed instead"): bütçe şimdiki
   // hızın (yürüme, uçuş, yüzme, kazma) kendisi + Dash'lerin Dash anında sabitlenen eki (`economy.dashFt`); harcanan hareket
   // (`movementUsed`) ortak düşer. Alan yalnız 101+ savaşın `dashed` olayıyla oluşur; 100 ve altı şimdiki hız × (1 + Dash).
-  if (c.economy.dashFt !== undefined) return Math.floor(ftToHex(ft, null)) + Math.floor(ftToHex(c.economy.dashFt, null));
-  return Math.floor(ftToHex(ft, null)) * (1 + c.economy.dashes);
+  if (c.economy.dashFt !== undefined) return Math.floor(ftToHex(ft, s)) + Math.floor(ftToHex(c.economy.dashFt, s));
+  return Math.floor(ftToHex(ft, s)) * (1 + c.economy.dashes);
 }
 
 /** KARAR101: Dash'siz hız bütçesi (altıgen): Dash katı (100-) ya da Dash eki (101+) düşülmüş. */
-export function speedHexesNoDash(c: Combatant): number {
-  return speedHexes({ ...c, economy: { ...c.economy, dashes: 0, dashFt: undefined } });
+export function speedHexesNoDash(c: Combatant, s: HexScaleSrc): number {
+  return speedHexes({ ...c, economy: { ...c.economy, dashes: 0, dashFt: undefined } }, s);
 }
 
 /** KARAR101: Dash anında eklenecek hareket (ft): şimdiki hızın Dash'siz değeri. */
-function dashGainFt(c: Combatant): number {
-  const plain = speedHexes({ ...c, economy: { ...c.economy, dashes: 0, dashFt: undefined } });
-  return hexToFt(plain, null);
+function dashGainFt(c: Combatant, s: HexScaleSrc): number {
+  const plain = speedHexes({ ...c, economy: { ...c.economy, dashes: 0, dashFt: undefined } }, s);
+  return hexToFt(plain, s);
 }
 
 const sameAt = (a: Offset, b: Offset) => a.col === b.col && a.row === b.row;
@@ -1014,7 +1014,7 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
         conditions,
         ...(event.mapStatus ? { mapStatus: { ...c.mapStatus, ...event.mapStatus } } : {}),
         ...(event.moveTo ? { pos: event.moveTo, run: null } : {}),
-        ...(event.stopMovement ? { movementUsed: Math.max(c.movementUsed, speedHexes(c)) } : event.burnMove ? { movementUsed: c.movementUsed + event.burnMove } : {}),
+        ...(event.stopMovement ? { movementUsed: Math.max(c.movementUsed, speedHexes(c, state)) } : event.burnMove ? { movementUsed: c.movementUsed + event.burnMove } : {}),
       });
     }
     case 'tile_changed': {
@@ -1058,7 +1058,7 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
       const c = state.combatants[event.actorId];
       if (!c) throw new Error(`Savaşçı bulunamadı: ${event.actorId}`);
       // KARAR101 (101+): Dash'in eki Dash anındaki hızdan sabitlenir (sonra hız değişse de ek aynı kalır).
-      const dashFt = karar101On(state) ? { dashFt: (c.economy.dashFt ?? 0) + dashGainFt(c) } : {};
+      const dashFt = karar101On(state) ? { dashFt: (c.economy.dashFt ?? 0) + dashGainFt(c, state) } : {};
       return withCombatant(state, event.actorId, { economy: { ...c.economy, dashes: c.economy.dashes + 1, ...dashFt } });
     }
     case 'initiative_swapped': {
@@ -1623,7 +1623,7 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
       if (!c) throw new Error(`Savaşçı bulunamadı: ${event.actorId}`);
       return syncWater(withCombatant(state, c.id, { pos: event.to, ...(event.cost ? { movementUsed: c.movementUsed + event.cost } : {}),
         // Kuyruk AS1b (alt soy etkisi `teleportEnds`, Cloud): ışınlanınca turun kalan hareketi biter.
-        ...(soyTeleportEnds(c) ? { movementUsed: Math.max(c.movementUsed + (event.cost ?? 0), speedHexes(c)) } : {}),
+        ...(soyTeleportEnds(c) ? { movementUsed: Math.max(c.movementUsed + (event.cost ?? 0), speedHexes(c, state)) } : {}),
         ...(event.stride ? { economy: { ...c.economy, treeStride: true } } : {}) }), c.id);
     }
     case 'ability_recharge': {

@@ -86,7 +86,7 @@ export function compelEvents(state: BattleState, id: string, e: ActiveEffect, mo
     current = applyEvents(current, [dash]);
   }
   const me = current.combatants[id] as Combatant;
-  const budget = speedHexes(me) - me.movementUsed;
+  const budget = speedHexes(me, state) - me.movementUsed;
   if (budget <= 0) return events;
   if (mode === 'approach' && adjacentFt(distance(me.pos as Offset, src.pos), current)) return events;
   const size = { cols: current.map?.tiles[0]?.length ?? 0, rows: current.map?.tiles.length ?? 0 };

@@ -195,13 +195,13 @@ function nearestFree(state: BattleState, target: Combatant, from: Offset, char: 
 }
 
 /** Saldıranın hedefi iteceği altıgen: eksen yönünün devamı (bitişik değillerse null). */
-export function shoveHex(attacker: Combatant, target: Combatant, state?: Pick<BattleState, 'multiHex' | 'multiHexMax'>): Offset | null {
+export function shoveHex(attacker: Combatant, target: Combatant, state?: Pick<BattleState, 'multiHex' | 'multiHexMax' | 'hexFeet'>): Offset | null {
   if (!attacker.pos || !target.pos) return null;
   // Kuyruk 43: çok altıgenli hedefte yön saldıranın bitişiğindeki gövde altıgenine doğru; çapa o yönde kayar.
-  const near = state && isMultiHex(state, target) ? bodyOf(state, target).find((h) => distance(attacker.pos as Offset, h) === adjacentHexes(null)) : target.pos;
+  const near = state && isMultiHex(state, target) ? bodyOf(state, target).find((h) => distance(attacker.pos as Offset, h) === adjacentHexes(state)) : target.pos;
   if (!near) return null;
   const dir = directionTo(attacker.pos, near);
-  if (dir === null || distance(attacker.pos, near) !== adjacentHexes(null)) return null;
+  if (dir === null || distance(attacker.pos, near) !== adjacentHexes(state)) return null;
   const step = AXIAL_DIRECTIONS[dir] as { q: number; r: number };
   const a = offsetToAxial(target.pos);
   return axialToOffset({ q: a.q + step.q, r: a.r + step.r });

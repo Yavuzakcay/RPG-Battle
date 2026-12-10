@@ -42,7 +42,7 @@ export const whirlpoolCast = (state: Pick<BattleState, 'kuralSurumu' | 'map'>, s
  * Slot seviyesinde girdabın yarıçapı (altıgen) ve hasar zarı. Görev V2-HARITA B2: taban/üst sınır ft (`data/girdap.json`), altıgene
  * ⌊ft / hexFeet⌋ (`s`: savaş durumu; yoksa 5 ft ızgara).
  */
-export function whirlpoolSize(spell: Pick<Spell, 'mechanics' | 'level'>, slotLevel: number, s: HexScaleSrc = null): { radius: number; dice: string } {
+export function whirlpoolSize(spell: Pick<Spell, 'mechanics' | 'level'>, slotLevel: number, s: HexScaleSrc): { radius: number; dice: string } {
   const b = whirlpoolBlock(spell);
   const up = Math.max(0, slotLevel - Math.max(spell.level, cfg.tabanSlot));
   const perHex = hexesWithin(b?.upcast?.radiusFt ?? 0, s);
@@ -53,7 +53,7 @@ export function whirlpoolSize(spell: Pick<Spell, 'mechanics' | 'level'>, slotLev
 }
 
 /** Alanın kuralı (alan kaydında `spec`; tetikler, save, çekme bandı: altıgen, verideki ft'den). */
-export function whirlpoolSpec(spell: Pick<Spell, 'mechanics'>, s: HexScaleSrc = null): ZoneSpec {
+export function whirlpoolSpec(spell: Pick<Spell, 'mechanics'>, s: HexScaleSrc): ZoneSpec {
   const b = whirlpoolBlock(spell);
   return {
     on: ['enter', 'start'], once: true, save: b?.save ?? 'str', damageType: b?.damageType ?? 'bludgeoning', half: true,

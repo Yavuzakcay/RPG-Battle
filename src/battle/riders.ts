@@ -7,6 +7,7 @@
  * Uygulanamayan kısım `unsupported` ve `text` ile işaretli; günlükte "uygulanmadı" diye görünür.
  */
 import { attackRiders } from '../data';
+import type { HexScaleSrc } from '../rules/hexScale';
 import type { Ability } from '../rules/abilities';
 import { adjustDamage } from '../rules/damage';
 import { chargeHolds, fitsSize } from './grapple';
@@ -65,16 +66,16 @@ export function attackConditions(monsterId: string | undefined, attackName: stri
 }
 
 const bloodied = (c: Combatant) => c.hp <= c.maxHp / 2;
-function holds(when: When, mode: RollMode, actor: Combatant, target: Combatant, feet = 20): boolean {
+function holds(when: When, mode: RollMode, actor: Combatant, target: Combatant, s: HexScaleSrc, feet = 20): boolean {
   if (when === 'advantage') return mode === 'advantage';
-  if (when === 'charge') return chargeHolds(actor, target, feet);
+  if (when === 'charge') return chargeHolds(actor, target, feet, s);
   return bloodied(when === 'selfBloodied' ? actor : target);
 }
 
 /** Koşulu tutan hasar değişimi (yoksa undefined): saldırının hasar zarı ve türü bununla atılır. */
-export function riderReplace(spec: RiderSpec | undefined, mode: RollMode, actor: Combatant, target: Combatant): Part | undefined {
+export function riderReplace(spec: RiderSpec | undefined, mode: RollMode, actor: Combatant, target: Combatant, s: HexScaleSrc): Part | undefined {
   const r = spec?.replace;
-  return r && holds(r.when, mode, actor, target, r.feet) ? { dice: r.dice, type: r.type } : undefined;
+  return r && holds(r.when, mode, actor, target, s, r.feet) ? { dice: r.dice, type: r.type } : undefined;
 }
 
 /**
@@ -86,8 +87,8 @@ export function riderExtras(
 ): ExtraDamage[] {
   if (!spec) return [];
   const ch = spec.charge;
-  const charged = ch?.extra && fitsSize(ctx.target, ch.maxSize) && chargeHolds(ctx.actor, ctx.target, ch.feet) ? ch.extra : [];
-  const parts = [...(spec.extra ?? []), ...(spec.conditional ?? []).filter((p) => holds(p.when, ctx.mode, ctx.actor, ctx.target)), ...charged];
+  const charged = ch?.extra && fitsSize(ctx.target, ch.maxSize) && chargeHolds(ctx.actor, ctx.target, ch.feet, ctx.state) ? ch.extra : [];
+  const parts = [...(spec.extra ?? []), ...(spec.conditional ?? []).filter((p) => holds(p.when, ctx.mode, ctx.actor, ctx.target, ctx.state)), ...charged];
   const profile = ctx.state && riderResist108On(ctx.state)
     ? profileIn(ctx.state, ctx.target, false, ctx.actor)
     : { resistances: ctx.target.resistances, immunities: ctx.target.immunities, vulnerabilities: ctx.target.vulnerabilities };

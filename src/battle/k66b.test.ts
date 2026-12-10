@@ -52,7 +52,7 @@ describe('K66b veri ve yapı tanımı', () => {
     const spec = mechanicsAt(s, SP()).zone?.structures as NonNullable<NonNullable<ReturnType<typeof mechanicsAt>['zone']>['structures']>;
     const all = s.map?.tiles.flatMap((row, r) => [...row].map((_, c) => ({ col: c, row: r }))) ?? [];
     expect(structuresIn(s, all, spec).map((x) => x.obj?.id).sort()).toEqual(['a', 'b', 'c', 'd']);
-    expect([10, 15].map(collapseRadius)).toEqual([1, 1]);
+    expect([10, 15].map((h) => collapseRadius(h, null))).toEqual([1, 1]);
   });
 });
 
@@ -69,7 +69,7 @@ describe('K66b yapı hasarı ve çöküş', () => {
     const f0 = r.state.combatants.F0 as Combatant;
     expect(f0.conditions).toContain('Prone');
     expect(isBuried(f0)).toBe(true);
-    expect(speedHexes(f0)).toBe(0);
+    expect(speedHexes(f0, null)).toBe(0);
     // Uzaktaki F1 (çatlak duvar ona 2+ altıgen) çöküşe girmez.
     expect(collapseSaves(r.events, 'F1')).toHaveLength(0);
   });

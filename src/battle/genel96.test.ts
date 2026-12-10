@@ -257,8 +257,8 @@ describe('GENEL96 10: Dodge, Yardım, kalkma, Long Jump, menzilli bitişik, Ston
     expect(attackCtx96(old, old.combatants.A as Combatant, old.combatants.E as Combatant).attackerSide).toBe('party');
   });
   it('kalkma şu anki hızın yarısı (Exhaustion 2: 20 ft → 2 altıgen); 95 temel hızdan 3', () => {
-    expect(standUpCost(scene(NEW, { exhaustion: 2, conditions: ['Prone'] }).s0.combatants.A as Combatant)).toBe(2);
-    expect(standUpCost(scene(OLD, { exhaustion: 2, conditions: ['Prone'] }).s0.combatants.A as Combatant)).toBe(3);
+    expect(standUpCost(scene(NEW, { exhaustion: 2, conditions: ['Prone'] }).s0.combatants.A as Combatant, null)).toBe(2);
+    expect(standUpCost(scene(OLD, { exhaustion: 2, conditions: ['Prone'] }).s0.combatants.A as Combatant, null)).toBe(3);
   });
   it('Long Jump zorlu araziye iniş: DC 10 Akrobasi, başarısızsa Prone (96); 95 zarsız', () => {
     const tiles = OPEN.map((row, r) => (r === 4 ? `${row.slice(0, 3)}t${row.slice(4)}` : row));

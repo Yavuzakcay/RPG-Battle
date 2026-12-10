@@ -6,7 +6,7 @@ import { featureLevel } from './classLevel';
 import { b94On } from './b94Surum';
 import { ws92On } from './ws92Surum';
 import { spellComponents } from '../rules/spellComponents';
-import { freeShapeArea } from './freeShape';
+import { freeShapeArea, scaleFreeShape } from './freeShape';
 import { homeSide } from './allegiance';
 import { possessedEffect, possessionEndEvents, possessionOn } from './possession';
 import { possessorAt } from './possessionCore';
@@ -98,7 +98,7 @@ import { hurlEvents } from './apex';
 import type { ActiveEffect, AttackOption, CommandWord, BattleEvent, BattleState, Combatant, Command, ExtraDamage, MapObject, SpellZone } from './types';
 import { giantHit, type GiantHit } from './giant';
 import { te99On } from './te99Surum';
-import { ftToHex, hexToFt, withinFt, adjacentFt } from '../rules/hexScale';
+import { ftToHex, hexToFt, withinFt, adjacentFt, costHexes } from '../rules/hexScale';
 
 type CastCommand = Extract<Command, { type: 'cast_spell' }>;
 
@@ -225,7 +225,7 @@ function executeAreaCast(state: BattleState, actor: Combatant, cmd: CastCommand,
   // Alanın altıgenleri, nokta denetimi ve etkilenenler ortak seçicide (Görev R4: büyü, nefes, koni, çizgi aynı yol).
   // Kuyruk K65a (sürüm 49, `freeShape`): serbest şekil (Fire Storm): seçilen bitişik altıgenler (`targetHexes`; tek altıgen
   // seçildiyse `targetHex`); doğrulama ve etkilenenler `freeShape.ts`'te.
-  const fs = m.freeShape;
+  const fs = scaleFreeShape(m.freeShape, state);
   const pick0 = fs ? freeShapeArea(state, actor, spell, fs, cmd.targetHexes?.length ? cmd.targetHexes : aim ? [aim] : [])
     : pickArea(state, actor, area, spell.rangeFt, m.multiPoint && cmd.targetHexes?.length ? cmd.targetHexes[0] ?? aim : aim, 'büyü', airFt || undefined);
   if ('ok' in pick0) return pick0;
@@ -1679,7 +1679,7 @@ export function executeZoneShift(state: BattleState, actor: Combatant, to: { col
     return finish(state, [{ type: 'spell_cast', actorId: actor.id, targetId: null, label: `${m.spell.name} (taşındı)`, slotLevel: null, note: `${next.length} ışık` },
       { type: 'zone_moved', zoneId: m.zone.id, hexes: next, center: next[0] }]);
   }
-  const ft = m.spell.mechanics.repeat?.moveZoneFt || speedHexes(actor) * 10;
+  const ft = m.spell.mechanics.repeat?.moveZoneFt || hexToFt(speedHexes(actor, state), state) * 2;
   // Kuyruk A7 (Dancing Lights): ışık büyünün menzili dışına taşınamaz (çıkarsa söner).
   if (ruleVersion(state) >= 36 && m.spell.rangeFt > 5 && actor.pos && hexToFt(distance(actor.pos, to), state) > m.spell.rangeFt) return fail(`${m.spell.name} menzili ${m.spell.rangeFt} ft.`);
   const evs = shiftZoneEvents(state, m.zone, to, ft);
@@ -2336,7 +2336,7 @@ export function executeStride(state: BattleState, actor: Combatant, to: Offset):
   const spec = sp?.mechanics.teleport;
   if (!sp || !spec) return fail('Tree Stride sürmüyor.');
   if (actor.economy.treeStride) return fail(`${sp.name} bu tur kullanıldı.`);
-  if (speedHexes(actor) - actor.movementUsed < 1) return fail(`${sp.name}: 5 ft hareket kalmadı.`);
+  if (speedHexes(actor, state) - actor.movementUsed < costHexes(5, state)) return fail(`${sp.name}: 5 ft hareket kalmadı.`);
   const why = teleportProblem(state, actor, to, spec);
   if (why) return fail(why);
   return finish(state, [{ ...teleportEvent(actor, to, sp.name), cost: 1, stride: true } as BattleEvent]);

@@ -26,7 +26,7 @@ import { TRIGGERED, activeRules, darkRule, dimLightOn, isBog, lightLevels, litHe
 import { gateAt } from '../battle/mapcommands';
 import { areaHexes } from '../rules/area';
 import { distance, hexKey, type GridSize, type Offset } from '../rules/hex';
-import { ftToHex } from '../rules/hexScale';
+import { ftToHex, hexToFt } from '../rules/hexScale';
 import { GM_CONTEXT, contextFor } from './session';
 import { hexText } from './log';
 import { getLang, t } from '../i18n';
@@ -145,7 +145,7 @@ function previewText(state: BattleState, actor: Combatant, target: Combatant, re
   const parts: string[] = [];
   if (actor.pos && target.pos) {
     const d = distance(actor.pos, target.pos);
-    parts.push(V.distance(d));
+    parts.push(V.distance(d, hexToFt(d, state)));
   }
   if (r.cover) parts.push(V.cover(r.cover));
   // Kuyruk K69: çok altıgenli hedefin gövdesi.
@@ -223,7 +223,7 @@ export function areaSpellsOf(actor: Combatant): Spell[] {
 /** Alan büyüsünün seçilen noktada kaplayacağı altıgenler. */
 export function areaPreview(state: BattleState, actor: Combatant, spell: Spell, aim: Offset | null): Offset[] {
   if (!spell.area || !actor.pos) return [];
-  return areaHexes(spell.area, actor.pos, aim, { cols: COLS, rows: ROWS });
+  return areaHexes(spell.area, actor.pos, aim, { cols: COLS, rows: ROWS }, state);
 }
 
 /**

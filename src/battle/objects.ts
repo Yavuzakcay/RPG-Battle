@@ -19,7 +19,7 @@
  * Bütün sonuçlar olaylarda; zarlar rng'den (zar defteri, replay). Saf.
  */
 import { carriersOf, liftPlan, nesneOn, putEvents } from './nesneAgirlik';
-import { adjacentFt, hexToFt } from '../rules/hexScale';
+import { adjacentFt, hexToFt, type HexScaleSrc } from '../rules/hexScale';
 import { executeAttackPanel, panelAreaEvents } from './walls';
 import { resolveAttack, resolveSave } from '../rules/attack';
 import { adjustDamage } from '../rules/damage';
@@ -344,9 +344,9 @@ export function presetObjects(list: Array<{ id?: string; kind: string; at: Offse
 }
 
 /** Nesneye vurulacak silah komutu: menzildeki ilk silah seçeneği (yakın dövüşte erişim, menzillide uzun menzil). */
-export function objectAttackCommand(actor: Combatant, obj: MapObject): Command | null {
+export function objectAttackCommand(actor: Combatant, obj: MapObject, s: HexScaleSrc): Command | null {
   if (!actor.pos || obj.carriedBy) return null;
-  const d = hexToFt(distance(actor.pos, obj.at), null);
+  const d = hexToFt(distance(actor.pos, obj.at), s);
   const option = actor.weaponOptions.find((o) => (o.ranged ? d <= (o.range?.[1] ?? 0) : d <= (o.reachFt ?? 5)));
   return option ? { type: 'attack_object', actorId: actor.id, objectId: obj.id, option } : null;
 }

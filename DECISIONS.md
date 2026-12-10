@@ -2,6 +2,54 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## V2-HARITA B3: ince ızgara altyapısı (Aşama 1B, PR-B3; 2026-12-10; kural sürümü 132, kayıt sürümü 38)
+
+1. **Kapsam (kullanıcı kararı 2026-12-10):** yalnız altyapı + test fikstürü. Hiçbir gerçek harita 3 ft'e geçirilmedi; Taht Salonu,
+   Han İçi, Açık Deniz ızgaraları taslak kalır, oynanır v2 haritalar V2-HARITA C'de. Fikstür `src/map/fixtures/ucFt.ts`
+   (`uc-ft-ornek`, 25×12, `hexFeet: 3`; testler `registerFixtureMap` ile kataloğa ekler), testler `src/battle/hexV2.test.ts`.
+2. **Sürüm:** `HEX_V2_VERSION` 132 (`src/battle/hexV2Surum.ts`, `hexV2On`): haritanın `hexFeet`'i yalnız 132+ savaşta duruma
+   yazılır (yine yalnız 5'ten farklıysa); 131 ve altı (eski kayıt, replay, sim `--kural-surumu`) aynı haritayı 5 ft oynar. Bütün
+   gerçek haritalar 5 ft olduğundan 132 = 131. `SAVE_VERSION` 37 → 38 (`hexFeet` başlangıç durumunda; 3–37 yüklenir, alan yoksa 5 ft).
+3. **Kaydın haritası (karar 2):** savaş kaydı haritayı **kendi içinde taşır**: `battle_started` olayının durumu zemini (`map.tiles`),
+   varyantı, nesneleri ve (132+) `hexFeet`'i içerir; yükleme `replay(events)`. Kimlikle yeniden okunan tek şey haritanın kural
+   verisi (`ruleOf`, `variantId` ile) ve aynalama denetimi (`migrateFlippedMaps`). Eski kayıt `hexFeet`'siz: 5 ft. Bir harita v2'ye
+   (3 ft) geçince eski kaydı yine kendi 5 ft zeminiyle açılır; ama kural verisi (koordinatlı kurallar, nesne konumları) yeni ızgaraya
+   göre yazılırsa eski kayıtta tutmaz: Aşama 2'de o haritanın eski kayıtları "uyumsuz kayıt" diye reddedilebilir (kabul edildi).
+4. **Ölçek durumdan:** B1'in `null` geçtiği bütün çağrılar ölçeği durumdan alır; ilgili işlevlerde ölçek **zorunlu** parametre
+   (sessizce 5 ft'e düşmesin): `speedHexes(c, s)`, `speedHexesNoDash`, `walkBudgetHexes`, `standUpCost`/`standUpProblem`/
+   `standUpEvents`, `chargeHolds` (+ `riderReplace`), `areaHexes(…, s)` (koni, çizgi genişliği, küp, halka duvar 10 ft),
+   `collapseRadius`, `auraSpec`, `objectAttackCommand`, `engaged`, `meleeReachHexes`, `directionAims`, alarm/spells69/katalog109
+   yardımcıları, `auraRadius`, `zoneSprite`, `whirlpoolSize/Spec`, faz2 aurası; `shoveHex` bitişikliği. Metin biçimleyici
+   `view.distance(d, ft)` ft'yi çağırandan alır. Bilerek `null` kalan: `src/sim/matris/girdap.ts` (SRD kahini, 5 ft) ve testler.
+5. **B1 notları:** "5 ft hareket" eşikleri `costHexes(5, s)` (⌈ft / hexFeet⌉: 5 ft ızgarada 1, 3 ft'te 2), koşu "10 ft"
+   `costHexes(10, s)` (High Jump koşusu, uzun atlama), tırmanma bütçesinden irtifa `⌊hexToFt(left) / 5⌋ × 5` (dikey düzey 5 ft),
+   alan taşıma `hexToFt(speedHexes) × 2`, koşucu izleme 60 ft (`hexesWithin(60) + 1`), mürekkep bulutu ve Pursuit iniş yerleri
+   5/10 ft içinden. Dancing Lights bağ metni ve mesafe etiketi ft'den.
+6. **Fiziksel boyut / sayı (karar 3):** fiziksel boyut veride ft, okunurken ölçeklenir; eski altıgen anahtarı okunur (eski kaydın
+   Game Master ezmesi kazanır): kaya yuvarlama ve ağaç düşüş hattı `lengthFt` (20/25), ani sel taşması `widenFt` (10; GM parametresi
+   ft, adım 5), imza duvar/işaret `enCokFt` (15), duvar yolu `wallPathFt` (Wind Wall 50, Wall of Stone/Ice/Force 100), lav atlama DC
+   artışı her 5 ft için `dcPer5Ft` (eski `dcPerExtraHex` aynı anlam). **Alan sınırları** (Fire Storm `maxHexes` 40, Forcecage kutu
+   4 / kafes 19) 5 ft ızgara altıgeni olarak yazılı kalır ve alan oranıyla ölçeklenir (`areaHexesAt`: round(n × (5 / hexFeet)²),
+   3 ft'te 40 → 111): altıgen alanı ft² ile tam sayı vermediği için ft² yerine bu seçildi. Sayılar değişmez: yaratık/tur/nesne/adım
+   sayısı, `oilSpill` adedi, `lairEruption` adedi, `moveCostPerHex` (oran), yapay zekâ ağırlıkları. Üretici betikler ft yazar
+   (`k28b-mekanikler.py`, `orman-haritalar.py`, `k22-col-mekanikler.py`, `k50-imza-veri.py`).
+7. **Karar verilemeyenler (kullanıcıya soruldu, B3 beklemedi; şimdilik altıgen):** `waterSurfaceDecay.shrink` (tur başına en az
+   kaybolan su altıgeni: alan mı adet mi), `efekt-baglama.json` `zeminYaricap` (yalnız görsel doku yarıçapı), Game Master seçicisinin
+   Gargantuan sınırı (`gargantuanTooBig`, 21×11; 3 ft'te G 37 altıgen) ve dar haritada G → H kırpması, `MAX_GRID` 48×28
+   (v1 31×17 haritanın 3 ft karşılığı 52×28 olur).
+8. **Ayak izi:** motor zaten `hexFeetOf(state)` ile `data/ayak-izi.json`'dan okuyordu (B2); B3'te 3 ft'te çok altıgen varsayılan
+   açık, Medium 3 altıgenlik üçgen (eksenel, iki sütun paritesinde bitişik), Large 7. Harita doğrulaması `hexFeet`'in ayak izi
+   tablosunda olmasını ister (3, 5).
+9. **Volkan (karar 4):** Volkan Lav Gölü yeni harita `volkan-boss` (`harita/volkan/volkan-boss.json`); klasik `volkan` (Lav Adaları)
+   ayrı, kaderi V2-HARITA C'de. Not: klasik haritanın JSON'u bugün aynı yolda (dosya tabanı `volkan-boss`): C'de yeniden adlandırılmalı.
+10. **Doğrulama:** 144 savaşlık imza taraması (8 parti × 12 senaryo, 5/11/17. seviye, tohum 3, 8 tur; son durumun tam JSON özeti,
+    `kuralSurumu` alanı sıfırlanarak) `birlesik` 2ae643c5 (131) ile B3 (132) arasında **0 fark**, 0 hata. İlgili 59 test dosyası
+    (1130 test) ve regresyonlar (`mc3`, `yz121`, `k72Duvar`, `heightScene`, `havaRegresyon`, `anlati123`, `bossDenge`, `kanca122`,
+    `gemDenge131`) yeşil; `modulBaslatma` + `kancaYaprak` yeşil; build ana parça 478,55 kB / 500; `check:harita` 92/92, `check:ses` 15/15.
+11. **YZ süresi (3 ft fikstür, `npm run sim:yz-sure -- 3 kale [--parti P] --ince`; bu makine, ×4 telefon tahmini):** Büyücü partisi
+    5 ft ort. 63,9 ms / p95 208,5 → 3 ft 184,6 / 862,2 (×2,9 / ×4,1; telefon bütçesini aşan karar %3,0 → %14,2); standart parti
+    36,4 / 126,8 → 89,0 / 383,3 (×2,4 / ×3,0). İnce ızgarada yol bulma ve aday alanı büyüdüğü için yavaşlama bekleniyordu; YZ
+    optimizasyonu B3 kapsamı dışında, V2-HARITA C'de gerçek v2 haritasıyla yeniden ölçülmeli (açık iş).
 ## V2-HARITA B2: altıgen yazılmış sabitler ft'ye, ayak izi veriden (Aşama 1B, PR-B2; 2026-12-10; davranış, kural sürümü ve kayıt sürümü (37) değişmedi)
 
 1. **Kural:** mesafe olan her veri değeri ft yazılır (`…Ft`, değer = eski altıgen × 5), okunurken `hexesWithin(ft, state)` (⌊ft / hexFeet⌋)

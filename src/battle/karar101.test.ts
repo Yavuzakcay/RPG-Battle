@@ -129,11 +129,11 @@ describe('KARAR101: Dash ve çoklu hız (SRD s. 188 Speed, s. 180 Dash)', () => 
     const d = run(s, { type: 'dash', actorId: 'A' });
     const a = d.state.combatants.A as Combatant;
     expect(a.economy.dashFt).toBe(30);
-    expect(speedHexes(a)).toBe(12);
+    expect(speedHexes(a, null)).toBe(12);
     // Uçuş etkisi (Fly 60) Dash'ten sonra: bütçe 60 + 30 = 90 ft (eski: 60 × 2 = 120).
     const fly = { ...a, effects: [{ id: 'fly', name: 'Fly', sourceId: 'A', fly: 60 }] } as Combatant;
-    expect(speedHexes(fly)).toBe(18);
-    expect(walkBudgetHexes(a)).toBe(12);
+    expect(speedHexes(fly, null)).toBe(18);
+    expect(walkBudgetHexes(a, null)).toBe(12);
     replays(s, d);
   });
   it('100: hız × (1 + Dash)', () => {
@@ -141,7 +141,7 @@ describe('KARAR101: Dash ve çoklu hız (SRD s. 188 Speed, s. 180 Dash)', () => 
     const a = run(s, { type: 'dash', actorId: 'A' }).state.combatants.A as Combatant;
     expect(a.economy.dashFt).toBeUndefined();
     const fly = { ...a, effects: [{ id: 'fly', name: 'Fly', sourceId: 'A', fly: 60 }] } as Combatant;
-    expect(speedHexes(fly)).toBe(24);
+    expect(speedHexes(fly, null)).toBe(24);
   });
 });
 

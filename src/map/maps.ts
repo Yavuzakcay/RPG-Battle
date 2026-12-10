@@ -5,6 +5,7 @@
  */
 import regionData from '../../harita/_ortak/harita-bolgeleri.json';
 import dikeyData from '../../data/dikey.json';
+import ayakIzi from '../../data/ayak-izi.json';
 import { environments } from '../data';
 import { neighbors, type GridSize, type Offset } from '../rules/hex';
 import { TERRAIN, isSafeStart, terrainOf, type TerrainType } from './terrain';
@@ -321,6 +322,8 @@ function validateBase(raw: RawMap, opts: { images?: ReadonlySet<string> }): stri
     || (c as number) > MAX_GRID.cols || (r as number) > MAX_GRID.rows) {
     errors.push(`${where}: boyut ${String(c)}×${String(r)} geçersiz (en az ${MIN_GRID.cols}×${MIN_GRID.rows}, en çok ${MAX_GRID.cols}×${MAX_GRID.rows})`);
   }
+  // PR-B3: altıgen genişliği ayak izi tablosunda olmalı (`data/ayak-izi.json` `olcekler`: 5 ve 3 ft).
+  if (!(String(raw.hexFeet) in ayakIzi.olcekler)) errors.push(`${where}: hexFeet ${String(raw.hexFeet)} desteklenmiyor (${Object.keys(ayakIzi.olcekler).join(', ')})`);
   if (!environments.some((e) => e.id === raw.environmentId)) {
     errors.push(`${where}: ortam bulunamadı "${raw.environmentId}"`);
   }

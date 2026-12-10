@@ -1611,7 +1611,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     // Kuyruk 19: saldırı kipinde Wall of Stone paneline saldırı.
     const panelZone = mode === 'attack' && active && actor ? (state.map?.zones ?? []).find((z) => (z.spec ?? spellById(z.spellId)?.mechanics.zone)?.panels && z.hexes.some((x) => sameHex(x, h))) : undefined;
     if (panelZone && actor) {
-      const cmd = objectAttack(actor, { id: `wall:${panelZone.id}:${h.col},${h.row}`, kind: 'crackedWall', at: h, hp: 90 });
+      const cmd = objectAttack(actor, { id: `wall:${panelZone.id}:${h.col},${h.row}`, kind: 'crackedWall', at: h, hp: 90 }, state);
       if (cmd) run(cmd);
       return;
     }
@@ -1626,7 +1626,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
       return;
     }
     if (obj && active && actor && (mode === 'attack' || mode === 'object')) {
-      const cmd = mode === 'attack' ? objectAttack(actor, obj) : objectCommand(state, actor, obj);
+      const cmd = mode === 'attack' ? objectAttack(actor, obj, state) : objectCommand(state, actor, obj);
       // Game Master görünümünde gizli nesneye dokunmak önce onu açığa çıkarır (Game Master komutu).
       if (secretObj) { const next = dispatch(session, { type: 'reveal_object', objectId: obj.id }, Math.random, GM_CONTEXT); if (next.error) toast(next.error); else setSession(next); return; }
       if (cmd) run(cmd);
@@ -1878,7 +1878,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const speedZero = actor && hasSpeedZero(actor.conditions) ? Y.speedZero : null;
   const moveItems: Item[] = actor ? [
     { key: 'walk', label: N.walk,
-      reason: speedZero ?? (actor.movementUsed >= speedHexes(actor) ? Y.moveDone : movable.size === 0 ? Y.noFreeHex : undefined),
+      reason: speedZero ?? (actor.movementUsed >= speedHexes(actor, state) ? Y.moveDone : movable.size === 0 ? Y.noFreeHex : undefined),
       act: () => { reset(); setMoveMenu(false); setMenuOpen(false); } },
     { key: 'dash', label: N.dash, reason: why(bonusCmd('dash')) ?? undefined, act: () => { run(bonusCmd('dash')); setMoveMenu(false); } },
     { key: 'disengage', label: N.disengage, reason: why(bonusCmd('disengage')) ?? undefined, act: () => { run(bonusCmd('disengage')); setMoveMenu(false); } },
@@ -1964,7 +1964,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
       const key = g.kind === 'lift' ? 'gate_lift' : g.kind === 'pick' ? 'gate_pick' : 'bridge_catch';
       return { key, label: K[g.kind], reason: (g.why ? K.why[g.why] : null) ?? why(cmd) ?? undefined, act: () => run(cmd) };
     }),
-    ...(actor.conditions.includes('Prone') ? [{ key: 'stand', label: N.stand, reason: standUpProblem(actor) ?? undefined,
+    ...(actor.conditions.includes('Prone') ? [{ key: 'stand', label: N.stand, reason: standUpProblem(actor, state) ?? undefined,
       act: () => run({ type: 'stand_up', actorId }) }] : []),
     // KARAR101 (101+; SRD Dropping Prone): eylemsiz, hızsız yere yat.
     ...(karar101On(state) && !actor.conditions.includes('Prone') ? [{ key: 'drop_prone', label: N.dropProne, reason: why({ type: 'drop_prone', actorId }) ?? undefined,
@@ -2154,7 +2154,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     // Kuyruk K66a: yarıktan tırmanma (çift maliyet); hareket yetiyorsa çıkış altıgeni seçilir, yetmiyorsa yetebildiği kadar.
     ...(inFissure(state, actor) ? [{ key: 'fissureClimb', label: B.k66.climb(-(actor.altitudeFt ?? 0)), act: () => {
       const alt = actor.altitudeFt ?? 0;
-      const left = speedHexes(actor) - actor.movementUsed;
+      const left = speedHexes(actor, state) - actor.movementUsed;
       if (left >= ftToHex(-alt, state) * 2 + 1) { reset(); setPickHexCmd({ make: (h) => ({ type: 'vertical_move', actorId, toFt: 0, to: h }), hint: B.k66.climbHint }); setMode('pickHex'); setMenuOpen(false); return; }
       run({ type: 'vertical_move', actorId, toFt: Math.min(-5, alt + Math.floor(left / 2) * 5) });
     } }] : []),
@@ -3520,7 +3520,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                 })(mechanicsAt(state, areaAct.spell).zone?.structures)}
                 {selfShape && actor.pos && (
                   <div className="dir-pad" role="group" aria-label={A.directions}>
-                    {directionAims(actor.pos, sp.spec.sizeFt).map(({ dir, aim }) => (
+                    {directionAims(actor.pos, sp.spec.sizeFt, state).map(({ dir, aim }) => (
                       <button key={dir} type="button" className={`dir d${dir}`} aria-label={A.dirName[dir]}
                         onClick={() => setAimHex(aim)}>{['↑', '↗', '↘', '↓', '↙', '↖'][dir]}</button>
                     ))}
@@ -3717,7 +3717,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
               <span className={actor.economy.action && actor.economy.attacksLeft === 0 ? 'spent' : ''}>{B.economy.action(actor.economy.attacksLeft)}</span>
               <span className={actor.economy.bonus ? 'spent' : ''}>{B.economy.bonus}</span>
               <span className={actor.economy.reaction ? 'spent' : ''}>{B.economy.reaction}</span>
-              <span>{B.economy.move(Math.max(0, speedHexes(actor) - actor.movementUsed), speedHexes(actor))}</span>
+              <span>{B.economy.move(Math.max(0, speedHexes(actor, state) - actor.movementUsed), speedHexes(actor, state))}</span>
             </div>
           )}
           {/* SD2: alt şerit tek satır (Eylem · Hızlı eylem · Tepki · Hareket); irtifa, tırmanma, bırak/al düğmeleri ayrı bir satırda. */}

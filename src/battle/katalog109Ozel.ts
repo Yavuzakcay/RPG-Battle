@@ -26,7 +26,7 @@ interface Rebirth { radiusFt: number; dc: number; dice: string; type: string; he
 interface SoulBond { sinif: string; radiusFt: number; pay: number }
 const rebirthOf = (s: BattleState, c: Combatant) => gucOf(s, gucKimligi(c))?.ozel?.rebirth as Rebirth | undefined;
 const bondOf = (s: Pick<BattleState, 'kuralSurumu'>, c: Combatant) => gucOf(s, gucKimligi(c))?.ozel?.soulBond as SoulBond | undefined;
-const near = (a: Combatant, b: Combatant, ft: number, S: HexScaleSrc = null) => !!a.pos && !!b.pos && hexToFt(distance(a.pos, b.pos), S) <= ft;
+const near = (a: Combatant, b: Combatant, ft: number, S: HexScaleSrc) => !!a.pos && !!b.pos && hexToFt(distance(a.pos, b.pos), S) <= ft;
 const MARK = 'k109:rebirth';
 
 /** Faz 2 bloğu bu yaratıkta yeniden doğuşla değişti mi (faz2.ts atlar). */

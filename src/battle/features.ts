@@ -299,7 +299,7 @@ export function weaponAttackEvents(
   const mode = combineModes(sources);
   // K13: Wild Shape biçiminin saldırısında canavarın ek etkileri (data/attack-riders.json): hasar değişimi, ek hasar, durumlar.
   const beast = option.beast ? riderOf(option.beast.monster, option.beast.attack) : undefined;
-  const swap = riderReplace(beast, mode, actor, target);
+  const swap = riderReplace(beast, mode, actor, target, state);
   const dmgType = swap?.type ?? option.damageType;
   // Kuyruk 19 (Arrow-Catching Shield): menzilli saldırıya ek AC; Adamantine Armor: kritik yok (`srdK19`).
   const k19i = !!globalRule(state, 'srdK19');
@@ -593,7 +593,7 @@ export function opportunityAttacks(
 // ---------------------------------------------------------------- Spirit Guardians
 
 /** Yayılımı olan büyünün yarıçapı (altıgen); yoksa null. */
-function auraRadius(c: Combatant, s: HexScaleSrc = null): number | null {
+function auraRadius(c: Combatant, s: HexScaleSrc): number | null {
   const spell = spellOf(c.concentration?.spell);
   if (spell?.mechanics.lingering !== 'aura') return null;
   return Math.floor(ftToHex(spell.area?.sizeFt ?? 15, s));

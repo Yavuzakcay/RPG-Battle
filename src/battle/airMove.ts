@@ -181,7 +181,7 @@ export function airPath(state: BattleState, actor: Combatant, from: Offset, l0: 
 /** Arayüz ve YZ: `level` düzeyinde bu tur varılabilen durulabilir altıgenler (maliyetiyle). */
 export function airReach(state: BattleState, actor: Combatant, level: number): Array<{ to: Offset; cost: number }> {
   if (!actor.pos || !canAirMove(state, actor)) return [];
-  const budget = speedHexes(actor) - actor.movementUsed;
+  const budget = speedHexes(actor, state) - actor.movementUsed;
   if (budget <= 0) return [];
   const size = sizeOf(state);
   const { fnAt, capAt, blockedBy, slabOk } = searchCtx(state, actor);
@@ -239,7 +239,7 @@ export function executeAirMove(state: BattleState, actor: Combatant, to: Offset,
   const { capAt } = searchCtx(state, actor);
   const why = canStop(state, actor, to, lt, capAt);
   if (why) return fail(why);
-  const budget = speedHexes(actor) - actor.movementUsed;
+  const budget = speedHexes(actor, state) - actor.movementUsed;
   const plan = airPath(state, actor, from, l0, to, lt, budget);
   if (!plan) {
     const any = airPath(state, actor, from, l0, to, lt, Infinity);
@@ -263,7 +263,7 @@ export function executeAirMove(state: BattleState, actor: Combatant, to: Offset,
     effects.push(...oa);
     current = applyEvents(current, oa);
     if (down()) break;
-    if (oa.length && speedHexes(current.combatants[actor.id] as Combatant) === 0) break;
+    if (oa.length && speedHexes(current.combatants[actor.id] as Combatant, state) === 0) break;
     walked.push(step);
     const moved = !sameHex(step.hex, prev.hex);
     current = setAlt(moved ? withPos(current, actor.id, step.hex) : current, levelToFt(step.level));
@@ -281,7 +281,7 @@ export function executeAirMove(state: BattleState, actor: Combatant, to: Offset,
       const stepped = down() ? [] : afterStepEvents(current, actor.id, prev.hex, rng);
       if (stepped.some((e) => e.type === 'moved' && e.reaction)) readyMoved = true;
       effects.push(...stepped); current = applyEvents(current, stepped);
-      stop = entered.stop || (stepped.length > 0 && speedHexes(current.combatants[actor.id] as Combatant) === 0);
+      stop = entered.stop || (stepped.length > 0 && speedHexes(current.combatants[actor.id] as Combatant, state) === 0);
     }
     prev = step;
     if (stop || down()) break;

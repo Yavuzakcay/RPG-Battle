@@ -433,7 +433,7 @@ const SMALL = ((B as unknown as { zeminKucuk?: Record<string, { efekt: string; e
 const GRID = new Set((B as unknown as { zeminIzgara?: { liste: string[] } }).zeminIzgara?.liste ?? []);
 /** EFEKT-BAGLA: zemin dokusunun en büyük çizim yarıçapı (altıgen; DBF boncuğu patlama alanının merkezinde küçük kalır). */
 const RADIUS_CAP = ((B as unknown as { zeminYaricap?: Record<string, number> }).zeminYaricap ?? {});
-export function zoneSprite(spellId: string, hexCount: number, Z: Record<string, string>, s: HexScaleSrc = null): string | undefined {
+export function zoneSprite(spellId: string, hexCount: number, Z: Record<string, string>, s: HexScaleSrc): string | undefined {
   const k = SMALL[spellId];
   if (k && typeof k === 'object' && radiusOf(hexCount) <= hexesWithin(k.enCokYaricapFt, s) + 1e-6) return k.efekt;
   return Z[spellId];
