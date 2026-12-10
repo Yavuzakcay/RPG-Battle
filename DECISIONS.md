@@ -2,6 +2,24 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## RENKLI-KADIM-DENGE-2: renkli ejderha boss satırlarının ikinci turu, Kolay listeleri (2026-12-10; kural ve kayıt sürümü aynı)
+
+- **Kapsam:** yalnız `data/sim-boss.json` (eşlikçi listesi ve harita) ve sim aracı; SRD canavar verisi, efsanevi veri ve gem dosyaları
+  değişmedi. Ölçüm 100 tohum, k18-fighter + k18-wizard ortalaması, hazırlıklı kol; tablolar `harita/belgeler/DENGE.md`
+  "RENKLI-KADIM-DENGE-2".
+- **Normal haritaları:** Yeşil Genç Orman → Kemik Açıklığı (%78 → %65), Altın Genç Kale Önü → Kale Avlusu (%79 → %67), Bronz Genç
+  İskele → Dış Halka (%82 → %65), Beyaz Kadim Buzul Kampı → Buzul Kayalık (%26 → %31). Listeler aynı; aile sırası korunuyor.
+  Mavi Genç %74'te kaldı: temaya uyan bütün haritalar Çöl'den kolay, tek zor harita (Dış Halka %49) Yetişkin'in altına iniyordu.
+- **Kara:** hazırlıksız kolda da Genç/Yetişkin/Kadim %100 (3–5 tur); neden direnç hazırlığı değil. Ayarsız, yerleştirme önerisi yok.
+- **Kolay:** her aile ve evre için ayrı Kolay ayarı (hedef %70–85): eşlikçi azaltma, bir basamak kolay harita (satırda `kolaySenaryo`)
+  ya da parti seviyesi +1 (satırda `kolaySeviye`). Normal ile bir basamak hafif liste arasında sık uçurum olduğundan çoğu satırda
+  liste Normal'le aynı kalıp harita ya da seviye değişti. Gümüş Kadim Kolay'a ulaşılamadı (yalnız Kadim, seviye 20, dokuz haritada
+  en çok %39): Kolay = Normal. Yavru ve Kara satırları Kolay = Normal (ölçülmedi). Kolay'da aile sırası zorunlu tutulmadı.
+- **Araç:** `src/sim/bossRun.ts` `--seviye N`; satırda isteğe bağlı `kolaySenaryo` / `kolaySeviye` yalnız `--zorluk kolay`da okunur
+  (`--senaryo`/`--seviye` ikisini de ezer). Test `src/sim/bossData.test.ts` Kolay satırının senaryosunu ve seviyesini (satırınkinden
+  yüksek, ≤ 20) denetler; Kolay listede ejderhanın kendisi bulunur.
+- **Yerleştirme önerisi (yerleştirilmedi):** Bronz Genç İskele, Yetişkin Liman Meydanı, Kadim açık deniz/gemi haritası; V2 deniz
+  haritaları gelince yeniden ölçülecek.
 ## ICERIK-DEPOYA-AL: Fighter listesinde yalnız İmparator, paket testi atlanmaz (2026-12-10; kural ve kayıt sürümü aynı)
 
 - **Belirti:** oluşturucuda Fighter alt sınıf listesinde yalnız İmparator (108 paket alt sınıfı yok).

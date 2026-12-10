@@ -2,6 +2,116 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: RENKLI-KADIM-DENGE-2 (2026-12-10, kural sürümü değişmedi) — renkli ejderha boss satırları, ikinci tur önce/sonra
+
+Komut ve tohumlar RENKLI-KADIM-DENGE'deki gibi: `npm run sim:boss -- 100 --boss <kimlik> --partiler k18-fighter,k18-wizard --kol hazırlıklı --zorluk normal|kolay`
+(tohum 1–100, iki partinin ortalaması). Ayar yalnız eşlikçi listesi, harita ve (yalnız Kolay'da) parti seviyesiyle; SRD verisi,
+efsanevi veri, gem dosyaları, kural sürümü ve kayıt sürümü değişmedi. Harita taramaları 40 tohum, seçilen satır 100 tohum.
+`sim:boss`a `--seviye N` ve satırda isteğe bağlı `kolaySenaryo` / `kolaySeviye` eklendi (Normal satır aynı kalır).
+Ölçümler kural sürümü 134 üstünde; birlesik'e girerken gelen 135 (GEM-TAM Faz 3) yalnız taş ejderhalarını değiştiriyor, yeniden ölçülmedi.
+
+### Normal: değişen satırlar (önce → sonra)
+
+| Ejderha | Sv | Önce harita | Önce | Sonra harita | Sonra F | Sonra W | Sonra ort | Ort. tur | Aynı ailenin Yetişkin'i | Hedef |
+|---|---:|---|---:|---|---:|---:|---:|---|---:|---|
+| Yeşil Genç | 7 | orman | 78% | orman-kemik (Kemik Açıklığı) | 68% | 62% | **65%** | 7.3/7.5 | 63% | ✓ |
+| Altın Genç | 7 | k34-kale-onu | 79% | k34-kale-ic-avlu (Kale Avlusu) | 66% | 67% | **67%** | 7.6/7.7 | 62% | ✓ |
+| Bronz Genç | 7 | k36-iskele | 82% | k36-dis-halka (Dış Halka) | 57% | 73% | **65%** | 8.6/7.6 | 58% | ✓ |
+| Beyaz Kadim | 20 | k29-buzul-kamp | 26% | k29-buzul-kayalik (Buzul Kayalık) | 30% | 32% | **31%** | 7.3/6.9 | 59% | ✓ |
+| Mavi Genç | 7 | col | 74% | col (değişmedi) | 70% | 77% | **74%** | 6.4/6.5 | 60% | aralık üstü |
+
+Listeler değişmedi (Yeşil Genç 2 Genç + 2 Yavru, Altın Genç 1 Genç + 3 Yavru, Bronz Genç 1 Genç + 5 Yavru, Beyaz Kadim 2 Yetişkin, Mavi Genç 1 Genç + 4 Yavru).
+Aile sırası korunuyor (Genç ≥ Yetişkin, Beyaz Kadim ≤ Beyaz Yetişkin).
+
+Harita taramaları (40 tohum, aynı liste):
+
+- **Mavi Genç:** Sütun Harabesi %79, Kanyon Nehri %87, Gemi Enkazı %88, Yeraltı Nehri %92 (hepsi Çöl'den kolay); Dış Halka %49
+  (temaya uymuyor ve Yetişkin'in %60'ının altında). Uygun harita yok, `col` kaldı.
+- **Yeşil Genç:** Orman gece %57, Kemik Açıklığı %68 (100 t.: %65), Oduncu Kampı %89.
+- **Altın Genç:** Kale Avlusu %64 (100 t.: %67), Saray Avlusu %93, Taht Salonu %49; Kale Önü önceki ölçümde %79.
+- **Bronz Genç:** Kanyon Nehri %99, Heykel Gölü %100, Bataklık Adaları %99, Yeraltı Nehri %100, Müdür Kulesi %99, Hücre Platformu %93,
+  Dış Halka %74 (100 t.: %65).
+- **Beyaz Kadim (2 Yetişkin):** Buzul Kayalık %36 (100 t.: %31), Buzul Tapınağı %34 (100 t.: %29); 1 Yetişkin + 1 Genç Kayalık'ta %89,
+  Tapınak'ta %71. Açık Buzul kullanılmadı (önceki ölçüm %100).
+
+### Kara: hazırlıksız kol (`--kol dirençsiz`, solo, k29-batak-kamp, 100 tohum)
+
+| Ejderha | Sv | Hazırlıklı ort | Hazırlıksız F | Hazırlıksız W | Hazırlıksız ort | Ort. tur | Hedef |
+|---|---:|---:|---:|---:|---:|---|---|
+| Kara Yavru | 3 | 100% | 100% | 100% | **100%** | 1.6/1.6 | ✓ (ölçüm) |
+| Kara Genç | 7 | 100% | 100% | 100% | **100%** | 2.9/2.9 | aralık üstü |
+| Kara Yetişkin | 13 | 100% | 100% | 100% | **100%** | 3.3/3.3 | aralık üstü |
+| Kara Kadim | 20 | 100% | 100% | 100% | **100%** | 5.4/5.3 | aralık üstü |
+
+Hazırlıksız kol hedefe yakın değil: asit direnci olmadan da %100 ve savaşlar 3–5 turda bitiyor. Sonuç direnç hazırlığından gelmiyor;
+Kara ayarsız bırakıldı (önceki notta 3–4 kopya yığınıyla basamak atlıyordu) ve yerleştirme önerisine alınmadı.
+
+### Kolay listeler (`--zorluk kolay`, hedef %70–85, 100 tohum)
+
+Kolay ayarı: eşlikçi azaltma, bir basamak kolay harita ya da parti seviyesi +1 (Genç 8, Yetişkin 14). Normal ile bir basamak hafif liste
+arasında sık sık uçurum var (ör. Mavi Kadim 1 Kadim + 1 Yetişkin + 3 Genç %93, 1 Kadim + 2 Yetişkin %69); o satırlarda harita ya da
+seviye kullanıldı.
+
+| Ejderha | Kolay liste | Harita / seviye | F | W | Ort | Ort. tur | Hedef |
+|---|---|---|---:|---:|---:|---|---|
+| Yavru (8 aile) | yalnız ejderha (= Normal) | satırın haritası, 3 | — | — | 99–100% | — | aralık üstü (Yavru ayarlanmaz) |
+| Kara Genç/Yetişkin/Kadim | yalnız ejderha (= Normal) | k29-batak-kamp | 100% | 100% | **100%** | — | aralık üstü (Kara ayarsız) |
+| Mavi Genç | 1 Genç + 4 Yavru (= Normal) | k29-col-sutun-harabesi | 83% | 78% | **81%** | 6.5/6.7 | ✓ |
+| Mavi Yetişkin | 1 Yetişkin + 3 Genç (= Normal) | col, seviye 14 | 78% | 72% | **75%** | 7.5/7.5 | ✓ |
+| Mavi Kadim | 1 Kadim + 2 Yetişkin | col | 65% | 72% | **69%** | 8.4/8.1 | gürültü payı (−1) |
+| Yeşil Genç | 2 Genç + 2 Yavru (= Normal) | orman | 79% | 77% | **78%** | 6.5/6.7 | ✓ (RENKLI-KADIM-DENGE Normal ölçümü) |
+| Yeşil Yetişkin | 2 Yetişkin + 2 Yavru | orman | 81% | 81% | **81%** | 6.4/6.5 | ✓ |
+| Yeşil Kadim | 1 Kadim + 1 Yetişkin + 2 Genç | orman | 82% | 83% | **83%** | 6.5/6.5 | ✓ |
+| Kızıl Genç | 1 Genç + 2 Yavru (= Normal) | volkan, seviye 8 | 82% | 87% | **85%** | 6.2/6.3 | ✓ |
+| Kızıl Yetişkin | 1 Yetişkin + 3 Yavru | volkan | 72% | 72% | **72%** | 7.9/8.4 | ✓ |
+| Kızıl Kadim | 1 Kadim + 1 Genç | volkan | 69% | 72% | **71%** | 11.3/11.1 | ✓ |
+| Beyaz Genç | 1 Genç + 4 Yavru | k29-buzul-kamp | 69% | 86% | **78%** | 6.2/6.2 | ✓ |
+| Beyaz Yetişkin | 1 Yetişkin + 1 Genç + 1 Yavru | k29-buzul-kamp | 80% | 85% | **83%** | 6.7/6.7 | ✓ |
+| Beyaz Kadim | 1 Kadim + 1 Yetişkin + 1 Genç | k29-buzul-tapinak | 65% | 77% | **71%** | 7.9/7.8 | ✓ |
+| Pirinç Genç | 2 Genç | col, seviye 8 | 75% | 81% | **78%** | 13.7/13.4 | ✓ |
+| Pirinç Yetişkin | 1 Yetişkin + 3 Genç | col | 74% | 73% | **74%** | 16.7/16.0 | ✓ |
+| Pirinç Kadim | yalnız Kadim | col | 80% | 90% | **85%** | 14.1/12.0 | ✓ |
+| Bronz Genç | 1 Genç + 5 Yavru (= Normal) | k36-iskele | 83% | 80% | **82%** | 6.4/6.2 | ✓ (RENKLI-KADIM-DENGE Normal ölçümü) |
+| Bronz Yetişkin | 2 Yetişkin (= Normal) | k36-iskele, seviye 14 | 75% | 68% | **72%** | 5.4/5.4 | ✓ |
+| Bronz Kadim | 1 Kadim + 1 Yetişkin + 2 Genç (= Normal) | k29-col-gemi-enkazi | 89% | 81% | **85%** | 9.8/10.5 | ✓ |
+| Bakır Genç | 3 Genç + 1 Yavru | k29-dag-nobetci | 84% | 85% z1 | **85%** | 10.3/10.0 | ✓ (3 Genç: %87) |
+| Bakır Yetişkin | 2 Yetişkin (= Normal) | k29-dag-nobetci, seviye 14 | 68% | 70% | **69%** | 7.6/7.1 | gürültü payı (−1) |
+| Bakır Kadim | 1 Kadim + 1 Yetişkin + 1 Genç | k29-dag-nobetci | 79% | 85% | **82%** | 9.5/9.4 | ✓ |
+| Altın Genç | 1 Genç + 3 Yavru (= eski Normal) | k34-kale-onu | 77% | 81% | **79%** | 7.7/7.8 | ✓ (RENKLI-KADIM-DENGE Normal ölçümü) |
+| Altın Yetişkin | yalnız Yetişkin | col | 82% | 81% | **82%** | 5.5/5.6 | ✓ |
+| Altın Kadim | yalnız Kadim | k34-kale-ic-avlu | 69% | 68% | **69%** | 10.5/10.8 | gürültü payı (−1) |
+| Gümüş Genç | 1 Genç + 2 Yavru | k29-buzul-tapinak | 76% | 79% | **78%** | 7.7/8.3 | ✓ |
+| Gümüş Yetişkin | 1 Yetişkin + 3 Yavru | k29-buzul-tapinak | 80% | 79% | **80%** | 8.2/8.6 | ✓ |
+| Gümüş Kadim | yalnız Kadim (= Normal) | k29-buzul-tapinak | 38% | 37% | **38%** | 18.1/17.6 | aralık altı, ulaşılamadı |
+
+Kolay'da aile sırası her yerde tutmuyor (ör. Pirinç Yetişkin %74 < Kadim %85, Bronz Yetişkin %72 < Kadim %85); hepsi aynı %70–85
+bandında, sıra yalnız Normal'de zorunlu tutuldu.
+
+Gümüş Kadim Kolay (40 tohum, yalnız Kadim, eşlikçi zaten yok, seviye zaten 20): Açık Buzul %0 (tur sınırı), Buzul Kampı %28,
+Kayalık %7, Çöl %0 (tur sınırı), Dağ Nöbetçisi %4, Kale Avlusu %33, Orman %39, Kale %2, Mağara %4. Hiçbir haritada aralığa girmiyor;
+Kolay = Normal (%38) kaldı.
+
+Ölçülmeyen Kolay satırları: 8 Yavru satırı (Kolay = Normal liste, Normal ölçümleri geçerli), Kara Genç/Yetişkin/Kadim (Kolay = Normal,
+%100). Yeşil/Bronz/Altın Genç Kolay satırları, aynı liste-harita-seviye RENKLI-KADIM-DENGE'de Normal olarak 100 tohumla ölçüldüğü
+için yeniden çalıştırılmadı.
+
+### Aralık dışı kalanlar ve neden
+
+- **Mavi Genç %74 (Normal):** temaya uyan bütün haritalar Çöl'den kolay (%79–92); tek zor harita Dış Halka (%49) hem temaya uymuyor
+  hem Yetişkin'in %60'ının altına düşüyor. Eşlikçi eklemek de basamak atlıyordu (önceki not). Ayarsız.
+- **Kara Genç/Yetişkin/Kadim %100:** hazırlıksız kolda da %100 (yukarıda); ayarsız, yerleştirme önerisinde yok.
+- **Kızıl Genç %63, Gümüş Genç %64 (Normal):** gürültü payında, kullanıcı kararıyla dokunulmadı.
+- **Gümüş Kadim Kolay %38:** azaltılacak eşlikçi ve yükseltilecek seviye yok; denenen dokuz haritanın en kolayı %39.
+- **Mavi Kadim, Bakır Yetişkin, Altın Kadim Kolay %69:** 100 tohumda gürültü payı içinde (bir basamak hafifi Mavi Kadim'de %93,
+  Bakır Yetişkin'de 1 Yetişkin + 2 Genç %94 (40 t.), Altın Kadim'de Çöl %49 / Dağ Karakolu %69 / Kale Avlusu %74 (40 t.)).
+
+### Yerleştirme önerisi (yalnız öneri; hiçbir haritaya ya da Serüven düğümüne yerleştirilmedi)
+
+- **Bronz:** Genç → İskele (`k36-iskele`, Normal ölçümü 1 Genç + 5 Yavru %82; daha zor istenirse Dış Halka %65), Yetişkin → Liman
+  Meydanı (Liman yerleşimi; sim senaryosu yok, ölçülmedi), Kadim → açık deniz ya da gemi haritası (`harita/deniz` Ada ve Gemi;
+  sim senaryosu yok). V2 deniz haritaları gelince yeniden ölçülmeli.
+- **Kara:** öneri yok (aralığa girmiyor).
+
 ## Not: RENKLI-KADIM-DENGE (2026-12-10, kural sürümü değişmedi) — SRD renkli/metalik ejderha boss satırları, önce/sonra
 
 Komut (her satır): `npm run sim:boss -- 100 --boss <kimlik> --partiler k18-fighter,k18-wizard --kol hazırlıklı --zorluk normal`
@@ -10,7 +120,7 @@ Komut (her satır): `npm run sim:boss -- 100 --boss <kimlik> --partiler k18-figh
 100 tohum. zN = tur sınırına takılan savaş (yenilgi sayılır). Hedef: Yavru ≥ %70 (ayarlanmaz), Genç %65–70, Yetişkin %50–65,
 Kadim %30–50; aile içinde Yavru ≥ Genç ≥ Yetişkin ≥ Kadim. Parti seviyeleri 3/7/13/20 (DENGE'de ejderha eşlemesi yoktu; gem
 hatlarının 5–7/10–12/15/20 aralığına yakın, Kadim için seviye sınırı 20). Ayar yalnız aynı ailenin ejderhalarıyla eşlikçi
-ve harita seçimiyle; SRD verisi, efsanevi veri ve mekanik değişmedi. Kolay liste = yalnız ejderha (ayarsız taban, ölçülmedi). Ölçümler kural sürümü 131 üstünde (birlesik'e girerken 132–134 gem/v2 işleri geldi; renkli ejderhalara dokunmuyorlar, yeniden ölçülmedi).
+ve harita seçimiyle; SRD verisi, efsanevi veri ve mekanik değişmedi. Kolay liste = yalnız ejderha (ayarsız taban, ölçülmedi; RENKLI-KADIM-DENGE-2'de ayarlandı). Ölçümler kural sürümü 131 üstünde (birlesik'e girerken 132–134 gem/v2 işleri geldi; renkli ejderhalara dokunmuyorlar, yeniden ölçülmedi).
 
 | Ejderha | Sv | Harita | Önce F / W / ort (50 t.) | Sonra F | Sonra W | Sonra ort | Ort. tur | Ek kadro (Normal) | Hedef |
 |---|---:|---|---|---:|---:|---:|---|---|---|
