@@ -2,6 +2,44 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## LAV-ANIM-1: görsele çizilmiş lavın animasyonu (2026-12-10; yalnız görünüm, kural ve kayıt sürümü değişmedi, savaş motoru yok)
+
+- **Maske:** `npm run lav-maske -- <harita kimliği>` (ya da `--kaynak <klasör>` bağlanmamış görseller için) harita görselinden
+  HSV ile lav maskesi çıkarır (çekirdek `src/map/lavMask.ts`, parametreler `data/lav-maske.json`): çekirdek bant turuncu-kırmızı,
+  doygunluk ≥ 0,88 (aydınlık taş zemin 0,73–0,78, lav 0,96–1,0: ayıran ölçü doygunluk), açma (ince rün çizgisi, kırmızı ışın),
+  alan eşiği (%0,25: kıvılcım, meşale alevi), gevşek bant (sıcak sarı çekirdek, koyu kabuk) yalnız tohumdan 4 px jeodezik
+  büyümeyle (lava değen mangal alevi ve altın eklenmez), kapama, yumuşatma. Çıktı `public/maps/<bolge>/maske/<ad>-lav.webp`
+  (768 px en, alfa), kontrol `harita/<bolge>/onizleme/<ad>-lav-maske.png`. Elle düzeltme `harita/<bolge>/duzeltme/<ad>-lav-maske.png`
+  (beyaz = lav) varsa o kullanılır, betik oraya yazmaz. Test yalnız sentetik piksel dizisiyle (`src/map/lavMask.test.ts`).
+- **Şema:** varyant `effects` listesinde yeni öğe türü `{ "kind": "lav", intensity, speed?, ember?, smoke?, maske? }` (`type` yok;
+  `LavaEffect`, `MapEffectEntry`, doğrulama `effectErrors`, tuval efektleri `canvasEffects`). Altı lav haritasına eklendi (Lav
+  Adaları iki varyant, dört Volkan sefer haritası, Lav Salonu; üreticiler `scripts/sefer-haritalar.py`, `scripts/derinlikler-haritalar.py`
+  de yazar); mevcut `lavaGlow`/`sparks` kaldı.
+  Oyundaki görsellerde maske kapsaması: Lav Adaları %58,9, demirhane %25,3, köprü %19,0, portal salonu %37,8, tapınak %26,3,
+  Lav Salonu %8,7 (DERINLIKLER-BAGLA'nın v2 görseli; birleşik dalı merge edildikten sonra yeniden üretildi, yalnız lav nehri).
+- **Çizim yolu kararı (ölçümle):** görevdeki CSS planı (maskeli iki görsel kopyası + parıltı + duman, `mask-image` ve `mix-blend-mode`,
+  tam çözünürlük) başsız Chromium'da 1280 px sahnede 60 → 15 kare/sn düşürdü (ana iş 1,6 ms/kare: maliyet kompozitlemede; GPU
+  bayraklı denemede 10 kare/sn; akış kopyaları kaldırılınca 38–49). Yerine tek tuval `src/ui/lava/LavaLayer.tsx` (tembel parça):
+  480 px en, ≤ 20 kare/sn, maskeli görsel kopyası iki kez zıt yönde kayar (biri toplanır), turuncu parıltı nabzı (5,5 sn), isteğe
+  bağlı gri duman (HAVA sis dokusunun gri kopyası), hepsi maskeyle kırpılır (destination-in), üstüne 40 kıvılcım (maske içinden
+  tohumlu noktalar, `src/ui/lava/lavaEmbers.ts`); tuval görselin üstüne `mix-blend-mode: screen` ile tek katman (yalnız aydınlatır,
+  alttaki keskin çizimi örtmez; normal karışımla düşük çözünürlüklü kopya çizimi bulanıklaştırıyordu). Opaklıklar 0,18 / 0,12 /
+  parıltı 0,25 × yoğunluk; duman 0,06.
+- **Ölçüm** (`node scripts/lav-olcum.mjs --harita volkan-boss`, önizleme sayfası, %63 kapsama, en kötü durum): masaüstü 60,2 fps
+  (ana iş 0,93 ms/kare, lavsız 0,16), 4× CPU 60,2 fps (ana iş 4,73 ms/kare, lavsız 1,22; çizilen kare başına ≈ 10 ms).
+  Gerçek savaş ekranı (`node scripts/lav-e2e.mjs`, Lav Adaları): masaüstü 60,3 fps, 4× CPU 57,4 fps.
+- **Kapılar:** Harita efektleri ve Efekt animasyonu ayarı açık, hareketi azalt kapalıyken çizilir; sekme gizliyken durur; zayıf
+  cihazda (`hardwareConcurrency` ≤ 4 ya da `deviceMemory` ≤ 4) kıvılcım yarıya; işaretçi olayı yok; mini harita çizmez. Yerleşim
+  renk filtresi (`mapFilter`) tuvale de uygulanır. Uçtan uca: `node scripts/lav-e2e.mjs` (çizim, değişim, katman sırası, ayar
+  kapalı ve hareketi azalt'ta yok).
+- **v2 görselleri (bağlanmadı; VOLKAN-V2-GORSEL):** `npm run lav-maske -- --kaynak <assets-ham/harita-v2/volkan>` →
+  `public/_onizleme-lav/` (git dışı) + kontrol `harita/belgeler/LAV-MASKE/`, önizleme `/onizleme-lav.html?harita=<ad>`.
+  Kapsama: boss (Lav Gölü görseli) %63,2, demirhane %15,8, hazine %18,8, köprü %14,9, portal salonu %18,9, tapınak %11,1.
+  Hazine: merkezdeki turuncu rün çemberi lav sayılmıyor. Tapınak: sekizgen çukurdaki lav sayılıyor, kırmızı ışınlar ve sol alttaki
+  rün çemberi sayılmıyor. Demirhane: kazanın içindeki erimiş metal lav sayılıyor (öneri: kalsın, aynı akış ve parıltı uygun;
+  istenmezse elle düzeltme), altın külçeler sayılmıyor. Boss görselinin üst köşelerindeki çok koyu bordo kabuk dışarıda (doygunluk
+  ve parlaklık eşiği altı; elle düzeltmeyle eklenebilir).
+- **Kapsam dışı (not):** meşale/ocak titremesi, su/zehir/buz genellemesi (SIVI-ANIM-2), v2 görsellerin haritaya bağlanması.
 ## ARENA-SEYIRCI: Gladyatör Arenası tribün seyircisi (2026-12-10; yalnız görünüm, kural ve kayıt sürümü değişmedi)
 
 - **Kesim:** dört 4×8 macenta sayfa (kadın/erkek × ön/arka, 1449×2576, 128 kare; kaynak depo dışı `assets-ham/harita-v2/dag/`)

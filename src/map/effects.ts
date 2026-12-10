@@ -128,6 +128,50 @@ export function effectPoints(e: MapEffect, mirrored: boolean): Array<{ x: number
   return (e.points ?? []).map(([x = 0, y = 0]) => ({ x: mirrored ? IMAGE_W - x : x, y }));
 }
 
+/**
+ * Görev LAV-ANIM-1 (yalnız görünüm): görsele çizilmiş lavın animasyonu. Varyantın `effects` listesinde `kind: "lav"`
+ * (tuval efektlerinden ayrı; `type` taşımaz): `intensity` 0–1 (akış ve parıltı opaklığı), `speed` hız çarpanı (0–5),
+ * `ember` kıvılcım sayısı (0–60; yoksa 40), `smoke` duman opaklığı (0–1; yoksa 0), `maske` maske yolu (public/ altında;
+ * yoksa görselin yanındaki `maske/<ad>-lav.webp`, `npm run lav-maske`). Çizim `src/ui/lava/LavaLayer.tsx`.
+ */
+export interface LavaEffect {
+  kind: 'lav';
+  /** Tuval efekti değil (tür alanı yok). */
+  type?: undefined;
+  intensity: number;
+  speed?: number;
+  ember?: number;
+  smoke?: number;
+  maske?: string;
+}
+export type MapEffectEntry = MapEffect | LavaEffect;
+export const MAX_EMBERS = 60;
+export const DEFAULT_EMBERS = 40;
+
+export const isLavaEffect = (e: MapEffectEntry): e is LavaEffect => (e as LavaEffect).kind === 'lav';
+/** Tuvalde çizilen efektler (lav hariç). */
+export const canvasEffects = (es: readonly MapEffectEntry[]): MapEffect[] => es.filter((e): e is MapEffect => !isLavaEffect(e));
+/** Varyantın lav efekti (ilki). */
+export const lavaEffectOf = (es: readonly MapEffectEntry[]): LavaEffect | undefined => es.find(isLavaEffect);
+/** Lav maskesinin yolu: `maske` ya da görsel `maps/<bolge>/<ad>.webp` → `maps/<bolge>/maske/<ad>-lav.webp`. */
+export function lavaMaskPath(e: LavaEffect, image: string): string {
+  if (e.maske) return e.maske;
+  const i = image.lastIndexOf('/');
+  return `${image.slice(0, i + 1)}maske/${image.slice(i + 1).replace(/\.[^.]+$/, '')}-lav.webp`;
+}
+
+function lavaErrors(x: Record<string, unknown>, at: string): string[] {
+  const errors: string[] = [];
+  const num = (v: unknown, lo: number, hi: number) => typeof v === 'number' && v >= lo && v <= hi;
+  if (!num(x.intensity, 0, 1)) errors.push(`${at}: yoğunluk 0–1 arası sayı olmalı`);
+  if (x.speed !== undefined && !(num(x.speed, 0, 5) && (x.speed as number) > 0)) errors.push(`${at}: hız 0–5 arası sayı olmalı`);
+  if (x.ember !== undefined && !(num(x.ember, 0, MAX_EMBERS) && Number.isInteger(x.ember))) errors.push(`${at}: ember 0–${MAX_EMBERS} tam sayı olmalı`);
+  if (x.smoke !== undefined && !num(x.smoke, 0, 1)) errors.push(`${at}: smoke 0–1 olmalı`);
+  if (x.maske !== undefined && typeof x.maske !== 'string') errors.push(`${at}: maske yol olmalı`);
+  for (const k of Object.keys(x)) if (!['kind', 'intensity', 'speed', 'ember', 'smoke', 'maske'].includes(k)) errors.push(`${at}: lavda bilinmeyen alan "${k}"`);
+  return errors;
+}
+
 /** JSON'daki efekt listesinin hataları (boşsa geçerli). */
 export function effectErrors(raw: unknown, where: string): string[] {
   if (raw === undefined) return [];
@@ -137,6 +181,11 @@ export function effectErrors(raw: unknown, where: string): string[] {
     const at = `${where} efekt ${i + 1}`;
     if (typeof e !== 'object' || e === null) { errors.push(`${at}: nesne olmalı`); return; }
     const x = e as Record<string, unknown>;
+    if (x.kind !== undefined) {
+      if (x.kind === 'lav') errors.push(...lavaErrors(x, at));
+      else errors.push(`${at}: bilinmeyen kind "${String(x.kind)}"`);
+      return;
+    }
     if (!(EFFECT_TYPES as readonly string[]).includes(String(x.type))) errors.push(`${at}: bilinmeyen tür "${String(x.type)}"`);
     if (typeof x.intensity !== 'number' || x.intensity < 0 || x.intensity > 1) errors.push(`${at}: yoğunluk 0–1 arası sayı olmalı`);
     if (x.color !== undefined && !/^#[0-9a-f]{6}$/i.test(String(x.color))) errors.push(`${at}: renk "#rrggbb" olmalı`);

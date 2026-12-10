@@ -1,0 +1,26 @@
+{
+  "volkan-boss": {
+    "kapsama": 63.2,
+    "elle": false
+  },
+  "volkan-demirhane": {
+    "kapsama": 15.8,
+    "elle": false
+  },
+  "volkan-hazine": {
+    "kapsama": 18.8,
+    "elle": false
+  },
+  "volkan-kopru": {
+    "kapsama": 14.9,
+    "elle": false
+  },
+  "volkan-portal-salonu": {
+    "kapsama": 18.9,
+    "elle": false
+  },
+  "volkan-tapinak": {
+    "kapsama": 11.1,
+    "elle": false
+  }
+}

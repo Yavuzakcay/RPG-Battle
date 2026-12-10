@@ -8,7 +8,7 @@ import dikeyData from '../../data/dikey.json';
 import { environments } from '../data';
 import { neighbors, type GridSize, type Offset } from '../rules/hex';
 import { TERRAIN, isSafeStart, terrainOf, type TerrainType } from './terrain';
-import { effectErrors, type MapEffect } from './effects';
+import { effectErrors, type MapEffectEntry } from './effects';
 import type { SeyirciAlani } from '../ui/arena/seyirciPlan';
 
 /** Standart ızgara: 15 sütun × 7 satır (Klasik haritalar; ekran penceresi bu boyutta). */
@@ -39,7 +39,7 @@ export interface MapVariant {
   environmentId?: string;
   rules: MapRuleData[];
   /** Hareketli görsel katman (Adım 10c); kurallara dokunmaz. */
-  effects?: MapEffect[];
+  effects?: MapEffectEntry[];
   /**
    * Varyantın kendi düzeni (Dağ yaz/kış gibi): verilirse haritanınkini ezer. Aynalama
    * varyantın kendi zemini ve başlangıç bölgeleriyle yapılır.

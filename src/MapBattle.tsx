@@ -201,6 +201,8 @@ const DismountPicker = lazy(() => import('./ui/DismountPicker'));
 const EffectsLayer = lazy(() => import('./ui/EffectsLayer'));
 // HAVA-H1: Game Master'ın seçtiği hava katmanı (yalnız görsel; tembel parça).
 const WeatherLayer = lazy(() => import('./ui/weather/WeatherLayer'));
+// Görev LAV-ANIM-1: görsele çizilmiş lavın animasyonu (yalnız görsel; tembel parça).
+const LavaLayer = lazy(() => import('./ui/lava/LavaLayer'));
 /** ARENA-SEYIRCI: tribün seyircileri (yalnız `seyirci` alanlı haritada yüklenir). */
 const SeyirciLayer = lazy(() => import('./ui/arena/SeyirciLayer'));
 // Savaş sonu efekti (Görev U): yalnızca savaş bu ekranda bitince yüklenir.
@@ -250,6 +252,7 @@ import { havaOn } from './battle/havaSurum';
 import { weatherMask } from './ui/weather/weatherMask';
 import { SIMSEK_NOTU } from './battle/havaTur';
 import { withOldWeatherEffects } from './map/havaEski';
+import { canvasEffects, lavaEffectOf } from './map/effects';
 
 /** Görev OD1B: düşman HP görünürlüğü tek çözücüden (`ui/hpVisibility`). */
 const enemyHpFraction = hpFraction;
@@ -990,6 +993,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   // Görev HAVA-H3: 125+ savaşta haritanın hava efektleri çizilmez (hava Game Master'ın seçimi); 124 ve altında eski yerlerinde.
   const mapEffects = useMemo(() => (!variant || !state.map ? [] : havaOn(state) ? variant.effects ?? [] : withOldWeatherEffects(state.map.id, variant.id, variant.effects ?? [])),
     [variant, state.map?.id, state.kuralSurumu]);
+  const canvasFx = useMemo(() => canvasEffects(mapEffects), [mapEffects]);
+  const lavaFx = useMemo(() => lavaEffectOf(mapEffects), [mapEffects]);
   // Görev HAVA-H3-EK: hava görseli tavan altındaki altıgenlerde çizilmez (mekanikle aynı kural).
   const wMask = useMemo(() => weatherMask(state), [state.map?.id, state.map?.variantId, state.map?.weather, state.map?.weatherIndoor, state.kuralSurumu]);
   const [fxOn, setFxOn] = useEffectsSetting();
@@ -2263,9 +2268,15 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
               animate={seyirciAnimasyonu({ spriteAnim, reduceMotion, tabHidden })} />
           </Suspense>
         )}
+        {state.map && variant && lavaFx && fxOn && spriteAnim && !reduceMotion && (
+          <Suspense fallback={null}>
+            <LavaLayer effect={lavaFx} image={variant.image} base={BASE} mirrored={state.map.mirrored} running={!tabHidden}
+              filter={props.mapFilter && mapTint ? props.mapFilter : undefined} />
+          </Suspense>
+        )}
         {state.map && variant && (
           <Suspense fallback={null}>
-            <EffectsLayer effects={mapEffects} tiles={state.map.tiles} mirrored={state.map.mirrored} enabled={fxOn} density={fxDensity} />
+            <EffectsLayer effects={canvasFx} tiles={state.map.tiles} mirrored={state.map.mirrored} enabled={fxOn} density={fxDensity} />
           </Suspense>
         )}
         {state.map?.weather && wMask !== 'none' && (

@@ -127,5 +127,5 @@ write('derinlikler-lav-salonu','Lav Salonu','Lava Hall','21x11','volkan-lav',
            {"id":"lav-kapisi","kind":"door","at":o1(21,6),"state":"open","bayrak":"mora-oldu"}],
   goals=veya('lav',reach('lav-bati',b1([(2,5),(2,6),(3,5),(3,6),(4,5),(4,6)]))),
   note="DERINLIKLER-BAGLA (v2): ortada lav akıntısı (sütun 10–12), üç köprü (satır 3 ve 9 sağlam, 6 yıkık: moloz). Batı kapısı (2,5–2,6) volkan tüneli. Doğu rün duvarındaki gizli kapı (21,6) Maden Ocağı'nın sol üst mağara ağzına çıkar; yalnız `mora-oldu` bayrağıyla görünür ve geçilir. Parti doğuda (rün çemberi, mangallar) başlar. Hedef VEYA: düşmanları yen ya da herkes batı kapısına.",
-  rules=[TRAP]+LAVA,effects=[{"type":"lavaGlow","intensity":0.6},{"type":"sparks","intensity":0.5},{"type":"heatHaze","intensity":0.4}],
+  rules=[TRAP]+LAVA,effects=[{"kind":"lav","intensity":0.8,"speed":1,"ember":40,"smoke":0.06},{"type":"lavaGlow","intensity":0.6},{"type":"sparks","intensity":0.5},{"type":"heatHaze","intensity":0.4}],
   zoneNote="DERINLIKLER-BAGLA: parti girişin yanında, düşmanlar karşı tarafta (v2 görseli).")
