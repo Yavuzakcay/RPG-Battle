@@ -28,7 +28,6 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 5. **Doğrulama:** 144 savaşlık tarama (B1 ile aynı) dönüşüm öncesi ağaçla karşılaştırıldı; hızlı regresyonlar ve dokunulan modüllerin
    testleri. Sonuçlar PR açıklamasında.
 
-## V2-HARITA B1: ızgara ölçeğinin tek dönüşüm noktası `hexScale.ts` (Aşama 1B, PR-B1; 2026-12-10; davranış, kural sürümü 130 ve kayıt sürümü 37 değişmedi)
 ## V2-HARITA B1: ızgara ölçeğinin tek dönüşüm noktası `hexScale.ts` (Aşama 1B, PR-B1; 2026-12-10; davranış, kural sürümü ve kayıt sürümü (37) değişmedi)
 
 1. **Kaynak belge önceliği:** `V2-KUYRUK.md` (Bölüm 2B) ile `V2-HEX-IZGARA-GOREV.md` çelişirse kuyruk kazanır: ince ızgara (≈3 ft) bu işte,
