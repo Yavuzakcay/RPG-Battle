@@ -13,9 +13,12 @@ import { mechanicsAt } from './spellVersion';
 import { ruleVersion } from './ruleVersion';
 import { spells, type Spell } from '../data';
 import type { BattleEvent, BattleState, Combatant, SpellZone } from './types';
+import { hexToFt, withinFt } from '../rules/hexScale';
 
-/** Işıklar arası bağ: "within 20 feet of another light" (4 altıgen). */
-export const DANCE_LINK_HEXES = 4;
+/** Işıklar arası bağ: "within 20 feet of another light" (ft; altıgene `withinFt` ile, 5 ft ızgarada 4 altıgen). */
+export const DANCE_LINK_FT = 20;
+/** İki ışık bağ mesafesinde mi (`DANCE_LINK_FT` içinde). */
+export const danceLinked = (a: Offset, b: Offset, state: Pick<BattleState, 'hexFeet'> | null): boolean => withinFt(distance(a, b), DANCE_LINK_FT, state);
 export const DANCE_COMBINED = 'birlesik';
 
 const sizeOf = (state: BattleState) => ({ cols: state.map?.tiles[0]?.length ?? 0, rows: state.map?.tiles.length ?? 0 });
@@ -39,11 +42,11 @@ export function danceProblem(state: BattleState, actor: Combatant, spell: Spell,
   for (const [i, p] of points.entries()) {
     if (!isInside(p, size)) return `${spell.name}: ışık harita dışında.`;
     if (points.some((q, j) => j < i && sameHex(p, q))) return `${spell.name}: iki ışık aynı altıgende olamaz.`;
-    if (!actor.pos || distance(actor.pos, p) * 5 > spell.rangeFt) return `${spell.name}: ışık menzil dışında (${spell.rangeFt} ft).`;
+    if (!actor.pos || hexToFt(distance(actor.pos, p), state) > spell.rangeFt) return `${spell.name}: ışık menzil dışında (${spell.rangeFt} ft).`;
   }
   if (points.length > 1) {
-    const loose = points.find((p) => !points.some((q) => !sameHex(p, q) && distance(p, q) <= DANCE_LINK_HEXES));
-    if (loose) return `${spell.name}: her ışık başka bir ışığın ${DANCE_LINK_HEXES * 5} ft içinde olmalı.`;
+    const loose = points.find((p) => !points.some((q) => !sameHex(p, q) && danceLinked(p, q, state)));
+    if (loose) return `${spell.name}: her ışık başka bir ışığın ${DANCE_LINK_FT} ft içinde olmalı.`;
   }
   return null;
 }
@@ -54,8 +57,8 @@ export function danceAddProblem(state: BattleState, actor: Combatant, spell: Spe
   if (points.length >= max) return combined ? `${spell.name}: birleşik biçim tek ışıktır.` : `${spell.name}: en çok ${max} ışık.`;
   const why = danceProblem(state, actor, spell, [...points, h], combined);
   // Bağ kuralı: yeni nokta seçilmişlerden birine 20 ft içinde değilse hemen söylenir (ilk nokta serbest).
-  return why && !why.includes(`${DANCE_LINK_HEXES * 5} ft`) ? why
-    : points.length && !points.some((q) => distance(q, h) <= DANCE_LINK_HEXES) ? `${spell.name}: her ışık başka bir ışığın ${DANCE_LINK_HEXES * 5} ft içinde olmalı.` : null;
+  return why && !why.includes(`${DANCE_LINK_FT} ft`) ? why
+    : points.length && !points.some((q) => danceLinked(q, h, state)) ? `${spell.name}: her ışık başka bir ışığın ${DANCE_LINK_FT} ft içinde olmalı.` : null;
 }
 
 /**
@@ -68,13 +71,13 @@ export function danceMoveHexes(state: BattleState, actor: Combatant, spell: Spel
   let next: Offset[];
   if (points?.length) {
     if (points.length !== old.length) return `${spell.name}: ${old.length} ışığın her biri için yeni yer seç.`;
-    const far = points.findIndex((p, i) => distance(old[i] as Offset, p) * 5 > ft);
+    const far = points.findIndex((p, i) => hexToFt(distance(old[i] as Offset, p), state) > ft);
     if (far >= 0) return `${spell.name}: ışık en çok ${ft} ft taşınır.`;
     next = points;
   } else {
     const from = old[0];
     if (!to || !from) return `${spell.name}: taşımak için bir altıgen seç.`;
-    if (distance(from, to) * 5 > ft) return `${spell.name}: ışık en çok ${ft} ft taşınır.`;
+    if (hexToFt(distance(from, to), state) > ft) return `${spell.name}: ışık en çok ${ft} ft taşınır.`;
     // Eksenel öteleme (biçim korunur; `shiftZoneEvents` ile aynı).
     const a = offsetToAxial(from); const b = offsetToAxial(to);
     next = old.map((h) => { const x = offsetToAxial(h); return axialToOffset({ q: x.q + b.q - a.q, r: x.r + b.r - a.r }); });
@@ -90,7 +93,7 @@ export function danceCleanupEvents(state: BattleState): BattleEvent[] {
     const sp = spells.find((s) => s.id === z.spellId);
     if (!danceMax(state, sp) || !sp) continue;
     const caster = state.combatants[z.casterId];
-    const keep = caster?.pos ? z.hexes.filter((h) => distance(caster.pos as Offset, h) * 5 <= sp.rangeFt) : [];
+    const keep = caster?.pos ? z.hexes.filter((h) => hexToFt(distance(caster.pos as Offset, h), state) <= sp.rangeFt) : [];
     if (keep.length === z.hexes.length) continue;
     out.push(keep.length ? { type: 'zone_moved', zoneId: z.id, hexes: keep, center: keep[0] } : { type: 'zone_ended', zoneId: z.id, name: z.name, reason: 'expired' });
   }

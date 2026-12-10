@@ -13,7 +13,11 @@ import { HAVA_VERSION } from './havaSurum';
 import { withOldWeatherRules } from '../map/havaEski';
 
 export type RuleParamType = 'int' | 'dice' | 'dir';
-export interface RuleParamSpec { key: string; type: RuleParamType; min?: number; max?: number; tr: string; en: string }
+/**
+ * Görev V2-HARITA B2: mesafe parametreleri ft (`…Ft`, `step` 5 arayüz adımı); eski kayıtların `map.ruleParams`ında eski
+ * altıgen anahtarı (`radius`, `…Hexes`) kalabilir, okuyan kod `dataHexes(kural, '<ft>', durum, '<eski>')` ile o kazanır.
+ */
+export interface RuleParamSpec { key: string; type: RuleParamType; min?: number; max?: number; step?: number; tr: string; en: string }
 export interface RuleControlSpec { tr: string; en: string; default?: boolean; params: RuleParamSpec[];
   /** Kuyruk 24c: harita bağımsız mekanik (her haritada; değerler `defaults` + parametreler; `surum` gereken kural sürümü). */
   global?: boolean; surum?: number; defaults?: Record<string, RuleParamValue>;

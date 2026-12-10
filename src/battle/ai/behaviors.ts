@@ -20,6 +20,7 @@ import type { BattleState, Combatant, Command } from '../types';
 import { registerAction, type AiHelpers } from './actions';
 import { difficultyOf } from './evaluate';
 import { playerThrowObject, throwProblem } from '../objectMotion';
+import { adjacentFt, ftToHex, hexToFt, withinFt } from '../../rules/hexScale';
 
 const sizeOf = (s: BattleState) => ({ cols: s.map?.tiles[0]?.length ?? 0, rows: s.map?.tiles.length ?? 0 });
 const free = (s: BattleState, h: Offset, self?: string) => !occupantAt(s, h, self) && terrainAt(s, h).movement !== 'blocked';
@@ -45,12 +46,12 @@ export function mindCands(s: BattleState, a: Combatant, h: AiHelpers, bonus: boo
   for (const key of featureKeys(a, 'imza:imza_bilge/mind-')) {
     const spec = IMZA_SPECS[key];
     if (!spec || (spec.tur === 'bonus') !== bonus) continue;
-    const range = Math.floor(Number(spec.menzilFt ?? 30) / 5);
+    const range = Math.floor(ftToHex(Number(spec.menzilFt ?? 30), s));
     const foes = h.foes.filter((f) => f.pos && a.pos && distance(a.pos, f.pos) <= range).slice(0, 3);
     const cmd = (extra: Partial<Extract<Command, { type: 'use_feature' }>>): Command => ({ type: 'use_feature', actorId: a.id, feature: key, ...extra });
     if (spec.ozel === 'zihin') {
       for (const f of foes) {
-        if (spec.kip === 'free') for (const to of shoveSpots(s, f, Math.floor((spec.mesafe ?? 20) / 5), h)) out.push(cmd({ targetId: f.id, to }));
+        if (spec.kip === 'free') for (const to of shoveSpots(s, f, Math.floor(ftToHex(spec.mesafe ?? 20, s)), h)) out.push(cmd({ targetId: f.id, to }));
         else out.push(cmd({ targetId: f.id }));
       }
     } else if (spec.ozel === 'zihinNesne') {
@@ -72,7 +73,7 @@ export function roadStepCands(s: BattleState, a: Combatant, h: AiHelpers): Comma
   const key = featureKeys(a, 'imza:imza_hizir/road-step')[0];
   if (!key) return [];
   return h.allies.concat(Object.values(s.combatants).filter((c) => c.side === a.side && c.hp <= 0 && c.life === 'dying'))
-    .filter((c) => c.id !== a.id && c.pos && a.pos && distance(c.pos, a.pos) <= 12 && (c.hp <= 0 || c.hp <= c.maxHp * 0.5))
+    .filter((c) => c.id !== a.id && c.pos && a.pos && withinFt(distance(c.pos, a.pos), 60, s) && (c.hp <= 0 || c.hp <= c.maxHp * 0.5))
     .sort((x, y) => x.hp - y.hp).slice(0, 2)
     .map((c) => ({ type: 'use_feature', actorId: a.id, feature: key, targetId: c.id }) as Command);
 }
@@ -80,7 +81,7 @@ export function roadStepCands(s: BattleState, a: Combatant, h: AiHelpers): Comma
 /** Işınlanma kaçışı (özellikler): Cloud's Jaunt (bonus), Blink Steps (serbest). Yarı canın altında ve bitişikte düşman varken. */
 export function teleportEscapeCands(s: BattleState, a: Combatant, h: AiHelpers): Command[] {
   if (!s.map || !a.pos || a.hp >= a.maxHp / 2) return [];
-  if (!h.foes.some((f) => f.pos && distance(f.pos, a.pos as Offset) <= 1)) return [];
+  if (!h.foes.some((f) => f.pos && adjacentFt(distance(f.pos, a.pos as Offset), s))) return [];
   const out: Command[] = [];
   for (const f of a.features ?? []) {
     const eff = f.effect as { kind: string; rangeFt?: number; sight?: boolean };
@@ -88,7 +89,7 @@ export function teleportEscapeCands(s: BattleState, a: Combatant, h: AiHelpers):
     if (f.type === 'bonus' && a.economy.bonus) continue;
     const far = (x: Offset) => Math.min(...h.foes.filter((y) => y.pos).map((y) => distance(x, y.pos as Offset)));
     const hexes = teleportHexes(s, a, { rangeFt: eff.rangeFt ?? 30, sight: eff.sight ?? true })
-      .map((x) => ({ x, d: far(x), r: h.risk(a, x) })).filter((x) => x.d > 1 && x.r < 50)
+      .map((x) => ({ x, d: far(x), r: h.risk(a, x) })).filter((x) => !adjacentFt(x.d, s) && x.r < 50)
       .sort((p, q) => q.d - p.d || p.r - q.r).slice(0, 2);
     for (const { x } of hexes) out.push({ type: 'use_feature', actorId: a.id, feature: f.key, to: x });
   }
@@ -98,7 +99,7 @@ export function teleportEscapeCands(s: BattleState, a: Combatant, h: AiHelpers):
 /** Çarpmalı itme ve yere düşürme: bitişik düşmana İt (eylem; Attack eyleminin bir saldırısı yerine değil, ayrı). */
 export function shoveCands(s: BattleState, a: Combatant, h: AiHelpers): Command[] {
   if (!s.map || !a.pos || !h.canAct || a.civilian) return [];
-  return h.foes.filter((f) => f.pos && distance(f.pos, a.pos as Offset) <= 1).slice(0, 2)
+  return h.foes.filter((f) => f.pos && adjacentFt(distance(f.pos, a.pos as Offset), s)).slice(0, 2)
     .flatMap((f) => [{ type: 'shove', actorId: a.id, targetId: f.id, effect: 'push' }, { type: 'shove', actorId: a.id, targetId: f.id, effect: 'prone' }] as Command[]);
 }
 
@@ -122,7 +123,7 @@ export function itemCands(s: BattleState, a: Combatant, h: AiHelpers): Command[]
     const it = items.find((x) => x.id === id) as { use?: { kind?: string } } | undefined;
     if (it?.use?.kind !== 'heal') continue;
     for (const c of h.allies.concat(Object.values(s.combatants).filter((x) => x.side === a.side && x.life === 'dying'))) {
-      if (!c.pos || !a.pos || distance(c.pos, a.pos) > 1 || c.hp > c.maxHp * 0.5) continue;
+      if (!c.pos || !a.pos || !adjacentFt(distance(c.pos, a.pos), s) || c.hp > c.maxHp * 0.5) continue;
       out.push({ type: 'use_item', actorId: a.id, itemId: id, targetId: c.id });
     }
   }
@@ -157,7 +158,7 @@ function throwCands(s: BattleState, a: Combatant, h: AiHelpers): Command[] {
     for (const f of h.foes.slice(0, 3)) {
       if (!f.pos) continue;
       const p = playerThrowObject(s, a, o.id, f.pos);
-      if ('problem' in p || distance(o.at, f.pos) * 5 > p.range) continue;
+      if ('problem' in p || hexToFt(distance(o.at, f.pos), s) > p.range) continue;
       out.push({ type: 'object_use', actorId: a.id, objectId: o.id, action: 'throw', to: f.pos } as Command);
     }
   }

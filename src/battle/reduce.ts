@@ -43,6 +43,7 @@ import { te99On } from './te99Surum';
 import { karar101On } from './karar101Surum';
 import { syncKarar101 } from './karar101';
 import { sakatlikEffect, sakatlikKaldirPatch, sakatlikPatch } from './sakatlik';
+import { ftToHex, hexToFt, withinFt } from '../rules/hexScale';
 
 /** Yürüyüşün sonundaki düz koşuyu bulur; önceki koşu aynı yönde sürüyorsa üstüne ekler. */
 function runAfter(start: Offset, path: Offset[], before: Combatant['run']): Combatant['run'] {
@@ -83,8 +84,8 @@ export function speedHexes(c: Combatant): number {
   // s. 180 Dash "The increase equals your Speed … If you have a special speed … you can use that speed instead"): bütçe şimdiki
   // hızın (yürüme, uçuş, yüzme, kazma) kendisi + Dash'lerin Dash anında sabitlenen eki (`economy.dashFt`); harcanan hareket
   // (`movementUsed`) ortak düşer. Alan yalnız 101+ savaşın `dashed` olayıyla oluşur; 100 ve altı şimdiki hız × (1 + Dash).
-  if (c.economy.dashFt !== undefined) return Math.floor(ft / 5) + Math.floor(c.economy.dashFt / 5);
-  return Math.floor(ft / 5) * (1 + c.economy.dashes);
+  if (c.economy.dashFt !== undefined) return Math.floor(ftToHex(ft, null)) + Math.floor(ftToHex(c.economy.dashFt, null));
+  return Math.floor(ftToHex(ft, null)) * (1 + c.economy.dashes);
 }
 
 /** KARAR101: Dash'siz hız bütçesi (altıgen): Dash katı (100-) ya da Dash eki (101+) düşülmüş. */
@@ -95,7 +96,7 @@ export function speedHexesNoDash(c: Combatant): number {
 /** KARAR101: Dash anında eklenecek hareket (ft): şimdiki hızın Dash'siz değeri. */
 function dashGainFt(c: Combatant): number {
   const plain = speedHexes({ ...c, economy: { ...c.economy, dashes: 0, dashFt: undefined } });
-  return plain * 5;
+  return hexToFt(plain, null);
 }
 
 const sameAt = (a: Offset, b: Offset) => a.col === b.col && a.row === b.row;
@@ -542,7 +543,7 @@ function dropOnDamage(before: BattleState, after: BattleState, event: BattleEven
     // hasar alınca biter.
     for (const o of Object.values(next.combatants)) {
       if (!o.effects?.some((e) => e.indifferentTo)) continue;
-      const near = o.id === c.id || (o.side === c.side && !!o.pos && !!c.pos && distance(o.pos, c.pos) <= 6);
+      const near = o.id === c.id || (o.side === c.side && !!o.pos && !!c.pos && withinFt(distance(o.pos, c.pos), 30, next));
       if (near) next = dropEffects(next, o.id, (e) => !!e.indifferentTo);
     }
     // Görev WIZARD (Sleep): hasar alan uyanır (hasarla biten süreli durumlar).

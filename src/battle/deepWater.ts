@@ -1,7 +1,7 @@
 /**
  * Kuyruk 24d: çok derin su (harita bağımsız Game Master mekaniği `deepWaterLimit`, kural sürümü 5; `data/derin-su.json`).
  * Derin su altıgeninin (zemin kuralı `deepWater`) en yakın kara altıgenine (derin olmayan, geçilebilir) altıgen uzaklığı
- * eşiği (`threshold`, 3) aşarsa "çok derin": yalnızca yüzme hızı olan (SRD listesi), suda yürüyen (süren etki) ve uçan/havada
+ * eşiği (`thresholdFt`, 15 ft = 5 ft ızgarada 3 altıgen; eski kayıtların Game Master ezmesinde altıgen `threshold`) aşarsa "çok derin": yalnızca yüzme hızı olan (SRD listesi), suda yürüyen (süren etki) ve uçan/havada
  * duran girebilir. Eşik içinde mevcut derin su kuralı (yüzme) aynen. Uzaklık zemin satırlarına göre bir kez hesaplanır ve
  * önbellekte durur (`tile_changed` yeni satır dizisi üretir: yeniden hesaplanır). Yol bulma ve yapay zekâ `moveCostFn`
  * üstünden aynı kuralı kullanır. Saf.
@@ -11,6 +11,7 @@ import data from '../../data/derin-su.json';
 import { neighbors, type Offset } from '../rules/hex';
 import { terrainOf } from '../map/terrain';
 import { globalRule } from './ruleControl';
+import { dataHexes, hexesWithin } from '../rules/hexScale';
 import { groundBound } from './flight';
 import { k73fOn } from './k73fSurum';
 import { yuzmeOn } from './yuzmeSurum';
@@ -55,10 +56,10 @@ export function veryDeepAt(tiles: readonly string[], h: Offset, threshold: numbe
   return (shoreDistances(tiles)[h.row * (tiles[0]?.length ?? 0) + h.col] as number) > threshold;
 }
 
-/** Mekanik açıksa eşik; değilse null. */
+/** Mekanik açıksa eşik (altıgen; veride ft, eski kayıtta altıgen `threshold` kazanır); değilse null. */
 export function deepThreshold(state: BattleState): number | null {
   const r = globalRule(state, 'deepWaterLimit');
-  return r ? (typeof r.threshold === 'number' ? r.threshold : 3) : null;
+  return r ? (dataHexes(r, 'thresholdFt', state, 'threshold') ?? hexesWithin(15, state)) : null;
 }
 
 /**

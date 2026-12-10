@@ -36,6 +36,7 @@ import type { BattleEvent, BattleState, Combatant, MapObject, ObjectAction } fro
 import { sightSenseFt } from './sight';
 import { havaOn } from './havaSurum';
 import { havaArada, havaKapali } from './hava';
+import { hexToFt, adjacentFt, dataHexes, hexesWithin } from '../rules/hexScale';
 
 const num = (v: unknown, d: number): number => (typeof v === 'number' ? v : d);
 const str = (v: unknown, d: string): string => (typeof v === 'string' ? v : d);
@@ -49,8 +50,9 @@ const hexList = (s: BattleState, raw: unknown): Offset[] => (Array.isArray(raw) 
 // Hava: kar yağışı ve sis
 
 export interface Weather { sight: number; disBeyond: number; label: string; snowDifficult: boolean; snow: boolean }
-const SNOW = [null, null, { sight: 6, dis: 3 }, { sight: 3, dis: 1 }];
-const FOG = [null, { sight: 6, dis: 3 }, { sight: 4, dis: 2 }, { sight: 2, dis: 1 }];
+// Görev V2-HARITA B2: şiddet tablosu ft (5 ft ızgarada eski 6/3, 3/1; 6/3, 4/2, 2/1 altıgen); `Weather` altıgen (⌊ft / hexFeet⌋).
+const SNOW = [null, null, { sight: 30, dis: 15 }, { sight: 15, dis: 5 }];
+const FOG = [null, { sight: 30, dis: 15 }, { sight: 20, dis: 10 }, { sight: 10, dis: 5 }];
 
 /** Bu savaştaki kar/sis görüş sınırları (ikisi de varsa sıkı olanı); yoksa null. */
 export function weatherOf(state: BattleState, noFog = false): Weather | null {
@@ -59,8 +61,8 @@ export function weatherOf(state: BattleState, noFog = false): Weather | null {
   const s = snow ? SNOW[Math.max(0, Math.min(3, num(snow.severity, 1)))] : null;
   const f = fog ? FOG[Math.max(1, Math.min(3, num(fog.severity, 1)))] : null;
   if (!s && !f) return null;
-  const sight = Math.min(s?.sight ?? 99, f?.sight ?? 99);
-  const dis = Math.min(s?.dis ?? 99, f?.dis ?? 99);
+  const sight = hexesWithin(Math.min(s?.sight ?? 495, f?.sight ?? 495), state);
+  const dis = hexesWithin(Math.min(s?.dis ?? 495, f?.dis ?? 495), state);
   return { sight, disBeyond: dis, label: s && (!f || s.sight <= f.sight) ? 'Kar yağışı' : 'Sis', snowDifficult: !!snow && num(snow.severity, 1) >= 3, snow: !!s };
 }
 
@@ -86,7 +88,7 @@ export function fogSenses(state: BattleState, o: Combatant, t: Combatant): boole
   if (!o.pos || !t.pos) return false;
   const tremor = isAirborne(t) ? 0 : Math.max(o.senses?.tremorsense ?? 0, ...(o.effects ?? []).map((e) => e.tremorsense ?? 0));
   const ft = Math.max(sightSenseFt(state, o), o.senses?.blindsight ?? 0, o.senses?.truesight ?? 0, tremor);
-  return ft > 0 && distance(o.pos, t.pos) * 5 <= ft;
+  return ft > 0 && hexToFt(distance(o.pos, t.pos), state) <= ft;
 }
 
 /** Şiddetli karda açık kar (.) zorlu zemin (taş dibi hariç). */
@@ -170,7 +172,7 @@ export function wildsTurnStartEvents(state: BattleState, c: Combatant, rng: Rng)
   const gaze = ruleOf(state, 'sentinelGaze');
   if (gaze && c.side === 'party' && !c.civilian && !(c.effects ?? []).some((e) => e.id === 'nobetci-bakis')) {
     const statue = ruleHex(state, gaze.statue);
-    if (distance(c.pos, statue) <= num(gaze.radius, 2)) {
+    if (distance(c.pos, statue) <= (dataHexes(gaze, 'radiusFt', state, 'radius') ?? hexesWithin(10, state))) {
       const ev = saveEffect(c, 'sentinelGaze', 'heykelin parlayan gözü', 'wis', num(gaze.dc, 12), rng);
       out.push(ev);
       if (ev.type === 'map_effect' && !ev.roll?.success) {
@@ -263,7 +265,7 @@ export function executeWildsUse(state: BattleState, actor: Combatant, objectId: 
   const obj = state.map?.objects?.find((o) => o.id === objectId && !o.carriedBy);
   if (!obj || !['plaque', 'boulderPile', 'cauldron', 'brazier'].includes(obj.kind)) return null;
   if (obj.kind === 'brazier' && action !== 'douse') return null;
-  if (!actor.pos || distance(actor.pos, obj.at) > 1) return fail('Nesneye bitişik olmalısın.');
+  if (!actor.pos || !adjacentFt(distance(actor.pos, obj.at), state)) return fail('Nesneye bitişik olmalısın.');
   if (obj.kind === 'plaque' && action === 'read') {
     const r = ruleOf(state, 'sentinelPuzzle');
     if (!r) return fail(OFF);
@@ -344,5 +346,7 @@ export function wildsAfterEvents(before: BattleState, next: BattleState, events:
 export function brazierLights(state: BattleState): Array<{ at: Offset; r: number }> {
   const r = ruleOf(state, 'brazierLight');
   if (!r) return [];
-  return objKind(state, 'brazier').filter((o) => o.state !== 'out').map((o) => ({ at: o.at, r: num(r.radius, 2) }));
+  // Görev V2-HARITA B2: yarıçap ft (`radiusFt`); eski kayıtların `radius` (altıgen) ezmesi kazanır.
+  const rad = dataHexes(r, 'radiusFt', state, 'radius') ?? hexesWithin(10, state);
+  return objKind(state, 'brazier').filter((o) => o.state !== 'out').map((o) => ({ at: o.at, r: rad }));
 }

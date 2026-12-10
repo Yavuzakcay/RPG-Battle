@@ -4997,7 +4997,7 @@
     {
      "id": "maelstrom",
      "name": "Maelstrom",
-     "radius": 6,
+     "radiusFt": 30,
      "filter": "enemies",
      "trigger": "turnStart",
      "save": {
@@ -5029,7 +5029,7 @@
    "bagliAlanlar": [
     {
      "name": "Tangled Roots",
-     "radius": 2,
+     "radiusFt": 10,
      "spec": {
       "difficult": 2,
       "difficultFor": "enemies",
@@ -5048,7 +5048,7 @@
     {
      "id": "nisyan-song",
      "name": "Song of Oblivion",
-     "radius": 12,
+     "radiusFt": 60,
      "filter": "enemies",
      "trigger": "turnStart",
      "save": {

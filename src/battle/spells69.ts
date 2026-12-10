@@ -31,6 +31,7 @@ import { combatantFromMonster } from './create';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant } from './types';
 import { matrisOn } from './matrisSurum';
 import { lateSummonEvents } from './monsterSetup';
+import { hexToFt, type HexScaleSrc } from '../rules/hexScale';
 
 type M = Spell['mechanics'] & {
   extraTargets?: number; extraWithinFt?: number; dustAtZero?: boolean; notBelowOne?: boolean; maxHpDrain?: boolean; cures?: string[];
@@ -39,7 +40,7 @@ type M = Spell['mechanics'] & {
 };
 const on = (s: BattleState) => !!globalRule(s, 'spells69');
 const hexOf = (c: Combatant) => c.pos as Offset;
-const ft = (a: Combatant, b: Combatant) => (a.pos && b.pos ? distance(a.pos, b.pos) * 5 : Infinity);
+const ft = (a: Combatant, b: Combatant, S: HexScaleSrc = null) => (a.pos && b.pos ? hexToFt(distance(a.pos, b.pos), S) : Infinity);
 
 /** 6.+ seviye büyü yapılabilir mi (anahtar; Antimagic Field içinde büyü yok). */
 export function spells69Problem(state: BattleState, actor: Combatant, spell: Spell): string | null {
@@ -48,7 +49,7 @@ export function spells69Problem(state: BattleState, actor: Combatant, spell: Spe
   return null;
 }
 function inAntimagic(state: BattleState, c: Combatant): boolean {
-  return Object.values(state.combatants).some((h) => h.hp > 0 && h.effects?.some((e) => e.antimagic !== undefined && ft(h, c) <= (e.antimagic ?? 10)));
+  return Object.values(state.combatants).some((h) => h.hp > 0 && h.effects?.some((e) => e.antimagic !== undefined && ft(h, c, state) <= (e.antimagic ?? 10)));
 }
 /** Hedef, büyücünün dışında kaldığı bir kürenin içinde mi (Globe: büyü seviyesi sınırı; Antimagic: her seviye). */
 function shielded(state: BattleState, caster: Combatant, target: Combatant, level: number): boolean {
@@ -58,7 +59,7 @@ function shielded(state: BattleState, caster: Combatant, target: Combatant, leve
       const r = e.antimagic ?? e.globeRadiusFt;
       const max = e.antimagic !== undefined ? 9 : e.spellGlobe;
       if (r === undefined || max === undefined || level > max) continue;
-      if (ft(h, target) <= r && ft(h, caster) > r) return true;
+      if (ft(h, target, state) <= r && ft(h, caster, state) > r) return true;
     }
   }
   return false;
@@ -88,7 +89,7 @@ export function after69(before: BattleState, state: BattleState, actor: Combatan
     // spell slot level above 6." Yapımın slot seviyesi `slot_spent` olayından. 82 ve altı: hep 3.
     const castLevel = events.find((e): e is Extract<BattleEvent, { type: 'slot_spent' }> => e.type === 'slot_spent' && e.actorId === actor.id)?.level ?? spell.level;
     const bolts = m.extraTargets + (matrisOn(before) ? Math.max(0, castLevel - spell.level) : 0);
-    const others = first ? Object.values(cur.combatants).filter((c) => c.id !== first.id && c.id !== actor.id && c.side !== actor.side && c.hp > 0 && ft(first, c) <= (m.extraWithinFt ?? 30))
+    const others = first ? Object.values(cur.combatants).filter((c) => c.id !== first.id && c.id !== actor.id && c.side !== actor.side && c.hp > 0 && ft(first, c, cur) <= (m.extraWithinFt ?? 30))
       .slice(0, bolts) : [];
     const fake: Combatant = { ...actor, attacks: [{ name: spell.name, bonus: 0, damageDice: m.damage, damageType: m.damageType, save: { ability: m.save as 'dex', dc: actor.spellSaveDc ?? 15, halfOnSave: true }, repeat: 0, ranged: true, range: [600, 600], text: spell.name } as unknown as Combatant['attacks'][number]], rechargeUsed: [] };
     for (const o of others) { const r = monsterAttackEvents(cur, fake, o, 0, rng); if (r.ok) add(r.events); }
@@ -120,9 +121,9 @@ export function after69(before: BattleState, state: BattleState, actor: Combatan
       // (`targetIds`'in ilk hedeften başka elemanı; herhangi bir taraf); seçilmediyse eskisi gibi aynı taraftan en yakın.
       const picked = b94On(before) ? (target.ids ?? []).find((id) => id !== t.id) : undefined;
       const pc = picked ? cur.combatants[picked] : undefined;
-      const second = pc ? (pc.id !== actor.id && pc.life !== 'dead' && ft(t, pc) <= 10 ? pc : undefined)
-        : Object.values(cur.combatants).filter((c) => c.id !== t.id && c.id !== actor.id && c.side === t.side && c.life !== 'dead' && ft(t, c) <= 10)
-        .sort((a, b) => ft(t, a) - ft(t, b))[0];
+      const second = pc ? (pc.id !== actor.id && pc.life !== 'dead' && ft(t, pc, cur) <= 10 ? pc : undefined)
+        : Object.values(cur.combatants).filter((c) => c.id !== t.id && c.id !== actor.id && c.side === t.side && c.life !== 'dead' && ft(t, c, cur) <= 10)
+        .sort((a, b) => ft(t, a, cur) - ft(t, b, cur))[0];
       if (second) add(powerWordEvents(cur, actor, second, m.powerWord, spell, rng));
     }
   }
@@ -174,7 +175,7 @@ function powerWordEvents(state: BattleState, actor: Combatant, t: Combatant, kin
 function massHealEvents(state: BattleState, actor: Combatant, pool: number, cures: string[], spell: Spell, bonus = 0): BattleEvent[] {
   let left = pool;
   const out: BattleEvent[] = [];
-  const allies = Object.values(state.combatants).filter((c) => c.side === actor.side && !c.civilian && c.life !== 'dead' && c.pos && ft(actor, c) <= 60
+  const allies = Object.values(state.combatants).filter((c) => c.side === actor.side && !c.civilian && c.life !== 'dead' && c.pos && ft(actor, c, state) <= 60
     && !['undead', 'construct'].includes(c.creatureType ?? '')).sort((a, b) => a.hp / a.maxHp - b.hp / b.maxHp);
   for (const c of allies) {
     const amount = Math.min(left, c.maxHp - c.hp);
@@ -191,7 +192,7 @@ function massHealEvents(state: BattleState, actor: Combatant, pool: number, cure
 function divineWordEvents(state: BattleState, actor: Combatant, spell: Spell, rng: Rng): BattleEvent[] {
   const out: BattleEvent[] = [];
   for (const t of Object.values(state.combatants)) {
-    if (t.side === actor.side || t.civilian || t.hp <= 0 || ft(actor, t) > 30) continue;
+    if (t.side === actor.side || t.civilian || t.hp <= 0 || ft(actor, t, state) > 30) continue;
     const ev = saveEffect(t, 'spells69', spell.name, 'cha', actor.spellSaveDc ?? 15, rng);
     out.push(ev);
     if (!(ev.type === 'map_effect' && ev.roll && !ev.roll.success)) continue;
@@ -236,7 +237,7 @@ function reverseGravityEvents(state: BattleState, actor: Combatant, spell: Spell
   if (!aim) return [];
   const out: BattleEvent[] = [];
   for (const c of Object.values(state.combatants)) {
-    if (c.hp <= 0 || !c.pos || distance(c.pos, aim) * 5 > 50) continue;
+    if (c.hp <= 0 || !c.pos || hexToFt(distance(c.pos, aim), state) > 50) continue;
     const ev = saveEffect(c, 'spells69', spell.name, 'dex', actor.spellSaveDc ?? 15, rng);
     out.push(ev);
     if (ev.type === 'map_effect' && ev.roll && !ev.roll.success) {

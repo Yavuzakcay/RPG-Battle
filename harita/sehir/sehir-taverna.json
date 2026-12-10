@@ -148,7 +148,7 @@
             "default": 4,
             "hp": 4,
             "ac": 10,
-            "speedHexes": 6,
+            "speedFt": 30,
             "armed": false
           },
           "minSurvivorsRatio": 0.5,

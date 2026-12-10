@@ -4,7 +4,7 @@
  * - `flashFlood` (Kanyon Nehri): Game Master tetikler ya da `autoRound` turunda kendiliğinden; `warnRounds` tur uyarı,
  *   sonra nehir (`from`, varsayılan w) `widen` altıgen genişler; taşan ve nehirdeki yaratıklar STR save, başarısızsa hasar
  *   ve akış yönünde (`dir`) bir altıgen itilir. Lav yükselmesinin su sürümü (tek sefer).
- * - Fırtınada rüzgâr (`sandstorm` + `wind`, sürüm 9): rüzgâr yönüne atışın normal menzili `downwindRangeHexes` uzar, rüzgâra
+ * - Fırtınada rüzgâr (`sandstorm` + `wind`, sürüm 9): rüzgâr yönüne atışın normal menzili `downwindRangeFt` (V2-HARITA B2 öncesi `downwindRangeHexes`) uzar, rüzgâra
  *   karşı atış dezavantajlı. `sandstorm.kind`: kum (varsayılan) ya da kar (kar körlüğü; yalnızca adlar).
  * - `rottenDeck` (Gemi Enkazı): listedeki tahtalara (p) giren (uçmayan) yaratığın altında tahta çöker: DEX save,
  *   başarısızsa hasar + Prone, yürüyüş biter; tahta `to` zemine döner; `compartment` altıgeninde gizli bölme notu.
@@ -14,6 +14,7 @@
  * Saf; zarlar rng'den.
  */
 import { kumPusu123On } from './anlati123Surum';
+import { dataFt } from '../rules/hexScale';
 import { touchesHexes } from './body';
 import { distance, neighbors, sameHex, type Offset } from '../rules/hex';
 import type { Rng } from '../rules/dice';
@@ -58,7 +59,8 @@ function stormAlign(state: BattleState, from: Offset, to: Offset): number | null
 /** Rüzgâr yönüne atış: normal menzil eki (ft). */
 export function stormRangeBonusFt(state: BattleState, from: Offset, to: Offset): number {
   const a = stormAlign(state, from, to);
-  return a !== null && a > 0.5 ? num(ruleOf(state, 'sandstorm')?.downwindRangeHexes, 2) * 5 : 0;
+  // Görev V2-HARITA B2: ek veride ft; eski kayıtların Game Master ezmesindeki `downwindRangeHexes` kazanır.
+  return a !== null && a > 0.5 ? dataFt(ruleOf(state, 'sandstorm'), 'downwindRangeFt', 'downwindRangeHexes') ?? 10 : 0;
 }
 /** Fırtınada rüzgâra karşı atış (dezavantaj). */
 export const stormAgainstWind = (state: BattleState, from: Offset, to: Offset): boolean => {

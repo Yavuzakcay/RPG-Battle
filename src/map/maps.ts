@@ -20,7 +20,12 @@ export const isWideMap = (m: { size: GridSize }): boolean => m.size.cols > GRID.
 export const MIN_GRID: GridSize = { cols: 5, rows: 5 };
 export const MAX_GRID: GridSize = { cols: 48, rows: 28 };
 
-/** Harita kuralı: kimliği ve JSON'daki parametreleri (DC, hasar, tur sayısı...). */
+/**
+ * Harita kuralı: kimliği ve JSON'daki parametreleri (DC, hasar, tur sayısı...). Görev V2-HARITA B2: mesafeler ft olarak yazılır
+ * (`lightRadiusFt`, `brightRadiusFt`, `dimRadiusFt`, `darkvisionFt`, `unlitSightFt`, `tileLightRadiusFt`, `radiusFt`,
+ * `spreadFt`, `visibilityFt`, `rangedDisadvantageBeyondFt`, `downwindRangeFt`, masumda `speedFt`); okuyan kod
+ * `dataHexes(kural, '<ad>Ft', durum, '<eski altıgen anahtarı>')` ile altıgene çevirir (eski kayıtların Game Master ezmesi kazanır).
+ */
 export interface MapRuleData {
   id: string;
   [param: string]: unknown;

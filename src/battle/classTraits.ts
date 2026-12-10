@@ -22,6 +22,7 @@ import { damageEffects } from './damage-effects';
 import { sizeRank } from './forced';
 import type { AttackOption, BattleEvent, BattleState, Combatant, CunningOption, MasteryMark } from './types';
 import { hiddenTo } from './k74Surum';
+import { withinFt, adjacentFt } from '../rules/hexScale';
 
 export const hasTrait = (c: Pick<Combatant, 'traits'> | undefined, trait: string): boolean => !!c?.traits?.includes(trait);
 /** Bu tur kullanıldı mı (turda bir kez özellikler). */
@@ -164,7 +165,7 @@ export function superiorPreyEvents(state: BattleState, actor: Combatant, first: 
   if (!hasTrait(actor, 'superior-hunters-prey') || usedThisTurn(state, actor, 'superior-hunters-prey') || mark.raw <= 0) return [];
   const cands = Object.values(state.combatants)
     .filter((c) => c.id !== first.id && c.side !== actor.side && !c.civilian && c.hp > 0 && !hiddenTo(state, actor, c) && !c.summon?.gone)
-    .filter((c) => (state.map ? !!c.pos && !!first.pos && distance(c.pos, first.pos) <= 6 : true))
+    .filter((c) => (state.map ? !!c.pos && !!first.pos && withinFt(distance(c.pos, first.pos), 30, state) : true))
     .sort((a, b) => a.hp - b.hp);
   // Görev KARAR104 (A5, 104+; SRD "a different creature you can see"): ikinci hedef sorulur; öneri en az HP'li (eski davranış).
   const pickId = karar104On(state) && cands.length ? askChoice(rng, { actorId: actor.id, sourceId: first.id, label: "Superior Hunter's Prey: ikinci hedef",
@@ -196,7 +197,7 @@ export function hordeProblem(state: BattleState, actor: Combatant, target: Comba
   const first = actor.economy.lastTargetId ? state.combatants[actor.economy.lastTargetId] : undefined;
   if (!first) return 'Önce bu tur bir yaratığa silahla saldırmalısın.';
   if (first.id === target.id) return 'Horde Breaker başka bir yaratığa yapılır.';
-  if (state.map && (!first.pos || !target.pos || distance(first.pos, target.pos) > 1)) return `${target.name}, ${first.name}'in 5 ft yakınında değil.`;
+  if (state.map && (!first.pos || !target.pos || !adjacentFt(distance(first.pos, target.pos), state))) return `${target.name}, ${first.name}'in 5 ft yakınında değil.`;
   // Görev B94 (sürüm 94+, SRD 5.2.1 Hunter's Prey: "a different creature … that you haven't attacked this turn" ve "the same weapon").
   if (b94On(state)) {
     if (actor.economy.attackedIds?.includes(target.id)) return `${target.name} bu tur zaten saldırıya uğradı.`;

@@ -10,6 +10,7 @@
  *   geçici can). Saf; zar `rng` ile. Paketsiz savaşta olay üretmez.
  */
 import { ruleVersion } from '../ruleVersion';
+import { adjacentFt, hexToFt } from '../../rules/hexScale';
 import { gap64 } from '../adjacency';
 import { canReact, reactionUsed, strikeApi } from '../reactions';
 import { registerAfterAttack, registerCastHook } from '../reactionHooks';
@@ -98,12 +99,12 @@ export function moveHex(state: BattleState, g: Combatant, from: Combatant, yon: 
 function approachHex(state: BattleState, g: Combatant, from: Combatant): Offset | null {
   if (!state.map || !g.pos || !from.pos) return null;
   const r = Math.floor(speedHexes(g) / 2);
-  if (r < 1 || distance(g.pos, from.pos) <= 1) return null;
+  if (r < 1 || adjacentFt(distance(g.pos, from.pos), state)) return null;
   const size = { cols: state.map.tiles[0]?.length ?? 0, rows: state.map.tiles.length };
   let best: { h: Offset; d: number } | null = null;
   for (let row = g.pos.row - r - 1; row <= g.pos.row + r + 1; row++) for (let col = g.pos.col - r - 1; col <= g.pos.col + r + 1; col++) {
     const h = { col, row };
-    if (!isInside(h, size) || distance(g.pos, h) > r || teleportProblem(state, g, h, { rangeFt: r * 5, sight: true })) continue;
+    if (!isInside(h, size) || distance(g.pos, h) > r || teleportProblem(state, g, h, { rangeFt: hexToFt(r, state), sight: true })) continue;
     const d = distance(from.pos, h);
     if (d < 1) continue;
     if (!best || d < best.d || (d === best.d && distance(g.pos, h) < distance(g.pos, best.h))) best = { h, d };
@@ -118,7 +119,7 @@ function fleeHex(state: BattleState, g: Combatant, from: Combatant): Offset | nu
   let best: { h: Offset; d: number } | null = null;
   for (let row = g.pos.row - r - 1; row <= g.pos.row + r + 1; row++) for (let col = g.pos.col - r - 1; col <= g.pos.col + r + 1; col++) {
     const h = { col, row };
-    if (!isInside(h, size) || distance(g.pos, h) > r || teleportProblem(state, g, h, { rangeFt: r * 5, sight: true })) continue;
+    if (!isInside(h, size) || distance(g.pos, h) > r || teleportProblem(state, g, h, { rangeFt: hexToFt(r, state), sight: true })) continue;
     const d = distance(from.pos, h);
     if (!best || d > best.d || (d === best.d && (h.row - best.h.row || h.col - best.h.col) < 0)) best = { h, d };
   }
@@ -145,7 +146,7 @@ registerAfterAttack((state, attackerId, targetId, info, rng) => {
     // isaretliVurdu: senin işaretlediğin saldırgan sana ya da dostuna isabet etti.
     const marked = g.side === target.side && !!attacker.effects?.some((e) => e.id.startsWith('pk-isaret:') && e.id.endsWith(`:${g.id}`));
     // komsuHedefVuruldu: sana bitişik düşmana bir dostun isabet etti.
-    const neighbour = g.side === attacker.side && g.id !== attacker.id && target.side !== g.side && !!g.pos && !!target.pos && gap64(state, g, target) <= 1;
+    const neighbour = g.side === attacker.side && g.id !== attacker.id && target.side !== g.side && !!g.pos && !!target.pos && adjacentFt(gap64(state, g, target), state);
     for (const r of refs(g, (p) => p.tur === 'tepki' && ((marked && p.olay === 'isaretliVurdu') || (neighbour && p.olay === 'komsuHedefVuruldu')))) {
       const foe = r.p.olay === 'isaretliVurdu' ? attacker : target;
       if (!alive(foe) || !ready(state, g, r, foe)) continue;

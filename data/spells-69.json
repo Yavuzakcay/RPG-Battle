@@ -1338,7 +1338,7 @@
     "zone": {
      "rounds": 600,
      "cage": {
-      "barsRadius": 2
+      "barsRadiusFt": 10
      },
      "color": "#9fd0ff",
      "icon": "▣"
@@ -1867,7 +1867,7 @@
   "text": "500 ft içinde 100 ft yarıçaplı sarsıntı: zorlu arazi; dökümde ve tur sonlarında yerdeki yaratıklar DEX save, başarısızsa Prone ve konsantrasyon kırılır; yarıklar, yapılara 50 ezme (konsantrasyon, 1 dakika)",
   "concentration": true,
   "mechanics": {
-    "b102": {"zone": {"rounds": 10, "difficult": 2, "on": ["cast"], "save": "dex", "conditions": ["Prone"], "color": "#8a6b3d", "icon": "🌋", "casterEnd": true, "fissures": {"count": "1d6", "depthDie": "1d10", "depthStepFt": 10, "widthHexes": 2, "structureKinds": ["door", "gate", "tent", "crackedWall"]}, "structures": {"damage": 50, "damageType": "bludgeoning", "heightsFt": {"door": 10, "gate": 15, "tent": 10, "crackedWall": 10, "panel": 10}, "collapse": {"save": "dex", "dice": "12d6", "type": "bludgeoning", "escapeDc": 20, "rubble": "t"}}, "dropConcentration": true}},
+    "b102": {"zone": {"rounds": 10, "difficult": 2, "on": ["cast"], "save": "dex", "conditions": ["Prone"], "color": "#8a6b3d", "icon": "🌋", "casterEnd": true, "fissures": {"count": "1d6", "depthDie": "1d10", "depthStepFt": 10, "widthFt": 10, "structureKinds": ["door", "gate", "tent", "crackedWall"]}, "structures": {"damage": 50, "damageType": "bludgeoning", "heightsFt": {"door": 10, "gate": 15, "tent": 10, "crackedWall": 10, "panel": 10}, "collapse": {"save": "dex", "dice": "12d6", "type": "bludgeoning", "escapeDc": 20, "rubble": "t"}}, "dropConcentration": true}},
    "kind": "save",
    "save": "dex",
    "conditions": [
@@ -1905,7 +1905,7 @@
     }
    },
    "k66": { "zone": { "rounds": 10, "difficult": 2, "on": ["cast"], "save": "dex", "conditions": ["Prone"], "breakConcentration": true, "color": "#8a6b3d", "icon": "🌋", "casterEnd": true,
-     "fissures": { "count": "1d6", "depthDie": "1d10", "depthStepFt": 10, "widthHexes": 2, "structureKinds": ["door", "gate", "tent", "crackedWall"] },
+     "fissures": { "count": "1d6", "depthDie": "1d10", "depthStepFt": 10, "widthFt": 10, "structureKinds": ["door", "gate", "tent", "crackedWall"] },
      "structures": { "damage": 50, "damageType": "bludgeoning", "heightsFt": { "door": 10, "gate": 15, "tent": 10, "crackedWall": 10, "panel": 10 },
       "collapse": { "save": "dex", "dice": "12d6", "type": "bludgeoning", "escapeDc": 20, "rubble": "t" } } } }
   },

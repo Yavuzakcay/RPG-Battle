@@ -35,6 +35,7 @@ import type { BattleEvent, BattleState, Combatant, Command } from './types';
 import { flySpeed } from './flight';
 import { globalRule } from './ruleControl';
 import { saveVs } from './te99Surum';
+import { ftToHex, hexToFt, adjacentFt, adjacentHexes } from '../rules/hexScale';
 
 const SIZES = ['T', 'S', 'M', 'L', 'H', 'G'] as const;
 /** Hedef boyut sınırına uyuyor mu ("Large or smaller"). */
@@ -47,7 +48,7 @@ export const fitsSize = (target: Combatant, max?: string) => !max || SIZES.index
  */
 export const standUpCost = (c: Combatant) => (c.srd96
   ? Math.ceil((c.economy.dashFt !== undefined ? speedHexesNoDash(c) : Math.floor(speedHexes(c) / (1 + c.economy.dashes))) / 2)
-  : Math.ceil(Math.floor((flySpeed(c) > 0 ? flySpeed(c) : c.speed) / 5) / 2));
+  : Math.ceil(Math.floor(ftToHex(flySpeed(c) > 0 ? flySpeed(c) : c.speed, null)) / 2));
 
 /** Ayağa kalkabilir mi; değilse neden. */
 export function standUpProblem(c: Combatant): string | null {
@@ -109,7 +110,7 @@ export function grappleCleanup(state: BattleState): BattleEvent[] {
         : !isTargetable(c) ? 'yakalanan düştü'
           // Kuyruk K69 (sürüm 53, çok altıgen): bitişiklik gövdeler arası (çapalar arası değil).
           // Kuyruk K73b (sürüm 63+): 3B bitişiklik: yakalayan uçarak 10 ft yükselirse yakalama biter (taşıma yok, ⚠).
-          : state.map && g.pos && c.pos && (k73bOn(state) ? !adjacent3D(state, g, c) : (isMultiHex53(state, g) || isMultiHex53(state, c) ? gap(state, g, c) : distance(g.pos, c.pos)) > 1) ? 'aralarında mesafe açıldı' : null;
+          : state.map && g.pos && c.pos && (k73bOn(state) ? !adjacent3D(state, g, c) : !adjacentFt(isMultiHex53(state, g) || isMultiHex53(state, c) ? gap(state, g, c) : distance(g.pos, c.pos), state)) ? 'aralarında mesafe açıldı' : null;
     if (reason) out.push({ type: 'grapple_ended', targetId: c.id, reason });
   }
   return out;
@@ -148,7 +149,7 @@ function dragSpot(state: BattleState, g: Combatant, c: Combatant, prefer: Offset
   if (!g.pos || !state.map) return null;
   const ok = (h: Offset) => isInside(h, { cols: state.map?.tiles[0]?.length ?? 0, rows: state.map?.tiles.length ?? 0 })
     && !placeProblem(state, h) && !occupantAt(state, h, c.id) && !bodyFitProblem(state, c, h)
-    && gap(state, g, { ...c, pos: h }) === 1;
+    && gap(state, g, { ...c, pos: h }) === adjacentHexes(state);
   if (prefer && ok(prefer)) return prefer;
   const near = bodyOf(state, g).flatMap((b) => withinRange(b, 4, { cols: state.map?.tiles[0]?.length ?? 0, rows: state.map?.tiles.length ?? 0 }));
   const seen = new Set<string>();
@@ -159,8 +160,8 @@ function dragSpot(state: BattleState, g: Combatant, c: Combatant, prefer: Offset
 
 /** Hücum tutuyor mu: turdaki son düz koşu en az `feet` ve hedef o yönde bitişik. */
 export function chargeHolds(actor: Combatant, target: Combatant, feet: number): boolean {
-  if (!actor.run || !actor.pos || !target.pos || distance(actor.pos, target.pos) !== 1) return false;
-  return actor.run.hexes * 5 >= feet && directionTo(actor.pos, target.pos) === actor.run.dir;
+  if (!actor.run || !actor.pos || !target.pos || distance(actor.pos, target.pos) !== adjacentHexes(null)) return false;
+  return hexToFt(actor.run.hexes, null) >= feet && directionTo(actor.pos, target.pos) === actor.run.dir;
 }
 
 function saveFails(target: Combatant, save: { ability: Ability; dc: number }, rng: Rng, events: BattleEvent[], condition: string): boolean {

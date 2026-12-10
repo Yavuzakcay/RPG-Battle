@@ -8,6 +8,7 @@
  * tek hedefli save ve alan save'i yolları) ve hasar eklentisi için `withA2Extras`/`a2AreaDamage`. Saf.
  */
 import { omegaNoHealDropped } from './gemImzaCore';
+import { hexToFt } from '../rules/hexScale';
 import { gucOf } from './katalog109Data';
 import { karar104On } from './karar104Surum';
 import { ws92On } from './ws92Surum';
@@ -221,7 +222,7 @@ export function a2Events(state: BattleState, actor: Combatant, target: Combatant
   if (a.splash && target.pos && actor.pos) {
     const sp = a.splash;
     const center = target.pos;
-    const hit = Object.values(state.combatants).filter((o) => o.id !== actor.id && o.hp > 0 && o.pos && !o.summon?.gone && distance(o.pos, center) * 5 <= sp.radiusFt);
+    const hit = Object.values(state.combatants).filter((o) => o.id !== actor.id && o.hp > 0 && o.pos && !o.summon?.gone && hexToFt(distance(o.pos, center), state) <= sp.radiusFt);
     for (const o of hit) {
       const cur = applyEvents(state, out);
       out.push(...forcedMove(cur, o.id, 'push', sp.pushFt, actor.id, rng, { origin: actor.pos }));
@@ -232,7 +233,7 @@ export function a2Events(state: BattleState, actor: Combatant, target: Combatant
   if (a.push && fitsSize(target, a.push.maxSize) && target.pos && actor.pos) {
     const cur = applyEvents(state, out);
     const p = a.push;
-    const feet = p.adjacent ? Math.max(0, (distance(actor.pos, target.pos as Offset) - 1) * 5) : p.ft;
+    const feet = p.adjacent ? Math.max(0, hexToFt(distance(actor.pos, target.pos as Offset) - 1, state)) : p.ft;
     if (feet > 0) out.push(...forcedMove(cur, target.id, p.mode, feet, actor.id, rng, { origin: actor.pos }));
   }
   return out;

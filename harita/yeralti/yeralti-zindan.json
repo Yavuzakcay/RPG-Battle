@@ -178,9 +178,9 @@
         {
           "id": "darkness",
           "optional": true,
-          "unlitSightHexes": 3,
-          "darkvisionHexes": 12,
-          "lightRadiusHexes": 4,
+          "unlitSightFt": 15,
+          "darkvisionFt": 60,
+          "lightRadiusFt": 20,
           "lights": [],
           "unseenTargetsUntargetable": true,
           "unseenAttackerAdvantage": true
@@ -529,7 +529,7 @@
         {
           "id": "hiddenTrap",
           "passive": true,
-          "radiusHexes": 3,
+          "radiusFt": 15,
           "note": "Gizli tuzak pasif Algı (10 + Perception) ile fark edilir: partiden biri turuna 3 altıgen yakınında başlarsa ve pasif Algısı tuzağın DC'sine yeterse."
         },
         {

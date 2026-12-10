@@ -19,6 +19,7 @@ import { moveCostFn, speedHexes } from '../movement';
 import { landingFt, standAlt, standingOn } from '../stand';
 import { bodyZeminFt } from '../vertical';
 import { distance, hexKey, type Offset } from '../../rules/hex';
+import { adjacentHexes, ftToHex } from '../../rules/hexScale';
 import { foeField } from './climbAi';
 import type { BattleState, Combatant } from '../types';
 
@@ -26,7 +27,7 @@ export const K73A_VERSION = 62;
 export const k73aOn = (s: Pick<BattleState, 'kuralSurumu'>): boolean => (s.kuralSurumu ?? 1) >= K73A_VERSION;
 
 /** Parametreler (`data/yapay-zeka.json` `k73a`). */
-export const K73A = (aiData as unknown as { k73a: { konsantrasyonUstFt: number; inisCanOrani: number; yuksekZeminPuan: number; surBasari: number; surMesafe: number } }).k73a;
+export const K73A = (aiData as unknown as { k73a: { konsantrasyonUstFt: number; inisCanOrani: number; yuksekZeminPuan: number; surBasari: number; surMesafeFt: number } }).k73a;
 
 // ------------------------------------------------------------------ yaklaşma (yol mesafesi)
 
@@ -88,9 +89,11 @@ export function riseFt(state: BattleState, actor: Combatant, foes: Combatant[]):
     if (!f.pos || f.hp <= 0 || fliesOrHovers(f)) continue;
     const m = meleeOf(f);
     if (!m) continue;
-    const r = Math.max(1, Math.floor(m.reachFt / 5));
+    const r = Math.max(1, Math.floor(ftToHex(m.reachFt, state)));
+    // Dikey erişim düzeyi (prizma düzeyi 5 ft; altıgen ölçeğinden bağımsız).
+    const rLvl = Math.max(1, Math.floor(m.reachFt / 5));
     if (distance(f.pos, pos) > speedHexes(f) + r) continue;
-    need = Math.max(need, bandOf(f).hi + r + 1);
+    need = Math.max(need, bandOf(f).hi + rLvl + 1);
   }
   if (need < 0) return null;
   const cap = Math.min(altitudeCapFt(state, actor), concentrationFlight(actor) ? K73A.konsantrasyonUstFt : Infinity);
@@ -106,7 +109,7 @@ export function engaged(actor: Combatant, foes: Combatant[]): boolean {
   return foes.some((f) => {
     if (!f.pos || f.hp <= 0) return false;
     const m = meleeOf(f);
-    const r = m ? Math.max(1, Math.floor(m.reachFt / 5)) : 1;
+    const r = m ? Math.max(1, Math.floor(ftToHex(m.reachFt, null))) : adjacentHexes(null);
     return distance(f.pos, pos) <= r;
   });
 }

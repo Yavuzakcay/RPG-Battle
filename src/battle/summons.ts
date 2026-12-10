@@ -40,6 +40,7 @@ import { binekMb2On } from './binekMb2Surum';
 import { mountRuleOf } from './riderCore';
 import { srdKayit } from './srdD1';
 import { lateSummonEvents } from './monsterSetup';
+import { ftToHex, hexToFt, hexesWithin, adjacentFt, adjacentHexes } from '../rules/hexScale';
 
 type CastCommand = Extract<Command, { type: 'cast_spell' }>;
 
@@ -117,8 +118,8 @@ export interface SummonDef {
   forms?: string[];
   /** Görev B2: dokunulamaz (hedef alınmaz, alanlardan etkilenmez; Flaming Sphere, ruh sürüsü). */
   intangible?: boolean;
-  /** Görev B2: yaratıkla yürüyen büyü alanı (`mechanics.zone`), yarıçap (altıgen). */
-  zoneRadius?: number;
+  /** Görev B2: yaratıkla yürüyen büyü alanı (`mechanics.zone`), yarıçap (ft; Görev V2-HARITA B2: alanda ⌊ft / hexFeet⌋ altıgen). */
+  zoneRadiusFt?: number;
   /** Görev B2: yaratık sayısı: base + perLevel × (slot − büyü seviyesi) (Animate Dead: 1 + 2). */
   count?: { base: number; perLevel: number; fromMod?: boolean };
   /**
@@ -210,7 +211,7 @@ export function summonHexProblem(state: BattleState, owner: Combatant, def: Summ
   if (!state.map || !owner.pos) return null;
   const why = placeProblem(state, at);
   if (why) return why;
-  if (reachToHex(state, owner, at) * 5 > def.rangeFt) return `Çağırma yeri menzil dışında (en çok ${def.rangeFt} ft).`;
+  if (hexToFt(reachToHex(state, owner, at), state) > def.rangeFt) return `Çağırma yeri menzil dışında (en çok ${def.rangeFt} ft).`;
   const other = occupantAt(state, at);
   if (other) return `Çağırma yeri dolu (${other.name}).`;
   if (size) {
@@ -237,7 +238,7 @@ export function summonHexNear(state: BattleState, owner: Combatant, def: SummonD
   const seen = new Set<string>();
   let ring: Offset[] = [owner.pos];
   const out: Offset[] = [];
-  for (let r = 1; r * 5 <= def.rangeFt && r < 20; r++) {
+  for (let r = 1; hexToFt(r, state) <= def.rangeFt && r < 20; r++) {
     const next: Offset[] = [];
     for (const h of ring) for (const n of neighbors(h, grid)) {
       const k = `${n.col},${n.row}`;
@@ -349,8 +350,8 @@ export function executeSummon(state: BattleState, actor: Combatant, cmd: CastCom
       const fx = handEffectEvents(cur, actor, cur.combatants[ev.combatant.id] as Combatant, cmd.choice as HandEffect, cmd.targetId, rng);
       if (typeof fx !== 'string') { events.push(...fx); cur = applyEvents(cur, fx); }
     }
-    if (def.zoneRadius !== undefined && spell.mechanics.zone && ev.type === 'summoned') {
-      const zone = anchoredZoneEvent(cur, actor, spell, ev.combatant.id, def.zoneRadius, level, def.choice?.kind === 'damageType' ? choice : undefined);
+    if (def.zoneRadiusFt !== undefined && spell.mechanics.zone && ev.type === 'summoned') {
+      const zone = anchoredZoneEvent(cur, actor, spell, ev.combatant.id, hexesWithin(def.zoneRadiusFt, cur), level, def.choice?.kind === 'damageType' ? choice : undefined);
       events.push(zone);
       cur = applyEvents(cur, [zone]);
     }
@@ -388,7 +389,7 @@ function sizeMixOf(budget: number, choice: string | undefined): Array<string | u
 export function executeCommandSummons(state: BattleState, actor: Combatant): CommandResult {
   if (!globalRule(state, 'spellsK19') && ruleVersion(state) < 35) return fail('Bu kural sürümünde yok.');
   // Kuyruk A6 (Animate Dead): emir menzili (60 ft).
-  const near = (c: Combatant) => !c.summon?.commandFt || !c.pos || !actor.pos || distance(c.pos, actor.pos) * 5 <= c.summon.commandFt;
+  const near = (c: Combatant) => !c.summon?.commandFt || !c.pos || !actor.pos || hexToFt(distance(c.pos, actor.pos), state) <= c.summon.commandFt;
   const mine = Object.values(state.combatants).filter((c) => c.summon?.by === actor.id && c.summon.commandBonus && !c.summon.gone && c.hp > 0 && near(c));
   if (!mine.length) return fail('Emir verilecek yaratık yok.');
   if (actor.economy.summonCommand) return fail('Bu tur zaten emir verdin.');
@@ -510,7 +511,7 @@ export function steerHexes(state: BattleState, owner: Combatant): Offset[] {
   const s = steerableSummon(state, owner);
   if (!s?.pos || !s.summon?.ownerBonus || !state.map) return [];
   const size = { cols: state.map.tiles[0]?.length ?? 0, rows: state.map.tiles.length };
-  const budget = Math.floor(s.summon.ownerBonus.moveFt / 5);
+  const budget = Math.floor(ftToHex(s.summon.ownerBonus.moveFt, state));
   const out: Offset[] = [];
   for (const [key, cost] of costsFrom(s.pos, size, moveCostFn(state, s), budget)) {
     if (cost === 0) continue;
@@ -529,9 +530,9 @@ export function ramStop(state: BattleState, owner: Combatant, targetId: string):
   const s = steerableSummon(state, owner);
   const t = state.combatants[targetId];
   if (!s?.pos || !t?.pos || !s.summon?.ownerBonus?.ram || !state.map || !globalRule(state, 'spellsK19')) return null;
-  if (distance(s.pos, t.pos) === 1) return s.pos;
+  if (distance(s.pos, t.pos) === adjacentHexes(state)) return s.pos;
   const size = { cols: state.map.tiles[0]?.length ?? 0, rows: state.map.tiles.length };
-  const budget = Math.floor(s.summon.ownerBonus.moveFt / 5);
+  const budget = Math.floor(ftToHex(s.summon.ownerBonus.moveFt, state));
   const costs = costsFrom(s.pos, size, moveCostFn(state, s), budget - 1);
   const free = new Set(steerHexes(state, owner).map((h) => `${h.col},${h.row}`));
   let best: { h: Offset; c: number } | null = null;
@@ -558,7 +559,7 @@ function sphereIgniteEvents(state: BattleState, owner: Combatant, s: Combatant, 
   if (!sp || !mechanicsAt(state, sp).sphereTerrain || !state.map) return [];
   const path = evs.flatMap((e) => (e.type === 'moved' && e.actorId === s.id ? e.path : []));
   const end = path[path.length - 1];
-  const touched = (h: Offset) => path.some((p) => sameHex(p, h)) || (!!end && distance(end, h) <= 1);
+  const touched = (h: Offset) => path.some((p) => sameHex(p, h)) || (!!end && adjacentFt(distance(end, h), state));
   const burning = new Set((state.map.zones ?? []).filter((z) => z.surface === 'fire').flatMap((z) => z.hexes.map((h) => `${h.col},${h.row}`)));
   const hexes = (state.map.objects ?? []).filter((o) => !o.carriedBy && OBJECTS[o.kind]?.flammable && touched(o.at) && !burning.has(`${o.at.col},${o.at.row}`)).map((o) => o.at);
   return hexes.length ? [surfaceEvent(state, 'fire', hexes, owner.id, owner.side)] : [];
@@ -599,7 +600,7 @@ export function executeSummonMove(state: BattleState, owner: Combatant, to: Offs
     const target = current.combatants[ramId];
     const zone = (current.map?.zones ?? []).find((z) => z.anchorId === s.id);
     if (!s.summon.ownerBonus.ram) return fail(`${s.name} çarptırılamaz.`);
-    if (!target || !target.pos || distance(target.pos, to) !== 1) return fail('Çarpılacak yaratık çağrının bitişiğinde olmalı.');
+    if (!target || !target.pos || distance(target.pos, to) !== adjacentHexes(state)) return fail('Çarpılacak yaratık çağrının bitişiğinde olmalı.');
     if (zone) events.push(...triggerEvents(current, zone, target.id, rng));
   }
   return finish(state, events);

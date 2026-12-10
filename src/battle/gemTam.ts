@@ -12,6 +12,7 @@
  * 131 ve altında hiçbiri işlemez (veri `s132` katmanında; kancalar sürüme bakar). Saf.
  */
 import { gap64 } from './adjacency';
+import { hexToFt } from '../rules/hexScale';
 import { gemSpec } from './gemImzaCore';
 import { gemTam1On } from './gemTamSurum';
 import { gucKimligi, gucOf } from './katalog109Data';
@@ -34,7 +35,7 @@ export function omegaFallenEvents(before: BattleState, next: BattleState): Battl
     for (const t of Object.values(next.combatants)) {
       const was = before.combatants[t.id];
       if (t.side === o.side || !was || was.hp <= 0 || t.hp > 0 || !t.pos) continue;
-      if (gap64(next, o, t) * 5 > ft) continue;
+      if (hexToFt(gap64(next, o, t), next) > ft) continue;
       out.push({ type: 'temp_hp', targetId: o.id, amount: spec.dusenGecici, label: 'Attribute 20 Lock' });
       if (!t.effects?.some((e) => e.id === gemKilitId(o.id))) {
         out.push({ type: 'effect_added', targetId: t.id, effect: { id: gemKilitId(o.id), name: 'Yenilenme Kilidi', sourceId: o.id, noHeal: true, icon: '⛔' } });

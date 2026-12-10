@@ -8,12 +8,13 @@
  *   yapay zekâ) duvarı geçilmez sayar; yapay zekâ tırmanma komutu vermez.
  * - `heightFall`: düşülen seviye × `levelFt` için SRD düşme hasarı (10 ft başına 1d6, en çok 20d6, hasar alırsa Prone).
  * - `heightCombat`: yüksek zemin avantajı/dezavantajı katman seviyesiyle; 2+ seviye üstten menzilli saldırıda normal menzil
- *   +`rangeBonusHexes`; hedefin önündeki kenar (hedeften yüksek, saldırandan yüksek değil) yarım siper.
+ *   +`rangeBonusFt` (V2-HARITA B2 öncesi `rangeBonusHexes`); hedefin önündeki kenar (hedeften yüksek, saldırandan yüksek değil) yarım siper.
  * - `heightSight`: aradaki altıgen hem saldırandan hem hedeften yüksekse görüş kapalı.
  * - `heightShow`: yalnızca arayüz (katman renk tonu ve rampa okları).
  * Saf; zar atmaz.
  */
 import { hexKey, neighbors, type Offset } from '../rules/hex';
+import { dataFt } from '../rules/hexScale';
 import { terrainOf } from '../map/terrain';
 import { globalRule } from './ruleControl';
 import { k73cOn } from './k73cSurum';
@@ -21,7 +22,7 @@ import { body64At, footSize } from './bodyLeaf';
 import dikeyData from '../../data/dikey.json';
 import type { BattleState, Combatant } from './types';
 
-type St = Pick<BattleState, 'map' | 'kuralSurumu'>;
+type St = Pick<BattleState, 'map' | 'kuralSurumu' | 'hexFeet'>;
 
 /**
  * Kuyruk K71d (kural sürümü 59+; `harita/belgeler/K71D-DENETIM.md`): katman ile irtifa tek mutlak yükseklikte (zemin +
@@ -65,6 +66,8 @@ export const heightFallRule = (state: St) => active(state, 'heightFall');
 export const heightCombatRule = (state: St) => active(state, 'heightCombat');
 export const heightSightRule = (state: St) => active(state, 'heightSight');
 export const heightShowRule = (state: St) => active(state, 'heightShow');
+/** Görev V2-HARITA B2: `heightCombat` menzil eki ft (`rangeBonusFt`, varsayılan 5); eski kayıtların `rangeBonusHexes` ezmesi kazanır. */
+const bonusFt = (r: object): number => dataFt(r, 'rangeBonusFt', 'rangeBonusHexes') ?? 5;
 
 /** Bir seviyenin ft karşılığı (Game Master parametresi; anahtar kapalıyken de gösterim için). */
 export const levelFeet = (state: Pick<BattleState, 'map'>): number => num(state.map?.ruleParams?.heightFall?.levelFt, 10);
@@ -122,10 +125,10 @@ export function rangeBonusFt(state: St, from: Offset, to: Offset, who?: { a: Pic
   if (katmanOn(state)) {
     if ((who?.a.altitudeFt ?? 0) !== 0 || (who?.t.altitudeFt ?? 0) !== 0) return 0;
     if ((heightAt(state, from) - heightAt(state, to)) * levelFeet(state) < HG.menzilEkiFt) return 0;
-    return num(r.rangeBonusHexes, 1) * 5;
+    return bonusFt(r);
   }
   if (heightAt(state, from) - heightAt(state, to) < 2) return 0;
-  return num(r.rangeBonusHexes, 1) * 5;
+  return bonusFt(r);
 }
 
 /**

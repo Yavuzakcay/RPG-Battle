@@ -11,6 +11,10 @@ import { distance } from '../rules/hex';
 import { genel96On } from './genel96Surum';
 import type { BattleState, Combatant } from './types';
 import { KNOWS } from './moduleHooks';
+import { hexToFt, type HexScaleSrc } from '../rules/hexScale';
+
+/** Görev V2-HARITA B1: dar `Pick` tipli durumdan ızgara ölçeği (çalışma anında savaş durumu; `hexFeet` yoksa 5 ft). */
+const scaleOf = (s: Pick<BattleState, 'map'>): HexScaleSrc => s as Partial<BattleState>;
 
 const revealed = (c: Combatant) => c.effects?.some((e) => e.revealed) ?? false;
 const seesInvisible = (c: Combatant) => c.effects?.some((e) => e.seeInvisible) ?? false;
@@ -43,7 +47,7 @@ export const TRUESIGHT_VERSION = 47;
 export function truesightSees(state: Pick<BattleState, 'map' | 'kuralSurumu'> | undefined, observer: Combatant, target: Combatant): boolean {
   if (!state || (state.kuralSurumu ?? 1) < TRUESIGHT_VERSION || !observer.pos || !target.pos) return false;
   const ft = truesightRange(state, observer);
-  return ft > 0 && distance(observer.pos, target.pos) * 5 <= ft;
+  return ft > 0 && hexToFt(distance(observer.pos, target.pos), scaleOf(state)) <= ft;
 }
 
 /** Gizlenmiş (Hide) yaratık Truesight sahibinden saklanamaz (Hide Invisible verir; sürüm 47+). */
@@ -75,7 +79,7 @@ export function senseSees(state: Pick<BattleState, 'map' | 'kuralSurumu'> | unde
   const tremor = !isAirborne(target) && !genel96On(state) ? Math.max(0, ...(observer.effects ?? []).map((e) => e.tremorsense ?? 0)) : 0;
   const blind = observer.senses && globalRule(state, 'specialSenses') ? observer.senses.blindsight ?? 0 : 0;
   const ft = Math.max(blind, ts, feral, tremor);
-  return ft > 0 && distance(observer.pos, target.pos) * 5 <= ft;
+  return ft > 0 && hexToFt(distance(observer.pos, target.pos), scaleOf(state)) <= ft;
 }
 const drop = (conds: string[]) => conds.filter((x) => x !== 'Invisible');
 
@@ -95,7 +99,7 @@ export function knowsWhere(state: Pick<BattleState, 'map' | 'kuralSurumu'> & Par
   if (!globalRule(state, 'featuresK19') || !target.creatureType) return false;
   if (observer.conditions.some((x) => ['Incapacitated', 'Stunned', 'Paralyzed', 'Unconscious', 'Petrified'].includes(x))) return false;
   return (observer.effects ?? []).some((e) => e.senseTypes && e.senseTypes.types.includes(target.creatureType as string)
-    && (!observer.pos || !target.pos || distance(observer.pos, target.pos) * 5 <= e.senseTypes.ft));
+    && (!observer.pos || !target.pos || hexToFt(distance(observer.pos, target.pos), scaleOf(state)) <= e.senseTypes.ft));
 }
 
 /**

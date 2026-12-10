@@ -42,6 +42,7 @@ import { moveCostFn, occupantAt, terrainAt } from './movement';
 import { registerCommandEnd } from './turnHooks';
 import { zoneSpecOf } from './zones';
 import type { BattleEvent, BattleState, Combatant, SpellZone } from './types';
+import { dataHexes, ftToHex, hexToFt, adjacentHexes } from '../rules/hexScale';
 
 export const FISSURE_VERSION = 50;
 export const fissureOn = (s: Pick<BattleState, 'kuralSurumu'>): boolean => ruleVersion(s) >= FISSURE_VERSION;
@@ -80,7 +81,13 @@ function convertible(s: BattleState, h: Offset): boolean {
   return !objectAt(s, h);
 }
 
-/** Seçilen altıgenden geçen düz eksen hattı, alanın bir kenarından karşı kenarına; `widthHexes` şerit (yön: eksen × yan). */
+/**
+ * Görev V2-HARITA B2: yarığın şerit sayısı: veride `widthFt` (⌊ft / hexFeet⌋); eski kayıttaki alan kuralında (`SpellZone.spec`)
+ * `widthHexes` kalmış olabilir, o kazanır (5 ft ızgarada aynı).
+ */
+const fissureWidth = (spec: FissureSpec, s: BattleState): number => dataHexes(spec, 'widthFt', s, 'widthHexes') ?? 1;
+
+/** Seçilen altıgenden geçen düz eksen hattı, alanın bir kenarından karşı kenarına; `fissureWidth` şerit (yön: eksen × yan). */
 export function fissureLine(s: BattleState, quake: SpellZone, at: Offset, dir: number, width = 2): Offset[] {
   const axis = Math.floor(dir / 2) % 3;
   const side = dir % 2 === 0 ? 1 : -1;
@@ -126,7 +133,7 @@ export function fissureProblem(s: BattleState, actor: Combatant, at: Offset | nu
   if (b.placed >= b.count) return `Yarık hakkı doldu (1d6 = ${b.count}).`;
   if (!Number.isInteger(dir) || dir < 0 || dir > 5) return 'Yarığın yönünü seç.';
   if (!at) return 'Yarığın geçeceği altıgeni seç.';
-  const hexes = fissureLine(s, b.quake, at, dir, b.spec.widthHexes);
+  const hexes = fissureLine(s, b.quake, at, dir, fissureWidth(b.spec, s));
   if (!hexes.length) return 'Yarık Earthquake alanının içinden geçmeli.';
   if (hexes.some((h) => structureAt(s, h, b.spec))) return 'Yarık bir yapının altından geçemez.';
   if (!hexes.some((h) => convertible(s, h))) return 'Bu hatta yarığa dönecek zemin yok.';
@@ -138,7 +145,7 @@ export function fissureProblem(s: BattleState, actor: Combatant, at: Offset | nu
 /** Yarığa dönecek altıgenler (önizleme ve açılış). */
 export function fissureHexes(s: BattleState, actor: Combatant, at: Offset, dir: number): Offset[] {
   const b = fissureBudget(s, actor);
-  return b ? fissureLine(s, b.quake, at, dir, b.spec.widthHexes).filter((h) => convertible(s, h)) : [];
+  return b ? fissureLine(s, b.quake, at, dir, fissureWidth(b.spec, s)).filter((h) => convertible(s, h)) : [];
 }
 
 /** Yerleştirme (`spell_followup` `choice: 'fissure:<yön>'`): bekleyen yarık alanı. */
@@ -148,7 +155,7 @@ export function executeFissurePlace(s: BattleState, actor: Combatant, cmd: Follo
   if (why) return fail(why);
   const b = fissureBudget(s, actor) as NonNullable<ReturnType<typeof fissureBudget>>;
   const at = cmd.targetHex as Offset;
-  const hexes = fissureLine(s, b.quake, at, dir, b.spec.widthHexes);
+  const hexes = fissureLine(s, b.quake, at, dir, fissureWidth(b.spec, s));
   const used = new Set((s.map?.zones ?? []).map((z) => z.id));
   let n = 1;
   while (used.has(`${PLAN_ID}:${actor.id}:${n}`)) n++;
@@ -196,7 +203,7 @@ export function fissureOpenEvents(state: BattleState, casterId: string, rng: Rng
     const spec = quake ? zoneSpecOf(quake)?.fissures : undefined;
     push([{ type: 'zone_ended', zoneId: p.id, name: p.name, reason: quake ? 'expired' : 'concentration' }]);
     if (!quake || !spec) continue;
-    const hexes = fissureLine(s, quake, plan.at, plan.dir, spec.widthHexes).filter((h) => convertible(s, h));
+    const hexes = fissureLine(s, quake, plan.at, plan.dir, fissureWidth(spec, s)).filter((h) => convertible(s, h));
     if (!hexes.length) continue;
     const roll = rollDice(spec.depthDie, rollTag(rng, { kind: 'damage', by: casterId }));
     const depthFt = roll.total * spec.depthStepFt;
@@ -238,13 +245,13 @@ export function executeFissureClimb(s: BattleState, actor: Combatant, cmd: { toF
   if (!Number.isFinite(toFt) || toFt % 5 !== 0 || toFt <= from || toFt > 0) return fail(`Yarıktan tırman: ${from} ft'ten 0 ft'e dek, 5 ft adımla.`);
   if (speedZero(actor.conditions) || effectSpeedZero(actor)) return fail('Hareket edemiyor: hızı 0.');
   if (!actor.pos) return fail('Konum yok.');
-  const climb = ((toFt - from) / 5) * 2;
+  const climb = ftToHex(toFt - from, s) * 2;
   const events: BattleEvent[] = [{ type: 'altitude_changed', targetId: actor.id, altitudeFt: toFt, label: 'yarıkta tırmanma', cost: climb, byId: actor.id }];
   let cost = climb;
   if (toFt === 0) {
     const to = cmd.to;
     if (!to) return fail('Yarıktan çıkmak için bitişik bir zemin altıgeni seç.');
-    if (distance(actor.pos, to) !== 1 || !isInside(to, sizeOf(s))) return fail('Çıkış altıgeni bitişik olmalı.');
+    if (distance(actor.pos, to) !== adjacentHexes(s) || !isInside(to, sizeOf(s))) return fail('Çıkış altıgeni bitişik olmalı.');
     if (fissureAt(s, to)) return fail('Çıkış altıgeni yarık olmamalı.');
     if (occupantAt(s, to, actor.id)) return fail('Çıkış altıgeni dolu.');
     const step = moveCostFn(s, actor)(to, actor.pos);
@@ -319,7 +326,7 @@ export function fissureAim(s: BattleState, actor: Combatant, foes: Combatant[]):
   const anchors = foes.filter((f) => f.pos && f.hp > 0 && !isAirborne(f) && b.quake.hexes.some((h) => sameHex(h, f.pos as Offset))).map((f) => f.pos as Offset);
   for (const at of anchors) {
     for (let dir = 0; dir < 6; dir++) {
-      const hexes = fissureLine(s, b.quake, at, dir, b.spec.widthHexes).filter((h) => convertible(s, h));
+      const hexes = fissureLine(s, b.quake, at, dir, fissureWidth(b.spec, s)).filter((h) => convertible(s, h));
       const lineKey = hexes.map(hexKey).sort().join(';');
       if (seen.has(lineKey)) continue;
       seen.add(lineKey);
@@ -353,7 +360,7 @@ export function fissureClimbCommand(s: BattleState, actor: Combatant, foes: Comb
   if (!inFissure(s, actor) || !actor.pos) return null;
   const alt = altitudeOf(actor);
   const left = speedHexes(actor) - actor.movementUsed;
-  const need = (-alt / 5) * 2;
+  const need = ftToHex(-alt, s) * 2;
   if (left >= need + 1) {
     const cost = moveCostFn(s, actor);
     const exits = neighbors(actor.pos, sizeOf(s)).filter((h) => !fissureAt(s, h) && !occupantAt(s, h, actor.id) && cost(h, actor.pos as Offset) !== null
@@ -362,7 +369,7 @@ export function fissureClimbCommand(s: BattleState, actor: Combatant, foes: Comb
     const to = exits.sort((a, b) => near(a) - near(b) || a.row - b.row || a.col - b.col)[0];
     if (to) return { toFt: 0, to };
   }
-  const up = Math.min(-5, alt + Math.floor(left / 2) * 5);
+  const up = Math.min(-5, alt + hexToFt(Math.floor(left / 2), s));
   return up > alt ? { toFt: up } : null;
 }
 

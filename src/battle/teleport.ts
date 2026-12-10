@@ -11,6 +11,7 @@ import { canSee } from './maprules';
 import { arrivalOccupant, bodyFitProblem, hexLabel, placeProblem, stackFitProblem } from './movement';
 import { reachToHex } from './body';
 import type { BattleEvent, BattleState, Combatant } from './types';
+import { hexToFt } from '../rules/hexScale';
 
 /** Kuyruk 18 H2: `trees` (Tree Stride): başlangıç ve varış altıgeninin yanında ağaç (zemin `a` ya da ağaç nesnesi). */
 /** Kuyruk 19: `companion` 5 ft içindeki istekli bir dostu da götürür (Dimension Door); `reuse` büyü sürdükçe her tur bir kez, 5 ft hareketle (Tree Stride). */
@@ -26,7 +27,7 @@ export function teleportProblem(state: BattleState, actor: Combatant, to: Offset
   if (actor.auraNoTeleport) return 'Işınlanma engelli (Gamma aurası).';
   // Kuyruk K69 (sürüm 53, çok altıgen): menzil gövdenin en yakın altıgeninden, varışta gövde sığmalı.
   const d = reachToHex(state, actor, to);
-  if (d * 5 > spec.rangeFt) return `${hexLabel(to)} menzil dışında (en çok ${spec.rangeFt} ft).`;
+  if (hexToFt(d, state) > spec.rangeFt) return `${hexLabel(to)} menzil dışında (en çok ${spec.rangeFt} ft).`;
   // Kuyruk K71c (sürüm 58+): ışınlananın kendi düzeyleri (havadaki yerdekinin üstüne gelir).
   // Görev KARAR104-KALAN A8 (104+): sürü paylaşımı varışta da (`arrivalOccupant`).
   const other = arrivalOccupant(state, actor, to, moverBand(state, actor));

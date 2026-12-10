@@ -8,6 +8,7 @@ import kaleKapi from '../../data/kale-kapi.json';
 import type { TerrainType } from '../map/terrain';
 import type { BattleState, MapObject, ObjectKind, ObjectState } from './types';
 import type { Offset } from '../rules/hex';
+import { hexesWithin, type HexScaleSrc } from '../rules/hexScale';
 
 interface ObjectTerrain { movement: 'normal' | 'difficult' | 'blocked'; cover: 0 | 2 | 5; blocksSight: boolean }
 export interface ObjectDef {
@@ -25,8 +26,11 @@ export const OBJECTS = { ...data.kinds, ...kaleKapi.nesneler } as unknown as Rec
 export const OBJECT_KINDS = Object.keys(OBJECTS) as ObjectKind[];
 export const OBJECT_DATA = data as unknown as {
   oilSpill: number; lockDc: number;
-  keg: { save: 'dex'; dc: number; damage: string; damageType: string; radiusHexes: number; half: boolean; srd: string };
+  /** Görev V2-HARITA B2: patlama yarıçapı ft (`radiusFt`; altıgen ⌊ft / hexFeet⌋, `kegRadius`). */
+  keg: { save: 'dex'; dc: number; damage: string; damageType: string; radiusFt: number; half: boolean; srd: string };
 };
+/** Barut fıçısı patlama yarıçapı (altıgen; 5 ft ızgarada 2). */
+export const kegRadius = (s: HexScaleSrc): number => hexesWithin(OBJECT_DATA.keg.radiusFt, s);
 
 const key = (h: Offset) => `${h.col},${h.row}`;
 

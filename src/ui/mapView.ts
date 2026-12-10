@@ -26,6 +26,7 @@ import { TRIGGERED, activeRules, darkRule, dimLightOn, isBog, lightLevels, litHe
 import { gateAt } from '../battle/mapcommands';
 import { areaHexes } from '../rules/area';
 import { distance, hexKey, type GridSize, type Offset } from '../rules/hex';
+import { ftToHex } from '../rules/hexScale';
 import { GM_CONTEXT, contextFor } from './session';
 import { hexText } from './log';
 import { getLang, t } from '../i18n';
@@ -103,7 +104,7 @@ export function movableHexes(state: BattleState, actorId: string): Map<string, n
   if (!actor?.pos || state.status !== 'active') return out;
   // Görev H1: yalnızca menzildeki altıgenler denenir (geniş haritada bütün ızgarayı denemek yavaş); hızın iki katı
   // (Dash) + 1 altıgen payı, hareket her adımda en az 1 altıgen harcar.
-  const reach = Math.ceil((Math.max(actor.speed, actor.fly ?? 0, 30) * 2) / 5) + 1;
+  const reach = Math.ceil(ftToHex(Math.max(actor.speed, actor.fly ?? 0, 30) * 2, state)) + 1;
   for (const h of allHexes(gridOf(state))) {
     if (distance(actor.pos, h) > reach) continue;
     const r = tryCommand(state, { type: 'move', actorId, to: h });

@@ -32,6 +32,7 @@ import { globalRule } from './ruleControl';
 import { b94On } from './b94Surum';
 import { resourceLeft, type ActiveEffect, type BattleEvent, type BattleState, type Combatant, type UsableFeature } from './types';
 import { te99On } from './te99Surum';
+import { ftToHex, hexToFt } from '../rules/hexScale';
 
 type Use = { feature: string; targetId?: string; to?: Offset; choice?: string };
 export const APEX_KINDS = ['fearAura', 'nimbus', 'wings', 'quiveringPalm', 'sanctuary', 'blinkStep', 'shadowMerge', 'selfEffect'] as const;
@@ -39,7 +40,7 @@ export const isApex = (f: UsableFeature): boolean => (APEX_KINDS as readonly str
 
 const on = (state: BattleState) => !!globalRule(state, 'featuresK19');
 const within = (state: BattleState, a: Combatant, b: Combatant, ft: number) =>
-  !state.map || (!!a.pos && !!b.pos && distance(a.pos, b.pos) * 5 <= ft);
+  !state.map || (!!a.pos && !!b.pos && hexToFt(distance(a.pos, b.pos), state) <= ft);
 
 const fearTargets = (state: BattleState, actor: Combatant, ft: number) => Object.values(state.combatants)
   .filter((c) => c.side !== actor.side && !c.civilian && isTargetable(c) && c.hp > 0 && within(state, actor, c, ft) && (!state.map || canSee(state, actor, c)));
@@ -121,12 +122,12 @@ export function apexProblem(state: BattleState, actor: Combatant, f: UsableFeatu
     if (!cmd.to) return live ? null : 'Küpün merkezini seç.';
     if (live) {
       const from = live.center ?? live.hexes[0];
-      if (from && distance(from, cmd.to) * 5 > e.moveFt) return `Küp en çok ${e.moveFt} ft taşınır.`;
+      if (from && hexToFt(distance(from, cmd.to), state) > e.moveFt) return `Küp en çok ${e.moveFt} ft taşınır.`;
       // Görev B94 (sürüm 94+, SRD 5.2.1 s. 46 "to a space within 120 feet of yourself"): yeni yer Druid'in menzilinde.
-      if (b94On(state) && (!actor.pos || distance(actor.pos, cmd.to) * 5 > e.rangeFt)) return `Menzil ${e.rangeFt} ft.`;
+      if (b94On(state) && (!actor.pos || hexToFt(distance(actor.pos, cmd.to), state) > e.rangeFt)) return `Menzil ${e.rangeFt} ft.`;
       return null;
     }
-    if (!actor.pos || distance(actor.pos, cmd.to) * 5 > e.rangeFt) return `Menzil ${e.rangeFt} ft.`;
+    if (!actor.pos || hexToFt(distance(actor.pos, cmd.to), state) > e.rangeFt) return `Menzil ${e.rangeFt} ft.`;
     return payment(actor, f) ? null : `${f.name}: Wild Shape kullanımı kalmadı.`;
   }
   return null;
@@ -183,7 +184,7 @@ export function executeApex(state: BattleState, actor: Combatant, f: UsableFeatu
     if (state.map && actor.pos) {
       events.push({ type: 'zone_created', zone: {
         id: `feature:${f.key}:${actor.id}:${state.round}`, spellId: `feature:${f.key}`, name: f.name, casterId: actor.id, side: actor.side,
-        dc: 0, slotLevel: 0, hexes: [], anchorId: actor.id, radius: Math.round(e.radiusFt / 5), until,
+        dc: 0, slotLevel: 0, hexes: [], anchorId: actor.id, radius: Math.round(ftToHex(e.radiusFt, state)), until,
         damage: String(Math.max(0, actor.modifiers.cha + actor.proficiency)),
         // Görev B94 (94+, "Bright Light that is sunlight"): alan güneş ışığı (Sunlight Sensitivity).
         spec: { on: ['start'], targets: 'enemies', damageType: 'radiant', color: '#ffe680', icon: '☀', ...(b94On(state) ? { sunlight: true } : {}) },

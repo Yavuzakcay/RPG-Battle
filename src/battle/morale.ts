@@ -18,6 +18,7 @@ import { SKILLS, isSkill } from '../rules/skills';
 import type { Ability } from '../rules/abilities';
 import type { ExtraDie } from '../rules/attack';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant } from './types';
+import { hexToFt } from '../rules/hexScale';
 
 export const COLLAPSE_ID = 'moral:cokmus';
 export const DAZE_ID = 'moral:bunalmis';
@@ -122,7 +123,7 @@ export function rallyProblem(state: BattleState, actor: Combatant | undefined, t
   if (actor.hp <= 0 || collapsed(actor)) return 'Önce kendin toparlanmalısın.';
   if (target.side !== actor.side || target.moralMax === undefined) return 'Yalnızca dost karakter toparlanır.';
   if (!collapsed(target)) return `${target.name} çökmüş değil.`;
-  if (!actor.pos || !target.pos || gap(state, actor, target) * 5 > MORAL.moralToparlamaEylem.menzilFt) return `${target.name} çok uzakta (en çok ${MORAL.moralToparlamaEylem.menzilFt} ft).`;
+  if (!actor.pos || !target.pos || hexToFt(gap(state, actor, target), state) > MORAL.moralToparlamaEylem.menzilFt) return `${target.name} çok uzakta (en çok ${MORAL.moralToparlamaEylem.menzilFt} ft).`;
   return null;
 }
 

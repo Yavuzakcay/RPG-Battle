@@ -65,6 +65,7 @@ import { diggable } from './burrow';
 import { swarm95On } from './swarm95Surum';
 import { isSwarm, swarmShareOk } from './swarmShare';
 import { karar104On } from './karar104Surum';
+import { ftToHex, hexToFt, adjacentFt, adjacentHexes } from '../rules/hexScale';
 
 /** Kullanıcıya gösterilen 1 tabanlı konum metni. */
 export const hexLabel = (o: Offset): string => `sütun ${o.col + 1}, satır ${o.row + 1}`;
@@ -210,7 +211,7 @@ export function executePlace(state: BattleState, actorId: string, at: Offset, ct
     const map = getMap(state.map.id, { mirrored: state.map.mirrored, variantId: state.map.variantId });
     const zone = actor.side === 'party' ? map.startZones.players : map.startZones.enemies;
     // KQ6-8 (sürüm 82): yüzücü canavar bölgeye bitişik su altıgenine de konabilir.
-    const swimNear = !!actor.swimFt && yuzmeOn(state) && waterHexAt(state, at) && zone.some((h) => distance(h, at) <= 1);
+    const swimNear = !!actor.swimFt && yuzmeOn(state) && waterHexAt(state, at) && zone.some((h) => adjacentFt(distance(h, at), state));
     if (!zone.some((h) => sameHex(h, at)) && !swimNear) return fail(`${hexLabel(at)} kendi başlangıç bölgende değil.`);
   }
   for (const h of bodyAt(state, actor, at)) {
@@ -551,7 +552,7 @@ function sphereLimit(state: BattleState, actor: Combatant): ((h: Offset, prev: O
     let run = 1;
     for (let k = 1, x = prev; k < 6 && pit(x); k++) { run++; const ax = offsetToAxial(x); x = axialToOffset({ q: ax.q - d.q, r: ax.r - d.r }); }
     for (let k = 1, x = axialToOffset({ q: b.q + d.q, r: b.r + d.r }); k < 6 && pit(x); k++) { run++; const ax = offsetToAxial(x); x = axialToOffset({ q: ax.q + d.q, r: ax.r + d.r }); }
-    return run * 5 <= lim.maxGapFt ? 'jump' : 'block';
+    return hexToFt(run, state) <= lim.maxGapFt ? 'jump' : 'block';
   };
 }
 
@@ -587,7 +588,7 @@ export function executeMove(state: BattleState, actor: Combatant, to: Offset, rn
   const path = findPath(from, to, size, safe, remaining) ?? findPath(from, to, size, cost, remaining);
   if (!path) {
     // Kuyruk 21 D2b: bitişik yokuş yukarı yürüyen merdiven basamağına adım: adım atılır, bir altıgen geri kayılır.
-    if (!flying && distance(from, to) === 1 && isUphillStep(state, from, to)) {
+    if (!flying && distance(from, to) === adjacentHexes(state) && isUphillStep(state, from, to)) {
       const step = enterCost(terrainAt(state, to), false) ?? 1;
       if (step > remaining) return fail(`Hareket yetmiyor: ${step} altıgen gerekli, ${Math.max(0, remaining)} kaldı.`);
       const moved: BattleEvent = { type: 'moved', actorId: actor.id, path: [to], cost: step };
@@ -744,7 +745,7 @@ export function highJumpFt(state: BattleState, c: Combatant): number {
 }
 /** Görev WS92: yerinde zıplamanın hareket maliyeti (Jump büyüsü 10 ft; Standing Leap yüksek atlaması ft başına 1 ft). */
 const highJumpCost = (c: Combatant, state?: BattleState): number => (spellJumpFt(c) > 0 ? SPELL_JUMP_COST
-  : Math.max(1, Math.ceil(Math.max(leapOf(c)?.high ?? 0, state && kalan100On(state) ? srdHighJumpFt(c, highJumpRunning(c, state)) : 0) / 5)));
+  : Math.max(1, Math.ceil(ftToHex(Math.max(leapOf(c)?.high ?? 0, state && kalan100On(state) ? srdHighJumpFt(c, highJumpRunning(c, state)) : 0), state))));
 
 /** Yerinde yüksek zıplamanın sorunu (yoksa null): sürüm 52, katmansız harita, Jump etkisi, bu tur zıplanmamış, 10 ft hareket. */
 export function highJumpProblem(state: BattleState, actor: Combatant): string | null {
@@ -845,7 +846,7 @@ export function executeJump(state: BattleState, actor: Combatant, to: Offset, rn
   }
   // Kuyruk K71b (sürüm 57+, K7): Long Jump alçak engelin (tepesi atlama mesafesinin dörtte biri ya da altı; SRD "low
   // obstacle") üstünden geçer; SRD'deki isteğe bağlı DC 10 Atletizm zarı atılmaz (⚠). Mesafe: kanal genişliği (gap × 5 ft).
-  const lowFt = climbOn(state) ? (gap * 5) / 4 : -1;
+  const lowFt = climbOn(state) ? hexToFt(gap, state) / 4 : -1;
   for (let i = 1; i <= gap; i++) {
     const h = axialToOffset({ q: start.q + step.q * i, r: start.r + step.r * i });
     const t = terrainAt(state, h);
@@ -869,7 +870,7 @@ export function executeJump(state: BattleState, actor: Combatant, to: Offset, rn
   const running = actor.run !== null && actor.run.dir === dir && actor.run.hexes >= 2;
   // Kuyruk 19: Step of the Wind bu tur atlama mesafesini iki katına çıkarır.
   const range = jumpRangeFeet(actor, running, state) * (usedThisTurn(state, actor, 'step-of-the-wind') ? 2 : 1);
-  const width = gap * 5;
+  const width = hexToFt(gap, state);
   const walkCost = gap + (enterCost(landing, isAirborne(actor)) ?? 1);
   const remaining = speedHexes(actor) - actor.movementUsed;
   // Büyü yalnızca gerekince ya da daha ucuzsa harcanır (engel, menzil ya da maliyet).

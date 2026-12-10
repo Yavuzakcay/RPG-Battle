@@ -10,6 +10,7 @@ import type { SpellMechanics } from '../data/types';
 import { execute, type BattleState, type Combatant, type Command } from '../battle';
 import { summonDef } from '../battle/summons';
 import { axialToOffset, distance, isInside, offsetToAxial, withinRange, type Offset } from '../rules/hex';
+import { ftToHex, hexToFt } from '../rules/hexScale';
 import { pickArea, type AreaPick, type AreaTargetSpec } from '../battle/areaAttack';
 import { mechanicsAt } from '../battle/spellVersion';
 import { ruleVersion } from '../battle/ruleVersion';
@@ -218,7 +219,7 @@ export function featureTeleportHexes(state: BattleState, actorId: string, featur
     const out: Offset[] = [];
     for (let row = 0; row < state.map.tiles.length; row++) {
       for (let col = 0; col < (state.map.tiles[row]?.length ?? 0); col++) {
-        if (distance(actor.pos, { col, row }) * 5 <= e.rangeFt) out.push({ col, row });
+        if (hexToFt(distance(actor.pos, { col, row }), state) <= e.rangeFt) out.push({ col, row });
       }
     }
     return out;
@@ -238,7 +239,7 @@ export function summonHexes(state: BattleState, actorId: string, spell: Spell, c
   for (let row = 0; row < rows; row++) {
     for (let col = 0; col < cols; col++) {
       const at = { col, row };
-      if (distance(actor.pos, at) * 5 > def.rangeFt) continue;
+      if (hexToFt(distance(actor.pos, at), state) > def.rangeFt) continue;
       const cmd: Command = { type: 'cast_spell', actorId, spellName: spell.name, targetHex: at, ...(choice ? { choice } : {}) };
       if (execute(state, cmd, contextFor(state, actorId), () => 0.5).ok) out.push(at);
     }
@@ -279,14 +280,14 @@ export function spellLightFt(state: BattleState, spell: Spell): { bright: number
   const m = mechanicsAt(state, spell);
   // Kuyruk K67b: büyücüdeki ışık (Flame Blade, Produce Flame), isabetteki (Starry Wisp), hedefin ışığı (Shining Smite),
   // yalnız loş silindir (Moonbeam: alanın kendisi).
-  if (m.selfLightDim) return { bright: (m.selfLight ?? 0) * 5, dim: m.selfLightDim * 5 };
-  if (m.afterHit?.lightDim) return { bright: 0, dim: m.afterHit.lightDim * 5 };
-  if (m.wardLight !== undefined) return { bright: m.wardLight * 5, dim: 0 };
+  if (m.selfLightDim) return { bright: hexToFt(m.selfLight ?? 0, state), dim: hexToFt(m.selfLightDim, state) };
+  if (m.afterHit?.lightDim) return { bright: 0, dim: hexToFt(m.afterHit.lightDim, state) };
+  if (m.wardLight !== undefined) return { bright: hexToFt(m.wardLight, state), dim: 0 };
   if (m.zone && m.zone.light === undefined && m.zone.lightDim === 0) return { bright: 0, dim: spell.area?.sizeFt ?? 5 };
   const src = [m.effect, m.failEffect, m.zone].find((x) => x && (x as { lightDim?: number }).lightDim) as { light?: number; lightDim?: number } | undefined;
   if (!src?.lightDim) return null;
-  const bright = src === m.zone && src.light === 0 ? spell.area?.sizeFt ?? 0 : Math.max(0, src.light ?? 0) * 5;
-  return { bright, dim: src.lightDim * 5 };
+  const bright = src === m.zone && src.light === 0 ? spell.area?.sizeFt ?? 0 : hexToFt(Math.max(0, src.light ?? 0), state);
+  return { bright, dim: hexToFt(src.lightDim, state) };
 }
 
 /** Kuyruk K65a: alan büyüsünün serbest şekli (sürüm 49; yoksa undefined). */
@@ -457,7 +458,7 @@ function airPreview(state: BattleState, actor: Combatant, spell: Spell, s: NonNu
  * ötedeki nişan noktası (harita dışında kalabilir; yalnızca yön verir). Sıra: saat yönünde, üstten başlayarak.
  */
 export function directionAims(from: Offset, sizeFt: number): Array<{ dir: number; aim: Offset }> {
-  const steps = Math.max(1, Math.floor(sizeFt / 5));
+  const steps = Math.max(1, Math.floor(ftToHex(sizeFt, null)));
   const a = offsetToAxial(from);
   // Düz üstlü altıgen: üst, sağ üst, sağ alt, alt, sol alt, sol üst (eksenel yönler).
   const dirs = [[0, -1], [1, -1], [1, 0], [0, 1], [-1, 1], [-1, 0]] as const;

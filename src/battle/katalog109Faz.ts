@@ -6,6 +6,7 @@
  * 108 ve altında boş. Saf.
  */
 import { distance, ring, withinRange, type Offset } from '../rules/hex';
+import { ftToHex } from '../rules/hexScale';
 import { getMonster } from '../data';
 import { gucKimligi, gucOf } from './katalog109Data';
 import { katalog109On } from './katalog109Surum';
@@ -61,7 +62,7 @@ export function k109PhaseEvents(state: BattleState, c: Combatant): BattleEvent[]
     if (hexes.length) out.push(zone('Uyanan Deniz', hexes, 100000, { difficult: f.zorluZemin.maliyet, targets: 'all', color: '#2a4a6b', icon: '🌊' }));
   }
   if (f.yuzey) {
-    const r = Math.floor(f.yuzey.radiusFt / 5);
+    const r = Math.floor(ftToHex(f.yuzey.radiusFt, state));
     // GECE-KATALOG-KALAN (110; `s110` verisinde `kenar`): haritanın kenar altıgenleri (arena kenarı).
     const edge = (): Offset[] => { const out: Offset[] = []; for (let row = 0; row < size.rows; row++) for (let col = 0; col < size.cols; col++) if (row === 0 || col === 0 || row === size.rows - 1 || col === size.cols - 1) out.push({ col, row }); return out; };
     const hexes = (f.yuzey.kenar ? edge() : f.yuzey.halka ? ring(c.pos, r, size) : withinRange(c.pos, r, size)).filter((h) => distance(h, c.pos as Offset) > 0 && free(state, h));
@@ -72,7 +73,7 @@ export function k109PhaseEvents(state: BattleState, c: Combatant): BattleEvent[]
     }
   }
   if (f.alan) {
-    const hexes = withinRange(c.pos, Math.floor(f.alan.radiusFt / 5), size).filter((h) => distance(h, c.pos as Offset) > 0);
+    const hexes = withinRange(c.pos, Math.floor(ftToHex(f.alan.radiusFt, state)), size).filter((h) => distance(h, c.pos as Offset) > 0);
     out.push(zone(f.alan.name, hexes, f.alan.rounds, f.alan.spec));
   }
   for (const [mid, n] of Object.entries(f.cagir ?? {})) out.push(...spawnMonsters(state, c, mid, n, `faz2-${mid}`));

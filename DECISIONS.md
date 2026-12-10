@@ -49,6 +49,58 @@ canavar verisi ve yeni mekanik; SRD canavarlarına ve renkli ejderhalara dokunul
 - **E5. Can zarı ve diller:** Dungeondex yan tablosunda `hpZar` (boyut zarı M d8, L d10, H d12, G d20; N = HP / (zar ortalaması + CON),
   kalan sabit) ve `diller: ['Draconic']` (⚠ katalogda dil yok; kayıtta `unsupported` satırı). HP kartta "HP (zar)", "Diller" satırı TR/EN.
 
+## V2-HARITA B2: altıgen yazılmış sabitler ft'ye, ayak izi veriden (Aşama 1B, PR-B2; 2026-12-10; davranış, kural sürümü ve kayıt sürümü (37) değişmedi)
+
+1. **Kural:** mesafe olan her veri değeri ft yazılır (`…Ft`, değer = eski altıgen × 5), okunurken `hexesWithin(ft, state)` (⌊ft / hexFeet⌋)
+   ile altıgene çevrilir. 5 ft ızgarada her değer eskisiyle aynı. Okuyucu `src/rules/hexScale.ts` `dataFt`/`dataHexes`: **eski altıgen
+   anahtarı varsa o kazanır** (× 5), çünkü eski kayıtların Game Master parametreleri (`map.ruleParams`) eski anahtarla durur; harita
+   kuralları savaş durumuna kopyalanmaz (`variantId` ile veriden okunur), bu yüzden durum ve olay günlüğü bayt bayt aynı.
+2. **Ayak izi veriden:** `data/ayak-izi.json` `olcekler` (5 ft: T/S/M 1, L 3, H 7, G 19; 3 ft: T 1, S/M 3 (üçgen küme), L 7, H 19, G 37),
+   `cokAltigenVarsayilan: [3]`; `src/rules/footprint.ts` `shapesFor(hexFeet)`, `hexCountAt`, `isMultiSize(size, hexFeet)`; `body.ts`,
+   `bodyLeaf.ts`, `riderCore.ts` ölçeği durumdan okur. `multiHex` yalnız 3 ft haritada varsayılan açık (`create.ts` `multiHexDefault`);
+   Game Master kurulumu yalnız seçim yapılmışsa yazar. 5 ft'te `SHAPES` ve sayılar aynen.
+3. **Dönüştürülenler:** harita kuralları (41 harita JSON'unda 124 değer: ışık/parlak/loş yarıçapı, karanlık görüş, ışıksız görüş, kural
+   yarıçapları, sivil hızı, yayılma; `data/hava.json`, `data/hava-eski.json`), Game Master parametreleri (`data/kural-kontrol.json`:
+   `hiddenObjects.radiusFt`, `deepWaterLimit.thresholdFt`, `heightCombat.rangeBonusFt`, `sandstorm` üçlüsü, `eruption.radiusFt`,
+   `tentFire.spreadFt`, `sentinelGaze.radiusFt`, `brazierLight.radiusFt`; sınırlar × 5, `step: 5`, `RuleParamSpec.step`), güçler
+   (`data/imza.json` aura `radiusFt` 10 değer, `data/katalog-gucler.json` 41, `data/canavarlar-yeni.json` 3, `data/summons.json`
+   `zoneRadiusFt`), nesne/alan (`girdap.json`, `nesne-hareket.json`, `nesneler.json` fıçı, `stealth.json` dikkat dağıtma,
+   `spells-69.json` yarık genişliği ve kafes çubuk yarıçapı), yapay zekâ (`yapay-zeka.json` `k73a.surMesafeFt`, `k73e.tehditMenzilFt`;
+   `yz-roller.json` `isikBuyuleri.uzaklikFt`), görsel (`efekt-baglama.json` su), kod sabitleri (`DANCE_LINK_FT`, kristal ışığı, kar/sis
+   görüş tabloları). Üretici betikler (`k50-imza-veri.py`, `katalog-gucler.py`, `k67b-isik.py`, harita üreticileri) ft yazar.
+4. **Bilerek altıgen kalanlar (mesafe değil, sayı/oran):** `imza.json` `enCokHex`, `spells-69.json` `maxHexes`/`maxByChoice`, yağ
+   dökülmesi altıgen sayısı, `dcPerExtraHex`, `moveCostPerHex`, sel genişlemesi, kaya/ağaç hat uzunluğu (`length`), su yüzeyi azalması
+   (`shrink`), in püskürmesi sayısı, `yz-roller.json` hedef öncelik ağırlıkları ve aday sayıları, boncuk `zeminYaricap`,
+   `harita/belgeler/terrain-ek.json`. İnce ızgarada bunların bir kısmı (hat uzunluğu, sel genişliği) B3'te ölçekle düşünülmeli.
+5. **Doğrulama:** 144 savaşlık tarama (B1 ile aynı) dönüşüm öncesi ağaçla karşılaştırıldı; hızlı regresyonlar ve dokunulan modüllerin
+   testleri. Sonuçlar PR açıklamasında.
+
+## V2-HARITA B1: ızgara ölçeğinin tek dönüşüm noktası `hexScale.ts` (Aşama 1B, PR-B1; 2026-12-10; davranış, kural sürümü ve kayıt sürümü (37) değişmedi)
+
+1. **Kaynak belge önceliği:** `V2-KUYRUK.md` (Bölüm 2B) ile `V2-HEX-IZGARA-GOREV.md` çelişirse kuyruk kazanır: ince ızgara (≈3 ft) bu işte,
+   "yeni mekanik yok" donması bu iş için geçersiz (kullanıcı, 2026-12-10).
+2. **Sürüm ayırma:** kural sürümü 132 bu işe (PR-B3 `HEX_V2_VERSION`) ayrıldı; 131 GEM-KADIM-DENGE'nin. `data/kural-surumu.json` B1 açılırken 130, `birlesik`'e GEM-KADIM-DENGE girince 131
+   (132 henüz kullanılmadı: çakışma yok). Kayıt sürümü PR-B3'te 37 → 38. B1 ve B2 hiçbir sürümü artırmaz.
+3. **Tek dönüşüm noktası** `src/rules/hexScale.ts`: `ftToHex`, `hexToFt`, `hexesWithin` (⌊ft / hexFeet⌋), `withinFt(d, ft)`,
+   `adjacentFt(d)` ("5 ft içinde"), `adjacentHexes`. Ölçek kaynağı savaş durumu (`BattleState.hexFeet`); durumun olmadığı yerde `null`
+   (= 5 ft). 5 ft ızgarada her işlev eski elle yazılmış `/ 5`, `* 5`, `<= 1`, `<= 12` ile bayt bayt aynı.
+4. **`BattleState.hexFeet`**: haritanın `hexFeet` alanı `startBattle`'da okunur, **yalnız 5'ten farklıysa** duruma yazılır (yoksa 5).
+   Böylece bütün v1 haritalarda başlangıç durumu ve olay günlüğü bayt bayt aynı (durum özetini imzalayan regresyonlar dahil).
+5. **Dikey ölçek ayrı:** irtifa ft'tir; prizma düzeyi (⌊irtifa / 5⌋, `cells.ts`) ve ft'yi 5'in katına yuvarlamalar (`Math.floor(x / 5) * 5`)
+   ızgara ölçeğinden bağımsızdır, dönüştürülmedi. İrtifa değişiminin hareket bütçesindeki altıgen maliyeti yatay birimdir: dönüştürüldü.
+6. **Kapsam dışı (B2):** hex olarak yazılmış sabitler (ışık yarıçapları, `darkvisionHexes`, `DANCE_LINK_HEXES`, `footprint.ts` tablosu,
+   JSON değerleri). **Kapsam dışı (B3):** `null` geçilen yerler (durum kapsamda yok) ince ızgarada durumu taşımalı; liste PR açıklamasında.
+   `src/sim/` (ölçüm ve SRD kahini) ve testler dönüştürülmedi.
+7. **Sayılar:** 131 dosyada `hexScale` işlevlerine 494 çağrı (≈500 yer: yapay zekâ 110, savaş modülleri ≈350, arayüz/geometri 39).
+   23 çağrı `null` (durum kapsamda değil: `area.ts` geometri, metin biçimleyiciler, `speedHexes`, `walkBudgetHexes`, `collapseRadius`,
+   `shoveHex`, `standUpCost`, `auraSpec`, `engaged`, `whirlpoolSize`, `objectAttackCommand`, `meleeReachHexes`, `directionAims`,
+   `civilianCombatant`, `chargeHolds`). Bilerek kalan `/ 5` 13, `* 5` 26: dikey düzey, ft'yi 5'in katına yuvarlama, zar ve ft karşılaştırması.
+8. **Doğrulama:** 144 savaşlık tarama (8 parti × 12 senaryo, 5/11/17. seviye, tohum 3, 8 tur; son durumun tam JSON özeti) dönüşüm
+   öncesi ağaçla 0 fark; `mc3Regresyon`, `yz121Regresyon`, `k72Duvar`, `heightScene` altınları aynı.
+9. **B3'e notlar (5 ft'te etkisiz, ince ızgarada ele alınacak):** hareket sayacı eşikleri (`movementUsed < 1` "5 ft hareket", koşu
+   `>= 2` "10 ft"), tırmanma bütçesinden irtifaya ters dönüşüm (`left * 5`, motor `toFt % 5` istiyor), `spells.ts` taşıma
+   `speedHexes(actor) * 10`, Dancing Lights bağ metni `DANCE_LINK_HEXES * 5`, `mapView` mesafe etiketi (`null`), kod içi altıgen
+   sabitleri (`withinRange(.., 3)`, `ring(aim, 2)`, `bestD = 13`).
 ## KALE-DONGU-DUZELT: döngüsel içe aktarma başlatma hatası (2026-12-10; kural ve kayıt sürümü aynı)
 
 - **Sorun:** #34 KALE-GECE-KAPISI'dan sonra `MapBattle` döngüsel bileşene `kaleKapi.ts`'ten (→ `divine`/`maprules` → … ) giriyordu;

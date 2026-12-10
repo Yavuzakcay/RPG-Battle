@@ -3,7 +3,8 @@
  * Gargantuan yaratıklar birden çok altıgen kaplar (`src/rules/footprint.ts`, harita/belgeler/COKLU-ALTIGEN.md); kapalıyken
  * (varsayılan) ve Medium ve altında gövde tek altıgendir: bu modülün bütün yardımcıları eski hesapla birebir aynıdır.
  */
-import { footprint, footprintDistance, type FootprintSize } from '../rules/footprint';
+import { footprint, footprintDistance, isMultiSize, type FootprintSize } from '../rules/footprint';
+import { hexFeetOf } from '../rules/hexScale';
 import { distance, sameHex, type Offset } from '../rules/hex';
 import { ruleVersion } from './ruleVersion';
 import { binekMb4On } from './binekSurum';
@@ -13,7 +14,7 @@ import type { BattleState, Combatant } from './types';
 export const bodyStats = { multi: 0 };
 
 /** Çok altıgen bayrakları (Kuyruk 43: `multiHexMax` klasik haritada Gargantuan'ı Huge şekline indirir). */
-type MH = Pick<BattleState, 'multiHex' | 'multiHexMax'>;
+type MH = Pick<BattleState, 'multiHex' | 'multiHexMax'> & Partial<Pick<BattleState, 'hexFeet'>>;
 
 /** Yaratığın bu savaştaki ayak izi boyutu. */
 export function bodySize(state: MH, c: Pick<Combatant, 'size'>): FootprintSize {
@@ -25,14 +26,15 @@ export function isMultiHex(state: MH, c: Pick<Combatant, 'size'>): boolean {
   if (!state.multiHex) return false;
   // Kuyruk MB4 (72+, ⚠ karar): bineğinin üstündeki binici tek altıgen (bineğin çapası): hedefleme, menzil, görüş, siper, alan.
   if ((c as Partial<Combatant>).riding && binekMb4On(state as Pick<BattleState, 'kuralSurumu' | 'multiHex'>)) return false;
-  const big = c.size === 'L' || c.size === 'H' || c.size === 'G';
+  // Görev V2-HARITA B2: çok altıgenli boyutlar ızgara ölçeğine göre `data/ayak-izi.json`'dan (5 ft: L/H/G).
+  const big = isMultiSize(c.size as FootprintSize, hexFeetOf(state));
   if (big) bodyStats.multi++;
   return big;
 }
 
 /** Yaratık `at` çapasında dursaydı kaplayacağı altıgenler. */
 export function bodyAt(state: MH, c: Pick<Combatant, 'size'>, at: Offset): Offset[] {
-  return isMultiHex(state, c) ? footprint(at, bodySize(state, c)) : [at];
+  return isMultiHex(state, c) ? footprint(at, bodySize(state, c), hexFeetOf(state)) : [at];
 }
 
 /** Yaratığın kapladığı altıgenler (konumsuzsa boş). */

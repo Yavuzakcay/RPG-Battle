@@ -25,7 +25,7 @@ def reach(T, start):
   return seen
 R = range
 
-NIGHT = lambda lights: {"id": "night", "lights": [[c + 1, r + 1] for c, r in lights], "lightRadiusHexes": 2, "passivePerceptionPenalty": 5, "hideAdvantage": True,
+NIGHT = lambda lights: {"id": "night", "lights": [[c + 1, r + 1] for c, r in lights], "lightRadiusFt": 10, "passivePerceptionPenalty": 5, "hideAdvantage": True,
   "note": "Gece: yalnızca ışık kaynaklarının çevresi aydınlık. Işıksız altıgende gizlenene karşı karanlık görüşü olmayan gözcünün pasif Algısı −5, Gizlen zarı avantajlı."}
 ICE = {"id": "ice", "terrain": "i", "save": "DEX", "dc": 10, "onFail": "prone", "endsMovement": True, "note": "Buz (i): girince DEX DC 10, başarısızsa Prone ve hareket biter (mevcut buz kuralı)."}
 DEEP = {"id": "deepWater", "terrain": "w", "swim": True, "heavyArmorSink": {"ability": "STR", "skill": "Athletics", "dc": 12, "drownAfterRounds": 3},

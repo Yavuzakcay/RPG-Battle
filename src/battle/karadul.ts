@@ -29,6 +29,7 @@ import { rollDice, rollTag, type Rng } from '../rules/dice';
 import type { Ability } from '../rules/abilities';
 import type { CharacterSheet } from '../rules/stats';
 import { resourceLeft, type AttackOption, type BattleEvent, type BattleState, type Combatant, type ExtraDamage, type ShapeStats, type UsableFeature } from './types';
+import { hexToFt } from '../rules/hexScale';
 
 export const KARADUL = data;
 export const KARADUL_ID = data.subclass.id;
@@ -97,7 +98,7 @@ export function karadulProblem(state: BattleState, actor: Combatant, f: UsableFe
   if (!t || t.hp <= 0 || t.side === actor.side) return 'Bir düşman seç.';
   if (!data.bakis.turler.includes(typeOf(state, t) ?? '')) return `${t.name} insansı ya da canavar değil.`;
   if (charmedBy(t, actor)) return `${t.name} zaten büyülenmiş.`;
-  if (state.map && (!actor.pos || !t.pos || gap64(state, actor, t) * 5 > data.bakis.menzilFt)) return `${data.bakis.menzilFt} ft içinde olmalı.`;
+  if (state.map && (!actor.pos || !t.pos || hexToFt(gap64(state, actor, t), state) > data.bakis.menzilFt)) return `${data.bakis.menzilFt} ft içinde olmalı.`;
   if (charmCount(state, actor) >= Math.max(data.bakis.enAzHedef, humanMods(actor).cha)) return 'Aynı anda büyüleyebileceğin hedef sınırı doldu (CHA).';
   return null;
 }

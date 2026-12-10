@@ -1,4 +1,5 @@
 import { karar104On } from './karar104Surum';
+import { hexToFt } from '../rules/hexScale';
 import { featureLevel } from './classLevel';
 import { askChoice, askPicks } from '../rules/choice';
 import { srd106On } from './srd106Surum';
@@ -44,7 +45,7 @@ const has = (c: Combatant, trait: string) => !!c.traits?.includes(trait);
 /** Menzil (ft) içinde mi (haritasız savaşta her zaman). */
 function within(state: BattleState, a: Combatant, b: Combatant, ft: number): boolean {
   if (!state.map) return true;
-  return !!a.pos && !!b.pos && distance(a.pos, b.pos) * 5 <= ft;
+  return !!a.pos && !!b.pos && hexToFt(distance(a.pos, b.pos), state) <= ft;
 }
 
 /** Seviye eşiklerinden zar sayısı ({"2":1,"7":2,…}). */

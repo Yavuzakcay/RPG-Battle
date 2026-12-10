@@ -14,10 +14,10 @@ def deck(tiles):
            note="Çürük güverte: işaretli tahtalar ağırlıkla çöker (DEX DC 12; başarısızsa 1d6 + Prone, yürüyüş biter); ortadaki tahtanın altında gizli bölme.")
 WORM = R('wormAmbush', monster='ankheg', canavar='bukrek-yavrusu', lair=one(4, 8), emergeRound=3, dc=12, escapeDc=13, sand=['.', 'd'],
          note="Kum pususu: 3. turda kumda duran, yuvaya en yakın parti üyesinin yanından Bükrek Yavrusu çıkar (kural sürümü 123+; daha eski savaşta Ankheg); Algı DC 12 sezerse kurtulur, sezmezse yakalanır (kaçış DC 13).")
-SAND = R('sandstorm', kind='kum', visibilityHexes=8, rangedDisadvantageBeyondHexes=4, downwindRangeHexes=2, hideCheckAdvantage=True,
+SAND = R('sandstorm', kind='kum', visibilityFt=40, rangedDisadvantageBeyondFt=20, downwindRangeFt=10, hideCheckAdvantage=True,
          note="Kum fırtınası: 8 altıgen görüş, 4 altıgen ötesine menzilli dezavantaj; rüzgâr yönüne atış +10 ft, rüzgâra karşı dezavantajlı.")
 WIND = R('wind', dir='SE', strength=1)
-SNOW = R('sandstorm', kind='kar', visibilityHexes=6, rangedDisadvantageBeyondHexes=3, downwindRangeHexes=2, hideCheckAdvantage=True,
+SNOW = R('sandstorm', kind='kar', visibilityFt=30, rangedDisadvantageBeyondFt=15, downwindRangeFt=10, hideCheckAdvantage=True,
          note="Kar fırtınası (kar körlüğü): 6 altıgen görüş, 3 ötesine menzilli dezavantaj; rüzgâr yönüne atış +10 ft, rüzgâra karşı dezavantajlı.")
 SNOW_WIND = R('wind', dir='S', strength=1)
 PLAN = {  # harita → (gündüz ek kurallar, gece ek kurallar)

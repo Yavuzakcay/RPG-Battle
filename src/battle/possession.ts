@@ -34,6 +34,7 @@ import { saveEffect } from './maprules';
 import { k62acikOn } from './k62acikSurum';
 import type { Rng } from '../rules/dice';
 import type { BattleEvent, BattleState, Combatant, Command, CommandContext, ShapeStats } from './types';
+import { ftToHex, hexToFt, adjacentFt } from '../rules/hexScale';
 
 type CastCommand = Extract<Command, { type: 'cast_spell' }>;
 
@@ -78,7 +79,7 @@ export function possessionProblem(state: BattleState, actor: Combatant, target: 
   if (target.id === actor.id || !actor.pos || !target.pos || target.hp <= 0 || target.offFloor) return 'Hedef ayakta değil.';
   if (!spec.types.includes(target.creatureType ?? 'humanoid') || target.shape) return `${target.name}: yalnızca ${spec.types.join('/')} ele geçirilebilir.`;
   // Kuyruk K64b: çok altıgenli gövdede uzaklık gövdeler arası (`gap`; bayrak kapalıyken `distance` ile aynı).
-  if (gap(state, actor, target) * 5 > spec.reachFt) return `${target.name}: ${spec.reachFt} ft içinde olmalı.`;
+  if (hexToFt(gap(state, actor, target), state) > spec.reachFt) return `${target.name}: ${spec.reachFt} ft içinde olmalı.`;
   const sc = sightConditions(actor, target, state);
   if (sc.targetConditions.includes('Invisible') || sc.attackerConditions.includes('Blinded')) return `${actor.name} ${target.name} hedefini görmüyor.`;
   if (target.possessionImmune?.includes(actor.id)) return `${target.name} bu ele geçirmeye bağışık (savaş sonuna dek).`;
@@ -256,7 +257,7 @@ export function aiLeaveWanted(state: BattleState, body: Combatant): boolean {
   if (!e || body.economy.bonus || !possessionOn(state)) return false;
   if (body.hp <= Math.max(1, Math.floor(body.maxHp * AI.birakCanOrani))) return true;
   const mates = Object.values(state.combatants).filter((c) => c.side === body.side && c.id !== body.id && c.id !== e.sourceId && c.hp > 0 && !c.offFloor && !c.civilian && !c.summon);
-  const adj = Object.values(state.combatants).filter((c) => c.side !== body.side && c.hp > 0 && !!c.pos && !c.civilian && gap(state, body, c) <= 1);
+  const adj = Object.values(state.combatants).filter((c) => c.side !== body.side && c.hp > 0 && !!c.pos && !c.civilian && adjacentFt(gap(state, body, c), state));
   return mates.length === 0 && adj.length >= AI.yalnizBitisikDusman;
 }
 
@@ -281,7 +282,7 @@ export function executeSetupWard(state: BattleState, cmd: CastCommand, ctx: Comm
   if (!spell || !w || !actor.spellNames.includes(spell.name)) return fail('Bu büyüyü bilmiyor.');
   if (!actor.pos) return fail(`${actor.name} henüz yerleşmedi.`);
   const center = cmd.targetHex ?? actor.pos;
-  if (distance(center, actor.pos) * 5 > w.rangeFt) return fail(`${spell.name}: merkez ${w.rangeFt} ft içinde olmalı.`);
+  if (hexToFt(distance(center, actor.pos), state) > w.rangeFt) return fail(`${spell.name}: merkez ${w.rangeFt} ft içinde olmalı.`);
   const opts = (cmd.choice ?? '').split(';').map((x) => x.trim()).filter(Boolean);
   const kv = (k: string) => opts.find((o) => o.startsWith(`${k}=`))?.slice(k.length + 1);
   const picked = (kv('tur') ?? '').split(',').map((x) => x.trim().toLowerCase()).filter((x) => w.types.includes(x));
@@ -295,7 +296,7 @@ export function executeSetupWard(state: BattleState, cmd: CastCommand, ctx: Comm
   return finish(state, [...slot.events,
     { type: 'spell_cast', actorId: actor.id, targetId: null, label: spell.name, slotLevel: slot.slotLevel, note: `${radiusFt} ft; türler: ${ward.types.join(', ')}${ward.reverse ? '; ters yön' : ''}${w.note ? `. ${w.note}` : ''}` },
     { type: 'zone_created', zone: { id: `ward:${spell.id}:${actor.id}`, spellId: spell.id, name: spell.name, casterId: actor.id, side: actor.side, dc: 0,
-      slotLevel: slot.slotLevel ?? spell.level, hexes: withinRange(center, Math.round(radiusFt / 5), size), center, ...(w.rounds ? { until: state.round + w.rounds } : {}), ward } }]);
+      slotLevel: slot.slotLevel ?? spell.level, hexes: withinRange(center, Math.round(ftToHex(radiusFt, state)), size), center, ...(w.rounds ? { until: state.round + w.rounds } : {}), ward } }]);
 }
 
 /** Kuyruk K64b: bedeni yöneten ele geçiren Incapacitated mı (Turn Undead)? */
