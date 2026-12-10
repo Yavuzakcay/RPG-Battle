@@ -7,7 +7,7 @@
 | sayfa | boyut | ızgara (sayılan) | kare | hatalı | atlas |
 |---|---|---|---|---|---|
 | a-on | 1449×2576 | 4×8 | 32/32 | 0 | 118 kB |
-| a-arka | 1449×2576 | 4×8 | 32/32 | 0 | 112 kB |
+| a-arka | 1449×2576 | 4×8 | 32/32 | 0 | 111 kB |
 | b-on | 1449×2576 | 4×8 | 32/32 | 0 | 115 kB |
 | b-arka | 1449×2576 | 4×8 | 32/32 | 0 | 109 kB |
 
@@ -22,4 +22,4 @@ Yok.
 
 ## Göz notları
 
-- a-arka: satır 1 (Human): kare 1'de saç açık, kare 2–4'te at kuyruğu; döngüde saç değişiyor, inceleme bekliyor
+- a-arka: satır 1 (Human): kare 1'de saç açıktı, kare 2–4'te at kuyruğu (döngüde saç değişiyordu); düzeltildi 2026-12-10: sayfa yeni sürümle değişti, kare 1 de at kuyruklu

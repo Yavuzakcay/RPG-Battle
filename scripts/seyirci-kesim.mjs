@@ -3,6 +3,8 @@
 //                                                + harita/belgeler/ARENA-SEYIRCI-KESIM.md (kare raporu)
 //   node scripts/seyirci-kesim.mjs --onizleme   tribün poligonları kaynak görselin üstünde → tribün kaydının `onizleme` yolu
 //   --kuru                                      dosya yazmaz, yalnız rapor
+//   --sayfa a-arka[,b-on]                       bütün sayfalar incelenir (ortak hücre, eşleşme, rapor) ama yalnız bu atlaslar
+//                                                yazılır; ortak hücre boyu eşlemedekinden farklı çıkarsa durur (öbür atlaslar uyumsuz kalırdı)
 // Girdi data/seyirci.json `sayfalar` (4×8 macenta sayfa; satır = bir seyirci, kolon = tezahürat karesi, okuma sırası soldan sağa
 // üstten alta). Izgara sayfadan sayılır (içerik sütun/satır kümeleri) ve veriyle karşılaştırılır; uymazsa sayfa kesilmez.
 // Her kare `processSprite` ile temizlenir (macenta zemin, hale, kırpma); kırpma kutusu hücre içinde korunur, bir seyircinin dört
@@ -15,6 +17,7 @@ import { processSprite } from './sprite-ice.mjs';
 
 const args = process.argv.slice(2);
 const flag = (n) => args.includes(n);
+const deger = (n) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : undefined; };
 const VERI = 'data/seyirci.json';
 const ESLEME = 'data/sprite-esleme.json';
 const OUT = 'public/sprites/arena-seyirci';
@@ -111,7 +114,7 @@ async function sayfaKes(sayfa) {
   return { sayfa, W, H, izgara: iz, kareler, notlar };
 }
 
-async function atlasYaz(sonuclar, kuru) {
+async function atlasYaz(sonuclar, kuru, yalniz) {
   const iyi = sonuclar.filter((s) => !s.hata);
   // Satır başına dört karenin birleşik kutusu (hücre koordinatı); bütün sayfaların en büyüğü ortak hücre boyu.
   let UW = 0, UH = 0;
@@ -138,7 +141,7 @@ async function atlasYaz(sonuclar, kuru) {
     }
     const tam = await sharp({ create: { width: kolon * UW, height: satir * UH, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } }).composite(parcalar).png().toBuffer();
     const buf = await sharp(tam).resize({ width: kolon * kw, height: satir * kh, fit: 'fill', kernel: 'lanczos3' }).webp({ quality: 82, alphaQuality: 90, effort: 6 }).toBuffer();
-    if (!kuru) fs.writeFileSync(path.join(OUT, `${kimlik(s.sayfa)}.webp`), buf);
+    if (!kuru && (!yalniz || yalniz.has(kimlik(s.sayfa)))) fs.writeFileSync(path.join(OUT, `${kimlik(s.sayfa)}.webp`), buf);
     s.bayt = buf.length;
     atlaslar[kimlik(s.sayfa)] = { dosya: `sprites/arena-seyirci/${kimlik(s.sayfa)}.webp`, sayfa: s.sayfa.sayfa, yon: s.sayfa.yon, kolon, satir, kare: [kw, kh], cinsiyet: s.sayfa.cinsiyet, turler: s.sayfa.turler };
   }
@@ -233,7 +236,16 @@ async function main() {
   const sonuclar = [];
   for (const sayfa of veri.sayfalar) sonuclar.push(await sayfaKes(sayfa));
   for (const s of sonuclar) if (s.hata) console.warn(`⚠ ${kimlik(s.sayfa)}: ${s.hata}`);
-  const { atlaslar, kare } = await atlasYaz(sonuclar, kuru);
+  const yalniz = deger('--sayfa') ? new Set(deger('--sayfa').split(',')) : null;
+  if (yalniz) {
+    const bilinmeyen = [...yalniz].filter((id) => !veri.sayfalar.some((s) => kimlik(s) === id));
+    if (bilinmeyen.length) throw new Error(`bilinmeyen sayfa: ${bilinmeyen.join(', ')}`);
+    // Tek sayfa yeniden kesilirken öbür atlaslar diskte kalır: ortak hücre boyu değişmemeli (kuru çalıştırmayla önce sınanır).
+    const eski = JSON.parse(fs.readFileSync(ESLEME, 'utf8')).seyirci?.atlaslar ?? {};
+    const sinama = await atlasYaz(sonuclar, true);
+    for (const [id, a] of Object.entries(eski)) if (!yalniz.has(id) && String(a.kare) !== String(sinama.kare)) throw new Error(`ortak hücre ${a.kare} → ${sinama.kare}: ${id} de yeniden kesilmeli (--sayfa olmadan çalıştır)`);
+  }
+  const { atlaslar, kare } = await atlasYaz(sonuclar, kuru, yalniz);
   const rapor = raporYaz(sonuclar, kare);
   console.log(rapor);
   if (kuru) return;

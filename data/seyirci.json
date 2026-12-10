@@ -46,7 +46,7 @@
    "cinsiyet": "kadin",
    "turler": ["human", "elf", "dwarf", "halfling", "gnome", "orc", "goliath", "tiefling"]
 ,
-   "notlar": ["satır 1 (Human): kare 1'de saç açık, kare 2–4'te at kuyruğu; döngüde saç değişiyor, inceleme bekliyor"]
+   "notlar": ["satır 1 (Human): kare 1'de saç açıktı, kare 2–4'te at kuyruğu (döngüde saç değişiyordu); düzeltildi 2026-12-10: sayfa yeni sürümle değişti, kare 1 de at kuyruklu"]
   },
   {
    "sayfa": "b",

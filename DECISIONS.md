@@ -9,7 +9,7 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   genişledi, öbür çağıranlar etkilenmez). Izgara içerik izdüşümünden sayılır, her kare boş/kenara değme/alan sapması için denetlenir
   (0 hatalı). Bir karakterin dört karesi ortak kutuda alta ortalı tek atlas satırı: `public/sprites/arena-seyirci/<sayfa>-<yon>.webp`
   (104×96 hücre). Kimlikler `data/sprite-esleme.json` `seyirci` (`<sayfa>-<yon>-<satir>-<kare>`). Ön ↔ arka satır eşleşmesi ton
-  histogramı + silüetle en iyi bire bir eşlemeyle denetlenir (8/8, iki sayfada). Elle görülen fark (a-arka satır 1 saç) `notlar` →
+  histogramı + silüetle en iyi bire bir eşlemeyle denetlenir (8/8, iki sayfada). Elle görülen fark (a-arka satır 1 kare 1 saç açık; düzeltildi: sayfa yeni sürümle değişti, yalnız a-arka yeniden kesildi `--sayfa a-arka`) `notlar` →
   rapor `harita/belgeler/ARENA-SEYIRCI-KESIM.md` "Göz notları".
 - **Arena haritası henüz yok (altıgenlenmedi):** tribün poligonları `data/seyirci.json` `tribunler.dag-arena`'da, haritanın `seyirci`
   alanıyla aynı biçimde; harita ya da varyant `"seyirci": "dag-arena"` ile bağlanır ya da nesneyi gömer (`MapVariant`/`RawMap`
