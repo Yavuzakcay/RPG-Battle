@@ -1,5 +1,6 @@
 /**
  * ARENA-SEYIRCI (yalnız görünüm): tribün seyircisi yerleşim planı ve katman. Görsel test yok; sprite dosyaları yalnız adlarıyla.
+ * ARENA-SEYIRCI-SIRA: yerleşim sıra tabanlı (seyirci yalnız sıra çizgisinde).
  */
 import { describe, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -8,7 +9,8 @@ import esleme from '../../../data/sprite-esleme.json';
 import { maps } from '../../map/maps';
 import SeyirciLayer, { SEYIRCI_ATLASLARI, SEYIRCI_AYAR, seyirciAlani } from './SeyirciLayer';
 import {
-  kirpmaEslemesi, poligondaMi, seyirciAnimasyonu, seyirciPlani, tohumSayi, tohumlu, yonSec,
+  cizgiUzakligi, egri, kirpmaEslemesi, merkezOf, poligondaMi, seyirciAnimasyonu, seyirciDenetimi, seyirciPlani, siraBoyu,
+  tohumSayi, tohumlu, yayBoylari, yayNoktasi, yonSec,
   type SeyirciAlani, type SeyirciAtlas, type SeyirciAyar,
 } from './seyirciPlan';
 
@@ -35,31 +37,66 @@ describe('seyirci verisi', () => {
     for (const a of Object.values(atl)) expect(dosyalar).toContain(a.dosya);
   });
 
-  it('tribün poligonları geçerli: bakış, yoğunluk, görsel içinde; harita bağları çözülür', () => {
+  it('tribün poligonları geçerli: bakış, görsel içinde; harita bağları çözülür', () => {
     const [W, H] = ARENA.boyut;
     expect(ARENA.kesin).toBe(false);
     for (const p of ARENA.poligonlar) {
       expect(['on', 'arka', 'sol', 'sag']).toContain(p.bakis);
-      expect(p.yogunluk).toBeGreaterThan(0);
       expect(p.noktalar.length).toBeGreaterThanOrEqual(3);
       for (const [x, y] of p.noktalar) { expect(x).toBeGreaterThanOrEqual(0); expect(x).toBeLessThanOrEqual(W); expect(y).toBeGreaterThanOrEqual(0); expect(y).toBeLessThanOrEqual(H); }
     }
     expect(new Set(ARENA.poligonlar.map((p) => p.bakis))).toEqual(new Set(['on', 'arka', 'sol', 'sag']));
     for (const m of maps) for (const s of [m.seyirci, ...m.variants.map((v) => v.seyirci)]) if (s) expect(seyirciAlani(s), `${m.id}`).not.toBeNull();
   });
+
+  it('ARENA-SEYIRCI-SIRA: sıralar geçerli: tribün başına 3–5, derinlik 0–1 ve kenar payları içinde, noktalar görselde ve tribünde', () => {
+    const [W, H] = ARENA.boyut;
+    const siralar = ARENA.siralar ?? [];
+    const ids = new Set(ARENA.poligonlar.map((p) => p.id));
+    expect(new Set(siralar.map((s) => s.id)).size).toBe(siralar.length);
+    for (const p of ARENA.poligonlar) {
+      const bu = siralar.filter((s) => s.tribun === p.id);
+      expect(bu.length, p.id).toBeGreaterThanOrEqual(3);
+      expect(bu.length, p.id).toBeLessThanOrEqual(5);
+    }
+    for (const s of siralar) {
+      expect(ids.has(s.tribun), s.id).toBe(true);
+      // İç kenardan en az %8, dış kenardan en az %14 içeride.
+      expect(s.derinlik, s.id).toBeGreaterThanOrEqual(0.08);
+      expect(s.derinlik, s.id).toBeLessThanOrEqual(0.86);
+      expect(s.noktalar.length).toBeGreaterThanOrEqual(2);
+      const poly = ARENA.poligonlar.find((p) => p.id === s.tribun)!.noktalar;
+      for (const [x, y] of s.noktalar) {
+        expect(x).toBeGreaterThanOrEqual(0); expect(x).toBeLessThanOrEqual(W); expect(y).toBeGreaterThanOrEqual(0); expect(y).toBeLessThanOrEqual(H);
+        // Uç noktalar poligonun yan kenarının üstünde (yuvarlama payı).
+        expect(poligondaMi([x, y], poly) || cizgiUzakligi([x, y], [...poly, poly[0]!]) <= 1.5, `${s.id} ${x},${y}`).toBe(true);
+      }
+    }
+  });
 });
 
 describe('seyirci yerleşimi', () => {
-  it('her seyirci kendi poligonunda, hariç alanların dışında; boy derinlikle artar', () => {
+  it('ARENA-SEYIRCI-SIRA: her seyirci kendi sırasının çizgisinde (çizgi dışında 0), hariç alanların dışında; yakın sıra büyük', () => {
     const ps = plan();
-    expect(ps.length).toBeGreaterThan(100);
-    const byId = new Map(ARENA.poligonlar.map((p) => [p.id, p]));
+    expect(ps.length).toBeGreaterThanOrEqual(250);
+    expect(ps.length).toBeLessThanOrEqual(300);
+    const sira = new Map((ARENA.siralar ?? []).map((s) => [s.id, s]));
     for (const s of ps) {
-      expect(poligondaMi([s.x, s.y], byId.get(s.poligon)!.noktalar)).toBe(true);
-      for (const h of ARENA.haric ?? []) expect(poligondaMi([s.x, s.y], h.noktalar)).toBe(false);
+      const sr = sira.get(s.sira)!;
+      expect(sr.tribun).toBe(s.poligon);
+      const ayak: [number, number] = [s.x + s.kaydirPx, s.y];
+      expect(cizgiUzakligi(ayak, egri(sr.noktalar, SEYIRCI_AYAR.egriAdim)), s.sira).toBeLessThan(0.75);
+      for (const h of ARENA.haric ?? []) expect(poligondaMi(ayak, h.noktalar)).toBe(false);
+      // Sıradaki herkes aynı boyda (sıranın perspektifi).
+      expect(s.boy).toBeCloseTo(siraBoyu(sr, SEYIRCI_AYAR, ARENA.boyut[1]));
       expect(s.boy).toBeGreaterThanOrEqual(SEYIRCI_AYAR.boyPx[0]);
       expect(s.boy).toBeLessThanOrEqual(SEYIRCI_AYAR.boyPx[1]);
     }
+    const d = seyirciDenetimi(ARENA, SEYIRCI_AYAR, ps);
+    expect(d.cizgiDisi).toBe(0);
+    for (const p of ARENA.poligonlar) { expect(d.bolgeler[p.id]!.sira).toBeGreaterThanOrEqual(3); expect(d.bolgeler[p.id]!.seyirci).toBeGreaterThan(0); }
+    // Sıra kaydırılınca (ayak çizgiden çıkınca) denetim yakalar.
+    expect(seyirciDenetimi(ARENA, SEYIRCI_AYAR, ps.map((s, i) => (i === 0 ? { ...s, y: s.y - 6 } : s))).cizgiDisi).toBe(1);
     const uzak = ps.reduce((a, b) => (b.y < a.y ? b : a)), yakin = ps.reduce((a, b) => (b.y > a.y ? b : a));
     expect(yakin.boy).toBeGreaterThan(uzak.boy);
     // Uzaktan yakına çizim sırası.
@@ -67,6 +104,39 @@ describe('seyirci yerleşimi', () => {
     // Irk ve cinsiyet karışık.
     expect(new Set(ps.map((s) => s.satir)).size).toBe(8);
     expect(new Set(ps.map((s) => s.atlas.split('-')[0])).size).toBe(2);
+  });
+
+  it('ARENA-SEYIRCI-SIRA: sıra boyunca eşit aralık (± kayma), aralık büyüyünce seyirci azalır', () => {
+    const ps = plan({ kaymaPx: 0, enCokSeyirci: 9999 });
+    const sr = (ARENA.siralar ?? [])[0]!;
+    const e = egri(sr.noktalar, SEYIRCI_AYAR.egriAdim);
+    const uz = yayBoylari(e);
+    // Ayakların yay konumu: bitişik farklar eşit (aralikPx × boy / en büyük boy).
+    const konum = (x: number, y: number) => {
+      let en = 0, d = Infinity;
+      for (let k = 0; k <= 4000; k++) { const t = (uz.at(-1)! * k) / 4000, [px, py] = yayNoktasi(e, uz, t), m = Math.hypot(px - x, py - y); if (m < d) { d = m; en = t; } }
+      return en;
+    };
+    const bu = ps.filter((s) => s.sira === sr.id).map((s) => konum(s.x + s.kaydirPx, s.y)).sort((a, b) => a - b);
+    const aralik = SEYIRCI_AYAR.aralikPx * (siraBoyu(sr, SEYIRCI_AYAR, ARENA.boyut[1]) / SEYIRCI_AYAR.boyPx[1]);
+    expect(bu.length).toBeGreaterThan(3);
+    for (let i = 1; i < bu.length; i++) expect(bu[i]! - bu[i - 1]!).toBeCloseTo(aralik, 0);
+    expect(plan({ aralikPx: SEYIRCI_AYAR.aralikPx * 1.5 }).length).toBeLessThan(plan().length);
+  });
+
+  it('sentetik: Catmull-Rom kontrol noktalarından geçer, yay uzunluğu ve uzaklık', () => {
+    const ps: Array<[number, number]> = [[0, 0], [100, 0], [200, 0]];
+    const e = egri(ps, 8);
+    for (const p of ps) expect(cizgiUzakligi(p, e)).toBeCloseTo(0);
+    expect(e.every(([, y]) => Math.abs(y) < 1e-9)).toBe(true);
+    const uz = yayBoylari(e);
+    expect(uz.at(-1)).toBeCloseTo(200);
+    expect(yayNoktasi(e, uz, 50)).toEqual([50, 0]);
+    expect(cizgiUzakligi([50, 7], e)).toBeCloseTo(7);
+    // Kavisli: eğri orta kontrol noktasından geçer, yay kirişten uzun.
+    const k = egri([[0, 0], [100, 50], [200, 0]], 8);
+    expect(cizgiUzakligi([100, 50], k)).toBeCloseTo(0);
+    expect(yayBoylari(k).at(-1)!).toBeGreaterThan(200);
   });
 
   it('tohumlu: aynı harita aynı seyirci, başka tohum başka yerleşim', () => {
@@ -88,14 +158,28 @@ describe('seyirci yerleşimi', () => {
     expect(new Set(ps.filter((s) => s.animasyonlu).map((s) => s.gecikmeMs)).size).toBeGreaterThan(10);
   });
 
-  it('ön/arka seçimi poligon bakışına göre; yan tribün aynası ve kayması; arka sayfa yoksa ön', () => {
+  it('ARENA-SEYIRCI-DUZELT: ön/arka kare arena merkezine göre (alt tribün hep arka, üst hep ön); yan ayna ve kayma; arka sayfa yoksa ön', () => {
     const ps = plan();
+    const [, my] = merkezOf(ARENA);
+    const esik = SEYIRCI_AYAR.yonEsikPx;
+    for (const s of ps) {
+      if (s.y > my + esik) expect(s.yon, `${s.poligon} ${s.y}`).toBe('arka');
+      else if (s.y < my - esik) expect(s.yon, `${s.poligon} ${s.y}`).toBe('on');
+      else expect(s.yon).toBe(SEYIRCI_AYAR.yanYon);
+    }
+    // Poligon başına dağılım: merkezin altındaki (yakın) tribünde ön kare yok, üstündekinde arka kare yok.
+    const { bolgeler: dagilim } = seyirciDenetimi(ARENA, SEYIRCI_AYAR, ps);
+    for (const p of ARENA.poligonlar) {
+      const alt = p.noktalar.reduce((t, n) => t + n[1], 0) / p.noktalar.length > my;
+      expect(dagilim[p.id]![alt ? 'on' : 'arka'], p.id).toBe(0);
+      expect(dagilim[p.id]![alt ? 'arka' : 'on'], p.id).toBeGreaterThan(0);
+    }
     const of = (b: string) => ps.filter((s) => s.bakis === b);
-    expect(of('on').every((s) => s.yon === 'on' && !s.ayna && s.kaydirPx === 0)).toBe(true);
-    expect(of('arka').every((s) => s.yon === 'arka' && !s.ayna)).toBe(true);
+    expect(of('on').every((s) => !s.ayna && s.kaydirPx === 0)).toBe(true);
+    expect(of('arka').every((s) => !s.ayna)).toBe(true);
     for (const b of ['sol', 'sag'] as const) {
       const yan = of(b);
-      expect(new Set(yan.map((s) => s.yon))).toEqual(new Set(['on', 'arka']));
+      expect(yan.length).toBeGreaterThan(0);
       const ba = SEYIRCI_AYAR.bakislar[b];
       expect(yan.every((s) => s.ayna === !!ba.ayna)).toBe(true);
       expect(yan.every((s) => Math.sign(s.kaydirPx) === Math.sign(ba.kaydir ?? 0))).toBe(true);
@@ -104,8 +188,12 @@ describe('seyirci yerleşimi', () => {
     expect(of('sag')[0]!.kaydirPx).toBeGreaterThan(0);
     // Arka sayfa gelmeden önce arka tribün ön kareyi kullanır.
     expect(plan({}, yalnizOn).every((s) => s.yon === 'on')).toBe(true);
-    expect(yonSec('arka', ayar(), new Set(['on']), () => 0)).toBe('on');
-    expect(yonSec('on', ayar(), new Set(['on', 'arka']), () => 0.99)).toBe('on');
+    const iki = new Set(['on', 'arka'] as const);
+    expect(yonSec(1000, 800, ayar(), iki)).toBe('arka');
+    expect(yonSec(500, 800, ayar(), iki)).toBe('on');
+    expect(yonSec(850, 800, ayar({ yanYon: 'arka' }), iki)).toBe('arka');
+    expect(yonSec(850, 800, ayar({ yanYon: 'on' }), iki)).toBe('on');
+    expect(yonSec(1000, 800, ayar(), new Set(['on']))).toBe('on');
   });
 
   it('ortadan kırpma eşlemesi: geniş kaynak yanlardan, uzun kaynak üst/alttan kırpılır', () => {
