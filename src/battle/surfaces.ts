@@ -37,6 +37,7 @@ import { zoneHexes, zoneSpecOf } from './zones';
 import { houseRule } from './houseRules';
 import { globalRule } from './ruleControl';
 import type { BattleEvent, BattleState, Side, SpellZone, SurfaceKind, SurfaceReaction } from './types';
+import { moduleSlots } from './moduleHooks';
 
 interface SurfaceDef { tr: string; en: string; rounds: number | null; dc: number; srd: string; aiRisk: number; zone: { icon?: string; color?: string } }
 /** Kuyruk K55: çözücünün ham verisi (su/donma zeminleri, zincir). */
@@ -267,14 +268,12 @@ export function elementReactionEvents(state: BattleState, element: 'fire' | 'col
   rng: Rng, damage: number | null = null, dc = 10, serbest = false): BattleEvent[] {
   if (!surfacesReact(state)) return [];
   // Kuyruk K55 (sürüm 26): nesne olaylarının ateşi de tek çözücüden.
-  if (resolverHook && resolverHook.on(state)) return resolverHook.run(state, element, hexes, actorId, label, rng, damage, dc, serbest);
+  if (moduleSlots.resolver && moduleSlots.resolver.on(state)) return moduleSlots.resolver.run(state, element, hexes, actorId, label, rng, damage, dc, serbest);
   return reactTo(state, { element, hexes, actorId, dc, damage, hitIds: new Set(), label }, rng);
 }
 
-/** Kuyruk K55: çözücü kaydı (döngüsel içe aktarma yok; `hexResolver.ts` yüklenince kaydolur). */
-type ResolverHook = { on: (s: BattleState) => boolean; run: (s: BattleState, element: string, hexes: Offset[], actorId: string, label: string, rng: Rng, damage: number | null, dc: number, serbest?: boolean) => BattleEvent[] };
-let resolverHook: ResolverHook | null = null;
-export const registerResolver = (h: ResolverHook): void => { resolverHook = h; };
+/** Kuyruk K55: çözücü kaydı (`hexResolver.ts` yüklenince kaydolur); kayıt yaprak modülde (`moduleHooks.ts`). */
+export { registerResolver } from './moduleHooks';
 
 /** Görev S2: bir komutun alanlı hasarları (her hasar türü; nesneler için): altıgenler, ham hasar ya da zar, tür. */
 export function areaDamageOf(events: BattleEvent[]): Array<{ hexes: Offset[]; damageType: string; damage: number | null; dice?: string; actorId: string; label: string }> {

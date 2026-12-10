@@ -10,6 +10,7 @@ import { globalRule } from './ruleControl';
 import { distance } from '../rules/hex';
 import { genel96On } from './genel96Surum';
 import type { BattleState, Combatant } from './types';
+import { KNOWS } from './moduleHooks';
 
 const revealed = (c: Combatant) => c.effects?.some((e) => e.revealed) ?? false;
 const seesInvisible = (c: Combatant) => c.effects?.some((e) => e.seeInvisible) ?? false;
@@ -82,10 +83,8 @@ const drop = (conds: string[]) => conds.filter((x) => x !== 'Invisible');
  * Kuyruk 19 (featuresK19): gizlenmiş yaratığın yeri biliniyor mu (Divine Sense: Celestial/Fiend/Undead, 60 ft;
  * Incapacitated iken etkisiz). Biliniyorsa hedef alınabilir; görünmezliğin saldırı etkisi (dezavantaj) sürer.
  */
-/** Kuyruk K54b: ek "yerini bilir" kancaları (İnfazcı Peşini Bırakmayan; kayıtla, döngüsel içe aktarma olmadan). */
-type KnowsHook = (state: Pick<BattleState, 'map' | 'kuralSurumu' | 'houseRules'>, observer: Combatant, target: Combatant) => boolean;
-const KNOWS: KnowsHook[] = [];
-export const registerKnowsWhere = (h: KnowsHook): void => { if (!KNOWS.includes(h)) KNOWS.push(h); };
+/** Kuyruk K54b: ek "yerini bilir" kancaları; kayıt yaprak modülde (`moduleHooks.ts`, Görev KALE-DONGU-DUZELT). */
+export { registerKnowsWhere } from './moduleHooks';
 
 export function knowsWhere(state: Pick<BattleState, 'map' | 'kuralSurumu'> & Partial<Pick<BattleState, 'houseRules'>>, observer: Combatant, target: Combatant): boolean {
   // Kuyruk K63 (sürüm 47): Truesight menzilindeki gizlenmiş yaratık (Hide Invisible verir) saklanamaz.
