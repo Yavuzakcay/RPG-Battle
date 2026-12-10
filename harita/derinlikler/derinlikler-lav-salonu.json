@@ -239,6 +239,13 @@
    ],
    "effects": [
     {
+      "kind": "lav",
+      "intensity": 0.8,
+      "speed": 1,
+      "ember": 40,
+      "smoke": 0.06
+    },
+    {
      "type": "lavaGlow",
      "intensity": 0.6
     },

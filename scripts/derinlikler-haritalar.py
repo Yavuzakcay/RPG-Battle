@@ -117,4 +117,4 @@ write('derinlikler-lav-salonu','Lav Salonu','Lava Hall','21x11','volkan-lav',
   objects=[{"kind":"brazier","at":one(16,3)},{"kind":"brazier","at":one(19,3)},{"kind":"brazier","at":one(16,7)},{"kind":"brazier","at":one(19,7)}],
   goals=veya('lav',reach('lav-bati',[(0,5),(1,4),(1,5)])),
   note="Kuyruk 21 D2: ortada lav akıntısı (sütun 9–11), üç köprü (satır 2 ve 8 sağlam, 5 yıkık: moloz). Batı kapısı (0,5) volkan tüneli, doğu kapısı (20,5) labirent; iki yönlü giriş: varsayılan başlangıç doğu (rün çemberi, mangallar), sefer düğümü girişi `giris` ile seçer. Hedef VEYA: düşmanları yen ya da herkes batı kapısına.",
-  rules=[TRAP]+LAVA,effects=[{"type":"lavaGlow","intensity":0.6},{"type":"sparks","intensity":0.5},{"type":"heatHaze","intensity":0.4}])
+  rules=[TRAP]+LAVA,effects=[{"kind":"lav","intensity":0.8,"speed":1,"ember":40,"smoke":0.06},{"type":"lavaGlow","intensity":0.6},{"type":"sparks","intensity":0.5},{"type":"heatHaze","intensity":0.4}])
