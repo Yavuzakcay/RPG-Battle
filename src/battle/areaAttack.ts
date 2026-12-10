@@ -44,6 +44,7 @@ import { attackConditions, riderOf } from './riders';
 import type { BattleEvent, BattleState, Combatant } from './types';
 import { formMonsterId } from './shapeMonsterCore';
 import { saveVs } from './te99Surum';
+import { ftToHex, hexToFt } from '../rules/hexScale';
 
 export type AreaTargetSpec = AreaSpec & { targets: 'all' | 'enemies' };
 
@@ -74,7 +75,7 @@ export function pickArea(state: BattleState, actor: Combatant, spec: AreaTargetS
   if (spec.origin === 'point' && aim) {
     // Kuyruk K69 (sürüm 53, çok altıgen): menzil gövdenin en yakın altıgeninden.
     const d = reachToHex(state, actor, aim);
-    if (d * 5 > rangeFt) return fail(`Nokta menzil dışında: ${d} altıgen (${d * 5} ft), menzil ${rangeFt} ft.`);
+    if (hexToFt(d, state) > rangeFt) return fail(`Nokta menzil dışında: ${d} altıgen (${hexToFt(d, state)} ft), menzil ${rangeFt} ft.`);
     const t = terrainAt(state, aim);
     if (t.blocksSight || t.outOfBounds) return fail(`${hexLabel(aim)} noktasına ${what} yapılamaz (${t.name}).`);
     // Kuyruk K73c (sürüm 64+): havadaki merkezin görüşü ve 3B menzili çağıranda (`airArea.ts` `airCenterProblem`).
@@ -258,9 +259,9 @@ export function bestAim(state: BattleState, actor: Combatant, spec: AreaTargetSp
       const aim = { col, row };
       if (foeHexes && !foeHexes.has(`${col},${row}`)) continue;
       if (sameHex(aim, actor.pos)) continue;
-      if (spec.origin === 'point' && distance(actor.pos, aim) * 5 > rangeFt) continue;
+      if (spec.origin === 'point' && hexToFt(distance(actor.pos, aim), state) > rangeFt) continue;
       // Yaratıktan çıkan alanda yön için yalnızca alanın boyu kadar uzaklıktaki (ya da kenardaki) altıgenler yeter.
-      if (spec.origin === 'self' && distance(actor.pos, aim) > Math.max(1, Math.floor(spec.sizeFt / 5))) continue;
+      if (spec.origin === 'self' && distance(actor.pos, aim) > Math.max(1, Math.floor(ftToHex(spec.sizeFt, state)))) continue;
       const pick = pickArea(state, actor, spec, rangeFt, aim);
       if ('ok' in pick) continue;
       const c = count(pick);

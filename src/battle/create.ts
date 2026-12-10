@@ -1,5 +1,5 @@
 /** Karakter formundan ve canavar şablonundan savaşçı oluşturma, savaşı başlatma. */
-import { HEX_FEET_DEFAULT } from '../rules/hexScale';
+import { HEX_FEET_DEFAULT, hexToFt } from '../rules/hexScale';
 import { bossDengeMonster } from './bossDenge';
 import { withSakatlikMarks } from './sakatlik';
 import { socketParts } from '../rules/sockets';
@@ -866,7 +866,7 @@ export function civilianCombatant(index: number, stats: { hp: number; ac: number
   return {
     id: `masum${index}`, name: `Masum ${index}`, avatar: { src: look?.image ?? 'avatars/masum.webp', bg: '#8a7a4a', label: 'M' },
     ...(look ? { gorselId: look.id } : {}),
-    side: 'party', ownerId: null, civilian: true, ac: stats.ac, hp: stats.hp, maxHp: stats.hp, speed: stats.speedHexes * 5,
+    side: 'party', ownerId: null, civilian: true, ac: stats.ac, hp: stats.hp, maxHp: stats.hp, speed: hexToFt(stats.speedHexes, null),
     initiativeBonus: 0, initiative: 0, height: 0, pos: null, movementUsed: 0, fly: 0, strScore: 10, run: null, hidden: null,
     stealthDisadvantage: false, darkvision: 0, heavyArmor: false, mapStatus: FRESH_MAP_STATUS, economy: FRESH_ECONOMY,
     attacksPerAction: 1, bonusActions: [], conditions: [],

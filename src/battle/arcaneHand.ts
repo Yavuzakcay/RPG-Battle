@@ -21,6 +21,7 @@ import { charmedAgainst } from './range';
 import { frightenedNow } from './ruleVersion';
 import { applyEvents } from './reduce';
 import type { BattleEvent, BattleState, Combatant } from './types';
+import { adjacentFt } from '../rules/hexScale';
 
 export type HandEffect = 'fist' | 'force' | 'grasp' | 'crush' | 'interpose';
 export const HAND_EFFECTS: HandEffect[] = ['fist', 'force', 'grasp', 'crush', 'interpose'];
@@ -39,7 +40,7 @@ export function handEffectEvents(state: BattleState, owner: Combatant, hand: Com
   }
   const t = targetId ? state.combatants[targetId] : undefined;
   if (!t?.pos || !hand.pos || t.hp <= 0) return 'Elin hedefi yok.';
-  if (distance(t.pos, hand.pos) > 1) return 'Hedef elin 5 ft içinde olmalı.';
+  if (!adjacentFt(distance(t.pos, hand.pos), state)) return 'Hedef elin 5 ft içinde olmalı.';
   const dc = owner.spellSaveDc ?? 10;
   const mod = owner.spellMod;
   if (effect === 'fist') {

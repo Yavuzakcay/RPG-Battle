@@ -17,6 +17,7 @@ import { karar104On } from './karar104Surum';
 import { applyEvents } from './reduce';
 import { economyCost } from './economy';
 import type { BattleEvent, BattleState, Combatant } from './types';
+import { adjacentFt } from '../rules/hexScale';
 
 export const handsOn = (s: Pick<BattleState, 'kuralSurumu'>): boolean => ruleVersion(s) >= 41;
 
@@ -69,7 +70,7 @@ export function executePickUp(state: BattleState, actor: Combatant, objectId: st
   if (!handsOn(state)) return fail('Yerden alma bu kural sürümünde yok.');
   const o = state.map?.objects?.find((x) => x.id === objectId);
   if (!o || o.kind !== 'droppedItem' || !o.item) return fail('Yerde alınacak eşya yok.');
-  if (!actor.pos || distance(actor.pos, o.at) > 1) return fail('Eşyaya bitişik olmalısın.');
+  if (!actor.pos || !adjacentFt(distance(actor.pos, o.at), state)) return fail('Eşyaya bitişik olmalısın.');
   const extra: BattleEvent[] = [];
   if (actor.economy.interacted) {
     // GENEL96 A33 (sürüm 96+; SRD 5.2.1 s. 13 "If you want to interact with a second object, you need to take the Utilize
@@ -96,7 +97,7 @@ export function bondRecallEvents(state: BattleState, c: Combatant, label: string
 
 /** Yerdeki eşyalar (arayüz ve yapay zekâ). */
 export const groundItemsNear = (state: BattleState, c: Combatant) =>
-  (state.map?.objects ?? []).filter((o) => o.kind === 'droppedItem' && o.item && c.pos && distance(c.pos, o.at) <= 1);
+  (state.map?.objects ?? []).filter((o) => o.kind === 'droppedItem' && o.item && c.pos && adjacentFt(distance(c.pos, o.at), state));
 export { hexKey };
 
 /**

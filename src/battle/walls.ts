@@ -21,6 +21,7 @@ import { saveEffect } from './maprules';
 import { globalRule } from './ruleControl';
 import type { AttackOption, BattleEvent, BattleState, Combatant, SpellZone } from './types';
 import { spells, type ZoneSpec } from '../data';
+import { ftToHex, hexToFt } from '../rules/hexScale';
 
 export const PANEL_AC = 15;
 export const PANEL_HP = 90;
@@ -73,7 +74,7 @@ export function wallOpenEvents(state: BattleState, actor: Combatant, zone: Spell
       const r = resolveSave({ extra: saveDice(c, 'dex'), modifier: c.saves.dex, dc: actor.spellSaveDc ?? 10, mode: saveMode('normal', c, 'dex') }, rollTag(rng, { by: c.id }));
       out.push({ type: 'map_note', text: `${c.name}: duvarla kapatıldı, DEX save ${r.total}/${actor.spellSaveDc ?? 10} — ${r.success ? 'kaçtı' : 'içeride kaldı'}` });
       if (!r.success || !canReact(c)) continue;
-      const speed = Math.floor(c.speed / 5);
+      const speed = Math.floor(ftToHex(c.speed, after));
       const exit = withinRange(c.pos, speed, size).filter((h) => !region.has(hexKey(h)) && free(h, c.id)).sort((a, b) => distance(c.pos as Offset, a) - distance(c.pos as Offset, b))[0];
       if (exit) out.push({ type: 'reaction_used', actorId: c.id, reaction: 'wall-escape', name: 'Duvardan kaç', trigger: 'damaged' }, { type: 'pushed', targetId: c.id, from: c.pos, to: exit, by: c.id });
     }
@@ -146,7 +147,7 @@ export function executeAttackPanel(state: BattleState, actor: Combatant, id: str
   const p = panelOf(state, id);
   if (!p || !actor.pos) return fail('Duvar paneli yok.');
   const d = distance(actor.pos, p.hex);
-  if (option.ranged ? d * 5 > (option.range?.[1] ?? Infinity) : d * 5 > (option.reachFt ?? 5)) return fail('Panel erişim dışında.');
+  if (option.ranged ? hexToFt(d, state) > (option.range?.[1] ?? Infinity) : hexToFt(d, state) > (option.reachFt ?? 5)) return fail('Panel erişim dışında.');
   const r = resolveAttack({ attackBonus: option.attackBonus, targetAc: panelStats(p.zone).ac, mode: 'normal', damage: option.damage, autoCritical: false }, rollTag(rng, { by: actor.id }));
   const dealt = r.hit ? r.damage?.total ?? 0 : 0;
   return finish(state, [{ type: 'map_note', text: `${actor.name}: ${option.label} → ${p.zone.name} (d20 ${r.d20.kept}, ${r.total}/${panelStats(p.zone).ac}) ${r.hit ? `${dealt} hasar` : 'ıska'}` },
