@@ -39,6 +39,7 @@ import { applyEvents } from './reduce';
 import type { BattleEvent, BattleState, Combatant, Command } from './types';
 import { te99On } from './te99Surum';
 import { karar104On } from './karar104Surum';
+import { yakindaOn } from './yakindaSurum';
 
 /** SRD 5.2.1 Hide eyleminin zorluğu (data/stealth.json). */
 export const HIDE_DC: number = stealthJson.dc;
@@ -276,9 +277,23 @@ export function attackRevealEvents(before: BattleState, after: BattleState, even
   const out: BattleEvent[] = [];
   for (const id of ids) {
     if (id === skip || !before.combatants[id]?.hidden || !after.combatants[id]?.hidden) continue;
+    if (yakindaOn(before) && keepsHidden136(after, id, events)) continue;
     out.push({ type: 'revealed', actorId: id, reason: 'saldırdı' });
   }
   return out;
+}
+
+/**
+ * Görev YAKINDA-SIFIR (136+): eşya gücü `gizliKal`: bu tur güç tetiklendiyse (`p136:gizliKal` işareti) ya da pasif `iskalarsa`
+ * gücü varken bu komuttaki bütün saldırılar ıskaladıysa saldırı gizliliği bozmaz (yorum: silah ayrımı yok; olayda silah kimliği yok).
+ */
+function keepsHidden136(state: BattleState, id: string, events: BattleEvent[]): boolean {
+  const c = state.combatants[id];
+  if (!c) return false;
+  if (c.traitTurns?.['p136:gizliKal'] === stealthTurnKey(state)) return true;
+  const mine = events.filter((e) => e.type === 'attack_resolved' && e.actorId === id) as Array<Extract<BattleEvent, { type: 'attack_resolved' }>>;
+  return (c.paket?.ozellikler ?? []).some((f) => f.ilkeller.some((p) => p.tur === 'gizliKal' && (p.tetik ?? 'pasif') === 'pasif' && p.iskalarsa === true)
+    && mine.length > 0 && mine.every((e) => !e.hit));
 }
 
 const SNEAK = 'supreme-sneak';

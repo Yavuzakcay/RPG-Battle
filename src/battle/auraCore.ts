@@ -80,6 +80,8 @@ export interface AuraSpec {
   requires?: string;
   /** Görev KATALOG-GUC-TAM (109): yalnız bu eşyalardan birini taşıyanlar (`carried` önek; Armor's Betrayal). */
   requiresItem?: string[];
+  /** Görev YAKINDA-SIFIR (136 verisi): yalnız bu yaratık türleri (küçük harf). */
+  requiresType?: string[];
   /**
    * GECE-KATALOG-KALAN (110): yalnız N turda bir işler (sahibine bağlı sayaç: ilk işlediği turdan sonra her N'inci tur; Kongark
    * Boşluk Çekimi "her 2 turda bir"). Sayaç sahibin `traitTurns` alanında `aura-every:<id>` = `r<tur>`.
@@ -120,12 +122,14 @@ const passes = (spec: AuraSpec, owner: Combatant, v: Combatant) =>
   spec.filter === 'enemies' ? v.side !== owner.side : spec.filter === 'allies' ? v.side === owner.side : spec.filter === 'others' ? v.id !== owner.id
     : spec.filter === 'alliesOther' ? v.side === owner.side && v.id !== owner.id : true;
 
+const typeOk = (spec: AuraSpec, v: Combatant) => !spec.requiresType || spec.requiresType.includes((v.creatureType ?? '').toLowerCase());
+
 /** Bu yaratığı (isteğe bağlı başka konumda) kapsayan auralar. */
 export function aurasOn(state: BattleState, v: Combatant, at: Offset | null = v.pos): Array<{ owner: Combatant; spec: AuraSpec }> {
   if (!at || !auraCoreOn(state)) return [];
   const probe = at === v.pos ? v : { ...v, pos: at };
   const deaf = kanca122On(state) && (v.conditions.includes('Deafened') || !!v.silenced);
-  return activeAuras(state).filter(({ owner, spec }) => passes(spec, owner, v) && (!spec.requires || v.conditions.includes(spec.requires)) && !(spec.duyma && deaf)
+  return activeAuras(state).filter(({ owner, spec }) => passes(spec, owner, v) && (!spec.requires || v.conditions.includes(spec.requires)) && typeOk(spec, v) && !(spec.duyma && deaf)
     && (!spec.requiresItem || !!v.carried?.some((x) => spec.requiresItem!.some((p) => x === p || x.startsWith(p)))) && auraDist(state, owner, probe) <= spec.radius);
 }
 
@@ -271,7 +275,7 @@ export function auraOwnerTurnEvents(state: BattleState, ownerId: string, rng: Rn
   for (const e of owner.effects ?? []) for (const spec of [...(e.aura ? [e.aura] : []), ...(e.auras ?? [])]) {
     if (spec.trigger !== 'ownerTurnStart') continue;
     const pool = Object.values(state.combatants).filter((v) => v.hp > 0 && !!v.pos && !v.summon?.gone && !v.offFloor && passes(spec, owner, v)
-      && (!spec.requires || v.conditions.includes(spec.requires)) && auraDist(state, owner, v) <= spec.radius
+      && (!spec.requires || v.conditions.includes(spec.requires)) && typeOk(spec, v) && auraDist(state, owner, v) <= spec.radius
       && !(spec.duyma && kanca122On(state) && (v.conditions.includes('Deafened') || !!v.silenced))
       && v.traitTurns?.[`aura:${spec.id}:${owner.id}`] !== key && !hasResistImmunity(v, 'aura', spec.id, owner.id)
       && !(spec.effect.kind === 'condition' && v.conditions.includes(spec.effect.condition)))

@@ -1238,14 +1238,16 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
       // Görev KATALOG-GUC-TAM (109; alanlar yalnız 109 savaşında oluşur): iyileşme çarpanı (Cerbones Faz 2 aurası, `k109.healMult`).
       const healK = Math.min(c.auraHealMult ?? 1, ...(c.effects ?? []).map((e) => e.k109?.healMult ?? 1));
       const hpTo = healK < 1 && event.targetHpAfter > c.hp ? c.hp + Math.floor((event.targetHpAfter - c.hp) * healK) : event.targetHpAfter;
+      // Görev YAKINDA-SIFIR (136; yalnız 136 verisinde oluşur): iyileşince biten etkiler (kanama).
+      const bleed = hpTo > c.hp && c.effects?.some((e) => e.endsOnHeal) ? { effects: (c.effects ?? []).filter((e) => !e.endsOnHeal) } : {};
       // 0 HP'deki karakter iyileşince ayağa kalkar.
       if (c.hp === 0 && hpTo > 0 && (c.life === 'dying' || c.life === 'stable')) {
         return withCombatant(state, event.targetId, {
           hp: hpTo, life: 'alive', deathSaves: { successes: 0, failures: 0 },
-          conditions: c.conditions.filter((x) => x !== 'Unconscious'),
+          conditions: c.conditions.filter((x) => x !== 'Unconscious'), ...bleed,
         });
       }
-      return withCombatant(state, event.targetId, { hp: hpTo });
+      return withCombatant(state, event.targetId, { hp: hpTo, ...bleed });
     }
     case 'death_save': {
       const c = state.combatants[event.actorId];

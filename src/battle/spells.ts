@@ -473,7 +473,7 @@ export function executeCast(state: BattleState, actor0: Combatant, cmd0: CastCom
   // Kuyruk 19 (SRD sihirli eşyalar): yüklü eşyadan (değnek, asa) yapılan büyü eşyanın DC'si ve saldırı bonusuyla.
   const res = actor0.freeSpells?.[cmd.spellName];
   const ic = res?.startsWith('item:') && cmd.slotLevel === undefined && (actor0.resources[res] ?? 0) > 0 ? actor0.itemCasts?.[res] : undefined;
-  const actor00 = ic ? { ...actor0, ...(ic.dc !== undefined ? { spellSaveDc: ic.dc } : {}), ...(ic.attack !== undefined ? { spellAttack: ic.attack } : {}) } : actor0;
+  const actor00 = ic ? { ...actor0, ...(ic.dc !== undefined ? { spellSaveDc: ic.dc } : {}), ...(ic.attack !== undefined ? { spellAttack: ic.attack } : {}), ...(ic.mod !== undefined ? { spellMod: ic.mod } : {}) } : actor0;
   const r0 = executeCastOver(state, actor00, cmd, rng);
   if (!r0.ok) return r0;
   // Mekanik matris B03 (sürüm 83+): Counterspell'le durdurulan büyü "dissipates with no effect" (SRD 5.2.1): yapım

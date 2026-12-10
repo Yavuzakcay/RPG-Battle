@@ -61,6 +61,8 @@ import { binekMb7On } from '../binekSurum';
 import { binekMb2On } from '../binekMb2Surum';
 import { mountRuleOf } from '../riderCore';
 import { lateSummonEvents } from '../monsterSetup';
+import { olayTaramasi, olayTuruOf, olayUygun, type Olay136 } from './p136';
+import { yakindaOn } from '../yakindaSurum';
 
 export { paketHex, paketTargeted, withPaket } from './core';
 
@@ -78,6 +80,8 @@ interface Ctx {
   manual: boolean;
   /** KANCA-122 (`canCal`): isabetin uygulanan hasar dökümü. */
   dealt?: HitDealt;
+  /** Görev YAKINDA-SIFIR (136+): tetikleyen olay (hasar türü, kaynak; `sonrakiIsabet.olayTuru`). */
+  olay?: Olay136;
 }
 
 const nameOf = (c: Ctx) => (c.p.ad as string | undefined) ?? c.feat.ad;
@@ -148,6 +152,20 @@ function targetsOf(state: BattleState, c: Ctx): Combatant[] | string {
       const list = cap(foesOf(state, a).filter((x) => within(state, a, x, h === 'bitisikDusmanlar' ? 5 : yaricap)).sort((x, y) => near(state, a)(x) - near(state, a)(y)));
       return list.length ? list : 'Menzilde düşman yok.';
     }
+    // Görev YAKINDA-SIFIR (136+): olaydaki yaratık (taraf bakılmaz) ve vurulanın çevresindeki düşmanlar.
+    case 'olaydaki': {
+      const v = c.manual ? t : c.hit;
+      if (!v || v.life === 'dead') return 'Hedef yok.';
+      return [v];
+    }
+    case 'vurulanCevresi': {
+      const v = c.hit ?? t;
+      if (!v?.pos) return 'Hedef yok.';
+      const r = Math.max(0, Math.floor(ftToHex(yaricap || 5, state)));
+      const list = cap(foesOf(state, a).filter((x) => x.pos && (x.id !== v.id || p.vurulanHaric !== true) && distance(x.pos, v.pos as Offset) <= r)
+        .sort((x, y) => (x.id === v.id ? -1 : y.id === v.id ? 1 : distance(x.pos as Offset, v.pos as Offset) - distance(y.pos as Offset, v.pos as Offset))));
+      return list.length ? list : 'Çevrede düşman yok.';
+    }
     case 'alan': {
       const center = c.to ?? t?.pos ?? (c.manual ? undefined : c.hit?.pos ?? foesOf(state, a).sort((x, y) => near(state, a)(x) - near(state, a)(y))[0]?.pos);
       if (!center) return 'Alanın merkezini seç.';
@@ -181,6 +199,55 @@ function saveEvent(state: BattleState, c: Ctx, t: Combatant, dice: string | null
   };
 }
 
+/**
+ * Görev YAKINDA-SIFIR (136+): `hasar` ilkelinin kurtulmayı geçemeyen (kurtulmasızda her) hedefe ekleri: durum (`basarisizDurum`), hız
+ * (`basarisizHizFt`), AC (`basarisizAc`), konsantrasyon dezavantajı (`basarisizKonsDez`) tek süren etkide (`basarisizSure`, varsayılan
+ * 1 tur) ve itme (`basarisizItFt`; merkez vurulanCevresi'nde vurulan, yoksa sahibi).
+ */
+function failExtras(state: BattleState, c: Ctx, targetId: string): BattleEvent[] {
+  const { p, actor: a, rng } = c;
+  const t = state.combatants[targetId];
+  if (!t || t.hp <= 0) return [];
+  const out: BattleEvent[] = [];
+  const body: Partial<ActiveEffect> = {};
+  // Prone süren etki değil, durum olarak (kalkınca biter).
+  if (p.basarisizDurum === 'Prone') { if (!t.conditions.includes('Prone')) out.push({ type: 'condition_changed', targetId: t.id, condition: 'Prone', present: true, reason: nameOf(c), sourceId: a.id }); }
+  else if (typeof p.basarisizDurum === 'string') body.grants = [p.basarisizDurum];
+  if (p.basarisizHizFt !== undefined) body.speedFt = flatNum(p.basarisizHizFt, a);
+  if (p.basarisizAc !== undefined) body.ac = flatNum(p.basarisizAc, a);
+  if (p.basarisizKonsDez === true) body.concDis = true;
+  if (p.basarisizSaldiriDez === true) body.attackDis = {};
+  if (Object.keys(body).length) {
+    const until = untilOf(state, { tur: 'x', sure: p.basarisizSure ?? 1 });
+    out.push({ type: 'effect_added', targetId: t.id, effect: { ...body, id: `${effId(c.feat.key, c.i, a.id)}:fx`, name: nameOf(c), sourceId: a.id, ...until } as ActiveEffect });
+  }
+  // Süregelen hasar (kanama, yanma): tur başında zar, `yanma` söndürülebilir.
+  const sk = p.basarisizSurekli as { zar: string; hasarTuru: string; sure?: number; iyilesinceBiter?: boolean; yanma?: boolean } | undefined;
+  if (sk) out.push({ type: 'effect_added', targetId: t.id, effect: { id: `${effId(c.feat.key, c.i, a.id)}:sk`, name: nameOf(c), sourceId: a.id, icon: sk.yanma ? '🔥' : '🩸',
+    ongoing: { dice: formul(sk.zar, a), type: sk.hasarTuru, save: 'con', dc: 0, noSave: true, ...(sk.yanma ? { extinguish: true } : {}) },
+    ...(sk.iyilesinceBiter ? { endsOnHeal: true } : {}), until: state.round + (sk.sure ?? 2) } as ActiveEffect });
+  const push = p.basarisizItFt !== undefined ? flatNum(p.basarisizItFt, a) : 0;
+  const pull = p.basarisizCekFt !== undefined ? flatNum(p.basarisizCekFt, a) : 0;
+  const origin = val<string>(p, 'hedef') === 'vurulanCevresi' && c.hit?.pos && c.hit.id !== t.id ? c.hit.pos : a.pos;
+  if (push > 0 && origin && t.pos && state.map) out.push(...forcedMove(applyEvents(state, out), t.id, 'push', push, a.id, rng, { origin }));
+  if (pull > 0 && a.pos && t.pos && state.map) out.push(...forcedMove(applyEvents(state, out), t.id, 'pull', pull, a.id, rng, { origin: a.pos }));
+  return out;
+}
+
+/** Görev YAKINDA-SIFIR (136+): `durumUygula` ekleri: ek durumlar (kendi süreleriyle), itme/çekme; Prone durum olarak. */
+function condExtras136(state: BattleState, c: Ctx, t: Combatant): BattleEvent[] {
+  const { p, actor: a, rng } = c;
+  const out: BattleEvent[] = [];
+  for (const d of (p.ekDurumlar as Array<{ durum: string; sure?: number | 'kalici' }> | undefined) ?? []) {
+    if (d.durum === 'Prone') { if (!t.conditions.includes('Prone')) out.push({ type: 'condition_changed', targetId: t.id, condition: 'Prone', present: true, reason: nameOf(c), sourceId: a.id }); continue; }
+    out.push({ type: 'effect_added', targetId: t.id, effect: { id: `${effId(c.feat.key, c.i, a.id)}:${d.durum}`, name: nameOf(c), sourceId: a.id, grants: [d.durum], ...untilOf(state, { tur: 'x', sure: d.sure ?? 1 }) } as ActiveEffect });
+  }
+  const it = typeof p.itFt === 'number' ? p.itFt : 0;
+  const cek = typeof p.cekFt === 'number' ? p.cekFt : 0;
+  if ((it > 0 || cek > 0) && a.pos && t.pos && state.map) out.push(...forcedMove(applyEvents(state, out), t.id, it > 0 ? 'push' : 'pull', it || cek, a.id, rng, { origin: a.pos }));
+  return out;
+}
+
 /** Bir ilkeli çalıştırır (düğme ya da otomatik tetik). */
 function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
   const { actor: a, p, rng } = c;
@@ -203,16 +270,28 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
           out.push({ type: 'healed', actorId: a.id, targetId: t.id, label: name, amount: n, targetHpAfter: t.hp + n });
           for (const d of (p.durumKaldir as string[] | undefined) ?? []) if (t.conditions.includes(d)) out.push({ type: 'condition_ended', targetId: t.id, condition: d, reason: name });
         }
-        if (p.tur === 'hasar') out.push(saveEvent(state, c, t, formul(p.zar, a), p.hasarTuru as string, !!(p.save as { yari?: boolean } | undefined)?.yari).ev);
+        if (p.tur === 'hasar') {
+          const sv = saveEvent(state, c, t, formul(p.zar, a), p.hasarTuru as string, !!(p.save as { yari?: boolean } | undefined)?.yari);
+          out.push(sv.ev);
+          // Görev YAKINDA-SIFIR (136+): kurtulmayı geçemeyene (kurtulmasızda her hedefe) ek etki: durum, hız, AC, konsantrasyon dezavantajı, itme.
+          if (yakindaOn(state) && !sv.success) out.push(...failExtras(applyEvents(state, out), c, t.id));
+        }
         if (p.tur === 'durumUygula') {
           const ck = `${key}#${c.i}`;
           if (t.effects?.some((e) => e.id === resistImmunityId('pk', ck, a.id))) continue;
+          // Görev YAKINDA-SIFIR (136+): boyut sınırı.
+          if (yakindaOn(state) && typeof p.boyutSiniri === 'string' && sizeRank(t.size) > sizeRank(p.boyutSiniri as Combatant['size'])) continue;
           const foe = t.side !== a.side;
           const sv = p.save && foe ? saveEvent(state, c, t, null, '', false) : null;
           if (sv) out.push(sv.ev);
           if (sv?.success) { if (p.cesaret !== undefined) out.push(resistImmunityEvent(state, t, 'pk', ck, a, p.cesaret as number)); continue; }
           const save = p.save as Record<string, unknown> | undefined;
-          out.push(effect(t, { grants: [p.durum as string], ...(p.tekrarKurtulma && save ? { repeatSave: { ability: save.yetenek as Ability, dc: dcOf(save, a) } } : {}) }));
+          // Görev YAKINDA-SIFIR (136+): Prone süren etki değil durum (kalkınca biter); ek durumlar ve itme/çekme.
+          if (p.durum === 'Prone' && yakindaOn(state)) { if (!t.conditions.includes('Prone')) out.push({ type: 'condition_changed', targetId: t.id, condition: 'Prone', present: true, reason: name, sourceId: a.id }); }
+          else out.push(effect(t, { grants: [p.durum as string], ...(p.tekrarKurtulma && save ? { repeatSave: { ability: save.yetenek as Ability, dc: dcOf(save, a) } } : {}),
+            // Görev YAKINDA-SIFIR (136+): sahibinin tarafından gelen hasarla biter (büyüleme).
+            ...(p.hasarlaBiter === true && yakindaOn(state) ? { breakOnDamage: 'casterSide' as const } : {}) }));
+          if (yakindaOn(state)) out.push(...condExtras136(applyEvents(state, out), c, t));
         }
         if (p.tur === 'isaret') {
           const mid = markId(a.id, (p.id as string | undefined) ?? `${key}-${c.i}`);
@@ -222,7 +301,11 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
             // P10 (sürüm 39+): işaretlinin etkilerine karşı işaretleyenin kurtulmaları avantajlı.
             ...(p.kurtulmaAvantaji === true && p10On(state) ? { pkSaveAdvFor: a.id } : {}) }, mid));
         }
-        if (p.tur === 'zarEtkisi') out.push(effect(t, zarBody(p, a)));
+        if (p.tur === 'zarEtkisi') {
+          // Görev YAKINDA-SIFIR (136+): düşmana kurtulmalı zar etkisi ve konsantrasyon dezavantajı.
+          if (p.save && t.side !== a.side && yakindaOn(state)) { const sv = saveEvent(state, c, t, null, '', false); out.push(sv.ev); if (sv.success) continue; }
+          out.push(effect(t, { ...zarBody(p, a), ...(p.konsantrasyonDez === true && yakindaOn(state) ? { concDis: true } : {}), ...(p.susturur === true && yakindaOn(state) ? { muted: true, icon: '🤐' } : {}) }));
+        }
         // P7: meydan okuma (kurtulmalıysa başarısızlıkta).
         if (p.tur === 'meydanOkuma') {
           if (p.save) { const sv = saveEvent(state, c, t, null, '', false); out.push(sv.ev); if (sv.success) continue; }
@@ -262,7 +345,9 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
         return out;
       }
       const body = passiveBody(p, a);
-      return body ? [effect(a, body as Partial<ActiveEffect>)] : [];
+      // Görev YAKINDA-SIFIR (136+): bu hareket fırsat saldırısı tetiklemez (`firsatYok`).
+      return body ? [effect(a, { ...body, ...(p.firsatYok === true && yakindaOn(state) ? { noProvoke: true } : {}),
+        ...(typeof p.carpan === 'number' && yakindaOn(state) ? { speedMult: p.carpan } : {}), ...(p.ekEylem === true && yakindaOn(state) ? { extraAction: true } : {}) } as Partial<ActiveEffect>)] : [];
     }
     case 'ucus': {
       // Kuyruk U1a (sürüm 61+): kademe parametreleri; süre `sureDakika` ya da `sure`; zorunlu inişte kendi turunda uçuş hemen.
@@ -348,6 +433,22 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
         const react = reactionUsed(ally, { id: usedKey(key, c.i), name }, 'ally', a.id);
         return [react, ...api.strike(applyEvents(state, [react]), ally.id, foe.id, rng)];
       }
+      // Görev YAKINDA-SIFIR (136+): erişimdeki bütün düşmanlara birer saldırı (kasırga kesimi; bağlı silahla, ek saldırı tetiklemez).
+      if (val<string>(p, 'hedef') === 'dusmanlar' && yakindaOn(state)) {
+        const wopt = c.feat.silah ? a.weaponOptions.find((o) => o.weaponId === c.feat.silah && !o.ranged) : undefined;
+        const r = ft(p, 'menzilFt', a);
+        const foes = foesOf(state, a).filter((f) => within(state, a, f, r) && api.can(state, a.id, f.id, wopt)).sort((x, y) => near(state, a)(x) - near(state, a)(y));
+        if (!foes.length) return 'Erişimde düşman yok.';
+        let cur = state;
+        const evs: BattleEvent[] = [];
+        for (const f of foes) {
+          if ((cur.combatants[a.id]?.hp ?? 0) <= 0 || (cur.combatants[f.id]?.hp ?? 0) <= 0) continue;
+          const e = api.strike(cur, a.id, f.id, rng, wopt);
+          evs.push(...e);
+          cur = applyEvents(cur, e);
+        }
+        return evs;
+      }
       // KANCA-122 (122+): paketin kendi saldırı seçeneği (`silah`; Yeniçeri Tek Atım); 121 ve altında yok.
       if (p.silah && !kanca122On(state)) return 'Bu saldırı kural sürümü 122 ile gelir.';
       const opt = p.silah && kanca122On(state) ? paketWeapon(a, p.silah as PaketSilah, name) : undefined;
@@ -355,7 +456,17 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
         : foesOf(state, a).filter((f) => api.can(state, a.id, f.id, opt)).sort((x, y) => x.hp - y.hp)[0];
       if (!foe || !alive(foe) || foe.side === a.side) return 'Bir düşman seç.';
       if (!api.can(state, a.id, foe.id, opt)) return opt ? 'Hedef menzil dışında.' : 'Hedef erişimde değil.';
-      return api.strike(state, a.id, foe.id, rng, opt);
+      // Görev YAKINDA-SIFIR (136+): düğmeyle aynı hedefe birden çok saldırı (`saldiriSayisi`).
+      const n = opt && c.manual && yakindaOn(state) && typeof p.saldiriSayisi === 'number' ? Math.max(1, p.saldiriSayisi) : 1;
+      let cur = state;
+      const evs: BattleEvent[] = [];
+      for (let k = 0; k < n; k++) {
+        if ((cur.combatants[a.id]?.hp ?? 0) <= 0 || (cur.combatants[foe.id]?.hp ?? 0) <= 0) break;
+        const e = api.strike(cur, a.id, foe.id, rng, opt);
+        evs.push(...e);
+        cur = applyEvents(cur, e);
+      }
+      return evs;
     }
     case 'cagir': return summonEvents(state, c);
     // P9 (sürüm 38+): düşmanı yönet (taraf değiştirme `dominate`; türe göre süzgeç, kurtulmalı).
@@ -439,6 +550,45 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
       const got = Math.floor((c.dealt.byType[p.hasarTuru as string] ?? 0) * Math.max(0, Math.min(1, Number(val<number>(p, 'oran')) || 0)));
       const n = Math.max(0, Math.min(got, a.maxHp - a.hp));
       return n > 0 ? [{ type: 'healed', actorId: a.id, targetId: a.id, label: name, amount: n, targetHpAfter: a.hp + n }] : [];
+    }
+    // Görev YAKINDA-SIFIR (136+): süregelen hasar (kanama, yanma, zehir), bedel, sonraki isabet.
+    case 'surekliHasar': {
+      if (!yakindaOn(state)) return [];
+      const ts = targetsOf(state, c);
+      if (typeof ts === 'string') return ts;
+      const sure = val<number | string>(p, 'sure') ?? 2;
+      for (const t of ts) {
+        if (t.life === 'dead' || t.hp <= 0) continue;
+        if (p.save && t.side !== a.side) { const sv = saveEvent(state, c, t, null, '', false); out.push(sv.ev); if (sv.success) continue; }
+        const until = typeof sure === 'number' ? { until: state.round + sure } : untilOf(state, p);
+        out.push({ type: 'effect_added', targetId: t.id, effect: { id: `${id}:${t.id}`, name, sourceId: a.id, icon: p.yanma === true ? '🔥' : '🩸',
+          ongoing: { dice: formul(p.zar, a), type: p.hasarTuru as string, save: 'con', dc: 0, noSave: true, ...(p.yanma === true ? { extinguish: true } : {}) },
+          ...(p.iyilesinceBiter === true ? { endsOnHeal: true } : {}), ...until } as ActiveEffect });
+      }
+      return out;
+    }
+    case 'bedel': {
+      if (!yakindaOn(state)) return [];
+      const r = rollDice(formul(p.zar, a), rollTag(rng, { kind: 'damage', by: a.id }));
+      if (r.total <= 0) return [];
+      const fx = damageEffects(a, r.total, (p.hasarTuru as string | undefined) ?? 'necrotic', false, rng);
+      return [{ type: 'effect_tick', targetId: a.id, effectId: id, name, damageRolls: r.rolls, appliedDamage: r.total, damageType: (p.hasarTuru as string | undefined) ?? 'necrotic', targetHpAfter: fx.hpAfter, effects: fx.effects }];
+    }
+    case 'sonrakiIsabet': {
+      if (!yakindaOn(state)) return [];
+      const olayTur = p.olayTuru === true ? olayTuruOf(p, c.olay) : undefined;
+      const type = olayTur ?? (val<string>(p, 'hasarTuru') ?? 'silah');
+      const tgt = p.hedefe === true ? (c.hit ?? (c.targetId ? state.combatants[c.targetId] : undefined)) : undefined;
+      const sure = val<number | string>(p, 'sure') ?? 'hedefTurSonu';
+      const until = sure === 'hedefTurSonu' ? { untilOwnTurnEnd: true, until: state.round + 1 } : sure === 'hedefTurBasi' ? { untilOwnTurnStart: true, until: state.round + 1 } : untilOf(state, p);
+      const next = { ...(p.zar !== undefined ? { dice: formul(p.zar, a), type } : {}), ...(p.saldiri ? { attack: p.saldiri as string } : {}), ...(tgt ? { targetId: tgt.id } : {}), ...(p.avantaj === true ? { adv: true } : {}) };
+      return [{ type: 'effect_added', targetId: a.id, effect: { id, name, sourceId: a.id, icon: '✦', p136Next: next,
+        ...(p.bonus !== undefined ? { attackBonus136: flatNum(p.bonus, a) } : {}), ...until } as ActiveEffect }];
+    }
+    // Görev YAKINDA-SIFIR (136+): bu turun saldırıları gizliliği bozmaz (`stealth.ts` `attackRevealEvents`).
+    case 'gizliKal': {
+      if (!yakindaOn(state) || !a.hidden) return [];
+      return [{ type: 'trait_turn', actorId: a.id, trait: 'p136:gizliKal', key: turnKey(state) }];
     }
     case 'kaynakYenile': {
       const r = p.yenile as { id: string; maliyet?: number };
@@ -654,19 +804,37 @@ export function executePaket(state: BattleState, actor: Combatant, f: UsableFeat
 
 /** Bir yaratığın verilen tetikli ilkelleri (koşul, kaynak, turda bir). */
 function autoEvents(state: BattleState, actorId: string, tetik: string, rng: Rng, hit?: Combatant, only?: (p: Ilkel) => boolean,
-  /** KANCA-122 (isabet): kritik (122+ `kritik` koşulu), özellik süzgeci (bağlı silah) ve uygulanan hasar dökümü (`canCal`). */ opt: { crit?: boolean; featOk?: (f: PaketOzellik) => boolean; dealt?: HitDealt } = {}): BattleEvent[] {
+  /** KANCA-122 (isabet): kritik (122+ `kritik` koşulu), özellik süzgeci (bağlı silah) ve uygulanan hasar dökümü (`canCal`). */ opt: { crit?: boolean; featOk?: (f: PaketOzellik) => boolean; dealt?: HitDealt;
+    /** Görev YAKINDA-SIFIR (136+): tetikleyen olay ve bu tetikte kaynağı harcanmış özellikler (`bagli` ilkeller yalnız onlarda, ücretsiz). */ olay?: Olay136; fired?: Set<string>;
+    /** 136+: isabetin saldırı türü (`saldiriTuru` süzgeci) ve avantajı (`avantajli` koşulu). */ kind?: { spell: boolean; melee: boolean; ranged: boolean }; adv?: boolean } = {}): BattleEvent[] {
   const out: BattleEvent[] = [];
   let cur = state;
   const a0 = state.combatants[actorId];
+  const fired = new Set(opt.fired ?? []);
+  const v136 = yakindaOn(state);
   for (const feat of a0?.paket?.ozellikler ?? []) feat.ilkeller.forEach((p, i) => {
     const a = cur.combatants[actorId];
     if (!a || tetikOf(p) !== tetik || (only && !only(p)) || (opt.featOk && !opt.featOk(feat))) return;
     if (a.hp <= 0 && tetik !== 'sifirCan') return;
-    if (!kosulOk(cur, a, p, hit, false, !!opt.crit) || !canPay(a, p) || (p.turdaBir && usedThisTurn(cur, a, feat.key, i))) return;
-    const r = runPrim(cur, { actor: a, feat, p, i, rng, hit, manual: false, ...(opt.dealt ? { dealt: opt.dealt } : {}) });
+    const bagli = v136 && p.bagli === true;
+    if (bagli && !fired.has(feat.key)) return;
+    if (v136 && typeof p.saldiriTuru === 'string' && opt.kind && !attackKindOk({ tur: p.tur, saldiri: p.saldiriTuru }, opt.kind)) return;
+    if (!kosulOk(cur, a, p, hit, !!opt.adv, !!opt.crit) || (!bagli && !canPay(a, p)) || (p.turdaBir && usedThisTurn(cur, a, feat.key, i))) return;
+    // Görev YAKINDA-SIFIR (136+): tepkiyle çalışan otomatik ilkel (tepki hakkı; oyuncuya sorulur).
+    const pre: BattleEvent[] = [];
+    if (v136 && p.tepkiyle === true && !bagli) {
+      if (!canReact(a)) return;
+      const ro = { id: usedKey(feat.key, i), name: (p.ad as string | undefined) ?? feat.ad };
+      if (!askReactionSafe(rng, a, { attacker: hit ?? a, label: ro.name, total: 0, ac: 0, damage: 0 }, ro)) return;
+      pre.push(reactionUsed(a, ro, 'ally', hit?.id));
+    }
+    const base = pre.length ? applyEvents(cur, pre) : cur;
+    const r = runPrim(base, { actor: base.combatants[actorId] as Combatant, feat, p, i, rng, hit: hit ? base.combatants[hit.id] ?? hit : undefined, manual: false, ...(opt.dealt ? { dealt: opt.dealt } : {}), ...(opt.olay ? { olay: opt.olay } : {}) });
     if (typeof r === 'string' || !r.length) return;
-    const k = costOf(a, p);
+    const k = bagli ? null : costOf(a, p);
+    if (v136) fired.add(feat.key);
     const evs: BattleEvent[] = [
+      ...pre,
       ...(k ? [{ type: 'feature_used' as const, actorId: a.id, feature: k.id, remaining: (a.resources[k.id] ?? 0) - k.cost }] : []),
       ...r,
       ...(p.turdaBir ? [{ type: 'trait_turn' as const, actorId: a.id, trait: usedKey(feat.key, i), key: turnKey(cur) }] : []),
@@ -685,6 +853,9 @@ registerHitHook((state, actor, target, ctx, rng) => {
   let any = false;
   // KANCA-122 (A1b, 122+): silaha bağlı eşya özelliği yalnız o silahla.
   const featOk = (f: PaketOzellik) => featWeaponOk(state, f, ctx.weaponId);
+  // Görev YAKINDA-SIFIR (136+): bu isabette kaynağı harcanan özellikler (`bagli` ilkeller ücretsiz onlarla çalışır).
+  const v136 = yakindaOn(state);
+  const fired = new Set<string>();
   for (const feat of actor.paket.ozellikler) feat.ilkeller.forEach((p, i) => {
     if (tetikOf(p) !== 'isabet' || !featOk(feat)) return;
     any = true;
@@ -692,7 +863,9 @@ registerHitHook((state, actor, target, ctx, rng) => {
     if (p.tur !== 'ekHasar') return;
     const s = val<string>(p, 'saldiri');
     const okKind = s === 'hepsi' || (s === 'buyu' ? ctx.spell : !ctx.spell && (s === 'silah' || (s === 'yakin' && ctx.melee) || (s === 'menzilli' && ctx.ranged)));
-    if (!okKind || !kosulOk(state, actor, p, target, ctx.advantage, ctx.critical) || !canPay(actor, p) || (p.turdaBir && usedThisTurn(state, actor, feat.key, i))) return;
+    const bagli = v136 && p.bagli === true;
+    if (bagli && !fired.has(feat.key)) return;
+    if (!okKind || !kosulOk(state, actor, p, target, ctx.advantage, ctx.critical) || (!bagli && !canPay(actor, p)) || (p.turdaBir && usedThisTurn(state, actor, feat.key, i))) return;
     const roll = rollDice(formul(p.zar, actor), rollTag(rng, { kind: 'damage', by: actor.id }), ctx.critical);
     const type = val<string>(p, 'hasarTuru') === 'silah' ? ctx.weaponType : val<string>(p, 'hasarTuru');
     // P10 (sürüm 39+): yan hedef: vurulana bitişik başka bir düşmana (yoksa vurulana).
@@ -704,15 +877,17 @@ registerHitHook((state, actor, target, ctx, rng) => {
       const adj = adjustDamage(roll.total, type, profileOf(target));
       extras.push({ label: (p.ad as string | undefined) ?? feat.ad, rolls: roll.rolls, raw: roll.total, applied: adj.amount, type, note: adj.note });
     }
-    const k = costOf(actor, p);
+    const k = bagli ? null : costOf(actor, p);
     if (k) marks.push({ type: 'feature_used', actorId: actor.id, feature: k.id, remaining: (actor.resources[k.id] ?? 0) - k.cost });
+    // Görev YAKINDA-SIFIR (136+): işleyen ek hasar özelliği tetiklenmiş sayılır (`bagli` ilkeller onunla).
+    if (v136 && !bagli) fired.add(feat.key);
     if (p.turdaBir) marks.push({ type: 'trait_turn', actorId: actor.id, trait: usedKey(feat.key, i), key: turnKey(state) });
   });
   if (!extras.length && !any) return null;
   // KANCA-122 (A1a, 122+): isabet sonrası ilkeller kritik bilgisini görür (`kritik` koşulu).
   const crit = kanca122On(state) && ctx.critical;
   const after: HitAfter[] = [() => marks, (s, dealt) => autoEvents(s, actor.id, 'isabet', rng, s.combatants[target.id], (p) => p.tur !== 'ekHasar' && p.tur !== 'zarDegistir',
-    { crit, featOk, ...(dealt ? { dealt } : {}) })];
+    { crit, featOk, ...(dealt ? { dealt } : {}), ...(fired.size ? { fired } : {}), kind: { spell: ctx.spell, melee: ctx.melee, ranged: ctx.ranged }, ...(v136 && ctx.advantage ? { adv: true } : {}) })];
   return { extras, after };
 });
 
@@ -872,6 +1047,21 @@ registerCommandEnd((before, next, events0, cmd, rng) => {
     const m2 = cur.combatants[made.id];
     if (m2 && !m2.effects?.some((e) => e.pkMagic) && owner.effects?.some((e) => e.pkMagic?.includes('cagrilanlar'))) push([{ type: 'effect_added', targetId: made.id, effect: { id: `pk-guc:${made.id}`, name: 'Büyülü vuruş', sourceId: owner.id, pkMagic: ['kendi'] } }]);
   }
+  // Görev YAKINDA-SIFIR (136+): olay tetikleri (hasar verince, kurtulunca, iyileştirince, durum verince, Dash, atlama, yakın dövüşte
+  // vurulunca / ıskalanınca, iyileşince, saldırmadan tur sonu; `paket/p136.ts`). Yalnız komutun kendi olaylarından (zincir yok).
+  if (yakindaOn(next)) {
+    for (const e of events0) if (e.type === 'jumped' && cur.combatants[e.actorId]?.paket) push([{ type: 'trait_turn', actorId: e.actorId, trait: 'p136:ziplama', key: turnKey(cur) }]);
+    // Zarsız "sonraki saldırı" eklentisi (yalnız isabet bonusu/avantaj) ilk saldırıda (isabet ya da ıska) harcanır.
+    for (const e of events0) {
+      if (e.type !== 'attack_resolved' || e.opportunity) continue;
+      const at = cur.combatants[e.actorId];
+      for (const x of at?.effects ?? []) if (x.p136Next && !x.p136Next.dice && (!x.p136Next.targetId || x.p136Next.targetId === e.targetId)) push([{ type: 'effect_ended', targetId: e.actorId, effectId: x.id, name: x.name, reason: 'used' }]);
+    }
+    for (const o of olayTaramasi(before, next, events0, cmd)) {
+      const other = o.otherId ? cur.combatants[o.otherId] : undefined;
+      push(autoEvents(cur, o.ownerId, o.tetik, rng, other, (p) => olayUygun(p, o), { olay: o }));
+    }
+  }
   // Koşullu pasifler ve ölümden dönüş.
   for (const c0 of owners) {
     const c = cur.combatants[c0.id] as Combatant;
@@ -896,7 +1086,8 @@ registerCommandEnd((before, next, events0, cmd, rng) => {
           const evs: BattleEvent[] = [...(k ? [{ type: 'feature_used' as const, actorId: me.id, feature: k.id, remaining: (me.resources[k.id] ?? 0) - k.cost }] : []),
             { type: 'trait_turn', actorId: me.id, trait: usedFlag, key: 'kullanildi' }];
           const hp = val<unknown>(p, 'hp');
-          const target = hp === 'yari' ? Math.floor(me.maxHp / 2) : flatNum(hp, me);
+          // Görev YAKINDA-SIFIR (136+): zarlı değer atılır (eskiden ortalama).
+          const target = hp === 'yari' ? Math.floor(me.maxHp / 2) : yakindaOn(cur) ? amount(hp, me, rng) : flatNum(hp, me);
           if (target > me.hp) evs.push({ type: 'healed', actorId: me.id, targetId: me.id, label: (p.ad as string | undefined) ?? feat.ad, amount: target - me.hp, targetHpAfter: Math.min(me.maxHp, target) });
           push(evs);
           // Görev BOSS-ESYA-KANCA (113): geçici can, patlama, ikinci kaynak.

@@ -718,7 +718,7 @@ export function highJumpReachFt(state: BattleState, c: Combatant): number {
   // Görev WS92 (92+): Standing Leap'in yüksek atlaması (Frog 5, Giant Frog/Toad 10 ft) da yerinde zıplama erişimi.
   // Görev KALAN100 (100+): büyüsüz High Jump; koşarak yapıldıysa (tur kaydı `HIGH_JUMP_RUN`) tam yükseklik.
   const srd = kalan100On(state) ? srdHighJumpFt(c, usedThisTurn(state, c, HIGH_JUMP_RUN)) : 0;
-  return Math.min(Math.max(spellJumpFt(c), leapOf(c)?.high ?? 0, srd), altitudeCapFt(state, c));
+  return Math.min(Math.max(spellJumpFt(c), leapOf(c)?.high ?? 0, srd + (srd > 0 ? jumpPlus136(c) : 0)), altitudeCapFt(state, c));
 }
 /** Görev KALAN100: koşarak yapılan büyüsüz yüksek zıplamanın tur kaydı. */
 const HIGH_JUMP_RUN = 'kalan100:high-jump-run';
@@ -739,8 +739,11 @@ const highJumpRunning = (c: Combatant, state?: BattleState): boolean => !isAirbo
   // KARAR101 (101+, "immediately before"): kesintisiz son yürüyüş en az 2 altıgen (`walkStreak`; araya giren iş sıfırlar).
   && (state && karar101On(state) ? (c.walkStreak ?? 0) >= costHexes(10, state) : c.run !== null && c.movementUsed >= costHexes(10, state));
 /** Görev KALAN100: yerinde zıplamanın yüksekliği (ft): Jump büyüsü, Standing Leap ya da (100+) büyüsüz High Jump'ın en yükseği. */
+/** Görev YAKINDA-SIFIR (136 verisi): eşya gücünün atlama eki (ft; en büyüğü). */
+const jumpPlus136 = (c: Pick<Combatant, 'effects'>): number => Math.max(0, ...(c.effects ?? []).map((e) => e.jumpPlus136 ?? 0));
 export function highJumpFt(state: BattleState, c: Combatant): number {
-  const srd = kalan100On(state) ? srdHighJumpFt(c, highJumpRunning(c, state)) : 0;
+  const srd0 = kalan100On(state) ? srdHighJumpFt(c, highJumpRunning(c, state)) : 0;
+  const srd = srd0 > 0 || jumpPlus136(c) > 0 ? srd0 + jumpPlus136(c) : 0;
   return Math.max(spellJumpFt(c), leapOf(c)?.high ?? 0, srd);
 }
 /** Görev WS92: yerinde zıplamanın hareket maliyeti (Jump büyüsü 10 ft; Standing Leap yüksek atlaması ft başına 1 ft). */
@@ -772,7 +775,7 @@ export function jumpRangeFeet(c: Combatant, running: boolean, state?: Pick<Battl
     : state && ((c.traits?.includes('second-story-work') && globalRule(state, 'featuresK19'))
       // Görev B95-B (97+, bizim Thief metni "Jumper: … Dexterity rather than your Strength"): gerçek Thief'in işareti (`jumper-dex`).
       || (c.traits?.includes('jumper-dex') && sinif97On(state))) ? Math.max(c.strScore, c.dexScore ?? 0) : c.strScore;
-  const base = running ? score : Math.floor(score / 2);
+  const base = (running ? score : Math.floor(score / 2)) + jumpPlus136(c);
   return leap?.long && (running || !leap.running) ? Math.max(base, leap.long) : base;
 }
 /** Görev WS92: canavar savaşçısının DEX skoru (savaşçıda `dexScore` yalnız karakterde; canavarda stat bloğundan). */
