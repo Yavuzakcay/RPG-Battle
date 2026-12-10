@@ -457,6 +457,22 @@ export function describeEvent(event: BattleEvent, state: BattleState): string {
       return '';
     case 'groups_formed':
       return t().alarm.formed(Object.entries(event.members).map(([g, ids]) => `${groupName(g)} ${ids.length} (${t().alarm.state[state.groups?.find((x) => x.id === g)?.state ?? 'asleep']})`).join(', '));
+    // Görev KALE-GECE-KAPISI (128).
+    case 'gate_stage_changed': {
+      const K = t().kapi;
+      const by = event.byId && event.byId !== 'gm' ? n(event.byId) : '';
+      return event.reason === 'zincir' ? K.log.tilted(by) : K.log.stage(K.stage[event.stage] ?? String(event.stage), K.reason[event.reason] ?? event.reason, by);
+    }
+    case 'gate_roll': {
+      const K = t().kapi;
+      const out = K.outcome[event.outcome] ?? event.outcome;
+      return event.kind === 'lift' ? K.log.lift(n(event.actorId), event.total, out)
+        : K.log.pick(n(event.actorId), event.total, event.dc ?? 0, out, event.lockFails ?? 0, !!event.lockBroken);
+    }
+    case 'gate_noise':
+      return t().kapi.log.noise();
+    case 'bridge_catchers':
+      return t().kapi.log.catchers(event.catchers.map(n).join(', '));
     case 'group_alarmed':
       return t().alarm.alarmed(groupName(event.groupId), event.byId && event.byId !== 'gm' ? `${event.reason}: ${n(event.byId)}` : event.reason);
     case 'goal_changed': {
