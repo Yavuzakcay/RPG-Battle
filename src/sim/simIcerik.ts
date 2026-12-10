@@ -1,6 +1,6 @@
 /**
  * Görev AS2: simülasyon ve belge betikleri için alt sınıf paketi. Uygulamada SRD'nin 12 alt sınıfı (ve 96 paket alt sınıfı)
- * dış pakettedir (`icerik/ek-<sınıf>.json`, depoya girmez). Betik yerel `icerik/` klasörünü uygulamayla aynı yoldan yükler
+ * dış pakettedir (`icerik/ek-<sınıf>.json`, ICERIK-DEPOYA: depoda). Betik yerel `icerik/` klasörünü uygulamayla aynı yoldan yükler
  * (`loadLocalFolder`, depolamasız); klasör yoksa (CI, temiz kopya) aynı kimlik ve mekanikteki 12 kaydın test fikstürü
  * (`src/rules/fixtures/srd-alt-siniflar.json`) oyunun kendi alt sınıflarına eklenir: sim partileri (`data/sim-partiler.json`)
  * her iki durumda da aynı alt sınıflarla oynar. Yalnız betikler içe aktarır (uygulama paketine girmez).

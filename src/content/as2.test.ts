@@ -1,6 +1,6 @@
 /**
  * Görev AS2: 121 alt sınıf (108 paket + 13 bizim: 11 imza + Karadul Çemberi + Dalgıç (KANCA-122 B3)). Sayım `icerik/ek-<sınıf>.json`
- * dosyalarıyla (ICERIK-DEPOYA: depoda; klasör eksikse atlanır). Paket dosyalarında 108 alt sınıf: yalnız Barış Alanı
+ * dosyalarıyla (ICERIK-DEPOYA: depoda; ICERIK-DEPOYA-AL: test hiç atlanmaz, klasör eksik ya da boşsa kırmızı). Paket dosyalarında 108 alt sınıf: yalnız Barış Alanı
  * (2026-11-21 ad temizliği; kimliği `eskiKimlik` ile Birlik Manastırı'na yönlenir) paket dosyasında yok. Yaşam Manastırı
  * (`life-domain`) pakette kalır (2026-11-22 kullanıcı kararı: yalnız Barış Alanı kaldırılmıştı). Ayrıca SRD'nin 12
  * alt sınıfının paketteki kaydı mekanikte depodaki fikstürle birebir aynı (özellik, seviye, durum, etki; yalnız TR adlar
@@ -10,15 +10,13 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { classData, type SubclassDef } from '../data';
 import { applyStoredContent, loadLocalFolder } from './store';
 import { findSubclass, genderVisible, setExternalSubclasses, visibleSubclasses } from '../rules/subclasses';
-import { defaultSubclass } from '../rules/classFeatures';
+import { defaultSubclass, subclassesOf } from '../rules/classFeatures';
 import fixture from '../rules/fixtures/srd-alt-siniflar.json';
 
 const FILES = import.meta.glob('../../icerik/ek-*.json', { query: '?raw', import: 'default' }) as Record<string, () => Promise<string>>;
-/** Yerel `icerik/` tam mı: 12 sınıf dosyası ve toplam 108 paket alt sınıfı (Barış Alanı paket dosyasında yok). Eksikse bu paket testi atlanır (sayılar konsolda). */
+/** Depodaki `icerik/`: 12 sınıf dosyası, toplam 108 paket alt sınıfı (Barış Alanı paket dosyasında yok). ICERIK-DEPOYA-AL: atlanmaz. */
 const RAWS = await Promise.all(Object.values(FILES).map((f) => f()));
 const COUNT = RAWS.reduce((n, r) => { try { return n + ((JSON.parse(r) as { subclasses?: unknown[] }).subclasses?.length ?? 0); } catch { return n; } }, 0);
-const HAS = Object.keys(FILES).length === 12 && COUNT === 108;
-if (!HAS && Object.keys(FILES).length > 0) console.warn(`as2.test atlandı: yerel icerik/ eksik (${Object.keys(FILES).length} dosya, ${COUNT} paket alt sınıfı; beklenen 12 dosya, 108 alt sınıf — SRD'nin 12 alt sınıfı da paket dosyalarında olmalı, baris-alani olmamalı).`);
 const SRD = (fixture as unknown as { subclasses: SubclassDef[] }).subclasses;
 /** Görev kararı: sınıf başına yerelleştirilen (paket) + bizim (imza/Karadul). */
 const EXPECTED: Record<string, [number, number]> = {
@@ -27,7 +25,7 @@ const EXPECTED: Record<string, [number, number]> = {
 };
 const mem = () => { const m = new Map<string, string>(); return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => { m.set(k, v); } }; };
 
-describe.skipIf(!HAS)('Görev AS2: 121 alt sınıf (yerel icerik/)', () => {
+describe('Görev AS2: 121 alt sınıf (depodaki icerik/)', () => {
   const saved = [...classData.subclasses];
   let rows: ReturnType<typeof applyStoredContent> = [];
   beforeAll(async () => {
@@ -42,6 +40,10 @@ describe.skipIf(!HAS)('Görev AS2: 121 alt sınıf (yerel icerik/)', () => {
     setExternalSubclasses([]);
   });
 
+  it('ICERIK-DEPOYA-AL: icerik/ depoda tam (12 dosya, 108 paket alt sınıfı); eksik ya da boş klasör testi kırar', () => {
+    expect(Object.keys(FILES).map((f) => f.split('/').pop()).sort()).toEqual(Object.keys(EXPECTED).map((c) => `ek-${c}.json`).sort());
+    expect(COUNT).toBe(108);
+  });
   it('12 paket dosyası geçerli; 108 paket alt sınıfı (Barış Alanı paket dosyasında yok, Yaşam Manastırı var)', () => {
     expect(rows.map((r) => [r.pack.id, r.errors.length]).filter(([, n]) => n !== 0)).toEqual([]);
     expect(rows.reduce((n, r) => n + r.pack.subclasses.length, 0)).toBe(108);
@@ -62,6 +64,27 @@ describe.skipIf(!HAS)('Görev AS2: 121 alt sınıf (yerel icerik/)', () => {
     // 2026-11-22: Yaşam Manastırı listede ve kendi kimliğiyle; Birlik Manastırı onun yanında.
     expect(visibleSubclasses('cleric').map((s) => s.id)).toEqual(expect.arrayContaining(['life-domain', 'imza_birlik']));
     expect(findSubclass('cleric', 'life-domain')?.id).toBe('life-domain');
+  });
+  it('ICERIK-DEPOYA-AL: oluşturucunun alt sınıf listesi (`subclassesOf` + cinsiyet süzgeci, Builder ClassStep) sınıf başına paket + bizim', () => {
+    const female = { gender: 'kadin' as const };
+    const male = { gender: 'erkek' as const };
+    let total = 0;
+    for (const [cls, [pack, own]] of Object.entries(EXPECTED)) {
+      const all = subclassesOf(cls);
+      expect([cls, all.filter((s) => !s.ev).length, all.filter((s) => s.ev).length]).toEqual([cls, pack, own]);
+      // Cinsiyete göre en çok bir eksik (İmparator yalnız erkek, Karadul yalnız kadın); paket alt sınıflarının hepsi ikisinde de.
+      for (const g of [female, male]) {
+        const shown = all.filter((s) => genderVisible(s, g));
+        expect([cls, shown.filter((s) => !s.ev).length]).toEqual([cls, pack]);
+        expect(shown.length).toBeGreaterThanOrEqual(pack + own - 1);
+      }
+      total += all.length;
+    }
+    expect(total).toBe(121);
+    // Kullanıcının gördüğü belirti: Fighter'da yalnız İmparator. Paketlerden gelen Fighter alt sınıfları da listede.
+    const fighter = subclassesOf('fighter').filter((s) => genderVisible(s, male)).map((s) => s.id);
+    expect(fighter).toContain('imza_imparator');
+    expect(fighter.length).toBe(11);
   });
   it('SRD 12 pakette aynı kimlik ve mekanikle (özellik, seviye, durum, etki); EN adlar aynı; varsayılan alt sınıf', () => {
     for (const r of SRD) {
