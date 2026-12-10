@@ -36,6 +36,16 @@ describe('GEM-TAM Faz 3: sürüm ve katman', () => {
     expect(scaleDice('1d4', 0.5)).toBe('1d4');
     expect(scaleDice('2d6-2', 1)).toBe('2d6-2');
   });
+  it('saldırı başına ayar: Recharge, zar, alan (135+)', () => {
+    const keep = GEM3.ayar.alphyr;
+    try {
+      GEM3.ayar.alphyr = { saldiri: { 'Tidal Surge': { recharge: 4, zar: '4d8', alanFt: 20 } } };
+      const t = gemTam3Monster(getMonster('alphyr'), V).attacks.find((x) => x.name === 'Tidal Surge')!;
+      expect(t).toMatchObject({ recharge: 4, damageDice: '4d8', range: [20, 20] });
+      if (t.area) expect(t.area.sizeFt).toBe(20);
+      expect(gemTam3Monster(getMonster('alphyr'), V - 1).attacks.find((x) => x.name === 'Tidal Surge')).toMatchObject({ recharge: 5, damageDice: '3d8' });
+    } finally { if (keep) GEM3.ayar.alphyr = keep; else delete GEM3.ayar.alphyr; }
+  });
   it('her kol baz değerin en çok ±%25\'i', () => {
     for (const [id, a] of Object.entries(GEM3.ayar)) {
       const m = getMonster(id);

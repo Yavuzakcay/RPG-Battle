@@ -8,7 +8,9 @@ import { gemHatOf } from './gemTam2Core';
 import type { Monster } from '../data';
 
 /** Kollar; her biri baz değerin en çok ±%25'i (`gemTam3.test.ts` denetler). */
-export interface GemAyar { can?: number; hasar?: number; isabet?: number; dc?: number; ac?: number }
+/** Saldırı başına ayar (adıyla): Recharge değeri, zar (yerine), alan boyu (ft; menzil de). */
+export interface GemSaldiriAyar { recharge?: number; zar?: string; alanFt?: number }
+export interface GemAyar { can?: number; hasar?: number; isabet?: number; dc?: number; ac?: number; saldiri?: Record<string, GemSaldiriAyar> }
 /** `gerekce`: ±%25'i aşan kol (`<kimlik>.<kol>`) ve gerekçesi. */
 export const GEM3 = data as unknown as { ayar: Record<string, GemAyar>; gerekce?: Record<string, string> };
 
@@ -37,6 +39,15 @@ export function gemTam3Monster(m: Monster, v: number): Monster {
       ...(a.isabet && !x.save ? { bonus: x.bonus + a.isabet } : {}),
       ...(k !== 1 && x.damageDice ? { damageDice: scaleDice(x.damageDice, k) } : {}),
       ...(a.dc && x.save ? { save: { ...x.save, dc: x.save.dc + a.dc } } : {}),
-    })),
+    })).map((x) => {
+      const o = a.saldiri?.[x.name];
+      if (!o) return x;
+      return {
+        ...x,
+        ...(o.recharge ? { recharge: o.recharge } : {}),
+        ...(o.zar ? { damageDice: o.zar } : {}),
+        ...(o.alanFt ? { range: [o.alanFt, o.alanFt] as [number, number], ...(x.area ? { area: { ...x.area, sizeFt: o.alanFt } } : {}) } : {}),
+      };
+    }),
   };
 }
