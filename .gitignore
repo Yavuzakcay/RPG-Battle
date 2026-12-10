@@ -37,3 +37,6 @@ public/characters/_yedek-*/
 
 # KUCUK-ARTIKLAR-2: yerel paketle üretilen alt sınıf görsel tablosu (icerik/ verisi)
 harita/belgeler/ALT-SINIF-GORSEL-TABLOSU.yerel.md
+
+# Görev LAV-ANIM-1: lav önizlemesi için ham v2 görsellerinden üretilen görsel/maske (npm run lav-maske -- --kaynak <klasör>; yerel).
+public/_onizleme-lav/

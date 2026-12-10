@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { maps, RAW_MAPS, validateMap } from './maps';
 import {
-  EFFECT_TYPES, MAX_SCALED_ALPHA, effectErrors, effectHexes, effectPoints, effectiveIntensity, particleCount, scaledAlpha, scaledInterval, type MapEffect,
+  EFFECT_TYPES, MAX_SCALED_ALPHA, effectErrors, effectHexes, effectPoints, effectiveIntensity, particleCount, scaledAlpha, scaledInterval, canvasEffects, type MapEffect,
 } from './effects';
 
 import { withOldWeatherEffects } from './havaEski';
@@ -9,7 +9,7 @@ import hava from '../../data/hava.json';
 
 /** Görev HAVA-H3: hava efektleri haritadan data/hava-eski.json'a taşındı; kural sürümü < 125 savaşın gördüğü liste. */
 const fxOf = (mapId: string, variantId: string): MapEffect[] =>
-  withOldWeatherEffects(mapId, variantId, maps.find((m) => m.id === mapId)?.variants.find((v) => v.id === variantId)?.effects ?? []);
+  canvasEffects(withOldWeatherEffects(mapId, variantId, maps.find((m) => m.id === mapId)?.variants.find((v) => v.id === variantId)?.effects ?? []));
 const types = (mapId: string, variantId: string) => fxOf(mapId, variantId).map((e) => e.type);
 
 describe('harita efektleri verisi', () => {
@@ -39,7 +39,7 @@ describe('harita efektleri verisi', () => {
   });
   it('HAVA-H3: harita verisinde hava efekti kalmadı (125+ savaş çizmez; hava Game Master\'ın seçimi)', () => {
     const weatherFx = new Set(hava.eski.efektler);
-    for (const m of maps) for (const v of m.variants) for (const e of v.effects ?? []) expect(weatherFx.has(e.type), `${m.id}/${v.id} ${e.type}`).toBe(false);
+    for (const m of maps) for (const v of m.variants) for (const e of canvasEffects(v.effects ?? [])) expect(weatherFx.has(e.type), `${m.id}/${v.id} ${e.type}`).toBe(false);
     expect(maps.find((m) => m.id === 'ada')?.variants.find((v) => v.id === 'firtina')?.effects).toEqual([]);
   });
   it('Orman gecesinde parlak ya da yanıp sönen efekt yok; sis ve noktalar soluk', () => {

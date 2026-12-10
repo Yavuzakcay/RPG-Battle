@@ -27,7 +27,7 @@ def write(id,name,nameEn,T,players,enemies,objects,goals,note,surfaces=None,hide
      "hide":hide or {"terrain":{},"adjacentTo":{"m":0,"c":0,"x":0,"r":0},"note":"Sütun, heykel, sandık ve kaya arkasında gizlenilir."},
      "seferKurallari":["barutPatlama"],
      "objects":objects,"goals":goals,
-     "variants":[{"id":"varsayilan","name":"Volkan Seferi","nameEn":"Volcano Expedition","image":f"maps/volkan/{g}.webp","rules":LAVA_RULES,"effects":[{"type":"lavaGlow","intensity":0.6},{"type":"sparks","intensity":0.5}]}],
+     "variants":[{"id":"varsayilan","name":"Volkan Seferi","nameEn":"Volcano Expedition","image":f"maps/volkan/{g}.webp","rules":LAVA_RULES,"effects":[{"kind":"lav","intensity":0.8,"speed":1,"ember":40,"smoke":0.06},{"type":"lavaGlow","intensity":0.6},{"type":"sparks","intensity":0.5}]}],
      "notes":{"tasarim":note}}
   if surfaces: m["surfaces"]=surfaces
   open(OUT+g+'.json','w').write(json.dumps(m,ensure_ascii=False,indent=1)+'\n')  # Kuyruk 19D: dosya adı = görsel adı

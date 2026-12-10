@@ -21,6 +21,7 @@
  * fırsat saldırısı yiyecek yürüyüşten önce bonus eylemle ayrılır (Cunning Action). Konsantre
  * olan büyücü yeni bir konsantrasyon büyüsü yapmaz.
  */
+import { gemImzaAiCommand } from './gemImza';
 import { dalisAiCommand, dalisSpec } from './dalis';
 import { ownDroppedNear } from './heldItems';
 import { TRANSMUTE_TYPES } from './sorcerer';
@@ -1227,7 +1228,7 @@ function multiPlanCommand(state: BattleState, actor: Combatant, foes: Combatant[
  */
 function abilityCommand(state: BattleState, actor: Combatant): Command | null {
   for (const a of abilitiesOf(state, actor)) {
-    if (!abilityReady(actor, a) || a.kind === 'ethereal' || a.toggle || (a.kind === 'grant' && !a.jumpFt && !a.grant?.includes('dash'))) continue;
+    if (!abilityReady(actor, a) || a.kind === 'ethereal' || a.kind === 'gemImza' || a.toggle || (a.kind === 'grant' && !a.jumpFt && !a.grant?.includes('dash'))) continue;
     if (a.cost === 'action' && !['save', 'summon', 'swallow', 'spell', 'teleport'].includes(a.kind)) continue;
     if (a.kind === 'grant' && a.grant?.includes('dash') && foesOf(state, actor).some((f) => f.pos && actor.pos && gap(state, f, actor) <= 1)) continue;
     const cmd: Command = { type: 'monster_ability', actorId: actor.id, abilityId: a.id };
@@ -2372,6 +2373,9 @@ function decide(state: BattleState, actor: Combatant, end: Command): Command {
   // Görev ALPHAZAR-DALIS (126+): işaretli canavar batıksa turunun başında yüzeye çıkar, eylemini kullandıysa bonus eylemle dalar.
   const dalis = dalisAiCommand(state, actor, (c) => tryCmd(state, actor, c).ok);
   if (dalis) return dalis;
+  // Görev GEM-IMZA-HAREKET (130+): taş ejderha imzası (Sigma/Gamma turun başında; Omega/Delta saldırı için iner, sonra kazar/yükselir).
+  const gem = gemImzaAiCommand(state, actor, (c) => tryCmd(state, actor, c).ok);
+  if (gem) return gem;
   const now = evaluatedNow(state, actor);
   // Kuyruk K73a (sürüm 62+): menzilli uçan parti üyesi yerdeki yakın dövüşçülerin erişiminin üstüne yükselir; menzilli
   // yürüyen sur tepesine tırmanır (uçan konar): saldırmadan önce, bitişikte düşman yokken, oradan da saldırabiliyorsa.

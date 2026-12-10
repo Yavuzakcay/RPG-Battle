@@ -42,11 +42,15 @@ import ws92Data from '../../data/ws92.json';
 import { insideEffect } from './swallow92';
 import { gucKimligi, gucOf, k109Abilities, k109SetupEffect, k109SetupZones, k109StartEffects } from './katalog109Data';
 import type { K109AbilityPatch } from './katalog109Types';
+import { gemImzaSetup, gemSpec, gemImzaName, GEM_IMZA_ID } from './gemImzaCore';
+import { gemImzaEvents, gemImzaProblem } from './gemImza';
 
 export interface MonsterAbility extends Omit<LegendaryAction, 'kind'>, Pick<K109AbilityPatch, 'pre'> {
   kind: LegendaryAction['kind'] | 'grant' | 'heal' | 'pull' | 'drop' | 'swallow' | 'summon' | 'ethereal'
     /** Görev KATALOG-GUC-TAM (109): Size Shift (seçenek = hedef boyut; turda `perTurn` kez). */
-    | 'resize';
+    | 'resize'
+    /** Görev GEM-IMZA-HAREKET (130+): taş ejderha hat imzası (`gemImza.ts`, `data/gem-imza.json`). */
+    | 'gemImza';
   /** Görev KATALOG-GUC-TAM (109): `free` = eylem harcamaz (Size Shift). */
   cost: 'action' | 'bonus' | 'free';
   perTurn?: number;
@@ -111,7 +115,15 @@ export const passiveOf = (s: BattleState, c: Combatant): MonsterPassive | undefi
 export const abilitiesOf = (s: BattleState, c: Combatant): MonsterAbility[] => (on(s) && !c.summon?.spellId.startsWith('mab:')
   // Görev KATALOG-GUC-TAM (109+): katalog yetenek yamaları ve eklemeleri (`data/katalog-gucler.json`).
   ? k109Abilities(s, formMonsterId(c), (entryOf(c, s)?.abilities ?? []).filter((a) => !a.surum || ruleVersion(s) >= a.surum))
-    .filter((a) => !ozelKapali(c, `yetenek:${a.id}`)) : []);
+    .filter((a) => !ozelKapali(c, `yetenek:${a.id}`)).concat(gemAbility(s, c)) : []);
+
+/** Görev GEM-IMZA-HAREKET (130+): taş ejderha imzası (bonus eylem; Gamma Recharge). Biçim değil, kendi canavar kimliği. */
+function gemAbility(s: BattleState, c: Combatant): MonsterAbility[] {
+  const spec = c.shape ? undefined : gemSpec(s, c);
+  if (!spec) return [];
+  const n = gemImzaName(spec.hat);
+  return [{ id: GEM_IMZA_ID, kind: 'gemImza', tr: n.tr, en: n.en, cost: 'bonus', ...(spec.recharge ? { recharge: spec.recharge } : {}) } as MonsterAbility];
+}
 
 /** Kullanılabilir mi (kullanım hakkı, şarj). */
 export function abilityReady(c: Combatant, a: MonsterAbility): boolean {
@@ -224,6 +236,8 @@ function k109Setup(state: BattleState, c0: Combatant, c: Combatant): void {
   if (g110?.kusatma) c.traits = [...new Set([...(c.traits ?? []), 'siege-monster'])];
   // Görev KATALOG-GUC-TAM (109+): mücevher binek bağı: eğitimli binek (kontrollü binek turu, MB2).
   if (gucOf(state, gucKimligi(c0))?.ozel?.binekBag) c.egitimli = true;
+  // Görev GEM-IMZA-HAREKET (130+): Omega kazma hızı ve tremorsense, Gamma iyileştirme engeli aurası.
+  if (c0.monsterId) gemImzaSetup(state, c);
   // Savaşta sonradan eklenen canavarın (round > 1) başlangıç etkisi yok.
   if ((state.round ?? 1) <= 1) for (const x of k109StartEffects(state, c0)) if (!c.effects?.some((y) => y.id === x.id)) c.effects = [...(c.effects ?? []), x];
 }
@@ -249,6 +263,7 @@ export function executeMonsterAbility(state: BattleState, actor: Combatant, abil
   const a = abilitiesOf(state, actor).find((x) => x.id === abilityId);
   if (!a) return fail('Bu yaratığın böyle bir yeteneği yok.');
   if (!abilityReady(actor, a)) return fail(`${a.tr}: kullanım hakkı yok ya da şarj olmadı.`);
+  if (a.kind === 'gemImza') { const why = gemImzaProblem(state, actor); if (why) return fail(`${a.tr}: ${why}`); }
   const events = abilityEvents(state, actor, a, targetId, targetHex, rng, opt, cross);
   if (!events.length) return fail(`${a.tr} şu an kullanılamaz (uygun hedef ya da koşul yok).`);
   const cost: BattleEvent[] = [];
@@ -408,6 +423,7 @@ export function abilityEvents(state: BattleState, actor: Combatant, a: MonsterAb
         { type: 'map_effect', rule: 'srdK19', targetId: t.id, text: `${a.tr}: Prone`, addCondition: 'Prone' }];
     }
     case 'swallow': return swallowEvents(state, actor, a, rng, cross ? targetId : undefined);
+    case 'gemImza': return gemImzaEvents(state, actor);
     case 'summon': return summonEvents(state, actor, a);
     case 'spell': {
       const list = a.spells ?? (a.spell ? [a.spell] : []);
