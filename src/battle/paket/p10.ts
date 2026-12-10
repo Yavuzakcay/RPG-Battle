@@ -9,7 +9,8 @@
  * Diğer P10 alanları yorumlayıcıda (`index.ts`, `p9.ts`). Saf; zar `rng` ile. Paketsiz savaşta olay üretmez.
  */
 import { gap64 } from '../adjacency';
-import { canReact, reactionUsed, registerTargeted } from '../reactions';
+import { canReact, reactionUsed } from '../reactions';
+import { registerTargeted } from '../reactionHooks';
 import { registerAfterStep, registerCommandEnd } from '../turnHooks';
 import { applyEvents } from '../reduce';
 import { turnKey } from '../economy';

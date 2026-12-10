@@ -13,7 +13,8 @@
  */
 import { imzaOn, imzaPasifler, imzaLevel } from './imzaCore';
 import { ruleVersion } from './ruleVersion';
-import { canReact, reactionUsed, registerAllyHit } from './reactions';
+import { canReact, reactionUsed } from './reactions';
+import { registerAllyHit } from './reactionHooks';
 import { registerCommandEnd } from './turnHooks';
 import { moraleOn } from './morale';
 import { askReaction } from '../rules/reactionChoice';

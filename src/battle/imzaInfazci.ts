@@ -9,9 +9,10 @@
  */
 import { imzaOn, imzaPasifler } from './imzaCore';
 import { ruleVersion } from './ruleVersion';
-import { canReact, reactionUsed, registerAfterAttack, strikeApi } from './reactions';
+import { canReact, reactionUsed, strikeApi } from './reactions';
+import { registerAfterAttack } from './reactionHooks';
 import { registerCommandEnd } from './turnHooks';
-import { registerKnowsWhere } from './sight';
+import { registerKnowsWhere } from './moduleHooks';
 import { withArrival } from './motion';
 import { teleportEvent } from './teleport';
 import { applyEvents, speedHexes } from './reduce';

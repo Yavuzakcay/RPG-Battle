@@ -2,6 +2,23 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## KALE-DONGU-DUZELT: döngüsel içe aktarma başlatma hatası (2026-12-10; kural ve kayıt sürümü aynı)
+
+- **Sorun:** #34 KALE-GECE-KAPISI'dan sonra `MapBattle` döngüsel bileşene `kaleKapi.ts`'ten (→ `divine`/`maprules` → … ) giriyordu;
+  `imza54.ts` gibi modüller modül düzeyinde `registerAfterAttack` çağırırken `reactions.ts` henüz değerlendirilmemişti: dev'de
+  "Cannot access 'afterHooks' before initialization", üretimde "Cannot access 'vp' …"; ana menü ▸ Oda kur çöküyordu,
+  `modulBaslatma.test.ts` "MapBattle" düşüyordu.
+- **Düzeltme (davranış aynı):** döngü içindeki modüllerde duran bütün modül düzeyi kanca kayıtları ve durumları yaprak modüllere
+  taşındı: `src/battle/reactionHooks.ts` (afterAttack, allyHit, targeted, castHook, Ink, Strikes/`strikeApi`), `src/battle/moduleHooks.ts`
+  (`registerKnowsWhere` ← sight, `registerResolver` ← surfaces, `registerReadyCast` ← ready). Eski sahipler adları yeniden dışa
+  aktarır; kaydedenler doğrudan yapraktan alır (`commands.ts` `registerLegendaryCaster` artık `castHook.ts`'ten). `objects.ts` →
+  `kaleKapi.ts` kenarı kayıtla ters çevrildi (`registerGateGuard`, `kaleKapi.ts` yüklenince kaydeder).
+- **Önlem:** `src/app/kancaYaprak.test.ts` (statik): üst düzey her `register*` çağrısının kayıt sahibi yaprak (çalışma anı içe aktarması
+  yalnız JSON/yaprak). `madge --circular` `src/battle`'da 849 döngü raporluyor (bilinçli döngülü mimari), sıfır döngü kapısı
+  uygulanamadığı için hata sınıfını hedefleyen test seçildi. CLAUDE.md hafif doğrulama listesine `modulBaslatma` + `kancaYaprak`.
+- **Doğrulama:** üretim derlemesinde (vite preview) Playwright: Oda kur → Game Master kurulumu açılıyor, sayfa hatası yok (düzeltme
+  öncesi `birlesik` derlemesinde aynı akış takılıyor); kaleKapi/kaleKapiRegresyon (128 altını) ve ilgili 24 test dosyası yeşil.
+
 ## ARENA-SEYIRCI-SIRA: seyirci sıra tabanlı yerleşim (2026-12-10; yalnız görünüm, kural ve kayıt sürümü aynı)
 
 - **Neden:** #41'den sonra da alt tribünün sol/sağ köşelerinde ve ortasında duvar tepesine, çerçeve dışına basan seyirci kalıyordu

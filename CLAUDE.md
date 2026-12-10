@@ -211,6 +211,7 @@ npm run srd:canavar    # Görev D1: SRD canavar stat blokları → data/srd/mons
 - **Küçük adımlar:** Her adımda typecheck, ilgili testler ve build yeşil kalmalı (ayrıntı: hafif doğrulama modu).
 - **Hafif doğrulama modu (kalıcı kural; kullanıcı kararı 2026-11-22, 2026-11-26 güncellemesi, DECISIONS.md):**
   - Her görevde yalnız: `npm run typecheck`, o görevin dokunduğu dosyalarla ilgili testler ve `npm run build`.
+  - `src/battle`, `src/screens` ya da `src/ui` modüllerinin içe aktarmalarına dokunan her görevde ayrıca `npx vitest run src/app/modulBaslatma.test.ts src/app/kancaYaprak.test.ts` (döngüsel içe aktarma başlatma hatası; KALE-DONGU-DUZELT). Modül düzeyinde çağrılan `register*` kaydı ve tuttuğu durum yaprak modülde durur (`reactionHooks.ts`, `moduleHooks.ts`, `turnHooks.ts`…); kaydeden modül kayıt fonksiyonunu doğrudan yapraktan içe aktarır.
   - `npm run check:harita` yalnız harita JSON'una, harita görseline, harita yükleyicisine ya da savaş çizim koduna dokunan görevde; `npm run check:ses` yalnız ses dosyasına, ses motoruna ya da `data/ses*.json`'a dokunan görevde (bulutta TimeoutError verirse rapora gerçek durum yazılır). Yalnız ikon/görsel varlık/veri/doküman görevlerinde ikisi de çalıştırılmaz, raporda "dokunulmadı" yazılır.
   - Görev sonunda tam `npm test` çalıştırılmaz. Tam `npm test` günde bir kez, akşam en sonda, kullanıcı istediğinde ayrı görev olarak.
   - Uzun testleri arka planda başlatıp sonuç gelmeden "geçti" denmez; rapora gerçek durum yazılır.
