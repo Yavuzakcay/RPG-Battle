@@ -7,6 +7,7 @@
  * Saldırı ve büyü etkilerinin süreleri `data/condition-effects.json`'da.
  */
 import { adjacent3D, k73bOn } from './adjacency';
+import { adjacentFt } from '../rules/hexScale';
 import { saveDice } from './effectDice';
 import effectsJson from '../../data/condition-effects.json';
 import classFeatureData from '../../data/class-features.json';
@@ -206,7 +207,7 @@ export function executeDodge(state: BattleState, actor: Combatant): CommandResul
 
 /** Kuyruk K73b (sürüm 63+): Yardım ve sarsma 3B bitişiklikle (dikey ≤ 5 ft, döşeme keser); öncesinde yatay altıgen. */
 const near5 = (state: BattleState, a: Combatant, b: Combatant): boolean =>
-  (k73bOn(state) ? adjacent3D(state, a, b) : distance(a.pos as Offset, b.pos as Offset) <= 1);
+  (k73bOn(state) ? adjacent3D(state, a, b) : adjacentFt(distance(a.pos as Offset, b.pos as Offset), state));
 
 /** Yardım: eylem; bitişik düşmana karşı tarafının ilk saldırısı avantajlı, sonraki turunun başına dek. */
 export function executeHelp(state: BattleState, actor: Combatant, targetId: string, rng?: Rng): CommandResult {

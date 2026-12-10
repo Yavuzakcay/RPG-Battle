@@ -12,6 +12,7 @@
  * Yaprak modül: yalnız gövde, hücre, dikey ve duruş modüllerini içe aktarır (savaş modüllerine döngü yok).
  */
 import { auraGap, gap } from './body';
+import { adjacentFt } from '../rules/hexScale';
 import { bandGap } from './cells';
 import { absBand } from './vertical';
 import { katlarOf, slabBetween } from './stand';
@@ -23,7 +24,7 @@ export const K73B_VERSION = 63;
 export const k73bOn = (s: Pick<BattleState, 'kuralSurumu'>): boolean => (s.kuralSurumu ?? 1) >= K73B_VERSION;
 
 type Body = Pick<Combatant, 'size' | 'pos' | 'altitudeFt'> & { burrowed?: true };
-type St = Pick<BattleState, 'map' | 'kuralSurumu' | 'multiHex' | 'multiHexMax'>;
+type St = Pick<BattleState, 'map' | 'kuralSurumu' | 'multiHex' | 'multiHexMax' | 'hexFeet'>;
 
 /** İki yaratık arasında kat döşemesi var mı (biri döşemenin altında, öbürü üstünde; iki altıgenden birinde döşeme). */
 export function slabSeparates(state: St, a: Body, b: Body): boolean {
@@ -61,7 +62,7 @@ export function gap3D(state: St, a: Body, b: Body, horiz?: number): number {
 }
 
 /** 5 ft içinde mi (3B; sürüm 63+). */
-export const adjacent3D = (state: St, a: Body, b: Body): boolean => gap3D(state, a, b) <= 1;
+export const adjacent3D = (state: St, a: Body, b: Body): boolean => adjacentFt(gap3D(state, a, b), state);
 
 /**
  * Aura uzaklığı (altıgen): sürüm 63+'da 3B (dikey bant aralığı; döşeme ve kutu keser: SRD 5.2.1 Emanation bir alan etkisidir,
@@ -90,4 +91,4 @@ export function gap64(state: St, a: Body, b: Body): number {
 }
 
 /** 5 ft içinde mi: 64+'da 3B (`adjacent3D`), öncesinde 2B yatay bitişiklik (`gap ≤ 1`). */
-export const near5v64 = (state: St, a: Body, b: Body): boolean => (k73cOn(state) ? adjacent3D(state, a, b) : gap(state, a, b) <= 1);
+export const near5v64 = (state: St, a: Body, b: Body): boolean => (k73cOn(state) ? adjacent3D(state, a, b) : adjacentFt(gap(state, a, b), state));

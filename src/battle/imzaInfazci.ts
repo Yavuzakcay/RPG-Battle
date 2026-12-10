@@ -8,6 +8,7 @@
  * Saf.
  */
 import { imzaOn, imzaPasifler } from './imzaCore';
+import { adjacentFt, hexToFt } from '../rules/hexScale';
 import { ruleVersion } from './ruleVersion';
 import { canReact, reactionUsed, registerAfterAttack, strikeApi } from './reactions';
 import { registerCommandEnd } from './turnHooks';
@@ -39,16 +40,16 @@ export function freeVerdict(state: BattleState, r: Combatant): boolean {
 }
 
 /** Peşini Bırakmayan: hükümlünün yeri bilinir (60 ft). */
-export function pursuitKnows(state: Pick<BattleState, 'kuralSurumu' | 'map'> & Partial<Pick<BattleState, 'houseRules'>>, observer: Combatant, target: Combatant): boolean {
+export function pursuitKnows(state: Pick<BattleState, 'kuralSurumu' | 'map'> & Partial<Pick<BattleState, 'houseRules' | 'hexFeet'>>, observer: Combatant, target: Combatant): boolean {
   const prm = pasif(state, observer, 'relentless-pursuit')?.takip as { bilFt: number } | undefined;
   if (!prm || !condemnedBy(target, observer.id) || isIncapacitated(observer.conditions)) return false;
-  return !observer.pos || !target.pos || distance(observer.pos, target.pos) * 5 <= prm.bilFt;
+  return !observer.pos || !target.pos || hexToFt(distance(observer.pos, target.pos), state) <= prm.bilFt;
 }
 
 const sizeOf = (s: BattleState) => ({ cols: s.map?.tiles[0]?.length ?? 0, rows: s.map?.tiles.length ?? 0 });
 /** Hedefin yanındaki, `steps` altıgen içinde ulaşılabilir (düz uzaklık) en yakın boş altıgen; zaten yanındaysa null. */
 function besideWithin(state: BattleState, r: Combatant, t: Combatant, steps: number): Offset | null {
-  if (!r.pos || !t.pos || distance(r.pos, t.pos) <= 1) return null;
+  if (!r.pos || !t.pos || adjacentFt(distance(r.pos, t.pos), state)) return null;
   return neighbors(t.pos, sizeOf(state)).filter((h) => isInside(h, sizeOf(state)) && !occupantAt(state, h) && terrainAt(state, h).movement !== 'blocked'
     && terrainAt(state, h).movement !== 'deadly' && distance(r.pos as Offset, h) <= steps)
     .sort((a, b) => distance(r.pos as Offset, a) - distance(r.pos as Offset, b) || a.row - b.row || a.col - b.col)[0] ?? null;
@@ -56,7 +57,7 @@ function besideWithin(state: BattleState, r: Combatant, t: Combatant, steps: num
 /** Hedefe doğru en çok `steps` altıgen (yanına varamıyorsa en çok yaklaşan boş altıgen). */
 function toward(state: BattleState, r: Combatant, t: Combatant, steps: number): Offset | null {
   const near = besideWithin(state, r, t, steps);
-  if (near || !r.pos || !t.pos || distance(r.pos, t.pos) <= 1) return near;
+  if (near || !r.pos || !t.pos || adjacentFt(distance(r.pos, t.pos), state)) return near;
   let best: Offset | null = null;
   for (let row = 0; row < sizeOf(state).rows; row++) for (let col = 0; col < sizeOf(state).cols; col++) {
     const h = { col, row };
@@ -76,12 +77,12 @@ registerAfterAttack((state, attackerId, targetId, info, rng) => {
   for (const r of Object.values(state.combatants)) {
     if (r.id === attackerId || r.side !== victim.side || r.id === victim.id || r.hp <= 0 || !r.pos || !victim.pos || !canReact(r) || !condemnedBy(a, r.id)) continue;
     const prm = pasif(state, r, 'intervention')?.mudahale as { menzilFt: number } | undefined;
-    if (!prm || distance(r.pos, victim.pos) * 5 > prm.menzilFt) continue;
+    if (!prm || hexToFt(distance(r.pos, victim.pos), state) > prm.menzilFt) continue;
     const api = strikeApi();
     if (!api) return [];
     const spot = besideWithin(state, r, a, half(r));
     const ans = askReaction(rng, { reactorId: r.id, trigger: 'ally', sourceId: a.id, info: { label: 'Müdahale' }, options: [{ id: 'imza-mudahale', name: 'Müdahale' }],
-      suggested: spot || (a.pos && distance(r.pos, a.pos) <= 1) ? { option: 'imza-mudahale' } : null });
+      suggested: spot || (a.pos && adjacentFt(distance(r.pos, a.pos), state)) ? { option: 'imza-mudahale' } : null });
     if (ans?.option !== 'imza-mudahale') continue;
     const pre: BattleEvent[] = [reactionUsed(r, { id: 'imza-mudahale', name: 'Müdahale' }, 'ally', a.id)];
     const move = spot ? withArrival(applyEvents(state, pre), [], [teleportEvent(r, spot, 'Müdahale')], rng) : [];
@@ -101,7 +102,7 @@ registerCommandEnd((before, next, _events, cmd, rng) => {
   for (const r of Object.values(next.combatants)) {
     if (r.hp <= 0 || !r.pos || r.side === t.side || isIncapacitated(r.conditions) || !condemnedBy(t, r.id)) continue;
     if (!pasif(next, r, 'relentless-pursuit') || r.traitTurns?.['imza:takip'] === String(next.round)) continue;
-    if (distance(r.pos, t.pos) <= distance(r.pos, t0.pos) || distance(r.pos, t.pos) <= 1) continue;
+    if (distance(r.pos, t.pos) <= distance(r.pos, t0.pos) || adjacentFt(distance(r.pos, t.pos), next)) continue;
     const spot = toward(next, r, t, half(r));
     if (!spot) continue;
     const ans = askReaction(rng, { reactorId: r.id, trigger: 'ally', sourceId: t.id, info: { label: 'Peşini Bırakmayan' }, options: [{ id: 'imza-takip', name: 'Peşini Bırakmayan' }],

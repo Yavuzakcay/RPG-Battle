@@ -10,6 +10,7 @@
  * Kapalıyken ve 83 ve altında Control Water eski yolundan (`spellsK19` su girdabı, `terraform.ts`). Saf.
  */
 import cfg from '../../data/girdap.json';
+import { ftToHex, hexToFt } from '../rules/hexScale';
 import { distance, withinRange, type Offset } from '../rules/hex';
 import { formatDice, parseDice, type Rng } from '../rules/dice';
 import { fail, finish, type CommandResult } from './common';
@@ -41,7 +42,7 @@ export const whirlpoolCast = (state: Pick<BattleState, 'kuralSurumu' | 'map'>, s
 export function whirlpoolSize(spell: Pick<Spell, 'mechanics' | 'level'>, slotLevel: number): { radius: number; dice: string } {
   const b = whirlpoolBlock(spell);
   const up = Math.max(0, slotLevel - Math.max(spell.level, cfg.tabanSlot));
-  const perHex = Math.floor((b?.upcast?.radiusFt ?? 0) / 5);
+  const perHex = Math.floor(ftToHex(b?.upcast?.radiusFt ?? 0, null));
   const radius = Math.min(cfg.azamiYaricap, cfg.tabanYaricap + up * perHex);
   const base = parseDice(b?.damage ?? '2d8');
   const per = b?.upcast?.dice ? parseDice(b.upcast.dice).count : 0;
@@ -64,7 +65,7 @@ export function executeWhirlpool(state: BattleState, actor: Combatant, cmd: Cast
   const target = cmd.targetId ? state.combatants[cmd.targetId] : cmd.targetHex ? occupantAt(state, cmd.targetHex) ?? undefined : undefined;
   if (!target?.pos || target.hp <= 0 || target.offFloor) return fail('Girdap bir yaratığın altıgenine açılır: hedef seç.');
   const at = target.pos;
-  if (distance(actor.pos, at) * 5 > spell.rangeFt) return fail(`Menzil dışında (en çok ${spell.rangeFt} ft).`);
+  if (hexToFt(distance(actor.pos, at), state) > spell.rangeFt) return fail(`Menzil dışında (en çok ${spell.rangeFt} ft).`);
   const wall = target.id === actor.id ? null : sightBlockedBetween(state, actor.pos, at, { from: actor, to: target });
   if (wall) return fail(`Hedefe açık yol yok (${wall}).`);
   const slot = spendSlot(actor, spell.level, cmd.slotLevel, spell.name, cmd.free);
@@ -74,7 +75,7 @@ export function executeWhirlpool(state: BattleState, actor: Combatant, cmd: Cast
   const size = { cols: state.map.tiles[0]?.length ?? 0, rows: state.map.tiles.length };
   const events: BattleEvent[] = [...slot.events, ...concentrationEvent(state, actor, spell, level, {})];
   events.push({ type: 'spell_cast', actorId: actor.id, targetId: target.id, label: spell.name, slotLevel: slot.slotLevel,
-    note: `girdap: yarıçap ${radius * 5} ft, ${dice} ${whirlpoolBlock(spell)?.damageType ?? 'bludgeoning'}` });
+    note: `girdap: yarıçap ${hexToFt(radius, state)} ft, ${dice} ${whirlpoolBlock(spell)?.damageType ?? 'bludgeoning'}` });
   const zone: SpellZone = {
     id: newZoneId(state, spell.id, actor.id), spellId: spell.id, name: `${spell.name} (girdap)`, casterId: actor.id, side: actor.side,
     dc: actor.spellSaveDc ?? 10, slotLevel: level, hexes: withinRange(at, radius, size), center: at, radius, damage: dice,
@@ -93,7 +94,7 @@ export function executeWhirlpool(state: BattleState, actor: Combatant, cmd: Cast
 export function executeWaterOption(state: BattleState, actor: Combatant, cmd: CastCommand, spell: Spell): CommandResult {
   const choice = cmd.choice ?? '';
   if (!SECENEK_ADI[choice] || choice === 'whirlpool') return fail(`Bilinmeyen seçenek: ${choice}.`);
-  if (cmd.targetHex && actor.pos && distance(actor.pos, cmd.targetHex) * 5 > spell.rangeFt) return fail(`Menzil dışında (en çok ${spell.rangeFt} ft).`);
+  if (cmd.targetHex && actor.pos && hexToFt(distance(actor.pos, cmd.targetHex), state) > spell.rangeFt) return fail(`Menzil dışında (en çok ${spell.rangeFt} ft).`);
   const slot = spendSlot(actor, spell.level, cmd.slotLevel, spell.name, cmd.free);
   if (!slot.ok) return slot;
   const level = slot.slotLevel ?? spell.level;

@@ -14,6 +14,7 @@
  * fonksiyonla yapar (`Strikes`).
  */
 import { sinif97On } from './sinif97Surum';
+import { adjacentFt, ftToHex, hexToFt } from '../rules/hexScale';
 import { heldMetal, wearsMetal } from './heldItems';
 import { spells } from '../data';
 import { chainResist } from './chainPact';
@@ -214,7 +215,7 @@ function answerFor(o: ReactionOption): ReactionAnswer {
 /** Uzaklık (ft): haritada altıgen × 5; haritasızda aynı yükseklik 5 ft, değilse 30 ft sayılır. */
 export function feetBetween(state: BattleState, a: Combatant, b: Combatant): number {
   // Kuyruk K73c (sürüm 64+): tepki menzilleri 3B (dikey bant aralığı; döşeme ve Forcecage kutusu keser).
-  if (state.map && a.pos && b.pos) return gap64(state, a, b) * 5;
+  if (state.map && a.pos && b.pos) return hexToFt(gap64(state, a, b), state);
   return heightOf(state, a) === heightOf(state, b) ? 5 : 30;
 }
 
@@ -498,7 +499,7 @@ function whirlwindEvents(state: BattleState, m: Combatant, spec: ReactionSpec): 
   const map = state.map;
   if (!map || !m.pos) return [];
   const rows = map.tiles.length, cols = map.tiles[0]?.length ?? 0;
-  const r = Math.floor((spec.teleportFt ?? 60) / 5);
+  const r = Math.floor(ftToHex(spec.teleportFt ?? 60, state));
   const taken = new Set(Object.values(state.combatants).filter((c) => c.id !== m.id && c.hp > 0 && c.pos).map((c) => `${c.pos!.col},${c.pos!.row}`));
   const foes = Object.values(state.combatants).filter((c) => c.side !== m.side && c.hp > 0 && c.pos && !c.civilian && isTargetableFoe(c));
   let best: { h: { col: number; row: number }; n: number; d: number } | null = null;
@@ -507,13 +508,13 @@ function whirlwindEvents(state: BattleState, m: Combatant, spec: ReactionSpec): 
     const d = distance(h, m.pos);
     const ch = map.tiles[row]?.[col] ?? '#';
     if (d === 0 || d > r || taken.has(`${col},${row}`) || !WALKABLE.test(ch)) continue;
-    const n = foes.filter((f) => distance(f.pos!, h) <= 1).length;
+    const n = foes.filter((f) => adjacentFt(distance(f.pos!, h), state)).length;
     if (!best || n > best.n || (n === best.n && d < best.d)) best = { h, n, d };
   }
   if (!best) return [];
   const out: BattleEvent[] = [{ type: 'teleported', actorId: m.id, from: m.pos, to: best.h, label: spec.name }];
   for (const f of foes) {
-    if (distance(f.pos!, best.h) > 1 || f.conditions.includes('Blinded')) continue;
+    if (!adjacentFt(distance(f.pos!, best.h), state) || f.conditions.includes('Blinded')) continue;
     out.push({ type: 'effect_added', targetId: f.id, effect: { id: `whirlwind:${m.id}:${f.id}`, name: spec.name, sourceId: m.id, grants: ['Blinded'], turnEndOf: m.id, icon: '🌪' } });
   }
   return out;

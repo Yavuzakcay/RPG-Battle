@@ -10,6 +10,7 @@
  *   hasar tepkileri (`damage-effects.ts`: emme, Freeze, Aversion to Fire).
  */
 import { notesOf, ozelKapali, ozelOf } from './ozelCanavar';
+import { adjacentFt, ftToHex, hexToFt, withinFt } from '../rules/hexScale';
 import { forcedMove, MOTION_VERSION } from './motion';
 import { ruleVersion } from './ruleVersion';
 import data from '../../data/canavar-yetenekleri.json';
@@ -215,7 +216,7 @@ export function monsterAbilitySetup(state: BattleState, c0: Combatant, m0?: Mons
   zones.push(...k109SetupZones(state, c0));
   for (const au of p.auras ?? []) {
     zones.push({ id: `srd19:${id}:${au.name}`, spellId: `srd19:${au.name}`, name: au.name, casterId: id, side: c.side, dc: au.dc ?? 0, slotLevel: 0, hexes: [],
-      anchorId: id, radius: Math.floor(au.radiusFt / 5),
+      anchorId: id, radius: Math.floor(ftToHex(au.radiusFt, state)),
       spec: au.difficult ? { difficult: 2, targets: 'all', color: '#6b5a3a', icon: '🫧' }
         : { on: au.on ?? ['start'], targets: au.targets ?? 'enemies', save: au.save, conditions: au.conditions, hold: 'turn', ...(au.gibbering ? { gibbering: true } : {}), color: '#5b3a6b', icon: '😱' } } as SpellZone);
   }
@@ -281,11 +282,11 @@ export function abilityEvents(state: BattleState, actor: Combatant, a: MonsterAb
   if (a.pre && a.pre.kind === 'pull') {
     const pre: BattleEvent[] = [];
     let cur = state;
-    for (const f of foesOf(state, actor).filter((x) => distance(hexOf(x), hexOf(actor)) * 5 <= (a.pre?.rangeFt ?? 30) && distance(hexOf(x), hexOf(actor)) > 1)) {
+    for (const f of foesOf(state, actor).filter((x) => hexToFt(distance(hexOf(x), hexOf(actor)), state) <= (a.pre?.rangeFt ?? 30) && !adjacentFt(distance(hexOf(x), hexOf(actor)), state))) {
       const t = cur.combatants[f.id] as Combatant;
       const sv = a.pre.save ? saveEffect(t, 'katalog109', a.tr, a.pre.save.ability, a.pre.save.dc, rng) : null;
       const evs = sv ? [sv] : [];
-      if (!sv || (sv.type === 'map_effect' && sv.roll && !sv.roll.success)) evs.push(...pullToward(applyEvents(cur, evs), cur.combatants[actor.id] as Combatant, t, Math.floor(a.pre.pullFt / 5), rng));
+      if (!sv || (sv.type === 'map_effect' && sv.roll && !sv.roll.success)) evs.push(...pullToward(applyEvents(cur, evs), cur.combatants[actor.id] as Combatant, t, Math.floor(ftToHex(a.pre.pullFt, cur)), rng));
       pre.push(...evs);
       cur = applyEvents(cur, evs);
     }
@@ -308,13 +309,13 @@ export function abilityEvents(state: BattleState, actor: Combatant, a: MonsterAb
       return k19Legendary(state, actor, { ...a, kind: 'strike', alt: a.alt ?? a.attack } as LegendaryAction, foes, rng);
     }
     case 'save': {
-      if (a.needsCondition) foes = foes.filter((f) => f.conditions.includes(a.needsCondition as string) && distance(hexOf(f), hexOf(actor)) * 5 <= (a.rangeFt ?? 5));
+      if (a.needsCondition) foes = foes.filter((f) => f.conditions.includes(a.needsCondition as string) && hexToFt(distance(hexOf(f), hexOf(actor)), state) <= (a.rangeFt ?? 5));
       if (a.attackBonus !== undefined) return attackLike(state, actor, a, foes, rng);
       let pre: BattleEvent[] = [];
       let cur = state;
       if (a.leapFt || a.trample) {
         // Bulette Leap / Trampling Charge: hedefin yanına sıçrar (5 ft hareket) ya da fırsat saldırısız koşar; varışta save.
-        const t = foes.find((f) => distance(hexOf(f), hexOf(actor)) * 5 <= (a.leapFt ?? actor.speed) + 5);
+        const t = foes.find((f) => hexToFt(distance(hexOf(f), hexOf(actor)), state) <= (a.leapFt ?? actor.speed) + 5);
         if (!t) return [];
         const spot = ring(hexOf(t), 1, { cols: state.map?.tiles[0]?.length ?? 0, rows: state.map?.tiles.length ?? 0 })
           .filter((h) => !occupantAt(state, h, actor.id) && terrainAt(state, h).movement === 'normal').sort((x, y) => distance(x, hexOf(actor)) - distance(y, hexOf(actor)))[0];
@@ -324,7 +325,7 @@ export function abilityEvents(state: BattleState, actor: Combatant, a: MonsterAb
       const me = cur.combatants[actor.id] as Combatant;
       const spec = { ...a, kind: 'save', ...(a.noHalf ? { half: false } : {}) } as LegendaryAction;
       if (a.sleepUnder !== undefined) {
-        const t = foes.find((f) => distance(hexOf(f), hexOf(me)) * 5 <= (a.rangeFt ?? 60));
+        const t = foes.find((f) => hexToFt(distance(hexOf(f), hexOf(me)), cur) <= (a.rangeFt ?? 60));
         if (!t) return [];
         if (t.hp <= a.sleepUnder) {
           const ev = saveEffect(t, 'srdK19', `${a.tr}`, a.save as 'wis', a.dc ?? 15, rng);
@@ -365,7 +366,7 @@ export function abilityEvents(state: BattleState, actor: Combatant, a: MonsterAb
           ...(a.breakOnAct ? { breakOnAct: true } : {}), ...(a.light ? { light: a.light } : {}), until: state.round + (a.toggle ? 6000 : 100) } as ActiveEffect }];
       }
       // War Cry: kendisi ya da görülen bir dost: geçici HP ve saldırılarda avantaj (sonraki turunun başına dek).
-      const allies = Object.values(state.combatants).filter((c) => c.side === actor.side && c.hp > 0 && c.pos && distance(hexOf(c), hexOf(actor)) * 5 <= (a.rangeFt ?? 60))
+      const allies = Object.values(state.combatants).filter((c) => c.side === actor.side && c.hp > 0 && c.pos && hexToFt(distance(hexOf(c), hexOf(actor)), state) <= (a.rangeFt ?? 60))
         .sort((x, y) => (targetId ? Number(y.id === targetId) - Number(x.id === targetId) : x.hp / x.maxHp - y.hp / y.maxHp));
       const t = allies[0];
       if (!t) return [];
@@ -377,10 +378,10 @@ export function abilityEvents(state: BattleState, actor: Combatant, a: MonsterAb
       if (a.jumpFt) {
         const t = foes[0];
         if (!t) return [];
-        const r = Math.floor(a.jumpFt / 5);
+        const r = Math.floor(ftToHex(a.jumpFt, state));
         const spot = ring(hexOf(t), 1, { cols: state.map?.tiles[0]?.length ?? 0, rows: state.map?.tiles.length ?? 0 })
           .filter((h) => distance(h, hexOf(actor)) <= r && !occupantAt(state, h, actor.id) && terrainAt(state, h).movement === 'normal')[0];
-        return spot && distance(hexOf(t), hexOf(actor)) > 1 ? [{ type: 'teleported', actorId: actor.id, from: hexOf(actor), to: spot, label: a.tr, cost: 2 }] : [];
+        return spot && !adjacentFt(distance(hexOf(t), hexOf(actor)), state) ? [{ type: 'teleported', actorId: actor.id, from: hexOf(actor), to: spot, label: a.tr, cost: 2 }] : [];
       }
       // Görev WS92 (92+; SRD Seahorse/Giant Seahorse Bubble Dash): yalnız bu hareket fırsat saldırısız, turun hareketinden düşmez.
       if (a.swimDash && ws92On(state)) return swimDashEvents(state, actor, a.swimDash, foesOf(state, actor), targetHex, rng);
@@ -397,7 +398,7 @@ export function abilityEvents(state: BattleState, actor: Combatant, a: MonsterAb
     }
     case 'heal': {
       // Consume Life: 5 ft içindeki 0 HP'deki canlı: CON save; başarısızsa ölür, wisp 3d6 HP kazanır.
-      const t = Object.values(state.combatants).find((c) => c.id !== actor.id && c.hp <= 0 && c.life !== 'dead' && c.pos && distance(hexOf(c), hexOf(actor)) <= 1
+      const t = Object.values(state.combatants).find((c) => c.id !== actor.id && c.hp <= 0 && c.life !== 'dead' && c.pos && adjacentFt(distance(hexOf(c), hexOf(actor)), state)
         && !['undead', 'construct'].includes(c.creatureType ?? ''));
       if (!t) return [];
       const ev = saveEffect(t, 'srdK19', a.tr, a.save as 'con', a.dc ?? 10, rng);
@@ -409,9 +410,9 @@ export function abilityEvents(state: BattleState, actor: Combatant, a: MonsterAb
     case 'pull': {
       // Reel: Restrained/Grappled hedefi düz çizgide kendine çeker.
       const t = Object.values(state.combatants).find((c) => (c.side !== actor.side || (cross && c.id === targetId)) && c.id !== actor.id && c.hp > 0 && c.pos && c.conditions.includes(a.needsCondition ?? 'Restrained')
-        && distance(hexOf(c), hexOf(actor)) * 5 <= (a.rangeFt ?? 30) && distance(hexOf(c), hexOf(actor)) > 1 && (!targetId || c.id === targetId));
+        && hexToFt(distance(hexOf(c), hexOf(actor)), state) <= (a.rangeFt ?? 30) && !adjacentFt(distance(hexOf(c), hexOf(actor)), state) && (!targetId || c.id === targetId));
       if (!t) return [];
-      return pullToward(state, actor, t, Math.floor((a.pullFt ?? 25) / 5), rng);
+      return pullToward(state, actor, t, Math.floor(ftToHex(a.pullFt ?? 25, state)), rng);
     }
     case 'drop': {
       // Swoop: yakaladığı yaratığı yarım uçuş hızı yüksekliğinden bırakır (SRD düşme hasarı 1d6/10 ft, Prone; yakalama biter).
@@ -472,7 +473,7 @@ export function abilityEvents(state: BattleState, actor: Combatant, a: MonsterAb
 
 /** Saldırı zarlı yetenek (Storm Bolt): menzilli saldırı, isabette hasar ve Large ya da küçükse Prone. */
 function attackLike(state: BattleState, actor: Combatant, a: MonsterAbility, foes: Combatant[], rng: Rng): BattleEvent[] {
-  const t = foes.find((f) => distance(hexOf(f), hexOf(actor)) * 5 <= (a.rangeFt ?? 120));
+  const t = foes.find((f) => hexToFt(distance(hexOf(f), hexOf(actor)), state) <= (a.rangeFt ?? 120));
   if (!t) return [];
   const d = rollDie(20, rollTag(rng, { by: actor.id, kind: 'attack' }));
   const hit = d === 20 || (d !== 1 && d + (a.attackBonus ?? 0) >= t.ac);
@@ -483,7 +484,7 @@ function attackLike(state: BattleState, actor: Combatant, a: MonsterAbility, foe
 
 function pushOne(s: BattleState, src: Combatant, t: Combatant, hexes: number, rng: Rng): BattleEvent[] {
   // Kuyruk K53: sürüm 24+ tek zorla hareket girişi (varış kuralları, çarpma).
-  if (ruleVersion(s) >= MOTION_VERSION && src.pos) return forcedMove(s, t.id, 'push', hexes * 5, 'srdK19', rng, { origin: src.pos });
+  if (ruleVersion(s) >= MOTION_VERSION && src.pos) return forcedMove(s, t.id, 'push', hexToFt(hexes, s), 'srdK19', rng, { origin: src.pos });
   let at = hexOf(t);
   const size = { cols: s.map?.tiles[0]?.length ?? 0, rows: s.map?.tiles.length ?? 0 };
   for (let i = 0; i < hexes; i++) {
@@ -495,11 +496,11 @@ function pushOne(s: BattleState, src: Combatant, t: Combatant, hexes: number, rn
 }
 
 function pullToward(s: BattleState, src: Combatant, t: Combatant, hexes: number, rng: Rng): BattleEvent[] {
-  if (ruleVersion(s) >= MOTION_VERSION && src.pos) return forcedMove(s, t.id, 'pull', hexes * 5, 'srdK19', rng, { origin: src.pos });
+  if (ruleVersion(s) >= MOTION_VERSION && src.pos) return forcedMove(s, t.id, 'pull', hexToFt(hexes, s), 'srdK19', rng, { origin: src.pos });
   let at = hexOf(t);
   const size = { cols: s.map?.tiles[0]?.length ?? 0, rows: s.map?.tiles.length ?? 0 };
   for (let i = 0; i < hexes; i++) {
-    if (distance(at, hexOf(src)) <= 1) break;
+    if (adjacentFt(distance(at, hexOf(src)), s)) break;
     const n = ring(at, 1, size).filter((h) => distance(h, hexOf(src)) < distance(at, hexOf(src)) && !occupantAt(s, h, t.id) && terrainAt(s, h).movement !== 'blocked')[0];
     if (!n) break;
     at = n;
@@ -517,7 +518,7 @@ function treeStride(state: BattleState, actor: Combatant, a: MonsterAbility, foe
   const isTree = (h: Offset) => /ağaç|tree|orman/i.test(terrainAt(state, h).name ?? '');
   const from = hexOf(actor);
   const startTrees = new Set([from, ...ring(from, 1, size)].filter(isTree).map((h) => `${h.col},${h.row}`));
-  const r = Math.floor((a.ft ?? 60) / 5);
+  const r = Math.floor(ftToHex(a.ft ?? 60, state));
   const cand: Offset[] = [];
   for (let row = 0; row < size.rows; row++) for (let col = 0; col < size.cols; col++) {
     const h = { col, row };
@@ -571,7 +572,7 @@ const SIZE_ORDER = ['T', 'S', 'M', 'L', 'H', 'G'];
  */
 function swimDashEvents(state: BattleState, actor: Combatant, kind: 'full' | 'half', foes: Combatant[], to: Offset | undefined, rng: Rng): BattleEvent[] {
   if (!state.map || !actor.pos || !actor.swimFt) return [];
-  const budget = Math.floor(actor.swimFt / 5 / (kind === 'half' ? 2 : 1));
+  const budget = Math.floor(ftToHex(actor.swimFt, state) / (kind === 'half' ? 2 : 1));
   if (budget <= 0) return [];
   const size = { cols: state.map.tiles[0]?.length ?? 0, rows: state.map.tiles.length };
   const costs = costsFrom(actor.pos, size, moveCostFn(state, actor), budget);
@@ -599,7 +600,7 @@ function summonEvents(state: BattleState, actor: Combatant, a: MonsterAbility): 
   if (!a.monster || !state.map) return [];
   let spots: Offset[] = [];
   if (a.fromCorpse) {
-    const corpse = Object.values(state.combatants).find((c) => c.life === 'dead' && c.creatureType === 'humanoid' && c.pos && distance(hexOf(c), hexOf(actor)) <= 2 && !c.summon);
+    const corpse = Object.values(state.combatants).find((c) => c.life === 'dead' && c.creatureType === 'humanoid' && c.pos && withinFt(distance(hexOf(c), hexOf(actor)), 10, state) && !c.summon);
     if (!corpse) return [];
     spots = [hexOf(corpse), ...ring(hexOf(corpse), 1, { cols: state.map.tiles[0]?.length ?? 0, rows: state.map.tiles.length })].filter((h) => !occupantAt(state, h));
   } else if (a.adjacent) {
@@ -608,7 +609,7 @@ function summonEvents(state: BattleState, actor: Combatant, a: MonsterAbility): 
     const size = { cols: state.map.tiles[0]?.length ?? 0, rows: state.map.tiles.length };
     for (let row = 0; row < size.rows; row++) for (let col = 0; col < size.cols; col++) {
       const h = { col, row };
-      if (distance(h, hexOf(actor)) * 5 <= 60 && /ağaç|tree/i.test(terrainAt(state, h).name ?? '')) {
+      if (hexToFt(distance(h, hexOf(actor)), state) <= 60 && /ağaç|tree/i.test(terrainAt(state, h).name ?? '')) {
         const n = [h, ...ring(h, 1, size)].find((x) => !occupantAt(state, x) && terrainAt(state, x).movement === 'normal' && !spots.some((y) => y.col === x.col && y.row === x.row));
         if (n) spots.push(n);
       }
@@ -642,7 +643,7 @@ export function monsterTurnEvents(state: BattleState, c: Combatant, when: 'start
       if (t.when !== when || (t.underwater && !isUnderwater(state, c))) continue;
       for (const o of Object.values(state.combatants)) {
         if (o.id === c.id || o.hp <= 0 || !o.pos) continue;
-        const near = t.grappled ? (o.grapple?.by === c.id || c.grapple?.by === o.id) : distance(hexOf(o), hexOf(c)) * 5 <= (t.radiusFt ?? 5);
+        const near = t.grappled ? (o.grapple?.by === c.id || c.grapple?.by === o.id) : hexToFt(distance(hexOf(o), hexOf(c)), state) <= (t.radiusFt ?? 5);
         if (!near) continue;
         if (t.save) {
           const ev = saveEffect(o, 'srdK19', t.name ?? 'aura', t.save, t.dc ?? 10, rng);
@@ -855,7 +856,7 @@ export function reactionTurnEndEvents(state: BattleState, enderId: string, rng: 
     if (c.side === ender.side || !c.pos || !c.reactions?.length) continue;
     const me = cur.combatants[c.id] as Combatant;
     if (!me.pos || !canReact(me)) continue;
-    if (me.reactions?.some((r) => r.kind === 'ink') && distance(me.pos, ender.pos) <= 1) {
+    if (me.reactions?.some((r) => r.kind === 'ink') && adjacentFt(distance(me.pos, ender.pos), cur)) {
       const ev = inkEvents(cur, me.id, 'turnEnd', rng);
       out.push(...ev); cur = applyEvents(cur, ev);
       continue;
@@ -863,7 +864,7 @@ export function reactionTurnEndEvents(state: BattleState, enderId: string, rng: 
     const spec = me.reactions?.find((r) => r.kind === 'pursuit' && reactionUsable(me, r));
     if (!spec || (ender.movementUsed ?? 0) <= 0 || !canSee(cur, me, ender)) continue;
     const d = distance(me.pos, ender.pos);
-    if (d * 5 > (spec.rangeFt ?? 120) || d <= 2) continue;
+    if (hexToFt(d, cur) > (spec.rangeFt ?? 120) || withinFt(d, 10, cur)) continue;
     const size = { cols: cur.map!.tiles[0]?.length ?? 0, rows: cur.map!.tiles.length };
     const spots = [...ring(ender.pos, 1, size), ...ring(ender.pos, 2, size)]
       .filter((h) => !occupantAt(cur, h, me.id) && terrainAt(cur, h).movement === 'normal')

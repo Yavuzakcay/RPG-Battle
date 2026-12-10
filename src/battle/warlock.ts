@@ -3,6 +3,7 @@
  * işareti) ve Dark One's Blessing (`dark-ones-blessing` işareti; her komutun sonunda). Saf.
  */
 import { featureLevel } from './classLevel';
+import { withinFt } from '../rules/hexScale';
 import { rollDice, rollTag, type Rng } from '../rules/dice';
 import { distance } from '../rules/hex';
 import { adjustDamage } from '../rules/damage';
@@ -59,7 +60,7 @@ export function blessingEvents(before: BattleState, after: BattleState, actorId:
   if (!holders.length) return out;
   const fallen = Object.values(after.combatants).filter((c) => c.hp <= 0 && (before.combatants[c.id]?.hp ?? 0) > 0 && !c.civilian);
   for (const w of holders) {
-    const near = (c: Combatant) => !after.map || (!!c.pos && !!w.pos && distance(c.pos, w.pos) <= 2);
+    const near = (c: Combatant) => !after.map || (!!c.pos && !!w.pos && withinFt(distance(c.pos, w.pos), 10, after));
     if (!fallen.some((c) => c.side !== w.side && (actorId === w.id || near(c)))) continue;
     // Görev MC4: Warlock seviyesiyle.
     const amount = Math.max(1, w.modifiers.cha + featureLevel(w, 'warlock:dark-ones-blessing'));

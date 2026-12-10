@@ -10,6 +10,7 @@
  * Parlayan Ruh'un "karanlıkta" cezası parıltısı kendi ışığını verdiği için harita düzeyinde (karanlık harita) sayılır.
  */
 import { lineageName, lineageEtki, lineageOf } from '../rules/lineage';
+import { ftToHex } from '../rules/hexScale';
 import type { Offset } from '../rules/hex';
 import { SKILLS, type Skill } from '../rules/skills';
 import type { CharacterSheet } from '../rules/stats';
@@ -145,7 +146,7 @@ export function soyTurnStartEvents(state: BattleState, id: string): BattleEvent[
   if (n >= 0) return [];
   const at = c.pos as Offset;
   const difficult = terrainAt(state, at).movement === 'difficult' || (zoneMoveCost(state, c)(at) ?? 0) > 1;
-  return difficult ? [{ type: 'map_effect', rule: 'soy', targetId: id, text: `zorlu arazide hız ${n} ft`, burnMove: Math.ceil(-n / 5) }] : [];
+  return difficult ? [{ type: 'map_effect', rule: 'soy', targetId: id, text: `zorlu arazide hız ${n} ft`, burnMove: Math.ceil(ftToHex(-n, state)) }] : [];
 }
 
 registerSoyCheck(soyCheckDis);

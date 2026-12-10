@@ -6,6 +6,7 @@
  * atlama, yapay zekâ ve arayüz aynı denetimi kullanır. Saf modül.
  */
 import { resolveSave } from '../rules/attack';
+import { ftToHex, hexToFt } from '../rules/hexScale';
 import { rollTag, type Rng } from '../rules/dice';
 import { distance, type Offset } from '../rules/hex';
 import { saveDice } from './effectDice';
@@ -40,7 +41,7 @@ export function leashProblem(state: BattleState, actor: Combatant, f: UsableFeat
   if (!targetId) return 'Bir hedef seçmelisin.';
   const t = state.combatants[targetId];
   if (!t || t.side === actor.side || t.hp <= 0 || t.summon?.intangible) return 'Ayakta bir düşman seçmelisin.';
-  if (state.map && actor.pos && t.pos && distance(actor.pos, t.pos) * 5 > e.rangeFt) return `${e.rangeFt} ft içinde olmalı.`;
+  if (state.map && actor.pos && t.pos && hexToFt(distance(actor.pos, t.pos), state) > e.rangeFt) return `${e.rangeFt} ft içinde olmalı.`;
   return null;
 }
 
@@ -59,7 +60,7 @@ export function leashEvents(state: BattleState, actor: Combatant, f: UsableFeatu
     ...(save.extra ? { bonusDice: save.extra } : {}) });
   if (!save.success) {
     out.push({ type: 'effect_added', targetId: t.id, effect: { id: `${LEASH}:${f.key}`, name: f.name, sourceId: actor.id, until: state.round + e.rounds - 1,
-      leash: { centerId: actor.id, radius: Math.floor(e.radiusFt / 5) }, icon: '⛓' } });
+      leash: { centerId: actor.id, radius: Math.floor(ftToHex(e.radiusFt, state)) }, icon: '⛓' } });
   }
   return out;
 }

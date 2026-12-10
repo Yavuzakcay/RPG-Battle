@@ -3,6 +3,7 @@
  * Sonuç olarak olaylar üretir. Bu kod "yetkili" tarafta (GM'in cihazı veya sunucu) çalışır.
  */
 import { diveProblem, executeDive } from './dalis';
+import { hexToFt } from '../rules/hexScale';
 import { spellImmuneFilter } from './bossSavunma';
 import { resourceLevel } from './classLevel';
 import { executeJumpDown } from './drop';
@@ -773,7 +774,7 @@ function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, r
       // Kuyruk 19: Animate Objects: sahibi bonus eylemle emretmediyse nesne yalnızca Kaçın yapar (turu geçer).
       const nx = current.combatants[next.id];
       const ownerOf = nx?.summon?.commandBonus ? current.combatants[nx.summon.by] : undefined;
-      const outOfRange = !!nx?.summon?.commandFt && !!ownerOf?.pos && !!nx.pos && distance(ownerOf.pos, nx.pos) * 5 > nx.summon.commandFt;
+      const outOfRange = !!nx?.summon?.commandFt && !!ownerOf?.pos && !!nx.pos && hexToFt(distance(ownerOf.pos, nx.pos), current) > nx.summon.commandFt;
       if (nx && ownerOf && (!ownerOf.economy.summonCommand || outOfRange) && nx.hp > 0 && (globalRule(current, 'spellsK19') || !!nx.summon?.commandFt)) {
         const dodge = [timedCondition(current, nx.id, { condition: DODGE, owner: 'target', end: 'turnStart' }, nx.id, 'Kaçın (emir yok)')];
         events.push(...dodge);

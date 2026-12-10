@@ -8,6 +8,7 @@
  * Saf.
  */
 import { distance } from '../rules/hex';
+import { withinFt } from '../rules/hexScale';
 import { registerCommandEnd } from './turnHooks';
 import type { BattleEvent, BattleState, Combatant, Side, SpellZone } from './types';
 
@@ -30,7 +31,7 @@ export function zoneShownTo(state: BattleState, z: SpellZone, side: Side, showAl
 export function searchZoneEvents(state: BattleState, actor: Combatant, total: number): BattleEvent[] {
   if (!actor.pos) return [];
   return (state.map?.zones ?? []).filter((z) => z.hiddenFrom === actor.side && !(z.seenBy ?? []).includes(actor.id) && total >= z.dc
-    && z.hexes.some((h) => distance(h, actor.pos as NonNullable<typeof actor.pos>) <= 12))
+    && z.hexes.some((h) => withinFt(distance(h, actor.pos as NonNullable<typeof actor.pos>), 60, state)))
     .map((z): BattleEvent => ({ type: 'zone_spotted', zoneId: z.id, by: [actor.id] }));
 }
 

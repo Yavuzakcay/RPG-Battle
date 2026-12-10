@@ -3,6 +3,7 @@
  * (yalnız veri ve sürüm; `monsterAbilities.ts`, `ridersA2.ts`, `damage-effects.ts` buradan okur, döngü yok). Saf.
  */
 import data from '../../data/gem-imza.json';
+import { ftToHex } from '../rules/hexScale';
 import { gemImzaOn } from './gemImzaSurum';
 import type { BattleState, Combatant } from './types';
 
@@ -53,7 +54,7 @@ export const gemImzaName = (hat: GemHat): { tr: string; en: string } => NAMES[ha
  * Savaş başı (ve savaşta eklenen) imza kurulumu (`c` yerinde değişir; `monsterAbilities.ts` katalog kurulumu çağırır): Omega
  * derin kazının kazma hızı (`burrowFt`) ve tremorsense; Gamma iyileştirme engeli aurası (Gamma dışındaki herkes, `noHeal`).
  */
-export function gemImzaSetup(state: Pick<BattleState, 'kuralSurumu'>, c: Combatant): void {
+export function gemImzaSetup(state: Pick<BattleState, 'kuralSurumu' | 'hexFeet'>, c: Combatant): void {
   const spec = gemSpec(state, c);
   if (!spec) return;
   if (spec.kazi === 'derin' && spec.kazmaFt) c.burrowFt = Math.max(c.burrowFt ?? 0, spec.kazmaFt);
@@ -62,7 +63,7 @@ export function gemImzaSetup(state: Pick<BattleState, 'kuralSurumu'>, c: Combata
     const id = gemFxId('aura', c.id);
     if (!c.effects?.some((e) => e.id === id)) {
       c.effects = [...(c.effects ?? []), { id, name: 'İyileştirme Engeli', sourceId: c.id, icon: '⛔',
-        auras: [{ id: 'gem-noheal', name: 'İyileştirme Engeli', radius: Math.floor(spec.auraFt / 5), filter: 'others', trigger: 'passive', effect: { kind: 'noHeal' }, cesaret: 0 }] }];
+        auras: [{ id: 'gem-noheal', name: 'İyileştirme Engeli', radius: Math.floor(ftToHex(spec.auraFt, state)), filter: 'others', trigger: 'passive', effect: { kind: 'noHeal' }, cesaret: 0 }] }];
     }
   }
 }
