@@ -119,7 +119,7 @@
       "alan": [1, 1, 4, 2],
       "kose": [[942, 40], [1159, 322], [1030, 378], [829, 89]],
       "alt": 0,
-      "ust": 6,
+      "ust": 3,
       "eksen": "sutun",
       "ters": true
     },
@@ -128,7 +128,7 @@
       "alan": [24, 1, 25, 4],
       "kose": [[2415, 604], [2528, 636], [2318, 805], [2230, 757]],
       "alt": 0,
-      "ust": 3,
+      "ust": 2,
       "eksen": "satir",
       "ters": true
     }
@@ -140,5 +140,5 @@
       "poligon": [[708, 1030], [869, 990], [918, 1071], [773, 1127]]
     }
   ],
-  "not": "Pilot (V2-HARITA A). İzometrik görsel: sütunlar arka duvar boyunca (sol üst → sağ), satırlar sol duvar boyunca. Podyum basamakları seviye 1, taht platformu 2; sol kıvrımlı merdiven duvar boyunca yükselir (kendi dört köşesi), sağ alçak merdiven. Sıralar yarı engel. Masadaki parşömen yalnız görsel. Seviye birimi ve merdiven üst seviyeleri (6, 3) onay bekliyor."
+  "not": "Pilot (V2-HARITA A). İzometrik görsel: sütunlar arka duvar boyunca (sol üst → sağ), satırlar sol duvar boyunca. Podyum basamakları seviye 1, taht platformu 2; sol kıvrımlı merdiven duvar boyunca yükselir (kendi dört köşesi), sağ alçak merdiven. Sıralar yarı engel. Masadaki parşömen yalnız görsel. Merdiven üst seviyeleri sol 3, sağ 2 (kullanıcı kararı 2026-12-10)."
 }

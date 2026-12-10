@@ -20,9 +20,9 @@
   "izgara": {
     "sutun": 15,
     "satir": 8,
-    "kose": [[20, 15], [2460, 15], [2060, 540], [420, 540]],
+    "kose": [[20, 15], [2460, 15], [2060, 640], [420, 640]],
     "duzlem": "tavan",
     "aci": 25
   },
-  "not": "Taslak (V2-HARITA A). Yan bakış su altı görseli; ızgara su yüzeyinde (tavan düzlemi), üst kenar bakana yakın, alt kenar yüzeyin uzak ucu (y≈540). Jeton çizimi Aşama 3. Gündüz ve gece aynı kamera, aynı boyut."
+  "not": "Taslak (V2-HARITA A). Yan bakış su altı görseli; ızgara su yüzeyinde (tavan düzlemi), üst kenar bakana yakın, alt kenar yüzeyin uzak ucu (y≈640). Jeton çizimi Aşama 3. Gündüz ve gece aynı kamera, aynı boyut."
 }

@@ -1,11 +1,11 @@
 // Görev V2-HARITA A (Aşama 1): v2 ızgara önizlemesi. Çalıştırma:
 //   npx vite-node scripts/v2-izgara.ts                       # bütün ızgaralar (harita/<bolge>/izgara/*.json)
 //   npx vite-node scripts/v2-izgara.ts -- kale-taht-salonu   # yalnızca verilenler
-//   ... -- --varyant gece                                    # ilk görsel yerine bu varyantın görseli (ad: <kimlik>-<varyant>-izgara.png)
+//   ... -- --varyant gece                                    # ilk görsel yerine bu varyantın görseli (ad: <kimlik>-<varyant>-v2-izgara.png)
 //   ... -- --cetvel <klasör>                                 # elle köşe/poligon okumak için 100 px cetvelli kopya (depo dışına)
 //   ... -- --etiket                                          # her altıgene "sütun,satır" (1 tabanlı) yazar (elle veri girmek için)
 //   ... -- --ham <klasör>                                    # assets-ham kökü (yoksa depo kökü, sonra ana çalışma kopyası)
-// Yazar: harita/<bolge>/onizleme/<kimlik>-izgara.png (görsel ≤ 1600 px genişliğe küçültülür, 256 renk PNG).
+// Yazar: harita/<bolge>/onizleme/<kimlik>-v2-izgara.png (v1 geniş haritaların Gemini referansı `<ad>-izgara.png` ile çakışmasın) (görsel ≤ 1600 px genişliğe küçültülür, 256 renk PNG).
 // Renkler: maske dışı koyu; içeride ince sarı çizgi; engel kırmızı, yarı engel turuncu, rampa camgöbeği (seviye yazılı),
 // yükseklik mavi (seviye yazılı), çıkış yeşil; elle çizilen poligonlar kesikli; köşe noktaları TL/TR/BR/BL.
 // Görsel kaynakları depo dışı (assets-ham/harita-v2/); önizleme PNG'si depoya girer.
@@ -130,7 +130,7 @@ for (const v of liste) {
     await taban.clone().composite([{ input: Buffer.from(cetvelSvg(w, h, k, g.boyut[0], g.boyut[1])) }]).png().toFile(c);
     console.log('cetvel:', c);
   }
-  const ad = varyant && varyant !== v.gorseller[0]?.varyant ? `${v.id}-${varyant}-izgara.png` : `${v.id}-izgara.png`;
+  const ad = varyant && varyant !== v.gorseller[0]?.varyant ? `${v.id}-${varyant}-v2-izgara.png` : `${v.id}-v2-izgara.png`;
   const out = path.join(ROOT, 'harita', v.bolge, 'onizleme', ad);
   fs.mkdirSync(path.dirname(out), { recursive: true });
   await taban.composite([{ input: Buffer.from(svg(v, w, h, k)) }]).png({ palette: true, colors: 256, quality: 90, effort: 8 }).toFile(out);
