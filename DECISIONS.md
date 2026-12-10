@@ -2,6 +2,44 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## V2-YZ-HIZ: yapay zekâ hızı, 3 ft ızgara (2026-12-10; kural sürümü ve kayıt sürümü değişmedi, YZ kararı aynı)
+
+1. **Sorun (#47 ölçümü):** 3 ft ızgarada YZ ≈3 kat yavaş. Profil (`node --cpu-prof`, `sim:yz-sure -- 2 kale --parti buyucu --ince`):
+   sürenin ≈%46'sı görüş/siper (`cover.ts` `coverBetween` → `evaluate`), ≈%32'si alan nişanı (`bestAim` → `pickArea`). Kök neden:
+   3 ft'te Medium da çok altıgenli (3), bu yüzden `lineOfFire` iki gövdenin en yakın 7 × 7 altıgen çiftinde hat dener (5 ft'te tek
+   çift) ve her hattın her altıgeninde bütün yaratıkların ayak izi dizisi yeniden kurulur (`covers` → `bodyOf` → `footprint`).
+   Aday ve kuru çalıştırma sayısı ince ızgarada az artar (büyücü 9,6 → 11,5 aday, 14,4 → 18,1 kuru çalıştırma); asıl artış aday başına.
+2. **Yapılan (hepsi sonucu değiştirmez):**
+   - `body.ts` `covers`: çok altıgende ayak izi dizisi kurulmaz; altıgenin çapaya eksenel farkı şeklin fark kümesinde mi
+     (ölçek × boyut başına bir kez). Ofset ↔ eksenel birebir olduğu için `bodyOf(…).some(sameHex)` ile aynı sonuç.
+   - `body.ts` `coveringAt`: altıgen → onu gövdesiyle kaplayan konumlu yaratıklar dizini, `Object.values(state.combatants)` sırasıyla;
+     savaşçı nesnesi başına bir kez kurulur (WeakMap; çok altıgen bayrakları, ölçek ve kural sürümü anahtarda). `cover.ts`'in iki
+     "araya giren yaratık" taraması (`evaluate`, `evaluateAlt`) bunun `.find`'ıyla: aynı sıra, aynı ilk sonuç.
+   - `areaAttack.ts` `pickArea`: alandaki gövde denetimi altıgen kümesiyle; yaratıktan çıkan alanda (koni, çizgi) hedef başına
+     görüş/siper (`coverFrom`, çıkış yaratığın kendisi) nişandan bağımsız olduğu için `bestAim` aynı çağrıdaki yönler arasında
+     hedef başına bir kez hesaplar (`lofMemo`); noktadan çıkan alanda kullanılmaz.
+3. **Yapılmayan:** kaba-ince alan nişanı taraması ve aday budama. Hedef bunlarsız tuttu; ikisi de seçilen aday sırasını
+   değiştirebilirdi (yeni kural sürümü gerekirdi).
+4. **Doğrulama:** aynı tohumla karar imzaları 8 koşunun hepsinde aynı (5 ft ve 3 ft, büyücü ve standart); 144 savaşlık 5 ft
+   imza taraması (B3 7fd69dfc ↔ YZ-HIZ) 0 fark, 0 hata.
+5. **Önce/sonra** (`npm run sim:yz-sure -- 3 kale --parti <P> [--ince]`, bu makine; ×4 telefon tahmini, bütçe
+   `data/yapay-zeka.json` `butce`: ort. ≤ 250 ms, tek karar ≤ 1500 ms):
+
+| Ölçüm (kale, 3 savaş) | Karar | Ort. ms | p95 | p99 | En uç | ×4 ort. (≤ 250) | ×4 p95 (≤ 1500) | ×4 > 1500 ms karar | İmza |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| Büyücü 5 ft, önce | 765 | 68,2 | 223,5 | 838,5 | 4581,5 | 272,8 | 894,2 | 25 (%3,3) | a863899b |
+| Büyücü 5 ft, sonra | 765 | 53,8 | 201,2 | 582,9 | 2658,1 | 215,3 | 804,8 | 16 (%2,1) | a863899b |
+| Büyücü 3 ft, önce | 423 | 199,8 | 952,7 | 1786,1 | 4603,5 | 799,3 | 3810,7 | 57 (%13,5) | 7d496481 |
+| Büyücü 3 ft, sonra | 423 | 63,0 | 256,5 | 441,9 | 795,6 | 252,0 | **1026,0** | 8 (%1,9) | 7d496481 |
+| Standart 5 ft, önce | 894 | 37,2 | 129,3 | 360,4 | 1566,7 | 149,0 | 517,4 | 8 (%0,9) | addd6174 |
+| Standart 5 ft, sonra | 894 | 34,4 | 123,7 | 324,2 | 1305,7 | 137,7 | 494,9 | 8 (%0,9) | addd6174 |
+| Standart 3 ft, önce | 594 | 102,6 | 512,5 | 1167,4 | 1409,1 | 410,4 | 2049,9 | 40 (%6,7) | 667d8a87 |
+| Standart 3 ft, sonra | 594 | 48,5 | 176,1 | 442,3 | 621,5 | 194,1 | **704,5** | 10 (%1,7) | 667d8a87 |
+
+   3 ft'te p95 telefon bütçesinin altında (büyücü 1026, standart 705 ms). Kalanlar: 3 ft büyücü ortalaması bütçe sınırında
+   (×4 252 ms; 5 ft'te zaten önce de 273 ms'ydi) ve en uç tek karar hâlâ bütçe üstünde (×4: 3 ft 3,2 sn, 5 ft 10,6 sn).
+   Kalan süre motorun genel işi (aura eşitleme `syncAuras`, reducer, `activeRules`), 3 ft'e özgü değil.
+
 ## V2-HARITA B3: ince ızgara altyapısı (Aşama 1B, PR-B3; 2026-12-10; kural sürümü 133, kayıt sürümü 38)
 
 1. **Kapsam (kullanıcı kararı 2026-12-10):** yalnız altyapı + test fikstürü. Hiçbir gerçek harita 3 ft'e geçirilmedi; Taht Salonu,
