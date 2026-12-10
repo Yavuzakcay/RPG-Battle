@@ -12,6 +12,9 @@
 //   (en çok 1600 px en, kırpmasız; sefer ödül sahnesinin arka planı).
 // - Kuyruk 19B T2: ikisi de yoksa mevcut işlenmiş görsele DOKUNMAZ (uyarı); yer tutucu yalnızca görsel hiç yoksa ya da
 //   --yer-tutucu ile: zemin harflerinden (TERRAIN_COLOR, basit işaretler). Kurala dokunmaz. Karar: artSourcePlan.
+// - VOLKAN-V2-GORSEL --oran-koru: harita/<bolge>/gorsel/v2/<ad>.jpg KIRPILMADAN, kendi en-boy oranıyla (en hedef ene, büyütmesiz)
+//   public/maps/<bolge>/v2/<ad>.webp'ye yazılır. Harita kaydına bağlanmaz (eski ızgara yeni orana uymaz; v2 ızgarası
+//   harita kuyruğu Aşama 2'de görselin kendi oranında kurulacak); mevcut oyun görseline dokunmaz.
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
@@ -25,6 +28,7 @@ const args = process.argv.slice(2);
 const ids = args.filter((a) => !a.startsWith('--'));
 const placeholderOnly = args.includes('--yer-tutucu');
 const force = args.includes('--zorla');
+const keepRatio = args.includes('--oran-koru');
 if (ids.length === 0) throw new Error('Harita kimliği ver: npm run harita-gorsel -- orman-yolu');
 
 /** Tohumlu sayı (aynı harita aynı görsel). */
@@ -134,6 +138,20 @@ for (const id of ids) {
   if (!file) { console.log(`${id}: harita ya da sahne yok`); failed++; continue; }
   const raw = JSON.parse(fs.readFileSync(file, 'utf8')) as { environmentId: string; size: { cols: number; rows: number }; tiles: string[]; variants: Array<{ id: string; image: string; tiles?: string[] }> };
   const target = artSize(raw.size);
+  if (keepRatio) {
+    for (const image of [...new Set(raw.variants.map((v) => v.image))]) {
+      const { bolge, name } = artName(image);
+      const ref = findIn(path.join(MAP_ROOT, bolge, 'gorsel', 'v2'), [name], ['jpg', 'jpeg', 'png', 'webp']);
+      if (!ref) { console.log(`${name}: harita/${bolge}/gorsel/v2/${name}.jpg yok, atlandı`); continue; }
+      const out = path.join(ROOT, 'public/maps', bolge, 'v2', `${name}.webp`);
+      fs.mkdirSync(path.dirname(out), { recursive: true });
+      const meta = await sharp(ref).metadata();
+      await sharp(ref).resize({ width: target.w, withoutEnlargement: true }).webp({ quality: 80 }).toFile(out);
+      const o = await sharp(out).metadata();
+      console.log(`${name}: ${path.relative(ROOT, ref)} ${meta.width}×${meta.height} → kırpmasız ${o.width}×${o.height} (oran ${((o.width ?? 1) / (o.height ?? 1)).toFixed(3)}) → ${path.relative(ROOT, out)} (${Math.round(fs.statSync(out).size / 1024)} kB; haritaya bağlanmadı)`);
+    }
+    continue;
+  }
   const done = new Set<string>();
   for (const v of raw.variants) {
     const tiles = v.tiles ?? raw.tiles;
