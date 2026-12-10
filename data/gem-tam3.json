@@ -23,7 +23,7 @@
   },
   "omeglet": {
    "can": 0.75,
-   "hasar": 0.8,
+   "hasar": 0.75,
    "isabet": -1,
    "dc": -1
   },
@@ -62,7 +62,7 @@
    "isabet": 1
   },
   "alphyr": {
-   "can": 1.25,
+   "can": 1.4,
    "hasar": 1.25,
    "isabet": 3,
    "dc": 4,
@@ -89,12 +89,16 @@
    "can": 0.75,
    "hasar": 0.75,
    "isabet": -3,
-   "dc": -4,
+   "dc": -3,
    "ac": -4
   },
   "gamlet": {
-   "can": 0.85,
+   "can": 0.9,
    "hasar": 0.9
   }
+ },
+ "gerekce": {
+  "alphyr.can": "1,4 (±%25'i aşar, son çare): Alphanair (Genç) bütün kollar sınırdayken (can/hasar 1,25, isabet +3, DC +4, AC +4) ve Tidal Surge Genç ayarıyla (Recharge 4–6, 4d8, 20 ft) %76; Genç bağı (binici darbesinde Bite) sim-boss'ta binici olmadığından ölçüme girmiyor. Can sırası korunur: 280 ≤ Yetişkin 435'in %85'i.",
+  "alphyr.saldiri": "Tidal Surge Genç ayarı (zar 3d8 → 4d8, alan 15 → 20 ft, Recharge 5 → 4): kullanıcının önerdiği ilk kol; tek başına yetmedi, can 1,4 ile birlikte tutuldu."
  }
 }
