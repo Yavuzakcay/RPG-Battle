@@ -56,10 +56,13 @@ export const registerSummonRider = (key: string, spec: RiderSpec): void => { SUM
 /** `v`: savaşın kural sürümü (Görev MONSTER-BOSS-DENGE: 120 altında değişen katalog bosslarının eski eki; verilmezse güncel). */
 export const riderOf = (monsterId: string | undefined, attackName: string, v?: number): RiderSpec | undefined => {
   if (!monsterId) return undefined;
-  // Görev GEM-TAM Faz 1 (132): 131 ve altında taş ejderhaların eski eki (eski kayıtta eki olmayan saldırı: yok).
+  // Katmanlar eskiden yeniye: 119 ve altında önce MONSTER-BOSS-DENGE'nin eki (GEM-TAM öncesi gibi), sonra GEM-TAM Faz 1'in
+  // 131 ve altı eski eki (eski kayıtta eki olmayan saldırı: yok).
+  const boss = bossDengeRider<RiderSpec>(monsterId, attackName, v);
+  if (boss) return boss;
   const gem = gemTamRider<RiderSpec>(monsterId, attackName, v);
   if (gem !== undefined) return gem ?? undefined;
-  return bossDengeRider<RiderSpec>(monsterId, attackName, v) ?? RIDERS[`${monsterId}:${attackName}`] ?? SUMMON_RIDERS[`${monsterId}:${attackName}`];
+  return RIDERS[`${monsterId}:${attackName}`] ?? SUMMON_RIDERS[`${monsterId}:${attackName}`];
 };
 export const allRiders = () => RIDERS;
 /**

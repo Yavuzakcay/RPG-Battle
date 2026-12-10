@@ -19,6 +19,14 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Test:** `src/data/bossGorsel.test.ts` Delta kaynak adları v2 (veri bilerek değişti); `src/ui/bossFigure.test.ts` listesi ana
   bosslar + Delta.
 
+## BOSS-DENGE-KATMAN: eski katmanların sırası (2026-12-10; kural sürümü ve kayıt sürümü aynı)
+
+`bossDengeRegresyon` alphadrake/gammadrake 119 imzası GEM-TAM-1'den (`f5fceb74`) beri altından farklıydı. Neden veri değişikliği
+değil, katman sırası: GEM-TAM-1'in eski katmanı (`gemTamRider`, `gemTamLegendary`; 131 ve altı, 120'nin dengeli kaydı) saldırı eki ve
+efsanevi eylemde MONSTER-BOSS-DENGE'nin daha eski katmanının (`bossDengeRider`, `bossDengeLegendary`; 119 ve altı) önüne geçiyordu,
+böylece 119 savaşı 120'nin eklerini ve efsanevi eylemlerini okuyordu (kayıt katmanı `create.ts`'te zaten doğru sıradaydı). Karar:
+katmanlar eskiden yeniye okunur (`riders.ts` `riderOf`, `boss.ts` `legendaryOf`: önce bossDenge, sonra gemTam). Altınlar
+değişmedi: eski sürümün davranışı GEM-TAM öncesine döner (`bossDengeRegresyon` 12/12; `gemTamRegresyon` 131 altını aynı).
 ## RENKLI-KADIM-DENGE: SRD renkli/metalik ejderhaların boss ölçümü ve ayarı (2026-12-10; kural ve kayıt sürümü aynı)
 
 - **Ne:** 10 SRD ailesinin (Kara, Mavi, Yeşil, Kızıl, Beyaz; Pirinç, Bronz, Bakır, Altın, Gümüş) 40 ejderhası `data/sim-boss.json`'a
