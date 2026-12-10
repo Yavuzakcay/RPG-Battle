@@ -98,6 +98,19 @@ describe('Delta: yüksekte yarı hasar, dalış', () => {
     expect(up(V - 1, 'deltawyrm', 60)).not.toContain('slashing');
   });
 
+  it('motor yolu: yüksekteki Delta saldırıdan yarı hasar alır (savaşçıda auraResist)', () => {
+    const bow = { label: 'Longbow', attackBonus: 30, damage: '1d8+4', damageType: 'piercing', ranged: true, rangeFt: 150, longFt: 600, spell: false, tag: 'longbow' } as never;
+    const s = field(V, DRAGON('deltawyrm', { fly: 100 }), PC({ weaponOptions: [bow] }), H(4));
+    const up = ok(execute(s, imza, GM, () => 0.5));
+    expect(of(up.state, 'D').auraResist).toContain('piercing');
+    const e1 = ok(execute(up.state, endD, GM, () => 0.5));
+    const hit = ok(execute(e1.state, { type: 'attack', actorId: 'F', targetId: 'D', option: bow } as Command, P1, () => 0.5));
+    const a = hit.events.find((e) => e.type === 'attack_resolved') as Extract<BattleEvent, { type: 'attack_resolved' }>;
+    expect(a.hit).toBe(true);
+    expect(a.damageNote).toBe('resistant');
+    expect(a.appliedDamage).toBe(Math.floor(a.rawDamage / 2));
+  });
+
   it('alçalıp ilk yakın dövüş isabetinde +4d6 ve DEX save ya da Prone (bir kez)', () => {
     const s0 = field(V, DRAGON('deltawyrm', { fly: 100, altitudeFt: 20 }));
     const down = ok(execute(s0, { type: 'vertical_move', actorId: 'D', toFt: 0 }, GM, () => 0.5));

@@ -152,7 +152,9 @@ export function syncAuras(state: BattleState): BattleState {
   const k19On = !!globalRule(state, 'featuresK19');
   const anyLife = Object.values(state.combatants).some((c) => c.effects?.some((e) => e.auraLife) || c.traits?.includes('night-spirit')) || !!state.map?.zones?.some((z) => z.spec?.resist?.length)
     // Kuyruk K73c (sürüm 64+): su altındaki ateş direnci.
-    || (k73cOn(state) && !!state.map && Object.values(state.combatants).some((c) => inWater(state, c)));
+    || (k73cOn(state) && !!state.map && Object.values(state.combatants).some((c) => inWater(state, c)))
+    // Görev GEM-KADIM-DENGE (131+): yüksekteki Delta.
+    || Object.values(state.combatants).some((c) => gemDeltaYari(state, c));
   const anyFate = k19On && Object.values(state.combatants).some((c) => c.traits?.includes('improve-fate'));
   const anyBurst = !!globalRule(state, 'srdK19') && Object.values(state.combatants).some((c) => c.reactions?.some((r) => r.kind === 'burst'));
   let next = state;

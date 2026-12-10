@@ -60,6 +60,9 @@ export function gemSpec(state: Pick<BattleState, 'kuralSurumu'> | undefined, c: 
   return s131 && gemDengeOn(state) ? { ...base, ...s131 } : base;
 }
 
+/** 131+: Omega `tekTur` (Kadim): yalnız imzasıyla kazar (genel `vertical_move` kazısı yok), yapay zekâ kazdığı tur yer altında kalır. */
+export const gemOmegaTekTur = (state: Pick<BattleState, 'kuralSurumu'>, c: Pick<Combatant, 'monsterId'>): boolean => !!gemSpec(state, c)?.tekTur;
+
 /** 131+: Delta yarı hasar irtifasında mı (bütün hasara direnç; `auras.ts` `auraResistOf`). */
 export const gemDeltaYari = (state: Pick<BattleState, 'kuralSurumu'>, c: Combatant): boolean => {
   const s = gemSpec(state, c);
