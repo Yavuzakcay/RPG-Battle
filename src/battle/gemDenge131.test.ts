@@ -11,6 +11,9 @@ import { GEM_DENGE_VERSION } from './gemDengeSurum';
 import { gemFx131, gemFxId, gemSpec, GEM_IMZA_ID } from './gemImzaCore';
 import { abilitiesOf } from './monsterAbilities';
 import { auraResistOf, syncAuras } from './auras';
+import { chooseCommand } from './ai';
+import { freeShapeArea, freeShapeOf } from './freeShape';
+import { spells } from '../data';
 import type { Offset } from '../rules/hex';
 import type { BattleEvent, BattleState, Combatant, Command } from './types';
 
@@ -46,10 +49,24 @@ afterEach(() => setDefaultRuleVersion(CURRENT_RULES));
 describe('GEM-KADIM-DENGE (131): veri katmanı', () => {
   it('s131 yalnız 131+ savaşta birleşir', () => {
     expect(gemSpec({ kuralSurumu: V - 1 }, { monsterId: 'gammawyrm' })).toMatchObject({ auraFt: 60, recharge: 5 });
-    expect(gemSpec({ kuralSurumu: V }, { monsterId: 'gammawyrm' })).toMatchObject({ auraFt: 20, recharge: 6, kalkan: 200 });
+    expect(gemSpec({ kuralSurumu: V }, { monsterId: 'gammawyrm' })).toMatchObject({ auraFt: 20, recharge: 6, kalkan: 10 });
+    expect(gemSpec({ kuralSurumu: V - 1 }, { monsterId: 'gammawyrm' })).toMatchObject({ kalkan: 200 });
+    expect([2, 5, 50, 10]).toEqual(['gamlet', 'gammyr', 'gammadrake', 'gammawyrm'].map((id) => gemSpec({ kuralSurumu: V }, { monsterId: id })?.kalkan));
+    expect(gemSpec({ kuralSurumu: V }, { monsterId: 'sigmawyrm' })).toMatchObject({ yansitma: 0.8, konumGizli: true });
+    expect(gemSpec({ kuralSurumu: V }, { monsterId: 'omegawyrm' })?.canCarpani).toBe(1.6);
+    expect(gemSpec({ kuralSurumu: V }, { monsterId: 'deltawyrm' })).toMatchObject({ canCarpani: 1.3, dalisZar: '4d6' });
+    expect(gemSpec({ kuralSurumu: V - 1 }, { monsterId: 'omegawyrm' })?.canCarpani).toBeUndefined();
     expect(gemSpec({ kuralSurumu: V }, { monsterId: 'omegawyrm' })).toMatchObject({ kazi: 'derin', tekTur: true, zorunlu: true });
     expect(gemSpec({ kuralSurumu: V }, { monsterId: 'omegadrake' })).toMatchObject({ kazi: 'derin' });
     expect(gemSpec({ kuralSurumu: V }, { monsterId: 'omegadrake' })?.tekTur).toBeUndefined();
+  });
+});
+
+describe('Kadim can çarpanı (131)', () => {
+  it('savaş başında bir kez; 130 aynen', () => {
+    const at = (ver: number) => of(startBattle('g131c', 'l-kavurucu-s-cak', [DRAGON('omegawyrm', { hp: 500, maxHp: 500 }), PC()], () => 0.5, { kuralSurumu: ver } as never).state, 'D');
+    expect(at(V)).toMatchObject({ hp: 800, maxHp: 800, gemCan: true });
+    expect(at(V - 1)).toMatchObject({ hp: 500, maxHp: 500 });
   });
 });
 
@@ -154,5 +171,30 @@ describe('Omega Kadim: derin kazı, art arda en çok bir tur', () => {
     const e = ok(execute(field(V - 1, DRAGON('omegawyrm')), endD, GM, () => 0.5));
     expect(hasFx(e.state, 'D', gemFxId('sig', 'D'))).toBe(true);
     expect(of(e.state, 'D').burrowed).toBeFalsy();
+  });
+});
+
+describe('Omega Kadim: yapay zekâ ve yer altı muafiyeti', () => {
+  it('imzayla kazdığı (eylemi kullanılmış) tur yer altında kalır; yüzeye çıkmaz', () => {
+    const s0 = field(V, DRAGON('omegawyrm'));
+    const used = { ...s0, combatants: { ...s0.combatants, D: { ...of(s0, 'D'), economy: { ...of(s0, 'D').economy, action: true } } } };
+    const dug = ok(execute(used, imza, GM, () => 0.5));
+    expect(of(dug.state, 'D').burrowed).toBe(true);
+    const next = chooseCommand(dug.state);
+    expect(next).not.toMatchObject({ type: 'vertical_move', toFt: 0 });
+    // Genel `vertical_move` kazısı yok (yalnız imzayla).
+    expect(execute(s0, { type: 'vertical_move', actorId: 'D', toFt: -5 }, GM, () => 0.5).ok).toBe(false);
+  });
+
+  it('serbest şekilli alan (Fire Storm) yer altındakini kapsamaz (131; 130 kapsıyordu)', () => {
+    const fs = spells.find((s) => s.name === 'Fire Storm');
+    expect(fs).toBeDefined();
+    for (const [ver, want] of [[V, false], [V - 1, true]] as const) {
+      const s = ok(execute(field(ver, DRAGON(ver === V ? 'omegawyrm' : 'omegadrake')), ver === V ? endD : imza, GM, () => 0.5)).state;
+      expect(of(s, 'D').burrowed).toBe(true);
+      const pick = freeShapeArea(s, of(s, 'F'), fs as never, freeShapeOf(s, fs as never) as never, [H(8)]);
+      expect('reached' in pick).toBe(true);
+      expect((pick as { reached: Array<{ c: Combatant }> }).reached.some((r) => r.c.id === 'D')).toBe(want);
+    }
   });
 });

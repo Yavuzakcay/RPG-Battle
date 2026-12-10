@@ -31,7 +31,8 @@
       "zorunlu": true,
       "s131": {
         "kazi": "derin",
-        "tekTur": true
+        "tekTur": true,
+        "canCarpani": 1.6
       }
     },
     "sigmlet": {
@@ -60,7 +61,7 @@
       "yansitma": 0.5,
       "s131": {
         "konumGizli": true,
-        "yansitma": 1.0
+        "yansitma": 0.8
       }
     },
     "deltlet": {
@@ -96,7 +97,8 @@
       "s131": {
         "yariFt": 20,
         "dalisZar": "4d6",
-        "dalisDc": 25
+        "dalisDc": 25,
+        "canCarpani": 1.3
       }
     },
     "gamlet": {
@@ -107,7 +109,7 @@
       "s131": {
         "auraFt": 5,
         "recharge": 6,
-        "kalkan": 10
+        "kalkan": 2
       }
     },
     "gammyr": {
@@ -118,7 +120,7 @@
       "s131": {
         "auraFt": 10,
         "recharge": 6,
-        "kalkan": 25
+        "kalkan": 5
       }
     },
     "gammadrake": {
@@ -140,7 +142,7 @@
       "s131": {
         "auraFt": 20,
         "recharge": 6,
-        "kalkan": 100
+        "kalkan": 10
       }
     }
   },
