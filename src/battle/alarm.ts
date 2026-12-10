@@ -98,7 +98,10 @@ export function alarmEvents(before: BattleState, after: BattleState, events: Bat
   const party = Object.values(after.combatants).filter((c) => c.side === 'party' && !c.civilian && c.hp > 0 && c.pos);
   const sounds = noises(before, after, events, cmd);
   const byId = 'actorId' in cmd ? cmd.actorId : undefined;
+  // Görev KALE-GECE-KAPISI (128): kapı gürültüsü bütün uyuyan/habersiz grupları uyandırır.
+  const gateNoise = events.some((e) => e.type === 'gate_noise');
   for (const g of after.groups.filter(dormant)) {
+    if (gateNoise) { why.set(g.id, { reason: 'kapı gürültüsü', ...(byId ? { byId } : {}) }); continue; }
     for (const id of g.members ?? []) {
       const was = before.combatants[id];
       const m = after.combatants[id];
