@@ -16,7 +16,7 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 3. **Geometri:** flat-top odd-q (`src/rules/hex.ts` ile aynı), dikdörtgen → dörtgen homografisi (Heckbert), ters hit-test önde çizilen
    önce (rampa → yüksek seviye → zemin). Hücre sınıfı yalnız merkezle; %20/%10 kaplama eşikleri Aşama 1B'ye kaldı.
 4. **Boyut kuralı:** ince hex ≈3 ft, v1 sütun/satır × 5/3 yuvarlanır (15×7 → 25×12, 21×11 → 35×18, 31×17 → 52×28; `inceBoyut`).
-   v1 karşılığı yoksa görsel oranından. **⚠ Açık Deniz** 15×8: görev metnindeki "14-16 × 7-8" aralığı uygulandı, 5/3 kuralı değil (onay bekliyor);
+   v1 karşılığı yoksa görsel oranından. **⚠ Açık Deniz** 15×8: görev metnindeki "14-16 × 7-8" aralığı uygulandı, 5/3 kuralı değil (kullanıcı kararı 2026-12-10: 15×8 kalır);
    alt köşeler y 640'ta (kullanıcı kararı 2026-12-10; görev belgesindeki başlangıç dörtgeniyle aynı yükseklik).
 5. **Pilotlar** (hepsi `taslak`, kullanıcı onayına kadar kesin değil): Taht Salonu izometrik (`kale-taht-salonu`, v1 15×7 → 25×12;
    podyum basamakları 1, taht platformu 2, sol merdiven 0→3 ve sağ merdiven 0→2 rampa (üst seviyeler kullanıcı kararı 2026-12-10), sütun, mangal, sandık/masa
