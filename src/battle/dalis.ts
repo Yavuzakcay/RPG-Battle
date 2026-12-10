@@ -7,7 +7,8 @@
  *   (`askReaction`, tetik `dive`; elle zar modunda `NeedReaction`) verip tepkisini harcar ve beceri kontrolü (veride
  *   `beceri`, DC `dc`) atar (olay `dive_grab`). İlk başarı dalışı iptal eder: bonus eylem harcanmış kalır, canavar yüzeyde.
  *   Hepsi başarısızsa (ya da kimse denemezse) canavar `derinlikFt` dalar (`altitude_changed`).
- * - Grappled verilmez (SRD 5.2.1 yakalama boyu sınırı; DECISIONS.md).
+ * - Grappled verilmez (SRD 5.2.1 yakalama boyu sınırı; DECISIONS.md). 129+ (ALPHAZAR-RESTRAINED): başarılı yakalama dalan
+ *   canavara veride `yakalamaDurumu` (Restrained) verir, canavarın sonraki turunun başına dek.
  * Yapay zekâ kararı (`dalisAiCommand`): batıksa turunun başında yüzeye çıkar; yüzeyde eylemini kullandıysa dalar.
  * Saf; zarlar rng'den.
  */
@@ -20,6 +21,7 @@ import { altitudeOf } from './altitude';
 import { fail, finish, type CommandResult } from './common';
 import { hasSwimSpeed } from './deepWater';
 import { dalisSpec, type DalisSpec } from './dalisCore';
+import { timedCondition } from './durations';
 import { finishCheck } from './effectDice';
 import { canReact, reactionUsed } from './reactions';
 import { checkBase } from './ruleVersion';
@@ -80,7 +82,10 @@ export function executeDive(state: BattleState, actor: Combatant, rng: Rng): Com
     const { total, extra } = finishCheck(c, spec.beceri, d.kept, bonus, spec.dc, mode, rng);
     const success = total >= spec.dc;
     events.push({ type: 'dive_grab', actorId: c.id, targetId: actor.id, skill: spec.beceri, d20: d.rolls, total, dc: spec.dc, success, ...(extra.length ? { bonusDice: extra } : {}) });
-    if (success) return finish(state, events);
+    if (success) {
+      if (spec.yakalamaDurumu) events.push(timedCondition(state, actor.id, { condition: spec.yakalamaDurumu, owner: 'target', end: 'turnStart' }, c.id, name));
+      return finish(state, events);
+    }
   }
   events.push({ type: 'altitude_changed', targetId: actor.id, altitudeFt: -spec.derinlikFt, label: 'dalış' });
   return finish(state, events);
