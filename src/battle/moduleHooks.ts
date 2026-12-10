@@ -1,0 +1,36 @@
+/**
+ * Görev KALE-DONGU-DUZELT: döngüsel bileşenin içindeki modüllerin (`sight.ts`, `surfaces.ts`, `ready.ts`) kanca kayıtları
+ * yaprak modülde (çalışma anı içe aktarması yok). Kaydeden modül döngüye ilk giren modüle göre kayıt sahibinden önce
+ * değerlendirilebilir; durum burada olunca "before initialization" (TDZ) olmaz. Kayıt sahibi modüller aynı adları yeniden
+ * dışa aktarır. Bkz. `reactionHooks.ts`.
+ */
+import type { Rng } from '../rules/dice';
+import type { Offset } from '../rules/hex';
+import type { CommandResult } from './common';
+import type { BattleEvent, BattleState, Combatant, Command, MapObject } from './types';
+
+/** Kuyruk K54b: ek "yerini bilir" kancaları (İnfazcı Peşini Bırakmayan; `sight.ts` `knowsWhere`). */
+export type KnowsHook = (state: Pick<BattleState, 'map' | 'kuralSurumu' | 'houseRules'>, observer: Combatant, target: Combatant) => boolean;
+export const KNOWS: KnowsHook[] = [];
+export const registerKnowsWhere = (h: KnowsHook): void => { if (!KNOWS.includes(h)) KNOWS.push(h); };
+
+/** Kuyruk K55: çözücü kaydı (`hexResolver.ts` yüklenince kaydolur; `surfaces.ts` okur). */
+export type ResolverHook = { on: (s: BattleState) => boolean; run: (s: BattleState, element: string, hexes: Offset[], actorId: string, label: string, rng: Rng, damage: number | null, dc: number, serbest?: boolean) => BattleEvent[] };
+/** Büyü salma (iç komut) için komut yürütücüsü: `commands.ts` yüklenirken kaydeder (`ready.ts` okur). */
+export type CastExec = (state: BattleState, cmd: Command, rng: Rng) => CommandResult;
+
+/**
+ * Görev KALE-DONGU-DUZELT: kale gece kapısının nesne koruması (`kaleKapi.ts` yüklenince kaydeder; `objects.ts` okur).
+ * `objects.ts` → `kaleKapi.ts` içe aktarması döngü kuruyordu (KALE-GECE-KAPISI); kayıtla ters bağımlılık.
+ */
+export type GateGuard = {
+  /** Kapı nesnesine hasar işlemez mi (gerekçe kimliği). */
+  shielded: (state: BattleState, obj: MapObject) => string | null;
+  /** Kapı nesnesine saldırılamıyorsa gerekçe metni. */
+  attackProblem: (state: BattleState, obj: MapObject) => string | null;
+};
+
+export const moduleSlots: { resolver: ResolverHook | null; readyCast: CastExec | null; gate: GateGuard | null } = { resolver: null, readyCast: null, gate: null };
+export const registerGateGuard = (g: GateGuard): void => { moduleSlots.gate = g; };
+export const registerResolver = (h: ResolverHook): void => { moduleSlots.resolver = h; };
+export const registerReadyCast = (f: CastExec): void => { moduleSlots.readyCast = f; };

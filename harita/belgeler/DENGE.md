@@ -2,6 +2,68 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: GEM-KADIM-DENGE (2026-12-10, kural sürümü 131) — taş ejderha imzalarının ayarı, önce/sonra
+
+Komut (her satır): `npm run sim:boss -- 100 --boss <kimlik> --partiler k18-fighter,k18-wizard --kol hazırlıklı --zorluk normal`
+(tohum 1–100; senaryo ve parti seviyeleri GEM-BASLANGIC ile aynı). 127 = GEM-BASLANGIC, 130 = GEM-IMZA-HAREKET, 131 = bu görev
+(değerler `data/gem-imza.json` `s131`, DECISIONS GEM-KADIM-DENGE). Hedef Kadim %20 (kabul %15–25). Deltazar'da iki partide birer
+savaş tur sınırına takıldı (z1).
+
+| Hat | Evre | Kimlik | Parti sv. | k18-fighter | k18-wizard | 131 ort. | 130 ort. | 127 ort. | Ort. tur (F / W) |
+|---|---|---|---|---|---|---|---|---|---|
+| Sigma | Yavru | `sigmlet` | 7 | 67% | 61% | **64%** | 66% | 97% | 5,9 / 6,3 |
+| Sigma | Genç | `sigmyr` | 12 | 99% | 100% | **100%** | 100% | 100% | 3,9 / 4,0 |
+| Sigma | Yetişkin | `sigmadrake` | 15 | 57% | 60% | **58%** | 63% | 98% | 9,1 / 9,2 |
+| Sigma | Kadim | `sigmawyrm` | 20 | 18% | 13% | **16%** | 54% | 99% | 10,8 / 10,9 |
+| Omega | Yavru | `omeglet` | 7 | 67% | 68% | **68%** | 68% | 97% | 8,9 / 9,0 |
+| Omega | Genç | `omegyr` | 12 | 100% | 100% | **100%** | 100% | 100% | 6,2 / 6,4 |
+| Omega | Yetişkin | `omegadrake` | 15 | 16% | 22% | **19%** | 28% | 92% | 13,1 / 12,7 |
+| Omega | Kadim | `omegawyrm` | 20 | 22% | 14% | **18%** | 87% | 98% | 18,4 / 17,9 |
+| Delta | Yavru | `deltlet` | 7 | 99% | 100% | **100%** | 100% | 100% | 3,9 / 3,8 |
+| Delta | Genç | `deltyr` | 12 | 99% | 100% | **100%** | 100% | 100% | 6,4 / 6,4 |
+| Delta | Yetişkin | `deltadrake` | 15 | 56% | 60% | **58%** | 89% | 83% | 10,6 / 10,8 |
+| Delta | Kadim | `deltawyrm` | 20 | 19% | 14% | **16%** | 84% | 84% | 17,4 / 17,1 |
+| Gamma | Yavru | `gamlet` | 5 | 44% | 45% | **44%** | 14% | 64% | 8,6 / 8,9 |
+| Gamma | Genç | `gammyr` | 10 | 48% | 45% | **46%** | 13% | 92% | 9,1 / 9,2 |
+| Gamma | Yetişkin | `gammadrake` | 15 | 50% | 52% | **51%** | 18% | 88% | 10,1 / 10,3 |
+| Gamma | Kadim | `gammawyrm` | 20 | 19% | 12% | **16%** | 1% | 55% | 11,3 / 11,7 |
+
+Ayar adımları (20 tohum, iki parti ortalaması; Gammazar son adım 40 tohum):
+
+| Ayar | Denenen → sonuç |
+|---|---|
+| Gamma aura 5/10/15/20 ft + Recharge 6 (kalkan 130) | Yavru %22, Genç %25, Yetişkin %38, Kadim %3 |
+| Gamma kalkan 10/25/50/100 | Yavru %35, Genç %33, Yetişkin %38, Kadim %0 |
+| Gamma Kadim kalkan | 0 → %22,5; 10 → %14 (40 t.); 20 → %11,5 (40 t.); 30 → %2,5; 50 → %2,5 |
+| Gamma Yetişkin kalkan | 10 → %67,5; 20 → %52,5; 25 → %52,5; 50 → %38 (100 tohumda %51) |
+| Gamma Yavru / Genç kalkan | Yavru 5 → %45, 2 → %45; Genç 10 → %40, 5 → %45 |
+| Sigma konum gizleme (yansıtma 130) | Yavru %70, Genç %98, Yetişkin %63, Kadim %52 |
+| Sigmazar yansıtma oranı | 0,65 → %33; 0,75 → %30; 0,8 → %15; 0,85 → %12,5; 0,9 → %10; 1,0 → %3 |
+| Delta yarı hasar + dalış (düzeltilmiş motor) | Yavru %100, Genç %100, Yetişkin %50, Kadim %38 |
+| Deltazar dalış zarı | 4d6 %38; 6d6 %43; 8d6 %35 (etkisi gürültü içinde) |
+| Deltazar can çarpanı (4d6) | 1,2 → %25; 1,3 → %22,5; 1,35 → %20 |
+| Omega Kadim derin + tek tur (yapay zekâ düzeltmesi sonrası) | Kadim %85 |
+| Omegazar can çarpanı | 1,5 → %28; 1,6 → %22,5; 1,75 → %7,5; 2,0 → %0 |
+
+Okuma:
+- **Kadim %20:** dört hat da kabul aralığında (Sigma %16, Omega %18, Delta %16, Gamma %16); hepsi alt yarıda (iki parti farkı:
+  fighter partisi her hatta büyücüden 5–7 puan yüksek).
+- **Etki sırası:** Gamma'da asıl etken kalkan canı (aura yarıçapı + Recharge 6 Kadim'i %1 → %3'e taşıdı, kalkan 200 → 10 %16'ya);
+  Sigma'da yansıtma oranı (konum gizleme Kadim'de %54 → %52, ölçülmeyecek kadar küçük: yapay zekâ Sigma her turunda saldırdığından
+  partinin turunda yeri açık); Delta'da yarı hasar Yetişkin'i %89 → %58, Kadim'i %84 → %38'e indirdi, dalış zarı gürültü içinde,
+  kalanı can çarpanı 1,3; Omega Kadim'de derin kazı + tek tur %87 → %85 (yalnız), can çarpanı 1,6 ile %18.
+- **Evre eğrisi (Yavru > Genç > Yetişkin > Kadim beklenir) bozuk, düzeltilmedi (kullanıcı kararı):**
+  - Sigma 64 / **100** / 58 / 16 ve Omega 68 / **100** / 19 / 18: Genç (sv. 12) Yavru'dan (sv. 7) kolay; 130'da da öyleydi
+    (parti seviyesi sıçraması imzadan büyük). Omega Yetişkin ≈ Kadim.
+  - Delta 100 / 100 / 58 / 16: Yavru ve Genç hep kazanılıyor (sıra korunuyor ama eğri düz).
+  - Gamma **44 / 46 / 51** / 16: Yavru < Genç < Yetişkin, ters. Yavru ~%80, Genç ~%60 hedefine imza ayarıyla ulaşılamıyor:
+    imzasız 127'de Yavru %64; Yavru/Genç kalkanı 2/5'e inince de %45 civarı (kalan fark iyileştirme engeli aurası ve stat bloğu).
+- **Omega Yetişkin %28 → %19 (değeri değişmedi):** 131'de kapanan K73c açığı: 130'da parti yapay zekâsı yerdeki eşyayı (düşen silah)
+  yer altındaki Omega'ya fırlatıyordu. Aynı kod, 100 tohum fighter: `--kural-surumu 130` %27, 131 %16; Fire Storm kapısı kaldırılınca
+  da %17; 130/131 olay akışının ilk ayrıldığı adım parti üyesinin `object_use` `throw`'u.
+- **Delta Yetişkin %89 → %58:** yarı hasar eşiği (20 ft) bütün evrelerde aynı; Yetişkin 40 ft'e yükseldiği için etkilendi (Genç
+  20 ft'te de etkilenir ama sv. 12 partisine karşı yine %100; Yavru 10 ft'te etkilenmez).
+
 ## Not: GEM-IMZA-HAREKET (2026-12-10, kural sürümü 130) — Sigma, Omega, Delta, Gamma imzaları önce/sonra (ayar yok)
 
 Komut (her satır): `npm run sim:boss -- 100 --boss <kimlik> --partiler k18-fighter,k18-wizard --kol hazırlıklı --zorluk normal`

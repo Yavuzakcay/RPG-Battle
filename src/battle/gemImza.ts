@@ -20,13 +20,16 @@
 import { isIncapacitated } from '../rules/conditions';
 import { altitudeCapFt, altitudeOf, verticalCellProblem } from './altitude';
 import { BURROW_DEPTH_FT, diggable, isBurrowed } from './burrow';
-import { damageEffect } from './maprules';
+import { damageEffect, saveEffect } from './maprules';
+import { gap3D } from './adjacency';
+import { gemDengeOn } from './gemDengeSurum';
 import { flySpeed, isAirborne } from './flight';
-import { gemFxId, gemImzaName, gemSpec, GEM_IMZA_ID, type GemImzaSpec } from './gemImzaCore';
+import { gemFx131, gemFxId, gemImzaName, gemSpec, GEM_IMZA_ID, type GemImzaSpec } from './gemImzaCore';
 import { gemImzaOn } from './gemImzaSurum';
 import { applyEvents } from './reduce';
 import { registerCommandEnd } from './turnHooks';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant, Command } from './types';
+import type { Rng } from '../rules/dice';
 
 export { gemSpec };
 
@@ -45,6 +48,8 @@ export function gemImzaProblem(state: BattleState, actor: Combatant): string | n
       if (isBurrowed(state, actor) || hasFx(actor, gemFxId('sig', actor.id))) return 'Zaten toprağın altında.';
       if (isAirborne(actor) || altitudeOf(actor) !== 0) return 'Yerde değil.';
       if (!diggable(state, actor.pos)) return 'Bu zemin kazılamaz (taş, döşeme, su ya da engel).';
+      // Görev GEM-KADIM-DENGE (131+, `tekTur`): yer altından çıktığı turun sonuna dek yeniden kazamaz (bir tur yüzeyde).
+      if (spec.tekTur && hasFx(actor, gemFx131('yorgun', actor.id))) return 'Bu tur yüzeyde kalmalı (art arda en çok bir tur yer altında).';
       if (spec.kazi === 'derin') return verticalCellProblem(state, actor, 0, -BURROW_DEPTH_FT);
       return null;
     case 'sigma':
@@ -71,7 +76,9 @@ export function gemImzaEvents(state: BattleState, actor: Combatant): BattleEvent
     ({ type: 'effect_added', targetId: actor.id, effect: { id: gemFxId(kind, actor.id), name, sourceId: actor.id, ...rest } as ActiveEffect });
   switch (spec.hat) {
     case 'omega':
-      return spec.kazi === 'derin' ? [burrowEvent(actor)] : [fx('sig', { resist: ALL_DAMAGE, untilOwnTurnStart: true, until: state.round + 2, icon: '⛏' })];
+      // 131+ `tekTur`: kazdığı tur işareti (sonraki kendi tur başında biter; o turun sonunda hâlâ yer altındaysa yüzeye çıkar).
+      return spec.kazi === 'derin' ? [burrowEvent(actor), ...(spec.tekTur ? [marker(state, actor, 'kazdi', 'Kazdı')] : [])]
+        : [fx('sig', { resist: ALL_DAMAGE, untilOwnTurnStart: true, until: state.round + 2, icon: '⛏' })];
     case 'sigma':
       return [fx('gorunmez', { grants: ['Invisible'], until: state.round + 100000, icon: '💠' })];
     case 'delta': {
@@ -82,6 +89,12 @@ export function gemImzaEvents(state: BattleState, actor: Combatant): BattleEvent
       return [fx('kalkan', { gemKalkan: spec.kalkan ?? 0, untilOwnTurnStart: true, until: state.round + 2, icon: '🛡' })];
   }
 }
+
+/** 131+ işaret etkisi (sahibinin sonraki tur başında biter). */
+const marker = (state: Pick<BattleState, 'round'>, c: Combatant, kind: 'acik' | 'dalis' | 'kazdi' | 'yorgun', name: string, icon?: string): BattleEvent =>
+  ({ type: 'effect_added', targetId: c.id, effect: { id: gemFx131(kind, c.id), name, sourceId: c.id, untilOwnTurnStart: true, until: state.round + 2, ...(icon ? { icon } : {}) } as ActiveEffect });
+const surfaceEvent = (c: Combatant): BattleEvent =>
+  ({ type: 'altitude_changed', targetId: c.id, altitudeFt: 0, label: 'yüzeye çıktı (bir turdan uzun yer altında kalamaz)', cost: 0, byId: c.id, gentle: false });
 
 const burrowEvent = (actor: Combatant): BattleEvent =>
   ({ type: 'altitude_changed', targetId: actor.id, altitudeFt: -BURROW_DEPTH_FT, label: 'kazarak yer altına indi', cost: 0, byId: actor.id, gentle: false, burrow: true });
@@ -121,7 +134,7 @@ const typeOf = (e: BattleEvent): string | undefined => {
 };
 const pool = (c: Combatant | undefined): number => (c ? c.hp + (c.tempHp ?? 0) : 0);
 
-registerCommandEnd((before, next, events, cmd) => {
+registerCommandEnd((before, next, events, cmd, rng) => {
   const apply = (s: BattleState, e: BattleEvent[]): BattleState => (e.length ? applyEvents(s, e) : s);
   if (!gemImzaOn(next)) return [];
   const sigmas = Object.values(before.combatants).filter((c) => gemSpec(next, c)?.hat === 'sigma');
@@ -153,6 +166,7 @@ registerCommandEnd((before, next, events, cmd) => {
       if (c && c.hp <= half(c) && hasFx(c, id)) out.push({ type: 'effect_ended', targetId: s.id, effectId: id, name: gemImzaName('sigma').tr, reason: 'expired' });
     }
   }
+  if (gemDengeOn(next)) out.push(...dengeEvents(before, apply(next, out), events, cmd, rng));
   // Omega Kadim (`zorunlu`): kendi turunu yüzeyde (ya da sığ kazısı bitmiş) bitirince kendiliğinden yeniden kazar (bonus eylemsiz).
   if (cmd.type === 'end_turn') {
     const o = apply(next, out).combatants[cmd.actorId];
@@ -162,3 +176,55 @@ registerCommandEnd((before, next, events, cmd) => {
   }
   return out;
 });
+
+// ------------------------------------------------------------------ Görev GEM-KADIM-DENGE (131+)
+
+const actorOf = (cmd: Command): string | undefined => ('actorId' in cmd && typeof cmd.actorId === 'string' ? cmd.actorId : undefined);
+/** Olayın sahibi saldırdı ya da alan/büyü kullandı mı (Sigma'nın yerini açar). */
+const offensive = (e: BattleEvent, id: string): boolean =>
+  (e.type === 'attack_resolved' || e.type === 'area_used' || e.type === 'spell_cast') && e.actorId === id;
+
+/**
+ * Komut sonu (131+): Sigma'nın yeri saldırı/nefes/büyüden sonra sonraki kendi turuna dek açık; Delta'nın alçalması dalış işareti
+ * ve dalıştan sonraki ilk yakın dövüş isabetinde ek hasar + DEX save ya da Prone; Omega `tekTur`: yer altından çıkınca o tur
+ * yeniden kazamaz, yer altında başladığı turu yer altında bitirirse yüzeye çıkar. `cur`: bu komutun olaylarından sonraki durum.
+ */
+function dengeEvents(before: BattleState, cur: BattleState, events: BattleEvent[], cmd: Command, rng: Rng): BattleEvent[] {
+  const out: BattleEvent[] = [];
+  const id = actorOf(cmd);
+  const a = id ? cur.combatants[id] : undefined;
+  const spec = a ? gemSpec(cur, a) : undefined;
+  // Sigma: görünmezken saldırdı ya da nefes verdi → yeri açık.
+  if (a && spec?.konumGizli && hasFx(a, gemFxId('gorunmez', a.id)) && !hasFx(a, gemFx131('acik', a.id)) && events.some((e) => offensive(e, a.id))) {
+    out.push(marker(cur, a, 'acik', 'Yeri açık', '👁'));
+  }
+  // Delta: kendi alçalması (havadan yere) dalış işareti; işaretliyken ilk yakın dövüş isabeti.
+  if (a && spec?.hat === 'delta' && spec.dalisZar) {
+    const b = before.combatants[a.id];
+    const fell = cmd.type === 'vertical_move' && (b?.altitudeFt ?? 0) > 0 && (a.altitudeFt ?? 0) <= 0;
+    const marked = hasFx(a, gemFx131('dalis', a.id));
+    if (fell && !marked) out.push(marker(cur, a, 'dalis', 'Dalış', '🦅'));
+    const hit = marked ? events.find((e): e is Extract<BattleEvent, { type: 'attack_resolved' }> => e.type === 'attack_resolved' && e.actorId === a.id && e.hit
+      && !e.opportunity && !!cur.combatants[e.targetId] && gap3D(cur, a, cur.combatants[e.targetId] as Combatant) <= 2) : undefined;
+    const t = hit ? cur.combatants[hit.targetId] : undefined;
+    if (hit && t) {
+      out.push({ type: 'effect_ended', targetId: a.id, effectId: gemFx131('dalis', a.id), name: 'Dalış', reason: 'expired' });
+      if (t.hp > 0) out.push(damageEffect(t, 'gemDalis', `${a.name}: Dalış (${spec.dalisZar})`, { dice: spec.dalisZar, type: 'bludgeoning' }, rng));
+      const t2 = applyEvents(cur, out).combatants[t.id];
+      if (t2 && t2.hp > 0 && !t2.conditions.includes('Prone')) out.push(saveEffect(t2, 'gemDalis', `${a.name}: Dalış, yere çarpma`, 'dex', spec.dalisDc ?? 10, rng, { onFailCondition: 'Prone' }));
+    }
+  }
+  // Omega `tekTur`.
+  for (const o of Object.values(cur.combatants)) {
+    const s = gemSpec(cur, o);
+    if (s?.hat !== 'omega' || !s.tekTur || o.hp <= 0 || !o.pos) continue;
+    const was = before.combatants[o.id];
+    if (was?.burrowed && !o.burrowed && !hasFx(o, gemFx131('yorgun', o.id))) out.push(marker(cur, o, 'yorgun', 'Yüzeyde kalmalı', '⏳'));
+  }
+  if (cmd.type === 'end_turn' && a && spec?.hat === 'omega' && spec.tekTur && a.burrowed && !hasFx(a, gemFx131('kazdi', a.id))
+    && verticalCellProblem(cur, a, -BURROW_DEPTH_FT, 0) === null) {
+    out.push(surfaceEvent(a));
+    if (!hasFx(a, gemFx131('yorgun', a.id))) out.push(marker(cur, a, 'yorgun', 'Yüzeyde kalmalı', '⏳'));
+  }
+  return out;
+}

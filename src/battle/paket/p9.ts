@@ -12,7 +12,8 @@
 import { ruleVersion } from '../ruleVersion';
 import { adjacentFt, hexToFt } from '../../rules/hexScale';
 import { gap64 } from '../adjacency';
-import { canReact, reactionUsed, registerAfterAttack, registerCastHook, strikeApi } from '../reactions';
+import { canReact, reactionUsed, strikeApi } from '../reactions';
+import { registerAfterAttack, registerCastHook } from '../reactionHooks';
 import { registerAfterOpportunity, registerCommandEnd, registerTurnStart } from '../turnHooks';
 import { applyEvents, speedHexes } from '../reduce';
 import { hitEffect } from '../maprules';
