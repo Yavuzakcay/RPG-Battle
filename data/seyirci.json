@@ -1,5 +1,5 @@
 {
- "not": "ARENA-SEYIRCI (yalnız görünüm; kural ve kayıt sürümü değişmez). `sayfalar`: kesim girişi (`node scripts/seyirci-kesim.mjs`): 4×8 macenta sayfa, satır = karakter (ön ve arka sayfada aynı satır aynı karakter), kolon = tezahürat karesi (1 kollar aşağı, 2 yarım yumruk, 3 kollar yukarı, 4 tek yumruk) → public/sprites/arena-seyirci/<sayfa>-<yon>.webp atlası + data/sprite-esleme.json `seyirci` (kare kimliği <sayfa>-<yon>-<satir>-<kare>). `tribunler.<anahtar>`: haritanın `seyirci` alanının biçimi (harita JSON'una aynen gömülebilir; varyant ya da harita `\"seyirci\": \"<anahtar>\"` ile de bağlanır): tribün poligonları KAYNAK GÖRSELİN piksel koordinatlarında (ızgaradan bağımsız; altıgen indeksi yok), oyundaki görsele ortadan kırpma (cover) oranıyla eşlenir. Poligonda `bakis`: on (uzak tribün, yüzü dönük), arka (yakın tribün, sırtı dönük), sol/sag (yan tribün: ön ya da arka kare, `ayar.bakislar` aynası ve kayması, yaklaşık yan); `yogunluk`: 10 000 px² başına seyirci. `haric`: seyirci konmayan alanlar (tünel ağızları). `kesin: false` = taslak, önizleme onay bekliyor (harita/dag/onizleme/arena-seyirci.png). `ayar.boyPx`: [görselin üst kenarında, alt kenarında] seyirci boyu (kaynak px; uzak küçük, yakın büyük), `enCokAnimasyonlu`: döngüde oynayan en çok seyirci (kalanı tek sabit kare), `kareMs`: kare süresi, `tohum`: yerleşim tohumu (aynı harita aynı seyirci).",
+ "not": "ARENA-SEYIRCI (yalnız görünüm; kural ve kayıt sürümü değişmez). `sayfalar`: kesim girişi (`node scripts/seyirci-kesim.mjs`): 4×8 macenta sayfa, satır = karakter (ön ve arka sayfada aynı satır aynı karakter), kolon = tezahürat karesi (1 kollar aşağı, 2 yarım yumruk, 3 kollar yukarı, 4 tek yumruk) → public/sprites/arena-seyirci/<sayfa>-<yon>.webp atlası + data/sprite-esleme.json `seyirci` (kare kimliği <sayfa>-<yon>-<satir>-<kare>). `tribunler.<anahtar>`: haritanın `seyirci` alanının biçimi (harita JSON'una aynen gömülebilir; varyant ya da harita `\"seyirci\": \"<anahtar>\"` ile de bağlanır): tribün poligonları KAYNAK GÖRSELİN piksel koordinatlarında (ızgaradan bağımsız; altıgen indeksi yok), oyundaki görsele ortadan kırpma (cover) oranıyla eşlenir. Poligonda `bakis`: on (uzak tribün, yüzü dönük), arka (yakın tribün, sırtı dönük), sol/sag (yan tribün: `ayar.bakislar` aynası ve kayması, yaklaşık yan); ön/arka KARESİ poligondan değil konumdan: ayak `merkez`in (arena ortası, kaynak px) `ayar.yonEsikPx` altındaysa arka (sırtı kameraya), üstündeyse ön, arada `ayar.yanYon`; `yogunluk`: 10 000 px² başına seyirci. `haric`: seyirci konmayan alanlar (tünel ağızları). `kesin: false` = taslak, önizleme onay bekliyor (harita/dag/onizleme/arena-seyirci.png). `ayar.boyPx`: [görselin üst kenarında, alt kenarında] seyirci boyu (kaynak px; uzak küçük, yakın büyük), `enCokAnimasyonlu`: döngüde oynayan en çok seyirci (kalanı tek sabit kare), `kareMs`: kare süresi, `tohum`: yerleşim tohumu (aynı harita aynı seyirci), `icCekme`: ayak noktası merkezden dışa ışında dış kenara en az tribün kalınlığının bu oranı kadar uzak (dış duvar tepesine basmaz); merkezin üstündeki tribünde başın tepesi de poligonda (dış duvar çizgisini aşmaz). Çıpa sprite'ın alt ortası.",
  "ayar": {
   "enCokAnimasyonlu": 40,
   "enCokSeyirci": 360,
@@ -7,23 +7,20 @@
   "kareMs": 220,
   "tohum": "seyirci",
   "bakislar": {
-   "on": {
-    "yonler": ["on"]
-   },
-   "arka": {
-    "yonler": ["arka"]
-   },
+   "on": {},
+   "arka": {},
    "sol": {
-    "yonler": ["on", "arka"],
     "ayna": true,
     "kaydir": -0.08
    },
    "sag": {
-    "yonler": ["on", "arka"],
     "ayna": false,
     "kaydir": 0.08
    }
-  }
+  },
+  "yonEsikPx": 120,
+  "yanYon": "on",
+  "icCekme": 0.14
  },
  "sayfalar": [
   {
@@ -73,6 +70,7 @@
   "dag-arena": {
    "gorsel": "assets-ham/harita-v2/dag/dag-arena-v3-kum-desenli.jpg",
    "boyut": [2480, 1664],
+   "merkez": [1236, 800],
    "kesin": false,
    "onizleme": "harita/dag/onizleme/arena-seyirci.png",
    "poligonlar": [
