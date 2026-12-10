@@ -44,6 +44,7 @@
     "esya-ikon:rapor": "vite-node scripts/esya-ikon-rapor.ts",
     "glif": "node scripts/glif.mjs",
     "sprite-ice": "node scripts/sprite-ice.mjs",
+    "seyirci-kesim": "node scripts/seyirci-kesim.mjs",
     "acilis": "node scripts/acilis.mjs",
     "son-video": "node scripts/son-video.mjs",
     "soy-maske": "vite-node scripts/soy-maske.ts",
