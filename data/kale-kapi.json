@@ -1,0 +1,41 @@
+{
+  "note": "Görev KALE-GECE-KAPISI (kural sürümü 128; src/battle/kaleKapi.ts, DECISIONS.md). Kale gece kapısının 4 kademesi: 1 köprü kalkık + iki zincir, 2 köprü inik + kepenk inik, 3 kepenk yukarıda + çift kanat kapı kapalı, 4 açık. Haritadan bağımsız: haritanın varyantında `kapiGecidi` kuralı ve haritanın nesneleri (gate_chain, gate_bridge, gate_portcullis, gate_door) yeter. `nesneler`: kapının nesne türleri (data/nesneler.json türlerine yüklemede eklenir; AC/HP: zincir görev kararı AC 15 / 15 HP, kapı SRD büyük demir kaplı kapı = mevcut `gate` türü AC 19 / HP 27, kepenk ve köprü saldırılmaz). `yalnizHasar`: zincir yalnız bu türlerden hasar alır (kesici, ateş, yıldırım, soğuk; bağışıklık/zayıflık yok). `tutma`: köprüyü tutma (Athletics, DC 15, en çok 3 tutan; tutan başına (dc − max(zarTabani, toplam)) d6 ezilme, toplam ≥ dc ise 0, üst sınır yok; bölüşme `kendi-bolu-sayi`: her tutan kendi zarını atar, kendi hasarı tutan sayısına bölünür, yukarı yuvarlanır). `kepenk`: kaldırma (Athletics toplamı; aralıklar toplamın, ham zarın değil; tur başına bir deneme). `kilit`: kilit açma (Thieves' Tools, mevcut TE99 kilit açma; DC 15, 3 başarısızlıkta kilit bozulur, yalnız kırılır; bozulma gürültü değil). `savunma`: gürültüden kapı açılana ya da kırılana dek her tur başında sur savunucuları (`ok`: savunucu başına bir saldırı, kapı bölgesindeki parti üyelerinden birine; `yag`: kapı önü altıgenlerinde alan, save ile yarı); ilk sürüm değerleri, denge turunda ayarlanacak. Savunma yalnız ayakta düşman varken.",
+  "nesneler": {
+    "gate_chain": { "tr": "Köprü zinciri", "en": "Drawbridge chain", "ac": 15, "hp": 15, "material": "iron", "size": "Medium", "icon": "⛓", "aiRisk": 0,
+      "yalnizHasar": ["slashing", "fire", "lightning", "cold"],
+      "terrain": { "movement": "normal", "cover": 0, "blocksSight": false } },
+    "gate_bridge": { "tr": "Asma köprü", "en": "Drawbridge", "ac": 15, "hp": 27, "material": "wood", "size": "Large", "icon": "🌉", "aiRisk": 0, "saldirilmaz": true,
+      "defaultState": "closed",
+      "terrain": { "movement": "normal", "cover": 0, "blocksSight": false } },
+    "gate_portcullis": { "tr": "Kepenk", "en": "Portcullis", "ac": 19, "hp": 27, "material": "iron", "size": "Large", "icon": "▦", "aiRisk": 0, "saldirilmaz": true,
+      "defaultState": "closed",
+      "terrain": { "movement": "blocked", "cover": 2, "blocksSight": false },
+      "states": {
+        "open": { "movement": "normal", "cover": 0, "blocksSight": false },
+        "closed": { "movement": "blocked", "cover": 2, "blocksSight": false }
+      } },
+    "gate_door": { "tr": "Çift kanatlı kale kapısı", "en": "Double castle gate", "ac": 19, "hp": 27, "material": "iron", "size": "Large", "icon": "⛩", "aiRisk": 0, "yukseklikFt": 15,
+      "defaultState": "locked",
+      "terrain": { "movement": "blocked", "cover": 0, "blocksSight": true },
+      "states": {
+        "open": { "movement": "normal", "cover": 0, "blocksSight": false },
+        "closed": { "movement": "blocked", "cover": 0, "blocksSight": true },
+        "locked": { "movement": "blocked", "cover": 0, "blocksSight": true }
+      } }
+  },
+  "kopruZemini": "p",
+  "tutma": { "beceri": "athletics", "dc": 15, "enCok": 3, "zarTabani": 0, "zar": 6, "hasarTuru": "bludgeoning", "bolusme": "kendi-bolu-sayi" },
+  "kepenk": {
+    "beceri": "athletics",
+    "araliklar": [
+      { "enCok": 10, "sonuc": "kalkmaz" },
+      { "enCok": 15, "sonuc": "sesli" },
+      { "enCok": 9999, "sonuc": "sessiz" }
+    ]
+  },
+  "kilit": { "dc": 15, "enCokBasarisiz": 3 },
+  "savunma": {
+    "ok": { "savunucu": 2, "saldiri": 4, "hasar": "1d8+2", "tur": "piercing" },
+    "yag": { "yetenek": "dex", "dc": 13, "hasar": "2d10", "tur": "fire", "yari": true }
+  }
+}

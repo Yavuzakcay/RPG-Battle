@@ -662,6 +662,25 @@ const tr = {
       links: 'Haber gider', none: 'Bu haritada grup yok.', alarm: (g: string) => `Game Master: ${g} grubunu alarmla`,
     },
   },
+  /** Görev KALE-GECE-KAPISI (kural sürümü 128): kale gece kapısı. */
+  kapi: {
+    stage: { 1: 'Köprü kalkık', 2: 'Köprü inik, kepenk inik', 3: 'Kepenk kalkık, kapı kapalı', 4: 'Kapı açık' } as Record<number, string>,
+    title: (stage: string) => `Kale kapısı: ${stage}`,
+    gmOpen: 'Game Master: kapının sıradaki kademesini aç (sessiz)',
+    lift: 'Kepenği kaldır', pick: 'Kilit aç', catch: 'Köprüyü tut', uncatch: 'Köprüyü tutmaktan vazgeç',
+    why: { tried: 'Bu tur kepengi zaten denedi.', broken: 'Kilit bozuldu: kapı artık yalnız kırılır.', tools: "Kilit açmak için Thieves' Tools gerekir." } as Record<string, string>,
+    reason: { gm: 'Game Master', kopru: 'köprü düştü', zincir: 'zincir koptu, köprü eğildi', kepenk: 'kepenk', kilit: 'kilit açıldı', kirma: 'kapı kırıldı' } as Record<string, string>,
+    outcome: { kalkmaz: 'kalkmadı', sesli: 'gıcırdayarak kalktı', sessiz: 'sessizce kalktı', basarili: 'açıldı', basarisiz: 'açılamadı' } as Record<string, string>,
+    log: {
+      stage: (stage: string, reason: string, by: string) => `Kale kapısı: ${stage} (${reason}${by ? `: ${by}` : ''}).`,
+      tilted: (by: string) => `Bir zincir koptu, asma köprü eğildi${by ? ` (${by})` : ''}.`,
+      lift: (who: string, total: number, outcome: string) => `${who} kepengi kaldırmayı denedi: ${total}, kepenk ${outcome}.`,
+      pick: (who: string, total: number, dc: number, outcome: string, fails: number, broken: boolean) =>
+        `${who} kilidi açmayı denedi: ${total} / DC ${dc}, kilit ${outcome}${outcome === 'açılamadı' ? ` (${fails}. başarısızlık)` : ''}${broken ? '; kilit bozuldu, kapı yalnız kırılır' : ''}.`,
+      noise: () => 'Kapıda gürültü! Alarm verildi, gizlenenler göründü, surdakiler ok ve kızgın yağla savunuyor.',
+      catchers: (names: string) => (names ? `Köprüyü tutmaya hazır: ${names}.` : 'Köprüyü tutmaya hazır kimse yok.'),
+    },
+  },
   seruven: {
     world: {
       open: 'Dünya haritası', title: 'Dünya haritası', close: 'Kapat', zoomIn: 'Yakınlaştır', zoomOut: 'Uzaklaştır', fit: 'Bütün harita',

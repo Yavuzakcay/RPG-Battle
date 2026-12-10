@@ -42,6 +42,13 @@ export function damageEffects(
   const stone = stoneEnduranceFx(target, applied, rng);
   if (stone) { effects.push(stone); applied -= stone.amount; }
   else for (const h of REDUCE_HOOKS) { const r = h(target, applied, rng); if (r) { effects.push(r); applied -= r.amount; break; } }
+  // Görev GEM-IMZA-HAREKET (130+; yalnız 130+ savaşta kurulan etki): Gamma kuvvet kalkanı geçici HP'den önce emer.
+  const shield = applied > 0 ? (target.effects ?? []).find((e) => (e.gemKalkan ?? 0) > 0) : undefined;
+  if (shield) {
+    const amount = Math.min(applied, shield.gemKalkan ?? 0);
+    effects.push({ kind: 'gem_kalkan', effectId: shield.id, amount, left: (shield.gemKalkan ?? 0) - amount });
+    applied -= amount;
+  }
   // Geçici HP önce harcanır (Heroism; Görev R2). Konsantrasyon DC'si alınan hasarın tamamıyla.
   const temp = Math.min(target.tempHp ?? 0, applied);
   if (temp > 0) effects.push({ kind: 'temp_absorbed', amount: temp, left: (target.tempHp ?? 0) - temp });

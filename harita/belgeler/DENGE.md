@@ -2,6 +2,161 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: GEM-IMZA-HAREKET (2026-12-10, kural sürümü 130) — Sigma, Omega, Delta, Gamma imzaları önce/sonra (ayar yok)
+
+Komut (her satır): `npm run sim:boss -- 100 --boss <kimlik> --partiler k18-fighter,k18-wizard --kol hazırlıklı --zorluk normal`
+(tohum 1–100; senaryolar ve parti seviyeleri GEM-BASLANGIC ile aynı). "Önce" = GEM-BASLANGIC ölçümü (127, aynı komut);
+"sonra" = 130. Zaman aşımı yok. Bu görevde düşman listesi ve imza sayıları **ayarlanmadı**; Kadim %20 hedefi ve evrelerin
+düzeltmesi GEM-KADIM-DENGE'ye kalır.
+
+| Hat | Evre | Kimlik | Parti sv. | k18-fighter | k18-wizard | Sonra ort. | Önce ort. (127) | Ort. tur (F / W) | Durum |
+|---|---|---|---|---|---|---|---|---|---|
+| Sigma | Yavru | `sigmlet` | 7 | 67% | 64% | **66%** | 97% | 6,0 / 6,2 | aralıkta |
+| Sigma | Genç | `sigmyr` | 12 | 99% | 100% | **100%** | 100% | 3,9 / 4,0 | kolay |
+| Sigma | Yetişkin | `sigmadrake` | 15 | 62% | 64% | **63%** | 98% | 9,2 / 9,3 | aralıkta |
+| Sigma | Kadim | `sigmawyrm` | 20 | 53% | 54% | **54%** | 99% | 10,4 / 10,7 | hedef %20'nin üstünde |
+| Omega | Yavru | `omeglet` | 7 | 67% | 68% | **68%** | 97% | 8,9 / 9,0 | aralıkta |
+| Omega | Genç | `omegyr` | 12 | 100% | 100% | **100%** | 100% | 6,2 / 6,4 | kolay |
+| Omega | Yetişkin | `omegadrake` | 15 | 27% | 28% | **28%** | 92% | 12,7 / 12,5 | zor (derin kazı, muaf) |
+| Omega | Kadim | `omegawyrm` | 20 | 88% | 85% | **87%** | 98% | 11,6 / 11,6 | kolay (sığ + zorunlu) |
+| Delta | Yavru | `deltlet` | 7 | 100% | 100% | **100%** | 100% | 3,9 / 3,8 | kolay |
+| Delta | Genç | `deltyr` | 12 | 100% | 100% | **100%** | 100% | 3,3 / 3,5 | kolay |
+| Delta | Yetişkin | `deltadrake` | 15 | 89% | 89% | **89%** | 83% | 6,5 / 6,7 | kolay |
+| Delta | Kadim | `deltawyrm` | 20 | 81% | 87% | **84%** | 84% | 8,4 / 8,3 | kolay (değişmedi) |
+| Gamma | Yavru | `gamlet` | 5 | 15% | 12% | **14%** | 64% | 9,4 / 9,6 | çok zor |
+| Gamma | Genç | `gammyr` | 10 | 12% | 14% | **13%** | 92% | 10,2 / 10,2 | çok zor |
+| Gamma | Yetişkin | `gammadrake` | 15 | 14% | 21% | **18%** | 88% | 10,6 / 11,1 | çok zor |
+| Gamma | Kadim | `gammawyrm` | 20 | 2% | 0% | **1%** | 55% | 11,1 / 11,9 | çok zor |
+
+Okuma:
+- **Omega muafiyet ölçümü (20 tohum, derin kazı Yetişkin ve Kadim'de):** Omeganite %40 / %25 (ort. %32), Omegazar %0 / %0
+  (6 ve 11 savaş tur sınırında, ort. tur 23,4 / 25,4). Kadim bu yüzden sığ kazı + zorunlu yenilemeye alındı (DECISIONS
+  GEM-IMZA-HAREKET 4); 100 tohumda Omeganite derin %28, Omegazar sığ %87.
+- **Gamma çöküşü hata değil:** tanı betiğiyle (geçici, commit edilmedi) Genç Gamma, tohum 1–6, k18-fighter: kalkan + aura birlikte
+  0/6, yalnız aura kapalı 3/6, yalnız kalkan kapalı 3/6. Kalkan büyücünün tek turunu emiyor (tohum 2, 2. tur: Mira'nın 5 isabetinin 50 hasarı kalkana, ejderhaya 1);
+  aura (Genç 20 ft) yakın dövüşteki düşen üyelerin kaldırılmasını engelliyor. 129'da aynı tohumlarda isabet sayısı aynı, parti
+  7–8. turda kazanıyor. GEM-KADIM-DENGE önerisi: aura yarıçapı (10/20/40/60 → 5/10/15/20 ft) ya da kalkanı Recharge 6'ya almak.
+- **Sigma:** yansıtma ve kalıcı görünmezlik Yavru ve Yetişkin'i aralığa çekti; Genç (sv. 12) hâlâ 4 turda düşüyor, Kadim %54.
+- **Delta:** yükselme ölçüme neredeyse girmiyor (Yetişkin +6 puan, Kadim aynı): yapay zekâ saldırı için iniyor, partinin menzilli
+  saldırıları yüksekte de yetişiyor; dalış ek hasarı uygulanmadı (DECISIONS 6).
+- **Kadim %20 hedefi:** yalnız Gamma (%1) altta; Sigma %54, Omega %87, Delta %84 üstte. Ayar GEM-KADIM-DENGE'de, tek seferde.
+- Regresyon (`--kural-surumu 129`, eski ve yeni kod, 20 tohum): Gammatiny fighter %70 (14/20, ort. tur 7,9) ve Omegatiny wizard
+  %100 (ort. tur 4,7) iki ağaçta birebir.
+
+## Not: ALPHAZAR-RESTRAINED (2026-12-10, kural sürümü 129) — başarılı dalış yakalaması Restrained, önce/sonra
+
+Komut: `npm run sim:boss -- 100 --boss alphawyrm --partiler k18-fighter,k18-wizard --kol hazırlıklı --zorluk normal`
+(Bataklık Adaları, seviye 20, kol hazırlıklı: thunder direnci). "Önce" = GEM-BASLANGIC ölçümü (127, aynı komut).
+
+| Boss | Parti sv. | Değişiklik | Önce (127) | Sonra (129) | Hedef | Durum |
+|---|---|---|---|---|---|---|
+| Alphazar (Kadim) | 20 | başarılı dalış yakalaması Alphazar'ı kendi sonraki tur başına dek Restrained yapar | %20 (18 / 22), ort. tur 11,6 / 11,1 | **%20** (18 / 22), ort. tur 11,6 / 11,1 | onaylı ≈ %20 | değişmedi |
+
+Parantez içi: k18-fighter / k18-wizard; zaman aşımı yok (16,1 dk). Sonuç birebir aynı, çünkü simde yakalama hiç denenmiyor:
+tanı sayacında (k18-fighter, 5 tohum, yerel betik, depoya girmedi) 30 dalışın 30'unda yakalayabilecek aday 0; parti üyeleri dalış
+anında Alphazar'a 4–5 altıgen (3B) uzakta, kıyıda kalıyor (tepkileri duruyor ama erişim dışında). Yani 129'un mekaniği bu
+senaryoda tetiklenmiyor; Game Master'ın oynadığı ya da partinin suya girdiği savaşta etkili olur. Ayar gerekmedi.
+
+## Not: GEM-BASLANGIC (2026-12-10, kural 127) — taş ejderhaları başlangıç ölçümü (yalnız ölçüm; kod ve veri değişmedi)
+
+Komut (boss başına): `npm run sim:boss -- 100 --boss <kimlik> --partiler k18-fighter,k18-wizard --kol hazırlıklı --zorluk normal`.
+Kod tabanı `origin/birlesik` d8f13a92 (kural sürümü 127; birlesik'in sonraki 490937c7'si yalnız belge ekliyor). 100 tohum (1–100),
+4 süreç, toplam ≈ 70 dk. Partiler `k18-fighter` ve `k18-wizard` (DENGE-DUZELT-2'den beri `bh-*` üyeleri, 10/11/12/15/20 seviye
+verisiyle). **Senaryo ve parti seviyesi `data/sim-boss.json`'dan** (komutta `--senaryo` yok): yalnız Alfa hattı Bataklık Adaları'nda;
+Sigma, Omega, Delta Yavru/Genç seviyesi 7/12 (DENGE-DUZELT 4), Alfa ve Gamma 5/10, hepsinde Yetişkin 15, Kadim 20. Tur sınırı
+`data/yapay-zeka.json` `turSiniri`: 6. seviye altında 20, üstünde 30. Hedef %45–65.
+
+| Hat | Evre | Kimlik | Senaryo | Parti sv. | k18-fighter | k18-wizard | Ortalama | Ort. tur (F / W) | Durum | Önceki son satır |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Alfa | Yavru | `alphlet` | Bataklık — Kütük Adaları | 5 | 96% z4 | 93% z7 | **95%** | 14,4 / 14,4 | kolay | %94 (124, DENGE-KARARLARI-ONAY) |
+| Alfa | Genç | `alphyr` | Bataklık — Kütük Adaları | 10 | 99% | 100% | **100%** | 5,5 / 5,4 | kolay | %100 (124) |
+| Alfa | Yetişkin | `alphadrake` | Bataklık — Kütük Adaları | 15 | 82% z1 | 79% | **81%** | 17,0 / 17,5 | kolay | %81 (124) |
+| Alfa | Kadim | `alphawyrm` | Bataklık — Kütük Adaları | 20 | 18% | 22% | **20%** | 11,6 / 11,1 | zor (kullanıcı hedefi %20 ✓) | %20 (127, ALPHAZAR-HAREKET-SETI) |
+| Sigma | Yavru | `sigmlet` | Yerleşim — Demirci ve Tapınak | 7 | 96% | 97% | **97%** | 4,3 / 4,7 | kolay | %97 (121, DENGE-DUZELT 4) |
+| Sigma | Genç | `sigmyr` | Yerleşim — Demirci ve Tapınak | 12 | 100% | 100% | **100%** | 3,4 / 3,3 | kolay | %98 (121) |
+| Sigma | Yetişkin | `sigmadrake` | Yerleşim — Demirci ve Tapınak | 15 | 97% | 98% | **98%** | 6,0 / 6,0 | kolay | %53 (120, DENGE-DEVAM 4, eski parti) |
+| Sigma | Kadim | `sigmawyrm` | Yerleşim — Demirci ve Tapınak | 20 | 98% | 99% | **99%** | 6,5 / 6,6 | kolay | %51 (120, eski parti) |
+| Omega | Yavru | `omeglet` | Orman — Kemik Açıklığı | 7 | 98% | 96% | **97%** | 4,7 / 4,6 | kolay | %97 (121) |
+| Omega | Genç | `omegyr` | Orman — Kemik Açıklığı | 12 | 100% | 100% | **100%** | 3,5 / 3,6 | kolay | %100 (121) |
+| Omega | Yetişkin | `omegadrake` | Orman — Kemik Açıklığı | 15 | 93% | 91% | **92%** | 6,3 / 6,3 | kolay | %61 (120, eski parti) |
+| Omega | Kadim | `omegawyrm` | Orman — Kemik Açıklığı | 20 | 96% | 100% | **98%** | 6,5 / 6,6 | kolay | %59 (120, eski parti) |
+| Delta | Yavru | `deltlet` | Çöl — Sütun Harabesi | 7 | 99% | 100% | **100%** | 4,0 / 3,8 | kolay | %99 (121) |
+| Delta | Genç | `deltyr` | Çöl — Sütun Harabesi | 12 | 100% | 100% | **100%** | 3,6 / 3,8 | kolay | %98 (121) |
+| Delta | Yetişkin | `deltadrake` | Çöl — Sütun Harabesi | 15 | 81% | 84% | **83%** | 6,2 / 6,3 | kolay | %60 (120, eski parti) |
+| Delta | Kadim | `deltawyrm` | Çöl — Sütun Harabesi | 20 | 83% | 84% | **84%** | 8,3 / 8,2 | kolay | %46 (120, eski parti) |
+| Gamma | Yavru | `gamlet` | Dağ — Geçit Karakolu | 5 | 68% | 60% | **64%** | 8,7 / 8,9 | aralıkta | %64 (120, eski parti) |
+| Gamma | Genç | `gammyr` | Dağ — Geçit Karakolu | 10 | 88% | 95% | **92%** | 8,0 / 8,1 | kolay | %62 (120, eski parti) |
+| Gamma | Yetişkin | `gammadrake` | Dağ — Geçit Karakolu | 15 | 85% | 90% | **88%** | 8,5 / 8,2 | kolay | %62 (121, DENGE-DUZELT 3, eski parti) |
+| Gamma | Kadim | `gammawyrm` | Dağ — Geçit Karakolu | 20 | 54% | 55% | **55%** | 10,9 / 11,9 | aralıkta | %55 (121, DENGE-DUZELT-2) |
+
+"zN" = o partide N savaş tur sınırında bitti (zaman aşımı, parti kazanmış sayılmaz). "Önceki son satır" = DENGE.md'de o bossun
+son ölçüldüğü not (o zamanki kural sürümü); "eski parti" = 2026-12-04 parti verisi değişikliğinden (8900fd2a) önce.
+
+**Özet:** 20 ejderhadan yalnız 3'ü %45–65'te ya da kullanıcı hedefinde: Gammatiny %64, Gammazar %55 ve Alphazar %20 (127'de
+onaylanan Kadim hedefi). 17'si kolay (%81–100). Kadim'lerde kullanıcı hedefi %20 (GEM-IMZA-HAREKET kararı): yalnız Alphazar tutuyor;
+Sigmazar %99, Omegazar %98, Deltazar %84, Gammazar %55.
+
+### Eski satırlarla birebir karşılaştırma (Kadim) ve neden
+
+| Boss | Eski satır | Bugün (127) | Fark |
+|---|---|---|---|
+| Sigmazar | %51 (DENGE-DEVAM 4, kural 120) | %99 (98 / 99) | +48 |
+| Omegazar | %59 (DENGE-DEVAM 4, kural 120) | %98 (96 / 100) | +39 |
+| Deltazar | %46 (DENGE-DEVAM 4, kural 120) | %84 (83 / 84) | +38 |
+| Gammazar | %55 (DENGE-DUZELT-2, kural 121) | %55 (54 / 55) | 0 |
+
+- **Komut ve boss verisi aynı.** Komut ve hazırlıklı kol aynı; CR kaydırmaları (`boss-cr-ayar.json`) DENGE-DEVAM 4'ten beri değişmedi
+  (Deltazar −3, Sigmazar +1, Omegazar 0). Sonraki boss veri ve kural değişikliklerinin Deltazar'da etkisi yok (aşağıdaki
+  kontrol: parti değişikliğinden hemen sonraki commit ile güncel kod aynı aralıkta).
+- **Asıl neden parti verisi.** Sigmazar, Omegazar ve Deltazar satırları `k18-*` partileri 20. seviye verisi almadan önce ölçüldü.
+  Parti o zaman 20. seviyede 5. seviye seçimleriyle kuruluyordu (DENGE-DUZELT-2 A, commit 8900fd2a). Gammazar satırı aynı gün yeni
+  partiyle ölçüldü ve değişmedi; aynı boss verisiyle %6 → %55 sıçraması da o değişiklikteydi.
+- **Kontrol (Deltazar, 20 tohum, aynı komut):**
+
+| Koşul | Kod | k18-fighter | k18-wizard | Ort. tur (F / W) |
+|---|---|---|---|---|
+| Parti değişikliğinden hemen önce | eca37e68 (kural 121) | 40% (8/20) | 45% (9/20) | 7,1 / 8,1 |
+| Parti değişikliğinden hemen sonra | 8900fd2a (kural 121; yalnız `sim-partiler.json` farklı) | 80% (16/20) | 85% (17/20) | 8,0 / 8,3 |
+| Güncel, `--kural-surumu 124` (sis etkisi; bu haritada eski hava kum fırtınası + rüzgâr) | d8f13a92 | 80% (16/20) | 85% (17/20) | 8,0 / 8,3 |
+| Güncel, `--kural-surumu 125` | d8f13a92 | 80% (16/20) | 90% (18/20) | 8,6 / 8,8 |
+| Güncel (127), 100 tohum (yukarıdaki tablo) | d8f13a92 | 83% | 84% | 8,3 / 8,2 |
+
+- **Sis etkisi satırı:** Sütun Harabesi'nde HAVA-H3 öncesi hava sis değil, kum fırtınası + rüzgâr (`data/hava-eski.json`
+  `col-sutun-harabesi/gunduz`). 124 ile hava geri gelince sonuç değişmiyor (%80 / %85; 125'te %80 / %90). Deltazar'ın eski %46'sı
+  havadan değil. Sim'de Game Master Sis'ini açan seçenek yok (eklemek kod değişikliği olurdu; yapılmadı). Diğer Kadim haritalarında
+  (Demirci ve Tapınak, Kemik Açıklığı, Geçit Karakolu) gündüz varyantında eski hava kuralı hiç yok. Sisin etkili olduğu tek yer
+  Alfa'nın Bataklık Adaları'ydı (K18-WIZARD-KONTROL.md, Alphazar %60 → %100).
+- Kural sürümü 121 → 127 arasındaki değişiklikler (KANCA-122, BOSS-ATOLYESI, HAVA-H3, ALPHAZAR-*) bu üç hatta fark yaratmıyor:
+  8900fd2a (121) ile güncel (125/127) aynı aralıkta.
+
+### Zaman aşımı ve kilitlenme
+
+- Kilitlenme ya da çökme yok; 40 koşunun hepsi bitti (rc 0).
+- **Alphatiny (Yavru, sv. 5):** k18-fighter 4, k18-wizard 7 savaş 20 tur sınırında bitti. Ortalama tur 14,4 (diğer Yavru'lar 4–9).
+  Olası neden (⚠ ayrıca izlenmedi): ejderha derin suda yüzüyor (yüzme 60), 5. seviye parti suya yetişemiyor; sonuç kovalamaca.
+- **Alphanite (Yetişkin, sv. 15):** k18-fighter 1 zaman aşımı (30 tur), ortalama tur 17. Aynı yüzme kovalamacası.
+- **k18-wizard'da Kadim'lerde uzama yok:** en uzun ortalama Gammazar 11,9 tur; süreler 340–528 sn / 100 savaş.
+
+### Hazırlıklı kol elementi uyumu
+
+- **Uyumsuz: Alphazar** (`alphawyrm`). `sim-boss.json` elementi `thunder`, ana hasar artık soğuk Ice Breath (18d10, 127). Kol
+  partiye thunder direnci veriyor; yalnız Bite eki (4d6) ve Elemental Pulse thunder. Değiştirilmedi.
+- Diğer 19 ejderhada kol elementi = nefes türü = Bite eki = bağışıklık (thunder, radiant, necrotic, psychic, force).
+- Not: Delta nefesi ek etkisiyle hedefin dirençlerini 1 tur kaldırıyor ("loses all its Resistances"); hazırlıklı kolun psişik
+  direnci o turdan sonra kısa süre işlemeyebilir. Ölçüm bu hâliyle.
+
+### Öneriler (uygulanmadı; GEM-IMZA-HAREKET ve GEM-KADIM-DENGE'ye girdi)
+
+1. **Ölçüm tabanı:** bu tablo GEM-IMZA-HAREKET'in "önce" sütunu. Eski %46–59 satırları eski partiye ait; Kadim dengesi bu
+   tablodan yapılmalı.
+2. **Kadim hedefi %20:** Sigmazar (99), Omegazar (98), Deltazar (84) imzalarla birlikte çok zorlaşmalı. Gammazar (55) imzayla
+   %20'ye yaklaşabilir. Alphazar hedefte. İmzalardan sonra tek ayar turu (GEM-KADIM-DENGE).
+3. **Alphazar kol elementi** `cold` yapılırsa ölçüm koşulu nefese uyar. Bu %20'yi yükseltir: önce kullanıcı kararı.
+4. **Yavru/Genç:** Gammatiny dışında hepsi %95–100. Kullanıcı kararı "Yavru/Genç kolay kalabilir"; imzalar bunları da biraz
+   zorlaştırır.
+5. **Alfa Yavru/Yetişkin kovalamacası:** zaman aşımları ölçümü bozmuyor (az); kalıcıysa YZ'nin derin sudaki ejderhaya karşı
+   menzilli/bekleme kararı ayrı iş.
+
 ## Not: ALPHAZAR-HAREKET-SETI (2026-12-06, kural sürümü 127) — buz nefesi, zorunlu dalış, su altı kuralları önce/sonra
 
 Komut: `npm run sim:boss -- 100 --boss alphawyrm --partiler k18-wizard,k18-fighter --kol hazırlıklı --zorluk normal`

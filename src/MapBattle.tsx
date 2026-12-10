@@ -10,6 +10,7 @@ import { sinif97On } from './battle/sinif97Surum';
 import { karar101On } from './battle/karar101Surum';
 import { heroic112On } from './battle/heroic112Surum';
 import { heldBy } from './battle/karar101';
+import { gateActionsFor, gateImage, gateRule, gateState } from './battle/kaleKapi';
 import { activePossession, possessedEffect } from './battle/possessionCore';
 import { mindJumperOf, mindPowerName } from './battle/zihinCore';
 import { setupWardOf } from './battle/possession';
@@ -218,6 +219,8 @@ import { movePreview, moveTap, type MovePreview } from './ui/preview/movePreview
 import { CameraHud, WorldLayer, useMapCamera } from './ui/MapCamera';
 import { readableScale, tokenReadability } from './ui/tokenReadability';
 import { abilitiesOf, abilityReady } from './battle/monsterAbilities';
+import { dalisSpec } from './battle/dalisCore';
+import { gemLineOf } from './battle/gemImzaCore';
 import { SurfaceTool, type SurfacePick } from './ui/gm/SurfaceTool';
 import { ObjectPanel, type ObjectPick } from './ui/gm/ObjectPanel';
 import { ObjectCard } from './ui/gm/ObjectCard';
@@ -352,6 +355,15 @@ function Drawer(props: { c: Combatant; state: BattleState; onClose: () => void; 
         const toplam = fazlarOf(c).length + 1;
         const lines = [...(toplam > 1 ? [defenseReason('faz', getLang() === 'en' ? 'en' : 'tr', { n: c.faz ?? 1, toplam })] : []), ...defenseIcons(c).map((d) => `${d.icon} ${d.title}`)];
         return lines.length ? <p className="boss-defense">{lines.join(' · ')}</p> : null;
+      })()}
+      {/* Görev GEM-IMZA-HAREKET (130+): taş ejderha hat imzası. */}
+      {(() => {
+        const g = gemLineOf(props.state, c);
+        if (!g) return null;
+        const G = D.gemImza;
+        const text = g.hat === 'omegaSig' ? G.omegaSig : g.hat === 'omegaDerin' ? G.omegaDerin(g.ft, g.zorunlu) : g.hat === 'sigma' ? G.sigma(g.pct)
+          : g.hat === 'delta' ? G.delta(g.ft) : G.gamma(g.shield, g.aura);
+        return <p className="boss-defense">💎 {text}</p>;
       })()}
       {fxRows.length > 0 && (
         <div className="fx-list"><b>{t().effects.title}</b>
@@ -973,6 +985,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const mapDef = maps.find((m) => m.id === state.map?.id);
   const variant = mapDef?.variants.find((v) => v.id === state.map?.variantId);
   const seyirci = variant?.seyirci ?? mapDef?.seyirci;
+  // Görev KALE-GECE-KAPISI: kapı kademesinin görseli (kuralda `gorseller`; yoksa varyantın görseli).
+  const gateArt = gateImage(state);
   // Görev HAVA-H3: 125+ savaşta haritanın hava efektleri çizilmez (hava Game Master'ın seçimi); 124 ve altında eski yerlerinde.
   const mapEffects = useMemo(() => (!variant || !state.map ? [] : havaOn(state) ? variant.effects ?? [] : withOldWeatherEffects(state.map.id, variant.id, variant.effects ?? [])),
     [variant, state.map?.id, state.kuralSurumu]);
@@ -1936,6 +1950,14 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
       reason: ((o) => (o ? why({ type: 'object_use', actorId, objectId: o.id, action: 'throw', to: o.at }) ?? undefined : undefined))((state.map?.objects ?? []).find((x) => !throwProblem(state, actor, x))),
       act: () => { reset(); setMode('throwObj'); setMenuOpen(false); } }] : []),
     { key: 'search', label: N.search, reason: why({ type: 'search', actorId }) ?? undefined, act: () => run({ type: 'search', actorId }) },
+    // Görev KALE-GECE-KAPISI (128): kepenk, kilit, köprüyü tut (yalnız kapılı haritada, yakınında).
+    ...gateActionsFor(state, actor).map((g) => {
+      const K = t().kapi;
+      const cmd: Command = g.kind === 'lift' ? { type: 'gate_lift', actorId } : g.kind === 'pick' ? { type: 'gate_pick', actorId }
+        : { type: 'bridge_catch', actorId, on: g.kind === 'catch' };
+      const key = g.kind === 'lift' ? 'gate_lift' : g.kind === 'pick' ? 'gate_pick' : 'bridge_catch';
+      return { key, label: K[g.kind], reason: (g.why ? K.why[g.why] : null) ?? why(cmd) ?? undefined, act: () => run(cmd) };
+    }),
     ...(actor.conditions.includes('Prone') ? [{ key: 'stand', label: N.stand, reason: standUpProblem(actor) ?? undefined,
       act: () => run({ type: 'stand_up', actorId }) }] : []),
     // KARAR101 (101+; SRD Dropping Prone): eylemsiz, hızsız yere yat.
@@ -2130,6 +2152,11 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
       if (left >= (-alt / 5) * 2 + 1) { reset(); setPickHexCmd({ make: (h) => ({ type: 'vertical_move', actorId, toFt: 0, to: h }), hint: B.k66.climbHint }); setMode('pickHex'); setMenuOpen(false); return; }
       run({ type: 'vertical_move', actorId, toFt: Math.min(-5, alt + Math.floor(left / 2) * 5) });
     } }] : []),
+    // Görev ALPHAZAR-RESTRAINED (yalnız arayüz): Game Master'ın yönettiği dalışlı canavar (`data/dalis.json`; Alphazar) için
+    // "Dal" (bonus eylem, mevcut `dive` komutu). Yalnız Game Master bağlamı; yapılamıyorsa motorun nedeni.
+    ...(contextFor(state, actorId).isGm && dalisSpec(state, actor)
+      ? [{ key: 'dive', label: N.dive, cost: 'bonus' as const, reason: why({ type: 'dive', actorId }) ?? undefined,
+        act: () => run({ type: 'dive', actorId }) }] : []),
     // Serüven öncesi (yalnız arayüz): canavar yetenekleri (`monster_ability`, mevcut komut): Wild Shape/Polymorph biçimi, çağrılan
     // yaratık ve Game Master canavarı. Seçili düşman hedefse o, değilse motorun varsayılanı (en yakın görünen düşman); `grant`
     // seçenekleri (Koş/Geri Çekil/Gizlen) ayrı düğme. Yetenek listesi motordan (`abilitiesOf`), hızlı eylem rozeti `cost`tan.
@@ -2154,7 +2181,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     { key: 'end', label: N.end, act: () => run({ type: 'end_turn', actorId }) },
   ] : [];
   // Kuyruk K64a: ele geçirilmiş beden yalnızca ele geçirenin temel eylemlerini, bedendeki ele geçiren yalnızca bırakmayı görür.
-  const POSS_KEYS = ['move', 'jump', 'attack', 'area', 'hide', 'shove', 'dodge', 'help', 'search', 'stand', 'escape_grapple', 'escape', 'object', 'throwObject', 'pull', 'unpossess', 'end'];
+  const POSS_KEYS = ['move', 'jump', 'attack', 'area', 'hide', 'shove', 'dodge', 'help', 'search', 'stand', 'escape_grapple', 'escape', 'object', 'throwObject', 'pull', 'gate_lift', 'gate_pick', 'bridge_catch', 'unpossess', 'end'];
   // SD2: halka menü en çok 6 büyük düğme (Saldır, Hareket, Büyü, Özel, Eşya, Turu bitir); gerisi alt menülerde (`src/ui/actionMenu.ts`).
   // Üst düzey düğme yapılamıyorsa soluk kalır ve dokununca nedenini söyler; alt menüde yapılamayan öğe gizlenir.
   // Ele geçirilmiş bedende yalnız izinli anahtarlar (`POSS_KEYS`), ele geçirende yalnız Bırak ve Turu bitir (eski düz halka).
@@ -2224,11 +2251,11 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
             <img>: yüklenemez ya da çözülemezse ekranda yazar (kara ekran yerine). */}
         <WorldLayer cam={cam}>
         {state.map && variant && (
-          <img key={variant.image} src={`${BASE}${variant.image}`} alt="" aria-hidden="true" draggable={false}
+          <img key={gateArt ?? variant.image} src={`${BASE}${gateArt ?? variant.image}`} alt="" aria-hidden="true" draggable={false}
             className={`layer map-art${state.map.mirrored ? ' mirrored' : ''}`}
             style={props.mapFilter && mapTint ? { filter: props.mapFilter } : undefined}
             onLoad={() => setArtError(null)}
-            onError={() => { setArtError(variant.image); console.error(`Harita görseli yüklenemedi: ${BASE}${variant.image}`); }} />
+            onError={() => { const img = gateArt ?? variant.image; setArtError(img); console.error(`Harita görseli yüklenemedi: ${BASE}${img}`); }} />
         )}
         {state.map && seyirci && (
           <Suspense fallback={null}>
@@ -2830,6 +2857,11 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                 {active && gm.triggers.includes('avalanche') && <button onClick={() => { run({ type: 'map_trigger', rule: 'avalanche' }); setOptionsOpen(false); }}>{B.gm.avalanche}</button>}
                 {active && gm.triggers.includes('flashFlood') && <button onClick={() => { run({ type: 'map_trigger', rule: 'flashFlood' }); setOptionsOpen(false); }}>{B.gm.flashFlood}</button>}
                 {active && gm.triggers.includes('swell') && <button onClick={() => { run({ type: 'map_trigger', rule: 'swell' }); setOptionsOpen(false); }}>{B.gm.swell}</button>}
+                {/* Görev KALE-GECE-KAPISI (128): kale gece kapısı kademesi ve sessiz açma. */}
+                {active && gateRule(state) && (<>
+                  <span className="gm-gate-stage">{t().kapi.title(t().kapi.stage[gateState(state).stage] ?? '')}</span>
+                  {gateState(state).stage < 4 && <button onClick={() => { run({ type: 'gate_gm_open' }); setOptionsOpen(false); }}>{t().kapi.gmOpen}</button>}
+                </>)}
                 {active && gm.gate && gm.gate.state !== 'broken' && (
                   <button onClick={() => { if (gm.gate) run({ type: 'gate', at: gm.gate.at, open: gm.gate.state === 'closed' }); setOptionsOpen(false); }}>
                     {B.gm.gate(gm.gate.state === 'closed')}
