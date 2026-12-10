@@ -10,14 +10,14 @@ savaş günlüğünde "ek etki uygulanmadı". **Kısmi** serbesttir (bir parças
 
 ## Özet
 
-Toplam kayıt: 628 · göstermelik **264** · kısmi 175 · hikâye 39 · savaş dışı 150
+Toplam kayıt: 529 · göstermelik **112** · kısmi 228 · hikâye 39 · savaş dışı 150
 
 | Kategori | göstermelik | kısmi | hikâye | savaş dışı |
 |---|---|---|---|---|
 | Alt sınıf özelliği | 0 | 10 | 38 | 0 |
 | Sınıf özelliği (SRD) | 0 | 2 | 1 | 0 |
 | Eşya (SRD / donanım) | 11 | 0 | 0 | 149 |
-| Katalog eşyası özelliği | 253 | 145 | 0 | 0 |
+| Katalog eşyası özelliği | 101 | 198 | 0 | 0 |
 | Canavar saldırı eki | 0 | 18 | 0 | 0 |
 | Tür soyu eki | 0 | 0 | 0 | 1 |
 
@@ -41,164 +41,12 @@ Uygulama yöntemi: Eşya paket ilkeli ya da mevcut eşya alanı (onHit, use, eff
 | esya | Talisman of Ultimate Evil (`talisman-of-ultimate-evil`) |  | Game Master — savaşta uygulanmaz: iyi uyumlu tutana hasar, uçurum yükü — hizalanma savaşa girmez |
 | esya | Vorpal Sword (`vorpal-sword`) |  | Game Master — savaşta uygulanmaz: doğal 20'de kafa kesme — eşya isabet kancasında ölüm yok |
 
-## Katalog eşyası özelliği: göstermelik (253)
+## Katalog eşyası özelliği: göstermelik (101)
 
 Uygulama yöntemi: Paket ilkeli (eşya `paket.s136` katmanı, kural sürümü 136); sığmayanda en yakın çalışan karşılık.
 
 | Kaynak | Özellik | Seviye | Neden çalışmıyor |
 |---|---|---|---|
-| ravenwing-leather | Ravenwing Leather: Yüksek Avcı (`ravenwing-leather#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| mossmantle-armor | Mossmantle Armor: Yeşil Kök (`mossmantle-armor#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| moonshift-hide | Moonshift Hide: Ay Koruması (`moonshift-hide#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| sporewarden-leather | Sporewarden Leather: Spor Kesesi (2 yük, UD 1d2) (`sporewarden-leather#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| crimson-stalker-leather | Crimson Stalker Leather: Zayıf Nokta Aurası (`crimson-stalker-leather#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| twilight-leather | Twilight Leather: Zırh ek etkisi (`twilight-leather#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| twilight-leather | Twilight Leather: Gölge Koruması (`twilight-leather#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| corsair-captains-coat | Corsair Captain's Coat: Zırh ek etkisi (`corsair-captains-coat#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| corsair-captains-coat | Corsair Captain's Coat: Kaptanın Emri (1 yük, UD) (`corsair-captains-coat#3`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| minstrels-favor-jerkin | Minstrel's Favor Jerkin: Paylaşılan Moral (`minstrels-favor-jerkin#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| shadowknight-half-plate | Shadowknight Half Plate: Gölge Zırhı (`shadowknight-half-plate#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| venomcarapace-scale | Venomcarapace Scale: Spor Patlaması (2 yük, UD 1d2) (`venomcarapace-scale#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| barkweave-breastplate | Barkweave Breastplate: Meşe Yansıması (`barkweave-breastplate#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| sparkmesh-chain-shirt | Sparkmesh Chain Shirt: Çarpan Halka (2 yük, UD 1d2) (`sparkmesh-chain-shirt#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| mindward-half-plate | Mindward Half Plate: Zihin Dirilişi (`mindward-half-plate#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| sunburst-breastplate | Sunburst Breastplate: Kamaştıran Hare (`sunburst-breastplate#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| slipstream-chain-shirt | Slipstream Chain Shirt: Kaygan Şifa (`slipstream-chain-shirt#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| hellforge-plate | Hellforge Plate: Kor Karşılığı (`hellforge-plate#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| plate-of-endurance | Plate of Endurance: Kaya Duruşu (`plate-of-endurance#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| devouring-bone-plate | Devouring Bone Plate: Zırh ek etkisi (`devouring-bone-plate#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| devouring-bone-plate | Devouring Bone Plate: Avcı İştahı (`devouring-bone-plate#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| reapers-iron-plate | Reaper's Iron Plate: Zırh ek etkisi (`reapers-iron-plate#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| reapers-iron-plate | Reaper's Iron Plate: Ölü Feryadı (1 yük, UD) (`reapers-iron-plate#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| plate-of-devotion | Plate of Devotion: Zırh ek etkisi (`plate-of-devotion#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| plate-of-devotion | Plate of Devotion: Ebedi Adanmışlık (1 yük, UD) (`plate-of-devotion#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| scorched-iron-plate | Scorched Iron Plate: Zırh ek etkisi (`scorched-iron-plate#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| forcewave-chain-mail | Forcewave Chain Mail: Zırh ek etkisi (`forcewave-chain-mail#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| forcewave-chain-mail | Forcewave Chain Mail: Kuvvet Geri Tepmesi (`forcewave-chain-mail#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| weavewoven-robe | Weavewoven Robe: Cübbe ek etkisi (`weavewoven-robe#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| weavewoven-robe | Weavewoven Robe: Örgü Yutucu (`weavewoven-robe#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| resonant-caster-robe | Resonant Caster Robe: Gür Cantrip (`resonant-caster-robe#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| resonant-caster-robe | Resonant Caster Robe: Canlı Hare (`resonant-caster-robe#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| soulmender-monk-vest | Soulmender Monk Vest: Akıcı Karşılık (`soulmender-monk-vest#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| soulmender-monk-vest | Soulmender Monk Vest: Sakin Ruh (`soulmender-monk-vest#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| tidecaller-robe | Tidecaller Robe: Sulu Diriliş (`tidecaller-robe#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| tidecaller-robe | Tidecaller Robe: Dalga Çağrısı (1 yük, KD) (`tidecaller-robe#3`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| venomweaver-robe | Venomweaver Robe: Zehir İzi (`venomweaver-robe#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| walking-bastion-shield | Walking Bastion Shield: Hisar Karşılığı (2 yük, UD 1d2) (`walking-bastion-shield#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| deflector-knight-shield | Deflector Knight Shield: Kalkan ek etkisi (`deflector-knight-shield#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| deflector-knight-shield | Deflector Knight Shield: Mermi Saptırma (2 yük, UD 1d2) (`deflector-knight-shield#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| dreadwall-shield | Dreadwall Shield: Kalkan ek etkisi (`dreadwall-shield#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| dreadwall-shield | Dreadwall Shield: Dehşet Yüzü (`dreadwall-shield#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| cinderback-shield | Cinderback Shield: Alevli Siper (2 yük, UD 1d2) (`cinderback-shield#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| shadecloak-greatshield | Shadecloak Greatshield: Karanlık Perdesi (1 yük, KD) (`shadecloak-greatshield#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| briarvine-shield | Briarvine Shield: Dikenli Sarmaşık (1 yük, KD) (`briarvine-shield#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| piercing-knight-shield | Piercing Knight Shield: Siperli Saplama (`piercing-knight-shield#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| spellmirror-greatshield | Spellmirror Greatshield: Ayna Yansıtması (3 yük, UD 1d3) (`spellmirror-greatshield#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| one-eyed-mortar-shield | One-Eyed Mortar Shield: Havan Atışı (2 yük, UD 1d2) (`one-eyed-mortar-shield#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| flamevisage-greatshield | Flamevisage Greatshield: Kalkan Alevi (2 yük, UD 1d2) (`flamevisage-greatshield#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| barbed-monolith-shield | Barbed Monolith Shield: Dikenli İtiş (`barbed-monolith-shield#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| raptor-feather-coat | Raptor Feather Coat: Atlayış Kesimi (`raptor-feather-coat#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| bramble-iron-plate | Bramble Iron Plate: Dikenli Temas (`bramble-iron-plate#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| silentblade-scale | Silentblade Scale: Zırh ek etkisi (`silentblade-scale#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| silentblade-scale | Silentblade Scale: Suskun Adım (`silentblade-scale#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| crimson-fiend-plate | Crimson Fiend Plate: Kızıl Bedel (`crimson-fiend-plate#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| royal-remnant-plate | Royal Remnant Plate: Kraliyet Dirilişi (`royal-remnant-plate#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| vigil-shroud-robe | Vigil Shroud Robe: Sükûnet Halesi (`vigil-shroud-robe#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| verdigris-bastion-plate | Verdigris Bastion Plate: Zırh ek etkisi (`verdigris-bastion-plate#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| verdigris-bastion-plate | Verdigris Bastion Plate: Kaya Kütlesi (`verdigris-bastion-plate#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| spellblade-coat | Spellblade Coat: Silah Sanatı Odağı (`spellblade-coat#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| primordial-knight-plate | Primordial Knight Plate: Zırh ek etkisi (`primordial-knight-plate#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| primordial-knight-plate | Primordial Knight Plate: Kadim Şekil Gücü (`primordial-knight-plate#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| solitude-knight-plate | Solitude Knight Plate: Zırh ek etkisi (`solitude-knight-plate#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| solitude-knight-plate | Solitude Knight Plate: Siper Karşılığı (`solitude-knight-plate#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| abandoned-phylactery-pendulum | Abandoned Phylactery Pendulum: Kadim İrade Kıran (`abandoned-phylactery-pendulum#3`) |  | MORA-GUC-BAGLA B4: bağlanmadı; durum bağışıklığını kurtulma avantajına indiren ilkel yok (KATALOG-SIGMAYAN). |
-| robe-of-the-blindspot | Robe of the Blindspot: Set Sinerjisi (Filakteri Sarkacı ile) (`robe-of-the-blindspot#6`) |  | MORA-GUC-BAGLA B4: bağlanmadı; başka eşyanın kaynağına yük ekleyen tetik (suret korkutunca) ve sahibine karşı atılan Counterspell/Dispel Magic zarına dezavantaj ilkeli yok (KATALOG-SIGMAYAN). |
-| mountain-crushers-chained-monolith | Mountain-Crusher's Chained Monolith: Sütun Sarsıntısı (`mountain-crushers-chained-monolith#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| champions-crag-harness | Champion's Crag Harness: "Sağlam Oyuncak!" Meydan Okuması (2/UD, Bonus Eylem) (`champions-crag-harness#5`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| champions-crag-harness | Champion's Crag Harness: Set Sinerjisi (Zincirli Dikilitaş ile — Altıgen Bilardosu) (`champions-crag-harness#6`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| kaltakkirans-maw-chain-greatsword | Kaltakkıran: Zırha Kilitli Bağ (`kaltakkirans-maw-chain-greatsword#0`) |  | zırh bağı kancası yok; zırhsız kullanım engellenemediği için +3 ve üç fiziksel tür motora verilmedi (taban Greatsword yalın) |
-| kaltakkirans-maw-chain-greatsword | Kaltakkıran: Çift Form Geçişi (`kaltakkirans-maw-chain-greatsword#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| kaltakkirans-maw-chain-greatsword | Kaltakkıran: Boğucu Kıskaç ve Zaaf Akımı (2 yük, UD; Karanlık Final'de 3 yük) (`kaltakkirans-maw-chain-greatsword#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| kaltakkirans-maw-chain-greatsword | Kaltakkıran: Jiletli Geri Çekiş (`kaltakkirans-maw-chain-greatsword#3`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| kaltakkirans-maw-chain-greatsword | Kaltakkıran: Taş Yankısı (`kaltakkirans-maw-chain-greatsword#4`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| vigilant-drake-helm | Vigilant Drake Helm: Ejderha Dirilişi (`vigilant-drake-helm#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| vigilant-drake-helm | Vigilant Drake Helm: Av İşareti (1 yük, KD) (`vigilant-drake-helm#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| shadowtracker-hood | Shadowtracker Hood: Karanlık Keskinliği (`shadowtracker-hood#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| shadowtracker-hood | Shadowtracker Hood: Görünmezi Seç (1 yük, UD) (`shadowtracker-hood#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| weavebound-circlet | Weavebound Circlet: Temel etki (`weavebound-circlet#0`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| embercrown-hood | Embercrown Hood: Kor Odaklanması (`embercrown-hood#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| apex-stalker-helm | Apex Stalker Helm: Kaya Gözcüsü (`apex-stalker-helm#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| crimson-fury-circlet | Crimson Fury Circlet: Sönmeyen Hırs (`crimson-fury-circlet#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| stormsong-hat | Stormsong Hat: Fırtına Yükselişi (`stormsong-hat#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| diadem-of-spellstrike | Diadem of Spellstrike: Büyüsel Ahenk (`diadem-of-spellstrike#0`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| dawnmender-circlet | Dawnmender Circlet: Şifa Yankısı (`dawnmender-circlet#0`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| quickwit-cowl | Quickwit Cowl: İlk İvme (`quickwit-cowl#0`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| sparkcrest-circlet | Sparkcrest Circlet: Statik Kalkan (`sparkcrest-circlet#0`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| shadowstep-cloak | Shadowstep Cloak: Ölüm Perdesi (`shadowstep-cloak#0`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| shadowstep-cloak | Shadowstep Cloak: Gölge Adımı (1 yük, KD) (`shadowstep-cloak#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| weavefold-cloak | Weavefold Cloak: Element Emme (2 yük, UD 1d2) (`weavefold-cloak#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| stormwing-cloak | Stormwing Cloak: Yel Süzülüşü (1 yük, KD) (`stormwing-cloak#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| shadeblood-mantle | Shadeblood Mantle: Pusu Keskinliği (`shadeblood-mantle#0`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| cindermoth-cloak | Cindermoth Cloak: Köz Kıvılcımı (`cindermoth-cloak#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| steamshell-cloak | Steamshell Cloak: Buhar Kaçışı (1 yük, KD) (`steamshell-cloak#0`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| trailblazer-cloak | Trailblazer Cloak: Koşu Perdesi (`trailblazer-cloak#0`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| menders-mantle | Mender's Mantle: Zehirden Şifa (`menders-mantle#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| soulcatcher-gauntlets | Soulcatcher Gauntlets: Ruh Akışı (`soulcatcher-gauntlets#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| compass-gloves | Compass Gloves: Konum Kaydır (2 yük, UD 1d2) (`compass-gloves#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| blazing-fist-gauntlets | Blazing Fist Gauntlets: Kızgın Tırnak (`blazing-fist-gauntlets#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| spellquick-gloves | Spellquick Gloves: Temel etki (`spellquick-gloves#0`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| spellquick-gloves | Spellquick Gloves: Hızlı Cantrip (1 yük, KD) (`spellquick-gloves#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| daredevil-bracers | Daredevil Bracers: Temel etki (`daredevil-bracers#0`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| daredevil-bracers | Daredevil Bracers: Yakın Nişan (`daredevil-bracers#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| skythunder-gloves | Skythunder Gloves: Yankı Çatlağı (`skythunder-gloves#0`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| slingmaster-gloves | Slingmaster Gloves: Güçlü Savurma (`slingmaster-gloves#0`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| luminous-gauntlets | Luminous Gauntlets: Parlayan İz (`luminous-gauntlets#0`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| twinhand-gloves | Twinhand Gloves: Çift El Ustalığı (`twinhand-gloves#0`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| winterclaw-gloves | Winterclaw Gloves: Donan Ayaklar (`winterclaw-gloves#0`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| warding-healer-gloves | Warding Healer Gloves: Kutsanmış Zırh (`warding-healer-gloves#0`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| ichorous-gloves | Ichorous Gloves: Asit Sıçraması (`ichorous-gloves#0`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| sparkhand-gloves | Sparkhand Gloves: İletken Darbe (`sparkhand-gloves#0`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| darkstep-boots | Darkstep Boots: Karanlık Denge (`darkstep-boots#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| frostspike-boots | Frostspike Boots: Ayaz Adımı (2 yük, UD 1d2) (`frostspike-boots#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| skyvault-boots | Skyvault Boots: Temel etki (`skyvault-boots#0`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| skyvault-boots | Skyvault Boots: Sarsılmaz Adım (1 yük, UD) (`skyvault-boots#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| skyvault-boots | Skyvault Boots: Kor Sıçrayışı (1 yük, KD) (`skyvault-boots#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| rushstrike-boots | Rushstrike Boots: Topuk İvmesi (2 yük, UD 1d2) (`rushstrike-boots#0`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| stormstep-boots | Stormstep Boots: Sarsan Yankı (`stormstep-boots#0`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| steadyfocus-boots | Steadyfocus Boots: Köklü Odak (`steadyfocus-boots#0`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| springvault-boots | Springvault Boots: Temel etki (`springvault-boots#0`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| springvault-boots | Springvault Boots: Gümleyen İniş (`springvault-boots#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| waterskipper-sandals | Waterskipper Sandals: Temel etki (`waterskipper-sandals#0`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| waterskipper-sandals | Waterskipper Sandals: Fırtına Suyu (`waterskipper-sandals#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| waterskipper-sandals | Waterskipper Sandals: Su Üstünde (1 yük, UD) (`waterskipper-sandals#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| windstep-sandals | Windstep Sandals: Bilge Adım (`windstep-sandals#0`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| sparkstride-boots | Sparkstride Boots: Koşu Kıvılcımı (`sparkstride-boots#0`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| mirestrider-boots | Mirestrider Boots: Sağlam Taban (`mirestrider-boots#0`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| starstone-crown | Starstone Crown: Temel etki (`starstone-crown#0`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| starstone-crown | Starstone Crown: Taş Ağırlığı (`starstone-crown#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| silvertear-mask | Silvertear Mask: Temel etki (`silvertear-mask#0`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| silvertear-mask | Silvertear Mask: Sıvı Bilek (`silvertear-mask#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| pale-blood-mask | Pale Blood Mask: Kan Coşkusu (`pale-blood-mask#0`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| fungal-crown | Fungal Crown: Spor Beslenmesi (`fungal-crown#0`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| snow-witch-hat | Snow Witch Hat: Kış İradesi (`snow-witch-hat#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| shadowspark-ring | Shadowspark Ring: Temel etki (`shadowspark-ring#0`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| shadowspark-ring | Shadowspark Ring: Hızlı Yanılsama (3 yük, UD 1d3) (`shadowspark-ring#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| high-command-ring | High Command Ring: İnfaz Mührü (1 yük, UD) (`high-command-ring#0`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| dazzling-halo-ring | Dazzling Halo Ring: Körleştiren Hare (`dazzling-halo-ring#0`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| snowburst-ring | Snowburst Ring: Kırağı Halkası (`snowburst-ring#0`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| lightcall-ring | Lightcall Ring: Aydınlık Avı (`lightcall-ring#0`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| spellstrike-ring | Spellstrike Ring: Cantrip Ahengi (`spellstrike-ring#0`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| eversight-shadow-ring | Eversight Shadow Ring: Gölge Kesiği (`eversight-shadow-ring#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| whispering-promise-ring | Whispering Promise Ring: Şifa Kutsaması (`whispering-promise-ring#0`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| sparkswall-ring | Sparkswall Ring: Yalıtımlı Taban (`sparkswall-ring#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| flinging-ring | Flinging Ring: Keskin Savuruş (`flinging-ring#0`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| elemental-infusion-ring | Elemental Infusion Ring: Element Kaplaması (`elemental-infusion-ring#0`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| venomthorn-ring | Venomthorn Ring: Zehir Keskinliği (`venomthorn-ring#0`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| locksmiths-ring | Locksmith's Ring: Temel etki (`locksmiths-ring#0`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| locksmiths-ring | Locksmith's Ring: Gölge Soğukluğu (`locksmiths-ring#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| rootgrip-ring | Rootgrip Ring: Temel etki (`rootgrip-ring#0`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| fracture-ring | Fracture Ring: Yankı Kesintisi (`fracture-ring#0`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| spellwell-amulet | Spellwell Amulet: Temel etki (`spellwell-amulet#0`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
 | rebirth-idol-amulet | Rebirth Idol Amulet: Kül Dirilişi (1 yük, UD) (`rebirth-idol-amulet#0`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
 | devouts-medallion | Devout's Medallion: Temel etki (`devouts-medallion#0`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
 | spellspark-pendant | Spellspark Pendant: Ek Güdümlü Ok (`spellspark-pendant#0`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
@@ -301,7 +149,7 @@ Uygulama yöntemi: Paket ilkeli (eşya `paket.s136` katmanı, kural sürümü 13
 | twins-of-night-and-day-night | Twin of Night: Tek Uyum (`twins-of-night-and-day-night#3`) |  | motor bir eşyayı tek silaha bağlar (KARAR104 A10): ikizler iki ayrı kayıt, her biri kendi uyumunu ister (KANCA-122 D'de değişmedi; iki silahı tek uyumla bağlayan eşya modeli yok) |
 | bukrek-fang | Bükrek Fang: Kum Duyusu (`bukrek-fang#4`) |  | eşyanın süren etki Tremorsense'i kural sürümü 96+ savaşta işlemez (görme sayılmaz; yer bulma yalnız canavar duyusundan okunuyor); eşya duyusu kancası gerekir (KANCA-122 A'da yok, D'de bağlanmadı) |
 
-## Kısmi (175)
+## Kısmi (228)
 
 Bir parçası çalışır; neden sütunu verideki nottur.
 
@@ -394,13 +242,18 @@ Bir parçası çalışır; neden sütunu verideki nottur.
 | Katalog eşyası özelliği | ravenwing-leather | Ravenwing Leather: Zırh ek etkisi (`ravenwing-leather#1`) | inisiyatif +2 çalışır; Stealth avantajı yok (beceri düzeyinde avantaj kancası) |
 | Katalog eşyası özelliği | mossmantle-armor | Mossmantle Armor: Zırh ek etkisi (`mossmantle-armor#1`) | CON kurtarma avantajı (konsantrasyon dahil) çalışır; yalnız büyü DC'sine +1 (saldırıya değil) kancası yok |
 | Katalog eşyası özelliği | sporewarden-leather | Sporewarden Leather: Zırh ek etkisi (`sporewarden-leather#1`) | nekrotik direnci çalışır; yalnız büyü DC'sine +1 kancası yok |
+| Katalog eşyası özelliği | sporewarden-leather | Sporewarden Leather: Spor Kesesi (2 yük, UD 1d2) (`sporewarden-leather#2`) | YAKINDA-SIFIR (kural sürümü 136): Canlandıran Spor alan bırakmaz: bonus eylemle 10 ft çevrendeki dostlara o tur +10 ft hız ve saldırıya +1d4 verir (15 ft uzaktaki nokta yerine sen merkezsin). |
+| Katalog eşyası özelliği | crimson-stalker-leather | Crimson Stalker Leather: Zayıf Nokta Aurası (`crimson-stalker-leather#2`) | YAKINDA-SIFIR (kural sürümü 136): yalnız senin yakın dövüş silah isabetlerin (dostlarınınki yok) turda bir +1d6 delici; delici hasarın direnci deler. |
 | Katalog eşyası özelliği | spidersilk-armor | Spidersilk Armor: Zırh ek etkisi (`spidersilk-armor#1`) | CON kurtarma avantajı ve Web Walker (ağ zorlu arazi değil, Restrained etmez) çalışır; Stealth +1 yok |
 | Katalog eşyası özelliği | corsair-captains-coat | Corsair Captain's Coat: İnatçı Kaptan (1 yük, UD) (`corsair-captains-coat#2`) | GECE-KATALOG-KALAN (kural sürümü 110) ile bağlandı: 1 HP'de kalma çalışır; 8 geçici can yok. |
+| Katalog eşyası özelliği | minstrels-favor-jerkin | Minstrel's Favor Jerkin: Paylaşılan Moral (`minstrels-favor-jerkin#1`) | YAKINDA-SIFIR (kural sürümü 136): kendi turunda bir yaratığı iyileştirince 5 geçici can (iksir dahil); Bardic Inspiration vermek tetiklemez. |
 | Katalog eşyası özelliği | scarlet-scout-leather | Scarlet Scout Leather: Zırh ek etkisi (`scarlet-scout-leather#1`) | inisiyatif +1 çalışır; Stealth +1 ve bitki örtüsünde zorlu arazi muafiyeti yok |
 | Katalog eşyası özelliği | armor-of-fleetness | Armor of Fleetness: Zırh (`armor-of-fleetness#0`) | Breastplate giyilmeli (taban 14 + sihirli +2); başka zırh giyilirse ek yine eklenir (O3b bağı yok); orta zırhta DEX tavanı kalkmıyor (motor sabit +2) |
 | Katalog eşyası özelliği | shadowknight-half-plate | Shadowknight Half Plate: Karanlık Kalkanı (1 yük, UD) (`shadowknight-half-plate#3`) | GECE-KATALOG-KALAN (kural sürümü 110) ile bağlandı: +2 AC 3 tur çalışır; konsantrasyon bağı yok. |
 | Katalog eşyası özelliği | stormplate-scale | Stormplate Scale: Şok Yansıması (`stormplate-scale#2`) | 1d4 yıldırım karşılığı çalışır (retort: 5 ft içinden yakın dövüş isabeti hasar verince); su altıgeninde yıldırım zinciri yok |
 | Katalog eşyası özelliği | serpentscale-mail | Serpentscale Mail: Zırh (`serpentscale-mail#0`) | Breastplate giyilmeli (taban 14 + sihirli +1); başka zırh giyilirse ek yine eklenir (O3b bağı yok); orta zırhta DEX tavanı kalkmıyor (motor sabit +2) |
+| Katalog eşyası özelliği | sparkmesh-chain-shirt | Sparkmesh Chain Shirt: Çarpan Halka (2 yük, UD 1d2) (`sparkmesh-chain-shirt#2`) | YAKINDA-SIFIR (kural sürümü 136): yıldırım hasarı ve tepki kaybı ayrı DEX 14 kurtarma zarıyla. |
+| Katalog eşyası özelliği | sunburst-breastplate | Sunburst Breastplate: Kamaştıran Hare (`sunburst-breastplate#1`) | YAKINDA-SIFIR (kural sürümü 136): dezavantaj yalnız sonraki saldırıda değil, hedefin sonraki turunun sonuna dek bütün saldırılarında. |
 | Katalog eşyası özelliği | briarwander-hide | Briarwander Hide: Zırh ek etkisi (`briarwander-hide#1`) | DEX kurtarma +1 çalışır; Nature +1 (savaş dışı) ve çalılıkta zorlu arazi muafiyeti yok |
 | Katalog eşyası özelliği | hellforge-plate | Hellforge Plate: Zırh (`hellforge-plate#0`) | Plate Armor giyilmeli (taban 18 + sihirli +2); başka zırh giyilirse ek yine eklenir (O3b bağı yok); STR şartı ve eğitimsiz giyme muafiyeti yok |
 | Katalog eşyası özelliği | hellforge-plate | Hellforge Plate: Zırh ek etkisi (`hellforge-plate#1`) | ateş direnci ve tüm hasarda −2 çalışır (KATALOG-GUC-TAM: sabit azaltma); Burning bağışıklığı yok |
@@ -408,37 +261,85 @@ Bir parçası çalışır; neden sütunu verideki nottur.
 | Katalog eşyası özelliği | scorched-iron-plate | Scorched Iron Plate: Sıcak Zırh (`scorched-iron-plate#2`) | 1d4 ateş karşılığı çalışır (retort: her yakın dövüş isabeti hasar verince); yağ/ağ üstündeki saldırganı tutuşturma yok |
 | Katalog eşyası özelliği | weavewoven-robe | Weavewoven Robe: Cübbe (`weavewoven-robe#0`) | zırhsız ve kalkansızken (motor kalkan taşınırken eki düşürür) |
 | Katalog eşyası özelliği | resonant-caster-robe | Resonant Caster Robe: Cübbe (`resonant-caster-robe#0`) | zırhsız ve kalkansızken (motor kalkan taşınırken eki düşürür) |
+| Katalog eşyası özelliği | resonant-caster-robe | Resonant Caster Robe: Gür Cantrip (`resonant-caster-robe#1`) | YAKINDA-SIFIR (kural sürümü 136): ek hasar güç (force) türünde (cantrip'in türünde değil). |
 | Katalog eşyası özelliği | soulmender-monk-vest | Soulmender Monk Vest: Cübbe (`soulmender-monk-vest#0`) | zırhsız ve kalkansızken (motor kalkan taşınırken eki düşürür) |
 | Katalog eşyası özelliği | tidecaller-robe | Tidecaller Robe: Cübbe (`tidecaller-robe#0`) | zırhsız ve kalkansızken (motor kalkan taşınırken eki düşürür) |
 | Katalog eşyası özelliği | nimble-cat-tunic | Nimble Cat Tunic: Cübbe ek etkisi (`nimble-cat-tunic#1`) | DEX kontrollerinde ve inisiyatifte avantaj, DEX kurtarma +1 çalışır; Long Jump +5 ft yok |
+| Katalog eşyası özelliği | dreadwall-shield | Dreadwall Shield: Kalkan ek etkisi (`dreadwall-shield#1`) | YAKINDA-SIFIR (kural sürümü 136): ek yuva yerine: ilk slotlu büyünden sonra bir 1. seviye yuva geri gelir (uzun dinlenmede bir kez). |
+| Katalog eşyası özelliği | cinderback-shield | Cinderback Shield: Alevli Siper (2 yük, UD 1d2) (`cinderback-shield#1`) | YAKINDA-SIFIR (kural sürümü 136): saldırgan 1d6 ateş alır; yüzey tutuşması yalnız ateşin değdiği yüzey çözücüsünden. |
 | Katalog eşyası özelliği | shadecloak-greatshield | Shadecloak Greatshield: Kalkan (`shadecloak-greatshield#0`) | +2 AC çalışır; Perception avantajı yok (beceri düzeyinde avantaj kancası) |
 | Katalog eşyası özelliği | piercing-knight-shield | Piercing Knight Shield: Kalkan (`piercing-knight-shield#0`) | kalkan +2 AC çalışır (K8); kalkanla silah saldırısı (1d8 + 2 delici, STR/DEX, Vex) kancası yok, en yakın SRD silahı Rapier |
+| Katalog eşyası özelliği | piercing-knight-shield | Piercing Knight Shield: Siperli Saplama (`piercing-knight-shield#1`) | YAKINDA-SIFIR (kural sürümü 136): kalkanla saldırı isabet edince sonraki turunun başına dek her silah darbesi 4 azalır (yalnız ilki değil). |
+| Katalog eşyası özelliği | spellmirror-greatshield | Spellmirror Greatshield: Ayna Yansıtması (3 yük, UD 1d3) (`spellmirror-greatshield#1`) | YAKINDA-SIFIR (kural sürümü 136): tepkiyle aldığın hasar yarıya iner (yalnız büyü değil her hasarda); geri tepme ışını ve +4 AC yok. |
+| Katalog eşyası özelliği | one-eyed-mortar-shield | One-Eyed Mortar Shield: Havan Atışı (2 yük, UD 1d2) (`one-eyed-mortar-shield#1`) | YAKINDA-SIFIR (kural sürümü 136): alanda yalnız düşmanlar; siper yok sayma ve yanıcı yüzey tutuşması yüzey çözücüsüne bağlı. |
+| Katalog eşyası özelliği | flamevisage-greatshield | Flamevisage Greatshield: Kalkan Alevi (2 yük, UD 1d2) (`flamevisage-greatshield#1`) | YAKINDA-SIFIR (kural sürümü 136): kalan hız o tur durur (yarıya inmek yerine); +1 AC sonraki turunun başına dek; konide yanma (Burning) yok, yalnız 3d6 ateş (DEX 14 yarı). |
 | Katalog eşyası özelliği | barbed-monolith-shield | Barbed Monolith Shield: Kalkan (`barbed-monolith-shield#0`) | +2 AC çalışır; zorla itilmeye karşı STR kurtarma avantajı yok |
+| Katalog eşyası özelliği | barbed-monolith-shield | Barbed Monolith Shield: Dikenli İtiş (`barbed-monolith-shield#1`) | YAKINDA-SIFIR (kural sürümü 136): kalkanla birine Prone verince 1d8 delici (psişik, kanama ve itme ekleri yok). |
+| Katalog eşyası özelliği | bramble-iron-plate | Bramble Iron Plate: Dikenli Temas (`bramble-iron-plate#1`) | YAKINDA-SIFIR (kural sürümü 136): Dash yapınca o an bitişiğindeki düşmanlar 1d6 delici alır; yol boyunca geçilen düşmanlar ve Shove/Grapple tetiği yok. |
+| Katalog eşyası özelliği | silentblade-scale | Silentblade Scale: Suskun Adım (`silentblade-scale#2`) | YAKINDA-SIFIR (kural sürümü 136): gizliyken ıskalayan saldırın gizliliğini bozmaz (sessiz adım); Tremorsense ve uyuyan grup kuralı ayrı değil. |
+| Katalog eşyası özelliği | crimson-fiend-plate | Crimson Fiend Plate: Kızıl Bedel (`crimson-fiend-plate#1`) | YAKINDA-SIFIR (kural sürümü 136): isabet eden silah ve büyü saldırılarına +3 (alan büyüsünün hedef başına +2'si yok); aldığın her hasar +3. |
+| Katalog eşyası özelliği | royal-remnant-plate | Royal Remnant Plate: Kraliyet Dirilişi (`royal-remnant-plate#2`) | YAKINDA-SIFIR (kural sürümü 136): canın en yüksek canının çeyreğinin altındayken tur başında 1d6 + 2 iyileşirsin (çeyrek eşiğinde kesilmez). |
 | Katalog eşyası özelliği | vigil-shroud-robe | Vigil Shroud Robe: Cübbe (`vigil-shroud-robe#0`) | zırhsız ve kalkansızken (motor kalkan taşınırken eki düşürür) |
+| Katalog eşyası özelliği | verdigris-bastion-plate | Verdigris Bastion Plate: Kaya Kütlesi (`verdigris-bastion-plate#2`) | YAKINDA-SIFIR (kural sürümü 136): yerdeyken zorla harekete ve Prone'a bağışıklık, hız −5 ft; uzun atlama yasağı uygulanmaz (bedelin yalnız hız kısmı). |
+| Katalog eşyası özelliği | spellblade-coat | Spellblade Coat: Silah Sanatı Odağı (`spellblade-coat#1`) | YAKINDA-SIFIR (kural sürümü 136): büyüyle hasar verince sonraki silah isabetine aynı türden +1d6; yük harcayan silah yeteneğinin DC +1'i yok. |
+| Katalog eşyası özelliği | primordial-knight-plate | Primordial Knight Plate: Kadim Şekil Gücü (`primordial-knight-plate#2`) | YAKINDA-SIFIR (kural sürümü 136): büyü olmayan alan yeteneğinle (Dragonborn nefesi, özellik alanı) hasar verdiğin her hedefe +1d6 (güç türünde); alanın +5 ft genişlemesi yok. |
+| Katalog eşyası özelliği | solitude-knight-plate | Solitude Knight Plate: Siper Karşılığı (`solitude-knight-plate#2`) | YAKINDA-SIFIR (kural sürümü 136): ıskalayan saldırgana sonraki yakın dövüş isabetin +1d8 (silah türü değil ek hasar); DC 15 STR Prone kısmı ve kalkanla vurulma tetiği yok. |
 | Katalog eşyası özelliği | abandoned-phylactery-pendulum | Abandoned Phylactery Pendulum: Büyü odağı (`abandoned-phylactery-pendulum#0`) | MORA-CUBBE-VE-DENGE (kural sürümü 118): büyü saldırısı +3, DC +2 ayrı bonus (`bonus.spellAttack`, `bonus.spellDc`; çoklu sınıfta her sınıfın değerine). Frightened/Charmed/Unconscious hedefe DC +3 koşulu yok. |
 | Katalog eşyası özelliği | abandoned-phylactery-pendulum | Abandoned Phylactery Pendulum: Silah (`abandoned-phylactery-pendulum#1`) | +3 saldırı/hasar ve 2d6 psişik bağlı Quarterstaff ile çalışır; isabette 10 ft geri itme yok |
 | Katalog eşyası özelliği | abandoned-phylactery-pendulum | Abandoned Phylactery Pendulum: Korku Beslemesi (`abandoned-phylactery-pendulum#2`) | MORA-GUC-BAGLA B4 (kural sürümü 119, paket.s119): 60 ft içindeki Frightened düşman kendi tur başında 1d8 psişik hasarı alır (aura `hedefDurum`). Frightened hedefe psişik/nekrotik büyülerde +1d8 yok (save'li büyü hasarına koşullu ek zar ve büyü hasar türü süzgeci ilkeli yok; KATALOG-SIGMAYAN). |
+| Katalog eşyası özelliği | abandoned-phylactery-pendulum | Abandoned Phylactery Pendulum: Kadim İrade Kıran (`abandoned-phylactery-pendulum#3`) | YAKINDA-SIFIR (kural sürümü 136): Frightened bağışıklığı delinmez; bağışık türlere (Undead, Construct) isabetinde bir tur kurtarma dezavantajı. |
 | Katalog eşyası özelliği | abandoned-phylactery-pendulum | Abandoned Phylactery Pendulum: Korku Yükleri (6 yük, UD 1d4+2; 30 ft içinde korkmuş düşman ölünce veya kritik başarısız save atınca +1 yük) (`abandoned-phylactery-pendulum#4`) | BOSS-ESYA-KANCA (kural sürümü 113, paket.s113): 6 yük, +1 yük (30 ft içinde Frightened düşman düşünce ya da kurtulmada doğal 1); Yüzyıllık Ninni (koni, dal, Kâbus Uykusu, Kâbus Sisi), Kör Nokta Perdesi (isabet eden saldırı ya da tek hedefli büyü; DC 19 INT, 15 ft kayma), Boş Filakterinin Yankısı (1 HP + 30 geçici can + 20 ft patlama, uzun dinlenmede bir) çalışır. ⚠ yükler her savaş dolu başlar (UD 1d4+2 yenilenmesi yok); Kozmik Alev kilidi yok. |
+| Katalog eşyası özelliği | robe-of-the-blindspot | Robe of the Blindspot: Set Sinerjisi (Filakteri Sarkacı ile) (`robe-of-the-blindspot#6`) | YAKINDA-SIFIR (kural sürümü 136): set sinerjisi: dost yanındayken büyülere karşı kurtarma avantajı (Counterspell/Dispel zar dezavantajı ve Korku Yükü yok). |
 | Katalog eşyası özelliği | mountain-crushers-chained-monolith | Mountain-Crusher's Chained Monolith: Silah (`mountain-crushers-chained-monolith#0`) | +3 saldırı/hasar ve 1d8 gürültü bağlı Maul ile çalışır; 2d8 zarı, Reach 10 ft, geri dönen Thrown 20/60 ve Push seçimi yok |
+| Katalog eşyası özelliği | mountain-crushers-chained-monolith | Mountain-Crusher's Chained Monolith: Sütun Sarsıntısı (`mountain-crushers-chained-monolith#1`) | YAKINDA-SIFIR (kural sürümü 136): yalnız kritikte (Prone düşürmede değil) hedefin çevresi zorlu araziye döner. |
 | Katalog eşyası özelliği | champions-crag-harness | Champion's Crag Harness: Koşum (`champions-crag-harness#0`) | zırhsız AC'ye +3 (Unarmored Defense ile toplanır); kalkan taşınırken motor eki düşürür |
 | Katalog eşyası özelliği | champions-crag-harness | Champion's Crag Harness: Kaya Yankısı (`champions-crag-harness#3`) | BOSS-ESYA-KANCA (113): her hasarda azaltma tepkisinde (Stone's Endurance ve paket hasarAlinca) zara +1d12 (Taş Golyatında 1d12 + CON + 1d12 = 2d12 + CON) ve azaltılanın yarısı 5 ft içindeki saldırgana gürültü. ⚠ isabet tepkileri (Uncanny Dodge, Deflect Attacks) kapsam dışı. |
 | Katalog eşyası özelliği | champions-crag-harness | Champion's Crag Harness: Yıkılmaz Duruş (`champions-crag-harness#4`) | GECE-KATALOG-KALAN (kural sürümü 110) ile bağlandı: zorla itme/çekmeye direnç çalışır; irade dışı Prone bağışıklığı yok. |
+| Katalog eşyası özelliği | champions-crag-harness | Champion's Crag Harness: "Sağlam Oyuncak!" Meydan Okuması (2/UD, Bonus Eylem) (`champions-crag-harness#5`) | YAKINDA-SIFIR (kural sürümü 136): meydan okunan düşmandan yakın dövüş darbesi aldıkça +10 geçici can (birikmez, en çok 10). |
+| Katalog eşyası özelliği | champions-crag-harness | Champion's Crag Harness: Set Sinerjisi (Zincirli Dikilitaş ile — Altıgen Bilardosu) (`champions-crag-harness#6`) | YAKINDA-SIFIR (kural sürümü 136): çarpma hasarına +3d6 ezici; çarpışanların Prone olması yok. |
 | Katalog eşyası özelliği | kaltakkirans-paladin-armor | Hex's Paladin Armor: Kalıcı Kaynaşma (`kaltakkirans-paladin-armor#1`) | KATALOG-GUC-TAM D: 10 Seviye 3 yuvası, kaynaşan taş sökülemez (oluşturucu kilitler), taşların bağışıklıkları çalışır; Savaş Sanatları planlı |
 | Katalog eşyası özelliği | kaltakkirans-paladin-armor | Hex's Paladin Armor: Gövde Onarımı ve Uyum Bedeli (`kaltakkirans-paladin-armor#2`) | KATALOG-GUC-TAM D: 5–9 taşta fiziksel direnç, 10 taşta fiziksel bağışıklık; Uyum yuvası bedeli ve İhanet Çatlağı anları yok |
 | Katalog eşyası özelliği | kaltakkirans-paladin-armor | Hex's Paladin Armor: Hükümdar Vuruşu (`kaltakkirans-paladin-armor#3`) | KATALOG-GUC-TAM D: silah isabetine kaynaşmış taş türünden 1d6 / 1d8 (5+) / 2d6 (10); BOSS-ESYA-KANCA (kural sürümü 113): turda bir kez ve tür kaynaşmış taşlardan seçilir (öneri hedefe en çok işleyen). Seçilen türde direnç yok sayma yok. |
+| Katalog eşyası özelliği | kaltakkirans-maw-chain-greatsword | Kaltakkıran: Zırha Kilitli Bağ (`kaltakkirans-maw-chain-greatsword#0`) | YAKINDA-SIFIR (kural sürümü 136): zırh bağı ayrı denetlenmez; +3 saldırı, ek 1d6 kesici + 1d6 delici (adaptif tür yerine sabit). |
+| Katalog eşyası özelliği | kaltakkirans-maw-chain-greatsword | Kaltakkıran: Çift Form Geçişi (`kaltakkirans-maw-chain-greatsword#1`) | YAKINDA-SIFIR (kural sürümü 136): iki form birbirinin yerini alır (Kilitli Kılıç +2d6, Açık Zincir +1d6 ve 15 ft erişim); ek hasar kesici (adaptif değil), ustalık değişimi yok. |
+| Katalog eşyası özelliği | kaltakkirans-maw-chain-greatsword | Kaltakkıran: Boğucu Kıskaç ve Zaaf Akımı (2 yük, UD; Karanlık Final'de 3 yük) (`kaltakkirans-maw-chain-greatsword#2`) | YAKINDA-SIFIR (kural sürümü 136): saldırı zarı yerine doğrudan STR 18 kurtarma; Restrained olan tur başı 2d6 nekrotik alır (kendi STR 18 kurtarmasıyla biter); zayıflık ve yüzey dönüşümü yok. |
+| Katalog eşyası özelliği | kaltakkirans-maw-chain-greatsword | Kaltakkıran: Taş Yankısı (`kaltakkirans-maw-chain-greatsword#4`) | YAKINDA-SIFIR (kural sürümü 136): taş eşleşmesi denetlenmez: sarmaldaki hedefe +1d6. |
 | Katalog eşyası özelliği | focus-surge-helm | Focus Surge Helm: Vuruştan Odak (`focus-surge-helm#0`) | CON kurtarma +1 çalışır; silah isabetinden sonra ilk büyüye DC/saldırı +2 kancası yok |
 | Katalog eşyası özelliği | shadowtracker-hood | Shadowtracker Hood: Temel etki (`shadowtracker-hood#0`) | inisiyatif +2 çalışır; Perception +2 (beceri bonusu) yok |
+| Katalog eşyası özelliği | embercrown-hood | Embercrown Hood: Kor Odaklanması (`embercrown-hood#1`) | YAKINDA-SIFIR (kural sürümü 136): sonraki büyünün DC +2'si yerine: ateş hasarı verdiğin düşmanın kurtarma zarları sonraki turunun sonuna dek −2. |
 | Katalog eşyası özelliği | crimson-fury-circlet | Crimson Fury Circlet: Yaralı Öfke (`crimson-fury-circlet#0`) | GECE-KATALOG-KALAN (kural sürümü 110) ile bağlandı: +2 nekrotik çalışır; +1 isabet yok. |
+| Katalog eşyası özelliği | crimson-fury-circlet | Crimson Fury Circlet: Sönmeyen Hırs (`crimson-fury-circlet#1`) | YAKINDA-SIFIR (kural sürümü 136): turu hiçbir düşmana saldırmadan bitirince 1d4 nekrotik (ıskalanan saldırı da sayılır). |
+| Katalog eşyası özelliği | stormsong-hat | Stormsong Hat: Fırtına Yükselişi (`stormsong-hat#1`) | YAKINDA-SIFIR (kural sürümü 136): DC +1 yerine vurduğun düşmanın kurtarma zarları −1; +1d4 gürültü sonraki büyü saldırısı isabetine. |
+| Katalog eşyası özelliği | diadem-of-spellstrike | Diadem of Spellstrike: Büyüsel Ahenk (`diadem-of-spellstrike#0`) | YAKINDA-SIFIR (kural sürümü 136): ek hasar silahın türünde değil güç türünde; en çok +5 sınırı yok. |
+| Katalog eşyası özelliği | shadowstep-cloak | Shadowstep Cloak: Gölge Adımı (1 yük, KD) (`shadowstep-cloak#1`) | YAKINDA-SIFIR (kural sürümü 136): varış altıgeninin loş olması denetlenmez. |
+| Katalog eşyası özelliği | weavefold-cloak | Weavefold Cloak: Element Emme (2 yük, UD 1d2) (`weavefold-cloak#1`) | YAKINDA-SIFIR (kural sürümü 136): tepkiyle element hasarını yarıya indirir; sonraki isabete +1d6 element yok. |
 | Katalog eşyası özelliği | stormwing-cloak | Stormwing Cloak: Temel etki (`stormwing-cloak#0`) | +1 AC çalışır; düşme hasarına direnç yok |
 | Katalog eşyası özelliği | frostmist-cloak | Frostmist Cloak: Ayaz Tepkisi (`frostmist-cloak#1`) | 1d4 soğuk karşılığı çalışır (retort); turda bir DC 13 CON hız −10 ft ve su altıgenini buza çevirme yok |
 | Katalog eşyası özelliği | thunderskin-cloak | Thunderskin Cloak: Çınlayan Deri (`thunderskin-cloak#1`) | 1d4 gürültü karşılığı çalışır (retort); turda bir DC 14 CON Deafened yok |
+| Katalog eşyası özelliği | steamshell-cloak | Steamshell Cloak: Buhar Kaçışı (1 yük, KD) (`steamshell-cloak#0`) | YAKINDA-SIFIR (kural sürümü 136): tepkiyle bu saldırıya +2 AC; buhar bulutu oluşmaz. |
 | Katalog eşyası özelliği | soulcatcher-gauntlets | Soulcatcher Gauntlets: Temel etki (`soulcatcher-gauntlets#0`) | Unarmed Strike isabetine 1d8 kuvvet çalışır; CON +2 (en fazla 20) yok |
+| Katalog eşyası özelliği | soulcatcher-gauntlets | Soulcatcher Gauntlets: Ruh Akışı (`soulcatcher-gauntlets#1`) | YAKINDA-SIFIR (kural sürümü 136): iki ayrı pasif: ilk Unarmed Strike isabetinde ikisi de işler (seçim sorulmaz). |
+| Katalog eşyası özelliği | compass-gloves | Compass Gloves: Konum Kaydır (2 yük, UD 1d2) (`compass-gloves#1`) | YAKINDA-SIFIR (kural sürümü 136): başka yaratık yerine kendini 20 ft ışınlarsın. |
 | Katalog eşyası özelliği | blazing-fist-gauntlets | Blazing Fist Gauntlets: Temel etki (`blazing-fist-gauntlets#0`) | büyü saldırısı/DC +1 ve STR kurtarma +1 çalışır; silaha 1d4, Unarmed Strike'a 1d6 ateş eki yok (eşyada tek isabet eki) |
+| Katalog eşyası özelliği | luminous-gauntlets | Luminous Gauntlets: Parlayan İz (`luminous-gauntlets#0`) | YAKINDA-SIFIR (kural sürümü 136): hedef ışık yayar ve sonraki turunun sonuna dek saldırıları dezavantajlı (yalnız ilki değil). |
+| Katalog eşyası özelliği | winterclaw-gloves | Winterclaw Gloves: Donan Ayaklar (`winterclaw-gloves#0`) | YAKINDA-SIFIR (kural sürümü 136): buz yüzeyi hedefin kurtarmasından bağımsız oluşur. |
 | Katalog eşyası özelliği | dexterous-silk-gloves | Dexterous Silk Gloves: Temel etki (`dexterous-silk-gloves#0`) | DEX 18 sabitlemesi çalışır (zaten 18+ ise etkisiz); silah saldırısına +1 yok |
+| Katalog eşyası özelliği | sparkhand-gloves | Sparkhand Gloves: İletken Darbe (`sparkhand-gloves#0`) | YAKINDA-SIFIR (kural sürümü 136): metal ve su koşulları ayrı işler (ikisi birden +2d4); su altıgeninde yıldırım zinciri yüzey çözücüsünden. |
+| Katalog eşyası özelliği | darkstep-boots | Darkstep Boots: Karanlık Denge (`darkstep-boots#1`) | YAKINDA-SIFIR (kural sürümü 136): ağ, bitki ve buz zorlu arazi değil; Prone/Restrained kurtarmalarında avantaj (tam bağışıklık değil); yağ/gres kayması sürer. |
 | Katalog eşyası özelliği | darkstep-boots | Darkstep Boots: Gece Sıçraması (1 yük, KD) (`darkstep-boots#2`) | 2. seviye Misty Step slotsuz çalışır; eşya yükü yalnız uzun dinlenmede yenilenir (kısa dinlenme yok) |
 | Katalog eşyası özelliği | boots-of-unyielding | Boots of Unyielding: Temel etki (`boots-of-unyielding#0`) | hız +10 ft ve Paralyzed/Restrained kurtarma avantajı çalışır; zorlu arazi muafiyeti ve itilmeye karşı STR avantajı yok |
 | Katalog eşyası özelliği | frostspike-boots | Frostspike Boots: Temel etki (`frostspike-boots#0`) | soğuk direnci ve buz/kar zorlu arazi değil (Ice Walk) çalışır; buzda kayıp Prone olmama yok |
+| Katalog eşyası özelliği | waterskipper-sandals | Waterskipper Sandals: Temel etki (`waterskipper-sandals#0`) | YAKINDA-SIFIR (kural sürümü 136): sığ ve derin su altıgenleri zorlu arazi değil; çok derin su sınırı sürer. |
+| Katalog eşyası özelliği | windstep-sandals | Windstep Sandals: Bilge Adım (`windstep-sandals#0`) | YAKINDA-SIFIR (kural sürümü 136): Unarmed Strike'a WIS değiştiricisinin yarısı (en az 1; en çok 3 sınırı yok). |
+| Katalog eşyası özelliği | pale-blood-mask | Pale Blood Mask: Kan Coşkusu (`pale-blood-mask#0`) | YAKINDA-SIFIR (kural sürümü 136): kanama izlenmez: kesici hasar verdiğinde sonraki silah isabetine +2 ve +1d4. |
+| Katalog eşyası özelliği | fungal-crown | Fungal Crown: Spor Beslenmesi (`fungal-crown#0`) | YAKINDA-SIFIR (kural sürümü 136): yalnız senin Poisoned verdiğin düşmanda (20 ft içindeki herhangi biri ve yüzey hasarı izlenmez). |
+| Katalog eşyası özelliği | snow-witch-hat | Snow Witch Hat: Kış İradesi (`snow-witch-hat#1`) | YAKINDA-SIFIR (kural sürümü 136): soğuk hasarı verdiğin büyünün hedefine turda bir +1d4 soğuk; DC +1 yok. |
+| Katalog eşyası özelliği | high-command-ring | High Command Ring: İnfaz Mührü (1 yük, UD) (`high-command-ring#0`) | YAKINDA-SIFIR (kural sürümü 136): bir düşmanı düşürünce dolar; sonraki isabetinin hasar zarları bir kez daha eklenir (kritik hasarı; kritiğe bağlı diğer etkiler yok, 3 tur sınırı yerine savaş sonuna dek). |
 | Katalog eşyası özelliği | gamblers-edge-ring | Gambler's Edge Ring: Kumar Bedeli (`gamblers-edge-ring#1`) | bütün yetenek kurtarmalarında dezavantaj (konsantrasyon dahil) çalışır; ölüm kurtarmasında dezavantaj yok |
+| Katalog eşyası özelliği | snowburst-ring | Snowburst Ring: Kırağı Halkası (`snowburst-ring#0`) | YAKINDA-SIFIR (kural sürümü 136): buz alanı (Prone kurtarmalı); harita buz yüzeyi değil. |
+| Katalog eşyası özelliği | lightcall-ring | Lightcall Ring: Aydınlık Avı (`lightcall-ring#0`) | YAKINDA-SIFIR (kural sürümü 136): kurtarmalı büyüde turda bir hedefe. |
+| Katalog eşyası özelliği | spellstrike-ring | Spellstrike Ring: Cantrip Ahengi (`spellstrike-ring#0`) | YAKINDA-SIFIR (kural sürümü 136): en çok +5 sınırı yok. |
+| Katalog eşyası özelliği | sparkswall-ring | Sparkswall Ring: Yalıtımlı Taban (`sparkswall-ring#1`) | YAKINDA-SIFIR (kural sürümü 136): su altıgenindeyken bütün yıldırım hasarına bağışıklık (yalnız zincir hasarı değil). |
 | Katalog eşyası özelliği | spellwell-amulet | Spellwell Amulet: Yuva Pınarı (1 yük, UD) (`spellwell-amulet#1`) | GECE-KATALOG-KALAN (kural sürümü 110) ile bağlandı: büyü yuvası çalışır; Warlock Pact Magic yuvası ayrı seçilmez. |
 | Katalog eşyası özelliği | miststep-pendant | Miststep Pendant: Sis Kaçışı (1 yük, KD) (`miststep-pendant#0`) | 2. seviye Misty Step slotsuz çalışır; eşya yükü yalnız uzun dinlenmede yenilenir (kısa dinlenme yok) |
 | Katalog eşyası özelliği | dreadwing-charm | Dreadwing Charm: Temel etki (`dreadwing-charm#0`) | karanlık görüşü olmayana 30 ft çalışır; olanın menziline +30 ft eklenmez (motorda en yüksek değer) |

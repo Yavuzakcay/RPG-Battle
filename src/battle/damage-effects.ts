@@ -41,7 +41,7 @@ export function damageEffects(
   // KARAR101 (sürüm 101+; SRD 5.2.1 s. 85): Stone's Endurance her hasarda tepki (işaret `anyDamage` yalnız 101+ savaşta).
   const stone = stoneEnduranceFx(target, applied, rng);
   if (stone) { effects.push(stone); applied -= stone.amount; }
-  else for (const h of REDUCE_HOOKS) { const r = h(target, applied, rng); if (r) { effects.push(r); applied -= r.amount; break; } }
+  else for (const h of REDUCE_HOOKS) { const r = h(target, applied, rng, type); if (r) { effects.push(r); applied -= r.amount; break; } }
   // Görev GEM-IMZA-HAREKET (130+; yalnız 130+ savaşta kurulan etki): Gamma kuvvet kalkanı geçici HP'den önce emer.
   const shield = applied > 0 ? (target.effects ?? []).find((e) => (e.gemKalkan ?? 0) > 0) : undefined;
   if (shield) {

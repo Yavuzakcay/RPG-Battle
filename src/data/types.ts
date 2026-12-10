@@ -1024,6 +1024,8 @@ export interface ItemEffects {
   unarmoredBase?: number;
   /** Skoru en az bu değere çeker (Gauntlets of Ogre Power gibi). */
   setAbility?: Partial<Record<Ability, number>>;
+  /** Görev YAKINDA-SIFIR Tur 4: skora ek (en çok 20; Yıldız Taşı Tacı INT +2, Gümüş Gözyaşı Maskesi CHA +2). */
+  addAbility?: Partial<Record<Ability, number>>;
   /** Kuyruk 19: Armor +N (zırh giyiliyken) ve Shield +N (kalkan taşınırken). */
   armorAcBonus?: number;
   shieldAcBonus?: number;

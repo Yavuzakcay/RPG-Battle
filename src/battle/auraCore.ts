@@ -41,7 +41,8 @@ export type AuraEffect =
   | { kind: 'conditionImmune'; conditions: string[] }
   /** Görev P7: pasif direnç ve kurtulma dezavantajı. */
   | { kind: 'resist'; types: string[] }
-  | { kind: 'saveDis' }
+  /** YAKINDA-SIFIR Tur 4: `conditions` varsa yalnız bu durumlara karşı kurtarmalar. */
+  | { kind: 'saveDis'; conditions?: string[] }
   | { kind: 'noHeal' }
   | { kind: 'deathSaveDis' }
   /** Kuyruk K54: tur başı Motivasyon (Moral tam modu açıkken; en çoğu aşmaz). */
@@ -154,9 +155,9 @@ export function strongest(list: Array<{ owner: Combatant; spec: AuraSpec }>): Ar
 }
 
 /** Pasif aura alanları (syncAuras): save bonusu, durum bağışıklığı, can yenileyemez, ölüm save dezavantajı. */
-export function passiveAuraOf(state: BattleState, v: Combatant): { saveBonus: number; immune: string[]; noHeal: boolean; deathDis: boolean; deathAdv: boolean; resist: string[]; saveDis: boolean; healMult: number; ac: number; noTeleport: boolean } {
+export function passiveAuraOf(state: BattleState, v: Combatant): { saveBonus: number; immune: string[]; noHeal: boolean; deathDis: boolean; deathAdv: boolean; resist: string[]; saveDis: boolean; saveDisVs: string[]; healMult: number; ac: number; noTeleport: boolean } {
   const list = strongest(aurasOn(state, v).filter((x) => x.spec.trigger === 'passive'));
-  const out = { saveBonus: 0, immune: [] as string[], noHeal: false, deathDis: false, deathAdv: false, resist: [] as string[], saveDis: false, healMult: 1, ac: 0, noTeleport: false };
+  const out = { saveBonus: 0, immune: [] as string[], noHeal: false, deathDis: false, deathAdv: false, resist: [] as string[], saveDis: false, saveDisVs: [] as string[], healMult: 1, ac: 0, noTeleport: false };
   for (const { spec } of list) {
     const e = spec.effect;
     if (e.kind === 'saveBonus') out.saveBonus = Math.max(out.saveBonus, e.amount);
@@ -164,6 +165,7 @@ export function passiveAuraOf(state: BattleState, v: Combatant): { saveBonus: nu
     else if (e.kind === 'noHeal') out.noHeal = true;
     else if (e.kind === 'healMult') out.healMult = Math.min(out.healMult, e.mult);
     else if (e.kind === 'resist') out.resist = [...new Set([...out.resist, ...e.types])];
+    else if (e.kind === 'saveDis' && e.conditions?.length) out.saveDisVs = [...new Set([...out.saveDisVs, ...e.conditions])];
     else if (e.kind === 'saveDis') out.saveDis = true;
     else if (e.kind === 'acBonus') out.ac = Math.max(out.ac, e.amount);
     else if (e.kind === 'noTeleport') out.noTeleport = true;

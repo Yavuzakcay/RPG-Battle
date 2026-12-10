@@ -32,8 +32,15 @@ const waterAt = (state: BattleState, c: Combatant | undefined): boolean => !!(st
 function surfaceIs(state: BattleState, c: Combatant | undefined, kinds: string[]): boolean {
   if (!state.map || !c?.pos) return false;
   if (kinds.includes('water') && isWater(state, c.pos)) return true;
-  return surfacesAt(state, c.pos).some((z) => !!z.surface && kinds.includes(z.surface));
+  if (surfacesAt(state, c.pos).some((z) => !!z.surface && kinds.includes(z.surface))) return true;
+  // Tur 4: çalılık zemini (`g`).
+  if (kinds.includes('calilik') && tileChar(state, c) === 'g') return true;
+  // Büyü alanı (kimliğiyle: entangle, plant-growth, spike-growth…).
+  const at = `${c.pos.col},${c.pos.row}`;
+  return (state.map?.zones ?? []).some((z) => kinds.includes(z.spellId) && z.hexes.some((h) => `${h.col},${h.row}` === at));
 }
+/** Altıgenin taban zemin harfi. */
+const tileChar = (state: BattleState, c: Combatant | undefined): string | undefined => (c?.pos ? state.map?.tiles?.[c.pos.row]?.[c.pos.col] : undefined);
 function iceAt(state: BattleState, c: Combatant | undefined): boolean {
   if (!state.map || !c?.pos) return false;
   if (surfaceIs(state, c, ['ice'])) return true;
@@ -70,6 +77,12 @@ registerKosul136((state, actor, k, target) => {
     case 'ziplamaTurunda': return on && actor.traitTurns?.['p136:ziplama'] === turnKey(state);
     case 'kendiYerde': return on && (actor.altitudeFt ?? 0) <= 0 && !isAirborne(actor);
     case 'bagliSilah': return on && (actor.bonded?.length ?? 0) > 0;
+    case 'kendiSekilli': return on && !!actor.shape;
+    // Tur 4: geçici can; canın çeyreğin altında (0 hariç); olaydaki yaratık sen değilsin; hedefe sen meydan okudun.
+    case 'gecicCanli': return on && (actor.tempHp ?? 0) > 0;
+    case 'canCeyrekAlti': return on && actor.hp > 0 && actor.hp < actor.maxHp / 4;
+    case 'hedefBaskasi': return on && !!target && target.id !== actor.id;
+    case 'hedefMeydan': return on && !!target?.effects?.some((e) => e.tauntBy === actor.id);
     default: break;
   }
   if (k.startsWith('hedefAcEnAz:')) return on && !!target && target.ac >= Number(k.slice(12));
@@ -78,6 +91,7 @@ registerKosul136((state, actor, k, target) => {
   if (k.startsWith('kendiYuzey:')) return on && surfaceIs(state, actor, k.slice(11).split('/'));
   if (k.startsWith('hedefYuzey:')) return on && surfaceIs(state, target, k.slice(11).split('/'));
   if (k.startsWith('hedefBoyutEnCok:')) return on && !!target && 'TSMLHG'.indexOf(target.size ?? 'M') <= 'TSMLHG'.indexOf(k.slice(16));
+  if (k.startsWith('kendiZemin:')) { const ch = tileChar(state, actor); return on && !!ch && k.slice(11).includes(ch); }
   if (k.startsWith('kendiMod:')) { const [, ab, n] = k.split(':'); return on && ((actor.modifiers as Record<string, number>)[ab as string] ?? 0) >= Number(n); }
   return undefined;
 });
@@ -153,7 +167,7 @@ export interface Olay136 {
   /** Aynı hedefe bu komutta verilen bütün hasar türleri (silah + ek hasarlar). */
   hasarTurleri?: string[];
   /** Olayın kaynağı: büyü, cantrip, silah, silahsız. */
-  kaynak?: 'buyu' | 'cantrip' | 'silah' | 'silahsiz';
+  kaynak?: 'buyu' | 'cantrip' | 'silah' | 'silahsiz' | /** Tur 4: büyü dışı alan (nefes, özellik/yetenek alanı; `area_used`) */ 'alan';
 }
 
 const SPELL_CMDS = new Set(['cast_spell', 'spell_followup']);
@@ -196,7 +210,8 @@ export function olayTaramasi(before: BattleState, next: BattleState, events: Bat
   const byPair = new Map<string, Olay136>();
   for (const d of damagesOf(events)) {
     if (!d.dealer || !ids.has(d.dealer) || sideOf(d.targetId) === sideOf(d.dealer)) continue;
-    const k = d.unarmed ? 'silahsiz' as const : kaynak;
+    // Tur 4: büyü olmayan komutta sahibinin alanı (nefes, özellik alanı) `alan` kaynağıdır.
+    const k = d.unarmed ? 'silahsiz' as const : !spellCmd && events.some((e) => e.type === 'area_used' && e.actorId === d.dealer && e.targetIds.includes(d.targetId)) ? 'alan' as const : kaynak;
     const key = `${d.dealer}>${d.targetId}`;
     const o = byPair.get(key);
     if (o) { if (d.type && !o.hasarTurleri?.includes(d.type)) o.hasarTurleri = [...(o.hasarTurleri ?? []), d.type]; continue; }
@@ -227,6 +242,12 @@ export function olayTaramasi(before: BattleState, next: BattleState, events: Bat
       // Yakın dövüş: silahta `melee`, canavar saldırısında 5 ft bitişiklik (haritasız savaşta her saldırı).
       const close = e.melee === true || (!!a && !!t && (!next.map || !a.pos || !t.pos || adjacentFt(gap64(next, a, t), next)));
       if (close) out.push({ ownerId: e.targetId, tetik: e.hit ? 'yakinVuruldum' : 'iskalandim', otherId: e.actorId, ...(e.hit ? { hasarTuru: e.damageType } : {}) });
+      // 5 ft dışından (menzilli silah ya da büyü saldırısı) ıskalandın.
+      else if (!e.hit) out.push({ ownerId: e.targetId, tetik: 'uzaktanIskalandim', otherId: e.actorId, ...(spellCmd ? { kaynak: 'buyu' as const } : {}) });
+    }
+    // Wild Shape/Polymorph biçimine girdin.
+    if (e.type === 'shape_changed' && ids.has(e.actorId) && !!e.stats && !!(next.combatants[e.actorId]?.shape) && !before.combatants[e.actorId]?.shape) {
+      out.push({ ownerId: e.actorId, tetik: 'bicimeGirince' });
     }
   }
   // Saldırmadan tur sonu (`turSonu` ilkelleri `paket/index.ts` komut sonunda zaten çalışır).
@@ -245,6 +266,7 @@ export function olayUygun(p: Record<string, unknown>, o: Olay136): boolean {
     if (k === 'cantrip' && o.kaynak !== 'cantrip') return false;
     if (k === 'silah' && o.kaynak !== 'silah') return false;
     if (k === 'silahsiz' && o.kaynak !== 'silahsiz' && o.kaynak !== 'silah') return false;
+    if (k === 'alan' && o.kaynak !== 'alan') return false;
   }
   const t = p.olayTurleri as string[] | undefined;
   const have = o.hasarTurleri ?? (o.hasarTuru ? [o.hasarTuru] : []);

@@ -136,7 +136,7 @@ export function dodgeActive(conds: string[]): boolean {
 }
 
 /** Kurtarma zarını yapan: durumları, avantajlı save'leri (Danger Sense) ve Rage (STR avantajı). */
-export type SaveSubject = { conditions: string[]; saveAdvantage?: Ability[]; packStrAdv?: boolean; rage?: unknown; rageStrAdvantage?: boolean; hp?: number; maxHp?: number; authorityAdv?: boolean; auraSaveDis?: boolean; srd83?: true; srd96?: true; allyAura?: { saveAdvAll?: true };
+export type SaveSubject = { conditions: string[]; saveAdvantage?: Ability[]; packStrAdv?: boolean; rage?: unknown; rageStrAdvantage?: boolean; hp?: number; maxHp?: number; authorityAdv?: boolean; auraSaveDis?: boolean; auraSaveDisVs?: string[]; srd83?: true; srd96?: true; allyAura?: { saveAdvAll?: true };
   effects?: Array<{ name?: string; saveDisVs?: Array<{ damage?: string; condition?: string }>; saveDisVsGenis?: true; saveAdv?: Ability[]; saveDis?: Ability[]; saveDisAll?: boolean; saveAdvVs?: string[]; saveAdvKind?: string[]; bloodiedAdv?: { save?: boolean }; firstRoll?: { mode: 'advantage' | 'disadvantage'; on: Array<'attack' | 'save'> }; speedZero?: boolean }> };
 
 /**
@@ -184,6 +184,8 @@ export function saveModeWhy(base: RollMode, who: string[] | SaveSubject, ability
   // Görev B1: süren etkinin save dezavantajı (Reduce, Ray of Enfeeblement: STR).
   // Kuyruk AS1b (sürüm 71+ alt soy etkisi): hasar türü / durum bağlamlı kurtarma dezavantajı (`saveDisVs`).
   if (s.auraSaveDis) D('aura');
+  // YAKINDA-SIFIR Tur 4: durum süzgeçli aura dezavantajı (Dreadwall: Frightened).
+  else if (s.auraSaveDisVs?.length && !!ctx?.against?.some((x) => s.auraSaveDisVs!.includes(x))) D('aura');
   for (const e of fx) if (saveDisVs([e], ctx)) D('lineage', e.name);
   for (const e of fx) if (e.saveDis?.includes(ability) || e.saveDisAll || (e.firstRoll?.on.includes('save') && e.firstRoll.mode === 'disadvantage')) D('effect', e.name);
   // Mekanik matris B01 (sürüm 83+, `srd83` işareti): SRD 5.2.1 Restrained "You have Disadvantage on Dexterity saving throws."

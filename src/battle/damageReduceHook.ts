@@ -6,6 +6,7 @@
 import type { Rng } from '../rules/dice';
 import type { Combatant, DamageEffect } from './types';
 
-export type DamageReduceHook = (target: Combatant, applied: number, rng: Rng) => Extract<DamageEffect, { kind: 'stone_endurance' }> | null;
+/** `damageType`: YAKINDA-SIFIR Tur 4 (paket `tepki.turler`: yalnız bu türlerde); küçük harf. */
+export type DamageReduceHook = (target: Combatant, applied: number, rng: Rng, damageType?: string) => Extract<DamageEffect, { kind: 'stone_endurance' }> | null;
 export const REDUCE_HOOKS: DamageReduceHook[] = [];
 export const registerDamageReduceHook = (h: DamageReduceHook): void => { if (!REDUCE_HOOKS.includes(h)) REDUCE_HOOKS.push(h); };

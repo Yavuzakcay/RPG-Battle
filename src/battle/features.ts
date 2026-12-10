@@ -362,7 +362,8 @@ export function weaponAttackEvents(
   // Görev P0: kayıtlı isabet kancaları (ek paket ilkelleri: ek hasar; zorla hareket, durum, işaret saldırıdan sonra).
   const hooked = result.hit && (actor.paket || actor.effects?.some((e) => e.inspireUses?.length)) ? hitHookResults(state, actor, target, { spell: !!option.spell, melee: !option.ranged && !option.spell, ranged: !!option.ranged && !option.spell,
     critical: result.critical, advantage: mode === 'advantage', weaponType: dmgType ?? '', rolls: result.damage?.rolls ?? [], dice: swap?.dice ?? option.damage,
-    ...(option.weaponId ? { weaponId: option.weaponId } : {}) }, rng) : null;
+    ...(option.weaponId ? { weaponId: option.weaponId } : {}),
+    ...(!option.spell && option.ranged && (option.meleeWeapon || option.returns || option.weaponId === 'sling' || !!WEAPON_LIST.find((w) => w.id === option.weaponId)?.thrown) ? { thrown: true } : {}) }, rng) : null;
   if (hooked) bonus = { ...bonus, extras: [...bonus.extras, ...hooked.extras] };
   // Kuyruk K54c: Yazgı Mührü: mühürlüye isabet eden dost mühürleyenin yeterliliği kadar ek hasar.
   const sealPlus = result.hit ? sealBonus(state, actor, target) : 0;

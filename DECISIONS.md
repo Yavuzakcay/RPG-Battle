@@ -71,6 +71,28 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
     kez"i tur başında 2'ye dolan yük; Parlaklık yükü depo kaynağı; Shattervow'un "kılıç kırılır"ı yükün bir daha dolmaması; çok kademeli
     alan güçleri (Üçlü Çöküş, Yıldız Çekimi) aynı düğmede sırayla; koşu/sürükleme güçleri (Kızgın Hücum) çizgi kurtulması olarak (kısmi).
 
+- **Tur 4 (katalog zırh, kalkan, aksesuar; 264 → 112):** 152 güç daha (`scripts/yakinda_esya_diger.py`; toplam 322: 228 çalışır,
+  94 kısmi). Yeni ilkel türü yok; var olanlara alan ve koşul (hepsi 136 verisi):
+  - Koşullar `gecicCanli`, `canCeyrekAlti`, `hedefBaskasi` (olaydaki yaratık sen değilsin), `hedefMeydan` (hedefe sen meydan okudun),
+    önek `kendiZemin:<harfler>`; `kendiYuzey` çalılık (`g`) ve büyü alanı kimliği; tetikler `uzaktanIskalandim`, `bicimeGirince`;
+    olay kaynağı `alan` (büyü olmayan alan: nefes, özellik alanı); formül `$hiz`, `$wisYari1`, `$<yetenek>1` (en az 1), `$buyu1`.
+  - `koruma`: durum bağışıklığı, zorla harekete bağışıklık (`k109.forcedImmune`), itme kısaltma (`pushShorten136`), kolay zemin
+    (`normalTiles`), su üstü (`waterWalk`), çarpma eki (`carpmaEk136`: iten yaratığın çarptırdığına ezici + Prone, ev kuralından
+    bağımsız); `zarEtkisi`: ışık, süreli direnç, iyileştirme eki (`healPlus136`, büyü ve paket iyileştirmesi), yan el değiştiricisi
+    (kurulumda `offHandOption`'a), eksi `hasarCezasi`; `hasar.basarisizHizCarpan`; `hiz` dostlara/yarıçap; `ekSaldiri` olaydaki
+    yaratığa (her olay tetiğiyle); `sonrakiIsabet` tur başı; `zarYenile` `arti` (başarısız zara ek, kaynaklı); `buyuGucu.yakinDezYok`
+    (`range.ts`); `buyuDegisimi.ceviklik` (paket Quickened: `pkQuick`, `metamagic.quickened` 0; cantrip/okul/saldırıdan sonra);
+    `yuzeyOlustur.karanlik` (Darkness alanı); `iyilestirme.haricKendi`/`yalnizYarali`; `bicim.erisimFt`; `ekHasar.saldiri: firlatma`
+    (Thrown/dönen silah/Sling; `HitContext.thrown`); aura `kurtulmaDezavantaji.durumlar` (`auraSaveDisVs`); `direnc` eksi `miktar`
+    (alınan hasara eklenir, `flatReduce` eksileri toplanır); `canArtisi` eksi (azami can düşer); `beceriBonusu` süren etkiyle
+    (`skillPlus136`, koşullu da, eksi değer); `tepki hasarAlinca yariya` `turler` süzgeci (`damageReduceHook` hasar türü).
+  - Eşya etkisi `effects.addAbility` (sürümsüz, karakter türetmesi; INT/CHA +2, en çok 20).
+  - **Yorumlar:** zırh/aksesuar silaha bağlı değil, isabet güçleri her silahta (eldivenler `bag: silahsiz` → Unarmed Strike); "geçici can
+    sürdükçe" koşul olarak (`gecicCanli`); "kendi sonraki tur başına dek" = `sure: 1`; Çift Form'un iki formu aynı biçim kimliği (biri
+    ötekinin yerini alır); İnfaz Mührü kritik yerine hasar zarlarını bir kez daha ekler (`zarDegistir carpan`); Hızlı Yanılsama'da
+    "isabet" bu tur herhangi bir silah saldırısı; Kaya Kütlesi'nin uzun atlama yasağı yok (kısmi); dönen/fırlatılan ayrımı silah
+    verisinin `thrown` işaretinden.
+
 ## RENKLI-KADIM-DENGE-2: renkli ejderha boss satırlarının ikinci turu, Kolay listeleri (2026-12-10; kural ve kayıt sürümü aynı)
 
 - **Kapsam:** yalnız `data/sim-boss.json` (eşlikçi listesi ve harita) ve sim aracı; SRD canavar verisi, efsanevi veri ve gem dosyaları

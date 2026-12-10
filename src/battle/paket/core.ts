@@ -17,6 +17,7 @@ import { BOOK, hasBook, p12Features, twinSchoolOf } from './p12core';
 import { p12On } from './p12surum';
 import { kanca122On } from '../kanca122Surum';
 import { kosul136 } from './p136hook';
+import { yakindaOn } from '../yakindaSurum';
 import { rollDice, rollTag, type Rng } from '../../rules/dice';
 import type { ActiveEffect, BattleState, Combatant, ReactionSpec, UsableFeature } from '../types';
 import type { Ilkel, PaketBag, PaketOzellik } from './bag';
@@ -48,8 +49,13 @@ export function formul(v: unknown, c: Combatant): string {
   const x = byLevel(v, paketLevel(c));
   if (typeof x === 'number') return String(x);
   if (typeof x !== 'string') return '0';
-  const s = x.replace(/\s+/g, '').replace(/\$(pbYari|pb|lvlYari|lvl2|lvl|str|dex|con|int|wis|cha|buyu)/g, (_, k: string) => {
+  const s = x.replace(/\s+/g, '').replace(/\$(pbYari|pb|lvlYari|lvl2|lvl|hiz|wisYari1|str1|dex1|con1|int1|wis1|cha1|buyu1|str|dex|con|int|wis|cha|buyu)/g, (_, k: string) => {
     switch (k) {
+      // YAKINDA-SIFIR Tur 4 (136 verisi): yürüme hızı; değiştiricinin en az 1'i; WIS değiştiricisinin yarısı (en az 1).
+      case 'hiz': return String(Math.max(0, c.speed));
+      case 'wisYari1': return String(Math.max(1, Math.floor(mod(c, 'wis') / 2)));
+      case 'buyu1': return String(Math.max(1, castMod(c)));
+      case 'str1': case 'dex1': case 'con1': case 'int1': case 'wis1': case 'cha1': return String(Math.max(1, mod(c, k.slice(0, 3))));
       case 'pb': return String(c.proficiency);
       case 'pbYari': return String(Math.max(1, Math.floor(c.proficiency / 2)));
       case 'lvl': return String(paketLevel(c));
@@ -251,13 +257,28 @@ export function passiveBody(p: Ilkel, c: Combatant, state?: BattleState): Partia
     // P7: büyülü vuruş, koruma, algı, saldırmadan kurtulma.
     case 'buyuluVurus': return { pkMagic: val<string[]>(p, 'kapsam') ?? ['kendi'] };
     case 'koruma': return { ...(p.kritikBagisikligi ? { noCrit: true } : {}), ...(p.agYurur === true ? { webWalker: true as const } : {}), ...(p.bitkiYurur === true ? { plantWalker: true as const } : {}), ...(typeof p.konsantrasyonBonusu === 'number' ? { concBonus: p.konsantrasyonBonusu } : {}), ...(p.itmeDirenci && (!state || ruleVersion(state) >= 42) ? { pkPushResist: true } : {}), ...(p.konsantrasyonAvantaji ? { concAdv: true } : {}),
-      ...(Array.isArray(p.durumAvantaji) || p.buyulereAvantaj ? { saveAdvAgainst: [...((p.durumAvantaji as string[] | undefined) ?? []), ...(p.buyulereAvantaj ? ['spell'] : [])] } : {}) };
+      ...(Array.isArray(p.durumAvantaji) || p.buyulereAvantaj ? { saveAdvAgainst: [...((p.durumAvantaji as string[] | undefined) ?? []), ...(p.buyulereAvantaj ? ['spell'] : [])] } : {}),
+      // YAKINDA-SIFIR Tur 4 (136 verisi): durum bağışıklığı, zorla harekete bağışıklık/kısalma, kolay zemin, su üstü, çarpma eki.
+      ...(Array.isArray(p.durumBagisikligi) ? { immune: p.durumBagisikligi as string[] } : {}),
+      ...(p.itmeBagisikligi === true ? { k109: { forcedImmune: true } } : {}),
+      ...(typeof p.itmeAzaltFt === 'number' ? { pushShorten136: p.itmeAzaltFt } : {}),
+      ...(typeof p.kolayZemin === 'string' && p.kolayZemin ? { normalTiles: [...p.kolayZemin] } : {}),
+      ...(p.suUstu === true ? { waterWalk: true as const } : {}),
+      ...(p.carpmaEk !== undefined ? { carpmaEk136: formul(p.carpmaEk, c) } : {}) } as Partial<ActiveEffect>;
     case 'algi': return { ...(typeof p.karanlikGorusFt === 'number' ? { darkvision: p.karanlikGorusFt } : {}), ...(typeof p.gercekGorusFt === 'number' ? { pkTruesight: p.gercekGorusFt } : {}),
       ...(p.gorunmezGor ? { seeInvisible: true } : {}),
       // YAKINDA-SIFIR (136 verisi): ışık yayma (altıgen; `litHexes`).
       ...(typeof p.isikFt === 'number' ? { light: Math.max(0, Math.floor(ftToHex(p.isikFt, state ?? null))) } : {}),
       ...(typeof p.losFt === 'number' ? { lightDim: Math.max(0, Math.floor(ftToHex(p.losFt, state ?? null))) } : {}) };
     case 'saldirmadanSave': return { sanctuary: { dc: dcOf(p.save as Record<string, unknown>, c) } };
+    // YAKINDA-SIFIR (136 verisi): beceri bonusu ve avantajı (koşullu da; `rules/skills.ts` `skillBonus`, `checkAdvSkill`).
+    case 'beceriBonusu': {
+      if (state && !yakindaOn(state)) return null;
+      const list = String(p.beceriler ?? '').split(',').map((x) => x.trim()).filter(Boolean);
+      if (!list.length) return null;
+      return { ...(typeof p.miktar === 'number' ? { skillPlus136: Object.fromEntries(list.map((k) => [k, p.miktar as number])) } : {}),
+        ...(p.avantaj === true ? { checkAdvSkill: list.map((skill) => ({ skill })) } : {}) } as Partial<ActiveEffect>;
+    }
     // P9 (sürüm 38+): ek tepki hakkı, Flurry ek vuruşu.
     case 'tepkiHakki': return state && !p9On(state) ? null : val<boolean>(p, 'herTur') === false ? null : { pkReactive: true };
     case 'flurryEk': return state && !p9On(state) ? null : { pkFlurry: flatNum(p.ekVurus, c) };
@@ -298,6 +319,12 @@ export function zarBody(p: Ilkel, c: Combatant): Partial<ActiveEffect> {
   // P6: d20 alt sınırı ve kritik eşiği.
   if (typeof p.d20AltSinir === 'number') out.pkD20Min = { value: p.d20AltSinir, on: (val<string[]>(p, 'd20Icin') ?? ['saldiri', 'kurtulma', 'kontrol']).map((x) => (x === 'saldiri' ? 'attack' : x === 'kurtulma' ? 'save' : 'check')) };
   if (typeof p.kritikAralik === 'number') out.pkCritOn = p.kritikAralik;
+  // YAKINDA-SIFIR (136 verisi): silah/silahsız vuruş hasarından sabit düşüş (en az 1).
+  if (p.hasarCezasi !== undefined) out.damagePenalty = { die: String(Math.max(0, flatNum(p.hasarCezasi, c))), weaponOnly: true, min: 1 };
+  // YAKINDA-SIFIR Tur 4 (136 verisi): ışık yayma, süreli direnç, iyileştirme eki (yan el değiştiricisi kurulumda, `itemStat136`).
+  if (typeof p.isik === 'number') out.light = Math.max(0, Math.floor(ftToHex(p.isik, null)));
+  if (Array.isArray(p.direncler) && p.direncler.length) out.resist = p.direncler;
+  if (typeof p.iyilestirmeEki === 'number') out.healPlus136 = p.iyilestirmeEki;
   // KANCA-122 (122+ verisi): bir sonraki turunun başına kadar tepki yok.
   if (p.tepkiYok === true) { out.noReactions = true; out.untilOwnTurnStart = true; }
   if (p.zar !== undefined) {
@@ -322,7 +349,7 @@ export function auraSpec(p: Ilkel, c: Combatant, i: number, s: HexScaleSrc): Rec
               : etki === 'olumKurtulmaAvantaji' ? { kind: 'deathSaveAdv' }
                 : etki === 'olumKurtulmaDezavantaji' ? { kind: 'deathSaveDis' }
                   : etki === 'direnc' ? { kind: 'resist', types: [...((p.turler as string[] | undefined) ?? []), ...(p.hasarKaynagi === 'buyu' ? ['buyu'] : [])] }
-                    : etki === 'kurtulmaDezavantaji' ? { kind: 'saveDis' } : { kind: 'moral', amount: n() };
+                    : etki === 'kurtulmaDezavantaji' ? { kind: 'saveDis', ...(Array.isArray(p.durumlar) && p.durumlar.length ? { conditions: p.durumlar } : {}) } : { kind: 'moral', amount: n() };
   const save = p.save as Record<string, unknown> | undefined;
   return { id: `pk-aura:${c.id}:${i}`, name: (p.ad as string | undefined) ?? 'Aura', radius: Math.max(0, Math.floor(ftToHex(flatNum(p.yaricapFt, c), s))), filter, trigger, effect,
     ...(save ? { save: { ability: save.yetenek, dc: dcOf(save, c) } } : {}), ...(p.cesaret !== undefined ? { cesaret: p.cesaret } : {}),
@@ -393,6 +420,7 @@ export function withPaket(state: BattleState): BattleState {
     // Kuyruk P11 (sürüm 42+): yalnız kendine bedava büyüler, paket Twinned.
     const selfOnly: string[] = [];
     let twin: Combatant['pkTwin'];
+    let quick: Combatant['pkQuick'];
     // P11: zar havuzu savaş başında en az N (`zarHavuzu.savasBasiEnAz`).
     const poolMin: Record<string, number> = {};
     const bonded: string[] = [];
@@ -401,6 +429,12 @@ export function withPaket(state: BattleState): BattleState {
       if (ruleVersion(state) >= 42 && p.tur === 'buyuDegisimi' && p.ikiz === true && c.metamagic?.twinned === undefined) {
         const k = costOf(c, p);
         twin = { ...(k ? { resource: k.id } : {}), cost: k?.cost ?? 0 };
+      }
+      // YAKINDA-SIFIR Tur 4 (136+): paket Quickened Spell (eylem süreli büyü bonus eylemle; kaynakla).
+      if (yakindaOn(state) && p.tur === 'buyuDegisimi' && p.ceviklik === true && c.metamagic?.quickened === undefined) {
+        const k = costOf(c, p);
+        const okul = typeof p.okul === 'string' ? p.okul.split(',').map((x) => x.trim().toLowerCase()).filter(Boolean) : [];
+        quick = { ...(k ? { resource: k.id } : {}), cost: k?.cost ?? 0, cantripOnly: p.seviyeli !== true, ...(okul.length ? { schools: okul } : {}), ...(p.saldiriSonrasi === true ? { afterAttack: true } : {}) };
       }
       if (ruleVersion(state) >= 42 && p.tur === 'zarHavuzu' && p.savasBasiEnAz !== undefined) {
         const k = costOf(c, p);
@@ -413,7 +447,8 @@ export function withPaket(state: BattleState): BattleState {
       // P6: ikinci saldırı (Saldırı eylemindeki saldırı sayısı en az bu).
       if (p.tur === 'ekSaldiri' && typeof p.saldiriSayisi === 'number') attacks = Math.max(attacks, p.saldiriSayisi);
       if (p.tur === 'zarEtkisi' && p.inisiyatifBonusu !== undefined) init += flatNum(p.inisiyatifBonusu, c);
-      if (p.tur === 'canArtisi' && p9On(state)) hpPlus += Math.max(0, flatNum(p.miktar, c));
+      // YAKINDA-SIFIR (136+): eksi can artışı (eşya bedeli: azami HP düşer, en az 1).
+      if (p.tur === 'canArtisi' && p9On(state)) hpPlus += yakindaOn(state) ? flatNum(p.miktar, c) : Math.max(0, flatNum(p.miktar, c));
       const body = boundPassive(state, f, passiveBody(p, c, state));
       if (body && Object.keys(body).length) effects.push({ ...body, id: effId(f.key, i), name: (p.ad as string | undefined) ?? f.ad, sourceId: c.id } as ActiveEffect);
     });
@@ -424,11 +459,13 @@ export function withPaket(state: BattleState): BattleState {
       ...(effects.length ? { effects: [...(c.effects ?? []), ...effects] } : {}),
       ...(init ? { initiativeBonus: c.initiativeBonus + init } : {}),
       ...(attacks !== c.attacksPerAction ? { attacksPerAction: attacks } : {}),
-      ...(hpPlus ? { maxHp: c.maxHp + hpPlus, hp: c.hp + hpPlus } : {}),
+      ...(hpPlus ? { maxHp: Math.max(1, c.maxHp + hpPlus), hp: Math.max(1, Math.min(c.maxHp + hpPlus, c.hp + hpPlus)) } : {}),
       ...(thrownAdd.length ? { weaponOptions: [...c.weaponOptions, ...thrownAdd] } : {}),
       ...(bonded.length ? { bonded: [...new Set(bonded)] } : {}),
       ...(selfOnly.length ? { pkSelfOnly: [...new Set(selfOnly)] } : {}),
-      ...(twin ? { pkTwin: twin, metamagic: { ...c.metamagic, twinned: 0 } } : {}),
+      ...(twin ? { pkTwin: twin } : {}),
+      ...(quick ? { pkQuick: quick } : {}),
+      ...(twin || quick ? { metamagic: { ...c.metamagic, ...(twin ? { twinned: 0 } : {}), ...(quick ? { quickened: 0 } : {}) } } : {}),
       ...(p12On(state) && twinSchoolOf(c) ? { pkTwinSchool: twinSchoolOf(c) } : {}),
       ...(Object.keys(poolMin).length ? { resources: { ...c.resources, ...poolMin } } : {}),
       // P7: savaş başındaki kaynaklar (`kaynakYenile` üst sınırı).

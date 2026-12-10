@@ -153,8 +153,8 @@ export function itemBag(names: string[], /** GECE-KATALOG-KALAN: savaşın kural
         if (typeof q.yaratik === 'string') q.yaratik = ref(q.yaratik);
         return q;
       });
-      // Silah bağı: `bag: yok` bağsız (her saldırı/büyü), `silahsiz` yalnız Unarmed Strike; yoksa eşyanın silahı.
-      const bag136 = o.bag === 'yok' ? {} : o.bag === 'silahsiz' && silah !== undefined ? { silah: 'unarmed-strike' } : bound;
+      // Silah bağı: `bag: yok` bağsız (her saldırı/büyü), `silahsiz` yalnız Unarmed Strike (silahsız eşyada da: eldiven); yoksa eşyanın silahı.
+      const bag136 = o.bag === 'yok' ? {} : o.bag === 'silahsiz' ? { silah: 'unarmed-strike' } : bound;
       if (list.length) ozellikler.push({ key: `esya:${it.id}/${o.id}`, ad: o.ad, ilkeller: list, ...bag136 });
     }
   }
@@ -169,21 +169,27 @@ export function mergeBags(a: PaketBag | undefined, b: PaketBag): PaketBag {
 }
 
 /**
- * Görev YAKINDA-SIFIR (136): eşya güçlerinin savaşçı kurulumunda yazılan sabit ekleri: büyü DC'si ve büyü saldırısı (`buyuGucu`),
- * beceri bonusu ve avantajı (`beceriBonusu`). Yalnız koşulsuz pasif ilkeller; çağıran 136+ savaşta uygular (`create.ts`).
+ * Görev YAKINDA-SIFIR (136): eşya güçlerinin savaşçı kurulumunda yazılan sabit ekleri: büyü DC'si ve büyü saldırısı (`buyuGucu`).
+ * Yalnız koşulsuz pasif ilkeller; çağıran 136+ savaşta uygular (`create.ts`). Beceri bonusu ve avantajı (`beceriBonusu`) süren etkiyle
+ * (`paket/core.ts` `passiveBody`: koşullu ve koşulsuz aynı yoldan).
  */
-export function itemStat136(bag: PaketBag | undefined): { dc: number; atk: number; skills: Record<string, number>; adv: string[] } {
-  const out = { dc: 0, atk: 0, skills: {} as Record<string, number>, adv: [] as string[] };
+export function itemStat136(bag: PaketBag | undefined): { dc: number; atk: number; offhand: boolean } {
+  const out = { dc: 0, atk: 0, offhand: false };
   for (const f of bag?.ozellikler ?? []) for (const p of f.ilkeller) {
     if (p.kosul || (p.tetik !== undefined && p.tetik !== 'pasif')) continue;
     if (p.tur === 'buyuGucu') { out.dc += typeof p.dcBonusu === 'number' ? p.dcBonusu : 0; out.atk += typeof p.saldiriBonusu === 'number' ? p.saldiriBonusu : 0; }
-    if (p.tur === 'beceriBonusu') {
-      const list = String(p.beceriler ?? '').split(',').map((x) => x.trim()).filter(Boolean);
-      for (const sk of list) {
-        if (typeof p.miktar === 'number') out.skills[sk] = (out.skills[sk] ?? 0) + p.miktar;
-        if (p.avantaj === true && !out.adv.includes(sk)) out.adv.push(sk);
-      }
-    }
+    // Tur 4: yan el saldırısına yetenek değiştiricisi (İkiz El Eldivenleri; savaşçı kurulurken seçeneğe yazılır).
+    if (p.tur === 'zarEtkisi' && p.yanElDegistirici === true) out.offhand = true;
+  }
+  return out;
+}
+
+/** Görev YAKINDA-SIFIR (136): eşya güçlerinin verdiği büyüler (`buyuVer.buyular`), bilinenlerde olmayanlar. */
+export function itemSpells136(bag: PaketBag | undefined, known: readonly string[]): string[] {
+  const out: string[] = [];
+  for (const f of bag?.ozellikler ?? []) for (const p of f.ilkeller) {
+    if (p.tur !== 'buyuVer' || !Array.isArray(p.buyular)) continue;
+    for (const n of p.buyular as string[]) if (!known.includes(n) && !out.includes(n)) out.push(n);
   }
   return out;
 }
