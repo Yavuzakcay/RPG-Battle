@@ -2,6 +2,36 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## V2-HARITA A: v2 görsel envanteri ve hex ızgara şeması (Aşama 0 + 1; 2026-12-10; oyun kuralı, kural sürümü ve kayıt sürümü aynı)
+
+1. **Ayrı dosya:** v2 ızgarası harita başına `harita/<bolge>/izgara/<kimlik>.json`. v1 harita JSON'una alan eklenmedi; v1 yükleyici
+   (`harita/*/*.json`) ve bütün harita betikleri bu klasörü görmez, eski haritalar aynen çalışır. `harita/` klasör kuralına `izgara/` eklendi.
+2. **Şema** (`src/map/izgara/model.ts`, doğrulama `dogrula.ts`, sınırlar `data/v2-izgara.json`): `izgara` (`sutun`, `satir`, `kose` 4 köşe
+   sol üst → sağ üst → sağ alt → sol alt, ızgaranın çevreleyen dikdörtgeninin görseldeki yeri, görsel pikselinde; `duzlem` zemin|tavan;
+   `aci` bilgi; `seviyeKayma` = 1 seviyenin ekrandaki kayması), `maske` (zemin izdüşümü içerideyse oyun alanı), `engeller`, `yariEngel`,
+   `cikis` (`hedef` kimlik|null) adlı poligonlar (altıgenin son ekran merkeziyle denenir), `yukseklik` (üst yüzeye çizilen poligon +
+   seviye 1..8; yüksekten alçağa), `rampa` (ızgara dikdörtgeni 1 tabanlı, `alt`→`ust` doğrusal, `eksen`, `ters`; isteğe bağlı kendi
+   dörtgeni `kose`: duvar boyunca uzayan merdiven gibi hücreler o dörtgene yerleşir, zemindeki yerleri boş kalır), `durum` taslak|onayli,
+   `gorseller` (varyant başına dosya; gündüz/gece aynı kamera, aynı boyut zorunlu), `v1` (karşılık kimliği ya da null).
+3. **Geometri:** flat-top odd-q (`src/rules/hex.ts` ile aynı), dikdörtgen → dörtgen homografisi (Heckbert), ters hit-test önde çizilen
+   önce (rampa → yüksek seviye → zemin). Hücre sınıfı yalnız merkezle; %20/%10 kaplama eşikleri Aşama 1B'ye kaldı.
+4. **Boyut kuralı:** ince hex ≈3 ft, v1 sütun/satır × 5/3 yuvarlanır (15×7 → 25×12, 21×11 → 35×18, 31×17 → 52×28; `inceBoyut`).
+   v1 karşılığı yoksa görsel oranından. **⚠ Açık Deniz** 15×8: görev metnindeki "14-16 × 7-8" aralığı uygulandı, 5/3 kuralı değil (kullanıcı kararı 2026-12-10: 15×8 kalır);
+   alt köşeler y 640'ta (kullanıcı kararı 2026-12-10; görev belgesindeki başlangıç dörtgeniyle aynı yükseklik).
+5. **Pilotlar** (hepsi `taslak`, kullanıcı onayına kadar kesin değil): Taht Salonu izometrik (`kale-taht-salonu`, v1 15×7 → 25×12;
+   podyum basamakları 1, taht platformu 2, sol merdiven 0→3 ve sağ merdiven 0→2 rampa (üst seviyeler kullanıcı kararı 2026-12-10), sütun, mangal, sandık/masa
+   engel, sıralar yarı engel), Han İçi (`kasaba-han-ici`, v1 yok, 27×12; direk tabanı, bar, şömine, merdiven altı, fıçı/sandık engel; masa,
+   tezgâh, bank yarı engel; sol üst merdiven 0→1 + sahanlık 1; çift kapı çıkış; sandalye ve tabure yürünür), Açık Deniz (`deniz-acik`,
+   tavan düzlemi, üst kenar bakana yakın; jeton çizimi Aşama 3).
+6. **Önizleme** `npm run v2-izgara` (sharp ile SVG katmanı; görsel `assets-ham/harita-v2/`, worktree'de ana deponun kökünden bulunur,
+   `--ham` ya da `V2_HAM`): `harita/<bolge>/onizleme/<kimlik>-v2-izgara.png` (kullanıcı kararı 2026-12-10: v1 geniş haritaların Gemini
+   referansı `<ad>-izgara.png` ile çakışmasın diye `-v2-` eki).
+7. **Envanter** (Aşama 0): `V2-HARITA-ENVANTER.md` §6 ve CSV `v2_*` sütunları; açı/düzenli gözle, boyut ölçülerek. Sunak, Malek ve
+   Mezar Labirenti (3D'de kaldı) listeye alınmadı; v2 görseli olmayan v1 varyantı "görsel yok", JSON uydurulmadı.
+8. Görev belgeleri depoda: `harita/belgeler/V2-KUYRUK.md` (kuyruk) ve `V2-HEX-IZGARA-GOREV.md` (pilot görevi; 21×11 ve "yeni mekanik yok"
+   ifadeleri kuyrukla geçersiz).
+9. Modül saf, React yok; uygulama içe aktarmaz (ana parça değişmez). Aşama 1B (ince ızgara altyapısı, hexScale, ayak izi, sabit dönüşümü)
+   ve Aşama 2–4 başlamadı.
 ## VOLKAN-V2-GORSEL: v2 görseller kırpmasız alındı, haritalara bağlanmadı (2026-12-10; mekanik, kural ve kayıt sürümü değişmedi)
 
 - **Kullanıcı kararı (2026-12-10):** Volkan v2 görselleri ortadan kırpılmaz; hex ızgarası görselin kendi oranında (3:2, 1,49)
