@@ -979,7 +979,8 @@
       "senaryo": "col",
       "seviye": 7,
       "normal": {
-        "young-blue-dragon": 1
+        "young-blue-dragon": 1,
+        "blue-dragon-wyrmling": 4
       },
       "kolay": {
         "young-blue-dragon": 1
@@ -995,7 +996,8 @@
       "senaryo": "col",
       "seviye": 13,
       "normal": {
-        "adult-blue-dragon": 1
+        "adult-blue-dragon": 1,
+        "young-blue-dragon": 3
       },
       "kolay": {
         "adult-blue-dragon": 1
@@ -1011,7 +1013,8 @@
       "senaryo": "col",
       "seviye": 20,
       "normal": {
-        "ancient-blue-dragon": 1
+        "ancient-blue-dragon": 2,
+        "young-blue-dragon": 1
       },
       "kolay": {
         "ancient-blue-dragon": 1
@@ -1107,7 +1110,8 @@
       "senaryo": "volkan",
       "seviye": 7,
       "normal": {
-        "young-red-dragon": 1
+        "young-red-dragon": 1,
+        "red-dragon-wyrmling": 2
       },
       "kolay": {
         "young-red-dragon": 1
@@ -1123,7 +1127,8 @@
       "senaryo": "volkan",
       "seviye": 13,
       "normal": {
-        "adult-red-dragon": 1
+        "adult-red-dragon": 1,
+        "red-dragon-wyrmling": 4
       },
       "kolay": {
         "adult-red-dragon": 1
@@ -1139,7 +1144,9 @@
       "senaryo": "volkan",
       "seviye": 20,
       "normal": {
-        "ancient-red-dragon": 1
+        "ancient-red-dragon": 1,
+        "young-red-dragon": 1,
+        "red-dragon-wyrmling": 2
       },
       "kolay": {
         "ancient-red-dragon": 1
@@ -1235,7 +1242,7 @@
       "senaryo": "col",
       "seviye": 7,
       "normal": {
-        "young-brass-dragon": 1
+        "young-brass-dragon": 2
       },
       "kolay": {
         "young-brass-dragon": 1
@@ -1251,7 +1258,8 @@
       "senaryo": "col",
       "seviye": 13,
       "normal": {
-        "adult-brass-dragon": 1
+        "adult-brass-dragon": 1,
+        "young-brass-dragon": 4
       },
       "kolay": {
         "adult-brass-dragon": 1
@@ -1267,7 +1275,9 @@
       "senaryo": "col",
       "seviye": 20,
       "normal": {
-        "ancient-brass-dragon": 1
+        "ancient-brass-dragon": 1,
+        "adult-brass-dragon": 1,
+        "young-brass-dragon": 2
       },
       "kolay": {
         "ancient-brass-dragon": 1
@@ -1363,7 +1373,8 @@
       "senaryo": "k29-dag-nobetci",
       "seviye": 7,
       "normal": {
-        "young-copper-dragon": 1
+        "young-copper-dragon": 3,
+        "copper-dragon-wyrmling": 2
       },
       "kolay": {
         "young-copper-dragon": 1
@@ -1379,7 +1390,7 @@
       "senaryo": "k29-dag-nobetci",
       "seviye": 13,
       "normal": {
-        "adult-copper-dragon": 1
+        "adult-copper-dragon": 2
       },
       "kolay": {
         "adult-copper-dragon": 1
@@ -1395,7 +1406,8 @@
       "senaryo": "k29-dag-nobetci",
       "seviye": 20,
       "normal": {
-        "ancient-copper-dragon": 1
+        "ancient-copper-dragon": 1,
+        "adult-copper-dragon": 2
       },
       "kolay": {
         "ancient-copper-dragon": 1
@@ -1427,7 +1439,8 @@
       "senaryo": "k34-kale-onu",
       "seviye": 7,
       "normal": {
-        "young-gold-dragon": 1
+        "young-gold-dragon": 1,
+        "gold-dragon-wyrmling": 3
       },
       "kolay": {
         "young-gold-dragon": 1
@@ -1440,7 +1453,7 @@
     {
       "id": "adult-gold-dragon",
       "ad": "Altın ejderha (Yetişkin, SRD)",
-      "senaryo": "k34-kale-onu",
+      "senaryo": "k34-kale-ic-avlu",
       "seviye": 13,
       "normal": {
         "adult-gold-dragon": 1
