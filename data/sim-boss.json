@@ -892,6 +892,646 @@
       "hat": "gamma",
       "evre": 4,
       "mucevher": true
+    },
+    {
+      "id": "black-dragon-wyrmling",
+      "ad": "Kara ejderha (Yavru, SRD)",
+      "senaryo": "k29-batak-kamp",
+      "seviye": 3,
+      "normal": {
+        "black-dragon-wyrmling": 1
+      },
+      "kolay": {
+        "black-dragon-wyrmling": 1
+      },
+      "element": "acid",
+      "aile": "black",
+      "evre": 1,
+      "renkli": true
+    },
+    {
+      "id": "young-black-dragon",
+      "ad": "Kara ejderha (Genç, SRD)",
+      "senaryo": "k29-batak-kamp",
+      "seviye": 7,
+      "normal": {
+        "young-black-dragon": 1
+      },
+      "kolay": {
+        "young-black-dragon": 1
+      },
+      "element": "acid",
+      "aile": "black",
+      "evre": 2,
+      "renkli": true
+    },
+    {
+      "id": "adult-black-dragon",
+      "ad": "Kara ejderha (Yetişkin, SRD)",
+      "senaryo": "k29-batak-kamp",
+      "seviye": 13,
+      "normal": {
+        "adult-black-dragon": 1
+      },
+      "kolay": {
+        "adult-black-dragon": 1
+      },
+      "element": "acid",
+      "aile": "black",
+      "evre": 3,
+      "renkli": true
+    },
+    {
+      "id": "ancient-black-dragon",
+      "ad": "Kara ejderha (Kadim, SRD)",
+      "senaryo": "k29-batak-kamp",
+      "seviye": 20,
+      "normal": {
+        "ancient-black-dragon": 1
+      },
+      "kolay": {
+        "ancient-black-dragon": 1
+      },
+      "element": "acid",
+      "aile": "black",
+      "evre": 4,
+      "renkli": true
+    },
+    {
+      "id": "blue-dragon-wyrmling",
+      "ad": "Mavi ejderha (Yavru, SRD)",
+      "senaryo": "col",
+      "seviye": 3,
+      "normal": {
+        "blue-dragon-wyrmling": 1
+      },
+      "kolay": {
+        "blue-dragon-wyrmling": 1
+      },
+      "element": "lightning",
+      "aile": "blue",
+      "evre": 1,
+      "renkli": true
+    },
+    {
+      "id": "young-blue-dragon",
+      "ad": "Mavi ejderha (Genç, SRD)",
+      "senaryo": "col",
+      "seviye": 7,
+      "normal": {
+        "young-blue-dragon": 1
+      },
+      "kolay": {
+        "young-blue-dragon": 1
+      },
+      "element": "lightning",
+      "aile": "blue",
+      "evre": 2,
+      "renkli": true
+    },
+    {
+      "id": "adult-blue-dragon",
+      "ad": "Mavi ejderha (Yetişkin, SRD)",
+      "senaryo": "col",
+      "seviye": 13,
+      "normal": {
+        "adult-blue-dragon": 1
+      },
+      "kolay": {
+        "adult-blue-dragon": 1
+      },
+      "element": "lightning",
+      "aile": "blue",
+      "evre": 3,
+      "renkli": true
+    },
+    {
+      "id": "ancient-blue-dragon",
+      "ad": "Mavi ejderha (Kadim, SRD)",
+      "senaryo": "col",
+      "seviye": 20,
+      "normal": {
+        "ancient-blue-dragon": 1
+      },
+      "kolay": {
+        "ancient-blue-dragon": 1
+      },
+      "element": "lightning",
+      "aile": "blue",
+      "evre": 4,
+      "renkli": true
+    },
+    {
+      "id": "green-dragon-wyrmling",
+      "ad": "Yeşil ejderha (Yavru, SRD)",
+      "senaryo": "orman",
+      "seviye": 3,
+      "normal": {
+        "green-dragon-wyrmling": 1
+      },
+      "kolay": {
+        "green-dragon-wyrmling": 1
+      },
+      "element": "poison",
+      "aile": "green",
+      "evre": 1,
+      "renkli": true
+    },
+    {
+      "id": "young-green-dragon",
+      "ad": "Yeşil ejderha (Genç, SRD)",
+      "senaryo": "orman",
+      "seviye": 7,
+      "normal": {
+        "young-green-dragon": 1
+      },
+      "kolay": {
+        "young-green-dragon": 1
+      },
+      "element": "poison",
+      "aile": "green",
+      "evre": 2,
+      "renkli": true
+    },
+    {
+      "id": "adult-green-dragon",
+      "ad": "Yeşil ejderha (Yetişkin, SRD)",
+      "senaryo": "orman",
+      "seviye": 13,
+      "normal": {
+        "adult-green-dragon": 1
+      },
+      "kolay": {
+        "adult-green-dragon": 1
+      },
+      "element": "poison",
+      "aile": "green",
+      "evre": 3,
+      "renkli": true
+    },
+    {
+      "id": "ancient-green-dragon",
+      "ad": "Yeşil ejderha (Kadim, SRD)",
+      "senaryo": "orman",
+      "seviye": 20,
+      "normal": {
+        "ancient-green-dragon": 1
+      },
+      "kolay": {
+        "ancient-green-dragon": 1
+      },
+      "element": "poison",
+      "aile": "green",
+      "evre": 4,
+      "renkli": true
+    },
+    {
+      "id": "red-dragon-wyrmling",
+      "ad": "Kızıl ejderha (Yavru, SRD)",
+      "senaryo": "volkan",
+      "seviye": 3,
+      "normal": {
+        "red-dragon-wyrmling": 1
+      },
+      "kolay": {
+        "red-dragon-wyrmling": 1
+      },
+      "element": "fire",
+      "aile": "red",
+      "evre": 1,
+      "renkli": true
+    },
+    {
+      "id": "young-red-dragon",
+      "ad": "Kızıl ejderha (Genç, SRD)",
+      "senaryo": "volkan",
+      "seviye": 7,
+      "normal": {
+        "young-red-dragon": 1
+      },
+      "kolay": {
+        "young-red-dragon": 1
+      },
+      "element": "fire",
+      "aile": "red",
+      "evre": 2,
+      "renkli": true
+    },
+    {
+      "id": "adult-red-dragon",
+      "ad": "Kızıl ejderha (Yetişkin, SRD)",
+      "senaryo": "volkan",
+      "seviye": 13,
+      "normal": {
+        "adult-red-dragon": 1
+      },
+      "kolay": {
+        "adult-red-dragon": 1
+      },
+      "element": "fire",
+      "aile": "red",
+      "evre": 3,
+      "renkli": true
+    },
+    {
+      "id": "ancient-red-dragon",
+      "ad": "Kızıl ejderha (Kadim, SRD)",
+      "senaryo": "volkan",
+      "seviye": 20,
+      "normal": {
+        "ancient-red-dragon": 1
+      },
+      "kolay": {
+        "ancient-red-dragon": 1
+      },
+      "element": "fire",
+      "aile": "red",
+      "evre": 4,
+      "renkli": true
+    },
+    {
+      "id": "white-dragon-wyrmling",
+      "ad": "Beyaz ejderha (Yavru, SRD)",
+      "senaryo": "k29-buzul-acik",
+      "seviye": 3,
+      "normal": {
+        "white-dragon-wyrmling": 1
+      },
+      "kolay": {
+        "white-dragon-wyrmling": 1
+      },
+      "element": "cold",
+      "aile": "white",
+      "evre": 1,
+      "renkli": true
+    },
+    {
+      "id": "young-white-dragon",
+      "ad": "Beyaz ejderha (Genç, SRD)",
+      "senaryo": "k29-buzul-acik",
+      "seviye": 7,
+      "normal": {
+        "young-white-dragon": 1
+      },
+      "kolay": {
+        "young-white-dragon": 1
+      },
+      "element": "cold",
+      "aile": "white",
+      "evre": 2,
+      "renkli": true
+    },
+    {
+      "id": "adult-white-dragon",
+      "ad": "Beyaz ejderha (Yetişkin, SRD)",
+      "senaryo": "k29-buzul-acik",
+      "seviye": 13,
+      "normal": {
+        "adult-white-dragon": 1
+      },
+      "kolay": {
+        "adult-white-dragon": 1
+      },
+      "element": "cold",
+      "aile": "white",
+      "evre": 3,
+      "renkli": true
+    },
+    {
+      "id": "ancient-white-dragon",
+      "ad": "Beyaz ejderha (Kadim, SRD)",
+      "senaryo": "k29-buzul-acik",
+      "seviye": 20,
+      "normal": {
+        "ancient-white-dragon": 1
+      },
+      "kolay": {
+        "ancient-white-dragon": 1
+      },
+      "element": "cold",
+      "aile": "white",
+      "evre": 4,
+      "renkli": true
+    },
+    {
+      "id": "brass-dragon-wyrmling",
+      "ad": "Pirinç ejderha (Yavru, SRD)",
+      "senaryo": "col",
+      "seviye": 3,
+      "normal": {
+        "brass-dragon-wyrmling": 1
+      },
+      "kolay": {
+        "brass-dragon-wyrmling": 1
+      },
+      "element": "fire",
+      "aile": "brass",
+      "evre": 1,
+      "renkli": true
+    },
+    {
+      "id": "young-brass-dragon",
+      "ad": "Pirinç ejderha (Genç, SRD)",
+      "senaryo": "col",
+      "seviye": 7,
+      "normal": {
+        "young-brass-dragon": 1
+      },
+      "kolay": {
+        "young-brass-dragon": 1
+      },
+      "element": "fire",
+      "aile": "brass",
+      "evre": 2,
+      "renkli": true
+    },
+    {
+      "id": "adult-brass-dragon",
+      "ad": "Pirinç ejderha (Yetişkin, SRD)",
+      "senaryo": "col",
+      "seviye": 13,
+      "normal": {
+        "adult-brass-dragon": 1
+      },
+      "kolay": {
+        "adult-brass-dragon": 1
+      },
+      "element": "fire",
+      "aile": "brass",
+      "evre": 3,
+      "renkli": true
+    },
+    {
+      "id": "ancient-brass-dragon",
+      "ad": "Pirinç ejderha (Kadim, SRD)",
+      "senaryo": "col",
+      "seviye": 20,
+      "normal": {
+        "ancient-brass-dragon": 1
+      },
+      "kolay": {
+        "ancient-brass-dragon": 1
+      },
+      "element": "fire",
+      "aile": "brass",
+      "evre": 4,
+      "renkli": true
+    },
+    {
+      "id": "bronze-dragon-wyrmling",
+      "ad": "Bronz ejderha (Yavru, SRD)",
+      "senaryo": "k29-col-gemi-enkazi",
+      "seviye": 3,
+      "normal": {
+        "bronze-dragon-wyrmling": 1
+      },
+      "kolay": {
+        "bronze-dragon-wyrmling": 1
+      },
+      "element": "lightning",
+      "aile": "bronze",
+      "evre": 1,
+      "renkli": true
+    },
+    {
+      "id": "young-bronze-dragon",
+      "ad": "Bronz ejderha (Genç, SRD)",
+      "senaryo": "k29-col-gemi-enkazi",
+      "seviye": 7,
+      "normal": {
+        "young-bronze-dragon": 1
+      },
+      "kolay": {
+        "young-bronze-dragon": 1
+      },
+      "element": "lightning",
+      "aile": "bronze",
+      "evre": 2,
+      "renkli": true
+    },
+    {
+      "id": "adult-bronze-dragon",
+      "ad": "Bronz ejderha (Yetişkin, SRD)",
+      "senaryo": "k29-col-gemi-enkazi",
+      "seviye": 13,
+      "normal": {
+        "adult-bronze-dragon": 1
+      },
+      "kolay": {
+        "adult-bronze-dragon": 1
+      },
+      "element": "lightning",
+      "aile": "bronze",
+      "evre": 3,
+      "renkli": true
+    },
+    {
+      "id": "ancient-bronze-dragon",
+      "ad": "Bronz ejderha (Kadim, SRD)",
+      "senaryo": "k29-col-gemi-enkazi",
+      "seviye": 20,
+      "normal": {
+        "ancient-bronze-dragon": 1
+      },
+      "kolay": {
+        "ancient-bronze-dragon": 1
+      },
+      "element": "lightning",
+      "aile": "bronze",
+      "evre": 4,
+      "renkli": true
+    },
+    {
+      "id": "copper-dragon-wyrmling",
+      "ad": "Bakır ejderha (Yavru, SRD)",
+      "senaryo": "k29-dag-nobetci",
+      "seviye": 3,
+      "normal": {
+        "copper-dragon-wyrmling": 1
+      },
+      "kolay": {
+        "copper-dragon-wyrmling": 1
+      },
+      "element": "acid",
+      "aile": "copper",
+      "evre": 1,
+      "renkli": true
+    },
+    {
+      "id": "young-copper-dragon",
+      "ad": "Bakır ejderha (Genç, SRD)",
+      "senaryo": "k29-dag-nobetci",
+      "seviye": 7,
+      "normal": {
+        "young-copper-dragon": 1
+      },
+      "kolay": {
+        "young-copper-dragon": 1
+      },
+      "element": "acid",
+      "aile": "copper",
+      "evre": 2,
+      "renkli": true
+    },
+    {
+      "id": "adult-copper-dragon",
+      "ad": "Bakır ejderha (Yetişkin, SRD)",
+      "senaryo": "k29-dag-nobetci",
+      "seviye": 13,
+      "normal": {
+        "adult-copper-dragon": 1
+      },
+      "kolay": {
+        "adult-copper-dragon": 1
+      },
+      "element": "acid",
+      "aile": "copper",
+      "evre": 3,
+      "renkli": true
+    },
+    {
+      "id": "ancient-copper-dragon",
+      "ad": "Bakır ejderha (Kadim, SRD)",
+      "senaryo": "k29-dag-nobetci",
+      "seviye": 20,
+      "normal": {
+        "ancient-copper-dragon": 1
+      },
+      "kolay": {
+        "ancient-copper-dragon": 1
+      },
+      "element": "acid",
+      "aile": "copper",
+      "evre": 4,
+      "renkli": true
+    },
+    {
+      "id": "gold-dragon-wyrmling",
+      "ad": "Altın ejderha (Yavru, SRD)",
+      "senaryo": "k34-kale-onu",
+      "seviye": 3,
+      "normal": {
+        "gold-dragon-wyrmling": 1
+      },
+      "kolay": {
+        "gold-dragon-wyrmling": 1
+      },
+      "element": "fire",
+      "aile": "gold",
+      "evre": 1,
+      "renkli": true
+    },
+    {
+      "id": "young-gold-dragon",
+      "ad": "Altın ejderha (Genç, SRD)",
+      "senaryo": "k34-kale-onu",
+      "seviye": 7,
+      "normal": {
+        "young-gold-dragon": 1
+      },
+      "kolay": {
+        "young-gold-dragon": 1
+      },
+      "element": "fire",
+      "aile": "gold",
+      "evre": 2,
+      "renkli": true
+    },
+    {
+      "id": "adult-gold-dragon",
+      "ad": "Altın ejderha (Yetişkin, SRD)",
+      "senaryo": "k34-kale-onu",
+      "seviye": 13,
+      "normal": {
+        "adult-gold-dragon": 1
+      },
+      "kolay": {
+        "adult-gold-dragon": 1
+      },
+      "element": "fire",
+      "aile": "gold",
+      "evre": 3,
+      "renkli": true
+    },
+    {
+      "id": "ancient-gold-dragon",
+      "ad": "Altın ejderha (Kadim, SRD)",
+      "senaryo": "k34-kale-onu",
+      "seviye": 20,
+      "normal": {
+        "ancient-gold-dragon": 1
+      },
+      "kolay": {
+        "ancient-gold-dragon": 1
+      },
+      "element": "fire",
+      "aile": "gold",
+      "evre": 4,
+      "renkli": true
+    },
+    {
+      "id": "silver-dragon-wyrmling",
+      "ad": "Gümüş ejderha (Yavru, SRD)",
+      "senaryo": "k29-buzul-tapinak",
+      "seviye": 3,
+      "normal": {
+        "silver-dragon-wyrmling": 1
+      },
+      "kolay": {
+        "silver-dragon-wyrmling": 1
+      },
+      "element": "cold",
+      "aile": "silver",
+      "evre": 1,
+      "renkli": true
+    },
+    {
+      "id": "young-silver-dragon",
+      "ad": "Gümüş ejderha (Genç, SRD)",
+      "senaryo": "k29-buzul-tapinak",
+      "seviye": 7,
+      "normal": {
+        "young-silver-dragon": 1
+      },
+      "kolay": {
+        "young-silver-dragon": 1
+      },
+      "element": "cold",
+      "aile": "silver",
+      "evre": 2,
+      "renkli": true
+    },
+    {
+      "id": "adult-silver-dragon",
+      "ad": "Gümüş ejderha (Yetişkin, SRD)",
+      "senaryo": "k29-buzul-tapinak",
+      "seviye": 13,
+      "normal": {
+        "adult-silver-dragon": 1
+      },
+      "kolay": {
+        "adult-silver-dragon": 1
+      },
+      "element": "cold",
+      "aile": "silver",
+      "evre": 3,
+      "renkli": true
+    },
+    {
+      "id": "ancient-silver-dragon",
+      "ad": "Gümüş ejderha (Kadim, SRD)",
+      "senaryo": "k29-buzul-tapinak",
+      "seviye": 20,
+      "normal": {
+        "ancient-silver-dragon": 1
+      },
+      "kolay": {
+        "ancient-silver-dragon": 1
+      },
+      "element": "cold",
+      "aile": "silver",
+      "evre": 4,
+      "renkli": true
     }
   ]
 }
