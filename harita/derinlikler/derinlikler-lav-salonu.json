@@ -14,15 +14,15 @@
  "hexFeet": 5,
  "tiles": [
   "sssssssss~~~sssssssss",
-  "s....r...~~~........s",
-  "s........ppp......r.s",
-  "s......m.~~~.m......s",
-  "s........~~~..r.pppps",
-  "o..j.....ttt....ppppo",
-  "s........~~~....pppps",
-  "s.....rm.~~~.m......s",
-  "s........ppp..r.....s",
-  "s........~~~......r.s",
+  "sssssssss~~~sssssssss",
+  "ss.tt..m.ppp.m....t.s",
+  "ss.....m.~~~.mt...t.s",
+  "so.......~~~..t.....s",
+  "so.......ptt........s",
+  "ss.....t.~~~........s",
+  "ss....mt.~~~.mt.....s",
+  "ss.......ppp..t.....s",
+  "ss.......~~~......tts",
   "sssssssss~~~sssssssss"
  ],
  "startZones": {
@@ -53,10 +53,6 @@
      6
     ],
     [
-     18,
-     7
-    ],
-    [
      19,
      7
     ],
@@ -67,6 +63,10 @@
     [
      16,
      6
+    ],
+    [
+     16,
+     5
     ]
    ]
   },
@@ -78,7 +78,7 @@
    "hexes": [
     [
      3,
-     3
+     4
     ],
     [
      5,
@@ -126,7 +126,7 @@
     ]
    ]
   },
-  "note": "Kuyruk 21 D2: başlangıçlar sefer tasarımındaki girişlerden."
+  "note": "DERINLIKLER-BAGLA: parti girişin yanında, düşmanlar karşı tarafta (v2 görseli)."
  },
  "sefer": "derinlikler",
  "hide": {
@@ -144,7 +144,7 @@
    "kind": "brazier",
    "at": [
     17,
-    4
+    5
    ]
   },
   {
@@ -157,16 +157,26 @@
   {
    "kind": "brazier",
    "at": [
-    17,
-    8
+    18,
+    7
    ]
   },
   {
    "kind": "brazier",
    "at": [
     20,
-    8
+    7
    ]
+  },
+  {
+   "id": "lav-kapisi",
+   "kind": "door",
+   "at": [
+    21,
+    6
+   ],
+   "state": "open",
+   "bayrak": "mora-oldu"
   }
  ],
  "goals": {
@@ -189,15 +199,27 @@
        "who": "all",
        "hexes": [
         [
-         1,
-         6
-        ],
-        [
          2,
          5
         ],
         [
          2,
+         6
+        ],
+        [
+         3,
+         5
+        ],
+        [
+         3,
+         6
+        ],
+        [
+         4,
+         5
+        ],
+        [
+         4,
          6
         ]
        ]
@@ -235,6 +257,46 @@
       "adjacentToLava"
      ],
      "note": "Lava bitişik altıgende tur başında 1d6 ateş (Volkan kuralı)."
+    },
+    {
+     "id": "floorLink",
+     "surum": 15,
+     "to": "derinlikler-magara-karakol",
+     "toVariant": "varsayilan",
+     "at": [
+      [
+       21,
+       6
+      ]
+     ],
+     "arrive": [
+      [
+       3,
+       3
+      ],
+      [
+       4,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       4,
+       4
+      ],
+      [
+       5,
+       3
+      ],
+      [
+       2,
+       5
+      ]
+     ],
+     "bayrak": "mora-oldu",
+     "note": "DERINLIKLER-BAGLA: doğu rün kapısı Maden Ocağı'nın sol üst köşesine; yalnız Mora ölünce (`mora-oldu`)."
     }
    ],
    "effects": [
@@ -261,6 +323,6 @@
   }
  ],
  "notes": {
-  "tasarim": "Kuyruk 21 D2: ortada lav akıntısı (sütun 9–11), üç köprü (satır 2 ve 8 sağlam, 5 yıkık: moloz). Batı kapısı (0,5) volkan tüneli, doğu kapısı (20,5) labirent; iki yönlü giriş: varsayılan başlangıç doğu (rün çemberi, mangallar), sefer düğümü girişi `giris` ile seçer. Hedef VEYA: düşmanları yen ya da herkes batı kapısına."
+  "tasarim": "DERINLIKLER-BAGLA (v2): ortada lav akıntısı (sütun 10–12), üç köprü (satır 3 ve 9 sağlam, 6 yıkık: moloz). Batı kapısı (2,5–2,6) volkan tüneli. Doğu rün duvarındaki gizli kapı (21,6) Maden Ocağı'nın sol üst mağara ağzına çıkar; yalnız `mora-oldu` bayrağıyla görünür ve geçilir. Parti doğuda (rün çemberi, mangallar) başlar. Hedef VEYA: düşmanları yen ya da herkes batı kapısına."
  }
 }

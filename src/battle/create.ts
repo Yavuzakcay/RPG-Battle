@@ -892,14 +892,17 @@ function multiHexWide(map: { tiles?: string[] }): boolean {
  * anahtarlarıyla).
  */
 export function buildMapState(m: ReturnType<typeof getMap>, variantId: string, toggles: Record<string, boolean>, params?: Record<string, Record<string, unknown>>,
-  options?: string[], surum?: number): MapState {
+  options?: string[], surum?: number, /** DERINLIKLER-BAGLA: savaş bayrakları (bayraklı nesneler). */ flags: readonly string[] = []): MapState {
+  // DERINLIKLER-BAGLA: bayrağı olan savaşta bayraklı kapının altıgeni geçit (`o`) olur (haritada duvar; bayraksız hiç açılmaz).
+  const opened = m.objects.filter((o) => o.bayrak && flags.includes(o.bayrak));
+  const tiles = opened.length ? m.tiles.map((row, r) => [...row].map((ch, c) => (opened.some((o) => o.at.col === c && o.at.row === r) ? 'o' : ch)).join('')) : [...m.tiles];
   return {
-    id: m.id, variantId, mirrored: m.mirrored, tiles: [...m.tiles],
+    id: m.id, variantId, mirrored: m.mirrored, tiles,
     ...(options && options.length > 0 ? { options: [...options] } : {}),
     // Görev K13B: sefer haritasının ev kuralları (Klasik haritada yok).
     ...(m.seferKurallari.length ? { seferKurallari: [...m.seferKurallari] } : {}),
     // Görev S2: hazır nesneler (kimlik tür + sıra; HP veriden).
-    ...(m.objects.length ? { objects: presetObjects(m.objects) } : {}),
+    ...(m.objects.length ? { objects: presetObjects(m.objects, flags) } : {}),
     // Kuyruk 16 K16B: hazır yüzeyler (yalnızca `surfaces` alanı olan haritada; eski haritalarda alan yok).
     ...(m.surfaces?.length ? { zones: presetZones(m.surfaces) } : {}),
     // Kuyruk 24: Game Master'ın mekanik anahtarları/parametreleri (yalnızca varsayılandan farklılar).
@@ -918,7 +921,8 @@ export function startBattle(
   rng: Rng,
   opts: { map?: MapChoice; diceMode?: DiceMode; multiHex?: boolean; /** Kuyruk K58 G5: yapay zekâ zorluğu (kayıtta). */ yz?: BattleState['yz']; yuzeyEtkilesimi?: boolean; kuralSurumu?: number; houseRules?: Record<string, boolean>; goals?: Goals | null; groupStates?: Record<string, { state?: GroupState; links?: string[] }>;
     /** Kuyruk KQ3 NA1: Taşıma yükü oda kuralı (nesne ağırlığı sınırı; kapalı ya da yoksa sınır yok). */ tasima?: 'off' | 'srd' | 'tiered';
-    /** Kuyruk 31: Serüven savaşı: bitince keşfe devam ve çıkış altıgenleri. */ explore?: { exits: Offset[] } } = {},
+    /** Kuyruk 31: Serüven savaşı: bitince keşfe devam ve çıkış altıgenleri. */ explore?: { exits: Offset[] };
+    /** DERINLIKLER-BAGLA: yolculuk/Serüven bayrakları savaş başında (bayraklı nesne ve `floorLink`; olayın içinde, replay aynı). */ flags?: string[] } = {},
 ): { state: BattleState; events: BattleEvent[] } {
   let map: MapState | undefined;
   let env = environmentId;
@@ -933,7 +937,7 @@ export function startBattle(
     const m = getMap(opts.map.id, { mirrored, ...(opts.map.variantId ? { variantId: opts.map.variantId } : {}) });
     const variant = opts.map.variantId ? m.variants.find((v) => v.id === opts.map?.variantId) : m.variants[0];
     if (!variant) throw new Error(`Harita varyantı bulunamadı: "${opts.map.variantId ?? ''}"`);
-    map = buildMapState(m, variant.id, opts.map.ruleToggles ?? defaultRuleToggles(), opts.map.ruleParams, opts.map.options, opts.kuralSurumu ?? defaultRuleVersion());
+    map = buildMapState(m, variant.id, opts.map.ruleToggles ?? defaultRuleToggles(), opts.map.ruleParams, opts.map.options, opts.kuralSurumu ?? defaultRuleVersion(), opts.flags ?? []);
     if (opts.map.weather && opts.map.weather !== 'yok') {
       map.weather = opts.map.weather;
       if (opts.map.weatherIndoor) map.weatherIndoor = true;
@@ -1060,6 +1064,7 @@ export function startBattle(
     combatants,
     ...(opts.diceMode && opts.diceMode !== 'auto' ? { diceMode: opts.diceMode } : {}),
     ...(opts.explore ? { explore: opts.explore } : {}),
+    ...(opts.flags?.length ? { flags: [...opts.flags] } : {}),
     ...(opts.yz ? { yz: opts.yz } : {}),
     ...(opts.multiHex && map ? { multiHex: true, ...(multiHexWide(map) ? {} : { multiHexMax: 'H' as const }) } : {}),
     // Görev Y1: yüzey etkileşimi varsayılan açık; yalnızca kapatılınca yazılır.

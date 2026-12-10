@@ -554,7 +554,7 @@ const tr = {
       'derinlikler-magara-karakol': { name: 'Maden Ocağı', desc: 'Derinlikler: obruklu madenci mağarası ve taş karakol; parti KD\'deki mağara ağzından girer, karakoldaki merdivenden aşağı iner.' },
       'derinlikler-mezar-labirenti': { name: 'Mezar Labirenti', desc: 'Derinlikler: zehir sisli mezar labirenti; iki çıkış: doğu (mantar mağarası), batı (lav salonu).' },
       'derinlikler-mantar-magarasi': { name: 'Mantar Mağarası', desc: 'Derinlikler: mantar ve kristal mağarası, gölet, orta çukur, zehirli mantarlar; en doğuda tuzaklı sandık.' },
-      'derinlikler-lav-salonu': { name: 'Lav Salonu', desc: 'Derinlikler: ortada lav akıntısı, üç köprü (ortadaki yıkık); batı kapısı volkan tüneli, doğu kapısı labirent.' },
+      'derinlikler-lav-salonu': { name: 'Lav Salonu', desc: 'Derinlikler: ortada lav akıntısı, üç köprü (ortadaki yıkık); batı kapısı volkan tüneli, doğu rün duvarında gizli kapı (Maden Ocağı).' },
     } as Record<string, { name: string; desc: string }>,
     civilianCount: (n: number) => `${n} masum`, civiliansLabel: 'Masum sayısı', civDec: 'Masum azalt', civInc: 'Masum artır',
     civPlacement: 'Masumların yeri',

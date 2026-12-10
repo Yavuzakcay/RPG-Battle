@@ -60,9 +60,16 @@ Alfa: `npm run sim:boss -- 100 --boss <kimlik> --partiler k18-fighter,k18-wizard
 | Alphatiny (Yavru) | 5 | yok (efsanevi yok) | — | **%94** (93 / 94) | 45–65 | kolay |
 | Alphanair (Genç) | 10 | yok (efsanevi yok) | — | **%100** (100 / 99) | 45–65 | kolay |
 | Alphanite (Yetişkin) | 15 | efsanevi Tail turda bir | %79 (84 / 74) | **%81** (83 / 79) | 45–65 | kolay |
-| Alphazar (Kadim) | 20 | efsanevi Tail turda bir | %59 (47 / 71, z1) | **%60** (53 / 67) | 45–65 | aralıkta |
+| ~~Alphazar (Kadim)~~ | 20 | efsanevi Tail turda bir | ~~%59 (47 / 71, z1)~~ | ~~%60 (53 / 67)~~ | 45–65 | **geçersiz (kural sürümü 125'te hava kuralları kalktı)** |
+| Alphazar (Kadim) | 20 | 125: hava kuralı yok (HAVA-H3) → 126: dalış (ALPHAZAR-DALIS) | %98 (97 / 99; 125) | **%96** (94 / 98; 126) | 45–65 | kolay, aralık dışı |
 
 Parantez içi: k18-fighter / k18-wizard. Tail kısıtının etkisi küçük (+1/+2 puan); DENGE-DUZELT-2'deki büyük fark parti verisinden.
+
+Alphazar güncellemesi (DENGE-NOTU, 2026-12-06): %60 satırı 124'e (sisli Bataklık Adaları) aitti. HAVA-H3 (125) ile sis haritadan
+kalkınca k18-wizard 20 tohumda 20/20 kazandı (`harita/belgeler/K18-WIZARD-KONTROL.md`; aynı tohumlarda 124: 12/20). Yeni satırın
+önce/sonra sayıları ALPHAZAR-DALIS ölçümünden: `npm run sim:boss -- 100 --boss alphawyrm --partiler k18-wizard,k18-fighter --kol
+hazırlıklı --zorluk normal`, "önce" `--kural-surumu 125`. Denge önerisi (düşman listesi ya da senaryo haritası, uygulanmadı)
+ALPHAZAR-DALIS dalında.
 Regresyon `bossAtolyeRegresyon.test.ts` 12/12.
 
 **Açık not (TAM-TEST öncesi ayrı inceleme):** k18-wizard partisi Alphazar'a karşı bir savaşı tur sınırına yakın uzatıyor (olası

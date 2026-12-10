@@ -1022,7 +1022,7 @@ export const en: Strings = {
       'derinlikler-magara-karakol': { name: 'Mine Works', desc: 'The Depths: a miners\' cave with sinkholes and a stone outpost; the party enters through the cave mouth in the NE and goes down the outpost stairs.' },
       'derinlikler-mezar-labirenti': { name: 'Tomb Labyrinth', desc: 'The Depths: a tomb labyrinth with poison mist; two exits: east (mushroom cavern), west (lava hall).' },
       'derinlikler-mantar-magarasi': { name: 'Mushroom Cavern', desc: 'The Depths: a mushroom and crystal cavern, a pond, a central pit, poisonous fungi; a trapped chest in the far east.' },
-      'derinlikler-lav-salonu': { name: 'Lava Hall', desc: 'The Depths: a lava flow through the middle, three bridges (the middle one broken); west door to the volcano tunnel, east door to the labyrinth.' },
+      'derinlikler-lav-salonu': { name: 'Lava Hall', desc: 'The Depths: a lava flow through the middle, three bridges (the middle one broken); west door to the volcano tunnel, a hidden door in the east rune wall (Mine Works).' },
     } as Record<string, { name: string; desc: string }>,
     civilianCount: (n: number) => `${n} civilian${n === 1 ? '' : 's'}`, civiliansLabel: 'Number of civilians', civDec: 'Fewer civilians', civInc: 'More civilians',
     civPlacement: 'Civilian placement',

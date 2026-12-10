@@ -276,6 +276,7 @@ export function createMapBattle(
     partyStart?: Offset[];
     /** Kuyruk 31: Serüven savaşı: bitince keşfe devam (çıkış altıgenleri). */
     explore?: { exits: Offset[] };
+    /** DERINLIKLER-BAGLA: yolculuk/Serüven bayrakları (bayraklı kapı ve `floorLink`). */ flags?: string[];
     /** Kuyruk 43 (deneysel, varsayılan kapalı): büyük yaratıklar birden çok altıgen kaplar (Görev A6). */
     multiHex?: boolean;
     /** Kuyruk K58 G5: yapay zekâ zorluğu (taraf başına). */
@@ -308,6 +309,7 @@ export function createMapBattle(
     ...(choice.goals !== undefined ? { goals: choice.goals } : {}),
     ...(choice.groupStates ? { groupStates: choice.groupStates } : {}),
     ...(choice.explore ? { explore: choice.explore } : {}),
+    ...(choice.flags?.length ? { flags: choice.flags } : {}),
     ...(choice.multiHex ? { multiHex: true } : {}),
     ...(choice.yz ? { yz: choice.yz } : {}),
   });

@@ -153,9 +153,11 @@ describe('Derinlikler haritaları (Kuyruk 21 D2)', () => {
     }
     expect((getMap('derinlikler-mezar-labirenti').goals?.list[0] as unknown as { options: unknown[] }).options).toHaveLength(3);
     expect(getMap('derinlikler-mantar-magarasi').objects?.some((o) => o.id === 'tuzakli-sandik' && o.kind === 'chest')).toBe(true);
-    // Lav salonunda iki yönlü kapı: batı ve doğu geçitleri.
+    // DERINLIKLER-BAGLA: Lav salonunun batı kapısı açık; doğu rün kapısı duvar, yalnız `mora-oldu` bayrağıyla kapı nesnesi.
     const lav = getMap('derinlikler-lav-salonu');
-    expect(tileAt(lav, { col: 0, row: 5 }).name).toBe(tileAt(lav, { col: 20, row: 5 }).name);
+    expect(passable(lav, { col: 1, row: 4 })).toBe(true);
+    expect(passable(lav, { col: 20, row: 5 })).toBe(false);
+    expect(lav.objects?.find((o) => o.id === 'lav-kapisi')).toMatchObject({ kind: 'door', bayrak: 'mora-oldu', at: { col: 20, row: 5 } });
   });
 });
 

@@ -1,4 +1,5 @@
-# Kuyruk 21 D2: Derinlikler haritalarının üreticisi (python3 scripts/derinlikler-haritalar.py). Depo kökünde çalıştırılır.
+# Kuyruk 21 D2 (DERINLIKLER-GERI-AL: Maden Ocağı, Mezar Labirenti, Mantar Mağarası eski görsel ve zeminle; yalnız Lav Salonu v2
+# görseliyle, zemini duzeltme/<ad>.json `satirlar`ında elle): Derinlikler haritalarının üreticisi (python3 scripts/derinlikler-haritalar.py). Depo kökünde çalıştırılır.
 # Zemin: `npm run harita-zemin` önerisi + harita/derinlikler/duzeltme/<ad>.json elle düzeltmesi (D1). Bu betik zemine
 # yalnızca iki kural uygular: (1) geçilebilir altıgene bitişik boşluk (#) duvar (s) olur (görüşü keser: labirent ve
 # mağara duvarları); (2) oyuncu başlangıcından ulaşılamayan geçilebilir cepler boşluğa (#) döner. Nesneler, hedefler,
@@ -17,7 +18,7 @@ def nbrs(c,r,W,H):
 def zemin(ad,size):
   with tempfile.TemporaryDirectory() as td:
     out=os.path.join(td,'z.json')
-    subprocess.run(['npm','run','-s','harita-zemin','--',ad,'--boyut',size,'--gorsel','derinlikler/'+ad,'--k','12','--cikti',out],cwd=ROOT,check=True,capture_output=True)
+    subprocess.run(['npm.cmd' if os.name=='nt' else 'npm','run','-s','harita-zemin','--',ad,'--boyut',size,'--gorsel','derinlikler/'+ad,'--k','12','--cikti',out],cwd=ROOT,check=True,capture_output=True)
     return [list(l) for l in json.load(open(out))['tiles']]
 def finish(T,start):
   H,W=len(T),len(T[0])
@@ -49,20 +50,22 @@ def snap(T,pts,taken):
 TRAP={"id":"trap","hidden":True,"perceptionDc":13,"save":"DEX","dc":13,"damage":"2d6","damageType":"piercing","once":True}
 DARK={"id":"darkness","optional":True,"unlitSightHexes":3,"darkvisionHexes":12,"lightRadiusHexes":4,"lights":[],"unseenTargetsUntargetable":True,"unseenAttackerAdvantage":True}
 LAVA=[{"id":"lavaEdge","save":None,"damage":"1d6","damageType":"fire","when":"startOfOwnTurn","requires":["adjacentToLava"],"note":"Lava bitişik altıgende tur başında 1d6 ateş (Volkan kuralı)."}]
-def write(ad,name,nameEn,size,env,players,enemies,objects,goals,note,rules,effects,surfaces=None):
+def write(ad,name,nameEn,size,env,players,enemies,objects,goals,note,rules,effects,surfaces=None,zoneNote="Kuyruk 21 D2: başlangıçlar sefer tasarımındaki girişlerden."):
   T=finish(zemin(ad,size),players[0])
   enemies=snap(T,enemies,set(players))
   bad=[(c,r) for c,r in players+enemies if not SAFE(T,c,r)]
   if bad: raise SystemExit(f'{ad}: güvenli olmayan başlangıç {bad} ' + str([T[r][c] for c,r in bad]))
   for o in objects:
     c,r=o['at'][0]-1,o['at'][1]-1
-    if T[r][c] in BLOCKED or T[r][c] in DEADLY: raise SystemExit(f'{ad}: nesne geçilmez zeminde {o}')
+    # DERINLIKLER-BAGLA: bayraklı kapı duvarın (s) üstünde durur; bayrak yokken nesne kurulmaz, altıgen duvar kalır.
+    if o.get('bayrak') and T[r][c]=='s': continue
+    if T[r][c] in BLOCKED or T[r][c] in DEADLY: raise SystemExit(f'{ad}: nesne geçilmez zeminde {o} ' + chr(10).join(''.join(x) for x in T))
   surf=[{"kind":s["kind"],"hexes":[one(c,r) for c,r in s["hexes"] if passable(T[r][c])]} for s in (surfaces or [])]
   m={"id":ad,"bolge":"derinlikler","gorsel":f"derinlikler/{ad}","name":name,"nameEn":nameEn,"environmentId":env,"orientation":"flat-top","offset":"odd-q",
      "size":{"cols":len(T[0]),"rows":len(T)},"hexFeet":5,"tiles":[''.join(r) for r in T],
      "startZones":{"players":{"colRange":[min(p[0] for p in players)+1,max(p[0] for p in players)+1],"hexes":[one(*p) for p in players]},
                    "enemies":{"colRange":[min(p[0] for p in enemies)+1,max(p[0] for p in enemies)+1],"hexes":[one(*p) for p in enemies]},
-                   "note":"Kuyruk 21 D2: başlangıçlar sefer tasarımındaki girişlerden."},
+                   "note":zoneNote},
     "sefer":"derinlikler",
      "hide":{"terrain":{},"adjacentTo":{"m":0,"x":0,"r":0,"v":0},"note":"Sütun, kaya, dikit, sandık ve fıçı arkasında gizlenilir."},
      "objects":objects,"goals":goals,
@@ -73,6 +76,7 @@ def write(ad,name,nameEn,size,env,players,enemies,objects,goals,note,rules,effec
   print(ad); print('\n'.join(m['tiles']))
 
 def veya(gid,*options): return {"mode":"any","list":[{"id":gid,"kind":"veya","options":[[{"id":gid+"-yen","kind":"defeat"}]]+list(options)}]}
+# DERINLIKLER-BAGLA: `who: all` hedefinde altıgen sayısı partiye (6) yetmeli.
 def reach(gid,hexes,who="all"): return [{"id":gid,"kind":"reach","who":who,"hexes":[one(*h) for h in hexes]}]
 
 # 1) Mağara ve karakol 31×17: yüzeyden ağız (KD), karakolda aşağı inen merdiven (çıkış).
@@ -81,7 +85,9 @@ write('derinlikler-magara-karakol','Maden Ocağı','Mine Works','31x17','yeralt-
   enemies=[(13,9),(16,9),(25,9),(27,9),(19,11),(21,11),(13,12),(15,12),(26,11),(14,10),(8,4),(10,5),(4,8),(5,10),(3,5),(12,3)],
   objects=[{"id":"karakol-kapi","kind":"door","at":one(20,8),"state":"closed"},{"id":"maden-kapi","kind":"door","at":one(11,12),"state":"closed"},
            {"kind":"oilBarrel","at":one(16,9)},{"kind":"powderKeg","at":one(7,15)},{"id":"karakol-sandik","kind":"chest","at":one(29,10)},
-           {"kind":"table","at":one(21,12)},{"kind":"brazier","at":one(22,3)}],
+           {"kind":"table","at":one(21,12)},{"kind":"brazier","at":one(22,3)},
+           # DERINLIKLER-GERI-AL: Lav Salonu'na gizli kapı (sol üst köşe duvarı 2,2), yalnız `mora-oldu` bayrağıyla (bağ ucu; görsel işi sonra).
+           {"id":"lav-kapisi","kind":"door","at":one(1,1),"state":"open","bayrak":"mora-oldu"}],
   goals=veya('karakol',reach('karakol-merdiven',[(14,8),(15,8)])),
   note="Kuyruk 21 D2: madenci mağarası (üst bant, sol alt göletler, obruklar) ve taş karakol (A odası ve aşağı inen merdiven 14–15,8; kuyulu B odası; sıralı salon; sağ oda; ray koridoru; maden odası). Parti KD'deki mağara ağzından (yüzey) girer. Haydutlar karakolda, iskelet ve ghoul mağarada. Hedef VEYA: düşmanları yen ya da herkes merdivene.",
   rules=[TRAP,DARK],effects=[{"type":"dust","intensity":0.4},{"type":"drip","intensity":0.4}])
@@ -110,11 +116,16 @@ write('derinlikler-mantar-magarasi','Mantar Mağarası','Mushroom Cavern','31x17
   surfaces=[{"kind":"poison","hexes":[(5,2),(6,2),(5,3),(6,1)]},{"kind":"poison","hexes":[(5,13),(5,14),(6,13),(4,13)]},
             {"kind":"poison","hexes":[(21,13),(22,13),(22,14),(21,14)]},{"kind":"poison","hexes":[(13,0),(12,1)]}])
 
-# 4) Lav salonu 21×11: orta lav akıntısı, 3 köprü (orta yıkık), iki yönlü kapılar.
+b1=lambda pts:[(c-1,r-1) for c,r in pts]   # DERINLIKLER-BAGLA: konumlar 1 tabanlı yazılır (görsel ızgarası etiketleriyle aynı)
+o1=lambda c,r:[c,r]
+
+# 4) Lav Salonu 21×11: orta lav (10–12), köprüler satır 3 ve 9, ortadaki yıkık; batı kapısı 2,5–2,6; doğu rün duvarı 21,6 gizli kapı.
 write('derinlikler-lav-salonu','Lav Salonu','Lava Hall','21x11','volkan-lav',
-  players=[(17,4),(18,4),(17,5),(18,5),(19,5),(17,6),(18,6),(16,5),(15,5)],
-  enemies=[(2,2),(3,5),(2,8),(5,4),(5,6),(6,2),(6,8),(4,3),(4,7),(7,5),(8,4),(8,6)],
-  objects=[{"kind":"brazier","at":one(16,3)},{"kind":"brazier","at":one(19,3)},{"kind":"brazier","at":one(16,7)},{"kind":"brazier","at":one(19,7)}],
-  goals=veya('lav',reach('lav-bati',[(0,5),(1,4),(1,5)])),
-  note="Kuyruk 21 D2: ortada lav akıntısı (sütun 9–11), üç köprü (satır 2 ve 8 sağlam, 5 yıkık: moloz). Batı kapısı (0,5) volkan tüneli, doğu kapısı (20,5) labirent; iki yönlü giriş: varsayılan başlangıç doğu (rün çemberi, mangallar), sefer düğümü girişi `giris` ile seçer. Hedef VEYA: düşmanları yen ya da herkes batı kapısına.",
-  rules=[TRAP]+LAVA,effects=[{"kind":"lav","intensity":0.8,"speed":1,"ember":40,"smoke":0.06},{"type":"lavaGlow","intensity":0.6},{"type":"sparks","intensity":0.5},{"type":"heatHaze","intensity":0.4}])
+  players=b1([(18,5),(19,5),(18,6),(19,6),(20,6),(19,7),(17,6),(16,6),(16,5)]),
+  enemies=b1([(3,4),(5,6),(3,9),(6,5),(6,7),(7,3),(7,9),(5,4),(5,8),(8,6),(9,5),(9,7)]),
+  objects=[{"kind":"brazier","at":o1(17,5)},{"kind":"brazier","at":o1(20,4)},{"kind":"brazier","at":o1(18,7)},{"kind":"brazier","at":o1(20,7)},
+           {"id":"lav-kapisi","kind":"door","at":o1(21,6),"state":"open","bayrak":"mora-oldu"}],
+  goals=veya('lav',reach('lav-bati',b1([(2,5),(2,6),(3,5),(3,6),(4,5),(4,6)]))),
+  note="DERINLIKLER-BAGLA (v2): ortada lav akıntısı (sütun 10–12), üç köprü (satır 3 ve 9 sağlam, 6 yıkık: moloz). Batı kapısı (2,5–2,6) volkan tüneli. Doğu rün duvarındaki gizli kapı (21,6) Maden Ocağı'nın sol üst mağara ağzına çıkar; yalnız `mora-oldu` bayrağıyla görünür ve geçilir. Parti doğuda (rün çemberi, mangallar) başlar. Hedef VEYA: düşmanları yen ya da herkes batı kapısına.",
+  rules=[TRAP]+LAVA,effects=[{"kind":"lav","intensity":0.8,"speed":1,"ember":40,"smoke":0.06},{"type":"lavaGlow","intensity":0.6},{"type":"sparks","intensity":0.5},{"type":"heatHaze","intensity":0.4}],
+  zoneNote="DERINLIKLER-BAGLA: parti girişin yanında, düşmanlar karşı tarafta (v2 görseli).")
