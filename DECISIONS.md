@@ -2,12 +2,12 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
-## V2-HARITA B1: ızgara ölçeğinin tek dönüşüm noktası `hexScale.ts` (Aşama 1B, PR-B1; 2026-12-10; davranış, kural sürümü 130 ve kayıt sürümü 37 değişmedi)
+## V2-HARITA B1: ızgara ölçeğinin tek dönüşüm noktası `hexScale.ts` (Aşama 1B, PR-B1; 2026-12-10; davranış, kural sürümü ve kayıt sürümü (37) değişmedi)
 
 1. **Kaynak belge önceliği:** `V2-KUYRUK.md` (Bölüm 2B) ile `V2-HEX-IZGARA-GOREV.md` çelişirse kuyruk kazanır: ince ızgara (≈3 ft) bu işte,
    "yeni mekanik yok" donması bu iş için geçersiz (kullanıcı, 2026-12-10).
-2. **Sürüm ayırma:** kural sürümü 132 bu işe (PR-B3 `HEX_V2_VERSION`) ayrıldı; 131 GEM-KADIM-DENGE'nin. `data/kural-surumu.json` bugün 130
-   (131 ve 132 henüz kullanılmadı: çakışma yok). Kayıt sürümü PR-B3'te 37 → 38. B1 ve B2 hiçbir sürümü artırmaz.
+2. **Sürüm ayırma:** kural sürümü 132 bu işe (PR-B3 `HEX_V2_VERSION`) ayrıldı; 131 GEM-KADIM-DENGE'nin. `data/kural-surumu.json` B1 açılırken 130, `birlesik`'e GEM-KADIM-DENGE girince 131
+   (132 henüz kullanılmadı: çakışma yok). Kayıt sürümü PR-B3'te 37 → 38. B1 ve B2 hiçbir sürümü artırmaz.
 3. **Tek dönüşüm noktası** `src/rules/hexScale.ts`: `ftToHex`, `hexToFt`, `hexesWithin` (⌊ft / hexFeet⌋), `withinFt(d, ft)`,
    `adjacentFt(d)` ("5 ft içinde"), `adjacentHexes`. Ölçek kaynağı savaş durumu (`BattleState.hexFeet`); durumun olmadığı yerde `null`
    (= 5 ft). 5 ft ızgarada her işlev eski elle yazılmış `/ 5`, `* 5`, `<= 1`, `<= 12` ile bayt bayt aynı.
