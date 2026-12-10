@@ -1037,7 +1037,8 @@
   "silinenParca": 0,
   "kalanParca": 0,
   "cepSilinen": 4,
-  "kenarSizinti": 0
+  "kenarSizinti": 0,
+  "ayna": true
  },
  {
   "id": "deltyr",
