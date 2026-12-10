@@ -10,6 +10,7 @@
 import { getMonster } from '../data';
 import { combatantFromMonster } from './create';
 import { karar104On } from './karar104Surum';
+import { yakindaOn } from './yakindaSurum';
 import { lateSummonEvents } from './monsterSetup';
 import { applyEvents } from './reduce';
 import { registerCommandEnd } from './turnHooks';
@@ -42,4 +43,34 @@ export function lycanthropeEvents(before: BattleState, next: BattleState): Battl
   return out;
 }
 
+/**
+ * Görev YAKINDA-SIFIR (136): Vampire Bite (SRD 5.2.1): "A Humanoid reduced to 0 Hit Points by this damage and then buried rises the
+ * following sunset as a Vampire Spawn under the vampire's control." Isırıkla 0 HP'ye düşen (`vampir` etkisi) ve sonra ölen Humanoid
+ * sonraki turun başında (yorum: gömme + gün batımı savaşın içine sıkıştırıldı) aynı altıgende vampirin tarafında kalkar.
+ */
+export const vampFormId = (id: string): string => `${id}-vampir`;
+export function vampireRiseEvents(next: BattleState): BattleEvent[] {
+  if (!yakindaOn(next) || next.status !== 'active') return [];
+  const out: BattleEvent[] = [];
+  let s = next;
+  for (const c of Object.values(next.combatants)) {
+    const v = c.effects?.find((e) => e.vampir);
+    if (!v?.vampir || next.round <= v.vampir.tur || c.hp > 0 || (c.life !== 'dead' && !c.monsterId) || !c.pos || s.combatants[vampFormId(c.id)]) continue;
+    let m;
+    try { m = getMonster(v.vampir.canavar); } catch { continue; }
+    const pos = c.pos;
+    const side = next.combatants[v.sourceId]?.side ?? 'enemies';
+    const away: BattleEvent = { type: 'retreated', actorId: c.id, ids: [c.id], label: 'vampir olarak kalktı', floor: 'vampir' };
+    out.push(away);
+    s = applyEvents(s, [away]);
+    const w0 = combatantFromMonster(m, { id: vampFormId(c.id), name: `${m.name} (${c.name})`, kuralSurumu: s.kuralSurumu ?? 1 });
+    const w = { ...w0, side, ownerId: null, pos, initiative: c.initiative };
+    const evs = lateSummonEvents(s, { type: 'summoned', ownerId: 'harita', spell: 'Vampire Bite', combatant: w, index: Math.max(0, s.order.indexOf(c.id)) + 1 }, m);
+    out.push(...evs);
+    s = applyEvents(s, evs);
+  }
+  return out;
+}
+
 registerCommandEnd((before, next) => lycanthropeEvents(before, next));
+registerCommandEnd((_before, next) => vampireRiseEvents(next));

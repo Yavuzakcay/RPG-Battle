@@ -83,10 +83,13 @@ describe('ek hasar', () => {
     expect(r.state.combatants.A?.conditionTimers).toHaveLength(1);
     expect(riderOf('wyvern', 'Sting')?.status).toBe('uygulandı');
   });
-  it('uygulanamayan kısım günlükte gerekçesiyle (Wererat Bite: lanet)', () => {
+  it('uygulanamayan kısım günlükte gerekçesiyle (Wererat Bite: lanet; A2 bağlaması öncesi sürüm)', () => {
     // Görev E'den önce Wolf Bite'ın Prone'u örnekti; artık uygulanıyor (grapple.test.ts).
-    const s = arena([monster('wererat', 'F'), target()]);
+    // Görev YAKINDA-SIFIR: lanet KARAR104'ten (104) beri A2 ile bağlı; bağlı ekte günlük "uygulanmadı" demez. Eski sürümde (103) der.
+    const s = { ...arena([monster('wererat', 'F'), target()]), kuralSurumu: 103 };
     const ev = resolved(attack(s, 'F', 'Bite', scripted([20, 15], [4, 2], [4, 2])).events) as BattleEvent;
     expect(describeEvent(ev, s)).toContain('ek etki uygulanmadı (lanet');
+    const now = arena([monster('wererat', 'F'), target()]);
+    expect(describeEvent(resolved(attack(now, 'F', 'Bite', scripted([20, 15], [4, 2], [4, 2], [1, 1])).events) as BattleEvent, now)).not.toContain('uygulanmadı');
   });
 });

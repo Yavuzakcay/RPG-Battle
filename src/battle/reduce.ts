@@ -251,8 +251,11 @@ function pruneEffects(state: BattleState): BattleState {
   for (const c of Object.values(state.combatants)) {
     if (!c.effects?.length) continue;
     const gone = c.life === 'dead' || (homeSide(c) === 'enemies' && c.hp <= 0 && !c.regenPending);
-    const kept = gone ? [] : c.effects.filter((e) => {
+    // Görev YAKINDA-SIFIR (136): vampir ısırığı işareti ölümde kalır (ölen sonraki tur kalkar); yalnız 136+ savaşta bulunur.
+    const kept = gone ? c.effects.filter((e) => !!e.vampir) : c.effects.filter((e) => {
       if (e.until !== undefined && e.until < state.round) { if (e.banishForever) exile.push(c.id); return false; }
+      // Görev YAKINDA-SIFIR (136): iyileşen (0 HP'den kalkan) için vampir ısırığı işareti biter.
+      if (e.vampir && c.hp > 0) return false;
       if (e.dropAtZero && c.hp <= 0) return false;
       // Kuyruk A2: yakalamaya bağlı etki yakalama bitince biter.
       if (e.whileGrappledBy && c.grapple?.by !== e.whileGrappledBy) return false;

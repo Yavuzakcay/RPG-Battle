@@ -5,6 +5,7 @@ import { featureName, groupName, heldItemName } from './heldItemName';
 import { leafGoals } from '../battle/goals';
 import { goalText } from './goalText';
 import { riderOf } from '../battle/riders';
+import { riderHandled } from '../battle/ridersA2';
 import { civilianLook } from '../battle/civilianLooks';
 import type { BattleEvent, BattleState, DamageEffect } from '../battle';
 import type { Offset } from '../rules/hex';
@@ -80,6 +81,8 @@ function riderPart(state: BattleState, actorId: string, label: string, rider: st
   if (!rider) return null;
   const L = t().log;
   const spec = riderOf(state.combatants[actorId]?.monsterId, label);
+  // Görev YAKINDA-SIFIR: eki A2/katalog yolundan bağlı saldırıda "uygulanmadı" yazılmaz (etki kendi olaylarıyla günlükte).
+  if (riderHandled(state, state.combatants[actorId]?.monsterId, label)) return null;
   if (!spec) return L.riderNone(rider);
   return spec.unsupported ? L.riderPartial(spec.unsupported, spec.text ?? '') : null;
 }

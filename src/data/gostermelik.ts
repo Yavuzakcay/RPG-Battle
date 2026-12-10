@@ -11,13 +11,13 @@
 import { classData, classes, items, katalogMonsters, monsters, races, spells } from './index';
 import type { Item } from './types';
 import siniflandirma from '../../data/esya-siniflandirma.json';
-import a2 from '../../data/canavar-ekleri-a2.json';
 import monsterReactions from '../../data/monster-reactions.json';
 import { gainedFeatures } from '../rules/classFeatures';
 import { visibleSubclasses } from '../rules/subclasses';
 import { allInvocations } from '../rules/invocations';
 import { masteryWorks } from '../rules/mastery';
 import { allRiders } from '../battle/riders';
+import { a2Of, riderHandled } from '../battle/ridersA2';
 import { mechanicsAt } from '../battle/spellVersion';
 import { CURRENT_RULES } from '../battle/ruleVersion';
 import type { MasteryId } from './types';
@@ -38,7 +38,6 @@ export interface GKayit {
 }
 
 const GM = (siniflandirma as unknown as { gm: Record<string, string> }).gm;
-const A2 = (a2 as unknown as { ekler: Record<string, unknown> }).ekler;
 
 /** Eşyanın veride mekaniği var mı (Dungeondex prospektüsünün ölçütü, `prospektus/esya.ts`). */
 export function itemHasMechanic(it: Item): boolean {
@@ -124,13 +123,24 @@ export function gostermelikEnvanter(): GKayit[] {
   }
 
   // 6) Canavar saldırı ekleri: günlükte "ek etki uygulanmadı" (attack-riders `unsupported`; A2 bağladıysa göstermelik değil).
+  // Bağlı (A2/katalog eki, alan bırakma, save eki: `riderHandled`) ek günlükte "uygulanmadı" demez; verisinde `kalan` varsa kısmi.
+  const now = { kuralSurumu: CURRENT_RULES };
+  const R = allRiders();
+  const rows: Array<[string, string | undefined]> = Object.entries(R).filter(([, sp]) => !!(sp as { unsupported?: string }).unsupported)
+    .map(([k, sp]) => [k, (sp as { unsupported?: string }).unsupported]);
+  // Saldırı metninde ek var ama ek kaydı yok (günlükte "ek etki (uygulanmadı)").
+  for (const m of [...monsters, ...katalogMonsters]) for (const at of (m.attacks ?? []) as Array<{ name: string; rider?: string }>) {
+    if (at.rider && !R[`${m.id}:${at.name}`]) rows.push([`${m.id}:${at.name}`, 'ek kaydı yok']);
+  }
   const known = new Set([...monsters, ...katalogMonsters].map((m) => m.id));
-  for (const [key, spec] of Object.entries(allRiders())) {
-    const r = spec as { unsupported?: string; text?: string };
-    if (!r.unsupported) continue;
+  for (const [key, why] of rows) {
     const mid = key.split(':')[0] ?? '';
     if (!known.has(mid)) continue;
-    push({ kategori: 'canavar-eki', kaynak: mid, kimlik: key, ad: key.split(':').slice(1).join(':'), durum: A2[key] ? 'kismi' : 'yok', neden: A2[key] ? `A2 bağlı; günlük hâlâ "${r.unsupported}" yazıyor` : r.unsupported });
+    const name = key.split(':').slice(1).join(':');
+    const ad = { kategori: 'canavar-eki' as const, kaynak: mid, kimlik: key, ad: name };
+    if (!riderHandled(now, mid, name)) { push({ ...ad, durum: 'yok', neden: why }); continue; }
+    const kalan = a2Of(now, mid, name)?.kalan;
+    if (kalan) push({ ...ad, durum: 'kismi', neden: kalan });
   }
   // Tepki listesinde `none`: başka yoldan çalışan (`baskaYol`: canavar yeteneği, alarm) göstermelik değil.
   const mr = (monsterReactions as unknown as { monsters: Record<string, Array<{ id: string; name: string; status: string; note?: string; baskaYol?: string }>> }).monsters;

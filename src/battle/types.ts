@@ -274,6 +274,15 @@ export interface ActiveEffect {
   swim?: boolean;
   /** Kuyruk A6: lanet (Remove Curse kaldırır; Mummy Rot). */
   curse?: boolean;
+  /**
+   * Görev YAKINDA-SIFIR (136): dinlenme laneti (Rakshasa Cursed Touch: kısa + uzun; Incubus Restless Touch: kısa). Savaşta etkisiz
+   * işaret (Remove Curse kaldırır); savaş sonunda karaktere `dinlenmeLaneti` yazılır, dinlenmeler işlemez (`characterRest.ts`).
+   */
+  restCurse?: { kisa?: boolean; uzun?: boolean };
+  /** Görev YAKINDA-SIFIR (136): uzun dinlenmeye bağlı hastalık (Otyugh Bite; Poisoned sürdükçe; karaktere `hastalik`). */
+  hastalik?: { ad: string; dc: number; zar: string };
+  /** Görev YAKINDA-SIFIR (136): Vampire Bite ile 0 HP'ye düşen Humanoid: ölürse sonraki turun başında `canavar` olarak kalkar. */
+  vampir?: { canavar: string; tur: number };
   shakeable?: boolean;
   indifferentTo?: string;
   pinpointBy?: string;
