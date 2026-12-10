@@ -98,6 +98,9 @@ const LOCAL_FOLDER = import.meta.glob('../../icerik/ek-*.json', { query: '?raw',
 export async function loadLocalFolder(s: Store = store(), loaders: Record<string, () => Promise<string>> = LOCAL_FOLDER): Promise<ImportResult[]> {
   const out: ImportResult[] = [];
   const packs: StoredPack[] = [];
+  // ICERIK-DEPOYA-AL: paketler depoda; derlemede hiç paket yoksa (eski dal, boş icerik/) yalnız oyunun kendi alt sınıfları
+  // kalır. Sessiz kalmasın diye konsola uyarı.
+  if (loaders === LOCAL_FOLDER && Object.keys(loaders).length === 0) console.warn('icerik/ek-*.json bulunamadı: dış paket alt sınıfları yüklenmedi (yalnız oyunun kendi alt sınıfları görünür).');
   for (const [path, load] of Object.entries(loaders).sort(([a], [b]) => a.localeCompare(b))) {
     const file = path.split('/').pop() ?? path;
     let text = '';

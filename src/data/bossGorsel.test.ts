@@ -39,7 +39,7 @@ describe('BOSS-GORSEL-1', () => {
  * Alfa, Sigma ve Gamma Yetişkin `-a` hamından; `-b` bağlanmaz (SIGMA-GAMMA-YENI-BICIM). Görseller teste girmez: yalnız dosya adları.
  */
 const K = kadim as unknown as { hatlar: Record<string, { kimlikler: string[] }>; canavarlar: Array<{ id: string; size: string; avatar?: string; jetonOlcek?: number }> };
-type MuG = Record<string, { dosya: string | null; hat: string; evre: number; kaynak: string; bagli?: boolean }>;
+type MuG = Record<string, { dosya: string | null; hat: string; evre: number; kaynak: string; bagli?: boolean; ayna?: boolean }>;
 // MONSTER-BOSS-DENGE: Kadim evre (`kadimEjderha`, `bagli: true`) da mücevher görseli; `-b` sürümleri bağlı değil.
 const GD = data as unknown as { mucevher: MuG; kadimEjderha: MuG };
 const MU: MuG = { ...GD.mucevher, ...Object.fromEntries(Object.entries(GD.kadimEjderha).filter(([, g]) => g.bagli)) };
@@ -96,5 +96,8 @@ describe('GORSEL-MUCEVHER-EJDERHA', () => {
       expect(['M', 'L', 'H', 'G'][MU[id]!.evre - 1], id).toBe(m.size);
       expect(DEX[id], id).toMatchObject({ kaynak: 'jeton', ref: `boss/${id}.webp` });
     }
+  });
+  it('DELTA-YAVRU-AYNA: sprite kuralı (sağa bakar) için yalnız Delta Yavru kesimde aynalı; öbür mücevher evreleri kaynaktaki gibi', () => {
+    expect(Object.entries(MU).filter(([, g]) => g.ayna).map(([id]) => id)).toEqual(['deltlet']);
   });
 });
