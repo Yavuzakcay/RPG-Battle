@@ -107,7 +107,7 @@ describe('K62 Forcecage', () => {
   it('veri ve M1 metni: kafes ya da kutu, hapis, CHA save', () => {
     const t = sp('Forcecage').text ?? '';
     expect(t).toMatch(/20 ft kafes ya da 10 ft kutu/); expect(t).toMatch(/CHA save/);
-    expect(sp('Forcecage').mechanics.k62?.zone).toMatchObject({ rounds: 600, cage: { barsRadius: 2 } });
+    expect(sp('Forcecage').mechanics.k62?.zone).toMatchObject({ rounds: 600, cage: { barsRadiusFt: 10 } });
   });
   it('46: kutu 2×2 altıgen, içindeki hapsolur: yürüyüşle çıkamaz, dışarıdan giremez; içeride hareket serbest', () => {
     const r = cage(46, 'box');

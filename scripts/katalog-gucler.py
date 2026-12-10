@@ -1,33 +1,33 @@
 # Görev KATALOG-GUC-TAM (kural sürümü 109): data/katalog-gucler.json üreticisi (tek kaynak). Çalıştırma: python scripts/katalog-gucler.py
 import json
-def both(id_, name, radius, filt, save, effect, triggers=('turnStart','enter')):
-    return [dict(id=id_, name=name, radius=radius, filter=filt, trigger=t, **({'save':save} if save else {}), effect=effect, cesaret=0) for t in triggers]
+def both(id_, name, radiusFt, filt, save, effect, triggers=('turnStart','enter')):
+    return [dict(id=id_, name=name, radiusFt=radiusFt, filter=filt, trigger=t, **({'save':save} if save else {}), effect=effect, cesaret=0) for t in triggers]
 madness = {"kind":"effect","rounds":1,"effect":{"name":"Cosmic Madness","icon":"🌀","dice":{"die":"1d6","sign":-1,"on":["attack","save"]},"noReactions":True,"k109":{"madAlly":2}}}
 dread = {"kind":"effect","rounds":1,"effect":{"name":"Dread Tide","icon":"🌊","dice":{"die":"1d4","sign":-1,"on":["attack","save"]}}}
 C = {}
 C['titan-of-nightmare'] = {
-  "auralar": both('non-euclidean','Non-Euclidean Aura',12,'enemies',{"ability":"wis","dc":26},madness),
+  "auralar": both('non-euclidean','Non-Euclidean Aura',60,'enemies',{"ability":"wis","dc":26},madness),
   "faz2": {
-    "auralar": both('non-euclidean','Non-Euclidean Aura',18,'enemies',{"ability":"wis","dc":26},madness)
-      + [dict(id='sleeper-pull', name='The Sleeper Awakens', radius=18, filter='enemies', trigger='turnStart', save={"ability":"str","dc":26}, effect={"kind":"pull","ft":15}, cesaret=0)],
+    "auralar": both('non-euclidean','Non-Euclidean Aura',90,'enemies',{"ability":"wis","dc":26},madness)
+      + [dict(id='sleeper-pull', name='The Sleeper Awakens', radiusFt=90, filter='enemies', trigger='turnStart', save={"ability":"str","dc":26}, effect={"kind":"pull","ft":15}, cesaret=0)],
     "zorluZemin": {"su": True,"maliyet":2},
     "tekrar": {"Eldritch Tentacle": 4}
   }
 }
 for k in ['ocean-nightmare','ocean-nightmare-open-sea']:
-  C[k] = {"auralar": both('dread-tide','Dread Tide',6,'enemies',{"ability":"wis","dc":23},dread)}
+  C[k] = {"auralar": both('dread-tide','Dread Tide',30,'enemies',{"ability":"wis","dc":23},dread)}
 for k in ['kozmik-anka','kozmik-anka-savas']:
   C[k] = {"auralar": [
-    dict(id='halo-cleanse', name='Halo That Burns Veil and Sleep', radius=8, filter='allies', trigger='turnStart', effect={"kind":"cleanse","conditions":["Frightened","Unconscious"]}, cesaret=0),
-    dict(id='halo-reveal', name='Halo That Burns Veil and Sleep', radius=8, filter='enemies', trigger='turnStart', effect={"kind":"cleanse","conditions":["Invisible"]}, cesaret=0),
-    dict(id='halo-reveal', name='Halo That Burns Veil and Sleep', radius=8, filter='enemies', trigger='enter', effect={"kind":"cleanse","conditions":["Invisible"]}, cesaret=0)]}
+    dict(id='halo-cleanse', name='Halo That Burns Veil and Sleep', radiusFt=40, filter='allies', trigger='turnStart', effect={"kind":"cleanse","conditions":["Frightened","Unconscious"]}, cesaret=0),
+    dict(id='halo-reveal', name='Halo That Burns Veil and Sleep', radiusFt=40, filter='enemies', trigger='turnStart', effect={"kind":"cleanse","conditions":["Invisible"]}, cesaret=0),
+    dict(id='halo-reveal', name='Halo That Burns Veil and Sleep', radiusFt=40, filter='enemies', trigger='enter', effect={"kind":"cleanse","conditions":["Invisible"]}, cesaret=0)]}
 for k in ['dragon-of-hexonia-a','dragon-of-hexonia-b']:
   C[k] = {"auralar": [
-    dict(id='ten-seals-save', name='Ten Seals Core', radius=60, filter='allies', trigger='passive', effect={"kind":"saveBonus","amount":6}, cesaret=0),
-    dict(id='ten-seals-mind', name='Ten Seals Core', radius=60, filter='allies', trigger='passive', effect={"kind":"conditionImmune","conditions":["Frightened","Charmed"]}, cesaret=0),
-    dict(id='ten-seals-hp', name='Ten Seals Core', radius=60, filter='allies', trigger='turnStart', effect={"kind":"tempHp","amount":50}, cesaret=0)]}
-C['sigmadrake'] = C['sigmawyrm'] = {"auralar": [dict(id='attr20-cha', name='Attribute 20 Lock (CHA)', radius=12, filter='allies', trigger='passive', effect={"kind":"conditionImmune","conditions":["Blinded","Charmed"]}, cesaret=0)]}
-C['deltadrake'] = C['deltawyrm'] = {"auralar": [dict(id='attr20-int', name='Attribute 20 Lock (INT)', radius=12, filter='enemies', trigger='turnStart', effect={"kind":"cleanse","conditions":["Invisible"],"dice":"1d8","type":"psychic"}, cesaret=0)]}
+    dict(id='ten-seals-save', name='Ten Seals Core', radiusFt=300, filter='allies', trigger='passive', effect={"kind":"saveBonus","amount":6}, cesaret=0),
+    dict(id='ten-seals-mind', name='Ten Seals Core', radiusFt=300, filter='allies', trigger='passive', effect={"kind":"conditionImmune","conditions":["Frightened","Charmed"]}, cesaret=0),
+    dict(id='ten-seals-hp', name='Ten Seals Core', radiusFt=300, filter='allies', trigger='turnStart', effect={"kind":"tempHp","amount":50}, cesaret=0)]}
+C['sigmadrake'] = C['sigmawyrm'] = {"auralar": [dict(id='attr20-cha', name='Attribute 20 Lock (CHA)', radiusFt=60, filter='allies', trigger='passive', effect={"kind":"conditionImmune","conditions":["Blinded","Charmed"]}, cesaret=0)]}
+C['deltadrake'] = C['deltawyrm'] = {"auralar": [dict(id='attr20-int', name='Attribute 20 Lock (INT)', radiusFt=60, filter='enemies', trigger='turnStart', effect={"kind":"cleanse","conditions":["Invisible"],"dice":"1d8","type":"psychic"}, cesaret=0)]}
 
 # ---------------------------------------------------------------- Grup 2: saldırı ekleri, pasifler, ikinci hasar
 def put(mid, **kw):
@@ -45,7 +45,7 @@ put('hydraxe', ekler={"Bite": {"corrode": {"armor": True}, "tur": "aşındırma"
 put('cimbombom', ekler={"Bite": {"effect": fx("Yanma", "rounds:10", icon="🔥", ongoing={"dice": "2d6", "type": "fire", "save": "dex", "dc": 21, "extinguish": True}), "tur": "süre"}})
 put('wolfgang', ekler={"Claw": {"effect": fx("Ayaz Pençesi", "sourceTurnStart", speedMult=0.5), "tur": "hız"}})
 put('cerbones', ekler={"Crematorium Breath": {"effect": fx("Krematoryum", "rounds:1", noHeal=True), "tur": "süre"}},
-    faz2={"auralar": [dict(id='cremation-halve', name='Krematoryum Gölgesi', radius=2, filter='enemies', trigger='passive', effect={"kind": "healMult", "mult": 0.5}, cesaret=0)],
+    faz2={"auralar": [dict(id='cremation-halve', name='Krematoryum Gölgesi', radiusFt=10, filter='enemies', trigger='passive', effect={"kind": "healMult", "mult": 0.5}, cesaret=0)],
           "etki": {"hitDie": "1d8", "hitType": "necrotic"}})
 put('mothraq', pasif={"k109": {"pierceResist": {"types": ["poison"]}}})
 put('gongar', pasif={"k109": {"forcedImmune": True}})
@@ -128,19 +128,19 @@ put('titan-of-nightmare', alanBirak={"Uçurum Zehir Mürekkebi": {"alanlar": [{"
 
 
 # ---------------------------------------------------------------- Grup 4: Faz 2 (Taş Uyanışı; KATALOG-F-TASARIM §5 gmNot ve hamle tablosu)
-def aura(id_, name, radius, trig, effect, save=None, filt='enemies'):
-    return dict(id=id_, name=name, radius=radius, filter=filt, trigger=trig, **({'save': save} if save else {}), effect=effect, cesaret=0)
+def aura(id_, name, radiusFt, trig, effect, save=None, filt='enemies'):
+    return dict(id=id_, name=name, radiusFt=radiusFt, filter=filt, trigger=trig, **({'save': save} if save else {}), effect=effect, cesaret=0)
 put('cimbombom', faz2={"oncelik": ["Bite", "Claw"], "efsaneviOnce": "tail-sweep", "yuzey": {"kind": "fire", "radiusFt": 30, "rounds": 3, "halka": True},
-    "auralar": [aura('ember-heat', 'Kor Sıcağı', 3, 'turnStart', {"kind": "damage", "dice": "2d6", "type": "fire"})]})
+    "auralar": [aura('ember-heat', 'Kor Sıcağı', 15, 'turnStart', {"kind": "damage", "dice": "2d6", "type": "fire"})]})
 put('kongark', faz2={"oncelik": ["Grab", "Fist"], "efsaneviOnce": "gravity-ring",
-    "auralar": [aura('void-gravity', 'Boşluk Çekimi', 12, 'turnStart', {"kind": "pull", "ft": 15}, {"ability": "str", "dc": 21})]})
+    "auralar": [aura('void-gravity', 'Boşluk Çekimi', 60, 'turnStart', {"kind": "pull", "ft": 15}, {"ability": "str", "dc": 21})]})
 put('cerbones', faz2={"oncelik": ["Bite"], "efsaneviOnce": "ash-halo", "turBasiCagir": {"monster": "skeleton", "count": 2, "max": 6}})
 put('mirage', faz2={"efsaneviOnce": "mirror-scream", "etki": {"images": 3},
-    "auralar": [aura('whisper-dread', 'Vesvese', 12, 'turnStart', {"kind": "condition", "condition": "Frightened"}, {"ability": "wis", "dc": 21})]})
+    "auralar": [aura('whisper-dread', 'Vesvese', 60, 'turnStart', {"kind": "condition", "condition": "Frightened"}, {"ability": "wis", "dc": 21})]})
 put('gongar', faz2={"oncelik": ["Shell Ram", "Bell Slam"], "efsaneviOnce": "shell-spin",
-    "auralar": [aura('bell-quake', 'Çan Sarsıntısı', 2, 'turnStart', {"kind": "condition", "condition": "Prone"}, {"ability": "con", "dc": 15})]})
+    "auralar": [aura('bell-quake', 'Çan Sarsıntısı', 10, 'turnStart', {"kind": "condition", "condition": "Prone"}, {"ability": "con", "dc": 15})]})
 put('lightaur', faz2={"oncelik": ["Gore", "Hoof"], "efsaneviOnce": "halo-flare",
-    "auralar": [aura('sun-glare', 'Kör Güneş', 3, 'turnStart', {"kind": "effect", "rounds": 1, "effect": {"name": "Kör Güneş", "icon": "☀", "grants": ["Blinded"]}}, {"ability": "con", "dc": 15})]})
+    "auralar": [aura('sun-glare', 'Kör Güneş', 15, 'turnStart', {"kind": "effect", "rounds": 1, "effect": {"name": "Kör Güneş", "icon": "☀", "grants": ["Blinded"]}}, {"ability": "con", "dc": 15})]})
 put('hydraxe', faz2={"efsaneviOnce": "acid-drool",
     "alan": {"name": "Erime Gölü", "radiusFt": 10, "rounds": 100000, "spec": {"on": ["start", "enter"], "damage": "2d6", "damageType": "acid", "targets": "enemies", "hold": "turn", "color": "#7a9a2a", "icon": "🧪"}}})
 put('mothraq', faz2={"oncelik": ["Proboscis", "Wing"], "efsaneviOnce": "spore-burst", "yuzey": {"kind": "poison", "radiusFt": 15, "rounds": 10}})
@@ -157,12 +157,12 @@ for h in ['dragon-of-hexonia-a', 'dragon-of-hexonia-b']:
 for h in ['dragon-of-hexonia-a', 'dragon-of-hexonia-b']:
     put(h, yalnizDost=True,
         yetenekEkle=[{"id": "size-shift", "tr": "Boyut Değiştirme", "en": "Size Shift", "cost": "free", "kind": "resize", "perTurn": 2}],
-        bagliAlanlar=[{"name": "Kıta Ölçeği", "radius": 2, "spec": {"difficult": 2, "difficultFor": "enemies", "coverFor": "allies", "targets": "all", "color": "#c9a227", "icon": "🛡"}}])
+        bagliAlanlar=[{"name": "Kıta Ölçeği", "radiusFt": 10, "spec": {"difficult": 2, "difficultFor": "enemies", "coverFor": "allies", "targets": "all", "color": "#c9a227", "icon": "🛡"}}])
 for a in ['kozmik-anka', 'kozmik-anka-savas']:
     put(a, ozel={"rebirth": {"radiusFt": 60, "dc": 27, "dice": "16d10", "type": "fire", "healAllies": 80, "egg": "ember-egg", "hp": 450, "yenile": "Celestial Glide"},
                  "soulBond": {"sinif": "ranger", "radiusFt": 60, "pay": 0.5}})
 put('tutsak-dragon', baslangic=[{"tur": 2, "etki": {"name": "Groggy Veil", "icon": "💤", "saveDis": ["int"], "k109": {"flyMult": 0.5}}}],
-    auralar=[dict(id='armors-betrayal', name="Armor's Betrayal", radius=12, filter='enemies', trigger='turnStart', save={"ability": "wis", "dc": 24},
+    auralar=[dict(id='armors-betrayal', name="Armor's Betrayal", radiusFt=60, filter='enemies', trigger='turnStart', save={"ability": "wis", "dc": 24},
                   requiresItem=['kaltakkirans-paladin-armor'], cesaret=0,
                   effect={"kind": "effect", "rounds": 1, "effect": {"name": "Armor's Betrayal", "icon": "⛓", "speedZero": True, "attackDisVs": "$owner", "attackedAdvBy": "$owner"}})])
 BAG = {'sigm': 'radiant', 'omeg': 'necrotic', 'delt': 'psychic', 'alph': 'thunder', 'gamm': 'force'}
@@ -226,6 +226,6 @@ faz2_110('lightaur', alan={"name": "Kör Güneş Işığı", "radiusFt": 1000, "
 for mid, g in json.load(open('data/canavarlar-yeni.json', encoding='utf-8')).get('gucler', {}).items():
     C[mid] = g
 
-out = {"_not": "Görev KATALOG-GUC-TAM (kural sürümü 109): KATALOG-SIGMAYAN.md güçlerinin verisi, canavar kimliğine göre (src/battle/katalog109Types.ts K109Monster). 108 ve altında okunmaz. Elle düzenlenir; aura yarıçapı altıgen (5 ft). Kaynak harita/belgeler/KATALOG-F2-OZELLIKLER.md, KATALOG-F-TASARIM.md.", "canavarlar": C}
+out = {"_not": "Görev KATALOG-GUC-TAM (kural sürümü 109): KATALOG-SIGMAYAN.md güçlerinin verisi, canavar kimliğine göre (src/battle/katalog109Types.ts K109Monster). 108 ve altında okunmaz. Elle düzenlenir; aura ve bağlı alan yarıçapı ft (`radiusFt`; savaşta ⌊ft / hexFeet⌋ altıgen, Görev V2-HARITA B2). Kaynak harita/belgeler/KATALOG-F2-OZELLIKLER.md, KATALOG-F-TASARIM.md.", "canavarlar": C}
 json.dump(out, open('data/katalog-gucler.json','w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(len(C), 'canavar yazıldı')

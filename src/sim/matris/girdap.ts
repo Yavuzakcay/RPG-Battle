@@ -16,6 +16,12 @@ import { runCtx, type Geo } from './buyu';
 import { CURRENT_RULES } from '../../battle/ruleVersion';
 import { GIRDAP_VERSION } from '../../battle/girdapSurum';
 import { distance } from '../../rules/hex';
+import { hexesWithin } from '../../rules/hexScale';
+
+/** Görev V2-HARITA B2: veride ft; matris 5 ft ızgarada altıgen (taban, üst sınır, çekme bandı). */
+const TABAN = hexesWithin(cfg.tabanYaricapFt, null);
+const AZAMI = hexesWithin(cfg.azamiYaricapFt, null);
+const BANT = hexesWithin(cfg.cekme.bantFt, null);
 
 const geo = (d: number): Geo => ({ kind: 'single', t: hex(A_ROW + d), u: null, ff: null, z: null, aim: null, coverT: null, bandRows: null, radius: 0 });
 const MECH = 'girdap (alan, sürüm 84)';
@@ -31,7 +37,7 @@ export function girdapRows(sp: Spell, s: SrdSpell): Satir[] {
   const g0 = geo(6);
   for (const level of [4, 5, 6, 7, 8, 9]) {
     const up = level - cfg.tabanSlot;
-    const radius = Math.min(cfg.azamiYaricap, cfg.tabanYaricap + up);
+    const radius = Math.min(AZAMI, TABAN + up);
     const full = (2 + up) * dieValue(8);
     for (const ok of [false, true]) {
       rows.push(runCtx(sp, s, g0, {
@@ -53,15 +59,15 @@ export function girdapRows(sp: Spell, s: SrdSpell): Satir[] {
   }
   // Çekme: alanın dışında, bandın içindeki yaratık tur başında 10 ft (2 altıgen) merkeze; girince save (turda bir).
   const center = g0.t;
-  const uPos = hex(A_ROW + 6, AX + cfg.tabanYaricap + cfg.cekme.bantAltigen);
+  const uPos = hex(A_ROW + 6, AX + TABAN + BANT);
   rows.push(runCtx(sp, s, g0, {
-    ad: `çekme: merkezden ${cfg.tabanYaricap + cfg.cekme.bantAltigen} altıgendeki yaratık tur başında ${cfg.cekme.ft} ft`, kategori: 'alan', noB: true,
+    ad: `çekme: merkezden ${TABAN + BANT} altıgendeki yaratık tur başında ${cfg.cekme.ft} ft`, kategori: 'alan', noB: true,
     cmd: { targetId: 'T', slotLevel: 4 }, post: [END_A, { type: 'end_turn', actorId: 'T' } as Command],
     p: { saveDefault: SAVE_OK },
     prep: (st) => ({ ...st, order: [...st.order, 'U'], combatants: { ...st.combatants, U: { ...st.combatants.T!, id: 'U', name: 'U', pos: uPos } } }),
     bek: (g) => {
       const u = g.after?.combatants.U;
-      return [alan('çekilen altıgen', cfg.cekme.ft / 5, u?.pos ? distance(uPos, u.pos) : null), alan('merkeze uzaklık', cfg.tabanYaricap, u?.pos ? distance(u.pos, center) : null),
+      return [alan('çekilen altıgen', cfg.cekme.ft / 5, u?.pos ? distance(uPos, u.pos) : null), alan('merkeze uzaklık', TABAN, u?.pos ? distance(u.pos, center) : null),
         alan('girişte save', true, g.saveler.some((x) => x.hedef === 'U'))];
     },
     not: NOT,
