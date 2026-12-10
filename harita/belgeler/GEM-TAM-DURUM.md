@@ -9,8 +9,8 @@ Görev GEM-TAM: beş taş ejderha hattı (Alfa, Sigma, Omega, Delta, Gamma), ü�
 | Faz | Dal | Kural sürümü | Sabit | Durum |
 |---|---|---|---|---|
 | 1 Yapı (GEM-KAYNAK-A) | `gem-tam-1` | 132 | `src/battle/gemTamSurum.ts` `GEM_TAM1_VERSION` | bitti (PR #48, birlesik'e birleşti) |
-| 2 İmza güçleri (GEM-KAYNAK-B) | `gem-tam-2` | 133 | `src/battle/gemTam2Surum.ts` `GEM_TAM2_VERSION` | yazıldı; ölçüm sürüyor, PR bekliyor |
-| 3 Denge (GEM-EGRI-2) | `gem-tam-3` | 134 | (yeni) | başlamadı |
+| 2 İmza güçleri (GEM-KAYNAK-B) | `gem-tam-2` | 134 | `src/battle/gemTam2Surum.ts` `GEM_TAM2_VERSION` | yazıldı; ölçüm sürüyor, PR bekliyor |
+| 3 Denge (GEM-EGRI-2) | `gem-tam-3` | 135 | (yeni) | başlamadı |
 
 ## Faz 1: bitenler
 
@@ -30,7 +30,7 @@ Görev GEM-TAM: beş taş ejderha hattı (Alfa, Sigma, Omega, Delta, Gamma), ü�
 Kadim: Sigma %17 (131 ile aynı), Omega %0, Delta %2, Alfa %42 (Thunder, kol elementi thunder), Gamma %0. Omega Yetişkin %4.
 Ayrıntı ve olası nedenler DENGE.md "GEM-TAM Faz 1". Ayar Faz 3'te.
 
-## Faz 2: bitenler (kural sürümü 133)
+## Faz 2: bitenler (kural sürümü 134; 133 V2-HARITA B3'e ayrıldı)
 
 - G. İmza nefesi: adlar Blue Lightning / Crimson Smoke / Jade Beam / Rainbow Burst / Violet Soundwave; ekler kademeyle (≥15 yok, 10–14 ×1, <10 ×2).
 - H. Gamma Frozen Dread (tur başı WIS, Frightened + hız 0, başaran bağışık, Blinded/görüşsüz muaf).

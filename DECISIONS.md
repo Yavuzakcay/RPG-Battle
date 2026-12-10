@@ -2,9 +2,9 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
-## GEM-TAM-2: taş ejderha imza güçleri (2026-12-10; kural sürümü 133, kayıt sürümü aynı)
+## GEM-TAM-2: taş ejderha imza güçleri (2026-12-10; kural sürümü 134, kayıt sürümü aynı)
 
-Görev GEM-TAM Faz 2 (GEM-KAYNAK-B). Tek sabit `src/battle/gemTam2Surum.ts` `GEM_TAM2_VERSION` (133); veri `data/gem-tam2.json`,
+Görev GEM-TAM Faz 2 (GEM-KAYNAK-B). Tek sabit `src/battle/gemTam2Surum.ts` `GEM_TAM2_VERSION` (134; 133 V2-HARITA B3 ve V2-YZ-HIZ'e ayrıldı, kullanıcı kararı 2026-12-10); veri `data/gem-tam2.json`,
 yaprak `src/battle/gemTam2Core.ts`, nefes kademesi `gemTam2Breath.ts`, tetikli güçler `gemTam2.ts` (tur başı ve komut sonu kancaları
 yapraklardan: `turnHooks.ts`). Kaynak `KATALOG-F2-OZELLIKLER.md` §6, `TAS-EJDERHA-OZELLIK.md`; izin aynı (yalnız bu 5 hat).
 
@@ -30,7 +30,7 @@ yapraklardan: `turnHooks.ts`). Kaynak `KATALOG-F2-OZELLIKLER.md` §6, `TAS-EJDER
   bağlanma noktası; Serüven UI yok). Simülasyon hep alarmlı (değişiklik gerekmedi).
 - **J. Sigma Prism Ward:** gelen büyü hasarının (net, HP + geçici HP kaybı) %25/33/40/50'si büyücüye aynı türde yansır; büyü = komut
   `cast_spell`/`spell_followup` ve hasar o komutun sahibinden (⚠ canavarların `monster_ability` büyüleri sayılmaz). Yansıyan hasar
-  olayının sahibi olmadığından yeniden yansımaz. Eski "yarı canda vurana yansıtma" 133+'da kalktı; kalıcı görünmezlik ve yarı canda
+  olayının sahibi olmadığından yeniden yansımaz. Eski "yarı canda vurana yansıtma" 134+'da kalktı; kalıcı görünmezlik ve yarı canda
   bitmesi aynen. Barış (Guardian Veil): veride `baris: ["koruma", "charm"]`.
 - **K. Alfa Tidal Surge:** eylem, Recharge 5–6, kendi merkezli 10/15/20/30 ft, STR kurtarma; başarısızlıkta nefes zarının ~%25'i ezici
   hasar (başarıda yok), 10 ft (Kadim 20) itme + Prone; alan 3 tur su yüzeyi (`alanBirak`). Blue Lightning suyu elektriklendirir: alan

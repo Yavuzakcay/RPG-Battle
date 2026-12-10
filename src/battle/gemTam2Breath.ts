@@ -1,5 +1,5 @@
 /**
- * Görev GEM-TAM Faz 2 (kural sürümü 133): taş ejderha imza nefesinin kademesi. Nefesin değdiği herkese (kurtarmayı başarsa da)
+ * Görev GEM-TAM Faz 2 (kural sürümü 134): taş ejderha imza nefesinin kademesi. Nefesin değdiği herkese (kurtarmayı başarsa da)
  * hedefin kurtarma toplamına göre: ≥ 15 ek etki yok, 10–14 ×1, < 10 ×2 (süreler, zar sayısı ve itme/çekme ft'si iki kat).
  * Hasar kademeden bağımsız (DC'ye göre, başarıda yarı; `areaAttack.ts`). Ekler var olan veriden (`riderOf` durumları ve Prone,
  * katalog `ekler`: itme/çekme, konsantrasyon kırma, zar cezası, Stunned, hız 0) + imzanın kendi eki (`data/gem-tam2.json`
@@ -18,7 +18,7 @@ const scaleSure = (sure: Sure, k: number): Sure =>
   k < 2 ? sure : sure.startsWith('rounds:') ? `rounds:${Number(sure.slice(7)) * k}` as Sure : sure === 'grapple' ? sure : `rounds:${k}` as Sure;
 const scaleDice = (d: string, k: number): string => d.replace(/^(\d+)d/, (_m, n) => `${Number(n) * k}d`);
 
-/** Bu saldırı 133+ imza nefesi mi (kademe yolu); değilse null. */
+/** Bu saldırı 134+ imza nefesi mi (kademe yolu); değilse null. */
 export function gemBreathTier(state: BattleState, actor: Combatant, attackName: string, total: number): 0 | 1 | 2 | null {
   return gemNefes(state, formMonsterId(actor), attackName) ? gemKademe(total) : null;
 }
@@ -45,7 +45,7 @@ export function gemBreathEvents(state: BattleState, actor: Combatant, target: Co
   if (rider?.prone && !target.conditions.includes('Prone')) out.push({ type: 'condition_changed', targetId: target.id, condition: 'Prone', present: true, reason: label, sourceId: actor.id });
   if (sig.etki) {
     const { name, ...rest } = sig.etki;
-    out.push({ type: 'effect_added', targetId: target.id, effect: { ...rest, id: `gem133:${sig.hat}:${actor.id}`, name: `${actor.name}: ${name}`, sourceId: actor.id, until: state.round + k } as ActiveEffect });
+    out.push({ type: 'effect_added', targetId: target.id, effect: { ...rest, id: `gem134:${sig.hat}:${actor.id}`, name: `${actor.name}: ${name}`, sourceId: actor.id, until: state.round + k } as ActiveEffect });
   }
   return out;
 }

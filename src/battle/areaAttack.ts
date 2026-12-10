@@ -164,7 +164,7 @@ export function areaSaveEvents(state: BattleState, actor: Combatant, pick0: Area
       ...(r.extra ? { bonusDice: r.extra } : {}),
     };
     const local: BattleEvent[] = [...shd, ev];
-    // Görev GEM-TAM Faz 2 (133+): taş ejderha imza nefesi: ekler değdiği herkese kurtarma toplamının kademesiyle (`gemTam2Breath.ts`).
+    // Görev GEM-TAM Faz 2 (134+): taş ejderha imza nefesi: ekler değdiği herkese kurtarma toplamının kademesiyle (`gemTam2Breath.ts`).
     const gemTier = save.monster ? gemBreathTier(state, actor, save.monster.attackName, r.total ?? 0) : null;
     if (gemTier !== null) {
       if (gemTier > 0 && save.monster) local.push(...gemBreathEvents(current, actor, { ...t, hp: fx.hpAfter }, save.monster.attackName, gemTier as 1 | 2, rng));

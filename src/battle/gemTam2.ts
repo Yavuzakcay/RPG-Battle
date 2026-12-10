@@ -1,5 +1,5 @@
 /**
- * Görev GEM-TAM Faz 2 (kural sürümü 133; `gemTam2Surum.ts`): taş ejderha imza güçlerinin tetikli olanları (veri
+ * Görev GEM-TAM Faz 2 (kural sürümü 134; `gemTam2Surum.ts`): taş ejderha imza güçlerinin tetikli olanları (veri
  * `data/gem-tam2.json`). İmza nefesinin kademesi `gemTam2Breath.ts`, Storm Veil `gemTam2Core.ts` (`maprules.ts`, `stealth.ts`),
  * Prism Ward `gemImza.ts`, Tidal Surge saldırı verisi (`katalog-f2-kadim.mjs`, ekler `katalog-gucler.py`).
  *
@@ -32,8 +32,8 @@ export function gemBreathDc(c: Combatant): number {
   const names = new Set(Object.values(GEM2.nefes).flatMap((n) => [n.ad, n.eski]));
   return c.attacks.find((a) => names.has(a.name))?.save?.dc ?? 15;
 }
-export const korkuBagisikId = (gammaId: string): string => `gem133:korku-bagisik:${gammaId}`;
-export const korkuId = (gammaId: string): string => `gem133:korku:${gammaId}`;
+export const korkuBagisikId = (gammaId: string): string => `gem134:korku-bagisik:${gammaId}`;
+export const korkuId = (gammaId: string): string => `gem134:korku:${gammaId}`;
 
 /** Gamma Frozen Dread: Gamma'nın tur başı olayları. */
 export function frozenDreadEvents(state: BattleState, id: string, rng: Rng): BattleEvent[] {

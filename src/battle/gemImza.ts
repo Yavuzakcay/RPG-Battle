@@ -155,7 +155,7 @@ registerCommandEnd((before, next, events, cmd, rng) => {
         const lost = pool(cur.combatants[s.id]) - pool(after.combatants[s.id]);
         const now = after.combatants[s.id];
         const spec = gemSpec(next, s) as GemImzaSpec;
-        // Görev GEM-TAM Faz 2 (133+): Prism Ward: yalnız büyü hasarı (büyü komutunun sahibinden), can eşiği yok; oran evreden.
+        // Görev GEM-TAM Faz 2 (134+): Prism Ward: yalnız büyü hasarı (büyü komutunun sahibinden), can eşiği yok; oran evreden.
         const prizma = gem2Of(next, s);
         if (prizma) {
           if (lost <= 0 || !now || !src || src === s.id || !SPELL_CMDS.has(cmd.type) || src !== actorOf(cmd)) continue;

@@ -1,11 +1,11 @@
 /**
- * Görev GEM-TAM Faz 2 (kural sürümü 133): imza verisi (`data/gem-tam2.json`) ve saf sorgular. Yaprak modül (yalnız veri, sürüm
+ * Görev GEM-TAM Faz 2 (kural sürümü 134): imza verisi (`data/gem-tam2.json`) ve saf sorgular. Yaprak modül (yalnız veri, sürüm
  * ve konum; `areaAttack.ts`, `maprules.ts`, `hexResolver.ts`, `create.ts` buradan okur, döngü yok).
  */
 import data from '../../data/gem-tam2.json';
 import { distance } from '../rules/hex';
 import { hexToFt } from '../rules/hexScale';
-import { gemTam2On } from './gemTam2Surum';
+import { GEM_TAM2_VERSION, gemTam2On } from './gemTam2Surum';
 import type { Monster } from '../data';
 import type { BattleState, Combatant } from './types';
 
@@ -28,11 +28,11 @@ const HAT_OF = new Map<string, { hat: GemHat5; evre: number }>();
 for (const [hat, ids] of Object.entries(GEM2.kimlikler)) ids.forEach((id, evre) => HAT_OF.set(id, { hat: hat as GemHat5, evre }));
 /** Canavar kimliğinin hattı ve evresi (0 Yavru … 3 Kadim; sürümden bağımsız). */
 export const gemHatOf = (monsterId: string | undefined): { hat: GemHat5; evre: number } | undefined => (monsterId ? HAT_OF.get(monsterId) : undefined);
-/** Savaşçının hattı ve evresi (133+; kendi canavar kimliği). */
+/** Savaşçının hattı ve evresi (134+; kendi canavar kimliği). */
 export const gem2Of = (s: Pick<BattleState, 'kuralSurumu'> | undefined, c: Pick<Combatant, 'monsterId'> | undefined): { hat: GemHat5; evre: number } | undefined =>
   (gemTam2On(s) ? gemHatOf(c?.monsterId) : undefined);
 
-/** İmza nefesinin kaydı (saldırı adı yeni ya da eski adla; 133+). */
+/** İmza nefesinin kaydı (saldırı adı yeni ya da eski adla; 134+). */
 export function gemNefes(s: Pick<BattleState, 'kuralSurumu'>, monsterId: string | undefined, attackName: string): (Nefes & { hat: GemHat5; evre: number }) | undefined {
   const h = gemTam2On(s) ? gemHatOf(monsterId) : undefined;
   if (!h) return undefined;
@@ -42,7 +42,7 @@ export function gemNefes(s: Pick<BattleState, 'kuralSurumu'>, monsterId: string 
 /** Kurtarma toplamından kademe: 0 ek etki yok, 1 ×1, 2 ×2. */
 export const gemKademe = (total: number): 0 | 1 | 2 => (total >= GEM2.kademe.yok ? 0 : total >= GEM2.kademe.bir ? 1 : 2);
 
-/** Yüzey tepkimesi için nefesin ek elementi (Blue Lightning: gök gürültüsü + yıldırım; 133+, etiketten). */
+/** Yüzey tepkimesi için nefesin ek elementi (Blue Lightning: gök gürültüsü + yıldırım; 134+, etiketten). */
 export function gemYuzeyEk(s: Pick<BattleState, 'kuralSurumu'>, label: string): string | undefined {
   if (!gemTam2On(s)) return undefined;
   return Object.values(GEM2.nefes).find((n) => n.ad === label)?.yuzeyEk;
@@ -50,16 +50,16 @@ export function gemYuzeyEk(s: Pick<BattleState, 'kuralSurumu'>, label: string): 
 
 /**
  * 132 ve altında kurulan savaşçının kaydı: imza adları eski adlarına döner, Tidal Surge yok (kayıtlı 132 savaşları ve
- * regresyon aynen). 133+ aynen.
+ * regresyon aynen). 134+ aynen.
  */
 export function gemTam2Monster(m: Monster, v: number): Monster {
-  if (v >= 133 || !gemHatOf(m.id)) return m;
+  if (v >= GEM_TAM2_VERSION || !gemHatOf(m.id)) return m;
   const back = new Map(Object.values(GEM2.nefes).map((n) => [n.ad, n.eski]));
   if (!m.attacks.some((a) => back.has(a.name) || a.name === 'Tidal Surge')) return m;
   return { ...m, attacks: m.attacks.filter((a) => a.name !== 'Tidal Surge').map((a) => (back.has(a.name) ? { ...a, name: back.get(a.name)! } : a)) };
 }
 
-/** Delta Storm Veil: yaratık (Delta'nın düşmanı) bir Delta'nın örtüsü içinde mi (133+; Delta ayakta). */
+/** Delta Storm Veil: yaratık (Delta'nın düşmanı) bir Delta'nın örtüsü içinde mi (134+; Delta ayakta). */
 export function gemStormVeilOn(state: BattleState, c: Combatant | undefined, at = c?.pos): boolean {
   if (!c || !at || !gemTam2On(state)) return false;
   for (const o of Object.values(state.combatants)) {

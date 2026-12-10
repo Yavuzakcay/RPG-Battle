@@ -254,7 +254,7 @@ for base, (bag, etki) in BAG132.items():
         b = o.get('binekBag', {})
         put132(mid, 'ozel', {**o, "binekBag": {**b, **bag, "etki": {**b.get('etki', {}), **etki}}})
 
-# ---------------------------------------------------------------- GEM-TAM Faz 2 (kural sürümü 133)
+# ---------------------------------------------------------------- GEM-TAM Faz 2 (kural sürümü 134)
 # İmza nefesi adları (data/gem-tam2.json `nefes`): ekler yeni adla, eski ad `eskiAdlar`la açılır (132 ve altı savaşçısı eski adla
 # kurulur). Alfa Tidal Surge: başarısızlıkta itme (Kadim 20 ft) ve alan 3 tur su yüzeyi (`alanBirak`); Prone saldırı ekinde.
 G2 = json.load(open('data/gem-tam2.json', encoding='utf-8'))

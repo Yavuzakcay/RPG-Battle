@@ -14,7 +14,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const P = (p) => path.join(ROOT, p);
 // DENGE-DUZELT 5: nefes eklerinin saldırı eki tablosunda yazılmayan parçası (itme, çekme, konsantrasyon kaybı, iyileşme engeli,
 // direnç kaybı) 109+ `data/katalog-gucler.json` `ekler` katmanında savaşta uygulanır; kayıttaki not ve ek durumu bunu yazar.
-// GEM-TAM Faz 2 (133): imza verisi.
+// GEM-TAM Faz 2 (134): imza verisi.
 const GEM2 = JSON.parse(fs.readFileSync(P('data/gem-tam2.json'), 'utf8'));
 const KATALOG_GUC = fs.existsSync(P('data/katalog-gucler.json')) ? JSON.parse(fs.readFileSync(P('data/katalog-gucler.json'), 'utf8')).canavarlar ?? {} : {};
 const KAYNAK = 'katalog-f2';
@@ -576,7 +576,7 @@ function gemDragon(hat, i) {
   const adult = i >= 2;
   const tail = adult ? melee('Tail', bonus, biteDice, 'bludgeoning', 20, 0) : null;
   const btype = type, trB = TR_TUR[btype];
-  // GEM-TAM Faz 2 (kural sürümü 133): eylem adı = imza adı (data/gem-tam2.json `nefes`); eski ad `eskiAdlar`la (132 ve altı
+  // GEM-TAM Faz 2 (kural sürümü 134): eylem adı = imza adı (data/gem-tam2.json `nefes`); eski ad `eskiAdlar`la (132 ve altı
   // savaşçısı eski adla kurulur: src/battle/gemTam2Core.ts gemTam2Monster).
   const eskiNefes = `${EN_TUR(type)} Breath`;
   const breathName = GEM2.nefes[hat].ad;
@@ -586,7 +586,7 @@ function gemDragon(hat, i) {
   const ek = H.ek[j];
   const breath = saveAttack(breathName, { ability: E.yet, dc: E.dc, dice: zar, type: btype, recharge: 5,
     area: { shape: 'cone', sizeFt: S.cone, origin: 'self', targets: 'all' }, failText: `the target ${ek.en}` });
-  // GEM-TAM Faz 2 (133): Alfa Tidal Surge (eylem, Recharge 5–6): kendi merkezli alan, STR kurtarma; başarısızlıkta itme + Prone +
+  // GEM-TAM Faz 2 (134): Alfa Tidal Surge (eylem, Recharge 5–6): kendi merkezli alan, STR kurtarma; başarısızlıkta itme + Prone +
   // ezici hasar (nefes zarının ~%25'i); alan 3 tur su yüzeyi (katalog-gucler `ekler`/`alanBirak`).
   const DG = GEM2.dalga;
   const surgeDice = `${Math.max(1, Math.round(Number(zar.split('d')[0]) * DG.pay))}d${zar.split('d')[1]}`;

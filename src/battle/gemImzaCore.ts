@@ -141,7 +141,7 @@ export function gemLineOf(state: Pick<BattleState, 'kuralSurumu'>, c: Pick<Comba
   if (!s) return null;
   switch (s.hat) {
     case 'omega': return s.kazi === 'derin' ? { hat: 'omegaDerin', ft: s.kazmaFt ?? 0, zorunlu: !!s.zorunlu, ...(s.tekTur ? { tekTur: true } : {}) } : { hat: 'omegaSig' };
-    // Görev GEM-TAM Faz 2 (133+): Prism Ward oranı evreden.
+    // Görev GEM-TAM Faz 2 (134+): Prism Ward oranı evreden.
     case 'sigma': { const g2 = gem2Of(state, c); return { hat: 'sigma', pct: Math.round((g2 ? GEM2.prizma.oran[g2.evre] ?? 0 : s.yansitma ?? 0) * 100), ...(s.konumGizli ? { gizli: true } : {}), ...(g2 ? { prizma: true } : {}) }; }
     case 'delta': return { hat: 'delta', ft: s.yukselFt ?? 0, ...(s.yariFt ? { yariFt: s.yariFt } : {}), ...(s.dalisZar ? { zar: s.dalisZar, dc: s.dalisDc ?? 0 } : {}) };
     case 'gamma': return { hat: 'gamma', shield: s.kalkan ?? 0, aura: s.auraFt ?? 0, recharge: s.recharge ?? 5 };

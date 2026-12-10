@@ -1,5 +1,5 @@
 /**
- * Görev GEM-TAM Faz 2 (kural sürümü 133): taş ejderha imza güçleri. 132 ve altı aynen (imza adları eski; ayrıntılı eski = yeni
+ * Görev GEM-TAM Faz 2 (kural sürümü 134): taş ejderha imza güçleri. 132 ve altı aynen (imza adları eski; ayrıntılı eski = yeni
  * imzası `src/sim/gemTamRegresyon.test.ts`).
  */
 import { describe, expect, it } from 'vitest';
@@ -22,7 +22,7 @@ const V = GEM_TAM2_VERSION;
 function arena(monsterId: string, others: Combatant[], v = CURRENT_RULES, bossPos = { col: 3, row: 3 }): BattleState {
   const d = { ...combatantFromMonster(getMonster(monsterId), { id: 'D', kuralSurumu: v }), initiativeBonus: 30 };
   const parts = [d, ...others];
-  const started = startBattle('k133', 'd-z-zemin', parts, scripted(...parts.map(() => [20, 10] as [number, number])), { map: { id: 'col' }, kuralSurumu: v });
+  const started = startBattle('k134', 'd-z-zemin', parts, scripted(...parts.map(() => [20, 10] as [number, number])), { map: { id: 'col' }, kuralSurumu: v });
   const cs = { ...started.state.combatants };
   cs.D = { ...(cs.D as Combatant), pos: bossPos };
   for (const o of others) if (o.pos) cs[o.id] = { ...(cs[o.id] as Combatant), pos: o.pos };
@@ -33,8 +33,8 @@ const C = (s: BattleState, id: string) => s.combatants[id] as Combatant;
 const foe = (id: string, col: number, p: Partial<Combatant> = {}) => mk(id, { ownerId: 'p1', hp: 100, maxHp: 100, pos: { col, row: 3 }, ...p });
 
 describe('GEM-TAM Faz 2: sürüm, ad ve kademe', () => {
-  it('133 güncel; imza adları, 132 savaşçısı eski adla, Tidal Surge yalnız 133+', () => {
-    expect(V).toBe(133);
+  it('134 güncel; imza adları, 132 savaşçısı eski adla, Tidal Surge yalnız 134+', () => {
+    expect(V).toBe(134);
     expect(CURRENT_RULES).toBeGreaterThanOrEqual(V);
     const names = (id: string, v: number) => combatantFromMonster(getMonster(id), { id: 'X', kuralSurumu: v }).attacks.map((a) => a.name);
     expect(names('alphadrake', V)).toEqual(expect.arrayContaining(['Blue Lightning', 'Tidal Surge']));
@@ -109,7 +109,7 @@ describe('GEM-TAM Faz 2: Frozen Dread, Storm Veil, Prism Ward', () => {
 });
 
 describe('GEM-TAM Faz 2: Tidal Surge ve Swallow', () => {
-  it('Tidal Surge verisi; Blue Lightning suya yıldırım elementi (133), 132 yok', () => {
+  it('Tidal Surge verisi; Blue Lightning suya yıldırım elementi (134), 132 yok', () => {
     const a = combatantFromMonster(getMonster('alphawyrm'), { id: 'W', kuralSurumu: V }).attacks.find((x) => x.name === 'Tidal Surge')!;
     expect([a.save?.ability, a.area?.shape, a.area?.sizeFt, a.recharge, a.damageType, a.save?.halfOnSave]).toEqual(['str', 'emanation', 30, 5, 'bludgeoning', false]);
     expect(gucOf({ kuralSurumu: V }, 'alphawyrm')?.ekler?.['Tidal Surge']).toMatchObject({ push: { ft: 20 } });

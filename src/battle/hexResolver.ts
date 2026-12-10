@@ -374,7 +374,7 @@ export function incomingOf(next: BattleState, events: BattleEvent[]): Incoming[]
     } else if (e.type === 'area_used' && e.damageType) {
       out.push({ kind: 'element', element: e.damageType, hexes: e.hexes, actorId: e.actorId, dc: e.dc ?? 10, damage: firstRaw(i + 1, e.damageType),
         ...(e.dice ? { dice: e.dice } : {}), hitIds: e.targetIds, label: e.label });
-      // Görev GEM-TAM Faz 2 (133+): Blue Lightning suyu elektriklendirir (gök gürültüsü nefesinin yıldırım elementi).
+      // Görev GEM-TAM Faz 2 (134+): Blue Lightning suyu elektriklendirir (gök gürültüsü nefesinin yıldırım elementi).
       const ek = gemYuzeyEk(next, e.label);
       if (ek) out.push({ kind: 'element', element: ek, hexes: e.hexes, actorId: e.actorId, dc: e.dc ?? 10, damage: firstRaw(i + 1, e.damageType), hitIds: e.targetIds, label: e.label });
     } else if (e.type === 'attack_resolved' && e.hit) {

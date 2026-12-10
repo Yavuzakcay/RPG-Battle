@@ -1,5 +1,5 @@
 /**
- * Görev GEM-TAM Faz 2 (kural sürümü 133; DECISIONS.md GEM-TAM-2): taş ejderhanın yoldaş güçleri. Yalnız müttefik, yoldaş ya da
+ * Görev GEM-TAM Faz 2 (kural sürümü 134; DECISIONS.md GEM-TAM-2): taş ejderhanın yoldaş güçleri. Yalnız müttefik, yoldaş ya da
  * binek iken (düşman sürümünde ve simülasyonda yok). Yalnız veri (`data/gem-tam2.json` `yoldas`) + saf fonksiyon; savaşa,
  * Serüven'e ve dinlenmeye bağlanma noktası DECISIONS.md GEM-TAM-2'de (henüz çağıran yok).
  */

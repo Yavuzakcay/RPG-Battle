@@ -1,6 +1,6 @@
 /**
  * Görev GEM-TAM (kural sürümü 132+): 131 altın imzası (`gemTam131-altin.json`, GEM-TAM öncesi ağaçtan) 131'de aynen; güncel sürüm
- * çökmesiz. Faz 2 (133): 132 altını (`gemTam132-altin.json`, Faz 2 öncesi birlesik ağacından) 132'de aynen. Hızlı alt küme (her hattın Kadim'i, Yetişkin Alfa ve Omega; tohum 1). Bütün 20 × 2: `npx vite-node src/sim/gemTamSig.ts`.
+ * çökmesiz. Faz 2 (134): 132 altını (`gemTam132-altin.json`, Faz 2 öncesi birlesik ağacından) 132'de aynen. Hızlı alt küme (her hattın Kadim'i, Yetişkin Alfa ve Omega; tohum 1). Bütün 20 × 2: `npx vite-node src/sim/gemTamSig.ts`.
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import altin from './gemTam131-altin.json';
