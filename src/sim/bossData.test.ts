@@ -12,7 +12,7 @@ describe('Kuyruk 43b: boss listeleri', () => {
 });
 
 describe('RENKLI-KADIM-DENGE: SRD renkli/metalik ejderha boss satırları', () => {
-  type Row = { id: string; senaryo: string; seviye: number; normal: Record<string, number>; kolay: Record<string, number>; aile?: string; evre?: number; renkli?: boolean };
+  type Row = { id: string; senaryo: string; seviye: number; normal: Record<string, number>; kolay: Record<string, number>; aile?: string; evre?: number; renkli?: boolean; kolaySenaryo?: string; kolaySeviye?: number };
   const rows = (boss.bosslar as unknown as Row[]).filter((b) => b.renkli);
   const scenIds = new Set((scen.scenarios as unknown as Array<{ id: string }>).map((s) => s.id));
   it('10 aile × 4 evre; her satırda ejderhanın kendisi, eşlikçi aynı aileden, senaryo var, seviye evreyle artar', () => {
@@ -27,10 +27,15 @@ describe('RENKLI-KADIM-DENGE: SRD renkli/metalik ejderha boss satırları', () =
     for (const r of rows) {
       expect(scenIds.has(r.senaryo)).toBe(true);
       expect(r.normal[r.id]).toBeGreaterThanOrEqual(1);
-      // Kolay: ayarsız taban, yalnız ejderhanın kendisi.
-      expect(r.kolay).toEqual({ [r.id]: 1 });
+      // RENKLI-KADIM-DENGE-2: Kolay da ejderhanın kendisini içerir; isteğe bağlı Kolay haritası var, Kolay seviyesi en çok +1 ve 20.
+      expect(r.kolay[r.id]).toBeGreaterThanOrEqual(1);
+      if (r.kolaySenaryo) expect(scenIds.has(r.kolaySenaryo)).toBe(true);
+      if (r.kolaySeviye) {
+        expect(r.kolaySeviye).toBeGreaterThanOrEqual(r.seviye);
+        expect(r.kolaySeviye).toBeLessThanOrEqual(Math.min(20, r.seviye + 1));
+      }
       // Eşlikçiler yalnız aynı ailenin ejderhaları (yeni canavar ya da mekanik yok).
-      for (const k of Object.keys(r.normal)) expect(k.includes(r.aile!)).toBe(true);
+      for (const k of [...Object.keys(r.normal), ...Object.keys(r.kolay)]) expect(k.includes(r.aile!)).toBe(true);
     }
   });
 });
