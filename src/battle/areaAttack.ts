@@ -41,6 +41,7 @@ import { hexLabel, terrainAt } from './movement';
 import { cuttingWordsDamage, damagedReactions, hunterDefenseEvents } from './reactions';
 import { applyEvents } from './reduce';
 import { attackConditions, riderOf } from './riders';
+import { gemBreathEvents, gemBreathTier } from './gemTam2Breath';
 import type { BattleEvent, BattleState, Combatant } from './types';
 import { formMonsterId } from './shapeMonsterCore';
 import { saveVs } from './te99Surum';
@@ -163,7 +164,11 @@ export function areaSaveEvents(state: BattleState, actor: Combatant, pick0: Area
       ...(r.extra ? { bonusDice: r.extra } : {}),
     };
     const local: BattleEvent[] = [...shd, ev];
-    if (save.monster && !r.success) {
+    // Görev GEM-TAM Faz 2 (133+): taş ejderha imza nefesi: ekler değdiği herkese kurtarma toplamının kademesiyle (`gemTam2Breath.ts`).
+    const gemTier = save.monster ? gemBreathTier(state, actor, save.monster.attackName, r.total ?? 0) : null;
+    if (gemTier !== null) {
+      if (gemTier > 0 && save.monster) local.push(...gemBreathEvents(current, actor, { ...t, hp: fx.hpAfter }, save.monster.attackName, gemTier as 1 | 2, rng));
+    } else if (save.monster && !r.success) {
       // Canavar saldırısının süreli etkisi ve rider durumları (save başarısızsa; tek hedefli yolla aynı).
       const effect = attackEffect(formMonsterId(actor), save.monster.attackName);
       if (effect && fx.hpAfter > 0) local.push(timedCondition(current, t.id, effect, actor.id, `${actor.name}: ${save.label}`));

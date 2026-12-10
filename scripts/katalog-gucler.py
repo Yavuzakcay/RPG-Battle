@@ -254,6 +254,23 @@ for base, (bag, etki) in BAG132.items():
         b = o.get('binekBag', {})
         put132(mid, 'ozel', {**o, "binekBag": {**b, **bag, "etki": {**b.get('etki', {}), **etki}}})
 
+# ---------------------------------------------------------------- GEM-TAM Faz 2 (kural sürümü 133)
+# İmza nefesi adları (data/gem-tam2.json `nefes`): ekler yeni adla, eski ad `eskiAdlar`la açılır (132 ve altı savaşçısı eski adla
+# kurulur). Alfa Tidal Surge: başarısızlıkta itme (Kadim 20 ft) ve alan 3 tur su yüzeyi (`alanBirak`); Prone saldırı ekinde.
+G2 = json.load(open('data/gem-tam2.json', encoding='utf-8'))
+for hat, ids in G2['kimlikler'].items():
+    n = G2['nefes'][hat]
+    for evre, mid in enumerate(ids):
+        e = C.setdefault(mid, {})
+        for blok in [e, e.get('s110')]:
+            if blok and n['eski'] in blok.get('ekler', {}):
+                blok['ekler'] = {(n['ad'] if k == n['eski'] else k): v for k, v in blok['ekler'].items()}
+        e['eskiAdlar'] = {**e.get('eskiAdlar', {}), n['eski']: n['ad']}
+        if hat == 'alpha':
+            dg = G2['dalga']
+            e.setdefault('ekler', {})['Tidal Surge'] = {"push": {"mode": "push", "ft": dg['itmeFt'][evre]}, "tur": "dalga"}
+            e.setdefault('alanBirak', {})['Tidal Surge'] = {"yuzey": {"kind": "water", "rounds": dg['suTur']}}
+
 out = {"_not": "Görev KATALOG-GUC-TAM (kural sürümü 109): KATALOG-SIGMAYAN.md güçlerinin verisi, canavar kimliğine göre (src/battle/katalog109Types.ts K109Monster). 108 ve altında okunmaz. Elle düzenlenir; aura ve bağlı alan yarıçapı ft (`radiusFt`; savaşta ⌊ft / hexFeet⌋ altıgen, Görev V2-HARITA B2). Kaynak harita/belgeler/KATALOG-F2-OZELLIKLER.md, KATALOG-F-TASARIM.md.", "canavarlar": C}
 json.dump(out, open('data/katalog-gucler.json','w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(len(C), 'canavar yazıldı')

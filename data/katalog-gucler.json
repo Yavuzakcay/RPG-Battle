@@ -1186,6 +1186,9 @@
       "yenidenAt": 2
      }
     }
+   },
+   "eskiAdlar": {
+    "Radiant Breath": "Rainbow Burst"
    }
   },
   "sigmawyrm": {
@@ -1231,6 +1234,9 @@
       "yenidenAt": 2
      }
     }
+   },
+   "eskiAdlar": {
+    "Radiant Breath": "Rainbow Burst"
    }
   },
   "deltadrake": {
@@ -1253,7 +1259,7 @@
     }
    ],
    "ekler": {
-    "Psychic Breath": {
+    "Jade Beam": {
      "effect": {
       "name": "Zihin Kırılması",
       "sure": "rounds:1",
@@ -1297,6 +1303,9 @@
       }
      }
     }
+   },
+   "eskiAdlar": {
+    "Psychic Breath": "Jade Beam"
    }
   },
   "deltawyrm": {
@@ -1319,7 +1328,7 @@
     }
    ],
    "ekler": {
-    "Psychic Breath": {
+    "Jade Beam": {
      "effect": {
       "name": "Zihin Kırılması",
       "sure": "rounds:1",
@@ -1363,6 +1372,9 @@
       }
      }
     }
+   },
+   "eskiAdlar": {
+    "Psychic Breath": "Jade Beam"
    }
   },
   "hydraxe": {
@@ -1915,7 +1927,7 @@
   },
   "omeglet": {
    "ekler": {
-    "Necrotic Breath": {
+    "Crimson Smoke": {
      "effect": {
       "name": "İyileşme yok",
       "sure": "rounds:1",
@@ -1923,11 +1935,14 @@
      },
      "tur": "nefes"
     }
+   },
+   "eskiAdlar": {
+    "Necrotic Breath": "Crimson Smoke"
    }
   },
   "omegyr": {
    "ekler": {
-    "Necrotic Breath": {
+    "Crimson Smoke": {
      "effect": {
       "name": "İyileşme yok",
       "sure": "rounds:1",
@@ -1946,11 +1961,14 @@
       "icon": "💎"
      }
     }
+   },
+   "eskiAdlar": {
+    "Necrotic Breath": "Crimson Smoke"
    }
   },
   "omegadrake": {
    "ekler": {
-    "Necrotic Breath": {
+    "Crimson Smoke": {
      "effect": {
       "name": "İyileşme yok",
       "sure": "rounds:1",
@@ -1969,11 +1987,14 @@
       "icon": "💎"
      }
     }
+   },
+   "eskiAdlar": {
+    "Necrotic Breath": "Crimson Smoke"
    }
   },
   "omegawyrm": {
    "ekler": {
-    "Necrotic Breath": {
+    "Crimson Smoke": {
      "effect": {
       "name": "İyileşme yok",
       "sure": "rounds:1",
@@ -1992,11 +2013,14 @@
       "icon": "💎"
      }
     }
+   },
+   "eskiAdlar": {
+    "Necrotic Breath": "Crimson Smoke"
    }
   },
   "deltlet": {
    "ekler": {
-    "Psychic Breath": {
+    "Jade Beam": {
      "effect": {
       "name": "Zihin Sarsıntısı",
       "sure": "rounds:1",
@@ -2015,11 +2039,14 @@
    },
    "pasif": {
     "hover": true
+   },
+   "eskiAdlar": {
+    "Psychic Breath": "Jade Beam"
    }
   },
   "deltyr": {
    "ekler": {
-    "Psychic Breath": {
+    "Jade Beam": {
      "effect": {
       "name": "Zihin Sarsıntısı",
       "sure": "rounds:1",
@@ -2066,16 +2093,26 @@
       }
      }
     }
+   },
+   "eskiAdlar": {
+    "Psychic Breath": "Jade Beam"
    }
   },
   "alphlet": {
    "ekler": {
-    "Thunder Breath": {
+    "Blue Lightning": {
      "push": {
       "mode": "push",
       "ft": 10
      },
      "tur": "nefes"
+    },
+    "Tidal Surge": {
+     "push": {
+      "mode": "push",
+      "ft": 10
+     },
+     "tur": "dalga"
     }
    },
    "s132": {
@@ -2087,16 +2124,34 @@
       }
      ]
     }
+   },
+   "eskiAdlar": {
+    "Thunder Breath": "Blue Lightning"
+   },
+   "alanBirak": {
+    "Tidal Surge": {
+     "yuzey": {
+      "kind": "water",
+      "rounds": 3
+     }
+    }
    }
   },
   "alphyr": {
    "ekler": {
-    "Thunder Breath": {
+    "Blue Lightning": {
      "push": {
       "mode": "push",
       "ft": 15
      },
      "tur": "nefes"
+    },
+    "Tidal Surge": {
+     "push": {
+      "mode": "push",
+      "ft": 10
+     },
+     "tur": "dalga"
     }
    },
    "ozel": {
@@ -2131,17 +2186,35 @@
       "tepkiSaldiri": "Bite"
      }
     }
+   },
+   "eskiAdlar": {
+    "Thunder Breath": "Blue Lightning"
+   },
+   "alanBirak": {
+    "Tidal Surge": {
+     "yuzey": {
+      "kind": "water",
+      "rounds": 3
+     }
+    }
    }
   },
   "alphadrake": {
    "ekler": {
-    "Thunder Breath": {
+    "Blue Lightning": {
      "push": {
       "mode": "push",
       "ft": 30
      },
      "dropConc": true,
      "tur": "nefes"
+    },
+    "Tidal Surge": {
+     "push": {
+      "mode": "push",
+      "ft": 10
+     },
+     "tur": "dalga"
     }
    },
    "ozel": {
@@ -2190,11 +2263,22 @@
       "tepkiSaldiri": "Bite"
      }
     }
+   },
+   "eskiAdlar": {
+    "Thunder Breath": "Blue Lightning"
+   },
+   "alanBirak": {
+    "Tidal Surge": {
+     "yuzey": {
+      "kind": "water",
+      "rounds": 3
+     }
+    }
    }
   },
   "alphawyrm": {
    "ekler": {
-    "Thunder Breath": {
+    "Blue Lightning": {
      "push": {
       "mode": "push",
       "ft": 30
@@ -2209,6 +2293,13 @@
       "speedMult": 0.5
      },
      "tur": "nefes"
+    },
+    "Tidal Surge": {
+     "push": {
+      "mode": "push",
+      "ft": 20
+     },
+     "tur": "dalga"
     }
    },
    "ozel": {
@@ -2257,11 +2348,22 @@
       "tepkiSaldiri": "Bite"
      }
     }
+   },
+   "eskiAdlar": {
+    "Thunder Breath": "Blue Lightning"
+   },
+   "alanBirak": {
+    "Tidal Surge": {
+     "yuzey": {
+      "kind": "water",
+      "rounds": 3
+     }
+    }
    }
   },
   "gamlet": {
    "ekler": {
-    "Force Breath": {
+    "Violet Soundwave": {
      "push": {
       "mode": "pull",
       "ft": 10,
@@ -2269,11 +2371,14 @@
      },
      "tur": "nefes"
     }
+   },
+   "eskiAdlar": {
+    "Force Breath": "Violet Soundwave"
    }
   },
   "gammyr": {
    "ekler": {
-    "Force Breath": {
+    "Violet Soundwave": {
      "push": {
       "mode": "pull",
       "ft": 15
@@ -2310,11 +2415,14 @@
       }
      }
     }
+   },
+   "eskiAdlar": {
+    "Force Breath": "Violet Soundwave"
    }
   },
   "gammadrake": {
    "ekler": {
-    "Force Breath": {
+    "Violet Soundwave": {
      "push": {
       "mode": "pull",
       "ft": 30
@@ -2367,11 +2475,14 @@
       }
      }
     }
+   },
+   "eskiAdlar": {
+    "Force Breath": "Violet Soundwave"
    }
   },
   "gammawyrm": {
    "ekler": {
-    "Force Breath": {
+    "Violet Soundwave": {
      "push": {
       "mode": "pull",
       "ft": 30
@@ -2424,6 +2535,9 @@
       }
      }
     }
+   },
+   "eskiAdlar": {
+    "Force Breath": "Violet Soundwave"
    }
   },
   "stormer": {
@@ -2679,6 +2793,9 @@
       "yenidenAt": 2
      }
     }
+   },
+   "eskiAdlar": {
+    "Radiant Breath": "Rainbow Burst"
    }
   },
   "ember-egg": {
@@ -2843,6 +2960,11 @@
      },
      "tur": "yutma"
     }
+   }
+  },
+  "sigmlet": {
+   "eskiAdlar": {
+    "Radiant Breath": "Rainbow Burst"
    }
   }
  }

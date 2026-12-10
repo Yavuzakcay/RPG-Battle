@@ -1524,7 +1524,7 @@
      "repeat": 2
     },
     {
-     "name": "Thunder Breath",
+     "name": "Blue Lightning",
      "bonus": 0,
      "damage": "Constitution Saving Throw: DC 15, each creature in a 30-foot Cone. Failure: 45 (10d8) Thunder damage, and the target is pushed 10 feet and has the Prone condition. Success: Half damage.",
      "save": {
@@ -1545,6 +1545,32 @@
      "area": {
       "shape": "cone",
       "sizeFt": 30,
+      "origin": "self",
+      "targets": "all"
+     }
+    },
+    {
+     "name": "Tidal Surge",
+     "bonus": 0,
+     "damage": "Strength Saving Throw: DC 15, each creature in a 10-foot Emanation originating from the attacker. Failure: 13 (3d8) Bludgeoning damage, and the target is pushed 10 feet and has the Prone condition.",
+     "save": {
+      "ability": "str",
+      "dc": 15,
+      "halfOnSave": false
+     },
+     "ranged": true,
+     "range": [
+      10,
+      10
+     ],
+     "damageDice": "3d8",
+     "damageType": "bludgeoning",
+     "rider": "the target is pushed 10 feet and has the Prone condition",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 10,
       "origin": "self",
       "targets": "all"
      }
@@ -1572,10 +1598,17 @@
      ],
      "status": "uygulandı"
     },
-    "Thunder Breath": {
+    "Tidal Surge": {
+     "prone": {},
+     "status": "uygulandı"
+    },
+    "Blue Lightning": {
      "prone": {},
      "status": "uygulandı"
     }
+   },
+   "eskiAdlar": {
+    "Thunder Breath": "Blue Lightning"
    }
   },
   {
@@ -1629,7 +1662,7 @@
      "repeat": 2
     },
     {
-     "name": "Thunder Breath",
+     "name": "Blue Lightning",
      "bonus": 0,
      "damage": "Constitution Saving Throw: DC 19, each creature in a 60-foot Cone. Failure: 54 (12d8) Thunder damage, and the target is pushed 15 feet and has the Prone condition. Success: Half damage.",
      "save": {
@@ -1650,6 +1683,32 @@
      "area": {
       "shape": "cone",
       "sizeFt": 60,
+      "origin": "self",
+      "targets": "all"
+     }
+    },
+    {
+     "name": "Tidal Surge",
+     "bonus": 0,
+     "damage": "Strength Saving Throw: DC 19, each creature in a 15-foot Emanation originating from the attacker. Failure: 13 (3d8) Bludgeoning damage, and the target is pushed 10 feet and has the Prone condition.",
+     "save": {
+      "ability": "str",
+      "dc": 19,
+      "halfOnSave": false
+     },
+     "ranged": true,
+     "range": [
+      15,
+      15
+     ],
+     "damageDice": "3d8",
+     "damageType": "bludgeoning",
+     "rider": "the target is pushed 10 feet and has the Prone condition",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 15,
       "origin": "self",
       "targets": "all"
      }
@@ -1677,10 +1736,17 @@
      ],
      "status": "uygulandı"
     },
-    "Thunder Breath": {
+    "Tidal Surge": {
+     "prone": {},
+     "status": "uygulandı"
+    },
+    "Blue Lightning": {
      "prone": {},
      "status": "uygulandı"
     }
+   },
+   "eskiAdlar": {
+    "Thunder Breath": "Blue Lightning"
    }
   },
   {
@@ -1744,7 +1810,7 @@
      "repeat": 0
     },
     {
-     "name": "Thunder Breath",
+     "name": "Blue Lightning",
      "bonus": 0,
      "damage": "Constitution Saving Throw: DC 22, each creature in a 90-foot Cone. Failure: 71 (13d10) Thunder damage, and the target is pushed 30 feet, has the Prone condition, and loses Concentration. Success: Half damage.",
      "save": {
@@ -1765,6 +1831,32 @@
      "area": {
       "shape": "cone",
       "sizeFt": 90,
+      "origin": "self",
+      "targets": "all"
+     }
+    },
+    {
+     "name": "Tidal Surge",
+     "bonus": 0,
+     "damage": "Strength Saving Throw: DC 22, each creature in a 20-foot Emanation originating from the attacker. Failure: 16 (3d10) Bludgeoning damage, and the target is pushed 10 feet and has the Prone condition.",
+     "save": {
+      "ability": "str",
+      "dc": 22,
+      "halfOnSave": false
+     },
+     "ranged": true,
+     "range": [
+      20,
+      20
+     ],
+     "damageDice": "3d10",
+     "damageType": "bludgeoning",
+     "rider": "the target is pushed 10 feet and has the Prone condition",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 20,
       "origin": "self",
       "targets": "all"
      }
@@ -1819,10 +1911,17 @@
      ],
      "status": "uygulandı"
     },
-    "Thunder Breath": {
+    "Tidal Surge": {
+     "prone": {},
+     "status": "uygulandı"
+    },
+    "Blue Lightning": {
      "prone": {},
      "status": "uygulandı"
     }
+   },
+   "eskiAdlar": {
+    "Thunder Breath": "Blue Lightning"
    }
   },
   {
@@ -1886,7 +1985,7 @@
      "repeat": 0
     },
     {
-     "name": "Thunder Breath",
+     "name": "Blue Lightning",
      "bonus": 0,
      "damage": "Constitution Saving Throw: DC 27, each creature in a 90-foot Cone. Failure: 104 (19d10) Thunder damage, and the target is pushed 30 feet, has the Prone condition, and loses Concentration. Success: Half damage.",
      "save": {
@@ -1907,6 +2006,32 @@
      "area": {
       "shape": "cone",
       "sizeFt": 90,
+      "origin": "self",
+      "targets": "all"
+     }
+    },
+    {
+     "name": "Tidal Surge",
+     "bonus": 0,
+     "damage": "Strength Saving Throw: DC 27, each creature in a 30-foot Emanation originating from the attacker. Failure: 27 (5d10) Bludgeoning damage, and the target is pushed 20 feet and has the Prone condition.",
+     "save": {
+      "ability": "str",
+      "dc": 27,
+      "halfOnSave": false
+     },
+     "ranged": true,
+     "range": [
+      30,
+      30
+     ],
+     "damageDice": "5d10",
+     "damageType": "bludgeoning",
+     "rider": "the target is pushed 20 feet and has the Prone condition",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 30,
       "origin": "self",
       "targets": "all"
      }
@@ -1961,10 +2086,17 @@
      ],
      "status": "uygulandı"
     },
-    "Thunder Breath": {
+    "Tidal Surge": {
+     "prone": {},
+     "status": "uygulandı"
+    },
+    "Blue Lightning": {
      "prone": {},
      "status": "uygulandı"
     }
+   },
+   "eskiAdlar": {
+    "Thunder Breath": "Blue Lightning"
    }
   },
   {
@@ -2017,7 +2149,7 @@
      "repeat": 2
     },
     {
-     "name": "Necrotic Breath",
+     "name": "Crimson Smoke",
      "bonus": 0,
      "damage": "Constitution Saving Throw: DC 17, each creature in a 30-foot Cone. Failure: 54 (12d8) Necrotic damage, and the target can't regain Hit Points for 1 round. Success: Half damage.",
      "save": {
@@ -2066,6 +2198,9 @@
      ],
      "status": "uygulandı"
     }
+   },
+   "eskiAdlar": {
+    "Necrotic Breath": "Crimson Smoke"
    }
   },
   {
@@ -2118,7 +2253,7 @@
      "repeat": 2
     },
     {
-     "name": "Necrotic Breath",
+     "name": "Crimson Smoke",
      "bonus": 0,
      "damage": "Constitution Saving Throw: DC 20, each creature in a 60-foot Cone. Failure: 58 (13d8) Necrotic damage, and the target can't regain Hit Points for 1 round. Success: Half damage.",
      "save": {
@@ -2167,6 +2302,9 @@
      ],
      "status": "uygulandı"
     }
+   },
+   "eskiAdlar": {
+    "Necrotic Breath": "Crimson Smoke"
    }
   },
   {
@@ -2229,7 +2367,7 @@
      "repeat": 0
     },
     {
-     "name": "Necrotic Breath",
+     "name": "Crimson Smoke",
      "bonus": 0,
      "damage": "Constitution Saving Throw: DC 22, each creature in a 90-foot Cone. Failure: 77 (14d10) Necrotic damage, and the target can't regain Hit Points for 1 round, and its Hit Point maximum decreases by the damage taken. Success: Half damage.",
      "save": {
@@ -2278,10 +2416,13 @@
      ],
      "status": "uygulandı"
     },
-    "Necrotic Breath": {
+    "Crimson Smoke": {
      "drainMax": {},
      "status": "uygulandı"
     }
+   },
+   "eskiAdlar": {
+    "Necrotic Breath": "Crimson Smoke"
    }
   },
   {
@@ -2344,7 +2485,7 @@
      "repeat": 0
     },
     {
-     "name": "Necrotic Breath",
+     "name": "Crimson Smoke",
      "bonus": 0,
      "damage": "Constitution Saving Throw: DC 26, each creature in a 90-foot Cone. Failure: 93 (17d10) Necrotic damage, and the target can't regain Hit Points for 1 round, and its Hit Point maximum decreases by the damage taken. Success: Half damage.",
      "save": {
@@ -2393,10 +2534,13 @@
      ],
      "status": "uygulandı"
     },
-    "Necrotic Breath": {
+    "Crimson Smoke": {
      "drainMax": {},
      "status": "uygulandı"
     }
+   },
+   "eskiAdlar": {
+    "Necrotic Breath": "Crimson Smoke"
    }
   },
   {
@@ -2450,7 +2594,7 @@
      "repeat": 2
     },
     {
-     "name": "Psychic Breath",
+     "name": "Jade Beam",
      "bonus": 0,
      "damage": "Intelligence Saving Throw: DC 17, each creature in a 30-foot Cone. Failure: 54 (12d8) Psychic damage, and the target subtracts 1d4 from its next rolls. Success: Half damage.",
      "save": {
@@ -2499,6 +2643,9 @@
      ],
      "status": "uygulandı"
     }
+   },
+   "eskiAdlar": {
+    "Psychic Breath": "Jade Beam"
    }
   },
   {
@@ -2552,7 +2699,7 @@
      "repeat": 2
     },
     {
-     "name": "Psychic Breath",
+     "name": "Jade Beam",
      "bonus": 0,
      "damage": "Intelligence Saving Throw: DC 21, each creature in a 60-foot Cone. Failure: 63 (14d8) Psychic damage, and the target subtracts 1d6 from its next rolls. Success: Half damage.",
      "save": {
@@ -2601,6 +2748,9 @@
      ],
      "status": "uygulandı"
     }
+   },
+   "eskiAdlar": {
+    "Psychic Breath": "Jade Beam"
    }
   },
   {
@@ -2664,7 +2814,7 @@
      "repeat": 0
     },
     {
-     "name": "Psychic Breath",
+     "name": "Jade Beam",
      "bonus": 0,
      "damage": "Intelligence Saving Throw: DC 21, each creature in a 90-foot Cone. Failure: 66 (12d10) Psychic damage, and the target has the Stunned condition for 1 round and loses all its Resistances for 1 round. Success: Half damage.",
      "save": {
@@ -2713,7 +2863,7 @@
      ],
      "status": "uygulandı"
     },
-    "Psychic Breath": {
+    "Jade Beam": {
      "conditions": [
       {
        "condition": "Stunned",
@@ -2724,6 +2874,9 @@
      ],
      "status": "uygulandı"
     }
+   },
+   "eskiAdlar": {
+    "Psychic Breath": "Jade Beam"
    }
   },
   {
@@ -2787,7 +2940,7 @@
      "repeat": 0
     },
     {
-     "name": "Psychic Breath",
+     "name": "Jade Beam",
      "bonus": 0,
      "damage": "Intelligence Saving Throw: DC 26, each creature in a 90-foot Cone. Failure: 99 (18d10) Psychic damage, and the target has the Stunned condition for 1 round and loses all its Resistances for 1 round. Success: Half damage.",
      "save": {
@@ -2836,7 +2989,7 @@
      ],
      "status": "uygulandı"
     },
-    "Psychic Breath": {
+    "Jade Beam": {
      "conditions": [
       {
        "condition": "Stunned",
@@ -2847,6 +3000,9 @@
      ],
      "status": "uygulandı"
     }
+   },
+   "eskiAdlar": {
+    "Psychic Breath": "Jade Beam"
    }
   },
   {
@@ -2900,7 +3056,7 @@
      "repeat": 2
     },
     {
-     "name": "Radiant Breath",
+     "name": "Rainbow Burst",
      "bonus": 0,
      "damage": "Constitution Saving Throw: DC 16, each creature in a 30-foot Cone. Failure: 49 (11d8) Radiant damage, and the target has the Blinded condition for 1 round. Success: Half damage.",
      "save": {
@@ -2948,7 +3104,7 @@
      ],
      "status": "uygulandı"
     },
-    "Radiant Breath": {
+    "Rainbow Burst": {
      "conditions": [
       {
        "condition": "Blinded",
@@ -2959,6 +3115,9 @@
      ],
      "status": "uygulandı"
     }
+   },
+   "eskiAdlar": {
+    "Radiant Breath": "Rainbow Burst"
    }
   },
   {
@@ -3012,7 +3171,7 @@
      "repeat": 2
     },
     {
-     "name": "Radiant Breath",
+     "name": "Rainbow Burst",
      "bonus": 0,
      "damage": "Constitution Saving Throw: DC 19, each creature in a 60-foot Cone. Failure: 58 (13d8) Radiant damage, and the target has the Blinded condition for 1 round. Success: Half damage.",
      "save": {
@@ -3060,7 +3219,7 @@
      ],
      "status": "uygulandı"
     },
-    "Radiant Breath": {
+    "Rainbow Burst": {
      "conditions": [
       {
        "condition": "Blinded",
@@ -3071,6 +3230,9 @@
      ],
      "status": "uygulandı"
     }
+   },
+   "eskiAdlar": {
+    "Radiant Breath": "Rainbow Burst"
    }
   },
   {
@@ -3134,7 +3296,7 @@
      "repeat": 0
     },
     {
-     "name": "Radiant Breath",
+     "name": "Rainbow Burst",
      "bonus": 0,
      "damage": "Constitution Saving Throw: DC 22, each creature in a 90-foot Cone. Failure: 77 (14d10) Radiant damage, and the target has the Blinded condition for 1 round. Success: Half damage.",
      "save": {
@@ -3182,7 +3344,7 @@
      ],
      "status": "uygulandı"
     },
-    "Radiant Breath": {
+    "Rainbow Burst": {
      "conditions": [
       {
        "condition": "Blinded",
@@ -3193,6 +3355,9 @@
      ],
      "status": "uygulandı"
     }
+   },
+   "eskiAdlar": {
+    "Radiant Breath": "Rainbow Burst"
    }
   },
   {
@@ -3256,7 +3421,7 @@
      "repeat": 0
     },
     {
-     "name": "Radiant Breath",
+     "name": "Rainbow Burst",
      "bonus": 0,
      "damage": "Constitution Saving Throw: DC 25, each creature in a 90-foot Cone. Failure: 93 (17d10) Radiant damage, and the target has the Blinded condition for 1 round. Success: Half damage.",
      "save": {
@@ -3304,7 +3469,7 @@
      ],
      "status": "uygulandı"
     },
-    "Radiant Breath": {
+    "Rainbow Burst": {
      "conditions": [
       {
        "condition": "Blinded",
@@ -3315,6 +3480,9 @@
      ],
      "status": "uygulandı"
     }
+   },
+   "eskiAdlar": {
+    "Radiant Breath": "Rainbow Burst"
    }
   },
   {
@@ -3367,7 +3535,7 @@
      "repeat": 2
     },
     {
-     "name": "Force Breath",
+     "name": "Violet Soundwave",
      "bonus": 0,
      "damage": "Strength Saving Throw: DC 17, each creature in a 30-foot Cone. Failure: 54 (12d8) Force damage, and the target is pulled 10 feet. Success: Half damage.",
      "save": {
@@ -3415,6 +3583,9 @@
      ],
      "status": "uygulandı"
     }
+   },
+   "eskiAdlar": {
+    "Force Breath": "Violet Soundwave"
    }
   },
   {
@@ -3467,7 +3638,7 @@
      "repeat": 2
     },
     {
-     "name": "Force Breath",
+     "name": "Violet Soundwave",
      "bonus": 0,
      "damage": "Strength Saving Throw: DC 21, each creature in a 60-foot Cone. Failure: 63 (14d8) Force damage, and the target is pulled 15 feet and its Speed becomes 0. Success: Half damage.",
      "save": {
@@ -3515,6 +3686,9 @@
      ],
      "status": "uygulandı"
     }
+   },
+   "eskiAdlar": {
+    "Force Breath": "Violet Soundwave"
    }
   },
   {
@@ -3577,7 +3751,7 @@
      "repeat": 0
     },
     {
-     "name": "Force Breath",
+     "name": "Violet Soundwave",
      "bonus": 0,
      "damage": "Strength Saving Throw: DC 21, each creature in a 90-foot Cone. Failure: 66 (12d10) Force damage, and the target is pulled 30 feet, stops flying, and its Speed becomes 0. Success: Half damage.",
      "save": {
@@ -3625,6 +3799,9 @@
      ],
      "status": "uygulandı"
     }
+   },
+   "eskiAdlar": {
+    "Force Breath": "Violet Soundwave"
    }
   },
   {
@@ -3687,7 +3864,7 @@
      "repeat": 0
     },
     {
-     "name": "Force Breath",
+     "name": "Violet Soundwave",
      "bonus": 0,
      "damage": "Strength Saving Throw: DC 27, each creature in a 90-foot Cone. Failure: 104 (19d10) Force damage, and the target is pulled 30 feet, stops flying, and its Speed becomes 0. Success: Half damage.",
      "save": {
@@ -3735,6 +3912,9 @@
      ],
      "status": "uygulandı"
     }
+   },
+   "eskiAdlar": {
+    "Force Breath": "Violet Soundwave"
    }
   }
  ],
@@ -4826,7 +5006,12 @@
    },
    {
     "anahtar": "alphlet/action:thunder-breath",
-    "ad": "Thunder Breath (Recharge 5–6)",
+    "ad": "Blue Lightning (Recharge 5–6)",
+    "tur": "action"
+   },
+   {
+    "anahtar": "alphlet/action:tidal-surge",
+    "ad": "Tidal Surge (Recharge 5–6)",
     "tur": "action"
    }
   ],
@@ -4868,7 +5053,12 @@
    },
    {
     "anahtar": "alphyr/action:thunder-breath",
-    "ad": "Thunder Breath (Recharge 5–6)",
+    "ad": "Blue Lightning (Recharge 5–6)",
+    "tur": "action"
+   },
+   {
+    "anahtar": "alphyr/action:tidal-surge",
+    "ad": "Tidal Surge (Recharge 5–6)",
     "tur": "action"
    }
   ],
@@ -4920,7 +5110,12 @@
    },
    {
     "anahtar": "alphadrake/action:thunder-breath",
-    "ad": "Thunder Breath (Recharge 5–6)",
+    "ad": "Blue Lightning (Recharge 5–6)",
+    "tur": "action"
+   },
+   {
+    "anahtar": "alphadrake/action:tidal-surge",
+    "ad": "Tidal Surge (Recharge 5–6)",
     "tur": "action"
    },
    {
@@ -4987,7 +5182,12 @@
    },
    {
     "anahtar": "alphawyrm/action:thunder-breath",
-    "ad": "Thunder Breath (Recharge 5–6)",
+    "ad": "Blue Lightning (Recharge 5–6)",
+    "tur": "action"
+   },
+   {
+    "anahtar": "alphawyrm/action:tidal-surge",
+    "ad": "Tidal Surge (Recharge 5–6)",
     "tur": "action"
    },
    {
@@ -5034,7 +5234,7 @@
    },
    {
     "anahtar": "omeglet/action:necrotic-breath",
-    "ad": "Necrotic Breath (Recharge 5–6)",
+    "ad": "Crimson Smoke (Recharge 5–6)",
     "tur": "action"
    }
   ],
@@ -5071,7 +5271,7 @@
    },
    {
     "anahtar": "omegyr/action:necrotic-breath",
-    "ad": "Necrotic Breath (Recharge 5–6)",
+    "ad": "Crimson Smoke (Recharge 5–6)",
     "tur": "action"
    }
   ],
@@ -5118,7 +5318,7 @@
    },
    {
     "anahtar": "omegadrake/action:necrotic-breath",
-    "ad": "Necrotic Breath (Recharge 5–6)",
+    "ad": "Crimson Smoke (Recharge 5–6)",
     "tur": "action"
    },
    {
@@ -5180,7 +5380,7 @@
    },
    {
     "anahtar": "omegawyrm/action:necrotic-breath",
-    "ad": "Necrotic Breath (Recharge 5–6)",
+    "ad": "Crimson Smoke (Recharge 5–6)",
     "tur": "action"
    },
    {
@@ -5227,7 +5427,7 @@
    },
    {
     "anahtar": "deltlet/action:psychic-breath",
-    "ad": "Psychic Breath (Recharge 5–6)",
+    "ad": "Jade Beam (Recharge 5–6)",
     "tur": "action"
    }
   ],
@@ -5264,7 +5464,7 @@
    },
    {
     "anahtar": "deltyr/action:psychic-breath",
-    "ad": "Psychic Breath (Recharge 5–6)",
+    "ad": "Jade Beam (Recharge 5–6)",
     "tur": "action"
    }
   ],
@@ -5311,7 +5511,7 @@
    },
    {
     "anahtar": "deltadrake/action:psychic-breath",
-    "ad": "Psychic Breath (Recharge 5–6)",
+    "ad": "Jade Beam (Recharge 5–6)",
     "tur": "action"
    },
    {
@@ -5373,7 +5573,7 @@
    },
    {
     "anahtar": "deltawyrm/action:psychic-breath",
-    "ad": "Psychic Breath (Recharge 5–6)",
+    "ad": "Jade Beam (Recharge 5–6)",
     "tur": "action"
    },
    {
@@ -5415,7 +5615,7 @@
    },
    {
     "anahtar": "sigmlet/action:radiant-breath",
-    "ad": "Radiant Breath (Recharge 5–6)",
+    "ad": "Rainbow Burst (Recharge 5–6)",
     "tur": "action"
    }
   ],
@@ -5447,7 +5647,7 @@
    },
    {
     "anahtar": "sigmyr/action:radiant-breath",
-    "ad": "Radiant Breath (Recharge 5–6)",
+    "ad": "Rainbow Burst (Recharge 5–6)",
     "tur": "action"
    }
   ],
@@ -5489,7 +5689,7 @@
    },
    {
     "anahtar": "sigmadrake/action:radiant-breath",
-    "ad": "Radiant Breath (Recharge 5–6)",
+    "ad": "Rainbow Burst (Recharge 5–6)",
     "tur": "action"
    },
    {
@@ -5546,7 +5746,7 @@
    },
    {
     "anahtar": "sigmawyrm/action:radiant-breath",
-    "ad": "Radiant Breath (Recharge 5–6)",
+    "ad": "Rainbow Burst (Recharge 5–6)",
     "tur": "action"
    },
    {
@@ -5588,7 +5788,7 @@
    },
    {
     "anahtar": "gamlet/action:force-breath",
-    "ad": "Force Breath (Recharge 5–6)",
+    "ad": "Violet Soundwave (Recharge 5–6)",
     "tur": "action"
    }
   ],
@@ -5620,7 +5820,7 @@
    },
    {
     "anahtar": "gammyr/action:force-breath",
-    "ad": "Force Breath (Recharge 5–6)",
+    "ad": "Violet Soundwave (Recharge 5–6)",
     "tur": "action"
    }
   ],
@@ -5662,7 +5862,7 @@
    },
    {
     "anahtar": "gammadrake/action:force-breath",
-    "ad": "Force Breath (Recharge 5–6)",
+    "ad": "Violet Soundwave (Recharge 5–6)",
     "tur": "action"
    },
    {
@@ -5719,7 +5919,7 @@
    },
    {
     "anahtar": "gammawyrm/action:force-breath",
-    "ad": "Force Breath (Recharge 5–6)",
+    "ad": "Violet Soundwave (Recharge 5–6)",
     "tur": "action"
    },
    {

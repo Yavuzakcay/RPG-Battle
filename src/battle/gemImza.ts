@@ -17,6 +17,8 @@
  * Yapay zekâ (`gemImzaAiCommand`): Sigma ve Gamma turun başında, Omega ve Delta eylemden sonra; batık/yüksek Omega ve Delta
  * eylemden önce yüzeye/yere iner. Saf; zar yok.
  */
+import { GEM2, gem2Of } from './gemTam2Core';
+import './gemTam2';
 import { isIncapacitated } from '../rules/conditions';
 import { altitudeCapFt, altitudeOf, verticalCellProblem } from './altitude';
 import { BURROW_DEPTH_FT, diggable, isBurrowed } from './burrow';
@@ -134,6 +136,8 @@ const typeOf = (e: BattleEvent): string | undefined => {
   const t = (e as { damageType?: unknown }).damageType;
   return typeof t === 'string' && t ? t : undefined;
 };
+/** Görev GEM-TAM Faz 2: büyü komutları (Prism Ward). */
+const SPELL_CMDS = new Set(['cast_spell', 'spell_followup']);
 const pool = (c: Combatant | undefined): number => (c ? c.hp + (c.tempHp ?? 0) : 0);
 
 registerCommandEnd((before, next, events, cmd, rng) => {
@@ -151,11 +155,15 @@ registerCommandEnd((before, next, events, cmd, rng) => {
         const lost = pool(cur.combatants[s.id]) - pool(after.combatants[s.id]);
         const now = after.combatants[s.id];
         const spec = gemSpec(next, s) as GemImzaSpec;
-        if (lost <= 0 || !now || now.hp > half(now) || !src || src === s.id) continue;
-        const n = Math.floor(lost * (spec.yansitma ?? 0));
+        // Görev GEM-TAM Faz 2 (133+): Prism Ward: yalnız büyü hasarı (büyü komutunun sahibinden), can eşiği yok; oran evreden.
+        const prizma = gem2Of(next, s);
+        if (prizma) {
+          if (lost <= 0 || !now || !src || src === s.id || !SPELL_CMDS.has(cmd.type) || src !== actorOf(cmd)) continue;
+        } else if (lost <= 0 || !now || now.hp > half(now) || !src || src === s.id) continue;
+        const n = Math.floor(lost * (prizma ? GEM2.prizma.oran[prizma.evre] ?? 0 : spec.yansitma ?? 0));
         const hitter = after.combatants[src];
         if (n > 0 && hitter && hitter.hp > 0 && hitter.pos) {
-          out.push(damageEffect(hitter, 'gemImza', `${s.name}: Kristal Yansıma (${n})`, { dice: String(n), type: typeOf(e) ?? 'radiant' }, () => 0));
+          out.push(damageEffect(hitter, 'gemImza', `${s.name}: ${prizma ? 'Prism Ward' : 'Kristal Yansıma'} (${n})`, { dice: String(n), type: typeOf(e) ?? 'radiant' }, () => 0));
         }
       }
       cur = after;

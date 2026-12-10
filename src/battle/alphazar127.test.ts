@@ -58,8 +58,10 @@ describe('ALPHAZAR-HAREKET-SETI: veri', () => {
     const b = c.attacks.find((a) => a.save)!;
     expect([b.name, b.damageType, b.save?.ability, b.save?.dc, b.damageDice, b.area?.shape, b.area?.sizeFt, b.recharge]).toEqual(['Ice Breath', 'cold', 'con', 26, '18d10', 'cone', 90, 5]);
     expect(c.attacks.some((a) => a.name === 'Thunder Breath')).toBe(false);
+    // GEM-TAM Faz 2 (133): kayıtta imza adı Blue Lightning; 132 savaşçısı eski adla (Thunder Breath).
     const m = getMonster('alphawyrm');
-    expect(m.attacks.find((a) => a.save)!.name).toBe('Thunder Breath');
+    expect(m.attacks.find((a) => a.save)!.name).toBe('Blue Lightning');
+    expect(combatantFromMonster(m, { id: 'W2', kuralSurumu: 132 }).attacks.find((a) => a.save)!.name).toBe('Thunder Breath');
     expect(m.attacks.some((a) => a.name === 'Ice Breath')).toBe(false);
     expect(m.immunities).toEqual(['thunder']);
     // Yetişkin (Alphanite) değişmedi.

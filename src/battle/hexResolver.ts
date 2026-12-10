@@ -16,6 +16,7 @@
  * konsantrasyona bağlanır. Eski savaş (sürüm < 26) ya da anahtar kapalı: eski geçişler (`surfaces.ts`, `ignite.ts`,
  * `surfaceMix.ts`) aynen. Saf; `rng` enjekte; `dryRun` önizleme (yapay zekâ, K58 keşif defteri) aynı çözücüyü çalıştırır.
  */
+import { gemYuzeyEk } from './gemTam2Core';
 import { matrisOn } from './matrisSurum';
 import { yuzmeOn } from './yuzmeSurum';
 import { touches } from './body';
@@ -373,6 +374,9 @@ export function incomingOf(next: BattleState, events: BattleEvent[]): Incoming[]
     } else if (e.type === 'area_used' && e.damageType) {
       out.push({ kind: 'element', element: e.damageType, hexes: e.hexes, actorId: e.actorId, dc: e.dc ?? 10, damage: firstRaw(i + 1, e.damageType),
         ...(e.dice ? { dice: e.dice } : {}), hitIds: e.targetIds, label: e.label });
+      // Görev GEM-TAM Faz 2 (133+): Blue Lightning suyu elektriklendirir (gök gürültüsü nefesinin yıldırım elementi).
+      const ek = gemYuzeyEk(next, e.label);
+      if (ek) out.push({ kind: 'element', element: ek, hexes: e.hexes, actorId: e.actorId, dc: e.dc ?? 10, damage: firstRaw(i + 1, e.damageType), hitIds: e.targetIds, label: e.label });
     } else if (e.type === 'attack_resolved' && e.hit) {
       const p = pos(e.targetId);
       if (p) out.push({ kind: 'element', element: e.damageType, hexes: [p], actorId: e.actorId, dc: next.combatants[e.actorId]?.spellSaveDc ?? 10, damage: e.rawDamage, hitIds: [e.targetId], label: e.label });

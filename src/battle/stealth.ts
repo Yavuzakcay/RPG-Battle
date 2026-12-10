@@ -9,6 +9,7 @@
  * düşman seni her zaman fark eder (gizlenemezsin, gizliysen turunun başında bulur); yürüyünce de ortaya çıkarsın.
  * Gece (`night` kuralı): ışıksız altıgende karanlık görüşü olmayan gözcünün pasif Algısı düşer, Stealth avantajlı.
  */
+import { GEM2, gemStormVeilOn } from './gemTam2Core';
 import { sizeRank } from './forced';
 import { adjacentFt, hexToFt, withinFt } from '../rules/hexScale';
 import { checkBase, ruleVersion } from './ruleVersion';
@@ -104,7 +105,8 @@ export function passivePerception(state: BattleState, watcher: Combatant, at: Of
   const dim = dimLightOn(state) && perceivedLevel(state, watcher, at) === 'dim' ? s2rules.hafifOrtu.passivePenalty : 0;
   // Görev HAVA-H3 (125+): yağmur havası (Yağmur, Fırtına) görmeye dayalı Algı dezavantajı (pasif −5); hafif örtü gibi, birikmez.
   // HAVA-H3-EK: iki uç da tavan altındaysa ya da Blindsight/Truesight menzilindeyse yok (`rainPenalty`).
-  const rain = rainPenalty(state, watcher, at);
+  // Görev GEM-TAM Faz 2 (133+): Delta Storm Veil içindeki (Delta'nın düşmanı) gözcüye fırtına havası gibi.
+  const rain = Math.max(rainPenalty(state, watcher, at), gemStormVeilOn(state, watcher) ? GEM2.ortu.algiCeza : 0);
   const light = Math.max(web, dim, rain);
   // Kuyruk AS1b (sürüm 71+ alt soy etkisi): Algı kontrolü dezavantajı pasif Algıyı 5 düşürür (SRD).
   const soyDis = soyCheckDis(state, watcher, 'perception') ? s2rules.hafifOrtu.passivePenalty : 0;

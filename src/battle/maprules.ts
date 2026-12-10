@@ -11,6 +11,7 @@
  * GM tetiklemeli kurallar (patlama, lav yükselmesi, dalga) `map_trigger` komutuyla çalışır.
  * İsteğe bağlı edilgen kurallar (karanlık, masumları koru) kurulumda `MapState.options` ile açılır.
  */
+import { gemStormVeilOn } from './gemTam2Core';
 import { bodyOf, gap, isMultiHex53 } from './body';
 import { dataFt, dataHexes, ftToHex, hexToFt, hexesWithin } from '../rules/hexScale';
 import { discoverOnEnter, discoverOnTurnStart } from './hiddenObjects';
@@ -828,6 +829,8 @@ export function mapAttackSources(
   // Görev HAVA-H3-EK (125+): iki uç da tavan altındaysa hava (fırtına, kum, tipi) işlemez.
   const havaAcik = !havaOn(state) || havaArada(state, attacker.pos, target.pos);
   if (ranged && havaAcik && stormNow(state)) sources.push({ effect: 'disadvantage', reason: 'Fırtına' });
+  // Görev GEM-TAM Faz 2 (133+): Delta Storm Veil (Delta'nın düşmanı örtünün içinden ya da içine atış yapıyor).
+  else if (ranged && (gemStormVeilOn(state, attacker) || gemStormVeilOn(state, attacker, target.pos))) sources.push({ effect: 'disadvantage', reason: 'Storm Veil' });
   const crenel = ruleOf(state, 'crenel');
   if (crenel && ranged) {
     const from = (crenel.fromTerrain as string[] | undefined) ?? [];

@@ -1,0 +1,181 @@
+{
+ "_aciklama": "Görev GEM-TAM Faz 2 (GEM-KAYNAK-B, kural sürümü 133; src/battle/gemTam2Surum.ts `GEM_TAM2_VERSION`; DECISIONS.md GEM-TAM-2): beş taş ejderha hattının imza güçleri. Kaynak harita/belgeler/KATALOG-F2-OZELLIKLER.md §6, TAS-EJDERHA-OZELLIK.md. `kimlikler`: hattın evreleri (Yavru, Genç, Yetişkin, Kadim). `nefes`: imza nefesi (eylem adı = imza adı, `eski` 132 ve altındaki ad); nefesin değdiği herkese hedefin kurtarma toplamına göre kademe (`kademe`: toplam ≥ `yok` → ek etki yok, ≥ `bir` → ×1, altı → ×2: süreler ve zar sayısı ile itme/çekme ft'si iki kat); hasar kademeden bağımsız. Var olan ekler (itme, Prone, konsantrasyon kırma, −1d4/−1d6, Stunned, çekme, hız 0) kademeyle ölçeklenir; `durum`/`etki` imzanın kendi eki. `korku`: Gamma Frozen Dread (evre başına menzil ft). `ortu`: Delta Storm Veil (evre başına yarıçap ft; `baris` barışta Serüven/alarm bağlanma noktası). `prizma`: Sigma Prism Ward (evre başına büyü hasarı yansıtma oranı; eski yarı can yansıtması kalkar). `dalga`: Alfa Tidal Surge (evre başına yarıçap ft, itme ft, su yüzeyi tur). `yut`: Omega Swallow (evre başına en büyük boyut, tur başı nekrotik zar; kusma eşiği azami canın oranı). `yoldas`: yalnız müttefik/yoldaş/binek iken (düşman sürümünde ve simülasyonda yok; yalnız veri + saf fonksiyon src/rules/gemYoldas.ts).",
+ "kimlikler": {
+  "alpha": [
+   "alphlet",
+   "alphyr",
+   "alphadrake",
+   "alphawyrm"
+  ],
+  "omega": [
+   "omeglet",
+   "omegyr",
+   "omegadrake",
+   "omegawyrm"
+  ],
+  "delta": [
+   "deltlet",
+   "deltyr",
+   "deltadrake",
+   "deltawyrm"
+  ],
+  "sigma": [
+   "sigmlet",
+   "sigmyr",
+   "sigmadrake",
+   "sigmawyrm"
+  ],
+  "gamma": [
+   "gamlet",
+   "gammyr",
+   "gammadrake",
+   "gammawyrm"
+  ]
+ },
+ "kademe": {
+  "yok": 15,
+  "bir": 10
+ },
+ "nefes": {
+  "alpha": {
+   "ad": "Blue Lightning",
+   "eski": "Thunder Breath",
+   "durum": [
+    "Deafened"
+   ],
+   "yuzeyEk": "lightning",
+   "trEk": ", Deafened"
+  },
+  "omega": {
+   "ad": "Crimson Smoke",
+   "eski": "Necrotic Breath",
+   "etki": {
+    "name": "Kızıl Duman",
+    "icon": "🩸",
+    "noHeal": true
+   },
+   "trEk": ", iyileşme alamaz"
+  },
+  "delta": {
+   "ad": "Jade Beam",
+   "eski": "Psychic Breath",
+   "etki": {
+    "name": "Yeşim Işını",
+    "icon": "🟢",
+    "noReactions": true
+   },
+   "trEk": ", sonraki tepkisini kaybeder"
+  },
+  "sigma": {
+   "ad": "Rainbow Burst",
+   "eski": "Radiant Breath",
+   "trEk": ", yeri açığa çıkar"
+  },
+  "gamma": {
+   "ad": "Violet Soundwave",
+   "eski": "Force Breath",
+   "trEk": ""
+  }
+ },
+ "korku": {
+  "menzilFt": [
+   10,
+   20,
+   40,
+   60
+  ]
+ },
+ "ortu": {
+  "yaricapFt": [
+   20,
+   40,
+   80,
+   120
+  ],
+  "algiCeza": 5,
+  "baris": [
+   "dinginlik"
+  ]
+ },
+ "prizma": {
+  "oran": [
+   0.25,
+   0.33,
+   0.4,
+   0.5
+  ],
+  "baris": [
+   "koruma",
+   "charm"
+  ]
+ },
+ "dalga": {
+  "yaricapFt": [
+   10,
+   15,
+   20,
+   30
+  ],
+  "itmeFt": [
+   10,
+   10,
+   10,
+   20
+  ],
+  "pay": 0.25,
+  "recharge": 5,
+  "suTur": 3
+ },
+ "yut": {
+  "boyut": [
+   null,
+   "S",
+   "M",
+   "L"
+  ],
+  "zar": [
+   null,
+   "3d6",
+   "6d6",
+   "10d6"
+  ],
+  "kusmaOran": 0.1
+ },
+ "yoldas": {
+  "sigma": {
+   "ad": "Radiant Mending",
+   "zafer": [
+    "2d8",
+    "4d8",
+    "6d8",
+    "8d8"
+   ]
+  },
+  "gamma": {
+   "ad": "Force Bulwark",
+   "geciciCan": [
+    5,
+    10,
+    20,
+    40
+   ]
+  },
+  "alpha": {
+   "ad": "Tide Passage",
+   "suSoluma": true,
+   "yuzme": true,
+   "derinSuSiniriYok": true,
+   "suSinaviAvantaj": true
+  },
+  "omega": {
+   "ad": "Earthen Path",
+   "zorluAraziYokFt": 30,
+   "gizliGecitAvantaj": true
+  },
+  "delta": {
+   "ad": "Serene Presence",
+   "bitkinlikEk": 1,
+   "yavruYalnizUzun": true
+  }
+ }
+}
