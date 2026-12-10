@@ -2,6 +2,23 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## DELTA-GORSEL: Delta (zümrüt) hattının v2 görselleri ve geniş figür ölçeği (2026-12-10; yalnız görünüm, kural ve kayıt sürümü aynı)
+
+- **Görseller:** `assets-ham/dragon/dragon-delta-v2-{yavru,genc,adult,ancient}.jpg` (depo dışı; eski `dragon-delta-*.jpg` yerinde,
+  bağlı değil) `scripts/boss-gorsel.mjs` hattından `public/boss/deltlet|deltyr|deltadrake|deltawyrm.webp` (uzun kenar 512).
+  Eski mor hale kuralı kalktı; yerine `macentaCep`: dikenler/bacaklar arasındaki gölgeli kapalı macenta cepler saydam, kalan
+  macenta katkısı (min(R,B) > G) hem işlem boyunda hem küçültmeden sonra bastırılır. Ölçüm: dört görselde macenta tonlu piksel 0,
+  yarı saydamlık yalnız 1 px kenarda; şeritler opak.
+- **Jeton:** yeni çizimler ≈2:1 geniş; savaş jetonu görseli kareye `slice` ile kırptığı için baş ve kuyruk kesilirdi. Dört görsel
+  `data/token-sizes.json` `bossFigur.oran`'a eklendi (kırpmadan sığar, ayak tabanda) ve yeni `figurOlcek` çarpanı (`tokenSize.ts`
+  `tokenScale`): ≈ √(en/boy), figür alanı aynı boyut sınıfındaki kare görselinkine eşit (Yavru ×1,17, Genç ×1,45, Yetişkin ×1,44,
+  Kadim ×1,36 → hex eni ≈ 1,17 / 2,2 / 2,9 / 4,1). Mekanik boyut (M/L/H/G), ayak izi ve tıklama alanı aynı.
+- **Dungeondex:** eşleme yolları aynı (`npm run dd-gorsel` değişiklik üretmedi); vitrin görseli sığdırarak gösteriyor.
+- **Kontrol:** `/onizleme-delta.html` (savaş çizim yolu, 5 ft ve 3 ft ızgara, Bor ve Omega Yetişkin karşılaştırması) +
+  `node scripts/delta-kontrol.mjs` → `harita/belgeler/ejderha-kontrol/delta-v2.jpg` (Dungeondex vitrini dahil).
+- **Test:** `src/data/bossGorsel.test.ts` Delta kaynak adları v2 (veri bilerek değişti); `src/ui/bossFigure.test.ts` listesi ana
+  bosslar + Delta.
+
 ## RENKLI-KADIM-DENGE: SRD renkli/metalik ejderhaların boss ölçümü ve ayarı (2026-12-10; kural ve kayıt sürümü aynı)
 
 - **Ne:** 10 SRD ailesinin (Kara, Mavi, Yeşil, Kızıl, Beyaz; Pirinç, Bronz, Bakır, Altın, Gümüş) 40 ejderhası `data/sim-boss.json`'a

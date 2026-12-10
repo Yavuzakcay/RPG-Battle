@@ -47,10 +47,11 @@ const DEX = (dexEsleme as unknown as { kategoriler: { canavar: Record<string, { 
 const KAYNAK: Record<string, string> = {
   alphlet: 'dragon-alpha-yavru', alphyr: 'dragon-alpha-genc', alphadrake: 'dragon-alpha-adult-a',
   omeglet: 'dragon-omega-yavru', omegyr: 'dragon-omega-genc', omegadrake: 'dragon-omega-adult',
-  deltlet: 'dragon-delta-yavru', deltyr: 'dragon-delta-genc', deltadrake: 'dragon-delta-adult',
+  // DELTA-GORSEL: Delta hattı v2 hamlarından (veri bilerek değişti).
+  deltlet: 'dragon-delta-v2-yavru', deltyr: 'dragon-delta-v2-genc', deltadrake: 'dragon-delta-v2-adult',
   sigmlet: 'dragon-sigma-yavru', sigmyr: 'dragon-sigma-genc', sigmadrake: 'dragon-sigma-adult-a',
   gamlet: 'dragon-gamma-yavru', gammyr: 'dragon-gamma-genc', gammadrake: 'dragon-gamma-adult-a',
-  alphawyrm: 'dragon-alpha-ancient-a', omegawyrm: 'dragon-omega-ancient', deltawyrm: 'dragon-delta-ancient',
+  alphawyrm: 'dragon-alpha-ancient-a', omegawyrm: 'dragon-omega-ancient', deltawyrm: 'dragon-delta-v2-ancient',
   sigmawyrm: 'dragon-sigma-ancient', gammawyrm: 'dragon-gamma-ancient',
 };
 
