@@ -2,6 +2,16 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## DELTA-YAVRU-AYNA: Delta Yavru jetonu kesimde aynalanır (2026-12-10; yalnız görünüm, kural ve kayıt sürümü aynı)
+
+- **Neden:** sprite kuralı: boss/ejderha görselleri sağa bakar; savaşta `src/ui/tokenFacing.ts` `facesLeft` en yakın düşmana göre
+  aynalar. Delta Yavru v2 çiziminde baş solda olduğu için savaşta öbür üç Delta evresinin tersine bakıyordu.
+- **Ne:** `scripts/boss-gorsel.mjs` `DUZELT.deltlet.ayna: true`: kesimde yatay aynalar (Kadim `yon: sol` kayıtlarıyla aynı adım),
+  `data/boss-gorsel.json` kaydında `ayna: true`. Ham `dragon-delta-v2-yavru.jpg` değişmedi; öbür jetonlara dokunulmadı.
+- **Doğrulama:** yeni dosya eskisinin aynası (ortalama kanal farkı 1,0, WebP yeniden kodlaması); başın yeri ölçüldü ve görsel karşılaştırmayla
+  doğrulandı: dört evrede de baş sağda (Yavru'nun göz pikselleri medyanı x = 0,74). Test `src/data/bossGorsel.test.ts`: mücevher
+  evrelerinde yalnız `deltlet` aynalı. Kontrol `harita/belgeler/ejderha-kontrol/delta-v2.jpg` yeniden üretildi.
+
 ## DELTA-GORSEL: Delta (zümrüt) hattının v2 görselleri ve geniş figür ölçeği (2026-12-10; yalnız görünüm, kural ve kayıt sürümü aynı)
 
 - **Görseller:** `assets-ham/dragon/dragon-delta-v2-{yavru,genc,adult,ancient}.jpg` (depo dışı; eski `dragon-delta-*.jpg` yerinde,

@@ -553,6 +553,7 @@
       "hat": "delta",
       "evre": 1,
       "kaynak": "dragon-delta-v2-yavru.jpg",
+      "ayna": true,
       "boyut": [
         512,
         376

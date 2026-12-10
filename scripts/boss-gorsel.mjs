@@ -20,7 +20,8 @@
 // yakalayabilir) `saf`/`yok` kipinde kapalı; `saf+ton` (Mora) kipinde sıkı eşiklerle açık: kafes içindeki cepler gölgeli saf macenta
 // (215,30,212 → 172,13,167), cam ve teal alevde G yüksek, mor-mavi el alevinde |R − B| büyük.
 // Yön: kaynak görseller sağa bakar (sprite kuralı, src/ui/tokenFacing.ts). Kadim yan tablosunda `yon: "sol"` olan kayıt
-// (Dragon of Hexonia b) yatay aynalanır; `yon: "sag"` ve yönsüz kayıtlar kaynaktaki gibi.
+// (Dragon of Hexonia b) yatay aynalanır; `yon: "sag"` ve yönsüz kayıtlar kaynaktaki gibi. DELTA-YAVRU-AYNA: görsel başına `DUZELT[id].ayna` da
+// aynalar (Delta Yavru v2: baş solda çizildi); kayıtta `ayna: true`.
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
@@ -70,7 +71,8 @@ const DUZELT = {
   // Başı saran mor dış hale (eldeki yeşil küre kalır).
   // DELTA-GORSEL: v2 çiziminde mor hale yok (eski `efekt` kuralı kalktı); dikenler/bacaklar arasındaki gölgeli kapalı macenta cepler
   // saydam, kalan macenta katkısı bastırılır (`macentaCep`). Zümrüt/altın çizimde mor ton yok, kural bütün görsele güvenle uygulanır.
-  deltlet: { macentaCep: true }, deltyr: { macentaCep: true }, deltadrake: { macentaCep: true }, deltawyrm: { macentaCep: true },
+  // DELTA-YAVRU-AYNA: Yavru v2 çiziminde baş solda; `ayna` kaynağı kesimde yatay aynalar (sprite kuralı: görseller sağa bakar, ham değişmez).
+  deltlet: { macentaCep: true, ayna: true }, deltyr: { macentaCep: true }, deltadrake: { macentaCep: true }, deltawyrm: { macentaCep: true },
   // Ağızdan çıkan şimşek: gövdeye bağlı değil.
   // Şimşek ve mavi parıltısı; çenenin koyu konturu sınır (yalnız dış zemine bağlı pikseller silinir).
   alphadrake: { efekt: [{ renk: (r, g, b, L) => (lumOf(r, g, b) > L + 6 && b > r + 8) || lumOf(r, g, b) > 165, r: 1, alan: [0.83, 0.3, 1, 0.47] }], kopuk: true },
@@ -150,7 +152,8 @@ async function processOne(id) {
   const cw = x1 - x0 + 1, ch = y1 - y0 + 1;
   const k = Math.min(1, OUT_H / Math.max(cw, ch));
   const ow = Math.round(cw * k), oh = Math.round(ch * k);
-  let son = AYNA.has(id) ? img.resize(ow, oh).flop() : img.resize(ow, oh);
+  const ayna = AYNA.has(id) || !!dz.ayna;
+  let son = ayna ? img.resize(ow, oh).flop() : img.resize(ow, oh);
   if (dz.macentaCep) { // küçültmenin karıştırdığı kenar piksellerinde de macenta fazlası bastırılır (DELTA-GORSEL)
     const o = await son.raw().toBuffer();
     for (let i = 0; i < o.length; i += 4) { const m = Math.min(o[i], o[i + 2]) - o[i + 1]; if (m > 0) { o[i] -= m; o[i + 2] -= m; } }
@@ -162,7 +165,7 @@ async function processOne(id) {
   return {
     id, file, ham: [meta.width, meta.height], cikti: [ow, oh], zemin: hex(cs.map((x) => x.c).reduce((a, c) => a.map((v, i) => v + c[i] / 4), [0, 0, 0])),
     koseler: cs.map((x) => hex(x.c)), gurultu: Math.round(noise), esik: [Math.round(T0), Math.round(T1)], icBosluk: holes,
-    silinenParca: removed, kalanParca: kept, ...(efektSilinen ? { efektSilinen } : {}), ...(kopukSilinen ? { kopukSilinen } : {}), ...(cepSilinen ? { cepSilinen } : {}), kenarSizinti: Number(kenarSizinti.toFixed(3)), webp,
+    silinenParca: removed, kalanParca: kept, ...(efektSilinen ? { efektSilinen } : {}), ...(kopukSilinen ? { kopukSilinen } : {}), ...(cepSilinen ? { cepSilinen } : {}), kenarSizinti: Number(kenarSizinti.toFixed(3)), ...(ayna ? { ayna: true } : {}), webp,
   };
 }
 
@@ -206,7 +209,7 @@ if (!DRY) {
       kadim[r.id] = r.yok ? { dosya: null, kaynak: r.id } : { dosya: `boss/${r.id}.webp`, kaynak: r.file, ...(AYNA.has(r.id) ? { ayna: true } : {}), boyut: r.cikti, hamBoyut: r.ham, zemin: r.zemin };
     } else {
       mucevher[r.id] = r.yok ? { dosya: null, hat: hatOf(r.id), evre: evreOf(r.id), kaynak: MUCEVHER_DOSYA[r.id] }
-        : { dosya: `boss/${r.id}.webp`, hat: hatOf(r.id), evre: evreOf(r.id), kaynak: r.file, boyut: r.cikti, hamBoyut: r.ham, zemin: r.zemin };
+        : { dosya: `boss/${r.id}.webp`, hat: hatOf(r.id), evre: evreOf(r.id), kaynak: r.file, ...(r.ayna ? { ayna: true } : {}), boyut: r.cikti, hamBoyut: r.ham, zemin: r.zemin };
     }
   }
   const order = (o, list) => Object.fromEntries(list.filter((id) => o[id]).map((id) => [id, o[id]]));
