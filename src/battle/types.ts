@@ -855,6 +855,8 @@ export type ReadyResponse =
 /** Kurulmuş hazırlık (`readied` olayı). Tutulan büyünün konsantrasyon adı `ready:<büyü>`. */
 export interface ReadiedAction { trigger: string; sourceId?: string; hex?: Offset; response: ReadyResponse; round: number }
 export interface Combatant {
+  /** Görev GEM-KADIM-DENGE (131+): taş ejderha imzasının can çarpanı uygulandı (`data/gem-imza.json` `s131.canCarpani`; bir kez). */
+  gemCan?: true;
   /** Hazırla (Ready, sürüm 90): kurulmuş hazırlık (bir anda bir tane; tetikte ya da sonraki tur başında biter). */
   readied?: ReadiedAction;
   /** Kuyruk KQ3 NA1 (sürüm 80): taşıma kapasitesi (lb; STR × 15 × boyut), kendi yükü (lb) ve ortak taşıma (hız yarıya). */

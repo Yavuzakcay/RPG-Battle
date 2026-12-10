@@ -36,6 +36,49 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   (tünel ağzı) atlanır. Kaldırılanlar: poligon `yogunluk`, `ayar.icCekme`, ışın denetimi (`isinCikis`, `ayakSorunu`).
 - **Denetim:** `seyirciDenetimi` `cizgiDisi` (çizilen ayak kendi sırasının eğrisinden > 0,75 px; 0) + tribün başına sıra/seyirci/ön/arka.
   Önizleme sayfasında kalın renkli sıra eğrileri ve ayak noktaları (`?sira=0` gizler); PNG `harita/dag/onizleme/arena-seyirci-yerlesim.png`.
+## GEM-KADIM-DENGE: taş ejderha imzalarının dengesi (2026-12-10; kural sürümü 131, kayıt sürümü 37 aynı)
+
+Kullanıcı kararları (10 Aralık 2026): bu dört özgün hat (Sigma/Omega/Delta/Gamma) için canavar verisi ve imza değerleri denge için
+ayarlanabilir; SRD canavarlarına dokunulmadı. Hedef Kadim %20 (kabul %15–25), iki parti (k18-fighter, k18-wizard) ortalaması,
+100 tohum, kol hazırlıklı, Normal; ayar adımları 20 tohum (Gamma Kadim 40). Tablo `harita/belgeler/DENGE.md` "GEM-KADIM-DENGE".
+
+1. **Sürüm:** 131 (`src/battle/gemDengeSurum.ts` `GEM_DENGE_VERSION`, `gemDengeOn`). Değerler `data/gem-imza.json` kayıt başına
+   `s131` katmanı; `gemSpec` yalnız 131+ savaşta birleştirir, 130 ve altı kayıt/replay 130 değerleriyle aynen. Yeni olay yok.
+2. **Gamma:** aura yarıçapı 5/10/15/20 ft (Yavru/Genç/Yetişkin/Kadim; 130: 10/20/40/60), kalkan yalnız Recharge 6 ile yenilenir (130: 5–6). Yarıçap ve Recharge
+   tek başına yetmedi (20 tohum: Yavru %22, Genç %25, Yetişkin %38, Kadim %3); kullanıcının izin verdiği ikinci adımla kalkan canı
+   düşürüldü: **2/5/50/10** (130: 20/50/100/200). Sıra orantılı değil ⚠: Yetişkin kalkanı 10'a inince %67,5 (hedef ~%40), 50'de
+   %38; Kadim 20 ft aurayla kalkan 10'da %14 (40 tohum), 20'de %11,5, 0'da %22,5. Yavru/Genç kalkan 0'a yakınken de %45 civarı:
+   imzasız 127 Yavru %64 olduğundan Yavru ~%80, Genç ~%60 imza ayarıyla ulaşılmaz (Gamma'nın kendi stat bloğu ve iyileştirme
+   engeli aurası); ayrıca düzeltilmedi (kullanıcı: sıra bozulursa raporla).
+3. **Sigma:** görünmez (HP > yarı) ve konumu açık değilken karşı taraf hedef seçemez (`range.ts` `checkReach`, `gemSigmaGizli`;
+   görebilen: See Invisibility, Truesight, Faerie Fire). Saldırı, alan saldırısı ya da büyüden sonra yeri bir sonraki kendi turunun
+   başına dek açık (`gem131:acik:<id>` etkisi, `untilOwnTurnStart`); açıkken hedeflenir, saldırılar hâlâ dezavantajlı. Yarıya inince
+   görünmezlik biter, yansıtma başlar (130 aynen). Pratik etkisi küçük ⚠: yapay zekâ Sigma her turunda saldırdığından partinin
+   turunda yeri hep açık; kazanma oranını belirleyen yansıtma. Kadim yansıtma oranı 0,5 → **0,8** (20 tohum: 0,5 %52, 0,65 %33, 0,75 %30, 0,8 %15,
+   0,85 %12,5, 0,9 %10, 1,0 %3).
+4. **Delta (seçenek A):** yerden ≥ 20 ft irtifada gelen bütün hasar yarıya (`auraResistOf`, `gemDeltaYari`; `syncAuras` yalnız
+   `anyLife` doğruyken direnç hesapladığından o koşula da eklendi). Kendi dikey hareketiyle yere inince bir sonraki kendi turuna dek
+   dalış işareti (`gem131:dalis`); bu süredeki ilk bitişik (3B) isabetli saldırısı (fırsat saldırısı değil) +1d6/2d6/3d6/4d6
+   bludgeoning ve DEX save (DC 16/20/22/25) ya da Prone. Yeniden yükselme mevcut imza (bonus eylem). Yapay zekâ değişmedi: iner,
+   vurur, yükselir (havadan saldırı yok ⚠; yere inmeden vur-kaç için uçuş saldırısı gerekir). Dalış zarı etkisi küçük (Kadim 8d6
+   %35, 6d6 %43, 4d6 %38); Kadim için **can çarpanı 1,3** (aşağıda).
+5. **Omega:** Kadim sığ kazı kalktı, derin kazı (hedeflenemez, yer üstü hasardan muaf) art arda en çok bir tur: yer altında başladığı
+   turun sonunda zorla yüzeye çıkar ve `gem131:yorgun` (o tur ve sonraki parti turları yüzeyde); kendi turunda kendisi çıkarsa da
+   o tur yeniden kazamaz. Kadim yalnız imzayla kazar (genel `vertical_move` kazısı reddedilir, yapay zekâ imzayla kazdığı turda
+   genel `burrowCommand65` ile yüzeye çıkmaz: `ai.ts` `gemHold`). Yetişkin derin kazı aynen (130). Kadim için **can çarpanı 1,6**
+   (20 tohum: 1,0 %85, 1,5 %28, 1,6 %22,5, 1,75 %7,5, 2,0 %0).
+6. **Can çarpanı (yeni alan):** `s131.canCarpani`; `gemImzaSetup` savaş başında (ve savaşta eklenince) bir kez `maxHp`'yi çarpar
+   (savaşçıda `gemCan`), katalog kaydı değişmez, 130 aynen. Omegazar 1,6, Deltazar 1,3.
+7. **K73c boşluğu (131'de kapandı):** serbest şekilli alan (Fire Storm vb., `freeShape.ts` `freeShapeArea`) ve fırlatılan nesne
+   (`objectMotion.ts` `throwObject`) yer altındaki yaratığa isabet ediyordu; 131+ etmez, 130 aynen. Omega derin kazısının ölçümünde
+   bulundu. Etkisi Yetişkin Omega'da (değeri değişmedi): parti yapay zekâsı yerdeki eşyayı (düşen silah) yer altındakine
+   fırlatıyordu; açık kapanınca Omeganite %28 → %19 (aynı kod, 100 tohum fighter: 130 %27, 131 %16; Fire Storm kapısı tek başına
+   kaldırılınca yine %17, yani etkili olan nesne fırlatma; 130/131 olay akışı ilk ayrım adımı `object_use` `throw`).
+8. **Yetişkin Omega notu:** genel yapay zekâ (`burrowCommand65`) yer altındaki Yetişkin'i aynı turda yüzeye çıkarabiliyor; Yetişkin
+   aynen bırakıldığı için dokunulmadı (130 ölçümü %28).
+9. **Ölçüm (100 tohum, iki parti ort.):** Kadim Sigma %16, Omega %18, Delta %16, Gamma %16 (hepsi aralıkta, alt yarıda). Yetişkin:
+   Sigma %58, Omega %19, Delta %58, Gamma %51. Evre eğrisi Sigma/Omega'da Genç > Yavru, Gamma'da ters (44/46/51/16); kullanıcı
+   kararıyla düzeltilmedi, `harita/belgeler/DENGE.md` "GEM-KADIM-DENGE".
 
 ## ARENA-SEYIRCI-DUZELT: seyirci yönü konumdan, ayak dış kenardan içeride (2026-12-10; yalnız görünüm, kural ve kayıt sürümü aynı)
 

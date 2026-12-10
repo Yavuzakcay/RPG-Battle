@@ -9,6 +9,7 @@
  *   (10 ft başına 1d6, en çok 20d6) ve Prone; Levitate bitince süzülerek iner (hasarsız). Levitate'li nesne de iner.
  * Saf; zar `rng` ile.
  */
+import { gemOmegaTekTur } from './gemImzaCore';
 import { fall } from './fall';
 import rules from '../../data/s2-kurallar.json';
 import { spells } from '../data';
@@ -335,6 +336,8 @@ function k73cVerticalMove(state: BattleState, actor: Combatant, cmd: { targetId?
   if (!Number.isFinite(to) || to % ALT.stepFt !== 0) return null;
   const pos = actor.pos;
   const digDown = to < 0 && from === 0 && canBurrow(state, actor) && !isAirborne(actor) && !standingOn(state, actor) && diggable(state, pos);
+  // Görev GEM-KADIM-DENGE (131+): Omega Kadim yalnız imzasıyla kazar (art arda bir tur kuralı imzanın işaretine bağlı).
+  if (digDown && !actor.burrowed && gemOmegaTekTur(state, actor)) return fail('Bu ejderha yalnız imzasıyla (Toprağa Gömül, bonus eylem) kazar.');
   if (actor.burrowed || digDown) {
     if (to !== 0 && to !== -BURROW_DEPTH_FT) return fail(`Kazarak yalnız ${BURROW_DEPTH_FT} ft yer altına inilir ya da yüzeye çıkılır.`);
     if (to === from) return fail('Zaten orada.');
