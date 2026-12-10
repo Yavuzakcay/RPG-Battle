@@ -1,0 +1,144 @@
+{
+  "id": "kale-taht-salonu",
+  "ad": "Taht Salonu",
+  "en": "Throne Room",
+  "bolge": "yerlesim",
+  "v1": "kale-taht-salonu",
+  "durum": "taslak",
+  "gorseller": [
+    {
+      "varyant": "ic-mekan",
+      "dosya": "yerlesim/kale-taht-salonu-izometrik.jpg",
+      "boyut": [2576, 1449]
+    }
+  ],
+  "izgara": {
+    "sutun": 25,
+    "satir": 12,
+    "kose": [[841, 323], [2737, 797], [1358, 1693], [25, 853]],
+    "duzlem": "zemin",
+    "aci": 35,
+    "seviyeKayma": [0, -45]
+  },
+  "maske": [[[841, 323], [2576, 757], [2576, 902], [1734, 1449], [971, 1449], [25, 853]]],
+  "engeller": [
+    {
+      "ad": "sutun-1",
+      "poligon": [[726, 931], [800, 882], [874, 931], [800, 979]]
+    },
+    {
+      "ad": "sutun-2",
+      "poligon": [[890, 800], [964, 752], [1038, 800], [964, 848]]
+    },
+    {
+      "ad": "sutun-3",
+      "poligon": [[1064, 671], [1138, 623], [1212, 671], [1138, 720]]
+    },
+    {
+      "ad": "sutun-4",
+      "poligon": [[1222, 1130], [1296, 1082], [1370, 1130], [1296, 1179]]
+    },
+    {
+      "ad": "sutun-5",
+      "poligon": [[1386, 1001], [1460, 953], [1534, 1001], [1460, 1050]]
+    },
+    {
+      "ad": "sutun-6",
+      "poligon": [[1557, 865], [1631, 816], [1705, 865], [1631, 913]]
+    },
+    {
+      "ad": "mangal-sol",
+      "poligon": [[1212, 438], [1277, 396], [1341, 438], [1277, 480]]
+    },
+    {
+      "ad": "mangal-sag",
+      "poligon": [[1913, 673], [1977, 631], [2041, 673], [1977, 715]]
+    },
+    {
+      "ad": "yuvarlak-masa",
+      "poligon": [[225, 765], [362, 708], [491, 753], [483, 853], [378, 910], [242, 877]]
+    },
+    {
+      "ad": "sandik-sol",
+      "poligon": [[100, 813], [161, 773], [213, 805], [206, 869], [148, 889]]
+    },
+    {
+      "ad": "silah-yigini",
+      "poligon": [[411, 910], [483, 824], [555, 840], [644, 985], [580, 1030], [422, 971]]
+    },
+    {
+      "ad": "mizrak-sehpasi",
+      "poligon": [[480, 539], [564, 438], [636, 531], [535, 615]]
+    },
+    {
+      "ad": "sandik-sag",
+      "poligon": [[2246, 805], [2383, 757], [2479, 805], [2479, 902], [2334, 942], [2238, 894]]
+    },
+    {
+      "ad": "masa-sag",
+      "poligon": [[2190, 910], [2286, 845], [2431, 894], [2351, 1006], [2206, 985]]
+    },
+    {
+      "ad": "parsomen-masasi",
+      "poligon": [[1996, 1146], [2141, 1050], [2219, 1082], [2080, 1211], [2004, 1195]]
+    },
+    {
+      "ad": "masa-yigini-alt",
+      "poligon": [[1626, 1388], [1771, 1312], [1932, 1328], [1884, 1446], [1642, 1446]]
+    }
+  ],
+  "yariEngel": [
+    {
+      "ad": "sira-1",
+      "poligon": [[1816, 950], [1860, 889], [2048, 966], [2013, 1063]]
+    },
+    {
+      "ad": "sira-2",
+      "poligon": [[1597, 1146], [1645, 1108], [1832, 1191], [1795, 1277]]
+    },
+    {
+      "ad": "sira-3",
+      "poligon": [[1235, 1283], [1282, 1243], [1462, 1327], [1425, 1414]]
+    }
+  ],
+  "yukseklik": [
+    {
+      "ad": "taht-platformu",
+      "seviye": 2,
+      "poligon": [[1446, 531], [1610, 464], [1752, 512], [1752, 576], [1586, 625], [1452, 583]]
+    },
+    {
+      "ad": "podyum-basamaklari",
+      "seviye": 1,
+      "poligon": [[1307, 422], [1927, 572], [1927, 588], [1852, 647], [1707, 696], [1530, 699], [1388, 647], [1307, 551]]
+    }
+  ],
+  "rampa": [
+    {
+      "ad": "sol-merdiven",
+      "alan": [1, 1, 4, 2],
+      "kose": [[942, 40], [1159, 322], [1030, 378], [829, 89]],
+      "alt": 0,
+      "ust": 3,
+      "eksen": "sutun",
+      "ters": true
+    },
+    {
+      "ad": "sag-merdiven",
+      "alan": [24, 1, 25, 4],
+      "kose": [[2415, 604], [2528, 636], [2318, 805], [2230, 757]],
+      "alt": 0,
+      "ust": 2,
+      "eksen": "satir",
+      "ters": true
+    }
+  ],
+  "cikis": [
+    {
+      "ad": "ana-kapi",
+      "hedef": null,
+      "poligon": [[708, 1030], [869, 990], [918, 1071], [773, 1127]]
+    }
+  ],
+  "not": "Pilot (V2-HARITA A). İzometrik görsel: sütunlar arka duvar boyunca (sol üst → sağ), satırlar sol duvar boyunca. Podyum basamakları seviye 1, taht platformu 2; sol kıvrımlı merdiven duvar boyunca yükselir (kendi dört köşesi), sağ alçak merdiven. Sıralar yarı engel. Masadaki parşömen yalnız görsel. Merdiven üst seviyeleri sol 3, sağ 2 (kullanıcı kararı 2026-12-10)."
+}
