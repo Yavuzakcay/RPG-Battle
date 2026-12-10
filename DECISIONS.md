@@ -2,6 +2,20 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ICERIK-DEPOYA-AL: Fighter listesinde yalnız İmparator, paket testi atlanmaz (2026-12-10; kural ve kayıt sürümü aynı)
+
+- **Belirti:** oluşturucuda Fighter alt sınıf listesinde yalnız İmparator (108 paket alt sınıfı yok).
+- **Kök neden:** kodda değil, açılan klasörde. Geliştirme sunucusu `D:\Yavuz\Projeler\RPG-Battle` klasöründen açılıyordu; o klasör
+  eski `yz-duzelt` dalında (2026-11-30, ICERIK-DEPOYA öncesi) ve içindeki `icerik/` boş. Derlemeye hiç paket girmeyince yalnız oyunun
+  kendi alt sınıfları kalıyor. `birlesik`'te 12 paket dosyası depoda; `loadLocalFolder` (`import.meta.glob('../../icerik/ek-*.json')`
+  `?raw`, sınıf başına tembel parça) hepsini hatasız yüklüyor, `check:icerik` 12 paket 0 hata; tarayıcıda Fighter 11 seçenek
+  (İmparator + 10 paket: Gladyatör, Şahin Gözlü, Hat Bekçisi, Hissi Kablel, Pehlivan, Ninja, Çift Dikiş, Yeniçeri, Hokkabaz, Sancaktar).
+- **Tekrar olmasın:** `src/content/as2.test.ts` artık atlanmaz (`describe.skipIf` kalktı): `icerik/` 12 dosya ve 108 paket alt sınıfı
+  değilse kırmızı (boş klasörle denendi: 5 test kırmızı). Yeni test oluşturucunun kullandığı listeyi (`subclassesOf` + `genderVisible`,
+  Builder `ClassStep`) sınıf başına sayar (toplam 121). `loadLocalFolder` derlemede hiç paket yoksa konsola uyarı yazar.
+- **Belge:** CLAUDE.md'deki "eksikse atlanır" notu ve `src/sim/simIcerik.ts`'teki "depoya girmez" yorumu güncellendi (paketler depoda,
+  APK dahil build'e gömülü; ICERIK-DEPOYA 2026-12-05). Depo herkese açık; paketlerin depoda kalması kullanıcı kararı (2026-12-10).
+
 ## DELTA-YAVRU-AYNA: Delta Yavru jetonu kesimde aynalanır (2026-12-10; yalnız görünüm, kural ve kayıt sürümü aynı)
 
 - **Neden:** sprite kuralı: boss/ejderha görselleri sağa bakar; savaşta `src/ui/tokenFacing.ts` `facesLeft` en yakın düşmana göre
