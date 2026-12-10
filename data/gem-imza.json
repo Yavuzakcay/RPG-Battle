@@ -15,7 +15,10 @@
     "omegyr": {
       "hat": "omega",
       "kazi": "sig",
-      "tremorsenseFt": 60
+      "tremorsenseFt": 60,
+      "s134": {
+        "canCarpani": 2.6
+      }
     },
     "omegadrake": {
       "hat": "omega",
@@ -40,6 +43,9 @@
       "yansitma": 0.25,
       "s131": {
         "konumGizli": true
+      },
+      "s134": {
+        "canCarpani": 0.97
       }
     },
     "sigmyr": {
@@ -47,6 +53,9 @@
       "yansitma": 0.3,
       "s131": {
         "konumGizli": true
+      },
+      "s134": {
+        "canCarpani": 2.6
       }
     },
     "sigmadrake": {
@@ -54,6 +63,9 @@
       "yansitma": 0.4,
       "s131": {
         "konumGizli": true
+      },
+      "s134": {
+        "canCarpani": 1.12
       }
     },
     "sigmawyrm": {
@@ -71,6 +83,9 @@
         "yariFt": 20,
         "dalisZar": "1d6",
         "dalisDc": 16
+      },
+      "s134": {
+        "canCarpani": 2.4
       }
     },
     "deltyr": {
@@ -80,6 +95,9 @@
         "yariFt": 20,
         "dalisZar": "2d6",
         "dalisDc": 20
+      },
+      "s134": {
+        "canCarpani": 2.0
       }
     },
     "deltadrake": {
@@ -89,6 +107,9 @@
         "yariFt": 20,
         "dalisZar": "3d6",
         "dalisDc": 22
+      },
+      "s134": {
+        "canCarpani": 1.1
       }
     },
     "deltawyrm": {
@@ -110,6 +131,9 @@
         "auraFt": 5,
         "recharge": 6,
         "kalkan": 2
+      },
+      "s134": {
+        "canCarpani": 0.77
       }
     },
     "gammyr": {
@@ -121,6 +145,9 @@
         "auraFt": 10,
         "recharge": 6,
         "kalkan": 5
+      },
+      "s134": {
+        "canCarpani": 0.9
       }
     },
     "gammadrake": {
@@ -132,6 +159,9 @@
         "auraFt": 15,
         "recharge": 6,
         "kalkan": 50
+      },
+      "s134": {
+        "canCarpani": 1.08
       }
     },
     "gammawyrm": {
@@ -146,5 +176,6 @@
       }
     }
   },
-  "_omegaKarar": "Ölçüm kararı (kullanıcı sorusu 4, DECISIONS.md GEM-IMZA-HAREKET 4): Kadim'in derin kazısı (muaf) 20 tohumda %0 (0/20 ve 0/20, 17 tur sınırı aşımı) verdi; Kadim yarı hasara (sığ kazı) düşürüldü, `zorunlu` her tur sonunda sığ kazıyı yeniler. `kazmaFt` yalnız `kazi: derin`de kullanılır (Kadim'de kayıt için). Yetişkin derin kazıda kaldı (20 tohum %32)."
+  "_omegaKarar": "Ölçüm kararı (kullanıcı sorusu 4, DECISIONS.md GEM-IMZA-HAREKET 4): Kadim'in derin kazısı (muaf) 20 tohumda %0 (0/20 ve 0/20, 17 tur sınırı aşımı) verdi; Kadim yarı hasara (sığ kazı) düşürüldü, `zorunlu` her tur sonunda sığ kazıyı yeniler. `kazmaFt` yalnız `kazi: derin`de kullanılır (Kadim'de kayıt için). Yetişkin derin kazıda kaldı (20 tohum %32).",
+  "alfa134": {}
 }

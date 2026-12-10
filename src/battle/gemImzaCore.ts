@@ -5,6 +5,7 @@
 import data from '../../data/gem-imza.json';
 import { gemImzaOn } from './gemImzaSurum';
 import { gemDengeOn } from './gemDengeSurum';
+import { gemEgriOn } from './gemEgriSurum';
 import type { BattleState, Combatant } from './types';
 
 export type GemHat = 'omega' | 'sigma' | 'delta' | 'gamma';
@@ -35,8 +36,10 @@ export interface GemImzaSpec {
   /** 131+: savaş başında azami can çarpanı (sürümlü canavar verisi ayarı; katalog kaydı değişmez). */
   canCarpani?: number;
 }
-type GemKayit = GemImzaSpec & { s131?: Partial<GemImzaSpec> };
-const D = data as unknown as { omegaNefesIyilesmeYok: boolean; canavarlar: Record<string, GemKayit> };
+type GemKayit = GemImzaSpec & { s131?: Partial<GemImzaSpec>; s134?: Partial<GemImzaSpec> };
+/** Görev GEM-EGRI (134+): imzası olmayan hattın (Alfa) yalnız can çarpanı. */
+type AlfaKayit = { canCarpani?: number };
+const D = data as unknown as { omegaNefesIyilesmeYok: boolean; canavarlar: Record<string, GemKayit>; alfa134?: Record<string, AlfaKayit> };
 
 /** Yeteneğin kimliği (`monster_ability.abilityId`). */
 export const GEM_IMZA_ID = 'gem-imza';
@@ -58,8 +61,19 @@ export function gemSpec(state: Pick<BattleState, 'kuralSurumu'> | undefined, c: 
   if (!gemImzaOn(state) || !c?.monsterId) return undefined;
   const k = D.canavarlar[c.monsterId];
   if (!k) return undefined;
-  const { s131, ...base } = k;
-  return s131 && gemDengeOn(state) ? { ...base, ...s131 } : base;
+  const { s131, s134, ...base } = k;
+  const v131 = s131 && gemDengeOn(state) ? { ...base, ...s131 } : base;
+  // Görev GEM-EGRI (134+): evre eğrisi katmanı 131'in üstüne.
+  return s134 && gemEgriOn(state) ? { ...v131, ...s134 } : v131;
+}
+
+/**
+ * Savaş başı can çarpanı: 131+ imza kaydının `canCarpani`'sı (131 Omegazar/Deltazar), 134+ bütün evreler ve Alfa (`alfa134`).
+ */
+export function gemCanCarpani(state: Pick<BattleState, 'kuralSurumu'>, c: Pick<Combatant, 'monsterId'>): number | undefined {
+  const spec = gemSpec(state, c);
+  if (spec) return spec.canCarpani;
+  return gemEgriOn(state) && c.monsterId ? D.alfa134?.[c.monsterId]?.canCarpani : undefined;
 }
 
 /** 131+: Omega `tekTur` (Kadim): yalnız imzasıyla kazar (genel `vertical_move` kazısı yok), yapay zekâ kazdığı tur yer altında kalır. */
@@ -98,15 +112,17 @@ export const gemImzaName = (hat: GemHat): { tr: string; en: string } => NAMES[ha
  * derin kazının kazma hızı (`burrowFt`) ve tremorsense; Gamma iyileştirme engeli aurası (Gamma dışındaki herkes, `noHeal`).
  */
 export function gemImzaSetup(state: Pick<BattleState, 'kuralSurumu'>, c: Combatant): void {
-  const spec = gemSpec(state, c);
-  if (!spec) return;
-  // Görev GEM-KADIM-DENGE (131+): sürümlü can çarpanı (katalog kaydı değişmez; 130 ve altı aynen). Bir kez.
-  if (spec.canCarpani && spec.canCarpani !== 1 && !c.gemCan) {
-    const max = Math.round(c.maxHp * spec.canCarpani);
+  // Görev GEM-KADIM-DENGE (131+): sürümlü can çarpanı (katalog kaydı değişmez; 130 ve altı aynen). Bir kez. GEM-EGRI (134+):
+  // bütün evreler ve imzasız Alfa hattı.
+  const carp = gemCanCarpani(state, c);
+  if (carp && carp !== 1 && !c.gemCan) {
+    const max = Math.round(c.maxHp * carp);
     c.hp = c.hp === c.maxHp ? max : c.hp;
     c.maxHp = max;
     c.gemCan = true;
   }
+  const spec = gemSpec(state, c);
+  if (!spec) return;
   if (spec.kazi === 'derin' && spec.kazmaFt) c.burrowFt = Math.max(c.burrowFt ?? 0, spec.kazmaFt);
   if (spec.tremorsenseFt) c.senses = { ...(c.senses ?? {}), tremorsense: Math.max(c.senses?.tremorsense ?? 0, spec.tremorsenseFt) };
   if (spec.hat === 'gamma' && spec.auraFt) {
