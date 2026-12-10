@@ -50,6 +50,16 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   tribünlerde ön 0, üstte arka 0. Önizleme görüntüsü `harita/dag/onizleme/arena-seyirci-yerlesim.png`
   (`npx vite-node scripts/seyirci-yerlesim-onizleme.ts`).
 - Arena harita JSON'u hâlâ yok: `check:harita` dag-arena için çalıştırılamaz (Dağ haritaları denendi).
+## LAV-TEST-SAYISI: LAV-ANIM-1 sonrası 63 → 54 test farkı ölçüm hatası, kayıp test yok (2026-12-10)
+
+- **Bulgu:** LAV-ANIM-1 raporunda ilgili testler merge öncesi 63, merge sonrası 54 göründü. Fark, merge sonrası komutta
+  `src/battle/havaEk.test.ts` yerine var olmayan `src/map/havaEk` yolunun yazılmasından (vitest eşleşmeyen yolu sessizce atlar;
+  dosyanın 9 testi koşmadı). Kodda test kaybı yok.
+- **Denetim:** `git diff birlesik~1 birlesik --stat -- 'src/**/*.test.*'` boş; merge öncesi taban (fd03b72a) ile lav-anim arasında
+  silinen ya da yeniden adlandırılan test dosyası yok; altı dosyada `skip`/`only`/`todo` yok. Güncel birlesik (57366b71) üzerinde
+  `npx vitest run src/ui/lava src/map/lavMask.test.ts src/map/effects.test.ts src/map/maps.test.ts src/battle/havaEk.test.ts src/ui/weather`:
+  6 dosya, 63/63 geçti (lavMask 5, lavaEmbers 6, effects 8, hava 7, maps 28, havaEk 9).
+- **Sonuç:** (a)/(b) yok; geri getirilecek test yok, yalnız bu not.
 
 ## V2-HARITA A: v2 görsel envanteri ve hex ızgara şeması (Aşama 0 + 1; 2026-12-10; oyun kuralı, kural sürümü ve kayıt sürümü aynı)
 
