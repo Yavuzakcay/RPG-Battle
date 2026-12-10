@@ -7,6 +7,7 @@
  */
 import { previewCommand, type CommandPreview, type Range } from '../../battle/ai/preview';
 import { distance, type Offset } from '../../rules/hex';
+import { ftToHex, hexToFt } from '../../rules/hexScale';
 import type { BattleEvent, BattleState, Command, CommandContext } from '../../battle/types';
 import { visibleReactions, type DiscoveryStore, type PreviewSettings } from '../../app/discovery';
 
@@ -62,10 +63,10 @@ function mountLine(state: BattleState, cmd: Command, p: CommandPreview): MovePre
   const a = state.combatants[cmd.actorId];
   if (!e || !a) return undefined;
   const budget = walkBudgetHexes(a);
-  const left = Math.max(0, budget - a.movementUsed - e.cost) * 5;
+  const left = hexToFt(Math.max(0, budget - a.movementUsed - e.cost), state);
   // Uçamayan binici havadaki binekten inince komut sonunda düşer (MB3).
   const fell = (e.type === 'dismounted' && (e.toFt ?? a.altitudeFt ?? 0) > 0 && flySpeed(a) <= 0) || undefined;
-  return { kind: e.type === 'mounted' ? 'mount' : 'dismount', costFt: e.cost * 5, leftFt: left,
+  return { kind: e.type === 'mounted' ? 'mount' : 'dismount', costFt: hexToFt(e.cost, state), leftFt: left,
     ...(e.type === 'mounted' && e.control === 'kontrollu' ? { control: 'kontrollu' as const } : {}), ...(fell ? { fell } : {}) };
 }
 
@@ -108,7 +109,7 @@ function oaHexes(state: BattleState, cmd: Command, events: BattleEvent[]): Array
   for (const e of events) {
     if (!(e.type === 'attack_resolved' && e.opportunity && e.targetId === mover)) continue;
     const ap = state.combatants[e.actorId]?.pos;
-    const reach = Math.max(1, Math.round(((e as { reachFt?: number }).reachFt ?? 5) / 5));
+    const reach = Math.max(1, Math.round(ftToHex((e as { reachFt?: number }).reachFt ?? 5, state)));
     const i = ap ? path.findIndex((h, k) => k < path.length - 1 && distance(h, ap) <= reach && distance(path[k + 1] as Offset, ap) > reach) : -1;
     out.push({ attackerId: e.actorId, ...(i >= 0 ? { at: path[i] } : {}) });
   }

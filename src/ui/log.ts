@@ -8,6 +8,7 @@ import { riderOf } from '../battle/riders';
 import { civilianLook } from '../battle/civilianLooks';
 import type { BattleEvent, BattleState, DamageEffect } from '../battle';
 import type { Offset } from '../rules/hex';
+import { hexToFt } from '../rules/hexScale';
 import { skillLabel } from '../rules/skills';
 import { terrainOf } from '../map/terrain';
 import { getLang, t } from '../i18n';
@@ -315,7 +316,7 @@ export function describeEvent(event: BattleEvent, state: BattleState): string {
     case 'initiative_swapped':
       return L.initiativeSwapped(n(event.actorId), n(event.allyId));
     case 'shift_granted':
-      return L.shiftGranted(n(event.actorId), event.hexes * 5);
+      return L.shiftGranted(n(event.actorId), hexToFt(event.hexes, state));
     case 'map_effect': {
       // Görev WS92: yutma satırları TR/EN metinden (yutan, yutma etkisinin kaynağı).
       if (event.swallowLog) {

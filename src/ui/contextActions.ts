@@ -16,6 +16,7 @@ import { highJumpFt, highJumpProblem } from '../battle/movement';
 import { groundItemsNear } from '../battle/heldItems';
 import { ruleVersion } from '../battle/ruleVersion';
 import { distance } from '../rules/hex';
+import { adjacentFt } from '../rules/hexScale';
 import { droppableWeapons, heldItemName, isNaturalWeapon } from './heldItemName';
 import { t } from '../i18n';
 
@@ -64,7 +65,7 @@ export function contextStarters(state: BattleState, actor: Combatant | undefined
   for (const o of state.map?.objects ?? []) {
     if (o.kind !== 'spellbook' || o.hp <= 0) continue;
     const put = o.carriedBy === actorId;
-    if (put || (!o.carriedBy && distance(o.at, actor.pos) <= 1)) {
+    if (put || (!o.carriedBy && adjacentFt(distance(o.at, actor.pos), state))) {
       out.push({ key: `held-book-${o.id}`, label: put ? B.p12.bookPut : B.p12.bookTake, cmd: { type: 'object_use', actorId, objectId: o.id, action: put ? 'put' : 'take' } });
     }
   }

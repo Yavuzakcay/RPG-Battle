@@ -73,6 +73,7 @@ import { flyCapFt } from './battle/altitude';
 import { cloudBaseFt, cloudCastProblem, cloudPointProblem, cloudRing, stormSourceOf } from './battle/cloud';
 import { speedZero as hasSpeedZero } from './rules/conditions';
 import { distance, hexKey, sameHex, type Offset } from './rules/hex';
+import { adjacentFt, adjacentHexes, ftToHex, hexToFt } from './rules/hexScale';
 import { SKILLS, SKILL_IDS, skillBonus } from './rules/skills';
 import { GM_CONTEXT, contextFor, dispatch, setDispatchSink, type RemotePrompt, type Session, type SessionWatch } from './ui/session';
 import type { UzakKomut } from './room/host';
@@ -1351,7 +1352,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     if (mode === 'pull' && actor?.pos) {
       const me = actor.pos;
       return new Set(Object.values(state.combatants)
-        .filter((c) => c.side === actor.side && c.id !== actor.id && c.pos && distance(c.pos, me) === 1 && stuckInBog(state, c))
+        .filter((c) => c.side === actor.side && c.id !== actor.id && c.pos && distance(c.pos, me) === adjacentHexes(state) && stuckInBog(state, c))
         .map((c) => c.id));
     }
     return new Set<string>();
@@ -1400,7 +1401,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     const cl = m.cloud;
     // Kuyruk K73c (sürüm 64+): fırtına devralınırsa yeni bulut yok (halka çizilmez).
     if (cl && stormSourceOf(state, me, m)) return null;
-    return cl ? { id: 'onizleme', hexes: cloudRing(state, me.pos, Math.floor(cl.radiusFt / 5)), base: cloudBaseFt(state, cl, me.pos) } : null;
+    return cl ? { id: 'onizleme', hexes: cloudRing(state, me.pos, Math.floor(ftToHex(cl.radiusFt, state))), base: cloudBaseFt(state, cl, me.pos) } : null;
   }, [state, active, actorId, mode, areaAct]);
   const aimKeys = useMemo(() => {
     const me = state.combatants[actorId];
@@ -1509,7 +1510,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const dismountOpts = useMemo(() => (actor?.riding ? dismountOptions(state, actor) : { picker: false, defaultFt: 0, levels: [] as number[], fallWarning: false }), [state, actor]);
   const mountWhy = useMemo(() => {
     if (!actor || actor.riding || !globalRule(state, 'srdK19') || mode !== 'idle') return null;
-    const mounts = Object.values(state.combatants).filter((m) => m.id !== actor.id && m.hp > 0 && m.side === actor.side && !!m.pos && !!actor.pos && !!m.pos && distance(actor.pos, m.pos) <= 1 && sizeRank(m.size) > sizeRank(actor.size));
+    const mounts = Object.values(state.combatants).filter((m) => m.id !== actor.id && m.hp > 0 && m.side === actor.side && !!m.pos && !!actor.pos && !!m.pos && adjacentFt(distance(actor.pos, m.pos), state) && sizeRank(m.size) > sizeRank(actor.size));
     if (!mounts.length || mounts.some((m) => !mountProblem(state, actor, m.id))) return null;
     return loc(mountProblem(state, actor, mounts[0]?.id ?? ''));
   }, [state, actor, mode]);
@@ -1673,7 +1674,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
       // Seçici "Ez"i göstermez (yalnız taşımada): gösterilenle gönderilen aynı olsun diye Ez → Clenched Fist.
       const handFx = summonDef(spell.id)?.handK19 && globalRule(state, 'spellsK19') ? (handPick === 'crush' ? 'fist' : handPick) : null;
       const near = handFx && handFx !== 'interpose' ? Object.values(state.combatants)
-        .filter((c) => c.side !== actor?.side && !c.civilian && c.hp > 0 && c.pos && distance(c.pos, h) === 1).sort((a, b) => a.hp - b.hp)[0] : undefined;
+        .filter((c) => c.side !== actor?.side && !c.civilian && c.hp > 0 && c.pos && distance(c.pos, h) === adjacentHexes(state)).sort((a, b) => a.hp - b.hp)[0] : undefined;
       run({ type: 'cast_spell', actorId, spellName: spell.name, targetHex: h,
         ...(handFx ? { choice: handFx, ...(near ? { targetId: near.id } : {}) } : choicePick ? { choice: choicePick } : {}), ...slotFields(slotPick) });
       return;
@@ -1683,13 +1684,13 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
       if (!summonKeys.has(hexKey(h))) return;
       const s = steerableSummon(state, actor);
       if (s?.summon?.hand) {
-        const near = Object.values(state.combatants).filter((c) => c.side !== actor.side && !c.civilian && c.hp > 0 && c.pos && distance(c.pos, h) === 1)
+        const near = Object.values(state.combatants).filter((c) => c.side !== actor.side && !c.civilian && c.hp > 0 && c.pos && distance(c.pos, h) === adjacentHexes(state))
           .sort((a, b) => (handPick === 'crush' ? Number(b.grapple?.by === s.id) - Number(a.grapple?.by === s.id) : 0) || a.hp - b.hp)[0];
         run({ type: 'summon_move', actorId, to: h, hand: handPick, ...(near && handPick !== 'interpose' ? { ramId: near.id } : {}) });
         return;
       }
       const foe = s?.summon?.ownerBonus?.ram ? Object.values(state.combatants)
-        .filter((c) => c.side !== actor.side && !c.civilian && c.hp > 0 && c.pos && distance(c.pos, h) === 1).sort((a, b) => a.hp - b.hp)[0] : undefined;
+        .filter((c) => c.side !== actor.side && !c.civilian && c.hp > 0 && c.pos && distance(c.pos, h) === adjacentHexes(state)).sort((a, b) => a.hp - b.hp)[0] : undefined;
       run({ type: 'summon_move', actorId, to: h, ...(foe ? { ramId: foe.id } : {}) });
       return;
     }
@@ -1948,7 +1949,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
       reason: why({ type: 'distract', actorId, at: actor.pos ?? { col: 0, row: 0 } }) ?? undefined,
       act: () => { reset(); setMode('distract'); setMenuOpen(false); } }] : []),
     // Görev S2: bitişik kapı, masa ya da mangal.
-    ...((state.map?.objects ?? []).some((o) => actor.pos && distance(o.at, actor.pos) <= 1 && !concealed(state, o) && objectCommand(state, actor, o)) ? [{ key: 'object', label: N.object,
+    ...((state.map?.objects ?? []).some((o) => actor.pos && adjacentFt(distance(o.at, actor.pos), state) && !concealed(state, o) && objectCommand(state, actor, o)) ? [{ key: 'object', label: N.object,
       act: () => { reset(); setMode('object'); setMenuOpen(false); } }] : []),
     // A1: bitişik hafif/orta hareketli nesneyi fırlat (eylem; Game Master anahtarı "Nesne hareketi").
     ...((state.map?.objects ?? []).some((o) => !concealed(state, o) && !throwProblem(state, actor, o)) ? [{ key: 'throwObject', label: N.throwObject,
@@ -1980,7 +1981,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     // Görev TE99: yanan yaratık (Alchemist's Fire, 99+) aynı düğmeyle eylem harcayıp Prone olarak söndürür.
     ...(!stuckInBog(state, actor) && actor.effects?.some((e) => e.escapeCheck || e.ongoing?.extinguish) ? [{ key: 'escapeSpell', label: isBuried(actor) ? B.k66.escapeRubble : actor.effects?.some((e) => e.ongoing?.extinguish) ? N.extinguish : N.escapeSpell, reason: why({ type: 'escape', actorId }) ?? undefined, act: () => run({ type: 'escape', actorId }) }] : []),
     ...(actor.pos && Object.values(state.combatants).some((c) => c.side === actor.side && c.id !== actor.id && c.pos && actor.pos
-      && distance(c.pos, actor.pos) === 1 && stuckInBog(state, c))
+      && distance(c.pos, actor.pos) === adjacentHexes(state) && stuckInBog(state, c))
       ? [{ key: 'pull', label: N.pull, reason: why({ type: 'pull', actorId, targetId: '' }) ?? undefined, act: () => { reset(); setMode('pull'); setMenuOpen(false); } }] : []),
     ...(hasFeature('actionSurge') ? [{ key: 'surge', label: N.surge,
       reason: resourceLeft(actor, 'actionSurge') <= 0 ? Y.surgeUsed : actor.economy.surged ? Y.surgeTurn
@@ -2105,7 +2106,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     ...(actor.traits?.includes('alert') && state.round === 1 && globalRule(state, 'featuresK19') && !actor.traitTurns?.['initiative-swap']
       ? [{ key: 'iswap', label: N.iswap, act: () => { reset(); setPickCmd({ make: (id) => ({ type: 'initiative_swap', actorId, allyId: id }) }); setMode('pick'); setMenuOpen(false); } }] : []),
     // Kuyruk 19: serbest kayma (Tactical Shift, Withdraw).
-    ...((actor.economy.shiftLeft ?? 0) > 0 ? [{ key: 'shift', label: N.shift((actor.economy.shiftLeft ?? 0) * 5), act: () => { reset(); setMode('shift'); setMenuOpen(false); } }] : []),
+    ...((actor.economy.shiftLeft ?? 0) > 0 ? [{ key: 'shift', label: N.shift(hexToFt(actor.economy.shiftLeft ?? 0, state)), act: () => { reset(); setMode('shift'); setMenuOpen(false); } }] : []),
     // Kuyruk 19: Pact of the Chain / Investment of the Chain Master / Gaze of Two Minds.
     ...(actor.traits?.includes('pact-of-the-chain') && Object.values(state.combatants).some((c) => c.summon?.by === actorId && c.summon.spellId === 'find-familiar' && !c.summon.gone && c.hp > 0)
       ? [{ key: 'famStrike', label: N.famStrike, reason: actor.economy.action && actor.economy.attacksLeft > 0 ? undefined : Y.noTarget,
@@ -2119,7 +2120,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     // Kuyruk 19: Resilient Sphere: içeriden yuvarla; bitişikteki küreyi kaldır/bırak.
     ...(actor.effects?.some((e) => e.sealed) && (state.kuralSurumu ?? 1) >= 16
       ? [{ key: 'sphereRoll', label: N.sphereRoll, act: () => { reset(); setMode('sphere'); setMenuOpen(false); } }] : []),
-    ...Object.values(state.combatants).filter((c) => c.id !== actorId && c.pos && actor.pos && distance(c.pos, actor.pos) <= 1 && c.effects?.some((e) => e.sealed) && (state.kuralSurumu ?? 1) >= 16)
+    ...Object.values(state.combatants).filter((c) => c.id !== actorId && c.pos && actor.pos && adjacentFt(distance(c.pos, actor.pos), state) && c.effects?.some((e) => e.sealed) && (state.kuralSurumu ?? 1) >= 16)
       .map((c) => { const mine = c.effects?.some((e) => e.sealed && e.carriedBy === actorId);
         return { key: `sphereCarry-${c.id}`, label: mine ? N.sphereDrop : N.sphereCarry, reason: why({ type: 'sphere_carry', actorId, targetId: c.id, drop: mine }) ?? undefined,
           act: () => run({ type: 'sphere_carry', actorId, targetId: c.id, drop: mine }) }; }),
@@ -2154,7 +2155,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     ...(inFissure(state, actor) ? [{ key: 'fissureClimb', label: B.k66.climb(-(actor.altitudeFt ?? 0)), act: () => {
       const alt = actor.altitudeFt ?? 0;
       const left = speedHexes(actor) - actor.movementUsed;
-      if (left >= (-alt / 5) * 2 + 1) { reset(); setPickHexCmd({ make: (h) => ({ type: 'vertical_move', actorId, toFt: 0, to: h }), hint: B.k66.climbHint }); setMode('pickHex'); setMenuOpen(false); return; }
+      if (left >= ftToHex(-alt, state) * 2 + 1) { reset(); setPickHexCmd({ make: (h) => ({ type: 'vertical_move', actorId, toFt: 0, to: h }), hint: B.k66.climbHint }); setMode('pickHex'); setMenuOpen(false); return; }
       run({ type: 'vertical_move', actorId, toFt: Math.min(-5, alt + Math.floor(left / 2) * 5) });
     } }] : []),
     // Görev ALPHAZAR-RESTRAINED (yalnız arayüz): Game Master'ın yönettiği dalışlı canavar (`data/dalis.json`; Alphazar) için
@@ -2993,7 +2994,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                 <label className="fx-choice">{' '}{B.hint.companion}{' '}
                   <select value={companionPick} onChange={(e: { target: { value: string } }) => setCompanionPick(e.target.value)}>
                     <option value="">{B.hint.companionNone}</option>
-                    {Object.values(state.combatants).filter((c) => c.id !== actor.id && c.side === actor.side && c.hp > 0 && c.pos && distance(c.pos, actor.pos!) <= 1)
+                    {Object.values(state.combatants).filter((c) => c.id !== actor.id && c.side === actor.side && c.hp > 0 && c.pos && adjacentFt(distance(c.pos, actor.pos!), state))
                       .map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
                   </select>
                 </label>
