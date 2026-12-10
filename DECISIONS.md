@@ -2,7 +2,7 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
-## V2-HARITA B2: altıgen yazılmış sabitler ft'ye, ayak izi veriden (Aşama 1B, PR-B2; 2026-12-10; davranış, kural sürümü 130 ve kayıt sürümü 37 değişmedi)
+## V2-HARITA B2: altıgen yazılmış sabitler ft'ye, ayak izi veriden (Aşama 1B, PR-B2; 2026-12-10; davranış, kural sürümü ve kayıt sürümü (37) değişmedi)
 
 1. **Kural:** mesafe olan her veri değeri ft yazılır (`…Ft`, değer = eski altıgen × 5), okunurken `hexesWithin(ft, state)` (⌊ft / hexFeet⌋)
    ile altıgene çevrilir. 5 ft ızgarada her değer eskisiyle aynı. Okuyucu `src/rules/hexScale.ts` `dataFt`/`dataHexes`: **eski altıgen
