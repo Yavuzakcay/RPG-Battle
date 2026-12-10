@@ -168,6 +168,7 @@ import { seesTrueForm, truesightRange } from './battle/sight';
 import { mechanicsAt, sigmayanNote, spellAreaAt } from './battle/spellVersion';
 import { breathOf } from './battle/breath';
 import { useEffectsDensity, useEffectsSetting, useSpriteAnimSetting } from './ui/effectsSetting';
+import { seyirciAnimasyonu } from './ui/arena/seyirciPlan';
 import { saveMapTint, storedMapTint } from './ui/mapTintSetting';
 import { RageFlames } from './ui/RageFlames';
 import { LOOP_SCALE, MAX_ANIMATED, ROTATE_MS, beamFor, limitBadges, filterStyle, loopEffectsFor, outlineColor, placeLoops, tokenFilters, type BeamKind } from './ui/statusFx';
@@ -200,6 +201,8 @@ const DismountPicker = lazy(() => import('./ui/DismountPicker'));
 const EffectsLayer = lazy(() => import('./ui/EffectsLayer'));
 // HAVA-H1: Game Master'ın seçtiği hava katmanı (yalnız görsel; tembel parça).
 const WeatherLayer = lazy(() => import('./ui/weather/WeatherLayer'));
+/** ARENA-SEYIRCI: tribün seyircileri (yalnız `seyirci` alanlı haritada yüklenir). */
+const SeyirciLayer = lazy(() => import('./ui/arena/SeyirciLayer'));
 // Savaş sonu efekti (Görev U): yalnızca savaş bu ekranda bitince yüklenir.
 const EndFx = lazy(() => import('./ui/EndFx'));
 // Görev E1: efekt katmanları (tek seferlik vuruş/alan/ışın…, aura ve duvar) ayrı parça.
@@ -979,7 +982,9 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   // Görev HAVA-H3: şimşek parlaması motorun şimşek olaylarından (sayaç; görsel zamanlayıcı yok).
   const strikes = useMemo(() => session.events.reduce((n, e) => n + (e.type === 'map_note' && e.text === SIMSEK_NOTU ? 1 : 0), 0), [session.events]);
   const logLines = useMemo(() => (logOpen ? logEntries(session.events, state, { summary: logSummary }) : []), [logOpen, session.events, state, lang, logSummary]);
-  const variant = maps.find((m) => m.id === state.map?.id)?.variants.find((v) => v.id === state.map?.variantId);
+  const mapDef = maps.find((m) => m.id === state.map?.id);
+  const variant = mapDef?.variants.find((v) => v.id === state.map?.variantId);
+  const seyirci = variant?.seyirci ?? mapDef?.seyirci;
   // Görev KALE-GECE-KAPISI: kapı kademesinin görseli (kuralda `gorseller`; yoksa varyantın görseli).
   const gateArt = gateImage(state);
   // Görev HAVA-H3: 125+ savaşta haritanın hava efektleri çizilmez (hava Game Master'ın seçimi); 124 ve altında eski yerlerinde.
@@ -2251,6 +2256,12 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
             style={props.mapFilter && mapTint ? { filter: props.mapFilter } : undefined}
             onLoad={() => setArtError(null)}
             onError={() => { const img = gateArt ?? variant.image; setArtError(img); console.error(`Harita görseli yüklenemedi: ${BASE}${img}`); }} />
+        )}
+        {state.map && seyirci && (
+          <Suspense fallback={null}>
+            <SeyirciLayer seyirci={seyirci} oran={cam.world.w / cam.world.h} base={BASE} mirrored={state.map.mirrored}
+              animate={seyirciAnimasyonu({ spriteAnim, reduceMotion, tabHidden })} />
+          </Suspense>
         )}
         {state.map && variant && (
           <Suspense fallback={null}>

@@ -2,6 +2,28 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ARENA-SEYIRCI: Gladyatör Arenası tribün seyircisi (2026-12-10; yalnız görünüm, kural ve kayıt sürümü değişmedi)
+
+- **Kesim:** dört 4×8 macenta sayfa (kadın/erkek × ön/arka, 1449×2576, 128 kare; kaynak depo dışı `assets-ham/harita-v2/dag/`)
+  `node scripts/seyirci-kesim.mjs` ile (`sprite-ice` `processSprite` çekirdeği; yalnız kırpma kutusunu da döndürecek şekilde
+  genişledi, öbür çağıranlar etkilenmez). Izgara içerik izdüşümünden sayılır, her kare boş/kenara değme/alan sapması için denetlenir
+  (0 hatalı). Bir karakterin dört karesi ortak kutuda alta ortalı tek atlas satırı: `public/sprites/arena-seyirci/<sayfa>-<yon>.webp`
+  (104×96 hücre). Kimlikler `data/sprite-esleme.json` `seyirci` (`<sayfa>-<yon>-<satir>-<kare>`). Ön ↔ arka satır eşleşmesi ton
+  histogramı + silüetle en iyi bire bir eşlemeyle denetlenir (8/8, iki sayfada). Elle görülen fark (a-arka satır 1 kare 1 saç açık; düzeltildi: sayfa yeni sürümle değişti, yalnız a-arka yeniden kesildi `--sayfa a-arka`) `notlar` →
+  rapor `harita/belgeler/ARENA-SEYIRCI-KESIM.md` "Göz notları".
+- **Arena haritası henüz yok (altıgenlenmedi):** tribün poligonları `data/seyirci.json` `tribunler.dag-arena`'da, haritanın `seyirci`
+  alanıyla aynı biçimde; harita ya da varyant `"seyirci": "dag-arena"` ile bağlanır ya da nesneyi gömer (`MapVariant`/`RawMap`
+  `seyirci`, `loadMap` taşır). Poligonlar KAYNAK GÖRSELİN pikselinde (altıgen indeksi yok; ızgara değişse de geçerli); oyundaki
+  görsele `harita-gorsel`'in ortadan kırpmasıyla aynı cover eşlemesi (`kirpmaEslemesi`). Taslak: `kesin: false`, önizleme
+  `harita/dag/onizleme/arena-seyirci.png` onay bekliyor. 7 poligon (eliptik halka yayları) + 4 tünel hariç alanı; yoğunlukla 264 seyirci.
+- **Bakış:** uzak (üst) tribün `on`, yakın (alt) `arka`, sol tribün sağa bakar (`sag`), sağ tribün sola (`sol`). Yan tribünde
+  ön/arka kare karışık; `sol` aynalı ve sprite eninin %8'i sola, `sag` aynasız %8 sağa kayık (kalkan yumruk arenaya dönsün diye;
+  `ayar.bakislar`, tek yer). Arka atlası yoksa ön kare.
+- **Katman** `src/ui/arena/SeyirciLayer.tsx` (tembel parça; saf plan `seyirciPlan.ts`): harita görselinin üstünde, efekt/hava,
+  ızgara ve jetonların altında, tıklama almaz. Tohumlu yerleşim (harita anahtarı + `ayar.tohum`; `Math.random` yok), poligon başına
+  yoğunluk, boy derinlikle (`boyPx` üst→alt), en çok `enCokAnimasyonlu` (40) seyirci CSS `steps()` döngüsünde, her biri kendi negatif
+  gecikmesiyle; kalanı tek sabit kare. "Efekt animasyonu" kapalı, hareketi azalt ya da sekme gizliyken hepsi sabit.
+- **Kontrol sayfası** `onizleme-seyirci.html` (yalnız geliştirme; build girdisi değil): kaynak görsel + katman, `?poligon=1`, `?anim=0`.
 ## BIRLESTIR-KAYIT-37: GEM-IMZA-HAREKET kayıt sürümü 37 (2026-12-10; birleştirme, kural sürümü 130 aynı)
 
 - KALE-GECE-KAPISI (PR #34) ve GEM-IMZA-HAREKET (PR #37) ayrı dallarda ikisi de kayıt sürümü 36'yı aldı. Birleştirme sırasında önce giren KALE-GECE-KAPISI 36'da kaldı (`gate_stage_changed`, `gate_roll`, `gate_noise`, `bridge_catchers`); GEM-IMZA-HAREKET'in `gem_kalkan` hasar etkisi sıradaki boş numara 37'yi aldı (`SAVE_VERSION = 37`, `LOADABLE_VERSIONS` 3–37).
