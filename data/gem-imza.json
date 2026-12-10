@@ -59,7 +59,8 @@
       "hat": "sigma",
       "yansitma": 0.5,
       "s131": {
-        "konumGizli": true
+        "konumGizli": true,
+        "yansitma": 1.0
       }
     },
     "deltlet": {
@@ -105,7 +106,8 @@
       "auraFt": 10,
       "s131": {
         "auraFt": 5,
-        "recharge": 6
+        "recharge": 6,
+        "kalkan": 10
       }
     },
     "gammyr": {
@@ -115,7 +117,8 @@
       "auraFt": 20,
       "s131": {
         "auraFt": 10,
-        "recharge": 6
+        "recharge": 6,
+        "kalkan": 25
       }
     },
     "gammadrake": {
@@ -125,7 +128,8 @@
       "auraFt": 40,
       "s131": {
         "auraFt": 15,
-        "recharge": 6
+        "recharge": 6,
+        "kalkan": 50
       }
     },
     "gammawyrm": {
@@ -135,7 +139,8 @@
       "auraFt": 60,
       "s131": {
         "auraFt": 20,
-        "recharge": 6
+        "recharge": 6,
+        "kalkan": 100
       }
     }
   },

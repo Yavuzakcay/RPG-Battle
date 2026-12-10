@@ -32,6 +32,8 @@ export interface GemImzaSpec {
   yariFt?: number;
   dalisZar?: string;
   dalisDc?: number;
+  /** 131+: savaş başında azami can çarpanı (sürümlü canavar verisi ayarı; katalog kaydı değişmez). */
+  canCarpani?: number;
 }
 type GemKayit = GemImzaSpec & { s131?: Partial<GemImzaSpec> };
 const D = data as unknown as { omegaNefesIyilesmeYok: boolean; canavarlar: Record<string, GemKayit> };
@@ -98,6 +100,13 @@ export const gemImzaName = (hat: GemHat): { tr: string; en: string } => NAMES[ha
 export function gemImzaSetup(state: Pick<BattleState, 'kuralSurumu'>, c: Combatant): void {
   const spec = gemSpec(state, c);
   if (!spec) return;
+  // Görev GEM-KADIM-DENGE (131+): sürümlü can çarpanı (katalog kaydı değişmez; 130 ve altı aynen). Bir kez.
+  if (spec.canCarpani && spec.canCarpani !== 1 && !c.gemCan) {
+    const max = Math.round(c.maxHp * spec.canCarpani);
+    c.hp = c.hp === c.maxHp ? max : c.hp;
+    c.maxHp = max;
+    c.gemCan = true;
+  }
   if (spec.kazi === 'derin' && spec.kazmaFt) c.burrowFt = Math.max(c.burrowFt ?? 0, spec.kazmaFt);
   if (spec.tremorsenseFt) c.senses = { ...(c.senses ?? {}), tremorsense: Math.max(c.senses?.tremorsense ?? 0, spec.tremorsenseFt) };
   if (spec.hat === 'gamma' && spec.auraFt) {
