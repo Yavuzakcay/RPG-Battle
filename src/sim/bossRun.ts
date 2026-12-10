@@ -1,6 +1,7 @@
 /**
  * Kuyruk 43: boss savaşları dengesi. Veri `data/sim-boss.json`; senaryonun haritası ve kuralları `data/sim-senaryolar.json`.
  *   npm run sim:boss -- 200 [--boss beyaz-sehir] [--zorluk normal|kolay]
+ * RENKLI-KADIM-DENGE: `--liste '<json>'` satırın düşman listesini ezer (ayar turu), `--senaryo` haritasını.
  * KATALOG-1 F: Mühür Ruhu satırları (`element` alanlı) iki kolda ölçülür: dirençsiz (bilerek) ve hazırlıklı (sim başlangıcında
  * partiye bossun elementine direnç, `setPartyResist`). Parti listesi `--partiler k18` (12 sınıflık duman partileri) ya da
  * virgüllü liste; yoksa `--parti` (varsayılan standart). `--kol dirençsiz|hazırlıklı` tek kol; `--cizgi soguk` aynı çizginin
@@ -37,7 +38,9 @@ for (const b of list) {
   for (const kol of kollar(b)) {
     setPartyResist(kol === 'hazırlıklı' && b.element ? [b.element] : null);
     for (const d of diffs) {
-      const s = { ...base, byLevel: { ...base.byLevel, [b.seviye]: b[d] } };
+      // RENKLI-KADIM-DENGE: `--liste '{"…":1}'` satırın listesini ezer (ayar turu; veri yazılmaz).
+      const liste = opt('--liste') ? JSON.parse(opt('--liste') as string) as Record<string, number> : b[d];
+      const s = { ...base, byLevel: { ...base.byLevel, [b.seviye]: liste } };
       const pcts: number[] = [];
       for (const p of parties) {
         setPartyKind(p);
