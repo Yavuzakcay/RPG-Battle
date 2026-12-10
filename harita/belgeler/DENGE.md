@@ -2,6 +2,60 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: GEM-EGRI Tur 1 (bilgi, değerler uygulanmadı) (2026-12-10)
+
+GEM-EGRI (kural sürümü 134 denemesi) ayar turunun ilk ölçümü. Kapsam kullanıcı kararıyla değişti: yapı, imza güçleri ve denge
+GEM-TAM işinde sıfırdan ele alınacak; bu değerler birlesik'e **uygulanmadı**, tur 2 yarıda durduruldu. Yalnız bilgi.
+
+Komut (her satır): `npm run sim:boss -- 50 --boss <kimlik> --partiler k18-fighter,k18-wizard --kol hazırlıklı --zorluk normal`
+(tohum 1–50, eşliksiz). Değerler `data/gem-imza.json` `s134` / `alfa134` katmanında denendi (131 değerlerinin üstüne);
+`canCarpani` = savaş başı azami can çarpanı. Hedef: Yavru %65–70, Genç %50–65, Yetişkin %30–50, Kadim %20–30. "131" sütunu
+GEM-KADIM-DENGE 100 tohum ölçümü (Alfa: kullanıcının verdiği değer).
+
+Kapsamdaki satırlar (Sigma/Delta/Gamma Yavru–Yetişkin, Omega Yavru–Genç):
+
+| Hat | Evre | Kimlik | Parti sv. | Denenen | k18-fighter | k18-wizard | Ort. | 131 | Ort. tur | Hedefe göre |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Sigma | Yavru | `sigmlet` | 7 | can ×0,97 | 72% | 66% | **69%** | 64% | 5,6 | aralıkta |
+| Sigma | Genç | `sigmyr` | 12 | can ×1,9 | 88% | 92% | **90%** | 100% | 8,9 | kolay |
+| Sigma | Yetişkin | `sigmadrake` | 15 | can ×1,12 | 46% | 40% | **43%** | 58% | 10,2 | aralıkta |
+| Omega | Yavru | `omeglet` | 7 | (131 aynen, ölçülmedi) | – | – | – | 68% | – | aralıkta (131) |
+| Omega | Genç | `omegyr` | 12 | can ×1,9 | 90% | 88% | **89%** | 100% | 12,4 | kolay |
+| Delta | Yavru | `deltlet` | 7 | can ×1,8 | 88% | 88% | **88%** | 100% | 7,0 | kolay |
+| Delta | Genç | `deltyr` | 12 | can ×1,6 | 80% | 72% | **76%** | 100% | 11,2 | kolay |
+| Delta | Yetişkin | `deltadrake` | 15 | can ×1,1 | 44% | 46% | **45%** | 58% | 11,2 | aralıkta |
+| Gamma | Yavru | `gamlet` | 5 | can ×0,85 | 62% | 56% | **59%** | 44% | 7,6 | zor |
+| Gamma | Genç | `gammyr` | 10 | can ×0,9 | 60% | 52% | **56%** | 46% | 8,4 | aralıkta |
+| Gamma | Yetişkin | `gammadrake` | 15 | can ×1,08 | 48% | 44% | **46%** | 51% | 10,8 | aralıkta |
+
+Kapsam dışı satırlar (GEM-KAYNAK/GEM-TAM sonrası yeniden ölçülecek; değerler tur 1'den sonra geri alındı):
+
+| Hat | Evre | Kimlik | Parti sv. | Denenen | k18-fighter | k18-wizard | Ort. | 131 | Ort. tur |
+|---|---|---|---|---|---|---|---|---|---|
+| Alfa | Yavru | `alphlet` | 5 | can ×1,25 | 52% | 48% | **50%** | 94% | 18,9 |
+| Alfa | Genç | `alphyr` | 10 | can ×1,8 | 76% | 84% | **80%** | 100% | 14,8 |
+| Alfa | Yetişkin | `alphadrake` | 15 | can ×1,2 | 68% | 58% | **63%** | 81% | 20,8 |
+| Alfa | Kadim | `alphawyrm` | 20 | can ×0,95 | 24% | 24% | **24%** | 20% | 10,9 |
+| Sigma | Kadim | `sigmawyrm` | 20 | yansıtma 0,77 | 22% | 26% | **24%** | 16% | 10,4 |
+| Omega | Yetişkin | `omegadrake` | 15 | sığ kazı + can ×1,4 | 22% | 18% | **20%** | 19% | 14,3 |
+| Omega | Kadim | `omegawyrm` | 20 | can ×1,55 | 24% | 22% | **23%** | 18% | 17,8 |
+| Delta | Kadim | `deltawyrm` | 20 | can ×1,25 | 28% | 10% | **19%** | 16% | 16,9 |
+| Gamma | Kadim | `gammawyrm` | 20 | kalkan 5 | 16% | 14% | **15%** | 16% | 11,8 |
+
+Okuma:
+- **7 → 12 seviye sıçraması (Sigma/Omega/Delta Genç %100'ün nedeni):** k18 partileri 7'den 12. seviyeye çıkınca büyük güç
+  kazanıyor (4.–6. seviye büyüler, ek saldırılar), Genç ejderhaların canı ise Yavru'nunkinden yalnız %18–40 fazla (Sigma 159 → 210,
+  Omega 178 → 230, Delta 178 → 250); Yetişkin'de can iki katına çıkıyor (Sigma/Omega 420). Bu yüzden 131'de Genç Yavru'dan kolay
+  (%100, 4–6 turda) ve tur 1'de can ×1,6–1,9 bile Genç'i %76–90'da bıraktı. Alfa/Gamma'da parti seviyeleri 5/10 olduğu için sıçrama
+  daha küçük (Gamma Genç %46–56).
+- **Alfa Yavru ~19 tur:** Alfa Yavru savaşları diğer hatların Yavru'sundan (6–8 tur) çok uzun sürüyor (can ×1,25 ile 18,9 tur,
+  Yetişkin 20,8 tur); dalış/su altı döngüsü savaşı uzatıyor. Alfa nefesi ve kaynak yapısı GEM-KAYNAK'ta değişeceği için ayrıca
+  incelenmedi.
+- Can çarpanı Genç'te zayıf etkili (×1,9 ile %100 → %89–90); tur 2 (Sigma/Omega Genç ×2,25–2,6, Delta Yavru ×2,1–2,4, Delta Genç
+  ×1,8–2,0, Gamma Yavru ×0,77–0,81) başlatıldı ve kullanıcı kararıyla yarıda durduruldu, sonucu yok.
+- Dalda (`gem-egri`) kalan kod: `src/battle/gemEgriSurum.ts` (134), `gemImzaCore.ts` `s134` katmanı ve `gemCanCarpani`
+  (`alfa134`), `data/kural-surumu.json` 134; birlesik'e birleştirilmedi.
+
 ## Not: GEM-KADIM-DENGE (2026-12-10, kural sürümü 131) — taş ejderha imzalarının ayarı, önce/sonra
 
 Komut (her satır): `npm run sim:boss -- 100 --boss <kimlik> --partiler k18-fighter,k18-wizard --kol hazırlıklı --zorluk normal`
