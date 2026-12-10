@@ -2,6 +2,24 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ARENA-SEYIRCI-SIRA: seyirci sıra tabanlı yerleşim (2026-12-10; yalnız görünüm, kural ve kayıt sürümü aynı)
+
+- **Neden:** #41'den sonra da alt tribünün sol/sağ köşelerinde ve ortasında duvar tepesine, çerçeve dışına basan seyirci kalıyordu
+  (rastgele serpme + ışın payı tribünün eğik uçlarında tutmuyordu). Serpme kalktı; seyirci yalnız tribün SIRALARININ üstünde.
+- **Sıralar** (`data/seyirci.json` `tribunler.dag-arena.siralar`, 34 sıra: kuzey ve güney yan tribünlerde 5, güney ortada 4): kontrol
+  noktaları + `tribun` (poligon kimliği; bakış/ayna/kayma oradan) + `derinlik` (0 iç kenar → 1 dış kenar). Başlangıcı
+  `node scripts/seyirci-siralar.mjs [--zorla]` poligonun iç/dış kenarı arasında doğrusal ara değerle üretir (aynı sıradaki iç/dış nokta
+  aynı açıda); iç pay en az %8, dış pay en az %14 (`siraUretimi`; poligon başına ezme: kuzeyde iç pay 0,30 (alt basamaklar korkuluk
+  duvarının arkasında), güneyde 0,20 (1. sıra korkuluk tepesine düşüyordu), güney yanlarda dış pay 0,22 ve dış uçtan %10 kırpma
+  (`basKirp`/`sonKirp`; uçta merdiven bloğu)). Elle düzenlenebilir; --zorla olmadan ezilmez.
+- **Yerleşim:** sıra Catmull-Rom ile yumuşatılır (`egriAdim` 8; önizleme aynı eğriyi çizer), yay boyunca eşit aralık
+  `aralikPx` × boy / en büyük boy (56 → en büyük boyda sprite genişliğinin ≈ 0,84'ü; 250–300 hedefi için 296 seyirci), sıra ortalanır,
+  her seyirci yalnız çizgi BOYUNCA ±`kaymaPx` (4) kayar. Ayak = eğri üstündeki nokta, çıpa sprite alt ortası; yan kayma çizim noktasını
+  ters yöne alır, çizilen ayak yine çizgide. Boy sıranın ortalama y'sinden (sıradaki herkes aynı). Yön kuralı (#41) aynı. Hariç alan
+  (tünel ağzı) atlanır. Kaldırılanlar: poligon `yogunluk`, `ayar.icCekme`, ışın denetimi (`isinCikis`, `ayakSorunu`).
+- **Denetim:** `seyirciDenetimi` `cizgiDisi` (çizilen ayak kendi sırasının eğrisinden > 0,75 px; 0) + tribün başına sıra/seyirci/ön/arka.
+  Önizleme sayfasında kalın renkli sıra eğrileri ve ayak noktaları (`?sira=0` gizler); PNG `harita/dag/onizleme/arena-seyirci-yerlesim.png`.
+
 ## ARENA-SEYIRCI-DUZELT: seyirci yönü konumdan, ayak dış kenardan içeride (2026-12-10; yalnız görünüm, kural ve kayıt sürümü aynı)
 
 - **Yön:** ön/arka kare artık poligonun bakışından değil, ayak noktasının arena merkezine göre konumundan (`yonSec`): merkez
