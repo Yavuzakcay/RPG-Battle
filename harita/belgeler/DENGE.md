@@ -2,6 +2,73 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: RENKLI-KADIM-DENGE (2026-12-10, kural sürümü değişmedi) — SRD renkli/metalik ejderha boss satırları, önce/sonra
+
+Komut (her satır): `npm run sim:boss -- 100 --boss <kimlik> --partiler k18-fighter,k18-wizard --kol hazırlıklı --zorluk normal`
+(tohum 1–100; hazırlıklı kol = partiye nefes elementine direnç). **Önce** = ayarsız, yalnız ejderha, satırın ilk haritasında
+(50 tohum; Beyaz, Bronz ve Altın Yetişkin sonra başka haritaya taşındı). **Sonra** = `data/sim-boss.json`'daki Normal liste,
+100 tohum. zN = tur sınırına takılan savaş (yenilgi sayılır). Hedef: Yavru ≥ %70 (ayarlanmaz), Genç %65–70, Yetişkin %50–65,
+Kadim %30–50; aile içinde Yavru ≥ Genç ≥ Yetişkin ≥ Kadim. Parti seviyeleri 3/7/13/20 (DENGE'de ejderha eşlemesi yoktu; gem
+hatlarının 5–7/10–12/15/20 aralığına yakın, Kadim için seviye sınırı 20). Ayar yalnız aynı ailenin ejderhalarıyla eşlikçi
+ve harita seçimiyle; SRD verisi, efsanevi veri ve mekanik değişmedi. Kolay liste = yalnız ejderha (ayarsız taban, ölçülmedi).
+
+| Ejderha | Sv | Harita | Önce F / W / ort (50 t.) | Sonra F | Sonra W | Sonra ort | Ort. tur | Ek kadro (Normal) | Hedef |
+|---|---:|---|---|---:|---:|---:|---|---|---|
+| Kara Yavru | 3 | k29-batak-kamp | 100% / 100% / 100% | 100% | 100% | **100%** | 1.6/1.6 | — | ✓ (ölçüm) |
+| Kara Genç | 7 | k29-batak-kamp | 100% / 100% / 100% | 100% | 100% | **100%** | 2.8/2.8 (50 t., ayarsız) | — | aralık üstü |
+| Kara Yetişkin | 13 | k29-batak-kamp | 100% / 100% / 100% | 100% | 100% | **100%** | 3.0/3.2 (50 t., ayarsız) | — | aralık üstü |
+| Kara Kadim | 20 | k29-batak-kamp | 100% / 100% / 100% | 100% | 100% | **100%** | 5.0/5.0 (50 t., ayarsız) | — | aralık üstü |
+| Mavi Yavru | 3 | col | 100% / 100% / 100% | 100% | 100% | **100%** | 2.9/2.8 | — | ✓ (ölçüm) |
+| Mavi Genç | 7 | col | 100% / 100% / 100% | 70% | 77% | **74%** | 6.4/6.5 | 4× blue-dragon-wyrmling | aralık üstü |
+| Mavi Yetişkin | 13 | col | 100% / 100% / 100% | 60% | 60% | **60%** | 7.6/7.5 | 3× young-blue-dragon | ✓ |
+| Mavi Kadim | 20 | col | 100% / 100% / 100% | 48% z1 | 46% | **47%** | 10.6/10.8 | kendisi ×2 (toplam), 1× young-blue-dragon | ✓ |
+| Yeşil Yavru | 3 | orman | 100% / 100% / 100% | 100% | 100% | **100%** | 1.6/1.6 | — | ✓ (ölçüm) |
+| Yeşil Genç | 7 | orman | 100% / 100% / 100% | 79% | 77% | **78%** | 6.5/6.7 | kendisi ×2 (toplam), 2× green-dragon-wyrmling | aralık üstü |
+| Yeşil Yetişkin | 13 | orman | 100% / 100% / 100% | 60% | 66% | **63%** | 6.8/6.4 | kendisi ×2 (toplam), 1× young-green-dragon | ✓ |
+| Yeşil Kadim | 20 | orman | 100% / 100% / 100% | 39% | 43% | **41%** | 7.2/7.3 | 2× adult-green-dragon, 1× young-green-dragon | ✓ |
+| Kızıl Yavru | 3 | volkan | 100% / 98% / 99% | 100% | 98% | **99%** | 2.8/2.9 | — | ✓ (ölçüm) |
+| Kızıl Genç | 7 | volkan | 98% / 96% / 97% | 66% | 60% | **63%** | 7.1/7.6 | 2× red-dragon-wyrmling | aralık altı |
+| Kızıl Yetişkin | 13 | volkan | 100% / 98% / 99% | 53% | 54% | **54%** | 7.8/8.6 | 4× red-dragon-wyrmling | ✓ |
+| Kızıl Kadim | 20 | volkan | 88% / 90% / 89% | 42% | 48% | **45%** | 11.2/10.3 | 1× young-red-dragon, 2× red-dragon-wyrmling | ✓ |
+| Beyaz Yavru | 3 | k29-buzul-kamp | 100% / 100% / 100% | 100% | 100% | **100%** | 2.5/2.4 | — | ✓ (ölçüm) |
+| Beyaz Genç | 7 | k29-buzul-kamp | 100% / 100% / 100% | 60% | 72% | **66%** | 6.6/7.0 | kendisi ×2 (toplam) | ✓ |
+| Beyaz Yetişkin | 13 | k29-buzul-kamp | 100% / 100% / 100% | 53% | 65% | **59%** | 7.0/7.5 | 2× young-white-dragon | ✓ |
+| Beyaz Kadim | 20 | k29-buzul-kamp | 100% / 100% / 100% | 23% | 28% | **26%** | 8.2/8.8 | 2× adult-white-dragon | aralık altı |
+| Pirinç Yavru | 3 | col | 100% / 100% / 100% | 100% | 100% | **100%** | 1.3/1.3 | — | ✓ (ölçüm) |
+| Pirinç Genç | 7 | col | 100% / 100% / 100% | 65% z34 | 70% z30 | **68%** | 16.7/17.1 | kendisi ×2 (toplam) | ✓ |
+| Pirinç Yetişkin | 13 | col | 98% z1 / 96% z1 / 97% | 55% z12 | 51% z17 | **53%** | 17.7/18.5 | 4× young-brass-dragon | ✓ |
+| Pirinç Kadim | 20 | col | 72% z14 / 90% z5 / 81% | 38% z4 | 37% z4 | **38%** | 14.7/13.5 | 1× adult-brass-dragon, 2× young-brass-dragon | ✓ |
+| Bronz Yavru | 3 | k36-iskele | 100% / 100% / 100% | 100% | 100% | **100%** | 1.7/1.7 | — | ✓ (ölçüm) |
+| Bronz Genç | 7 | k36-iskele | 100% / 100% / 100% | 83% | 80% | **82%** | 6.4/6.2 | 5× bronze-dragon-wyrmling | aralık üstü |
+| Bronz Yetişkin | 13 | k36-iskele | 100% / 100% / 100% | 60% | 57% | **58%** | 5.5/5.5 | kendisi ×2 (toplam) | ✓ |
+| Bronz Kadim | 20 | k36-iskele | 100% / 100% / 100% | 38% | 43% | **40%** | 8.7/8.8 | 1× adult-bronze-dragon, 2× young-bronze-dragon | ✓ |
+| Bakır Yavru | 3 | k29-dag-nobetci | 100% / 100% / 100% | 100% | 100% | **100%** | 1.8/1.8 | — | ✓ (ölçüm) |
+| Bakır Genç | 7 | k29-dag-nobetci | 100% / 100% / 100% | 65% z1 | 73% z2 | **69%** | 10.0/10.6 | kendisi ×3 (toplam), 2× copper-dragon-wyrmling | ✓ |
+| Bakır Yetişkin | 13 | k29-dag-nobetci | 100% / 100% / 100% | 59% | 59% | **59%** | 7.3/7.3 | kendisi ×2 (toplam) | ✓ |
+| Bakır Kadim | 20 | k29-dag-nobetci | 100% / 100% / 100% | 56% | 41% | **48%** | 9.7/9.1 | 2× adult-copper-dragon | ✓ |
+| Altın Yavru | 3 | k34-kale-onu | 100% / 100% / 100% | 100% | 100% | **100%** | 2.1/2.1 | — | ✓ (ölçüm) |
+| Altın Genç | 7 | k34-kale-onu | 100% / 98% / 99% | 77% | 81% | **79%** | 7.7/7.8 | 3× gold-dragon-wyrmling | aralık üstü |
+| Altın Yetişkin | 13 | k34-kale-ic-avlu | 16% / 18% / 17% | 63% | 62% | **62%** | 6.8/7.2 | — | ✓ |
+| Altın Kadim | 20 | k34-kale-onu | 30% / 36% / 33% | 30% | 32% | **31%** | 12.4/12.4 | — | ✓ |
+| Gümüş Yavru | 3 | k29-buzul-tapinak | 100% / 100% / 100% | 100% | 100% | **100%** | 2.2/1.9 | — | ✓ (ölçüm) |
+| Gümüş Genç | 7 | k29-buzul-tapinak | 100% / 100% / 100% | 71% | 57% | **64%** | 8.7/8.9 | 3× silver-dragon-wyrmling | aralık altı |
+| Gümüş Yetişkin | 13 | k29-buzul-tapinak | 94% z1 / 98% / 96% | 59% z1 | 64% z2 | **62%** | 9.0/8.6 | 1× young-silver-dragon | ✓ |
+| Gümüş Kadim | 20 | k29-buzul-tapinak | 28% z5 / 34% z6 / 31% | 38% z10 | 37% z14 | **38%** | 18.1/17.6 | — | ✓ |
+
+Aralık dışı kalanlar ve neden:
+
+- **Kara Genç/Yetişkin/Kadim (%100, ayarsız):** hazırlıklı partide asit direnci nefesi önemsizleştiriyor. 50 tohumluk denemelerde
+  Genç 3× %86, 4× %27 (ara basamak yok); Yetişkin 3× %99, 4× %40; Kadim 2 Kadim + 2 Yetişkin %72. Yalnız yığarak ve
+  basamak atlayarak aralığa giriyor: zorlanmadı, ayarsız bırakıldı (eşik kararı kullanıcıda).
+- **Mavi Genç %74, Yeşil Genç %78, Bronz Genç %82, Altın Genç %79 (aralık üstü):** bir eşlikçi basamağı daha aralığı atlıyor
+  (Mavi +5 Yavru %53–58, Yeşil 3 Genç %43, Bronz 2 Genç %40, Altın +4 Yavru %55) ve aile sırası (Genç ≥ Yetişkin) bozuluyordu.
+- **Kızıl Genç %63, Gümüş Genç %64 (1–2 puan altı):** 100 tohumda gürültü payı (±5) içinde; bir basamak hafifi %83–97.
+- **Beyaz Kadim %26 (aralık altı):** 2 Yetişkin %26, +1 Genç %3; 1 Yetişkin + 1 Genç %68, + Yavru'lar %64–65 (Yetişkin'in %59'unu
+  geçiyor). Sıra bozulmasın diye zor olan seçildi.
+- **Pirinç:** savaşların %15–32'si tur sınırında bitiyor (nefes uyutması uzatıyor); oran tur sınırı dahil.
+- Haritanın etkisi büyük: Altın Yetişkin yalnız Kale Önü'nde %17, Kale Avlusu'nda %62, Dağ Karakolu'nda %59; Bronz İskele'de
+  2 Genç %40, Gemi Enkazı'nda %96.
+
 ## Not: GEM-KADIM-DENGE (2026-12-10, kural sürümü 131) — taş ejderha imzalarının ayarı, önce/sonra
 
 Komut (her satır): `npm run sim:boss -- 100 --boss <kimlik> --partiler k18-fighter,k18-wizard --kol hazırlıklı --zorluk normal`

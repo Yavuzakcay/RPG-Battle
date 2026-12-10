@@ -2,6 +2,26 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## RENKLI-KADIM-DENGE: SRD renkli/metalik ejderhaların boss ölçümü ve ayarı (2026-12-10; kural ve kayıt sürümü aynı)
+
+- **Ne:** 10 SRD ailesinin (Kara, Mavi, Yeşil, Kızıl, Beyaz; Pirinç, Bronz, Bakır, Altın, Gümüş) 40 ejderhası `data/sim-boss.json`'a
+  `renkli: true`, `aile`, `evre` alanlı boss satırı olarak eklendi; Normal listeler ayarlandı. Sonuçlar ve aralık dışı gerekçeler
+  `harita/belgeler/DENGE.md` "RENKLI-KADIM-DENGE".
+- **Kapsam:** yalnız liste ve harita. SRD ejderha verisi (`data/monsters.json`, `data/srd/monsters.json`, `data/efsanevi.json`),
+  gem dosyaları ve motor değişmedi; eşlikçiler yalnız aynı ailenin ejderhaları (test `src/sim/bossData.test.ts`).
+- **Parti seviyesi 3/7/13/20** (Yavru/Genç/Yetişkin/Kadim): DENGE.md'de renkli ejderha eşlemesi yoktu; gem hatlarının basamağına yakın.
+- **Haritalar:** element/ortam eşlemesi; Beyaz ailesi Buzul — Kamp'a (Açık Buzul'da her şey %100), Bronz İskele'ye (kıyı teması;
+  Gemi Enkazı'nda %96–100), Altın Yetişkin Kale Avlusu'na (Kale Önü'nde yalnız %17) taşındı. Kızıl `volkan` normal varyantında
+  (uyuyan ejderha / in olayı yok; lairEruption yalnız `uyuyan-ejderha` varyantında ve Volkan sefer senaryolarında kalır).
+- **Kara ailesi ayarsız:** asit dirençli partide Genç/Yetişkin/Kadim %100; aralığa yalnız 4 Genç / 4 Yetişkin yığınıyla, basamak
+  atlayarak giriyor. Zorlanmadı.
+- **Kolay liste** = yalnız ejderha (ayarsız taban; Normal'den kolay, ayrıca ölçülmedi).
+- **Serüven:** `seruvenBattle.ts` `BOSS_SCENARIOS` artık `renkli` satırları saymıyor (bu satırlar sıradan senaryoları — `col`,
+  `orman`… — paylaşıyor; saysaydı o düğümlerde bölge üreteci kapanırdı). Bölge üreteci değişmedi (`sim:bolge` 4 bölge, sv. 5/13 çalışıyor).
+- **Araç:** `sim:boss -- --liste '<json>'` satırın listesini ezer (ayar turu; veri yazmaz).
+- Görev başında #43 GEM-KADIM-DENGE birleşmemişti; dal birlesik'ten açıldı, 5. turdan önce birlesik (#43 dahil) birleştirildi:
+  bütün 100 tohumluk "sonra" ölçümleri 131 üstünde.
+
 ## KALE-DONGU-DUZELT: döngüsel içe aktarma başlatma hatası (2026-12-10; kural ve kayıt sürümü aynı)
 
 - **Sorun:** #34 KALE-GECE-KAPISI'dan sonra `MapBattle` döngüsel bileşene `kaleKapi.ts`'ten (→ `divine`/`maprules` → … ) giriyordu;

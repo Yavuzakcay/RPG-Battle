@@ -1,5 +1,5 @@
 {
-  "_aciklama": "Kuyruk 43: boss savaşları dengesi (npm run sim:boss). Her boss: senaryo (data/sim-senaryolar.json), parti seviyesi, Normal ve Kolay düşman listeleri. Hedef Normal %45–65, Kolay %70–85. Savaş motoru kuralı değişmez; yalnızca liste/sayı. BOSS-ESYA-KANCA: düşman listesinde `kagit:<kimlik>` karakter kâğıdı boss (data/kagit-dusmanlar.json; sim yalnız ölçer); `--kural-surumu N` önce/sonra.",
+  "_aciklama": "Kuyruk 43: boss savaşları dengesi (npm run sim:boss). Her boss: senaryo (data/sim-senaryolar.json), parti seviyesi, Normal ve Kolay düşman listeleri. Hedef Normal %45–65, Kolay %70–85. Savaş motoru kuralı değişmez; yalnızca liste/sayı. BOSS-ESYA-KANCA: düşman listesinde `kagit:<kimlik>` karakter kâğıdı boss (data/kagit-dusmanlar.json; sim yalnız ölçer); `--kural-surumu N` önce/sonra. RENKLI-KADIM-DENGE: `renkli: true` satırlar SRD renkli/metalik ejderhalar (aile, evre 1–4; hedef Yavru ≥%70, Genç %65–70, Yetişkin %50–65, Kadim %30–50, hazırlıklı kol; eşlikçi yalnız aynı aileden; Kolay = yalnız ejderha; Serüven bu satırları boss senaryosu saymaz; DENGE.md).",
   "bosslar": [
     {
       "id": "beyaz-sehir",
@@ -1046,7 +1046,8 @@
       "senaryo": "orman",
       "seviye": 7,
       "normal": {
-        "young-green-dragon": 1
+        "young-green-dragon": 2,
+        "green-dragon-wyrmling": 2
       },
       "kolay": {
         "young-green-dragon": 1
@@ -1062,7 +1063,8 @@
       "senaryo": "orman",
       "seviye": 13,
       "normal": {
-        "adult-green-dragon": 1
+        "adult-green-dragon": 2,
+        "young-green-dragon": 1
       },
       "kolay": {
         "adult-green-dragon": 1
@@ -1078,7 +1080,9 @@
       "senaryo": "orman",
       "seviye": 20,
       "normal": {
-        "ancient-green-dragon": 1
+        "ancient-green-dragon": 1,
+        "adult-green-dragon": 2,
+        "young-green-dragon": 1
       },
       "kolay": {
         "ancient-green-dragon": 1
@@ -1159,7 +1163,7 @@
     {
       "id": "white-dragon-wyrmling",
       "ad": "Beyaz ejderha (Yavru, SRD)",
-      "senaryo": "k29-buzul-acik",
+      "senaryo": "k29-buzul-kamp",
       "seviye": 3,
       "normal": {
         "white-dragon-wyrmling": 1
@@ -1175,10 +1179,10 @@
     {
       "id": "young-white-dragon",
       "ad": "Beyaz ejderha (Genç, SRD)",
-      "senaryo": "k29-buzul-acik",
+      "senaryo": "k29-buzul-kamp",
       "seviye": 7,
       "normal": {
-        "young-white-dragon": 1
+        "young-white-dragon": 2
       },
       "kolay": {
         "young-white-dragon": 1
@@ -1191,10 +1195,11 @@
     {
       "id": "adult-white-dragon",
       "ad": "Beyaz ejderha (Yetişkin, SRD)",
-      "senaryo": "k29-buzul-acik",
+      "senaryo": "k29-buzul-kamp",
       "seviye": 13,
       "normal": {
-        "adult-white-dragon": 1
+        "adult-white-dragon": 1,
+        "young-white-dragon": 2
       },
       "kolay": {
         "adult-white-dragon": 1
@@ -1207,10 +1212,11 @@
     {
       "id": "ancient-white-dragon",
       "ad": "Beyaz ejderha (Kadim, SRD)",
-      "senaryo": "k29-buzul-acik",
+      "senaryo": "k29-buzul-kamp",
       "seviye": 20,
       "normal": {
-        "ancient-white-dragon": 1
+        "ancient-white-dragon": 1,
+        "adult-white-dragon": 2
       },
       "kolay": {
         "ancient-white-dragon": 1
@@ -1290,7 +1296,7 @@
     {
       "id": "bronze-dragon-wyrmling",
       "ad": "Bronz ejderha (Yavru, SRD)",
-      "senaryo": "k29-col-gemi-enkazi",
+      "senaryo": "k36-iskele",
       "seviye": 3,
       "normal": {
         "bronze-dragon-wyrmling": 1
