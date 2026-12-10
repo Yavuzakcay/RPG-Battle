@@ -9,7 +9,8 @@ import type { Monster } from '../data';
 
 /** Kollar; her biri baz değerin en çok ±%25'i (`gemTam3.test.ts` denetler). */
 export interface GemAyar { can?: number; hasar?: number; isabet?: number; dc?: number; ac?: number }
-export const GEM3 = data as unknown as { ayar: Record<string, GemAyar> };
+/** `gerekce`: ±%25'i aşan kol (`<kimlik>.<kol>`) ve gerekçesi. */
+export const GEM3 = data as unknown as { ayar: Record<string, GemAyar>; gerekce?: Record<string, string> };
 
 /** "XdY+Z" zarını k ile ölçekler (zar sayısı en az 1, sabit yuvarlanır); ayrıştırılamazsa aynen. */
 export function scaleDice(expr: string | undefined, k: number): string | undefined {

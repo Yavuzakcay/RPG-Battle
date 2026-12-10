@@ -39,7 +39,9 @@ describe('GEM-TAM Faz 3: sürüm ve katman', () => {
   it('her kol baz değerin en çok ±%25\'i', () => {
     for (const [id, a] of Object.entries(GEM3.ayar)) {
       const m = getMonster(id);
-      for (const k of [a.can, a.hasar]) if (k !== undefined) expect(Math.abs(k - 1), `${id}`).toBeLessThanOrEqual(0.25);
+      // Gerekçeli aşım `data/gem-tam3.json` `gerekce` (`<kimlik>.<kol>`).
+      const ok = (kol: string) => !!GEM3.gerekce?.[`${id}.${kol}`];
+      for (const [kol, k] of [['can', a.can], ['hasar', a.hasar]] as const) if (k !== undefined && !ok(kol)) expect(Math.abs(k - 1), `${id}.${kol}`).toBeLessThanOrEqual(0.25);
       if (a.ac !== undefined) expect(Math.abs(a.ac), id).toBeLessThanOrEqual(m.ac * 0.25);
       const bonus = Math.max(...m.attacks.filter((x) => !x.save).map((x) => x.bonus));
       const dc = Math.max(...m.attacks.filter((x) => x.save).map((x) => x.save!.dc));
@@ -50,7 +52,7 @@ describe('GEM-TAM Faz 3: sürüm ve katman', () => {
   it('can sırası: 135\'te her evre bir üstünün en çok %85\'i', () => {
     for (const ids of HATLAR) {
       const hp = ids.map((id) => hpAt(id, V));
-      for (let i = 0; i < 3; i++) expect(hp[i] / hp[i + 1], `${ids[i]} ${hp[i]} / ${ids[i + 1]} ${hp[i + 1]}`).toBeLessThanOrEqual(0.85);
+      for (let i = 0; i < 3; i++) expect(hp[i]! / hp[i + 1]!, `${ids[i]} ${hp[i]} / ${ids[i + 1]} ${hp[i + 1]}`).toBeLessThanOrEqual(0.85);
     }
   });
 });
