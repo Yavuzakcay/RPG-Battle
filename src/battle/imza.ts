@@ -38,7 +38,7 @@ import { isIncapacitated } from '../rules/conditions';
 import type { Ability } from '../rules/abilities';
 import type { CharacterSheet } from '../rules/stats';
 import { resourceLeft, type ActiveEffect, type BattleEvent, type BattleState, type Combatant, type ExtraDamage, type UsableFeature } from './types';
-import { hexToFt } from '../rules/hexScale';
+import { hexesWithin, hexToFt, type HexScaleSrc } from '../rules/hexScale';
 
 type Etki = Record<string, unknown> & { name: string; sure: number; sureEfsanevi?: number; icon?: string };
 export interface ImzaSpec {
@@ -132,7 +132,7 @@ export function withImza(state: BattleState): BattleState {
     const adds: ActiveEffect[] = pasifler(c).filter((p) => typeof p.etki.name === 'string' && !(old && p.k54) && v >= (p.surumMin ?? 0))
       .map((p) => {
         const out: Record<string, unknown> = { ...p.etki, id: `imza:${p.sinif}/${p.ozellik}`, name: p.etki.name as string, sourceId: c.id };
-        resolveAuras(out, c);
+        resolveAuras(out, c, state);
         // Görev KANCA-122 B3 (Dalgıç Basınca Alışkın): karanlık görüş yoksa 60 ft, varsa +30 ft.
         if (out.darkvisionPlus) { out.darkvision = darkvisionPlusFt(c, out.darkvisionPlus as { yoksa: number; varsa: number }); delete out.darkvisionPlus; }
         return out as unknown as ActiveEffect;
@@ -275,12 +275,16 @@ function makeEffect(e: Etki, id: string, actor: Combatant, state: BattleState, l
   if (typeof out.hitDie === 'string') out.hitDie = expr(out.hitDie, actor);
   if (out.dice && typeof (out.dice as { die: string }).die === 'string') out.dice = { ...(out.dice as object), die: expr((out.dice as { die: string }).die, actor) };
   if (typeof out.tempHp === 'string') out.tempHp = num(out.tempHp, actor);
-  resolveAuras(out, actor);
+  resolveAuras(out, actor, state);
   return out as unknown as ActiveEffect;
 }
-/** Kuyruk K54: aura miktarları belirteçle ($wis, $cha…; en az 1). */
-function resolveAuras(out: Record<string, unknown>, actor: Combatant): void {
-  if (Array.isArray(out.auras)) out.auras = (out.auras as Array<Record<string, unknown>>).map((a) => {
+/**
+ * Kuyruk K54: aura miktarları belirteçle ($wis, $cha…; en az 1). Görev V2-HARITA B2: veride yarıçap ft (`radiusFt`); savaşçının
+ * auralarına altıgen yarıçap (`radius` = ⌊ft / hexFeet⌋; 5 ft ızgarada eski değer) yazılır.
+ */
+function resolveAuras(out: Record<string, unknown>, actor: Combatant, state: HexScaleSrc): void {
+  if (Array.isArray(out.auras)) out.auras = (out.auras as Array<Record<string, unknown>>).map((a0) => {
+    const a = Object.fromEntries(Object.entries(a0).map(([k, v]) => (k === 'radiusFt' && typeof v === 'number' ? ['radius', hexesWithin(v, state)] : [k, v])));
     const e = a.effect as Record<string, unknown>;
     return { ...a, effect: { ...e, ...(typeof e.amount === 'string' ? { amount: Math.max(1, num(e.amount, actor)) } : {}), ...(typeof e.dice === 'string' ? { dice: expr(e.dice, actor) } : {}) },
       ...(a.save && (a.save as { dcAb?: Ability[] }).dcAb ? { save: { ability: (a.save as { ability: Ability }).ability, dc: imzaDc(actor, (a.save as { dcAb: Ability[] }).dcAb) } } : {}) };

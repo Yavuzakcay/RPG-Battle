@@ -1,12 +1,12 @@
 {
- "_not": "Görev KATALOG-GUC-TAM (kural sürümü 109): KATALOG-SIGMAYAN.md güçlerinin verisi, canavar kimliğine göre (src/battle/katalog109Types.ts K109Monster). 108 ve altında okunmaz. Elle düzenlenir; aura yarıçapı altıgen (5 ft). Kaynak harita/belgeler/KATALOG-F2-OZELLIKLER.md, KATALOG-F-TASARIM.md.",
+ "_not": "Görev KATALOG-GUC-TAM (kural sürümü 109): KATALOG-SIGMAYAN.md güçlerinin verisi, canavar kimliğine göre (src/battle/katalog109Types.ts K109Monster). 108 ve altında okunmaz. Elle düzenlenir; aura ve bağlı alan yarıçapı ft (`radiusFt`; savaşta ⌊ft / hexFeet⌋ altıgen, Görev V2-HARITA B2). Kaynak harita/belgeler/KATALOG-F2-OZELLIKLER.md, KATALOG-F-TASARIM.md.",
  "canavarlar": {
   "titan-of-nightmare": {
    "auralar": [
     {
      "id": "non-euclidean",
      "name": "Non-Euclidean Aura",
-     "radius": 12,
+     "radiusFt": 60,
      "filter": "enemies",
      "trigger": "turnStart",
      "save": {
@@ -38,7 +38,7 @@
     {
      "id": "non-euclidean",
      "name": "Non-Euclidean Aura",
-     "radius": 12,
+     "radiusFt": 60,
      "filter": "enemies",
      "trigger": "enter",
      "save": {
@@ -73,7 +73,7 @@
      {
       "id": "non-euclidean",
       "name": "Non-Euclidean Aura",
-      "radius": 18,
+      "radiusFt": 90,
       "filter": "enemies",
       "trigger": "turnStart",
       "save": {
@@ -105,7 +105,7 @@
      {
       "id": "non-euclidean",
       "name": "Non-Euclidean Aura",
-      "radius": 18,
+      "radiusFt": 90,
       "filter": "enemies",
       "trigger": "enter",
       "save": {
@@ -137,7 +137,7 @@
      {
       "id": "sleeper-pull",
       "name": "The Sleeper Awakens",
-      "radius": 18,
+      "radiusFt": 90,
       "filter": "enemies",
       "trigger": "turnStart",
       "save": {
@@ -273,7 +273,7 @@
     {
      "id": "dread-tide",
      "name": "Dread Tide",
-     "radius": 6,
+     "radiusFt": 30,
      "filter": "enemies",
      "trigger": "turnStart",
      "save": {
@@ -301,7 +301,7 @@
     {
      "id": "dread-tide",
      "name": "Dread Tide",
-     "radius": 6,
+     "radiusFt": 30,
      "filter": "enemies",
      "trigger": "enter",
      "save": {
@@ -360,7 +360,7 @@
     {
      "id": "dread-tide",
      "name": "Dread Tide",
-     "radius": 6,
+     "radiusFt": 30,
      "filter": "enemies",
      "trigger": "turnStart",
      "save": {
@@ -388,7 +388,7 @@
     {
      "id": "dread-tide",
      "name": "Dread Tide",
-     "radius": 6,
+     "radiusFt": 30,
      "filter": "enemies",
      "trigger": "enter",
      "save": {
@@ -482,7 +482,7 @@
     {
      "id": "halo-cleanse",
      "name": "Halo That Burns Veil and Sleep",
-     "radius": 8,
+     "radiusFt": 40,
      "filter": "allies",
      "trigger": "turnStart",
      "effect": {
@@ -497,7 +497,7 @@
     {
      "id": "halo-reveal",
      "name": "Halo That Burns Veil and Sleep",
-     "radius": 8,
+     "radiusFt": 40,
      "filter": "enemies",
      "trigger": "turnStart",
      "effect": {
@@ -511,7 +511,7 @@
     {
      "id": "halo-reveal",
      "name": "Halo That Burns Veil and Sleep",
-     "radius": 8,
+     "radiusFt": 40,
      "filter": "enemies",
      "trigger": "enter",
      "effect": {
@@ -673,7 +673,7 @@
     {
      "id": "halo-cleanse",
      "name": "Halo That Burns Veil and Sleep",
-     "radius": 8,
+     "radiusFt": 40,
      "filter": "allies",
      "trigger": "turnStart",
      "effect": {
@@ -688,7 +688,7 @@
     {
      "id": "halo-reveal",
      "name": "Halo That Burns Veil and Sleep",
-     "radius": 8,
+     "radiusFt": 40,
      "filter": "enemies",
      "trigger": "turnStart",
      "effect": {
@@ -702,7 +702,7 @@
     {
      "id": "halo-reveal",
      "name": "Halo That Burns Veil and Sleep",
-     "radius": 8,
+     "radiusFt": 40,
      "filter": "enemies",
      "trigger": "enter",
      "effect": {
@@ -864,7 +864,7 @@
     {
      "id": "ten-seals-save",
      "name": "Ten Seals Core",
-     "radius": 60,
+     "radiusFt": 300,
      "filter": "allies",
      "trigger": "passive",
      "effect": {
@@ -876,7 +876,7 @@
     {
      "id": "ten-seals-mind",
      "name": "Ten Seals Core",
-     "radius": 60,
+     "radiusFt": 300,
      "filter": "allies",
      "trigger": "passive",
      "effect": {
@@ -891,7 +891,7 @@
     {
      "id": "ten-seals-hp",
      "name": "Ten Seals Core",
-     "radius": 60,
+     "radiusFt": 300,
      "filter": "allies",
      "trigger": "turnStart",
      "effect": {
@@ -983,7 +983,7 @@
    "bagliAlanlar": [
     {
      "name": "Kıta Ölçeği",
-     "radius": 2,
+     "radiusFt": 10,
      "spec": {
       "difficult": 2,
       "difficultFor": "enemies",
@@ -1006,7 +1006,7 @@
     {
      "id": "ten-seals-save",
      "name": "Ten Seals Core",
-     "radius": 60,
+     "radiusFt": 300,
      "filter": "allies",
      "trigger": "passive",
      "effect": {
@@ -1018,7 +1018,7 @@
     {
      "id": "ten-seals-mind",
      "name": "Ten Seals Core",
-     "radius": 60,
+     "radiusFt": 300,
      "filter": "allies",
      "trigger": "passive",
      "effect": {
@@ -1033,7 +1033,7 @@
     {
      "id": "ten-seals-hp",
      "name": "Ten Seals Core",
-     "radius": 60,
+     "radiusFt": 300,
      "filter": "allies",
      "trigger": "turnStart",
      "effect": {
@@ -1125,7 +1125,7 @@
    "bagliAlanlar": [
     {
      "name": "Kıta Ölçeği",
-     "radius": 2,
+     "radiusFt": 10,
      "spec": {
       "difficult": 2,
       "difficultFor": "enemies",
@@ -1148,7 +1148,7 @@
     {
      "id": "attr20-cha",
      "name": "Attribute 20 Lock (CHA)",
-     "radius": 12,
+     "radiusFt": 60,
      "filter": "allies",
      "trigger": "passive",
      "effect": {
@@ -1178,7 +1178,7 @@
     {
      "id": "attr20-cha",
      "name": "Attribute 20 Lock (CHA)",
-     "radius": 12,
+     "radiusFt": 60,
      "filter": "allies",
      "trigger": "passive",
      "effect": {
@@ -1208,7 +1208,7 @@
     {
      "id": "attr20-int",
      "name": "Attribute 20 Lock (INT)",
-     "radius": 12,
+     "radiusFt": 60,
      "filter": "enemies",
      "trigger": "turnStart",
      "effect": {
@@ -1257,7 +1257,7 @@
     {
      "id": "attr20-int",
      "name": "Attribute 20 Lock (INT)",
-     "radius": 12,
+     "radiusFt": 60,
      "filter": "enemies",
      "trigger": "turnStart",
      "effect": {
@@ -1425,7 +1425,7 @@
      {
       "id": "ember-heat",
       "name": "Kor Sıcağı",
-      "radius": 3,
+      "radiusFt": 15,
       "filter": "enemies",
       "trigger": "turnStart",
       "effect": {
@@ -1454,7 +1454,7 @@
       {
        "id": "ember-heat",
        "name": "Kor Sıcağı",
-       "radius": 3,
+       "radiusFt": 15,
        "filter": "enemies",
        "trigger": "turnStart",
        "effect": {
@@ -1524,7 +1524,7 @@
      {
       "id": "cremation-halve",
       "name": "Krematoryum Gölgesi",
-      "radius": 2,
+      "radiusFt": 10,
       "filter": "enemies",
       "trigger": "passive",
       "effect": {
@@ -1620,7 +1620,7 @@
      {
       "id": "bell-quake",
       "name": "Çan Sarsıntısı",
-      "radius": 2,
+      "radiusFt": 10,
       "filter": "enemies",
       "trigger": "turnStart",
       "save": {
@@ -1673,7 +1673,7 @@
      {
       "id": "void-gravity",
       "name": "Boşluk Çekimi",
-      "radius": 12,
+      "radiusFt": 60,
       "filter": "enemies",
       "trigger": "turnStart",
       "save": {
@@ -1699,7 +1699,7 @@
       {
        "id": "void-gravity",
        "name": "Boşluk Çekimi",
-       "radius": 12,
+       "radiusFt": 60,
        "filter": "enemies",
        "trigger": "turnStart",
        "save": {
@@ -1811,7 +1811,7 @@
     {
      "id": "armors-betrayal",
      "name": "Armor's Betrayal",
-     "radius": 12,
+     "radiusFt": 60,
      "filter": "enemies",
      "trigger": "turnStart",
      "save": {
@@ -2229,7 +2229,7 @@
      {
       "id": "sun-glare",
       "name": "Kör Güneş",
-      "radius": 3,
+      "radiusFt": 15,
       "filter": "enemies",
       "trigger": "turnStart",
       "save": {
@@ -2262,7 +2262,7 @@
       {
        "id": "sun-glare",
        "name": "Kör Güneş",
-       "radius": 3,
+       "radiusFt": 15,
        "filter": "enemies",
        "trigger": "turnStart",
        "save": {
@@ -2336,7 +2336,7 @@
      {
       "id": "whisper-dread",
       "name": "Vesvese",
-      "radius": 12,
+      "radiusFt": 60,
       "filter": "enemies",
       "trigger": "turnStart",
       "save": {
@@ -2361,7 +2361,7 @@
       {
        "id": "whisper-dread",
        "name": "Vesvese",
-       "radius": 12,
+       "radiusFt": 60,
        "filter": "enemies",
        "trigger": "ownerTurnStart",
        "save": {
@@ -2481,7 +2481,7 @@
     {
      "id": "maelstrom",
      "name": "Maelstrom",
-     "radius": 6,
+     "radiusFt": 30,
      "filter": "enemies",
      "trigger": "turnStart",
      "save": {
@@ -2513,7 +2513,7 @@
    "bagliAlanlar": [
     {
      "name": "Tangled Roots",
-     "radius": 2,
+     "radiusFt": 10,
      "spec": {
       "difficult": 2,
       "difficultFor": "enemies",
@@ -2532,7 +2532,7 @@
     {
      "id": "nisyan-song",
      "name": "Song of Oblivion",
-     "radius": 12,
+     "radiusFt": 60,
      "filter": "enemies",
      "trigger": "turnStart",
      "save": {

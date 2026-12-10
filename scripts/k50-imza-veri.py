@@ -146,9 +146,9 @@ act(s, 'spores', seviye=7, tur='bonus', kaynak=URUN, maliyet=2, hedef='adjEnemie
     not_='"En az bir Mantar" koşulu yok (ürün türü ayrımı tutulmaz; tek sayaç).')
 act(s, 'one-with-web', seviye=15, tur='action', kaynak={'id': 'imzaAglaBir', 'sayi': 1, 'yenilenme': 'long'}, hedef='self', ad='Ağla Bir', yz='aglaBir', k122=True,
     kendiEtki={'name': 'Ağla Bir', 'sure': 10, 'icon': '🍄', 'auras': [
-        {'id': 'agla-bir', 'name': 'Ağla Bir', 'radius': 3, 'filter': 'enemies', 'trigger': 'turnStart', 'save': {'ability': 'con', 'dcAb': ['wis']}, 'cesaret': 0,
+        {'id': 'agla-bir', 'name': 'Ağla Bir', 'radiusFt': 15, 'filter': 'enemies', 'trigger': 'turnStart', 'save': {'ability': 'con', 'dcAb': ['wis']}, 'cesaret': 0,
          'effect': {'kind': 'effect', 'rounds': 1, 'dice': '2d6', 'type': 'poison', 'effect': {'name': 'Ağla Bir', 'grants': ['Poisoned'], 'icon': '🍄'}}},
-        {'id': 'agla-bir-sifa', 'name': 'Ağla Bir', 'radius': 3, 'filter': 'allies', 'trigger': 'turnStart', 'effect': {'kind': 'heal', 'dice': '1d8'}}]},
+        {'id': 'agla-bir-sifa', 'name': 'Ağla Bir', 'radiusFt': 15, 'filter': 'allies', 'trigger': 'turnStart', 'effect': {'kind': 'heal', 'dice': '1d8'}}]},
     not_='15 ft aura 10 tur seninle yürür; tur başı düşmana CON kurtulması (Cesaret yok), dostlara 1d8 iyileşme (sen dahil).')
 pas(s, 'spore-hardened', 7, {'name': 'Mantar Kanı', 'immune': ['Poisoned'], 'immuneDamage': ['poison'], 'icon': '🍄'})
 pas(s, 'defensive-spores', 7, {'savunmaSporu': {'kaynak': 'imzaUrun', 'maliyet': 1, 'save': 'con', 'dc': ['wis'], 'durum': 'Poisoned', 'sure': 1}},
@@ -220,15 +220,15 @@ act(s, 'call', seviye=18, tur='action', kaynak={'id': 'imzaCagri', 'sayi': 1, 'y
 # Sürüm 27+: seninle hareket eden aura (K53 auraCore): tur başı WIS (başarısızsa Uykulu + 2d10 zihin), Ömür Elinde (can yenileyemez, ölüm save dezavantajı).
 act(s, 'call-aura', seviye=18, tur='action', kaynak={'id': 'imzaCagri', 'sayi': 1, 'yenilenme': 'long'}, hedef='self', ad='Dunganga Çağrısı', ozellikAdi='call', yz='cagri', k54b=True,
     kendiEtki={'name': 'Dunganga Çağrısı', 'sure': 10, 'icon': '🌑', 'auras': [
-        {'id': 'dunganga-cagri', 'name': 'Dunganga Çağrısı', 'radius': 6, 'filter': 'enemies', 'trigger': 'turnStart', 'save': {'ability': 'wis', 'dcAb': ['cha']}, 'cesaret': 10,
+        {'id': 'dunganga-cagri', 'name': 'Dunganga Çağrısı', 'radiusFt': 30, 'filter': 'enemies', 'trigger': 'turnStart', 'save': {'ability': 'wis', 'dcAb': ['cha']}, 'cesaret': 10,
          'effect': {'kind': 'effect', 'rounds': 1, 'dice': '2d10', 'type': 'psychic', 'effect': {'name': 'Uykulu', 'speedMult': 0.5, 'attackDis': {}, 'icon': '💤'}}},
-        {'id': 'omur-elinde', 'name': 'Ömür Elinde', 'radius': 6, 'filter': 'enemies', 'trigger': 'passive', 'effect': {'kind': 'noHeal'}},
-        {'id': 'omur-elinde-olum', 'name': 'Ömür Elinde', 'radius': 6, 'filter': 'enemies', 'trigger': 'passive', 'effect': {'kind': 'deathSaveDis'}}]},
+        {'id': 'omur-elinde', 'name': 'Ömür Elinde', 'radiusFt': 30, 'filter': 'enemies', 'trigger': 'passive', 'effect': {'kind': 'noHeal'}},
+        {'id': 'omur-elinde-olum', 'name': 'Ömür Elinde', 'radiusFt': 30, 'filter': 'enemies', 'trigger': 'passive', 'effect': {'kind': 'deathSaveDis'}}]},
     not_='30 ft aura 10 tur seninle hareket eder; Cesaret: kurtulan düşman 10 tur bağışık.')
 pas(s, 'lullaby-blood', 3, {'alwaysPrepared': {'3': ['Sleep', 'Bane', 'Invisibility', 'Darkness', 'Fear', 'Hypnotic Pattern'], '7': ['Phantasmal Killer', 'Confusion'], '9': ['Dream', 'Modify Memory']}})
 pas(s, 'nightmare', 14, {'name': 'Kâbus', 'immune': ['Frightened', 'Charmed', 'Unconscious'], 'icon': '🌙'}, 'Sürüm 27+: korkan düşmana tur başı hasar (Kâbus: Korku).')
 pas(s, 'nightmare-dread', 14, {'name': 'Kâbus: Korku', 'icon': '🌙', 'auras': [
-    {'id': 'kabus', 'name': 'Kâbus', 'radius': 99, 'filter': 'enemies', 'trigger': 'turnStart', 'requires': 'Frightened', 'effect': {'kind': 'damage', 'dice': '1d10+$cha', 'type': 'psychic'}}]},
+    {'id': 'kabus', 'name': 'Kâbus', 'radiusFt': 495, 'filter': 'enemies', 'trigger': 'turnStart', 'requires': 'Frightened', 'effect': {'kind': 'damage', 'dice': '1d10+$cha', 'type': 'psychic'}}]},
     'Frightened düşman kendi turunun başında 1d10 + CHA zihin hasarı (harita genelinde).', k54b=True)
 
 # ---------------- Warlock: Astrolog ----------------
@@ -364,8 +364,8 @@ act(s, 'final-lesson', seviye=17, tur='action', kaynak={'id': 'imzaSonDers', 'sa
     etki={'name': 'Son Ders', 'sure': 10, 'dice': {'die': '$wis', 'sign': 1, 'on': ['save']}, 'icon': '🍃'}, ad='Son Ders',
     # Kuyruk K54 (sürüm 25): alan Monk'la hareket eden aura (K53 auraCore): dostlara WIS kadar save, tur başı +1 Motivasyon.
     etki25={'name': 'Son Ders', 'sure': 10, 'icon': '🍃', 'auras': [
-        {'id': 'son-ders-save', 'name': 'Son Ders', 'radius': 6, 'filter': 'allies', 'trigger': 'passive', 'effect': {'kind': 'saveBonus', 'amount': '$wis'}},
-        {'id': 'son-ders-moral', 'name': 'Son Ders', 'radius': 6, 'filter': 'allies', 'trigger': 'turnStart', 'effect': {'kind': 'moral', 'amount': 1}}]},
+        {'id': 'son-ders-save', 'name': 'Son Ders', 'radiusFt': 30, 'filter': 'allies', 'trigger': 'passive', 'effect': {'kind': 'saveBonus', 'amount': '$wis'}},
+        {'id': 'son-ders-moral', 'name': 'Son Ders', 'radiusFt': 30, 'filter': 'allies', 'trigger': 'turnStart', 'effect': {'kind': 'moral', 'amount': 1}}]},
     not_='Sürüm 25+: alan seninle hareket eder (aura); fırsat saldırısı dezavantajı yok.')
 pas(s, 'nimble-elder', 11, {'name': 'Çevik Yaşlı', 'speedFt': 10, 'noProvoke': True, 'icon': '🍃'}, 'Fırsat saldırısı muafiyeti sürüm 25+ (Disengage gibi); Yönlendir yok.')
 
@@ -389,8 +389,8 @@ pas(s, 'just-in-time', 3, {'tamZamaninda': {'menzilFt': 15, 'kaynak': 'channelDi
 pas(s, 'sense-of-need', 3, {'muhtac': {'menzilFt': 120, 'moral': 1}},
     '120 ft içindeki 0 HP ya da Çökmüş dostlar haritada işaretli; Elle Şifa ile iyileştirilen Çökmüş dost 1 Motivasyon kazanır (Moral tam modu).', k54=True)
 pas(s, 'aura-hard-times', 7, {'name': 'Dar Gün Aurası', 'icon': '🕊', 'auras': [
-    {'id': 'dar-gun', 'name': 'Dar Gün Aurası', 'radius': 2, 'filter': 'allies', 'trigger': 'passive', 'effect': {'kind': 'deathSaveAdv', 'belowHalf': True}},
-    {'id': 'dar-gun-can', 'name': 'Dar Gün Aurası', 'radius': 2, 'filter': 'allies', 'trigger': 'turnStart', 'effect': {'kind': 'tempHp', 'amount': '$cha', 'belowHalf': True}}]},
+    {'id': 'dar-gun', 'name': 'Dar Gün Aurası', 'radiusFt': 10, 'filter': 'allies', 'trigger': 'passive', 'effect': {'kind': 'deathSaveAdv', 'belowHalf': True}},
+    {'id': 'dar-gun-can', 'name': 'Dar Gün Aurası', 'radiusFt': 10, 'filter': 'allies', 'trigger': 'turnStart', 'effect': {'kind': 'tempHp', 'amount': '$cha', 'belowHalf': True}}]},
     '10 ft aura (K53 auraCore): yarı canın altındaki dostlara ölüm save avantajı ve tur başı CHA (en az 1) geçici can.', k54=True)
 pas(s, 'miracle-in-time', 15, {'mucize': {'menzilFt': 120, 'kaynak': 'imzaMucize', 'pay': 0.5, 'tavanSeviye': 3}, 'kaynak': {'id': 'imzaMucize', 'sayi': 1, 'yenilenme': 'long'}},
     'Tepki: 120 ft içindeki dost saldırıyla 0 HP\'ye düşünce yanına ışınlanıp 1 HP\'de tutarsın (Motivasyon tam); hasarın yarısı sana (en çok seviye × 3). Yalnız saldırı hasarında.', k54=True)

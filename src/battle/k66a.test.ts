@@ -36,7 +36,7 @@ const COL8 = 4;
 
 describe('K66a veri ve sürüm', () => {
   it('sürüm 50\'de yarık verisi (1d6, 1d10 × 10 ft, 2 altıgen); 49\'da yok', () => {
-    expect(mechanicsAt(setup(), SP()).zone?.fissures).toMatchObject({ count: '1d6', depthDie: '1d10', depthStepFt: 10, widthHexes: 2 });
+    expect(mechanicsAt(setup(), SP()).zone?.fissures).toMatchObject({ count: '1d6', depthDie: '1d10', depthStepFt: 10, widthFt: 10 });
     expect(mechanicsAt(setup(49), SP()).zone?.fissures).toBeUndefined();
   });
   it('dökümde 1d6 atılır, alana yazılır, günlükte; sürüm 49\'da yarık hakkı yok ve yerleştirme reddedilir', () => {

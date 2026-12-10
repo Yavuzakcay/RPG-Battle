@@ -40,7 +40,7 @@ import { binekMb2On } from './binekMb2Surum';
 import { mountRuleOf } from './riderCore';
 import { srdKayit } from './srdD1';
 import { lateSummonEvents } from './monsterSetup';
-import { ftToHex, hexToFt, adjacentFt, adjacentHexes } from '../rules/hexScale';
+import { ftToHex, hexToFt, hexesWithin, adjacentFt, adjacentHexes } from '../rules/hexScale';
 
 type CastCommand = Extract<Command, { type: 'cast_spell' }>;
 
@@ -118,8 +118,8 @@ export interface SummonDef {
   forms?: string[];
   /** Görev B2: dokunulamaz (hedef alınmaz, alanlardan etkilenmez; Flaming Sphere, ruh sürüsü). */
   intangible?: boolean;
-  /** Görev B2: yaratıkla yürüyen büyü alanı (`mechanics.zone`), yarıçap (altıgen). */
-  zoneRadius?: number;
+  /** Görev B2: yaratıkla yürüyen büyü alanı (`mechanics.zone`), yarıçap (ft; Görev V2-HARITA B2: alanda ⌊ft / hexFeet⌋ altıgen). */
+  zoneRadiusFt?: number;
   /** Görev B2: yaratık sayısı: base + perLevel × (slot − büyü seviyesi) (Animate Dead: 1 + 2). */
   count?: { base: number; perLevel: number; fromMod?: boolean };
   /**
@@ -350,8 +350,8 @@ export function executeSummon(state: BattleState, actor: Combatant, cmd: CastCom
       const fx = handEffectEvents(cur, actor, cur.combatants[ev.combatant.id] as Combatant, cmd.choice as HandEffect, cmd.targetId, rng);
       if (typeof fx !== 'string') { events.push(...fx); cur = applyEvents(cur, fx); }
     }
-    if (def.zoneRadius !== undefined && spell.mechanics.zone && ev.type === 'summoned') {
-      const zone = anchoredZoneEvent(cur, actor, spell, ev.combatant.id, def.zoneRadius, level, def.choice?.kind === 'damageType' ? choice : undefined);
+    if (def.zoneRadiusFt !== undefined && spell.mechanics.zone && ev.type === 'summoned') {
+      const zone = anchoredZoneEvent(cur, actor, spell, ev.combatant.id, hexesWithin(def.zoneRadiusFt, cur), level, def.choice?.kind === 'damageType' ? choice : undefined);
       events.push(zone);
       cur = applyEvents(cur, [zone]);
     }

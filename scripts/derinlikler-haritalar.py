@@ -48,7 +48,7 @@ def snap(T,pts,taken):
     out.append((c,r)); taken.add((c,r))
   return out
 TRAP={"id":"trap","hidden":True,"perceptionDc":13,"save":"DEX","dc":13,"damage":"2d6","damageType":"piercing","once":True}
-DARK={"id":"darkness","optional":True,"unlitSightHexes":3,"darkvisionHexes":12,"lightRadiusHexes":4,"lights":[],"unseenTargetsUntargetable":True,"unseenAttackerAdvantage":True}
+DARK={"id":"darkness","optional":True,"unlitSightFt":15,"darkvisionFt":60,"lightRadiusFt":20,"lights":[],"unseenTargetsUntargetable":True,"unseenAttackerAdvantage":True}
 LAVA=[{"id":"lavaEdge","save":None,"damage":"1d6","damageType":"fire","when":"startOfOwnTurn","requires":["adjacentToLava"],"note":"Lava bitişik altıgende tur başında 1d6 ateş (Volkan kuralı)."}]
 def write(ad,name,nameEn,size,env,players,enemies,objects,goals,note,rules,effects,surfaces=None,zoneNote="Kuyruk 21 D2: başlangıçlar sefer tasarımındaki girişlerden."):
   T=finish(zemin(ad,size),players[0])

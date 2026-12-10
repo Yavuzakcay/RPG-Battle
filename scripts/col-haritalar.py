@@ -26,7 +26,7 @@ def reach(T, start):
   return seen
 
 HEAT = {"id": "heat", "save": "CON", "dc": 12, "damage": "1d4", "damageType": "fire", "when": "endOfOwnTurn", "requires": ["heavyArmor", "notInShade"]}
-NIGHT = lambda lights: {"id": "night", "lights": lights, "lightRadiusHexes": 2, "passivePerceptionPenalty": 5, "hideAdvantage": True,
+NIGHT = lambda lights: {"id": "night", "lights": lights, "lightRadiusFt": 10, "passivePerceptionPenalty": 5, "hideAdvantage": True,
   "note": "Gece: yalnızca ışık kaynaklarının çevresi aydınlık. Işıksız altıgende gizlenene karşı karanlık görüşü olmayan gözcünün pasif Algısı −5, Gizlen zarı avantajlı."}
 HIDE = {"terrain": {".": 0, "d": 2, "g": 2}, "adjacentTo": {"r": 0, "k": 0, "x": 0, "c": 0, "a": 0}, "cover": {".": "sand", "d": "sand", "g": "leaves"},
   "note": "Çöl: açık kumda kuma gömülerek, kum tepesinde (d) ve çalılıkta (g) daha kolay; kaya, sütun, sandık ve ağaç dibinde gizlenilir."}

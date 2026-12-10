@@ -3,7 +3,8 @@
  * (`mounted.ts`'i içe aktarmak döngü kenarı eklerdi). Yalnız veri, tür ve sürüm sabiti içe aktarır.
  */
 import { distance, isInside, neighbors, sameHex, type Offset } from '../rules/hex';
-import { footprint } from '../rules/footprint';
+import { footprint, isMultiSize } from '../rules/footprint';
+import { hexFeetOf } from '../rules/hexScale';
 import rules from '../../data/s2-kurallar.json';
 import { binekMb3On, binekMb4On, binekOn } from './binekSurum';
 import type { BattleState, Combatant, MountRule } from './types';
@@ -71,7 +72,7 @@ export function fallOffSpot(state: Pick<BattleState, 'combatants' | 'map'> & Par
 
 // --- Kuyruk MB4 (kural sürümü 72; çok altıgen açıkken) ---------------------------------------------------------------
 
-type MhState = Pick<BattleState, 'combatants'> & Partial<Pick<BattleState, 'kuralSurumu' | 'multiHex' | 'multiHexMax' | 'map'>>;
+type MhState = Pick<BattleState, 'combatants'> & Partial<Pick<BattleState, 'kuralSurumu' | 'multiHex' | 'multiHexMax' | 'map' | 'hexFeet'>>;
 
 /**
  * Yaprak ayak izi (`body.ts` `bodyAt` ile aynı şekil; döngü açmamak için kopya): çok altıgen açıkken Large/Huge/Gargantuan
@@ -79,9 +80,9 @@ type MhState = Pick<BattleState, 'combatants'> & Partial<Pick<BattleState, 'kura
  */
 export function leafBody(state: MhState, c: Pick<Combatant, 'size' | 'pos'> & { riding?: string }, at: Offset | null = c.pos): Offset[] {
   if (!at) return [];
-  if (!state.multiHex || (c.size !== 'L' && c.size !== 'H' && c.size !== 'G')) return [at];
+  if (!state.multiHex || !isMultiSize(c.size, hexFeetOf(state))) return [at];
   if (c.riding && binekMb4On(state) && riderOnMount(state, c as Combatant)) return [at];
-  return footprint(at, c.size === 'G' && state.multiHexMax === 'H' ? 'H' : c.size);
+  return footprint(at, c.size === 'G' && state.multiHexMax === 'H' ? 'H' : c.size, hexFeetOf(state));
 }
 
 /** Altıgen yaşayan bir yaratığın gövdesinde mi (bineğin üstündeki binici kaplamaz). */

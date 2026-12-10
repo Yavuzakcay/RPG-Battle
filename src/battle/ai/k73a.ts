@@ -27,7 +27,7 @@ export const K73A_VERSION = 62;
 export const k73aOn = (s: Pick<BattleState, 'kuralSurumu'>): boolean => (s.kuralSurumu ?? 1) >= K73A_VERSION;
 
 /** Parametreler (`data/yapay-zeka.json` `k73a`). */
-export const K73A = (aiData as unknown as { k73a: { konsantrasyonUstFt: number; inisCanOrani: number; yuksekZeminPuan: number; surBasari: number; surMesafe: number } }).k73a;
+export const K73A = (aiData as unknown as { k73a: { konsantrasyonUstFt: number; inisCanOrani: number; yuksekZeminPuan: number; surBasari: number; surMesafeFt: number } }).k73a;
 
 // ------------------------------------------------------------------ yaklaşma (yol mesafesi)
 

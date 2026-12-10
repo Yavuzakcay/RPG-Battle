@@ -13,10 +13,12 @@ import { mechanicsAt } from './spellVersion';
 import { ruleVersion } from './ruleVersion';
 import { spells, type Spell } from '../data';
 import type { BattleEvent, BattleState, Combatant, SpellZone } from './types';
-import { hexToFt } from '../rules/hexScale';
+import { hexToFt, withinFt } from '../rules/hexScale';
 
-/** Işıklar arası bağ: "within 20 feet of another light" (4 altıgen). */
-export const DANCE_LINK_HEXES = 4;
+/** Işıklar arası bağ: "within 20 feet of another light" (ft; altıgene `withinFt` ile, 5 ft ızgarada 4 altıgen). */
+export const DANCE_LINK_FT = 20;
+/** İki ışık bağ mesafesinde mi (`DANCE_LINK_FT` içinde). */
+export const danceLinked = (a: Offset, b: Offset, state: Pick<BattleState, 'hexFeet'> | null): boolean => withinFt(distance(a, b), DANCE_LINK_FT, state);
 export const DANCE_COMBINED = 'birlesik';
 
 const sizeOf = (state: BattleState) => ({ cols: state.map?.tiles[0]?.length ?? 0, rows: state.map?.tiles.length ?? 0 });
@@ -43,8 +45,8 @@ export function danceProblem(state: BattleState, actor: Combatant, spell: Spell,
     if (!actor.pos || hexToFt(distance(actor.pos, p), state) > spell.rangeFt) return `${spell.name}: ışık menzil dışında (${spell.rangeFt} ft).`;
   }
   if (points.length > 1) {
-    const loose = points.find((p) => !points.some((q) => !sameHex(p, q) && distance(p, q) <= DANCE_LINK_HEXES));
-    if (loose) return `${spell.name}: her ışık başka bir ışığın ${hexToFt(DANCE_LINK_HEXES, state)} ft içinde olmalı.`;
+    const loose = points.find((p) => !points.some((q) => !sameHex(p, q) && danceLinked(p, q, state)));
+    if (loose) return `${spell.name}: her ışık başka bir ışığın ${DANCE_LINK_FT} ft içinde olmalı.`;
   }
   return null;
 }
@@ -55,8 +57,8 @@ export function danceAddProblem(state: BattleState, actor: Combatant, spell: Spe
   if (points.length >= max) return combined ? `${spell.name}: birleşik biçim tek ışıktır.` : `${spell.name}: en çok ${max} ışık.`;
   const why = danceProblem(state, actor, spell, [...points, h], combined);
   // Bağ kuralı: yeni nokta seçilmişlerden birine 20 ft içinde değilse hemen söylenir (ilk nokta serbest).
-  return why && !why.includes(`${hexToFt(DANCE_LINK_HEXES, state)} ft`) ? why
-    : points.length && !points.some((q) => distance(q, h) <= DANCE_LINK_HEXES) ? `${spell.name}: her ışık başka bir ışığın ${hexToFt(DANCE_LINK_HEXES, state)} ft içinde olmalı.` : null;
+  return why && !why.includes(`${DANCE_LINK_FT} ft`) ? why
+    : points.length && !points.some((q) => danceLinked(q, h, state)) ? `${spell.name}: her ışık başka bir ışığın ${DANCE_LINK_FT} ft içinde olmalı.` : null;
 }
 
 /**

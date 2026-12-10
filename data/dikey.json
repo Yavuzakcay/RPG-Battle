@@ -89,7 +89,7 @@
     "ucusUstFt": 60
   },
   "yuksekZemin": {
-    "not": "Kuyruk K71d (kural sürümü 59+; K71-PLAN K8; ⚠ SRD'de yüksek zemin yok, Game Master `heightCombat` ev kuralı): yalnız katmanlı haritada ve iki uç yerdeyken (irtifa 0; havadaki uçan, duvardaki tırmanan, yarıktaki sayılmaz). Mutlak zemin farkı ≥ `avantajFt` ise yüksekteki avantajlı, alçaktaki dezavantajlı; ≥ `menzilEkiFt` ise menzilli saldırının normal menzili `heightCombat.rangeBonusHexes` altıgen uzar.",
+    "not": "Kuyruk K71d (kural sürümü 59+; K71-PLAN K8; ⚠ SRD'de yüksek zemin yok, Game Master `heightCombat` ev kuralı): yalnız katmanlı haritada ve iki uç yerdeyken (irtifa 0; havadaki uçan, duvardaki tırmanan, yarıktaki sayılmaz). Mutlak zemin farkı ≥ `avantajFt` ise yüksekteki avantajlı, alçaktaki dezavantajlı; ≥ `menzilEkiFt` ise menzilli saldırının normal menzili `heightCombat.rangeBonusFt` ft uzar (V2-HARITA B2 öncesi `rangeBonusHexes` altıgen).",
     "avantajFt": 10,
     "menzilEkiFt": 20
   },

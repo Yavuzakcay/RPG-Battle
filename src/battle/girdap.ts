@@ -2,7 +2,7 @@
  * Control Water girdabı (kullanıcı kararı 2026-11-19; kural sürümü 84, Game Master anahtarı `controlWaterWhirlpool`).
  * SRD 5.2.1 Whirlpool'un savaş biçimi (⚠ ev kuralı, `data/girdap.json` `_not`):
  * - Büyü hedef yaratığın altıgeninde girdap alanı açar; haritada su gerekmez. Yarıçap ve hasar slotla büyür
- *   (taban `data/girdap.json`, slot başı `k84.upcast`: +1d8, +5 ft; yarıçap üst sınırı 5 altıgen). Konsantrasyon, 10 dakika.
+ *   (taban `data/girdap.json`, slot başı `k84.upcast`: +1d8, +5 ft; yarıçap üst sınırı 25 ft). Konsantrasyon, 10 dakika.
  * - Alana ilk girişte (turda bir) ve alandayken tur başında STR save: başarısızlıkta hasar ve yakalanma (hız 0; kurtulma
  *   eylemle Athletics, büyü DC'si, `escape`), başarıda yarı hasar. Alanın dışında, bandın içindeki yaratık tur başında merkeze
  *   10 ft çekilir (`forcedMove` çekme kipi; girişte tetik). Uçan (25 ft'e kadar) ve yüzen/batık yaratık da etkilenir.
@@ -10,7 +10,7 @@
  * Kapalıyken ve 83 ve altında Control Water eski yolundan (`spellsK19` su girdabı, `terraform.ts`). Saf.
  */
 import cfg from '../../data/girdap.json';
-import { ftToHex, hexToFt } from '../rules/hexScale';
+import { hexesWithin, hexToFt, type HexScaleSrc } from '../rules/hexScale';
 import { distance, withinRange, type Offset } from '../rules/hex';
 import { formatDice, parseDice, type Rng } from '../rules/dice';
 import { fail, finish, type CommandResult } from './common';
@@ -38,23 +38,26 @@ export const whirlpoolBlock = (spell: Pick<Spell, 'mechanics'>): Partial<SpellMe
 export const whirlpoolCast = (state: Pick<BattleState, 'kuralSurumu' | 'map'>, spell: Pick<Spell, 'mechanics'>): boolean =>
   !!whirlpoolBlock(spell) && girdapOn(state);
 
-/** Slot seviyesinde girdabın yarıçapı (altıgen) ve hasar zarı. */
-export function whirlpoolSize(spell: Pick<Spell, 'mechanics' | 'level'>, slotLevel: number): { radius: number; dice: string } {
+/**
+ * Slot seviyesinde girdabın yarıçapı (altıgen) ve hasar zarı. Görev V2-HARITA B2: taban/üst sınır ft (`data/girdap.json`), altıgene
+ * ⌊ft / hexFeet⌋ (`s`: savaş durumu; yoksa 5 ft ızgara).
+ */
+export function whirlpoolSize(spell: Pick<Spell, 'mechanics' | 'level'>, slotLevel: number, s: HexScaleSrc = null): { radius: number; dice: string } {
   const b = whirlpoolBlock(spell);
   const up = Math.max(0, slotLevel - Math.max(spell.level, cfg.tabanSlot));
-  const perHex = Math.floor(ftToHex(b?.upcast?.radiusFt ?? 0, null));
-  const radius = Math.min(cfg.azamiYaricap, cfg.tabanYaricap + up * perHex);
+  const perHex = hexesWithin(b?.upcast?.radiusFt ?? 0, s);
+  const radius = Math.min(hexesWithin(cfg.azamiYaricapFt, s), hexesWithin(cfg.tabanYaricapFt, s) + up * perHex);
   const base = parseDice(b?.damage ?? '2d8');
   const per = b?.upcast?.dice ? parseDice(b.upcast.dice).count : 0;
   return { radius, dice: formatDice(base.count + up * per, base.sides, base.bonus) };
 }
 
-/** Alanın kuralı (alan kaydında `spec`; tetikler, save, çekme bandı). */
-export function whirlpoolSpec(spell: Pick<Spell, 'mechanics'>): ZoneSpec {
+/** Alanın kuralı (alan kaydında `spec`; tetikler, save, çekme bandı: altıgen, verideki ft'den). */
+export function whirlpoolSpec(spell: Pick<Spell, 'mechanics'>, s: HexScaleSrc = null): ZoneSpec {
   const b = whirlpoolBlock(spell);
   return {
     on: ['enter', 'start'], once: true, save: b?.save ?? 'str', damageType: b?.damageType ?? 'bludgeoning', half: true,
-    heightFt: cfg.yukseklikFt, whirl: { band: cfg.cekme.bantAltigen, pullFt: cfg.cekme.ft }, color: cfg.renk, icon: cfg.simge,
+    heightFt: cfg.yukseklikFt, whirl: { band: hexesWithin(cfg.cekme.bantFt, s), pullFt: cfg.cekme.ft }, color: cfg.renk, icon: cfg.simge,
   };
 }
 
@@ -71,7 +74,7 @@ export function executeWhirlpool(state: BattleState, actor: Combatant, cmd: Cast
   const slot = spendSlot(actor, spell.level, cmd.slotLevel, spell.name, cmd.free);
   if (!slot.ok) return slot;
   const level = slot.slotLevel ?? spell.level;
-  const { radius, dice } = whirlpoolSize(spell, level);
+  const { radius, dice } = whirlpoolSize(spell, level, state);
   const size = { cols: state.map.tiles[0]?.length ?? 0, rows: state.map.tiles.length };
   const events: BattleEvent[] = [...slot.events, ...concentrationEvent(state, actor, spell, level, {})];
   events.push({ type: 'spell_cast', actorId: actor.id, targetId: target.id, label: spell.name, slotLevel: slot.slotLevel,
@@ -79,7 +82,7 @@ export function executeWhirlpool(state: BattleState, actor: Combatant, cmd: Cast
   const zone: SpellZone = {
     id: newZoneId(state, spell.id, actor.id), spellId: spell.id, name: `${spell.name} (girdap)`, casterId: actor.id, side: actor.side,
     dc: actor.spellSaveDc ?? 10, slotLevel: level, hexes: withinRange(at, radius, size), center: at, radius, damage: dice,
-    spec: whirlpoolSpec(spell), ...(spell.concentration ? { concentration: spell.name } : {}), until: state.round + cfg.sureTur - 1,
+    spec: whirlpoolSpec(spell, state), ...(spell.concentration ? { concentration: spell.name } : {}), until: state.round + cfg.sureTur - 1,
   };
   events.push({ type: 'zone_created', zone });
   return finish(state, events);

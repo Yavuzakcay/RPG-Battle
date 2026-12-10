@@ -2,6 +2,32 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## V2-HARITA B2: altıgen yazılmış sabitler ft'ye, ayak izi veriden (Aşama 1B, PR-B2; 2026-12-10; davranış, kural sürümü ve kayıt sürümü (37) değişmedi)
+
+1. **Kural:** mesafe olan her veri değeri ft yazılır (`…Ft`, değer = eski altıgen × 5), okunurken `hexesWithin(ft, state)` (⌊ft / hexFeet⌋)
+   ile altıgene çevrilir. 5 ft ızgarada her değer eskisiyle aynı. Okuyucu `src/rules/hexScale.ts` `dataFt`/`dataHexes`: **eski altıgen
+   anahtarı varsa o kazanır** (× 5), çünkü eski kayıtların Game Master parametreleri (`map.ruleParams`) eski anahtarla durur; harita
+   kuralları savaş durumuna kopyalanmaz (`variantId` ile veriden okunur), bu yüzden durum ve olay günlüğü bayt bayt aynı.
+2. **Ayak izi veriden:** `data/ayak-izi.json` `olcekler` (5 ft: T/S/M 1, L 3, H 7, G 19; 3 ft: T 1, S/M 3 (üçgen küme), L 7, H 19, G 37),
+   `cokAltigenVarsayilan: [3]`; `src/rules/footprint.ts` `shapesFor(hexFeet)`, `hexCountAt`, `isMultiSize(size, hexFeet)`; `body.ts`,
+   `bodyLeaf.ts`, `riderCore.ts` ölçeği durumdan okur. `multiHex` yalnız 3 ft haritada varsayılan açık (`create.ts` `multiHexDefault`);
+   Game Master kurulumu yalnız seçim yapılmışsa yazar. 5 ft'te `SHAPES` ve sayılar aynen.
+3. **Dönüştürülenler:** harita kuralları (41 harita JSON'unda 124 değer: ışık/parlak/loş yarıçapı, karanlık görüş, ışıksız görüş, kural
+   yarıçapları, sivil hızı, yayılma; `data/hava.json`, `data/hava-eski.json`), Game Master parametreleri (`data/kural-kontrol.json`:
+   `hiddenObjects.radiusFt`, `deepWaterLimit.thresholdFt`, `heightCombat.rangeBonusFt`, `sandstorm` üçlüsü, `eruption.radiusFt`,
+   `tentFire.spreadFt`, `sentinelGaze.radiusFt`, `brazierLight.radiusFt`; sınırlar × 5, `step: 5`, `RuleParamSpec.step`), güçler
+   (`data/imza.json` aura `radiusFt` 10 değer, `data/katalog-gucler.json` 41, `data/canavarlar-yeni.json` 3, `data/summons.json`
+   `zoneRadiusFt`), nesne/alan (`girdap.json`, `nesne-hareket.json`, `nesneler.json` fıçı, `stealth.json` dikkat dağıtma,
+   `spells-69.json` yarık genişliği ve kafes çubuk yarıçapı), yapay zekâ (`yapay-zeka.json` `k73a.surMesafeFt`, `k73e.tehditMenzilFt`;
+   `yz-roller.json` `isikBuyuleri.uzaklikFt`), görsel (`efekt-baglama.json` su), kod sabitleri (`DANCE_LINK_FT`, kristal ışığı, kar/sis
+   görüş tabloları). Üretici betikler (`k50-imza-veri.py`, `katalog-gucler.py`, `k67b-isik.py`, harita üreticileri) ft yazar.
+4. **Bilerek altıgen kalanlar (mesafe değil, sayı/oran):** `imza.json` `enCokHex`, `spells-69.json` `maxHexes`/`maxByChoice`, yağ
+   dökülmesi altıgen sayısı, `dcPerExtraHex`, `moveCostPerHex`, sel genişlemesi, kaya/ağaç hat uzunluğu (`length`), su yüzeyi azalması
+   (`shrink`), in püskürmesi sayısı, `yz-roller.json` hedef öncelik ağırlıkları ve aday sayıları, boncuk `zeminYaricap`,
+   `harita/belgeler/terrain-ek.json`. İnce ızgarada bunların bir kısmı (hat uzunluğu, sel genişliği) B3'te ölçekle düşünülmeli.
+5. **Doğrulama:** 144 savaşlık tarama (B1 ile aynı) dönüşüm öncesi ağaçla karşılaştırıldı; hızlı regresyonlar ve dokunulan modüllerin
+   testleri. Sonuçlar PR açıklamasında.
+
 ## V2-HARITA B1: ızgara ölçeğinin tek dönüşüm noktası `hexScale.ts` (Aşama 1B, PR-B1; 2026-12-10; davranış, kural sürümü ve kayıt sürümü (37) değişmedi)
 
 1. **Kaynak belge önceliği:** `V2-KUYRUK.md` (Bölüm 2B) ile `V2-HEX-IZGARA-GOREV.md` çelişirse kuyruk kazanır: ince ızgara (≈3 ft) bu işte,

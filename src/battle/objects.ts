@@ -35,7 +35,7 @@ import { saveDice } from './effectDice';
 import { saveDamage } from './classTraits';
 import { applyEvents } from './reduce';
 import { houseRule } from './houseRules';
-import { OBJECTS, OBJECT_DATA, objectAt } from './objectData';
+import { OBJECTS, OBJECT_DATA, kegRadius, objectAt } from './objectData';
 import { areaDamageOf, elementReactionEvents, surfaceEvent } from './surfaces';
 import { terrainOf } from '../map/terrain';
 import { p12On } from './paket/p12surum';
@@ -97,7 +97,7 @@ function spillHexes(state: BattleState, at: Offset): Offset[] {
 /** Barut patlaması: yarıçaptaki yerdeki yaratıklara DEX save (hasar bir kez), nesnelere tam hasar, ateş tepkimesi. */
 function explosionEvents(state: BattleState, obj: MapObject, actorId: string, rng: Rng, depth: number): BattleEvent[] {
   const k = OBJECT_DATA.keg;
-  const area = withinRange(obj.at, k.radiusHexes, sizeOf(state));
+  const area = withinRange(obj.at, kegRadius(state), sizeOf(state));
   const keys = new Set(area.map(hexKey));
   const label = `${OBJECTS[obj.kind].tr}: patlama`;
   const roll = rollDice(k.damage, rollTag(rng, { kind: 'damage', by: actorId }));
@@ -322,7 +322,7 @@ export function objectRisk(state: BattleState, h: Offset): number {
     const def = OBJECTS[o.kind];
     if (!def.aiRisk) continue;
     if (def.explodes && !houseRule(state, 'barutPatlama')) continue;
-    if (distance(o.at, h) <= (def.explodes ? OBJECT_DATA.keg.radiusHexes : 0)) r = Math.max(r, def.aiRisk);
+    if (distance(o.at, h) <= (def.explodes ? kegRadius(state) : 0)) r = Math.max(r, def.aiRisk);
   }
   return r;
 }

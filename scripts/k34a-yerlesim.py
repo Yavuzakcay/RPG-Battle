@@ -37,7 +37,7 @@ HIDE = {
 
 
 def night(lights):
-    return {'id': 'night', 'lights': [[c + 1, r + 1] for c, r in lights], 'lightRadiusHexes': 2, 'passivePerceptionPenalty': 5, 'hideAdvantage': True,
+    return {'id': 'night', 'lights': [[c + 1, r + 1] for c, r in lights], 'lightRadiusFt': 10, 'passivePerceptionPenalty': 5, 'hideAdvantage': True,
             'note': 'Gece: meşale ve fenerlerin 2 altıgeni aydınlık. Işıksız altıgende gizlenene karşı karanlık görüşü olmayan gözcünün pasif Algısı −5, Gizlen zarı avantajlı.'}
 
 

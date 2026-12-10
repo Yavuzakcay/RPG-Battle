@@ -1,0 +1,24 @@
+{
+  "not": "Görev V2-HARITA B (PR-B2): çok altıgenli boyut tablosu (boyut → kaplanan altıgen sayısı), altıgen genişliğine (ft, BattleState.hexFeet) göre. 5 ft: v1 (Görev A6, Kuyruk 43). 3 ft: ince ızgara (kullanıcı onayı 2026-12-10: Tiny 1, Small/Medium 3 üçgen küme, Large 7, Huge 19, Gargantuan 37). Şekil sayıdan: 1 tek altıgen, 3 üçgen (çapa + doğu + güneydoğu-altı), 7/19/37 çapa merkezli 1/2/3 halka. Okuyan src/rules/footprint.ts. `cokAltigenVarsayilan`: bu altıgen genişliklerindeki haritalarda çok altıgen (`multiHex`) varsayılan açık (Game Master açıkça kapatmadıkça); 5 ft haritalarda eski davranış (varsayılan kapalı).",
+  "olcekler": {
+    "5": {
+      "T": 1,
+      "S": 1,
+      "M": 1,
+      "L": 3,
+      "H": 7,
+      "G": 19
+    },
+    "3": {
+      "T": 1,
+      "S": 3,
+      "M": 3,
+      "L": 7,
+      "H": 19,
+      "G": 37
+    }
+  },
+  "cokAltigenVarsayilan": [
+    3
+  ]
+}

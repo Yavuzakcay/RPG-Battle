@@ -2,28 +2,28 @@
  * Kuyruk 41b: Dikkat dağıt (eylem; hapishane ve sızma görevleri). Menzildeki bir altıgene ses çıkarılır (taş, kase atmak);
  * oraya yakın, uyanık ve aklı başında düşmanlar bir sonraki turlarının sonuna dek pasif Algıda ceza alır (SRD 5.2.1: pasif
  * değere dezavantaj −5). Gizlenme (`passivePerception`) ve uyuyan grup alarmı aynı değeri kullanır. Sayılar
- * `data/stealth.json` `distract`.
+ * `data/stealth.json` `distract` (Görev V2-HARITA B2: menzil ve yarıçap ft; altıgene ⌊ft / hexFeet⌋).
  */
 import stealthJson from '../../data/stealth.json';
 import { distance, type Offset } from '../rules/hex';
 import { isIncapacitated } from '../rules/conditions';
 import { fail, finish, type CommandResult } from './common';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant } from './types';
-import { hexToFt } from '../rules/hexScale';
+import { hexesWithin } from '../rules/hexScale';
 
-const D = (stealthJson as unknown as { distract: { rangeHexes: number; radiusHexes: number; penalty: number } }).distract;
+const D = (stealthJson as unknown as { distract: { rangeFt: number; radiusFt: number; penalty: number } }).distract;
 
 /** Dikkat dağıtılabilecek altıgen mi (sorun yoksa null). */
 export function distractProblem(state: BattleState, actor: Combatant, at: Offset): string | null {
   if (!state.map || !actor.pos) return 'Dikkat dağıtmak için harita gerekir.';
-  if (distance(actor.pos, at) > D.rangeHexes) return `En çok ${hexToFt(D.rangeHexes, state)} ft uzağa.`;
+  if (distance(actor.pos, at) > hexesWithin(D.rangeFt, state)) return `En çok ${D.rangeFt} ft uzağa.`;
   return null;
 }
 
 /** Sesten etkilenen düşmanlar (uyanık, aklı başında, altıgene yakın). */
 export function distractTargets(state: BattleState, actor: Combatant, at: Offset): Combatant[] {
   return Object.values(state.combatants).filter((c) => c.side !== actor.side && !c.civilian && c.hp > 0 && !c.asleep && !!c.pos
-    && !isIncapacitated(c.conditions) && distance(c.pos, at) <= D.radiusHexes);
+    && !isIncapacitated(c.conditions) && distance(c.pos, at) <= hexesWithin(D.radiusFt, state));
 }
 
 export function executeDistract(state: BattleState, actor: Combatant, at: Offset): CommandResult {

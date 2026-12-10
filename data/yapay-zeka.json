@@ -3,12 +3,12 @@
   "yenilenmeKesme": 1.5,
   "turSiniri": { "varsayilan": 20, "ustSeviye": 30, "ustSeviyeAlt": 6 },
   "k73a": {
-    "_aciklama": "Kuyruk K73a (kural sürümü 62+): YZ dikey taktiği. konsantrasyonUstFt: konsantrasyonlu uçuşta (Fly) seçilen en yüksek irtifa (düşme riski: 10 ft = 1d6). inisCanOrani: konsantrasyonlu uçuşta can bu oranın altındaysa iner. yuksekZeminPuan: K8 yüksek zemin (≥ 10 ft) saldırı yerinin puan indirimi (maliyet birimi). surBasari: sur tepesine tırmanmayı denemek için en az Çeviklik başarı olasılığı. surMesafe: uçanın sur tepesine konma yerlerinin en çok uzaklığı (altıgen).",
+    "_aciklama": "Kuyruk K73a (kural sürümü 62+): YZ dikey taktiği. konsantrasyonUstFt: konsantrasyonlu uçuşta (Fly) seçilen en yüksek irtifa (düşme riski: 10 ft = 1d6). inisCanOrani: konsantrasyonlu uçuşta can bu oranın altındaysa iner. yuksekZeminPuan: K8 yüksek zemin (≥ 10 ft) saldırı yerinin puan indirimi (maliyet birimi). surBasari: sur tepesine tırmanmayı denemek için en az Çeviklik başarı olasılığı. surMesafeFt: uçanın sur tepesine konma yerlerinin en çok uzaklığı (ft; okunurken altıgene çevrilir).",
     "konsantrasyonUstFt": 10,
     "inisCanOrani": 0.34,
     "yuksekZeminPuan": 3,
     "surBasari": 0.5,
-    "surMesafe": 4
+    "surMesafeFt": 20
   },
   "k73b": {
     "_aciklama": "Kuyruk K73b (kural sürümü 63+): surTurSiniri: yürüyen menzillinin sur tepesine çok turlu tırmanışa başlaması için en çok tur sayısı (bu tur dahil). dusmeCanPayi: gönüllü düşmede canın en kötü düşme hasarından (zar × 6) fazla olması gereken oran (1 = en kötü hasar canı bitirmez).",
@@ -20,10 +20,10 @@
     "suRiski": 15
   },
   "k73e": {
-    "_aciklama": "Kuyruk K73e (kural sürümü 65+): YZ kazma ve dalış. kazmaOrani: yer altından ulaşma süresi (kazma hızıyla, kazma + çıkış dahil) yürüme süresinin en çok bu katıysa kazar. kacisCan: canı en çok bu oranda (maxHp) ve yüzeyde tehdit altındaysa, kimse yer altını sezemiyorsa kazıp uzaklaşır. tehditMenzil: menzilli tehdit sayılan uzaklık (altıgen). nefesOrani: batık, su soluyamayan yaratık nefes sınırının bu oranına gelince yüzeye çıkar.",
+    "_aciklama": "Kuyruk K73e (kural sürümü 65+): YZ kazma ve dalış. kazmaOrani: yer altından ulaşma süresi (kazma hızıyla, kazma + çıkış dahil) yürüme süresinin en çok bu katıysa kazar. kacisCan: canı en çok bu oranda (maxHp) ve yüzeyde tehdit altındaysa, kimse yer altını sezemiyorsa kazıp uzaklaşır. tehditMenzilFt: menzilli tehdit sayılan uzaklık (ft; okunurken altıgene çevrilir). nefesOrani: batık, su soluyamayan yaratık nefes sınırının bu oranına gelince yüzeye çıkar.",
     "kazmaOrani": 0.5,
     "kacisCan": 0.5,
-    "tehditMenzil": 24,
+    "tehditMenzilFt": 120,
     "nefesOrani": 0.5
   },
   "k73f": {

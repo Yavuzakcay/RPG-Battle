@@ -37,3 +37,22 @@ export const adjacentFt = (d: number, s: HexScaleSrc): boolean => withinFt(d, AD
 
 /** Bitişikliğin altıgen sınırı (5 ft ızgarada 1). */
 export const adjacentHexes = (s: HexScaleSrc): number => hexesWithin(ADJACENT_FT, s);
+
+/**
+ * Görev V2-HARITA B2: veri/kural nesnesinde ft olarak yazılmış mesafe. Önce eski altıgen anahtarı (`legacy`, 5 ft altıgen sayısı
+ * × 5): veride artık yok, yalnız eski kayıtların Game Master ezmesinde (`map.ruleParams`) kalır ve o kazanır; yoksa `<ft>` anahtarı.
+ * İkisi de sayı değilse `undefined`.
+ */
+export function dataFt(o: object | null | undefined, ftKey: string, legacy?: string): number | undefined {
+  const r = o as Record<string, unknown> | null | undefined;
+  const old = legacy ? r?.[legacy] : undefined;
+  if (typeof old === 'number') return old * HEX_FEET_DEFAULT;
+  const v = r?.[ftKey];
+  return typeof v === 'number' ? v : undefined;
+}
+
+/** `dataFt`'nin altıgen karşılığı (⌊ft / hexFeet⌋; 5 ft ızgarada eski altıgen değeriyle aynı). */
+export function dataHexes(o: object | null | undefined, ftKey: string, s: HexScaleSrc, legacy?: string): number | undefined {
+  const ft = dataFt(o, ftKey, legacy);
+  return ft === undefined ? undefined : hexesWithin(ft, s);
+}

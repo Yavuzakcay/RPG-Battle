@@ -13,7 +13,7 @@ import esleme from '../../../data/sprite-esleme.json';
 import e2 from '../../../data/efekt-e2.json';
 import baglama from '../../../data/efekt-baglama.json';
 import { distance, neighbors, type Offset } from '../../rules/hex';
-import { ftToHex } from '../../rules/hexScale';
+import { ftToHex, hexesWithin, type HexScaleSrc } from '../../rules/hexScale';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant, SpellZone } from '../../battle/types';
 import { tokenScale } from '../tokenSize';
 
@@ -427,15 +427,15 @@ export interface GroundWall {
 
 /**
  * Control Water efekt sayfası (yalnız görünüm): küçük alanın ikinci varyantı (`efekt-baglama.json` `zeminKucuk`: alan yarıçapı
- * `enCokYaricap` altıgen ya da küçükse) ve üstüne ızgara çizilen dokular (`zeminIzgara`).
+ * `enCokYaricapFt` (ft; altıgene `hexesWithin`) ya da küçükse) ve üstüne ızgara çizilen dokular (`zeminIzgara`).
  */
-const SMALL = ((B as unknown as { zeminKucuk?: Record<string, { efekt: string; enCokYaricap: number } | string> }).zeminKucuk ?? {});
+const SMALL = ((B as unknown as { zeminKucuk?: Record<string, { efekt: string; enCokYaricapFt: number } | string> }).zeminKucuk ?? {});
 const GRID = new Set((B as unknown as { zeminIzgara?: { liste: string[] } }).zeminIzgara?.liste ?? []);
 /** EFEKT-BAGLA: zemin dokusunun en büyük çizim yarıçapı (altıgen; DBF boncuğu patlama alanının merkezinde küçük kalır). */
 const RADIUS_CAP = ((B as unknown as { zeminYaricap?: Record<string, number> }).zeminYaricap ?? {});
-export function zoneSprite(spellId: string, hexCount: number, Z: Record<string, string>): string | undefined {
+export function zoneSprite(spellId: string, hexCount: number, Z: Record<string, string>, s: HexScaleSrc = null): string | undefined {
   const k = SMALL[spellId];
-  if (k && typeof k === 'object' && radiusOf(hexCount) <= k.enCokYaricap + 1e-6) return k.efekt;
+  if (k && typeof k === 'object' && radiusOf(hexCount) <= hexesWithin(k.enCokYaricapFt, s) + 1e-6) return k.efekt;
   return Z[spellId];
 }
 
@@ -478,7 +478,7 @@ export function groundFx(state: BattleState): { auras: GroundAura[]; walls: Grou
   const zones: SpellZone[] = state.map?.zones ?? [];
   const Z = (B as unknown as { zemin?: Record<string, string> }).zemin ?? {};
   for (const z of zones) {
-    const zs = !z.surface && z.hexes.length ? sp(zoneSprite(z.spellId, z.hexes.length, Z)) : null;
+    const zs = !z.surface && z.hexes.length ? sp(zoneSprite(z.spellId, z.hexes.length, Z, state)) : null;
     if (zs) patches.push({ key: `zp:${z.id}`, at: centroid(z.hexes), radius: Math.min(radiusOf(z.hexes.length), RADIUS_CAP[zs.id] ?? Infinity), sprite: zs, hexes: z.hexes, loop: zs.loop, ...(KARO[zs.id] ? { karo: KARO[zs.id]! } : {}), ...(GRID.has(zs.id) ? { grid: true } : {}) });
     if (z.anchorId && z.radius !== undefined && state.combatants[z.anchorId]?.pos && !z.surface) {
       // EFEKT-BAGLA: yaratığa bağlı alanın (Flaming Sphere, ruh sürüsü, Conjure Elemental) altıgen listesi boş; `zemin` bağlaması
@@ -517,7 +517,7 @@ export function wallAngle(h: Offset, all: Offset[]): number {
 export interface WaterHex { at: Offset; kind: 'dalga' | 'havuz'; shallow?: boolean; shore?: boolean }
 type HexAddr = ReadonlyArray<readonly [number, number]>;
 interface SuData {
-  harf: string[]; nehirHarf: string[]; kiyiUzaklik: number; havuzHaritalari: string[]; denizHaritalari: string[]; sigHarf: string[];
+  harf: string[]; nehirHarf: string[]; kiyiUzaklikFt: number; havuzHaritalari: string[]; denizHaritalari: string[]; sigHarf: string[];
   sprite: Record<'dalga' | 'havuz', string>; opaklik: Record<'dalga' | 'havuz', number>; karoEn: number;
   /** Kuyruk SU3: kıyı altıgeninin opaklık oranı, kenar bulanıklığı (px, dünya birimi), `ekle` altıgeninin opaklık oranı. */
   kiyiOpaklik: number; kenarYumusat: number; ekleOpaklik: number;
@@ -531,13 +531,13 @@ const hexKey0 = (c: number, r: number): string => `${c},${r}`;
 
 /**
  * Savaş haritasının su dokusu altıgenleri ve türleri (yalnız görsel; mekanik su sorguları bunu KULLANMAZ). Sıra: (1) `tiles`'tan
- * türet: `R` harfi ya da kıyıya (suda olmayan altıgen) `kiyiUzaklik` altıgen içindeki su dalga, daha açık su havuz;
+ * türet: `R` harfi ya da kıyıya (suda olmayan altıgen) `kiyiUzaklikFt` (ft; altıgene `hexesWithin`) içindeki su dalga, daha açık su havuz;
  * `havuzHaritalari` bütün suyu havuz yapar; (2) `su.haric[haritaKimliği]` altıgenlerini düş (resimde kara olan `w`, mekanik
  * `w` kalır); (3) `su.ekle[haritaKimliği]` altıgenlerini sığ dalga olarak ekle (yalnız hâlâ sığ su `n` olanlar);
  * (4) komşusu listede olmayan (kara, `haric`, `n`; harita kenarı sayılmaz) altıgene `shore` işareti koy. Önbellekli (zemin
  * dizisi ve harita kimliği aynı kaldıkça; suyun kuruması ya da taşması `tiles`'ı değiştirir).
  */
-export function waterHexes(state: Pick<BattleState, 'map'>): WaterHex[] {
+export function waterHexes(state: Pick<BattleState, 'map' | 'hexFeet'>): WaterHex[] {
   const m = state.map;
   if (!m?.tiles?.length) return [];
   const id = (m as { id?: string }).id ?? '';
@@ -553,13 +553,14 @@ export function waterHexes(state: Pick<BattleState, 'map'>): WaterHex[] {
     }
   });
   const lake = SU.havuzHaritalari.includes(id);
+  const kiyi = hexesWithin(SU.kiyiUzaklikFt, state);
   // Okyanus haritasında sığ su (n) kıyı sayılmaz: kıyı yalnız gerçek karadır.
   const shores = SU.denizHaritalari.includes(id) ? land.filter((l) => !SU.sigHarf.includes(m.tiles[l.row]![l.col]!)) : land;
   const base: WaterHex[] = water.map(({ at, ch }) => {
     if (lake) return { at, kind: 'havuz' as const };
     if (SU.nehirHarf.includes(ch)) return { at, kind: 'dalga' as const };
     // Kıyıya uzaklık: suda olmayan en yakın altıgen (haritanın kenarı kıyı sayılmaz).
-    const shore = shores.some((l) => distance(at, l) <= SU.kiyiUzaklik);
+    const shore = shores.some((l) => distance(at, l) <= kiyi);
     return { at, kind: shore ? 'dalga' as const : 'havuz' as const };
   });
   const drop = new Set((SU.haric[id] ?? []).map(([c, r]) => hexKey0(c - 1, r - 1)));

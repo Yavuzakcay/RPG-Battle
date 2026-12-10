@@ -1,6 +1,6 @@
 /**
  * Kuyruk 24: harita mekanikleri listesi (Game Master kurulumu). Varyantın denetlenebilir kuralları (`data/kural-kontrol.json`)
- * açılıp kapatılır, parametreleri (DC, hasar, tur, altıgen, rüzgâr yönü) düzenlenir. Varsayılan değer haritanın kuralındaki
+ * açılıp kapatılır, parametreleri (DC, hasar, tur, mesafe (ft; V2-HARITA B2), rüzgâr yönü) düzenlenir. Varsayılan değer haritanın kuralındaki
  * değer; değerler savaşın başlangıç durumuna yazılır (`ruleControl.ts` `controlState`).
  */
 import { useState } from 'react';
@@ -85,7 +85,7 @@ function ParamInput(props: { spec: RuleParamSpec; rule: MapRuleData; value: numb
   if (spec.type === 'int') {
     return (
       <label className="map-rule-param">{label}{' '}
-        <input type="number" aria-label={label} disabled={props.disabled} min={spec.min} max={spec.max} value={Number(value)} style={{ width: '4em' }}
+        <input type="number" aria-label={label} disabled={props.disabled} min={spec.min} max={spec.max} step={spec.step} value={Number(value)} style={{ width: '4em' }}
           onChange={(e: { target: { value: string } }) => { const n = Math.round(Number(e.target.value)); if (validParam(spec, n)) props.onChange(n); }} />
       </label>
     );

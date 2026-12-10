@@ -77,7 +77,7 @@ def write(ad, name, nameEn, size, T, players, enemies, goals, note, lights, wate
   lost = [(c, r) for r in range(H) for c in range(W) if passable(T[r][c]) and (c, r) not in seen]
   if lost: raise SystemExit(f'{ad}: ulaşılamayan geçilebilir altıgenler {lost}')
   day_rules = [STEALTH] + ([DEEP] if water else [])
-  night = {"id": "night", "lights": [one(*l) for l in lights], "lightRadiusHexes": radius, "passivePerceptionPenalty": 5, "hideAdvantage": True,
+  night = {"id": "night", "lights": [one(*l) for l in lights], "lightRadiusFt": radius * 5, "passivePerceptionPenalty": 5, "hideAdvantage": True,
            "note": "Gece: yalnızca ışık kaynaklarının çevresi aydınlık. Işıksız altıgende gizlenene karşı karanlık görüşü olmayan gözcünün pasif Algısı −5, Gizlen zarı avantajlı."}
   m = {"id": ad, "bolge": "orman", **({"gizli": True} if gizli else {}), "gorsel": f"orman/{ad}", "name": name, "nameEn": nameEn, "environmentId": "orman",
        "orientation": "flat-top", "offset": "odd-q", "size": {"cols": W, "rows": H}, "hexFeet": 5, "tiles": [''.join(r) for r in T],
@@ -192,7 +192,7 @@ ORK_RULES = [
    "note": "Kuyruk 24: kuzeydoğu kayalığın dibindeki nöbetçi (habersiz grup) partiyi fark edince alarmlanır; alarmından 1 tur sonra tur başında ayakta ve etkinse boynuzu öttürür, çadırlardaki kamp (habersiz grup) takviye olarak alarmlanır. Nöbetçi o ana dek etkisizse alarm iptal. Gizli yaklaşan parti mevcut gizlenme/sürpriz kurallarıyla başlar (habersiz nöbetçi turunu atlar, alarmda dezavantajlı inisiyatif)."},
   {"id": "hornReinforce", "surum": 4, "interval": 2, "waveSize": 1, "maxTotal": 12, "monsters": ["tough", "berserker"],
    "note": "Kuyruk 24b: boynuz çaldıktan sonra her 2 turda bir (tur başında) 1 ork takviyesi ayakta kalan çadırların yanından gelir (toplam en çok 12); bütün çadırlar yıkılınca/yanınca durur. SRD 5.2.1'de ork yok: Tough ve Berserker sırayla (zar yok). Kapalıysa eski tek seferlik davranış (yalnızca kamp alarmı)."},
-  {"id": "tentFire", "surum": 3, "damage": "1d6", "spreadHexes": 4, "tents": {k: [one(*h) for h in v] for k, v in TENTS.items()},
+  {"id": "tentFire", "surum": 3, "damage": "1d6", "spreadFt": 20, "tents": {k: [one(*h) for h in v] for k, v in TENTS.items()},
    "note": "Kuyruk 24: ateş hasarı ya da meşale (eylem) çadırı tutuşturur (alev yüzeyi); her tur başında rüzgâr yönündeki (±60°) 4 altıgen içindeki çadıra sıçrar, yanan çadıra bitişik duran 1d6 ateş hasarı alır."},
   {"id": "wind", "surum": 3, "kind": "fire", "dir": "NE",
    "note": "Kuyruk 24: ortak rüzgâr kuralı (tür parametresi kind: fire | sand; çöl akşamındaki kum fırtınasıyla aynı kural). Yön Game Master kurulumunda değişir."}]
@@ -244,7 +244,7 @@ HM = [
 if want('orman-heykel-magarasi'):
   T = [list(r) for r in HM]
   assert all(len(r) == 21 for r in T) and len(T) == 11
-  DARK = {"id": "darkness", "unlitSightHexes": 3, "darkvisionHexes": 12, "lightRadiusHexes": 4, "lights": [],
+  DARK = {"id": "darkness", "unlitSightFt": 15, "darkvisionFt": 60, "lightRadiusFt": 20, "lights": [],
           "unseenTargetsUntargetable": True, "unseenAttackerAdvantage": True,
           "note": "Karanlık mağara: yalnızca kristallerin (e) çevresi aydınlık; ışıksız altıgende karanlık görüşü olmayan 3 altıgen görür."}
   write('orman-heykel-magarasi', 'Heykel Mağarası', 'Statue Cave', '21x11', T,
