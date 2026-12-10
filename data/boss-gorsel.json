@@ -552,46 +552,46 @@
       "dosya": "boss/deltlet.webp",
       "hat": "delta",
       "evre": 1,
-      "kaynak": "dragon-delta-yavru.jpg",
+      "kaynak": "dragon-delta-v2-yavru.jpg",
       "boyut": [
         512,
-        506
+        376
       ],
       "hamBoyut": [
-        2048,
-        2048
+        2880,
+        1440
       ],
-      "zemin": "#505050"
+      "zemin": "#ff00fe"
     },
     "deltyr": {
       "dosya": "boss/deltyr.webp",
       "hat": "delta",
       "evre": 2,
-      "kaynak": "dragon-delta-genc.jpg",
+      "kaynak": "dragon-delta-v2-genc.jpg",
       "boyut": [
         512,
-        495
+        244
       ],
       "hamBoyut": [
-        2048,
-        2048
+        2880,
+        1440
       ],
-      "zemin": "#4e4e4e"
+      "zemin": "#ff01fe"
     },
     "deltadrake": {
       "dosya": "boss/deltadrake.webp",
       "hat": "delta",
       "evre": 3,
-      "kaynak": "dragon-delta-adult.jpg",
+      "kaynak": "dragon-delta-v2-adult.jpg",
       "boyut": [
         512,
-        504
+        247
       ],
       "hamBoyut": [
-        2048,
-        2048
+        3061,
+        1312
       ],
-      "zemin": "#505050"
+      "zemin": "#ff00fe"
     },
     "sigmlet": {
       "dosya": "boss/sigmlet.webp",
@@ -867,17 +867,17 @@
       "dosya": "boss/deltawyrm.webp",
       "hat": "delta",
       "evre": 4,
-      "kaynak": "dragon-delta-ancient.jpg",
+      "kaynak": "dragon-delta-v2-ancient.jpg",
       "bagli": true,
       "boyut": [
-        511,
-        512
+        512,
+        276
       ],
       "hamBoyut": [
-        2048,
-        2048
+        2880,
+        1440
       ],
-      "zemin": "#4a4a4a"
+      "zemin": "#ff00fe"
     },
     "sigmawyrm": {
       "dosya": "boss/sigmawyrm.webp",

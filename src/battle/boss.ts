@@ -78,7 +78,8 @@ export function legendaryOf(state: BattleState, c: Combatant): LegendarySpec | n
   const id = formMonsterId(c);
   if (id && DATA.monsters[id]) {
     // Görev MONSTER-BOSS-DENGE (120): 119 ve altında değişen katalog bosslarının eski efsanevi kaydı.
-    const spec = gemTamLegendary<LegendarySpec>(id, ruleVersion(state)) ?? bossDengeLegendary<LegendarySpec>(id, ruleVersion(state)) ?? (DATA.monsters[id] as LegendarySpec);
+    // GEM-TAM Faz 1 (132): 131 ve altı eski kayıt; 119 ve altında MONSTER-BOSS-DENGE katmanı önce (eskiden yeniye).
+    const spec = bossDengeLegendary<LegendarySpec>(id, ruleVersion(state)) ?? gemTamLegendary<LegendarySpec>(id, ruleVersion(state)) ?? (DATA.monsters[id] as LegendarySpec);
     if (spec.k19 && !globalRule(state, 'srdK19')) return null;
     // KAPSAM103: sürümlü eylemler (Weight of Years 103+) eski savaşta yok.
     const spec2 = spec.actions.some((a) => a.surum) ? { ...spec, actions: spec.actions.filter((a) => !a.surum || ruleVersion(state) >= a.surum) } : spec;

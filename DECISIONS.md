@@ -2,6 +2,51 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## DELTA-GORSEL: Delta (zümrüt) hattının v2 görselleri ve geniş figür ölçeği (2026-12-10; yalnız görünüm, kural ve kayıt sürümü aynı)
+
+- **Görseller:** `assets-ham/dragon/dragon-delta-v2-{yavru,genc,adult,ancient}.jpg` (depo dışı; eski `dragon-delta-*.jpg` yerinde,
+  bağlı değil) `scripts/boss-gorsel.mjs` hattından `public/boss/deltlet|deltyr|deltadrake|deltawyrm.webp` (uzun kenar 512).
+  Eski mor hale kuralı kalktı; yerine `macentaCep`: dikenler/bacaklar arasındaki gölgeli kapalı macenta cepler saydam, kalan
+  macenta katkısı (min(R,B) > G) hem işlem boyunda hem küçültmeden sonra bastırılır. Ölçüm: dört görselde macenta tonlu piksel 0,
+  yarı saydamlık yalnız 1 px kenarda; şeritler opak.
+- **Jeton:** yeni çizimler ≈2:1 geniş; savaş jetonu görseli kareye `slice` ile kırptığı için baş ve kuyruk kesilirdi. Dört görsel
+  `data/token-sizes.json` `bossFigur.oran`'a eklendi (kırpmadan sığar, ayak tabanda) ve yeni `figurOlcek` çarpanı (`tokenSize.ts`
+  `tokenScale`): ≈ √(en/boy), figür alanı aynı boyut sınıfındaki kare görselinkine eşit (Yavru ×1,17, Genç ×1,45, Yetişkin ×1,44,
+  Kadim ×1,36 → hex eni ≈ 1,17 / 2,2 / 2,9 / 4,1). Mekanik boyut (M/L/H/G), ayak izi ve tıklama alanı aynı.
+- **Dungeondex:** eşleme yolları aynı (`npm run dd-gorsel` değişiklik üretmedi); vitrin görseli sığdırarak gösteriyor.
+- **Kontrol:** `/onizleme-delta.html` (savaş çizim yolu, 5 ft ve 3 ft ızgara, Bor ve Omega Yetişkin karşılaştırması) +
+  `node scripts/delta-kontrol.mjs` → `harita/belgeler/ejderha-kontrol/delta-v2.jpg` (Dungeondex vitrini dahil).
+- **Test:** `src/data/bossGorsel.test.ts` Delta kaynak adları v2 (veri bilerek değişti); `src/ui/bossFigure.test.ts` listesi ana
+  bosslar + Delta.
+
+## BOSS-DENGE-KATMAN: eski katmanların sırası (2026-12-10; kural sürümü ve kayıt sürümü aynı)
+
+`bossDengeRegresyon` alphadrake/gammadrake 119 imzası GEM-TAM-1'den (`f5fceb74`) beri altından farklıydı. Neden veri değişikliği
+değil, katman sırası: GEM-TAM-1'in eski katmanı (`gemTamRider`, `gemTamLegendary`; 131 ve altı, 120'nin dengeli kaydı) saldırı eki ve
+efsanevi eylemde MONSTER-BOSS-DENGE'nin daha eski katmanının (`bossDengeRider`, `bossDengeLegendary`; 119 ve altı) önüne geçiyordu,
+böylece 119 savaşı 120'nin eklerini ve efsanevi eylemlerini okuyordu (kayıt katmanı `create.ts`'te zaten doğru sıradaydı). Karar:
+katmanlar eskiden yeniye okunur (`riders.ts` `riderOf`, `boss.ts` `legendaryOf`: önce bossDenge, sonra gemTam). Altınlar
+değişmedi: eski sürümün davranışı GEM-TAM öncesine döner (`bossDengeRegresyon` 12/12; `gemTamRegresyon` 131 altını aynı).
+## RENKLI-KADIM-DENGE: SRD renkli/metalik ejderhaların boss ölçümü ve ayarı (2026-12-10; kural ve kayıt sürümü aynı)
+
+- **Ne:** 10 SRD ailesinin (Kara, Mavi, Yeşil, Kızıl, Beyaz; Pirinç, Bronz, Bakır, Altın, Gümüş) 40 ejderhası `data/sim-boss.json`'a
+  `renkli: true`, `aile`, `evre` alanlı boss satırı olarak eklendi; Normal listeler ayarlandı. Sonuçlar ve aralık dışı gerekçeler
+  `harita/belgeler/DENGE.md` "RENKLI-KADIM-DENGE".
+- **Kapsam:** yalnız liste ve harita. SRD ejderha verisi (`data/monsters.json`, `data/srd/monsters.json`, `data/efsanevi.json`),
+  gem dosyaları ve motor değişmedi; eşlikçiler yalnız aynı ailenin ejderhaları (test `src/sim/bossData.test.ts`).
+- **Parti seviyesi 3/7/13/20** (Yavru/Genç/Yetişkin/Kadim): DENGE.md'de renkli ejderha eşlemesi yoktu; gem hatlarının basamağına yakın.
+- **Haritalar:** element/ortam eşlemesi; Beyaz ailesi Buzul — Kamp'a (Açık Buzul'da her şey %100), Bronz İskele'ye (kıyı teması;
+  Gemi Enkazı'nda %96–100), Altın Yetişkin Kale Avlusu'na (Kale Önü'nde yalnız %17) taşındı. Kızıl `volkan` normal varyantında
+  (uyuyan ejderha / in olayı yok; lairEruption yalnız `uyuyan-ejderha` varyantında ve Volkan sefer senaryolarında kalır).
+- **Kara ailesi ayarsız:** asit dirençli partide Genç/Yetişkin/Kadim %100; aralığa yalnız 4 Genç / 4 Yetişkin yığınıyla, basamak
+  atlayarak giriyor. Zorlanmadı.
+- **Kolay liste** = yalnız ejderha (ayarsız taban; Normal'den kolay, ayrıca ölçülmedi).
+- **Serüven:** `seruvenBattle.ts` `BOSS_SCENARIOS` artık `renkli` satırları saymıyor (bu satırlar sıradan senaryoları — `col`,
+  `orman`… — paylaşıyor; saysaydı o düğümlerde bölge üreteci kapanırdı). Bölge üreteci değişmedi (`sim:bolge` 4 bölge, sv. 5/13 çalışıyor).
+- **Araç:** `sim:boss -- --liste '<json>'` satırın listesini ezer (ayar turu; veri yazmaz).
+- Görev başında #43 GEM-KADIM-DENGE birleşmemişti; dal birlesik'ten açıldı, 5. turdan önce birlesik (#43 dahil) birleştirildi:
+  bütün 100 tohumluk "sonra" ölçümleri 131 üstünde; PR öncesi gelen 132–134 (GEM-TAM, V2-HARITA B3, V2-YZ-HIZ) renkli ejderhalara dokunmuyor, yeniden ölçülmedi.
+
 ## GEM-TAM-2: taş ejderha imza güçleri (2026-12-10; kural sürümü 134, kayıt sürümü aynı)
 
 Görev GEM-TAM Faz 2 (GEM-KAYNAK-B). Tek sabit `src/battle/gemTam2Surum.ts` `GEM_TAM2_VERSION` (134; 133 V2-HARITA B3 ve V2-YZ-HIZ'e ayrıldı, kullanıcı kararı 2026-12-10); veri `data/gem-tam2.json`,

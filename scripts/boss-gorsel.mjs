@@ -53,7 +53,8 @@ const EVRE = ['yavru', 'genc', 'adult'];
 // EJDERHA-ICE-AKTAR: beş kadim taş ejderhası (`--grup kadimEjderha`) ve Alfa'nın ikinci sürümleri. Kesilir; MONSTER-BOSS-DENGE'den beri beş kadim ejderha oyuna bağlı (Kadim evre; `bagli: true`), önce bağlanmıyordu (güçleri
 // kullanıcı kararı bekliyor): `boss-gorsel.json` `kadimEjderha` bölümünde `bagli`; -b sürümleri `bagli: false`. Alfa'da `-a` (kare) bağlı sürüm; `-b`
 // (geniş) `<kimlik>-b` adıyla kesilir, bağlanmaz.
-const KADIM_EJDERHA = { alphawyrm: 'dragon-alpha-ancient-a', omegawyrm: 'dragon-omega-ancient', deltawyrm: 'dragon-delta-ancient',
+// DELTA-GORSEL (2026-12-10): Delta hattı yeniden çizildi (v2 hamlar `dragon-delta-v2-<evre>`; eski dragon-delta-*.jpg yerinde, bağlı değil).
+const KADIM_EJDERHA = { alphawyrm: 'dragon-alpha-ancient-a', omegawyrm: 'dragon-omega-ancient', deltawyrm: 'dragon-delta-v2-ancient',
   sigmawyrm: 'dragon-sigma-ancient', gammawyrm: 'dragon-gamma-ancient', 'alphadrake-b': 'dragon-alpha-adult-b', 'alphawyrm-b': 'dragon-alpha-ancient-b',
   // SIGMA-GAMMA-YENI-BICIM: Sigma (kristal couatl) ve Gamma (ametist basilisk) Yetişkin'in geniş ikinci sürümü (Alfa'daki gibi bağlı değil).
   'sigmadrake-b': 'dragon-sigma-adult-b', 'gammadrake-b': 'dragon-gamma-adult-b' };
@@ -67,8 +68,9 @@ const DUZELT = {
   // Ayak altındaki çizilmiş oval gölge: nötr, zeminden koyu ama kontur siyahından açık.
   omegadrake: { efekt: [{ renk: (r, g, b, L) => chromaOf(r, g, b) < 22 && lumOf(r, g, b) > 30 && lumOf(r, g, b) < L - 3, r: 5, alan: [0, 0.6, 1, 1] }] },
   // Başı saran mor dış hale (eldeki yeşil küre kalır).
-  deltadrake: { efekt: [{ renk: (r, g, b) => Math.min(r, b) - g > 12 && Math.abs(r - b) < 90, r: 7 }] },
-  deltawyrm: { efekt: [{ renk: (r, g, b) => Math.min(r, b) - g > 12 && Math.abs(r - b) < 90, r: 7 }] },
+  // DELTA-GORSEL: v2 çiziminde mor hale yok (eski `efekt` kuralı kalktı); dikenler/bacaklar arasındaki gölgeli kapalı macenta cepler
+  // saydam, kalan macenta katkısı bastırılır (`macentaCep`). Zümrüt/altın çizimde mor ton yok, kural bütün görsele güvenle uygulanır.
+  deltlet: { macentaCep: true }, deltyr: { macentaCep: true }, deltadrake: { macentaCep: true }, deltawyrm: { macentaCep: true },
   // Ağızdan çıkan şimşek: gövdeye bağlı değil.
   // Şimşek ve mavi parıltısı; çenenin koyu konturu sınır (yalnız dış zemine bağlı pikseller silinir).
   alphadrake: { efekt: [{ renk: (r, g, b, L) => (lumOf(r, g, b) > L + 6 && b > r + 8) || lumOf(r, g, b) > 165, r: 1, alan: [0.83, 0.3, 1, 0.47] }], kopuk: true },
@@ -78,7 +80,7 @@ const DUZELT = {
  * SIGMA-GAMMA-YENI-BICIM (2026-12-03): Sigma ve Gamma hatları yeniden çizildi (v2); eski hamlar assets-ham/dragon/eski/.
  */
 const MUCEVHER_DOSYA = Object.fromEntries(Object.entries(MUCEVHER).flatMap(([hat, ids]) =>
-  ids.map((id, i) => [id, `dragon-${hat}-${EVRE[i]}${['alpha', 'sigma', 'gamma'].includes(hat) && i === 2 ? '-a' : ''}`])));
+  ids.map((id, i) => [id, `dragon-${hat}${hat === 'delta' ? '-v2' : ''}-${EVRE[i]}${['alpha', 'sigma', 'gamma'].includes(hat) && i === 2 ? '-a' : ''}`])));
 // Kadim yaratıklar (data/canavarlar-kadim.json): görseli olanlar. Ember Egg'in kendi çizimi yok: jetonu eşya ikonu (KADIM_ESYA).
 const KADIM = ['tutsak-dragon', 'dragon-of-hexonia-a', 'dragon-of-hexonia-b', 'kozmik-anka', 'kozmik-anka-savas', 'ocean-nightmare', 'titan-of-nightmare'];
 /** Görseli başka bir kaydınkiyle aynı olan varyantlar (kimlik → görselin sahibi). */
@@ -116,6 +118,13 @@ async function processOne(id) {
   let efektSilinen = 0;
   for (const e of dz.efekt ?? []) efektSilinen += efektSil(px, w, h, { renk: (r, g, b) => e.renk(r, g, b, zL), r: e.r, alan: e.alan });
   const kopukSilinen = dz.kopuk ? kopukSil(px, w, h) : 0;
+  // DELTA-GORSEL: macenta cep (min(R,B) − G > 18, R ≈ B) → saydam; sonra her opak pikselde macenta fazlası (min(R,B) > G) R ve B'den düşülür.
+  let cepSilinen = 0;
+  if (dz.macentaCep) for (let j = 0; j < w * h; j++) {
+    const i = j * 4; if (px[i + 3] === 0) continue;
+    const r = px[i], g = px[i + 1], b = px[i + 2]; const m = Math.min(r, b) - g;
+    if (m > 18 && Math.abs(r - b) < 80) { px[i + 3] = 0; cepSilinen++; } else if (m > 0) { px[i] = r - m; px[i + 2] = b - m; }
+  }
   // Küçük yalıtılmış parçalar: alan < %0,15 ve ortalama zemin uzaklığı < T1 + 40 (pembe hale/kırıntı) → sil. Diğerleri kalır.
   const lab = new Int32Array(w * h).fill(-1); let removed = 0, kept = 0;
   const comps = [];
@@ -141,13 +150,19 @@ async function processOne(id) {
   const cw = x1 - x0 + 1, ch = y1 - y0 + 1;
   const k = Math.min(1, OUT_H / Math.max(cw, ch));
   const ow = Math.round(cw * k), oh = Math.round(ch * k);
-  const webp = await (AYNA.has(id) ? img.resize(ow, oh).flop() : img.resize(ow, oh)).webp({ quality: 90, alphaQuality: 100 }).toBuffer();
+  let son = AYNA.has(id) ? img.resize(ow, oh).flop() : img.resize(ow, oh);
+  if (dz.macentaCep) { // küçültmenin karıştırdığı kenar piksellerinde de macenta fazlası bastırılır (DELTA-GORSEL)
+    const o = await son.raw().toBuffer();
+    for (let i = 0; i < o.length; i += 4) { const m = Math.min(o[i], o[i + 2]) - o[i + 1]; if (m > 0) { o[i] -= m; o[i + 2] -= m; } }
+    son = sharp(o, { raw: { width: ow, height: oh, channels: 4 } });
+  }
+  const webp = await son.webp({ quality: 90, alphaQuality: 100 }).toBuffer();
   if (!DRY) { fs.mkdirSync(OUT, { recursive: true }); fs.writeFileSync(path.join(OUT, `${id}.webp`), webp); }
   const kenarSizinti = edge ? leak / edge : 0;
   return {
     id, file, ham: [meta.width, meta.height], cikti: [ow, oh], zemin: hex(cs.map((x) => x.c).reduce((a, c) => a.map((v, i) => v + c[i] / 4), [0, 0, 0])),
     koseler: cs.map((x) => hex(x.c)), gurultu: Math.round(noise), esik: [Math.round(T0), Math.round(T1)], icBosluk: holes,
-    silinenParca: removed, kalanParca: kept, ...(efektSilinen ? { efektSilinen } : {}), ...(kopukSilinen ? { kopukSilinen } : {}), kenarSizinti: Number(kenarSizinti.toFixed(3)), webp,
+    silinenParca: removed, kalanParca: kept, ...(efektSilinen ? { efektSilinen } : {}), ...(kopukSilinen ? { kopukSilinen } : {}), ...(cepSilinen ? { cepSilinen } : {}), kenarSizinti: Number(kenarSizinti.toFixed(3)), webp,
   };
 }
 

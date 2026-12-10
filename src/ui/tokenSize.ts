@@ -9,14 +9,18 @@ import type { Combatant } from '../battle/types';
 type Size = Combatant['size'];
 const SCALE = sizes.scale as Record<Size, number>;
 const RACE = sizes.race as Record<string, number>;
+/** DELTA-GORSEL: geniş figürlü görselin ölçek çarpanı (`data/token-sizes.json` `figurOlcek`; yalnız görünüm). */
+const FIG_OLCEK = (sizes as unknown as { figurOlcek?: Record<string, number> }).figurOlcek ?? {};
 
 /**
  * Jetonun görsel ölçeği: oyuncu karakterleri ırktan (tabloda olmayan ırk ve ırksız masum 1),
  * canavarlar boyut sınıfından; jetonda kendi ölçeği varsa o (MUHUR-OLCEK: Mühür Ruhu kademe ölçeği, `Avatar.scale`).
+ * DELTA-GORSEL: görselin `figurOlcek` çarpanı varsa onunla çarpılır (geniş yılan gövdeli figür).
  */
-export function tokenScale(c: { side: Combatant['side']; size: Size; civilian?: boolean; raceId?: string; avatar?: { scale?: number } }): number {
+export function tokenScale(c: { side: Combatant['side']; size: Size; civilian?: boolean; raceId?: string; avatar?: { scale?: number; src?: string | null } }): number {
   if (c.side === 'party') return (c.raceId ? RACE[c.raceId] : undefined) ?? 1;
-  return c.avatar?.scale ?? SCALE[c.size] ?? 1;
+  const k = c.avatar?.src ? FIG_OLCEK[c.avatar.src] ?? 1 : 1;
+  return (c.avatar?.scale ?? SCALE[c.size] ?? 1) * k;
 }
 
 /** Görev MORA-DENGE-VE-AD (3. iş): kırpılmış boss görselinin jeton kutusundaki figür ölçüsü (`data/token-sizes.json` `bossFigur`). */
