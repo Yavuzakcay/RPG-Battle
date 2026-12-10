@@ -6,6 +6,7 @@
  * Saf; zar `rng` ile. Paketsiz savaşta kancalar hiçbir olay üretmez.
  */
 import { gap64 } from '../adjacency';
+import { adjacentFt, ftToHex, hexToFt } from '../../rules/hexScale';
 import { damageProfile as profileOf, fail, finish, type CommandResult } from '../common';
 import { saveDice } from '../effectDice';
 import { BEACON_K70_VERSION, beaconMax } from '../healMax';
@@ -150,8 +151,8 @@ function targetsOf(state: BattleState, c: Ctx): Combatant[] | string {
     case 'alan': {
       const center = c.to ?? t?.pos ?? (c.manual ? undefined : c.hit?.pos ?? foesOf(state, a).sort((x, y) => near(state, a)(x) - near(state, a)(y))[0]?.pos);
       if (!center) return 'Alanın merkezini seç.';
-      if (state.map && a.pos && menzil !== undefined && distance(a.pos, center) * 5 > menzil) return `${menzil} ft içinde olmalı.`;
-      const r = Math.floor(yaricap / 5);
+      if (state.map && a.pos && menzil !== undefined && hexToFt(distance(a.pos, center), state) > menzil) return `${menzil} ft içinde olmalı.`;
+      const r = Math.floor(ftToHex(yaricap, state));
       const list = cap(foesOf(state, a).filter((x) => x.pos && distance(x.pos, center) <= r));
       return list.length ? list : 'Alanda düşman yok.';
     }
@@ -274,7 +275,7 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
       return evs;
     }
     case 'boyut': case 'aura': case 'engeldenGec': case 'koruma': case 'algi': case 'saldirmadanSave': {
-      const body = p.tur === 'aura' ? { auras: [auraSpec(p, a, c.i)] } : passiveBody(p, a);
+      const body = p.tur === 'aura' ? { auras: [auraSpec(p, a, c.i, state)] } : passiveBody(p, a);
       return body ? [effect(a, body as Partial<ActiveEffect>)] : [];
     }
     case 'bicim': {
@@ -301,8 +302,8 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
       // P7: otomatik tetikte merkez: vurulan/öldürülen, yoksa sahibinin altıgeni.
       const center = c.to ?? c.hit?.pos ?? (c.manual ? undefined : a.pos ?? undefined);
       if (!state.map || !center) return 'Yüzeyin yerini seç.';
-      if (a.pos && distance(a.pos, center) * 5 > ft(p, 'menzilFt', a)) return `${ft(p, 'menzilFt', a)} ft içinde olmalı.`;
-      const hexes = hexesAround(state, center, Math.floor(ft(p, 'yaricapFt', a) / 5));
+      if (a.pos && hexToFt(distance(a.pos, center), state) > ft(p, 'menzilFt', a)) return `${ft(p, 'menzilFt', a)} ft içinde olmalı.`;
+      const hexes = hexesAround(state, center, Math.floor(ftToHex(ft(p, 'yaricapFt', a), state)));
       const kind = p.yuzey as string;
       if (kind.startsWith('engel:')) {
         const s = val<number | 'kalici' | undefined>(p, 'sure');
@@ -494,8 +495,8 @@ function creatureMonster(def: Record<string, unknown>, owner: Combatant, monster
 function freeHexNear(state: BattleState, owner: Combatant, rangeFt: number, prefer?: Offset): Offset | null {
   if (!state.map || !owner.pos) return null;
   const taken = new Set(Object.values(state.combatants).filter((x) => x.pos && !x.summon?.gone && x.hp > 0).map((x) => `${x.pos?.col},${x.pos?.row}`));
-  const cands = hexesAround(state, prefer ?? owner.pos, Math.max(1, Math.floor(rangeFt / 5)))
-    .filter((h) => !taken.has(`${h.col},${h.row}`) && distance(owner.pos as Offset, h) * 5 <= rangeFt && !'#WwLl'.includes(state.map?.tiles[h.row]?.[h.col] ?? '#'))
+  const cands = hexesAround(state, prefer ?? owner.pos, Math.max(1, Math.floor(ftToHex(rangeFt, state))))
+    .filter((h) => !taken.has(`${h.col},${h.row}`) && hexToFt(distance(owner.pos as Offset, h), state) <= rangeFt && !'#WwLl'.includes(state.map?.tiles[h.row]?.[h.col] ?? '#'))
     .sort((x, y) => distance(prefer ?? (owner.pos as Offset), x) - distance(prefer ?? (owner.pos as Offset), y) || x.row - y.row || x.col - y.col);
   return cands[0] ?? null;
 }
@@ -527,7 +528,7 @@ function summonEvents(state: BattleState, c: Ctx): BattleEvent[] | string {
     && (x.life === 'dead' || (x.side !== a.side && x.hp <= 0)) && a.traitTurns?.[`pk-ceset:${x.id}`] !== 'kullanildi'
     && (taraf === 'hepsi' || (taraf === 'dost') === (x.side === a.side)) && sizeRank(x.size) <= sizeRank(lim as Combatant['size'])
     && !Object.values(cur.combatants).some((o) => o.id !== x.id && o.hp > 0 && !o.summon?.gone && o.pos && x.pos && o.pos.col === x.pos.col && o.pos.row === x.pos.row)
-    && (!a.pos || !x.pos || distance(a.pos, x.pos) * 5 <= ft(p, 'menzilFt', a)))
+    && (!a.pos || !x.pos || hexToFt(distance(a.pos, x.pos), state) <= ft(p, 'menzilFt', a)))
     .sort((x, y) => (a.pos && x.pos && y.pos ? distance(a.pos, x.pos) - distance(a.pos, y.pos) : 0) || x.id.localeCompare(y.id)) : [];
   if (olenden && !corpses.length) return 'Menzilde diriltilecek ölü yok.';
   const count = Math.max(1, Math.min(8, flatNum(val(p, 'sayi'), a), olenden ? corpses.length : 8));
@@ -696,7 +697,7 @@ registerHitHook((state, actor, target, ctx, rng) => {
     const type = val<string>(p, 'hasarTuru') === 'silah' ? ctx.weaponType : val<string>(p, 'hasarTuru');
     // P10 (sürüm 39+): yan hedef: vurulana bitişik başka bir düşmana (yoksa vurulana).
     const side = p.yanHedef === true && p10On(state) && target.pos ? Object.values(state.combatants)
-      .filter((o) => alive(o) && o.id !== target.id && o.side === target.side && !o.civilian && o.pos && gap64(state, o, target) <= 1)
+      .filter((o) => alive(o) && o.id !== target.id && o.side === target.side && !o.civilian && o.pos && adjacentFt(gap64(state, o, target), state))
       .sort((x, y) => x.hp - y.hp || x.id.localeCompare(y.id))[0] : undefined;
     if (side) marks.push(hitEffect(side, 'paket', (p.ad as string | undefined) ?? feat.ad, { damage: String(roll.total), damageType: type || 'force' }, rng));
     else {

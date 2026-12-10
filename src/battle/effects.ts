@@ -7,6 +7,7 @@
  * başarıda biter), Command (turunu kaybeder; Grovel önce yere düşer).
  */
 import { auraDist } from './adjacency';
+import { adjacentFt, hexToFt } from '../rules/hexScale';
 import { damageProfile } from './common';
 import { resolveSave } from '../rules/attack';
 import { adjustDamage } from '../rules/damage';
@@ -68,7 +69,7 @@ export function effectTurnStartEvents(state: BattleState, id: string, rng: Rng):
   const me = current.combatants[id];
   if (me && me.hp === 0 && (me.life === 'dying' || me.life === 'stable') && me.pos) {
     const holder = Object.values(current.combatants).find((p) => p.id !== id && p.side === me.side && p.hp > 0 && p.pos
-      && (p.effects ?? []).some((e) => e.auraLife?.revive && auraDist(current, p, me) * 5 <= e.auraLife.radiusFt));
+      && (p.effects ?? []).some((e) => e.auraLife?.revive && hexToFt(auraDist(current, p, me), current) <= e.auraLife.radiusFt));
     if (holder) {
       const heal: BattleEvent = { type: 'healed', actorId: holder.id, targetId: id, label: 'Aura of Life', amount: 1, targetHpAfter: 1 };
       events.push(heal);
@@ -83,7 +84,7 @@ export function effectTurnStartEvents(state: BattleState, id: string, rng: Rng):
       // Kuyruk S2 (sürüm 41, Phantasmal Force): hasar yalnız hedef yanılsamanın içinde ya da 5 ft yakınındayken.
       if (e.illusionZone && ruleVersion(current) >= 41) {
         const z = current.map?.zones?.find((q) => q.id === e.illusionZone);
-        if (!z || !t.pos || !z.hexes.some((h) => distance(h, t.pos as Offset) <= 1)) continue;
+        if (!z || !t.pos || !z.hexes.some((h) => adjacentFt(distance(h, t.pos as Offset), current))) continue;
       }
       const st = e.sourceTurnDamage as NonNullable<typeof e.sourceTurnDamage>;
       const d = rollDice(st.dice, rollTag(rng, { kind: 'damage', by: id }));
@@ -118,7 +119,7 @@ export function effectTurnStartEvents(state: BattleState, id: string, rng: Rng):
     if (c.hp <= 0) break;
     let evs: BattleEvent[] = [];
     // Kuyruk 19 (Ring of Regeneration): tur başında yenilenme.
-    if (e.regen && c.hp > 0 && c.hp < c.maxHp) evs.push({ type: 'healed', actorId: id, targetId: id, label: e.name, amount: Math.min(e.regen, c.maxHp - c.hp), targetHpAfter: Math.min(c.maxHp, c.hp + e.regen) });
+    if (e.regen && c.hp > 0 && c.hp < c.maxHp && !c.effects?.some((x) => x.noRegen)) evs.push({ type: 'healed', actorId: id, targetId: id, label: e.name, amount: Math.min(e.regen, c.maxHp - c.hp), targetHpAfter: Math.min(c.maxHp, c.hp + e.regen) });
     if (e.tempHp && e.tempHp > 0) evs = [{ type: 'temp_hp', targetId: id, amount: e.tempHp, label: e.name }];
     if (e.ongoing) evs = ongoingEvents(c, e, rng);
     // Görev CLERIC: Bestow Curse: tur başında WIS save; başarısızsa bu tur eylem yok.
@@ -161,7 +162,7 @@ export function effectTurnStartEvents(state: BattleState, id: string, rng: Rng):
       const after = applyEvents(current, moved);
       const me = after.combatants[id];
       const src = after.combatants[e.sourceId];
-      const free = e.command === 'approach' && !e.commandPersist && ruleVersion(state) >= 36 && !!me?.pos && !!src?.pos && distance(me.pos, src.pos) > 1;
+      const free = e.command === 'approach' && !e.commandPersist && ruleVersion(state) >= 36 && !!me?.pos && !!src?.pos && !adjacentFt(distance(me.pos, src.pos), state);
       evs = free ? [...moved, { type: 'effect_ended' as const, targetId: id, effectId: e.id, name: e.name, reason: 'turn' as const }]
         : [...moved, { type: 'turn_lost', actorId: id, label: e.name, command: e.command },
           ...(e.commandPersist ? [] : [{ type: 'effect_ended' as const, targetId: id, effectId: e.id, name: e.name, reason: 'turn' as const }])];

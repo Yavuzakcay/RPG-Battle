@@ -60,9 +60,9 @@
     "yakalanan": 6, "kosucu": 6, "hukumlu": 3, "vex": 1, "sahipKoruma": 2
   },
   "isikBuyuleri": {
-    "_aciklama": "Kuyruk K67b (k67:isik): görmeyen dost varken bir kez yapılan ışık büyüleri, tercih sırasıyla (alan büyüleri düşmanın yerine, Light/Continual Flame büyücünün kendisine).",
+    "_aciklama": "Kuyruk K67b (k67:isik): görmeyen dost varken bir kez yapılan ışık büyüleri, tercih sırasıyla (alan büyüleri düşmanın yerine, Light/Continual Flame büyücünün kendisine). uzaklikFt: görmeyen dost–düşman çiftinin sayıldığı en çok uzaklık (ft; okunurken altıgene çevrilir).",
     "sira": ["daylight", "dancing-lights", "continual-flame", "light"],
-    "uzaklik": 12
+    "uzaklikFt": 60
   },
   "kuralOnceligi": {
     "_aciklama": "Eski elle yazılmış kural üreticilerinin adaylarına eklenen değer (kural koşullarını kendisi denetler: 'iyi hamle'). Eski zincirde önce gelenler daha yüksek; değerlendirici açık farkla daha iyi bir hamle bulursa yine o seçilir. Yoksa sabitler.kuralOncelik.",

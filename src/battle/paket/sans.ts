@@ -11,6 +11,7 @@ import { isIncapacitated } from '../../rules/conditions';
 import type { ExtraDie } from '../../rules/attack';
 import type { BattleState, Combatant } from '../types';
 import { ruleVersion } from '../ruleVersion';
+import { hexToFt } from '../../rules/hexScale';
 
 type On = 'attack' | 'save' | 'check';
 const ON: Record<string, On> = { saldiri: 'attack', kurtulma: 'save', kontrol: 'check' };
@@ -43,7 +44,7 @@ export function paketSansOf(state: BattleState, c: Combatant): PkSans[] {
   for (const h of Object.values(state.combatants)) {
     if (!h.paket || !ready(h)) continue;
     const foe = h.side !== c.side;
-    const near = (ft: number) => h.id === c.id || !state.map || !h.pos || !c.pos || gap64(state, h, c) * 5 <= ft;
+    const near = (ft: number) => h.id === c.id || !state.map || !h.pos || !c.pos || hexToFt(gap64(state, h, c), state) <= ft;
     for (const { f, p } of prims(h, 'zarMuhru')) {
       const kim = (p.kim as string[] | undefined) ?? ['kendi', 'dost', 'dusman'];
       const who = h.id === c.id ? 'kendi' : foe ? 'dusman' : 'dost';

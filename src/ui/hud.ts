@@ -1,6 +1,6 @@
 /** Harita üstü arayüzün (HUD) saf yardımcıları: yüzen menü ve balon yerleşimi, parlayan hedefler. */
 import { crossProbe } from './crossTarget';
-import { freeShapeArea, freeShapeFor, freeShapeOf, pathProblem } from '../battle/freeShape';
+import { freeShapeArea, freeShapeFor, freeShapeOf, pathProblem, scaleFreeShape, wallPathOf } from '../battle/freeShape';
 import { fissureHexes, fissureProblem } from '../battle/fissure';
 import { beadsOf, beadThrowLanding, touchableBeads } from '../battle/bead';
 import { DANCE_COMBINED, danceMax, danceMoveHexes, danceProblem } from '../battle/danceLights';
@@ -10,6 +10,7 @@ import type { SpellMechanics } from '../data/types';
 import { execute, type BattleState, type Combatant, type Command } from '../battle';
 import { summonDef } from '../battle/summons';
 import { axialToOffset, distance, isInside, offsetToAxial, withinRange, type Offset } from '../rules/hex';
+import { ftToHex, hexToFt, type HexScaleSrc } from '../rules/hexScale';
 import { pickArea, type AreaPick, type AreaTargetSpec } from '../battle/areaAttack';
 import { mechanicsAt } from '../battle/spellVersion';
 import { ruleVersion } from '../battle/ruleVersion';
@@ -218,7 +219,7 @@ export function featureTeleportHexes(state: BattleState, actorId: string, featur
     const out: Offset[] = [];
     for (let row = 0; row < state.map.tiles.length; row++) {
       for (let col = 0; col < (state.map.tiles[row]?.length ?? 0); col++) {
-        if (distance(actor.pos, { col, row }) * 5 <= e.rangeFt) out.push({ col, row });
+        if (hexToFt(distance(actor.pos, { col, row }), state) <= e.rangeFt) out.push({ col, row });
       }
     }
     return out;
@@ -238,7 +239,7 @@ export function summonHexes(state: BattleState, actorId: string, spell: Spell, c
   for (let row = 0; row < rows; row++) {
     for (let col = 0; col < cols; col++) {
       const at = { col, row };
-      if (distance(actor.pos, at) * 5 > def.rangeFt) continue;
+      if (hexToFt(distance(actor.pos, at), state) > def.rangeFt) continue;
       const cmd: Command = { type: 'cast_spell', actorId, spellName: spell.name, targetHex: at, ...(choice ? { choice } : {}) };
       if (execute(state, cmd, contextFor(state, actorId), () => 0.5).ok) out.push(at);
     }
@@ -266,11 +267,11 @@ export function areaPointCount(state: BattleState, act: AreaAct | null, choice?:
   // Kuyruk K67b (sürüm 51, Dancing Lights): en çok 4 ayrı ışık; birleşik biçim tek nokta.
   if (danceMax(state, act.spell)) return choice === DANCE_COMBINED ? 1 : danceMax(state, act.spell);
   // Kuyruk K65a (sürüm 49, Fire Storm `freeShape`): serbest şekil, altıgen altıgen (en çok `maxHexes`; K65b Forcecage seçime göre).
-  if (m.freeShape) return freeShapeFor(m.freeShape, choice).maxHexes;
+  if (m.freeShape) return freeShapeFor(scaleFreeShape(m.freeShape, state), choice).maxHexes;
   // Kuyruk S2 (sürüm 41, Wind Wall `wallPath`): serbest duvar yolu, altıgen altıgen. K65c: panelli duvarlarda (`pathRules`)
   // yol yalnızca "Yol" seçilince (düz, yay, kubbe/küre K62 gibi).
   if (m.pathRules && wallShape !== 'path') return 1;
-  return Math.max(1, m.multiPoint ?? (ruleVersion(state) >= 41 ? m.wallPath ?? 1 : 1));
+  return Math.max(1, m.multiPoint ?? (ruleVersion(state) >= 41 ? wallPathOf(m, state) ?? 1 : 1));
 }
 
 /** Kuyruk K67a (sürüm 51): büyünün ışığı (ft): parlak ve ek loş (yoksa null). Alanın kendisi parlaksa (Daylight) alan boyu. */
@@ -279,14 +280,14 @@ export function spellLightFt(state: BattleState, spell: Spell): { bright: number
   const m = mechanicsAt(state, spell);
   // Kuyruk K67b: büyücüdeki ışık (Flame Blade, Produce Flame), isabetteki (Starry Wisp), hedefin ışığı (Shining Smite),
   // yalnız loş silindir (Moonbeam: alanın kendisi).
-  if (m.selfLightDim) return { bright: (m.selfLight ?? 0) * 5, dim: m.selfLightDim * 5 };
-  if (m.afterHit?.lightDim) return { bright: 0, dim: m.afterHit.lightDim * 5 };
-  if (m.wardLight !== undefined) return { bright: m.wardLight * 5, dim: 0 };
+  if (m.selfLightDim) return { bright: hexToFt(m.selfLight ?? 0, state), dim: hexToFt(m.selfLightDim, state) };
+  if (m.afterHit?.lightDim) return { bright: 0, dim: hexToFt(m.afterHit.lightDim, state) };
+  if (m.wardLight !== undefined) return { bright: hexToFt(m.wardLight, state), dim: 0 };
   if (m.zone && m.zone.light === undefined && m.zone.lightDim === 0) return { bright: 0, dim: spell.area?.sizeFt ?? 5 };
   const src = [m.effect, m.failEffect, m.zone].find((x) => x && (x as { lightDim?: number }).lightDim) as { light?: number; lightDim?: number } | undefined;
   if (!src?.lightDim) return null;
-  const bright = src === m.zone && src.light === 0 ? spell.area?.sizeFt ?? 0 : Math.max(0, src.light ?? 0) * 5;
-  return { bright, dim: src.lightDim * 5 };
+  const bright = src === m.zone && src.light === 0 ? spell.area?.sizeFt ?? 0 : hexToFt(Math.max(0, src.light ?? 0), state);
+  return { bright, dim: hexToFt(src.lightDim, state) };
 }
 
 /** Kuyruk K65a: alan büyüsünün serbest şekli (sürüm 49; yoksa undefined). */
@@ -299,7 +300,7 @@ export const areaFreeShape = (state: BattleState, act: AreaAct | null, choice?: 
 export const areaWallPath = (state: BattleState, act: AreaAct | null, wallShape?: string | null): number | undefined => {
   if (act?.kind !== 'spell' || ruleVersion(state) < 41) return undefined;
   const m = mechanicsAt(state, act.spell);
-  return m.pathRules && wallShape !== 'path' ? undefined : m.wallPath;
+  return m.pathRules && wallShape !== 'path' ? undefined : wallPathOf(m, state);
 };
 
 /** Kuyruk K65c: panelli duvarın serbest yol kuralları (sürüm 49; yoksa undefined). */
@@ -411,9 +412,9 @@ export function areaActPreview(state: BattleState, actor: Combatant, act: AreaAc
     return { hexes: pick.hexes, friends: pick.reached.filter((x) => friend(x.c)).map((x) => x.c), foes: pick.reached.filter((x) => !friend(x.c)).map((x) => x.c), error: null };
   }
   // Kuyruk S2 (Wind Wall serbest yol): önizleme yolun kendisi.
-  if (act.kind === 'spell' && points?.length && ruleVersion(state) >= 41 && mechanicsAt(state, act.spell).wallPath) {
+  if (act.kind === 'spell' && points?.length && ruleVersion(state) >= 41 && wallPathOf(mechanicsAt(state, act.spell), state)) {
     // Kuyruk K65b: yolun sorunu motorla aynı denetimden (`pathProblem`).
-    const why = pathProblem(state, actor, act.spell, points, mechanicsAt(state, act.spell).wallPath as number, mechanicsAt(state, act.spell).pathRules);
+    const why = pathProblem(state, actor, act.spell, points, wallPathOf(mechanicsAt(state, act.spell), state) as number, mechanicsAt(state, act.spell).pathRules);
     if (why) return { hexes: points, friends: [], foes: [], error: why };
     const on = Object.values(state.combatants).filter((c) => c.hp > 0 && c.pos && points.some((p) => p.col === c.pos?.col && p.row === c.pos?.row));
     const friend = (c: Combatant) => c.side === actor.side || c.civilian;
@@ -456,8 +457,8 @@ function airPreview(state: BattleState, actor: Combatant, spell: Spell, s: NonNu
  * Yön okları (Görev R4; dokunmatikte rahat seçim): yaratıktan çıkan koni/çizgi için altı altıgen yönünde alanın boyu kadar
  * ötedeki nişan noktası (harita dışında kalabilir; yalnızca yön verir). Sıra: saat yönünde, üstten başlayarak.
  */
-export function directionAims(from: Offset, sizeFt: number): Array<{ dir: number; aim: Offset }> {
-  const steps = Math.max(1, Math.floor(sizeFt / 5));
+export function directionAims(from: Offset, sizeFt: number, s: HexScaleSrc): Array<{ dir: number; aim: Offset }> {
+  const steps = Math.max(1, Math.floor(ftToHex(sizeFt, s)));
   const a = offsetToAxial(from);
   // Düz üstlü altıgen: üst, sağ üst, sağ alt, alt, sol alt, sol üst (eksenel yönler).
   const dirs = [[0, -1], [1, -1], [1, 0], [0, 1], [-1, 1], [-1, 0]] as const;

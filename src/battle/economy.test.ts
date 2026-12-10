@@ -50,9 +50,9 @@ describe('eylem (action)', () => {
 describe('koşma ve ayrılma', () => {
   it('Dash bu tur hızı bir kez daha ekler', () => {
     const s = turnOfA();
-    const base = speedHexes(s.combatants.A as Combatant);
+    const base = speedHexes(s.combatants.A as Combatant, null);
     const dashed = ok(execute(s, { type: 'dash', actorId: 'A' }, P1, scripted()));
-    expect(speedHexes(dashed.state.combatants.A as Combatant)).toBe(2 * base);
+    expect(speedHexes(dashed.state.combatants.A as Combatant, null)).toBe(2 * base);
     const dis = ok(execute(turnOfA(), { type: 'disengage', actorId: 'A' }, P1, scripted()));
     expect(dis.state.combatants.A?.economy.disengaged).toBe(true);
   });

@@ -68,7 +68,7 @@ describe('Incapacitated', () => {
     expect(errorOf(execute(s, { type: 'dash', actorId: 'A' }, P1, scripted()))).toContain('Aksiyon yapamaz');
     expect(errorOf(execute(s, { type: 'disengage', actorId: 'A' }, P1, scripted()))).toContain('Aksiyon yapamaz');
     expect(canReact(s.combatants.A)).toBe(false);
-    expect(speedHexes(s.combatants.A as Combatant)).toBe(6);
+    expect(speedHexes(s.combatants.A as Combatant, null)).toBe(6);
     // Haritasız savaşta hareket: yükseklik değiştirme.
     expect(ok(execute(s, { type: 'change_height', actorId: 'A', toHeight: -1 }, P1, pad())).state.combatants.A?.height).toBe(-1);
     expect(ok(execute(s, { type: 'end_turn', actorId: 'A' }, P1, scripted())).state.turnIndex).toBe(1);
@@ -120,7 +120,7 @@ describe('Stunned', () => {
 describe('Paralyzed', () => {
   it('hız 0: yürüyemez, kalkamaz, yükseklik değiştiremez; eylem yok', () => {
     const f = setCond(field({ A: o(3, 3), B: o(8, 3), C: o(1, 1) }), 'A', 'Paralyzed');
-    expect(speedHexes(f.combatants.A as Combatant)).toBe(0);
+    expect(speedHexes(f.combatants.A as Combatant, null)).toBe(0);
     expect(errorOf(execute(f, { type: 'move', actorId: 'A', to: o(4, 3) }, P1, pad()))).toContain('hızı 0');
     expect(errorOf(attack(f, bow))).toContain('Aksiyon yapamaz');
     const s = setCond(arena(), 'A', 'Paralyzed');
@@ -172,10 +172,10 @@ describe('süre ve birleşimler', () => {
   it('Stunned + Paralyzed: tek rozet (Paralyzed); hız 0; durum kalkınca rozet de kalkar', () => {
     const s = setCond(setCond(arena(), 'B', 'Stunned'), 'B', 'Paralyzed');
     expect(statusIcons(s.combatants.B as Combatant).map((x) => x.key)).toEqual(['paralyzed']);
-    expect(speedHexes(s.combatants.B as Combatant)).toBe(0);
+    expect(speedHexes(s.combatants.B as Combatant, null)).toBe(0);
     const t = setCond(s, 'B', 'Paralyzed', false);
     expect(statusIcons(t.combatants.B as Combatant).map((x) => x.key)).toEqual(['stunned']);
-    expect(speedHexes(t.combatants.B as Combatant)).toBe(6);
+    expect(speedHexes(t.combatants.B as Combatant, null)).toBe(6);
     expect(statusIcons(setCond(t, 'B', 'Stunned', false).combatants.B as Combatant)).toEqual([]);
   });
   it('replay: olaylar baştan oynatılınca aynı durum', () => {

@@ -5,23 +5,35 @@
   "_delta": "Delta (yüksel): bonus eylemle `yukselFt` irtifaya (uçuş; tavan ve uçuş sınırı kırpar). Yapay zekâ turunun başında yakın dövüş için iner (vertical_move 0), saldırır, sonra yükselir.",
   "_gamma": "Gamma (kuvvet kalkanı + iyileştirme engeli): bonus eylem, Recharge `recharge`–6: `kalkan` canlık kalkan (hasardan önce emer; kırılınca ya da sonraki kendi tur başında söner). `auraFt` yarıçaplı aura: içindeki (Gamma dışında) hiçbir yaratık HP kazanamaz (`healed` olayı; geçici HP serbest). Omega nefesinin iyileşme engeli 130+'da kalkar (`omegaNefesIyilesmeYok` false), yalnız en yüksek can düşüşü kalır.",
   "_s131": "Görev GEM-KADIM-DENGE (kural sürümü 131; src/battle/gemDengeSurum.ts): kayıttaki `s131` 131+ savaşta kaydın üstüne yazılır (130 aynen). Gamma `auraFt` 5/10/15/20, `recharge` 6. Sigma `konumGizli`: görünmez ve yeri açığa çıkmamışken (saldırı ya da nefesten sonra sonraki kendi turuna dek açık) karşı taraf hedef seçemez (See Invisibility, Truesight, Blindsight, Faerie Fire görür; alan hasarı işler). Delta: irtifa `yariFt` ve üstündeyken bütün hasar yarı (direnç); bu tur alçalıp yakın dövüşte ilk isabette `dalisZar` bludgeoning + DEX save (`dalisDc`) ya da Prone. Omega Kadim `kazi` derin + `tekTur`: art arda en çok bir tur yer altında (yer altında başladığı turun sonunda kendiliğinden yüzeye çıkar), yüzeye çıktığı turun sonunda yeniden kazamaz.",
+  "_s132": "Görev GEM-TAM Faz 1 (kural sürümü 132; src/battle/gemTamSurum.ts): kayıttaki `s132` 132+ savaşta 131 birleşiminin üstüne yazılır (131 aynen). Omega `toprakBukme`: yürüme hızı Toprak Bükme (toprağı bükerek yüzeyde kayar); zorlu araziyi yok sayar, su (derin/sığ/batak/nehir), uçurum ve çukura giremez, taş zeminde de çalışır (src/battle/movement.ts). Kazma imzası aynen. Omega Yetişkin/Kadim `dusenGecici`/`dusenMenzilFt` (Attribute 20 Lock: 60 ft içinde düşen rakipten 25 geçici can + iyileşme kilidi, `src/battle/gemTam.ts`).",
   "omegaNefesIyilesmeYok": false,
   "canavarlar": {
     "omeglet": {
       "hat": "omega",
       "kazi": "sig",
-      "tremorsenseFt": 30
+      "tremorsenseFt": 30,
+      "s132": {
+        "toprakBukme": true
+      }
     },
     "omegyr": {
       "hat": "omega",
       "kazi": "sig",
-      "tremorsenseFt": 60
+      "tremorsenseFt": 60,
+      "s132": {
+        "toprakBukme": true
+      }
     },
     "omegadrake": {
       "hat": "omega",
       "kazi": "derin",
       "kazmaFt": 40,
-      "tremorsenseFt": 90
+      "tremorsenseFt": 90,
+      "s132": {
+        "toprakBukme": true,
+        "dusenGecici": 25,
+        "dusenMenzilFt": 60
+      }
     },
     "omegawyrm": {
       "hat": "omega",
@@ -33,6 +45,11 @@
         "kazi": "derin",
         "tekTur": true,
         "canCarpani": 1.6
+      },
+      "s132": {
+        "toprakBukme": true,
+        "dusenGecici": 25,
+        "dusenMenzilFt": 60
       }
     },
     "sigmlet": {

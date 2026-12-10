@@ -35,7 +35,7 @@ describe('alan önizlemesi', () => {
     expect(attackChoices(s, 'D', 'A').map((c) => c.label)).not.toContain('Fire Breath');
   });
   it('yön okları: altı farklı yön, alanın boyu kadar ötede; harita dışındaki nişan da yön verir', () => {
-    const aims = directionAims(o(2, 3), 30);
+    const aims = directionAims(o(2, 3), 30, null);
     expect(aims).toHaveLength(6);
     for (const { aim } of aims) expect(distance(o(2, 3), aim)).toBe(6);
     expect(new Set(aims.map(({ aim }) => `${aim.col},${aim.row}`)).size).toBe(6);

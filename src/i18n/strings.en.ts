@@ -320,7 +320,7 @@ export const en: Strings = {
     fact: { casting: 'Casting time', range: 'Range', conc: 'Concentration', area: 'Area', ac: 'AC', hp: 'HP', speed: 'Speed', alignment: 'Alignment',
       abilities: 'Abilities', darkvision: 'Darkvision', attacks: 'Attacks', size: 'Size', resist: 'Resistance', damage: 'Damage', mastery: 'Mastery',
       weight: 'Weight', attune: 'Attunement', charges: 'Charges', strength: 'Strength', stealth: 'Stealth', repeatable: 'Repeatable',
-      abilityBonus: 'Ability increase', skills: 'Skills', tool: 'Tool',
+      abilityBonus: 'Ability increase', skills: 'Skills', tool: 'Tool', languages: 'Languages',
       hitDie: 'Hit Point Die', primary: 'Primary ability', saves: 'Saving throw proficiencies', armorTraining: 'Armor training', weaponProf: 'Weapon proficiencies',
       spellcasting: 'Spellcasting', minLevel: 'Minimum level', cost: 'Cost' },
     sec: { features: 'Features', traits: 'Species traits', links: 'Related entries', places: 'Environments', desc: 'Description', buff: 'Boon', debuff: 'Drawback', classFeatures: 'Class features, levels 1–20', classOptions: 'Class options', monsterFeatures: 'Traits and actions' },
@@ -328,7 +328,7 @@ export const en: Strings = {
     noDesc: 'No Turkish description yet.',
     monsterSummary: (size: string, type: string, cr: string, ac: number, hp: number) => `${size} ${type}; CR ${cr}, AC ${ac}, ${hp} HP.`,
     /** KATALOG-F2: catalog monster speed kinds and map footprint (hexes). */
-    speedKind: { fly: 'fly', swim: 'swim', climb: 'climb', hover: 'hover', burrow: 'burrow' } as Record<string, string>, footprint: 'Footprint', hexes: (n: number) => `${n} hexes`,
+    speedKind: { fly: 'fly', swim: 'swim', climb: 'climb', hover: 'hover', burrow: 'burrow', earthBend: 'Earth Bending' } as Record<string, string>, footprint: 'Footprint', hexes: (n: number) => `${n} hexes`,
     /** KATALOG-DEX-DENGE-HAZIRLIK: catalog monster card (Seal Spirit evolution line, damage immunity/vulnerability, action rows, Phase 2). */
     kat: {
       evo: 'Evolution', sv: (n: number) => `Lv.${n}`, line: (dmg: string) => `${dmg} line`, immune: 'Damage immunities', vuln: 'Vulnerabilities', defense: 'Defenses', phases: 'Phases',
@@ -1518,7 +1518,7 @@ export const en: Strings = {
       gemImza: {
         omegaSig: 'Burrow In (bonus action): shallow dig, half damage from everything until its next turn',
         omegaDerin: (ft: number, zorunlu: boolean, tekTur?: boolean) => `Burrow In (bonus action): goes underground (burrow ${ft} ft), can't be targeted${zorunlu ? '; if it ends its turn on the surface, it burrows again on its own' : ''}${tekTur ? '; at most one turn underground in a row, then one turn on the surface' : ''}`,
-        sigma: (pct: number, gizli?: boolean) => `Crystal Invisibility (bonus action): doesn't end on attacking${gizli ? ", can't be targeted unless its location is revealed (an attack or breath reveals it until its next turn)" : ''}; breaks at half HP, then ${pct}% of damage is reflected to the attacker`,
+        sigma: (pct: number, gizli?: boolean, prizma?: boolean) => `Crystal Invisibility (bonus action): doesn't end on attacking${gizli ? ", can't be targeted unless its location is revealed (an attack or breath reveals it until its next turn)" : ''}; breaks at half HP${prizma ? `. Prism Ward: ${pct}% of spell damage it takes is reflected to the caster` : `, then ${pct}% of damage is reflected to the attacker`}`,
         delta: (ft: number, yariFt?: number, zar?: string, dc?: number) => `Soar (bonus action): rises ${ft} ft, out of melee reach${yariFt ? ` · half damage from everything at ${yariFt} ft or higher` : ''}${zar ? ` · Dive: after descending, first melee hit +${zar}, DEX ${dc} or Prone` : ''}`,
         gamma: (shield: number, aura: number, recharge = 5) => `Force Shield (bonus action, Recharge ${recharge >= 6 ? '6' : `${recharge}–6`}): absorbs ${shield} damage · Healing Ban: no creature within ${aura} ft regains HP`,
       },
@@ -1847,7 +1847,7 @@ export const en: Strings = {
       reasons: { dostDustu: 'an ally fell', yenilgi: 'defeat', zafer: 'victory', kamp: 'camp', han: 'inn', gorev: 'quest', beyazKontrol: 'successful check', kirmiziKontrol: 'failed check', korkuYeri: 'dreadful place', hapis: 'prison', siginaksizGece: 'night without shelter' } as Record<string, string>,
       changed: (reasons: string) => `Morale changed: ${reasons}`,
     },
-    distance: (d: number) => `${d} hexes (${d * 5} ft)`, cover: (c: number) => `${c === 5 ? 'three-quarters' : 'half'} cover +${c}`,
+    distance: (d: number, ft: number) => `${d} hexes (${ft} ft)`, cover: (c: number) => `${c === 5 ? 'three-quarters' : 'half'} cover +${c}`,
     highGround: 'high ground: advantage', lowGround: 'from below: disadvantage', adv: 'advantage', dis: 'disadvantage', noRecharge: 'Not recharged', shieldTwoHanded: 'Unavailable: a Two-Handed weapon needs both hands (Shield held)',
     move: { normal: 'normal terrain', difficult: 'difficult terrain (2)', blocked: 'impassable', deadly: 'deadly (lava)' } as Record<string, string>,
     heightLevel: (n: number, ft: number) => `height: ${n} (${ft} ft)`, ramp: 'ramp/stairs (2+ levels crossed normally)',

@@ -588,7 +588,7 @@ export const TR_EXTRA = {
       gemImza: {
         omegaSig: 'Toprağa Gömül (bonus eylem): sığ kazı, sonraki turuna dek bütün hasar yarı',
         omegaDerin: (ft: number, zorunlu: boolean, tekTur?: boolean) => `Toprağa Gömül (bonus eylem): yer altına iner (kazma ${ft} ft), hedeflenemez${zorunlu ? '; turunu yüzeyde bitirirse kendiliğinden yeniden kazar' : ''}${tekTur ? '; art arda en çok bir tur yer altında, sonra bir tur yüzeyde' : ''}`,
-        sigma: (pct: number, gizli?: boolean) => `Kristal Görünmezlik (bonus eylem): saldırınca bitmez${gizli ? ', yeri açığa çıkmadıkça hedef seçilemez (saldırı ya da nefes yerini sonraki turuna dek açar)' : ''}; can yarıya inince kırılır, sonra vurana hasarın %${pct}'i yansır`,
+        sigma: (pct: number, gizli?: boolean, prizma?: boolean) => `Kristal Görünmezlik (bonus eylem): saldırınca bitmez${gizli ? ', yeri açığa çıkmadıkça hedef seçilemez (saldırı ya da nefes yerini sonraki turuna dek açar)' : ''}; can yarıya inince kırılır${prizma ? `. Prism Ward: aldığı büyü hasarının %${pct}'i büyücüye yansır` : `, sonra vurana hasarın %${pct}'i yansır`}`,
         delta: (ft: number, yariFt?: number, zar?: string, dc?: number) => `Yüksel (bonus eylem): ${ft} ft havaya çıkar, yakın dövüşün erişimi dışında${yariFt ? ` · ${yariFt} ft ve üstünde bütün hasar yarı` : ''}${zar ? ` · Dalış: alçalıp ilk yakın dövüş isabetinde +${zar}, DEX ${dc} ya da Prone` : ''}`,
         gamma: (shield: number, aura: number, recharge = 5) => `Kuvvet Kalkanı (bonus eylem, Recharge ${recharge >= 6 ? '6' : `${recharge}–6`}): ${shield} hasar emer · İyileştirme Engeli: ${aura} ft içinde kimse HP kazanamaz`,
       },
@@ -932,7 +932,7 @@ export const TR_EXTRA = {
       reasons: { dostDustu: 'dost düştü', yenilgi: 'yenilgi', zafer: 'zafer', kamp: 'kamp', han: 'han', gorev: 'görev', beyazKontrol: 'başarılı kontrol', kirmiziKontrol: 'başarısız kontrol', korkuYeri: 'korkunç yer', hapis: 'hapis', siginaksizGece: 'sığınaksız gece' } as Record<string, string>,
       changed: (reasons: string) => `Moral değişti: ${reasons}`,
     },
-    distance: (d: number) => `${d} altıgen (${d * 5} ft)`, cover: (c: number) => `${c === 5 ? '3/4' : 'yarım'} siper +${c}`,
+    distance: (d: number, ft: number) => `${d} altıgen (${ft} ft)`, cover: (c: number) => `${c === 5 ? '3/4' : 'yarım'} siper +${c}`,
     highGround: 'yüksekten: avantaj', lowGround: 'alçaktan: dezavantaj', adv: 'avantaj', dis: 'dezavantaj', noRecharge: 'Şarj olmadı', shieldTwoHanded: 'Kalkan takılıyken iki elli silah kullanılamaz (SRD: Two-Handed)',
     move: { normal: 'normal zemin', difficult: 'zorlu zemin (2)', blocked: 'geçilmez', deadly: 'ölümcül (lav)' } as Record<string, string>,
     heightLevel: (n: number, ft: number) => `yükseklik: ${n} (${ft} ft)`, ramp: 'rampa/merdiven (2+ seviye normal geçilir)',
@@ -1010,7 +1010,7 @@ export const TR_EXTRA = {
     fact: { casting: 'Yapım süresi', range: 'Menzil', conc: 'Konsantrasyon', area: 'Alan', ac: 'AC', hp: 'HP', speed: 'Hız', alignment: 'Alignment',
       abilities: 'Yetenekler', darkvision: 'Karanlık görüş', attacks: 'Saldırılar', size: 'Boyut', resist: 'Direnç', damage: 'Hasar', mastery: 'Ustalık',
       weight: 'Ağırlık', attune: 'Uyumlanma', charges: 'Yük', strength: 'Güç şartı', stealth: 'Gizlen', repeatable: 'Tekrar alınabilir',
-      abilityBonus: 'Yetenek artışı', skills: 'Beceriler', tool: 'Alet',
+      abilityBonus: 'Yetenek artışı', skills: 'Beceriler', tool: 'Alet', languages: 'Diller',
       hitDie: 'Can zarı', primary: 'Birincil yetenek', saves: 'Kurtarma yetkinlikleri', armorTraining: 'Zırh eğitimi', weaponProf: 'Silah yetkinliği',
       spellcasting: 'Büyü', minLevel: 'En düşük seviye', cost: 'Bedel' },
     sec: { features: 'Özellikler', traits: 'Tür özellikleri', links: 'İlgili kayıtlar', places: 'Ortamlar', desc: 'Açıklama', buff: 'Artı', debuff: 'Eksi', classFeatures: 'Seviye 1–20 sınıf özellikleri', classOptions: 'Sınıf seçenekleri', monsterFeatures: 'Özellikler ve eylemler' },
@@ -1018,7 +1018,7 @@ export const TR_EXTRA = {
     noDesc: 'Türkçe açıklama henüz yok.',
     monsterSummary: (size: string, type: string, cr: string, ac: number, hp: number) => `${size} ${type}; CR ${cr}, AC ${ac}, ${hp} HP.`,
     /** KATALOG-F2: katalog canavarının hız türleri ve haritadaki kaplaması (altıgen). */
-    speedKind: { fly: 'uçuş', swim: 'yüzme', climb: 'tırmanma', hover: 'süzülür', burrow: 'kazma' } as Record<string, string>, footprint: 'Kaplama', hexes: (n: number) => `${n} altıgen`,
+    speedKind: { fly: 'uçuş', swim: 'yüzme', climb: 'tırmanma', hover: 'süzülür', burrow: 'kazma', earthBend: 'Toprak Bükme' } as Record<string, string>, footprint: 'Kaplama', hexes: (n: number) => `${n} altıgen`,
     /** KATALOG-DEX-DENGE-HAZIRLIK: katalog canavarı kartı (Mühür Ruhu evrim çizgisi, hasar bağışıklığı/zayıflık, eylem satırları, Faz 2). */
     kat: {
       evo: 'Evrim', sv: (n: number) => `Sv.${n}`, line: (dmg: string) => `${dmg} çizgisi`, immune: 'Hasar bağışıklığı', vuln: 'Zayıflık', defense: 'Savunma', phases: 'Fazlar',

@@ -16,7 +16,7 @@ import { katalog109On } from './katalog109Surum';
 import { sourceDown } from './sourceDown';
 import { b94On } from './b94Surum';
 import { isPlantZone, soyPlantWalker } from './altSoySurum';
-import { freeShapeFor, freeShapeProblem, pathProblem } from './freeShape';
+import { freeShapeFor, freeShapeProblem, pathProblem, scaleFreeShape, wallPathOf } from './freeShape';
 import { cageOpenEvents, cageStepBlocked, castCageHexes } from './forcecage';
 import { healRoll } from './healMax';
 import { coverFrom } from './cover';
@@ -61,6 +61,7 @@ import { k73cOn } from './k73cSurum';
 import { START_PULL } from './zoneHooks';
 import { te99On } from './te99Surum';
 import { karar104On } from './karar104Surum';
+import { ftToHex, hexesWithin, hexToFt } from '../rules/hexScale';
 
 type CastCommand = Extract<Command, { type: 'cast_spell' }>;
 
@@ -429,7 +430,7 @@ export function movableZoneOf(state: BattleState, actor: Combatant): { zone: Spe
 export function shiftZoneEvents(state: BattleState, z: SpellZone, to: Offset, maxFt: number): BattleEvent[] | string {
   const from = z.center ?? z.hexes[Math.floor(z.hexes.length / 2)];
   if (!from) return 'Alanın merkezi yok.';
-  if (distance(from, to) * 5 > maxFt) return `${z.name} en çok ${maxFt} ft taşınır.`;
+  if (hexToFt(distance(from, to), state) > maxFt) return `${z.name} en çok ${maxFt} ft taşınır.`;
   const a = offsetToAxial(from); const b = offsetToAxial(to);
   const size = sizeOf(state);
   const hexes = z.hexes.map((h) => { const x = offsetToAxial(h); return axialToOffset({ q: x.q + b.q - a.q, r: x.r + b.r - a.r }); })
@@ -622,7 +623,7 @@ function castHexes(state: BattleState, actor: Combatant, spell: Spell, aim: Offs
   const cg = spell.mechanics.zone?.cage;
   // Kuyruk K65b (sürüm 49, `freeShape`): Forcecage serbest şekil: seçilen bitişik altıgenler (kutu en çok 4, kafes 19;
   // menzil her altıgende, görüş ilkinde). Hapis, itme, CHA save ve görüş kesme K62'deki gibi alanın altıgenlerinden.
-  const fs = cg ? spell.mechanics.freeShape : undefined;
+  const fs = cg ? scaleFreeShape(spell.mechanics.freeShape, state) : undefined;
   if (cg && fs) {
     const hexes = cmd?.targetHexes?.length ? cmd.targetHexes : aim ? [aim] : [];
     const why = freeShapeProblem(state, actor, spell, freeShapeFor(fs, cmd?.choice ?? null), hexes);
@@ -630,8 +631,8 @@ function castHexes(state: BattleState, actor: Combatant, spell: Spell, aim: Offs
   }
   if (cg) {
     if (!aim) return fail(`${spell.name}: hedef altıgen seç.`);
-    if (distance(actor.pos, aim) * 5 > spell.rangeFt) return fail(`${spell.name}: hedef menzil dışında (${spell.rangeFt} ft).`);
-    return castCageHexes(state, aim, cmd?.choice === 'cage' ? 'bars' : 'box', cg.barsRadius);
+    if (hexToFt(distance(actor.pos, aim), state) > spell.rangeFt) return fail(`${spell.name}: hedef menzil dışında (${spell.rangeFt} ft).`);
+    return castCageHexes(state, aim, cmd?.choice === 'cage' ? 'bars' : 'box', hexesWithin(cg.barsRadiusFt, state));
   }
   // Kuyruk K67b (sürüm 51, Dancing Lights): ayrı ışık noktaları (en çok 4, `targetHexes`) ya da birleşik biçim (tek nokta).
   if (danceMax(state, spell)) {
@@ -642,7 +643,7 @@ function castHexes(state: BattleState, actor: Combatant, spell: Spell, aim: Offs
   }
   if (!spell.area) return fail(`${spell.name}: alan tanımı yok.`);
   // Kuyruk S2 (sürüm 41, Wind Wall `wallPath`): serbest duvar: birbirine bitişik altıgen yolu (en çok N), ilki menzilde.
-  const wp = ruleVersion(state) >= 41 ? spell.mechanics.wallPath : undefined;
+  const wp = ruleVersion(state) >= 41 ? wallPathOf(spell.mechanics, state) : undefined;
   if (wp && cmd?.targetHexes?.length) return wallPathHexes(state, actor, spell, cmd.targetHexes, wp, spell.mechanics.pathRules);
   // Kuyruk S2 (sürüm 41, Plant Growth `excludable`): seçilen altıgenler alanın dışında kalır.
   if (ruleVersion(state) >= 41 && spell.mechanics.excludable && cmd?.excludeHexes?.length) {
@@ -687,7 +688,7 @@ export function executeZoneCast(state: BattleState, actor: Combatant, cmd: CastC
   // Kuyruk A8 (Moonbeam, `repeat.moveFt`): taşıma mesafesi sınırlı (merkezden en çok bu kadar ft).
   const moveFt = spell0.mechanics.repeat?.moveFt;
   const from = existing ? existing.center ?? existing.hexes[Math.floor(existing.hexes.length / 2)] : undefined;
-  if (existing && moveFt && aim && from && distance(from, aim) * 5 > moveFt) return fail(`${spell0.name} en çok ${moveFt} ft taşınır.`);
+  if (existing && moveFt && aim && from && hexToFt(distance(from, aim), state) > moveFt) return fail(`${spell0.name} en çok ${moveFt} ft taşınır.`);
   const slot = repeat ? { ok: true as const, slotLevel: actor.concentration?.slotLevel ?? spell0.level, events: [] as BattleEvent[] }
     : spendSlot(actor, spell0.level, cmd.slotLevel, spell0.name, cmd.free);
   if (!slot.ok) return slot;
@@ -698,7 +699,7 @@ export function executeZoneCast(state: BattleState, actor: Combatant, cmd: CastC
   // Kuyruk 18 H2: büyücüye bağlı yürüyen alan (Antilife Shell).
   if (spec.anchorSelf && !repeat) {
     const evs: BattleEvent[] = [...slot.events, ...concentrationEvent(state, actor, spell, slot.slotLevel),
-      { type: 'spell_cast', actorId: actor.id, targetId: null, label: spell.name, slotLevel: slot.slotLevel, note: `${spec.anchorSelf * 5} ft aura` }];
+      { type: 'spell_cast', actorId: actor.id, targetId: null, label: spell.name, slotLevel: slot.slotLevel, note: `${hexToFt(spec.anchorSelf, state)} ft aura` }];
     evs.push(anchoredZoneEvent(applyEvents(state, evs), actor, spell, actor.id, spec.anchorSelf, slot.slotLevel ?? spell.level));
     return finish(state, evs);
   }
@@ -826,7 +827,7 @@ export function zoneDriftEvents(state: BattleState, casterId: string): BattleEve
     // En yakın eksen: vektörle iç çarpımı en büyük yön (küp koordinatında).
     const dot = (d: { q: number; r: number }) => d.q * v.q + d.r * v.r + (-d.q - d.r) * (-v.q - v.r);
     const dir = [...AXIAL_DIRECTIONS].sort((a, b) => dot(b) - dot(a))[0] as { q: number; r: number };
-    const steps = Math.round(spec.drift / 5);
+    const steps = Math.round(ftToHex(spec.drift, state));
     const moved = ax.map((a) => axialToOffset({ q: a.q + dir.q * steps, r: a.r + dir.r * steps }))
       .filter((h) => h.col >= 0 && h.row >= 0 && h.col < size.cols && h.row < size.rows);
     out.push(moved.length ? { type: 'zone_moved', zoneId: z.id, hexes: moved } : { type: 'zone_ended', zoneId: z.id, name: z.name, reason: 'expired' });

@@ -167,7 +167,7 @@ describe('move', () => {
   });
   it('hız 30 ft = 6 altıgen; bütçe aşılırsa reddedilir, kalan bütçe sonraki yürüyüşte kullanılır', () => {
     const s = at({ A: o(1, 1), B: o(12, 2) });
-    expect(speedHexes(s.combatants.A as Combatant)).toBe(6);
+    expect(speedHexes(s.combatants.A as Combatant, null)).toBe(6);
     const first = ok(move(s, 'A', o(1, 5))).state; // sütun boyunca 4 altıgen
     expect(first.combatants.A?.movementUsed).toBe(4);
     const tooFar = move(first, 'A', o(3, 2)); // 4 altıgen gerekir, 2 kaldı
@@ -194,7 +194,7 @@ describe('move', () => {
   it('uçan yaratık lavın üstünden geçer ve uçuş hızını kullanır', () => {
     const wyvern = { ...combatantFromMonster(getMonster('wyvern'), { id: 'W' }) };
     const s = at({ A: o(1, 1), B: o(12, 2), W: o(12, 3) }, VOLKAN, [wyvern]);
-    expect(speedHexes(s.combatants.W as Combatant)).toBe(16);
+    expect(speedHexes(s.combatants.W as Combatant, null)).toBe(16);
     const turnW = { ...s, turnIndex: s.order.indexOf('W') };
     const r = ok(move(turnW, 'W', o(7, 3), GM));
     expect(r.state.combatants.W?.pos).toEqual(o(7, 3));

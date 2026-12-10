@@ -34,8 +34,8 @@ export interface TerrainType {
   blocksSight?: boolean;
   /** Bir seviye çıkmanın hareket maliyeti (`climb` kuralı, Adım 8). */
   climbCost?: number;
-  /** Işık kaynağı (`darkness` kuralı, Adım 8). */
-  light?: { radiusHexes: number };
+  /** Işık kaynağı (`darkness` kuralı, Adım 8): yarıçap ft (V2-HARITA B2; okunurken ⌊ft / hexFeet⌋ altıgen). */
+  light?: { radiusFt: number };
   /** Algı ile fark edilene kadar görünmez (tuzak). */
   hidden?: boolean;
   /**
@@ -68,7 +68,7 @@ const TYPES: TerrainType[] = [
   { char: 'a', name: 'Ağaç', height: 0, movement: 'blocked', cover: 5, blocksSight: true },
   { char: 'g', name: 'Çalılık, sazlık', height: 0, movement: 'difficult', cover: 2 },
   { char: 'v', name: 'Sarkıt, dikit', height: 0, movement: 'blocked', cover: 5 },
-  { char: 'e', name: 'Işıklı kristal', height: 0, movement: 'blocked', cover: 5, light: { radiusHexes: 4 } },
+  { char: 'e', name: 'Işıklı kristal', height: 0, movement: 'blocked', cover: 5, light: { radiusFt: 20 } },
   { char: 'n', name: 'Sığ su, çamur', height: 0, movement: 'difficult', cover: 0 },
   { char: 'b', name: 'Derin batak', height: 0, movement: 'normal', cover: 0, rule: 'bog' },
   { char: 'w', name: 'Derin su', height: 0, movement: 'difficult', cover: 0, rule: 'deepWater' },

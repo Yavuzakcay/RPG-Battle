@@ -18,6 +18,7 @@ import { distance } from '../rules/hex';
 import { hasDarkness, inShadowAt } from './maprules';
 import { globalRule } from './ruleControl';
 import { resourceLeft, type BattleEvent, type BattleState, type Combatant } from './types';
+import { withinFt } from '../rules/hexScale';
 
 export const BOON_TURN_REFILL: Record<string, string> = { 'peerless-aim': 'peerlessAim', 'blink-steps': 'blinkSteps' };
 const on = (state: BattleState) => !!globalRule(state, 'featuresK19');
@@ -47,7 +48,7 @@ export function shadowyFormResist(state: BattleState, c: Combatant): string[] {
 export function fateHolder(state: BattleState, c: Combatant, ally: boolean): string | undefined {
   if (!on(state) || !c.pos) return undefined;
   return Object.values(state.combatants).find((h) => h.hp > 0 && h.traits?.includes('improve-fate') && resourceLeft(h, 'improveFate') > 0
-    && (ally ? h.side === c.side : h.side !== c.side) && !!h.pos && (h.id === c.id || distance(h.pos, c.pos as NonNullable<Combatant['pos']>) <= 12))?.id;
+    && (ally ? h.side === c.side : h.side !== c.side) && !!h.pos && (h.id === c.id || withinFt(distance(h.pos, c.pos as NonNullable<Combatant['pos']>), 60, state)))?.id;
 }
 
 /** Free Casting: harcanan 1–4. seviye slot d4 tutarsa geri gelir. */

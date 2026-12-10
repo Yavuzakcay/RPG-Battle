@@ -181,7 +181,7 @@
           "hexes": [[7, 4], [9, 3], [8, 6], [10, 5]],
           "dc": 12,
           "perceptionDc": 13,
-          "radiusHexes": 2,
+          "radiusFt": 10,
           "note": "Kuyruk 24: otların arasında gizli sarmaşık kapanı. Parti üyesi turuna 2 altıgen içinde başlar ve pasif Algısı DC 13'e yeterse fark eder; giren STR DC 12 save, başarısızsa Restrained (eylemle STR (Athletics) DC 12 kurtulma; ağ yüzeyinin kuralı). Her sarmaşık bir kez."
         },
         {
@@ -216,7 +216,7 @@
           "hexes": [[7, 4], [9, 3], [8, 6], [10, 5]],
           "dc": 12,
           "perceptionDc": 13,
-          "radiusHexes": 2,
+          "radiusFt": 10,
           "note": "Kuyruk 24: otların arasında gizli sarmaşık kapanı. Parti üyesi turuna 2 altıgen içinde başlar ve pasif Algısı DC 13'e yeterse fark eder; giren STR DC 12 save, başarısızsa Restrained (eylemle STR (Athletics) DC 12 kurtulma; ağ yüzeyinin kuralı). Her sarmaşık bir kez."
         },
         {
@@ -229,7 +229,7 @@
         {
           "id": "night",
           "lights": [[1, 4], [14, 4]],
-          "lightRadiusHexes": 1,
+          "lightRadiusFt": 5,
           "passivePerceptionPenalty": 5,
           "hideAdvantage": true,
           "note": "Gece: yalnızca iki açıklık ay ışığında (1 altıgen). Işıksız altıgende gizlenene karşı karanlık görüşü olmayan gözcünün pasif Algısı −5, Gizlen zarı avantajlı."

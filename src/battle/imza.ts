@@ -38,6 +38,7 @@ import { isIncapacitated } from '../rules/conditions';
 import type { Ability } from '../rules/abilities';
 import type { CharacterSheet } from '../rules/stats';
 import { resourceLeft, type ActiveEffect, type BattleEvent, type BattleState, type Combatant, type ExtraDamage, type UsableFeature } from './types';
+import { hexesWithin, hexToFt, type HexScaleSrc } from '../rules/hexScale';
 
 type Etki = Record<string, unknown> & { name: string; sure: number; sureEfsanevi?: number; icon?: string };
 export interface ImzaSpec {
@@ -52,7 +53,7 @@ export interface ImzaSpec {
   acikHava?: boolean; dostlarDahil?: boolean; efsaneviBasariSure?: number;
   /** Kuyruk K54 (sürüm 25+): yeni eylem; eski savaşta yok. `etki25` sürüm 25'te `etki` yerine (Son Ders aurası). */
   k54?: boolean; etki25?: Etki; menzilSeviye?: Record<string, number>; boyutEnCok?: string; kip?: string; mesafe?: number;
-  agirlikSeviye?: Record<string, string[]>; hedefVeHex?: boolean; engel?: string; enCokHex?: number;
+  agirlikSeviye?: Record<string, string[]>; hedefVeHex?: boolean; engel?: string; enCokHex?: number; enCokFt?: number;
   /** Kuyruk K54b: eylemin geçerli olduğu kural sürümü aralığı (eski kayıt kendi sürümünün eylemini görür). */
   surumMin?: number; surumMax?: number;
   /** Kuyruk K54b: özel eylem parametreleri (sayılar veride). */
@@ -131,7 +132,7 @@ export function withImza(state: BattleState): BattleState {
     const adds: ActiveEffect[] = pasifler(c).filter((p) => typeof p.etki.name === 'string' && !(old && p.k54) && v >= (p.surumMin ?? 0))
       .map((p) => {
         const out: Record<string, unknown> = { ...p.etki, id: `imza:${p.sinif}/${p.ozellik}`, name: p.etki.name as string, sourceId: c.id };
-        resolveAuras(out, c);
+        resolveAuras(out, c, state);
         // Görev KANCA-122 B3 (Dalgıç Basınca Alışkın): karanlık görüş yoksa 60 ft, varsa +30 ft.
         if (out.darkvisionPlus) { out.darkvision = darkvisionPlusFt(c, out.darkvisionPlus as { yoksa: number; varsa: number }); delete out.darkvisionPlus; }
         return out as unknown as ActiveEffect;
@@ -169,7 +170,7 @@ const bondedOf = (state: BattleState, actor: Combatant) => Object.values(state.c
 
 function within(state: BattleState, a: Combatant, b: Combatant, ft: number | undefined): boolean {
   if (ft === undefined || !state.map || !a.pos || !b.pos) return true;
-  return gap64(state, a, b) * 5 <= ft;
+  return hexToFt(gap64(state, a, b), state) <= ft;
 }
 const alive = (c: Combatant) => c.hp > 0 && c.life !== 'dead' && !c.summon?.gone && isTargetable(c);
 
@@ -274,12 +275,16 @@ function makeEffect(e: Etki, id: string, actor: Combatant, state: BattleState, l
   if (typeof out.hitDie === 'string') out.hitDie = expr(out.hitDie, actor);
   if (out.dice && typeof (out.dice as { die: string }).die === 'string') out.dice = { ...(out.dice as object), die: expr((out.dice as { die: string }).die, actor) };
   if (typeof out.tempHp === 'string') out.tempHp = num(out.tempHp, actor);
-  resolveAuras(out, actor);
+  resolveAuras(out, actor, state);
   return out as unknown as ActiveEffect;
 }
-/** Kuyruk K54: aura miktarları belirteçle ($wis, $cha…; en az 1). */
-function resolveAuras(out: Record<string, unknown>, actor: Combatant): void {
-  if (Array.isArray(out.auras)) out.auras = (out.auras as Array<Record<string, unknown>>).map((a) => {
+/**
+ * Kuyruk K54: aura miktarları belirteçle ($wis, $cha…; en az 1). Görev V2-HARITA B2: veride yarıçap ft (`radiusFt`); savaşçının
+ * auralarına altıgen yarıçap (`radius` = ⌊ft / hexFeet⌋; 5 ft ızgarada eski değer) yazılır.
+ */
+function resolveAuras(out: Record<string, unknown>, actor: Combatant, state: HexScaleSrc): void {
+  if (Array.isArray(out.auras)) out.auras = (out.auras as Array<Record<string, unknown>>).map((a0) => {
+    const a = Object.fromEntries(Object.entries(a0).map(([k, v]) => (k === 'radiusFt' && typeof v === 'number' ? ['radius', hexesWithin(v, state)] : [k, v])));
     const e = a.effect as Record<string, unknown>;
     return { ...a, effect: { ...e, ...(typeof e.amount === 'string' ? { amount: Math.max(1, num(e.amount, actor)) } : {}), ...(typeof e.dice === 'string' ? { dice: expr(e.dice, actor) } : {}) },
       ...(a.save && (a.save as { dcAb?: Ability[] }).dcAb ? { save: { ability: (a.save as { ability: Ability }).ability, dc: imzaDc(actor, (a.save as { dcAb: Ability[] }).dcAb) } } : {}) };
@@ -404,7 +409,7 @@ function refrainTarget(state: BattleState, actor: Combatant, spec: ImzaSpec, tar
   const p = imzaPasifler(actor).find((x) => x.ozellik === 'refrain')?.etki.nakarat as { menzilFt: number } | undefined;
   if (!p) return null;
   return Object.values(state.combatants).filter((c) => alive(c) && c.id !== first.id && c.id !== actor.id && c.side === first.side && c.pos
-    && gap64(state, first, c) * 5 <= p.menzilFt).sort((a, b) => gap64(state, first, a) - gap64(state, first, b) || a.id.localeCompare(b.id))[0] ?? null;
+    && hexToFt(gap64(state, first, c), state) <= p.menzilFt).sort((a, b) => gap64(state, first, a) - gap64(state, first, b) || a.id.localeCompare(b.id))[0] ?? null;
 }
 
 /** Aynı adlı etkilerin sınırı: sınırı aşacak kadar eskisi biter (en erken biteni önce). */
@@ -433,8 +438,8 @@ function decreeEvents(state: BattleState, actor: Combatant, ally: Combatant, rng
 function decreeMoveProblem(state: BattleState, ally: Combatant | undefined, to: Offset | undefined): string | null {
   if (!ally?.pos) return 'Bir dost seç.';
   if (!to) return 'Varış altıgenini seç.';
-  const half = Math.floor(speedHexes(ally) / 2);
-  if (distance(ally.pos, to) > half) return `Dost en çok ${half * 5} ft yer değiştirir.`;
+  const half = Math.floor(speedHexes(ally, state) / 2);
+  if (distance(ally.pos, to) > half) return `Dost en çok ${hexToFt(half, state)} ft yer değiştirir.`;
   return teleportProblem(state, ally, to, { rangeFt: 1e6, sight: false });
 }
 

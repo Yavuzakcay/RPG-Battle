@@ -480,7 +480,8 @@ export interface SpellMechanics {
   illusionAt?: boolean;
   /** Kuyruk S2: alandan altıgen çıkarılabilir (Plant Growth `cast_spell.excludeHexes`). */
   excludable?: boolean;
-  /** Kuyruk S2: serbest duvar yolu (Wind Wall `cast_spell.targetHexes`, en çok N altıgen). */
+  /** Kuyruk S2: serbest duvar yolu (Wind Wall `cast_spell.targetHexes`). PR-B3: uzunluk ft (`wallPathFt`, okuyan `freeShape.ts` `wallPathOf`); `wallPath` eski 5 ft altıgen. */
+  wallPathFt?: number;
   wallPath?: number;
   /** Kuyruk S2: Flaming Sphere engel/çukur ve yanıcı nesne tutuşturma. */
   sphereTerrain?: boolean;
@@ -617,8 +618,8 @@ export interface ZoneSpec {
   /** Kuyruk K62 (sürüm 46): yıkılan panelin yerinde kalan donuk hava perdesi (CON save, perdeden turda ilk geçişte; yukarı slot başına `upDice`). */
   /** Kuyruk K62 (sürüm 46): duvar yaratığın altıgeninden geçince yaratık itilir ve bu save'i atar (Wall of Ice 10d6 Cold, yukarı slot başına `upDice`). */
   cutDamage?: { dice: string; type: string; save: Ability; upDice: string };
-  /** Kuyruk K62 (sürüm 46): Forcecage; alan hazır ayarlı kafes (yarıçap `barsRadius` altıgen) ya da kutu (2×2) olur, tutsakları çıkarmaz (`forcecage.ts`). */
-  cage?: { barsRadius: number };
+  /** Kuyruk K62 (sürüm 46): Forcecage; alan hazır ayarlı kafes (yarıçap `barsRadiusFt`; Görev V2-HARITA B2: ⌊ft / hexFeet⌋ altıgen) ya da kutu (2×2) olur, tutsakları çıkarmaz (`forcecage.ts`). */
+  cage?: { barsRadiusFt: number };
   /** Kuyruk K62 (sürüm 46): Delayed Blast Fireball; boncuk alanı (`bead.ts`): süre (tur) ve fırlatma menzili (ft); konsantrasyon bağı alanda değil, patlama kancasında. */
   bead?: { rounds: number; throwFt: number };
   frigidAir?: { dice: string; type: string; save: Ability; upDice: string };
@@ -641,7 +642,8 @@ export interface ZoneSpec {
    * Kuyruk K66a (sürüm 50): Earthquake yarıkları (`src/battle/fissure.ts`): sayı zarı, derinlik zarı × adım ft, genişlik
    * (altıgen), altından yarık geçemeyen yapı nesneleri.
    */
-  fissures?: { count: string; depthDie: string; depthStepFt: number; widthHexes: number; structureKinds: string[] };
+  /** Görev V2-HARITA B2: yarık genişliği ft (`widthFt`, şerit sayısı ⌊ft / hexFeet⌋); `widthHexes` yalnız eski kayıttaki alan kuralında (`SpellZone.spec`). */
+  fissures?: { count: string; depthDie: string; depthStepFt: number; widthFt: number; widthHexes?: number; structureKinds: string[] };
   /**
    * Kuyruk K66b (sürüm 50): Earthquake yapı hasarı (`src/battle/quake.ts`): dökümde ve büyücünün tur sonlarında yapıya hasar;
    * yükseklik (ft) yapı türü başına (`panel`: Wall of Stone/Ice paneli); çöküş save'i, zarı, enkazdan kurtulma DC'si, enkaz zemini.

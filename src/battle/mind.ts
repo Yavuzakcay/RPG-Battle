@@ -8,6 +8,7 @@
  * - Mirror Image (`mirrorImageHit`): isabette her kopya için d6, biri 3+ ise kopya vurulur ve yok olur.
  */
 import { featureLevel } from './classLevel';
+import { adjacentFt } from '../rules/hexScale';
 import { wardProtects } from './possessionCore';
 import { spells } from '../data';
 import { AXIAL_DIRECTIONS, costsFrom, distance, offsetToAxial, type Offset } from '../rules/hex';
@@ -85,9 +86,9 @@ export function compelEvents(state: BattleState, id: string, e: ActiveEffect, mo
     current = applyEvents(current, [dash]);
   }
   const me = current.combatants[id] as Combatant;
-  const budget = speedHexes(me) - me.movementUsed;
+  const budget = speedHexes(me, state) - me.movementUsed;
   if (budget <= 0) return events;
-  if (mode === 'approach' && distance(me.pos as Offset, src.pos) <= 1) return events;
+  if (mode === 'approach' && adjacentFt(distance(me.pos as Offset, src.pos), current)) return events;
   const size = { cols: current.map?.tiles[0]?.length ?? 0, rows: current.map?.tiles.length ?? 0 };
   const costs = costsFrom(me.pos as Offset, size, moveCostFn(current, me), budget);
   const here = distance(me.pos as Offset, src.pos);

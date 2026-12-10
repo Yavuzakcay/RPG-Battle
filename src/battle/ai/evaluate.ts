@@ -14,6 +14,7 @@ import { mechanicsAt } from '../spellVersion';
 import aiData from '../../../data/yapay-zeka.json';
 import { spells } from '../../data';
 import { distance, type Offset } from '../../rules/hex';
+import { adjacentFt, adjacentHexes, ftToHex } from '../../rules/hexScale';
 import data from '../../../data/yz-roller.json';
 import type { BattleState, Combatant, Command } from '../types';
 import { aiStats, previewCommand, type CommandPreview } from './preview';
@@ -95,9 +96,9 @@ function exposure(state: BattleState, actor: Combatant, h: Offset, helpers: AiHe
     if (!f.pos) continue;
     const d = distance(f.pos, h);
     const ranged = f.weaponOptions.some((o) => o.ranged) || (f.attacks ?? []).some((a) => a.ranged);
-    if (d <= 1) t += helpers.threat(f);
+    if (adjacentFt(d, state)) t += helpers.threat(f);
     else if (ranged) t += helpers.threat(f) * 0.3;
-    else if (d <= 1 + Math.ceil(f.speed / 5)) t += helpers.threat(f) * 0.4;
+    else if (d <= adjacentHexes(state) + Math.ceil(ftToHex(f.speed, state))) t += helpers.threat(f) * 0.4;
   }
   void state;
   return t;
@@ -234,14 +235,14 @@ function kipParts(state: BattleState, actor: Combatant, cmd: Command, kip: 'teki
     if (ctl > 0 && mult > 0) out.tekilKontrol = ctl * mult;
     if (cmd.type === 'cast_spell' && !actor.concentration && spells.find((s) => s.name === cmd.spellName)?.concentration) out.tekilKons = Y114.tekil.konsantrasyonBonus;
     if (cmd.type === 'attack' && cmd.option.ranged && !cmd.option.spell && roleOf(actor) === 'tank' && meleeMinded(actor) && actor.pos) {
-      const reach = Math.floor(actor.speed / 5) + 1;
+      const reach = Math.floor(ftToHex(actor.speed, state)) + adjacentHexes(state);
       if (foes.some((f) => f.pos && distance(f.pos, actor.pos as Offset) <= reach)) out.kapan114 = -Y114.tekil.kapanCeza;
     }
   } else {
     const tid = (cmd as { targetId?: string }).targetId;
     const t = tid ? state.combatants[tid] : undefined;
     if (t && t.side !== actor.side && t.pos && Object.values(state.combatants).some((a) => a.side === actor.side && a.id !== actor.id && a.hp > 0 && a.spellNames.length > 0
-      && a.spellSaveDc !== null && a.pos && distance(a.pos, t.pos as Offset) <= 1)) out.koruma114 = Y114.grup.korumaOncelik;
+      && a.spellSaveDc !== null && a.pos && adjacentFt(distance(a.pos, t.pos as Offset), state))) out.koruma114 = Y114.grup.korumaOncelik;
   }
   return out;
 }

@@ -144,7 +144,7 @@
           "optional": true,
           "trigger": "gm",
           "everyRounds": 3,
-          "radius": 1,
+          "radiusFt": 5,
           "save": "DEX",
           "dc": 13,
           "damage": "4d6",
@@ -168,7 +168,7 @@
           "check": {
             "skill": "athletics",
             "dcBase": 10,
-            "dcPerExtraHex": 2
+            "dcPer5Ft": 2
           },
           "natural20": "safe",
           "natural1": "fall",
@@ -230,7 +230,7 @@
           "optional": true,
           "trigger": "gm",
           "everyRounds": 3,
-          "radius": 1,
+          "radiusFt": 5,
           "save": "DEX",
           "dc": 13,
           "damage": "4d6",
@@ -254,7 +254,7 @@
           "check": {
             "skill": "athletics",
             "dcBase": 10,
-            "dcPerExtraHex": 2
+            "dcPer5Ft": 2
           },
           "natural20": "safe",
           "natural1": "fall",

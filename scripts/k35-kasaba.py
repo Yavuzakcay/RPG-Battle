@@ -90,14 +90,14 @@ g, p, e = demirci()
 write('kasaba-demirci-tapinak', 'Demirci ve Tapınak', 'Smithy and Temple', g, p, e, [
     {'id': 'gunduz', 'name': 'Gündüz', 'nameEn': 'Day', 'image': 'maps/yerlesim/kasaba-demirci-tapinak.webp', 'rules': [], 'effects': []},
     {'id': 'gece', 'name': 'Gece', 'nameEn': 'Night', 'image': 'maps/yerlesim/kasaba-demirci-tapinak-gece.webp',
-     'rules': [{'id': 'night', 'lights': [[2, 5], [9, 9], [18, 4], [19, 4]], 'lightRadiusHexes': 2, 'passivePerceptionPenalty': 5, 'hideAdvantage': True,
+     'rules': [{'id': 'night', 'lights': [[2, 5], [9, 9], [18, 4], [19, 4]], 'lightRadiusFt': 10, 'passivePerceptionPenalty': 5, 'hideAdvantage': True,
                 'note': 'Gece: demirci ocağı, fener ve tapınak mumlarının 2 altıgeni aydınlık.'}],
      'effects': [{'type': 'flicker', 'intensity': 0.5}]},
 ], 'd-z-zemin', 'Kasaba sokağı: batıda demirci (bina geçilmez, ocak ve kuyu geçilmez, örs/sandık/varil siper), ortada kaldırım yol, doğuda tapınak (sunak geçilmez) ve bahçe; çit ve çalılar zorlu. Güney yolu meydana, kuzey yolu hub\'a.')
 g, p, e = lagim()
 write('kasaba-lagim', 'Kasaba Lağımı', 'Town Sewers', g, p, e, [
     {'id': 'karanlik', 'name': 'Karanlık lağım', 'nameEn': 'Dark sewers', 'image': 'maps/yerlesim/kasaba-lagim.webp',
-     'rules': [{'id': 'darkness', 'unlitSightHexes': 3, 'darkvisionHexes': 12, 'lightRadiusHexes': 3, 'lights': [[5, 2], [16, 2]],
+     'rules': [{'id': 'darkness', 'unlitSightFt': 15, 'darkvisionFt': 60, 'lightRadiusFt': 15, 'lights': [[5, 2], [16, 2]],
                 'unseenTargetsUntargetable': True, 'unseenAttackerAdvantage': True,
                 'note': 'Karanlık lağım: yalnızca iki meşalenin çevresi aydınlık; ışıksız altıgende karanlık görüşü olmayan 3 altıgen görür.'}],
      'effects': [{'type': 'drip', 'intensity': 0.4}]},

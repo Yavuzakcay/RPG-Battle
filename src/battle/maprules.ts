@@ -11,7 +11,9 @@
  * GM tetiklemeli kurallar (patlama, lav yükselmesi, dalga) `map_trigger` komutuyla çalışır.
  * İsteğe bağlı edilgen kurallar (karanlık, masumları koru) kurulumda `MapState.options` ile açılır.
  */
+import { gemStormVeilOn } from './gemTam2Core';
 import { bodyOf, gap, isMultiHex53 } from './body';
+import { dataFt, dataHexes, ftToHex, hexToFt, hexesWithin } from '../rules/hexScale';
 import { discoverOnEnter, discoverOnTurnStart } from './hiddenObjects';
 import { desertEnterEvents, floodTrigger, stormAgainstWind, stormName } from './desert';
 import { avalancheTrigger, brazierLights, snowMoveCost, weatherAttack, wildsEnterEvents, wildsTurnEndEvents, wildsTurnStartEvents } from './wilds';
@@ -84,6 +86,15 @@ export function ruleOf(state: BattleState, id: string): MapRuleData | undefined 
 const num = (r: MapRuleData | Record<string, unknown>, key: string): number => {
   const v = r[key];
   if (typeof v !== 'number') throw new Error(`Harita kuralı "${String(r.id)}": "${key}" sayı olmalı`);
+  return v;
+};
+/**
+ * Görev V2-HARITA B2: kuralda ft olarak yazılmış mesafe (`<ad>Ft`) bu savaşın ızgarasında altıgen (⌊ft / hexFeet⌋); eski
+ * kayıtların Game Master ezmesindeki eski altıgen anahtarı (`legacy`) kazanır. Yoksa hata (eski `num` gibi).
+ */
+const numHexes = (state: BattleState, r: MapRuleData | Record<string, unknown>, ftKey: string, legacy: string): number => {
+  const v = dataHexes(r, ftKey, state, legacy);
+  if (v === undefined) throw new Error(`Harita kuralı "${String(r.id)}": "${ftKey}" sayı olmalı`);
   return v;
 };
 const text = (r: MapRuleData | Record<string, unknown>, key: string): string => {
@@ -161,7 +172,7 @@ export function saveEffect(
 ): BattleEvent {
   const auto = (save === 'str' || save === 'dex') && autoFailsStrDexSave(c.conditions);
   // Görev AS1a (77+): alt soyun hasar/durum kurtarma dezavantajı harita mekaniklerinde de (`genis`).
-  const r = roll(c, `${save.toUpperCase()} save`, c.saves[save], dc, saveMode('normal', c, save, undefined, { ...(opts.hit?.type ? { damage: opts.hit.type } : {}), ...(opts.onFailCondition ? { against: [opts.onFailCondition] } : {}), genis: true }), rng, auto, saveDice(c, save));
+  const r = roll(c, `${save.toUpperCase()} save`, c.saves[save], dc, saveMode('normal', c, save, undefined, { ...(opts.hit?.type ? { damage: opts.hit.type } : {}), ...(opts.onFailCondition ? { against: [opts.onFailCondition] } : {}), ...(rule === 'trap' || rule === 'vineTrap' ? { kind: 'trap' } : {}), genis: true }), rng, auto, saveDice(c, save));
   const ev: Extract<BattleEvent, { type: 'map_effect' }> = { type: 'map_effect', rule, targetId: c.id, text: what, roll: r };
   if (opts.hit && (!r.success || opts.hit.halfOnSave)) Object.assign(ev, hurt(c, opts.hit, r.success, rng));
   if (!r.success && opts.onFailCondition && !c.conditions.includes(opts.onFailCondition)) ev.addCondition = opts.onFailCondition;
@@ -325,7 +336,7 @@ export function turnStartMapEvents(state: BattleState, c: Combatant, rng: Rng): 
     const passive = 10 + skillBonus(c, 'perception');
     const dc = num(trap, 'perceptionDc');
     for (const h of trapHexes(state)) {
-      if (!known.has(trapKey(h)) && distance(c.pos, h) <= num(hidden, 'radiusHexes') && passive >= dc) {
+      if (!known.has(trapKey(h)) && distance(c.pos, h) <= numHexes(state, hidden, 'radiusFt', 'radiusHexes') && passive >= dc) {
         events.push({ type: 'map_note', text: `${c.name} pasif Algıyla (${passive} / DC ${dc}) bir tuzak fark etti (${h.col + 1},${h.row + 1}).`, trapFound: h });
       }
     }
@@ -338,7 +349,7 @@ export function turnStartMapEvents(state: BattleState, c: Combatant, rng: Rng): 
     const passive = 10 + skillBonus(c, 'perception');
     const dc = num(vine, 'perceptionDc');
     for (const h of vineHexes(state)) {
-      if (!known.has(trapKey(h)) && distance(c.pos, h) <= (typeof vine.radiusHexes === 'number' ? vine.radiusHexes : 2) && passive >= dc) {
+      if (!known.has(trapKey(h)) && distance(c.pos, h) <= (dataHexes(vine, 'radiusFt', state, 'radiusHexes') ?? hexesWithin(10, state)) && passive >= dc) {
         events.push({ type: 'map_note', text: `${c.name} pasif Algıyla (${passive} / DC ${dc}) otların arasında sarmaşık kapanı fark etti (${h.col + 1},${h.row + 1}).`, trapFound: h });
       }
     }
@@ -529,15 +540,18 @@ export function enterHexEvents(state: BattleState, c: Combatant, at: Offset, rng
  * Kuyruk 19 (görev 10): görüş sınırı kuralı. Harita `darkness` kuralı yoksa ve Game Master "Gece görüşü kuralları"
  * (`nightVision`, varsayılan kapalı) açıkken gece haritasında (`night`) SRD görüşü: ışıksız altıgen karanlık; karanlık
  * görüşlü (Darkvision) ya da Blindsight/Truesight menzilindeki görür; görmeyen saldıran dezavantajlı (hedef seçilebilir),
- * görülmeyen saldıran avantajlı. Görüş menzili gece kuralında `unlitSightHexes` (varsayılan 2: yıldız ışığı).
+ * görülmeyen saldıran avantajlı. Görüş menzili gece kuralında `unlitSightFt` (varsayılan 10 ft: yıldız ışığı; V2-HARITA B2 öncesi
+ * `unlitSightHexes` 2).
  */
 export function darkRule(state: BattleState): MapRuleData | undefined {
   const dark = ruleOf(state, 'darkness');
   if (dark) return dark;
   const night = ruleOf(state, 'night');
   if (!night || !globalRule(state, 'nightVision')) return undefined;
-  return { id: 'darkness', darkvisionHexes: 12, unlitSightHexes: typeof night.unlitSightHexes === 'number' ? night.unlitSightHexes : 2,
-    unseenTargetsUntargetable: false, unseenAttackerAdvantage: true, unseenTargetDisadvantage: true, lights: night.lights, lightRadiusHexes: night.lightRadiusHexes } as MapRuleData;
+  // Görev V2-HARITA B2: mesafeler ft (okunurken ⌊ft / hexFeet⌋; 5 ft ızgarada eski 12 / 2 altıgen).
+  return { id: 'darkness', darkvisionFt: 60, unlitSightFt: dataFt(night, 'unlitSightFt', 'unlitSightHexes') ?? 10,
+    unseenTargetsUntargetable: false, unseenAttackerAdvantage: true, unseenTargetDisadvantage: true, lights: night.lights,
+    lightRadiusFt: dataFt(night, 'lightRadiusFt', 'lightRadiusHexes') } as MapRuleData;
 }
 
 function lightRule(state: BattleState): MapRuleData | undefined {
@@ -582,21 +596,25 @@ const DARK_CACHE = new WeakMap<BattleState, Set<string>>();
 /** Nokta ışık kaynakları: parlak yarıçap `r` (−1: parlak yok) ve ek loş `dim` (altıgen). */
 function lightSources(state: BattleState, rule: MapRuleData): Array<{ at: Offset; r: number; dim: number }> {
   const dark = ruleOf(state, 'darkness');
-  const r0 = rule.lightRadiusHexes ?? ruleOf(state, 'night')?.lightRadiusHexes;
-  // Kuyruk K67b (sürüm 51): harita ışıklarının SRD değerleri veride (meşale 20 ft parlak + 20 ft loş: `brightRadiusHexes`).
-  const radius = dimLightOn(state) && typeof rule.brightRadiusHexes === 'number' ? rule.brightRadiusHexes : typeof r0 === 'number' ? r0 : 0;
-  // Kuyruk K67a: harita ışıklarının ek loş halkası veride (`dimRadiusHexes`, `tileDimRadiusHexes`; yoksa 0).
-  const dimR = dimLightOn(state) && typeof rule.dimRadiusHexes === 'number' ? rule.dimRadiusHexes : 0;
+  // Görev V2-HARITA B2: yarıçaplar veride ft (`lightRadiusFt` …), burada ⌊ft / hexFeet⌋ altıgen; eski anahtar (`…Hexes`) kazanır.
+  const r0 = dataHexes(rule, 'lightRadiusFt', state, 'lightRadiusHexes') ?? dataHexes(ruleOf(state, 'night'), 'lightRadiusFt', state, 'lightRadiusHexes');
+  // Kuyruk K67b (sürüm 51): harita ışıklarının SRD değerleri veride (meşale 20 ft parlak + 20 ft loş: `brightRadiusFt`).
+  const bright = dataHexes(rule, 'brightRadiusFt', state, 'brightRadiusHexes');
+  const radius = dimLightOn(state) && bright !== undefined ? bright : r0 ?? 0;
+  // Kuyruk K67a: harita ışıklarının ek loş halkası veride (`dimRadiusFt`, `tileDimRadiusFt`; yoksa 0).
+  const dimR = (dimLightOn(state) ? dataHexes(rule, 'dimRadiusFt', state, 'dimRadiusHexes') : undefined) ?? 0;
   const sources = ((rule.lights as unknown[] | undefined) ?? []).map((xy) => ({ at: ruleHex(state, xy), r: radius, dim: dimR }));
   // Kuyruk 29 K28b: sönmemiş mangallar (`brazierLight`).
-  // K67b (sürüm 51): mangalın parlak/loş yarıçapı kuralda (`brightRadius`, `dimRadius`; SRD'de mangal yok, meşale değeri).
+  // K67b (sürüm 51): mangalın parlak/loş yarıçapı kuralda (`brightRadiusFt`, `dimRadiusFt`; SRD'de mangal yok, meşale değeri).
   const br = dimLightOn(state) ? ruleOf(state, 'brazierLight') : undefined;
-  sources.push(...brazierLights(state).map((b) => ({ ...b, ...(typeof br?.brightRadius === 'number' ? { r: br.brightRadius } : {}), dim: typeof br?.dimRadius === 'number' ? br.dimRadius : 0 })));
-  const tileDim = dimLightOn(state) && typeof dark?.tileDimRadiusHexes === 'number' ? dark.tileDimRadiusHexes : 0;
+  const brBright = dataHexes(br, 'brightRadiusFt', state, 'brightRadius');
+  const brDim = dataHexes(br, 'dimRadiusFt', state, 'dimRadius') ?? 0;
+  sources.push(...brazierLights(state).map((b) => ({ ...b, ...(brBright !== undefined ? { r: brBright } : {}), dim: brDim })));
+  const tileDim = (dimLightOn(state) ? dataHexes(dark, 'tileDimRadiusFt', state, 'tileDimRadiusHexes') : undefined) ?? 0;
   state.map?.tiles.forEach((row, r) => [...row].forEach((ch, col) => {
-    // Işık veren zeminin yarıçapı kuralda ezilebilir (mağara: loş kristaller, `tileLightRadiusHexes`).
+    // Işık veren zeminin yarıçapı kuralda ezilebilir (mağara: loş kristaller, `tileLightRadiusFt`).
     const light = terrainOf(ch).light;
-    const tileR = typeof dark?.tileLightRadiusHexes === 'number' ? dark.tileLightRadiusHexes : light?.radiusHexes;
+    const tileR = dataHexes(dark, 'tileLightRadiusFt', state, 'tileLightRadiusHexes') ?? (light ? hexesWithin(light.radiusFt, state) : undefined);
     if (light && tileR !== undefined) sources.push({ at: { col, row: r }, r: tileR, dim: tileDim });
   }));
   // Görev B4: büyü ışıkları (Light, Daylight, Faerie Fire, Flame Blade); K67a: süren etkide ek loş `lightDim`.
@@ -689,14 +707,14 @@ export function perceivedLevel(state: BattleState, observer: Combatant, at: Offs
   const lv = lightLevelAt(state, at);
   if (lv === 'bright' || !observer.pos) return lv;
   const d = distance(observer.pos, at);
-  if (observer.traits?.includes('devils-sight') && d * 5 <= 120) return 'bright';
+  if (observer.traits?.includes('devils-sight') && hexToFt(d, state) <= 120) return 'bright';
   // Kuyruk K67b: Blindsight (fiziksel görmeye dayanmaz) ve Truesight (normal ve büyülü karanlığı deler) menzilinde ceza yok.
   const sense = sightSenseFt(state, observer);
-  if (sense > 0 && d * 5 <= sense) return 'bright';
+  if (sense > 0 && hexToFt(d, state) <= sense) return 'bright';
   if (magicDarkHexes(state).has(`${at.col},${at.row}`)) return 'dark';
   const dv = darkvisionOf(observer);
   const dark = darkRule(state);
-  const dvHexes = globalRule(state, 'darkvisionRange') || !dark ? Math.floor(dv / 5) : num(dark, 'darkvisionHexes');
+  const dvHexes = globalRule(state, 'darkvisionRange') || !dark ? Math.floor(ftToHex(dv, state)) : numHexes(state, dark, 'darkvisionFt', 'darkvisionHexes');
   if (dv > 0 && d <= dvHexes) return lv === 'dark' ? 'dim' : 'bright';
   return lv;
 }
@@ -779,12 +797,12 @@ export function canSee(state: BattleState, observer: Combatant, target: Combatan
   const magicDark = magicDarkHexes(state).has(`${target.pos.col},${target.pos.row}`);
   // Devil's Sight (Görev WARLOCK): büyülü karanlığın içini de görür.
   // Denge turu (kural sürümü 17, `darkvisionRange`): karanlık görüş menzili yaratığın kendi değeri (SRD: 60/90/120… ft);
-  // eski savaşlarda kuraldaki sabit `darkvisionHexes` (12 altıgen = 60 ft).
+  // eski savaşlarda kuraldaki sabit `darkvisionFt` (60 ft = 12 altıgen; V2-HARITA B2 öncesi `darkvisionHexes`).
   const dv = darkvisionOf(observer);
-  const dvHexes = globalRule(state, 'darkvisionRange') ? Math.floor(dv / 5) : num(dark, 'darkvisionHexes');
-  const range = dv > 0 && (!magicDark || !!observer.traits?.includes('devils-sight')) ? dvHexes : num(dark, 'unlitSightHexes');
+  const dvHexes = globalRule(state, 'darkvisionRange') ? Math.floor(ftToHex(dv, state)) : numHexes(state, dark, 'darkvisionFt', 'darkvisionHexes');
+  const range = dv > 0 && (!magicDark || !!observer.traits?.includes('devils-sight')) ? dvHexes : numHexes(state, dark, 'unlitSightFt', 'unlitSightHexes');
   // Feral Senses (Ranger; Görev F): 30 ft Blindsight (karanlıkta 6 altıgen içi görülür).
-  return gap(state, observer, target) <= (observer.traits?.includes('feral-senses') ? Math.max(range, 6) : range);
+  return gap(state, observer, target) <= (observer.traits?.includes('feral-senses') ? Math.max(range, hexesWithin(30, state)) : range);
 }
 
 /** Haritadan gelen saldırı etkileri ve siper; görülemeyen hedefte hata. */
@@ -811,6 +829,8 @@ export function mapAttackSources(
   // Görev HAVA-H3-EK (125+): iki uç da tavan altındaysa hava (fırtına, kum, tipi) işlemez.
   const havaAcik = !havaOn(state) || havaArada(state, attacker.pos, target.pos);
   if (ranged && havaAcik && stormNow(state)) sources.push({ effect: 'disadvantage', reason: 'Fırtına' });
+  // Görev GEM-TAM Faz 2 (134+): Delta Storm Veil (Delta'nın düşmanı örtünün içinden ya da içine atış yapıyor).
+  else if (ranged && (gemStormVeilOn(state, attacker) || gemStormVeilOn(state, attacker, target.pos))) sources.push({ effect: 'disadvantage', reason: 'Storm Veil' });
   const crenel = ruleOf(state, 'crenel');
   if (crenel && ranged) {
     const from = (crenel.fromTerrain as string[] | undefined) ?? [];
@@ -825,15 +845,15 @@ export function mapAttackSources(
   sources.push(...weather.sources);
   const sand = havaAcik ? ruleOf(state, 'sandstorm') : undefined;
   if (sand) {
-    const sight = num(sand, 'visibilityHexes');
+    const sight = numHexes(state, sand, 'visibilityFt', 'visibilityHexes');
     const name = stormName(sand);
     if (d > sight) return fail(`${name}: ${sight} altıgenden uzağı görülmez (${d}).`);
-    if (ranged && d > num(sand, 'rangedDisadvantageBeyondHexes')) sources.push({ effect: 'disadvantage', reason: name });
+    if (ranged && d > numHexes(state, sand, 'rangedDisadvantageBeyondFt', 'rangedDisadvantageBeyondHexes')) sources.push({ effect: 'disadvantage', reason: name });
     // Kuyruk 29 K22: fırtınada rüzgâra karşı atış dezavantajlı (kural sürümü 9; rüzgâr yönü `wind`).
     if (ranged && stormAgainstWind(state, attacker.pos, target.pos)) sources.push({ effect: 'disadvantage', reason: `${name}: rüzgâra karşı` });
   }
   const storm = havaAcik ? ruleOf(state, 'storm') : undefined;
-  if (storm && ranged && d > num(storm, 'rangedDisadvantageBeyondHexes')) {
+  if (storm && ranged && d > numHexes(state, storm, 'rangedDisadvantageBeyondFt', 'rangedDisadvantageBeyondHexes')) {
     sources.push({ effect: 'disadvantage', reason: 'Fırtına' });
   }
   return { sources, cover };
@@ -897,7 +917,7 @@ export function executeMapTrigger(state: BattleState, rule: string, at: Offset |
   }
   if (rule === 'eruption') {
     if (!at) return fail('Patlamanın merkez altıgeni seçilmeli.');
-    const area = withinRange(at, num(r, 'radius'), sizeOf(state));
+    const area = withinRange(at, numHexes(state, r, 'radiusFt', 'radius'), sizeOf(state));
     const rolled = rollDice(text(r, 'damage'), rollTag(rng, { kind: 'damage' }));
     events.push({ type: 'map_note', text: `Yanardağ patlaması: merkez ${at.col + 1},${at.row + 1}, hasar ${rolled.rolls.join('+')} = ${rolled.total}.` });
     for (const c of victims.filter((v) => area.some((h) => sameHex(h, v.pos as Offset)))) {

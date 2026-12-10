@@ -27,6 +27,7 @@ import { canReact, reactionUsed } from './reactions';
 import { checkBase } from './ruleVersion';
 import { deepWaterHex, inWater, submerged } from './underwaterCore';
 import type { BattleEvent, BattleState, Combatant, Command } from './types';
+import { ftToHex, type HexScaleSrc } from '../rules/hexScale';
 
 export { dalisSpec, type DalisSpec };
 
@@ -45,16 +46,16 @@ export function diveProblem(state: BattleState, actor: Combatant): string | null
 }
 
 /** Yakın dövüş erişimi (altıgen): en uzun yakın dövüş seçeneği, yoksa 5 ft. */
-function reachHexes(c: Combatant): number {
+function reachHexes(c: Combatant, s: HexScaleSrc): number {
   const ft = Math.max(5, ...c.weaponOptions.filter((o) => !o.ranged).map((o) => o.reachFt ?? 5));
-  return Math.ceil(ft / 5);
+  return Math.ceil(ftToHex(ft, s));
 }
 
 /** Dalan canavarı yakalamayı deneyebilecekler (sıra düzeninde). */
 export function diveGrabbers(state: BattleState, diver: Combatant): Combatant[] {
   const ids = [...state.order, ...Object.keys(state.combatants).filter((id) => !state.order.includes(id))];
   return ids.map((id) => state.combatants[id]).filter((c): c is Combatant => !!c && c.id !== diver.id && c.side !== diver.side
-    && !c.civilian && !!c.pos && canReact(c) && gap3D(state, c, diver) <= reachHexes(c));
+    && !c.civilian && !!c.pos && canReact(c) && gap3D(state, c, diver) <= reachHexes(c, state));
 }
 
 /** Başarı olasılığı (d20, normal kip; öneri için). */

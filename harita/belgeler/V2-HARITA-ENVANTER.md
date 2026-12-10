@@ -253,6 +253,14 @@ Gruplar envanterden (öncelik D > E > C > B > A; bir harita tek gruba yazılır,
 
 ## 6. V2 görselleri (Görev V2-HARITA A, Aşama 0)
 
+### 10 Aralık 2026 kullanıcı kararları (Görev V2-HARITA B ile işlendi)
+
+1. **Volkan Hazine Odası** (`volkan/volkan-hazine.jpg`) bir savaş haritasıdır: ortada ejderha iskeleti, ışınlanma çemberi, maden arabası ve rayı, mavi kristaller; iki köprü giriş noktası; sağ üstte merdivenle çıkılan hazine terası (sandık, yumurta, kapı) yüksek zemin; yıkık sütunlar. Volkan'ın 5. haritası (`volkan-hazine`); v1 karşılığı yok, yeni harita, JSON uydurulmadı.
+2. **Volkan Lav Gölü** = `volkan/volkan-boss.jpg` (lav gölünde üç kayalık platform ve küçük adacıklar). Envanterde `volkan-lav-golu` adıyla anılır. **Kesinleşti (kullanıcı kararı 2026-12-10, B3 düzeltmesi):** Volkan Lav Gölü yeni bir harita DEĞİL; klasik `volkan` haritasının kendisidir (`harita/volkan/volkan-boss.json`, kimlik `volkan`, görsel `volkan/volkan-boss`). Yalnız görünen ad "Lav Adaları" → "Lav Gölü" olur (Aşama 2/C'de, TR/EN). Dosya yeniden adlandırılmaz.
+3. `derinlikler/derinlikler-isinlanma-salonu.jpg` ile `volkan/volkan-portal-salonu.jpg` **farklı iki haritadır**; ayrı satırlar. Derinlikler'deki yeni harita (`derinlikler-isinlanma-salonu`); sefer düğümüne bağlanması Serüven aşamasında belirlenecek.
+4. Sunaklar (26), Malek (7) ve Mezar Labirenti 3D'de kalır; bu iş kapsamı dışı.
+
+
 Kaynak: `assets-ham/harita-v2/<bolge>/` (depo dışı). Tarih 2026-12-10, dal `v2-harita-a`. `greybox/`, `kroki/`, `geri-alinan/` alt klasörleri sayılmadı. **Açı** kameranın yere göre yükselişi (90 = tam tepeden), gözle tahmin ±10°. **Düzenli** = tek düz zemin düzlemi, 4 köşe homografisi yeter; "hayır" = çok düzeyli/uçurum/düzensiz dış sınır (yükseklik, rampa ya da maske poligonu gerekir). **v1 JSON** = `harita/<bolge>/<ad>.json` var mı; **ızgara** = `harita/<bolge>/izgara/<kimlik>.json` (Aşama 1) var mı. Sunaklar (26), Malek (7) ve Mezar Labirenti 3D'de kaldı: listede yok. CSV'de aynı bilgi `v2_*` sütunlarında (v1 varyant satırına bağlı; bağlanmayanlar dosyanın sonunda ayrı satır, v1 sütunları boş).
 
 | ölçü | değer |
@@ -318,7 +326,7 @@ Kaynak: `assets-ham/harita-v2/<bolge>/` (depo dışı). Tarih 2026-12-10, dal `v
 | `deniz/deniz-ada.jpg` | harita | 70° | evet | 2480×1664 | 1.49 | ada/gunes | evet | hayır | görsel var, ızgara yok |  |
 | `deniz/deniz-gemi-taslak.jpg` | taslak | 50° | evet | 2480×1664 | 1.49 | gemi | evet | hayır | taslak / eski deneme |  |
 | `deniz/deniz-gemi.jpg` | harita | 55° | evet | 2480×1664 | 1.49 | gemi/gunes | evet | hayır | görsel var, ızgara yok | güverte kırpılmış (gemi kenarı görselden taşıyor) |
-| `derinlikler/derinlikler-isinlanma-salonu.jpg` | harita | 55° | evet | 2571×1568 | 1.64 | isinlanma-salonu | evet | hayır | görsel var, ızgara yok | adı ışınlanma salonu, sahne lav köprülü salon; v1 karşılığı doğrulanmalı |
+| `derinlikler/derinlikler-isinlanma-salonu.jpg` | harita | 55° | evet | 2571×1568 | 1.64 | — (yeni: `derinlikler-isinlanma-salonu`) | hayır | hayır | görsel var, ızgara yok | **ayrı harita** (kullanıcı kararı 2026-12-10): `volkan/volkan-portal-salonu.jpg` (`isinlanma-salonu`) ile aynı değil; lav köprülü salon; yeni harita, sefer düğümü Serüven aşamasında |
 | `derinlikler/derinlikler-kripta-buz.jpg` | harita | 60° | evet | 2528×1696 | 1.491 | — (yeni: `derinlikler-kripta-buz`) | hayır | hayır | görsel var, ızgara yok | Kripta planı (yeni) |
 | `derinlikler/derinlikler-kripta-donen-zemin.jpg` | harita | 70° | evet | 2496×1664 | 1.5 | — (yeni: `derinlikler-kripta-donen-zemin`) | hayır | hayır | görsel var, ızgara yok | Kripta planı (yeni) |
 | `derinlikler/derinlikler-kripta-galeri-a-ham.jpg` | taslak | 70° | evet | 2528×1696 | 1.491 | — (yeni: `derinlikler-kripta-galeri-a`) | hayır | hayır | taslak / eski deneme | ham sürüm |
@@ -344,11 +352,11 @@ Kaynak: `assets-ham/harita-v2/<bolge>/` (depo dışı). Tarih 2026-12-10, dal `v
 | `orman/orman-ork-kampi.jpg` | harita | 50° | evet | 2576×1571 | 1.64 | orman-ork-kampi/gunduz | evet | hayır | görsel var, ızgara yok |  |
 | `orman/orman-yol-gece.jpg` | harita | 45° | evet | 2576×1438 | 1.791 | orman/gece | evet | hayır | görsel var, ızgara yok |  |
 | `orman/orman-yol.jpg` | harita | 45° | evet | 2576×1438 | 1.791 | orman/orman | evet | hayır | görsel var, ızgara yok |  |
-| `volkan/volkan-boss.jpg` | harita | 50° | hayır | 2528×1696 | 1.491 | volkan/normal | evet | hayır | görsel var, ızgara yok | lav adaları, ayrı yükseklikler |
+| `volkan/volkan-boss.jpg` | harita | 50° | hayır | 2528×1696 | 1.491 | volkan/normal, volkan/uyuyan-ejderha (**Volkan Lav Gölü**; envanter adı `volkan-lav-golu`) | — | hayır | görsel var, ızgara yok | lav gölünde üç kayalık platform ve küçük adacıklar; klasik `volkan` haritasının kendisi, yeni harita değil (kullanıcı kararı 2026-12-10, B3 düzeltmesi); görünen ad "Lav Adaları" → "Lav Gölü" Aşama 2/C'de (TR/EN); dosya yeniden adlandırılmaz |
 | `volkan/volkan-demirhane.jpg` | harita | 45° | hayır | 2528×1696 | 1.491 | volkanik-demirhane/varsayilan | evet | hayır | görsel var, ızgara yok | sahanlık + merdiven |
-| `volkan/volkan-hazine.jpg` | harita | 45° | hayır | 2528×1696 | 1.491 | — (yeni: `volkan-hazine`) | hayır | hayır | görsel var, ızgara yok | v1 karşılığı yok (yeni) |
+| `volkan/volkan-hazine.jpg` | harita | 45° | hayır | 2528×1696 | 1.491 | — (yeni: `volkan-hazine`, Volkan'ın 5. haritası) | hayır | hayır | görsel var, ızgara yok | **savaş haritası** (kullanıcı kararı 2026-12-10; ödül sahnesi değil): ortada ejderha iskeleti, ışınlanma çemberi, maden arabası ve rayı, mavi kristaller; iki köprü giriş noktası; sağ üstte merdivenle çıkılan hazine terası (sandık, yumurta, kapı) yüksek zemin; yıkık sütunlar. v1 karşılığı yok: yeni harita, JSON uydurulmadı |
 | `volkan/volkan-kopru.jpg` | harita | 45° | hayır | 2528×1696 | 1.491 | kanyon-koprusu/varsayilan | evet | hayır | görsel var, ızgara yok | kemer köprü + uçurum |
-| `volkan/volkan-portal-salonu.jpg` | harita | 50° | hayır | 2528×1696 | 1.491 | isinlanma-salonu/varsayilan | evet | hayır | görsel var, ızgara yok | platform + merdiven |
+| `volkan/volkan-portal-salonu.jpg` | harita | 50° | hayır | 2528×1696 | 1.491 | isinlanma-salonu/varsayilan | evet | hayır | görsel var, ızgara yok | platform + merdiven; `derinlikler-isinlanma-salonu.jpg` ile karıştırılmaz (ayrı harita) |
 | `volkan/volkan-tapinak.jpg` | harita | 45° | hayır | 2528×1696 | 1.491 | lav-tapinagi/varsayilan | evet | hayır | görsel var, ızgara yok | merdivenler |
 | `yerlesim/beyaz-sehir-3d-b1.png` | diorama | 35° | hayır | 2480×1664 | 1.49 | — (yeni: `beyaz-sehir-3d`) | hayır | hayır | oyun haritası değil | şehir diyoraması; savaş haritası değil |
 | `yerlesim/beyaz-sehir-3d-b2.png` | diorama | 35° | hayır | 2480×1664 | 1.49 | — (yeni: `beyaz-sehir-3d`) | hayır | hayır | oyun haritası değil |  |

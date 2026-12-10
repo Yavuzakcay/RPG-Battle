@@ -19,13 +19,14 @@ import { combatantFromMonster } from './create';
 import { lateSummonEvents } from './monsterSetup';
 import { saveEffect } from './maprules';
 import { registerCommandEnd, registerTurnStart } from './turnHooks';
-import type { ActiveEffect, BattleEvent, BattleState, Combatant } from './types';
+import { resourceLeft, type ActiveEffect, type BattleEvent, type BattleState, type Combatant } from './types';
+import { hexToFt, type HexScaleSrc } from '../rules/hexScale';
 
 interface Rebirth { radiusFt: number; dc: number; dice: string; type: string; healAllies: number; egg: string; hp: number; yenile?: string }
 interface SoulBond { sinif: string; radiusFt: number; pay: number }
 const rebirthOf = (s: BattleState, c: Combatant) => gucOf(s, gucKimligi(c))?.ozel?.rebirth as Rebirth | undefined;
 const bondOf = (s: Pick<BattleState, 'kuralSurumu'>, c: Combatant) => gucOf(s, gucKimligi(c))?.ozel?.soulBond as SoulBond | undefined;
-const near = (a: Combatant, b: Combatant, ft: number) => !!a.pos && !!b.pos && distance(a.pos, b.pos) * 5 <= ft;
+const near = (a: Combatant, b: Combatant, ft: number, S: HexScaleSrc) => !!a.pos && !!b.pos && hexToFt(distance(a.pos, b.pos), S) <= ft;
 const MARK = 'k109:rebirth';
 
 /** Faz 2 bloğu bu yaratıkta yeniden doğuşla değişti mi (faz2.ts atlar). */
@@ -41,7 +42,7 @@ export function rebirthEvents(state: BattleState, rng: import('../rules/dice').R
     out.push({ type: 'trait_turn', actorId: c.id, trait: MARK, key: `r${state.round}` },
       { type: 'map_note', text: `${c.name}: Rebirth from Ashes — Supernova!` });
     for (const o of Object.values(state.combatants)) {
-      if (o.id === c.id || o.hp <= 0 || !near(c, o, r.radiusFt) || o.summon?.gone) continue;
+      if (o.id === c.id || o.hp <= 0 || !near(c, o, r.radiusFt, state) || o.summon?.gone) continue;
       if (o.side === c.side) {
         const amount = Math.min(o.maxHp - o.hp, r.healAllies);
         if (amount > 0) out.push({ type: 'healed', actorId: c.id, targetId: o.id, label: 'Supernova', amount, targetHpAfter: o.hp + amount });
@@ -100,7 +101,7 @@ export function soulShareEvents(before: BattleState, next: BattleState): BattleE
     const b = hid ? bondOf(next, c) : undefined;
     const h0 = hid ? before.combatants[hid] : undefined;
     const h = hid ? next.combatants[hid] : undefined;
-    if (!b || !h0 || !h || c.hp <= 0 || !near(c, h, b.radiusFt)) continue;
+    if (!b || !h0 || !h || c.hp <= 0 || !near(c, h, b.radiusFt, next)) continue;
     const lost = h0.hp - h.hp;
     const share = Math.min(Math.floor(lost * b.pay), c.hp - 1);
     if (lost <= 0 || share <= 0) continue;
@@ -119,8 +120,11 @@ export function mountBondEvents(next: BattleState): BattleEvent[] {
     const mount = r.riding ? next.combatants[r.riding] : undefined;
     const bag = mount ? gucOf(next, gucKimligi(mount))?.ozel?.binekBag as { name: string; etki: Record<string, unknown> } | undefined : undefined;
     const want = mount && bag ? `k109:bag:${mount.id}` : undefined;
-    for (const e of r.effects ?? []) if (e.id.startsWith('k109:bag:') && e.id !== want) out.push({ type: 'effect_ended', targetId: r.id, effectId: e.id, name: e.name, reason: 'expired' });
-    if (want && bag && mount && !r.effects?.some((e) => e.id === want)) out.push({ type: 'effect_added', targetId: r.id, effect: { ...bag.etki, id: want, name: bag.name, sourceId: mount.id } as ActiveEffect });
+    // Görev GEM-TAM Faz 1 (132+): Sigma bağının yeniden atma bayrağı ejderhanın hakkı kaldıkça (`gemBagYeniden`); hak bitince etki bayraksız yenilenir.
+    const etki = bag && mount && bag.etki.gemReroll && resourceLeft(mount, 'gemBagYeniden') <= 0 ? (({ gemReroll: _g, ...x }) => x)(bag.etki) : bag?.etki;
+    const stale = (e: ActiveEffect) => e.id !== want || !!e.gemReroll !== !!etki?.gemReroll;
+    for (const e of r.effects ?? []) if (e.id.startsWith('k109:bag:') && stale(e)) out.push({ type: 'effect_ended', targetId: r.id, effectId: e.id, name: e.name, reason: 'expired' });
+    if (want && bag && mount && !r.effects?.some((e) => !stale(e))) out.push({ type: 'effect_added', targetId: r.id, effect: { ...etki, id: want, name: bag.name, sourceId: mount.id } as ActiveEffect });
   }
   return out;
 }

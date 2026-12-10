@@ -55,7 +55,7 @@ describe('Control Water girdabı: sürüm ve boyut', () => {
     expect(girdapOn(scene(84, [caster()], { controlWaterWhirlpool: false }))).toBe(false);
   });
   it('slot seviyesine göre yarıçap (4: 2 … en çok 5 altıgen) ve hasar (4: 2d8, slot başı +1d8)', () => {
-    expect([4, 5, 6, 7, 8, 9].map((l) => whirlpoolSize(CW, l))).toEqual([
+    expect([4, 5, 6, 7, 8, 9].map((l) => whirlpoolSize(CW, l, null))).toEqual([
       { radius: 2, dice: '2d8' }, { radius: 3, dice: '3d8' }, { radius: 4, dice: '4d8' },
       { radius: 5, dice: '5d8' }, { radius: 5, dice: '6d8' }, { radius: 5, dice: '7d8' },
     ]);

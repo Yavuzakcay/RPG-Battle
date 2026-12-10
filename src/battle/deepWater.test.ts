@@ -51,7 +51,10 @@ describe('Kuyruk 24d: çok derin su', () => {
   });
   it('Game Master kapatınca, eşik büyütülünce ve eski kayıtta (kural sürümü 4) mevcut yüzme kuralı', () => {
     const { far, near } = edge();
-    for (const s of [lake({}, { toggles: { deepWaterLimit: false } }), lake({}, { params: { deepWaterLimit: { threshold: 20 } } }), lake({}, { v: 4 })]) {
+    // V2-HARITA B2: eşik ft (`thresholdFt`); eski kaydın Game Master ezmesi (`map.ruleParams`) altıgen `threshold` ile kalır, o kazanır.
+    const base = lake();
+    const legacy = { ...base, map: { ...(base.map as NonNullable<BattleState['map']>), ruleParams: { deepWaterLimit: { threshold: 20 } } } } as BattleState;
+    for (const s of [lake({}, { toggles: { deepWaterLimit: false } }), lake({}, { params: { deepWaterLimit: { thresholdFt: 100 } } }), legacy, lake({}, { v: 4 })]) {
       expect(execute(place(s, near), { type: 'move', actorId: 'A', to: far }, P1, high).ok).toBe(true);
     }
   });

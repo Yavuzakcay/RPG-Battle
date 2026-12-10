@@ -10,7 +10,7 @@ Komut (her satır): `npm run sim:boss -- 100 --boss <kimlik> --partiler k18-figh
 100 tohum. zN = tur sınırına takılan savaş (yenilgi sayılır). Hedef: Yavru ≥ %70 (ayarlanmaz), Genç %65–70, Yetişkin %50–65,
 Kadim %30–50; aile içinde Yavru ≥ Genç ≥ Yetişkin ≥ Kadim. Parti seviyeleri 3/7/13/20 (DENGE'de ejderha eşlemesi yoktu; gem
 hatlarının 5–7/10–12/15/20 aralığına yakın, Kadim için seviye sınırı 20). Ayar yalnız aynı ailenin ejderhalarıyla eşlikçi
-ve harita seçimiyle; SRD verisi, efsanevi veri ve mekanik değişmedi. Kolay liste = yalnız ejderha (ayarsız taban, ölçülmedi).
+ve harita seçimiyle; SRD verisi, efsanevi veri ve mekanik değişmedi. Kolay liste = yalnız ejderha (ayarsız taban, ölçülmedi). Ölçümler kural sürümü 131 üstünde (birlesik'e girerken 132–134 gem/v2 işleri geldi; renkli ejderhalara dokunmuyorlar, yeniden ölçülmedi).
 
 | Ejderha | Sv | Harita | Önce F / W / ort (50 t.) | Sonra F | Sonra W | Sonra ort | Ort. tur | Ek kadro (Normal) | Hedef |
 |---|---:|---|---|---:|---:|---:|---|---|---|
@@ -68,6 +68,102 @@ Aralık dışı kalanlar ve neden:
 - **Pirinç:** savaşların %15–32'si tur sınırında bitiyor (nefes uyutması uzatıyor); oran tur sınırı dahil.
 - Haritanın etkisi büyük: Altın Yetişkin yalnız Kale Önü'nde %17, Kale Avlusu'nda %62, Dağ Karakolu'nda %59; Bronz İskele'de
   2 Genç %40, Gemi Enkazı'nda %96.
+
+## Not: GEM-TAM Faz 2 (2026-12-10, kural sürümü 134) — imza güçleri, yalnız ölçüm (ayar yok)
+
+Komut ve tohumlar Faz 1 ile aynı (50 tohum, `data/sim-boss.json` seviyeleri olduğu gibi). "132 ort." Faz 1 tablosundan. Ayar yapılmadı;
+denge Faz 3'te (135). ⚠ Yetişkin/Kadim satırları Omega Attribute 20 düzeltmesinden (30 ft, yalnız yenilenme kilidi) önce başladı:
+Omega Yetişkin/Kadim eski 60 ft + iyileşme engeliyle ölçüldü (Yavru/Genç'te bu güç yok). Erken başlayan süreçler sürüm 133 olarak
+koştu (kod 134 ile aynı).
+
+| Hat | Evre | Kimlik | Parti sv. | k18-fighter | k18-wizard | 134 ort. | 132 ort. |
+|---|---|---|---|---|---|---|---|
+| Sigma | Yavru | `sigmlet` | 7 | 72% | 72% | **72%** | 66% |
+| Sigma | Genç | `sigmyr` | 12 | 100% | 100% | **100%** | 99% |
+| Sigma | Yetişkin | `sigmadrake` | 15 | 70% | 74% | **72%** | 57% |
+| Sigma | Kadim | `sigmawyrm` | 20 | 64% | 92% | **78%** | 17% |
+| Omega | Yavru | `omeglet` | 7 | 72% | 68% | **70%** | 72% |
+| Omega | Genç | `omegyr` | 12 | 98% | 98% | **98%** | 100% |
+| Omega | Yetişkin | `omegadrake` | 15 | 2% | 6% | **4%** | 4% |
+| Omega | Kadim | `omegawyrm` | 20 | 0% | 0% | **0%** | 0% |
+| Delta | Yavru | `deltlet` | 7 | 80% | 82% | **81%** | 99% |
+| Delta | Genç | `deltyr` | 12 | 70% | 52% | **61%** | 100% |
+| Delta | Yetişkin | `deltadrake` | 15 | 28% | 16% | **22%** | 50% |
+| Delta | Kadim | `deltawyrm` | 20 | 0% z3 | 0% z2 | **0%** | 2% |
+| Alfa | Yavru | `alphlet` | 5 | 100% | 94% z3 | **97%** | 97% |
+| Alfa | Genç | `alphyr` | 10 | 98% | 100% | **99%** | 100% |
+| Alfa | Yetişkin | `alphadrake` | 15 | 86% | 84% | **85%** | 81% |
+| Alfa | Kadim | `alphawyrm` | 20 | 22% | 26% | **24%** | 42% |
+| Gamma | Yavru | `gamlet` | 5 | 62% | 66% | **64%** | 43% |
+| Gamma | Genç | `gammyr` | 10 | 40% | 46% | **43%** | 43% |
+| Gamma | Yetişkin | `gammadrake` | 15 | 42% | 32% | **37%** | 49% |
+| Gamma | Kadim | `gammawyrm` | 20 | 0% | 0% | **0%** | 0% |
+
+Gözlemler (ayar yok, Faz 3'e not; nedenler savaş kaydıyla doğrulanmadı):
+- **Sigma Kadim %78** (132: %17), Yetişkin %72: Prism Ward eski yarı can yansıtmasının yerine yalnız büyü hasarını yansıtıyor;
+  dövüşçü parti artık yansıma almıyor. Sigma hattı Kadim > Yetişkin (sıra bozuk).
+- **Delta düştü** (Yavru %81, Genç %61, Yetişkin %22; 132: 99/100/50): imza nefesi kademesi (Jade Beam tepki kaybı, −1d4/−2d4) ve
+  Storm Veil'in menzilli dezavantajı.
+- **Alfa Kadim %24** (132: %42): Blue Lightning Deafened + Tidal Surge itme/Prone.
+- **Gamma Yavru %64** (132: %43): olası gürültü + nefes kademesi; Yetişkin %37 (Frozen Dread).
+- Omega Yetişkin/Kadim ve Gamma/Delta Kadim %0–4 aynı; Faz 3 baz çizgisi düzeltmeden sonra yeniden ölçülür.
+
+## Not: V2-YZ-HIZ (2026-12-10, kural sürümü 133, değişmedi) — yapay zekâ karar süresi, 3 ft ızgara önce/sonra
+
+Yalnız hız: YZ kararları aynı (aynı tohumla imzalar aynı; 144 savaşlık 5 ft taramada 0 fark), kazanma oranları değişmez, denge
+ölçümü gerekmez. Komut: `npm run sim:yz-sure -- 3 kale --parti <P> [--ince]` (`--ince`: 3 ft fikstür `src/map/fixtures/ucFt.ts`).
+Ayrıntı DECISIONS.md V2-YZ-HIZ.
+
+| Ölçüm (kale, 3 savaş) | Karar | Ort. ms | p95 | p99 | En uç | ×4 ort. (≤ 250) | ×4 p95 (≤ 1500) | ×4 > 1500 ms karar | İmza |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| Büyücü 5 ft, önce | 765 | 68,2 | 223,5 | 838,5 | 4581,5 | 272,8 | 894,2 | 25 (%3,3) | a863899b |
+| Büyücü 5 ft, sonra | 765 | 53,8 | 201,2 | 582,9 | 2658,1 | 215,3 | 804,8 | 16 (%2,1) | a863899b |
+| Büyücü 3 ft, önce | 423 | 199,8 | 952,7 | 1786,1 | 4603,5 | 799,3 | 3810,7 | 57 (%13,5) | 7d496481 |
+| Büyücü 3 ft, sonra | 423 | 63,0 | 256,5 | 441,9 | 795,6 | 252,0 | **1026,0** | 8 (%1,9) | 7d496481 |
+| Standart 5 ft, önce | 894 | 37,2 | 129,3 | 360,4 | 1566,7 | 149,0 | 517,4 | 8 (%0,9) | addd6174 |
+| Standart 5 ft, sonra | 894 | 34,4 | 123,7 | 324,2 | 1305,7 | 137,7 | 494,9 | 8 (%0,9) | addd6174 |
+| Standart 3 ft, önce | 594 | 102,6 | 512,5 | 1167,4 | 1409,1 | 410,4 | 2049,9 | 40 (%6,7) | 667d8a87 |
+| Standart 3 ft, sonra | 594 | 48,5 | 176,1 | 442,3 | 621,5 | 194,1 | **704,5** | 10 (%1,7) | 667d8a87 |
+
+## Not: GEM-TAM Faz 1 (2026-12-10, kural sürümü 132) — taş ejderha yapısı, yalnız ölçüm (ayar yok)
+
+Komut (her satır): `npx vite-node src/sim/bossRun.ts -- 50 --boss <kimlik> --partiler k18-fighter,k18-wizard --kol hazırlıklı --zorluk normal`
+(tohum 1–50; senaryo ve parti seviyeleri `data/sim-boss.json` olduğu gibi: Sigma/Omega/Delta 7/12/15/20, Alfa/Gamma 5/10/15/20).
+"Önce" sütunu GEM-KADIM-DENGE'nin 131 ortalaması (100 tohum); Alfa satırları GEM-BASLANGIC tablosundan (Alphazar 127). Faz 1'de
+ayar yapılmadı; denge Faz 3'te (134).
+
+| Hat | Evre | Kimlik | Parti sv. | k18-fighter | k18-wizard | 132 ort. | Önce ort. | Ort. tur (F / W) |
+|---|---|---|---|---|---|---|---|---|
+| Sigma | Yavru | `sigmlet` | 7 | 70% | 62% | **66%** | 64% | 5,6 / 5,9 |
+| Sigma | Genç | `sigmyr` | 12 | 98% | 100% | **99%** | 100% | 3,8 / 3,8 |
+| Sigma | Yetişkin | `sigmadrake` | 15 | 54% | 60% | **57%** | 58% | 9,0 / 9,2 |
+| Sigma | Kadim | `sigmawyrm` | 20 | 20% | 14% | **17%** | 16% | 10,4 / 10,8 |
+| Omega | Yavru | `omeglet` | 7 | 74% | 70% | **72%** | 68% | 8,6 / 8,9 |
+| Omega | Genç | `omegyr` | 12 | 100% | 100% | **100%** | 100% | 6,2 / 6,5 |
+| Omega | Yetişkin | `omegadrake` | 15 | 0% | 8% | **4%** | 19% | 8,5 / 7,3 |
+| Omega | Kadim | `omegawyrm` | 20 | 0% | 0% | **0%** | 18% | 13,3 / 13,5 |
+| Delta | Yavru | `deltlet` | 7 | 98% | 100% | **99%** | 100% | 3,9 / 3,8 |
+| Delta | Genç | `deltyr` | 12 | 100% | 100% | **100%** | 100% | 6,1 / 6,3 |
+| Delta | Yetişkin | `deltadrake` | 15 | 50% | 50% | **50%** | 58% | 10,5 / 10,4 |
+| Delta | Kadim | `deltawyrm` | 20 | 4% z1 | 0% | **2%** | 16% | 14,6 / 15,7 |
+| Alfa | Yavru | `alphlet` | 5 | 100% | 94% z3 | **97%** | 95% | 13,4 / 13,9 |
+| Alfa | Genç | `alphyr` | 10 | 100% | 100% | **100%** | 100% | 5,9 / 5,7 |
+| Alfa | Yetişkin | `alphadrake` | 15 | 78% z1 | 84% | **81%** | 81% | 16,9 / 16,8 |
+| Alfa | Kadim | `alphawyrm` | 20 | 40% z10 | 44% z6 | **42%** | 20% | 22,9 / 23,7 |
+| Gamma | Yavru | `gamlet` | 5 | 44% | 42% | **43%** | 44% | 8,3 / 8,8 |
+| Gamma | Genç | `gammyr` | 10 | 44% | 42% | **43%** | 46% | 9,1 / 9,1 |
+| Gamma | Yetişkin | `gammadrake` | 15 | 50% | 48% | **49%** | 51% | 10,6 / 10,4 |
+| Gamma | Kadim | `gammawyrm` | 20 | 0% | 0% | **0%** | 16% | 10,3 / 10,5 |
+
+Gözlemler (ayar yok, Faz 3'e not):
+- **Omega Yetişkin/Kadim %4 / %0** (131: %19 / %18): Toprak Bükme zorlu araziyi yok sayar ve kazma dikey listeden bağımsız;
+  olası neden (savaş kaydıyla doğrulanmadı): Yetişkin/Kadim 20-niteliği (düşen rakipten 25 geçici can + yenilenme kilidi);
+  düşen parti üyesi bu savaşta iyileştirilemiyor.
+- **Gamma Kadim %0** (131: %16): olası neden Gamma aurasının ışınlanma engeli + Kadim CR 30 (eğri değerleri). Delta Kadim %2 (131: %16):
+  olası neden Kadim CR 28 eğrisi (doğrulanmadı).
+- **Alfa Kadim %42** (127: %20): Ice Breath → Thunder Breath; hazırlıklı kolun elementi `thunder` olduğundan nefes artık kolun
+  direncine çarpıyor. Ortalama tur 23 (tur sınırı z10/z6: derin su kovalamacası, bilinen).
+- Sigma ve Yavru/Genç satırları gürültü içinde (±5).
 
 ## Not: GEM-KADIM-DENGE (2026-12-10, kural sürümü 131) — taş ejderha imzalarının ayarı, önce/sonra
 

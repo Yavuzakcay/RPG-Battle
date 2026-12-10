@@ -8,6 +8,7 @@
  * fırlatır (yaratık altıgenine girerse ya da katı bir engele çarparsa orada patlar). Saf modül.
  */
 import { areaHexes } from '../rules/area';
+import { adjacentFt, hexToFt } from '../rules/hexScale';
 import { distance, hexKey, isInside, line, type Offset } from '../rules/hex';
 import { resolveSave } from '../rules/attack';
 import { rollTag, type Rng } from '../rules/dice';
@@ -63,7 +64,7 @@ export function beadAfterEvents(state: BattleState, rng: Rng): BattleEvent[] {
 function explodeEvents(state: BattleState, z: SpellZone, rng: Rng): BattleEvent[] {
   const at = centerOf(z);
   const caster = state.combatants[z.casterId];
-  const hexes = areaHexes({ shape: 'sphere', sizeFt: 20, origin: 'point', targets: 'all' } as never, at, at, sizeOf(state));
+  const hexes = areaHexes({ shape: 'sphere', sizeFt: 20, origin: 'point', targets: 'all' } as never, at, at, sizeOf(state), state);
   const keys = new Set(hexes.map(hexKey));
   const reached = Object.values(state.combatants)
     .filter((c) => c.pos && c.hp > 0 && c.life !== 'dead' && keys.has(hexKey(c.pos)))
@@ -87,7 +88,7 @@ export function executeBeadTouch(state: BattleState, actor: Combatant, zoneId: s
   const z = beadsOf(state).find((x) => x.id === zoneId);
   if (!z || !actor.pos) return fail('Dokunulacak boncuk yok.');
   const at = centerOf(z);
-  if (distance(actor.pos, at) > 1) return fail('Boncuğa dokunmak için yanında olmalısın.');
+  if (!adjacentFt(distance(actor.pos, at), state)) return fail('Boncuğa dokunmak için yanında olmalısın.');
   const r = resolveSave({ extra: saveDice(actor, 'dex'), modifier: actor.saves.dex, dc: z.dc, mode: saveMode('normal', actor, 'dex', undefined, { damage: 'fire', genis: true }),
     autoFail: autoFailsStrDexSave(actor.conditions) }, rollTag(rng, { by: actor.id }));
   const events: BattleEvent[] = [{ type: 'map_note', text: `${actor.name}: parlayan boncuğa dokundu, DEX save ${r.total}/${z.dc} — ${r.success ? 'dayandı' : 'boncuk patlıyor'}` }];
@@ -110,7 +111,7 @@ export function executeBeadTouch(state: BattleState, actor: Combatant, zoneId: s
 export function beadThrowLanding(state: BattleState, actor: Pick<Combatant, 'id'>, z: SpellZone, to: Offset): { land: Offset; hit: boolean; hexes: Offset[] } {
   const at = centerOf(z);
   const size = sizeOf(state);
-  const path = line(at, to).slice(1).filter((h) => distance(at, h) * 5 <= (z.bead?.throwFt ?? 40));
+  const path = line(at, to).slice(1).filter((h) => hexToFt(distance(at, h), state) <= (z.bead?.throwFt ?? 40));
   let land = at;
   let hit = false;
   for (const h of path) {
@@ -119,12 +120,12 @@ export function beadThrowLanding(state: BattleState, actor: Pick<Combatant, 'id'
     land = h;
     if (occupantAt(state, h, actor.id)) { hit = true; break; }
   }
-  return { land, hit, hexes: areaHexes({ shape: 'sphere', sizeFt: 20, origin: 'point', targets: 'all' } as never, land, land, size) };
+  return { land, hit, hexes: areaHexes({ shape: 'sphere', sizeFt: 20, origin: 'point', targets: 'all' } as never, land, land, size, state) };
 }
 
 /** Arayüz: yaratığın dokunabileceği (altıgeninde ya da bitişiğinde) boncuklar. */
 export const touchableBeads = (state: BattleState, actor: Combatant): SpellZone[] =>
-  actor.pos ? beadsOf(state).filter((z) => distance(actor.pos as Offset, centerOf(z)) <= 1) : [];
+  actor.pos ? beadsOf(state).filter((z) => adjacentFt(distance(actor.pos as Offset, centerOf(z)), state)) : [];
 
 /** Yapay zekâ: boncuğu en çok düşmanı kapsayan, dost kapsamayan noktaya (en az 2 düşman ya da 20+ HP bir düşman). */
 export function beadAim(state: BattleState, actor: Combatant, foes: Combatant[], hexesAround: (c: Offset) => Offset[]): Offset | null {

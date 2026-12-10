@@ -9,6 +9,7 @@
 import { isBurrowed } from './burrow';
 import { gemDengeOn } from './gemDengeSurum';
 import type { Spell } from '../data/types';
+import { areaHexesAt, dataHexes, hexFeetOf, hexToFt, withinFt, HEX_FEET_DEFAULT, type HexScaleSrc } from '../rules/hexScale';
 import { distance, isInside, neighbors, ring, sameHex, hexKey, type Offset } from '../rules/hex';
 import type { AreaPick } from './areaAttack';
 import { bodyOf } from './body';
@@ -37,9 +38,22 @@ export function freeShapeFor(fs: FreeShape, choice?: string | null): FreeShape {
   return max !== undefined ? { ...fs, maxHexes: max } : fs;
 }
 
-/** Büyünün bu savaşın kural sürümündeki serbest şekli (yalnızca `k65` bloğu, sürüm 49+). */
-export const freeShapeOf = (state: Pick<BattleState, 'kuralSurumu'>, spell: Spell): FreeShape | undefined =>
-  mechanicsAt(state, spell).freeShape as FreeShape | undefined;
+/**
+ * PR-B3: serbest şeklin alan sınırları (`maxHexes`, `maxByChoice`; 5 ft ızgara altıgeni) bu ızgarada (`areaHexesAt`, alan oranı).
+ * 5 ft ızgarada aynı nesne döner.
+ */
+export function scaleFreeShape<T extends FreeShape | undefined>(fs: T, s: HexScaleSrc): T {
+  if (!fs || hexFeetOf(s) === HEX_FEET_DEFAULT) return fs;
+  const by = fs.maxByChoice ? Object.fromEntries(Object.entries(fs.maxByChoice).map(([k, v]) => [k, areaHexesAt(v, s)])) : undefined;
+  return { ...fs, maxHexes: areaHexesAt(fs.maxHexes, s), ...(by ? { maxByChoice: by } : {}) };
+}
+
+/** PR-B3: büyünün serbest duvar yolu (altıgen): veride ft (`wallPathFt`; eski anahtar `wallPath` 5 ft altıgen). */
+export const wallPathOf = (m: { wallPathFt?: number; wallPath?: number }, s: HexScaleSrc): number | undefined => dataHexes(m, 'wallPathFt', s, 'wallPath');
+
+/** Büyünün bu savaşın kural sürümündeki serbest şekli (yalnızca `k65` bloğu, sürüm 49+; PR-B3: ızgaraya ölçekli). */
+export const freeShapeOf = (state: Pick<BattleState, 'kuralSurumu' | 'hexFeet'>, spell: Spell): FreeShape | undefined =>
+  scaleFreeShape(mechanicsAt(state, spell).freeShape as FreeShape | undefined, state);
 
 const sizeOf = (state: BattleState) => ({ cols: state.map?.tiles[0]?.length ?? 0, rows: state.map?.tiles.length ?? 0 });
 
@@ -64,7 +78,7 @@ export function freeHexProblem(state: BattleState, actor: Combatant, spell: Spel
   if (!isInside(h, sizeOf(state))) return 'Altıgen harita dışında.';
   if (!actor.pos) return 'Büyücü haritada değil.';
   const d = distance(actor.pos, h);
-  if ((fs.rangeAll || first) && d * 5 > spell.rangeFt) return `${hexLabel(h)} menzil dışında: ${d * 5} ft, menzil ${spell.rangeFt} ft.`;
+  if ((fs.rangeAll || first) && hexToFt(d, state) > spell.rangeFt) return `${hexLabel(h)} menzil dışında: ${hexToFt(d, state)} ft, menzil ${spell.rangeFt} ft.`;
   if (first && fs.sightFirst) {
     const t = terrainAt(state, h);
     if (t.blocksSight || t.outOfBounds) return `${hexLabel(h)} ilk altıgen olamaz (${t.name}).`;
@@ -142,7 +156,7 @@ export function freeShapeAim(state: BattleState, actor: Combatant, spell: Spell,
   const order = (a: Offset, b: Offset) => a.row - b.row || a.col - b.col;
   const seeds = targets.flatMap((t) => t.hexes).filter((h) => !freeHexProblem(state, actor, spell, fs, h, true)).sort(order);
   if (!seeds.length) return null;
-  const crowd = (h: Offset) => targets.filter((t) => t.hexes.some((x) => distance(x, h) <= 2)).length;
+  const crowd = (h: Offset) => targets.filter((t) => t.hexes.some((x) => withinFt(distance(x, h), 10, state))).length;
   const seed = seeds.reduce((best, h) => (crowd(h) > crowd(best) ? h : best), seeds[0] as Offset);
   const shape: Offset[] = [seed];
   const inShape = new Set([hexKey(seed)]);
@@ -189,7 +203,7 @@ export interface PathRules {
   sightFirst?: boolean;
 }
 export function pathProblem(state: BattleState, actor: Combatant, spell: Spell, path: Offset[], max: number, rules?: PathRules): string | null {
-  if (path.length > max) return `${spell.name}: duvar en çok ${max} altıgen (${max * 5} ft).`;
+  if (path.length > max) return `${spell.name}: duvar en çok ${max} altıgen (${hexToFt(max, state)} ft).`;
   const size = sizeOf(state);
   for (let i = 0; i < path.length; i++) {
     const h = path[i] as Offset;
@@ -197,7 +211,7 @@ export function pathProblem(state: BattleState, actor: Combatant, spell: Spell, 
     if (path.slice(0, i).some((x) => sameHex(x, h))) return 'Duvar yolu aynı altıgenden iki kez geçemez.';
     if (i > 0 && distance(path[i - 1] as Offset, h) !== 1) return 'Duvar yolunun altıgenleri birbirine bitişik olmalı.';
   }
-  if (!actor.pos || (path[0] && distance(actor.pos, path[0]) * 5 > spell.rangeFt)) return `${spell.name}: duvarın başı menzil dışında (${spell.rangeFt} ft).`;
+  if (!actor.pos || (path[0] && hexToFt(distance(actor.pos, path[0]), state) > spell.rangeFt)) return `${spell.name}: duvarın başı menzil dışında (${spell.rangeFt} ft).`;
   // Kuyruk K65c (sürüm 49, panelli duvarlar): her altıgen menzilde, ilk altıgen görüşte (K65a/b serbest şekille aynı kural).
   if (rules) {
     const fs: FreeShape = { maxHexes: max, rangeAll: rules.rangeAll, sightFirst: rules.sightFirst };

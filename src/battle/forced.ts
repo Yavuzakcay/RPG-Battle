@@ -41,6 +41,7 @@ import { katlarOf, landingFt, slabBetween, standHeights, standingOn } from './st
 import { collisionDice, collisionOn, forcedMove, MOTION } from './motion';
 import { sinif97On } from './sinif97Surum';
 import { kalan100On } from './kalan100Surum';
+import { adjacentFt, adjacentHexes } from '../rules/hexScale';
 
 /** Bir yükseklik seviyesi kaç ft (tırmanma 2 altıgen = 10 ft). */
 export const LEVEL_FEET = 10;
@@ -179,7 +180,7 @@ export function acrossSlab(state: BattleState, a: Combatant, b: Combatant): bool
 /** Kuyruk K73b: bitişiklik eyleminin ret nedeni (döşeme/kutu, yatay uzaklık ya da dikey aralık). */
 function adjacencyWhy(state: BattleState, a: Combatant, b: Combatant, what: string): string {
   if (separated(state, a, b)) return 'Arada kat döşemesi ya da Forcecage kutusu var.';
-  return gap(state, a, b) > 1 ? `${what} için hedef bitişik olmalı (5 ft).` : `${what} için hedef bitişik olmalı (5 ft; dikeyde de).`;
+  return !adjacentFt(gap(state, a, b), state) ? `${what} için hedef bitişik olmalı (5 ft).` : `${what} için hedef bitişik olmalı (5 ft; dikeyde de).`;
 }
 
 /** `from`a en yakın, boş `char` altıgeni (eşitse satır, sütun sırası). */
@@ -194,13 +195,13 @@ function nearestFree(state: BattleState, target: Combatant, from: Offset, char: 
 }
 
 /** Saldıranın hedefi iteceği altıgen: eksen yönünün devamı (bitişik değillerse null). */
-export function shoveHex(attacker: Combatant, target: Combatant, state?: Pick<BattleState, 'multiHex' | 'multiHexMax'>): Offset | null {
+export function shoveHex(attacker: Combatant, target: Combatant, state?: Pick<BattleState, 'multiHex' | 'multiHexMax' | 'hexFeet'>): Offset | null {
   if (!attacker.pos || !target.pos) return null;
   // Kuyruk 43: çok altıgenli hedefte yön saldıranın bitişiğindeki gövde altıgenine doğru; çapa o yönde kayar.
-  const near = state && isMultiHex(state, target) ? bodyOf(state, target).find((h) => distance(attacker.pos as Offset, h) === 1) : target.pos;
+  const near = state && isMultiHex(state, target) ? bodyOf(state, target).find((h) => distance(attacker.pos as Offset, h) === adjacentHexes(state)) : target.pos;
   if (!near) return null;
   const dir = directionTo(attacker.pos, near);
-  if (dir === null || distance(attacker.pos, near) !== 1) return null;
+  if (dir === null || distance(attacker.pos, near) !== adjacentHexes(state)) return null;
   const step = AXIAL_DIRECTIONS[dir] as { q: number; r: number };
   const a = offsetToAxial(target.pos);
   return axialToOffset({ q: a.q + step.q, r: a.r + step.r });
@@ -275,7 +276,7 @@ export function executeGrapple(state: BattleState, actor: Combatant, targetId: s
   if (state.map && k73bOn(state)) {
     if (!actor.pos || !target.pos || !adjacent3D(state, actor, target)) return fail(adjacencyWhy(state, actor, target, 'Yakalamak'));
   } else {
-    if (state.map && (!actor.pos || !target.pos || gap(state, actor, target) !== 1)) return fail('Yakalamak için hedef bitişik olmalı (5 ft).');
+    if (state.map && (!actor.pos || !target.pos || gap(state, actor, target) !== adjacentHexes(state))) return fail('Yakalamak için hedef bitişik olmalı (5 ft).');
     if (acrossSlab(state, actor, target)) return fail('Arada kat döşemesi var.');
   }
   const ability: 'str' | 'dex' = target.saves.str >= target.saves.dex ? 'str' : 'dex';
@@ -318,7 +319,7 @@ export function executeShove(state: BattleState, actor: Combatant, targetId: str
     if (k73bOn(state)) {
       if (!actor.pos || !target.pos || !adjacent3D(state, actor, target)) return fail(adjacencyWhy(state, actor, target, 'İtmek'));
     } else {
-      if (!actor.pos || !target.pos || gap(state, actor, target) !== 1) return fail('İtmek için hedef bitişik olmalı (5 ft).');
+      if (!actor.pos || !target.pos || gap(state, actor, target) !== adjacentHexes(state)) return fail('İtmek için hedef bitişik olmalı (5 ft).');
       if (acrossSlab(state, actor, target)) return fail('Arada kat döşemesi var.');
     }
     if (effect === 'push') {

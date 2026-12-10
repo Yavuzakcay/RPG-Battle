@@ -11,6 +11,7 @@ import { speedHexes } from './reduce';
 import { globalRule } from './ruleControl';
 import type { Rng } from '../rules/dice';
 import type { BattleEvent, BattleState, Combatant } from './types';
+import { hexToFt } from '../rules/hexScale';
 
 export const featuresOn = (state: BattleState) => !!globalRule(state, 'featuresK19');
 
@@ -18,7 +19,7 @@ export const featuresOn = (state: BattleState) => !!globalRule(state, 'featuresK
 export function shiftGrant(state: BattleState, actor: Combatant): BattleEvent {
   if (!featuresOn(state)) return { type: 'disengaged', actorId: actor.id };
   // Görev B95-B (97+): Steady Aim'den sonra hız 0: yarı hız 0 (SRD 5.2.1 s. 62–63 Withdraw, s. 48 Tactical Shift).
-  return { type: 'shift_granted', actorId: actor.id, hexes: actor.economy.speedZero ? 0 : Math.floor(speedHexes(actor) / 2) };
+  return { type: 'shift_granted', actorId: actor.id, hexes: actor.economy.speedZero ? 0 : Math.floor(speedHexes(actor, state) / 2) };
 }
 
 /** Serbest kaymayla gidilebilecek altıgenler. */
@@ -38,9 +39,9 @@ export function shiftHexes(state: BattleState, actor: Combatant): Offset[] {
 export function executeShiftMove(state: BattleState, actor: Combatant, to: Offset, rng: Rng): CommandResult {
   const left = actor.economy.shiftLeft ?? 0;
   if (!featuresOn(state) || left <= 0) return fail('Serbest kayma hakkın yok.');
-  if (!shiftHexes(state, actor).some((h) => hexKey(h) === hexKey(to))) return fail(`En çok ${left * 5} ft kayabilirsin.`);
+  if (!shiftHexes(state, actor).some((h) => hexKey(h) === hexKey(to))) return fail(`En çok ${hexToFt(left, state)} ft kayabilirsin.`);
   // Geçici durum: hareket hakkı yerine kayma bütçesi, fırsat saldırısı yok.
-  const temp: Combatant = { ...actor, movementUsed: Math.max(0, speedHexes(actor) - left), economy: { ...actor.economy, disengaged: true } };
+  const temp: Combatant = { ...actor, movementUsed: Math.max(0, speedHexes(actor, state) - left), economy: { ...actor.economy, disengaged: true } };
   const r = executeMove({ ...state, combatants: { ...state.combatants, [actor.id]: temp } }, temp, to, rng);
   if (!r.ok) return r;
   const events = r.events.map((e) => (e.type === 'moved' && e.actorId === actor.id ? { ...e, free: true } : e));

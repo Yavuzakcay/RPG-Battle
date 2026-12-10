@@ -19,6 +19,7 @@ import { featuresOn } from './shift';
 import { teleportEvent, teleportProblem } from './teleport';
 import { withArrival } from './motion';
 import type { BattleEvent, BattleState, Combatant } from './types';
+import { withinFt, adjacentFt } from '../rules/hexScale';
 
 export type SteedAction = 'fell-glare' | 'fey-step' | 'healing-touch';
 const NEEDS: Record<SteedAction, string> = { 'fell-glare': 'fiend', 'fey-step': 'fey', 'healing-touch': 'celestial' };
@@ -42,7 +43,7 @@ export function executeSteedAction(state: BattleState, steed: Combatant, kind: S
   const t = targetId ? state.combatants[targetId] : undefined;
   if (!t || t.hp <= 0 && kind === 'fell-glare') return fail('Hedef bulunamadı.');
   if (kind === 'healing-touch') {
-    if (steed.pos && t.pos && distance(steed.pos, t.pos) > 1) return fail('Healing Touch: 5 ft içinde olmalı.');
+    if (steed.pos && t.pos && !adjacentFt(distance(steed.pos, t.pos), state)) return fail('Healing Touch: 5 ft içinde olmalı.');
     if (t.life === 'dead') return fail('Ölü iyileşmez.');
     const roll = { total: healRoll(state, t, `2d8+${steed.summon?.level ?? 2}`, rng, steed.id) };
     const after = applyHealing(t.hp, t.maxHp, roll.total);
@@ -51,7 +52,7 @@ export function executeSteedAction(state: BattleState, steed: Combatant, kind: S
   // Fell Glare
   // Görev OYUNCU-HEDEF-DOST: SRD Fell Glare "one creature within 60 feet" (onaylı dost da).
   if (t.side === steed.side && !cross) return fail('Fell Glare bir düşmana.');
-  if (steed.pos && t.pos && distance(steed.pos, t.pos) > 12) return fail('Fell Glare: 60 ft içinde olmalı.');
+  if (steed.pos && t.pos && !withinFt(distance(steed.pos, t.pos), 60, state)) return fail('Fell Glare: 60 ft içinde olmalı.');
   if (!canSee(state, steed, t)) return fail(`${t.name} görülmüyor.`);
   const dc = owner?.spellSaveDc ?? 10;
   const r = resolveSave({ extra: saveDice(t, 'wis'), modifier: t.saves.wis, dc, mode: saveMode('normal', t, 'wis') }, rollTag(rng, { by: t.id }));
@@ -69,7 +70,7 @@ export function lifeBondEvents(state: BattleState, events: BattleEvent[], spellL
     if (e.type !== 'healed' || e.amount <= 0) continue;
     const steed = Object.values(state.combatants).find((c) => isSteed(c) && c.summon?.by === e.targetId);
     const owner = state.combatants[e.targetId];
-    if (!steed || !owner?.pos || !steed.pos || distance(owner.pos, steed.pos) > 1 || steed.hp >= steed.maxHp) continue;
+    if (!steed || !owner?.pos || !steed.pos || !adjacentFt(distance(owner.pos, steed.pos), state) || steed.hp >= steed.maxHp) continue;
     const after = applyHealing(steed.hp, steed.maxHp, e.amount);
     out.push({ type: 'healed', actorId: e.actorId, targetId: steed.id, label: 'Life Bond', amount: after - steed.hp, targetHpAfter: after });
   }

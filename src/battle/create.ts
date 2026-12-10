@@ -1,5 +1,11 @@
 /** Karakter formundan ve canavar şablonundan savaşçı oluşturma, savaşı başlatma. */
+import { hexV2On } from './hexV2Surum';
+import ayakIzi from '../../data/ayak-izi.json';
+import { HEX_FEET_DEFAULT, dataFt } from '../rules/hexScale';
+import { gargantuanFits } from '../rules/footprint';
 import { bossDengeMonster } from './bossDenge';
+import { gemTamMonster } from './gemTamEski';
+import { gemTam2Monster } from './gemTam2Core';
 import { withSakatlikMarks } from './sakatlik';
 import { socketParts } from '../rules/sockets';
 import { BOSS_ESYA113_VERSION } from './bossEsya113Surum';
@@ -640,7 +646,7 @@ export function combatantFromMonster(
 ): Combatant {
   const v = opts.kuralSurumu ?? defaultRuleVersion();
   // Görev MONSTER-BOSS-DENGE (120): 119 ve altında değişen katalog bosslarının eski kaydı.
-  const monster = monsterAt(bossDengeMonster(monster0, v), v);
+  const monster = monsterAt(bossDengeMonster(gemTamMonster(gemTam2Monster(monster0, v), v), v), v);
   // KATALOG-1 F: özgün katalog canavarında (SRD tablosunda yok) tür ve yüzme hızı kendi kaydından.
   const type = creatureTypeAt(monster.id, v) ?? monster.creatureType;
   const swimFt = swimSpeedAt(monster.id, v) ?? monster.swim;
@@ -860,12 +866,13 @@ export function unbakeOwnAura(c: Combatant): Combatant {
   return { ...c, auraOwnLive: true, saves: Object.fromEntries(Object.entries(c.saves).map(([k, v]) => [k, v - b])) as Combatant['saves'] };
 }
 
-export function civilianCombatant(index: number, stats: { hp: number; ac: number; speedHexes: number }, gorselId = defaultCivilianLook(index)): Combatant {
+/** Görev V2-HARITA B2: masum hızı veride ft (`speedFt`); eski altıgen anahtarı (`speedHexes`) da okunur (varsayılan 30 ft). */
+export function civilianCombatant(index: number, stats: { hp: number; ac: number; speedFt?: number; speedHexes?: number }, gorselId = defaultCivilianLook(index)): Combatant {
   const look = civilianLook(gorselId);
   return {
     id: `masum${index}`, name: `Masum ${index}`, avatar: { src: look?.image ?? 'avatars/masum.webp', bg: '#8a7a4a', label: 'M' },
     ...(look ? { gorselId: look.id } : {}),
-    side: 'party', ownerId: null, civilian: true, ac: stats.ac, hp: stats.hp, maxHp: stats.hp, speed: stats.speedHexes * 5,
+    side: 'party', ownerId: null, civilian: true, ac: stats.ac, hp: stats.hp, maxHp: stats.hp, speed: dataFt(stats, 'speedFt', 'speedHexes') ?? 30,
     initiativeBonus: 0, initiative: 0, height: 0, pos: null, movementUsed: 0, fly: 0, strScore: 10, run: null, hidden: null,
     stealthDisadvantage: false, darkvision: 0, heavyArmor: false, mapStatus: FRESH_MAP_STATUS, economy: FRESH_ECONOMY,
     attacksPerAction: 1, bonusActions: [], conditions: [],
@@ -882,9 +889,12 @@ export function civilianCombatant(index: number, stats: { hp: number; ac: number
  * Herkes için initiative atar, sıralar ve ilk durumu "battle_started" olayı olarak döndürür.
  * Harita verilirse savaş kurulum aşamasında başlar ve ortam haritadan gelir.
  */
-/** Kuyruk 43: Gargantuan'ın 19 altıgeni yalnızca orta/geniş haritada (en az 21×11). */
-function multiHexWide(map: { tiles?: string[] }): boolean {
-  return (map.tiles?.length ?? 0) >= 11 && (map.tiles?.[0]?.length ?? 0) >= 21;
+/** Kuyruk 43: Gargantuan'ın 19 altıgeni yalnızca orta/geniş haritada (en az 21×11; V2-HARITA B3: fiziksel sınır, 3 ft'te 35×18). */
+/** Görev V2-HARITA B2: çok altıgen varsayılan açık mı (`data/ayak-izi.json` `cokAltigenVarsayilan`; 5 ft haritada hayır). */
+const multiHexDefault = (hexFeet: number | undefined): boolean => hexFeet !== undefined && (ayakIzi.cokAltigenVarsayilan as number[]).includes(hexFeet);
+
+function multiHexWide(map: { tiles?: string[] }, hexFeet: number | undefined): boolean {
+  return gargantuanFits({ cols: map.tiles?.[0]?.length ?? 0, rows: map.tiles?.length ?? 0 }, { hexFeet });
 }
 
 /**
@@ -928,6 +938,8 @@ export function startBattle(
   let env = environmentId;
   let goals: Goals | undefined = opts.goals ?? undefined;
   let groups: SleepGroup[] | undefined;
+  // Görev V2-HARITA B: haritanın altıgen genişliği (yalnız 5'ten farklıysa durumda).
+  let hexFeet: number | undefined;
   // Eski kimlik ya da bilinmeyen harita/varyant çökmez, varsayılana düşer.
   if (opts.map) opts = { ...opts, map: { ...opts.map, ...resolveMapChoice(opts.map.id, opts.map.variantId) } };
   if (opts.map) {
@@ -943,11 +955,13 @@ export function startBattle(
       if (opts.map.weatherIndoor) map.weatherIndoor = true;
     }
     env = environmentFor(m, variant.id);
+    // PR-B3: haritanın altıgen genişliği yalnız 133+ savaşta (132 ve altı 5 ft).
+    hexFeet = hexV2On({ kuralSurumu: opts.kuralSurumu ?? defaultRuleVersion() }) ? m.hexFeet : undefined;
     if (opts.goals === undefined && m.goals) goals = goalsFromData(m.goals);
     groups = groupsFrom(m.groups, opts.groupStates);
     const objective = variant.rules.find((r) => r.id === 'objective');
     if (objective && map.options?.includes('objective')) {
-      const c = objective.civilians as { min: number; max: number; default?: number; hp: number; ac: number; speedHexes: number };
+      const c = objective.civilians as { min: number; max: number; default?: number; hp: number; ac: number; speedFt?: number; speedHexes?: number };
       const n = Math.min(c.max, Math.max(c.min, Math.round(opts.map.civilians ?? c.default ?? c.min)));
       // 0 masum: kural açık olsa da masum ve sayaç yok.
       if (n > 0) {
@@ -1066,7 +1080,8 @@ export function startBattle(
     ...(opts.explore ? { explore: opts.explore } : {}),
     ...(opts.flags?.length ? { flags: [...opts.flags] } : {}),
     ...(opts.yz ? { yz: opts.yz } : {}),
-    ...(opts.multiHex && map ? { multiHex: true, ...(multiHexWide(map) ? {} : { multiHexMax: 'H' as const }) } : {}),
+    ...(hexFeet !== undefined && hexFeet !== HEX_FEET_DEFAULT ? { hexFeet } : {}),
+    ...((opts.multiHex ?? multiHexDefault(hexFeet)) && map ? { multiHex: true, ...(multiHexWide(map, hexFeet) ? {} : { multiHexMax: 'H' as const }) } : {}),
     // Görev Y1: yüzey etkileşimi varsayılan açık; yalnızca kapatılınca yazılır.
     ...(opts.yuzeyEtkilesimi === false ? { yuzeyEtkilesimi: false } : {}),
     // Kuyruk 16 K16E: kural sürümü (1 yazılmaz: eski durumla bit bit aynı).

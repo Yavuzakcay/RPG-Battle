@@ -25,6 +25,7 @@ import { heightFallRule, katmanOn } from './heights';
 import { distance, neighbors, sameHex, type Offset } from '../rules/hex';
 import type { Rng } from '../rules/dice';
 import type { BattleEvent, BattleState, Combatant } from './types';
+import { adjacentHexes } from '../rules/hexScale';
 
 /** Bir gönüllü düşmenin önizlemesi: varış altıgeni, düşülen ft, iniş yüksekliği (varışın zemininden), hasar zarı. */
 export interface DropPlan { to: Offset; ft: number; land: number; dice: string; cost: number }
@@ -41,7 +42,7 @@ export function dropPlan(state: BattleState, actor: Combatant, to: Offset): Drop
   const from = actor.pos;
   const same = sameHex(from, to);
   if (same && !actor.climbing) return 'Kendi altıgenine yalnız duvarda tutunurken bırakılır.';
-  if (!same && distance(from, to) !== 1) return 'Yalnız bitişik altıgene atlanır.';
+  if (!same && distance(from, to) !== adjacentHexes(state)) return 'Yalnız bitişik altıgene atlanır.';
   const alt = altitudeOf(actor);
   // Varışın zemininden yükseklik: K9 yüksekliği (katmanlı haritada `heightMove` açıkken zemin dahil; kapalıyken uçurum
   // yürünür, yalnız irtifa).
@@ -56,7 +57,7 @@ export function dropPlan(state: BattleState, actor: Combatant, to: Offset): Drop
   if (ft < 5) return 'Düşülecek yükseklik yok.';
   if (!same && occupantAt(state, to, actor.id, bandOf(actor, rel))) return 'Dolu.';
   const cost = same ? 0 : 1;
-  if (cost > speedHexes(actor) - actor.movementUsed) return `Hareket yetmiyor: ${cost} altıgen gerekli.`;
+  if (cost > speedHexes(actor, state) - actor.movementUsed) return `Hareket yetmiyor: ${cost} altıgen gerekli.`;
   return { to, ft, land, dice: ft >= 10 ? `${Math.min(20, Math.floor(ft / 10))}d6` : '', cost };
 }
 

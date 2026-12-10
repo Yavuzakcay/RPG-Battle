@@ -7,7 +7,8 @@
  * - Saldırı ve hasar eki süresiz etkide zar olarak (`dice` saldırıya, `hitDie` isabete; sabit sayı da zar ifadesidir).
  */
 import { rebirthReplacesPhase } from './katalog109Ozel';
-import { gucKimligi, gucOf } from './katalog109Data';
+import { gucKimligi, gucOf, k109Auras } from './katalog109Data';
+import type { HexScaleSrc } from '../rules/hexScale';
 import { k109PhaseEvents } from './katalog109Faz';
 import { rollDice, rollTag, type Rng } from '../rules/dice';
 import type { FazBlock } from '../data';
@@ -41,7 +42,8 @@ const nonEmpty = (xs: string[] | undefined): string[] | undefined => (xs?.length
 
 /** Faz bloğundan olay (geçici HP burada atılır). */
 export function phaseChangedEvent(c: Combatant, f: FazBlock, rng: Rng, /** Görev KATALOG-GUC-TAM: savaşın kural sürümü. */ k109v = 0,
-  /** Görev BOSS-ATOLYESI (124+): girilen faz (2–4). */ phase = 2): BattleEvent {
+  /** Görev BOSS-ATOLYESI (124+): girilen faz (2–4). */ phase = 2,
+  /** Görev V2-HARITA B2: ızgara ölçeği (katalog aura yarıçapı ft → altıgen). */ hex: HexScaleSrc): BattleEvent {
   const tempHp = f.geciciCan !== undefined ? Math.max(0, rollDice(asDice(f.geciciCan), rollTag(rng, { by: c.id })).total) : 0;
   const fx: Partial<ActiveEffect> = {
     ...(f.ac ? { ac: f.ac } : {}),
@@ -59,7 +61,7 @@ export function phaseChangedEvent(c: Combatant, f: FazBlock, rng: Rng, /** Göre
   // Görev KATALOG-GUC-TAM (109+): katalog faz eklemeleri (auralar, süren etki alanları, saldırı tekrarı/sırası, ilk efsanevi).
   const k = gucKimligi(c) && phase === 2 ? gucOf({ kuralSurumu: k109v }, gucKimligi(c))?.faz2 : undefined;
   if (k) {
-    if (k.auralar?.length) fx.auras = k.auralar;
+    if (k.auralar?.length) fx.auras = k109Auras(k.auralar, hex);
     Object.assign(fx, k.etki ?? {});
     const kk = { ...((k.etki?.k109 as object) ?? {}), ...(k.tekrar ? { repeat: k.tekrar } : {}), ...(k.oncelik ? { order: k.oncelik } : {}), ...(k.efsaneviOnce ? { legendFirst: k.efsaneviOnce } : {}) };
     if (Object.keys(kk).length) fx.k109 = kk;
@@ -93,7 +95,7 @@ export function faz2Events(state: BattleState, rng: Rng): BattleEvent[] {
     if (!c.faz2 || !faz2Due(c)) continue;
     // Görev KATALOG-GUC-TAM (109+): yeniden doğuşu olan (Kozmik Anka) eski %5 can yaklaşığı yerine Rebirth from Ashes.
     if (rebirthReplacesPhase(state, c)) continue;
-    out.push(phaseChangedEvent(c, c.faz2, rng, state.kuralSurumu ?? 1));
+    out.push(phaseChangedEvent(c, c.faz2, rng, state.kuralSurumu ?? 1, 2, state));
     // Görev KATALOG-GUC-TAM (109+): faz anında harita/çağırma eklemeleri.
     out.push(...k109PhaseEvents(state, c));
   }
@@ -110,7 +112,7 @@ function fazlarEvents(state: BattleState, rng: Rng): BattleEvent[] {
     let faz = c.faz ?? 1;
     for (let due = nextPhaseDue(c, faz); due; due = nextPhaseDue(c, faz)) {
       if (due.phase === 2 && rebirthReplacesPhase(state, c)) break;
-      out.push(phaseChangedEvent(c, due.block, rng, state.kuralSurumu ?? 1, due.phase));
+      out.push(phaseChangedEvent(c, due.block, rng, state.kuralSurumu ?? 1, due.phase, state));
       if (due.phase === 2) out.push(...k109PhaseEvents(state, c));
       faz = due.phase;
     }

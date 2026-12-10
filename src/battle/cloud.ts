@@ -25,6 +25,7 @@ import { newZoneId, zoneHexes } from './zones';
 import { ruleOf } from './maprules';
 import { k73cOn } from './k73cSurum';
 import type { BattleEvent, BattleState, Combatant, SpellZone } from './types';
+import { ftToHex, hexToFt } from '../rules/hexScale';
 
 export type CloudSpec = NonNullable<SpellMechanics['cloud']>;
 
@@ -81,8 +82,8 @@ export function cloudPointProblem(state: BattleState, actor: Combatant, spell: S
   }
   const center = cloud?.center ?? actor.pos;
   if (!center) return null;
-  const r = cloud?.cloud?.radiusHexes ?? Math.floor(spec.radiusFt / 5);
-  if (distance(center, aim) > r) return `${spell.name}: şimşek noktası bulutun altında olmalı (merkezden ${r * 5} ft).`;
+  const r = cloud?.cloud?.radiusHexes ?? Math.floor(ftToHex(spec.radiusFt, state));
+  if (distance(center, aim) > r) return `${spell.name}: şimşek noktası bulutun altında olmalı (merkezden ${hexToFt(r, state)} ft).`;
   const base = cloud?.cloud?.baseFt ?? cloudBaseFt(state, spec, center);
   if (named && altitudeOf(named) > base) return `${spell.name}: ${named.name} bulutun (taban ${base} ft) üstünde.`;
   if ((opts.pointFt ?? 0) > base) return `${spell.name}: nokta bulutun tabanının (${base} ft) altında olmalı.`;
@@ -104,7 +105,7 @@ export function cloudZoneEvent(state: BattleState, actor: Combatant, spell: Spel
     id: newZoneId(state, spell.id, actor.id), spellId: spell.id, name: `${spell.name} (bulut)`, casterId: actor.id, side: actor.side,
     dc: actor.spellSaveDc ?? 10, slotLevel: slotLevel ?? spell.level, hexes: [actor.pos], center: actor.pos,
     ...(spell.concentration ? { concentration: spell.name } : {}),
-    cloud: { radiusHexes: Math.floor(spec.radiusFt / 5), baseFt: cloudBaseFt(state, spec, actor.pos) },
+    cloud: { radiusHexes: Math.floor(ftToHex(spec.radiusFt, state)), baseFt: cloudBaseFt(state, spec, actor.pos) },
   } }];
 }
 

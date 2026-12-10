@@ -18,6 +18,7 @@ import { ruleOf } from './maprules';
 import { occupantAt, terrainAt } from './movement';
 import type { BattleState, Combatant } from './types';
 import { isAirborne } from './flight';
+import { hexToFt } from '../rules/hexScale';
 
 export interface JumpRisk {
   /** Üstünden geçilen riskli altıgenler. */
@@ -150,7 +151,8 @@ export function jumpRisk(state: BattleState, actor: Combatant, from: Offset, to:
   if (!over) return null;
   const check = rule.check as Record<string, unknown> | undefined;
   const skill = ((check?.skill as string | undefined) ?? 'athletics') as Skill;
-  const dc = num(check, 'dcBase', 10) + num(check, 'dcPerExtraHex', 2) * (over.length - 1);
+  // PR-B3: DC artışı her ek 5 ft lav için (`dcPer5Ft`; eski anahtar `dcPerExtraHex` 5 ft altıgen başına, aynı anlam).
+  const dc = num(check, 'dcBase', 10) + num(check, 'dcPer5Ft', num(check, 'dcPerExtraHex', 2)) * Math.floor(hexToFt(over.length - 1, state) / 5);
   const bonus = skillBonus(actor, skill);
   // d20: 20 her zaman güvenli, 1 her zaman düşer; 2..19 toplam DC'ye yetiyorsa güvenli.
   const nat20 = rule.natural20 === 'safe' ? 1 : 0;

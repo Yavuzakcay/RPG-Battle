@@ -335,10 +335,10 @@ describe('KARAR104 A2: yapışma (Stirge, Darkmantle, Cloaker; SRD 5.2.1)', () =
     const plain = scene104(NEW, [beast('darkmantle', 'D', at(3, 5)), hero()]);
     const p = play(plain, [atk(plain, 'D', 'Crush')], hooked(20));
     const D = (s: BattleState) => s.combatants.D as Combatant;
-    expect(speedHexes(D(p.state))).toBe(0);
+    expect(speedHexes(D(p.state), null)).toBe(0);
     const fresh = { ...p.state, combatants: { ...p.state.combatants, D: { ...D(p.state), economy: { ...FRESH_ECONOMY } } } };
     const dashed = play(fresh, [{ type: 'dash', actorId: 'D' } as Command], hooked(20)).state;
-    expect(speedHexes(D(dashed))).toBe(0);
+    expect(speedHexes(D(dashed), null)).toBe(0);
     // Ayrılma (5 ft) + yürüme: hız etkisi kalkar, kalan hareket taban hızdan.
     const away = play(p.state, [{ type: 'move', actorId: 'D', to: at(2, 5) } as Command], hooked(20)).state;
     expect(attachOf(away)).toBeUndefined();
@@ -347,7 +347,7 @@ describe('KARAR104 A2: yapışma (Stirge, Darkmantle, Cloaker; SRD 5.2.1)', () =
     // Hedef kaçınca (escape) hız etkisi de kalkar.
     const freed = play({ ...p.state, turnIndex: p.state.order.indexOf('H') }, [{ type: 'escape', actorId: 'H' } as Command], hooked(20)).state;
     expect(attachOf(freed)).toBeUndefined();
-    expect(speedHexes(D(freed))).toBeGreaterThan(0);
+    expect(speedHexes(D(freed), null)).toBeGreaterThan(0);
   });
   it('104 Cloaker: hedef Blinded; cloaker aldığı hasarı yarıya indirir, hedef aynı miktarı alır', () => {
     const s = scene104(NEW, [beast('cloaker', 'C', at(3, 5)), hero(), beast('ogre', 'O', at(3, 4), 'party')]);

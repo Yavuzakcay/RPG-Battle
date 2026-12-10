@@ -15,6 +15,7 @@ import { checkEffect, nearestSolid, ruleHex, ruleObject, ruleOf, ruleNumber, rul
 import { occupantAt } from './movement';
 import { applyEvents } from './reduce';
 import type { AttackOption, BattleEvent, BattleState, Combatant } from './types';
+import { ftToHex, hexToFt, adjacentHexes, costHexes } from '../rules/hexScale';
 
 /** Bataktan çıkış başarılıysa: en yakın sağlam altıgen, sayaç sıfır, kalıcı zehir başlar. */
 function freed(state: BattleState, ev: Extract<BattleEvent, { type: 'map_effect' }>, who: Combatant, near?: Offset): string | null {
@@ -32,7 +33,7 @@ export function executeEscape(state: BattleState, actor: Combatant, rng: Rng): C
   // Kuyruk K68a (sürüm 52): Freedom of Movement enkazı büyüsüz kısıtlama sayar: 5 ft hareket harcayarak kendiliğinden kurtulur
   // (eylem yok; SRD "spend 5 feet of movement to automatically escape from nonmagical restraints").
   if (held?.pinned && actor.pos && actor.effects?.some((e) => e.freeMove) && ruleVersion(state) >= 52) {
-    if (Math.floor(actor.speed / 5) - actor.movementUsed < 1) return fail('Freedom of Movement: kurtulmak için 5 ft hareket gerekli.');
+    if (Math.floor(ftToHex(actor.speed, state)) - actor.movementUsed < costHexes(5, state)) return fail('Freedom of Movement: kurtulmak için 5 ft hareket gerekli.');
     const events: BattleEvent[] = [{ type: 'moved', actorId: actor.id, path: [actor.pos], cost: 1 }, { type: 'effect_ended', targetId: actor.id, effectId: held.id, name: held.name, reason: 'save' }];
     return { ok: true, state: applyEvents(state, events), events };
   }
@@ -84,7 +85,7 @@ export function executePull(state: BattleState, actor: Combatant, targetId: stri
   const target = state.combatants[targetId];
   if (!target || target.side !== actor.side || target.id === actor.id) return fail('Yalnızca bir müttefik çekilebilir.');
   if (!stuckInBog(state, target)) return fail(`${target.name} batağa saplanmış değil.`);
-  if (!actor.pos || !target.pos || distance(actor.pos, target.pos) !== 1) return fail('Çekmek için bitişik olmalı.');
+  if (!actor.pos || !target.pos || distance(actor.pos, target.pos) !== adjacentHexes(state)) return fail('Çekmek için bitişik olmalı.');
   const pull = ruleObject(bog, 'allyPull');
   const ev = checkEffect(actor, 'bog', `${target.name} adlı müttefiği çekiyor`, ruleSkill(pull.skill), ruleNumber(pull, 'dc'), rng, state);
   // Zar çekenin; sonuç (yer değiştirme, sayaç) çekilene uygulanır.
@@ -127,9 +128,9 @@ export function executeAttackGate(state: BattleState, actor: Combatant, at: Offs
   const d = distance(actor.pos, at);
   if (option.ranged) {
     const long = option.range?.[1] ?? Infinity;
-    if (d * 5 > long) return fail(`Kapı menzil dışında (${d * 5} ft).`);
-  } else if (d * 5 > (option.reachFt ?? 5)) {
-    return fail(`Kapı erişim dışında (${d * 5} ft).`);
+    if (hexToFt(d, state) > long) return fail(`Kapı menzil dışında (${hexToFt(d, state)} ft).`);
+  } else if (hexToFt(d, state) > (option.reachFt ?? 5)) {
+    return fail(`Kapı erişim dışında (${hexToFt(d, state)} ft).`);
   }
   const r = resolveAttack({ attackBonus: option.attackBonus, targetAc: gate.ac, mode: 'normal', damage: option.damage, autoCritical: false }, rollTag(rng, { by: actor.id }));
   const dealt = r.hit ? r.damage?.total ?? 0 : 0;

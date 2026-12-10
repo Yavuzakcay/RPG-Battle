@@ -144,7 +144,7 @@ describe('Kuyruk 19: Freedom of Movement', () => {
     expect(a.effects?.some((e) => e.freeMove)).toBe(true);
     expect(moveCostFn(r.state, a)({ col: 3, row: 3 }, { col: 2, row: 3 })).toBe(1);
     const slowed = { ...a, effects: [...(a.effects ?? []), { id: 'slow', name: 'Slow', sourceId: 'F0', speedMult: 0.5 }] };
-    expect(speedHexes(slowed)).toBe(speedHexes(a));
+    expect(speedHexes(slowed, null)).toBe(speedHexes(a, null));
     const grabbed = { ...r.state, combatants: { ...r.state.combatants, A: { ...a, grapple: { by: 'F0', escapeDc: 30, restrained: false } } } };
     const esc = execute(grabbed, { type: 'escape_grapple', actorId: 'A' }, P1, () => 0.5);
     expect(esc.ok && esc.state.combatants.A?.grapple).toBeUndefined();

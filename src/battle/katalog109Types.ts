@@ -78,9 +78,12 @@ export interface K109LegendaryPatch {
   add?: Record<string, unknown>;
 }
 
+/** Görev V2-HARITA B2: verideki aura: `AuraSpec` ama yarıçap ft (`radiusFt`); savaşçıya `k109Auras` ile altıgen `radius` yazılır. */
+export type K109Aura = Omit<AuraSpec, 'radius'> & { radiusFt: number };
+
 /** Faz 2 eklemeleri (yalnız 109+). */
 export interface K109Faz {
-  auralar?: AuraSpec[];
+  auralar?: K109Aura[];
   /** Haritadaki bu zemin harflerine (su/kıyı) zorlu arazi alanı. */
   zorluZemin?: { su?: boolean; harfler?: string[]; maliyet: number };
   /** Bossun çevresine yüzey (yarıçap ft, tur; `halka`: yalnız o uzaklıktaki altıgenler). Dolu altıgenlere konmaz. */
@@ -104,7 +107,7 @@ export interface K109Faz {
 }
 
 export interface K109Monster {
-  auralar?: AuraSpec[];
+  auralar?: K109Aura[];
   ekler?: Record<string, K109Rider>;
   /** Savaş başında sahibine süren etki (`k109` alanları ve diğer ActiveEffect alanları). */
   pasif?: Record<string, unknown> & { k109?: K109Fx };
@@ -118,8 +121,8 @@ export interface K109Monster {
   alanBirak?: Record<string, { yuzey?: { kind: string; rounds: number }; alanlar?: Array<{ name: string; rounds: number; spec: Record<string, unknown> }>; tasi?: boolean; karanlikSil?: boolean }>;
   efsanevi?: K109LegendaryPatch[];
   faz2?: K109Faz;
-  /** Sahibine bağlı (birlikte yürüyen) alanlar: yarıçap altıgen, alan kuralı (Continent Scale: dosta siper, düşmana zorlu arazi). */
-  bagliAlanlar?: Array<{ name: string; radius: number; spec: Record<string, unknown> }>;
+  /** Sahibine bağlı (birlikte yürüyen) alanlar: yarıçap ft (Görev V2-HARITA B2; alanda ⌊ft / hexFeet⌋ altıgen), alan kuralı (Continent Scale: dosta siper, düşmana zorlu arazi). */
+  bagliAlanlar?: Array<{ name: string; radiusFt: number; spec: Record<string, unknown> }>;
   /** Düşman olamaz (Game Master kurulumu reddeder; Dragon of Hexonia). */
   yalnizDost?: boolean;
   /** Savaş başında süren etkiler (`tur`: bu mutlak tura dek; Groggy Veil ilk 2 tur). */
@@ -145,4 +148,6 @@ export interface K109Monster {
   kusatma?: boolean;
   /** GECE-KATALOG-KALAN (110): 110+ savaşta bu anahtarlar kaydın aynı anahtarlarının yerine geçer. */
   s110?: Omit<K109Monster, 's110'>;
+  /** Görev GEM-TAM Faz 1 (132+): taş ejderha katmanı (110 birleşik kaydın üstüne). */
+  s132?: Omit<K109Monster, 's110' | 's132'>;
 }

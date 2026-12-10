@@ -10,6 +10,7 @@
  * Saf; `rng` enjekte.
  */
 import { lowGravityFt } from './katalog110';
+import { ftToHex } from '../rules/hexScale';
 import { katalog109On } from './katalog109Surum';
 import { applyEvents } from './reduce';
 import { auraStepEvents } from './features';
@@ -176,7 +177,7 @@ export function forcedMove(state: BattleState, targetId: string, mode: ForcedMod
   const events: BattleEvent[] = [];
   let current = state;
   // GECE-KATALOG-KALAN (110+): düşük yerçekimi (Kongark Taş Uyanışı) itme/çekmeyi uzatır.
-  const total = Math.floor((feet + (feet > 0 ? lowGravityFt(state) : 0)) / 5);
+  const total = Math.floor(ftToHex(feet + (feet > 0 ? lowGravityFt(state) : 0), state));
   for (let step = 0; step < total; step++) {
     const t = current.combatants[targetId];
     if (!t?.pos || t.hp <= 0 || t.life === 'dead') break;

@@ -10,6 +10,7 @@
  * - Süren güçlendirmeler (`buffs`): Divine Favor (+1d4 radiant), Magic Weapon (+1), Sacred Weapon.
  */
 import { sinif97On } from './sinif97Surum';
+import { adjacentFt, hexToFt } from '../rules/hexScale';
 import { b94On } from './b94Surum';
 import { b98On } from './b98Surum';
 import { soyFeatureProblem } from './soyEtki';
@@ -63,7 +64,7 @@ export const usableFeature = (actor: Combatant, key: string): UsableFeature | un
 function touching(state: BattleState, a: Combatant, b: Combatant): boolean {
   if (a.id === b.id) return true;
   // Kuyruk K73b (sürüm 63+): 3B bitişiklik.
-  if (state.map) return !!a.pos && !!b.pos && (k73bOn(state) ? adjacent3D(state, a, b) : distance(a.pos, b.pos) <= 1);
+  if (state.map) return !!a.pos && !!b.pos && (k73bOn(state) ? adjacent3D(state, a, b) : adjacentFt(distance(a.pos, b.pos), state));
   return heightOf(state, a) === heightOf(state, b);
 }
 
@@ -291,7 +292,7 @@ export function buffExtraDice(state: BattleState, actor: Combatant, weaponType =
   return [
     ...activeBuffs(state, actor).filter((b) => b.extraDamage)
       // Kuyruk 19: yalnızca yayılımdaki hedefe (Conjure Minor Elementals 15 ft).
-      .filter((b) => !b.withinFt || (target?.pos && actor.pos && hexDistance(actor.pos, target.pos) * 5 <= b.withinFt))
+      .filter((b) => !b.withinFt || (target?.pos && actor.pos && hexToFt(hexDistance(actor.pos, target.pos), state) <= b.withinFt))
       .map((b) => ({ label: b.source, expr: b.extraDamage as string,
         // Kuyruk 19: seçilebilen tür (Acid/Cold/Fire/Lightning): hedefe en çok işleyen.
         type: b.extraTypes?.length && profile ? b.extraTypes.reduce((best, t) => (adjustDamage(10, t, profile).amount > adjustDamage(10, best, profile).amount ? t : best), b.extraTypes[0] as string) : b.damageType ?? '',
@@ -331,7 +332,8 @@ export function effectiveAc(state: BattleState, target: Combatant, attacker?: Co
   const extra = t99 && !target.shape ? target.acExtra ?? 0 : 0;
   const withBase = t99 ? Math.max(target.ac - extra, ...fx.map((e) => e.acBase ?? 0)) + extra : target.ac;
   const base = Math.max(withBase, ...fx.map((e) => (t99 && e.acBase !== undefined ? 0 : e.acMin ?? 0)));
-  return base + shield + fx.reduce((n, e) => n + (e.ac ?? 0), 0) + wardsOn(state, target).reduce((n, w) => n + (w.ward?.ac ?? 0), 0);
+  // Görev GEM-TAM Faz 1 (132+, `syncAuras`): pasif auradan AC eki (Alfa Attribute 20).
+  return base + shield + fx.reduce((n, e) => n + (e.ac ?? 0), 0) + wardsOn(state, target).reduce((n, w) => n + (w.ward?.ac ?? 0), 0) + (target.auraAc ?? 0);
 }
 
 /** Hedefe yapılan saldırıya koruma etkilerinden gelen avantaj/dezavantaj. */
@@ -348,7 +350,7 @@ export function wardSources(state: BattleState, attacker: Combatant, target: Com
     for (const e of target.effects ?? []) {
       if (!e.attackedDisFromFt) continue;
       const ft = attacker.conditions.includes('Frightened') && e.attackedDisFromFtFrightened ? e.attackedDisFromFtFrightened : e.attackedDisFromFt;
-      if (attacker.pos && target.pos && bodyGap(state, attacker, target) * 5 >= ft) out.push({ effect: 'disadvantage', reason: e.name });
+      if (attacker.pos && target.pos && hexToFt(bodyGap(state, attacker, target), state) >= ft) out.push({ effect: 'disadvantage', reason: e.name });
     }
   }
   // Görev B4: işaretli hedefe saldırı avantajlı (Faerie Fire).
@@ -375,7 +377,7 @@ export function wardSources(state: BattleState, attacker: Combatant, target: Com
     const n = e.attackDisNear;
     if (n) {
       const lord = state.combatants[n.id];
-      if (target.id === n.id || (lord && lord.side === target.side && lord.pos && target.pos && hexDistance(lord.pos, target.pos) * 5 <= n.ft)) out.push({ effect: 'disadvantage', reason: e.name });
+      if (target.id === n.id || (lord && lord.side === target.side && lord.pos && target.pos && hexToFt(hexDistance(lord.pos, target.pos), state) <= n.ft)) out.push({ effect: 'disadvantage', reason: e.name });
     }
     if (e.firstRoll?.on.includes('attack')) out.push({ effect: e.firstRoll.mode, reason: e.name });
   }

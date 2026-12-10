@@ -14,6 +14,7 @@
  */
 export { AWAKENING_OPTIONS, CELESTIAL } from '../rules/celestialData';
 import { healRoll } from './healMax';
+import { adjacentFt, ftToHex, hexToFt } from '../rules/hexScale';
 import { u1aOn, ucusAt, ucusHiz } from './flightPrim';
 import { altSoyOn } from './altSoySurum';
 import { gap64 } from './adjacency';
@@ -74,8 +75,8 @@ export function withCelestial(state: BattleState): BattleState {
   return changed ? { ...state, combatants } : state;
 }
 
-const touching = (state: BattleState, a: Combatant, b: Combatant) => a.id === b.id || !state.map || (!!a.pos && !!b.pos && gap64(state, a, b) <= 1);
-const near = (state: BattleState, a: Combatant, b: Combatant, ft: number) => !state.map || (!!a.pos && !!b.pos && gap64(state, a, b) * 5 <= ft);
+const touching = (state: BattleState, a: Combatant, b: Combatant) => a.id === b.id || !state.map || (!!a.pos && !!b.pos && adjacentFt(gap64(state, a, b), state));
+const near = (state: BattleState, a: Combatant, b: Combatant, ft: number) => !state.map || (!!a.pos && !!b.pos && hexToFt(gap64(state, a, b), state) <= ft);
 const foesNear = (state: BattleState, actor: Combatant, ft: number) => Object.values(state.combatants)
   .filter((c) => c.side !== actor.side && !c.civilian && c.hp > 0 && isTargetable(c) && near(state, actor, c, ft));
 
@@ -114,7 +115,7 @@ export function executeCelestial(state: BattleState, actor: Combatant, f: Usable
     celestialStrike: { bonus: num(CELESTIAL.awakening.bonus, pb), type: o.strikeType } };
   // Kuyruk AS1b (sürüm 71+): uyanışın debuff'ı süren etkide (Parlayan Ruh karanlıkta Gizlen dez., Gece Gözyaşı CHA kontrol dez., Kırık Kanat düşme ×2).
   if (o.efekt && altSoyOn(state)) Object.assign(base, o.efekt);
-  if (o.lightFt) base.light = Math.round(o.lightFt / 5);
+  if (o.lightFt) base.light = Math.round(ftToHex(o.lightFt, state));
   if (o.auraDamage) base.celestialAura = { radiusFt: o.radiusFt ?? 10, damage: num(o.auraDamage, pb), type: o.auraType ?? 'radiant' };
   // Kuyruk U1a (sürüm 61+): Kırık Kanat `ucus` parametreleriyle (13. seviyeden normal uçuş, zorunlu iniş yok); 60 ve altı
   // `flyFraction` (yarı hız, tur sonunda iniş). 3–12. seviyede iki yol aynı değeri verir.

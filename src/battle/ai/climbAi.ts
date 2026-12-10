@@ -105,7 +105,7 @@ export function wallClimbCommand(state: BattleState, actor: Combatant, foes: Com
   if (aloft && !near.length && all.length) return null;
   const live = foes.filter((f) => f.pos && f.hp > 0);
   if (!live.length) return null;
-  const left = speedHexes(actor) - actor.movementUsed;
+  const left = speedHexes(actor, state) - actor.movementUsed;
   if (left <= 0) return null;
   let m = cache.get(state);
   if (!m) { m = new Map(); cache.set(state, m); }

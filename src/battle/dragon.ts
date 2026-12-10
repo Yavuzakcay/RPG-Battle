@@ -20,6 +20,7 @@ import { fail, finish, isTargetable, type CommandResult } from './common';
 import { ruleOf } from './maprules';
 import type { BattleEvent, BattleState, Combatant, Command, CommandContext } from './types';
 import { hiddenTo } from './k74Surum';
+import { hexToFt, adjacentHexes } from '../rules/hexScale';
 
 interface WakeRule {
   onDamage: boolean;
@@ -87,7 +88,7 @@ export function dragonWakeAfter(before: BattleState, after: BattleState, events:
   if (w.onDamage && now.hp < d.hp) return { type: 'dragon_woke', actorId: d.id, reason: 'hasar aldı' };
   const at = d.pos;
   if (w.adjacent) {
-    const near = (h: Offset) => distance(h, at) === 1;
+    const near = (h: Offset) => distance(h, at) === adjacentHexes(before);
     for (const e of events) {
       if (e.type === 'moved' && e.path.some(near)) return { type: 'dragon_woke', actorId: d.id, reason: 'yanına biri girdi', byId: e.actorId };
       if (e.type === 'jumped' && near(e.to)) return { type: 'dragon_woke', actorId: d.id, reason: 'yanına biri atladı', byId: e.actorId };
@@ -99,7 +100,7 @@ export function dragonWakeAfter(before: BattleState, after: BattleState, events:
     }
   }
   const loud = loudSources(before, cmd);
-  if (loud.some((h) => distance(h, at) * 5 <= w.loudFt)) {
+  if (loud.some((h) => hexToFt(distance(h, at), before) <= w.loudFt)) {
     return { type: 'dragon_woke', actorId: d.id, reason: 'gürültü', byId: 'actorId' in cmd ? cmd.actorId : undefined };
   }
   return null;
@@ -113,7 +114,7 @@ export function dragonRoundEvents(state: BattleState, rng: Rng): BattleEvent[] {
   const at = d.pos;
   const events: BattleEvent[] = [];
   const watchers = Object.values(state.combatants)
-    .filter((c) => c.side === 'party' && !c.civilian && c.hp > 0 && !hiddenTo(state, d, c) && c.pos && distance(c.pos, at) * 5 <= w.perceptionFt);
+    .filter((c) => c.side === 'party' && !c.civilian && c.hp > 0 && !hiddenTo(state, d, c) && c.pos && hexToFt(distance(c.pos, at), state) <= w.perceptionFt);
   const bonus = skillBonus(d, 'perception');
   for (const c of watchers) {
     const r = rollD20('normal', rollTag(rng, { kind: 'check', by: d.id, bonus }));
@@ -155,7 +156,7 @@ export function executeRouse(state: BattleState, actor: Combatant, rng: Rng): Co
   const roll = rollDie(100, rollTag(rng, { kind: 'percent', by: actor.id })) - 1;
   const success = roll < conf.chancePct;
   const events: BattleEvent[] = [{ type: 'rouse_roll', actorId: actor.id, roll, pct: conf.chancePct, success, turn: key }];
-  if (success && actor.pos && d.pos && distance(actor.pos, d.pos) * 5 <= wakeRule(state).loudFt) {
+  if (success && actor.pos && d.pos && hexToFt(distance(actor.pos, d.pos), state) <= wakeRule(state).loudFt) {
     events.push({ type: 'dragon_woke', actorId: d.id, reason: 'gürültü', byId: actor.id });
   }
   return finish(state, events);

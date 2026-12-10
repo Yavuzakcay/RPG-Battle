@@ -12,11 +12,12 @@
  * 100 ve altı (eski kayıt, replay) aynen.
  */
 import type { BattleState, Combatant } from './types';
+import { ftToHex, type HexScaleSrc } from '../rules/hexScale';
 
 export const KARAR101_VERSION = 101;
 export const karar101On = (s: Pick<BattleState, 'kuralSurumu'> | undefined): boolean => (s?.kuralSurumu ?? 1) >= KARAR101_VERSION;
 
 /** Yürüme hızının Dash'li bütçesi (altıgen; binme/inme): 100- hız × (1 + Dash), 101+ hız + Dash eki (`economy.dashFt`). */
-export function walkBudgetHexes(c: Pick<Combatant, 'speed' | 'economy'>): number {
-  return c.economy.dashFt !== undefined ? Math.floor(c.speed / 5) + Math.floor(c.economy.dashFt / 5) : Math.floor(c.speed / 5) * (1 + c.economy.dashes);
+export function walkBudgetHexes(c: Pick<Combatant, 'speed' | 'economy'>, s: HexScaleSrc): number {
+  return c.economy.dashFt !== undefined ? Math.floor(ftToHex(c.speed, s)) + Math.floor(ftToHex(c.economy.dashFt, s)) : Math.floor(ftToHex(c.speed, s)) * (1 + c.economy.dashes);
 }

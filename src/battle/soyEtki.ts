@@ -10,6 +10,7 @@
  * Parlayan Ruh'un "karanlıkta" cezası parıltısı kendi ışığını verdiği için harita düzeyinde (karanlık harita) sayılır.
  */
 import { lineageName, lineageEtki, lineageOf } from '../rules/lineage';
+import { ftToHex } from '../rules/hexScale';
 import type { Offset } from '../rules/hex';
 import { SKILLS, type Skill } from '../rules/skills';
 import type { CharacterSheet } from '../rules/stats';
@@ -85,6 +86,15 @@ export function soyCheckDis(state: BattleState, c: Combatant, skill: Skill): boo
   return false;
 }
 
+/** Görev GEM-TAM Faz 1 (132+): bu beceri kontrolü süren etkiyle avantajlı mı (`checkAdvSkill`; Alfa Sea Camouflage). */
+export function gemCheckAdv(state: BattleState, c: Combatant, skill: Skill): boolean {
+  for (const e of c.effects ?? []) for (const r of e.checkAdvSkill ?? []) {
+    if (r.skill && r.skill !== skill) continue;
+    if (r.ability && SKILLS[skill].ability !== r.ability) continue;
+    if (whenOk(state, c, r.when)) return true;
+  }
+  return false;
+}
 
 /** İç mekân inisiyatif farkı (savaşçıdan önce zar atılırken; sürüm ≥ 71 ve etki varsa). */
 export function soyInitMod(c: Combatant, state: Pick<BattleState, 'kuralSurumu' | 'map'>): number {
@@ -145,7 +155,7 @@ export function soyTurnStartEvents(state: BattleState, id: string): BattleEvent[
   if (n >= 0) return [];
   const at = c.pos as Offset;
   const difficult = terrainAt(state, at).movement === 'difficult' || (zoneMoveCost(state, c)(at) ?? 0) > 1;
-  return difficult ? [{ type: 'map_effect', rule: 'soy', targetId: id, text: `zorlu arazide hız ${n} ft`, burnMove: Math.ceil(-n / 5) }] : [];
+  return difficult ? [{ type: 'map_effect', rule: 'soy', targetId: id, text: `zorlu arazide hız ${n} ft`, burnMove: Math.ceil(ftToHex(-n, state)) }] : [];
 }
 
 registerSoyCheck(soyCheckDis);

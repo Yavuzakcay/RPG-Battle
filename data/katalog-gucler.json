@@ -1,12 +1,12 @@
 {
- "_not": "Görev KATALOG-GUC-TAM (kural sürümü 109): KATALOG-SIGMAYAN.md güçlerinin verisi, canavar kimliğine göre (src/battle/katalog109Types.ts K109Monster). 108 ve altında okunmaz. Elle düzenlenir; aura yarıçapı altıgen (5 ft). Kaynak harita/belgeler/KATALOG-F2-OZELLIKLER.md, KATALOG-F-TASARIM.md.",
+ "_not": "Görev KATALOG-GUC-TAM (kural sürümü 109): KATALOG-SIGMAYAN.md güçlerinin verisi, canavar kimliğine göre (src/battle/katalog109Types.ts K109Monster). 108 ve altında okunmaz. Elle düzenlenir; aura ve bağlı alan yarıçapı ft (`radiusFt`; savaşta ⌊ft / hexFeet⌋ altıgen, Görev V2-HARITA B2). Kaynak harita/belgeler/KATALOG-F2-OZELLIKLER.md, KATALOG-F-TASARIM.md.",
  "canavarlar": {
   "titan-of-nightmare": {
    "auralar": [
     {
      "id": "non-euclidean",
      "name": "Non-Euclidean Aura",
-     "radius": 12,
+     "radiusFt": 60,
      "filter": "enemies",
      "trigger": "turnStart",
      "save": {
@@ -38,7 +38,7 @@
     {
      "id": "non-euclidean",
      "name": "Non-Euclidean Aura",
-     "radius": 12,
+     "radiusFt": 60,
      "filter": "enemies",
      "trigger": "enter",
      "save": {
@@ -73,7 +73,7 @@
      {
       "id": "non-euclidean",
       "name": "Non-Euclidean Aura",
-      "radius": 18,
+      "radiusFt": 90,
       "filter": "enemies",
       "trigger": "turnStart",
       "save": {
@@ -105,7 +105,7 @@
      {
       "id": "non-euclidean",
       "name": "Non-Euclidean Aura",
-      "radius": 18,
+      "radiusFt": 90,
       "filter": "enemies",
       "trigger": "enter",
       "save": {
@@ -137,7 +137,7 @@
      {
       "id": "sleeper-pull",
       "name": "The Sleeper Awakens",
-      "radius": 18,
+      "radiusFt": 90,
       "filter": "enemies",
       "trigger": "turnStart",
       "save": {
@@ -273,7 +273,7 @@
     {
      "id": "dread-tide",
      "name": "Dread Tide",
-     "radius": 6,
+     "radiusFt": 30,
      "filter": "enemies",
      "trigger": "turnStart",
      "save": {
@@ -301,7 +301,7 @@
     {
      "id": "dread-tide",
      "name": "Dread Tide",
-     "radius": 6,
+     "radiusFt": 30,
      "filter": "enemies",
      "trigger": "enter",
      "save": {
@@ -360,7 +360,7 @@
     {
      "id": "dread-tide",
      "name": "Dread Tide",
-     "radius": 6,
+     "radiusFt": 30,
      "filter": "enemies",
      "trigger": "turnStart",
      "save": {
@@ -388,7 +388,7 @@
     {
      "id": "dread-tide",
      "name": "Dread Tide",
-     "radius": 6,
+     "radiusFt": 30,
      "filter": "enemies",
      "trigger": "enter",
      "save": {
@@ -482,7 +482,7 @@
     {
      "id": "halo-cleanse",
      "name": "Halo That Burns Veil and Sleep",
-     "radius": 8,
+     "radiusFt": 40,
      "filter": "allies",
      "trigger": "turnStart",
      "effect": {
@@ -497,7 +497,7 @@
     {
      "id": "halo-reveal",
      "name": "Halo That Burns Veil and Sleep",
-     "radius": 8,
+     "radiusFt": 40,
      "filter": "enemies",
      "trigger": "turnStart",
      "effect": {
@@ -511,7 +511,7 @@
     {
      "id": "halo-reveal",
      "name": "Halo That Burns Veil and Sleep",
-     "radius": 8,
+     "radiusFt": 40,
      "filter": "enemies",
      "trigger": "enter",
      "effect": {
@@ -673,7 +673,7 @@
     {
      "id": "halo-cleanse",
      "name": "Halo That Burns Veil and Sleep",
-     "radius": 8,
+     "radiusFt": 40,
      "filter": "allies",
      "trigger": "turnStart",
      "effect": {
@@ -688,7 +688,7 @@
     {
      "id": "halo-reveal",
      "name": "Halo That Burns Veil and Sleep",
-     "radius": 8,
+     "radiusFt": 40,
      "filter": "enemies",
      "trigger": "turnStart",
      "effect": {
@@ -702,7 +702,7 @@
     {
      "id": "halo-reveal",
      "name": "Halo That Burns Veil and Sleep",
-     "radius": 8,
+     "radiusFt": 40,
      "filter": "enemies",
      "trigger": "enter",
      "effect": {
@@ -864,7 +864,7 @@
     {
      "id": "ten-seals-save",
      "name": "Ten Seals Core",
-     "radius": 60,
+     "radiusFt": 300,
      "filter": "allies",
      "trigger": "passive",
      "effect": {
@@ -876,7 +876,7 @@
     {
      "id": "ten-seals-mind",
      "name": "Ten Seals Core",
-     "radius": 60,
+     "radiusFt": 300,
      "filter": "allies",
      "trigger": "passive",
      "effect": {
@@ -891,7 +891,7 @@
     {
      "id": "ten-seals-hp",
      "name": "Ten Seals Core",
-     "radius": 60,
+     "radiusFt": 300,
      "filter": "allies",
      "trigger": "turnStart",
      "effect": {
@@ -983,7 +983,7 @@
    "bagliAlanlar": [
     {
      "name": "Kıta Ölçeği",
-     "radius": 2,
+     "radiusFt": 10,
      "spec": {
       "difficult": 2,
       "difficultFor": "enemies",
@@ -1006,7 +1006,7 @@
     {
      "id": "ten-seals-save",
      "name": "Ten Seals Core",
-     "radius": 60,
+     "radiusFt": 300,
      "filter": "allies",
      "trigger": "passive",
      "effect": {
@@ -1018,7 +1018,7 @@
     {
      "id": "ten-seals-mind",
      "name": "Ten Seals Core",
-     "radius": 60,
+     "radiusFt": 300,
      "filter": "allies",
      "trigger": "passive",
      "effect": {
@@ -1033,7 +1033,7 @@
     {
      "id": "ten-seals-hp",
      "name": "Ten Seals Core",
-     "radius": 60,
+     "radiusFt": 300,
      "filter": "allies",
      "trigger": "turnStart",
      "effect": {
@@ -1125,7 +1125,7 @@
    "bagliAlanlar": [
     {
      "name": "Kıta Ölçeği",
-     "radius": 2,
+     "radiusFt": 10,
      "spec": {
       "difficult": 2,
       "difficultFor": "enemies",
@@ -1148,7 +1148,7 @@
     {
      "id": "attr20-cha",
      "name": "Attribute 20 Lock (CHA)",
-     "radius": 12,
+     "radiusFt": 60,
      "filter": "allies",
      "trigger": "passive",
      "effect": {
@@ -1171,6 +1171,24 @@
       "icon": "💎"
      }
     }
+   },
+   "s132": {
+    "ozel": {
+     "binekBag": {
+      "name": "Mücevher Binek Bağı",
+      "etki": {
+       "resist": [
+        "radiant"
+       ],
+       "icon": "💎",
+       "gemReroll": true
+      },
+      "yenidenAt": 2
+     }
+    }
+   },
+   "eskiAdlar": {
+    "Radiant Breath": "Rainbow Burst"
    }
   },
   "sigmawyrm": {
@@ -1178,7 +1196,7 @@
     {
      "id": "attr20-cha",
      "name": "Attribute 20 Lock (CHA)",
-     "radius": 12,
+     "radiusFt": 60,
      "filter": "allies",
      "trigger": "passive",
      "effect": {
@@ -1201,6 +1219,24 @@
       "icon": "💎"
      }
     }
+   },
+   "s132": {
+    "ozel": {
+     "binekBag": {
+      "name": "Mücevher Binek Bağı",
+      "etki": {
+       "resist": [
+        "radiant"
+       ],
+       "icon": "💎",
+       "gemReroll": true
+      },
+      "yenidenAt": 2
+     }
+    }
+   },
+   "eskiAdlar": {
+    "Radiant Breath": "Rainbow Burst"
    }
   },
   "deltadrake": {
@@ -1208,7 +1244,7 @@
     {
      "id": "attr20-int",
      "name": "Attribute 20 Lock (INT)",
-     "radius": 12,
+     "radiusFt": 60,
      "filter": "enemies",
      "trigger": "turnStart",
      "effect": {
@@ -1223,7 +1259,7 @@
     }
    ],
    "ekler": {
-    "Psychic Breath": {
+    "Jade Beam": {
      "effect": {
       "name": "Zihin Kırılması",
       "sure": "rounds:1",
@@ -1250,6 +1286,26 @@
    },
    "pasif": {
     "hover": true
+   },
+   "s132": {
+    "ozel": {
+     "binekBag": {
+      "name": "Mücevher Binek Bağı",
+      "etki": {
+       "resist": [
+        "psychic"
+       ],
+       "icon": "💎",
+       "saveAdvKind": [
+        "trap",
+        "illusion"
+       ]
+      }
+     }
+    }
+   },
+   "eskiAdlar": {
+    "Psychic Breath": "Jade Beam"
    }
   },
   "deltawyrm": {
@@ -1257,7 +1313,7 @@
     {
      "id": "attr20-int",
      "name": "Attribute 20 Lock (INT)",
-     "radius": 12,
+     "radiusFt": 60,
      "filter": "enemies",
      "trigger": "turnStart",
      "effect": {
@@ -1272,7 +1328,7 @@
     }
    ],
    "ekler": {
-    "Psychic Breath": {
+    "Jade Beam": {
      "effect": {
       "name": "Zihin Kırılması",
       "sure": "rounds:1",
@@ -1299,6 +1355,26 @@
    },
    "pasif": {
     "hover": true
+   },
+   "s132": {
+    "ozel": {
+     "binekBag": {
+      "name": "Mücevher Binek Bağı",
+      "etki": {
+       "resist": [
+        "psychic"
+       ],
+       "icon": "💎",
+       "saveAdvKind": [
+        "trap",
+        "illusion"
+       ]
+      }
+     }
+    }
+   },
+   "eskiAdlar": {
+    "Psychic Breath": "Jade Beam"
    }
   },
   "hydraxe": {
@@ -1425,7 +1501,7 @@
      {
       "id": "ember-heat",
       "name": "Kor Sıcağı",
-      "radius": 3,
+      "radiusFt": 15,
       "filter": "enemies",
       "trigger": "turnStart",
       "effect": {
@@ -1454,7 +1530,7 @@
       {
        "id": "ember-heat",
        "name": "Kor Sıcağı",
-       "radius": 3,
+       "radiusFt": 15,
        "filter": "enemies",
        "trigger": "turnStart",
        "effect": {
@@ -1524,7 +1600,7 @@
      {
       "id": "cremation-halve",
       "name": "Krematoryum Gölgesi",
-      "radius": 2,
+      "radiusFt": 10,
       "filter": "enemies",
       "trigger": "passive",
       "effect": {
@@ -1620,7 +1696,7 @@
      {
       "id": "bell-quake",
       "name": "Çan Sarsıntısı",
-      "radius": 2,
+      "radiusFt": 10,
       "filter": "enemies",
       "trigger": "turnStart",
       "save": {
@@ -1673,7 +1749,7 @@
      {
       "id": "void-gravity",
       "name": "Boşluk Çekimi",
-      "radius": 12,
+      "radiusFt": 60,
       "filter": "enemies",
       "trigger": "turnStart",
       "save": {
@@ -1699,7 +1775,7 @@
       {
        "id": "void-gravity",
        "name": "Boşluk Çekimi",
-       "radius": 12,
+       "radiusFt": 60,
        "filter": "enemies",
        "trigger": "turnStart",
        "save": {
@@ -1811,7 +1887,7 @@
     {
      "id": "armors-betrayal",
      "name": "Armor's Betrayal",
-     "radius": 12,
+     "radiusFt": 60,
      "filter": "enemies",
      "trigger": "turnStart",
      "save": {
@@ -1851,7 +1927,7 @@
   },
   "omeglet": {
    "ekler": {
-    "Necrotic Breath": {
+    "Crimson Smoke": {
      "effect": {
       "name": "İyileşme yok",
       "sure": "rounds:1",
@@ -1859,11 +1935,14 @@
      },
      "tur": "nefes"
     }
+   },
+   "eskiAdlar": {
+    "Necrotic Breath": "Crimson Smoke"
    }
   },
   "omegyr": {
    "ekler": {
-    "Necrotic Breath": {
+    "Crimson Smoke": {
      "effect": {
       "name": "İyileşme yok",
       "sure": "rounds:1",
@@ -1882,11 +1961,14 @@
       "icon": "💎"
      }
     }
+   },
+   "eskiAdlar": {
+    "Necrotic Breath": "Crimson Smoke"
    }
   },
   "omegadrake": {
    "ekler": {
-    "Necrotic Breath": {
+    "Crimson Smoke": {
      "effect": {
       "name": "İyileşme yok",
       "sure": "rounds:1",
@@ -1905,11 +1987,14 @@
       "icon": "💎"
      }
     }
+   },
+   "eskiAdlar": {
+    "Necrotic Breath": "Crimson Smoke"
    }
   },
   "omegawyrm": {
    "ekler": {
-    "Necrotic Breath": {
+    "Crimson Smoke": {
      "effect": {
       "name": "İyileşme yok",
       "sure": "rounds:1",
@@ -1928,11 +2013,14 @@
       "icon": "💎"
      }
     }
+   },
+   "eskiAdlar": {
+    "Necrotic Breath": "Crimson Smoke"
    }
   },
   "deltlet": {
    "ekler": {
-    "Psychic Breath": {
+    "Jade Beam": {
      "effect": {
       "name": "Zihin Sarsıntısı",
       "sure": "rounds:1",
@@ -1951,11 +2039,14 @@
    },
    "pasif": {
     "hover": true
+   },
+   "eskiAdlar": {
+    "Psychic Breath": "Jade Beam"
    }
   },
   "deltyr": {
    "ekler": {
-    "Psychic Breath": {
+    "Jade Beam": {
      "effect": {
       "name": "Zihin Sarsıntısı",
       "sure": "rounds:1",
@@ -1985,27 +2076,82 @@
    },
    "pasif": {
     "hover": true
+   },
+   "s132": {
+    "ozel": {
+     "binekBag": {
+      "name": "Mücevher Binek Bağı",
+      "etki": {
+       "resist": [
+        "psychic"
+       ],
+       "icon": "💎",
+       "saveAdvKind": [
+        "trap",
+        "illusion"
+       ]
+      }
+     }
+    }
+   },
+   "eskiAdlar": {
+    "Psychic Breath": "Jade Beam"
    }
   },
   "alphlet": {
    "ekler": {
-    "Thunder Breath": {
+    "Blue Lightning": {
      "push": {
       "mode": "push",
       "ft": 10
      },
      "tur": "nefes"
+    },
+    "Tidal Surge": {
+     "push": {
+      "mode": "push",
+      "ft": 10
+     },
+     "tur": "dalga"
+    }
+   },
+   "s132": {
+    "pasif": {
+     "checkAdvSkill": [
+      {
+       "skill": "stealth",
+       "when": "water"
+      }
+     ]
+    }
+   },
+   "eskiAdlar": {
+    "Thunder Breath": "Blue Lightning"
+   },
+   "alanBirak": {
+    "Tidal Surge": {
+     "yuzey": {
+      "kind": "water",
+      "rounds": 3
+     }
     }
    }
   },
   "alphyr": {
    "ekler": {
-    "Thunder Breath": {
+    "Blue Lightning": {
      "push": {
       "mode": "push",
       "ft": 15
      },
      "tur": "nefes"
+    },
+    "Tidal Surge": {
+     "push": {
+      "mode": "push",
+      "ft": 10
+     },
+     "tur": "dalga"
     }
    },
    "ozel": {
@@ -2016,19 +2162,59 @@
        "thunder"
       ],
       "icon": "💎"
+     }
+    }
+   },
+   "s132": {
+    "pasif": {
+     "checkAdvSkill": [
+      {
+       "skill": "stealth",
+       "when": "water"
+      }
+     ]
+    },
+    "ozel": {
+     "binekBag": {
+      "name": "Mücevher Binek Bağı",
+      "etki": {
+       "resist": [
+        "thunder"
+       ],
+       "icon": "💎"
+      },
+      "tepkiSaldiri": "Bite"
+     }
+    }
+   },
+   "eskiAdlar": {
+    "Thunder Breath": "Blue Lightning"
+   },
+   "alanBirak": {
+    "Tidal Surge": {
+     "yuzey": {
+      "kind": "water",
+      "rounds": 3
      }
     }
    }
   },
   "alphadrake": {
    "ekler": {
-    "Thunder Breath": {
+    "Blue Lightning": {
      "push": {
       "mode": "push",
       "ft": 30
      },
      "dropConc": true,
      "tur": "nefes"
+    },
+    "Tidal Surge": {
+     "push": {
+      "mode": "push",
+      "ft": 10
+     },
+     "tur": "dalga"
     }
    },
    "ozel": {
@@ -2041,11 +2227,143 @@
       "icon": "💎"
      }
     }
+   },
+   "s132": {
+    "pasif": {
+     "checkAdvSkill": [
+      {
+       "skill": "stealth",
+       "when": "water"
+      }
+     ]
+    },
+    "auralar": [
+     {
+      "id": "attr20-str",
+      "name": "Attribute 20 Lock (STR/CON)",
+      "radiusFt": 60,
+      "filter": "alliesOther",
+      "trigger": "passive",
+      "effect": {
+       "kind": "acBonus",
+       "amount": 2
+      },
+      "cesaret": 0
+     }
+    ],
+    "ozel": {
+     "binekBag": {
+      "name": "Mücevher Binek Bağı",
+      "etki": {
+       "resist": [
+        "thunder"
+       ],
+       "icon": "💎"
+      },
+      "tepkiSaldiri": "Bite"
+     }
+    }
+   },
+   "eskiAdlar": {
+    "Thunder Breath": "Blue Lightning"
+   },
+   "alanBirak": {
+    "Tidal Surge": {
+     "yuzey": {
+      "kind": "water",
+      "rounds": 3
+     }
+    }
+   }
+  },
+  "alphawyrm": {
+   "ekler": {
+    "Blue Lightning": {
+     "push": {
+      "mode": "push",
+      "ft": 30
+     },
+     "dropConc": true,
+     "tur": "nefes"
+    },
+    "Ice Breath": {
+     "effect": {
+      "name": "Buz Nefesi",
+      "sure": "sourceTurnStart",
+      "speedMult": 0.5
+     },
+     "tur": "nefes"
+    },
+    "Tidal Surge": {
+     "push": {
+      "mode": "push",
+      "ft": 20
+     },
+     "tur": "dalga"
+    }
+   },
+   "ozel": {
+    "binekBag": {
+     "name": "Mücevher Binek Bağı",
+     "etki": {
+      "resist": [
+       "thunder"
+      ],
+      "icon": "💎"
+     }
+    }
+   },
+   "s132": {
+    "pasif": {
+     "checkAdvSkill": [
+      {
+       "skill": "stealth",
+       "when": "water"
+      }
+     ]
+    },
+    "auralar": [
+     {
+      "id": "attr20-str",
+      "name": "Attribute 20 Lock (STR/CON)",
+      "radiusFt": 60,
+      "filter": "alliesOther",
+      "trigger": "passive",
+      "effect": {
+       "kind": "acBonus",
+       "amount": 2
+      },
+      "cesaret": 0
+     }
+    ],
+    "ozel": {
+     "binekBag": {
+      "name": "Mücevher Binek Bağı",
+      "etki": {
+       "resist": [
+        "thunder"
+       ],
+       "icon": "💎"
+      },
+      "tepkiSaldiri": "Bite"
+     }
+    }
+   },
+   "eskiAdlar": {
+    "Thunder Breath": "Blue Lightning"
+   },
+   "alanBirak": {
+    "Tidal Surge": {
+     "yuzey": {
+      "kind": "water",
+      "rounds": 3
+     }
+    }
    }
   },
   "gamlet": {
    "ekler": {
-    "Force Breath": {
+    "Violet Soundwave": {
      "push": {
       "mode": "pull",
       "ft": 10,
@@ -2053,11 +2371,14 @@
      },
      "tur": "nefes"
     }
+   },
+   "eskiAdlar": {
+    "Force Breath": "Violet Soundwave"
    }
   },
   "gammyr": {
    "ekler": {
-    "Force Breath": {
+    "Violet Soundwave": {
      "push": {
       "mode": "pull",
       "ft": 15
@@ -2080,11 +2401,28 @@
       "icon": "💎"
      }
     }
+   },
+   "s132": {
+    "ozel": {
+     "binekBag": {
+      "name": "Mücevher Binek Bağı",
+      "etki": {
+       "resist": [
+        "force"
+       ],
+       "icon": "💎",
+       "fallMult": 0
+      }
+     }
+    }
+   },
+   "eskiAdlar": {
+    "Force Breath": "Violet Soundwave"
    }
   },
   "gammadrake": {
    "ekler": {
-    "Force Breath": {
+    "Violet Soundwave": {
      "push": {
       "mode": "pull",
       "ft": 30
@@ -2110,11 +2448,41 @@
       "icon": "💎"
      }
     }
+   },
+   "s132": {
+    "auralar": [
+     {
+      "id": "attr20-wis",
+      "name": "Attribute 20 Lock (WIS/INT)",
+      "radiusFt": 60,
+      "filter": "enemies",
+      "trigger": "passive",
+      "effect": {
+       "kind": "noTeleport"
+      },
+      "cesaret": 0
+     }
+    ],
+    "ozel": {
+     "binekBag": {
+      "name": "Mücevher Binek Bağı",
+      "etki": {
+       "resist": [
+        "force"
+       ],
+       "icon": "💎",
+       "fallMult": 0
+      }
+     }
+    }
+   },
+   "eskiAdlar": {
+    "Force Breath": "Violet Soundwave"
    }
   },
   "gammawyrm": {
    "ekler": {
-    "Force Breath": {
+    "Violet Soundwave": {
      "push": {
       "mode": "pull",
       "ft": 30
@@ -2140,29 +2508,36 @@
       "icon": "💎"
      }
     }
-   }
-  },
-  "alphawyrm": {
-   "ekler": {
-    "Ice Breath": {
-     "effect": {
-      "name": "Buz Nefesi",
-      "sure": "sourceTurnStart",
-      "speedMult": 0.5
-     },
-     "tur": "nefes"
-    }
    },
-   "ozel": {
-    "binekBag": {
-     "name": "Mücevher Binek Bağı",
-     "etki": {
-      "resist": [
-       "thunder"
-      ],
-      "icon": "💎"
+   "s132": {
+    "auralar": [
+     {
+      "id": "attr20-wis",
+      "name": "Attribute 20 Lock (WIS/INT)",
+      "radiusFt": 60,
+      "filter": "enemies",
+      "trigger": "passive",
+      "effect": {
+       "kind": "noTeleport"
+      },
+      "cesaret": 0
+     }
+    ],
+    "ozel": {
+     "binekBag": {
+      "name": "Mücevher Binek Bağı",
+      "etki": {
+       "resist": [
+        "force"
+       ],
+       "icon": "💎",
+       "fallMult": 0
+      }
      }
     }
+   },
+   "eskiAdlar": {
+    "Force Breath": "Violet Soundwave"
    }
   },
   "stormer": {
@@ -2229,7 +2604,7 @@
      {
       "id": "sun-glare",
       "name": "Kör Güneş",
-      "radius": 3,
+      "radiusFt": 15,
       "filter": "enemies",
       "trigger": "turnStart",
       "save": {
@@ -2262,7 +2637,7 @@
       {
        "id": "sun-glare",
        "name": "Kör Güneş",
-       "radius": 3,
+       "radiusFt": 15,
        "filter": "enemies",
        "trigger": "turnStart",
        "save": {
@@ -2336,7 +2711,7 @@
      {
       "id": "whisper-dread",
       "name": "Vesvese",
-      "radius": 12,
+      "radiusFt": 60,
       "filter": "enemies",
       "trigger": "turnStart",
       "save": {
@@ -2361,7 +2736,7 @@
       {
        "id": "whisper-dread",
        "name": "Vesvese",
-       "radius": 12,
+       "radiusFt": 60,
        "filter": "enemies",
        "trigger": "ownerTurnStart",
        "save": {
@@ -2403,6 +2778,24 @@
       "icon": "💎"
      }
     }
+   },
+   "s132": {
+    "ozel": {
+     "binekBag": {
+      "name": "Mücevher Binek Bağı",
+      "etki": {
+       "resist": [
+        "radiant"
+       ],
+       "icon": "💎",
+       "gemReroll": true
+      },
+      "yenidenAt": 2
+     }
+    }
+   },
+   "eskiAdlar": {
+    "Radiant Breath": "Rainbow Burst"
    }
   },
   "ember-egg": {
@@ -2481,7 +2874,7 @@
     {
      "id": "maelstrom",
      "name": "Maelstrom",
-     "radius": 6,
+     "radiusFt": 30,
      "filter": "enemies",
      "trigger": "turnStart",
      "save": {
@@ -2513,7 +2906,7 @@
    "bagliAlanlar": [
     {
      "name": "Tangled Roots",
-     "radius": 2,
+     "radiusFt": 10,
      "spec": {
       "difficult": 2,
       "difficultFor": "enemies",
@@ -2532,7 +2925,7 @@
     {
      "id": "nisyan-song",
      "name": "Song of Oblivion",
-     "radius": 12,
+     "radiusFt": 60,
      "filter": "enemies",
      "trigger": "turnStart",
      "save": {
@@ -2567,6 +2960,11 @@
      },
      "tur": "yutma"
     }
+   }
+  },
+  "sigmlet": {
+   "eskiAdlar": {
+    "Radiant Breath": "Rainbow Burst"
    }
   }
  }

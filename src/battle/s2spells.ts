@@ -10,6 +10,7 @@
  * Saf.
  */
 import rules from '../../data/s2-kurallar.json';
+import { hexToFt } from '../rules/hexScale';
 import { spells, type Spell } from '../data';
 import { distance, type Offset } from '../rules/hex';
 import { fail, finish, type CommandResult } from './common';
@@ -54,7 +55,7 @@ const objectAt = (state: BattleState, h: Offset | undefined): MapObject | undefi
 function targetObject(state: BattleState, actor: Combatant, cmd: CastCommand, spell: Spell): MapObject | string {
   const o = objectAt(state, cmd.targetHex);
   if (!o) return 'Bu altıgende taşınmayan bir nesne yok.';
-  if (!actor.pos || distance(actor.pos, o.at) * 5 > spell.rangeFt) return `Nesne menzil dışında (${spell.rangeFt} ft).`;
+  if (!actor.pos || hexToFt(distance(actor.pos, o.at), state) > spell.rangeFt) return `Nesne menzil dışında (${spell.rangeFt} ft).`;
   return o;
 }
 

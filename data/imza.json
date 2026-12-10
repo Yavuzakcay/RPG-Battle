@@ -2155,7 +2155,7 @@
      {
       "id": "agla-bir",
       "name": "Ağla Bir",
-      "radius": 3,
+      "radiusFt": 15,
       "filter": "enemies",
       "trigger": "turnStart",
       "save": {
@@ -2182,7 +2182,7 @@
      {
       "id": "agla-bir-sifa",
       "name": "Ağla Bir",
-      "radius": 3,
+      "radiusFt": 15,
       "filter": "allies",
       "trigger": "turnStart",
       "effect": {
@@ -2436,7 +2436,7 @@
      {
       "id": "dunganga-cagri",
       "name": "Dunganga Çağrısı",
-      "radius": 6,
+      "radiusFt": 30,
       "filter": "enemies",
       "trigger": "turnStart",
       "save": {
@@ -2462,7 +2462,7 @@
      {
       "id": "omur-elinde",
       "name": "Ömür Elinde",
-      "radius": 6,
+      "radiusFt": 30,
       "filter": "enemies",
       "trigger": "passive",
       "effect": {
@@ -2472,7 +2472,7 @@
      {
       "id": "omur-elinde-olum",
       "name": "Ömür Elinde",
-      "radius": 6,
+      "radiusFt": 30,
       "filter": "enemies",
       "trigger": "passive",
       "effect": {
@@ -3123,7 +3123,7 @@
      {
       "id": "son-ders-save",
       "name": "Son Ders",
-      "radius": 6,
+      "radiusFt": 30,
       "filter": "allies",
       "trigger": "passive",
       "effect": {
@@ -3134,7 +3134,7 @@
      {
       "id": "son-ders-moral",
       "name": "Son Ders",
-      "radius": 6,
+      "radiusFt": 30,
       "filter": "allies",
       "trigger": "turnStart",
       "effect": {
@@ -3303,7 +3303,7 @@
    "ozel": "isaret",
    "param": {
     "menzilFt": 60,
-    "enCokHex": 3,
+    "enCokFt": 15,
     "sure": 10,
     "saveBonus": 1
    },
@@ -3327,7 +3327,7 @@
    "ozel": "duvar",
    "param": {
     "menzilFt": 60,
-    "enCokHex": 3,
+    "enCokFt": 15,
     "sure": 10,
     "engel": "cizili-duvar"
    },
@@ -3650,7 +3650,7 @@
      {
       "id": "kabus",
       "name": "Kâbus",
-      "radius": 99,
+      "radiusFt": 495,
       "filter": "enemies",
       "trigger": "turnStart",
       "requires": "Frightened",
@@ -3910,7 +3910,7 @@
      {
       "id": "dar-gun",
       "name": "Dar Gün Aurası",
-      "radius": 2,
+      "radiusFt": 10,
       "filter": "allies",
       "trigger": "passive",
       "effect": {
@@ -3921,7 +3921,7 @@
      {
       "id": "dar-gun-can",
       "name": "Dar Gün Aurası",
-      "radius": 2,
+      "radiusFt": 10,
       "filter": "allies",
       "trigger": "turnStart",
       "effect": {

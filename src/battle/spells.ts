@@ -6,7 +6,7 @@ import { featureLevel } from './classLevel';
 import { b94On } from './b94Surum';
 import { ws92On } from './ws92Surum';
 import { spellComponents } from '../rules/spellComponents';
-import { freeShapeArea } from './freeShape';
+import { freeShapeArea, scaleFreeShape } from './freeShape';
 import { homeSide } from './allegiance';
 import { possessedEffect, possessionEndEvents, possessionOn } from './possession';
 import { possessorAt } from './possessionCore';
@@ -98,6 +98,7 @@ import { hurlEvents } from './apex';
 import type { ActiveEffect, AttackOption, CommandWord, BattleEvent, BattleState, Combatant, Command, ExtraDamage, MapObject, SpellZone } from './types';
 import { giantHit, type GiantHit } from './giant';
 import { te99On } from './te99Surum';
+import { ftToHex, hexToFt, withinFt, adjacentFt, costHexes } from '../rules/hexScale';
 
 type CastCommand = Extract<Command, { type: 'cast_spell' }>;
 
@@ -224,7 +225,7 @@ function executeAreaCast(state: BattleState, actor: Combatant, cmd: CastCommand,
   // Alanın altıgenleri, nokta denetimi ve etkilenenler ortak seçicide (Görev R4: büyü, nefes, koni, çizgi aynı yol).
   // Kuyruk K65a (sürüm 49, `freeShape`): serbest şekil (Fire Storm): seçilen bitişik altıgenler (`targetHexes`; tek altıgen
   // seçildiyse `targetHex`); doğrulama ve etkilenenler `freeShape.ts`'te.
-  const fs = m.freeShape;
+  const fs = scaleFreeShape(m.freeShape, state);
   const pick0 = fs ? freeShapeArea(state, actor, spell, fs, cmd.targetHexes?.length ? cmd.targetHexes : aim ? [aim] : [])
     : pickArea(state, actor, area, spell.rangeFt, m.multiPoint && cmd.targetHexes?.length ? cmd.targetHexes[0] ?? aim : aim, 'büyü', airFt || undefined);
   if ('ok' in pick0) return pick0;
@@ -519,7 +520,7 @@ function potentTempHpEvents(state: BattleState, actorId: string, spellName: stri
   const amount = 2 * Math.max(0, a.modifiers.wis);
   if (amount <= 0) return [];
   const near = Object.values(state.combatants).filter((c) => c.side === a.side && c.hp > 0 && !c.civilian && !c.summon?.intangible && (c.tempHp ?? 0) < amount
-    && (c.id === a.id || !state.map || (!!c.pos && !!a.pos && distance(c.pos, a.pos) <= 12)));
+    && (c.id === a.id || !state.map || (!!c.pos && !!a.pos && withinFt(distance(c.pos, a.pos), 60, state))));
   const t = near.sort((x, y) => x.hp / x.maxHp - y.hp / y.maxHp)[0];
   return t ? [{ type: 'temp_hp', targetId: t.id, amount, label: 'Potent Spellcasting' }] : [];
 }
@@ -1212,11 +1213,11 @@ function castSpell(state: BattleState, actor: Combatant, cmd: CastCommand, spell
       const from = current.combatants[t.id];
       // Kuyruk A6 (sürüm 35, `leapPick`): sıçrama hedefi büyücünün seçimi (`targetIds` sırası; 30 ft içinde, dost da olabilir);
       // seçim yoksa en yakın düşman.
-      const near = (c: Combatant) => !struck.has(c.id) && isTargetable(c) && c.hp > 0 && (!state.map || (!!c.pos && !!from?.pos && distance(c.pos, from.pos) * 5 <= 30));
+      const near = (c: Combatant) => !struck.has(c.id) && isTargetable(c) && c.hp > 0 && (!state.map || (!!c.pos && !!from?.pos && hexToFt(distance(c.pos, from.pos), state) <= 30));
       const picked = m.leapPick ? (cmd.targetIds ?? []).map((id) => current.combatants[id]).find((c): c is Combatant => !!c && c.id !== actor.id && near(c)) : undefined;
       const byDist = (a: Combatant, b: Combatant) => (from?.pos && a.pos && b.pos ? distance(a.pos, from.pos) - distance(b.pos, from.pos) : 0);
       const nearest = Object.values(current.combatants)
-        .filter((c) => c.side !== actor.side && !struck.has(c.id) && isTargetable(c) && c.hp > 0 && (!state.map || (!!c.pos && !!from?.pos && distance(c.pos, from.pos) * 5 <= 30)))
+        .filter((c) => c.side !== actor.side && !struck.has(c.id) && isTargetable(c) && c.hp > 0 && (!state.map || (!!c.pos && !!from?.pos && hexToFt(distance(c.pos, from.pos), state) <= 30)))
         .sort(byDist)[0];
       // Kuyruk S1 (sürüm 40, `leapAsk`): komut sırası vermediyse sıçrama hedefi büyücüye sorulur (seçim istemi; 30 ft
       // içinde, dost da olabilir; öneri en yakın düşman; "Seçme" sıçramaz).
@@ -1382,7 +1383,7 @@ function executeObjectLight(state: BattleState, actor: Combatant, cmd: CastComma
   const obj = (state.map?.objects ?? []).find((o) => (o.carriedBy ? o.carriedBy === actor.id && actor.pos && sameHexOf(actor.pos, at) : sameHexOf(o.at, at)));
   if (!obj) return fail(`${spell.name}: o altıgende (başkasının taşımadığı) bir nesne yok.`);
   if (obj.carriedBy && obj.carriedBy !== actor.id) return fail(`${spell.name}: başkasının taşıdığı nesneye yapılamaz.`);
-  if (!obj.carriedBy && actor.pos && distance(actor.pos, obj.at) > 1) return fail(`${spell.name}: nesneye dokunmalısın (bitişik).`);
+  if (!obj.carriedBy && actor.pos && !adjacentFt(distance(actor.pos, obj.at), state)) return fail(`${spell.name}: nesneye dokunmalısın (bitişik).`);
   const slot = spendSlot(actor, spell.level, cmd.slotLevel, spell.name, cmd.free);
   if (!slot.ok) return slot;
   const m = spell.mechanics;
@@ -1409,8 +1410,8 @@ export function healSphereFits(state: BattleState, from: Offset, rangeFt: number
   if (!pos.length || !state.map) return true;
   const rows = state.map.tiles.length;
   const cols = state.map.tiles[0]?.length ?? 0;
-  const R = Math.floor(rangeFt / 5);
-  const r = Math.floor(radiusFt / 5);
+  const R = Math.floor(ftToHex(rangeFt, state));
+  const r = Math.floor(ftToHex(radiusFt, state));
   for (let row = 0; row < rows; row++) for (let col = 0; col < cols; col++) {
     const c = { col, row };
     if (distance(from, c) <= R && pos.every((p) => distance(c, p) <= r)) return true;
@@ -1580,7 +1581,7 @@ function executeDispel(state: BattleState, actor: Combatant, cmd: CastCommand, s
 /** Görev WIZARD: Dispel Magic altıgene: o altıgeni kaplayan büyü alanları biter (slotun üstündekinde yetenek kontrolü). */
 function executeDispelZone(state: BattleState, actor: Combatant, cmd: CastCommand, spell: Spell, rng: Rng): CommandResult {
   const at = cmd.targetHex as NonNullable<CastCommand['targetHex']>;
-  if (actor.pos && distance(actor.pos, at) * 5 > spell.rangeFt) return fail(`${spell.name} menzili ${spell.rangeFt} ft.`);
+  if (actor.pos && hexToFt(distance(actor.pos, at), state) > spell.rangeFt) return fail(`${spell.name} menzili ${spell.rangeFt} ft.`);
   // Kuyruk Y1 (sürüm 55): Dispel Magic ile kaldırılamayan alanlar (Wall of Force, Forcecage: SRD "can't be dispelled").
   const immune = (z: SpellZone) => { const sp = spells.find((x) => x.id === z.spellId); return !!sp && !!mechanicsAt(state, sp).dispelImmune; };
   const zones = (state.map?.zones ?? []).filter((z) => !z.cage && !immune(z) && zoneHexes(state, z).some((h) => h.col === at.col && h.row === at.row));
@@ -1621,7 +1622,7 @@ function executeDispelZone(state: BattleState, actor: Combatant, cmd: CastComman
  * sahibinin o büyüdeki konsantrasyonu düşer. Forcecage SRD metninde açıkça anılmaz: listede yok (⚠, DECISIONS.md K70).
  */
 export function destroyForceProblem(state: BattleState, actor: Combatant, spell: Spell, at: Offset, kinds: readonly string[]): string | null {
-  if (actor.pos && distance(actor.pos, at) * 5 > spell.rangeFt) return `${spell.name} menzili ${spell.rangeFt} ft.`;
+  if (actor.pos && hexToFt(distance(actor.pos, at), state) > spell.rangeFt) return `${spell.name} menzili ${spell.rangeFt} ft.`;
   if (actor.pos && sightBlockedBetween(state, actor.pos, at, { from: actor })) return `${spell.name}: hedef altıgen görünmüyor.`;
   const z = forceZonesAt(state, at, kinds);
   return z.length ? null : `${spell.name}: bu altıgende yok edilecek kuvvet duvarı yok.`;
@@ -1678,9 +1679,9 @@ export function executeZoneShift(state: BattleState, actor: Combatant, to: { col
     return finish(state, [{ type: 'spell_cast', actorId: actor.id, targetId: null, label: `${m.spell.name} (taşındı)`, slotLevel: null, note: `${next.length} ışık` },
       { type: 'zone_moved', zoneId: m.zone.id, hexes: next, center: next[0] }]);
   }
-  const ft = m.spell.mechanics.repeat?.moveZoneFt || speedHexes(actor) * 10;
+  const ft = m.spell.mechanics.repeat?.moveZoneFt || hexToFt(speedHexes(actor, state), state) * 2;
   // Kuyruk A7 (Dancing Lights): ışık büyünün menzili dışına taşınamaz (çıkarsa söner).
-  if (ruleVersion(state) >= 36 && m.spell.rangeFt > 5 && actor.pos && distance(actor.pos, to) * 5 > m.spell.rangeFt) return fail(`${m.spell.name} menzili ${m.spell.rangeFt} ft.`);
+  if (ruleVersion(state) >= 36 && m.spell.rangeFt > 5 && actor.pos && hexToFt(distance(actor.pos, to), state) > m.spell.rangeFt) return fail(`${m.spell.name} menzili ${m.spell.rangeFt} ft.`);
   const evs = shiftZoneEvents(state, m.zone, to, ft);
   return typeof evs === 'string' ? fail(evs) : finish(state, [{ type: 'spell_cast', actorId: actor.id, targetId: null, label: `${m.spell.name} (taşındı)`, slotLevel: null, note: '' }, ...evs]);
 }
@@ -1750,7 +1751,7 @@ function executeRetreat(state: BattleState, actor: Combatant, cmd: CastCommand, 
       for (const id of ids) {
         if (linked.has(id)) continue;
         const c = state.combatants[id] as Combatant;
-        if ([...linked].some((l) => gap(state, c, state.combatants[l] as Combatant) <= Math.max(1, Math.floor(spec.linkFt / 5)))) { linked.add(id); grew = true; }
+        if ([...linked].some((l) => gap(state, c, state.combatants[l] as Combatant) <= Math.max(1, Math.floor(ftToHex(spec.linkFt, state))))) { linked.add(id); grew = true; }
       }
     }
     const loose = ids.find((id) => !linked.has(id));
@@ -1968,7 +1969,7 @@ function executeEffect(state: BattleState, actor: Combatant, cmd: CastCommand, s
     targets.push(t);
   }
   // Kuyruk A8 (Slow, `cubeFt`): hedefler bir küpe sığmalı (aralarındaki uzaklık küpün kenarını aşmaz).
-  if (m.cubeFt && state.map && targets.some((a) => targets.some((b) => !!a.pos && !!b.pos && distance(a.pos, b.pos) * 5 > (m.cubeFt as number)))) {
+  if (m.cubeFt && state.map && targets.some((a) => targets.some((b) => !!a.pos && !!b.pos && hexToFt(distance(a.pos, b.pos), state) > (m.cubeFt as number)))) {
     return fail(`${spell.name}: hedefler ${m.cubeFt} ft'lik bir küpün içinde olmalı.`);
   }
   const slot = spendSlot(actor, spell.level, cmd.slotLevel, spell.name, cmd.free);
@@ -2032,7 +2033,7 @@ function executeEffect(state: BattleState, actor: Combatant, cmd: CastCommand, s
     // Görev A5: ek bonus eylem.
     ...(spec.extraBonus ? { extraBonus: spec.extraBonus } : {}),
     // Görev A4: tasma (merkez: büyücü).
-    ...(spec.leash ? { leash: { centerId: actor.id, radius: Math.floor(spec.leash.radiusFt / 5) } } : {}),
+    ...(spec.leash ? { leash: { centerId: actor.id, radius: Math.floor(ftToHex(spec.leash.radiusFt, state)) } } : {}),
     // Görev A2: engelden geçme.
     ...(spec.phase ? { phase: spec.phase === true ? {} : spec.phase } : {}),
     // Görev B1: save'ler, direnç, saldırı dezavantajları, hasar zarları, silah, tekrar save, yasaklar, Beacon of Hope, boyut.
@@ -2090,7 +2091,7 @@ function executeEffect(state: BattleState, actor: Combatant, cmd: CastCommand, s
     if (hostile && ability) {
       const autoFail = (ability === 'str' || ability === 'dex') && autoFailsStrDexSave(t.conditions);
       const base0 = spec.saveAdvantage ? 'advantage' : 'normal';
-      const save = resolveSave({ ...(m.illusion && truesightSees(state, t, actor) ? { autoSuccess: true } : {}), extra: saveDice(t, ability), modifier: t.saves[ability], dc, mode: saveMode(base0, t, ability, actor), autoFail, against: [...(spec.grants ?? []), 'spell'] }, rollTag(rng, { by: t.id }));
+      const save = resolveSave({ ...(m.illusion && truesightSees(state, t, actor) ? { autoSuccess: true } : {}), extra: saveDice(t, ability), modifier: t.saves[ability], dc, mode: saveMode(base0, t, ability, actor, m.illusion ? { kind: 'illusion' } : undefined), autoFail, against: [...(spec.grants ?? []), 'spell'] }, rollTag(rng, { by: t.id }));
       const ev: BattleEvent = {
         type: 'save_resolved', actorId: actor.id, targetId: t.id, label: spell.name, ability, dc, mode: base0, reasons: [],
         d20: save.d20?.rolls ?? [], natural: save.d20?.kept ?? null, total: save.total, success: save.success,
@@ -2157,7 +2158,7 @@ function executeRestore(state: BattleState, actor: Combatant, cmd: CastCommand, 
   // Revivify: ölü dost haritada çizilmez; hedefsiz yapılırsa dokunma menzilindeki ilk ölü dost.
   const t = cmd.targetId ? state.combatants[cmd.targetId]
     : m.revive === 'revive' ? Object.values(state.combatants).find((c) => c.side === actor.side && c.life === 'dead' && !c.summon && !c.civilian
-      && withinMinute(state, c) && (!state.map || (!!c.pos && !!actor.pos && distance(c.pos, actor.pos) <= 1))) : undefined;
+      && withinMinute(state, c) && (!state.map || (!!c.pos && !!actor.pos && adjacentFt(distance(c.pos, actor.pos), state)))) : undefined;
   if (!t) return fail(m.revive === 'revive' ? 'Dokunma menzilinde ölü dost yok.' : 'Hedef seçmelisin.');
   // GENEL96 D19 (sürüm 96+; SRD 5.2.1 s. 163 Spare the Dying "Choose a creature within range that has 0 Hit Points and
   // isn't dead"; "The range doubles when you reach levels 5 (30 feet), 11 (60 feet), and 17 (120 feet)"): herhangi bir yaratık.
@@ -2257,7 +2258,7 @@ function executeTeleport(state: BattleState, actor: Combatant, cmd: CastCommand,
   // Kuyruk 19: Dimension Door: 5 ft içindeki istekli dost varışın 5 ft yakınına; yer yoksa ikisi de 4d6 Force alır, ışınlanma olmaz.
   const ally = spec.companion && cmd.targetId && cmd.targetId !== actor.id && globalRule(state, 'spellsK19') ? state.combatants[cmd.targetId] : undefined;
   if (ally) {
-    if (ally.side !== actor.side || !ally.pos || !actor.pos || ally.hp <= 0 || distance(ally.pos, actor.pos) > 1) return fail(`${spell.name}: yanında götürülecek dost 5 ft içinde olmalı.`);
+    if (ally.side !== actor.side || !ally.pos || !actor.pos || ally.hp <= 0 || !adjacentFt(distance(ally.pos, actor.pos), state)) return fail(`${spell.name}: yanında götürülecek dost 5 ft içinde olmalı.`);
     const size = { cols: state.map?.tiles[0]?.length ?? 0, rows: state.map?.tiles.length ?? 0 };
     const spot = neighbors(cmd.targetHex, size).find((h) => !(h.col === actor.pos?.col && h.row === actor.pos?.row) && teleportProblem(state, ally, h, { ...spec, rangeFt: 10000, sight: false }) === null);
     if (!spot) {
@@ -2297,7 +2298,7 @@ export function executeDispelEvil(state: BattleState, actor: Combatant, targetId
   const bodyAt = viaBody ? possessorAt(state, viaBody) : null;
   const t = viaBody && bodyAt ? { ...viaBody, pos: bodyAt } : picked;
   if (!sp || !t || !t.pos || !actor.pos || t.hp <= 0) return fail('Hedef yok.');
-  if (distance(t.pos, actor.pos) > 1) return fail(`${sp.name}: hedef 5 ft içinde olmalı.`);
+  if (!adjacentFt(distance(t.pos, actor.pos), state)) return fail(`${sp.name}: hedef 5 ft içinde olmalı.`);
   const types = sp.mechanics.ward?.disadvantageFromTypes ?? [];
   const end: BattleEvent = { type: 'concentration_ended', actorId: actor.id, label: sp.name };
   // Kuyruk K64a (sürüm 48): Break Enchantment ele geçirmeyi de bitirir ("The target is no longer possessed"); ele
@@ -2335,7 +2336,7 @@ export function executeStride(state: BattleState, actor: Combatant, to: Offset):
   const spec = sp?.mechanics.teleport;
   if (!sp || !spec) return fail('Tree Stride sürmüyor.');
   if (actor.economy.treeStride) return fail(`${sp.name} bu tur kullanıldı.`);
-  if (speedHexes(actor) - actor.movementUsed < 1) return fail(`${sp.name}: 5 ft hareket kalmadı.`);
+  if (speedHexes(actor, state) - actor.movementUsed < costHexes(5, state)) return fail(`${sp.name}: 5 ft hareket kalmadı.`);
   const why = teleportProblem(state, actor, to, spec);
   if (why) return fail(why);
   return finish(state, [{ ...teleportEvent(actor, to, sp.name), cost: 1, stride: true } as BattleEvent]);

@@ -13,6 +13,8 @@ import type { CharacterStatus } from '../rules/characterRest';
 import { combatantFromMonster, combatantFromSheet, defaultRuleVersion, startBattle, type BattleEvent, type BattleState, type Combatant } from '../battle';
 import type { Monster } from '../data';
 import { getMap, resolveMapChoice } from '../map/maps';
+import { dataHexes, hexesWithin } from '../rules/hexScale';
+import { GARGANTUAN_MIN_5FT, gargantuanFits } from '../rules/footprint';
 import type { Rng } from '../rules/dice';
 import { parseDice, seededRng } from '../rules/dice';
 import { costsFrom, distance, hexKey, type Offset } from '../rules/hex';
@@ -142,8 +144,9 @@ export const CIVILIAN_LIMIT = 12;
 export function civilianRule(mapId: string, variantId: string): { default: number; hp: number; ac: number; speedHexes: number } | null {
   const map = getMap(mapId);
   const rule = (map.variants.find((v) => v.id === variantId) ?? map.variants[0])?.rules.find((r) => r.id === 'objective');
-  const c = rule?.civilians as { min: number; default?: number; hp: number; ac: number; speedHexes: number } | undefined;
-  return c ? { default: c.default ?? c.min, hp: c.hp, ac: c.ac, speedHexes: c.speedHexes } : null;
+  const c = rule?.civilians as { min: number; default?: number; hp: number; ac: number; speedFt?: number; speedHexes?: number } | undefined;
+  // Görev V2-HARITA B2: hız veride ft (`speedFt`), burada haritanın ızgarasında altıgen.
+  return c ? { default: c.default ?? c.min, hp: c.hp, ac: c.ac, speedHexes: dataHexes(c, 'speedFt', map, 'speedHexes') ?? hexesWithin(30, map) } : null;
 }
 
 /**
@@ -178,13 +181,14 @@ export function mirrorHexes(hexes: Offset[]): Offset[] {
 
 /** Plandaki sorunlar (boşsa savaş kurulabilir). */
 /**
- * Kuyruk K69: çok altıgen açıkken Gargantuan (19 altıgen) yalnız orta/geniş haritaya (en az 21×11) sığar; klasik (15×7)
- * haritada Game Master seçicisi reddeder (motorun yedeği: yine kurulursa Huge şekli, `multiHexMax`).
+ * Kuyruk K69: çok altıgen açıkken Gargantuan (5 ft'te 19 altıgen) yalnız orta/geniş haritaya (en az 21×11) sığar; klasik (15×7)
+ * haritada Game Master seçicisi reddeder (motorun yedeği: yine kurulursa Huge şekli, `multiHexMax`). Görev V2-HARITA B3: sınır
+ * fiziksel (`gargantuanMinGrid`): 3 ft haritada 35×18. `hexFeet` haritanın ölçeği (yoksa 5).
  */
-export const MULTIHEX_GARGANTUAN_MIN = { cols: 21, rows: 11 } as const;
-export function gargantuanTooBig(size: { cols: number; rows: number } | undefined, enemies: ReadonlyArray<{ monster: Pick<Monster, 'size'> }>, multiHex: boolean): boolean {
+export const MULTIHEX_GARGANTUAN_MIN = GARGANTUAN_MIN_5FT;
+export function gargantuanTooBig(size: { cols: number; rows: number } | undefined, enemies: ReadonlyArray<{ monster: Pick<Monster, 'size'> }>, multiHex: boolean, hexFeet?: number): boolean {
   const s = size ?? { cols: 15, rows: 7 };
-  return multiHex && (s.cols < MULTIHEX_GARGANTUAN_MIN.cols || s.rows < MULTIHEX_GARGANTUAN_MIN.rows) && enemies.some((e) => e.monster.size === 'G');
+  return multiHex && !gargantuanFits(s, { hexFeet }) && enemies.some((e) => e.monster.size === 'G');
 }
 
 export function planProblems(plan: BattlePlan): string[] {
@@ -310,7 +314,8 @@ export function createMapBattle(
     ...(choice.groupStates ? { groupStates: choice.groupStates } : {}),
     ...(choice.explore ? { explore: choice.explore } : {}),
     ...(choice.flags?.length ? { flags: choice.flags } : {}),
-    ...(choice.multiHex ? { multiHex: true } : {}),
+    // Görev V2-HARITA B2: açıkça kapatılan da geçer (3 ft haritada varsayılan açık; 5 ft'te `false` = eski varsayılan).
+    ...(choice.multiHex !== undefined ? { multiHex: choice.multiHex } : {}),
     ...(choice.yz ? { yz: choice.yz } : {}),
   });
   // İnisiyatif zarları (kaydedici Rng ile kurulduysa): animasyon ve elle girilen zarların kaydı için.

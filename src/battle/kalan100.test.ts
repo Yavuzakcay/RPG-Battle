@@ -178,7 +178,7 @@ describe('KALAN100 A45: yapay zekânın Dash\'i', () => {
   const far = (v: number, b: Partial<Combatant> = {}) => {
     const s = field(v, { A: o(0, 3), B: o(14, 3) }, { B: b });
     const bb = s.combatants.B as Combatant;
-    return withC({ ...s, turnIndex: 1 }, 'B', { movementUsed: speedHexes(bb) });
+    return withC({ ...s, turnIndex: 1 }, 'B', { movementUsed: speedHexes(bb, null) });
   };
   it('100: yetişemeyen Dash yapar; 99 turu bitirir', () => {
     expect(chooseCommand(far(NEW))).toMatchObject({ type: 'dash', actorId: 'B' });

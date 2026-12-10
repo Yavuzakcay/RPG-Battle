@@ -23,12 +23,13 @@ import { ruleVersion } from './ruleVersion';
 import { distance, hexKey, isInside, neighbors, withinRange, type Offset } from '../rules/hex';
 import type { Rng } from '../rules/dice';
 import type { BattleEvent, BattleState, Combatant, SpellZone } from './types';
+import { dataHexes, ftToHex, hexesWithin, hexToFt, type HexScaleSrc } from '../rules/hexScale';
 
 export const HARITA_VERSION = 27;
 type Param = Record<string, unknown>;
 const sizeOf = (s: BattleState) => ({ cols: s.map?.tiles[0]?.length ?? 0, rows: s.map?.tiles.length ?? 0 });
 const walkable = (s: BattleState, h: Offset) => isInside(h, sizeOf(s)) && terrainAt(s, h).movement !== 'blocked';
-const ftHex = (ft: number) => Math.floor(ft / 5);
+const ftHex = (ft: number, s: HexScaleSrc) => Math.floor(ftToHex(ft, s));
 const zoneId = (s: BattleState, kind: string, actor: Combatant) => `imza-${kind}-${actor.id}-${s.round}-${s.turnIndex}-${(s.map?.zones ?? []).length}`;
 
 /** Seçilen altıgen + büyücüye göre enine iki yan altıgen (en çok `n`). */
@@ -46,7 +47,7 @@ export function haritaProblem(state: BattleState, actor: Combatant, ozel: string
   if (!to) return 'Bir altıgen seç.';
   if (!isInside(to, sizeOf(state))) return 'Harita dışında.';
   const range = Number(p.menzilFt ?? 60);
-  if (distance(actor.pos, to) * 5 > range) return `${range} ft içinde olmalı.`;
+  if (hexToFt(distance(actor.pos, to), state) > range) return `${range} ft içinde olmalı.`;
   if (ozel === 'duvar') {
     if (!barriersOn(state)) return 'Geçici engeller kapalı (Game Master anahtarı).';
     if (occupantAt(state, to)) return 'Yaratığın üzerine duvar çizilemez.';
@@ -62,19 +63,19 @@ export function haritaEvents(state: BattleState, actor: Combatant, ozel: string,
   const at = to as Offset;
   const sure = Number(p.sure ?? 10);
   if (ozel === 'duvar') {
-    const ev = barrierEvents(state, actor, String(p.engel ?? 'cizili-duvar'), lateralHexes(state, actor.pos as Offset, at, Number(p.enCokHex ?? 3)), sure);
+    const ev = barrierEvents(state, actor, String(p.engel ?? 'cizili-duvar'), lateralHexes(state, actor.pos as Offset, at, (dataHexes(p, 'enCokFt', state, 'enCokHex') ?? hexesWithin(15, state))), sure);
     return ev.length ? ev : 'Duvar çizilecek boş altıgen yok.';
   }
   if (ozel === 'isaret') {
     const out: BattleEvent[] = (state.map?.zones ?? []).filter((z) => z.casterId === actor.id && z.spellId === 'imza:mevzi')
       .map((z) => ({ type: 'zone_ended', zoneId: z.id, name: z.name, reason: 'replaced' }) as BattleEvent);
     const zone: SpellZone = { id: zoneId(state, 'mevzi', actor), spellId: 'imza:mevzi', name: 'Mevzi İşareti', casterId: actor.id, side: actor.side, dc: 0, slotLevel: 0,
-      hexes: lateralHexes(state, actor.pos as Offset, at, Number(p.enCokHex ?? 3)), until: state.round + sure,
+      hexes: lateralHexes(state, actor.pos as Offset, at, (dataHexes(p, 'enCokFt', state, 'enCokHex') ?? hexesWithin(15, state))), until: state.round + sure,
       groundWard: { saveBonus: Number(p.saveBonus ?? 1) }, spec: { color: '#d8b04a', icon: '⚑' } };
     return [...out, { type: 'zone_created', zone }];
   }
   // Zemin Yeniden Yaz: alan (yarıçap içi, geçilir altıgenler).
-  const hexes = withinRange(at, ftHex(Number(p.yaricapFt ?? 20)), sizeOf(state)).filter((h) => walkable(state, h));
+  const hexes = withinRange(at, ftHex(Number(p.yaricapFt ?? 20), state), sizeOf(state)).filter((h) => walkable(state, h));
   if (!hexes.length) return 'Alan boş.';
   const kip = String(p.kip ?? 'zor');
   if (kip === 'buz') {
@@ -113,7 +114,7 @@ function planProblem(state: BattleState, actor: Combatant, p: Param, ally: Comba
   if (!ally?.pos) return 'Bir dost seç.';
   if (!to) return 'Varış altıgenini seç.';
   const range = Number(p.menzilFt ?? 60);
-  if (distance(actor.pos as Offset, to) * 5 > range || distance(actor.pos as Offset, ally.pos) * 5 > range) return `${range} ft içinde olmalı.`;
+  if (hexToFt(distance(actor.pos as Offset, to), state) > range || hexToFt(distance(actor.pos as Offset, ally.pos), state) > range) return `${range} ft içinde olmalı.`;
   if (to.col === ally.pos.col && to.row === ally.pos.row) return 'Dost zaten orada.';
   const other = occupantAt(state, to, ally.id);
   if (other) return other.side === actor.side && other.hp > 0 ? null : 'Varış altıgeni dolu.';
@@ -137,7 +138,7 @@ registerTurnStart((state, id) => {
   if (!c?.pos || c.imza !== 'imza_harita' || ruleVersion(state) < HARITA_VERSION || c.traitTurns?.['imza:arazi']) return [];
   const prm = imzaPasifler(c).find((p) => p.ozellik === 'read-the-land')?.etki.araziOkuma as { yaricapFt: number } | undefined;
   if (!prm || !state.map) return [];
-  const r = ftHex(prm.yaricapFt);
+  const r = ftHex(prm.yaricapFt, state);
   const out: BattleEvent[] = [{ type: 'trait_turn', actorId: c.id, trait: 'imza:arazi', key: 'bilindi' }];
   const known = new Set([...(state.map.trapsFound ?? []), ...(state.map.trapsSprung ?? [])]);
   for (const h of [...trapHexes(state), ...vineHexes(state)]) {

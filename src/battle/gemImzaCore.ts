@@ -3,8 +3,11 @@
  * (yalnız veri ve sürüm; `monsterAbilities.ts`, `ridersA2.ts`, `damage-effects.ts` buradan okur, döngü yok). Saf.
  */
 import data from '../../data/gem-imza.json';
+import { ftToHex } from '../rules/hexScale';
 import { gemImzaOn } from './gemImzaSurum';
 import { gemDengeOn } from './gemDengeSurum';
+import { gemTam1On } from './gemTamSurum';
+import { GEM2, gem2Of } from './gemTam2Core';
 import type { BattleState, Combatant } from './types';
 
 export type GemHat = 'omega' | 'sigma' | 'delta' | 'gamma';
@@ -14,6 +17,9 @@ export interface GemImzaSpec {
   kazi?: 'sig' | 'derin';
   kazmaFt?: number;
   tremorsenseFt?: number;
+  /** Görev GEM-TAM Faz 1 (132+, Omega Yetişkin/Kadim Attribute 20): menzilde düşen rakipten geçici can (`gemTam.ts`). */
+  dusenGecici?: number;
+  dusenMenzilFt?: number;
   /** Omega Kadim: kendi tur sonunda yüzeydeyse kendiliğinden yeniden kazar. */
   zorunlu?: boolean;
   /** Sigma: yarı can ve altında vurana yansıyan net hasar oranı. */
@@ -34,8 +40,13 @@ export interface GemImzaSpec {
   dalisDc?: number;
   /** 131+: savaş başında azami can çarpanı (sürümlü canavar verisi ayarı; katalog kaydı değişmez). */
   canCarpani?: number;
+  /**
+   * Görev GEM-TAM Faz 1 (132+): Omega "Toprak Bükme": yürüme hızı toprağı bükerek yüzeyde kaymadır; zorlu araziyi yok sayar,
+   * su (derin/sığ/batak/nehir), uçurum ve çukura giremez; taş zeminde de çalışır (`movement.ts`).
+   */
+  toprakBukme?: boolean;
 }
-type GemKayit = GemImzaSpec & { s131?: Partial<GemImzaSpec> };
+type GemKayit = GemImzaSpec & { s131?: Partial<GemImzaSpec>; s132?: Partial<GemImzaSpec> };
 const D = data as unknown as { omegaNefesIyilesmeYok: boolean; canavarlar: Record<string, GemKayit> };
 
 /** Yeteneğin kimliği (`monster_ability.abilityId`). */
@@ -48,7 +59,7 @@ export const gemFxId = (kind: 'sig' | 'gorunmez' | 'kalkan' | 'aura', id: string
  */
 export const gemFx131 = (kind: 'acik' | 'dalis' | 'kazdi' | 'yorgun', id: string): string => `gem131:${kind}:${id}`;
 
-/** Canavar kimliğinin imza kaydı (sürümden bağımsız; `s131` katmanı birleşmez). */
+/** Canavar kimliğinin imza kaydı (sürümden bağımsız; `s131`/`s132` katmanı birleşmez). */
 export const gemSpecOfId = (monsterId: string | undefined): GemImzaSpec | undefined => (monsterId ? D.canavarlar[monsterId] : undefined);
 /**
  * Savaşçının imzası (129 ve altında yok). Wild Shape/Polymorph biçimi değil, kendi canavar kimliği. 131+ savaşta kaydın `s131`
@@ -58,9 +69,13 @@ export function gemSpec(state: Pick<BattleState, 'kuralSurumu'> | undefined, c: 
   if (!gemImzaOn(state) || !c?.monsterId) return undefined;
   const k = D.canavarlar[c.monsterId];
   if (!k) return undefined;
-  const { s131, ...base } = k;
-  return s131 && gemDengeOn(state) ? { ...base, ...s131 } : base;
+  const { s131, s132, ...base } = k;
+  const v131 = s131 && gemDengeOn(state) ? { ...base, ...s131 } : base;
+  // Görev GEM-TAM Faz 1 (132+): `s132` katmanı 131 birleşiminin üstüne.
+  return s132 && gemTam1On(state) ? { ...v131, ...s132 } : v131;
 }
+/** 132+: Omega Toprak Bükme (yürüme = toprağı bükerek kayma). */
+export const gemToprakBukme = (state: Pick<BattleState, 'kuralSurumu'>, c: Pick<Combatant, 'monsterId'>): boolean => !!gemSpec(state, c)?.toprakBukme;
 
 /** 131+: Omega `tekTur` (Kadim): yalnız imzasıyla kazar (genel `vertical_move` kazısı yok), yapay zekâ kazdığı tur yer altında kalır. */
 export const gemOmegaTekTur = (state: Pick<BattleState, 'kuralSurumu'>, c: Pick<Combatant, 'monsterId'>): boolean => !!gemSpec(state, c)?.tekTur;
@@ -97,7 +112,7 @@ export const gemImzaName = (hat: GemHat): { tr: string; en: string } => NAMES[ha
  * Savaş başı (ve savaşta eklenen) imza kurulumu (`c` yerinde değişir; `monsterAbilities.ts` katalog kurulumu çağırır): Omega
  * derin kazının kazma hızı (`burrowFt`) ve tremorsense; Gamma iyileştirme engeli aurası (Gamma dışındaki herkes, `noHeal`).
  */
-export function gemImzaSetup(state: Pick<BattleState, 'kuralSurumu'>, c: Combatant): void {
+export function gemImzaSetup(state: Pick<BattleState, 'kuralSurumu' | 'hexFeet'>, c: Combatant): void {
   const spec = gemSpec(state, c);
   if (!spec) return;
   // Görev GEM-KADIM-DENGE (131+): sürümlü can çarpanı (katalog kaydı değişmez; 130 ve altı aynen). Bir kez.
@@ -113,20 +128,21 @@ export function gemImzaSetup(state: Pick<BattleState, 'kuralSurumu'>, c: Combata
     const id = gemFxId('aura', c.id);
     if (!c.effects?.some((e) => e.id === id)) {
       c.effects = [...(c.effects ?? []), { id, name: 'İyileştirme Engeli', sourceId: c.id, icon: '⛔',
-        auras: [{ id: 'gem-noheal', name: 'İyileştirme Engeli', radius: Math.floor(spec.auraFt / 5), filter: 'others', trigger: 'passive', effect: { kind: 'noHeal' }, cesaret: 0 }] }];
+        auras: [{ id: 'gem-noheal', name: 'İyileştirme Engeli', radius: Math.floor(ftToHex(spec.auraFt, state)), filter: 'others', trigger: 'passive', effect: { kind: 'noHeal' }, cesaret: 0 }] }];
     }
   }
 }
 
 /** Kart satırının değerleri (arayüz `t().battle.drawer.gemImza`). */
-export type GemLine = { hat: 'omegaSig' } | { hat: 'omegaDerin'; ft: number; zorunlu: boolean; tekTur?: boolean } | { hat: 'sigma'; pct: number; gizli?: boolean }
+export type GemLine = { hat: 'omegaSig' } | { hat: 'omegaDerin'; ft: number; zorunlu: boolean; tekTur?: boolean } | { hat: 'sigma'; pct: number; gizli?: boolean; prizma?: boolean }
   | { hat: 'delta'; ft: number; yariFt?: number; zar?: string; dc?: number } | { hat: 'gamma'; shield: number; aura: number; recharge: number };
 export function gemLineOf(state: Pick<BattleState, 'kuralSurumu'>, c: Pick<Combatant, 'monsterId'>): GemLine | null {
   const s = gemSpec(state, c);
   if (!s) return null;
   switch (s.hat) {
     case 'omega': return s.kazi === 'derin' ? { hat: 'omegaDerin', ft: s.kazmaFt ?? 0, zorunlu: !!s.zorunlu, ...(s.tekTur ? { tekTur: true } : {}) } : { hat: 'omegaSig' };
-    case 'sigma': return { hat: 'sigma', pct: Math.round((s.yansitma ?? 0) * 100), ...(s.konumGizli ? { gizli: true } : {}) };
+    // Görev GEM-TAM Faz 2 (134+): Prism Ward oranı evreden.
+    case 'sigma': { const g2 = gem2Of(state, c); return { hat: 'sigma', pct: Math.round((g2 ? GEM2.prizma.oran[g2.evre] ?? 0 : s.yansitma ?? 0) * 100), ...(s.konumGizli ? { gizli: true } : {}), ...(g2 ? { prizma: true } : {}) }; }
     case 'delta': return { hat: 'delta', ft: s.yukselFt ?? 0, ...(s.yariFt ? { yariFt: s.yariFt } : {}), ...(s.dalisZar ? { zar: s.dalisZar, dc: s.dalisDc ?? 0 } : {}) };
     case 'gamma': return { hat: 'gamma', shield: s.kalkan ?? 0, aura: s.auraFt ?? 0, recharge: s.recharge ?? 5 };
   }

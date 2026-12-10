@@ -281,11 +281,11 @@
      "trees": {
       "agac1": {
        "dir": "SE",
-       "length": 5
+       "lengthFt": 25
       },
       "agac2": {
        "dir": "S",
-       "length": 4
+       "lengthFt": 20
       }
      },
      "note": "Kuyruk 24: devrilebilir ağaçlar STR (Athletics) DC 15 ya da HP'si bitince kuraldaki yöne devrilir; hattakiler DEX DC 13 (2d6, başarıda yarım). Gövde yarım siper (k); agac1 uçurumu tek altıgende (9,2) keser: orası geçit (p)."
@@ -415,11 +415,11 @@
      "trees": {
       "agac1": {
        "dir": "SE",
-       "length": 5
+       "lengthFt": 25
       },
       "agac2": {
        "dir": "S",
-       "length": 4
+       "lengthFt": 20
       }
      },
      "note": "Kuyruk 24: devrilebilir ağaçlar STR (Athletics) DC 15 ya da HP'si bitince kuraldaki yöne devrilir; hattakiler DEX DC 13 (2d6, başarıda yarım). Gövde yarım siper (k); agac1 uçurumu tek altıgende (9,2) keser: orası geçit (p)."
@@ -509,9 +509,9 @@
        13
       ]
      ],
-     "brightRadiusHexes": 2,
-     "dimRadiusHexes": 1,
-     "lightRadiusHexes": 2,
+     "brightRadiusFt": 10,
+     "dimRadiusFt": 5,
+     "lightRadiusFt": 10,
      "passivePerceptionPenalty": 5,
      "hideAdvantage": true,
      "note": "Gece: yalnızca ışık kaynaklarının çevresi aydınlık. Işıksız altıgende gizlenene karşı karanlık görüşü olmayan gözcünün pasif Algısı −5, Gizlen zarı avantajlı."

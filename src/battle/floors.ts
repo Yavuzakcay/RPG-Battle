@@ -125,6 +125,6 @@ export function executeChangeFloor(state: BattleState, actor: Combatant, rng: Rn
   return finish(state, [{
     type: 'floor_changed', actorId: actor.id, from, to: link.to, map, environmentId: env, prev: state.map as NonNullable<BattleState['map']>,
     moved, parked: parked.map((c) => ({ id: c.id, pos: c.pos as Offset })), restored: restored.map((c) => c.id), added,
-    hexesUsed: speedHexes(actor),
+    hexesUsed: speedHexes(actor, state),
   }, ...lateZones]);
 }

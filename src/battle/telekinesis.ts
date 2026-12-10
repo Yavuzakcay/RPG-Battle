@@ -7,6 +7,7 @@
  * Sonraki turlarda Magic eylemiyle (`spell_followup`, hedef + `targetHex`/`choice: 'lift'`).
  */
 import { fall } from './fall';
+import { ftToHex, withinFt } from '../rules/hexScale';
 import { climbOn } from './climbing';
 import { resolveSave } from '../rules/attack';
 import { autoFailsStrDexSave } from '../rules/conditions';
@@ -33,9 +34,9 @@ export const telekinesisOn = (state: BattleState, spell: Spell | undefined) => !
 export function executeTelekinesis(state: BattleState, actor: Combatant, spell: Spell, o: { targetId?: string; dest?: Offset; lift?: boolean; slotLevel?: number; free?: boolean }, rng: Rng, repeat: boolean): CommandResult {
   if (!state.map || !actor.pos) return fail('Telekinesis yalnızca haritalı savaşta.');
   if (repeat && actor.concentration?.turn === turnKey(state)) return fail(`${spell.name} sonraki turlarda yeniden kullanılır.`);
-  const range = Math.floor(spell.rangeFt / 5);
+  const range = Math.floor(ftToHex(spell.rangeFt, state));
   const destOk = (from: Offset, d: Offset, who?: string): string | null => {
-    if (distance(from, d) > 6) return `${hexLabel(d)} 30 ft'ten uzak.`;
+    if (!withinFt(distance(from, d), 30, state)) return `${hexLabel(d)} 30 ft'ten uzak.`;
     if (distance(actor.pos as Offset, d) > range) return `${hexLabel(d)} büyü menzili dışında.`;
     const p = placeProblem(state, d);
     if (p) return p;

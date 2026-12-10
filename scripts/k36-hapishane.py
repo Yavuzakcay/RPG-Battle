@@ -40,7 +40,7 @@ def zone(hexes):
 
 
 def dark(lights, note):
-    return {'id': 'darkness', 'unlitSightHexes': 4, 'darkvisionHexes': 12, 'lightRadiusHexes': 2, 'lights': h1(lights),
+    return {'id': 'darkness', 'unlitSightFt': 20, 'darkvisionFt': 60, 'lightRadiusFt': 10, 'lights': h1(lights),
             'unseenTargetsUntargetable': True, 'unseenAttackerAdvantage': True, 'note': note}
 
 

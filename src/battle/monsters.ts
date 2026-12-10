@@ -52,6 +52,7 @@ import { effectiveAc, wardSources } from './divine';
 import { afterAttackReactions, corrodeEvents, hitReactions, targetedHookReactions, targetedReactions, type HitOutcome } from './reactions';
 import { formMonsterId } from './shapeMonsterCore';
 import { saveVs } from './te99Surum';
+import { hexToFt } from '../rules/hexScale';
 
 
 /** Tek bir canavar saldırısını çözer ve olaylarını döndürür. */
@@ -153,7 +154,7 @@ export function monsterAttackEvents(
     const allyAlive = Object.values(state.combatants).some(
       (c) => c.id !== actor.id && c.side === actor.side && c.hp > 0,
     );
-    const beyond = !!atk.range && !!actor.pos && !!target.pos && distance(actor.pos, target.pos) * 5 > atk.range[0];
+    const beyond = !!atk.range && !!actor.pos && !!target.pos && hexToFt(distance(actor.pos, target.pos), state) > atk.range[0];
     // Kuyruk K73c (sürüm 64+, tam SRD): yüzme hızı olan canavarın yakın dövüşü cezasız; hedef batıksa saldıran su dışında da.
     const v64 = k73cOn(state);
     const wet = isUnderwater(state, actor) || (v64 && submerged(state, target));
@@ -187,7 +188,7 @@ export function monsterAttackEvents(
     // Ek etkiler (rider, data/attack-riders.json): koşulu tutarsa hasar ifadesi değişir (Bloodied sürü, avantajlı Chimera).
     // Kuyruk A2 (sürüm 30+): veriden ek hasar (Kültist +1 nekrotik, Yarı-Ejderha pençesi).
     const spec = withA2Extras(state, riderOf(formMonsterId(actor), atk.name, ruleVersion(state)), formMonsterId(actor), atk.name);
-    const swap = riderReplace(spec, mode, actor, target);
+    const swap = riderReplace(spec, mode, actor, target, state);
     const dmgDice = swap?.dice ?? atk.damageDice;
     const dmgType0 = swap?.type ?? atk.damageType;
     // Kuyruk 19: Investment of the Chain Master: BPS hasarı Necrotic ya da Radiant (hedefe en çok işleyen).

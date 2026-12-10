@@ -30,6 +30,7 @@ import { OBJECTS } from './objectData';
 import { groundBound } from './flight';
 import { freeHexVersionOn } from './freeHexSurum';
 import type { BattleEvent, BattleState, Combatant, Command, SpellZone } from './types';
+import { hexToFt } from '../rules/hexScale';
 
 type CastCommand = Extract<Command, { type: 'cast_spell' }>;
 
@@ -132,7 +133,7 @@ export function fireHexProblem(state: BattleState, actor: Combatant, spell: Spel
   if (!greaseRule(state) && !free) return 'Yanıcı hane hedeflemesi kapalı (Game Master).';
   if (!free && !flammableAt(state, at)) return 'Bu altıgende tutuşacak bir şey yok.';
   if (!actor.pos) return 'Konum yok.';
-  if (distance(actor.pos, at) * 5 > Math.max(5, spell.rangeFt)) return `Altıgen menzil dışında (${distance(actor.pos, at) * 5} ft).`;
+  if (hexToFt(distance(actor.pos, at), state) > Math.max(5, spell.rangeFt)) return `Altıgen menzil dışında (${hexToFt(distance(actor.pos, at), state)} ft).`;
   const wall = sightBlockedBetween(state, actor.pos, at, { from: actor });
   if (wall) return `Altıgen görünmüyor: araya ${wall} giriyor.`;
   return null;

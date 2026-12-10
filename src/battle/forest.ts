@@ -38,6 +38,7 @@ import { terrainOf } from '../map/terrain';
 import { havaOn } from './havaSurum';
 import { havaArada } from './hava';
 import type { BattleEvent, BattleState, Combatant, MapObject, ObjectAction } from './types';
+import { adjacentFt, dataHexes, hexesWithin } from '../rules/hexScale';
 
 const FLOW: Record<string, number> = { SE: 0, NE: 1, N: 2, NW: 3, SW: 4, S: 5 };
 const num = (v: unknown, d: number): number => (typeof v === 'number' ? v : d);
@@ -62,7 +63,7 @@ function hexMap(s: BattleState, raw: unknown): Record<string, Offset[]> {
 export function executeForestUse(state: BattleState, actor: Combatant, objectId: string, action: ObjectAction, rng: Rng): CommandResult | null {
   const obj = objOf(state, objectId);
   if (!obj || !['statueEye', 'tent', 'tree', 'bonePile'].includes(obj.kind)) return null;
-  if (!actor.pos || distance(actor.pos, obj.at) > 1) return fail('Nesneye bitişik olmalısın.');
+  if (!actor.pos || !adjacentFt(distance(actor.pos, obj.at), state)) return fail('Nesneye bitişik olmalısın.');
   const name = `${actor.name}: ${OBJECTS[obj.kind].tr}`;
   if (obj.kind === 'statueEye' && action === 'solve') {
     const r = ruleOf(state, 'waterfall');
@@ -168,11 +169,12 @@ function tentRoundEvents(state: BattleState, rng: Rng): BattleEvent[] {
   const out: BattleEvent[] = [];
   let s = state;
   const wind = windDir(state);
-  const reach = num(r.spreadHexes, 4);
+  // Görev V2-HARITA B2: yayılma uzaklığı ft (`spreadFt`); eski kayıtların `spreadHexes` ezmesi kazanır.
+  const reach = dataHexes(r, 'spreadFt', state, 'spreadHexes') ?? hexesWithin(20, state);
   // Hasar: yanan çadır altıgenine bitişik ya da içinde (uçmayan, ayakta).
   const hot = burning.flatMap((o) => tents[o.id] ?? []);
   for (const c of standing(s)) {
-    if (isAirborne(c) || !c.pos || !footprintOf(s, c).some((b) => hot.some((h) => distance(h, b) <= 1))) continue;
+    if (isAirborne(c) || !c.pos || !footprintOf(s, c).some((b) => hot.some((h) => adjacentFt(distance(h, b), s)))) continue;
     const ev = damageEffect(c, 'tentFire', 'yanan çadırın alevi', { dice: str(r.damage, '1d6'), type: 'fire' }, rng);
     out.push(ev); s = applyEvents(s, [ev]);
   }
@@ -202,13 +204,14 @@ function tentRoundEvents(state: BattleState, rng: Rng): BattleEvent[] {
 /** Ağacın düşüş hattı (kuraldaki yön ve uzunluk). */
 export function fallLine(state: BattleState, tree: MapObject): Offset[] {
   const r = ruleOf(state, 'treeFell');
-  const spec = (r?.trees as Record<string, { dir?: string; length?: number }> | undefined)?.[tree.id];
+  const spec = (r?.trees as Record<string, { dir?: string; lengthFt?: number; length?: number }> | undefined)?.[tree.id];
   if (!spec) return [];
   const dir = AXIAL_DIRECTIONS[FLOW[spec.dir ?? 'S'] ?? 5] as { q: number; r: number };
   const size = sizeOf(state);
   const out: Offset[] = [];
   let a = offsetToAxial(tree.at);
-  for (let i = 0; i < (spec.length ?? 4); i++) {
+  // PR-B3: düşüş hattı ft (`lengthFt`; eski `length` altıgen).
+  for (let i = 0, n = dataHexes(spec, 'lengthFt', state, 'length') ?? hexesWithin(20, state); i < n; i++) {
     a = addAxial(a, dir);
     const h = axialToOffset(a);
     if (h.col < 0 || h.row < 0 || h.col >= size.cols || h.row >= size.rows) break;

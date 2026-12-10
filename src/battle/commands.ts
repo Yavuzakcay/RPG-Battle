@@ -3,6 +3,7 @@
  * Sonuç olarak olaylar üretir. Bu kod "yetkili" tarafta (GM'in cihazı veya sunucu) çalışır.
  */
 import { diveProblem, executeDive } from './dalis';
+import { hexToFt } from '../rules/hexScale';
 import { spellImmuneFilter } from './bossSavunma';
 import { resourceLevel } from './classLevel';
 import { executeJumpDown } from './drop';
@@ -208,7 +209,8 @@ function startOfTurnEvents(c: Combatant, rng: Rng): BattleEvent[] {
     events.push({ type: 'recharge_rolled', actorId: c.id, attackIndex: index, d6, recharged: d6 >= need });
   }
   if (c.regeneration > 0 && (c.hp > 0 || c.regenPending)) {
-    if (c.regenBlocked) {
+    // GEM-TAM Faz 2 (134): Omega kilidi (`noRegen`) yenilenmeyi engeller.
+    if (c.regenBlocked || c.effects?.some((e) => e.noRegen)) {
       events.push({ type: 'regeneration', actorId: c.id, amount: 0, blocked: true, died: c.hp <= 0, hpAfter: c.hp });
     } else {
       // Canı doluysa yenilenecek bir şey yok: olay (ve günlük satırı) üretilmez.
@@ -775,7 +777,7 @@ function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, r
       // Kuyruk 19: Animate Objects: sahibi bonus eylemle emretmediyse nesne yalnızca Kaçın yapar (turu geçer).
       const nx = current.combatants[next.id];
       const ownerOf = nx?.summon?.commandBonus ? current.combatants[nx.summon.by] : undefined;
-      const outOfRange = !!nx?.summon?.commandFt && !!ownerOf?.pos && !!nx.pos && distance(ownerOf.pos, nx.pos) * 5 > nx.summon.commandFt;
+      const outOfRange = !!nx?.summon?.commandFt && !!ownerOf?.pos && !!nx.pos && hexToFt(distance(ownerOf.pos, nx.pos), current) > nx.summon.commandFt;
       if (nx && ownerOf && (!ownerOf.economy.summonCommand || outOfRange) && nx.hp > 0 && (globalRule(current, 'spellsK19') || !!nx.summon?.commandFt)) {
         const dodge = [timedCondition(current, nx.id, { condition: DODGE, owner: 'target', end: 'turnStart' }, nx.id, 'Kaçın (emir yok)')];
         events.push(...dodge);
@@ -812,7 +814,7 @@ function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, r
   if (cmd.type === 'dive') return executeDive(state, actor, rng);
   // KARAR101 (101+; SRD 5.2.1 s. 14 Dropping Prone): eylemsiz, hızsız; hız 0 iken olmaz.
   if (cmd.type === 'drop_prone') {
-    const r = dropProneEvents(state, actor, speedHexes(actor));
+    const r = dropProneEvents(state, actor, speedHexes(actor, state));
     return r.ok ? finish(state, r.events) : fail(r.error);
   }
   // KARAR101 (101+; SRD 5.2.1 s. 182): yakalamayı bırakmak eylemsiz.
@@ -903,7 +905,7 @@ function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, r
 
   // Yerdeyken yürüme/atlama: önce otomatik ayağa kalkar (hızın yarısı).
   if (needsStand(actor, cmd)) {
-    const stood = standUpEvents(actor);
+    const stood = standUpEvents(actor, state);
     // Kuyruk 20 A2: kalkacak hareket kalmadıysa (hız 0 değilken) sürünür (SRD 5.2.1 Crawling; kural sürümü 2).
     const crawl = typeof stood === 'string' && cmd.type === 'move' && srdConditions(state) && !speedZero(actor.conditions);
     if (crawl) return executeMove(state, actor, cmd.to, rng);

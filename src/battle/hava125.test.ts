@@ -91,7 +91,7 @@ describe('HAVA-H3: hava mekanikleri (125)', () => {
     const tipi = battle('kale-avlu', {}, { weather: 'tipi' });
     expect(weatherOf(tipi)?.snowDifficult).toBe(true);
     expect(ruleOf(tipi, 'wind')?.strength).toBe(2);
-    expect(ruleOf(battle('kale-avlu', {}, { weather: 'kum' }), 'sandstorm')).toMatchObject({ kind: 'kum', visibilityHexes: 8 });
+    expect(ruleOf(battle('kale-avlu', {}, { weather: 'kum' }), 'sandstorm')).toMatchObject({ kind: 'kum', visibilityFt: 40 });
     expect(ruleOf(battle('orman-ork-kampi', {}, { weather: 'tipi' }), 'wind')).toMatchObject({ kind: 'fire', dir: 'NE', strength: 2 });
     expect(ruleOf(battle('kale-avlu', {}, { weather: 'kar', toggles: { havaKar: false } }), 'snowfall')).toBeUndefined();
   });
