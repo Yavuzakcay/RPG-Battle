@@ -34,9 +34,19 @@ export function raceDarkvision(sheet: LineageSheet): number {
   return lineageEtki(sheet)?.karanlikGorus ?? lineageOf(sheet)?.darkvision ?? getRace(sheet.raceId).darkvision;
 }
 
+/** Görev YAKINDA-SIFIR: soy cantrip'i değişiminin seçim anahtarı (`featureChoices`; High Elf: `tur:elf/high-elf/<büyü>`). */
+export const lineageSwapKey = (raceId: string, lineageId: string, spell: string): string => `tur:${raceId}/${lineageId}/${spell}`;
+/** Değiştirilebilir soy cantrip'inin seçenekleri (aynı sınıf listesinin cantrip'leri, ad sırası). */
+export const lineageSwapOptions = (cls: string): string[] => spells.filter((x) => x.level === 0 && x.classes.includes(cls)).map((x) => x.name).sort();
+
 /** Bu seviyede soydan gelen büyüler (cantrip'ler her zaman; seviyeli büyüler eşikten itibaren, slotsuz kullanımla). */
-export function lineageSpells(sheet: LineageSheet & Pick<CharacterSheet, 'level'>): string[] {
-  return (lineageOf(sheet)?.spells ?? []).filter((s) => sheet.level >= s.level).map((s) => s.name);
+export function lineageSpells(sheet: LineageSheet & Pick<CharacterSheet, 'level'> & { featureChoices?: Record<string, string> }): string[] {
+  const l = lineageOf(sheet);
+  return (l?.spells ?? []).filter((s) => sheet.level >= s.level).map((s) => {
+    // Görev YAKINDA-SIFIR: değiştirilebilir cantrip (High Elf): seçim geçerli bir sınıf cantrip'iyse onun yerine.
+    const pick = s.degistir && l ? sheet.featureChoices?.[lineageSwapKey(sheet.raceId, l.id, s.name)] : undefined;
+    return pick && lineageSwapOptions(s.degistir as string).includes(pick) ? pick : s.name;
+  });
 }
 
 /** Kuyruk AS1a: soyun görünen adı (TR/EN `ad`; yoksa `name`). */
@@ -46,22 +56,23 @@ export const lineageName = (l: Lineage, lang: 'tr' | 'en'): string => l.ad?.[lan
 export const lineageSummary = (l: Lineage, lang: 'tr' | 'en'): string => l.summary[lang] ?? l.summary.tr;
 
 /** Kartta ve özette gösterilen soy yeteneği: "Drow: Faerie Fire"; oyunda olmayan ya da kısmi olanın notu ipucunda. */
-export interface LineageAbility { label: string; status: 'ok' | 'partial' | 'none'; note?: string }
+export interface LineageAbility { label: string; status: 'ok' | 'partial' | 'none' | 'off'; note?: string }
 
 /**
  * Seçili soyun karakterin bu seviyesinde verdiği yetenekler (büyüler, Giant Ancestry, oyunda olmayan özellikler).
  * Büyünün oyundaki durumu büyü verisinden: savaş dışı ya da desteklenmeyen büyü `none`, yaklaşık olan `partial`.
  */
-export function lineageAbilities(sheet: LineageSheet & Pick<CharacterSheet, 'level'>, lang: 'tr' | 'en', notes: LineageNotes): LineageAbility[] {
+export function lineageAbilities(sheet: LineageSheet & Pick<CharacterSheet, 'level'> & { featureChoices?: Record<string, string> }, lang: 'tr' | 'en', notes: LineageNotes): LineageAbility[] {
   const l = lineageOf(sheet);
   if (!l) return [];
   const out: LineageAbility[] = [];
-  for (const s of l.spells ?? []) {
-    if (sheet.level < s.level) continue;
-    const m = spells.find((x) => x.name === s.name)?.mechanics;
-    const status = !m || m.unsupported || m.offCombat ? 'none' : m.approx ? 'partial' : 'ok';
+  const names = lineageSpells(sheet);
+  for (const name of names) {
+    const m = spells.find((x) => x.name === name)?.mechanics;
+    // Görev YAKINDA-SIFIR: savaş dışı büyü `off` (göstermelik değil; ipucu "savaş dışı").
+    const status = !m || m.unsupported ? 'none' : m.offCombat ? 'off' : m.approx ? 'partial' : 'ok';
     const note = !m || m.unsupported ? notes.notInGame : m.offCombat ? notes.offCombat : m.approx;
-    out.push({ label: `${l.name}: ${s.name}`, status, ...(note ? { note } : {}) });
+    out.push({ label: `${l.name}: ${name}`, status, ...(note ? { note } : {}) });
   }
   if (l.giant) {
     const g = notes.giant[l.giant];

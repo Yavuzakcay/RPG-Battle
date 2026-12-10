@@ -10,6 +10,11 @@ export interface LineageSpell {
   name: string;
   level: number;
   resource?: string;
+  /**
+   * Görev YAKINDA-SIFIR: bu cantrip'in yerine aynı sınıf listesinden ("Wiz") başka bir cantrip seçilebilir (High Elf, SRD 5.2.1:
+   * uzun dinlenmede değiştirilebilir). Seçim `featureChoices[lineageSwapKey(...)]`.
+   */
+  degistir?: string;
 }
 
 /** Goliath Giant Ancestry seçeneği (Görev K3). */
@@ -33,7 +38,7 @@ export interface Lineage {
   /** Goliath: Giant Ancestry seçeneği (kaynak `giantAncestry`). */
   giant?: GiantAncestry;
   /** Oyunda olmayan ya da kısmi soy özellikleri (yalnızca ⓘ ipucunda). */
-  extras?: Array<{ name: LocalText; status: 'partial' | 'none'; note: LocalText }>;
+  extras?: Array<{ name: LocalText; /** `off`: savaş dışı (kartta öyle yazar; göstermelik değil). */ status: 'ok' | 'partial' | 'none' | 'off'; note: LocalText }>;
   /**
    * Kuyruk AS1b: etkinin oyundaki durumu (savaş sürümü ≥ 71): `calisir`, `kismi` (not `data/alt-soy-metin.json` `kismiNot`) ya da
    * `planli` (yalnız açıklama). Buff/debuff metinleri ana parçayı şişirmemek için `data/alt-soy-metin.json`'da (oluşturucu okur).

@@ -360,7 +360,7 @@ const tr = {
       lineageAbilityAuto: 'En yüksek (otomatik)',
       exileRequired: 'Sur Dışı için Sürgün kültürünü seç.', skinTitle: 'Ten tonu', exileTitle: 'Sürgün', exileHelp: 'Sur Dışı olarak hangi kültürden sürüldüğünü seç: yalnız görünümü belirler, yetenek ve kusurlar Sur Dışı\'nınki kalır.', skinHelp: 'Ten tonu kültürden gelir; Sur Dışı seçeneğinde sürgün kültürünün tonu geçerli, yoksa üç ton.',
       cultureTitle: 'Kültür',
-      lineageAbilities: 'Soy yetenekleri', preview: 'Jeton önizlemesi',
+      lineageAbilities: 'Soy yetenekleri', lineageSwap: (spell: string) => `${spell} yerine (soy cantrip'i)`, preview: 'Jeton önizlemesi',
       notInGame: 'henüz oyunda yok', offCombat: 'savaş dışı: Game Master anlatır',
       giantNote: {
         cloud: 'Bonus eylemle; yapay zekâ kullanmaz',

@@ -209,8 +209,9 @@ export function loadClassData(): Promise<void> {
     spells.push(...more);
     // Kuyruk K48: ev kuralı alt sınıfı Karadul Çemberi (data/karadul.json) SRD alt sınıflarının ardından.
     // Kuyruk K50: imza alt sınıflar (data/imza.json; ev kuralı) ve kaynakları (dinlenme yenilemesi sınıf kaynaklarıyla aynı yoldan).
-    const im = imza.default as unknown as { altSiniflar: SubclassDef[]; kaynaklar: ClassMechanics['resources'] };
-    classData.subclasses = [...(sc.default as unknown as { subclasses: SubclassDef[] }).subclasses, (kd.default as unknown as { subclass: SubclassDef }).subclass, ...im.altSiniflar];
+    const im = imza.default as unknown as { altSiniflar: SubclassDef[]; kaynaklar: ClassMechanics['resources']; eylemler: Record<string, { sinif: string; ozellik: string; tur: string }> };
+    bindImzaMechanics(im.altSiniflar, im.eylemler);
+    classData.subclasses =[...(sc.default as unknown as { subclasses: SubclassDef[] }).subclasses, (kd.default as unknown as { subclass: SubclassDef }).subclass, ...im.altSiniflar];
     const mech = m.default as unknown as ClassMechanics;
     classData.mechanics = { ...mech, resources: { ...mech.resources, ...im.kaynaklar } };
     classData.feats = (f.default as unknown as { feats: SrdFeat[] }).feats;
@@ -221,6 +222,22 @@ export function loadClassData(): Promise<void> {
   });
   return classLoading;
 }
+/**
+ * Görev YAKINDA-SIFIR: imza alt sınıf özellikleri motorda (`src/battle/imza.ts`: `eylemler`, `pasifler`, beceri ekleri)
+ * çalışır ama veride ilkel/etki taşımadığı için oluşturucu "yakında" diyordu. Çalışan (`calisir`/`kismi`) özelliğe eylem
+ * türü (`eylemler` kaydından; yoksa pasif) ve durumla bir oluşturucu mekaniği eklenir. Yalnız gösterim ve kaynak
+ * listesi (`resourceUsable`); savaş kuralı değişmez. İdempotent.
+ */
+export function bindImzaMechanics(subs: SubclassDef[], eylemler: Record<string, { sinif: string; ozellik: string; tur: string }>): void {
+  const tur = new Map<string, string>();
+  for (const e of Object.values(eylemler)) if (!tur.has(`${e.sinif}/${e.ozellik}`)) tur.set(`${e.sinif}/${e.ozellik}`, e.tur);
+  for (const s of subs) for (const f of s.features) {
+    if (f.effect || f.ilkeller?.length || (f.status !== 'calisir' && f.status !== 'kismi')) continue;
+    const t = tur.get(`${s.id}/${f.id}`);
+    f.effect = { type: t === 'action' || t === 'bonus' || t === 'reaction' || t === 'free' ? t : 'passive', status: f.status === 'calisir' ? 'ok' : 'partial' };
+  }
+}
+
 /** Sınıfın SRD ilerleme tablosu; veri yüklenmediyse anlaşılır hata. */
 export function getProgression(classId: string): ClassProgression {
   if (!classDataLoaded()) throw new Error('Sınıf verisi henüz yüklenmedi (önce loadClassData).');

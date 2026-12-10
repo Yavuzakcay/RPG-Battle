@@ -54,5 +54,6 @@
     "rogue": {
       "weaponMasteries": { "dinlenme": "hepsi" }
     }
-  }
+  },
+  "tur": { "_not": "Görev YAKINDA-SIFIR: türe/soya bağlı seçimler (sınıftan bağımsız). High Elf cantrip'i (SRD 5.2.1: uzun dinlenmede değiştirilebilir; featureChoices `tur:elf/high-elf/<büyü>`).", "secenek": { "tur:elf/high-elf/": { "dinlenme": 1 } } }
 }

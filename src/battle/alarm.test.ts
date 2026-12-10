@@ -98,3 +98,19 @@ describe('gruplar', () => {
     expect(goalOutcome({ ...goal, alarmRound: 1, round: 7 })).toBe('enemies');
   });
 });
+
+describe('YAKINDA-SIFIR: Shrieker Fungus çığlığı (136)', () => {
+  const withShrieker = (surum?: number) => {
+    const s = arena([G('kogus', 'asleep', [o(12, 1)])], { A: o(1, 3) });
+    const sh = mk('S', { side: 'enemies', hp: 13, maxHp: 13, monsterId: 'shrieker-fungus' });
+    return { ...s, ...(surum ? { kuralSurumu: surum } : {}), combatants: { ...s.combatants, S: { ...sh, pos: o(9, 3) } } } as BattleState;
+  };
+  it('30 ft içine giren yaratık çığlığı tetikler, uyuyan grup uyanır', () => {
+    const r = run(withShrieker(), { type: 'move', actorId: 'A', to: o(4, 3) });
+    expect(alarmed(r.events)[0]).toMatchObject({ groupId: 'kogus', reason: 'çığlık' });
+  });
+  it('135 ve altında çığlık yok', () => {
+    const r = run(withShrieker(135), { type: 'move', actorId: 'A', to: o(4, 3) });
+    expect(alarmed(r.events)).toEqual([]);
+  });
+});

@@ -132,14 +132,20 @@ export function gostermelikEnvanter(): GKayit[] {
     if (!known.has(mid)) continue;
     push({ kategori: 'canavar-eki', kaynak: mid, kimlik: key, ad: key.split(':').slice(1).join(':'), durum: A2[key] ? 'kismi' : 'yok', neden: A2[key] ? `A2 bağlı; günlük hâlâ "${r.unsupported}" yazıyor` : r.unsupported });
   }
-  const mr = (monsterReactions as unknown as { monsters: Record<string, Array<{ id: string; name: string; status: string; note?: string; story?: boolean }>> }).monsters;
+  // Tepki listesinde `none`: başka yoldan çalışan (`baskaYol`: canavar yeteneği, alarm) göstermelik değil.
+  const mr = (monsterReactions as unknown as { monsters: Record<string, Array<{ id: string; name: string; status: string; note?: string; baskaYol?: string }>> }).monsters;
   for (const [mid, list] of Object.entries(mr)) for (const r of list) {
-    if (r.status === 'none') push({ kategori: 'canavar-tepki', kaynak: mid, kimlik: r.id, ad: r.name, durum: r.story ? 'savas-disi' : 'yok', neden: r.note });
+    if (r.status === 'none' && !r.baskaYol) push({ kategori: 'canavar-tepki', kaynak: mid, kimlik: r.id, ad: r.name, durum: 'yok', neden: r.note });
   }
 
   // 7) Tür soyları: ⓘ ipucundaki "henüz oyunda yok" ekleri ve planlı soy etkisi.
   for (const r of races) for (const l of r.lineages ?? []) {
-    for (const x of l.extras ?? []) if (x.status === 'none') push({ kategori: 'soy', kaynak: `${r.id}/${l.id}`, kimlik: `${r.id}/${l.id}:${x.name.en}`, ad: x.name.tr, durum: 'yok', neden: x.note.tr });
+    for (const x of l.extras ?? []) {
+      const base = { kategori: 'soy' as const, kaynak: `${r.id}/${l.id}`, kimlik: `${r.id}/${l.id}:${x.name.en}`, ad: x.name.tr, neden: x.note.tr };
+      if (x.status === 'none') push({ ...base, durum: 'yok' });
+      else if (x.status === 'off') push({ ...base, durum: 'savas-disi' });
+      else if (x.status === 'partial') push({ ...base, durum: 'kismi' });
+    }
     const d = (l as { durum?: string }).durum;
     if (d === 'planli') push({ kategori: 'altsoy', kaynak: r.id, kimlik: `${r.id}/${l.id}`, ad: l.name, durum: 'yok', neden: 'alt soy etkisi planlı' });
   }

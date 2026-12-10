@@ -23,6 +23,9 @@ export const OZELLIK_DATA = {
 };
 
 const FEATURE_TONE: Record<string, ProTone> = { ok: 'ok', partial: 'part', none: 'none', missing: 'none' };
+/** Hikâye/savaş dışı işaretli (`story`) `none` özellik "Savaş dışı" rozetini alır (YAKINDA-SIFIR). */
+const toneOf = (m: { status?: string; story?: boolean } | undefined): ProTone | undefined =>
+  !m?.status ? undefined : m.status === 'none' && m.story ? 'off' : FEATURE_TONE[m.status];
 
 function sections(S: Record<ProKey, ProRow[]>, L: ProStrings, tone?: ProTone): ProSection[] {
   return PRO_ORDER.flatMap((key): ProSection[] => {
@@ -62,8 +65,8 @@ export function featProspektus(id: string, L: ProStrings, lang: Lang): ProSectio
   const F = L.feature;
   if (k.kategori) S.etken.push(...row(F.category, F.featCat[k.kategori] ?? k.kategori));
   if (k.tekrar) S.etken.push(...row(F.repeatable, F.yes));
-  const m = (classData.mechanics.feats as Record<string, { status?: string }>)[id];
-  return sections(S, L, m?.status ? FEATURE_TONE[m.status] : undefined);
+  const m = (classData.mechanics.feats as Record<string, { status?: string; story?: boolean }>)[id];
+  return sections(S, L, toneOf(m));
 }
 
 /** Tür özelliği prospektüsü (kimlik `<tür>/<özellik>`, `species:` öneki olmadan). */
@@ -86,7 +89,7 @@ export function sinifOzellikProspektus(id: string, L: ProStrings, lang: Lang): P
   const m = (classData.mechanics.features as Record<string, FeatureMechanic>)[key];
   S.nasil.push(...mechanicRows(m, key, L));
   if (k.sinif) S.kimler.push(...row(F.cls, `${className(k.sinif)}${k.seviye ? ` · ${F.lvl(k.seviye)}` : ''}`));
-  return sections(S, L, m ? FEATURE_TONE[m.status] : undefined);
+  return sections(S, L, toneOf(m));
 }
 
 /**

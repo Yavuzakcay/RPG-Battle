@@ -10,113 +10,18 @@ savaş günlüğünde "ek etki uygulanmadı". **Kısmi** serbesttir (bir parças
 
 ## Özet
 
-Toplam kayıt: 918 · göstermelik **538** · kısmi 193 · hikâye 38 · savaş dışı 149
+Toplam kayıt: 836 · göstermelik **453** · kısmi 194 · hikâye 39 · savaş dışı 150
 
 | Kategori | göstermelik | kısmi | hikâye | savaş dışı |
 |---|---|---|---|---|
-| Alt sınıf özelliği | 79 | 9 | 38 | 0 |
-| Sınıf özelliği (SRD) | 1 | 2 | 0 | 0 |
+| Alt sınıf özelliği | 0 | 10 | 38 | 0 |
+| Sınıf özelliği (SRD) | 0 | 2 | 1 | 0 |
 | Eşya (SRD / donanım) | 11 | 0 | 0 | 149 |
 | Katalog eşyası özelliği | 423 | 104 | 0 | 0 |
 | Canavar saldırı eki | 19 | 78 | 0 | 0 |
-| Canavar tepkisi | 3 | 0 | 0 | 0 |
-| Tür soyu eki | 2 | 0 | 0 | 0 |
+| Tür soyu eki | 0 | 0 | 0 | 1 |
 
 Tam çalışan kayıtlar listelenmez (büyü: 339 büyüden `unsupported` 0; feat, Invocation, silah ustalığı: göstermelik 0).
-
-## Alt sınıf özelliği: göstermelik (79)
-
-Uygulama yöntemi: Motor bağlı (imza.ts / karadul.ts eylem-pasif); oluşturucuya mekanik eşlemesi (tür + durum) yüklemede eklenir. Planlı olanlar: Moral dinlenme bağı.
-
-| Kaynak | Özellik | Seviye | Neden çalışmıyor |
-|---|---|---|---|
-| barbarian/imza_geride_kalan | Wounded Heart (`barbarian/imza_geride_kalan:wounded-heart`) | 3 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| barbarian/imza_geride_kalan | Strength of the Worn (`barbarian/imza_geride_kalan:strength-of-the-worn`) | 3 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| barbarian/imza_geride_kalan | Standing in Rage (`barbarian/imza_geride_kalan:standing-in-rage`) | 3 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| barbarian/imza_geride_kalan | Mourning Wrath (`barbarian/imza_geride_kalan:mourning-wrath`) | 6 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| barbarian/imza_geride_kalan | Used to Grief (`barbarian/imza_geride_kalan:used-to-grief`) | 10 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| barbarian/imza_geride_kalan | Risen from Ashes (`barbarian/imza_geride_kalan:risen-from-ashes`) | 14 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| bard/imza_sair | Verse (`bard/imza_sair:verse`) | 3 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| bard/imza_sair | Pen's Power (`bard/imza_sair:pens-power`) | 3 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| bard/imza_sair | Night Verse (`bard/imza_sair:night-verse`) | 3 | durum: planli |
-| bard/imza_sair | Refrain (`bard/imza_sair:refrain`) | 6 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| bard/imza_sair | Undying Verse (`bard/imza_sair:undying-verse`) | 14 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| bard/imza_sair | Master Poet (`bard/imza_sair:master-poet`) | 14 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| cleric/imza_birlik | Forge Bond (`cleric/imza_birlik:forge-bond`) | 3 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| cleric/imza_birlik | Lend a Shoulder (`cleric/imza_birlik:lend-shoulder`) | 3 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| cleric/imza_birlik | Vigil of Solace (`cleric/imza_birlik:vigil`) | 3 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| cleric/imza_birlik | Shared Vitality (`cleric/imza_birlik:shared-vitality`) | 6 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| cleric/imza_birlik | Common Cure (`cleric/imza_birlik:common-cure`) | 8 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| cleric/imza_birlik | Saint of Peace (`cleric/imza_birlik:unbroken-union`) | 17 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| druid/karadul-cemberi | Bewitching Gaze (`druid/karadul-cemberi:bewitching-gaze`) | 3 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| druid/karadul-cemberi | Spider Shape (`druid/karadul-cemberi:spider-shape`) | 3 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| druid/karadul-cemberi | Sweet Snare (`druid/karadul-cemberi:sweet-snare`) | 6 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| druid/karadul-cemberi | Web Sense (`druid/karadul-cemberi:web-sense`) | 10 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| druid/karadul-cemberi | Final Kiss (`druid/karadul-cemberi:final-kiss`) | 14 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| fighter/imza_imparator | Noble Upbringing (`fighter/imza_imparator:noble-upbringing`) | 3 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| fighter/imza_imparator | Decree (`fighter/imza_imparator:decree`) | 3 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| fighter/imza_imparator | Crown Presence (`fighter/imza_imparator:crown-presence`) | 7 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| fighter/imza_imparator | Royal Word (`fighter/imza_imparator:royal-word`) | 7 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| fighter/imza_imparator | Edict (`fighter/imza_imparator:edict`) | 10 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| fighter/imza_imparator | Wider Throne (`fighter/imza_imparator:wider-throne`) | 10 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| fighter/imza_imparator | Exalted Throne (`fighter/imza_imparator:exalted-throne`) | 15 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| fighter/imza_imparator | Undying Throne (`fighter/imza_imparator:undying-throne`) | 15 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| monk/imza_bilge | Elder Wisdom (`monk/imza_bilge:elder-wisdom`) | 3 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| monk/imza_bilge | Mind Might (`monk/imza_bilge:mind-might`) | 3 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| monk/imza_bilge | Patience (`monk/imza_bilge:patience`) | 3 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| monk/imza_bilge | Calm Word (`monk/imza_bilge:calm-word`) | 6 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| monk/imza_bilge | Greater Mind Might (`monk/imza_bilge:greater-mind-might`) | 11 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| monk/imza_bilge | Nimble Elder (`monk/imza_bilge:nimble-elder`) | 11 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| monk/imza_bilge | Final Lesson (`monk/imza_bilge:final-lesson`) | 17 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| paladin/imza_hizir | Just in Time (`paladin/imza_hizir:just-in-time`) | 3 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| paladin/imza_hizir | Sense of Need (`paladin/imza_hizir:sense-of-need`) | 3 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| paladin/imza_hizir | Aura of Hard Times (`paladin/imza_hizir:aura-hard-times`) | 7 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| paladin/imza_hizir | Miracle in Time (`paladin/imza_hizir:miracle-in-time`) | 15 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| paladin/imza_hizir | The Hastening Road (`paladin/imza_hizir:hastening-road`) | 20 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| ranger/imza_ciftci | Web Lore (`ranger/imza_ciftci:farm-lore`) | 3 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| ranger/imza_ciftci | Spore Pouch (`ranger/imza_ciftci:provisions`) | 3 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| ranger/imza_ciftci | Defensive Spores (`ranger/imza_ciftci:defensive-spores`) | 7 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| ranger/imza_ciftci | Spore Cloud (`ranger/imza_ciftci:harvest`) | 7 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| ranger/imza_ciftci | Fungal Blood (`ranger/imza_ciftci:spore-hardened`) | 7 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| ranger/imza_ciftci | Ripe Spores (`ranger/imza_ciftci:bounty`) | 11 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| ranger/imza_ciftci | Web Sense (`ranger/imza_ciftci:web-sense`) | 11 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| ranger/imza_ciftci | One with the Web (`ranger/imza_ciftci:one-with-web`) | 15 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| ranger/imza_dalgic | Deep Breath (`ranger/imza_dalgic:deep-breath`) | 3 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| ranger/imza_dalgic | Harpoon Gun (`ranger/imza_dalgic:harpoon-gun`) | 3 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| ranger/imza_dalgic | Harpoon (`ranger/imza_dalgic:harpoon`) | 3 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| ranger/imza_dalgic | Reel In (`ranger/imza_dalgic:reel-in`) | 3 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| ranger/imza_dalgic | Pressure-Born (`ranger/imza_dalgic:pressure-born`) | 7 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| ranger/imza_dalgic | Cast Net (`ranger/imza_dalgic:net-cast`) | 7 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| ranger/imza_dalgic | Twin Line (`ranger/imza_dalgic:twin-line`) | 11 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| ranger/imza_dalgic | The Bends (`ranger/imza_dalgic:vurgun`) | 15 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| rogue/imza_infazci | Verdict (`rogue/imza_infazci:verdict`) | 3 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| rogue/imza_infazci | Masked Justice (`rogue/imza_infazci:masked-justice`) | 3 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| rogue/imza_infazci | Final Warning (`rogue/imza_infazci:final-warning`) | 9 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| rogue/imza_infazci | Intervention (`rogue/imza_infazci:intervention`) | 9 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| rogue/imza_infazci | Relentless Pursuit (`rogue/imza_infazci:relentless-pursuit`) | 13 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| rogue/imza_infazci | Execution (`rogue/imza_infazci:execution`) | 17 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| sorcerer/imza_dunganga | Standing Firm (`sorcerer/imza_dunganga:standing-firm`) | 3 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| sorcerer/imza_dunganga | Basket (`sorcerer/imza_dunganga:basket`) | 6 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| sorcerer/imza_dunganga | Nightmare (`sorcerer/imza_dunganga:nightmare`) | 14 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| sorcerer/imza_dunganga | Call of Dunganga (`sorcerer/imza_dunganga:call`) | 18 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| warlock/imza_astrolog | Star Reading (`warlock/imza_astrolog:star-reading`) | 3 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| warlock/imza_astrolog | Sky Guide (`warlock/imza_astrolog:sky-guide`) | 3 | durum: planli |
-| warlock/imza_astrolog | Fate Turned (`warlock/imza_astrolog:fate-turned`) | 6 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| warlock/imza_astrolog | Comet (`warlock/imza_astrolog:comet`) | 10 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| warlock/imza_astrolog | Seal of Fate (`warlock/imza_astrolog:seal-of-fate`) | 14 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| wizard/imza_harita | Read the Land (`wizard/imza_harita:read-the-land`) | 3 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| wizard/imza_harita | Mark the Ground (`wizard/imza_harita:mark-the-ground`) | 3 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| wizard/imza_harita | Rewrite the Ground (`wizard/imza_harita:rewrite-the-ground`) | 6 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| wizard/imza_harita | Drawn Wall (`wizard/imza_harita:drawn-wall`) | 10 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-| wizard/imza_harita | Bird's-Eye Plan (`wizard/imza_harita:birds-eye`) | 14 | oluşturucu "yakında" (özellikte mekanik/ilkel yok) |
-
-## Sınıf özelliği (SRD): göstermelik (1)
-
-Uygulama yöntemi: Savaş dışı (hikâye) etiketi.
-
-| Kaynak | Özellik | Seviye | Neden çalışmıyor |
-|---|---|---|---|
-| rogue | Thieves’ Cant (`rogue:thieves-cant`) | 1 | Savaş dışı (hikâye): gizli dil; savaşta mekanik karşılığı yok. |
 
 ## Eşya (SRD / donanım): göstermelik (11)
 
@@ -592,26 +497,7 @@ Uygulama yöntemi: Saldırı eki A2 biçimiyle (`data/canavar-ekleri-a2.json`) y
 | dragon-of-hexonia-b | Continent Tail (`dragon-of-hexonia-b:Continent Tail`) |  | savurma |
 | dragon-of-hexonia-b | Tectonic Tail (`dragon-of-hexonia-b:Tectonic Tail`) |  | savurma |
 
-## Canavar tepkisi: göstermelik (3)
-
-Uygulama yöntemi: Canavar yeteneği olarak çalışanlar doğru etiket; çalışmayan tepki mevcut alarm/tepki yoluna.
-
-| Kaynak | Özellik | Seviye | Neden çalışmıyor |
-|---|---|---|---|
-| ochre-jelly | Split (`ochre-jelly:split`) |  | Tepki listesinde yok; Split srdK19 anahtarıyla canavar yeteneği olarak çalışır (src/battle/monsterAbilities.ts, data/canavar-yetenekleri.json) |
-| black-pudding | Split (`black-pudding:split`) |  | Tepki listesinde yok; Split srdK19 anahtarıyla canavar yeteneği olarak çalışır (src/battle/monsterAbilities.ts, data/canavar-yetenekleri.json) |
-| shrieker-fungus | Shriek (`shrieker-fungus:shriek`) |  | Savaşta mekanik etkisi yok (300 ft duyulan çığlık) |
-
-## Tür soyu eki: göstermelik (2)
-
-Uygulama yöntemi: Oluşturucu seçimi (cantrip) ya da savaş dışı etiketi.
-
-| Kaynak | Özellik | Seviye | Neden çalışmıyor |
-|---|---|---|---|
-| elf/high-elf | Cantrip değiştirme (`elf/high-elf:Cantrip swap`) |  | Uzun dinlenmede Prestidigitation yerine başka bir Wizard cantrip'i seçme henüz oyunda yok |
-| gnome/rock-gnome | Mekanik aletler (`gnome/rock-gnome:Clockwork devices`) |  | Prestidigitation'la küçük mekanik alet yapma (en çok 3) henüz oyunda yok |
-
-## Kısmi (193)
+## Kısmi (194)
 
 Bir parçası çalışır; neden sütunu verideki nottur.
 
@@ -622,6 +508,7 @@ Bir parçası çalışır; neden sütunu verideki nottur.
 | Alt sınıf özelliği | bard/islik-koleji | Shadow Guise (`bard/islik-koleji:golge-sureti`) |  |
 | Alt sınıf özelliği | fighter/ninja | Master Move (`fighter/ninja:ustun-taktik`) |  |
 | Sınıf özelliği (SRD) | paladin | Faithful Steed (`paladin:faithful-steed`) | Find Steed slotsuz bir kez (uzun dinlenmede yenilenir) ve her zaman hazır. Kuyruk 19 (featuresK19): atın Life Bond'u ve bonus eylemleri (Fell Glare, Fey Step, Healing Touch; savaşta bir kez) çalışır; binek olarak kullanma (mounted combat) SRD denetiminde (Görev 7). |
+| Alt sınıf özelliği | ranger/imza_ciftci | Web Sense (`ranger/imza_ciftci:web-sense`) |  |
 | Sınıf özelliği (SRD) | warlock | Eldritch Invocations (`warlock:eldritch-invocations`) | Sayı SRD tablosundan; seçim oluşturucuda. Savaşa etkisi olmayanlar Game Master notuyla |
 | Alt sınıf özelliği | warlock/cin | Ask What You Will (`warlock/cin:sinirli-dilek`) |  |
 | Alt sınıf özelliği | wizard/aldatma-ogretisi | Double Charm (`wizard/aldatma-ogretisi:ikiz-buyuleme`) |  |
@@ -811,7 +698,7 @@ Bir parçası çalışır; neden sütunu verideki nottur.
 | Canavar saldırı eki | shambling-mound | Engulf (`shambling-mound:Engulf`) | A2 bağlı; günlük hâlâ "itme/çekme uygulanmıyor; sürekli hasar (her tur) uygulanmıyor; durum etkisi uygulanmıyor (süresi ayrıştırılamadı)" yazıyor |
 | Canavar saldırı eki | water-elemental | Whelm (`water-elemental:Whelm`) | A2 bağlı; günlük hâlâ "sürekli hasar (her tur) uygulanmıyor" yazıyor |
 
-## Hikâye ve savaş dışı (187)
+## Hikâye ve savaş dışı (189)
 
 Göstermelik sayılmaz; kartta "Hikâye" ya da "Savaş dışı" yazar.
 
@@ -830,6 +717,7 @@ Göstermelik sayılmaz; kartta "Hikâye" ya da "Savaş dışı" yazar.
 | Alt sınıf özelliği | paladin/muhafiz-yemini | Anti-Dimensional Strike | hikâye |
 | Alt sınıf özelliği | ranger/ibliskiran | Cover of the Unseen | hikâye |
 | Alt sınıf özelliği | ranger/ibliskiran | Backhand Strike | hikâye |
+| Sınıf özelliği (SRD) | rogue | Thieves’ Cant | hikâye |
 | Alt sınıf özelliği | rogue/illuzyonist | Invisible Hand and Illusion | hikâye |
 | Alt sınıf özelliği | rogue/kamufle | Death’s Twin | hikâye |
 | Alt sınıf özelliği | rogue/taktisyen | Reading the True Face | hikâye |
@@ -1004,3 +892,4 @@ Göstermelik sayılmaz; kartta "Hikâye" ya da "Savaş dışı" yazar.
 | Eşya (SRD / donanım) | esya | Wand of Magic Detection | savaş dışı |
 | Eşya (SRD / donanım) | esya | Wand of Secrets | savaş dışı |
 | Eşya (SRD / donanım) | esya | Well of Many Worlds | savaş dışı |
+| Tür soyu eki | gnome/rock-gnome | Mekanik aletler | savaş dışı |

@@ -51,7 +51,7 @@ import { offHandOptionProblem, offHandProblem } from '../rules/hands';
 import { masteryOptions, masteryRight, masteryText, masteryWorks, weaponMasteryId, weaponProficient } from '../rules/mastery';
 import { AvatarBadge, CharacterFigure, preloadImages, thumbOf } from '../ui/Avatar';
 import { abilityTip, lineageAbilityList, lineageLine } from '../ui/lineageText';
-import { lineageName, lineageOf, lineageSummary, raceDarkvision, raceSpeed, type LineageAbility } from '../rules/lineage';
+import { lineageName, lineageOf, lineageSummary, lineageSwapKey, lineageSwapOptions, raceDarkvision, raceSpeed, type LineageAbility } from '../rules/lineage';
 import { lineageNotes } from '../ui/lineageNotes';
 import { cultureSkinTone, exileName, exileOptions, pickCulture, tonesFor } from '../ui/lineageLook';
 import { MI_LISTS, backgroundOf, backgroundSkills, backgrounds, bonusesOf, magicInitiateAll, magicInitiateOf, magicInitiateOptions, originFeatOf, otherSkillMax, speciesSkillChoice, type MagicInitiatePick } from '../rules/backgrounds';
@@ -625,6 +625,15 @@ function RaceStep({ sheet: s, set }: { sheet: CharacterSheet; set: (patch: Parti
               race.evKurali ? [CELESTIAL.hikaye[lang], ...CELESTIAL.ozellikler.map((o) => `${o[lang]}: ${o.metin[lang]}`)].join('\n') : race.traits,
               ...raceTraitLines(race.id, lang)].filter(Boolean).join(race.evKurali ? ' · ' : '\n')} /></p>
           {abilities.length > 0 && <LineageAbilities list={abilities} />}
+          {/* Görev YAKINDA-SIFIR: değiştirilebilir soy cantrip'i (High Elf: Prestidigitation yerine bir Wizard cantrip'i). */}
+          {lineage && (lineage.spells ?? []).filter((x) => x.degistir && s.level >= x.level).map((x) => {
+            const key = lineageSwapKey(s.raceId, lineage.id, x.name);
+            return <label key={key} className="lineage-swap">{W.lineageSwap(x.name)}{' '}
+              <select aria-label={W.lineageSwap(x.name)} value={s.featureChoices?.[key] ?? x.name}
+                onChange={(e: { target: { value: string } }) => set({ featureChoices: { ...(s.featureChoices ?? {}), [key]: e.target.value } })}>
+                {[...new Set([x.name, ...lineageSwapOptions(x.degistir as string)])].map((n) => <option key={n} value={n}>{n}</option>)}
+              </select></label>;
+          })}
         </div>
       )}
       {hasLineage && race && (

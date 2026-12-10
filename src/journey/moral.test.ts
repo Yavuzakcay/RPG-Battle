@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { executeSeruven, replaySeruven, type SeruvenCommand, type SeruvenEvent, type SeruvenState } from './seruven';
-import { memberMoral, memberMoralMax, moralDeltas, moralStatuses } from './moral';
+import { imzaRestGain, memberMoral, memberMoralMax, moralDeltas, moralStatuses } from './moral';
 import { moralHouse, seruvenBattleSession } from '../app/seruvenBattle';
 import { partyAt } from '../sim/balance';
 import { moralDeathText } from '../rules/moral';
@@ -48,6 +48,20 @@ describe('Moral (Serüven)', () => {
     expect(inn.statuses.p1?.moral).toBe(maxOf(g, 'p1'));
     const camp = moralStatuses(st, moralDeltas(st, st, [{ type: 'seruven_rested' }], false));
     expect(camp.statuses.p1?.moral).toBe(Math.min(maxOf(g, 'p1'), 1 + Math.ceil(maxOf(g, 'p1') / 2)));
+  });
+  it('YAKINDA-SIFIR: Gece Şiiri (Şair) öbür dostlara, Gök Rehberi (Astrolog) açık havada bütün partiye +1; birikmez', () => {
+    const g = begin();
+    const party = g.state.party.map((m, i) => (i === 0 ? { ...m, sheet: { ...m.sheet, classId: 'bard', subclassId: 'imza_sair', level: 3 } } : i === 1 ? { ...m, sheet: { ...m.sheet, classId: 'warlock', subclassId: 'imza_astrolog', level: 3 } } : m));
+    const open = imzaRestGain(party, 'buzul', true);
+    expect(open[party[0]!.id]).toBe(1);
+    expect(open[party[1]!.id]).toBe(2);
+    expect(imzaRestGain(party, 'derinlikler', true)[party[1]!.id]).toBe(1);
+    expect(imzaRestGain(g.state.party, 'buzul', true)).toEqual({});
+    const st = { ...g.state, party: party.map((m) => ({ ...m, status: { ...m.status, moral: 1 } })) };
+    const camp = moralStatuses(st, moralDeltas(st, st, [{ type: 'seruven_rested' }], false));
+    const id = party[2]!.id;
+    const max = memberMoralMax(party[2]!);
+    expect(camp.statuses[id]?.moral).toBe(Math.min(max, 1 + Math.ceil(max / 2) + 2));
   });
   it('savaş dışında 0: Moral ölümü (dead + moralOlum; önce kayıp, sonra dinlenme); diriltme Moral 1 ile', () => {
     let g = begin();

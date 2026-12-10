@@ -833,7 +833,7 @@ export const en: Strings = {
       lineageAbilityAuto: 'Highest (auto)',
       exileRequired: 'Pick an Exile culture for Outwall.', skinTitle: 'Skin tone', exileTitle: 'Exile', exileHelp: 'As an Outwall, pick the culture you were exiled from: it only sets your look; traits and flaws stay Outwall\'s.', skinHelp: 'Skin tone comes from culture; for Outwall the exile culture\'s tone applies, otherwise any of the three.',
       cultureTitle: 'Culture',
-      lineageAbilities: 'Lineage abilities', preview: 'Token preview',
+      lineageAbilities: 'Lineage abilities', lineageSwap: (spell: string) => `Instead of ${spell} (lineage cantrip)`, preview: 'Token preview',
       notInGame: 'not in the game yet', offCombat: 'out of combat: the Game Master narrates',
       giantNote: {
         cloud: 'Bonus Action; the AI does not use it',

@@ -8,6 +8,7 @@ import { deriveStats } from '../rules/stats';
 import { MORAL, moralMaxFrom, moralNow, moralRestGain } from '../rules/moral';
 import type { CharacterStatus } from '../rules/characterRest';
 import type { JourneyMember } from './types';
+import { classesOf } from '../rules/mcHook';
 
 export type MoralReason = 'dostDustu' | 'yenilgi' | 'zafer' | 'kamp' | 'han' | 'gorev' | 'beyazKontrol' | 'kirmiziKontrol' | 'korkuYeri' | 'hapis' | 'siginaksizGece';
 
@@ -25,6 +26,23 @@ type Ev = { type: string; [k: string]: unknown };
 
 const alive = (s: CharacterStatus | undefined) => !!s && !s.dead && s.hp > 0;
 const K = MORAL.seruven.kayip, G = MORAL.seruven.kazanc;
+const IMZA_REST = MORAL.imzaDinlenme;
+const CLOSED_PAGES = new Set<string>(IMZA_REST.kapali);
+/** Üye bu imza alt sınıfında en az `IMZA_REST.seviye` (çoklu sınıfta o sınıfın seviyesi) ve ayakta mı. */
+const hasImza = (m: JourneyMember, sub: string): boolean => alive(m.status) && classesOf(m.sheet).some((c) => c.subclassId === sub && c.level >= IMZA_REST.seviye);
+
+/**
+ * Görev YAKINDA-SIFIR: imza dinlenme güçleri (Moral kazancına ek; birikmez). Gece Şiiri (Şair Koleji): kamp
+ * dinlenmesinde Şair'in öbür dostları +1. Gök Rehberi (Astrolog): açık havada (kapalı bölge sayfaları dışında) kamp
+ * dinlenmesinde bütün parti +1. `kamp`: Serüven kampı (uzun dinlenme; yorum: Serüven'de kamp geceleyin kurulur).
+ */
+export function imzaRestGain(party: JourneyMember[], page: string, kamp: boolean): Record<string, number> {
+  const out: Record<string, number> = {};
+  const poets = party.filter((m) => hasImza(m, IMZA_REST.sair));
+  if (poets.length) for (const m of party) if (poets.some((p) => p.id !== m.id)) out[m.id] = (out[m.id] ?? 0) + IMZA_REST.geceSiiri;
+  if (kamp && !CLOSED_PAGES.has(page) && party.some((m) => hasImza(m, IMZA_REST.astrolog))) for (const m of party) out[m.id] = (out[m.id] ?? 0) + IMZA_REST.gokRehberi;
+  return out;
+}
 
 /**
  * Olayların Moral değişimleri: üye başına fark ve (han) en çoğa dolum. `full`: tam mod (savaş sonucu savaştan gelir).
@@ -42,7 +60,11 @@ export function moralDeltas(before: Lite, after: Lite, events: readonly Ev[], fu
     for (const id of ids) to[id] = (to[id] ?? 0) + n;
     if (!reasons.includes(why)) reasons.push(why);
   };
-  const half = (why: MoralReason) => { for (const m of before.party) gain[m.id] = (gain[m.id] ?? 0) + moralRestGain('kamp', memberMoralMax(m)); reasons.push(why); };
+  const half = (why: MoralReason) => {
+    for (const m of before.party) gain[m.id] = (gain[m.id] ?? 0) + moralRestGain('kamp', memberMoralMax(m));
+    for (const [id, n] of Object.entries(imzaRestGain(before.party, after.page, true))) gain[id] = (gain[id] ?? 0) + n;
+    reasons.push(why);
+  };
   for (const e of events) {
     switch (e.type) {
       case 'seruven_result': {
