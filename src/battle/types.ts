@@ -1444,6 +1444,45 @@ export interface MapState {
   heights?: number[][];
   /** Kuyruk 26: rampa altıgenleri ("sütun,satır"). */
   ramps?: string[];
+  /** Görev KALE-GECE-KAPISI (sürüm 128): kale gece kapısının durumu (olaylarla; yoksa kuraldan başlangıç). */
+  kapiGecidi?: KapiDurum;
+  /** Görev KALE-GECE-KAPISI: varyantın `kapiGecidi` kuralının yerine geçen ezme (testler, fikstür; `dikey` ezmesi gibi). */
+  kapiKurali?: KapiKurali;
+}
+
+/** Görev KALE-GECE-KAPISI: kapı kademesi (1 köprü kalkık, 2 kepenk inik, 3 kapı kapalı, 4 açık). */
+export type KapiKademe = 1 | 2 | 3 | 4;
+/** Görev KALE-GECE-KAPISI: kapının değişen durumu (reducer yazar). */
+export interface KapiDurum {
+  stage: KapiKademe;
+  /** Köprü: kalkık, eğik (bir zincir koptu), inik. */
+  bridge: 'up' | 'tilted' | 'down';
+  /** Kilit açmada başarısız deneme sayısı; `lockBroken`: kilit bozuldu, kapı yalnız kırılır. */
+  lockFails: number;
+  lockBroken?: boolean;
+  /** Gürültünün çıktığı tur (ok/kızgın yağ savunması bundan sonra; kapı açılınca biter). */
+  noiseRound?: number;
+  /** Köprüyü tutmaya hazırlananlar (bildirim sırası; düşüşte en çok `tutma.enCok`). */
+  catchers?: string[];
+  /** Kepenk kaldırma denemesi: savaşçı → denediği tur (tur başına bir deneme). */
+  liftRounds?: Record<string, number>;
+}
+/**
+ * Görev KALE-GECE-KAPISI: harita varyantının `kapiGecidi` kuralı (altıgenler 1 tabanlı [sütun, satır]; nesnelerin konumu
+ * haritanın nesne verisinde: `gate_chain`, `gate_bridge`, `gate_portcullis`, `gate_door`).
+ */
+export interface KapiKurali {
+  id: 'kapiGecidi';
+  surum?: number;
+  /** Başlangıç kademesi (köprüsüz kapıda 2). */
+  baslangic?: KapiKademe;
+  /** Köprü altı: düşen köprüyü tutabilecekler burada durur. */
+  kopruAlti?: Array<[number, number]>;
+  /** Kapı önü: kızgın yağın alanı; okların hedef bölgesi (köprü ve köprü altıyla birlikte). */
+  kapiOnu?: Array<[number, number]>;
+  /** Kademe → harita görseli (`public/` altında yol; yoksa varyantın görseli kalır). */
+  gorseller?: Partial<Record<'1' | '2' | '3' | '4', string>>;
+  [param: string]: unknown;
 }
 
 /** Görev S2: nesne türleri ve durumları. */
@@ -1463,7 +1502,9 @@ export type ObjectKind = 'oilBarrel' | 'powderKeg' | 'chest' | 'table' | 'door' 
   /** Kuyruk S2: elden düşen eşya (`heldItems.ts`). */
   | 'droppedItem'
   /** Kuyruk KQ3 NA1: taşınabilir yeni nesneler (kılıç, heykel; dört büyülü eşya). */
-  | 'sword' | 'statue' | 'potion' | 'wand' | 'amulet' | 'ring';
+  | 'sword' | 'statue' | 'potion' | 'wand' | 'amulet' | 'ring'
+  /** Görev KALE-GECE-KAPISI (sürüm 128): köprü zinciri, asma köprü (closed = kalkık, tipped = eğik, open = inik), kepenk, çift kanatlı kapı. */
+  | 'gate_chain' | 'gate_bridge' | 'gate_portcullis' | 'gate_door';
 export type ObjectState = 'open' | 'closed' | 'locked' | 'tipped' | 'burning' | 'read' | 'out'
   /** Görev K26: balista yüklü / boş. */
   | 'loaded' | 'spent';
@@ -1923,6 +1964,14 @@ export type Command =
   | { type: 'map_trigger'; rule: string; at?: Offset }
   /** Yalnızca GM: kapıyı aç veya kapat. */
   | { type: 'gate'; at: Offset; open: boolean }
+  /** Görev KALE-GECE-KAPISI (128): Game Master kapının sıradaki kademesini (ya da `to`ya dek) sessizce açar. */
+  | { type: 'gate_gm_open'; to?: KapiKademe }
+  /** Görev KALE-GECE-KAPISI (128): kepengi kaldır (eylem; Athletics toplamı: kalkmaz / sesli / sessiz). */
+  | { type: 'gate_lift'; actorId: string }
+  /** Görev KALE-GECE-KAPISI (128): kapının kilidini aç (eylem; Thieves' Tools, 3 başarısızlıkta kilit bozulur). */
+  | { type: 'gate_pick'; actorId: string }
+  /** Görev KALE-GECE-KAPISI (128): köprüyü tutmaya hazırlan (`on`) ya da vazgeç (eylemsiz; sıra dışında da, köprü altında). */
+  | { type: 'bridge_catch'; actorId: string; on: boolean }
   /** Kuyruk KQ3 NA1 (sürüm 80): Game Master nesnenin ağırlığını değiştirir (lb; null = varsayılana dön). */
   | { type: 'set_object_weight'; objectId: string; lb: number | null }
   /** GM: uyuyan ejderhayı uyandır (her kipte, her an). */
@@ -2598,6 +2647,15 @@ export type BattleEvent =
   | { type: 'groups_formed'; members: Record<string, string[]> }
   /** Kuyruk 16 K16D: devriye bir rota noktasına vardı: sıradaki nokta ve bu tura dek bekleme. */
   | { type: 'patrol_moved'; groupId: string; index: number; waitUntil: number }
+  /** Görev KALE-GECE-KAPISI (128, kayıt sürümü 36): kapı kademesi / köprü durumu değişti. */
+  | { type: 'gate_stage_changed'; stage: KapiKademe; bridge?: KapiDurum['bridge']; reason: 'gm' | 'kopru' | 'zincir' | 'kepenk' | 'kilit' | 'kirma'; label: string; byId?: string }
+  /** Görev KALE-GECE-KAPISI (128): kepenk kaldırma ya da kilit açma zarı. */
+  | { type: 'gate_roll'; kind: 'lift' | 'pick'; actorId: string; round: number; d20: number[]; natural: number; total: number; dc?: number;
+      outcome: 'kalkmaz' | 'sesli' | 'sessiz' | 'basarili' | 'basarisiz'; lockFails?: number; lockBroken?: boolean }
+  /** Görev KALE-GECE-KAPISI (128): kapıda gürültü (alarm, gizlilik biter, sur savunması başlar). */
+  | { type: 'gate_noise'; reason: 'kopru' | 'kepenk' | 'kirma'; round: number; label: string }
+  /** Görev KALE-GECE-KAPISI (128): köprüyü tutmaya hazırlananlar. */
+  | { type: 'bridge_catchers'; catchers: string[] }
   | { type: 'group_alarmed'; groupId: string; reason: string; byId?: string; round: number; initiatives: Record<string, number>; order: string[]; turnIndex: number }
   | {
       type: 'death_save';

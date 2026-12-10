@@ -1,0 +1,140 @@
+{
+ "not": "ARENA-SEYIRCI (yalnız görünüm; kural ve kayıt sürümü değişmez). `sayfalar`: kesim girişi (`node scripts/seyirci-kesim.mjs`): 4×8 macenta sayfa, satır = karakter (ön ve arka sayfada aynı satır aynı karakter), kolon = tezahürat karesi (1 kollar aşağı, 2 yarım yumruk, 3 kollar yukarı, 4 tek yumruk) → public/sprites/arena-seyirci/<sayfa>-<yon>.webp atlası + data/sprite-esleme.json `seyirci` (kare kimliği <sayfa>-<yon>-<satir>-<kare>). `tribunler.<anahtar>`: haritanın `seyirci` alanının biçimi (harita JSON'una aynen gömülebilir; varyant ya da harita `\"seyirci\": \"<anahtar>\"` ile de bağlanır): tribün poligonları KAYNAK GÖRSELİN piksel koordinatlarında (ızgaradan bağımsız; altıgen indeksi yok), oyundaki görsele ortadan kırpma (cover) oranıyla eşlenir. Poligonda `bakis`: on (uzak tribün, yüzü dönük), arka (yakın tribün, sırtı dönük), sol/sag (yan tribün: `ayar.bakislar` aynası ve kayması, yaklaşık yan); ön/arka KARESİ poligondan değil konumdan: ayak `merkez`in (arena ortası, kaynak px) `ayar.yonEsikPx` altındaysa arka (sırtı kameraya), üstündeyse ön, arada `ayar.yanYon`; `yogunluk`: 10 000 px² başına seyirci. `haric`: seyirci konmayan alanlar (tünel ağızları). `kesin: false` = taslak, önizleme onay bekliyor (harita/dag/onizleme/arena-seyirci.png). `ayar.boyPx`: [görselin üst kenarında, alt kenarında] seyirci boyu (kaynak px; uzak küçük, yakın büyük), `enCokAnimasyonlu`: döngüde oynayan en çok seyirci (kalanı tek sabit kare), `kareMs`: kare süresi, `tohum`: yerleşim tohumu (aynı harita aynı seyirci), `icCekme`: ayak noktası merkezden dışa ışında dış kenara en az tribün kalınlığının bu oranı kadar uzak (dış duvar tepesine basmaz); merkezin üstündeki tribünde başın tepesi de poligonda (dış duvar çizgisini aşmaz). Çıpa sprite'ın alt ortası.",
+ "ayar": {
+  "enCokAnimasyonlu": 40,
+  "enCokSeyirci": 360,
+  "boyPx": [40, 62],
+  "kareMs": 220,
+  "tohum": "seyirci",
+  "bakislar": {
+   "on": {},
+   "arka": {},
+   "sol": {
+    "ayna": true,
+    "kaydir": -0.08
+   },
+   "sag": {
+    "ayna": false,
+    "kaydir": 0.08
+   }
+  },
+  "yonEsikPx": 120,
+  "yanYon": "on",
+  "icCekme": 0.14
+ },
+ "sayfalar": [
+  {
+   "sayfa": "a",
+   "yon": "on",
+   "dosya": "arena-seyirci-sayfa-a-kadin.jpg",
+   "kaynak": "assets-ham/harita-v2/dag",
+   "kolon": 4,
+   "satir": 8,
+   "cinsiyet": "kadin",
+   "turler": ["human", "elf", "dwarf", "halfling", "gnome", "orc", "goliath", "tiefling"]
+  },
+  {
+   "sayfa": "a",
+   "yon": "arka",
+   "dosya": "arena-seyirci-sayfa-a-kadin-arka.jpg",
+   "kaynak": "assets-ham/harita-v2/dag",
+   "kolon": 4,
+   "satir": 8,
+   "cinsiyet": "kadin",
+   "turler": ["human", "elf", "dwarf", "halfling", "gnome", "orc", "goliath", "tiefling"]
+,
+   "notlar": ["satır 1 (Human): kare 1'de saç açıktı, kare 2–4'te at kuyruğu (döngüde saç değişiyordu); düzeltildi 2026-12-10: sayfa yeni sürümle değişti, kare 1 de at kuyruklu"]
+  },
+  {
+   "sayfa": "b",
+   "yon": "on",
+   "dosya": "arena-seyirci-sayfa-b-erkek.jpg",
+   "kaynak": "assets-ham/harita-v2/dag",
+   "kolon": 4,
+   "satir": 8,
+   "cinsiyet": "erkek",
+   "turler": ["human", "elf", "dwarf", "halfling", "gnome", "orc", "goliath", "tiefling"]
+  },
+  {
+   "sayfa": "b",
+   "yon": "arka",
+   "dosya": "arena-seyirci-sayfa-b-erkek-arka.jpg",
+   "kaynak": "assets-ham/harita-v2/dag",
+   "kolon": 4,
+   "satir": 8,
+   "cinsiyet": "erkek",
+   "turler": ["human", "elf", "dwarf", "halfling", "gnome", "orc", "goliath", "tiefling"]
+  }
+ ],
+ "tribunler": {
+  "dag-arena": {
+   "gorsel": "assets-ham/harita-v2/dag/dag-arena-v3-kum-desenli.jpg",
+   "boyut": [2480, 1664],
+   "merkez": [1236, 800],
+   "kesin": false,
+   "onizleme": "harita/dag/onizleme/arena-seyirci.png",
+   "poligonlar": [
+    {
+     "id": "kuzey-bati-yan",
+     "bakis": "sag",
+     "yogunluk": 4.5,
+     "noktalar": [[531, 628], [554, 607], [578, 587], [605, 567], [634, 548], [664, 531], [697, 514], [493, 346], [448, 371], [406, 397], [367, 424], [330, 452], [296, 481], [264, 512]]
+    },
+    {
+     "id": "kuzey-bati",
+     "bakis": "on",
+     "yogunluk": 4.5,
+     "noktalar": [[697, 514], [732, 498], [769, 482], [807, 468], [847, 456], [888, 444], [930, 434], [974, 425], [874, 217], [815, 230], [756, 245], [700, 261], [645, 280], [592, 301], [541, 323], [493, 346]]
+    },
+    {
+     "id": "kuzey-dogu",
+     "bakis": "on",
+     "yogunluk": 4.5,
+     "noktalar": [[1498, 425], [1542, 434], [1584, 444], [1625, 456], [1665, 468], [1703, 482], [1740, 498], [1775, 514], [1979, 346], [1931, 323], [1880, 301], [1827, 280], [1772, 261], [1716, 245], [1657, 230], [1598, 217]]
+    },
+    {
+     "id": "kuzey-dogu-yan",
+     "bakis": "sol",
+     "yogunluk": 4.5,
+     "noktalar": [[1775, 514], [1808, 531], [1838, 548], [1867, 567], [1894, 587], [1918, 607], [1941, 628], [2208, 512], [2176, 481], [2142, 452], [2105, 424], [2066, 397], [2024, 371], [1979, 346]]
+    },
+    {
+     "id": "guney-dogu-yan",
+     "bakis": "sol",
+     "yogunluk": 4.5,
+     "noktalar": [[2068, 924], [2053, 953], [2035, 982], [2015, 1010], [1993, 1037], [1969, 1063], [1942, 1088], [1913, 1113], [1883, 1136], [2061, 1238], [2100, 1211], [2137, 1183], [2171, 1153], [2202, 1123], [2230, 1091], [2256, 1059], [2278, 1025], [2297, 992]]
+    },
+    {
+     "id": "guney",
+     "bakis": "arka",
+     "yogunluk": 5,
+     "noktalar": [[1883, 1136], [1851, 1157], [1818, 1178], [1784, 1197], [1747, 1215], [1710, 1231], [1671, 1247], [1631, 1261], [1590, 1273], [1548, 1285], [1505, 1294], [1461, 1303], [1417, 1310], [1372, 1315], [1327, 1319], [1282, 1321], [1236, 1322], [1190, 1321], [1145, 1319], [1100, 1315], [1055, 1310], [1011, 1303], [967, 1294], [924, 1285], [882, 1273], [841, 1261], [801, 1247], [762, 1231], [725, 1215], [688, 1197], [654, 1178], [621, 1157], [589, 1136], [411, 1238], [451, 1263], [493, 1287], [537, 1309], [584, 1330], [631, 1349], [681, 1367], [732, 1384], [785, 1398], [838, 1411], [893, 1423], [949, 1433], [1005, 1441], [1062, 1447], [1120, 1451], [1178, 1454], [1236, 1455], [1294, 1454], [1352, 1451], [1410, 1447], [1467, 1441], [1523, 1433], [1579, 1423], [1634, 1411], [1687, 1398], [1740, 1384], [1791, 1367], [1841, 1349], [1888, 1330], [1935, 1309], [1979, 1287], [2021, 1263], [2061, 1238]]
+    },
+    {
+     "id": "guney-bati-yan",
+     "bakis": "sag",
+     "yogunluk": 4.5,
+     "noktalar": [[589, 1136], [559, 1113], [530, 1088], [503, 1063], [479, 1037], [457, 1010], [437, 982], [419, 953], [404, 924], [175, 992], [194, 1025], [216, 1059], [242, 1091], [270, 1123], [301, 1153], [335, 1183], [372, 1211], [411, 1238]]
+    }
+   ],
+   "haric": [
+    {
+     "id": "tunel-kb",
+     "noktalar": [[800, 220], [935, 220], [935, 365], [800, 365]]
+    },
+    {
+     "id": "tunel-kd",
+     "noktalar": [[1545, 220], [1685, 220], [1685, 365], [1545, 365]]
+    },
+    {
+     "id": "tunel-gb",
+     "noktalar": [[795, 1305], [945, 1305], [945, 1415], [795, 1415]]
+    },
+    {
+     "id": "tunel-gd",
+     "noktalar": [[1545, 1305], [1695, 1305], [1695, 1415], [1545, 1415]]
+    }
+   ]
+  }
+ }
+}

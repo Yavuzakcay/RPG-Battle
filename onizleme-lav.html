@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lav önizlemesi</title>
+  <!-- Görev LAV-ANIM-1: lav animasyonunun bağımsız önizlemesi (yalnız geliştirme sunucusu: npm run dev → /onizleme-lav.html?harita=<ad>).
+       <ad>: public/_onizleme-lav/<ad>.webp + <ad>-lav.webp (npm run lav-maske -- --kaynak <klasör>) ya da ?oyun=<maps/... görsel yolu>.
+       ?anim=0 animasyonsuz (önce), ?maske=1 maskeyi yeşil göster, ?ember=N, ?smoke=0.2, ?hiz=1. Build girdisi değil. -->
+  <style>
+    :root { color-scheme: dark; }
+    body { margin: 0; background: #14161a; color: #e8e4da; font: 14px/1.4 system-ui, sans-serif; }
+    #bar { padding: 6px 10px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    #bar a { color: #ffb070; }
+    #sahne { position: relative; width: min(100vw, 1280px); aspect-ratio: 3 / 2; overflow: hidden; }
+    #sahne > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; display: block; }
+  </style>
+</head>
+<body>
+  <div id="bar"></div>
+  <div id="sahne"></div>
+  <script type="module" src="/src/ui/lava/onizleme.tsx"></script>
+</body>
+</html>

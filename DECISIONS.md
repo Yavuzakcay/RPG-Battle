@@ -2,7 +2,7 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
-## GEM-KADIM-DENGE: taş ejderha imzalarının dengesi (2026-12-10; kural sürümü 131, kayıt sürümü 36)
+## GEM-KADIM-DENGE: taş ejderha imzalarının dengesi (2026-12-10; kural sürümü 131, kayıt sürümü 37 aynı)
 
 Kullanıcı kararları (10 Aralık 2026): bu dört özgün hat (Sigma/Omega/Delta/Gamma) için canavar verisi ve imza değerleri denge için
 ayarlanabilir; SRD canavarlarına dokunulmadı. Hedef Kadim %20 (kabul %15–25), iki parti (k18-fighter, k18-wizard) ortalaması,
@@ -46,7 +46,130 @@ ayarlanabilir; SRD canavarlarına dokunulmadı. Hedef Kadim %20 (kabul %15–25)
    Sigma %58, Omega %19, Delta %58, Gamma %51. Evre eğrisi Sigma/Omega'da Genç > Yavru, Gamma'da ters (44/46/51/16); kullanıcı
    kararıyla düzeltilmedi, `harita/belgeler/DENGE.md` "GEM-KADIM-DENGE".
 
-## GEM-IMZA-HAREKET: Omega, Sigma, Delta, Gamma hat imzaları (2026-12-10; kural sürümü 130, kayıt sürümü 36)
+## ARENA-SEYIRCI-DUZELT: seyirci yönü konumdan, ayak dış kenardan içeride (2026-12-10; yalnız görünüm, kural ve kayıt sürümü aynı)
+
+- **Yön:** ön/arka kare artık poligonun bakışından değil, ayak noktasının arena merkezine göre konumundan (`yonSec`): merkez
+  (`tribunler.<anahtar>.merkez`, kaynak px; dag-arena [1236, 800]) ayağın `ayar.yonEsikPx` (120) üstündeyse arka (kameraya yakın,
+  sırtı arenaya), altındaysa ön, arada `ayar.yanYon` ("on"; yan yana duranlar tutarlı). Eskiden güney yan tribünler (`sol`/`sag`)
+  ön/arka karıştırıyordu: alt tribünde yüzü kameraya dönük seyirci buradan geliyordu. Bakış (`sol`/`sag`) yalnız ayna ve kayma.
+- **Konum:** çıpa sprite'ın alt ortası (zaten öyleydi); çizilen ayak noktası (yan kayma dahil) poligonda ve merkezden dışa ışında
+  dış kenara en az tribün kalınlığı × `ayar.icCekme` (0,14) uzakta (dış duvar tepesine basmaz); merkezin üstündeki tribünde başın
+  tepesi de poligonda (dış duvar çizgisini aşmaz). Tek kural `ayakSorunu`; yerleşimde eler. 264 → 213 seyirci.
+- **Denetim:** `seyirciDenetimi` (önizleme sayfası paneli ve testler): ayak dışarıda / dış kenar payında / başı aşan 0; alt
+  tribünlerde ön 0, üstte arka 0. Önizleme görüntüsü `harita/dag/onizleme/arena-seyirci-yerlesim.png`
+  (`npx vite-node scripts/seyirci-yerlesim-onizleme.ts`).
+- Arena harita JSON'u hâlâ yok: `check:harita` dag-arena için çalıştırılamaz (Dağ haritaları denendi).
+
+## V2-HARITA A: v2 görsel envanteri ve hex ızgara şeması (Aşama 0 + 1; 2026-12-10; oyun kuralı, kural sürümü ve kayıt sürümü aynı)
+
+1. **Ayrı dosya:** v2 ızgarası harita başına `harita/<bolge>/izgara/<kimlik>.json`. v1 harita JSON'una alan eklenmedi; v1 yükleyici
+   (`harita/*/*.json`) ve bütün harita betikleri bu klasörü görmez, eski haritalar aynen çalışır. `harita/` klasör kuralına `izgara/` eklendi.
+2. **Şema** (`src/map/izgara/model.ts`, doğrulama `dogrula.ts`, sınırlar `data/v2-izgara.json`): `izgara` (`sutun`, `satir`, `kose` 4 köşe
+   sol üst → sağ üst → sağ alt → sol alt, ızgaranın çevreleyen dikdörtgeninin görseldeki yeri, görsel pikselinde; `duzlem` zemin|tavan;
+   `aci` bilgi; `seviyeKayma` = 1 seviyenin ekrandaki kayması), `maske` (zemin izdüşümü içerideyse oyun alanı), `engeller`, `yariEngel`,
+   `cikis` (`hedef` kimlik|null) adlı poligonlar (altıgenin son ekran merkeziyle denenir), `yukseklik` (üst yüzeye çizilen poligon +
+   seviye 1..8; yüksekten alçağa), `rampa` (ızgara dikdörtgeni 1 tabanlı, `alt`→`ust` doğrusal, `eksen`, `ters`; isteğe bağlı kendi
+   dörtgeni `kose`: duvar boyunca uzayan merdiven gibi hücreler o dörtgene yerleşir, zemindeki yerleri boş kalır), `durum` taslak|onayli,
+   `gorseller` (varyant başına dosya; gündüz/gece aynı kamera, aynı boyut zorunlu), `v1` (karşılık kimliği ya da null).
+3. **Geometri:** flat-top odd-q (`src/rules/hex.ts` ile aynı), dikdörtgen → dörtgen homografisi (Heckbert), ters hit-test önde çizilen
+   önce (rampa → yüksek seviye → zemin). Hücre sınıfı yalnız merkezle; %20/%10 kaplama eşikleri Aşama 1B'ye kaldı.
+4. **Boyut kuralı:** ince hex ≈3 ft, v1 sütun/satır × 5/3 yuvarlanır (15×7 → 25×12, 21×11 → 35×18, 31×17 → 52×28; `inceBoyut`).
+   v1 karşılığı yoksa görsel oranından. **⚠ Açık Deniz** 15×8: görev metnindeki "14-16 × 7-8" aralığı uygulandı, 5/3 kuralı değil (kullanıcı kararı 2026-12-10: 15×8 kalır);
+   alt köşeler y 640'ta (kullanıcı kararı 2026-12-10; görev belgesindeki başlangıç dörtgeniyle aynı yükseklik).
+5. **Pilotlar** (hepsi `taslak`, kullanıcı onayına kadar kesin değil): Taht Salonu izometrik (`kale-taht-salonu`, v1 15×7 → 25×12;
+   podyum basamakları 1, taht platformu 2, sol merdiven 0→3 ve sağ merdiven 0→2 rampa (üst seviyeler kullanıcı kararı 2026-12-10), sütun, mangal, sandık/masa
+   engel, sıralar yarı engel), Han İçi (`kasaba-han-ici`, v1 yok, 27×12; direk tabanı, bar, şömine, merdiven altı, fıçı/sandık engel; masa,
+   tezgâh, bank yarı engel; sol üst merdiven 0→1 + sahanlık 1; çift kapı çıkış; sandalye ve tabure yürünür), Açık Deniz (`deniz-acik`,
+   tavan düzlemi, üst kenar bakana yakın; jeton çizimi Aşama 3).
+6. **Önizleme** `npm run v2-izgara` (sharp ile SVG katmanı; görsel `assets-ham/harita-v2/`, worktree'de ana deponun kökünden bulunur,
+   `--ham` ya da `V2_HAM`): `harita/<bolge>/onizleme/<kimlik>-v2-izgara.png` (kullanıcı kararı 2026-12-10: v1 geniş haritaların Gemini
+   referansı `<ad>-izgara.png` ile çakışmasın diye `-v2-` eki).
+7. **Envanter** (Aşama 0): `V2-HARITA-ENVANTER.md` §6 ve CSV `v2_*` sütunları; açı/düzenli gözle, boyut ölçülerek. Sunak, Malek ve
+   Mezar Labirenti (3D'de kaldı) listeye alınmadı; v2 görseli olmayan v1 varyantı "görsel yok", JSON uydurulmadı.
+8. Görev belgeleri depoda: `harita/belgeler/V2-KUYRUK.md` (kuyruk) ve `V2-HEX-IZGARA-GOREV.md` (pilot görevi; 21×11 ve "yeni mekanik yok"
+   ifadeleri kuyrukla geçersiz).
+9. Modül saf, React yok; uygulama içe aktarmaz (ana parça değişmez). Aşama 1B (ince ızgara altyapısı, hexScale, ayak izi, sabit dönüşümü)
+   ve Aşama 2–4 başlamadı.
+## VOLKAN-V2-GORSEL: v2 görseller kırpmasız alındı, haritalara bağlanmadı (2026-12-10; mekanik, kural ve kayıt sürümü değişmedi)
+
+- **Kullanıcı kararı (2026-12-10):** Volkan v2 görselleri ortadan kırpılmaz; hex ızgarası görselin kendi oranında (3:2, 1,49)
+  v2 ızgarasıyla kurulacak (harita kuyruğu Aşama 2). Eski 21×11 (1,625) / 31×17 (1,568) oran zorlaması uygulanmadı. Kırpma
+  denemesinde kesilen: portal salonu rün kapısının kemer üstü, portal salonu/tapınak/köprü merdivenlerinin son basamakları
+  (21×11'de üst ve alttan %4,1, 31×17'de %2,5).
+- **Yapılan:** `npm run harita-gorsel -- <kimlik> --oran-koru` (yeni seçenek): kaynak `harita/volkan/gorsel/v2/<ad>.jpg` →
+  `public/maps/volkan/v2/<ad>.webp`, kırpmasız, en hedef ene (büyütmesiz): portal salonu, tapınak, köprü 1781×1195, demirhane
+  2528×1696. Harita kayıtları, eski görseller (`harita/volkan/gorsel/*.jpg`, `public/maps/volkan/*.webp`), zemin, yerleşim,
+  hedef ve bağlar değişmedi (eski ızgara yeni orana uymadığı için oyundaki görsel değiştirilmedi; `gorsel/eski/` taşıması
+  bağlama ile Aşama 2'ye kaldı).
+- **Bekleyen:** Hazine (ödül sahnesi arka planı olarak değiştirilmesi) kullanıcı onayı bekliyor, dokunulmadı. Lav Gölü (yeni
+  harita) kullanıcı yanıtı bekliyor; ham klasördeki `volkan-boss.jpg` kullanılmadı. Zemin ızgarası, kuru çalıştırma ve
+  `sim:zincir` Aşama 2'ye.
+## LAV-ANIM-1: görsele çizilmiş lavın animasyonu (2026-12-10; yalnız görünüm, kural ve kayıt sürümü değişmedi, savaş motoru yok)
+
+- **Maske:** `npm run lav-maske -- <harita kimliği>` (ya da `--kaynak <klasör>` bağlanmamış görseller için) harita görselinden
+  HSV ile lav maskesi çıkarır (çekirdek `src/map/lavMask.ts`, parametreler `data/lav-maske.json`): çekirdek bant turuncu-kırmızı,
+  doygunluk ≥ 0,88 (aydınlık taş zemin 0,73–0,78, lav 0,96–1,0: ayıran ölçü doygunluk), açma (ince rün çizgisi, kırmızı ışın),
+  alan eşiği (%0,25: kıvılcım, meşale alevi), gevşek bant (sıcak sarı çekirdek, koyu kabuk) yalnız tohumdan 4 px jeodezik
+  büyümeyle (lava değen mangal alevi ve altın eklenmez), kapama, yumuşatma. Çıktı `public/maps/<bolge>/maske/<ad>-lav.webp`
+  (768 px en, alfa), kontrol `harita/<bolge>/onizleme/<ad>-lav-maske.png`. Elle düzeltme `harita/<bolge>/duzeltme/<ad>-lav-maske.png`
+  (beyaz = lav) varsa o kullanılır, betik oraya yazmaz. Test yalnız sentetik piksel dizisiyle (`src/map/lavMask.test.ts`).
+- **Şema:** varyant `effects` listesinde yeni öğe türü `{ "kind": "lav", intensity, speed?, ember?, smoke?, maske? }` (`type` yok;
+  `LavaEffect`, `MapEffectEntry`, doğrulama `effectErrors`, tuval efektleri `canvasEffects`). Altı lav haritasına eklendi (Lav
+  Adaları iki varyant, dört Volkan sefer haritası, Lav Salonu; üreticiler `scripts/sefer-haritalar.py`, `scripts/derinlikler-haritalar.py`
+  de yazar); mevcut `lavaGlow`/`sparks` kaldı.
+  Oyundaki görsellerde maske kapsaması: Lav Adaları %58,9, demirhane %25,3, köprü %19,0, portal salonu %37,8, tapınak %26,3,
+  Lav Salonu %8,7 (DERINLIKLER-BAGLA'nın v2 görseli; birleşik dalı merge edildikten sonra yeniden üretildi, yalnız lav nehri).
+- **Çizim yolu kararı (ölçümle):** görevdeki CSS planı (maskeli iki görsel kopyası + parıltı + duman, `mask-image` ve `mix-blend-mode`,
+  tam çözünürlük) başsız Chromium'da 1280 px sahnede 60 → 15 kare/sn düşürdü (ana iş 1,6 ms/kare: maliyet kompozitlemede; GPU
+  bayraklı denemede 10 kare/sn; akış kopyaları kaldırılınca 38–49). Yerine tek tuval `src/ui/lava/LavaLayer.tsx` (tembel parça):
+  480 px en, ≤ 20 kare/sn, maskeli görsel kopyası iki kez zıt yönde kayar (biri toplanır), turuncu parıltı nabzı (5,5 sn), isteğe
+  bağlı gri duman (HAVA sis dokusunun gri kopyası), hepsi maskeyle kırpılır (destination-in), üstüne 40 kıvılcım (maske içinden
+  tohumlu noktalar, `src/ui/lava/lavaEmbers.ts`); tuval görselin üstüne `mix-blend-mode: screen` ile tek katman (yalnız aydınlatır,
+  alttaki keskin çizimi örtmez; normal karışımla düşük çözünürlüklü kopya çizimi bulanıklaştırıyordu). Opaklıklar 0,18 / 0,12 /
+  parıltı 0,25 × yoğunluk; duman 0,06.
+- **Ölçüm** (`node scripts/lav-olcum.mjs --harita volkan-boss`, önizleme sayfası, %63 kapsama, en kötü durum): masaüstü 60,2 fps
+  (ana iş 0,93 ms/kare, lavsız 0,16), 4× CPU 60,2 fps (ana iş 4,73 ms/kare, lavsız 1,22; çizilen kare başına ≈ 10 ms).
+  Gerçek savaş ekranı (`node scripts/lav-e2e.mjs`, Lav Adaları): masaüstü 60,3 fps, 4× CPU 57,4 fps.
+- **Kapılar:** Harita efektleri ve Efekt animasyonu ayarı açık, hareketi azalt kapalıyken çizilir; sekme gizliyken durur; zayıf
+  cihazda (`hardwareConcurrency` ≤ 4 ya da `deviceMemory` ≤ 4) kıvılcım yarıya; işaretçi olayı yok; mini harita çizmez. Yerleşim
+  renk filtresi (`mapFilter`) tuvale de uygulanır. Uçtan uca: `node scripts/lav-e2e.mjs` (çizim, değişim, katman sırası, ayar
+  kapalı ve hareketi azalt'ta yok).
+- **v2 görselleri (bağlanmadı; VOLKAN-V2-GORSEL):** `npm run lav-maske -- --kaynak <assets-ham/harita-v2/volkan>` →
+  `public/_onizleme-lav/` (git dışı) + kontrol `harita/belgeler/LAV-MASKE/`, önizleme `/onizleme-lav.html?harita=<ad>`.
+  Kapsama: boss (Lav Gölü görseli) %63,2, demirhane %15,8, hazine %18,8, köprü %14,9, portal salonu %18,9, tapınak %11,1.
+  Hazine: merkezdeki turuncu rün çemberi lav sayılmıyor. Tapınak: sekizgen çukurdaki lav sayılıyor, kırmızı ışınlar ve sol alttaki
+  rün çemberi sayılmıyor. Demirhane: kazanın içindeki erimiş metal lav sayılıyor (öneri: kalsın, aynı akış ve parıltı uygun;
+  istenmezse elle düzeltme), altın külçeler sayılmıyor. Boss görselinin üst köşelerindeki çok koyu bordo kabuk dışarıda (doygunluk
+  ve parlaklık eşiği altı; elle düzeltmeyle eklenebilir).
+- **Kapsam dışı (not):** meşale/ocak titremesi, su/zehir/buz genellemesi (SIVI-ANIM-2), v2 görsellerin haritaya bağlanması.
+## ARENA-SEYIRCI: Gladyatör Arenası tribün seyircisi (2026-12-10; yalnız görünüm, kural ve kayıt sürümü değişmedi)
+
+- **Kesim:** dört 4×8 macenta sayfa (kadın/erkek × ön/arka, 1449×2576, 128 kare; kaynak depo dışı `assets-ham/harita-v2/dag/`)
+  `node scripts/seyirci-kesim.mjs` ile (`sprite-ice` `processSprite` çekirdeği; yalnız kırpma kutusunu da döndürecek şekilde
+  genişledi, öbür çağıranlar etkilenmez). Izgara içerik izdüşümünden sayılır, her kare boş/kenara değme/alan sapması için denetlenir
+  (0 hatalı). Bir karakterin dört karesi ortak kutuda alta ortalı tek atlas satırı: `public/sprites/arena-seyirci/<sayfa>-<yon>.webp`
+  (104×96 hücre). Kimlikler `data/sprite-esleme.json` `seyirci` (`<sayfa>-<yon>-<satir>-<kare>`). Ön ↔ arka satır eşleşmesi ton
+  histogramı + silüetle en iyi bire bir eşlemeyle denetlenir (8/8, iki sayfada). Elle görülen fark (a-arka satır 1 kare 1 saç açık; düzeltildi: sayfa yeni sürümle değişti, yalnız a-arka yeniden kesildi `--sayfa a-arka`) `notlar` →
+  rapor `harita/belgeler/ARENA-SEYIRCI-KESIM.md` "Göz notları".
+- **Arena haritası henüz yok (altıgenlenmedi):** tribün poligonları `data/seyirci.json` `tribunler.dag-arena`'da, haritanın `seyirci`
+  alanıyla aynı biçimde; harita ya da varyant `"seyirci": "dag-arena"` ile bağlanır ya da nesneyi gömer (`MapVariant`/`RawMap`
+  `seyirci`, `loadMap` taşır). Poligonlar KAYNAK GÖRSELİN pikselinde (altıgen indeksi yok; ızgara değişse de geçerli); oyundaki
+  görsele `harita-gorsel`'in ortadan kırpmasıyla aynı cover eşlemesi (`kirpmaEslemesi`). Taslak: `kesin: false`, önizleme
+  `harita/dag/onizleme/arena-seyirci.png` onay bekliyor. 7 poligon (eliptik halka yayları) + 4 tünel hariç alanı; yoğunlukla 264 seyirci.
+- **Bakış:** uzak (üst) tribün `on`, yakın (alt) `arka`, sol tribün sağa bakar (`sag`), sağ tribün sola (`sol`). Yan tribünde
+  ön/arka kare karışık; `sol` aynalı ve sprite eninin %8'i sola, `sag` aynasız %8 sağa kayık (kalkan yumruk arenaya dönsün diye;
+  `ayar.bakislar`, tek yer). Arka atlası yoksa ön kare.
+- **Katman** `src/ui/arena/SeyirciLayer.tsx` (tembel parça; saf plan `seyirciPlan.ts`): harita görselinin üstünde, efekt/hava,
+  ızgara ve jetonların altında, tıklama almaz. Tohumlu yerleşim (harita anahtarı + `ayar.tohum`; `Math.random` yok), poligon başına
+  yoğunluk, boy derinlikle (`boyPx` üst→alt), en çok `enCokAnimasyonlu` (40) seyirci CSS `steps()` döngüsünde, her biri kendi negatif
+  gecikmesiyle; kalanı tek sabit kare. "Efekt animasyonu" kapalı, hareketi azalt ya da sekme gizliyken hepsi sabit.
+- **Kontrol sayfası** `onizleme-seyirci.html` (yalnız geliştirme; build girdisi değil): kaynak görsel + katman, `?poligon=1`, `?anim=0`.
+## BIRLESTIR-KAYIT-37: GEM-IMZA-HAREKET kayıt sürümü 37 (2026-12-10; birleştirme, kural sürümü 130 aynı)
+
+- KALE-GECE-KAPISI (PR #34) ve GEM-IMZA-HAREKET (PR #37) ayrı dallarda ikisi de kayıt sürümü 36'yı aldı. Birleştirme sırasında önce giren KALE-GECE-KAPISI 36'da kaldı (`gate_stage_changed`, `gate_roll`, `gate_noise`, `bridge_catchers`); GEM-IMZA-HAREKET'in `gem_kalkan` hasar etkisi sıradaki boş numara 37'yi aldı (`SAVE_VERSION = 37`, `LOADABLE_VERSIONS` 3–37).
+- 36 kayıtlarında kuvvet kalkanı etkisi yok (reducer aynı okur); dalda 36 numarasıyla yazılmış GEM-IMZA-HAREKET kayıtları yalnız yerel denemelerdi.
+
+## GEM-IMZA-HAREKET: Omega, Sigma, Delta, Gamma hat imzaları (2026-12-10; kural sürümü 130, kayıt sürümü 37 (dalda 36))
 
 Kullanıcı kararları (10 Aralık 2026): her taş ejderha hattının kendi hareket imzası, Yavru'dan başlar, Kadim en güçlüsü;
 "korunma durumu" çerçevesi (girme → korunma → açığa çıkma). Sayılar başlangıç değeri; GEM-KADIM-DENGE ayarı sonra, tek seferde.
@@ -88,7 +211,7 @@ Kullanıcı kararları (10 Aralık 2026): her taş ejderha hattının kendi hare
    nefesten önce yüzeye çıkar. Sigma görünmezken, Delta havadayken, Gamma kalkanlıyken nefes verebilir.
 10. **Yapay zekâ** (`gemImzaAiCommand`, `ai.ts` dalış kararının ardından): Sigma ve Gamma bonus eylemi turun başında; Omega (derin)
     ve Delta eylemden önce yüzeye/yere iner, eylemden sonra kazar/yükselir. Genel yetenek seçicisi (`abilityCommand`) imzayı atlar.
-11. **Kayıt sürümü 36:** yeni hasar etkisi `gem_kalkan` (olay biçimi); 3–35 yüklenir.
+11. **Kayıt sürümü 37** (dalda 36 idi; birleştirmede KALE-GECE-KAPISI 36'yı aldığı için 37, bkz. BIRLESTIR-KAYIT-37): yeni hasar etkisi `gem_kalkan` (olay biçimi); 3–36 yüklenir.
 12. **Test ve ölçüm:** `src/battle/gemImza130.test.ts` (her hat ve evre, 129 kapısı); ölçüm `harita/belgeler/DENGE.md` "GEM-IMZA-HAREKET".
     100 tohum özeti (kol hazırlıklı, iki parti ortalaması, önce 127 → sonra 130): Kadim Sigmazar 99 → 54, Omegazar 98 → 87,
     Deltazar 84 → 84, Gammazar 55 → 1; Gamma bütün evrelerde %1–18 (kalkan + aura birlikte; tanıda ikisinden biri kapalıyken yarı
@@ -115,6 +238,45 @@ Kullanıcı kararı (10 Aralık 2026): Alphazar'ın dalış öncesi yakalama son
 5. **Test:** `src/battle/alphazar129.test.ts` (veri kapısı, başarılı yakalama + süre, başarısız, 128 eski davranış).
 6. **Ölçüm** (`harita/belgeler/DENGE.md` "ALPHAZAR-RESTRAINED"): 100 tohum, %20 (18 / 22), 127 ile birebir aynı. Simde yakalama hiç
    denenmiyor (parti dalış anında 4–5 altıgen uzakta, kıyıda); mekanik Game Master oyununda ya da parti suya girince işler. Ayar yok.
+## KALE-GECE-KAPISI: kale gece kapısı mekaniği (2026-12-10; kural sürümü 128, kayıt sürümü 36)
+
+Mekanik çekirdek: `src/battle/kaleKapi.ts` (saf), tek sabit `src/battle/kaleKapiSurum.ts` `KALE_KAPI_VERSION = 128` (`kaleKapiOn`;
+başlarken `data/kural-surumu.json` 127'ydi, 128 boştu), bütün sayılar `data/kale-kapi.json`. 127 ve altı kayıt/replay kapıyı görmez.
+
+1. **Haritaya bağlı değil (kullanıcı kararı 2026-12-10):** v2 gece görselleri (kale esas gece kademe 1–4, iç avlu gece kademe 2–4)
+   henüz ızgaralı harita değil; eski v1 kale haritalarına bağlanmadı. Bağlama harita kuyruğunun Yerleşim aşamasında: varyanta
+   `kapiGecidi` kuralı (`kopru`, `kopruAlti`, `kapiOnu` 1 tabanlı altıgenler, `baslangic`) + kapı nesneleri (`gate_chain` ×2,
+   `gate_bridge`, `gate_portcullis`, `gate_door`; konumlar haritanın nesne verisinde, ızgaradan bağımsız dönüştürülebilir) yeter.
+   Kademe görseli kuralın `gorseller` alanında (kademe → `public/` yolu; savaş ekranı varsa onu, yoksa varyantın görselini çizer).
+   v2 görselleri içeri alınmadı. Testler fikstürle: `src/map/fixtures/kaleKapi.ts` (kural `map.kapiKurali` ezmesiyle).
+2. **Game Master anahtarı `kapiGecidi`** (`data/kural-kontrol.json`, `surum: 128`; görevdeki `kaleKapiGecidi` adı yerine harita
+   kuralının kimliğiyle aynı: anahtar sistemi kural kimliğine bakar). Kapalıyken kapı kuralı yok.
+3. **Kademeler sırayla:** 1 köprü kalkık + 2 zincir → 2 köprü inik, kepenk inik → 3 kepenk kalkık, kapı kilitli → 4 açık. Olay
+   `gate_stage_changed`; durum `map.kapiGecidi` (reducer; ilk olaydan önce kuraldan/nesnelerden). Game Master `gate_gm_open`
+   (`to` ile birden fazla) sessiz açar; köprüyü tutma zarı atılmaz.
+4. **Zincir:** AC 15 / 15 HP, yalnız slashing, fire, lightning, cold hasar alır (`yalnizHasar`), mevcut `attack_object` ve alan
+   hasarı yolundan. Biri kopunca köprü eğilir (nesne `tipped`, `bridge: tilted`), ikisi kopunca düşer. Köprü inince zincire, kepenk
+   inikken kapıya saldırılmaz; kepenk ve asma köprü hiç saldırılmaz (`saldirilmaz`; ⚠ varsayım: kepenk yalnız kaldırılır).
+5. **Köprüyü tutma:** `bridge_catch` (eylemsiz, sıra dışında da; köprü altı altıgende, en çok 3). Düşüşte tek adımda: zinciri
+   kıran hariç her tutan d20 + Athletics atar; toplam ≥ 15 hasarsız, altında (15 − toplam) d6 ezilme (toplam ≤ 0 → 15d6; üst sınır
+   yok). ⚠ Bölüşme yorumu: her tutan **kendi** zarını atar, kendi hasarı tutan sayısına bölünür, yukarı yuvarlanır
+   (`tutma.bolusme: kendi-bolu-sayi`). Tutan varsa sessiz, yoksa gürültü. Köprü altıgenleri `tile_changed` ile `p` olur (nesne zemini
+   suyu yürünür yapamadığı için zemin değişir).
+6. **Kepenk:** `gate_lift` (eylem, bitişik, kademe 2). d20 + Athletics **toplamı** (ham zar değil): ≤ 10 kalkmaz (aynı savaşçı bir
+   sonraki turda yeniden dener: tur başına bir deneme), 11–15 kalkar + gürültü, 16+ sessiz kalkar. Olay `gate_roll`.
+7. **Kapı:** Game Master düğmesi (sessiz), kilit açma `gate_pick` (eylem, bitişik, kademe 3; TE99 kilit açmanın aynısı: Thieves'
+   Tools yetkinliği şart, DEX + yeterlilik, Sleight of Hand yetkinliğinde avantaj, Reliable Talent; DC 15 ya da kapının `lockDc`'si),
+   3 başarısızlıkta kilit bozulur (`lockBroken`; bozulma gürültü değil, kapı artık yalnız kırılır) ya da kırma (silah/büyü hasarı,
+   SRD büyük demir kapı AC 19 / 27 HP, mevcut `gate` türüyle aynı): kırma her zaman gürültü. Kapı için Strength kullanılmaz.
+8. **Gürültü (`gate_noise`, savaşta bir kez):** gizlenmiş parti üyeleri görünür (`revealed`), bütün uyuyan/habersiz gruplar alarm
+   verir (`alarm.ts`, gerekçe "kapı gürültüsü"), sonraki tur başlarından kapı açılana (kademe 4) dek sur savunması (`gateRoundEvents`,
+   ayakta düşman varken): ⚠ varsayım: savunucular haritada jeton değil, sanal (savaşçı eklenmez); `savunma.ok` 2 savunucu × +4,
+   1d8+2 piercing (kapı bölgesindeki parti üyelerine sırayla), `savunma.yag` kapı önünde 2d10 fire, DEX DC 13 yarı. Değerler ilk
+   sürüm, denge ölçülmedi.
+9. **Yapay zekâ** kapıyı kullanmaz (yalnız savunma davranışı tur başında). Ele geçirilmiş beden kapı eylemlerini yapabilir
+   (`BODY_COMMANDS`).
+10. Kayıt sürümü 36: yeni olaylar `gate_stage_changed`, `gate_roll`, `gate_noise`, `bridge_catchers`; 3–35 yüklenir.
+11. Testler `src/battle/kaleKapi.test.ts`, regresyon `src/sim/kaleKapiRegresyon.test.ts` (kapısız 4 klasik senaryoda 127 = 128).
 
 ## HAVA-ESKI-DUZELT: hava-eski betiği Windows yolu ve idempotentlik (2026-12-06; kural ve kayıt sürümü aynı)
 
