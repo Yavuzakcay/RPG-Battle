@@ -209,7 +209,8 @@ function startOfTurnEvents(c: Combatant, rng: Rng): BattleEvent[] {
     events.push({ type: 'recharge_rolled', actorId: c.id, attackIndex: index, d6, recharged: d6 >= need });
   }
   if (c.regeneration > 0 && (c.hp > 0 || c.regenPending)) {
-    if (c.regenBlocked) {
+    // GEM-TAM Faz 2 (134): Omega kilidi (`noRegen`) yenilenmeyi engeller.
+    if (c.regenBlocked || c.effects?.some((e) => e.noRegen)) {
       events.push({ type: 'regeneration', actorId: c.id, amount: 0, blocked: true, died: c.hp <= 0, hpAfter: c.hp });
     } else {
       // Canı doluysa yenilenecek bir şey yok: olay (ve günlük satırı) üretilmez.

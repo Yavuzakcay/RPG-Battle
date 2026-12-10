@@ -177,5 +177,9 @@
    "bitkinlikEk": 1,
    "yavruYalnizUzun": true
   }
+ },
+ "kilit": {
+  "_aciklama": "Omega Attribute 20 (134+, kullanıcı kararı 2026-12-10): düşen rakipten 25 geçici can menzili 30 ft (132–133: 60 ft); kilit yalnız yenilenme türü süregelen iyileşmeyi engeller (noRegen), anlık iyileştirme serbest.",
+  "dusenMenzilFt": 30
  }
 }

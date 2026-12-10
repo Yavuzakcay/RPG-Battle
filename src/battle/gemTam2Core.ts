@@ -21,6 +21,7 @@ interface Veri {
   dalga: { yaricapFt: number[]; itmeFt: number[]; pay: number; recharge: number; suTur: number };
   yut: { boyut: Array<string | null>; zar: Array<string | null>; kusmaOran: number };
   yoldas: Record<GemHat5, Record<string, unknown>>;
+  kilit: { dusenMenzilFt: number };
 }
 export const GEM2 = data as unknown as Veri;
 

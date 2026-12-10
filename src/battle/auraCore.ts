@@ -250,7 +250,7 @@ function fireAura(state: BattleState, owner: Combatant, spec: AuraSpec, v: Comba
     }
     if (e.kind === 'tempHp' && (!e.belowHalf || v.hp < v.maxHp / 2) && e.amount > (v.tempHp ?? 0)) out.push({ type: 'temp_hp', targetId: v.id, amount: e.amount, label: spec.name });
     // KANCA-122 (122+): iyileştiren aura (eksik canı olan, ölmemiş yaratık).
-    if (e.kind === 'heal' && kanca122On(state) && v.life !== 'dead' && v.hp < v.maxHp) {
+    if (e.kind === 'heal' && kanca122On(state) && v.life !== 'dead' && v.hp < v.maxHp && !v.effects?.some((x) => x.noRegen)) {
       const now = Math.max(0, v.hp);
       const amount = Math.max(0, Math.min(healRoll(state, v, e.dice, rng, owner.id), v.maxHp - now));
       if (amount > 0) out.push({ type: 'healed', actorId: owner.id, targetId: v.id, label: spec.name, amount, targetHpAfter: now + amount });

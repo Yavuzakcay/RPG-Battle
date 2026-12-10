@@ -48,7 +48,7 @@ Faz 2 açık sorular (⚠): 7. Frozen Dread süresi bir tur (Gamma'nın sonraki 
 ## Açık sorular (kullanıcı kararı bekleyen yorumlar, ⚠)
 
 1. "Far Realm yaratıkları" = SRD Aberration türü.
-2. Omega "yenilenme kilidi" = savaş boyu iyileşme engeli (düşen oyuncu iyileştirmeyle kaldırılamaz). Yalnız Regeneration mı kastedildi?
+2. Omega "yenilenme kilidi" = savaş boyu iyileşme engeli (düşen oyuncu iyileştirmeyle kaldırılamaz). Yalnız Regeneration mı kastedildi? **Karar (2026-12-10):** yalnız Regeneration türü süregelen iyileşme (`noRegen`), menzil 30 ft (134+); anlık iyileştirme serbest. Alfa/Gamma 60 ft ayrı karar bekliyor.
 3. Gamma bağı "yerçekimi kaldırma" = binicinin düşme hasarı yok.
 4. Alfa bağı "tepkiyle müttefik saldırısı" = binicinin yakın dövüş isabetinde Alfa'nın tepkiyle Bite'ı.
 5. Toprak Bükme batak çamura girer (kaynak: su, derin su, boşluk yasak).

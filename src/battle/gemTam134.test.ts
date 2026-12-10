@@ -8,6 +8,9 @@ import { combatantFromMonster, startBattle } from './create';
 import { applyEvents } from './reduce';
 import { gemBreathEvents } from './gemTam2Breath';
 import { GEM2, gemKademe, gemNefes, gemStormVeilOn } from './gemTam2Core';
+import { gemKilitId, omegaFallenEvents } from './gemTam';
+import { effectTurnStartEvents } from './effects';
+import { damageEffects } from './damage-effects';
 import { frozenDreadEvents, korkuBagisikId, korkuId, omegaSwallowEvents } from './gemTam2';
 import { GEM_TAM2_VERSION } from './gemTam2Surum';
 import { incomingOf } from './hexResolver';
@@ -131,5 +134,41 @@ describe('GEM-TAM Faz 2: Tidal Surge ve Swallow', () => {
     expect(omegaSwallowEvents(s, [{ ...bite, targetId: 'B' } as BattleEvent])).toEqual([]);
     expect(omegaSwallowEvents(arena('omeglet', [foe('A', 4, { size: 'S' })]), [bite])).toEqual([]);
     expect(omegaSwallowEvents(arena('omegyr', [foe('A', 4, { size: 'S' })], 132), [bite])).toEqual([]);
+  });
+});
+
+describe('GEM-TAM Faz 2: Omega Attribute 20 kilidi (kullanıcı kararı 2026-12-10)', () => {
+  const fall = (v: number) => {
+    const before = arena('omegadrake', [foe('A', 5), foe('B', 10)], v, { col: 0, row: 3 });
+    const after = { ...before, combatants: { ...before.combatants, A: { ...C(before, 'A'), hp: 0 }, B: { ...C(before, 'B'), hp: 0 } } };
+    return { after, ev: omegaFallenEvents(before, after) };
+  };
+  it('menzil 30 ft (25 ft içeride, 50 ft dışarıda); 132–133 eski 60 ft ve noHeal', () => {
+    const { ev } = fall(V);
+    expect(ev).toEqual([{ type: 'temp_hp', targetId: 'D', amount: 25, label: 'Attribute 20 Lock' },
+      { type: 'effect_added', targetId: 'A', effect: expect.objectContaining({ id: gemKilitId('D'), noRegen: true }) }]);
+    expect(ev.some((e) => e.type === 'effect_added' && e.effect.noHeal)).toBe(false);
+    const old = fall(V - 1).ev;
+    expect(old.filter((e) => e.type === 'effect_added').map((e) => e.type === 'effect_added' && e.targetId)).toEqual(['A', 'B']);
+    expect(old.every((e) => e.type !== 'effect_added' || e.effect.noHeal)).toBe(true);
+  });
+  it('kilitli rakip: Ring of Regeneration ve Regenerate tur başı yenilenmesi işlemez, canavar Regeneration ayağa kaldırmaz', () => {
+    const { after, ev } = fall(V);
+    const regen = (s: BattleState) => ({ ...s, combatants: { ...s.combatants, A: { ...C(s, 'A'), hp: 5, effects: [...(C(s, 'A').effects ?? []),
+      { id: 'ring', name: 'Ring of Regeneration', sourceId: 'A', regen: 1 }, { id: 'rg', name: 'Regenerate', sourceId: 'A', regen: 1 }] } } });
+    const free = regen(after), locked = regen(applyEvents(after, ev));
+    expect(effectTurnStartEvents(free, 'A', scripted()).events.filter((e) => e.type === 'healed')).toHaveLength(2);
+    expect(effectTurnStartEvents(locked, 'A', scripted()).events.filter((e) => e.type === 'healed')).toHaveLength(0);
+    const troll = { ...C(locked, 'A'), regeneration: 10 } as Combatant;
+    expect(damageEffects(troll, 50, 'slashing', false, scripted()).effects.some((e) => e.kind === 'regen_pending')).toBe(false);
+    expect(damageEffects({ ...troll, effects: [] }, 50, 'slashing', false, scripted()).effects.some((e) => e.kind === 'regen_pending')).toBe(true);
+  });
+  it('anlık iyileştirme serbest: iksir ve Healing Word kilitli rakibi kaldırır', () => {
+    const { after, ev } = fall(V);
+    const s = applyEvents(after, ev);
+    for (const label of ['Potion of Healing', 'Healing Word']) {
+      const h = applyEvents(s, [{ type: 'healed', actorId: 'B', targetId: 'A', label, amount: 7, targetHpAfter: 7 }]);
+      expect(C(h, 'A').hp).toBe(7);
+    }
   });
 });

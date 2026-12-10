@@ -445,6 +445,8 @@ export interface ActiveEffect {
     /** Görev WS92 (92+): yutarken yutanın biçimi (Wild Shape/Polymorph canavar kimliği); biçim değişince yutulan çıkar. */
     form?: string };
   noHeal?: boolean;
+  /** Görev GEM-TAM Faz 2 (134, Omega Attribute 20 kilidi): yalnız yenilenme türü süregelen iyileşme alınmaz (canavar Regeneration, etki `regen`, tur başı iyileştiren aura); anlık iyileştirme serbest. */
+  noRegen?: boolean;
   /** Kuyruk 19 (Corrosive Form): silah başına birikmiş saldırı cezası. */
   corroded?: Record<string, number>;
   /** Kuyruk 19 (görev 3): Globe of Invulnerability (sınır büyü seviyesi, yarıçap ft), Antimagic Field (yarıçap ft), Mind Blank (hasar bağışıklığı). */

@@ -11,6 +11,13 @@ yapraklardan: `turnHooks.ts`). Kaynak `KATALOG-F2-OZELLIKLER.md` §6, `TAS-EJDER
 - **132 ve altı aynen:** imza adları veride yeni (`eskiAdlar` eski adla açar: saldırı ekleri ve katalog `ekler`), 132 ve altında
   kurulan savaşçının nefesi eski adla ve Tidal Surge'süz (`gemTam2Monster`, `create.ts`). Regresyon `src/sim/gemTamRegresyon.test.ts`:
   131 altını (Faz 1) ve 132 altını (`gemTam132-altin.json`, Faz 2 öncesi birlesik ağacından) aynı.
+- **Omega Attribute 20 düzeltmesi (kullanıcı kararı 2026-12-10, 134+):** düşen rakipten 25 geçici can menzili 60 ft → 30 ft
+  (Yetişkin ve Kadim; `data/gem-tam2.json` `kilit.dusenMenzilFt`). "Yenilenme kilidi" yalnız REGENERATION türü süregelen iyileşme:
+  kilit etkisi `noRegen` (eski `noHeal` değil); engellenen yollar canavar Regeneration'ı (tur başı yenilenme ve 0 HP'den kalkma,
+  `commands.ts`, `damage-effects.ts`), süren etkinin `regen`'i (Ring of Regeneration; Regenerate savaşta yapılırsa aynı alanla) ve
+  tur başı iyileştiren aura (`auraCore.ts` `heal`). Anlık iyileştirmeler engellenmez: iksir, Healing Word, Cure Wounds, Lay On Hands,
+  Hit Die, Second Wind. 132–133 savaşları eski davranış (60 ft + `noHeal`; 132 altını aynı). Alfa AC +2 ve Gamma ışınlanma engelinin
+  60 ft menzili değişmedi (ayrı karar bekliyor). Testler `src/battle/gemTam134.test.ts`.
 - **G. İmza nefesi:** eylem adı = imza adı (Alfa Blue Lightning, Omega Crimson Smoke, Delta Jade Beam, Sigma Rainbow Burst, Gamma
   Violet Soundwave); ayrı Püskürtme eylemi yok. Hasar türü, koni, DC ve zar aynı (hasar kademeden bağımsız, başarıda yarı). Ekler
   nefesin değdiği herkese (kurtarmayı başarsa da) kurtarma toplamına göre: ≥ 15 yok, 10–14 ×1, < 10 ×2. Birleştirme: var olan ekler
