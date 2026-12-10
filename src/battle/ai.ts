@@ -73,7 +73,7 @@ import { jumpTargets, lavaOver } from './jumprisk';
 import { sleepingDragon, turnKey, wakeRule, wakesDragon } from './dragon';
 import { currentActorId, isTargetable } from './common';
 import { canSee, hasDarkness, isRiskyHex, perceivedLevel, ruleOf, stuckInBog } from './maprules';
-import { DANCE_LINK_HEXES, isCombined } from './danceLights';
+import { danceLinked, isCombined } from './danceLights';
 import { masteryMechanic } from '../rules/mastery';
 import { heightOf } from './cover';
 import { heightAt, heightCombatRule, katmanOn } from './heights';
@@ -104,7 +104,7 @@ import { objectAttackCommand, objectRisk } from './objects';
 import { goalStatus, leafGoals } from './goals';
 import { ALARM, notices as noticesHero, patrolOf } from './alarm';
 import { hideCheck } from './stealth';
-import { OBJECTS, OBJECT_DATA } from './objectData';
+import { OBJECTS, kegRadius } from './objectData';
 import { houseRule } from './houseRules';
 import { STEAM_PENALTY, isWater, surfaceRisk, surfacesReact } from './surfaces';
 import { reactionHurtsSide } from './hexResolver';
@@ -581,7 +581,7 @@ function whirlpoolCommand(state: BattleState, actor: Combatant, foes: Combatant[
   if (!sp) return null;
   const level = actor.spellSlots.findIndex((n, i) => n > 0 && i + 1 >= sp.level) + 1;
   if (level <= 0) return null;
-  const { radius } = whirlpoolSize(sp, level);
+  const { radius } = whirlpoolSize(sp, level, state);
   const size = { cols: state.map.tiles[0]?.length ?? 0, rows: state.map.tiles.length };
   let best: { cmd: Command; n: number } | null = null;
   for (const f of foes) {
@@ -597,17 +597,18 @@ function whirlpoolCommand(state: BattleState, actor: Combatant, foes: Combatant[
 }
 
 /** Kuyruk K67b: ışık kuralı verisi (`data/yz-roller.json` `isikBuyuleri`). */
-const LIGHT_AI = aiRoles.isikBuyuleri as { sira: string[]; uzaklik: number };
+const LIGHT_AI = aiRoles.isikBuyuleri as { sira: string[]; uzaklikFt: number };
 
-/** Görmeyen dost–düşman çiftleri (ağırlıklı): `uzaklik` içinde dostun gördüğü seviye karanlıksa 2 (görmez), loşsa 1 (Algı −5). */
+/** Görmeyen dost–düşman çiftleri (ağırlıklı): `uzaklikFt` içinde dostun gördüğü seviye karanlıksa 2 (görmez), loşsa 1 (Algı −5). */
 function blindPairs(state: BattleState, allyIds: string[], side: Combatant['side']): number {
   const foes = Object.values(state.combatants).filter((c) => c.side !== side && !c.civilian && c.pos && c.hp > 0 && !c.offFloor);
   let n = 0;
+  const far = hexesWithin(LIGHT_AI.uzaklikFt, state);
   for (const id of allyIds) {
     const a = state.combatants[id];
     if (!a?.pos || a.hp <= 0) continue;
     for (const f of foes) {
-      if (distance(a.pos, f.pos as Offset) > LIGHT_AI.uzaklik) continue;
+      if (distance(a.pos, f.pos as Offset) > far) continue;
       const lv = perceivedLevel(state, a, f.pos as Offset);
       n += lv === 'dark' ? 2 : lv === 'dim' ? 1 : 0;
     }
@@ -651,7 +652,7 @@ function lightCommand(state: BattleState, actor: Combatant, allies: Combatant[])
       if (m.lightPoints) {
         // Dancing Lights: en yakın düşmandan başlayarak her biri seçilmiş bir ışığın 20 ft içinde, en çok N düşmanın üstü.
         const pts: Offset[] = [first];
-        for (const p of inRange.slice(1)) if (pts.length < m.lightPoints && pts.some((q) => distance(q, p) <= DANCE_LINK_HEXES) && !pts.some((q) => q.col === p.col && q.row === p.row)) pts.push(p);
+        for (const p of inRange.slice(1)) if (pts.length < m.lightPoints && pts.some((q) => danceLinked(q, p, state)) && !pts.some((q) => q.col === p.col && q.row === p.row)) pts.push(p);
         cmds.push({ type: 'cast_spell', actorId: actor.id, spellName: s.name, targetHex: first, targetHexes: pts });
       } else cmds.push({ type: 'cast_spell', actorId: actor.id, spellName: s.name, targetHex: first });
     } else cmds.push({ type: 'cast_spell', actorId: actor.id, spellName: s.name, targetId: actor.id });
@@ -689,7 +690,7 @@ function lightMoveCommand(state: BattleState, actor: Combatant, allies: Combatan
   const pts: Offset[] = [first];
   const key = (q: Offset) => `${q.col},${q.row}`;
   if (!isCombined(z)) {
-    for (const p of inRange.slice(1)) if (pts.length < Math.min(count, m.lightPoints ?? 4) && pts.some((q) => distance(q, p) <= DANCE_LINK_HEXES) && !pts.some((q) => key(q) === key(p))) pts.push(p);
+    for (const p of inRange.slice(1)) if (pts.length < Math.min(count, m.lightPoints ?? 4) && pts.some((q) => danceLinked(q, p, state)) && !pts.some((q) => key(q) === key(p))) pts.push(p);
     for (const p of neighbors(first, { cols: state.map.tiles[0]?.length ?? 0, rows: state.map.tiles.length })) if (pts.length < count && !pts.some((q) => key(q) === key(p))) pts.push(p);
   }
   const tries: Command[] = [
@@ -2653,7 +2654,7 @@ function enemyObjective(state: BattleState, actor: Combatant, canAct: boolean): 
 function enemyKeg(state: BattleState, actor: Combatant): Command | null {
   const objs = state.map?.objects;
   if (actor.side !== 'enemies' || actor.civilian || actor.summon || !actor.pos || !objs?.length || !houseRule(state, 'barutPatlama')) return null;
-  const r = OBJECT_DATA.keg.radiusHexes;
+  const r = kegRadius(state);
   for (const ob of objs) {
     if (!OBJECTS[ob.kind]?.explodes || ob.carriedBy || ob.hp <= 0) continue;
     const inBlast = (c: Combatant) => !!c.pos && c.hp > 0 && distance(c.pos, ob.at) <= r;
@@ -2968,11 +2969,12 @@ function perchCommand(state: BattleState, actor: Combatant, now: Command | null,
   if (flier) {
     const size = { cols: state.map.tiles[0]?.length ?? 0, rows: state.map.tiles.length };
     const near: Array<{ h: Offset; top: number; d: number }> = [];
-    for (let row = Math.max(0, pos.row - K73A.surMesafe); row <= Math.min(size.rows - 1, pos.row + K73A.surMesafe); row++) {
-      for (let col = Math.max(0, pos.col - K73A.surMesafe); col <= Math.min(size.cols - 1, pos.col + K73A.surMesafe); col++) {
+    const surMesafe = hexesWithin(K73A.surMesafeFt, state);
+    for (let row = Math.max(0, pos.row - surMesafe); row <= Math.min(size.rows - 1, pos.row + surMesafe); row++) {
+      for (let col = Math.max(0, pos.col - surMesafe); col <= Math.min(size.cols - 1, pos.col + surMesafe); col++) {
         const h = { col, row };
         const d = distance(pos, h);
-        const top = d <= K73A.surMesafe ? surTop(state, h) : null;
+        const top = d <= surMesafe ? surTop(state, h) : null;
         if (top !== null && top <= altitudeCapFt(state, actor)) near.push({ h, top, d });
       }
     }
@@ -3056,12 +3058,12 @@ const hasRangedOption = (c: Combatant): boolean => c.weaponOptions.some((o) => o
 
 /**
  * Kuyruk K73e (sürüm 65+): yüzeydeki yaratığa menzilli tehdit: suyun dışında (`inWater` değil), menzilli saldırısı olan,
- * `tehditMenzil` altıgen içinde bir düşman.
+ * `tehditMenzilFt` içinde bir düşman.
  */
 function rangedThreat(state: BattleState, actor: Combatant): boolean {
   if (!actor.pos) return false;
   const pos = actor.pos;
-  return foesOf(state, actor).some((f) => f.pos && !inWater(state, f) && hasRangedOption(f) && distance(f.pos, pos) <= K73E.tehditMenzil);
+  return foesOf(state, actor).some((f) => f.pos && !inWater(state, f) && hasRangedOption(f) && withinFt(distance(f.pos, pos), K73E.tehditMenzilFt, state));
 }
 
 /** Yer altını sezebilen (tremorsense ya da kazma hızı) düşman var mı. */
