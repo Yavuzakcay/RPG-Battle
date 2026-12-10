@@ -11,6 +11,7 @@ import { getProgression, items } from '../../data';
 import { findSubclass } from '../../rules/subclasses';
 import { ILKELLER, kullanimKaynak, paketKaynakId } from '../../content/ilkelSema';
 import { KATALOG110_VERSION } from '../katalog110Surum';
+import { YAKINDA_VERSION } from '../yakindaSurum';
 import type { CharacterSheet } from '../../rules/stats';
 
 export type Ilkel = Record<string, unknown> & { tur: string };
@@ -92,7 +93,8 @@ export function itemBag(names: string[], /** GECE-KATALOG-KALAN: savaşın kural
   const resources: Record<string, number> = {};
   for (const n of names) {
     const it = items.find((i) => i.name === n) as ({ id: string; name: string; paket?: { ilkeller?: Ilkel[]; yaratiklar?: Array<Record<string, unknown>>; s110?: { ilkeller: Ilkel[] };
-      s113?: { ilkeller?: Ilkel[]; ozellikler?: Array<{ id: string; ad: string; ilkeller: Ilkel[] }> }; s114?: { ilkeller?: Ilkel[] }; s119?: { ilkeller?: Ilkel[] }; s122?: { ilkeller?: Ilkel[] } } } | undefined);
+      s113?: { ilkeller?: Ilkel[]; ozellikler?: Array<{ id: string; ad: string; ilkeller: Ilkel[] }> }; s114?: { ilkeller?: Ilkel[] }; s119?: { ilkeller?: Ilkel[] }; s122?: { ilkeller?: Ilkel[] };
+      s136?: { ozellikler?: Array<{ id: string; ad: string; ilkeller: Ilkel[]; bag?: 'yok' | 'silahsiz' }> } } } | undefined);
     // GECE-KATALOG-KALAN (kural sürümü 110): katalog kanca listesinin 2. turu `paket.s110` (109 ve altında yüklenmez).
     // Görev BOSS-ESYA-KANCA (113): `paket.s113` (ilkeller eşyanın özelliğine; `ozellikler` ayrı düğmeli özellikler, kaynaklar ortak).
     const s113 = ruleVersion >= BOSS_ESYA113_VERSION ? it?.paket?.s113 : undefined;
@@ -103,7 +105,10 @@ export function itemBag(names: string[], /** GECE-KATALOG-KALAN: savaşın kural
     // Görev KANCA-122 D (122): `paket.s122` (KESIM-VE-EKLEME silahlarının A alanlarıyla bağlanan güçleri; 121 ve altında yüklenmez).
     const s122 = ruleVersion >= KANCA122_VERSION ? it?.paket?.s122?.ilkeller ?? [] : [];
     const all = [...(it?.paket?.ilkeller ?? []), ...(ruleVersion >= KATALOG110_VERSION ? it?.paket?.s110?.ilkeller ?? [] : []), ...(s113?.ilkeller ?? []), ...s114, ...s119, ...s122];
-    if (!it || (!all.length && !s113?.ozellikler?.length)) continue;
+    // Görev YAKINDA-SIFIR (136): katalog eşya güçleri `paket.s136.ozellikler` (güç başına ayrı özellik; kaynak kimlikleri eşyaya
+    // öneklenir, yük `pk-esya-<eşya>-<id>` dinlenmede `itemCharges.ts` kuralıyla). 135 ve altında yüklenmez.
+    const s136 = ruleVersion >= YAKINDA_VERSION ? it?.paket?.s136?.ozellikler ?? [] : [];
+    if (!it || (!all.length && !s113?.ozellikler?.length && !s136.length)) continue;
     const ref = (id: string) => `${it.id}-${id}`;
     for (const y of it.paket?.yaratiklar ?? []) yaratiklar[ref(y.id as string)] = { ...y, id: ref(y.id as string) };
     const ilkeller = all.filter((p) => !!ILKELLER[p.tur]).map((p) => {
@@ -128,6 +133,30 @@ export function itemBag(names: string[], /** GECE-KATALOG-KALAN: savaşın kural
       });
       ozellikler.push({ key: `esya:${it.id}/${o.id}`, ad: o.ad, ilkeller: list, ...bound });
     }
+    // Yalnız s136'da tanımlı kaynaklar öneklenir; başka katmanın kaynağına (taban `paket.ilkeller`) başvuru olduğu gibi kalır.
+    const own136 = new Set(s136.flatMap((o) => o.ilkeller.filter((p) => p.tur === 'kaynak' && typeof p.id === 'string').map((p) => p.id as string)));
+    for (const o of s136) {
+      const g = (id: string) => (own136.has(id) ? `${it.id}.${id}` : id);
+      const list = o.ilkeller.filter((p) => !!ILKELLER[p.tur]).map((p) => {
+        const q: Ilkel = { ...p };
+        if (q.tur === 'kaynak' && typeof q.id === 'string') {
+          const key = `pk-esya-${it.id}-${q.id}`;
+          kaynaklar[g(q.id)] = key;
+          // Depo kaynağı (`yenilenme: depo`) savaş başında boş; olaylarla dolar (`kaynakYenile`), karaktere yazılmaz.
+          resources[key] = q.yenilenme === 'depo' ? 0 : typeof q.sayi === 'number' ? q.sayi : 1;
+          q.id = g(q.id);
+        }
+        const k = q.kaynak as { id?: string } | undefined;
+        if (k && typeof k.id === 'string') q.kaynak = { ...k, id: g(k.id) };
+        const y = q.yenile as { id?: string } | undefined;
+        if (y && typeof y.id === 'string') q.yenile = { ...y, id: g(y.id) };
+        if (typeof q.yaratik === 'string') q.yaratik = ref(q.yaratik);
+        return q;
+      });
+      // Silah bağı: `bag: yok` bağsız (her saldırı/büyü), `silahsiz` yalnız Unarmed Strike; yoksa eşyanın silahı.
+      const bag136 = o.bag === 'yok' ? {} : o.bag === 'silahsiz' && silah !== undefined ? { silah: 'unarmed-strike' } : bound;
+      if (list.length) ozellikler.push({ key: `esya:${it.id}/${o.id}`, ad: o.ad, ilkeller: list, ...bag136 });
+    }
   }
   if (!ozellikler.length) return undefined;
   return { bag: { altSinif: 'esya', ozellikler, ...(Object.keys(yaratiklar).length ? { yaratiklar } : {}), ...(Object.keys(kaynaklar).length ? { kaynaklar } : {}) }, resources };
@@ -137,4 +166,36 @@ export function itemBag(names: string[], /** GECE-KATALOG-KALAN: savaşın kural
 export function mergeBags(a: PaketBag | undefined, b: PaketBag): PaketBag {
   if (!a) return b;
   return { ...a, ozellikler: [...a.ozellikler, ...b.ozellikler], yaratiklar: { ...a.yaratiklar, ...b.yaratiklar }, kaynaklar: { ...a.kaynaklar, ...b.kaynaklar } };
+}
+
+/**
+ * Görev YAKINDA-SIFIR (136): eşya güçlerinin savaşçı kurulumunda yazılan sabit ekleri: büyü DC'si ve büyü saldırısı (`buyuGucu`),
+ * beceri bonusu ve avantajı (`beceriBonusu`). Yalnız koşulsuz pasif ilkeller; çağıran 136+ savaşta uygular (`create.ts`).
+ */
+export function itemStat136(bag: PaketBag | undefined): { dc: number; atk: number; skills: Record<string, number>; adv: string[] } {
+  const out = { dc: 0, atk: 0, skills: {} as Record<string, number>, adv: [] as string[] };
+  for (const f of bag?.ozellikler ?? []) for (const p of f.ilkeller) {
+    if (p.kosul || (p.tetik !== undefined && p.tetik !== 'pasif')) continue;
+    if (p.tur === 'buyuGucu') { out.dc += typeof p.dcBonusu === 'number' ? p.dcBonusu : 0; out.atk += typeof p.saldiriBonusu === 'number' ? p.saldiriBonusu : 0; }
+    if (p.tur === 'beceriBonusu') {
+      const list = String(p.beceriler ?? '').split(',').map((x) => x.trim()).filter(Boolean);
+      for (const sk of list) {
+        if (typeof p.miktar === 'number') out.skills[sk] = (out.skills[sk] ?? 0) + p.miktar;
+        if (p.avantaj === true && !out.adv.includes(sk)) out.adv.push(sk);
+      }
+    }
+  }
+  return out;
+}
+
+/** Görev YAKINDA-SIFIR (136): eşya silahının özellik değişimi (`silahOzelligi`): yetenek seçimi, hasar türü, Heavy yok, erişim. */
+export interface WeaponProps136 { yetenek?: string; hasarTuru?: string; agirYok?: boolean; erisimFt?: number }
+export function weaponProps136(bag: PaketBag | undefined): Array<{ silah: string | null | undefined; props: WeaponProps136 }> {
+  const out: Array<{ silah: string | null | undefined; props: WeaponProps136 }> = [];
+  for (const f of bag?.ozellikler ?? []) for (const p of f.ilkeller) {
+    if (p.tur !== 'silahOzelligi') continue;
+    out.push({ silah: f.silah, props: { ...(typeof p.yetenek === 'string' ? { yetenek: p.yetenek } : {}), ...(typeof p.hasarTuru === 'string' ? { hasarTuru: p.hasarTuru } : {}),
+      ...(p.agirYok === true ? { agirYok: true } : {}), ...(typeof p.erisimFt === 'number' ? { erisimFt: p.erisimFt } : {}) } });
+  }
+  return out;
 }

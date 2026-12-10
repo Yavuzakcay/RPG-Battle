@@ -134,6 +134,12 @@ export interface ActiveEffect {
   pkVertigo?: { key: string; i: number; face: number; free?: boolean };
   illusionZone?: string;
   suppressed?: Array<{ condition: string; timer?: ConditionTimer; round?: number; by?: string }>;
+  /** Görev YAKINDA-SIFIR (136, paket `sonrakiIsabet`): sonraki isabete ek hasar (harcanınca biter), istenirse saldırılara avantaj. */
+  p136Next?: { dice?: string; type?: string; attack?: string; targetId?: string; adv?: boolean };
+  /** Görev YAKINDA-SIFIR (136): saldırı zarı eklentisi (paket `sonrakiIsabet.bonus`; `p136hook.ts` `attackMods136`). */
+  attackBonus136?: number;
+  /** Görev YAKINDA-SIFIR (136, paket `surekliHasar.iyilesinceBiter`): taşıyıcı iyileşince biter (kanama). */
+  endsOnHeal?: boolean;
   ongoing?: { dice: string; type: string; save: Ability; dc: number; noSave?: boolean;
     /** Görev TE99 (99+, SRD 5.2.1 s. 178 Burning): tur başı save yok; eylemle Prone olup söndürülür (`escape` komutu). */
     extinguish?: boolean };
@@ -311,6 +317,8 @@ export interface ActiveEffect {
   /** Görev K9c: tırmanma hızı (Spider Climb; yükseklik maliyeti yok), büyülü zıplama menzili ft (Jump; turda bir). */
   climb?: boolean;
   jumpFt?: number;
+  /** Görev YAKINDA-SIFIR (136 verisi): uzun ve yüksek atlama mesafesine eklenen ft (paket `hiz.ziplamaFt`). */
+  jumpPlus136?: number;
   /** Görev WS92 (92+): canavar atlama özelliği (Standing Leap, Running Leap, Jumper): uzun atlama en az `long` ft (`running`: yalnız koşarak), yerinde yüksek atlama `high` ft, mesafe DEX skoruyla (`dex`). */
   leap?: { long?: number; high?: number; running?: boolean; dex?: boolean };
   /** Kuyruk 19: Compulsion: tur başında bu yönde (AXIAL_DIRECTIONS indeksi; yoksa büyücüden uzağa) yürür. */
@@ -369,6 +377,8 @@ export interface ActiveEffect {
   attackDis?: { melee?: boolean; single?: boolean; str?: boolean; /** Görev SAKATLIK-S1: yalnız menzilli saldırı (bulanık görüş). */ ranged?: boolean; /** Görev TE99 (99+): yalnız STR/DEX'li saldırı (eğitimsiz zırh; SRD 5.2.1 s. 92). */ strDex?: boolean };
   /** Görev K9d: büyü yapılamaz (eğitimsiz zırh; SRD 5.2.1 Armor Training). */
   noCast?: boolean;
+  /** Görev YAKINDA-SIFIR (136): susturuldu: sözlü (V) bileşenli büyü yapılamaz (eşya gücü `zarEtkisi.susturur`). */
+  muted?: boolean;
   /** Görev CLERIC: Sanctuary (hedef alan düşman WIS save; başarısızsa saldırı/büyü boşa), Warding Bond (alınan hasar `bondTo`'ya da). */
   sanctuary?: { dc: number };
   /** Görev P7: ek paket büyülü vuruş (`kendi`: sahibinin saldırıları, `cagrilanlar`: çağırdıkları); büyüsüz direnç aşılır. */
@@ -1006,7 +1016,7 @@ export interface Combatant {
   /** Kuyruk 19 (SRD denetimi): eşya isabet ekleri, yüklü büyülerin DC/saldırısı (kaynak → değer), yalnızca eşyadan bilinen büyüler. */
   itemHits?: Array<{ label: string; dice: string; type: string; vs?: string[]; ranged?: boolean; melee?: boolean; critOnly?: boolean; /** Görev TE99 */ ammo?: boolean; weaponId?: string; replaceType?: boolean; /** Görev KARAR104 (A10) */ bound?: string | null; /** KANCA-122 */ forceType?: string;
     /** Görev BOSS-ESYA-KANCA (113): turda bir (`traitTurns` anahtarı) ve seçilebilir türler (Hükümdar Vuruşu: kaynaşmış taşların türleri). */ turdaBir?: string; secim?: string[] }>;
-  itemCasts?: Record<string, { dc?: number; attack?: number }>;
+  itemCasts?: Record<string, { dc?: number; attack?: number; mod?: number }>;
   /** Görev BOSS-ATOLYESI (A1, 124+): büyülü eşyanın bağlı olduğu silahlar (silah kimlikleri; büyüsüz silah savunmasını aşar). */
   buyuluSilahlar?: string[];
   itemOnlySpells?: string[];

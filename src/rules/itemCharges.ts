@@ -17,11 +17,16 @@ function itemRules(sheet: Pick<CharacterSheet, 'itemNames'>): Map<string, { max:
     const it = itemList.find((i) => i.name === name);
     if (!it) continue;
     if (it.spells?.length) out.set(`item:${it.id}`, { max: it.charges ?? 1, rule: it.recharge ? { long: it.recharge } : {} });
-    for (const q of it.paket?.ilkeller ?? []) {
+    // Görev YAKINDA-SIFIR (136): katalog güçlerinin kaynakları (`paket.s136`); `uzunZar` uzun dinlenmede zarla dolum.
+    const s136 = ((it.paket as { s136?: { ozellikler?: Array<{ ilkeller: Array<Record<string, unknown>> }> } } | undefined)?.s136?.ozellikler ?? []).flatMap((o) => o.ilkeller);
+    for (const q of [...(it.paket?.ilkeller ?? []), ...s136]) {
       if (q.tur !== 'kaynak' || typeof q.id !== 'string') continue;
       const y = q.yenilenme;
+      // Görev YAKINDA-SIFIR (136): depo kaynağı savaşa özel (her savaş boş başlar), karakter durumunda tutulmaz.
+      if (y === 'depo') continue;
+      const zar = typeof q.uzunZar === 'string' ? q.uzunZar : undefined;
       out.set(`pk-esya-${it.id}-${q.id}`, { max: typeof q.sayi === 'number' ? q.sayi : 1,
-        rule: y === 'kisa' ? { long: 'all', short: true } : y === 'uzun' ? { long: 'all' } : {} });
+        rule: y === 'kisa' ? { long: zar ?? 'all', short: true } : y === 'uzun' ? { long: zar ?? 'all' } : {} });
     }
   }
   return out;

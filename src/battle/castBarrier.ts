@@ -9,6 +9,8 @@ export function castBarrierKind(state: BattleState, actor: Combatant, spell: Spe
   if (actor.effects?.some((e) => e.noCastForm)) return 'form';
   if (actor.effects?.some((e) => e.noCast)) return 'armor';
   if (!spell.noVerbal && actor.pos && silencedAt(state, actor.pos)) return 'silence';
+  // Görev YAKINDA-SIFIR (136): susturma etkisi (`muted`).
+  if (!spell.noVerbal && actor.effects?.some((e) => e.muted)) return 'silence';
   return null;
 }
 
@@ -17,6 +19,6 @@ export function castBarrier(state: BattleState, actor: Combatant, spell: Spell):
   const kind = castBarrierKind(state, actor, spell);
   if (kind === 'form') return `${actor.effects?.find((e) => e.noCastForm)?.name ?? 'Biçim'}: bu biçimde büyü yapılamaz.`;
   if (kind === 'armor') return `${actor.effects?.find((e) => e.noCast)?.name ?? 'Eğitimsiz zırh'}: büyü yapılamaz.`;
-  if (kind === 'silence') return `${silencedAt(state, actor.pos!)?.name ?? 'Silence'}: sessizlikte sözlü (V) bileşenli büyü yapılamaz.`;
+  if (kind === 'silence') return `${(actor.pos ? silencedAt(state, actor.pos)?.name : undefined) ?? actor.effects?.find((e) => e.muted)?.name ?? 'Silence'}: sessizlikte sözlü (V) bileşenli büyü yapılamaz.`;
   return null;
 }

@@ -40,7 +40,7 @@ import { isIncapacitated, type Height } from '../rules/conditions';
 import type { Offset } from '../rules/hex';
 import { rollD20, rollDie, rollTag, type Rng } from '../rules/dice';
 import type { DiceMode } from '../rules/manualDice';
-import { skillBonus, type Skill } from '../rules/skills';
+import { SKILLS, skillBonus, type Skill } from '../rules/skills';
 import { activeItemNames, armorProficient, deriveStats, raceResistances, type CharacterSheet, type Scores } from '../rules/stats';
 import { armor, getClass, getMonster, getRace, items, spells, weapons, type Lineage, type Monster, type ReactionMechanic } from '../data';
 import { lineageOf, lineageSpells, raceDarkvision } from '../rules/lineage';
@@ -56,7 +56,8 @@ import { celestialFeatures, withCelestial } from './celestial';
 import { withMorale } from './morale';
 import { karadulFeatures, withKaradul } from './karadul';
 import { imzaFeatures, imzaId, isImza, withImza } from './imza';
-import { itemBag, mergeBags, paketBag, type PaketBag } from './paket/bag';
+import { itemBag, itemStat136, mergeBags, paketBag, weaponProps136, type PaketBag, type WeaponProps136 } from './paket/bag';
+import { YAKINDA_VERSION } from './yakindaSurum';
 import { paketInitAdv, withPaket } from './paket/core';
 import { withMonsterTraits } from './monsterTraits';
 import { monsterPhase } from './phase';
@@ -257,7 +258,20 @@ function combatantFromSheet0Items(
   // Görev P7: eşya kancaları (eşyanın paket ilkelleri savaşçının paketine).
   // KANCA-122 (A1b): eşya özelliğine bağlı silah (122+ savaşta isabet ilkelleri yalnız onunla; `featWeaponOk`).
   const ib = itemBag(activeItemNames(sheet), defaultRuleVersion(), (n) => (bindableItem(n) ? boundWeaponId(sheet, n) : undefined));
-  const c = ib ? { ...c0, paket: mergeBags(c0.paket, ib.bag), resources: { ...c0.resources, ...ib.resources } } : c0;
+  const c1 = ib ? { ...c0, paket: mergeBags(c0.paket, ib.bag), resources: { ...c0.resources, ...ib.resources } } : c0;
+  // Görev YAKINDA-SIFIR (136+): eşya güçlerinin büyü DC'si / büyü saldırısı ve beceri ekleri (`buyuGucu`, `beceriBonusu`).
+  const st = defaultRuleVersion() >= YAKINDA_VERSION && ib ? itemStat136(ib.bag) : null;
+  const skills136 = st && Object.keys(st.skills).length
+    ? { ...c1.skills, ...Object.fromEntries(Object.entries(st.skills).filter(([k]) => k in SKILLS).map(([k, n]) => [k, skillBonus(c1, k as Skill) + n])) } : null;
+  const wp = st ? weaponProps136(ib?.bag) : [];
+  const c2 = wp.length ? { ...c1, weaponOptions: c1.weaponOptions.map((o) => withWeaponProps136(o, c1, wp)) } : c1;
+  const c = !st ? c2 : {
+    ...c2,
+    ...(st.dc && c1.spellSaveDc !== null ? { spellSaveDc: c1.spellSaveDc + st.dc } : {}),
+    ...(st.atk && c1.spellAttack !== null ? { spellAttack: c1.spellAttack + st.atk } : {}),
+    ...(skills136 ? { skills: skills136 } : {}),
+    ...(st.adv.length ? { effects: [...(c1.effects ?? []), { id: `pk136-beceri:${opts.id}`, name: 'Eşya', sourceId: opts.id, checkAdvSkill: st.adv.filter((k) => k in SKILLS).map((skill) => ({ skill })) } as ActiveEffect] } : {}),
+  };
   // Görev KARAR104 (A10): silah eşyasının bağlı silahı (yalnız 104+ savaşta kullanılır: `k104Alt`, `k104` işareti).
   const p = itemParts(activeItemNames(sheet), opts.id, (n) => (bindableItem(n) ? boundWeaponId(sheet, n) : undefined));
   // Görev MORA-CUBBE-VE-DENGE 3b (118+): büyü saldırısı ve DC'si ayrı bonus (`bonus.spellAttack`/`spellDc`); en büyüğü geçerli.
@@ -1150,3 +1164,40 @@ function arcanumPicks(sheet: CharacterSheet): string[] {
   return out;
 }
 
+
+/**
+ * Görev YAKINDA-SIFIR (136+): eşya silahının özellik değişimi (`silahOzelligi`; bağlı silahın seçeneklerine, sürüm seçenekleri dahil):
+ * yetenek (Finesse benzeri strDex, strInt, büyü yeteneği ya da sabit), hasar türü, Heavy yok, erişim. Yetenek değişiminde saldırı
+ * bonusu ve hasar sabiti farkla güncellenir.
+ */
+function withWeaponProps136(o: AttackOption, c: Combatant, list: Array<{ silah: string | null | undefined; props: WeaponProps136 }>): AttackOption {
+  if (!o.weaponId || o.weaponId === 'unarmed-strike' || o.spell) return o;
+  const hits = list.filter((x) => x.silah === undefined ? false : x.silah === o.weaponId);
+  if (!hits.length) return o;
+  const one = (opt: AttackOption): AttackOption => {
+    let out = { ...opt };
+    for (const { props } of hits) {
+      if (props.yetenek && out.abilityMod !== undefined) {
+        const m = c.modifiers;
+        const pick: Record<string, number> = { strDex: Math.max(m.str, m.dex), strInt: Math.max(m.str, m.int), buyu: Math.max(m.int, m.wis, m.cha),
+          str: m.str, dex: m.dex, int: m.int, wis: m.wis, cha: m.cha };
+        const next = pick[props.yetenek] ?? out.abilityMod;
+        const delta = next - out.abilityMod;
+        if (delta !== 0) {
+          const mm = /^(.*?)([+-]\d+)?$/.exec(out.damage);
+          const head = mm?.[1] ?? out.damage;
+          const k = Number(mm?.[2] ?? 0) + delta;
+          const damage = /^\s*-?\d+\s*$/.test(out.damage) ? out.damage : k === 0 ? head : `${head}${k > 0 ? '+' : ''}${k}`;
+          out = { ...out, attackBonus: out.attackBonus + delta, damage, abilityMod: next, ...(props.yetenek === 'strDex' ? { finesse: true, ability: m.str >= m.dex ? 'str' as const : 'dex' as const } : {}) };
+        }
+        if (props.yetenek === 'strDex') out = { ...out, finesse: true };
+      }
+      if (props.hasarTuru) out = { ...out, damageType: props.hasarTuru };
+      if (props.agirYok && out.heavyDis) { const { heavyDis: _h, ...rest } = out; out = rest; }
+      if (props.erisimFt && !out.ranged) out = { ...out, reachFt: props.erisimFt };
+    }
+    return out;
+  };
+  const base = one(o);
+  return { ...base, ...(o.te99Alt ? { te99Alt: one(o.te99Alt) } : {}), ...(o.k104Alt ? { k104Alt: one(o.k104Alt) } : {}) };
+}

@@ -76,6 +76,9 @@ export function checkBase(state: BattleState, c: Combatant, base: 'normal' | 'ad
   const fear = srdConditions(state) && frightenedNow(state, c);
   // GENEL96 B32 (sürüm 96+; SRD 5.2.1 s. 186 Poisoned "You have Disadvantage on attack rolls and ability checks").
   const poisoned = genel96On(state) && c.conditions.includes('Poisoned');
-  if (!soyDis && !fear && !poisoned) return base;
+  // Görev YAKINDA-SIFIR (136+): eşya gücünün beceri avantajı (koşulsuz `checkAdvSkill` kaydı; `beceriBonusu.avantaj`).
+  const adv136 = !!skill && ruleVersion(state) >= 136 && !!c.effects?.some((e) => e.checkAdvSkill?.some((r) => r.skill === skill && !r.when && !r.ability));
+  if (!soyDis && !fear && !poisoned) return !adv136 ? base : base === 'normal' ? 'advantage' : base === 'disadvantage' ? 'normal' : base;
+  if (adv136) return 'normal';
   return base === 'advantage' ? 'normal' : 'disadvantage';
 }

@@ -1,0 +1,182 @@
+{
+ "format": "rpg-battle-icerik",
+ "version": 1,
+ "id": "y136-ilkeller",
+ "name": {
+  "tr": "YAKINDA-SIFIR ilkelleri (kurgusal)",
+  "en": "YAKINDA-SIFIR primitives (fictional)"
+ },
+ "author": "Test",
+ "subclasses": [
+  {
+   "id": "yakinda-sinayici",
+   "class": "rogue",
+   "name": {
+    "tr": "Yakında Sınayıcı",
+    "en": "Soon Tester"
+   },
+   "role": {
+    "tr": "Kurgusal sınayıcı (test)",
+    "en": "Fictional tester (test)"
+   },
+   "features": [
+    {
+     "id": "kanayan-iz",
+     "level": 3,
+     "name": {
+      "tr": "Kanayan İz",
+      "en": "kanayan-iz"
+     },
+     "description": {
+      "tr": "Kurgusal test özelliği.",
+      "en": "Fictional test feature."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "surekliHasar",
+       "tetik": "isabet",
+       "hedef": "vurulan",
+       "zar": "1d4",
+       "hasarTuru": "slashing",
+       "sure": 2,
+       "save": {
+        "yetenek": "con",
+        "dc": 13
+       },
+       "turdaBir": true
+      }
+     ]
+    },
+    {
+     "id": "golge-nisani",
+     "level": 3,
+     "name": {
+      "tr": "Gölge Nişanı",
+      "en": "golge-nisani"
+     },
+     "description": {
+      "tr": "Kurgusal test özelliği.",
+      "en": "Fictional test feature."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "saldiriEtkisi",
+       "etki": "avantaj",
+       "kosul": [
+        "hedefLos"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "odak-tasi",
+     "level": 3,
+     "name": {
+      "tr": "Odak Taşı",
+      "en": "odak-tasi"
+     },
+     "description": {
+      "tr": "Kurgusal test özelliği.",
+      "en": "Fictional test feature."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "buyuGucu",
+       "dcBonusu": 1
+      }
+     ]
+    },
+    {
+     "id": "keskin-goz",
+     "level": 3,
+     "name": {
+      "tr": "Keskin Göz",
+      "en": "keskin-goz"
+     },
+     "description": {
+      "tr": "Kurgusal test özelliği.",
+      "en": "Fictional test feature."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "beceriBonusu",
+       "beceriler": "perception",
+       "miktar": 1
+      }
+     ]
+    },
+    {
+     "id": "hafif-kabza",
+     "level": 3,
+     "name": {
+      "tr": "Hafif Kabza",
+      "en": "hafif-kabza"
+     },
+     "description": {
+      "tr": "Kurgusal test özelliği.",
+      "en": "Fictional test feature."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "silahOzelligi",
+       "yetenek": "strDex"
+      }
+     ]
+    },
+    {
+     "id": "kan-bedeli",
+     "level": 3,
+     "name": {
+      "tr": "Kan Bedeli",
+      "en": "kan-bedeli"
+     },
+     "description": {
+      "tr": "Kurgusal test özelliği.",
+      "en": "Fictional test feature."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "bedel",
+       "tetik": "bonus",
+       "zar": "1d4",
+       "hasarTuru": "necrotic"
+      },
+      {
+       "tur": "sonrakiIsabet",
+       "tetik": "bonus",
+       "zar": "1d6",
+       "hasarTuru": "necrotic",
+       "saldiri": "silah",
+       "sure": 1
+      }
+     ]
+    },
+    {
+     "id": "sessiz-adim",
+     "level": 3,
+     "name": {
+      "tr": "Sessiz Adım",
+      "en": "sessiz-adim"
+     },
+     "description": {
+      "tr": "Kurgusal test özelliği.",
+      "en": "Fictional test feature."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "gizliKal",
+       "iskalarsa": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

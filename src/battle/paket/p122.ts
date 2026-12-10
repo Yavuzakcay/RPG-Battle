@@ -12,17 +12,21 @@ import { kanca122On } from '../kanca122Surum';
 import { turnKey } from '../economy';
 import type { AttackOption, BattleEvent, BattleState, Combatant } from '../types';
 
-export interface PaketSilah { ad?: string; zar: string; hasarTuru?: string; menzil?: [number, number]; yetenek?: 'str' | 'dex'; yakinDezavantajYok?: boolean }
+export interface PaketSilah { ad?: string; zar: string; hasarTuru?: string; menzil?: [number, number]; yetenek?: 'str' | 'dex' | 'strInt'; yakinDezavantajYok?: boolean;
+  /** Görev YAKINDA-SIFIR (136 verisi): saldırı ve hasar eklentisi (eşyanın +N'i). */ bonus?: number }
 
 /** `ekSaldiri.silah` → saldırı seçeneği (yetkin; hasara yetenek değiştiricisi). */
 export function paketWeapon(a: Combatant, s: PaketSilah, name: string): AttackOption {
-  const ab = s.yetenek ?? (s.menzil ? 'dex' : 'str');
-  const m = (a.modifiers as Record<string, number>)[ab] ?? 0;
+  const mods = a.modifiers as Record<string, number>;
+  // YAKINDA-SIFIR (136 verisi): strInt = STR ya da INT'in yükseği.
+  const ab = s.yetenek === 'strInt' ? ((mods.int ?? 0) > (mods.str ?? 0) ? 'int' : 'str') : s.yetenek ?? (s.menzil ? 'dex' : 'str');
+  const plus = s.bonus ?? 0;
+  const m = (mods[ab] ?? 0) + plus;
   const ranged = !!s.menzil;
   return {
     label: s.ad ?? name, attackBonus: a.proficiency + m, damage: m ? `${s.zar}${m > 0 ? '+' : ''}${m}` : s.zar,
     ...(s.hasarTuru ? { damageType: s.hasarTuru } : {}), ranged, spell: false, ...(ranged ? { range: s.menzil } : {}),
-    tag: ranged ? 'ranged weapon' : 'melee weapon', ability: ab, abilityMod: m, weaponDamage: s.zar,
+    tag: ranged ? 'ranged weapon' : 'melee weapon', ability: ab as AttackOption['ability'], abilityMod: m - plus, weaponDamage: s.zar,
     ...(s.yakinDezavantajYok ? { noAdjacentDis: true } : {}),
   };
 }

@@ -10,14 +10,14 @@ savaş günlüğünde "ek etki uygulanmadı". **Kısmi** serbesttir (bir parças
 
 ## Özet
 
-Toplam kayıt: 757 · göstermelik **434** · kısmi 134 · hikâye 39 · savaş dışı 150
+Toplam kayıt: 628 · göstermelik **264** · kısmi 175 · hikâye 39 · savaş dışı 150
 
 | Kategori | göstermelik | kısmi | hikâye | savaş dışı |
 |---|---|---|---|---|
 | Alt sınıf özelliği | 0 | 10 | 38 | 0 |
 | Sınıf özelliği (SRD) | 0 | 2 | 1 | 0 |
 | Eşya (SRD / donanım) | 11 | 0 | 0 | 149 |
-| Katalog eşyası özelliği | 423 | 104 | 0 | 0 |
+| Katalog eşyası özelliği | 253 | 145 | 0 | 0 |
 | Canavar saldırı eki | 0 | 18 | 0 | 0 |
 | Tür soyu eki | 0 | 0 | 0 | 1 |
 
@@ -41,182 +41,12 @@ Uygulama yöntemi: Eşya paket ilkeli ya da mevcut eşya alanı (onHit, use, eff
 | esya | Talisman of Ultimate Evil (`talisman-of-ultimate-evil`) |  | Game Master — savaşta uygulanmaz: iyi uyumlu tutana hasar, uçurum yükü — hizalanma savaşa girmez |
 | esya | Vorpal Sword (`vorpal-sword`) |  | Game Master — savaşta uygulanmaz: doğal 20'de kafa kesme — eşya isabet kancasında ölüm yok |
 
-## Katalog eşyası özelliği: göstermelik (423)
+## Katalog eşyası özelliği: göstermelik (253)
 
 Uygulama yöntemi: Paket ilkeli (eşya `paket.s136` katmanı, kural sürümü 136); sığmayanda en yakın çalışan karşılık.
 
 | Kaynak | Özellik | Seviye | Neden çalışmıyor |
 |---|---|---|---|
-| giantbreaker-blade | Giantbreaker Blade: Dev Duruşu (`giantbreaker-blade#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| starcleave | Starcleave: Odak Yırtığı (`starcleave#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| starcleave | Starcleave: Zihin Kırığı (`starcleave#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| crimson-maw | Crimson Maw: Kan İçen (`crimson-maw#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| crimson-maw | Crimson Maw: Yıkım Bedeli (`crimson-maw#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| mute-iron | Mute Iron: Sözü Kes (`mute-iron#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| duelists-signet | Duelist's Signet: Zarif Duruş (`duelists-signet#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| duelists-signet | Duelist's Signet: Meydan Oku (`duelists-signet#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| duelists-signet | Duelist's Signet: Keskin Karşılık (`duelists-signet#3`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| dirge-blade | Dirge Blade: İki Ton (3 yük, uzun dinlenme 1d3) (`dirge-blade#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| windpoise | Windpoise: Kasırga Kesimi (`windpoise#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| stormbrand | Stormbrand: Silahın ek etkisi (`stormbrand#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| whispering-rapier | Whispering Rapier: Silahın ek etkisi (`whispering-rapier#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| whispering-rapier | Whispering Rapier: Ürperti Fısıltısı (`whispering-rapier#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| stride-scimitar | Stride Scimitar: Atik Adım (`stride-scimitar#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| blooddrinker | Blooddrinker: Yan El Siperi (`blooddrinker#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| blooddrinker | Blooddrinker: Derin Yara (`blooddrinker#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| gloomfang | Gloomfang: Silahın ek etkisi (`gloomfang#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| gloomfang | Gloomfang: Gölge Avcısı (`gloomfang#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| spiteful-dagger | Spiteful Dagger: Gölgeden Vuruş (`spiteful-dagger#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| spiteful-dagger | Spiteful Dagger: Zihin Çelme (`spiteful-dagger#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| frostbite-dagger | Frostbite Dagger: Silahın ek etkisi (`frostbite-dagger#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| frostbite-dagger | Frostbite Dagger: Buz Karşılığı (`frostbite-dagger#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| firstblood-shortsword | Firstblood Shortsword: İlk Çizik (`firstblood-shortsword#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| vigil-halberd | Vigil Halberd: Tetikte Gözcü (`vigil-halberd#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| vigil-halberd | Vigil Halberd: Durduran Tepki (`vigil-halberd#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| embermaw-greataxe | Embermaw Greataxe: Kor Savurması (`embermaw-greataxe#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| breeze-glaive | Breeze Glaive: Silahın ek etkisi (`breeze-glaive#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| breeze-glaive | Breeze Glaive: Yel Süpürmesi (`breeze-glaive#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| breeze-glaive | Breeze Glaive: Mühür Bozma (`breeze-glaive#3`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| wyrmbreath-glaive | Wyrmbreath Glaive: Element Aşıla (`wyrmbreath-glaive#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| spellbreaker-battleaxe | Spellbreaker Battleaxe: Odak Yıkan (`spellbreaker-battleaxe#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| dawnseal-mace | Dawnseal Mace: Şafak Halesi (`dawnseal-mace#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| dawnseal-mace | Dawnseal Mace: Sönmeyen Nefes (1 yük, uzun dinlenme) (`dawnseal-mace#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| dawnseal-mace | Dawnseal Mace: Güneş Huzmesi (1 yük, uzun dinlenme) (`dawnseal-mace#3`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| shellbreaker-maul | Shellbreaker Maul: Kabuk Yaran (`shellbreaker-maul#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| shellbreaker-maul | Shellbreaker Maul: Sarsıcı Kritik (`shellbreaker-maul#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| chainbreaker-warhammer | Chainbreaker Warhammer: Bağları Parçala (`chainbreaker-warhammer#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| four-seasons-flail | Four-Seasons Flail: Mevsim Değiştir (`four-seasons-flail#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| shockwave-maul | Shockwave Maul: İniş Sarsıntısı (`shockwave-maul#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| shockwave-maul | Shockwave Maul: Kırık Kan (`shockwave-maul#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| tempest-trident | Tempest Trident: Silahın ek etkisi (`tempest-trident#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| tempest-trident | Tempest Trident: Gök Patlaması (`tempest-trident#3`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| dusklight-spear | Dusklight Spear: Gölge Kesimi (`dusklight-spear#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| tidecaller-trident | Tidecaller Trident: Su Çağrısı (`tidecaller-trident#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| homing-pike | Homing Pike: Silahın ek etkisi (`homing-pike#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| homing-pike | Homing Pike: Yüksekten Saplama (`homing-pike#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| staff-of-the-confluence | Staff of the Confluence: Büyü Pili (1 yük, uzun dinlenme) (`staff-of-the-confluence#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| staff-of-the-confluence | Staff of the Confluence: Element Uyumu (1 yük, kısa dinlenme) (`staff-of-the-confluence#3`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| ashen-bone-staff | Ashen Bone Staff: Solgun Emme (`ashen-bone-staff#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| ashen-bone-staff | Ashen Bone Staff: Çürütme (2 yük, uzun dinlenme 1d2) (`ashen-bone-staff#3`) |  | eşya büyüsünde yük maliyeti uygulanmıyor (2 yük yerine 1 düşer) ve Necromancy save dezavantajı yok; kanca |
-| hoarfrost-staff | Hoarfrost Staff: Silahın ek etkisi (`hoarfrost-staff#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| hoarfrost-staff | Hoarfrost Staff: Ayaz Yüreği (`hoarfrost-staff#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| hoarfrost-staff | Hoarfrost Staff: Buz Kıskacı (`hoarfrost-staff#3`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| sparkweave-staff | Sparkweave Staff: Kıvılcım Akışı (`sparkweave-staff#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| sparkweave-staff | Sparkweave Staff: Büyü Kesen (1 yük, uzun dinlenme) (`sparkweave-staff#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| purging-wand-staff | Purging Wand-Staff: Su ve Arındırma (3 yük, uzun dinlenme 1d3) (`purging-wand-staff#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| skylight-longbow | Skylight Longbow: Gök İvmesi (1 yük, uzun dinlenme) (`skylight-longbow#3`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| deadeye-longbow | Deadeye Longbow: Keskin Nişan (`deadeye-longbow#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| deadeye-longbow | Deadeye Longbow: Kule Üstünlüğü (`deadeye-longbow#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| forcebolt-hand-crossbow | Forcebolt Hand Crossbow: Silahın ek etkisi (`forcebolt-hand-crossbow#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| forcebolt-hand-crossbow | Forcebolt Hand Crossbow: Gölge Koru (`forcebolt-hand-crossbow#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| giant-sinew-longbow | Giant-Sinew Longbow: Ağır Çekiş (`giant-sinew-longbow#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| giant-sinew-longbow | Giant-Sinew Longbow: Sarsan Ok (`giant-sinew-longbow#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| twinspark-greataxe | Twinspark Greataxe: Sıçrayan Kıvılcım (`twinspark-greataxe#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| twinspark-greataxe | Twinspark Greataxe: Alev Halesi (2 yük, UD 1d2) (`twinspark-greataxe#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| brimstone-flail | Brimstone Flail: Aşındıran Darbe (3 yük, UD 1d3) (`brimstone-flail#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| glacierbreak-maul | Glacierbreak Maul: Donmuş Zemin (`glacierbreak-maul#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| glacierbreak-maul | Glacierbreak Maul: Buzul Darbesi (2 yük, UD 1d2) (`glacierbreak-maul#3`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| scaldstream-battleaxe | Scaldstream Battleaxe: Silahın ek etkisi (`scaldstream-battleaxe#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| scaldstream-battleaxe | Scaldstream Battleaxe: Buhar Gözü (`scaldstream-battleaxe#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| scaldstream-battleaxe | Scaldstream Battleaxe: Kaynayan Kesim (2 yük, UD 1d2) (`scaldstream-battleaxe#3`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| mirefang-scimitar | Mirefang Scimitar: Batak Dumanı (2 yük, UD 1d2) (`mirefang-scimitar#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| webrender-longsword | Webrender Longsword: Silahın ek etkisi (`webrender-longsword#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| webrender-longsword | Webrender Longsword: İpek Bağ (2 yük, UD 1d2) (`webrender-longsword#3`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| pitchtorch-club | Pitchtorch Club: Körüklü Alev (`pitchtorch-club#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| sparkling-handaxe | Sparkling Handaxe: Metal Çekimi (`sparkling-handaxe#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| lancers-charge-lance | Lancer's Charge Lance: Silahın ek etkisi (`lancers-charge-lance#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| lancers-charge-lance | Lancer's Charge Lance: Süvari Hücumu (`lancers-charge-lance#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| barbed-chain-whip | Barbed Chain Whip: Zincir Çekişi (3 yük, UD 1d3) (`barbed-chain-whip#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| sunstar-morningstar | Sunstar Morningstar: Şafak Patlaması (2 yük, UD 1d2) (`sunstar-morningstar#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| delvers-war-pick | Delver's War Pick: Kaya Yaran (`delvers-war-pick#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| delvers-war-pick | Delver's War Pick: Zırh Çatlağı (2 yük, UD 1d2) (`delvers-war-pick#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| silent-needle-blowgun | Silent Needle Blowgun: Silahın ek etkisi (`silent-needle-blowgun#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| silent-needle-blowgun | Silent Needle Blowgun: Fısıltı Atışı (`silent-needle-blowgun#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| silent-needle-blowgun | Silent Needle Blowgun: Uyku İğnesi (3 yük, UD 1d3) (`silent-needle-blowgun#3`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| starstone-sling | Starstone Sling: Silahın ek etkisi (`starstone-sling#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| starstone-sling | Starstone Sling: Sarsan Taş (2 yük, UD 1d2) (`starstone-sling#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| tide-sickle | Tide Sickle: Kıyı Üstünlüğü (`tide-sickle#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| silverneedle-dart | Silverneedle Dart: Gümüş Uç (`silverneedle-dart#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| skyfall-heavy-crossbow | Skyfall Heavy Crossbow: Kanat Kıran (`skyfall-heavy-crossbow#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| skyfall-heavy-crossbow | Skyfall Heavy Crossbow: Çekme Halatı (2 yük, UD 1d2) (`skyfall-heavy-crossbow#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| battering-ram-staff | Battering Ram Staff: Koç Darbesi (`battering-ram-staff#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| battering-ram-staff | Battering Ram Staff: Sarsan Toslama (2 yük, UD 1d2) (`battering-ram-staff#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| stormbolt-javelin | Stormbolt Javelin: Yüksek Gerilim (`stormbolt-javelin#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| earthshatter-maul | Earthshatter Maul: Yer Vuruşu (2 yük, UD 1d2) (`earthshatter-maul#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| hooklash-glaive | Hooklash Glaive: Kanca Çekişi (3 yük, UD 1d3) (`hooklash-glaive#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| gale-light-hammer | Gale Light Hammer: Rüzgâr İtişi (1 yük, KD) (`gale-light-hammer#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| vaulting-pike | Vaulting Pike: Sırık Sıçraması (`vaulting-pike#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| oathshatter-warhammer | Oathshatter Warhammer: Kuvvet Vuruşu (1 yük, KD) (`oathshatter-warhammer#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| crimson-whisper | Crimson Whisper: Kızıl Sis (2 yük, UD 1d2) (`crimson-whisper#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| nightjudge-scimitar | Nightjudge Scimitar: Kör Eden Gölge (`nightjudge-scimitar#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| nightjudge-scimitar | Nightjudge Scimitar: Sessiz Kesim (2 yük, UD 1d2) (`nightjudge-scimitar#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| hellcinder-hand-crossbow | Hellcinder Hand Crossbow: Pusu Alevi (`hellcinder-hand-crossbow#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| shadowveil-shortbow | Shadowveil Shortbow: Gölge Nişanı (`shadowveil-shortbow#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| shadowveil-shortbow | Shadowveil Shortbow: Körleştirici Ok (2 yük, UD 1d2) (`shadowveil-shortbow#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| archmages-conduit-staff | Archmage's Conduit Staff: Örgü Emici (`archmages-conduit-staff#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| sovereigns-staff | Sovereign's Staff: Hükümdar Karşılığı (2 yük, UD 1d2) (`sovereigns-staff#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| resonance-staff | Resonance Staff: Silahın ek etkisi (`resonance-staff#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| resonance-staff | Resonance Staff: Element Yankısı (`resonance-staff#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| harmonic-rapier | Harmonic Rapier: Silahın ek etkisi (`harmonic-rapier#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| harmonic-rapier | Harmonic Rapier: Uyumlu Tını (1 yük, KD) (`harmonic-rapier#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| staff-of-arcane-benediction | Staff of Arcane Benediction: Güçlü Kutsama (`staff-of-arcane-benediction#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| sylvan-voice-scimitar | Sylvan Voice Scimitar: Büyüsel Kavrayış (`sylvan-voice-scimitar#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| shattervow-greatsword | Shattervow Greatsword: Son Hüküm (Tek Kullanım) (`shattervow-greatsword#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| marshals-banner-longsword | Marshal's Banner Longsword: Silahın ek etkisi (`marshals-banner-longsword#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| marshals-banner-longsword | Marshal's Banner Longsword: Coşturan İnfaz (`marshals-banner-longsword#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| marshals-banner-longsword | Marshal's Banner Longsword: Komutan Buyruğu (2 yük, UD 1d2) (`marshals-banner-longsword#3`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| banshees-wail-shortbow | Banshee's Wail Shortbow: Ürperten Ok (3 yük, UD 1d3) (`banshees-wail-shortbow#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| pactbound-warhammer | Pactbound Warhammer: Bağ Gücü (`pactbound-warhammer#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| scourge-of-torment-mace | Scourge of Torment Mace: Azap Patlaması (`scourge-of-torment-mace#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| bloodrite-dagger | Bloodrite Dagger: Kan Adakı (`bloodrite-dagger#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| bloodrite-dagger | Bloodrite Dagger: İsabet Bereketi (`bloodrite-dagger#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| unbound-balance-staff | Unbound Balance Staff: Yalın Yumruk (`unbound-balance-staff#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| frenzied-blood-flail | Frenzied Blood Flail: Kanla Diril (`frenzied-blood-flail#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| frenzied-blood-flail | Frenzied Blood Flail: Doymayan Öfke (`frenzied-blood-flail#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| flame-siphon-greatsword | Flame-Siphon Greatsword: Can Sömürüsü (`flame-siphon-greatsword#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| flame-siphon-greatsword | Flame-Siphon Greatsword: Yanan Yarık (2 yük, UD 1d2) (`flame-siphon-greatsword#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| frostcrescent-greatsword | Frostcrescent Greatsword: Silahın ek etkisi (`frostcrescent-greatsword#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| frostcrescent-greatsword | Frostcrescent Greatsword: Ayaz Hilali (2 yük, UD 1d2) (`frostcrescent-greatsword#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| corkscrew-executioner-sword | Corkscrew Executioner Sword: Dönen İnfaz (2 yük, UD 1d2) (`corkscrew-executioner-sword#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| riftbreaker-greatsword | Riftbreaker Greatsword: Yerçekimi Yarığı (2 yük, UD 1d2) (`riftbreaker-greatsword#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| whirlwind-katana | Whirlwind Katana: Çelik Dansı (2 yük, UD 1d2) (`whirlwind-katana#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| mooncut-katana | Mooncut Katana: Kından Kesim (3 yük, UD 1d3) (`mooncut-katana#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| bloodtide-katana | Bloodtide Katana: Kızıl Yara (`bloodtide-katana#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| bloodtide-katana | Bloodtide Katana: Kan Yayı (2 yük, UD 1d2) (`bloodtide-katana#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| horizonlight-greatsword | Horizonlight Greatsword: Altın Ufuk Dalgası (2 yük, UD 1d2) (`horizonlight-greatsword#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| blackflame-oathblade | Blackflame Oathblade: Kara Alev Yargısı (2 yük, UD 1d2) (`blackflame-oathblade#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| golden-poise-greatsword | Golden Poise Greatsword: Sarsılmaz Duruş (2 yük, UD 1d2) (`golden-poise-greatsword#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| cinderfrost-katana | Cinderfrost Katana: Buzlu Yıldırım (2 yük, UD 1d2) (`cinderfrost-katana#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| twin-starblades | Twin Starblades: Yıldız Çekimi (2 yük, UD 1d2) (`twin-starblades#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| nebula-wing-scimitar | Nebula Wing Scimitar: Bulutsu Mayınları (3 yük, UD 1d3) (`nebula-wing-scimitar#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| stardust-flail | Stardust Flail: Yıldız Halkası (2 yük, UD 1d2) (`stardust-flail#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| meteor-jaw-war-pick | Meteor Jaw War Pick: Gök Dikeni (3 yük, UD 1d3) (`meteor-jaw-war-pick#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| cinderdrag-maul | Cinderdrag Maul: Kızgın Hücum (2 yük, UD 1d2) (`cinderdrag-maul#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| sawtooth-wheel-greataxe | Sawtooth Wheel Greataxe: Dönen Dişli (2 yük, UD 1d2) (`sawtooth-wheel-greataxe#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| homing-forge-hammer | Homing Forge Hammer: Silahın ek etkisi (`homing-forge-hammer#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| homing-forge-hammer | Homing Forge Hammer: Ağır Fırlatış (`homing-forge-hammer#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| homing-forge-greataxe | Homing Forge Greataxe: Bumerang Kesimi (2 yük, UD 1d2) (`homing-forge-greataxe#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| shadowbloom-maul | Shadowbloom Maul: Üçlü Çöküş (2 yük, UD 1d2) (`shadowbloom-maul#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| scarlet-anvil-maul | Scarlet Anvil Maul: Çürük Darbesi (2 yük, UD 1d2) (`scarlet-anvil-maul#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| bellringer-mace | Bellringer Mace: Çınlayan Tokmak (1 yük, KD) (`bellringer-mace#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| sparkforge-hammer | Sparkforge Hammer: Silahın ek etkisi (`sparkforge-hammer#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| blindspot-backhand-blades | Blindspot Backhand Blades: Kör Nokta Kayışı (3 yük, UD 1d3) (`blindspot-backhand-blades#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| luster-twinblade | Luster Twinblade: Parlaklık Yükü (`luster-twinblade#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| luster-twinblade | Luster Twinblade: Altın Girdap Işını (`luster-twinblade#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| bloodrite-trident | Bloodrite Trident: Kızıl Ayin (2 yük, UD 1d2) (`bloodrite-trident#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| skybolt-spear | Skybolt Spear: Kadim Şimşek Atışı (2 yük, UD 1d2) (`skybolt-spear#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| windspiral-pike | Windspiral Pike: Hortum Burgusu (2 yük, UD 1d2) (`windspiral-pike#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| ribbon-whip-blade | Ribbon Whip-Blade: Jilet Uzaması (2 yük, KD) (`ribbon-whip-blade#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| dryleaf-handwraps | Dryleaf Handwraps: Avuç Patlaması (2 yük, KD) (`dryleaf-handwraps#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| gale-footwraps | Gale Footwraps: Silahın ek etkisi (`gale-footwraps#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| gale-footwraps | Gale Footwraps: Gökten İniş Tekmesi (2 yük, UD 1d2) (`gale-footwraps#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| ember-perfume-bottle | Ember Perfume Bottle: Silahın ek etkisi (`ember-perfume-bottle#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| ember-perfume-bottle | Ember Perfume Bottle: Yürüyen Kıvılcım (2 yük, UD 1d2) (`ember-perfume-bottle#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| storm-perfume-bottle | Storm Perfume Bottle: Silahın ek etkisi (`storm-perfume-bottle#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| storm-perfume-bottle | Storm Perfume Bottle: Kıvılcım Yağmuru (2 yük, UD 1d2) (`storm-perfume-bottle#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| frost-perfume-bottle | Frost Perfume Bottle: Ayaz Sisi (1 yük, KD) (`frost-perfume-bottle#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| crimson-needle-rapier | Crimson Needle Rapier: Kızıl Çürük (`crimson-needle-rapier#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| crimson-needle-rapier | Crimson Needle Rapier: İğne Hücumu (2 yük, UD 1d2) (`crimson-needle-rapier#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
 | ravenwing-leather | Ravenwing Leather: Yüksek Avcı (`ravenwing-leather#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
 | mossmantle-armor | Mossmantle Armor: Yeşil Kök (`mossmantle-armor#2`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
 | moonshift-hide | Moonshift Hide: Ay Koruması (`moonshift-hide#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
@@ -471,7 +301,7 @@ Uygulama yöntemi: Paket ilkeli (eşya `paket.s136` katmanı, kural sürümü 13
 | twins-of-night-and-day-night | Twin of Night: Tek Uyum (`twins-of-night-and-day-night#3`) |  | motor bir eşyayı tek silaha bağlar (KARAR104 A10): ikizler iki ayrı kayıt, her biri kendi uyumunu ister (KANCA-122 D'de değişmedi; iki silahı tek uyumla bağlayan eşya modeli yok) |
 | bukrek-fang | Bükrek Fang: Kum Duyusu (`bukrek-fang#4`) |  | eşyanın süren etki Tremorsense'i kural sürümü 96+ savaşta işlemez (görme sayılmaz; yer bulma yalnız canavar duyusundan okunuyor); eşya duyusu kancası gerekir (KANCA-122 A'da yok, D'de bağlanmadı) |
 
-## Kısmi (134)
+## Kısmi (175)
 
 Bir parçası çalışır; neden sütunu verideki nottur.
 
@@ -490,36 +320,77 @@ Bir parçası çalışır; neden sütunu verideki nottur.
 | Alt sınıf özelliği | wizard/hattat-ogretisi | Spirit of the Book (`wizard/hattat-ogretisi:kitabin-ruhu`) |  |
 | Alt sınıf özelliği | wizard/zamanalti-ogretisi | Spell Sealing (`wizard/zamanalti-ogretisi:buyu-muhurleme`) |  |
 | Katalog eşyası özelliği | giantbreaker-blade | Giantbreaker Blade: İri Avı (`giantbreaker-blade#1`) | GECE-KATALOG-KALAN (kural sürümü 110) ile bağlandı: ek 1d8 çalışır; STR 16 save ve Prone yok. |
+| Katalog eşyası özelliği | giantbreaker-blade | Giantbreaker Blade: Dev Duruşu (`giantbreaker-blade#2`) | YAKINDA-SIFIR (kural sürümü 136): boyut tek basamak (Large) büyür; STR kurtarma avantajı ve geçici can aynı düğmede. |
 | Katalog eşyası özelliği | cinderheart-greatsword | Cinderheart Greatsword: Silah (`cinderheart-greatsword#0`) | ek 1d4 ateş derin suda da işler (sönme yok) |
 | Katalog eşyası özelliği | cinderheart-greatsword | Cinderheart Greatsword: Silahın ek etkisi (`cinderheart-greatsword#1`) | 10 ft parlak + 10 ft loş ışık çalışır; yağ/gres/ağ tutuşturma ve buhar yok |
 | Katalog eşyası özelliği | stormbrand | Stormbrand: Silah (`stormbrand#0`) | saldırı ve hasarda INT seçimi yok (kanca) |
+| Katalog eşyası özelliği | stride-scimitar | Stride Scimitar: Atik Adım (`stride-scimitar#1`) | YAKINDA-SIFIR (kural sürümü 136): fırsat saldırısı yokluğu turun kalanında bütün düşmanlara (yalnız vurulana değil). |
+| Katalog eşyası özelliği | gloomfang | Gloomfang: Silahın ek etkisi (`gloomfang#1`) | YAKINDA-SIFIR (kural sürümü 136): yeniden atma silahın bütün hasar zarlarında (temel zar ayrımı yok). |
 | Katalog eşyası özelliği | breeze-glaive | Breeze Glaive: Silah (`breeze-glaive#0`) | taban silah glaive; fark henüz oyunda yok: +Finesse, −Heavy |
+| Katalog eşyası özelliği | spellbreaker-battleaxe | Spellbreaker Battleaxe: Odak Yıkan (`spellbreaker-battleaxe#1`) | YAKINDA-SIFIR (kural sürümü 136): konsantrasyon DC +2 eki yok; avantaj çalışır. |
+| Katalog eşyası özelliği | chainbreaker-warhammer | Chainbreaker Warhammer: Bağları Parçala (`chainbreaker-warhammer#2`) | YAKINDA-SIFIR (kural sürümü 136): şok dalgası dostun 10 ft çevresi yerine seçilen dostun çevresindeki düşmanlar. |
 | Katalog eşyası özelliği | tempest-trident | Tempest Trident: Yel Örtüsü (`tempest-trident#2`) | GECE-KATALOG-KALAN (kural sürümü 110) ile bağlandı: +10 ft çalışır; düşme hasarı direnci yok. |
+| Katalog eşyası özelliği | tempest-trident | Tempest Trident: Gök Patlaması (`tempest-trident#3`) | YAKINDA-SIFIR (kural sürümü 136): patlama yalnız düşmanlara (dostlar etkilenmez). |
 | Katalog eşyası özelliği | homing-pike | Homing Pike: Silah (`homing-pike#0`) | taban silah pike; fark henüz oyunda yok: +Thrown |
+| Katalog eşyası özelliği | staff-of-the-confluence | Staff of the Confluence: Büyü Pili (1 yük, uzun dinlenme) (`staff-of-the-confluence#2`) | YAKINDA-SIFIR (kural sürümü 136): büyü pili harcanmış yuvayı geri verir (yuva saklama yerine). |
+| Katalog eşyası özelliği | staff-of-the-confluence | Staff of the Confluence: Element Uyumu (1 yük, kısa dinlenme) (`staff-of-the-confluence#3`) | YAKINDA-SIFIR (kural sürümü 136): ek 1d6 büyü saldırısı isabetinde; ücretsiz 3. seviye element büyüsü eşyanın yüklü büyüsü (Fireball, Lightning Bolt, Sleet Storm; 1 yük). |
+| Katalog eşyası özelliği | ashen-bone-staff | Ashen Bone Staff: Çürütme (2 yük, uzun dinlenme 1d2) (`ashen-bone-staff#3`) | YAKINDA-SIFIR (kural sürümü 136): çürütme hedefin kurtarmalarına dezavantaj (o turun büyüsüyle sınırlı değil); Blight eşyanın yüklü büyüsü. |
+| Katalog eşyası özelliği | purging-wand-staff | Purging Wand-Staff: Su ve Arındırma (3 yük, uzun dinlenme 1d3) (`purging-wand-staff#1`) | YAKINDA-SIFIR (kural sürümü 136): Dispel Magic eşyanın yüklü büyüsü (2 yük; 3. seviye, otomatik kaldırma eşiği kontrol zarıyla). |
 | Katalog eşyası özelliği | skylight-longbow | Skylight Longbow: Işık İşareti (3 yük, uzun dinlenme 1d3) (`skylight-longbow#2`) | GECE-KATALOG-KALAN (kural sürümü 110) ile bağlandı: ek 2d6 ışıltı çalışır (yük varken her isabette kendiliğinden); sonraki saldırı avantajı yok; yük her savaş başında dolu (eşya yükünde dinlenme takibi yok); UD 1d2 yenilenme yerine tam. |
+| Katalog eşyası özelliği | skylight-longbow | Skylight Longbow: Gök İvmesi (1 yük, uzun dinlenme) (`skylight-longbow#3`) | YAKINDA-SIFIR (kural sürümü 136): Haste konsantrasyonsuz; bitişte uyuşukluk yok. |
 | Katalog eşyası özelliği | forcebolt-hand-crossbow | Forcebolt Hand Crossbow: Silah (`forcebolt-hand-crossbow#0`) | taban silah hand-crossbow; fark henüz oyunda yok: hasar türü kuvvet |
+| Katalog eşyası özelliği | twinspark-greataxe | Twinspark Greataxe: Sıçrayan Kıvılcım (`twinspark-greataxe#1`) | YAKINDA-SIFIR (kural sürümü 136): sıçrama 10 ft içindeki bir düşmana (su zinciri yüzey çözücüsünden). |
+| Katalog eşyası özelliği | scaldstream-battleaxe | Scaldstream Battleaxe: Buhar Gözü (`scaldstream-battleaxe#2`) | YAKINDA-SIFIR (kural sürümü 136): buhar örtüsünü 10 ft içinde gerçek görüşle deler (her türlü görüş engeli). |
+| Katalog eşyası özelliği | mirefang-scimitar | Mirefang Scimitar: Batak Dumanı (2 yük, UD 1d2) (`mirefang-scimitar#2`) | YAKINDA-SIFIR (kural sürümü 136): zehir bulutunun kurtarma DC'si ve hasarı yüzey verisinden. |
 | Katalog eşyası özelliği | thunderclap-mace | Thunderclap Mace: Çan Patlaması (2 yük, UD 1d2) (`thunderclap-mace#1`) | Thunderwave çalışır; su yüzeyini bir halka genişletme yok |
+| Katalog eşyası özelliği | webrender-longsword | Webrender Longsword: İpek Bağ (2 yük, UD 1d2) (`webrender-longsword#3`) | YAKINDA-SIFIR (kural sürümü 136): ipek alanı Restrained kurtarmalı zorlu arazi (yakma yok). |
+| Katalog eşyası özelliği | sparkling-handaxe | Sparkling Handaxe: Metal Çekimi (`sparkling-handaxe#1`) | YAKINDA-SIFIR (kural sürümü 136): metal zırhlı ve suda iken iki ek birikir (+2). |
+| Katalog eşyası özelliği | delvers-war-pick | Delver's War Pick: Kaya Yaran (`delvers-war-pick#1`) | YAKINDA-SIFIR (kural sürümü 136): ek hasar Construct hedeflere; nesne ve duvar paneli saldırılarında yok. |
+| Katalog eşyası özelliği | delvers-war-pick | Delver's War Pick: Zırh Çatlağı (2 yük, UD 1d2) (`delvers-war-pick#2`) | YAKINDA-SIFIR (kural sürümü 136): ağır zırh ayrımı yok; AC 17+ hedeflerde. |
+| Katalog eşyası özelliği | silent-needle-blowgun | Silent Needle Blowgun: Uyku İğnesi (3 yük, UD 1d3) (`silent-needle-blowgun#3`) | YAKINDA-SIFIR (kural sürümü 136): uyku yerine Poisoned + Blinded (1 tur). |
+| Katalog eşyası özelliği | hellcinder-hand-crossbow | Hellcinder Hand Crossbow: Pusu Alevi (`hellcinder-hand-crossbow#1`) | YAKINDA-SIFIR (kural sürümü 136): Invisible (gizlenmeden) ayrımı yok; gizliyken. |
 | Katalog eşyası özelliği | ambushers-shortsword | Ambusher's Shortsword: Silahın ek etkisi (`ambushers-shortsword#1`) | inisiyatif +2 çalışır; Perception avantajı yok (yalnız yetenek düzeyinde avantaj var) |
 | Katalog eşyası özelliği | nightscout-dagger | Nightscout Dagger: Silahın ek etkisi (`nightscout-dagger#1`) | 30 ft Darkvision çalışır; Stealth avantajı yok (yalnız yetenek düzeyinde avantaj var) |
 | Katalog eşyası özelliği | incandescent-ember-staff | Incandescent Ember Staff: Silahın ek etkisi (`incandescent-ember-staff#1`) | ateş direnci çalışır; yalnız menzilli büyü saldırısına +1 ve sınırsız Fire Bolt yok |
+| Katalog eşyası özelliği | harmonic-rapier | Harmonic Rapier: Uyumlu Tını (1 yük, KD) (`harmonic-rapier#2`) | YAKINDA-SIFIR (kural sürümü 136): Performance kontrolü atılmaz; tını kendiliğinden tutar (CHA en az 0). |
+| Katalog eşyası özelliği | staff-of-arcane-benediction | Staff of Arcane Benediction: Güçlü Kutsama (`staff-of-arcane-benediction#1`) | YAKINDA-SIFIR (kural sürümü 136): ek 1d4 bütün saldırı zarlarına (yalnız büyü saldırısına değil). |
+| Katalog eşyası özelliği | shattervow-greatsword | Shattervow Greatsword: Son Hüküm (Tek Kullanım) (`shattervow-greatsword#1`) | YAKINDA-SIFIR (kural sürümü 136): mühür kırılınca isabet kritik yerine silah zarı kadar ek hasar; yük bir daha dolmaz (kılıç kırılmaz, gücü tükenir). |
 | Katalog eşyası özelliği | banshees-wail-shortbow | Banshee's Wail Shortbow: Korku Avcısı (`banshees-wail-shortbow#1`) | GECE-KATALOG-KALAN (kural sürümü 110) ile bağlandı: ek 1d4 psişik çalışır; saldırı zarına +2 yok (hedef koşullu saldırı bonusu yok). |
+| Katalog eşyası özelliği | pactbound-warhammer | Pactbound Warhammer: Bağ Gücü (`pactbound-warhammer#1`) | YAKINDA-SIFIR (kural sürümü 136): bağ bonus eylemle paket silah bağı (Pact of the Blade ayrıca tanınmaz); bağlıyken zorla düşmez. |
+| Katalog eşyası özelliği | scourge-of-torment-mace | Scourge of Torment Mace: Azap Patlaması (`scourge-of-torment-mace#2`) | YAKINDA-SIFIR (kural sürümü 136): azap patlaması yalnız düşmanlara (sen ve dostların etkilenmez). |
+| Katalog eşyası özelliği | frostcrescent-greatsword | Frostcrescent Greatsword: Ayaz Hilali (2 yük, UD 1d2) (`frostcrescent-greatsword#2`) | YAKINDA-SIFIR (kural sürümü 136): hilal atışı ayrı eylem düğmesi (Saldırı eyleminin içinde değil). |
+| Katalog eşyası özelliği | corkscrew-executioner-sword | Corkscrew Executioner Sword: Dönen İnfaz (2 yük, UD 1d2) (`corkscrew-executioner-sword#1`) | YAKINDA-SIFIR (kural sürümü 136): dönüş yayının 1d4 kuvvet ve itmesi yok. |
 | Katalog eşyası özelliği | riftbreaker-greatsword | Riftbreaker Greatsword: Silah (`riftbreaker-greatsword#0`) | taban silah maul; fark henüz oyunda yok: adı kılıç, istatistiği Maul (2d6 ezici, Topple) |
 | Katalog eşyası özelliği | whirlwind-katana | Whirlwind Katana: Silah (`whirlwind-katana#0`) | taban silah longsword; fark henüz oyunda yok: ustalık Vex≠Sap, +Finesse, +Reach |
+| Katalog eşyası özelliği | whirlwind-katana | Whirlwind Katana: Çelik Dansı (2 yük, UD 1d2) (`whirlwind-katana#1`) | YAKINDA-SIFIR (kural sürümü 136): sıçrama ışınlanma; varışta erişimdeki her düşmana birer saldırı (dört kesim sınırı yok), kanama bitişik düşmanlara kurtulmalı. |
 | Katalog eşyası özelliği | mooncut-katana | Mooncut Katana: Silah (`mooncut-katana#0`) | taban silah longsword; fark henüz oyunda yok: ustalık Vex≠Sap, +Finesse |
 | Katalog eşyası özelliği | bloodtide-katana | Bloodtide Katana: Silah (`bloodtide-katana#0`) | taban silah longsword; fark henüz oyunda yok: ustalık Vex≠Sap, +Finesse |
+| Katalog eşyası özelliği | horizonlight-greatsword | Horizonlight Greatsword: Altın Ufuk Dalgası (2 yük, UD 1d2) (`horizonlight-greatsword#2`) | YAKINDA-SIFIR (kural sürümü 136): konideki büyülü karanlığı dağıtmaz. |
+| Katalog eşyası özelliği | blackflame-oathblade | Blackflame Oathblade: Kara Alev Yargısı (2 yük, UD 1d2) (`blackflame-oathblade#1`) | YAKINDA-SIFIR (kural sürümü 136): en yüksek can düşüşü yok. |
+| Katalog eşyası özelliği | golden-poise-greatsword | Golden Poise Greatsword: Sarsılmaz Duruş (2 yük, UD 1d2) (`golden-poise-greatsword#1`) | YAKINDA-SIFIR (kural sürümü 136): Prone bağışıklığı yerine Prone kurtarmasında avantaj ve itme direnci. |
 | Katalog eşyası özelliği | cinderfrost-katana | Cinderfrost Katana: Silah (`cinderfrost-katana#0`) | taban silah longsword; fark henüz oyunda yok: ustalık Vex≠Sap, +Finesse |
 | Katalog eşyası özelliği | twin-starblades | Twin Starblades: Silah (`twin-starblades#0`) | taban silah greatsword; fark henüz oyunda yok: ustalık Cleave≠Graze |
+| Katalog eşyası özelliği | nebula-wing-scimitar | Nebula Wing Scimitar: Bulutsu Mayınları (3 yük, UD 1d3) (`nebula-wing-scimitar#1`) | YAKINDA-SIFIR (kural sürümü 136): mayın alanı 3 altıgen yerine 5 ft yarıçap; alana girene patlar. |
+| Katalog eşyası özelliği | stardust-flail | Stardust Flail: Yıldız Halkası (2 yük, UD 1d2) (`stardust-flail#1`) | YAKINDA-SIFIR (kural sürümü 136): küreler bütün 10 ft çevrede (5 altıgen seçimi yok); anında da patlar. |
+| Katalog eşyası özelliği | cinderdrag-maul | Cinderdrag Maul: Kızgın Hücum (2 yük, UD 1d2) (`cinderdrag-maul#1`) | YAKINDA-SIFIR (kural sürümü 136): koşu ve sürükleme yok; çizgideki düşmanlar kurtulmayı geçemezse hasar alır ve yere serilir, çizgi alev yüzeyi olur. |
 | Katalog eşyası özelliği | homing-forge-hammer | Homing Forge Hammer: Silah (`homing-forge-hammer#0`) | taban silah warhammer; fark henüz oyunda yok: +Thrown |
 | Katalog eşyası özelliği | homing-forge-greataxe | Homing Forge Greataxe: Silah (`homing-forge-greataxe#0`) | taban silah greataxe; fark henüz oyunda yok: +Thrown |
+| Katalog eşyası özelliği | scarlet-anvil-maul | Scarlet Anvil Maul: Çürük Darbesi (2 yük, UD 1d2) (`scarlet-anvil-maul#1`) | YAKINDA-SIFIR (kural sürümü 136): asit yüzeyi alan tehlikesi (girişte 1d4 asit) olarak. |
 | Katalog eşyası özelliği | luster-twinblade | Luster Twinblade: Silah (`luster-twinblade#0`) | taban silah longsword; fark henüz oyunda yok: SRD karşılığı yok: 1d8 kesici, Finesse+Two-Handed, Vex |
+| Katalog eşyası özelliği | luster-twinblade | Luster Twinblade: Parlaklık Yükü (`luster-twinblade#1`) | YAKINDA-SIFIR (kural sürümü 136): yükler savaş başında boş başlar ve savaş sonunda sıfırlanır (depo). |
 | Katalog eşyası özelliği | bloodrite-trident | Bloodrite Trident: Silah (`bloodrite-trident#0`) | taban silah trident; fark henüz oyunda yok: +Reach |
+| Katalog eşyası özelliği | bloodrite-trident | Bloodrite Trident: Kızıl Ayin (2 yük, UD 1d2) (`bloodrite-trident#1`) | YAKINDA-SIFIR (kural sürümü 136): patlama duvar arkasına geçmez (alan görüş kuralıyla). |
 | Katalog eşyası özelliği | skybolt-spear | Skybolt Spear: Silah (`skybolt-spear#0`) | taban silah spear; fark henüz oyunda yok: zar 1d8 (1d10)≠1d6 (1d8), +Finesse |
+| Katalog eşyası özelliği | skybolt-spear | Skybolt Spear: Kadim Şimşek Atışı (2 yük, UD 1d2) (`skybolt-spear#1`) | YAKINDA-SIFIR (kural sürümü 136): atış saldırısına yetenek değiştiricisi eklenir; itme düğmeyle aynı yükte (bağlı). |
+| Katalog eşyası özelliği | windspiral-pike | Windspiral Pike: Hortum Burgusu (2 yük, UD 1d2) (`windspiral-pike#1`) | YAKINDA-SIFIR (kural sürümü 136): çizgideki gaz bulutlarını dağıtmaz. |
 | Katalog eşyası özelliği | ribbon-whip-blade | Ribbon Whip-Blade: Silah (`ribbon-whip-blade#0`) | taban silah whip; fark henüz oyunda yok: zar 1d6≠1d4 |
+| Katalog eşyası özelliği | ribbon-whip-blade | Ribbon Whip-Blade: Jilet Uzaması (2 yük, KD) (`ribbon-whip-blade#1`) | YAKINDA-SIFIR (kural sürümü 136): erişim 15 ft'e çıkmaz (Whip 10 ft); hasar türü değişmez. |
 | Katalog eşyası özelliği | dryleaf-handwraps | Dryleaf Handwraps: Silah (`dryleaf-handwraps#0`) | taban silah mace; fark henüz oyunda yok: Unarmed Strike'ı silah sayma (1d6 ezici, Finesse/Light, Push) |
 | Katalog eşyası özelliği | gale-footwraps | Gale Footwraps: Silah (`gale-footwraps#0`) | taban silah flail; fark henüz oyunda yok: Unarmed Strike'ı silah sayma (1d8 ezici, Finesse/Light, Topple) |
 | Katalog eşyası özelliği | ember-perfume-bottle | Ember Perfume Bottle: Silah (`ember-perfume-bottle#0`) | taban silah dart; fark henüz oyunda yok: SRD karşılığı yok: 1d6 ateş, 15 ft, Finesse/Light |
 | Katalog eşyası özelliği | storm-perfume-bottle | Storm Perfume Bottle: Silah (`storm-perfume-bottle#0`) | taban silah dart; fark henüz oyunda yok: SRD karşılığı yok: 1d6 yıldırım, 15 ft, Finesse/Light |
 | Katalog eşyası özelliği | frost-perfume-bottle | Frost Perfume Bottle: Silah (`frost-perfume-bottle#0`) | taban silah dart; fark henüz oyunda yok: SRD karşılığı yok: 1d6 soğuk, 15 ft, Finesse/Light |
+| Katalog eşyası özelliği | crimson-needle-rapier | Crimson Needle Rapier: İğne Hücumu (2 yük, UD 1d2) (`crimson-needle-rapier#2`) | YAKINDA-SIFIR (kural sürümü 136): düz kayma yerine 10 ft ışınlanma. |
 | Katalog eşyası özelliği | ravenwing-leather | Ravenwing Leather: Zırh ek etkisi (`ravenwing-leather#1`) | inisiyatif +2 çalışır; Stealth avantajı yok (beceri düzeyinde avantaj kancası) |
 | Katalog eşyası özelliği | mossmantle-armor | Mossmantle Armor: Zırh ek etkisi (`mossmantle-armor#1`) | CON kurtarma avantajı (konsantrasyon dahil) çalışır; yalnız büyü DC'sine +1 (saldırıya değil) kancası yok |
 | Katalog eşyası özelliği | sporewarden-leather | Sporewarden Leather: Zırh ek etkisi (`sporewarden-leather#1`) | nekrotik direnci çalışır; yalnız büyü DC'sine +1 kancası yok |

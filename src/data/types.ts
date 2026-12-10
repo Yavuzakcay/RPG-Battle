@@ -1115,6 +1115,8 @@ export interface Item {
   recharge?: string;
   dc?: number;
   attack?: number;
+  /** Görev YAKINDA-SIFIR (136): eşyadan yapılan büyünün kontrol bonusu (Dispel Magic/Counterspell yetenek kontrolü; yoksa büyücününki). */
+  mod?: number;
   /** Kuyruk 19: savaşta etkisi yok (gerekçe; envanterde "savaş dışı" etiketi). */
   offCombat?: string;
   /**

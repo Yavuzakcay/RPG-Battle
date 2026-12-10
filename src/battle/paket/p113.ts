@@ -40,6 +40,8 @@ import type { Ability } from '../../rules/abilities';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant, DamageEffect, SpellZone } from '../types';
 import { alive, canPay, costOf, dcOf, flatNum, formul, resKey, usedKey, val, type Ilkel, type PaketOzellik } from './core';
 import { ftToHex, hexToFt, adjacentFt } from '../../rules/hexScale';
+import { yakindaOn } from '../yakindaSurum';
+import { surfaceEvent } from '../surfaces';
 
 type Ref = { feat: PaketOzellik; p: Ilkel; i: number };
 const refs = (c: Combatant | undefined, pred: (p: Ilkel) => boolean): Ref[] =>
@@ -152,6 +154,21 @@ export function alanKurtulmaRun(state: BattleState, a: Combatant, p: Record<stri
         local.push(pr);
         s1 = applyEvents(s1, [pr]);
       }
+      // Görev YAKINDA-SIFIR (136+): başarısızlıkta süregelen hasar (kanama, yanma) ve süren etki (tepki yok, konsantrasyon dezavantajı, AC, hız).
+      const t3 = s1.combatants[t0.id] as Combatant;
+      if (yakindaOn(state) && t3.hp > 0) {
+        const fx136: BattleEvent[] = [];
+        const sk = p.surekli as { zar: string; hasarTuru: string; sure?: number; iyilesinceBiter?: boolean; yanma?: boolean } | undefined;
+        if (sk) fx136.push({ type: 'effect_added', targetId: t3.id, effect: { id: `${idBase}:surekli:${t3.id}`, name, sourceId: a.id, icon: sk.yanma ? '🔥' : '🩸',
+          ongoing: { dice: formul(sk.zar, a), type: sk.hasarTuru, save: 'con', dc: 0, noSave: true, ...(sk.yanma ? { extinguish: true } : {}) },
+          ...(sk.iyilesinceBiter ? { endsOnHeal: true } : {}), until: state.round + (sk.sure ?? 2) } as ActiveEffect });
+        const be = p.basarisizEtki as { tepkiYok?: boolean; konsDez?: boolean; acBonusu?: unknown; hizFt?: unknown; sure?: number } | undefined;
+        if (be) fx136.push({ type: 'effect_added', targetId: t3.id, effect: { id: `${idBase}:etki:${t3.id}`, name, sourceId: a.id,
+          ...(be.tepkiYok ? { noReactions: true } : {}), ...(be.konsDez ? { concDis: true } : {}),
+          ...(be.acBonusu !== undefined ? { ac: flatNum(be.acBonusu, a) } : {}), ...(be.hizFt !== undefined ? { speedFt: flatNum(be.hizFt, a) } : {}),
+          ...untilRounds(cur, be.sure ?? 1) } as ActiveEffect });
+        if (fx136.length) { local.push(...fx136); s1 = applyEvents(s1, fx136); }
+      }
     }
     events.push(...local);
     cur = s1;
@@ -169,13 +186,33 @@ export function alanKurtulmaRun(state: BattleState, a: Combatant, p: Record<stri
     events.push(...mv);
     cur = applyEvents(cur, mv);
   }
-  const zemin = p.zemin as { sure: number | 'kalici'; kurtulmaZari?: { yetenek: Ability; zar: string } } | undefined;
+  // Görev YAKINDA-SIFIR (136+): hasar alan her düşman başına iyileşme (`iyilestirHer`) ve alan yüzeyi (`yuzey`: alev, buz, su…).
+  if (yakindaOn(state) && p.iyilestirHer !== undefined) {
+    const hurt = reached.filter((x) => (cur.combatants[x.c.id]?.hp ?? 0) < x.c.hp && x.c.side !== a.side).length;
+    const me = cur.combatants[a.id];
+    if (hurt && me && me.hp > 0) {
+      let n = 0;
+      for (let k = 0; k < hurt; k++) n += rollDice(formul(p.iyilestirHer, a), rollTag(rng, { kind: 'heal', by: a.id })).total;
+      n = Math.min(n, me.maxHp - me.hp);
+      if (n > 0) { const h: BattleEvent = { type: 'healed', actorId: a.id, targetId: a.id, label: name, amount: n, targetHpAfter: me.hp + n }; events.push(h); cur = applyEvents(cur, [h]); }
+    }
+  }
+  const yz = p.yuzey as { yuzey: string; sure?: number } | undefined;
+  if (yakindaOn(state) && yz && area.hexes.length) {
+    const ev = surfaceEvent(cur, yz.yuzey as Parameters<typeof surfaceEvent>[1], area.hexes, a.id, a.side);
+    const ev2 = ev.type === 'zone_created' && yz.sure !== undefined ? { ...ev, zone: { ...ev.zone, until: state.round + yz.sure - 1 } } : ev;
+    events.push(ev2);
+    cur = applyEvents(cur, [ev2]);
+  }
+  const zemin = p.zemin as { sure: number | 'kalici'; kurtulmaZari?: { yetenek: Ability; zar: string }; zorluArazi?: boolean } | undefined;
   if (zemin && area.hexes.length) {
     const z = zemin.kurtulmaZari;
     const neg = !!z && z.zar.startsWith('-');
     const zone: SpellZone = { id: `${idBase}:zemin:${state.round}`, spellId: 'p113-zemin', name, casterId: a.id, side: a.side, dc, slotLevel: 0, hexes: area.hexes,
       ...(zemin.sure === 'kalici' ? {} : { until: state.round + zemin.sure - 1 }),
-      ...(z ? { p113: { saveDice: { ability: z.yetenek, die: z.zar.replace(/^[+-]/, ''), sign: neg ? -1 : 1 } } } : {}) };
+      ...(z ? { p113: { saveDice: { ability: z.yetenek, die: z.zar.replace(/^[+-]/, ''), sign: neg ? -1 : 1 } } } : {}),
+      // Görev YAKINDA-SIFIR (136 verisi): zemin zorlu arazi (satır içi kural).
+      ...(zemin.zorluArazi === true && yakindaOn(state) ? { spec: { difficult: 2, ground: true, icon: '◈' } as SpellZone['spec'] } : {}) };
     events.push({ type: 'zone_created', zone });
   }
   return events;

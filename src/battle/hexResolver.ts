@@ -18,6 +18,7 @@
  */
 import { gemYuzeyEk } from './gemTam2Core';
 import { matrisOn } from './matrisSurum';
+import { yakindaOn } from './yakindaSurum';
 import { yuzmeOn } from './yuzmeSurum';
 import { touches } from './body';
 import table from '../../data/yuzey-etkilesimleri.json';
@@ -380,6 +381,8 @@ export function incomingOf(next: BattleState, events: BattleEvent[]): Incoming[]
     } else if (e.type === 'attack_resolved' && e.hit) {
       const p = pos(e.targetId);
       if (p) out.push({ kind: 'element', element: e.damageType, hexes: [p], actorId: e.actorId, dc: next.combatants[e.actorId]?.spellSaveDc ?? 10, damage: e.rawDamage, hitIds: [e.targetId], label: e.label });
+      // Görev YAKINDA-SIFIR (136+): isabetin farklı türlü ek hasarları da kendi elementiyle.
+      if (p && yakindaOn(next)) for (const x of e.extra ?? []) if (x.type && x.type !== e.damageType) out.push({ kind: 'element', element: x.type, hexes: [p], actorId: e.actorId, dc: next.combatants[e.actorId]?.spellSaveDc ?? 10, damage: x.raw, hitIds: [e.targetId], label: x.label });
     } else if ((e.type === 'save_resolved' || e.type === 'effect_tick') && e.zoneId && e.damageType && e.damageRolls.length) {
       // Mekanik matris B20 (sürüm 83+; olayda `zoneId`): alan tetiğinin hasarı (Wall of Fire, Blade Barrier, Incendiary Cloud,
       // Storm of Vengeance …) değdiği yaratığın altıgeninde hasar türünde element; tablonun bütün satırları (yalnız "geniş" değil).

@@ -40,6 +40,36 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   - Barbed/Horned Devil Hurl Flame: yanıcı nesneye isabet (`attack_object`) altıgenini alev yüzeyi yapar (`objects.ts`).
   - Likantrop eklerindeki "0 HP'de dönüşme yok" notu bayattı (KARAR104-KALAN uyguluyor): düzeltildi. `riders.test.ts`'in "uygulanmadı"
     sınaması A2 öncesi sürüme (103) taşındı; güncel sürümde bağlı ek "uygulanmadı" demez.
+- **Tur 3 (katalog silahları; 434 → 264):** katalog güçleri `paket.s136.ozellikler` (`scripts/yakinda-esya.py` + `yakinda_esya_silah.py`;
+  güç başına ayrı özellik `esya:<eşya>/o<sıra>`, kaynaklar eşyaya öneklenir `pk-esya-<eşya>-<id>`; 135 ve altında torbaya girmez,
+  `bag.ts`). Kayıtta güç `calisir`/`kismi` + not "YAKINDA-SIFIR (kural sürümü 136): …" (kısmi notu neyin yaklaşık olduğunu söyler).
+  170 güç bağlandı (129 çalışır, 41 kısmi). Eşya düzeyi büyüler (`spells`/`charges`/`recharge`/`dc`, yeni `mod`: kontrol bonusu).
+  - Yeni ilkeller (8; şema `ilkelSema.ts`, belge `PAKET-ILKELLER.md`, kurgusal fikstür `tests/fixtures/paket-136.json`):
+    `surekliHasar` (tur başı süregelen hasar, kurtulma/iyileşmeyle biter, yanma söndürülür), `saldiriEtkisi` (koşullu avantaj/
+    dezavantaj/bonus, `siperYok`, `kalkanYok`, fırsat saldırısı, `yon: bana`), `buyuGucu` (eşyanın büyü DC/saldırı eki), `beceriBonusu`,
+    `silahOzelligi` (yetenek seçimi strDex/strInt/büyü, hasar türü, Heavy yok, erişim), `bedel` (kendine hasar), `sonrakiIsabet`
+    (sonraki isabete ek hasar/bonus/avantaj), `gizliKal` (bu tur ya da ıskada gizlilik bozulmaz).
+  - Yeni tetikler: `hasarVerince`, `kurtulunca`, `kurtulamadi`, `iyilestirince`, `durumVerince`, `buyuVerince`, `dashYapinca`,
+    `ziplayinca`, `yakinVuruldum`, `iskalandim`, `iyilesince`, `saldirmadanTurSonu`; ortak alanlar `bagli` (aynı yükle çok etki),
+    `tepkiyle`, `olayTurleri`, `olayKaynagi`, `olayBuyu`, `saldiriTuru`, `vurulanHaric`. Yeni koşullar (`paket/p136.ts`): ışık, su, buz,
+    yükseklik, uçan, yaşayan, kendi turu, tek silah, kalkan, metal zırh, yanma, biçim, binek, koşu, Dash, zıplama, `kritikDegil`,
+    `bagliSilah`, önekler `hedefAcEnAz`, `turEnCok`, `yanEl`, `kendiYuzey`, `hedefYuzey`, `kendiMod`, `hedefBoyutEnCok`.
+  - Var olan ilkellere alanlar: `hasar` başarısızlık ekleri (itme/çekme, Prone, hız, AC, konsantrasyon/saldırı dezavantajı, süregelen
+    hasar), `durumUygula` ek durumlar/itme/çekme/boyut sınırı, `zarEtkisi` kurtulma/susturma/konsantrasyon dezavantajı, `alanKurtulma`
+    süregelen hasar/başarısızlık etkisi/kişi başı iyileşme/yüzey, `aura` yaratık türü süzgeci, `algi` ışık yayma, `direnc` `del`
+    (direnç delme), `koruma` ağda/bitkide serbest yürüme, `hiz` çarpan/ek eylem/zıplama, `ekSaldiri` erişimdeki bütün düşmanlar ve
+    düğmeyle `saldiriSayisi` kez, kaynak `depo` eşyada (savaş başında boş, karaktere yazılmaz), `kaynakYenile` eşya kaynağında.
+  - 136 davranış değişiklikleri (var olan paketleri de etkiler): `olumdenDon.hp` zarlı (ortalama yerine), `durumUygula`/başarısızlık
+    Prone'u gerçek durum, `hiz` kendine `carpan`/`ekEylem`.
+  - **Yorumlar:** isabet anı yük harcayan güçler ilk uygun isabette kendiliğinden harcar (oyuncuya sorulmaz; `turdaBir`); fırlatılan
+    silahın ele dönüşü motorun varsayılanı (silah elden düşmez), Thrown olmayan silaha `silahFirlat`; seçimli güç (iki ton, element,
+    mevsim) ayrı düğmeler, aynı yük; eşya büyüleri sürümsüz (eşya yükü yolu); `saldirmadanTurSonu` = tur sonunda bu tur hiçbir düşmana
+    saldırmadın; Atik Adım'da fırsat saldırısı yokluğu bütün düşmanlara (kısmi); Gloomfang yeniden atma bütün hasar zarlarında; Blooddrinker
+    yükünde sonraki saldırıya +2; `direnc del` sahibinin o türdeki bütün hasarına; `gizliKal iskalarsa` silah ayrımı yapmaz; Element
+    Yankısı yeni element eskisinin yerine geçer (aynı biçim kimliği); Kıvılcımlı El Baltası'nın iki koşulu birikir (+2); Kan Adakı iki gücü
+    birikebilir; Pactbound çekiçte bağ bonus eylemle paket silah bağı (Pact of the Blade ayrıca tanınmaz); Kanla Diril'in "turda iki
+    kez"i tur başında 2'ye dolan yük; Parlaklık yükü depo kaynağı; Shattervow'un "kılıç kırılır"ı yükün bir daha dolmaması; çok kademeli
+    alan güçleri (Üçlü Çöküş, Yıldız Çekimi) aynı düğmede sırayla; koşu/sürükleme güçleri (Kızgın Hücum) çizgi kurtulması olarak (kısmi).
 
 ## RENKLI-KADIM-DENGE-2: renkli ejderha boss satırlarının ikinci turu, Kolay listeleri (2026-12-10; kural ve kayıt sürümü aynı)
 

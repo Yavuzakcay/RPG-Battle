@@ -16,6 +16,7 @@ import { ruleVersion } from '../ruleVersion';
 import { BOOK, hasBook, p12Features, twinSchoolOf } from './p12core';
 import { p12On } from './p12surum';
 import { kanca122On } from '../kanca122Surum';
+import { kosul136 } from './p136hook';
 import { rollDice, rollTag, type Rng } from '../../rules/dice';
 import type { ActiveEffect, BattleState, Combatant, ReactionSpec, UsableFeature } from '../types';
 import type { Ilkel, PaketBag, PaketOzellik } from './bag';
@@ -123,11 +124,16 @@ export function featWeaponOk(state: BattleState, feat: Pick<PaketOzellik, 'silah
 /** Koşullar (hepsi). `target`: isabet/hedef; `adv`: saldırı avantajlıydı. */
 export function kosulOk(state: BattleState, actor: Combatant, p: Ilkel, target?: Combatant, adv = false, /** GECE-KATALOG-KALAN (110): isabet kritik. */ crit = false): boolean {
   for (const k of (p.kosul as string[] | undefined) ?? []) {
+    // Görev YAKINDA-SIFIR (136; `p136.ts`, yalnız `paket.s136` verisinde): ışık, su, yükseklik, gizlilik, hedef durumu sözcükleri.
+    const r136 = kosul136(state, actor, k, target);
+    if (r136 !== undefined) { if (!r136) return false; continue; }
     // GECE-KATALOG-KALAN (110; yalnız `paket.s110` eşya kancalarının verisinde): can, kalkan ve hedef koşulları.
     if (k === 'yariCan' && !(actor.hp <= actor.maxHp / 2)) return false;
     if (k === 'yarali' && !(actor.hp < actor.maxHp)) return false;
     if (k === 'kalkansiz' && actor.shieldHeld && !actor.shieldOff) return false;
     if (k === 'kritik' && !crit) return false;
+    // Görev YAKINDA-SIFIR (136 verisi): isabet kritik değil.
+    if (k === 'kritikDegil' && crit) return false;
     if (k === 'hedefYariCan' && !(target && target.hp <= target.maxHp / 2)) return false;
     if (k === 'hedefTamCan' && !(target && target.hp >= target.maxHp)) return false;
     if (k === 'hedefOynamadi' && !(target && state.round === 1 && state.order.indexOf(target.id) > state.turnIndex)) return false;
@@ -229,23 +235,28 @@ export function passiveBody(p: Ilkel, c: Combatant, state?: BattleState): Partia
       const turler = [...((p.turler as string[] | undefined) ?? []), ...(p.hasarKaynagi === 'buyu' && (!state || ruleVersion(state) >= 42) ? ['buyu'] : [])];
       // Görev BOSS-ESYA-KANCA (113): sabit azaltma (direnç sonrası; `damageProfile.flat`, Çatlak Element Taşı yolu).
       if (tip === 'azalt') return { k109: { flatReduce: Object.fromEntries(turler.map((t) => [t, flatNum(p.miktar, c)])) } } as Partial<ActiveEffect>;
+      // Görev YAKINDA-SIFIR (136 verisi): direnç delme (`zones.ts` `profileIn` → `pierced`; bağışıklık kalır).
+      if (tip === 'del') return { k109: { pierceResist: { types: turler } } } as Partial<ActiveEffect>;
       return tip === 'bagisiklik' ? { immuneDamage: turler } : tip === 'zaaf' ? { vulnerable: turler } : { resist: turler };
     }
     case 'zarEtkisi': return zarBody(p, c);
     // Kuyruk U1a (sürüm 61+): kademe parametreleri (`flightPrim.ts`); 60 ve altı yalnız `hizFt`.
     case 'ucus': return state && u1aOn(state) ? ucusBody(ucusAt(p, paketLevel(c)), c.speed, (v) => flatNum(v, c))
       : { fly: p.hizFt === undefined || p.hizFt === 'yurume' ? c.speed : flatNum(p.hizFt, c) };
-    case 'hiz': return { speedFt: flatNum(p.artiFt, c) };
+    case 'hiz': return { speedFt: flatNum(p.artiFt, c), ...(typeof p.ziplamaFt === 'number' ? { jumpPlus136: p.ziplamaFt } : {}) };
     case 'boyut': return { size: 1, ...(p.ekHasar ? { hitDie: formul(p.ekHasar, c) } : {}), ...(typeof p.erisimFt === 'number' ? { reachPlus: p.erisimFt } : {}) };
     // P6: engelden geçme (`phase.ts`; zorlu arazi) ve fırsat saldırısı yok.
     case 'engeldenGec': return { phase: p.zorluArazi === false ? {} : { difficult: true }, ...(p.firsatYok === false ? {} : { noProvoke: true }) };
     case 'aura': return state && !auraCoreOn(state) ? null : { auras: [auraSpec(p, c, 0, state)] as unknown as ActiveEffect['auras'] };
     // P7: büyülü vuruş, koruma, algı, saldırmadan kurtulma.
     case 'buyuluVurus': return { pkMagic: val<string[]>(p, 'kapsam') ?? ['kendi'] };
-    case 'koruma': return { ...(p.kritikBagisikligi ? { noCrit: true } : {}), ...(typeof p.konsantrasyonBonusu === 'number' ? { concBonus: p.konsantrasyonBonusu } : {}), ...(p.itmeDirenci && (!state || ruleVersion(state) >= 42) ? { pkPushResist: true } : {}), ...(p.konsantrasyonAvantaji ? { concAdv: true } : {}),
+    case 'koruma': return { ...(p.kritikBagisikligi ? { noCrit: true } : {}), ...(p.agYurur === true ? { webWalker: true as const } : {}), ...(p.bitkiYurur === true ? { plantWalker: true as const } : {}), ...(typeof p.konsantrasyonBonusu === 'number' ? { concBonus: p.konsantrasyonBonusu } : {}), ...(p.itmeDirenci && (!state || ruleVersion(state) >= 42) ? { pkPushResist: true } : {}), ...(p.konsantrasyonAvantaji ? { concAdv: true } : {}),
       ...(Array.isArray(p.durumAvantaji) || p.buyulereAvantaj ? { saveAdvAgainst: [...((p.durumAvantaji as string[] | undefined) ?? []), ...(p.buyulereAvantaj ? ['spell'] : [])] } : {}) };
     case 'algi': return { ...(typeof p.karanlikGorusFt === 'number' ? { darkvision: p.karanlikGorusFt } : {}), ...(typeof p.gercekGorusFt === 'number' ? { pkTruesight: p.gercekGorusFt } : {}),
-      ...(p.gorunmezGor ? { seeInvisible: true } : {}) };
+      ...(p.gorunmezGor ? { seeInvisible: true } : {}),
+      // YAKINDA-SIFIR (136 verisi): ışık yayma (altıgen; `litHexes`).
+      ...(typeof p.isikFt === 'number' ? { light: Math.max(0, Math.floor(ftToHex(p.isikFt, state ?? null))) } : {}),
+      ...(typeof p.losFt === 'number' ? { lightDim: Math.max(0, Math.floor(ftToHex(p.losFt, state ?? null))) } : {}) };
     case 'saldirmadanSave': return { sanctuary: { dc: dcOf(p.save as Record<string, unknown>, c) } };
     // P9 (sürüm 38+): ek tepki hakkı, Flurry ek vuruşu.
     case 'tepkiHakki': return state && !p9On(state) ? null : val<boolean>(p, 'herTur') === false ? null : { pkReactive: true };
@@ -316,6 +327,8 @@ export function auraSpec(p: Ilkel, c: Combatant, i: number, s: HexScaleSrc): Rec
   return { id: `pk-aura:${c.id}:${i}`, name: (p.ad as string | undefined) ?? 'Aura', radius: Math.max(0, Math.floor(ftToHex(flatNum(p.yaricapFt, c), s))), filter, trigger, effect,
     ...(save ? { save: { ability: save.yetenek, dc: dcOf(save, c) } } : {}), ...(p.cesaret !== undefined ? { cesaret: p.cesaret } : {}),
     ...(typeof p.hedefDurum === 'string' ? { requires: p.hedefDurum } : {}),
+    // YAKINDA-SIFIR (136 verisi): yalnız bu yaratık türleri.
+    ...(Array.isArray(p.yaratikTurleri) ? { requiresType: p.yaratikTurleri } : {}),
     // KANCA-122 (122+ okunur, `auraCore.ts`): duyulan aura ve sahibinin canına bağlı DC kademesi.
     ...(p.duyma === true ? { duyma: true } : {}), ...(typeof p.dcKademe === 'number' && p.dcKademe > 0 ? { dcKademe: p.dcKademe } : {}) };
 }
