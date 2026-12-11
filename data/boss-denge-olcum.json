@@ -90,6 +90,20 @@
     "tarih": "2026-12-11"
    }
   },
+  "sigmawyrm": {
+   "normal": {
+    "yuzde": 26,
+    "tohum": 100,
+    "imza": "k35-kasaba-demirci-tapinak|20|{\"sigmawyrm\":1}|null||[[\"sigmawyrm\",{\"can\":1.2,\"hasar\":1.1,\"isabet\":1,\"dc\":1}]]",
+    "tarih": "2026-12-11"
+   },
+   "kolay": {
+    "yuzde": 78,
+    "tohum": 100,
+    "imza": "k35-kasaba-demirci-tapinak|20|{\"sigmawyrm\":1}|{\"geciciCan\":300}||[[\"sigmawyrm\",{\"can\":1.2,\"hasar\":1.1,\"isabet\":1,\"dc\":1}]]",
+    "tarih": "2026-12-11"
+   }
+  },
   "omeglet": {
    "normal": {
     "yuzde": 65,
