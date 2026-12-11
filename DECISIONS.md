@@ -98,6 +98,13 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   gelen glifler (aria-hidden) test beklentisine eklendi, metin aynı. Ana parça 483,66 → 444,66 kB: `strings.ts`'in `builder`
   (oluşturucu) ve `gm` (Game Master) bölümleri tembel TR parçasına (`strings.tr2.ts`; `main.tsx` ilk çizimden önce `loadTrExtra`
   ile yükler, `Strings` tipi ve davranış aynı; modül düzeyinde okuyan yok, okuyan betikler zaten yükler). Döküm `docs/BUNDLE.md`.
+  Son tam `npm test` dört kırmızı daha buldu; dördü de görevden önceki `birlesik`te (d65e848f, temiz kopya) aynen kırmızıydı. Üçü
+  eskimiş beklenti: imza alt sınıf sayısı KANCA-122'nin Dalgıç'ıyla 12 → 13 (`buyu-efekt-tablosu.test.mjs`); buharın okunurluğunu
+  YUZEY-GAZ-DOKU'dan beri gaz dokusu taşıyor, taban dolgusu bilerek 0,26 (`freeHexHizli.test.ts` artık doku opaklığını sınar);
+  K43 yapay zekâ testi (`k43multihex.test.ts`) vurmadan önce gövdenin çevresinde kayan hareketleri uygular, sınanan hedef seçimi
+  aynı (ilk saldırı büyük düşmana). Dördüncüsü `mc6Jeton.test.ts` jeton özeti: temiz kopyada `a2de287d`, altın `4ccbe421`
+  (KIRMIZI-ALTINLAR-YENILE 3 kullanıcının yerel ağacında ölçülmüştü; `icerik/` olmadan da `a2de287d` çıkıyor). Ortama bağlı;
+  altın değiştirilmedi, kullanıcının makinesinde `npx vite-node scripts/mc6-jeton-ozet.ts` ile bakılmalı.
 - **Aşama G — kalan etiketliler dökümü:** `npx vite-node scripts/kalan-etiketliler.ts` → `harita/belgeler/KALAN-ETIKETLILER.md`
   (YAKINDA-ENVANTER ile aynı liste; elle düzenlenmez). Satır başına EN/TR ad, tür, durum, kart etiketi (oyunun TR/EN metin
   tablolarından), eksik, neden (motor kısıtı / tasarım sadeleştirmesi / savaş dışı), taktik etki ve zorluk. Sınıflandırma anahtar
