@@ -5,6 +5,7 @@
  * seviyesini (RENKLI-KADIM-DENGE-2; Kolay'da satırın `kolaySenaryo`/`kolaySeviye`'si). DENGE-SIFIR: Kolay'da satırın
  * `kolayDestek`'i (`geciciCan`: parti üyelerine başlangıç geçici HP'si, `kurtarmaAvantaji`: kurtarma zarlarında avantaj; `--destek '<json>'` ezer); satırın `binici`'si
  * (`--binici <canavar>`): o canavar savaş başında satırın ejderhasının üstünde (Taşıyıcı; taş ejderha Genç bağı ölçümü).
+ * `--gem '{"<kimlik>":{…}}'` yalnız bu süreçte taş ejderha `gem-tam3` `s137` kollarını ezer (aday ölçümü; veri dosyasına dokunmaz).
  * KATALOG-1 F: Mühür Ruhu satırları (`element` alanlı) iki kolda ölçülür: dirençsiz (bilerek) ve hazırlıklı (sim başlangıcında
  * partiye bossun elementine direnç, `setPartyResist`). Parti listesi `--partiler k18` (12 sınıflık duman partileri) ya da
  * virgüllü liste; yoksa `--parti` (varsayılan standart). `--kol dirençsiz|hazırlıklı` tek kol; `--cizgi soguk` aynı çizginin
@@ -26,6 +27,11 @@ const opt = (n: string) => { const i = args.indexOf(n); return i >= 0 ? args[i +
 const runs = Number(args.find((a) => /^\d+$/.test(a)) ?? 200);
 // Görev BOSS-ESYA-KANCA: `--kural-surumu N` (önce/sonra ölçümü; yoksa güncel).
 if (opt('--kural-surumu')) (await import('../battle/create')).setDefaultRuleVersion(Number(opt('--kural-surumu')));
+// DENGE-SIFIR: `--gem` aday kolları (yalnız bu sürecin bellekteki katmanı; paralel ölçümler birbirinin verisini bozmasın).
+if (opt('--gem')) {
+  const { GEM3 } = await import('../battle/gemTam3Core');
+  GEM3.s137 = { ...GEM3.s137, ...(JSON.parse(opt('--gem') as string) as NonNullable<typeof GEM3.s137>) };
+}
 // RENKLI-KADIM-DENGE-2: `kolaySenaryo` / `kolaySeviye` Kolay ölçümünün haritası ve parti seviyesi (yoksa satırınki).
 type Boss = { id: string; ad: string; senaryo: string; seviye: number; normal: Record<string, number>; kolay: Record<string, number>; element?: string; cizgi?: string; kolaySenaryo?: string; kolaySeviye?: number; kolayDestek?: PartySupport; binici?: string };
 const list = (data.bosslar as unknown as Boss[]).filter((b) => (!opt('--boss') || b.id === opt('--boss')) && (!opt('--cizgi') || b.cizgi === opt('--cizgi')));

@@ -4,12 +4,13 @@
  * Ayar ezmeli işlerde (`--liste`, `--senaryo`, `--seviye`, `--destek`, `--binici`; `bossRun.ts` gibi iki zorluğa da uygulanır)
  * imza ezilmiş (etkin) ayardan hesaplanır; yalnız satırın bugünkü ayarıyla aynı imzalı sonuç yazılır (eskisi atlanır, sayısı yazılır).
  * Taş ejderhanın `gem-tam3` katmanı imzada bugünkü hâliyle durduğundan klasörler ölçüm sırasıyla verilmeli (sonraki yazar).
- * `--destek` Normal'e de uygulandığından o işin Normal sonucu yazılmaz. Değer iki partinin ortalaması (`**NN%**`), tohum parti
+ * `--gem` ezmeli iş yalnız ezme `gem-tam3.json` `s137`'deki hâliyle aynıysa yazılır. `--destek` Normal'e de uygulandığından o işin Normal sonucu yazılmaz. Değer iki partinin ortalaması (`**NN%**`), tohum parti
  * satırından. `--yalniz <id,…>`: yalnız bu satırlar.
  */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import boss from '../../data/sim-boss.json';
+import gem3 from '../../data/gem-tam3.json';
 import { ayarImzasi, type BossSatir, type OlcumDosyasi, type Zorluk } from './bossDengeKilit';
 
 declare const process: { argv: string[] };
@@ -47,6 +48,13 @@ for (const l of readFileSync(isDosyasi, 'utf8').split('\n').map((x) => x.trim())
   const satir0 = rows.find((r) => r.id === id);
   if (!satir0 || (yalniz && !yalniz.has(satir0.id))) continue;
   const b = etkin(satir0, parca);
+  // `--gem` aday kolları yalnız veriye yazılmış hâliyle aynıysa geçerli.
+  const gemEz = deger(parca, '--gem');
+  if (gemEz) {
+    const s137 = (gem3 as { s137?: Record<string, unknown> }).s137 ?? {};
+    const ez = JSON.parse(gemEz) as Record<string, unknown>;
+    if (Object.entries(ez).some(([k, v]) => JSON.stringify(v) !== JSON.stringify(s137[k]))) { eski++; continue; }
+  }
   const out = join(klasor, `${etiket}.txt`);
   if (!b || !existsSync(out)) continue;
   const metin = readFileSync(out, 'utf8');
