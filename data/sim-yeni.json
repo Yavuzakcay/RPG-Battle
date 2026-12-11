@@ -31,7 +31,7 @@
     {"id": "efsunbaga", "rol": "boss", "cr": 14, "senaryo": "k29-buzul-kamp", "parti": "boss-hedef", "seviye": 13, "normal": {"efsunbaga": 3}, "kolay": {"efsunbaga": 3}, "kolaySeviye": 15},
     {"id": "horned-huntsman", "rol": "boss", "cr": 14, "senaryo": "orman", "parti": "boss-hedef", "seviye": 14, "normal": {"horned-huntsman": 2}, "kolay": {"horned-huntsman": 2}, "kolaySeviye": 17},
     {"id": "cursed-judge", "rol": "boss", "cr": 15, "senaryo": "k34-beyaz-sehir-dis-kapi", "parti": "boss-hedef", "seviye": 15, "normal": {"cursed-judge": 2}, "kolay": {"cursed-judge": 2}, "kolaySeviye": 17},
-    {"id": "maelstrom-maw", "rol": "boss", "cr": 15, "senaryo": "k29-col-gemi-enkazi", "parti": "boss-hedef", "seviye": 7, "normal": {"maelstrom-maw": 2}, "kolay": {"maelstrom-maw": 2}, "kolaySeviye": 7},
+    {"id": "maelstrom-maw", "rol": "boss", "cr": 15, "senaryo": "k29-col-gemi-enkazi", "parti": "boss-hedef", "seviye": 7, "normal": {"maelstrom-maw": 3}, "kolay": {"maelstrom-maw": 3}, "kolaySeviye": 7},
     {"id": "walking-grove", "rol": "boss", "cr": 15, "senaryo": "orman", "parti": "boss-hedef", "seviye": 9, "normal": {"walking-grove": 4}, "kolay": {"walking-grove": 4}, "kolaySeviye": 10},
     {"id": "cursed-jailer", "rol": "boss", "cr": 19, "senaryo": "k34-beyaz-sehir-dis-kapi", "parti": "boss-hedef", "seviye": 12, "normal": {"cursed-jailer": 3}, "kolay": {"cursed-jailer": 3}, "kolaySeviye": 13},
     {"id": "koro-yi-nisyan", "rol": "boss", "cr": 17, "senaryo": "k35-kasaba-lagim", "parti": "boss-hedef", "seviye": 17, "normal": {"koro-yi-nisyan": 1}, "kolay": {"koro-yi-nisyan": 1}, "kolaySeviye": 20},

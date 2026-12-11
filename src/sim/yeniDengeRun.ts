@@ -3,6 +3,7 @@
  * (senaryo, parti, parti seviyesi, Normal/Kolay düşman listesi); ayar yalnız bu listelerle yapılır.
  *   npx vite-node src/sim/yeniDengeRun.ts -- 100 [--id a,b] [--zorluk normal|kolay] [--kural-surumu N]
  * Satır başına bir markdown satırı (kazanma, zaman aşımı, ortalama tur, süre) ve `--json <dosya>` ile JSON satırları.
+ * `--liste '{"id":n}' [--seviye N] --zorluk normal|kolay`: satırın listesini bu ölçüm için değiştirir (eşlikçili ara değer denemesi).
  * `--ara` (yalnız öneri; veri yazmaz): satırın ana yaratık adedini (gerekirse parti seviyesini) hedef aralığa düşene dek adım adım
  * değiştirir (N tohum, öneri; kesin değer 100 tohumlu ölçümle). Normal hedef boss %45–65, diğer %60–80; Kolay (boss) %70–85.
  */
@@ -113,13 +114,15 @@ if (args.includes('--ara')) {
   }
   process.exit(0);
 }
+// `--liste '{"id":n,…}' [--seviye N]` (yalnız deneme): satırın listesini/seviyesini bu ölçüm için değiştirir (eşlikçili ara değer).
+const listeOpt = opt('--liste') ? (JSON.parse(opt('--liste') as string) as Record<string, number>) : undefined;
 for (const r of rows) {
   const base = SCENARIOS.find((s) => s.id === r.senaryo);
   if (!base) throw new Error(`${r.id}: senaryo yok: ${r.senaryo}`);
   for (const d of diffs) {
-    const list = d === 'kolay' ? r.kolay : r.normal;
+    const list = listeOpt ?? (d === 'kolay' ? r.kolay : r.normal);
     if (!list) continue;
-    const lvl = d === 'kolay' ? r.kolaySeviye ?? r.seviye : r.seviye;
+    const lvl = opt('--seviye') ? Number(opt('--seviye')) : d === 'kolay' ? r.kolaySeviye ?? r.seviye : r.seviye;
     setPartyKind(r.parti);
     const t = Date.now();
     const m = measure({ ...base, byLevel: { ...base.byLevel, [lvl]: list } }, runs, 1, lvl);
