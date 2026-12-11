@@ -15,12 +15,7 @@
    "can": 1.15,
    "hasar": 1.15
   },
-  "sigmawyrm": {
-   "can": 1.2,
-   "hasar": 1.2,
-   "isabet": 1,
-   "dc": 1
-  },
+  "sigmawyrm": {"dc": 0},
   "omeglet": {
    "can": 0.75,
    "hasar": 0.8,
@@ -108,6 +103,7 @@
   "gammawyrm": {"ac": -3},
   "sigmlet": {"isabet": -1},
   "deltlet": {"ac": -1, "can": 0.95},
-  "alphlet": {"can": 1.18}
+  "alphlet": {"can": 1.18},
+  "sigmawyrm": {"dc": 0}
  }
 }
