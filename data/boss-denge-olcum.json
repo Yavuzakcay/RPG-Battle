@@ -132,6 +132,14 @@
     "tarih": "2026-12-11"
    }
   },
+  "omegadrake": {
+   "kolay": {
+    "yuzde": 71,
+    "tohum": 100,
+    "imza": "k36-iskele|15|{\"omegadrake\":1}|{\"geciciCan\":300}||[[\"omegadrake\",{\"can\":0.8,\"hasar\":0.8,\"dc\":-1}]]",
+    "tarih": "2026-12-11"
+   }
+  },
   "omegawyrm": {
    "normal": {
     "yuzde": 23,
