@@ -49,12 +49,6 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
     gizlenmişin yeri bilinir (`imza122.ts` `webSenseKnows`, `registerKnowsWhere`; görünmezliğin dezavantajı sürer); Incapacitated
     iken sezmez. Yalnız Ağın Sezgisi (genel Tremorsense'e dokunulmadı: bütün canavarların dengesini değiştirirdi).
   - 136 ve altı aynen (`yeniImza.test.ts` 136 testleri, `temizlikB.test.ts` 136 kolları). Testler `src/battle/temizlikB.test.ts`.
-- **Aşama E — "Yakında" etiketi (yalnız arayüz metni, mantık aynı):** Serüven haritasındaki içi olmayan yerleşim düğümü "Yakında"
-  yerine "Kapıları kapalı" (EN "Gates closed"), düğüm paneli hikâye diliyle ("Kapılar sürgülü… yol buradan geçer"), Game Master
-  notu geliştirme dilinden arındı ("bu yerleşimin içi yok; parti yalnız yoldan geçer"); şehir görünümünde açılmayan bina "Kepenkler
-  kapalı" (EN "Shutters closed"). Kilit testi (`gostermelikYok.test.ts`) metin dosyalarında tırnak içi "Yakında"/"Coming soon"
-  etiketini ve geliştirme dili yer tutucusunu ("henüz hazır değil", "sonraki görevde dolacak", "Kuyruk N'te dolacak") reddeder.
-  İçe aktarılan paketin "N özellik çalışmıyor"/"Deneysel" uyarısına dokunulmadı.
 - **Aşama D — taktik katalog kısmileri (kural sürümü 137; veri `paket.s137`, üretici `scripts/temizlik_esya.py`, `python
   scripts/yakinda-esya.py` yazar):** 211 katalog kısmisinden notu alan/şekil ya da hedefleme sadeleştirmesi söyleyenler ayrıldı
   (envanter bölümü "Katalog alan/şekil ve hedefleme sadeleştirmeleri"); taktik kararı değiştiren 22'si düzeltildi: 19'u tam (katalog
@@ -77,6 +71,22 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
     hasardan sonra), Haste Spore Pod (bulut yok).
   - Kalan 37 alan/şekil kısmisi kartta farkıyla yazılı (çoğu altıgen seçimli mayın/küre, koşu + sürükleme, alan bırakan bulut:
     yeni motor yolu ister ya da taktik etkisi düşük). Testler `src/battle/temizlikD.test.ts`.
+- **Aşama E — "Yakında" etiketi (yalnız arayüz metni, mantık aynı):** Serüven haritasındaki içi olmayan yerleşim düğümü "Yakında"
+  yerine "Kapıları kapalı" (EN "Gates closed"), düğüm paneli hikâye diliyle ("Kapılar sürgülü… yol buradan geçer"), Game Master
+  notu geliştirme dilinden arındı ("bu yerleşimin içi yok; parti yalnız yoldan geçer"); şehir görünümünde açılmayan bina "Kepenkler
+  kapalı" (EN "Shutters closed"). Kilit testi (`gostermelikYok.test.ts`) metin dosyalarında tırnak içi "Yakında"/"Coming soon"
+  etiketini ve geliştirme dili yer tutucusunu ("henüz hazır değil", "sonraki görevde dolacak", "Kuyruk N'te dolacak") reddeder.
+  İçe aktarılan paketin "N özellik çalışmıyor"/"Deneysel" uyarısına dokunulmadı.
+- **Aşama F — teknik temizlik:** altı kırmızı test: "Dal" düğmesine açıklama (`hints.dive`, TR/EN); jeton sayımları
+  JETON-3-ALT-SINIF'in 20 Dalgıç jetonunu (ranger ID10, 10 ırk × 2 cinsiyet) saymıyordu: karakter jetonu 2876 → 2896 (96 px
+  kopyaları zaten vardı, `karakter-kucuk` gerekmedi), Dragonborn 266 → 268, Celestial 290 → 292; sakatlık kartı başlığına sonradan
+  gelen glifler (aria-hidden) test beklentisine eklendi, metin aynı. Ana parça 483,66 → 444,66 kB: `strings.ts`'in `builder`
+  (oluşturucu) ve `gm` (Game Master) bölümleri tembel TR parçasına (`strings.tr2.ts`; `main.tsx` ilk çizimden önce `loadTrExtra`
+  ile yükler, `Strings` tipi ve davranış aynı; modül düzeyinde okuyan yok, okuyan betikler zaten yükler). Döküm `docs/BUNDLE.md`.
+- **Aşama G — kalan etiketliler dökümü:** `npx vite-node scripts/kalan-etiketliler.ts` → `harita/belgeler/KALAN-ETIKETLILER.md`
+  (YAKINDA-ENVANTER ile aynı liste; elle düzenlenmez). Satır başına EN/TR ad, tür, durum, kart etiketi (oyunun TR/EN metin
+  tablolarından), eksik, neden (motor kısıtı / tasarım sadeleştirmesi / savaş dışı), taktik etki ve zorluk. Sınıflandırma anahtar
+  sözcük kurallarıyla betikte; belge başında yazılı. "çalışmıyor-paket" yalnız içe aktarılan pakette olur (tarayıcı belleği), depoda 0.
 
 ## YAKINDA-SIFIR: göstermelik özellik kalmayacak (2026-12-10; kural sürümü 136, kayıt sürümü 39)
 
