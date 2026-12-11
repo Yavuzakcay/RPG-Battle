@@ -41,7 +41,8 @@ import type { Offset } from '../rules/hex';
 import { rollD20, rollDie, rollTag, type Rng } from '../rules/dice';
 import type { DiceMode } from '../rules/manualDice';
 import { skillBonus, type Skill } from '../rules/skills';
-import { activeItemNames, armorProficient, deriveStats, raceResistances, type CharacterSheet, type Scores } from '../rules/stats';
+import { activeItemNames, armorProficient, effectItemNames, deriveStats, raceResistances, type CharacterSheet, type Scores } from '../rules/stats';
+import { bindNameOf, muhurSlot, slotAllowsBind } from '../rules/sigilSlot';
 import { armor, getClass, getMonster, getRace, items, spells, weapons, type Lineage, type Monster, type ReactionMechanic } from '../data';
 import { lineageOf, lineageSpells, raceDarkvision } from '../rules/lineage';
 import { featEffects, sheetFeats } from '../rules/advancement';
@@ -245,7 +246,8 @@ function combatantFromSheet0(
   const c = combatantFromSheet0Items(sheet, opts);
   // Görev BOSS-ATOLYESI (A1, 124+): büyülü eşyanın bağlı olduğu silahlar (eşya kancası ya da bonusu olmasa da büyülü; 123 ve
   // altı savaşta `startBattle` çıkarır).
-  const magicW = [...new Set(activeItemNames(sheet).filter(bindableItem).map((n) => boundWeaponId(sheet, n)).filter((x): x is string => !!x))];
+  // Görev YAKINDA-SIFIR Tur 5: zırh/tılsım yuvasındaki Mühür Taşı silaha bağlanmaz (`slotAllowsBind`).
+  const magicW = [...new Set(activeItemNames(sheet).filter((n) => bindableItem(n) && slotAllowsBind(sheet, n)).map((n) => boundWeaponId(sheet, n)).filter((x): x is string => !!x))];
   return magicW.length ? { ...c, buyuluSilahlar: magicW } : c;
 }
 
@@ -257,7 +259,11 @@ function combatantFromSheet0Items(
   const c0 = combatantFromSheetBase(defaultRuleVersion() < ALT_SOY_VERSION ? { ...sheet, soyKapali: true } : sheet, opts);
   // Görev P7: eşya kancaları (eşyanın paket ilkelleri savaşçının paketine).
   // KANCA-122 (A1b): eşya özelliğine bağlı silah (122+ savaşta isabet ilkelleri yalnız onunla; `featWeaponOk`).
-  const ib = itemBag(activeItemNames(sheet), defaultRuleVersion(), (n) => (bindableItem(n) ? boundWeaponId(sheet, n) : undefined));
+  // Görev YAKINDA-SIFIR Tur 5 (136+): Mühür Taşı yuvası (`sigilSlot.ts`): silah yuvasında bağlı silah, çerçeve taşınkiyle.
+  const ib = itemBag(activeItemNames(sheet), defaultRuleVersion(), (n) => {
+    const bn = bindNameOf(sheet, n);
+    return bindableItem(bn) && slotAllowsBind(sheet, n) ? boundWeaponId(sheet, bn) : undefined;
+  }, (n) => muhurSlot(sheet, n));
   const c1 = ib ? { ...c0, paket: mergeBags(c0.paket, ib.bag), resources: { ...c0.resources, ...ib.resources } } : c0;
   // Görev YAKINDA-SIFIR (136+): eşya güçlerinin büyü DC'si / büyü saldırısı (`buyuGucu`; beceri ekleri süren etkiyle, `passiveBody`).
   const st = defaultRuleVersion() >= YAKINDA_VERSION && ib ? itemStat136(ib.bag) : null;
@@ -274,7 +280,8 @@ function combatantFromSheet0Items(
     ...(itemSpells136(ib?.bag, c2.spellNames).length ? { spellNames: [...c2.spellNames, ...itemSpells136(ib?.bag, c2.spellNames)] } : {}),
   };
   // Görev KARAR104 (A10): silah eşyasının bağlı silahı (yalnız 104+ savaşta kullanılır: `k104Alt`, `k104` işareti).
-  const p = itemParts(activeItemNames(sheet), opts.id, (n) => (bindableItem(n) ? boundWeaponId(sheet, n) : undefined));
+  // Tur 5: yuvaya takılı taşın taban etkileri yalnız tılsım yuvasında (`effectItemNames`).
+  const p = itemParts(effectItemNames(sheet), opts.id, (n) => (bindableItem(n) ? boundWeaponId(sheet, n) : undefined));
   // Görev MORA-CUBBE-VE-DENGE 3b (118+): büyü saldırısı ve DC'si ayrı bonus (`bonus.spellAttack`/`spellDc`); en büyüğü geçerli.
   const odak = defaultRuleVersion() >= MORA_DENGE_VERSION;
   const spellAtk = Math.max(p.spellBonus, odak ? p.spellAttackBonus : 0);
@@ -1072,7 +1079,8 @@ export function startBattle(
       || (rules >= 38 && paketInitAdv(p));
     // Görev TE99 (sürüm 99+, SRD 5.2.1 s. 13 inisiyatif DEX kontrolü; s. 92 Armor Training "any D20 Test that involves …
     // Dexterity"): DEX kontrol dezavantajı (eğitimsiz zırh, ağır yük) inisiyatifte de.
-    const dis = isIncapacitated(p.conditions) || (rules >= TE99_VERSION && (p.effects ?? []).some((e) => e.checkDis?.includes('dex')));
+    // Görev YAKINDA-SIFIR Tur 5 (136+, Elixir of Vigilance): baskına uğramaz (Incapacitated başlasa da dezavantaj yok).
+    const dis = (isIncapacitated(p.conditions) && !(rules >= YAKINDA_VERSION && (p.effects ?? []).some((e) => e.noSurprise136))) || (rules >= TE99_VERSION && (p.effects ?? []).some((e) => e.checkDis?.includes('dex')));
     const d = adv !== dis ? rollD20(adv ? 'advantage' : 'disadvantage', tag).kept : rollDie(20, tag);
     // Bitkinlik (Görev S1): inisiyatif DEX kontrolü, −2 × seviye.
     // Kuyruk AS1b (sürüm 71): iç mekân haritasında alt soyun inisiyatif farkı.

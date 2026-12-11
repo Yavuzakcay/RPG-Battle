@@ -7,6 +7,7 @@
  */
 import { registerAttackMods136, registerKosul136, type AttackMods136 } from './p136hook';
 import { registerHitHook } from '../hitHooks';
+import { registerAfterAttack } from '../reactionHooks';
 import { yakindaOn } from '../yakindaSurum';
 import { lightLevelAt } from '../maprules';
 import { isWater, surfacesAt } from '../surfaces';
@@ -83,6 +84,8 @@ registerKosul136((state, actor, k, target) => {
     case 'canCeyrekAlti': return on && actor.hp > 0 && actor.hp < actor.maxHp / 4;
     case 'hedefBaskasi': return on && !!target && target.id !== actor.id;
     case 'hedefMeydan': return on && !!target?.effects?.some((e) => e.tauntBy === actor.id);
+    // Tur 5: çılgın değilsin (Berserker Axe laneti tekrar tetiklenmez).
+    case 'cilginDegil': return on && !actor.effects?.some((e) => e.berserk136);
     default: break;
   }
   if (k.startsWith('hedefAcEnAz:')) return on && !!target && target.ac >= Number(k.slice(12));
@@ -93,6 +96,8 @@ registerKosul136((state, actor, k, target) => {
   if (k.startsWith('hedefBoyutEnCok:')) return on && !!target && 'TSMLHG'.indexOf(target.size ?? 'M') <= 'TSMLHG'.indexOf(k.slice(16));
   if (k.startsWith('kendiZemin:')) { const ch = tileChar(state, actor); return on && !!ch && k.slice(11).includes(ch); }
   if (k.startsWith('kendiMod:')) { const [, ab, n] = k.split(':'); return on && ((actor.modifiers as Record<string, number>)[ab as string] ?? 0) >= Number(n); }
+  // Tur 5: hedefin bu türe direnci var (Arsonist's Tincture).
+  if (k.startsWith('hedefDirenc:')) return on && !!target && k.slice(12).split('/').some((x) => damageProfile(target).resistances.includes(x));
   return undefined;
 });
 
@@ -114,7 +119,10 @@ registerAttackMods136((state, actor, target, option, opportunity): AttackMods136
   };
   for (const feat of actor.paket?.ozellikler ?? []) for (const p of feat.ilkeller) {
     if (p.tur !== 'saldiriEtkisi' || tetikOf(p) !== 'pasif' || val<string>(p, 'yon') === 'bana') continue;
-    if (!featWeaponOk(state, feat, option.weaponId) || !kindOk(val<string>(p, 'saldiri'), option) || (p.firsat === true && !opportunity)) continue;
+    // Tur 5: `digerSilahlar` yalnız eşyanın bağlı silahı dışındaki silahlarla (Berserker Axe laneti); silahsız vuruş ve büyü değil.
+    if (p.digerSilahlar === true) { if (option.spell || !option.weaponId || option.weaponId === 'unarmed-strike' || option.weaponId === feat.silah) continue; }
+    else if (!featWeaponOk(state, feat, option.weaponId)) continue;
+    if (!kindOk(val<string>(p, 'saldiri'), option) || (p.firsat === true && !opportunity)) continue;
     if (!kosulOk(state, actor, p, target)) continue;
     // Siperi yok say (yarım: 2, üç çeyrek: 5) ve hedefin kalkan AC'sini yok say (kalkan +2 karşılığı saldırı zarına).
     if (p.etki === 'siperYok') { out.coverIgnore = Math.max(out.coverIgnore ?? 0, p.miktar !== undefined ? flatNum(p.miktar, actor) : 2); continue; }
@@ -130,6 +138,18 @@ registerAttackMods136((state, actor, target, option, opportunity): AttackMods136
   for (const e of actor.effects ?? []) {
     if (e.attackBonus136) { out.bonus += e.attackBonus136; }
     if (e.p136Next?.adv && (!e.p136Next.targetId || e.p136Next.targetId === target.id)) out.sources.push({ effect: 'advantage', reason: e.name });
+  }
+  return out;
+});
+
+/** Tur 5 (136): `bicim.saldiridaBiter` etkisi sahibinin uygun ilk saldırısından sonra biter (isabet ya da ıska; özel ok). */
+registerAfterAttack((state, attackerId, _targetId, info) => {
+  if (!yakindaOn(state)) return [];
+  const out: BattleEvent[] = [];
+  for (const e of state.combatants[attackerId]?.effects ?? []) {
+    const k = e.endsOnAttack136;
+    if (!k || (k === 'menzilli' && info.melee)) continue;
+    out.push({ type: 'effect_ended', targetId: attackerId, effectId: e.id, name: e.name, reason: 'used' });
   }
   return out;
 });
@@ -215,7 +235,9 @@ export function olayTaramasi(before: BattleState, next: BattleState, events: Bat
     const key = `${d.dealer}>${d.targetId}`;
     const o = byPair.get(key);
     if (o) { if (d.type && !o.hasarTurleri?.includes(d.type)) o.hasarTurleri = [...(o.hasarTurleri ?? []), d.type]; continue; }
-    byPair.set(key, { ownerId: d.dealer, tetik: 'hasarVerince', otherId: d.targetId, hasarTuru: d.type, hasarTurleri: d.type ? [d.type] : [], ...(k ? { kaynak: k } : {}) });
+    // Tur 5: büyü komutunda büyünün adı (`olayBuyu`: Magic Missile ek oku).
+    const spellName = cmd.type === 'cast_spell' ? cmd.spellName : undefined;
+    byPair.set(key, { ownerId: d.dealer, tetik: 'hasarVerince', otherId: d.targetId, hasarTuru: d.type, hasarTurleri: d.type ? [d.type] : [], ...(k ? { kaynak: k } : {}), ...(spellName ? { buyu: spellName } : {}) });
   }
   out.push(...byPair.values());
   for (const e of events) {

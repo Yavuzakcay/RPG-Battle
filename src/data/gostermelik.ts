@@ -38,6 +38,8 @@ export interface GKayit {
 }
 
 const GM = (siniflandirma as unknown as { gm: Record<string, string> }).gm;
+/** Kodla çalışan eşyalar (ör. Poisoner's Kit: Cunning Strike Poison seçeneği; `esya-siniflandirma.json` `kod`). */
+const KOD = (siniflandirma as unknown as { kod?: Record<string, string> }).kod ?? {};
 
 /** Eşyanın veride mekaniği var mı (Dungeondex prospektüsünün ölçütü, `prospektus/esya.ts`). */
 export function itemHasMechanic(it: Item): boolean {
@@ -114,11 +116,14 @@ export function gostermelikEnvanter(): GKayit[] {
         const base = { kategori: 'katalog-esya' as const, kaynak: it.id, kimlik: `${it.id}#${i}`, ad: `${it.name}: ${o.ad}` };
         if (o.durum === 'planli' || o.durum === 'calismiyor') push({ ...base, durum: 'yok', neden: o.not ?? o.durum });
         else if (o.durum === 'kismi') push({ ...base, durum: 'kismi', neden: o.not });
+        // Görev YAKINDA-SIFIR Tur 5: savaş dışı anlatı (Serüven/Game Master) açıkça etiketli.
+        else if (o.durum === 'hikaye' || o.durum === 'savas-disi') push({ ...base, durum: o.durum, neden: o.not });
       });
       continue;
     }
     if (it.offCombat) { push({ kategori: 'esya', kaynak: 'esya', kimlik: it.id, ad: it.name, durum: 'savas-disi', neden: it.offCombat }); continue; }
     if (GM[it.id]) { push({ kategori: 'esya', kaynak: 'esya', kimlik: it.id, ad: it.name, durum: 'yok', neden: GM[it.id] }); continue; }
+    if (KOD[it.id]) continue;
     if (!itemHasMechanic(it)) push({ kategori: 'esya', kaynak: 'esya', kimlik: it.id, ad: it.name, durum: 'yok', neden: 'veride mekanik yok ("Yalnız açıklama")' });
   }
 

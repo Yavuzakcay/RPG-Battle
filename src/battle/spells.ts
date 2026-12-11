@@ -1,4 +1,5 @@
 /** Büyü yapma: slot harcama, saldırı ve save büyüleri, iyileştirme, durumlar. */
+import { yakindaOn } from './yakindaSurum';
 import { spellTargetHookEvents } from './spellTargetHook';
 import { dominantType, sakatlikAdaylari, sakatlikPay } from './sakatlik';
 import { sakatlikSurumOn } from './sakatlikSurum';
@@ -1077,7 +1078,9 @@ function castSpell(state: BattleState, actor: Combatant, cmd: CastCommand, spell
         ...(innateFor(current, actor, spell.name) ? [{ effect: 'advantage' as const, reason: 'Innate Sorcery' }] : []),
       ];
       const mode = combineModes(elusiveFilter(t, sources));
-      const attackInput = { attackBonus: actor.spellAttack ?? 0, targetAc: effectiveAc(current, t) + cover, mode, damage: expr, autoCritical: isAutoCritical(t.conditions, near5(t)), extra: attackDice(actor) };
+      // Görev YAKINDA-SIFIR Tur 5 (136+): eliksir kritik eşiği büyü saldırısında da (`pkCritOn`, eliksir etkisi).
+      const crit136 = yakindaOn(current) ? Math.min(20, ...(actor.effects ?? []).filter((e) => e.eliksir136).map((e) => e.pkCritOn ?? 20)) : 20;
+      const attackInput = { attackBonus: actor.spellAttack ?? 0, targetAc: effectiveAc(current, t) + cover, mode, damage: expr, autoCritical: isAutoCritical(t.conditions, near5(t)), extra: attackDice(actor), ...(crit136 < 20 ? { critOn: crit136 } : {}) };
       let res = resolveAttack(attackInput, rollTag(rng, { by: actor.id }));
       // Kuyruk 19 (srdK19): Greater Magic Resistance (büyü saldırıları kendiliğinden ıskalar), Reflective Carapace (menzilli büyü saldırısı etkilemez).
       if (t.traits?.includes('greater-magic-resistance') || (rangedSpell && t.traits?.includes('reflective-carapace'))) res = { ...res, hit: false, critical: false, damage: null };

@@ -20,6 +20,8 @@ export interface HitContext {
   weaponId?: string;
   /** YAKINDA-SIFIR Tur 4: fırlatılan silah (Thrown, dönen silah) ya da Sling saldırısı (paket `ekHasar.saldiri: firlatma`). */
   thrown?: boolean;
+  /** YAKINDA-SIFIR Tur 5: saldırı zarı doğal 20 (paket `aniOlum.dogal20`: Vorpal Sword, Nine Lives Stealer). */
+  natural20?: boolean;
 }
 /** KANCA-122 (A3, `canCal`): isabetin uygulanan hasarı türlere göre (direnç sonrası; isabet tepkisi sonrası toplamla sınırlı). */
 export interface HitDealt { total: number; byType: Record<string, number> }

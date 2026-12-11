@@ -364,7 +364,7 @@ export const en: Strings = {
         don: 'Don / doff', strength: 'Strength requirement', stealth: 'Stealth', category: 'Category', reason: 'Note', diff: 'Differs in game', fixedDc: 'Fixed DC', setAbility: 'Ability score', requires: 'Requirement',
         base: 'Base weapon / armor', baseDiff: 'Base difference (not in the game yet)', attuneBy: 'Attunement requirement', source: 'Source', features: 'Working / not working powers' },
       katNadirlik: { olagandisi: 'Uncommon', nadir: 'Rare', cokNadir: 'Very Rare', efsanevi: 'Legendary', yadigar: 'Artifact' } as Record<string, string>,
-      katDurum: { calisir: 'works', kismi: 'partly works', planli: 'planned (not in the game yet)', calismiyor: 'not working' } as Record<string, string>,
+      katDurum: { calisir: 'works', kismi: 'partly works', planli: 'planned (not in the game yet)', calismiyor: 'not working', hikaye: 'story (Adventure / Game Master)', 'savas-disi': 'out of combat' } as Record<string, string>,
       katKaynak: (ref: string) => `Dice & Hex original item catalog (${ref})`, priceless: 'Cannot be sold / priceless',
       muhur: { kademe: 'Tier', ruh: 'Seal Spirit', socket: 'Socketable', hosts: { zirh: 'armor', kalkan: 'shield', cubbe: 'robe (rare+)', ozel: "Hex's Paladin Armor, Guardian Dragon Sigil" } as Record<string, string>, tier: { 1: 'Tier 1 · Cracked Stone', 2: 'Tier 2 · Awakened Stone', 3: 'Tier 3 · Boss Stone' } as Record<number, string> },
       anaBoss: {
@@ -755,6 +755,8 @@ export const en: Strings = {
       sockets: 'Sockets', socketsSum: (n: number, max: number) => `${n}/${max} stones`, socketEmpty: 'Empty socket', socketSlot: (i: number) => `Socket ${i}`,
       socketTier: (t: number) => `tier ${t}`, socketPermanent: 'permanent fusion (cannot be removed)', socketNone: 'No armor, shield or robe with sockets.', socketInfo: 'A seal stone grants its effect to the wearer only while set in a socket; a loose stone does nothing. Tier 1 goes into armor and shields, tier 2 into rare or better armor/shields/robes, tier 3 only into Kaltakkiran\'s Paladin Armor and the Guardian Dragon Sigil.',
       boundWeapon: 'Bound weapon', boundMain: (w: string) => `main weapon (${w})`, boundNone: 'No suitable weapon: the item’s bonus does not apply in battle (add a suitable weapon first).',
+      sigilSlot: 'Slot', sigilSlots: { silah: 'Weapon slot', zirh: 'Armor slot', tilsim: 'Talisman slot' } as Record<'silah' | 'zirh' | 'tilsim', string>,
+      frameStone: 'Framed stone', frameNone: 'No Sigil Stone: the mounting has no effect (add a Sigil Stone first).', frameFirst: (n: string) => `first stone (${n})`,
       offHandShort: 'With two light weapons you get an extra strike (bonus action).',
       autoUnarmed: 'Unarmed strike', autoUnarmedText: 'You use your hand: 1 + Strength damage. Always ready.',
       autoTraining: 'Your training', autoTrainingText: (armor: string, weapons: string) => `Armor: ${armor}. Weapons: ${weapons}.`,

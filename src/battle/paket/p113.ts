@@ -42,6 +42,7 @@ import { alive, canPay, costOf, dcOf, flatNum, formul, resKey, usedKey, val, typ
 import { ftToHex, hexToFt, adjacentFt } from '../../rules/hexScale';
 import { yakindaOn } from '../yakindaSurum';
 import { surfaceEvent } from '../surfaces';
+import { spells } from '../../data';
 
 type Ref = { feat: PaketOzellik; p: Ilkel; i: number };
 const refs = (c: Combatant | undefined, pred: (p: Ilkel) => boolean): Ref[] =>
@@ -56,7 +57,8 @@ const untilRounds = (state: BattleState, n: unknown): Partial<ActiveEffect> => (
 /** Alanın tanımı (paket alanları). */
 export function areaSpecOf(p: Record<string, unknown>): AreaTargetSpec {
   const sh = SHAPES[p.sekil as string] ?? SHAPES.yayilim!;
-  return { ...sh, sizeFt: Number(p.boyFt ?? 5), ...(p.sekil === 'cizgi' ? { widthFt: Number(p.genislikFt ?? 5) } : {}), targets: 'enemies' };
+  // YAKINDA-SIFIR Tur 5 (136 verisi): `herkes`: alandaki bütün yaratıklar (fırlatılan bomba).
+  return { ...sh, sizeFt: Number(p.boyFt ?? 5), ...(p.sekil === 'cizgi' ? { widthFt: Number(p.genislikFt ?? 5) } : {}), targets: p.herkes === true ? 'all' : 'enemies' };
 }
 
 /** Düğme alanı altıgen ister mi (yayılım kendinden). */
@@ -142,9 +144,11 @@ export function alanKurtulmaRun(state: BattleState, a: Combatant, p: Record<stri
       }
       s1 = applyEvents(s1, more);
       local.push(...more);
-      const itme = p.itme as { yon: 'it' | 'cek'; mesafeFt: number } | undefined;
-      if (itme && a.pos && (s1.combatants[t0.id]?.hp ?? 0) > 0) {
-        const mv = forcedMove(s1, t0.id, itme.yon === 'it' ? 'push' : 'pull', itme.mesafeFt, a.id, rng, { origin: a.pos });
+      const itme = p.itme as { yon: 'it' | 'cek'; mesafeFt: number; merkezden?: boolean } | undefined;
+      // Tur 5 (136 verisi): `merkezden`: küre merkezinden itme / merkezine çekme (fırlatılan bomba).
+      const origin = itme?.merkezden === true && aim && yakindaOn(state) ? aim : a.pos;
+      if (itme && origin && (s1.combatants[t0.id]?.hp ?? 0) > 0) {
+        const mv = forcedMove(s1, t0.id, itme.yon === 'it' ? 'push' : 'pull', itme.mesafeFt, a.id, rng, { origin });
         local.push(...mv);
         s1 = applyEvents(s1, mv);
       }
@@ -162,9 +166,11 @@ export function alanKurtulmaRun(state: BattleState, a: Combatant, p: Record<stri
         if (sk) fx136.push({ type: 'effect_added', targetId: t3.id, effect: { id: `${idBase}:surekli:${t3.id}`, name, sourceId: a.id, icon: sk.yanma ? '🔥' : '🩸',
           ongoing: { dice: formul(sk.zar, a), type: sk.hasarTuru, save: 'con', dc: 0, noSave: true, ...(sk.yanma ? { extinguish: true } : {}) },
           ...(sk.iyilesinceBiter ? { endsOnHeal: true } : {}), until: state.round + (sk.sure ?? 2) } as ActiveEffect });
-        const be = p.basarisizEtki as { tepkiYok?: boolean; konsDez?: boolean; acBonusu?: unknown; hizFt?: unknown; sure?: number } | undefined;
-        if (be) fx136.push({ type: 'effect_added', targetId: t3.id, effect: { id: `${idBase}:etki:${t3.id}`, name, sourceId: a.id,
-          ...(be.tepkiYok ? { noReactions: true } : {}), ...(be.konsDez ? { concDis: true } : {}),
+        const be = p.basarisizEtki as { tepkiYok?: boolean; konsDez?: boolean; acBonusu?: unknown; hizFt?: unknown; sure?: number; iyilesmeYok?: boolean; konsKir?: boolean } | undefined;
+        // Tur 5: konsantrasyonu hemen biter.
+        if (be?.konsKir && t3.concentration) fx136.push({ type: 'concentration_ended', actorId: t3.id, label: t3.concentration.spell });
+        if (be && Object.keys(be).some((k) => k !== 'konsKir' && k !== 'sure')) fx136.push({ type: 'effect_added', targetId: t3.id, effect: { id: `${idBase}:etki:${t3.id}`, name, sourceId: a.id,
+          ...(be.tepkiYok ? { noReactions: true } : {}), ...(be.konsDez ? { concDis: true } : {}), ...(be.iyilesmeYok ? { noHeal: true } : {}),
           ...(be.acBonusu !== undefined ? { ac: flatNum(be.acBonusu, a) } : {}), ...(be.hizFt !== undefined ? { speedFt: flatNum(be.hizFt, a) } : {}),
           ...untilRounds(cur, be.sure ?? 1) } as ActiveEffect });
         if (fx136.length) { local.push(...fx136); s1 = applyEvents(s1, fx136); }
@@ -339,6 +345,13 @@ registerSpellTargetHook((state, caster, targetIds, spellName, rng) => {
       if (sv.success) return { countered: false, events };
     }
     events.push(...slideAway(applyEvents(state, events), g, caster, flatNum(val(r.p, 'sonraKayFt'), g), rng));
+    // Görev YAKINDA-SIFIR Tur 5 (136+): emilen büyünün seviyesi depoya (Rod of Absorption).
+    const depo = r.p.depoyaEkle as { id?: string } | undefined;
+    const lvl = spells.find((s) => s.name === spellName)?.level ?? 0;
+    if (depo?.id && lvl > 0 && yakindaOn(state)) {
+      const key = resKey(g, depo.id);
+      events.push({ type: 'feature_used', actorId: g.id, feature: key, remaining: (g.resources[key] ?? 0) + lvl });
+    }
     return { countered: true, events };
   }
   return null;

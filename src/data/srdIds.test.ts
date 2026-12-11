@@ -119,7 +119,8 @@ describe('kimlik kuralı: oyun verisi SRD kayıtlarına bağlı', () => {
       expect(['silah', 'zirh', 'kalkan', 'tuketilebilir', 'aksesuar', 'sihirli']).toContain(k.tur);
       expect(k.tr.length, i.id).toBeGreaterThan(2);
       for (const o of k.ozellikler) {
-        expect(['calisir', 'kismi', 'planli', 'calismiyor'], `${i.id}/${o.ad}`).toContain(o.durum);
+        // Görev YAKINDA-SIFIR Tur 5: savaş dışı anlatı güçleri `hikaye`/`savas-disi` (planlı/çalışmıyor kilit testinde reddedilir).
+        expect(['calisir', 'kismi', 'planli', 'calismiyor', 'hikaye', 'savas-disi'], `${i.id}/${o.ad}`).toContain(o.durum);
         expect(o.metin.length, `${i.id}/${o.ad}`).toBeGreaterThan(5);
       }
       for (const s of i.spells ?? []) expect(spellNames.has(s.name), `${i.id}: büyü ${s.name}`).toBe(true);
