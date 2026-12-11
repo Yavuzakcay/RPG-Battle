@@ -17,6 +17,35 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
     tepki sorusuyla, ikinci kez sorulmaz; yalnız eşya özellikleri (`esya:` anahtarı), dış paket alt sınıflarının yüklü özellikleri
     aynen (paketin yazarının kuralı); zarları zaten en yüksek olan "maks" zar değiştirme sorulmaz (kazancı yok).
   - Testler `src/battle/temizlikA.test.ts`, istem metni `src/ui/reaction.test.ts`.
+- **Aşama B — canavarın imzası (kural sürümü 137, kayıt sürümü 40; `src/battle/yeniImza.ts`, veri `scripts/lib/yeni-imza.mjs` `mek`
+  → `node scripts/yeni-canavarlar.mjs`):** altı kısmi özellik asıl tasarıma (`harita/belgeler/YENI-YARATIK-MEKANIK.md` §3) yaklaştı,
+  beşi tam, biri dar bir farkla kısmi (kısmi 247 → 241):
+  - **Living Inn / Living Throne:** can yalnız kalpte: savaş başında yanında ayrı hedef `Hearth`/`Throne` (bağlı gövde türü `kalp`,
+    saldırısı ve tur başı imzası yok), ikisi ortak can havuzunda (`hp_pool_created`), mekânın gövdesi her hasara bağışık (süren etki
+    `immuneDamage`); kalp 0'a inince havuz biter, mekân yıkılır. ⚠ Yorum: "ya da dirençle karşılanır" seçeneği yerine bağışıklık
+    (tasarımın "can yalnız ocakta"sına en yakını); yapay zekâ hedefi önizlemeyle seçtiği için gövdeye boş vuruş yapmaz.
+  - **Mirror Copy:** `imza_kurulum.kopya` (kayıt sürümü 40) en yüksek seviyeli rakibin kâğıdından kurtarma, değiştirici, beceri,
+    silah seçenekleri ve saldırı sayısı, hız/uçuş/yüzme, boyut, büyüler, yuvalar ve büyü DC'si/saldırısı; can stat bloğundan, AC ve
+    kendi saldırıları 136'daki gibi (yüksekse rakibinki). Kalan kısmi: sınıf özellikleri ve kaynakları (Sneak Attack, Rage, Action
+    Surge…), bonus eylemler ve eşya güçleri kopyalanmaz (canavar savaşçısında seviye/sınıf bağı yok; tasarım sadeleştirmesi).
+  - **Lure:** Cezbetme ile yeni Charmed olan bitişik, attan küçük yaratık sırtına çıkar (`mounted`) ve yapışır (`grappled`, kaçış
+    DC'si Adhesive Hide): Grappled hızı 0 olduğu için binekten inemez (ayrı yasak gerekmedi; kurtulunca iner). Drag Under sırttaki
+    biniciyi STR kurtarma zarında kaybederse at onu taşıyarak en yakın derin suya 10 ft koşar (`moved`, serbest), sudaysa 5 ft dalar
+    (`altitude_changed`; binici bineğin irtifasını izler, batık: nefes kuralları).
+  - **Old Friend:** gerçek taraf değişimi: savaş başında en yüksek seviyeli rakibin tarafına geçer, sahibi değişmez (`allegiance.ts`
+    `syncAllegiance` yeni kolu `sahteDost`; Dominate ve ele geçirme baskın; `allegianceSwap` anahtarından bağımsız). Yapay zekâ ilk
+    turunda eski dostunun yanına yürür, saldırmaz (`ai.ts` `fakeFriendStep`); asıl dostları ona dokunmaz (`foesOf`). Maske ilk turunun
+    başında 30 ft içinde pasif Sezgisi (10 + Insight) DC'yi geçen rakip varsa ihanetsiz düşer ("Şüphelen" karşılığı, ayrı eylem yok),
+    hasar alınca düşer (`breakOnDamage`), yoksa ikinci turunun başında ihanet: asıl tarafına döner, o tur saldırıları avantajlı.
+    Zafer sayımı asıl tarafı kullandığı için kılıktaki son düşman savaşı bitirmez. ⚠ Arayüzde sahipsiz parti savaşçısının turunu
+    Game Master oynar (masadaki gibi; "Düşmanı oynat" ona gelince durur).
+  - **Under the Ice:** gizli başlar (136 gibi) ve gizliyken bir düşman yürüyerek bitişiğine (buzun üstüne) basınca buzu kırıp çıkar
+    (`registerAfterStep`): açığa çıkar, basan DEX kurtarma zarı; kaybeden Prone ve yakalanır (hızı 0, yürüyüş durur). ⚠ "Üstüne
+    basma" bitişik adımla (gizli yaratığın altıgenine girilemiyor); havadaki (irtifa > 0) tetiklemez.
+  - **Ağın Sezgisi (Cuggul Korucusu):** tamamlandı: Tremorsense menzilinde ikisi de yere değerken (irtifa ≤ 0, süzülme yok)
+    gizlenmişin yeri bilinir (`imza122.ts` `webSenseKnows`, `registerKnowsWhere`; görünmezliğin dezavantajı sürer); Incapacitated
+    iken sezmez. Yalnız Ağın Sezgisi (genel Tremorsense'e dokunulmadı: bütün canavarların dengesini değiştirirdi).
+  - 136 ve altı aynen (`yeniImza.test.ts` 136 testleri, `temizlikB.test.ts` 136 kolları). Testler `src/battle/temizlikB.test.ts`.
 
 ## YAKINDA-SIFIR: göstermelik özellik kalmayacak (2026-12-10; kural sürümü 136, kayıt sürümü 39)
 

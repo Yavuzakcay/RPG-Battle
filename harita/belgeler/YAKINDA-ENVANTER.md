@@ -10,21 +10,21 @@ savaş günlüğünde "ek etki uygulanmadı". **Kısmi** serbesttir (bir parças
 
 ## Özet
 
-Toplam kayıt: 389 · göstermelik **0** · kısmi 247 · hikâye 41 · savaş dışı 101
+Toplam kayıt: 383 · göstermelik **0** · kısmi 241 · hikâye 41 · savaş dışı 101
 
 | Kategori | göstermelik | kısmi | hikâye | savaş dışı |
 |---|---|---|---|---|
-| Alt sınıf özelliği | 0 | 10 | 38 | 0 |
+| Alt sınıf özelliği | 0 | 9 | 38 | 0 |
 | Sınıf özelliği (SRD) | 0 | 2 | 1 | 0 |
 | Eşya (SRD / donanım) | 0 | 0 | 0 | 100 |
 | Katalog eşyası özelliği | 0 | 211 | 2 | 0 |
 | Canavar saldırı eki | 0 | 18 | 0 | 0 |
-| Yeni yaratık imza özelliği | 0 | 6 | 0 | 0 |
+| Yeni yaratık imza özelliği | 0 | 1 | 0 | 0 |
 | Tür soyu eki | 0 | 0 | 0 | 1 |
 
 Tam çalışan kayıtlar listelenmez (büyü: 339 büyüden `unsupported` 0; feat, Invocation, silah ustalığı: göstermelik 0).
 
-## Kısmi (247)
+## Kısmi (241)
 
 Bir parçası çalışır; neden sütunu verideki nottur.
 
@@ -35,7 +35,6 @@ Bir parçası çalışır; neden sütunu verideki nottur.
 | Alt sınıf özelliği | bard/islik-koleji | Shadow Guise (`bard/islik-koleji:golge-sureti`) |  |
 | Alt sınıf özelliği | fighter/ninja | Master Move (`fighter/ninja:ustun-taktik`) |  |
 | Sınıf özelliği (SRD) | paladin | Faithful Steed (`paladin:faithful-steed`) | Find Steed slotsuz bir kez (uzun dinlenmede yenilenir) ve her zaman hazır. Kuyruk 19 (featuresK19): atın Life Bond'u ve bonus eylemleri (Fell Glare, Fey Step, Healing Touch; savaşta bir kez) çalışır; binek olarak kullanma (mounted combat) SRD denetiminde (Görev 7). |
-| Alt sınıf özelliği | ranger/imza_ciftci | Web Sense (`ranger/imza_ciftci:web-sense`) |  |
 | Sınıf özelliği (SRD) | warlock | Eldritch Invocations (`warlock:eldritch-invocations`) | Sayı SRD tablosundan; seçim oluşturucuda. Savaşa etkisi olmayanlar Game Master notuyla |
 | Alt sınıf özelliği | warlock/cin | Ask What You Will (`warlock/cin:sinirli-dilek`) |  |
 | Alt sınıf özelliği | wizard/aldatma-ogretisi | Double Charm (`wizard/aldatma-ogretisi:ikiz-buyuleme`) |  |
@@ -271,12 +270,7 @@ Bir parçası çalışır; neden sütunu verideki nottur.
 | Canavar saldırı eki | roper | Tentacle (`roper:Tentacle`) | dokunaçların AC/HP'si yok. |
 | Canavar saldırı eki | shambling-mound | Engulf (`shambling-mound:Engulf`) | yığının altıgenine girme ve birlikte taşınma yok (sürükleme mevcut yakalama kuralıyla). |
 | Canavar saldırı eki | water-elemental | Whelm (`water-elemental:Whelm`) | boğulma 104'te (KARAR104 A3; su soluyan etkilenmez). |
-| Yeni yaratık imza özelliği | lake-horse | Lure (Recharge 5–6) (`lake-horse/action:lure`) | Binicinin inememesi yerine: çekme + Charmed (düşman bineğe binme yok; Drag Under suya taşır) |
-| Yeni yaratık imza özelliği | ice-lurker | Under the Ice (`ice-lurker/trait:under-the-ice`) | "Üstüne basılınca buzu kırıp çıkar" tetiği yerine gizli başlar (bulunana ya da saldırana dek); avını suya çekme Drag Under kalıbıyla |
-| Yeni yaratık imza özelliği | nazire | Mirror Copy (`nazire/trait:mirror-copy`) | Kâğıdın tamamı değil: AC, saldırı bonusu ve en iyi silahın hasarı kopyalanır |
-| Yeni yaratık imza özelliği | yar-i-kadim | Old Friend (`yar-i-kadim/trait:old-friend`) | Taraf değiştirme yerine Charm benzeri etki: karşı taraf ondan hasar alana dek ona saldıramaz |
-| Yeni yaratık imza özelliği | han-i-yagma | Living Inn (`han-i-yagma/trait:living-inn`) | "Can yalnız ocakta" yok: hasar yaratığın kendisine (ocak ayrı hedef değil) |
-| Yeni yaratık imza özelliği | taht-i-yagma | Living Throne (`taht-i-yagma/trait:living-throne`) | "Can yalnız tahtta" yok: hasar yaratığın kendisine (taht ayrı hedef değil) |
+| Yeni yaratık imza özelliği | nazire | Mirror Copy (`nazire/trait:mirror-copy`) | Sınıf özellikleri ve kaynakları (Sneak Attack, Rage, Action Surge…), bonus eylemler ve eşya güçleri kopyalanmaz; can stat bloğundan |
 
 ## Hikâye ve savaş dışı (142)
 

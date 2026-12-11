@@ -11,6 +11,7 @@
 import { globalRule } from './ruleControl';
 import { activePossession } from './possessionCore';
 import { mindJumperOf } from './zihinCore';
+import { temizlikOn } from './temizlikSurum';
 import type { BattleState, Combatant, Side } from './types';
 
 /** Yaratığın asıl tarafı (yönetiliyorsa yönetilmeden önceki). */
@@ -27,8 +28,14 @@ export function syncAllegiance(state: BattleState): BattleState {
     const src = dom ? state.combatants[dom.sourceId] : undefined;
     // Görev ZIHIN-ATLAMA-1 (116): zihninde zihin atlayan olan konak onun tarafına geçer (ele geçirmeden ve Dominate'ten baskın).
     const mind = c.hp > 0 && c.life !== 'dead' ? mindJumperOf(state, c) : undefined;
-    const want = mind && homeSide(mind) !== homeSide(c) ? mind
+    const want0 = mind && homeSide(mind) !== homeSide(c) ? mind
       : (poss || on) && dom && src && src.hp > 0 && homeSide(src) !== homeSide(c) ? src : undefined;
+    // Görev TEMIZLIK-DND (137+): Old Friend kılığı (`sahteDost`): kaynağın tarafına geçer, sahibi aynı kalır (yapay zekâ/Game
+    // Master yönetir). Dominate ve ele geçirme baskındır; anahtar `allegianceSwap`'tan bağımsız (yaratık imzası).
+    const fake = !want0 && c.hp > 0 && c.life !== 'dead' && temizlikOn(state) ? c.effects?.find((e) => e.sahteDost) : undefined;
+    const fsrc = fake ? state.combatants[fake.sourceId] : undefined;
+    const want: Pick<Combatant, 'side' | 'ownerId'> | undefined = want0
+      ?? (fsrc && homeSide(fsrc) !== homeSide(c) ? { side: homeSide(fsrc), ownerId: c.allegiance?.ownerId ?? c.ownerId } : undefined);
     if (want && (!c.allegiance || c.side !== want.side || c.ownerId !== want.ownerId)) {
       const home = c.allegiance ?? { side: c.side, ownerId: c.ownerId };
       next = { ...next, combatants: { ...next.combatants, [c.id]: { ...(next.combatants[c.id] as Combatant), allegiance: home, side: want.side, ownerId: want.ownerId } } };

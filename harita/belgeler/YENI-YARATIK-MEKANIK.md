@@ -251,3 +251,19 @@ Testler `src/battle/yeniImza.test.ts`.
 | Lanetli Kadı | Edict | sıralı ferman (saldırı → büyü → yürüme), çiğneyen bir kez 4d10 psişik |
 
 Denge ölçülmedi (hafif doğrulama modu); ölçüm "Dungeondex öncesi tam test turu"na kalır.
+
+## 12. TEMIZLIK-DND Aşama B (2026-12-11; kural sürümü 137, kayıt sürümü 40)
+
+§11'de kısmi kalan beş imza asıl tasarıma (§3 D-tablosu) yaklaştı; 136 ve altı savaş §11'deki gibi. Kaynak yine
+`scripts/lib/yeni-imza.mjs` (`mek` yeni alanları `kalp`, `binekTuzak`, `buzPatlama`, `eskiDost.dc`); mekanik `src/battle/yeniImza.ts`,
+taraf değişimi `src/battle/allegiance.ts`, yapay zekâ `src/battle/ai.ts` (`fakeFriendStep`). Testler `src/battle/temizlikB.test.ts`.
+
+| Yaratık | Özellik | 137 karşılığı |
+|---|---|---|
+| Han-ı Yağma, Taht-ı Yağma | Living Inn / Throne | can yalnız kalpte: yanında ayrı hedef (Hearth / Throne), ortak can havuzu, mekânın gövdesi her hasara bağışık; kalp düşünce mekân yıkılır |
+| Nazire | Mirror Copy | rakibin kâğıdından kurtarma, değiştirici, beceri, silahlar ve saldırı sayısı, hız, boyut, büyüler ve yuvaları (kısmi: sınıf özellikleri/kaynakları, bonus eylemler, eşya güçleri yok) |
+| Göl Atı | Lure, Drag Under | Charmed olan bitişik yaratık sırtına çıkar ve yapışır (inemez); Drag Under onu derin suya taşır, suda dalar |
+| Yâr-ı Kadim | Old Friend | gerçek taraf değişimi (sahibi değişmez), ilk tur dost gibi yürür; pasif Sezgi DC'yi geçerse maske erken düşer, hasarla ya da ikinci turunda ihanet (saldırılar avantajlı) |
+| Buz Altı Kapanı | Under the Ice | gizliyken bitişiğine basan DEX kurtarma zarı: kaybeden Prone ve yakalanır |
+
+Denge ölçümü TEMIZLIK-DND Aşama C'de (`harita/belgeler/DENGE.md`).

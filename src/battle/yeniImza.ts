@@ -11,16 +11,19 @@
  * - Büyü: Spell Eater (yakında büyü yapılınca geçici can ve avantaj).
  * 135 ve altında hiçbiri işlemez (`yeniOzel` sürüme bakar). Saf; `rng` enjekte.
  */
-import { distance, ring, sameHex, type Offset } from '../rules/hex';
-import { hexToFt } from '../rules/hexScale';
+import { distance, neighbors, ring, sameHex, type Offset } from '../rules/hex';
+import { ftToHex, hexToFt } from '../rules/hexScale';
 import tagData from '../../data/zemin-etiketleri.json';
 import { yakindaOn } from './yakindaSurum';
+import { temizlikOn } from './temizlikSurum';
 import { kenarMi, yeniOzel, zeminOk, type YeniOzel } from './yeniImzaCore';
 import { damageEffect, saveEffect } from './maprules';
 import { forcedMove } from './motion';
 import { zoneSpecOf } from './zones';
 import { applyEvents } from './reduce';
-import { registerCommandEnd, registerTurnStart } from './turnHooks';
+import { homeSide } from './allegiance';
+import { isIncapacitated } from '../rules/conditions';
+import { registerAfterStep, registerCommandEnd, registerTurnStart } from './turnHooks';
 import { registerAfterAttack, registerCastHook } from './reactionHooks';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant, SpellZone } from './types';
 
@@ -67,8 +70,37 @@ const avgDice = (d: string): number => {
   return t;
 };
 
-/** Bağlı gövde (kıvrım, baş): sahibin kopyası; kendi saldırısı dışında güç, etki, kaynak ve faz yok. */
-function bagliGovde(owner: Combatant, id: string, name: string, kind: 'kivrim' | 'bas', o: Partial<Combatant>): Combatant {
+/** Görev TEMIZLIK-DND (137+): Living Inn/Throne gövdesinin bağışık olduğu hasar türleri (can yalnız kalpte). */
+const HER_HASAR = ['acid', 'bludgeoning', 'cold', 'fire', 'force', 'lightning', 'necrotic', 'piercing', 'poison', 'psychic', 'radiant', 'slashing', 'thunder'];
+const SIZE_RANK = ['T', 'S', 'M', 'L', 'H', 'G'];
+const rank = (c: Combatant) => SIZE_RANK.indexOf(c.size ?? 'M');
+const isWater = (s: BattleState, h: Offset) => (TAGS[charAt(s, h)] ?? []).includes('derin-su');
+
+/** En yüksek seviyeli rakip kâğıt (canavar ve çağrı değil; eşitlikte çok canlı, sonra kimlik). */
+function rakipKagit(s: BattleState, c: Combatant): Combatant | undefined {
+  const rivals = foesOf(s, c).filter((o) => !o.monsterId && !o.summon);
+  const lvl = (o: Combatant) => o.level ?? o.proficiency ?? 0;
+  return [...rivals].sort((a, b) => lvl(b) - lvl(a) || b.maxHp - a.maxHp || a.id.localeCompare(b.id))[0];
+}
+
+/**
+ * Görev TEMIZLIK-DND (137+): Mirror Copy: kâğıttaki savaşla ilgili alanlar (kurtarma, değiştirici, beceri, silah seçenekleri ve
+ * saldırı sayısı, hız, uçuş/yüzme, boyut, büyüler ve yuvaları, büyü DC'si/saldırısı). Can ve AC stat bloğundan (AC yüksekse
+ * rakibinki, 136 ile aynı). Sınıf özellikleri, sınıf kaynakları (Rage, Action Surge…), bonus eylemleri ve eşya kancaları kopyalanmaz.
+ */
+function kopyaAlanlari(src: Combatant): Partial<Combatant> {
+  return {
+    saves: { ...src.saves }, modifiers: { ...src.modifiers }, skills: { ...src.skills }, climbMod: src.climbMod,
+    weaponOptions: src.weaponOptions.map((w) => ({ ...w })), attacksPerAction: src.attacksPerAction,
+    speed: src.speed, fly: src.fly, ...(src.swimFt ? { swimFt: src.swimFt } : {}), size: src.size, strScore: src.strScore,
+    ...(src.dexScore !== undefined ? { dexScore: src.dexScore } : {}),
+    spellSlots: [...src.spellSlots], spellNames: [...src.spellNames], spellSaveDc: src.spellSaveDc, spellAttack: src.spellAttack, spellMod: src.spellMod,
+    ...(src.castLevels ? { castLevels: { ...src.castLevels } } : {}), ...(src.spellStats ? { spellStats: { ...src.spellStats } } : {}),
+  };
+}
+
+/** Bağlı gövde (kıvrım, baş, kalp): sahibin kopyası; kendi saldırısı dışında güç, etki, kaynak ve faz yok. */
+function bagliGovde(owner: Combatant, id: string, name: string, kind: 'kivrim' | 'bas' | 'kalp', o: Partial<Combatant>): Combatant {
   return {
     ...owner, id, name, effects: [], conditions: [], resources: {}, reactions: [], faz2: undefined, legendaryLeft: 0, hidden: null,
     concentration: null, grapple: undefined, yeniBag: { kind, owner: owner.id }, ...o,
@@ -98,9 +130,7 @@ export function yeniImzaStartEvents(state: BattleState): BattleEvent[] {
         checkAdvSkill: [{ skill: 'stealth', when: y.kamuflaj.zemin }] } as ActiveEffect });
     }
     if (y.kopya) {
-      const rivals = foesOf(s, c).filter((o) => !o.monsterId && !o.summon);
-      const lvl = (o: Combatant) => o.level ?? o.proficiency ?? 0;
-      const src = [...rivals].sort((a, b) => lvl(b) - lvl(a) || b.maxHp - a.maxHp || a.id.localeCompare(b.id))[0];
+      const src = rakipKagit(s, c);
       const best = src ? [...src.weaponOptions].filter((w) => !w.spell && w.damage).sort((a, b) => (b.attackBonus + avgDice(b.damage)) - (a.attackBonus + avgDice(a.damage)))[0] : undefined;
       if (src) {
         kur.ac = Math.max(c.ac, src.ac);
@@ -111,11 +141,19 @@ export function yeniImzaStartEvents(state: BattleState): BattleEvent[] {
           first = false;
           return { ...a, bonus: Math.max(a.bonus, best?.attackBonus ?? a.bonus), ...(swap && best ? { damageDice: best.damage, ...(best.damageType ? { damageType: best.damageType } : {}) } : {}) };
         });
+        if (temizlikOn(s)) kur.kopya = kopyaAlanlari(src);
         labels.push(`Mirror Copy: ${src.name}`);
         emit({ type: 'effect_added', targetId: c.id, effect: { id: `yeni:kopya:${c.id}`, name: `Mirror Copy: ${src.name}`, sourceId: src.id } as ActiveEffect });
       }
     }
-    if (y.eskiDost) {
+    // Görev TEMIZLIK-DND (137+): Old Friend gerçek taraf değişimi: en yüksek seviyeli rakibin tarafına geçer (sahibi aynı; yapay
+    // zekâ/Game Master), hasar alınca ya da ikinci turunun başında (ihanet) kılık düşer. Rakip kâğıt yoksa kılık yok.
+    const eski = y.eskiDost && temizlikOn(s) ? rakipKagit(s, c) : undefined;
+    if (eski) {
+      labels.push(`Old Friend: ${eski.name}`);
+      emit({ type: 'effect_added', targetId: c.id, effect: { id: `yeni:sahte-dost:${c.id}`, name: 'Old Friend', sourceId: eski.id, sahteDost: true, breakOnDamage: true,
+        until: (s.round ?? 1) + FAR } as ActiveEffect });
+    } else if (y.eskiDost && !temizlikOn(s)) {
       for (const o of foesOf(s, c)) {
         emit({ type: 'effect_added', targetId: o.id, effect: { id: `yeni:eski-dost:${c.id}`, name: 'Old Friend', sourceId: c.id, charm: true, breakOnDamage: true, until: (s.round ?? 1) + FAR } as ActiveEffect });
       }
@@ -142,6 +180,19 @@ export function yeniImzaStartEvents(state: BattleState): BattleEvent[] {
       }
       if (ids.length) emit({ type: 'hp_pool_created', poolId, memberIds: [c.id, ...ids], hp: cur.hp, max: cur.maxHp, label: 'Bükrek Coils' });
     }
+    // Görev TEMIZLIK-DND (137+): Living Inn/Throne: can yalnız kalpte (ocak, taht): yanında kalp gövdesi, ortak can havuzu; mekânın
+    // gövdesi her hasara bağışık (vurulan gövde değil kalp). Kalp düşünce havuz biter, mekân da yıkılır.
+    if (y.kalp && temizlikOn(s)) {
+      const at = freeNear(s, cur.pos as Offset, []);
+      if (at) {
+        const id = `${c.id}-kalp`;
+        emit({ type: 'effect_added', targetId: c.id, effect: { id: `yeni:kalp:${c.id}`, name: `${y.kalp.ad}: can kalpte`, sourceId: c.id, immuneDamage: HER_HASAR } as ActiveEffect });
+        const heart = bagliGovde(cur, id, `${cur.name}: ${y.kalp.ad}`, 'kalp', { pos: at, size: 'M', speed: 0, fly: 0, attacks: [], weaponOptions: [], spellNames: [], spellSlots: [],
+          multiattack: false, bonusActions: [], immunities: ['poison', 'psychic'] });
+        emit({ type: 'summoned', ownerId: c.id, spell: y.kalp.ad, combatant: heart, index: s.order.indexOf(c.id) + 1 },
+          { type: 'hp_pool_created', poolId: `yeni:kalp:${c.id}`, memberIds: [c.id, id], hp: cur.hp, max: cur.maxHp, label: y.kalp.ad });
+      }
+    }
     if (y.sakliBas) {
       const at = farthestFree(s, cur);
       if (at) {
@@ -166,6 +217,33 @@ registerAfterAttack((state, attackerId, targetId, info) => {
   return [];
 });
 
+/**
+ * Görev TEMIZLIK-DND (137+): Drag Under binek tuzağı: at binicisiyle en yakın derin suya `ft` kadar koşar (serbest yürüyüş, binici
+ * bineğiyle taşınır); derin sudaysa 5 ft dalar (`altitude_changed`; binici bineğin irtifasını izler).
+ */
+function dalisa(state: BattleState, horse: Combatant, ft: number): BattleEvent[] {
+  const at0 = horse.pos as Offset;
+  if (isWater(state, at0)) {
+    if ((horse.altitudeFt ?? 0) < 0) return [];
+    return [{ type: 'map_note', text: `${horse.name}: Drag Under — binicisiyle suya dalıyor.` }, { type: 'altitude_changed', targetId: horse.id, altitudeFt: -5, label: 'Drag Under' }];
+  }
+  const { cols, rows } = sizeOf(state);
+  const water: Offset[] = [];
+  for (let row = 0; row < rows; row++) for (let col = 0; col < cols; col++) if (isWater(state, { col, row })) water.push({ col, row });
+  if (!water.length) return [];
+  const goal = (h: Offset) => Math.min(...water.map((w) => distance(h, w)));
+  const free = (h: Offset) => (walkable(state, h) || isWater(state, h)) && !Object.values(state.combatants).some((o) => o.pos && o.hp > 0 && o.id !== horse.id && o.id !== horse.rider && sameHex(o.pos, h));
+  const path: Offset[] = [];
+  let at = at0;
+  for (let k = 0; k < ftToHex(ft, state); k++) {
+    const nb = neighbors(at, sizeOf(state)).filter(free).sort((a, b) => goal(a) - goal(b) || a.col - b.col || a.row - b.row)[0];
+    if (!nb || goal(nb) >= goal(at)) break;
+    path.push(nb);
+    at = nb;
+  }
+  return path.length ? [{ type: 'map_note', text: `${horse.name}: Drag Under — binicisini suya taşıyor.` }, { type: 'moved', actorId: horse.id, path, cost: 0, free: true }] : [];
+}
+
 // ------------------------------------------------------------------ tur başı
 const FERMAN_ADI: Record<string, string> = { hareket: 'yürüme', buyu: 'büyü', saldiri: 'saldırı' };
 
@@ -182,8 +260,38 @@ registerTurnStart((state, id, rng) => {
     }
     return out;
   }
+  // Bağlı gövdenin (kıvrım, kalp) kendi imzası yok (136 verisinde de tur başı imzası olan bağlı gövde yoktu: davranış aynı).
+  if (c.yeniBag) return out;
   const y = yeniOzel(state, c);
   if (!y || !alive(c) || !c.pos) return out;
+  // Görev TEMIZLIK-DND (137+): Old Friend: ikinci turunun başında kılık düşer (ihanet): asıl tarafına döner, bu turun saldırıları avantajlı.
+  // İlk turunun başında 30 ft içinde pasif Sezgisi (10 + Insight) DC'yi geçen rakip maskeyi görür ("Şüphelen"): maske ihanetsiz düşer.
+  const fake = temizlikOn(state) ? c.effects?.find((e) => e.sahteDost) : undefined;
+  if (fake) {
+    const dc = typeof y?.eskiDost === 'object' ? y.eskiDost.dc : 0;
+    const seer = dc > 0 && (state.round ?? 1) < 2 ? Object.values(state.combatants).find((o) => alive(o) && o.pos && !o.civilian && homeSide(o) !== homeSide(c)
+      && !isIncapacitated(o.conditions) && hexToFt(distance(o.pos, c.pos as Offset), state) <= 30 && 10 + (o.skills.insight ?? o.modifiers.wis) >= dc) : undefined;
+    if (seer) {
+      out.push({ type: 'map_note', text: `${c.name}: Old Friend — ${seer.name} maskeyi görüyor (Sezgi).` },
+        { type: 'effect_ended', targetId: c.id, effectId: fake.id, name: fake.name, reason: 'dispelled' });
+    } else if ((state.round ?? 1) >= 2) {
+      out.push({ type: 'map_note', text: `${c.name}: Old Friend — maske düşüyor, ihanet!` },
+        { type: 'effect_ended', targetId: c.id, effectId: fake.id, name: fake.name, reason: 'expired' },
+        { type: 'effect_added', targetId: c.id, effect: { id: `yeni:ihanet:${c.id}`, name: 'Old Friend: ihanet', sourceId: c.id, attackAdv: true, untilOwnTurnEnd: true,
+          until: (state.round ?? 1) + 1 } as ActiveEffect });
+    }
+  }
+  // Görev TEMIZLIK-DND (137+): Drag Under binek tuzağı: sırtına yapışmış binici STR kurtarma zarını kaybederse at onu taşıyarak en
+  // yakın derin suya `ft` koşar; zaten derin sudaysa dalar (binici batık: nefes kuralları). Başaran binici bu tur kurtulur.
+  if (y.dibeCek && y.binekTuzak && temizlikOn(state)) {
+    const r = c.rider ? state.combatants[c.rider] : undefined;
+    if (r && alive(r) && r.grapple?.by === c.id && r.riding === c.id) {
+      const sv = saveEffect(r, 'yakinda', 'Drag Under', 'str', y.dibeCek.dc, rng);
+      out.push(sv);
+      if (sv.type === 'map_effect' && sv.roll && !sv.roll.success) out.push(...dalisa(state, c, y.dibeCek.ft));
+      return out;
+    }
+  }
   // Drag Under: yapıştırdıkları STR kurtarma zarı; kaybeden en yakın derin suya doğru çekilir.
   if (y.dibeCek) {
     const deep: Offset[] = [];
@@ -243,6 +351,21 @@ function violated(yasak: 'hareket' | 'buyu' | 'saldiri', id: string, events: Bat
 registerCommandEnd((before, next, events, cmd, rng) => {
   if (!yakindaOn(next) || !next.map) return [];
   const out: BattleEvent[] = [];
+  // Görev TEMIZLIK-DND (137+): Lure: Cezbetme ile yeni Charmed olan bitişik yaratık atın sırtına çıkar ve yapışır (Grappled: hızı 0,
+  // inemez; kaçış DC'si Adhesive Hide). Yalnız at boştayken ve binici attan küçükken; uçan/irtifadaki yaratık binmez.
+  if (cmd.type === 'monster_ability' && cmd.abilityId === 'lure' && temizlikOn(next)) {
+    const h = next.combatants[cmd.actorId];
+    const y = yeniOzel(next, h);
+    if (h && alive(h) && h.pos && y?.binekTuzak && !h.rider) {
+      const lured = Object.values(next.combatants).find((o) => alive(o) && o.pos && o.id !== h.id && !o.riding && !o.rider && rank(o) < rank(h)
+        && (o.altitudeFt ?? 0) === (h.altitudeFt ?? 0) && distance(o.pos, h.pos as Offset) <= 1
+        && o.effects?.some((e) => e.sourceId === h.id && e.id.startsWith(`leg:${h.id}:lure`) && !before.combatants[o.id]?.effects?.some((b) => b.id === e.id)));
+      if (lured) {
+        out.push({ type: 'map_note', text: `${h.name}: Lure — ${lured.name} sırtına çıkıyor ve yapışıyor.` }, { type: 'mounted', actorId: lured.id, mountId: h.id, cost: 0 });
+        if (lured.grapple?.by !== h.id) out.push({ type: 'grappled', targetId: lured.id, by: h.id, escapeDc: y.yapiskan?.dc ?? y.dibeCek?.dc ?? 13, restrained: false, label: `${h.name}: Adhesive Hide` });
+      }
+    }
+  }
   // Deck Breaker: yürüdüğü tahta zemin çürür (zorlu arazi).
   for (const e of events) {
     if (e.type !== 'moved') continue;
@@ -286,6 +409,24 @@ registerCommandEnd((before, next, events, cmd, rng) => {
     }
   }
   return out;
+});
+
+// ------------------------------------------------------------------ adım: Under the Ice (137+)
+// Görev TEMIZLIK-DND: gizli buz pususu, bir düşman bitişiğine (buzun üstüne) yürüyerek basınca buzu kırıp çıkar: açığa çıkar, basan
+// DEX kurtarma zarı atar; kaybeden yakalanır (kaçış DC) ve Prone (yürüyüş durur). Havadaki (irtifa > 0) yaratık tetiklemez.
+registerAfterStep((state, moverId, _from, rng) => {
+  if (!temizlikOn(state)) return [];
+  const m = state.combatants[moverId];
+  if (!alive(m) || !m.pos || (m.altitudeFt ?? 0) > 0) return [];
+  for (const l of Object.values(state.combatants)) {
+    const b = yeniOzel(state, l)?.buzPatlama;
+    if (!b || !alive(l) || !l.hidden || l.side === m.side || !l.pos || distance(l.pos, m.pos) > 1) continue;
+    const sv = saveEffect(m, 'yakinda', 'Under the Ice', 'dex', b.dc, rng, { onFailCondition: 'Prone' });
+    const out: BattleEvent[] = [{ type: 'revealed', actorId: l.id, reason: 'Under the Ice: buzu kırıp çıkıyor' }, sv];
+    if (sv.type === 'map_effect' && sv.roll && !sv.roll.success && !m.grapple) out.push({ type: 'grappled', targetId: m.id, by: l.id, escapeDc: b.dc, restrained: false, label: `${l.name}: Under the Ice` });
+    return out;
+  }
+  return [];
 });
 
 // ------------------------------------------------------------------ büyü: Spell Eater

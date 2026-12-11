@@ -4926,23 +4926,8 @@
   }
  },
  "kismi": {
-  "lake-horse": {
-   "Lure (Recharge 5–6)": "Binicinin inememesi yerine: çekme + Charmed (düşman bineğe binme yok; Drag Under suya taşır)"
-  },
-  "ice-lurker": {
-   "Under the Ice": "\"Üstüne basılınca buzu kırıp çıkar\" tetiği yerine gizli başlar (bulunana ya da saldırana dek); avını suya çekme Drag Under kalıbıyla"
-  },
   "nazire": {
-   "Mirror Copy": "Kâğıdın tamamı değil: AC, saldırı bonusu ve en iyi silahın hasarı kopyalanır"
-  },
-  "yar-i-kadim": {
-   "Old Friend": "Taraf değiştirme yerine Charm benzeri etki: karşı taraf ondan hasar alana dek ona saldıramaz"
-  },
-  "han-i-yagma": {
-   "Living Inn": "\"Can yalnız ocakta\" yok: hasar yaratığın kendisine (ocak ayrı hedef değil)"
-  },
-  "taht-i-yagma": {
-   "Living Throne": "\"Can yalnız tahtta\" yok: hasar yaratığın kendisine (taht ayrı hedef değil)"
+   "Mirror Copy": "Sınıf özellikleri ve kaynakları (Sneak Attack, Rage, Action Surge…), bonus eylemler ve eşya güçleri kopyalanmaz; can stat bloğundan"
   }
  },
  "gucler": {
@@ -4994,7 +4979,8 @@
      "dibeCek": {
       "ft": 10,
       "dc": 13
-     }
+     },
+     "binekTuzak": true
     }
    }
   },
@@ -5019,6 +5005,9 @@
      "dibeCek": {
       "ft": 10,
       "dc": 14
+     },
+     "buzPatlama": {
+      "dc": 14
      }
     }
    }
@@ -5041,13 +5030,18 @@
   "yar-i-kadim": {
    "ozel": {
     "yeni": {
-     "eskiDost": true
+     "eskiDost": {
+      "dc": 16
+     }
     }
    }
   },
   "han-i-yagma": {
    "ozel": {
     "yeni": {
+     "kalp": {
+      "ad": "Hearth"
+     },
      "mekan": {
       "kapiKilit": true
      },
@@ -5160,6 +5154,9 @@
   "taht-i-yagma": {
    "ozel": {
     "yeni": {
+     "kalp": {
+      "ad": "Throne"
+     },
      "mekan": {
       "kapiKilit": true
      },
