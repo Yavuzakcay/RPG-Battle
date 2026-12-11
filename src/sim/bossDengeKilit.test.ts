@@ -18,6 +18,7 @@ describe('DENGE-SIFIR: ejderha boss dengesi kilidi', () => {
     const b = ejderhaSatirlari(rows).find((x) => x.renkli && x.evre === 2)!;
     const yavru = ejderhaSatirlari(rows).find((x) => x.aile === b.aile && x.evre === 1)!;
     const bozuk: OlcumDosyasi = { ...f, istisna: {}, satirlar: { ...f.satirlar,
+      [yavru.id]: { normal: { yuzde: 75, tohum: 100, imza: ayarImzasi(yavru, 'normal') }, kolay: { yuzde: 80, tohum: 100, imza: ayarImzasi(yavru, 'kolay') } },
       [b.id]: { normal: { yuzde: 99, tohum: 100, imza: ayarImzasi(b, 'normal') }, kolay: { yuzde: 80, tohum: 100, imza: 'eski' } } } };
     const s = kilitSorunlari(bozuk, rows);
     expect(s.some((x) => x.startsWith(`${b.id} normal: %99 aralık dışı`))).toBe(true);

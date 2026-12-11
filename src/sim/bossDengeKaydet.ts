@@ -2,7 +2,8 @@
  * DENGE-SIFIR (kilit): ölçüm kuyruğunun (`scripts/sim-kuyruk.mjs`) çıktılarını `data/boss-denge-olcum.json`'a yazar.
  *   npx vite-node src/sim/bossDengeKaydet.ts -- <iş dosyası> <çıktı klasörü> [--tarih YYYY-AA-GG]
  * Ayar ezmeli işlerde (`--liste`, `--senaryo`, `--seviye`, `--destek`, `--binici`; `bossRun.ts` gibi iki zorluğa da uygulanır)
- * imza ezilmiş (etkin) ayardan yazılır; satır sonra o ayara çekilince ölçüm geçerli sayılır, çekilmezse kilit "eski ayar" der.
+ * imza ezilmiş (etkin) ayardan hesaplanır; yalnız satırın bugünkü ayarıyla aynı imzalı sonuç yazılır (eskisi atlanır, sayısı yazılır).
+ * Taş ejderhanın `gem-tam3` katmanı imzada bugünkü hâliyle durduğundan klasörler ölçüm sırasıyla verilmeli (sonraki yazar).
  * `--destek` Normal'e de uygulandığından o işin Normal sonucu yazılmaz. Değer iki partinin ortalaması (`**NN%**`), tohum parti
  * satırından. `--yalniz <id,…>`: yalnız bu satırlar.
  */
@@ -38,7 +39,7 @@ function etkin(b: BossSatir, parca: string[]): BossSatir {
     ...(bin ? (bin === 'yok' ? { binici: undefined } : { binici: bin }) : {}),
   };
 }
-let n = 0;
+let n = 0, eski = 0;
 for (const l of readFileSync(isDosyasi, 'utf8').split('\n').map((x) => x.trim()).filter((x) => x && !x.startsWith('#'))) {
   const [etiket = '', , rest = ''] = l.split('\t');
   const parca: string[] = rest.match(/'[^']*'|\S+/g) ?? [];
@@ -56,10 +57,12 @@ for (const l of readFileSync(isDosyasi, 'utf8').split('\n').map((x) => x.trim())
     const yuzde = Number((satir.match(/\*\*(\d+)%\*\*/) ?? [])[1]);
     const tohum = Math.min(...metin.split('\n').filter((x) => x.includes(d === 'kolay' ? '| Kolay |' : '| Normal |') && /\(\d+\/\d+\)/.test(x))
       .map((x) => Number((x.match(/\(\d+\/(\d+)\)/) ?? [])[1])));
-    f.satirlar[b.id] = { ...f.satirlar[b.id], [d]: { yuzde, tohum, imza: ayarImzasi(b, d), tarih } };
+    const imza = ayarImzasi(b, d);
+    if (imza !== ayarImzasi(satir0, d)) { eski++; continue; }
+    f.satirlar[b.id] = { ...f.satirlar[b.id], [d]: { yuzde, tohum, imza, tarih } };
     n++;
   }
 }
 const sirali = Object.fromEntries(rows.filter((r) => f.satirlar[r.id]).map((r) => [r.id, f.satirlar[r.id]]));
 writeFileSync(yol, `${JSON.stringify({ ...f, satirlar: sirali }, null, 1)}\n`);
-console.log(`${n} ölçüm yazıldı → ${yol}`);
+console.log(`${n} ölçüm yazıldı, ${eski} eski ayarlı atlandı → ${yol}`);
