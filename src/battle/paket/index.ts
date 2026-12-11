@@ -44,7 +44,7 @@ import { isIncapacitated } from '../../rules/conditions';
 import { abilityModifier, type Ability } from '../../rules/abilities';
 import { rollDice, rollDie, rollTag, type Rng } from '../../rules/dice';
 import { distance, isInside, type Offset } from '../../rules/hex';
-import { getMonster, type Monster, type MonsterAttack } from '../../data';
+import { getMonster, items as allItems, type Monster, type MonsterAttack } from '../../data';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant, Command, ExtraDamage, SummonInfo, UsableFeature } from '../types';
 import {
   alive, amount, canPay, costOf, dcOf, dugmeNeeds, dugmeOf, effId, flatNum, formId, formul, kosulOk, markId, passiveBody, resKey, tetikOf,
@@ -64,6 +64,7 @@ import { mountRuleOf } from '../riderCore';
 import { lateSummonEvents } from '../monsterSetup';
 import { olayTaramasi, olayTuruOf, olayUygun, type Olay136 } from './p136';
 import { yakindaOn } from '../yakindaSurum';
+import { temizlikOn } from '../temizlikSurum';
 
 export { paketHex, paketTargeted, withPaket } from './core';
 
@@ -116,6 +117,10 @@ function hexesAround(state: BattleState, center: Offset, r: number): Offset[] {
   return out;
 }
 
+/** Görev TEMIZLIK-DND D (137+): `herkes` alanlı ilkelin aday havuzu (bütün yaratıklar, sahibi dahil); yoksa null (düşmanlar). */
+const herkesOf = (state: BattleState, c: Ctx): Combatant[] | null =>
+  (c.p.herkes === true && temizlikOn(state) ? Object.values(state.combatants).filter((x) => alive(x) && !x.summon?.intangible) : null);
+
 /** İlkelin hedefleri (ya da sorun metni). */
 function targetsOf(state: BattleState, c: Ctx): Combatant[] | string {
   const a = c.actor;
@@ -167,7 +172,8 @@ function targetsOf(state: BattleState, c: Ctx): Combatant[] | string {
       const v = c.hit ?? t;
       if (!v?.pos) return 'Hedef yok.';
       const r = Math.max(0, Math.floor(ftToHex(yaricap || 5, state)));
-      const list = cap(foesOf(state, a).filter((x) => x.pos && (x.id !== v.id || p.vurulanHaric !== true) && distance(x.pos, v.pos as Offset) <= r)
+      // Görev TEMIZLIK-DND D (137+): `herkes`: çevredeki bütün yaratıklar (dostlar ve sen dahil; asıl metnin "tüm yaratıklar"ı).
+      const list = cap((herkesOf(state, c) ?? foesOf(state, a)).filter((x) => x.pos && (x.id !== v.id || p.vurulanHaric !== true) && distance(x.pos, v.pos as Offset) <= r)
         .sort((x, y) => (x.id === v.id ? -1 : y.id === v.id ? 1 : distance(x.pos as Offset, v.pos as Offset) - distance(y.pos as Offset, v.pos as Offset))));
       return list.length ? list : 'Çevrede düşman yok.';
     }
@@ -176,7 +182,7 @@ function targetsOf(state: BattleState, c: Ctx): Combatant[] | string {
       if (!center) return 'Alanın merkezini seç.';
       if (state.map && a.pos && menzil !== undefined && hexToFt(distance(a.pos, center), state) > menzil) return `${menzil} ft içinde olmalı.`;
       const r = Math.floor(ftToHex(yaricap, state));
-      const list = cap(foesOf(state, a).filter((x) => x.pos && distance(x.pos, center) <= r));
+      const list = cap((herkesOf(state, c) ?? foesOf(state, a)).filter((x) => x.pos && distance(x.pos, center) <= r));
       return list.length ? list : 'Alanda düşman yok.';
     }
     default: return [a];
@@ -284,7 +290,9 @@ function failExtras(state: BattleState, c: Ctx, targetId: string): BattleEvent[]
     ...(sk.iyilesinceBiter ? { endsOnHeal: true } : {}), until: state.round + (sk.sure ?? 2) } as ActiveEffect });
   const push = p.basarisizItFt !== undefined ? flatNum(p.basarisizItFt, a) : 0;
   const pull = p.basarisizCekFt !== undefined ? flatNum(p.basarisizCekFt, a) : 0;
-  const origin = val<string>(p, 'hedef') === 'vurulanCevresi' && c.hit?.pos && c.hit.id !== t.id ? c.hit.pos : a.pos;
+  // Görev TEMIZLIK-DND D (137+): düğmede (vuruş yok) merkez seçilen yaratık (Chainbreaker: dostun çevresi dosttan itilir).
+  const center = c.hit ?? (temizlikOn(state) && c.targetId ? state.combatants[c.targetId] : undefined);
+  const origin = val<string>(p, 'hedef') === 'vurulanCevresi' && center?.pos && center.id !== t.id ? center.pos : a.pos;
   if (push > 0 && origin && t.pos && state.map) out.push(...forcedMove(applyEvents(state, out), t.id, 'push', push, a.id, rng, { origin }));
   if (pull > 0 && a.pos && t.pos && state.map) out.push(...forcedMove(applyEvents(state, out), t.id, 'pull', pull, a.id, rng, { origin: a.pos }));
   return out;
@@ -937,6 +945,8 @@ function autoEvents(state: BattleState, actorId: string, tetik: string, rng: Rng
       if (!askReactionSafe(rng, a, { attacker: hit ?? a, label: ro.name, total: 0, ac: 0, damage: 0 }, ro)) return;
       pre.push(reactionUsed(a, ro, 'ally', hit?.id));
     }
+    // Görev TEMIZLIK-DND (137+): tepkiyle sorulmamış, yük harcayan güç sahibine sorulur.
+    if (!pre.length && !bagli && !powerOk(cur, a, feat, p, i, costOf(a, p), tetik, rng, hit?.id)) return;
     const base = pre.length ? applyEvents(cur, pre) : cur;
     const r = runPrim(base, { actor: base.combatants[actorId] as Combatant, feat, p, i, rng, hit: hit ? base.combatants[hit.id] ?? hit : undefined, manual: false, ...(opt.dealt ? { dealt: opt.dealt } : {}), ...(opt.olay ? { olay: opt.olay } : {}), ...(opt.nat20 ? { nat20: true } : {}) });
     if (typeof r === 'string' || !r.length) return;
@@ -975,6 +985,8 @@ registerHitHook((state, actor, target, ctx, rng) => {
     const bagli = v136 && p.bagli === true;
     if (bagli && !fired.has(feat.key)) return;
     if (!okKind || !kosulOk(state, actor, p, target, ctx.advantage, ctx.critical) || (!bagli && !canPay(actor, p)) || (p.turdaBir && usedThisTurn(state, actor, feat.key, i))) return;
+    // Görev TEMIZLIK-DND (137+): yük harcayan güç isabetten sonra, hasar zarından önce sorulur.
+    if (!bagli && !powerOk(state, actor, feat, p, i, costOf(actor, p), 'isabet', rng, target.id)) return;
     const roll = rollDice(formul(p.zar, actor), rollTag(rng, { kind: 'damage', by: actor.id }), ctx.critical);
     const type = val<string>(p, 'hasarTuru') === 'silah' ? ctx.weaponType : val<string>(p, 'hasarTuru');
     // P10 (sürüm 39+): yan hedef: vurulana bitişik başka bir düşmana (yoksa vurulana).
@@ -1019,6 +1031,9 @@ function diceChange(state: BattleState, actor: Combatant, target: Combatant, fea
   const rolls = ctx.rolls ?? [];
   if (!sides || !rolls.length) return null;
   const mode = p.mod as string;
+  // Görev TEMIZLIK-DND (137+): yük harcayan güç sorulur (zarlar zaten en yüksekse sorulmaz: kazancı yok).
+  if (mode === 'maks' && rolls.every((r) => r >= sides)) return null;
+  if (!powerOk(state, actor, feat, p, i, costOf(actor, p), 'isabet', rng, target.id)) return null;
   const tag = rollTag(rng, { kind: 'damage', by: actor.id });
   let plus = 0;
   const extraRolls: number[] = [];
@@ -1262,6 +1277,25 @@ registerAllyHit((state, hit, rng) => {
 function askReactionSafe(rng: Rng, g: Combatant, hit: { attacker: Combatant; label: string; total: number; ac: number; damage: number }, opt: { id: string; name: string }): boolean {
   return askReaction(rng, { reactorId: g.id, trigger: 'ally', sourceId: hit.attacker.id, info: { label: hit.label, total: hit.total, ac: hit.ac, damage: hit.damage },
     options: [opt], suggested: { option: opt.id } })?.option === opt.id;
+}
+
+/** Görev TEMIZLIK-DND (137+): sorulmayan tetikler (pasif, savaş başı, tur başı/sonu: kendiliğinden işleyen zamanlama). */
+const POWER_ASKLESS = new Set(['pasif', 'savasBasi', 'turBasi', 'turSonu', 'saldirmadanTurSonu']);
+
+/**
+ * Görev TEMIZLIK-DND (137+): eşyanın kendiliğinden çalışan, yük harcayan gücü (isabet ve olay tetikleri) sahibine
+ * sorulur (D&D'de oyuncu vuruştan sonra karar verir; Divine Smite gibi). Tepki harcanmaz. Öneri "kullan": kancasız Rng
+ * (simülasyon, testler), yapay zekâ ve "Her zaman" eski davranışla aynı. Bedelsiz, `bagli` ya da eşya dışı ilkel sorulmaz.
+ */
+function powerOk(state: BattleState, a: Combatant, feat: PaketOzellik, p: Ilkel, i: number, k: { id: string; cost: number } | null, tetik: string, rng: Rng, sourceId?: string): boolean {
+  if (!k || !temizlikOn(state) || !feat.key.startsWith('esya:') || POWER_ASKLESS.has(tetik)) return true;
+  const id = usedKey(feat.key, i);
+  const name = (p.ad as string | undefined) ?? feat.ad;
+  const itemId = feat.key.slice('esya:'.length).split('/')[0] ?? '';
+  const item = allItems.find((x) => x.id === itemId)?.name ?? itemId;
+  return askReaction(rng, { reactorId: a.id, trigger: 'power', sourceId: sourceId ?? a.id,
+    info: { label: name, item, left: a.resources[k.id] ?? 0, cost: k.cost },
+    options: [{ id, name }], suggested: { option: id } })?.option === id;
 }
 
 // ------------------------------------------------------------------ yapay zekâ

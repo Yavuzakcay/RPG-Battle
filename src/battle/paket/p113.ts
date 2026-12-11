@@ -41,6 +41,10 @@ import type { ActiveEffect, BattleEvent, BattleState, Combatant, DamageEffect, S
 import { alive, canPay, costOf, dcOf, flatNum, formul, resKey, usedKey, val, type Ilkel, type PaketOzellik } from './core';
 import { ftToHex, hexToFt, adjacentFt } from '../../rules/hexScale';
 import { yakindaOn } from '../yakindaSurum';
+import { temizlikOn } from '../temizlikSurum';
+import { isAirborne } from '../flight';
+import { zoneHexes, zoneSpecOf } from '../zones';
+import { isCloudZone } from '../surfaceMix';
 import { surfaceEvent } from '../surfaces';
 import { spells } from '../../data';
 
@@ -53,6 +57,27 @@ const SHAPES: Record<string, Pick<AreaTargetSpec, 'shape' | 'origin'>> = {
   koni: { shape: 'cone', origin: 'self' }, cizgi: { shape: 'line', origin: 'self' }, yayilim: { shape: 'emanation', origin: 'self' }, kure: { shape: 'sphere', origin: 'point' },
 };
 const untilRounds = (state: BattleState, n: unknown): Partial<ActiveEffect> => (n === 'kalici' ? {} : { until: state.round + (typeof n === 'number' ? n : 1) - 1 });
+
+/** Görev TEMIZLIK-DND D (137): duvar ve siperi aşan alan: altıgenlerdeki bütün hedefler (görüş/siper denetimi yok, siper 0). */
+function duvarAsarReached(state: BattleState, a: Combatant, spec: AreaTargetSpec, hexes: Offset[]): Array<{ c: Combatant; cover: number }> {
+  const keys = new Set(hexes.map((h) => `${h.col},${h.row}`));
+  return Object.values(state.combatants)
+    .filter((c) => isTargetable(c) && !c.summon?.intangible && c.pos && keys.has(`${c.pos.col},${c.pos.row}`) && (spec.targets === 'all' || c.side !== a.side) && !c.burrowed)
+    .map((c) => ({ c, cover: 0 }));
+}
+
+/** Görev TEMIZLIK-DND D (137): alandaki büyülü karanlığı (`karanlik`) ve gaz bulutlarını (`gaz`: sis, buhar, zehir) kaldırır. */
+function dagitEvents(state: BattleState, hexes: Offset[], what: string[]): BattleEvent[] {
+  const keys = new Set(hexes.map((h) => `${h.col},${h.row}`));
+  const out: BattleEvent[] = [];
+  for (const z of state.map?.zones ?? []) {
+    if (z.anchorId || !zoneHexes(state, z).some((h) => keys.has(`${h.col},${h.row}`))) continue;
+    const dark = what.includes('karanlik') && !!zoneSpecOf(z)?.dark;
+    const gas = what.includes('gaz') && isCloudZone(z);
+    if (dark || gas) out.push({ type: 'zone_ended', zoneId: z.id, name: z.name, reason: 'dispelled' });
+  }
+  return out;
+}
 
 /** Alanın tanımı (paket alanları). */
 export function areaSpecOf(p: Record<string, unknown>): AreaTargetSpec {
@@ -90,9 +115,19 @@ export function alanKurtulmaRun(state: BattleState, a: Combatant, p: Record<stri
   const hasarlar = (p.hasarlar as Hasar[] | undefined) ?? [];
   const dal = p.durumluysa as { durum: string; hasarlar?: Hasar[]; durumlar?: DurumSure[]; uyku?: Record<string, unknown> } | undefined;
   const rollAll = (list: Hasar[]) => list.map((h) => ({ ...h, roll: rollDice(formul(h.zar, a), rollTag(rng, { kind: 'damage', by: a.id })) }));
-  const reached = area.reached.filter((x) => isTargetable(x.c));
+  // Görev TEMIZLIK-DND D (137+, yalnız 137 verisi `paket.s137` taşır): `duvarAsar` duvar ve siper aşılır (alandaki herkes, siper 0),
+  // `yerde` uçanlar/havadakiler kurtulmaz, `siperYok` yarım ve üç çeyrek siper yok sayılır.
+  const t137 = temizlikOn(state);
+  const reached0 = t137 && p.duvarAsar === true ? duvarAsarReached(state, a, spec, area.hexes) : area.reached;
+  // 137 `yukseklikFt`: sütunun tepesinin (ft) üstündeki uçan etkilenmez.
+  const tepe = t137 && typeof p.yukseklikFt === 'number' ? p.yukseklikFt : Infinity;
+  const reached = reached0.filter((x) => isTargetable(x.c) && !(t137 && p.yerde === true && (isAirborne(x.c) || (x.c.altitudeFt ?? 0) > 0)) && (x.c.altitudeFt ?? 0) <= tepe);
   const events: BattleEvent[] = [{ type: 'area_used', actorId: a.id, label: name, shape: spec.shape, sizeFt: spec.sizeFt, ...(spec.widthFt && spec.widthFt !== 5 ? { widthFt: spec.widthFt } : {}),
-    ...(aim ? { aim } : {}), hexes: area.hexes, targetIds: reached.map((x) => x.c.id), ...(hasarlar[0] ? { damageType: hasarlar[0].hasarTuru } : {}), dc }];
+    ...(aim ? { aim } : {}), hexes: area.hexes, targetIds: reached.map((x) => x.c.id), ...(hasarlar[0] ? { damageType: hasarlar[0].hasarTuru } : {}), dc,
+    // 137 `nesneHasari`: alanda yaratık olmasa da nesneler/paneller tam hasar alır (`objects.ts` `objectAreaEvents` zarı).
+    ...(t137 && p.nesneHasari === true && hasarlar[0] ? { dice: formul(hasarlar[0].zar, a) } : {}) }];
+  // 137 `dagit`: alandaki büyülü karanlık ve gaz bulutları (sis, buhar, zehir) anında dağılır.
+  if (t137 && Array.isArray(p.dagit)) events.push(...dagitEvents(state, area.hexes, p.dagit as string[]));
   // Hasar zarı bir kez (SRD alan kuralı); dal ayrı atılır (yalnız dalda hedef varsa).
   const main = reached.length ? rollAll(hasarlar) : [];
   const branchOn = (t: Combatant) => !!dal && t.conditions.includes(dal.durum);
@@ -104,7 +139,7 @@ export function alanKurtulmaRun(state: BattleState, a: Combatant, p: Record<stri
     const inBranch = branchOn(state.combatants[c.id] ?? t0);
     const rolls = inBranch && branch ? branch : main;
     const autoFail = (ab === 'str' || ab === 'dex') && autoFailsStrDexSave(t0.conditions);
-    const cov = ab === 'dex' ? cover : 0;
+    const cov = ab === 'dex' && !(t137 && p.siperYok === true) ? cover : 0;
     // KANCA-122 (122+): `dezavantajTur`: bu yaratık türleri kurtulmayı dezavantajla atar (Fiend/Undead…).
     const disTur = kanca122On(state) && Array.isArray(p.dezavantajTur) && (p.dezavantajTur as string[]).includes((t0.creatureType ?? '').toLowerCase());
     const mode = saveMode(disTur ? 'disadvantage' : 'normal', t0, ab, a, { ...(rolls[0] ? { damage: rolls[0].hasarTuru } : {}), genis: true });
@@ -129,12 +164,27 @@ export function alanKurtulmaRun(state: BattleState, a: Combatant, p: Record<stri
       local.push(ev);
       s1 = applyEvents(s1, [ev]);
     }
+    // 137 `turEk`: bu yaratık türüne ek hasar (aynı kurtulmayla; başarıda `yari` ise yarı) ve başarısızlıkta ek durumlar.
+    const tek = t137 ? p.turEk as { tur: string; hasarlar?: Hasar[]; durumlar?: DurumSure[] } | undefined : undefined;
+    const turEkOn = !!tek && (t0.creatureType ?? '').toLowerCase() === tek.tur;
+    if (turEkOn) for (const h of tek!.hasarlar ?? []) {
+      const t1 = s1.combatants[t0.id] as Combatant;
+      if (t1.hp <= 0) break;
+      const roll = rollDice(formul(h.zar, a), rollTag(rng, { kind: 'damage', by: a.id })).total;
+      const raw = saveDamage(t1, ab, r.success, roll, half);
+      if (raw <= 0) continue;
+      const ev = damageEffect(t1, 'p113', `${name} (${h.hasarTuru})`, { dice: String(raw), type: h.hasarTuru }, () => 0);
+      local.push(ev);
+      s1 = applyEvents(s1, [ev]);
+    }
     if (!r.success) {
       const t1 = s1.combatants[t0.id] as Combatant;
-      const conds = inBranch ? dal?.durumlar ?? [] : (p.durumlar as DurumSure[] | undefined) ?? [];
+      const conds = [...(inBranch ? dal?.durumlar ?? [] : (p.durumlar as DurumSure[] | undefined) ?? []), ...(turEkOn ? tek!.durumlar ?? [] : [])];
+      // 137 `tekrarKurtulma`: durumlar hedefin her tur sonunda aynı kurtulmayla yenilenir (başarıda biter).
+      const rep = t137 && p.tekrarKurtulma === true ? { repeatSave: { ability: ab, dc } } : {};
       const more: BattleEvent[] = [];
       if (t1.hp > 0) {
-        for (const d of conds) more.push({ type: 'effect_added', targetId: t1.id, effect: { id: `${idBase}:${d.durum}:${t1.id}`, name, sourceId: a.id, grants: [d.durum], ...untilRounds(cur, d.sure) } as ActiveEffect });
+        for (const d of conds) more.push({ type: 'effect_added', targetId: t1.id, effect: { id: `${idBase}:${d.durum}:${t1.id}`, name, sourceId: a.id, grants: [d.durum], ...rep, ...untilRounds(cur, d.sure) } as ActiveEffect });
         if (inBranch && dal?.uyku) {
           const u = dal.uyku;
           more.push({ type: 'effect_added', targetId: t1.id, effect: { id: `${idBase}:uyku:${t1.id}`, name, sourceId: a.id, grants: ['Unconscious'], shakeable: true, icon: '☾',
@@ -201,6 +251,15 @@ export function alanKurtulmaRun(state: BattleState, a: Combatant, p: Record<stri
       for (let k = 0; k < hurt; k++) n += rollDice(formul(p.iyilestirHer, a), rollTag(rng, { kind: 'heal', by: a.id })).total;
       n = Math.min(n, me.maxHp - me.hp);
       if (n > 0) { const h: BattleEvent = { type: 'healed', actorId: a.id, targetId: a.id, label: name, amount: n, targetHpAfter: me.hp + n }; events.push(h); cur = applyEvents(cur, [h]); }
+    }
+  }
+  // 137 `dostGecici`: alandaki dostlar zarar görmez, geçici can kazanır (bir kez atılır; Koruyucunun Nefesi).
+  if (t137 && p.dostGecici !== undefined) {
+    const keys = new Set(area.hexes.map((h) => `${h.col},${h.row}`));
+    const allies = Object.values(cur.combatants).filter((x) => x.id !== a.id && x.side === a.side && x.hp > 0 && x.life !== 'dead' && !x.civilian && x.pos && keys.has(`${x.pos.col},${x.pos.row}`));
+    if (allies.length) {
+      const n = rollDice(formul(p.dostGecici, a), rollTag(rng, { kind: 'heal', by: a.id })).total;
+      for (const x of allies) { const ev: BattleEvent = { type: 'temp_hp', targetId: x.id, amount: n, label: name }; events.push(ev); cur = applyEvents(cur, [ev]); }
     }
   }
   const yz = p.yuzey as { yuzey: string; sure?: number } | undefined;

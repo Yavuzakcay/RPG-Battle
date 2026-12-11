@@ -33,6 +33,8 @@ export function reactionAskText(req: ReactionRequest, state: BattleState): { tit
             // Görev TE99: Peerless Aim, Improve Fate, Heroic Inspiration kararı.
             : req.trigger === 'boon' ? T.boon?.(i.label ?? '', i.total ?? 0, i.ac ?? 0)
             : req.trigger === 'giant' ? T.giant?.(i.label ?? '')
+            // Görev TEMIZLIK-DND (137+): eşyanın yük harcayan gücü.
+            : req.trigger === 'power' ? T.power?.(i.label ?? '', i.item ?? '', i.left ?? 0, i.cost ?? 1)
             : T[req.trigger]?.(n(req.sourceId));
   return { title: req.trigger === 'choice' ? R.choiceTitle(n(req.reactorId)) : req.trigger === 'ready' ? R.readyTitle(n(req.reactorId)) : R.title(n(req.reactorId)), line: line ?? '' };
 }

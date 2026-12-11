@@ -144,6 +144,7 @@ import { kalan100On } from './kalan100Surum';
 import { sheetFoe } from './create';
 import { yz121On } from './yz121Surum';
 import { kenarMi, yeniOzel } from './yeniImzaCore';
+import { temizlikOn } from './temizlikSurum';
 
 const noRoll = () => 0.5;
 const ctxOf = (c: Combatant): CommandContext =>
@@ -273,7 +274,9 @@ function foesOf(state: BattleState, actor: Combatant): Combatant[] {
   const all = Object.values(state.combatants).filter(
     (c) => c.side === other && c.hp > 0 && isTargetable(c) && !hiddenFromTruesight(state, actor, c) && !c.asleep && canSee(state, actor, c) && !(c.summon?.intangible && !c.summon.gone)
       // Görev S4: açık bir sızma hedefi (ulaş, yok et, al) varken parti habersiz düşmana dokunmaz.
-      && !(c.unaware && sneaking(state)),
+      && !(c.unaware && sneaking(state))
+      // Görev TEMIZLIK-DND (137+): Old Friend kılığındaki yaratığa asıl dostları dokunmaz (onu tanırlar).
+      && !(c.allegiance?.side === actor.side && c.effects?.some((e) => e.sahteDost)),
   );
   // Kuyruk K48 (Karadul, basit kural): dostun büyülediği düşmana (Tatlı Tuzak bekliyor) başka hedef varken dokunulmaz.
   const spared = all.filter((c) => !c.effects?.some((e) => e.id.startsWith('karadul:gaze:') && e.sourceId !== actor.id && state.combatants[e.sourceId]?.side === actor.side));
@@ -1872,6 +1875,9 @@ export function chooseCommand(state: BattleState): Command {
   if (actor.zihin?.konak) return mindAiStep(state, actor) ?? end;
   // Kuyruk K64b: ele geçiren bedeni bırakır (can azaldı ya da beden düşmanların arasında tek başına; `aiLeaveWanted`).
   if (aiLeaveWanted(state, actor)) { const leave: Command = { type: 'possession_leave', actorId }; if (tryCmd(state, actor, leave).ok) return leave; }
+  // Görev TEMIZLIK-DND (137+): Old Friend kılığında: ihanete dek dost gibi davranır (eski dostunun yanına yürür, eylem yapmaz).
+  const fake = fakeFriendStep(state, actor);
+  if (fake) return fake;
   // Görev YAKINDA-SIFIR Tur 7 (136+): Kidnap: kaçırıcı masumu yakalar, harita kenarına taşır ve orada turunu bitirir.
   const kidnap = kidnapStep(state, actor);
   if (kidnap) return kidnap;
@@ -2734,6 +2740,20 @@ function kidnapStep(state: BattleState, actor: Combatant): Command | null {
     if (tryCmd(state, actor, hit).ok) return hit;
   }
   return moveToward(state, actor, civ.flatMap((o) => neighbors(o.pos as Offset, size)));
+}
+
+/**
+ * Görev TEMIZLIK-DND (137+): Old Friend kılığındaki yaratık (`sahteDost`) ihanet turuna dek saldırmaz, büyü yapmaz: kılığın kaynağı
+ * olan rakibin (eski dostunun) yanına yürür, yanındaysa turunu bitirir. Kılık yoksa null.
+ */
+function fakeFriendStep(state: BattleState, actor: Combatant): Command | null {
+  const fx = temizlikOn(state) ? actor.effects?.find((e) => e.sahteDost) : undefined;
+  if (!fx) return null;
+  const end: Command = { type: 'end_turn', actorId: actor.id };
+  const src = state.combatants[fx.sourceId];
+  if (!src?.pos || !actor.pos || !state.map || gap(state, src, actor) <= adjacentHexes(state)) return end;
+  const size = { cols: state.map.tiles[0]?.length ?? 0, rows: state.map.tiles.length };
+  return moveToward(state, actor, neighbors(src.pos, size)) ?? end;
 }
 
 /** Görev S3: hedef altıgenlerinden birine en çok yaklaştıran güvenli yer (yaklaştırmıyorsa yok). */

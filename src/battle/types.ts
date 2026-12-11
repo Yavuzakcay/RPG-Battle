@@ -152,6 +152,11 @@ export interface ActiveEffect {
    * tarafı hasar verince (Charm Person, Animal Friendship; SRD 5.2.1); düşman, ortam ve harita hasarı bitirmez.
    */
   breakOnDamage?: boolean | 'casterSide';
+  /**
+   * Görev TEMIZLIK-DND (137+): Old Friend kılığı: taşıyıcı `sourceId`'nin tarafına geçer, sahibi değişmez (yapay zekâ/Game
+   * Master yönetir; `allegiance.ts` `syncAllegiance`). Asıl dostları ona saldırmaz; etki bitince asıl tarafına döner.
+   */
+  sahteDost?: true;
   /** Görev BOSS-ESYA-KANCA (113): yalnız bu türlerden hasar alınca biter (Kâbus Uykusu: fiziksel darbe; psişik tur hasarı uyandırmaz). */
   breakOnDamageTypes?: string[];
   /** Görev YZ-DUZELT (114; paket `koruma.konsantrasyonBonusu`): konsantrasyon kurtulmasına sabit ek (Kör Nokta Cübbesi +3; en büyüğü). */
@@ -1117,7 +1122,7 @@ export interface Combatant {
   /** Gizlenmişse bulunma DC'si (Stealth toplamı); değilse null. */
   hidden: { dc: number } | null;
   /** Görev YAKINDA-SIFIR Tur 7 (136+): savaş başında kurulan bağlı gövde (Bükrek kıvrımı, Cellat'ın saklı başı; `yeniImza.ts`). */
-  yeniBag?: { kind: 'kivrim' | 'bas'; owner: string };
+  yeniBag?: { kind: 'kivrim' | 'bas' | 'kalp'; owner: string };
   /** Zırhı Stealth zarında dezavantaj veriyor. */
   stealthDisadvantage: boolean;
   /** Karanlık görüş (ft); 0 ise yok. */
@@ -2803,7 +2808,9 @@ export type BattleEvent =
    * Görev YAKINDA-SIFIR Tur 7 (136+; kayıt sürümü 39): yeni yaratığın savaş başı imza kurulumu (`yeniImza.ts` `yeniImzaStartEvents`):
    * kılıkla gizli başlama (`hidden`), Mirror Copy (`ac`, `attacks`), Living Inn/Throne'un kilitlediği kapılar (`objects`).
    */
-  | { type: 'imza_kurulum'; actorId: string; label: string; hidden?: { dc: number }; ac?: number; attacks?: Combatant['attacks']; objects?: Array<{ objectId: string; lockDc: number }> }
+  | { type: 'imza_kurulum'; actorId: string; label: string; hidden?: { dc: number }; ac?: number; attacks?: Combatant['attacks']; objects?: Array<{ objectId: string; lockDc: number }>;
+      /** Görev TEMIZLIK-DND (137+, kayıt sürümü 40): Mirror Copy: rakibin kâğıdından kopyalanan savaş alanları (savaşçıya yazılır). */
+      kopya?: Partial<Combatant> }
   | { type: 'hp_pool_created'; poolId: string; memberIds: string[]; hp: number; max: number; label?: string; guard?: HpPool['guard'] }
   /** Görev A1: komut sonunda üyelerin HP'si havuzunkine eşitlenir (aynı komutta birden çok üyeye gelen hasar ayrı ayrı düşülür). */
   | { type: 'hp_pool_synced'; poolId: string; hp: number };

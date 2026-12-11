@@ -72,7 +72,7 @@ describe('Hızlı savaşta hedefsiz altıgen (FH1 düzeltmesi)', () => {
     const r = cast({ ...s, combatants: { ...s.combatants, [w.id]: { ...w, spellNames: [...w.spellNames, 'Guiding Bolt'] } } }, 'Guiding Bolt', h); if (!r.ok) throw new Error(r.error);
     expect((wizOf(r.state).spellSlots?.[0] ?? 0)).toBe((w.spellSlots?.[0] ?? 0) - 1);
   });
-  it('KQ6-11 gerçek hızlı savaş haritasında: Fire Bolt sığ (n) ve derin (w) göle: buhar yüzeyi + günlük notu; yüzey çizimi okunur (dolgu ≥ 0,6)', () => {
+  it('KQ6-11 gerçek hızlı savaş haritasında: Fire Bolt sığ (n) ve derin (w) göle: buhar yüzeyi + günlük notu; yüzey çizimi okunur (doku ≥ 0,6)', () => {
     for (const tile of ['n', 'w']) {
       const s = quick(); const h = hexOf(s, tile);
       const r = cast(s, 'Fire Bolt', h); if (!r.ok) throw new Error(r.error);
@@ -80,7 +80,8 @@ describe('Hızlı savaşta hedefsiz altıgen (FH1 düzeltmesi)', () => {
       expect(z.flatMap((x) => x.hexes).map(hexKey), tile).toEqual([hexKey(h)]);
       expect(r.events.some((e) => e.type === 'surface_reacted' && /buhar|steam/i.test(JSON.stringify(e))), tile).toBe(true);
     }
-    expect(surfaceStyle('buhar').dolguOpak).toBeGreaterThanOrEqual(0.6);
+    // YUZEY-GAZ-DOKU (BIRLESTIR-122 ile geldi): buhar gaz katmanında saydam boyalı dokuyla çizilir; okunurluğu doku taşır,
+    // taban dolgusu bilerek düşük (0,26). Sınanan: doku opaklığı.
     expect(surfaceStyle('buhar').dokuOpak).toBeGreaterThanOrEqual(0.6);
   });
   it('KQ6-11 yıldırım göle: bağlı su altıgenlerinde zincir (≤ 7) günlüğe yazılır, kurban olmasa da; sürüm 81 eski davranış', () => {

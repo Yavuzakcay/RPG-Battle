@@ -2,6 +2,114 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## TEMIZLIK-DND: YAKINDA-SIFIR sonrası kalanlar, masa deneyimi önceliğiyle (2026-12-11; kural sürümü 137)
+
+- **Aşama A — oyuncu iradesi (kural sürümü 137, `src/battle/temizlikSurum.ts` `TEMIZLIK_VERSION`, `temizlikOn`):** eşyanın yük
+  harcayan, kendiliğinden çalışan gücü (isabet ek hasarı, zar değiştirme, isabet ve olay tetiğindeki ilkeller: durum, itme, yüzey,
+  iyileştirme…) artık sahibine sorulur: yeni tepki tetiği `power` (`rules/reactionChoice.ts`), karar mevcut altyapıdan
+  (`askReaction`, `NeedReaction`, oyuncu ayarı Sor / Her zaman / Asla; varsayılan Sor). Soru isabetten sonra, hasar zarından önce
+  (Divine Smite gibi); "kullanma" denince yük harcanmaz, bağlı ilkeller (`bagli`) de çalışmaz. Tepki hakkı harcanmaz. Öneri "kullan":
+  kancasız Rng (simülasyon, testler), yapay zekâ ve düşman ayarı eski davranışla aynı, bu yüzden sim imzası 137'de de değişmez.
+  Seçimli güçlerin düğmeleri aynen. 136 ve altı soru yok (eski kayıt/replay aynen). Kayıt sürümü değişmedi (karar olaylarda: yük
+  harcandı ya da harcanmadı).
+  - **Yorumlar:** sorulmayan tetikler pasif, savaş başı, tur başı/sonu ve "saldırmadan tur sonu" (zamanlama, karar değil); ölümden
+    dönme koruması (`olumdenDon`) zaten süren etki olarak hazır bekler, sorulmaz; tepkiyle çalışan ilkel (`tepkiyle`) eskisi gibi
+    tepki sorusuyla, ikinci kez sorulmaz; yalnız eşya özellikleri (`esya:` anahtarı), dış paket alt sınıflarının yüklü özellikleri
+    aynen (paketin yazarının kuralı); zarları zaten en yüksek olan "maks" zar değiştirme sorulmaz (kazancı yok).
+  - Testler `src/battle/temizlikA.test.ts`, istem metni `src/ui/reaction.test.ts`.
+- **Aşama B — canavarın imzası (kural sürümü 137, kayıt sürümü 40; `src/battle/yeniImza.ts`, veri `scripts/lib/yeni-imza.mjs` `mek`
+  → `node scripts/yeni-canavarlar.mjs`):** altı kısmi özellik asıl tasarıma (`harita/belgeler/YENI-YARATIK-MEKANIK.md` §3) yaklaştı,
+  beşi tam, biri dar bir farkla kısmi (kısmi 247 → 241):
+  - **Living Inn / Living Throne:** can yalnız kalpte: savaş başında yanında ayrı hedef `Hearth`/`Throne` (bağlı gövde türü `kalp`,
+    saldırısı ve tur başı imzası yok), ikisi ortak can havuzunda (`hp_pool_created`), mekânın gövdesi her hasara bağışık (süren etki
+    `immuneDamage`); kalp 0'a inince havuz biter, mekân yıkılır. ⚠ Yorum: "ya da dirençle karşılanır" seçeneği yerine bağışıklık
+    (tasarımın "can yalnız ocakta"sına en yakını); yapay zekâ hedefi önizlemeyle seçtiği için gövdeye boş vuruş yapmaz.
+  - **Mirror Copy:** `imza_kurulum.kopya` (kayıt sürümü 40) en yüksek seviyeli rakibin kâğıdından kurtarma, değiştirici, beceri,
+    silah seçenekleri ve saldırı sayısı, hız/uçuş/yüzme, boyut, büyüler, yuvalar ve büyü DC'si/saldırısı; can stat bloğundan, AC ve
+    kendi saldırıları 136'daki gibi (yüksekse rakibinki). Kalan kısmi: sınıf özellikleri ve kaynakları (Sneak Attack, Rage, Action
+    Surge…), bonus eylemler ve eşya güçleri kopyalanmaz (canavar savaşçısında seviye/sınıf bağı yok; tasarım sadeleştirmesi).
+  - **Lure:** Cezbetme ile yeni Charmed olan bitişik, attan küçük yaratık sırtına çıkar (`mounted`) ve yapışır (`grappled`, kaçış
+    DC'si Adhesive Hide): Grappled hızı 0 olduğu için binekten inemez (ayrı yasak gerekmedi; kurtulunca iner). Drag Under sırttaki
+    biniciyi STR kurtarma zarında kaybederse at onu taşıyarak en yakın derin suya 10 ft koşar (`moved`, serbest), sudaysa 5 ft dalar
+    (`altitude_changed`; binici bineğin irtifasını izler, batık: nefes kuralları).
+  - **Old Friend:** gerçek taraf değişimi: savaş başında en yüksek seviyeli rakibin tarafına geçer, sahibi değişmez (`allegiance.ts`
+    `syncAllegiance` yeni kolu `sahteDost`; Dominate ve ele geçirme baskın; `allegianceSwap` anahtarından bağımsız). Yapay zekâ ilk
+    turunda eski dostunun yanına yürür, saldırmaz (`ai.ts` `fakeFriendStep`); asıl dostları ona dokunmaz (`foesOf`). Maske ilk turunun
+    başında 30 ft içinde pasif Sezgisi (10 + Insight) DC'yi geçen rakip varsa ihanetsiz düşer ("Şüphelen" karşılığı, ayrı eylem yok),
+    hasar alınca düşer (`breakOnDamage`), yoksa ikinci turunun başında ihanet: asıl tarafına döner, o tur saldırıları avantajlı.
+    Zafer sayımı asıl tarafı kullandığı için kılıktaki son düşman savaşı bitirmez. ⚠ Arayüzde sahipsiz parti savaşçısının turunu
+    Game Master oynar (masadaki gibi; "Düşmanı oynat" ona gelince durur).
+    Aşama C ölçümünün yakaladığı düzeltme: harita hedefleri (`goals.ts` "düşmanları yen", "çıkışa var") kılıktaki düşmanı asıl
+    tarafında sayar (yoksa savaş 1. turda bitiyordu), yetki (`common.ts` `canControl`, `ui/session.ts` `contextFor`) kılıktakini
+    Game Master'a verir (simülasyonda sırası takılıyordu). `sahteDost` yalnız 137'de oluştuğu için 136 ve altı aynen.
+  - **Under the Ice:** gizli başlar (136 gibi) ve gizliyken bir düşman yürüyerek bitişiğine (buzun üstüne) basınca buzu kırıp çıkar
+    (`registerAfterStep`): açığa çıkar, basan DEX kurtarma zarı; kaybeden Prone ve yakalanır (hızı 0, yürüyüş durur). ⚠ "Üstüne
+    basma" bitişik adımla (gizli yaratığın altıgenine girilemiyor); havadaki (irtifa > 0) tetiklemez.
+  - **Ağın Sezgisi (Cuggul Korucusu):** tamamlandı: Tremorsense menzilinde ikisi de yere değerken (irtifa ≤ 0, süzülme yok)
+    gizlenmişin yeri bilinir (`imza122.ts` `webSenseKnows`, `registerKnowsWhere`; görünmezliğin dezavantajı sürer); Incapacitated
+    iken sezmez. Yalnız Ağın Sezgisi (genel Tremorsense'e dokunulmadı: bütün canavarların dengesini değiştirirdi).
+  - 136 ve altı aynen (`yeniImza.test.ts` 136 testleri, `temizlikB.test.ts` 136 kolları). Testler `src/battle/temizlikB.test.ts`.
+- **Aşama C — yeni yaratık dengesi (kural sürümü değişmedi; `src/sim/yeniDengeRun.ts`, satırlar `data/sim-yeni.json`, tablo
+  `harita/belgeler/DENGE.md` "TEMIZLIK-DND C"):** 35 yaratığın hepsi 100 tohumla ölçüldü. İlk ölçümde (eski tek kopya listeler) 32 satır
+  hedefin üstündeydi (çoğu %96–100). Ayar yalnız senaryo düşman listesiyle yapıldı: adet, parti seviyesi (standart 1/3/5, boss-hedef
+  7–20) ve gerekince senaryonun SRD eşlikçileri (Ghoul, Knight, Giant Toad/Frog, Giant Scorpion, Minotaur Skeleton, Bandit/Bandit
+  Captain, Skeleton, Wolf, Troll; Gonca-i Bükrek'in yanına Bükrek Yavrusu). `data/monsters.json`, `data/canavarlar-yeni.json` ve
+  üretici sayıları değişmedi: aralık dışı kalan yaratıklarda üretici değişikliği yerine öneri yazıldı (kullanıcı kararı). Boss'lara
+  Kolay satırı eklendi (`kolay`, `kolaySeviye`). Scarecrow'un senaryosu `orman-yolu-pusu` (31×17) → `orman` (15×7). Sonuç: 53 satırın
+  47'si aralıkta; dışındakiler Scarecrow Normal %88, Lake Horse %59 (28 zaman aşımı), Yâr-ı Kadim %57, Bone Keeper %66, Cursed
+  Oathbreaker Kolay %87 (son üçü tam adımın kabalığı). Bulgular: boss-hedef partisi tek bossu neredeyse her zaman yeniyor, ikinci
+  kopya kazanmayı %40–60'a düşürüyor; 17. seviyede sıçrama (9. seviye büyüler); Living Inn/Throne hasarının %73–100'ü mobilyadan,
+  tek kopya 2,6–2,8 turda düşüyor, Han'ın mobilyası Taht'ınkinin yaklaşık beşte biri. Kullanıcı kararı bekleyenler (veri/YZ
+  değişikliği, bu görevde yapılmadı): Han mobilya zarı ×4–5 (sürümlü katmanla), Scarecrow Terrifying Glare'in Recharge/bonus eyleme
+  alınması, su altında batık kalan yapay zekânın (K73e) ulaşılabilir rakip yokken çıkması, tek boss karşılaşmaları için yaratık
+  değerleri, Walking Grove ateş zayıflığı. Ölçüm aracı: `--ara` (adet), `--ince` (parti seviyesi), `--liste '{…}' --seviye N`
+  (eşlikçili deneme); üçü de veri yazmaz.
+- **Aşama D — taktik katalog kısmileri (kural sürümü 137; veri `paket.s137`, üretici `scripts/temizlik_esya.py`, `python
+  scripts/yakinda-esya.py` yazar):** 211 katalog kısmisinden notu alan/şekil ya da hedefleme sadeleştirmesi söyleyenler ayrıldı
+  (envanter bölümü "Katalog alan/şekil ve hedefleme sadeleştirmeleri"); taktik kararı değiştiren 22'si düzeltildi: 19'u tam (katalog
+  kısmi 211 → 192), 3'ü iyileşip kısmi kaldı. Yeni katman `paket.s137` aynı kimlikli s136 gücünün yerine geçer (`paket/bag.ts`;
+  136 ve altı s136'yı aynen yükler, eski kayıt/replay ve sim imzası aynı). Motor ekleri yalnız 137 verisi taşıdığında ve `temizlikOn`:
+  - **Dost ateşi (asıl metin "tüm yaratıklar"):** `hasar` `herkes` (vurulanın çevresi/alan; dostlar ve sen dahil): Tempest Trident
+    Gök Patlaması, Scourge of Torment Azap Patlaması (sen de alırsın; nekrotik direncin yarılar). One-Eyed Mortar Havan Atışı
+    `alanKurtulma` küresine taşındı: herkes, `siperYok` (yarım/üç çeyrek siper yok sayılır), başarısızlıkta merkezden 5 ft itme,
+    ateş alanı yanıcı yüzeyi yüzey çözücüsüyle tutuşturur.
+  - **Şekil ve hedef:** Koruyucunun Nefesi geçici canı konideki dostlara (`dostGecici`; 30 ft çevre değil), Kızıl Ayin duvar ve siperi
+    aşar (`duvarAsar`), Altın Ufuk Dalgası ve Altın Yargı Sütunu alandaki büyülü karanlığı, Hortum Burgusu sis/buhar/zehir bulutunu
+    dağıtır (`dagit`), sütun 40 ft (`yukseklikFt`: daha yüksekte uçan etkilenmez), Bağları Parçala şok dalgası dosttan iter (motor:
+    düğmede `vurulanCevresi` merkezi seçilen yaratık), Kalkan Alevi konide yanma (söndürülebilir 1d4 ateş) ve hız yarıya (durmak
+    yerine).
+  - **Fırlatılan bombalar:** "Attack eylemindeki saldırılarından birinin yerine" (`saldiriYerine`; `economy.ts` Quivering Palm
+    yolu: eylem harcanmadıysa Attack eylemini başlatır, kalan saldırılar sürer): Sinkhole, Sparkburst, Rimeburst, Flashblind
+    (+ Construct'a 1d6 gürültü ve başarısızlıkta Stunned, `turEk`), Shrapnel, Dreadcenser (Frightened tur sonu tekrar kurtarma,
+    `tekrarKurtulma`), Armor-Piercing ve Cinder Cluster (alanda yaratık olmasa da nesne/panel tam hasar, `nesneHasari`), Enthralling
+    Mist; kısmi kalan Websac (ağdan Athletics eylemi yok), Tremor (uçanlar artık kurtulmaz, `yerde`; konsantrasyon dezavantajı
+    hasardan sonra), Haste Spore Pod (bulut yok).
+  - Kalan 37 alan/şekil kısmisi kartta farkıyla yazılı (çoğu altıgen seçimli mayın/küre, koşu + sürükleme, alan bırakan bulut:
+    yeni motor yolu ister ya da taktik etkisi düşük). Testler `src/battle/temizlikD.test.ts`.
+- **Aşama E — "Yakında" etiketi (yalnız arayüz metni, mantık aynı):** Serüven haritasındaki içi olmayan yerleşim düğümü "Yakında"
+  yerine "Kapıları kapalı" (EN "Gates closed"), düğüm paneli hikâye diliyle ("Kapılar sürgülü… yol buradan geçer"), Game Master
+  notu geliştirme dilinden arındı ("bu yerleşimin içi yok; parti yalnız yoldan geçer"); şehir görünümünde açılmayan bina "Kepenkler
+  kapalı" (EN "Shutters closed"). Kilit testi (`gostermelikYok.test.ts`) metin dosyalarında tırnak içi "Yakında"/"Coming soon"
+  etiketini ve geliştirme dili yer tutucusunu ("henüz hazır değil", "sonraki görevde dolacak", "Kuyruk N'te dolacak") reddeder.
+  İçe aktarılan paketin "N özellik çalışmıyor"/"Deneysel" uyarısına dokunulmadı.
+- **Aşama F — teknik temizlik:** altı kırmızı test: "Dal" düğmesine açıklama (`hints.dive`, TR/EN); jeton sayımları
+  JETON-3-ALT-SINIF'in 20 Dalgıç jetonunu (ranger ID10, 10 ırk × 2 cinsiyet) saymıyordu: karakter jetonu 2876 → 2896 (96 px
+  kopyaları zaten vardı, `karakter-kucuk` gerekmedi), Dragonborn 266 → 268, Celestial 290 → 292; sakatlık kartı başlığına sonradan
+  gelen glifler (aria-hidden) test beklentisine eklendi, metin aynı. Ana parça 483,66 → 444,66 kB: `strings.ts`'in `builder`
+  (oluşturucu) ve `gm` (Game Master) bölümleri tembel TR parçasına (`strings.tr2.ts`; `main.tsx` ilk çizimden önce `loadTrExtra`
+  ile yükler, `Strings` tipi ve davranış aynı; modül düzeyinde okuyan yok, okuyan betikler zaten yükler). Döküm `docs/BUNDLE.md`.
+  Son tam `npm test` dört kırmızı daha buldu; dördü de görevden önceki `birlesik`te (d65e848f, temiz kopya) aynen kırmızıydı. Üçü
+  eskimiş beklenti: imza alt sınıf sayısı KANCA-122'nin Dalgıç'ıyla 12 → 13 (`buyu-efekt-tablosu.test.mjs`); buharın okunurluğunu
+  YUZEY-GAZ-DOKU'dan beri gaz dokusu taşıyor, taban dolgusu bilerek 0,26 (`freeHexHizli.test.ts` artık doku opaklığını sınar);
+  K43 yapay zekâ testi (`k43multihex.test.ts`) vurmadan önce gövdenin çevresinde kayan hareketleri uygular, sınanan hedef seçimi
+  aynı (ilk saldırı büyük düşmana). Dördüncüsü `mc6Jeton.test.ts` jeton özeti: temiz kopyada `a2de287d`, altın `4ccbe421`
+  (KIRMIZI-ALTINLAR-YENILE 3 kullanıcının yerel ağacında ölçülmüştü; `icerik/` olmadan da `a2de287d` çıkıyor). Ortama bağlı;
+  altın değiştirilmedi, kullanıcının makinesinde `npx vite-node scripts/mc6-jeton-ozet.ts` ile bakılmalı.
+- **Aşama G — kalan etiketliler dökümü:** `npx vite-node scripts/kalan-etiketliler.ts` → `harita/belgeler/KALAN-ETIKETLILER.md`
+  (YAKINDA-ENVANTER ile aynı liste; elle düzenlenmez). Satır başına EN/TR ad, tür, durum, kart etiketi (oyunun TR/EN metin
+  tablolarından), eksik, neden (motor kısıtı / tasarım sadeleştirmesi / savaş dışı), taktik etki ve zorluk. Sınıflandırma anahtar
+  sözcük kurallarıyla betikte; belge başında yazılı. "çalışmıyor-paket" yalnız içe aktarılan pakette olur (tarayıcı belleği), depoda 0.
+
 ## YAKINDA-SIFIR: göstermelik özellik kalmayacak (2026-12-10; kural sürümü 136, kayıt sürümü 39)
 
 - **Ölçüt:** `src/data/gostermelik.ts` (envanter `npx vite-node scripts/yakinda-envanter.ts` → `harita/belgeler/YAKINDA-ENVANTER.md`).

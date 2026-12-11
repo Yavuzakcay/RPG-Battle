@@ -25,7 +25,11 @@ import { adjustDamage } from '../rules/damage';
 import { rollDice, rollTag, type RollMode, type Rng } from '../rules/dice';
 import type { Ability } from '../rules/abilities';
 import { resourceLeft, type ActiveEffect, type BattleEvent, type BattleState, type Combatant, type ExtraDamage } from './types';
-import { ftToHex } from '../rules/hexScale';
+import { ftToHex, hexToFt } from '../rules/hexScale';
+import { distance } from '../rules/hex';
+import { isIncapacitated } from '../rules/conditions';
+import { registerKnowsWhere } from './moduleHooks';
+import { temizlikOn } from './temizlikSurum';
 
 interface SavunmaSporu { kaynak: string; maliyet: number; save: Ability; dc: Ability[]; durum: string; sure: number }
 const SPEC = { id: 'imza-savunma-sporu', name: 'Savunma Sporu' };
@@ -212,3 +216,18 @@ export function netEvents(state: BattleState, actor: Combatant, target: Combatan
 
 /** Basınca Alışkın: karanlık görüş (yoksa 60 ft, varsa +30 ft). */
 export const darkvisionPlusFt = (c: Combatant, p: { yoksa: number; varsa: number }): number => (c.darkvision > 0 ? c.darkvision + p.varsa : p.yoksa);
+
+/**
+ * Görev TEMIZLIK-DND (kural sürümü 137): Ağın Sezgisi (Web Sense) tamamlandı: Tremorsense menzilinde (30 ft), Cuggul Korucusu
+ * ve hedef zemine değerken (irtifa ≤ 0, süzülme/havada etkisi yok) gizlenmiş yaratığın yeri bilinir (`knowsWhere`, hedef
+ * alınabilir; görünmezliğin dezavantajı sürer). Incapacitated iken sezmez. 136 ve altında yalnız Tremorsense (yer altı hedefleme).
+ */
+export function webSenseKnows(state: Pick<BattleState, 'map' | 'kuralSurumu'> & Partial<Pick<BattleState, 'houseRules' | 'hexFeet'>>, observer: Combatant, target: Combatant): boolean {
+  if (!temizlikOn(state) || observer.imza !== 'imza_ciftci' || !imzaOn(state as BattleState, observer.imza)) return false;
+  if (!imzaPasifler(observer).some((p) => p.ozellik === 'web-sense') || isIncapacitated(observer.conditions)) return false;
+  if (!observer.pos || !target.pos) return false;
+  const yerde = (c: Combatant) => (c.altitudeFt ?? 0) <= 0 && !c.effects?.some((e) => e.airborne || e.hover);
+  if (!yerde(observer) || !yerde(target)) return false;
+  return hexToFt(distance(observer.pos, target.pos), state as BattleState) <= (observer.senses?.tremorsense ?? 0);
+}
+registerKnowsWhere(webSenseKnows);

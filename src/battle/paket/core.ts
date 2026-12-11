@@ -228,7 +228,9 @@ export function paketFeatures(c: Combatant): UsableFeature[] {
     const pay = d.prims.find((x) => kaynakRefOf(x.p));
     return { key: d.key, name: (d.prims[0]?.p.ad as string | undefined) ?? d.feat.ad, type: d.tetik === 'eylem' ? 'action' : d.tetik === 'bonus' ? 'bonus' : 'free',
       ...(pay ? { resource: resKey(c, (kaynakRefOf(pay.p) as { id: string }).id) } : {}),
-      effect: { kind: 'paket' as const, ...((n) => ({ ...(n.target ? { target: n.target } : {}), ...(n.hex ? { hex: n.target ? 'after' as const : 'hex' as const } : {}) }))(dugmeNeeds(d)) } };
+      effect: { kind: 'paket' as const, ...((n) => ({ ...(n.target ? { target: n.target } : {}), ...(n.hex ? { hex: n.target ? 'after' as const : 'hex' as const } : {}) }))(dugmeNeeds(d)),
+        // Görev TEMIZLIK-DND D (137 verisi): Attack eyleminin bir saldırısı yerine (`economy.ts`).
+        ...(d.tetik === 'eylem' && d.prims.some((x) => x.p.saldiriYerine === true) ? { saldiriYerine: true as const } : {}) } };
   });
 }
 

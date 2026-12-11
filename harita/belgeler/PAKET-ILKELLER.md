@@ -109,6 +109,7 @@ Ek paket alt sınıfının her özelliği `ilkeller` dizisi taşıyabilir: `"ilk
 | `saldiriTuru` | seçenek: `silah`, `yakin`, `menzilli`, `buyu`, `hepsi` | hayır | — | 136 isabet tetikli ilkel (ek hasar dışı): yalnız bu saldırı türünün isabetinde. |
 | `olayKaynagi` | seçenek: `hepsi`, `buyu`, `silah`, `cantrip`, `silahsiz`, `alan` | hayır | — | 136 olay tetikleri: büyü (büyü komutu), cantrip, silah (silah saldırısı), silahsız (Unarmed Strike), alan (büyü olmayan alan: nefes, sınıf/tür yeteneği alanı) ya da hepsi. |
 | `ad` | metin | hayır | — | Düğme/günlük adı (yoksa özelliğin TR adı). |
+| `saldiriYerine` | true/false | hayır | `false` | 137 eylem düğmesi: Attack eyleminin bir saldırısının yerine (kalan saldırılar sürer; eylem harcanmadıysa Attack eylemini başlatır; fırlatılan bomba). |
 
 ## `ekHasar`
 
@@ -290,6 +291,7 @@ Doğrudan hasar (kurtulmalı ya da kurtulmasız).
 | `basarisizSaldiriDez` | true/false | hayır | `false` | 136: saldırı zarları dezavantajlı. |
 | `basarisizHizCarpan` | sayı | hayır | — | 136 Tur 4: hız çarpanı (0,5 yarı, 0 durur; `speedMult`). |
 | `basarisizSurekli` | nesne/liste (açıklamadaki biçim) | hayır | — | 136: başarısızlıkta süregelen hasar `{ "zar": "1d6", "hasarTuru": "fire", "sure": 2, "yanma": true }` (tur başında; yanma söndürülebilir, iyilesinceBiter). |
+| `herkes` | true/false | hayır | `false` | 137 `vurulanCevresi`/`alan`: bütün yaratıklar (dostlar ve sen dahil; "tüm yaratıklar"). |
 
 Örnek:
 
@@ -789,7 +791,7 @@ Hız artışı (pasif ya da süreli); P10: dosta ya da düşmana (eksi değerle 
 | `save` | nesne | hayır | — | Kurtulma: `{ "yetenek": "wis", "dc": "buyu" \| 14 \| ["wis","cha"], "yari": false }`. dc: "buyu" büyü DC'si (yoksa 8 + PB + en iyi INT/WIS/CHA), sayı sabit, liste 8 + PB + listedeki en iyi değiştirici. `yari`: başarıda yarım hasar. |
 | `yaricapFt` | tamsayı | hayır | `10` | Alan/çoklu hedef yarıçapı (ft; `dostlar`, `dusmanlar`, `alan` hedefinde). |
 | `firsatYok` | true/false | hayır | `false` | 136 (kendi): süre boyunca hareketin fırsat saldırısı tetiklemez (`noProvoke`). |
-| `carpan` | tamsayı | hayır | — | 136 (kendi): hız çarpanı (Haste gibi 2). |
+| `carpan` | sayı | hayır | — | 136 (kendi): hız çarpanı (Haste gibi 2; 137 verisi 0,5: yarıya iner, 0: durur). |
 | `ziplamaFt` | tamsayı | hayır | — | 136 (kendi, pasif): uzun ve yüksek atlamaya eklenen ft. |
 | `ekEylem` | true/false | hayır | `false` | 136 (kendi): Haste ek eylemi (tek saldırı, Dash, Disengage, Hide). |
 
@@ -1382,6 +1384,15 @@ Silahla bağ: zorla elinden alınamaz (Incapacitated değilken) ve yere düşmü
 | `herkes` | true/false | hayır | `false` | 136: alandaki bütün yaratıklar (dostlar ve sen dahil değilsen dostların da; fırlatılan bomba). |
 | `iyilestirHer` | formül | hayır | — | 136: hasar alan her düşman başına kendine iyileşme zarı. |
 | `yuzey` | nesne/liste (açıklamadaki biçim) | hayır | — | 136: alanın altıgenlerine yüzey `{ "yuzey": "fire", "sure": 2 }`. |
+| `siperYok` | true/false | hayır | `false` | 137: yarım ve üç çeyrek siper DEX kurtulmasına eklenmez (yüksek yaylı atış). |
+| `duvarAsar` | true/false | hayır | `false` | 137: duvar ve siper aşılır: alan altıgenlerindeki her hedef (görüş denetimi yok). |
+| `yerde` | true/false | hayır | `false` | 137: yalnız yerdeki (uçmayan, irtifası 0) yaratıklar. |
+| `yukseklikFt` | tamsayı | hayır | — | 137: alanın tepesi (ft; ışık sütunu): daha yüksekte uçan etkilenmez (yoksa her irtifa). |
+| `dostGecici` | formül | hayır | — | 137: alandaki dostlara (sen hariç) geçici can (bir kez atılır). |
+| `dagit` | seçenek listesi: `karanlik`, `gaz` | hayır | — | 137: alandaki büyülü karanlık (`karanlik`) ve sis/buhar/zehir bulutları (`gaz`) dağılır. |
+| `turEk` | nesne/liste (açıklamadaki biçim) | hayır | — | 137: bu yaratık türüne ek `{ "tur": "construct", "hasarlar": [...], "durumlar": [...] }` (ek hasar aynı kurtulmayla, durumlar başarısızlıkta). |
+| `tekrarKurtulma` | true/false | hayır | `false` | 137: başarısızlık durumları hedefin her tur sonunda aynı kurtulmayla yenilenir (başarıda biter). |
+| `nesneHasari` | true/false | hayır | `false` | 137: alanda yaratık olmasa da nesneler ve duvar panelleri tam hasar alır. |
 
 Örnek:
 

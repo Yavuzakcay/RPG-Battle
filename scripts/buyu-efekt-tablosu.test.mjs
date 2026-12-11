@@ -36,10 +36,11 @@ describe('büyü × efekt tablosu', () => {
 describe('alt sınıf × görsel tablosu', () => {
   const fr = featureRows('icerik');
   // Görev AS2: K49 B5 ile gizlenen sekiz SRD alt sınıfı listeye döndü (120 hep seçilebilir): çekirdek 4 → 12.
-  it('çekirdek 12 ve imza 12 alt sınıf; ilkeller eşlemede', () => {
+  // KANCA-122: Dalgıç (imza_dalgic) eklendi: imza 11 + Karadul = 12 → 12 + Karadul = 13.
+  it('çekirdek 12 ve imza 13 alt sınıf; ilkeller eşlemede', () => {
     const subs = (k) => new Set(fr.rows.filter((r) => r.kaynak.startsWith(k)).map((r) => r.sub)).size;
     expect(subs('SRD')).toBe(12);
-    expect(subs('imza')).toBe(12);
+    expect(subs('imza')).toBe(13);
     for (const r of fr.rows) {
       expect(['hazır', 'genel', 'eksik', 'gerekmez']).toContain(r.durum);
       for (const i of r.ilkeller) expect(ILKEL_GORSEL[i], `${r.sub}/${r.id}: ${i}`).toBeTruthy();

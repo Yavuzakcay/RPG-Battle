@@ -3041,7 +3041,8 @@
      "dibeCek": {
       "ft": 10,
       "dc": 13
-     }
+     },
+     "binekTuzak": true
     }
    }
   },
@@ -3066,6 +3067,9 @@
      "dibeCek": {
       "ft": 10,
       "dc": 14
+     },
+     "buzPatlama": {
+      "dc": 14
      }
     }
    }
@@ -3088,7 +3092,9 @@
   "yar-i-kadim": {
    "ozel": {
     "yeni": {
-     "eskiDost": true
+     "eskiDost": {
+      "dc": 16
+     }
     }
    }
   },
@@ -3104,6 +3110,9 @@
       "dice": "3d8",
       "type": "bludgeoning",
       "dc": 16
+     },
+     "kalp": {
+      "ad": "Hearth"
      }
     }
    }
@@ -3146,6 +3155,9 @@
       "dice": "4d8",
       "type": "bludgeoning",
       "dc": 18
+     },
+     "kalp": {
+      "ad": "Throne"
      }
     }
    }

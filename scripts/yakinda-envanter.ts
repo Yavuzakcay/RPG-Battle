@@ -68,6 +68,20 @@ if (part.length) {
   for (const k of part) L.push(`| ${KAT[k.kategori] ?? k.kategori} | ${cell(k.kaynak)} | ${cell(k.ad)} (\`${cell(k.kimlik)}\`) | ${cell(k.neden)} |`);
   L.push('');
 }
+// Görev TEMIZLIK-DND D (137): katalog güçlerinin alan/şekil ve hedefleme sadeleştirmeleri (tamamlanan ve kalan; ölçüt notun metni).
+{
+  const kat = (JSON.parse(fs.readFileSync('data/items-katalog.json', 'utf-8')) as { esyalar: Array<{ id: string; katalog?: { ozellikler?: Array<{ ad: string; durum: string; not?: string }> } }> }).esyalar;
+  const ALAN = /alan|yarıçap|koni|çizgi|çevre|yalnız düşman|dostlar(ı)? etkilen|merkez|altıgen|siper|duvar|Attack eylemi/i;
+  const rows = kat.flatMap((x) => (x.katalog?.ozellikler ?? []).map((o, i) => ({ k: `${x.id}#${i}`, ...o })));
+  const done = rows.filter((o) => o.not?.startsWith('TEMIZLIK-DND') && o.durum === 'calisir');
+  const still = rows.filter((o) => o.not?.startsWith('TEMIZLIK-DND') && o.durum === 'kismi');
+  const left = rows.filter((o) => o.durum === 'kismi' && !o.not?.startsWith('TEMIZLIK-DND') && ALAN.test(o.not ?? ''));
+  L.push('## Katalog alan/şekil ve hedefleme sadeleştirmeleri (Görev TEMIZLIK-DND D, kural sürümü 137)', '',
+    `137'de tamamlanan: **${done.length}** (\`paket.s137\`, \`scripts/temizlik_esya.py\`); 137'de iyileşip kısmi kalan: ${still.length}; notu alan/şekil/hedefleme farkı söyleyen kalan kısmi: **${left.length}** (taktik kararı az etkiler ya da yeni motor yolu ister; fark kartta yazılı).`, '',
+    '| Durum | Güç | Not |', '|---|---|---|');
+  for (const o of [...done.map((x) => ['tamam (137)', x] as const), ...still.map((x) => ['137 kısmi', x] as const), ...left.map((x) => ['kalan', x] as const)]) L.push(`| ${o[0]} | ${cell(o[1].ad)} (\`${o[1].k}\`) | ${cell(o[1].not)} |`);
+  L.push('');
+}
 const story = all.filter((k) => k.durum === 'hikaye' || k.durum === 'savas-disi');
 L.push(`## Hikâye ve savaş dışı (${story.length})`, '', 'Göstermelik sayılmaz; kartta "Hikâye" ya da "Savaş dışı" yazar.', '', '| Kategori | Kaynak | Özellik | Durum |', '|---|---|---|---|');
 for (const k of story) L.push(`| ${KAT[k.kategori] ?? k.kategori} | ${cell(k.kaynak)} | ${cell(k.ad)} | ${LBL[k.durum]} |`);

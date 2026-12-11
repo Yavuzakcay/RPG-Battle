@@ -22,7 +22,8 @@ export const fail = (error: string): Failure => ({ ok: false, error });
 
 /** Bu kişi bu savaşçıyı yönetebilir mi? GM yalnızca düşmanları, oyuncu yalnızca kendi karakterini. */
 export function canControl(c: Combatant, ctx: CommandContext): boolean {
-  if (c.side === 'enemies' || c.civilian) return ctx.isGm;
+  // Görev TEMIZLIK-DND B (137): kılık değiştirmiş düşmanı (Eski Dost, `sahteDost`) Game Master yönetir.
+  if (c.side === 'enemies' || c.civilian || c.effects?.some((e) => e.sahteDost)) return ctx.isGm;
   return ctx.playerId !== null && c.ownerId === ctx.playerId;
 }
 

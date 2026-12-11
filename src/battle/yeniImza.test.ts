@@ -77,7 +77,7 @@ describe('YAKINDA-SIFIR Tur 7: sürüm ve veri', () => {
     expect(y('hullworm')?.curut?.harfler).toEqual(['p']);
     expect(y('snatcher')?.kacir).toBe(true);
     expect(y('nazire')?.kopya).toBe(true);
-    expect(y('yar-i-kadim')?.eskiDost).toBe(true);
+    expect(y('yar-i-kadim')?.eskiDost).toBeTruthy(); // TEMIZLIK-DND: 137 için { dc } (136 kodu yalnız doğruluğa bakar)
     for (const id of ['han-i-yagma', 'taht-i-yagma']) expect(y(id), id).toMatchObject({ mekan: { kapiKilit: true }, mobilya: { radiusFt: 30 } });
     expect(y('efsunbaga')?.buyuYiyen).toEqual({ radiusFt: 30, can: 5 });
     expect(y('zulmet')?.isiksiz?.sondurFt).toBe(30);

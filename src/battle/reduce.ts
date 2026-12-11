@@ -1826,7 +1826,7 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
     case 'imza_kurulum': {
       const c = state.combatants[event.actorId];
       let st = c ? withCombatant(state, c.id, { ...(event.hidden ? { hidden: event.hidden } : {}), ...(event.ac !== undefined ? { ac: event.ac } : {}),
-        ...(event.attacks ? { attacks: event.attacks } : {}) }) : state;
+        ...(event.attacks ? { attacks: event.attacks } : {}), ...(event.kopya ?? {}) }) : state;
       if (event.objects?.length && st.map) {
         const lock = new Map(event.objects.map((o) => [o.objectId, o.lockDc]));
         st = { ...st, map: { ...st.map, objects: (st.map.objects ?? []).map((o) => (lock.has(o.id) ? { ...o, state: 'locked' as const, lockDc: lock.get(o.id) } : o)) } };

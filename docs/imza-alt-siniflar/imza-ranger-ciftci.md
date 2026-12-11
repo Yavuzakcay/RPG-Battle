@@ -23,8 +23,9 @@ DC: 8 + yeterlilik + WIS. Kaynak: Spor (`imzaUrun`, uzun dinlenmede yeterlilik b
   - *Spor Saç / Spore Burst:* bitişik düşmanlar CON kurtulması: 2d6 zehir + 2 tur Poisoned; başarıda yarı hasar, durum yok.
 - **S7 · Mantar Kanı / Fungal Blood:** zehir hasarına ve Poisoned durumuna bağışıklık.
 - **S11 · Olgun Spor / Ripe Spores:** spor zarları 1d8; Şifa Sporu ayrıca 10 tur zehir direnci ve Poisoned kurtulmasında avantaj.
-- **S11 · Ağın Sezgisi / Web Sense:** 30 ft Tremorsense (savaşçının duyuları; yer altındakini hedefleme ve yapay zekâ). Kısmi:
-  gizlenmiş yaratığı zemin üzerinden sezme (zemine bağlı duyu koşulu) sonraki göreve kaldı.
+- **S11 · Ağın Sezgisi / Web Sense:** 30 ft Tremorsense (savaşçının duyuları; yer altındakini hedefleme ve yapay zekâ). Görev
+  TEMIZLIK-DND (kural sürümü 137): ikiniz de yere değerken (irtifa ≤ 0) menzildeki gizlenmiş yaratığın yerini bilirsin
+  (`src/battle/imza122.ts` `webSenseKnows`); 136 ve altında yalnız Tremorsense.
 - **S15 · Ağla Bir / One with the Web** (eylem, uzun dinlenmede 1): 10 tur seninle yürüyen 15 ft aura; auradaki düşmanlar kendi
   turlarının başında CON kurtulması (başaramayan 2d6 zehir + 1 tur Poisoned; Cesaret bağışıklığı yok), dostlar (sen dahil) 1d8
   iyileşir (aura etkisi `heal`, `auraCore.ts`, 122+).

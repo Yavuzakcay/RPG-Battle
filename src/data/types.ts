@@ -1631,7 +1631,7 @@ export type FeatureEffect =
   /** Kuyruk K50 (ev kuralı): imza alt sınıf eylemleri (`src/battle/imza.ts`, `data/imza.json` `eylemler`). */
   | { kind: 'imza' }
   /** Görev P0: ek paket ilkel düğmesi (`src/battle/paket/`; veri savaşçının `paket` alanında). */
-  | { kind: 'paket'; target?: 'ally' | 'enemy' | 'any'; hex?: 'hex' | 'after' };
+  | { kind: 'paket'; target?: 'ally' | 'enemy' | 'any'; hex?: 'hex' | 'after'; /** Görev TEMIZLIK-DND D (137): Attack eyleminin bir saldırısı yerine (fırlatılan bomba). */ saldiriYerine?: true };
 
 export interface ResourceDef {
   /** Görev B93: bu büyüler bu kaynakla yapılınca kaynak zar kadar uzun dinlenme kullanılamaz (Greater Divine Intervention: Wish, 2d4). */

@@ -35,8 +35,11 @@ export interface YeniOzel {
   curut?: { harfler: string[] };
   /** Mirror Copy: savaş başında en yüksek seviyeli parti üyesinin AC'sini ve en iyi silahını kopyalar. */
   kopya?: boolean;
-  /** Old Friend: savaş başında karşı taraf onu dost sanır (ona saldıramaz; ondan hasar alınca biter). */
-  eskiDost?: boolean;
+  /**
+   * Old Friend: savaş başında karşı taraf onu dost sanır (136: ona saldıramaz; ondan hasar alınca biter). Görev TEMIZLIK-DND (137+):
+   * gerçek taraf değişimi; `dc` pasif Sezgi (Insight) eşiği (ilk turunun başında 30 ft içinde geçen rakip maskeyi düşürür).
+   */
+  eskiDost?: boolean | { dc: number };
   /** Living Inn / Throne: savaş başında haritanın kapıları kilitlenir (mobilya saldırısı aura verisinde). */
   mekan?: { kapiKilit: boolean };
   /** Spell Eater: `radiusFt` içinde karşı taraf büyü yapınca geçici can (büyü seviyesi × `can`, cantrip 1 sayılır) ve sonraki saldırısı avantajlı. */
@@ -51,6 +54,13 @@ export interface YeniOzel {
   kivrim?: { sayi: number; saldiri: string };
   /** Kidnap: yakaladığı masumla harita kenarındaki altıgende turunu bitirince ikisi savaştan çıkar (masum kaybedilir). */
   kacir?: boolean;
+  // ---- Görev TEMIZLIK-DND (kural sürümü 137; 136 ve altında okunmaz: `yeniImza.ts` `temizlikOn`).
+  /** Living Inn / Throne: savaş başında yanında kalp gövdesi (`ad`: Hearth, Throne); can ortak havuzda, mekânın gövdesi her hasara bağışık. */
+  kalp?: { ad: string };
+  /** Lure: Cezbetme ile Charmed olan bitişik yaratık sırtına bindirilir ve yapışır (Grappled; inemez); Drag Under onu suya taşır, suda dalar. */
+  binekTuzak?: boolean;
+  /** Under the Ice: gizliyken bir düşman bitişiğine (buzun üstüne) basınca buzu kırıp çıkar: DEX kurtarma zarı, kaybeden yakalanır ve Prone. */
+  buzPatlama?: { dc: number };
 }
 
 const TAGS = (tagData as { zemin: Record<string, string[]> }).zemin;
