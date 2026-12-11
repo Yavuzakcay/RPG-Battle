@@ -49,6 +49,21 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
     gizlenmişin yeri bilinir (`imza122.ts` `webSenseKnows`, `registerKnowsWhere`; görünmezliğin dezavantajı sürer); Incapacitated
     iken sezmez. Yalnız Ağın Sezgisi (genel Tremorsense'e dokunulmadı: bütün canavarların dengesini değiştirirdi).
   - 136 ve altı aynen (`yeniImza.test.ts` 136 testleri, `temizlikB.test.ts` 136 kolları). Testler `src/battle/temizlikB.test.ts`.
+- **Aşama C — yeni yaratık dengesi (kural sürümü değişmedi; `src/sim/yeniDengeRun.ts`, satırlar `data/sim-yeni.json`, tablo
+  `harita/belgeler/DENGE.md` "TEMIZLIK-DND C"):** 35 yaratığın hepsi 100 tohumla ölçüldü. İlk ölçümde (eski tek kopya listeler) 32 satır
+  hedefin üstündeydi (çoğu %96–100). Ayar yalnız senaryo düşman listesiyle yapıldı: adet, parti seviyesi (standart 1/3/5, boss-hedef
+  7–20) ve gerekince senaryonun SRD eşlikçileri (Ghoul, Knight, Giant Toad/Frog, Giant Scorpion, Minotaur Skeleton, Bandit/Bandit
+  Captain, Skeleton, Wolf, Troll; Gonca-i Bükrek'in yanına Bükrek Yavrusu). `data/monsters.json`, `data/canavarlar-yeni.json` ve
+  üretici sayıları değişmedi: aralık dışı kalan yaratıklarda üretici değişikliği yerine öneri yazıldı (kullanıcı kararı). Boss'lara
+  Kolay satırı eklendi (`kolay`, `kolaySeviye`). Scarecrow'un senaryosu `orman-yolu-pusu` (31×17) → `orman` (15×7). Sonuç: 53 satırın
+  47'si aralıkta; dışındakiler Scarecrow Normal %88, Lake Horse %59 (28 zaman aşımı), Yâr-ı Kadim %57, Bone Keeper %66, Cursed
+  Oathbreaker Kolay %87 (son üçü tam adımın kabalığı). Bulgular: boss-hedef partisi tek bossu neredeyse her zaman yeniyor, ikinci
+  kopya kazanmayı %40–60'a düşürüyor; 17. seviyede sıçrama (9. seviye büyüler); Living Inn/Throne hasarının %73–100'ü mobilyadan,
+  tek kopya 2,6–2,8 turda düşüyor, Han'ın mobilyası Taht'ınkinin yaklaşık beşte biri. Kullanıcı kararı bekleyenler (veri/YZ
+  değişikliği, bu görevde yapılmadı): Han mobilya zarı ×4–5 (sürümlü katmanla), Scarecrow Terrifying Glare'in Recharge/bonus eyleme
+  alınması, su altında batık kalan yapay zekânın (K73e) ulaşılabilir rakip yokken çıkması, tek boss karşılaşmaları için yaratık
+  değerleri, Walking Grove ateş zayıflığı. Ölçüm aracı: `--ara` (adet), `--ince` (parti seviyesi), `--liste '{…}' --seviye N`
+  (eşlikçili deneme); üçü de veri yazmaz.
 - **Aşama D — taktik katalog kısmileri (kural sürümü 137; veri `paket.s137`, üretici `scripts/temizlik_esya.py`, `python
   scripts/yakinda-esya.py` yazar):** 211 katalog kısmisinden notu alan/şekil ya da hedefleme sadeleştirmesi söyleyenler ayrıldı
   (envanter bölümü "Katalog alan/şekil ve hedefleme sadeleştirmeleri"); taktik kararı değiştiren 22'si düzeltildi: 19'u tam (katalog
