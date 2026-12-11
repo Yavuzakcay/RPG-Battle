@@ -2,6 +2,19 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## HARDAL-BUILD: Demirci Manastırı kart metni motora uyduruldu (2026-12-11; kural sürümü ve kayıt sürümü aynı)
+
+- **Kullanıcı kararı:** metin–motor uyumsuzluğunda motor esas; kart metni (`icerik/ek-cleric.json`, `demirci-alani`, TR + EN)
+  ilkellerin yaptığını söyler. İlkellere, durumlara ve kural sürümüne dokunulmadı (yalnız açıklama metni).
+  - Örs Mührü: "Ağır Zırh yetkinliği; silaha veya zırha +1" → savaş boyunca AC +1; zırh yetkinliği vermez (ağır zırh eğitimi
+    Divine Order: Protector'dan).
+  - Döküm Ayini: "+1 AC **veya** hasar" → AC +1 **ve** her silah isabetine +1 ezici.
+  - Kor Beden: "ağır zırh giydiğinde AC +1" → ateş direnci ve zırh türünden bağımsız AC +1.
+  - Alev Azizi: "büyülü olmayan fiziksel hasara direnç" → ateşe bağışıklık ve B/P/S'ye (büyülü olsun olmasın) direnç.
+- Kutsal Hiddet Yolu'nun (`vahset-yolu`) benzer farkları bu görevde düzeltilmedi; liste `harita/belgeler/HARDAL-BUILD.md`.
+- Yoldaş build ölçümü (A: Barbarian 12 / Cleric 8 ↔ B: Cleric 17 / Barbarian 3) ve önerilen build aynı belgede; fikstür
+  `tests/fixtures/hardal.json`, duman testi `src/sim/hardal.test.ts`.
+
 ## YAKINDA-SIFIR: göstermelik özellik kalmayacak (2026-12-10; kural sürümü 136, kayıt sürümü 39)
 
 - **Ölçüt:** `src/data/gostermelik.ts` (envanter `npx vite-node scripts/yakinda-envanter.ts` → `harita/belgeler/YAKINDA-ENVANTER.md`).
