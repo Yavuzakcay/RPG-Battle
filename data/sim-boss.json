@@ -1412,14 +1412,14 @@
       },
       "kolay": {
         "adult-brass-dragon": 1,
-        "young-brass-dragon": 3
+        "young-brass-dragon": 2
       },
       "element": "fire",
       "aile": "brass",
       "evre": 3,
       "renkli": true,
       "kolayDestek": {
-        "geciciCan": 40
+        "geciciCan": 10
       }
     },
     {

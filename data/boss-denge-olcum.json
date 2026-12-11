@@ -450,6 +450,14 @@
     "tarih": "2026-12-11"
    }
   },
+  "adult-brass-dragon": {
+   "kolay": {
+    "yuzde": 85,
+    "tohum": 100,
+    "imza": "k29-col-vaha|13|{\"adult-brass-dragon\":1,\"young-brass-dragon\":2}|{\"geciciCan\":10}|",
+    "tarih": "2026-12-11"
+   }
+  },
   "ancient-brass-dragon": {
    "normal": {
     "yuzde": 36,
