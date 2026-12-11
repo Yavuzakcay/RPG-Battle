@@ -832,6 +832,7 @@ export const TR_EXTRA = {
     dash: 'Koş (Dash): bu tur hızın kadar ek hareket kazan. Eylemini harcar; Rogue bonus eylemle yapabilir.',
     disengage: 'Geri Çekil (Disengage): bu tur düşmanların yanından fırsat saldırısı almadan uzaklaş. Eylemini harcar; Rogue bonus eylemle yapabilir.',
     escape: 'Batağa saplandın: Athletics zarıyla kurtulmaya çalış. Eylemini harcar.',
+    dive: 'Dal: eylemini kullandıktan sonra derin suya dalar (5 ft aşağı, su altı). Dalmadan önce erişimindeki karşı taraf tepkisini harcayıp Athletics kontrolüyle yakalamayı dener; başarırsa dalış olmaz. Bonus eylemini harcar.',
     escapeSpell: 'Büyü seni tutuyor (Entangle, Web): Athletics zarıyla büyünün DC\'sini geç. Eylemini harcar.',
     stand: 'Yerdesin (Prone): ayağa kalk. Hızının yarısı kadar hareket harcar; yürürken kendiliğinden kalkarsın. Yerdeyken yakın saldırılar sana avantajlı, uzaktan atışlar dezavantajlı.',
     escape_grapple: 'Yakalandın (Grappled): Athletics ya da Acrobatics zarıyla (yüksek olan) kaçış DC\'sini geç. Eylemini harcar. Yakalayan düşer ya da etkisiz kalırsa kendiliğinden kurtulursun.',

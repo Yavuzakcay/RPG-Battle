@@ -1746,6 +1746,7 @@ export const en: Strings = {
     dash: 'Dash: gain extra movement equal to your speed this turn. Uses your action; a Rogue can use a bonus action.',
     disengage: 'Disengage: move away from enemies this turn without provoking opportunity attacks. Uses your action; a Rogue can use a bonus action.',
     escape: 'You are stuck in the bog: try to get free with an Athletics check. Uses your action.',
+    dive: 'Dive: after using its action the creature dives into deep water (5 ft down, underwater). Before it dives, each foe within reach may spend its reaction on an Athletics check to hold it; a success stops the dive. Uses your bonus action.',
     escapeSpell: 'A spell holds you (Entangle, Web): beat its DC with an Athletics check. Uses your action.',
     stand: 'You are Prone: stand up. Costs half your speed; you also stand up automatically when you walk. While prone, melee attacks against you have advantage and ranged attacks disadvantage.',
     escape_grapple: 'You are Grappled: beat the escape DC with Athletics or Acrobatics (the higher). Uses your action. You also break free if the grappler falls or is incapacitated.',
