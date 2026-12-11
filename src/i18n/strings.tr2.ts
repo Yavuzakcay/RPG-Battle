@@ -548,6 +548,7 @@ export const TR_EXTRA = {
     // KARAR101 (sürüm 101+): yakalamayı bırakma, kalkan tak/çıkar, Knocking Out, Stone's Endurance (her hasarda).
     grappleReleased: (a: string) => `${a}: yakalama bırakıldı.`,
     shieldChanged: (a: string, on: boolean) => (on ? `${a} kalkanını taktı (Utilize).` : `${a} kalkanını çıkardı (Utilize).`),
+    imzaKurulum: (a: string, what: string, doors: number) => `${a}: ${what}${doors ? ` — ${doors} kapı kilitlendi` : ''}.`,
     knockedOutFx: () => `bayıltıldı: 1 HP, Unconscious (Knocking Out)`,
     stoneEnduranceFx: (name: string, roll: number, amount: number) => `${name}: ${roll} → hasar −${amount}`,
     // Görev WS92: yutma (Swallow) satırları.
@@ -675,7 +676,7 @@ export const TR_EXTRA = {
     spriteAnim: (on: boolean): string => (on ? 'Efekt animasyonu (yüzeyler): Açık' : 'Efekt animasyonu (yüzeyler): Kapalı'),
     mapTint: (on: boolean): string => (on ? 'Yerleşim görünümü: Açık' : 'Yerleşim görünümü: Kapalı'),
     fxDensity: (d: string): string => `Efekt yoğunluğu: ${({ low: 'düşük', medium: 'orta', high: 'yüksek' } as Record<string, string>)[d] ?? d}`, changeMap: 'Harita değiştir', toSetup: 'Kuruluma dön', newBattle: 'Yeni savaş', endVideoSkip: 'Sonuca geç (dokun)', bossIntroSkip: 'Haritaya geç (dokun)',
-    spellNote: { barred: { armor: 'eğitimsiz zırh: büyü yapılamaz', silence: 'V: sözlü, Sessizlik alanındasın', form: 'bu biçimde büyü yapılamaz' }, onceFree: 'bir kez, slotsuz', noSlot: 'slot yok', unavailable: 'şu an yapılamaz', bonus: 'hızlı eylem', reaction: 'tepki', area: (ft: number) => `${ft} ft alan`, self: 'elle uygulanır', offCombat: 'savaş dışı · etkisi yok, Game Master anlatır', notWorking: 'Yakında (yeni sistem gerekir)', gmNote: 'Game Master notu (bir parça savaşa sığmıyor)', range: (ft: number) => `${ft} ft` },
+    spellNote: { barred: { armor: 'eğitimsiz zırh: büyü yapılamaz', silence: 'V: sözlü, Sessizlik alanındasın', form: 'bu biçimde büyü yapılamaz' }, onceFree: 'bir kez, slotsuz', noSlot: 'slot yok', unavailable: 'şu an yapılamaz', bonus: 'hızlı eylem', reaction: 'tepki', area: (ft: number) => `${ft} ft alan`, self: 'elle uygulanır', offCombat: 'savaş dışı · etkisi yok, Game Master anlatır', gmNote: 'Game Master notu (bir parça savaşa sığmıyor)', range: (ft: number) => `${ft} ft` },
     targetHead: (name: string, hp: number, max: number, ac: number) => `${name} · HP ${hp}/${max} · AC ${ac}`, cast: 'Yap', hit: 'Vur',
     shove: { head: (name: string, ab: string, dc: number) => `${name} · ${ab} kurtarma zarı / DC ${dc}`, push: 'İt (5 ft)', cantPush: (r: string) => `İtilemez: ${r}`, noPos: 'Konum yok',
       pushBtn: 'İt', prone: 'Yere düşür', alreadyProne: 'Zaten yerde', proneBtn: 'Düşür',
@@ -1041,11 +1042,11 @@ export const TR_EXTRA = {
       mind: { name: 'Zihin Bükücü', text: (ab: string, dc: number, kAb: string, kDc: number, acilis: boolean) =>
         `Zihnini görebildiği bir düşmanın zihnine atlatır: hedef ${ab} DC ${dc} kurtarma zarı atar; başarısızsa onun yönetimine geçer ve kendi dostlarına saldırır. Zincir sıradaki düşmanla sürer, başarılı kurtarma zinciri keser; zihin bedenine dönebilir.${kDc ? ` Boş beden yalnız isabetli saldırıdan hasar alır; isabette ${kAb} DC ${kDc} kaçınma zarını geçerse hasar almaz.` : ''}${acilis ? ' Savaş başında bonus eylemiyle ilk oynayacak düşmanın zihnine uzanır.' : ''}` } },
     /** Görev KESIM-VE-EKLEME: yeni yaratık (imza özellikleri 2. görevde) ve füzyon hayvan kartı. */
-    yeni: { imza: 'İmza özellikleri', yakinda: 'yakında', ebeveyn: 'Ebeveynler', gorunum: 'Görünüm' },
+    yeni: { imza: 'İmza özellikleri', ebeveyn: 'Ebeveynler', gorunum: 'Görünüm' },
     /** Dungeondex prospektüsü (harita/belgeler/DUNGEONDEX-PROSPEKTUS.md): bölüm başlıkları ve veriden üretilen satırlar. */
     pro: {
       sec: { ne: 'Ne işe yarar', nasil: 'Nasıl kullanılır', etken: 'Etken içerik', risk: 'Riskler', kimler: 'Kimler kullanamaz', maliyet: 'Maliyet ve ağırlık', durum: 'Oyundaki durum', malzeme: 'Malzeme ve bedel' } as Record<string, string>,
-      badge: { ok: 'Savaşta çalışır', part: 'Kısmen çalışır', gm: 'Game Master işler', off: 'Savaş dışı', none: 'Yalnız açıklama' } as Record<string, string>,
+      badge: { ok: 'Savaşta çalışır', part: 'Kısmen çalışır', off: 'Savaş dışı', none: 'Yalnız açıklama' } as Record<string, string>,
       dmg: { slashing: 'kesici', piercing: 'delici', bludgeoning: 'ezici', fire: 'ateş', cold: 'soğuk', acid: 'asit', poison: 'zehir', lightning: 'yıldırım', thunder: 'gök gürültüsü', necrotic: 'nekrotik', radiant: 'ışıl', force: 'kuvvet', psychic: 'psişik' } as Record<string, string>,
       ab: { str: 'STR', dex: 'DEX', con: 'CON', int: 'INT', wis: 'WIS', cha: 'CHA' } as Record<string, string>,
       rarity: { Common: 'Yaygın', Uncommon: 'Yaygın olmayan', Rare: 'Nadir', 'Very Rare': 'Çok nadir', Legendary: 'Efsanevi', Artifact: 'Artefakt', Varies: 'Değişken' } as Record<string, string>,
@@ -1054,9 +1055,9 @@ export const TR_EXTRA = {
         area: 'Alan', burning: 'Yanma', conditions: 'Durumlar', escape: 'Kurtulma', heal: 'İyileştirme', tempHp: 'Geçici HP', duration: 'Süre', coat: 'Silaha sürülür',
         bonus: 'Büyülü bonus', onHit: 'İsabette', spells: 'Yüklü büyüler', charges: 'Yük', attune: 'Uyum', cost: 'Maliyet', weight: 'Ağırlık', rarity: 'Nadirlik',
         don: 'Giyme / çıkarma', strength: 'Güç şartı', stealth: 'Gizlen', category: 'Sınıf', reason: 'Not', diff: 'Oyunda farklı', fixedDc: 'Sabit DC', setAbility: 'Yetenek değeri', requires: 'Giyme şartı',
-        base: 'Taban silah / zırh', baseDiff: 'Taban farkı (henüz oyunda yok)', attuneBy: 'Uyum koşulu', source: 'Kaynak', features: 'Çalışan / çalışmayan güç' },
+        base: 'Taban silah / zırh', baseDiff: 'Taban farkı', attuneBy: 'Uyum koşulu', source: 'Kaynak', features: 'Güçler' },
       katNadirlik: { olagandisi: 'Sıra Dışı', nadir: 'Nadir', cokNadir: 'Çok Nadir', efsanevi: 'Efsanevi', yadigar: 'Yadigâr' } as Record<string, string>,
-      katDurum: { calisir: 'çalışır', kismi: 'kısmen çalışır', planli: 'planlı (henüz oyunda yok)', calismiyor: 'çalışmıyor', hikaye: 'hikâye (Serüven / Game Master)', 'savas-disi': 'savaş dışı' } as Record<string, string>,
+      katDurum: { calisir: 'çalışır', kismi: 'kısmen çalışır', hikaye: 'hikâye (Serüven / Game Master)', 'savas-disi': 'savaş dışı' } as Record<string, string>,
       katKaynak: (ref: string) => `Dice & Hex özgün eşya kataloğu (${ref})`, priceless: 'Satılamaz / paha biçilemez',
       // Görev MUHUR-TASI-PROSPEKTUS: Mühür taşı bilgi satırları (kademe PDF Kaltakkıran §4 tablosundan; ruh data/bosslar-muhur.json `ganimet`).
       muhur: { kademe: 'Kademe', ruh: 'Mühür Ruhu', socket: 'Takılabilir', hosts: { zirh: 'zırh', kalkan: 'kalkan', cubbe: 'cübbe (nadir ve üstü)', ozel: "Hex'in Paladin Zırhı, Koruyucu Ejderha Mührü" } as Record<string, string>, tier: { 1: 'Seviye 1 · Çatlak Taş', 2: 'Seviye 2 · Uyanmış Taş', 3: 'Seviye 3 · Boss Taşı' } as Record<number, string> },

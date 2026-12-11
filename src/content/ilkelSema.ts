@@ -154,6 +154,8 @@ const basarisizEtkiHata = (v: unknown) => !isObj0(v) || !onlyKeys(v, ['tepkiYok'
 const yuzeyHata = (v: unknown) => !isObj0(v) || !onlyKeys(v, ['yuzey', 'sure']) || !['oil', 'water', 'ice', 'fire', 'burningWeb', 'steam', 'slick', 'poison'].includes(v.yuzey as string)
   || (v.sure !== undefined && !(Number.isInteger(v.sure) && (v.sure as number) >= 1 && (v.sure as number) <= 20));
 const OBJ = (not: string, dogrula: (v: unknown) => boolean, extra: Partial<AlanSpec> = {}): AlanSpec => ({ tip: 'nesne', not, dogrula, ...extra });
+/** Kilit turu: silah hasar zarı ("1d8"). */
+const zarHata = (v: unknown) => typeof v !== 'string' || !/^\d{1,2}d(4|6|8|10|12)$/.test(v);
 /** KANCA-122 `ekSaldiri.silah`: zar zorunlu, menzil iki sayı, yetenek str/dex. */
 const silahHata = (v: unknown): boolean => {
   if (!isObj0(v)) return true;
@@ -828,9 +830,14 @@ export const ILKELLER: Record<string, IlkelSpec> = {
     ornek: { tur: 'beceriBonusu', beceriler: 'stealth', miktar: 1 },
   },
   silahOzelligi: {
-    not: '136: eşya silahının özelliği (bağlı silah): saldırı/hasar yeteneği seçimi, hasar türü, Heavy yok, erişim.', tetikler: ['pasif'],
+    not: '136: eşya silahının özelliği (bağlı silah): saldırı/hasar yeteneği seçimi, hasar türü, Heavy yok, erişim; hasar zarı, ustalık, Light, Two-Handed, menzil (katalog silahının taban silahtan farkı).', tetikler: ['pasif'],
     alanlar: { yetenek: E(['strDex', 'strInt', 'buyu', 'str', 'dex', 'int', 'wis', 'cha'], 'Saldırı ve hasar yeteneği: strDex (Finesse gibi yüksek olanı), strInt, buyu (INT/WIS/CHA yüksek olanı) ya da sabit.'),
-      hasarTuru: { tip: 'hasarTuru', not: 'Silahın hasar türü.' }, agirYok: B('Heavy özelliği yok (düşük STR/DEX dezavantajı kalkar).'), erisimFt: N('Yakın dövüş erişimi (ft).') },
+      hasarTuru: { tip: 'hasarTuru', not: 'Silahın hasar türü.' }, agirYok: B('Heavy özelliği yok (düşük STR/DEX dezavantajı kalkar).'), erisimFt: N('Yakın dövüş erişimi (ft).'),
+      zar: OBJ('YAKINDA-SIFIR kilit turu: hasar zarı ("1d8"; değiştirici aynı kalır).', zarHata), zarIkiEl: OBJ('İki elle tutulan seçenekte hasar zarı (Versatile ya da `ikiEl`).', zarHata),
+      ustalik: E(['cleave', 'graze', 'nick', 'push', 'sap', 'slow', 'topple', 'vex'], 'Silahın ustalığı (karakter bu silahta ustalık seçtiyse onun yerine).'),
+      hafif: B('Light (saldırı seçeneği; yan el kuralı taban silahınki).', false, { kismi: 'Yan el (Light ek saldırısı) uygunluğu taban silahın verisinden.' }),
+      ikiEl: B('Two-Handed: iki elle tutulur (Great Weapon Fighting zarı).', false, { kismi: 'Kalkan ve yan el engeli taban silahın verisinden.' }),
+      menzil: OBJ('Menzilli/fırlatılan seçeneğin normal ve uzun menzili `[15, 45]` (ft).', (v) => !Array.isArray(v) || v.length !== 2 || v.some((x) => !Number.isInteger(x) || (x as number) < 5 || (x as number) > 600) || (v[0] as number) > (v[1] as number)) },
     sistem: 'Savaşçı kurulurken bağlı silahın saldırı seçenekleri (`create.ts`; 136+ savaş).',
     ornek: { tur: 'silahOzelligi', yetenek: 'strDex', agirYok: true },
   },

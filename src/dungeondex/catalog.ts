@@ -561,7 +561,6 @@ export function buildDex(x: DexExtras): Record<DexCat, DexEntry[]> {
         [L.fact.abilities, ['str', 'dex', 'con', 'int', 'wis', 'cha'].map((k) => `${k.toUpperCase()} ${ab[k] ?? '—'}`).join(' · ')],
         ...(m.darkvision ? [[L.fact.darkvision, L.ft(m.darkvision)] as [string, string]] : []),
         ...(m.attacks?.length ? [[L.fact.attacks, m.attacks.map((a) => a.name).join(', ')] as [string, string]] : []),
-        ...(m.imza === 'bekliyor' ? [[L.yeni.imza, L.yeni.yakinda] as [string, string]] : []),
       ],
       // Kuyruk A İş 4: özellik ve eylemler (ad İngilizce, açıklama Türkçe `aciklamalar-tr-canavar.json`, `loadMonsterDescriptions`); eksikte "henüz yok".
       sections: [...(mc ? mc.sections : (x.monsterFeatures[m.id] ?? []).length ? [{ title: L.sec.monsterFeatures, rows: (x.monsterFeatures[m.id] ?? []).map((ft): DexRow => {

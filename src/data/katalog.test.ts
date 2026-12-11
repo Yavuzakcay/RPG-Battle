@@ -18,7 +18,7 @@ const FAKE: Item = {
     taban: 'greatsword', hasar: '2d6 + 2 kesici', ustalik: 'Graze', ozet: 'Deneme kılıcı.',
     ozellikler: [
       { ad: 'Büyülü bonus', metin: 'Saldırı ve hasar zarlarına +2 bonus verir.', durum: 'calisir' },
-      { ad: 'Zihin Kırığı', metin: 'İsabette 1 yük harcayarak ek 2d6 psişik hasarı.', durum: 'planli', not: 'yeni kanca' },
+      { ad: 'Zihin Kırığı', metin: 'İsabette 1 yük harcayarak ek 2d6 psişik hasarı.', durum: 'kismi', not: 'yeni kanca' },
     ],
   },
 };
@@ -38,12 +38,13 @@ describe('KATALOG-1 altyapısı', () => {
     expect(itemTier(FAKE)).toBe('cokNadir');
     expect(itemTier({ ...FAKE, katalog: { ...FAKE.katalog!, nadirlik: 'yadigar' } })).toBe('efsanevi');
   });
+  // YAKINDA-SIFIR: "planlı" katalog durumu kalktı (göstermelik etiket); örnek güç artık "kısmi".
   it('prospektüs: güçler metniyle ve durum etiketiyle, nadirlik, taban ve fiyat', () => {
     items.push(FAKE);
     const L = t().dex.pro;
     const pro = esyaProspektus(FAKE.id, L, 'tr')!;
     const nasil = pro.find((s) => s.key === 'nasil')!.rows;
-    expect(nasil.map((r) => r.label)).toEqual([`Büyülü bonus · ${L.katDurum.calisir}`, `Zihin Kırığı · ${L.katDurum.planli}`]);
+    expect(nasil.map((r) => r.label)).toEqual([`Büyülü bonus · ${L.katDurum.calisir}`, `Zihin Kırığı · ${L.katDurum.kismi}`]);
     expect(nasil[1]!.text).toContain('2d6 psişik');
     const etken = pro.find((s) => s.key === 'etken')!.rows.map((r) => r.text);
     expect(etken).toContain(L.katNadirlik.cokNadir);

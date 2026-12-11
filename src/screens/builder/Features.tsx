@@ -1,8 +1,10 @@
 /**
  * Görev SD3: "Sınıf güçlerin" paneli (Karakter adımı). Eski ansiklopedi listesinin yerine: kararı olan güçler (seçenek,
  * büyü seçimi) ve en yeni güçler ana listede (en çok 6), kalanı "Diğer güçler" altında; her güç düz Türkçe ad + tek
- * cümle; İngilizce kural adı ⓘ'de; "çalışır / kısmi" etiketi ve renk lejandı yok, yalnız oyunda henüz olmayanlarda
- * küçük "yakında". Seçim kuralları (Metamagic, Invocation, Wild Shape sayıları) aynı; tamamlanmamışsa bölüm açık gelir.
+ * cümle; İngilizce kural adı ⓘ'de; "çalışır / kısmi" etiketi ve renk lejandı yok. Görev YAKINDA-SIFIR: oyunun kendi içeriğinde
+ * mekaniksiz özellik kalmadı (kilit testi `src/data/gostermelikYok.test.ts`); yalnız kullanıcının içe aktardığı dış paketin
+ * ilkelsiz özelliği "çalışmıyor (paket)" etiketini alır. Seçim kuralları (Metamagic, Invocation, Wild Shape sayıları) aynı;
+ * tamamlanmamışsa bölüm açık gelir.
  */
 import { useEffect, useState } from 'react';
 import { eligibleForms, shapeLimits } from '../../battle/druid';
@@ -14,7 +16,7 @@ import { featureSummary } from '../../ui/descriptions';
 import { describeTr } from '../../ui/trDesc';
 import { monsterAvatar } from '../../battle/avatar';
 import { AvatarBadge } from '../../ui/Avatar';
-import { classKit, gainedFeatures, missingFeatures } from '../../rules/classFeatures';
+import { classKit, gainedFeatures } from '../../rules/classFeatures';
 import { findSubclass } from '../../rules/subclasses';
 import { wishPickKey } from '../../battle/paket/bag';
 import { getLang, t } from '../../i18n';
@@ -196,19 +198,19 @@ export function FeaturesPanel(props: {
   const lang = getLang();
   const features = gainedFeatures(props.classId, props.level, props.subclassId);
   const mm = classKit(props.classId, props.level, props.subclassId).metamagic;
-  const missing = missingFeatures(props.classId, props.level, props.subclassId);
   const { main, rest } = splitFeatures(features, props.classId, props.subclassId, props.level);
 
   const row = (f: Gained) => {
     const sum = featureSummary(f, props.classId, props.subclassId, lang);
-    const soon = !f.mechanic || f.mechanic.status === 'missing';
+    // Yalnız dış (içe aktarılan) paketin ilkelsiz özelliği: oyunun kendi verisinde kilit testi 0 tutar.
+    const packOff = !f.mechanic || f.mechanic.status === 'missing';
     const n = wishCountOf(props.classId, props.subclassId, f.key);
     return (
-      <li key={f.key} className={`feature${f.mechanic?.story ? ' story' : ''}${soon ? ' soon' : ''}`}>
+      <li key={f.key} className={`feature${f.mechanic?.story ? ' story' : ''}${packOff ? ' pack-off' : ''}`}>
         <span className="feature-head">
           <b>{f.name}<GlyphBadges list={[actionGlyph(f.mechanic?.type)]} /></b> <small className="feature-lv">{W.featureLevel(f.level)}</small>
           {f.mechanic?.story && <span className="feature-tag">{T.storyTag}</span>}
-          {soon && <span className="feature-tag soon">{W.soonTag}</span>}
+          {packOff && <span className="feature-tag pack-off">{W.packOffTag}</span>}
         </span>
         {sum && <small className="feature-sum"><GlyphText text={sum} /></small>}
         {f.mechanic?.options && (
@@ -272,7 +274,6 @@ export function FeaturesPanel(props: {
       )}
       <InvocationPicker {...props} />
       <FormPicker classId={props.classId} level={props.level} subclassId={props.subclassId} forms={props.forms} onForms={props.onForms} />
-      {missing.length > 0 && <p className="mute">{W.comingFeatures(missing.map((f) => f.name).join(', '))}</p>}
     </section>
   );
 }

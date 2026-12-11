@@ -14,7 +14,7 @@ import { armor, obtainable, weapons, items } from '../../data';
 import { masteryDescription, propertyDescription, weaponPropertyKeys } from '../../ui/descriptions';
 import { carryLoad, type CarryLoad, type CarryRule } from '../../rules/carry';
 import { MAX_ATTUNED, armorProficient, attunementCount, type CharacterSheet } from '../../rules/stats';
-import { masteryOptions, masteryRight, masteryText, masteryWorks, weaponMasteryId, weaponProficient } from '../../rules/mastery';
+import { masteryOptions, masteryRight, masteryText, weaponMasteryId, weaponProficient } from '../../rules/mastery';
 import { offHandOptionProblem, offHandProblem } from '../../rules/hands';
 import { bindableItem, eligibleWeaponsOf } from '../../rules/itemBinding';
 import { framedStone, isFrame, isSlotItem, muhurSlot, MUHUR_YUVALARI, slotAllowsBind, type MuhurYuva } from '../../rules/sigilSlot';
@@ -49,7 +49,7 @@ function weaponTip(w: (typeof weapons)[number]): string {
   const mid = weaponMasteryId(w.id);
   const mText = mid ? masteryText(mid) : undefined;
   const props = weaponPropertyKeys(w).map((k) => `${W.propName[k] ?? k}: ${propertyDescription(k, getLang())}`);
-  const mastery = mid && mText ? [`${mText.name}: ${masteryDescription(mid, getLang())}${!masteryWorks(mid) ? ` (${W.soonTag})` : ''}`] : [];
+  const mastery = mid && mText ? [`${mText.name}: ${masteryDescription(mid, getLang())}`] : [];
   return [weaponDetail(w), ...props, ...mastery].filter(Boolean).join('\n');
 }
 

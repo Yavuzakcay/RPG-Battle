@@ -17,7 +17,7 @@ import { deriveStats } from '../rules/stats';
 import { currentStatus, defaultDiePlan, fontOfMagicStatus, fullStatus, hitDiceLeftBy, isRested, longRestStatus, magicalCunningStatus, recoveryOptions, shortRestStatus } from '../rules/characterRest';
 import { subclassMissing } from '../rules/subclasses';
 import { resourceDef } from '../rules/classFeatures';
-import { masteryOptions, masteryRight, masterySwapLimit, masterySwapProblem, masteryText, masteryWorks, weaponMasteryId } from '../rules/mastery';
+import { masteryOptions, masteryRight, masterySwapLimit, masterySwapProblem, masteryText, weaponMasteryId } from '../rules/mastery';
 import { newId } from '../app/storage';
 import { alignmentEnabled, seruvenMenuEnabled } from '../app/features';
 // Kuyruk K51: hizalanma etiketi tembel (ana parça sınırı).
@@ -181,7 +181,7 @@ function masteryList(sheet: SavedCharacter['sheet']): string {
     const w = weapons.find((x) => x.id === id);
     const name = w?.name ?? id;
     const label = m ? masteryText(m)?.name ?? m : '?';
-    return `${name}: ${label}${m && !masteryWorks(m) ? ` (${P.notWorking})` : ''}${w && !obtainable(w) ? ` (${t().equip.noLongerObtainable})` : ''}`;
+    return `${name}: ${label}${w && !obtainable(w) ? ` (${t().equip.noLongerObtainable})` : ''}`;
   }).join(', ');
 }
 

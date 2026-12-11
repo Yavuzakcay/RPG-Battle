@@ -221,7 +221,7 @@ export interface ActiveEffect {
   saveDisVsGenis?: true;
   checkDisSkill?: Array<{ skill?: string; ability?: Ability; when?: 'bright' | 'darkMap' | 'water' | 'settlement' }>;
   /** Görev GEM-TAM Faz 1 (132+): beceri kontrolünde avantaj, `checkDisSkill` ile aynı koşullar (Alfa Sea Camouflage: suda Gizlen). */
-  checkAdvSkill?: Array<{ skill?: string; ability?: Ability; when?: 'bright' | 'darkMap' | 'water' | 'settlement' }>;
+  checkAdvSkill?: Array<{ skill?: string; ability?: Ability; when?: 'bright' | 'darkMap' | 'water' | 'settlement' | 'snow' | 'mudWater' | 'forest' }>;
   /** Görev GEM-TAM Faz 1 (132+): bu türdeki kurtarmalarda avantaj (`SaveCtx.kind`: `trap` harita tuzağı, `illusion` yanılsama büyüsü; Delta bağı). */
   saveAdvKind?: string[];
   /** Görev GEM-TAM Faz 1 (132+): bağlı ejderhanın (`sourceId`) d20 yeniden atma hakkı (Sigma bağı; kaynak ejderhada `gemBagYeniden`). */
@@ -456,6 +456,8 @@ export interface ActiveEffect {
   authority?: number;
   passCreatures?: boolean;
   attackAdv?: boolean;
+  /** Görev YAKINDA-SIFIR Tur 7 (136+): Lanetli Kadı fermanı: yasağı çiğneyen bir kez hasar alır (`yeniImza.ts`). */
+  ferman?: { yasak: 'hareket' | 'buyu' | 'saldiri'; dice: string; type: string; by: string };
   /** KANCA-122 D (122+): yalnız bu silahla (`weaponId`) saldırı avantajlı: silaha bağlı eşya özelliğinin pasif avantajı (`attackAdv` yerine; '' = uygun silah yok). */
   attackAdvWeapon?: string;
   berserk?: boolean;
@@ -1114,6 +1116,8 @@ export interface Combatant {
   dexScore?: number;
   /** Gizlenmişse bulunma DC'si (Stealth toplamı); değilse null. */
   hidden: { dc: number } | null;
+  /** Görev YAKINDA-SIFIR Tur 7 (136+): savaş başında kurulan bağlı gövde (Bükrek kıvrımı, Cellat'ın saklı başı; `yeniImza.ts`). */
+  yeniBag?: { kind: 'kivrim' | 'bas'; owner: string };
   /** Zırhı Stealth zarında dezavantaj veriyor. */
   stealthDisadvantage: boolean;
   /** Karanlık görüş (ft); 0 ise yok. */
@@ -2795,6 +2799,11 @@ export type BattleEvent =
   /** Düşmanın ejderhayı uyandırma eğilimi zarı (d100 < yüzde tutar). */
   | { type: 'rouse_roll'; actorId: string; roll: number; pct: number; success: boolean; turn: string }
   /** Görev A1: can havuzu kuruldu (üyelerin HP'si ve azamisi havuzunki olur). */
+  /**
+   * Görev YAKINDA-SIFIR Tur 7 (136+; kayıt sürümü 39): yeni yaratığın savaş başı imza kurulumu (`yeniImza.ts` `yeniImzaStartEvents`):
+   * kılıkla gizli başlama (`hidden`), Mirror Copy (`ac`, `attacks`), Living Inn/Throne'un kilitlediği kapılar (`objects`).
+   */
+  | { type: 'imza_kurulum'; actorId: string; label: string; hidden?: { dc: number }; ac?: number; attacks?: Combatant['attacks']; objects?: Array<{ objectId: string; lockDc: number }> }
   | { type: 'hp_pool_created'; poolId: string; memberIds: string[]; hp: number; max: number; label?: string; guard?: HpPool['guard'] }
   /** Görev A1: komut sonunda üyelerin HP'si havuzunkine eşitlenir (aynı komutta birden çok üyeye gelen hasar ayrı ayrı düşülür). */
   | { type: 'hp_pool_synced'; poolId: string; hp: number };

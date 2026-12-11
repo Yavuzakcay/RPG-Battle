@@ -1776,8 +1776,8 @@
      {
       "ad": "Silah",
       "metin": "Hasar: 1d10 + 2 kesici hasarı; Finesse, Reach (10 ft) ve Two-Handed özelliklidir (Heavy özelliği kalkmıştır;",
-      "durum": "kismi",
-      "not": "taban silah glaive; fark henüz oyunda yok: +Finesse, −Heavy"
+      "durum": "calisir",
+      "not": "YAKINDA-SIFIR (kural sürümü 136): taban silah glaive; fark (+Finesse, −Heavy) silah özelliği gücüyle uygulanır."
      },
      {
       "ad": "Silahın ek etkisi",
@@ -3010,8 +3010,8 @@
      {
       "ad": "Silah",
       "metin": "Hasar: 1d10 + 1 delici hasarı; Heavy, Reach (10 ft), Two-Handed ve Thrown (20/60 ft) özelliklidir.",
-      "durum": "kismi",
-      "not": "taban silah pike; fark henüz oyunda yok: +Thrown"
+      "durum": "calisir",
+      "not": "YAKINDA-SIFIR (kural sürümü 136): taban silah pike; fark (+Thrown 20/60) fırlatma gücüyle uygulanır."
      },
      {
       "ad": "Silahın ek etkisi",
@@ -3974,8 +3974,8 @@
      {
       "ad": "Silah",
       "metin": "Hasar: 1d6 + 1 kuvvet hasarı; Ammunition, Light ve Loading özelliklidir (menzil 30/120 ft;",
-      "durum": "kismi",
-      "not": "taban silah hand-crossbow; fark henüz oyunda yok: hasar türü kuvvet"
+      "durum": "calisir",
+      "not": "YAKINDA-SIFIR (kural sürümü 136): taban silah hand-crossbow; fark (hasar türü kuvvet) silah özelliği gücüyle uygulanır."
      },
      {
       "ad": "Silahın ek etkisi",
@@ -9041,8 +9041,8 @@
      {
       "ad": "Silah",
       "metin": "Hasar: 2d6 + 2 ezici hasarı; Heavy ve Two-Handed özelliklidir.",
-      "durum": "kismi",
-      "not": "taban silah maul; fark henüz oyunda yok: adı kılıç, istatistiği Maul (2d6 ezici, Topple)"
+      "durum": "calisir",
+      "not": "YAKINDA-SIFIR (kural sürümü 136): adı kılıç, istatistiği Maul (2d6 ezici, Heavy, Two-Handed, Topple): oyunda da taban Maul, fark yok."
      },
      {
       "ad": "Yerçekimi Yarığı (2 yük, UD 1d2)",
@@ -9134,8 +9134,8 @@
      {
       "ad": "Silah",
       "metin": "Hasar: tek elle 1d8 + 3, iki elle 1d10 + 3 kesici hasarı; Finesse, Reach (10 ft) ve Versatile özelliklidir.",
-      "durum": "kismi",
-      "not": "taban silah longsword; fark henüz oyunda yok: ustalık Vex≠Sap, +Finesse, +Reach"
+      "durum": "calisir",
+      "not": "YAKINDA-SIFIR (kural sürümü 136): taban silah longsword; fark (ustalık Vex, +Finesse, +Reach) uygulanır."
      },
      {
       "ad": "Çelik Dansı (2 yük, UD 1d2)",
@@ -9189,6 +9189,18 @@
          }
         }
        ]
+      },
+      {
+       "id": "o0",
+       "ad": "Silah",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "yetenek": "strDex",
+         "ustalik": "vex",
+         "erisimFt": 10
+        }
+       ]
       }
      ]
     }
@@ -9231,8 +9243,8 @@
      {
       "ad": "Silah",
       "metin": "Hasar: tek elle 1d8 + 2, iki elle 1d10 + 2 kesici hasarı ve 1d4 kuvvet hasarı; Finesse ve Versatile özelliklidir.",
-      "durum": "kismi",
-      "not": "taban silah longsword; fark henüz oyunda yok: ustalık Vex≠Sap, +Finesse"
+      "durum": "calisir",
+      "not": "YAKINDA-SIFIR (kural sürümü 136): taban silah longsword; fark (ustalık Vex, +Finesse) uygulanır."
      },
      {
       "ad": "Kından Kesim (3 yük, UD 1d3)",
@@ -9284,6 +9296,17 @@
          }
         }
        ]
+      },
+      {
+       "id": "o0",
+       "ad": "Silah",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "yetenek": "strDex",
+         "ustalik": "vex"
+        }
+       ]
       }
      ]
     }
@@ -9326,8 +9349,8 @@
      {
       "ad": "Silah",
       "metin": "Hasar: tek elle 1d8 + 2, iki elle 1d10 + 2 kesici hasarı ve 1d4 ateş hasarı; Finesse ve Versatile özelliklidir.",
-      "durum": "kismi",
-      "not": "taban silah longsword; fark henüz oyunda yok: ustalık Vex≠Sap, +Finesse"
+      "durum": "calisir",
+      "not": "YAKINDA-SIFIR (kural sürümü 136): taban silah longsword; fark (ustalık Vex, +Finesse) uygulanır."
      },
      {
       "ad": "Kızıl Yara",
@@ -9410,6 +9433,17 @@
           "id": "y",
           "maliyet": 1
          }
+        }
+       ]
+      },
+      {
+       "id": "o0",
+       "ad": "Silah",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "yetenek": "strDex",
+         "ustalik": "vex"
         }
        ]
       }
@@ -9758,8 +9792,8 @@
      {
       "ad": "Silah",
       "metin": "Hasar: tek elle 1d8 + 1, iki elle 1d10 + 1 kesici hasarı; Finesse ve Versatile özelliklidir.",
-      "durum": "kismi",
-      "not": "taban silah longsword; fark henüz oyunda yok: ustalık Vex≠Sap, +Finesse"
+      "durum": "calisir",
+      "not": "YAKINDA-SIFIR (kural sürümü 136): taban silah longsword; fark (ustalık Vex, +Finesse) uygulanır."
      },
      {
       "ad": "Buzlu Yıldırım (2 yük, UD 1d2)",
@@ -9823,6 +9857,17 @@
          ]
         }
        ]
+      },
+      {
+       "id": "o0",
+       "ad": "Silah",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "yetenek": "strDex",
+         "ustalik": "vex"
+        }
+       ]
       }
      ]
     }
@@ -9865,8 +9910,8 @@
      {
       "ad": "Silah",
       "metin": "Hasar: 2d6 + 3 kesici hasarı ve 1d4 kuvvet hasarı; Heavy ve Two-Handed özelliklidir (iki eş kılıç tek yuva çifti olarak iki elle tutulur).",
-      "durum": "kismi",
-      "not": "taban silah greatsword; fark henüz oyunda yok: ustalık Cleave≠Graze"
+      "durum": "calisir",
+      "not": "YAKINDA-SIFIR (kural sürümü 136): taban silah greatsword; fark (ustalık Cleave) uygulanır."
      },
      {
       "ad": "Yıldız Çekimi (2 yük, UD 1d2)",
@@ -9942,6 +9987,16 @@
          "kosul": [
           "bicim:yildiz-cekimi"
          ]
+        }
+       ]
+      },
+      {
+       "id": "o0",
+       "ad": "Silah",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "ustalik": "cleave"
         }
        ]
       }
@@ -10462,8 +10517,8 @@
      {
       "ad": "Silah",
       "metin": "Hasar: tek elle 1d8 + 1, iki elle 1d10 + 1 ezici hasarı; Thrown (30/90 ft) ve Versatile özelliklidir (STR kullanılır).",
-      "durum": "kismi",
-      "not": "taban silah warhammer; fark henüz oyunda yok: +Thrown"
+      "durum": "calisir",
+      "not": "YAKINDA-SIFIR (kural sürümü 136): taban silah warhammer; fark (+Thrown) fırlatma gücüyle uygulanır (30/90)."
      },
      {
       "ad": "Silahın ek etkisi",
@@ -10556,8 +10611,8 @@
      {
       "ad": "Silah",
       "metin": "Hasar: 1d12 + 1 kesici hasarı; Heavy, Two-Handed ve Thrown (20/60 ft) özelliklidir; fırlatıldıktan hemen sonra eline geri döner.",
-      "durum": "kismi",
-      "not": "taban silah greataxe; fark henüz oyunda yok: +Thrown"
+      "durum": "calisir",
+      "not": "YAKINDA-SIFIR (kural sürümü 136): taban silah greataxe; fark (+Thrown) fırlatma gücüyle uygulanır (20/60)."
      },
      {
       "ad": "Bumerang Kesimi (2 yük, UD 1d2)",
@@ -11111,7 +11166,7 @@
       "ad": "Silah",
       "metin": "Hasar: 1d8 + 3 kesici hasarı ve 1d4 ışıltı hasarı; Finesse ve Two-Handed özelliklidir.",
       "durum": "kismi",
-      "not": "taban silah longsword; fark henüz oyunda yok: SRD karşılığı yok: 1d8 kesici, Finesse+Two-Handed, Vex"
+      "not": "YAKINDA-SIFIR (kural sürümü 136): taban silah longsword; fark (1d8, Finesse, Two-Handed, Vex) uygulanır; kalkan/yan el engeli taban Longsword verisinden (Versatile)."
      },
      {
       "ad": "Parlaklık Yükü",
@@ -11236,6 +11291,20 @@
          }
         }
        ]
+      },
+      {
+       "id": "o0",
+       "ad": "Silah",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "yetenek": "strDex",
+         "zar": "1d8",
+         "zarIkiEl": "1d8",
+         "ikiEl": true,
+         "ustalik": "vex"
+        }
+       ]
       }
      ]
     }
@@ -11279,8 +11348,8 @@
      {
       "ad": "Silah",
       "metin": "Hasar: tek elle 1d8 + 3, iki elle 1d10 + 3 delici hasarı ve 1d4 ateş hasarı; Reach (10 ft) ve Versatile özelliklidir.",
-      "durum": "kismi",
-      "not": "taban silah trident; fark henüz oyunda yok: +Reach"
+      "durum": "calisir",
+      "not": "YAKINDA-SIFIR (kural sürümü 136): taban silah trident; fark (+Reach) uygulanır."
      },
      {
       "ad": "Kızıl Ayin (2 yük, UD 1d2)",
@@ -11351,6 +11420,16 @@
          ]
         }
        ]
+      },
+      {
+       "id": "o0",
+       "ad": "Silah",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "erisimFt": 10
+        }
+       ]
       }
      ]
     }
@@ -11393,8 +11472,8 @@
      {
       "ad": "Silah",
       "metin": "Hasar: tek elle 1d8 + 3, iki elle 1d10 + 3 delici hasarı ve 1d4 yıldırım hasarı; Finesse ve Versatile özelliklidir.",
-      "durum": "kismi",
-      "not": "taban silah spear; fark henüz oyunda yok: zar 1d8 (1d10)≠1d6 (1d8), +Finesse"
+      "durum": "calisir",
+      "not": "YAKINDA-SIFIR (kural sürümü 136): taban silah spear; fark (zar 1d8 (iki el 1d10), +Finesse) uygulanır."
      },
      {
       "ad": "Kadim Şimşek Atışı (2 yük, UD 1d2)",
@@ -11449,6 +11528,18 @@
          "sonrasi": "yereSer",
          "saldiriTuru": "menzilli",
          "bagli": true
+        }
+       ]
+      },
+      {
+       "id": "o0",
+       "ad": "Silah",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "zar": "1d8",
+         "zarIkiEl": "1d10",
+         "yetenek": "strDex"
         }
        ]
       }
@@ -11588,8 +11679,8 @@
      {
       "ad": "Silah",
       "metin": "Hasar: 1d6 + 1 kesici hasarı; Finesse ve Reach (10 ft) özelliklidir.",
-      "durum": "kismi",
-      "not": "taban silah whip; fark henüz oyunda yok: zar 1d6≠1d4"
+      "durum": "calisir",
+      "not": "YAKINDA-SIFIR (kural sürümü 136): taban silah whip; fark (zar 1d6) uygulanır."
      },
      {
       "ad": "Jilet Uzaması (2 yük, KD)",
@@ -11644,6 +11735,16 @@
          "turdaBir": true
         }
        ]
+      },
+      {
+       "id": "o0",
+       "ad": "Silah",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "zar": "1d6"
+        }
+       ]
       }
      ]
     }
@@ -11682,7 +11783,7 @@
       "ad": "Silah",
       "metin": "Hasar: 1d6 + 1 ezici hasarı (Keşiş Martial Arts zarı daha yüksekse o geçerlidir); Finesse ve Light özelliklidir; elleri boş sayılır (Grapple yapılabilir).",
       "durum": "kismi",
-      "not": "taban silah mace; fark henüz oyunda yok: Unarmed Strike'ı silah sayma (1d6 ezici, Finesse/Light, Push)"
+      "not": "YAKINDA-SIFIR (kural sürümü 136): taban silah mace; fark (Finesse, Light, Push) uygulanır; Unarmed Strike sayılmaz (Monk silahı ve yan el kuralı taban Mace verisinden)."
      },
      {
       "ad": "Avuç Patlaması (2 yük, KD)",
@@ -11727,6 +11828,18 @@
          }
         }
        ]
+      },
+      {
+       "id": "o0",
+       "ad": "Silah",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "yetenek": "strDex",
+         "hafif": true,
+         "ustalik": "push"
+        }
+       ]
       }
      ]
     }
@@ -11765,7 +11878,7 @@
       "ad": "Silah",
       "metin": "Hasar: 1d8 + 2 ezici hasarı; Finesse ve Light özelliklidir (eller tamamen serbest kalır).",
       "durum": "kismi",
-      "not": "taban silah flail; fark henüz oyunda yok: Unarmed Strike'ı silah sayma (1d8 ezici, Finesse/Light, Topple)"
+      "not": "YAKINDA-SIFIR (kural sürümü 136): taban silah flail; fark (Finesse, Light, Topple) uygulanır; Unarmed Strike sayılmaz (Monk silahı ve yan el kuralı taban Flail verisinden)."
      },
      {
       "ad": "Silahın ek etkisi",
@@ -11836,6 +11949,18 @@
          "yereSer": true
         }
        ]
+      },
+      {
+       "id": "o0",
+       "ad": "Silah",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "yetenek": "strDex",
+         "hafif": true,
+         "ustalik": "topple"
+        }
+       ]
       }
      ]
     }
@@ -11873,8 +11998,8 @@
      {
       "ad": "Silah",
       "metin": "Hasar: 1d6 + 1 ateş hasarı; Finesse ve Light özelliklidir (menzil 15 ft; 5 ft içinde yakın düşman dezavantajı almaz; cephane tüketmez).",
-      "durum": "kismi",
-      "not": "taban silah dart; fark henüz oyunda yok: SRD karşılığı yok: 1d6 ateş, 15 ft, Finesse/Light"
+      "durum": "calisir",
+      "not": "YAKINDA-SIFIR (kural sürümü 136): taban silah dart; fark (1d6 fire, 15 ft menzil (uzun 45), Light) uygulanır."
      },
      {
       "ad": "Silahın ek etkisi",
@@ -11932,6 +12057,22 @@
          }
         }
        ]
+      },
+      {
+       "id": "o0",
+       "ad": "Silah",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "zar": "1d6",
+         "hasarTuru": "fire",
+         "menzil": [
+          15,
+          45
+         ],
+         "hafif": true
+        }
+       ]
       }
      ]
     }
@@ -11969,8 +12110,8 @@
      {
       "ad": "Silah",
       "metin": "Hasar: 1d6 + 1 yıldırım hasarı; Finesse ve Light özelliklidir (menzil 15 ft; 5 ft yakın dezavantajı yok; cephane tüketmez).",
-      "durum": "kismi",
-      "not": "taban silah dart; fark henüz oyunda yok: SRD karşılığı yok: 1d6 yıldırım, 15 ft, Finesse/Light"
+      "durum": "calisir",
+      "not": "YAKINDA-SIFIR (kural sürümü 136): taban silah dart; fark (1d6 lightning, 15 ft menzil (uzun 45), Light) uygulanır."
      },
      {
       "ad": "Silahın ek etkisi",
@@ -12028,6 +12169,22 @@
          }
         }
        ]
+      },
+      {
+       "id": "o0",
+       "ad": "Silah",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "zar": "1d6",
+         "hasarTuru": "lightning",
+         "menzil": [
+          15,
+          45
+         ],
+         "hafif": true
+        }
+       ]
       }
      ]
     }
@@ -12061,8 +12218,8 @@
      {
       "ad": "Silah",
       "metin": "Hasar: 1d6 soğuk hasarı; Finesse ve Light özelliklidir (menzil 15 ft; 5 ft yakın dezavantajı yok; cephane tüketmez). Slow ustalığıyla isabet alan hedefin hızı 10 ft azalır ve hedefin su altıgeni donarak buz yüzeyine dönüşür.",
-      "durum": "kismi",
-      "not": "taban silah dart; fark henüz oyunda yok: SRD karşılığı yok: 1d6 soğuk, 15 ft, Finesse/Light"
+      "durum": "calisir",
+      "not": "YAKINDA-SIFIR (kural sürümü 136): taban silah dart; fark (1d6 cold, 15 ft menzil (uzun 45), Light) uygulanır."
      },
      {
       "ad": "Ayaz Sisi (1 yük, KD)",
@@ -12098,6 +12255,22 @@
           "id": "y",
           "maliyet": 1
          }
+        }
+       ]
+      },
+      {
+       "id": "o0",
+       "ad": "Silah",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "zar": "1d6",
+         "hasarTuru": "cold",
+         "menzil": [
+          15,
+          45
+         ],
+         "hafif": true
         }
        ]
       }
@@ -29590,8 +29763,8 @@
      {
       "ad": "Silah",
       "metin": "Hasar: tek elle 1d8 + 3, iki elle 1d10 + 3 hasarı; Finesse ve Versatile özelliklidir, Sap ustalığı.",
-      "durum": "kismi",
-      "not": "taban silah longsword; fark henüz oyunda yok: +Finesse"
+      "durum": "calisir",
+      "not": "YAKINDA-SIFIR (kural sürümü 136): taban silah longsword; fark (+Finesse) uygulanır."
      },
      {
       "ad": "Nur Ağzı",
@@ -29685,6 +29858,20 @@
        "sure": "hedefTurSonu",
        "kosul": [
         "kritik"
+       ]
+      }
+     ]
+    },
+    "s136": {
+     "ozellikler": [
+      {
+       "id": "o0",
+       "ad": "Silah",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "yetenek": "strDex"
+        }
        ]
       }
      ]

@@ -31,7 +31,8 @@ export const ESYA_DATA = {
   donanim: donanimJson as unknown as ProFile<DonanimKayit>,
   sihirli: sihirliJson as unknown as ProFile<SihirliKayit>,
 };
-const GM = (siniflandirma as unknown as { gm: Record<string, string> }).gm;
+/** Kodla çalışan eşyalar (Poisoner's Kit: Cunning Strike Poison; `esya-siniflandirma.json` `kod`): veride mekanik alanı yok ama çalışır. */
+const KOD = (siniflandirma as unknown as { kod?: Record<string, string> }).kod ?? {};
 
 /** Zırh kimliği (SRD kimliği; `armor.json` kaydında `srd: "armor:<kimlik>"`). */
 const armorId = (a: Armor & { srd?: string }) => (a.srd ? String(a.srd).split(':')[1] : undefined);
@@ -169,8 +170,10 @@ export function esyaProspektus(id: string, L: ProStrings, lang: Lang): ProSectio
     S.kimler.push(...par(k.kimlerKullanamaz));
     S.maliyet.push(...row(L.l.cost, k.fiyatGp === null ? L.priceless : `${k.fiyatGp} GP`));
     weight = it.weight;
-    const n = k.ozellikler.length, ok = k.ozellikler.filter((o) => o.durum === 'calisir').length;
-    tone = n === 0 || ok === n ? 'ok' : ok > 0 || k.ozellikler.some((o) => o.durum === 'kismi') ? 'part' : 'none';
+    // Görev YAKINDA-SIFIR: hikâye / savaş dışı güçler rozetini düşürmez (kendi satırlarında etiketli); planlı/çalışmıyor güç
+    // kalmadı (kilit testi `src/data/gostermelikYok.test.ts`). Yalnız anlatı gücü olan eşya "Savaş dışı".
+    const act = k.ozellikler.filter((o) => o.durum !== 'hikaye' && o.durum !== 'savas-disi');
+    tone = !act.length ? (k.ozellikler.length ? 'off' : 'ok') : act.every((o) => o.durum === 'calisir') ? 'ok' : 'part';
     S.durum.push({ label: L.l.source, text: L.katKaynak(k.ref) });
   } else if (hit.item) {
     const it = hit.item;
@@ -231,9 +234,10 @@ export function esyaProspektus(id: string, L: ProStrings, lang: Lang): ProSectio
     if (magic && k.nadirlik) S.maliyet.push(...row(L.l.rarity, L.rarity[k.nadirlik] ?? k.nadirlik));
     weight = it.weight;
     approx = !!it.weightApprox;
-    const mech = Object.keys(e).length > 0 || !!(it.use || it.spells?.length || it.bonus || it.onHit || it.attack || it.paket || (it.passive && Object.keys(it.passive).length));
-    tone = it.offCombat ? 'off' : GM[id] ? 'gm' : mech ? 'ok' : 'none';
-    const note = it.offCombat ?? GM[id];
+    // Görev YAKINDA-SIFIR: her eşyanın veride mekaniği, kod bağı (`kod`) ya da savaş dışı gerekçesi var (kilit testi); "Game
+    // Master işler" / "Yalnız açıklama" rozeti kalmadı. Kodla çalışan eşyanın notu durum satırında.
+    tone = it.offCombat ? 'off' : 'ok';
+    const note = it.offCombat ?? KOD[id];
     if (note) S.durum.push({ label: L.l.reason, text: note, trOnly: tr || undefined });
     if (k.oyunFarki) S.durum.push({ label: L.l.diff, text: k.oyunFarki, trOnly: tr || undefined });
   }

@@ -857,8 +857,6 @@ header.brand .brand-tools { display: flex; gap: 8px; flex-wrap: wrap; justify-co
 .mastery-btn { width: 100%; border: 0; border-top: 1px solid var(--line); border-radius: 0; min-height: 44px; font-size: 13px; background: transparent; }
 .mastery-btn.on { color: var(--wz); font-weight: 700; }
 .info-card { background: color-mix(in srgb, var(--wz) 8%, var(--panel)); border-left: 3px solid var(--wz); padding: 8px 10px; border-radius: 8px; }
-.coming-soon { border: 2px dashed var(--line); border-radius: 10px; padding: 10px 12px; margin: 8px 0; }
-.coming-soon p { margin: 4px 0 0; color: var(--mute); }
 .score-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin: 8px 0; }
 .score-box { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; text-align: center; }
 .score-box .score-name { font-size: 12px; color: var(--mute); }
@@ -1430,10 +1428,6 @@ body:has(.home-screen) .menu-bg-shade { display: none; }
 .lineage-notes ul { margin: 2px 0 0; padding-left: 18px; }
 .lineage-notes .buff b { color: var(--party); }
 .lineage-notes .debuff b { color: var(--enemy); }
-.lineage-planned { font-size: 0.8em; padding: 0 6px; border: 1px solid var(--line); border-radius: 999px; color: var(--mute); margin-left: 6px; }
-
-.lineage-planned.status-calisir { color: var(--party); border-color: var(--party); }
-.lineage-planned.status-kismi { color: #b98200; border-color: #b98200; }
 .awakening-debuff { display: block; margin-top: 4px; }
 
 /* Görev SD2: halka menü sade; Büyü ve Özel balonlarında sekmeler ve kaydırılabilir liste; hızlı eylem rozeti; tek satır alt şerit. */
@@ -1467,7 +1461,7 @@ button.info-pop-btn.on { color: var(--text); }
 .feature-panel .feature { padding: 6px 0; }
 .feature-panel .feature-head { display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; }
 .feature-panel .feature-lv { color: var(--mute); }
-.feature-tag.soon { opacity: .75; font-size: 11px; border: 1px dashed var(--line); border-radius: 8px; padding: 0 6px; }
+.feature-tag.pack-off { opacity: .75; font-size: 11px; border: 1px dashed var(--line); border-radius: 8px; padding: 0 6px; }
 .eq-block { margin: 12px 0; }
 .eq-group { margin: 10px 0 14px; }
 .eq-list { list-style: none; margin: 4px 0; padding: 0; display: grid; gap: 6px; }

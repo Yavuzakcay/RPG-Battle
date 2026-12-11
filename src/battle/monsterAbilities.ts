@@ -9,6 +9,7 @@
  *   (bağlı alan), Hydra başları, zıplama; tur başı/sonu (`monsterTurnEvents`), ölüm patlaması (`deathBurstEvents`),
  *   hasar tepkileri (`damage-effects.ts`: emme, Freeze, Aversion to Fire).
  */
+import { yakindaOn } from './yakindaSurum';
 import { notesOf, ozelKapali, ozelOf } from './ozelCanavar';
 import { adjacentFt, adjacentHexes, ftToHex, hexesWithin, hexToFt, withinFt } from '../rules/hexScale';
 import { forcedMove, MOTION_VERSION } from './motion';
@@ -72,7 +73,8 @@ export interface MonsterAbility extends Omit<LegendaryAction, 'kind'>, Pick<K109
   adjacent?: boolean; dice2?: string; type2?: string; type?: string; escapeDamage?: number; escapeDc?: number; small?: boolean; nearTree?: boolean;
 }
 interface Aura { name: string; radiusFt: number; save?: 'wis' | 'con' | 'dex'; dc?: number; conditions?: string[]; on?: Array<'start'>; targets?: 'enemies' | 'all'; difficult?: boolean; gibbering?: boolean }
-interface OwnerTurn { when: 'start' | 'end'; radiusFt?: number; grappled?: boolean; dice?: string; type?: string; save?: 'con'; dc?: number; effect?: Partial<ActiveEffect>; underwater?: boolean; name?: string }
+/** `heal` (YAKINDA-SIFIR Tur 7, 136+): verdiği hasarın bu katı kadar iyileşir (Blood Drain). */
+interface OwnerTurn { when: 'start' | 'end'; radiusFt?: number; grappled?: boolean; dice?: string; type?: string; save?: 'con'; dc?: number; effect?: Partial<ActiveEffect>; underwater?: boolean; name?: string; heal?: number }
 export interface MonsterPassive {
   bonusGrant?: Array<'dash' | 'disengage' | 'hide'>; traits?: string[]; absorb?: string[];
   onDamage?: Array<{ type: string; effect: Partial<ActiveEffect>; name: string }>;
@@ -114,7 +116,7 @@ function ozelEntry(c: Combatant, e: Entry | undefined): Entry | undefined {
 export const passiveOf = (s: BattleState, c: Combatant): MonsterPassive | undefined => (on(s) ? entryOf(c, s)?.passive : undefined);
 // Yetenekle çağrılan yaratığın (Animate Trees ağacı) özel yeteneği yok (SRD: yalnızca Slam); zincirleme çağırma olmaz.
 // KAPSAM103: sürümlü yetenekler (`surum`: Cloud Giant Misty Step, Gold Dragon Weakening Breath 103+) eski savaşta yok.
-export const abilitiesOf = (s: BattleState, c: Combatant): MonsterAbility[] => (on(s) && !c.summon?.spellId.startsWith('mab:')
+export const abilitiesOf = (s: BattleState, c: Combatant): MonsterAbility[] => (on(s) && !c.summon?.spellId.startsWith('mab:') && !c.yeniBag
   // Görev KATALOG-GUC-TAM (109+): katalog yetenek yamaları ve eklemeleri (`data/katalog-gucler.json`).
   ? k109Abilities(s, formMonsterId(c), (entryOf(c, s)?.abilities ?? []).filter((a) => !a.surum || ruleVersion(s) >= a.surum))
     .filter((a) => !ozelKapali(c, `yetenek:${a.id}`)).concat(gemAbility(s, c)) : []);
@@ -653,7 +655,15 @@ export function monsterTurnEvents(state: BattleState, c: Combatant, when: 'start
           const ev = saveEffect(o, 'srdK19', t.name ?? 'aura', t.save, t.dc ?? 10, rng);
           out.push(ev);
           if (ev.type === 'map_effect' && ev.roll && !ev.roll.success && t.effect) out.push({ type: 'effect_added', targetId: o.id, effect: { id: `srd19:${c.id}:${t.name}:${o.id}`, name: t.name ?? 'aura', sourceId: c.id, ...t.effect, until: state.round + 600 } as ActiveEffect });
-        } else if (t.dice) out.push(damageEffect(o, 'srdK19', t.name ?? `${c.name}`, { dice: t.dice, type: t.type ?? 'fire' }, rng));
+        } else if (t.dice) {
+          const ev = damageEffect(o, 'srdK19', t.name ?? `${c.name}`, { dice: t.dice, type: t.type ?? 'fire' }, rng);
+          out.push(ev);
+          // Görev YAKINDA-SIFIR Tur 7 (136+): Blood Drain (Sülük Anası): emdiği hasarın payı kadar iyileşir.
+          const got = ev.type === 'map_effect' ? ev.damage?.applied ?? 0 : 0;
+          const cur = applyEvents(state, out).combatants[c.id];
+          const amount = t.heal && yakindaOn(state) && cur && cur.hp > 0 ? Math.min(cur.maxHp - cur.hp, Math.floor(got * t.heal)) : 0;
+          if (amount > 0 && cur) out.push({ type: 'healed', actorId: c.id, targetId: c.id, label: t.name ?? 'Blood Drain', amount, targetHpAfter: cur.hp + amount });
+        }
       }
     }
     const dark = !!state.map && hasDarkness(state);

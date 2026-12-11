@@ -6,6 +6,7 @@
  * - süreli durumlar ayrı (`condition-effects.json`, durations.ts); burada yalnızca hasar.
  * Uygulanamayan kısım `unsupported` ve `text` ile işaretli; günlükte "uygulanmadı" diye görünür.
  */
+import { yakindaOn } from './yakindaSurum';
 import { attackRiders } from '../data';
 import type { HexScaleSrc } from '../rules/hexScale';
 import type { Ability } from '../rules/abilities';
@@ -19,7 +20,8 @@ import { profileIn } from './zones';
 import type { BattleState, Combatant, ExtraDamage } from './types';
 
 /** `aberration` (GEM-TAM Faz 1, 132+ veride): hedef Aberration (Far Realm yaratığı; Alfa Attribute 20 +2d10). */
-type When = 'advantage' | 'targetBloodied' | 'selfBloodied' | 'charge' | 'aberration';
+/** `targetProne` (YAKINDA-SIFIR Tur 7, 136+ veride): hedef Prone (Hooves on the Fallen); 135 ve altında tutmaz. */
+type When = 'advantage' | 'targetBloodied' | 'selfBloodied' | 'charge' | 'aberration' | 'targetProne';
 interface Part { dice: string; type: string }
 type Save = { ability: Ability; dc: number };
 export interface RiderSpec {
@@ -78,6 +80,7 @@ export function attackConditions(monsterId: string | undefined, attackName: stri
 const bloodied = (c: Combatant) => c.hp <= c.maxHp / 2;
 function holds(when: When, mode: RollMode, actor: Combatant, target: Combatant, s: HexScaleSrc, feet = 20): boolean {
   if (when === 'advantage') return mode === 'advantage';
+  if (when === 'targetProne') return target.conditions.includes('Prone') && yakindaOn(s as Pick<BattleState, 'kuralSurumu'>);
   if (when === 'charge') return chargeHolds(actor, target, feet, s);
   if (when === 'aberration') return (target.creatureType ?? '').toLowerCase() === 'aberration';
   return bloodied(when === 'selfBloodied' ? actor : target);

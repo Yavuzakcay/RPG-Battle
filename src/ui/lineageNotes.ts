@@ -1,6 +1,6 @@
 /**
  * Kuyruk AS1a/AS1b: alt soy buff/debuff açıklaması (oluşturucu; metinler `data/alt-soy-metin.json`, ana parçaya girmez) ve
- * durum etiketi (`data/races.json` `durum`: calisir / kismi / planli).
+ * durum (`data/races.json` `durum`: calisir / kismi).
  */
 import metin from '../../data/alt-soy-metin.json';
 import type { Lineage, LocalText } from '../data';

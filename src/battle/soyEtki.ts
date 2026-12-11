@@ -9,6 +9,8 @@
  * varyantı tavanlı harita; "yerleşim" = bölgesi `yerlesim`/`sehir` olan harita; "suda" = ıslak zemin etiketli altıgen; Celestial
  * Parlayan Ruh'un "karanlıkta" cezası parıltısı kendi ışığını verdiği için harita düzeyinde (karanlık harita) sayılır.
  */
+import { zeminOk } from './yeniImzaCore';
+import { yakindaOn } from './yakindaSurum';
 import { lineageName, lineageEtki, lineageOf } from '../rules/lineage';
 import { ftToHex } from '../rules/hexScale';
 import type { Offset } from '../rules/hex';
@@ -73,6 +75,8 @@ function whenOk(state: BattleState, c: Combatant, when: string | undefined): boo
   if (!c.pos || !state.map) return false;
   if (when === 'bright') return lightLevelAt(state, c.pos) === 'bright';
   if (when === 'water') return terrainTags(state, c.pos).includes('islak');
+  // Görev YAKINDA-SIFIR Tur 7 (136+): yeni yaratıkların zemin kamuflajı (Snow Camouflage, Mud Camouflage).
+  if ((when === 'snow' || when === 'mudWater' || when === 'forest') && yakindaOn(state)) return zeminOk(state, c.pos, when);
   return false;
 }
 
@@ -86,14 +90,18 @@ export function soyCheckDis(state: BattleState, c: Combatant, skill: Skill): boo
   return false;
 }
 
-/** Görev GEM-TAM Faz 1 (132+): bu beceri kontrolü süren etkiyle avantajlı mı (`checkAdvSkill`; Alfa Sea Camouflage). */
-export function gemCheckAdv(state: BattleState, c: Combatant, skill: Skill): boolean {
+/**
+ * Görev GEM-TAM Faz 1 (132+): bu beceri kontrolü süren etkiyle avantajlı mı (`checkAdvSkill`; Alfa Sea Camouflage); avantajı veren
+ * etkinin adını döner (yoksa null). YAKINDA-SIFIR Tur 7 (136+): yeni yaratıkların kar/çamur kamuflajı da bu yoldan.
+ */
+export function gemCheckAdv(state: BattleState, c: Combatant, skill: Skill): string | null {
   for (const e of c.effects ?? []) for (const r of e.checkAdvSkill ?? []) {
     if (r.skill && r.skill !== skill) continue;
     if (r.ability && SKILLS[skill].ability !== r.ability) continue;
-    if (whenOk(state, c, r.when)) return true;
+    // Eski gerekçe metni aynen (Alfa); yeni yaratığın etkisi kendi adıyla (Snow/Mud Camouflage).
+    if (whenOk(state, c, r.when)) return e.id.startsWith('yeni:') ? e.name : 'Sea Camouflage';
   }
-  return false;
+  return null;
 }
 
 /** İç mekân inisiyatif farkı (savaşçıdan önce zar atılırken; sürüm ≥ 71 ve etki varsa). */

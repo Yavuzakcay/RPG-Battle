@@ -46,7 +46,10 @@ describe('SD4 Türkçe açıklamalar', () => {
     }
   });
   it('hiçbir eşya kartı özetinde İngilizce SRD ham metni kalmaz', () => {
-    const bad = items.filter((i) => looksEnglish(itemSummary(i))).map((i) => i.id);
+    // SD4: adlar İngilizce kalır; yüklü büyü adları (Ring of Elemental Command 17 büyü: "Wall of Stone", "Create or Destroy Water")
+    // dil sezgiselini yanıltmasın diye özetten çıkarılır (YAKINDA-SIFIR Tur 6 büyü listesi).
+    const noNames = (i: (typeof items)[number]) => (i.spells ?? []).reduce((t, x) => t.split(x.name).join(''), itemSummary(i));
+    const bad = items.filter((i) => looksEnglish(noNames(i))).map((i) => i.id);
     expect(bad).toEqual([]);
   });
   // Görev EN-ACIKLAMA: İngilizce arayüz artık data/aciklamalar-en.json'daki İngilizce açıklamayı gösterir; "yalnız Türkçe"

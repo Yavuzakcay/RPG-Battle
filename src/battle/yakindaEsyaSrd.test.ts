@@ -132,3 +132,33 @@ describe('YAKINDA-SIFIR Tur 6: savaş dışı SRD eşyaları', () => {
 });
 
 void GM;
+
+describe('YAKINDA-SIFIR kilit turu: katalog silahının taban farkı (silahOzelligi zar/ustalık/menzil)', () => {
+  const opts = (item: string, weapon: string, extra: Partial<CharacterSheet> = {}) => {
+    const c = combatantFromSheet({ ...sheet([item], extra), weapons: [{ name: weapon }] } as CharacterSheet, { id: 'A', ownerId: 'p1' });
+    return c.weaponOptions.filter((o) => o.weaponId === weapon.toLowerCase().replace(/ /g, '-'));
+  };
+  it('Skybolt Spear: tek el 1d8, iki el 1d10, Finesse', () => {
+    const list = opts('Skybolt Spear', 'Spear');
+    const melee = list.filter((o) => !o.ranged);
+    expect(melee.length).toBeGreaterThan(0);
+    for (const o of melee) {
+      expect(o.damage.startsWith(o.twoHands ? '1d10' : '1d8'), o.label).toBe(true);
+      expect(o.finesse, o.label).toBe(true);
+    }
+  });
+  it('Ember Perfume Bottle: 1d6 ateş, 15/45 ft', () => {
+    const o = opts('Ember Perfume Bottle', 'Dart').find((x) => x.ranged);
+    expect(o?.damage.startsWith('1d6')).toBe(true);
+    expect(o?.damageType).toBe('fire');
+    expect(o?.range).toEqual([15, 45]);
+  });
+  it('Mooncut Katana: Longsword ustalığı seçilmişse Vex; 135 savaşta taban', () => {
+    const o = opts('Mooncut Katana', 'Longsword', { weaponMasteries: ['longsword'] } as Partial<CharacterSheet>).find((x) => !x.ranged);
+    expect(o?.mastery).toBe('vex');
+    setDefaultRuleVersion(YAKINDA_VERSION - 1);
+    const old = opts('Mooncut Katana', 'Longsword', { weaponMasteries: ['longsword'] } as Partial<CharacterSheet>).find((x) => !x.ranged);
+    setDefaultRuleVersion(CURRENT_RULES);
+    expect(old?.mastery).toBe('sap');
+  });
+});

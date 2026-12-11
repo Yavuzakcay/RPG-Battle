@@ -10,20 +10,21 @@ savaş günlüğünde "ek etki uygulanmadı". **Kısmi** serbesttir (bir parças
 
 ## Özet
 
-Toplam kayıt: 401 · göstermelik **0** · kısmi 259 · hikâye 41 · savaş dışı 101
+Toplam kayıt: 389 · göstermelik **0** · kısmi 247 · hikâye 41 · savaş dışı 101
 
 | Kategori | göstermelik | kısmi | hikâye | savaş dışı |
 |---|---|---|---|---|
 | Alt sınıf özelliği | 0 | 10 | 38 | 0 |
 | Sınıf özelliği (SRD) | 0 | 2 | 1 | 0 |
 | Eşya (SRD / donanım) | 0 | 0 | 0 | 100 |
-| Katalog eşyası özelliği | 0 | 229 | 2 | 0 |
+| Katalog eşyası özelliği | 0 | 211 | 2 | 0 |
 | Canavar saldırı eki | 0 | 18 | 0 | 0 |
+| Yeni yaratık imza özelliği | 0 | 6 | 0 | 0 |
 | Tür soyu eki | 0 | 0 | 0 | 1 |
 
 Tam çalışan kayıtlar listelenmez (büyü: 339 büyüden `unsupported` 0; feat, Invocation, silah ustalığı: göstermelik 0).
 
-## Kısmi (259)
+## Kısmi (247)
 
 Bir parçası çalışır; neden sütunu verideki nottur.
 
@@ -48,19 +49,16 @@ Bir parçası çalışır; neden sütunu verideki nottur.
 | Katalog eşyası özelliği | stormbrand | Stormbrand: Silah (`stormbrand#0`) | saldırı ve hasarda INT seçimi yok (kanca) |
 | Katalog eşyası özelliği | stride-scimitar | Stride Scimitar: Atik Adım (`stride-scimitar#1`) | YAKINDA-SIFIR (kural sürümü 136): fırsat saldırısı yokluğu turun kalanında bütün düşmanlara (yalnız vurulana değil). |
 | Katalog eşyası özelliği | gloomfang | Gloomfang: Silahın ek etkisi (`gloomfang#1`) | YAKINDA-SIFIR (kural sürümü 136): yeniden atma silahın bütün hasar zarlarında (temel zar ayrımı yok). |
-| Katalog eşyası özelliği | breeze-glaive | Breeze Glaive: Silah (`breeze-glaive#0`) | taban silah glaive; fark henüz oyunda yok: +Finesse, −Heavy |
 | Katalog eşyası özelliği | spellbreaker-battleaxe | Spellbreaker Battleaxe: Odak Yıkan (`spellbreaker-battleaxe#1`) | YAKINDA-SIFIR (kural sürümü 136): konsantrasyon DC +2 eki yok; avantaj çalışır. |
 | Katalog eşyası özelliği | chainbreaker-warhammer | Chainbreaker Warhammer: Bağları Parçala (`chainbreaker-warhammer#2`) | YAKINDA-SIFIR (kural sürümü 136): şok dalgası dostun 10 ft çevresi yerine seçilen dostun çevresindeki düşmanlar. |
 | Katalog eşyası özelliği | tempest-trident | Tempest Trident: Yel Örtüsü (`tempest-trident#2`) | GECE-KATALOG-KALAN (kural sürümü 110) ile bağlandı: +10 ft çalışır; düşme hasarı direnci yok. |
 | Katalog eşyası özelliği | tempest-trident | Tempest Trident: Gök Patlaması (`tempest-trident#3`) | YAKINDA-SIFIR (kural sürümü 136): patlama yalnız düşmanlara (dostlar etkilenmez). |
-| Katalog eşyası özelliği | homing-pike | Homing Pike: Silah (`homing-pike#0`) | taban silah pike; fark henüz oyunda yok: +Thrown |
 | Katalog eşyası özelliği | staff-of-the-confluence | Staff of the Confluence: Büyü Pili (1 yük, uzun dinlenme) (`staff-of-the-confluence#2`) | YAKINDA-SIFIR (kural sürümü 136): büyü pili harcanmış yuvayı geri verir (yuva saklama yerine). |
 | Katalog eşyası özelliği | staff-of-the-confluence | Staff of the Confluence: Element Uyumu (1 yük, kısa dinlenme) (`staff-of-the-confluence#3`) | YAKINDA-SIFIR (kural sürümü 136): ek 1d6 büyü saldırısı isabetinde; ücretsiz 3. seviye element büyüsü eşyanın yüklü büyüsü (Fireball, Lightning Bolt, Sleet Storm; 1 yük). |
 | Katalog eşyası özelliği | ashen-bone-staff | Ashen Bone Staff: Çürütme (2 yük, uzun dinlenme 1d2) (`ashen-bone-staff#3`) | YAKINDA-SIFIR (kural sürümü 136): çürütme hedefin kurtarmalarına dezavantaj (o turun büyüsüyle sınırlı değil); Blight eşyanın yüklü büyüsü. |
 | Katalog eşyası özelliği | purging-wand-staff | Purging Wand-Staff: Su ve Arındırma (3 yük, uzun dinlenme 1d3) (`purging-wand-staff#1`) | YAKINDA-SIFIR (kural sürümü 136): Dispel Magic eşyanın yüklü büyüsü (2 yük; 3. seviye, otomatik kaldırma eşiği kontrol zarıyla). |
 | Katalog eşyası özelliği | skylight-longbow | Skylight Longbow: Işık İşareti (3 yük, uzun dinlenme 1d3) (`skylight-longbow#2`) | GECE-KATALOG-KALAN (kural sürümü 110) ile bağlandı: ek 2d6 ışıltı çalışır (yük varken her isabette kendiliğinden); sonraki saldırı avantajı yok; yük her savaş başında dolu (eşya yükünde dinlenme takibi yok); UD 1d2 yenilenme yerine tam. |
 | Katalog eşyası özelliği | skylight-longbow | Skylight Longbow: Gök İvmesi (1 yük, uzun dinlenme) (`skylight-longbow#3`) | YAKINDA-SIFIR (kural sürümü 136): Haste konsantrasyonsuz; bitişte uyuşukluk yok. |
-| Katalog eşyası özelliği | forcebolt-hand-crossbow | Forcebolt Hand Crossbow: Silah (`forcebolt-hand-crossbow#0`) | taban silah hand-crossbow; fark henüz oyunda yok: hasar türü kuvvet |
 | Katalog eşyası özelliği | twinspark-greataxe | Twinspark Greataxe: Sıçrayan Kıvılcım (`twinspark-greataxe#1`) | YAKINDA-SIFIR (kural sürümü 136): sıçrama 10 ft içindeki bir düşmana (su zinciri yüzey çözücüsünden). |
 | Katalog eşyası özelliği | scaldstream-battleaxe | Scaldstream Battleaxe: Buhar Gözü (`scaldstream-battleaxe#2`) | YAKINDA-SIFIR (kural sürümü 136): buhar örtüsünü 10 ft içinde gerçek görüşle deler (her türlü görüş engeli). |
 | Katalog eşyası özelliği | mirefang-scimitar | Mirefang Scimitar: Batak Dumanı (2 yük, UD 1d2) (`mirefang-scimitar#2`) | YAKINDA-SIFIR (kural sürümü 136): zehir bulutunun kurtarma DC'si ve hasarı yüzey verisinden. |
@@ -82,36 +80,22 @@ Bir parçası çalışır; neden sütunu verideki nottur.
 | Katalog eşyası özelliği | scourge-of-torment-mace | Scourge of Torment Mace: Azap Patlaması (`scourge-of-torment-mace#2`) | YAKINDA-SIFIR (kural sürümü 136): azap patlaması yalnız düşmanlara (sen ve dostların etkilenmez). |
 | Katalog eşyası özelliği | frostcrescent-greatsword | Frostcrescent Greatsword: Ayaz Hilali (2 yük, UD 1d2) (`frostcrescent-greatsword#2`) | YAKINDA-SIFIR (kural sürümü 136): hilal atışı ayrı eylem düğmesi (Saldırı eyleminin içinde değil). |
 | Katalog eşyası özelliği | corkscrew-executioner-sword | Corkscrew Executioner Sword: Dönen İnfaz (2 yük, UD 1d2) (`corkscrew-executioner-sword#1`) | YAKINDA-SIFIR (kural sürümü 136): dönüş yayının 1d4 kuvvet ve itmesi yok. |
-| Katalog eşyası özelliği | riftbreaker-greatsword | Riftbreaker Greatsword: Silah (`riftbreaker-greatsword#0`) | taban silah maul; fark henüz oyunda yok: adı kılıç, istatistiği Maul (2d6 ezici, Topple) |
-| Katalog eşyası özelliği | whirlwind-katana | Whirlwind Katana: Silah (`whirlwind-katana#0`) | taban silah longsword; fark henüz oyunda yok: ustalık Vex≠Sap, +Finesse, +Reach |
 | Katalog eşyası özelliği | whirlwind-katana | Whirlwind Katana: Çelik Dansı (2 yük, UD 1d2) (`whirlwind-katana#1`) | YAKINDA-SIFIR (kural sürümü 136): sıçrama ışınlanma; varışta erişimdeki her düşmana birer saldırı (dört kesim sınırı yok), kanama bitişik düşmanlara kurtulmalı. |
-| Katalog eşyası özelliği | mooncut-katana | Mooncut Katana: Silah (`mooncut-katana#0`) | taban silah longsword; fark henüz oyunda yok: ustalık Vex≠Sap, +Finesse |
-| Katalog eşyası özelliği | bloodtide-katana | Bloodtide Katana: Silah (`bloodtide-katana#0`) | taban silah longsword; fark henüz oyunda yok: ustalık Vex≠Sap, +Finesse |
 | Katalog eşyası özelliği | horizonlight-greatsword | Horizonlight Greatsword: Altın Ufuk Dalgası (2 yük, UD 1d2) (`horizonlight-greatsword#2`) | YAKINDA-SIFIR (kural sürümü 136): konideki büyülü karanlığı dağıtmaz. |
 | Katalog eşyası özelliği | blackflame-oathblade | Blackflame Oathblade: Kara Alev Yargısı (2 yük, UD 1d2) (`blackflame-oathblade#1`) | YAKINDA-SIFIR (kural sürümü 136): en yüksek can düşüşü yok. |
 | Katalog eşyası özelliği | golden-poise-greatsword | Golden Poise Greatsword: Sarsılmaz Duruş (2 yük, UD 1d2) (`golden-poise-greatsword#1`) | YAKINDA-SIFIR (kural sürümü 136): Prone bağışıklığı yerine Prone kurtarmasında avantaj ve itme direnci. |
-| Katalog eşyası özelliği | cinderfrost-katana | Cinderfrost Katana: Silah (`cinderfrost-katana#0`) | taban silah longsword; fark henüz oyunda yok: ustalık Vex≠Sap, +Finesse |
-| Katalog eşyası özelliği | twin-starblades | Twin Starblades: Silah (`twin-starblades#0`) | taban silah greatsword; fark henüz oyunda yok: ustalık Cleave≠Graze |
 | Katalog eşyası özelliği | nebula-wing-scimitar | Nebula Wing Scimitar: Bulutsu Mayınları (3 yük, UD 1d3) (`nebula-wing-scimitar#1`) | YAKINDA-SIFIR (kural sürümü 136): mayın alanı 3 altıgen yerine 5 ft yarıçap; alana girene patlar. |
 | Katalog eşyası özelliği | stardust-flail | Stardust Flail: Yıldız Halkası (2 yük, UD 1d2) (`stardust-flail#1`) | YAKINDA-SIFIR (kural sürümü 136): küreler bütün 10 ft çevrede (5 altıgen seçimi yok); anında da patlar. |
 | Katalog eşyası özelliği | cinderdrag-maul | Cinderdrag Maul: Kızgın Hücum (2 yük, UD 1d2) (`cinderdrag-maul#1`) | YAKINDA-SIFIR (kural sürümü 136): koşu ve sürükleme yok; çizgideki düşmanlar kurtulmayı geçemezse hasar alır ve yere serilir, çizgi alev yüzeyi olur. |
-| Katalog eşyası özelliği | homing-forge-hammer | Homing Forge Hammer: Silah (`homing-forge-hammer#0`) | taban silah warhammer; fark henüz oyunda yok: +Thrown |
-| Katalog eşyası özelliği | homing-forge-greataxe | Homing Forge Greataxe: Silah (`homing-forge-greataxe#0`) | taban silah greataxe; fark henüz oyunda yok: +Thrown |
 | Katalog eşyası özelliği | scarlet-anvil-maul | Scarlet Anvil Maul: Çürük Darbesi (2 yük, UD 1d2) (`scarlet-anvil-maul#1`) | YAKINDA-SIFIR (kural sürümü 136): asit yüzeyi alan tehlikesi (girişte 1d4 asit) olarak. |
-| Katalog eşyası özelliği | luster-twinblade | Luster Twinblade: Silah (`luster-twinblade#0`) | taban silah longsword; fark henüz oyunda yok: SRD karşılığı yok: 1d8 kesici, Finesse+Two-Handed, Vex |
+| Katalog eşyası özelliği | luster-twinblade | Luster Twinblade: Silah (`luster-twinblade#0`) | YAKINDA-SIFIR (kural sürümü 136): taban silah longsword; fark (1d8, Finesse, Two-Handed, Vex) uygulanır; kalkan/yan el engeli taban Longsword verisinden (Versatile). |
 | Katalog eşyası özelliği | luster-twinblade | Luster Twinblade: Parlaklık Yükü (`luster-twinblade#1`) | YAKINDA-SIFIR (kural sürümü 136): yükler savaş başında boş başlar ve savaş sonunda sıfırlanır (depo). |
-| Katalog eşyası özelliği | bloodrite-trident | Bloodrite Trident: Silah (`bloodrite-trident#0`) | taban silah trident; fark henüz oyunda yok: +Reach |
 | Katalog eşyası özelliği | bloodrite-trident | Bloodrite Trident: Kızıl Ayin (2 yük, UD 1d2) (`bloodrite-trident#1`) | YAKINDA-SIFIR (kural sürümü 136): patlama duvar arkasına geçmez (alan görüş kuralıyla). |
-| Katalog eşyası özelliği | skybolt-spear | Skybolt Spear: Silah (`skybolt-spear#0`) | taban silah spear; fark henüz oyunda yok: zar 1d8 (1d10)≠1d6 (1d8), +Finesse |
 | Katalog eşyası özelliği | skybolt-spear | Skybolt Spear: Kadim Şimşek Atışı (2 yük, UD 1d2) (`skybolt-spear#1`) | YAKINDA-SIFIR (kural sürümü 136): atış saldırısına yetenek değiştiricisi eklenir; itme düğmeyle aynı yükte (bağlı). |
 | Katalog eşyası özelliği | windspiral-pike | Windspiral Pike: Hortum Burgusu (2 yük, UD 1d2) (`windspiral-pike#1`) | YAKINDA-SIFIR (kural sürümü 136): çizgideki gaz bulutlarını dağıtmaz. |
-| Katalog eşyası özelliği | ribbon-whip-blade | Ribbon Whip-Blade: Silah (`ribbon-whip-blade#0`) | taban silah whip; fark henüz oyunda yok: zar 1d6≠1d4 |
 | Katalog eşyası özelliği | ribbon-whip-blade | Ribbon Whip-Blade: Jilet Uzaması (2 yük, KD) (`ribbon-whip-blade#1`) | YAKINDA-SIFIR (kural sürümü 136): erişim 15 ft'e çıkmaz (Whip 10 ft); hasar türü değişmez. |
-| Katalog eşyası özelliği | dryleaf-handwraps | Dryleaf Handwraps: Silah (`dryleaf-handwraps#0`) | taban silah mace; fark henüz oyunda yok: Unarmed Strike'ı silah sayma (1d6 ezici, Finesse/Light, Push) |
-| Katalog eşyası özelliği | gale-footwraps | Gale Footwraps: Silah (`gale-footwraps#0`) | taban silah flail; fark henüz oyunda yok: Unarmed Strike'ı silah sayma (1d8 ezici, Finesse/Light, Topple) |
-| Katalog eşyası özelliği | ember-perfume-bottle | Ember Perfume Bottle: Silah (`ember-perfume-bottle#0`) | taban silah dart; fark henüz oyunda yok: SRD karşılığı yok: 1d6 ateş, 15 ft, Finesse/Light |
-| Katalog eşyası özelliği | storm-perfume-bottle | Storm Perfume Bottle: Silah (`storm-perfume-bottle#0`) | taban silah dart; fark henüz oyunda yok: SRD karşılığı yok: 1d6 yıldırım, 15 ft, Finesse/Light |
-| Katalog eşyası özelliği | frost-perfume-bottle | Frost Perfume Bottle: Silah (`frost-perfume-bottle#0`) | taban silah dart; fark henüz oyunda yok: SRD karşılığı yok: 1d6 soğuk, 15 ft, Finesse/Light |
+| Katalog eşyası özelliği | dryleaf-handwraps | Dryleaf Handwraps: Silah (`dryleaf-handwraps#0`) | YAKINDA-SIFIR (kural sürümü 136): taban silah mace; fark (Finesse, Light, Push) uygulanır; Unarmed Strike sayılmaz (Monk silahı ve yan el kuralı taban Mace verisinden). |
+| Katalog eşyası özelliği | gale-footwraps | Gale Footwraps: Silah (`gale-footwraps#0`) | YAKINDA-SIFIR (kural sürümü 136): taban silah flail; fark (Finesse, Light, Topple) uygulanır; Unarmed Strike sayılmaz (Monk silahı ve yan el kuralı taban Flail verisinden). |
 | Katalog eşyası özelliği | crimson-needle-rapier | Crimson Needle Rapier: İğne Hücumu (2 yük, UD 1d2) (`crimson-needle-rapier#2`) | YAKINDA-SIFIR (kural sürümü 136): düz kayma yerine 10 ft ışınlanma. |
 | Katalog eşyası özelliği | ravenwing-leather | Ravenwing Leather: Zırh ek etkisi (`ravenwing-leather#1`) | inisiyatif +2 çalışır; Stealth avantajı yok (beceri düzeyinde avantaj kancası) |
 | Katalog eşyası özelliği | mossmantle-armor | Mossmantle Armor: Zırh ek etkisi (`mossmantle-armor#1`) | CON kurtarma avantajı (konsantrasyon dahil) çalışır; yalnız büyü DC'sine +1 (saldırıya değil) kancası yok |
@@ -269,7 +253,6 @@ Bir parçası çalışır; neden sütunu verideki nottur.
 | Katalog eşyası özelliği | strong-will-draught | Strong Will Draught: Nasıl kullanılır (`strong-will-draught#0`) | 3 tur Frightened/Charmed/Blinded bağışıklığı ve 10 geçici can çalışır; üzerindeki bu durumların anında kalkması eşya yolunda yok (cureOnCast yalnız büyüde işler); geçici canın süre sonunda bitmesi motorda yok (use.effect geçici canı kalıcı verir) |
 | Katalog eşyası özelliği | angelic-reprieve-potion | Angelic Reprieve Potion: Nasıl kullanılır (`angelic-reprieve-potion#0`) | YAKINDA-SIFIR (kural sürümü 136): uyku sürerken tur başlarında birer 1–2. seviye yuva ve seviye kadar can (kısa dinlenmenin yerine); hasar uykuyu bozar. |
 | Katalog eşyası özelliği | emerald-tea-brew | Emerald Tea Brew: Nasıl kullanılır (`emerald-tea-brew#0`) | 2 tur her tur +1 bonus eylem (extraBonus) ve +10 ft yürüme hızı çalışır; eylemsiz (serbest) içme motorda yok: use_item bonus eylem harcar (KATALOG-2) |
-| Katalog eşyası özelliği | sacred-yataghan | Sacred Yataghan: Silah (`sacred-yataghan#0`) | taban silah longsword; fark henüz oyunda yok: +Finesse |
 | Canavar saldırı eki | sprite | Heart Sight (`sprite:Heart Sight`) | hizalanma savaş verisinde yok |
 | Canavar saldırı eki | darkmantle | Crush (`darkmantle:Crush`) | Darkmantle hızı 0 ve hız bonusu yok sayılmadı (hareket edince ayrılır); paylaşılan hasar türsüz. |
 | Canavar saldırı eki | harpy | Luring Song (`harpy:Luring Song`) | harpiye doğru yürüme ve 'şarkı bitince' (harpi konsantrasyonu) yok. |
@@ -288,6 +271,12 @@ Bir parçası çalışır; neden sütunu verideki nottur.
 | Canavar saldırı eki | roper | Tentacle (`roper:Tentacle`) | dokunaçların AC/HP'si yok. |
 | Canavar saldırı eki | shambling-mound | Engulf (`shambling-mound:Engulf`) | yığının altıgenine girme ve birlikte taşınma yok (sürükleme mevcut yakalama kuralıyla). |
 | Canavar saldırı eki | water-elemental | Whelm (`water-elemental:Whelm`) | boğulma 104'te (KARAR104 A3; su soluyan etkilenmez). |
+| Yeni yaratık imza özelliği | lake-horse | Lure (Recharge 5–6) (`lake-horse/action:lure`) | Binicinin inememesi yerine: çekme + Charmed (düşman bineğe binme yok; Drag Under suya taşır) |
+| Yeni yaratık imza özelliği | ice-lurker | Under the Ice (`ice-lurker/trait:under-the-ice`) | "Üstüne basılınca buzu kırıp çıkar" tetiği yerine gizli başlar (bulunana ya da saldırana dek); avını suya çekme Drag Under kalıbıyla |
+| Yeni yaratık imza özelliği | nazire | Mirror Copy (`nazire/trait:mirror-copy`) | Kâğıdın tamamı değil: AC, saldırı bonusu ve en iyi silahın hasarı kopyalanır |
+| Yeni yaratık imza özelliği | yar-i-kadim | Old Friend (`yar-i-kadim/trait:old-friend`) | Taraf değiştirme yerine Charm benzeri etki: karşı taraf ondan hasar alana dek ona saldıramaz |
+| Yeni yaratık imza özelliği | han-i-yagma | Living Inn (`han-i-yagma/trait:living-inn`) | "Can yalnız ocakta" yok: hasar yaratığın kendisine (ocak ayrı hedef değil) |
+| Yeni yaratık imza özelliği | taht-i-yagma | Living Throne (`taht-i-yagma/trait:living-throne`) | "Can yalnız tahtta" yok: hasar yaratığın kendisine (taht ayrı hedef değil) |
 
 ## Hikâye ve savaş dışı (142)
 

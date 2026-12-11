@@ -1840,10 +1840,56 @@
    }
   ]
  },
+ "orc-hornblower": {
+  "abilities": [
+   {
+    "id": "war-horn",
+    "en": "War Horn",
+    "tr": "Savaş Borusu",
+    "cost": "action",
+    "kind": "summon",
+    "recharge": 5,
+    "monster": "tough",
+    "count": 1,
+    "adjacent": true,
+    "surum": 136
+   }
+  ]
+ },
  "snatcher": {
   "passive": {
    "abduct": true
   }
+ },
+ "lake-horse": {
+  "abilities": [
+   {
+    "id": "lure",
+    "en": "Lure",
+    "tr": "Cezbetme",
+    "cost": "action",
+    "kind": "save",
+    "save": "wis",
+    "dc": 13,
+    "rangeFt": 5,
+    "conditions": [
+     "Charmed"
+    ],
+    "noHalf": true,
+    "breakOnDamage": true,
+    "recharge": 5,
+    "surum": 136,
+    "pre": {
+     "kind": "pull",
+     "rangeFt": 30,
+     "pullFt": 25,
+     "save": {
+      "ability": "wis",
+      "dc": 13
+     }
+    }
+   }
+  ]
  },
  "bone-keeper": {
   "abilities": [
@@ -1900,7 +1946,8 @@
      "grappled": true,
      "dice": "4d6",
      "type": "necrotic",
-     "name": "Kan Emme"
+     "name": "Kan Emme",
+     "heal": 0.5
     }
    ]
   }

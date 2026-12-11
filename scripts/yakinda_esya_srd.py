@@ -138,3 +138,39 @@ def yukle(m):
     # Büyü odakları ve bileşen kesesi: oyun malzeme bileşeni izlemez (etiket açıklaması; savaş dışı kalır).
     for iid in ['arcane-focus', 'druidic-focus', 'holy-symbol', 'component-pouch']:
         SRD_ESYA[iid] = {'offCombat': 'büyü odağı/bileşen kesesi: oyun büyülerin malzeme bileşenini izlemez, bu yüzden savaşta ayrı etkisi yok'}
+
+    # ---------------------------------------------------------------- kilit turu: katalog silahlarının taban farkı (#0 "Silah")
+    # Notları "fark henüz oyunda yok" diyordu. Farkı başka güçle zaten uygulanan eşyalarda not düzeltilir (EK); kalanlar
+    # `silahOzelligi` ile (hasar zarı, ustalık, Light, Two-Handed, menzil, yetenek, erişim; kural sürümü 136).
+    g, EK = m.g, m.EK
+    TF = 'taban silah {t}; fark ({f}) {y}.'
+    for iid, t, f, y in [
+        ('breeze-glaive', 'glaive', '+Finesse, −Heavy', 'silah özelliği gücüyle uygulanır'),
+        ('homing-pike', 'pike', '+Thrown 20/60', 'fırlatma gücüyle uygulanır'),
+        ('forcebolt-hand-crossbow', 'hand-crossbow', 'hasar türü kuvvet', 'silah özelliği gücüyle uygulanır'),
+        ('homing-forge-hammer', 'warhammer', '+Thrown', 'fırlatma gücüyle uygulanır (30/90)'),
+        ('homing-forge-greataxe', 'greataxe', '+Thrown', 'fırlatma gücüyle uygulanır (20/60)'),
+    ]:
+        EK[f'{iid}#0'] = TF.format(t=t, f=f, y=y)
+    EK['riftbreaker-greatsword#0'] = 'adı kılıç, istatistiği Maul (2d6 ezici, Heavy, Two-Handed, Topple): oyunda da taban Maul, fark yok.'
+
+    def taban(iid, t, f, d='calisir', n=None, **kw):
+        g(f'{iid}#0', [P('silahOzelligi', **kw)], d, n or TF.format(t=t, f=f, y='uygulanır'))
+
+    for iid in ['mooncut-katana', 'bloodtide-katana', 'cinderfrost-katana']:
+        taban(iid, 'longsword', 'ustalık Vex, +Finesse', yetenek='strDex', ustalik='vex')
+    taban('whirlwind-katana', 'longsword', 'ustalık Vex, +Finesse, +Reach', yetenek='strDex', ustalik='vex', erisimFt=10)
+    taban('sacred-yataghan', 'longsword', '+Finesse', yetenek='strDex')
+    taban('twin-starblades', 'greatsword', 'ustalık Cleave', ustalik='cleave')
+    taban('luster-twinblade', 'longsword', '1d8 kesici, Finesse, Two-Handed, Vex', yetenek='strDex', zar='1d8', zarIkiEl='1d8', ikiEl=True, ustalik='vex',
+          d='kismi', n='taban silah longsword; fark (1d8, Finesse, Two-Handed, Vex) uygulanır; kalkan/yan el engeli taban Longsword verisinden (Versatile).')
+    taban('bloodrite-trident', 'trident', '+Reach', erisimFt=10)
+    taban('skybolt-spear', 'spear', 'zar 1d8 (iki el 1d10), +Finesse', zar='1d8', zarIkiEl='1d10', yetenek='strDex')
+    taban('ribbon-whip-blade', 'whip', 'zar 1d6', zar='1d6')
+    taban('dryleaf-handwraps', 'mace', '1d6 ezici, Finesse, Light, Push', yetenek='strDex', hafif=True, ustalik='push', d='kismi',
+          n='taban silah mace; fark (Finesse, Light, Push) uygulanır; Unarmed Strike sayılmaz (Monk silahı ve yan el kuralı taban Mace verisinden).')
+    taban('gale-footwraps', 'flail', '1d8 ezici, Finesse, Light, Topple', yetenek='strDex', hafif=True, ustalik='topple', d='kismi',
+          n='taban silah flail; fark (Finesse, Light, Topple) uygulanır; Unarmed Strike sayılmaz (Monk silahı ve yan el kuralı taban Flail verisinden).')
+    for iid, tur in [('ember-perfume-bottle', 'fire'), ('storm-perfume-bottle', 'lightning'), ('frost-perfume-bottle', 'cold')]:
+        taban(iid, 'dart', f'1d6 {tur}, 15 ft, Finesse/Light', zar='1d6', hasarTuru=tur, menzil=[15, 45], hafif=True,
+              n=f'taban silah dart; fark (1d6 {tur}, 15 ft menzil (uzun 45), Light) uygulanır.')

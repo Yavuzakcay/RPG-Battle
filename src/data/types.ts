@@ -37,13 +37,14 @@ export interface Lineage {
   spells?: LineageSpell[];
   /** Goliath: Giant Ancestry seçeneği (kaynak `giantAncestry`). */
   giant?: GiantAncestry;
-  /** Oyunda olmayan ya da kısmi soy özellikleri (yalnızca ⓘ ipucunda). */
-  extras?: Array<{ name: LocalText; /** `off`: savaş dışı (kartta öyle yazar; göstermelik değil). */ status: 'ok' | 'partial' | 'none' | 'off'; note: LocalText }>;
+  /** Kısmi ya da savaş dışı soy özellikleri (yalnızca ⓘ ipucunda). */
+  extras?: Array<{ name: LocalText; /** `off`: savaş dışı (kartta öyle yazar; göstermelik değil). */ status: 'ok' | 'partial' | 'off'; note: LocalText }>;
   /**
-   * Kuyruk AS1b: etkinin oyundaki durumu (savaş sürümü ≥ 71): `calisir`, `kismi` (not `data/alt-soy-metin.json` `kismiNot`) ya da
-   * `planli` (yalnız açıklama). Buff/debuff metinleri ana parçayı şişirmemek için `data/alt-soy-metin.json`'da (oluşturucu okur).
+   * Kuyruk AS1b: etkinin oyundaki durumu (savaş sürümü ≥ 71): `calisir` ya da `kismi` (not `data/alt-soy-metin.json` `kismiNot`).
+   * Görev YAKINDA-SIFIR: `planli` (yalnız açıklama) kalmadı; kilit testi yeni planlı soyu reddeder. Buff/debuff metinleri ana parçayı
+   * şişirmemek için `data/alt-soy-metin.json`'da (oluşturucu okur).
    */
-  durum?: 'planli' | 'calisir' | 'kismi';
+  durum?: 'calisir' | 'kismi';
   /** Kuyruk AS1b (savaş sürümü ≥ 71): alt soyun mekaniği (veriden; kodda alt soy adıyla koşul yok). */
   etki?: LineageEtki;
 }
@@ -1237,6 +1238,8 @@ export interface Faz2Block {
   efsaneviEk?: number;
   /** Günlük ve kart metni. */
   not?: { tr: string; en: string };
+  /** YAKINDA-SIFIR Tur 7: blok bu kural sürümünden önce yok sayılır (Bölük kuralı 136). */
+  surum?: number;
 }
 
 /** Görev BOSS-ATOLYESI (A1): büyüsüz silah saldırısının B/P/S hasarına bağışıklık ya da direnç. */
@@ -1280,7 +1283,8 @@ export interface Monster {
    * KANCA-122 (122+): özel kurallar. `relentless`: savaşta bir kez 0 HP'ye düşecekken 1 HP'de kalır (anında ölümde değil;
    * Relentless Endurance yolu: işaret `relentless-endurance`, kaynak `relentlessEndurance` 1).
    */
-  ozel?: { relentless?: boolean };
+  /** `surum` (YAKINDA-SIFIR Tur 7): bu kural sürümünden önce `relentless` yok sayılır (Koro-yı Nisyan 136). */
+  ozel?: { relentless?: boolean; surum?: number };
   /**
    * KATALOG-1 F: özgün katalog canavarı (`data/bosslar-muhur.json`; SRD tablosu `canavar-turleri.json`/`yuzme-hizi.json` dışında):
    * yaratık türü ve yüzme hızı (ft) kendi kaydında; saldırı ekleri `riders` (anahtar saldırı adı, `attack-riders.json` biçimi).
@@ -1295,10 +1299,10 @@ export interface Monster {
    */
   eskiAdlar?: Record<string, string>;
   /**
-   * Görev KESIM-VE-EKLEME: yeni yaratığın imza özellikleri durumu (`data/canavarlar-yeni.json`, `kaynak: yeni-1`). `bekliyor`: kayıt
-   * taban stat bloğu, imza özellikleri 2. görevde (ANLATI-VE-MEKANIK); Dungeondex "İmza özellikleri: yakında" yazar. Motor okumaz.
+   * Görev KESIM-VE-EKLEME: yeni yaratığın imza özellikleri işareti (`data/canavarlar-yeni.json`, `kaynak: yeni-1`). ANLATI-VE-MEKANIK'ten
+   * beri hepsi `var`; YAKINDA-SIFIR: eski "bekliyor" (Dungeondex "yakında") yolu kaldırıldı. Motor okumaz.
    */
-  imza?: 'bekliyor' | 'var';
+  imza?: 'var';
   name: string;
   /** KAPSAM103 (kural sürümü 103+): SRD stat bloğundaki "Initiative +X" (`scripts/srd-canavar.mjs`; yoksa DEX değiştiricisi). */
   initiative?: number;

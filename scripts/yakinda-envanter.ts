@@ -15,13 +15,14 @@ const all = gostermelikEnvanter();
 const KAT: Record<string, string> = {
   sinif: 'Sınıf özelliği (SRD)', altsinif: 'Alt sınıf özelliği', feat: 'Feat / Fighting Style / Epic Boon', invocation: 'Invocation',
   ustalik: 'Silah ustalığı', buyu: 'Büyü', esya: 'Eşya (SRD / donanım)', 'katalog-esya': 'Katalog eşyası özelliği', 'canavar-eki': 'Canavar saldırı eki',
-  'canavar-tepki': 'Canavar tepkisi', soy: 'Tür soyu eki', altsoy: 'Alt soy etkisi',
+  'canavar-tepki': 'Canavar tepkisi', 'canavar-imza': 'Yeni yaratık imza özelliği', soy: 'Tür soyu eki', altsoy: 'Alt soy etkisi',
 };
 const YONTEM: Record<string, string> = {
   altsinif: 'Motor bağlı (imza.ts / karadul.ts eylem-pasif); oluşturucuya mekanik eşlemesi (tür + durum) yüklemede eklenir. Planlı olanlar: Moral dinlenme bağı.',
   'katalog-esya': 'Paket ilkeli (eşya `paket.s136` katmanı, kural sürümü 136); sığmayanda en yakın çalışan karşılık.',
   esya: 'Eşya paket ilkeli ya da mevcut eşya alanı (onHit, use, effects); kod bağlıysa prospektüs rozeti.',
   'canavar-eki': 'Saldırı eki A2 biçimiyle (`data/canavar-ekleri-a2.json`) ya da katalog gücü (`data/katalog-gucler.json`), sürüm 136.',
+  'canavar-imza': 'Yeni yaratık üreticisi (`scripts/lib/yeni-imza.mjs` → `data/canavarlar-yeni.json`): savaş başı kurulum `yeniImza.ts` (`start_battle`, olay `imza_kurulum`), kancalar ve katalog gücü `ozel.yeni`, sürüm 136.',
   'canavar-tepki': 'Canavar yeteneği olarak çalışanlar doğru etiket; çalışmayan tepki mevcut alarm/tepki yoluna.',
   soy: 'Oluşturucu seçimi (cantrip) ya da savaş dışı etiketi.',
   sinif: 'Savaş dışı (hikâye) etiketi.',

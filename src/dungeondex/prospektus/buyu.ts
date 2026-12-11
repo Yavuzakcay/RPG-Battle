@@ -23,7 +23,6 @@ export function spellStatus(s: Spell): { tone: ProTone; note?: string } {
   const raw = s.mechanics as unknown as Record<string, unknown>;
   const m = Object.assign({}, raw, ...SPELL_BLOCKS.map((k) => (raw[k] as object | undefined) ?? {})) as Record<string, unknown>;
   const str = (v: unknown) => (typeof v === 'string' && v.trim() ? v : undefined);
-  if (m.unsupported) return { tone: 'none', note: str(m.unsupported) };
   if (m.offCombat) return { tone: 'off', note: str(m.gmNote) };
   if (m.approx || (m.gmNote && !m.kapsamDisi && !m.sigmayan && !m.gmNoted)) return { tone: 'part', note: str(m.approx) ?? str(m.gmNote) };
   return { tone: 'ok', note: m.gmNoted ? str(m.gmNote) : undefined };

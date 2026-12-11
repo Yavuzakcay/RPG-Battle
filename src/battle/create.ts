@@ -43,7 +43,7 @@ import type { DiceMode } from '../rules/manualDice';
 import { skillBonus, type Skill } from '../rules/skills';
 import { activeItemNames, armorProficient, effectItemNames, deriveStats, raceResistances, type CharacterSheet, type Scores } from '../rules/stats';
 import { bindNameOf, muhurSlot, slotAllowsBind } from '../rules/sigilSlot';
-import { armor, getClass, getMonster, getRace, items, spells, weapons, type Lineage, type Monster, type ReactionMechanic } from '../data';
+import { armor, getClass, getMonster, getRace, items, spells, weapons, type Lineage, type MasteryId, type Monster, type ReactionMechanic } from '../data';
 import { lineageOf, lineageSpells, raceDarkvision } from '../rules/lineage';
 import { featEffects, sheetFeats } from '../rules/advancement';
 import { backgroundById, featFreeSpells, featResources, magicInitiateAbilities, magicInitiateSpells } from '../rules/backgrounds';
@@ -74,7 +74,7 @@ import monsterReactions from '../../data/monster-reactions.json';
 import { monsterAvatar, sheetAvatar } from './avatar';
 import { monsterAttackArea } from '../rules/areaParse';
 import { hasBonusUnarmed, offHandAttackOption, unarmedStrikeOption, weaponAttackOptions } from './weapons';
-import { activeMasteries, weaponMasteryId } from '../rules/mastery';
+import { activeMasteries, masteryWorks, weaponMasteryId } from '../rules/mastery';
 import { classKit, classResources, depotStart, gainedFeatures, resourceDef } from '../rules/classFeatures';
 import { environmentFor, getMap, resolveMapChoice } from '../map/maps';
 import { FRESH_ECONOMY, FRESH_MAP_STATUS, NO_RESOURCES, type ReactionSpec, type AttackOption, type UsableFeature, type Avatar, type BattleEvent, type BattleState, type ActiveEffect, type Combatant, type DragonWakeMode, type Goals, type GroupState, type MapState, type SleepGroup, type SpellZone, type SurfaceKind, type Side } from './types';
@@ -687,7 +687,7 @@ export function combatantFromMonster(
   const mods = {} as Scores;
   for (const a of ABILITIES) mods[a as Ability] = abilityModifier(monster.abilities[a]);
   const who = { skills: monster.skills ?? {}, modifiers: mods };
-  const relentless = !!monster.ozel?.relentless && v >= KANCA122_VERSION;
+  const relentless = !!monster.ozel?.relentless && v >= Math.max(KANCA122_VERSION, monster.ozel.surum ?? 0);
   // Görev BOSS-ATOLYESI (B, 124+): Game Master'ın kayıtlı canavarı şablonun kimliğiyle savaşır (şablonun yetenek/tepki/efsanevi/
   // büyü/ek verisi); değerler kaydın kendisinden (kopya: savaş kaydı kayıtlı canavardan bağımsız). 123 ve altı: kendi kimliği.
   const sablon = v >= BOSS_ATOLYE_VERSION && monster.sablon ? monster.sablon : undefined;
@@ -737,7 +737,7 @@ export function combatantFromMonster(
     vulnerabilities: monster.vulnerabilities ?? [],
     packTactics: monster.packTactics ?? false,
     // Görev KATALOG-F0 (107+): yarı can fazı bloğu (kopya; replay veri dosyasından bağımsız).
-    ...(monster.faz2 && v >= FAZ2_VERSION ? { faz2: { ...monster.faz2 } } : {}),
+    ...(monster.faz2 && v >= Math.max(FAZ2_VERSION, monster.faz2.surum ?? 0) ? { faz2: { ...monster.faz2 } } : {}),
     // Görev BOSS-ATOLYESI (124+): sıralı fazlar (görseller çözülür) ve iki savunma (kopya; replay veri dosyasından bağımsız).
     ...(v >= BOSS_ATOLYE_VERSION ? bossGuardsOf(monster) : {}),
     ...(monsterPhase(monster.traits) ? { phase: monsterPhase(monster.traits) } : {}),
@@ -1224,6 +1224,17 @@ function withWeaponProps136(o: AttackOption, c: Combatant, list: Array<{ silah: 
       if (props.hasarTuru) out = { ...out, damageType: props.hasarTuru };
       if (props.agirYok && out.heavyDis) { const { heavyDis: _h, ...rest } = out; out = rest; }
       if (props.erisimFt && !out.ranged) out = { ...out, reachFt: props.erisimFt };
+      // Kilit turu (136): hasar zarı (iki elle tutulan seçenekte `zarIkiEl`), ustalık (karakter bu silahta ustalık seçtiyse),
+      // Light, Two-Handed (iki el: Great Weapon Fighting zarı ve kalkan kuralı taban silahınki), menzil.
+      const die = out.twoHands && props.zarIkiEl ? props.zarIkiEl : props.zar;
+      if (die) {
+        const swap = (d: string | undefined) => (d ? d.replace(/^\s*\d+d\d+/, die) : d);
+        out = { ...out, damage: swap(out.damage) as string, ...(out.weaponDamage ? { weaponDamage: swap(out.weaponDamage) } : {}) };
+      }
+      if (props.ustalik && out.mastery && masteryWorks(props.ustalik as MasteryId)) out = { ...out, mastery: props.ustalik as MasteryId };
+      if (props.hafif) out = { ...out, light: true };
+      if (props.ikiEl && !out.ranged) out = { ...out, twoHands: true };
+      if (props.menzil && out.ranged) out = { ...out, range: props.menzil };
     }
     return out;
   };

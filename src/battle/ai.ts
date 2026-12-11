@@ -143,6 +143,7 @@ import { aiStats, previewCommand } from './ai/preview';
 import { kalan100On } from './kalan100Surum';
 import { sheetFoe } from './create';
 import { yz121On } from './yz121Surum';
+import { kenarMi, yeniOzel } from './yeniImzaCore';
 
 const noRoll = () => 0.5;
 const ctxOf = (c: Combatant): CommandContext =>
@@ -1871,6 +1872,9 @@ export function chooseCommand(state: BattleState): Command {
   if (actor.zihin?.konak) return mindAiStep(state, actor) ?? end;
   // Kuyruk K64b: ele geçiren bedeni bırakır (can azaldı ya da beden düşmanların arasında tek başına; `aiLeaveWanted`).
   if (aiLeaveWanted(state, actor)) { const leave: Command = { type: 'possession_leave', actorId }; if (tryCmd(state, actor, leave).ok) return leave; }
+  // Görev YAKINDA-SIFIR Tur 7 (136+): Kidnap: kaçırıcı masumu yakalar, harita kenarına taşır ve orada turunu bitirir.
+  const kidnap = kidnapStep(state, actor);
+  if (kidnap) return kidnap;
   const conf = state.map?.dragon;
   const dragon = sleepingDragon(state);
   if (dragon && conf && actor.side === 'enemies' && !actor.civilian) {
@@ -2701,6 +2705,35 @@ function partyTent(state: BattleState, actor: Combatant): Command | null {
   }
   const first = near[0];
   return first ? moveToward(state, actor, [first.at]) : null;
+}
+
+/**
+ * Görev YAKINDA-SIFIR Tur 7 (136+; `yeniOzel` sürüme bakar): Kidnap davranışı. Masum yakalıysa kenardaysa turu bitirir (komut sonu
+ * kancası ikisini savaştan çıkarır), değilse kenara yürür; yakalı değilse bitişik masuma yakalayan ilk saldırısıyla vurur ya da ona
+ * yaklaşır. Masum yoksa ya da bir adım yapılamıyorsa null (olağan yapay zekâ).
+ */
+function kidnapStep(state: BattleState, actor: Combatant): Command | null {
+  if (!yeniOzel(state, actor)?.kacir || !actor.pos || !state.map) return null;
+  const civ = Object.values(state.combatants).filter((o) => o.civilian && o.hp > 0 && o.pos && o.side !== actor.side && !o.offFloor);
+  const held = civ.find((o) => o.grapple?.by === actor.id);
+  if (held) {
+    if (kenarMi(state, actor.pos)) return { type: 'end_turn', actorId: actor.id };
+    const cols = state.map.tiles[0]?.length ?? 0;
+    const rows = state.map.tiles.length;
+    const edge: Offset[] = [];
+    for (let col = 0; col < cols; col++) edge.push({ col, row: 0 }, { col, row: rows - 1 });
+    for (let row = 1; row < rows - 1; row++) edge.push({ col: 0, row }, { col: cols - 1, row });
+    return moveToward(state, actor, edge);
+  }
+  if (!civ.length) return null;
+  const size = { cols: state.map.tiles[0]?.length ?? 0, rows: state.map.tiles.length };
+  for (const o of civ) {
+    if (gap(state, o, actor) !== adjacentHexes(state)) continue;
+    const i = actor.attacks.findIndex((a) => !a.save && !a.ranged);
+    const hit: Command = { type: 'monster_attack', actorId: actor.id, targetId: o.id, attackIndex: Math.max(0, i) };
+    if (tryCmd(state, actor, hit).ok) return hit;
+  }
+  return moveToward(state, actor, civ.flatMap((o) => neighbors(o.pos as Offset, size)));
 }
 
 /** Görev S3: hedef altıgenlerinden birine en çok yaklaştıran güvenli yer (yaklaştırmıyorsa yok). */

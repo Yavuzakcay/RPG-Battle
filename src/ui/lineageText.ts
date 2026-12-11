@@ -16,7 +16,7 @@ const GIANT_STATUS: Record<NonNullable<Lineage['giant']>, 'ok' | 'partial'> = {
 export function lineageAbilityList(sheet: Pick<CharacterSheet, 'raceId' | 'lineageId' | 'level' | 'featureChoices'>): LineageAbility[] {
   const W = t().builder.wiz;
   const giant = Object.fromEntries(Object.entries(GIANT_STATUS).map(([k, status]) => [k, { status, ...(W.giantNote[k] ? { note: W.giantNote[k] } : {}) }]));
-  return lineageAbilities(sheet, getLang(), { notInGame: W.notInGame, offCombat: W.offCombat, giant: giant as never });
+  return lineageAbilities(sheet, getLang(), { offCombat: W.offCombat, giant: giant as never });
 }
 
 /** "Drow — Karanlık görüş 120 ft · …" (özet paneli ve karakter kartı); soyu olmayan türde null. */
@@ -26,4 +26,4 @@ export function lineageLine(sheet: Pick<CharacterSheet, 'raceId' | 'lineageId'>)
 }
 
 /** Bilgi ipucunun metni: oyunda olmayan ya da kısmi yetenekte not. */
-export const abilityTip = (a: LineageAbility): string | null => (a.status === 'ok' ? null : a.note ?? t().builder.wiz.notInGame);
+export const abilityTip = (a: LineageAbility): string | null => (a.status === 'ok' ? null : a.note ?? null);
