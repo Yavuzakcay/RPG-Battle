@@ -1,0 +1,65 @@
+/**
+ * DENGE-SIFIR (kilit): ölçüm kuyruğunun (`scripts/sim-kuyruk.mjs`) çıktılarını `data/boss-denge-olcum.json`'a yazar.
+ *   npx vite-node src/sim/bossDengeKaydet.ts -- <iş dosyası> <çıktı klasörü> [--tarih YYYY-AA-GG]
+ * Ayar ezmeli işlerde (`--liste`, `--senaryo`, `--seviye`, `--destek`, `--binici`; `bossRun.ts` gibi iki zorluğa da uygulanır)
+ * imza ezilmiş (etkin) ayardan yazılır; satır sonra o ayara çekilince ölçüm geçerli sayılır, çekilmezse kilit "eski ayar" der.
+ * `--destek` Normal'e de uygulandığından o işin Normal sonucu yazılmaz. Değer iki partinin ortalaması (`**NN%**`), tohum parti
+ * satırından. `--yalniz <id,…>`: yalnız bu satırlar.
+ */
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+import boss from '../../data/sim-boss.json';
+import { ayarImzasi, type BossSatir, type OlcumDosyasi, type Zorluk } from './bossDengeKilit';
+
+declare const process: { argv: string[] };
+const args = process.argv.slice(2).filter((a) => a !== '--');
+const [isDosyasi, klasor] = args;
+const tarih = args.includes('--tarih') ? args[args.indexOf('--tarih') + 1] : new Date().toISOString().slice(0, 10);
+if (!isDosyasi || !klasor) throw new Error('kullanım: bossDengeKaydet.ts <iş dosyası> <çıktı klasörü>');
+const yol = 'data/boss-denge-olcum.json';
+const f = JSON.parse(readFileSync(yol, 'utf8')) as OlcumDosyasi;
+const rows = boss.bosslar as unknown as BossSatir[];
+const yalniz = args.includes('--yalniz') ? new Set(args[args.indexOf('--yalniz') + 1]!.split(',')) : null;
+const deger = (parca: string[], k: string): string | undefined => {
+  const i = parca.indexOf(k);
+  return i < 0 ? undefined : parca[i + 1]!.replace(/^'|'$/g, '');
+};
+/** `bossRun.ts`'in ezmelerini satıra uygular (Kolay alanları da ezilir: ezme iki zorluğa da geçer). */
+function etkin(b: BossSatir, parca: string[]): BossSatir {
+  const sen = deger(parca, '--senaryo'), sv = deger(parca, '--seviye'), li = deger(parca, '--liste');
+  const de = deger(parca, '--destek'), bin = deger(parca, '--binici');
+  const liste = li ? JSON.parse(li) as Record<string, number> : undefined;
+  return {
+    ...b,
+    ...(sen ? { senaryo: sen, kolaySenaryo: sen } : {}),
+    ...(sv ? { seviye: Number(sv), kolaySeviye: Number(sv) } : {}),
+    ...(liste ? { normal: liste, kolay: liste } : {}),
+    ...(de ? { kolayDestek: JSON.parse(de) } : {}),
+    ...(bin ? (bin === 'yok' ? { binici: undefined } : { binici: bin }) : {}),
+  };
+}
+let n = 0;
+for (const l of readFileSync(isDosyasi, 'utf8').split('\n').map((x) => x.trim()).filter((x) => x && !x.startsWith('#'))) {
+  const [etiket = '', , rest = ''] = l.split('\t');
+  const parca: string[] = rest.match(/'[^']*'|\S+/g) ?? [];
+  const id = parca[parca.indexOf('--boss') + 1];
+  const satir0 = rows.find((r) => r.id === id);
+  if (!satir0 || (yalniz && !yalniz.has(satir0.id))) continue;
+  const b = etkin(satir0, parca);
+  const out = join(klasor, `${etiket}.txt`);
+  if (!b || !existsSync(out)) continue;
+  const metin = readFileSync(out, 'utf8');
+  if (!metin.includes('toplam süre')) continue;
+  for (const satir of metin.split('\n').filter((x) => x.includes('ortalama'))) {
+    const d: Zorluk = satir.includes('| Kolay |') ? 'kolay' : 'normal';
+    if (d === 'normal' && parca.includes('--destek')) continue;
+    const yuzde = Number((satir.match(/\*\*(\d+)%\*\*/) ?? [])[1]);
+    const tohum = Math.min(...metin.split('\n').filter((x) => x.includes(d === 'kolay' ? '| Kolay |' : '| Normal |') && /\(\d+\/\d+\)/.test(x))
+      .map((x) => Number((x.match(/\(\d+\/(\d+)\)/) ?? [])[1])));
+    f.satirlar[b.id] = { ...f.satirlar[b.id], [d]: { yuzde, tohum, imza: ayarImzasi(b, d), tarih } };
+    n++;
+  }
+}
+const sirali = Object.fromEntries(rows.filter((r) => f.satirlar[r.id]).map((r) => [r.id, f.satirlar[r.id]]));
+writeFileSync(yol, `${JSON.stringify({ ...f, satirlar: sirali }, null, 1)}\n`);
+console.log(`${n} ölçüm yazıldı → ${yol}`);

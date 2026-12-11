@@ -1,0 +1,51 @@
+{
+ "_aciklama": "DENGE-SIFIR: ejderha boss satırlarının (data/sim-boss.json renkli + mucevher) kayıtlı ölçümleri ve hedef aralıkları. Ölçüm: npm run sim:boss -- 100 --boss <kimlik> --partiler k18-fighter,k18-wizard --kol hazırlıklı (iki partinin ortalaması, tohum 1–100). Kayıt: npx vite-node src/sim/bossDengeKaydet.ts -- <iş dosyası> <çıktı klasörü>. Kilit: src/sim/bossDengeKilit.test.ts (imza = satırın bugünkü harita/seviye/liste/destek/binici ayarı; ayar değişince eski ölçüm kırmızı). Hedefler: renkli ve taş evre aralıkları (DENGE.md), Kolay hepsinde %70–85; renkli Yavru %70–80 (yorum, DECISIONS.md DENGE-SIFIR).",
+ "hedef": {
+  "kolay": [
+   70,
+   85
+  ],
+  "renkli": {
+   "1": [
+    70,
+    80
+   ],
+   "2": [
+    65,
+    70
+   ],
+   "3": [
+    50,
+    65
+   ],
+   "4": [
+    30,
+    50
+   ]
+  },
+  "mucevher": {
+   "1": [
+    65,
+    70
+   ],
+   "2": [
+    50,
+    65
+   ],
+   "3": [
+    30,
+    50
+   ],
+   "4": [
+    20,
+    30
+   ]
+  }
+ },
+ "enAzTohum": 100,
+ "istisna": {
+  "young-red-dragon.normal": "Görev DENGE-SIFIR madde 7 (kullanıcı: aralık dışıysa nedenini yaz, düzeltme öner, uygulama). %63 (100 tohum, hedef %65–70). Neden: Volkan haritasında lav ve ateş zemini Kızıl ailenin ateş nefesini ve ateş bağışıklığını öne çıkarıyor; 2 Yavru eşlikçi Genç'in kendisinden çok hasar veriyor. Öneri (uygulanmadı): eşlikçilerden birini bir alt kademe (CR 1/2) yaratıkla değiştir ya da haritayı Yavru'nun haritası k29-dag-kayalik yap; ikisi de 100 tohumla yeniden ölçülmeli.",
+  "young-silver-dragon.normal": "Görev DENGE-SIFIR madde 7 (kullanıcı: aralık dışıysa nedenini yaz, düzeltme öner, uygulama). %64 (100 tohum, hedef %65–70). Neden: 3 Yavru eşlikçide %64, 2 Yavru eşlikçide (Kolay listesi, destek yok) %78; hedef iki adımın arasında kalıyor, eşlikçi sayısı tek başına ince ayar yapamıyor. Öneri (uygulanmadı): 2 Yavru + 1 düşük CR eşlikçi (ör. CR 1/2 buz temalı yaratık) ya da 3 Yavru ile tapınak yerine k29-buzul-kayalik haritası; 100 tohumla ölçülmeli."
+ },
+ "satirlar": {}
+}

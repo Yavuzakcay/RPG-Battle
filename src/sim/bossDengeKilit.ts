@@ -1,0 +1,73 @@
+/**
+ * DENGE-SIFIR (kilit): ejderha boss satırlarının (`data/sim-boss.json` `renkli` ve `mucevher`) kayıtlı ölçümleri
+ * (`data/boss-denge-olcum.json`). Ölçüm koşturulmaz; test (`bossDengeKilit.test.ts`) yalnız kayıtlı sonuçları denetler:
+ * her satırın Normal ve Kolay ölçümü var, hedef aralıkta, en az `enAzTohum` tohumla, satırın bugünkü ayarıyla (imza) alınmış,
+ * Normal'de aile sırası (Yavru > Genç > Yetişkin > Kadim) tutuyor. Saf.
+ */
+import gemTam3 from '../../data/gem-tam3.json';
+
+const GEM3 = gemTam3 as unknown as { ayar: Record<string, object>; s137?: Record<string, object> };
+export type Zorluk = 'normal' | 'kolay';
+export interface BossSatir {
+  id: string; senaryo: string; seviye: number; normal: Record<string, number>; kolay: Record<string, number>;
+  kolaySenaryo?: string; kolaySeviye?: number; kolayDestek?: { geciciCan?: number; kurtarmaAvantaji?: string[] }; binici?: string;
+  renkli?: boolean; mucevher?: boolean; aile?: string; hat?: string; evre?: number;
+}
+export interface Olcum { yuzde: number; tohum: number; imza: string; tarih?: string }
+export interface OlcumDosyasi {
+  hedef: { kolay: [number, number]; renkli: Record<string, [number, number]>; mucevher: Record<string, [number, number]> };
+  enAzTohum: number;
+  /** `<kimlik>.<zorluk>` → gerekçe: aralık dışı kalması kullanıcı kararıyla kabul edilen satır (aile sırası yine denetlenir). */
+  istisna?: Record<string, string>;
+  satirlar: Record<string, Partial<Record<Zorluk, Olcum>>>;
+}
+
+const sirali = (o: Record<string, number>) => Object.fromEntries(Object.entries(o).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
+
+/** Satırın o zorluktaki ölçüm ayarı: harita, parti seviyesi, düşman listesi, Kolay desteği, binici. */
+export function ayarImzasi(b: BossSatir, d: Zorluk): string {
+  const kolay = d === 'kolay';
+  const senaryo = (kolay ? b.kolaySenaryo : undefined) ?? b.senaryo;
+  const seviye = (kolay ? b.kolaySeviye : undefined) ?? b.seviye;
+  const destek = kolay ? b.kolayDestek ?? null : null;
+  // Taş ejderhada denge katmanı da ayardır (`data/gem-tam3.json` `ayar` + 137 `s137`): listedeki her taş ejderhanınki (eşlikçi dahil).
+  const gemIds = Object.keys(b[d]).filter((id) => GEM3.ayar[id] || GEM3.s137?.[id]).sort();
+  const gem = gemIds.length ? `|${JSON.stringify(gemIds.map((id) => [id, { ...GEM3.ayar[id], ...GEM3.s137?.[id] }]))}` : '';
+  return [senaryo, seviye, JSON.stringify(sirali(b[d])), JSON.stringify(destek), b.binici ?? ''].join('|') + gem;
+}
+
+export const ejderhaSatirlari = (rows: BossSatir[]): BossSatir[] => rows.filter((b) => b.renkli || b.mucevher);
+
+export function hedefAraligi(f: OlcumDosyasi, b: BossSatir, d: Zorluk): [number, number] {
+  if (d === 'kolay') return f.hedef.kolay;
+  const t = (b.mucevher ? f.hedef.mucevher : f.hedef.renkli)[String(b.evre)];
+  if (!t) throw new Error(`${b.id}: evre ${b.evre} için hedef yok`);
+  return t;
+}
+
+/** Bütün sorunlar (boş liste: kilit yeşil). */
+export function kilitSorunlari(f: OlcumDosyasi, rows: BossSatir[]): string[] {
+  const out: string[] = [];
+  const ej = ejderhaSatirlari(rows);
+  for (const b of ej) {
+    for (const d of ['normal', 'kolay'] as const) {
+      const o = f.satirlar[b.id]?.[d];
+      if (!o) { out.push(`${b.id} ${d}: ölçüm yok`); continue; }
+      if (o.tohum < f.enAzTohum) out.push(`${b.id} ${d}: ${o.tohum} tohum (< ${f.enAzTohum})`);
+      if (o.imza !== ayarImzasi(b, d)) out.push(`${b.id} ${d}: ölçüm eski ayarla (${o.imza} ≠ ${ayarImzasi(b, d)})`);
+      const [lo, hi] = hedefAraligi(f, b, d);
+      if ((o.yuzde < lo || o.yuzde > hi) && !f.istisna?.[`${b.id}.${d}`]) out.push(`${b.id} ${d}: %${o.yuzde} aralık dışı (%${lo}–${hi})`);
+    }
+  }
+  // Normal'de aile sırası: Yavru > Genç > Yetişkin > Kadim.
+  const gruplar = new Map<string, BossSatir[]>();
+  for (const b of ej) { const k = b.mucevher ? `hat:${b.hat}` : `aile:${b.aile}`; gruplar.set(k, [...(gruplar.get(k) ?? []), b]); }
+  for (const [k, g] of gruplar) {
+    const s = [...g].sort((x, y) => (x.evre ?? 0) - (y.evre ?? 0));
+    for (let i = 1; i < s.length; i++) {
+      const a = f.satirlar[s[i - 1]!.id]?.normal?.yuzde, c = f.satirlar[s[i]!.id]?.normal?.yuzde;
+      if (a !== undefined && c !== undefined && !(a > c)) out.push(`${k}: Normal sırası bozuk (${s[i - 1]!.id} %${a} ≤ ${s[i]!.id} %${c})`);
+    }
+  }
+  return out;
+}
