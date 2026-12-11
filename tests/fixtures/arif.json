@@ -1,5 +1,6 @@
 {
  "secilen": "A",
+ "not": "Görev ARIF-BUILD: Arif Hitabet (Gnome / Forest, Soytarı). Seçilen bölünme A (Bard 20 Hatip Koleji; 11. seviyede Bard 11). adaylar: altı bölünmenin 11. ve 20. seviye kâğıtları (npx vite-node scripts/arif-build.ts); ölçüm ve gerekçe harita/belgeler/ARIF-BUILD.md.",
  "adaylar": {
   "A": {
    "ad": "Bard 20 (Hatip)",
