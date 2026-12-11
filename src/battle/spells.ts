@@ -488,7 +488,7 @@ export function executeCast(state: BattleState, actor0: Combatant, cmd0: CastCom
   const charge = actor00.traits?.includes('use-magic-device') && globalRule(state, 'featuresK19')
     ? r1.events.findIndex((e) => e.type === 'feature_used' && e.feature.startsWith('item:')) : -1;
   const r = charge >= 0 && rollDie(6, rollTag(rng, { by: actor00.id })) === 6
-    ? finish(state, [...r1.events.map((e, i) => (i === charge && e.type === 'feature_used' ? { ...e, remaining: e.remaining + 1 } : e)), { type: 'map_note', text: `${actor00.name}: Use Magic Device — şarj harcanmadı.` }])
+    ? finish(state, [...r1.events.map((e, i) => (i === charge && e.type === 'feature_used' ? { ...e, remaining: Math.max(e.remaining, actor00.resources[e.feature] ?? e.remaining + 1) } : e)), { type: 'map_note', text: `${actor00.name}: Use Magic Device — şarj harcanmadı.` }])
     : r1;
   if (!r.ok) return r;
   // Kuyruk 19 (Spell Recall): Free Casting: 1–4. seviye slot 1d4 tutarsa geri gelir.

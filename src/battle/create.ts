@@ -50,7 +50,7 @@ import { backgroundById, featFreeSpells, featResources, magicInitiateAbilities, 
 import { carryLoad, carrySpeedPenalty, heavilyLoaded, type CarryRule } from '../rules/carry';
 import { GIANT_RESOURCE } from './giant';
 import { boonResources } from './boons';
-import { itemParts } from './itemEffects';
+import { itemParts, type ItemParts } from './itemEffects';
 import { speciesParts } from './species';
 import { heroic112On } from './heroic112Surum';
 import { celestialFeatures, withCelestial } from './celestial';
@@ -144,7 +144,7 @@ function stripItemsWhenOff(state: BattleState): BattleState {
     const features = (c.features ?? []).filter((f) => !f.key.startsWith('srd19:'));
     const freeSpells = Object.fromEntries(Object.entries(c.freeSpells ?? {}).filter(([, r]) => !r.startsWith('item:')));
     const itemSpells = new Set(Object.entries(c.freeSpells ?? {}).filter(([, r]) => r.startsWith('item:')).map(([n]) => n));
-    const { itemHits: _h, itemTraits: _t, ...rest } = c;
+    const { itemHits: _h, itemTraits: _t, itemSpellCost: _ic, ...rest } = c;
     const traits = (c.traits ?? []).filter((t) => !(c.itemTraits ?? []).includes(t));
     const reactions = (c.reactions ?? []).filter((r) => !r.id.startsWith('item:'));
     combatants[id] = { ...rest, effects, ...(c.features ? { features } : {}), ...(c.traits ? { traits } : {}), ...(c.reactions ? { reactions } : {}), ...(Object.keys(freeSpells).length || c.freeSpells ? { freeSpells } : {}),
@@ -318,8 +318,19 @@ function combatantFromSheet0Items(
       ...(newSpells.length ? { itemOnlySpells: newSpells } : {}),
       resources: { ...c.resources, ...p.addResources },
       freeSpells: { ...p.addFree, ...(c.freeSpells ?? {}) },
+      // Görev YAKINDA-SIFIR Tur 6 (136+): eşya büyüsünün yapım seviyesi ve yük bedeli (yalnız kaynağı eşya olan büyüde).
+      ...itemCastParts(p, c),
     } : {}),
   };
+}
+
+function itemCastParts(p: ItemParts, c: Combatant): Pick<Combatant, 'castLevels' | 'itemSpellCost'> {
+  if (defaultRuleVersion() < YAKINDA_VERSION) return {};
+  const own = (n: string) => c.freeSpells?.[n] === undefined;
+  const lv = Object.entries(p.spellLevels).filter(([n]) => own(n));
+  const cost = Object.entries(p.spellCosts).filter(([n]) => own(n));
+  return { ...(lv.length ? { castLevels: { ...Object.fromEntries(lv), ...(c.castLevels ?? {}) } } : {}),
+    ...(cost.length ? { itemSpellCost: Object.fromEntries(cost) } : {}) };
 }
 
 /** Büyülü silah bonusu (eşya: Weapon +N): saldırı ve hasar; silahın kendi büyüsü büyükse o kalır. */

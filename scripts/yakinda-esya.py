@@ -111,6 +111,11 @@ try:
     yakinda_esya_son.yukle(sys.modules[__name__])
 except ImportError:
     pass
+try:
+    import yakinda_esya_srd  # noqa: E402  (Tur 6: "savaş dışı" SRD eşyalarının savaşta işe yarayanları)
+    yakinda_esya_srd.yukle(sys.modules[__name__])
+except ImportError:
+    pass
 SRD_YOL = os.path.join(KOK, 'data', 'items-srd.json')
 
 

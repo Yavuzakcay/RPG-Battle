@@ -10,13 +10,13 @@
 
 | Sınıf | Sayı |
 |---|---|
-| (a) savaş dışı | 146 |
-| (b) veriyle tanımlı | 253 |
+| (a) savaş dışı | 100 |
+| (b) veriyle tanımlı | 299 |
 | (c) Game Master'a bırakılan (savaşta uygulanmaz) | 0 |
 | sınıflanmamış (alan yok, karar yok) | 0 |
 | **Toplam** | 399 |
 
-Uyum (attunement) gerektiren: 175 (en çok 3 eşya; fazlası savaşa girmez: `MAX_ATTUNED`, `src/rules/stats.ts`). Sarf eşyası (`use`): 58 (savaşta "Eşya" menüsü, `use_item`; yapay zekâ yarı canın altında iyileştirme iksiri içer). Yüklü büyülü: 41.
+Uyum (attunement) gerektiren: 175 (en çok 3 eşya; fazlası savaşa girmez: `MAX_ATTUNED`, `src/rules/stats.ts`). Sarf eşyası (`use`): 59 (savaşta "Eşya" menüsü, `use_item`; yapay zekâ yarı canın altında iyileştirme iksiri içer). Yüklü büyülü: 51.
 
 ## (c) Game Master'a bırakılanlar (P7)
 
@@ -60,18 +60,26 @@ Uyum (attunement) gerektiren: 175 (en çok 3 eşya; fazlası savaşa girmez: `MA
 | staff-of-healing | Staff of Healing | spells |
 | wand-of-fireballs | Wand of Fireballs | spells |
 | wand-of-magic-missiles | Wand of Magic Missiles | spells |
+| ball-bearings | Ball Bearings | paket |
 | poison-basic | Basic Poison | use |
 | lantern-bullseye | Bullseye Lantern | passive |
+| caltrops | Caltrops | paket |
 | candle | Candle | passive |
+| chain | Chain | paket |
 | lantern-hooded | Hooded Lantern | passive |
+| hunting-trap | Hunting Trap | paket |
 | lamp | Lamp | passive |
+| manacles | Manacles | paket |
 | net | Net | use |
+| oil | Oil | paket |
+| rope | Rope | paket |
 | torch | Torch | passive |
 | adamantine-armor | Adamantine Armor | passive |
 | ammunition-of-slaying | Ammunition of Slaying | onHit |
 | ammunition-1 | Ammunition, +1 | bonus |
 | ammunition-2 | Ammunition, +2 | bonus |
 | ammunition-3 | Ammunition, +3 | bonus |
+| amulet-of-the-planes | Amulet of the Planes | spells |
 | animated-shield | Animated Shield | use |
 | armor-of-invulnerability | Armor of Invulnerability | passive, use |
 | armor-of-resistance-acid | Armor of Resistance (acid) | passive |
@@ -107,11 +115,15 @@ Uyum (attunement) gerektiren: 175 (en çok 3 eşya; fazlası savaşa girmez: `MA
 | boots-of-levitation | Boots of Levitation | spells |
 | boots-of-striding-and-springing | Boots of Striding and Springing | passive |
 | boots-of-the-winterlands | Boots of the Winterlands | passive |
+| bowl-of-commanding-water-elementals | Bowl of Commanding Water Elementals | paket |
 | bracers-of-archery | Bracers of Archery | onHit |
+| brazier-of-commanding-fire-elementals | Brazier of Commanding Fire Elementals | paket |
 | brooch-of-shielding | Brooch of Shielding | passive |
 | broom-of-flying | Broom of Flying | passive |
+| candle-of-invocation | Candle of Invocation | spells, paket |
 | cape-of-the-mountebank | Cape of the Mountebank | spells |
 | carpet-of-flying | Carpet of Flying | passive |
+| censer-of-controlling-air-elementals | Censer of Controlling Air Elementals | paket |
 | circlet-of-blasting | Circlet of Blasting | spells, attack |
 | cloak-of-arachnida | Cloak of Arachnida | passive, spells |
 | cloak-of-elvenkind | Cloak of Elvenkind | passive |
@@ -119,20 +131,27 @@ Uyum (attunement) gerektiren: 175 (en çok 3 eşya; fazlası savaşa girmez: `MA
 | cloak-of-the-bat | Cloak of the Bat | passive, spells |
 | cloak-of-the-manta-ray | Cloak of the Manta Ray | passive |
 | cube-of-force | Cube of Force | spells |
+| cubic-gate | Cubic Gate | spells |
 | dagger-of-venom | Dagger of Venom | bonus, onHit |
 | dancing-sword | Dancing Sword | bonus, onHit |
+| decanter-of-endless-water | Decanter of Endless Water | paket |
 | defender | Defender | bonus, paket |
 | demon-armor | Demon Armor | effects, onHit |
+| dimensional-shackles | Dimensional Shackles | paket |
+| dragon-orb | Dragon Orb | spells |
 | dragon-scale-mail | Dragon Scale Mail | effects, passive |
 | dragon-slayer | Dragon Slayer | bonus, onHit |
 | dust-of-disappearance | Dust of Disappearance | use |
+| dust-of-dryness | Dust of Dryness | paket |
 | dust-of-sneezing-and-choking | Dust of Sneezing and Choking | use |
 | dwarven-plate | Dwarven Plate | effects |
 | dwarven-thrower | Dwarven Thrower | bonus, onHit |
+| efreeti-bottle | Efreeti Bottle | paket |
 | elemental-gem | Elemental Gem | spells |
 | elixir-of-health | Elixir of Health | use |
 | elven-chain | Elven Chain | effects |
 | energy-bow | Energy Bow | bonus, paket |
+| eversmoking-bottle | Eversmoking Bottle | paket |
 | eyes-of-charming | Eyes of Charming | spells |
 | eyes-of-the-eagle | Eyes of the Eagle | passive |
 | feather-token | Feather Token | spells |
@@ -140,27 +159,36 @@ Uyum (attunement) gerektiren: 175 (en çok 3 eşya; fazlası savaşa girmez: `MA
 | flame-tongue | Flame Tongue | passive, onHit |
 | frost-brand | Frost Brand | passive, onHit |
 | gem-of-brightness | Gem of Brightness | spells |
+| gem-of-seeing | Gem of Seeing | paket |
 | giant-slayer | Giant Slayer | bonus, onHit |
 | glamoured-studded-leather | Glamoured Studded Leather | effects |
 | gloves-of-missile-snaring | Gloves of Missile Snaring | passive |
+| gloves-of-swimming-and-climbing | Gloves of Swimming and Climbing | passive |
 | goggles-of-night | Goggles of Night | passive |
 | hammer-of-thunderbolts | Hammer of Thunderbolts | effects, bonus, onHit |
 | hat-of-many-spells | Hat of Many Spells | bonus, paket |
 | helm-of-brilliance | Helm of Brilliance | passive, spells |
+| helm-of-telepathy | Helm of Telepathy | spells |
 | helm-of-teleportation | Helm of Teleportation | spells |
 | holy-avenger | Holy Avenger | passive, bonus, onHit |
 | horn-of-blasting | Horn of Blasting | use |
 | horn-of-valhalla | Horn of Valhalla | paket |
 | horseshoes-of-speed | Horseshoes of Speed | passive |
 | horseshoes-of-a-zephyr | Horseshoes of a Zephyr | passive |
+| instant-fortress | Instant Fortress | paket |
 | ioun-stone | Ioun Stone | effects |
 | iron-bands | Iron Bands | use |
+| iron-flask | Iron Flask | spells |
 | javelin-of-lightning | Javelin of Lightning | onHit |
+| lantern-of-revealing | Lantern of Revealing | passive |
 | luck-blade | Luck Blade | effects, bonus |
 | mace-of-disruption | Mace of Disruption | passive, onHit |
 | mace-of-smiting | Mace of Smiting | bonus, onHit |
 | mace-of-terror | Mace of Terror | spells |
 | mantle-of-spell-resistance | Mantle of Spell Resistance | passive |
+| manual-of-bodily-health | Manual of Bodily Health | effects |
+| manual-of-gainful-exercise | Manual of Gainful Exercise | effects |
+| manual-of-quickness-of-action | Manual of Quickness of Action | effects |
 | mithral-armor | Mithral Armor | passive |
 | necklace-of-adaptation | Necklace of Adaptation | passive |
 | necklace-of-fireballs | Necklace of Fireballs | spells |
@@ -170,10 +198,14 @@ Uyum (attunement) gerektiren: 175 (en çok 3 eşya; fazlası savaşa girmez: `MA
 | oil-of-etherealness | Oil of Etherealness | use |
 | oil-of-sharpness | Oil of Sharpness | use |
 | oil-of-slipperiness | Oil of Slipperiness | use |
+| pearl-of-power | Pearl of Power | paket |
 | periapt-of-health | Periapt of Health | passive |
 | periapt-of-proof-against-poison | Periapt of Proof against Poison | passive |
 | periapt-of-wound-closure | Periapt of Wound Closure | passive |
+| pipes-of-haunting | Pipes of Haunting | paket |
+| pipes-of-the-sewers | Pipes of the Sewers | paket |
 | plate-armor-of-etherealness | Plate Armor of Etherealness | use |
+| potion-of-animal-friendship | Potion of Animal Friendship | spells |
 | potion-of-climbing | Potion of Climbing | use |
 | potion-of-cloud-giant-strength | Potion of Cloud Giant Strength | use |
 | potion-of-diminution | Potion of Diminution | use |
@@ -204,7 +236,11 @@ Uyum (attunement) gerektiren: 175 (en çok 3 eşya; fazlası savaşa girmez: `MA
 | potion-of-stone-giant-strength | Potion of Stone Giant Strength | use |
 | potion-of-storm-giant-strength | Potion of Storm Giant Strength | use |
 | potion-of-vitality | Potion of Vitality | use |
+| potion-of-water-breathing | Potion of Water Breathing | use |
 | quarterstaff-of-the-acrobat | Quarterstaff of the Acrobat | bonus, paket |
+| ring-of-animal-influence | Ring of Animal Influence | spells |
+| ring-of-djinni-summoning | Ring of Djinni Summoning | paket |
+| ring-of-elemental-command | Ring of Elemental Command | spells, paket |
 | ring-of-evasion | Ring of Evasion | passive |
 | ring-of-feather-falling | Ring of Feather Falling | passive |
 | ring-of-free-action | Ring of Free Action | passive |
@@ -226,9 +262,11 @@ Uyum (attunement) gerektiren: 175 (en çok 3 eşya; fazlası savaşa girmez: `MA
 | ring-of-resistance-slashing | Ring of Resistance (slashing) | passive |
 | ring-of-resistance-thunder | Ring of Resistance (thunder) | passive |
 | ring-of-shooting-stars | Ring of Shooting Stars | spells |
+| ring-of-spell-storing | Ring of Spell Storing | paket |
 | ring-of-spell-turning | Ring of Spell Turning | passive |
 | ring-of-swimming | Ring of Swimming | passive |
 | ring-of-telekinesis | Ring of Telekinesis | spells |
+| ring-of-three-wishes | Ring of Three Wishes | spells |
 | ring-of-warmth | Ring of Warmth | passive |
 | ring-of-water-walking | Ring of Water Walking | passive |
 | ring-of-the-ram | Ring of the Ram | use |
@@ -240,6 +278,7 @@ Uyum (attunement) gerektiren: 175 (en çok 3 eşya; fazlası savaşa girmez: `MA
 | rod-of-alertness | Rod of Alertness | passive |
 | rod-of-lordly-might | Rod of Lordly Might | bonus, paket |
 | rod-of-resurrection | Rod of Resurrection | spells |
+| rod-of-rulership | Rod of Rulership | paket |
 | rope-of-entanglement | Rope of Entanglement | use |
 | scarab-of-protection | Scarab of Protection | passive |
 | scimitar-of-speed | Scimitar of Speed | bonus, paket |
@@ -252,6 +291,7 @@ Uyum (attunement) gerektiren: 175 (en çok 3 eşya; fazlası savaşa girmez: `MA
 | slippers-of-spider-climbing | Slippers of Spider Climbing | passive |
 | spell-scroll | Spell Scroll | paket |
 | spellguard-shield | Spellguard Shield | passive |
+| sphere-of-annihilation | Sphere of Annihilation | paket |
 | staff-of-charming | Staff of Charming | spells |
 | staff-of-fire | Staff of Fire | passive, spells |
 | staff-of-frost | Staff of Frost | passive, spells |
@@ -263,13 +303,19 @@ Uyum (attunement) gerektiren: 175 (en çok 3 eşya; fazlası savaşa girmez: `MA
 | staff-of-the-magi | Staff of the Magi | passive, spells, bonus |
 | staff-of-the-python | Staff of the Python | paket |
 | staff-of-the-woodlands | Staff of the Woodlands | spells, bonus |
+| stone-of-controlling-earth-elementals | Stone of Controlling Earth Elementals | paket |
+| stone-of-good-luck | Stone of Good Luck (Luckstone) | effects, paket |
 | sun-blade | Sun Blade | passive, bonus, onHit |
 | sword-of-life-stealing | Sword of Life Stealing | onHit |
 | sword-of-sharpness | Sword of Sharpness | onHit |
 | sword-of-wounding | Sword of Wounding | onHit |
 | talisman-of-pure-good | Talisman of Pure Good | bonus, paket |
 | talisman-of-ultimate-evil | Talisman of Ultimate Evil | bonus, paket |
+| talisman-of-the-sphere | Talisman of the Sphere | paket |
 | thunderous-greatclub | Thunderous Greatclub | effects, onHit |
+| tome-of-clear-thought | Tome of Clear Thought | effects |
+| tome-of-leadership-and-influence | Tome of Leadership and Influence | effects |
+| tome-of-understanding | Tome of Understanding | effects |
 | trident-of-fish-command | Trident of Fish Command | spells |
 | vicious-weapon | Vicious Weapon | onHit |
 | vorpal-sword | Vorpal Sword | bonus, paket |
@@ -298,9 +344,8 @@ Uyum (attunement) gerektiren: 175 (en çok 3 eşya; fazlası savaşa girmez: `MA
 |---|---|---|
 | bag-of-holding | Bag of Holding | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
 | ammunition | Ammunition | cephane savaşta sayılır (silah verisi, 20 adet) |
-| arcane-focus | Arcane Focus | keşif/yolculuk eşyası (hikâye) |
+| arcane-focus | Arcane Focus | büyü odağı/bileşen kesesi: oyun büyülerin malzeme bileşenini izlemez, bu yüzden savaşta ayrı etkisi yok |
 | backpack | Backpack | kap/giysi/araç; savaşta mekanik karşılığı yok |
-| ball-bearings | Ball Bearings | Game Master nesne/yüzey aracıyla (yağ yüzeyi, tuzak); oyuncu envanteri savaşta kullanmaz |
 | barrel | Barrel | kap/giysi/araç; savaşta mekanik karşılığı yok |
 | basket | Basket | kap/giysi/araç; savaşta mekanik karşılığı yok |
 | bedroll | Bedroll | keşif/yolculuk eşyası (hikâye) |
@@ -311,36 +356,31 @@ Uyum (attunement) gerektiren: 175 (en çok 3 eşya; fazlası savaşa girmez: `MA
 | bottle-glass | Bottle, Glass | kap/giysi/araç; savaşta mekanik karşılığı yok |
 | bucket | Bucket | kap/giysi/araç; savaşta mekanik karşılığı yok |
 | burglars-pack | Burglar’s Pack | kap/giysi/araç; savaşta mekanik karşılığı yok |
-| caltrops | Caltrops | Game Master nesne/yüzey aracıyla (yağ yüzeyi, tuzak); oyuncu envanteri savaşta kullanmaz |
 | case-crossbow-bolt | Case, Crossbow Bolt | kap/giysi/araç; savaşta mekanik karşılığı yok |
 | case-map-or-scroll | Case, Map or Scroll | kap/giysi/araç; savaşta mekanik karşılığı yok |
-| chain | Chain | Game Master nesne/yüzey aracıyla (yağ yüzeyi, tuzak); oyuncu envanteri savaşta kullanmaz |
 | chest | Chest | kap/giysi/araç; savaşta mekanik karşılığı yok |
 | climbers-kit | Climber’s Kit | keşif/yolculuk eşyası (hikâye) |
 | clothes-fine | Clothes, Fine | kap/giysi/araç; savaşta mekanik karşılığı yok |
 | clothes-travelers | Clothes, Traveler’s | kap/giysi/araç; savaşta mekanik karşılığı yok |
-| component-pouch | Component Pouch | kap/giysi/araç; savaşta mekanik karşılığı yok |
+| component-pouch | Component Pouch | büyü odağı/bileşen kesesi: oyun büyülerin malzeme bileşenini izlemez, bu yüzden savaşta ayrı etkisi yok |
 | costume | Costume | kap/giysi/araç; savaşta mekanik karşılığı yok |
 | crowbar | Crowbar | keşif/yolculuk eşyası (hikâye) |
 | diplomats-pack | Diplomat’s Pack | kap/giysi/araç; savaşta mekanik karşılığı yok |
-| druidic-focus | Druidic Focus | keşif/yolculuk eşyası (hikâye) |
+| druidic-focus | Druidic Focus | büyü odağı/bileşen kesesi: oyun büyülerin malzeme bileşenini izlemez, bu yüzden savaşta ayrı etkisi yok |
 | dungeoneers-pack | Dungeoneer’s Pack | kap/giysi/araç; savaşta mekanik karşılığı yok |
 | entertainers-pack | Entertainer’s Pack | kap/giysi/araç; savaşta mekanik karşılığı yok |
 | explorers-pack | Explorer’s Pack | kap/giysi/araç; savaşta mekanik karşılığı yok |
 | flask | Flask | kap/giysi/araç; savaşta mekanik karşılığı yok |
 | grappling-hook | Grappling Hook | keşif/yolculuk eşyası (hikâye) |
-| holy-symbol | Holy Symbol | keşif/yolculuk eşyası (hikâye) |
-| hunting-trap | Hunting Trap | Game Master nesne/yüzey aracıyla (yağ yüzeyi, tuzak); oyuncu envanteri savaşta kullanmaz |
+| holy-symbol | Holy Symbol | büyü odağı/bileşen kesesi: oyun büyülerin malzeme bileşenini izlemez, bu yüzden savaşta ayrı etkisi yok |
 | ink | Ink | keşif/yolculuk eşyası (hikâye) |
 | ink-pen | Ink Pen | keşif/yolculuk eşyası (hikâye) |
 | jug | Jug | kap/giysi/araç; savaşta mekanik karşılığı yok |
 | ladder | Ladder | keşif/yolculuk eşyası (hikâye) |
 | lock | Lock | keşif/yolculuk eşyası (hikâye) |
 | magnifying-glass | Magnifying Glass | keşif/yolculuk eşyası (hikâye) |
-| manacles | Manacles | Game Master nesne/yüzey aracıyla (yağ yüzeyi, tuzak); oyuncu envanteri savaşta kullanmaz |
 | map | Map | keşif/yolculuk eşyası (hikâye) |
 | mirror | Mirror | keşif/yolculuk eşyası (hikâye) |
-| oil | Oil | Game Master nesne/yüzey aracıyla (yağ yüzeyi, tuzak); oyuncu envanteri savaşta kullanmaz |
 | paper | Paper | keşif/yolculuk eşyası (hikâye) |
 | parchment | Parchment | keşif/yolculuk eşyası (hikâye) |
 | perfume | Perfume | keşif/yolculuk eşyası (hikâye) |
@@ -352,7 +392,6 @@ Uyum (attunement) gerektiren: 175 (en çok 3 eşya; fazlası savaşa girmez: `MA
 | ram-portable | Ram, Portable | keşif/yolculuk eşyası (hikâye) |
 | rations | Rations | keşif/yolculuk eşyası (hikâye) |
 | robe | Robe | kap/giysi/araç; savaşta mekanik karşılığı yok |
-| rope | Rope | Game Master nesne/yüzey aracıyla (yağ yüzeyi, tuzak); oyuncu envanteri savaşta kullanmaz |
 | sack | Sack | kap/giysi/araç; savaşta mekanik karşılığı yok |
 | scholars-pack | Scholar’s Pack | kap/giysi/araç; savaşta mekanik karşılığı yok |
 | shovel | Shovel | keşif/yolculuk eşyası (hikâye) |
@@ -365,79 +404,40 @@ Uyum (attunement) gerektiren: 175 (en çok 3 eşya; fazlası savaşa girmez: `MA
 | vial | Vial | kap/giysi/araç; savaşta mekanik karşılığı yok |
 | waterskin | Waterskin | keşif/yolculuk eşyası (hikâye) |
 | amulet-of-proof-against-detection-and-location | Amulet of Proof against Detection and Location | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
-| amulet-of-the-planes | Amulet of the Planes | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
 | apparatus-of-the-crab | Apparatus of the Crab | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
 | bag-of-beans | Bag of Beans | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
 | bag-of-devouring | Bag of Devouring | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
 | bead-of-nourishment | Bead of Nourishment | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
-| bowl-of-commanding-water-elementals | Bowl of Commanding Water Elementals | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
-| brazier-of-commanding-fire-elementals | Brazier of Commanding Fire Elementals | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
-| candle-of-invocation | Candle of Invocation | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
-| censer-of-controlling-air-elementals | Censer of Controlling Air Elementals | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
 | chime-of-opening | Chime of Opening | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
 | crystal-ball | Crystal Ball | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
 | crystal-ball-of-mind-reading | Crystal Ball of Mind Reading | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
 | crystal-ball-of-telepathy | Crystal Ball of Telepathy | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
 | crystal-ball-of-true-seeing | Crystal Ball of True Seeing | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
-| cubic-gate | Cubic Gate | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
-| decanter-of-endless-water | Decanter of Endless Water | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
 | deck-of-illusions | Deck of Illusions | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
-| dimensional-shackles | Dimensional Shackles | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
-| dragon-orb | Dragon Orb | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
-| dust-of-dryness | Dust of Dryness | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
 | efficient-quiver | Efficient Quiver | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
-| efreeti-bottle | Efreeti Bottle | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
-| eversmoking-bottle | Eversmoking Bottle | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
 | eyes-of-minute-seeing | Eyes of Minute Seeing | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
 | folding-boat | Folding Boat | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
-| gem-of-seeing | Gem of Seeing | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
-| gloves-of-swimming-and-climbing | Gloves of Swimming and Climbing | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
 | gloves-of-thievery | Gloves of Thievery | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
 | handy-haversack | Handy Haversack | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
 | hat-of-disguise | Hat of Disguise | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
 | helm-of-comprehending-languages | Helm of Comprehending Languages | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
-| helm-of-telepathy | Helm of Telepathy | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
 | immovable-rod | Immovable Rod | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
-| instant-fortress | Instant Fortress | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
-| iron-flask | Iron Flask | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
-| lantern-of-revealing | Lantern of Revealing | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
-| manual-of-bodily-health | Manual of Bodily Health | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
-| manual-of-gainful-exercise | Manual of Gainful Exercise | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
 | manual-of-golems | Manual of Golems | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
-| manual-of-quickness-of-action | Manual of Quickness of Action | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
 | marvelous-pigments | Marvelous Pigments | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
 | medallion-of-thoughts | Medallion of Thoughts | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
 | mirror-of-life-trapping | Mirror of Life Trapping | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
 | mysterious-deck | Mysterious Deck | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
-| pearl-of-power | Pearl of Power | Pearl of Power: bir slot geri (savaş dışı ayin değil: bonus eylem — Game Master notu) |
 | philter-of-love | Philter of Love | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
-| pipes-of-haunting | Pipes of Haunting | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
-| pipes-of-the-sewers | Pipes of the Sewers | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
 | portable-hole | Portable Hole | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
-| potion-of-animal-friendship | Potion of Animal Friendship | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
 | potion-of-clairvoyance | Potion of Clairvoyance | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
 | potion-of-longevity | Potion of Longevity | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
 | potion-of-mind-reading | Potion of Mind Reading | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
-| potion-of-water-breathing | Potion of Water Breathing | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
-| ring-of-animal-influence | Ring of Animal Influence | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
-| ring-of-djinni-summoning | Ring of Djinni Summoning | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
-| ring-of-elemental-command | Ring of Elemental Command | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
-| ring-of-spell-storing | Ring of Spell Storing | dolduran büyücünün büyüleri; savaşta Game Master notu (büyü listesine eklenir) |
-| ring-of-three-wishes | Ring of Three Wishes | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
 | ring-of-x-ray-vision | Ring of X-ray Vision | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
 | robe-of-useful-items | Robe of Useful Items | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
-| rod-of-rulership | Rod of Rulership | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
 | rod-of-security | Rod of Security | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
 | rope-of-climbing | Rope of Climbing | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
 | sending-stones | Sending Stones | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
 | sovereign-glue | Sovereign Glue | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
-| sphere-of-annihilation | Sphere of Annihilation | Game Master nesnesi (2d10 × 4 force); oyuncu envanteri değil |
-| stone-of-controlling-earth-elementals | Stone of Controlling Earth Elementals | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
-| stone-of-good-luck | Stone of Good Luck (Luckstone) | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
-| talisman-of-the-sphere | Talisman of the Sphere | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
-| tome-of-clear-thought | Tome of Clear Thought | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
-| tome-of-leadership-and-influence | Tome of Leadership and Influence | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
-| tome-of-understanding | Tome of Understanding | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
 | universal-solvent | Universal Solvent | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
 | wand-of-magic-detection | Wand of Magic Detection | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
 | wand-of-secrets | Wand of Secrets | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |

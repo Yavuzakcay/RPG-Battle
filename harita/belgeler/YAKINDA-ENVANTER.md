@@ -10,13 +10,13 @@ savaş günlüğünde "ek etki uygulanmadı". **Kısmi** serbesttir (bir parças
 
 ## Özet
 
-Toplam kayıt: 447 · göstermelik **0** · kısmi 259 · hikâye 41 · savaş dışı 147
+Toplam kayıt: 401 · göstermelik **0** · kısmi 259 · hikâye 41 · savaş dışı 101
 
 | Kategori | göstermelik | kısmi | hikâye | savaş dışı |
 |---|---|---|---|---|
 | Alt sınıf özelliği | 0 | 10 | 38 | 0 |
 | Sınıf özelliği (SRD) | 0 | 2 | 1 | 0 |
-| Eşya (SRD / donanım) | 0 | 0 | 0 | 146 |
+| Eşya (SRD / donanım) | 0 | 0 | 0 | 100 |
 | Katalog eşyası özelliği | 0 | 229 | 2 | 0 |
 | Canavar saldırı eki | 0 | 18 | 0 | 0 |
 | Tür soyu eki | 0 | 0 | 0 | 1 |
@@ -289,7 +289,7 @@ Bir parçası çalışır; neden sütunu verideki nottur.
 | Canavar saldırı eki | shambling-mound | Engulf (`shambling-mound:Engulf`) | yığının altıgenine girme ve birlikte taşınma yok (sürükleme mevcut yakalama kuralıyla). |
 | Canavar saldırı eki | water-elemental | Whelm (`water-elemental:Whelm`) | boğulma 104'te (KARAR104 A3; su soluyan etkilenmez). |
 
-## Hikâye ve savaş dışı (188)
+## Hikâye ve savaş dışı (142)
 
 Göstermelik sayılmaz; kartta "Hikâye" ya da "Savaş dışı" yazar.
 
@@ -338,7 +338,6 @@ Göstermelik sayılmaz; kartta "Hikâye" ya da "Savaş dışı" yazar.
 | Eşya (SRD / donanım) | esya | Ammunition | savaş dışı |
 | Eşya (SRD / donanım) | esya | Arcane Focus | savaş dışı |
 | Eşya (SRD / donanım) | esya | Backpack | savaş dışı |
-| Eşya (SRD / donanım) | esya | Ball Bearings | savaş dışı |
 | Eşya (SRD / donanım) | esya | Barrel | savaş dışı |
 | Eşya (SRD / donanım) | esya | Basket | savaş dışı |
 | Eşya (SRD / donanım) | esya | Bedroll | savaş dışı |
@@ -349,10 +348,8 @@ Göstermelik sayılmaz; kartta "Hikâye" ya da "Savaş dışı" yazar.
 | Eşya (SRD / donanım) | esya | Bottle, Glass | savaş dışı |
 | Eşya (SRD / donanım) | esya | Bucket | savaş dışı |
 | Eşya (SRD / donanım) | esya | Burglar’s Pack | savaş dışı |
-| Eşya (SRD / donanım) | esya | Caltrops | savaş dışı |
 | Eşya (SRD / donanım) | esya | Case, Crossbow Bolt | savaş dışı |
 | Eşya (SRD / donanım) | esya | Case, Map or Scroll | savaş dışı |
-| Eşya (SRD / donanım) | esya | Chain | savaş dışı |
 | Eşya (SRD / donanım) | esya | Chest | savaş dışı |
 | Eşya (SRD / donanım) | esya | Climber’s Kit | savaş dışı |
 | Eşya (SRD / donanım) | esya | Clothes, Fine | savaş dışı |
@@ -368,17 +365,14 @@ Göstermelik sayılmaz; kartta "Hikâye" ya da "Savaş dışı" yazar.
 | Eşya (SRD / donanım) | esya | Flask | savaş dışı |
 | Eşya (SRD / donanım) | esya | Grappling Hook | savaş dışı |
 | Eşya (SRD / donanım) | esya | Holy Symbol | savaş dışı |
-| Eşya (SRD / donanım) | esya | Hunting Trap | savaş dışı |
 | Eşya (SRD / donanım) | esya | Ink | savaş dışı |
 | Eşya (SRD / donanım) | esya | Ink Pen | savaş dışı |
 | Eşya (SRD / donanım) | esya | Jug | savaş dışı |
 | Eşya (SRD / donanım) | esya | Ladder | savaş dışı |
 | Eşya (SRD / donanım) | esya | Lock | savaş dışı |
 | Eşya (SRD / donanım) | esya | Magnifying Glass | savaş dışı |
-| Eşya (SRD / donanım) | esya | Manacles | savaş dışı |
 | Eşya (SRD / donanım) | esya | Map | savaş dışı |
 | Eşya (SRD / donanım) | esya | Mirror | savaş dışı |
-| Eşya (SRD / donanım) | esya | Oil | savaş dışı |
 | Eşya (SRD / donanım) | esya | Paper | savaş dışı |
 | Eşya (SRD / donanım) | esya | Parchment | savaş dışı |
 | Eşya (SRD / donanım) | esya | Perfume | savaş dışı |
@@ -390,7 +384,6 @@ Göstermelik sayılmaz; kartta "Hikâye" ya da "Savaş dışı" yazar.
 | Eşya (SRD / donanım) | esya | Ram, Portable | savaş dışı |
 | Eşya (SRD / donanım) | esya | Rations | savaş dışı |
 | Eşya (SRD / donanım) | esya | Robe | savaş dışı |
-| Eşya (SRD / donanım) | esya | Rope | savaş dışı |
 | Eşya (SRD / donanım) | esya | Sack | savaş dışı |
 | Eşya (SRD / donanım) | esya | Scholar’s Pack | savaş dışı |
 | Eşya (SRD / donanım) | esya | Shovel | savaş dışı |
@@ -403,79 +396,40 @@ Göstermelik sayılmaz; kartta "Hikâye" ya da "Savaş dışı" yazar.
 | Eşya (SRD / donanım) | esya | Vial | savaş dışı |
 | Eşya (SRD / donanım) | esya | Waterskin | savaş dışı |
 | Eşya (SRD / donanım) | esya | Amulet of Proof against Detection and Location | savaş dışı |
-| Eşya (SRD / donanım) | esya | Amulet of the Planes | savaş dışı |
 | Eşya (SRD / donanım) | esya | Apparatus of the Crab | savaş dışı |
 | Eşya (SRD / donanım) | esya | Bag of Beans | savaş dışı |
 | Eşya (SRD / donanım) | esya | Bag of Devouring | savaş dışı |
 | Eşya (SRD / donanım) | esya | Bead of Nourishment | savaş dışı |
-| Eşya (SRD / donanım) | esya | Bowl of Commanding Water Elementals | savaş dışı |
-| Eşya (SRD / donanım) | esya | Brazier of Commanding Fire Elementals | savaş dışı |
-| Eşya (SRD / donanım) | esya | Candle of Invocation | savaş dışı |
-| Eşya (SRD / donanım) | esya | Censer of Controlling Air Elementals | savaş dışı |
 | Eşya (SRD / donanım) | esya | Chime of Opening | savaş dışı |
 | Eşya (SRD / donanım) | esya | Crystal Ball | savaş dışı |
 | Eşya (SRD / donanım) | esya | Crystal Ball of Mind Reading | savaş dışı |
 | Eşya (SRD / donanım) | esya | Crystal Ball of Telepathy | savaş dışı |
 | Eşya (SRD / donanım) | esya | Crystal Ball of True Seeing | savaş dışı |
-| Eşya (SRD / donanım) | esya | Cubic Gate | savaş dışı |
-| Eşya (SRD / donanım) | esya | Decanter of Endless Water | savaş dışı |
 | Eşya (SRD / donanım) | esya | Deck of Illusions | savaş dışı |
-| Eşya (SRD / donanım) | esya | Dimensional Shackles | savaş dışı |
-| Eşya (SRD / donanım) | esya | Dragon Orb | savaş dışı |
-| Eşya (SRD / donanım) | esya | Dust of Dryness | savaş dışı |
 | Eşya (SRD / donanım) | esya | Efficient Quiver | savaş dışı |
-| Eşya (SRD / donanım) | esya | Efreeti Bottle | savaş dışı |
-| Eşya (SRD / donanım) | esya | Eversmoking Bottle | savaş dışı |
 | Eşya (SRD / donanım) | esya | Eyes of Minute Seeing | savaş dışı |
 | Eşya (SRD / donanım) | esya | Folding Boat | savaş dışı |
-| Eşya (SRD / donanım) | esya | Gem of Seeing | savaş dışı |
-| Eşya (SRD / donanım) | esya | Gloves of Swimming and Climbing | savaş dışı |
 | Eşya (SRD / donanım) | esya | Gloves of Thievery | savaş dışı |
 | Eşya (SRD / donanım) | esya | Handy Haversack | savaş dışı |
 | Eşya (SRD / donanım) | esya | Hat of Disguise | savaş dışı |
 | Eşya (SRD / donanım) | esya | Helm of Comprehending Languages | savaş dışı |
-| Eşya (SRD / donanım) | esya | Helm of Telepathy | savaş dışı |
 | Eşya (SRD / donanım) | esya | Immovable Rod | savaş dışı |
-| Eşya (SRD / donanım) | esya | Instant Fortress | savaş dışı |
-| Eşya (SRD / donanım) | esya | Iron Flask | savaş dışı |
-| Eşya (SRD / donanım) | esya | Lantern of Revealing | savaş dışı |
-| Eşya (SRD / donanım) | esya | Manual of Bodily Health | savaş dışı |
-| Eşya (SRD / donanım) | esya | Manual of Gainful Exercise | savaş dışı |
 | Eşya (SRD / donanım) | esya | Manual of Golems | savaş dışı |
-| Eşya (SRD / donanım) | esya | Manual of Quickness of Action | savaş dışı |
 | Eşya (SRD / donanım) | esya | Marvelous Pigments | savaş dışı |
 | Eşya (SRD / donanım) | esya | Medallion of Thoughts | savaş dışı |
 | Eşya (SRD / donanım) | esya | Mirror of Life Trapping | savaş dışı |
 | Eşya (SRD / donanım) | esya | Mysterious Deck | savaş dışı |
-| Eşya (SRD / donanım) | esya | Pearl of Power | savaş dışı |
 | Eşya (SRD / donanım) | esya | Philter of Love | savaş dışı |
-| Eşya (SRD / donanım) | esya | Pipes of Haunting | savaş dışı |
-| Eşya (SRD / donanım) | esya | Pipes of the Sewers | savaş dışı |
 | Eşya (SRD / donanım) | esya | Portable Hole | savaş dışı |
-| Eşya (SRD / donanım) | esya | Potion of Animal Friendship | savaş dışı |
 | Eşya (SRD / donanım) | esya | Potion of Clairvoyance | savaş dışı |
 | Eşya (SRD / donanım) | esya | Potion of Longevity | savaş dışı |
 | Eşya (SRD / donanım) | esya | Potion of Mind Reading | savaş dışı |
-| Eşya (SRD / donanım) | esya | Potion of Water Breathing | savaş dışı |
-| Eşya (SRD / donanım) | esya | Ring of Animal Influence | savaş dışı |
-| Eşya (SRD / donanım) | esya | Ring of Djinni Summoning | savaş dışı |
-| Eşya (SRD / donanım) | esya | Ring of Elemental Command | savaş dışı |
-| Eşya (SRD / donanım) | esya | Ring of Spell Storing | savaş dışı |
-| Eşya (SRD / donanım) | esya | Ring of Three Wishes | savaş dışı |
 | Eşya (SRD / donanım) | esya | Ring of X-ray Vision | savaş dışı |
 | Eşya (SRD / donanım) | esya | Robe of Useful Items | savaş dışı |
-| Eşya (SRD / donanım) | esya | Rod of Rulership | savaş dışı |
 | Eşya (SRD / donanım) | esya | Rod of Security | savaş dışı |
 | Eşya (SRD / donanım) | esya | Rope of Climbing | savaş dışı |
 | Eşya (SRD / donanım) | esya | Sending Stones | savaş dışı |
 | Eşya (SRD / donanım) | esya | Sovereign Glue | savaş dışı |
-| Eşya (SRD / donanım) | esya | Sphere of Annihilation | savaş dışı |
-| Eşya (SRD / donanım) | esya | Stone of Controlling Earth Elementals | savaş dışı |
-| Eşya (SRD / donanım) | esya | Stone of Good Luck (Luckstone) | savaş dışı |
-| Eşya (SRD / donanım) | esya | Talisman of the Sphere | savaş dışı |
-| Eşya (SRD / donanım) | esya | Tome of Clear Thought | savaş dışı |
-| Eşya (SRD / donanım) | esya | Tome of Leadership and Influence | savaş dışı |
-| Eşya (SRD / donanım) | esya | Tome of Understanding | savaş dışı |
 | Eşya (SRD / donanım) | esya | Universal Solvent | savaş dışı |
 | Eşya (SRD / donanım) | esya | Wand of Magic Detection | savaş dışı |
 | Eşya (SRD / donanım) | esya | Wand of Secrets | savaş dışı |

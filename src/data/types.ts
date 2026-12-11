@@ -1026,6 +1026,8 @@ export interface ItemEffects {
   setAbility?: Partial<Record<Ability, number>>;
   /** Görev YAKINDA-SIFIR Tur 4: skora ek (en çok 20; Yıldız Taşı Tacı INT +2, Gümüş Gözyaşı Maskesi CHA +2). */
   addAbility?: Partial<Record<Ability, number>>;
+  /** Görev YAKINDA-SIFIR Tur 6: `addAbility` tavanı (yoksa 20; SRD kitapları "en çok skor da 2 artar": 22). */
+  addAbilityMax?: number;
   /** Kuyruk 19: Armor +N (zırh giyiliyken) ve Shield +N (kalkan taşınırken). */
   armorAcBonus?: number;
   shieldAcBonus?: number;

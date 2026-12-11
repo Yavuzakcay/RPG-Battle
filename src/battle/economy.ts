@@ -93,7 +93,9 @@ export function freeCastResource(actor: Combatant, spellName: string, slotLevel?
   // Kuyruk 19: Wild Companion: Find Familiar'ı Wild Shape kullanımı harcayarak (oyuncu isteği; ritüel denetimi economy'de).
   if (forced && spellName === 'Find Familiar' && actor.traits?.includes('wild-companion') && resourceLeft(actor, 'wildShape') > 0) return 'wildShape';
   const id = freeSpellResource(spellName, actor.resources, actor.freeSpells);
-  if (!id || resourceLeft(actor, id) <= 0) return null;
+  // Görev YAKINDA-SIFIR Tur 6 (136+): eşya büyüsünün yük bedeli (`itemSpellCost`; 0 bedelli büyü yük bitse de yapılır).
+  const need = actor.itemSpellCost?.[spellName] ?? 1;
+  if (!id || (need > 0 && resourceLeft(actor, id) < need)) return null;
   // Kuyruk 43b: oyuncu isteğiyle (`cast_spell.free`) yalnızca listeli kaynak (Divine Intervention), slot kalmış olsa da.
   if (forced) return resourceDef(id)?.freeSpellList ? id : null;
   // Kuyruk 41b: son çare kaynağı (Divine Intervention) yalnızca büyünün seviyesinde ya da üstünde slot kalmadıysa.
