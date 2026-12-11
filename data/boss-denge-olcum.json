@@ -494,6 +494,20 @@
     "tarih": "2026-12-11"
    }
   },
+  "copper-dragon-wyrmling": {
+   "normal": {
+    "yuzde": 71,
+    "tohum": 100,
+    "imza": "k29-dag-kayalik|3|{\"copper-dragon-wyrmling\":7}|null|",
+    "tarih": "2026-12-11"
+   },
+   "kolay": {
+    "yuzde": 83,
+    "tohum": 100,
+    "imza": "k29-dag-kayalik|3|{\"copper-dragon-wyrmling\":7}|{\"geciciCan\":4}|",
+    "tarih": "2026-12-11"
+   }
+  },
   "young-copper-dragon": {
    "normal": {
     "yuzde": 69,

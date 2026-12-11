@@ -1525,13 +1525,13 @@
     {
       "id": "copper-dragon-wyrmling",
       "ad": "Bakır ejderha (Yavru, SRD)",
-      "senaryo": "k29-dag-karakol",
+      "senaryo": "k29-dag-kayalik",
       "seviye": 3,
       "normal": {
-        "copper-dragon-wyrmling": 6
+        "copper-dragon-wyrmling": 7
       },
       "kolay": {
-        "copper-dragon-wyrmling": 6
+        "copper-dragon-wyrmling": 7
       },
       "element": "acid",
       "aile": "copper",
