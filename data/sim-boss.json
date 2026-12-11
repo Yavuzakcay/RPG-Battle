@@ -1351,7 +1351,8 @@
       "seviye": 20,
       "normal": {
         "ancient-white-dragon": 1,
-        "adult-white-dragon": 2
+        "adult-white-dragon": 1,
+        "young-white-dragon": 3
       },
       "kolay": {
         "ancient-white-dragon": 1,
