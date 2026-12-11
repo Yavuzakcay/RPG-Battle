@@ -49,6 +49,12 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
     gizlenmişin yeri bilinir (`imza122.ts` `webSenseKnows`, `registerKnowsWhere`; görünmezliğin dezavantajı sürer); Incapacitated
     iken sezmez. Yalnız Ağın Sezgisi (genel Tremorsense'e dokunulmadı: bütün canavarların dengesini değiştirirdi).
   - 136 ve altı aynen (`yeniImza.test.ts` 136 testleri, `temizlikB.test.ts` 136 kolları). Testler `src/battle/temizlikB.test.ts`.
+- **Aşama E — "Yakında" etiketi (yalnız arayüz metni, mantık aynı):** Serüven haritasındaki içi olmayan yerleşim düğümü "Yakında"
+  yerine "Kapıları kapalı" (EN "Gates closed"), düğüm paneli hikâye diliyle ("Kapılar sürgülü… yol buradan geçer"), Game Master
+  notu geliştirme dilinden arındı ("bu yerleşimin içi yok; parti yalnız yoldan geçer"); şehir görünümünde açılmayan bina "Kepenkler
+  kapalı" (EN "Shutters closed"). Kilit testi (`gostermelikYok.test.ts`) metin dosyalarında tırnak içi "Yakında"/"Coming soon"
+  etiketini ve geliştirme dili yer tutucusunu ("henüz hazır değil", "sonraki görevde dolacak", "Kuyruk N'te dolacak") reddeder.
+  İçe aktarılan paketin "N özellik çalışmıyor"/"Deneysel" uyarısına dokunulmadı.
 - **Aşama D — taktik katalog kısmileri (kural sürümü 137; veri `paket.s137`, üretici `scripts/temizlik_esya.py`, `python
   scripts/yakinda-esya.py` yazar):** 211 katalog kısmisinden notu alan/şekil ya da hedefleme sadeleştirmesi söyleyenler ayrıldı
   (envanter bölümü "Katalog alan/şekil ve hedefleme sadeleştirmeleri"); taktik kararı değiştiren 22'si düzeltildi: 19'u tam (katalog

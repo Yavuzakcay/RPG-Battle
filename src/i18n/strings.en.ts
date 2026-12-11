@@ -1395,7 +1395,7 @@ export const en: Strings = {
     },
     city: {
       title: (n: string) => `${n}: city view`, hint: 'Tap a building.', close: 'Close', goMap: (m: string) => `Go to map: ${m}`,
-      soon: 'Coming soon', soonInfo: 'This building is not ready yet (no equipment buying, equipping or spell scroll inventory).',
+      soon: 'Shutters closed', soonInfo: 'The shutters are down; nobody is answering the door today. Try another building.',
       npc: (ad: string) => `${ad}: "Welcome, traveller. Not much to talk about here yet."`,
       heal: 'Temple: rest and recover (long rest)', mapLocked: 'Reach this map on foot through a door first.',
     },
@@ -1423,7 +1423,7 @@ export const en: Strings = {
     prisonReturned: 'Confiscated goods recovered.', prisonAlarm: (n: number) => (n > 0 ? `Alarm level ${n}: guards reinforced.` : 'No alarm: quiet progress.'),
     collarOn: 'Spell-suppressing collar', collarHelp: 'No spellcasting; class features work. The key is in the warden\'s tower, or the White City temple removes it.',
     hubTemple: 'Temple', collarPay: (n: number) => `Remove the collar (${n} gold)`, collarServe: 'Serve the temple (collar removed, time passes)',
-    crimeJob: 'the job', crimeRaid: 'guard raid', crimeStart: 'Start the job', crimeResist: 'Resist the raid', crimeSurrender: 'Surrender', soon: 'Coming soon', soonNote: 'Settlement: no battle map yet (filled in a later task). The road passes through.', soonGm: 'Game Master note: the settlement card arrives in Queue 34.',
+    crimeJob: 'the job', crimeRaid: 'guard raid', crimeStart: 'Start the job', crimeResist: 'Resist the raid', crimeSurrender: 'Surrender', soon: 'Gates closed', soonNote: 'The gates are barred and no sound comes from behind the walls. Travellers rest outside and move on; the road passes through.', soonGm: 'Game Master note: this settlement has no interior; the party only passes along the road (the gate does not open).',
     riverFind: (dc: number) => `Search for the underground river (Survival or Nature, DC ${dc})`, riverGo: 'Go down the underground river', riverRest: 'A long rest is needed before trying again.', riverDays: (n: number) => `(${n} days)`, secretPass: 'Secret passage',
     riverBack: 'The river path is closed this way (finish the Swamp first).',
     menu: 'Adventure', menuDesc: 'Travel the continent east to west page by page; fight at nodes with a lasting party. No Game Master needed.',

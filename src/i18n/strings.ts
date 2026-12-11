@@ -697,7 +697,7 @@ const tr = {
     },
     city: {
       title: (n: string) => `${n}: şehir görünümü`, hint: 'Bir binaya dokun.', close: 'Kapat', goMap: (m: string) => `Haritaya git: ${m}`,
-      soon: 'Yakında', soonInfo: 'Bu bina henüz hazır değil (ekipman satın alma, kuşanma ve büyü rulosu envanteri yok).',
+      soon: 'Kepenkler kapalı', soonInfo: 'Kepenkler indirilmiş; bugün kimse kapıyı açmıyor. Başka bir binaya uğra.',
       npc: (ad: string) => `${ad}: «Hoş geldin, yolcu. Burada şimdilik konuşacak pek bir şey yok.»`,
       heal: 'Tapınak: dinlen ve iyileş (uzun dinlenme)', mapLocked: 'Bu haritaya önce kapıdan yürüyerek ulaşılmalı.',
     },
@@ -725,7 +725,7 @@ const tr = {
     prisonReturned: 'Emanet geri alındı.', prisonAlarm: (n: number) => (n > 0 ? `Alarm düzeyi ${n}: nöbetçiler takviyeli.` : 'Alarm yok: sessiz ilerleme.'),
     collarOn: 'Büyü bastırıcı tasma', collarHelp: 'Büyü yapılamaz; sınıf özellikleri çalışır. Anahtarı müdür kulesinde ya da Beyaz Şehir tapınağında çıkar.',
     hubTemple: 'Tapınak', collarPay: (n: number) => `Tasmayı çıkar (${n} altın)`, collarServe: 'Tapınağa hizmet et (tasma çıkar, zaman geçer)',
-    crimeJob: 'iş', crimeRaid: 'muhafız baskını', crimeStart: 'İşe başla', crimeResist: 'Baskına karşı koy', crimeSurrender: 'Teslim ol', soon: 'Yakında', soonNote: 'Yerleşim: savaş haritası henüz yok (sonraki görevde dolacak). Yol buradan geçer.', soonGm: 'Game Master notu: yerleşim kartı Kuyruk 34’te dolacak.',
+    crimeJob: 'iş', crimeRaid: 'muhafız baskını', crimeStart: 'İşe başla', crimeResist: 'Baskına karşı koy', crimeSurrender: 'Teslim ol', soon: 'Kapıları kapalı', soonNote: 'Kapılar sürgülü, surların ardından ses gelmiyor. Yolcular sur dışında soluklanıp yollarına devam ediyor; yol buradan geçer.', soonGm: 'Game Master notu: bu yerleşimin içi yok; parti yalnız yoldan geçer (kapı açılmaz).',
     riverFind: (dc: number) => `Yeraltı nehri girişini ara (Hayatta Kalma ya da Doğa, DC ${dc})`, riverGo: 'Yeraltı nehrine in', riverRest: 'Yeniden denemek için uzun dinlenme gerekir.', riverDays: (n: number) => `(${n} gün)`, secretPass: 'Gizli geçit',
     riverBack: 'Nehir yolu bu yönde kapalı (önce Bataklık).',
     menu: 'Serüven', menuDesc: 'Kıtayı doğudan batıya sayfa sayfa gez; düğümlerde savaş, parti durumu kalıcı. Game Master gerekmez.',

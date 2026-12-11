@@ -73,6 +73,10 @@ describe('YAKINDA-SIFIR kilit: göstermelik özellik yok', () => {
         expect(src.includes(key), `${ad}: ${key}`).toBe(false);
       }
       expect(/Yakında oyuna|henüz oyunda (yok|çalışmıyor)|Coming to the game|not (yet )?(working )?in the game yet/.test(src), `${ad}: "yakında" metni`).toBe(false);
+      // Görev TEMIZLIK-DND E: Serüven/yerleşim yer tutucuları hikâye dilinde ("Kapıları kapalı"); geliştirme dili ve "Yakında" etiketi yok.
+      // (İçe aktarılan paketin "N özellik çalışmıyor"/"Deneysel" uyarısı kullanıcının paketi içindir, bu taramaya girmez.)
+      expect(/['"`]\s*(Yakında|Coming soon)\s*['"`]/.test(src), `${ad}: "Yakında" etiketi`).toBe(false);
+      expect(/henüz hazır değil|sonraki görevde dolacak|Kuyruk \d+[’']?(te|ta|de|da) dolacak|not ready yet|filled in a later task|arrives in Queue/.test(src), `${ad}: geliştirme dili yer tutucu`).toBe(false);
     }
   });
 
