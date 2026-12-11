@@ -1823,6 +1823,16 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
       return withCombatant(state, event.actorId, { rouseTurn: event.turn, rouseHit: event.success });
     case 'hp_pool_created': case 'hp_pool_synced':
       return applyPoolEvent(state, event);
+    case 'imza_kurulum': {
+      const c = state.combatants[event.actorId];
+      let st = c ? withCombatant(state, c.id, { ...(event.hidden ? { hidden: event.hidden } : {}), ...(event.ac !== undefined ? { ac: event.ac } : {}),
+        ...(event.attacks ? { attacks: event.attacks } : {}) }) : state;
+      if (event.objects?.length && st.map) {
+        const lock = new Map(event.objects.map((o) => [o.objectId, o.lockDc]));
+        st = { ...st, map: { ...st.map, objects: (st.map.objects ?? []).map((o) => (lock.has(o.id) ? { ...o, state: 'locked' as const, lockDc: lock.get(o.id) } : o)) } };
+      }
+      return st;
+    }
   }
 }
 

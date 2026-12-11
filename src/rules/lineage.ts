@@ -56,11 +56,11 @@ export const lineageName = (l: Lineage, lang: 'tr' | 'en'): string => l.ad?.[lan
 export const lineageSummary = (l: Lineage, lang: 'tr' | 'en'): string => l.summary[lang] ?? l.summary.tr;
 
 /** Kartta ve özette gösterilen soy yeteneği: "Drow: Faerie Fire"; oyunda olmayan ya da kısmi olanın notu ipucunda. */
-export interface LineageAbility { label: string; status: 'ok' | 'partial' | 'none' | 'off'; note?: string }
+export interface LineageAbility { label: string; status: 'ok' | 'partial' | 'off'; note?: string }
 
 /**
  * Seçili soyun karakterin bu seviyesinde verdiği yetenekler (büyüler, Giant Ancestry, oyunda olmayan özellikler).
- * Büyünün oyundaki durumu büyü verisinden: savaş dışı ya da desteklenmeyen büyü `none`, yaklaşık olan `partial`.
+ * Büyünün oyundaki durumu büyü verisinden: savaş dışı büyü `off`, yaklaşık olan `partial`.
  */
 export function lineageAbilities(sheet: LineageSheet & Pick<CharacterSheet, 'level'> & { featureChoices?: Record<string, string> }, lang: 'tr' | 'en', notes: LineageNotes): LineageAbility[] {
   const l = lineageOf(sheet);
@@ -69,9 +69,10 @@ export function lineageAbilities(sheet: LineageSheet & Pick<CharacterSheet, 'lev
   const names = lineageSpells(sheet);
   for (const name of names) {
     const m = spells.find((x) => x.name === name)?.mechanics;
-    // Görev YAKINDA-SIFIR: savaş dışı büyü `off` (göstermelik değil; ipucu "savaş dışı").
-    const status = !m || m.unsupported ? 'none' : m.offCombat ? 'off' : m.approx ? 'partial' : 'ok';
-    const note = !m || m.unsupported ? notes.notInGame : m.offCombat ? notes.offCombat : m.approx;
+    // Görev YAKINDA-SIFIR: savaş dışı büyü `off` (göstermelik değil; ipucu "savaş dışı"). Oyunda olmayan büyü kalmadı
+    // (kilit testi `src/data/gostermelikYok.test.ts`).
+    const status = m?.offCombat ? 'off' : m?.approx ? 'partial' : 'ok';
+    const note = m?.offCombat ? notes.offCombat : m?.approx;
     out.push({ label: `${l.name}: ${name}`, status, ...(note ? { note } : {}) });
   }
   if (l.giant) {
@@ -84,7 +85,6 @@ export function lineageAbilities(sheet: LineageSheet & Pick<CharacterSheet, 'lev
 
 /** Durum notları (ekran metinlerinden; kural modülü dil dosyasını içe aktarmaz). */
 export interface LineageNotes {
-  notInGame: string;
   offCombat: string;
   giant: Record<NonNullable<Lineage['giant']>, { status: 'ok' | 'partial'; note?: string }>;
 }

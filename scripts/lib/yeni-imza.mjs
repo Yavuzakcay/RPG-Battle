@@ -7,8 +7,8 @@
 //    daha düşük); Multiattack'ın yerine kullanılır, tur ortalaması eğride kalır.
 //  - Menzilli tek saldırı (kütük, kaya, çapa): taban vuruş hasarı (Multiattack'a girmez, `repeat: 0`).
 //  - Kurtarma DC'si `taban.dc`.
-// Motor kodu değişmez: alanlar mevcut veri kancalarına yazılır (Monster kaydı, `riders`, `data/katalog-gucler.json` (109+),
-// `data/canavar-yetenekleri.json`, `data/monster-reactions.json`, `data/efsanevi.json`). Karşılığı olmayan parça `planli`.
+// Alanlar mevcut veri kancalarına yazılır (Monster kaydı, `riders`, `data/katalog-gucler.json` (109+),
+// `data/canavar-yetenekleri.json`, `data/monster-reactions.json`, `data/efsanevi.json`); özel kurallar `mek` (136+, `yeniImza.ts`).
 //
 // Alanlar (hepsi isteğe bağlı):
 //   direnc / bagisik / zayif: hasar türleri.   durum: durum bağışıklıkları.   duyu: { blindsight, tremorsense } (ft).
@@ -18,7 +18,11 @@
 //   yeni: yeni saldırılar: { ad, tr, kind: 'save' | 'menzil', ... } (aşağıdaki `kurtarma` ve `menzilli` biçimi).
 //   yetenek: canavar-yetenekleri kaydı { abilities, passive }.   guc: katalog-gucler kaydı (K109Monster).   tepki: monster-reactions listesi.
 //   faz2: Faz2Block.   efsanevi: efsanevi eylemler (varsayılan ana saldırı eyleminin yerine).
-//   calisan: Dungeondex'e ek özellik satırları [tur, ad, tr, en].   planli: [[ad, tr, en, neden]] (Dungeondex'te "(planlı)").
+//   calisan: Dungeondex'e ek özellik satırları [tur, ad, tr, en].
+//   mek: Görev YAKINDA-SIFIR Tur 7 (kural sürümü 136): imza özel kuralları (`src/battle/yeniImzaCore.ts` `YeniOzel`); `data/katalog-gucler.json`
+//        `canavarlar.<id>.ozel.yeni`'ye yazılır. ozel: Monster `ozel` (Relentless; `surum`). boluk: Bölük (faz 2'de saldırı sayısı yarıya).
+//   kismi: { <özellik adı>: neden } — yaklaşık uygulanan imza özelliği (envanter `kismi`, bitiş raporu; `canavarlar-yeni.json` `kismi`).
+//   planli: KALDIRILDI (Tur 7): her özellik çalışır; yeni "planlı" satırı yazılmaz (`src/data/gostermelikYok.test.ts` reddeder).
 
 const D = (x) => x; // okunabilirlik
 
@@ -35,8 +39,8 @@ export const IMZA = {
     yetenek: (T) => ({ abilities: [{ id: 'terrifying-glare', en: 'Terrifying Glare', tr: 'Korkutan Bakış', cost: 'action', kind: 'save', save: 'wis', dc: T.dc, rangeFt: 30, conditions: ['Frightened'], noHalf: true }] }),
     calisan: [['action', 'Terrifying Glare', 'Gördüğü 30 ft içindeki bir yaratık WIS kurtarma zarı atar; kaybeden bir sonraki turunun sonuna dek Frightened olur.',
       'One creature it can see within 30 feet makes a Wisdom saving throw. On a failure, it has the Frightened condition until the end of its next turn.']],
-    planli: [['False Appearance', 'Hareketsizken sıradan bir korkuluktan ayırt edilmez.', 'While motionless, it is indistinguishable from an ordinary scarecrow.',
-      'Kılık: jeton fark edilene dek başka görselle gösterilemiyor (D15)']],
+    mek: (T) => ({ kilik: { dc: T.dc } }),
+    calisanEk: (T) => [kilik(T, 'sıradan bir korkuluktan', 'an ordinary scarecrow')],
   },
   yeti: {
     bagisik: ['cold'], zayif: ['fire'],
@@ -45,8 +49,8 @@ export const IMZA = {
       kosul: [{ condition: 'Paralyzed', end: 'turnEnd', rounds: 1, saveEnds: true, maxRounds: 1 }], half: false }],
     calisan: [['action', 'Chilling Gaze (Recharge 6)', '30 ft konideki düşmanlar CON kurtarma zarı atar; kaybeden soğuk hasar alır ve Paralyzed olur, tur sonunda yeniden kurtarma zarı atar.',
       'Each foe in a 30-foot Cone makes a Constitution saving throw. On a failure, it takes Cold damage and has the Paralyzed condition, repeating the save at the end of its turn.']],
-    planli: [['Snow Camouflage', 'Karda Gizlen kontrollerinde avantajlıdır.', 'It has Advantage on Stealth checks made to hide in snow.',
-      'Zemine bağlı Gizlen avantajı için canavar verisinde alan yok (küçük kod)']],
+    mek: { kamuflaj: { ad: 'Snow Camouflage', zemin: 'snow' } },
+    calisanEk: [['trait', 'Snow Camouflage', 'Karda ya da buzda Gizlen (Stealth) kontrollerinde avantajlıdır.', 'It has Advantage on Stealth checks made to hide while standing on snow or ice.']],
   },
   'quill-pard': {
     pack: true,
@@ -61,7 +65,8 @@ export const IMZA = {
     zayif: ['bludgeoning'], ...UNDEAD,
     saldiri: { Tail: { rider: { grapple: { restrained: true } } } },
     calisan: [['trait', 'Constrict', 'Kuyruk isabeti hedefi yakalar (kaçış DC\'li); kavrama sürerken hedef Restrained olur.', 'A Tail hit grapples the target (escape DC); while grappled, the target has the Restrained condition.']],
-    planli: [['False Appearance', 'Hareketsizken kemik yığınından ayırt edilmez.', 'While motionless, it is indistinguishable from a pile of bones.', 'Kılık (D15)']],
+    mek: (T) => ({ kilik: { dc: T.dc } }),
+    calisanEk: (T) => [kilik(T, 'bir kemik yığınından', 'a pile of bones')],
   },
   'bukrek-yavrusu': {
     duyu: { tremorsense: 60, blindsight: 30 }, durum: ['Blinded'],
@@ -100,12 +105,13 @@ export const IMZA = {
   },
   'cursed-gladiator': {
     durum: uniq(['Blinded', ...LANETLI_DURUM]), duyu: { blindsight: 30 },
-    saldiri: { Stocks: { rider: { charge: { feet: 20, extraFrac: 0.3, prone: true, save: 'str' } } } },
+    saldiri: { Stocks: { rider: { charge: { feet: 20, extraFrac: 0.3, prone: true, save: 'str' } }, a2: { push: { mode: 'push', ft: 10, charge: 20 }, tur: 'itme' } } },
+    mek: { bagliSilah: true },
     calisan: [['trait', 'Battering Ram', 'En az 20 ft düz koşup Boyunduruk ile vurursa ek hasar verir; hedef STR kurtarma zarında kaybederse Prone olur.',
       'If it moves at least 20 feet straight toward a target and hits with its Stocks, it deals extra damage and the target must succeed on a Strength saving throw or have the Prone condition.'],
       ['trait', 'Blind Helm', '30 ft Blindsight; Blinded durumuna bağışıktır.', 'Blindsight 30 ft; immune to the Blinded condition.']],
-    planli: [['Battering Ram: Push', 'Hücumda hedefi 10 ft iter.', 'The charge pushes the target 10 feet.', 'Hücum ekinde itme alanı yok (küçük kod)'],
-      ['Bound Weapon', 'Silahı elinden düşürülemez.', 'Its weapon can\'t be disarmed.', 'Canavarda silah düşürme bağışıklığı alanı yok (küçük kod)']],
+    calisanEk: [['trait', 'Battering Ram: Push', 'En az 20 ft düz koşup Boyunduruk ile vurursa hedefi 10 ft geri iter.', 'If it moved at least 20 feet straight toward the target, a Stocks hit pushes the target 10 feet away.'],
+      ['trait', 'Bound Weapon', 'Silahı eline zincirlidir: silahını bırakma etkisi (Command "Drop", Suggestion) saldırısını durdurmaz.', 'Its weapon is chained to its hand: effects that make it drop its weapon don\'t stop its attacks.']],
   },
   'cursed-king': {
     direnc: ['necrotic'], durum: uniq(['Poisoned', 'Frightened', 'Exhaustion', ...LANETLI_DURUM]),
@@ -120,12 +126,13 @@ export const IMZA = {
   },
   'cursed-oathbreaker': {
     durum: uniq(['Frightened', 'Poisoned', 'Exhaustion', ...LANETLI_DURUM]), ...{ bagisik: ['poison'] },
-    saldiri: { Longsword: { ek: { tur: 'necrotic', pay: 0.3, yuz: 8 }, rider: { charge: { feet: 20, extraFrac: 0.3, prone: true, save: 'str' } } } },
+    saldiri: { Longsword: { ek: { tur: 'necrotic', pay: 0.3, yuz: 8 }, rider: { charge: { feet: 20, extraFrac: 0.3, prone: true, save: 'str' } } },
+      Hooves: { rider: { yerde: { extraFrac: 0.3 } } } },
     yetenek: (T) => ({ passive: { auras: [{ name: 'Aura of Dread', radiusFt: 10, save: 'wis', dc: T.dc, conditions: ['Frightened'], on: ['start'], targets: 'enemies' }] } }),
     calisan: [['trait', 'Trampling Charge', 'En az 20 ft düz koşup Uzun Kılıç ile vurursa ek hasar verir; hedef STR kurtarma zarında kaybederse Prone olur.',
       'If it moves at least 20 feet straight toward a target and hits with its Longsword, it deals extra damage and the target must succeed on a Strength saving throw or have the Prone condition.'],
       ['trait', 'Aura of Dread', '10 ft içinde turuna başlayan düşman WIS kurtarma zarı atar; kaybeden Frightened olur.', 'A foe that starts its turn within 10 feet makes a Wisdom saving throw or has the Frightened condition.']],
-    planli: [['Hooves on the Fallen', 'Prone hedefe toynak saldırısı ek hasar verir.', 'Its Hooves deal extra damage to a Prone target.', 'Saldırı ekinde "hedef Prone" koşulu yok (küçük kod); toynak Multiattack\'ta sıradan saldırı']],
+    calisanEk: [['trait', 'Hooves on the Fallen', 'Toynak isabeti Prone hedefe ek ezici hasar verir.', 'Its Hooves deal extra Bludgeoning damage to a Prone target.']],
   },
   'cursed-jailer': {
     durum: uniq(['Blinded', ...LANETLI_DURUM]), duyu: { blindsight: 60 },
@@ -142,16 +149,18 @@ export const IMZA = {
     saldiri: { Bite: { erisim: 15, rider: { grapple: {} } } },
     yeni: [{ ad: 'Frost Breath', tr: 'Ayaz Nefesi', kind: 'save', yetenek: 'con', oran: 1, zar: 8, tur: 'cold', recharge: 5,
       alan: { shape: 'cone', sizeFt: 30, origin: 'self', targets: 'all' } }],
+    // Tur 7 (136+): Deaf to the Song (`duyma: 136`) ve Nine Voices (`dcTur: 9`; 135 ve altında ikisi de yok sayılır).
     guc: (T) => ({ auralar: [{ id: 'nisyan-song', name: 'Song of Oblivion', radiusFt: 60, filter: 'enemies', trigger: 'turnStart', save: { ability: 'wis', dc: T.dc },
-      cesaret: 0, effect: { kind: 'effect', rounds: 1, effect: { name: 'Nisyan', icon: '🎵', charm: true, attackDisVs: '$owner', attackedAdvBy: '$owner' } } }] }),
+      cesaret: 0, duyma: 136, dcTur: 9, effect: { kind: 'effect', rounds: 1, effect: { name: 'Nisyan', icon: '🎵', charm: true, attackDisVs: '$owner', attackedAdvBy: '$owner' } } }] }),
     tepki: (T) => [{ id: 'koro-yi-nisyan:burning-note', name: 'Burning Note', status: 'ok', kind: 'rebuke', dc: T.dc, save: 'dex', rangeFt: 60, note: 'Hasar alınca hasar verene DEX save, 2d10 Fire (Hellish Rebuke kalıbı)' }],
     calisan: [['trait', 'Song of Oblivion', '60 ft içinde turuna başlayan düşman WIS kurtarma zarı atar; kaybeden bir sonraki turunun başına dek Koro\'yu hedef alamaz, ona saldırıları dezavantajlı, onun saldırıları ona avantajlıdır.',
       'A foe that starts its turn within 60 feet makes a Wisdom saving throw. On a failure, until the start of its next turn it can\'t target the Choir, has Disadvantage on attacks against it, and the Choir has Advantage on attacks against it.'],
       ['reaction', 'Burning Note', 'Hasar alınca hasar veren DEX kurtarma zarı atar; kaybeden 2d10 ateş hasarı alır, başaran yarısını.', 'When it takes damage, the attacker makes a Dexterity saving throw, taking 2d10 Fire damage on a failure or half as much on a success.'],
       ['action', 'Frost Breath (Recharge 5–6)', '30 ft konideki yaratıklar CON kurtarma zarı atar; kaybeden soğuk hasar alır, başaran yarısını.', 'Each creature in a 30-foot Cone makes a Constitution saving throw, taking Cold damage on a failure or half as much on a success.']],
-    planli: [['Deaf to the Song', 'Kulağı duymayan (Deafened) Nisyan\'dan etkilenmez.', 'A creature that can\'t hear is unaffected by the song.', 'Aura etkisinde "duyma" koşulu yok (KANCA-122 duyma)'],
-      ['Nine Voices', 'Şarkının DC\'si dokuz kademede yükselir.', 'The song\'s DC climbs in nine steps.', 'KANCA-122 dcKademe'],
-      ['Relentless', '0 HP\'ye ilk düşüşünde 1 HP ile kalır.', 'The first time it drops to 0 Hit Points, it drops to 1 instead.', 'KANCA-122 ozel.relentless']],
+    ozel: { relentless: true, surum: 136 },
+    calisanEk: [['trait', 'Deaf to the Song', 'Duymayan (Deafened ya da Silence içindeki) yaratık Song of Oblivion\'dan etkilenmez.', 'A creature that can\'t hear (Deafened or inside Silence) is unaffected by the Song of Oblivion.'],
+      ['trait', 'Nine Voices', 'Şarkının DC\'si dokuz kademede yükselir: 1. turda 4 düşük başlar, her tur 1 artar, 9. turdan sonra 4 yüksek kalır.', 'The song\'s DC climbs in nine steps: it starts 4 lower in round 1, rises by 1 each round, and stays 4 higher from round 9.'],
+      ['trait', 'Relentless', '0 HP\'ye ilk düşüşünde 1 HP ile kalır.', 'The first time it drops to 0 Hit Points, it drops to 1 instead.']],
   },
   'gonca-i-bukrek': {
     duyu: { tremorsense: 120 }, durum: ['Blinded'],
@@ -164,19 +173,24 @@ export const IMZA = {
         'A Bite hit grapples a Huge or smaller target; a second Bite hit against a grappled target swallows it (Blinded, Restrained, Acid damage at the start of each turn).'],
       ['action', 'Sand Spray (Recharge 5–6)', '90 ft konideki yaratıklar DEX kurtarma zarı atar; kaybeden ezici hasar alır, başaran yarısını.', 'Each creature in a 90-foot Cone makes a Dexterity saving throw, taking Bludgeoning damage on a failure or half as much on a success.'],
       ['trait', 'The Bloom Opens', 'Canı yarıya inince başı açar: AC 21, ısırık ve gövde darbesi isabet başına +2d10.', 'At half Hit Points its head blooms open: AC 21, and Bite and Body Slam deal +2d10 per hit.']],
-    planli: [['Bükrek Coils', 'İki kıvrım haritada ayrı hedeftir, başla ortak can havuzunu paylaşır ve kuyruk darbesi atar.', 'Two coils are separate targets on the map, share a Hit Point pool with the head, and make tail strikes.',
-      'Savaş başında ortak can havuzuyla ek gövde kurma yok (hpPool yalnız Game Master komutu; küçük kod)']],
+    mek: { kivrim: { sayi: 2, saldiri: 'Body Slam' } },
+    calisanEk: [['trait', 'Bükrek Coils', 'Savaş başında yanında iki kıvrım belirir: haritada ayrı hedeftir, başla ortak can havuzunu paylaşır ve kendi sırasında Gövde Darbesi atar.', 'At the start of combat two coils appear beside it: they are separate targets on the map, share a Hit Point pool with the head, and make a Body Slam on their own turns.']],
   },
 
   // ------------------------------------------------------------------ yeni sekiz (Claude önerisi; kullanıcı onayı 2026-12-05)
   'lake-horse': {
     direnc: ['cold'],
     saldiri: { Bite: { rider: { grapple: {} } } },
+    mek: (T) => ({ kilik: { dc: T.dc }, yapiskan: { dc: T.dc }, dibeCek: { ft: 10, dc: T.dc } }),
+    yetenek: (T) => ({ abilities: [{ id: 'lure', en: 'Lure', tr: 'Cezbetme', cost: 'action', kind: 'save', save: 'wis', dc: T.dc, rangeFt: 5, conditions: ['Charmed'],
+      noHalf: true, breakOnDamage: true, recharge: 5, surum: 136, pre: { kind: 'pull', rangeFt: 30, pullFt: 25, save: { ability: 'wis', dc: T.dc } } }] }),
     calisan: [['trait', 'Adhesive Hide', 'Isırık isabeti hedefi yakalar (kaçış DC\'li).', 'A Bite hit grapples the target (escape DC).']],
-    planli: [['False Appearance', 'Hareketsizken sıradan bir attan ayırt edilmez (Riding Horse görünümü).', 'While motionless, it is indistinguishable from an ordinary horse.', 'Kılık (D15)'],
-      ['Adhesive Hide: Touch', 'Ona yakın dövüşle dokunan da yapışır.', 'A creature that touches it with a melee attack also sticks to it.', 'Yakın dövüşle vurana durum veren pasif yok (küçük kod)'],
-      ['Drag Under', 'Yapıştırdığını derin suya sürükler.', 'It drags a stuck creature into deep water.', 'YZ davranışı (D9/D13)'],
-      ['Lure', 'Binen inemez, at suya yürür.', 'A rider can\'t dismount, and the horse walks into the water.', 'Düşman bineğe binme yok (D13)']],
+    kismi: { 'Lure (Recharge 5–6)': 'Binicinin inememesi yerine: çekme + Charmed (düşman bineğe binme yok; Drag Under suya taşır)' },
+    calisanEk: (T) => [kilik(T, 'sıradan bir attan', 'an ordinary horse'),
+      ['trait', 'Adhesive Hide: Touch', 'Ona yakın dövüşle isabet ettiren yapışır (Grappled, kaçış DC\'li).', 'A creature that hits it with a melee attack sticks to it (Grappled, escape DC).'],
+      ['trait', 'Drag Under', 'Turunun başında yapıştırdığı her yaratık STR kurtarma zarı atar; kaybeden en yakın derin suya doğru 10 ft çekilir.', 'At the start of its turn, each creature stuck to it makes a Strength saving throw or is dragged 10 feet toward the nearest deep water.'],
+      ['action', 'Lure (Recharge 5–6)', '30 ft içindeki düşmanlar WIS kurtarma zarı atar, kaybeden 25 ft ona yürür; ardından yanındaki bir yaratık WIS kurtarma zarı atar, kaybeden Charmed olur (hasar alınca biter).',
+        'Each foe within 30 feet makes a Wisdom saving throw or walks 25 feet toward it; then one adjacent creature makes a Wisdom saving throw or has the Charmed condition (ends if it takes damage).']],
   },
   'mire-catfish': {
     bagisik: ['lightning'],
@@ -186,22 +200,24 @@ export const IMZA = {
     calisan: [['trait', 'Swallow', 'Isırık isabeti Medium ya da küçük hedefi yakalar; yakaladığına ikinci isabette yutar.', 'A Bite hit grapples a Medium or smaller target; a second hit swallows it.'],
       ['action', 'Shock (Recharge 5–6)', '20 ft içindeki yaratıklar CON kurtarma zarı atar; kaybeden yıldırım hasarı alır ve bir sonraki turunun başına dek tepki kullanamaz. Sudaki yıldırım kuralı aynen işler.',
         'Each creature within 20 feet makes a Constitution saving throw, taking Lightning damage and losing its Reaction until the start of the catfish\'s next turn on a failure. Lightning in water spreads as usual.']],
-    planli: [['Mud Camouflage', 'Çamurda ve suda Gizlen kontrollerinde avantajlıdır.', 'Advantage on Stealth checks in mud and water.', 'Zemine bağlı Gizlen avantajı yok (küçük kod)']],
+    mek: { kamuflaj: { ad: 'Mud Camouflage', zemin: 'mudWater' } },
+    calisanEk: [['trait', 'Mud Camouflage', 'Çamurda ve suda (ıslak zemin) Gizlen (Stealth) kontrollerinde avantajlıdır.', 'It has Advantage on Stealth checks made while standing in mud or water.']],
   },
   'leech-mother': {
     zayif: ['fire'], direnc: ['bludgeoning'],
     saldiri: { Bite: { rider: { grapple: {} } } },
     yetenek: (T) => ({ abilities: [{ id: 'release-brood', en: 'Release the Brood', tr: 'Yavruları Sal', cost: 'action', kind: 'summon', recharge: 5, monster: 'swarm-of-insects', count: 2, adjacent: true }],
-      passive: { ownerTurn: [{ when: 'start', grappled: true, dice: `${Math.max(2, Math.round(T.tur * 0.2 / 3.5))}d6`, type: 'necrotic', name: 'Kan Emme' }] } }),
+      passive: { ownerTurn: [{ when: 'start', grappled: true, dice: `${Math.max(2, Math.round(T.tur * 0.2 / 3.5))}d6`, type: 'necrotic', name: 'Kan Emme', heal: 0.5 }] } }),
     calisan: [['trait', 'Latch', 'Isırık isabeti hedefi yakalar; yakaladığı her yaratık Sülük Anası\'nın tur başında nekrotik hasar alır.', 'A Bite hit grapples the target; each creature it grapples takes Necrotic damage at the start of its turn.'],
       ['action', 'Release the Brood (Recharge 5–6)', 'Yanına iki Swarm of Insects (sülük sürüsü) salar.', 'It releases two Swarms of Insects (leech swarms) beside it.']],
-    planli: [['Blood Drain', 'Kan emerken verdiği hasarın yarısı kadar iyileşir.', 'It regains Hit Points equal to half the damage it drains.', 'KANCA-122 canCal']],
+    calisanEk: [['trait', 'Blood Drain', 'Kan emerken verdiği hasarın yarısı kadar iyileşir.', 'It regains Hit Points equal to half the damage it drains.']],
   },
   'drowned-crew': {
     ...UNDEAD,
     saldiri: { Hook: { erisim: 15, a2: { push: { mode: 'pull', ft: 10 }, tur: 'cekme' } } },
     calisan: [['trait', 'Hook Chain', 'Kanca 15 ft erişir; isabet eden hedefi 10 ft kendine çeker.', 'Its Hook reaches 15 feet and pulls a hit target 10 feet toward it.']],
-    planli: [['Company', 'Birden çok askerden oluşan tek savaşçı; can yarıya inince yarım tayfaya düşer.', 'One combatant made of many sailors; at half Hit Points it becomes a half crew.', 'Bölük kuralı (D8)']],
+    boluk: { tr: 'Tayfa yarıya iner: saldırı sayısı yarıya düşer.', en: 'The crew is halved: its number of attacks drops by half.' },
+    calisanEk: [['trait', 'Company', 'Birden çok askerden oluşan tek savaşçı; can yarıya inince yarım tayfaya düşer ve Multiattack\'ı yarıya iner.', 'One combatant made of many sailors; at half Hit Points it becomes a half crew and its Multiattack is halved.']],
   },
   hullworm: {
     stat: { acEk: 2, hpCarpan: 0.9 },
@@ -211,7 +227,9 @@ export const IMZA = {
     calisan: [['trait', 'Siege Monster', 'Nesnelere ve yapılara çift hasar verir.', 'It deals double damage to objects and structures.'],
       ['trait', 'Beam Armor', 'Taşıdığı kiriş zırh olur: AC eğrinin 2 üstünde, canı biraz altında.', 'The beam it carries serves as armor: AC 2 above the curve, Hit Points a little below.'],
       ['action', 'Beam Sweep (Recharge 5–6)', '15 ft çizgideki yaratıklar DEX kurtarma zarı atar; kaybeden ezici hasar alır, başaran yarısını.', 'Each creature in a 15-foot Line makes a Dexterity saving throw, taking Bludgeoning damage on a failure or half as much on a success.']],
-    planli: [['Deck Breaker', 'Güvertenin altından çıkar, geçtiği tahtayı çürütür.', 'It bursts from under the deck and rots the planks it passes.', 'D14']],
+    mek: (T) => ({ kilik: { dc: T.dc }, curut: { harfler: ['p'] } }),
+    calisanEk: (T) => [['trait', 'Deck Breaker', `Güvertenin altında gizli başlar (bulma DC ${T.dc}); yürüdüğü tahta altıgenler savaş boyunca zorlu arazi olur (çürük tahta).`,
+      `It starts hidden under the deck (DC ${T.dc} to find); the plank hexes it walks across become Difficult Terrain for the rest of the battle.`]],
   },
   'maelstrom-maw': {
     saldiri: { Bite: { rider: { grapple: { maxSize: 'L' } }, a2: { swallow: { diceFrac: 0.4, type: 'acid', escapeDamage: 40, maxSize: 'L', grappledOnly: true }, tur: 'yutma' } },
@@ -245,28 +263,75 @@ export const IMZA = {
       ['action', 'Hunting Horn (1/savaş)', 'Boruyu öttürür, üç Azılı Kurt çağırır.', 'It sounds its horn, calling three Tuskwolves.'],
       ['bonus', 'Hide', 'Bonus eylemle Gizlen.', 'It takes the Hide action as a Bonus Action.'],
       ['legendary', 'Vanish', '30 ft uzağa yer değiştirir.', 'It moves 30 feet away without provoking.']],
-    planli: [['Forest Only', 'Bonus eylemle gizlenme yalnız ormanlık zeminde.', 'Bonus-action Hide only on forested ground.', 'Zemin koşullu bonus eylem yok; her zeminde gizlenir (yaklaşık)']],
+    mek: { gizlenZemin: 'forest' },
+    calisanEk: [['trait', 'Forest Only', 'Bonus eylemle Gizlen yalnız ormanlık zeminde (çalılık, ağaç ya da ağaç dibi).', 'It can take the Hide action as a Bonus Action only on forested ground (brush, a tree, or next to one).']],
   },
 
   // ------------------------------------------------------------------ özel kuralı planlı olanlar (taban + yalnız veri parçaları)
-  'orc-hornblower': { planli: [['War Horn', 'Ayakta ve alarmdayken her birkaç turda ork takviyesi çağırır, ölünce durur.', 'While standing and alarmed, it calls orc reinforcements every few rounds; stops when it dies.', 'D10']] },
+  'orc-hornblower': {
+    yetenek: { abilities: [{ id: 'war-horn', en: 'War Horn', tr: 'Savaş Borusu', cost: 'action', kind: 'summon', recharge: 5, monster: 'tough', count: 1, adjacent: true, surum: 136 }] },
+    calisanEk: [['action', 'War Horn (Recharge 5–6)', 'Boruyu öttürür: yanına bir ork (Tough) takviyesi gelir; borucu ölünce takviye durur.', 'It sounds its horn: an orc reinforcement (Tough) arrives beside it; the reinforcements stop when it dies.']],
+  },
   snatcher: {
     saldiri: { Club: { rider: { grapple: { maxSize: 'M' } } } }, yetenek: { passive: { abduct: true } },
+    mek: { kacir: true },
     calisan: [['trait', 'Abduct', 'Sopa isabeti Medium ya da küçük hedefi yakalar; yakaladığını yavaşlamadan taşır.', 'A Club hit grapples a Medium or smaller target, and it moves a grappled creature without slowing.']],
-    planli: [['Kidnap', 'Masumu çıkış altıgenine taşır; ulaşırsa koruma hedefi başarısız olur.', 'It carries an innocent to an exit hex; if it reaches it, the protect goal fails.', 'D11 (YZ ve hedef bağlantısı)']],
+    calisanEk: [['trait', 'Kidnap', 'Masumu yakalayıp harita kenarına taşır; yakaladığı masumla kenarda turunu bitirirse ikisi savaştan çıkar ve masum kaybedilir (koruma hedefi başarısız).',
+      'It grabs an innocent and carries it to the map edge; if it ends its turn on the edge holding the innocent, both leave the battle and the innocent is lost (the protect goal fails).']],
   },
-  'ice-lurker': { planli: [['Under the Ice', 'İnce buzun altında gizli bekler, üstüne basılınca buzu kırıp çıkar ve avını suya çeker.', 'It waits hidden under thin ice, bursts out when stepped on, and drags prey under.', 'D9']] },
-  nazire: { planli: [['Mirror Copy', 'Savaş başında bir parti üyesinin kâğıdını kopyalar.', 'At the start of combat it copies a party member\'s character sheet.', 'D2']] },
-  'mora-company': { planli: [['Company', 'Birden çok askerden oluşan tek savaşçı; can yarıya inince yarım bölüğe düşer.', 'One combatant made of many soldiers; at half Hit Points it becomes a half company.', 'D8']] },
-  'yar-i-kadim': { planli: [['Old Friend', 'Parti tarafında başlar, sonra taraf değiştirir.', 'It starts on the party\'s side, then turns.', 'D3']] },
-  'han-i-yagma': { planli: [['Living Inn', 'Mekânın kendisidir: kapılar kilitlenir, mobilyalar saldırır, can yalnız ocakta.', 'It is the place itself: doors lock, furniture attacks, and only the hearth can be hurt.', 'D5']] },
-  'taht-i-yagma': { planli: [['Living Throne', 'Mekânın kendisidir: kapılar kilitlenir, mobilyalar saldırır, can yalnız tahtta.', 'It is the place itself: doors lock, furniture attacks, and only the throne can be hurt.', 'D5']] },
-  efsunbaga: { planli: [['Spell Eater', '30 ft içinde yapılan büyüden geçici can ve güç kazanır.', 'It gains Temporary Hit Points and power from spells cast within 30 feet.', 'D4']] },
-  zulmet: { planli: [['Lightless', 'Karanlıkta hedef alınamaz, ışıkları söndürür.', 'It can\'t be targeted in darkness and snuffs out lights.', 'D6']] },
+  'ice-lurker': {
+    mek: (T) => ({ kilik: { dc: T.dc }, yakala: { dc: T.dc }, dibeCek: { ft: 10, dc: T.dc } }),
+    kismi: { 'Under the Ice': '"Üstüne basılınca buzu kırıp çıkar" tetiği yerine gizli başlar (bulunana ya da saldırana dek); avını suya çekme Drag Under kalıbıyla' },
+    calisanEk: (T) => [['trait', 'Under the Ice', `Buzun altında gizli başlar (bulma DC ${T.dc}); yakın dövüş isabeti hedefi yakalar ve turunun başında yakaladığını STR kurtarma zarında kaybederse en yakın derin suya 10 ft çeker.`,
+      `It starts hidden under the ice (DC ${T.dc} to find); its melee hits grapple the target, and at the start of its turn a grappled creature that fails a Strength saving throw is dragged 10 feet toward the nearest deep water.`]],
+  },
+  nazire: {
+    mek: { kopya: true },
+    kismi: { 'Mirror Copy': 'Kâğıdın tamamı değil: AC, saldırı bonusu ve en iyi silahın hasarı kopyalanır' },
+    calisanEk: [['trait', 'Mirror Copy', 'Savaş başında en yüksek seviyeli rakibinin AC\'sini, saldırı bonusunu ve en iyi silahının hasarını kopyalar (yüksekse).', 'At the start of combat it copies the AC, attack bonus and best weapon damage of its highest-level foe (when higher than its own).']],
+  },
+  'mora-company': {
+    boluk: { tr: 'Bölük yarıya iner: saldırı sayısı yarıya düşer.', en: 'The company is halved: its number of attacks drops by half.' },
+    calisanEk: [['trait', 'Company', 'Birden çok askerden oluşan tek savaşçı; can yarıya inince yarım bölüğe düşer ve Multiattack\'ı yarıya iner.', 'One combatant made of many soldiers; at half Hit Points it becomes a half company and its Multiattack is halved.']],
+  },
+  'yar-i-kadim': {
+    mek: { eskiDost: true },
+    kismi: { 'Old Friend': 'Taraf değiştirme yerine Charm benzeri etki: karşı taraf ondan hasar alana dek ona saldıramaz' },
+    calisanEk: [['trait', 'Old Friend', 'Savaş başında karşı taraf onu eski bir dost sanır: ondan hasar alana dek ona saldıramaz (Charmed benzeri etki).', 'At the start of combat its foes take it for an old friend: until it damages them, they can\'t attack it (a Charm-like effect).']],
+  },
+  'han-i-yagma': {
+    kismi: { 'Living Inn': '"Can yalnız ocakta" yok: hasar yaratığın kendisine (ocak ayrı hedef değil)' },
+    mek: (T) => ({ mekan: { kapiKilit: true }, mobilya: { ad: 'Living Inn', radiusFt: 30, dice: `${Math.max(2, Math.round(T.tur * 0.25 / 4.5))}d8`, type: 'bludgeoning', dc: T.dc } }),
+    calisanEk: (T) => [['trait', 'Living Inn', `Mekânın kendisidir: savaş başında kapılar kilitlenir (DC 25); turunun başında 30 ft içindeki her düşman DEX kurtarma zarı atar, kaybeden mobilya darbesiyle ${Math.max(2, Math.round(T.tur * 0.25 / 4.5))}d8 ezici hasar alır, başaran yarısını.`,
+      `It is the place itself: at the start of combat its doors lock (DC 25); at the start of its turn each foe within 30 feet makes a Dexterity saving throw, taking ${Math.max(2, Math.round(T.tur * 0.25 / 4.5))}d8 Bludgeoning damage from flying furniture on a failure or half as much on a success.`]],
+  },
+  'taht-i-yagma': {
+    kismi: { 'Living Throne': '"Can yalnız tahtta" yok: hasar yaratığın kendisine (taht ayrı hedef değil)' },
+    mek: (T) => ({ mekan: { kapiKilit: true }, mobilya: { ad: 'Living Throne', radiusFt: 30, dice: `${Math.max(2, Math.round(T.tur * 0.25 / 4.5))}d8`, type: 'bludgeoning', dc: T.dc } }),
+    calisanEk: (T) => [['trait', 'Living Throne', `Mekânın kendisidir: savaş başında kapılar kilitlenir (DC 25); turunun başında 30 ft içindeki her düşman DEX kurtarma zarı atar, kaybeden mobilya darbesiyle ${Math.max(2, Math.round(T.tur * 0.25 / 4.5))}d8 ezici hasar alır, başaran yarısını.`,
+      `It is the place itself: at the start of combat its doors lock (DC 25); at the start of its turn each foe within 30 feet makes a Dexterity saving throw, taking ${Math.max(2, Math.round(T.tur * 0.25 / 4.5))}d8 Bludgeoning damage from flying furniture on a failure or half as much on a success.`]],
+  },
+  efsunbaga: {
+    mek: { buyuYiyen: { radiusFt: 30, can: 5 } },
+    calisanEk: [['trait', 'Spell Eater', '30 ft içinde karşı taraf büyü yapınca büyü seviyesi × 5 (cantrip 5) geçici can kazanır ve bir sonraki turunun sonuna dek saldırıları avantajlıdır.', 'When a foe casts a spell within 30 feet, it gains Temporary Hit Points equal to 5 × the spell\'s level (5 for a cantrip) and has Advantage on attacks until the end of its next turn.']],
+  },
+  zulmet: {
+    mek: { isiksiz: { sondurFt: 30 } },
+    calisanEk: [['trait', 'Lightless', 'Karanlık altıgendeyken Blindsight ya da Truesight menzili ona yetmeyen yaratık onu hedef alamaz; turunun başında 30 ft içindeki büyülü ışıklar ve ışık etkileri söner.', 'While in a dark hex, it can\'t be targeted by a creature whose Blindsight or Truesight doesn\'t reach it; at the start of its turn, magical lights and light effects within 30 feet go out.']],
+  },
 };
-// Lanetli Cellat ve Kadı: özel kuralları planlı.
-IMZA['cursed-executioner'].planli = [['Hidden Head', 'Tek başı idam meydanında saklıdır (AC 15, can 40, bulma DC 15); baş durdukça Cellat ölmez.', 'Its single head is hidden at the execution square (AC 15, 40 Hit Points, DC 15 to find); while the head lasts, it can\'t die.', 'D7']];
-IMZA['cursed-judge'].planli = [['Edict', 'Her tur bir ferman ilan eder; çiğneyen psişik hasar alır.', 'Each round it proclaims an edict; breakers take Psychic damage.', 'D1']];
+/** Kılık satırı (False Appearance): savaşa gizlenmiş başlar. */
+function kilik(T, tr, en) {
+  return ['trait', 'False Appearance', `Savaşa gizlenmiş başlar (bulma DC ${T.dc}): hareket edene ya da saldırana dek ${tr} ayırt edilmez; bitişik düşman ya da Algı onu bulur.`,
+    `It starts the battle hidden (DC ${T.dc} to find): until it moves or attacks it is indistinguishable from ${en}; an adjacent foe or a Perception check finds it.`];
+}
+// Lanetli Cellat ve Kadı: özel kuralları (Tur 7, 136+).
+IMZA['cursed-executioner'].mek = { sakliBas: { ac: 15, hp: 40, dc: 15 } };
+IMZA['cursed-executioner'].calisanEk = [['trait', 'Hidden Head', 'Tek başı haritanın uzak bir köşesinde saklıdır (AC 15, can 40, bulma DC 15); baş ayaktayken yığılan Cellat başın turunda yarı canla kalkar. Cellat yığılınca baş haykırır ve yeri açığa çıkar.',
+  'Its single head hides in a far corner of the map (AC 15, 40 Hit Points, DC 15 to find); while the head stands, a fallen Executioner rises with half its Hit Points on the head\'s turn. When the Executioner falls, the head cries out and is revealed.']];
+IMZA['cursed-judge'].mek = { ferman: { radiusFt: 60, dice: '4d10', type: 'psychic', sira: ['saldiri', 'buyu', 'hareket'] } };
+IMZA['cursed-judge'].calisanEk = [['trait', 'Edict', 'Turunun başında sıradaki fermanı ilan eder (saldırı, büyü, yürüme yasağı, sırayla); 60 ft içindeki düşmanlardan yasağı çiğneyen bir kez 4d10 psişik hasar alır.',
+  'At the start of its turn it proclaims the next edict (no attacks, no spells, no walking, in turn); a foe within 60 feet that breaks it takes 4d10 Psychic damage once.']];
 for (const k of ['cursed-executioner', 'cursed-judge']) {
   IMZA[k].durum = uniq([...LANETLI_DURUM, 'Exhaustion', 'Poisoned']);
   delete IMZA[k].durumEk;

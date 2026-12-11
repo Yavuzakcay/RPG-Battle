@@ -74,6 +74,8 @@ const DATA = data as unknown as { defaultUses: number; monsters: Record<string, 
 /** Savaşçının efsanevi eylemleri (anahtar kapalıysa, eski savaşta ya da boss değilse null). */
 export function legendaryOf(state: BattleState, c: Combatant): LegendarySpec | null {
   if (!globalRule(state, 'legendaryActions')) return null;
+  // Görev YAKINDA-SIFIR Tur 7: bağlı gövdenin (Bükrek kıvrımı, saklı baş) efsanevi eylemi yok.
+  if (c.yeniBag) return null;
   // Görev WS91: Polymorph biçimindeki canavarın efsanevi eylemleri yok (biçimin stat bloğu).
   const id = formMonsterId(c);
   if (id && DATA.monsters[id]) {

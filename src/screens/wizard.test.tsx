@@ -31,14 +31,15 @@ describe('sihirbaz adımları ve eksikler', () => {
     expect(pb.some((x) => x.step === 'scores')).toBe(true);
     expect(characterIssues(fighter({ armorName: 'Yok' })).some((x) => x.step === 'equipment')).toBe(true);
   });
-  it('veride alt sınıfı olmayan sınıfta alt sınıf eksik sayılmaz ve "Yakında" kutusu görünür', () => {
+  // YAKINDA-SIFIR: oyunun her sınıfının alt sınıfı var; veride alt sınıfı olmayan sınıf için "Yakında" kutusu kaldırıldı (göstermelik yol).
+  it('veride alt sınıfı olmayan sınıfta alt sınıf eksik sayılmaz, "Yakında" kutusu yok', () => {
     const saved = classData.subclasses;
     try {
       classData.subclasses = saved.filter((x) => x.class !== 'fighter');
       expect(characterIssues(fighter({ level: 5 })).some((x) => /Alt sınıf/.test(x.text))).toBe(false);
       const m = html(fighter({ level: 5 }), 'character');
-      expect(m).toContain('coming-soon');
-      expect(m).toContain('Bu sınıfın alt sınıfları henüz oyunda yok');
+      expect(m).not.toContain('coming-soon');
+      expect(m).not.toContain('henüz oyunda yok');
       expect(m).not.toContain('Şimdi seçme');
     } finally {
       classData.subclasses = saved;

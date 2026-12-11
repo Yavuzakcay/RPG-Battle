@@ -1900,7 +1900,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     // SD7: tamamen savaş dışı büyü (etkisi yok) savaş menüsünde görünmez.
     const hidden = offCombatOnly(sp, mechanicsAt(state, sp));
     // SD13: Sessizlik alanındaki sözlü büyü menüde gri satır (V vurgulu, nedeni yazılı); başka nedenle yapılamayan yine görünmez.
-    const base = slot && why === null && !sp.mechanics.unsupported && !hidden;
+    const base = slot && why === null && !hidden;
     return { slot, why, barred, usable: base && barred === null, silenced: base && barred === 'silence' };
   };
   const spellReason = !actor ? undefined : !actor.spellNames.length ? Y.noCaster
@@ -3089,7 +3089,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                   // Görev B1 (kuyruk 14): eğitimsiz zırh / sessizlik: gri, nedeni tek satır; hedef seçimine hiç girilmez.
                   const barred = castBarrierKind(state, actor, sp);
                   return (
-                    <button key={sp.name} className={barred ? 'barred' : undefined} disabled={!slot || why !== null || barred !== null || !!sp.mechanics.unsupported} onClick={() => {
+                    <button key={sp.name} className={barred ? 'barred' : undefined} disabled={!slot || why !== null || barred !== null} onClick={() => {
                       if (barred) return;
                       // Kuyruk 19: Telekinesis iki adımda (hedef, sonra varış altıgeni ya da havaya kaldır).
                       if (kind === 'area' && sp.mechanics.telekinesis && state.kuralSurumu !== undefined && state.kuralSurumu >= 16) { setSpell(sp); setTkTarget(null); setTkRepeat(false); setMode('tk'); }
@@ -3133,7 +3133,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                       else run({ type: 'cast_spell', actorId, spellName: sp.name });
                     }}>
                       <span>{sp.name}{sp.castingTime === 'bonus' && <i className="cost-badge" title={N.fast}>{N.fastMark}</i>}<SpellComps spell={sp} compact silenced={barred === 'silence'} /></span>
-                      <small title={why ?? sigmayanNote(state, sp) ?? undefined}>{sigmayanNote(state, sp) && !barred ? <>{B.spellNote.gmNote} · </> : null}{barred ? B.spellNote.barred[barred] : sp.mechanics.unsupported ? B.spellNote.notWorking : <>{onceFree(actor, sp) && slot && !why ? `${B.spellNote.onceFree} · ` : ''}{!slot ? B.spellNote.noSlot : why ? loc(why) : sp.castingTime === 'reaction' ? B.spellNote.reaction : kind === 'area' ? (freeShapeOf(state, sp) ? B.k65.note(freeShapeOf(state, sp)?.maxHexes ?? 0) : B.spellNote.area(sp.area?.sizeFt ?? 0)) : mechanicsAt(state, sp).offCombat ? B.spellNote.offCombat : kind === 'self' ? B.spellNote.self : kind === 'summon' ? t().summons.spellNote(sp.rangeFt) : B.spellNote.range(sp.rangeFt)}{((lf) => (lf ? ` · ${B.k67.light(lf.bright, lf.dim)}` : ''))(spellLightFt(state, sp))}</>}</small>
+                      <small title={why ?? sigmayanNote(state, sp) ?? undefined}>{sigmayanNote(state, sp) && !barred ? <>{B.spellNote.gmNote} · </> : null}{barred ? B.spellNote.barred[barred] : <>{onceFree(actor, sp) && slot && !why ? `${B.spellNote.onceFree} · ` : ''}{!slot ? B.spellNote.noSlot : why ? loc(why) : sp.castingTime === 'reaction' ? B.spellNote.reaction : kind === 'area' ? (freeShapeOf(state, sp) ? B.k65.note(freeShapeOf(state, sp)?.maxHexes ?? 0) : B.spellNote.area(sp.area?.sizeFt ?? 0)) : mechanicsAt(state, sp).offCombat ? B.spellNote.offCombat : kind === 'self' ? B.spellNote.self : kind === 'summon' ? t().summons.spellNote(sp.rangeFt) : B.spellNote.range(sp.rangeFt)}{((lf) => (lf ? ` · ${B.k67.light(lf.bright, lf.dim)}` : ''))(spellLightFt(state, sp))}</>}</small>
                     </button>
                   );
                 })}

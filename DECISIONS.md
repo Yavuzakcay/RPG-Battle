@@ -2,7 +2,7 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
-## YAKINDA-SIFIR: göstermelik özellik kalmayacak (2026-12-10; kural sürümü 136, kayıt sürümü aynı)
+## YAKINDA-SIFIR: göstermelik özellik kalmayacak (2026-12-10; kural sürümü 136, kayıt sürümü 39)
 
 - **Ölçüt:** `src/data/gostermelik.ts` (envanter `npx vite-node scripts/yakinda-envanter.ts` → `harita/belgeler/YAKINDA-ENVANTER.md`).
   Göstermelik = kartta/listede görünüp oyunda karşılığı olmayan kayıt (oluşturucunun "yakında" etiketi, `planli`/`calismiyor`,
@@ -146,6 +146,52 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
     Dimensional Shackles yalnız Incapacitated hedefe, ışınlanma engeli yok; Caltrops hız 0 yerine zorlu arazi + 1 delici; Hunting Trap
     zincir boyu yerine Restrained; Oil yalnız yere birikinti; Sphere of Annihilation savaşta bir kez sürülür (Arcana denetimi yok);
     Gloves'un Atletizm +5'i her Atletizm kontrolüne; Lantern of Revealing'in görünmezi görmesi yalnız taşıyana.
+- **Kilit turu (ölü yollar, kilit testi; 0 → 0):**
+  - Kilit testi `src/data/gostermelikYok.test.ts`: envanterde göstermelik kayıt (oyunun kendi alt sınıfları + depodaki `icerik/` paketleri,
+    uygulamadaki gibi), arayüz metinlerinde ve Dungeondex kartlarında (TR ve EN) "planlı", "yakında", "henüz oyunda yok", "Yalnız
+    açıklama", "Game Master işler" kalıpları kırmızı yanar. Tek istisna `harita/belgeler/UYGULANAMAYAN.md` (satırda denenen yollar,
+    neden olmadı, "kullanıcı kararı bekliyor"); bitişte **kayıt yok**. Uygulanmış satır listede kalırsa da kırmızı.
+  - Arayüzden ölü "yakında" yolları kalktı: oluşturucunun "yakında" ve "henüz çalışmıyor" notları, soy "yakında" etiketi, alt sınıfı
+    olmayan sınıfın "Yakında" kutusu (veride her sınıfın alt sınıfı var), büyü "oyunda çalışmıyor" ipucu, ustalık "çalışmıyor" etiketi,
+    feat/özellik lejandının `missing` durumu, Dungeondex "Yalnız açıklama"/"Game Master işler" rozetleri ve `imza: 'bekliyor'` satırı;
+    `yeni.yakinda` metni. Soy etkisinde durum `calisir`/`kismi` (`LineageAbility.status`).
+  - Katalog silahının taban farkı (+Finesse, +Thrown, +Reach, zar, hasar türü, ustalık, Heavy yok; 15 silah "fark henüz oyunda yok")
+    136+ savaşçıda uygulanır (`bag.ts`/`create.ts` `withWeaponProps136`, ilkel `silahOzelligi` alanları).
+  - **Yorumlar:** içe aktarılan dış paketin "N özellik çalışmıyor" ve "Deneysel" uyarısı kalır (oyunun içeriği değil, kullanıcının
+    yüklediği paket; göstermelik sayılmaz, kart gerçeği söyler; uyarı metni "paketteki bazı özellikler oyunda çalışmıyor"); Serüven
+    haritasındaki "Yakında" yerleşim yer tutucuları kapsam dışı (özellik değil, içerik yeri). Oluşturucunun "6+ seviye deneysel" uyarısı
+    veriden geldiği için oyunun kendi alt sınıflarında artık görünmez (`seviyeSiniri.test.tsx` buna göre).
+- **Tur 7 (yeni yaratıkların imzaları; 31 → 0, envanterde "canavar-imza"):** ölçüt genişledi: Dungeondex özelliğinde "(planlı)" eki
+  ya da `planli-` anahtarı, canavar `unsupported`'ında "Planlı" satırı göstermelik; `canavarlar-yeni.json` `kismi` kısmi. Eski sayım
+  bunları görmüyordu (31 satır, 25 yaratık). Tek kaynak `scripts/lib/yeni-imza.mjs`: `planli` alanı kalktı, her satır `calisanEk` +
+  veri (`ozel` savaş başı/kanca, `mek` katalog gücü `ozel.yeni`, `boluk` faz 2, `kismi`); üretici `node scripts/yeni-canavarlar.mjs`.
+  - Motor `src/battle/yeniImza.ts` + yaprak `yeniImzaCore.ts` (`YeniOzel`), hepsi `yakindaOn` (136). Konumlar kurulumda (`place`)
+    belli olduğu için savaş başı kurulum `start_battle` komutunda: `yeniImzaStartEvents` → yeni olay `imza_kurulum` (gizli başlama, AC,
+    saldırı listesi, kilitlenen kapılar; reducer `imza_kurulum`), süren etkiler, `summoned` + `hp_pool_created`. **Kayıt sürümü 39**
+    (`imza_kurulum`; 3–38 yüklenir). Kancalar: saldırı sonrası (yapışkan deri, Buz Altı yakalaması), tur başı (Drag Under, ışık
+    söndürme, mobilya, ferman, saklı baş), komut sonu (güverte, ferman ihlali, baş açığa çıkma, kaçırma), büyü (Spell Eater).
+  - Küçük motor alanları (hepsi 136 kapılı): aura `duyma` sayıysa en düşük kural sürümü, aura `dcTur` (DC her tur ±), saldırı eki
+    `conditional.when: 'targetProne'`, A2 `push.charge` (yalnız hücumda itme), canavar yeteneği sahibin turunda iyileşme (`OwnerTurn`
+    heal), `Monster.ozel.surum` (Relentless), `Faz2Block.surum`, `checkAdvSkill.when` kar/çamur-su/orman, bağlı gövdenin yeteneği ve
+    efsanevi eylemi yok (`yeniBag`), `range.ts` karanlıkta Blindsight/Truesight menzili (`zulmetGizli`), bonus Gizlen zemin kısıtı
+    (`bonusHideBlocked`), silah düşürme engeli (`bagliSilah`), yapay zekâ kaçırma adımı (`ai.ts` `kidnapStep`).
+  - **Yorumlar:** Kılık (Korkuluk, Kemik Yılanı, Göl Atı, Gemi Kurdu, Buz Altı Kapanı) = gizli başlar, bulma DC imza DC'si, hareket ya
+    da saldırıda açığa çıkar, görsel değişim yok, günlüğe yazılmaz; Kamuflaj = zemin koşullu Gizlen avantajı; Forest Only = bonus
+    Gizlen yalnız çalılık/ağaç/ağaç dibi; Bound Weapon = düşürülemez (disarmed saldırıyı durdurmaz); Battering Ram Push yalnız 20 ft
+    hücumda 10 ft; Hooves on the Fallen = Prone hedefe Nd8 ek; Nine Voices = DC her tur −4…+4; Deaf = aura duymayana işlemez;
+    Coils = 2 bağlı gövde, ortak can havuzu, yalnız Gövde Darbesi (metindeki "kuyruk darbesi"); Adhesive Touch = yakın dövüşle vuran
+    Grappled; Drag Under = tur başı STR, en yakın derin suya 10 ft (haritada derin su yoksa yok); Lure = 25 ft çekme + Charmed
+    (binicinin inememesi yerine; kısmi); Blood Drain = verdiği hasarın yarısı iyileşme; Company = yarı canda faz 2, Multiattack yarıya;
+    Deck Breaker = kılık + geçtiği güverte zorlu arazi; War Horn = Tough çağrısı, Recharge 5 (SRD'de ork yok); Kidnap = kenarda yakalı
+    masumla ikisi haritadan çıkar, masum ölü sayılır, yapay zekâ kullanır; Mirror Copy = AC, saldırı bonusu ve en iyi silah hasarı, yalnız
+    yüksekse (kısmi); Old Friend = Charm benzeri, hasarla biter, taraf değiştirme yerine (kısmi); Living Inn/Throne = kapılar kilit DC 25
+    + tur başı 30 ft mobilya DEX, "can yalnız ocakta/tahtta" yok (kısmi; denge ölçülmedi); Spell Eater = 30 ft içinde büyü yapılınca
+    5 × seviye geçici can + saldırı avantajı; Lightless = karanlıkta yalnız Blindsight/Truesight menzilindeki onu hedefler, tur başı
+    30 ft ışık söner; Hidden Head = uzak köşede saklı baş (AC 15, can 40, bulma DC 15), Cellat yığılınca açığa çıkar, başın turunda
+    yarı canla kalkar; Edict = sıralı ferman (saldırı → büyü → yürüme), çiğneyen bir kez 4d10 psişik; Under the Ice = gizli başlar,
+    yakın dövüşte yakalar, Drag Under (kısmi).
+  - Ayrıntı `harita/belgeler/YENI-YARATIK-MEKANIK.md` §11, testler `src/battle/yeniImza.test.ts`. Denge ölçülmedi (hafif doğrulama;
+    "Dungeondex öncesi tam test turu"na).
 
 ## RENKLI-KADIM-DENGE-2: renkli ejderha boss satırlarının ikinci turu, Kolay listeleri (2026-12-10; kural ve kayıt sürümü aynı)
 

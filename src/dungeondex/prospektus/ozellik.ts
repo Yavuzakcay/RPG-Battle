@@ -106,6 +106,8 @@ export function altSinifProspektus(sc: SubclassDef, L: ProStrings, _lang: Lang):
   for (const x of st) counts.set(x, (counts.get(x) ?? 0) + 1);
   const summary = [...counts].map(([k, n]) => `${n} ${F.fstatus[k] ?? k}`).join(', ');
   if (summary) S.durum.push(...row(F.features, summary));
-  const tone: ProTone | undefined = !st.length ? undefined : st.every((s) => s === 'calisir') ? 'ok' : st.some((s) => s === 'calisir' || s === 'kismi') ? 'part' : 'none';
+  // YAKINDA-SIFIR: hikâye özellikleri rozeti düşürmez; `none` yalnız dış paketin çalışmayan özellikleriyle.
+  const act = st.filter((s) => s !== 'hikaye');
+  const tone: ProTone | undefined = !st.length ? undefined : !act.length ? 'off' : act.every((s) => s === 'calisir') ? 'ok' : act.some((s) => s === 'calisir' || s === 'kismi') ? 'part' : 'none';
   return sections(S, L, tone);
 }

@@ -7,6 +7,7 @@
  * Komut başarılı olursa `action_used` olayı komutun olaylarının ardına eklenir; başarısız
  * komut hiçbir şey harcamaz.
  */
+import { bonusHideBlocked } from './yeniImzaCore';
 import { buyucu93On } from './buyucu93Surum';
 import { anyListResource } from './anyList';
 import { ws92On } from './ws92Surum';
@@ -317,6 +318,9 @@ function baseCost(state: BattleState, actor: Combatant, cmd: Command): Cost {
       const what = ACTION_NAMES[cmd.type] ?? cmd.type;
       if (!cmd.bonus) return spend(actor, 'action', what);
       if (!bonusOptionsOf(actor).includes(cmd.type)) return fail(`${what} bonus eylemle yapılamaz.`);
+      // Görev YAKINDA-SIFIR Tur 7 (136+): Forest Only (Boynuzlu Avcı): bonus eylemle Gizlen yalnız ormanlık zeminde.
+      const forest = cmd.type === 'hide' ? bonusHideBlocked(state, actor) : null;
+      if (forest) return fail(forest);
       return spend(actor, 'bonus', what);
     }
     case 'object_use':

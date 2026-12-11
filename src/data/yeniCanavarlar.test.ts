@@ -148,7 +148,7 @@ describe('KESIM-VE-EKLEME: yeni yaratık kayıtları', () => {
     expect([getMonster('han-i-yagma').speed, getMonster('taht-i-yagma').speed, getMonster('maelstrom-maw').speed, getMonster('cursed-oathbreaker').speed]).toEqual([0, 0, 5, 60]);
   });
 
-  it('Dungeondex: hepsi Canavarlar listesinde, "yakında" satırı yok, planlı imzalar satırda, grup etiketi, TR ad, görünüm seçici ve giriş bandı', () => {
+  it('Dungeondex: hepsi Canavarlar listesinde, "yakında" satırı yok, imza özel kuralları çalışan satırda, grup etiketi, TR ad, görünüm seçici ve giriş bandı', () => {
     for (const m of Y.canavarlar) {
       const e = dex.find((x) => x.id === m.id);
       expect(e, m.id).toBeDefined();
@@ -157,7 +157,10 @@ describe('KESIM-VE-EKLEME: yeni yaratık kayıtları', () => {
       if (Y.adlar[m.id]!.tr !== m.name) expect(e!.alt, m.id).toBe(Y.adlar[m.id]!.tr);
     }
     const naz = dex.find((x) => x.id === 'nazire')!;
-    expect(naz.sections.flatMap((x) => x.rows).some((r) => /planlı/.test(r.name))).toBe(true);
+    // YAKINDA-SIFIR Tur 7: eskiden "(planlı)" duran Mirror Copy çalışan satır (136+ `yeniImza.ts`); planlı satır kalmadı.
+    const nazRows = naz.sections.flatMap((x) => x.rows);
+    expect(nazRows.some((r) => r.name === 'Mirror Copy')).toBe(true);
+    expect(nazRows.some((r) => /planl|planned/i.test(r.name))).toBe(false);
     const han = dex.find((x) => x.id === 'han-i-yagma')!;
     expect(han.views?.map((v) => v.label)).toEqual(['Önce', 'Sonra']);
     expect(han.img).toBe('boss/han-i-yagma.webp');

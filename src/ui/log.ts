@@ -539,6 +539,9 @@ export function describeEvent(event: BattleEvent, state: BattleState): string {
       return event.reason === 'released' ? L.grappleReleased(n(event.targetId)) : L.grappleEnded(n(event.targetId), event.reason);
     case 'shield_changed':
       return L.shieldChanged(n(event.actorId), event.on);
+    case 'imza_kurulum':
+      // Kılıkla gizli başlama günlüğe yazılmaz (etiketsiz); kopya ve kilitli kapılar yazılır.
+      return event.label ? L.imzaKurulum(n(event.actorId), event.label, event.objects?.length ?? 0) : '';
     case 'dive_grab':
       return L.diveGrab(n(event.actorId), n(event.targetId), skillLabel(event.skill), event.d20.join(' / '), event.total, event.dc, event.success);
     case 'grapple_escape':

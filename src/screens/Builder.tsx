@@ -40,7 +40,7 @@ import { applyReco, clearReco } from './builderDefaults';
 import '../app/alignDiceHook';
 import { KATKI_CARPANI, labelOf, newAlignment, newAlignmentAt, onSubclassChange, squareOf, startContributions, startValue, type Alignment, type Bucket } from '../rules/alignment';
 import { AWAKENING_OPTIONS, CELESTIAL, type AwakeningOption } from '../rules/celestialData';
-import { classKit, EXPERIMENTAL_FROM, experimentalFrom, gainedFeatures, missingFeatures, subclassLevel, subclassesOf } from '../rules/classFeatures';
+import { classKit, EXPERIMENTAL_FROM, experimentalFrom, gainedFeatures, subclassLevel, subclassesOf } from '../rules/classFeatures';
 import { findSubclass, genderVisible, isOtherClassSubclass, subclassForGender, subclassMissing, subclassPlainName } from '../rules/subclasses';
 import { wishPickKey } from '../battle/paket/bag';
 import {
@@ -48,7 +48,7 @@ import {
   originFeats, sheetFeats, type Advancement, type AdvancementSlot, type Scores,
 } from '../rules/advancement';
 import { offHandOptionProblem, offHandProblem } from '../rules/hands';
-import { masteryOptions, masteryRight, masteryText, masteryWorks, weaponMasteryId, weaponProficient } from '../rules/mastery';
+import { masteryOptions, masteryRight, masteryText, weaponMasteryId, weaponProficient } from '../rules/mastery';
 import { AvatarBadge, CharacterFigure, preloadImages, thumbOf } from '../ui/Avatar';
 import { abilityTip, lineageAbilityList, lineageLine } from '../ui/lineageText';
 import { lineageName, lineageOf, lineageSummary, lineageSwapKey, lineageSwapOptions, raceDarkvision, raceSpeed, type LineageAbility } from '../rules/lineage';
@@ -586,10 +586,6 @@ function IdentityStep({ c, setC, set, suggest }: StepProps) {
       </span>
       {genderNote && <p className="soft-warn gender-subclass-note" role="status">{genderNote}</p>}
       {s.level >= experimentalFrom(s.classId, s.subclassId) && <p className="warn">{T.experimental(experimentalFrom(s.classId, s.subclassId))}</p>}
-      {/* Kuyruk K49: 11+ seviyede henüz olmayan özellikler küçük notla (seçim kısıtlanmaz). */}
-      {s.level >= 11 && missingFeatures(s.classId, s.level, s.subclassId).filter((f) => f.level >= 11).length > 0 && (
-        <p className="mute">{T.notYet(missingFeatures(s.classId, s.level, s.subclassId).filter((f) => f.level >= 11).map((f) => f.name).join(', '))}</p>
-      )}
     </div>
   );
 }
@@ -744,19 +740,18 @@ function BackgroundStep({ c, setC, suggest }: { c: SavedCharacter; setC: StepPro
 }
 
 /**
- * Kuyruk AS1a/AS1b: seçili soyun buff/debuff açıklaması ve durum etiketi (çalışır / kısmi / planlı). Yalnız bu soyun FARKI
+ * Kuyruk AS1a/AS1b: seçili soyun buff/debuff açıklaması. Yalnız bu soyun FARKI
  * (taban türün özellikleri tür seçiminde görünür); buff'ı olmayan soyda yalnız debuff (buff'ı özet satırında).
  */
 function LineageNotes(props: { raceId: string; lineage: NonNullable<ReturnType<typeof lineageOf>> }) {
   const W = t().builder.wiz;
   const n = lineageNotes(props.raceId, props.lineage, getLang());
   if (n.buff.length === 0 && n.debuff.length === 0) return null;
-  // SD3: "çalışır / kısmi" etiketi gösterilmez; yalnız henüz oyunda olmayan (planlı) için küçük "yakında".
-  const tag = n.status === 'planli' ? <span className="lineage-planned status-planli" data-status="planli">{W.soonTag}</span> : null;
+  // SD3: "çalışır / kısmi" etiketi gösterilmez (YAKINDA-SIFIR: planlı soy kalmadı, "yakında" etiketi kaldırıldı).
   return (
     <div className="lineage-notes" data-testid="lineage-notes">
-      {n.buff.length > 0 && <div className="buff"><b>{W.lineageBuff}</b>{tag}<ul>{n.buff.map((x) => <li key={x}>{x}</li>)}</ul></div>}
-      <div className="debuff"><b>{W.lineageDebuff}</b>{n.buff.length === 0 && tag}<ul>{n.debuff.map((x) => <li key={x}>{x}</li>)}</ul></div>
+      {n.buff.length > 0 && <div className="buff"><b>{W.lineageBuff}</b><ul>{n.buff.map((x) => <li key={x}>{x}</li>)}</ul></div>}
+      <div className="debuff"><b>{W.lineageDebuff}</b><ul>{n.debuff.map((x) => <li key={x}>{x}</li>)}</ul></div>
     </div>
   );
 }
@@ -824,9 +819,6 @@ function ClassStep({ c, setC, set, suggest, taken, lockClass }: StepProps & { /*
         <b>{cls.name}</b>
         <InfoPop text={`${W.hitDie(cls.hitDie)} · ${W.saves(cls.saves.map((a) => a.toUpperCase()).join(', '))} · ${cls.casting ? W.castAbility(cls.casting.ability.toUpperCase()) : W.noCasting}${subLevel !== null ? ` · ${W.subclassAtLevel(subLevel)}` : ''}`} />
       </p>
-      {subLevel !== null && subs.length === 0 && (
-        <div className="coming-soon"><b>{W.comingSoon}</b><p>{W.comingSoonText}</p></div>
-      )}
       {subLevel !== null && subs.length > 0 && s.level >= subLevel && (<>
         <RecoBar part="class" />
         <label>{T.subclass}{reco?.subclass && reco.subclass === s.subclassId ? <RecoTag show /> : null}
@@ -1286,8 +1278,8 @@ function SpellsStep({ sheet: s, set }: { sheet: CharacterSheet; set: (patch: Par
     // SD3: oyunda olmayan ve her zaman hazır büyüler listede gizlenir (her zaman hazır olanlar üstte tek satırda yazılır).
     if (!sp || kit.alwaysPrepared.includes(x.name)) return null;
     return (
-      <li key={x.id} className={`spell-row${on ? ' on' : ''}`} title={sp.mechanics.unsupported ?? sp.mechanics.approx ?? undefined}>
-        <span className="spell-name">{x.name}<GlyphBadges list={spellGlyphs(sp, spellRitual(sp))} /><RecoTag show={on && !!reco?.spells.includes(x.name)} /><InfoPop text={`${describeTr('buyu', sp.id) ?? ''} ${componentsInfo(sp)}`.trim()} desc={describeTr('buyu', sp.id)} /><SpellComps spell={sp} />{sp.mechanics.unsupported ? <InfoTip text={T.spellNotWorking} /> : null}
+      <li key={x.id} className={`spell-row${on ? ' on' : ''}`} title={sp.mechanics.approx ?? undefined}>
+        <span className="spell-name">{x.name}<GlyphBadges list={spellGlyphs(sp, spellRitual(sp))} /><RecoTag show={on && !!reco?.spells.includes(x.name)} /><InfoPop text={`${describeTr('buyu', sp.id) ?? ''} ${componentsInfo(sp)}`.trim()} desc={describeTr('buyu', sp.id)} /><SpellComps spell={sp} />
           {/* Kuyruk MB7: güncel sürümde savaşta çalışan büyü (Phantom Steed `mb7`) savaş dışı sayılmaz. */}{(sp.mechanics.mb7?.offCombat ?? sp.mechanics.offCombat) ? <small className="tag-offcombat" title={T.spellOffCombatTip}>{T.spellOffCombat}</small> : null}</span>
         {book && x.level > 0 && (
           <button className={`badge book${inBook ? ' on' : ''}`} aria-pressed={inBook} disabled={!inBook && cnt.book.length >= (lim.spellbook ?? 0)}
@@ -1693,7 +1685,7 @@ function masteryLabels(s: CharacterSheet): string[] {
     const w = weapons.find((x) => x.id === id);
     const m = weaponMasteryId(id);
     const name = m ? masteryText(m)?.name ?? m : '';
-    return `${w?.name ?? id} (${name}${m && !masteryWorks(m) ? `, ${T.masteryNotWorking}` : ''})`;
+    return `${w?.name ?? id} (${name})`;
   });
 }
 

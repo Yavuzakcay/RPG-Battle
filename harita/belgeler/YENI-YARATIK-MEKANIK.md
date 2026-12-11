@@ -4,6 +4,10 @@ Tarih 2026-12-04. Kural sürümü 121 → **122** (yalnız 4. madde: kum pususu;
 
 Kaynaklar: imzalar `scripts/lib/yeni-imza.mjs` (tek kaynak; üretici `node scripts/yeni-canavarlar.mjs`, sonra `python scripts/katalog-gucler.py`), anlatı `scripts/lib/yeni-anlati.mjs`, CR tablosu `npx vite-node scripts/yeni-cr-tablo.ts`. Veri: `data/canavarlar-yeni.json` (`imza: var`, `anlati`, `gucler`), `data/canavar-yetenekleri.json`, `data/katalog-gucler.json`, `data/efsanevi.json`, `data/monster-reactions.json`, `data/aciklamalar-{tr,en}-canavar.json`.
 
+> **YAKINDA-SIFIR Tur 7 (2026-12-11, kural sürümü 136, kayıt sürümü 39):** aşağıdaki "planlı" satırların 31'inin hepsi
+> çalışır (6'sı kısmi); "(planlı)" eki ve `unsupported` "Planlı" satırları kalktı. Aşağıdaki tablolar ve §3–§9 tarihsel.
+> Karşılıklar §11'de, yorumlar DECISIONS.md YAKINDA-SIFIR "Tur 7".
+
 ## 1. Yaratık başına durum
 
 "Çalışan" sütunu savaşta motorun yaptığı imza saldırı/özellikleri (taban saldırılar dahil; direnç, bağışıklık, durum bağışıklığı, duyu ve faz 2 kayıtta); "Planlı" sütunu motor karşılığı olmayan, Dungeondex'te "(planlı)" ekiyle görünen satırlar ve nedeni. Planlı satırı olan yaratık o kısım olmadan taban saldırılarıyla dövüşür. Özet: 35 yaratıkta 31 planlı satır; 10 yaratık tam çalışır (quill-pard, bukrek-yavrusu, ash-reptile, moss-giant, bone-keeper, statue-golem, cursed-king, maelstrom-maw, walking-grove, cursed-jailer).
@@ -213,3 +217,37 @@ Kayıt sürümü 33 aynı (yeni olay yok). Hızlı regresyon `src/sim/anlati123R
   "havuza girmez" beklentisi kullanıcı kararıyla güncellendi (veri farkı). Biri test turu sürerken dosya değiştiği için kırmızı
   (`fuzyonBicim.test.ts`; tek başına yeşil). Dördü `origin/birlesik`'te de kırmızı, bu işle ilgisiz: `freeHexHizli` (yüzey dolgusu 0,26),
   `k43multihex` (YZ çok altıgen hedef sırası), `mc6Jeton` (jeton özeti altını), `haleVaryant` (Celestial halesiz sprite sayısı).
+
+## 11. YAKINDA-SIFIR Tur 7 (2026-12-11; kural sürümü 136)
+
+Tek kaynak yine `scripts/lib/yeni-imza.mjs`: `planli` alanı kalktı; her satır `calisanEk` + veri. Yeni alanlar: `ozel` (savaş başı
+kurulum ve kancalar, `src/battle/yeniImzaCore.ts` `YeniOzel`), `mek` (katalog gücü `ozel.yeni`), `boluk` (faz 2 sürüm 136 + Multiattack
+yarıya), `kismi` (Dungeondex'te kısmi). Savaş başı kurulum `start_battle` komutunda (`src/battle/yeniImza.ts` `yeniImzaStartEvents`,
+olay `imza_kurulum`; konumlar kurulumdan sonra belli olduğu için), tur başı/komut sonu/saldırı/büyü kancaları aynı dosyada.
+Testler `src/battle/yeniImza.test.ts`.
+
+| Yaratık | Özellik | Karşılık |
+|---|---|---|
+| Korkuluk, Kemik Yılanı, Göl Atı, Gemi Kurdu, Buz Altı Kapanı | Kılık / False Appearance | gizli başlar (bulma DC = imza DC'si); hareket ya da saldırıda açığa çıkar; günlüğe yazılmaz |
+| Yeti, Batak Yayını | Kamuflaj | zemin koşullu Gizlen avantajı (kar/buz; çamur/su) |
+| Boynuzlu Avcı | Forest Only | bonus eylemle Gizlen yalnız çalılık/ağaç/ağaç dibinde |
+| Lanetli Gladyatör | Bound Weapon, Battering Ram Push | silahı düşürülmez; 20 ft hücumla 10 ft itme |
+| Lanetli Yemin Bozan | Hooves on the Fallen | Prone hedefe ek Nd8 ezici |
+| Koro-yı Nisyan | Nine Voices, Deaf, Relentless | DC her tur −4…+4; aura duymayana işlemez; Relentless sürüm 136 |
+| Gonca-i Bükrek | Coils | 2 bağlı gövde, ortak can havuzu, yalnız Gövde Darbesi |
+| Göl Atı | Adhesive Touch, Drag Under, Lure | vuranı yakalar; tur başı en yakın derin suya 10 ft; çekme + Charmed (kısmi) |
+| Sülük Anası | Blood Drain | verdiği hasarın yarısı kadar iyileşir |
+| Boğulmuş Tayfa, Mora Bölüğü | Company | yarı canda faz 2, Multiattack yarıya |
+| Gemi Kurdu | Deck Breaker | geçtiği güverte zorlu arazi |
+| Ork Borucu | War Horn | Tough çağırır, Recharge 5 |
+| Kaçırıcı | Kidnap | kenarda yakalı masumla çıkar (masum ölü sayılır); yapay zekâ kullanır |
+| Buz Altı Kapanı | Under the Ice | gizli başlar, yakın dövüşte yakalar, suya çeker (kısmi) |
+| Nazire | Mirror Copy | en iyi AC/saldırı bonusu/silah hasarı (yalnız yüksekse; kısmi) |
+| Yâr-ı Kadim | Old Friend | Charm benzeri, hasarla biter (taraf değiştirme yerine; kısmi) |
+| Han-ı Yağma, Taht-ı Yağma | Living Inn / Throne | kapılar kilit DC 25, tur başı mobilya DEX 30 ft (kısmi: can yalnız ocakta/tahtta yok) |
+| Efsunbağa | Spell Eater | 30 ft içinde büyü: geçici can 5 × seviye + saldırı avantajı |
+| Zulmet | Lightless | karanlıkta yalnız Blindsight/Truesight menzilindeki onu hedefler; tur başı 30 ft ışık söner |
+| Lanetli Cellat | Hidden Head | uzak köşede saklı baş (AC 15, can 40, DC 15); Cellat yığılınca açığa çıkar, başın turunda yarı canla kalkar |
+| Lanetli Kadı | Edict | sıralı ferman (saldırı → büyü → yürüme), çiğneyen bir kez 4d10 psişik |
+
+Denge ölçülmedi (hafif doğrulama modu); ölçüm "Dungeondex öncesi tam test turu"na kalır.

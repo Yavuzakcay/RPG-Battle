@@ -73,7 +73,7 @@ Ek paket alt sınıfının her özelliği `ilkeller` dizisi taşıyabilir: `"ilk
 | `saldiriEtkisi` | 136: hedefe göre saldırı zarı kipi ya da bonusu (koşullar hedefle değerlendirilir); `yon: bana` sana yapılan saldırılara. | `pasif` | Silah saldırısı kip kaynakları (`features.ts` `weaponAttackEvents`, kanca `p136hook.ts` `attackMods136`); silaha bağlı eşyada yalnız o silahla. |
 | `buyuGucu` | 136: büyü kurtarma DC'si ve büyü saldırısı eklentisi (koşulsuz pasif). | `pasif` | Savaşçı kurulurken `spellSaveDc`/`spellAttack` (136+ savaş). |
 | `beceriBonusu` | 136: beceri kontrollerine sabit eklenti (eksi olabilir) ya da avantaj (pasif; koşullu da). | `pasif` | Süren etki `skillPlus136` (`rules/skills.ts` `skillBonus`; koşullu da) ve avantaj `checkAdvSkill` (136+ savaş). |
-| `silahOzelligi` | 136: eşya silahının özelliği (bağlı silah): saldırı/hasar yeteneği seçimi, hasar türü, Heavy yok, erişim. | `pasif` | Savaşçı kurulurken bağlı silahın saldırı seçenekleri (`create.ts`; 136+ savaş). |
+| `silahOzelligi` | 136: eşya silahının özelliği (bağlı silah): saldırı/hasar yeteneği seçimi, hasar türü, Heavy yok, erişim; hasar zarı, ustalık, Light, Two-Handed, menzil (katalog silahının taban silahtan farkı). | `pasif` | Savaşçı kurulurken bağlı silahın saldırı seçenekleri (`create.ts`; 136+ savaş). |
 | `aniOlum` | 136 (Tur 5): anında ölüm (Nine Lives Stealer, Vorpal Sword, Talisman of Pure Good). Kurtulmalı: geçemeyen ölür (Death Ward bir kez boşa çıkarır), geçen `basariZar` hasarı alır. `kafa`: kurtulmasız kafa kesme; kesilemeyen (kesme hasarına bağışık, başsız tür: ooze, elemental, plant; Gargantuan) ya da Legendary Resistance harcayan `yerineZar` alır. | `isabet`, `eylem` | Ölüm `damageEffect` (can + azami can: `instant_death`; Power Word Kill yolu, `spells69.ts`); kurtulma `resolveSave` + `saveMode`; `paket/p136.ts` `aniOlumRun`. |
 | `bedel` | 136: kendine direnç dışı hasar (güç bedeli). | `eylem`, `bonus` | `effect_tick` (direnç uygulanmaz). |
 | `sonrakiIsabet` | 136: sonraki isabetli saldırına ek hasar (bir kez); istenirse o turdaki saldırılara avantaj ya da bonus. | `bonus`, `eylem`, `isabet`, `oldurunce`, `turBasi`, `hasarVerince`, `kurtulunca`, `iyilestirince`, `durumVerince`, `dashYapinca`, `ziplayinca`, `yakinVuruldum`, `iskalandim`, `iyilesince`, `saldirmadanTurSonu`, `kurtulamadi`, `buyuVerince`, `uzaktanIskalandim`, `bicimeGirince`, `turSonu` | Sahibinde süren etki `p136Next` (isabet kancası harcar), `attackAdv`/`attackBonus136`. |
@@ -1533,7 +1533,7 @@ Silahla bağ: zorla elinden alınamaz (Incapacitated değilken) ve yere düşmü
 
 ## `silahOzelligi`
 
-136: eşya silahının özelliği (bağlı silah): saldırı/hasar yeteneği seçimi, hasar türü, Heavy yok, erişim.
+136: eşya silahının özelliği (bağlı silah): saldırı/hasar yeteneği seçimi, hasar türü, Heavy yok, erişim; hasar zarı, ustalık, Light, Two-Handed, menzil (katalog silahının taban silahtan farkı).
 
 - Tetikler: `pasif` (varsayılan `pasif`).
 - Sistem ve kanca: Savaşçı kurulurken bağlı silahın saldırı seçenekleri (`create.ts`; 136+ savaş).
@@ -1544,6 +1544,12 @@ Silahla bağ: zorla elinden alınamaz (Incapacitated değilken) ve yere düşmü
 | `hasarTuru` | hasar türü | hayır | — | Silahın hasar türü. |
 | `agirYok` | true/false | hayır | `false` | Heavy özelliği yok (düşük STR/DEX dezavantajı kalkar). |
 | `erisimFt` | tamsayı | hayır | — | Yakın dövüş erişimi (ft). |
+| `zar` | nesne/liste (açıklamadaki biçim) | hayır | — | YAKINDA-SIFIR kilit turu: hasar zarı ("1d8"; değiştirici aynı kalır). |
+| `zarIkiEl` | nesne/liste (açıklamadaki biçim) | hayır | — | İki elle tutulan seçenekte hasar zarı (Versatile ya da `ikiEl`). |
+| `ustalik` | seçenek: `cleave`, `graze`, `nick`, `push`, `sap`, `slow`, `topple`, `vex` | hayır | `"cleave"` | Silahın ustalığı (karakter bu silahta ustalık seçtiyse onun yerine). |
+| `hafif` | true/false | hayır | `false` | Light (saldırı seçeneği; yan el kuralı taban silahınki). **Kısmi:** Yan el (Light ek saldırısı) uygunluğu taban silahın verisinden.. |
+| `ikiEl` | true/false | hayır | `false` | Two-Handed: iki elle tutulur (Great Weapon Fighting zarı). **Kısmi:** Kalkan ve yan el engeli taban silahın verisinden.. |
+| `menzil` | nesne/liste (açıklamadaki biçim) | hayır | — | Menzilli/fırlatılan seçeneğin normal ve uzun menzili `[15, 45]` (ft). |
 
 Örnek:
 

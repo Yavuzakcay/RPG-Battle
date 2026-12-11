@@ -100,7 +100,8 @@ describe('V2-HARITA B3: 3 ft fikstürü', () => {
   it('replay ve kayıt: başlangıç olayından aynı durum, kayıt sürümü 38 ölçeği taşır', () => {
     const { state, events } = battle();
     expect(replay(events)).toEqual(state);
-    expect(SAVE_VERSION).toBe(38);
+    // YAKINDA-SIFIR Tur 7: 39 (`imza_kurulum` olayı); 38 hâlâ yüklenir.
+    expect(SAVE_VERSION).toBeGreaterThanOrEqual(38);
     const back = restoreSession(serializeSession(createSession(state, events)));
     expect(back.ok && back.session.state.hexFeet).toBe(3);
   });

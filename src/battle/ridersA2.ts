@@ -22,7 +22,7 @@ import { rollTag } from '../rules/dice';
 import { autoFailsStrDexSave } from '../rules/conditions';
 import { saveDice } from './effectDice';
 import { makeTimer, saveMode, type Spec } from './durations';
-import { fitsSize } from './grapple';
+import { chargeHolds, fitsSize } from './grapple';
 import { damageEffect } from './maprules';
 import { forcedMove } from './motion';
 import { applyEvents } from './reduce';
@@ -40,7 +40,8 @@ type EffectSpec = Partial<ActiveEffect> & { name: string; sure: Duration; unique
 export interface A2Spec {
   conditions?: Array<Spec & { condition: string }>;
   conditionSave?: { ability: Ability; dc: number };
-  push?: { mode: 'push' | 'pull'; ft: number; maxSize?: string; adjacent?: boolean };
+  /** `charge` (YAKINDA-SIFIR Tur 7, 136+): yalnız en az bu kadar ft düz hücumla vurunca (Battering Ram: Push); 135 ve altında hiç. */
+  push?: { mode: 'push' | 'pull'; ft: number; maxSize?: string; adjacent?: boolean; charge?: number };
   effect?: EffectSpec;
   self?: EffectSpec;
   extra?: Part[];
@@ -284,7 +285,8 @@ export function a2Events(state: BattleState, actor: Combatant, target: Combatant
     }
   }
   // İtme/çekme (K53 forcedMove; çarpma ev kuralı kendiliğinden). Çekmede `adjacent`: bitişiğe dek.
-  if (a.push && fitsSize(target, a.push.maxSize) && target.pos && actor.pos) {
+  if (a.push && fitsSize(target, a.push.maxSize) && target.pos && actor.pos
+    && (a.push.charge === undefined || (yakindaOn(state) && chargeHolds(actor, target, a.push.charge, state)))) {
     const cur = applyEvents(state, out);
     const p = a.push;
     const feet = p.adjacent ? Math.max(0, hexToFt(distance(actor.pos, target.pos as Offset) - 1, state)) : p.ft;

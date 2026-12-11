@@ -2,6 +2,7 @@
  * İstekleri (komutları) doğrular ve çözümler: kim neyi yapabilir, zarlar, kurallar.
  * Sonuç olarak olaylar üretir. Bu kod "yetkili" tarafta (GM'in cihazı veya sunucu) çalışır.
  */
+import { bagliSilah } from './yeniImzaCore';
 import { diveProblem, executeDive } from './dalis';
 import { hexToFt } from '../rules/hexScale';
 import { spellImmuneFilter } from './bossSavunma';
@@ -113,6 +114,8 @@ import { superiorInspirationEvents } from './bard';
 import { evergreenEvents, executeWildResurgence, executeWildShape, shapeCleanup } from './druid';
 import { executePossessionLeave, executeSetupWard, hallowSyncEvents, possessionCleanup, possessionCommandProblem, setupWardOf, wardTeleportEvents } from './possession';
 import { executeMindJump, executeMindReturn, mindOpeningEvents, zihinCleanup, zihinCommandProblem, zihinGate } from './zihinAtlama';
+import { yeniImzaStartEvents } from './yeniImza';
+import { yakindaOn } from './yakindaSurum';
 import { zihinHitReset } from './zihinCore';
 import { poolCreateEvents, poolSyncEvents } from './hpPool';
 import { executeSetupSummon, executeSummonMove, summonCleanup } from './summons';
@@ -489,6 +492,9 @@ function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, r
     meta.push(...moraleStartEvents(begun.state));
     // Görev MORA-CUBBE-VE-DENGE (117+): zihin atlayanın açılış hamlesi (ilk turdan önce; bonus eylem).
     meta.push(...mindOpeningEvents(begun.state, rng));
+    // Görev YAKINDA-SIFIR Tur 7 (136+): yeni yaratıkların savaş başı imzaları (yerleştirmeden sonra: kılık, kopya, eski dost, kıvrım,
+    // saklı baş, kilitli kapılar; `imza_kurulum` + mevcut olaylar).
+    if (yakindaOn(begun.state)) meta.push(...yeniImzaStartEvents(meta.length ? applyEvents(begun.state, meta) : begun.state));
     const started = meta.length > 0 ? { ok: true as const, state: applyEvents(begun.state, meta), events: [...begun.events, ...meta] } : begun;
     // Sıra bir masumla (ya da uyuyan/habersiz grup üyesiyle, Görev S4) başlıyorsa turu hemen atlanır.
     const first = started.state.combatants[currentActorId(started.state)];
@@ -679,7 +685,8 @@ function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, r
   const gas = actor.effects?.find((e) => e.noAttack);
   if (gas && NO_ATTACK_COMMANDS.includes(cmd.type)) return fail(`${gas.name} sürerken saldırı ve büyü yapılamaz.`);
   // Kuyruk S1 (Suggestion "bırak"): silahını bırakan silahla saldıramaz (silahsız vuruş serbest; canavar saldırıları da durur).
-  const dropped = actor.effects?.find((e) => e.disarmed);
+  // Görev YAKINDA-SIFIR Tur 7 (136+): Bound Weapon (Lanetli Gladyatör): silahı elinden düşmez, bırakma etkisi saldırısını durdurmaz.
+  const dropped = bagliSilah(state, actor) ? undefined : actor.effects?.find((e) => e.disarmed);
   if (dropped && (((cmd.type === 'attack' || cmd.type === 'offhand_attack') && !('option' in cmd && cmd.option?.weaponId === 'unarmed-strike')) || cmd.type === 'monster_attack' || cmd.type === 'multiattack')) return fail(`${dropped.name}: silahını bıraktı, silahla saldıramaz.`);
   // Kuyruk MB1 (68+, B23; SRD Lance "Two-Handed (unless mounted)"): binekte değilken diğer el doluysa (kalkan, yan el) kullanılamaz.
   if (cmd.type === 'attack' && cmd.option?.unlessMounted && cmd.option.handBusy && !actor.riding && binekOn(state)) return fail(`${cmd.option.label}: binekte değilken iki el ister (kalkan ya da yan el silahıyla kullanılamaz).`);

@@ -204,14 +204,21 @@ export function itemSpells136(bag: PaketBag | undefined, known: readonly string[
   return out;
 }
 
-/** Görev YAKINDA-SIFIR (136): eşya silahının özellik değişimi (`silahOzelligi`): yetenek seçimi, hasar türü, Heavy yok, erişim. */
-export interface WeaponProps136 { yetenek?: string; hasarTuru?: string; agirYok?: boolean; erisimFt?: number }
+/**
+ * Görev YAKINDA-SIFIR (136): eşya silahının özellik değişimi (`silahOzelligi`): yetenek seçimi, hasar türü, Heavy yok, erişim;
+ * kilit turu: hasar zarı (tek el / iki el), ustalık, Light, Two-Handed, menzil (katalog silahının taban silahtan farkı).
+ */
+export interface WeaponProps136 { yetenek?: string; hasarTuru?: string; agirYok?: boolean; erisimFt?: number; zar?: string; zarIkiEl?: string;
+  ustalik?: string; hafif?: boolean; ikiEl?: boolean; menzil?: [number, number] }
 export function weaponProps136(bag: PaketBag | undefined): Array<{ silah: string | null | undefined; props: WeaponProps136 }> {
   const out: Array<{ silah: string | null | undefined; props: WeaponProps136 }> = [];
   for (const f of bag?.ozellikler ?? []) for (const p of f.ilkeller) {
     if (p.tur !== 'silahOzelligi') continue;
     out.push({ silah: f.silah, props: { ...(typeof p.yetenek === 'string' ? { yetenek: p.yetenek } : {}), ...(typeof p.hasarTuru === 'string' ? { hasarTuru: p.hasarTuru } : {}),
-      ...(p.agirYok === true ? { agirYok: true } : {}), ...(typeof p.erisimFt === 'number' ? { erisimFt: p.erisimFt } : {}) } });
+      ...(p.agirYok === true ? { agirYok: true } : {}), ...(typeof p.erisimFt === 'number' ? { erisimFt: p.erisimFt } : {}),
+      ...(typeof p.zar === 'string' ? { zar: p.zar } : {}), ...(typeof p.zarIkiEl === 'string' ? { zarIkiEl: p.zarIkiEl } : {}),
+      ...(typeof p.ustalik === 'string' ? { ustalik: p.ustalik } : {}), ...(p.hafif === true ? { hafif: true } : {}), ...(p.ikiEl === true ? { ikiEl: true } : {}),
+      ...(Array.isArray(p.menzil) && p.menzil.length === 2 ? { menzil: [Number(p.menzil[0]), Number(p.menzil[1])] as [number, number] } : {}) } });
   }
   return out;
 }

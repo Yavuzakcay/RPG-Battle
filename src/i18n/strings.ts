@@ -72,7 +72,7 @@ const tr = {
     heroicPass: (from: string): string => `${from} zaten Heroic Inspiration taşıyor. Yeni hak:`, heroicLose: 'Kaybolsun', heroicTo: (n: string): string => `${n} alsın`, heroicApply: 'Uygula',
     heroicDone: (to: string): string => `${to}: Heroic Inspiration kazandı.`, heroicLost: (n: string): string => `${n}: yeni Heroic Inspiration kayboldu (bir seferde en çok bir).`,
     heroicTitle: 'Heroic Inspiration (Game Master)',
-    cardMastery: (list: string) => `Ustalık: ${list}`, notWorking: 'oyunda henüz çalışmıyor',
+    cardMastery: (list: string) => `Ustalık: ${list}`,
     // ARAYUZ-SADE-4: kart eylemleri katı, durum satırının ekleri, dinlenme katı.
     cardMore: 'Diğer',
     // ARAYUZ-SADE-8 (K4): kaynak simgesinin adı (title + aria-label).
@@ -175,7 +175,7 @@ const tr = {
     formFly: 'uçma', formSwim: 'yüzme', formFusion: 'Füzyon',
     formStale: (notBeast: boolean) => `artık uygun değil (${notBeast ? 'türü Beast değil' : 'bu seviyede alınamaz'}); sayılmaz`,
     formStaleTip: 'Kayıtta kalır, savaşta kullanılmaz; seviye geri gelince yine geçerli. Dokununca listeden çıkar.',
-    legend: { ok: 'savaşta çalışır', partial: 'kısmen çalışır', none: 'savaşta etkisi yok (savaş dışı)', missing: 'oyunda henüz yok' } as Record<string, string>, invocationOffCombat: 'savaş dışı, Game Master notu',
+    legend: { ok: 'savaşta çalışır', partial: 'kısmen çalışır', none: 'savaşta etkisi yok (savaş dışı)' } as Record<string, string>, invocationOffCombat: 'savaş dışı, Game Master notu',
     invocationNeeds: (name: string) => `Önce ${name} seçilmeli.`,
     invocationNone: 'oyunda etkisi yok', pactWeapon: 'Pact silahı',
     metamagicCost: (n: number) => `${n} SP`,
@@ -189,7 +189,7 @@ const tr = {
       transmuted: 'Acid, Cold, Fire, Lightning, Poison ya da Thunder hasarını bu listedeki başka bir türe çevir.' } as Record<string, string>,
     altOption: (name: string, n: number) => `${name} (feat yerine ${n} Cleric cantrip'i)`,
     altNote: (n: number) => `Büyüler bölümünden ${n} Cleric cantrip'i seç; CHA ile yapılır.`,
-    otherLists: 'Başka sınıf listeleri', alwaysPreparedTag: 'her zaman hazır', alwaysPrepared: (list: string) => `Her zaman hazır (sayıya girmez): ${list}.`, spellNotWorking: 'Yakında: oyunda henüz çalışmıyor', spellOffCombat: 'savaş dışı', spellOffCombatTip: 'Savaşta mekanik karşılığı yok; yapınca Game Master\'a not düşer.',
+    otherLists: 'Başka sınıf listeleri', alwaysPreparedTag: 'her zaman hazır', alwaysPrepared: (list: string) => `Her zaman hazır (sayıya girmez): ${list}.`, spellOffCombat: 'savaş dışı', spellOffCombatTip: 'Savaşta mekanik karşılığı yok; yapınca Game Master\'a not düşer.',
     progress: 'Seviye ilerlemesi',
     progressHelp: 'Yetenek artışı (ASI) ya da feat yuvaları sınıf tablosundaki seviyelerde açılır. Boş bırakılan yuva skorları değiştirmez.',
     originFeat: 'Köken feat\'i (Origin feat)', noFeat: 'Seçilmedi',
@@ -229,26 +229,22 @@ const tr = {
     /** Görev P7: ek paket ilkellerinin kısa özeti (özellik kartı). */
     paketOzet: { ekHasar: 'isabette ek zar', direnc: 'direnç', aura: 'aura', tepki: 'tepki', gecicCan: 'geçici can', iyilestirme: 'iyileştirme', hasar: 'hasar', durumUygula: 'durum uygular', isaret: 'işaret', cagir: 'yaratık çağırır', boyut: 'büyüme', ucus: 'uçuş', isinlan: 'ışınlanma', zorlaHareket: 'itme/çekme', olumdenDon: 'ölümden döner', ekSaldiri: 'ek saldırı', zarEtkisi: 'zar/savunma eklentisi', kaynak: 'kullanım havuzu', bicim: 'biçim', yuzeyOlustur: 'yüzey/zemin', buyuVer: 'hazır büyüler', buyuDegisimi: 'büyü güçlendirme', gorunmezlik: 'görünmezlik', moralEtkisi: 'moral', zarMuhru: 'saklı zar', engeldenGec: 'engelden geçer', hiz: 'hız', buyuluVurus: 'büyülü vuruş', zarDegistir: 'hasar zarlarını değiştirir', koruma: 'koruma', algi: 'algı', cagirGuclendir: 'çağrıları güçlendirir', ortakCan: 'ortak can havuzu', yuvaGeriKazan: 'büyü yuvası geri kazanır', meydanOkuma: 'meydan okuma', saldirmadanSave: 'saldırmadan önce kurtulma', kaynakYenile: 'kullanım geri kazanır', tepkiHakki: 'her turda tepki', zarYenile: 'zarı yeniden attırır', buyuPaylas: 'büyüyü dostla paylaşır', kontrolEt: 'yaratık yönetir', zamanDurdur: 'zamanı durdurur', flurryEk: 'ek Flurry vuruşu', olumZari: 'ölüm kurtulmasında can', canArtisi: 'en çok can artışı', silahFirlat: 'silah fırlatılır ve döner', silahBagi: 'silah bağı', yetkinlik: 'zırh/silah eğitimi', ilham: 'ilham zarı değişikliği', buyuSakla: 'büyü saklama', gucDeposu: 'güç deposu', zarYarisi: 'zar yarışı', zarHavuzu: 'zar havuzu' } as Record<string, string>,
     paketEtki: { avantajSifirla: 'avantaj sıfırlama', hareketEt: 'hareket', hizSifir: 'hızı sıfırlar', buyuIptal: 'büyü iptali', hasarEkle: 'ek hasar', saldiriYap: 'karşı saldırı', yansit: 'yansıtma' } as Record<string, string>,
-    featStatus: { ok: 'uygulanıyor', partial: 'kısmen', none: 'savaşta etkisi yok', missing: 'oyunda henüz yok', story: 'hikâye: savaş dışı (anlatım)' } as Record<string, string>,
+    featStatus: { ok: 'uygulanıyor', partial: 'kısmen', none: 'savaşta etkisi yok', story: 'hikâye: savaş dışı (anlatım)' } as Record<string, string>,
     expertise: (n: number, chosen: number) => `Uzmanlık (Expertise): ${n} beceri seç (${chosen} seçildi); yetkinlik bonusu iki kat.`,
     masteryTitle: (n: number, max: number) => `Silah ustalığı (Weapon Mastery): ${n} / ${max}`,
     masteryHelp: (melee: boolean, swap: number | null) =>
       `Ustalığını kullanacağın silahları seç${melee ? ' (yalnızca yakın dövüş silahları)' : ''}; her silahın ustalığı SRD silah tablosundan. Savaşta etkisi otomatik uygulanır. Uzun dinlenmede ${swap === null ? 'seçimlerin hepsi' : `${swap} seçim`} değiştirilebilir.`,
-    masteryNotWorking: 'oyunda henüz çalışmıyor',
     sumMastery: (list: string) => `Silah ustalığı: ${list}.`,
     features: 'Sınıf özellikleri',
     featureLine: (level: number, name: string, status: string) => `${level}. ${name}: ${status}`,
-    notYet: (names: string) => `Bu seviyede henüz oyunda olmayan özellikler: ${names}.`,
-    experimental: (from: number) => `${from}+ seviye deneysel: bazı sınıf özellikleri oyunda henüz yok, karakter olduğundan zayıf oynayabilir.`,
-    missingList: (list: string) => `Bu seviyeye dek eksik: ${list}.`,
+    experimental: (from: number) => `${from}+ seviye deneysel: içe aktarılan paketteki bazı özellikler oyunda çalışmıyor, karakter olduğundan zayıf oynayabilir.`,
     sumFeats: (list: string) => `Feat'ler: ${list}.`,
     withAdvancement: (n: number) => `→ ${n} (seviye ilerlemesiyle)`,
     wiz: {
       title: 'Karakter oluştur',
       // Görev SD3: sadeleştirilmiş oluşturucu metinleri (düz Türkçe; İngilizce SRD adları yalnızca ⓘ'de).
-      powers: 'Sınıf güçlerin', featureLevel: (n: number) => `${n}. seviye`, soonTag: 'yakında',
+      powers: 'Sınıf güçlerin', featureLevel: (n: number) => `${n}. seviye`, packOffTag: 'çalışmıyor (paket)',
       moreFeatures: (n: number) => `Diğer güçler (${n})`, enName: (n: string) => `İngilizce adı: ${n}`,
-      comingFeatures: (list: string) => `Yakında oyuna gelecek: ${list}.`,
       metamagicFold: (n: number, k: number) => `Büyü biçimleri: ${k}/${n} seçildi`,
       invocationFold: (n: number, k: number) => `Karanlık çağrılar: ${k}/${n} seçildi`,
       formFold: (n: number, k: number) => `Hayvan biçimleri: ${k}/${n} seçildi (boşsa en güçlüleri)`,
@@ -305,7 +301,6 @@ const tr = {
       resist: (list: string) => `Direnç: ${list}`,
       hitDie: (d: number) => `Can zarı d${d}`, saves: (list: string) => `Kurtarma: ${list}`, castAbility: (a: string) => `Büyü yeteneği: ${a}`,
       noCasting: 'Büyü yok', subclassAtLevel: (lvl: number) => `Alt sınıf ${lvl}. seviyede`,
-      comingSoon: 'Yakında', comingSoonText: 'Bu sınıfın alt sınıfları henüz oyunda yok. Eklendikçe 3. seviyeden itibaren buradan seçeceksin.',
       subclassCleared: (id: string) => `Kayıtlı alt sınıf (${id}) bu sınıfta bulunamadı; boş bırakıldı.`,
       method: 'Yöntem', pointsLeft: (left: number, budget: number) => `Kalan puan ${left} / ${budget}`,
       baseBonus: (base: number, bg: number) => `${base} temel + ${bg} geçmiş`,
@@ -323,7 +318,7 @@ const tr = {
       // Görev K3: tek ilk adım (kimlik, tür, soy, sınıf) ve jeton önizlemesi.
       countCantrips: (n: number, max: number) => `Cantrip ${n} / ${max}`, countPrepared: (n: number, max: number) => `Hazırlanan ${n} / ${max}`,
       countBook: (n: number, max: number) => `Büyü kitabı ${n} / ${max}`, cantripGroup: 'Cantrip\'ler', levelGroup: (lv: number) => `${lv}. seviye`,
-      lockedGroup: (n: number) => `${n} büyü · bu seviyede erişilemez`, spellNotInGame: 'oyunda yok', spellBookTag: 'Kitaba ekle', spellPrepTag: 'Hazırla',
+      lockedGroup: (n: number) => `${n} büyü · bu seviyede erişilemez`, spellBookTag: 'Kitaba ekle', spellPrepTag: 'Hazırla',
       tomeCantrips: (n: number, max: number) => `Pact of the Tome: her sınıftan cantrip (${n} / ${max})`,
       spellKnowTag: 'Öğren', spellBookOn: 'Kitapta', spellPrepOn: 'Hazırlandı', spellKnowOn: 'Öğrenildi', altCantrips: 'Seçenekten gelen cantrip\'ler', countAlt: (n: number, max: number): string => `Seçenek cantrip: ${n}/${max}`,
       proficient: 'yetkin', notProficient: 'yetkin değil', onlyProficient: 'Yalnızca yetkin olduklarım',
@@ -353,8 +348,8 @@ const tr = {
       skillFromBg: (bg: string) => `Geçmiş (${bg})`, countOther: (n: number, max: number) => `Ek beceri (tür) ${n}/${max}`,
       skillConflict: 'sınıftan da seçilmiş: başka bir sınıf becerisi seç',
       raceBonusNote: 'Yetenek puanı bonusu türden değil, geçmişten gelir.',
-      // Kuyruk AS1a: alt soy buff/debuff açıklamaları (yalnızca metin; etkisi henüz oyunda çalışmıyor).
-      lineageBuff: 'Artı', lineageDebuff: 'Eksi', lineageStatus: { calisir: 'çalışır', kismi: 'kısmi', planli: 'planlı' } as Record<string, string>, lineageNotYet: 'Bu etkiler henüz oyunda çalışmıyor (planlı); şimdilik yalnızca açıklama.',
+      // Kuyruk AS1a: alt soy buff/debuff açıklamaları (AS1b'den beri etkileri çalışır: `soyEtki.ts`).
+      lineageBuff: 'Artı', lineageDebuff: 'Eksi',
       lineageOptionalHint: 'İsteğe bağlı: kültür seçilmedi; seçene dek kültür etkisi yok.',
       // ARAYUZ-SADE-8 (S10): seviye listesinin grupları.
       levelRange: (a: number, b: number): string => `Seviye ${a}–${b}`,
@@ -364,7 +359,7 @@ const tr = {
       exileRequired: 'Sur Dışı için Sürgün kültürünü seç.', skinTitle: 'Ten tonu', exileTitle: 'Sürgün', exileHelp: 'Sur Dışı olarak hangi kültürden sürüldüğünü seç: yalnız görünümü belirler, yetenek ve kusurlar Sur Dışı\'nınki kalır.', skinHelp: 'Ten tonu kültürden gelir; Sur Dışı seçeneğinde sürgün kültürünün tonu geçerli, yoksa üç ton.',
       cultureTitle: 'Kültür',
       lineageAbilities: 'Soy yetenekleri', lineageSwap: (spell: string) => `${spell} yerine (soy cantrip'i)`, preview: 'Jeton önizlemesi',
-      notInGame: 'henüz oyunda yok', offCombat: 'savaş dışı: Game Master anlatır',
+      offCombat: 'savaş dışı: Game Master anlatır',
       giantNote: {
         cloud: 'Bonus eylemle; yapay zekâ kullanmaz',
         fire: 'Silah isabetinde otomatik, turda bir kez (büyü saldırısında yok)',
