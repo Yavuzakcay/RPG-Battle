@@ -1056,7 +1056,7 @@ export const TR_EXTRA = {
         don: 'Giyme / çıkarma', strength: 'Güç şartı', stealth: 'Gizlen', category: 'Sınıf', reason: 'Not', diff: 'Oyunda farklı', fixedDc: 'Sabit DC', setAbility: 'Yetenek değeri', requires: 'Giyme şartı',
         base: 'Taban silah / zırh', baseDiff: 'Taban farkı (henüz oyunda yok)', attuneBy: 'Uyum koşulu', source: 'Kaynak', features: 'Çalışan / çalışmayan güç' },
       katNadirlik: { olagandisi: 'Sıra Dışı', nadir: 'Nadir', cokNadir: 'Çok Nadir', efsanevi: 'Efsanevi', yadigar: 'Yadigâr' } as Record<string, string>,
-      katDurum: { calisir: 'çalışır', kismi: 'kısmen çalışır', planli: 'planlı (henüz oyunda yok)', calismiyor: 'çalışmıyor' } as Record<string, string>,
+      katDurum: { calisir: 'çalışır', kismi: 'kısmen çalışır', planli: 'planlı (henüz oyunda yok)', calismiyor: 'çalışmıyor', hikaye: 'hikâye (Serüven / Game Master)', 'savas-disi': 'savaş dışı' } as Record<string, string>,
       katKaynak: (ref: string) => `Dice & Hex özgün eşya kataloğu (${ref})`, priceless: 'Satılamaz / paha biçilemez',
       // Görev MUHUR-TASI-PROSPEKTUS: Mühür taşı bilgi satırları (kademe PDF Kaltakkıran §4 tablosundan; ruh data/bosslar-muhur.json `ganimet`).
       muhur: { kademe: 'Kademe', ruh: 'Mühür Ruhu', socket: 'Takılabilir', hosts: { zirh: 'zırh', kalkan: 'kalkan', cubbe: 'cübbe (nadir ve üstü)', ozel: "Hex'in Paladin Zırhı, Koruyucu Ejderha Mührü" } as Record<string, string>, tier: { 1: 'Seviye 1 · Çatlak Taş', 2: 'Seviye 2 · Uyanmış Taş', 3: 'Seviye 3 · Boss Taşı' } as Record<number, string> },

@@ -145,6 +145,13 @@ export function effectTurnStartEvents(state: BattleState, id: string, rng: Rng):
       // Kuyruk 19: Compulsion: seçilen yön yalnızca bu tur için; hareketten sonra silinir (her tur yeniden bonus eylem).
       evs = [...evs, ...compelEvents(current, id, e, 'direction', rng), { type: 'effect_added', targetId: id, effect: { ...e, compel: {} } }];
     }
+    // Görev YAKINDA-SIFIR Tur 5 (136+, SRD 5.2.1 Berserker Axe): çılgın yaratık tur başında 60 ft içinde yaratık yoksa
+    // sakinleşir; varsa en yakın yaratığa yürür ve eylemiyle ona saldırır (Extra Attack'la sıradaki en yakına).
+    if (e.berserk136) {
+      const r = berserkTurn(current, id, e, rng);
+      evs = [...evs, ...r.events];
+      if (r.skip) skip = true;
+    }
     if (e.confused) {
       const r = confusionTurn(current, id, e, rng);
       evs = [...evs, ...r.events];
@@ -297,6 +304,45 @@ function confusionTurn(state: BattleState, id: string, e: ActiveEffect, rng: Rng
   if (!api || !near.length) return { events: [note('erişiminde yaratık yok, eylem yapmaz'), lost], skip: true };
   const pick = near[rollDie(near.length, rollTag(rng, { by: id, kind: 'check' })) - 1] as Combatant;
   return { events: [note(`rastgele hedefe saldırır: ${pick.name}`), ...api.strike(state, id, pick.id, rng), lost], skip: true };
+}
+
+/**
+ * Görev YAKINDA-SIFIR Tur 5 (SRD 5.2.1 Berserker Axe, "Curse"): 60 ft içinde (görülen ya da duyulan) yaratık yoksa çılgınlık
+ * biter. Varsa eylemi en yakın yaratığa saldırmaktır: önce ona yürür (zorlama), sonra `attacksPerAction` kez saldırır; hedef
+ * düşerse sıradaki en yakına geçer; eşit uzaklıkta rastgele. ⚠ yorum: "duyulan" ayrımı yok (60 ft içindeki her canlı yaratık).
+ */
+function berserkTurn(state: BattleState, id: string, e: ActiveEffect, rng: Rng): { events: BattleEvent[]; skip: boolean } {
+  const me0 = state.combatants[id];
+  if (!me0?.pos || me0.hp <= 0) return { events: [], skip: false };
+  const others = (s: BattleState): Combatant[] => Object.values(s.combatants).filter((c) => c.id !== id && c.hp > 0 && !!c.pos && !c.summon?.gone && !c.offFloor);
+  const near60 = others(state).filter((c) => hexToFt(distance(me0.pos as Offset, c.pos as Offset), state) <= 60);
+  if (!near60.length) return { events: [{ type: 'effect_ended', targetId: id, effectId: e.id, name: e.name, reason: 'expired' }], skip: false };
+  const nearest = (s: BattleState): Combatant | undefined => {
+    const me = s.combatants[id];
+    if (!me?.pos) return undefined;
+    const list = others(s).map((c) => ({ c, d: distance(me.pos as Offset, c.pos as Offset) }));
+    if (!list.length) return undefined;
+    const min = Math.min(...list.map((x) => x.d));
+    const ties = list.filter((x) => x.d === min).map((x) => x.c);
+    return ties.length > 1 ? ties[rollDie(ties.length, rollTag(rng, { by: id, kind: 'check' })) - 1] : ties[0];
+  };
+  const first = nearest(state) as Combatant;
+  const events: BattleEvent[] = [{ type: 'map_note', text: `${me0.name}: ${e.name} — en yakın yaratığa saldırır: ${first.name}` }];
+  const walk = compelEvents(state, id, { ...e, sourceId: first.id }, 'approach', rng);
+  events.push(...walk);
+  let cur = applyEvents(state, walk);
+  const api = strikeApi();
+  const n = Math.max(1, cur.combatants[id]?.attacksPerAction ?? 1);
+  for (let i = 0; i < n && api; i++) {
+    const t = nearest(cur);
+    if (!t || !api.can(cur, id, t.id)) break;
+    const hit = api.strike(cur, id, t.id, rng);
+    events.push(...hit);
+    cur = applyEvents(cur, hit);
+    if ((cur.combatants[id]?.hp ?? 0) <= 0) break;
+  }
+  events.push({ type: 'action_used', actorId: id, kind: 'action', what: e.name });
+  return { events, skip: false };
 }
 
 /** Kuyruk A4: etkinin kaynağı hayatta ve görüş hattında mı (Fear'ın tekrar save koşulu). */

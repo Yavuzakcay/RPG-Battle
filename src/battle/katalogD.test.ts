@@ -60,9 +60,11 @@ describe('KATALOG-1 D: yüzük, tılsım, mühür taşı', () => {
     expect(prims(battle(sheet(['Awakened Elemental Stone (Fire)']))).find((x) => x.tur === 'ekHasar')).toBeUndefined();
     const a = battle(sheet(['Twilight Leather'], { yuvalar: { 'twilight-leather': ['awakened-elemental-stone-fire'] } }));
     expect(prims(a).find((x) => x.tur === 'ekHasar')).toEqual(expect.objectContaining({ zar: '1d4', hasarTuru: 'fire', turdaBir: true }));
-    // Yuva sistemiyle: Sv.1 temel etki çalışır, Sv.3 temel etki kısmi (bağışıklık); Savaş Sanatları planlı.
+    // Yuva sistemiyle: Sv.1 temel etki çalışır, Sv.3 temel etki kısmi (bağışıklık); Savaş Sanatları YAKINDA-SIFIR Tur 5'ten (136)
+    // beri paket gücüyle (`s136`, 1/UD eylem) çalışır ya da kısmi.
     for (const x of TAS.filter((t) => /^BOSS#(7[a-j]|9|1[0-8])$/.test(t.katalog.ref))) for (const f of x.katalog.ozellikler) {
-      expect(f.durum, `${x.id}/${f.ad}`).toBe(f.ad === 'Temel etki' ? (x.katalog.ref.startsWith('BOSS#7') ? 'calisir' : 'kismi') : 'planli');
+      if (f.ad === 'Temel etki') expect(f.durum, `${x.id}/${f.ad}`).toBe(x.katalog.ref.startsWith('BOSS#7') ? 'calisir' : 'kismi');
+      else expect(['calisir', 'kismi'], `${x.id}/${f.ad}`).toContain(f.durum);
     }
     expect(make(sheet(['Guardian Dragon Sigil'])).saves.dex - make(sheet([])).saves.dex).toBe(1);
     expect(itemParts(['Guardian Dragon Sigil'], 'p1').effects[0]!.immune).toEqual(['Frightened']);

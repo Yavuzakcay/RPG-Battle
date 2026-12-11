@@ -80,6 +80,11 @@ export interface CharacterStatus {
    * düşürür (zehir sürdükçe), başarı zehri ve azalmayı bitirir. Savaşta Poisoned olarak taşınır; zehri savaşta iyileştirmek bitirir.
    */
   hastalik?: { ad: string; dc: number; zar: string; hpAzalma: number };
+  /**
+   * Görev YAKINDA-SIFIR Tur 5 (136): içilen eliksir (katalog eliksirleri): uzun dinlenmeye dek sürer; savaş sonunda süren etkisi
+   * buraya yazılır, sonraki savaşa aynı etki olarak taşınır (`partyStatus.ts`). Kısa dinlenme silmez, uzun dinlenme siler.
+   */
+  eliksir?: { esya: string; bicim: string; ad: string; govde: Record<string, unknown> };
 }
 
 /** Görev SAKATLIK-S2: sakatlıkların azami HP'den düşürdüğü toplam (dinlenme bu sınırın üstüne iyileştirmez). */
@@ -106,8 +111,10 @@ export function diseaseAfterLongRest(sheet: CharacterSheet, h: NonNullable<Chara
 }
 
 /** Kuyruk K48: Moral alanları olduğu gibi taşınır (yoksa yazılmaz; eski kayıt aynı). */
-const moralPart = (s: CharacterStatus): Pick<CharacterStatus, 'moral' | 'moralOlum' | 'lanet' | 'sakatliklar' | 'dinlenmeLaneti' | 'hastalik'> =>
+const moralPart = (s: CharacterStatus): Pick<CharacterStatus, 'moral' | 'moralOlum' | 'lanet' | 'sakatliklar' | 'dinlenmeLaneti' | 'hastalik' | 'eliksir'> =>
   ({ ...(s.moral !== undefined ? { moral: s.moral } : {}), ...(s.moralOlum ? { moralOlum: true as const } : {}),
+    // Görev YAKINDA-SIFIR Tur 5 (136): eliksir kısa dinlenmede kalır (uzun dinlenme `longRestStatus` öncesinde siler).
+    ...(s.eliksir ? { eliksir: { ...s.eliksir, govde: { ...s.eliksir.govde } } } : {}),
     // Görev YAKINDA-SIFIR (136): lanet ve hastalık dinlenmelerde kalır (uzun dinlenme kendi kuralıyla değiştirir).
     ...(s.dinlenmeLaneti ? { dinlenmeLaneti: { ...s.dinlenmeLaneti } } : {}),
     ...(s.hastalik ? { hastalik: { ...s.hastalik } } : {}),
@@ -370,6 +377,8 @@ export function longRestStatus(sheet: CharacterSheet, status: CharacterStatus | 
   const after: CharacterStatus = { ...s, ...(sick ? { hastalik: sick } : {}) };
   if (!sick) delete after.hastalik;
   delete after.dinlenmeLaneti;
+  // Tur 5: eliksir uzun dinlenmeye dek.
+  delete after.eliksir;
   return longRestFrom(sheet, after, r, rng);
 }
 

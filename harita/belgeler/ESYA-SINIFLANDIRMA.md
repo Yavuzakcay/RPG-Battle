@@ -10,9 +10,9 @@
 
 | Sınıf | Sayı |
 |---|---|
-| (a) savaş dışı | 145 |
-| (b) veriyle tanımlı | 240 |
-| (c) Game Master'a bırakılan (savaşta uygulanmaz) | 14 |
+| (a) savaş dışı | 146 |
+| (b) veriyle tanımlı | 253 |
+| (c) Game Master'a bırakılan (savaşta uygulanmaz) | 0 |
 | sınıflanmamış (alan yok, karar yok) | 0 |
 | **Toplam** | 399 |
 
@@ -22,20 +22,6 @@ Uyum (attunement) gerektiren: 175 (en çok 3 eşya; fazlası savaşa girmez: `MA
 
 | Kimlik | Ad | Veride olan | Gereken |
 |---|---|---|---|
-| berserker-axe | Berserker Axe | bonus | Game Master — savaşta uygulanmaz: lanet (uyum bozulmaz, kana susama WIS save) — eşya laneti ilkeli yok |
-| defender | Defender | bonus | Game Master — savaşta uygulanmaz: silah bonusunu tur başında AC'ye aktarma seçimi — eşya seçim kancası yok |
-| energy-bow | Energy Bow | bonus | Game Master — savaşta uygulanmaz: enerji oku (ok yaratma, menzil seçimi) — eşya saldırı biçimi kancası yok |
-| hat-of-many-spells | Hat of Many Spells | bonus | Game Master — savaşta uygulanmaz: rastgele büyü tablosu — eşya büyüsünde rastgele sonuç yok |
-| immovable-rod | Immovable Rod | — | Game Master — savaşta uygulanmaz: havada sabit nesne — K53 geçici engelini eşyaya bağlama yok |
-| nine-lives-stealer | Nine Lives Stealer | bonus | Game Master — savaşta uygulanmaz: anında öldürme (HP ≤ 100, CON save, yük) — eşya isabet kancasında ölüm yok |
-| quarterstaff-of-the-acrobat | Quarterstaff of the Acrobat | bonus | Game Master — savaşta uygulanmaz: biçim değiştirme (sırık, yay) ve Acrobatics — eşya biçim kancası yok |
-| rod-of-absorption | Rod of Absorption | — | Game Master — savaşta uygulanmaz: büyüyü tepkiyle emme, yük biriktirme — eşya tepkisi yok (Counterspell yolu) |
-| rod-of-lordly-might | Rod of Lordly Might | bonus | Game Master — savaşta uygulanmaz: altı düğmeli biçim değişimi (silah, merdiven, kilit) — eşya biçim kancası yok |
-| spell-scroll | Spell Scroll | — | Game Master — savaşta uygulanmaz: parşömen: içerdiği büyü envanter kaydında değil (eşya başına büyü seçimi gerekir) — Game Master |
-| talisman-of-pure-good | Talisman of Pure Good | bonus | Game Master — savaşta uygulanmaz: kötü uyumlu tutana hasar, uçurum açma yükü — hizalanma savaşa girmez |
-| talisman-of-ultimate-evil | Talisman of Ultimate Evil | bonus | Game Master — savaşta uygulanmaz: iyi uyumlu tutana hasar, uçurum yükü — hizalanma savaşa girmez |
-| vorpal-sword | Vorpal Sword | bonus | Game Master — savaşta uygulanmaz: doğal 20'de kafa kesme — eşya isabet kancasında ölüm yok |
-| wand-of-enemy-detection | Wand of Enemy Detection | — | Game Master — savaşta uygulanmaz: 60 ft içindeki düşmanları sezme — gizlenme bilgisini eşyaya bağlama yok |
 
 ## A5'te tanımlananlar
 
@@ -116,6 +102,7 @@ Uyum (attunement) gerektiren: 175 (en çok 3 eşya; fazlası savaşa girmez: `MA
 | belt-of-frost-giant-strength | Belt of Frost Giant Strength | effects |
 | belt-of-stone-giant-strength | Belt of Stone Giant Strength | effects |
 | belt-of-storm-giant-strength | Belt of Storm Giant Strength | effects |
+| berserker-axe | Berserker Axe | bonus, paket |
 | boots-of-elvenkind | Boots of Elvenkind | passive |
 | boots-of-levitation | Boots of Levitation | spells |
 | boots-of-striding-and-springing | Boots of Striding and Springing | passive |
@@ -134,6 +121,7 @@ Uyum (attunement) gerektiren: 175 (en çok 3 eşya; fazlası savaşa girmez: `MA
 | cube-of-force | Cube of Force | spells |
 | dagger-of-venom | Dagger of Venom | bonus, onHit |
 | dancing-sword | Dancing Sword | bonus, onHit |
+| defender | Defender | bonus, paket |
 | demon-armor | Demon Armor | effects, onHit |
 | dragon-scale-mail | Dragon Scale Mail | effects, passive |
 | dragon-slayer | Dragon Slayer | bonus, onHit |
@@ -144,6 +132,7 @@ Uyum (attunement) gerektiren: 175 (en çok 3 eşya; fazlası savaşa girmez: `MA
 | elemental-gem | Elemental Gem | spells |
 | elixir-of-health | Elixir of Health | use |
 | elven-chain | Elven Chain | effects |
+| energy-bow | Energy Bow | bonus, paket |
 | eyes-of-charming | Eyes of Charming | spells |
 | eyes-of-the-eagle | Eyes of the Eagle | passive |
 | feather-token | Feather Token | spells |
@@ -156,6 +145,7 @@ Uyum (attunement) gerektiren: 175 (en çok 3 eşya; fazlası savaşa girmez: `MA
 | gloves-of-missile-snaring | Gloves of Missile Snaring | passive |
 | goggles-of-night | Goggles of Night | passive |
 | hammer-of-thunderbolts | Hammer of Thunderbolts | effects, bonus, onHit |
+| hat-of-many-spells | Hat of Many Spells | bonus, paket |
 | helm-of-brilliance | Helm of Brilliance | passive, spells |
 | helm-of-teleportation | Helm of Teleportation | spells |
 | holy-avenger | Holy Avenger | passive, bonus, onHit |
@@ -175,6 +165,7 @@ Uyum (attunement) gerektiren: 175 (en çok 3 eşya; fazlası savaşa girmez: `MA
 | necklace-of-adaptation | Necklace of Adaptation | passive |
 | necklace-of-fireballs | Necklace of Fireballs | spells |
 | necklace-of-prayer-beads | Necklace of Prayer Beads | spells |
+| nine-lives-stealer | Nine Lives Stealer | bonus, paket |
 | oathbow | Oathbow | onHit |
 | oil-of-etherealness | Oil of Etherealness | use |
 | oil-of-sharpness | Oil of Sharpness | use |
@@ -213,6 +204,7 @@ Uyum (attunement) gerektiren: 175 (en çok 3 eşya; fazlası savaşa girmez: `MA
 | potion-of-stone-giant-strength | Potion of Stone Giant Strength | use |
 | potion-of-storm-giant-strength | Potion of Storm Giant Strength | use |
 | potion-of-vitality | Potion of Vitality | use |
+| quarterstaff-of-the-acrobat | Quarterstaff of the Acrobat | bonus, paket |
 | ring-of-evasion | Ring of Evasion | passive |
 | ring-of-feather-falling | Ring of Feather Falling | passive |
 | ring-of-free-action | Ring of Free Action | passive |
@@ -244,7 +236,9 @@ Uyum (attunement) gerektiren: 175 (en çok 3 eşya; fazlası savaşa girmez: `MA
 | robe-of-scintillating-colors | Robe of Scintillating Colors | use |
 | robe-of-stars | Robe of Stars | effects, spells |
 | robe-of-the-archmagi | Robe of the Archmagi | effects, passive, bonus |
+| rod-of-absorption | Rod of Absorption | paket |
 | rod-of-alertness | Rod of Alertness | passive |
+| rod-of-lordly-might | Rod of Lordly Might | bonus, paket |
 | rod-of-resurrection | Rod of Resurrection | spells |
 | rope-of-entanglement | Rope of Entanglement | use |
 | scarab-of-protection | Scarab of Protection | passive |
@@ -256,6 +250,7 @@ Uyum (attunement) gerektiren: 175 (en çok 3 eşya; fazlası savaşa girmez: `MA
 | shield-2 | Shield, +2 | effects |
 | shield-3 | Shield, +3 | effects |
 | slippers-of-spider-climbing | Slippers of Spider Climbing | passive |
+| spell-scroll | Spell Scroll | paket |
 | spellguard-shield | Spellguard Shield | passive |
 | staff-of-charming | Staff of Charming | spells |
 | staff-of-fire | Staff of Fire | passive, spells |
@@ -272,10 +267,14 @@ Uyum (attunement) gerektiren: 175 (en çok 3 eşya; fazlası savaşa girmez: `MA
 | sword-of-life-stealing | Sword of Life Stealing | onHit |
 | sword-of-sharpness | Sword of Sharpness | onHit |
 | sword-of-wounding | Sword of Wounding | onHit |
+| talisman-of-pure-good | Talisman of Pure Good | bonus, paket |
+| talisman-of-ultimate-evil | Talisman of Ultimate Evil | bonus, paket |
 | thunderous-greatclub | Thunderous Greatclub | effects, onHit |
 | trident-of-fish-command | Trident of Fish Command | spells |
 | vicious-weapon | Vicious Weapon | onHit |
+| vorpal-sword | Vorpal Sword | bonus, paket |
 | wand-of-binding | Wand of Binding | spells |
+| wand-of-enemy-detection | Wand of Enemy Detection | paket |
 | wand-of-fear | Wand of Fear | spells |
 | wand-of-lightning-bolts | Wand of Lightning Bolts | spells |
 | wand-of-paralysis | Wand of Paralysis | spells |
@@ -398,6 +397,7 @@ Uyum (attunement) gerektiren: 175 (en çok 3 eşya; fazlası savaşa girmez: `MA
 | hat-of-disguise | Hat of Disguise | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
 | helm-of-comprehending-languages | Helm of Comprehending Languages | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
 | helm-of-telepathy | Helm of Telepathy | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
+| immovable-rod | Immovable Rod | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
 | instant-fortress | Instant Fortress | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
 | iron-flask | Iron Flask | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |
 | lantern-of-revealing | Lantern of Revealing | savaşta mekanik etkisi yok (hikâye, keşif, yolculuk) |

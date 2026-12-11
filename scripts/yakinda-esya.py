@@ -59,15 +59,27 @@ ESYA = {}
 EK = {}
 
 
-def g(key, prims, d='calisir', n=None, bag=None):
-    """`bag`: 'yok' (eşyanın silahına bağlı değil) ya da 'silahsiz' (yalnız Unarmed Strike); yoksa eşyanın silahı."""
+def g(key, prims, d='calisir', n=None, bag=None, yuva=None):
+    """`bag`: 'yok' (eşyanın silahına bağlı değil) ya da 'silahsiz' (yalnız Unarmed Strike); yoksa eşyanın silahı.
+    `yuva` (Tur 5): Mühür Taşı yuvası (silah/zirh/tilsim; özellik yalnız o yuvada). `d`: calisir, kismi ya da hikaye (ilkelsiz)."""
     assert key not in G, key
-    G[key] = (d, n, prims, bag)
+    G[key] = (d, n, prims, bag, yuva)
 
 
 def secim(key, subs, d='calisir', n=None, bag=None):
+    """`subs`: [(ad, ilkeller)] ya da Tur 5 [(ad, ilkeller, yuva)]."""
     assert key not in G, key
-    G[key] = (d, n, subs, bag)
+    G[key] = (d, n, subs, bag, None)
+
+
+# Tur 5: yenilenmeyen tek kullanımlık yük (bomba, ok, yağ, eliksir; her seçilen eşya bir adet).
+def TEK(n=1, id='y'):
+    return {'tur': 'kaynak', 'id': id, 'sayi': n}
+
+
+# Tur 5: SRD eşyalarının (data/items-srd.json) güçleri: 'eşya' -> [özellik, ...]; eşya alanları SRD_ESYA.
+SRD = {}
+SRD_ESYA = {}
 
 
 def bicimSec(key, k, ad, tabanId, secenekler, sure, n=None, d='calisir', aksiyon='bonus', ek=None):
@@ -94,6 +106,12 @@ try:
     yakinda_esya_diger.yukle(sys.modules[__name__])
 except ImportError:
     pass
+try:
+    import yakinda_esya_son  # noqa: E402  (Tur 5: mühür yuvaları, bombalar, oklar, yağlar, eliksirler, SRD eşyaları)
+    yakinda_esya_son.yukle(sys.modules[__name__])
+except ImportError:
+    pass
+SRD_YOL = os.path.join(KOK, 'data', 'items-srd.json')
 
 
 def main():
@@ -106,18 +124,20 @@ def main():
             del pk['s136']
             if not pk:
                 del e['paket']
-    sayac = {'calisir': 0, 'kismi': 0}
-    for key, (d, n, prims, bag) in G.items():
+    sayac = {'calisir': 0, 'kismi': 0, 'hikaye': 0}
+    for key, (d, n, prims, bag, yuva) in G.items():
         iid, idx = key.split('#')
         idx = int(idx)
         e = esya[iid]
         oz = e['katalog']['ozellikler'][idx]
         ozellikler = []
         if prims and isinstance(prims[0], tuple):
-            for k, (ad, lst) in enumerate(prims, 1):
-                ozellikler.append({'id': f'o{idx}-{k}', 'ad': ad, 'ilkeller': lst, **({'bag': bag} if bag else {})})
+            for k, sub in enumerate(prims, 1):
+                ad, lst = sub[0], sub[1]
+                sy = sub[2] if len(sub) > 2 else None
+                ozellikler.append({'id': f'o{idx}-{k}', 'ad': ad, 'ilkeller': lst, **({'bag': bag} if bag else {}), **({'yuva': sy} if sy else {})})
         elif prims:
-            ozellikler.append({'id': f'o{idx}', 'ad': oz['ad'], 'ilkeller': prims, **({'bag': bag} if bag else {})})
+            ozellikler.append({'id': f'o{idx}', 'ad': oz['ad'], 'ilkeller': prims, **({'bag': bag} if bag else {}), **({'yuva': yuva} if yuva else {})})
         if ozellikler:
             pk = e.setdefault('paket', {})
             pk.setdefault('s136', {'ozellikler': []})['ozellikler'].extend(ozellikler)
@@ -136,6 +156,27 @@ def main():
             e[k] = {**e[k], **v} if isinstance(v, dict) and isinstance(e.get(k), dict) else v
     txt = json.dumps(j, ensure_ascii=False, indent=1)
     open(YOL, 'w', encoding='utf-8').write(txt)
+    # Tur 5: SRD eşyaları (tek satırlık sıkı biçim korunur).
+    if SRD or SRD_ESYA:
+        L = json.load(open(SRD_YOL, encoding='utf-8'))
+        by = {e['id']: e for e in L}
+        for e in L:
+            pk = e.get('paket')
+            if pk and 's136' in pk:
+                del pk['s136']
+                if not pk:
+                    del e['paket']
+        for iid, oz in SRD.items():
+            by[iid].setdefault('paket', {})['s136'] = {'ozellikler': oz}
+        for iid, alan in SRD_ESYA.items():
+            e = by[iid]
+            for k, v in alan.items():
+                if v is None:
+                    e.pop(k, None)
+                else:
+                    e[k] = {**e[k], **v} if isinstance(v, dict) and isinstance(e.get(k), dict) else v
+        open(SRD_YOL, 'w', encoding='utf-8').write(json.dumps(L, ensure_ascii=False, separators=(',', ':')) + '\n')
+        print(f"SRD s136: {len(SRD)} eşya, {len(SRD_ESYA)} eşya alanı")
     print(f"s136: {len(G)} güç ({sayac['calisir']} çalışır, {sayac['kismi']} kısmi), {len(EK)} taban farkı, {len(ESYA)} eşya alanı")
 
 

@@ -4,7 +4,7 @@
  * (`hedefYariCan`, `hedefBoyut:H`), `paket.s113` alanKurtulma (taban katmanda uzun dinlenmeli yük). KANCA-121 isteyen güçler
  * veride `planli`; kural sürümü değişmedi.
  * Görev KANCA-122 D: planlı güçler A alanlarıyla bağlandı (kural sürümü 122+, `paket.s122` + `onHit.forceType`); 121 ve altı eski.
- * Planlı kalan: Twins Tek Uyum, Bükrek Fang Kum Duyusu.
+ * Planlı kalan yok: Twins Tek Uyum (ortak uyum yuvası `uyumGrubu`) ve Bükrek Fang Kum Duyusu (`algi.titresimFt`) YAKINDA-SIFIR Tur 5'te (136) bağlandı.
  */
 import { describe, expect, it } from 'vitest';
 import katalog from '../../data/items-katalog.json';
@@ -114,9 +114,9 @@ function hit(s: BattleState, weaponId: string, rng: Rng = () => 0.5): { s: Battl
 const patchA = (s: BattleState, p: Partial<Combatant>): BattleState => ({ ...s, combatants: { ...s.combatants, A: { ...(s.combatants.A as Combatant), ...p } } });
 
 describe('KANCA-122 D: KESIM-VE-EKLEME silahlarının bağlanan güçleri', () => {
-  it('kayıtlar: planlı yalnız Tek Uyum ve Kum Duyusu; s122 katmanı 121\'de yüklenmez', () => {
+  it('kayıtlar: planlı güç yok (Tek Uyum ve Kum Duyusu Tur 5\'te bağlandı); s122 katmanı 121\'de yüklenmez', () => {
     const planned = KAT.filter((x) => IDS.includes(x.id)).flatMap((k) => k.katalog.ozellikler.filter((o) => o.durum === 'planli').map((o) => o.ad));
-    expect([...new Set(planned)].sort()).toEqual(['Kum Duyusu', 'Tek Uyum']);
+    expect(planned).toEqual([]);
     for (const n of ['Under Flame', 'Bükrek Blade']) {
       const tur = (v: number) => (itemBag([n], v)?.bag.ozellikler ?? []).flatMap((f) => f.ilkeller.map((p) => p.tur));
       expect(tur(KANCA122_VERSION).length, n).toBeGreaterThan(tur(OLD).length);

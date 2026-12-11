@@ -327,6 +327,21 @@ export interface ActiveEffect {
   pushShorten136?: number;
   /** YAKINDA-SIFIR Tur 4 (paket `koruma.carpmaEk`): bu yaratığın ittiği yaratık çarpınca ek ezici hasar (zar) ve ikisi de Prone. */
   carpmaEk136?: string;
+  /**
+   * YAKINDA-SIFIR Tur 5 (136): etkin eliksir (eşya kimliği; `app/partyStatus.ts` uzun dinlenmeye dek taşır), sürpriz yok
+   * (inisiyatifte Incapacitated dezavantajı işlemez), çılgınlık (Berserker Axe: tur başında en yakın yaratığa yürür ve saldırır,
+   * `effects.ts`), bu etkiyi bitiren saldırı türü (özel ok: `menzilli` saldırıdan sonra biter; `p136.ts`).
+   */
+  /** YAKINDA-SIFIR Tur 5 (136): eliksir (eşya kimliği): uzun dinlenmeye dek; savaş sonunda karakter durumuna yazılır (`CharacterStatus.eliksir`). */
+  eliksir136?: string;
+  /** Tur 5 (136): büyü DC / büyü saldırısı eklentisi (`sorcerer.ts` `castWithMetamagic` görünümü). */
+  spellDc136?: number;
+  spellAtk136?: number;
+  /** Tur 5 (136, eliksir): sonraki savaşın inisiyatif eklentisi (`partyStatus.ts` `withStatus`). */
+  init136?: number;
+  noSurprise136?: boolean;
+  berserk136?: boolean;
+  endsOnAttack136?: 'menzilli' | 'silah' | 'hepsi';
   /** Görev WS92 (92+): canavar atlama özelliği (Standing Leap, Running Leap, Jumper): uzun atlama en az `long` ft (`running`: yalnız koşarak), yerinde yüksek atlama `high` ft, mesafe DEX skoruyla (`dex`). */
   leap?: { long?: number; high?: number; running?: boolean; dex?: boolean };
   /** Kuyruk 19: Compulsion: tur başında bu yönde (AXIAL_DIRECTIONS indeksi; yoksa büyücüden uzağa) yürür. */

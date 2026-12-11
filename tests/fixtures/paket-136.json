@@ -175,6 +175,36 @@
        "iskalarsa": true
       }
      ]
+    },
+    {
+     "id": "son-darbe",
+     "level": 3,
+     "name": {
+      "tr": "Son Darbe",
+      "en": "son-darbe"
+     },
+     "description": {
+      "tr": "Kurgusal test özelliği (Tur 5: aniOlum).",
+      "en": "Fictional test feature."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "aniOlum",
+       "tetik": "isabet",
+       "hedef": "vurulan",
+       "dogal20": true,
+       "canEnCok": 50,
+       "save": {
+        "yetenek": "con",
+        "dc": 15
+       },
+       "muafTurler": [
+        "construct",
+        "undead"
+       ]
+      }
+     ]
     }
    ]
   }

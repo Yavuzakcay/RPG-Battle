@@ -1,5 +1,5 @@
 {
-  "_not": "Görev KARAR104 (A10, kural sürümü 104; TE99 K-D2): silah olan büyülü eşyanın bağlanabileceği silahlar (SRD 5.2.1 eşya türü satırı: 'Weapon (…)', asa 'Staff' = Quarterstaff, Rod of Lordly Might = Mace). 'any' = herhangi bir Simple ya da Martial silah, 'melee' = herhangi bir yakın dövüş silahı, liste = data/weapons.json kimlikleri. Bağ karakterde `silahBagi` (eşya adı → silah adı); yoksa ana silah (sayfadaki ilk uygun silah). Cephane eşyaları (Ammunition, +N; Ammunition of Slaying) ve Javelin of Lightning TE99'dan beri kendi yolunda; burada yok. Görev KATALOG-1: özgün katalog silahları (data/items-katalog.json) kendi taban SRD silahına bağlı (K11: SRD karşılığı yoksa en yakın SRD silahı, fark `katalog.tabanFarki`).",
+  "_not": "Görev KARAR104 (A10, kural sürümü 104; TE99 K-D2): silah olan büyülü eşyanın bağlanabileceği silahlar (SRD 5.2.1 eşya türü satırı: 'Weapon (…)', asa 'Staff' = Quarterstaff, Rod of Lordly Might = Mace). 'any' = herhangi bir Simple ya da Martial silah, 'melee' = herhangi bir yakın dövüş silahı, liste = data/weapons.json kimlikleri. Bağ karakterde `silahBagi` (eşya adı → silah adı); yoksa ana silah (sayfadaki ilk uygun silah). Cephane eşyaları (Ammunition, +N; Ammunition of Slaying) ve Javelin of Lightning TE99'dan beri kendi yolunda; burada yok. Görev KATALOG-1: özgün katalog silahları (data/items-katalog.json) kendi taban SRD silahına bağlı (K11: SRD karşılığı yoksa en yakın SRD silahı, fark `katalog.tabanFarki`). Görev YAKINDA-SIFIR Tur 5 (136): Mühür Taşları ve kalıcı efsun 'any', yalnız silah yuvasındayken bağlanır (`src/rules/sigilSlot.ts` `slotAllowsBind`; tılsım/zırh yuvasında bağsız).",
   "esyalar": {
     "berserker-axe": ["battleaxe", "greataxe", "halberd"],
     "dagger-of-venom": ["dagger"],
@@ -170,6 +170,16 @@
     "under-flame": ["longsword"],
     "sacred-yataghan": ["longsword"],
     "bukrek-fang": ["dagger"],
-    "bukrek-blade": ["greatsword"]
+    "bukrek-blade": ["greatsword"],
+    "ember-sigil-stone": "any",
+    "frost-sigil-stone": "any",
+    "storm-sigil-stone": "any",
+    "stone-sigil-stone": "any",
+    "venom-sigil-stone": "any",
+    "masterwork-sigil-stone": "any",
+    "umbral-sigil-stone": "any",
+    "radiant-sigil-stone": "any",
+    "aether-core-stone": "any",
+    "ancient-imbuement-relic": "any"
   }
 }

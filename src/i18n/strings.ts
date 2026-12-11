@@ -272,6 +272,9 @@ const tr = {
       sockets: 'Yuvalar', socketsSum: (n: number, max: number) => `${n}/${max} taş`, socketEmpty: 'Boş yuva', socketSlot: (i: number) => `Yuva ${i}`,
       socketTier: (t: number) => `kademe ${t}`, socketPermanent: 'kalıcı kaynaşma (sökülemez)', socketNone: 'Yuva taşıyan zırh, kalkan ya da cübbe yok.', socketInfo: 'Mühür taşı yuvaya takılınca etkisini zırhı giyene verir; yuvada olmayan taş etkisizdir. Sv.1 zırh ve kalkana, Sv.2 nadir ve üstü zırh/kalkan/cübbeye, Sv.3 yalnız Kaltakkıran\'ın Paladin Zırhı ve Koruyucu Ejderha Mührü\'ne.',
       boundWeapon: 'Bağlı silah', boundMain: (w: string) => `ana silah (${w})`, boundNone: 'Uygun silah yok: eşyanın bonusu savaşta işlemez (önce uygun silah ekle).',
+      // Görev YAKINDA-SIFIR Tur 5: Mühür Taşı yuvası ve mühür çerçevesinin taşı.
+      sigilSlot: 'Yuva', sigilSlots: { silah: 'Silah yuvası', zirh: 'Zırh yuvası', tilsim: 'Tılsım yuvası' } as Record<'silah' | 'zirh' | 'tilsim', string>,
+      frameStone: 'Çerçevelenen taş', frameNone: 'Mühür Taşı yok: çerçeve etkisiz (önce bir Mühür Taşı ekle).', frameFirst: (n: string) => `ilk taş (${n})`,
       offHandShort: 'İki hafif silahla ek bir vuruş yaparsın (bonus eylem).',
       autoUnarmed: 'Silahsız vuruş', autoUnarmedText: 'Elini kullanırsın: 1 + Güç hasarı. Her zaman hazır.',
       autoTraining: 'Eğitimlerin', autoTrainingText: (armor: string, weapons: string) => `Zırh: ${armor}. Silah: ${weapons}.`,

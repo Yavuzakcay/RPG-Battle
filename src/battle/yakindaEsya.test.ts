@@ -15,7 +15,8 @@ import { YAKINDA_VERSION } from './yakindaSurum';
 import { ilkelErrors } from '../content/ilkelSema';
 import classFeatures from '../../data/class-features.json';
 import { skillBonus } from '../rules/skills';
-import { finalScores } from '../rules/stats';
+import { attunementCount, finalScores } from '../rules/stats';
+import itemsSrd from '../../data/items-srd.json';
 import { forcedMove } from './motion';
 import type { AttackOption, BattleEvent, BattleState, Combatant, Command } from './types';
 import type { CharacterSheet } from '../rules/stats';
@@ -68,7 +69,8 @@ describe('YAKINDA-SIFIR: katalog eşya güçleri (s136)', () => {
     }
     expect(n).toBeGreaterThan(150);
     const bagli = KAT.flatMap((x) => x.katalog.ozellikler).filter((o) => o.not?.startsWith('YAKINDA-SIFIR'));
-    expect(bagli.every((o) => o.durum === 'calisir' || o.durum === 'kismi')).toBe(true);
+    // Tur 5: savaş dışı anlatı güçleri `hikaye` (ilkelsiz, açıkça etiketli).
+    expect(bagli.every((o) => o.durum === 'calisir' || o.durum === 'kismi' || o.durum === 'hikaye')).toBe(true);
   });
 
   it('135 savaşta s136 eşya torbasına girmez, 136 savaşta girer', () => {
@@ -181,3 +183,110 @@ describe('YAKINDA-SIFIR: katalog eşya güçleri (s136)', () => {
   });
 });
 
+// ------------------------------------------------------------------ Tur 5: mühür yuvası, sarf, eliksir, SRD eşyaları
+describe('YAKINDA-SIFIR Tur 5', () => {
+  const featsOf = (c: Combatant, item: string) => (c.paket?.ozellikler ?? []).filter((f) => f.key.startsWith(`esya:${item}/`)).map((f) => f.key.split('/')[1]);
+  const withSheet = (extra: Partial<CharacterSheet>, items: string[], weapons = ['Longsword']) => {
+    setDefaultRuleVersion(CURRENT_RULES);
+    return combatantFromSheet({ ...sheet(items, weapons), ...extra } as CharacterSheet, { id: 'A', ownerId: 'p1' });
+  };
+
+  it('Mühür Taşı yuvası: silah/zırh/tılsım güçleri yalnız kendi yuvasında; çerçeve taşın yuvasıyla', () => {
+    expect(featsOf(withSheet({}, ['Ember Sigil Stone']), 'ember-sigil-stone')).toEqual([]);
+    expect(featsOf(withSheet({ muhurYuva: { 'Ember Sigil Stone': 'silah' } }, ['Ember Sigil Stone']), 'ember-sigil-stone')).toEqual(['o1']);
+    const zirh = withSheet({ muhurYuva: { 'Ember Sigil Stone': 'zirh' } }, ['Ember Sigil Stone']);
+    expect(featsOf(zirh, 'ember-sigil-stone')).toEqual(['o2']);
+    // Mistik Çerçeve: taşın yuvasındaki seçenek.
+    const m = withSheet({ muhurYuva: { 'Ember Sigil Stone': 'zirh' } }, ['Ember Sigil Stone', 'Mystical Mounting']);
+    expect(featsOf(m, 'mystical-mounting')).toEqual(['o0-2']);
+    // Güç Çerçevesi: taşa göre +1 yetenek (Ember → INT).
+    const plain = sheet(['Ember Sigil Stone'], ['Longsword']);
+    const framed = sheet(['Ember Sigil Stone', 'Mounting of Power'], ['Longsword']);
+    expect(finalScores(framed).int - finalScores(plain).int).toBe(finalScores(plain).int < 20 ? 1 : 0);
+  });
+
+  it('İkizler tek uyum yuvası sayılır', () => {
+    expect(attunementCount(['Twin of Day', 'Twin of Night'])).toBe(1);
+    expect(attunementCount(['Twin of Day', 'Spellspark Pendant'])).toBe(2);
+  });
+
+  it('Bomba: eylemle alan kurtarması, tek kullanımlık yük biter', () => {
+    const s = arena(['Sinkhole Orb'], ['Longsword']);
+    const key = featKey(s.combatants.A!, 'sinkhole-orb/o0');
+    const r = run(s, { type: 'use_feature', actorId: 'A', feature: key, to: { col: 6, row: 3 } } as Command, () => 0.05);
+    expect(r.events.some((e) => e.type === 'save_resolved' && e.targetId === 'B')).toBe(true);
+    expect(execute(r.state, { type: 'use_feature', actorId: 'A', feature: key, to: { col: 6, row: 3 } } as Command, P1, () => 0.05).ok).toBe(false);
+  });
+
+  it('Özel ok: serbest eylemle takılır, menzilli isabette etki, saldırıdan sonra biter', () => {
+    const s = arena(['Hoarfrost Arrow'], ['Longbow']);
+    const r1 = run(s, { type: 'use_feature', actorId: 'A', feature: featKey(s.combatants.A!, 'hoarfrost-arrow/o0') } as Command);
+    expect(r1.state.combatants.A!.effects?.some((e) => e.endsOnAttack136 === 'menzilli')).toBe(true);
+    const o = r1.state.combatants.A!.weaponOptions.find((x) => x.ranged) as AttackOption;
+    const r2 = run(r1.state, { type: 'attack', actorId: 'A', targetId: 'B', option: { ...o, attackBonus: 30 } });
+    const atk = r2.events.find((e) => e.type === 'attack_resolved') as Extract<BattleEvent, { type: 'attack_resolved' }>;
+    expect(atk.hit).toBe(true);
+    expect(JSON.stringify(r2.events)).toContain('cold');
+    expect(r2.state.combatants.A!.effects?.some((e) => e.endsOnAttack136)).toBe(false);
+  });
+
+  it('Eliksir: kritik eşiği 19, yeni eliksir öncekini bitirir', () => {
+    const s = arena(['Elixir of Viciousness', 'Elixir of Battlemage Focus'], ['Longsword']);
+    const r1 = run(s, { type: 'use_feature', actorId: 'A', feature: featKey(s.combatants.A!, 'elixir-of-viciousness/o0') } as Command);
+    const ex = r1.state.combatants.A!.effects?.find((e) => e.eliksir136);
+    expect(ex?.eliksir136).toBe('elixir-of-viciousness');
+    expect(r1.state.combatants.A!.effects?.some((e) => (e as { pkCritOn?: number }).pkCritOn === 19)).toBe(true);
+    const next = { ...r1.state, combatants: { ...r1.state.combatants, A: { ...(r1.state.combatants.A as Combatant), economy: { ...(r1.state.combatants.A as Combatant).economy, bonus: false } } } } as BattleState;
+    const r2 = run(next, { type: 'use_feature', actorId: 'A', feature: featKey(next.combatants.A!, 'elixir-of-battlemage-focus/o0') } as Command);
+    expect(r2.state.combatants.A!.effects?.filter((e) => e.eliksir136).map((e) => e.eliksir136)).toEqual(['elixir-of-battlemage-focus']);
+  });
+
+  it('Kundakçı Tentürü: yalnız ateşe dirençli hedefte ateş zayıflığı', () => {
+    const go = (resist: boolean) => {
+      const s = arena(["Arsonist's Tincture"], ['Longsword'], resist ? { resistances: ['fire'] } : {});
+      const r1 = run(s, { type: 'use_feature', actorId: 'A', feature: featKey(s.combatants.A!, 'arsonists-tincture/o0') } as Command);
+      const r2 = hit(r1.state, 'longsword', () => 0.05);
+      return r2.state.combatants.B!.effects?.some((e) => (e.vulnerable ?? []).includes('fire')) ?? false;
+    };
+    expect(go(true)).toBe(true);
+    expect(go(false)).toBe(false);
+  });
+
+  it('SRD: Vorpal Sword doğal 20 isabette kafayı keser; Berserker Axe can artışı', () => {
+    const s = arena(['Vorpal Sword'], ['Longsword']);
+    const r = hit(s, 'longsword', () => 0.999);
+    expect(r.state.combatants.B!.hp).toBe(0);
+    const ax = arena(['Berserker Axe'], ['Battleaxe']).combatants.A!;
+    expect(ax.maxHp - arena([], ['Battleaxe']).combatants.A!.maxHp).toBe(5);
+  });
+
+  it('SRD: Talisman of Pure Good DEX 20 kurtarmasını geçemeyeni yok eder; Game Master listesi boş', () => {
+    const s = arena(['Talisman of Pure Good'], ['Longsword'], { creatureType: 'fiend' });
+    const r = run(s, { type: 'use_feature', actorId: 'A', feature: featKey(s.combatants.A!, 'talisman-of-pure-good/aforoz'), targetId: 'B' } as Command, () => 0.05);
+    expect(r.state.combatants.B!.hp).toBe(0);
+    const srd = itemsSrd as unknown as Array<{ id: string; offCombat?: string; paket?: unknown }>;
+    for (const id of ['rod-of-absorption', 'spell-scroll', 'wand-of-enemy-detection']) {
+      const it = srd.find((x) => x.id === id);
+      expect(it?.offCombat, id).toBeUndefined();
+      expect(it?.paket, id).toBeTruthy();
+    }
+  });
+
+  it('SRD: Rod of Absorption tek hedefli büyüyü emer, seviyesi depoya; cilginlik turu en yakına saldırtır', () => {
+    const s0 = arena(['Rod of Absorption'], ['Longsword'], { spellNames: ['Guiding Bolt'], spellSlots: [2, 0, 0, 0, 0, 0, 0, 0, 0], spellSaveDc: 13, spellMod: 3, spellAttack: 5 });
+    const s: BattleState = { ...s0, turnIndex: s0.order.indexOf('B') };
+    const key = 'pk-esya-rod-of-absorption-e';
+    const before = s.combatants.A!.resources[key] as number;
+    const r = execute(s, { type: 'cast_spell', actorId: 'B', spellName: 'Guiding Bolt', targetId: 'A', slotLevel: 1 } as Command, GM, () => 0.5);
+    if (!r.ok) throw new Error(r.error);
+    expect(r.events.some((e) => e.type === 'spell_cast' && (e as { countered?: boolean }).countered)).toBe(true);
+    expect(r.state.combatants.A!.resources[key]).toBe(before + 1);
+    // Cilginlik (Berserker Axe laneti): tur başında en yakın yaratığa yaklaşıp saldırır, eylemi harcanır.
+    const b0 = arena([], ['Longsword']);
+    const A = { ...(b0.combatants.A as Combatant), effects: [{ id: 'berserk', name: 'Berserk', sourceId: 'A', until: 99, berserk136: true }] } as Combatant;
+    const b: BattleState = { ...b0, turnIndex: b0.order.indexOf('B'), combatants: { ...b0.combatants, A } };
+    const t = execute(b, { type: 'end_turn', actorId: 'B' } as Command, GM, () => 0.7);
+    if (!t.ok) throw new Error(t.error);
+    expect(t.events.some((e) => e.type === 'attack_resolved' && e.actorId === 'A' && e.targetId === 'B')).toBe(true);
+  });
+});

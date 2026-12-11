@@ -11,6 +11,7 @@
  *   (Acid/Cold/Fire/Lightning/Poison/Thunder arasında tür). Innate Sorcery yalnızca sınıf büyülerine (`classSpells`).
  * Saf.
  */
+import { yakindaOn } from './yakindaSurum';
 import { resourceLevel } from './classLevel';
 import { spells, type Spell } from '../data';
 import { rollDie, rollTag, type Rng } from '../rules/dice';
@@ -139,10 +140,15 @@ export function castWithMetamagic(state: BattleState, actor: Combatant, spell: S
   }
   const marks = list.filter((x) => x === 'careful' || x === 'empowered' || x === 'heightened' || x === 'twinned' || x === 'seeking').map((x) => `mm-${x}`);
   const innate = innateFor(state, actor, spell.name);
+  // Görev YAKINDA-SIFIR Tur 5 (136+): süren etkinin büyü DC / büyü saldırısı eklentisi (eliksir).
+  const dc136 = yakindaOn(state) ? (actor.effects ?? []).reduce((n, e) => n + (e.spellDc136 ?? 0), 0) : 0;
+  const atk136 = yakindaOn(state) ? (actor.effects ?? []).reduce((n, e) => n + (e.spellAtk136 ?? 0), 0) : 0;
+  const dcAll = (innate ? 1 : 0) + dc136;
   const a: Combatant = {
     ...actor,
     ...(marks.length ? { traits: [...(actor.traits ?? []), ...marks] } : {}),
-    ...(innate && actor.spellSaveDc !== null ? { spellSaveDc: (actor.spellSaveDc ?? 0) + 1 } : {}),
+    ...(dcAll && actor.spellSaveDc !== null ? { spellSaveDc: (actor.spellSaveDc ?? 0) + dcAll } : {}),
+    ...(atk136 && actor.spellAttack !== null ? { spellAttack: (actor.spellAttack ?? 0) + atk136 } : {}),
   };
   return { spell: s, actor: a, events };
 }

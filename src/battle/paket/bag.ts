@@ -86,7 +86,11 @@ export function paketBag(sheet: Pick<CharacterSheet, 'classId' | 'subclassId' | 
  * kimliğiyle öneklenir (çakışmaz); kaynaklar sınıf tablosunda değil, savaşçıda başlar (her savaş dolu; dinlenme takibi yok).
  */
 export function itemBag(names: string[], /** GECE-KATALOG-KALAN: savaşın kural sürümü (110+ `paket.s110` ilkelleri eklenir). */ ruleVersion = 0,
-  /** KANCA-122: eşyanın bağlı silahı (`undefined` bağlanmayan tür, `null` uygun silah yok); özelliğe `silah` olarak yazılır. */ bind: (itemName: string) => string | null | undefined = () => undefined): { bag: PaketBag; resources: Record<string, number> } | undefined {
+  /** KANCA-122: eşyanın bağlı silahı (`undefined` bağlanmayan tür, `null` uygun silah yok); özelliğe `silah` olarak yazılır. */ bind: (itemName: string) => string | null | undefined = () => undefined,
+  /**
+   * Görev YAKINDA-SIFIR Tur 5 (136+): Mühür Taşının yuvası (`undefined` yuvasız eşya). Tılsım dışı yuvada taban ilkeller yüklenmez;
+   * `s136.ozellikler[].yuva` yalnız aynı yuvada.
+   */ slotOf: (itemName: string) => 'silah' | 'zirh' | 'tilsim' | undefined = () => undefined): { bag: PaketBag; resources: Record<string, number> } | undefined {
   const ozellikler: PaketOzellik[] = [];
   const yaratiklar: Record<string, Record<string, unknown>> = {};
   const kaynaklar: Record<string, string> = {};
@@ -94,7 +98,7 @@ export function itemBag(names: string[], /** GECE-KATALOG-KALAN: savaşın kural
   for (const n of names) {
     const it = items.find((i) => i.name === n) as ({ id: string; name: string; paket?: { ilkeller?: Ilkel[]; yaratiklar?: Array<Record<string, unknown>>; s110?: { ilkeller: Ilkel[] };
       s113?: { ilkeller?: Ilkel[]; ozellikler?: Array<{ id: string; ad: string; ilkeller: Ilkel[] }> }; s114?: { ilkeller?: Ilkel[] }; s119?: { ilkeller?: Ilkel[] }; s122?: { ilkeller?: Ilkel[] };
-      s136?: { ozellikler?: Array<{ id: string; ad: string; ilkeller: Ilkel[]; bag?: 'yok' | 'silahsiz' }> } } } | undefined);
+      s136?: { ozellikler?: Array<{ id: string; ad: string; ilkeller: Ilkel[]; bag?: 'yok' | 'silahsiz'; /** Tur 5 */ yuva?: 'silah' | 'zirh' | 'tilsim' }> } } } | undefined);
     // GECE-KATALOG-KALAN (kural sürümü 110): katalog kanca listesinin 2. turu `paket.s110` (109 ve altında yüklenmez).
     // Görev BOSS-ESYA-KANCA (113): `paket.s113` (ilkeller eşyanın özelliğine; `ozellikler` ayrı düğmeli özellikler, kaynaklar ortak).
     const s113 = ruleVersion >= BOSS_ESYA113_VERSION ? it?.paket?.s113 : undefined;
@@ -104,10 +108,13 @@ export function itemBag(names: string[], /** GECE-KATALOG-KALAN: savaşın kural
     const s119 = ruleVersion >= YZ119_VERSION ? it?.paket?.s119?.ilkeller ?? [] : [];
     // Görev KANCA-122 D (122): `paket.s122` (KESIM-VE-EKLEME silahlarının A alanlarıyla bağlanan güçleri; 121 ve altında yüklenmez).
     const s122 = ruleVersion >= KANCA122_VERSION ? it?.paket?.s122?.ilkeller ?? [] : [];
-    const all = [...(it?.paket?.ilkeller ?? []), ...(ruleVersion >= KATALOG110_VERSION ? it?.paket?.s110?.ilkeller ?? [] : []), ...(s113?.ilkeller ?? []), ...s114, ...s119, ...s122];
+    // Tur 5 (136+): yuvaya takılı taşın taban ilkelleri yalnız tılsım yuvasında.
+    const slot = ruleVersion >= YAKINDA_VERSION && it ? slotOf(it.name) : undefined;
+    const baseOn = slot === undefined || slot === 'tilsim';
+    const all = !baseOn ? [] : [...(it?.paket?.ilkeller ?? []), ...(ruleVersion >= KATALOG110_VERSION ? it?.paket?.s110?.ilkeller ?? [] : []), ...(s113?.ilkeller ?? []), ...s114, ...s119, ...s122];
     // Görev YAKINDA-SIFIR (136): katalog eşya güçleri `paket.s136.ozellikler` (güç başına ayrı özellik; kaynak kimlikleri eşyaya
     // öneklenir, yük `pk-esya-<eşya>-<id>` dinlenmede `itemCharges.ts` kuralıyla). 135 ve altında yüklenmez.
-    const s136 = ruleVersion >= YAKINDA_VERSION ? it?.paket?.s136?.ozellikler ?? [] : [];
+    const s136 = (ruleVersion >= YAKINDA_VERSION ? it?.paket?.s136?.ozellikler ?? [] : []).filter((o) => !o.yuva || o.yuva === (slot ?? 'tilsim'));
     if (!it || (!all.length && !s113?.ozellikler?.length && !s136.length)) continue;
     const ref = (id: string) => `${it.id}-${id}`;
     for (const y of it.paket?.yaratiklar ?? []) yaratiklar[ref(y.id as string)] = { ...y, id: ref(y.id as string) };
@@ -148,8 +155,11 @@ export function itemBag(names: string[], /** GECE-KATALOG-KALAN: savaşın kural
         }
         const k = q.kaynak as { id?: string } | undefined;
         if (k && typeof k.id === 'string') q.kaynak = { ...k, id: g(k.id) };
-        const y = q.yenile as { id?: string } | undefined;
-        if (y && typeof y.id === 'string') q.yenile = { ...y, id: g(y.id) };
+        // Tur 5: diğer kaynak başvuruları da (buyuVer `bedava`, gucDeposu `depo`, tepki `depoyaEkle`).
+        for (const f of ['yenile', 'bedava', 'depo', 'depoyaEkle'] as const) {
+          const y = q[f] as { id?: string } | undefined;
+          if (y && typeof y === 'object' && typeof y.id === 'string') q[f] = { ...y, id: g(y.id) };
+        }
         if (typeof q.yaratik === 'string') q.yaratik = ref(q.yaratik);
         return q;
       });

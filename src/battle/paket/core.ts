@@ -49,10 +49,12 @@ export function formul(v: unknown, c: Combatant): string {
   const x = byLevel(v, paketLevel(c));
   if (typeof x === 'number') return String(x);
   if (typeof x !== 'string') return '0';
-  const s = x.replace(/\s+/g, '').replace(/\$(pbYari|pb|lvlYari|lvl2|lvl|hiz|wisYari1|str1|dex1|con1|int1|wis1|cha1|buyu1|str|dex|con|int|wis|cha|buyu)/g, (_, k: string) => {
+  const s = x.replace(/\s+/g, '').replace(/\$(pbYari|pb|lvlYari|lvl2|lvl|hiz|canYari|wisYari1|str1|dex1|con1|int1|wis1|cha1|buyu1|str|dex|con|int|wis|cha|buyu)/g, (_, k: string) => {
     switch (k) {
       // YAKINDA-SIFIR Tur 4 (136 verisi): yürüme hızı; değiştiricinin en az 1'i; WIS değiştiricisinin yarısı (en az 1).
       case 'hiz': return String(Math.max(0, c.speed));
+      // YAKINDA-SIFIR Tur 5: en yüksek canın yarısı (aşağı, en az 1).
+      case 'canYari': return String(Math.max(1, Math.floor(c.maxHp / 2)));
       case 'wisYari1': return String(Math.max(1, Math.floor(mod(c, 'wis') / 2)));
       case 'buyu1': return String(Math.max(1, castMod(c)));
       case 'str1': case 'dex1': case 'con1': case 'int1': case 'wis1': case 'cha1': return String(Math.max(1, mod(c, k.slice(0, 3))));
@@ -269,7 +271,9 @@ export function passiveBody(p: Ilkel, c: Combatant, state?: BattleState): Partia
       ...(p.gorunmezGor ? { seeInvisible: true } : {}),
       // YAKINDA-SIFIR (136 verisi): ışık yayma (altıgen; `litHexes`).
       ...(typeof p.isikFt === 'number' ? { light: Math.max(0, Math.floor(ftToHex(p.isikFt, state ?? null))) } : {}),
-      ...(typeof p.losFt === 'number' ? { lightDim: Math.max(0, Math.floor(ftToHex(p.losFt, state ?? null))) } : {}) };
+      ...(typeof p.losFt === 'number' ? { lightDim: Math.max(0, Math.floor(ftToHex(p.losFt, state ?? null))) } : {}),
+      // YAKINDA-SIFIR Tur 5 (136 verisi): titreşim duyusu (Tremorsense; süren etkide ve savaş başında `senses`).
+      ...(typeof p.titresimFt === 'number' ? { tremorsense: p.titresimFt } : {}) };
     case 'saldirmadanSave': return { sanctuary: { dc: dcOf(p.save as Record<string, unknown>, c) } };
     // YAKINDA-SIFIR (136 verisi): beceri bonusu ve avantajı (koşullu da; `rules/skills.ts` `skillBonus`, `checkAdvSkill`).
     case 'beceriBonusu': {
@@ -325,6 +329,10 @@ export function zarBody(p: Ilkel, c: Combatant): Partial<ActiveEffect> {
   if (typeof p.isik === 'number') out.light = Math.max(0, Math.floor(ftToHex(p.isik, null)));
   if (Array.isArray(p.direncler) && p.direncler.length) out.resist = p.direncler;
   if (typeof p.iyilestirmeEki === 'number') out.healPlus136 = p.iyilestirmeEki;
+  // YAKINDA-SIFIR Tur 5 (136 verisi): zayıflık, saldırana dezavantaj, çılgınlık (Berserker Axe).
+  if (Array.isArray(p.zaaflar) && p.zaaflar.length) out.vulnerable = p.zaaflar;
+  if (p.saldiranaDez === true) out.attackedDis = true;
+  if (p.cilginlik === true) out.berserk136 = true;
   // KANCA-122 (122+ verisi): bir sonraki turunun başına kadar tepki yok.
   if (p.tepkiYok === true) { out.noReactions = true; out.untilOwnTurnStart = true; }
   if (p.zar !== undefined) {
@@ -415,6 +423,8 @@ export function withPaket(state: BattleState): BattleState {
     let attacks = c.attacksPerAction;
     // P9 (sürüm 38+): en çok can artışı savaş kuruluşunda (Aid yolu; başlangıç olayı durumu taşır, replay aynı).
     let hpPlus = 0;
+    // YAKINDA-SIFIR Tur 5 (136+): pasif titreşim duyusu `senses.tremorsense`'e (kazmış yaratığı sezme, `burrow.ts`).
+    let tremor = 0;
     // Kuyruk S2 (sürüm 41+): silah modeli (fırlatıp dönen silah, bağlı silah).
     const thrownAdd: Combatant['weaponOptions'] = [];
     // Kuyruk P11 (sürüm 42+): yalnız kendine bedava büyüler, paket Twinned.
@@ -448,6 +458,7 @@ export function withPaket(state: BattleState): BattleState {
       if (p.tur === 'ekSaldiri' && typeof p.saldiriSayisi === 'number') attacks = Math.max(attacks, p.saldiriSayisi);
       if (p.tur === 'zarEtkisi' && p.inisiyatifBonusu !== undefined) init += flatNum(p.inisiyatifBonusu, c);
       // YAKINDA-SIFIR (136+): eksi can artışı (eşya bedeli: azami HP düşer, en az 1).
+      if (p.tur === 'algi' && typeof p.titresimFt === 'number' && yakindaOn(state)) tremor = Math.max(tremor, p.titresimFt);
       if (p.tur === 'canArtisi' && p9On(state)) hpPlus += yakindaOn(state) ? flatNum(p.miktar, c) : Math.max(0, flatNum(p.miktar, c));
       const body = boundPassive(state, f, passiveBody(p, c, state));
       if (body && Object.keys(body).length) effects.push({ ...body, id: effId(f.key, i), name: (p.ad as string | undefined) ?? f.ad, sourceId: c.id } as ActiveEffect);
@@ -462,6 +473,7 @@ export function withPaket(state: BattleState): BattleState {
       ...(hpPlus ? { maxHp: Math.max(1, c.maxHp + hpPlus), hp: Math.max(1, Math.min(c.maxHp + hpPlus, c.hp + hpPlus)) } : {}),
       ...(thrownAdd.length ? { weaponOptions: [...c.weaponOptions, ...thrownAdd] } : {}),
       ...(bonded.length ? { bonded: [...new Set(bonded)] } : {}),
+      ...(tremor > (c.senses?.tremorsense ?? 0) ? { senses: { ...(c.senses ?? {}), tremorsense: tremor } } : {}),
       ...(selfOnly.length ? { pkSelfOnly: [...new Set(selfOnly)] } : {}),
       ...(twin ? { pkTwin: twin } : {}),
       ...(quick ? { pkQuick: quick } : {}),

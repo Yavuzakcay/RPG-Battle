@@ -93,6 +93,37 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
     "isabet" bu tur herhangi bir silah saldırısı; Kaya Kütlesi'nin uzun atlama yasağı yok (kısmi); dönen/fırlatılan ayrımı silah
     verisinin `thrown` işaretinden.
 
+- **Tur 5 (katalog kalanları, SRD Game Master eşyaları; 112 → 0):** `scripts/yakinda_esya_son.py` (katalog 409 güç: 282 çalışır,
+  125 kısmi; SRD 13 eşya `data/items-srd.json` `paket.s136`). `data/esya-siniflandirma.json` `gm` boşaldı.
+  - **Mühür Taşı yuvası** (sürümsüz karakter alanı + 136 savaş): `src/rules/sigilSlot.ts`; karakterde `muhurYuva` (taş/efsun → silah,
+    zırh, tılsım; yoksa tılsım = eski davranış) ve `muhurCerceve` (çerçevenin taşı; yoksa ilk taş). Eşya `muhur: 'tas' | 'efsun'`,
+    `cerceve`, `cerceveNitelik` (Mounting of Power: taşa göre +1 yetenek, tavan 20). Tılsım dışı yuvada taşın taban etkileri
+    (`effects`, `paket.ilkeller`) uygulanmaz (`effectItemNames`); s136 gücünde `yuva`. Silah yuvasındaki taş silaha bağlanır
+    (`data/esya-silah-bagi.json` `any`, yalnız `slotAllowsBind`). Oluşturucu Donanım: "Yuva" ve "Çerçevenin taşı" seçicileri.
+  - **Ortak uyum** `uyumGrubu` (Gece ve Gündüz İkizleri tek uyum yuvası; `attunementCount`).
+  - **Yeni ilkel `aniOlum`** (anında ölüm: Vorpal kafa kesme, Nine Lives Stealer, Talisman of Pure Good / Ultimate Evil; doğal 20,
+    can sınırı, muaf türler, dezavantajlı türler, başarıda zar hasarı, Death Ward ve Legendary Resistance saygılı). Yeni alanlar:
+    `bicim` `serbest` tetiği + `saldiridaBiter` (özel ok), `eliksir` (uzun dinlenmeye dek; karakter durumunda `eliksir`, yeni eliksir
+    eskisini bitirir), `kritikEsik`/`kritikEnAz`, `buyuDc`/`buyuSaldiri`, `konsantrasyonAvantaji`, `durumAvantaji`, `inisiyatif`,
+    `baskinYok`; `zarEtkisi` `zaaflar`/`saldiranaDez`/`cilginlik` (Berserker Axe: tur başında en yakın yaratığa zorunlu saldırı,
+    `effects.ts` `berserkTurn`) ve `serbest`/`hasarAlinca` tetikleri; `itme.merkezden`; `basarisizEtki` `iyilesmeYok`/`konsKir`;
+    `alanKurtulma.herkes` (dostlar dahil); `saldiriEtkisi.digerSilahlar`; `algi.titresimFt`; `tepki.depoyaEkle` (Rod of Absorption:
+    emilen tek hedefli büyünün seviyesi depoya); koşul `cilginDegil`, önek `hedefDirenc:`; formül `$canYari`; `hasarVerince` olayında
+    büyü adı (`olayBuyu`). Eşya torbası kaynak başvurularını (`bedava`, `depo`, `depoyaEkle`) eşyaya önekler (`bag.ts`; eski eksik).
+  - Katalog: tılsımlar, 8 Mühür Taşı + Aether + kalıcı efsun (yuvaya göre güç), 11 Boss Savaş Sanatı (1/UD eylem alanı), 12 bomba,
+    12 özel ok, 8 yağ, 5 eliksir, Melek Uykusu iksiri; `hikaye`: Mücevher Ejderha Yumurtası çatlaması, Anka Meşalesi yeniden tutuşturma.
+  - SRD: Berserker Axe, Defender (1–3 aktarma düğmesi), Energy Bow, Hat of Many Spells, Nine Lives Stealer, Quarterstaff of the
+    Acrobat, Rod of Lordly Might, iki Talisman, Vorpal Sword, Rod of Absorption, Spell Scroll, Wand of Enemy Detection.
+  - **Yorumlar:** yuva türü yeter, hangi zırh/silah parçasına takıldığı izlenmez; bomba Attack eyleminin tamamının yerine eylem ve alandaki
+    herkes kurtulur; özel ok serbest eylemle takılır, sonraki menzilli saldırıda (isabet ya da ıska) biter; yağlar bonus eylemle süreli
+    biçim; eliksir kısa dinlenmede kalır, uzun dinlenmede biter, içildiği savaşın inisiyatifi değişmez; Kundakçı Tentürü direnç + zayıflık
+    = normal hasar (yalnız dirençliye); Rod of Absorption başlangıç enerjisi 5 (1d10 ortalaması), emilen büyünün temel seviyesi eklenir,
+    50 seviyelik ömür sınırı izlenmez, depodan N. seviye yuva N enerji; Spell Scroll'un büyüsü kayıtta yok: bir kez 3. seviyeye dek
+    herhangi bir büyü slotsuz; Wand of Enemy Detection'ın yön sezgisi 1 dakika görünmezi görme; Hat of Many Spells kısa dinlenmede bir
+    kez 5. seviyeye dek büyü (rastgele tablo yok); Energy Bow kısıtlama oku Restrained (çekme oku yok); Rod of Lordly Might düğme 1
+    alev ve üç yükü (Drain Life, Paralyze, Terrify), merdiven/kilit düğmeleri yok; Quarterstaff of the Acrobat yay biçimi
+    `silahFirlat` 30/120; Defender aktarımı kendi turunda serbest, kendi sonraki tur başına dek.
+
 ## RENKLI-KADIM-DENGE-2: renkli ejderha boss satırlarının ikinci turu, Kolay listeleri (2026-12-10; kural ve kayıt sürümü aynı)
 
 - **Kapsam:** yalnız `data/sim-boss.json` (eşlikçi listesi ve harita) ve sim aracı; SRD canavar verisi, efsanevi veri ve gem dosyaları

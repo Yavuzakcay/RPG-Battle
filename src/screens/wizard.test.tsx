@@ -113,9 +113,10 @@ describe('sihirbaz adımları ve eksikler', () => {
     }
     // Dragonborn özeti: "Green: Poison nefesi + Poison direnci".
     expect(html(fighter({ raceId: 'dragonborn', lineageId: 'green' }), 'summary')).toContain('Green — Poison nefesi + Poison direnci');
-    // Oyunda olmayan soy özelliği yalnızca ⓘ ipucunda; geliştirici etiketi metinde yok.
+    // Savaş dışı soy özelliği yalnızca ⓘ ipucunda (Görev YAKINDA-SIFIR Tur 1: "henüz oyunda yok" yerine açık "Savaş dışı").
     const rock = html(fighter({ raceId: 'gnome', lineageId: 'rock-gnome' }), 'character');
     expect(rock).toContain('Rock Gnome: Mekanik aletler');
-    expect(rock).toMatch(/class="info-tip" title="[^"]*henüz oyunda yok/);
+    expect(rock).toMatch(/class="info-tip" title="Savaş dışı:[^"]*"/);
+    expect(rock).not.toContain('henüz oyunda yok');
   });
 });

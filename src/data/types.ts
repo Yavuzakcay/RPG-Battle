@@ -1036,7 +1036,8 @@ export interface ItemEffects {
  * karşılığı (alt sınıf AS2 deseni): `calisir` veriden çalışır, `kismi` bir parçası çalışır, `planli`/`calismiyor` metin olarak
  * kayıtta durur, savaşta etkisi yok. `not` hangi kancanın gerektiğini söyler.
  */
-export type KatalogDurum = 'calisir' | 'kismi' | 'planli' | 'calismiyor';
+/** Görev YAKINDA-SIFIR Tur 5: `hikaye` / `savas-disi` savaş dışı anlatı (Serüven, Game Master), açıkça etiketli. */
+export type KatalogDurum = 'calisir' | 'kismi' | 'planli' | 'calismiyor' | 'hikaye' | 'savas-disi';
 export interface KatalogOzellik { ad: string; metin: string; durum: KatalogDurum; not?: string }
 /** Görev KATALOG-1: özgün katalog eşyasının PDF'ten gelen bilgileri (Dungeondex prospektüsü ve oluşturucu için; savaş etkisi `Item` alanlarında). */
 export interface KatalogEsya {
@@ -1082,6 +1083,17 @@ export interface Item {
   kaynak?: 'katalog-1';
   /** Görev KATALOG-1: PDF bilgileri (yalnız `kaynak: 'katalog-1'`). */
   katalog?: KatalogEsya;
+  /**
+   * Görev YAKINDA-SIFIR Tur 5 (136): yuvaya takılan eşya: `tas` Mühür Taşı (çerçevelenebilir), `efsun` kalıcı efsun (Ancient Imbuement
+   * Relic). Karakterde yuvası `muhurYuva` (silah/zırh/tılsım; yoksa tılsım), etkisi `src/rules/sigilSlot.ts`.
+   */
+  muhur?: 'tas' | 'efsun';
+  /** Tur 5 (136): mühür çerçevesi (Mounting of Power, Mystical Mounting): bir Mühür Taşına geçirilir (`muhurCerceve`), o taşın yuvasıyla çalışır. */
+  cerceve?: true;
+  /** Tur 5: aynı uyum grubundaki eşyalar tek uyum yuvası sayılır (Twins of Night and Day). */
+  uyumGrubu?: string;
+  /** Tur 5 (136): çerçevenin taşa göre +1 yetenek artışı (taş kimliği → yetenek; tavan 20). */
+  cerceveNitelik?: Record<string, 'str' | 'dex' | 'con' | 'int' | 'wis' | 'cha'>;
   name: string;
   attunement: boolean;
   /** Görev K5: ağırlık (lb); `weightApprox` SRD'de ağırlığı yazmayan eşyada varsayım (DECISIONS.md). */

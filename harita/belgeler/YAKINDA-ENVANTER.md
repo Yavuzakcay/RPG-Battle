@@ -10,146 +10,20 @@ savaş günlüğünde "ek etki uygulanmadı". **Kısmi** serbesttir (bir parças
 
 ## Özet
 
-Toplam kayıt: 529 · göstermelik **112** · kısmi 228 · hikâye 39 · savaş dışı 150
+Toplam kayıt: 447 · göstermelik **0** · kısmi 259 · hikâye 41 · savaş dışı 147
 
 | Kategori | göstermelik | kısmi | hikâye | savaş dışı |
 |---|---|---|---|---|
 | Alt sınıf özelliği | 0 | 10 | 38 | 0 |
 | Sınıf özelliği (SRD) | 0 | 2 | 1 | 0 |
-| Eşya (SRD / donanım) | 11 | 0 | 0 | 149 |
-| Katalog eşyası özelliği | 101 | 198 | 0 | 0 |
+| Eşya (SRD / donanım) | 0 | 0 | 0 | 146 |
+| Katalog eşyası özelliği | 0 | 229 | 2 | 0 |
 | Canavar saldırı eki | 0 | 18 | 0 | 0 |
 | Tür soyu eki | 0 | 0 | 0 | 1 |
 
 Tam çalışan kayıtlar listelenmez (büyü: 339 büyüden `unsupported` 0; feat, Invocation, silah ustalığı: göstermelik 0).
 
-## Eşya (SRD / donanım): göstermelik (11)
-
-Uygulama yöntemi: Eşya paket ilkeli ya da mevcut eşya alanı (onHit, use, effects); kod bağlıysa prospektüs rozeti.
-
-| Kaynak | Özellik | Seviye | Neden çalışmıyor |
-|---|---|---|---|
-| esya | Poisoner's Kit (`poisoners-kit`) |  | veride mekanik yok ("Yalnız açıklama") |
-| esya | Berserker Axe (`berserker-axe`) |  | Game Master — savaşta uygulanmaz: lanet (uyum bozulmaz, kana susama WIS save) — eşya laneti ilkeli yok |
-| esya | Defender (`defender`) |  | Game Master — savaşta uygulanmaz: silah bonusunu tur başında AC'ye aktarma seçimi — eşya seçim kancası yok |
-| esya | Energy Bow (`energy-bow`) |  | Game Master — savaşta uygulanmaz: enerji oku (ok yaratma, menzil seçimi) — eşya saldırı biçimi kancası yok |
-| esya | Hat of Many Spells (`hat-of-many-spells`) |  | Game Master — savaşta uygulanmaz: rastgele büyü tablosu — eşya büyüsünde rastgele sonuç yok |
-| esya | Nine Lives Stealer (`nine-lives-stealer`) |  | Game Master — savaşta uygulanmaz: anında öldürme (HP ≤ 100, CON save, yük) — eşya isabet kancasında ölüm yok |
-| esya | Quarterstaff of the Acrobat (`quarterstaff-of-the-acrobat`) |  | Game Master — savaşta uygulanmaz: biçim değiştirme (sırık, yay) ve Acrobatics — eşya biçim kancası yok |
-| esya | Rod of Lordly Might (`rod-of-lordly-might`) |  | Game Master — savaşta uygulanmaz: altı düğmeli biçim değişimi (silah, merdiven, kilit) — eşya biçim kancası yok |
-| esya | Talisman of Pure Good (`talisman-of-pure-good`) |  | Game Master — savaşta uygulanmaz: kötü uyumlu tutana hasar, uçurum açma yükü — hizalanma savaşa girmez |
-| esya | Talisman of Ultimate Evil (`talisman-of-ultimate-evil`) |  | Game Master — savaşta uygulanmaz: iyi uyumlu tutana hasar, uçurum yükü — hizalanma savaşa girmez |
-| esya | Vorpal Sword (`vorpal-sword`) |  | Game Master — savaşta uygulanmaz: doğal 20'de kafa kesme — eşya isabet kancasında ölüm yok |
-
-## Katalog eşyası özelliği: göstermelik (101)
-
-Uygulama yöntemi: Paket ilkeli (eşya `paket.s136` katmanı, kural sürümü 136); sığmayanda en yakın çalışan karşılık.
-
-| Kaynak | Özellik | Seviye | Neden çalışmıyor |
-|---|---|---|---|
-| rebirth-idol-amulet | Rebirth Idol Amulet: Kül Dirilişi (1 yük, UD) (`rebirth-idol-amulet#0`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| devouts-medallion | Devout's Medallion: Temel etki (`devouts-medallion#0`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| spellspark-pendant | Spellspark Pendant: Ek Güdümlü Ok (`spellspark-pendant#0`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| spellspark-pendant | Spellspark Pendant: Element Güçlendirmesi (`spellspark-pendant#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| subjugation-pendant | Subjugation Pendant: Sinir Kilidi (1 yük, UD) (`subjugation-pendant#0`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| brandbreaker-amulet | Brandbreaker Amulet: Zayıf Damga (1 yük, UD) (`brandbreaker-amulet#0`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| venomkiss-pendant | Venomkiss Pendant: Zehirli Şifa (`venomkiss-pendant#0`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| torment-conduit-amulet | Torment Conduit Amulet: Yüzey Aktarımı (`torment-conduit-amulet#0`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| clearmind-pendant | Clearmind Pendant: İç Dinginlik (1 yük, UD) (`clearmind-pendant#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| dreadwing-charm | Dreadwing Charm: Son Kaçış (`dreadwing-charm#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| ember-sigil-stone | Ember Sigil Stone: Temel etki (`ember-sigil-stone#0`) |  | K3: soket sistemi yok, taş tılsım olarak taşınır; yalnız Tılsım yuvası etkisi |
-| ember-sigil-stone | Ember Sigil Stone: Silah yuvası (`ember-sigil-stone#1`) |  | K3 tılsım modu: silah/zırh yuvası etkisi uygulanmaz |
-| ember-sigil-stone | Ember Sigil Stone: Zırh yuvası (`ember-sigil-stone#2`) |  | K3 tılsım modu: silah/zırh yuvası etkisi uygulanmaz |
-| frost-sigil-stone | Frost Sigil Stone: Temel etki (`frost-sigil-stone#0`) |  | K3: soket sistemi yok, taş tılsım olarak taşınır; yalnız Tılsım yuvası etkisi |
-| frost-sigil-stone | Frost Sigil Stone: Silah yuvası (`frost-sigil-stone#1`) |  | K3 tılsım modu: silah/zırh yuvası etkisi uygulanmaz |
-| frost-sigil-stone | Frost Sigil Stone: Zırh yuvası (`frost-sigil-stone#2`) |  | K3 tılsım modu: silah/zırh yuvası etkisi uygulanmaz |
-| storm-sigil-stone | Storm Sigil Stone: Temel etki (`storm-sigil-stone#0`) |  | K3: soket sistemi yok, taş tılsım olarak taşınır; yalnız Tılsım yuvası etkisi |
-| storm-sigil-stone | Storm Sigil Stone: Silah yuvası (`storm-sigil-stone#1`) |  | K3 tılsım modu: silah/zırh yuvası etkisi uygulanmaz |
-| storm-sigil-stone | Storm Sigil Stone: Zırh yuvası (`storm-sigil-stone#2`) |  | K3 tılsım modu: silah/zırh yuvası etkisi uygulanmaz |
-| stone-sigil-stone | Stone Sigil Stone: Temel etki (`stone-sigil-stone#0`) |  | K3: soket sistemi yok, taş tılsım olarak taşınır; yalnız Tılsım yuvası etkisi |
-| stone-sigil-stone | Stone Sigil Stone: Silah yuvası (`stone-sigil-stone#1`) |  | K3 tılsım modu: silah/zırh yuvası etkisi uygulanmaz |
-| stone-sigil-stone | Stone Sigil Stone: Zırh yuvası (`stone-sigil-stone#2`) |  | K3 tılsım modu: silah/zırh yuvası etkisi uygulanmaz |
-| venom-sigil-stone | Venom Sigil Stone: Temel etki (`venom-sigil-stone#0`) |  | K3: soket sistemi yok, taş tılsım olarak taşınır; yalnız Tılsım yuvası etkisi |
-| venom-sigil-stone | Venom Sigil Stone: Silah yuvası (`venom-sigil-stone#1`) |  | K3 tılsım modu: silah/zırh yuvası etkisi uygulanmaz |
-| venom-sigil-stone | Venom Sigil Stone: Zırh yuvası (`venom-sigil-stone#2`) |  | K3 tılsım modu: silah/zırh yuvası etkisi uygulanmaz |
-| venom-sigil-stone | Venom Sigil Stone: Tılsım yuvası (`venom-sigil-stone#3`) |  | yalnız silah saldırı zarına +1 kancası yok |
-| masterwork-sigil-stone | Masterwork Sigil Stone: Temel etki (`masterwork-sigil-stone#0`) |  | K3: soket sistemi yok, taş tılsım olarak taşınır; yalnız Tılsım yuvası etkisi |
-| masterwork-sigil-stone | Masterwork Sigil Stone: Silah yuvası (`masterwork-sigil-stone#1`) |  | K3 tılsım modu: silah/zırh yuvası etkisi uygulanmaz |
-| masterwork-sigil-stone | Masterwork Sigil Stone: Zırh yuvası (`masterwork-sigil-stone#2`) |  | K3 tılsım modu: silah/zırh yuvası etkisi uygulanmaz |
-| umbral-sigil-stone | Umbral Sigil Stone: Temel etki (`umbral-sigil-stone#0`) |  | K3: soket sistemi yok, taş tılsım olarak taşınır; yalnız Tılsım yuvası etkisi |
-| umbral-sigil-stone | Umbral Sigil Stone: Silah yuvası (`umbral-sigil-stone#1`) |  | K3 tılsım modu: silah/zırh yuvası etkisi uygulanmaz |
-| umbral-sigil-stone | Umbral Sigil Stone: Zırh yuvası (`umbral-sigil-stone#2`) |  | K3 tılsım modu: silah/zırh yuvası etkisi uygulanmaz |
-| radiant-sigil-stone | Radiant Sigil Stone: Temel etki (`radiant-sigil-stone#0`) |  | K3: soket sistemi yok, taş tılsım olarak taşınır; yalnız Tılsım yuvası etkisi |
-| radiant-sigil-stone | Radiant Sigil Stone: Silah yuvası (`radiant-sigil-stone#1`) |  | K3 tılsım modu: silah/zırh yuvası etkisi uygulanmaz |
-| radiant-sigil-stone | Radiant Sigil Stone: Zırh yuvası (`radiant-sigil-stone#2`) |  | K3 tılsım modu: silah/zırh yuvası etkisi uygulanmaz |
-| radiant-sigil-stone | Radiant Sigil Stone: Tılsım yuvası (`radiant-sigil-stone#3`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| aether-core-stone | Aether Core Stone: Temel etki (`aether-core-stone#0`) |  | K3: soket sistemi yok, taş tılsım olarak taşınır; yalnız Tılsım yuvası etkisi |
-| aether-core-stone | Aether Core Stone: Silah yuvası (Zehirli Kaplama) (`aether-core-stone#1`) |  | K3 tılsım modu: silah/zırh yuvası etkisi uygulanmaz |
-| aether-core-stone | Aether Core Stone: Zırh yuvası (Toplu Arındırma) (`aether-core-stone#2`) |  | K3 tılsım modu: silah/zırh yuvası etkisi uygulanmaz |
-| aether-core-stone | Aether Core Stone: Tılsım yuvası (Kaçınma Halesi) (`aether-core-stone#3`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| mounting-of-power | Mounting of Power: Temel etki (`mounting-of-power#0`) |  | K3: zanaat eklentisi yalnız veri (soket/çerçeve sistemi yok) |
-| mystical-mounting | Mystical Mounting: Temel etki (`mystical-mounting#0`) |  | K3: zanaat eklentisi yalnız veri (soket/çerçeve sistemi yok) |
-| ancient-imbuement-relic | Ancient Imbuement Relic: Temel etki (`ancient-imbuement-relic#0`) |  | K3: zanaat eklentisi yalnız veri (soket/çerçeve sistemi yok) |
-| ancient-imbuement-relic | Ancient Imbuement Relic: Silah (`ancient-imbuement-relic#1`) |  | K3: zanaat eklentisi yalnız veri (soket/çerçeve sistemi yok) |
-| ancient-imbuement-relic | Ancient Imbuement Relic: Zırh veya Kalkan (`ancient-imbuement-relic#2`) |  | K3: zanaat eklentisi yalnız veri (soket/çerçeve sistemi yok) |
-| ancient-imbuement-relic | Ancient Imbuement Relic: Başlık, Eldiven, Bot, Pelerin veya Takı (`ancient-imbuement-relic#3`) |  | K3: zanaat eklentisi yalnız veri (soket/çerçeve sistemi yok) |
-| ember-core | Ember Core: Boss Savaş Sanatı — Erimiş Örs Patlaması (1/UD, Eylem) (`ember-core#1`) |  | zırh bağı kancası yok: güç yalnız Hex'in Paladin Zırhı giyiliyken ve kaynaşmışken (Kaltakkıran B-4 ile aynı); kaynaşma sistemi G anlatımında |
-| frost-heart | Frost Heart: Boss Savaş Sanatı — Kırağı Nefesi (1/UD, Eylem) (`frost-heart#1`) |  | zırh bağı kancası yok: güç yalnız Hex'in Paladin Zırhı giyiliyken ve kaynaşmışken (Kaltakkıran B-4 ile aynı); kaynaşma sistemi G anlatımında |
-| storm-spire | Storm Spire: Boss Savaş Sanatı — Gök Mızrağı (1/UD, Eylem) (`storm-spire#1`) |  | zırh bağı kancası yok: güç yalnız Hex'in Paladin Zırhı giyiliyken ve kaynaşmışken (Kaltakkıran B-4 ile aynı); kaynaşma sistemi G anlatımında |
-| resonance-seal | Resonance Seal: Boss Savaş Sanatı — Kanyon Yırtığı (1/UD, Eylem) (`resonance-seal#1`) |  | zırh bağı kancası yok: güç yalnız Hex'in Paladin Zırhı giyiliyken ve kaynaşmışken (Kaltakkıran B-4 ile aynı); kaynaşma sistemi G anlatımında |
-| dissolution-drop | Dissolution Drop: Boss Savaş Sanatı — Sülfür Tufanı (1/UD, Eylem) (`dissolution-drop#1`) |  | zırh bağı kancası yok: güç yalnız Hex'in Paladin Zırhı giyiliyken ve kaynaşmışken (Kaltakkıran B-4 ile aynı); kaynaşma sistemi G anlatımında |
-| venom-essence | Venom Essence: Boss Savaş Sanatı — Veba Bulutu (1/UD, Eylem) (`venom-essence#1`) |  | zırh bağı kancası yok: güç yalnız Hex'in Paladin Zırhı giyiliyken ve kaynaşmışken (Kaltakkıran B-4 ile aynı); kaynaşma sistemi G anlatımında |
-| blinding-sun-shard | Blinding Sun Shard: Boss Savaş Sanatı — Altın Yargı Sütunu (1/UD, Eylem) (`blinding-sun-shard#1`) |  | zırh bağı kancası yok: güç yalnız Hex'in Paladin Zırhı giyiliyken ve kaynaşmışken (Kaltakkıran B-4 ile aynı); kaynaşma sistemi G anlatımında |
-| sepulcher-orb | Sepulcher Orb: Boss Savaş Sanatı — Kara Alev Kesiği (1/UD, Eylem) (`sepulcher-orb#1`) |  | zırh bağı kancası yok: güç yalnız Hex'in Paladin Zırhı giyiliyken ve kaynaşmışken (Kaltakkıran B-4 ile aynı); kaynaşma sistemi G anlatımında |
-| whisper-crystal | Whisper Crystal: Boss Savaş Sanatı — Zihin Kıran Çığlık (1/UD, Eylem) (`whisper-crystal#1`) |  | zırh bağı kancası yok: güç yalnız Hex'in Paladin Zırhı giyiliyken ve kaynaşmışken (Kaltakkıran B-4 ile aynı); kaynaşma sistemi G anlatımında |
-| void-fracture | Void Fracture: Boss Savaş Sanatı — Yıldız Çöküşü (1/UD, Eylem) (`void-fracture#1`) |  | zırh bağı kancası yok: güç yalnız Hex'in Paladin Zırhı giyiliyken ve kaynaşmışken (Kaltakkıran B-4 ile aynı); kaynaşma sistemi G anlatımında |
-| guardian-dragon-sigil | Guardian Dragon Sigil: Koruyucunun Nefesi (1/UD, Eylem) (`guardian-dragon-sigil#1`) |  | yeni kanca ya da paket ilkeli gerekir (KATALOG-2) |
-| sinkhole-orb | Sinkhole Orb: Nasıl kullanılır (`sinkhole-orb#0`) |  | alanlı fırlatma motorda yok (use.throw tek hedefe save; radiusFt okunmuyor); alan, yüzey, çekme/itme, süreli durum ve tur sonu save O7 şema genişlemesini bekler (KATALOG-2) |
-| sparkburst-flask | Sparkburst Flask: Nasıl kullanılır (`sparkburst-flask#0`) |  | alanlı fırlatma motorda yok (use.throw tek hedefe save; radiusFt okunmuyor); alan, yüzey, çekme/itme, süreli durum ve tur sonu save O7 şema genişlemesini bekler (KATALOG-2) |
-| rimeburst-orb | Rimeburst Orb: Nasıl kullanılır (`rimeburst-orb#0`) |  | alanlı fırlatma motorda yok (use.throw tek hedefe save; radiusFt okunmuyor); alan, yüzey, çekme/itme, süreli durum ve tur sonu save O7 şema genişlemesini bekler (KATALOG-2) |
-| flashblind-capsule | Flashblind Capsule: Nasıl kullanılır (`flashblind-capsule#0`) |  | alanlı fırlatma motorda yok (use.throw tek hedefe save; radiusFt okunmuyor); alan, yüzey, çekme/itme, süreli durum ve tur sonu save O7 şema genişlemesini bekler (KATALOG-2) |
-| websac-bomb | Websac Bomb: Nasıl kullanılır (`websac-bomb#0`) |  | alanlı fırlatma motorda yok (use.throw tek hedefe save; radiusFt okunmuyor); alan, yüzey, çekme/itme, süreli durum ve tur sonu save O7 şema genişlemesini bekler (KATALOG-2) |
-| shrapnel-nailbomb | Shrapnel Nailbomb: Nasıl kullanılır (`shrapnel-nailbomb#0`) |  | alanlı fırlatma motorda yok (use.throw tek hedefe save; radiusFt okunmuyor); alan, yüzey, çekme/itme, süreli durum ve tur sonu save O7 şema genişlemesini bekler (KATALOG-2) |
-| tremor-sphere | Tremor Sphere: Nasıl kullanılır (`tremor-sphere#0`) |  | alanlı fırlatma motorda yok (use.throw tek hedefe save; radiusFt okunmuyor); alan, yüzey, çekme/itme, süreli durum ve tur sonu save O7 şema genişlemesini bekler (KATALOG-2) |
-| dreadcenser-bomb | Dreadcenser Bomb: Nasıl kullanılır (`dreadcenser-bomb#0`) |  | alanlı fırlatma motorda yok (use.throw tek hedefe save; radiusFt okunmuyor); alan, yüzey, çekme/itme, süreli durum ve tur sonu save O7 şema genişlemesini bekler (KATALOG-2) |
-| haste-spore-pod | Haste Spore Pod: Nasıl kullanılır (`haste-spore-pod#0`) |  | alanlı fırlatma motorda yok (use.throw tek hedefe save; radiusFt okunmuyor); alan, yüzey, çekme/itme, süreli durum ve tur sonu save O7 şema genişlemesini bekler (KATALOG-2) |
-| armor-piercing-canister | Armor-Piercing Canister: Nasıl kullanılır (`armor-piercing-canister#0`) |  | alanlı fırlatma motorda yok (use.throw tek hedefe save; radiusFt okunmuyor); alan, yüzey, çekme/itme, süreli durum ve tur sonu save O7 şema genişlemesini bekler (KATALOG-2) |
-| enthralling-mist-vial | Enthralling Mist Vial: Nasıl kullanılır (`enthralling-mist-vial#0`) |  | alanlı fırlatma motorda yok (use.throw tek hedefe save; radiusFt okunmuyor); alan, yüzey, çekme/itme, süreli durum ve tur sonu save O7 şema genişlemesini bekler (KATALOG-2) |
-| cinder-cluster-bomb | Cinder Cluster Bomb: Nasıl kullanılır (`cinder-cluster-bomb#0`) |  | alanlı fırlatma motorda yok (use.throw tek hedefe save; radiusFt okunmuyor); alan, yüzey, çekme/itme, süreli durum ve tur sonu save O7 şema genişlemesini bekler (KATALOG-2) |
-| watersplash-arrow | Watersplash Arrow: Nasıl kullanılır (`watersplash-arrow#0`) |  | K12: özel oklar yalnız veri; özel cephane seçimi ve atış başına tüketim motorda yok (KATALOG-2) |
-| steamveil-arrow | Steamveil Arrow: Nasıl kullanılır (`steamveil-arrow#0`) |  | K12: özel oklar yalnız veri; özel cephane seçimi ve atış başına tüketim motorda yok (KATALOG-2) |
-| hoarfrost-arrow | Hoarfrost Arrow: Nasıl kullanılır (`hoarfrost-arrow#0`) |  | K12: özel oklar yalnız veri; özel cephane seçimi ve atış başına tüketim motorda yok (KATALOG-2) |
-| roaring-knockback-arrow | Roaring Knockback Arrow: Nasıl kullanılır (`roaring-knockback-arrow#0`) |  | K12: özel oklar yalnız veri; özel cephane seçimi ve atış başına tüketim motorda yok (KATALOG-2) |
-| blightbone-arrow | Blightbone Arrow: Nasıl kullanılır (`blightbone-arrow#0`) |  | K12: özel oklar yalnız veri; özel cephane seçimi ve atış başına tüketim motorda yok (KATALOG-2) |
-| arcing-bolt-arrow | Arcing Bolt Arrow: Nasıl kullanılır (`arcing-bolt-arrow#0`) |  | K12: özel oklar yalnız veri; özel cephane seçimi ve atış başına tüketim motorda yok (KATALOG-2) |
-| splitflight-arrow | Splitflight Arrow: Nasıl kullanılır (`splitflight-arrow#0`) |  | K12: özel oklar yalnız veri; özel cephane seçimi ve atış başına tüketim motorda yok (KATALOG-2) |
-| transposition-arrow | Transposition Arrow: Nasıl kullanılır (`transposition-arrow#0`) |  | K12: özel oklar yalnız veri; özel cephane seçimi ve atış başına tüketim motorda yok (KATALOG-2) |
-| spellsever-arrow | Spellsever Arrow: Nasıl kullanılır (`spellsever-arrow#0`) |  | K12: özel oklar yalnız veri; özel cephane seçimi ve atış başına tüketim motorda yok (KATALOG-2) |
-| knockdown-blunt-arrow | Knockdown Blunt Arrow: Nasıl kullanılır (`knockdown-blunt-arrow#0`) |  | K12: özel oklar yalnız veri; özel cephane seçimi ve atış başına tüketim motorda yok (KATALOG-2) |
-| blessed-mending-arrow | Blessed Mending Arrow: Nasıl kullanılır (`blessed-mending-arrow#0`) |  | K12: özel oklar yalnız veri; özel cephane seçimi ve atış başına tüketim motorda yok (KATALOG-2) |
-| shadowpierce-arrow | Shadowpierce Arrow: Nasıl kullanılır (`shadowpierce-arrow#0`) |  | K12: özel oklar yalnız veri; özel cephane seçimi ve atış başına tüketim motorda yok (KATALOG-2) |
-| oil-of-precision | Oil of Precision: Nasıl kullanılır (`oil-of-precision#0`) |  | yalnız kaplanan silahın saldırı zarına +2 (hasarsız) motorda yok: weaponPlus hasara da ekler, zar etkisi bütün saldırılara (büyü dahil) işler; O7 (KATALOG-2) |
-| oil-of-combustion | Oil of Combustion: Nasıl kullanılır (`oil-of-combustion#0`) |  | işaretli hedefin ateş hasarı alınca patlaması tetik kancası ister (PDF: yeni kanca); use.coat yalnız isabete ek zar ve tür verir; isabet sonrası save'li etki/durum O7 şema genişlemesini bekler (KATALOG-2) |
-| magebane-venom | Magebane Venom: Nasıl kullanılır (`magebane-venom#0`) |  | use.coat yalnız isabete ek zar ve tür verir; isabet sonrası save'li etki/durum O7 şema genişlemesini bekler (KATALOG-2) |
-| arsonists-tincture | Arsonist's Tincture: Nasıl kullanılır (`arsonists-tincture#0`) |  | hedefin ateş direncini geçici bastıran etki yok (PDF: yeni kanca); use.coat yalnız isabete ek zar ve tür verir; isabet sonrası save'li etki/durum O7 şema genişlemesini bekler (KATALOG-2) |
-| oil-of-hexing | Oil of Hexing: Nasıl kullanılır (`oil-of-hexing#0`) |  | use.coat yalnız isabete ek zar ve tür verir; isabet sonrası save'li etki/durum O7 şema genişlemesini bekler (KATALOG-2) |
-| drowsleep-venom | Drowsleep Venom: Nasıl kullanılır (`drowsleep-venom#0`) |  | use.coat yalnız isabete ek zar ve tür verir; isabet sonrası save'li etki/durum O7 şema genişlemesini bekler (KATALOG-2) |
-| crawler-paralytic | Crawler Paralytic: Nasıl kullanılır (`crawler-paralytic#0`) |  | use.coat yalnız isabete ek zar ve tür verir; isabet sonrası save'li etki/durum O7 şema genişlemesini bekler (KATALOG-2) |
-| crimson-wyrm-toxin | Crimson Wyrm Toxin: Nasıl kullanılır (`crimson-wyrm-toxin#0`) |  | use.coat yalnız isabete ek zar ve tür verir; isabet sonrası save'li etki/durum O7 şema genişlemesini bekler (KATALOG-2) |
-| angelic-reprieve-potion | Angelic Reprieve Potion: Nasıl kullanılır (`angelic-reprieve-potion#0`) |  | PDF: 2 tur kesintisiz uyku sonrası savaş içi Short Rest + 1–2. sv. yuva yenileme kancası (KATALOG-2) |
-| elixir-of-bloodlust | Elixir of Bloodlust: Nasıl kullanılır (`elixir-of-bloodlust#0`) |  | K12: eliksirler yalnız veri; uzun dinlenmeye dek süren etki ve "aynı anda tek eliksir" motorda yok (O8, KATALOG-2) |
-| elixir-of-vigilance | Elixir of Vigilance: Nasıl kullanılır (`elixir-of-vigilance#0`) |  | K12: eliksirler yalnız veri; uzun dinlenmeye dek süren etki ve "aynı anda tek eliksir" motorda yok (O8, KATALOG-2) |
-| elixir-of-viciousness | Elixir of Viciousness: Nasıl kullanılır (`elixir-of-viciousness#0`) |  | K12: eliksirler yalnız veri; uzun dinlenmeye dek süren etki ve "aynı anda tek eliksir" motorda yok (O8, KATALOG-2) |
-| elixir-of-battlemage-focus | Elixir of Battlemage Focus: Nasıl kullanılır (`elixir-of-battlemage-focus#0`) |  | K12: eliksirler yalnız veri; uzun dinlenmeye dek süren etki ve "aynı anda tek eliksir" motorda yok (O8, KATALOG-2) |
-| elixir-of-peerless-focus | Elixir of Peerless Focus: Nasıl kullanılır (`elixir-of-peerless-focus#0`) |  | K12: eliksirler yalnız veri; uzun dinlenmeye dek süren etki ve "aynı anda tek eliksir" motorda yok (O8, KATALOG-2) |
-| mucevher-ejderha-yumurtasi | Gem Dragon Egg: Çatlama (`mucevher-ejderha-yumurtasi#0`) |  | BOSS-IMZA-GORSEL: yalnız veri ve görsel; çatlama Serüven kararına bağlı (harita/belgeler/KATALOG-F2-OZELLIKLER.md §6). Görsel şimdilik tek yumurta; rengi hatta göre ileride değişecek. |
-| kor-yumurtasi | Ember Egg: Küllerden doğuş (`kor-yumurtasi#0`) |  | BOSS-IMZA-GORSEL: yalnız veri ve görsel; eşya gücü tanımlı değil (harita/belgeler/KATALOG-F2-OZELLIKLER.md §3b). |
-| phoenix-flame-torch | Phoenix Flame Torch: Ankayı Diriltme (`phoenix-flame-torch#1`) |  | yalnız metin; Serüven'de bağlanacak (Kor Yumurtası gibi), savaşta etkisi yok |
-| twins-of-night-and-day-day | Twin of Day: Tek Uyum (`twins-of-night-and-day-day#3`) |  | motor bir eşyayı tek silaha bağlar (KARAR104 A10): ikizler iki ayrı kayıt, her biri kendi uyumunu ister (KANCA-122 D'de değişmedi; iki silahı tek uyumla bağlayan eşya modeli yok) |
-| twins-of-night-and-day-night | Twin of Night: Tek Uyum (`twins-of-night-and-day-night#3`) |  | motor bir eşyayı tek silaha bağlar (KARAR104 A10): ikizler iki ayrı kayıt, her biri kendi uyumunu ister (KANCA-122 D'de değişmedi; iki silahı tek uyumla bağlayan eşya modeli yok) |
-| bukrek-fang | Bükrek Fang: Kum Duyusu (`bukrek-fang#4`) |  | eşyanın süren etki Tremorsense'i kural sürümü 96+ savaşta işlemez (görme sayılmaz; yer bulma yalnız canavar duyusundan okunuyor); eşya duyusu kancası gerekir (KANCA-122 A'da yok, D'de bağlanmadı) |
-
-## Kısmi (228)
+## Kısmi (259)
 
 Bir parçası çalışır; neden sütunu verideki nottur.
 
@@ -341,6 +215,8 @@ Bir parçası çalışır; neden sütunu verideki nottur.
 | Katalog eşyası özelliği | spellstrike-ring | Spellstrike Ring: Cantrip Ahengi (`spellstrike-ring#0`) | YAKINDA-SIFIR (kural sürümü 136): en çok +5 sınırı yok. |
 | Katalog eşyası özelliği | sparkswall-ring | Sparkswall Ring: Yalıtımlı Taban (`sparkswall-ring#1`) | YAKINDA-SIFIR (kural sürümü 136): su altıgenindeyken bütün yıldırım hasarına bağışıklık (yalnız zincir hasarı değil). |
 | Katalog eşyası özelliği | spellwell-amulet | Spellwell Amulet: Yuva Pınarı (1 yük, UD) (`spellwell-amulet#1`) | GECE-KATALOG-KALAN (kural sürümü 110) ile bağlandı: büyü yuvası çalışır; Warlock Pact Magic yuvası ayrı seçilmez. |
+| Katalog eşyası özelliği | brandbreaker-amulet | Brandbreaker Amulet: Zayıf Damga (1 yük, UD) (`brandbreaker-amulet#0`) | YAKINDA-SIFIR (kural sürümü 136): zayıflık 2 tur boyunca o türden her isabette sürer (ilk isabette bitmez). |
+| Katalog eşyası özelliği | torment-conduit-amulet | Torment Conduit Amulet: Yüzey Aktarımı (`torment-conduit-amulet#0`) | YAKINDA-SIFIR (kural sürümü 136): ek zar büyünün ilk vurduğu hedefe (turda bir); asit yüzeyi oyunda yok. |
 | Katalog eşyası özelliği | miststep-pendant | Miststep Pendant: Sis Kaçışı (1 yük, KD) (`miststep-pendant#0`) | 2. seviye Misty Step slotsuz çalışır; eşya yükü yalnız uzun dinlenmede yenilenir (kısa dinlenme yok) |
 | Katalog eşyası özelliği | dreadwing-charm | Dreadwing Charm: Temel etki (`dreadwing-charm#0`) | karanlık görüşü olmayana 30 ft çalışır; olanın menziline +30 ft eklenmez (motorda en yüksek değer) |
 | Katalog eşyası özelliği | silverthread-locket | Silverthread Locket: Acil Müdahale (2 yük, UD 1d2) (`silverthread-locket#0`) | GECE-KATALOG-KALAN (kural sürümü 110) ile bağlandı: bonus eylem kolu çalışır; eylemle 3 dosta 1d6 + 2 kolu yok; yük her savaş başında dolu (eşya yükünde dinlenme takibi yok); UD 1d2 yenilenme yerine tam. |
@@ -350,19 +226,48 @@ Bir parçası çalışır; neden sütunu verideki nottur.
 | Katalog eşyası özelliği | frost-heart | Frost Heart: Temel etki (`frost-heart#0`) | KATALOG-GUC-TAM D: Hex'in Paladin Zırhı ya da Koruyucu Ejderha Mührü yuvasında türüne bağışıklık çalışır; ek durum bağışıklıkları ve yüzey kuralları yok |
 | Katalog eşyası özelliği | storm-spire | Storm Spire: Temel etki (`storm-spire#0`) | KATALOG-GUC-TAM D: Hex'in Paladin Zırhı ya da Koruyucu Ejderha Mührü yuvasında türüne bağışıklık çalışır; ek durum bağışıklıkları ve yüzey kuralları yok |
 | Katalog eşyası özelliği | resonance-seal | Resonance Seal: Temel etki (`resonance-seal#0`) | KATALOG-GUC-TAM D: Hex'in Paladin Zırhı ya da Koruyucu Ejderha Mührü yuvasında türüne bağışıklık çalışır; ek durum bağışıklıkları ve yüzey kuralları yok |
+| Katalog eşyası özelliği | resonance-seal | Resonance Seal: Boss Savaş Sanatı — Kanyon Yırtığı (1/UD, Eylem) (`resonance-seal#1`) | YAKINDA-SIFIR (kural sürümü 136): kırılabilir duvar ve nesnelere iki kat hasar yok (yalnız yaratıklar). |
 | Katalog eşyası özelliği | dissolution-drop | Dissolution Drop: Temel etki (`dissolution-drop#0`) | KATALOG-GUC-TAM D: Hex'in Paladin Zırhı ya da Koruyucu Ejderha Mührü yuvasında türüne bağışıklık çalışır; ek durum bağışıklıkları ve yüzey kuralları yok |
+| Katalog eşyası özelliği | dissolution-drop | Dissolution Drop: Boss Savaş Sanatı — Sülfür Tufanı (1/UD, Eylem) (`dissolution-drop#1`) | YAKINDA-SIFIR (kural sürümü 136): başarıda AC −1 yok; asit yüzeyi oyunda yok (alan iz bırakmaz). |
 | Katalog eşyası özelliği | venom-essence | Venom Essence: Temel etki (`venom-essence#0`) | KATALOG-GUC-TAM D: Hex'in Paladin Zırhı ya da Koruyucu Ejderha Mührü yuvasında türüne bağışıklık çalışır; ek durum bağışıklıkları ve yüzey kuralları yok |
+| Katalog eşyası özelliği | venom-essence | Venom Essence: Boss Savaş Sanatı — Veba Bulutu (1/UD, Eylem) (`venom-essence#1`) | YAKINDA-SIFIR (kural sürümü 136): zehir direncini yok saymaz. |
 | Katalog eşyası özelliği | blinding-sun-shard | Blinding Sun Shard: Temel etki (`blinding-sun-shard#0`) | KATALOG-GUC-TAM D: Hex'in Paladin Zırhı ya da Koruyucu Ejderha Mührü yuvasında türüne bağışıklık çalışır; ek durum bağışıklıkları ve yüzey kuralları yok |
+| Katalog eşyası özelliği | blinding-sun-shard | Blinding Sun Shard: Boss Savaş Sanatı — Altın Yargı Sütunu (1/UD, Eylem) (`blinding-sun-shard#1`) | YAKINDA-SIFIR (kural sürümü 136): büyülü karanlığı dağıtmaz; yükseklik alan kuralıyla. |
 | Katalog eşyası özelliği | sepulcher-orb | Sepulcher Orb: Temel etki (`sepulcher-orb#0`) | KATALOG-GUC-TAM D: Hex'in Paladin Zırhı ya da Koruyucu Ejderha Mührü yuvasında türüne bağışıklık çalışır; ek durum bağışıklıkları ve yüzey kuralları yok |
+| Katalog eşyası özelliği | sepulcher-orb | Sepulcher Orb: Boss Savaş Sanatı — Kara Alev Kesiği (1/UD, Eylem) (`sepulcher-orb#1`) | YAKINDA-SIFIR (kural sürümü 136): en yüksek can tavanı düşmez (yalnız 2 tur iyileşme kilidi). |
 | Katalog eşyası özelliği | whisper-crystal | Whisper Crystal: Temel etki (`whisper-crystal#0`) | KATALOG-GUC-TAM D: Hex'in Paladin Zırhı ya da Koruyucu Ejderha Mührü yuvasında türüne bağışıklık çalışır; ek durum bağışıklıkları ve yüzey kuralları yok |
 | Katalog eşyası özelliği | void-fracture | Void Fracture: Temel etki (`void-fracture#0`) | KATALOG-GUC-TAM D: Hex'in Paladin Zırhı ya da Koruyucu Ejderha Mührü yuvasında türüne bağışıklık çalışır; ek durum bağışıklıkları ve yüzey kuralları yok |
 | Katalog eşyası özelliği | guardian-dragon-sigil | Guardian Dragon Sigil: Temel etki (`guardian-dragon-sigil#0`) | tüm kurtarma +1 ve Frightened bağışıklığı çalışır; uzun dinlenmede seçilen 2 türe direnç seçimi yok |
+| Katalog eşyası özelliği | guardian-dragon-sigil | Guardian Dragon Sigil: Koruyucunun Nefesi (1/UD, Eylem) (`guardian-dragon-sigil#1`) | YAKINDA-SIFIR (kural sürümü 136): geçici can konideki değil 30 ft içindeki dostlara (sen dahil). |
+| Katalog eşyası özelliği | sinkhole-orb | Sinkhole Orb: Nasıl kullanılır (`sinkhole-orb#0`) | YAKINDA-SIFIR (kural sürümü 136): Attack eyleminin yerine eylemle fırlatılır (saldırılardan yalnız birinin yerine değil); alandaki herkes (dostlar dahil) kurtulur. |
+| Katalog eşyası özelliği | sparkburst-flask | Sparkburst Flask: Nasıl kullanılır (`sparkburst-flask#0`) | YAKINDA-SIFIR (kural sürümü 136): Attack eyleminin yerine eylemle fırlatılır (saldırılardan yalnız birinin yerine değil); alandaki herkes (dostlar dahil) kurtulur. Su zinciri yüzey tepkimesiyle. |
+| Katalog eşyası özelliği | rimeburst-orb | Rimeburst Orb: Nasıl kullanılır (`rimeburst-orb#0`) | YAKINDA-SIFIR (kural sürümü 136): Attack eyleminin yerine eylemle fırlatılır (saldırılardan yalnız birinin yerine değil); alandaki herkes (dostlar dahil) kurtulur. |
+| Katalog eşyası özelliği | flashblind-capsule | Flashblind Capsule: Nasıl kullanılır (`flashblind-capsule#0`) | YAKINDA-SIFIR (kural sürümü 136): Attack eyleminin yerine eylemle fırlatılır (saldırılardan yalnız birinin yerine değil); alandaki herkes (dostlar dahil) kurtulur. Construct ek gürültü hasarı yok. |
+| Katalog eşyası özelliği | websac-bomb | Websac Bomb: Nasıl kullanılır (`websac-bomb#0`) | YAKINDA-SIFIR (kural sürümü 136): Attack eyleminin yerine eylemle fırlatılır (saldırılardan yalnız birinin yerine değil); alandaki herkes (dostlar dahil) kurtulur. Ağdan kurtulma tur başındaki DEX kurtarmasıyla (Athletics eylemi yok). |
+| Katalog eşyası özelliği | shrapnel-nailbomb | Shrapnel Nailbomb: Nasıl kullanılır (`shrapnel-nailbomb#0`) | YAKINDA-SIFIR (kural sürümü 136): Attack eyleminin yerine eylemle fırlatılır (saldırılardan yalnız birinin yerine değil); alandaki herkes (dostlar dahil) kurtulur. |
+| Katalog eşyası özelliği | tremor-sphere | Tremor Sphere: Nasıl kullanılır (`tremor-sphere#0`) | YAKINDA-SIFIR (kural sürümü 136): Attack eyleminin yerine eylemle fırlatılır (saldırılardan yalnız birinin yerine değil); alandaki herkes (dostlar dahil) kurtulur. Uçanlar da kurtulur; konsantrasyon dezavantajı hasardan sonra 1 tur. |
+| Katalog eşyası özelliği | dreadcenser-bomb | Dreadcenser Bomb: Nasıl kullanılır (`dreadcenser-bomb#0`) | YAKINDA-SIFIR (kural sürümü 136): Attack eyleminin yerine eylemle fırlatılır (saldırılardan yalnız birinin yerine değil); alandaki herkes (dostlar dahil) kurtulur. Tur sonu tekrar kurtarması yok. |
+| Katalog eşyası özelliği | haste-spore-pod | Haste Spore Pod: Nasıl kullanılır (`haste-spore-pod#0`) | YAKINDA-SIFIR (kural sürümü 136): bulut bırakmaz: eylemle atanın 10 ft çevresindeki dostlara (sen dahil) 1 tur Haste (+10 ft, +2 AC, ek sınırlı eylem). |
+| Katalog eşyası özelliği | armor-piercing-canister | Armor-Piercing Canister: Nasıl kullanılır (`armor-piercing-canister#0`) | YAKINDA-SIFIR (kural sürümü 136): Attack eyleminin yerine eylemle fırlatılır (saldırılardan yalnız birinin yerine değil); alandaki herkes (dostlar dahil) kurtulur. Nesne ve duvar panellerine hasar yok. |
+| Katalog eşyası özelliği | enthralling-mist-vial | Enthralling Mist Vial: Nasıl kullanılır (`enthralling-mist-vial#0`) | YAKINDA-SIFIR (kural sürümü 136): Attack eyleminin yerine eylemle fırlatılır; yalnız düşmanlar. |
+| Katalog eşyası özelliği | cinder-cluster-bomb | Cinder Cluster Bomb: Nasıl kullanılır (`cinder-cluster-bomb#0`) | YAKINDA-SIFIR (kural sürümü 136): Attack eyleminin yerine eylemle fırlatılır (saldırılardan yalnız birinin yerine değil); alandaki herkes (dostlar dahil) kurtulur. Yağ/ağ tutuşması yüzey tepkimesiyle. |
+| Katalog eşyası özelliği | watersplash-arrow | Watersplash Arrow: Nasıl kullanılır (`watersplash-arrow#0`) | YAKINDA-SIFIR (kural sürümü 136): ok serbest eylemle takılır (düğme), sonraki menzilli saldırıda kullanılır (isabet ya da ıska; tek kullanımlık). boş altıgene atış yok (isabette). |
+| Katalog eşyası özelliği | roaring-knockback-arrow | Roaring Knockback Arrow: Nasıl kullanılır (`roaring-knockback-arrow#0`) | YAKINDA-SIFIR (kural sürümü 136): ok serbest eylemle takılır (düğme), sonraki menzilli saldırıda kullanılır (isabet ya da ıska; tek kullanımlık). itme senden uzağa (patlama merkezinden değil). |
+| Katalog eşyası özelliği | splitflight-arrow | Splitflight Arrow: Nasıl kullanılır (`splitflight-arrow#0`) | YAKINDA-SIFIR (kural sürümü 136): ok serbest eylemle takılır (düğme), sonraki menzilli saldırıda kullanılır (isabet ya da ıska; tek kullanımlık). sekme hasarı sabit 1d4 delici (silahın temel hasarının yarısı yerine). |
+| Katalog eşyası özelliği | transposition-arrow | Transposition Arrow: Nasıl kullanılır (`transposition-arrow#0`) | YAKINDA-SIFIR (kural sürümü 136): eylemle görülen boş altıgene (60 ft) ışınlanma; düşmana isabetle bitişiğe ışınlanma yok. |
+| Katalog eşyası özelliği | spellsever-arrow | Spellsever Arrow: Nasıl kullanılır (`spellsever-arrow#0`) | YAKINDA-SIFIR (kural sürümü 136): ok serbest eylemle takılır (düğme), sonraki menzilli saldırıda kullanılır (isabet ya da ıska; tek kullanımlık). büyülü etki kaldırma (Dispel Magic) yok. |
+| Katalog eşyası özelliği | knockdown-blunt-arrow | Knockdown Blunt Arrow: Nasıl kullanılır (`knockdown-blunt-arrow#0`) | YAKINDA-SIFIR (kural sürümü 136): ok serbest eylemle takılır (düğme), sonraki menzilli saldırıda kullanılır (isabet ya da ıska; tek kullanımlık). hasar türü delici kalır. |
+| Katalog eşyası özelliği | blessed-mending-arrow | Blessed Mending Arrow: Nasıl kullanılır (`blessed-mending-arrow#0`) | YAKINDA-SIFIR (kural sürümü 136): dosta eylemle (Attack eyleminin yerine); yanmayı söndürmez, su yüzeyi bırakmaz. |
+| Katalog eşyası özelliği | oil-of-combustion | Oil of Combustion: Nasıl kullanılır (`oil-of-combustion#0`) | YAKINDA-SIFIR (kural sürümü 136): işaret yok: yanan (Burning ya da yanma etkisi) hedefe isabette patlama (5 ft, DEX 14). |
+| Katalog eşyası özelliği | magebane-venom | Magebane Venom: Nasıl kullanılır (`magebane-venom#0`) | YAKINDA-SIFIR (kural sürümü 136): büyü DC'si cezası yok; −2 bütün saldırı zarlarına. |
 | Katalog eşyası özelliği | hoarfrost-coating | Hoarfrost Coating: Nasıl kullanılır (`hoarfrost-coating#0`) | her silah isabetine +1d4 soğuk 5 tur çalışır (Basic Poison yolu; kaplama bütün silah saldırılarına işler); DC 14 CON −10 ft hız ve su altıgenini dondurma: isabet sonrası save'li etki/durum O7 şema genişlemesini bekler (KATALOG-2) |
+| Katalog eşyası özelliği | drowsleep-venom | Drowsleep Venom: Nasıl kullanılır (`drowsleep-venom#0`) | YAKINDA-SIFIR (kural sürümü 136): Help ile sarsma uyandırmaz (yalnız hasar). |
 | Katalog eşyası özelliği | ironhide-armour-potion | Ironhide Armour Potion: Nasıl kullanılır (`ironhide-armour-potion#0`) | 12 geçici can çalışır; geçici canın süre sonunda bitmesi motorda yok (use.effect geçici canı kalıcı verir); geçici can sürdükçe B/P/S hasarına −2 her darbede sabit azaltma (O10) ve koşul kancası ister (KATALOG-2) |
 | Katalog eşyası özelliği | spellward-armour-potion | Spellward Armour Potion: Nasıl kullanılır (`spellward-armour-potion#0`) | 12 geçici can çalışır; geçici canın süre sonunda bitmesi motorda yok (use.effect geçici canı kalıcı verir); "geçici can sürdükçe büyü kurtarma avantajı" koşul kancası ister (KATALOG-2), avantaj verilmedi |
 | Katalog eşyası özelliği | nimble-tumble-potion | Nimble Tumble Potion: Nasıl kullanılır (`nimble-tumble-potion#0`) | 2 tur sana yapılan saldırılar dezavantajlı (attackedDis) ve hareketin fırsat saldırısı tetiklemez (noProvoke) çalışır; Dodge koşulları (hız 0 ya da Blinded iken kapanması) bu etkiye bağlı değil |
 | Katalog eşyası özelliği | stoneskin-draught | Stoneskin Draught: Nasıl kullanılır (`stoneskin-draught#0`) | 20 geçici can, B/P/S direnci, Poisoned/Stunned bağışıklığı ve yarı hız 3 tur çalışır; Burning motorda durum değil (yanma süren etkisi), bağışıklığı yok; geçici canın süre sonunda bitmesi motorda yok (use.effect geçici canı kalıcı verir) |
 | Katalog eşyası özelliği | strong-will-draught | Strong Will Draught: Nasıl kullanılır (`strong-will-draught#0`) | 3 tur Frightened/Charmed/Blinded bağışıklığı ve 10 geçici can çalışır; üzerindeki bu durumların anında kalkması eşya yolunda yok (cureOnCast yalnız büyüde işler); geçici canın süre sonunda bitmesi motorda yok (use.effect geçici canı kalıcı verir) |
+| Katalog eşyası özelliği | angelic-reprieve-potion | Angelic Reprieve Potion: Nasıl kullanılır (`angelic-reprieve-potion#0`) | YAKINDA-SIFIR (kural sürümü 136): uyku sürerken tur başlarında birer 1–2. seviye yuva ve seviye kadar can (kısa dinlenmenin yerine); hasar uykuyu bozar. |
 | Katalog eşyası özelliği | emerald-tea-brew | Emerald Tea Brew: Nasıl kullanılır (`emerald-tea-brew#0`) | 2 tur her tur +1 bonus eylem (extraBonus) ve +10 ft yürüme hızı çalışır; eylemsiz (serbest) içme motorda yok: use_item bonus eylem harcar (KATALOG-2) |
 | Katalog eşyası özelliği | sacred-yataghan | Sacred Yataghan: Silah (`sacred-yataghan#0`) | taban silah longsword; fark henüz oyunda yok: +Finesse |
 | Canavar saldırı eki | sprite | Heart Sight (`sprite:Heart Sight`) | hizalanma savaş verisinde yok |
@@ -384,7 +289,7 @@ Bir parçası çalışır; neden sütunu verideki nottur.
 | Canavar saldırı eki | shambling-mound | Engulf (`shambling-mound:Engulf`) | yığının altıgenine girme ve birlikte taşınma yok (sürükleme mevcut yakalama kuralıyla). |
 | Canavar saldırı eki | water-elemental | Whelm (`water-elemental:Whelm`) | boğulma 104'te (KARAR104 A3; su soluyan etkilenmez). |
 
-## Hikâye ve savaş dışı (189)
+## Hikâye ve savaş dışı (188)
 
 Göstermelik sayılmaz; kartta "Hikâye" ya da "Savaş dışı" yazar.
 
@@ -559,13 +464,11 @@ Göstermelik sayılmaz; kartta "Hikâye" ya da "Savaş dışı" yazar.
 | Eşya (SRD / donanım) | esya | Ring of Three Wishes | savaş dışı |
 | Eşya (SRD / donanım) | esya | Ring of X-ray Vision | savaş dışı |
 | Eşya (SRD / donanım) | esya | Robe of Useful Items | savaş dışı |
-| Eşya (SRD / donanım) | esya | Rod of Absorption | savaş dışı |
 | Eşya (SRD / donanım) | esya | Rod of Rulership | savaş dışı |
 | Eşya (SRD / donanım) | esya | Rod of Security | savaş dışı |
 | Eşya (SRD / donanım) | esya | Rope of Climbing | savaş dışı |
 | Eşya (SRD / donanım) | esya | Sending Stones | savaş dışı |
 | Eşya (SRD / donanım) | esya | Sovereign Glue | savaş dışı |
-| Eşya (SRD / donanım) | esya | Spell Scroll | savaş dışı |
 | Eşya (SRD / donanım) | esya | Sphere of Annihilation | savaş dışı |
 | Eşya (SRD / donanım) | esya | Stone of Controlling Earth Elementals | savaş dışı |
 | Eşya (SRD / donanım) | esya | Stone of Good Luck (Luckstone) | savaş dışı |
@@ -574,8 +477,9 @@ Göstermelik sayılmaz; kartta "Hikâye" ya da "Savaş dışı" yazar.
 | Eşya (SRD / donanım) | esya | Tome of Leadership and Influence | savaş dışı |
 | Eşya (SRD / donanım) | esya | Tome of Understanding | savaş dışı |
 | Eşya (SRD / donanım) | esya | Universal Solvent | savaş dışı |
-| Eşya (SRD / donanım) | esya | Wand of Enemy Detection | savaş dışı |
 | Eşya (SRD / donanım) | esya | Wand of Magic Detection | savaş dışı |
 | Eşya (SRD / donanım) | esya | Wand of Secrets | savaş dışı |
 | Eşya (SRD / donanım) | esya | Well of Many Worlds | savaş dışı |
+| Katalog eşyası özelliği | mucevher-ejderha-yumurtasi | Gem Dragon Egg: Çatlama | hikâye |
+| Katalog eşyası özelliği | phoenix-flame-torch | Phoenix Flame Torch: Ankayı Diriltme | hikâye |
 | Tür soyu eki | gnome/rock-gnome | Mekanik aletler | savaş dışı |
