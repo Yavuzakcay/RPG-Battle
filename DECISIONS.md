@@ -123,6 +123,29 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
     kez 5. seviyeye dek büyü (rastgele tablo yok); Energy Bow kısıtlama oku Restrained (çekme oku yok); Rod of Lordly Might düğme 1
     alev ve üç yükü (Drain Life, Paralyze, Terrify), merdiven/kilit düğmeleri yok; Quarterstaff of the Acrobat yay biçimi
     `silahFirlat` 30/120; Defender aktarımı kendi turunda serbest, kendi sonraki tur başına dek.
+- **Tur 6 ("savaş dışı" SRD eşyalarının denetimi; eşya savaş dışı 146 → 100):** 146 `offCombat` SRD eşyası SRD 5.2.1 metnine göre
+  tek tek gözden geçirildi; savaşta etkisi olan 46'sı bağlandı (`scripts/yakinda_esya_srd.py`, `data/items-srd.json`), kalan 100'ü kap,
+  giysi, keşif/yolculuk eşyası ya da uzun süreli/düzlemler arası iş (kristal küreler, Deck of Many Things, Portable Hole…): etiketli kalır.
+  - Bağlananlar: Pearl of Power, Ring of Spell Storing (kendi büyüsü), Stone of Good Luck, Pipes of Haunting, Sphere of Annihilation +
+    tılsımı, Lantern of Revealing, Gem of Seeing, Eversmoking Bottle, Gloves of Swimming and Climbing, Potion of Water Breathing, Iron
+    Flask (Banishment), Cubic Gate, Ring of Three Wishes, Potion of Animal Friendship, Ring of Animal Influence, Helm of Telepathy, Amulet
+    of the Planes, Dragon Orb, Ring of Elemental Command, dört element kabı (Bowl/Brazier/Censer/Stone: SRD Elemental çağrısı), Ring of
+    Djinni Summoning, Efreeti Bottle, Pipes of the Sewers, Rod of Rulership, Candle of Invocation, Instant Fortress, Decanter of Endless
+    Water, Dust of Dryness, altı kitap (Manual/Tome: +2, tavan 22), Ball Bearings, Caltrops, Oil, Hunting Trap, Manacles, Chain, Rope,
+    Dimensional Shackles.
+  - **Motor:** eşya büyüsünün `spells[].cost` (yük bedeli) ve `spells[].level` (yapım seviyesi) veride vardı ama okunmuyordu (katalogda
+    22 eşya; eski açık): 136+ savaşçıda `itemSpellCost` ve `castLevels` (`create.ts` `itemCastParts`, `economy.ts` `freeCastResource`,
+    `slots.ts`); 0 bedelli büyü yük bitse de yapılır; Use Magic Device iadesi bedelin tamamı (1 bedelde aynı). Eşya `effects.addAbilityMax`
+    (`addAbility` tavanı; yoksa 20). 135 ve altı savaşçı aynen.
+  - **Yorumlar:** element kapları ve Djinni/Efreeti çağrısı savaş boyu (1 saat > savaş), çağrılan sahibinin ardından oynar; Efreeti
+    Bottle d100 tablosu yok, hep "hizmet eder"; Iron Flask hapsetme = Banishment (DC 17), şişedekini salma yok; Ring of Elemental
+    Command'da düzlem seçimi yok: dört listenin büyüleri tek yük havuzunda, Elemental Bane avantajı, Elementali buyurma `kontrolEt`;
+    Candle of Invocation ışığı savaş boyu 30 ft içindekilere (yakıldığında) avantaj, ya da bir kez Gate; Instant Fortress = enkaz yığını
+    engeli (kule içi yok); Decanter'ın fışkırması çizgideki düşmanlara; Dust of Dryness her Elementale; kitaplar taşındıkça okunmuş
+    sayılır (48 saatlik çalışma izlenmez); Manacles/Chain/Rope yalnız Grappled hedefe, hedefin DEX kurtarması (senin kontrolün yerine);
+    Dimensional Shackles yalnız Incapacitated hedefe, ışınlanma engeli yok; Caltrops hız 0 yerine zorlu arazi + 1 delici; Hunting Trap
+    zincir boyu yerine Restrained; Oil yalnız yere birikinti; Sphere of Annihilation savaşta bir kez sürülür (Arcana denetimi yok);
+    Gloves'un Atletizm +5'i her Atletizm kontrolüne; Lantern of Revealing'in görünmezi görmesi yalnız taşıyana.
 
 ## RENKLI-KADIM-DENGE-2: renkli ejderha boss satırlarının ikinci turu, Kolay listeleri (2026-12-10; kural ve kayıt sürümü aynı)
 

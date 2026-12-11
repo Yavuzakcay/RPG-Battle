@@ -1269,6 +1269,8 @@ export interface Combatant {
   ritualOnly?: string[];
   /** Kuyruk 19: canavar büyülerinin "level N version" seviyesi (slotsuz yapımda bu seviyede). */
   castLevels?: Record<string, number>;
+  /** Görev YAKINDA-SIFIR Tur 6 (136+): eşyadan slotsuz büyünün yük bedeli (büyü adı → yük; yoksa 1; Dragon Orb, Ring of Elemental Command). */
+  itemSpellCost?: Record<string, number>;
   /** Kuyruk 19 (Hydra Multiple Heads): canlı baş sayısı, son turundan beri ölen baş, ateş hasarı aldı mı, turun başındaki HP. */
   heads?: number; headsLost?: number; headsFire?: boolean; headsTurnHp?: number;
   /** Kuyruk 19: şarj bekleyen canavar yetenekleri (`monster_ability`) ve ölüm patlaması yapıldı mı. */

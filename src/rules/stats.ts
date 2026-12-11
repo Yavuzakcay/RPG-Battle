@@ -302,8 +302,10 @@ export function finalScores(sheet: CharacterSheet): Scores {
   // "Skoru en az X yap" etkisi olan itemler (sınır 20'yi aşabilir); şartlı eşya yalnız çıplak puan şartı tutuyorsa (`activeItemNames`).
   // YAKINDA-SIFIR Tur 4: önce eklenen skor (en çok 20), sonra "en az X".
   for (const name of effectItemNames(sheet)) {
-    const add = findItem(name).effects.addAbility;
-    if (add) for (const a of ABILITIES) { const v = add[a]; if (v !== undefined && s[a] < 20) s[a] = Math.min(20, s[a] + v); }
+    const { addAbility: add, addAbilityMax } = findItem(name).effects;
+    // Tur 6: tavan eşyada (`addAbilityMax`; SRD kitapları 22).
+    const cap = addAbilityMax ?? 20;
+    if (add) for (const a of ABILITIES) { const v = add[a]; if (v !== undefined && s[a] < cap) s[a] = Math.min(cap, s[a] + v); }
   }
   // Görev YAKINDA-SIFIR Tur 5 (136): mühür çerçevesinin taşa göre +1 yeteneği (Mounting of Power; her yuvada, tavan 20).
   for (const name of activeItemNames(sheet)) {
