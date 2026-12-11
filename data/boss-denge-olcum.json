@@ -456,6 +456,14 @@
     "tarih": "2026-12-11"
    }
   },
+  "adult-bronze-dragon": {
+   "kolay": {
+    "yuzde": 81,
+    "tohum": 100,
+    "imza": "bronz-liman|13|{\"adult-bronze-dragon\":3}|{\"geciciCan\":60}|",
+    "tarih": "2026-12-11"
+   }
+  },
   "young-copper-dragon": {
    "normal": {
     "yuzde": 69,
