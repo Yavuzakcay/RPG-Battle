@@ -3,6 +3,17 @@
 Ana parça (`dist/assets/index-*.js`, giriş ekranının yüklediği tek JavaScript dosyası) sınırı `data/paket-siniri.json`
 `anaParcaKb`; `npm run build` sonunda `scripts/paket-siniri.mjs` denetler. K57'de sınır **500 → 420 kB**; Kuyruk KQ4 PB1'de **420 → 450 kB**; 2026-11-19 kullanıcı kararıyla (2026-11-18) **450 → 500 kB** (geçmiş: 440 → 500 → 420 → 450 → 500; geçerli 500). Yeni kod yine tembel parçalara girer.
 
+## TEMIZLIK-DND F2 (2026-12-11): 483,66 → 444,66 kB
+
+`scripts/paket-siniri.mjs` ölçümü (dosya baytı / 1000; Vite çıktısında 441,35 kB, gzip 147,2 kB). Yalnız metin taşıması, davranış aynı.
+
+| Taşınan | Ana parçadan çıkan (işlenmiş bayt) | Nereye |
+|---|---|---|
+| `src/i18n/strings.ts` `builder` (oluşturucu) + `gm` (Game Master) bölümleri | 90 028 → 44 675 (`strings.ts`) | `strings.tr2-*.js` 136,5 kB (Kuyruk 34a'nın tembel TR parçası; `main.tsx` `ensureLang` → `loadTrExtra` ilk çizimden önce yükler, `Strings` tipi aynı). Ana parçadaki modüllerin bu bölümlere erişimi hep fonksiyon içinde (modül düzeyinde okuma yok); bu metinleri okuyan betikler zaten `loadTrExtra`/`loadLang` çağırır. |
+
+Ana parçanın en büyükleri (sonra): react-dom 133,4 k · `strings.ts` 44,7 k · `Screens.tsx` 39,0 k · `builder.ts` 22,8 k · `races.json` 22,0 k ·
+`App.tsx` 19,9 k · `Avatar.tsx` 16,1 k · `characterRest.ts` 16,0 k · `classFeatures.ts` 14,5 k · `ses.json` 14,3 k.
+
 ## Serüven öncesi (2026-11-20): 462,63 → 436,24 kB
 
 Geçerli sınır `data/paket-siniri.json` **500 kB** (build denetler; CLAUDE.md'deki 420 kB K57'den kalma eski değerdi, düzeltildi).
