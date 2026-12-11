@@ -49,6 +49,29 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
     gizlenmişin yeri bilinir (`imza122.ts` `webSenseKnows`, `registerKnowsWhere`; görünmezliğin dezavantajı sürer); Incapacitated
     iken sezmez. Yalnız Ağın Sezgisi (genel Tremorsense'e dokunulmadı: bütün canavarların dengesini değiştirirdi).
   - 136 ve altı aynen (`yeniImza.test.ts` 136 testleri, `temizlikB.test.ts` 136 kolları). Testler `src/battle/temizlikB.test.ts`.
+- **Aşama D — taktik katalog kısmileri (kural sürümü 137; veri `paket.s137`, üretici `scripts/temizlik_esya.py`, `python
+  scripts/yakinda-esya.py` yazar):** 211 katalog kısmisinden notu alan/şekil ya da hedefleme sadeleştirmesi söyleyenler ayrıldı
+  (envanter bölümü "Katalog alan/şekil ve hedefleme sadeleştirmeleri"); taktik kararı değiştiren 22'si düzeltildi: 19'u tam (katalog
+  kısmi 211 → 192), 3'ü iyileşip kısmi kaldı. Yeni katman `paket.s137` aynı kimlikli s136 gücünün yerine geçer (`paket/bag.ts`;
+  136 ve altı s136'yı aynen yükler, eski kayıt/replay ve sim imzası aynı). Motor ekleri yalnız 137 verisi taşıdığında ve `temizlikOn`:
+  - **Dost ateşi (asıl metin "tüm yaratıklar"):** `hasar` `herkes` (vurulanın çevresi/alan; dostlar ve sen dahil): Tempest Trident
+    Gök Patlaması, Scourge of Torment Azap Patlaması (sen de alırsın; nekrotik direncin yarılar). One-Eyed Mortar Havan Atışı
+    `alanKurtulma` küresine taşındı: herkes, `siperYok` (yarım/üç çeyrek siper yok sayılır), başarısızlıkta merkezden 5 ft itme,
+    ateş alanı yanıcı yüzeyi yüzey çözücüsüyle tutuşturur.
+  - **Şekil ve hedef:** Koruyucunun Nefesi geçici canı konideki dostlara (`dostGecici`; 30 ft çevre değil), Kızıl Ayin duvar ve siperi
+    aşar (`duvarAsar`), Altın Ufuk Dalgası ve Altın Yargı Sütunu alandaki büyülü karanlığı, Hortum Burgusu sis/buhar/zehir bulutunu
+    dağıtır (`dagit`), sütun 40 ft (`yukseklikFt`: daha yüksekte uçan etkilenmez), Bağları Parçala şok dalgası dosttan iter (motor:
+    düğmede `vurulanCevresi` merkezi seçilen yaratık), Kalkan Alevi konide yanma (söndürülebilir 1d4 ateş) ve hız yarıya (durmak
+    yerine).
+  - **Fırlatılan bombalar:** "Attack eylemindeki saldırılarından birinin yerine" (`saldiriYerine`; `economy.ts` Quivering Palm
+    yolu: eylem harcanmadıysa Attack eylemini başlatır, kalan saldırılar sürer): Sinkhole, Sparkburst, Rimeburst, Flashblind
+    (+ Construct'a 1d6 gürültü ve başarısızlıkta Stunned, `turEk`), Shrapnel, Dreadcenser (Frightened tur sonu tekrar kurtarma,
+    `tekrarKurtulma`), Armor-Piercing ve Cinder Cluster (alanda yaratık olmasa da nesne/panel tam hasar, `nesneHasari`), Enthralling
+    Mist; kısmi kalan Websac (ağdan Athletics eylemi yok), Tremor (uçanlar artık kurtulmaz, `yerde`; konsantrasyon dezavantajı
+    hasardan sonra), Haste Spore Pod (bulut yok).
+  - Kalan 37 alan/şekil kısmisi kartta farkıyla yazılı (çoğu altıgen seçimli mayın/küre, koşu + sürükleme, alan bırakan bulut:
+    yeni motor yolu ister ya da taktik etkisi düşük). Testler `src/battle/temizlikD.test.ts`.
+
 ## YAKINDA-SIFIR: göstermelik özellik kalmayacak (2026-12-10; kural sürümü 136, kayıt sürümü 39)
 
 - **Ölçüt:** `src/data/gostermelik.ts` (envanter `npx vite-node scripts/yakinda-envanter.ts` → `harita/belgeler/YAKINDA-ENVANTER.md`).

@@ -153,6 +153,9 @@ const basarisizEtkiHata = (v: unknown) => !isObj0(v) || !onlyKeys(v, ['tepkiYok'
   || (v.acBonusu !== undefined && !formulOk(v.acBonusu)) || (v.hizFt !== undefined && !formulOk(v.hizFt)) || (v.sure !== undefined && !sureOk(v.sure));
 const yuzeyHata = (v: unknown) => !isObj0(v) || !onlyKeys(v, ['yuzey', 'sure']) || !['oil', 'water', 'ice', 'fire', 'burningWeb', 'steam', 'slick', 'poison'].includes(v.yuzey as string)
   || (v.sure !== undefined && !(Number.isInteger(v.sure) && (v.sure as number) >= 1 && (v.sure as number) <= 20));
+/** Görev TEMIZLIK-DND D (137): `alanKurtulma.turEk`. */
+const turEkHata = (v: unknown) => !isObj0(v) || !onlyKeys(v, ['tur', 'hasarlar', 'durumlar']) || typeof v.tur !== 'string'
+  || (v.hasarlar !== undefined && hasarListesiHata(v.hasarlar)) || (v.durumlar !== undefined && durumListesiHata(v.durumlar));
 const OBJ = (not: string, dogrula: (v: unknown) => boolean, extra: Partial<AlanSpec> = {}): AlanSpec => ({ tip: 'nesne', not, dogrula, ...extra });
 /** Kilit turu: silah hasar zarı ("1d8"). */
 const zarHata = (v: unknown) => typeof v !== 'string' || !/^\d{1,2}d(4|6|8|10|12)$/.test(v);
@@ -184,6 +187,8 @@ export const ORTAK_ALANLAR: Record<string, AlanSpec> = {
   saldiriTuru: { tip: 'enum', degerler: ['silah', 'yakin', 'menzilli', 'buyu', 'hepsi'], not: '136 isabet tetikli ilkel (ek hasar dışı): yalnız bu saldırı türünün isabetinde.' },
   olayKaynagi: { tip: 'enum', degerler: ['hepsi', 'buyu', 'silah', 'cantrip', 'silahsiz', /** Tur 4 */ 'alan'], not: '136 olay tetikleri: büyü (büyü komutu), cantrip, silah (silah saldırısı), silahsız (Unarmed Strike), alan (büyü olmayan alan: nefes, sınıf/tür yeteneği alanı) ya da hepsi.' },
   ad: { tip: 'metin', not: 'Düğme/günlük adı (yoksa özelliğin TR adı).' },
+  /** Görev TEMIZLIK-DND D (137). */
+  saldiriYerine: B('137 eylem düğmesi: Attack eyleminin bir saldırısının yerine (kalan saldırılar sürer; eylem harcanmadıysa Attack eylemini başlatır; fırlatılan bomba).'),
 };
 
 export const ILKELLER: Record<string, IlkelSpec> = {
@@ -296,7 +301,9 @@ export const ILKELLER: Record<string, IlkelSpec> = {
       basarisizKonsDez: B('136: konsantrasyon kurtulmaları dezavantajlı.'), basarisizItFt: N('136: bu kadar ft itilir (merkez sahibi; vurulanCevresi\'nde vurulan).'),
       basarisizCekFt: N('136: sahibine doğru bu kadar ft çekilir.'), basarisizSaldiriDez: B('136: saldırı zarları dezavantajlı.'),
       basarisizHizCarpan: { tip: 'sayi', not: '136 Tur 4: hız çarpanı (0,5 yarı, 0 durur; `speedMult`).' },
-      basarisizSurekli: OBJ('136: başarısızlıkta süregelen hasar `{ "zar": "1d6", "hasarTuru": "fire", "sure": 2, "yanma": true }` (tur başında; yanma söndürülebilir, iyilesinceBiter).', surekliHata) },
+      basarisizSurekli: OBJ('136: başarısızlıkta süregelen hasar `{ "zar": "1d6", "hasarTuru": "fire", "sure": 2, "yanma": true }` (tur başında; yanma söndürülebilir, iyilesinceBiter).', surekliHata),
+      /** Görev TEMIZLIK-DND D (137) */
+      herkes: B('137 `vurulanCevresi`/`alan`: bütün yaratıklar (dostlar ve sen dahil; "tüm yaratıklar").') },
     sistem: '`save_resolved` olayı (imza eylemleriyle aynı yol: `resolveSave`, `saveDamage` Evasion, `adjustDamage`, `damageEffects`).',
     ornek: { tur: 'hasar', tetik: 'eylem', hedef: 'alan', menzilFt: 60, yaricapFt: 10, zar: { 3: '2d8', 11: '3d8' }, hasarTuru: 'thunder', save: { yetenek: 'con', dc: 'buyu', yari: true } },
   },
@@ -523,7 +530,7 @@ export const ILKELLER: Record<string, IlkelSpec> = {
     hedefler: ['kendi', 'dost', 'dusman', /** 136 */ 'vurulan', 'olaydaki', 'vurulanCevresi', /** Tur 4 */ 'dostlar'],
     alanlar: { artiFt: F('Hıza eklenen (ft; eksi olabilir).', { zorunlu: true }), sure: SURE, menzilFt: MENZIL, save: SAVE, yaricapFt: YARICAP,
       firsatYok: B('136 (kendi): süre boyunca hareketin fırsat saldırısı tetiklemez (`noProvoke`).'),
-      carpan: N('136 (kendi): hız çarpanı (Haste gibi 2).'), ziplamaFt: N('136 (kendi, pasif): uzun ve yüksek atlamaya eklenen ft.'), ekEylem: B('136 (kendi): Haste ek eylemi (tek saldırı, Dash, Disengage, Hide).') },
+      carpan: { tip: 'sayi', not: '136 (kendi): hız çarpanı (Haste gibi 2; 137 verisi 0,5: yarıya iner, 0: durur).' }, ziplamaFt: N('136 (kendi, pasif): uzun ve yüksek atlamaya eklenen ft.'), ekEylem: B('136 (kendi): Haste ek eylemi (tek saldırı, Dash, Disengage, Hide).') },
     sistem: 'Süren etki `speedFt` (136: `speedMult`, `extraAction`).',
     ornek: { tur: 'hiz', artiFt: 10, kosul: ['zirhsiz'] },
   },
@@ -767,6 +774,16 @@ export const ILKELLER: Record<string, IlkelSpec> = {
       /** Tur 5 */ herkes: B('136: alandaki bütün yaratıklar (dostlar ve sen dahil değilsen dostların da; fırlatılan bomba).'),
       iyilestirHer: F('136: hasar alan her düşman başına kendine iyileşme zarı.'),
       yuzey: OBJ('136: alanın altıgenlerine yüzey `{ "yuzey": "fire", "sure": 2 }`.', yuzeyHata),
+      /** Görev TEMIZLIK-DND D (137) */
+      siperYok: B('137: yarım ve üç çeyrek siper DEX kurtulmasına eklenmez (yüksek yaylı atış).'),
+      duvarAsar: B('137: duvar ve siper aşılır: alan altıgenlerindeki her hedef (görüş denetimi yok).'),
+      yerde: B('137: yalnız yerdeki (uçmayan, irtifası 0) yaratıklar.'),
+      yukseklikFt: N('137: alanın tepesi (ft; ışık sütunu): daha yüksekte uçan etkilenmez (yoksa her irtifa).'),
+      dostGecici: F('137: alandaki dostlara (sen hariç) geçici can (bir kez atılır).'),
+      dagit: { tip: 'enumListe', degerler: ['karanlik', 'gaz'], not: '137: alandaki büyülü karanlık (`karanlik`) ve sis/buhar/zehir bulutları (`gaz`) dağılır.' },
+      turEk: OBJ('137: bu yaratık türüne ek `{ "tur": "construct", "hasarlar": [...], "durumlar": [...] }` (ek hasar aynı kurtulmayla, durumlar başarısızlıkta).', turEkHata),
+      tekrarKurtulma: B('137: başarısızlık durumları hedefin her tur sonunda aynı kurtulmayla yenilenir (başarıda biter).'),
+      nesneHasari: B('137: alanda yaratık olmasa da nesneler ve duvar panelleri tam hasar alır.'),
     },
     sistem: '`rules/area.ts` alan altıgenleri (`areaAttack.ts` `pickArea`, `bestAim`), kurtulma `resolveSave` + `saveDice`, hasar `adjustDamage` + `damageEffects`, ikinci tür `map_effect`; durum süren etki `grants`; itme `motion.ts` `forcedMove`; zemin `SpellZone.p113` (komut sonu ve tur başında eşitlenir). Yorumlayıcı `src/battle/paket/p113.ts`.',
     ornek: { tur: 'alanKurtulma', tetik: 'eylem', sekil: 'yayilim', boyFt: 15, save: { yetenek: 'str', dc: 15, yari: true }, hasarlar: [{ zar: '3d8', hasarTuru: 'bludgeoning' }], itme: { yon: 'it', mesafeFt: 10 }, yereSer: true },

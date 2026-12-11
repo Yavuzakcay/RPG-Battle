@@ -117,6 +117,10 @@ function hexesAround(state: BattleState, center: Offset, r: number): Offset[] {
   return out;
 }
 
+/** Görev TEMIZLIK-DND D (137+): `herkes` alanlı ilkelin aday havuzu (bütün yaratıklar, sahibi dahil); yoksa null (düşmanlar). */
+const herkesOf = (state: BattleState, c: Ctx): Combatant[] | null =>
+  (c.p.herkes === true && temizlikOn(state) ? Object.values(state.combatants).filter((x) => alive(x) && !x.summon?.intangible) : null);
+
 /** İlkelin hedefleri (ya da sorun metni). */
 function targetsOf(state: BattleState, c: Ctx): Combatant[] | string {
   const a = c.actor;
@@ -168,7 +172,8 @@ function targetsOf(state: BattleState, c: Ctx): Combatant[] | string {
       const v = c.hit ?? t;
       if (!v?.pos) return 'Hedef yok.';
       const r = Math.max(0, Math.floor(ftToHex(yaricap || 5, state)));
-      const list = cap(foesOf(state, a).filter((x) => x.pos && (x.id !== v.id || p.vurulanHaric !== true) && distance(x.pos, v.pos as Offset) <= r)
+      // Görev TEMIZLIK-DND D (137+): `herkes`: çevredeki bütün yaratıklar (dostlar ve sen dahil; asıl metnin "tüm yaratıklar"ı).
+      const list = cap((herkesOf(state, c) ?? foesOf(state, a)).filter((x) => x.pos && (x.id !== v.id || p.vurulanHaric !== true) && distance(x.pos, v.pos as Offset) <= r)
         .sort((x, y) => (x.id === v.id ? -1 : y.id === v.id ? 1 : distance(x.pos as Offset, v.pos as Offset) - distance(y.pos as Offset, v.pos as Offset))));
       return list.length ? list : 'Çevrede düşman yok.';
     }
@@ -177,7 +182,7 @@ function targetsOf(state: BattleState, c: Ctx): Combatant[] | string {
       if (!center) return 'Alanın merkezini seç.';
       if (state.map && a.pos && menzil !== undefined && hexToFt(distance(a.pos, center), state) > menzil) return `${menzil} ft içinde olmalı.`;
       const r = Math.floor(ftToHex(yaricap, state));
-      const list = cap(foesOf(state, a).filter((x) => x.pos && distance(x.pos, center) <= r));
+      const list = cap((herkesOf(state, c) ?? foesOf(state, a)).filter((x) => x.pos && distance(x.pos, center) <= r));
       return list.length ? list : 'Alanda düşman yok.';
     }
     default: return [a];
@@ -285,7 +290,9 @@ function failExtras(state: BattleState, c: Ctx, targetId: string): BattleEvent[]
     ...(sk.iyilesinceBiter ? { endsOnHeal: true } : {}), until: state.round + (sk.sure ?? 2) } as ActiveEffect });
   const push = p.basarisizItFt !== undefined ? flatNum(p.basarisizItFt, a) : 0;
   const pull = p.basarisizCekFt !== undefined ? flatNum(p.basarisizCekFt, a) : 0;
-  const origin = val<string>(p, 'hedef') === 'vurulanCevresi' && c.hit?.pos && c.hit.id !== t.id ? c.hit.pos : a.pos;
+  // Görev TEMIZLIK-DND D (137+): düğmede (vuruş yok) merkez seçilen yaratık (Chainbreaker: dostun çevresi dosttan itilir).
+  const center = c.hit ?? (temizlikOn(state) && c.targetId ? state.combatants[c.targetId] : undefined);
+  const origin = val<string>(p, 'hedef') === 'vurulanCevresi' && center?.pos && center.id !== t.id ? center.pos : a.pos;
   if (push > 0 && origin && t.pos && state.map) out.push(...forcedMove(applyEvents(state, out), t.id, 'push', push, a.id, rng, { origin }));
   if (pull > 0 && a.pos && t.pos && state.map) out.push(...forcedMove(applyEvents(state, out), t.id, 'pull', pull, a.id, rng, { origin: a.pos }));
   return out;

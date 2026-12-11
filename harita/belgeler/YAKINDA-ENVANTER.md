@@ -10,21 +10,21 @@ savaş günlüğünde "ek etki uygulanmadı". **Kısmi** serbesttir (bir parças
 
 ## Özet
 
-Toplam kayıt: 383 · göstermelik **0** · kısmi 241 · hikâye 41 · savaş dışı 101
+Toplam kayıt: 364 · göstermelik **0** · kısmi 222 · hikâye 41 · savaş dışı 101
 
 | Kategori | göstermelik | kısmi | hikâye | savaş dışı |
 |---|---|---|---|---|
 | Alt sınıf özelliği | 0 | 9 | 38 | 0 |
 | Sınıf özelliği (SRD) | 0 | 2 | 1 | 0 |
 | Eşya (SRD / donanım) | 0 | 0 | 0 | 100 |
-| Katalog eşyası özelliği | 0 | 211 | 2 | 0 |
+| Katalog eşyası özelliği | 0 | 192 | 2 | 0 |
 | Canavar saldırı eki | 0 | 18 | 0 | 0 |
 | Yeni yaratık imza özelliği | 0 | 1 | 0 | 0 |
 | Tür soyu eki | 0 | 0 | 0 | 1 |
 
 Tam çalışan kayıtlar listelenmez (büyü: 339 büyüden `unsupported` 0; feat, Invocation, silah ustalığı: göstermelik 0).
 
-## Kısmi (241)
+## Kısmi (222)
 
 Bir parçası çalışır; neden sütunu verideki nottur.
 
@@ -49,9 +49,7 @@ Bir parçası çalışır; neden sütunu verideki nottur.
 | Katalog eşyası özelliği | stride-scimitar | Stride Scimitar: Atik Adım (`stride-scimitar#1`) | YAKINDA-SIFIR (kural sürümü 136): fırsat saldırısı yokluğu turun kalanında bütün düşmanlara (yalnız vurulana değil). |
 | Katalog eşyası özelliği | gloomfang | Gloomfang: Silahın ek etkisi (`gloomfang#1`) | YAKINDA-SIFIR (kural sürümü 136): yeniden atma silahın bütün hasar zarlarında (temel zar ayrımı yok). |
 | Katalog eşyası özelliği | spellbreaker-battleaxe | Spellbreaker Battleaxe: Odak Yıkan (`spellbreaker-battleaxe#1`) | YAKINDA-SIFIR (kural sürümü 136): konsantrasyon DC +2 eki yok; avantaj çalışır. |
-| Katalog eşyası özelliği | chainbreaker-warhammer | Chainbreaker Warhammer: Bağları Parçala (`chainbreaker-warhammer#2`) | YAKINDA-SIFIR (kural sürümü 136): şok dalgası dostun 10 ft çevresi yerine seçilen dostun çevresindeki düşmanlar. |
 | Katalog eşyası özelliği | tempest-trident | Tempest Trident: Yel Örtüsü (`tempest-trident#2`) | GECE-KATALOG-KALAN (kural sürümü 110) ile bağlandı: +10 ft çalışır; düşme hasarı direnci yok. |
-| Katalog eşyası özelliği | tempest-trident | Tempest Trident: Gök Patlaması (`tempest-trident#3`) | YAKINDA-SIFIR (kural sürümü 136): patlama yalnız düşmanlara (dostlar etkilenmez). |
 | Katalog eşyası özelliği | staff-of-the-confluence | Staff of the Confluence: Büyü Pili (1 yük, uzun dinlenme) (`staff-of-the-confluence#2`) | YAKINDA-SIFIR (kural sürümü 136): büyü pili harcanmış yuvayı geri verir (yuva saklama yerine). |
 | Katalog eşyası özelliği | staff-of-the-confluence | Staff of the Confluence: Element Uyumu (1 yük, kısa dinlenme) (`staff-of-the-confluence#3`) | YAKINDA-SIFIR (kural sürümü 136): ek 1d6 büyü saldırısı isabetinde; ücretsiz 3. seviye element büyüsü eşyanın yüklü büyüsü (Fireball, Lightning Bolt, Sleet Storm; 1 yük). |
 | Katalog eşyası özelliği | ashen-bone-staff | Ashen Bone Staff: Çürütme (2 yük, uzun dinlenme 1d2) (`ashen-bone-staff#3`) | YAKINDA-SIFIR (kural sürümü 136): çürütme hedefin kurtarmalarına dezavantaj (o turun büyüsüyle sınırlı değil); Blight eşyanın yüklü büyüsü. |
@@ -76,11 +74,9 @@ Bir parçası çalışır; neden sütunu verideki nottur.
 | Katalog eşyası özelliği | shattervow-greatsword | Shattervow Greatsword: Son Hüküm (Tek Kullanım) (`shattervow-greatsword#1`) | YAKINDA-SIFIR (kural sürümü 136): mühür kırılınca isabet kritik yerine silah zarı kadar ek hasar; yük bir daha dolmaz (kılıç kırılmaz, gücü tükenir). |
 | Katalog eşyası özelliği | banshees-wail-shortbow | Banshee's Wail Shortbow: Korku Avcısı (`banshees-wail-shortbow#1`) | GECE-KATALOG-KALAN (kural sürümü 110) ile bağlandı: ek 1d4 psişik çalışır; saldırı zarına +2 yok (hedef koşullu saldırı bonusu yok). |
 | Katalog eşyası özelliği | pactbound-warhammer | Pactbound Warhammer: Bağ Gücü (`pactbound-warhammer#1`) | YAKINDA-SIFIR (kural sürümü 136): bağ bonus eylemle paket silah bağı (Pact of the Blade ayrıca tanınmaz); bağlıyken zorla düşmez. |
-| Katalog eşyası özelliği | scourge-of-torment-mace | Scourge of Torment Mace: Azap Patlaması (`scourge-of-torment-mace#2`) | YAKINDA-SIFIR (kural sürümü 136): azap patlaması yalnız düşmanlara (sen ve dostların etkilenmez). |
 | Katalog eşyası özelliği | frostcrescent-greatsword | Frostcrescent Greatsword: Ayaz Hilali (2 yük, UD 1d2) (`frostcrescent-greatsword#2`) | YAKINDA-SIFIR (kural sürümü 136): hilal atışı ayrı eylem düğmesi (Saldırı eyleminin içinde değil). |
 | Katalog eşyası özelliği | corkscrew-executioner-sword | Corkscrew Executioner Sword: Dönen İnfaz (2 yük, UD 1d2) (`corkscrew-executioner-sword#1`) | YAKINDA-SIFIR (kural sürümü 136): dönüş yayının 1d4 kuvvet ve itmesi yok. |
 | Katalog eşyası özelliği | whirlwind-katana | Whirlwind Katana: Çelik Dansı (2 yük, UD 1d2) (`whirlwind-katana#1`) | YAKINDA-SIFIR (kural sürümü 136): sıçrama ışınlanma; varışta erişimdeki her düşmana birer saldırı (dört kesim sınırı yok), kanama bitişik düşmanlara kurtulmalı. |
-| Katalog eşyası özelliği | horizonlight-greatsword | Horizonlight Greatsword: Altın Ufuk Dalgası (2 yük, UD 1d2) (`horizonlight-greatsword#2`) | YAKINDA-SIFIR (kural sürümü 136): konideki büyülü karanlığı dağıtmaz. |
 | Katalog eşyası özelliği | blackflame-oathblade | Blackflame Oathblade: Kara Alev Yargısı (2 yük, UD 1d2) (`blackflame-oathblade#1`) | YAKINDA-SIFIR (kural sürümü 136): en yüksek can düşüşü yok. |
 | Katalog eşyası özelliği | golden-poise-greatsword | Golden Poise Greatsword: Sarsılmaz Duruş (2 yük, UD 1d2) (`golden-poise-greatsword#1`) | YAKINDA-SIFIR (kural sürümü 136): Prone bağışıklığı yerine Prone kurtarmasında avantaj ve itme direnci. |
 | Katalog eşyası özelliği | nebula-wing-scimitar | Nebula Wing Scimitar: Bulutsu Mayınları (3 yük, UD 1d3) (`nebula-wing-scimitar#1`) | YAKINDA-SIFIR (kural sürümü 136): mayın alanı 3 altıgen yerine 5 ft yarıçap; alana girene patlar. |
@@ -89,9 +85,7 @@ Bir parçası çalışır; neden sütunu verideki nottur.
 | Katalog eşyası özelliği | scarlet-anvil-maul | Scarlet Anvil Maul: Çürük Darbesi (2 yük, UD 1d2) (`scarlet-anvil-maul#1`) | YAKINDA-SIFIR (kural sürümü 136): asit yüzeyi alan tehlikesi (girişte 1d4 asit) olarak. |
 | Katalog eşyası özelliği | luster-twinblade | Luster Twinblade: Silah (`luster-twinblade#0`) | YAKINDA-SIFIR (kural sürümü 136): taban silah longsword; fark (1d8, Finesse, Two-Handed, Vex) uygulanır; kalkan/yan el engeli taban Longsword verisinden (Versatile). |
 | Katalog eşyası özelliği | luster-twinblade | Luster Twinblade: Parlaklık Yükü (`luster-twinblade#1`) | YAKINDA-SIFIR (kural sürümü 136): yükler savaş başında boş başlar ve savaş sonunda sıfırlanır (depo). |
-| Katalog eşyası özelliği | bloodrite-trident | Bloodrite Trident: Kızıl Ayin (2 yük, UD 1d2) (`bloodrite-trident#1`) | YAKINDA-SIFIR (kural sürümü 136): patlama duvar arkasına geçmez (alan görüş kuralıyla). |
 | Katalog eşyası özelliği | skybolt-spear | Skybolt Spear: Kadim Şimşek Atışı (2 yük, UD 1d2) (`skybolt-spear#1`) | YAKINDA-SIFIR (kural sürümü 136): atış saldırısına yetenek değiştiricisi eklenir; itme düğmeyle aynı yükte (bağlı). |
-| Katalog eşyası özelliği | windspiral-pike | Windspiral Pike: Hortum Burgusu (2 yük, UD 1d2) (`windspiral-pike#1`) | YAKINDA-SIFIR (kural sürümü 136): çizgideki gaz bulutlarını dağıtmaz. |
 | Katalog eşyası özelliği | ribbon-whip-blade | Ribbon Whip-Blade: Jilet Uzaması (2 yük, KD) (`ribbon-whip-blade#1`) | YAKINDA-SIFIR (kural sürümü 136): erişim 15 ft'e çıkmaz (Whip 10 ft); hasar türü değişmez. |
 | Katalog eşyası özelliği | dryleaf-handwraps | Dryleaf Handwraps: Silah (`dryleaf-handwraps#0`) | YAKINDA-SIFIR (kural sürümü 136): taban silah mace; fark (Finesse, Light, Push) uygulanır; Unarmed Strike sayılmaz (Monk silahı ve yan el kuralı taban Mace verisinden). |
 | Katalog eşyası özelliği | gale-footwraps | Gale Footwraps: Silah (`gale-footwraps#0`) | YAKINDA-SIFIR (kural sürümü 136): taban silah flail; fark (Finesse, Light, Topple) uygulanır; Unarmed Strike sayılmaz (Monk silahı ve yan el kuralı taban Flail verisinden). |
@@ -128,8 +122,6 @@ Bir parçası çalışır; neden sütunu verideki nottur.
 | Katalog eşyası özelliği | piercing-knight-shield | Piercing Knight Shield: Kalkan (`piercing-knight-shield#0`) | kalkan +2 AC çalışır (K8); kalkanla silah saldırısı (1d8 + 2 delici, STR/DEX, Vex) kancası yok, en yakın SRD silahı Rapier |
 | Katalog eşyası özelliği | piercing-knight-shield | Piercing Knight Shield: Siperli Saplama (`piercing-knight-shield#1`) | YAKINDA-SIFIR (kural sürümü 136): kalkanla saldırı isabet edince sonraki turunun başına dek her silah darbesi 4 azalır (yalnız ilki değil). |
 | Katalog eşyası özelliği | spellmirror-greatshield | Spellmirror Greatshield: Ayna Yansıtması (3 yük, UD 1d3) (`spellmirror-greatshield#1`) | YAKINDA-SIFIR (kural sürümü 136): tepkiyle aldığın hasar yarıya iner (yalnız büyü değil her hasarda); geri tepme ışını ve +4 AC yok. |
-| Katalog eşyası özelliği | one-eyed-mortar-shield | One-Eyed Mortar Shield: Havan Atışı (2 yük, UD 1d2) (`one-eyed-mortar-shield#1`) | YAKINDA-SIFIR (kural sürümü 136): alanda yalnız düşmanlar; siper yok sayma ve yanıcı yüzey tutuşması yüzey çözücüsüne bağlı. |
-| Katalog eşyası özelliği | flamevisage-greatshield | Flamevisage Greatshield: Kalkan Alevi (2 yük, UD 1d2) (`flamevisage-greatshield#1`) | YAKINDA-SIFIR (kural sürümü 136): kalan hız o tur durur (yarıya inmek yerine); +1 AC sonraki turunun başına dek; konide yanma (Burning) yok, yalnız 3d6 ateş (DEX 14 yarı). |
 | Katalog eşyası özelliği | barbed-monolith-shield | Barbed Monolith Shield: Kalkan (`barbed-monolith-shield#0`) | +2 AC çalışır; zorla itilmeye karşı STR kurtarma avantajı yok |
 | Katalog eşyası özelliği | barbed-monolith-shield | Barbed Monolith Shield: Dikenli İtiş (`barbed-monolith-shield#1`) | YAKINDA-SIFIR (kural sürümü 136): kalkanla birine Prone verince 1d8 delici (psişik, kanama ve itme ekleri yok). |
 | Katalog eşyası özelliği | bramble-iron-plate | Bramble Iron Plate: Dikenli Temas (`bramble-iron-plate#1`) | YAKINDA-SIFIR (kural sürümü 136): Dash yapınca o an bitişiğindeki düşmanlar 1d6 delici alır; yol boyunca geçilen düşmanlar ve Shove/Grapple tetiği yok. |
@@ -215,25 +207,14 @@ Bir parçası çalışır; neden sütunu verideki nottur.
 | Katalog eşyası özelliği | venom-essence | Venom Essence: Temel etki (`venom-essence#0`) | KATALOG-GUC-TAM D: Hex'in Paladin Zırhı ya da Koruyucu Ejderha Mührü yuvasında türüne bağışıklık çalışır; ek durum bağışıklıkları ve yüzey kuralları yok |
 | Katalog eşyası özelliği | venom-essence | Venom Essence: Boss Savaş Sanatı — Veba Bulutu (1/UD, Eylem) (`venom-essence#1`) | YAKINDA-SIFIR (kural sürümü 136): zehir direncini yok saymaz. |
 | Katalog eşyası özelliği | blinding-sun-shard | Blinding Sun Shard: Temel etki (`blinding-sun-shard#0`) | KATALOG-GUC-TAM D: Hex'in Paladin Zırhı ya da Koruyucu Ejderha Mührü yuvasında türüne bağışıklık çalışır; ek durum bağışıklıkları ve yüzey kuralları yok |
-| Katalog eşyası özelliği | blinding-sun-shard | Blinding Sun Shard: Boss Savaş Sanatı — Altın Yargı Sütunu (1/UD, Eylem) (`blinding-sun-shard#1`) | YAKINDA-SIFIR (kural sürümü 136): büyülü karanlığı dağıtmaz; yükseklik alan kuralıyla. |
 | Katalog eşyası özelliği | sepulcher-orb | Sepulcher Orb: Temel etki (`sepulcher-orb#0`) | KATALOG-GUC-TAM D: Hex'in Paladin Zırhı ya da Koruyucu Ejderha Mührü yuvasında türüne bağışıklık çalışır; ek durum bağışıklıkları ve yüzey kuralları yok |
 | Katalog eşyası özelliği | sepulcher-orb | Sepulcher Orb: Boss Savaş Sanatı — Kara Alev Kesiği (1/UD, Eylem) (`sepulcher-orb#1`) | YAKINDA-SIFIR (kural sürümü 136): en yüksek can tavanı düşmez (yalnız 2 tur iyileşme kilidi). |
 | Katalog eşyası özelliği | whisper-crystal | Whisper Crystal: Temel etki (`whisper-crystal#0`) | KATALOG-GUC-TAM D: Hex'in Paladin Zırhı ya da Koruyucu Ejderha Mührü yuvasında türüne bağışıklık çalışır; ek durum bağışıklıkları ve yüzey kuralları yok |
 | Katalog eşyası özelliği | void-fracture | Void Fracture: Temel etki (`void-fracture#0`) | KATALOG-GUC-TAM D: Hex'in Paladin Zırhı ya da Koruyucu Ejderha Mührü yuvasında türüne bağışıklık çalışır; ek durum bağışıklıkları ve yüzey kuralları yok |
 | Katalog eşyası özelliği | guardian-dragon-sigil | Guardian Dragon Sigil: Temel etki (`guardian-dragon-sigil#0`) | tüm kurtarma +1 ve Frightened bağışıklığı çalışır; uzun dinlenmede seçilen 2 türe direnç seçimi yok |
-| Katalog eşyası özelliği | guardian-dragon-sigil | Guardian Dragon Sigil: Koruyucunun Nefesi (1/UD, Eylem) (`guardian-dragon-sigil#1`) | YAKINDA-SIFIR (kural sürümü 136): geçici can konideki değil 30 ft içindeki dostlara (sen dahil). |
-| Katalog eşyası özelliği | sinkhole-orb | Sinkhole Orb: Nasıl kullanılır (`sinkhole-orb#0`) | YAKINDA-SIFIR (kural sürümü 136): Attack eyleminin yerine eylemle fırlatılır (saldırılardan yalnız birinin yerine değil); alandaki herkes (dostlar dahil) kurtulur. |
-| Katalog eşyası özelliği | sparkburst-flask | Sparkburst Flask: Nasıl kullanılır (`sparkburst-flask#0`) | YAKINDA-SIFIR (kural sürümü 136): Attack eyleminin yerine eylemle fırlatılır (saldırılardan yalnız birinin yerine değil); alandaki herkes (dostlar dahil) kurtulur. Su zinciri yüzey tepkimesiyle. |
-| Katalog eşyası özelliği | rimeburst-orb | Rimeburst Orb: Nasıl kullanılır (`rimeburst-orb#0`) | YAKINDA-SIFIR (kural sürümü 136): Attack eyleminin yerine eylemle fırlatılır (saldırılardan yalnız birinin yerine değil); alandaki herkes (dostlar dahil) kurtulur. |
-| Katalog eşyası özelliği | flashblind-capsule | Flashblind Capsule: Nasıl kullanılır (`flashblind-capsule#0`) | YAKINDA-SIFIR (kural sürümü 136): Attack eyleminin yerine eylemle fırlatılır (saldırılardan yalnız birinin yerine değil); alandaki herkes (dostlar dahil) kurtulur. Construct ek gürültü hasarı yok. |
-| Katalog eşyası özelliği | websac-bomb | Websac Bomb: Nasıl kullanılır (`websac-bomb#0`) | YAKINDA-SIFIR (kural sürümü 136): Attack eyleminin yerine eylemle fırlatılır (saldırılardan yalnız birinin yerine değil); alandaki herkes (dostlar dahil) kurtulur. Ağdan kurtulma tur başındaki DEX kurtarmasıyla (Athletics eylemi yok). |
-| Katalog eşyası özelliği | shrapnel-nailbomb | Shrapnel Nailbomb: Nasıl kullanılır (`shrapnel-nailbomb#0`) | YAKINDA-SIFIR (kural sürümü 136): Attack eyleminin yerine eylemle fırlatılır (saldırılardan yalnız birinin yerine değil); alandaki herkes (dostlar dahil) kurtulur. |
-| Katalog eşyası özelliği | tremor-sphere | Tremor Sphere: Nasıl kullanılır (`tremor-sphere#0`) | YAKINDA-SIFIR (kural sürümü 136): Attack eyleminin yerine eylemle fırlatılır (saldırılardan yalnız birinin yerine değil); alandaki herkes (dostlar dahil) kurtulur. Uçanlar da kurtulur; konsantrasyon dezavantajı hasardan sonra 1 tur. |
-| Katalog eşyası özelliği | dreadcenser-bomb | Dreadcenser Bomb: Nasıl kullanılır (`dreadcenser-bomb#0`) | YAKINDA-SIFIR (kural sürümü 136): Attack eyleminin yerine eylemle fırlatılır (saldırılardan yalnız birinin yerine değil); alandaki herkes (dostlar dahil) kurtulur. Tur sonu tekrar kurtarması yok. |
-| Katalog eşyası özelliği | haste-spore-pod | Haste Spore Pod: Nasıl kullanılır (`haste-spore-pod#0`) | YAKINDA-SIFIR (kural sürümü 136): bulut bırakmaz: eylemle atanın 10 ft çevresindeki dostlara (sen dahil) 1 tur Haste (+10 ft, +2 AC, ek sınırlı eylem). |
-| Katalog eşyası özelliği | armor-piercing-canister | Armor-Piercing Canister: Nasıl kullanılır (`armor-piercing-canister#0`) | YAKINDA-SIFIR (kural sürümü 136): Attack eyleminin yerine eylemle fırlatılır (saldırılardan yalnız birinin yerine değil); alandaki herkes (dostlar dahil) kurtulur. Nesne ve duvar panellerine hasar yok. |
-| Katalog eşyası özelliği | enthralling-mist-vial | Enthralling Mist Vial: Nasıl kullanılır (`enthralling-mist-vial#0`) | YAKINDA-SIFIR (kural sürümü 136): Attack eyleminin yerine eylemle fırlatılır; yalnız düşmanlar. |
-| Katalog eşyası özelliği | cinder-cluster-bomb | Cinder Cluster Bomb: Nasıl kullanılır (`cinder-cluster-bomb#0`) | YAKINDA-SIFIR (kural sürümü 136): Attack eyleminin yerine eylemle fırlatılır (saldırılardan yalnız birinin yerine değil); alandaki herkes (dostlar dahil) kurtulur. Yağ/ağ tutuşması yüzey tepkimesiyle. |
+| Katalog eşyası özelliği | websac-bomb | Websac Bomb: Nasıl kullanılır (`websac-bomb#0`) | TEMIZLIK-DND (kural sürümü 137): ağdan kurtulma tur başındaki DEX kurtarmasıyla (eylemle Athletics kurtulması yok). |
+| Katalog eşyası özelliği | tremor-sphere | Tremor Sphere: Nasıl kullanılır (`tremor-sphere#0`) | TEMIZLIK-DND (kural sürümü 137): konsantrasyon dezavantajı bu hasarın kurtarmasında değil, hasardan sonra 1 tur. |
+| Katalog eşyası özelliği | haste-spore-pod | Haste Spore Pod: Nasıl kullanılır (`haste-spore-pod#0`) | TEMIZLIK-DND (kural sürümü 137): bulut bırakmaz: atanın 10 ft çevresindeki dostlara (sen dahil) 1 tur Haste (+10 ft, +2 AC, ek sınırlı eylem). |
 | Katalog eşyası özelliği | watersplash-arrow | Watersplash Arrow: Nasıl kullanılır (`watersplash-arrow#0`) | YAKINDA-SIFIR (kural sürümü 136): ok serbest eylemle takılır (düğme), sonraki menzilli saldırıda kullanılır (isabet ya da ıska; tek kullanımlık). boş altıgene atış yok (isabette). |
 | Katalog eşyası özelliği | roaring-knockback-arrow | Roaring Knockback Arrow: Nasıl kullanılır (`roaring-knockback-arrow#0`) | YAKINDA-SIFIR (kural sürümü 136): ok serbest eylemle takılır (düğme), sonraki menzilli saldırıda kullanılır (isabet ya da ıska; tek kullanımlık). itme senden uzağa (patlama merkezinden değil). |
 | Katalog eşyası özelliği | splitflight-arrow | Splitflight Arrow: Nasıl kullanılır (`splitflight-arrow#0`) | YAKINDA-SIFIR (kural sürümü 136): ok serbest eylemle takılır (düğme), sonraki menzilli saldırıda kullanılır (isabet ya da ıska; tek kullanımlık). sekme hasarı sabit 1d4 delici (silahın temel hasarının yarısı yerine). |
@@ -271,6 +252,72 @@ Bir parçası çalışır; neden sütunu verideki nottur.
 | Canavar saldırı eki | shambling-mound | Engulf (`shambling-mound:Engulf`) | yığının altıgenine girme ve birlikte taşınma yok (sürükleme mevcut yakalama kuralıyla). |
 | Canavar saldırı eki | water-elemental | Whelm (`water-elemental:Whelm`) | boğulma 104'te (KARAR104 A3; su soluyan etkilenmez). |
 | Yeni yaratık imza özelliği | nazire | Mirror Copy (`nazire/trait:mirror-copy`) | Sınıf özellikleri ve kaynakları (Sneak Attack, Rage, Action Surge…), bonus eylemler ve eşya güçleri kopyalanmaz; can stat bloğundan |
+
+## Katalog alan/şekil ve hedefleme sadeleştirmeleri (Görev TEMIZLIK-DND D, kural sürümü 137)
+
+137'de tamamlanan: **19** (`paket.s137`, `scripts/temizlik_esya.py`); 137'de iyileşip kısmi kalan: 3; notu alan/şekil/hedefleme farkı söyleyen kalan kısmi: **37** (taktik kararı az etkiler ya da yeni motor yolu ister; fark kartta yazılı).
+
+| Durum | Güç | Not |
+|---|---|---|
+| tamam (137) | Bağları Parçala (`chainbreaker-warhammer#2`) | TEMIZLIK-DND (kural sürümü 137) ile tamamlandı. |
+| tamam (137) | Gök Patlaması (`tempest-trident#3`) | TEMIZLIK-DND (kural sürümü 137) ile tamamlandı. |
+| tamam (137) | Azap Patlaması (`scourge-of-torment-mace#2`) | TEMIZLIK-DND (kural sürümü 137) ile tamamlandı. |
+| tamam (137) | Altın Ufuk Dalgası (2 yük, UD 1d2) (`horizonlight-greatsword#2`) | TEMIZLIK-DND (kural sürümü 137) ile tamamlandı. |
+| tamam (137) | Kızıl Ayin (2 yük, UD 1d2) (`bloodrite-trident#1`) | TEMIZLIK-DND (kural sürümü 137) ile tamamlandı. |
+| tamam (137) | Hortum Burgusu (2 yük, UD 1d2) (`windspiral-pike#1`) | TEMIZLIK-DND (kural sürümü 137) ile tamamlandı. |
+| tamam (137) | Havan Atışı (2 yük, UD 1d2) (`one-eyed-mortar-shield#1`) | TEMIZLIK-DND (kural sürümü 137) ile tamamlandı. |
+| tamam (137) | Kalkan Alevi (2 yük, UD 1d2) (`flamevisage-greatshield#1`) | TEMIZLIK-DND (kural sürümü 137) ile tamamlandı. |
+| tamam (137) | Boss Savaş Sanatı — Altın Yargı Sütunu (1/UD, Eylem) (`blinding-sun-shard#1`) | TEMIZLIK-DND (kural sürümü 137) ile tamamlandı. |
+| tamam (137) | Koruyucunun Nefesi (1/UD, Eylem) (`guardian-dragon-sigil#1`) | TEMIZLIK-DND (kural sürümü 137) ile tamamlandı. |
+| tamam (137) | Nasıl kullanılır (`sinkhole-orb#0`) | TEMIZLIK-DND (kural sürümü 137) ile tamamlandı. |
+| tamam (137) | Nasıl kullanılır (`sparkburst-flask#0`) | TEMIZLIK-DND (kural sürümü 137) ile tamamlandı: su altıgenlerindeki yıldırım zinciri yüzey tepkimesiyle (en çok 7 bağlı su altıgeni). |
+| tamam (137) | Nasıl kullanılır (`rimeburst-orb#0`) | TEMIZLIK-DND (kural sürümü 137) ile tamamlandı: su altıgenlerinin donması soğuk hasarının yüzey tepkimesiyle. |
+| tamam (137) | Nasıl kullanılır (`flashblind-capsule#0`) | TEMIZLIK-DND (kural sürümü 137) ile tamamlandı. |
+| tamam (137) | Nasıl kullanılır (`shrapnel-nailbomb#0`) | TEMIZLIK-DND (kural sürümü 137) ile tamamlandı. |
+| tamam (137) | Nasıl kullanılır (`dreadcenser-bomb#0`) | TEMIZLIK-DND (kural sürümü 137) ile tamamlandı. |
+| tamam (137) | Nasıl kullanılır (`armor-piercing-canister#0`) | TEMIZLIK-DND (kural sürümü 137) ile tamamlandı. |
+| tamam (137) | Nasıl kullanılır (`enthralling-mist-vial#0`) | TEMIZLIK-DND (kural sürümü 137) ile tamamlandı. |
+| tamam (137) | Nasıl kullanılır (`cinder-cluster-bomb#0`) | TEMIZLIK-DND (kural sürümü 137) ile tamamlandı: yağ/gres/ağ tutuşması ve suyun buharlaşması yüzey tepkimesiyle. |
+| 137 kısmi | Nasıl kullanılır (`websac-bomb#0`) | TEMIZLIK-DND (kural sürümü 137): ağdan kurtulma tur başındaki DEX kurtarmasıyla (eylemle Athletics kurtulması yok). |
+| 137 kısmi | Nasıl kullanılır (`tremor-sphere#0`) | TEMIZLIK-DND (kural sürümü 137): konsantrasyon dezavantajı bu hasarın kurtarmasında değil, hasardan sonra 1 tur. |
+| 137 kısmi | Nasıl kullanılır (`haste-spore-pod#0`) | TEMIZLIK-DND (kural sürümü 137): bulut bırakmaz: atanın 10 ft çevresindeki dostlara (sen dahil) 1 tur Haste (+10 ft, +2 AC, ek sınırlı eylem). |
+| kalan | İri Avı (`giantbreaker-blade#1`) | GECE-KATALOG-KALAN (kural sürümü 110) ile bağlandı: ek 1d8 çalışır; STR 16 save ve Prone yok. |
+| kalan | Atik Adım (`stride-scimitar#1`) | YAKINDA-SIFIR (kural sürümü 136): fırsat saldırısı yokluğu turun kalanında bütün düşmanlara (yalnız vurulana değil). |
+| kalan | Yel Örtüsü (`tempest-trident#2`) | GECE-KATALOG-KALAN (kural sürümü 110) ile bağlandı: +10 ft çalışır; düşme hasarı direnci yok. |
+| kalan | Işık İşareti (3 yük, uzun dinlenme 1d3) (`skylight-longbow#2`) | GECE-KATALOG-KALAN (kural sürümü 110) ile bağlandı: ek 2d6 ışıltı çalışır (yük varken her isabette kendiliğinden); sonraki saldırı avantajı yok; yük her savaş başında dolu (eşya yükünde dinlenme takibi yok); UD 1d2 yenilenme yerine tam. |
+| kalan | İpek Bağ (2 yük, UD 1d2) (`webrender-longsword#3`) | YAKINDA-SIFIR (kural sürümü 136): ipek alanı Restrained kurtarmalı zorlu arazi (yakma yok). |
+| kalan | Kaya Yaran (`delvers-war-pick#1`) | YAKINDA-SIFIR (kural sürümü 136): ek hasar Construct hedeflere; nesne ve duvar paneli saldırılarında yok. |
+| kalan | Korku Avcısı (`banshees-wail-shortbow#1`) | GECE-KATALOG-KALAN (kural sürümü 110) ile bağlandı: ek 1d4 psişik çalışır; saldırı zarına +2 yok (hedef koşullu saldırı bonusu yok). |
+| kalan | Bulutsu Mayınları (3 yük, UD 1d3) (`nebula-wing-scimitar#1`) | YAKINDA-SIFIR (kural sürümü 136): mayın alanı 3 altıgen yerine 5 ft yarıçap; alana girene patlar. |
+| kalan | Yıldız Halkası (2 yük, UD 1d2) (`stardust-flail#1`) | YAKINDA-SIFIR (kural sürümü 136): küreler bütün 10 ft çevrede (5 altıgen seçimi yok); anında da patlar. |
+| kalan | Kızgın Hücum (2 yük, UD 1d2) (`cinderdrag-maul#1`) | YAKINDA-SIFIR (kural sürümü 136): koşu ve sürükleme yok; çizgideki düşmanlar kurtulmayı geçemezse hasar alır ve yere serilir, çizgi alev yüzeyi olur. |
+| kalan | Çürük Darbesi (2 yük, UD 1d2) (`scarlet-anvil-maul#1`) | YAKINDA-SIFIR (kural sürümü 136): asit yüzeyi alan tehlikesi (girişte 1d4 asit) olarak. |
+| kalan | Spor Kesesi (2 yük, UD 1d2) (`sporewarden-leather#2`) | YAKINDA-SIFIR (kural sürümü 136): Canlandıran Spor alan bırakmaz: bonus eylemle 10 ft çevrendeki dostlara o tur +10 ft hız ve saldırıya +1d4 verir (15 ft uzaktaki nokta yerine sen merkezsin). |
+| kalan | İnatçı Kaptan (1 yük, UD) (`corsair-captains-coat#2`) | GECE-KATALOG-KALAN (kural sürümü 110) ile bağlandı: 1 HP'de kalma çalışır; 8 geçici can yok. |
+| kalan | Karanlık Kalkanı (1 yük, UD) (`shadowknight-half-plate#3`) | GECE-KATALOG-KALAN (kural sürümü 110) ile bağlandı: +2 AC 3 tur çalışır; konsantrasyon bağı yok. |
+| kalan | Şok Yansıması (`stormplate-scale#2`) | 1d4 yıldırım karşılığı çalışır (retort: 5 ft içinden yakın dövüş isabeti hasar verince); su altıgeninde yıldırım zinciri yok |
+| kalan | Kızıl Bedel (`crimson-fiend-plate#1`) | YAKINDA-SIFIR (kural sürümü 136): isabet eden silah ve büyü saldırılarına +3 (alan büyüsünün hedef başına +2'si yok); aldığın her hasar +3. |
+| kalan | Kadim Şekil Gücü (`primordial-knight-plate#2`) | YAKINDA-SIFIR (kural sürümü 136): büyü olmayan alan yeteneğinle (Dragonborn nefesi, özellik alanı) hasar verdiğin her hedefe +1d6 (güç türünde); alanın +5 ft genişlemesi yok. |
+| kalan | Korku Yükleri (6 yük, UD 1d4+2; 30 ft içinde korkmuş düşman ölünce veya kritik başarısız save atınca +1 yük) (`abandoned-phylactery-pendulum#4`) | BOSS-ESYA-KANCA (kural sürümü 113, paket.s113): 6 yük, +1 yük (30 ft içinde Frightened düşman düşünce ya da kurtulmada doğal 1); Yüzyıllık Ninni (koni, dal, Kâbus Uykusu, Kâbus Sisi), Kör Nokta Perdesi (isabet eden saldırı ya da tek hedefli büyü; DC 19 INT, 15 ft kayma), Boş Filakterinin Yankısı (1 HP + 30 geçici can + 20 ft patlama, uzun dinlenmede bir) çalışır. ⚠ yükler her savaş dolu başlar (UD 1d4+2 yenilenmesi yok); Kozmik Alev kilidi yok. |
+| kalan | Sütun Sarsıntısı (`mountain-crushers-chained-monolith#1`) | YAKINDA-SIFIR (kural sürümü 136): yalnız kritikte (Prone düşürmede değil) hedefin çevresi zorlu araziye döner. |
+| kalan | Yıkılmaz Duruş (`champions-crag-harness#4`) | GECE-KATALOG-KALAN (kural sürümü 110) ile bağlandı: zorla itme/çekmeye direnç çalışır; irade dışı Prone bağışıklığı yok. |
+| kalan | Yaralı Öfke (`crimson-fury-circlet#0`) | GECE-KATALOG-KALAN (kural sürümü 110) ile bağlandı: +2 nekrotik çalışır; +1 isabet yok. |
+| kalan | Sönmeyen Hırs (`crimson-fury-circlet#1`) | YAKINDA-SIFIR (kural sürümü 136): turu hiçbir düşmana saldırmadan bitirince 1d4 nekrotik (ıskalanan saldırı da sayılır). |
+| kalan | Gölge Adımı (1 yük, KD) (`shadowstep-cloak#1`) | YAKINDA-SIFIR (kural sürümü 136): varış altıgeninin loş olması denetlenmez. |
+| kalan | Ayaz Tepkisi (`frostmist-cloak#1`) | 1d4 soğuk karşılığı çalışır (retort); turda bir DC 13 CON hız −10 ft ve su altıgenini buza çevirme yok |
+| kalan | İletken Darbe (`sparkhand-gloves#0`) | YAKINDA-SIFIR (kural sürümü 136): metal ve su koşulları ayrı işler (ikisi birden +2d4); su altıgeninde yıldırım zinciri yüzey çözücüsünden. |
+| kalan | Temel etki (`waterskipper-sandals#0`) | YAKINDA-SIFIR (kural sürümü 136): sığ ve derin su altıgenleri zorlu arazi değil; çok derin su sınırı sürer. |
+| kalan | Kırağı Halkası (`snowburst-ring#0`) | YAKINDA-SIFIR (kural sürümü 136): buz alanı (Prone kurtarmalı); harita buz yüzeyi değil. |
+| kalan | Yalıtımlı Taban (`sparkswall-ring#1`) | YAKINDA-SIFIR (kural sürümü 136): su altıgenindeyken bütün yıldırım hasarına bağışıklık (yalnız zincir hasarı değil). |
+| kalan | Yuva Pınarı (1 yük, UD) (`spellwell-amulet#1`) | GECE-KATALOG-KALAN (kural sürümü 110) ile bağlandı: büyü yuvası çalışır; Warlock Pact Magic yuvası ayrı seçilmez. |
+| kalan | Acil Müdahale (2 yük, UD 1d2) (`silverthread-locket#0`) | GECE-KATALOG-KALAN (kural sürümü 110) ile bağlandı: bonus eylem kolu çalışır; eylemle 3 dosta 1d6 + 2 kolu yok; yük her savaş başında dolu (eşya yükünde dinlenme takibi yok); UD 1d2 yenilenme yerine tam. |
+| kalan | Boss Savaş Sanatı — Kanyon Yırtığı (1/UD, Eylem) (`resonance-seal#1`) | YAKINDA-SIFIR (kural sürümü 136): kırılabilir duvar ve nesnelere iki kat hasar yok (yalnız yaratıklar). |
+| kalan | Boss Savaş Sanatı — Sülfür Tufanı (1/UD, Eylem) (`dissolution-drop#1`) | YAKINDA-SIFIR (kural sürümü 136): başarıda AC −1 yok; asit yüzeyi oyunda yok (alan iz bırakmaz). |
+| kalan | Nasıl kullanılır (`watersplash-arrow#0`) | YAKINDA-SIFIR (kural sürümü 136): ok serbest eylemle takılır (düğme), sonraki menzilli saldırıda kullanılır (isabet ya da ıska; tek kullanımlık). boş altıgene atış yok (isabette). |
+| kalan | Nasıl kullanılır (`roaring-knockback-arrow#0`) | YAKINDA-SIFIR (kural sürümü 136): ok serbest eylemle takılır (düğme), sonraki menzilli saldırıda kullanılır (isabet ya da ıska; tek kullanımlık). itme senden uzağa (patlama merkezinden değil). |
+| kalan | Nasıl kullanılır (`transposition-arrow#0`) | YAKINDA-SIFIR (kural sürümü 136): eylemle görülen boş altıgene (60 ft) ışınlanma; düşmana isabetle bitişiğe ışınlanma yok. |
+| kalan | Nasıl kullanılır (`blessed-mending-arrow#0`) | YAKINDA-SIFIR (kural sürümü 136): dosta eylemle (Attack eyleminin yerine); yanmayı söndürmez, su yüzeyi bırakmaz. |
+| kalan | Nasıl kullanılır (`hoarfrost-coating#0`) | her silah isabetine +1d4 soğuk 5 tur çalışır (Basic Poison yolu; kaplama bütün silah saldırılarına işler); DC 14 CON −10 ft hız ve su altıgenini dondurma: isabet sonrası save'li etki/durum O7 şema genişlemesini bekler (KATALOG-2) |
 
 ## Hikâye ve savaş dışı (142)
 

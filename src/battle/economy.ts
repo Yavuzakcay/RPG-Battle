@@ -28,6 +28,7 @@ import { resourceLeft, type BattleEvent, type BattleState, type BonusOption, typ
 import { ruleVersion } from './ruleVersion';
 import { te99On } from './te99Surum';
 import { kalan100On } from './kalan100Surum';
+import { temizlikOn } from './temizlikSurum';
 import { karar104On } from './karar104Surum';
 const hasTrait = (c: Pick<Combatant, 'traits'>, t: string): boolean => !!c.traits?.includes(t);
 
@@ -385,7 +386,8 @@ function baseCost(state: BattleState, actor: Combatant, cmd: Command): Cost {
       if (kind === 'free') return { ok: true, event: null };
       // Görev KARAR104-KALAN A6 (104+, SRD 5.2.1 s. 52 Quivering Palm "when you take the Attack action on your turn, you can forgo
       // one of the attacks to end the vibrations"): bitirmek Attack eyleminin bir saldırısı (eylemle bitirmekten hep iyi). 103: eylem.
-      if (kind === 'action' && f.effect.kind === 'quiveringPalm' && karar104On(state)) {
+      // Görev TEMIZLIK-DND D (137+): eşyanın "Attack eylemindeki saldırılarından birinin yerine" gücü (fırlatılan bomba) aynı yoldan.
+      if (kind === 'action' && ((f.effect.kind === 'quiveringPalm' && karar104On(state)) || (f.effect.kind === 'paket' && f.effect.saldiriYerine && temizlikOn(state)))) {
         if (e.attacksLeft > 0) return { ok: true, event: { type: 'action_used', actorId: actor.id, kind: 'attack', what: f.name, attacksLeft: e.attacksLeft - 1 } };
         return spend(actor, 'action', 'Attack', { attacksLeft: actionAttacks(actor, false) - 1 });
       }

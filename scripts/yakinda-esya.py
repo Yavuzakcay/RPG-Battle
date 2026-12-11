@@ -116,19 +116,36 @@ try:
     yakinda_esya_srd.yukle(sys.modules[__name__])
 except ImportError:
     pass
+# Görev TEMIZLIK-DND D (137): alan/hedefleme düzeltmeleri `paket.s137` (aynı kimlik, 137+ savaşta s136'nın yerine).
+import temizlik_esya  # noqa: E402
+temizlik_esya.yukle(sys.modules[__name__])
+NOT137_OK = 'TEMIZLIK-DND (kural sürümü 137) ile tamamlandı.'
 SRD_YOL = os.path.join(KOK, 'data', 'items-srd.json')
+
+
+def ozellikleriKur(idx, ad, prims, bag, yuva):
+    out = []
+    if prims and isinstance(prims[0], tuple):
+        for k, sub in enumerate(prims, 1):
+            sad, lst = sub[0], sub[1]
+            sy = sub[2] if len(sub) > 2 else None
+            out.append({'id': f'o{idx}-{k}', 'ad': sad, 'ilkeller': lst, **({'bag': bag} if bag else {}), **({'yuva': sy} if sy else {})})
+    elif prims:
+        out.append({'id': f'o{idx}', 'ad': ad, 'ilkeller': prims, **({'bag': bag} if bag else {}), **({'yuva': yuva} if yuva else {})})
+    return out
 
 
 def main():
     j = json.load(open(YOL, encoding='utf-8'))
     esya = {e['id']: e for e in j['esyalar']}
-    # Önce eski s136'yı temizle (idempotent).
+    # Önce eski s136/s137'yi temizle (idempotent).
     for e in j['esyalar']:
         pk = e.get('paket')
-        if pk and 's136' in pk:
-            del pk['s136']
-            if not pk:
-                del e['paket']
+        for kat in ('s136', 's137'):
+            if pk and kat in pk:
+                del pk[kat]
+        if pk is not None and not pk:
+            del e['paket']
     sayac = {'calisir': 0, 'kismi': 0, 'hikaye': 0}
     for key, (d, n, prims, bag, yuva) in G.items():
         iid, idx = key.split('#')
@@ -148,6 +165,15 @@ def main():
             pk.setdefault('s136', {'ozellikler': []})['ozellikler'].extend(ozellikler)
         oz['durum'] = d
         oz['not'] = NOT_OK if d == 'calisir' and not n else f'YAKINDA-SIFIR (kural sürümü 136): {n}' if n else NOT_OK
+        # Görev TEMIZLIK-DND D (137): düzeltilen güç (kart 137 davranışını söyler; 136 ve altı kayıt eski hâliyle).
+        if key in temizlik_esya.T:
+            fn, d7, n7 = temizlik_esya.T[key]
+            if fn is not None:
+                o7 = ozellikleriKur(idx, oz['ad'], fn(prims), bag, yuva)
+                e.setdefault('paket', {}).setdefault('s137', {'ozellikler': []})['ozellikler'].extend(o7)
+            oz['durum'] = d7
+            oz['not'] = (f'TEMIZLIK-DND (kural sürümü 137) ile tamamlandı: {n7}' if n7 else NOT137_OK) if d7 == 'calisir' else f'TEMIZLIK-DND (kural sürümü 137): {n7}'
+            d = d7
         sayac[d] += 1
     for key, n in EK.items():
         iid, idx = key.split('#')
@@ -182,7 +208,7 @@ def main():
                     e[k] = {**e[k], **v} if isinstance(v, dict) and isinstance(e.get(k), dict) else v
         open(SRD_YOL, 'w', encoding='utf-8').write(json.dumps(L, ensure_ascii=False, separators=(',', ':')) + '\n')
         print(f"SRD s136: {len(SRD)} eşya, {len(SRD_ESYA)} eşya alanı")
-    print(f"s136: {len(G)} güç ({sayac['calisir']} çalışır, {sayac['kismi']} kısmi), {len(EK)} taban farkı, {len(ESYA)} eşya alanı")
+    print(f"s136: {len(G)} güç ({sayac['calisir']} çalışır, {sayac['kismi']} kısmi), {len(EK)} taban farkı, {len(ESYA)} eşya alanı; s137: {len(temizlik_esya.T)} düzeltme")
 
 
 if __name__ == '__main__':

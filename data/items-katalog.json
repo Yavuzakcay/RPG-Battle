@@ -2408,8 +2408,8 @@
      {
       "ad": "Bağları Parçala",
       "metin": "Eylemle 1 yük harcayarak 5 ft içindeki bir dosttaki Grappled, Paralyzed, Restrained veya Stunned durumunu anında kaldırırsın; aynı anda dostun 10 ft çevresindeki düşmanlar DC 15 STR kurtarma zarı atar, geçemezse 2d6 gürültü hasarı alır ve 10 ft itilir. 2 yükü vardır; uzun dinlenmede 1d2 yük yenilenir.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): şok dalgası dostun 10 ft çevresi yerine seçilen dostun çevresindeki düşmanlar."
+      "durum": "calisir",
+      "not": "TEMIZLIK-DND (kural sürümü 137) ile tamamlandı."
      }
     ],
     "riskler": "Bağları Parçala eylem harcar ve yalnızca 5 ft içindeki tek bir dosta dokunarak kullanılabilir; kendi üzerindeki Paralyzed/Stunned durumunu kaldıramaz.",
@@ -2748,8 +2748,8 @@
      {
       "ad": "Gök Patlaması",
       "metin": "Fırlatma saldırısı isabet ettiğinde hedefin 10 ft çevresindeki tüm yaratıklar DC 16 CON kurtarma zarı atar; geçemezse 2d6 gürültü hasarı, geçerse yarı hasar alır (turda en fazla bir kez).",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): patlama yalnız düşmanlara (dostlar etkilenmez)."
+      "durum": "calisir",
+      "not": "TEMIZLIK-DND (kural sürümü 137) ile tamamlandı."
      }
     ],
     "riskler": "Gök Patlaması hedefin 10 ft içindeki dost yaratıkları da vurur; yakın dövüşteki müttefiklerin yanına fırlatmak tehlikelidir.",
@@ -2785,6 +2785,32 @@
          },
          "saldiriTuru": "menzilli",
          "turdaBir": true
+        }
+       ]
+      }
+     ]
+    },
+    "s137": {
+     "ozellikler": [
+      {
+       "id": "o3",
+       "ad": "Gök Patlaması",
+       "ilkeller": [
+        {
+         "tur": "hasar",
+         "tetik": "isabet",
+         "hedef": "vurulanCevresi",
+         "yaricapFt": 10,
+         "zar": "2d6",
+         "hasarTuru": "thunder",
+         "save": {
+          "yetenek": "con",
+          "dc": 16,
+          "yari": true
+         },
+         "saldiriTuru": "menzilli",
+         "turdaBir": true,
+         "herkes": true
         }
        ]
       }
@@ -8358,8 +8384,8 @@
      {
       "ad": "Azap Patlaması",
       "metin": "Bu topuzla isabet ettiğinde hedefin 5 ft çevresindeki tüm yaratıklar (sen dahil) 1d6 nekrotik hasarı alır (kendi nekrotik direncin nedeniyle senin aldığın hasar yarıya iner).",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): azap patlaması yalnız düşmanlara (sen ve dostların etkilenmez)."
+      "durum": "calisir",
+      "not": "TEMIZLIK-DND (kural sürümü 137) ile tamamlandı."
      }
     ],
     "riskler": "Her isabet kullanıcıya ve yanındaki dostlara da 1d6 nekrotik hasarı vurur; konsantrasyon sürdüren bir karakterde kendi konsantrasyonunu bozma riski taşır. Uyum yapmayan karakter nekrotik direncini alamaz (ancak patlama hasarını almaya devam eder); Simple silah yetkinliği olmayan yetkinlik bonusunu ekleyemez. Maliyet: 1600 GP · Ağırlık: 4 lb",
@@ -8380,6 +8406,26 @@
          "vurulanHaric": true,
          "zar": "1d6",
          "hasarTuru": "necrotic"
+        }
+       ]
+      }
+     ]
+    },
+    "s137": {
+     "ozellikler": [
+      {
+       "id": "o2",
+       "ad": "Azap Patlaması",
+       "ilkeller": [
+        {
+         "tur": "hasar",
+         "tetik": "isabet",
+         "hedef": "vurulanCevresi",
+         "yaricapFt": 5,
+         "vurulanHaric": true,
+         "zar": "1d6",
+         "hasarTuru": "necrotic",
+         "herkes": true
         }
        ]
       }
@@ -9500,8 +9546,8 @@
      {
       "ad": "Altın Ufuk Dalgası (2 yük, UD 1d2)",
       "metin": "Eylemle önündeki 30 ft koniyi süpüren altın dalga salarsın; alandaki tüm düşmanlar DC 16 CON kurtarma zarı atar, geçemezse 6d6 ışıltı hasarı alır ve 1 tur Blinded olur (geçerse yarı hasar, körlük yok). Konideki büyülü karanlık anında dağılır.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): konideki büyülü karanlığı dağıtmaz."
+      "durum": "calisir",
+      "not": "TEMIZLIK-DND (kural sürümü 137) ile tamamlandı."
      }
     ],
     "riskler": "STR 13 altında dezavantaj verir; parlak ışık gizlenmeyi engeller ve tam siper arkasındaki düşmanlar dalgadan korunur.",
@@ -9547,6 +9593,53 @@
           "id": "y",
           "maliyet": 1
          }
+        }
+       ]
+      }
+     ]
+    },
+    "s137": {
+     "ozellikler": [
+      {
+       "id": "o2",
+       "ad": "Altın Ufuk Dalgası (2 yük, UD 1d2)",
+       "ilkeller": [
+        {
+         "tur": "kaynak",
+         "id": "y",
+         "sayi": 2,
+         "yenilenme": "uzun",
+         "uzunZar": "1d2"
+        },
+        {
+         "tur": "alanKurtulma",
+         "tetik": "eylem",
+         "sekil": "koni",
+         "boyFt": 30,
+         "save": {
+          "yetenek": "con",
+          "dc": 16,
+          "yari": true
+         },
+         "hasarlar": [
+          {
+           "zar": "6d6",
+           "hasarTuru": "radiant"
+          }
+         ],
+         "durumlar": [
+          {
+           "durum": "Blinded",
+           "sure": 1
+          }
+         ],
+         "kaynak": {
+          "id": "y",
+          "maliyet": 1
+         },
+         "dagit": [
+          "karanlik"
+         ]
         }
        ]
       }
@@ -11354,8 +11447,8 @@
      {
       "ad": "Kızıl Ayin (2 yük, UD 1d2)",
       "metin": "Eylemle mızrağı havaya kaldırarak 15 ft çevrendeki tüm düşmanlara (duvar ve siperleri aşarak) yakıcı kan patlaması salarsın; her düşman DC 16 CON kurtarma zarı atar, geçemezse 3d6 ateş hasarı, 2d6 nekrotik hasarı ve 2 tur 1d6 kanama alır (geçerse yarı hasar, kanama yok). Ayin sonrası 2 tur boyunca silahın fazladan +1d6 ateş hasarı verir.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): patlama duvar arkasına geçmez (alan görüş kuralıyla)."
+      "durum": "calisir",
+      "not": "TEMIZLIK-DND (kural sürümü 137) ile tamamlandı."
      }
     ],
     "riskler": "Ayin duvar arkasındaki tarafsız NPC'leri veya fark edilmemiş düşmanları da uyandırabilir.",
@@ -11428,6 +11521,68 @@
         {
          "tur": "silahOzelligi",
          "erisimFt": 10
+        }
+       ]
+      }
+     ]
+    },
+    "s137": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Kızıl Ayin (2 yük, UD 1d2)",
+       "ilkeller": [
+        {
+         "tur": "kaynak",
+         "id": "y",
+         "sayi": 2,
+         "yenilenme": "uzun",
+         "uzunZar": "1d2"
+        },
+        {
+         "tur": "alanKurtulma",
+         "tetik": "eylem",
+         "sekil": "yayilim",
+         "boyFt": 15,
+         "save": {
+          "yetenek": "con",
+          "dc": 16,
+          "yari": true
+         },
+         "hasarlar": [
+          {
+           "zar": "3d6",
+           "hasarTuru": "fire"
+          },
+          {
+           "zar": "2d6",
+           "hasarTuru": "necrotic"
+          }
+         ],
+         "surekli": {
+          "zar": "1d6",
+          "hasarTuru": "slashing",
+          "sure": 2
+         },
+         "kaynak": {
+          "id": "y",
+          "maliyet": 1
+         },
+         "duvarAsar": true
+        },
+        {
+         "tur": "bicim",
+         "tetik": "eylem",
+         "id": "kizil-ayin",
+         "sure": 2
+        },
+        {
+         "tur": "ekHasar",
+         "zar": "1d6",
+         "hasarTuru": "fire",
+         "kosul": [
+          "bicim:kizil-ayin"
+         ]
         }
        ]
       }
@@ -11590,8 +11745,8 @@
      {
       "ad": "Hortum Burgusu (2 yük, UD 1d2)",
       "metin": "Eylemle önündeki 30 ft çizgide (5 ft genişliğinde) dönen rüzgâr burgusu gönderirsin; çizgideki her düşman DC 15 STR kurtarma zarı atar, geçemezse 4d6 delici hasarı, 2d6 ışıltı hasarı alır ve 15 ft geri itilir (geçerse yarı hasar, itilmez). Çizgideki sis, buhar ve zehir bulutları anında dağılır.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): çizgideki gaz bulutlarını dağıtmaz."
+      "durum": "calisir",
+      "not": "TEMIZLIK-DND (kural sürümü 137) ile tamamlandı."
      }
     ],
     "riskler": "12 lb ağırlığı taşınır yükte ağırdır; STR 13 altında dezavantaj verir ve kalkanla kullanılamaz.",
@@ -11639,6 +11794,55 @@
           "id": "y",
           "maliyet": 1
          }
+        }
+       ]
+      }
+     ]
+    },
+    "s137": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Hortum Burgusu (2 yük, UD 1d2)",
+       "ilkeller": [
+        {
+         "tur": "kaynak",
+         "id": "y",
+         "sayi": 2,
+         "yenilenme": "uzun",
+         "uzunZar": "1d2"
+        },
+        {
+         "tur": "alanKurtulma",
+         "tetik": "eylem",
+         "sekil": "cizgi",
+         "boyFt": 30,
+         "save": {
+          "yetenek": "str",
+          "dc": 15,
+          "yari": true
+         },
+         "hasarlar": [
+          {
+           "zar": "4d6",
+           "hasarTuru": "piercing"
+          },
+          {
+           "zar": "2d6",
+           "hasarTuru": "radiant"
+          }
+         ],
+         "itme": {
+          "yon": "it",
+          "mesafeFt": 15
+         },
+         "kaynak": {
+          "id": "y",
+          "maliyet": 1
+         },
+         "dagit": [
+          "gaz"
+         ]
         }
        ]
       }
@@ -16038,8 +16242,8 @@
      {
       "ad": "Havan Atışı (2 yük, UD 1d2)",
       "metin": "Eylemle 60 ft içinde görebildiğin bir noktaya yüksek yay çizen ateş güllesi ateşlersin (yarım ve üç çeyrek siperi yok sayar); 10 ft yarıçaptaki tüm yaratıklar DC 15 DEX kurtarma zarı atar, geçemezse 4d6 ateş hasarı alır ve 5 ft geri itilir (geçerse yarı hasar, itilmez). Alandaki yanıcı yüzeyler tutuşur.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): alanda yalnız düşmanlar; siper yok sayma ve yanıcı yüzey tutuşması yüzey çözücüsüne bağlı."
+      "durum": "calisir",
+      "not": "TEMIZLIK-DND (kural sürümü 137) ile tamamlandı."
      }
     ],
     "riskler": "12 lb ağırlığı yüksektir; gülle patlaması 10 ft içindeki dostlara da zarar verir ve 120 ft gürültü yayar.",
@@ -16073,6 +16277,52 @@
           "yari": true
          },
          "basarisizItFt": 5,
+         "kaynak": {
+          "id": "y",
+          "maliyet": 1
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "s137": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Havan Atışı (2 yük, UD 1d2)",
+       "ilkeller": [
+        {
+         "tur": "kaynak",
+         "id": "y",
+         "sayi": 2,
+         "yenilenme": "uzun",
+         "uzunZar": "1d2"
+        },
+        {
+         "tur": "alanKurtulma",
+         "tetik": "eylem",
+         "sekil": "kure",
+         "boyFt": 10,
+         "menzilFt": 60,
+         "herkes": true,
+         "siperYok": true,
+         "save": {
+          "yetenek": "dex",
+          "dc": 15,
+          "yari": true
+         },
+         "hasarlar": [
+          {
+           "zar": "4d6",
+           "hasarTuru": "fire"
+          }
+         ],
+         "itme": {
+          "yon": "it",
+          "mesafeFt": 5,
+          "merkezden": true
+         },
          "kaynak": {
           "id": "y",
           "maliyet": 1
@@ -16118,8 +16368,8 @@
      {
       "ad": "Kalkan Alevi (2 yük, UD 1d2)",
       "metin": "Eylemle 1 yük harcayarak önündeki 15 ft koniye yoğun alev püskürtürsün; alandaki yaratıklar DC 14 DEX kurtarma zarı atar, geçemezse 3d6 ateş hasarı alır ve Burning olur (geçerse yarı hasar). Bu eylemi kullandığın tur yürüme hızın yarıya iner ama sonraki turunun başına kadar +1 ek AC kazanırsın.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): kalan hız o tur durur (yarıya inmek yerine); +1 AC sonraki turunun başına dek; konide yanma (Burning) yok, yalnız 3d6 ateş (DEX 14 yarı)."
+      "durum": "calisir",
+      "not": "TEMIZLIK-DND (kural sürümü 137) ile tamamlandı."
      }
     ],
     "riskler": "11 lb ağırlığı ağırdır; yarı hız cezası geri çekilmeyi zorlaştırır ve konideki dostlar da yanar.",
@@ -16173,6 +16423,65 @@
          "hedef": "kendi",
          "artiFt": 0,
          "carpan": 0,
+         "sure": "tur"
+        }
+       ]
+      }
+     ]
+    },
+    "s137": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Kalkan Alevi (2 yük, UD 1d2)",
+       "ilkeller": [
+        {
+         "tur": "kaynak",
+         "id": "y",
+         "sayi": 2,
+         "yenilenme": "uzun",
+         "uzunZar": "1d2"
+        },
+        {
+         "tur": "alanKurtulma",
+         "tetik": "eylem",
+         "sekil": "koni",
+         "boyFt": 15,
+         "save": {
+          "yetenek": "dex",
+          "dc": 14,
+          "yari": true
+         },
+         "hasarlar": [
+          {
+           "zar": "3d6",
+           "hasarTuru": "fire"
+          }
+         ],
+         "kaynak": {
+          "id": "y",
+          "maliyet": 1
+         },
+         "surekli": {
+          "zar": "1d4",
+          "hasarTuru": "fire",
+          "sure": 10,
+          "yanma": true
+         }
+        },
+        {
+         "tur": "zarEtkisi",
+         "tetik": "eylem",
+         "hedef": "kendi",
+         "acBonusu": 1,
+         "sure": 1
+        },
+        {
+         "tur": "hiz",
+         "tetik": "eylem",
+         "hedef": "kendi",
+         "artiFt": 0,
+         "carpan": 0.5,
          "sure": "tur"
         }
        ]
@@ -25803,8 +26112,8 @@
      {
       "ad": "Boss Savaş Sanatı — Altın Yargı Sütunu (1/UD, Eylem)",
       "metin": "60 ft içinde görebildiğin bir noktada 10 ft yarıçaplı, 40 ft yüksekliğinde ışıltı sütunu indirirsin (uçan hedefler dahil); düşmanlar DC 16 CON kurtarma zarı atar, geçemezse 6d6 ışıltı hasarı alır ve 2 tur Blinded olur (geçerse yarı hasar). Alandaki büyülü karanlık anında dağılır.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): büyülü karanlığı dağıtmaz; yükseklik alan kuralıyla."
+      "durum": "calisir",
+      "not": "TEMIZLIK-DND (kural sürümü 137) ile tamamlandı."
      }
     ],
     "riskler": "Geri sökülemez; Kararmayı kalıcı hızlandırır. Parlak sütun gece haritalarında tüm gizlilik düzenini bozar.",
@@ -25850,6 +26159,55 @@
           "id": "y",
           "maliyet": 1
          }
+        }
+       ],
+       "bag": "yok"
+      }
+     ]
+    },
+    "s137": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Boss Savaş Sanatı — Altın Yargı Sütunu (1/UD, Eylem)",
+       "ilkeller": [
+        {
+         "tur": "kaynak",
+         "id": "y",
+         "sayi": 1,
+         "yenilenme": "uzun"
+        },
+        {
+         "tur": "alanKurtulma",
+         "tetik": "eylem",
+         "sekil": "kure",
+         "boyFt": 10,
+         "menzilFt": 60,
+         "save": {
+          "yetenek": "con",
+          "dc": 16,
+          "yari": true
+         },
+         "hasarlar": [
+          {
+           "zar": "6d6",
+           "hasarTuru": "radiant"
+          }
+         ],
+         "durumlar": [
+          {
+           "durum": "Blinded",
+           "sure": 2
+          }
+         ],
+         "kaynak": {
+          "id": "y",
+          "maliyet": 1
+         },
+         "dagit": [
+          "karanlik"
+         ],
+         "yukseklikFt": 40
         }
        ],
        "bag": "yok"
@@ -26144,8 +26502,8 @@
      {
       "ad": "Koruyucunun Nefesi (1/UD, Eylem)",
       "metin": "Önündeki 30 ft koniye seçtiğin element türünden arınmış ejderha nefesi salarsın; konideki düşmanlar DC 17 DEX kurtarma zarı atar, geçemezse 6d8 seçilen türde hasar alır (geçerse yarı hasar), konideki dostlar ise zarar görmez ve 2d8 geçici can kazanır.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): geçici can konideki değil 30 ft içindeki dostlara (sen dahil)."
+      "durum": "calisir",
+      "not": "TEMIZLIK-DND (kural sürümü 137) ile tamamlandı."
      }
     ],
     "riskler": "Tam bağışıklık (Immunity) yerine esnek direnç sunar; yalnızca Yol A (Ölümsüz Koruyucu Finali) tamamlandığında elde edilir.",
@@ -26336,6 +26694,161 @@
        "bag": "yok"
       }
      ]
+    },
+    "s137": {
+     "ozellikler": [
+      {
+       "id": "o1-1",
+       "ad": "Koruyucunun Nefesi: Asit",
+       "ilkeller": [
+        {
+         "tur": "kaynak",
+         "id": "y",
+         "sayi": 1,
+         "yenilenme": "uzun"
+        },
+        {
+         "tur": "alanKurtulma",
+         "tetik": "eylem",
+         "sekil": "koni",
+         "boyFt": 30,
+         "save": {
+          "yetenek": "dex",
+          "dc": 17,
+          "yari": true
+         },
+         "hasarlar": [
+          {
+           "zar": "6d8",
+           "hasarTuru": "acid"
+          }
+         ],
+         "kaynak": {
+          "id": "y",
+          "maliyet": 1
+         },
+         "dostGecici": "2d8"
+        }
+       ],
+       "bag": "yok"
+      },
+      {
+       "id": "o1-2",
+       "ad": "Koruyucunun Nefesi: Ateş",
+       "ilkeller": [
+        {
+         "tur": "alanKurtulma",
+         "tetik": "eylem",
+         "sekil": "koni",
+         "boyFt": 30,
+         "save": {
+          "yetenek": "dex",
+          "dc": 17,
+          "yari": true
+         },
+         "hasarlar": [
+          {
+           "zar": "6d8",
+           "hasarTuru": "fire"
+          }
+         ],
+         "kaynak": {
+          "id": "y",
+          "maliyet": 1
+         },
+         "dostGecici": "2d8"
+        }
+       ],
+       "bag": "yok"
+      },
+      {
+       "id": "o1-3",
+       "ad": "Koruyucunun Nefesi: Soğuk",
+       "ilkeller": [
+        {
+         "tur": "alanKurtulma",
+         "tetik": "eylem",
+         "sekil": "koni",
+         "boyFt": 30,
+         "save": {
+          "yetenek": "dex",
+          "dc": 17,
+          "yari": true
+         },
+         "hasarlar": [
+          {
+           "zar": "6d8",
+           "hasarTuru": "cold"
+          }
+         ],
+         "kaynak": {
+          "id": "y",
+          "maliyet": 1
+         },
+         "dostGecici": "2d8"
+        }
+       ],
+       "bag": "yok"
+      },
+      {
+       "id": "o1-4",
+       "ad": "Koruyucunun Nefesi: Yıldırım",
+       "ilkeller": [
+        {
+         "tur": "alanKurtulma",
+         "tetik": "eylem",
+         "sekil": "koni",
+         "boyFt": 30,
+         "save": {
+          "yetenek": "dex",
+          "dc": 17,
+          "yari": true
+         },
+         "hasarlar": [
+          {
+           "zar": "6d8",
+           "hasarTuru": "lightning"
+          }
+         ],
+         "kaynak": {
+          "id": "y",
+          "maliyet": 1
+         },
+         "dostGecici": "2d8"
+        }
+       ],
+       "bag": "yok"
+      },
+      {
+       "id": "o1-5",
+       "ad": "Koruyucunun Nefesi: Zehir",
+       "ilkeller": [
+        {
+         "tur": "alanKurtulma",
+         "tetik": "eylem",
+         "sekil": "koni",
+         "boyFt": 30,
+         "save": {
+          "yetenek": "dex",
+          "dc": 17,
+          "yari": true
+         },
+         "hasarlar": [
+          {
+           "zar": "6d8",
+           "hasarTuru": "poison"
+          }
+         ],
+         "kaynak": {
+          "id": "y",
+          "maliyet": 1
+         },
+         "dostGecici": "2d8"
+        }
+       ],
+       "bag": "yok"
+      }
+     ]
     }
    }
   },
@@ -26360,8 +26873,8 @@
      {
       "ad": "Nasıl kullanılır",
       "metin": "Attack eylemindeki saldırılarından birinin yerine 30 ft içinde görebildiğin bir altıgene fırlatılır. Darbeyle kırılıp 10 ft yarıçaplı alanı etkiler; alandaki her yaratık DC 13 STR kurtarma zarı atar, geçemezse 1d6 kuvvet hasarı alır, merkeze doğru 10 ft çekilir ve Prone olur.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): Attack eyleminin yerine eylemle fırlatılır (saldırılardan yalnız birinin yerine değil); alandaki herkes (dostlar dahil) kurtulur."
+      "durum": "calisir",
+      "not": "TEMIZLIK-DND (kural sürümü 137) ile tamamlandı."
      }
     ],
     "riskler": "Alandaki dost yaratıklar da kurtarma zarı atar; kurtarma zarını geçen hedef hasar almaz, çekilmez ve düşmez. Küre atılınca tükenir.",
@@ -26411,6 +26924,51 @@
        "bag": "yok"
       }
      ]
+    },
+    "s137": {
+     "ozellikler": [
+      {
+       "id": "o0",
+       "ad": "Nasıl kullanılır",
+       "ilkeller": [
+        {
+         "tur": "kaynak",
+         "id": "y",
+         "sayi": 1
+        },
+        {
+         "tur": "alanKurtulma",
+         "tetik": "eylem",
+         "sekil": "kure",
+         "boyFt": 10,
+         "menzilFt": 30,
+         "herkes": true,
+         "save": {
+          "yetenek": "str",
+          "dc": 13
+         },
+         "kaynak": {
+          "id": "y",
+          "maliyet": 1
+         },
+         "hasarlar": [
+          {
+           "zar": "1d6",
+           "hasarTuru": "force"
+          }
+         ],
+         "itme": {
+          "yon": "cek",
+          "mesafeFt": 10,
+          "merkezden": true
+         },
+         "yereSer": true,
+         "saldiriYerine": true
+        }
+       ],
+       "bag": "yok"
+      }
+     ]
     }
    }
   },
@@ -26435,8 +26993,8 @@
      {
       "ad": "Nasıl kullanılır",
       "metin": "Attack eylemindeki saldırılarından birinin yerine 30 ft içinde görebildiğin bir altıgene fırlatılır. 10 ft yarıçaptaki her yaratık DC 13 DEX kurtarma zarı atar; geçemezse 2d6 yıldırım hasarı, geçerse yarı hasar alır. Alandaki su altıgenlerinde yıldırım zinciri (en fazla 7 bağlı su altıgeni) tetiklenir.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): Attack eyleminin yerine eylemle fırlatılır (saldırılardan yalnız birinin yerine değil); alandaki herkes (dostlar dahil) kurtulur. Su zinciri yüzey tepkimesiyle."
+      "durum": "calisir",
+      "not": "TEMIZLIK-DND (kural sürümü 137) ile tamamlandı: su altıgenlerindeki yıldırım zinciri yüzey tepkimesiyle (en çok 7 bağlı su altıgeni)."
      }
     ],
     "riskler": "Suda tetiklenen yıldırım zinciri aynı sudaki dost yaratıklara da sıçrayabilir; şişe tek kullanımlıktır.",
@@ -26481,6 +27039,46 @@
        "bag": "yok"
       }
      ]
+    },
+    "s137": {
+     "ozellikler": [
+      {
+       "id": "o0",
+       "ad": "Nasıl kullanılır",
+       "ilkeller": [
+        {
+         "tur": "kaynak",
+         "id": "y",
+         "sayi": 1
+        },
+        {
+         "tur": "alanKurtulma",
+         "tetik": "eylem",
+         "sekil": "kure",
+         "boyFt": 10,
+         "menzilFt": 30,
+         "herkes": true,
+         "save": {
+          "yetenek": "dex",
+          "dc": 13,
+          "yari": true
+         },
+         "kaynak": {
+          "id": "y",
+          "maliyet": 1
+         },
+         "hasarlar": [
+          {
+           "zar": "2d6",
+           "hasarTuru": "lightning"
+          }
+         ],
+         "saldiriYerine": true
+        }
+       ],
+       "bag": "yok"
+      }
+     ]
     }
    }
   },
@@ -26505,8 +27103,8 @@
      {
       "ad": "Nasıl kullanılır",
       "metin": "Attack eylemindeki saldırılarından birinin yerine 30 ft içinde görebildiğin bir altıgene fırlatılır. 10 ft yarıçaptaki her yaratık DC 13 DEX kurtarma zarı atar; geçemezse 2d4 soğuk hasarı alır ve Prone olur (geçerse yarı hasar, düşmez). Alan 2 tur buz yüzeyine dönüşür ve değdiği su altıgenlerini dondurur.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): Attack eyleminin yerine eylemle fırlatılır (saldırılardan yalnız birinin yerine değil); alandaki herkes (dostlar dahil) kurtulur."
+      "durum": "calisir",
+      "not": "TEMIZLIK-DND (kural sürümü 137) ile tamamlandı: su altıgenlerinin donması soğuk hasarının yüzey tepkimesiyle."
      }
     ],
     "riskler": "Buz yüzeyi üstünden yürüyen dostları da kaydırıp Prone yapabilir; ateş hasarı değerse buz eriyerek suya döner.",
@@ -26556,6 +27154,51 @@
        "bag": "yok"
       }
      ]
+    },
+    "s137": {
+     "ozellikler": [
+      {
+       "id": "o0",
+       "ad": "Nasıl kullanılır",
+       "ilkeller": [
+        {
+         "tur": "kaynak",
+         "id": "y",
+         "sayi": 1
+        },
+        {
+         "tur": "alanKurtulma",
+         "tetik": "eylem",
+         "sekil": "kure",
+         "boyFt": 10,
+         "menzilFt": 30,
+         "herkes": true,
+         "save": {
+          "yetenek": "dex",
+          "dc": 13,
+          "yari": true
+         },
+         "kaynak": {
+          "id": "y",
+          "maliyet": 1
+         },
+         "hasarlar": [
+          {
+           "zar": "2d4",
+           "hasarTuru": "cold"
+          }
+         ],
+         "yereSer": true,
+         "yuzey": {
+          "yuzey": "ice",
+          "sure": 2
+         },
+         "saldiriYerine": true
+        }
+       ],
+       "bag": "yok"
+      }
+     ]
     }
    }
   },
@@ -26580,8 +27223,8 @@
      {
       "ad": "Nasıl kullanılır",
       "metin": "Attack eylemindeki saldırılarından birinin yerine 30 ft içinde görebildiğin bir altıgene fırlatılır. 15 ft yarıçaptaki her yaratık DC 14 CON kurtarma zarı atar; geçemezse 2d6 ışıltı hasarı alır ve 2 tur Blinded olur (geçerse yarı hasar, körlük yok). Construct türündeki hedefler ek 1d6 gürültü hasarı alır ve başarısızlıkta 1 tur Stunned olur.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): Attack eyleminin yerine eylemle fırlatılır (saldırılardan yalnız birinin yerine değil); alandaki herkes (dostlar dahil) kurtulur. Construct ek gürültü hasarı yok."
+      "durum": "calisir",
+      "not": "TEMIZLIK-DND (kural sürümü 137) ile tamamlandı."
      }
     ],
     "riskler": "15 ft yarıçap içindeki dostlar da kör olabilir; parlak patlama gece gizlenme düzenini bozar.",
@@ -26632,6 +27275,67 @@
        "bag": "yok"
       }
      ]
+    },
+    "s137": {
+     "ozellikler": [
+      {
+       "id": "o0",
+       "ad": "Nasıl kullanılır",
+       "ilkeller": [
+        {
+         "tur": "kaynak",
+         "id": "y",
+         "sayi": 1
+        },
+        {
+         "tur": "alanKurtulma",
+         "tetik": "eylem",
+         "sekil": "kure",
+         "boyFt": 15,
+         "menzilFt": 30,
+         "herkes": true,
+         "save": {
+          "yetenek": "con",
+          "dc": 14,
+          "yari": true
+         },
+         "kaynak": {
+          "id": "y",
+          "maliyet": 1
+         },
+         "hasarlar": [
+          {
+           "zar": "2d6",
+           "hasarTuru": "radiant"
+          }
+         ],
+         "durumlar": [
+          {
+           "durum": "Blinded",
+           "sure": 2
+          }
+         ],
+         "saldiriYerine": true,
+         "turEk": {
+          "tur": "construct",
+          "hasarlar": [
+           {
+            "zar": "1d6",
+            "hasarTuru": "thunder"
+           }
+          ],
+          "durumlar": [
+           {
+            "durum": "Stunned",
+            "sure": 1
+           }
+          ]
+         }
+        }
+       ],
+       "bag": "yok"
+      }
+     ]
     }
    }
   },
@@ -26657,7 +27361,7 @@
       "ad": "Nasıl kullanılır",
       "metin": "Attack eylemindeki saldırılarından birinin yerine 30 ft içinde görebildiğin bir altıgene fırlatılır. 10 ft yarıçapta 3 tur süren örümcek ağı (Web) yüzeyi oluşturur (konsantrasyon gerekmez); giren veya orada kalan yaratıklar DC 13 DEX kurtarma zarını geçemezse Restrained olur (eylemle DC 13 STR Athletics ile kurtulur).",
       "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): Attack eyleminin yerine eylemle fırlatılır (saldırılardan yalnız birinin yerine değil); alandaki herkes (dostlar dahil) kurtulur. Ağdan kurtulma tur başındaki DEX kurtarmasıyla (Athletics eylemi yok)."
+      "not": "TEMIZLIK-DND (kural sürümü 137): ağdan kurtulma tur başındaki DEX kurtarmasıyla (eylemle Athletics kurtulması yok)."
      }
     ],
     "riskler": "Ateş hasarı değdiğinde ağ tutuşarak yanan ağa dönüşür (2d4 ateş); su yüzeyi değdiğinde ağ çözülür.",
@@ -26702,6 +27406,46 @@
        "bag": "yok"
       }
      ]
+    },
+    "s137": {
+     "ozellikler": [
+      {
+       "id": "o0",
+       "ad": "Nasıl kullanılır",
+       "ilkeller": [
+        {
+         "tur": "kaynak",
+         "id": "y",
+         "sayi": 1
+        },
+        {
+         "tur": "yuzeyOlustur",
+         "tetik": "eylem",
+         "yuzey": "alan",
+         "yaricapFt": 10,
+         "menzilFt": 30,
+         "sure": 3,
+         "zaman": [
+          "girince",
+          "turBasi"
+         ],
+         "save": {
+          "yetenek": "dex",
+          "dc": 13
+         },
+         "durum": "Restrained",
+         "zorluArazi": true,
+         "hedefler": "hepsi",
+         "kaynak": {
+          "id": "y",
+          "maliyet": 1
+         },
+         "saldiriYerine": true
+        }
+       ],
+       "bag": "yok"
+      }
+     ]
     }
    }
   },
@@ -26726,8 +27470,8 @@
      {
       "ad": "Nasıl kullanılır",
       "metin": "Attack eylemindeki saldırılarından birinin yerine 30 ft içinde görebildiğin bir altıgene fırlatılır. 10 ft yarıçaptaki her yaratık DC 14 DEX kurtarma zarı atar; geçemezse 3d6 delici hasarı alır ve 2 tur boyunca her tur başında 1d4 delici kanama hasarı yer (geçerse yarı hasar, kanama yok).",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): Attack eyleminin yerine eylemle fırlatılır (saldırılardan yalnız birinin yerine değil); alandaki herkes (dostlar dahil) kurtulur."
+      "durum": "calisir",
+      "not": "TEMIZLIK-DND (kural sürümü 137) ile tamamlandı."
      }
     ],
     "riskler": "Yüksek patlama sesi 100 ft içindeki uyuyan grupları uyandırır; kanama etkisi Construct ve Undead'e işlemez.",
@@ -26777,6 +27521,51 @@
        "bag": "yok"
       }
      ]
+    },
+    "s137": {
+     "ozellikler": [
+      {
+       "id": "o0",
+       "ad": "Nasıl kullanılır",
+       "ilkeller": [
+        {
+         "tur": "kaynak",
+         "id": "y",
+         "sayi": 1
+        },
+        {
+         "tur": "alanKurtulma",
+         "tetik": "eylem",
+         "sekil": "kure",
+         "boyFt": 10,
+         "menzilFt": 30,
+         "herkes": true,
+         "save": {
+          "yetenek": "dex",
+          "dc": 14,
+          "yari": true
+         },
+         "kaynak": {
+          "id": "y",
+          "maliyet": 1
+         },
+         "hasarlar": [
+          {
+           "zar": "3d6",
+           "hasarTuru": "piercing"
+          }
+         ],
+         "surekli": {
+          "zar": "1d4",
+          "hasarTuru": "piercing",
+          "sure": 2
+         },
+         "saldiriYerine": true
+        }
+       ],
+       "bag": "yok"
+      }
+     ]
     }
    }
   },
@@ -26802,7 +27591,7 @@
       "ad": "Nasıl kullanılır",
       "metin": "Attack eylemindeki saldırılarından birinin yerine 30 ft içinde görebildiğin bir altıgene fırlatılır. 15 ft yarıçaptaki yerdeki (uçmayan) her yaratık DC 14 STR kurtarma zarı atar; geçemezse 2d6 ezici hasarı alır, Prone olur ve bu hasardan doğan konsantrasyon kurtarma zarında dezavantaj alır (geçerse yarı hasar, düşmez).",
       "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): Attack eyleminin yerine eylemle fırlatılır (saldırılardan yalnız birinin yerine değil); alandaki herkes (dostlar dahil) kurtulur. Uçanlar da kurtulur; konsantrasyon dezavantajı hasardan sonra 1 tur."
+      "not": "TEMIZLIK-DND (kural sürümü 137): konsantrasyon dezavantajı bu hasarın kurtarmasında değil, hasardan sonra 1 tur."
      }
     ],
     "riskler": "Uçan ve süzülen hedefleri etkilemez; 15 ft içindeki dost yaratıklar da sarsıntıya yakalanır.",
@@ -26852,6 +27641,52 @@
        "bag": "yok"
       }
      ]
+    },
+    "s137": {
+     "ozellikler": [
+      {
+       "id": "o0",
+       "ad": "Nasıl kullanılır",
+       "ilkeller": [
+        {
+         "tur": "kaynak",
+         "id": "y",
+         "sayi": 1
+        },
+        {
+         "tur": "alanKurtulma",
+         "tetik": "eylem",
+         "sekil": "kure",
+         "boyFt": 15,
+         "menzilFt": 30,
+         "herkes": true,
+         "save": {
+          "yetenek": "str",
+          "dc": 14,
+          "yari": true
+         },
+         "kaynak": {
+          "id": "y",
+          "maliyet": 1
+         },
+         "hasarlar": [
+          {
+           "zar": "2d6",
+           "hasarTuru": "bludgeoning"
+          }
+         ],
+         "yereSer": true,
+         "basarisizEtki": {
+          "konsDez": true,
+          "sure": 1
+         },
+         "saldiriYerine": true,
+         "yerde": true
+        }
+       ],
+       "bag": "yok"
+      }
+     ]
     }
    }
   },
@@ -26876,8 +27711,8 @@
      {
       "ad": "Nasıl kullanılır",
       "metin": "Attack eylemindeki saldırılarından birinin yerine 30 ft içinde görebildiğin bir altıgene fırlatılır. 15 ft yarıçaptaki her yaratık DC 14 WIS kurtarma zarı atar; geçemezse 1d6 psişik hasarı alır ve 2 tur Frightened olur (kendi turunun sonunda WIS kurtarmasını yenileyebilir).",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): Attack eyleminin yerine eylemle fırlatılır (saldırılardan yalnız birinin yerine değil); alandaki herkes (dostlar dahil) kurtulur. Tur sonu tekrar kurtarması yok."
+      "durum": "calisir",
+      "not": "TEMIZLIK-DND (kural sürümü 137) ile tamamlandı."
      }
     ],
     "riskler": "Frightened bağışıklığı olan düşmanlara korku işlemez; alandaki dostlar da kurtarma zarı atar.",
@@ -26927,6 +27762,52 @@
        "bag": "yok"
       }
      ]
+    },
+    "s137": {
+     "ozellikler": [
+      {
+       "id": "o0",
+       "ad": "Nasıl kullanılır",
+       "ilkeller": [
+        {
+         "tur": "kaynak",
+         "id": "y",
+         "sayi": 1
+        },
+        {
+         "tur": "alanKurtulma",
+         "tetik": "eylem",
+         "sekil": "kure",
+         "boyFt": 15,
+         "menzilFt": 30,
+         "herkes": true,
+         "save": {
+          "yetenek": "wis",
+          "dc": 14
+         },
+         "kaynak": {
+          "id": "y",
+          "maliyet": 1
+         },
+         "hasarlar": [
+          {
+           "zar": "1d6",
+           "hasarTuru": "psychic"
+          }
+         ],
+         "durumlar": [
+          {
+           "durum": "Frightened",
+           "sure": 2
+          }
+         ],
+         "saldiriYerine": true,
+         "tekrarKurtulma": true
+        }
+       ],
+       "bag": "yok"
+      }
+     ]
     }
    }
   },
@@ -26952,7 +27833,7 @@
       "ad": "Nasıl kullanılır",
       "metin": "Attack eylemindeki saldırılarından birinin yerine 30 ft içinde görebildiğin bir altıgene fırlatılır. 10 ft yarıçapında 2 tur süren spor bulutu oluşur; buluta giren veya turuna orada başlayan her yaratık 1 tur boyunca Haste etkisi kazanır (+10 ft hız, +2 AC ve 1 ek tek saldırı/Dash/Disengage; bitişte uyuşukluk olmaz).",
       "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): bulut bırakmaz: eylemle atanın 10 ft çevresindeki dostlara (sen dahil) 1 tur Haste (+10 ft, +2 AC, ek sınırlı eylem)."
+      "not": "TEMIZLIK-DND (kural sürümü 137): bulut bırakmaz: atanın 10 ft çevresindeki dostlara (sen dahil) 1 tur Haste (+10 ft, +2 AC, ek sınırlı eylem)."
      }
     ],
     "riskler": "Bulut dost-düşman ayrımı yapmaz; bulutun içine giren düşmanlar da aynı hızlanma etkisini kazanabilir.",
@@ -26995,6 +27876,44 @@
        "bag": "yok"
       }
      ]
+    },
+    "s137": {
+     "ozellikler": [
+      {
+       "id": "o0",
+       "ad": "Nasıl kullanılır",
+       "ilkeller": [
+        {
+         "tur": "kaynak",
+         "id": "y",
+         "sayi": 1
+        },
+        {
+         "tur": "hiz",
+         "tetik": "eylem",
+         "hedef": "dostlar",
+         "yaricapFt": 10,
+         "artiFt": 10,
+         "ekEylem": true,
+         "sure": 1,
+         "kaynak": {
+          "id": "y",
+          "maliyet": 1
+         },
+         "saldiriYerine": true
+        },
+        {
+         "tur": "zarEtkisi",
+         "tetik": "eylem",
+         "hedef": "dostlar",
+         "yaricapFt": 10,
+         "acBonusu": 2,
+         "sure": 1
+        }
+       ],
+       "bag": "yok"
+      }
+     ]
     }
    }
   },
@@ -27019,8 +27938,8 @@
      {
       "ad": "Nasıl kullanılır",
       "metin": "Attack eylemindeki saldırılarından birinin yerine 30 ft içinde görebildiğin bir altıgene fırlatılır. 10 ft yarıçaptaki her yaratık DC 15 DEX kurtarma zarı atar; geçemezse 4d6 kuvvet hasarı, geçerse yarı hasar alır. Alandaki kırılabilir nesneler, kapılar ve duvar panelleri (Wall of Stone/Ice) tam hasar alır.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): Attack eyleminin yerine eylemle fırlatılır (saldırılardan yalnız birinin yerine değil); alandaki herkes (dostlar dahil) kurtulur. Nesne ve duvar panellerine hasar yok."
+      "durum": "calisir",
+      "not": "TEMIZLIK-DND (kural sürümü 137) ile tamamlandı."
      }
     ],
     "riskler": "Alandaki dostlar ve kırılması istenmeyen nesneler de patlamadan tam etkilenir; 100 ft gürültü yaratır.",
@@ -27065,6 +27984,47 @@
        "bag": "yok"
       }
      ]
+    },
+    "s137": {
+     "ozellikler": [
+      {
+       "id": "o0",
+       "ad": "Nasıl kullanılır",
+       "ilkeller": [
+        {
+         "tur": "kaynak",
+         "id": "y",
+         "sayi": 1
+        },
+        {
+         "tur": "alanKurtulma",
+         "tetik": "eylem",
+         "sekil": "kure",
+         "boyFt": 10,
+         "menzilFt": 30,
+         "herkes": true,
+         "save": {
+          "yetenek": "dex",
+          "dc": 15,
+          "yari": true
+         },
+         "kaynak": {
+          "id": "y",
+          "maliyet": 1
+         },
+         "hasarlar": [
+          {
+           "zar": "4d6",
+           "hasarTuru": "force"
+          }
+         ],
+         "saldiriYerine": true,
+         "nesneHasari": true
+        }
+       ],
+       "bag": "yok"
+      }
+     ]
     }
    }
   },
@@ -27089,8 +28049,8 @@
      {
       "ad": "Nasıl kullanılır",
       "metin": "Attack eylemindeki saldırılarından birinin yerine 30 ft içinde görebildiğin bir altıgene fırlatılır. 15 ft yarıçaptaki her düşman DC 15 WIS kurtarma zarı atar; geçemezse 2 tur boyunca sana karşı Charmed olur (senin veya dostlarının hasar vermesiyle erken biter).",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): Attack eyleminin yerine eylemle fırlatılır; yalnız düşmanlar."
+      "durum": "calisir",
+      "not": "TEMIZLIK-DND (kural sürümü 137) ile tamamlandı."
      }
     ],
     "riskler": "Charmed bağışıklığı olan yaratıklara (birçok Undead ve Construct) işlemez; alan saldırıları büyüyü anında kırar.",
@@ -27130,6 +28090,41 @@
        "bag": "yok"
       }
      ]
+    },
+    "s137": {
+     "ozellikler": [
+      {
+       "id": "o0",
+       "ad": "Nasıl kullanılır",
+       "ilkeller": [
+        {
+         "tur": "kaynak",
+         "id": "y",
+         "sayi": 1
+        },
+        {
+         "tur": "durumUygula",
+         "tetik": "eylem",
+         "hedef": "alan",
+         "menzilFt": 30,
+         "yaricapFt": 15,
+         "durum": "Charmed",
+         "save": {
+          "yetenek": "wis",
+          "dc": 15
+         },
+         "sure": 2,
+         "hasarlaBiter": true,
+         "kaynak": {
+          "id": "y",
+          "maliyet": 1
+         },
+         "saldiriYerine": true
+        }
+       ],
+       "bag": "yok"
+      }
+     ]
     }
    }
   },
@@ -27154,8 +28149,8 @@
      {
       "ad": "Nasıl kullanılır",
       "metin": "Attack eylemindeki saldırılarından birinin yerine 30 ft içinde görebildiğin bir altıgene fırlatılır. 15 ft yarıçaptaki her yaratık DC 16 DEX kurtarma zarı atar; geçemezse 6d6 ateş hasarı, geçerse yarı hasar alır. Tüm alan 2 tur boyunca alev yüzeyine dönüşür; yağ/gres/ağ yüzeyleri tutuşur, su buharlaşır ve kırılabilir nesneler tam hasar alır.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): Attack eyleminin yerine eylemle fırlatılır (saldırılardan yalnız birinin yerine değil); alandaki herkes (dostlar dahil) kurtulur. Yağ/ağ tutuşması yüzey tepkimesiyle."
+      "durum": "calisir",
+      "not": "TEMIZLIK-DND (kural sürümü 137) ile tamamlandı: yağ/gres/ağ tutuşması ve suyun buharlaşması yüzey tepkimesiyle."
      }
     ],
     "riskler": "Dostlar ve masumlar da 6d6 patlamaya maruz kalır; 120 ft gürültü yayar ve yakındaki barut fıçılarını zincirleme patlatabilir.",
@@ -27199,6 +28194,51 @@
           "yuzey": "fire",
           "sure": 2
          }
+        }
+       ],
+       "bag": "yok"
+      }
+     ]
+    },
+    "s137": {
+     "ozellikler": [
+      {
+       "id": "o0",
+       "ad": "Nasıl kullanılır",
+       "ilkeller": [
+        {
+         "tur": "kaynak",
+         "id": "y",
+         "sayi": 1
+        },
+        {
+         "tur": "alanKurtulma",
+         "tetik": "eylem",
+         "sekil": "kure",
+         "boyFt": 15,
+         "menzilFt": 30,
+         "herkes": true,
+         "save": {
+          "yetenek": "dex",
+          "dc": 16,
+          "yari": true
+         },
+         "kaynak": {
+          "id": "y",
+          "maliyet": 1
+         },
+         "hasarlar": [
+          {
+           "zar": "6d6",
+           "hasarTuru": "fire"
+          }
+         ],
+         "yuzey": {
+          "yuzey": "fire",
+          "sure": 2
+         },
+         "saldiriYerine": true,
+         "nesneHasari": true
         }
        ],
        "bag": "yok"
