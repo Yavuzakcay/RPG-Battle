@@ -1957,6 +1957,7 @@ export const en: Strings = {
       inspire: (label: string, total: number, need: number) => `${label}: you rolled ${total}, you need ${need}. Use the Inspiration die?`,
       boon: (label: string, total: number, need: number) => `${label}: you rolled ${total}, you need ${need}. Use it?`,
       giant: (label: string) => `Hit: use ${label}?`,
+      power: (label: string, item: string, left: number, cost: number) => `${item}: use ${label}? (${cost} charge${cost === 1 ? '' : 's'}; ${left} left)`,
       dive: (src: string) => `${src} is about to dive: spend your reaction and try to hold it with an Athletics check?`,
     } as Record<string, (...a: never[]) => string>,
     slot: (n: number) => `level ${n} slot`,

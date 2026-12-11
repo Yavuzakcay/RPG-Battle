@@ -2,6 +2,22 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## TEMIZLIK-DND: YAKINDA-SIFIR sonrası kalanlar, masa deneyimi önceliğiyle (2026-12-11; kural sürümü 137)
+
+- **Aşama A — oyuncu iradesi (kural sürümü 137, `src/battle/temizlikSurum.ts` `TEMIZLIK_VERSION`, `temizlikOn`):** eşyanın yük
+  harcayan, kendiliğinden çalışan gücü (isabet ek hasarı, zar değiştirme, isabet ve olay tetiğindeki ilkeller: durum, itme, yüzey,
+  iyileştirme…) artık sahibine sorulur: yeni tepki tetiği `power` (`rules/reactionChoice.ts`), karar mevcut altyapıdan
+  (`askReaction`, `NeedReaction`, oyuncu ayarı Sor / Her zaman / Asla; varsayılan Sor). Soru isabetten sonra, hasar zarından önce
+  (Divine Smite gibi); "kullanma" denince yük harcanmaz, bağlı ilkeller (`bagli`) de çalışmaz. Tepki hakkı harcanmaz. Öneri "kullan":
+  kancasız Rng (simülasyon, testler), yapay zekâ ve düşman ayarı eski davranışla aynı, bu yüzden sim imzası 137'de de değişmez.
+  Seçimli güçlerin düğmeleri aynen. 136 ve altı soru yok (eski kayıt/replay aynen). Kayıt sürümü değişmedi (karar olaylarda: yük
+  harcandı ya da harcanmadı).
+  - **Yorumlar:** sorulmayan tetikler pasif, savaş başı, tur başı/sonu ve "saldırmadan tur sonu" (zamanlama, karar değil); ölümden
+    dönme koruması (`olumdenDon`) zaten süren etki olarak hazır bekler, sorulmaz; tepkiyle çalışan ilkel (`tepkiyle`) eskisi gibi
+    tepki sorusuyla, ikinci kez sorulmaz; yalnız eşya özellikleri (`esya:` anahtarı), dış paket alt sınıflarının yüklü özellikleri
+    aynen (paketin yazarının kuralı); zarları zaten en yüksek olan "maks" zar değiştirme sorulmaz (kazancı yok).
+  - Testler `src/battle/temizlikA.test.ts`, istem metni `src/ui/reaction.test.ts`.
+
 ## YAKINDA-SIFIR: göstermelik özellik kalmayacak (2026-12-10; kural sürümü 136, kayıt sürümü 39)
 
 - **Ölçüt:** `src/data/gostermelik.ts` (envanter `npx vite-node scripts/yakinda-envanter.ts` → `harita/belgeler/YAKINDA-ENVANTER.md`).

@@ -44,7 +44,7 @@ import { isIncapacitated } from '../../rules/conditions';
 import { abilityModifier, type Ability } from '../../rules/abilities';
 import { rollDice, rollDie, rollTag, type Rng } from '../../rules/dice';
 import { distance, isInside, type Offset } from '../../rules/hex';
-import { getMonster, type Monster, type MonsterAttack } from '../../data';
+import { getMonster, items as allItems, type Monster, type MonsterAttack } from '../../data';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant, Command, ExtraDamage, SummonInfo, UsableFeature } from '../types';
 import {
   alive, amount, canPay, costOf, dcOf, dugmeNeeds, dugmeOf, effId, flatNum, formId, formul, kosulOk, markId, passiveBody, resKey, tetikOf,
@@ -64,6 +64,7 @@ import { mountRuleOf } from '../riderCore';
 import { lateSummonEvents } from '../monsterSetup';
 import { olayTaramasi, olayTuruOf, olayUygun, type Olay136 } from './p136';
 import { yakindaOn } from '../yakindaSurum';
+import { temizlikOn } from '../temizlikSurum';
 
 export { paketHex, paketTargeted, withPaket } from './core';
 
@@ -937,6 +938,8 @@ function autoEvents(state: BattleState, actorId: string, tetik: string, rng: Rng
       if (!askReactionSafe(rng, a, { attacker: hit ?? a, label: ro.name, total: 0, ac: 0, damage: 0 }, ro)) return;
       pre.push(reactionUsed(a, ro, 'ally', hit?.id));
     }
+    // Görev TEMIZLIK-DND (137+): tepkiyle sorulmamış, yük harcayan güç sahibine sorulur.
+    if (!pre.length && !bagli && !powerOk(cur, a, feat, p, i, costOf(a, p), tetik, rng, hit?.id)) return;
     const base = pre.length ? applyEvents(cur, pre) : cur;
     const r = runPrim(base, { actor: base.combatants[actorId] as Combatant, feat, p, i, rng, hit: hit ? base.combatants[hit.id] ?? hit : undefined, manual: false, ...(opt.dealt ? { dealt: opt.dealt } : {}), ...(opt.olay ? { olay: opt.olay } : {}), ...(opt.nat20 ? { nat20: true } : {}) });
     if (typeof r === 'string' || !r.length) return;
@@ -975,6 +978,8 @@ registerHitHook((state, actor, target, ctx, rng) => {
     const bagli = v136 && p.bagli === true;
     if (bagli && !fired.has(feat.key)) return;
     if (!okKind || !kosulOk(state, actor, p, target, ctx.advantage, ctx.critical) || (!bagli && !canPay(actor, p)) || (p.turdaBir && usedThisTurn(state, actor, feat.key, i))) return;
+    // Görev TEMIZLIK-DND (137+): yük harcayan güç isabetten sonra, hasar zarından önce sorulur.
+    if (!bagli && !powerOk(state, actor, feat, p, i, costOf(actor, p), 'isabet', rng, target.id)) return;
     const roll = rollDice(formul(p.zar, actor), rollTag(rng, { kind: 'damage', by: actor.id }), ctx.critical);
     const type = val<string>(p, 'hasarTuru') === 'silah' ? ctx.weaponType : val<string>(p, 'hasarTuru');
     // P10 (sürüm 39+): yan hedef: vurulana bitişik başka bir düşmana (yoksa vurulana).
@@ -1019,6 +1024,9 @@ function diceChange(state: BattleState, actor: Combatant, target: Combatant, fea
   const rolls = ctx.rolls ?? [];
   if (!sides || !rolls.length) return null;
   const mode = p.mod as string;
+  // Görev TEMIZLIK-DND (137+): yük harcayan güç sorulur (zarlar zaten en yüksekse sorulmaz: kazancı yok).
+  if (mode === 'maks' && rolls.every((r) => r >= sides)) return null;
+  if (!powerOk(state, actor, feat, p, i, costOf(actor, p), 'isabet', rng, target.id)) return null;
   const tag = rollTag(rng, { kind: 'damage', by: actor.id });
   let plus = 0;
   const extraRolls: number[] = [];
@@ -1262,6 +1270,25 @@ registerAllyHit((state, hit, rng) => {
 function askReactionSafe(rng: Rng, g: Combatant, hit: { attacker: Combatant; label: string; total: number; ac: number; damage: number }, opt: { id: string; name: string }): boolean {
   return askReaction(rng, { reactorId: g.id, trigger: 'ally', sourceId: hit.attacker.id, info: { label: hit.label, total: hit.total, ac: hit.ac, damage: hit.damage },
     options: [opt], suggested: { option: opt.id } })?.option === opt.id;
+}
+
+/** Görev TEMIZLIK-DND (137+): sorulmayan tetikler (pasif, savaş başı, tur başı/sonu: kendiliğinden işleyen zamanlama). */
+const POWER_ASKLESS = new Set(['pasif', 'savasBasi', 'turBasi', 'turSonu', 'saldirmadanTurSonu']);
+
+/**
+ * Görev TEMIZLIK-DND (137+): eşyanın kendiliğinden çalışan, yük harcayan gücü (isabet ve olay tetikleri) sahibine
+ * sorulur (D&D'de oyuncu vuruştan sonra karar verir; Divine Smite gibi). Tepki harcanmaz. Öneri "kullan": kancasız Rng
+ * (simülasyon, testler), yapay zekâ ve "Her zaman" eski davranışla aynı. Bedelsiz, `bagli` ya da eşya dışı ilkel sorulmaz.
+ */
+function powerOk(state: BattleState, a: Combatant, feat: PaketOzellik, p: Ilkel, i: number, k: { id: string; cost: number } | null, tetik: string, rng: Rng, sourceId?: string): boolean {
+  if (!k || !temizlikOn(state) || !feat.key.startsWith('esya:') || POWER_ASKLESS.has(tetik)) return true;
+  const id = usedKey(feat.key, i);
+  const name = (p.ad as string | undefined) ?? feat.ad;
+  const itemId = feat.key.slice('esya:'.length).split('/')[0] ?? '';
+  const item = allItems.find((x) => x.id === itemId)?.name ?? itemId;
+  return askReaction(rng, { reactorId: a.id, trigger: 'power', sourceId: sourceId ?? a.id,
+    info: { label: name, item, left: a.resources[k.id] ?? 0, cost: k.cost },
+    options: [{ id, name }], suggested: { option: id } })?.option === id;
 }
 
 // ------------------------------------------------------------------ yapay zekâ
