@@ -1664,7 +1664,8 @@
       "senaryo": "col",
       "seviye": 20,
       "normal": {
-        "ancient-gold-dragon": 1
+        "ancient-gold-dragon": 1,
+        "gold-dragon-wyrmling": 1
       },
       "kolay": {
         "ancient-gold-dragon": 1

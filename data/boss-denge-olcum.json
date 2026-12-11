@@ -470,9 +470,9 @@
   },
   "ancient-gold-dragon": {
    "normal": {
-    "yuzde": 30,
+    "yuzde": 38,
     "tohum": 100,
-    "imza": "col|20|{\"ancient-gold-dragon\":1}|null|",
+    "imza": "col|20|{\"ancient-gold-dragon\":1,\"gold-dragon-wyrmling\":1}|null|",
     "tarih": "2026-12-11"
    },
    "kolay": {
