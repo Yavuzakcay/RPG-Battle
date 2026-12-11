@@ -28,6 +28,14 @@ export const BUILDS: Record<'A' | 'B', Record<12 | 20, HardalSplit>> = {
 };
 
 /**
+ * Görev YOLDAS-KARAR (kullanıcı kararı 2026-12-11): Hardal partiye 10. seviyede Cleric 8 / Barbarian 2 (Cleric ilk sınıf,
+ * Demirci Manastırı; Barbarian 2'de alt sınıf yok) olarak katılır; sonraki seviyelerin hepsi Barbarian (Barbarian 3'te Kutsal
+ * Hiddet Yolu), 20'de build A ile aynı kâğıt (Barbarian 12 / Cleric 8). Seviye yuvaları katılış kâğıdının yuvalarıyla aynı başlar.
+ */
+export const KATILIS_SEVIYESI = 10;
+export const KATILIS: HardalSplit = { id: 'C8-B2', barbarian: 2, cleric: 8 };
+
+/**
  * Katalogdaki silah: tek elli (kalkanla) ve bütün güçleri "çalışır" olan efsanevi adaylardan Sacred Yataghan (uzun kılıç tabanı,
  * +3, ışıltı hasarı, Fiend/Undead'e +2d10, günde bir 6d8 Nur Patlaması); `HARDAL_SILAH` ile Under Flame ölçülür.
  */

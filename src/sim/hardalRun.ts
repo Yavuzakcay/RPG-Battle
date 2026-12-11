@@ -130,18 +130,20 @@ if (argv.includes('--incele')) {
   process.exit(0);
 }
 
-// `--fikstur`: önerilen build'i (20. seviye + 11. seviye ara durağı) `tests/fixtures/hardal.json`'a yazar.
+// `--fikstur`: önerilen build'i (20. seviye + YOLDAS-KARAR katılış kâğıdı, 10. seviye Cleric 8 / Barbarian 2)
+// `tests/fixtures/hardal.json`'a yazar.
 if (argv.includes('--fikstur')) {
   const { writeFileSync } = await import('node:fs');
-  const { hardalSaved, splitLabel } = await import('./hardalBuilds');
+  const { hardalSaved, splitLabel, KATILIS, KATILIS_SEVIYESI } = await import('./hardalBuilds');
   const b = BUILDS[splitId as 'A' | 'B'];
   const o = { kit, lineage, defense, silah };
   const k20 = { ...hardalSaved(hardalSheet(b[20], o)), surum: 4 };
-  const k12 = { ...hardalSaved(hardalSheet(b[12], o)), surum: 4 };
+  const kKatilis = { ...hardalSaved(hardalSheet(KATILIS, o)), surum: 4 };
   writeFileSync('tests/fixtures/hardal.json', JSON.stringify({
-    _aciklama: `Görev HARDAL-BUILD: önerilen build ${splitId} (${splitLabel(b[20])}; Human/Khadyrga, orta zırh + kalkan, ${silah ?? 'katalogsuz'} uzun kılıca bağlı). Üreten: npx vite-node src/sim/hardalRun.ts -- --fikstur --build ${splitId}. Ölçüm harita/belgeler/HARDAL-BUILD.md; test src/sim/hardal.test.ts.`,
+    _aciklama: `Görev HARDAL-BUILD + YOLDAS-KARAR: build ${splitId} (${splitLabel(b[20])}; Human/Khadyrga, orta zırh + kalkan, ${silah ?? 'katalogsuz'} uzun kılıca bağlı). Partiye ${KATILIS_SEVIYESI}. seviyede ${splitLabel(KATILIS)} (Cleric ilk sınıf) olarak katılır, sonraki seviyeler yalnız Barbarian. Üreten: npx vite-node src/sim/hardalRun.ts -- --fikstur --build ${splitId}. Ölçüm harita/belgeler/HARDAL-BUILD.md; test src/sim/hardal.test.ts.`,
+    katilisSeviyesi: KATILIS_SEVIYESI,
     karakter: k20,
-    yol: [{ seviye: 12, etiket: splitLabel(b[12]), karakter: k12 }],
+    yol: [{ seviye: KATILIS_SEVIYESI, etiket: splitLabel(KATILIS), katilis: true, karakter: kKatilis }],
   }, null, 2) + '\n');
   console.log('yazıldı: tests/fixtures/hardal.json');
   process.exit(0);

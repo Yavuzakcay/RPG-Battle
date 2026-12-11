@@ -1,6 +1,7 @@
 {
- "secilen": "A",
- "not": "Görev ARIF-BUILD: Arif Hitabet (Gnome / Forest, Soytarı). Seçilen bölünme A (Bard 20 Hatip Koleji; 11. seviyede Bard 11). adaylar: altı bölünmenin 11. ve 20. seviye kâğıtları (npx vite-node scripts/arif-build.ts); ölçüm ve gerekçe harita/belgeler/ARIF-BUILD.md.",
+ "secilen": "E",
+ "katilisSeviyesi": 20,
+ "not": "Görev ARIF-BUILD + YOLDAS-KARAR: Arif Hitabet (Gnome / Forest, Soytarı). Seçilen bölünme E (kullanıcı kararı 2026-12-11; 20. seviyede Rogue 17 Taktisyen / Bard 3 Hatip Koleji, ilk sınıf Rogue; 11. seviye kâğıdı Rogue 9 / Bard 2 yalnız ölçüm). Arif partiye 20. seviyede katılır (katilisSeviyesi). adaylar: altı bölünmenin 11. ve 20. seviye kâğıtları (npx vite-node scripts/arif-build.ts); ölçüm ve gerekçe harita/belgeler/ARIF-BUILD.md.",
  "adaylar": {
   "A": {
    "ad": "Bard 20 (Hatip)",

@@ -213,6 +213,9 @@ Ağır Tahrik hiçbirinde yok.
 
 ## 5. Seçim ve gerekçe
 
+> **YOLDAS-KARAR (kullanıcı kararı, 2026-12-11):** oyundaki seçim **E** (Rogue 17 Taktisyen / Bard 3 Hatip Koleji), Arif
+> partiye 20. seviyede katılır (`tests/fixtures/arif.json` `secilen`, `katilisSeviyesi`). Aşağıdaki gerekçe ölçümün önerisidir (A).
+
 **A: Bard 20 (Hatip Koleji); 11. seviyede Bard 11.**
 
 1. **Birleşik puanda birinci (0,80; ikinci C 0,72).**
