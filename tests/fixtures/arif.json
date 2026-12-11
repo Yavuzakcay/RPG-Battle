@@ -1,0 +1,1425 @@
+{
+ "secilen": "A",
+ "not": "Görev ARIF-BUILD: Arif Hitabet (Gnome / Forest, Soytarı). Seçilen bölünme A (Bard 20 Hatip Koleji; 11. seviyede Bard 11). adaylar: altı bölünmenin 11. ve 20. seviye kâğıtları (npx vite-node scripts/arif-build.ts); ölçüm ve gerekçe harita/belgeler/ARIF-BUILD.md.",
+ "adaylar": {
+  "A": {
+   "ad": "Bard 20 (Hatip)",
+   "levels": {
+    "11": {
+     "name": "Arif Hitabet",
+     "raceId": "gnome",
+     "lineageId": "forest-gnome",
+     "gender": "erkek",
+     "classId": "bard",
+     "level": 11,
+     "subclassId": "hatip-koleji",
+     "baseScores": {
+      "str": 8,
+      "dex": 14,
+      "con": 13,
+      "int": 10,
+      "wis": 12,
+      "cha": 15
+     },
+     "backgroundId": "gezgin-ozan",
+     "backgroundBonuses": {
+      "cha": 2,
+      "dex": 1
+     },
+     "magicInitiate": {
+      "wizard": {
+       "cantrips": [
+        "Fire Bolt",
+        "Ray of Frost"
+       ],
+       "spell": "Shield",
+       "ability": "cha"
+      }
+     },
+     "armorName": "Studded Leather Armor",
+     "shield": false,
+     "itemNames": [],
+     "weapons": [
+      {
+       "name": "Dagger"
+      },
+      {
+       "name": "Shortbow"
+      }
+     ],
+     "weaponMasteries": [],
+     "skills": [
+      "performance",
+      "deception",
+      "persuasion",
+      "intimidation",
+      "perception"
+     ],
+     "expertise": [
+      "persuasion",
+      "deception",
+      "perception",
+      "intimidation"
+     ],
+     "advancements": [
+      {
+       "level": 4,
+       "featId": "ability-score-improvement",
+       "abilities": {
+        "cha": 2
+       }
+      },
+      {
+       "level": 8,
+       "featId": "ability-score-improvement",
+       "abilities": {
+        "cha": 1,
+        "dex": 1
+       }
+      }
+     ],
+     "spellNames": [
+      "Vicious Mockery",
+      "Starry Wisp",
+      "True Strike",
+      "Dancing Lights",
+      "Hypnotic Pattern",
+      "Command",
+      "Hold Person",
+      "Healing Word",
+      "Dominate Person",
+      "Hold Monster",
+      "Mass Suggestion",
+      "Irresistible Dance",
+      "Confusion",
+      "Fear",
+      "Slow",
+      "Compulsion",
+      "Charm Monster",
+      "Phantasmal Killer",
+      "Suggestion",
+      "Charm Person"
+     ]
+    },
+    "20": {
+     "name": "Arif Hitabet",
+     "raceId": "gnome",
+     "lineageId": "forest-gnome",
+     "gender": "erkek",
+     "classId": "bard",
+     "level": 20,
+     "subclassId": "hatip-koleji",
+     "baseScores": {
+      "str": 8,
+      "dex": 14,
+      "con": 13,
+      "int": 10,
+      "wis": 12,
+      "cha": 15
+     },
+     "backgroundId": "gezgin-ozan",
+     "backgroundBonuses": {
+      "cha": 2,
+      "dex": 1
+     },
+     "magicInitiate": {
+      "wizard": {
+       "cantrips": [
+        "Fire Bolt",
+        "Ray of Frost"
+       ],
+       "spell": "Shield",
+       "ability": "cha"
+      }
+     },
+     "armorName": "Studded Leather Armor",
+     "shield": false,
+     "itemNames": [],
+     "weapons": [
+      {
+       "name": "Dagger"
+      },
+      {
+       "name": "Shortbow"
+      }
+     ],
+     "weaponMasteries": [],
+     "skills": [
+      "performance",
+      "deception",
+      "persuasion",
+      "intimidation",
+      "perception"
+     ],
+     "expertise": [
+      "persuasion",
+      "deception",
+      "perception",
+      "intimidation"
+     ],
+     "advancements": [
+      {
+       "level": 4,
+       "featId": "ability-score-improvement",
+       "abilities": {
+        "cha": 2
+       }
+      },
+      {
+       "level": 8,
+       "featId": "ability-score-improvement",
+       "abilities": {
+        "cha": 1,
+        "dex": 1
+       }
+      },
+      {
+       "level": 12,
+       "featId": "ability-score-improvement",
+       "abilities": {
+        "dex": 2
+       }
+      },
+      {
+       "level": 16,
+       "featId": "ability-score-improvement",
+       "abilities": {
+        "dex": 2
+       }
+      },
+      {
+       "level": 19,
+       "featId": "boon-of-fate",
+       "abilities": {
+        "cha": 1
+       }
+      }
+     ],
+     "spellNames": [
+      "Vicious Mockery",
+      "Starry Wisp",
+      "True Strike",
+      "Dancing Lights",
+      "Hypnotic Pattern",
+      "Command",
+      "Hold Person",
+      "Healing Word",
+      "Dominate Person",
+      "Hold Monster",
+      "Dominate Monster",
+      "Power Word Stun",
+      "Mass Suggestion",
+      "Irresistible Dance",
+      "Confusion",
+      "Fear",
+      "Slow",
+      "Forcecage",
+      "Compulsion",
+      "Charm Monster",
+      "Phantasmal Killer",
+      "Suggestion",
+      "Charm Person",
+      "Hideous Laughter",
+      "Dissonant Whispers",
+      "Counterspell"
+     ]
+    }
+   }
+  },
+  "B": {
+   "ad": "Bard 14 / Rogue 6",
+   "levels": {
+    "11": {
+     "name": "Arif Hitabet",
+     "raceId": "gnome",
+     "lineageId": "forest-gnome",
+     "gender": "erkek",
+     "classId": "bard",
+     "level": 11,
+     "baseScores": {
+      "str": 8,
+      "dex": 14,
+      "con": 13,
+      "int": 10,
+      "wis": 12,
+      "cha": 15
+     },
+     "backgroundId": "gezgin-ozan",
+     "backgroundBonuses": {
+      "cha": 2,
+      "dex": 1
+     },
+     "magicInitiate": {
+      "wizard": {
+       "cantrips": [
+        "Fire Bolt",
+        "Ray of Frost"
+       ],
+       "spell": "Shield",
+       "ability": "cha"
+      }
+     },
+     "armorName": "Studded Leather Armor",
+     "shield": false,
+     "itemNames": [],
+     "weapons": [
+      {
+       "name": "Dagger"
+      },
+      {
+       "name": "Shortbow"
+      }
+     ],
+     "weaponMasteries": [
+      "dagger",
+      "shortbow"
+     ],
+     "skills": [
+      "performance",
+      "deception",
+      "persuasion",
+      "intimidation",
+      "perception",
+      "stealth"
+     ],
+     "expertise": [
+      "persuasion",
+      "deception",
+      "perception",
+      "stealth"
+     ],
+     "advancements": [
+      {
+       "level": 4,
+       "featId": "ability-score-improvement",
+       "abilities": {
+        "cha": 2
+       },
+       "classId": "bard"
+      },
+      {
+       "level": 8,
+       "featId": "ability-score-improvement",
+       "abilities": {
+        "cha": 1,
+        "dex": 1
+       },
+       "classId": "bard"
+      }
+     ],
+     "spellNames": [
+      "Vicious Mockery",
+      "Starry Wisp",
+      "True Strike",
+      "Hypnotic Pattern",
+      "Command",
+      "Hold Person",
+      "Healing Word",
+      "Confusion",
+      "Fear",
+      "Slow",
+      "Compulsion",
+      "Charm Monster",
+      "Phantasmal Killer",
+      "Suggestion",
+      "Charm Person"
+     ],
+     "subclassId": "hatip-koleji",
+     "classes": [
+      {
+       "classId": "bard",
+       "level": 8,
+       "subclassId": "hatip-koleji"
+      },
+      {
+       "classId": "rogue",
+       "level": 3,
+       "subclassId": "taktisyen",
+       "ekBeceri": "stealth"
+      }
+     ]
+    },
+    "20": {
+     "name": "Arif Hitabet",
+     "raceId": "gnome",
+     "lineageId": "forest-gnome",
+     "gender": "erkek",
+     "classId": "bard",
+     "level": 20,
+     "baseScores": {
+      "str": 8,
+      "dex": 14,
+      "con": 13,
+      "int": 10,
+      "wis": 12,
+      "cha": 15
+     },
+     "backgroundId": "gezgin-ozan",
+     "backgroundBonuses": {
+      "cha": 2,
+      "dex": 1
+     },
+     "magicInitiate": {
+      "wizard": {
+       "cantrips": [
+        "Fire Bolt",
+        "Ray of Frost"
+       ],
+       "spell": "Shield",
+       "ability": "cha"
+      }
+     },
+     "armorName": "Studded Leather Armor",
+     "shield": false,
+     "itemNames": [],
+     "weapons": [
+      {
+       "name": "Dagger"
+      },
+      {
+       "name": "Shortbow"
+      }
+     ],
+     "weaponMasteries": [
+      "dagger",
+      "shortbow"
+     ],
+     "skills": [
+      "performance",
+      "deception",
+      "persuasion",
+      "intimidation",
+      "perception",
+      "stealth"
+     ],
+     "expertise": [
+      "persuasion",
+      "deception",
+      "perception",
+      "stealth",
+      "intimidation",
+      "performance"
+     ],
+     "advancements": [
+      {
+       "level": 4,
+       "featId": "ability-score-improvement",
+       "abilities": {
+        "cha": 2
+       },
+       "classId": "bard"
+      },
+      {
+       "level": 8,
+       "featId": "ability-score-improvement",
+       "abilities": {
+        "cha": 1,
+        "dex": 1
+       },
+       "classId": "bard"
+      },
+      {
+       "level": 12,
+       "featId": "ability-score-improvement",
+       "abilities": {
+        "dex": 2
+       },
+       "classId": "bard"
+      },
+      {
+       "level": 4,
+       "featId": "ability-score-improvement",
+       "abilities": {
+        "dex": 2
+       },
+       "classId": "rogue"
+      }
+     ],
+     "spellNames": [
+      "Vicious Mockery",
+      "Starry Wisp",
+      "True Strike",
+      "Dancing Lights",
+      "Hypnotic Pattern",
+      "Command",
+      "Hold Person",
+      "Healing Word",
+      "Dominate Person",
+      "Hold Monster",
+      "Mass Suggestion",
+      "Irresistible Dance",
+      "Confusion",
+      "Fear",
+      "Slow",
+      "Forcecage",
+      "Compulsion",
+      "Charm Monster",
+      "Phantasmal Killer",
+      "Suggestion",
+      "Charm Person"
+     ],
+     "subclassId": "hatip-koleji",
+     "classes": [
+      {
+       "classId": "bard",
+       "level": 14,
+       "subclassId": "hatip-koleji"
+      },
+      {
+       "classId": "rogue",
+       "level": 6,
+       "subclassId": "taktisyen",
+       "ekBeceri": "stealth"
+      }
+     ]
+    }
+   }
+  },
+  "C": {
+   "ad": "Bard 11 / Rogue 9",
+   "levels": {
+    "11": {
+     "name": "Arif Hitabet",
+     "raceId": "gnome",
+     "lineageId": "forest-gnome",
+     "gender": "erkek",
+     "classId": "bard",
+     "level": 11,
+     "baseScores": {
+      "str": 8,
+      "dex": 14,
+      "con": 13,
+      "int": 10,
+      "wis": 12,
+      "cha": 15
+     },
+     "backgroundId": "gezgin-ozan",
+     "backgroundBonuses": {
+      "cha": 2,
+      "dex": 1
+     },
+     "magicInitiate": {
+      "wizard": {
+       "cantrips": [
+        "Fire Bolt",
+        "Ray of Frost"
+       ],
+       "spell": "Shield",
+       "ability": "cha"
+      }
+     },
+     "armorName": "Studded Leather Armor",
+     "shield": false,
+     "itemNames": [],
+     "weapons": [
+      {
+       "name": "Dagger"
+      },
+      {
+       "name": "Shortbow"
+      }
+     ],
+     "weaponMasteries": [
+      "dagger",
+      "shortbow"
+     ],
+     "skills": [
+      "performance",
+      "deception",
+      "persuasion",
+      "intimidation",
+      "perception",
+      "stealth"
+     ],
+     "expertise": [
+      "persuasion",
+      "deception",
+      "perception",
+      "stealth"
+     ],
+     "advancements": [
+      {
+       "level": 4,
+       "featId": "ability-score-improvement",
+       "abilities": {
+        "cha": 2
+       },
+       "classId": "bard"
+      },
+      {
+       "level": 4,
+       "featId": "ability-score-improvement",
+       "abilities": {
+        "cha": 1,
+        "dex": 1
+       },
+       "classId": "rogue"
+      }
+     ],
+     "spellNames": [
+      "Vicious Mockery",
+      "Starry Wisp",
+      "True Strike",
+      "Hypnotic Pattern",
+      "Command",
+      "Hold Person",
+      "Healing Word",
+      "Fear",
+      "Slow",
+      "Suggestion",
+      "Charm Person",
+      "Hideous Laughter",
+      "Dissonant Whispers"
+     ],
+     "subclassId": "hatip-koleji",
+     "classes": [
+      {
+       "classId": "bard",
+       "level": 6,
+       "subclassId": "hatip-koleji"
+      },
+      {
+       "classId": "rogue",
+       "level": 5,
+       "subclassId": "taktisyen",
+       "ekBeceri": "stealth"
+      }
+     ]
+    },
+    "20": {
+     "name": "Arif Hitabet",
+     "raceId": "gnome",
+     "lineageId": "forest-gnome",
+     "gender": "erkek",
+     "classId": "bard",
+     "level": 20,
+     "baseScores": {
+      "str": 8,
+      "dex": 14,
+      "con": 13,
+      "int": 10,
+      "wis": 12,
+      "cha": 15
+     },
+     "backgroundId": "gezgin-ozan",
+     "backgroundBonuses": {
+      "cha": 2,
+      "dex": 1
+     },
+     "magicInitiate": {
+      "wizard": {
+       "cantrips": [
+        "Fire Bolt",
+        "Ray of Frost"
+       ],
+       "spell": "Shield",
+       "ability": "cha"
+      }
+     },
+     "armorName": "Studded Leather Armor",
+     "shield": false,
+     "itemNames": [],
+     "weapons": [
+      {
+       "name": "Dagger"
+      },
+      {
+       "name": "Shortbow"
+      }
+     ],
+     "weaponMasteries": [
+      "dagger",
+      "shortbow"
+     ],
+     "skills": [
+      "performance",
+      "deception",
+      "persuasion",
+      "intimidation",
+      "perception",
+      "stealth"
+     ],
+     "expertise": [
+      "persuasion",
+      "deception",
+      "perception",
+      "stealth",
+      "intimidation",
+      "performance"
+     ],
+     "advancements": [
+      {
+       "level": 4,
+       "featId": "ability-score-improvement",
+       "abilities": {
+        "cha": 2
+       },
+       "classId": "bard"
+      },
+      {
+       "level": 8,
+       "featId": "ability-score-improvement",
+       "abilities": {
+        "cha": 1,
+        "dex": 1
+       },
+       "classId": "bard"
+      },
+      {
+       "level": 4,
+       "featId": "ability-score-improvement",
+       "abilities": {
+        "dex": 2
+       },
+       "classId": "rogue"
+      },
+      {
+       "level": 8,
+       "featId": "ability-score-improvement",
+       "abilities": {
+        "dex": 2
+       },
+       "classId": "rogue"
+      }
+     ],
+     "spellNames": [
+      "Vicious Mockery",
+      "Starry Wisp",
+      "True Strike",
+      "Dancing Lights",
+      "Hypnotic Pattern",
+      "Command",
+      "Hold Person",
+      "Healing Word",
+      "Dominate Person",
+      "Hold Monster",
+      "Mass Suggestion",
+      "Irresistible Dance",
+      "Confusion",
+      "Fear",
+      "Slow",
+      "Compulsion",
+      "Charm Monster",
+      "Phantasmal Killer",
+      "Suggestion",
+      "Charm Person"
+     ],
+     "subclassId": "hatip-koleji",
+     "classes": [
+      {
+       "classId": "bard",
+       "level": 11,
+       "subclassId": "hatip-koleji"
+      },
+      {
+       "classId": "rogue",
+       "level": 9,
+       "subclassId": "taktisyen",
+       "ekBeceri": "stealth"
+      }
+     ]
+    }
+   }
+  },
+  "D": {
+   "ad": "Rogue 14 / Bard 6",
+   "levels": {
+    "11": {
+     "name": "Arif Hitabet",
+     "raceId": "gnome",
+     "lineageId": "forest-gnome",
+     "gender": "erkek",
+     "classId": "rogue",
+     "level": 11,
+     "baseScores": {
+      "str": 8,
+      "dex": 15,
+      "con": 13,
+      "int": 10,
+      "wis": 12,
+      "cha": 14
+     },
+     "backgroundId": "gezgin-ozan",
+     "backgroundBonuses": {
+      "dex": 2,
+      "cha": 1
+     },
+     "magicInitiate": {
+      "wizard": {
+       "cantrips": [
+        "Fire Bolt",
+        "Ray of Frost"
+       ],
+       "spell": "Shield",
+       "ability": "cha"
+      }
+     },
+     "armorName": "Studded Leather Armor",
+     "shield": false,
+     "itemNames": [],
+     "weapons": [
+      {
+       "name": "Rapier"
+      },
+      {
+       "name": "Shortbow"
+      }
+     ],
+     "weaponMasteries": [
+      "rapier",
+      "shortbow"
+     ],
+     "skills": [
+      "performance",
+      "deception",
+      "persuasion",
+      "stealth",
+      "perception",
+      "insight",
+      "intimidation"
+     ],
+     "expertise": [
+      "persuasion",
+      "deception",
+      "perception",
+      "stealth",
+      "intimidation",
+      "performance"
+     ],
+     "advancements": [
+      {
+       "level": 4,
+       "featId": "ability-score-improvement",
+       "abilities": {
+        "dex": 2
+       },
+       "classId": "rogue"
+      },
+      {
+       "level": 8,
+       "featId": "ability-score-improvement",
+       "abilities": {
+        "dex": 1,
+        "cha": 1
+       },
+       "classId": "rogue"
+      }
+     ],
+     "spellNames": [
+      "Vicious Mockery",
+      "Starry Wisp",
+      "Command",
+      "Hold Person",
+      "Healing Word",
+      "Suggestion",
+      "Charm Person",
+      "Hideous Laughter"
+     ],
+     "subclassId": "taktisyen",
+     "classes": [
+      {
+       "classId": "rogue",
+       "level": 8,
+       "subclassId": "taktisyen"
+      },
+      {
+       "classId": "bard",
+       "level": 3,
+       "subclassId": "hatip-koleji",
+       "ekBeceri": "intimidation"
+      }
+     ]
+    },
+    "20": {
+     "name": "Arif Hitabet",
+     "raceId": "gnome",
+     "lineageId": "forest-gnome",
+     "gender": "erkek",
+     "classId": "rogue",
+     "level": 20,
+     "baseScores": {
+      "str": 8,
+      "dex": 15,
+      "con": 13,
+      "int": 10,
+      "wis": 12,
+      "cha": 14
+     },
+     "backgroundId": "gezgin-ozan",
+     "backgroundBonuses": {
+      "dex": 2,
+      "cha": 1
+     },
+     "magicInitiate": {
+      "wizard": {
+       "cantrips": [
+        "Fire Bolt",
+        "Ray of Frost"
+       ],
+       "spell": "Shield",
+       "ability": "cha"
+      }
+     },
+     "armorName": "Studded Leather Armor",
+     "shield": false,
+     "itemNames": [],
+     "weapons": [
+      {
+       "name": "Rapier"
+      },
+      {
+       "name": "Shortbow"
+      }
+     ],
+     "weaponMasteries": [
+      "rapier",
+      "shortbow"
+     ],
+     "skills": [
+      "performance",
+      "deception",
+      "persuasion",
+      "stealth",
+      "perception",
+      "insight",
+      "intimidation"
+     ],
+     "expertise": [
+      "persuasion",
+      "deception",
+      "perception",
+      "stealth",
+      "intimidation",
+      "performance"
+     ],
+     "advancements": [
+      {
+       "level": 4,
+       "featId": "ability-score-improvement",
+       "abilities": {
+        "dex": 2
+       },
+       "classId": "rogue"
+      },
+      {
+       "level": 8,
+       "featId": "ability-score-improvement",
+       "abilities": {
+        "dex": 1,
+        "cha": 1
+       },
+       "classId": "rogue"
+      },
+      {
+       "level": 10,
+       "featId": "ability-score-improvement",
+       "abilities": {
+        "cha": 2
+       },
+       "classId": "rogue"
+      },
+      {
+       "level": 12,
+       "featId": "ability-score-improvement",
+       "abilities": {
+        "cha": 2
+       },
+       "classId": "rogue"
+      },
+      {
+       "level": 4,
+       "featId": "ability-score-improvement",
+       "abilities": {
+        "con": 2
+       },
+       "classId": "bard"
+      }
+     ],
+     "spellNames": [
+      "Vicious Mockery",
+      "Starry Wisp",
+      "True Strike",
+      "Hypnotic Pattern",
+      "Command",
+      "Hold Person",
+      "Healing Word",
+      "Fear",
+      "Slow",
+      "Suggestion",
+      "Charm Person",
+      "Hideous Laughter",
+      "Dissonant Whispers"
+     ],
+     "subclassId": "taktisyen",
+     "classes": [
+      {
+       "classId": "rogue",
+       "level": 14,
+       "subclassId": "taktisyen"
+      },
+      {
+       "classId": "bard",
+       "level": 6,
+       "subclassId": "hatip-koleji",
+       "ekBeceri": "intimidation"
+      }
+     ]
+    }
+   }
+  },
+  "E": {
+   "ad": "Rogue 17 / Bard 3",
+   "levels": {
+    "11": {
+     "name": "Arif Hitabet",
+     "raceId": "gnome",
+     "lineageId": "forest-gnome",
+     "gender": "erkek",
+     "classId": "rogue",
+     "level": 11,
+     "baseScores": {
+      "str": 8,
+      "dex": 15,
+      "con": 13,
+      "int": 10,
+      "wis": 12,
+      "cha": 14
+     },
+     "backgroundId": "gezgin-ozan",
+     "backgroundBonuses": {
+      "dex": 2,
+      "cha": 1
+     },
+     "magicInitiate": {
+      "wizard": {
+       "cantrips": [
+        "Fire Bolt",
+        "Ray of Frost"
+       ],
+       "spell": "Shield",
+       "ability": "cha"
+      }
+     },
+     "armorName": "Studded Leather Armor",
+     "shield": false,
+     "itemNames": [],
+     "weapons": [
+      {
+       "name": "Rapier"
+      },
+      {
+       "name": "Shortbow"
+      }
+     ],
+     "weaponMasteries": [
+      "rapier",
+      "shortbow"
+     ],
+     "skills": [
+      "performance",
+      "deception",
+      "persuasion",
+      "stealth",
+      "perception",
+      "insight",
+      "intimidation"
+     ],
+     "expertise": [
+      "persuasion",
+      "deception",
+      "perception",
+      "stealth",
+      "intimidation",
+      "performance"
+     ],
+     "advancements": [
+      {
+       "level": 4,
+       "featId": "ability-score-improvement",
+       "abilities": {
+        "dex": 2
+       },
+       "classId": "rogue"
+      },
+      {
+       "level": 8,
+       "featId": "ability-score-improvement",
+       "abilities": {
+        "dex": 1,
+        "cha": 1
+       },
+       "classId": "rogue"
+      }
+     ],
+     "spellNames": [
+      "Vicious Mockery",
+      "Starry Wisp",
+      "Command",
+      "Healing Word",
+      "Charm Person",
+      "Hideous Laughter",
+      "Dissonant Whispers"
+     ],
+     "subclassId": "taktisyen",
+     "classes": [
+      {
+       "classId": "rogue",
+       "level": 9,
+       "subclassId": "taktisyen"
+      },
+      {
+       "classId": "bard",
+       "level": 2,
+       "ekBeceri": "intimidation"
+      }
+     ]
+    },
+    "20": {
+     "name": "Arif Hitabet",
+     "raceId": "gnome",
+     "lineageId": "forest-gnome",
+     "gender": "erkek",
+     "classId": "rogue",
+     "level": 20,
+     "baseScores": {
+      "str": 8,
+      "dex": 15,
+      "con": 13,
+      "int": 10,
+      "wis": 12,
+      "cha": 14
+     },
+     "backgroundId": "gezgin-ozan",
+     "backgroundBonuses": {
+      "dex": 2,
+      "cha": 1
+     },
+     "magicInitiate": {
+      "wizard": {
+       "cantrips": [
+        "Fire Bolt",
+        "Ray of Frost"
+       ],
+       "spell": "Shield",
+       "ability": "cha"
+      }
+     },
+     "armorName": "Studded Leather Armor",
+     "shield": false,
+     "itemNames": [],
+     "weapons": [
+      {
+       "name": "Rapier"
+      },
+      {
+       "name": "Shortbow"
+      }
+     ],
+     "weaponMasteries": [
+      "rapier",
+      "shortbow"
+     ],
+     "skills": [
+      "performance",
+      "deception",
+      "persuasion",
+      "stealth",
+      "perception",
+      "insight",
+      "intimidation"
+     ],
+     "expertise": [
+      "persuasion",
+      "deception",
+      "perception",
+      "stealth",
+      "intimidation",
+      "performance"
+     ],
+     "advancements": [
+      {
+       "level": 4,
+       "featId": "ability-score-improvement",
+       "abilities": {
+        "dex": 2
+       },
+       "classId": "rogue"
+      },
+      {
+       "level": 8,
+       "featId": "ability-score-improvement",
+       "abilities": {
+        "dex": 1,
+        "cha": 1
+       },
+       "classId": "rogue"
+      },
+      {
+       "level": 10,
+       "featId": "ability-score-improvement",
+       "abilities": {
+        "cha": 2
+       },
+       "classId": "rogue"
+      },
+      {
+       "level": 12,
+       "featId": "ability-score-improvement",
+       "abilities": {
+        "cha": 2
+       },
+       "classId": "rogue"
+      },
+      {
+       "level": 16,
+       "featId": "ability-score-improvement",
+       "abilities": {
+        "con": 2
+       },
+       "classId": "rogue"
+      }
+     ],
+     "spellNames": [
+      "Vicious Mockery",
+      "Starry Wisp",
+      "Command",
+      "Hold Person",
+      "Healing Word",
+      "Suggestion",
+      "Charm Person",
+      "Hideous Laughter"
+     ],
+     "subclassId": "taktisyen",
+     "classes": [
+      {
+       "classId": "rogue",
+       "level": 17,
+       "subclassId": "taktisyen"
+      },
+      {
+       "classId": "bard",
+       "level": 3,
+       "subclassId": "hatip-koleji",
+       "ekBeceri": "intimidation"
+      }
+     ]
+    }
+   }
+  },
+  "F": {
+   "ad": "Rogue 20 (karşılaştırma)",
+   "levels": {
+    "11": {
+     "name": "Arif Hitabet",
+     "raceId": "gnome",
+     "lineageId": "forest-gnome",
+     "gender": "erkek",
+     "classId": "rogue",
+     "level": 11,
+     "subclassId": "taktisyen",
+     "baseScores": {
+      "str": 8,
+      "dex": 15,
+      "con": 13,
+      "int": 10,
+      "wis": 12,
+      "cha": 14
+     },
+     "backgroundId": "gezgin-ozan",
+     "backgroundBonuses": {
+      "dex": 2,
+      "cha": 1
+     },
+     "magicInitiate": {
+      "wizard": {
+       "cantrips": [
+        "Fire Bolt",
+        "Ray of Frost"
+       ],
+       "spell": "Shield",
+       "ability": "cha"
+      }
+     },
+     "armorName": "Studded Leather Armor",
+     "shield": false,
+     "itemNames": [],
+     "weapons": [
+      {
+       "name": "Rapier"
+      },
+      {
+       "name": "Shortbow"
+      }
+     ],
+     "weaponMasteries": [
+      "rapier",
+      "shortbow"
+     ],
+     "skills": [
+      "performance",
+      "deception",
+      "persuasion",
+      "stealth",
+      "perception",
+      "insight"
+     ],
+     "expertise": [
+      "persuasion",
+      "deception",
+      "perception",
+      "stealth"
+     ],
+     "advancements": [
+      {
+       "level": 4,
+       "featId": "ability-score-improvement",
+       "abilities": {
+        "dex": 2
+       }
+      },
+      {
+       "level": 8,
+       "featId": "ability-score-improvement",
+       "abilities": {
+        "dex": 1,
+        "cha": 1
+       }
+      },
+      {
+       "level": 10,
+       "featId": "ability-score-improvement",
+       "abilities": {
+        "cha": 2
+       }
+      }
+     ],
+     "spellNames": []
+    },
+    "20": {
+     "name": "Arif Hitabet",
+     "raceId": "gnome",
+     "lineageId": "forest-gnome",
+     "gender": "erkek",
+     "classId": "rogue",
+     "level": 20,
+     "subclassId": "taktisyen",
+     "baseScores": {
+      "str": 8,
+      "dex": 15,
+      "con": 13,
+      "int": 10,
+      "wis": 12,
+      "cha": 14
+     },
+     "backgroundId": "gezgin-ozan",
+     "backgroundBonuses": {
+      "dex": 2,
+      "cha": 1
+     },
+     "magicInitiate": {
+      "wizard": {
+       "cantrips": [
+        "Fire Bolt",
+        "Ray of Frost"
+       ],
+       "spell": "Shield",
+       "ability": "cha"
+      }
+     },
+     "armorName": "Studded Leather Armor",
+     "shield": false,
+     "itemNames": [],
+     "weapons": [
+      {
+       "name": "Rapier"
+      },
+      {
+       "name": "Shortbow"
+      }
+     ],
+     "weaponMasteries": [
+      "rapier",
+      "shortbow"
+     ],
+     "skills": [
+      "performance",
+      "deception",
+      "persuasion",
+      "stealth",
+      "perception",
+      "insight"
+     ],
+     "expertise": [
+      "persuasion",
+      "deception",
+      "perception",
+      "stealth"
+     ],
+     "advancements": [
+      {
+       "level": 4,
+       "featId": "ability-score-improvement",
+       "abilities": {
+        "dex": 2
+       }
+      },
+      {
+       "level": 8,
+       "featId": "ability-score-improvement",
+       "abilities": {
+        "dex": 1,
+        "cha": 1
+       }
+      },
+      {
+       "level": 10,
+       "featId": "ability-score-improvement",
+       "abilities": {
+        "cha": 2
+       }
+      },
+      {
+       "level": 12,
+       "featId": "ability-score-improvement",
+       "abilities": {
+        "cha": 2
+       }
+      },
+      {
+       "level": 16,
+       "featId": "ability-score-improvement",
+       "abilities": {
+        "con": 2
+       }
+      },
+      {
+       "level": 19,
+       "featId": "boon-of-fate",
+       "abilities": {
+        "cha": 1
+       }
+      }
+     ],
+     "spellNames": []
+    }
+   }
+  }
+ },
+ "olusturucu": {
+  "bard": {
+   "classSkills": [
+    "persuasion",
+    "intimidation",
+    "perception"
+   ]
+  },
+  "rogue": {
+   "classSkills": [
+    "persuasion",
+    "stealth",
+    "perception",
+    "insight"
+   ]
+  }
+ }
+}

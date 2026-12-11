@@ -117,6 +117,13 @@ Kullanıcı kararı bekleyenler (veri ya da yapay zekâ değişikliği; bu göre
    (can/hasar) üreticide yükseltilmeli.
 5. **Walking Grove ateş zayıflığı:** dirence çevirmek ya da bırakmak (ateş büyüsü taşıyan partide çok kolay).
 
+## Not: ARIF-BUILD (2026-12-11, kural sürümü 136, değişmedi): Arif Hitabet bölünmeleri
+
+Arif ve boss-hedef partisinin üç üyesi (bh-bor, bh-tavi, bh-mira) 11. ve 20. seviyede, 4 senaryoda 100 tohumla ölçüldü. Altı
+bölünme, 4800 savaş. Kazanma: 11. seviyede %87–94, 20. seviyede %71–86. Mağara 20 bütün bölünmelerde aralık altında (%31–68);
+Lich ve Mummy Lord, Forest Gnome'un ateş kurtarma dezavantajı. Tablo ve yöntem `harita/belgeler/ARIF-BUILD.md`.
+Düşman listeleri değiştirilmedi.
+
 ## Not: RENKLI-KADIM-DENGE-2 (2026-12-10, kural sürümü değişmedi) — renkli ejderha boss satırları, ikinci tur önce/sonra
 
 Komut ve tohumlar RENKLI-KADIM-DENGE'deki gibi: `npm run sim:boss -- 100 --boss <kimlik> --partiler k18-fighter,k18-wizard --kol hazırlıklı --zorluk normal|kolay`

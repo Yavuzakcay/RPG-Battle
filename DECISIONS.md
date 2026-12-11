@@ -121,6 +121,20 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - Kutsal Hiddet Yolu'nun (`vahset-yolu`) benzer farkları bu görevde düzeltilmedi; liste `harita/belgeler/HARDAL-BUILD.md`.
 - Yoldaş build ölçümü (A: Barbarian 12 / Cleric 8 ↔ B: Cleric 17 / Barbarian 3) ve önerilen build aynı belgede; fikstür
   `tests/fixtures/hardal.json`, duman testi `src/sim/hardal.test.ts`.
+## ARIF-BUILD: Arif Hitabet bölünmesi (2026-12-11; kural sürümü ve kayıt sürümü değişmedi)
+
+- **Seçim:** A, saf Bard (Hatip Koleji): 20. seviyede Bard 20, 11. seviyede Bard 11. Gnome / Forest Gnome, Soytarı (Magic Initiate
+  Wizard: Fire Bolt, Ray of Frost, Shield).
+- **Neden:** birleşik puan (kazanma + manipülasyon skoru) en yüksek, 0,80. 11. seviyede en iyi manipülatör C (Bard 6 / Rogue 5);
+  20'de büyümediği için seçilmedi.
+- **Kayıt:** ölçüm, yöntem ve özellik tablosu `harita/belgeler/ARIF-BUILD.md`; kâğıtlar `tests/fixtures/arif.json`
+  (← `npx vite-node scripts/arif-build.ts`); ölçüm `src/sim/arifRun.ts`; duman testi `src/sim/arifDuman.test.ts`.
+- **11. seviye dağılımları:** 20. seviye oranının yuvarlanmışı (alt sınıf eşiği 3 korunur), çünkü görev yalnız 20. seviyeyi
+  verdi.
+- **Geçmiş:** Soytarı, Tüccar yerine. Serüven'de Persuasion/Deception/Intimidation okuyan mekanik yok; Skilled'ın savaşta karşılığı
+  yok.
+- **Kod değişmedi.** Hatip'in Ağır Tahrik ve Mutlak Hitabet ilkelleri metinle farklı; yapay zekâ Ağır Tahrik'i ve Devious
+  Strikes'ı kullanmıyor. İkisi de yalnız raporda.
 
 ## YAKINDA-SIFIR: göstermelik özellik kalmayacak (2026-12-10; kural sürümü 136, kayıt sürümü 39)
 
