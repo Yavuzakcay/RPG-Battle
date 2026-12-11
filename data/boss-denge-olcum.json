@@ -286,6 +286,14 @@
     "tarih": "2026-12-11"
    }
   },
+  "adult-black-dragon": {
+   "kolay": {
+    "yuzde": 76,
+    "tohum": 100,
+    "imza": "k29-batak-kamp|13|{\"adult-black-dragon\":2,\"young-black-dragon\":1}|{\"geciciCan\":100}|",
+    "tarih": "2026-12-11"
+   }
+  },
   "blue-dragon-wyrmling": {
    "normal": {
     "yuzde": 75,
