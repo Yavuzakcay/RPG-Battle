@@ -8,7 +8,7 @@ import { getMonster } from '../data';
 import { combatantFromMonster, combatantFromSheet, startBattle } from './create';
 import { applyEvents, replay } from './reduce';
 import { afterStepEvents, turnStartHookEvents, commandEndHookEvents } from './turnHooks';
-import { damageProfile } from './common';
+import { canControl, damageProfile, winnerOf } from './common';
 import { knowsWhere } from './sight';
 import { execute } from './commands';
 import { chooseCommand } from './ai';
@@ -164,6 +164,16 @@ describe('TEMIZLIK-DND B: Old Friend — gerçek taraf değişimi', () => {
     const after = applyEvents(s, turnStart(s, 'D'));
     expect(C(after, 'D').side).toBe('enemies');
     expect(C(after, 'D').effects?.some((e) => e.attackAdv) ?? false).toBe(false);
+  });
+  it('137: kılıktaki düşman asıl tarafını ayakta tutar (savaş 1. turda bitmez)', () => {
+    const { s } = arena('yar-i-kadim', [hero('A')]);
+    const only = { ...s, combatants: Object.fromEntries(Object.entries(s.combatants).filter(([id]) => id === 'A' || id === 'D')) } as BattleState;
+    expect(C(only, 'D').side).toBe('party');
+    expect(winnerOf(only)).toBeNull();
+    // "Düşmanları yen" hedefi kılıktaki düşmanla açık kalır; onu Game Master yönetir (oyuncu yönetemez).
+    expect(winnerOf({ ...only, goals: { mode: 'all', list: [{ id: 'y', kind: 'defeat' }] } } as BattleState)).toBeNull();
+    expect(canControl(C(only, 'D'), { playerId: 'gm', isGm: true })).toBe(true);
+    expect(canControl(C(only, 'D'), { playerId: 'p1', isGm: false })).toBe(false);
   });
   it('137: hasar alınca maske düşer', () => {
     const { s } = arena('yar-i-kadim', [hero('A')]);

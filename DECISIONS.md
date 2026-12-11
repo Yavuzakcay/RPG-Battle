@@ -39,6 +39,9 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
     hasar alınca düşer (`breakOnDamage`), yoksa ikinci turunun başında ihanet: asıl tarafına döner, o tur saldırıları avantajlı.
     Zafer sayımı asıl tarafı kullandığı için kılıktaki son düşman savaşı bitirmez. ⚠ Arayüzde sahipsiz parti savaşçısının turunu
     Game Master oynar (masadaki gibi; "Düşmanı oynat" ona gelince durur).
+    Aşama C ölçümünün yakaladığı düzeltme: harita hedefleri (`goals.ts` "düşmanları yen", "çıkışa var") kılıktaki düşmanı asıl
+    tarafında sayar (yoksa savaş 1. turda bitiyordu), yetki (`common.ts` `canControl`, `ui/session.ts` `contextFor`) kılıktakini
+    Game Master'a verir (simülasyonda sırası takılıyordu). `sahteDost` yalnız 137'de oluştuğu için 136 ve altı aynen.
   - **Under the Ice:** gizli başlar (136 gibi) ve gizliyken bir düşman yürüyerek bitişiğine (buzun üstüne) basınca buzu kırıp çıkar
     (`registerAfterStep`): açığa çıkar, basan DEX kurtarma zarı; kaybeden Prone ve yakalanır (hızı 0, yürüyüş durur). ⚠ "Üstüne
     basma" bitişik adımla (gizli yaratığın altıgenine girilemiyor); havadaki (irtifa > 0) tetiklemez.
@@ -46,7 +49,6 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
     gizlenmişin yeri bilinir (`imza122.ts` `webSenseKnows`, `registerKnowsWhere`; görünmezliğin dezavantajı sürer); Incapacitated
     iken sezmez. Yalnız Ağın Sezgisi (genel Tremorsense'e dokunulmadı: bütün canavarların dengesini değiştirirdi).
   - 136 ve altı aynen (`yeniImza.test.ts` 136 testleri, `temizlikB.test.ts` 136 kolları). Testler `src/battle/temizlikB.test.ts`.
-
 ## YAKINDA-SIFIR: göstermelik özellik kalmayacak (2026-12-10; kural sürümü 136, kayıt sürümü 39)
 
 - **Ölçüt:** `src/data/gostermelik.ts` (envanter `npx vite-node scripts/yakinda-envanter.ts` → `harita/belgeler/YAKINDA-ENVANTER.md`).

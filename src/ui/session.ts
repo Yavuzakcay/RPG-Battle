@@ -55,7 +55,8 @@ export function createSession(state: BattleState, startEvents: BattleEvent[]): S
 export function contextFor(state: BattleState, actorId: string): CommandContext {
   const c = state.combatants[actorId];
   if (!c) return { playerId: null, isGm: false };
-  return c.side === 'enemies' || c.civilian ? { playerId: 'gm', isGm: true } : { playerId: c.ownerId, isGm: false };
+  // Görev TEMIZLIK-DND B (137): kılık değiştirmiş düşmanı (Eski Dost, `sahteDost`) Game Master yönetir.
+  return c.side === 'enemies' || c.civilian || c.effects?.some((e) => e.sahteDost) ? { playerId: 'gm', isGm: true } : { playerId: c.ownerId, isGm: false };
 }
 
 /** GM bağlamı (tek cihazda kurulumu GM yapar). */
