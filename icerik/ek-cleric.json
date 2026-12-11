@@ -161,8 +161,8 @@
       "en": "Anvil Seal"
      },
      "description": {
-      "tr": "Ağır Zırh yetkinliği; silaha veya zırha çatışma boyunca geçerli kalıcı +1 bonus yüklersin.",
-      "en": "Ağır Zırh yetkinliği; silaha veya zırha çatışma boyunca geçerli kalıcı +1 bonus yüklersin."
+      "tr": "Savaş boyunca Zırh Sınıfın (AC) +1 artar. Bu özellik zırh yetkinliği vermez (ağır zırh eğitimi Cleric'in Divine Order: Protector seçiminden gelir).",
+      "en": "Your Armor Class (AC) increases by 1 for the whole battle. This feature grants no armor training (Heavy armor training comes from the Cleric's Divine Order: Protector choice)."
      },
      "status": "calisir",
      "ilkeller": [
@@ -182,8 +182,8 @@
       "en": "Casting Rite"
      },
      "description": {
-      "tr": "Ritüelle metal döker veya seçilen silah/kalkana çatışma boyunca +1 Zırh Sınıfı/Hasar eklersin.",
-      "en": "Ritüelle metal döker veya seçilen silah/kalkana çatışma boyunca +1 Zırh Sınıfı/Hasar eklersin."
+      "tr": "Savaş boyunca Zırh Sınıfın (AC) +1 artar ve silah saldırıların her isabette +1 ezici hasar verir.",
+      "en": "For the whole battle your Armor Class (AC) increases by 1 and every weapon hit deals 1 extra bludgeoning damage."
      },
      "status": "calisir",
      "ilkeller": [
@@ -208,8 +208,8 @@
       "en": "Ember Body"
      },
      "description": {
-      "tr": "Ateş direnci kazanırsın. Ağır zırh giydiğinde Zırh Sınıfın (AC) +1 artar.",
-      "en": "Ateş direnci kazanırsın. Ağır zırh giydiğinde Zırh Sınıfın (AC) +1 artar."
+      "tr": "Ateş hasarına direnç kazanırsın ve Zırh Sınıfın (AC) +1 artar (giydiğin zırhın türünden bağımsız).",
+      "en": "You gain resistance to fire damage and your Armor Class (AC) increases by 1 (whatever armor you wear)."
      },
      "status": "calisir",
      "ilkeller": [
@@ -260,8 +260,8 @@
       "en": "Saint of Flame"
      },
      "description": {
-      "tr": "Ateş hasarına tam bağışıklık ve büyülü olmayan fiziksel hasarlara kalıcı %50 Direnç alırsın.",
-      "en": "Ateş hasarına tam bağışıklık ve büyülü olmayan fiziksel hasarlara kalıcı %50 Direnç alırsın."
+      "tr": "Ateş hasarına bağışıklık ve ezici, delici, kesici hasara (büyülü olsun olmasın) kalıcı direnç kazanırsın.",
+      "en": "You gain immunity to fire damage and permanent resistance to bludgeoning, piercing and slashing damage (magical or not)."
      },
      "status": "calisir",
      "ilkeller": [
