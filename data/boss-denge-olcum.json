@@ -300,6 +300,14 @@
     "tarih": "2026-12-11"
    }
   },
+  "adult-blue-dragon": {
+   "kolay": {
+    "yuzde": 78,
+    "tohum": 100,
+    "imza": "col|13|{\"adult-blue-dragon\":1,\"blue-dragon-wyrmling\":3,\"young-blue-dragon\":2}|{\"geciciCan\":20}|",
+    "tarih": "2026-12-11"
+   }
+  },
   "ancient-blue-dragon": {
    "normal": {
     "yuzde": 43,
