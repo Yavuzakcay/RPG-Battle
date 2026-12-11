@@ -1209,7 +1209,7 @@
     {
       "id": "red-dragon-wyrmling",
       "ad": "Kızıl ejderha (Yavru, SRD)",
-      "senaryo": "k29-dag-kayalik",
+      "senaryo": "k29-dag-karakol",
       "seviye": 3,
       "normal": {
         "red-dragon-wyrmling": 2
@@ -1222,7 +1222,7 @@
       "evre": 1,
       "renkli": true,
       "kolayDestek": {
-        "geciciCan": 4
+        "geciciCan": 2
       }
     },
     {

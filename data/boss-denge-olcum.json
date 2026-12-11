@@ -380,6 +380,20 @@
     "tarih": "2026-12-11"
    }
   },
+  "red-dragon-wyrmling": {
+   "normal": {
+    "yuzde": 80,
+    "tohum": 100,
+    "imza": "k29-dag-karakol|3|{\"red-dragon-wyrmling\":2}|null|",
+    "tarih": "2026-12-11"
+   },
+   "kolay": {
+    "yuzde": 81,
+    "tohum": 100,
+    "imza": "k29-dag-karakol|3|{\"red-dragon-wyrmling\":2}|{\"geciciCan\":2}|",
+    "tarih": "2026-12-11"
+   }
+  },
   "young-red-dragon": {
    "normal": {
     "yuzde": 63,
