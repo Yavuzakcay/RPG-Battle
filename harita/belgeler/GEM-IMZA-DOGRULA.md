@@ -128,3 +128,7 @@ fonksiyon. **Yok**: yalnız veri etiketi, hiçbir kod okumuyor.
 **Sonuç:** savaştaki imzalar (nefes kademesi, ekler, Omega kilidi) çalışıyor; kalan iki boşluk savaş dışı: barış etkileri (yalnız etiket)
 ve yoldaş güçleri (fonksiyon var, bağlantı yok). İkisi de ejderhanın parti yoldaşı ya da barışçıl karşılaşma olarak bir yeri olmasını
 gerektiriyor (Serüven tasarımı); bu yüzden kod yazılmadı. Sigma ve Gamma nefesinin imzaya özgü hedef eki tasarımda tanımlıysa veri eklenebilir.
+
+**Kullanıcı kararı (2026-12-12):** barış etkileri (Sigma koruma ve charm, Delta dinginlik) ve yoldaş güçleri (Radiant Mending,
+Force Bulwark, Tide Passage, Earthen Path, Serene Presence) **Serüven aşamasına kaldı**; o aşamaya dek kod yazılmaz, durumları
+yukarıdaki tablodaki gibi (yok / kısmi) kalır.
