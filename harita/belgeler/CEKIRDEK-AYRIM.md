@@ -288,3 +288,34 @@ Unreal tarafındaki iş (JS motoru gömme, köprü, görünüm) bu tahmine dahil
    onaylanmalı.
 7. **Hata metinleri:** motor Türkçe metin mi döndürmeye devam etsin (arayüz kalıpla çevirir), yoksa kod + parametreye mi
    geçilsin (adım 7)?
+
+## 8. Adım 3 planı: belirlenimcilik (O5 öncesi; kullanıcı kararı 2026-12-12)
+
+Karar: ayrımın yalnız 3. adımı, çevrimiçi odanın internet aşaması (O5, Supabase) **öncesinde** yapılacak; şimdi yapılmadı.
+Diğer adımlar (1, 2, 4–7) ve Bölüm 7(b)'deki 7 karar bekliyor.
+
+**Neden O5 öncesi:** odada host ve her istemci aynı olaylardan kendi reducer'ıyla durumu kurar (`seq`/`ozet` eşitlemesi). Aynı
+tarayıcı ya da aynı yerel ağdaki cihazlarda dil ayarı çoğunlukla ortak; internette farklı dil/bölge ayarlı cihazlar buluşur.
+`localeCompare` yerel ayara göre farklı sıra verebilir: sıralamaya bağlı bir seçim (YZ adayı, aura sırası, hedef listesi)
+cihazlar arasında ayrışırsa `ozet` tutmaz ve istemci sürekli yeniden eşitlenir.
+
+**Envanter (2026-12-12, `birlesik`):**
+- `localeCompare`: çekirdekte (`src/battle`, `src/rules`, `src/data`, `src/map`, `src/journey`, `src/content`; testler hariç)
+  34 çağrı, 25 dosya. Savaşı etkileyenler: `battle/ai.ts`, `ai/power.ts`, `kaleKapi.ts`, `imza.ts`, `imza122.ts`, `imzaK54c.ts`,
+  `polymorph.ts`, `monsters.ts`, `yeniImza.ts`, `paket/index.ts`, `paket/p9.ts`, `katalog109.ts`, `katalog109Leg.ts`, `surfaces.ts`,
+  `highlands.ts`, `desert.ts`, `auraCore.ts`, `stormStage.ts`, `freeShape.ts`, `boss.ts`; yükleme/araç: `rules/advancement.ts`,
+  `map/maps.ts`, `map/izgara/veri.ts`, `content/store.ts`, `content/paketDurum.ts`.
+- `Math.random` varsayılanı: `rules/attack.ts` (`resolveAttack`, `resolveSave`), `rules/rest.ts` (`shortRest`), `rules/dice.ts`
+  (`rollDie`, `rollDice`, `rollExploding`, `rollD20`). Motor bunları hep `rng` vererek çağırıyor; varsayılan yalnız eski test ve
+  araç çağrıları için. `room/code.ts`'teki `Math.random` oda kodu üretimi (oyun durumuna girmez), kalır.
+
+**Yapılacaklar (tahmini 1 gün; kural sürümü ve kayıt sürümü değişmemeli):**
+1. Tek karşılaştırıcı `src/rules/order.ts` `cmpCode(a, b)` (UTF-16 kod noktası; `a < b ? -1 : a > b ? 1 : 0`). 34 çağrı buna
+   geçer. Türkçe/İngilizce ad sıralaması gereken **arayüz** listeleri (`src/ui`, `src/screens`) dokunulmaz; çekirdek yalnız
+   kimlik (ASCII) sıralar.
+2. Eşitlik kanıtı: çağrıların gördüğü anahtarlar ASCII kimlik mi? Değilse (ad, TR karakter) imza değişebilir; o çağrı için ayrı
+   karar. Kanıt: `sim` imzası (dört senaryo, birkaç tohum) ve matris regresyonu önce/sonra aynı; Node'u `LANG=tr_TR` ve
+   `LANG=en_US` ile ayrı çalıştıran altın testi (iki imza eşit).
+3. `Math.random` varsayılanları kalkar (`rng` zorunlu); derleyici kalan çağıranları gösterir, testler `scripted`/`seeded` verir.
+4. `structuredClone` kullanan tek çekirdek dosyası yardımcıya alınır (QuickJS/eski WebView uyumu; APK için de yararlı).
+5. Kilit testi: çekirdek dosyalarında `localeCompare` ve varsayılan `Math.random` yasak (`srdIds.test.ts` gibi tarama).

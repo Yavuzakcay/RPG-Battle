@@ -36,7 +36,7 @@ export const IMZA = {
   // ------------------------------------------------------------------ 1. madde (kullanıcı tablosu)
   scarecrow: {
     zayif: ['fire'], bagisik: ['poison'], durum: ['Charmed', 'Frightened', 'Poisoned', 'Exhaustion'],
-    yetenek: (T) => ({ abilities: [{ id: 'terrifying-glare', en: 'Terrifying Glare', tr: 'Korkutan Bakış', cost: 'action', kind: 'save', save: 'wis', dc: T.dc, rangeFt: 30, conditions: ['Frightened'], noHalf: true }] }),
+    yetenek: (T) => ({ abilities: [{ id: 'terrifying-glare', en: 'Terrifying Glare', tr: 'Korkutan Bakış', cost: 'action', kind: 'save', save: 'wis', dc: T.dc, rangeFt: 30, conditions: ['Frightened'], noHalf: true, basariBagisik: true }] }),
     calisan: [['action', 'Terrifying Glare', 'Gördüğü 30 ft içindeki bir yaratık WIS kurtarma zarı atar; kaybeden bir sonraki turunun sonuna dek Frightened olur.',
       'One creature it can see within 30 feet makes a Wisdom saving throw. On a failure, it has the Frightened condition until the end of its next turn.']],
     mek: (T) => ({ kilik: { dc: T.dc } }),

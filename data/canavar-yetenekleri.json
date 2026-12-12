@@ -1836,7 +1836,8 @@
     "conditions": [
      "Frightened"
     ],
-    "noHalf": true
+    "noHalf": true,
+    "basariBagisik": true
    }
   ]
  },
