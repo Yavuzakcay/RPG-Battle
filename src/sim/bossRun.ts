@@ -2,7 +2,10 @@
  * Kuyruk 43: boss savaşları dengesi. Veri `data/sim-boss.json`; senaryonun haritası ve kuralları `data/sim-senaryolar.json`.
  *   npm run sim:boss -- 200 [--boss beyaz-sehir] [--zorluk normal|kolay]
  * RENKLI-KADIM-DENGE: `--liste '<json>'` satırın düşman listesini ezer (ayar turu), `--senaryo` haritasını, `--seviye` parti
- * seviyesini (RENKLI-KADIM-DENGE-2; Kolay'da satırın `kolaySenaryo`/`kolaySeviye`'si).
+ * seviyesini (RENKLI-KADIM-DENGE-2; Kolay'da satırın `kolaySenaryo`/`kolaySeviye`'si). DENGE-SIFIR: Kolay'da satırın
+ * `kolayDestek`'i (`geciciCan`: parti üyelerine başlangıç geçici HP'si, `kurtarmaAvantaji`: kurtarma zarlarında avantaj; `--destek '<json>'` ezer); satırın `binici`'si
+ * (`--binici <canavar>`): o canavar savaş başında satırın ejderhasının üstünde (Taşıyıcı; taş ejderha Genç bağı ölçümü).
+ * `--gem '{"<kimlik>":{…}}'` yalnız bu süreçte taş ejderha `gem-tam3` `s138` kollarını ezer (aday ölçümü; veri dosyasına dokunmaz).
  * KATALOG-1 F: Mühür Ruhu satırları (`element` alanlı) iki kolda ölçülür: dirençsiz (bilerek) ve hazırlıklı (sim başlangıcında
  * partiye bossun elementine direnç, `setPartyResist`). Parti listesi `--partiler k18` (12 sınıflık duman partileri) ya da
  * virgüllü liste; yoksa `--parti` (varsayılan standart). `--kol dirençsiz|hazırlıklı` tek kol; `--cizgi soguk` aynı çizginin
@@ -15,7 +18,8 @@ import data from '../../data/sim-boss.json';
 await Promise.all([loadMonsters(), loadClassData(), loadTrExtra()]);
 // Görev AS2: alt sınıf paketi (icerik/ ya da 12 kaydın fikstürü).
 await (await import('./simIcerik')).loadSimContent();
-const { SCENARIOS, PARTY_KINDS, measure, setPartyKind, setPartyResist } = await import('./balance');
+const { SCENARIOS, PARTY_KINDS, measure, setPartyKind, setPartyResist, setPartySupport, setEnemyRider } = await import('./balance');
+type PartySupport = import('./balance').PartySupport;
 
 declare const process: { argv: string[] };
 const args = process.argv.slice(2).filter((a) => a !== '--');
@@ -23,8 +27,13 @@ const opt = (n: string) => { const i = args.indexOf(n); return i >= 0 ? args[i +
 const runs = Number(args.find((a) => /^\d+$/.test(a)) ?? 200);
 // Görev BOSS-ESYA-KANCA: `--kural-surumu N` (önce/sonra ölçümü; yoksa güncel).
 if (opt('--kural-surumu')) (await import('../battle/create')).setDefaultRuleVersion(Number(opt('--kural-surumu')));
+// DENGE-SIFIR: `--gem` aday kolları (yalnız bu sürecin bellekteki katmanı; paralel ölçümler birbirinin verisini bozmasın).
+if (opt('--gem')) {
+  const { GEM3 } = await import('../battle/gemTam3Core');
+  GEM3.s138 = { ...GEM3.s138, ...(JSON.parse(opt('--gem') as string) as NonNullable<typeof GEM3.s138>) };
+}
 // RENKLI-KADIM-DENGE-2: `kolaySenaryo` / `kolaySeviye` Kolay ölçümünün haritası ve parti seviyesi (yoksa satırınki).
-type Boss = { id: string; ad: string; senaryo: string; seviye: number; normal: Record<string, number>; kolay: Record<string, number>; element?: string; cizgi?: string; kolaySenaryo?: string; kolaySeviye?: number };
+type Boss = { id: string; ad: string; senaryo: string; seviye: number; normal: Record<string, number>; kolay: Record<string, number>; element?: string; cizgi?: string; kolaySenaryo?: string; kolaySeviye?: number; kolayDestek?: PartySupport; binici?: string };
 const list = (data.bosslar as unknown as Boss[]).filter((b) => (!opt('--boss') || b.id === opt('--boss')) && (!opt('--cizgi') || b.cizgi === opt('--cizgi')));
 const diffs = opt('--zorluk') ? [opt('--zorluk') as 'normal' | 'kolay'] : (['normal', 'kolay'] as const);
 const partyArg = opt('--partiler');
@@ -47,6 +56,11 @@ for (const b of list) {
       // RENKLI-KADIM-DENGE: `--liste '{"…":1}'` satırın listesini ezer (ayar turu; veri yazılmaz).
       const liste = opt('--liste') ? JSON.parse(opt('--liste') as string) as Record<string, number> : b[d];
       const s = { ...base, byLevel: { ...base.byLevel, [lvl]: liste } };
+      // DENGE-SIFIR: Kolay parti desteği (`kolayDestek`; `--destek '<json>'` ezer, ayar turu).
+      setPartySupport(opt('--destek') ? JSON.parse(opt('--destek') as string) : d === 'kolay' ? b.kolayDestek ?? null : null);
+      // DENGE-SIFIR (B): binicili ölçüm (satırın `binici`'si ya da `--binici <canavar>`; `--binici yok` kapatır).
+      const binici = opt('--binici') ?? b.binici;
+      setEnemyRider(binici && binici !== 'yok' ? { binici, binek: b.id } : null);
       const pcts: number[] = [];
       for (const p of parties) {
         setPartyKind(p);
@@ -64,5 +78,7 @@ for (const b of list) {
     }
   }
   setPartyResist(null);
+  setPartySupport(null);
+  setEnemyRider(null);
 }
 console.log(`toplam süre: ${((Date.now() - t0) / 60000).toFixed(1)} dk`);

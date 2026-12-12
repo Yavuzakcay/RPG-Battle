@@ -1,0 +1,892 @@
+{
+ "_aciklama": "DENGE-SIFIR: ejderha boss satırlarının (data/sim-boss.json renkli + mucevher) kayıtlı ölçümleri ve hedef aralıkları. Ölçüm: npm run sim:boss -- 100 --boss <kimlik> --partiler k18-fighter,k18-wizard --kol hazırlıklı (iki partinin ortalaması, tohum 1–100). Kayıt: npx vite-node src/sim/bossDengeKaydet.ts -- <iş dosyası> <çıktı klasörü>. Kilit: src/sim/bossDengeKilit.test.ts (imza = satırın bugünkü harita/seviye/liste/destek/binici ayarı; ayar değişince eski ölçüm kırmızı). Hedefler: renkli ve taş evre aralıkları (DENGE.md), Kolay hepsinde %70–85; renkli Yavru %70–80 (yorum, DECISIONS.md DENGE-SIFIR).",
+ "hedef": {
+  "kolay": [
+   70,
+   85
+  ],
+  "renkli": {
+   "1": [
+    70,
+    80
+   ],
+   "2": [
+    65,
+    70
+   ],
+   "3": [
+    50,
+    65
+   ],
+   "4": [
+    30,
+    50
+   ]
+  },
+  "mucevher": {
+   "1": [
+    65,
+    70
+   ],
+   "2": [
+    50,
+    65
+   ],
+   "3": [
+    30,
+    50
+   ],
+   "4": [
+    20,
+    30
+   ]
+  }
+ },
+ "enAzTohum": 100,
+ "istisna": {
+  "young-red-dragon.normal": "Görev DENGE-SIFIR madde 7 (kullanıcı: aralık dışıysa nedenini yaz, düzeltme öner, uygulama). %63 (100 tohum, hedef %65–70). Neden: Volkan haritasında lav ve ateş zemini Kızıl ailenin ateş nefesini ve ateş bağışıklığını öne çıkarıyor; 2 Yavru eşlikçi Genç'in kendisinden çok hasar veriyor. Öneri (uygulanmadı): eşlikçilerden birini bir alt kademe (CR 1/2) yaratıkla değiştir ya da haritayı Yavru'nun haritası k29-dag-kayalik yap; ikisi de 100 tohumla yeniden ölçülmeli.",
+  "young-silver-dragon.normal": "Görev DENGE-SIFIR madde 7 (kullanıcı: aralık dışıysa nedenini yaz, düzeltme öner, uygulama). %64 (100 tohum, hedef %65–70). Neden: 3 Yavru eşlikçide %64, 2 Yavru eşlikçide (Kolay listesi, destek yok) %78; hedef iki adımın arasında kalıyor, eşlikçi sayısı tek başına ince ayar yapamıyor. Öneri (uygulanmadı): 2 Yavru + 1 düşük CR eşlikçi (ör. CR 1/2 buz temalı yaratık) ya da 3 Yavru ile tapınak yerine k29-buzul-kayalik haritası; 100 tohumla ölçülmeli."
+ },
+ "satirlar": {
+  "sigmlet": {
+   "normal": {
+    "yuzde": 65,
+    "tohum": 100,
+    "imza": "k35-kasaba-demirci-tapinak|5|{\"sigmlet\":1}|null||[[\"sigmlet\",{\"can\":0.8,\"hasar\":0.75,\"isabet\":-1}]]",
+    "tarih": "2026-12-11"
+   },
+   "kolay": {
+    "yuzde": 76,
+    "tohum": 100,
+    "imza": "k35-kasaba-demirci-tapinak|5|{\"sigmlet\":1}|{\"geciciCan\":10}||[[\"sigmlet\",{\"can\":0.8,\"hasar\":0.75,\"isabet\":-1}]]",
+    "tarih": "2026-12-11"
+   }
+  },
+  "sigmyr": {
+   "normal": {
+    "yuzde": 50,
+    "tohum": 100,
+    "imza": "k35-kasaba-demirci-tapinak|10|{\"sigmyr\":1}|null||[[\"sigmyr\",{\"can\":1.25,\"hasar\":1.25,\"isabet\":3,\"dc\":3}]]",
+    "tarih": "2026-12-11"
+   },
+   "kolay": {
+    "yuzde": 80,
+    "tohum": 100,
+    "imza": "k35-kasaba-demirci-tapinak|10|{\"sigmyr\":1}|{\"geciciCan\":40}||[[\"sigmyr\",{\"can\":1.25,\"hasar\":1.25,\"isabet\":3,\"dc\":3}]]",
+    "tarih": "2026-12-11"
+   }
+  },
+  "sigmadrake": {
+   "normal": {
+    "yuzde": 35,
+    "tohum": 100,
+    "imza": "k35-kasaba-demirci-tapinak|15|{\"sigmadrake\":1}|null||[[\"sigmadrake\",{\"can\":1.15,\"hasar\":1.15}]]",
+    "tarih": "2026-12-11"
+   },
+   "kolay": {
+    "yuzde": 71,
+    "tohum": 100,
+    "imza": "k35-kasaba-demirci-tapinak|15|{\"sigmadrake\":1}|{\"geciciCan\":60}||[[\"sigmadrake\",{\"can\":1.15,\"hasar\":1.15}]]",
+    "tarih": "2026-12-11"
+   }
+  },
+  "sigmawyrm": {
+   "normal": {
+    "yuzde": 26,
+    "tohum": 100,
+    "imza": "k35-kasaba-demirci-tapinak|20|{\"sigmawyrm\":1}|null||[[\"sigmawyrm\",{\"can\":1.2,\"hasar\":1.1,\"isabet\":1,\"dc\":1}]]",
+    "tarih": "2026-12-11"
+   },
+   "kolay": {
+    "yuzde": 78,
+    "tohum": 100,
+    "imza": "k35-kasaba-demirci-tapinak|20|{\"sigmawyrm\":1}|{\"geciciCan\":300}||[[\"sigmawyrm\",{\"can\":1.2,\"hasar\":1.1,\"isabet\":1,\"dc\":1}]]",
+    "tarih": "2026-12-11"
+   }
+  },
+  "omeglet": {
+   "normal": {
+    "yuzde": 65,
+    "tohum": 100,
+    "imza": "orman-kemik|5|{\"omeglet\":1}|null||[[\"omeglet\",{\"can\":0.85,\"hasar\":0.8,\"isabet\":-1,\"dc\":-3,\"ac\":-1}]]",
+    "tarih": "2026-12-11"
+   },
+   "kolay": {
+    "yuzde": 78,
+    "tohum": 100,
+    "imza": "orman-kemik|5|{\"omeglet\":1}|{\"geciciCan\":10}||[[\"omeglet\",{\"can\":0.85,\"hasar\":0.8,\"isabet\":-1,\"dc\":-3,\"ac\":-1}]]",
+    "tarih": "2026-12-11"
+   }
+  },
+  "omegyr": {
+   "normal": {
+    "yuzde": 58,
+    "tohum": 100,
+    "imza": "orman-kemik|10|{\"omegyr\":1}|null||[[\"omegyr\",{\"can\":1.2,\"hasar\":1.15,\"dc\":1}]]",
+    "tarih": "2026-12-11"
+   },
+   "kolay": {
+    "yuzde": 71,
+    "tohum": 100,
+    "imza": "orman-kemik|10|{\"omegyr\":1}|{\"geciciCan\":20}||[[\"omegyr\",{\"can\":1.2,\"hasar\":1.15,\"dc\":1}]]",
+    "tarih": "2026-12-11"
+   }
+  },
+  "omegadrake": {
+   "kolay": {
+    "yuzde": 71,
+    "tohum": 100,
+    "imza": "k36-iskele|15|{\"omegadrake\":1}|{\"geciciCan\":300}||[[\"omegadrake\",{\"can\":0.8,\"hasar\":0.8,\"dc\":-1}]]",
+    "tarih": "2026-12-11"
+   },
+   "normal": {
+    "yuzde": 44,
+    "tohum": 100,
+    "imza": "orman-kemik|15|{\"omegadrake\":1}|null||[[\"omegadrake\",{\"can\":0.8,\"hasar\":0.8,\"dc\":-1}]]",
+    "tarih": "2026-12-11"
+   }
+  },
+  "omegawyrm": {
+   "normal": {
+    "yuzde": 23,
+    "tohum": 100,
+    "imza": "orman-kemik|20|{\"omegawyrm\":1}|null|",
+    "tarih": "2026-12-11"
+   },
+   "kolay": {
+    "yuzde": 73,
+    "tohum": 100,
+    "imza": "orman-kemik|20|{\"omegawyrm\":1}|{\"geciciCan\":300}|",
+    "tarih": "2026-12-11"
+   }
+  },
+  "deltlet": {
+   "normal": {
+    "yuzde": 66,
+    "tohum": 100,
+    "imza": "k29-col-sutun-harabesi|5|{\"deltlet\":1}|null||[[\"deltlet\",{\"can\":0.95,\"hasar\":0.9,\"ac\":-1}]]",
+    "tarih": "2026-12-11"
+   },
+   "kolay": {
+    "yuzde": 79,
+    "tohum": 100,
+    "imza": "k29-col-sutun-harabesi|5|{\"deltlet\":1}|{\"geciciCan\":10}||[[\"deltlet\",{\"can\":0.95,\"hasar\":0.9,\"ac\":-1}]]",
+    "tarih": "2026-12-11"
+   }
+  },
+  "deltyr": {
+   "normal": {
+    "yuzde": 57,
+    "tohum": 100,
+    "imza": "k29-col-sutun-harabesi|10|{\"deltyr\":1}|null||[[\"deltyr\",{\"can\":0.85,\"hasar\":0.85}]]",
+    "tarih": "2026-12-11"
+   },
+   "kolay": {
+    "yuzde": 74,
+    "tohum": 100,
+    "imza": "k29-col-sutun-harabesi|10|{\"deltyr\":1}|{\"geciciCan\":40}||[[\"deltyr\",{\"can\":0.85,\"hasar\":0.85}]]",
+    "tarih": "2026-12-11"
+   }
+  },
+  "deltadrake": {
+   "normal": {
+    "yuzde": 41,
+    "tohum": 100,
+    "imza": "k29-col-sutun-harabesi|15|{\"deltadrake\":1}|null||[[\"deltadrake\",{\"can\":0.9,\"hasar\":0.9}]]",
+    "tarih": "2026-12-11"
+   },
+   "kolay": {
+    "yuzde": 78,
+    "tohum": 100,
+    "imza": "k29-col-sutun-harabesi|15|{\"deltadrake\":1}|{\"geciciCan\":80}||[[\"deltadrake\",{\"can\":0.9,\"hasar\":0.9}]]",
+    "tarih": "2026-12-11"
+   }
+  },
+  "deltawyrm": {
+   "normal": {
+    "yuzde": 26,
+    "tohum": 100,
+    "imza": "k29-col-sutun-harabesi|20|{\"deltawyrm\":1}|null||[[\"deltawyrm\",{\"can\":0.75,\"hasar\":0.75,\"isabet\":-3,\"dc\":-3,\"ac\":-1}]]",
+    "tarih": "2026-12-11"
+   },
+   "kolay": {
+    "yuzde": 78,
+    "tohum": 100,
+    "imza": "k35-kasaba-lagim|20|{\"deltawyrm\":1}|{\"geciciCan\":30}||[[\"deltawyrm\",{\"can\":0.75,\"hasar\":0.75,\"isabet\":-3,\"dc\":-3,\"ac\":-1}]]",
+    "tarih": "2026-12-11"
+   }
+  },
+  "alphlet": {
+   "normal": {
+    "yuzde": 68,
+    "tohum": 100,
+    "imza": "k29-batak-adalar|5|{\"alphlet\":1}|null||[[\"alphlet\",{\"can\":1.18,\"hasar\":1.2,\"isabet\":1}]]",
+    "tarih": "2026-12-11"
+   },
+   "kolay": {
+    "yuzde": 83,
+    "tohum": 100,
+    "imza": "k29-col-vaha|5|{\"alphlet\":1}|{\"geciciCan\":10}||[[\"alphlet\",{\"can\":1.18,\"hasar\":1.2,\"isabet\":1}]]",
+    "tarih": "2026-12-11"
+   }
+  },
+  "alphyr": {
+   "normal": {
+    "yuzde": 51,
+    "tohum": 100,
+    "imza": "k29-batak-adalar|10|{\"alphlet\":1,\"alphyr\":1}|null|gladiator|[[\"alphlet\",{\"can\":1.18,\"hasar\":1.2,\"isabet\":1}],[\"alphyr\",{\"can\":1.1,\"hasar\":1.25,\"isabet\":3,\"dc\":4,\"ac\":4,\"saldiri\":{\"Tidal Surge\":{\"recharge\":4,\"zar\":\"4d8\",\"alanFt\":20}}}]]",
+    "tarih": "2026-12-11"
+   },
+   "kolay": {
+    "yuzde": 79,
+    "tohum": 100,
+    "imza": "k29-batak-adalar|10|{\"alphlet\":1,\"alphyr\":1}|{\"geciciCan\":150}|gladiator|[[\"alphlet\",{\"can\":1.18,\"hasar\":1.2,\"isabet\":1}],[\"alphyr\",{\"can\":1.1,\"hasar\":1.25,\"isabet\":3,\"dc\":4,\"ac\":4,\"saldiri\":{\"Tidal Surge\":{\"recharge\":4,\"zar\":\"4d8\",\"alanFt\":20}}}]]",
+    "tarih": "2026-12-11"
+   }
+  },
+  "alphadrake": {
+   "normal": {
+    "yuzde": 34,
+    "tohum": 100,
+    "imza": "k29-batak-adalar|15|{\"alphadrake\":1}|null||[[\"alphadrake\",{\"can\":1.15,\"hasar\":1.2,\"isabet\":1,\"dc\":1}]]",
+    "tarih": "2026-12-11"
+   },
+   "kolay": {
+    "yuzde": 80,
+    "tohum": 100,
+    "imza": "k29-batak-adalar|15|{\"alphadrake\":1}|{\"geciciCan\":120}||[[\"alphadrake\",{\"can\":1.15,\"hasar\":1.2,\"isabet\":1,\"dc\":1}]]",
+    "tarih": "2026-12-11"
+   }
+  },
+  "alphawyrm": {
+   "normal": {
+    "yuzde": 24,
+    "tohum": 100,
+    "imza": "k29-batak-adalar|20|{\"alphawyrm\":1}|null|",
+    "tarih": "2026-12-11"
+   },
+   "kolay": {
+    "yuzde": 81,
+    "tohum": 100,
+    "imza": "k29-col-vaha|20|{\"alphawyrm\":1}|null|",
+    "tarih": "2026-12-11"
+   }
+  },
+  "gamlet": {
+   "normal": {
+    "yuzde": 67,
+    "tohum": 100,
+    "imza": "k29-dag-karakol|5|{\"gamlet\":1}|null||[[\"gamlet\",{\"can\":0.87,\"hasar\":0.9}]]",
+    "tarih": "2026-12-11"
+   },
+   "kolay": {
+    "yuzde": 80,
+    "tohum": 100,
+    "imza": "k29-dag-karakol|5|{\"gamlet\":1}|{\"geciciCan\":10}||[[\"gamlet\",{\"can\":0.87,\"hasar\":0.9}]]",
+    "tarih": "2026-12-11"
+   }
+  },
+  "gammyr": {
+   "normal": {
+    "yuzde": 58,
+    "tohum": 100,
+    "imza": "k29-dag-karakol|10|{\"gammyr\":1}|null||[[\"gammyr\",{\"can\":0.9,\"hasar\":0.9}]]",
+    "tarih": "2026-12-11"
+   },
+   "kolay": {
+    "yuzde": 71,
+    "tohum": 100,
+    "imza": "k29-dag-karakol|10|{\"gammyr\":1}|{\"geciciCan\":20}||[[\"gammyr\",{\"can\":0.9,\"hasar\":0.9}]]",
+    "tarih": "2026-12-11"
+   }
+  },
+  "gammadrake": {
+   "normal": {
+    "yuzde": 45,
+    "tohum": 100,
+    "imza": "k29-dag-karakol|15|{\"gammadrake\":1}|null|",
+    "tarih": "2026-12-11"
+   },
+   "kolay": {
+    "yuzde": 77,
+    "tohum": 100,
+    "imza": "k29-dag-karakol|15|{\"gammadrake\":1}|{\"geciciCan\":80}|",
+    "tarih": "2026-12-11"
+   }
+  },
+  "gammawyrm": {
+   "normal": {
+    "yuzde": 23,
+    "tohum": 100,
+    "imza": "k29-dag-karakol|20|{\"gammawyrm\":1}|null||[[\"gammawyrm\",{\"can\":0.75,\"hasar\":0.75,\"isabet\":-3,\"dc\":-3,\"ac\":-3}]]",
+    "tarih": "2026-12-11"
+   },
+   "kolay": {
+    "yuzde": 74,
+    "tohum": 100,
+    "imza": "k29-dag-karakol|20|{\"gammawyrm\":1}|{\"geciciCan\":150}||[[\"gammawyrm\",{\"can\":0.75,\"hasar\":0.75,\"isabet\":-3,\"dc\":-3,\"ac\":-3}]]",
+    "tarih": "2026-12-11"
+   }
+  },
+  "black-dragon-wyrmling": {
+   "normal": {
+    "yuzde": 75,
+    "tohum": 100,
+    "imza": "k29-batak-kamp|4|{\"black-dragon-wyrmling\":6}|null|",
+    "tarih": "2026-12-11"
+   },
+   "kolay": {
+    "yuzde": 80,
+    "tohum": 100,
+    "imza": "k29-batak-kamp|4|{\"black-dragon-wyrmling\":6}|{\"geciciCan\":4}|",
+    "tarih": "2026-12-11"
+   }
+  },
+  "young-black-dragon": {
+   "normal": {
+    "yuzde": 68,
+    "tohum": 100,
+    "imza": "k29-batak-kamp|7|{\"black-dragon-wyrmling\":1,\"young-black-dragon\":3}|null|",
+    "tarih": "2026-12-11"
+   },
+   "kolay": {
+    "yuzde": 81,
+    "tohum": 100,
+    "imza": "k29-batak-adalar|7|{\"black-dragon-wyrmling\":1,\"young-black-dragon\":3}|{\"geciciCan\":10}|",
+    "tarih": "2026-12-11"
+   }
+  },
+  "adult-black-dragon": {
+   "kolay": {
+    "yuzde": 76,
+    "tohum": 100,
+    "imza": "k29-batak-kamp|13|{\"adult-black-dragon\":2,\"young-black-dragon\":1}|{\"geciciCan\":100}|",
+    "tarih": "2026-12-11"
+   },
+   "normal": {
+    "yuzde": 55,
+    "tohum": 100,
+    "imza": "k29-batak-kamp|13|{\"adult-black-dragon\":2,\"young-black-dragon\":1}|null|",
+    "tarih": "2026-12-11"
+   }
+  },
+  "ancient-black-dragon": {
+   "normal": {
+    "yuzde": 40,
+    "tohum": 100,
+    "imza": "k29-batak-kamp|20|{\"adult-black-dragon\":3,\"ancient-black-dragon\":1}|null|",
+    "tarih": "2026-12-11"
+   },
+   "kolay": {
+    "yuzde": 85,
+    "tohum": 100,
+    "imza": "k29-batak-kamp|20|{\"adult-black-dragon\":3,\"ancient-black-dragon\":1}|{\"geciciCan\":100}|",
+    "tarih": "2026-12-11"
+   }
+  },
+  "blue-dragon-wyrmling": {
+   "normal": {
+    "yuzde": 75,
+    "tohum": 100,
+    "imza": "k29-col-kanyon-nehri|5|{\"blue-dragon-wyrmling\":5}|null|",
+    "tarih": "2026-12-12"
+   },
+   "kolay": {
+    "yuzde": 83,
+    "tohum": 100,
+    "imza": "k29-col-kanyon-nehri|5|{\"blue-dragon-wyrmling\":5}|{\"geciciCan\":3}|",
+    "tarih": "2026-12-12"
+   }
+  },
+  "young-blue-dragon": {
+   "normal": {
+    "yuzde": 67,
+    "tohum": 100,
+    "imza": "k29-col-sutun-harabesi|7|{\"blue-dragon-wyrmling\":5,\"young-blue-dragon\":1}|null|",
+    "tarih": "2026-12-11"
+   },
+   "kolay": {
+    "yuzde": 78,
+    "tohum": 100,
+    "imza": "k29-col-sutun-harabesi|7|{\"blue-dragon-wyrmling\":5,\"young-blue-dragon\":1}|{\"geciciCan\":10}|",
+    "tarih": "2026-12-11"
+   }
+  },
+  "adult-blue-dragon": {
+   "kolay": {
+    "yuzde": 78,
+    "tohum": 100,
+    "imza": "col|13|{\"adult-blue-dragon\":1,\"blue-dragon-wyrmling\":3,\"young-blue-dragon\":2}|{\"geciciCan\":20}|",
+    "tarih": "2026-12-11"
+   },
+   "normal": {
+    "yuzde": 60,
+    "tohum": 100,
+    "imza": "col|13|{\"adult-blue-dragon\":1,\"blue-dragon-wyrmling\":3,\"young-blue-dragon\":2}|null|",
+    "tarih": "2026-12-11"
+   }
+  },
+  "ancient-blue-dragon": {
+   "normal": {
+    "yuzde": 43,
+    "tohum": 100,
+    "imza": "col|20|{\"adult-blue-dragon\":2,\"ancient-blue-dragon\":1}|null|",
+    "tarih": "2026-12-11"
+   },
+   "kolay": {
+    "yuzde": 84,
+    "tohum": 100,
+    "imza": "col|20|{\"adult-blue-dragon\":2,\"ancient-blue-dragon\":1}|{\"geciciCan\":100}|",
+    "tarih": "2026-12-11"
+   }
+  },
+  "green-dragon-wyrmling": {
+   "normal": {
+    "yuzde": 75,
+    "tohum": 100,
+    "imza": "orman-gece|4|{\"green-dragon-wyrmling\":4}|null|",
+    "tarih": "2026-12-11"
+   },
+   "kolay": {
+    "yuzde": 80,
+    "tohum": 100,
+    "imza": "orman-gece|4|{\"green-dragon-wyrmling\":4}|{\"geciciCan\":4}|",
+    "tarih": "2026-12-11"
+   }
+  },
+  "young-green-dragon": {
+   "normal": {
+    "yuzde": 65,
+    "tohum": 100,
+    "imza": "orman-kemik|7|{\"green-dragon-wyrmling\":2,\"young-green-dragon\":2}|null|",
+    "tarih": "2026-12-11"
+   },
+   "kolay": {
+    "yuzde": 78,
+    "tohum": 100,
+    "imza": "orman|7|{\"green-dragon-wyrmling\":2,\"young-green-dragon\":2}|null|",
+    "tarih": "2026-12-11"
+   }
+  },
+  "adult-green-dragon": {
+   "normal": {
+    "yuzde": 55,
+    "tohum": 100,
+    "imza": "orman|13|{\"adult-green-dragon\":2,\"green-dragon-wyrmling\":1}|null|",
+    "tarih": "2026-12-11"
+   },
+   "kolay": {
+    "yuzde": 83,
+    "tohum": 100,
+    "imza": "orman|13|{\"adult-green-dragon\":2,\"green-dragon-wyrmling\":1}|{\"geciciCan\":40}|",
+    "tarih": "2026-12-11"
+   }
+  },
+  "ancient-green-dragon": {
+   "normal": {
+    "yuzde": 38,
+    "tohum": 100,
+    "imza": "orman|20|{\"adult-green-dragon\":2,\"ancient-green-dragon\":1,\"green-dragon-wyrmling\":1}|null|",
+    "tarih": "2026-12-11"
+   },
+   "kolay": {
+    "yuzde": 78,
+    "tohum": 100,
+    "imza": "orman|20|{\"adult-green-dragon\":1,\"ancient-green-dragon\":1,\"young-green-dragon\":2}|{\"geciciCan\":40}|",
+    "tarih": "2026-12-11"
+   }
+  },
+  "red-dragon-wyrmling": {
+   "normal": {
+    "yuzde": 80,
+    "tohum": 100,
+    "imza": "k29-dag-karakol|3|{\"red-dragon-wyrmling\":2}|null|",
+    "tarih": "2026-12-11"
+   },
+   "kolay": {
+    "yuzde": 81,
+    "tohum": 100,
+    "imza": "k29-dag-karakol|3|{\"red-dragon-wyrmling\":2}|{\"geciciCan\":2}|",
+    "tarih": "2026-12-11"
+   }
+  },
+  "young-red-dragon": {
+   "normal": {
+    "yuzde": 63,
+    "tohum": 100,
+    "imza": "volkan|7|{\"red-dragon-wyrmling\":2,\"young-red-dragon\":1}|null|",
+    "tarih": "2026-12-11"
+   },
+   "kolay": {
+    "yuzde": 85,
+    "tohum": 100,
+    "imza": "volkan|8|{\"red-dragon-wyrmling\":2,\"young-red-dragon\":1}|null|",
+    "tarih": "2026-12-11"
+   }
+  },
+  "adult-red-dragon": {
+   "normal": {
+    "yuzde": 52,
+    "tohum": 100,
+    "imza": "derin-lav|13|{\"adult-red-dragon\":1,\"red-dragon-wyrmling\":3}|null|",
+    "tarih": "2026-12-11"
+   },
+   "kolay": {
+    "yuzde": 74,
+    "tohum": 100,
+    "imza": "derin-lav|13|{\"adult-red-dragon\":1,\"red-dragon-wyrmling\":3}|{\"geciciCan\":40}|",
+    "tarih": "2026-12-11"
+   }
+  },
+  "ancient-red-dragon": {
+   "normal": {
+    "yuzde": 34,
+    "tohum": 100,
+    "imza": "volkan|20|{\"ancient-red-dragon\":1,\"red-dragon-wyrmling\":2,\"young-red-dragon\":1}|null|",
+    "tarih": "2026-12-11"
+   },
+   "kolay": {
+    "yuzde": 76,
+    "tohum": 100,
+    "imza": "volkan|20|{\"ancient-red-dragon\":1,\"young-red-dragon\":1}|{\"geciciCan\":60}|",
+    "tarih": "2026-12-11"
+   }
+  },
+  "white-dragon-wyrmling": {
+   "normal": {
+    "yuzde": 77,
+    "tohum": 100,
+    "imza": "k29-buzul-kayalik|4|{\"white-dragon-wyrmling\":4,\"wolf\":1}|null|",
+    "tarih": "2026-12-12"
+   },
+   "kolay": {
+    "yuzde": 83,
+    "tohum": 100,
+    "imza": "k29-buzul-kayalik|4|{\"white-dragon-wyrmling\":4,\"wolf\":1}|{\"geciciCan\":4}|",
+    "tarih": "2026-12-12"
+   }
+  },
+  "young-white-dragon": {
+   "normal": {
+    "yuzde": 66,
+    "tohum": 100,
+    "imza": "k29-buzul-kamp|7|{\"young-white-dragon\":2}|null|",
+    "tarih": "2026-12-11"
+   },
+   "kolay": {
+    "yuzde": 78,
+    "tohum": 100,
+    "imza": "k29-buzul-kamp|7|{\"white-dragon-wyrmling\":4,\"young-white-dragon\":1}|null|",
+    "tarih": "2026-12-11"
+   }
+  },
+  "adult-white-dragon": {
+   "normal": {
+    "yuzde": 59,
+    "tohum": 100,
+    "imza": "k29-buzul-kamp|13|{\"adult-white-dragon\":1,\"young-white-dragon\":2}|null|",
+    "tarih": "2026-12-11"
+   },
+   "kolay": {
+    "yuzde": 70,
+    "tohum": 100,
+    "imza": "k29-buzul-kamp|13|{\"adult-white-dragon\":1,\"young-white-dragon\":2}|{\"geciciCan\":40}|",
+    "tarih": "2026-12-11"
+   }
+  },
+  "ancient-white-dragon": {
+   "normal": {
+    "yuzde": 36,
+    "tohum": 100,
+    "imza": "k29-buzul-tapinak|20|{\"adult-white-dragon\":1,\"ancient-white-dragon\":1,\"young-white-dragon\":3}|null|",
+    "tarih": "2026-12-11"
+   },
+   "kolay": {
+    "yuzde": 71,
+    "tohum": 100,
+    "imza": "k29-buzul-tapinak|20|{\"adult-white-dragon\":1,\"ancient-white-dragon\":1,\"young-white-dragon\":1}|null|",
+    "tarih": "2026-12-11"
+   }
+  },
+  "brass-dragon-wyrmling": {
+   "normal": {
+    "yuzde": 72,
+    "tohum": 100,
+    "imza": "col|3|{\"brass-dragon-wyrmling\":6}|null|",
+    "tarih": "2026-12-11"
+   },
+   "kolay": {
+    "yuzde": 82,
+    "tohum": 100,
+    "imza": "col|3|{\"brass-dragon-wyrmling\":6}|{\"geciciCan\":4}|",
+    "tarih": "2026-12-11"
+   }
+  },
+  "young-brass-dragon": {
+   "normal": {
+    "yuzde": 68,
+    "tohum": 100,
+    "imza": "col|7|{\"young-brass-dragon\":2}|null|",
+    "tarih": "2026-12-11"
+   },
+   "kolay": {
+    "yuzde": 78,
+    "tohum": 100,
+    "imza": "col|8|{\"young-brass-dragon\":2}|null|",
+    "tarih": "2026-12-11"
+   }
+  },
+  "adult-brass-dragon": {
+   "kolay": {
+    "yuzde": 85,
+    "tohum": 100,
+    "imza": "k29-col-vaha|13|{\"adult-brass-dragon\":1,\"young-brass-dragon\":2}|{\"geciciCan\":10}|",
+    "tarih": "2026-12-12"
+   },
+   "normal": {
+    "yuzde": 59,
+    "tohum": 100,
+    "imza": "k29-col-vaha|13|{\"adult-brass-dragon\":1,\"young-brass-dragon\":3}|null|",
+    "tarih": "2026-12-12"
+   }
+  },
+  "ancient-brass-dragon": {
+   "normal": {
+    "yuzde": 36,
+    "tohum": 100,
+    "imza": "col|20|{\"adult-brass-dragon\":1,\"ancient-brass-dragon\":1,\"young-brass-dragon\":2}|null|",
+    "tarih": "2026-12-11"
+   },
+   "kolay": {
+    "yuzde": 85,
+    "tohum": 100,
+    "imza": "col|20|{\"ancient-brass-dragon\":1}|null|",
+    "tarih": "2026-12-11"
+   }
+  },
+  "bronze-dragon-wyrmling": {
+   "normal": {
+    "yuzde": 73,
+    "tohum": 100,
+    "imza": "k36-iskele|4|{\"bronze-dragon-wyrmling\":4}|null|",
+    "tarih": "2026-12-12"
+   },
+   "kolay": {
+    "yuzde": 83,
+    "tohum": 100,
+    "imza": "k36-iskele|4|{\"bronze-dragon-wyrmling\":4}|{\"geciciCan\":4}|",
+    "tarih": "2026-12-12"
+   }
+  },
+  "young-bronze-dragon": {
+   "normal": {
+    "yuzde": 65,
+    "tohum": 100,
+    "imza": "k36-dis-halka|7|{\"bronze-dragon-wyrmling\":5,\"young-bronze-dragon\":1}|null|",
+    "tarih": "2026-12-11"
+   },
+   "kolay": {
+    "yuzde": 82,
+    "tohum": 100,
+    "imza": "k36-iskele|7|{\"bronze-dragon-wyrmling\":5,\"young-bronze-dragon\":1}|null|",
+    "tarih": "2026-12-12"
+   }
+  },
+  "adult-bronze-dragon": {
+   "kolay": {
+    "yuzde": 81,
+    "tohum": 100,
+    "imza": "bronz-liman|13|{\"adult-bronze-dragon\":3}|{\"geciciCan\":60}|",
+    "tarih": "2026-12-11"
+   },
+   "normal": {
+    "yuzde": 53,
+    "tohum": 100,
+    "imza": "bronz-liman|13|{\"adult-bronze-dragon\":2,\"young-bronze-dragon\":5}|null|",
+    "tarih": "2026-12-11"
+   }
+  },
+  "ancient-bronze-dragon": {
+   "normal": {
+    "yuzde": 36,
+    "tohum": 100,
+    "imza": "bronz-deniz-ada|20|{\"adult-bronze-dragon\":1,\"ancient-bronze-dragon\":1,\"bronze-dragon-wyrmling\":2,\"young-bronze-dragon\":1}|null|",
+    "tarih": "2026-12-12"
+   },
+   "kolay": {
+    "yuzde": 71,
+    "tohum": 100,
+    "imza": "bronz-deniz-ada|20|{\"adult-bronze-dragon\":1,\"ancient-bronze-dragon\":1,\"young-bronze-dragon\":2}|{\"geciciCan\":150}|",
+    "tarih": "2026-12-12"
+   }
+  },
+  "copper-dragon-wyrmling": {
+   "normal": {
+    "yuzde": 71,
+    "tohum": 100,
+    "imza": "k29-dag-kayalik|3|{\"copper-dragon-wyrmling\":7}|null|",
+    "tarih": "2026-12-11"
+   },
+   "kolay": {
+    "yuzde": 83,
+    "tohum": 100,
+    "imza": "k29-dag-kayalik|3|{\"copper-dragon-wyrmling\":7}|{\"geciciCan\":4}|",
+    "tarih": "2026-12-11"
+   }
+  },
+  "young-copper-dragon": {
+   "normal": {
+    "yuzde": 69,
+    "tohum": 100,
+    "imza": "k29-dag-nobetci|7|{\"copper-dragon-wyrmling\":2,\"young-copper-dragon\":3}|null|",
+    "tarih": "2026-12-11"
+   },
+   "kolay": {
+    "yuzde": 85,
+    "tohum": 100,
+    "imza": "k29-dag-nobetci|7|{\"copper-dragon-wyrmling\":1,\"young-copper-dragon\":3}|null|",
+    "tarih": "2026-12-11"
+   }
+  },
+  "adult-copper-dragon": {
+   "normal": {
+    "yuzde": 61,
+    "tohum": 100,
+    "imza": "k29-dag-nobetci|13|{\"adult-copper-dragon\":1,\"young-copper-dragon\":5}|null|",
+    "tarih": "2026-12-11"
+   },
+   "kolay": {
+    "yuzde": 79,
+    "tohum": 100,
+    "imza": "k29-dag-nobetci|13|{\"adult-copper-dragon\":1,\"young-copper-dragon\":5}|{\"geciciCan\":40}|",
+    "tarih": "2026-12-11"
+   }
+  },
+  "ancient-copper-dragon": {
+   "normal": {
+    "yuzde": 40,
+    "tohum": 100,
+    "imza": "k29-dag-nobetci|20|{\"adult-copper-dragon\":1,\"ancient-copper-dragon\":1,\"young-copper-dragon\":3}|null|",
+    "tarih": "2026-12-11"
+   },
+   "kolay": {
+    "yuzde": 82,
+    "tohum": 100,
+    "imza": "k29-dag-nobetci|20|{\"adult-copper-dragon\":1,\"ancient-copper-dragon\":1,\"young-copper-dragon\":1}|{\"geciciCan\":60}|",
+    "tarih": "2026-12-11"
+   }
+  },
+  "gold-dragon-wyrmling": {
+   "normal": {
+    "yuzde": 75,
+    "tohum": 100,
+    "imza": "k34-kasaba-han|5|{\"gold-dragon-wyrmling\":4,\"wolf\":2}|null|",
+    "tarih": "2026-12-12"
+   },
+   "kolay": {
+    "yuzde": 84,
+    "tohum": 100,
+    "imza": "k34-kasaba-han|5|{\"gold-dragon-wyrmling\":4,\"wolf\":2}|{\"geciciCan\":5}|",
+    "tarih": "2026-12-12"
+   }
+  },
+  "young-gold-dragon": {
+   "normal": {
+    "yuzde": 67,
+    "tohum": 100,
+    "imza": "k34-kale-ic-avlu|7|{\"gold-dragon-wyrmling\":3,\"young-gold-dragon\":1}|null|",
+    "tarih": "2026-12-12"
+   },
+   "kolay": {
+    "yuzde": 79,
+    "tohum": 100,
+    "imza": "k34-kale-onu|7|{\"gold-dragon-wyrmling\":3,\"young-gold-dragon\":1}|null|",
+    "tarih": "2026-12-12"
+   }
+  },
+  "adult-gold-dragon": {
+   "normal": {
+    "yuzde": 55,
+    "tohum": 100,
+    "imza": "k34-kasaba-han|13|{\"adult-gold-dragon\":1}|null|",
+    "tarih": "2026-12-11"
+   },
+   "kolay": {
+    "yuzde": 79,
+    "tohum": 100,
+    "imza": "col|13|{\"adult-gold-dragon\":1}|null|",
+    "tarih": "2026-12-11"
+   }
+  },
+  "ancient-gold-dragon": {
+   "normal": {
+    "yuzde": 38,
+    "tohum": 100,
+    "imza": "col|20|{\"ancient-gold-dragon\":1,\"gold-dragon-wyrmling\":1}|null|",
+    "tarih": "2026-12-11"
+   },
+   "kolay": {
+    "yuzde": 73,
+    "tohum": 100,
+    "imza": "k34-kale-ic-avlu|20|{\"ancient-gold-dragon\":1}|{\"geciciCan\":40}|",
+    "tarih": "2026-12-12"
+   }
+  },
+  "silver-dragon-wyrmling": {
+   "normal": {
+    "yuzde": 73,
+    "tohum": 100,
+    "imza": "k29-buzul-kayalik|3|{\"silver-dragon-wyrmling\":3}|null|",
+    "tarih": "2026-12-11"
+   },
+   "kolay": {
+    "yuzde": 82,
+    "tohum": 100,
+    "imza": "k29-buzul-kayalik|3|{\"silver-dragon-wyrmling\":3}|{\"geciciCan\":4}|",
+    "tarih": "2026-12-11"
+   }
+  },
+  "young-silver-dragon": {
+   "normal": {
+    "yuzde": 64,
+    "tohum": 100,
+    "imza": "k29-buzul-tapinak|7|{\"silver-dragon-wyrmling\":3,\"young-silver-dragon\":1}|null|",
+    "tarih": "2026-12-11"
+   },
+   "kolay": {
+    "yuzde": 78,
+    "tohum": 100,
+    "imza": "k29-buzul-tapinak|7|{\"silver-dragon-wyrmling\":2,\"young-silver-dragon\":1}|null|",
+    "tarih": "2026-12-11"
+   }
+  },
+  "adult-silver-dragon": {
+   "normal": {
+    "yuzde": 57,
+    "tohum": 100,
+    "imza": "k29-buzul-tapinak|13|{\"adult-silver-dragon\":1,\"young-silver-dragon\":1}|null|",
+    "tarih": "2026-12-11"
+   },
+   "kolay": {
+    "yuzde": 70,
+    "tohum": 100,
+    "imza": "k29-buzul-tapinak|13|{\"adult-silver-dragon\":1,\"young-silver-dragon\":1}|{\"geciciCan\":40}|",
+    "tarih": "2026-12-11"
+   }
+  },
+  "ancient-silver-dragon": {
+   "normal": {
+    "yuzde": 31,
+    "tohum": 100,
+    "imza": "k29-buzul-tapinak|20|{\"ancient-silver-dragon\":1}|null|",
+    "tarih": "2026-12-11"
+   },
+   "kolay": {
+    "yuzde": 76,
+    "tohum": 100,
+    "imza": "k29-buzul-tapinak|20|{\"ancient-silver-dragon\":1}|{\"kurtarmaAvantaji\":[\"con\"],\"geciciCan\":400}|",
+    "tarih": "2026-12-11"
+   }
+  }
+ }
+}

@@ -19,6 +19,7 @@
 import type { DiceRequest, RollMode } from '../../rules/dice';
 import type { Offset } from '../../rules/hex';
 import { execute } from '../commands';
+import { dengeSifirOn } from '../dengeSifirSurum';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant, Command, CommandContext } from '../types';
 import roles from '../../../data/yz-roller.json';
 
@@ -180,12 +181,15 @@ const FIELD_VALUE = (roles as unknown as { etkiAlanDegeri: Record<string, number
 const EFFECT_DEFAULT = roles.sabitler.etkiDegeri;
 /**
  * K59: süren etkinin tehdit oranı ölçeğinde değeri: tanınan alanların toplamı (en çok `_enCok`); hiç tanınan alan
- * yoksa varsayılan (`etkiDegeri`), yalnız durum veriyorsa 0 (durum ayrıca sayılır); hasarla biten etki yarı.
+ * yoksa varsayılan (`etkiDegeri`), yalnız durum veriyorsa 0 (durum ayrıca sayılır); hasarla biten etki yarı. DENGE-SIFIR (138+):
+ * yalnız süregelen/gecikmeli hasar (`delayed`, `ongoing`) taşıyan etki 0 (hasarı ayrıca sayılır).
  */
-export function effectWeight(e: ActiveEffect): number {
+export function effectWeight(e: ActiveEffect, dotZero = false): number {
   const rec = e as unknown as Record<string, unknown>;
   let v = 0;
   for (const [k, w] of Object.entries(FIELD_VALUE)) if (!k.startsWith('_') && rec[k] !== undefined && rec[k] !== false) v += w;
+  // Görev DENGE-SIFIR (138+, `dotZero`): yalnız süregelen/gecikmeli hasar taşıyan etki (Acid Arrow) zayıflatma değildir.
+  if (v === 0 && dotZero && (rec.delayed !== undefined || rec.ongoing !== undefined)) return 0;
   if (v === 0) return e.grants?.length || DISABLE.some((k) => rec[k]) ? 0 : EFFECT_DEFAULT;
   v = Math.min(v, FIELD_VALUE._enCok ?? 1);
   return e.breakOnDamage ? v * 0.5 : v;
@@ -225,7 +229,7 @@ function outcomeOf(before: BattleState, r: RunOut): Outcome {
     const be = new Set((b.effects ?? []).map((e) => e.id));
     const fresh = a ? (a.effects ?? []).filter((e) => !be.has(e.id)) : [];
     o.effs[id] = fresh.map((e) => e.name ?? e.id);
-    o.effv[id] = fresh.reduce((v, e) => v + effectWeight(e), 0);
+    o.effv[id] = fresh.reduce((v, e) => v + effectWeight(e, dengeSifirOn(before)), 0);
     const fl = new Set<string>();
     for (const e of fresh) for (const k of DISABLE) if ((e as unknown as Record<string, unknown>)[k]) fl.add(k);
     // Kuyruk K62 (sürüm 46): yeni Forcecage alanında tutsak kalan yaratık yalıtılmış sayılır (Resilient Sphere ile aynı değer).

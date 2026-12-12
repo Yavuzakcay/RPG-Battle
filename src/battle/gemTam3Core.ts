@@ -4,6 +4,7 @@
  */
 import data from '../../data/gem-tam3.json';
 import { GEM_TAM3_VERSION } from './gemTam3Surum';
+import { DENGE_SIFIR_VERSION } from './dengeSifirSurum';
 import { gemHatOf } from './gemTam2Core';
 import type { Monster } from '../data';
 
@@ -12,7 +13,14 @@ import type { Monster } from '../data';
 export interface GemSaldiriAyar { recharge?: number; zar?: string; alanFt?: number }
 export interface GemAyar { can?: number; hasar?: number; isabet?: number; dc?: number; ac?: number; saldiri?: Record<string, GemSaldiriAyar> }
 /** `gerekce`: ±%25'i aşan kol (`<kimlik>.<kol>`) ve gerekçesi. */
-export const GEM3 = data as unknown as { ayar: Record<string, GemAyar>; gerekce?: Record<string, string> };
+export const GEM3 = data as unknown as { ayar: Record<string, GemAyar>; gerekce?: Record<string, string>; s138?: Record<string, GemAyar> };
+
+/** Görev DENGE-SIFIR (138+): `s138` satırı aynı kimliğin 135 ayarının üstüne yazılır (yalnız verilen kollar). */
+export function gemAyarAt(id: string, v: number): GemAyar | undefined {
+  const a = GEM3.ayar[id];
+  const b = v >= DENGE_SIFIR_VERSION ? GEM3.s138?.[id] : undefined;
+  return b ? { ...a, ...b } : a;
+}
 
 /** "XdY+Z" zarını k ile ölçekler (zar sayısı en az 1, sabit yuvarlanır); ayrıştırılamazsa aynen. */
 export function scaleDice(expr: string | undefined, k: number): string | undefined {
@@ -27,7 +35,7 @@ export function scaleDice(expr: string | undefined, k: number): string | undefin
 /** 135+ savaşta canavar kaydına denge katmanı; taş ejderha değilse ya da ayar yoksa aynen. */
 export function gemTam3Monster(m: Monster, v: number): Monster {
   if (v < GEM_TAM3_VERSION || !gemHatOf(m.id)) return m;
-  const a = GEM3.ayar[m.id];
+  const a = gemAyarAt(m.id, v);
   if (!a) return m;
   const k = a.hasar ?? 1;
   return {
