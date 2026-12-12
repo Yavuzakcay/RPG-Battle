@@ -2,6 +2,35 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## GEM-IMZA-DOGRULA: Alfa yüzücü YZ, Omega Swallow kazı kilidi, Dungeondex imzaları ve savaş değerleri (2026-12-12; kural sürümü 140, kayıt sürümü 40 aynı)
+
+Kaynak rapor `harita/belgeler/GEM-IMZA-DOGRULA.md` (düzeltme durumu tablosu sonunda). Tek sabit `src/battle/gemDogrulaSurum.ts`
+`GEM_DOGRULA_VERSION`; 139 ve altı eski davranış. Testler `src/battle/gemDogrula.test.ts`, `src/dungeondex/gemDexDogrula.test.ts`.
+
+- **Yüzücü yapay zekâsı (140, iki taraf, bütün yüzücüler):** K73e'nin "menzilli tehdit sürerken batık kal" kuralı ve yüzeyde
+  dalma kaçınması yalnız can ≤ `k73e.kacisCan` iken işler (`ai.ts` `waterCommand65` `swimFlees`). Alphatiny ilk turda dalıp
+  savaşı batıkta boş geçiriyordu (139: 10 tohumda 110 turun 106'sı boş; 140: 55 turun 55'inde eylem). Alphanair ve Alphanite de
+  artık her tur savaşıyor. Lake Horse aynı kuraldan etkilenir; yeniden ölçülmedi.
+- **Omega Swallow (140):** Bite yakaladıktan sonra imza kazısı ve K73e kazısı yakalamayı bitirdiği için ikinci Bite hiç gelmiyordu.
+  Swallow evresindeki Omega, yutabileceği boyda yaşayan bir rakibi tutarken kazmaz (`gemTam2Core.ts` `omegaHolds`: imza YZ'si
+  `ai/behaviors.ts`, `gemImzaAiCommand`, `burrowCommand65`; Kadim'in tur sonu zorunlu kazısı `gemImza.ts`). Kalan sorun tasarım:
+  30 tohumda 43 yakalama, 0 yutma (hedef kaçış kontrolü ya da Misty Step ile kurtuluyor, pençeler hedefi aynı Multiattack'ta
+  düşürüyor, Omega düşüyor; Genç'in sınırı Small ve standart partide Small yok). Kullanıcı kararı bekliyor (ör. tek Bite'ta yutma).
+- **Dungeondex (sürümsüz, yalnız gösterim):** taş ejderhaların Dungeondex kaydı savaşın güncel katmanıyla (`catalog.ts`
+  `gemTam3Monster(…, CURRENT_RULES)`; can zarı, AC, isabet, DC, zar, Recharge, Tidal Surge alanı). Üretici
+  `scripts/katalog-f2-kadim.mjs` `imzaFeatures` imza satırlarını yazar (TR/EN): Omega Burrow In (sığ/derin) ve Swallow, Sigma
+  Crystal Invisibility ve Prism Ward, Delta Soar ve Storm Veil, Gamma Force Shield ve Frozen Dread, Alphazar Deep Dive; satırlar
+  `imza` etiketli, kaydın `traits` listesine girmez (motor ayrıştırmasın). Derin Omega'da kazma hızı. Alfa'nın bonus eylemli imzası
+  yok, bu yüzden satırı da yok (yeni mekanik gerekir; kullanıcı kararı).
+- **Üretici koruması:** `katalog-f2-kadim.mjs` `data/sim-boss.json`'daki mevcut taş ejderha (`mucevher`) satırlarını artık ezmez,
+  yalnız eksik olanı ekler (GEM-TAM-3 ve DENGE-SIFIR'ın elle ayarları sessizce geri dönüyordu).
+- **Omegazar savaş kartı:** derin kazı metnindeki çelişki düzeltildi (tek tur kuralı önce, zorunlu kazı "bunun dışında"; TR/EN).
+- **Test değişikliği:** `src/dungeondex/canavarAciklama.test.ts` sayısal tutarlılığı taş ejderhalarda savaş katmanıyla karşılaştırır
+  (metin artık o değerleri yazıyor).
+- **Denge:** Alfa satırları 140'ta yeniden ölçüldü (`harita/belgeler/DENGE.md` "GEM-IMZA-DOGRULA"); 139 ölçümü çoğunlukla
+  hareketsiz ejderhayla alınmıştı. Aralık dışı satırlar ayarlanmadı, `data/boss-denge-olcum.json` 139 değerlerinde kaldı (kilit
+  testi ayar imzasına bakar, sürüme bakmaz); ayar turu kullanıcı kararı bekliyor.
+
 ## TEMIZLIK-DND C kalanları: stat bloğu uyumu esas, tek boss için SRD bütçe gösterimi (2026-12-12; kural sürümü 139, kayıt sürümü 40 aynı)
 
 Kullanıcı kararı: TEMIZLIK-DND C'nin kullanıcıya bırakılan beş maddesinde SRD stat bloğu uyumu esas; özgün olan Han-ı Yağma ve tek
