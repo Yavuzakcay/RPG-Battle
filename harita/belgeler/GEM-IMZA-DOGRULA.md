@@ -86,3 +86,92 @@ Beklenen: Yavru -tiny, Genç -nair, Yetişkin -nite, Kadim -zar (EJDERHA-AD-YENI
 ## Doğrulama
 
 Yalnız belge: typecheck ve build gerekmedi, `check:harita` ve `check:ses` dokunulmadı. İlgili birim testleri çalıştırıldı (82 geçti).
+
+## 7. Düzeltmeler ve ek denetim (GEM-IMZA-DUZELT, 2026-12-12, kural sürümü 139)
+
+Kararlar DECISIONS.md "ALFA-YZ, OMEGA-YUT, GEM-DEX". §4'ün 2, 3 ve 6. maddeleri bu görevde ele alındı; 1, 4, 5 ve 7 aynen.
+
+### 7.1 Alfa amfibi YZ (madde 2)
+
+- **139+ (`alfaYzSurum.ts`):** batık Alfa bu tur saldıramıyorsa ve eylemi duruyorsa yüzeye çıkar. Eylemini kullanmışsa batık kalır,
+  böylece vurup dalar ve aynı turda çık-dal salınımı olmaz. Yüzeydeyken menzilli tehditten kaçınmak için yalnız eylemini kullandıktan
+  sonra dalar. Batıkken saldırabiliyorsa saldırır. Alphazar'ın kendi dalış yolu aynen.
+- **Test (`alfaYz.test.ts`):** Alphatiny ilk 5 turda 138'de en az 3 tur boş, 139'da 0 tur boş ve daha çok saldırı yapıyor.
+  Alfa dışı satırlarda (Sigmatiny, Deltatiny) 138 = 139.
+
+### 7.2 Omega Swallow (madde 3)
+
+Swallow'un hiç tetiklenmemesinin nedenleri:
+
+| Neden | Hata mı | 139'da |
+|---|---|---|
+| Yetişkin/Kadim Bite erişimi 15 ft. Yakalama erişimden kuruluyor, ama `grappleCleanup` her yakalamayı bitişiklikle denetliyor. Hedef aynı tur sonunda bırakılıyordu. | **Hata.** SRD 5.2.1: Grappled, yakalamanın menzili aşılınca biter. | Düzeldi: Omega'nın yakalama menzili Bite erişimi (`omegaGrappleRangeFt`). |
+| Omega kendi kazısıyla yakalamayı bitiriyordu: imza (`gem-imza`), K73e kazma, Kadim'in zorunlu tur sonu kazısı. | **Hata** (YZ kendi tutuşunu bozuyordu). | Düzeldi: yutabileceği hedefi tutan Omega kazmaz (`omegaHolding`). |
+| Genç yalnız Small yutar; parti Medium. | Tasarım (`yut.boyut`). | Aynen. |
+| Yutma komut sonunda ayaktaki hedefte değerlendirilir. Aynı Multiattack'ın Claw'ı hedefi 0 HP'ye indirirse yutma olmaz. | Tasarım (0 HP'deki hedefe ek yok). | Aynen. |
+| Oyuncu kaçışı (DC 21–26), Misty Step, Omega'nın ölümü. | Meşru. | Aynen. |
+| Kadim'in Multiattack'ı tuttuğu hedef yerine başkasına yönelebiliyor (8 Multiattack'tan 4'ü). | YZ hedef seçimi; hata değil. | Aynen. |
+
+- **İz (30'ar tohum, standart parti, 139):** Omeganite 23 yakalama, Omegazar 25 yakalama, Swallow yine 0.
+- **Yakalamaların bitme nedenleri:**
+  - kaçış: 6 / 10;
+  - yakalayanın ölümü: 10 (Omeganite);
+  - "mesafe açıldı": 7 / 12. Bunların hepsi 0 HP'deki hedef ya da ışınlanmadan; elle bakılan bütün imza ve kazı kayıplarında tutulan hedef 0 HP'deydi.
+- **Sonuç:** iki hata düzeldi; Swallow artık mümkün ama bu partilerle seyrek. Seyrekliğin nedeni yukarıdaki tasarım ve meşru nedenler.
+- **Test:** `omegaYut.test.ts`. 15 ft'teki yakalama 139'da sürer ve ikinci Bite yutar; 138'de biter; menzil dışında biter; tutan Omega imzayla kazmaz.
+
+### 7.3 Dungeondex ve Omegazar metni (madde 6)
+
+- **Dungeondex kartı:** taş ejderha kartında "Taş ejderha imzası / Gem dragon signature" bölümü (`src/dungeondex/gemDex.ts`):
+  - bonus eylemli imza (Omega, Sigma + Prism Ward, Delta, Gamma);
+  - Frozen Dread, Storm Veil;
+  - Swallow (Genç+);
+  - Alphazar dalışı;
+  - not: "Sayılar taban değerdir; savaşta evre ayarı uygulanır".
+- **Hız satırı:** Omega derin kazı hızı eklendi (Omeganite kazma 40 ft, Omegazar 50 ft).
+- **Alfa Yavru/Genç/Yetişkin kartı:** Alfa'nın bonus imzası yok (madde 1), bu kartlarda bölüm çıkmaz.
+- **Omegazar metni:** "en çok bir tam tur yer altında kalır, sonra yüzeye çıkar ve o tur yeniden kazamaz; sonraki bir turunu yüzeyde bitirirse kendiliğinden yeniden kazar" (TR/EN). Aynı metin savaş kartında ve Dungeondex'te.
+
+### 7.4 Baz yaratık imzaları denetimi (yalnız denetim, kod yazılmadı)
+
+Kaynak: DECISIONS.md GEM-TAM-2 (G–M), `data/gem-tam2.json`, `src/rules/gemYoldas.ts`, `gemTam2Breath.ts`, testler `gemTam134`, `gemYoldas`.
+
+| Konu | Durum | Ayrıntı |
+|---|---|---|
+| (a) Sigma barış: koruma + charm (Guardian Veil) | **yok** | Yalnız veri `prizma.baris: ["koruma", "charm"]`; kodda okuyan yok, Serüven/yerleşim arayüzü yok. Savaştaki Sigma Attribute 20 aurası (60 ft dostlara Blinded/Charmed bağışıklığı) ayrı ve çalışır. |
+| (a) Delta barış: "dinginlik" | **yok** | Yalnız veri `ortu.baris: ["dinginlik"]`; bağlanma noktası `alarm.ts` `calm` olarak not edilmiş, çağıran yok. Simülasyon hep alarmlı. |
+| (b) Sigma Radiant Mending (zaferden sonra partiye 2d8/4d8/6d8/8d8) | **kısmi** (yalnız veri + saf fonksiyon) | `radiantMendingDice`; savaş sonu/Serüven zafer adımına bağlı değil. |
+| (b) Gamma Force Bulwark (savaş başı parti geçici canı 5/10/20/40) | **kısmi** (yalnız veri + saf fonksiyon) | `forceBulwarkTempHp`; `startBattle`'a bağlı değil. |
+| (b) Alfa Tide Passage (su soluma, yüzme, derin su sınırı yok, su sınavına avantaj) | **kısmi** (yalnız veri + saf fonksiyon) | `tidePassage`; `deepWater.ts` ve `link_check`'e bağlı değil. |
+| (b) Omega Earthen Path (30 ft parti zorlu arazisiz, gizli geçit avantajı) | **kısmi** (yalnız veri + saf fonksiyon) | `earthenPath`; `moveCostFn`'e bağlı değil. |
+| (b) Delta Serene Presence (dinlenmede +1 Exhaustion azalması; Yavru yalnız uzun) | **kısmi** (yalnız veri + saf fonksiyon) | `sereneExhaustion`; `characterRest.ts`'e bağlı değil. |
+| (b) Ortak not | — | Ejderha yoldaşı/bineği olarak partiye katılma akışı (Carrier's Imprint, `gemEggLine`) da Serüven'e bağlı değil. Yoldaş güçlerinin hepsi bu yüzden oyuncuya şu an ulaşmıyor. |
+| (c) Alfa Mavi Şimşek (Blue Lightning) | **var** | Deafened + Prone + itme 10/15/30/30 ft (Yetişkin+ konsantrasyon kırma); suya yıldırım elementi. ×2'de itme ft'si iki kat (10 → 20 ft gözlendi), Deafened süresi iki kat. |
+| (c) Omega Kızıl Duman (Crimson Smoke) | **var** | İyileşme engeli (`noHeal`) 1 tur, ×2'de 2 tur. ⚠ "En yüksek can düşüşü" alan nefesi yolunda işlemiyor (GEM-TAM-2 G, değişmedi). |
+| (c) Delta Yeşim Işın (Jade Beam) | **var** | Tepki kaybı + Yavru −1d4 / Genç −1d6 zar cezası, Yetişkin/Kadim Stunned. ×2'de süre 2 tur ve −2d4/−2d6. |
+| (c) Sigma Gökkuşağı (Rainbow Burst) | **var** | Blinded (süresi kademeyle); nefes Sigma'nın yerini açığa çıkarır. |
+| (c) Gamma Mor Ses Dalgaları (Violet Soundwave) | **var** | Çekme 10/15/30/30 ft, Genç+ hız 0, Yetişkin+ Prone. ×2'de çekme ft'si iki kat, hedef Gamma'ya ulaşınca durur. ⚠ "Kaynağın tur başına dek" süreli hız 0 ×1'de de 2 tura yazılıyor (`until` +2); etkisi aynı (Gamma'nın sonraki tur başında biter). |
+| (c) Kademe ölçeği | **var** | Kurtarma toplamı ≥ 15 ek etki yok, 10–14 ×1, < 10 ×2 (`gemKademe`; test "kademe sınırları: 15 → yok, 14 ve 10 → ×1, 9 → ×2"). Ek etki kurtarmayı başaran hedefe de gelir; hasar kademeden bağımsız. 0 HP'deki hedefe ek yok. |
+| (d) Omega yenilenme kilidi | **var** | Yalnız Yetişkin ve Kadim (`dusenGecici` yalnız omegadrake/omegawyrm). Menzil 30 ft (134+; 132–133'te 60 ft). Etki `noRegen`: canavar Regeneration'ı, `regen` (Ring of Regeneration, Regenerate) ve tur başı iyileştiren aura engellenir. İksir, Healing Word, Cure Wounds, Lay On Hands, Hit Die ve Second Wind serbest. Testler `gemTam134` "menzil 30 ft", "Ring of Regeneration…", "anlık iyileştirme serbest". |
+
+**Eksik listesi:**
+- (a) iki barış etkisi: yok.
+- (b) beş yoldaş gücü, Sigma'nın savaş sonrası iyileştirmesi dahil: yalnız veri + saf fonksiyon, bağlı değil.
+- (c) Omega "en yüksek can düşüşü" alan nefesinde: yok.
+- Bunlar için kod yazılmadı (görev yalnız denetimdi).
+
+### 7.5 Alfa denge (100 tohum)
+
+Ölçüm sürüyor (4 satır × Normal/Kolay × k18-fighter, k18-wizard, 100 tohum); sonuç ayrı commit ile.
+
+### 7.6 Doğrulama
+
+- typecheck temiz; build yeşil (ana parça 444,66 kB / 500).
+- Testler geçti:
+  - `omegaYut`, `alfaYz`, `grapple`;
+  - `gemTam134`, `gemImza130`, `gemDenge131`, `gemTam132`, `gemTam135`;
+  - `k73e`, `dalis`, `ruleVersion`, `g6`;
+  - `modulBaslatma`, `kancaYaprak`;
+  - `gemDex`, `dungeondex`, `canavarAciklama`, `strings`;
+  - `gostermelikYok`, `bossDengeKilit`.
+- `check:harita` ve `check:ses`: dokunulmadı.

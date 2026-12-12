@@ -14,7 +14,8 @@ import { grappleCapReached } from './katalog110';
 import { cuttingWordsCheck } from './reactions';
 import { formMonsterId } from './shapeMonsterCore';
 import { ws92On } from './ws92Surum';
-import { adjacent3D, k73bOn } from './adjacency';
+import { adjacent3D, gap3D, k73bOn } from './adjacency';
+import { omegaGrappleRangeFt } from './gemTam2Core';
 import { checkBase } from './ruleVersion';
 import { extrasTotal, rollExtras } from '../rules/attack';
 import { finishCheck, saveDice } from './effectDice';
@@ -35,7 +36,7 @@ import type { BattleEvent, BattleState, Combatant, Command } from './types';
 import { flySpeed } from './flight';
 import { globalRule } from './ruleControl';
 import { saveVs } from './te99Surum';
-import { ftToHex, hexToFt, adjacentFt, adjacentHexes, costHexes, type HexScaleSrc } from '../rules/hexScale';
+import { ftToHex, hexToFt, adjacentFt, adjacentHexes, costHexes, withinFt, type HexScaleSrc } from '../rules/hexScale';
 
 const SIZES = ['T', 'S', 'M', 'L', 'H', 'G'] as const;
 /** Hedef boyut sınırına uyuyor mu ("Large or smaller"). */
@@ -105,12 +106,14 @@ export function grappleCleanup(state: BattleState): BattleEvent[] {
   for (const c of Object.values(state.combatants)) {
     if (!c.grapple) continue;
     const g = state.combatants[c.grapple.by];
+    // Görev OMEGA-YUT (139+): Omega Bite yakalamasının menzili Bite erişimi.
+    const omegaFt = g ? omegaGrappleRangeFt(state, g) : null;
     const reason = !g || !isTargetable(g) ? 'yakalayan düştü'
       : g.asleep ? 'yakalayan uyuyor' : isIncapacitated(g.conditions) ? 'yakalayan etkisiz'
         : !isTargetable(c) ? 'yakalanan düştü'
           // Kuyruk K69 (sürüm 53, çok altıgen): bitişiklik gövdeler arası (çapalar arası değil).
           // Kuyruk K73b (sürüm 63+): 3B bitişiklik: yakalayan uçarak 10 ft yükselirse yakalama biter (taşıma yok, ⚠).
-          : state.map && g.pos && c.pos && (k73bOn(state) ? !adjacent3D(state, g, c) : !adjacentFt(isMultiHex53(state, g) || isMultiHex53(state, c) ? gap(state, g, c) : distance(g.pos, c.pos), state)) ? 'aralarında mesafe açıldı' : null;
+          : state.map && g.pos && c.pos && (omegaFt ? !withinFt(gap3D(state, g, c), omegaFt, state) : k73bOn(state) ? !adjacent3D(state, g, c) : !adjacentFt(isMultiHex53(state, g) || isMultiHex53(state, c) ? gap(state, g, c) : distance(g.pos, c.pos), state)) ? 'aralarında mesafe açıldı' : null;
     if (reason) out.push({ type: 'grapple_ended', targetId: c.id, reason });
   }
   return out;

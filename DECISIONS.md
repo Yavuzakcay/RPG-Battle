@@ -2,6 +2,36 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ALFA-YZ, OMEGA-YUT, GEM-DEX: taş ejderha imza düzeltmeleri (2026-12-12; kural sürümü 139, kayıt sürümü aynı)
+
+GEM-IMZA-DOGRULA raporunun (`harita/belgeler/GEM-IMZA-DOGRULA.md`) bulgularına göre. Ayrıntı raporun §7'sinde.
+
+- **ALFA-YZ (139, `src/battle/alfaYzSurum.ts` `ALFA_YZ_VERSION`):** `ai.ts` `waterCommand65`'in "menzilli tehdit sürerken
+  yüzücü batık kalır" kuralı amfibi Alfa'yı (nefes sınırı yok) hiç yüzeye çıkarmıyordu; Alphatiny ilk turunda dalıp savaşın kalanını
+  `end_turn` ile geçiriyordu. 139+'da Alfa hattı (dört evre, `gemHatOf` `alpha`): batıkken bu tur saldıramıyorsa ve eylemi duruyorsa
+  yüzeye çıkar; eylemini kullanmışsa batık kalır (vur-dal; aynı turda çık-dal salınımı yok); yüzeyde menzilli tehditten kaçınma
+  dalışı yalnız eylemi kullanıldıktan sonra. Batıkken saldırabiliyorsa zaten saldırır (önceki adaylar). Alphazar'ın dalış yolu
+  (`dalisSpec`) aynen. Yalnız YZ kararı; Alfa dışı satırlarda 138 = 139 (test `bossDengeSig`). Test `src/battle/alfaYz.test.ts`.
+- **OMEGA-YUT (aynı sürüm, `src/battle/omegaYutSurum.ts`):** Swallow gerçek savaşta hiç olmuyordu. Nedenler: (1) Yetişkin/Kadim
+  Bite erişimi 15 ft; Bite yakalaması erişimden kuruluyor ama `grapple.ts` `grappleCleanup` her yakalamayı bitişiklikle denetliyor,
+  hedef aynı tur sonunda bırakılıyordu. SRD 5.2.1 Grappled: koşul "the grapple's range" aşılınca biter. 139+'da Omega'nın yakalama
+  menzili Bite erişimi (`gemTam2Core.ts` `omegaGrappleRangeFt`; başka yakalamalar aynen). (2) Omega kendi kazısıyla (imza, K73e
+  kazma, Kadim zorunlu tur sonu kazısı) yakalamayı bitiriyordu. 139+'da yutabileceği (boyut sığar, ayakta, yutulmamış) hedefi tutan
+  Omega kazmaz (`gemImza.ts` `omegaHolding`; `ai.ts`, `ai/behaviors.ts` `abilityCands`). Hata sayılmayıp değiştirilmeyenler:
+  Genç yalnız Small yutar (parti Medium), yutma komut sonunda ayaktaki hedefte (aynı Multiattack'ın Claw'ı hedefi 0 HP'ye
+  indirirse yutma yok), kaçış DC'si 21–26'ya karşı oyuncu kaçışı ve ışınlanma, Kadim'in Multiattack'ı tuttuğu hedefe değil başkasına
+  yöneltmesi. 30'ar tohumluk izde (standart parti) Swallow yine 0: yakalamalar artık turdan tura sürüyor, kalan kayıplar yukarıdaki
+  meşru nedenlerden. Test `src/battle/omegaYut.test.ts`.
+- **GEM-DEX (sürümsüz, yalnız Dungeondex):** taş ejderha kartında "Taş ejderha imzası" bölümü (`src/dungeondex/gemDex.ts`): dört
+  hattın bonus eylemli imzası (savaş kartıyla aynı metin), Gamma Frozen Dread, Delta Storm Veil, Omega Swallow (Genç+), Alphazar
+  dalışı ve "sayılar taban değer, savaşta evre ayarı uygulanır" notu; Omega derin kazı hızı (`kazmaFt`) hız satırında. Değerler motorun
+  verisinden güncel kurallarla; metinler `strings.tr2.ts`/`strings.en.ts` `dex.kat.gem`. Satırlar veriden üretildiği için
+  `canavarAciklama.test.ts` sayımı bu bölümü ayrı denetler (Mühür Ruhu gibi). Test `src/dungeondex/gemDex.test.ts`.
+- **Omegazar kart metni (sürümsüz):** "kendiliğinden yeniden kazar" ile "sonra bir tur yüzeyde" çelişkili okunuyordu. Davranış:
+  en çok bir tam tur yer altında, sonra yüzeye çıkar, o tur yeniden kazamaz (`yorgun`), sonraki bir turunu yüzeyde bitirirse
+  kendiliğinden kazar. Metin buna göre (TR/EN `omegaDerin`).
+- **Denge:** Alfa dört satırı 100 tohumla yeniden ölçüldü (DENGE.md "ALFA-YZ"); canavar verisine dokunulmadı.
+
 ## YOLDAS-KARAR: Hardal Demirdöğen partiye 10. seviyede Cleric 8 / Barbarian 2 katılır (2026-12-11; kural sürümü ve kayıt sürümü aynı)
 
 - **Kullanıcı kararı:** Hardal partiye **10. seviyede Cleric 8 / Barbarian 2** olarak katılır; ilk sınıf Cleric (Demirci

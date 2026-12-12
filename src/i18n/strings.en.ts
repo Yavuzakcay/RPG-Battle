@@ -331,6 +331,16 @@ export const en: Strings = {
     speedKind: { fly: 'fly', swim: 'swim', climb: 'climb', hover: 'hover', burrow: 'burrow', earthBend: 'Earth Bending' } as Record<string, string>, footprint: 'Footprint', hexes: (n: number) => `${n} hexes`,
     /** KATALOG-DEX-DENGE-HAZIRLIK: catalog monster card (Seal Spirit evolution line, damage immunity/vulnerability, action rows, Phase 2). */
     kat: {
+      /** GEM-DEX: gem dragon signature section (values from the current rules). */
+      gem: {
+        title: 'Gem dragon signature', bonus: 'Bonus action', pasif: 'Passive', ek: 'Bite rider',
+        korku: (ft: number) => `Frozen Dread: at the start of each of the Gamma's turns, every enemy within ${ft} ft that can see it makes a WIS saving throw against its breath DC; on a failure it is Frightened and its speed is 0 until the start of the Gamma's next turn. A successful save grants immunity for this battle.`,
+        ortu: (ft: number, ceza: number) => `Storm Veil: a storm shroud within ${ft} ft of the Delta. An enemy attacking from or into this area has disadvantage on ranged attacks; enemies in the area take −${ceza} to passive Perception.`,
+        yut: (boyut: string, zar: string, pct: number) => `Swallow: a Bite hit grapples the target (grapple range is the Bite's reach). Another Bite hit against a held ${boyut} or smaller creature that is still standing swallows it: Blinded and Restrained, ${zar} necrotic at the start of each turn. If the Omega takes damage equal to ${pct}% of its maximum HP in a single turn, it makes a DC 15 CON saving throw or regurgitates the creature.`,
+        dalisAd: 'Alphazar dive',
+        dalis: (dc: number, durum: string | null, zorunlu: boolean) => `After using its action, it dives into deep water as a bonus action. Before it dives, each enemy within its reach can spend its reaction on a DC ${dc} Athletics check to hold it; the first success cancels the dive${durum ? ` and the Alphazar is ${durum} until the start of its next turn` : ''}.${zorunlu ? ' On a turn it makes a melee attack it cannot end its turn without diving, if it can dive.' : ''}`,
+        notAd: 'Note', not: 'Numbers are base values; in battle the stage adjustment (HP, damage, attack bonus, DC, AC) applies.',
+      },
       evo: 'Evolution', sv: (n: number) => `Lv.${n}`, line: (dmg: string) => `${dmg} line`, immune: 'Damage immunities', vuln: 'Vulnerabilities', defense: 'Defenses', phases: 'Phases',
       phase2: 'Phase 2 (half HP)', melee: 'Melee attack', ranged: 'Ranged attack', reach: (ft: number) => `reach ${ft} ft`,
       range: (ft: number) => `range ${ft} ft`, hit: 'Hit', plus: ' plus ', times: (n: number) => ` ${n} times per turn (Multiattack).`,
@@ -1515,7 +1525,7 @@ export const en: Strings = {
       reactions: (ready: boolean, list: string) => `Reaction: ${ready ? 'ready' : 'used'}${list ? ` · ${list}` : ''}`,
       gemImza: {
         omegaSig: 'Burrow In (bonus action): shallow dig, half damage from everything until its next turn',
-        omegaDerin: (ft: number, zorunlu: boolean, tekTur?: boolean) => `Burrow In (bonus action): goes underground (burrow ${ft} ft), can't be targeted${zorunlu ? '; if it ends its turn on the surface, it burrows again on its own' : ''}${tekTur ? '; at most one turn underground in a row, then one turn on the surface' : ''}`,
+        omegaDerin: (ft: number, zorunlu: boolean, tekTur?: boolean) => `Burrow In (bonus action): goes underground (burrow ${ft} ft), can't be targeted${tekTur ? '; stays underground at most one turn in a row, then surfaces and cannot burrow again that turn' : ''}${zorunlu ? (tekTur ? '; if it ends a later turn on the surface, it burrows again on its own' : '; if it ends its turn on the surface, it burrows again on its own') : ''}`,
         sigma: (pct: number, gizli?: boolean, prizma?: boolean) => `Crystal Invisibility (bonus action): doesn't end on attacking${gizli ? ", can't be targeted unless its location is revealed (an attack or breath reveals it until its next turn)" : ''}; breaks at half HP${prizma ? `. Prism Ward: ${pct}% of spell damage it takes is reflected to the caster` : `, then ${pct}% of damage is reflected to the attacker`}`,
         delta: (ft: number, yariFt?: number, zar?: string, dc?: number) => `Soar (bonus action): rises ${ft} ft, out of melee reach${yariFt ? ` · half damage from everything at ${yariFt} ft or higher` : ''}${zar ? ` · Dive: after descending, first melee hit +${zar}, DEX ${dc} or Prone` : ''}`,
         gamma: (shield: number, aura: number, recharge = 5) => `Force Shield (bonus action, Recharge ${recharge >= 6 ? '6' : `${recharge}–6`}): absorbs ${shield} damage · Healing Ban: no creature within ${aura} ft regains HP`,

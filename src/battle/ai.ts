@@ -21,13 +21,15 @@
  * fırsat saldırısı yiyecek yürüyüşten önce bonus eylemle ayrılır (Cunning Action). Konsantre
  * olan büyücü yeni bir konsantrasyon büyüsü yapmaz.
  */
-import { gemImzaAiCommand } from './gemImza';
+import { gemImzaAiCommand, omegaHolding } from './gemImza';
 import { gemOmegaTekTur } from './gemImzaCore';
 import { dalisAiCommand, dalisSpec } from './dalis';
 import { ownDroppedNear } from './heldItems';
 import { TRANSMUTE_TYPES } from './sorcerer';
 import { buyucu93On } from './buyucu93Surum';
 import { dengeSifirOn } from './dengeSifirSurum';
+import { alfaYzOn } from './alfaYzSurum';
+import { gemHatOf } from './gemTam2Core';
 import { B94_KINDS, druidChoice94, paladinChoice94, rangerChoice94 } from './ai/b94';
 import { ws92On } from './ws92Surum';
 import { limitsOn, liftPlan } from './nesneAgirlik';
@@ -3185,6 +3187,8 @@ function burrowField(state: BattleState, actor: Combatant, foes: Combatant[]): (
  */
 function burrowCommand65(state: BattleState, actor: Combatant, now: Command | null, canAct: boolean): Command | null {
   if (!actor.pos || !canBurrow(state, actor) || actor.civilian) return null;
+  // Görev OMEGA-YUT (139+): yutacağı hedefi tutan Omega kazmaz (kazı yakalamayı bitirir).
+  if (!actor.burrowed && omegaHolding(state, actor)) return null;
   const foes = foesOf(state, actor).filter((f) => f.pos && !f.burrowed);
   if (!foes.length) return null;
   const pos = actor.pos;
@@ -3259,6 +3263,7 @@ function dalgicDive(state: BattleState, actor: Combatant): Command | null {
 
 function waterCommand65(state: BattleState, actor: Combatant, now: Command | null): Command | null {
   if (!actor.pos || !mapHasDeepWater(state)) return null;
+  const alfa = alfaYzOn(state) && gemHatOf(actor.monsterId)?.hat === 'alpha';
   if (submerged(state, actor)) {
     const alt = altitudeOf(actor);
     const up = (): Command | null => {
@@ -3271,6 +3276,9 @@ function waterCommand65(state: BattleState, actor: Combatant, now: Command | nul
     const air = !breathesWater(actor) && (actor.mapStatus.breath ?? 0) >= breathLimit(actor) * K73E.nefesOrani;
     if (air) { const c = up(); if (c) k73eStats.airUp++; return c; }
     if (now) return null;
+    // Görev ALFA-YZ (139+): batık Alfa saldıramıyorsa çıkar (amfibi; tehditte batık kalıp boş tur geçirmez); eylemini
+    // kullanmışsa (vurup dalmış) batık kalır.
+    if (alfa) return actor.economy.action ? null : up();
     const foes = foesOf(state, actor);
     if (foes.some((f) => inWater(state, f))) return null;
     // Menzilli tehditten dalan yüzücü tehdit sürerken batık kalır (çıkıp yeniden dalma salınımı yok).
@@ -3279,7 +3287,8 @@ function waterCommand65(state: BattleState, actor: Combatant, now: Command | nul
   }
   if (!inWater(state, actor) || altitudeOf(actor) !== 0 || !hasSwimSpeed(actor, state)) return null;
   const dive: Command = { type: 'vertical_move', actorId: actor.id, toFt: -5 };
-  if (rangedThreat(state, actor)) {
+  // Görev ALFA-YZ (139+): Alfa menzilli tehditten yalnız eylemini kullandıktan sonra dalar (vur ve dal).
+  if (rangedThreat(state, actor) && (!alfa || actor.economy.action)) {
     if (tryCmd(state, actor, dive).ok) { k73eStats.diveAvoid++; return dive; }
     return null;
   }

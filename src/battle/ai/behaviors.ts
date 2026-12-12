@@ -10,6 +10,7 @@
  * - Sarf eşyası: yaralıyken iyileştirme iksiri (kendine ya da 5 ft içindeki dosta).
  * Saf.
  */
+import { omegaHolding } from '../gemImza';
 import { distance, ring, type Offset } from '../../rules/hex';
 import { items } from '../../data';
 import { IMZA_SPECS } from '../imza';
@@ -108,6 +109,8 @@ export function abilityCands(s: BattleState, a: Combatant, h: AiHelpers): Comman
   const out: Command[] = [];
   for (const ab of abilitiesOf(s, a)) {
     if (!abilityReady(a, ab) || ab.kind === 'ethereal' || ab.toggle) continue;
+    // Görev OMEGA-YUT (139+): yutacağı hedefi tutan Omega imzayla kazmaz.
+    if (ab.kind === 'gemImza' && omegaHolding(s, a)) continue;
     out.push({ type: 'monster_ability', actorId: a.id, abilityId: ab.id });
     if (ab.kind === 'pull' || ab.kind === 'save' || ab.kind === 'swallow') for (const f of h.foes.slice(0, 2)) out.push({ type: 'monster_ability', actorId: a.id, abilityId: ab.id, targetId: f.id });
   }

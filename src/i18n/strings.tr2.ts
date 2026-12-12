@@ -986,7 +986,7 @@ export const TR_EXTRA = {
       // Görev GEM-IMZA-HAREKET (130+): taş ejderha imzası (kart satırı).
       gemImza: {
         omegaSig: 'Toprağa Gömül (bonus eylem): sığ kazı, sonraki turuna dek bütün hasar yarı',
-        omegaDerin: (ft: number, zorunlu: boolean, tekTur?: boolean) => `Toprağa Gömül (bonus eylem): yer altına iner (kazma ${ft} ft), hedeflenemez${zorunlu ? '; turunu yüzeyde bitirirse kendiliğinden yeniden kazar' : ''}${tekTur ? '; art arda en çok bir tur yer altında, sonra bir tur yüzeyde' : ''}`,
+        omegaDerin: (ft: number, zorunlu: boolean, tekTur?: boolean) => `Toprağa Gömül (bonus eylem): yer altına iner (kazma ${ft} ft), hedeflenemez${tekTur ? '; yer altında art arda en çok bir tur kalır, sonra yüzeye çıkar ve o tur yeniden kazamaz' : ''}${zorunlu ? (tekTur ? '; sonraki bir turunu yüzeyde bitirirse kendiliğinden yeniden kazar' : '; turunu yüzeyde bitirirse kendiliğinden yeniden kazar') : ''}`,
         sigma: (pct: number, gizli?: boolean, prizma?: boolean) => `Kristal Görünmezlik (bonus eylem): saldırınca bitmez${gizli ? ', yeri açığa çıkmadıkça hedef seçilemez (saldırı ya da nefes yerini sonraki turuna dek açar)' : ''}; can yarıya inince kırılır${prizma ? `. Prism Ward: aldığı büyü hasarının %${pct}'i büyücüye yansır` : `, sonra vurana hasarın %${pct}'i yansır`}`,
         delta: (ft: number, yariFt?: number, zar?: string, dc?: number) => `Yüksel (bonus eylem): ${ft} ft havaya çıkar, yakın dövüşün erişimi dışında${yariFt ? ` · ${yariFt} ft ve üstünde bütün hasar yarı` : ''}${zar ? ` · Dalış: alçalıp ilk yakın dövüş isabetinde +${zar}, DEX ${dc} ya da Prone` : ''}`,
         gamma: (shield: number, aura: number, recharge = 5) => `Kuvvet Kalkanı (bonus eylem, Recharge ${recharge >= 6 ? '6' : `${recharge}–6`}): ${shield} hasar emer · İyileştirme Engeli: ${aura} ft içinde kimse HP kazanamaz`,
@@ -1421,6 +1421,16 @@ export const TR_EXTRA = {
     speedKind: { fly: 'uçuş', swim: 'yüzme', climb: 'tırmanma', hover: 'süzülür', burrow: 'kazma', earthBend: 'Toprak Bükme' } as Record<string, string>, footprint: 'Kaplama', hexes: (n: number) => `${n} altıgen`,
     /** KATALOG-DEX-DENGE-HAZIRLIK: katalog canavarı kartı (Mühür Ruhu evrim çizgisi, hasar bağışıklığı/zayıflık, eylem satırları, Faz 2). */
     kat: {
+      /** Görev GEM-DEX: taş ejderha imza bölümü (değerler güncel kurallarla). */
+      gem: {
+        title: 'Taş ejderha imzası', bonus: 'Bonus eylem', pasif: 'Pasif', ek: 'Bite eki',
+        korku: (ft: number) => `Frozen Dread: Gamma'nın her tur başında ${ft} ft içindeki ve onu gören her düşman, nefes DC'sine karşı WIS kurtarma zarı atar; başarısızlıkta Gamma'nın sonraki turunun başına dek Frightened ve hızı 0 olur. Başarılı kurtarma bu savaş için bağışıklık verir.`,
+        ortu: (ft: number, ceza: number) => `Storm Veil: Delta'nın ${ft} ft çevresinde fırtına örtüsü. Saldıran ya da hedefi bu alanda olan düşman menzilli saldırıda dezavantajlıdır; alandaki düşmanların pasif Algısı −${ceza}.`,
+        yut: (boyut: string, zar: string, pct: number) => `Swallow: Bite isabeti hedefi yakalar (yakalama menzili Bite erişimi). Yakaladığı ${boyut} ya da daha küçük, ayaktaki hedefe yeni bir Bite isabeti onu yutar: Blinded ve Restrained, her tur başında ${zar} necrotic. Omega bir turda azami canına oranla %${pct} ya da daha çok hasar alırsa DC 15 CON kurtarma zarı atar; başarısızlıkta yutulanı kusar.`,
+        dalisAd: 'Alphazar dalışı',
+        dalis: (dc: number, durum: string | null, zorunlu: boolean) => `Eylemini kullandıktan sonra bonus eylemle derin suya dalar. Dalmadan önce erişimindeki her düşman tepkisini harcayıp DC ${dc} Atletizm kontrolüyle onu tutmayı dener; ilk başarı dalışı iptal eder${durum ? ` ve Alphazar kendi sonraki turunun başına dek ${durum} olur` : ''}.${zorunlu ? ' Yakın dövüş saldırısı yaptığı turu, dalabiliyorsa dalmadan bitiremez.' : ''}`,
+        notAd: 'Not', not: 'Sayılar taban değerdir; savaşta evre ayarı (can, hasar, isabet, DC, AC) uygulanır.',
+      },
       evo: 'Evrim', sv: (n: number) => `Sv.${n}`, line: (dmg: string) => `${dmg} çizgisi`, immune: 'Hasar bağışıklığı', vuln: 'Zayıflık', defense: 'Savunma', phases: 'Fazlar',
       phase2: 'Faz 2 (yarı can)', melee: 'Yakın dövüş saldırısı', ranged: 'Menzilli saldırı', reach: (ft: number) => `erişim ${ft} ft`,
       range: (ft: number) => `menzil ${ft} ft`, hit: 'İsabet', plus: ' + ', times: (n: number) => ` Turda ${n} kez (Multiattack).`,

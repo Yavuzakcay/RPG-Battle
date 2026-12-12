@@ -9,7 +9,7 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { fuzyonMonsters, kadimMonsters, loadMonsters, monsters, muhurMonsters, yeniMonsters } from '../data';
 import { looksEnglish } from '../data/aciklamaDil';
-import { setLang } from '../i18n';
+import { setLang, t } from '../i18n';
 import { buildDex, loadDexExtras, type DexEntry } from './catalog';
 import liste from '../../data/canavar-ozellik.json';
 import kadimJson from '../../data/canavarlar-kadim.json';
@@ -84,8 +84,13 @@ describe('Canavar özellik ve eylem açıklamaları', () => {
     for (const r of rows) expect(r.text?.tr ?? r.text?.ui, r.name).toBeTruthy();
     // KATALOG-DEX-DENGE-HAZIRLIK: Mühür Ruhu kartının satırları veriden üretilir (`ui`, açıklama dosyası yok); ayrı denetlenir.
     const muhur = new Set(muhurMonsters().map((m) => m.id));
-    const missing = canavar.filter((e) => !muhur.has(e.id)).flatMap((e) => e.sections.flatMap((s) => s.rows)).filter((r) => !r.text?.tr).length;
+    // Görev GEM-DEX: taş ejderha imza bölümü de veriden üretilir (`ui`); ayrı denetlenir.
+    const gem = t().dex.kat.gem.title;
+    const missing = canavar.filter((e) => !muhur.has(e.id)).flatMap((e) => e.sections.filter((s) => s.title !== gem).flatMap((s) => s.rows)).filter((r) => !r.text?.tr).length;
     expect(missing).toBe(ALL.length - Object.keys(TR).length);
+    const gemRows = canavar.flatMap((e) => e.sections.filter((s) => s.title === gem).flatMap((s) => s.rows));
+    expect(gemRows.length).toBeGreaterThan(0);
+    for (const r of gemRows) expect(r.text?.ui, r.name).toBeTruthy();
     const muhurRows = canavar.filter((e) => muhur.has(e.id)).flatMap((e) => e.sections.flatMap((s) => s.rows));
     expect(muhurRows.length).toBeGreaterThan(0);
     for (const r of muhurRows) expect(r.text?.ui ?? r.text?.tr, r.name).toBeTruthy();

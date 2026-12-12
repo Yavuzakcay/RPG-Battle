@@ -28,6 +28,7 @@ import { gemDengeOn } from './gemDengeSurum';
 import { flySpeed, isAirborne } from './flight';
 import { gemFx131, gemFxId, gemImzaName, gemSpec, GEM_IMZA_ID, type GemImzaSpec } from './gemImzaCore';
 import { gemImzaOn } from './gemImzaSurum';
+import { omegaYutOn } from './omegaYutSurum';
 import { applyEvents } from './reduce';
 import { registerCommandEnd } from './turnHooks';
 // Görev GEM-TAM Faz 1 (132): Omega düşen rakip ve Alfa bağı kancaları (yan etkili içe aktarma).
@@ -109,6 +110,20 @@ const burrowEvent = (actor: Combatant): BattleEvent =>
  * Yapay zekâ kararı (yalnız imzalı canavar; 130+). `ok`: komut geçerli mi (kuru çalıştırma). Sigma ve Gamma bonus eylemi
  * turun başında; Omega (derin) ve Delta eylemden önce yüzeye/yere iner, eylemden sonra kazar/yükselir.
  */
+const YUT_SIZE = ['T', 'S', 'M', 'L', 'H', 'G'];
+/**
+ * Görev OMEGA-YUT (139+): Omega, Swallow boyutuna uyan ve kendi yakaladığı canlı bir hedefi tutuyor mu (yutmak için sonraki
+ * Bite'a dek yanında kalmalı; kazı yakalamayı bitirir).
+ */
+export function omegaHolding(state: BattleState, o: Combatant): boolean {
+  if (!omegaYutOn(state)) return false;
+  const h = gem2Of(state, o);
+  const max = h?.hat === 'omega' ? GEM2.yut.boyut[h.evre] : null;
+  if (!max) return false;
+  return Object.values(state.combatants).some((c) => c.grapple?.by === o.id && c.hp > 0 && !c.effects?.some((x) => x.swallowedBy)
+    && YUT_SIZE.indexOf(c.size ?? 'M') <= YUT_SIZE.indexOf(max));
+}
+
 export function gemImzaAiCommand(state: BattleState, actor: Combatant, ok: (c: Command) => boolean): Command | null {
   const spec = gemSpec(state, actor);
   if (!spec || !actor.pos) return null;
@@ -123,6 +138,8 @@ export function gemImzaAiCommand(state: BattleState, actor: Combatant, ok: (c: C
     }
     return null;
   }
+  // Görev OMEGA-YUT (139+): yutacağı hedefi tutarken kazmaz.
+  if (spec.hat === 'omega' && omegaHolding(state, actor)) return null;
   return canUse && ok(use) ? use : null;
 }
 
@@ -182,7 +199,7 @@ registerCommandEnd((before, next, events, cmd, rng) => {
     const o = apply(next, out).combatants[cmd.actorId];
     const spec = gemSpec(next, o);
     const cur = apply(next, out);
-    if (o && spec?.hat === 'omega' && spec.zorunlu && o.hp > 0 && o.pos && gemImzaProblem(cur, o) === null) out.push(...gemImzaEvents(cur, o));
+    if (o && spec?.hat === 'omega' && spec.zorunlu && o.hp > 0 && o.pos && !omegaHolding(cur, o) && gemImzaProblem(cur, o) === null) out.push(...gemImzaEvents(cur, o));
   }
   return out;
 });

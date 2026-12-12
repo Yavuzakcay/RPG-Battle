@@ -15,6 +15,7 @@ import { armorDetail, itemSummary, weaponDetail } from '../ui/equipmentText';
 import { featInfo, featureSummary, masteryDescription } from '../ui/descriptions';
 import { allInvocations } from '../rules/invocations';
 import { hexCount } from '../rules/footprint';
+import { gemBurrowFt, gemDexSection } from './gemDex';
 import { spellRitual } from '../rules/spellComponents';
 import { actionGlyph, itemGlyphs, spellGlyphs } from '../ui/glyph/glyphs';
 import { getLang, t, type Lang } from '../i18n';
@@ -533,6 +534,8 @@ export function buildDex(x: DexExtras): Record<DexCat, DexEntry[]> {
     // KATALOG-F2: katalog canavarında uçuş, yüzme, tırmanma ve süzülme de yazılır.
     const speed = !kat ? speed0 : [speed0, ...(m.fly ? [`${L.speedKind.fly} ${L.ft(m.fly)}`] : []), ...(m.swim ? [`${L.speedKind.swim} ${L.ft(m.swim)}`] : []),
       ...(srd?.tirmanma ? [`${L.speedKind.climb} ${L.ft(srd.tirmanma)}`] : []), ...(srd?.kazma ? [`${L.speedKind.burrow} ${L.ft(srd.kazma)}`] : []),
+      // Görev GEM-DEX: Omega derin kazı hızı imza verisinden (`gem-imza.json` `kazmaFt`).
+      ...(!srd?.kazma && gemBurrowFt(m.id) ? [`${L.speedKind.burrow} ${L.ft(gemBurrowFt(m.id)!)}`] : []),
       ...(srd?.suzulme ? [L.speedKind.hover] : [])].join(' · ');
     // Görev KESIM-VE-EKLEME: yeni yaratık ve füzyonun TR adı (TR arayüzde ikinci satır), vitrin görünümleri, giriş kartı bandı, ebeveynler.
     const lang = getLang();
@@ -567,6 +570,8 @@ export function buildDex(x: DexExtras): Record<DexCat, DexEntry[]> {
         const tr = trAciklama('canavar', ft.anahtar);
         return { name: ft.ad, tag: L.monsterKind[ft.tur] ?? ft.tur, glif: actionGlyph(ft.tur), text: tr ? { tr, en: en('canavar', ft.anahtar) } : { ui: L.noDesc } };
       }) }] : []), ...phaseSections(m.fazlar, L.kat.phases, getLang()),
+      // Görev GEM-DEX: taş ejderha imzası (bonus eylem, Frozen Dread, Storm Veil, Swallow, Alphazar dalışı; taban değer notu).
+      ...(() => { const g = gemDexSection(m.id, lang === 'en' ? 'en' : 'tr'); return g ? [g] : []; })(),
       // FUZYON-KUYRUK 4: Mühür Ruhu dışındaki `faz2` bloğu da kartta (önceden yalnız `muhurCard` yazıyordu; Zincirli Heykel (Chained Colossus), Gonca-i Bükrek, Cosmic Phoenix (Kozmik Anka), Titan of Nightmare).
       // Notun kendisi geçici canı da yazar (Kozmik Anka), ayrı sayı satırı yok.
       ...(!mc && !m.fazlar?.length && m.faz2?.not ? [{ title: L.kat.phase2, rows: [{ name: L.kat.phase2, text: { tr: m.faz2.not.tr, en: m.faz2.not.en } }] }] : [])],

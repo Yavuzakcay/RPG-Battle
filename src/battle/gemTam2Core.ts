@@ -6,6 +6,7 @@ import data from '../../data/gem-tam2.json';
 import { distance } from '../rules/hex';
 import { hexToFt } from '../rules/hexScale';
 import { GEM_TAM2_VERSION, gemTam2On } from './gemTam2Surum';
+import { omegaYutOn } from './omegaYutSurum';
 import type { Monster } from '../data';
 import type { BattleState, Combatant } from './types';
 
@@ -32,6 +33,17 @@ export const gemHatOf = (monsterId: string | undefined): { hat: GemHat5; evre: n
 /** Savaşçının hattı ve evresi (134+; kendi canavar kimliği). */
 export const gem2Of = (s: Pick<BattleState, 'kuralSurumu'> | undefined, c: Pick<Combatant, 'monsterId'> | undefined): { hat: GemHat5; evre: number } | undefined =>
   (gemTam2On(s) ? gemHatOf(c?.monsterId) : undefined);
+
+/**
+ * Görev OMEGA-YUT (139+; SRD 5.2.1 Grappled: yakalama "yakalamanın menzili aşılınca" biter): Swallow'lu Omega'nın (Genç ve
+ * üstü) Bite yakalamasının menzili Bite erişimi (10–15 ft); genel kural bitişiklik (`grapple.ts` `grappleCleanup`). Yoksa null.
+ */
+export function omegaGrappleRangeFt(s: Pick<BattleState, 'kuralSurumu'>, g: Pick<Combatant, 'monsterId' | 'attacks'>): number | null {
+  if (!omegaYutOn(s)) return null;
+  const h = gem2Of(s, g);
+  if (h?.hat !== 'omega' || !GEM2.yut.boyut[h.evre]) return null;
+  return g.attacks?.find((a) => a.name === 'Bite')?.reachFt ?? null;
+}
 
 /** İmza nefesinin kaydı (saldırı adı yeni ya da eski adla; 134+). */
 export function gemNefes(s: Pick<BattleState, 'kuralSurumu'>, monsterId: string | undefined, attackName: string): (Nefes & { hat: GemHat5; evre: number }) | undefined {
