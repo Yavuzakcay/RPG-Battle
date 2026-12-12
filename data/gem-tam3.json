@@ -114,5 +114,9 @@
  "s140": {
   "_aciklama": "Görev GEM-IMZA-DOGRULA (kural sürümü 140+): `ayar` ve `s138` üstüne yazılan alanlar (`gemAyarAt`; 139 ve altı aynen). Yüzücü yapay zekâsı düzelince (Alfa artık batıkta beklemiyor) Alphanite Normal %34 → %76, Kolay %80 → %100'e çıktı. İki ayar turu (100 tohum, iki parti): 1. tur bütün kollar sınırda (can/hasar 1,25, isabet +4, DC +5, AC +5) %19; 2. tur A (aşağıdaki) Normal %42, Kolay %83 (destek 120 aynı), B (can 1,2, hasar 1,2, isabet/DC/AC +2) Normal %50, Kolay %92. Her kol ±%25 içinde (test `src/battle/dengeSifir.test.ts`).",
   "alphadrake": {"can": 1.2, "hasar": 1.25, "isabet": 3, "dc": 3, "ac": 3}
+ },
+ "s142": {
+  "_aciklama": "Görev OMEGA-DREN (kural sürümü 142+): `ayar`, `s138` ve `s140` üstüne yazılan alanlar (`gemAyarAt`; 141 ve altı aynen). Omegazar Crimson Smoke'unun can düşüşü (`drainMax`) alan yolunda bağlanınca Normal %18 → %12, Kolay %70 → %56 (100 tohum, iki parti). Kullanıcı kararıyla tek küçük ayar turu: hasar 0,9 (can düşüşü alınan hasar kadar olduğundan hasar kolu) → Normal %23 (aralıkta), Kolay %65 (hedef altı, istisna; ikinci tur yok). Kol ±%25 içinde (test `src/battle/dengeSifir.test.ts`).",
+  "omegawyrm": {"hasar": 0.9}
  }
 }

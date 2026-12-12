@@ -48,7 +48,7 @@
   "young-silver-dragon.normal": "Görev DENGE-SIFIR madde 7 (kullanıcı: aralık dışıysa nedenini yaz, düzeltme öner, uygulama). %64 (100 tohum, hedef %65–70). Neden: 3 Yavru eşlikçide %64, 2 Yavru eşlikçide (Kolay listesi, destek yok) %78; hedef iki adımın arasında kalıyor, eşlikçi sayısı tek başına ince ayar yapamıyor. Öneri (uygulanmadı): 2 Yavru + 1 düşük CR eşlikçi (ör. CR 1/2 buz temalı yaratık) ya da 3 Yavru ile tapınak yerine k29-buzul-kayalik haritası; 100 tohumla ölçülmeli.",
   "alphlet.normal": "Görev GEM-IMZA-DOGRULA (kural sürümü 140; kullanıcı kararı 2026-12-12: biraz altında, kabul edilebilir). %62 (100 tohum, hedef %65–70). Neden: yüzücü yapay zekâsı düzeldi; 139'daki %68 çoğunlukla batıkta hareketsiz kalan ejderhayla ölçülmüştü. Ayar yapılmadı.",
   "alphyr.kolay": "Görev GEM-IMZA-DOGRULA (kural sürümü 140; iki ayar turu sınırı, kullanıcı kararı 2026-12-12). %91 (100 tohum, hedef %70–85). Kolay farkı yalnız parti desteği: geçici can 0 → %51 (Normal ile aynı), 80 → %91, 150 → %97. Uygulanan 80 (ölçülenlerin en yakını). Öneri (uygulanmadı, ölçülmedi): geçici can 40–50. Kullanıcı kararı 2026-12-12: istisna onaylandı, olduğu gibi kalır.",
-  "omegawyrm.normal": "Görev OMEGA-YUTMA (kural sürümü 141; ayar yapılmadı, kullanıcı yalnız yeniden ölçüm istedi). %18 (100 tohum, hedef %20–30; 139'da %23). Neden: tek Bite'ta yutma (Kadim Large ve altı, DC nefes DC'si) bir parti üyesini mide içinde 10d6 necrotic ile savaş dışı bırakıyor. Öneri (uygulanmadı, ölçülmedi): Omegazar'a gem-tam3 s140 ayarı (ör. can 0,9 ya da hasar 0,9) ya da Kadim'in yutma boyutunu Medium'a indirmek. Kullanıcı kararı 2026-12-12: istisna onaylandı, ayar yapılmaz."
+  "omegawyrm.kolay": "Görev OMEGA-DREN (kural sürümü 142; kullanıcı kararı: can düşüşü bağlanınca satır düşerse tek küçük ayar turu, ikinci tur yok). %65 (100 tohum, hedef %70–85; 141'de %70). 142'de Crimson Smoke'un can düşüşü (`drainMax`) alan yolunda bağlandı: ayarsız Normal %18 → %12, Kolay %70 → %56; `gem-tam3` `s142` hasar 0,9 ile Normal %23 (aralıkta, 141'in Normal istisnası kalktı), Kolay %65. Neden: nefese kalan (toplam < 15) her parti üyesinin azami canı aldığı hasar kadar düşüyor ve iyileşme o tavana takılıyor; Kolay desteği (300 geçici can) bu düşüşü karşılamıyor. Öneri (uygulanmadı, ölçülmedi): Omegazar Kolay desteğini 300 → 400 geçici can ya da Kolay listesinde can 0,9."
  },
  "satirlar": {
   "sigmlet": {
@@ -137,7 +137,7 @@
   },
   "omegadrake": {
    "kolay": {
-    "yuzde": 84,
+    "yuzde": 79,
     "tohum": 100,
     "imza": "k36-iskele|15|{\"omegadrake\":1}|{\"geciciCan\":300}||[[\"omegadrake\",{\"can\":0.8,\"hasar\":0.8,\"dc\":-1}]]",
     "tarih": "2026-12-12"
@@ -151,15 +151,15 @@
   },
   "omegawyrm": {
    "normal": {
-    "yuzde": 18,
+    "yuzde": 23,
     "tohum": 100,
-    "imza": "orman-kemik|20|{\"omegawyrm\":1}|null|",
+    "imza": "orman-kemik|20|{\"omegawyrm\":1}|null||[[\"omegawyrm\",{\"hasar\":0.9}]]",
     "tarih": "2026-12-12"
    },
    "kolay": {
-    "yuzde": 70,
+    "yuzde": 65,
     "tohum": 100,
-    "imza": "orman-kemik|20|{\"omegawyrm\":1}|{\"geciciCan\":300}|",
+    "imza": "orman-kemik|20|{\"omegawyrm\":1}|{\"geciciCan\":300}||[[\"omegawyrm\",{\"hasar\":0.9}]]",
     "tarih": "2026-12-12"
    }
   },
