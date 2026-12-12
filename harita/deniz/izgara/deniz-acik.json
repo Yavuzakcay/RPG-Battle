@@ -6,23 +6,38 @@
   "v1": null,
   "durum": "taslak",
   "gorseller": [
-    {
-      "varyant": "gunduz",
-      "dosya": "deniz/deniz-acik-su-alti-gunduz.jpg",
-      "boyut": [2480, 1664]
-    },
-    {
-      "varyant": "gece",
-      "dosya": "deniz/deniz-acik-su-alti-gece.jpg",
-      "boyut": [2480, 1664]
-    }
+    { "varyant": "gunduz", "dosya": "deniz/deniz-acik-su-alti-gunduz.jpg", "boyut": [2480, 1664] },
+    { "varyant": "gece", "dosya": "deniz/deniz-acik-su-alti-gece.jpg", "boyut": [2480, 1664] }
   ],
   "izgara": {
-    "sutun": 15,
-    "satir": 8,
-    "kose": [[20, 15], [2460, 15], [2060, 640], [420, 640]],
-    "duzlem": "tavan",
-    "aci": 25
+    "sutun": 35,
+    "satir": 21,
+    "kose": [[0, -78.081], [2480, -78.081], [2480, 1664], [0, 1664]],
+    "duzlem": "kesit",
+    "yuzeySatir": 3,
+    "gorunum": {
+      "ustOlcek": 0.4,
+      "jetonUst": 0.85,
+      "cizgi": [[0, 487], [124, 516.5], [248, 541], [372, 561], [496, 577.5], [620, 590.5], [744, 601], [868, 608.5], [992, 613.5], [1116, 616.5], [1240, 617], [1364, 615], [1488, 610.5], [1612, 604], [1736, 594.5], [1860, 582.5], [1984, 567.5], [2108, 549], [2232, 526], [2356, 498.5], [2480, 465]]
+    }
   },
-  "not": "Taslak (V2-HARITA A). Yan bakış su altı görseli; ızgara su yüzeyinde (tavan düzlemi), üst kenar bakana yakın, alt kenar yüzeyin uzak ucu (y≈640). Jeton çizimi Aşama 3. Gündüz ve gece aynı kamera, aynı boyut."
+  "engeller": [
+    { "ad": "enkaz-govde", "poligon": [[470, 1235], [618, 1230], [700, 1265], [720, 1298], [770, 1280], [845, 1255], [850, 1232], [1035, 1235], [1068, 1250], [1040, 1330], [990, 1400], [930, 1435], [820, 1460], [610, 1475], [475, 1460], [480, 1380], [465, 1320]] },
+    { "ad": "sol-resif", "poligon": [[0, 1200], [200, 1195], [330, 1205], [400, 1250], [470, 1262], [465, 1320], [400, 1325], [395, 1385], [350, 1400], [200, 1408], [0, 1430]] },
+    { "ad": "sol-kaya", "poligon": [[0, 1430], [100, 1405], [200, 1408], [350, 1400], [475, 1470], [535, 1550], [535, 1575], [590, 1600], [615, 1664], [0, 1664]] },
+    { "ad": "kaya-sahanligi", "poligon": [[1416, 1368], [1500, 1304], [1556, 1260], [1616, 1232], [1788, 1220], [1900, 1252], [1804, 1316], [1700, 1380], [1540, 1432], [1468, 1420]] },
+    { "ad": "sag-resif", "poligon": [[1852, 1260], [1900, 1252], [1940, 1212], [1988, 1160], [2084, 1172], [2140, 1148], [2324, 1148], [2348, 1100], [2480, 1090], [2480, 1664], [1360, 1664], [1392, 1604], [1436, 1568], [1540, 1508], [1612, 1504], [1580, 1436], [1700, 1380], [1804, 1316]] }
+  ],
+  "yariEngel": [
+    { "ad": "enkaz-civadra", "poligon": [[1035, 1240], [1120, 1195], [1130, 1205], [1060, 1265]] },
+    { "ad": "enkaz-direk-yelken", "poligon": [[900, 1420], [940, 1425], [1055, 1505], [1045, 1520], [1000, 1510], [860, 1525], [825, 1478], [890, 1470]] },
+    { "ad": "sol-dal-mercan", "poligon": [[345, 1180], [410, 1165], [485, 1205], [480, 1250], [400, 1260], [350, 1235]] },
+    { "ad": "yelpaze-mercan", "poligon": [[1772, 1196], [1788, 1092], [1900, 1076], [1956, 1132], [1932, 1236], [1796, 1260]] },
+    { "ad": "kizil-dal-mercan", "poligon": [[1940, 1076], [1980, 980], [2036, 956], [2132, 964], [2200, 1028], [2188, 1092], [2108, 1172], [2044, 1140]] },
+    { "ad": "mavi-dal-mercan", "poligon": [[2120, 1148], [2192, 1076], [2248, 1060], [2324, 1140], [2244, 1220]] }
+  ],
+  "zemin": [
+    { "ad": "derin-su", "harf": "w", "poligon": [[-50, -200], [2530, -200], [2530, 1700], [-50, 1700]] }
+  ],
+  "not": "Taslak (V2-HARITA-MEKANIK; kullanıcı kararları 2026-12-12). Yan bakış su altı görseli, dikey kesit. 35×21: ilk 3 satır su yüzeyi (derinlik 0), altındaki 35×18 su altı (satır başına 3 ft; ilk satır 3 ft, taban 54 ft). Mantık ızgarası düz ve eşit; engeller bununla okunur ve görünümden etkilenmez. Çizim ve dokunma `gorunum` ile: `cizgi` kullanıcının gece görseline çizdiği pembe su yüzeyi eğrisi (gündüz aynı kompozisyon, kayma 0); ilk su altı satırı bu eğrinin üstünde, son satır görselin altında. ustOlcek kullanıcı seçimini bekliyor (0,15 / 0,25 / 0,40). Enkaz gövdesi, kayalar ve sert resif engel; dal/yelpaze mercanlar, cıvadra ve devrik direk yarı engel. Yosunlar, kalas, fıçı ve çapa serbest."
 }

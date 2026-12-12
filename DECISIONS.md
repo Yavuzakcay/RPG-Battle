@@ -2,6 +2,24 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## Açık Deniz: su yüzeyi çizgisi ve 3 yüzey sırası (2026-12-12; yalnız taslak ızgara ve görünüm; ERTELENDİ; yüzey kuralları yazılmadı; kural sürümü ve kayıt sürümü aynı)
+
+- **Kullanıcı kararı:** gece görseline çizilen pembe eğri su yüzeyidir. Nokta nokta okundu (kenarda y ≈ 487 ve 465, ortada 617 piksel);
+  gündüz görseli aynı kompozisyon (bölge bölge kayma 0), aynı çizgi kullanılır. Önceki 0,50 / 0,60 / 0,75 düz satırlı görünüm kalktı.
+- **Izgara 35×21:** üstte 3 yüzey sırası (derinlik 0), altında aynen 35×18 su altı; derinlik satırdan (ilk satır 3 ft, taban 54 ft). Engel
+  (132) ve yarı engel (18) aynı. İlk su altı satırının ekseni çizginin üstünde, son satır görselin altındaki düz tabanda, arası doğrusal.
+- ⚠ **Yorumlar:** (1) 18 satır eğri ile taban arasını doldurmak zorunda olduğundan taban altıgeni seçeneğe göre düzgün altıgenden biraz uzun:
+  0,15'te ortada %23, 0,25'te %14, 0,40'ta %3. (2) Yüzey sıraları çizgiden uzaklaştıkça aynı adımla büyür (suya alttan bakış).
+- **Dalga:** yalnız yüzey sıralarının çizimi ve oradaki jetonlar; genlik satır boyunun %8'i, jetonda en çok 2,5° eğim ve %2,5 ölçek; hareketi
+  azaltta kapalı. Dokunma dalgasız yerden çözülür. Harita oynanır olunca savaş ekranına bağlanacak.
+- **Yüzey kuralı bugünkü motorla kurulamıyor** (3 ft deneme haritasında ölçüldü): irtifa haritanın satırını bilmiyor; su altı satırındaki
+  yaratık irtifa 0 = "yüzeyde" sayılıyor, nefes sayacı işlemiyor. Yüzey ↔ su altı ok, büyü ve ısırık iki yönde de serbest. Elle −5 ft'e
+  dalmak nefesi çalıştırıyor ama derinliği iki kez sayar ve saldırıyı yine kesmez. `deepWaterLimit` kıyı olmadığı için yüzmeyi tümüyle
+  kapatıyor (anahtar kapanınca yüzülüyor).
+- **Kullanıcı kararları (2026-12-12) ve kalan beş kural parçası** `harita/belgeler/ACIK-DENIZ-DURUM.md`'de: yassılık 0,40 (gerekirse 0,25),
+  düşmanlar yüzeye çıkabilir, batık yarı hasar bu haritada kapalı, sınır iyileştirme ve desteği de keser; kural sürümü 139 değil, uygulanırken
+  bir sonraki boş numara. İş `v2-acik-deniz-park` dalında bekliyor.
+
 ## OMEGA-YUTMA: Omega Swallow tek Bite'ta (2026-12-12; kural sürümü 141, kayıt sürümü 40 aynı)
 
 Kullanıcı kararı: yutma gerçek olsun; 140'ta Bite önce yakalıyor, ikinci Bite yutuyordu ve yakalama sürmediği için savaşta hiç

@@ -32,7 +32,7 @@ function dortgenHatasi(d: unknown, boyut: readonly [number, number] | undefined)
 }
 
 /** Izgara verisinin sorunları. `haritalar` verilirse `v1` kimliği orada aranır; `bolgeler` verilirse bölge. */
-export function izgaraHatalari(v: IzgaraVeri, opts: { haritalar?: ReadonlySet<string>; bolgeler?: ReadonlySet<string> } = {}): string[] {
+export function izgaraHatalari(v: IzgaraVeri, opts: { haritalar?: ReadonlySet<string>; bolgeler?: ReadonlySet<string>; harfler?: ReadonlySet<string>; nesneTurleri?: ReadonlySet<string> } = {}): string[] {
   const e: string[] = [];
   const nerede = `Izgara "${String(v?.id)}"`;
   const ekle = (m: string): void => { e.push(`${nerede}: ${m}`); };
@@ -43,6 +43,14 @@ export function izgaraHatalari(v: IzgaraVeri, opts: { haritalar?: ReadonlySet<st
   else if (opts.bolgeler && !opts.bolgeler.has(v.bolge)) ekle(`bölge "${v.bolge}" harita-bolgeleri.json'da yok`);
   if (v.v1 !== null && typeof v.v1 !== 'string') ekle('v1 harita kimliği ya da null olmalı');
   else if (typeof v.v1 === 'string' && opts.haritalar && !opts.haritalar.has(v.v1)) ekle(`v1 haritası "${v.v1}" yok`);
+  if (v.v1Hiza !== undefined) {
+    if (v.v1 === null) ekle('v1Hiza v1 haritası ister');
+    for (const eksen of ['sutun', 'satir'] as const) {
+      const c = v.v1Hiza[eksen];
+      if (!Array.isArray(c) || c.length < 2 || !c.every(nokta)) ekle(`v1Hiza.${eksen}: en az 2 [v1, v2] çifti olmalı`);
+      else if (c.some((p, i) => i > 0 && !(p[0] > c[i - 1]![0] && p[1] > c[i - 1]![1]))) ekle(`v1Hiza.${eksen}: çiftler artan olmalı`);
+    }
+  }
   if (!ayar.durumlar.includes(v.durum)) ekle(`durum ${ayar.durumlar.join('|')} olmalı`);
 
   let boyut: readonly [number, number] | undefined;
@@ -55,6 +63,7 @@ export function izgaraHatalari(v: IzgaraVeri, opts: { haritalar?: ReadonlySet<st
       else varyantlar.add(g.varyant);
       if (typeof g?.dosya !== 'string' || !GORSEL.test(g.dosya)) ekle(`görsel ${i + 1}: dosya "<bolge>/<ad>.jpg|png|webp" olmalı`);
       if (!Array.isArray(g?.boyut) || g.boyut.length !== 2 || !g.boyut.every((n: unknown) => tamsayi(n, 1, 20000))) ekle(`görsel ${i + 1}: boyut [genişlik, yükseklik] olmalı`);
+      else if (g.kademe !== undefined && !tamsayi(g.kademe, 1, 4)) ekle(`görsel ${i + 1}: kademe 1..4 olmalı`);
       else if (!boyut) boyut = g.boyut;
       else if (g.boyut[0] !== boyut[0] || g.boyut[1] !== boyut[1]) ekle(`görsel ${i + 1}: boyut ilk görselden farklı (köşeler aynı piksellere bağlı)`);
     });
@@ -69,6 +78,17 @@ export function izgaraHatalari(v: IzgaraVeri, opts: { haritalar?: ReadonlySet<st
   if (!ayar.duzlemler.includes(iz.duzlem)) ekle(`izgara.duzlem ${ayar.duzlemler.join('|')} olmalı`);
   if (iz.aci !== undefined && !(typeof iz.aci === 'number' && iz.aci >= 0 && iz.aci <= 90)) ekle('izgara.aci 0..90 olmalı');
   if (iz.seviyeKayma !== undefined && !nokta(iz.seviyeKayma)) ekle('izgara.seviyeKayma [dx, dy] olmalı');
+  if (iz.yuzeySatir !== undefined && !(Number.isInteger(iz.yuzeySatir) && iz.yuzeySatir >= 0 && iz.yuzeySatir < iz.satir - 1 && iz.duzlem === 'kesit')) ekle('izgara.yuzeySatir yalnız `kesit` düzleminde, 0..satir − 2 tam sayı olmalı');
+  if (iz.gorunum !== undefined) {
+    const { ustOlcek: u, jetonUst: j } = iz.gorunum ?? {};
+    if (!(typeof u === 'number' && u >= ayar.ustOlcek.min && u <= 1)) ekle(`izgara.gorunum.ustOlcek ${ayar.ustOlcek.min}..1 olmalı`);
+    if (!(typeof j === 'number' && j >= ayar.jetonEnAz && j <= 1)) ekle(`izgara.gorunum.jetonUst ${ayar.jetonEnAz}..1 olmalı`);
+    const c = iz.gorunum?.cizgi, w = v.gorseller?.[0]?.boyut?.[0] ?? 0, tabanY = iz.kose?.[2]?.[1] ?? 0;
+    if (!Array.isArray(c) || c.length < 2 || c.some((p) => !Array.isArray(p) || p.length !== 2 || p.some((n) => !Number.isFinite(n)))) ekle('izgara.gorunum.cizgi en az iki [x, y] noktası olmalı');
+    else if (c.some((p, i) => i > 0 && p[0] <= c[i - 1]![0]) || c[0]![0] > 0 || c[c.length - 1]![0] < w) ekle('izgara.gorunum.cizgi soldan sağa artan x ile görselin enini kaplamalı');
+    else if (c.some((p) => p[1] >= tabanY)) ekle('izgara.gorunum.cizgi taban çizgisinin üstünde olmalı');
+    if (v.rampa?.length || v.yukseklik?.length) ekle('izgara.gorunum rampa ya da yükseklik bölgesiyle birlikte kullanılamaz');
+  }
   if (v.yukseklik?.length && !iz.seviyeKayma) ekle('yükseklik bölgesi var: izgara.seviyeKayma gerekir');
 
   (v.maske ?? []).forEach((m, i) => { const s = poligonSorunu(m); if (s) ekle(`maske ${i + 1}: ${s}`); });
@@ -85,6 +105,21 @@ export function izgaraHatalari(v: IzgaraVeri, opts: { haritalar?: ReadonlySet<st
   adlilar(v.engeller, 'engel');
   adlilar(v.yariEngel, 'yarı engel');
   adlilar(v.cikis, 'çıkış');
+  adlilar(v.zemin, 'zemin');
+  for (const [ad, liste, zorunlu] of [['engel', v.engeller, false], ['yarı engel', v.yariEngel, false], ['zemin', v.zemin, true]] as const) {
+    (liste ?? []).forEach((a) => {
+      if (a.harf === undefined ? zorunlu : typeof a.harf !== 'string' || a.harf.length !== 1 || (opts.harfler && !opts.harfler.has(a.harf))) ekle(`${ad} "${a.ad}": harf bilinen tek bir zemin harfi olmalı`);
+    });
+  }
+  const nesneIds = new Set<string>();
+  (v.nesneler ?? []).forEach((n, i) => {
+    if (typeof n?.id !== 'string' || !KIMLIK.test(n.id)) ekle(`nesne ${i + 1}: id geçersiz`);
+    else if (nesneIds.has(n.id)) ekle(`nesne "${n.id}": id yinelenmiş`);
+    else nesneIds.add(n.id);
+    if (typeof n?.tur !== 'string' || (opts.nesneTurleri && !opts.nesneTurleri.has(n.tur))) ekle(`nesne "${n?.id ?? i + 1}": tür bilinmiyor`);
+    const s = poligonSorunu(n?.poligon);
+    if (s) ekle(`nesne "${n?.id ?? i + 1}": ${s}`);
+  });
   (v.cikis ?? []).forEach((c) => { if (c.hedef !== undefined && c.hedef !== null && typeof c.hedef !== 'string') ekle(`çıkış "${c.ad}": hedef kimlik ya da null olmalı`); });
   adlilar(v.yukseklik, 'yükseklik');
   (v.yukseklik ?? []).forEach((b) => { if (!tamsayi(b.seviye, 1, ayar.seviye.max)) ekle(`yükseklik "${b.ad}": seviye 1..${ayar.seviye.max} tamsayı olmalı`); });

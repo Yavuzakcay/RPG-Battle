@@ -1,11 +1,16 @@
 {
-  "note": "Görev V2-HARITA A (Aşama 1): v2 ızgara verisinin sınırları ve ince ızgara boyut kuralı. Izgara verisi harita/<bolge>/izgara/<kimlik>.json; modül src/map/izgara/. Oyun kuralı değil: savaş bu veriyi okumaz (Aşama 2+). `inceCarpan` [pay, payda]: v1 sütun/satır × 5/3 (5 ft hex → ≈ 3 ft hex; fiziksel boyut korunur). `kenarPayi`: köşe noktalarının görsel dışına taşabileceği pay (görsel boyutunun oranı).",
+  "note": "Görev V2-HARITA A (Aşama 1): v2 ızgara verisinin sınırları ve ince ızgara boyut kuralı. Izgara verisi harita/<bolge>/izgara/<kimlik>.json; modül src/map/izgara/. Oyun kuralı değil: savaş bu veriyi okumaz (Aşama 2+). `inceCarpan` [pay, payda]: v1 sütun/satır × 5/3 (5 ft hex → ≈ 3 ft hex; fiziksel boyut korunur). `kenarPayi`: köşe noktalarının görsel dışına taşabileceği pay (görsel boyutunun oranı). `kucukEngelPay`: hiçbir altıgen merkezini tutmayan engel poligonu, en çok kapladığı altıgeni yalnız altıgenin bu payından fazlasını kaplıyorsa tutar (yoksa önizleme betiği \"hex tutmuyor\" diye yazar). `harf`: zemin harfi varsayılanları (poligonda `harf` yoksa). `ustOlcek`: su yüzeyi çizgisine bağlı görünümde (Açık Deniz, `izgara.gorunum`) çizgideki satırın en küçük dikey ölçeği ve önizlenen seçenekler; `jetonEnAz`: o görünümde jetonun en küçük ölçeği. `dalga`: yüzey sıralarının ışık kırılması (yalnız çizim; hareketi azaltta kapalı): genlik satır boyunun oranı, dalga boyu piksel, yarım satır başına faz, süre saniye, kenar başına parça, jetonda en çok eğim (derece) ve ölçek sapması.",
   "inceHexFt": 3,
   "inceCarpan": [5, 3],
   "sutun": { "min": 3, "max": 120 },
   "satir": { "min": 3, "max": 80 },
   "seviye": { "min": -3, "max": 8 },
   "kenarPayi": 0.5,
+  "kucukEngelPay": 0.1,
+  "harf": { "disari": "#", "acik": ".", "engel": "s", "yariEngel": "x" },
+  "ustOlcek": { "min": 0.1, "secenekler": [0.15, 0.25, 0.4] },
+  "jetonEnAz": 0.85,
+  "dalga": { "genlikOran": 0.08, "boyPx": 150, "satirFaz": 0.17, "sureSn": 5, "kenarParca": 6, "jetonEgim": 2.5, "jetonOlcek": 0.025 },
   "durumlar": ["taslak", "onayli"],
-  "duzlemler": ["zemin", "tavan"]
+  "duzlemler": ["zemin", "tavan", "kesit"]
 }
