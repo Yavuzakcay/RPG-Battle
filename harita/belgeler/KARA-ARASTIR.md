@@ -61,3 +61,14 @@ büyük fark yaratıyor (Yeşil %71–80 → %99), Mavi'nin yıldırımına kar�
   `dengeSifir`). Yalnız yapay zekâ kararı; kural ve olay biçimi aynı. 136 ve altı kayıt/replay aynen. Test
   `src/battle/dengeSifir.test.ts`.
 - Canavar verisi (`data/monsters.json`) değişmedi. Kara satırları eşlikçiyle aralığa çekildi (DENGE.md DENGE-SIFIR).
+
+## Son durum (kural sürümü 137, 100 tohum, hazırlıklı kol)
+
+| Evre | Normal | Kolay | Önce (RENKLI-KADIM-DENGE-2 raporu, hazırlıksız kol) |
+|---|---:|---:|---|
+| Yavru | %75 | %80 | %100 |
+| Genç | %68 | %81 | %100 |
+| Yetişkin | %55 | %76 | %100 |
+| Kadim | %40 | %85 | %100 |
+
+Hedefler: Yavru %70–80, Genç %65–70, Yetişkin %50–65, Kadim %30–50 (Normal), Kolay %70–85. Listeler ve Kolay desteği DENGE.md DENGE-SIFIR tablosunda.

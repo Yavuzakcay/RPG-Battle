@@ -2,6 +2,55 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## DENGE-SIFIR: ejderha boss satırlarında aralık dışı kalmayacak (2026-12-11; kural sürümü 137, kayıt sürümü aynı)
+
+- **Kural sürümü 137** (`src/battle/dengeSifirSurum.ts` `DENGE_SIFIR_VERSION`, `dengeSifirOn`): bu görevin bütün sürümlü davranışı bu
+  tek sabitle; 136 ve altı kayıt/replay aynen.
+- **Kara araştırması** (`harita/belgeler/KARA-ARASTIR.md`): Yetişkin/Kadim Kara'nın %100'ü iki yapay zekâ hatasıydı, ikisi de 137'de
+  düzeldi: (1) `ai/preview.ts` `effectWeight` yalnız gecikmeli/süregelen hasar taşıyan etkiye (Acid Arrow) varsayılan etki değeri
+  veriyordu; 137+'da 0 (hasarı "hasar" kalemi zaten sayıyor). (2) Multiattack planı erişimde düşman yokken yalnız büyüye iniyor;
+  yapay zekâ yürüyüp Rend vurmak yerine uzaktan tek Acid Arrow atıyordu; 137+'da plan yalnız büyüyse ve hareket kaldıysa düşmana
+  bitişik güvenli en ucuz `yerAday` (8) yer denenir, oradaki en iyi aday şimdikinin `oran` (1,25) katı + 1'i geçerse yürünür
+  (`ai.ts`, `data/yapay-zeka.json` `dengeSifir`). Bütün Yetişkin/Kadim renkli ejderhalar güçlendi (hepsinin planında böyle bir büyü
+  var), bu yüzden bütün Yetişkin ve Kadim satırları yeniden ayarlandı. Yavru/Genç Kara'da hata yok: satırlar ayarsız bırakılmıştı.
+- **Ölçüm altyapısı (EK D):** `vite.sim.config.ts` (dosya izleme kapalı: `server.watch: null`; `sim:boss` bunu kullanır) ve
+  `scripts/sim-kuyruk.mjs` (`npm run sim:kuyruk -- <iş dosyası> <çıktı klasörü> [--is N] [--deneme N]`: paralel kuyruk, çöken iş
+  otomatik yeniden denenir, biten iş başlarken atlanır: aynı klasöre ikinci bir kuyruk ters sırayla bağlanabilir). Dört ile on iki
+  süreç arasında ENOSPC bir daha görülmedi. `sim:boss -- --gem '{"<kimlik>":{…}}'`: taş ejderha `s137` aday kolları yalnız o
+  süreçte (veri dosyasına yazılmaz; paralel adaylar birbirinin verisini bozmasın).
+- **Kolay parti desteği (yorum):** `data/sim-boss.json` satırında isteğe bağlı `kolayDestek` (`src/sim/balance.ts` `PartySupport`):
+  `geciciCan` (savaş başında her parti üyesine geçici HP) ve `kurtarmaAvantaji` (yetenek listesi; savaş boyu bu kurtarmalarda
+  avantaj, süren etki `kolay-destek`). Yalnız simülasyon kurulumu (savaş motoru ve kural değişmez); Kolay'ın SRD'de karşılığı yok.
+  Gümüş Kadim: Kolay = Normal kalıyordu (parti 20. seviye, eşlikçisiz); Paralyzing Breath SRD'de Multiattack yerine geçtiğinden
+  yeniden dolum beklemiyor; `kurtarmaAvantaji: ["con"]` + `geciciCan: 400` ile çalışıyor.
+- **Binicili Alfa Genç (EK B):** satırda isteğe bağlı `binici` (`--binici <canavar>|yok`; `src/sim/balance.ts` `setEnemyRider`):
+  binici düşman tarafında, savaş başında bineğe binmiş, sırada bineğin ardında. Alphanair satırı `binici: "gladiator"` (Genç bağı:
+  binicinin isabetinde tepkiyle Bite çalışıyor). **Sonuç:** can ×1,4 → ×1,1 (`data/gem-tam3.json` `s137`, `gemAyarAt`); ×1,0
+  binicili ölçümde aralık üstündeydi ama Yavru/Genç can sırası (her evre üstünün ≤ %85'i) en az ×1,1 istiyor; kalan fark eşlikçiyle
+  (1 Alphatiny).
+- **Taş ejderha `s137` kolları** (EK A, C): 135'in `ayar`ı üstüne (her kol ±%25 içinde, can sırası testli `src/battle/dengeSifir.test.ts`):
+  omeglet dc −3, ac −1, can 0,85 (Omegatiny %63 → %65); gammawyrm ac −4 → −3 (Gammazar %31 → %23); sigmlet isabet −1 (%63 → %65);
+  deltlet ac −1, can 0,95 (%64 → %66); alphlet can 1,2 → 1,18 (%63 → %68); alphyr can 1,4 → 1,1; sigmawyrm hasar 1,2 → 1,1
+  (Sigmazar %19 → %26; DC +1'i kaldırmak %75, can 1,1 %36 verdi: kaba). 50 tohumla ölçülen Faz 3 satırları 100 tohumla yeniden
+  ölçüldü; Kolay'ları geçici can desteğiyle.
+- **Omegadrake Kolay (yorum):** kayıpların hepsi zaman aşımı (Omega yer altına kaçıyor, Toprak Bükme kazılabilir zemin listesine
+  bakmıyor); geçici can (300–500) ve kurtarma avantajı etkisiz, parti seviyesi 16 daha kötü. Kolay haritası İskele (`k36-iskele`,
+  su ve tahta) → %71.
+- **Yavru satırlarında yan yaratık (yorum):** Yavru evresinde harita, Yavru sayısı ve parti seviyesi adımları %15–30 sıçradığından
+  bazı satırlarda düşman listesine aynı temalı CR ¼–½ yaratık eklendi (aşağıdaki tabloda "liste"). Canavar verisi değişmedi.
+- **Hedef aralıkları (yorum):** görev metni Normal %45–65 diyor ama aile sırasının (Yavru > Genç > Yetişkin > Kadim) tutması için
+  RENKLI-KADIM-DENGE ve GEM-TAM Faz 3'ün evre aralıkları korundu: renkli Yavru %70–80, Genç %65–70, Yetişkin %50–65, Kadim %30–50;
+  taş Yavru %65–70, Genç %50–65, Yetişkin %30–50, Kadim %20–30; Kolay hepsinde %70–85. Sınırlar dahil.
+- **Madde 7 istisnası:** Kızıl Genç %63 ve Gümüş Genç %64 (hedef %65–70) kullanıcının talimatıyla değiştirilmedi; neden ve öneri
+  `data/boss-denge-olcum.json` `istisna`'da.
+- **Bronz:** Yetişkin Liman Meydanı (`bronz-liman`: `sehir-meydani` gündüz), Kadim açık deniz için `bronz-deniz-ada` (Ada, güneşli) ve
+  `bronz-deniz-gemi` (Gemi) sim senaryoları eklendi; Kadim Ada'da ölçüldü.
+- **Kilit:** `data/boss-denge-olcum.json` (hedef aralıklar, ≥ 100 tohumluk son ölçümler, satır ayar imzası) +
+  `src/sim/bossDengeKilit.test.ts`: kayıtlı ölçüm yoksa, eskiyse (satırın harita/seviye/liste/destek/binici ayarı ya da listedeki taş
+  ejderhanın `gem-tam3` ayarı değişmişse), aralık dışıysa (istisna hariç) ya da Normal aile sırası bozuksa kırmızı. Ölçüm koşturmaz.
+  Kayıt: `npx vite-node src/sim/bossDengeKaydet.ts -- <iş dosyası> <çıktı klasörü>`.
+- Kolay'da aile sırası zorunlu değil (madde 9, dokunulmadı).
+
 ## YAKINDA-SIFIR: göstermelik özellik kalmayacak (2026-12-10; kural sürümü 136, kayıt sürümü aynı)
 
 - **Ölçüt:** `src/data/gostermelik.ts` (envanter `npx vite-node scripts/yakinda-envanter.ts` → `harita/belgeler/YAKINDA-ENVANTER.md`).
