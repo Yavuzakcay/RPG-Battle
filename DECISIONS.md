@@ -24,6 +24,10 @@ mekanik yazmadan bağlanabiliyorsa bağlansın. Tek sabit `src/battle/omegaDrenS
   olmayan kimliği atlar).
 - **Doğrulama:** typecheck, ilgili testler, build, `check:harita` (92/92) ve `check:ses` (15/15; ikisi de `PW_CHROMIUM` ile kurulu
   Chromium'da, projenin Playwright'ı kendi tarayıcısını bulamadı).
+- **Kullanıcı kararı (birleştirme, 2026-12-12):** Omegazar Kolay %65 istisna olarak kalır; ayar yapılmadı. **Tam test turunda
+  Omegazar Kolay desteği 300 → 400 geçici can denenecek.**
+- **Sürüm kaydı:** kural sürümü 142 bu görevde (OMEGA-DREN) alındı; sıradaki 143 V2-HARITA-MEKANIK oturumunun (Açık Deniz).
+
 ## GEM-IMZA-DOGRULA ve OMEGA-YUTMA sonrası kullanıcı kararları (2026-12-12; kod ve kural sürümü aynı)
 
 - **Omegazar Normal %18** (hedef %20–30): istisna onaylandı, ayar yapılmaz (`data/boss-denge-olcum.json` `istisna`).
