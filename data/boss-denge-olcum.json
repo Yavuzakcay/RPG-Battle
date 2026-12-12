@@ -45,7 +45,9 @@
  "enAzTohum": 100,
  "istisna": {
   "young-red-dragon.normal": "Görev DENGE-SIFIR madde 7 (kullanıcı: aralık dışıysa nedenini yaz, düzeltme öner, uygulama). %63 (100 tohum, hedef %65–70). Neden: Volkan haritasında lav ve ateş zemini Kızıl ailenin ateş nefesini ve ateş bağışıklığını öne çıkarıyor; 2 Yavru eşlikçi Genç'in kendisinden çok hasar veriyor. Öneri (uygulanmadı): eşlikçilerden birini bir alt kademe (CR 1/2) yaratıkla değiştir ya da haritayı Yavru'nun haritası k29-dag-kayalik yap; ikisi de 100 tohumla yeniden ölçülmeli.",
-  "young-silver-dragon.normal": "Görev DENGE-SIFIR madde 7 (kullanıcı: aralık dışıysa nedenini yaz, düzeltme öner, uygulama). %64 (100 tohum, hedef %65–70). Neden: 3 Yavru eşlikçide %64, 2 Yavru eşlikçide (Kolay listesi, destek yok) %78; hedef iki adımın arasında kalıyor, eşlikçi sayısı tek başına ince ayar yapamıyor. Öneri (uygulanmadı): 2 Yavru + 1 düşük CR eşlikçi (ör. CR 1/2 buz temalı yaratık) ya da 3 Yavru ile tapınak yerine k29-buzul-kayalik haritası; 100 tohumla ölçülmeli."
+  "young-silver-dragon.normal": "Görev DENGE-SIFIR madde 7 (kullanıcı: aralık dışıysa nedenini yaz, düzeltme öner, uygulama). %64 (100 tohum, hedef %65–70). Neden: 3 Yavru eşlikçide %64, 2 Yavru eşlikçide (Kolay listesi, destek yok) %78; hedef iki adımın arasında kalıyor, eşlikçi sayısı tek başına ince ayar yapamıyor. Öneri (uygulanmadı): 2 Yavru + 1 düşük CR eşlikçi (ör. CR 1/2 buz temalı yaratık) ya da 3 Yavru ile tapınak yerine k29-buzul-kayalik haritası; 100 tohumla ölçülmeli.",
+  "alphlet.normal": "Görev GEM-IMZA-DOGRULA (kural sürümü 140; kullanıcı kararı 2026-12-12: biraz altında, kabul edilebilir). %62 (100 tohum, hedef %65–70). Neden: yüzücü yapay zekâsı düzeldi; 139'daki %68 çoğunlukla batıkta hareketsiz kalan ejderhayla ölçülmüştü. Ayar yapılmadı.",
+  "alphyr.kolay": "Görev GEM-IMZA-DOGRULA (kural sürümü 140; iki ayar turu sınırı, kullanıcı kararı 2026-12-12). %91 (100 tohum, hedef %70–85). Kolay farkı yalnız parti desteği: geçici can 0 → %51 (Normal ile aynı), 80 → %91, 150 → %97. Uygulanan 80 (ölçülenlerin en yakını). Öneri (uygulanmadı, ölçülmedi): geçici can 40–50."
  },
  "satirlar": {
   "sigmlet": {
@@ -123,27 +125,27 @@
     "yuzde": 58,
     "tohum": 100,
     "imza": "orman-kemik|10|{\"omegyr\":1}|null||[[\"omegyr\",{\"can\":1.2,\"hasar\":1.15,\"dc\":1}]]",
-    "tarih": "2026-12-11"
+    "tarih": "2026-12-12"
    },
    "kolay": {
-    "yuzde": 71,
+    "yuzde": 72,
     "tohum": 100,
     "imza": "orman-kemik|10|{\"omegyr\":1}|{\"geciciCan\":20}||[[\"omegyr\",{\"can\":1.2,\"hasar\":1.15,\"dc\":1}]]",
-    "tarih": "2026-12-11"
+    "tarih": "2026-12-12"
    }
   },
   "omegadrake": {
    "kolay": {
-    "yuzde": 71,
+    "yuzde": 84,
     "tohum": 100,
     "imza": "k36-iskele|15|{\"omegadrake\":1}|{\"geciciCan\":300}||[[\"omegadrake\",{\"can\":0.8,\"hasar\":0.8,\"dc\":-1}]]",
-    "tarih": "2026-12-11"
+    "tarih": "2026-12-12"
    },
    "normal": {
-    "yuzde": 44,
+    "yuzde": 36,
     "tohum": 100,
     "imza": "orman-kemik|15|{\"omegadrake\":1}|null||[[\"omegadrake\",{\"can\":0.8,\"hasar\":0.8,\"dc\":-1}]]",
-    "tarih": "2026-12-11"
+    "tarih": "2026-12-12"
    }
   },
   "omegawyrm": {
@@ -218,16 +220,16 @@
   },
   "alphlet": {
    "normal": {
-    "yuzde": 68,
+    "yuzde": 62,
     "tohum": 100,
     "imza": "k29-batak-adalar|5|{\"alphlet\":1}|null||[[\"alphlet\",{\"can\":1.18,\"hasar\":1.2,\"isabet\":1}]]",
-    "tarih": "2026-12-11"
+    "tarih": "2026-12-12"
    },
    "kolay": {
-    "yuzde": 83,
+    "yuzde": 85,
     "tohum": 100,
     "imza": "k29-col-vaha|5|{\"alphlet\":1}|{\"geciciCan\":10}||[[\"alphlet\",{\"can\":1.18,\"hasar\":1.2,\"isabet\":1}]]",
-    "tarih": "2026-12-11"
+    "tarih": "2026-12-12"
    }
   },
   "alphyr": {
@@ -235,13 +237,13 @@
     "yuzde": 51,
     "tohum": 100,
     "imza": "k29-batak-adalar|10|{\"alphlet\":1,\"alphyr\":1}|null|gladiator|[[\"alphlet\",{\"can\":1.18,\"hasar\":1.2,\"isabet\":1}],[\"alphyr\",{\"can\":1.1,\"hasar\":1.25,\"isabet\":3,\"dc\":4,\"ac\":4,\"saldiri\":{\"Tidal Surge\":{\"recharge\":4,\"zar\":\"4d8\",\"alanFt\":20}}}]]",
-    "tarih": "2026-12-11"
+    "tarih": "2026-12-12"
    },
    "kolay": {
-    "yuzde": 79,
+    "yuzde": 91,
     "tohum": 100,
-    "imza": "k29-batak-adalar|10|{\"alphlet\":1,\"alphyr\":1}|{\"geciciCan\":150}|gladiator|[[\"alphlet\",{\"can\":1.18,\"hasar\":1.2,\"isabet\":1}],[\"alphyr\",{\"can\":1.1,\"hasar\":1.25,\"isabet\":3,\"dc\":4,\"ac\":4,\"saldiri\":{\"Tidal Surge\":{\"recharge\":4,\"zar\":\"4d8\",\"alanFt\":20}}}]]",
-    "tarih": "2026-12-11"
+    "imza": "k29-batak-adalar|10|{\"alphlet\":1,\"alphyr\":1}|{\"geciciCan\":80}|gladiator|[[\"alphlet\",{\"can\":1.18,\"hasar\":1.2,\"isabet\":1}],[\"alphyr\",{\"can\":1.1,\"hasar\":1.25,\"isabet\":3,\"dc\":4,\"ac\":4,\"saldiri\":{\"Tidal Surge\":{\"recharge\":4,\"zar\":\"4d8\",\"alanFt\":20}}}]]",
+    "tarih": "2026-12-12"
    }
   },
   "alphadrake": {
@@ -263,13 +265,13 @@
     "yuzde": 24,
     "tohum": 100,
     "imza": "k29-batak-adalar|20|{\"alphawyrm\":1}|null|",
-    "tarih": "2026-12-11"
+    "tarih": "2026-12-12"
    },
    "kolay": {
     "yuzde": 81,
     "tohum": 100,
     "imza": "k29-col-vaha|20|{\"alphawyrm\":1}|null|",
-    "tarih": "2026-12-11"
+    "tarih": "2026-12-12"
    }
   },
   "gamlet": {
