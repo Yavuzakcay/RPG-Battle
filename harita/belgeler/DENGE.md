@@ -95,7 +95,7 @@ canavar verisi aynı.
 
 | Kimlik | Senaryo | Parti | Zorluk | Liste | Önce (137) | Sonra (139) | Ölüm | Tur | Hedef | Durum |
 |---|---|---|---|---|---|---|---|---|---|---|
-| scarecrow | orman | standart 1 | Normal | scarecrow ×8 | %88 | %83 | 0 | 7,9 | %60–80 | aralık **üstü** (yaklaştı; liste değişmedi) |
+| scarecrow | orman | standart 1 | Normal | scarecrow ×8 | %88 | %83 | 0 | 7,9 | %60–80 | aralık üstü; **istisna** (kullanıcı kararı 2026-12-12: kabul, olduğu gibi kalır) |
 
 ## Not: TEMIZLIK-DND C (2026-12-11, kural sürümü 137 değişmedi) — 35 yeni yaratığın dengesi
 

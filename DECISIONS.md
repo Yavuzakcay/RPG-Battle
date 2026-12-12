@@ -2,6 +2,11 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## Korkuluk (Scarecrow) %83 istisnası onaylandı (2026-12-12)
+
+- Kullanıcı kararı: Korkuluk Normal %83, hedef %60–80'in biraz üstünde; istisna olarak kabul, olduğu gibi kalır (veri, liste ve
+  139 kuralı aynı). Satır `harita/belgeler/DENGE.md` "TEMIZLIK-DND C kalanları".
+
 ## GEM-IMZA-DOGRULA: Alfa yüzücü YZ, Omega Swallow kazı kilidi, Dungeondex imzaları ve savaş değerleri (2026-12-12; kural sürümü 140, kayıt sürümü 40 aynı)
 
 Kaynak rapor `harita/belgeler/GEM-IMZA-DOGRULA.md` (düzeltme durumu tablosu sonunda). Tek sabit `src/battle/gemDogrulaSurum.ts`
