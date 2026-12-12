@@ -34,6 +34,8 @@ if (opt('--gem')) {
   // GEM-IMZA-DOGRULA: 140+ savaşta `s140` de üstte; aday ikisine de yazılır (en üstte kalsın).
   GEM3.s138 = { ...GEM3.s138, ...aday };
   GEM3.s140 = { ...GEM3.s140, ...aday };
+  // OMEGA-DREN: 142+ savaşta `s142` en üstte.
+  GEM3.s142 = { ...GEM3.s142, ...aday };
 }
 // RENKLI-KADIM-DENGE-2: `kolaySenaryo` / `kolaySeviye` Kolay ölçümünün haritası ve parti seviyesi (yoksa satırınki).
 type Boss = { id: string; ad: string; senaryo: string; seviye: number; normal: Record<string, number>; kolay: Record<string, number>; element?: string; cizgi?: string; kolaySenaryo?: string; kolaySeviye?: number; kolayDestek?: PartySupport; binici?: string };
