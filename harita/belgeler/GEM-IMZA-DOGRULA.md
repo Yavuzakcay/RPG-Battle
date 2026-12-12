@@ -101,3 +101,30 @@ Tek sabit `src/battle/gemDogrulaSurum.ts` `GEM_DOGRULA_VERSION`; 139 ve altı ka
 | 6. Omegazar kart metni çelişkili | **düzeldi (metin)** | Savaş kartı (`battle.drawer.gemImza.omegaDerin`, TR/EN): "yer altında art arda en çok bir tur kalır, çıktığı tur yeniden kazamaz; bunun dışında turunu yüzeyde bitirirse kendiliğinden yeniden kazar". |
 | §5 Dungeondex'te imza yok | **düzeldi (sürümsüz)** | `scripts/katalog-f2-kadim.mjs` `imzaFeatures`: Burrow In, Swallow, Crystal Invisibility, Prism Ward, Soar, Storm Veil, Force Shield, Frozen Dread, Alphazar Deep Dive (TR/EN, savaştaki değerlerle). İmza satırları kaydın `traits` dizgesine girmez. |
 | §5 Dungeondex sayıları katalog tabanı (baz yaratık doğrulaması) | **düzeldi (sürümsüz)** | Dungeondex CA/HP/saldırılar savaş katmanıyla (`catalog.ts` `gemTam3Monster`, 135 + 138), metindeki DC, isabet, zar, Recharge, alan ve can zarı aynı katmandan; Omega Yetişkin/Kadim kazma hızı hız satırında. Kayıtlar (`canavarlar`) baz kaldı. Kilit: `src/dungeondex/gemDexDogrula.test.ts` (20 evre: can zarı = savaştaki azami can, CA, nefes DC'si ve Recharge'ı, Bite isabeti, imza satırları). `canavarAciklama.test.ts` sayısal tutarlılığı taş ejderhada savaş katmanıyla karşılaştırır. Ayrıca üretici artık `sim-boss.json`'daki var olan taş ejderha satırlarını yeniden yazmaz (GEM-TAM Faz 3 / DENGE-SIFIR ayarlarını siliyordu). |
+
+## Baz yaratık imzası denetimi (2026-12-12; yalnız belge, kod yazılmadı)
+
+Kullanıcının istediği dört başlık. Kaynak: `data/gem-tam2.json` (`ortu`, `prizma`, `yoldas`, `nefes`, `kilit`), `src/battle/gemTam2Breath.ts`,
+`src/battle/gemTam.ts`, `src/rules/gemYoldas.ts`. **Var**: savaşta çalışır ve testli. **Kısmi**: bir parçası çalışır ya da yalnız saf
+fonksiyon. **Yok**: yalnız veri etiketi, hiçbir kod okumuyor.
+
+| Başlık | Hat | Tasarım | Durum | Ayrıntı |
+|---|---|---|---|---|
+| Barış etkisi | Sigma | koruma ve charm (`prizma.baris`: koruma, charm) | **yok** | Yalnız veri etiketi; hiçbir modül okumuyor. Ejderhanın barışçıl (düşman olmayan) karşılaşması yok, etkinin bağlanacağı yer (Serüven düğümü ya da yoldaş) tanımlı değil. |
+| Barış etkisi | Delta | barışta dinginlik (`ortu.baris`: dinginlik) | **yok** | Aynı neden. Delta'nın Storm Veil'i (savaş) çalışır; barış kolu yok. |
+| İyi özellik (yoldaş) | Sigma | Radiant Mending: zaferden sonra partiye 2d8/4d8/6d8/8d8 | **kısmi** | `radiantMendingDice` saf fonksiyon + test; savaş sonuna, Serüven'e ve dinlenmeye bağlı değil (çağıran yok). Ejderha parti yoldaşı olarak taşınamıyor; yalnız binek bağı (`binekBag`) var. |
+| İyi özellik (yoldaş) | Gamma | Force Bulwark: savaş başında partiye 5/10/20/40 geçici can | **kısmi** | `forceBulwarkTempHp` saf fonksiyon; aynı neden. |
+| İyi özellik (yoldaş) | Alfa | Tide Passage: su soluma, yüzme, derin su sınırı yok, su sınavına avantaj | **kısmi** | `tidePassage` saf fonksiyon; aynı neden. |
+| İyi özellik (yoldaş) | Omega | Earthen Path: 30 ft'te zorlu arazi yok, gizli geçide avantaj | **kısmi** | `earthenPath` saf fonksiyon; aynı neden. |
+| İyi özellik (yoldaş) | Delta | Serene Presence: dinlenmede Exhaustion ek −1 (Yavru yalnız uzun) | **kısmi** | `sereneExhaustion` saf fonksiyon; dinlenmeye bağlı değil. |
+| Ağız imzası kademesi | hepsi | değdiği herkese kurtarma toplamıyla: ≥ 15 ek yok, 10–14 ×1, < 10 ×2 (süre, zar, itme ft) | **var** | `gemTam2Breath.ts` `gemBreathTier`/`gemBreathEvents` (134+); hasar kademeden bağımsız. Test `gemTam134.test.ts`. |
+| Ağız imzası eki | Alfa | Blue Lightning: Deafened (+ katalog ekleri); suda yıldırım yüzeyi | **var** | Deafened `nefes.alpha.durum`, tur × kademe; yüzey `yuzeyEk`. |
+| Ağız imzası eki | Omega | Crimson Smoke: iyileşme alamaz | **var** | `noHeal` etkisi, kademe kadar tur. |
+| Ağız imzası eki | Delta | Jade Beam: tepki kaybı (+ katalog zar cezası) | **var** | `noReactions` kademe kadar tur; −1d4/−1d6 zar kademeyle iki kat. |
+| Ağız imzası eki | Sigma | Rainbow Burst: yeri açığa çıkar (+ katalog Blinded) | **kısmi** | Blinded kademeyle ölçekli. "Yeri açığa çıkar" Sigma'nın kendi konumu (131 `gem131:acik`), hedefe ek değil ve kademeyle ölçeklenmiyor; imzaya özgü hedef eki yok. |
+| Ağız imzası eki | Gamma | Violet Soundwave: (imzaya özgü ek yok) | **kısmi** | Katalog ekleri (çekme, hız 0) kademeyle ölçekli; imzanın kendi eki tanımlı değil (`trEk` boş). Tasarımda ek varsa veri eksik. |
+| Omega yenilenme kilidi | Omega (Yetişkin, Kadim) | düşen rakipten 25 geçici can + yenilenme kilidi | **var** | `gemTam.ts` (134+): menzil 30 ft, kilit yalnız yenilenme (`noRegen`: Regeneration, `regen`, iyileştiren aura); anlık iyileştirme serbest (kullanıcı kararı 2026-12-10). 132–133 eski 60 ft + tam iyileşme engeli. Test `gemTam134.test.ts`. Alfa/Gamma'nın 60 ft Attribute 20'si ayrı karar bekliyor. |
+
+**Sonuç:** savaştaki imzalar (nefes kademesi, ekler, Omega kilidi) çalışıyor; kalan iki boşluk savaş dışı: barış etkileri (yalnız etiket)
+ve yoldaş güçleri (fonksiyon var, bağlantı yok). İkisi de ejderhanın parti yoldaşı ya da barışçıl karşılaşma olarak bir yeri olmasını
+gerektiriyor (Serüven tasarımı); bu yüzden kod yazılmadı. Sigma ve Gamma nefesinin imzaya özgü hedef eki tasarımda tanımlıysa veri eklenebilir.
