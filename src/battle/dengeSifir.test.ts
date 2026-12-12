@@ -1,5 +1,5 @@
 /**
- * Görev DENGE-SIFIR (kural sürümü 137): yalnız süregelen/gecikmeli hasar taşıyan etki değerlendiricide zayıflatma sayılmaz;
+ * Görev DENGE-SIFIR (kural sürümü 138): yalnız süregelen/gecikmeli hasar taşıyan etki değerlendiricide zayıflatma sayılmaz;
  * Multiattack'ı yalnız büyüye inmiş canavar önce yakın dövüşe yürür.
  */
 import { afterEach, describe, expect, it } from 'vitest';
@@ -19,11 +19,11 @@ import type { ActiveEffect, BattleState, Combatant, Command } from './types';
 
 describe('DENGE-SIFIR: gecikmeli hasar etkisinin değeri', () => {
   const acid = { id: 'acid-arrow', name: 'Acid Arrow', sourceId: 'x', delayed: { dice: '2d4', type: 'acid' } } as unknown as ActiveEffect;
-  it('136 ve altı: tanınmayan etki varsayılan değer (eski davranış)', () => {
+  it('137 ve altı: tanınmayan etki varsayılan değer (eski davranış)', () => {
     expect(effectWeight(acid)).toBeCloseTo(0.25);
     expect(dengeSifirOn({ kuralSurumu: DENGE_SIFIR_VERSION - 1 })).toBe(false);
   });
-  it('137+: yalnız gecikmeli/süregelen hasar 0; denetim alanı varsa değeri aynı', () => {
+  it('138+: yalnız gecikmeli/süregelen hasar 0; denetim alanı varsa değeri aynı', () => {
     expect(dengeSifirOn({ kuralSurumu: DENGE_SIFIR_VERSION })).toBe(true);
     expect(effectWeight(acid, true)).toBe(0);
     expect(effectWeight({ ...acid, delayed: undefined, ongoing: { dice: '1d6' } } as unknown as ActiveEffect, true)).toBe(0);
@@ -35,8 +35,8 @@ describe('DENGE-SIFIR: gecikmeli hasar etkisinin değeri', () => {
 });
 
 describe('DENGE-SIFIR: yalnız büyüye inmiş Multiattack yerine yaklaşma', () => {
-  // Erişimde düşman yokken Multiattack planı yalnız yerine geçen büyüden oluşur (Yetişkin Kara: Acid Arrow). 137+'da canavar
-  // önce saldırılarını yapabileceği yere yürür; 136'da uzaktan büyülü Multiattack (eski davranış).
+  // Erişimde düşman yokken Multiattack planı yalnız yerine geçen büyüden oluşur (Yetişkin Kara: Acid Arrow). 138+'da canavar
+  // önce saldırılarını yapabileceği yere yürür; 137'de uzaktan büyülü Multiattack (eski davranış).
   const sword = { label: 'Longsword', attackBonus: 5, damage: '1d8+3', damageType: 'slashing', ranged: false, spell: false, tag: 'longsword' } as never;
   const run = (ver: number) => {
     setDefaultRuleVersion(ver);
@@ -49,7 +49,7 @@ describe('DENGE-SIFIR: yalnız büyüye inmiş Multiattack yerine yaklaşma', ()
     return chooseCommand(s) as Command;
   };
   afterEach(() => setDefaultRuleVersion(CURRENT_RULES));
-  it('137+: düşmana bitişik yere yürür; 136: büyü menzilinde uzakta durur', () => {
+  it('138+: düşmana bitişik yere yürür; 137: büyü menzilinde uzakta durur', () => {
     const yeni = run(DENGE_SIFIR_VERSION);
     const eski = run(DENGE_SIFIR_VERSION - 1);
     const F = { col: 3, row: 3 };
@@ -58,21 +58,21 @@ describe('DENGE-SIFIR: yalnız büyüye inmiş Multiattack yerine yaklaşma', ()
   });
 });
 
-describe('DENGE-SIFIR: taş ejderha denge katmanı 137 (`data/gem-tam3.json` `s137`)', () => {
+describe('DENGE-SIFIR: taş ejderha denge katmanı 138 (`data/gem-tam3.json` `s138`)', () => {
   const HATLAR = Object.values(GEM2.kimlikler);
   const hpAt = (id: string, v: number): number => {
     const c = combatantFromMonster(getMonster(id), { id: 'X', kuralSurumu: v });
     gemImzaSetup({ kuralSurumu: v }, c);
     return c.maxHp;
   };
-  it('137+ `s137` satırı 135 ayarının üstüne yazılır; 136 aynen', () => {
+  it('138+ `s138` satırı 135 ayarının üstüne yazılır; 137 aynen', () => {
     expect(gemAyarAt('alphyr', DENGE_SIFIR_VERSION - 1)).toEqual(GEM3.ayar.alphyr);
     expect(gemAyarAt('alphyr', DENGE_SIFIR_VERSION)?.can).toBe(1.1);
     expect(hpAt('alphyr', DENGE_SIFIR_VERSION)).toBe(Math.round(getMonster('alphyr').hp * 1.1));
     expect(hpAt('alphyr', DENGE_SIFIR_VERSION - 1)).toBe(Math.round(getMonster('alphyr').hp * 1.4));
   });
-  it('137 birleşik ayarda her kol ±%25 (gerekçesiz) ve can sırası korunur', () => {
-    for (const id of Object.keys(GEM3.s137 ?? {}).filter((k) => !k.startsWith('_'))) {
+  it('138 birleşik ayarda her kol ±%25 (gerekçesiz) ve can sırası korunur', () => {
+    for (const id of Object.keys(GEM3.s138 ?? {}).filter((k) => !k.startsWith('_'))) {
       const a = gemAyarAt(id, DENGE_SIFIR_VERSION)!;
       const m = getMonster(id);
       for (const k of [a.can, a.hasar]) if (k !== undefined) expect(Math.abs(k - 1), id).toBeLessThanOrEqual(0.25);

@@ -13,6 +13,7 @@ import p11 from '../../../tests/fixtures/paket-p11.json';
 import p12 from '../../../tests/fixtures/paket-p12.json';
 import p113 from '../../../tests/fixtures/paket-p113.json';
 import k122 from '../../../tests/fixtures/paket-122.json';
+import y136 from '../../../tests/fixtures/paket-136.json';
 import { validatePack } from '../../content/schema';
 import { applyPackSubclasses } from '../../content/paket';
 import { ILKEL_ADLARI } from '../../content/ilkelSema';
@@ -53,8 +54,8 @@ describe('pilot paketi', () => {
   it('doğrulanır: 1 uyarı (yedek jeton), her ilkel en az bir kez kullanılmış', () => {
     const r = load();
     expect(r.warnings.map((w) => w.code)).toEqual(['jetonYedek']);
-    // P6/P7/P9/S2: yeni ilkeller sonraki kurgusal fikstürlerde (tests/fixtures/paket-p6.json, paket-p7.json, paket-p9.json, paket-s2.json, paket-p11.json, paket-p12.json; BOSS-ESYA-KANCA (113): paket-p113.json; KANCA-122: paket-122.json).
-    const used = new Set([...pilot.subclasses, ...p6.subclasses, ...p7.subclasses, ...p9.subclasses, ...s2.subclasses, ...p11.subclasses, ...p12.subclasses, ...p113.subclasses, ...k122.subclasses].flatMap((s) => s.features.flatMap((f) => ((f as { ilkeller?: Array<{ tur: string }> }).ilkeller ?? []).map((p) => p.tur))));
+    // P6/P7/P9/S2: yeni ilkeller sonraki kurgusal fikstürlerde (tests/fixtures/paket-p6.json, paket-p7.json, paket-p9.json, paket-s2.json, paket-p11.json, paket-p12.json; BOSS-ESYA-KANCA (113): paket-p113.json; KANCA-122: paket-122.json; YAKINDA-SIFIR (136): paket-136.json).
+    const used = new Set([...pilot.subclasses, ...p6.subclasses, ...p7.subclasses, ...p9.subclasses, ...s2.subclasses, ...p11.subclasses, ...p12.subclasses, ...p113.subclasses, ...k122.subclasses, ...y136.subclasses].flatMap((s) => s.features.flatMap((f) => ((f as { ilkeller?: Array<{ tur: string }> }).ilkeller ?? []).map((p) => p.tur))));
     expect([...used].sort()).toEqual([...ILKEL_ADLARI].sort());
   });
   it('kaynaklar sınıf kaynakları tablosunda; buyuVer.bedava büyüyü slotsuz yaptırır', () => {

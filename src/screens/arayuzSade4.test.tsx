@@ -28,7 +28,8 @@ describe('ARAYUZ-SADE-4 karakter kartı', () => {
   });
   it('kartta sakatlıklar katlı: başlıkta sayı ve adlar; "Körlük: Körlük" ve "tapınak … Tapınakta" tekrarı yok', () => {
     const m = renderToStaticMarkup(<SakatlikList list={[KORLUK, YARA]} compact />);
-    expect(m).toMatch(/<details class="sakatlik-list sakatlik-fold"><summary><small><strong>Sakatlıklar \(2\): Körlük, Yara izi</);
+    // Sakatlık glifleri (varsa) başlıkta yazıdan önce, aria-hidden; metin aynen.
+    expect(m).toMatch(/<details class="sakatlik-list sakatlik-fold"><summary>(<img class="sakatlik-glif"[^>]*aria-hidden="true"[^>]*\/>)* ?<small><strong>Sakatlıklar \(2\): Körlük, Yara izi</);
     expect(m).not.toContain('Körlük: Körlük');
     expect(m).not.toMatch(/İyileşir: tapınak<\/small> <small class="tag"/);
     // Serüven kampı görünümü (compact değil) aynen.

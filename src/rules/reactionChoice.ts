@@ -34,7 +34,9 @@ export type ReactionTrigger = 'hit' | 'targeted' | 'leave' | 'cast' | 'damaged' 
   /** Görev TE99: Giant Ancestry isabet yeteneği (Fire's Burn, Frost's Chill, Hill's Tumble) kullanma kararı. */
   | 'giant'
   /** Görev ALPHAZAR-DALIS (126+): işaretli canavar dalıyor; tepkiyle Athletics kontrolü yapıp yakalamayı dene. */
-  | 'dive';
+  | 'dive'
+  /** Görev TEMIZLIK-DND (137+): eşyanın yük harcayan gücü (isabet ya da olay tetiğinde) kullanılsın mı (tepki harcanmaz). */
+  | 'power';
 
 export interface ReactionRequest {
   /** Tepkiyi verecek yaratık. */
@@ -43,7 +45,8 @@ export interface ReactionRequest {
   /** Tetikleyen yaratık (saldıran, uzaklaşan, büyü yapan). */
   sourceId?: string;
   /** Tetiğin ayrıntısı (gösterim için): saldırı adı, toplam, AC, hasar, büyü adı, düşme yüksekliği. */
-  info?: { label?: string; total?: number; ac?: number; damage?: number; feet?: number; spell?: string; level?: number };
+  info?: { label?: string; total?: number; ac?: number; damage?: number; feet?: number; spell?: string; level?: number;
+    /** Görev TEMIZLIK-DND (`power`): eşyanın adı, kalan yük ve gücün bedeli. */ item?: string; left?: number; cost?: number };
   options: ReactionOption[];
   /** Kural tabanlı öneri (yapay zekâ): kullanılmazsa null. */
   suggested: ReactionAnswer;

@@ -48,6 +48,7 @@ import { attackEffectEvents, riderConditionEvents } from './grapple';
 import { riderExtras, riderOf, riderReplace } from './riders';
 import { distance, neighbors, type Offset } from '../rules/hex';
 import { combineModes, environmentSources, invertMode, underwaterSources } from '../rules/modes';
+import { attackMods136 } from './paket/p136hook';
 import { fail, finish, isTargetable, upcastDiceCount, withinFiveFt, type CommandResult, type Failure, damageProfile } from './common';
 import { attackHeights, heightOf } from './cover';
 import { damageEffects } from './damage-effects';
@@ -282,6 +283,9 @@ export function weaponAttackEvents(
   // KANCA-122 D (122+): silaha bağlı eşyanın pasif avantajı yalnız o silahla (`attackAdvWeapon`; Bükrek Dişi Kurtuluş Dişi).
   const boundAdv = option.weaponId ? actor.effects?.find((e) => !!e.attackAdvWeapon && e.attackAdvWeapon === option.weaponId) : undefined;
   if (boundAdv) traitSrc.push({ effect: 'advantage', reason: boundAdv.name });
+  // Görev YAKINDA-SIFIR (136+): eşya güçlerinin hedefe/koşula bağlı saldırı kipi ve isabet eki (`saldiriEtkisi`, `paket/p136.ts`).
+  const m136 = attackMods136(state, actor, target, option, opportunity);
+  traitSrc.push(...m136.sources);
   const steadyUsed = traitSrc.some((s) => s.reason === 'Steady Aim');
   const filtered = elusiveFilter(target, [...sources, ...traitSrc]);
   sources.length = 0;
@@ -303,11 +307,13 @@ export function weaponAttackEvents(
   const dmgType = swap?.type ?? option.damageType;
   // Kuyruk 19 (Arrow-Catching Shield): menzilli saldırıya ek AC; Adamantine Armor: kritik yok (`srdK19`).
   const k19i = !!globalRule(state, 'srdK19');
-  const targetAc = effectiveAc(state, target, actor) + reach.cover + (option.ranged && k19i ? Math.max(0, ...(target.effects ?? []).map((e) => e.acRanged ?? 0)) : 0);
+  // Görev YAKINDA-SIFIR (136+): eşya gücü siperi yok sayar (`saldiriEtkisi` siperYok).
+  const cover136 = m136.coverIgnore && reach.cover <= m136.coverIgnore ? 0 : reach.cover;
+  const targetAc = effectiveAc(state, target, actor) + cover136 + (option.ranged && k19i ? Math.max(0, ...(target.effects ?? []).map((e) => e.acRanged ?? 0)) : 0);
   const sealed = sealAutoHit(state, actor, target, turnKey(state));
   const rolled = resolveAttack(
     {
-      attackBonus: option.attackBonus + itemAttackPlus(actor, option, k19i) - corrodedOf(actor, option), targetAc, mode, ...(k19i && target.effects?.some((e) => e.noCrit) ? { noCrit: true } : {}), damage: swap?.dice ?? option.damage, autoCritical: isAutoCritical(target.conditions, withinFiveFt(state, actor, target, !option.ranged)) || kissReady(state, actor, target, option),
+      attackBonus: option.attackBonus + itemAttackPlus(actor, option, k19i) - corrodedOf(actor, option) + m136.bonus, targetAc, mode, ...(k19i && target.effects?.some((e) => e.noCrit) ? { noCrit: true } : {}), damage: swap?.dice ?? option.damage, autoCritical: isAutoCritical(target.conditions, withinFiveFt(state, actor, target, !option.ranged)) || kissReady(state, actor, target, option),
       // Kuyruk K54c: Yazgı Mührü: mühürlüye turun ilk saldırısı kendiliğinden isabet (kritik değil).
       extra: sealed ? [{ label: 'Yazgı Mührü', die: 'hit', sign: 1, reroll: 'success' }, ...attackDice(actor)] : attackDice(actor),
       // Kuyruk MB1 (68+, B23): binekte tek elle tutulan Lance (diğer el dolu) iki elli sayılmaz: Great Weapon Fighting yok.
@@ -356,7 +362,8 @@ export function weaponAttackEvents(
   // Görev P0: kayıtlı isabet kancaları (ek paket ilkelleri: ek hasar; zorla hareket, durum, işaret saldırıdan sonra).
   const hooked = result.hit && (actor.paket || actor.effects?.some((e) => e.inspireUses?.length)) ? hitHookResults(state, actor, target, { spell: !!option.spell, melee: !option.ranged && !option.spell, ranged: !!option.ranged && !option.spell,
     critical: result.critical, advantage: mode === 'advantage', weaponType: dmgType ?? '', rolls: result.damage?.rolls ?? [], dice: swap?.dice ?? option.damage,
-    ...(option.weaponId ? { weaponId: option.weaponId } : {}) }, rng) : null;
+    ...(option.weaponId ? { weaponId: option.weaponId } : {}), ...(result.d20.kept === 20 ? { natural20: true } : {}),
+    ...(!option.spell && option.ranged && (option.meleeWeapon || option.returns || option.weaponId === 'sling' || !!WEAPON_LIST.find((w) => w.id === option.weaponId)?.thrown) ? { thrown: true } : {}) }, rng) : null;
   if (hooked) bonus = { ...bonus, extras: [...bonus.extras, ...hooked.extras] };
   // Kuyruk K54c: Yazgı Mührü: mühürlüye isabet eden dost mühürleyenin yeterliliği kadar ek hasar.
   const sealPlus = result.hit ? sealBonus(state, actor, target) : 0;
@@ -414,7 +421,7 @@ export function weaponAttackEvents(
     damageType: dmgType ?? '', damageNote: hit ? adjusted.note : null, targetHpAfter: fx.hpAfter, effects: fx.effects,
     // Görev BOSS-ATOLYESI (A1): savunma bu isabette işledi (günlük ve önizleme nedeni).
     ...(guard && hit && (guardedType(dmgType) || bonus.extras.some((x) => guardedType(x.type))) ? { guard } : {}),
-    ...(reach.cover ? { cover: reach.cover } : {}), ...(reach.autoMiss ? { autoMiss: reach.autoMiss } : {}),
+    ...(cover136 ? { cover: cover136 } : {}), ...(reach.autoMiss ? { autoMiss: reach.autoMiss } : {}),
     ...(hit && penalty?.note ? { penalty: penalty.note } : {}),
     ...(bonus.extras.length > 0 ? { extra: bonus.extras } : {}),
     ...('sneakTurn' in bonus && bonus.sneakTurn ? { sneakTurn: bonus.sneakTurn } : {}),

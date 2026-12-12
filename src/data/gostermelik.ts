@@ -12,6 +12,7 @@ import { classData, classes, items, katalogMonsters, monsters, races, spells } f
 import type { Item } from './types';
 import siniflandirma from '../../data/esya-siniflandirma.json';
 import monsterReactions from '../../data/monster-reactions.json';
+import yeniCanavarlar from '../../data/canavarlar-yeni.json';
 import { gainedFeatures } from '../rules/classFeatures';
 import { visibleSubclasses } from '../rules/subclasses';
 import { allInvocations } from '../rules/invocations';
@@ -23,7 +24,7 @@ import { CURRENT_RULES } from '../battle/ruleVersion';
 import type { MasteryId } from './types';
 
 export type GDurum = 'yok' | 'kismi' | 'hikaye' | 'savas-disi';
-export type GKategori = 'sinif' | 'altsinif' | 'feat' | 'invocation' | 'ustalik' | 'buyu' | 'esya' | 'katalog-esya' | 'canavar-eki' | 'canavar-tepki' | 'soy' | 'altsoy';
+export type GKategori = 'sinif' | 'altsinif' | 'feat' | 'invocation' | 'ustalik' | 'buyu' | 'esya' | 'katalog-esya' | 'canavar-eki' | 'canavar-tepki' | 'canavar-imza' | 'soy' | 'altsoy';
 export interface GKayit {
   kategori: GKategori;
   /** Kaynak (sınıf, alt sınıf, eşya, canavar kimliği). */
@@ -38,6 +39,8 @@ export interface GKayit {
 }
 
 const GM = (siniflandirma as unknown as { gm: Record<string, string> }).gm;
+/** Kodla çalışan eşyalar (ör. Poisoner's Kit: Cunning Strike Poison seçeneği; `esya-siniflandirma.json` `kod`). */
+const KOD = (siniflandirma as unknown as { kod?: Record<string, string> }).kod ?? {};
 
 /** Eşyanın veride mekaniği var mı (Dungeondex prospektüsünün ölçütü, `prospektus/esya.ts`). */
 export function itemHasMechanic(it: Item): boolean {
@@ -114,11 +117,14 @@ export function gostermelikEnvanter(): GKayit[] {
         const base = { kategori: 'katalog-esya' as const, kaynak: it.id, kimlik: `${it.id}#${i}`, ad: `${it.name}: ${o.ad}` };
         if (o.durum === 'planli' || o.durum === 'calismiyor') push({ ...base, durum: 'yok', neden: o.not ?? o.durum });
         else if (o.durum === 'kismi') push({ ...base, durum: 'kismi', neden: o.not });
+        // Görev YAKINDA-SIFIR Tur 5: savaş dışı anlatı (Serüven/Game Master) açıkça etiketli.
+        else if (o.durum === 'hikaye' || o.durum === 'savas-disi') push({ ...base, durum: o.durum, neden: o.not });
       });
       continue;
     }
     if (it.offCombat) { push({ kategori: 'esya', kaynak: 'esya', kimlik: it.id, ad: it.name, durum: 'savas-disi', neden: it.offCombat }); continue; }
     if (GM[it.id]) { push({ kategori: 'esya', kaynak: 'esya', kimlik: it.id, ad: it.name, durum: 'yok', neden: GM[it.id] }); continue; }
+    if (KOD[it.id]) continue;
     if (!itemHasMechanic(it)) push({ kategori: 'esya', kaynak: 'esya', kimlik: it.id, ad: it.name, durum: 'yok', neden: 'veride mekanik yok ("Yalnız açıklama")' });
   }
 
@@ -148,11 +154,24 @@ export function gostermelikEnvanter(): GKayit[] {
     if (r.status === 'none' && !r.baskaYol) push({ kategori: 'canavar-tepki', kaynak: mid, kimlik: r.id, ad: r.name, durum: 'yok', neden: r.note });
   }
 
+  // 6b) YAKINDA-SIFIR Tur 7: canavar imza özellikleri. Dungeondex özellik listesinde "(planlı)" satırı ya da stat bloğu izinde
+  // "Planlı:" göstermeliktir; yaklaşık uygulananlar (`canavarlar-yeni.json` `kismi`) kısmi.
+  const yeni = yeniCanavarlar as unknown as { ozellikler: Record<string, Array<{ anahtar: string; ad: string }>>; kismi?: Record<string, Record<string, string>> };
+  for (const [mid, list] of Object.entries(yeni.ozellikler)) for (const f of list) {
+    if (/\(planl[ıi]\)|\(planned\)/i.test(f.ad) || /\/[a-z]+:planli-/.test(f.anahtar)) push({ kategori: 'canavar-imza', kaynak: mid, kimlik: f.anahtar, ad: f.ad, durum: 'yok', neden: 'imza özelliği planlı' });
+    const k = yeni.kismi?.[mid]?.[f.ad];
+    if (k) push({ kategori: 'canavar-imza', kaynak: mid, kimlik: f.anahtar, ad: f.ad, durum: 'kismi', neden: k });
+  }
+  for (const m of [...monsters, ...katalogMonsters]) for (const u of (m.unsupported ?? []) as string[]) {
+    if (/^(Planlı|Planned)\b/i.test(u)) push({ kategori: 'canavar-imza', kaynak: m.id, kimlik: `${m.id}:${u}`, ad: u, durum: 'yok', neden: 'stat bloğu izi planlı' });
+  }
+
   // 7) Tür soyları: ⓘ ipucundaki "henüz oyunda yok" ekleri ve planlı soy etkisi.
   for (const r of races) for (const l of r.lineages ?? []) {
     for (const x of l.extras ?? []) {
       const base = { kategori: 'soy' as const, kaynak: `${r.id}/${l.id}`, kimlik: `${r.id}/${l.id}:${x.name.en}`, ad: x.name.tr, neden: x.note.tr };
-      if (x.status === 'none') push({ ...base, durum: 'yok' });
+      // Tip artık `none` almaz; veri JSON olduğundan denetim düz metinle (yeni göstermelik soy eki kilit testinde kırmızı).
+      if ((x.status as string) === 'none') push({ ...base, durum: 'yok' });
       else if (x.status === 'off') push({ ...base, durum: 'savas-disi' });
       else if (x.status === 'partial') push({ ...base, durum: 'kismi' });
     }

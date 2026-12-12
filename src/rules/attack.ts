@@ -118,7 +118,8 @@ export function secondChance(
   const base = { label: x.label, ...(x.holderId ? { holderId: x.holderId } : {}), ...(x.single && x.effectId ? { single: true, effectId: x.effectId } : {}) };
   if (x.reroll === 'plus') {
     const v = x.rerollBonus ?? 0;
-    return { total: fail.total + v, natural: fail.natural, entry: { ...base, die: x.die, value: v, ...(x.reaction ? { reaction: true } : {}), ...(x.pool ? { pool: x.pool } : {}) } };
+    // YAKINDA-SIFIR Tur 4: kaynaklı sabit ek (paket zarYenile `arti`) kaynağı harcar.
+    return { total: fail.total + v, natural: fail.natural, entry: { ...base, die: x.die, value: v, ...(x.reaction ? { reaction: true } : {}), ...(x.pool ? { pool: x.pool } : {}), ...(x.resource ? { resource: x.resource } : {}) } };
   }
   if (x.reroll === 'success') {
     return { total: fail.need, natural: fail.natural, entry: { ...base, die: x.die, value: fail.need - fail.total, ...(x.resource ? { resource: x.resource } : {}), ...(x.reaction ? { reaction: true } : {}),

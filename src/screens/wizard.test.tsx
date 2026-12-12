@@ -31,14 +31,15 @@ describe('sihirbaz adımları ve eksikler', () => {
     expect(pb.some((x) => x.step === 'scores')).toBe(true);
     expect(characterIssues(fighter({ armorName: 'Yok' })).some((x) => x.step === 'equipment')).toBe(true);
   });
-  it('veride alt sınıfı olmayan sınıfta alt sınıf eksik sayılmaz ve "Yakında" kutusu görünür', () => {
+  // YAKINDA-SIFIR: oyunun her sınıfının alt sınıfı var; veride alt sınıfı olmayan sınıf için "Yakında" kutusu kaldırıldı (göstermelik yol).
+  it('veride alt sınıfı olmayan sınıfta alt sınıf eksik sayılmaz, "Yakında" kutusu yok', () => {
     const saved = classData.subclasses;
     try {
       classData.subclasses = saved.filter((x) => x.class !== 'fighter');
       expect(characterIssues(fighter({ level: 5 })).some((x) => /Alt sınıf/.test(x.text))).toBe(false);
       const m = html(fighter({ level: 5 }), 'character');
-      expect(m).toContain('coming-soon');
-      expect(m).toContain('Bu sınıfın alt sınıfları henüz oyunda yok');
+      expect(m).not.toContain('coming-soon');
+      expect(m).not.toContain('henüz oyunda yok');
       expect(m).not.toContain('Şimdi seçme');
     } finally {
       classData.subclasses = saved;
@@ -113,9 +114,10 @@ describe('sihirbaz adımları ve eksikler', () => {
     }
     // Dragonborn özeti: "Green: Poison nefesi + Poison direnci".
     expect(html(fighter({ raceId: 'dragonborn', lineageId: 'green' }), 'summary')).toContain('Green — Poison nefesi + Poison direnci');
-    // Oyunda olmayan soy özelliği yalnızca ⓘ ipucunda; geliştirici etiketi metinde yok.
+    // Savaş dışı soy özelliği yalnızca ⓘ ipucunda (Görev YAKINDA-SIFIR Tur 1: "henüz oyunda yok" yerine açık "Savaş dışı").
     const rock = html(fighter({ raceId: 'gnome', lineageId: 'rock-gnome' }), 'character');
     expect(rock).toContain('Rock Gnome: Mekanik aletler');
-    expect(rock).toMatch(/class="info-tip" title="[^"]*henüz oyunda yok/);
+    expect(rock).toMatch(/class="info-tip" title="Savaş dışı:[^"]*"/);
+    expect(rock).not.toContain('henüz oyunda yok');
   });
 });

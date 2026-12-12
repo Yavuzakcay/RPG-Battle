@@ -116,7 +116,7 @@ import aiData from '../../data/yapay-zeka.json';
 
 /** Kuyruk 41b: yenilenen hedefe ateş/asit (yenilenmeyi keser) seçeneğinin puan çarpanı. */
 const REGEN_CUT: number = aiData.yenilenmeKesme;
-/** Görev DENGE-SIFIR (137+): yalnız büyüye inmiş Multiattack'ta saldırı yerine yürüme (`data/yapay-zeka.json` `dengeSifir`). */
+/** Görev DENGE-SIFIR (138+): yalnız büyüye inmiş Multiattack'ta saldırı yerine yürüme (`data/yapay-zeka.json` `dengeSifir`). */
 const DS = aiData.dengeSifir;
 const cutsRegen = (type: string | undefined): boolean => type === 'fire' || type === 'acid';
 import { resourceLeft, type AttackOption, type BattleState, type Combatant, type Command, type CommandContext, type CunningOption } from './types';
@@ -146,6 +146,8 @@ import { aiStats, previewCommand } from './ai/preview';
 import { kalan100On } from './kalan100Surum';
 import { sheetFoe } from './create';
 import { yz121On } from './yz121Surum';
+import { kenarMi, yeniOzel } from './yeniImzaCore';
+import { temizlikOn } from './temizlikSurum';
 
 const noRoll = () => 0.5;
 const ctxOf = (c: Combatant): CommandContext =>
@@ -275,7 +277,9 @@ function foesOf(state: BattleState, actor: Combatant): Combatant[] {
   const all = Object.values(state.combatants).filter(
     (c) => c.side === other && c.hp > 0 && isTargetable(c) && !hiddenFromTruesight(state, actor, c) && !c.asleep && canSee(state, actor, c) && !(c.summon?.intangible && !c.summon.gone)
       // Görev S4: açık bir sızma hedefi (ulaş, yok et, al) varken parti habersiz düşmana dokunmaz.
-      && !(c.unaware && sneaking(state)),
+      && !(c.unaware && sneaking(state))
+      // Görev TEMIZLIK-DND (137+): Old Friend kılığındaki yaratığa asıl dostları dokunmaz (onu tanırlar).
+      && !(c.allegiance?.side === actor.side && c.effects?.some((e) => e.sahteDost)),
   );
   // Kuyruk K48 (Karadul, basit kural): dostun büyülediği düşmana (Tatlı Tuzak bekliyor) başka hedef varken dokunulmaz.
   const spared = all.filter((c) => !c.effects?.some((e) => e.id.startsWith('karadul:gaze:') && e.sourceId !== actor.id && state.combatants[e.sourceId]?.side === actor.side));
@@ -1874,6 +1878,12 @@ export function chooseCommand(state: BattleState): Command {
   if (actor.zihin?.konak) return mindAiStep(state, actor) ?? end;
   // Kuyruk K64b: ele geçiren bedeni bırakır (can azaldı ya da beden düşmanların arasında tek başına; `aiLeaveWanted`).
   if (aiLeaveWanted(state, actor)) { const leave: Command = { type: 'possession_leave', actorId }; if (tryCmd(state, actor, leave).ok) return leave; }
+  // Görev TEMIZLIK-DND (137+): Old Friend kılığında: ihanete dek dost gibi davranır (eski dostunun yanına yürür, eylem yapmaz).
+  const fake = fakeFriendStep(state, actor);
+  if (fake) return fake;
+  // Görev YAKINDA-SIFIR Tur 7 (136+): Kidnap: kaçırıcı masumu yakalar, harita kenarına taşır ve orada turunu bitirir.
+  const kidnap = kidnapStep(state, actor);
+  if (kidnap) return kidnap;
   const conf = state.map?.dragon;
   const dragon = sleepingDragon(state);
   if (dragon && conf && actor.side === 'enemies' && !actor.civilian) {
@@ -2436,7 +2446,7 @@ function decide(state: BattleState, actor: Combatant, end: Command): Command {
       if (go) return go;
     }
   }
-  // Görev DENGE-SIFIR (137+): Multiattack'ı erişimde düşman olmadığı için yalnız yerine geçen büyüye inmiş canavar (Yetişkin/Kadim
+  // Görev DENGE-SIFIR (138+): Multiattack'ı erişimde düşman olmadığı için yalnız yerine geçen büyüye inmiş canavar (Yetişkin/Kadim
   // ejderhaların Acid Arrow, Shatter, Mind Spike… değişimi) saldırılarını yapabileceği yere yürür: düşmana bitişik, güvenli, en ucuz
   // yerlerde değerlendiricinin en iyi adayı şimdikinin %25 fazlasıysa. Eskiden her tur uzaktan tek büyüyle yetiniyordu.
   const spellOnly = dengeSifirOn(state) && now?.type === 'multiattack' && canAct && !pcSide(actor) && !!actor.monsterId && !actor.civilian
@@ -2722,6 +2732,49 @@ function partyTent(state: BattleState, actor: Combatant): Command | null {
   }
   const first = near[0];
   return first ? moveToward(state, actor, [first.at]) : null;
+}
+
+/**
+ * Görev YAKINDA-SIFIR Tur 7 (136+; `yeniOzel` sürüme bakar): Kidnap davranışı. Masum yakalıysa kenardaysa turu bitirir (komut sonu
+ * kancası ikisini savaştan çıkarır), değilse kenara yürür; yakalı değilse bitişik masuma yakalayan ilk saldırısıyla vurur ya da ona
+ * yaklaşır. Masum yoksa ya da bir adım yapılamıyorsa null (olağan yapay zekâ).
+ */
+function kidnapStep(state: BattleState, actor: Combatant): Command | null {
+  if (!yeniOzel(state, actor)?.kacir || !actor.pos || !state.map) return null;
+  const civ = Object.values(state.combatants).filter((o) => o.civilian && o.hp > 0 && o.pos && o.side !== actor.side && !o.offFloor);
+  const held = civ.find((o) => o.grapple?.by === actor.id);
+  if (held) {
+    if (kenarMi(state, actor.pos)) return { type: 'end_turn', actorId: actor.id };
+    const cols = state.map.tiles[0]?.length ?? 0;
+    const rows = state.map.tiles.length;
+    const edge: Offset[] = [];
+    for (let col = 0; col < cols; col++) edge.push({ col, row: 0 }, { col, row: rows - 1 });
+    for (let row = 1; row < rows - 1; row++) edge.push({ col: 0, row }, { col: cols - 1, row });
+    return moveToward(state, actor, edge);
+  }
+  if (!civ.length) return null;
+  const size = { cols: state.map.tiles[0]?.length ?? 0, rows: state.map.tiles.length };
+  for (const o of civ) {
+    if (gap(state, o, actor) !== adjacentHexes(state)) continue;
+    const i = actor.attacks.findIndex((a) => !a.save && !a.ranged);
+    const hit: Command = { type: 'monster_attack', actorId: actor.id, targetId: o.id, attackIndex: Math.max(0, i) };
+    if (tryCmd(state, actor, hit).ok) return hit;
+  }
+  return moveToward(state, actor, civ.flatMap((o) => neighbors(o.pos as Offset, size)));
+}
+
+/**
+ * Görev TEMIZLIK-DND (137+): Old Friend kılığındaki yaratık (`sahteDost`) ihanet turuna dek saldırmaz, büyü yapmaz: kılığın kaynağı
+ * olan rakibin (eski dostunun) yanına yürür, yanındaysa turunu bitirir. Kılık yoksa null.
+ */
+function fakeFriendStep(state: BattleState, actor: Combatant): Command | null {
+  const fx = temizlikOn(state) ? actor.effects?.find((e) => e.sahteDost) : undefined;
+  if (!fx) return null;
+  const end: Command = { type: 'end_turn', actorId: actor.id };
+  const src = state.combatants[fx.sourceId];
+  if (!src?.pos || !actor.pos || !state.map || gap(state, src, actor) <= adjacentHexes(state)) return end;
+  const size = { cols: state.map.tiles[0]?.length ?? 0, rows: state.map.tiles.length };
+  return moveToward(state, actor, neighbors(src.pos, size)) ?? end;
 }
 
 /** Görev S3: hedef altıgenlerinden birine en çok yaklaştıran güvenli yer (yaklaştırmıyorsa yok). */

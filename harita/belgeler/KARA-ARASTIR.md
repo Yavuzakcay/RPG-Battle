@@ -5,7 +5,7 @@ Asit direnci tek neden değil. Hata mı?
 
 **Sonuç: iki ayrı neden var.**
 
-1. **Yetişkin ve Kadim: yapay zekâ hatası (düzeltildi, kural sürümü 137).** Değerlendirici (Y1 `ai/preview.ts` `effectWeight`)
+1. **Yetişkin ve Kadim: yapay zekâ hatası (düzeltildi, kural sürümü 138).** Değerlendirici (Y1 `ai/preview.ts` `effectWeight`)
    Acid Arrow'un yalnız gecikmeli hasar taşıyan süren etkisini (`afterHit.delayed`) tanımadığı için varsayılan etki değeri
    (`etkiDegeri` 0,25 × hedefin tehdidi × beklenen tur) veriyordu. Kadim Kara'da Acid Arrow adayı 457 puan aldı (hasar 13,8;
    "zayıflatma" 254,6; "tekil kontrol" 190,9), Asit Nefesi 61 puan (hasar 57,7). Ejderha nefes ve Multiattack yerine her tur
@@ -19,7 +19,7 @@ Asit direnci tek neden değil. Hata mı?
    5 nefes (ort. 32,6), 28 Multiattack (ort. 5,3 hasar); aynı yerde Yetişkin Yeşil 50 Multiattack (ort. 12,9). Bütün Yetişkin
    ve Kadim renkli ejderhaların planında böyle bir büyü var (Mavi Shatter, Pirinç/Kızıl Scorching Ray, Bronz/Altın Guiding Bolt,
    Bakır/Yeşil Mind Spike, Gümüş Ice Knife); en çok Kara'yı vuruyordu (Acid Arrow'un düşük ve tek hedefli hasarı).
-   **Düzeltme:** 137+'da Multiattack planı yalnız büyüden oluşuyorsa ve canavarın hareketi kalmışsa yapay zekâ önce düşmana
+   **Düzeltme:** 138+'da Multiattack planı yalnız büyüden oluşuyorsa ve canavarın hareketi kalmışsa yapay zekâ önce düşmana
    bitişik, güvenli en ucuz `yerAday` (8) yeri dener; oradaki en iyi aday şimdikinin `oran` (1,25) katı + 1'i geçiyorsa yürür
    (`ai.ts`, `data/yapay-zeka.json` `dengeSifir`). Aynı tohumda düzeltmeden sonra ejderhalar 2. turdan itibaren Rend'le
    Multiattack yapıyor ve savaş 12 tur sürüyor (önce 3–5).
@@ -34,7 +34,7 @@ Asit direnci tek neden değil. Hata mı?
 | Kural sürümü | Asit Nefesi | Multiattack | Acid Arrow | Vitriolic Sphere | Parti kazanımı | Ort. tur |
 |---|---:|---:|---:|---:|---:|---:|
 | 136 (önce) | 1 kez (ort. 156 hasar) | 0 | 11 kez (ort. 16) | 1 | 6/6 | 2,5 |
-| 137 (sonra) | 7 kez (ort. 79) | 5 kez (ort. 66) | 2 kez (ort. 26) | 1 | 6/6 | 3,2 |
+| 137 (sonra; birleştirmede 138) | 7 kez (ort. 79) | 5 kez (ort. 66) | 2 kez (ort. 26) | 1 | 6/6 | 3,2 |
 
 Aynı durumda Kadim Yeşil (136) 7 kez Zehir Nefesi (ort. 125) ve 9 kez Mind Spike kullanıyor: Mind Spike etkisi tanınan alan
 taşıdığından şişmiyor.
@@ -55,14 +55,14 @@ büyük fark yaratıyor (Yeşil %71–80 → %99), Mavi'nin yıldırımına kar�
 
 ## Düzeltme
 
-- **Kural sürümü 137** (`src/battle/dengeSifirSurum.ts` `DENGE_SIFIR_VERSION`): `effectWeight(e, dotZero)` 137+ savaşta yalnız
+- **Kural sürümü 138** (`src/battle/dengeSifirSurum.ts` `DENGE_SIFIR_VERSION`): `effectWeight(e, dotZero)` 138+ savaşta yalnız
   `delayed`/`ongoing` hasar taşıyan etkiye 0 verir (hasarı zaten "hasar" kalemi sayar); denetim alanı (dezavantaj, hız…) taşıyan
   etki aynen değerlenir. Aynı sürümde yalnız büyüye inmiş Multiattack'ta yakın dövüşe yürüme (`ai.ts`, `data/yapay-zeka.json`
-  `dengeSifir`). Yalnız yapay zekâ kararı; kural ve olay biçimi aynı. 136 ve altı kayıt/replay aynen. Test
+  `dengeSifir`). Yalnız yapay zekâ kararı; kural ve olay biçimi aynı. 137 ve altı kayıt/replay aynen. Test
   `src/battle/dengeSifir.test.ts`.
 - Canavar verisi (`data/monsters.json`) değişmedi. Kara satırları eşlikçiyle aralığa çekildi (DENGE.md DENGE-SIFIR).
 
-## Son durum (kural sürümü 137, 100 tohum, hazırlıklı kol)
+## Son durum (kural sürümü 138, 100 tohum, hazırlıklı kol)
 
 | Evre | Normal | Kolay | Önce (RENKLI-KADIM-DENGE-2 raporu, hazırlıksız kol) |
 |---|---:|---:|---|

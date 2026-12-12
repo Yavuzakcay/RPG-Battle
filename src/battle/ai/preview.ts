@@ -181,14 +181,14 @@ const FIELD_VALUE = (roles as unknown as { etkiAlanDegeri: Record<string, number
 const EFFECT_DEFAULT = roles.sabitler.etkiDegeri;
 /**
  * K59: süren etkinin tehdit oranı ölçeğinde değeri: tanınan alanların toplamı (en çok `_enCok`); hiç tanınan alan
- * yoksa varsayılan (`etkiDegeri`), yalnız durum veriyorsa 0 (durum ayrıca sayılır); hasarla biten etki yarı. DENGE-SIFIR (137+):
+ * yoksa varsayılan (`etkiDegeri`), yalnız durum veriyorsa 0 (durum ayrıca sayılır); hasarla biten etki yarı. DENGE-SIFIR (138+):
  * yalnız süregelen/gecikmeli hasar (`delayed`, `ongoing`) taşıyan etki 0 (hasarı ayrıca sayılır).
  */
 export function effectWeight(e: ActiveEffect, dotZero = false): number {
   const rec = e as unknown as Record<string, unknown>;
   let v = 0;
   for (const [k, w] of Object.entries(FIELD_VALUE)) if (!k.startsWith('_') && rec[k] !== undefined && rec[k] !== false) v += w;
-  // Görev DENGE-SIFIR (137+, `dotZero`): yalnız süregelen/gecikmeli hasar taşıyan etki (Acid Arrow) zayıflatma değildir.
+  // Görev DENGE-SIFIR (138+, `dotZero`): yalnız süregelen/gecikmeli hasar taşıyan etki (Acid Arrow) zayıflatma değildir.
   if (v === 0 && dotZero && (rec.delayed !== undefined || rec.ongoing !== undefined)) return 0;
   if (v === 0) return e.grants?.length || DISABLE.some((k) => rec[k]) ? 0 : EFFECT_DEFAULT;
   v = Math.min(v, FIELD_VALUE._enCok ?? 1);

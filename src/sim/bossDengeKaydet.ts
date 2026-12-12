@@ -4,7 +4,7 @@
  * Ayar ezmeli işlerde (`--liste`, `--senaryo`, `--seviye`, `--destek`, `--binici`; `bossRun.ts` gibi iki zorluğa da uygulanır)
  * imza ezilmiş (etkin) ayardan hesaplanır; yalnız satırın bugünkü ayarıyla aynı imzalı sonuç yazılır (eskisi atlanır, sayısı yazılır).
  * Taş ejderhanın `gem-tam3` katmanı imzada bugünkü hâliyle durduğundan klasörler ölçüm sırasıyla verilmeli (sonraki yazar).
- * `--gem` ezmeli iş yalnız ezme `gem-tam3.json` `s137`'deki hâliyle aynıysa yazılır. `--destek` Normal'e de uygulandığından o işin Normal sonucu yazılmaz. Değer iki partinin ortalaması (`**NN%**`), tohum parti
+ * `--gem` ezmeli iş yalnız ezme `gem-tam3.json` `s138`'deki hâliyle aynıysa yazılır. `--destek` Normal'e de uygulandığından o işin Normal sonucu yazılmaz. Değer iki partinin ortalaması (`**NN%**`), tohum parti
  * satırından. `--yalniz <id,…>`: yalnız bu satırlar.
  */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
@@ -51,9 +51,9 @@ for (const l of readFileSync(isDosyasi, 'utf8').split('\n').map((x) => x.trim())
   // `--gem` aday kolları yalnız veriye yazılmış hâliyle aynıysa geçerli.
   const gemEz = deger(parca, '--gem');
   if (gemEz) {
-    const s137 = (gem3 as { s137?: Record<string, unknown> }).s137 ?? {};
+    const s138 = (gem3 as { s138?: Record<string, unknown> }).s138 ?? {};
     const ez = JSON.parse(gemEz) as Record<string, unknown>;
-    if (Object.entries(ez).some(([k, v]) => JSON.stringify(v) !== JSON.stringify(s137[k]))) { eski++; continue; }
+    if (Object.entries(ez).some(([k, v]) => JSON.stringify(v) !== JSON.stringify(s138[k]))) { eski++; continue; }
   }
   const out = join(klasor, `${etiket}.txt`);
   if (!b || !existsSync(out)) continue;

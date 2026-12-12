@@ -11,6 +11,7 @@
  *   (Acid/Cold/Fire/Lightning/Poison/Thunder arasında tür). Innate Sorcery yalnızca sınıf büyülerine (`classSpells`).
  * Saf.
  */
+import { yakindaOn } from './yakindaSurum';
 import { resourceLevel } from './classLevel';
 import { spells, type Spell } from '../data';
 import { rollDie, rollTag, type Rng } from '../rules/dice';
@@ -73,6 +74,12 @@ export function metamagicProblem(state: BattleState, actor: Combatant, ids: stri
   if (cost > resourceLeft(actor, POINTS)) return `Sorcery Point yetmiyor (${cost} gerekli).`;
   // Kuyruk P11: paket Twinned (`buyuDegisimi.ikiz`) paket kaynağıyla.
   if (ids.includes('twinned') && actor.pkTwin?.resource && resourceLeft(actor, actor.pkTwin.resource) < actor.pkTwin.cost) return 'İkiz büyü: kullanım kalmadı.';
+  // YAKINDA-SIFIR Tur 4 (paket `buyuDegisimi.ceviklik`): eşyanın Quickened'ı (kaynak, cantrip/okul süzgeci, saldırıdan sonra).
+  const pq = ids.includes('quickened') ? actor.pkQuick : undefined;
+  if (pq?.resource && resourceLeft(actor, pq.resource) < pq.cost) return 'Hızlı büyü: kullanım kalmadı.';
+  if (pq?.cantripOnly && spell.level > 0) return 'Hızlı büyü yalnız cantrip için.';
+  if (pq?.schools && !pq.schools.includes((spell.school ?? '').toLowerCase())) return 'Hızlı büyü bu okulun büyüsüne değil.';
+  if (pq?.afterAttack && !actor.economy.meleeHit && !(actor.economy.attackedIds?.length)) return 'Hızlı büyü: önce bu tur bir silah saldırısı yap.';
   const v93 = buyucu93On(state);
   // Görev B93 (sürüm 93+): yapım süresi ve süre SRD kaydından (Mending, Creation… 1 dakika: Quickened olmaz; Extended süresi
   // en az 1 dakika olan bütün büyüler; Self-alanda Distant ve hasarsız büyüde Empowered etkisiz: reddedilir).
@@ -108,6 +115,8 @@ export function castWithMetamagic(state: BattleState, actor: Combatant, spell: S
   const events: BattleEvent[] = cost > 0 ? [{ type: 'feature_used', actorId: actor.id, feature: POINTS, remaining: resourceLeft(actor, POINTS) - cost }] : [];
   const tw = actor.pkTwin;
   if (list.includes('twinned') && tw?.resource && tw.cost > 0) events.push({ type: 'feature_used', actorId: actor.id, feature: tw.resource, remaining: resourceLeft(actor, tw.resource) - tw.cost });
+  const pq = actor.pkQuick;
+  if (list.includes('quickened') && pq?.resource && pq.cost > 0) events.push({ type: 'feature_used', actorId: actor.id, feature: pq.resource, remaining: resourceLeft(actor, pq.resource) - pq.cost });
   // Kuyruk 19 (11–20): Arcane Apotheosis bu tur kullanıldı.
   if (free > 0) events.push({ type: 'action_used', actorId: actor.id, kind: 'attack', what: 'Arcane Apotheosis', attacksLeft: actor.economy.attacksLeft, apotheosis: true });
   let s = spell;
@@ -131,10 +140,15 @@ export function castWithMetamagic(state: BattleState, actor: Combatant, spell: S
   }
   const marks = list.filter((x) => x === 'careful' || x === 'empowered' || x === 'heightened' || x === 'twinned' || x === 'seeking').map((x) => `mm-${x}`);
   const innate = innateFor(state, actor, spell.name);
+  // Görev YAKINDA-SIFIR Tur 5 (136+): süren etkinin büyü DC / büyü saldırısı eklentisi (eliksir).
+  const dc136 = yakindaOn(state) ? (actor.effects ?? []).reduce((n, e) => n + (e.spellDc136 ?? 0), 0) : 0;
+  const atk136 = yakindaOn(state) ? (actor.effects ?? []).reduce((n, e) => n + (e.spellAtk136 ?? 0), 0) : 0;
+  const dcAll = (innate ? 1 : 0) + dc136;
   const a: Combatant = {
     ...actor,
     ...(marks.length ? { traits: [...(actor.traits ?? []), ...marks] } : {}),
-    ...(innate && actor.spellSaveDc !== null ? { spellSaveDc: (actor.spellSaveDc ?? 0) + 1 } : {}),
+    ...(dcAll && actor.spellSaveDc !== null ? { spellSaveDc: (actor.spellSaveDc ?? 0) + dcAll } : {}),
+    ...(atk136 && actor.spellAttack !== null ? { spellAttack: (actor.spellAttack ?? 0) + atk136 } : {}),
   };
   return { spell: s, actor: a, events };
 }

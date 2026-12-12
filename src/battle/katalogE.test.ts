@@ -43,17 +43,19 @@ describe('KATALOG-1 E: tüketilebilirler', () => {
       expect(itemKind(items.find((i) => i.id === x.id)!), x.id).toBe('tuketilebilir');
     }
   });
-  it('bombalar (O7), özel oklar ve eliksirler (K12) savaşta kullanılmaz, güçleri planlı; yalnız 7 iksir/kaplama kısmen', () => {
+  // Görev YAKINDA-SIFIR Tur 5 (136): bombalar, özel oklar, yağlar ve eliksirler `use` değil paket gücüyle (`s136`, tek kullanımlık yük) çalışır.
+  it('bombalar (O7), özel oklar ve eliksirler (K12) paket gücüyle (s136) çalışır ya da kısmi; 7 iksir/kaplama `use` ile kısmen', () => {
     const veri = TK.filter((x) => num(x) <= 24 || (num(x) >= 40 && num(x) <= 44));
     expect(veri).toHaveLength(29);
     for (const x of veri) {
       expect(x.use, x.id).toBeUndefined();
-      for (const f of x.katalog.ozellikler) expect(f.durum, x.id).toBe('planli');
+      for (const f of x.katalog.ozellikler) expect(['calisir', 'kismi'], x.id).toContain(f.durum);
     }
     const kul = TK.filter((x) => x.use).map((x) => x.id);
     expect(kul).toEqual(['hoarfrost-coating', 'ironhide-armour-potion', 'spellward-armour-potion', 'nimble-tumble-potion', 'stoneskin-draught', 'strong-will-draught', 'emerald-tea-brew']);
     for (const x of TK) for (const f of x.katalog.ozellikler) {
-      expect(f.durum, x.id).toBe(x.use ? 'kismi' : 'planli');
+      if (x.use) expect(f.durum, x.id).toBe('kismi');
+      else expect(['calisir', 'kismi'], x.id).toContain(f.durum);
       expect((f.not ?? '').length, x.id).toBeGreaterThan(10);
     }
   });

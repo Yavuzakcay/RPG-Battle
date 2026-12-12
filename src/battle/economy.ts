@@ -7,6 +7,7 @@
  * Komut başarılı olursa `action_used` olayı komutun olaylarının ardına eklenir; başarısız
  * komut hiçbir şey harcamaz.
  */
+import { bonusHideBlocked } from './yeniImzaCore';
 import { buyucu93On } from './buyucu93Surum';
 import { anyListResource } from './anyList';
 import { ws92On } from './ws92Surum';
@@ -27,6 +28,7 @@ import { resourceLeft, type BattleEvent, type BattleState, type BonusOption, typ
 import { ruleVersion } from './ruleVersion';
 import { te99On } from './te99Surum';
 import { kalan100On } from './kalan100Surum';
+import { temizlikOn } from './temizlikSurum';
 import { karar104On } from './karar104Surum';
 const hasTrait = (c: Pick<Combatant, 'traits'>, t: string): boolean => !!c.traits?.includes(t);
 
@@ -93,7 +95,9 @@ export function freeCastResource(actor: Combatant, spellName: string, slotLevel?
   // Kuyruk 19: Wild Companion: Find Familiar'ı Wild Shape kullanımı harcayarak (oyuncu isteği; ritüel denetimi economy'de).
   if (forced && spellName === 'Find Familiar' && actor.traits?.includes('wild-companion') && resourceLeft(actor, 'wildShape') > 0) return 'wildShape';
   const id = freeSpellResource(spellName, actor.resources, actor.freeSpells);
-  if (!id || resourceLeft(actor, id) <= 0) return null;
+  // Görev YAKINDA-SIFIR Tur 6 (136+): eşya büyüsünün yük bedeli (`itemSpellCost`; 0 bedelli büyü yük bitse de yapılır).
+  const need = actor.itemSpellCost?.[spellName] ?? 1;
+  if (!id || (need > 0 && resourceLeft(actor, id) < need)) return null;
   // Kuyruk 43b: oyuncu isteğiyle (`cast_spell.free`) yalnızca listeli kaynak (Divine Intervention), slot kalmış olsa da.
   if (forced) return resourceDef(id)?.freeSpellList ? id : null;
   // Kuyruk 41b: son çare kaynağı (Divine Intervention) yalnızca büyünün seviyesinde ya da üstünde slot kalmadıysa.
@@ -315,6 +319,9 @@ function baseCost(state: BattleState, actor: Combatant, cmd: Command): Cost {
       const what = ACTION_NAMES[cmd.type] ?? cmd.type;
       if (!cmd.bonus) return spend(actor, 'action', what);
       if (!bonusOptionsOf(actor).includes(cmd.type)) return fail(`${what} bonus eylemle yapılamaz.`);
+      // Görev YAKINDA-SIFIR Tur 7 (136+): Forest Only (Boynuzlu Avcı): bonus eylemle Gizlen yalnız ormanlık zeminde.
+      const forest = cmd.type === 'hide' ? bonusHideBlocked(state, actor) : null;
+      if (forest) return fail(forest);
       return spend(actor, 'bonus', what);
     }
     case 'object_use':
@@ -379,7 +386,8 @@ function baseCost(state: BattleState, actor: Combatant, cmd: Command): Cost {
       if (kind === 'free') return { ok: true, event: null };
       // Görev KARAR104-KALAN A6 (104+, SRD 5.2.1 s. 52 Quivering Palm "when you take the Attack action on your turn, you can forgo
       // one of the attacks to end the vibrations"): bitirmek Attack eyleminin bir saldırısı (eylemle bitirmekten hep iyi). 103: eylem.
-      if (kind === 'action' && f.effect.kind === 'quiveringPalm' && karar104On(state)) {
+      // Görev TEMIZLIK-DND D (137+): eşyanın "Attack eylemindeki saldırılarından birinin yerine" gücü (fırlatılan bomba) aynı yoldan.
+      if (kind === 'action' && ((f.effect.kind === 'quiveringPalm' && karar104On(state)) || (f.effect.kind === 'paket' && f.effect.saldiriYerine && temizlikOn(state)))) {
         if (e.attacksLeft > 0) return { ok: true, event: { type: 'action_used', actorId: actor.id, kind: 'attack', what: f.name, attacksLeft: e.attacksLeft - 1 } };
         return spend(actor, 'action', 'Attack', { attacksLeft: actionAttacks(actor, false) - 1 });
       }

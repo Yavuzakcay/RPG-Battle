@@ -22,7 +22,8 @@ export const fail = (error: string): Failure => ({ ok: false, error });
 
 /** Bu kişi bu savaşçıyı yönetebilir mi? GM yalnızca düşmanları, oyuncu yalnızca kendi karakterini. */
 export function canControl(c: Combatant, ctx: CommandContext): boolean {
-  if (c.side === 'enemies' || c.civilian) return ctx.isGm;
+  // Görev TEMIZLIK-DND B (137): kılık değiştirmiş düşmanı (Eski Dost, `sahteDost`) Game Master yönetir.
+  if (c.side === 'enemies' || c.civilian || c.effects?.some((e) => e.sahteDost)) return ctx.isGm;
   return ctx.playerId !== null && c.ownerId === ctx.playerId;
 }
 
@@ -247,9 +248,16 @@ export function damageProfile(t: Combatant): { resistances: string[]; immunities
     // Kuyruk 19 (srdK19 canavar yetenekleri): emilen hasar türleri (iyileştirir).
     ...(t.effects?.some((e) => e.absorb?.length) ? { absorb: (t.effects ?? []).flatMap((e) => e.absorb ?? []) } : {}),
     // Görev KATALOG-GUC-TAM D: yuvadaki Çatlak Element Taşı (türe sabit −3; aynı türde en büyüğü).
-    ...(t.effects?.some((e) => e.k109?.flatReduce) ? { flat: (t.effects ?? []).reduce<Record<string, number>>((o, e) => {
-      for (const [k, v] of Object.entries(e.k109?.flatReduce ?? {})) o[k] = Math.max(o[k] ?? 0, v);
-      return o;
-    }, {}) } : {}),
+    // Görev YAKINDA-SIFIR (136 verisi): eksi değer (eşya bedeli) her hasara eklenir; eksiler toplanır, artılardan en büyüğüyle birleşir.
+    ...(t.effects?.some((e) => e.k109?.flatReduce) ? { flat: ((): Record<string, number> => {
+      const pos: Record<string, number> = {};
+      const neg: Record<string, number> = {};
+      for (const e of t.effects ?? []) for (const [k, v] of Object.entries(e.k109?.flatReduce ?? {})) {
+        if (v < 0) neg[k] = (neg[k] ?? 0) + v; else pos[k] = Math.max(pos[k] ?? 0, v);
+      }
+      const out = { ...pos };
+      for (const [k, v] of Object.entries(neg)) out[k] = (out[k] ?? 0) + v;
+      return out;
+    })() } : {}),
   };
 }

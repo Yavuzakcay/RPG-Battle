@@ -33,7 +33,7 @@ export function itemHitsFor(actor: Combatant, option: AttackOption, target: Comb
 /** Karakterin etkin (ayarlanmış) eşyalarından savaşçı parçaları. */
 export interface ItemParts {
   traits: string[]; fallReduction: number; noStealthDis: boolean; rangedReduce?: string;
-  effects: ActiveEffect[]; hits: ItemHit[]; casts: Record<string, { dc?: number; attack?: number }>; spellBonus: number;
+  effects: ActiveEffect[]; hits: ItemHit[]; casts: Record<string, { dc?: number; attack?: number; mod?: number }>; spellBonus: number;
   /** Görev MORA-CUBBE-VE-DENGE 3b (118+): ayrı büyü saldırısı / DC bonusu (en büyüğü). */
   spellAttackBonus: number; spellDcBonus: number;
   addSpells: string[]; addResources: Record<string, number>; addFree: Record<string, string>; weaponBonus: number;
@@ -41,6 +41,8 @@ export interface ItemParts {
   ammoBonus: number; weaponBonusNoAmmo: number;
   /** Görev KARAR104 (A10): bağlanan silah eşyalarının bonusu silah kimliğine göre; bağlanmayan (silah olmayan) eşyaların bonusu `looseBonus`. */
   boundBonus: Record<string, number>; looseBonus: number;
+  /** Görev YAKINDA-SIFIR Tur 6 (136+): eşya büyüsünün yapım seviyesi (`spells[].level`) ve yük bedeli (`spells[].cost`; yalnız 1'den farklı). */
+  spellLevels: Record<string, number>; spellCosts: Record<string, number>;
 }
 /** Görev KARAR104 (A10): eşyanın bağlı silahı (`rules/itemBinding.ts`); `undefined` bağlanan türden değil, `null` uygun silah yok. */
 export type BindFn = (itemName: string) => string | null | undefined;
@@ -51,7 +53,9 @@ export function itemParts(owned: string[], ownerId: string, bind: BindFn = () =>
   const addSpells: string[] = [];
   const addResources: Record<string, number> = {};
   const addFree: Record<string, string> = {};
-  const casts: Record<string, { dc?: number; attack?: number }> = {};
+  const casts: Record<string, { dc?: number; attack?: number; mod?: number }> = {};
+  const spellLevels: Record<string, number> = {};
+  const spellCosts: Record<string, number> = {};
   const traits: string[] = [];
   let fallReduction = 0;
   let noStealthDis = false;
@@ -90,11 +94,18 @@ export function itemParts(owned: string[], ownerId: string, bind: BindFn = () =>
     if (it.spells?.length) {
       const res = `item:${it.id}`;
       addResources[res] = it.charges ?? 1;
-      casts[res] = { ...(it.dc ? { dc: it.dc } : {}), ...(it.attack ? { attack: it.attack } : {}) };
-      for (const sp of it.spells) { addFree[sp.name] ??= res; addSpells.push(sp.name); }
+      casts[res] = { ...(it.dc ? { dc: it.dc } : {}), ...(it.attack ? { attack: it.attack } : {}), ...(it.mod !== undefined ? { mod: it.mod } : {}) };
+      for (const sp of it.spells) {
+        // Tur 6: seviye ve bedel büyüyü ilk veren eşyanınki (kaynak gibi).
+        if (addFree[sp.name] === undefined) {
+          if (typeof sp.level === 'number') spellLevels[sp.name] = sp.level;
+          if (typeof sp.cost === 'number' && sp.cost !== 1) spellCosts[sp.name] = sp.cost;
+        }
+        addFree[sp.name] ??= res; addSpells.push(sp.name);
+      }
     }
   }
-  return { traits, fallReduction, noStealthDis, ...(rangedReduce ? { rangedReduce } : {}), effects, hits, casts, spellBonus, spellAttackBonus, spellDcBonus, addSpells, addResources, addFree, weaponBonus, ammoBonus, weaponBonusNoAmmo, boundBonus, looseBonus };
+  return { traits, fallReduction, noStealthDis, ...(rangedReduce ? { rangedReduce } : {}), effects, hits, casts, spellBonus, spellAttackBonus, spellDcBonus, addSpells, addResources, addFree, weaponBonus, ammoBonus, weaponBonusNoAmmo, boundBonus, looseBonus, spellLevels, spellCosts };
 }
 
 /**

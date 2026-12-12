@@ -3,7 +3,7 @@
  * slotları kayıtlı karaktere yazılır; bir sonraki savaş bu durumla başlar (dinlenmezse yaralı). Dinlenme
  * `rules/characterRest.ts`.
  */
-import type { BattleState, Combatant } from '../battle';
+import type { ActiveEffect, BattleState, Combatant } from '../battle';
 import type { SavedCharacter } from '../rules/builder';
 import { currentStatus, type CharacterStatus } from '../rules/characterRest';
 import { resourceDef } from '../rules/classFeatures';
@@ -52,6 +52,12 @@ function carriedCurse(c: Combatant, s: CharacterStatus): Partial<Combatant> {
     if (!c.conditions.includes('Poisoned')) out.conditions = [...c.conditions, 'Poisoned'];
     if (s.hastalik.hpAzalma > 0) out.maxHp = Math.max(1, c.maxHp - s.hastalik.hpAzalma);
   }
+  // Tur 5 (136): içilmiş eliksir süren etkisiyle (biçim kimliği savaşçıya göre; `bicim:<id>` koşulu) ve sonraki savaşın inisiyatifi.
+  if (s.eliksir && !fx.some((e) => e.eliksir136)) {
+    const g = s.eliksir.govde as Partial<ActiveEffect>;
+    fx.push({ ...g, id: `pk-bicim:${s.eliksir.bicim}:${c.id}`, name: s.eliksir.ad, sourceId: c.id, eliksir136: s.eliksir.esya, icon: '⚗' } as ActiveEffect);
+    if (typeof g.init136 === 'number' && g.init136) out.initiativeBonus = c.initiativeBonus + g.init136;
+  }
   if (fx.length !== (c.effects ?? []).length) out.effects = fx;
   return out;
 }
@@ -75,14 +81,21 @@ function moralResult(c: Combatant, prev: CharacterStatus): Pick<CharacterStatus,
 }
 
 /** Görev YAKINDA-SIFIR (136): savaşçının lanet/hastalık etkisi → kayıt (etki kalktıysa kayıttan da kalkar). */
-function curseResult(c: Combatant, prev: CharacterStatus): Pick<CharacterStatus, 'dinlenmeLaneti' | 'hastalik'> {
+function curseResult(c: Combatant, prev: CharacterStatus): Pick<CharacterStatus, 'dinlenmeLaneti' | 'hastalik' | 'eliksir'> {
   const rc = c.effects?.find((e) => e.restCurse);
+  // Tur 5 (136): savaş sonunda süren eliksir etkisi (biçim kimliği `pk-bicim:<id>:<savaşçı>`).
+  const ex = c.effects?.find((e) => e.eliksir136 && e.id.startsWith('pk-bicim:'));
+  const eliksir = ex && c.life !== 'dead' ? ((): CharacterStatus['eliksir'] => {
+    const { id, name, sourceId: _s, until: _u, eliksir136, icon: _i, ...govde } = ex;
+    return { esya: eliksir136 as string, bicim: id.split(':')[1] ?? '', ad: name, govde: govde as Record<string, unknown> };
+  })() : undefined;
   const hs = c.effects?.find((e) => e.hastalik);
   const sick = hs?.hastalik && c.conditions.includes('Poisoned') && c.life !== 'dead';
   return {
     ...(rc?.restCurse && c.life !== 'dead' ? { dinlenmeLaneti: { ...(rc.restCurse.kisa ? { kisa: true as const } : {}), ...(rc.restCurse.uzun ? { uzun: true as const } : {}),
       kaynak: prev.dinlenmeLaneti?.kaynak ?? rc.name.split(':')[0] ?? rc.name } } : {}),
     ...(sick && hs?.hastalik ? { hastalik: { ...hs.hastalik, hpAzalma: prev.hastalik?.hpAzalma ?? 0 } } : {}),
+    ...(eliksir ? { eliksir } : {}),
   };
 }
 

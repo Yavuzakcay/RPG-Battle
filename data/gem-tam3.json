@@ -101,8 +101,8 @@
   "alphyr.can": "1,4 (±%25'i aşar, son çare): Alphanair (Genç) bütün kollar sınırdayken (can/hasar 1,25, isabet +3, DC +4, AC +4) ve Tidal Surge Genç ayarıyla (Recharge 4–6, 4d8, 20 ft) %76; Genç bağı (binici darbesinde Bite) sim-boss'ta binici olmadığından ölçüme girmiyor. Can sırası korunur: 280 ≤ Yetişkin 435'in %85'i.",
   "alphyr.saldiri": "Tidal Surge Genç ayarı (zar 3d8 → 4d8, alan 15 → 20 ft, Recharge 5 → 4): kullanıcının önerdiği ilk kol; tek başına yetmedi, can 1,4 ile birlikte tutuldu."
  },
- "s137": {
-  "_aciklama": "Görev DENGE-SIFIR (kural sürümü 137+): `ayar` üstüne yazılan alanlar (`gemAyarAt`; 136 ve altı aynen). alphyr: binicili ölçümle (sim-boss `binici: gladiator`, Genç bağı çalışıyor) can 1,4 → 1,1; can 1,0 binicili %82 ama Yavru/Genç can sırası (≤ %85) en az 1,1 istiyor, kalan fark eşlikçiyle (1 Yavru Alfa). omeglet (Omegatiny %63 → %65–70), sigmlet (%63), deltlet (%64), alphlet (Alphatiny, can 1,2 → 1,18: 100 tohumda %63 → %68), sigmawyrm (Sigmazar, hasar 1,2 → 1,1: %19 → %26; DC ve can kolu kaba kaldı): Faz 3 50 tohumla ölçülmüştü, 100 tohumda hedefin altında kaldı; küçük isabet/AC/DC kolları. gammawyrm (Gammazar %31 → %20–30): AC −4 → −3. Her kol baz değerin ±%25 içinde (test `src/battle/dengeSifir.test.ts`).",
+ "s138": {
+  "_aciklama": "Görev DENGE-SIFIR (kural sürümü 138+): `ayar` üstüne yazılan alanlar (`gemAyarAt`; 137 ve altı aynen). alphyr: binicili ölçümle (sim-boss `binici: gladiator`, Genç bağı çalışıyor) can 1,4 → 1,1; can 1,0 binicili %82 ama Yavru/Genç can sırası (≤ %85) en az 1,1 istiyor, kalan fark eşlikçiyle (1 Yavru Alfa). omeglet (Omegatiny %63 → %65–70), sigmlet (%63), deltlet (%64), alphlet (Alphatiny, can 1,2 → 1,18: 100 tohumda %63 → %68), sigmawyrm (Sigmazar, hasar 1,2 → 1,1: %19 → %26; DC ve can kolu kaba kaldı): Faz 3 50 tohumla ölçülmüştü, 100 tohumda hedefin altında kaldı; küçük isabet/AC/DC kolları. gammawyrm (Gammazar %31 → %20–30): AC −4 → −3. Her kol baz değerin ±%25 içinde (test `src/battle/dengeSifir.test.ts`).",
   "alphyr": {"can": 1.1},
   "omeglet": {"dc": -3, "ac": -1, "can": 0.85},
   "gammawyrm": {"ac": -3},

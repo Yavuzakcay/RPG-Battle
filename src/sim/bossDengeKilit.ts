@@ -6,7 +6,7 @@
  */
 import gemTam3 from '../../data/gem-tam3.json';
 
-const GEM3 = gemTam3 as unknown as { ayar: Record<string, object>; s137?: Record<string, object> };
+const GEM3 = gemTam3 as unknown as { ayar: Record<string, object>; s138?: Record<string, object> };
 export type Zorluk = 'normal' | 'kolay';
 export interface BossSatir {
   id: string; senaryo: string; seviye: number; normal: Record<string, number>; kolay: Record<string, number>;
@@ -30,9 +30,9 @@ export function ayarImzasi(b: BossSatir, d: Zorluk): string {
   const senaryo = (kolay ? b.kolaySenaryo : undefined) ?? b.senaryo;
   const seviye = (kolay ? b.kolaySeviye : undefined) ?? b.seviye;
   const destek = kolay ? b.kolayDestek ?? null : null;
-  // Taş ejderhada denge katmanı da ayardır (`data/gem-tam3.json` `ayar` + 137 `s137`): listedeki her taş ejderhanınki (eşlikçi dahil).
-  const gemIds = Object.keys(b[d]).filter((id) => GEM3.ayar[id] || GEM3.s137?.[id]).sort();
-  const gem = gemIds.length ? `|${JSON.stringify(gemIds.map((id) => [id, { ...GEM3.ayar[id], ...GEM3.s137?.[id] }]))}` : '';
+  // Taş ejderhada denge katmanı da ayardır (`data/gem-tam3.json` `ayar` + 138 `s138`): listedeki her taş ejderhanınki (eşlikçi dahil).
+  const gemIds = Object.keys(b[d]).filter((id) => GEM3.ayar[id] || GEM3.s138?.[id]).sort();
+  const gem = gemIds.length ? `|${JSON.stringify(gemIds.map((id) => [id, { ...GEM3.ayar[id], ...GEM3.s138?.[id] }]))}` : '';
   return [senaryo, seviye, JSON.stringify(sirali(b[d])), JSON.stringify(destek), b.binici ?? ''].join('|') + gem;
 }
 

@@ -37,13 +37,14 @@ export interface Lineage {
   spells?: LineageSpell[];
   /** Goliath: Giant Ancestry seçeneği (kaynak `giantAncestry`). */
   giant?: GiantAncestry;
-  /** Oyunda olmayan ya da kısmi soy özellikleri (yalnızca ⓘ ipucunda). */
-  extras?: Array<{ name: LocalText; /** `off`: savaş dışı (kartta öyle yazar; göstermelik değil). */ status: 'ok' | 'partial' | 'none' | 'off'; note: LocalText }>;
+  /** Kısmi ya da savaş dışı soy özellikleri (yalnızca ⓘ ipucunda). */
+  extras?: Array<{ name: LocalText; /** `off`: savaş dışı (kartta öyle yazar; göstermelik değil). */ status: 'ok' | 'partial' | 'off'; note: LocalText }>;
   /**
-   * Kuyruk AS1b: etkinin oyundaki durumu (savaş sürümü ≥ 71): `calisir`, `kismi` (not `data/alt-soy-metin.json` `kismiNot`) ya da
-   * `planli` (yalnız açıklama). Buff/debuff metinleri ana parçayı şişirmemek için `data/alt-soy-metin.json`'da (oluşturucu okur).
+   * Kuyruk AS1b: etkinin oyundaki durumu (savaş sürümü ≥ 71): `calisir` ya da `kismi` (not `data/alt-soy-metin.json` `kismiNot`).
+   * Görev YAKINDA-SIFIR: `planli` (yalnız açıklama) kalmadı; kilit testi yeni planlı soyu reddeder. Buff/debuff metinleri ana parçayı
+   * şişirmemek için `data/alt-soy-metin.json`'da (oluşturucu okur).
    */
-  durum?: 'planli' | 'calisir' | 'kismi';
+  durum?: 'calisir' | 'kismi';
   /** Kuyruk AS1b (savaş sürümü ≥ 71): alt soyun mekaniği (veriden; kodda alt soy adıyla koşul yok). */
   etki?: LineageEtki;
 }
@@ -1024,6 +1025,10 @@ export interface ItemEffects {
   unarmoredBase?: number;
   /** Skoru en az bu değere çeker (Gauntlets of Ogre Power gibi). */
   setAbility?: Partial<Record<Ability, number>>;
+  /** Görev YAKINDA-SIFIR Tur 4: skora ek (en çok 20; Yıldız Taşı Tacı INT +2, Gümüş Gözyaşı Maskesi CHA +2). */
+  addAbility?: Partial<Record<Ability, number>>;
+  /** Görev YAKINDA-SIFIR Tur 6: `addAbility` tavanı (yoksa 20; SRD kitapları "en çok skor da 2 artar": 22). */
+  addAbilityMax?: number;
   /** Kuyruk 19: Armor +N (zırh giyiliyken) ve Shield +N (kalkan taşınırken). */
   armorAcBonus?: number;
   shieldAcBonus?: number;
@@ -1034,7 +1039,8 @@ export interface ItemEffects {
  * karşılığı (alt sınıf AS2 deseni): `calisir` veriden çalışır, `kismi` bir parçası çalışır, `planli`/`calismiyor` metin olarak
  * kayıtta durur, savaşta etkisi yok. `not` hangi kancanın gerektiğini söyler.
  */
-export type KatalogDurum = 'calisir' | 'kismi' | 'planli' | 'calismiyor';
+/** Görev YAKINDA-SIFIR Tur 5: `hikaye` / `savas-disi` savaş dışı anlatı (Serüven, Game Master), açıkça etiketli. */
+export type KatalogDurum = 'calisir' | 'kismi' | 'planli' | 'calismiyor' | 'hikaye' | 'savas-disi';
 export interface KatalogOzellik { ad: string; metin: string; durum: KatalogDurum; not?: string }
 /** Görev KATALOG-1: özgün katalog eşyasının PDF'ten gelen bilgileri (Dungeondex prospektüsü ve oluşturucu için; savaş etkisi `Item` alanlarında). */
 export interface KatalogEsya {
@@ -1080,6 +1086,17 @@ export interface Item {
   kaynak?: 'katalog-1';
   /** Görev KATALOG-1: PDF bilgileri (yalnız `kaynak: 'katalog-1'`). */
   katalog?: KatalogEsya;
+  /**
+   * Görev YAKINDA-SIFIR Tur 5 (136): yuvaya takılan eşya: `tas` Mühür Taşı (çerçevelenebilir), `efsun` kalıcı efsun (Ancient Imbuement
+   * Relic). Karakterde yuvası `muhurYuva` (silah/zırh/tılsım; yoksa tılsım), etkisi `src/rules/sigilSlot.ts`.
+   */
+  muhur?: 'tas' | 'efsun';
+  /** Tur 5 (136): mühür çerçevesi (Mounting of Power, Mystical Mounting): bir Mühür Taşına geçirilir (`muhurCerceve`), o taşın yuvasıyla çalışır. */
+  cerceve?: true;
+  /** Tur 5: aynı uyum grubundaki eşyalar tek uyum yuvası sayılır (Twins of Night and Day). */
+  uyumGrubu?: string;
+  /** Tur 5 (136): çerçevenin taşa göre +1 yetenek artışı (taş kimliği → yetenek; tavan 20). */
+  cerceveNitelik?: Record<string, 'str' | 'dex' | 'con' | 'int' | 'wis' | 'cha'>;
   name: string;
   attunement: boolean;
   /** Görev K5: ağırlık (lb); `weightApprox` SRD'de ağırlığı yazmayan eşyada varsayım (DECISIONS.md). */
@@ -1115,6 +1132,8 @@ export interface Item {
   recharge?: string;
   dc?: number;
   attack?: number;
+  /** Görev YAKINDA-SIFIR (136): eşyadan yapılan büyünün kontrol bonusu (Dispel Magic/Counterspell yetenek kontrolü; yoksa büyücününki). */
+  mod?: number;
   /** Kuyruk 19: savaşta etkisi yok (gerekçe; envanterde "savaş dışı" etiketi). */
   offCombat?: string;
   /**
@@ -1219,6 +1238,8 @@ export interface Faz2Block {
   efsaneviEk?: number;
   /** Günlük ve kart metni. */
   not?: { tr: string; en: string };
+  /** YAKINDA-SIFIR Tur 7: blok bu kural sürümünden önce yok sayılır (Bölük kuralı 136). */
+  surum?: number;
 }
 
 /** Görev BOSS-ATOLYESI (A1): büyüsüz silah saldırısının B/P/S hasarına bağışıklık ya da direnç. */
@@ -1262,7 +1283,8 @@ export interface Monster {
    * KANCA-122 (122+): özel kurallar. `relentless`: savaşta bir kez 0 HP'ye düşecekken 1 HP'de kalır (anında ölümde değil;
    * Relentless Endurance yolu: işaret `relentless-endurance`, kaynak `relentlessEndurance` 1).
    */
-  ozel?: { relentless?: boolean };
+  /** `surum` (YAKINDA-SIFIR Tur 7): bu kural sürümünden önce `relentless` yok sayılır (Koro-yı Nisyan 136). */
+  ozel?: { relentless?: boolean; surum?: number };
   /**
    * KATALOG-1 F: özgün katalog canavarı (`data/bosslar-muhur.json`; SRD tablosu `canavar-turleri.json`/`yuzme-hizi.json` dışında):
    * yaratık türü ve yüzme hızı (ft) kendi kaydında; saldırı ekleri `riders` (anahtar saldırı adı, `attack-riders.json` biçimi).
@@ -1277,10 +1299,10 @@ export interface Monster {
    */
   eskiAdlar?: Record<string, string>;
   /**
-   * Görev KESIM-VE-EKLEME: yeni yaratığın imza özellikleri durumu (`data/canavarlar-yeni.json`, `kaynak: yeni-1`). `bekliyor`: kayıt
-   * taban stat bloğu, imza özellikleri 2. görevde (ANLATI-VE-MEKANIK); Dungeondex "İmza özellikleri: yakında" yazar. Motor okumaz.
+   * Görev KESIM-VE-EKLEME: yeni yaratığın imza özellikleri işareti (`data/canavarlar-yeni.json`, `kaynak: yeni-1`). ANLATI-VE-MEKANIK'ten
+   * beri hepsi `var`; YAKINDA-SIFIR: eski "bekliyor" (Dungeondex "yakında") yolu kaldırıldı. Motor okumaz.
    */
-  imza?: 'bekliyor' | 'var';
+  imza?: 'var';
   name: string;
   /** KAPSAM103 (kural sürümü 103+): SRD stat bloğundaki "Initiative +X" (`scripts/srd-canavar.mjs`; yoksa DEX değiştiricisi). */
   initiative?: number;
@@ -1609,7 +1631,7 @@ export type FeatureEffect =
   /** Kuyruk K50 (ev kuralı): imza alt sınıf eylemleri (`src/battle/imza.ts`, `data/imza.json` `eylemler`). */
   | { kind: 'imza' }
   /** Görev P0: ek paket ilkel düğmesi (`src/battle/paket/`; veri savaşçının `paket` alanında). */
-  | { kind: 'paket'; target?: 'ally' | 'enemy' | 'any'; hex?: 'hex' | 'after' };
+  | { kind: 'paket'; target?: 'ally' | 'enemy' | 'any'; hex?: 'hex' | 'after'; /** Görev TEMIZLIK-DND D (137): Attack eyleminin bir saldırısı yerine (fırlatılan bomba). */ saldiriYerine?: true };
 
 export interface ResourceDef {
   /** Görev B93: bu büyüler bu kaynakla yapılınca kaynak zar kadar uzun dinlenme kullanılamaz (Greater Divine Intervention: Wish, 2d4). */

@@ -13,12 +13,12 @@ import type { Monster } from '../data';
 export interface GemSaldiriAyar { recharge?: number; zar?: string; alanFt?: number }
 export interface GemAyar { can?: number; hasar?: number; isabet?: number; dc?: number; ac?: number; saldiri?: Record<string, GemSaldiriAyar> }
 /** `gerekce`: ±%25'i aşan kol (`<kimlik>.<kol>`) ve gerekçesi. */
-export const GEM3 = data as unknown as { ayar: Record<string, GemAyar>; gerekce?: Record<string, string>; s137?: Record<string, GemAyar> };
+export const GEM3 = data as unknown as { ayar: Record<string, GemAyar>; gerekce?: Record<string, string>; s138?: Record<string, GemAyar> };
 
-/** Görev DENGE-SIFIR (137+): `s137` satırı aynı kimliğin 135 ayarının üstüne yazılır (yalnız verilen kollar). */
+/** Görev DENGE-SIFIR (138+): `s138` satırı aynı kimliğin 135 ayarının üstüne yazılır (yalnız verilen kollar). */
 export function gemAyarAt(id: string, v: number): GemAyar | undefined {
   const a = GEM3.ayar[id];
-  const b = v >= DENGE_SIFIR_VERSION ? GEM3.s137?.[id] : undefined;
+  const b = v >= DENGE_SIFIR_VERSION ? GEM3.s138?.[id] : undefined;
   return b ? { ...a, ...b } : a;
 }
 

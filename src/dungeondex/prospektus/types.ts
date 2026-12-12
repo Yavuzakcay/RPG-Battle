@@ -15,7 +15,8 @@ export interface ProRow {
   trOnly?: boolean;
 }
 
-export type ProTone = 'ok' | 'part' | 'gm' | 'off' | 'none';
+/** `none` yalnız kullanıcının içe aktardığı dış paketin ilkelsiz özelliğinde (oyunun kendi verisinde kilit testi 0 tutar). */
+export type ProTone = 'ok' | 'part' | 'off' | 'none';
 
 export interface ProSection {
   key: ProKey;

@@ -134,6 +134,12 @@ export interface ActiveEffect {
   pkVertigo?: { key: string; i: number; face: number; free?: boolean };
   illusionZone?: string;
   suppressed?: Array<{ condition: string; timer?: ConditionTimer; round?: number; by?: string }>;
+  /** Görev YAKINDA-SIFIR (136, paket `sonrakiIsabet`): sonraki isabete ek hasar (harcanınca biter), istenirse saldırılara avantaj. */
+  p136Next?: { dice?: string; type?: string; attack?: string; targetId?: string; adv?: boolean };
+  /** Görev YAKINDA-SIFIR (136): saldırı zarı eklentisi (paket `sonrakiIsabet.bonus`; `p136hook.ts` `attackMods136`). */
+  attackBonus136?: number;
+  /** Görev YAKINDA-SIFIR (136, paket `surekliHasar.iyilesinceBiter`): taşıyıcı iyileşince biter (kanama). */
+  endsOnHeal?: boolean;
   ongoing?: { dice: string; type: string; save: Ability; dc: number; noSave?: boolean;
     /** Görev TE99 (99+, SRD 5.2.1 s. 178 Burning): tur başı save yok; eylemle Prone olup söndürülür (`escape` komutu). */
     extinguish?: boolean };
@@ -146,6 +152,11 @@ export interface ActiveEffect {
    * tarafı hasar verince (Charm Person, Animal Friendship; SRD 5.2.1); düşman, ortam ve harita hasarı bitirmez.
    */
   breakOnDamage?: boolean | 'casterSide';
+  /**
+   * Görev TEMIZLIK-DND (137+): Old Friend kılığı: taşıyıcı `sourceId`'nin tarafına geçer, sahibi değişmez (yapay zekâ/Game
+   * Master yönetir; `allegiance.ts` `syncAllegiance`). Asıl dostları ona saldırmaz; etki bitince asıl tarafına döner.
+   */
+  sahteDost?: true;
   /** Görev BOSS-ESYA-KANCA (113): yalnız bu türlerden hasar alınca biter (Kâbus Uykusu: fiziksel darbe; psişik tur hasarı uyandırmaz). */
   breakOnDamageTypes?: string[];
   /** Görev YZ-DUZELT (114; paket `koruma.konsantrasyonBonusu`): konsantrasyon kurtulmasına sabit ek (Kör Nokta Cübbesi +3; en büyüğü). */
@@ -215,7 +226,7 @@ export interface ActiveEffect {
   saveDisVsGenis?: true;
   checkDisSkill?: Array<{ skill?: string; ability?: Ability; when?: 'bright' | 'darkMap' | 'water' | 'settlement' }>;
   /** Görev GEM-TAM Faz 1 (132+): beceri kontrolünde avantaj, `checkDisSkill` ile aynı koşullar (Alfa Sea Camouflage: suda Gizlen). */
-  checkAdvSkill?: Array<{ skill?: string; ability?: Ability; when?: 'bright' | 'darkMap' | 'water' | 'settlement' }>;
+  checkAdvSkill?: Array<{ skill?: string; ability?: Ability; when?: 'bright' | 'darkMap' | 'water' | 'settlement' | 'snow' | 'mudWater' | 'forest' }>;
   /** Görev GEM-TAM Faz 1 (132+): bu türdeki kurtarmalarda avantaj (`SaveCtx.kind`: `trap` harita tuzağı, `illusion` yanılsama büyüsü; Delta bağı). */
   saveAdvKind?: string[];
   /** Görev GEM-TAM Faz 1 (132+): bağlı ejderhanın (`sourceId`) d20 yeniden atma hakkı (Sigma bağı; kaynak ejderhada `gemBagYeniden`). */
@@ -311,6 +322,31 @@ export interface ActiveEffect {
   /** Görev K9c: tırmanma hızı (Spider Climb; yükseklik maliyeti yok), büyülü zıplama menzili ft (Jump; turda bir). */
   climb?: boolean;
   jumpFt?: number;
+  /** Görev YAKINDA-SIFIR (136 verisi): uzun ve yüksek atlama mesafesine eklenen ft (paket `hiz.ziplamaFt`). */
+  jumpPlus136?: number;
+  /** Görev YAKINDA-SIFIR (136 verisi; paket `beceriBonusu`): beceri kontrollerine sabit ek. */
+  skillPlus136?: Record<string, number>;
+  /** Görev YAKINDA-SIFIR Tur 4 (136 verisi; paket `zarEtkisi.iyilestirmeEki`): verdiği büyü/özellik iyileştirmesine sabit ek. */
+  healPlus136?: number;
+  /** YAKINDA-SIFIR Tur 4 (paket `koruma.itmeAzaltFt`): zorla hareket mesafesi bu kadar ft kısalır. */
+  pushShorten136?: number;
+  /** YAKINDA-SIFIR Tur 4 (paket `koruma.carpmaEk`): bu yaratığın ittiği yaratık çarpınca ek ezici hasar (zar) ve ikisi de Prone. */
+  carpmaEk136?: string;
+  /**
+   * YAKINDA-SIFIR Tur 5 (136): etkin eliksir (eşya kimliği; `app/partyStatus.ts` uzun dinlenmeye dek taşır), sürpriz yok
+   * (inisiyatifte Incapacitated dezavantajı işlemez), çılgınlık (Berserker Axe: tur başında en yakın yaratığa yürür ve saldırır,
+   * `effects.ts`), bu etkiyi bitiren saldırı türü (özel ok: `menzilli` saldırıdan sonra biter; `p136.ts`).
+   */
+  /** YAKINDA-SIFIR Tur 5 (136): eliksir (eşya kimliği): uzun dinlenmeye dek; savaş sonunda karakter durumuna yazılır (`CharacterStatus.eliksir`). */
+  eliksir136?: string;
+  /** Tur 5 (136): büyü DC / büyü saldırısı eklentisi (`sorcerer.ts` `castWithMetamagic` görünümü). */
+  spellDc136?: number;
+  spellAtk136?: number;
+  /** Tur 5 (136, eliksir): sonraki savaşın inisiyatif eklentisi (`partyStatus.ts` `withStatus`). */
+  init136?: number;
+  noSurprise136?: boolean;
+  berserk136?: boolean;
+  endsOnAttack136?: 'menzilli' | 'silah' | 'hepsi';
   /** Görev WS92 (92+): canavar atlama özelliği (Standing Leap, Running Leap, Jumper): uzun atlama en az `long` ft (`running`: yalnız koşarak), yerinde yüksek atlama `high` ft, mesafe DEX skoruyla (`dex`). */
   leap?: { long?: number; high?: number; running?: boolean; dex?: boolean };
   /** Kuyruk 19: Compulsion: tur başında bu yönde (AXIAL_DIRECTIONS indeksi; yoksa büyücüden uzağa) yürür. */
@@ -369,6 +405,8 @@ export interface ActiveEffect {
   attackDis?: { melee?: boolean; single?: boolean; str?: boolean; /** Görev SAKATLIK-S1: yalnız menzilli saldırı (bulanık görüş). */ ranged?: boolean; /** Görev TE99 (99+): yalnız STR/DEX'li saldırı (eğitimsiz zırh; SRD 5.2.1 s. 92). */ strDex?: boolean };
   /** Görev K9d: büyü yapılamaz (eğitimsiz zırh; SRD 5.2.1 Armor Training). */
   noCast?: boolean;
+  /** Görev YAKINDA-SIFIR (136): susturuldu: sözlü (V) bileşenli büyü yapılamaz (eşya gücü `zarEtkisi.susturur`). */
+  muted?: boolean;
   /** Görev CLERIC: Sanctuary (hedef alan düşman WIS save; başarısızsa saldırı/büyü boşa), Warding Bond (alınan hasar `bondTo`'ya da). */
   sanctuary?: { dc: number };
   /** Görev P7: ek paket büyülü vuruş (`kendi`: sahibinin saldırıları, `cagrilanlar`: çağırdıkları); büyüsüz direnç aşılır. */
@@ -423,6 +461,8 @@ export interface ActiveEffect {
   authority?: number;
   passCreatures?: boolean;
   attackAdv?: boolean;
+  /** Görev YAKINDA-SIFIR Tur 7 (136+): Lanetli Kadı fermanı: yasağı çiğneyen bir kez hasar alır (`yeniImza.ts`). */
+  ferman?: { yasak: 'hareket' | 'buyu' | 'saldiri'; dice: string; type: string; by: string };
   /** KANCA-122 D (122+): yalnız bu silahla (`weaponId`) saldırı avantajlı: silaha bağlı eşya özelliğinin pasif avantajı (`attackAdv` yerine; '' = uygun silah yok). */
   attackAdvWeapon?: string;
   berserk?: boolean;
@@ -976,6 +1016,8 @@ export interface Combatant {
   auraResist?: string[];
   /** Görev P7: aura içinde kurtulmalar dezavantajlı (`syncAuras`). */
   auraSaveDis?: boolean;
+  /** YAKINDA-SIFIR Tur 4 (paket aura `kurtulmaDezavantaji.durumlar`): yalnız bu durumlara karşı kurtarmalar dezavantajlı. */
+  auraSaveDisVs?: string[];
   /** Kuyruk A6 (sürüm 35; `syncAuras`): Silence alanının içinde (Deafened sayılır, sözlü tepki büyüsü yok). */
   silenced?: boolean;
   /** Kuyruk A6 (sürüm 35; Conjure Animals, `syncAuras`): kendi ruh sürüsünün 5 ft içinde (STR save avantajı). */
@@ -1006,7 +1048,7 @@ export interface Combatant {
   /** Kuyruk 19 (SRD denetimi): eşya isabet ekleri, yüklü büyülerin DC/saldırısı (kaynak → değer), yalnızca eşyadan bilinen büyüler. */
   itemHits?: Array<{ label: string; dice: string; type: string; vs?: string[]; ranged?: boolean; melee?: boolean; critOnly?: boolean; /** Görev TE99 */ ammo?: boolean; weaponId?: string; replaceType?: boolean; /** Görev KARAR104 (A10) */ bound?: string | null; /** KANCA-122 */ forceType?: string;
     /** Görev BOSS-ESYA-KANCA (113): turda bir (`traitTurns` anahtarı) ve seçilebilir türler (Hükümdar Vuruşu: kaynaşmış taşların türleri). */ turdaBir?: string; secim?: string[] }>;
-  itemCasts?: Record<string, { dc?: number; attack?: number }>;
+  itemCasts?: Record<string, { dc?: number; attack?: number; mod?: number }>;
   /** Görev BOSS-ATOLYESI (A1, 124+): büyülü eşyanın bağlı olduğu silahlar (silah kimlikleri; büyüsüz silah savunmasını aşar). */
   buyuluSilahlar?: string[];
   itemOnlySpells?: string[];
@@ -1065,6 +1107,8 @@ export interface Combatant {
   pkSelfOnly?: string[];
   /** Kuyruk P11 (paket `buyuDegisimi.ikiz`): Twinned Spell yolu paket kaynağıyla. */
   pkTwin?: { resource?: string; cost: number };
+  /** YAKINDA-SIFIR Tur 4 (paket `buyuDegisimi.ceviklik`): Quickened Spell paket kaynağıyla (`metamagic.quickened` 0); yalnız cantrip (`seviyeli` değilse), okul süzgeci, bu tur saldırıdan sonra. */
+  pkQuick?: { resource?: string; cost: number; cantripOnly: boolean; schools?: string[]; afterAttack?: boolean };
   /** Kuyruk P12 (paket `buyuDegisimi.ikizOkul`, sürüm 43): bu okulun tek hedefli büyüsü iki hedefe (kaynaksız). */
   pkTwinSchool?: string;
   /** Uçuş hızı (ft), yoksa 0. Uçan yaratık lav ve zorlu zeminden etkilenmez. */
@@ -1077,6 +1121,8 @@ export interface Combatant {
   dexScore?: number;
   /** Gizlenmişse bulunma DC'si (Stealth toplamı); değilse null. */
   hidden: { dc: number } | null;
+  /** Görev YAKINDA-SIFIR Tur 7 (136+): savaş başında kurulan bağlı gövde (Bükrek kıvrımı, Cellat'ın saklı başı; `yeniImza.ts`). */
+  yeniBag?: { kind: 'kivrim' | 'bas' | 'kalp'; owner: string };
   /** Zırhı Stealth zarında dezavantaj veriyor. */
   stealthDisadvantage: boolean;
   /** Karanlık görüş (ft); 0 ise yok. */
@@ -1232,6 +1278,8 @@ export interface Combatant {
   ritualOnly?: string[];
   /** Kuyruk 19: canavar büyülerinin "level N version" seviyesi (slotsuz yapımda bu seviyede). */
   castLevels?: Record<string, number>;
+  /** Görev YAKINDA-SIFIR Tur 6 (136+): eşyadan slotsuz büyünün yük bedeli (büyü adı → yük; yoksa 1; Dragon Orb, Ring of Elemental Command). */
+  itemSpellCost?: Record<string, number>;
   /** Kuyruk 19 (Hydra Multiple Heads): canlı baş sayısı, son turundan beri ölen baş, ateş hasarı aldı mı, turun başındaki HP. */
   heads?: number; headsLost?: number; headsFire?: boolean; headsTurnHp?: number;
   /** Kuyruk 19: şarj bekleyen canavar yetenekleri (`monster_ability`) ve ölüm patlaması yapıldı mı. */
@@ -2756,6 +2804,13 @@ export type BattleEvent =
   /** Düşmanın ejderhayı uyandırma eğilimi zarı (d100 < yüzde tutar). */
   | { type: 'rouse_roll'; actorId: string; roll: number; pct: number; success: boolean; turn: string }
   /** Görev A1: can havuzu kuruldu (üyelerin HP'si ve azamisi havuzunki olur). */
+  /**
+   * Görev YAKINDA-SIFIR Tur 7 (136+; kayıt sürümü 39): yeni yaratığın savaş başı imza kurulumu (`yeniImza.ts` `yeniImzaStartEvents`):
+   * kılıkla gizli başlama (`hidden`), Mirror Copy (`ac`, `attacks`), Living Inn/Throne'un kilitlediği kapılar (`objects`).
+   */
+  | { type: 'imza_kurulum'; actorId: string; label: string; hidden?: { dc: number }; ac?: number; attacks?: Combatant['attacks']; objects?: Array<{ objectId: string; lockDc: number }>;
+      /** Görev TEMIZLIK-DND (137+, kayıt sürümü 40): Mirror Copy: rakibin kâğıdından kopyalanan savaş alanları (savaşçıya yazılır). */
+      kopya?: Partial<Combatant> }
   | { type: 'hp_pool_created'; poolId: string; memberIds: string[]; hp: number; max: number; label?: string; guard?: HpPool['guard'] }
   /** Görev A1: komut sonunda üyelerin HP'si havuzunkine eşitlenir (aynı komutta birden çok üyeye gelen hasar ayrı ayrı düşülür). */
   | { type: 'hp_pool_synced'; poolId: string; hp: number };

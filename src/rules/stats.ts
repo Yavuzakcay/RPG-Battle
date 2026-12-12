@@ -14,6 +14,7 @@ import { findSubclass } from './subclasses';
 import { bonusesOf, type MagicInitiatePick } from './backgrounds';
 import { I } from './issueText';
 import { classesOf, isMultiSheet, mcImpl } from './mcHook';
+import { framedStone, tilsimEffectsOn } from './sigilSlot';
 
 export type Scores = Record<Ability, number>;
 
@@ -86,6 +87,13 @@ export interface CharacterSheet {
    * (sayfadaki ilk uygun silah). Savaşta 104+ eşyanın bonusu ve isabet eki yalnız bu silahla.
    */
   silahBagi?: Record<string, string>;
+  /**
+   * Görev YAKINDA-SIFIR Tur 5 (136): Mühür Taşı / kalıcı efsunun yuvası (eşya adı → silah/zırh/tılsım; yoksa tılsım: eski kayıt aynı).
+   * Silah yuvasında güçler bağlı silahla (`silahBagi`); taşın tılsım etkileri yalnız tılsım yuvasında (`src/rules/sigilSlot.ts`).
+   */
+  muhurYuva?: Record<string, 'silah' | 'zirh' | 'tilsim'>;
+  /** Tur 5 (136): mühür çerçevesinin geçirildiği taş (çerçeve adı → taş adı; yoksa taşınan ilk Mühür Taşı). */
+  muhurCerceve?: Record<string, string>;
   /** Weapon Mastery: ustalığı kullanılan silahlar (data/weapons.json kimlikleri; sayı sınıf tablosundan). */
   weaponMasteries?: string[];
   /** Görev WARLOCK: seçilen Eldritch Invocations (`kimlik` ya da tekrarlanabilende `kimlik:Cantrip`) ve pact silahı. */
@@ -191,6 +199,19 @@ export function sheetArmorProficient(sheet: Pick<CharacterSheet, 'classId' | 'le
 /** SRD 5.2.1 "Attunement": bir yaratık aynı anda en çok 3 eşyaya uyumlu olabilir. */
 export const MAX_ATTUNED = 3;
 
+/** Uyum yuvası sayısı (uyum gerektiren eşyalar; aynı `uyumGrubu` bir kez; Görev YAKINDA-SIFIR Tur 5). */
+export function attunementCount(names: readonly string[]): number {
+  const seen = new Set<string>();
+  let n = 0;
+  for (const name of names) {
+    const it = itemList.find((i) => i.name === name);
+    if (!it?.attunement) continue;
+    if (it.uyumGrubu) { if (seen.has(it.uyumGrubu)) continue; seen.add(it.uyumGrubu); }
+    n += 1;
+  }
+  return n;
+}
+
 /**
  * Görev K4: etkisi uygulanan eşyalar. Uyum gerektirmeyenlerin hepsi; uyum gerektirenlerden listedeki ilk 3'ü (fazlası
  * oluşturucuda sorun sayılır, eski kayıtta etkisiz kalır).
@@ -204,6 +225,15 @@ export function activeItemNames(sheet: Pick<CharacterSheet, 'itemNames'> & Parti
   return names.filter((n) => requirementMet(itemList.find((i) => i.name === n), sc));
 }
 
+/**
+ * Görev YAKINDA-SIFIR Tur 5 (136): taban etkileri (`effects`, `passive`, taban paket ilkelleri) geçerli eşyalar: yuvasız eşya ya da
+ * tılsım yuvasındaki Mühür Taşı (silah/zırh yuvasındaki taş yalnız o yuvanın gücünü verir; `sigilSlot.ts`).
+ */
+export function effectItemNames(sheet: Parameters<typeof activeItemNames>[0] & Partial<Pick<CharacterSheet, 'muhurYuva' | 'muhurCerceve'>>): string[] {
+  const names = activeItemNames(sheet);
+  return sheet.muhurYuva ? names.filter((n) => tilsimEffectsOn(sheet, n)) : names;
+}
+
 /** Görev MORA-CUBBE-VE-DENGE: eşyanın giyme şartı bu puanlarla karşılanıyor mu (şartsız eşya hep). */
 export function requirementMet(it: Pick<Item, 'requires'> | undefined, scores: Scores): boolean {
   const r = it?.requires;
@@ -213,12 +243,17 @@ export function requirementMet(it: Pick<Item, 'requires'> | undefined, scores: S
 /** Uyum sınırı ve yuva kuralıyla taşınan eşyalar (giyme şartı denetlenmeden; `activeItemNames` şartı ekler). */
 function attunedItemNames(sheet: Pick<CharacterSheet, 'itemNames'> & Partial<Pick<CharacterSheet, 'yuvalar' | 'armorName' | 'shield'>>): string[] {
   let attuned = 0;
+  // Görev YAKINDA-SIFIR Tur 5: aynı uyum grubu (`uyumGrubu`) tek uyum yuvası (ilk üyenin sonucu ötekilere de).
+  const groups = new Map<string, boolean>();
   const base = sheet.itemNames.filter((n) => {
     const it = itemList.find((i) => i.name === n);
     // Görev KATALOG-GUC-TAM D: yuva sistemine kayıtlı mühür taşı gevşek taşınınca etkisiz (yalnız yuvada; `sockets.ts`).
     if (it && socketImpl()?.isStone(it.id)) return false;
     if (!it?.attunement) return true;
+    const g = it.uyumGrubu;
+    if (g && groups.has(g)) return groups.get(g) as boolean;
     attuned += 1;
+    if (g) groups.set(g, attuned <= MAX_ATTUNED);
     return attuned <= MAX_ATTUNED;
   });
   const sock = sheet.yuvalar ? socketImpl()?.socketItemNames(sheet) ?? [] : [];
@@ -265,7 +300,21 @@ export function bareScores(sheet: CharacterSheet): Scores {
 export function finalScores(sheet: CharacterSheet): Scores {
   const s = bareScores(sheet);
   // "Skoru en az X yap" etkisi olan itemler (sınır 20'yi aşabilir); şartlı eşya yalnız çıplak puan şartı tutuyorsa (`activeItemNames`).
+  // YAKINDA-SIFIR Tur 4: önce eklenen skor (en çok 20), sonra "en az X".
+  for (const name of effectItemNames(sheet)) {
+    const { addAbility: add, addAbilityMax } = findItem(name).effects;
+    // Tur 6: tavan eşyada (`addAbilityMax`; SRD kitapları 22).
+    const cap = addAbilityMax ?? 20;
+    if (add) for (const a of ABILITIES) { const v = add[a]; if (v !== undefined && s[a] < cap) s[a] = Math.min(cap, s[a] + v); }
+  }
+  // Görev YAKINDA-SIFIR Tur 5 (136): mühür çerçevesinin taşa göre +1 yeteneği (Mounting of Power; her yuvada, tavan 20).
   for (const name of activeItemNames(sheet)) {
+    const map = findItem(name).cerceveNitelik;
+    const st = map ? framedStone(sheet, name) : null;
+    const ab = st ? map?.[itemList.find((i) => i.name === st)?.id ?? ''] : undefined;
+    if (ab && s[ab] < 20) s[ab] = Math.min(20, s[ab] + 1);
+  }
+  for (const name of effectItemNames(sheet)) {
     const set = findItem(name).effects.setAbility;
     if (!set) continue;
     for (const a of ABILITIES) {
@@ -399,7 +448,7 @@ export function deriveStats(sheet: CharacterSheet): DerivedStats {
   for (const a of ABILITIES) modifiers[a] = abilityModifier(scores[a]);
   const prof = proficiencyBonus(level);
 
-  const fx = activeItemNames(sheet).map((n) => findItem(n).effects);
+  const fx = effectItemNames(sheet).map((n) => findItem(n).effects);
   const sum = (pick: (e: (typeof fx)[number]) => number | undefined) =>
     fx.reduce((total, e) => total + (pick(e) ?? 0), 0);
 
@@ -433,7 +482,7 @@ export function deriveStats(sheet: CharacterSheet): DerivedStats {
   const feats = featEffects(sheetFeats(sheet));
   // Defense (Fighting Style): zırh giyerken +1.
   if (feats.armoredAcBonus && ar.type !== 'none') acParts.push({ kind: 'feat', value: feats.armoredAcBonus, name: 'Defense' });
-  for (const n of activeItemNames(sheet)) {
+  for (const n of effectItemNames(sheet)) {
     const e = findItem(n).effects;
     // Kuyruk 19: Armor/Shield +N yalnızca zırh/kalkan varken.
     const v = (e.acBonus ?? 0) + (ar.type === 'none' && !sheet.shield ? (e.unarmoredAcBonus ?? 0) : 0)
@@ -443,7 +492,7 @@ export function deriveStats(sheet: CharacterSheet): DerivedStats {
   const ac = acParts.reduce((n, p) => n + p.value, 0);
   // KARAR101: kalkanın AC katkısı (kalkan parçası + eşyaların `shieldAcBonus`'u); kalkan tak/çıkar komutu bu kadar değiştirir.
   const shieldAc = !sheet.shield ? 0 : acParts.filter((p) => p.kind === 'shield').reduce((n, p) => n + p.value, 0)
-    + activeItemNames(sheet).reduce((n, x) => n + (findItem(x).effects.shieldAcBonus ?? 0), 0);
+    + effectItemNames(sheet).reduce((n, x) => n + (findItem(x).effects.shieldAcBonus ?? 0), 0);
 
   // HP
   const hd = cls.hitDie;

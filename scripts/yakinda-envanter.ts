@@ -15,13 +15,14 @@ const all = gostermelikEnvanter();
 const KAT: Record<string, string> = {
   sinif: 'Sınıf özelliği (SRD)', altsinif: 'Alt sınıf özelliği', feat: 'Feat / Fighting Style / Epic Boon', invocation: 'Invocation',
   ustalik: 'Silah ustalığı', buyu: 'Büyü', esya: 'Eşya (SRD / donanım)', 'katalog-esya': 'Katalog eşyası özelliği', 'canavar-eki': 'Canavar saldırı eki',
-  'canavar-tepki': 'Canavar tepkisi', soy: 'Tür soyu eki', altsoy: 'Alt soy etkisi',
+  'canavar-tepki': 'Canavar tepkisi', 'canavar-imza': 'Yeni yaratık imza özelliği', soy: 'Tür soyu eki', altsoy: 'Alt soy etkisi',
 };
 const YONTEM: Record<string, string> = {
   altsinif: 'Motor bağlı (imza.ts / karadul.ts eylem-pasif); oluşturucuya mekanik eşlemesi (tür + durum) yüklemede eklenir. Planlı olanlar: Moral dinlenme bağı.',
   'katalog-esya': 'Paket ilkeli (eşya `paket.s136` katmanı, kural sürümü 136); sığmayanda en yakın çalışan karşılık.',
   esya: 'Eşya paket ilkeli ya da mevcut eşya alanı (onHit, use, effects); kod bağlıysa prospektüs rozeti.',
   'canavar-eki': 'Saldırı eki A2 biçimiyle (`data/canavar-ekleri-a2.json`) ya da katalog gücü (`data/katalog-gucler.json`), sürüm 136.',
+  'canavar-imza': 'Yeni yaratık üreticisi (`scripts/lib/yeni-imza.mjs` → `data/canavarlar-yeni.json`): savaş başı kurulum `yeniImza.ts` (`start_battle`, olay `imza_kurulum`), kancalar ve katalog gücü `ozel.yeni`, sürüm 136.',
   'canavar-tepki': 'Canavar yeteneği olarak çalışanlar doğru etiket; çalışmayan tepki mevcut alarm/tepki yoluna.',
   soy: 'Oluşturucu seçimi (cantrip) ya da savaş dışı etiketi.',
   sinif: 'Savaş dışı (hikâye) etiketi.',
@@ -65,6 +66,20 @@ const part = all.filter((k) => k.durum === 'kismi');
 if (part.length) {
   L.push(`## Kısmi (${part.length})`, '', 'Bir parçası çalışır; neden sütunu verideki nottur.', '', '| Kategori | Kaynak | Özellik | Neden kısmi |', '|---|---|---|---|');
   for (const k of part) L.push(`| ${KAT[k.kategori] ?? k.kategori} | ${cell(k.kaynak)} | ${cell(k.ad)} (\`${cell(k.kimlik)}\`) | ${cell(k.neden)} |`);
+  L.push('');
+}
+// Görev TEMIZLIK-DND D (137): katalog güçlerinin alan/şekil ve hedefleme sadeleştirmeleri (tamamlanan ve kalan; ölçüt notun metni).
+{
+  const kat = (JSON.parse(fs.readFileSync('data/items-katalog.json', 'utf-8')) as { esyalar: Array<{ id: string; katalog?: { ozellikler?: Array<{ ad: string; durum: string; not?: string }> } }> }).esyalar;
+  const ALAN = /alan|yarıçap|koni|çizgi|çevre|yalnız düşman|dostlar(ı)? etkilen|merkez|altıgen|siper|duvar|Attack eylemi/i;
+  const rows = kat.flatMap((x) => (x.katalog?.ozellikler ?? []).map((o, i) => ({ k: `${x.id}#${i}`, ...o })));
+  const done = rows.filter((o) => o.not?.startsWith('TEMIZLIK-DND') && o.durum === 'calisir');
+  const still = rows.filter((o) => o.not?.startsWith('TEMIZLIK-DND') && o.durum === 'kismi');
+  const left = rows.filter((o) => o.durum === 'kismi' && !o.not?.startsWith('TEMIZLIK-DND') && ALAN.test(o.not ?? ''));
+  L.push('## Katalog alan/şekil ve hedefleme sadeleştirmeleri (Görev TEMIZLIK-DND D, kural sürümü 137)', '',
+    `137'de tamamlanan: **${done.length}** (\`paket.s137\`, \`scripts/temizlik_esya.py\`); 137'de iyileşip kısmi kalan: ${still.length}; notu alan/şekil/hedefleme farkı söyleyen kalan kısmi: **${left.length}** (taktik kararı az etkiler ya da yeni motor yolu ister; fark kartta yazılı).`, '',
+    '| Durum | Güç | Not |', '|---|---|---|');
+  for (const o of [...done.map((x) => ['tamam (137)', x] as const), ...still.map((x) => ['137 kısmi', x] as const), ...left.map((x) => ['kalan', x] as const)]) L.push(`| ${o[0]} | ${cell(o[1].ad)} (\`${o[1].k}\`) | ${cell(o[1].not)} |`);
   L.push('');
 }
 const story = all.filter((k) => k.durum === 'hikaye' || k.durum === 'savas-disi');

@@ -11,6 +11,7 @@
  *   save bonusu Aura of Protection ile aynı "en güçlüsü" kuralıyla birleşir.
  * Saf; `rng` enjekte.
  */
+import { yakindaOn } from './yakindaSurum';
 import motion from '../../data/hareket.json';
 import { globalRule } from './ruleControl';
 import { ruleVersion } from './ruleVersion';
@@ -41,7 +42,8 @@ export type AuraEffect =
   | { kind: 'conditionImmune'; conditions: string[] }
   /** Görev P7: pasif direnç ve kurtulma dezavantajı. */
   | { kind: 'resist'; types: string[] }
-  | { kind: 'saveDis' }
+  /** YAKINDA-SIFIR Tur 4: `conditions` varsa yalnız bu durumlara karşı kurtarmalar. */
+  | { kind: 'saveDis'; conditions?: string[] }
   | { kind: 'noHeal' }
   | { kind: 'deathSaveDis' }
   /** Kuyruk K54: tur başı Motivasyon (Moral tam modu açıkken; en çoğu aşmaz). */
@@ -80,6 +82,8 @@ export interface AuraSpec {
   requires?: string;
   /** Görev KATALOG-GUC-TAM (109): yalnız bu eşyalardan birini taşıyanlar (`carried` önek; Armor's Betrayal). */
   requiresItem?: string[];
+  /** Görev YAKINDA-SIFIR (136 verisi): yalnız bu yaratık türleri (küçük harf). */
+  requiresType?: string[];
   /**
    * GECE-KATALOG-KALAN (110): yalnız N turda bir işler (sahibine bağlı sayaç: ilk işlediği turdan sonra her N'inci tur; Kongark
    * Boşluk Çekimi "her 2 turda bir"). Sayaç sahibin `traitTurns` alanında `aura-every:<id>` = `r<tur>`.
@@ -87,17 +91,25 @@ export interface AuraSpec {
   everyRounds?: number;
   /**
    * KANCA-122 (122+): duyulan aura: Deafened ya da sessizlikteki (`silenced`, Silence alanı) yaratığa işlemez (121 ve altı alan yok sayılır).
+   * Sayı: bu kural sürümünden itibaren (YAKINDA-SIFIR Tur 7: Koro-yı Nisyan `136`; eski kayıtlar aynen).
    */
-  duyma?: boolean;
+  duyma?: boolean | number;
   /**
    * KANCA-122 (122+): DC kademesi: sahibi canının her 1/N'ini yitirdikçe DC 1 düşer (`⌊(maxHp − hp) × N / maxHp⌋`; durumdan hesaplanır,
    * kayda girmez). Ör. 4: can %75'in altına inince −1, %50 → −2, %25 → −3.
    */
   dcKademe?: number;
+  /**
+   * Görev YAKINDA-SIFIR Tur 7 (136+): DC tur kademesi (Nine Voices): N kademe, tur başına bir kademe yükselir; 1. turda
+   * DC − ⌊N/2⌋, N. turdan sonra DC + ⌊N/2⌋ (9: −4 … +4). 135 ve altında yok sayılır.
+   */
+  dcTur?: number;
 }
 
 export const AURA = motion.aura;
 export const auraCoreOn = (s: BattleState): boolean => ruleVersion(s) >= MOTION_VERSION && !!globalRule(s, 'auraCore');
+/** Duyulan aura bu savaşta işliyor mu (`duyma` sayıysa o kural sürümünden itibaren). */
+const duymaOn = (s: BattleState, spec: AuraSpec): boolean => !!spec.duyma && kanca122On(s) && (typeof spec.duyma !== 'number' || ruleVersion(s) >= spec.duyma);
 
 /** Cesaret (direnç bağışıklığı) sayacının kimliği: `<önek>:cesaret:<özellik>:<sahip>`. */
 export const resistImmunityId = (prefix: string, key: string, ownerId: string) => `${prefix}:cesaret:${key}:${ownerId}`;
@@ -120,12 +132,14 @@ const passes = (spec: AuraSpec, owner: Combatant, v: Combatant) =>
   spec.filter === 'enemies' ? v.side !== owner.side : spec.filter === 'allies' ? v.side === owner.side : spec.filter === 'others' ? v.id !== owner.id
     : spec.filter === 'alliesOther' ? v.side === owner.side && v.id !== owner.id : true;
 
+const typeOk = (spec: AuraSpec, v: Combatant) => !spec.requiresType || spec.requiresType.includes((v.creatureType ?? '').toLowerCase());
+
 /** Bu yaratığı (isteğe bağlı başka konumda) kapsayan auralar. */
 export function aurasOn(state: BattleState, v: Combatant, at: Offset | null = v.pos): Array<{ owner: Combatant; spec: AuraSpec }> {
   if (!at || !auraCoreOn(state)) return [];
   const probe = at === v.pos ? v : { ...v, pos: at };
   const deaf = kanca122On(state) && (v.conditions.includes('Deafened') || !!v.silenced);
-  return activeAuras(state).filter(({ owner, spec }) => passes(spec, owner, v) && (!spec.requires || v.conditions.includes(spec.requires)) && !(spec.duyma && deaf)
+  return activeAuras(state).filter(({ owner, spec }) => passes(spec, owner, v) && (!spec.requires || v.conditions.includes(spec.requires)) && typeOk(spec, v) && !(deaf && duymaOn(state, spec))
     && (!spec.requiresItem || !!v.carried?.some((x) => spec.requiresItem!.some((p) => x === p || x.startsWith(p)))) && auraDist(state, owner, probe) <= spec.radius);
 }
 
@@ -150,9 +164,9 @@ export function strongest(list: Array<{ owner: Combatant; spec: AuraSpec }>): Ar
 }
 
 /** Pasif aura alanları (syncAuras): save bonusu, durum bağışıklığı, can yenileyemez, ölüm save dezavantajı. */
-export function passiveAuraOf(state: BattleState, v: Combatant): { saveBonus: number; immune: string[]; noHeal: boolean; deathDis: boolean; deathAdv: boolean; resist: string[]; saveDis: boolean; healMult: number; ac: number; noTeleport: boolean } {
+export function passiveAuraOf(state: BattleState, v: Combatant): { saveBonus: number; immune: string[]; noHeal: boolean; deathDis: boolean; deathAdv: boolean; resist: string[]; saveDis: boolean; saveDisVs: string[]; healMult: number; ac: number; noTeleport: boolean } {
   const list = strongest(aurasOn(state, v).filter((x) => x.spec.trigger === 'passive'));
-  const out = { saveBonus: 0, immune: [] as string[], noHeal: false, deathDis: false, deathAdv: false, resist: [] as string[], saveDis: false, healMult: 1, ac: 0, noTeleport: false };
+  const out = { saveBonus: 0, immune: [] as string[], noHeal: false, deathDis: false, deathAdv: false, resist: [] as string[], saveDis: false, saveDisVs: [] as string[], healMult: 1, ac: 0, noTeleport: false };
   for (const { spec } of list) {
     const e = spec.effect;
     if (e.kind === 'saveBonus') out.saveBonus = Math.max(out.saveBonus, e.amount);
@@ -160,6 +174,7 @@ export function passiveAuraOf(state: BattleState, v: Combatant): { saveBonus: nu
     else if (e.kind === 'noHeal') out.noHeal = true;
     else if (e.kind === 'healMult') out.healMult = Math.min(out.healMult, e.mult);
     else if (e.kind === 'resist') out.resist = [...new Set([...out.resist, ...e.types])];
+    else if (e.kind === 'saveDis' && e.conditions?.length) out.saveDisVs = [...new Set([...out.saveDisVs, ...e.conditions])];
     else if (e.kind === 'saveDis') out.saveDis = true;
     else if (e.kind === 'acBonus') out.ac = Math.max(out.ac, e.amount);
     else if (e.kind === 'noTeleport') out.noTeleport = true;
@@ -191,7 +206,9 @@ function everyGate(state: BattleState, owner: Combatant, spec: AuraSpec): Battle
 
 /** Auranın kurtulma DC'si; KANCA-122 (122+) `dcKademe`: sahibinin yitirdiği can kademesi kadar düşer (en az 1). */
 export function auraDc(state: BattleState, owner: Combatant, spec: AuraSpec): number {
-  const base = spec.save?.dc ?? owner.spellSaveDc ?? 8 + (owner.proficiency ?? 2);
+  const base0 = spec.save?.dc ?? owner.spellSaveDc ?? 8 + (owner.proficiency ?? 2);
+  const t = spec.dcTur;
+  const base = t && t > 1 && yakindaOn(state) ? base0 - Math.floor(t / 2) + Math.min(Math.max(1, state.round ?? 1), t) - 1 : base0;
   const n = spec.dcKademe;
   if (!n || n <= 0 || !kanca122On(state) || owner.maxHp <= 0) return base;
   return Math.max(1, base - Math.floor(Math.max(0, owner.maxHp - Math.max(0, owner.hp)) * n / owner.maxHp));
@@ -271,8 +288,8 @@ export function auraOwnerTurnEvents(state: BattleState, ownerId: string, rng: Rn
   for (const e of owner.effects ?? []) for (const spec of [...(e.aura ? [e.aura] : []), ...(e.auras ?? [])]) {
     if (spec.trigger !== 'ownerTurnStart') continue;
     const pool = Object.values(state.combatants).filter((v) => v.hp > 0 && !!v.pos && !v.summon?.gone && !v.offFloor && passes(spec, owner, v)
-      && (!spec.requires || v.conditions.includes(spec.requires)) && auraDist(state, owner, v) <= spec.radius
-      && !(spec.duyma && kanca122On(state) && (v.conditions.includes('Deafened') || !!v.silenced))
+      && (!spec.requires || v.conditions.includes(spec.requires)) && typeOk(spec, v) && auraDist(state, owner, v) <= spec.radius
+      && !(duymaOn(state, spec) && (v.conditions.includes('Deafened') || !!v.silenced))
       && v.traitTurns?.[`aura:${spec.id}:${owner.id}`] !== key && !hasResistImmunity(v, 'aura', spec.id, owner.id)
       && !(spec.effect.kind === 'condition' && v.conditions.includes(spec.effect.condition)))
       .sort((a, b) => a.id.localeCompare(b.id));

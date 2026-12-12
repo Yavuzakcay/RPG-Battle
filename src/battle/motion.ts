@@ -12,6 +12,7 @@
 import { lowGravityFt } from './katalog110';
 import { ftToHex } from '../rules/hexScale';
 import { katalog109On } from './katalog109Surum';
+import { yakindaOn } from './yakindaSurum';
 import { applyEvents } from './reduce';
 import { auraStepEvents } from './features';
 import { zoneStepEvents } from './zones';
@@ -176,6 +177,14 @@ export function forcedMove(state: BattleState, targetId: string, mode: ForcedMod
   if (res) return res;
   const events: BattleEvent[] = [];
   let current = state;
+  // Görev YAKINDA-SIFIR Tur 4 (136+, paket `koruma.itmeAzaltFt`): zorla hareket mesafesi kısalır; `koruma.carpmaEk`: iten yaratığın çarpma eki.
+  const y136 = yakindaOn(state);
+  const shorten = y136 && held && by !== targetId ? Math.max(0, ...(held.effects ?? []).map((e) => e.pushShorten136 ?? 0)) : 0;
+  const bump = y136 && by !== targetId ? state.combatants[by]?.effects?.find((e) => e.carpmaEk136)?.carpmaEk136 : undefined;
+  if (shorten > 0) {
+    feet = Math.max(0, feet - shorten);
+    if (feet <= 0) return [{ type: 'map_note', text: `${held!.name}: zorla hareket kısaldı, yerinde kaldı` }];
+  }
   // GECE-KATALOG-KALAN (110+): düşük yerçekimi (Kongark Taş Uyanışı) itme/çekmeyi uzatır.
   const total = Math.floor(ftToHex(feet + (feet > 0 ? lowGravityFt(state) : 0), state));
   for (let step = 0; step < total; step++) {
@@ -198,6 +207,17 @@ export function forcedMove(state: BattleState, targetId: string, mode: ForcedMod
           events.push(...evs);
           current = applyEvents(current, evs);
         }
+      }
+      // YAKINDA-SIFIR Tur 4 (136+): iten yaratığın çarpma eki (ezici + Prone; ev kuralından bağımsız), itilen ve çarptığı yaratık.
+      if (bump && !o.noCollision) {
+        const tt = current.combatants[targetId];
+        const hit = { damage: bump, damageType: 'bludgeoning', condition: 'Prone' };
+        const evs: BattleEvent[] = [];
+        if (tt && tt.hp > 0) evs.push(hitEffect(tt, 'carpmaHasari', MOTION.carpma.metin.tr, hit, rng));
+        const blocker = nx === 'edge' ? null : occupantAt(current, nx);
+        if (blocker && blocker.id !== targetId && blocker.hp > 0) evs.push(hitEffect(blocker, 'carpmaHasari', MOTION.carpma.metinCarpilan.tr, hit, rng));
+        events.push(...evs);
+        current = applyEvents(current, evs);
       }
       break;
     }

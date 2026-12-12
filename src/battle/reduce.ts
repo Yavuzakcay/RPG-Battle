@@ -1238,14 +1238,16 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
       // Görev KATALOG-GUC-TAM (109; alanlar yalnız 109 savaşında oluşur): iyileşme çarpanı (Cerbones Faz 2 aurası, `k109.healMult`).
       const healK = Math.min(c.auraHealMult ?? 1, ...(c.effects ?? []).map((e) => e.k109?.healMult ?? 1));
       const hpTo = healK < 1 && event.targetHpAfter > c.hp ? c.hp + Math.floor((event.targetHpAfter - c.hp) * healK) : event.targetHpAfter;
+      // Görev YAKINDA-SIFIR (136; yalnız 136 verisinde oluşur): iyileşince biten etkiler (kanama).
+      const bleed = hpTo > c.hp && c.effects?.some((e) => e.endsOnHeal) ? { effects: (c.effects ?? []).filter((e) => !e.endsOnHeal) } : {};
       // 0 HP'deki karakter iyileşince ayağa kalkar.
       if (c.hp === 0 && hpTo > 0 && (c.life === 'dying' || c.life === 'stable')) {
         return withCombatant(state, event.targetId, {
           hp: hpTo, life: 'alive', deathSaves: { successes: 0, failures: 0 },
-          conditions: c.conditions.filter((x) => x !== 'Unconscious'),
+          conditions: c.conditions.filter((x) => x !== 'Unconscious'), ...bleed,
         });
       }
-      return withCombatant(state, event.targetId, { hp: hpTo });
+      return withCombatant(state, event.targetId, { hp: hpTo, ...bleed });
     }
     case 'death_save': {
       const c = state.combatants[event.actorId];
@@ -1821,6 +1823,16 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
       return withCombatant(state, event.actorId, { rouseTurn: event.turn, rouseHit: event.success });
     case 'hp_pool_created': case 'hp_pool_synced':
       return applyPoolEvent(state, event);
+    case 'imza_kurulum': {
+      const c = state.combatants[event.actorId];
+      let st = c ? withCombatant(state, c.id, { ...(event.hidden ? { hidden: event.hidden } : {}), ...(event.ac !== undefined ? { ac: event.ac } : {}),
+        ...(event.attacks ? { attacks: event.attacks } : {}), ...(event.kopya ?? {}) }) : state;
+      if (event.objects?.length && st.map) {
+        const lock = new Map(event.objects.map((o) => [o.objectId, o.lockDc]));
+        st = { ...st, map: { ...st.map, objects: (st.map.objects ?? []).map((o) => (lock.has(o.id) ? { ...o, state: 'locked' as const, lockDc: lock.get(o.id) } : o)) } };
+      }
+      return st;
+    }
   }
 }
 

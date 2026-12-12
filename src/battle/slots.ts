@@ -17,7 +17,7 @@ export function spendSlot(actor: Combatant, level: number, wanted?: number, spel
   if (forceFree) {
     const id = freeCastResource(actor, spellName, undefined, true);
     if (!id) return fail('Bu büyü slotsuz yapılamaz (kullanım hakkı yok ya da büyü listede değil).');
-    return { ok: true, slotLevel: level, events: [{ type: 'feature_used', actorId: actor.id, feature: id, remaining: (actor.resources[id] ?? 0) - 1 }] };
+    return { ok: true, slotLevel: level, events: [{ type: 'feature_used', actorId: actor.id, feature: id, remaining: (actor.resources[id] ?? 0) - (actor.itemSpellCost?.[spellName] ?? 1) }] };
   }
   // Görev WARLOCK: Invocation'la slotsuz büyü (yukarı slot seçilmediyse).
   const at = Math.max(level, actor.castLevels?.[spellName] ?? level);
@@ -26,7 +26,8 @@ export function spendSlot(actor: Combatant, level: number, wanted?: number, spel
   if (free) {
     return {
       ok: true, slotLevel: at,
-      events: [{ type: 'feature_used', actorId: actor.id, feature: free, remaining: (actor.resources[free] ?? 0) - 1 }],
+      // Tur 6 (136+): eşya büyüsünün yük bedeli (`itemSpellCost`; yoksa 1).
+      events: [{ type: 'feature_used', actorId: actor.id, feature: free, remaining: (actor.resources[free] ?? 0) - (actor.itemSpellCost?.[spellName] ?? 1) }],
     };
   }
   const from = Math.max(level, wanted ?? level);

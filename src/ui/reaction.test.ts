@@ -39,4 +39,11 @@ describe('tepki istemi', () => {
     expect(b.filter((x) => x.suggested).map((x) => x.key)).toEqual(['spells:shield:1']);
     expect(b[2]?.answer).toEqual({ option: 'rogue:uncanny-dodge' });
   });
+  it('Görev TEMIZLIK-DND (137): eşya gücü istemi eşyayı, gücü, bedeli ve kalan yükü söyler; tek düğme + Kullanma', () => {
+    const s = setup();
+    const power: ReactionRequest = { reactorId: 'A', trigger: 'power', sourceId: 'B', info: { label: 'Zihin Kırığı', item: 'Starcleave', left: 2, cost: 1 },
+      options: [{ id: 'esya:starcleave/o2#1', name: 'Zihin Kırığı' }], suggested: { option: 'esya:starcleave/o2#1' } };
+    expect(reactionAskText(power, s).line).toBe('Starcleave: Zihin Kırığı kullanılsın mı? (1 yük; kalan 2)');
+    expect(reactionButtons(power).map((x) => x.label)).toEqual(['Zihin Kırığı']);
+  });
 });

@@ -36,7 +36,7 @@
      "repeat": 1
     }
    ],
-   "traits": "False Appearance (planlı)",
+   "traits": "False Appearance",
    "immunities": [
     "poison"
    ],
@@ -44,8 +44,7 @@
     "fire"
    ],
    "unsupported": [
-    "Durum bağışıklığı: Charmed, Frightened, Poisoned, Exhaustion",
-    "Planlı: False Appearance — Kılık: jeton fark edilene dek başka görselle gösterilemiyor (D15)"
+    "Durum bağışıklığı: Charmed, Frightened, Poisoned, Exhaustion"
    ],
    "creatureType": "construct",
    "kaynak": "yeni-1",
@@ -85,10 +84,8 @@
      "repeat": 1
     }
    ],
-   "traits": "War Horn (planlı)",
-   "unsupported": [
-    "Planlı: War Horn — D10"
-   ],
+   "traits": "",
+   "unsupported": [],
    "creatureType": "humanoid",
    "kaynak": "yeni-1",
    "imza": "var"
@@ -129,10 +126,8 @@
      "repeat": 1
     }
    ],
-   "traits": "Abduct, Kidnap (planlı)",
-   "unsupported": [
-    "Planlı: Kidnap — D11 (YZ ve hedef bağlantısı)"
-   ],
+   "traits": "Abduct, Kidnap",
+   "unsupported": [],
    "creatureType": "humanoid",
    "kaynak": "yeni-1",
    "riders": {
@@ -207,16 +202,14 @@
      }
     }
    ],
-   "traits": "Snow Camouflage (planlı). Multiattack: The Yeti makes two Claw attacks.",
+   "traits": "Snow Camouflage. Multiattack: The Yeti makes two Claw attacks.",
    "immunities": [
     "cold"
    ],
    "vulnerabilities": [
     "fire"
    ],
-   "unsupported": [
-    "Planlı: Snow Camouflage — Zemine bağlı Gizlen avantajı için canavar verisinde alan yok (küçük kod)"
-   ],
+   "unsupported": [],
    "creatureType": "monstrosity",
    "kaynak": "yeni-1",
    "riders": {
@@ -357,16 +350,12 @@
      "repeat": 1
     }
    ],
-   "traits": "Amphibious, Adhesive Hide, False Appearance (planlı), Adhesive Hide: Touch (planlı), Drag Under (planlı), Lure (planlı). Multiattack: The Lake Horse makes one Hooves attack and one Bite attack.",
+   "traits": "Amphibious, Adhesive Hide, False Appearance, Adhesive Hide: Touch, Drag Under. Multiattack: The Lake Horse makes one Hooves attack and one Bite attack.",
    "resistances": [
     "cold"
    ],
    "unsupported": [
-    "Trait: Amphibious",
-    "Planlı: False Appearance — Kılık (D15)",
-    "Planlı: Adhesive Hide: Touch — Yakın dövüşle vurana durum veren pasif yok (küçük kod)",
-    "Planlı: Drag Under — YZ davranışı (D9/D13)",
-    "Planlı: Lure — Düşman bineğe binme yok (D13)"
+    "Trait: Amphibious"
    ],
    "creatureType": "fey",
    "kaynak": "yeni-1",
@@ -428,7 +417,7 @@
      "repeat": 1
     }
    ],
-   "traits": "Constrict, False Appearance (planlı). Multiattack: The Bone Serpent makes one Bite attack and one Tail attack.",
+   "traits": "Constrict, False Appearance. Multiattack: The Bone Serpent makes one Bite attack and one Tail attack.",
    "immunities": [
     "poison"
    ],
@@ -436,8 +425,7 @@
     "bludgeoning"
    ],
    "unsupported": [
-    "Durum bağışıklığı: Exhaustion, Poisoned",
-    "Planlı: False Appearance — Kılık (D15)"
+    "Durum bağışıklığı: Exhaustion, Poisoned"
    ],
    "creatureType": "undead",
    "kaynak": "yeni-1",
@@ -566,10 +554,9 @@
      "repeat": 1
     }
    ],
-   "traits": "Amphibious, Under the Ice (planlı). Multiattack: The Ice Lurker makes one Bite attack and one Claw attack.",
+   "traits": "Amphibious, Under the Ice. Multiattack: The Ice Lurker makes one Bite attack and one Claw attack.",
    "unsupported": [
-    "Trait: Amphibious",
-    "Planlı: Under the Ice — D9"
+    "Trait: Amphibious"
    ],
    "creatureType": "monstrosity",
    "kaynak": "yeni-1",
@@ -712,10 +699,8 @@
      "repeat": 1
     }
    ],
-   "traits": "Mirror Copy (planlı). Multiattack: The Nazire makes one Longsword attack and one Slam attack.",
-   "unsupported": [
-    "Planlı: Mirror Copy — D2"
-   ],
+   "traits": "Mirror Copy. Multiattack: The Nazire makes one Longsword attack and one Slam attack.",
+   "unsupported": [],
    "creatureType": "monstrosity",
    "kaynak": "yeni-1",
    "imza": "var"
@@ -742,6 +727,13 @@
    "darkvision": 0,
    "cr": "7",
    "multiattack": true,
+   "faz2": {
+    "surum": 136,
+    "not": {
+     "tr": "Bölük yarıya iner: saldırı sayısı yarıya düşer.",
+     "en": "The company is halved: its number of attacks drops by half."
+    }
+   },
    "attacks": [
     {
      "name": "Spear",
@@ -764,10 +756,8 @@
      "repeat": 1
     }
    ],
-   "traits": "Company (planlı). Multiattack: The Mora's Company makes one Spear attack and one Shield Bash attack.",
-   "unsupported": [
-    "Planlı: Company — D8"
-   ],
+   "traits": "Company. Multiattack: The Mora's Company makes one Spear attack and one Shield Bash attack.",
+   "unsupported": [],
    "creatureType": "humanoid",
    "kaynak": "yeni-1",
    "imza": "var"
@@ -884,10 +874,8 @@
      "repeat": 1
     }
    ],
-   "traits": "Old Friend (planlı). Multiattack: The Old Friend makes one Walking Stick attack and one Clutching Hands attack.",
-   "unsupported": [
-    "Planlı: Old Friend — D3"
-   ],
+   "traits": "Old Friend. Multiattack: The Old Friend makes one Walking Stick attack and one Clutching Hands attack.",
+   "unsupported": [],
    "creatureType": "aberration",
    "kaynak": "yeni-1",
    "imza": "var"
@@ -941,10 +929,8 @@
      "repeat": 1
     }
    ],
-   "traits": "Legendary Resistance (1/Day), Living Inn (planlı). Multiattack: The The Hungry Inn makes one Bite attack and one Tongue attack.",
-   "unsupported": [
-    "Planlı: Living Inn — D5"
-   ],
+   "traits": "Legendary Resistance (1/Day), Living Inn. Multiattack: The The Hungry Inn makes one Bite attack and one Tongue attack.",
+   "unsupported": [],
    "creatureType": "construct",
    "kaynak": "yeni-1",
    "imza": "var"
@@ -972,6 +958,13 @@
    "darkvision": 60,
    "cr": "9",
    "multiattack": true,
+   "faz2": {
+    "surum": 136,
+    "not": {
+     "tr": "Tayfa yarıya iner: saldırı sayısı yarıya düşer.",
+     "en": "The crew is halved: its number of attacks drops by half."
+    }
+   },
    "attacks": [
     {
      "name": "Cutlass",
@@ -994,14 +987,13 @@
      "repeat": 1
     }
    ],
-   "traits": "Amphibious, Hook Chain, Company (planlı). Multiattack: The Drowned Crew makes one Cutlass attack and one Hook attack.",
+   "traits": "Amphibious, Hook Chain, Company. Multiattack: The Drowned Crew makes one Cutlass attack and one Hook attack.",
    "immunities": [
     "poison"
    ],
    "unsupported": [
     "Trait: Amphibious",
-    "Durum bağışıklığı: Exhaustion, Poisoned",
-    "Planlı: Company — Bölük kuralı (D8)"
+    "Durum bağışıklığı: Exhaustion, Poisoned"
    ],
    "creatureType": "undead",
    "kaynak": "yeni-1",
@@ -1224,13 +1216,12 @@
      }
     }
    ],
-   "traits": "Amphibious, Swallow, Mud Camouflage (planlı). Multiattack: The Mire Catfish makes one Bite attack and one Tail attack.",
+   "traits": "Amphibious, Swallow, Mud Camouflage. Multiattack: The Mire Catfish makes one Bite attack and one Tail attack.",
    "immunities": [
     "lightning"
    ],
    "unsupported": [
-    "Trait: Amphibious",
-    "Planlı: Mud Camouflage — Zemine bağlı Gizlen avantajı yok (küçük kod)"
+    "Trait: Amphibious"
    ],
    "creatureType": "monstrosity",
    "kaynak": "yeni-1",
@@ -1297,12 +1288,10 @@
      "repeat": 1
     }
    ],
-   "traits": "Legendary Resistance (1/Day), Battering Ram, Blind Helm, Battering Ram: Push (planlı), Bound Weapon (planlı). Multiattack: The Cursed Gladiator makes two Stocks attacks and one Fist attack.",
+   "traits": "Legendary Resistance (1/Day), Battering Ram, Blind Helm, Battering Ram: Push, Bound Weapon. Multiattack: The Cursed Gladiator makes two Stocks attacks and one Fist attack.",
    "unsupported": [
     "Durum bağışıklığı: Blinded, Charmed",
-    "Duyu: Blindsight 30 ft",
-    "Planlı: Battering Ram: Push — Hücum ekinde itme alanı yok (küçük kod)",
-    "Planlı: Bound Weapon — Canavarda silah düşürme bağışıklığı alanı yok (küçük kod)"
+    "Duyu: Blindsight 30 ft"
    ],
    "creatureType": "monstrosity",
    "kaynak": "yeni-1",
@@ -1475,10 +1464,8 @@
      "repeat": 1
     }
    ],
-   "traits": "Legendary Resistance (1/Day), Lightless (planlı). Multiattack: The Zulmet makes two Claw attacks and one Bite attack.",
-   "unsupported": [
-    "Planlı: Lightless — D6"
-   ],
+   "traits": "Legendary Resistance (1/Day), Lightless. Multiattack: The Zulmet makes two Claw attacks and one Bite attack.",
+   "unsupported": [],
    "creatureType": "aberration",
    "kaynak": "yeni-1",
    "imza": "var"
@@ -1554,10 +1541,9 @@
      }
     }
    ],
-   "traits": "Amphibious, Siege Monster, Beam Armor, Deck Breaker (planlı). Multiattack: The Hullworm makes two Bite attacks and one Ram attack.",
+   "traits": "Amphibious, Siege Monster, Beam Armor, Deck Breaker. Multiattack: The Hullworm makes two Bite attacks and one Ram attack.",
    "unsupported": [
-    "Trait: Amphibious",
-    "Planlı: Deck Breaker — D14"
+    "Trait: Amphibious"
    ],
    "creatureType": "monstrosity",
    "kaynak": "yeni-1",
@@ -1608,18 +1594,18 @@
      "damage": "24 (4d8 + 6) Bludgeoning damage.",
      "damageDice": "4d8+6",
      "damageType": "bludgeoning",
+     "rider": "If the target is Prone, +1d8 Bludgeoning",
      "ranged": false,
      "reachFt": 5,
      "repeat": 1
     }
    ],
-   "traits": "Legendary Resistance (2/Day), Trampling Charge, Aura of Dread, Hooves on the Fallen (planlı). Multiattack: The Cursed Oathbreaker makes two Longsword attacks and one Hooves attack.",
+   "traits": "Legendary Resistance (2/Day), Trampling Charge, Aura of Dread, Hooves on the Fallen. Multiattack: The Cursed Oathbreaker makes two Longsword attacks and one Hooves attack.",
    "immunities": [
     "poison"
    ],
    "unsupported": [
-    "Durum bağışıklığı: Frightened, Poisoned, Exhaustion, Charmed",
-    "Planlı: Hooves on the Fallen — Saldırı ekinde \"hedef Prone\" koşulu yok (küçük kod); toynak Multiattack'ta sıradan saldırı"
+    "Durum bağışıklığı: Frightened, Poisoned, Exhaustion, Charmed"
    ],
    "creatureType": "undead",
    "kaynak": "yeni-1",
@@ -1646,6 +1632,17 @@
       }
      },
      "text": "If it moved at least 20 feet straight toward the target, +1d8 Bludgeoning and a DC 18 Strength save or Prone",
+     "status": "uygulandı"
+    },
+    "Hooves": {
+     "conditional": [
+      {
+       "dice": "1d8",
+       "type": "bludgeoning",
+       "when": "targetProne"
+      }
+     ],
+     "text": "If the target is Prone, +1d8 Bludgeoning",
      "status": "uygulandı"
     }
    },
@@ -1700,10 +1697,8 @@
      "repeat": 1
     }
    ],
-   "traits": "Legendary Resistance (2/Day), Living Throne (planlı). Multiattack: The The Hungry Throne makes two Bite attacks and one Carpet Tongue attack.",
-   "unsupported": [
-    "Planlı: Living Throne — D5"
-   ],
+   "traits": "Legendary Resistance (2/Day), Living Throne. Multiattack: The The Hungry Throne makes two Bite attacks and one Carpet Tongue attack.",
+   "unsupported": [],
    "creatureType": "construct",
    "kaynak": "yeni-1",
    "imza": "var"
@@ -1759,7 +1754,7 @@
      "repeat": 1
     }
    ],
-   "traits": "Amphibious, Legendary Resistance (2/Day), Latch, Blood Drain (planlı). Multiattack: The Leech Mother makes two Bite attacks and one Body Slam attack.",
+   "traits": "Amphibious, Legendary Resistance (2/Day), Latch, Blood Drain. Multiattack: The Leech Mother makes two Bite attacks and one Body Slam attack.",
    "resistances": [
     "bludgeoning"
    ],
@@ -1767,8 +1762,7 @@
     "fire"
    ],
    "unsupported": [
-    "Trait: Amphibious",
-    "Planlı: Blood Drain — KANCA-122 canCal"
+    "Trait: Amphibious"
    ],
    "creatureType": "monstrosity",
    "kaynak": "yeni-1",
@@ -1833,13 +1827,12 @@
      "repeat": 1
     }
    ],
-   "traits": "Legendary Resistance (2/Day), Hidden Head (planlı). Multiattack: The Cursed Executioner makes two Greataxe attacks and one Chain attack.",
+   "traits": "Legendary Resistance (2/Day), Hidden Head. Multiattack: The Cursed Executioner makes two Greataxe attacks and one Chain attack.",
    "immunities": [
     "poison"
    ],
    "unsupported": [
-    "Durum bağışıklığı: Charmed, Exhaustion, Poisoned",
-    "Planlı: Hidden Head — D7"
+    "Durum bağışıklığı: Charmed, Exhaustion, Poisoned"
    ],
    "creatureType": "undead",
    "kaynak": "yeni-1",
@@ -1894,10 +1887,8 @@
      "repeat": 1
     }
    ],
-   "traits": "Legendary Resistance (2/Day), Spell Eater (planlı). Multiattack: The Spelltoad makes two Bite attacks and one Tongue attack.",
-   "unsupported": [
-    "Planlı: Spell Eater — D4"
-   ],
+   "traits": "Legendary Resistance (2/Day), Spell Eater. Multiattack: The Spelltoad makes two Bite attacks and one Tongue attack.",
+   "unsupported": [],
    "creatureType": "monstrosity",
    "kaynak": "yeni-1",
    "imza": "var"
@@ -1954,10 +1945,8 @@
      "repeat": 0
     }
    ],
-   "traits": "Legendary Resistance (2/Day), Forest Only (planlı). Multiattack: The Horned Huntsman makes three Longbow attacks.",
-   "unsupported": [
-    "Planlı: Forest Only — Zemin koşullu bonus eylem yok; her zeminde gizlenir (yaklaşık)"
-   ],
+   "traits": "Legendary Resistance (2/Day), Forest Only. Multiattack: The Horned Huntsman makes three Longbow attacks.",
+   "unsupported": [],
    "creatureType": "fey",
    "kaynak": "yeni-1",
    "imza": "var"
@@ -2011,13 +2000,12 @@
      "repeat": 1
     }
    ],
-   "traits": "Legendary Resistance (2/Day), Edict (planlı). Multiattack: The Cursed Judge makes two Scepter attacks and one Grasp attack.",
+   "traits": "Legendary Resistance (2/Day), Edict. Multiattack: The Cursed Judge makes two Scepter attacks and one Grasp attack.",
    "immunities": [
     "poison"
    ],
    "unsupported": [
-    "Durum bağışıklığı: Charmed, Exhaustion, Poisoned",
-    "Planlı: Edict — D1"
+    "Durum bağışıklığı: Charmed, Exhaustion, Poisoned"
    ],
    "creatureType": "undead",
    "kaynak": "yeni-1",
@@ -2298,6 +2286,10 @@
    "darkvision": 120,
    "cr": "17",
    "multiattack": true,
+   "ozel": {
+    "relentless": true,
+    "surum": 136
+   },
    "attacks": [
     {
      "name": "Bite",
@@ -2346,15 +2338,12 @@
      }
     }
    ],
-   "traits": "Legendary Resistance (3/Day), Song of Oblivion, Deaf to the Song (planlı), Nine Voices (planlı), Relentless (planlı). Multiattack: The Choir of Oblivion makes two Bite attacks and two Slam attacks.",
+   "traits": "Legendary Resistance (3/Day), Song of Oblivion, Deaf to the Song, Nine Voices, Relentless. Multiattack: The Choir of Oblivion makes two Bite attacks and two Slam attacks.",
    "resistances": [
     "psychic"
    ],
    "unsupported": [
-    "Durum bağışıklığı: Charmed, Frightened",
-    "Planlı: Deaf to the Song — Aura etkisinde \"duyma\" koşulu yok (KANCA-122 duyma)",
-    "Planlı: Nine Voices — KANCA-122 dcKademe",
-    "Planlı: Relentless — KANCA-122 ozel.relentless"
+    "Durum bağışıklığı: Charmed, Frightened"
    ],
    "creatureType": "aberration",
    "kaynak": "yeni-1",
@@ -2454,12 +2443,11 @@
      }
     }
    ],
-   "traits": "Legendary Resistance (4/Day), Eyeless, Swallow, The Bloom Opens, Bükrek Coils (planlı). Multiattack: The Gonca-i Bükrek makes two Bite attacks and two Body Slam attacks.",
+   "traits": "Legendary Resistance (4/Day), Eyeless, Swallow, The Bloom Opens, Bükrek Coils. Multiattack: The Gonca-i Bükrek makes two Bite attacks and two Body Slam attacks.",
    "unsupported": [
     "Hız: Burrow 40 ft (yalnızca yürüme/uçma kullanılır)",
     "Durum bağışıklığı: Blinded",
-    "Duyu: Tremorsense 120 ft",
-    "Planlı: Bükrek Coils — Savaş başında ortak can havuzuyla ek gövde kurma yok (hpPool yalnız Game Master komutu; küçük kod)"
+    "Duyu: Tremorsense 120 ft"
    ],
    "creatureType": "monstrosity",
    "kaynak": "yeni-1",
@@ -3145,8 +3133,8 @@
     "tur": "action"
    },
    {
-    "anahtar": "scarecrow/trait:planli-false-appearance",
-    "ad": "False Appearance (planlı)",
+    "anahtar": "scarecrow/trait:false-appearance",
+    "ad": "False Appearance",
     "tur": "trait"
    }
   ],
@@ -3157,9 +3145,9 @@
     "tur": "action"
    },
    {
-    "anahtar": "orc-hornblower/trait:planli-war-horn",
-    "ad": "War Horn (planlı)",
-    "tur": "trait"
+    "anahtar": "orc-hornblower/action:war-horn",
+    "ad": "War Horn (Recharge 5–6)",
+    "tur": "action"
    }
   ],
   "snatcher": [
@@ -3174,8 +3162,8 @@
     "tur": "trait"
    },
    {
-    "anahtar": "snatcher/trait:planli-kidnap",
-    "ad": "Kidnap (planlı)",
+    "anahtar": "snatcher/trait:kidnap",
+    "ad": "Kidnap",
     "tur": "trait"
    }
   ],
@@ -3196,8 +3184,8 @@
     "tur": "action"
    },
    {
-    "anahtar": "yeti/trait:planli-snow-camouflage",
-    "ad": "Snow Camouflage (planlı)",
+    "anahtar": "yeti/trait:snow-camouflage",
+    "ad": "Snow Camouflage",
     "tur": "trait"
    }
   ],
@@ -3260,24 +3248,24 @@
     "tur": "trait"
    },
    {
-    "anahtar": "lake-horse/trait:planli-false-appearance",
-    "ad": "False Appearance (planlı)",
+    "anahtar": "lake-horse/trait:false-appearance",
+    "ad": "False Appearance",
     "tur": "trait"
    },
    {
-    "anahtar": "lake-horse/trait:planli-adhesive-hide-touch",
-    "ad": "Adhesive Hide: Touch (planlı)",
+    "anahtar": "lake-horse/trait:adhesive-hide-touch",
+    "ad": "Adhesive Hide: Touch",
     "tur": "trait"
    },
    {
-    "anahtar": "lake-horse/trait:planli-drag-under",
-    "ad": "Drag Under (planlı)",
+    "anahtar": "lake-horse/trait:drag-under",
+    "ad": "Drag Under",
     "tur": "trait"
    },
    {
-    "anahtar": "lake-horse/trait:planli-lure",
-    "ad": "Lure (planlı)",
-    "tur": "trait"
+    "anahtar": "lake-horse/action:lure",
+    "ad": "Lure (Recharge 5–6)",
+    "tur": "action"
    }
   ],
   "bone-serpent": [
@@ -3302,8 +3290,8 @@
     "tur": "trait"
    },
    {
-    "anahtar": "bone-serpent/trait:planli-false-appearance",
-    "ad": "False Appearance (planlı)",
+    "anahtar": "bone-serpent/trait:false-appearance",
+    "ad": "False Appearance",
     "tur": "trait"
    }
   ],
@@ -3351,8 +3339,8 @@
     "tur": "action"
    },
    {
-    "anahtar": "ice-lurker/trait:planli-under-the-ice",
-    "ad": "Under the Ice (planlı)",
+    "anahtar": "ice-lurker/trait:under-the-ice",
+    "ad": "Under the Ice",
     "tur": "trait"
    }
   ],
@@ -3395,8 +3383,8 @@
     "tur": "action"
    },
    {
-    "anahtar": "nazire/trait:planli-mirror-copy",
-    "ad": "Mirror Copy (planlı)",
+    "anahtar": "nazire/trait:mirror-copy",
+    "ad": "Mirror Copy",
     "tur": "trait"
    }
   ],
@@ -3417,8 +3405,8 @@
     "tur": "action"
    },
    {
-    "anahtar": "mora-company/trait:planli-company",
-    "ad": "Company (planlı)",
+    "anahtar": "mora-company/trait:company",
+    "ad": "Company",
     "tur": "trait"
    }
   ],
@@ -3461,8 +3449,8 @@
     "tur": "action"
    },
    {
-    "anahtar": "yar-i-kadim/trait:planli-old-friend",
-    "ad": "Old Friend (planlı)",
+    "anahtar": "yar-i-kadim/trait:old-friend",
+    "ad": "Old Friend",
     "tur": "trait"
    }
   ],
@@ -3488,14 +3476,14 @@
     "tur": "action"
    },
    {
+    "anahtar": "han-i-yagma/trait:living-inn",
+    "ad": "Living Inn",
+    "tur": "trait"
+   },
+   {
     "anahtar": "han-i-yagma/legendary:bite",
     "ad": "Bite",
     "tur": "legendary"
-   },
-   {
-    "anahtar": "han-i-yagma/trait:planli-living-inn",
-    "ad": "Living Inn (planlı)",
-    "tur": "trait"
    }
   ],
   "drowned-crew": [
@@ -3525,8 +3513,8 @@
     "tur": "trait"
    },
    {
-    "anahtar": "drowned-crew/trait:planli-company",
-    "ad": "Company (planlı)",
+    "anahtar": "drowned-crew/trait:company",
+    "ad": "Company",
     "tur": "trait"
    }
   ],
@@ -3631,8 +3619,8 @@
     "tur": "action"
    },
    {
-    "anahtar": "mire-catfish/trait:planli-mud-camouflage",
-    "ad": "Mud Camouflage (planlı)",
+    "anahtar": "mire-catfish/trait:mud-camouflage",
+    "ad": "Mud Camouflage",
     "tur": "trait"
    }
   ],
@@ -3668,19 +3656,19 @@
     "tur": "trait"
    },
    {
+    "anahtar": "cursed-gladiator/trait:battering-ram-push",
+    "ad": "Battering Ram: Push",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cursed-gladiator/trait:bound-weapon",
+    "ad": "Bound Weapon",
+    "tur": "trait"
+   },
+   {
     "anahtar": "cursed-gladiator/legendary:stocks",
     "ad": "Stocks",
     "tur": "legendary"
-   },
-   {
-    "anahtar": "cursed-gladiator/trait:planli-battering-ram-push",
-    "ad": "Battering Ram: Push (planlı)",
-    "tur": "trait"
-   },
-   {
-    "anahtar": "cursed-gladiator/trait:planli-bound-weapon",
-    "ad": "Bound Weapon (planlı)",
-    "tur": "trait"
    }
   ],
   "cursed-king": [
@@ -3742,14 +3730,14 @@
     "tur": "action"
    },
    {
+    "anahtar": "zulmet/trait:lightless",
+    "ad": "Lightless",
+    "tur": "trait"
+   },
+   {
     "anahtar": "zulmet/legendary:claw",
     "ad": "Claw",
     "tur": "legendary"
-   },
-   {
-    "anahtar": "zulmet/trait:planli-lightless",
-    "ad": "Lightless (planlı)",
-    "tur": "trait"
    }
   ],
   "hullworm": [
@@ -3789,8 +3777,8 @@
     "tur": "action"
    },
    {
-    "anahtar": "hullworm/trait:planli-deck-breaker",
-    "ad": "Deck Breaker (planlı)",
+    "anahtar": "hullworm/trait:deck-breaker",
+    "ad": "Deck Breaker",
     "tur": "trait"
    }
   ],
@@ -3826,14 +3814,14 @@
     "tur": "trait"
    },
    {
+    "anahtar": "cursed-oathbreaker/trait:hooves-on-the-fallen",
+    "ad": "Hooves on the Fallen",
+    "tur": "trait"
+   },
+   {
     "anahtar": "cursed-oathbreaker/legendary:longsword",
     "ad": "Longsword",
     "tur": "legendary"
-   },
-   {
-    "anahtar": "cursed-oathbreaker/trait:planli-hooves-on-the-fallen",
-    "ad": "Hooves on the Fallen (planlı)",
-    "tur": "trait"
    }
   ],
   "taht-i-yagma": [
@@ -3858,14 +3846,14 @@
     "tur": "action"
    },
    {
+    "anahtar": "taht-i-yagma/trait:living-throne",
+    "ad": "Living Throne",
+    "tur": "trait"
+   },
+   {
     "anahtar": "taht-i-yagma/legendary:bite",
     "ad": "Bite",
     "tur": "legendary"
-   },
-   {
-    "anahtar": "taht-i-yagma/trait:planli-living-throne",
-    "ad": "Living Throne (planlı)",
-    "tur": "trait"
    }
   ],
   "leech-mother": [
@@ -3905,14 +3893,14 @@
     "tur": "action"
    },
    {
+    "anahtar": "leech-mother/trait:blood-drain",
+    "ad": "Blood Drain",
+    "tur": "trait"
+   },
+   {
     "anahtar": "leech-mother/legendary:bite",
     "ad": "Bite",
     "tur": "legendary"
-   },
-   {
-    "anahtar": "leech-mother/trait:planli-blood-drain",
-    "ad": "Blood Drain (planlı)",
-    "tur": "trait"
    }
   ],
   "cursed-executioner": [
@@ -3937,14 +3925,14 @@
     "tur": "action"
    },
    {
+    "anahtar": "cursed-executioner/trait:hidden-head",
+    "ad": "Hidden Head",
+    "tur": "trait"
+   },
+   {
     "anahtar": "cursed-executioner/legendary:greataxe",
     "ad": "Greataxe",
     "tur": "legendary"
-   },
-   {
-    "anahtar": "cursed-executioner/trait:planli-hidden-head",
-    "ad": "Hidden Head (planlı)",
-    "tur": "trait"
    }
   ],
   "efsunbaga": [
@@ -3969,14 +3957,14 @@
     "tur": "action"
    },
    {
+    "anahtar": "efsunbaga/trait:spell-eater",
+    "ad": "Spell Eater",
+    "tur": "trait"
+   },
+   {
     "anahtar": "efsunbaga/legendary:bite",
     "ad": "Bite",
     "tur": "legendary"
-   },
-   {
-    "anahtar": "efsunbaga/trait:planli-spell-eater",
-    "ad": "Spell Eater (planlı)",
-    "tur": "trait"
    }
   ],
   "horned-huntsman": [
@@ -4021,14 +4009,14 @@
     "tur": "legendary"
    },
    {
+    "anahtar": "horned-huntsman/trait:forest-only",
+    "ad": "Forest Only",
+    "tur": "trait"
+   },
+   {
     "anahtar": "horned-huntsman/legendary:longbow",
     "ad": "Longbow",
     "tur": "legendary"
-   },
-   {
-    "anahtar": "horned-huntsman/trait:planli-forest-only",
-    "ad": "Forest Only (planlı)",
-    "tur": "trait"
    }
   ],
   "cursed-judge": [
@@ -4053,14 +4041,14 @@
     "tur": "action"
    },
    {
+    "anahtar": "cursed-judge/trait:edict",
+    "ad": "Edict",
+    "tur": "trait"
+   },
+   {
     "anahtar": "cursed-judge/legendary:scepter",
     "ad": "Scepter",
     "tur": "legendary"
-   },
-   {
-    "anahtar": "cursed-judge/trait:planli-edict",
-    "ad": "Edict (planlı)",
-    "tur": "trait"
    }
   ],
   "maelstrom-maw": [
@@ -4236,24 +4224,24 @@
     "tur": "action"
    },
    {
+    "anahtar": "koro-yi-nisyan/trait:deaf-to-the-song",
+    "ad": "Deaf to the Song",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "koro-yi-nisyan/trait:nine-voices",
+    "ad": "Nine Voices",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "koro-yi-nisyan/trait:relentless",
+    "ad": "Relentless",
+    "tur": "trait"
+   },
+   {
     "anahtar": "koro-yi-nisyan/legendary:bite",
     "ad": "Bite",
     "tur": "legendary"
-   },
-   {
-    "anahtar": "koro-yi-nisyan/trait:planli-deaf-to-the-song",
-    "ad": "Deaf to the Song (planlı)",
-    "tur": "trait"
-   },
-   {
-    "anahtar": "koro-yi-nisyan/trait:planli-nine-voices",
-    "ad": "Nine Voices (planlı)",
-    "tur": "trait"
-   },
-   {
-    "anahtar": "koro-yi-nisyan/trait:planli-relentless",
-    "ad": "Relentless (planlı)",
-    "tur": "trait"
    }
   ],
   "gonca-i-bukrek": [
@@ -4298,14 +4286,14 @@
     "tur": "trait"
    },
    {
+    "anahtar": "gonca-i-bukrek/trait:b-krek-coils",
+    "ad": "Bükrek Coils",
+    "tur": "trait"
+   },
+   {
     "anahtar": "gonca-i-bukrek/legendary:bite",
     "ad": "Bite",
     "tur": "legendary"
-   },
-   {
-    "anahtar": "gonca-i-bukrek/trait:planli-b-krek-coils",
-    "ad": "Bükrek Coils (planlı)",
-    "tur": "trait"
    }
   ]
  },
@@ -4937,7 +4925,38 @@
    "lr": 4
   }
  },
+ "kismi": {
+  "nazire": {
+   "Mirror Copy": "Sınıf özellikleri ve kaynakları (Sneak Attack, Rage, Action Surge…), bonus eylemler ve eşya güçleri kopyalanmaz; can stat bloğundan"
+  }
+ },
  "gucler": {
+  "scarecrow": {
+   "ozel": {
+    "yeni": {
+     "kilik": {
+      "dc": 11
+     }
+    }
+   }
+  },
+  "snatcher": {
+   "ozel": {
+    "yeni": {
+     "kacir": true
+    }
+   }
+  },
+  "yeti": {
+   "ozel": {
+    "yeni": {
+     "kamuflaj": {
+      "ad": "Snow Camouflage",
+      "zemin": "snow"
+     }
+    }
+   }
+  },
   "quill-pard": {
    "pasif": {
     "k109": {
@@ -4948,7 +4967,101 @@
     }
    }
   },
+  "lake-horse": {
+   "ozel": {
+    "yeni": {
+     "kilik": {
+      "dc": 13
+     },
+     "yapiskan": {
+      "dc": 13
+     },
+     "dibeCek": {
+      "ft": 10,
+      "dc": 13
+     },
+     "binekTuzak": true
+    }
+   }
+  },
+  "bone-serpent": {
+   "ozel": {
+    "yeni": {
+     "kilik": {
+      "dc": 14
+     }
+    }
+   }
+  },
+  "ice-lurker": {
+   "ozel": {
+    "yeni": {
+     "kilik": {
+      "dc": 14
+     },
+     "yakala": {
+      "dc": 14
+     },
+     "dibeCek": {
+      "ft": 10,
+      "dc": 14
+     },
+     "buzPatlama": {
+      "dc": 14
+     }
+    }
+   }
+  },
+  "nazire": {
+   "ozel": {
+    "yeni": {
+     "kopya": true
+    }
+   }
+  },
+  "mora-company": {
+   "faz2": {
+    "tekrar": {
+     "Spear": 1,
+     "Shield Bash": 0
+    }
+   }
+  },
+  "yar-i-kadim": {
+   "ozel": {
+    "yeni": {
+     "eskiDost": {
+      "dc": 16
+     }
+    }
+   }
+  },
+  "han-i-yagma": {
+   "ozel": {
+    "yeni": {
+     "kalp": {
+      "ad": "Hearth"
+     },
+     "mekan": {
+      "kapiKilit": true
+     },
+     "mobilya": {
+      "ad": "Living Inn",
+      "radiusFt": 30,
+      "dice": "3d8",
+      "type": "bludgeoning",
+      "dc": 16
+     }
+    }
+   }
+  },
   "drowned-crew": {
+   "faz2": {
+    "tekrar": {
+     "Cutlass": 1,
+     "Hook": 0
+    }
+   },
    "ekler": {
     "Hook": {
      "push": {
@@ -4967,6 +5080,14 @@
    }
   },
   "mire-catfish": {
+   "ozel": {
+    "yeni": {
+     "kamuflaj": {
+      "ad": "Mud Camouflage",
+      "zemin": "mudWater"
+     }
+    }
+   },
    "ekler": {
     "Bite": {
      "swallow": {
@@ -4989,8 +5110,109 @@
     }
    }
   },
+  "cursed-gladiator": {
+   "ozel": {
+    "yeni": {
+     "bagliSilah": true
+    }
+   },
+   "ekler": {
+    "Stocks": {
+     "push": {
+      "mode": "push",
+      "ft": 10,
+      "charge": 20
+     },
+     "tur": "itme"
+    }
+   }
+  },
+  "zulmet": {
+   "ozel": {
+    "yeni": {
+     "isiksiz": {
+      "sondurFt": 30
+     }
+    }
+   }
+  },
   "hullworm": {
-   "kusatma": true
+   "kusatma": true,
+   "ozel": {
+    "yeni": {
+     "kilik": {
+      "dc": 18
+     },
+     "curut": {
+      "harfler": [
+       "p"
+      ]
+     }
+    }
+   }
+  },
+  "taht-i-yagma": {
+   "ozel": {
+    "yeni": {
+     "kalp": {
+      "ad": "Throne"
+     },
+     "mekan": {
+      "kapiKilit": true
+     },
+     "mobilya": {
+      "ad": "Living Throne",
+      "radiusFt": 30,
+      "dice": "4d8",
+      "type": "bludgeoning",
+      "dc": 18
+     }
+    }
+   }
+  },
+  "cursed-executioner": {
+   "ozel": {
+    "yeni": {
+     "sakliBas": {
+      "ac": 15,
+      "hp": 40,
+      "dc": 15
+     }
+    }
+   }
+  },
+  "efsunbaga": {
+   "ozel": {
+    "yeni": {
+     "buyuYiyen": {
+      "radiusFt": 30,
+      "can": 5
+     }
+    }
+   }
+  },
+  "horned-huntsman": {
+   "ozel": {
+    "yeni": {
+     "gizlenZemin": "forest"
+    }
+   }
+  },
+  "cursed-judge": {
+   "ozel": {
+    "yeni": {
+     "ferman": {
+      "radiusFt": 60,
+      "dice": "4d10",
+      "type": "psychic",
+      "sira": [
+       "saldiri",
+       "buyu",
+       "hareket"
+      ]
+     }
+    }
+   }
   },
   "maelstrom-maw": {
    "auralar": [
@@ -5056,6 +5278,8 @@
       "dc": 21
      },
      "cesaret": 0,
+     "duyma": 136,
+     "dcTur": 9,
      "effect": {
       "kind": "effect",
       "rounds": 1,
@@ -5071,6 +5295,14 @@
    ]
   },
   "gonca-i-bukrek": {
+   "ozel": {
+    "yeni": {
+     "kivrim": {
+      "sayi": 2,
+      "saldiri": "Body Slam"
+     }
+    }
+   },
    "ekler": {
     "Bite": {
      "swallow": {

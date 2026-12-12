@@ -40,6 +40,13 @@ import type { Ability } from '../../rules/abilities';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant, DamageEffect, SpellZone } from '../types';
 import { alive, canPay, costOf, dcOf, flatNum, formul, resKey, usedKey, val, type Ilkel, type PaketOzellik } from './core';
 import { ftToHex, hexToFt, adjacentFt } from '../../rules/hexScale';
+import { yakindaOn } from '../yakindaSurum';
+import { temizlikOn } from '../temizlikSurum';
+import { isAirborne } from '../flight';
+import { zoneHexes, zoneSpecOf } from '../zones';
+import { isCloudZone } from '../surfaceMix';
+import { surfaceEvent } from '../surfaces';
+import { spells } from '../../data';
 
 type Ref = { feat: PaketOzellik; p: Ilkel; i: number };
 const refs = (c: Combatant | undefined, pred: (p: Ilkel) => boolean): Ref[] =>
@@ -51,10 +58,32 @@ const SHAPES: Record<string, Pick<AreaTargetSpec, 'shape' | 'origin'>> = {
 };
 const untilRounds = (state: BattleState, n: unknown): Partial<ActiveEffect> => (n === 'kalici' ? {} : { until: state.round + (typeof n === 'number' ? n : 1) - 1 });
 
+/** Görev TEMIZLIK-DND D (137): duvar ve siperi aşan alan: altıgenlerdeki bütün hedefler (görüş/siper denetimi yok, siper 0). */
+function duvarAsarReached(state: BattleState, a: Combatant, spec: AreaTargetSpec, hexes: Offset[]): Array<{ c: Combatant; cover: number }> {
+  const keys = new Set(hexes.map((h) => `${h.col},${h.row}`));
+  return Object.values(state.combatants)
+    .filter((c) => isTargetable(c) && !c.summon?.intangible && c.pos && keys.has(`${c.pos.col},${c.pos.row}`) && (spec.targets === 'all' || c.side !== a.side) && !c.burrowed)
+    .map((c) => ({ c, cover: 0 }));
+}
+
+/** Görev TEMIZLIK-DND D (137): alandaki büyülü karanlığı (`karanlik`) ve gaz bulutlarını (`gaz`: sis, buhar, zehir) kaldırır. */
+function dagitEvents(state: BattleState, hexes: Offset[], what: string[]): BattleEvent[] {
+  const keys = new Set(hexes.map((h) => `${h.col},${h.row}`));
+  const out: BattleEvent[] = [];
+  for (const z of state.map?.zones ?? []) {
+    if (z.anchorId || !zoneHexes(state, z).some((h) => keys.has(`${h.col},${h.row}`))) continue;
+    const dark = what.includes('karanlik') && !!zoneSpecOf(z)?.dark;
+    const gas = what.includes('gaz') && isCloudZone(z);
+    if (dark || gas) out.push({ type: 'zone_ended', zoneId: z.id, name: z.name, reason: 'dispelled' });
+  }
+  return out;
+}
+
 /** Alanın tanımı (paket alanları). */
 export function areaSpecOf(p: Record<string, unknown>): AreaTargetSpec {
   const sh = SHAPES[p.sekil as string] ?? SHAPES.yayilim!;
-  return { ...sh, sizeFt: Number(p.boyFt ?? 5), ...(p.sekil === 'cizgi' ? { widthFt: Number(p.genislikFt ?? 5) } : {}), targets: 'enemies' };
+  // YAKINDA-SIFIR Tur 5 (136 verisi): `herkes`: alandaki bütün yaratıklar (fırlatılan bomba).
+  return { ...sh, sizeFt: Number(p.boyFt ?? 5), ...(p.sekil === 'cizgi' ? { widthFt: Number(p.genislikFt ?? 5) } : {}), targets: p.herkes === true ? 'all' : 'enemies' };
 }
 
 /** Düğme alanı altıgen ister mi (yayılım kendinden). */
@@ -86,9 +115,19 @@ export function alanKurtulmaRun(state: BattleState, a: Combatant, p: Record<stri
   const hasarlar = (p.hasarlar as Hasar[] | undefined) ?? [];
   const dal = p.durumluysa as { durum: string; hasarlar?: Hasar[]; durumlar?: DurumSure[]; uyku?: Record<string, unknown> } | undefined;
   const rollAll = (list: Hasar[]) => list.map((h) => ({ ...h, roll: rollDice(formul(h.zar, a), rollTag(rng, { kind: 'damage', by: a.id })) }));
-  const reached = area.reached.filter((x) => isTargetable(x.c));
+  // Görev TEMIZLIK-DND D (137+, yalnız 137 verisi `paket.s137` taşır): `duvarAsar` duvar ve siper aşılır (alandaki herkes, siper 0),
+  // `yerde` uçanlar/havadakiler kurtulmaz, `siperYok` yarım ve üç çeyrek siper yok sayılır.
+  const t137 = temizlikOn(state);
+  const reached0 = t137 && p.duvarAsar === true ? duvarAsarReached(state, a, spec, area.hexes) : area.reached;
+  // 137 `yukseklikFt`: sütunun tepesinin (ft) üstündeki uçan etkilenmez.
+  const tepe = t137 && typeof p.yukseklikFt === 'number' ? p.yukseklikFt : Infinity;
+  const reached = reached0.filter((x) => isTargetable(x.c) && !(t137 && p.yerde === true && (isAirborne(x.c) || (x.c.altitudeFt ?? 0) > 0)) && (x.c.altitudeFt ?? 0) <= tepe);
   const events: BattleEvent[] = [{ type: 'area_used', actorId: a.id, label: name, shape: spec.shape, sizeFt: spec.sizeFt, ...(spec.widthFt && spec.widthFt !== 5 ? { widthFt: spec.widthFt } : {}),
-    ...(aim ? { aim } : {}), hexes: area.hexes, targetIds: reached.map((x) => x.c.id), ...(hasarlar[0] ? { damageType: hasarlar[0].hasarTuru } : {}), dc }];
+    ...(aim ? { aim } : {}), hexes: area.hexes, targetIds: reached.map((x) => x.c.id), ...(hasarlar[0] ? { damageType: hasarlar[0].hasarTuru } : {}), dc,
+    // 137 `nesneHasari`: alanda yaratık olmasa da nesneler/paneller tam hasar alır (`objects.ts` `objectAreaEvents` zarı).
+    ...(t137 && p.nesneHasari === true && hasarlar[0] ? { dice: formul(hasarlar[0].zar, a) } : {}) }];
+  // 137 `dagit`: alandaki büyülü karanlık ve gaz bulutları (sis, buhar, zehir) anında dağılır.
+  if (t137 && Array.isArray(p.dagit)) events.push(...dagitEvents(state, area.hexes, p.dagit as string[]));
   // Hasar zarı bir kez (SRD alan kuralı); dal ayrı atılır (yalnız dalda hedef varsa).
   const main = reached.length ? rollAll(hasarlar) : [];
   const branchOn = (t: Combatant) => !!dal && t.conditions.includes(dal.durum);
@@ -100,7 +139,7 @@ export function alanKurtulmaRun(state: BattleState, a: Combatant, p: Record<stri
     const inBranch = branchOn(state.combatants[c.id] ?? t0);
     const rolls = inBranch && branch ? branch : main;
     const autoFail = (ab === 'str' || ab === 'dex') && autoFailsStrDexSave(t0.conditions);
-    const cov = ab === 'dex' ? cover : 0;
+    const cov = ab === 'dex' && !(t137 && p.siperYok === true) ? cover : 0;
     // KANCA-122 (122+): `dezavantajTur`: bu yaratık türleri kurtulmayı dezavantajla atar (Fiend/Undead…).
     const disTur = kanca122On(state) && Array.isArray(p.dezavantajTur) && (p.dezavantajTur as string[]).includes((t0.creatureType ?? '').toLowerCase());
     const mode = saveMode(disTur ? 'disadvantage' : 'normal', t0, ab, a, { ...(rolls[0] ? { damage: rolls[0].hasarTuru } : {}), genis: true });
@@ -125,12 +164,27 @@ export function alanKurtulmaRun(state: BattleState, a: Combatant, p: Record<stri
       local.push(ev);
       s1 = applyEvents(s1, [ev]);
     }
+    // 137 `turEk`: bu yaratık türüne ek hasar (aynı kurtulmayla; başarıda `yari` ise yarı) ve başarısızlıkta ek durumlar.
+    const tek = t137 ? p.turEk as { tur: string; hasarlar?: Hasar[]; durumlar?: DurumSure[] } | undefined : undefined;
+    const turEkOn = !!tek && (t0.creatureType ?? '').toLowerCase() === tek.tur;
+    if (turEkOn) for (const h of tek!.hasarlar ?? []) {
+      const t1 = s1.combatants[t0.id] as Combatant;
+      if (t1.hp <= 0) break;
+      const roll = rollDice(formul(h.zar, a), rollTag(rng, { kind: 'damage', by: a.id })).total;
+      const raw = saveDamage(t1, ab, r.success, roll, half);
+      if (raw <= 0) continue;
+      const ev = damageEffect(t1, 'p113', `${name} (${h.hasarTuru})`, { dice: String(raw), type: h.hasarTuru }, () => 0);
+      local.push(ev);
+      s1 = applyEvents(s1, [ev]);
+    }
     if (!r.success) {
       const t1 = s1.combatants[t0.id] as Combatant;
-      const conds = inBranch ? dal?.durumlar ?? [] : (p.durumlar as DurumSure[] | undefined) ?? [];
+      const conds = [...(inBranch ? dal?.durumlar ?? [] : (p.durumlar as DurumSure[] | undefined) ?? []), ...(turEkOn ? tek!.durumlar ?? [] : [])];
+      // 137 `tekrarKurtulma`: durumlar hedefin her tur sonunda aynı kurtulmayla yenilenir (başarıda biter).
+      const rep = t137 && p.tekrarKurtulma === true ? { repeatSave: { ability: ab, dc } } : {};
       const more: BattleEvent[] = [];
       if (t1.hp > 0) {
-        for (const d of conds) more.push({ type: 'effect_added', targetId: t1.id, effect: { id: `${idBase}:${d.durum}:${t1.id}`, name, sourceId: a.id, grants: [d.durum], ...untilRounds(cur, d.sure) } as ActiveEffect });
+        for (const d of conds) more.push({ type: 'effect_added', targetId: t1.id, effect: { id: `${idBase}:${d.durum}:${t1.id}`, name, sourceId: a.id, grants: [d.durum], ...rep, ...untilRounds(cur, d.sure) } as ActiveEffect });
         if (inBranch && dal?.uyku) {
           const u = dal.uyku;
           more.push({ type: 'effect_added', targetId: t1.id, effect: { id: `${idBase}:uyku:${t1.id}`, name, sourceId: a.id, grants: ['Unconscious'], shakeable: true, icon: '☾',
@@ -140,9 +194,11 @@ export function alanKurtulmaRun(state: BattleState, a: Combatant, p: Record<stri
       }
       s1 = applyEvents(s1, more);
       local.push(...more);
-      const itme = p.itme as { yon: 'it' | 'cek'; mesafeFt: number } | undefined;
-      if (itme && a.pos && (s1.combatants[t0.id]?.hp ?? 0) > 0) {
-        const mv = forcedMove(s1, t0.id, itme.yon === 'it' ? 'push' : 'pull', itme.mesafeFt, a.id, rng, { origin: a.pos });
+      const itme = p.itme as { yon: 'it' | 'cek'; mesafeFt: number; merkezden?: boolean } | undefined;
+      // Tur 5 (136 verisi): `merkezden`: küre merkezinden itme / merkezine çekme (fırlatılan bomba).
+      const origin = itme?.merkezden === true && aim && yakindaOn(state) ? aim : a.pos;
+      if (itme && origin && (s1.combatants[t0.id]?.hp ?? 0) > 0) {
+        const mv = forcedMove(s1, t0.id, itme.yon === 'it' ? 'push' : 'pull', itme.mesafeFt, a.id, rng, { origin });
         local.push(...mv);
         s1 = applyEvents(s1, mv);
       }
@@ -151,6 +207,23 @@ export function alanKurtulmaRun(state: BattleState, a: Combatant, p: Record<stri
         const pr: BattleEvent = { type: 'condition_changed', targetId: t2.id, condition: 'Prone', present: true, reason: name, sourceId: a.id };
         local.push(pr);
         s1 = applyEvents(s1, [pr]);
+      }
+      // Görev YAKINDA-SIFIR (136+): başarısızlıkta süregelen hasar (kanama, yanma) ve süren etki (tepki yok, konsantrasyon dezavantajı, AC, hız).
+      const t3 = s1.combatants[t0.id] as Combatant;
+      if (yakindaOn(state) && t3.hp > 0) {
+        const fx136: BattleEvent[] = [];
+        const sk = p.surekli as { zar: string; hasarTuru: string; sure?: number; iyilesinceBiter?: boolean; yanma?: boolean } | undefined;
+        if (sk) fx136.push({ type: 'effect_added', targetId: t3.id, effect: { id: `${idBase}:surekli:${t3.id}`, name, sourceId: a.id, icon: sk.yanma ? '🔥' : '🩸',
+          ongoing: { dice: formul(sk.zar, a), type: sk.hasarTuru, save: 'con', dc: 0, noSave: true, ...(sk.yanma ? { extinguish: true } : {}) },
+          ...(sk.iyilesinceBiter ? { endsOnHeal: true } : {}), until: state.round + (sk.sure ?? 2) } as ActiveEffect });
+        const be = p.basarisizEtki as { tepkiYok?: boolean; konsDez?: boolean; acBonusu?: unknown; hizFt?: unknown; sure?: number; iyilesmeYok?: boolean; konsKir?: boolean } | undefined;
+        // Tur 5: konsantrasyonu hemen biter.
+        if (be?.konsKir && t3.concentration) fx136.push({ type: 'concentration_ended', actorId: t3.id, label: t3.concentration.spell });
+        if (be && Object.keys(be).some((k) => k !== 'konsKir' && k !== 'sure')) fx136.push({ type: 'effect_added', targetId: t3.id, effect: { id: `${idBase}:etki:${t3.id}`, name, sourceId: a.id,
+          ...(be.tepkiYok ? { noReactions: true } : {}), ...(be.konsDez ? { concDis: true } : {}), ...(be.iyilesmeYok ? { noHeal: true } : {}),
+          ...(be.acBonusu !== undefined ? { ac: flatNum(be.acBonusu, a) } : {}), ...(be.hizFt !== undefined ? { speedFt: flatNum(be.hizFt, a) } : {}),
+          ...untilRounds(cur, be.sure ?? 1) } as ActiveEffect });
+        if (fx136.length) { local.push(...fx136); s1 = applyEvents(s1, fx136); }
       }
     }
     events.push(...local);
@@ -169,13 +242,42 @@ export function alanKurtulmaRun(state: BattleState, a: Combatant, p: Record<stri
     events.push(...mv);
     cur = applyEvents(cur, mv);
   }
-  const zemin = p.zemin as { sure: number | 'kalici'; kurtulmaZari?: { yetenek: Ability; zar: string } } | undefined;
+  // Görev YAKINDA-SIFIR (136+): hasar alan her düşman başına iyileşme (`iyilestirHer`) ve alan yüzeyi (`yuzey`: alev, buz, su…).
+  if (yakindaOn(state) && p.iyilestirHer !== undefined) {
+    const hurt = reached.filter((x) => (cur.combatants[x.c.id]?.hp ?? 0) < x.c.hp && x.c.side !== a.side).length;
+    const me = cur.combatants[a.id];
+    if (hurt && me && me.hp > 0) {
+      let n = 0;
+      for (let k = 0; k < hurt; k++) n += rollDice(formul(p.iyilestirHer, a), rollTag(rng, { kind: 'heal', by: a.id })).total;
+      n = Math.min(n, me.maxHp - me.hp);
+      if (n > 0) { const h: BattleEvent = { type: 'healed', actorId: a.id, targetId: a.id, label: name, amount: n, targetHpAfter: me.hp + n }; events.push(h); cur = applyEvents(cur, [h]); }
+    }
+  }
+  // 137 `dostGecici`: alandaki dostlar zarar görmez, geçici can kazanır (bir kez atılır; Koruyucunun Nefesi).
+  if (t137 && p.dostGecici !== undefined) {
+    const keys = new Set(area.hexes.map((h) => `${h.col},${h.row}`));
+    const allies = Object.values(cur.combatants).filter((x) => x.id !== a.id && x.side === a.side && x.hp > 0 && x.life !== 'dead' && !x.civilian && x.pos && keys.has(`${x.pos.col},${x.pos.row}`));
+    if (allies.length) {
+      const n = rollDice(formul(p.dostGecici, a), rollTag(rng, { kind: 'heal', by: a.id })).total;
+      for (const x of allies) { const ev: BattleEvent = { type: 'temp_hp', targetId: x.id, amount: n, label: name }; events.push(ev); cur = applyEvents(cur, [ev]); }
+    }
+  }
+  const yz = p.yuzey as { yuzey: string; sure?: number } | undefined;
+  if (yakindaOn(state) && yz && area.hexes.length) {
+    const ev = surfaceEvent(cur, yz.yuzey as Parameters<typeof surfaceEvent>[1], area.hexes, a.id, a.side);
+    const ev2 = ev.type === 'zone_created' && yz.sure !== undefined ? { ...ev, zone: { ...ev.zone, until: state.round + yz.sure - 1 } } : ev;
+    events.push(ev2);
+    cur = applyEvents(cur, [ev2]);
+  }
+  const zemin = p.zemin as { sure: number | 'kalici'; kurtulmaZari?: { yetenek: Ability; zar: string }; zorluArazi?: boolean } | undefined;
   if (zemin && area.hexes.length) {
     const z = zemin.kurtulmaZari;
     const neg = !!z && z.zar.startsWith('-');
     const zone: SpellZone = { id: `${idBase}:zemin:${state.round}`, spellId: 'p113-zemin', name, casterId: a.id, side: a.side, dc, slotLevel: 0, hexes: area.hexes,
       ...(zemin.sure === 'kalici' ? {} : { until: state.round + zemin.sure - 1 }),
-      ...(z ? { p113: { saveDice: { ability: z.yetenek, die: z.zar.replace(/^[+-]/, ''), sign: neg ? -1 : 1 } } } : {}) };
+      ...(z ? { p113: { saveDice: { ability: z.yetenek, die: z.zar.replace(/^[+-]/, ''), sign: neg ? -1 : 1 } } } : {}),
+      // Görev YAKINDA-SIFIR (136 verisi): zemin zorlu arazi (satır içi kural).
+      ...(zemin.zorluArazi === true && yakindaOn(state) ? { spec: { difficult: 2, ground: true, icon: '◈' } as SpellZone['spec'] } : {}) };
     events.push({ type: 'zone_created', zone });
   }
   return events;
@@ -205,10 +307,13 @@ function zoneSyncEvents(state: BattleState): BattleEvent[] {
 
 // ------------------------------------------------------------------ her hasarda yarılama (Gölge Kayması)
 
-registerDamageReduceHook((target, applied, rng) => {
+registerDamageReduceHook((target, applied, rng, damageType) => {
   if (applied <= 0 || !canReact(target)) return null;
   for (const r of refs(target, (p) => p.tur === 'tepki' && p.olay === 'hasarAlinca' && p.etki === 'yariya')) {
     if (!canPay(target, r.p)) continue;
+    // YAKINDA-SIFIR Tur 4 (yalnız 136 verisi `turler` taşır): yalnız bu hasar türlerinde.
+    const turler = r.p.turler as string[] | undefined;
+    if (turler?.length && !(damageType && turler.includes(damageType))) continue;
     const opt = { id: `p113:${usedKey(r.feat.key, r.i)}`, name: nameOf(r) };
     const ans = askReaction(rng, { reactorId: target.id, trigger: 'damaged', info: { damage: applied, label: opt.name }, options: [opt], suggested: { option: opt.id } });
     if (ans?.option !== opt.id) continue;
@@ -299,6 +404,13 @@ registerSpellTargetHook((state, caster, targetIds, spellName, rng) => {
       if (sv.success) return { countered: false, events };
     }
     events.push(...slideAway(applyEvents(state, events), g, caster, flatNum(val(r.p, 'sonraKayFt'), g), rng));
+    // Görev YAKINDA-SIFIR Tur 5 (136+): emilen büyünün seviyesi depoya (Rod of Absorption).
+    const depo = r.p.depoyaEkle as { id?: string } | undefined;
+    const lvl = spells.find((s) => s.name === spellName)?.level ?? 0;
+    if (depo?.id && lvl > 0 && yakindaOn(state)) {
+      const key = resKey(g, depo.id);
+      events.push({ type: 'feature_used', actorId: g.id, feature: key, remaining: (g.resources[key] ?? 0) + lvl });
+    }
     return { countered: true, events };
   }
   return null;

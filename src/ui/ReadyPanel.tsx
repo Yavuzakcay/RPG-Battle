@@ -28,7 +28,7 @@ export const READY_DRAFT: ReadyDraft = { trigger: READY_TRIGGERS[0]?.id ?? 'eris
 
 /** Hazırlanabilen büyüler: bilinen, döküm süresi eylem (SRD), desteklenen. */
 export function readySpells(actor: Combatant) {
-  return spells.filter((s) => actor.spellNames.includes(s.name) && s.castingTime === 'action' && !s.mechanics.unsupported && !s.mechanics.offCombat);
+  return spells.filter((s) => actor.spellNames.includes(s.name) && s.castingTime === 'action' && !s.mechanics.offCombat);
 }
 
 /** Taslaktan komut (eksikse null). */

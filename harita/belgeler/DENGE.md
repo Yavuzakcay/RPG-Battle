@@ -2,7 +2,7 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
-## Not: DENGE-SIFIR (2026-12-12, kural sürümü 137) — ejderha boss satırları, aralık dışı satır kalmadı
+## Not: DENGE-SIFIR (2026-12-12, kural sürümü 138; dalda 137, birleştirmede TEMIZLIK-DND 137 aldı) — ejderha boss satırları, aralık dışı satır kalmadı
 
 Ölçüm: `npm run sim:boss -- 100 --boss <kimlik> --partiler k18-fighter,k18-wizard --kol hazırlıklı` (iki partinin ortalaması,
 tohum 1–100, Normal ve Kolay). Kayıt `data/boss-denge-olcum.json` (`npx vite-node src/sim/bossDengeKaydet.ts`), kilit
@@ -15,7 +15,7 @@ Kuyruk `npm run sim:kuyruk` (dosya izleme kapalı, çöken iş yeniden denenir).
 - **Hedefler (yorum, DECISIONS.md DENGE-SIFIR):** renkli Normal Yavru %70–80, Genç %65–70, Yetişkin %50–65, Kadim %30–50; taş
   Normal Yavru %65–70, Genç %50–65, Yetişkin %30–50, Kadim %20–30; Kolay hepsinde %70–85; sınırlar dahil; Normal'de her aile/hatta
   Yavru > Genç > Yetişkin > Kadim (Kolay'da sıra zorunlu değil).
-- **Kara:** yapay zekâ hatası (KARA-ARASTIR.md); 137'de düzeldi, bu yüzden bütün Yetişkin/Kadim renkli satırlar yeniden ayarlandı.
+- **Kara:** yapay zekâ hatası (KARA-ARASTIR.md); 138'de düzeldi, bu yüzden bütün Yetişkin/Kadim renkli satırlar yeniden ayarlandı.
 - **Kolay desteği** (`kolayDestek`, yalnız simülasyon): `geciciCan` savaş başı geçici HP, `kurtarmaAvantaji` kurtarma avantajı.
   Uyku/felç nefesli ailelerde (Pirinç, Gümüş) geçici HP etkisiz kaldı; Pirinç Yetişkin'de Kolay listesi küçüldü, Gümüş Kadim'de
   CON avantajı. Omegadrake'de kayıplar zaman aşımı (yer altına kaçış), çözüm Kolay haritası İskele.
@@ -84,6 +84,128 @@ Kuyruk `npm run sim:kuyruk` (dosya izleme kapalı, çöken iş yeniden denenir).
 | silver | Genç | Gümüş ejderha (Genç, SRD) | %64 (istisna) | %65–70 | %78 | k29-buzul-tapinak | 7 | 1× young-silver-dragon, 3× silver-dragon-wyrmling | liste 1× young-silver-dragon, 2× silver-dragon-wyrmling |
 | silver | Yetişkin | Gümüş ejderha (Yetişkin, SRD) | %57 | %50–65 | %70 | k29-buzul-tapinak | 13 | 1× adult-silver-dragon, 1× young-silver-dragon | destek {"geciciCan": 40} |
 | silver | Kadim | Gümüş ejderha (Kadim, SRD) | %31 | %30–50 | %76 | k29-buzul-tapinak | 20 | 1× ancient-silver-dragon | destek {"kurtarmaAvantaji": ["con"], "geciciCan": 400} |
+
+## Not: TEMIZLIK-DND C (2026-12-11, kural sürümü 137 değişmedi) — 35 yeni yaratığın dengesi
+
+Komut: `npx vite-node src/sim/yeniDengeRun.ts -- 100 [--id a,b] [--zorluk normal|kolay]` (tohum 1–100, iki taraf yapay zekâ).
+Satırlar `data/sim-yeni.json` (senaryo, parti, parti seviyesi, Normal ve boss için Kolay düşman listesi). Hedef: sıradan yaratık
+%60–80; boss Normal %45–65, Kolay %70–85. Ayar yalnız bu listelerle: adet, parti seviyesi ve gerekince senaryonun SRD
+eşlikçileri. `data/monsters.json`, `data/canavarlar-yeni.json` ve üretici (`scripts/yeni-canavarlar.mjs`) sayıları değişmedi.
+Arama kipleri (`--ara` adet, `--ince` parti seviyesi, `--liste` eşlikçili deneme) 24 tohumla öneri verir; tablodaki "Son"
+sütunu seçilen listenin 100 tohumlu ölçümüdür. Parti: seviye 1–5 `standart`, 7–20 `boss-hedef`.
+
+İlk ölçüm (eski tek kopya listeler, 100 tohum): 35 satırın 32'si hedefin üstündeydi (çoğu %96–100), Orc Hornblower aralıkta (%68),
+Koro-yi Nisyan altında (%6), Yâr-ı Kadim %84 ama 16 zaman aşımıyla geçersizdi: kılık (Old Friend) hedef sayımını bozuyordu;
+Aşama B'nin düzeltmesinden sonra ölçüldü (DECISIONS.md TEMIZLIK-DND B, "Aşama C ölçümünün yakaladığı düzeltme").
+
+Sonuç: 53 satırın (35 Normal + 18 Kolay) 48'i aralıkta, 5'i dışında.
+
+| Yaratık | Rol | Senaryo | Parti | Zorluk | Liste | İlk | Son (100) | Zaman aşımı | Tur | Hedef | Durum | Yapılan işlem |
+|---|---|---|---|---|---|---:|---:|---:|---:|---|---|---|
+| scarecrow | pusu | orman | standart 1 | Normal | scarecrow ×8 | 100% | 88% | 0 | 7.6 | %60–80 | aralık **üstü** | liste scarecrow ×2 → scarecrow ×8; senaryo orman-yolu-pusu → orman |
+| orc-hornblower | destek | orman-ork | standart 1 | Normal | orc-hornblower ×2 | 68% | 68% | 0 | 4.6 | %60–80 | aralıkta | — |
+| snatcher | kacak | orman-yolu-pusu | standart 3 | Normal | snatcher ×7 | 100% | 79% | 2 | 10.2 | %60–80 | aralıkta | liste snatcher ×2 → snatcher ×7 |
+| yeti | siradan | k29-buzul-kamp | standart 3 | Normal | yeti ×3 | 89% | 60% | 1 | 8.9 | %60–80 | aralıkta | liste yeti ×2 → yeti ×3 |
+| quill-pard | suru | k29-dag-karakol | standart 5 | Normal | quill-pard ×3, bandit ×5 | 93% | 67% | 0 | 6.9 | %60–80 | aralıkta | liste quill-pard ×3 → quill-pard ×3, bandit ×5 |
+| lake-horse | pusu | orman-heykel | standart 5 | Normal | lake-horse ×5 | 98% | 59% | 28 | 13.7 | %60–80 | aralık **altı** | liste lake-horse ×3 → lake-horse ×5 |
+| bone-serpent | pusu | derin-mezar | standart 5 | Normal | bone-serpent ×3, skeleton ×3 | 95% | 78% | 3 | 9.1 | %60–80 | aralıkta | liste bone-serpent ×2 → bone-serpent ×3, skeleton ×3 |
+| bukrek-yavrusu | pusu | col | standart 5 | Normal | bukrek-yavrusu ×4 | 100% | 69% | 0 | 8 | %60–80 | aralıkta | liste bukrek-yavrusu ×2 → bukrek-yavrusu ×4 |
+| ice-lurker | pusu | k29-buzul-acik | standart 5 | Normal | ice-lurker ×4, wolf ×2 | 100% | 69% | 0 | 8.3 | %60–80 | aralıkta | liste ice-lurker ×2 → ice-lurker ×4, wolf ×2 |
+| ash-reptile | suru | volkan | boss-hedef 7 | Normal | ash-reptile ×8 | 100% | 75% | 13 | 16.5 | %60–80 | aralıkta | liste ash-reptile ×2 → ash-reptile ×8 |
+| nazire | tekil | orman-yolu-pusu | boss-hedef 7 | Normal | nazire ×5 | 100% | 80% | 0 | 8.7 | %60–80 | aralıkta | liste nazire ×2 → nazire ×5 |
+| mora-company | boluk | k34-kale-onu | boss-hedef 7 | Normal | mora-company ×3 | 97% | 67% | 0 | 7.1 | %60–80 | aralıkta | liste mora-company ×2 → mora-company ×3 |
+| moss-giant | tekil | k29-batak-kamp | boss-hedef 8 | Normal | moss-giant ×4, giant-toad ×3 | 100% | 73% | 0 | 8.3 | %60–80 | aralıkta | liste moss-giant ×2 → moss-giant ×4, giant-toad ×3 |
+| yar-i-kadim | tekil | orman-oduncu | boss-hedef 9 | Normal | yar-i-kadim ×3, bandit-captain ×2 | 84% | 57% | 0 | 7.2 | %60–80 | aralık **altı** | liste yar-i-kadim ×2 → yar-i-kadim ×3, bandit-captain ×2 |
+| han-i-yagma | boss | k34-kasaba-han | boss-hedef 7 | Normal | han-i-yagma ×4 | 100% | 46% | 1 | 9.3 | %45–65 | aralıkta | liste han-i-yagma ×1 → han-i-yagma ×4 |
+| han-i-yagma | boss | k34-kasaba-han | boss-hedef 8 | Kolay | han-i-yagma ×4 | — | 85% | 0 | 7.9 | %70–85 | aralıkta | Kolay satırı eklendi |
+| drowned-crew | boluk | k29-col-gemi-enkazi | boss-hedef 9 | Normal | drowned-crew ×6 | 100% | 68% | 0 | 8.5 | %60–80 | aralıkta | liste drowned-crew ×2 → drowned-crew ×6 |
+| bone-keeper | boss | orman-kemik | boss-hedef 9 | Normal | bone-keeper ×2, ghoul ×3 | 99% | 66% | 0 | 7.2 | %45–65 | aralık **üstü** | liste bone-keeper ×1 → bone-keeper ×2, ghoul ×3; parti seviyesi 8 → 9 |
+| bone-keeper | boss | orman-kemik | boss-hedef 9 | Kolay | bone-keeper ×2 | — | 83% | 0 | 6.7 | %70–85 | aralıkta | Kolay satırı eklendi |
+| statue-golem | boss | k29-col-sutun-harabesi | boss-hedef 9 | Normal | statue-golem ×2 | 100% | 58% | 0 | 6.1 | %45–65 | aralıkta | liste statue-golem ×1 → statue-golem ×2; parti seviyesi 8 → 9 |
+| statue-golem | boss | k29-col-sutun-harabesi | boss-hedef 10 | Kolay | statue-golem ×2 | — | 83% | 0 | 5.7 | %70–85 | aralıkta | Kolay satırı eklendi |
+| mire-catfish | pusu | k29-batak-kamp | boss-hedef 10 | Normal | mire-catfish ×3, giant-frog ×2 | 94% | 78% | 0 | 8.7 | %60–80 | aralıkta | liste mire-catfish ×2 → mire-catfish ×3, giant-frog ×2 |
+| cursed-gladiator | boss | k29-dag-karakol | boss-hedef 10 | Normal | cursed-gladiator ×2 | 100% | 65% | 0 | 6.8 | %45–65 | aralıkta | liste cursed-gladiator ×1 → cursed-gladiator ×2; parti seviyesi 9 → 10 |
+| cursed-gladiator | boss | k29-dag-karakol | boss-hedef 11 | Kolay | cursed-gladiator ×2 | — | 85% | 0 | 6 | %70–85 | aralıkta | Kolay satırı eklendi |
+| cursed-king | boss | k29-col-sutun-harabesi | boss-hedef 10 | Normal | cursed-king ×2, minotaur-skeleton ×2 | 100% | 62% | 0 | 7.4 | %45–65 | aralıkta | liste cursed-king ×1 → cursed-king ×2, minotaur-skeleton ×2 |
+| cursed-king | boss | k29-col-sutun-harabesi | boss-hedef 10 | Kolay | cursed-king ×2 | — | 76% | 0 | 7.1 | %70–85 | aralıkta | Kolay satırı eklendi |
+| zulmet | boss | derin-mezar | boss-hedef 11 | Normal | zulmet ×2 | 100% | 57% | 0 | 4.4 | %45–65 | aralıkta | liste zulmet ×1 → zulmet ×2; parti seviyesi 10 → 11 |
+| zulmet | boss | derin-mezar | boss-hedef 12 | Kolay | zulmet ×2 | — | 73% | 1 | 4.9 | %70–85 | aralıkta | Kolay satırı eklendi |
+| hullworm | tekil | k29-col-gemi-enkazi | boss-hedef 11 | Normal | hullworm ×4 | 100% | 73% | 0 | 6.2 | %60–80 | aralıkta | liste hullworm ×2 → hullworm ×4; parti seviyesi 12 → 11 |
+| cursed-oathbreaker | boss | orman-yolu-pusu | boss-hedef 9 | Normal | cursed-oathbreaker ×2 | 100% | 61% | 0 | 7.4 | %45–65 | aralıkta | liste cursed-oathbreaker ×1 → cursed-oathbreaker ×2; parti seviyesi 10 → 9 |
+| cursed-oathbreaker | boss | orman-yolu-pusu | boss-hedef 10 | Kolay | cursed-oathbreaker ×2 | — | 87% | 0 | 6.5 | %70–85 | aralık **üstü** | Kolay satırı eklendi |
+| taht-i-yagma | boss | k34-kale-taht-salonu | boss-hedef 11 | Normal | taht-i-yagma ×2 | 99% | 56% | 0 | 4.6 | %45–65 | aralıkta | liste taht-i-yagma ×1 → taht-i-yagma ×2; parti seviyesi 10 → 11 |
+| taht-i-yagma | boss | k34-kale-taht-salonu | boss-hedef 13 | Kolay | taht-i-yagma ×2, knight ×3 | — | 82% | 0 | 4.3 | %70–85 | aralıkta | Kolay satırı eklendi |
+| leech-mother | boss | k29-batak-kamp | boss-hedef 8 | Normal | leech-mother ×2 | 100% | 46% | 7 | 11.4 | %45–65 | aralıkta | liste leech-mother ×1 → leech-mother ×2; parti seviyesi 10 → 8 |
+| leech-mother | boss | k29-batak-kamp | boss-hedef 9 | Kolay | leech-mother ×2, giant-toad ×2 | — | 79% | 4 | 8.6 | %70–85 | aralıkta | Kolay satırı eklendi |
+| cursed-executioner | boss | k34-beyaz-sehir-dis-kapi | boss-hedef 10 | Normal | cursed-executioner ×2, knight ×2 | 100% | 51% | 0 | 10.5 | %45–65 | aralıkta | liste cursed-executioner ×1 → cursed-executioner ×2, knight ×2; parti seviyesi 11 → 10 |
+| cursed-executioner | boss | k34-beyaz-sehir-dis-kapi | boss-hedef 10 | Kolay | cursed-executioner ×2 | — | 70% | 0 | 10.7 | %70–85 | aralıkta | Kolay satırı eklendi |
+| efsunbaga | boss | k29-buzul-kamp | boss-hedef 13 | Normal | efsunbaga ×3 | 100% | 61% | 1 | 8.4 | %45–65 | aralıkta | liste efsunbaga ×1 → efsunbaga ×3; parti seviyesi 11 → 13 |
+| efsunbaga | boss | k29-buzul-kamp | boss-hedef 15 | Kolay | efsunbaga ×3 | — | 85% | 1 | 8.1 | %70–85 | aralıkta | Kolay satırı eklendi |
+| horned-huntsman | boss | orman | boss-hedef 15 | Normal | horned-huntsman ×2 | 100% | 52% | 10 | 8.8 | %45–65 | aralıkta | liste horned-huntsman ×1 → horned-huntsman ×2; parti seviyesi 11 → 15 |
+| horned-huntsman | boss | orman | boss-hedef 17 | Kolay | horned-huntsman ×2, troll ×1 | — | 76% | 11 | 8.7 | %70–85 | aralıkta | Kolay satırı eklendi |
+| cursed-judge | boss | k34-beyaz-sehir-dis-kapi | boss-hedef 15 | Normal | cursed-judge ×2 | 96% | 56% | 0 | 6 | %45–65 | aralıkta | liste cursed-judge ×1 → cursed-judge ×2; parti seviyesi 12 → 15 |
+| cursed-judge | boss | k34-beyaz-sehir-dis-kapi | boss-hedef 17 | Kolay | cursed-judge ×2 | — | 71% | 0 | 5.6 | %70–85 | aralıkta | Kolay satırı eklendi |
+| maelstrom-maw | boss | k29-col-gemi-enkazi | boss-hedef 7 | Normal | maelstrom-maw ×3 | 100% | 50% | 6 | 17 | %45–65 | aralıkta | liste maelstrom-maw ×1 → maelstrom-maw ×3; parti seviyesi 12 → 7 |
+| maelstrom-maw | boss | k29-col-gemi-enkazi | boss-hedef 7 | Kolay | maelstrom-maw ×2, giant-scorpion ×2 | — | 75% | 0 | 13.7 | %70–85 | aralıkta | Kolay satırı eklendi |
+| walking-grove | boss | orman | boss-hedef 9 | Normal | walking-grove ×4 | 100% | 54% | 0 | 10.1 | %45–65 | aralıkta | liste walking-grove ×1 → walking-grove ×4; parti seviyesi 12 → 9 |
+| walking-grove | boss | orman | boss-hedef 10 | Kolay | walking-grove ×4 | — | 83% | 1 | 8.8 | %70–85 | aralıkta | Kolay satırı eklendi |
+| cursed-jailer | boss | k34-beyaz-sehir-dis-kapi | boss-hedef 12 | Normal | cursed-jailer ×3 | 100% | 58% | 0 | 9.6 | %45–65 | aralıkta | liste cursed-jailer ×1 → cursed-jailer ×3; parti seviyesi 13 → 12 |
+| cursed-jailer | boss | k34-beyaz-sehir-dis-kapi | boss-hedef 13 | Kolay | cursed-jailer ×3 | — | 81% | 0 | 8.6 | %70–85 | aralıkta | Kolay satırı eklendi |
+| koro-yi-nisyan | boss | k35-kasaba-lagim | boss-hedef 17 | Normal | koro-yi-nisyan ×1 | 6% | 59% | 0 | 9.4 | %45–65 | aralıkta | parti seviyesi 14 → 17 |
+| koro-yi-nisyan | boss | k35-kasaba-lagim | boss-hedef 18 | Kolay | koro-yi-nisyan ×1 | — | 70% | 1 | 10.1 | %70–85 | aralıkta | Kolay satırı eklendi |
+| gonca-i-bukrek | buyukBoss | col | boss-hedef 20 | Normal | gonca-i-bukrek ×1, bukrek-yavrusu ×6 | 91% | 64% | 0 | 4.2 | %45–65 | aralıkta | liste gonca-i-bukrek ×1 → gonca-i-bukrek ×1, bukrek-yavrusu ×6 |
+| gonca-i-bukrek | buyukBoss | col | boss-hedef 20 | Kolay | gonca-i-bukrek ×1, bukrek-yavrusu ×3 | — | 81% | 0 | 3.8 | %70–85 | aralıkta | Kolay satırı eklendi |
+
+Aralık dışı satırlar ve yapılan işlem:
+
+| Satır | Son | Hedef | Yapılan işlem / neden |
+|---|---:|---|---|
+| Scarecrow Normal | %88 | %60–80 | Adet ×2 → ×8 (yeterli değil; ×2–×8 arası %92–100). Senaryo `orman-yolu-pusu` (31×17) → `orman` (15×7): geniş haritada yapay zekâ çoğu turu yürümeye ve Dash'e harcıyordu. 3 savaşın komut dökümü: 88 yürüme, 59 Dash, 28 Terrifying Glare, 9 saldırı. Liste ile kapanmıyor → **kullanıcı kararı** (aşağıda). |
+| Lake Horse Normal | %59 | %60–80 | ×3 → ×5. 100 savaşın 28'i zaman aşımı: atlar derin suda batık (−5 ft) kalıyor, partinin ayakta kalan menzilli üyeleri uzak köşede bekliyor, iki taraf birbirine ulaşmıyor (yapay zekânın K73e "tehdit sürerken batık kal" kuralı). Zaman aşımı sayılmazsa parti %82 kazanıyor. Liste ile kapanmıyor → **kullanıcı kararı**. |
+| Yâr-ı Kadim Normal | %57 | %60–80 | ×3 %83, ×4 %41; ×3 + 1 Bandit Captain %84, ×3 + 2 Bandit Captain %57 (seçilen; ortaya en yakın). Tam adım kaba; 3 puan altında bırakıldı. |
+| Bone Keeper Normal | %66 | %45–65 | ×1 → ×2 + 3 Ghoul (×2 %83; ×2 + 2 Ghoul %67, ×2 + 1 Wight + 2 Ghoul %66; @8'de ×2 %29). 1 puan üstünde bırakıldı. |
+| Cursed Oathbreaker Kolay | %87 | %70–85 | @9 %61, @10 %87; ×2 + 1 Dire Wolf @10 %93 (tohum oynaklığı). 2 puan üstünde bırakıldı. |
+
+Kaba adımlar ve gözlemler:
+- **Tek boss ↔ çift boss:** boss-hedef partisi tek bossu neredeyse her zaman yeniyor (ilk ölçüm %91–100); ikinci kopya kazanmayı
+  çoğu satırda %40–60'a düşürüyor, üçüncü kopya %8–40'a. Bu yüzden boss satırlarının hepsi ×2 ya da ×3, ara değerler SRD eşlikçisiyle
+  (Cursed King ×1 + 2/4 Minotaur Skeleton %95/%92 ama ×2 + 2 Minotaur Skeleton @10 %62; Cursed Executioner ×1 + 2 Knight %99, ×2 + 2
+  Knight @10 %51). Tasarımdaki tek boss karşılaşması bu partiyle hedefe oturmuyor.
+- **17. seviye sıçraması:** Horned Huntsman ×2 @14/@15/@16 %43/%52/%50, @17 %96 (9. seviye büyüler); Kolay satırı ×2 + 1 Troll @17
+  (%76, 11 zaman aşımı: Troll yenilenmesi). ×2 + 2 Troll %52 (12 zaman aşımı), ×3 @17 %37.
+- **Maelstrom Maw:** hızı 5 ft, Gemi Enkazı'nda menzilli parti uzaktan bitiriyor; ×2 @7 (en alt boss-hedef seviyesi) %96, ×3 %67, ×4 %8.
+- **Ash Reptile:** aralıkta ama 13 zaman aşımı (volkan haritası, 16,5 tur ortalama).
+- **Walking Grove:** ateş zayıflığı alan ateş büyülerini belirleyici yapıyor: ×1 @12 %100, ×4 @12 %100, ×4 @10 %79, ×4 @9 %42.
+
+Living Inn / Living Throne mobilya hasarı (tur başı imzası; `map_effect` toplamı, 12 tohum; kalp/taht can havuzu Aşama B'deki gibi):
+
+| Satır | Parti kazanma | Tur | Mobilya hasarı (savaş / tur) | Partinin can kaybındaki payı | Parti en yüksek canına oranı |
+|---|---:|---:|---|---:|---:|
+| Han-ı Yağma ×1 @7 | %100 | 2,8 | 19,8 / 7,1 | %100 | %9 |
+| Han-ı Yağma ×4 @7 | %42 | 7,7 | 287,8 / 37,5 | %95 | %130 |
+| Taht-ı Yağma ×1 @11 | %100 | 2,6 | 94,8 / 36,7 | %74 | %25 |
+| Taht-ı Yağma ×2 @11 | %50 | 4,5 | 352,6 / 78,4 | %73 | %94 |
+
+Mobilya her iki yaratığın hasarının çoğunu veriyor; ısırık/dil saldırıları hızı 0 olan mekâna giren olmadığı için nadiren değiyor.
+Tek kopya 2,6–2,8 turda düşüyor: bütün can tek hedefte (kalp/taht), parti ona yükleniyor. Han'ın mobilya zarı Taht'ınkinin
+yaklaşık beşte biri. → **kullanıcı kararı** (aşağıda).
+
+Kullanıcı kararı bekleyenler (veri ya da yapay zekâ değişikliği; bu görevde yapılmadı):
+1. **Han-ı Yağma mobilya zarı:** üreticide yaklaşık ×4–5 (Taht'ın düzeyine); ya da tek kopyalı karşılaşma tasarımından vazgeçmek.
+   Değişiklik sürümlü katman ister (yeniImza veriyi çalışma anında okuyor; eski kayıt/replay aynı kalmalı).
+2. **Scarecrow Terrifying Glare:** her turun eylemi yerine Recharge ya da bonus eylem (üreticide); ya da daha büyük adet.
+3. **Lake Horse / su altı:** yapay zekâ (K73e) batık kalmayı, ulaşılabilir rakip yokken sonlandırmalı (sürümlü YZ değişikliği; bütün
+   yüzücü canavarları etkiler).
+4. **Tek boss karşılaşmaları:** boss satırları bu partiyle ×2–×3 kopya ya da eşlikçi istiyor; tek boss isteniyorsa yaratık değerleri
+   (can/hasar) üreticide yükseltilmeli.
+5. **Walking Grove ateş zayıflığı:** dirence çevirmek ya da bırakmak (ateş büyüsü taşıyan partide çok kolay).
+
+## Not: ARIF-BUILD (2026-12-11, kural sürümü 136, değişmedi): Arif Hitabet bölünmeleri
+
+Arif ve boss-hedef partisinin üç üyesi (bh-bor, bh-tavi, bh-mira) 11. ve 20. seviyede, 4 senaryoda 100 tohumla ölçüldü. Altı
+bölünme, 4800 savaş. Kazanma: 11. seviyede %87–94, 20. seviyede %71–86. Mağara 20 bütün bölünmelerde aralık altında (%31–68);
+Lich ve Mummy Lord, Forest Gnome'un ateş kurtarma dezavantajı. Tablo ve yöntem `harita/belgeler/ARIF-BUILD.md`.
+Düşman listeleri değiştirilmedi.
 
 ## Not: RENKLI-KADIM-DENGE-2 (2026-12-10, kural sürümü değişmedi) — renkli ejderha boss satırları, ikinci tur önce/sonra
 

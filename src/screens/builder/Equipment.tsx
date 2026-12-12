@@ -13,10 +13,11 @@ import { useState } from 'react';
 import { armor, obtainable, weapons, items } from '../../data';
 import { masteryDescription, propertyDescription, weaponPropertyKeys } from '../../ui/descriptions';
 import { carryLoad, type CarryLoad, type CarryRule } from '../../rules/carry';
-import { MAX_ATTUNED, armorProficient, type CharacterSheet } from '../../rules/stats';
-import { masteryOptions, masteryRight, masteryText, masteryWorks, weaponMasteryId, weaponProficient } from '../../rules/mastery';
+import { MAX_ATTUNED, armorProficient, attunementCount, type CharacterSheet } from '../../rules/stats';
+import { masteryOptions, masteryRight, masteryText, weaponMasteryId, weaponProficient } from '../../rules/mastery';
 import { offHandOptionProblem, offHandProblem } from '../../rules/hands';
 import { bindableItem, eligibleWeaponsOf } from '../../rules/itemBinding';
+import { framedStone, isFrame, isSlotItem, muhurSlot, MUHUR_YUVALARI, slotAllowsBind, type MuhurYuva } from '../../rules/sigilSlot';
 import { getClass } from '../../data';
 import { ITEM_KINDS, ITEM_TIERS, itemKind, itemTier, type ItemKind, type ItemTier } from '../../rules/itemCategory';
 import { armorDetail, armorSummary, itemDetail, itemSummary, weaponDetail } from '../../ui/equipmentText';
@@ -48,7 +49,7 @@ function weaponTip(w: (typeof weapons)[number]): string {
   const mid = weaponMasteryId(w.id);
   const mText = mid ? masteryText(mid) : undefined;
   const props = weaponPropertyKeys(w).map((k) => `${W.propName[k] ?? k}: ${propertyDescription(k, getLang())}`);
-  const mastery = mid && mText ? [`${mText.name}: ${masteryDescription(mid, getLang())}${!masteryWorks(mid) ? ` (${W.soonTag})` : ''}`] : [];
+  const mastery = mid && mText ? [`${mText.name}: ${masteryDescription(mid, getLang())}`] : [];
   return [weaponDetail(w), ...props, ...mastery].filter(Boolean).join('\n');
 }
 
@@ -96,7 +97,7 @@ export function EquipmentStep({ sheet: s, set, carryRule }: { sheet: CharacterSh
     ...(s.offHand && ((!on && w.name === s.offHand) || (on && w.twoHanded && !w.ranged)) ? { offHand: undefined } : {}),
   });
 
-  const attuned = s.itemNames.filter((n) => items.find((i) => i.name === n)?.attunement).length;
+  const attuned = attunementCount(s.itemNames);
   const attuneFull = attuned >= MAX_ATTUNED;
   const chosenItems = s.itemNames.map((n) => items.find((i) => i.name === n)).filter((i): i is (typeof items)[number] => !!i);
   const [itemQ, setItemQ] = useState('');
@@ -231,7 +232,30 @@ export function EquipmentStep({ sheet: s, set, carryRule }: { sheet: CharacterSh
               <li key={it.name} className="eq-row on">
                 <span className="eq-main"><b>{it.name}<GlyphBadges list={itemGlyphs(it)} /></b><small>{itemSumNode(it)}</small>{lb(it.weight, it.weightApprox)}
                   {/* Görev KARAR104 (A10): silah eşyasının bağlı silahı; varsayılan ana silah (ilk uygun), oyuncu isterse seçer. */}
-                  {bindableItem(it.name) && ((): JSX.Element => {
+                  {/* Görev YAKINDA-SIFIR Tur 5: Mühür Taşı / kalıcı efsunun yuvası (yoksa tılsım). */}
+                  {isSlotItem(it.name) && <label className="bound-weapon sigil-slot"><small>{W.sigilSlot}</small>
+                    <select value={muhurSlot(s, it.name) ?? 'tilsim'} onChange={(e: { target: { value: string } }) => {
+                      const { [it.name]: _old, ...rest } = s.muhurYuva ?? {};
+                      const v = e.target.value as MuhurYuva;
+                      set({ muhurYuva: v === 'tilsim' ? rest : { ...rest, [it.name]: v } });
+                    }}>
+                      {MUHUR_YUVALARI.map((y) => <option key={y} value={y}>{W.sigilSlots[y]}</option>)}
+                    </select></label>}
+                  {/* Tur 5: mühür çerçevesinin geçirildiği taş (yuvası o taşınki). */}
+                  {isFrame(it.name) && ((): JSX.Element => {
+                    const stones = s.itemNames.filter((n) => items.find((x) => x.name === n)?.muhur === 'tas');
+                    if (!stones.length) return <small className="error">{W.frameNone}</small>;
+                    const cur = framedStone(s, it.name);
+                    return <label className="bound-weapon sigil-frame"><small>{W.frameStone}</small>
+                      <select value={s.muhurCerceve?.[it.name] && stones.includes(s.muhurCerceve[it.name] as string) ? s.muhurCerceve[it.name] : ''} onChange={(e: { target: { value: string } }) => {
+                        const { [it.name]: _old, ...rest } = s.muhurCerceve ?? {};
+                        set({ muhurCerceve: e.target.value ? { ...rest, [it.name]: e.target.value } : rest });
+                      }}>
+                        <option value="">{W.frameFirst(stones[0] as string)}</option>
+                        {stones.slice(1).map((n) => <option key={n} value={n}>{n}</option>)}
+                      </select>{cur && <small className="mute"> · {W.sigilSlots[muhurSlot(s, cur) ?? 'tilsim']}</small>}</label>;
+                  })()}
+                  {bindableItem(it.name) && slotAllowsBind(s, it.name) && ((): JSX.Element => {
                     const ok = eligibleWeaponsOf(s, it.name);
                     if (!ok.length) return <small className="error">{W.boundNone}</small>;
                     const pick = s.silahBagi?.[it.name] && ok.includes(s.silahBagi[it.name] as string) ? s.silahBagi[it.name] as string : '';
@@ -274,7 +298,8 @@ export function EquipmentStep({ sheet: s, set, carryRule }: { sheet: CharacterSh
                 <Fold key={k} title={W.itemKinds[k]} summary={W.itemGroupCount(list.length, all.length)} open={filtered} className="item-group">
                   <div className="chips equip-chips">
                     {list.map((it) => {
-                      const locked = !!it.attunement && attuneFull;
+                      // Tur 5: aynı uyum grubundan biri zaten seçiliyse (ikizler) yeni yuva gerekmez.
+                      const locked = !!it.attunement && attuneFull && !(it.uyumGrubu && s.itemNames.some((n) => items.find((x) => x.name === n)?.uyumGrubu === it.uyumGrubu));
                       return (
                         <label key={it.name} className={`chip equip tier-${itemTier(it)}`} title={locked ? W.attuneFull(MAX_ATTUNED) : itemDetail(it)}>
                           {/* Görev K4: uyum (attunement) sınırı: dördüncü uyumlu eşya seçilemez; nedeni ipucunda ve listenin üstünde. */}

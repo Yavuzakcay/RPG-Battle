@@ -180,6 +180,12 @@ function riderYaz(im, ekZar, T, vurus) {
     out.grapple = { escapeDc: T.dc, restrained: !!r.grapple.restrained, ...(r.grapple.maxSize ? { maxSize: r.grapple.maxSize } : {}) };
     text.push(`The target has the Grappled condition (escape DC ${T.dc})${r.grapple.restrained ? ' and the Restrained condition while grappled' : ''}`);
   }
+  // YAKINDA-SIFIR Tur 7 (136+): Prone hedefe ek hasar (Hooves on the Fallen; `when: targetProne`, 135 ve altında koşul tutmaz).
+  if (r.yerde) {
+    const n = Math.max(1, Math.round((vurus * r.yerde.extraFrac) / 4.5));
+    out.conditional = [{ dice: `${n}d8`, type: 'bludgeoning', when: 'targetProne' }];
+    text.push(`If the target is Prone, +${n}d8 Bludgeoning`);
+  }
   if (r.charge) {
     const n = Math.max(1, Math.round((vurus * r.charge.extraFrac) / 4.5));
     out.charge = { feet: r.charge.feet, extra: [{ dice: `${n}d8`, type: 'bludgeoning' }], ...(r.charge.prone ? { prone: true } : {}), ...(r.charge.save ? { save: { ability: r.charge.save, dc: T.dc } } : {}) };
@@ -193,6 +199,21 @@ function a2Yaz(e, T) {
   if (!e.swallow) return e;
   const { diceFrac, ...sw } = e.swallow;
   return { ...e, swallow: { dice: `${Math.max(2, Math.round((T.tur * diceFrac) / 3.5))}d6`, escapeDc: T.dc, ...sw } };
+}
+
+/**
+ * Katalog güç kaydı (109+): imzanın `guc` alanı + Tur 7 (136+) özel kuralları `mek` → `ozel.yeni` ve Bölük (`boluk`): faz 2'de
+ * Multiattack tekrarı yarıya (`faz2.tekrar`; vuruş sayısı yarıya, ana saldırıya fazlası).
+ */
+function gucYaz(I, coklu, n) {
+  let g = I.guc ? { ...I.guc } : undefined;
+  if (I.mek) g = { ...(g ?? {}), ozel: { ...(g?.ozel ?? {}), yeni: I.mek } };
+  if (I.boluk && coklu.length) {
+    const n2 = Math.max(1, Math.ceil(n / 2));
+    const t2 = coklu.length === 1 ? [n2] : [Math.ceil(n2 / 2), Math.floor(n2 / 2)];
+    g = { ...(g ?? {}), faz2: { ...(g?.faz2 ?? {}), tekrar: Object.fromEntries(coklu.map((a, i) => [a.name, t2[i] ?? 0])) } };
+  }
+  return g;
 }
 
 /** Bir yaratığın kaydı ve Dungeondex özellikleri. */
@@ -278,11 +299,11 @@ function kayit(y) {
       const d = x.atk.damageDice;
       return [f[0], f[1], `${f[2]} Kurtarma DC ${x.atk.save.dc}${d ? `; hasar ${spaced(d)}` : ''}.`, `${f[3]} Save DC ${x.atk.save.dc}${d ? `; damage ${avg(d)} (${d})` : ''}.`, ...f.slice(4)];
     }),
+    // Görev YAKINDA-SIFIR Tur 7: eskiden "planlı" duran imza özel kuralları (136+, `src/battle/yeniImza.ts`).
+    ...(I.calisanEk ?? []),
     ...(boss && !I.efsanevi ? [['legendary', efsAtk.name, `Bir ${efsAtk.name} saldırısı yapar.`, `The ${y.en} makes one ${efsAtk.name} attack.`]] : []),
     ...(boss && I.efsanevi ? I.efsanevi.filter((e) => e.kind === 'strike' && !(I.calisan ?? []).some((f) => f[0] === 'legendary' && f[1] === e.en))
       .map((e) => ['legendary', e.en, `Bir ${e.attack} saldırısı yapar.`, `The ${y.en} makes one ${e.attack} attack.`]) : []),
-    // Planlı parçalar: Dungeondex'te "(planlı)"; savaşta yok, yaratık taban saldırılarıyla dövüşür.
-    ...(I.planli ?? []).map(([ad, tr, en]) => ['trait', `${ad} (planlı)`, `Planlı: ${tr}`, `Planned: ${en}`, `planli-${slug(ad)}`]),
   ];
   const traits = features.filter((f) => f[0] === 'trait').map((f) => f[1]);
   const kazma = y.hiz?.kazma;
@@ -300,7 +321,8 @@ function kayit(y) {
       traits: [traits.join(', '), multi ? `Multiattack: ${cokluMetin('en')}` : ''].filter(Boolean).join('. '),
       ...(I.direnc ? { resistances: I.direnc } : {}), ...(I.bagisik ? { immunities: I.bagisik } : {}), ...(I.zayif ? { vulnerabilities: I.zayif } : {}),
       ...(I.pack ? { packTactics: true } : {}),
-      ...(I.faz2 ? { faz2: I.faz2 } : {}),
+      ...(I.faz2 ? { faz2: I.faz2 } : I.boluk ? { faz2: { surum: 136, not: I.boluk } } : {}),
+      ...(I.ozel ? { ozel: I.ozel } : {}),
       ...(Object.keys(riders).length ? { riders } : {}),
       // `unsupported`: srdK19 canavar özelliği ayrıştırıcısının okuduğu iz satırları (durum bağışıklığı, duyular, Magic Resistance) + planlılar.
       unsupported: [
@@ -309,14 +331,14 @@ function kayit(y) {
         ...(I.durum?.length ? [`Durum bağışıklığı: ${I.durum.join(', ')}`] : []),
         ...Object.entries(I.duyu ?? {}).map(([k, v]) => `Duyu: ${k[0].toUpperCase()}${k.slice(1)} ${v} ft`),
         ...(I.iz ?? []),
-        ...(I.planli ?? []).map(([ad, , , neden]) => `Planlı: ${ad} — ${neden}`),
       ],
       creatureType: y.tur, kaynak: KAYNAK, imza: 'var',
     },
     dex: { type: y.tur, conditionImmunities: I.durum ?? [], ...(kazma ? { kazma } : {}) },
     features,
-    imzaOzet: { calisan: [...(I.calisan ?? []).map((f) => f[1])], planli: (I.planli ?? []).map((p) => ({ ad: p[0], neden: p[3] })) },
-    a2, yetenek: I.yetenek, guc: I.guc, tepki: I.tepki,
+    imzaOzet: { calisan: [...(I.calisan ?? []), ...(I.calisanEk ?? [])].map((f) => f[1]) },
+    ...(I.kismi ? { kismi: I.kismi } : {}),
+    a2, yetenek: I.yetenek, guc: gucYaz(I, attacks.filter((a) => a.repeat > 0), n), tepki: I.tepki,
     ...(boss ? { efsanevi: { uses: 3, srd: I.efsanevi ? 'ANLATI-VE-MEKANIK (harita/belgeler/YENI-YARATIK-MEKANIK.md): 3 hak, imza eylemleri' : 'KESIM-VE-EKLEME (taban; harita/belgeler/YENI-CANAVARLAR-TASARIM.md §2): 3 hak, ana yakın dövüş saldırısını yineleyen tek eylem',
       actions: I.efsanevi ?? [{ id: slug(efsAtk.name), tr: efsTr, en: efsAtk.name, kind: 'strike', attack: efsAtk.name }] } } : {}),
   };
@@ -349,7 +371,7 @@ for (const d of DEFS) {
 const giris = Object.fromEntries(Object.entries(GORSEL.giris ?? {}).filter(([id, v]) => ids.has(id) && fs.existsSync(P(`public/${v.dosya}`))).map(([id, v]) => [id, v.dosya]));
 
 const MONSTER_KEYS = ['id', 'name', 'size', 'ac', 'hp', 'speed', 'fly', 'swim', 'avatar', 'jetonOlcek', 'abilities', 'saves', 'skills', 'darkvision', 'cr', 'multiattack',
-  'packTactics', 'faz2', 'attacks', 'traits', 'resistances', 'immunities', 'vulnerabilities', 'unsupported', 'creatureType', 'kaynak', 'riders', 'imza'];
+  'packTactics', 'faz2', 'ozel', 'attacks', 'traits', 'resistances', 'immunities', 'vulnerabilities', 'unsupported', 'creatureType', 'kaynak', 'riders', 'imza'];
 const pick = (o, keys) => Object.fromEntries(keys.filter((k) => o[k] !== undefined).map((k) => [k, o[k]]));
 
 const out = {
@@ -364,6 +386,8 @@ const out = {
   // ANLATI-VE-MEKANIK 6: anlatı metni (Dungeondex kartının açıklaması; tek kaynak scripts/lib/yeni-anlati.mjs).
   anlati: Object.fromEntries(DEFS.map((d) => [d.y.id, ANLATI[d.y.id]])),
   taban: Object.fromEntries(DEFS.map((d) => [d.y.id, { cr: d.y.cr, rol: d.y.rol, ...d.T, turGercek: d.turHasar, ...(d.lr ? { lr: d.lr } : {}) }])),
+  // YAKINDA-SIFIR Tur 7: yaklaşık uygulanan imza özellikleri (özellik adı → neden; `src/data/gostermelik.ts` envanterde `kismi`).
+  kismi: Object.fromEntries(DEFS.filter((d) => d.kismi).map((d) => [d.y.id, d.kismi])),
 };
 fs.writeFileSync(P('data/canavarlar-yeni.json'), `${JSON.stringify(out, null, 1)}\n`);
 aciklamaYaz(DEFS.map((d) => ({ id: d.y.id, features: d.features })), ours);

@@ -9,6 +9,9 @@ import { zoneTurnEvents } from './zones';
 import { pushOutcome } from './forced';
 import { lineOfFire } from './cover';
 import { chooseCommand } from './ai';
+import { execute } from './index';
+import { contextFor } from '../ui/session';
+import { seededRng } from '../rules/dice';
 import { mk } from './fixtures';
 import { createMapBattle } from '../app/setup';
 import { footprint } from '../rules/footprint';
@@ -94,7 +97,15 @@ describe('K43 çok altıgen', () => {
     const s = arena('L', big, start);
     const sword = { label: 'Longsword', attackBonus: 4, damage: '1d8+2', damageType: 'slashing', ranged: false, spell: false, tag: 'longsword', weaponId: 'longsword', weaponDamage: '1d8', abilityMod: 2 };
     const st = { ...s, combatants: { ...s.combatants, A: { ...s.combatants.A!, weaponOptions: [sword] } } } as BattleState;
-    const cmd = chooseCommand(st);
+    // YZ-STRATEJI / K59 sonrası yapay zekâ vurmadan önce gövdenin çevresinde daha iyi yere kayabilir (erişimden çıkmadan);
+    // sınanan hedef seçimi: ilk saldırı büyük düşmana (O). Hareketler uygulanır, ilk hareket dışı komut saldırı olmalı.
+    let cur = st;
+    let cmd = chooseCommand(cur);
+    for (let i = 0; i < 6 && cmd.type === 'move'; i++) {
+      const r = execute(cur, cmd, contextFor(cur, 'A'), seededRng(1));
+      if (!r.ok) throw new Error(r.error);
+      cur = r.state; cmd = chooseCommand(cur);
+    }
     expect(cmd.type).toBe('attack');
     if (cmd.type === 'attack') expect(cmd.targetId).toBe('O');
   });

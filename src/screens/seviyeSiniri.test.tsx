@@ -42,12 +42,14 @@ describe('seviye sınırı 20, anahtarsız', () => {
     setAlignmentEnabled(true);
     expect(JSON.parse(localStorage.getItem('rpg-battle-deneysel') ?? '{}')).toEqual({ hizalanma: true });
   });
-  it('6+ "deneysel" uyarısı veriden görünür (anahtarsız)', () => {
+  // YAKINDA-SIFIR: "deneysel" uyarısı veriden (çalışmayan özellik); oyunun kendi alt sınıflarında çalışmayan özellik kalmadı
+  // (Cuggul Korucusu eskiden 6+), uyarı yalnız içe aktarılan paketlerde görünür.
+  it('"deneysel" uyarısı veriden; çalışmayan özelliği kalmayan alt sınıfta görünmez (anahtarsız)', () => {
     const c0 = at(12);
     const c = { ...c0, sheet: { ...c0.sheet, classId: 'ranger', subclassId: 'imza_ciftci' } };
     const from = experimentalFrom('ranger', 'imza_ciftci');
-    expect(from).toBe(6);
-    expect(renderToStaticMarkup(createElement(Builder, { initial: c, onSave: () => {}, onCancel: () => {} }))).toContain(`${from}+ seviye deneysel`);
+    expect(from).toBeGreaterThan(20);
+    expect(renderToStaticMarkup(createElement(Builder, { initial: c, onSave: () => {}, onCancel: () => {} }))).not.toContain('seviye deneysel');
   });
   it('ustSeviye anahtarlı eski Serüven kaydı yüklenir ve 20\'ye dek seviye atlar', () => {
     const party = partyAt(5).map((sh, i) => ({ id: `p${i + 1}`, name: sh.name, sheet: sh }));

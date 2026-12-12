@@ -350,10 +350,10 @@
       "tr": "Ağın Sezgisi",
       "en": "Web Sense"
      },
-     "status": "kismi",
+     "status": "calisir",
      "description": {
-      "tr": "30 ft titreşim algısı (Tremorsense): yere değen yaratıkları mantar ağı üzerinden sezersin; yer altındakileri de hedef alabilirsin.",
-      "en": "30 ft Tremorsense: you sense creatures touching the ground through the fungal web and can target burrowed ones."
+      "tr": "30 ft titreşim algısı (Tremorsense): yere değen yaratıkları mantar ağı üzerinden sezersin; yer altındakileri hedef alabilir, ikiniz de yere değerken gizlenmiş yaratığın yerini bilirsin.",
+      "en": "30 ft Tremorsense: you sense creatures touching the ground through the fungal web; you can target burrowed ones and know where a hidden creature is while you both touch the ground."
      }
     },
     {
@@ -3521,7 +3521,7 @@
      "tremorsense": 30
     }
    },
-   "not": "Savaşçının duyularına 30 ft Tremorsense (yer altındakini hedefleme, yapay zekâ); gizlenmişi sezmesi yok (zemine bağlı duyu koşulu ertelendi).",
+   "not": "Savaşçının duyularına 30 ft Tremorsense (yer altındakini hedefleme, yapay zekâ); Görev TEMIZLIK-DND (137+): ikisi de yere değerken gizlenmişin yerini bilir (src/battle/imza122.ts webSenseKnows).",
    "surumMin": 122
   },
   {
