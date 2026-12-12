@@ -365,8 +365,8 @@ function Drawer(props: { c: Combatant; state: BattleState; onClose: () => void; 
         const g = gemLineOf(props.state, c);
         if (!g) return null;
         const G = D.gemImza;
-        const text = g.hat === 'omegaSig' ? G.omegaSig : g.hat === 'omegaDerin' ? G.omegaDerin(g.ft, g.zorunlu, g.tekTur) : g.hat === 'sigma' ? G.sigma(g.pct, g.gizli, g.prizma)
-          : g.hat === 'delta' ? G.delta(g.ft, g.yariFt, g.zar, g.dc) : G.gamma(g.shield, g.aura, g.recharge);
+        const text = g.hat === 'omegaSig' ? G.omegaSig : g.hat === 'omegaDerin' ? G.omegaDerin(g.ft, g.zorunlu, g.tekTur, g.tutar) : g.hat === 'sigma' ? G.sigma(g.pct, g.gizli, g.prizma)
+          : g.hat === 'delta' ? G.delta(g.ft, g.yariFt, g.zar, g.dc) : g.hat === 'alfa' ? G.alfa(g.ft, g.zar, g.dc, g.itmeFt, g.recharge, g.dalis) : G.gamma(g.shield, g.aura, g.recharge);
         return <p className="boss-defense">💎 {text}</p>;
       })()}
       {fxRows.length > 0 && (

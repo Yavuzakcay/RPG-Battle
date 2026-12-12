@@ -571,7 +571,7 @@ function imzaFeatures(hat, i, id, dc) {
         ? [' Yer altında art arda en çok bir tur kalır: kazdığı turdan sonraki turunun sonunda yüzeye çıkar ve o tur yeniden kazamaz.', ' It stays underground for at most one turn in a row: it surfaces at the end of the turn after it dug and can\'t dig again that turn.']
         : ['', ''];
       const zor = s.zorunlu
-        ? [' Bunun dışında turunu yüzeyde bitirirse kendiliğinden yeniden kazar (yutacağı rakibi tutarken kazmaz).', ' Otherwise, if it ends its turn on the surface it burrows again on its own (not while holding a creature it can swallow).']
+        ? [' Bunun dışında turunu yüzeyde bitirirse kendiliğinden yeniden kazar.', ' Otherwise, if it ends its turn on the surface it burrows again on its own.']
         : ['', ''];
       out.push(['bonus', 'Burrow In', `Yer altına iner (kazma ${s.kazmaFt} ft): hedeflenemez, yer üstündeki alanlar ve nefesler ona işlemez, kendisi de saldıramaz; kazma hızıyla yüzeye çıkar.${tek[0]}${zor[0]} Tremorsense ${t} ft.`,
         `It burrows underground (burrow ${s.kazmaFt} ft): it can't be targeted, surface areas and breath don't affect it, and it can't attack; it surfaces at its burrow speed.${tek[1]}${zor[1]} Tremorsense ${t} ft.`]);
@@ -579,11 +579,12 @@ function imzaFeatures(hat, i, id, dc) {
       out.push(['bonus', 'Burrow In', `Toprağa gömülür: sonraki kendi turunun başına dek bütün hasara dirençlidir (yarı hasar), hedeflenebilir. Tremorsense ${t} ft.`,
         `It sinks into the ground: until the start of its next turn it has Resistance to all damage and can still be targeted. Tremorsense ${t} ft.`]);
     }
-    const boy = GEM2.yut.boyut[i], zar = GEM2.yut.zar[i];
+    // Görev OMEGA-YUTMA (141): tek Bite'ta yutma (`data/gem-tam2.json` `yut.s141`).
+    const boy = GEM2.yut.s141.boyut[i], zar = GEM2.yut.zar[i];
     if (boy && zar) {
       const pct = Math.round(GEM2.yut.kusmaOran * 100);
-      out.push(['trait', 'Swallow', `Bite isabetinde hedefi yakalar (kaçış DC ${dc}). Zaten yakaladığı ${TR_BOYUT[boy]} ya da daha küçük hedefe Bite isabet ederse onu yutar: yutulan Blinded ve Restrained olur, dışarıdan hedeflenemez ve Omega'nın her turunun başında ${zar} necrotic hasar alır. Omega bir turda azami canının %${pct}'i kadar hasar alırsa DC 15 CON kurtarma zarı atar; kaybederse yutulanı kusar.`,
-        `A Bite hit grapples the target (escape DC ${dc}). If its Bite hits a ${TR_BOYUT[boy]} or smaller creature it is already grappling, it swallows that creature: the swallowed creature has the Blinded and Restrained conditions, can't be targeted from outside, and takes ${zar} Necrotic damage at the start of each of Omega's turns. If Omega takes damage equal to ${pct}% of its Hit Point maximum in a single turn, it makes a DC 15 Constitution saving throw; on a failure it regurgitates the creature.`]);
+      out.push(['trait', 'Swallow', `Bite ${TR_BOYUT[boy]} ya da daha küçük bir hedefe isabet ederse hedef DC ${dc} DEX kurtarma zarı atar; kaybederse yutulur (Omega bir seferde tek yaratık yutar). Yutulan Blinded ve Restrained olur, dışarıdan hedeflenemez, Omega'nın her turunun başında ${zar} necrotic hasar alır ve kendi her turunun sonunda DC ${dc} STR kurtarma zarı atar; kazanırsa dışarı çıkar. Omega bir turda azami canının %${pct}'i kadar hasar alırsa DC 15 CON kurtarma zarı atar; kaybederse yutulanı kusar.`,
+        `If its Bite hits a ${TR_BOYUT[boy]} or smaller creature, the target makes a DC ${dc} Dexterity saving throw; on a failure it is swallowed (Omega can have only one creature swallowed at a time). The swallowed creature has the Blinded and Restrained conditions, can't be targeted from outside, takes ${zar} Necrotic damage at the start of each of Omega's turns, and makes a DC ${dc} Strength saving throw at the end of each of its own turns, escaping on a success. If Omega takes damage equal to ${pct}% of its Hit Point maximum in a single turn, it makes a DC 15 Constitution saving throw; on a failure it regurgitates the creature.`]);
     }
   }
   if (hat === 'sigma' && s) {

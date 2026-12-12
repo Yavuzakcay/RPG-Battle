@@ -19,7 +19,7 @@ interface Veri {
   ortu: { yaricapFt: number[]; algiCeza: number; baris: string[] };
   prizma: { oran: number[]; baris: string[] };
   dalga: { yaricapFt: number[]; itmeFt: number[]; pay: number; recharge: number; suTur: number };
-  yut: { boyut: Array<string | null>; zar: Array<string | null>; kusmaOran: number };
+  yut: { boyut: Array<string | null>; zar: Array<string | null>; kusmaOran: number; s141: { boyut: Array<string | null>; kurtarma: 'dex'; kacis: 'str' } };
   yoldas: Record<GemHat5, Record<string, unknown>>;
   kilit: { dusenMenzilFt: number };
 }
