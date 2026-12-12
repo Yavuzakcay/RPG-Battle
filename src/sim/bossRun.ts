@@ -30,7 +30,10 @@ if (opt('--kural-surumu')) (await import('../battle/create')).setDefaultRuleVers
 // DENGE-SIFIR: `--gem` aday kolları (yalnız bu sürecin bellekteki katmanı; paralel ölçümler birbirinin verisini bozmasın).
 if (opt('--gem')) {
   const { GEM3 } = await import('../battle/gemTam3Core');
-  GEM3.s138 = { ...GEM3.s138, ...(JSON.parse(opt('--gem') as string) as NonNullable<typeof GEM3.s138>) };
+  const aday = JSON.parse(opt('--gem') as string) as NonNullable<typeof GEM3.s138>;
+  // GEM-IMZA-DOGRULA: 140+ savaşta `s140` de üstte; aday ikisine de yazılır (en üstte kalsın).
+  GEM3.s138 = { ...GEM3.s138, ...aday };
+  GEM3.s140 = { ...GEM3.s140, ...aday };
 }
 // RENKLI-KADIM-DENGE-2: `kolaySenaryo` / `kolaySeviye` Kolay ölçümünün haritası ve parti seviyesi (yoksa satırınki).
 type Boss = { id: string; ad: string; senaryo: string; seviye: number; normal: Record<string, number>; kolay: Record<string, number>; element?: string; cizgi?: string; kolaySenaryo?: string; kolaySeviye?: number; kolayDestek?: PartySupport; binici?: string };
