@@ -6,7 +6,13 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
 - **Kural sürümü 138** (`src/battle/dengeSifirSurum.ts` `DENGE_SIFIR_VERSION`, `dengeSifirOn`): bu görevin bütün sürümlü davranışı bu
   tek sabitle; 137 ve altı kayıt/replay aynen. Dalda 137 idi; birleştirmede 137 TEMIZLIK-DND'nin oldu, DENGE-SIFIR 138'e taşındı
-  (ölçümler TEMIZLIK öncesi ağaçta yapıldı; birleştirme sonrası 10 satır × 10 tohumla karşılaştırıldı, aşağıda).
+  (ölçümler TEMIZLIK öncesi ağaçta yapıldı). **Birleştirme sonrası denetim:** 10 satır × 10 tohum (hazırlıklı kol, iki parti)
+  karşılaştırıldı: 9'u birebir aynı, yalnız Bronz Kadim farklı. Neden: birlesik'teki YAKINDA-SIFIR düzeltmesi (`surfaces.ts`
+  `hitsOf`, 136+) isabetin element türlü ek hasarını da yüzey tepkimesine sokuyor (sudaki hedefe Rend'in yıldırım eki zincir,
+  ateş eki buhar, soğuk eki buz). Yalnız su olan haritada ateş/yıldırım/soğuk ekli saldırısı olan satırlar etkilenebilir (taş
+  ejderhaların ekleri gök gürültüsü/nekrotik/psişik, ELEMENTS dışında; Kara asit, Yeşil zehir): Mavi Yavru, Pirinç Yetişkin,
+  Bronz Yavru/Genç Kolay/Kadim, Altın Genç/Kadim Kolay. Bu 7 satır 100 tohumla yeniden ölçüldü: 6'sı birebir aynı, Bronz Kadim
+  Kolay %72 → %71 (aralıkta); `data/boss-denge-olcum.json` güncellendi.
 - **Kara araştırması** (`harita/belgeler/KARA-ARASTIR.md`): Yetişkin/Kadim Kara'nın %100'ü iki yapay zekâ hatasıydı, ikisi de 137'de
   düzeldi: (1) `ai/preview.ts` `effectWeight` yalnız gecikmeli/süregelen hasar taşıyan etkiye (Acid Arrow) varsayılan etki değeri
   veriyordu; 138+'da 0 (hasarı "hasar" kalemi zaten sayıyor). (2) Multiattack planı erişimde düşman yokken yalnız büyüye iniyor;

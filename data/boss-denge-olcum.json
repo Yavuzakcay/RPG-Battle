@@ -389,13 +389,13 @@
     "yuzde": 75,
     "tohum": 100,
     "imza": "k29-col-kanyon-nehri|5|{\"blue-dragon-wyrmling\":5}|null|",
-    "tarih": "2026-12-11"
+    "tarih": "2026-12-12"
    },
    "kolay": {
     "yuzde": 83,
     "tohum": 100,
     "imza": "k29-col-kanyon-nehri|5|{\"blue-dragon-wyrmling\":5}|{\"geciciCan\":3}|",
-    "tarih": "2026-12-11"
+    "tarih": "2026-12-12"
    }
   },
   "young-blue-dragon": {
@@ -641,13 +641,13 @@
     "yuzde": 85,
     "tohum": 100,
     "imza": "k29-col-vaha|13|{\"adult-brass-dragon\":1,\"young-brass-dragon\":2}|{\"geciciCan\":10}|",
-    "tarih": "2026-12-11"
+    "tarih": "2026-12-12"
    },
    "normal": {
     "yuzde": 59,
     "tohum": 100,
     "imza": "k29-col-vaha|13|{\"adult-brass-dragon\":1,\"young-brass-dragon\":3}|null|",
-    "tarih": "2026-12-11"
+    "tarih": "2026-12-12"
    }
   },
   "ancient-brass-dragon": {
@@ -669,13 +669,13 @@
     "yuzde": 73,
     "tohum": 100,
     "imza": "k36-iskele|4|{\"bronze-dragon-wyrmling\":4}|null|",
-    "tarih": "2026-12-11"
+    "tarih": "2026-12-12"
    },
    "kolay": {
     "yuzde": 83,
     "tohum": 100,
     "imza": "k36-iskele|4|{\"bronze-dragon-wyrmling\":4}|{\"geciciCan\":4}|",
-    "tarih": "2026-12-11"
+    "tarih": "2026-12-12"
    }
   },
   "young-bronze-dragon": {
@@ -689,7 +689,7 @@
     "yuzde": 82,
     "tohum": 100,
     "imza": "k36-iskele|7|{\"bronze-dragon-wyrmling\":5,\"young-bronze-dragon\":1}|null|",
-    "tarih": "2026-12-11"
+    "tarih": "2026-12-12"
    }
   },
   "adult-bronze-dragon": {
@@ -711,13 +711,13 @@
     "yuzde": 36,
     "tohum": 100,
     "imza": "bronz-deniz-ada|20|{\"adult-bronze-dragon\":1,\"ancient-bronze-dragon\":1,\"bronze-dragon-wyrmling\":2,\"young-bronze-dragon\":1}|null|",
-    "tarih": "2026-12-11"
+    "tarih": "2026-12-12"
    },
    "kolay": {
-    "yuzde": 72,
+    "yuzde": 71,
     "tohum": 100,
     "imza": "bronz-deniz-ada|20|{\"adult-bronze-dragon\":1,\"ancient-bronze-dragon\":1,\"young-bronze-dragon\":2}|{\"geciciCan\":150}|",
-    "tarih": "2026-12-11"
+    "tarih": "2026-12-12"
    }
   },
   "copper-dragon-wyrmling": {
@@ -795,13 +795,13 @@
     "yuzde": 67,
     "tohum": 100,
     "imza": "k34-kale-ic-avlu|7|{\"gold-dragon-wyrmling\":3,\"young-gold-dragon\":1}|null|",
-    "tarih": "2026-12-11"
+    "tarih": "2026-12-12"
    },
    "kolay": {
     "yuzde": 79,
     "tohum": 100,
     "imza": "k34-kale-onu|7|{\"gold-dragon-wyrmling\":3,\"young-gold-dragon\":1}|null|",
-    "tarih": "2026-12-11"
+    "tarih": "2026-12-12"
    }
   },
   "adult-gold-dragon": {
@@ -829,7 +829,7 @@
     "yuzde": 73,
     "tohum": 100,
     "imza": "k34-kale-ic-avlu|20|{\"ancient-gold-dragon\":1}|{\"geciciCan\":40}|",
-    "tarih": "2026-12-11"
+    "tarih": "2026-12-12"
    }
   },
   "silver-dragon-wyrmling": {

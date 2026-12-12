@@ -8,6 +8,8 @@
 tohum 1–100, Normal ve Kolay). Kayıt `data/boss-denge-olcum.json` (`npx vite-node src/sim/bossDengeKaydet.ts`), kilit
 `src/sim/bossDengeKilit.test.ts` (ölçüm koşturmaz; eksik, eski ayarlı, aralık dışı ya da Normal aile sırası bozuk satırda kırmızı).
 Kuyruk `npm run sim:kuyruk` (dosya izleme kapalı, çöken iş yeniden denenir).
+Birleştirme (birlesik, TEMIZLIK-DND 137) sonrası: element türlü saldırı ekleri artık yüzey tepkimesine girdiğinden (YAKINDA-SIFIR
+`surfaces.ts`) su haritasındaki 7 renkli satır 100 tohumla yeniden ölçüldü: 6'sı aynı, Bronz Kadim Kolay %72 → %71; tablo güncel.
 
 - **Başlangıç:** 60 satır × 2 zorluk = 120 değerin yaklaşık 79'u aralık dışında ya da 100 tohumla ölçülmemişti (renkli Normal 18,
   renkli Kolay 22, taş Normal 2 aralık dışı + 17'si yalnız 50 tohumla, taş Kolay 20). **Bitiş: 0** (Kızıl Genç %63 ve Gümüş Genç
@@ -71,7 +73,7 @@ Kuyruk `npm run sim:kuyruk` (dosya izleme kapalı, çöken iş yeniden denenir).
 | bronze | Yavru | Bronz ejderha (Yavru, SRD) | %73 | %70–80 | %83 | k36-iskele | 4 | 4× bronze-dragon-wyrmling | destek {"geciciCan": 4} |
 | bronze | Genç | Bronz ejderha (Genç, SRD) | %65 | %65–70 | %82 | k36-dis-halka | 7 | 1× young-bronze-dragon, 5× bronze-dragon-wyrmling | harita k36-iskele |
 | bronze | Yetişkin | Bronz ejderha (Yetişkin, SRD) | %53 | %50–65 | %81 | bronz-liman | 13 | 2× adult-bronze-dragon, 5× young-bronze-dragon | liste 3× adult-bronze-dragon; destek {"geciciCan": 60} |
-| bronze | Kadim | Bronz ejderha (Kadim, SRD) | %36 | %30–50 | %72 | bronz-deniz-ada | 20 | 1× ancient-bronze-dragon, 1× adult-bronze-dragon, 1× young-bronze-dragon, 2× bronze-dragon-wyrmling | liste 1× ancient-bronze-dragon, 1× adult-bronze-dragon, 2× young-bronze-dragon; destek {"geciciCan": 150} |
+| bronze | Kadim | Bronz ejderha (Kadim, SRD) | %36 | %30–50 | %71 | bronz-deniz-ada | 20 | 1× ancient-bronze-dragon, 1× adult-bronze-dragon, 1× young-bronze-dragon, 2× bronze-dragon-wyrmling | liste 1× ancient-bronze-dragon, 1× adult-bronze-dragon, 2× young-bronze-dragon; destek {"geciciCan": 150} |
 | copper | Yavru | Bakır ejderha (Yavru, SRD) | %71 | %70–80 | %83 | k29-dag-kayalik | 3 | 7× copper-dragon-wyrmling | destek {"geciciCan": 4} |
 | copper | Genç | Bakır ejderha (Genç, SRD) | %69 | %65–70 | %85 | k29-dag-nobetci | 7 | 3× young-copper-dragon, 2× copper-dragon-wyrmling | liste 3× young-copper-dragon, 1× copper-dragon-wyrmling |
 | copper | Yetişkin | Bakır ejderha (Yetişkin, SRD) | %61 | %50–65 | %79 | k29-dag-nobetci | 13 | 1× adult-copper-dragon, 5× young-copper-dragon | destek {"geciciCan": 40} |
