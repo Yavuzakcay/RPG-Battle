@@ -23,7 +23,7 @@ import fixture from '../../tests/fixtures/hardal.json';
 
 const FILES = import.meta.glob(['../../icerik/ek-cleric.json', '../../icerik/ek-barbarian.json'], { query: '?raw', import: 'default' }) as Record<string, () => Promise<string>>;
 const mem = () => { const m = new Map<string, string>(); return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => { m.set(k, v); } }; };
-const FIX = fixture as unknown as { karakter: SavedCharacter; yol: Array<{ seviye: number; karakter: SavedCharacter }> };
+const FIX = fixture as unknown as { katilisSeviyesi: number; karakter: SavedCharacter; yol: Array<{ seviye: number; katilis?: boolean; karakter: SavedCharacter }> };
 
 // Test kurulumu SRD alt sınıf fikstürünü ekler; paketler aynı kimlikleri taşıdığından (as2.test.ts gibi) yüklemede çıkarılır.
 const saved = [...classData.subclasses];
@@ -56,6 +56,21 @@ describe('Görev HARDAL-BUILD: önerilen build fikstürü', () => {
       if (classesOf(s).some((e) => e.subclassId === 'demirci-alani')) expect(keys.some((k) => k.startsWith('demirci-alani/'))).toBe(true);
       if (classesOf(s).some((e) => e.subclassId === 'vahset-yolu')) expect(keys.some((k) => k.startsWith('vahset-yolu/'))).toBe(true);
     }
+  });
+
+  it('YOLDAS-KARAR: 10. seviyede Cleric 8 / Barbarian 2 katılır, sonraki seviyeler yalnız Barbarian', () => {
+    expect(FIX.katilisSeviyesi).toBe(10);
+    const k = FIX.yol.find((y) => y.katilis)!;
+    expect(k.seviye).toBe(10);
+    const kat = classesOf(k.karakter.sheet).map((e) => ({ classId: e.classId, level: e.level, subclassId: e.subclassId }));
+    expect(kat).toEqual([{ classId: 'cleric', level: 8, subclassId: 'demirci-alani' }, { classId: 'barbarian', level: 2, subclassId: undefined }]);
+    const son = classesOf(FIX.karakter.sheet).map((e) => ({ classId: e.classId, level: e.level, subclassId: e.subclassId }));
+    expect(son).toEqual([{ classId: 'cleric', level: 8, subclassId: 'demirci-alani' }, { classId: 'barbarian', level: 12, subclassId: 'vahset-yolu' }]);
+    // Katılıştan sonra yalnız Barbarian: katılış kâğıdının seviye seçimleri ve büyüleri 20'de aynen durur.
+    const adv20 = FIX.karakter.sheet.advancements ?? [];
+    for (const a of k.karakter.sheet.advancements ?? []) expect(adv20).toContainEqual(a);
+    expect(adv20.filter((a) => a.classId === 'cleric')).toEqual(k.karakter.sheet.advancements);
+    expect(FIX.karakter.sheet.spellNames).toEqual(k.karakter.sheet.spellNames);
   });
 
   it('duman: Kale, 20. seviye, iki tohum, savaş çökmeden biter; Hardal Rage kullanır', () => {

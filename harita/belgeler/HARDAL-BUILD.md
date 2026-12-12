@@ -158,7 +158,8 @@ Cleric'in diğer parçaları:
 ## Dosyalar ve yeniden üretme
 
 - Build'ler `src/sim/hardalBuilds.ts` (`BUILDS`, `hardalSheet`), ölçüm `src/sim/hardalRun.ts`.
-- Fikstür `tests/fixtures/hardal.json` (A, seviye 20 + 12. seviye ara durağı); test `src/sim/hardal.test.ts` (oluşturucu
+- Fikstür `tests/fixtures/hardal.json` (A, seviye 20 + YOLDAS-KARAR katılış kâğıdı: 10. seviyede Cleric 8 / Barbarian 2,
+  sonrası yalnız Barbarian; eski 12. seviye ara durağı kalktı); test `src/sim/hardal.test.ts` (oluşturucu denetimi, katılış
   denetimi + Kale, 20. seviye, 2 tohum duman).
 
 ```powershell

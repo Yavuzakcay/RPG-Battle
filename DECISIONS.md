@@ -2,6 +2,29 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## YOLDAS-KARAR: Hardal Demirdöğen partiye 10. seviyede Cleric 8 / Barbarian 2 katılır (2026-12-11; kural sürümü ve kayıt sürümü aynı)
+
+- **Kullanıcı kararı:** Hardal partiye **10. seviyede Cleric 8 / Barbarian 2** olarak katılır; ilk sınıf Cleric (Demirci
+  Manastırı, `demirci-alani`), Barbarian 2'de alt sınıf yok. Sonraki seviyelerin hepsi Barbarian; 20. seviyede **Barbarian 12 /
+  Cleric 8** (Barbarian 3'te Kutsal Hiddet Yolu, `vahset-yolu`). 20. seviye kâğıdı HARDAL-BUILD'in build A'sıyla birebir aynı.
+- **Fikstür:** `tests/fixtures/hardal.json` `katilisSeviyesi: 10`; `yol`daki 12. seviye ara durağı (Cleric 5 / Barbarian 7)
+  kalktı, yerine katılış kâğıdı (`katilis: true`). Katılış kâğıdının Cleric seviye seçimleri (4: STR +2, 8: STR +1 CON +1) ve
+  büyüleri 20'de aynen durur; sonraki yuvalar Barbarian'ın (4, 8, 12). Üretici `src/sim/hardalBuilds.ts` `KATILIS`,
+  `KATILIS_SEVIYESI`; `npx vite-node src/sim/hardalRun.ts -- --fikstur --build A`.
+- **Test:** `src/sim/hardal.test.ts` katılış bölünmesini ve 20'ye yalnız Barbarian ile varıldığını denetler; oluşturucu denetimi
+  ve Kale 20 dumanı yeşil.
+- **Denge:** 10. seviye katılış kâğıdı ölçülmedi (senaryolarda 10. seviye düşman listesi yok); yeni mekanik yok.
+
+## YOLDAS-KARAR: Arif Hitabet seçimi A → E, partiye 20. seviyede katılır (2026-12-11; kural sürümü ve kayıt sürümü aynı)
+
+- **Kullanıcı kararı:** ARIF-BUILD'in ölçümle önerdiği A (Bard 20 Hatip Koleji) yerine **E**: 20. seviyede **Rogue 17
+  (Taktisyen) / Bard 3 (Hatip Koleji)**, ilk sınıf Rogue. Arif partiye **20. seviyede** katılır.
+- **Fikstür:** `tests/fixtures/arif.json` `secilen: "E"`, `katilisSeviyesi: 20`; aday kâğıtları değişmedi (E'nin 11. seviye
+  kâğıdı Rogue 9 / Bard 2 yalnız ölçüm için kalır).
+- **Ölçümdeki yeri** (`harita/belgeler/ARIF-BUILD.md`, 100 tohum, 4 senaryo): E 20. seviyede %80 kazanma (A %86), manipülasyon
+  skoru 0,00 (A 0,44), Mağara 20 %61. Taktisyen'in Uzaktan Taktik ve Gölge Kalkanı'nı yapay zekâ kullanıyor; Devious Strikes'ı
+  seçmiyor.
+- **Test:** `src/sim/arifDuman.test.ts` seçimi ve 20. seviye katılış bölünmesini denetler; dört senaryo × iki seviye dumanı yeşil.
 ## DENGE-SIFIR: ejderha boss satırlarında aralık dışı kalmayacak (2026-12-11; kural sürümü 138, kayıt sürümü aynı)
 
 - **Kural sürümü 138** (`src/battle/dengeSifirSurum.ts` `DENGE_SIFIR_VERSION`, `dengeSifirOn`): bu görevin bütün sürümlü davranışı bu
@@ -177,6 +200,7 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - Kutsal Hiddet Yolu'nun (`vahset-yolu`) benzer farkları bu görevde düzeltilmedi; liste `harita/belgeler/HARDAL-BUILD.md`.
 - Yoldaş build ölçümü (A: Barbarian 12 / Cleric 8 ↔ B: Cleric 17 / Barbarian 3) ve önerilen build aynı belgede; fikstür
   `tests/fixtures/hardal.json`, duman testi `src/sim/hardal.test.ts`.
+
 ## ARIF-BUILD: Arif Hitabet bölünmesi (2026-12-11; kural sürümü ve kayıt sürümü değişmedi)
 
 - **Seçim:** A, saf Bard (Hatip Koleji): 20. seviyede Bard 20, 11. seviyede Bard 11. Gnome / Forest Gnome, Soytarı (Magic Initiate

@@ -1,5 +1,6 @@
 /**
- * Görev ARIF-BUILD: seçilen Arif Hitabet bölünmesinin duman testi (tests/fixtures/arif.json `secilen`).
+ * Görev ARIF-BUILD: seçilen Arif Hitabet bölünmesinin duman testi (tests/fixtures/arif.json `secilen`; YOLDAS-KARAR: E,
+ * partiye `katilisSeviyesi` 20'de katılır).
  * - kâğıt (11. ve 20. seviye) oluşturucu kurallarından sorunsuz geçer, Hatip Koleji ve Taktisyen paketten gelir;
  * - dört senaryoda (Çöl, Kale, Mağara, Orman), iki seviyede, Arif + üç yoldaş (boss-hedef partisi, Sela hariç) 2 tur
  *   çökmesiz oynar, Arif sırası gelince komut verir, replay aynı durumu üretir.
@@ -20,7 +21,7 @@ import { dispatch, GM_CONTEXT, type Session } from '../ui/session';
 import { createMapBattle } from '../app/setup';
 import { SCENARIOS, enemiesAt, partyAt } from './balance';
 
-interface Fx { secilen: string; adaylar: Record<string, { ad: string; levels: Record<string, CharacterSheet> }>; olusturucu: Record<string, { classSkills: string[] }> }
+interface Fx { secilen: string; katilisSeviyesi: number; adaylar: Record<string, { ad: string; levels: Record<string, CharacterSheet> }>; olusturucu: Record<string, { classSkills: string[] }> }
 const FX = fixture as unknown as Fx;
 const FILES = import.meta.glob('../../icerik/ek-*.json', { query: '?raw', import: 'default' }) as Record<string, () => Promise<string>>;
 const HAS = Object.keys(FILES).length === 12;
@@ -63,6 +64,14 @@ describe.skipIf(!HAS)('ARIF-BUILD: seçilen bölünme', () => {
   it('fikstür: seçilen bölünme var, 11. ve 20. seviye kâğıdı', () => {
     expect(aday, FX.secilen).toBeDefined();
     expect(Object.keys(aday!.levels).sort()).toEqual(['11', '20']);
+  });
+
+  it('YOLDAS-KARAR: seçim E, 20. seviyede katılır (Rogue 17 Taktisyen / Bard 3 Hatip Koleji)', () => {
+    expect(FX.secilen).toBe('E');
+    expect(FX.katilisSeviyesi).toBe(20);
+    const sheet = aday!.levels[String(FX.katilisSeviyesi)]!;
+    expect(sheet.level).toBe(20);
+    expect(classesOf(sheet).map((c) => [c.classId, c.level, c.subclassId])).toEqual([['rogue', 17, 'taktisyen'], ['bard', 3, 'hatip-koleji']]);
   });
 
   for (const lv of ['11', '20']) {
