@@ -2,6 +2,89 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: DENGE-SIFIR (2026-12-12, kural sürümü 137) — ejderha boss satırları, aralık dışı satır kalmadı
+
+Ölçüm: `npm run sim:boss -- 100 --boss <kimlik> --partiler k18-fighter,k18-wizard --kol hazırlıklı` (iki partinin ortalaması,
+tohum 1–100, Normal ve Kolay). Kayıt `data/boss-denge-olcum.json` (`npx vite-node src/sim/bossDengeKaydet.ts`), kilit
+`src/sim/bossDengeKilit.test.ts` (ölçüm koşturmaz; eksik, eski ayarlı, aralık dışı ya da Normal aile sırası bozuk satırda kırmızı).
+Kuyruk `npm run sim:kuyruk` (dosya izleme kapalı, çöken iş yeniden denenir).
+
+- **Başlangıç:** 60 satır × 2 zorluk = 120 değerin yaklaşık 79'u aralık dışında ya da 100 tohumla ölçülmemişti (renkli Normal 18,
+  renkli Kolay 22, taş Normal 2 aralık dışı + 17'si yalnız 50 tohumla, taş Kolay 20). **Bitiş: 0** (Kızıl Genç %63 ve Gümüş Genç
+  %64 görev maddesi 7 gereği değiştirilmedi; neden ve öneri `boss-denge-olcum.json` `istisna`).
+- **Hedefler (yorum, DECISIONS.md DENGE-SIFIR):** renkli Normal Yavru %70–80, Genç %65–70, Yetişkin %50–65, Kadim %30–50; taş
+  Normal Yavru %65–70, Genç %50–65, Yetişkin %30–50, Kadim %20–30; Kolay hepsinde %70–85; sınırlar dahil; Normal'de her aile/hatta
+  Yavru > Genç > Yetişkin > Kadim (Kolay'da sıra zorunlu değil).
+- **Kara:** yapay zekâ hatası (KARA-ARASTIR.md); 137'de düzeldi, bu yüzden bütün Yetişkin/Kadim renkli satırlar yeniden ayarlandı.
+- **Kolay desteği** (`kolayDestek`, yalnız simülasyon): `geciciCan` savaş başı geçici HP, `kurtarmaAvantaji` kurtarma avantajı.
+  Uyku/felç nefesli ailelerde (Pirinç, Gümüş) geçici HP etkisiz kaldı; Pirinç Yetişkin'de Kolay listesi küçüldü, Gümüş Kadim'de
+  CON avantajı. Omegadrake'de kayıplar zaman aşımı (yer altına kaçış), çözüm Kolay haritası İskele.
+- **Yavru yan yaratıkları:** Beyaz Yavru'ya 1 kurt, Altın Yavru'ya 2 kurt (harita/sayı adımları %15–30 sıçradı).
+- **Binicili Alfa Genç:** `binici: gladiator` (Genç bağı çalışıyor), can ×1,4 → ×1,1.
+
+| Aile/hat | Evre | Satır | Normal | Hedef | Kolay | Harita | Seviye | Normal listesi | Kolay farkı |
+|---|---|---|---:|---|---:|---|---:|---|---|
+| sigma | Yavru | Sigmatiny (Yavru) | %65 | %65–70 | %76 | k35-kasaba-demirci-tapinak | 5 | 1× sigmlet | destek {"geciciCan": 10} |
+| sigma | Genç | Sigmanair (Genç) | %50 | %50–65 | %80 | k35-kasaba-demirci-tapinak | 10 | 1× sigmyr | destek {"geciciCan": 40} |
+| sigma | Yetişkin | Sigmanite (Yetişkin) | %35 | %30–50 | %71 | k35-kasaba-demirci-tapinak | 15 | 1× sigmadrake | destek {"geciciCan": 60} |
+| sigma | Kadim | Sigmazar (Kadim) | %26 | %20–30 | %78 | k35-kasaba-demirci-tapinak | 20 | 1× sigmawyrm | destek {"geciciCan": 300} |
+| omega | Yavru | Omegatiny (Yavru) | %65 | %65–70 | %78 | orman-kemik | 5 | 1× omeglet | destek {"geciciCan": 10} |
+| omega | Genç | Omeganair (Genç) | %58 | %50–65 | %71 | orman-kemik | 10 | 1× omegyr | destek {"geciciCan": 20} |
+| omega | Yetişkin | Omeganite (Yetişkin) | %44 | %30–50 | %71 | orman-kemik | 15 | 1× omegadrake | harita k36-iskele; destek {"geciciCan": 300} |
+| omega | Kadim | Omegazar (Kadim) | %23 | %20–30 | %73 | orman-kemik | 20 | 1× omegawyrm | destek {"geciciCan": 300} |
+| delta | Yavru | Deltatiny (Yavru) | %66 | %65–70 | %79 | k29-col-sutun-harabesi | 5 | 1× deltlet | destek {"geciciCan": 10} |
+| delta | Genç | Deltanair (Genç) | %57 | %50–65 | %74 | k29-col-sutun-harabesi | 10 | 1× deltyr | destek {"geciciCan": 40} |
+| delta | Yetişkin | Deltanite (Yetişkin) | %41 | %30–50 | %78 | k29-col-sutun-harabesi | 15 | 1× deltadrake | destek {"geciciCan": 80} |
+| delta | Kadim | Deltazar (Kadim) | %26 | %20–30 | %78 | k29-col-sutun-harabesi | 20 | 1× deltawyrm | harita k35-kasaba-lagim; destek {"geciciCan": 30} |
+| alpha | Yavru | Alphatiny (Yavru) | %68 | %65–70 | %83 | k29-batak-adalar | 5 | 1× alphlet | harita k29-col-vaha; destek {"geciciCan": 10} |
+| alpha | Genç | Alphanair (Genç) | %51 | %50–65 | %79 | k29-batak-adalar | 10 | 1× alphyr, 1× alphlet | destek {"geciciCan": 150}; binici gladiator (iki zorluk) |
+| alpha | Yetişkin | Alphanite (Yetişkin) | %34 | %30–50 | %80 | k29-batak-adalar | 15 | 1× alphadrake | destek {"geciciCan": 120} |
+| alpha | Kadim | Alphazar (Kadim) | %24 | %20–30 | %81 | k29-batak-adalar | 20 | 1× alphawyrm | harita k29-col-vaha |
+| gamma | Yavru | Gammatiny (Yavru) | %67 | %65–70 | %80 | k29-dag-karakol | 5 | 1× gamlet | destek {"geciciCan": 10} |
+| gamma | Genç | Gammanair (Genç) | %58 | %50–65 | %71 | k29-dag-karakol | 10 | 1× gammyr | destek {"geciciCan": 20} |
+| gamma | Yetişkin | Gammanite (Yetişkin) | %45 | %30–50 | %77 | k29-dag-karakol | 15 | 1× gammadrake | destek {"geciciCan": 80} |
+| gamma | Kadim | Gammazar (Kadim) | %23 | %20–30 | %74 | k29-dag-karakol | 20 | 1× gammawyrm | destek {"geciciCan": 150} |
+| black | Yavru | Kara ejderha (Yavru, SRD) | %75 | %70–80 | %80 | k29-batak-kamp | 4 | 6× black-dragon-wyrmling | destek {"geciciCan": 4} |
+| black | Genç | Kara ejderha (Genç, SRD) | %68 | %65–70 | %81 | k29-batak-kamp | 7 | 3× young-black-dragon, 1× black-dragon-wyrmling | harita k29-batak-adalar; destek {"geciciCan": 10} |
+| black | Yetişkin | Kara ejderha (Yetişkin, SRD) | %55 | %50–65 | %76 | k29-batak-kamp | 13 | 2× adult-black-dragon, 1× young-black-dragon | destek {"geciciCan": 100} |
+| black | Kadim | Kara ejderha (Kadim, SRD) | %40 | %30–50 | %85 | k29-batak-kamp | 20 | 1× ancient-black-dragon, 3× adult-black-dragon | destek {"geciciCan": 100} |
+| blue | Yavru | Mavi ejderha (Yavru, SRD) | %75 | %70–80 | %83 | k29-col-kanyon-nehri | 5 | 5× blue-dragon-wyrmling | destek {"geciciCan": 3} |
+| blue | Genç | Mavi ejderha (Genç, SRD) | %67 | %65–70 | %78 | k29-col-sutun-harabesi | 7 | 1× young-blue-dragon, 5× blue-dragon-wyrmling | destek {"geciciCan": 10} |
+| blue | Yetişkin | Mavi ejderha (Yetişkin, SRD) | %60 | %50–65 | %78 | col | 13 | 1× adult-blue-dragon, 2× young-blue-dragon, 3× blue-dragon-wyrmling | destek {"geciciCan": 20} |
+| blue | Kadim | Mavi ejderha (Kadim, SRD) | %43 | %30–50 | %84 | col | 20 | 1× ancient-blue-dragon, 2× adult-blue-dragon | destek {"geciciCan": 100} |
+| green | Yavru | Yeşil ejderha (Yavru, SRD) | %75 | %70–80 | %80 | orman-gece | 4 | 4× green-dragon-wyrmling | destek {"geciciCan": 4} |
+| green | Genç | Yeşil ejderha (Genç, SRD) | %65 | %65–70 | %78 | orman-kemik | 7 | 2× young-green-dragon, 2× green-dragon-wyrmling | harita orman |
+| green | Yetişkin | Yeşil ejderha (Yetişkin, SRD) | %55 | %50–65 | %83 | orman | 13 | 2× adult-green-dragon, 1× green-dragon-wyrmling | destek {"geciciCan": 40} |
+| green | Kadim | Yeşil ejderha (Kadim, SRD) | %38 | %30–50 | %78 | orman | 20 | 1× ancient-green-dragon, 2× adult-green-dragon, 1× green-dragon-wyrmling | liste 1× ancient-green-dragon, 1× adult-green-dragon, 2× young-green-dragon; destek {"geciciCan": 40} |
+| red | Yavru | Kızıl ejderha (Yavru, SRD) | %80 | %70–80 | %81 | k29-dag-karakol | 3 | 2× red-dragon-wyrmling | destek {"geciciCan": 2} |
+| red | Genç | Kızıl ejderha (Genç, SRD) | %63 (istisna) | %65–70 | %85 | volkan | 7 | 1× young-red-dragon, 2× red-dragon-wyrmling | seviye 8 |
+| red | Yetişkin | Kızıl ejderha (Yetişkin, SRD) | %52 | %50–65 | %74 | derin-lav | 13 | 1× adult-red-dragon, 3× red-dragon-wyrmling | destek {"geciciCan": 40} |
+| red | Kadim | Kızıl ejderha (Kadim, SRD) | %34 | %30–50 | %76 | volkan | 20 | 1× ancient-red-dragon, 1× young-red-dragon, 2× red-dragon-wyrmling | liste 1× ancient-red-dragon, 1× young-red-dragon; destek {"geciciCan": 60} |
+| white | Yavru | Beyaz ejderha (Yavru, SRD) | %77 | %70–80 | %83 | k29-buzul-kayalik | 4 | 4× white-dragon-wyrmling, 1× wolf | destek {"geciciCan": 4} |
+| white | Genç | Beyaz ejderha (Genç, SRD) | %66 | %65–70 | %78 | k29-buzul-kamp | 7 | 2× young-white-dragon | liste 1× young-white-dragon, 4× white-dragon-wyrmling |
+| white | Yetişkin | Beyaz ejderha (Yetişkin, SRD) | %59 | %50–65 | %70 | k29-buzul-kamp | 13 | 1× adult-white-dragon, 2× young-white-dragon | destek {"geciciCan": 40} |
+| white | Kadim | Beyaz ejderha (Kadim, SRD) | %36 | %30–50 | %71 | k29-buzul-tapinak | 20 | 1× ancient-white-dragon, 1× adult-white-dragon, 3× young-white-dragon | liste 1× ancient-white-dragon, 1× adult-white-dragon, 1× young-white-dragon; harita k29-buzul-tapinak |
+| brass | Yavru | Pirinç ejderha (Yavru, SRD) | %72 | %70–80 | %82 | col | 3 | 6× brass-dragon-wyrmling | destek {"geciciCan": 4} |
+| brass | Genç | Pirinç ejderha (Genç, SRD) | %68 | %65–70 | %78 | col | 7 | 2× young-brass-dragon | seviye 8 |
+| brass | Yetişkin | Pirinç ejderha (Yetişkin, SRD) | %59 | %50–65 | %85 | k29-col-vaha | 13 | 1× adult-brass-dragon, 3× young-brass-dragon | liste 1× adult-brass-dragon, 2× young-brass-dragon; destek {"geciciCan": 10} |
+| brass | Kadim | Pirinç ejderha (Kadim, SRD) | %36 | %30–50 | %85 | col | 20 | 1× ancient-brass-dragon, 1× adult-brass-dragon, 2× young-brass-dragon | liste 1× ancient-brass-dragon |
+| bronze | Yavru | Bronz ejderha (Yavru, SRD) | %73 | %70–80 | %83 | k36-iskele | 4 | 4× bronze-dragon-wyrmling | destek {"geciciCan": 4} |
+| bronze | Genç | Bronz ejderha (Genç, SRD) | %65 | %65–70 | %82 | k36-dis-halka | 7 | 1× young-bronze-dragon, 5× bronze-dragon-wyrmling | harita k36-iskele |
+| bronze | Yetişkin | Bronz ejderha (Yetişkin, SRD) | %53 | %50–65 | %81 | bronz-liman | 13 | 2× adult-bronze-dragon, 5× young-bronze-dragon | liste 3× adult-bronze-dragon; destek {"geciciCan": 60} |
+| bronze | Kadim | Bronz ejderha (Kadim, SRD) | %36 | %30–50 | %72 | bronz-deniz-ada | 20 | 1× ancient-bronze-dragon, 1× adult-bronze-dragon, 1× young-bronze-dragon, 2× bronze-dragon-wyrmling | liste 1× ancient-bronze-dragon, 1× adult-bronze-dragon, 2× young-bronze-dragon; destek {"geciciCan": 150} |
+| copper | Yavru | Bakır ejderha (Yavru, SRD) | %71 | %70–80 | %83 | k29-dag-kayalik | 3 | 7× copper-dragon-wyrmling | destek {"geciciCan": 4} |
+| copper | Genç | Bakır ejderha (Genç, SRD) | %69 | %65–70 | %85 | k29-dag-nobetci | 7 | 3× young-copper-dragon, 2× copper-dragon-wyrmling | liste 3× young-copper-dragon, 1× copper-dragon-wyrmling |
+| copper | Yetişkin | Bakır ejderha (Yetişkin, SRD) | %61 | %50–65 | %79 | k29-dag-nobetci | 13 | 1× adult-copper-dragon, 5× young-copper-dragon | destek {"geciciCan": 40} |
+| copper | Kadim | Bakır ejderha (Kadim, SRD) | %40 | %30–50 | %82 | k29-dag-nobetci | 20 | 1× ancient-copper-dragon, 1× adult-copper-dragon, 3× young-copper-dragon | liste 1× ancient-copper-dragon, 1× adult-copper-dragon, 1× young-copper-dragon; destek {"geciciCan": 60} |
+| gold | Yavru | Altın ejderha (Yavru, SRD) | %75 | %70–80 | %84 | k34-kasaba-han | 5 | 4× gold-dragon-wyrmling, 2× wolf | destek {"geciciCan": 5} |
+| gold | Genç | Altın ejderha (Genç, SRD) | %67 | %65–70 | %79 | k34-kale-ic-avlu | 7 | 1× young-gold-dragon, 3× gold-dragon-wyrmling | harita k34-kale-onu |
+| gold | Yetişkin | Altın ejderha (Yetişkin, SRD) | %55 | %50–65 | %79 | k34-kasaba-han | 13 | 1× adult-gold-dragon | harita col |
+| gold | Kadim | Altın ejderha (Kadim, SRD) | %38 | %30–50 | %73 | col | 20 | 1× ancient-gold-dragon, 1× gold-dragon-wyrmling | liste 1× ancient-gold-dragon; harita k34-kale-ic-avlu; destek {"geciciCan": 40} |
+| silver | Yavru | Gümüş ejderha (Yavru, SRD) | %73 | %70–80 | %82 | k29-buzul-kayalik | 3 | 3× silver-dragon-wyrmling | destek {"geciciCan": 4} |
+| silver | Genç | Gümüş ejderha (Genç, SRD) | %64 (istisna) | %65–70 | %78 | k29-buzul-tapinak | 7 | 1× young-silver-dragon, 3× silver-dragon-wyrmling | liste 1× young-silver-dragon, 2× silver-dragon-wyrmling |
+| silver | Yetişkin | Gümüş ejderha (Yetişkin, SRD) | %57 | %50–65 | %70 | k29-buzul-tapinak | 13 | 1× adult-silver-dragon, 1× young-silver-dragon | destek {"geciciCan": 40} |
+| silver | Kadim | Gümüş ejderha (Kadim, SRD) | %31 | %30–50 | %76 | k29-buzul-tapinak | 20 | 1× ancient-silver-dragon | destek {"kurtarmaAvantaji": ["con"], "geciciCan": 400} |
+
 ## Not: RENKLI-KADIM-DENGE-2 (2026-12-10, kural sürümü değişmedi) — renkli ejderha boss satırları, ikinci tur önce/sonra
 
 Komut ve tohumlar RENKLI-KADIM-DENGE'deki gibi: `npm run sim:boss -- 100 --boss <kimlik> --partiler k18-fighter,k18-wizard --kol hazırlıklı --zorluk normal|kolay`

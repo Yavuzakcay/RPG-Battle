@@ -554,16 +554,16 @@
   },
   "white-dragon-wyrmling": {
    "normal": {
-    "yuzde": 69,
+    "yuzde": 77,
     "tohum": 100,
-    "imza": "k29-buzul-kamp|4|{\"white-dragon-wyrmling\":4}|null|",
-    "tarih": "2026-12-11"
+    "imza": "k29-buzul-kayalik|4|{\"white-dragon-wyrmling\":4,\"wolf\":1}|null|",
+    "tarih": "2026-12-12"
    },
    "kolay": {
-    "yuzde": 70,
+    "yuzde": 83,
     "tohum": 100,
-    "imza": "k29-buzul-kamp|4|{\"white-dragon-wyrmling\":4}|{\"geciciCan\":4}|",
-    "tarih": "2026-12-11"
+    "imza": "k29-buzul-kayalik|4|{\"white-dragon-wyrmling\":4,\"wolf\":1}|{\"geciciCan\":4}|",
+    "tarih": "2026-12-12"
    }
   },
   "young-white-dragon": {

@@ -1290,13 +1290,15 @@
     {
       "id": "white-dragon-wyrmling",
       "ad": "Beyaz ejderha (Yavru, SRD)",
-      "senaryo": "k29-buzul-kamp",
+      "senaryo": "k29-buzul-kayalik",
       "seviye": 4,
       "normal": {
-        "white-dragon-wyrmling": 4
+        "white-dragon-wyrmling": 4,
+        "wolf": 1
       },
       "kolay": {
-        "white-dragon-wyrmling": 4
+        "white-dragon-wyrmling": 4,
+        "wolf": 1
       },
       "element": "cold",
       "aile": "white",
