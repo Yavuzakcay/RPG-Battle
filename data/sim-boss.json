@@ -1606,13 +1606,15 @@
     {
       "id": "gold-dragon-wyrmling",
       "ad": "Altın ejderha (Yavru, SRD)",
-      "senaryo": "k34-kale-onu",
+      "senaryo": "k34-kasaba-han",
       "seviye": 5,
       "normal": {
-        "gold-dragon-wyrmling": 4
+        "gold-dragon-wyrmling": 4,
+        "wolf": 2
       },
       "kolay": {
-        "gold-dragon-wyrmling": 4
+        "gold-dragon-wyrmling": 4,
+        "wolf": 2
       },
       "element": "fire",
       "aile": "gold",

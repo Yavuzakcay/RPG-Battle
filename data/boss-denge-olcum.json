@@ -778,16 +778,16 @@
   },
   "gold-dragon-wyrmling": {
    "normal": {
-    "yuzde": 69,
+    "yuzde": 75,
     "tohum": 100,
-    "imza": "k34-kale-onu|5|{\"gold-dragon-wyrmling\":4}|null|",
-    "tarih": "2026-12-11"
+    "imza": "k34-kasaba-han|5|{\"gold-dragon-wyrmling\":4,\"wolf\":2}|null|",
+    "tarih": "2026-12-12"
    },
    "kolay": {
-    "yuzde": 81,
+    "yuzde": 84,
     "tohum": 100,
-    "imza": "k34-kale-onu|5|{\"gold-dragon-wyrmling\":4}|{\"geciciCan\":5}|",
-    "tarih": "2026-12-11"
+    "imza": "k34-kasaba-han|5|{\"gold-dragon-wyrmling\":4,\"wolf\":2}|{\"geciciCan\":5}|",
+    "tarih": "2026-12-12"
    }
   },
   "young-gold-dragon": {
