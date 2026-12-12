@@ -17,7 +17,8 @@
  * Yapay zekâ (`gemImzaAiCommand`): Sigma ve Gamma turun başında, Omega ve Delta eylemden sonra; batık/yüksek Omega ve Delta
  * eylemden önce yüzeye/yere iner. Saf; zar yok.
  */
-import { GEM2, gem2Of } from './gemTam2Core';
+import { GEM2, gem2Of, omegaHolds } from './gemTam2Core';
+import { gemDogrulaOn } from './gemDogrulaSurum';
 import './gemTam2';
 import { isIncapacitated } from '../rules/conditions';
 import { altitudeCapFt, altitudeOf, verticalCellProblem } from './altitude';
@@ -115,6 +116,8 @@ export function gemImzaAiCommand(state: BattleState, actor: Combatant, ok: (c: C
   const use: Command = { type: 'monster_ability', actorId: actor.id, abilityId: GEM_IMZA_ID };
   const canUse = !actor.economy.bonus && gemImzaProblem(state, actor) === null;
   if (spec.hat === 'sigma' || spec.hat === 'gamma') return canUse && ok(use) ? use : null;
+  // GEM-IMZA-DOGRULA (140+): Omega yutulacak rakibi tutarken kazmaz (kazı yakalamayı bitirir).
+  if (spec.hat === 'omega' && gemDogrulaOn(state) && omegaHolds(state, actor) && !isBurrowed(state, actor)) return null;
   if (!actor.economy.action) {
     // Eylem duruyor: saldırı için yüzeye/yere in.
     if ((spec.hat === 'omega' && isBurrowed(state, actor)) || (spec.hat === 'delta' && altitudeOf(actor) > 0)) {
@@ -182,7 +185,9 @@ registerCommandEnd((before, next, events, cmd, rng) => {
     const o = apply(next, out).combatants[cmd.actorId];
     const spec = gemSpec(next, o);
     const cur = apply(next, out);
-    if (o && spec?.hat === 'omega' && spec.zorunlu && o.hp > 0 && o.pos && gemImzaProblem(cur, o) === null) out.push(...gemImzaEvents(cur, o));
+    // GEM-IMZA-DOGRULA (140+): yutulacak rakibi tutarken zorunlu kazı yok (Swallow'un ikinci Bite'ı).
+    const holds = gemDogrulaOn(next) && omegaHolds(cur, o);
+    if (o && spec?.hat === 'omega' && spec.zorunlu && !holds && o.hp > 0 && o.pos && gemImzaProblem(cur, o) === null) out.push(...gemImzaEvents(cur, o));
   }
   return out;
 });

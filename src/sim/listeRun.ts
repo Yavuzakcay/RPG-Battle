@@ -1,6 +1,6 @@
 /**
  * Denge turu: tek senaryoyu belirli bir düşman listesiyle ölçer (ayar öncesi/sonrası karşılaştırması).
- *   npm run sim:liste -- 30 <senaryo> --seviye 15 [--liste '{"behir":1}'] [--parti standart]
+ *   npm run sim:liste -- 30 <senaryo> --seviye 15 [--liste '{"behir":1}'] [--parti standart] [--kural-surumu N]
  * `--liste` yoksa senaryonun o seviyedeki listesi (`data/sim-senaryolar.json`).
  */
 import { loadTrExtra } from '../i18n';
@@ -15,7 +15,9 @@ declare const process: { argv: string[]; env: Record<string, string | undefined>
 let args = process.argv.slice(2).filter((a) => a !== '--');
 args = applyRuleFlags(args, process.env);
 const opt = (n: string) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : undefined; };
-const nums = args.filter((a, i) => /^\d+$/.test(a) && !['--seviye', '--parti-dv'].includes(args[i - 1] ?? ''));
+// Görev GEM-IMZA-DOGRULA: `--kural-surumu N` ya da KURAL_SURUMU (önce/sonra ölçümü).
+{ const v = opt('--kural-surumu') ?? process.env.KURAL_SURUMU; if (v) (await import('../battle/create')).setDefaultRuleVersion(Number(v)); }
+const nums = args.filter((a, i) => /^\d+$/.test(a) && !['--seviye', '--parti-dv', '--kural-surumu'].includes(args[i - 1] ?? ''));
 const runs = Number(nums[0] ?? 30);
 const level = Number(opt('--seviye') ?? 5);
 if (opt('--parti')) setPartyKind(opt('--parti') as string);

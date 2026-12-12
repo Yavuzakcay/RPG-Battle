@@ -139,7 +139,18 @@
    "6d6",
    "10d6"
   ],
-  "kusmaOran": 0.1
+  "kusmaOran": 0.1,
+  "s141": {
+   "_aciklama": "Görev OMEGA-YUTMA (kural sürümü 141; DECISIONS.md OMEGA-YUTMA): Bite isabetinde boyu sığan hedef DEX kurtarması atar (DC = nefes DC'si), başarısızsa yakalanmadan yutulur. Omega bir seferde tek yaratık yutar. Yutulan her tur sonunda `kacis` kurtarmasını yineler (aynı DC), başarıda çıkar. 140 ve altında yakalama + ikinci Bite.",
+   "boyut": [
+    null,
+    "M",
+    "M",
+    "L"
+   ],
+   "kurtarma": "dex",
+   "kacis": "str"
+  }
  },
  "yoldas": {
   "sigma": {

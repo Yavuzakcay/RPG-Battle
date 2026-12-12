@@ -20,6 +20,7 @@ import { sightBlockedBetween } from './cover';
 import { saveMode } from './durations';
 import { saveDice } from './effectDice';
 import { GEM2, gem2Of } from './gemTam2Core';
+import { omegaYutOn } from './omegaYutSurum';
 import { canSee } from './maprules';
 import { applyEvents } from './reduce';
 import { saveVs } from './te99Surum';
@@ -59,27 +60,41 @@ export function frozenDreadEvents(state: BattleState, id: string, rng: Rng): Bat
   return out;
 }
 
-/** Omega Swallow: bu komutun Bite isabetlerinden yakalama ya da yutma. */
-export function omegaSwallowEvents(next: BattleState, events: BattleEvent[]): BattleEvent[] {
+/** Omega Swallow: bu komutun Bite isabetlerinden yakalama ya da yutma (141+: tek Bite'ta DEX kurtarmasıyla). */
+export function omegaSwallowEvents(next: BattleState, events: BattleEvent[], rng: Rng): BattleEvent[] {
   const out: BattleEvent[] = [];
   let cur = next;
+  const v141 = omegaYutOn(next);
   for (const e of events) {
     if (e.type !== 'attack_resolved' || !e.hit || e.label !== 'Bite') continue;
     const o = cur.combatants[e.actorId];
     const h = gem2Of(cur, o);
     if (!o || !h || h.hat !== 'omega' || o.hp <= 0) continue;
-    const max = GEM2.yut.boyut[h.evre];
+    const max = v141 ? GEM2.yut.s141.boyut[h.evre] : GEM2.yut.boyut[h.evre];
     const dice = GEM2.yut.zar[h.evre];
     const t = cur.combatants[e.targetId];
     if (!max || !dice || !t || t.hp <= 0 || t.effects?.some((x) => x.swallowedBy)) continue;
     if (SIZE.indexOf(t.size ?? 'M') > SIZE.indexOf(max)) continue;
     const local: BattleEvent[] = [];
-    if (t.grapple?.by === o.id) {
-      local.push({ type: 'grapple_ended', targetId: t.id, reason: 'Swallow' },
-        { type: 'map_effect', rule: 'srdK19', targetId: t.id, text: `Swallow: ${o.name} yuttu`, swallowLog: 'swallowed' },
-        { type: 'effect_added', targetId: t.id, effect: { id: `swallow:${o.id}:${t.id}`, name: `Swallow (${o.name})`, sourceId: o.id, swallowedBy: o.id,
-          grants: ['Blinded', 'Restrained'], until: cur.round + 6000,
-          swallow: { dice, type: 'necrotic', escapeDamage: Math.max(1, Math.ceil(o.maxHp * GEM2.yut.kusmaOran)), escapeDc: 15, inside: true } } as ActiveEffect });
+    const swallow = (dc?: number): BattleEvent[] => [
+      ...(t.grapple?.by === o.id ? [{ type: 'grapple_ended', targetId: t.id, reason: 'Swallow' } as BattleEvent] : []),
+      { type: 'map_effect', rule: 'srdK19', targetId: t.id, text: `Swallow: ${o.name} yuttu`, swallowLog: 'swallowed' },
+      { type: 'effect_added', targetId: t.id, effect: { id: `swallow:${o.id}:${t.id}`, name: `Swallow (${o.name})`, sourceId: o.id, swallowedBy: o.id,
+        grants: ['Blinded', 'Restrained'], until: cur.round + 6000,
+        // Görev OMEGA-YUTMA (141+): yutulan her tur sonunda STR kurtarmasını yineler, başarıda çıkar (`effects.ts` repeatSave).
+        ...(dc !== undefined ? { repeatSave: { ability: GEM2.yut.s141.kacis, dc } } : {}),
+        swallow: { dice, type: 'necrotic', escapeDamage: Math.max(1, Math.ceil(o.maxHp * GEM2.yut.kusmaOran)), escapeDc: 15, inside: true } } as ActiveEffect }];
+    if (v141) {
+      // Bir seferde tek yutulan (midesi dolu: Bite yalnız hasar).
+      if (Object.values(cur.combatants).some((x) => x.hp > 0 && x.effects?.some((f) => f.swallowedBy === o.id && f.swallow?.inside && !f.swallow.corpse))) continue;
+      const dc = gemBreathDc(o);
+      const ab = GEM2.yut.s141.kurtarma;
+      const r = resolveSave({ extra: saveDice(t, ab), modifier: t.saves[ab], dc, mode: saveMode('normal', t, ab, o, { against: ['Restrained', 'Blinded'] }), ...saveVs(t, ['Restrained', 'Blinded']) },
+        rollTag(rng, { by: t.id }));
+      local.push({ type: 'condition_save', targetId: t.id, condition: 'Swallow', ability: ab, dc, d20: r.d20?.rolls ?? [], total: r.total ?? 0, success: r.success, ...(r.extra ? { bonusDice: r.extra } : {}) });
+      if (!r.success) local.push(...swallow(dc));
+    } else if (t.grapple?.by === o.id) {
+      local.push(...swallow());
     } else if (!t.grapple) {
       local.push({ type: 'grappled', targetId: t.id, by: o.id, escapeDc: gemBreathDc(o), restrained: false, label: `${o.name}: Bite` });
     }
@@ -91,4 +106,4 @@ export function omegaSwallowEvents(next: BattleState, events: BattleEvent[]): Ba
 }
 
 registerTurnStart((s, id, rng) => frozenDreadEvents(s, id, rng));
-registerCommandEnd((_before, next, events) => omegaSwallowEvents(next, events));
+registerCommandEnd((_before, next, events, _cmd, rng) => omegaSwallowEvents(next, events, rng));

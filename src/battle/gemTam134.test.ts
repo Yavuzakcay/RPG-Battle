@@ -11,7 +11,7 @@ import { GEM2, gemKademe, gemNefes, gemStormVeilOn } from './gemTam2Core';
 import { gemKilitId, omegaFallenEvents } from './gemTam';
 import { effectTurnStartEvents } from './effects';
 import { damageEffects } from './damage-effects';
-import { frozenDreadEvents, korkuBagisikId, korkuId, omegaSwallowEvents } from './gemTam2';
+import { frozenDreadEvents, korkuBagisikId, korkuId, omegaSwallowEvents as omegaSwallow } from './gemTam2';
 import { GEM_TAM2_VERSION } from './gemTam2Surum';
 import { incomingOf } from './hexResolver';
 import { commandEndHookEvents } from './turnHooks';
@@ -121,9 +121,11 @@ describe('GEM-TAM Faz 2: Tidal Surge ve Swallow', () => {
     expect(incomingOf(s, [area]).map((x) => (x.kind === 'element' ? x.element : ''))).toEqual(['thunder', 'lightning']);
     expect(incomingOf({ ...s, kuralSurumu: 132 }, [area]).map((x) => (x.kind === 'element' ? x.element : ''))).toEqual(['thunder']);
   });
-  it('Swallow: Bite önce yakalar, yakaladığını yutar; boyut sınırı; Yavru yok', () => {
+  // Görev OMEGA-YUTMA: 141'den beri tek Bite'ta yutma (`omegaYut141.test.ts`); bu test 140'ın yakalama + ikinci Bite kuralını sınar.
+  it('Swallow (≤ 140): Bite önce yakalar, yakaladığını yutar; boyut sınırı; Yavru yok', () => {
     const bite: BattleEvent = { type: 'attack_resolved', actorId: 'D', targetId: 'A', hit: true, label: 'Bite' } as BattleEvent;
-    const s = arena('omegyr', [foe('A', 4, { size: 'S' }), foe('B', 4, { size: 'M' })]);
+    const s = arena('omegyr', [foe('A', 4, { size: 'S' }), foe('B', 4, { size: 'M' })], 140);
+    const omegaSwallowEvents = (st: BattleState, ev: BattleEvent[]) => omegaSwallow(st, ev, scripted());
     const g = omegaSwallowEvents(s, [bite]);
     expect(g.map((e) => e.type)).toEqual(['grappled']);
     const s2 = applyEvents(s, g);
@@ -132,7 +134,7 @@ describe('GEM-TAM Faz 2: Tidal Surge ve Swallow', () => {
     expect(eff && eff.type === 'effect_added' ? [eff.effect.swallowedBy, eff.effect.swallow?.dice, eff.effect.swallow?.type, eff.effect.swallow?.escapeDamage] : null)
       .toEqual(['D', '3d6', 'necrotic', Math.ceil(C(s, 'D').maxHp * 0.1)]);
     expect(omegaSwallowEvents(s, [{ ...bite, targetId: 'B' } as BattleEvent])).toEqual([]);
-    expect(omegaSwallowEvents(arena('omeglet', [foe('A', 4, { size: 'S' })]), [bite])).toEqual([]);
+    expect(omegaSwallowEvents(arena('omeglet', [foe('A', 4, { size: 'S' })], 140), [bite])).toEqual([]);
     expect(omegaSwallowEvents(arena('omegyr', [foe('A', 4, { size: 'S' })], 132), [bite])).toEqual([]);
   });
 });

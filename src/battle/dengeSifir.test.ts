@@ -5,6 +5,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { effectWeight } from './ai/preview';
 import { DENGE_SIFIR_VERSION, dengeSifirOn } from './dengeSifirSurum';
+import { GEM_DOGRULA_VERSION } from './gemDogrulaSurum';
 import { mk } from './fixtures';
 import { startBattle } from './index';
 import { chooseCommand } from './ai';
@@ -71,9 +72,10 @@ describe('DENGE-SIFIR: taş ejderha denge katmanı 138 (`data/gem-tam3.json` `s1
     expect(hpAt('alphyr', DENGE_SIFIR_VERSION)).toBe(Math.round(getMonster('alphyr').hp * 1.1));
     expect(hpAt('alphyr', DENGE_SIFIR_VERSION - 1)).toBe(Math.round(getMonster('alphyr').hp * 1.4));
   });
-  it('138 birleşik ayarda her kol ±%25 (gerekçesiz) ve can sırası korunur', () => {
-    for (const id of Object.keys(GEM3.s138 ?? {}).filter((k) => !k.startsWith('_'))) {
-      const a = gemAyarAt(id, DENGE_SIFIR_VERSION)!;
+  // Görev GEM-IMZA-DOGRULA: 140 (s140 katmanı) için de aynı sınırlar.
+  it.each([DENGE_SIFIR_VERSION, GEM_DOGRULA_VERSION])('%i birleşik ayarda her kol ±%%25 (gerekçesiz) ve can sırası korunur', (V) => {
+    for (const id of Object.keys({ ...GEM3.s138, ...GEM3.s140 }).filter((k) => !k.startsWith('_'))) {
+      const a = gemAyarAt(id, V)!;
       const m = getMonster(id);
       for (const k of [a.can, a.hasar]) if (k !== undefined) expect(Math.abs(k - 1), id).toBeLessThanOrEqual(0.25);
       if (a.ac !== undefined) expect(Math.abs(a.ac), id).toBeLessThanOrEqual(m.ac * 0.25);
@@ -81,7 +83,7 @@ describe('DENGE-SIFIR: taş ejderha denge katmanı 138 (`data/gem-tam3.json` `s1
       if (a.dc !== undefined) expect(Math.abs(a.dc), id).toBeLessThanOrEqual(dc * 0.25);
     }
     for (const ids of HATLAR) {
-      const hp = ids.map((id) => hpAt(id, DENGE_SIFIR_VERSION));
+      const hp = ids.map((id) => hpAt(id, V));
       for (let i = 0; i < 3; i++) expect(hp[i]! / hp[i + 1]!, `${ids[i]} / ${ids[i + 1]}`).toBeLessThanOrEqual(0.85);
     }
   });

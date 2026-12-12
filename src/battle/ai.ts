@@ -28,6 +28,8 @@ import { ownDroppedNear } from './heldItems';
 import { TRANSMUTE_TYPES } from './sorcerer';
 import { buyucu93On } from './buyucu93Surum';
 import { dengeSifirOn } from './dengeSifirSurum';
+import { gemDogrulaOn } from './gemDogrulaSurum';
+import { omegaHolds } from './gemTam2Core';
 import { B94_KINDS, druidChoice94, paladinChoice94, rangerChoice94 } from './ai/b94';
 import { ws92On } from './ws92Surum';
 import { limitsOn, liftPlan } from './nesneAgirlik';
@@ -3218,6 +3220,8 @@ function burrowCommand65(state: BattleState, actor: Combatant, now: Command | nu
     return null;
   }
   if (altitudeOf(actor) !== 0 || !diggable(state, pos, actor)) return null;
+  // GEM-IMZA-DOGRULA (140+): Omega yutacağı rakibi tutarken kazmaz (kazı yakalamayı bitirir).
+  if (gemDogrulaOn(state) && omegaHolds(state, actor)) return null;
   const dig: Command = { type: 'vertical_move', actorId: actor.id, toFt: -BURROW_DEPTH_FT };
   // (b) kaçış
   // Yalnız turun başında (bu tur hareket ve eylem yok): çıkıp saldırdığı tur yüzeyde kalır, yeniden kazmak sonraki tur.
@@ -3257,6 +3261,9 @@ function dalgicDive(state: BattleState, actor: Combatant): Command | null {
   return tryCmd(state, actor, dive).ok ? dive : null;
 }
 
+/** GEM-IMZA-DOGRULA (140+): menzilli tehditten dalış yalnız kaçışta (can ≤ `kacisCan`); 139 ve altı her zaman. */
+const swimFlees = (state: BattleState, actor: Combatant): boolean => !gemDogrulaOn(state) || actor.hp <= actor.maxHp * K73E.kacisCan;
+
 function waterCommand65(state: BattleState, actor: Combatant, now: Command | null): Command | null {
   if (!actor.pos || !mapHasDeepWater(state)) return null;
   if (submerged(state, actor)) {
@@ -3274,12 +3281,13 @@ function waterCommand65(state: BattleState, actor: Combatant, now: Command | nul
     const foes = foesOf(state, actor);
     if (foes.some((f) => inWater(state, f))) return null;
     // Menzilli tehditten dalan yüzücü tehdit sürerken batık kalır (çıkıp yeniden dalma salınımı yok).
-    if (hasSwimSpeed(actor, state) && rangedThreat(state, actor)) return null;
+    // GEM-IMZA-DOGRULA (140+): yalnız kaçarken; saldıramayan yüzücü yüzeye çıkar (Alphatiny savaşı batıkta boş geçiriyordu).
+    if (hasSwimSpeed(actor, state) && rangedThreat(state, actor) && swimFlees(state, actor)) return null;
     return up();
   }
   if (!inWater(state, actor) || altitudeOf(actor) !== 0 || !hasSwimSpeed(actor, state)) return null;
   const dive: Command = { type: 'vertical_move', actorId: actor.id, toFt: -5 };
-  if (rangedThreat(state, actor)) {
+  if (rangedThreat(state, actor) && swimFlees(state, actor)) {
     if (tryCmd(state, actor, dive).ok) { k73eStats.diveAvoid++; return dive; }
     return null;
   }

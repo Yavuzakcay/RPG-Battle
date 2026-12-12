@@ -6,6 +6,9 @@
  * Görev KATALOG-F2: kadim yaratıkların listesi ayrı (`data/canavarlar-kadim.json` `ozellikler`, `scripts/katalog-f2-kadim.mjs`);
  * açıklamaları aynı dosyada. SRD listesi (330 canavar, 1318 kayıt) aynen denetlenir, kadim liste ayrıca.
  */
+import { gemTam3Monster } from '../battle/gemTam3Core';
+import { gemHatOf } from '../battle/gemTam2Core';
+import { CURRENT_RULES } from '../battle/ruleVersion';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { fuzyonMonsters, kadimMonsters, loadMonsters, monsters, muhurMonsters, yeniMonsters } from '../data';
 import { looksEnglish } from '../data/aciklamaDil';
@@ -59,7 +62,9 @@ describe('Canavar özellik ve eylem açıklamaları', () => {
   });
   it('sayısal tutarlılık: saldırının zarı, isabet bonusu ve kurtarma DC\'si açıklamada', () => {
     const bad: string[] = [];
-    for (const m of [...monsters, ...kadimMonsters(), ...yeniMonsters(), ...fuzyonMonsters()]) for (const a of m.attacks) {
+    // GEM-IMZA-DOGRULA: taş ejderhaların metni savaştaki değerleri (135 + 138 denge kolları) yazar; karşılaştırma o katmanla.
+    for (const m0 of [...monsters, ...kadimMonsters(), ...yeniMonsters(), ...fuzyonMonsters()]) for (const a of (gemHatOf(m0.id) ? gemTam3Monster(m0, CURRENT_RULES) : m0).attacks) {
+      const m = m0;
       const key = L[m.id]?.find((e) => e.tur !== 'trait' && slug(e.ad.replace(/ \(.*$/, '')) === slug(a.name))?.anahtar;
       const tr = key ? TR[key] : undefined;
       if (!tr) continue;

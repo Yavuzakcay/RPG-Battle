@@ -5,6 +5,7 @@
 import data from '../../data/gem-tam3.json';
 import { GEM_TAM3_VERSION } from './gemTam3Surum';
 import { DENGE_SIFIR_VERSION } from './dengeSifirSurum';
+import { GEM_DOGRULA_VERSION } from './gemDogrulaSurum';
 import { gemHatOf } from './gemTam2Core';
 import type { Monster } from '../data';
 
@@ -13,13 +14,17 @@ import type { Monster } from '../data';
 export interface GemSaldiriAyar { recharge?: number; zar?: string; alanFt?: number }
 export interface GemAyar { can?: number; hasar?: number; isabet?: number; dc?: number; ac?: number; saldiri?: Record<string, GemSaldiriAyar> }
 /** `gerekce`: ±%25'i aşan kol (`<kimlik>.<kol>`) ve gerekçesi. */
-export const GEM3 = data as unknown as { ayar: Record<string, GemAyar>; gerekce?: Record<string, string>; s138?: Record<string, GemAyar> };
+export const GEM3 = data as unknown as { ayar: Record<string, GemAyar>; gerekce?: Record<string, string>; s138?: Record<string, GemAyar>; s140?: Record<string, GemAyar> };
 
-/** Görev DENGE-SIFIR (138+): `s138` satırı aynı kimliğin 135 ayarının üstüne yazılır (yalnız verilen kollar). */
+/**
+ * Görev DENGE-SIFIR (138+): `s138` satırı aynı kimliğin 135 ayarının üstüne yazılır (yalnız verilen kollar). Görev
+ * GEM-IMZA-DOGRULA (140+): `s140` onun da üstüne (Alfa: yüzücü yapay zekâsı düzelince yeniden ayar).
+ */
 export function gemAyarAt(id: string, v: number): GemAyar | undefined {
   const a = GEM3.ayar[id];
   const b = v >= DENGE_SIFIR_VERSION ? GEM3.s138?.[id] : undefined;
-  return b ? { ...a, ...b } : a;
+  const c = v >= GEM_DOGRULA_VERSION ? GEM3.s140?.[id] : undefined;
+  return b || c ? { ...a, ...b, ...c } : a;
 }
 
 /** "XdY+Z" zarını k ile ölçekler (zar sayısı en az 1, sabit yuvarlanır); ayrıştırılamazsa aynen. */

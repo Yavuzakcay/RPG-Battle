@@ -8,6 +8,9 @@ import { gemImzaOn } from './gemImzaSurum';
 import { gemDengeOn } from './gemDengeSurum';
 import { gemTam1On } from './gemTamSurum';
 import { gemTam3On } from './gemTam3Surum';
+import { dalisSpec } from './dalisCore';
+import { gemDogrulaOn } from './gemDogrulaSurum';
+import { omegaYutOn } from './omegaYutSurum';
 import { GEM2, gem2Of } from './gemTam2Core';
 import type { BattleState, Combatant } from './types';
 
@@ -136,16 +139,31 @@ export function gemImzaSetup(state: Pick<BattleState, 'kuralSurumu' | 'hexFeet'>
 }
 
 /** Kart satırının değerleri (arayüz `t().battle.drawer.gemImza`). */
-export type GemLine = { hat: 'omegaSig' } | { hat: 'omegaDerin'; ft: number; zorunlu: boolean; tekTur?: boolean } | { hat: 'sigma'; pct: number; gizli?: boolean; prizma?: boolean }
-  | { hat: 'delta'; ft: number; yariFt?: number; zar?: string; dc?: number } | { hat: 'gamma'; shield: number; aura: number; recharge: number };
-export function gemLineOf(state: Pick<BattleState, 'kuralSurumu'>, c: Pick<Combatant, 'monsterId'>): GemLine | null {
+export type GemLine = { hat: 'omegaSig' } | { hat: 'omegaDerin'; ft: number; zorunlu: boolean; tekTur?: boolean; /** 140: yutacağı rakibi tutarken kazmaz (141'de yakalama yok). */ tutar?: boolean } | { hat: 'sigma'; pct: number; gizli?: boolean; prizma?: boolean }
+  | { hat: 'delta'; ft: number; yariFt?: number; zar?: string; dc?: number } | { hat: 'gamma'; shield: number; aura: number; recharge: number }
+  | { hat: 'alfa'; ft: number; zar: string; dc: number; itmeFt: number; recharge: number; dalis?: { dc: number; derinlikFt: number } };
+export function gemLineOf(state: Pick<BattleState, 'kuralSurumu'>, c: Pick<Combatant, 'monsterId'> & Partial<Pick<Combatant, 'attacks' | 'shape'>>): GemLine | null {
   const s = gemSpec(state, c);
-  if (!s) return null;
+  if (!s) return alfaLineOf(state, c);
   switch (s.hat) {
-    case 'omega': return s.kazi === 'derin' ? { hat: 'omegaDerin', ft: s.kazmaFt ?? 0, zorunlu: !!s.zorunlu, ...(s.tekTur ? { tekTur: true } : {}) } : { hat: 'omegaSig' };
+    case 'omega': return s.kazi === 'derin' ? { hat: 'omegaDerin', ft: s.kazmaFt ?? 0, zorunlu: !!s.zorunlu, ...(s.tekTur ? { tekTur: true } : {}), ...(gemDogrulaOn(state) && !omegaYutOn(state) ? { tutar: true } : {}) } : { hat: 'omegaSig' };
     // Görev GEM-TAM Faz 2 (134+): Prism Ward oranı evreden.
     case 'sigma': { const g2 = gem2Of(state, c); return { hat: 'sigma', pct: Math.round((g2 ? GEM2.prizma.oran[g2.evre] ?? 0 : s.yansitma ?? 0) * 100), ...(s.konumGizli ? { gizli: true } : {}), ...(g2 ? { prizma: true } : {}) }; }
     case 'delta': return { hat: 'delta', ft: s.yukselFt ?? 0, ...(s.yariFt ? { yariFt: s.yariFt } : {}), ...(s.dalisZar ? { zar: s.dalisZar, dc: s.dalisDc ?? 0 } : {}) };
     case 'gamma': return { hat: 'gamma', shield: s.kalkan ?? 0, aura: s.auraFt ?? 0, recharge: s.recharge ?? 5 };
   }
+}
+
+/**
+ * Görev GEM-IMZA-DOGRULA: Alfa'nın bonus eylemli imzası yok; imzası Tidal Surge (134+) ve Alphazar'da Derin Dalış. Kart
+ * satırı yalnız metin: değerler savaşçının saldırısından (denge katmanı dahil), dalış `data/dalis.json`'dan.
+ */
+function alfaLineOf(state: Pick<BattleState, 'kuralSurumu'>, c: Pick<Combatant, 'monsterId'> & Partial<Pick<Combatant, 'attacks' | 'shape'>>): GemLine | null {
+  if (gem2Of(state, c)?.hat !== 'alpha') return null;
+  const a = c.attacks?.find((x) => x.name === 'Tidal Surge');
+  if (!a?.save) return null;
+  const itme = /pushed (\d+) feet/.exec(a.rider ?? '')?.[1];
+  const d = dalisSpec(state, { monsterId: c.monsterId, shape: c.shape });
+  return { hat: 'alfa', ft: a.area?.sizeFt ?? 0, zar: a.damageDice ?? '', dc: a.save.dc, itmeFt: itme ? Number(itme) : 0, recharge: a.recharge ?? 5,
+    ...(d ? { dalis: { dc: d.dc, derinlikFt: d.derinlikFt } } : {}) };
 }

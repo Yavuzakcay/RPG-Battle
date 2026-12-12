@@ -16,6 +16,9 @@ import { IMZA_SPECS } from '../imza';
 import { occupantAt, terrainAt } from '../movement';
 import { teleportHexes } from '../teleport';
 import { abilitiesOf, abilityReady } from '../monsterAbilities';
+import { omegaHolds } from '../gemTam2Core';
+import { gemDogrulaOn } from '../gemDogrulaSurum';
+import { GEM_IMZA_ID } from '../gemImzaCore';
 import type { BattleState, Combatant, Command } from '../types';
 import { registerAction, type AiHelpers } from './actions';
 import { difficultyOf } from './evaluate';
@@ -108,6 +111,8 @@ export function abilityCands(s: BattleState, a: Combatant, h: AiHelpers): Comman
   const out: Command[] = [];
   for (const ab of abilitiesOf(s, a)) {
     if (!abilityReady(a, ab) || ab.kind === 'ethereal' || ab.toggle) continue;
+    // GEM-IMZA-DOGRULA (140+): Omega yutacağı rakibi tutarken kazmaz (kazı yakalamayı bitirir).
+    if (ab.id === GEM_IMZA_ID && gemDogrulaOn(s) && omegaHolds(s, a)) continue;
     out.push({ type: 'monster_ability', actorId: a.id, abilityId: ab.id });
     if (ab.kind === 'pull' || ab.kind === 'save' || ab.kind === 'swallow') for (const f of h.foes.slice(0, 2)) out.push({ type: 'monster_ability', actorId: a.id, abilityId: ab.id, targetId: f.id });
   }

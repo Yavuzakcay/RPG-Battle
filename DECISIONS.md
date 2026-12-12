@@ -2,6 +2,66 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## OMEGA-YUTMA: Omega Swallow tek Bite'ta (2026-12-12; kural sürümü 141, kayıt sürümü 40 aynı)
+
+Kullanıcı kararı: yutma gerçek olsun; 140'ta Bite önce yakalıyor, ikinci Bite yutuyordu ve yakalama sürmediği için savaşta hiç
+yutma olmuyordu (30 tohumda 0). Tek sabit `src/battle/omegaYutSurum.ts` `OMEGA_YUT_VERSION`; veri `data/gem-tam2.json` `yut.s141`.
+
+- **Kural (141+):** Omega (Genç ve üstü) Bite isabetinde boyu sığan hedef (Genç ve Yetişkin Medium ve altı, Kadim Large ve altı) DEX
+  kurtarması atar, DC = imza nefesinin DC'si; başarısızsa yakalanmadan yutulur (Blinded, Restrained, tam siper, Omega'nın tur başında
+  3d6/6d6/10d6 necrotic; bir turda azami canının %10'u kadar hasarda Omega CON 15, başarısızsa kusar). Omega bir seferde tek yaratık
+  yutar.
+- **Çıkış:** yutulan kendi her tur sonunda STR kurtarmasını yineler (aynı DC), başarıda çıkar (`effects.ts` `repeatSave`; yer
+  `swallow92.ts` `syncSwallowed`). ⚠ Çıkış kurtarması STR seçildi (kullanıcı "başarılı kurtarmada çıkar" dedi, yetenek belirtmedi;
+  midede Restrained DEX kurtarmasını dezavantajlı yapardı).
+- **Boyut:** Genç'in sınırı Small → Medium (kullanıcı önerisi "Medium ya da küçük"); Kadim Large kaldı.
+- **YZ:** 140'ın "yutacağı rakibi tutarken kazmaz" kilidi 141'de boşta (yakalama yok); kart metni sürüme göre.
+- **Dungeondex:** Swallow satırı 141 kuralıyla (üretici `scripts/katalog-f2-kadim.mjs`), Burrow In'den tutma notu kalktı.
+- **Ölçüm** (`DENGE.md`): Omeganair %58/%72, Omeganite %36/%84, Omegazar Normal %18 (hedef %20–30 altı; ayar yetkisi
+  verilmediği için istisna, öneri `data/boss-denge-olcum.json`). Test `src/battle/omegaYut141.test.ts`; `gemTam134.test.ts`'in
+  Swallow testi 140'a sabitlendi.
+
+## Korkuluk (Scarecrow) %83 istisnası onaylandı (2026-12-12)
+
+- Kullanıcı kararı: Korkuluk Normal %83, hedef %60–80'in biraz üstünde; istisna olarak kabul, olduğu gibi kalır (veri, liste ve
+  139 kuralı aynı). Satır `harita/belgeler/DENGE.md` "TEMIZLIK-DND C kalanları".
+
+## GEM-IMZA-DOGRULA: Alfa yüzücü YZ, Omega Swallow kazı kilidi, Dungeondex imzaları ve savaş değerleri (2026-12-12; kural sürümü 140, kayıt sürümü 40 aynı)
+
+Kaynak rapor `harita/belgeler/GEM-IMZA-DOGRULA.md` (düzeltme durumu tablosu sonunda). Tek sabit `src/battle/gemDogrulaSurum.ts`
+`GEM_DOGRULA_VERSION`; 139 ve altı eski davranış. Testler `src/battle/gemDogrula.test.ts`, `src/dungeondex/gemDexDogrula.test.ts`.
+
+- **Yüzücü yapay zekâsı (140, iki taraf, bütün yüzücüler):** K73e'nin "menzilli tehdit sürerken batık kal" kuralı ve yüzeyde
+  dalma kaçınması yalnız can ≤ `k73e.kacisCan` iken işler (`ai.ts` `waterCommand65` `swimFlees`). Alphatiny ilk turda dalıp
+  savaşı batıkta boş geçiriyordu (139: 10 tohumda 110 turun 106'sı boş; 140: 55 turun 55'inde eylem). Alphanair ve Alphanite de
+  artık her tur savaşıyor. Lake Horse aynı kuraldan etkilenir; yeniden ölçülmedi.
+- **Omega Swallow (140):** Bite yakaladıktan sonra imza kazısı ve K73e kazısı yakalamayı bitirdiği için ikinci Bite hiç gelmiyordu.
+  Swallow evresindeki Omega, yutabileceği boyda yaşayan bir rakibi tutarken kazmaz (`gemTam2Core.ts` `omegaHolds`: imza YZ'si
+  `ai/behaviors.ts`, `gemImzaAiCommand`, `burrowCommand65`; Kadim'in tur sonu zorunlu kazısı `gemImza.ts`). Kalan sorun tasarım:
+  30 tohumda 43 yakalama, 0 yutma (hedef kaçış kontrolü ya da Misty Step ile kurtuluyor, pençeler hedefi aynı Multiattack'ta
+  düşürüyor, Omega düşüyor; Genç'in sınırı Small ve standart partide Small yok). Kullanıcı kararıyla 141'de tek Bite'ta yutma (OMEGA-YUTMA).
+- **Dungeondex (sürümsüz, yalnız gösterim):** taş ejderhaların Dungeondex kaydı savaşın güncel katmanıyla (`catalog.ts`
+  `gemTam3Monster(…, CURRENT_RULES)`; can zarı, AC, isabet, DC, zar, Recharge, Tidal Surge alanı). Üretici
+  `scripts/katalog-f2-kadim.mjs` `imzaFeatures` imza satırlarını yazar (TR/EN): Omega Burrow In (sığ/derin) ve Swallow, Sigma
+  Crystal Invisibility ve Prism Ward, Delta Soar ve Storm Veil, Gamma Force Shield ve Frozen Dread, Alphazar Deep Dive; satırlar
+  `imza` etiketli, kaydın `traits` listesine girmez (motor ayrıştırmasın). Derin Omega'da kazma hızı. Alfa'nın bonus eylemli imzası
+  yok; kullanıcı kararıyla yeni mekanik yazılmadı, savaş kartına Tidal Surge/Derin Dalış satırı eklendi (aşağıda).
+- **Üretici koruması:** `katalog-f2-kadim.mjs` `data/sim-boss.json`'daki mevcut taş ejderha (`mucevher`) satırlarını artık ezmez,
+  yalnız eksik olanı ekler (GEM-TAM-3 ve DENGE-SIFIR'ın elle ayarları sessizce geri dönüyordu).
+- **Omegazar savaş kartı:** derin kazı metnindeki çelişki düzeltildi (tek tur kuralı önce, zorunlu kazı "bunun dışında"; TR/EN).
+- **Test değişikliği:** `src/dungeondex/canavarAciklama.test.ts` sayısal tutarlılığı taş ejderhalarda savaş katmanıyla karşılaştırır
+  (metin artık o değerleri yazıyor).
+- **Denge (kullanıcı kararı 2026-12-12: en çok iki ayar turu, Alfa hattının canavar verisi bu özgün hat için izinli):** Alfa
+  140'ta yeniden ölçüldü; 139 ölçümü çoğunlukla hareketsiz ejderhayla alınmıştı. Alphanite Normal %76 → `data/gem-tam3.json`
+  `s140` (yalnız 140+; `gemAyarAt`): can 1,2, hasar 1,25, isabet/DC/AC +3 → Normal %42, Kolay %83. Alphanair Kolay desteği 150 → 80
+  geçici can (%97 → %91, hedef üstü, istisna). Alphatiny Normal %62 istisna (kullanıcı kabulü). Alphazar aralıkta. Ayrıntı
+  `harita/belgeler/DENGE.md` "GEM-IMZA-DOGRULA ve OMEGA-YUTMA", kayıt `data/boss-denge-olcum.json` (kilit `s140`'ı da sayar).
+- **Alfa savaş kartı satırı (kullanıcı kararı: yeni mekanik yok, yalnız metin):** imzası Tidal Surge (+ Alphazar'da Derin Dalış);
+  değerler savaşçının saldırısından ve `data/dalis.json`'dan (`gemImzaCore.ts` `gemLineOf` → `alfa`).
+- **Lake Horse hızlı ölçümü** (`sim:liste --kural-surumu`): kendi senaryosunda %50 → %70 (zaman aşımı %30 → %3); `DENGE.md`.
+- **Baz yaratık imzası denetimi** (yalnız belge): barış etkileri yok, yoldaş güçleri kısmi (bağlanmadı), nefes ekleri ve Omega kilidi
+  var; tablo `harita/belgeler/GEM-IMZA-DOGRULA.md`.
+
 ## TEMIZLIK-DND C kalanları: stat bloğu uyumu esas, tek boss için SRD bütçe gösterimi (2026-12-12; kural sürümü 139, kayıt sürümü 40 aynı)
 
 Kullanıcı kararı: TEMIZLIK-DND C'nin kullanıcıya bırakılan beş maddesinde SRD stat bloğu uyumu esas; özgün olan Han-ı Yağma ve tek
