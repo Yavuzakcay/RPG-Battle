@@ -2,6 +2,21 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: GEM-IMZA-DOGRULA (2026-12-12, kural sürümü 140) — yüzücü yapay zekâsı: Lake Horse hızlı ölçümü
+
+Yüzücü YZ değişikliği (140: menzilli tehditten yalnız kaçarken dalar ve batık kalır) bütün yüzücüleri etkiler. Hızlı ölçüm:
+`npm run sim:liste -- 30 <senaryo> --seviye 5 --liste '{"lake-horse":5}' --kural-surumu 139|141` (standart parti, 5. seviye, tohum
+1–30; 141'de Lake Horse için 140 ile aynı). Sütunlar: parti kazancı / zaman aşımı.
+
+| Senaryo | 139 | 141 | Not |
+|---|---|---|---|
+| orman-heykel (Lake Horse'un kendi satırı) | %50 / %30 | **%70** / %3 | 100 tohumlu satır 139'da %59 (aralık altı); 141'de hedef %60–80'e girmesi bekleniyor |
+| k29-batak-adalar | %17 / %30 | %47 / %3 | |
+| k29-col-vaha | %27 / %7 | %13 / %3 | yüzücü artık yüzeyde savaşıyor; parti daha çok kaybediyor |
+| k36-iskele | %0 / %0 | %0 / %0 | ×5 bu haritada parti için çok güçlü (değişmedi) |
+
+Zaman aşımları %3'e indi: 139'daki "kazanılamayan" savaşların çoğu batıkta bekleyen yüzücüden. Liste ve veri değişmedi.
+
 ## Not: DENGE-SIFIR (2026-12-12, kural sürümü 138; dalda 137, birleştirmede TEMIZLIK-DND 137 aldı) — ejderha boss satırları, aralık dışı satır kalmadı
 
 Ölçüm: `npm run sim:boss -- 100 --boss <kimlik> --partiler k18-fighter,k18-wizard --kol hazırlıklı` (iki partinin ortalaması,
