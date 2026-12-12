@@ -116,7 +116,7 @@
   "alphadrake": {"can": 1.2, "hasar": 1.25, "isabet": 3, "dc": 3, "ac": 3}
  },
  "s142": {
-  "_aciklama": "Görev OMEGA-DREN (kural sürümü 142+): `ayar`, `s138` ve `s140` üstüne yazılan alanlar (`gemAyarAt`; 141 ve altı aynen). Omegazar Crimson Smoke'unun can düşüşü (`drainMax`) alan yolunda bağlanınca Normal %18 → %12, Kolay %70 → %56 (100 tohum, iki parti). Kullanıcı kararıyla tek küçük ayar turu: hasar 0,9 (can düşüşü alınan hasar kadar olduğundan hasar kolu). Kol ±%25 içinde (test `src/battle/dengeSifir.test.ts`).",
+  "_aciklama": "Görev OMEGA-DREN (kural sürümü 142+): `ayar`, `s138` ve `s140` üstüne yazılan alanlar (`gemAyarAt`; 141 ve altı aynen). Omegazar Crimson Smoke'unun can düşüşü (`drainMax`) alan yolunda bağlanınca Normal %18 → %12, Kolay %70 → %56 (100 tohum, iki parti). Kullanıcı kararıyla tek küçük ayar turu: hasar 0,9 (can düşüşü alınan hasar kadar olduğundan hasar kolu) → Normal %23 (aralıkta), Kolay %65 (hedef altı, istisna; ikinci tur yok). Kol ±%25 içinde (test `src/battle/dengeSifir.test.ts`).",
   "omegawyrm": {"hasar": 0.9}
  }
 }

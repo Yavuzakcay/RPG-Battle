@@ -2,6 +2,25 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: OMEGA-DREN (2026-12-12, kural sürümü 142) — Omega nefesinin can düşüşü, Omega yeniden ölçümü ve Omegazar ayarı
+
+Ölçüm: `npm run sim:boss -- 100 --boss <kimlik> --partiler k18-fighter,k18-wizard --kol hazırlıklı` (iki partinin ortalaması,
+tohum 1–100, Normal ve Kolay); kayıt `data/boss-denge-olcum.json` (`bossDengeKaydet.ts`), kilit yeşil. 142'de Omeganite/Omegazar
+Crimson Smoke'unda kurtarma toplamı 15'in altında kalan hedefin azami canı aldığı hasar kadar düşüyor (`drainMax` alan yolunda
+bağlandı, DECISIONS.md OMEGA-DREN). Omeganair'in nefesinde can düşüşü yok; satır regresyon denetimi olarak ölçüldü (141 ile aynı).
+Hedefler: taş Normal Genç %50–65, Yetişkin %30–50, Kadim %20–30; Kolay %70–85.
+
+| Satır | Normal 141 | Normal 142 | Kolay 141 | Kolay 142 | Değişiklik | Durum |
+|---|---:|---:|---:|---:|---|---|
+| Omeganair (Genç) | %58 | %58 | %72 | %72 | yok (nefeste can düşüşü yok) | aralıkta |
+| Omeganite (Yetişkin) | %36 | %36 | %84 | %79 | yok | aralıkta |
+| Omegazar (Kadim), ayarsız | %18 | %12 | %70 | %56 | — | ikisi de daha aşağı düştü → tek ayar turu |
+| Omegazar (Kadim), ayarlı | | **%23** | | **%65** | `gem-tam3` `s142`: hasar 0,9 (yalnız 142+) | Normal aralıkta (141 istisnası kalktı); Kolay altında: **istisna** |
+
+Ayar turu (kullanıcı kararı: bir satır daha aşağı düşerse tek tur, can ya da hasar 0,9; ikinci tur yok): Omegazar hasar 0,9
+seçildi, çünkü can düşüşü alınan hasar kadar; can kolu denenmedi. Kolay %65 için öneri (uygulanmadı, ölçülmedi): Kolay desteği
+300 → 400 geçici can.
+
 ## Not: GEM-IMZA-DOGRULA ve OMEGA-YUTMA (2026-12-12, kural sürümü 140–141) — Alfa yeniden ölçümü ve ayarı, Omega 141
 
 Ölçüm: `npm run sim:boss -- 100 --boss <kimlik> --partiler k18-fighter,k18-wizard --kol hazırlıklı --zorluk normal|kolay` (iki

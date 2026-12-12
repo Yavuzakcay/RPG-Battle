@@ -2,6 +2,29 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## OMEGA-DREN: Omega nefesinin can düşüşü alan yolunda (2026-12-12; kural sürümü 142, kayıt sürümü 40 aynı)
+
+Kullanıcı kararı: GEM-IMZA-DOGRULA denetiminde "yok" çıkan Omega nefesi "en yüksek can düşüşü" mevcut `src/battle/drain.ts` ile yeni
+mekanik yazmadan bağlanabiliyorsa bağlansın. Tek sabit `src/battle/omegaDrenSurum.ts` `OMEGA_DREN_VERSION`; 141 ve altı aynen.
+
+- **Neden işlemiyordu:** veri vardı (Omeganite/Omegazar `riders["Crimson Smoke"].drainMax`, `scripts/katalog-f2-kadim.mjs`
+  `ekVeri`), ama `drainEvents` yalnız tek hedefli save yolundan (`monsters.ts`) ve isabetten çağrılıyordu; canavar alan saldırısı
+  yolu (`areaAttack.ts` `areaSaveEvents`) onu hiç çağırmıyordu. Kart metni "en yüksek canı aldığı hasar kadar düşer" diyordu.
+- **Bağlantı (142+):** `areaSaveEvents` hedef başına aynı `drainEvents`'i çağırır (miktar: dirençten sonra alınan hasar; olay
+  `max_hp_drained`, anahtar `monsterDrain`). Yeni olay, alan ya da ilkel yok. Koşul: taş ejderha imza nefesinde öteki ekler gibi
+  kademeyle (kurtarma toplamı < 15; ≥ 15 ek yok), öteki canavarlarda başarısız save'de (tek hedefli yolla aynı). ⚠ Kademe ×2 düşüşü
+  iki katına çıkarmaz (miktar alınan hasar; ×2 süre/zar/itmeye). Taramada başka hiçbir canavar alan saldırısında
+  `drainMax`/`abilityDrain` verisi yok (150 alan saldırısı), yani bugün yalnız bu iki nefes değişir; test 142 = 141 başka ejderhada.
+- **Denge** (`harita/belgeler/DENGE.md` "OMEGA-DREN"; 100 tohum): Omeganair %58/%72 ve Omeganite %36/%79 aralıkta. Omegazar ayarsız
+  %18 → %12 / %70 → %56 düştü; kullanıcı kararıyla tek ayar turu `data/gem-tam3.json` `s142` (yalnız 142+, `gemAyarAt`):
+  hasar 0,9 → Normal %23 (aralıkta; 141'in Normal istisnası kalktı), Kolay %65 (**istisna**, ikinci tur yok; öneri
+  `data/boss-denge-olcum.json`). Kilit ve araçlar `s142`'yi de sayar (`bossDengeKilit.ts`, `bossDengeKaydet.ts`, `bossRun.ts`
+  `--gem`); Dungeondex yeniden üretildi (Omegazar zarları ×0,9).
+- **Test:** `src/battle/omegaDren.test.ts`; `src/battle/dengeSifir.test.ts` sınır testi 142'yi de sınar (o sürümde katmanı
+  olmayan kimliği atlar).
+- **Doğrulama:** typecheck, ilgili testler, build, `check:harita` (92/92) ve `check:ses` (15/15; ikisi de `PW_CHROMIUM` ile kurulu
+  Chromium'da, projenin Playwright'ı kendi tarayıcısını bulamadı).
+
 ## OMEGA-YUTMA: Omega Swallow tek Bite'ta (2026-12-12; kural sürümü 141, kayıt sürümü 40 aynı)
 
 Kullanıcı kararı: yutma gerçek olsun; 140'ta Bite önce yakalıyor, ikinci Bite yutuyordu ve yakalama sürmediği için savaşta hiç
