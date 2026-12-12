@@ -17,13 +17,22 @@ mekanik yazmadan bağlanabiliyorsa bağlansın. Tek sabit `src/battle/omegaDrenS
   `drainMax`/`abilityDrain` verisi yok (150 alan saldırısı), yani bugün yalnız bu iki nefes değişir; test 142 = 141 başka ejderhada.
 - **Denge** (`harita/belgeler/DENGE.md` "OMEGA-DREN"; 100 tohum): Omeganair %58/%72 ve Omeganite %36/%79 aralıkta. Omegazar ayarsız
   %18 → %12 / %70 → %56 düştü; kullanıcı kararıyla tek ayar turu `data/gem-tam3.json` `s142` (yalnız 142+, `gemAyarAt`):
-  hasar 0,9 → Normal %23 (aralıkta; 141'in Normal istisnası kalktı), Kolay %65 (**istisna**, ikinci tur yok; öneri
+  hasar 0,9 → Normal %23 (aralıkta; 141'de onaylı %18 Normal istisnası 142 kaydında gerekmiyor, 141 ve altı aynen), Kolay %65 (**istisna**, ikinci tur yok; öneri
   `data/boss-denge-olcum.json`). Kilit ve araçlar `s142`'yi de sayar (`bossDengeKilit.ts`, `bossDengeKaydet.ts`, `bossRun.ts`
   `--gem`); Dungeondex yeniden üretildi (Omegazar zarları ×0,9).
 - **Test:** `src/battle/omegaDren.test.ts`; `src/battle/dengeSifir.test.ts` sınır testi 142'yi de sınar (o sürümde katmanı
   olmayan kimliği atlar).
 - **Doğrulama:** typecheck, ilgili testler, build, `check:harita` (92/92) ve `check:ses` (15/15; ikisi de `PW_CHROMIUM` ile kurulu
   Chromium'da, projenin Playwright'ı kendi tarayıcısını bulamadı).
+## GEM-IMZA-DOGRULA ve OMEGA-YUTMA sonrası kullanıcı kararları (2026-12-12; kod ve kural sürümü aynı)
+
+- **Omegazar Normal %18** (hedef %20–30): istisna onaylandı, ayar yapılmaz (`data/boss-denge-olcum.json` `istisna`).
+- **Alphanair Kolay %91** (hedef %70–85): istisna onaylandı, geçici can 80 kalır.
+- **Omega yutmasından çıkış STR kurtarmasıyla** (141): onaylandı (önceki ⚠ kapandı).
+- **Lake Horse** 139 → 141 hızlı ölçümü kabul (`DENGE.md`).
+- **Barış etkileri ve yoldaş güçleri** (Sigma koruma/charm, Delta dinginlik; Radiant Mending, Force Bulwark, Tide Passage,
+  Earthen Path, Serene Presence): **Serüven aşamasına kaldı**; o zamana dek kod yazılmaz (denetim tablosu
+  `harita/belgeler/GEM-IMZA-DOGRULA.md`).
 
 ## OMEGA-YUTMA: Omega Swallow tek Bite'ta (2026-12-12; kural sürümü 141, kayıt sürümü 40 aynı)
 
@@ -35,7 +44,7 @@ yutma olmuyordu (30 tohumda 0). Tek sabit `src/battle/omegaYutSurum.ts` `OMEGA_Y
   3d6/6d6/10d6 necrotic; bir turda azami canının %10'u kadar hasarda Omega CON 15, başarısızsa kusar). Omega bir seferde tek yaratık
   yutar.
 - **Çıkış:** yutulan kendi her tur sonunda STR kurtarmasını yineler (aynı DC), başarıda çıkar (`effects.ts` `repeatSave`; yer
-  `swallow92.ts` `syncSwallowed`). ⚠ Çıkış kurtarması STR seçildi (kullanıcı "başarılı kurtarmada çıkar" dedi, yetenek belirtmedi;
+  `swallow92.ts` `syncSwallowed`). Çıkış kurtarması STR (2026-12-12 kullanıcı onayladı; ilk seçim gerekçesi: kullanıcı "başarılı kurtarmada çıkar" dedi, yetenek belirtmedi;
   midede Restrained DEX kurtarmasını dezavantajlı yapardı).
 - **Boyut:** Genç'in sınırı Small → Medium (kullanıcı önerisi "Medium ya da küçük"); Kadim Large kaldı.
 - **YZ:** 140'ın "yutacağı rakibi tutarken kazmaz" kilidi 141'de boşta (yakalama yok); kart metni sürüme göre.

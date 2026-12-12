@@ -15,7 +15,7 @@ Hedefler: taş Normal Genç %50–65, Yetişkin %30–50, Kadim %20–30; Kolay 
 | Omeganair (Genç) | %58 | %58 | %72 | %72 | yok (nefeste can düşüşü yok) | aralıkta |
 | Omeganite (Yetişkin) | %36 | %36 | %84 | %79 | yok | aralıkta |
 | Omegazar (Kadim), ayarsız | %18 | %12 | %70 | %56 | — | ikisi de daha aşağı düştü → tek ayar turu |
-| Omegazar (Kadim), ayarlı | | **%23** | | **%65** | `gem-tam3` `s142`: hasar 0,9 (yalnız 142+) | Normal aralıkta (141 istisnası kalktı); Kolay altında: **istisna** |
+| Omegazar (Kadim), ayarlı | | **%23** | | **%65** | `gem-tam3` `s142`: hasar 0,9 (yalnız 142+) | Normal aralıkta (141'de onaylı %18 istisnası 142'de gerekmiyor); Kolay altında: **istisna** |
 
 Ayar turu (kullanıcı kararı: bir satır daha aşağı düşerse tek tur, can ya da hasar 0,9; ikinci tur yok): Omegazar hasar 0,9
 seçildi, çünkü can düşüşü alınan hasar kadar; can kolu denenmedi. Kolay %65 için öneri (uygulanmadı, ölçülmedi): Kolay desteği
