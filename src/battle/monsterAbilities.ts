@@ -9,6 +9,7 @@
  *   (bağlı alan), Hydra başları, zıplama; tur başı/sonu (`monsterTurnEvents`), ölüm patlaması (`deathBurstEvents`),
  *   hasar tepkileri (`damage-effects.ts`: emme, Freeze, Aversion to Fire).
  */
+import { basariBagisikId, basariBagisikOn } from './basariBagisikSurum';
 import { yakindaOn } from './yakindaSurum';
 import { notesOf, ozelKapali, ozelOf } from './ozelCanavar';
 import { adjacentFt, adjacentHexes, ftToHex, hexesWithin, hexToFt, withinFt } from '../rules/hexScale';
@@ -60,6 +61,8 @@ export interface MonsterAbility extends Omit<LegendaryAction, 'kind'>, Pick<K109
   uses?: number; recharge?: number;
   moveOnly?: boolean; fullMove?: boolean; waterOnly?: boolean; dimOnly?: boolean; fullMoveNoOA?: boolean;
   grant?: Array<'dash' | 'disengage' | 'hide'>; jumpFt?: number; leapFt?: number; pushOnSave?: number; noHalf?: boolean;
+  /** Kural sürümü 139 (`basariBagisikSurum.ts`): başarılı kurtarma hedefi bu kaynağın bu yeteneğine savaş sonuna dek bağışık yapar (SRD 24 saat). */
+  basariBagisik?: boolean;
   needsCondition?: string; afterBloodiedHit?: boolean; escalate?: string; breakOnDamage?: boolean; sleepUnder?: number;
   attackBonus?: number; trample?: boolean; grappleDc?: number; untilEscape?: boolean; attackAdv?: boolean; grants?: string[];
   breakOnAct?: boolean; concentration?: boolean; light?: number; toggle?: boolean; healDice?: string; pullFt?: number;
@@ -316,6 +319,9 @@ export function abilityEvents(state: BattleState, actor: Combatant, a: MonsterAb
     }
     case 'save': {
       if (a.needsCondition) foes = foes.filter((f) => f.conditions.includes(a.needsCondition as string) && hexToFt(distance(hexOf(f), hexOf(actor)), state) <= (a.rangeFt ?? 5));
+      // Kural sürümü 139: başarılı kurtarmadan sonra bu kaynağın bu yeteneğine bağışık olan seçilmez.
+      const bagisik = a.basariBagisik && basariBagisikOn(state) ? basariBagisikId(actor.id, a.id) : null;
+      if (bagisik) foes = foes.filter((f) => !(f.effects ?? []).some((e) => e.id === bagisik));
       if (a.attackBonus !== undefined) return attackLike(state, actor, a, foes, rng);
       let pre: BattleEvent[] = [];
       let cur = state;
@@ -341,6 +347,12 @@ export function abilityEvents(state: BattleState, actor: Combatant, a: MonsterAb
       }
       const out = [...pre, ...legendarySave(cur, me, spec, foes, rng)];
       if (out.length === pre.length) return [];
+      if (bagisik) {
+        for (const e of out.slice(pre.length)) {
+          if (e.type !== 'save_resolved' || !e.success) continue;
+          out.push({ type: 'effect_added', targetId: e.targetId, effect: { id: bagisik, name: `${a.tr}: bağışık`, sourceId: me.id, until: state.round + 14400 } } as BattleEvent);
+        }
+      }
       // Petrifying Gaze: ilk başarısızlık Restrained + tekrar save, ikinci Petrified (cockatrice biçimi; `durations.ts`).
       if (a.escalate) {
         for (const e of out) {

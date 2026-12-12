@@ -402,6 +402,10 @@ export const TR_EXTRA = {
       line: (label: string, cr: string) => `${label} · tahmini CR ${cr}`,
       dec: (n: string) => `${n} düşman sayısını azalt`, inc: (n: string) => `${n} düşman sayısını artır`,
     },
+    /** TEMIZLIK-DND C kararı: SRD 5.2.1 karşılaşma bütçesi (XP Budget per Character). */
+    xpTier: (tier: string, xp: number, budget: number) => `SRD zorluğu: ${tier} (düşman XP ${xp}; partinin Yüksek bütçesi ${budget}).`,
+    xpTiers: { low: 'Düşük', moderate: 'Orta', high: 'Yüksek', over: 'Yüksek bütçenin üstünde' } as Record<string, string>,
+    soloBossHint: (name: string) => `${name} tek başına: SRD bütçesi ne derse desin, tek efsanevi boss dört kişilik partiye karşı ölçümde %90'ın üstünde yeniliyor (eylem ekonomisi). Zorlu bir savaş için ikinci bir tehdit ekle (ikinci boss ya da eşlikçiler) ya da daha düşük seviyeli partiyle oyna.`,
     regenWarn: (names: string) => `Bu karşılaşma ateş ya da asit hasarı ister: ${names} yenileniyor ve partide ateş/asit kaynağı (büyü, nefes, Alchemist's Fire, Acid) yok. Yenilenen düşman yalnızca bu hasarla ölür.`,
     setup: 'Savaşı kur',
     tierNames: { ufak: 'Giriş Seviye', orta: 'Orta', guclu: 'Güçlü', boss: 'Boss', efsanevi: 'Efsanevi' } as Record<string, string>,

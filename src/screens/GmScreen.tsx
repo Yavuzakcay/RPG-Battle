@@ -25,6 +25,7 @@ import { MAX_LEVEL, changeLevel } from '../app/levelChange';
 import { statusBlock } from '../app/partyStatus';
 import { sheetFoeCr } from '../app/sheetFoe';
 import { regenWarning } from '../battle/encounterWarn';
+import { planDifficulty } from '../app/karsilasmaZorluk';
 import { createMapBattle, gargantuanTooBig, customMonster, customMonsterCr, customMonsterProblems, planParticipants, planProblems, type CustomMonsterInput, civilianHexProblem, civilianRule, dragonSetup, maxCivilians, type CivilianPlacement } from '../app/setup';
 import { allHexes, hexCenter, hexPoints, worldOf } from '../ui/mapView';
 import type { Offset } from '../rules/hex';
@@ -279,6 +280,8 @@ export function GmScreen(props: {
   const problems = [...planProblems(plan), ...(gargSmall ? [t().gm.multiHex.gargantuanSmall] : [])];
   // Denge turu (madde 6): yenilenen düşman (Troll) varken partide ateş/asit kaynağı yoksa uyarı.
   const regenFoes = plan.enemies.some((e) => (e.monster.regeneration ?? 0) > 0) ? regenWarning(planParticipants(plan)) : [];
+  // TEMIZLIK-DND C kararı: SRD 5.2.1 karşılaşma bütçesi (yalnız gösterim) ve tek boss ipucu.
+  const xpDiff = planDifficulty(plan);
   const draftProblems = customMonsterProblems(draft);
   const draftCr = customMonsterCr(draft);
   const setCount = (id: string, n: number) => setCounts((c) => ({ ...c, [id]: Math.max(0, Math.min(12, n)) }));
@@ -633,6 +636,8 @@ export function GmScreen(props: {
         <section className="panel gm-goals">
           {problems.length > 0 && <ul className="problems">{problems.map((p) => <li key={p}>{p}</li>)}</ul>}
           {regenFoes.length > 0 && <p className="warn regen-warn" role="note">{G.regenWarn(regenFoes.join(', '))}</p>}
+          {xpDiff && <p className="xp-tier" role="note">{G.xpTier(G.xpTiers[xpDiff.tier] ?? xpDiff.tier, xpDiff.xp, xpDiff.high)}</p>}
+          {xpDiff?.soloBoss && <p className="warn solo-boss" role="note">{G.soloBossHint(xpDiff.soloBoss)}</p>}
           {!room && <label className="dice-mode">{D.mode.label}{' '}
             <select aria-label={D.mode.label} value={diceMode} onChange={(e: { target: { value: string } }) => setDiceMode(e.target.value as DiceMode)}>
               {DICE_MODES.map((m) => <option key={m} value={m}>{D.mode[m]}</option>)}

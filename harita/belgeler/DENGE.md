@@ -87,6 +87,16 @@ Birleştirme (birlesik, TEMIZLIK-DND 137) sonrası: element türlü saldırı ek
 | silver | Yetişkin | Gümüş ejderha (Yetişkin, SRD) | %57 | %50–65 | %70 | k29-buzul-tapinak | 13 | 1× adult-silver-dragon, 1× young-silver-dragon | destek {"geciciCan": 40} |
 | silver | Kadim | Gümüş ejderha (Kadim, SRD) | %31 | %30–50 | %76 | k29-buzul-tapinak | 20 | 1× ancient-silver-dragon | destek {"kurtarmaAvantaji": ["con"], "geciciCan": 400} |
 
+## Not: TEMIZLIK-DND C kalanları (2026-12-12, kural sürümü 139) — Korkuluk başarıda bağışıklık
+
+Komut: `npx vite-node src/sim/yeniDengeRun.ts -- 100 --id scarecrow --zorluk normal` (tohum 1–100). Korkutan Bakış SRD Dreadful
+Glare kalıbına çekildi (başarılı kurtaran savaş boyunca bağışık; DECISIONS.md "TEMIZLIK-DND C kalanları"). Liste, senaryo ve
+canavar verisi aynı.
+
+| Kimlik | Senaryo | Parti | Zorluk | Liste | Önce (137) | Sonra (139) | Ölüm | Tur | Hedef | Durum |
+|---|---|---|---|---|---|---|---|---|---|---|
+| scarecrow | orman | standart 1 | Normal | scarecrow ×8 | %88 | %83 | 0 | 7,9 | %60–80 | aralık **üstü** (yaklaştı; liste değişmedi) |
+
 ## Not: TEMIZLIK-DND C (2026-12-11, kural sürümü 137 değişmedi) — 35 yeni yaratığın dengesi
 
 Komut: `npx vite-node src/sim/yeniDengeRun.ts -- 100 [--id a,b] [--zorluk normal|kolay]` (tohum 1–100, iki taraf yapay zekâ).

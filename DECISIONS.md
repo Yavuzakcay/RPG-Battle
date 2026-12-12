@@ -2,6 +2,44 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## TEMIZLIK-DND C kalanları: stat bloğu uyumu esas, tek boss için SRD bütçe gösterimi (2026-12-12; kural sürümü 139, kayıt sürümü 40 aynı)
+
+Kullanıcı kararı: TEMIZLIK-DND C'nin kullanıcıya bırakılan beş maddesinde SRD stat bloğu uyumu esas; özgün olan Han-ı Yağma ve tek
+boss karşılaşmalarında önerim uygulanır.
+
+- **Scarecrow (Terrifying Glare): SRD Dreadful Glare kalıbına çekildi (kural sürümü 139).** SRD 5.2.1 Mummy'nin Dreadful Glare'i
+  Recharge değil ama başarılı kurtarma hedefi 24 saat bağışık yapar; Korkuluk'un bakışında bu yoktu ve her tur aynı hedefi
+  deniyordu. 139+'da yetenek verisinde `basariBagisik` (`data/canavar-yetenekleri.json`, kaynağı `scripts/lib/yeni-imza.mjs`):
+  başarılı kurtaran savaş boyunca bu kaynağın bu yeteneğine bağışık (süren etki `mab-bagisik:<kaynak>:<yetenek>`), yetenek onu bir
+  daha seçmez (`monsterAbilities.ts`; tek sabit `src/battle/basariBagisikSurum.ts`). 138 ve altı eski davranış. DC, menzil ve
+  eylem ekonomisi aynı. Test `src/battle/basariBagisik.test.ts`; ölçüm `harita/belgeler/DENGE.md`.
+- **Lake Horse (su altı), Walking Grove (ateş zayıflığı): değişmedi.** Walking Grove SRD Treant/Awakened Tree gibi B/P dirençli ve
+  ateşe zayıf; Lake Horse `Amphibious`, yüzme 60. Veri, imza ve yapay zekâ aynı; Lake Horse satırı (Normal %59) aralık dışı
+  olarak `harita/belgeler/DENGE.md`'de kalır. Önerilen yapay zekâ değişikliği (batıkken çıkma) bütün yüzücüleri etkilediği için
+  yapılmadı.
+- **Tek boss ve Han-ı Yağma (özgün; önerim):** değerler SRD CR eğrisinde kalır (CR'yi şişirmek etiketi yanıltır; ANLATI-VE-MEKANIK
+  7'deki +3 CR turu tek bossları yine %87–100'de bırakmıştı). Sorun stat değil eylem ekonomisi: tek efsanevi boss, SRD 5.2.1
+  bütçesi "Orta/Yüksek" dese de dört kişilik partiye karşı %90'ın üstünde yeniliyor (Han ×1 @7: CR 9 = 5000 XP, bütçe Orta; ölçüm
+  %100; Han ×1 + 2 Bandit Captain 24 tohumda %100). Han'ın mobilya zarı Taht'ınkiyle aynı formülde (tur hasarı × 0,25 / 4,5 → 3d8 ↔
+  4d8); ölçülen 5 kat fark zardan değil, ocağın 2,8 turda düşmesinden; zar değişmedi.
+  - **Uygulanan:** Game Master kurulumunda SRD 5.2.1 karşılaşma bütçesi satırı (`src/rules/budget.ts` `encounterTier`,
+    `src/app/karsilasmaZorluk.ts` `planDifficulty`: düşman XP'si `data/butce.json` `crXp`, partinin High bütçesi; kâğıt düşmanlar
+    sayılmaz) ve tek efsanevi düşman (`data/efsanevi.json`) High bütçesini aşmadığında ikinci tehdit ipucu. Yalnız gösterim;
+    savaş, canavar verisi ve sim listeleri (`data/sim-yeni.json` ×2–×4 satırları) aynı. Test `src/app/karsilasmaZorluk.test.ts`.
+
+## DENGE-SIFIR istisnası onaylandı (2026-12-12)
+
+- Kullanıcı kararı: Kızıl Genç (%63) ve Gümüş Genç (%64), hedef %65–70'in altında olduğu gibi kalır (`data/boss-denge-olcum.json`
+  `istisna`). Veri ve kilit testi değişmedi.
+
+## CEKIRDEK-AYRIM: yalnız adım 3 (belirlenimcilik) O5 öncesi planlandı (2026-12-12)
+
+- Kullanıcı kararı: kural çekirdeğini ayırma işinin yalnız 3. adımı (`localeCompare` → kod noktası karşılaştırıcısı, `Math.random`
+  varsayılanlarının kalkması), çevrimiçi odanın internet aşamasından (O5) önce yapılacak; şimdi yapılmadı. Plan ve envanter
+  `harita/belgeler/CEKIRDEK-AYRIM.md` §8 (34 `localeCompare`, 25 dosya; 7 `Math.random` varsayılanı). Diğer adımlar ve 7 karar
+  bekliyor.
+- Ayrıca: Hardal'ın 10. seviye katılış ölçümü gerekmiyor; Hazırla (Ready) yapay zekâsı (R3) APK sonrasına kaldı.
+
 ## YOLDAS-KARAR: Hardal Demirdöğen partiye 10. seviyede Cleric 8 / Barbarian 2 katılır (2026-12-11; kural sürümü ve kayıt sürümü aynı)
 
 - **Kullanıcı kararı:** Hardal partiye **10. seviyede Cleric 8 / Barbarian 2** olarak katılır; ilk sınıf Cleric (Demirci
