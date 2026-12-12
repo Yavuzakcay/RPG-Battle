@@ -86,3 +86,18 @@ Beklenen: Yavru -tiny, Genç -nair, Yetişkin -nite, Kadim -zar (EJDERHA-AD-YENI
 ## Doğrulama
 
 Yalnız belge: typecheck ve build gerekmedi, `check:harita` ve `check:ses` dokunulmadı. İlgili birim testleri çalıştırıldı (82 geçti).
+
+## Düzeltme durumu (GEM-IMZA-DOGRULA düzeltmesi, 2026-12-12; kural sürümü 140)
+
+Tek sabit `src/battle/gemDogrulaSurum.ts` `GEM_DOGRULA_VERSION`; 139 ve altı kayıt/replay aynen. Kararlar DECISIONS.md GEM-IMZA-DOGRULA.
+
+| Madde | Durum | Ne yapıldı |
+|---|---|---|
+| 2. Alphatiny YZ'si savaşı boşa geçiriyor | **düzeldi (140)** | Yüzücü yapay zekâsı menzilli tehditten yalnız kaçarken (can ≤ `k73e.kacisCan`, %50) dalar ve batık kalır (`ai.ts` `waterCommand65`, `swimFlees`). 10 tohumluk sayaç (standart parti): 139'da ejderhanın 110 turunun 106'sı boş, 140'ta 55/55 tur saldırı. Bütün yüzücüleri etkiler (bilinçli; batıkta saldıramayan yüzücü artık yüzeye çıkar). |
+| 3. Omega Swallow gerçek savaşta hiç olmadı | **YZ düzeldi (140), yutma hâlâ nadir** | Neden: Omega her tur Bite'tan sonra imzayla kazıp uzaklaşıyordu; kazı yakalamayı bitirdiği için ikinci Bite hiç gelmiyordu. 140'ta yutacağı (boyutu sığan, canlı) rakibi tutarken imzayla kazmaz (imza YZ'si ve genel yetenek adayı), K73e kazısı yapmaz, Kadim'in tur sonu zorunlu kazısı işlemez (`gemTam2Core.ts` `omegaHolds`). Sonra (Yetişkin + Kadim, 30 tohum): 43 yakalama, yutma 0. Kalan nedenler oyunun meşru akışı: yakalanan kaçış kontrolü ya da Misty Step ile kurtuluyor, pençeler aynı Multiattack'ta hedefi düşürüyor, Omega ölüyor. Genç'in sınırı Small (standart partide Small yok). Tasarım değişikliği (ör. tek Bite'ta yutma) kullanıcı kararı. |
+| 1. Alfa'nın bonus eylemli imzası ve kart satırı yok | **açık (kullanıcı kararı)** | Yeni mekanik gerektirir; yapılmadı. Alphazar dalışı Dungeondex'e eklendi. |
+| 4. Sigmazar `s131.yansitma` ölü değer | değişmedi | 134+'da Prism Ward oranı geçerli; veri 131–133 kayıtları için kalır. |
+| 5. Gamma kalkanı sırası 2/5/50/10 | değişmedi | Bilinçli (GEM-KADIM-DENGE). |
+| 6. Omegazar kart metni çelişkili | **düzeldi (metin)** | Savaş kartı (`battle.drawer.gemImza.omegaDerin`, TR/EN): "yer altında art arda en çok bir tur kalır, çıktığı tur yeniden kazamaz; bunun dışında turunu yüzeyde bitirirse kendiliğinden yeniden kazar". |
+| §5 Dungeondex'te imza yok | **düzeldi (sürümsüz)** | `scripts/katalog-f2-kadim.mjs` `imzaFeatures`: Burrow In, Swallow, Crystal Invisibility, Prism Ward, Soar, Storm Veil, Force Shield, Frozen Dread, Alphazar Deep Dive (TR/EN, savaştaki değerlerle). İmza satırları kaydın `traits` dizgesine girmez. |
+| §5 Dungeondex sayıları katalog tabanı (baz yaratık doğrulaması) | **düzeldi (sürümsüz)** | Dungeondex CA/HP/saldırılar savaş katmanıyla (`catalog.ts` `gemTam3Monster`, 135 + 138), metindeki DC, isabet, zar, Recharge, alan ve can zarı aynı katmandan; Omega Yetişkin/Kadim kazma hızı hız satırında. Kayıtlar (`canavarlar`) baz kaldı. Kilit: `src/dungeondex/gemDexDogrula.test.ts` (20 evre: can zarı = savaştaki azami can, CA, nefes DC'si ve Recharge'ı, Bite isabeti, imza satırları). `canavarAciklama.test.ts` sayısal tutarlılığı taş ejderhada savaş katmanıyla karşılaştırır. Ayrıca üretici artık `sim-boss.json`'daki var olan taş ejderha satırlarını yeniden yazmaz (GEM-TAM Faz 3 / DENGE-SIFIR ayarlarını siliyordu). |

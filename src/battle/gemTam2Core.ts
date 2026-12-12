@@ -70,3 +70,17 @@ export function gemStormVeilOn(state: BattleState, c: Combatant | undefined, at 
   }
   return false;
 }
+
+const BOYUT = ['T', 'S', 'M', 'L', 'H', 'G'];
+/**
+ * Görev GEM-IMZA-DOGRULA (140+): Omega (Swallow evresi) yakaladığı, boyutu yutmaya sığan canlı bir rakibi tutuyor mu.
+ * Tutarken imzayla kazmaz (kazı yakalamayı bitirir, Swallow'un ikinci Bite'ı hiç gelmez).
+ */
+export function omegaHolds(s: BattleState, c: Combatant | undefined): boolean {
+  const h = gem2Of(s, c);
+  if (!c || !h || h.hat !== 'omega') return false;
+  const max = GEM2.yut.boyut[h.evre];
+  if (!max) return false;
+  return Object.values(s.combatants).some((t) => t.grapple?.by === c.id && t.hp > 0 && !!t.pos
+    && BOYUT.indexOf(t.size ?? 'M') <= BOYUT.indexOf(max) && !t.effects?.some((x) => x.swallowedBy));
+}

@@ -16,6 +16,25 @@ const P = (p) => path.join(ROOT, p);
 // direnç kaybı) 109+ `data/katalog-gucler.json` `ekler` katmanında savaşta uygulanır; kayıttaki not ve ek durumu bunu yazar.
 // GEM-TAM Faz 2 (134): imza verisi.
 const GEM2 = JSON.parse(fs.readFileSync(P('data/gem-tam2.json'), 'utf8'));
+// GEM-IMZA-DOGRULA: Dungeondex metni savaşta geçerli değerleri yazar (kayıt baz kalır; savaş katmanı create.ts'te uygulanır):
+// 135 denge kolları + 138 `s138` (data/gem-tam3.json), imzalar (data/gem-imza.json, 131/132 katmanlarıyla), Alphazar dalışı.
+const GEM3 = JSON.parse(fs.readFileSync(P('data/gem-tam3.json'), 'utf8'));
+const GEM_IMZA = JSON.parse(fs.readFileSync(P('data/gem-imza.json'), 'utf8')).canavarlar;
+const DALIS = JSON.parse(fs.readFileSync(P('data/dalis.json'), 'utf8')).canavarlar;
+/** Güncel sürümde taş ejderhanın denge kolları (`gemAyarAt` ile aynı birleştirme). */
+const gemAyar = (id) => ({ ...(GEM3.ayar[id] ?? {}), ...(GEM3.s138?.[id] ?? {}) });
+/** `gemTam3Core.ts` `scaleDice` ile aynı. */
+function scaleDice(expr, k) {
+  if (!expr || k === 1) return expr;
+  const m = /^(\d+)d(\d+)\s*(?:([+-])\s*(\d+))?$/.exec(expr.replace(/\s+/g, ''));
+  if (!m) return expr;
+  const n = Math.max(1, Math.round(Number(m[1]) * k));
+  const z = m[3] ? Math.round(Number(m[4]) * k) * (m[3] === '-' ? -1 : 1) : 0;
+  return `${n}d${m[2]}${z > 0 ? `+${z}` : z < 0 ? `${z}` : ''}`;
+}
+/** İmza kaydı güncel sürümde (131 ve 132 katmanları üstte; `gemSpec` ile aynı). */
+const imzaOf = (id) => { const c = GEM_IMZA[id]; return c ? { ...c, ...(c.s131 ?? {}), ...(c.s132 ?? {}) } : null; };
+const TR_BOYUT = { T: 'Tiny', S: 'Small', M: 'Medium', L: 'Large', H: 'Huge', G: 'Gargantuan' };
 const KATALOG_GUC = fs.existsSync(P('data/katalog-gucler.json')) ? JSON.parse(fs.readFileSync(P('data/katalog-gucler.json'), 'utf8')).canavarlar ?? {} : {};
 const KAYNAK = 'katalog-f2';
 /** Önceki F2 sürümünün kimlikleri (KATALOG-F2-DUZELT öncesi; veriden ve açıklamalardan silinir). */
@@ -538,6 +557,63 @@ const EVRE_CR = [0, 1, 2, 3].map((i) => {
   return lo === hi ? `${lo}` : `${lo}–${hi}`;
 });
 
+/**
+ * GEM-IMZA-DOGRULA: hattın bonus eylemli imzası ve imza güçleri (Dungeondex satırları; TR/EN). Değerler savaştaki gibi:
+ * `data/gem-imza.json` (131/132 katmanlarıyla), `data/gem-tam2.json` evre dizileri, `data/dalis.json`. `dc`: savaştaki nefes DC'si.
+ */
+function imzaFeatures(hat, i, id, dc) {
+  const s = imzaOf(id);
+  const out = [];
+  if (hat === 'omega' && s) {
+    const t = s.tremorsenseFt;
+    if (s.kazi === 'derin') {
+      const tek = s.tekTur
+        ? [' Yer altında art arda en çok bir tur kalır: kazdığı turdan sonraki turunun sonunda yüzeye çıkar ve o tur yeniden kazamaz.', ' It stays underground for at most one turn in a row: it surfaces at the end of the turn after it dug and can\'t dig again that turn.']
+        : ['', ''];
+      const zor = s.zorunlu
+        ? [' Bunun dışında turunu yüzeyde bitirirse kendiliğinden yeniden kazar (yutacağı rakibi tutarken kazmaz).', ' Otherwise, if it ends its turn on the surface it burrows again on its own (not while holding a creature it can swallow).']
+        : ['', ''];
+      out.push(['bonus', 'Burrow In', `Yer altına iner (kazma ${s.kazmaFt} ft): hedeflenemez, yer üstündeki alanlar ve nefesler ona işlemez, kendisi de saldıramaz; kazma hızıyla yüzeye çıkar.${tek[0]}${zor[0]} Tremorsense ${t} ft.`,
+        `It burrows underground (burrow ${s.kazmaFt} ft): it can't be targeted, surface areas and breath don't affect it, and it can't attack; it surfaces at its burrow speed.${tek[1]}${zor[1]} Tremorsense ${t} ft.`]);
+    } else {
+      out.push(['bonus', 'Burrow In', `Toprağa gömülür: sonraki kendi turunun başına dek bütün hasara dirençlidir (yarı hasar), hedeflenebilir. Tremorsense ${t} ft.`,
+        `It sinks into the ground: until the start of its next turn it has Resistance to all damage and can still be targeted. Tremorsense ${t} ft.`]);
+    }
+    const boy = GEM2.yut.boyut[i], zar = GEM2.yut.zar[i];
+    if (boy && zar) {
+      const pct = Math.round(GEM2.yut.kusmaOran * 100);
+      out.push(['trait', 'Swallow', `Bite isabetinde hedefi yakalar (kaçış DC ${dc}). Zaten yakaladığı ${TR_BOYUT[boy]} ya da daha küçük hedefe Bite isabet ederse onu yutar: yutulan Blinded ve Restrained olur, dışarıdan hedeflenemez ve Omega'nın her turunun başında ${zar} necrotic hasar alır. Omega bir turda azami canının %${pct}'i kadar hasar alırsa DC 15 CON kurtarma zarı atar; kaybederse yutulanı kusar.`,
+        `A Bite hit grapples the target (escape DC ${dc}). If its Bite hits a ${TR_BOYUT[boy]} or smaller creature it is already grappling, it swallows that creature: the swallowed creature has the Blinded and Restrained conditions, can't be targeted from outside, and takes ${zar} Necrotic damage at the start of each of Omega's turns. If Omega takes damage equal to ${pct}% of its Hit Point maximum in a single turn, it makes a DC 15 Constitution saving throw; on a failure it regurgitates the creature.`]);
+    }
+  }
+  if (hat === 'sigma' && s) {
+    const pct = Math.round(GEM2.prizma.oran[i] * 100);
+    out.push(['bonus', 'Crystal Invisibility', `Görünmez olur (Invisible); saldırınca ya da nefes verince bitmez.${s.konumGizli ? ' Görünmezken yeri açığa çıkmadıkça rakipler onu hedef seçemez; saldırısı ya da nefesi yerini sonraki kendi turuna dek açar (See Invisibility, Truesight, Blindsight ve Faerie Fire görür; alan hasarı işler).' : ''} Canı azami canının yarısına inince görünmezlik kırılır ve bir daha giremez.`,
+      `It becomes Invisible; attacking or using its breath doesn't end it.${s.konumGizli ? ' While invisible, enemies can\'t target it unless its location is revealed; an attack or breath reveals it until the start of its next turn (See Invisibility, Truesight, Blindsight, and Faerie Fire see it; area damage still applies).' : ''} When it drops to half its Hit Point maximum the invisibility breaks and it can't use this again.`]);
+    out.push(['trait', 'Prism Ward', `Aldığı büyü hasarının %${pct}'i büyüyü yapana aynı türde yansır.`, `${pct}% of the spell damage it takes is reflected back to the caster as the same damage type.`]);
+  }
+  if (hat === 'delta' && s) {
+    const r = GEM2.ortu.yaricapFt[i], ceza = GEM2.ortu.algiCeza;
+    out.push(['bonus', 'Soar', `${s.yukselFt} ft havaya yükselir (uçuş), yakın dövüşün erişimi dışına çıkar.${s.yariFt ? ` ${s.yariFt} ft ve üstündeyken bütün hasara dirençlidir (yarı hasar).` : ''}${s.dalisZar ? ` Dalış: alçaldığı turun ilk yakın dövüş isabetinde ek ${s.dalisZar} bludgeoning hasar verir ve hedef DC ${s.dalisDc} DEX kurtarma zarını kaybederse Prone olur.` : ''}`,
+      `It rises ${s.yukselFt} feet into the air (flying), out of melee reach.${s.yariFt ? ` While ${s.yariFt} feet or higher it has Resistance to all damage.` : ''}${s.dalisZar ? ` Dive: on the turn it descends, its first melee hit deals an extra ${s.dalisZar} Bludgeoning damage, and the target has the Prone condition unless it succeeds on a DC ${s.dalisDc} Dexterity saving throw.` : ''}`]);
+    out.push(['trait', 'Storm Veil', `${r} ft içindeki rakipler menzilli saldırılarında dezavantajlıdır ve pasif Algıları −${ceza}'tir.`, `Enemies within ${r} feet of it have Disadvantage on ranged attack rolls and a −${ceza} penalty to their passive Perception.`]);
+  }
+  if (hat === 'gamma' && s) {
+    const m = GEM2.korku.menzilFt[i];
+    const rc = s.recharge >= 6 ? '6' : `${s.recharge}–6`;
+    out.push(['bonus', `Force Shield (Recharge ${rc})`, `${s.kalkan} hasar emen kuvvet kalkanı kurar (geçici HP'den önce emer; kırılınca ya da sonraki kendi turunun başında söner). İyileştirme Engeli: ${s.auraFt} ft içinde kendisi dışında hiçbir yaratık HP kazanamaz (geçici HP serbest).`,
+      `It raises a force shield that absorbs ${s.kalkan} damage (before Temporary Hit Points; it ends when broken or at the start of its next turn). Healing Block: no creature other than it within ${s.auraFt} feet can regain Hit Points (Temporary Hit Points are unaffected).`]);
+    out.push(['trait', 'Frozen Dread', `Kendi turunun başında onu gören ${m} ft içindeki her rakip DC ${dc} WIS kurtarma zarı atar; kaybeden Gamma'nın sonraki turunun başına dek Frightened olur ve hızı 0'dır, başaran bu savaş boyunca bağışıktır. Blinded ya da onu göremeyen etkilenmez.`,
+      `At the start of its turn, each enemy within ${m} feet that can see it makes a DC ${dc} Wisdom saving throw. On a failure it has the Frightened condition and a Speed of 0 until the start of Gamma's next turn; on a success it is immune for the rest of the battle. A Blinded creature or one that can't see it is unaffected.`]);
+  }
+  const d = DALIS[id];
+  if (hat === 'alpha' && d) {
+    out.push(['bonus', 'Deep Dive', `Eylemini kullandıktan sonra derin suya dalar (yüzeyden ${d.derinlikFt} ft). Dalmadan önce erişimindeki her rakip tepkisini harcayıp DC ${d.dc} Athletics kontrolüyle onu tutmayı deneyebilir; ilk başarı dalışı durdurur ve ejderha kendi sonraki turunun başına dek ${d.yakalamaDurumu} olur.`,
+      `After using its action, it dives into deep water (${d.derinlikFt} feet below the surface). Before it dives, each enemy within its reach can use its reaction to try to hold it with a DC ${d.dc} Strength (Athletics) check; the first success stops the dive and the dragon has the ${d.yakalamaDurumu} condition until the start of its next turn.`]);
+  }
+  return out.map((f) => [...f, undefined, 'imza']);
+}
+
 function gemDragon(hat, i) {
   const H = HATLAR[hat], S = STAGES[i], j = Math.min(i, 2);
   // MONSTER-BOSS-DENGE Bölüm 5 (DENGE-DEVAM): CR kaydırması (data/boss-cr-ayar.json); bütün değerler ayarlı CR'nin eğrisinden.
@@ -576,6 +652,12 @@ function gemDragon(hat, i) {
   const adult = i >= 2;
   const tail = adult ? melee('Tail', bonus, biteDice, 'bludgeoning', 20, 0) : null;
   const btype = type, trB = TR_TUR[btype];
+  // GEM-IMZA-DOGRULA: Dungeondex metni için savaştaki (135 + 138) değerler: DC, isabet, hasar zarı, saldırı başına ayar, can.
+  const GA = gemAyar(id), GK = GA.hasar ?? 1;
+  const V = { dc: E.dc + (GA.dc ?? 0), bonus: bonus + (GA.isabet ?? 0) };
+  const biteV = melee('Bite', V.bonus, scaleDice(biteDice, GK), 'piercing', S.reach, 1, [{ dice: elem, type }]);
+  const clawV = melee(H.bacaksiz ? 'Tail Lash' : 'Claw', V.bonus, scaleDice(clawDice, GK), 'slashing', S.reach, 2);
+  const tailV = adult ? melee('Tail', V.bonus, scaleDice(biteDice, GK), 'bludgeoning', 20, 0) : null;
   // GEM-TAM Faz 2 (kural sürümü 134): eylem adı = imza adı (data/gem-tam2.json `nefes`); eski ad `eskiAdlar`la (132 ve altı
   // savaşçısı eski adla kurulur: src/battle/gemTam2Core.ts gemTam2Monster).
   const eskiNefes = `${EN_TUR(type)} Breath`;
@@ -592,6 +674,14 @@ function gemDragon(hat, i) {
   const surgeDice = `${Math.max(1, Math.round(Number(zar.split('d')[0]) * DG.pay))}d${zar.split('d')[1]}`;
   const surge = hat === 'alpha' ? saveAttack('Tidal Surge', { ability: 'str', dc: E.dc, dice: surgeDice, type: 'bludgeoning', recharge: DG.recharge, half: false,
     area: { shape: 'emanation', sizeFt: DG.yaricapFt[i], origin: 'self', targets: 'all' }, failText: `the target is pushed ${DG.itmeFt[i]} feet and has the Prone condition` }) : null;
+  // GEM-IMZA-DOGRULA: nefes ve Tidal Surge savaştaki değerleriyle (DC, zar, Recharge, alan; `gem-tam3.json` `saldiri`).
+  const bAy = GA.saldiri?.[breathName] ?? {}, sAy = GA.saldiri?.['Tidal Surge'] ?? {};
+  const zarV = bAy.zar ?? scaleDice(zar, GK), coneV = bAy.alanFt ?? S.cone, breathRV = bAy.recharge ?? 5;
+  const breathV = saveAttack(breathName, { ability: E.yet, dc: V.dc, dice: zarV, type: btype, recharge: breathRV,
+    area: { shape: 'cone', sizeFt: coneV, origin: 'self', targets: 'all' }, failText: `the target ${ek.en}` });
+  const surgeDiceV = sAy.zar ?? scaleDice(surgeDice, GK), surgeFtV = sAy.alanFt ?? DG.yaricapFt[i], surgeRV = sAy.recharge ?? DG.recharge;
+  const surgeV = hat === 'alpha' ? saveAttack('Tidal Surge', { ability: 'str', dc: V.dc, dice: surgeDiceV, type: 'bludgeoning', recharge: surgeRV, half: false,
+    area: { shape: 'emanation', sizeFt: surgeFtV, origin: 'self', targets: 'all' }, failText: `the target is pushed ${DG.itmeFt[i]} feet and has the Prone condition` }) : null;
   const sonra = adult ? H.sonra : undefined;
   const sweepName = H.kanatsiz ? 'Body Sweep' : 'Wing Buffet';
   const pulseDice = `${Math.max(1, Math.round(Number(zar.split('d')[0]) / 4))}d10`;
@@ -604,8 +694,10 @@ function gemDragon(hat, i) {
   const farRealm = (ek) => (farRealmOn ? { ...(ek ?? {}), conditional: [{ dice: '2d10', type, when: 'aberration' }] } : ek);
   // GEM-TAM Faz 1: sabit HP'ye uyan can zarı ifadesi (boyut zarı; N = HP / (zar ortalaması + CON), artı sabit).
   const hdie = { M: 8, L: 10, H: 12, G: 20 }[S.size];
-  const hdn = Math.max(1, Math.round(hp / ((hdie + 1) / 2 + mod(ab.con))));
-  const hdk = hp - Math.floor(hdn * (hdie + 1) / 2);
+  // GEM-IMZA-DOGRULA: Dungeondex can zarı savaştaki cana göre (135 `can` × 138; kayıttaki `hp` baz kalır).
+  const hpV = Math.round(hp * (GA.can ?? 1));
+  const hdn = Math.max(1, Math.round(hpV / ((hdie + 1) / 2 + mod(ab.con))));
+  const hdk = hpV - Math.floor(hdn * (hdie + 1) / 2);
   const hpZar = `${hdn}d${hdie}${hdk ? (hdk > 0 ? ` + ${hdk}` : ` − ${-hdk}`) : ''}`;
   const features = [
     ['trait', 'Carrier\'s Imprint', `${renk} ${H.tip.tr}. Yumurta, Taşıyıcı'nın hizalanma kararlarına (${H.eksen.tr}) ve en sık kullandığı yetenek ve beceri zarlarına (baskın ${H.baskin.map((a) => a.toUpperCase()).join(' + ')}) göre bu hatta çatlar. Nefes kurtarma DC'si Taşıyıcı'nın baskın niteliğine göre ölçeklenir. Evreler: Yavru (1×1, CR ${EVRE_CR[0]}) → Genç (2×2, CR ${EVRE_CR[1]}) → Yetişkin (3×3, CR ${EVRE_CR[2]}, 3 efsanevi eylem hakkı) → Kadim (4×4, CR ${EVRE_CR[3]}, 3 efsanevi eylem hakkı).`,
@@ -619,14 +711,16 @@ function gemDragon(hat, i) {
     ...(i === 1 ? [['trait', 'Mount Bond', `Uçan ya da yüzen binek olarak Taşıyıcı'yı taşır. ${H.bag.tr}`, `It carries its Carrier as a mount. ${H.bag.en}`]] : []),
     ...(LR[i] ? [['trait', `Legendary Resistance (${LR[i]}/Day)`, `Başarısız olduğu kurtarma zarını başarılı sayar (günde ${LR[i]} kez).`, `If the dragon fails a saving throw, it can choose to succeed instead (${LR[i]}/Day).`]] : []),
     ...(adult ? [['trait', 'Attribute 20 Lock', H.pasif.tr, H.pasif.en]] : []),
+    // GEM-IMZA-DOGRULA: imza ve imza güçleri (savaşta çalışan değerlerle; eskiden Dungeondex'te yoktu).
+    ...imzaFeatures(hat, i, id, V.dc),
     ['action', 'Multiattack', `Bir Bite ve iki ${clawName} saldırısı yapar.`, `The dragon makes one Bite attack and two ${clawName} attacks.`],
-    ['action', 'Bite', trMelee(bonus, S.reach, biteDice, 'piercing', [{ dice: elem, type }]), enMelee(bite.atk)],
-    ['action', clawName, trMelee(bonus, S.reach, clawDice, 'slashing'), enMelee(claw.atk)],
-    ...(adult ? [['action', 'Tail', trMelee(bonus, 20, biteDice, 'bludgeoning'), enMelee(tail.atk)]] : []),
-    ['action', `${breathName} (Recharge 5–6)`, `İmza nefesi. ${S.cone} ft konideki herkes DC ${E.dc} ${E.yet.toUpperCase()} kurtarma zarı atar; kaybeden ${zar} ${trB} hasarı alır, başaran yarısını. Nefesin ek etkisi (${ek.tr.replace(/^, /, '').replace(/^ ve /, '')}${GEM2.nefes[hat].trEk ?? ''}) değdiği herkese kurtarma toplamına göre: 15 ve üstü ek etki yok, 10–14 bir kat, 10'un altı iki kat (süre, zar ve itme/çekme iki kat).${sonra ? ` ${sonra.tr}` : ''}`,
-      `Signature breath. ${breath.damage} The breath's extra effect applies to every creature it touches by its save total: 15 or higher none, 10–14 once, below 10 doubled (duration, dice and push/pull doubled).${sonra ? ` ${sonra.en}` : ''}`, slug(eskiNefes)],
-    ...(surge ? [['action', 'Tidal Surge (Recharge 5–6)', `Etrafındaki ${DG.yaricapFt[i]} ft içindekiler DC ${E.dc} STR kurtarma zarı atar; kaybeden ${surgeDice} ezici hasar alır, ${DG.itmeFt[i]} ft itilir ve Prone olur. Alan ${DG.suTur} tur su yüzeyi olur (Blue Lightning suyu elektriklendirir).`,
-      `${surge.damage} The area becomes water for ${DG.suTur} rounds.`]] : []),
+    ['action', 'Bite', trMelee(V.bonus, S.reach, scaleDice(biteDice, GK), 'piercing', [{ dice: elem, type }]), enMelee(biteV.atk)],
+    ['action', clawName, trMelee(V.bonus, S.reach, scaleDice(clawDice, GK), 'slashing'), enMelee(clawV.atk)],
+    ...(adult ? [['action', 'Tail', trMelee(V.bonus, 20, scaleDice(biteDice, GK), 'bludgeoning'), enMelee(tailV.atk)]] : []),
+    ['action', `${breathName} (Recharge ${breathRV}–6)`, `İmza nefesi. ${coneV} ft konideki herkes DC ${V.dc} ${E.yet.toUpperCase()} kurtarma zarı atar; kaybeden ${zarV} ${trB} hasarı alır, başaran yarısını. Nefesin ek etkisi (${ek.tr.replace(/^, /, '').replace(/^ ve /, '')}${GEM2.nefes[hat].trEk ?? ''}) değdiği herkese kurtarma toplamına göre: 15 ve üstü ek etki yok, 10–14 bir kat, 10'un altı iki kat (süre, zar ve itme/çekme iki kat).${sonra ? ` ${sonra.tr}` : ''}`,
+      `Signature breath. ${breathV.damage} The breath's extra effect applies to every creature it touches by its save total: 15 or higher none, 10–14 once, below 10 doubled (duration, dice and push/pull doubled).${sonra ? ` ${sonra.en}` : ''}`, slug(eskiNefes)],
+    ...(surge ? [['action', `Tidal Surge (Recharge ${surgeRV}–6)`, `Etrafındaki ${surgeFtV} ft içindekiler DC ${V.dc} STR kurtarma zarı atar; kaybeden ${surgeDiceV} ezici hasar alır, ${DG.itmeFt[i]} ft itilir ve Prone olur. Alan ${DG.suTur} tur su yüzeyi olur (Blue Lightning suyu elektriklendirir).`,
+      `${surgeV.damage} The area becomes water for ${DG.suTur} rounds.`]] : []),
     ...(adult ? [
       ['legendary', 'Tail', `Bir Tail saldırısı yapar${H.kuyrukTurdaBir ? ' (turda en çok bir kez)' : ''}.`, `The dragon makes one Tail attack${H.kuyrukTurdaBir ? ' (at most once per round)' : ''}.`],
       ['legendary', sweepName, `10 ft içindekiler DC ${E.dc} DEX kurtarma zarı atar; kaybeden ${spaced(clawDice)} ezici hasar alır ve Prone olur.${H.kanatsiz ? ' Gövdesini savurur (kanatsız).' : ' Kanat çırpar.'}`,
@@ -635,7 +729,8 @@ function gemDragon(hat, i) {
         `Constitution Saving Throw: DC ${E.dc}, each creature within 20 feet. Failure: ${pulseDice} ${EN_TUR(type)} damage. Success: Half damage.`],
     ] : []),
   ];
-  const traits = features.filter((f) => f[0] === 'trait').map((f) => f[1]);
+  // GEM-IMZA-DOGRULA: imza satırları (6. öğe 'imza') yalnız Dungeondex'te; kaydın `traits` dizgesine girmez (motor ayrıştırır).
+  const traits = features.filter((f) => f[0] === 'trait' && f[5] !== 'imza').map((f) => f[1]);
   return {
     id, name: H.adlar[i], size: S.size, ac: E.ac, hp, speed: walk, ...(fly ? { fly } : {}), ...(swim ? { swim } : {}), abilities: ab,
     saves: { dex: mod(ab.dex) + pb, wis: mod(ab.wis) + pb }, skills: { perception: mod(ab.wis) + 2 * pb, stealth: mod(ab.dex) + pb },
@@ -654,7 +749,9 @@ function gemDragon(hat, i) {
       `Türetilen değerler (CR tablosu, KATALOG-F2-PROSPEKTUS.md): yetenek puanları, Bite/${clawName}${adult ? '/Tail, Body Sweep/Wing Buffet, Elemental Pulse' : ''}, kurtarma, beceriler, bağışıklık, karanlık görüş, Recharge, yarı hasar`,
     ],
     riders: { Bite: farRealm(bite.ek), ...(farRealmOn ? { [clawName]: farRealm(claw.ek), Tail: farRealm(tail?.ek) } : {}), ...(surge ? { 'Tidal Surge': { prone: {}, status: 'uygulandı' } } : {}), ...(ekVeri ? { [breathName]: { ...ekVeri, ...(H.ekEksik?.[j] && !katmanli ? { status: 'kısmen', unsupported: H.ekEksik[j] } : { status: 'uygulandı' }) } } : {}) },
-    dex: { type: 'dragon', alignment: H.hizalanma, conditionImmunities: [], hpZar, diller: ['Draconic'], ...(hat === 'omega' ? { toprakBukme: true } : {}), ...(climb ? { tirmanma: climb } : {}), ...(H.suzulme ? { suzulme: true } : {}) },
+    dex: { type: 'dragon', alignment: H.hizalanma, conditionImmunities: [], hpZar, diller: ['Draconic'], ...(hat === 'omega' ? { toprakBukme: true } : {}), ...(climb ? { tirmanma: climb } : {}),
+      // GEM-IMZA-DOGRULA: derin kazan Omega'nın kazma hızı (savaş başında `burrowFt`; `data/gem-imza.json`).
+      ...(imzaOf(id)?.kazi === 'derin' && imzaOf(id)?.kazmaFt ? { kazma: imzaOf(id).kazmaFt } : {}), ...(H.suzulme ? { suzulme: true } : {}) },
     ...(adult ? { efsanevi: { uses: 3, srd: 'KATALOG-F2 (KATALOG-F2-OZELLIKLER.md §6): Yetişkin ve Kadim Efsanevi Eylem hakkı 3/tur (MONSTER-BOSS-DENGE, kural sürümü 120; önce 2); SRD 5.2.1: her eylem 1 hak; değerler türetildi', actions: [
       { id: 'tail', tr: 'Kuyruk', en: 'Tail', kind: 'strike', attack: 'Tail', ...(H.kuyrukTurdaBir ? { oncePerTurn: true } : {}) },
       { id: slug(sweepName), tr: H.kanatsiz ? 'Gövde Savuruşu' : 'Kanat Darbesi', en: sweepName, kind: 'save', oncePerTurn: true, save: 'dex', dc: E.dc, area: { shape: 'emanation', sizeFt: 10, origin: 'self' }, damage: clawDice, damageType: 'bludgeoning', conditions: ['Prone'] },
@@ -759,9 +856,12 @@ const SIM_SEVIYE_HAT = { sigma: [7, 12, 15, 20], omega: [7, 12, 15, 20], delta: 
 {
   const sp = P('data/sim-boss.json');
   const sb = JSON.parse(fs.readFileSync(sp, 'utf8'));
-  sb.bosslar = sb.bosslar.filter((r) => !r.mucevher);
+  // GEM-IMZA-DOGRULA: var olan taş ejderha satırları korunur (GEM-TAM Faz 3 ve DENGE-SIFIR elle ayarladı: seviye, binici,
+  // Kolay senaryosu ve desteği); üretici yalnız eksik satırı ekler.
+  const var0 = new Set(sb.bosslar.filter((r) => r.mucevher).map((r) => r.id));
   for (const hat of ['sigma', 'omega', 'delta', 'alpha', 'gamma']) {
     HATLAR[hat].kimlik.forEach((id, i) => {
+      if (var0.has(id)) return;
       const nm = out.canavarlar.find((x) => x.id === id)?.name ?? id;
       sb.bosslar.push({ id, ad: `${nm} (${STAGES[i].tr})`, senaryo: SIM_SENARYO_HAT[hat] ?? SIM_SENARYO[HATLAR[hat].hasar], seviye: (SIM_SEVIYE_HAT[hat] ?? SIM_SEVIYE)[i], normal: { [id]: 1 }, kolay: { [id]: 1 }, element: HATLAR[hat].hasar, hat, evre: i + 1, mucevher: true });
     });

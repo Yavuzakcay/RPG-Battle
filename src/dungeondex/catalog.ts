@@ -15,6 +15,9 @@ import { armorDetail, itemSummary, weaponDetail } from '../ui/equipmentText';
 import { featInfo, featureSummary, masteryDescription } from '../ui/descriptions';
 import { allInvocations } from '../rules/invocations';
 import { hexCount } from '../rules/footprint';
+import { gemTam3Monster } from '../battle/gemTam3Core';
+import { gemHatOf } from '../battle/gemTam2Core';
+import { CURRENT_RULES } from '../battle/ruleVersion';
 import { spellRitual } from '../rules/spellComponents';
 import { actionGlyph, itemGlyphs, spellGlyphs } from '../ui/glyph/glyphs';
 import { getLang, t, type Lang } from '../i18n';
@@ -517,7 +520,9 @@ export function buildDex(x: DexExtras): Record<DexCat, DexEntry[]> {
   // KATALOG-DEX-DENGE-HAZIRLIK: Mühür Ruhu da (30 kayıt; kart `muhurCard`).
   const katalogDex = new Set(x.katalogDex ?? []);
   const muhur = katalogMonsters.filter((m) => m.kaynak === MUHUR_KAYNAK);
-  const canavar: DexEntry[] = [...monsters, ...muhur, ...katalogMonsters.filter((m) => katalogDex.has(m.id))].map((m: Monster) => {
+  const canavar: DexEntry[] = [...monsters, ...muhur, ...katalogMonsters.filter((m) => katalogDex.has(m.id))].map((m0: Monster) => {
+    // GEM-IMZA-DOGRULA: taş ejderhada CA, can ve saldırılar savaştaki gibi (135 denge kolları + 138 `s138`; kayıt baz kalır).
+    const m = gemHatOf(m0.id) ? gemTam3Monster(m0, CURRENT_RULES) : m0;
     const srd = x.srdMonsters[m.id];
     const type = x.monsterTypes[m.id] ?? srd?.type ?? m.creatureType ?? '';
     const isMuhur = m.kaynak === MUHUR_KAYNAK;
