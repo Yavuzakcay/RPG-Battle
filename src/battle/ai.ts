@@ -27,6 +27,7 @@ import { dalisAiCommand, dalisSpec } from './dalis';
 import { ownDroppedNear } from './heldItems';
 import { TRANSMUTE_TYPES } from './sorcerer';
 import { buyucu93On } from './buyucu93Surum';
+import { dengeSifirOn } from './dengeSifirSurum';
 import { B94_KINDS, druidChoice94, paladinChoice94, rangerChoice94 } from './ai/b94';
 import { ws92On } from './ws92Surum';
 import { limitsOn, liftPlan } from './nesneAgirlik';
@@ -115,6 +116,8 @@ import aiData from '../../data/yapay-zeka.json';
 
 /** Kuyruk 41b: yenilenen hedefe ateş/asit (yenilenmeyi keser) seçeneğinin puan çarpanı. */
 const REGEN_CUT: number = aiData.yenilenmeKesme;
+/** Görev DENGE-SIFIR (138+): yalnız büyüye inmiş Multiattack'ta saldırı yerine yürüme (`data/yapay-zeka.json` `dengeSifir`). */
+const DS = aiData.dengeSifir;
 const cutsRegen = (type: string | undefined): boolean => type === 'fire' || type === 'acid';
 import { resourceLeft, type AttackOption, type BattleState, type Combatant, type Command, type CommandContext, type CunningOption } from './types';
 import { climbs, fliesOrHovers, flySpeed, groundBound, isAirborne } from './flight';
@@ -2442,6 +2445,24 @@ function decide(state: BattleState, actor: Combatant, end: Command): Command {
       const go = guardMove(state, actor, firstMove(state, actor, better));
       if (go) return go;
     }
+  }
+  // Görev DENGE-SIFIR (138+): Multiattack'ı erişimde düşman olmadığı için yalnız yerine geçen büyüye inmiş canavar (Yetişkin/Kadim
+  // ejderhaların Acid Arrow, Shatter, Mind Spike… değişimi) saldırılarını yapabileceği yere yürür: düşmana bitişik, güvenli, en ucuz
+  // yerlerde değerlendiricinin en iyi adayı şimdikinin %25 fazlasıysa. Eskiden her tur uzaktan tek büyüyle yetiniyordu.
+  const spellOnly = dengeSifirOn(state) && now?.type === 'multiattack' && canAct && !pcSide(actor) && !!actor.monsterId && !actor.civilian
+    && !!actor.pos && (now.plan ?? []).length > 0 && (now.plan ?? []).every((st) => !!st.spell && !st.attack)
+    && actor.movementUsed < speedHexes(actor, state);
+  if (spellOnly) {
+    const here = scoredCandidates(state, actor).scored[0]?.score ?? 0;
+    const foes0 = foesOf(state, actor).filter((f) => f.pos);
+    const spots = reachable(state, actor).filter((sp) => sp.kind === 'move' && risk(state, actor, sp.to) < 50
+      && foes0.some((f) => adjacentFt(distance(sp.to, f.pos as Offset), state))).sort((a, b) => a.cost - b.cost).slice(0, DS.yerAday);
+    const better = spots.filter((sp) => {
+      const there = at(state, actor, sp.to);
+      return (scoredCandidates(there, there.combatants[actor.id] as Combatant).scored[0]?.score ?? 0) >= Math.max(here, 0) * DS.oran + 1;
+    });
+    const go = guardMove(state, actor, firstMove(state, actor, better));
+    if (go) return go;
   }
   // K59 (Dunganga, veride `yzYaklas`): yakın menzilli imza eylemi (Ninni 30 ft yarıçap, Sepet 30 ft) yalnız oradan
   // yapılabildiği için büyücü uzakta kalınca hiç seçilmiyordu. Temas yokken, eylem duruyorken: güvenli, düşmana

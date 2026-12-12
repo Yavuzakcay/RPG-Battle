@@ -1969,6 +1969,54 @@
      "warrior-veteran": 1
     }
    }
+  },
+  {
+   "id": "bronz-liman",
+   "name": "Liman Meydanı (Bronz ejderha)",
+   "map": {
+    "mapId": "sehir-meydani",
+    "variantId": "gun"
+   },
+   "enemies": {
+    "5": {
+     "bronze-dragon-wyrmling": 1
+    },
+    "13": {
+     "adult-bronze-dragon": 1
+    }
+   }
+  },
+  {
+   "id": "bronz-deniz-gemi",
+   "name": "Açık deniz — Güverte (Bronz ejderha)",
+   "map": {
+    "mapId": "gemi",
+    "variantId": "gunes"
+   },
+   "enemies": {
+    "5": {
+     "bronze-dragon-wyrmling": 1
+    },
+    "20": {
+     "ancient-bronze-dragon": 1
+    }
+   }
+  },
+  {
+   "id": "bronz-deniz-ada",
+   "name": "Açık deniz — Ada (Bronz ejderha)",
+   "map": {
+    "mapId": "ada",
+    "variantId": "gunes"
+   },
+   "enemies": {
+    "5": {
+     "bronze-dragon-wyrmling": 1
+    },
+    "20": {
+     "ancient-bronze-dragon": 1
+    }
+   }
   }
  ]
 }

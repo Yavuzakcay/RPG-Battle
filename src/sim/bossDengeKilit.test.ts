@@ -1,0 +1,28 @@
+/** DENGE-SIFIR (kilit): ejderha boss satırlarının kayıtlı ölçümleri aralıkta (ölçüm koşturulmaz; `bossDengeKilit.ts`). */
+import { describe, expect, it } from 'vitest';
+import boss from '../../data/sim-boss.json';
+import olcum from '../../data/boss-denge-olcum.json';
+import { ayarImzasi, ejderhaSatirlari, kilitSorunlari, type BossSatir, type OlcumDosyasi } from './bossDengeKilit';
+
+const rows = boss.bosslar as unknown as BossSatir[];
+const f = olcum as unknown as OlcumDosyasi;
+
+describe('DENGE-SIFIR: ejderha boss dengesi kilidi', () => {
+  it('60 ejderha satırı (10 renkli aile + 5 taş hattı × 4 evre)', () => {
+    expect(ejderhaSatirlari(rows)).toHaveLength(60);
+  });
+  it('her satırın Normal ve Kolay ölçümü güncel ayarla, en az 100 tohumla, hedef aralıkta; Normal aile sırası tutuyor', () => {
+    expect(kilitSorunlari(f, rows)).toEqual([]);
+  });
+  it('kilit gerçekten kırmızı olur: aralık dışı, eski ayar ve bozuk sıra yakalanır', () => {
+    const b = ejderhaSatirlari(rows).find((x) => x.renkli && x.evre === 2)!;
+    const yavru = ejderhaSatirlari(rows).find((x) => x.aile === b.aile && x.evre === 1)!;
+    const bozuk: OlcumDosyasi = { ...f, istisna: {}, satirlar: { ...f.satirlar,
+      [yavru.id]: { normal: { yuzde: 75, tohum: 100, imza: ayarImzasi(yavru, 'normal') }, kolay: { yuzde: 80, tohum: 100, imza: ayarImzasi(yavru, 'kolay') } },
+      [b.id]: { normal: { yuzde: 99, tohum: 100, imza: ayarImzasi(b, 'normal') }, kolay: { yuzde: 80, tohum: 100, imza: 'eski' } } } };
+    const s = kilitSorunlari(bozuk, rows);
+    expect(s.some((x) => x.startsWith(`${b.id} normal: %99 aralık dışı`))).toBe(true);
+    expect(s.some((x) => x.startsWith(`${b.id} kolay: ölçüm eski ayarla`))).toBe(true);
+    expect(s.some((x) => x.includes(`${yavru.id} %`) && x.includes('sırası bozuk'))).toBe(true);
+  });
+});

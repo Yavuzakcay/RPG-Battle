@@ -587,7 +587,10 @@
       "element": "radiant",
       "hat": "sigma",
       "evre": 1,
-      "mucevher": true
+      "mucevher": true,
+      "kolayDestek": {
+        "geciciCan": 10
+      }
     },
     {
       "id": "sigmyr",
@@ -603,7 +606,10 @@
       "element": "radiant",
       "hat": "sigma",
       "evre": 2,
-      "mucevher": true
+      "mucevher": true,
+      "kolayDestek": {
+        "geciciCan": 40
+      }
     },
     {
       "id": "sigmadrake",
@@ -619,7 +625,10 @@
       "element": "radiant",
       "hat": "sigma",
       "evre": 3,
-      "mucevher": true
+      "mucevher": true,
+      "kolayDestek": {
+        "geciciCan": 60
+      }
     },
     {
       "id": "sigmawyrm",
@@ -635,7 +644,10 @@
       "element": "radiant",
       "hat": "sigma",
       "evre": 4,
-      "mucevher": true
+      "mucevher": true,
+      "kolayDestek": {
+        "geciciCan": 300
+      }
     },
     {
       "id": "omeglet",
@@ -651,7 +663,10 @@
       "element": "necrotic",
       "hat": "omega",
       "evre": 1,
-      "mucevher": true
+      "mucevher": true,
+      "kolayDestek": {
+        "geciciCan": 10
+      }
     },
     {
       "id": "omegyr",
@@ -667,7 +682,10 @@
       "element": "necrotic",
       "hat": "omega",
       "evre": 2,
-      "mucevher": true
+      "mucevher": true,
+      "kolayDestek": {
+        "geciciCan": 20
+      }
     },
     {
       "id": "omegadrake",
@@ -683,7 +701,11 @@
       "element": "necrotic",
       "hat": "omega",
       "evre": 3,
-      "mucevher": true
+      "mucevher": true,
+      "kolaySenaryo": "k36-iskele",
+      "kolayDestek": {
+        "geciciCan": 300
+      }
     },
     {
       "id": "omegawyrm",
@@ -699,7 +721,10 @@
       "element": "necrotic",
       "hat": "omega",
       "evre": 4,
-      "mucevher": true
+      "mucevher": true,
+      "kolayDestek": {
+        "geciciCan": 300
+      }
     },
     {
       "id": "deltlet",
@@ -715,7 +740,10 @@
       "element": "psychic",
       "hat": "delta",
       "evre": 1,
-      "mucevher": true
+      "mucevher": true,
+      "kolayDestek": {
+        "geciciCan": 10
+      }
     },
     {
       "id": "deltyr",
@@ -731,7 +759,10 @@
       "element": "psychic",
       "hat": "delta",
       "evre": 2,
-      "mucevher": true
+      "mucevher": true,
+      "kolayDestek": {
+        "geciciCan": 40
+      }
     },
     {
       "id": "deltadrake",
@@ -747,7 +778,10 @@
       "element": "psychic",
       "hat": "delta",
       "evre": 3,
-      "mucevher": true
+      "mucevher": true,
+      "kolayDestek": {
+        "geciciCan": 80
+      }
     },
     {
       "id": "deltawyrm",
@@ -763,7 +797,11 @@
       "element": "psychic",
       "hat": "delta",
       "evre": 4,
-      "mucevher": true
+      "mucevher": true,
+      "kolaySenaryo": "k35-kasaba-lagim",
+      "kolayDestek": {
+        "geciciCan": 30
+      }
     },
     {
       "id": "alphlet",
@@ -779,7 +817,11 @@
       "element": "thunder",
       "hat": "alpha",
       "evre": 1,
-      "mucevher": true
+      "mucevher": true,
+      "kolaySenaryo": "k29-col-vaha",
+      "kolayDestek": {
+        "geciciCan": 10
+      }
     },
     {
       "id": "alphyr",
@@ -787,15 +829,21 @@
       "senaryo": "k29-batak-adalar",
       "seviye": 10,
       "normal": {
-        "alphyr": 1
+        "alphyr": 1,
+        "alphlet": 1
       },
       "kolay": {
-        "alphyr": 1
+        "alphyr": 1,
+        "alphlet": 1
       },
       "element": "thunder",
       "hat": "alpha",
       "evre": 2,
-      "mucevher": true
+      "mucevher": true,
+      "binici": "gladiator",
+      "kolayDestek": {
+        "geciciCan": 150
+      }
     },
     {
       "id": "alphadrake",
@@ -811,7 +859,10 @@
       "element": "thunder",
       "hat": "alpha",
       "evre": 3,
-      "mucevher": true
+      "mucevher": true,
+      "kolayDestek": {
+        "geciciCan": 120
+      }
     },
     {
       "id": "alphawyrm",
@@ -827,7 +878,8 @@
       "element": "thunder",
       "hat": "alpha",
       "evre": 4,
-      "mucevher": true
+      "mucevher": true,
+      "kolaySenaryo": "k29-col-vaha"
     },
     {
       "id": "gamlet",
@@ -843,7 +895,10 @@
       "element": "force",
       "hat": "gamma",
       "evre": 1,
-      "mucevher": true
+      "mucevher": true,
+      "kolayDestek": {
+        "geciciCan": 10
+      }
     },
     {
       "id": "gammyr",
@@ -859,7 +914,10 @@
       "element": "force",
       "hat": "gamma",
       "evre": 2,
-      "mucevher": true
+      "mucevher": true,
+      "kolayDestek": {
+        "geciciCan": 20
+      }
     },
     {
       "id": "gammadrake",
@@ -875,7 +933,10 @@
       "element": "force",
       "hat": "gamma",
       "evre": 3,
-      "mucevher": true
+      "mucevher": true,
+      "kolayDestek": {
+        "geciciCan": 80
+      }
     },
     {
       "id": "gammawyrm",
@@ -891,23 +952,29 @@
       "element": "force",
       "hat": "gamma",
       "evre": 4,
-      "mucevher": true
+      "mucevher": true,
+      "kolayDestek": {
+        "geciciCan": 150
+      }
     },
     {
       "id": "black-dragon-wyrmling",
       "ad": "Kara ejderha (Yavru, SRD)",
       "senaryo": "k29-batak-kamp",
-      "seviye": 3,
+      "seviye": 4,
       "normal": {
-        "black-dragon-wyrmling": 1
+        "black-dragon-wyrmling": 6
       },
       "kolay": {
-        "black-dragon-wyrmling": 1
+        "black-dragon-wyrmling": 6
       },
       "element": "acid",
       "aile": "black",
       "evre": 1,
-      "renkli": true
+      "renkli": true,
+      "kolayDestek": {
+        "geciciCan": 4
+      }
     },
     {
       "id": "young-black-dragon",
@@ -915,15 +982,21 @@
       "senaryo": "k29-batak-kamp",
       "seviye": 7,
       "normal": {
-        "young-black-dragon": 1
+        "young-black-dragon": 3,
+        "black-dragon-wyrmling": 1
       },
       "kolay": {
-        "young-black-dragon": 1
+        "young-black-dragon": 3,
+        "black-dragon-wyrmling": 1
       },
       "element": "acid",
       "aile": "black",
       "evre": 2,
-      "renkli": true
+      "renkli": true,
+      "kolayDestek": {
+        "geciciCan": 10
+      },
+      "kolaySenaryo": "k29-batak-adalar"
     },
     {
       "id": "adult-black-dragon",
@@ -931,15 +1004,20 @@
       "senaryo": "k29-batak-kamp",
       "seviye": 13,
       "normal": {
-        "adult-black-dragon": 1
+        "adult-black-dragon": 2,
+        "young-black-dragon": 1
       },
       "kolay": {
-        "adult-black-dragon": 1
+        "adult-black-dragon": 2,
+        "young-black-dragon": 1
       },
       "element": "acid",
       "aile": "black",
       "evre": 3,
-      "renkli": true
+      "renkli": true,
+      "kolayDestek": {
+        "geciciCan": 100
+      }
     },
     {
       "id": "ancient-black-dragon",
@@ -947,50 +1025,60 @@
       "senaryo": "k29-batak-kamp",
       "seviye": 20,
       "normal": {
-        "ancient-black-dragon": 1
+        "ancient-black-dragon": 1,
+        "adult-black-dragon": 3
       },
       "kolay": {
-        "ancient-black-dragon": 1
+        "ancient-black-dragon": 1,
+        "adult-black-dragon": 3
       },
       "element": "acid",
       "aile": "black",
       "evre": 4,
-      "renkli": true
+      "renkli": true,
+      "kolayDestek": {
+        "geciciCan": 100
+      }
     },
     {
       "id": "blue-dragon-wyrmling",
       "ad": "Mavi ejderha (Yavru, SRD)",
-      "senaryo": "col",
-      "seviye": 3,
+      "senaryo": "k29-col-kanyon-nehri",
+      "seviye": 5,
       "normal": {
-        "blue-dragon-wyrmling": 1
+        "blue-dragon-wyrmling": 5
       },
       "kolay": {
-        "blue-dragon-wyrmling": 1
+        "blue-dragon-wyrmling": 5
       },
       "element": "lightning",
       "aile": "blue",
       "evre": 1,
-      "renkli": true
+      "renkli": true,
+      "kolayDestek": {
+        "geciciCan": 3
+      }
     },
     {
       "id": "young-blue-dragon",
       "ad": "Mavi ejderha (Genç, SRD)",
-      "senaryo": "col",
+      "senaryo": "k29-col-sutun-harabesi",
       "seviye": 7,
       "normal": {
         "young-blue-dragon": 1,
-        "blue-dragon-wyrmling": 4
+        "blue-dragon-wyrmling": 5
       },
       "kolay": {
         "young-blue-dragon": 1,
-        "blue-dragon-wyrmling": 4
+        "blue-dragon-wyrmling": 5
       },
-      "kolaySenaryo": "k29-col-sutun-harabesi",
       "element": "lightning",
       "aile": "blue",
       "evre": 2,
-      "renkli": true
+      "renkli": true,
+      "kolayDestek": {
+        "geciciCan": 10
+      }
     },
     {
       "id": "adult-blue-dragon",
@@ -999,17 +1087,21 @@
       "seviye": 13,
       "normal": {
         "adult-blue-dragon": 1,
-        "young-blue-dragon": 3
+        "young-blue-dragon": 2,
+        "blue-dragon-wyrmling": 3
       },
       "kolay": {
         "adult-blue-dragon": 1,
-        "young-blue-dragon": 3
+        "young-blue-dragon": 2,
+        "blue-dragon-wyrmling": 3
       },
-      "kolaySeviye": 14,
       "element": "lightning",
       "aile": "blue",
       "evre": 3,
-      "renkli": true
+      "renkli": true,
+      "kolayDestek": {
+        "geciciCan": 20
+      }
     },
     {
       "id": "ancient-blue-dragon",
@@ -1017,8 +1109,8 @@
       "senaryo": "col",
       "seviye": 20,
       "normal": {
-        "ancient-blue-dragon": 2,
-        "young-blue-dragon": 1
+        "ancient-blue-dragon": 1,
+        "adult-blue-dragon": 2
       },
       "kolay": {
         "ancient-blue-dragon": 1,
@@ -1027,23 +1119,29 @@
       "element": "lightning",
       "aile": "blue",
       "evre": 4,
-      "renkli": true
+      "renkli": true,
+      "kolayDestek": {
+        "geciciCan": 100
+      }
     },
     {
       "id": "green-dragon-wyrmling",
       "ad": "Yeşil ejderha (Yavru, SRD)",
-      "senaryo": "orman",
-      "seviye": 3,
+      "senaryo": "orman-gece",
+      "seviye": 4,
       "normal": {
-        "green-dragon-wyrmling": 1
+        "green-dragon-wyrmling": 4
       },
       "kolay": {
-        "green-dragon-wyrmling": 1
+        "green-dragon-wyrmling": 4
       },
       "element": "poison",
       "aile": "green",
       "evre": 1,
-      "renkli": true
+      "renkli": true,
+      "kolayDestek": {
+        "geciciCan": 4
+      }
     },
     {
       "id": "young-green-dragon",
@@ -1071,16 +1169,19 @@
       "seviye": 13,
       "normal": {
         "adult-green-dragon": 2,
-        "young-green-dragon": 1
+        "green-dragon-wyrmling": 1
       },
       "kolay": {
         "adult-green-dragon": 2,
-        "green-dragon-wyrmling": 2
+        "green-dragon-wyrmling": 1
       },
       "element": "poison",
       "aile": "green",
       "evre": 3,
-      "renkli": true
+      "renkli": true,
+      "kolayDestek": {
+        "geciciCan": 40
+      }
     },
     {
       "id": "ancient-green-dragon",
@@ -1090,7 +1191,7 @@
       "normal": {
         "ancient-green-dragon": 1,
         "adult-green-dragon": 2,
-        "young-green-dragon": 1
+        "green-dragon-wyrmling": 1
       },
       "kolay": {
         "ancient-green-dragon": 1,
@@ -1100,23 +1201,29 @@
       "element": "poison",
       "aile": "green",
       "evre": 4,
-      "renkli": true
+      "renkli": true,
+      "kolayDestek": {
+        "geciciCan": 40
+      }
     },
     {
       "id": "red-dragon-wyrmling",
       "ad": "Kızıl ejderha (Yavru, SRD)",
-      "senaryo": "volkan",
+      "senaryo": "k29-dag-karakol",
       "seviye": 3,
       "normal": {
-        "red-dragon-wyrmling": 1
+        "red-dragon-wyrmling": 2
       },
       "kolay": {
-        "red-dragon-wyrmling": 1
+        "red-dragon-wyrmling": 2
       },
       "element": "fire",
       "aile": "red",
       "evre": 1,
-      "renkli": true
+      "renkli": true,
+      "kolayDestek": {
+        "geciciCan": 2
+      }
     },
     {
       "id": "young-red-dragon",
@@ -1140,11 +1247,11 @@
     {
       "id": "adult-red-dragon",
       "ad": "Kızıl ejderha (Yetişkin, SRD)",
-      "senaryo": "volkan",
+      "senaryo": "derin-lav",
       "seviye": 13,
       "normal": {
         "adult-red-dragon": 1,
-        "red-dragon-wyrmling": 4
+        "red-dragon-wyrmling": 3
       },
       "kolay": {
         "adult-red-dragon": 1,
@@ -1153,7 +1260,10 @@
       "element": "fire",
       "aile": "red",
       "evre": 3,
-      "renkli": true
+      "renkli": true,
+      "kolayDestek": {
+        "geciciCan": 40
+      }
     },
     {
       "id": "ancient-red-dragon",
@@ -1172,23 +1282,31 @@
       "element": "fire",
       "aile": "red",
       "evre": 4,
-      "renkli": true
+      "renkli": true,
+      "kolayDestek": {
+        "geciciCan": 60
+      }
     },
     {
       "id": "white-dragon-wyrmling",
       "ad": "Beyaz ejderha (Yavru, SRD)",
-      "senaryo": "k29-buzul-kamp",
-      "seviye": 3,
+      "senaryo": "k29-buzul-kayalik",
+      "seviye": 4,
       "normal": {
-        "white-dragon-wyrmling": 1
+        "white-dragon-wyrmling": 4,
+        "wolf": 1
       },
       "kolay": {
-        "white-dragon-wyrmling": 1
+        "white-dragon-wyrmling": 4,
+        "wolf": 1
       },
       "element": "cold",
       "aile": "white",
       "evre": 1,
-      "renkli": true
+      "renkli": true,
+      "kolayDestek": {
+        "geciciCan": 4
+      }
     },
     {
       "id": "young-white-dragon",
@@ -1218,22 +1336,25 @@
       },
       "kolay": {
         "adult-white-dragon": 1,
-        "young-white-dragon": 1,
-        "white-dragon-wyrmling": 1
+        "young-white-dragon": 2
       },
       "element": "cold",
       "aile": "white",
       "evre": 3,
-      "renkli": true
+      "renkli": true,
+      "kolayDestek": {
+        "geciciCan": 40
+      }
     },
     {
       "id": "ancient-white-dragon",
       "ad": "Beyaz ejderha (Kadim, SRD)",
-      "senaryo": "k29-buzul-kayalik",
+      "senaryo": "k29-buzul-tapinak",
       "seviye": 20,
       "normal": {
         "ancient-white-dragon": 1,
-        "adult-white-dragon": 2
+        "adult-white-dragon": 1,
+        "young-white-dragon": 3
       },
       "kolay": {
         "ancient-white-dragon": 1,
@@ -1252,15 +1373,18 @@
       "senaryo": "col",
       "seviye": 3,
       "normal": {
-        "brass-dragon-wyrmling": 1
+        "brass-dragon-wyrmling": 6
       },
       "kolay": {
-        "brass-dragon-wyrmling": 1
+        "brass-dragon-wyrmling": 6
       },
       "element": "fire",
       "aile": "brass",
       "evre": 1,
-      "renkli": true
+      "renkli": true,
+      "kolayDestek": {
+        "geciciCan": 4
+      }
     },
     {
       "id": "young-brass-dragon",
@@ -1282,20 +1406,23 @@
     {
       "id": "adult-brass-dragon",
       "ad": "Pirinç ejderha (Yetişkin, SRD)",
-      "senaryo": "col",
+      "senaryo": "k29-col-vaha",
       "seviye": 13,
       "normal": {
         "adult-brass-dragon": 1,
-        "young-brass-dragon": 4
+        "young-brass-dragon": 3
       },
       "kolay": {
         "adult-brass-dragon": 1,
-        "young-brass-dragon": 3
+        "young-brass-dragon": 2
       },
       "element": "fire",
       "aile": "brass",
       "evre": 3,
-      "renkli": true
+      "renkli": true,
+      "kolayDestek": {
+        "geciciCan": 10
+      }
     },
     {
       "id": "ancient-brass-dragon",
@@ -1319,17 +1446,20 @@
       "id": "bronze-dragon-wyrmling",
       "ad": "Bronz ejderha (Yavru, SRD)",
       "senaryo": "k36-iskele",
-      "seviye": 3,
+      "seviye": 4,
       "normal": {
-        "bronze-dragon-wyrmling": 1
+        "bronze-dragon-wyrmling": 4
       },
       "kolay": {
-        "bronze-dragon-wyrmling": 1
+        "bronze-dragon-wyrmling": 4
       },
       "element": "lightning",
       "aile": "bronze",
       "evre": 1,
-      "renkli": true
+      "renkli": true,
+      "kolayDestek": {
+        "geciciCan": 4
+      }
     },
     {
       "id": "young-bronze-dragon",
@@ -1353,56 +1483,65 @@
     {
       "id": "adult-bronze-dragon",
       "ad": "Bronz ejderha (Yetişkin, SRD)",
-      "senaryo": "k36-iskele",
+      "senaryo": "bronz-liman",
       "seviye": 13,
       "normal": {
-        "adult-bronze-dragon": 2
+        "adult-bronze-dragon": 2,
+        "young-bronze-dragon": 5
       },
       "kolay": {
-        "adult-bronze-dragon": 2
+        "adult-bronze-dragon": 3
       },
-      "kolaySeviye": 14,
       "element": "lightning",
       "aile": "bronze",
       "evre": 3,
-      "renkli": true
+      "renkli": true,
+      "kolayDestek": {
+        "geciciCan": 60
+      }
     },
     {
       "id": "ancient-bronze-dragon",
       "ad": "Bronz ejderha (Kadim, SRD)",
-      "senaryo": "k36-iskele",
+      "senaryo": "bronz-deniz-ada",
       "seviye": 20,
       "normal": {
         "ancient-bronze-dragon": 1,
         "adult-bronze-dragon": 1,
-        "young-bronze-dragon": 2
+        "young-bronze-dragon": 1,
+        "bronze-dragon-wyrmling": 2
       },
       "kolay": {
         "ancient-bronze-dragon": 1,
         "adult-bronze-dragon": 1,
         "young-bronze-dragon": 2
       },
-      "kolaySenaryo": "k29-col-gemi-enkazi",
       "element": "lightning",
       "aile": "bronze",
       "evre": 4,
-      "renkli": true
+      "renkli": true,
+      "kolayDestek": {
+        "geciciCan": 150
+      }
     },
     {
       "id": "copper-dragon-wyrmling",
       "ad": "Bakır ejderha (Yavru, SRD)",
-      "senaryo": "k29-dag-nobetci",
+      "senaryo": "k29-dag-kayalik",
       "seviye": 3,
       "normal": {
-        "copper-dragon-wyrmling": 1
+        "copper-dragon-wyrmling": 7
       },
       "kolay": {
-        "copper-dragon-wyrmling": 1
+        "copper-dragon-wyrmling": 7
       },
       "element": "acid",
       "aile": "copper",
       "evre": 1,
-      "renkli": true
+      "renkli": true,
+      "kolayDestek": {
+        "geciciCan": 4
+      }
     },
     {
       "id": "young-copper-dragon",
@@ -1428,16 +1567,20 @@
       "senaryo": "k29-dag-nobetci",
       "seviye": 13,
       "normal": {
-        "adult-copper-dragon": 2
+        "adult-copper-dragon": 1,
+        "young-copper-dragon": 5
       },
       "kolay": {
-        "adult-copper-dragon": 2
+        "adult-copper-dragon": 1,
+        "young-copper-dragon": 5
       },
-      "kolaySeviye": 14,
       "element": "acid",
       "aile": "copper",
       "evre": 3,
-      "renkli": true
+      "renkli": true,
+      "kolayDestek": {
+        "geciciCan": 40
+      }
     },
     {
       "id": "ancient-copper-dragon",
@@ -1446,7 +1589,8 @@
       "seviye": 20,
       "normal": {
         "ancient-copper-dragon": 1,
-        "adult-copper-dragon": 2
+        "adult-copper-dragon": 1,
+        "young-copper-dragon": 3
       },
       "kolay": {
         "ancient-copper-dragon": 1,
@@ -1456,23 +1600,31 @@
       "element": "acid",
       "aile": "copper",
       "evre": 4,
-      "renkli": true
+      "renkli": true,
+      "kolayDestek": {
+        "geciciCan": 60
+      }
     },
     {
       "id": "gold-dragon-wyrmling",
       "ad": "Altın ejderha (Yavru, SRD)",
-      "senaryo": "k34-kale-onu",
-      "seviye": 3,
+      "senaryo": "k34-kasaba-han",
+      "seviye": 5,
       "normal": {
-        "gold-dragon-wyrmling": 1
+        "gold-dragon-wyrmling": 4,
+        "wolf": 2
       },
       "kolay": {
-        "gold-dragon-wyrmling": 1
+        "gold-dragon-wyrmling": 4,
+        "wolf": 2
       },
       "element": "fire",
       "aile": "gold",
       "evre": 1,
-      "renkli": true
+      "renkli": true,
+      "kolayDestek": {
+        "geciciCan": 5
+      }
     },
     {
       "id": "young-gold-dragon",
@@ -1496,7 +1648,7 @@
     {
       "id": "adult-gold-dragon",
       "ad": "Altın ejderha (Yetişkin, SRD)",
-      "senaryo": "k34-kale-ic-avlu",
+      "senaryo": "k34-kasaba-han",
       "seviye": 13,
       "normal": {
         "adult-gold-dragon": 1
@@ -1513,10 +1665,11 @@
     {
       "id": "ancient-gold-dragon",
       "ad": "Altın ejderha (Kadim, SRD)",
-      "senaryo": "k34-kale-onu",
+      "senaryo": "col",
       "seviye": 20,
       "normal": {
-        "ancient-gold-dragon": 1
+        "ancient-gold-dragon": 1,
+        "gold-dragon-wyrmling": 1
       },
       "kolay": {
         "ancient-gold-dragon": 1
@@ -1525,23 +1678,29 @@
       "element": "fire",
       "aile": "gold",
       "evre": 4,
-      "renkli": true
+      "renkli": true,
+      "kolayDestek": {
+        "geciciCan": 40
+      }
     },
     {
       "id": "silver-dragon-wyrmling",
       "ad": "Gümüş ejderha (Yavru, SRD)",
-      "senaryo": "k29-buzul-tapinak",
+      "senaryo": "k29-buzul-kayalik",
       "seviye": 3,
       "normal": {
-        "silver-dragon-wyrmling": 1
+        "silver-dragon-wyrmling": 3
       },
       "kolay": {
-        "silver-dragon-wyrmling": 1
+        "silver-dragon-wyrmling": 3
       },
       "element": "cold",
       "aile": "silver",
       "evre": 1,
-      "renkli": true
+      "renkli": true,
+      "kolayDestek": {
+        "geciciCan": 4
+      }
     },
     {
       "id": "young-silver-dragon",
@@ -1572,12 +1731,15 @@
       },
       "kolay": {
         "adult-silver-dragon": 1,
-        "silver-dragon-wyrmling": 3
+        "young-silver-dragon": 1
       },
       "element": "cold",
       "aile": "silver",
       "evre": 3,
-      "renkli": true
+      "renkli": true,
+      "kolayDestek": {
+        "geciciCan": 40
+      }
     },
     {
       "id": "ancient-silver-dragon",
@@ -1593,7 +1755,13 @@
       "element": "cold",
       "aile": "silver",
       "evre": 4,
-      "renkli": true
+      "renkli": true,
+      "kolayDestek": {
+        "kurtarmaAvantaji": [
+          "con"
+        ],
+        "geciciCan": 400
+      }
     }
   ]
 }

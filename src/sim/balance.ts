@@ -5,6 +5,7 @@
 import aiData from '../../data/yapay-zeka.json';
 import { combatantFromMonster, combatantFromSheet, execute, startBattle, type BattleEvent, type BattleState, type Combatant, type Command } from '../battle';
 import { currentActorId } from '../battle/common';
+import { lateMonster } from '../battle/monsterSetup';
 import { chooseCommand } from '../battle/ai';
 import { getMonster, races } from '../data';
 import { seededRng, type Rng } from '../rules/dice';
@@ -223,19 +224,67 @@ const withPartyResist = (st: BattleState): BattleState => (!partyResist ? st : {
     : { ...c, effects: [...(c.effects ?? []).filter((e) => e.id !== 'sim:hazirlik'), { id: 'sim:hazirlik', name: 'Hazırlık (sim)', sourceId: id, resist: [...partyResist!] }] }])),
 });
 
+/**
+ * DENGE-SIFIR (yalnız sim, Kolay kolu): boss satırının `kolayDestek`'i (Game Master'ın Kolay'da verdiği hazırlık desteği; oyun
+ * mekaniği değil, mevcut alanlarla). `geciciCan`: savaş başında her parti üyesine bu kadar geçici HP (`tempHp`).
+ * `kurtarmaAvantaji`: savaş boyunca bu yeteneklerin kurtarma zarlarında avantaj (süresiz süren etki `saveAdv`; Gümüş Kadim'in her
+ * tur Paralyzing Breath'ine karşı). `null`: kapalı.
+ */
+export type PartySupport = { geciciCan?: number; kurtarmaAvantaji?: Ability[] };
+let partySupport: PartySupport | null = null;
+export const setPartySupport = (v: PartySupport | null) => {
+  partySupport = v && ((v.geciciCan ?? 0) > 0 || (v.kurtarmaAvantaji ?? []).length > 0) ? v : null;
+};
+const withPartySupport = (st: BattleState): BattleState => {
+  const ps = partySupport;
+  if (!ps) return st;
+  return {
+    ...st,
+    combatants: Object.fromEntries(Object.entries(st.combatants).map(([id, c]) => [id, c.side !== 'party' || c.civilian || c.summon ? c : {
+      ...c,
+      ...((ps.geciciCan ?? 0) > 0 ? { tempHp: Math.max(c.tempHp ?? 0, ps.geciciCan!) } : {}),
+      ...((ps.kurtarmaAvantaji ?? []).length > 0
+        ? { effects: [...(c.effects ?? []), { id: 'kolay-destek', name: 'Kolay desteği', sourceId: c.id, saveAdv: [...ps.kurtarmaAvantaji!] }] }
+        : {}),
+    }])),
+  };
+};
+
+/**
+ * DENGE-SIFIR (B, yalnız sim): binicili boss ölçümü. `binici` canavarı savaş başında düşman tarafındaki ilk `binek` canavarının
+ * üstünde başlar (Taşıyıcı; bağımsız binek: ejderha kendi turunu oynar, binici sırada hemen ardında, bineğin altıgeninde). Taş ejderha Genç bağları
+ * (Alfa `binekBag.tepkiSaldiri`) yalnız binici varken işler. Motor değişmez; kurulum `binekStart.ts` `mountedStart` gibi.
+ */
+let enemyRider: { binici: string; binek: string } | null = null;
+export const setEnemyRider = (v: { binici: string; binek: string } | null) => { enemyRider = v; };
+const withEnemyRider = (st: BattleState): BattleState => {
+  if (!enemyRider) return st;
+  const mount = Object.values(st.combatants).find((c) => c.side === 'enemies' && c.monsterId === enemyRider!.binek && c.pos && !c.rider);
+  if (!mount) throw new Error(`binicili ölçüm: binek yok (${enemyRider.binek})`);
+  const base = combatantFromMonster(getMonster(enemyRider.binici), { id: `binici-${mount.id}`, kuralSurumu: st.kuralSurumu });
+  const set = lateMonster(st, { ...base, side: 'enemies', ownerId: mount.ownerId, pos: mount.pos, riding: mount.id, initiative: mount.initiative });
+  const order = [...st.order];
+  order.splice(order.indexOf(mount.id) + 1, 0, set.combatant.id);
+  return {
+    ...st, order,
+    combatants: { ...st.combatants, [mount.id]: { ...mount, rider: set.combatant.id }, [set.combatant.id]: set.combatant },
+    ...(set.zones.length && st.map ? { map: { ...st.map, zones: [...(st.map.zones ?? []), ...set.zones] } } : {}),
+  };
+};
+
 export function setupBattle(s: Scenario, rng: Rng, level: number = DEFAULT_LEVEL): BattleState {
   const alarm = (st: BattleState): BattleState => (!st.groups?.length || alarmMode === 'normal' ? st
     : alarmMode === 'yok' ? { ...st, alarmEnabled: false } : { ...st, groups: st.groups.map((g) => ({ ...g, state: 'alarmed' as const })) });
   const yz = yzOf();
   const flag = (st: BattleState): BattleState => withPartyResist(alarm({ ...(surfaceReactions ? st : { ...st, yuzeyEtkilesimi: false }), ...(yz ? { yz } : {}) }));
-  if (!s.map) return flag(startBattle('sim', 'd-z-zemin', participants(s, level), rng).state);
+  if (!s.map) return withEnemyRider(withPartySupport(flag(startBattle('sim', 'd-z-zemin', participants(s, level), rng).state)));
   const session = createMapBattle(participants(s, level), { ...s.map, mirrored: false, ...(simHouseRules ? { houseRules: simHouseRules } : {}) }, rng);
   const gm = { playerId: 'gm', isGm: true };
   const state = session.state;
   const r = execute(flag(state), { type: 'start_battle' }, gm, rng);
   if (!r.ok) throw new Error(`${s.id}: ${r.error}`);
   setupEvents = r.events;
-  return r.state;
+  return withEnemyRider(withPartySupport(r.state));
 }
 let setupEvents: BattleEvent[] = [];
 /** Görev MORA-CUBBE-VE-DENGE (yalnız ölçüm): son `setupBattle`'ın `start_battle` olayları (açılış hamlesi sayımı). */
