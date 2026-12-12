@@ -4,7 +4,7 @@
  * Ayar ezmeli işlerde (`--liste`, `--senaryo`, `--seviye`, `--destek`, `--binici`; `bossRun.ts` gibi iki zorluğa da uygulanır)
  * imza ezilmiş (etkin) ayardan hesaplanır; yalnız satırın bugünkü ayarıyla aynı imzalı sonuç yazılır (eskisi atlanır, sayısı yazılır).
  * Taş ejderhanın `gem-tam3` katmanı imzada bugünkü hâliyle durduğundan klasörler ölçüm sırasıyla verilmeli (sonraki yazar).
- * `--gem` ezmeli iş yalnız ezme `gem-tam3.json` `s140`'taki (yoksa `s138`'deki) hâliyle aynıysa yazılır. `--destek` Normal'e de uygulandığından o işin Normal sonucu yazılmaz. Değer iki partinin ortalaması (`**NN%**`), tohum parti
+ * `--gem` ezmeli iş yalnız ezme `gem-tam3.json` `s142`'deki (yoksa `s140`, `s138`) hâliyle aynıysa yazılır. `--destek` Normal'e de uygulandığından o işin Normal sonucu yazılmaz. Değer iki partinin ortalaması (`**NN%**`), tohum parti
  * satırından. `--yalniz <id,…>`: yalnız bu satırlar.
  */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
@@ -52,9 +52,9 @@ for (const l of readFileSync(isDosyasi, 'utf8').split('\n').map((x) => x.trim())
   const gemEz = deger(parca, '--gem');
   if (gemEz) {
     // GEM-IMZA-DOGRULA: 140+ ayarı `s140`'ta; ezme o kimliğin en üst katmanıyla (`s140`, yoksa `s138`) aynı olmalı.
-    const g = gem3 as { s138?: Record<string, unknown>; s140?: Record<string, unknown> };
+    const g = gem3 as { s138?: Record<string, unknown>; s140?: Record<string, unknown>; s142?: Record<string, unknown> };
     const ez = JSON.parse(gemEz) as Record<string, unknown>;
-    if (Object.entries(ez).some(([k, v]) => JSON.stringify(v) !== JSON.stringify(g.s140?.[k] ?? g.s138?.[k]))) { eski++; continue; }
+    if (Object.entries(ez).some(([k, v]) => JSON.stringify(v) !== JSON.stringify(g.s142?.[k] ?? g.s140?.[k] ?? g.s138?.[k]))) { eski++; continue; }
   }
   const out = join(klasor, `${etiket}.txt`);
   if (!b || !existsSync(out)) continue;

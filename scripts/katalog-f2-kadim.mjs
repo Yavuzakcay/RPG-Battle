@@ -17,12 +17,12 @@ const P = (p) => path.join(ROOT, p);
 // GEM-TAM Faz 2 (134): imza verisi.
 const GEM2 = JSON.parse(fs.readFileSync(P('data/gem-tam2.json'), 'utf8'));
 // GEM-IMZA-DOGRULA: Dungeondex metni savaşta geçerli değerleri yazar (kayıt baz kalır; savaş katmanı create.ts'te uygulanır):
-// 135 denge kolları + 138 `s138` + 140 `s140` (data/gem-tam3.json), imzalar (data/gem-imza.json, 131/132 katmanlarıyla), Alphazar dalışı.
+// 135 denge kolları + 138 `s138` + 140 `s140` + 142 `s142` (data/gem-tam3.json), imzalar (data/gem-imza.json, 131/132 katmanlarıyla), Alphazar dalışı.
 const GEM3 = JSON.parse(fs.readFileSync(P('data/gem-tam3.json'), 'utf8'));
 const GEM_IMZA = JSON.parse(fs.readFileSync(P('data/gem-imza.json'), 'utf8')).canavarlar;
 const DALIS = JSON.parse(fs.readFileSync(P('data/dalis.json'), 'utf8')).canavarlar;
 /** Güncel sürümde taş ejderhanın denge kolları (`gemAyarAt` ile aynı birleştirme). */
-const gemAyar = (id) => ({ ...(GEM3.ayar[id] ?? {}), ...(GEM3.s138?.[id] ?? {}), ...(GEM3.s140?.[id] ?? {}) });
+const gemAyar = (id) => ({ ...(GEM3.ayar[id] ?? {}), ...(GEM3.s138?.[id] ?? {}), ...(GEM3.s140?.[id] ?? {}), ...(GEM3.s142?.[id] ?? {}) });
 /** `gemTam3Core.ts` `scaleDice` ile aynı. */
 function scaleDice(expr, k) {
   if (!expr || k === 1) return expr;

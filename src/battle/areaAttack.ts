@@ -42,6 +42,8 @@ import { cuttingWordsDamage, damagedReactions, hunterDefenseEvents } from './rea
 import { applyEvents } from './reduce';
 import { attackConditions, riderOf } from './riders';
 import { gemBreathEvents, gemBreathTier } from './gemTam2Breath';
+import { drainEvents } from './drain';
+import { omegaDrenOn } from './omegaDrenSurum';
 import type { BattleEvent, BattleState, Combatant } from './types';
 import { formMonsterId } from './shapeMonsterCore';
 import { saveVs } from './te99Surum';
@@ -184,6 +186,12 @@ export function areaSaveEvents(state: BattleState, actor: Combatant, pick0: Area
       const effect = attackEffect(formMonsterId(actor), save.monster.attackName);
       if (effect && fx.hpAfter > 0) local.push(timedCondition(current, t.id, effect, actor.id, `${actor.name}: ${save.label}`));
       local.push(...riderConditionEvents(current, actor, { ...t, hp: fx.hpAfter }, riderOf(formMonsterId(actor), save.monster.attackName, ruleVersion(state)), save.monster.attackName, rng));
+    }
+    // Görev OMEGA-DREN (142+): kalıcı azaltma (Crimson Smoke `drainMax`) tek hedefli yolla aynı `drainEvents`; taş ejderha
+    // nefesinde öteki ekler gibi kademeyle (toplam < 15), öteki canavarlarda başarısız save'de. Miktar alınan hasar (kademe ×2 değil).
+    if (save.monster && omegaDrenOn(state) && (gemTier !== null ? gemTier > 0 : !r.success)) {
+      local.push(...drainEvents(current, actor, t, riderOf(formMonsterId(actor), save.monster.attackName, ruleVersion(state)),
+        adj.amount, save.damageType ?? '', [], save.monster.attackName, rng));
     }
     if (extraRolls.length) local.push(...saveExtraEvents({ ...t, hp: fx.hpAfter }, save.label, extraRolls, r.success, !!save.halfOnSave));
     events.push(...local);

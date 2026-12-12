@@ -43,7 +43,7 @@ Ayrıntı ve olası nedenler DENGE.md "GEM-TAM Faz 1". Ayar Faz 3'te.
 
 Faz 2 açık sorular (⚠): 7. Frozen Dread süresi bir tur (Gamma'nın sonraki tur başına dek). 8. Delta tepki kaybı süreli tepki yasağı.
 9. Swallow için Bite yakalar; kusma DC 15. 10. Prism Ward yalnız `cast_spell`/`spell_followup` (canavar yetenek büyüleri sayılmaz).
-11. Storm Veil'de uçuş ×2 ve şimşek yok. 12. Omega `drainMax` alan nefesinde işlemiyordu (değişmedi).
+11. Storm Veil'de uçuş ×2 ve şimşek yok. 12. Omega `drainMax` alan nefesinde işlemiyordu; 142'de bağlandı (OMEGA-DREN).
 
 ## Açık sorular (kullanıcı kararı bekleyen yorumlar, ⚠)
 
