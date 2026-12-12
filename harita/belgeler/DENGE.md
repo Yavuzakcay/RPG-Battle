@@ -2,6 +2,33 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: GEM-IMZA-DOGRULA ve OMEGA-YUTMA (2026-12-12, kural sürümü 140–141) — Alfa yeniden ölçümü ve ayarı, Omega 141
+
+Ölçüm: `npm run sim:boss -- 100 --boss <kimlik> --partiler k18-fighter,k18-wizard --kol hazırlıklı --zorluk normal|kolay` (iki
+partinin ortalaması, tohum 1–100); kayıt `data/boss-denge-olcum.json` (`bossDengeKaydet.ts`), kilit yeşil. 139'daki Alfa ölçümleri
+çoğunlukla batıkta hareketsiz kalan ejderhayla alınmıştı (140 yüzücü yapay zekâsı); Omega 141'de tek Bite'ta yutuyor.
+Hedefler DENGE-SIFIR'la aynı (taş Normal Yavru %65–70, Genç %50–65, Yetişkin %30–50, Kadim %20–30; Kolay %70–85).
+
+| Satır | Normal 139 | Normal yeni | Kolay 139 | Kolay yeni | Değişiklik | Durum |
+|---|---:|---:|---:|---:|---|---|
+| Alphatiny (Yavru) | %68 | %62 | %83 | %85 | yok | Normal biraz altında: **istisna** (kullanıcı kabulü) |
+| Alphanair (Genç) | %51 | %51 | %79 | %91 | Kolay desteği 150 → 80 geçici can | Kolay üstünde: **istisna** (iki tur sınırı) |
+| Alphanite (Yetişkin) | %34 | %42 | %80 | %83 | `gem-tam3` `s140`: can 1,2, hasar 1,25, isabet/DC/AC +3 | aralıkta |
+| Alphazar (Kadim) | %24 | %24 | %81 | %81 | yok | aralıkta |
+| Omeganair (Genç) | %58 | %58 | %71 | %72 | yok (141) | aralıkta |
+| Omeganite (Yetişkin) | %44 | %36 | %71 | %84 | yok (141) | aralıkta |
+| Omegazar (Kadim) | %23 | %18 | %73 | %70 | yok (141) | Normal altında: **istisna** (ayar yetkisi yok; öneri kayıtta) |
+
+Ayar turları (en çok iki; kullanıcı kararı 2026-12-12):
+
+- **Alphanite:** 140 ayarsız Normal %76, Kolay %100. 1. tur bütün kollar sınırda (can/hasar 1,25, isabet +4, DC +5, AC +5) %19.
+  2. tur A (can 1,2, hasar 1,25, isabet/DC/AC +3) Normal %42, Kolay %83 (destek 120 aynı) → **uygulandı**; B (can 1,2, hasar 1,2,
+  isabet/DC/AC +2) Normal %50, Kolay %92.
+- **Alphanair Kolay** (Normal aralıkta, ayar yok): destek 0 → %51 (Normal ile aynı), 80 → %91, 150 → %97. Uygulanan 80; öneri 40–50
+  (ölçülmedi).
+- **Omega yutması (141, 20 tohum izi, k18-fighter):** Genç 91 Bite isabeti → 25 kurtarma → 19 yutma (7 kurtarmayla çıkış, 5 kusma);
+  Yetişkin 100 → 47 → 27 (1 çıkış, 6 kusma). 140'ta 30 tohumda 0 yutma.
+
 ## Not: GEM-IMZA-DOGRULA (2026-12-12, kural sürümü 140) — yüzücü yapay zekâsı: Lake Horse hızlı ölçümü
 
 Yüzücü YZ değişikliği (140: menzilli tehditten yalnız kaçarken dalar ve batık kalır) bütün yüzücüleri etkiler. Hızlı ölçüm:
@@ -46,17 +73,17 @@ Birleştirme (birlesik, TEMIZLIK-DND 137) sonrası: element türlü saldırı ek
 | sigma | Yetişkin | Sigmanite (Yetişkin) | %35 | %30–50 | %71 | k35-kasaba-demirci-tapinak | 15 | 1× sigmadrake | destek {"geciciCan": 60} |
 | sigma | Kadim | Sigmazar (Kadim) | %26 | %20–30 | %78 | k35-kasaba-demirci-tapinak | 20 | 1× sigmawyrm | destek {"geciciCan": 300} |
 | omega | Yavru | Omegatiny (Yavru) | %65 | %65–70 | %78 | orman-kemik | 5 | 1× omeglet | destek {"geciciCan": 10} |
-| omega | Genç | Omeganair (Genç) | %58 | %50–65 | %71 | orman-kemik | 10 | 1× omegyr | destek {"geciciCan": 20} |
-| omega | Yetişkin | Omeganite (Yetişkin) | %44 | %30–50 | %71 | orman-kemik | 15 | 1× omegadrake | harita k36-iskele; destek {"geciciCan": 300} |
-| omega | Kadim | Omegazar (Kadim) | %23 | %20–30 | %73 | orman-kemik | 20 | 1× omegawyrm | destek {"geciciCan": 300} |
+| omega | Genç | Omeganair (Genç) | %58 | %50–65 | %72 (141) | orman-kemik | 10 | 1× omegyr | destek {"geciciCan": 20} |
+| omega | Yetişkin | Omeganite (Yetişkin) | %36 (141) | %30–50 | %84 (141) | orman-kemik | 15 | 1× omegadrake | harita k36-iskele; destek {"geciciCan": 300} |
+| omega | Kadim | Omegazar (Kadim) | %18 (141; istisna) | %20–30 | %70 (141) | orman-kemik | 20 | 1× omegawyrm | destek {"geciciCan": 300} |
 | delta | Yavru | Deltatiny (Yavru) | %66 | %65–70 | %79 | k29-col-sutun-harabesi | 5 | 1× deltlet | destek {"geciciCan": 10} |
 | delta | Genç | Deltanair (Genç) | %57 | %50–65 | %74 | k29-col-sutun-harabesi | 10 | 1× deltyr | destek {"geciciCan": 40} |
 | delta | Yetişkin | Deltanite (Yetişkin) | %41 | %30–50 | %78 | k29-col-sutun-harabesi | 15 | 1× deltadrake | destek {"geciciCan": 80} |
 | delta | Kadim | Deltazar (Kadim) | %26 | %20–30 | %78 | k29-col-sutun-harabesi | 20 | 1× deltawyrm | harita k35-kasaba-lagim; destek {"geciciCan": 30} |
-| alpha | Yavru | Alphatiny (Yavru) | %68 | %65–70 | %83 | k29-batak-adalar | 5 | 1× alphlet | harita k29-col-vaha; destek {"geciciCan": 10} |
-| alpha | Genç | Alphanair (Genç) | %51 | %50–65 | %79 | k29-batak-adalar | 10 | 1× alphyr, 1× alphlet | destek {"geciciCan": 150}; binici gladiator (iki zorluk) |
-| alpha | Yetişkin | Alphanite (Yetişkin) | %34 | %30–50 | %80 | k29-batak-adalar | 15 | 1× alphadrake | destek {"geciciCan": 120} |
-| alpha | Kadim | Alphazar (Kadim) | %24 | %20–30 | %81 | k29-batak-adalar | 20 | 1× alphawyrm | harita k29-col-vaha |
+| alpha | Yavru | Alphatiny (Yavru) | %62 (140; istisna) | %65–70 | %85 (140) | k29-batak-adalar | 5 | 1× alphlet | harita k29-col-vaha; destek {"geciciCan": 10} |
+| alpha | Genç | Alphanair (Genç) | %51 (140) | %50–65 | %91 (140; istisna) | k29-batak-adalar | 10 | 1× alphyr, 1× alphlet | destek {"geciciCan": 80} (140; 139: 150); binici gladiator (iki zorluk) |
+| alpha | Yetişkin | Alphanite (Yetişkin) | %42 (140, s140 ayarı) | %30–50 | %83 (140) | k29-batak-adalar | 15 | 1× alphadrake | destek {"geciciCan": 120} |
+| alpha | Kadim | Alphazar (Kadim) | %24 (140) | %20–30 | %81 (140) | k29-batak-adalar | 20 | 1× alphawyrm | harita k29-col-vaha |
 | gamma | Yavru | Gammatiny (Yavru) | %67 | %65–70 | %80 | k29-dag-karakol | 5 | 1× gamlet | destek {"geciciCan": 10} |
 | gamma | Genç | Gammanair (Genç) | %58 | %50–65 | %71 | k29-dag-karakol | 10 | 1× gammyr | destek {"geciciCan": 20} |
 | gamma | Yetişkin | Gammanite (Yetişkin) | %45 | %30–50 | %77 | k29-dag-karakol | 15 | 1× gammadrake | destek {"geciciCan": 80} |

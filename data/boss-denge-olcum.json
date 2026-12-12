@@ -249,16 +249,16 @@
   },
   "alphadrake": {
    "normal": {
-    "yuzde": 34,
+    "yuzde": 42,
     "tohum": 100,
-    "imza": "k29-batak-adalar|15|{\"alphadrake\":1}|null||[[\"alphadrake\",{\"can\":1.15,\"hasar\":1.2,\"isabet\":1,\"dc\":1}]]",
-    "tarih": "2026-12-11"
+    "imza": "k29-batak-adalar|15|{\"alphadrake\":1}|null||[[\"alphadrake\",{\"can\":1.2,\"hasar\":1.25,\"isabet\":3,\"dc\":3,\"ac\":3}]]",
+    "tarih": "2026-12-12"
    },
    "kolay": {
-    "yuzde": 80,
+    "yuzde": 83,
     "tohum": 100,
-    "imza": "k29-batak-adalar|15|{\"alphadrake\":1}|{\"geciciCan\":120}||[[\"alphadrake\",{\"can\":1.15,\"hasar\":1.2,\"isabet\":1,\"dc\":1}]]",
-    "tarih": "2026-12-11"
+    "imza": "k29-batak-adalar|15|{\"alphadrake\":1}|{\"geciciCan\":120}||[[\"alphadrake\",{\"can\":1.2,\"hasar\":1.25,\"isabet\":3,\"dc\":3,\"ac\":3}]]",
+    "tarih": "2026-12-12"
    }
   },
   "alphawyrm": {
