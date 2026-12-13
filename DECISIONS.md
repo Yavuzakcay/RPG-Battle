@@ -19,6 +19,9 @@ BECERI-SRD'nin (144) iki bilinen eksiği kapatıldı. Tek sabit `src/battle/bece
   Wild Shape'te asıl liste eksi biçimin stat bloğundaki beceriler (biçimdeyken yeni biçimde asıl liste `shape.prev`'ten), Polymorph'ta
   boş (stat bloğu yerini alır; alt soy eki de gider, s. 153); reducer eskisini `prev`te saklar, biçimden çıkınca geri yükler. Alan
   isteğe bağlı; 145 ve altı olayda yok, liste değişmez. Örümcek Biçimi ve ele geçirme dokunulmadı (becerileri değiştirmezler).
+- **Ölçüm:** hızlı sim (30 tohum, 3. seviye standart; Çöl/Kale/Mağara/Orman) 144 = 146 bütün sütunlarda (%43/%100/%67/%67).
+  Beklenen yapay zekâ imza farkı çıkmadı: simde kontrole yardım veren yok (yapay zekâ vermez, Game Master yok), bu haritalarda
+  tırmanış yok ve partide alt soy beceri ekiyle biçim değiştiren yok; iki değişiklik de ancak bu koşullarda devreye girer.
 - **Test:** `src/battle/beceriKalan.test.ts` (yardımla olasılık, dezavantajla götürme, 144'te yok; Wild Shape giriş/çıkış, biçimden
   biçime, Polymorph, 144 eski davranış).
 
