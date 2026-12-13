@@ -11,6 +11,8 @@
  * - Büyü: Spell Eater (yakında büyü yapılınca geçici can ve avantaj).
  * 135 ve altında hiçbiri işlemez (`yeniOzel` sürüme bakar). Saf; `rng` enjekte.
  */
+import { beceriSrdOn } from './beceriSrdSurum';
+import { passiveSkill } from './helpCheck';
 import { distance, neighbors, ring, sameHex, type Offset } from '../rules/hex';
 import { ftToHex, hexToFt } from '../rules/hexScale';
 import tagData from '../../data/zemin-etiketleri.json';
@@ -270,7 +272,9 @@ registerTurnStart((state, id, rng) => {
   if (fake) {
     const dc = typeof y?.eskiDost === 'object' ? y.eskiDost.dc : 0;
     const seer = dc > 0 && (state.round ?? 1) < 2 ? Object.values(state.combatants).find((o) => alive(o) && o.pos && !o.civilian && homeSide(o) !== homeSide(c)
-      && !isIncapacitated(o.conditions) && hexToFt(distance(o.pos, c.pos as Offset), state) <= 30 && 10 + (o.skills.insight ?? o.modifiers.wis) >= dc) : undefined;
+      && !isIncapacitated(o.conditions) && hexToFt(distance(o.pos, c.pos as Offset), state) <= 30
+      // Görev BECERI-SRD (144+, D7): pasif Sezgi ortak yoldan (Jack of All Trades, beceri eki; avantaj +5 / dezavantaj −5).
+      && (beceriSrdOn(state) ? passiveSkill(state, o, 'insight') : 10 + (o.skills.insight ?? o.modifiers.wis)) >= dc) : undefined;
     if (seer) {
       out.push({ type: 'map_note', text: `${c.name}: Old Friend — ${seer.name} maskeyi görüyor (Sezgi).` },
         { type: 'effect_ended', targetId: c.id, effectId: fake.id, name: fake.name, reason: 'dispelled' });

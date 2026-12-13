@@ -271,7 +271,9 @@ export interface ActiveEffect {
   /** CILA: save'e sabit eklenti (Slow DEX −2). */
   saveMod?: Partial<Record<Ability, number>>;
   /** CILA (Entangle, Web): eylemle STR (Athletics) kontrolüyle kurtulma (DC büyününki); başarıda etki biter. */
-  escapeCheck?: { dc: number; skill?: 'athletics' | 'investigation'; allyHelp?: boolean };
+  escapeCheck?: { dc: number; skill?: 'athletics' | 'investigation'; allyHelp?: boolean;
+    /** Görev BECERI-SRD (144+): bu becerilerin en iyisiyle (canavar yakalaması + Restrained: Athletics ya da Acrobatics); eski sürümde yok sayılır. */
+    skills?: Array<'athletics' | 'acrobatics'> };
   /**
    * Kuyruk A6 (sürüm 35): etkiyi taşıyan hasar verince biter (Invisibility); komşu bir yaratık eylemle sarsarak
    * bitirir (`shakeable`: Sleep, Hypnotic Pattern); bu taraftaki yaratıklara saldıramaz, kendisi ya da görüşündeki
@@ -593,6 +595,8 @@ export interface ActiveEffect {
   icon?: string;
   /** Görev B1: koyanın (`sourceId`) sonraki turunun başında biter (Heat Metal dezavantajı, Ray of Enfeeblement başarısı). */
   untilSourceTurn?: boolean;
+  /** Görev BECERI-SRD (144+, Help "Assist an Ability Check"): bu beceri/aletle bir sonraki kontrolde avantaj; kullanılınca biter (`helpCheck.ts`). */
+  helpCheck?: string;
   /** Kuyruk A2: bu yaratığın yakalaması sürdükçe (Roper, Rug of Smothering, Vortex…); yakalama bitince etki düşer. */
   whileGrappledBy?: string;
 }
@@ -1037,6 +1041,9 @@ export interface Combatant {
   hi112?: true;
   /** Görev TE99: alet yetkinlikleri (`data/srd/tools.json` kimliği; yalnız Thieves' Tools kilit açmada kullanılır). */
   toolProfs?: string[];
+  /** Görev BECERI-SRD (144+): `skills` tablosunda olup yetkin olunmayan beceriler (alt soy beceri eki); Reliable Talent ve kontrole
+   *  yardım bunlara işlemez. Yalnız doluysa yazılır; 143 ve altı savaşta `startBattle` siler. */
+  nonProfSkills?: Skill[];
   /** Görev TE99: AC'nin taban dışı parçalarının toplamı (kalkan, feat, eşya; `deriveStats` `acParts`). */
   acExtra?: number;
   /** Görev TE99 (99+): kalkan takılıyken kullanılamayan Two-Handed silah seçenekleri (yalnız arayüz nedeni için). */
@@ -2194,7 +2201,9 @@ export type Command =
   /** Yakalamadan kaçmaya çalış (eylem; Athletics ya da Acrobatics vs kaçış DC'si). */
   | { type: 'escape_grapple'; actorId: string }
   /** Yardım (Help): bitişik düşmana karşı tarafının ilk saldırısı avantajlı (sonraki turunun başına dek). */
-  | { type: 'help'; actorId: string; targetId: string }
+  /** Görev BECERI-SRD (144+; SRD 5.2.1 Help "Assist an Ability Check"): `skill` verilirse kontrole yardım: 5 ft içindeki dost
+   *  bu beceri/aletle yapacağı bir sonraki kontrolde avantaj alır (yardım edenin sonraki tur başına dek). Yoksa eski Yardım. */
+  | { type: 'help'; actorId: string; targetId: string; skill?: string }
   /** Kuyruk 41b: Dikkat dağıt (eylem): `at` altıgenine ses; yakındaki uyanık düşmanların pasif Algısı düşer. */
   | { type: 'distract'; actorId: string; at: Offset }
   /** Kuyruk 43: sarf eşyası (iksir) kullan: kendine ya da erişimdeki dosta. */

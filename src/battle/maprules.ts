@@ -11,6 +11,9 @@
  * GM tetiklemeli kurallar (patlama, lav yükselmesi, dalga) `map_trigger` komutuyla çalışır.
  * İsteğe bağlı edilgen kurallar (karanlık, masumları koru) kurulumda `MapState.options` ile açılır.
  */
+import { beceriSrdOn } from './beceriSrdSurum';
+import { passiveSkill } from './helpCheck';
+import { moduleSlots } from './moduleHooks';
 import { gemStormVeilOn } from './gemTam2Core';
 import { bodyOf, gap, isMultiHex53 } from './body';
 import { dataFt, dataHexes, ftToHex, hexToFt, hexesWithin } from '../rules/hexScale';
@@ -38,7 +41,7 @@ import { checkMode, skillBonus, SKILLS, type Skill } from '../rules/skills';
 import { fail, finish, isTargetable, type CommandResult, type Failure } from './common';
 import { damageEffects } from './damage-effects';
 import { applyEvents } from './reduce';
-import type { BattleEvent, BattleState, Combatant } from './types';
+import type { ActiveEffect, BattleEvent, BattleState, Combatant } from './types';
 import { groundBound, hovers, isAirborne } from './flight';
 import { standingOn } from './stand';
 import { soyFallMult } from './altSoySurum';
@@ -182,8 +185,10 @@ export function saveEffect(
 }
 
 /** Beceri kontrollü etki (bataktan çıkış, batma). */
-export function checkEffect(c: Combatant, rule: string, what: string, sk: Skill, dc: number, rng: Rng, state?: BattleState): Extract<BattleEvent, { type: 'map_effect' }> {
-  const base = sk === 'stealth' && c.stealthDisadvantage ? 'disadvantage' : 'normal';
+export function checkEffect(c: Combatant, rule: string, what: string, sk: Skill, dc: number, rng: Rng, state?: BattleState,
+  /** Görev BECERI-SRD (144+): kontrole yardım etkisi (avantaj; tüketen olay çağıranda, `helpCheck.ts` `helpUsed`). */ help?: ActiveEffect): Extract<BattleEvent, { type: 'map_effect' }> {
+  const base0 = sk === 'stealth' && c.stealthDisadvantage ? 'disadvantage' : 'normal';
+  const base = !help ? base0 : base0 === 'disadvantage' ? 'normal' : 'advantage';
   const mode = checkMode(c, sk, state ? checkBase(state, c, base, sk) : base);
   // Reliable Talent, eklenti zarları ve ikinci şans (Görev F; `finishCheck`).
   const d = rollD20(mode, rollTag(rng, { by: c.id, bonus: skillBonus(c, sk) }));
@@ -323,6 +328,9 @@ export function nearestSolid(state: BattleState, from: Offset, moverId: string, 
 // ---------------------------------------------------------------------------------------------
 // Kancalar
 
+/** Görev BECERI-SRD (144+, D6): `at` altıgenine bakan pasif Algı (`stealth.ts` kaydı; yoksa 10 + Algı ±5 ortak kip). */
+export const passiveAt = (state: BattleState, c: Combatant, at: Offset): number => moduleSlots.passive?.(state, c, at) ?? passiveSkill(state, c, 'perception');
+
 /** Sırası gelen savaşçının tur başı harita olayları. */
 export function turnStartMapEvents(state: BattleState, c: Combatant, rng: Rng): BattleEvent[] {
   if (!state.map || !c.pos || !alive(c)) return [];
@@ -333,9 +341,11 @@ export function turnStartMapEvents(state: BattleState, c: Combatant, rng: Rng): 
   const trap = ruleOf(state, 'trap');
   if (hidden && trap && c.side === 'party' && !c.civilian) {
     const known = new Set([...(state.map.trapsFound ?? []), ...(state.map.trapsSprung ?? [])]);
-    const passive = 10 + skillBonus(c, 'perception');
+    const passive0 = 10 + skillBonus(c, 'perception');
     const dc = num(trap, 'perceptionDc');
     for (const h of trapHexes(state)) {
+      // Görev BECERI-SRD (144+, D6): pasif Algı Gizlen'deki gibi (avantaj +5 / dezavantaj −5: loş ışık, hafif örtü, Poisoned, alt soy).
+      const passive = beceriSrdOn(state) ? passiveAt(state, c, h) : passive0;
       if (!known.has(trapKey(h)) && distance(c.pos, h) <= numHexes(state, hidden, 'radiusFt', 'radiusHexes') && passive >= dc) {
         events.push({ type: 'map_note', text: `${c.name} pasif Algıyla (${passive} / DC ${dc}) bir tuzak fark etti (${h.col + 1},${h.row + 1}).`, trapFound: h });
       }
@@ -346,9 +356,10 @@ export function turnStartMapEvents(state: BattleState, c: Combatant, rng: Rng): 
   const vine = ruleOf(state, 'vineTrap');
   if (vine && c.side === 'party' && !c.civilian) {
     const known = new Set([...(state.map.trapsFound ?? []), ...(state.map.trapsSprung ?? [])]);
-    const passive = 10 + skillBonus(c, 'perception');
+    const passive0 = 10 + skillBonus(c, 'perception');
     const dc = num(vine, 'perceptionDc');
     for (const h of vineHexes(state)) {
+      const passive = beceriSrdOn(state) ? passiveAt(state, c, h) : passive0;
       if (!known.has(trapKey(h)) && distance(c.pos, h) <= (dataHexes(vine, 'radiusFt', state, 'radiusHexes') ?? hexesWithin(10, state)) && passive >= dc) {
         events.push({ type: 'map_note', text: `${c.name} pasif Algıyla (${passive} / DC ${dc}) otların arasında sarmaşık kapanı fark etti (${h.col + 1},${h.row + 1}).`, trapFound: h });
       }

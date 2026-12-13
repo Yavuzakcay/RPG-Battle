@@ -28,7 +28,8 @@ import { checkBase, ruleVersion } from './ruleVersion';
 import { spells } from '../data';
 import { dikeyOf } from './vertical';
 import { heightDelta, heightMoveRule, isCliff, katmanOn, levelFeet } from './heights';
-import type { BattleEvent, BattleState, Combatant } from './types';
+import type { ActiveEffect, BattleEvent, BattleState, Combatant } from './types';
+import { helpBase, helpFor, helpUsed } from './helpCheck';
 import type { TerrainType } from '../map/terrain';
 import { binekMb3On } from './binekSurum';
 import { beceriSrdOn } from './beceriSrdSurum';
@@ -75,11 +76,13 @@ export function cliffClass(state: BattleState, to: Offset): { sinif: string; dc:
  * yok, ilk 5 ft'in hareketi (çarpan altıgen, kalan hareketle sınırlı) yanar. `what`: günlük metninin başı.
  */
 export function climbAttempt(state: BattleState, actor: Combatant, cls: { dc: number; carpan: number; tr: string }, what: string, left: number, rng: Rng):
-  { ok: boolean; event: Extract<BattleEvent, { type: 'map_effect' }> } {
-  const check = climbCheckEvent(state, actor, cls.dc, `${what} (${cls.tr}, DC ${cls.dc})`, rng);
-  if (check.roll?.success) return { ok: true, event: check };
+  { ok: boolean; event: Extract<BattleEvent, { type: 'map_effect' }>; /** Görev BECERI-SRD (144+): kullanılan kontrole yardım biter. */ extra: BattleEvent[] } {
+  const help = helpFor(state, actor, 'athletics');
+  const check = climbCheckEvent(state, actor, cls.dc, `${what} (${cls.tr}, DC ${cls.dc})`, rng, help);
+  const extra = helpUsed(actor, help);
+  if (check.roll?.success) return { ok: true, event: check, extra };
   const burn = Math.min(left, cls.carpan);
-  return { ok: false, event: { ...check, text: `${check.text}: tutunamadı (yerinde kaldı, ${burn} altıgen hareket yandı)`, burnMove: burn } };
+  return { ok: false, event: { ...check, text: `${check.text}: tutunamadı (yerinde kaldı, ${burn} altıgen hareket yandı)`, burnMove: burn }, extra };
 }
 
 const same = (a: Offset, b: Offset): boolean => a.col === b.col && a.row === b.row;
@@ -168,9 +171,10 @@ export function climbOdds(c: Combatant, dc: number, state?: BattleState): number
  * Strength (Athletics) kontrolü, ortak beceri yolu (`maprules.ts` `checkEffect` ile aynı: yetkinlik/uzmanlık, Jack of All Trades,
  * Rage/Remarkable Athlete avantajı, Poisoned/Frightened, Reliable Talent, Guidance, Exhaustion).
  */
-export function climbCheckEvent(state: BattleState, c: Combatant, dc: number, what: string, rng: Rng): Extract<BattleEvent, { type: 'map_effect' }> {
+export function climbCheckEvent(state: BattleState, c: Combatant, dc: number, what: string, rng: Rng, help?: ActiveEffect): Extract<BattleEvent, { type: 'map_effect' }> {
   if (beceriSrdOn(state)) {
-    const mode = checkMode(c, 'athletics', checkBase(state, c, 'normal', 'athletics'));
+    // Kontrole yardım (Help, 144+): avantaj; tüketen olay çağıranda (`helpUsed`).
+    const mode = checkMode(c, 'athletics', checkBase(state, c, helpBase(help), 'athletics'));
     const bonus = skillBonus(c, 'athletics');
     const d = rollD20(mode, rollTag(rng, { by: c.id, kind: 'check', bonus }));
     const r = finishCheck(c, 'athletics', d.kept, bonus, dc, mode, rng);
@@ -219,8 +223,8 @@ export function dexClimbMove(state: BattleState, actor: Combatant, from: number,
   const events: BattleEvent[] = [];
   if (from <= 0 && to > 0) {
     const r = climbAttempt(state, actor, { dc: s.dc, carpan: s.carpan, tr: CLIMB_CLASSES[s.sinif]?.tr ?? s.sinif }, `${actor.name} tırmanmaya başlıyor`, left, rng);
-    if (!r.ok) return finish(state, [r.event]);
-    events.push(r.event);
+    if (!r.ok) return finish(state, [r.event, ...r.extra]);
+    events.push(r.event, ...r.extra);
   }
   events.push({ type: 'altitude_changed', targetId: actor.id, altitudeFt: to, label: to > from ? 'Tırmanma' : 'İniş (tırmanarak)', cost, byId: actor.id, gentle: false, ...(to > 0 ? { climb: true as const } : {}) });
   return finish(state, events);

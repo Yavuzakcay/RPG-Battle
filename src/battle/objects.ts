@@ -18,6 +18,8 @@
  *   - kolu çek (eylem; yürüyen merdiveni durdurur, Kuyruk 21 D2b).
  * Bütün sonuçlar olaylarda; zarlar rng'den (zar defteri, replay). Saf.
  */
+import { beceriSrdOn } from './beceriSrdSurum';
+import { helpBase, helpFor, helpUsed, proficientIn } from './helpCheck';
 import { carriersOf, liftPlan, nesneOn, putEvents } from './nesneAgirlik';
 import { adjacentFt, hexToFt, type HexScaleSrc } from '../rules/hexScale';
 import { executeAttackPanel, panelAreaEvents } from './walls';
@@ -31,7 +33,8 @@ import { damageProfile, fail, finish, isTargetable, type CommandResult } from '.
 import { damageEffects } from './damage-effects';
 import { sightBlockedBetween } from './cover';
 import { saveMode } from './durations';
-import { saveDice } from './effectDice';
+import { finishCheck, saveDice } from './effectDice';
+import { checkBase } from './ruleVersion';
 import { saveDamage } from './classTraits';
 import { applyEvents } from './reduce';
 import { houseRule } from './houseRules';
@@ -247,6 +250,18 @@ export function executeObjectUse(state: BattleState, actor: Combatant, objectId:
       const tool = !!actor.toolProfs?.includes('thieves-tools');
       if (t99 && !tool) return fail("Kilit açmak için Thieves' Tools gerekir.");
       const bonus = t99 ? actor.modifiers.dex + actor.proficiency : skillBonus(actor, 'sleightOfHand');
+      // Görev BECERI-SRD (144+, D5): ortak kontrol yolu (Poisoned/Frightened kipi, Exhaustion, Guidance ve ikinci şans, alet
+      // yetkinliğiyle Reliable Talent `checkNatural`) ve kontrole yardım (Help, alet `thieves-tools`).
+      if (beceriSrdOn(state)) {
+        const help = helpFor(state, actor, 'thieves-tools');
+        const soh = proficientIn(actor, 'sleightOfHand');
+        const mode = checkBase(state, actor, helpBase(help, soh ? 'advantage' : 'normal'));
+        const d = rollD20(mode, rollTag(rng, { by: actor.id, kind: 'check', bonus }));
+        const r = finishCheck(actor, 'thieves-tools', d.kept, bonus, dc, mode, rng);
+        const success = r.total >= dc;
+        return finish(state, [{ type: 'object_changed', objectId: obj.id, ...(success ? { state: 'closed' as const } : {}), label: success ? `${name} kilidi açıldı` : `${name} kilidi açılamadı`,
+          check: { d20: r.natural, total: r.total, dc, success } }, ...helpUsed(actor, help)]);
+      }
       const d = rollD20(t99 && actor.skills.sleightOfHand !== undefined ? 'advantage' : 'normal', rollTag(rng, { by: actor.id, kind: 'check' }));
       // KAPSAM103 (103+; SRD 5.2.1 s. 63 Reliable Talent "ability check that uses one of your skill or tool proficiencies … treat a
       // d20 roll of 9 or lower as a 10"): alet yetkinliğiyle kilit açmada da.

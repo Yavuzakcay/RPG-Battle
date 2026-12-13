@@ -10,6 +10,7 @@
  * - Hücum ("20+ ft düz koşup vurursa"): turdaki son düz koşu (`run`) en az o kadar ve hedef koşu
  *   yönünde bitişikse tutar.
  */
+import { helpBase, helpFor, helpUsed } from './helpCheck';
 import { grappleCapReached } from './katalog110';
 import { cuttingWordsCheck } from './reactions';
 import { formMonsterId } from './shapeMonsterCore';
@@ -81,20 +82,25 @@ export function executeEscapeGrapple(state: BattleState, actor: Combatant, rng: 
   }
   const ath = skillBonus(actor, 'athletics');
   const acr = skillBonus(actor, 'acrobatics');
-  const skill = acr > ath ? 'acrobatics' : 'athletics';
+  // Görev BECERI-SRD (144+): kontrole yardım (Help) hangi beceriye verildiyse onunla (avantaj ≈ +5); yoksa iyisi.
+  const hAth = helpFor(state, actor, 'athletics');
+  const hAcr = helpFor(state, actor, 'acrobatics');
+  const skill = acr + (hAcr ? 5 : 0) > ath + (hAth ? 5 : 0) ? 'acrobatics' : 'athletics';
+  const help = skill === 'acrobatics' ? hAcr : hAth;
+  const bonus = skill === 'acrobatics' ? acr : ath;
   // Kuyruk 19: Powerful Build (Goliath; SRD 5.2.1): Grappled'ı bitirme denetiminde avantaj (anahtar `powerfulBuild`, sürüm 16).
   const pb = actor.raceId === 'goliath' && !!globalRule(state, 'powerfulBuild');
-  const mode0 = checkMode(actor, skill, checkBase(state, actor, 'normal', skill));
+  const mode0 = checkMode(actor, skill, checkBase(state, actor, helpBase(help), skill));
   // Avantaj ile dezavantaj birbirini götürür (SRD).
   // KANCA-122 B3 (Dalgıç Basınca Alışkın): etkiden kurtulma avantajı (`escapeAdv`).
   const mode: RollMode = !(pb || actor.effects?.some((e) => e.escapeAdv)) ? mode0 : mode0 === 'disadvantage' ? 'normal' : 'advantage';
-  const d = rollD20(mode, rollTag(rng, { kind: 'check', by: actor.id, bonus: Math.max(ath, acr) }));
-  const { total: total0, extra } = finishCheck(actor, skill, d.kept, Math.max(ath, acr), g.escapeDc, mode, rng);
+  const d = rollD20(mode, rollTag(rng, { kind: 'check', by: actor.id, bonus }));
+  const { total: total0, extra } = finishCheck(actor, skill, d.kept, bonus, g.escapeDc, mode, rng);
   // Görev B94 (sürüm 94+): Cutting Words başarılı kontrolü çevirebilir.
   const cw = cuttingWordsCheck(state, actor, total0, g.escapeDc, 'Grapple', rng);
   const total = cw.total;
   const success = total >= g.escapeDc;
-  const events: BattleEvent[] = [...cw.events, { type: 'grapple_escape', actorId: actor.id, skill, d20: d.rolls, total, dc: g.escapeDc, success, ...(extra.length ? { bonusDice: extra } : {}) }];
+  const events: BattleEvent[] = [...cw.events, { type: 'grapple_escape', actorId: actor.id, skill, d20: d.rolls, total, dc: g.escapeDc, success, ...(extra.length ? { bonusDice: extra } : {}) }, ...helpUsed(actor, help)];
   if (success) events.push({ type: 'grapple_ended', targetId: actor.id, reason: 'kaçtı' });
   return finish(state, events);
 }

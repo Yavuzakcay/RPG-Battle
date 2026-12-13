@@ -14,7 +14,7 @@ import { ABILITIES, type Ability } from './abilities';
 import { rollDice, rollTag, type Rng } from './dice';
 import { SKILL_IDS, SKILLS, type Skill } from './skills';
 import { backgroundById, backgroundOf, backgroundSkills, bonusesOf, magicInitiateProblems, otherSkillMax, speciesSkillChoice } from './backgrounds';
-import { MAX_ATTUNED, attunementCount, bareScores, classSkillProblem, deriveStats, finalScores, requirementMet, spellSlotsFor, type CharacterSheet, type Scores } from './stats';
+import { MAX_ATTUNED, attunementCount, bareScores, classSkillProblem, deriveStats, finalScores, proficientSkills, requirementMet, spellSlotsFor, type CharacterSheet, type Scores } from './stats';
 import { advancementProblems, featEffects, sheetFeatCtx, sheetFeats } from './advancement';
 import { classesOf, isMultiSheet as isMulticlass, mcImpl } from './mcHook';
 import { classKit, gainedFeatures, optionTraining, subclassLevel, subclassesOf, tableValue } from './classFeatures';
@@ -399,11 +399,18 @@ export function characterIssues(c0: SavedCharacter, opts: { carryRule?: CarryRul
   step = 'skills';
   if (classes.some((k) => k.id === s.classId)) {
     const level = Number.isInteger(s.level) && s.level >= 1 && s.level <= LEVEL_CAP ? s.level : 1;
-    const skillProblem = classSkillProblem(s.classId, c.classSkills, classKit(s.classId, level, s.subclassId).extraClassSkills);
+    // Görev BECERI-SRD (D13): çoklu sınıfta Primal Knowledge'ın ek becerisi Barbarian'ın kendi seviyesiyle ve listesinden.
+    const rule = classSkillRule({ ...s, level });
+    const skillProblem = rule.extraFrom.length ? multiSkillProblem(rule, c.classSkills) : classSkillProblem(s.classId, c.classSkills, rule.count - getClass(s.classId).skillChoices.count);
     if (skillProblem) push(I().classSkills(skillProblem));
   }
-  // Görev K20: Skilled becerileri ayrı (İlerleme adımı); geçmiş ve türden en çok 3.
-  if (c.otherSkills.length > 3) push(I().otherSkillsMax);
+  // Görev K20: Skilled becerileri ayrı (İlerleme adımı); geçmişsiz eski kayıtta geçmiş ve türden en çok 3. Görev BECERI-SRD
+  // (D11): geçmiş varken sınır türün hakkı (`otherSkillMax`; fazlası `otherSkillsOf` ile zaten yok sayılır, sorun değil) ve
+  // türün beceri hakkı seçilmeli (SRD 5.2.1 s. 85–86 Human Skillful, Elf Keen Senses).
+  if (backgroundOf(s)) {
+    const need = speciesSkillChoice(s)?.count ?? 0;
+    if (need > 0 && otherSkillsOf(c).length < need && race) push(I().speciesSkillMissing(race.name, need));
+  } else if (c.otherSkills.length > 3) push(I().otherSkillsMax);
   if (c.otherSkills.some((x) => c.classSkills.includes(x))) push(I().skillBothSources);
   // Görev G1: geçmişin iki becerisi kilitli; sınıftan da seçilmişse çakışma (K20 uyarısı gibi).
   for (const x of backgroundSkills(s)) if (c.classSkills.includes(x)) push(I().skillFromBackground(SKILLS[x].name));
@@ -512,11 +519,14 @@ export function characterIssues(c0: SavedCharacter, opts: { carryRule?: CarryRul
     }
     step = 'skills';
     // Görev MC2: çoklu sınıfta uzmanlık hakları sınıfların toplamı (her biri kendi seviyesiyle).
-    const ekits = entries.map((e) => classKit(e.classId, e.level, e.subclassId));
-    const ekit = { expertise: ekits.reduce((n, k) => n + k.expertise, 0), expertiseLimited: ekits.flatMap((k) => k.expertiseLimited) };
+    const ekit = expertiseKit(s);
     const allowedExpertise = ekit.expertise;
     const chosen = s.expertise ?? [];
     if (chosen.length > allowedExpertise) push(I().expertiseMax(allowedExpertise, chosen.length));
+    // Görev BECERI-SRD (D12): eksik ve yinelenen uzmanlık (SRD 5.2.1 Expertise: seçilen her beceride bir kez); yetkin beceri
+    // yetmiyorsa eksik sayılmaz.
+    if (new Set(chosen).size !== chosen.length) push(I().expertiseDup);
+    else if (chosen.length < allowedExpertise && chosen.length < proficientSkills(withSkills(c).sheet).length) push(I().expertiseMissing(allowedExpertise, chosen.length));
     // Kuyruk 19: listeyle sınırlı uzmanlık (Scholar): serbest hak sayısını aşan seçimler listeden olmalı.
     const limited = ekit.expertiseLimited.reduce((n, g) => n + g.count, 0);
     if (limited > 0) {
@@ -532,7 +542,8 @@ export function characterIssues(c0: SavedCharacter, opts: { carryRule?: CarryRul
   if (out.length === 0) {
     step = 'summary';
     try {
-      deriveStats(s);
+      // Görev BECERI-SRD (D12): uzmanlık denetimi seçilen becerilerle (taslakta `sheet.skills` henüz yazılmamış olabilir).
+      deriveStats({ ...s, skills: withSkills(c).sheet.skills });
     } catch (e) {
       push(e instanceof Error ? e.message : String(e));
     }
@@ -597,6 +608,44 @@ export function featSkillProblems(c: SavedCharacter): string[] {
   return out;
 }
 
+/**
+ * Görev BECERI-SRD (D13): sınıf beceri hakkı. İlk sınıfın seçim sayısı + ek hakkı (Primal Knowledge) o sınıfın kendi seviyesiyle;
+ * çoklu sınıfta sonraki sınıfların ek hakları (Barbarian 3) kendi seviyeleriyle ve kendi listelerinden (`extraFrom`). Tek sınıfta
+ * eskisi gibi (`count` = sayı + ek).
+ */
+export function classSkillRule(s: Pick<CharacterSheet, 'classId' | 'level' | 'subclassId' | 'classes'>): { count: number; from: Skill[] | 'any'; extraFrom: Array<{ count: number; from: Skill[] | 'any' }> } {
+  const entries = classesOf(s);
+  const first = entries[0] ?? { classId: s.classId, level: s.level, subclassId: s.subclassId };
+  const cls = getClass(first.classId);
+  const count = cls.skillChoices.count + classKit(first.classId, first.level, first.subclassId).extraClassSkills;
+  const extraFrom = entries.slice(1).map((e) => ({ count: classKit(e.classId, e.level, e.subclassId).extraClassSkills, from: getClass(e.classId).skillChoices.from }))
+    .filter((x) => x.count > 0);
+  return { count, from: cls.skillChoices.from, extraFrom };
+}
+
+/** Görev BECERI-SRD (D13): çoklu sınıfta ek haklı sınıf becerisi sorunu (sayı, tekrar, liste). */
+function multiSkillProblem(rule: ReturnType<typeof classSkillRule>, chosen: readonly Skill[]): string | null {
+  const total = rule.count + rule.extraFrom.reduce((n, x) => n + x.count, 0);
+  if (chosen.length !== total) return I().skillCount(total, chosen.length);
+  if (new Set(chosen).size !== chosen.length) return I().skillDup;
+  const inList = (from: Skill[] | 'any', k: Skill) => from === 'any' || from.includes(k);
+  const outside = chosen.filter((k) => !inList(rule.from, k));
+  const extraCount = rule.extraFrom.reduce((n, x) => n + x.count, 0);
+  const bad = outside.filter((k) => !rule.extraFrom.some((x) => inList(x.from, k)));
+  if (bad.length || outside.length > extraCount) return I().skillNotInClass((bad.length ? bad : outside).join(', '));
+  return null;
+}
+
+/** Görev MC2 / BECERI-SRD (D12): uzmanlık hakkı sınıf başına kendi seviyesiyle (toplam) ve listeyle sınırlı haklar (Scholar). */
+export function expertiseKit(s: Pick<CharacterSheet, 'classId' | 'level' | 'subclassId' | 'classes'>): { expertise: number; expertiseLimited: Array<{ count: number; skills: Skill[] }> } {
+  const ekits = classesOf(s).map((e) => classKit(e.classId, e.level, e.subclassId));
+  return { expertise: ekits.reduce((n, k) => n + k.expertise, 0), expertiseLimited: ekits.flatMap((k) => k.expertiseLimited) as Array<{ count: number; skills: Skill[] }> };
+}
+
+/** Sınıf becerisi hakkının toplamı (oluşturucu sayaçları). */
+export const classSkillTotal = (s: Pick<CharacterSheet, 'classId' | 'level' | 'subclassId' | 'classes'>): number =>
+  ((r) => r.count + r.extraFrom.reduce((n, x) => n + x.count, 0))(classSkillRule(s));
+
 export function withSkills(c0: SavedCharacter): SavedCharacter {
   const c = normalizeFeatSkills(c0);
   const feat = (c.featSkills ?? []).slice(0, featSkillCount(c));
@@ -604,8 +653,10 @@ export function withSkills(c0: SavedCharacter): SavedCharacter {
   const other = [...backgroundSkills(c.sheet), ...otherSkillsOf(c)];
   const base = [...c.classSkills, ...other.filter((x) => !c.classSkills.includes(x))];
   const skills = [...base, ...feat.filter((x) => !base.includes(x))];
-  // Uzmanlık yalnızca yetkin olunan becerilerde: seçimden çıkan beceri uzmanlıktan da düşer.
-  const expertise = (c.sheet.expertise ?? []).filter((x) => skills.includes(x));
+  // Uzmanlık yalnızca yetkin olunan becerilerde: seçimden çıkan beceri uzmanlıktan da düşer. Görev BECERI-SRD (D12): alt sınıf
+  // ve çoklu sınıf becerileri de yetkin (`proficientSkills`).
+  const prof = proficientSkills({ ...c.sheet, skills });
+  const expertise = (c.sheet.expertise ?? []).filter((x) => prof.includes(x));
   return { ...c, sheet: { ...c.sheet, skills, ...(c.sheet.expertise ? { expertise } : {}) } };
 }
 

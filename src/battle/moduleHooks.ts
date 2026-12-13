@@ -30,7 +30,12 @@ export type GateGuard = {
   attackProblem: (state: BattleState, obj: MapObject) => string | null;
 };
 
-export const moduleSlots: { resolver: ResolverHook | null; readyCast: CastExec | null; gate: GateGuard | null } = { resolver: null, readyCast: null, gate: null };
+/** Görev BECERI-SRD (144+, D6): pasif Algı (`stealth.ts` `passivePerception` yüklenince kaydeder; `maprules.ts` tuzak ve
+ *  `hiddenObjects.ts` gizli nesne okur: ±5 kip, loş ışık, hafif örtü). */
+export type PassiveHook = (state: BattleState, watcher: Combatant, at: Offset) => number;
+
+export const moduleSlots: { resolver: ResolverHook | null; readyCast: CastExec | null; gate: GateGuard | null; passive: PassiveHook | null } = { resolver: null, readyCast: null, gate: null, passive: null };
+export const registerPassivePerception = (f: PassiveHook): void => { moduleSlots.passive = f; };
 export const registerGateGuard = (g: GateGuard): void => { moduleSlots.gate = g; };
 export const registerResolver = (h: ResolverHook): void => { moduleSlots.resolver = h; };
 export const registerReadyCast = (f: CastExec): void => { moduleSlots.readyCast = f; };

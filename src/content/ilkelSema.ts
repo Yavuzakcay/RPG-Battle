@@ -707,10 +707,10 @@ export const ILKELLER: Record<string, IlkelSpec> = {
   },
   zarYarisi: {
     not: 'Hedefle karşılıklı zar yarışı (d20 + beceri/yetenek); kazanırsan hedef işaretlenir (`kosul: zarYarisi`, avantajsız Sneak Attack).', tetikler: ['bonus', 'eylem'], hedefler: ['dusman'],
-    alanlar: { beceri: { tip: 'metin', not: 'Senin becerin (Insight, Investigation…; yoksa `yetenek`).' }, yetenek: { tip: 'yetenek', varsayilan: 'int', not: 'Senin yeteneğin.' },
-      hedefBeceri: { tip: 'metin', not: 'Hedefin becerisi (Deception…).' }, hedefYetenek: { tip: 'yetenek', varsayilan: 'cha', not: 'Hedefin yeteneği.' }, menzilFt: MENZIL, sure: { ...SURE, varsayilan: 'kalici' } },
+    alanlar: { beceri: { tip: 'metin', not: 'Senin becerin: beceri kimliği (insight, investigation, sleightOfHand…; 144+ SRD adı "Insight" da olur), yoksa `yetenek`.' }, yetenek: { tip: 'yetenek', varsayilan: 'int', not: 'Senin yeteneğin.' },
+      hedefBeceri: { tip: 'metin', not: 'Hedefin becerisi (deception…).' }, hedefYetenek: { tip: 'yetenek', varsayilan: 'cha', not: 'Hedefin yeteneği.' }, menzilFt: MENZIL, sure: { ...SURE, varsayilan: 'kalici' } },
     sistem: 'Düğme (`use_feature`): iki d20 zar defterinden (elle zar dahil); kazanınca hedefte süren etki `pk-yaris:<sen>` + `sneakFor` (`features.ts` `canSneak`). Sürüm 42+.',
-    ornek: { tur: 'zarYarisi', tetik: 'bonus', hedef: 'dusman', beceri: 'Insight', hedefBeceri: 'Deception', menzilFt: 30 },
+    ornek: { tur: 'zarYarisi', tetik: 'bonus', hedef: 'dusman', beceri: 'insight', hedefBeceri: 'deception', menzilFt: 30 },
   },
   zarHavuzu: {
     not: 'Kaynakla sayılan kendi zarların: başarısız saldırıya/kurtulmaya ekle, silah isabetinde hasara ekle ya da vurulunca tepkiyle AC\'ye.', tetikler: ['pasif'],

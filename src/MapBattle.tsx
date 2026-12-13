@@ -5,6 +5,8 @@
  * karakter çekmecesi. Hareketli katman ve harita kuralları (Adım 8) henüz yok; animasyonlar
  * en sona bırakıldı (Adım 12).
  */
+import { HELP_CHECK_KEYS, helpKeyName, proficientIn } from './battle/helpCheck';
+import { beceriSrdOn } from './battle/beceriSrdSurum';
 import { resourceLabel } from './ui/classLabel';
 import { sinif97On } from './battle/sinif97Surum';
 import { karar101On } from './battle/karar101Surum';
@@ -1936,6 +1938,12 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
       act: () => { reset(); setReadyDraft({ ...READY_DRAFT, ...(actor.weaponOptions[0] ? { weapon: actor.weaponOptions[0].label } : actor.attacks.length ? { attackIndex: 0 } : {}) }); setMode('ready'); setMenuOpen(false); } }] : []),
     { key: 'help', label: N.help, reason: why({ type: 'help', actorId, targetId: '' }) ?? (reach.help === 0 ? Y.noAdjEnemy : undefined),
       act: () => { reset(); setMode('help'); setMenuOpen(false); } },
+    // Görev BECERI-SRD (144+; SRD 5.2.1 Help "Assist an Ability Check"): yetkin olunan kapsamdaki beceri/alet ve 5 ft içinde uygun
+    // dost varken; dost seçilince sonraki o kontrolünde avantaj (motorda denenerek).
+    ...(beceriSrdOn(state) ? HELP_CHECK_KEYS.filter((k) => proficientIn(actor, k) && Object.values(state.combatants)
+      .some((c) => c.id !== actorId && c.side === actor.side && execute(state, { type: 'help', actorId, targetId: c.id, skill: k }, contextFor(state, actorId), () => 0.5).ok))
+      .map((k) => ({ key: `helpCheck-${k}`, label: N.helpCheck(helpKeyName(k)), reason: why({ type: 'help', actorId, targetId: '', skill: k }) ?? undefined,
+        act: () => { reset(); setPickCmd({ make: (id) => ({ type: 'help', actorId, targetId: id, skill: k }) }); setMode('pick'); setMenuOpen(false); } })) : []),
     // GENEL96 A15 (SRD 5.2.1 s. 18): ölmekte olanı stabilize et (eylem, DC 10 WIS (Medicine)); yalnız ölmekte olan varken.
     ...(Object.values(state.combatants).some((c) => c.life === 'dying') ? [{ key: 'stabilize', label: N.stabilize,
       reason: reach.stabilize === 0 ? Y.noDying : undefined,
@@ -2937,7 +2945,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
               {pvSet.on && mode === 'pick' && pickCmd && (() => {
                 const first = [...glowing][0];
                 const cmd = first ? pickCmd.make(first) : null;
-                return cmd?.type === 'mount' ? <Suspense fallback={null}><PreviewCard state={state} cmd={cmd} ctx={contextFor(state, actorId)} disc={disc} settings={pvSet} /></Suspense> : null;
+                return cmd?.type === 'mount' || (cmd?.type === 'help' && cmd.skill) ? <Suspense fallback={null}><PreviewCard state={state} cmd={cmd} ctx={contextFor(state, actorId)} disc={disc} settings={pvSet} /></Suspense> : null;
               })()}
               {pvSet.on && mode === 'pickHex' && pickHexCmd?.dismount && (
                 <Suspense fallback={null}><PreviewCard state={state} cmd={{ type: 'dismount', actorId, ...(dismountFt !== null && dismountFt !== dismountOpts.defaultFt ? { toFt: dismountFt } : {}) }} ctx={contextFor(state, actorId)} disc={disc} settings={pvSet} /></Suspense>

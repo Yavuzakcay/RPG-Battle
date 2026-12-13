@@ -12,6 +12,9 @@
  * GM her an uyandırabilir (`wake_dragon`). Yapay zekâ düşmanları `dragonWake` kipine uyar (ai.ts);
  * `chance` kipinde tur başında `rouse_dragon` ile uyandırma eğilimi zarı atılır.
  */
+import { beceriSrdOn } from './beceriSrdSurum';
+import { skillCheckMode } from './helpCheck';
+import { finishCheck } from './effectDice';
 import { spells } from '../data';
 import { rollD20, rollDie, rollTag, type Rng } from '../rules/dice';
 import { distance, sameHex, type Offset } from '../rules/hex';
@@ -116,9 +119,12 @@ export function dragonRoundEvents(state: BattleState, rng: Rng): BattleEvent[] {
   const watchers = Object.values(state.combatants)
     .filter((c) => c.side === 'party' && !c.civilian && c.hp > 0 && !hiddenTo(state, d, c) && c.pos && hexToFt(distance(c.pos, at), state) <= w.perceptionFt);
   const bonus = skillBonus(d, 'perception');
+  // Görev BECERI-SRD (144+, D5): ortak kontrol yolu (Poisoned/Frightened, Exhaustion, eklenti zarları, ikinci şans).
+  const srd = beceriSrdOn(state);
+  const mode = srd ? skillCheckMode(state, d, 'perception') : 'normal';
   for (const c of watchers) {
-    const r = rollD20('normal', rollTag(rng, { kind: 'check', by: d.id, bonus }));
-    const total = r.kept + bonus;
+    const r = rollD20(mode, rollTag(rng, { kind: 'check', by: d.id, bonus }));
+    const total = srd ? finishCheck(d, 'perception', r.kept, bonus, w.perceptionDc, mode, rng).total : r.kept + bonus;
     const success = total >= w.perceptionDc;
     events.push({ type: 'dragon_perception', actorId: d.id, watcherId: c.id, d20: r.rolls, total, dc: w.perceptionDc, success });
     if (success) {

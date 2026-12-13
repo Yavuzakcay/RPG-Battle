@@ -955,7 +955,7 @@ function executeIslandJump(state: BattleState, actor: Combatant, from: Offset, t
   // Uçan zarsız geçer; diğerleri beceri zarı (`lavJump`).
   const risk = jumpRisk(state, actor, from, to);
   if (!risk) return finish(state, [jumped]);
-  const roll = rollJump(risk, state, rng);
+  const roll = rollJump(risk, state, rng, actor);
   const events: BattleEvent[] = [{
     type: 'jump_check', actorId: actor.id, from, to, skill: risk.skill, d20: roll.d20, natural: roll.natural,
     total: roll.total, dc: risk.dc, over: risk.over.length, outcome: roll.outcome,

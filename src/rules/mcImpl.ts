@@ -254,8 +254,8 @@ export const MC_IMPL = {
   },
 
   /** Çoklu sınıf sorunları (yapılandırılmış; metni oluşturucu verir). */
-  problems(sheet: Sheet, scores: Scores): MulticlassProblem[] {
-    return multiclassProblems(sheet, scores, (id) => getClass(id).skillChoices.from);
+  problems(sheet: Sheet & { skills?: CharacterSheet['skills'] }, scores: Scores): MulticlassProblem[] {
+    return multiclassProblems(sheet, scores, (id) => getClass(id).skillChoices.from, sheet.skills ?? []);
   },
 
   /**
@@ -411,6 +411,8 @@ const problemText = (p: MulticlassProblem): string => {
     case 'toplam': return IMc().mcTotal(p.total, p.max);
     case 'onKosul': return IMc().mcPrereq(className(p.classId), p.abilities.map((a) => a.toUpperCase()), p.any);
     case 'ekBeceri': return IMc().mcSkill(className(p.classId), SKILLS[p.skill]?.name ?? p.skill);
+    case 'ekBeceriEksik': return IMc().mcSkillMissing(className(p.classId));
+    case 'ekBeceriCakisma': return IMc().mcSkillTaken(className(p.classId), SKILLS[p.skill]?.name ?? p.skill);
   }
 };
 const spellText = (p: McSpellProblem): string => {

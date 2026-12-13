@@ -92,25 +92,25 @@ Düzeltme önerileri `Dn` kimliğiyle; **D1 kullanıcı onaylı ve uygulandı** 
 | `otherSkillsMax` sorunu | — | Ham uzunluk 3 ile denetleniyor, gerçek sınır `otherSkillMax` (geçmiş varken tür hakkı) | kısmi | D11 | sürümsüz |
 | Canavar becerileri | Stat bloğu | `combatantFromMonster` stat bloğu toplamlarını kopyalar; yoksa yetenek değiştiricisi | çalışır | — | — |
 
-## 5. Düzeltme listesi (onay için)
+## 5. Düzeltme listesi (kullanıcı onayı 2026-12-13: D1–D13 ve D15 uygulandı, D14 dokunulmadı)
 
 | # | Düzeltme | Tür | Etki | Öneri |
 |---|---|---|---|---|
 | D1 | Duvar/uçurum/sur tırmanışı Strength (Athletics), ortak yol; YZ olasılığı (`climbOdds`) ve arayüz açıklaması | sürümlü (144) | **Uygulandı** | — |
-| D2 | Haritasız `change_height` (haritasız savaş): `climbMod` (en iyi Athletics/Acrobatics) → Athletics `skillBonus` | sürümlü | Küçük, eski kip | Uygula |
-| D3 | Stabilize / ilk yardım Medicine bonusu `skillBonus` (Jack, eşya beceri eki) | sürümlü | Küçük | Uygula |
-| D4 | Canavar yeteneğiyle yakalama-Restrained kaçışı Athletics ya da Acrobatics (en iyisi): `escapeCheck.skills` tipe eklenir, `escape` iyisini seçer | sürümlü | Küçük | Uygula |
-| D5 | Ortak yolu atlayan kontroller (lav atlayışı, kilit, kale kapısı kilidi, ejderha uyanış Algısı) `checkBase` + `finishCheck` (Poisoned/Frightened, Exhaustion, Guidance, ikinci şans, Reliable Talent tek yerden) | sürümlü | Orta | Uygula |
-| D6 | Tuzak ve gizli nesne pasif Algısı Gizlen'deki gibi ±5 (loş ışık, hafif örtü, Poisoned, alt soy) | sürümlü | Orta (tuzak bulma oranı düşer) | Uygula |
-| D7 | "Old Friend" pasif Sezgi: `skillBonus` + ±5 kip | sürümlü | Küçük | Uygula |
-| D8 | Paket `zarYarisi`: `skillBonus` ve ortak kip; anahtar küçük harfe/kimliğe normalleştirilir; şema örneği düzeltilir | sürümlü + sürümsüz | Bugün veri yok | Uygula |
-| D9 | Reliable Talent yalnız gerçekten yetkin becerilerde: savaşçıda yetkin beceri listesi (`profSkills`), alt soy eki ve biçim tablosu ayrı | sürümlü | Küçük | Uygula |
-| D10 | Help: "Assist an Ability Check" (yardım eden yetkin olduğu beceriyi seçer; dostun o beceriyle sonraki kontrolünde avantaj, yardım edenin sonraki tur başına dek) | sürümlü | Orta (yeni komut alanı + etki; YZ kullanmaz) | Kullanıcı kararı |
-| D11 | Oluşturucu: seçilmemiş tür becerisi (Human/Elf) sorun; `otherSkillsMax` gerçek sınırla | sürümsüz | Küçük | Uygula |
-| D12 | Oluşturucu: eksik/yinelenen uzmanlık sorun; uzmanlık seçicisi bütün yetkin becerileri (Skilled, alt sınıf, çok sınıf) gösterir; sınır sınıf başına | sürümsüz | Küçük | Uygula |
-| D13 | Çok sınıf: Primal Knowledge ek becerisi Barbarian'ın kendi seviyesiyle; seçilmemiş ya da çakışan çok sınıf ek becerisi sorun | sürümsüz | Küçük | Uygula |
-| D14 | Thaumaturge/Magician bilgi kontrolü bonusu | — | Savaş dışı | Dokunma |
-| D15 | Karakter kâğıdı: yetkinsiz beceri ve Pasif Algı Jack ile (`skillBonus` üstünden) | sürümsüz | Gösterim | Uygula |
+| D2 | Haritasız `change_height` (haritasız savaş): `climbMod` (en iyi Athletics/Acrobatics) → Athletics `skillBonus` | sürümlü | Küçük, eski kip | **Uygulandı** |
+| D3 | Stabilize / ilk yardım Medicine bonusu `skillBonus` (Jack, eşya beceri eki) | sürümlü | Küçük | **Uygulandı** |
+| D4 | Canavar yeteneğiyle yakalama-Restrained kaçışı Athletics ya da Acrobatics (en iyisi): `escapeCheck.skills` tipe eklenir, `escape` iyisini seçer | sürümlü | Küçük | **Uygulandı** |
+| D5 | Ortak yolu atlayan kontroller (lav atlayışı, kilit, kale kapısı kilidi, ejderha uyanış Algısı) `checkBase` + `finishCheck` (Poisoned/Frightened, Exhaustion, Guidance, ikinci şans, Reliable Talent tek yerden) | sürümlü | Orta | **Uygulandı** |
+| D6 | Tuzak ve gizli nesne pasif Algısı Gizlen'deki gibi ±5 (loş ışık, hafif örtü, Poisoned, alt soy) | sürümlü | Orta (tuzak bulma oranı düşer) | **Uygulandı** |
+| D7 | "Old Friend" pasif Sezgi: `skillBonus` + ±5 kip | sürümlü | Küçük | **Uygulandı** |
+| D8 | Paket `zarYarisi`: `skillBonus` ve ortak kip; anahtar küçük harfe/kimliğe normalleştirilir; şema örneği düzeltilir | sürümlü + sürümsüz | Bugün veri yok | **Uygulandı** |
+| D9 | Reliable Talent yalnız gerçekten yetkin becerilerde: savaşçıda yetkin beceri listesi (`profSkills`), alt soy eki ve biçim tablosu ayrı | sürümlü | Küçük | **Uygulandı** |
+| D10 | Help: "Assist an Ability Check" (yardım eden yetkin olduğu beceriyi seçer; dostun o beceriyle sonraki kontrolünde avantaj, yardım edenin sonraki tur başına dek) | sürümlü | Orta (yeni komut alanı + etki; YZ kullanmaz) | **Uygulandı** |
+| D11 | Oluşturucu: seçilmemiş tür becerisi (Human/Elf) sorun; `otherSkillsMax` gerçek sınırla | sürümsüz | Küçük | **Uygulandı** |
+| D12 | Oluşturucu: eksik/yinelenen uzmanlık sorun; uzmanlık seçicisi bütün yetkin becerileri (Skilled, alt sınıf, çok sınıf) gösterir; sınır sınıf başına | sürümsüz | Küçük | **Uygulandı** |
+| D13 | Çok sınıf: Primal Knowledge ek becerisi Barbarian'ın kendi seviyesiyle; seçilmemiş ya da çakışan çok sınıf ek becerisi sorun | sürümsüz | Küçük | **Uygulandı** |
+| D14 | Thaumaturge/Magician bilgi kontrolü bonusu | — | Savaş dışı | Dokunulmadı |
+| D15 | Karakter kâğıdı: yetkinsiz beceri ve Pasif Algı Jack ile (`skillBonus` üstünden) | sürümsüz | Gösterim | **Uygulandı** |
 
 Kapsam dışı (öneri yok): Influence ve Study/Search'ün sosyal ve bilgi kolları, Thaumaturge/Magician (savaşta bilgi kontrolü yok),
 Gizlen DC'si ve gizlenme yeri modeli (bilinçli tasarım), alçak engel ve dalgalı su zarları (SRD'de Game Master tercihi), Skilled'in
@@ -123,3 +123,46 @@ alet kolu (oyunda alet yok).
   olasılık düştü; kazanç ikisinde de %100, tur 8,0 → 8,3), öteki dört haritada tırmanma yok, iki sürüm aynı.
 - Hızlı sim (30 tohum, 3. seviye standart parti; Çöl, Kale, Mağara, Orman): 143 ve 144 bütün sütunlarda aynı (kazanç %43 / %100 /
   %67 / %67); bu senaryolarda tırmanış yok.
+
+## 7. D2–D15 uygulaması (144)
+
+- **D2** haritasız `change_height`: Athletics `skillBonus` (143: `climbMod`). **D3** stabilize/ilk yardım: Medicine `skillBonus`.
+  **D4** `escapeCheck.skills` (Athletics ya da Acrobatics) verildiğinde ve kontrol becerisi sabit değilse iyisi; `escape_grapple`
+  zaten iyisini seçiyordu, 144+'da yardım avantajı (+5 sayılır) seçime girer.
+- **D5** lav atlayışı (`jumprisk.ts` `rollJump(…, actor)`), nesne kilidi (`objects.ts`), kale kapısı kilidi (`kaleKapi.ts`
+  `executeGatePick`), uyuyan ejderhanın uyanış Algısı (`dragon.ts`) `checkBase` + `finishCheck` ortak yolundan. Kilitte Thieves'
+  Tools yetkinliği ve Sleight of Hand yetkinliği avantajı aynı; Reliable Talent alet yetkinliğinde de (`checkNatural`).
+- **D6** tuzak, sarmaşık kapanı ve gizli nesne pasif Algısı `maprules.ts` `passiveAt` (Gizlen'in `passivePerception`'ı: loş ışık,
+  hafif örtü, kip ±5; kanca `moduleSlots.passive`, döngüsüz). **D7** Old Friend pasif Sezgi `passiveSkill`.
+- **D8** `zarYarisi`: anahtar `skillKeyOf` ile normalleşir ("Insight" → insight), beceri `skillBonus` + kip + `finishCheck`; beceri
+  olmayan anahtar yetenek değiştiricisi. Şema örneği küçük harfe (`ilkelSema.ts`, `PAKET-ILKELLER.md`).
+- **D9** savaşçıda `nonProfSkills` (alt soyun yetkinsiz beceri ekleri; `stats.ts` `soySkills`): Reliable Talent bunlarda işlemez,
+  Yardım'da yetkin sayılmaz. 143 ve altı savaşta alan silinir (`startBattle`).
+- **D10** aşağıda §8. **D11** geçmişli karakterde türün beceri hakkı (Human Skillful, Elf Keen Senses) seçilmemişse sorun; öneri
+  doldurur (`builderDefaults.ts` `withSpeciesSkills`). **D12** eksik/yinelenen uzmanlık sorun; uzmanlık hakkı sınıf başına kendi
+  seviyesiyle (`expertiseKit`), seçici bütün yetkin becerileri gösterir (`proficientSkills`); öneri doldurur (`withExpertise`).
+  **D13** çok sınıfta sonraki sınıfların ek becerisi (Primal Knowledge) kendi seviyesi ve listesiyle (`classSkillRule`), eksik ya
+  da çakışan çok sınıf ek becerisi sorun. **D15** karakter kâğıdı beceri ve Pasif Algı `skillBonus` üstünden (Jack of All Trades).
+
+## 8. D10: Help "Assist an Ability Check" kapsamı
+
+Savaşta gerçekten atılan kontroller taraması (motor):
+
+| Kontrol | Yer | Beceri/alet | Yardım |
+|---|---|---|---|
+| Duvar/uçurum/sur tırmanışı | `climbing.ts` `climbCheckEvent` | Athletics | **kapsamda** |
+| Katmanlı tırmanma (≤ 56) ve haritasız yükselme | `maprules.ts` `checkEffect`, `commands.ts` | Athletics | **kapsamda** |
+| Yakalanmadan kaçış | `grapple.ts` `executeEscapeGrapple` | Athletics/Acrobatics | **kapsamda** |
+| Restrained/alan/etki kaçışı (Web, Entangle, ağ, enkaz, Ensnaring, canavar yakalaması, bataklık) | `mapcommands.ts` `executeEscape` | Athletics/Acrobatics (Phantasmal Force: Investigation) | **kapsamda** |
+| Dostu kurtarma, bataklıktan çekme | `allyEscapeEvents`, `executePull` | Athletics | **kapsamda** |
+| Stabilize / ilk yardım | `commands.ts` stabilize | Medicine | **kapsamda** |
+| Kilit açma (nesne, kale kapısı) | `objects.ts`, `kaleKapi.ts` | Thieves' Tools | **kapsamda** |
+| Gizlen, Ara | `stealth.ts` | Stealth, Perception | kapsam dışı (görüş/gizlilik modeli; yardım edenin "görmeden" yardım etmesi ayrı karar) |
+| Harita kuralı kontrolleri (kepenk kaldırma, köprü tutma, ağaç devirme, bulmacalar, lav atlayışı, uzun atlayış inişi) | `kaleKapi.ts`, `forest.ts`, `wilds.ts`, `jumprisk.ts` | çeşitli | kapsam dışı (ortak/çok kişili ya da hareketin parçası) |
+| Tuzak bulma | yalnız pasif | Perception | yok (etkisizleştirme komutu yok) |
+| Tetiklenen kontroller (derin su, batıran çamur, kum pususu, suya düşme, dalış yakalaması, ejderha uyanışı) | çeşitli | çeşitli | kapsam dışı (tepki anında, yardım edilemez) |
+
+Kural: yardım eden kapsamdaki beceride/alette yetkin olmalı (alt soyun yetkinsiz eki sayılmaz), hedef 5 ft içindeki aynı taraftan
+başka bir dost; eylem harcar; dostun o beceriyle yapacağı ilk kontrolde avantaj (kullanılınca biter), en geç yardım edenin sonraki
+turunun başında düşer. Veri `data/yardim-kontrol.json`, motor `src/battle/helpCheck.ts`, komut `help.skill`, etki
+`effect_added` (`helpCheck`). Sosyal, bilgi ve keşif kontrolleri Serüven'de.
