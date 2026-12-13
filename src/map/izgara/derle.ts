@@ -5,9 +5,14 @@
  * `harita/<bolge>/izgara/<kimlik>.harita.json` (RawMap biçimi, `hexFeet` 3, `izgara` 2); test yeniden derleyip karşılaştırır.
  */
 import ayar from '../../../data/v2-izgara.json';
+import { footprint } from '../../rules/footprint';
+import { neighbors } from '../../rules/hex';
 import type { RawMap } from '../maps';
+import { isSafeStart, terrainOf } from '../terrain';
 import { donusturucu, koordinatlariTopla } from './koordinat';
 import type { IzgaraModeli } from './model';
+
+const KAPILAR = new Set(['door', 'gate']);
 
 export interface Derleme { harita: RawMap; sorunlar: string[]; notlar: string[] }
 
@@ -18,6 +23,42 @@ function yaz(kok: unknown, yol: string, deger: unknown): void {
   for (const p of parca.slice(0, -1)) o = o[p] as Record<string, unknown>;
   o[parca[parca.length - 1] as string] = deger;
 }
+/** Başlangıç alanına en az bu kadar Medium gövde (3 altıgen) yan yana sığmalı: parti 6 + çağrı payı; düşman 10. */
+const SIGAN = { players: 8, enemies: 10 } as const;
+/** Alana aynı anda sığan Medium gövde sayısı (satır satır yerleştirme). */
+export function sigan(hexes: readonly (readonly number[])[], hexFeet: number | undefined): number {
+  const bos = new Set(hexes.map(([c, r]) => `${c! - 1},${r! - 1}`));
+  let n = 0;
+  for (const [c, r] of [...hexes].sort((a, b) => a[1]! - b[1]! || a[0]! - b[0]!)) {
+    const g = footprint({ col: c! - 1, row: r! - 1 }, 'M', hexFeet).map((o) => `${o.col},${o.row}`);
+    if (!g.every((k) => bos.has(k))) continue;
+    for (const k of g) bos.delete(k);
+    n++;
+  }
+  return n;
+}
+/** Alanı, hedef sayıda gövde sığana dek en çok bitişiği olan güvenli komşu altıgenle büyütür (yer kalmazsa olduğu kadar). */
+function buyut(h: RawMap, hexes: number[][], yasak: ReadonlySet<string>, hedef: number, uygun: (c: number, r: number) => boolean): void {
+  const grid = { cols: h.tiles[0]!.length, rows: h.tiles.length };
+  const nesne = new Set((h.objects ?? []).flatMap((o) => [o.at, ...(o.kaplar ?? [])]).map(([c, r]) => `${c},${r}`));
+  const var_ = new Set(hexes.map(([c, r]) => `${c},${r}`));
+  const yuk = (c: number, r: number): number => h.heights?.[r - 1]?.[c - 1] ?? 0;
+  while (sigan(hexes, h.hexFeet) < hedef) {
+    const say = new Map<string, number>();
+    for (const [c, r] of hexes) {
+      for (const n of neighbors({ col: c! - 1, row: r! - 1 }, grid)) {
+        const [x, y] = [n.col + 1, n.row + 1], k = `${x},${y}`;
+        if (var_.has(k) || yasak.has(k) || nesne.has(k) || yuk(x, y) !== yuk(c!, r!) || !isSafeStart(terrainOf(h.tiles[y - 1]![x - 1]!)) || !uygun(x, y)) continue;
+        say.set(k, (say.get(k) ?? 0) + 1);
+      }
+    }
+    const en = [...say.entries()].sort((a, b) => b[1] - a[1])[0];
+    if (!en) return;
+    var_.add(en[0]);
+    hexes.push(en[0].split(',').map(Number));
+  }
+}
+
 /** v2 görselinin yolu: v1 görselinin adı + `-v2` (aynı bölge klasörü). */
 export const v2Gorsel = (image: string): string => image.replace(/\.webp$/, '-v2.webp');
 
@@ -58,6 +99,28 @@ export function derleHarita(model: IzgaraModeli, raw: RawMap, hedefOf: (id: stri
     if (!va.tiles) continue;
     const vt = d.ornekle<string>(va.tiles);
     hv.tiles = h.tiles.map((s, r) => [...s].map((ch, c) => (vt[r]![c] !== v1Taban[r]![c] && model.bilgi({ col: c, row: r })?.icerde ? vt[r]![c]! : ch)).join(''));
+  }
+
+  // Geniş kapı: görseldeki poligonun tuttuğu bütün altıgenler (kapalıyken yanından geçilmesin, bakılmasın).
+  for (const o of h.objects ?? []) {
+    if (!o.id || !KAPILAR.has(o.kind)) continue;
+    const ek = model.nesneHexleri(o.id).map((x): [number, number] => [x.col + 1, x.row + 1]).filter(([c, r]) => !(c === o.at[0] && r === o.at[1]));
+    if (ek.length) o.kaplar = ek;
+  }
+  // Başlangıç: yürünmez/tehlikeli altıgen düşer; sütun aralığı altıgenleri kapsayacak kadar açılır (v1'den ölçeklenen aralık dar kalabiliyor).
+  for (const yan of ['players', 'enemies'] as const) {
+    const z = h.startZones[yan];
+    if (!z.hexes?.length) continue;
+    const iyi = z.hexes.filter(([c, r]) => { const ch = h.tiles[r! - 1]?.[c! - 1]; return ch !== undefined && isSafeStart(terrainOf(ch)); });
+    if (iyi.length < z.hexes.length) notlar.push(`${yan} başlangıcı: uygun olmayan ${z.hexes.length - iyi.length} altıgen atıldı`);
+    if (iyi.length < 0.7 * (raw.startZones[yan].hexes?.length ?? 0)) sorunlar.push(`${yan} başlangıcında ${iyi.length} altıgen kaldı (v1: ${raw.startZones[yan].hexes?.length})`);
+    const oteki = new Set((h.startZones[yan === 'players' ? 'enemies' : 'players'].hexes ?? []).map(([c, r]) => `${c},${r}`));
+    const once = iyi.length;
+    buyut(h, iyi, oteki, SIGAN[yan], (c, r) => model.bilgi({ col: c - 1, row: r - 1 })?.kenar === undefined);
+    if (iyi.length > once) notlar.push(`${yan} başlangıcı: ${iyi.length - once} altıgen eklendi (${SIGAN[yan]} Medium gövde sığsın)`);
+    z.hexes = iyi;
+    const cs = iyi.map(([c]) => c!);
+    z.colRange = [Math.min(z.colRange[0]!, ...cs), Math.max(z.colRange[1]!, ...cs)];
   }
 
   const seviyeler = model.hepsi().some((b) => b.icerde && b.seviye !== 0);

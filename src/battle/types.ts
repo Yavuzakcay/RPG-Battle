@@ -1588,7 +1588,7 @@ export type ObjectState = 'open' | 'closed' | 'locked' | 'tipped' | 'burning' | 
   | 'loaded' | 'spent';
 /** Görev S2: haritadaki nesne (konum, kalan HP, durum). Yıkılınca listeden çıkar. */
 export interface MapObject {
-  id: string; kind: ObjectKind; at: Offset; hp: number; state?: ObjectState; lockDc?: number; /** Görev S3: taşıyan savaşçı (retrieve). */ carriedBy?: string;
+  id: string; kind: ObjectKind; at: Offset; hp: number; state?: ObjectState; /** V2-HARITA-MEKANIK: ince (3 ft) ızgarada kapının `at` dışında kapladığı altıgenler. */ kaplar?: Offset[]; lockDc?: number; /** Görev S3: taşıyan savaşçı (retrieve). */ carriedBy?: string;
   /** Kuyruk KQ3 NA1 (sürüm 80): ağırlık (lb; Game Master ya da harita ezmesi; yoksa veriden) ve ek taşıyıcılar (ağırlığı paylaşanlar). */ agirlikLb?: number; carriers?: string[];
   /** Kuyruk A7: nesneye yapılmış ışık büyüsü (yarıçap altıgen, büyü kimliği, yapan; Light, Continual Flame). */
   light?: number; lightSpell?: string; lightBy?: string;

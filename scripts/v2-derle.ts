@@ -11,6 +11,7 @@ import { IZGARALAR } from '../src/map/izgara/veri';
 import { izgaraHatalari, izgaraModeli, type IzgaraModeli } from '../src/map/izgara';
 import { derleHarita, haritaJson } from '../src/map/izgara/derle';
 import { gecitRaporu } from '../src/map/izgara/gecit';
+import { isStandable, terrainOf } from '../src/map/terrain';
 import { gorselYaz } from './lib/v2-gorsel';
 
 const ROOT = path.join(import.meta.dirname ?? '.', '..');
@@ -44,7 +45,7 @@ for (const v of secili) {
   for (const n of notlar) console.log(`  not: ${n}`);
   if (want.length && kuru) {
     const ky = harita.kenar?.pay ?? {};
-    console.log(harita.tiles.map((s, r) => `  ${String(r + 1).padStart(2)} ${s}   ${[...s].map((ch, c) => (ky[`${c},${r}`] !== undefined ? (ky[`${c},${r}`]! >= 75 ? '1' : ky[`${c},${r}`]! >= 50 ? '2' : '3') : ch === 'u' || ch === '#' ? ' ' : g.ulasilan.has(`${c},${r}`) ? '.' : '?')).join('')}`).join('\n'));
+    console.log(harita.tiles.map((s, r) => `  ${String(r + 1).padStart(2)} ${s}   ${[...s].map((ch, c) => (ky[`${c},${r}`] !== undefined ? (ky[`${c},${r}`]! >= 75 ? '1' : ky[`${c},${r}`]! >= 50 ? '2' : '3') : ch === 'u' || ch === '#' ? ' ' : g.ulasilan.has(`${c},${r}`) ? '.' : isStandable(terrainOf(ch)) || ch === 'O' ? '?' : ' ')).join('')}`).join('\n'));
   }
   if (sorunlar.length) { console.error(sorunlar.map((s) => `  SORUN ${s}`).join('\n')); hata = true; }
   if (kuru) continue;

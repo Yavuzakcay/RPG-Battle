@@ -46,6 +46,40 @@ BECERI-SRD'nin (144) iki bilinen eksiği kapatıldı. Tek sabit `src/battle/bece
   tırmanış yok ve partide alt soy beceri ekiyle biçim değiştiren yok; iki değişiklik de ancak bu koşullarda devreye girer.
 - **Test:** `src/battle/beceriKalan.test.ts` (yardımla olasılık, dezavantajla götürme, 144'te yok; Wild Shape giriş/çıkış, biçimden
   biçime, Polymorph, 144 eski davranış).
+## V2-OYNANIR ve DAR-KENAR: v2 haritalar oynanır, dar kenar kuralı (2026-12-13; kural sürümü 145, kayıt sürümü 41)
+
+Plan `harita/belgeler/V2-OYNANIR-PLAN.md`; kullanıcı altı kararı onayladı ve "pilotta durma, tüm haritalara devam et" dedi.
+
+**Kullanıcı kararları:** 1) ana yollar en az 2 altıgen; 2) Dar kenar zarı yürüyüş başına tek, yoldaki en yüksek DC ile; 3) zemini
+%25–49 olan kapalı altıgen dar kenar olarak açılır, %25 altı kapalı; 4) seviye yüksekliği 10 ft (motorun değeri, tek kaynak; eski v2
+notlarındaki "1 seviye 5 ft" geçersiz); 5) lavda ve teras kenarında Dar kenar yok, kenara atlayarak inişte zar var; 6) sıra: Uçurum
+Köprüsü, düz haritalar, en son eğik yerleşimler.
+
+**V2 haritanın okunması**
+- `npm run v2-derle -- [kimlik] [--kuru] [--gorsel]`: `durum: "onayli"` ızgara + v1 JSON → `harita/<bolge>/izgara/<kimlik>.harita.json`
+  (üretilir, elle düzenlenmez; `src/map/izgara/derle.test.ts` yeniden derleyip karşılaştırır). Ham görsel kırpılıp
+  `public/maps/<bolge>/<v1 görsel adı>-v2.webp` (≤ 2048 px).
+- Aynı kimlik, iki kayıt (`src/map/maps.ts`): 145+ savaş v2 (durumda `map.izgara: 2`, `hexFeet: 3`), 144 ve altı v1. Savaş içi okuma
+  `haritaOf(state.map)`. Kapatma `data/v2-harita.json` `kapali`.
+- Testler v1 ızgarada koşar (`src/test-setup.ts` `setVarsayilanIzgara(1)`): altıgen numarasına yazılmış testler ve sim altınları haritalar
+  v2'ye geçtikçe değişmez. v2'nin kendi testleri `setVarsayilanIzgara(2)` ile açar. Simülasyon v2 okur (`npm run sim:v2` v1 ↔ v2).
+- Görünüm: açılış yakınlaştırması ve jeton boyu fiziksel ölçüye bağlı (3 ft altıgende 5/3 kat jeton, %60 yakınlaştırma; altıgen ≥ 44 px).
+
+**Dar kenar (ev kuralı; SRD'de yok)** `src/battle/darKenar.ts`, sayılar `data/dar-kenar.json`, anahtar `darKenar`
+- Zemin payı ızgaradaki uçurum poligonundan (`dusme: { ft: 30 }`) ölçülür. %75+ DC 8, %50–74 DC 12, %25–49 DC 15, altı DC 18; %95 ve üstü
+  kenar sayılmaz. Çok altıgenli gövdede kapladığı altıgenlerin **ortalama** payı (iki ayağı sağlam zeminde duran kolay tutunur).
+- Acrobatics (DEX) kontrolü; başarısızsa en yakın uçurum altıgenine düşer (`fall.ts`: hasar, Prone, düşme tepkileri), hareket biter.
+- Bir turda aynı yer için tek giriş zarı. Uçan, süzülen, tırmanan, yer altındaki ve binici muaf; itme ve ışınlanmada zar yok.
+- Yol bulma kenarsız yolu, yoksa en düşük DC'li yolu seçer. Dikkatli hareket: maliyet iki kat, kontrol avantajlı (GM kapatabilir).
+- Yapay zekâ düşme olasılığını yer puanına ve yol maliyetine katar, hareketi yetiyorsa dikkatli yürür (`data/yapay-zeka.json` `darKenar`).
+- Arayüz: kenarlı yürüyüşte ilk dokunuş DC, zemin payı ve düşme olasılığını gösterir; tehlike katmanında sarı kesik çizgi.
+
+**Aynı sürümde düzeltilen:** çok altıgenli gövde haritanın sabit uçurumuna itilince düşer (`forced.ts` `chasm`); 144'te itme "arkada uçurum"
+diye duruyordu, v2'de kimse uçuruma itilemezdi.
+
+**Sorular (iş beklemiyor; yanındaki varsayılanla ilerleniyor)**
+1. Uçurum Köprüsü 2–3 altıgen: Medium geçer, Large ve üstü (ogre, at) geçemez. Motorda dar yere sıkışma kuralı yok. Varsayılan: geçemez.
+2. Maden Ocağı (3 ft) ↔ Mezar Labirenti (v2 görseli yok, 5 ft) kat geçişi iki ölçek ister. Varsayılan: Maden Ocağı v1'de kalır.
 
 ## BECERI-SRD: beceri denetimi, tırmanmada Athletics ve beceri düzeltmeleri (2026-12-13; kural sürümü 144, kayıt sürümü 40 aynı)
 

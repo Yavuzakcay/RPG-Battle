@@ -15,7 +15,7 @@ import baglama from '../../../data/efekt-baglama.json';
 import { distance, neighbors, type Offset } from '../../rules/hex';
 import { ftToHex, hexesWithin, linearHexesAt, type HexScaleSrc } from '../../rules/hexScale';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant, SpellZone } from '../../battle/types';
-import { tokenScale } from '../tokenSize';
+import { tokenScaleAt } from '../tokenSize';
 
 export interface FxSprite {
   /** Sprite adı (efekt- öneki olmadan, ör. `darbe-kesik`). */
@@ -458,14 +458,14 @@ export function groundFx(state: BattleState): { auras: GroundAura[]; walls: Grou
     const H = (B as unknown as { durumHalka?: Record<string, string> }).durumHalka ?? {};
     for (const cond of c.conditions ?? []) {
       const rs = H[cond] && sp(H[cond]);
-      if (rs) auras.push({ key: `${c.id}:durum:${cond}`, ownerId: c.id, radius: 0, sprite: rs, ring: tokenScale(c) });
+      if (rs) auras.push({ key: `${c.id}:durum:${cond}`, ownerId: c.id, radius: 0, sprite: rs, ring: tokenScaleAt(c, state) });
     }
     // Kuyruk E5: süren etkiye bağlı döngü (Irresistible Dance: etki sürdükçe jetonun üstünde döner; `etkiHalka[büyü kimliği]` → sprite).
     const EH = (B as unknown as { etkiHalka?: Record<string, { sprite: string; olcek: number }> }).etkiHalka ?? {};
     for (const e of c.effects ?? []) {
       const id = spellSlug(e.name);
       const es = EH[id] && sp(EH[id].sprite);
-      if (es) auras.push({ key: `${c.id}:etki:${id}`, ownerId: c.id, radius: 0, sprite: es, ring: tokenScale(c) * EH[id]!.olcek });
+      if (es) auras.push({ key: `${c.id}:etki:${id}`, ownerId: c.id, radius: 0, sprite: es, ring: tokenScaleAt(c, state) * EH[id]!.olcek });
     }
     for (const e of c.effects ?? []) {
       for (const a of [...(e.aura ? [e.aura] : []), ...(e.auras ?? [])]) {

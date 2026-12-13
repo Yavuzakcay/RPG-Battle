@@ -16,7 +16,7 @@ import { globalRule } from './ruleControl';
 import { spells } from '../data';
 import { fearBlocksStep, ruleVersion, srdConditions } from './ruleVersion';
 import { phaseOf } from './phase';
-import { objectAt, withObject } from './objectData';
+import { objectAt, onObject, withObject } from './objectData';
 import { bodyAt, covers, isMultiHex, isMultiHex53 } from './body';
 import { leashBlocks, leashOf } from './leash';
 import { getMap, izgaraOf } from '../map/maps';
@@ -426,7 +426,7 @@ function hexCostFn(state: BattleState, actor: Combatant, dyn?: AltRef): (h: Offs
   const grip = s2 && !!actor.effects?.some((e) => e.levitate) && flySpeed(actor) <= 0;
   const size0 = sizeOf(state);
   const wallNear = (h: Offset) => neighbors(h, size0).some((n) => terrainAt(state, n).movement === 'blocked');
-  const doorAt = (h: Offset) => (state.map?.objects ?? []).some((o) => (o.kind === 'door' || o.kind === 'gate') && o.state !== 'open' && sameHex(o.at, h));
+  const doorAt = (h: Offset) => (state.map?.objects ?? []).some((o) => (o.kind === 'door' || o.kind === 'gate') && o.state !== 'open' && onObject(o, h));
   const sphere = s2 ? sphereLimit(state, actor) : null;
   // Kuyruk K68b (sürüm 52): tavana değen Levitate'li her yerde tavana itinerek ilerler (SRD "against … a ceiling").
   const gripCeil = grip && atCeiling(state, actor);
@@ -608,7 +608,7 @@ export function executeMove(state: BattleState, actor: Combatant, to: Offset, rn
     if (target.movement === 'deadly' && !lavaSafe && !onTop) return fail(`${hexLabel(h)} lav: gönüllü olarak girilemez.`);
     // Kuyruk S2 (sürüm 41, Gaseous Form): kapı aralığında ve başka yaratığın altıgeninde durabilir.
     const s2gas = ruleVersion(state) >= 41 && actor.effects?.some((e) => e.shareSpace);
-    const doorGap = ruleVersion(state) >= 41 && actor.effects?.some((e) => e.squeeze) && (state.map?.objects ?? []).some((o) => (o.kind === 'door' || o.kind === 'gate') && o.state !== 'open' && sameHex(o.at, h));
+    const doorGap = ruleVersion(state) >= 41 && actor.effects?.some((e) => e.squeeze) && (state.map?.objects ?? []).some((o) => (o.kind === 'door' || o.kind === 'gate') && o.state !== 'open' && onObject(o, h));
     if (target.movement === 'blocked' && !doorGap && !onTop) return fail(`${hexLabel(h)} geçilmez (${target.name}).`);
     // Görev SWARM95 (95+): SRD Swarm altıgen paylaşımı (sürü herkesin altıgeninde, herkes sürünün altıgeninde durur).
     const other = blockingOccupant(state, actor, h, cellsOn(state) ? bandOf(actor) : undefined);

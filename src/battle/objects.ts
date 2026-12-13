@@ -21,7 +21,8 @@
 import { beceriSrdOn } from './beceriSrdSurum';
 import { helpBase, helpFor, helpUsed, proficientIn } from './helpCheck';
 import { carriersOf, liftPlan, nesneOn, putEvents } from './nesneAgirlik';
-import { adjacentFt, hexToFt, type HexScaleSrc } from '../rules/hexScale';
+import { adjacentFt, hexToFt } from '../rules/hexScale';
+import { bodyOf } from './body';
 import { executeAttackPanel, panelAreaEvents } from './walls';
 import { resolveAttack, resolveSave } from '../rules/attack';
 import { adjustDamage } from '../rules/damage';
@@ -38,7 +39,7 @@ import { checkBase } from './ruleVersion';
 import { saveDamage } from './classTraits';
 import { applyEvents } from './reduce';
 import { houseRule } from './houseRules';
-import { OBJECTS, OBJECT_DATA, kegRadius, objectAt } from './objectData';
+import { OBJECTS, OBJECT_DATA, kegRadius, objectAt, objectHexes, onObject } from './objectData';
 import { areaDamageOf, elementReactionEvents, surfaceEvent } from './surfaces';
 import { terrainOf } from '../map/terrain';
 import { p12On } from './paket/p12surum';
@@ -67,6 +68,12 @@ export function makeObject(state: BattleState, kind: ObjectKind, at: Offset, sta
   const def = OBJECTS[kind];
   const st = stateOf ?? def.defaultState;
   return { id: newObjectId(state, kind), kind, at, hp: def.hp, ...(st ? { state: st } : {}) };
+}
+
+/** Yaratıktan nesneye uzaklık (altıgen): v2 haritada gövdenin ve nesnenin en yakın altıgenleri, yoksa eskisi gibi iki merkez. */
+export function nesneUzakligi(state: BattleState, c: Combatant, o: MapObject): number {
+  if (!state.map?.izgara) return distance(c.pos as Offset, o.at);
+  return Math.min(...bodyOf(state, c).flatMap((b) => objectHexes(o).map((h) => distance(b, h))));
 }
 
 /** Game Master: nesne yerleştir ya da kaldır (`kind` yok). Zar yok. */
@@ -123,7 +130,7 @@ function explosionEvents(state: BattleState, obj: MapObject, actorId: string, rn
   }
   push(elementReactionEvents(s, 'fire', area, actorId, label, rng, roll.total, k.dc));
   // Zincirleme: alandaki diğer nesneler patlamanın hasarını alır (derinlik sınırlı).
-  if (depth < 3) for (const o of (s.map?.objects ?? []).filter((x) => x.id !== obj.id && keys.has(hexKey(x.at)))) push(damageObjectEvents(s, o, roll.total, k.damageType, actorId, label, rng, depth + 1));
+  if (depth < 3) for (const o of (s.map?.objects ?? []).filter((x) => x.id !== obj.id && objectHexes(x).some((h) => keys.has(hexKey(h))))) push(damageObjectEvents(s, o, roll.total, k.damageType, actorId, label, rng, depth + 1));
   return out;
 }
 
@@ -172,7 +179,7 @@ export function executeAttackObject(state: BattleState, actor: Combatant, object
   const obj = live(state, objectId);
   if (!obj) return fail('Nesne yok.');
   if (!actor.pos) return fail('Konum yok.');
-  const d = distance(actor.pos, obj.at);
+  const d = nesneUzakligi(state, actor, obj);
   if (option.ranged) {
     if (hexToFt(d, state) > (option.range?.[1] ?? Infinity)) return fail(`Nesne menzil dışında (${hexToFt(d, state)} ft).`);
   } else if (hexToFt(d, state) > (option.reachFt ?? 5)) return fail(`Nesne erişim dışında (${hexToFt(d, state)} ft).`);
@@ -222,7 +229,7 @@ export function executeObjectUse(state: BattleState, actor: Combatant, objectId:
     if (obj.carriedBy !== actor.id || !actor.pos) return fail('Nesneyi taşımıyorsun.');
     return finish(state, [{ type: 'object_changed', objectId: obj.id, carriedBy: null, at: actor.pos, label: `${actor.name}: ${OBJECTS[obj.kind].tr} bırakıldı` }]);
   }
-  if (!actor.pos || !adjacentFt(distance(actor.pos, obj.at), state)) return fail('Nesneye bitişik olmalısın.');
+  if (!actor.pos || !adjacentFt(nesneUzakligi(state, actor, obj), state)) return fail('Nesneye bitişik olmalısın.');
   const def = OBJECTS[obj.kind];
   const name = `${actor.name}: ${def.tr}`;
   if (def.door) {
@@ -233,7 +240,7 @@ export function executeObjectUse(state: BattleState, actor: Combatant, objectId:
     }
     if (action === 'close') {
       if (obj.state !== 'open') return fail('Kapı zaten kapalı.');
-      if (Object.values(state.combatants).some((c) => c.pos && hexKey(c.pos) === hexKey(obj.at) && isTargetable(c))) return fail('Kapının altıgeninde yaratık var.');
+      if (Object.values(state.combatants).some((c) => c.pos && (hexKey(c.pos) === hexKey(obj.at) || (!!state.map?.izgara && bodyOf(state, c).some((h) => onObject(obj, h)))) && isTargetable(c))) return fail('Kapının altıgeninde yaratık var.');
       return finish(state, [{ type: 'object_changed', objectId: obj.id, state: 'closed', label: `${name} kapandı` }]);
     }
     if (action === 'unlock') {
@@ -324,7 +331,7 @@ export function objectAreaEvents(next: BattleState, events: BattleEvent[], rng: 
   let s = next;
   for (const hit of areaDamageOf(events)) {
     const keys = new Set(hit.hexes.map(hexKey));
-    const targets = (s.map?.objects ?? []).filter((o) => !o.carriedBy && keys.has(hexKey(o.at)));
+    const targets = (s.map?.objects ?? []).filter((o) => !o.carriedBy && objectHexes(o).some((h) => keys.has(hexKey(h))));
     if (!targets.length) continue;
     const raw = hit.damage ?? (hit.dice ? rollDice(hit.dice, rollTag(rng, { kind: 'damage', by: hit.actorId })).total : 0);
     for (const o0 of targets) {
@@ -357,21 +364,21 @@ export function objectRisk(state: BattleState, h: Offset): number {
  * DERINLIKLER-BAGLA: `bayrak`lı nesne (ör. Mora ölünce açılan Lav kapısı `mora-oldu`) yalnız savaşın bayrakları onu
  * içeriyorsa kurulur; yoksa hiç yoktur (görünmez, geçilmez: altıgen haritanın kendi zemini kalır).
  */
-export function presetObjects(list: Array<{ id?: string; kind: string; at: Offset; state?: string; lockDc?: number; gizli?: boolean; bulDc?: number; flag?: string; agirlikLb?: number; bayrak?: string }>, flags: readonly string[] = []): MapObject[] {
+export function presetObjects(list: Array<{ id?: string; kind: string; at: Offset; kaplar?: Offset[]; state?: string; lockDc?: number; gizli?: boolean; bulDc?: number; flag?: string; agirlikLb?: number; bayrak?: string }>, flags: readonly string[] = []): MapObject[] {
   const n: Record<string, number> = {};
   return list.filter((o) => OBJECTS[o.kind as ObjectKind] && (!o.bayrak || flags.includes(o.bayrak))).map((o) => {
     const kind = o.kind as ObjectKind;
     n[kind] = (n[kind] ?? 0) + 1;
     const st = (o.state as ObjectState | undefined) ?? OBJECTS[kind].defaultState;
-    return { id: o.id ?? `${kind}:${n[kind]}`, kind, at: o.at, hp: OBJECTS[kind].hp, ...(st ? { state: st } : {}), ...(o.lockDc ? { lockDc: o.lockDc } : {}), ...(o.agirlikLb ? { agirlikLb: o.agirlikLb } : {}),
+    return { id: o.id ?? `${kind}:${n[kind]}`, kind, at: o.at, ...(o.kaplar ? { kaplar: o.kaplar } : {}), hp: OBJECTS[kind].hp, ...(st ? { state: st } : {}), ...(o.lockDc ? { lockDc: o.lockDc } : {}), ...(o.agirlikLb ? { agirlikLb: o.agirlikLb } : {}),
       ...(o.gizli ? { gizli: true, ...(o.bulDc ? { findDc: o.bulDc } : {}), ...(o.flag ? { flag: o.flag } : {}) } : {}) };
   });
 }
 
 /** Nesneye vurulacak silah komutu: menzildeki ilk silah seçeneği (yakın dövüşte erişim, menzillide uzun menzil). */
-export function objectAttackCommand(actor: Combatant, obj: MapObject, s: HexScaleSrc): Command | null {
+export function objectAttackCommand(actor: Combatant, obj: MapObject, s: BattleState): Command | null {
   if (!actor.pos || obj.carriedBy) return null;
-  const d = hexToFt(distance(actor.pos, obj.at), s);
+  const d = hexToFt(nesneUzakligi(s, actor, obj), s);
   const option = actor.weaponOptions.find((o) => (o.ranged ? d <= (o.range?.[1] ?? 0) : d <= (o.reachFt ?? 5)));
   return option ? { type: 'attack_object', actorId: actor.id, objectId: obj.id, option } : null;
 }

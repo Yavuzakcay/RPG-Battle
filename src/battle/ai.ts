@@ -105,7 +105,7 @@ import { abilitiesOf, abilityReady } from './monsterAbilities';
 import { checkReach as reachOk, monsterAttackReach as atkReach } from './range';
 import type { MultiStep } from './types';
 import { center as hexCenter } from '../rules/area';
-import { objectAttackCommand, objectRisk } from './objects';
+import { nesneUzakligi, objectAttackCommand, objectRisk } from './objects';
 import { goalStatus, leafGoals } from './goals';
 import { ALARM, notices as noticesHero, patrolOf } from './alarm';
 import { hideCheck } from './stealth';
@@ -2648,7 +2648,7 @@ function enemyDoor(state: BattleState, actor: Combatant): Command | null {
   const objs = state.map?.objects;
   if (actor.side !== 'enemies' || actor.civilian || !actor.pos || !objs?.length) return null;
   const pos = actor.pos;
-  const doors = objs.filter((o) => OBJECTS[o.kind]?.door && o.state === 'closed' && !o.carriedBy && distance(o.at, pos) === adjacentHexes(state));
+  const doors = objs.filter((o) => OBJECTS[o.kind]?.door && o.state === 'closed' && !o.carriedBy && (state.map?.izgara ? nesneUzakligi(state, actor, o) <= 1 : distance(o.at, pos) === adjacentHexes(state)));
   if (!doors.length) return null;
   // Kuyruk K62-ACIK: gizlenmiş kahraman Truesight menzilinde görülür (K63 tek sorgu).
   const foes = Object.values(state.combatants).filter((c) => c.side === 'party' && !c.civilian && c.hp > 0 && c.pos && !hiddenFromTruesight(state, actor, c));
@@ -2922,7 +2922,7 @@ function goalCommand(state: BattleState, actor: Combatant, canAct: boolean): Com
       if (limitsOn(state)) { const plan = liftPlan(state, actor, ob); if ('problem' in plan || plan.helpers.length) continue; }
       const closest = [...party].sort((a, b) => distance(a.pos as Offset, ob.at) - distance(b.pos as Offset, ob.at))[0];
       if (closest?.id !== actor.id) continue;
-      if (adjacentFt(distance(pos, ob.at), state)) return { type: 'object_use', actorId: actor.id, objectId: ob.id, action: 'take' };
+      if (adjacentFt(nesneUzakligi(state, actor, ob), state)) return { type: 'object_use', actorId: actor.id, objectId: ob.id, action: 'take' };
       const size = { cols: state.map.tiles[0]?.length ?? 0, rows: state.map.tiles.length };
       const go = moveToward(state, actor, neighbors(ob.at, size));
       if (go) return go;
@@ -2937,7 +2937,7 @@ function goalCommand(state: BattleState, actor: Combatant, canAct: boolean): Com
     if (g.kind === 'destroy' && ob && !ob.carriedBy) {
       const hit = canAct ? objectAttackCommand(actor, ob, state) : null;
       if (hit && tryCmd(state, actor, hit).ok) return hit;
-      if (canAct && !engaged && !adjacentFt(distance(pos, ob.at), state)) {
+      if (canAct && !engaged && !adjacentFt(nesneUzakligi(state, actor, ob), state)) {
         const size = { cols: state.map.tiles[0]?.length ?? 0, rows: state.map.tiles.length };
         const go = (sneak && moveToward(state, actor, neighbors(ob.at, size), sneak)) || moveToward(state, actor, neighbors(ob.at, size));
         if (go) return go;

@@ -29,6 +29,7 @@
     "harita-karo": "node scripts/harita-karo.mjs",
     "sim:liste": "vite-node src/sim/listeRun.ts --",
     "sim:yz-sure": "vite-node src/sim/yzSureRun.ts --",
+    "sim:v2": "vite-node src/sim/v2OyunRun.ts --",
     "sim:yz-karsi": "vite-node src/sim/yzKarsiRun.ts --",
     "sim:yz-guc": "vite-node src/sim/yzGucRun.ts --",
     "sim:irk": "vite-node src/sim/irkRun.ts --",

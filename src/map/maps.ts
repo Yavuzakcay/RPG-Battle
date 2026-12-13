@@ -144,7 +144,7 @@ export interface RawMap {
   /** Görev K13B: sefer haritası: açtığı ev kuralları (`data/ev-kurallari.json`, `sefer: true` olanlar). */
   seferKurallari?: string[];
   /** Görev S2: hazır nesne yerleşimi (1 tabanlı [sütun, satır]; Game Master kurulumda değiştirir). */
-  objects?: Array<{ id?: string; kind: string; at: [number, number]; state?: string; lockDc?: number; gizli?: boolean; bulDc?: number; flag?: string; /** Kuyruk K68a: yapı yüksekliği ezmesi (ft). */ yukseklikFt?: number; /** Kuyruk KQ3 NA1: ağırlık ezmesi (lb). */ agirlikLb?: number; /** DERINLIKLER-BAGLA: yalnız savaş bayrağı varken kurulur. */ bayrak?: string }>;
+  objects?: Array<{ id?: string; kind: string; at: [number, number]; /** v2: geniş kapının öteki altıgenleri. */ kaplar?: Array<[number, number]>; state?: string; lockDc?: number; gizli?: boolean; bulDc?: number; flag?: string; /** Kuyruk K68a: yapı yüksekliği ezmesi (ft). */ yukseklikFt?: number; /** Kuyruk KQ3 NA1: ağırlık ezmesi (lb). */ agirlikLb?: number; /** DERINLIKLER-BAGLA: yalnız savaş bayrağı varken kurulur. */ bayrak?: string }>;
   /** Görev S4: uyuyan/habersiz grup alanları (1 tabanlı altıgenler; durum asleep|calm|alarmed; komşular). */
   groups?: Array<{ id: string; state?: 'asleep' | 'calm' | 'alarmed'; hexes: Array<[number, number]>; links?: string[]; route?: Array<[number, number]>; pause?: number }>;
   /** Görev S3: hazır hedefler (1 tabanlı altıgenler; `battle/types` `Goals` biçimi). */
@@ -230,7 +230,7 @@ export interface BattleMap {
   /** Görev K13B: sefer haritasının açtığı ev kuralları (Klasik haritalarda boş). */
   seferKurallari: string[];
   /** Görev S2: hazır nesneler (0 tabanlı; aynalı haritada aynalı). */
-  objects: Array<{ id?: string; kind: string; at: Offset; state?: string; lockDc?: number; gizli?: boolean; bulDc?: number; flag?: string; agirlikLb?: number; /** DERINLIKLER-BAGLA: yalnız savaş bayrağı varken kurulur. */ bayrak?: string }>;
+  objects: Array<{ id?: string; kind: string; at: Offset; kaplar?: Offset[]; state?: string; lockDc?: number; gizli?: boolean; bulDc?: number; flag?: string; agirlikLb?: number; /** DERINLIKLER-BAGLA: yalnız savaş bayrağı varken kurulur. */ bayrak?: string }>;
   /** Görev S3: hazır hedefler (0 tabanlı; aynalı haritada aynalı). */
   goals?: MapGoals;
   /** Görev S4: grup alanları (0 tabanlı; aynalı haritada aynalı). */
@@ -468,7 +468,7 @@ function build(base: RawMap, variantId: string | undefined, mirrored: boolean): 
     explicitZones: raw.startZones.players.hexes !== undefined,
     hide: { ...(raw.hide ?? {}) },
     seferKurallari: [...(raw.seferKurallari ?? [])],
-    objects: (raw.objects ?? []).map((o) => ({ ...o, at: { col: o.at[0] - 1, row: o.at[1] - 1 } })),
+    objects: (raw.objects ?? []).map((o) => ({ ...o, at: { col: o.at[0] - 1, row: o.at[1] - 1 }, ...(o.kaplar ? { kaplar: toOffsets(o.kaplar) } : {}) } as BattleMap['objects'][number])),
     ...(raw.groups ? { groups: raw.groups.map(({ route, ...g }) => ({ ...g, hexes: g.hexes.map((h): Offset => ({ col: h[0] - 1, row: h[1] - 1 })), ...(route ? { route: route.map((h): Offset => ({ col: h[0] - 1, row: h[1] - 1 })) } : {}) })) } : {}),
     ...(raw.surfaces?.length ? { surfaces: raw.surfaces.map((x) => ({ ...x, hexes: x.hexes.map((h): Offset => ({ col: h[0] - 1, row: h[1] - 1 })) })) } : {}),
     ...(raw.bolge ? { bolge: raw.bolge } : {}),

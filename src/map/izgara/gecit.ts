@@ -11,6 +11,13 @@ import { isStandable, terrainOf } from '../terrain';
 export interface GecitRaporu { tek: number; medium: number; large: number; ulasilan: Set<string>; sorunlar: string[] }
 const key = (o: Offset): string => `${o.col},${o.row}`;
 
+/** Başlangıç bölgesinin altıgenleri (1 tabanlı; liste yoksa sütun aralığının ayakta durulur altıgenleri). */
+const bolge = (m: RawMap, yan: 'players' | 'enemies'): readonly (readonly number[])[] => {
+  const z = m.startZones[yan];
+  if (z.hexes?.length) return z.hexes;
+  return m.tiles.flatMap((s, r) => [...s].flatMap((ch, c) => (c + 1 >= z.colRange[0]! && c + 1 <= z.colRange[1]! && isStandable(terrainOf(ch)) ? [[c + 1, r + 1]] : [])));
+};
+
 /** Partinin başlangıcından yürüyerek kaplanabilen altıgenler. */
 export function ulasilan(m: RawMap, size: FootprintSize, baslangic?: readonly Offset[]): Set<string> {
   const grid = { cols: m.tiles[0]!.length, rows: m.tiles.length };
@@ -19,7 +26,7 @@ export function ulasilan(m: RawMap, size: FootprintSize, baslangic?: readonly Of
   const h = (o: Offset): number => m.heights?.[o.row]?.[o.col] ?? 0;
   const govde = (o: Offset): Offset[] => footprint(o, size, m.hexFeet);
   const sigar = (o: Offset): boolean => govde(o).every(acik);
-  const bas = baslangic ?? (m.startZones.players.hexes ?? []).map(([c, r]) => ({ col: c! - 1, row: r! - 1 }));
+  const bas = baslangic ?? bolge(m, 'players').map(([c, r]) => ({ col: c! - 1, row: r! - 1 }));
   const sira = bas.filter(sigar), gor = new Set(sira.map(key)), out = new Set<string>();
   for (let i = 0; i < sira.length; i++) {
     const o = sira[i] as Offset;
@@ -44,7 +51,7 @@ export function gecitRaporu(m: RawMap): GecitRaporu {
     const n = ks.filter((k) => medium.has(k)).length;
     if (n * 2 < ks.length) sorunlar.push(`Medium gövde ${ad} altıgenlerinin ${n}/${ks.length} kadarına ulaşıyor (geçit dar)`);
   };
-  hedef('düşman başlangıcı', m.startZones.enemies.hexes ?? []);
+  hedef('düşman başlangıcı', bolge(m, 'enemies'));
   for (const [i, g] of (m.goals?.list ?? []).entries()) if (g.hexes?.length) hedef(`hedef ${i + 1}`, g.hexes);
   return { tek: yuzde(tek), medium: yuzde(medium), large: yuzde(large), ulasilan: medium, sorunlar };
 }
