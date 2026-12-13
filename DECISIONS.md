@@ -63,6 +63,11 @@ Köprüsü, düz haritalar, en son eğik yerleşimler.
   `haritaOf(state.map)`. Kapatma `data/v2-harita.json` `kapali`.
 - Testler v1 ızgarada koşar (`src/test-setup.ts` `setVarsayilanIzgara(1)`): altıgen numarasına yazılmış testler ve sim altınları haritalar
   v2'ye geçtikçe değişmez. v2'nin kendi testleri `setVarsayilanIzgara(2)` ile açar. Simülasyon v2 okur (`npm run sim:v2` v1 ↔ v2).
+- Başlangıç alanı 8 parti / 10 düşman Medium gövdesi sığana dek aynı seviyedeki güvenli komşu altıgenlerle büyür (`derle.ts` `buyut`).
+- Geniş kapı: nesnede isteğe bağlı `kaplar` (öteki altıgenler; `objectData.ts` `objectHexes`/`onObject`): kapalı kapının yanından geçilmez,
+  bakılmaz. Nesneye uzaklık v2'de gövde ve nesnenin en yakın altıgenleri (`nesneUzakligi`). Eski haritada alan yok, davranış aynı.
+- Dar geçit: görseldeki açıklık kadar, en az iki altıgen; uzun dikili nesnenin engeli yalnız tabanı; alçak korkuluk ve mazgal yarı engel (`x`).
+- Açılan dar kenar yürünen zemine değmiyorsa (uçurumda kalan adacık) kapalı kalır.
 - Görünüm: açılış yakınlaştırması ve jeton boyu fiziksel ölçüye bağlı (3 ft altıgende 5/3 kat jeton, %60 yakınlaştırma; altıgen ≥ 44 px).
 
 **Dar kenar (ev kuralı; SRD'de yok)** `src/battle/darKenar.ts`, sayılar `data/dar-kenar.json`, anahtar `darKenar`
@@ -76,6 +81,9 @@ Köprüsü, düz haritalar, en son eğik yerleşimler.
 
 **Aynı sürümde düzeltilen:** çok altıgenli gövde haritanın sabit uçurumuna itilince düşer (`forced.ts` `chasm`); 144'te itme "arkada uçurum"
 diye duruyordu, v2'de kimse uçuruma itilemezdi.
+
+**Oynanır haritalar:** Dağ: Uçurum Köprüsü, Kayalıklar, Geçit Karakolu, Nöbetçi. Buzul: Açık Buzul, Karlı Kamp, Buzul Kayalıkları, Buz
+Tapınağı. Kısa ölçüm (`npm run sim:v2`, 4 tohum, yalnız takılma/hata denetimi): hiçbir savaş sınıra takılmadı, reddedilen YZ komutu yok.
 
 **Sorular (iş beklemiyor; yanındaki varsayılanla ilerleniyor)**
 1. Uçurum Köprüsü 2–3 altıgen: Medium geçer, Large ve üstü (ogre, at) geçemez. Motorda dar yere sıkışma kuralı yok. Varsayılan: geçemez.
