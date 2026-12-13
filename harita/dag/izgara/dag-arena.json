@@ -1,0 +1,31 @@
+{
+  "id": "dag-arena",
+  "ad": "Dağ Etekleri Arenası",
+  "en": "Foothill Arena",
+  "bolge": "dag",
+  "v1": null,
+  "durum": "taslak",
+  "gorseller": [
+    {"varyant": "gunduz", "dosya": "dag/dag-arena-v3-kum-desenli.jpg", "boyut": [2480, 1664]}
+  ],
+  "izgara": {"sutun": 44, "satir": 20, "kose": [[214, 385], [2266, 385], [2329, 1333], [151, 1333]], "duzlem": "zemin", "aci": 55},
+  "maske": [
+    [[290, 770], [470, 770], [490, 700], [560, 700], [610, 640], [700, 540], [770, 490], [870, 455], [1000, 435], [1010, 460], [1140, 465], [1160, 430], [1330, 430], [1345, 465], [1475, 465], [1480, 435], [1610, 455], [1700, 490], [1790, 545], [1860, 610], [1900, 690], [1930, 770], [2200, 770], [2200, 885], [1990, 885], [1945, 980], [1900, 1060], [1830, 1140], [1740, 1200], [1600, 1250], [1430, 1290], [1240, 1300], [1050, 1290], [880, 1255], [740, 1200], [650, 1140], [580, 1060], [540, 970], [530, 890], [270, 890]]
+  ],
+  "engeller": [
+    {"ad": "sutun-kuzeybati", "harf": "m", "poligon": [[850, 560], [960, 560], [960, 675], [850, 675]]},
+    {"ad": "sutun-kuzeydogu", "harf": "m", "poligon": [[1520, 560], [1630, 560], [1630, 675], [1520, 675]]},
+    {"ad": "sutun-guneybati", "harf": "m", "poligon": [[840, 1020], [950, 1020], [950, 1135], [840, 1135]]},
+    {"ad": "sutun-guneydogu", "harf": "m", "poligon": [[1535, 1020], [1640, 1020], [1640, 1135], [1535, 1135]]}
+  ],
+  "zemin": [
+    {"ad": "kapak-bati", "harf": "p", "poligon": [[700, 775], [850, 775], [835, 895], [700, 895]]},
+    {"ad": "kapak-orta", "harf": "p", "poligon": [[1170, 775], [1310, 775], [1310, 895], [1170, 895]]},
+    {"ad": "kapak-dogu", "harf": "p", "poligon": [[1635, 775], [1765, 775], [1780, 895], [1640, 895]]}
+  ],
+  "cikis": [
+    {"ad": "bati-kapisi", "hedef": null, "poligon": [[270, 770], [345, 770], [345, 890], [270, 890]]},
+    {"ad": "dogu-kapisi", "hedef": null, "poligon": [[2130, 770], [2210, 770], [2210, 890], [2130, 890]]}
+  ],
+  "not": "Yeni harita (v1 yok; Tarvok). Görsel sürümü v3: seyirci katmanı (data/seyirci.json) bu görsele göre hazır. Oyun alanı kum ve iki kapı koridoru; tribün ve loca oyun dışı. Yerdeki üç ızgara kapak yalnız zemin: mekaniği yok."
+}
