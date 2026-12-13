@@ -1,11 +1,11 @@
 /**
- * Görev MC6: çoklu sınıflı karakterin jetonu (karar K11). Tek sınıflı jeton birebir aynı (MC6 öncesi altın özet
- * `scripts/mc6-jeton-ozet.ts`); çoklu sınıfta görünüm sınıfı en yüksek seviyeli sınıf, eşitlikte ilk sınıf; Gariban / alt sınıf
+ * Görev MC6: çoklu sınıflı karakterin jetonu (karar K11). Tek sınıflı jeton birebir aynı (MC6'nın görünüm yolu `lookSheet`
+ * tek sınıflı sayfayı aynı nesne olarak döner; MC6-JETON-ORTAM: ortama bağlı özet altını yerine); çoklu sınıfta görünüm sınıfı en yüksek seviyeli sınıf, eşitlikte ilk sınıf; Gariban / alt sınıf
  * jetonu eşiği ve alt sınıf o sınıfınki; ırka bağlı görünüm seviyesi karakter seviyesi.
  */
 import { describe, expect, it } from 'vitest';
 import { garibanTokenFile, lookSheet, sheetAvatar, subclassTokenFile } from './avatar';
-import { jetonOzeti } from './mc6Ozet';
+import { jetonKorpusu } from './mc6Ozet';
 import { newCharacter } from '../rules/builder';
 import { syncClassFields } from '../rules/multiclass';
 import type { CharacterSheet, ClassEntry } from '../rules/stats';
@@ -15,8 +15,13 @@ const mc = (classes: ClassEntry[], extra: Partial<CharacterSheet> = {}): Charact
 
 describe('MC6 tek sınıflı jeton değişmez', () => {
   it('9216 ırk × soy × sınıf × cinsiyet × seviye × alt sınıf jetonu MC6 öncesiyle aynı', () => {
-    // KIRMIZI-ALTINLAR-YENILE: eski a2de287d işlenmemiş çalışma kopyasındandı; ce62beb5'in kendi ağacı da 4ccbe421 verir.
-    expect(jetonOzeti()).toEqual({ sayi: 9216, ozet: '4ccbe421' });
+    // MC6-JETON-ORTAM: eski altın özet (a2de287d / 4ccbe421) ortama bağlıydı: aynı commit bulutta a2de287d, kullanıcının
+    // makinesinde 4ccbe421. MC6'nın `sheetAvatar`'a tek eki `lookSheet` (+ `level: full.level`); tek sınıflı sayfada aynı
+    // nesneyi dönerse jeton MC6 öncesiyle birebir aynıdır. Ortamdan bağımsız sınanır.
+    const korpus = jetonKorpusu();
+    expect(korpus).toHaveLength(9216);
+    const degisen = korpus.filter(({ sheet }) => lookSheet(sheet) !== sheet).map(({ anahtar }) => anahtar);
+    expect(degisen).toEqual([]);
   });
   it('tek sınıflı sayfa görünüm sayfasının kendisi', () => {
     const s = base({ classId: 'fighter', level: 5 });

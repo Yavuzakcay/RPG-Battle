@@ -2,6 +2,20 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## MC6-JETON-ORTAM: `mc6Jeton.test.ts` jeton özeti altını yerine ortamdan bağımsız denetim (2026-12-13; kural ve kayıt sürümü aynı)
+
+- **Neden kırmızıydı:** ne jeton/veri değişikliği ne kod hatası; altın ortama bağlıydı. Özet `ce62beb5` (MC6, 11-26, bulut)
+  ile `a2de287d` yazıldı; kullanıcı 12-05'te yerel makinesinde `4ccbe421` ölçtü (`66a224d2` kuyruk notu, `05d9710e`
+  KIRMIZI-ALTINLAR-YENILE 3: altın `4ccbe421`'e çevrildi). O günden beri temiz kopyada/bulutta kırmızı. Bu oturumda aynı
+  commit'ler yeniden ölçüldü: `ce62beb5`, `05d9710e`, `birlesik` ucu ve depodaki diğer dal uçları hep `a2de287d`.
+  Yerel farkın kaynağı bulunamadı (alt sınıf fikstürü, yerel `icerik/` paketleri, kanat verisi, sınıf başına her alt sınıf
+  denendi; hiçbiri `4ccbe421` vermedi); depoda olmayan bir girdi ya da platform farkı.
+- **Karar:** testin amacı "MC6 tek sınıflı jetonu değiştirmez". MC6'nın `sheetAvatar`'a tek eki `lookSheet` (+ `level:
+  full.level`); tek sınıflı sayfada aynı nesneyi dönerse çıktı MC6 öncesiyle birebir aynıdır. Test artık 9216 sayfalık
+  korpusta (`mc6Ozet.ts` `jetonKorpusu`) `lookSheet(s) === s`'i sınar; özet altını yok. `jetonOzeti` ve
+  `scripts/mc6-jeton-ozet.ts` yerel tanı aracı olarak kaldı. Jeton verisi değişince test artık kırılmaz (bu zaten amacı
+  değildi; jeton eşlemesini kendi testleri sınar: `jeton3AltSinif`, `dragonbornEskiJeton`, `baglamaKq6`…).
+
 ## BECERI-KALAN: yapay zekâ tırmanma olasılığında yardım, biçimde yetkinsiz beceri listesi (2026-12-13; kural sürümü 146, kayıt sürümü 40 aynı)
 
 BECERI-SRD'nin (144) iki bilinen eksiği kapatıldı. Tek sabit `src/battle/beceriKalanSurum.ts` `BECERI_KALAN_VERSION`, `beceriKalanOn`.
