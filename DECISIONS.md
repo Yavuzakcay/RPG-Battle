@@ -21,7 +21,7 @@ D1–D15 düzeltme listesi). Kapsam kararı: SRD'de olup eksik/yanlış olan tam
   denetlenecek). 143 ve altı kayıt/replay aynen (testte 143 aynı zarla eski Çeviklik sonucu verir). ⚠ 143 bu daldan sonra
   birleşirse 144 savaşları 143'ün kapısını da içerir (`>=` kapıları); 143'ten önce kaydedilmiş 144 savaşı yoksa sorun yok.
 - **Ölçüm:** duvarlı 6 harita `src/sim/beceriSrdDuvar.test.ts` (3 tohum, 143 ↔ 144): çökme yok; Kale Baskını aynı, Ork Kampı'nda
-  144'te YZ tırmanmadı (kazanç ikisinde %100), öteki dört haritada tırmanma yok. Hızlı sim 4 senaryo (aşağıda).
+  144'te YZ tırmanmadı (kazanç ikisinde %100), öteki dört haritada tırmanma yok. Hızlı sim (30 tohum, 3. seviye standart; Çöl/Kale/Mağara/Orman): 143 = 144 bütün sütunlarda (%43/%100/%67/%67).
 - **Bekleyen (kullanıcı onayı):** D2–D15 (`BECERI-DENETIM.md` §5); sürümlü olanlar aynı 144 sürümüne eklenecek.
 - **Test:** `src/battle/k71b.test.ts` "BECERI-SRD (144)" bloğu (Athletics bonusu, DEX sayılmaz, 143 eski sonuç, DC/maliyet,
   Remarkable Athlete avantajı, Poisoned dezavantajı, tırmanma hızı muaf, olasılık, replay).

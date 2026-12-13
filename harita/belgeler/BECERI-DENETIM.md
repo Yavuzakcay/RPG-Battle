@@ -121,4 +121,5 @@ alet kolu (oyunda alet yok).
 - Duvarlı 6 harita (`src/sim/beceriSrdDuvar.test.ts`, 3 tohum, 3. seviye standart parti; 143 ↔ 144): çökme ve kilitlenme yok. Kale
   Baskını aynı (tırmanma 5/8, kazanç %33), Ork Kampı 143'te 1/3 tırmanma, 144'te YZ tırmanmadı (yetkinliksiz düşük STR'li üye için
   olasılık düştü; kazanç ikisinde de %100, tur 8,0 → 8,3), öteki dört haritada tırmanma yok, iki sürüm aynı.
-- Hızlı sim (4 senaryo): sonuçlar DECISIONS.md BECERI-SRD'de.
+- Hızlı sim (30 tohum, 3. seviye standart parti; Çöl, Kale, Mağara, Orman): 143 ve 144 bütün sütunlarda aynı (kazanç %43 / %100 /
+  %67 / %67); bu senaryolarda tırmanış yok.
