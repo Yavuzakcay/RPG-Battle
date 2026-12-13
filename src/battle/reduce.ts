@@ -1102,6 +1102,8 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
         ...(event.stats && 'swimFt' in event.stats ? { swimFt: c.swimFt } : {}),
         // Görev D3 (89+): biçimin beceri bonusları; bırakınca eskileri.
         ...(event.stats?.skills ? { skills: c.skills } : {}),
+        // Görev BECERI-KALAN (146+): yetkinsiz beceri listesi (alt soy eki) biçimle birlikte; bırakınca eskisi.
+        ...(event.stats && 'nonProfSkills' in event.stats ? { nonProfSkills: c.nonProfSkills } : {}),
         // Görev WS92 (92+): biçimin STR/DEX skoru ve taşıma kapasitesi (biçimde STR × 15 × boyuttan); bırakınca eskileri.
         ...(event.stats?.scores ? { strScore: c.strScore, dexScore: c.dexScore, carryCapLb: c.carryCapLb } : {}) };
       // Görev WS91 (91+): önceki biçimin canavar parçası kaldırılır (asıl değerler `prev.mon`'dan), yenisi aşağıda uygulanır.
@@ -1121,6 +1123,7 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
         saves: s.saves, weaponOptions: s.weaponOptions, attacksPerAction: s.attacksPerAction, avatar: s.avatar,
         ...(s.attacks ? { attacks: s.attacks, multiattack: !!s.multiattack } : {}),
         ...('swimFt' in s ? { swimFt: s.swimFt || undefined } : {}), ...(s.skills ? { skills: s.skills } : {}),
+        ...('nonProfSkills' in s ? { nonProfSkills: s.nonProfSkills?.length ? s.nonProfSkills : undefined } : {}),
         ...(s.scores ? { strScore: s.scores.str, dexScore: s.scores.dex, carryCapLb: undefined } : {}) });
       // Kural sürümü 87: yüzen biçim sudaysa "suda" işareti hemen (yüzme hızı ve çok derin su).
       return 'swimFt' in s ? syncWater(shaped, c.id) : shaped;

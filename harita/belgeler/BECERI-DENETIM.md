@@ -171,3 +171,9 @@ turunun başında düşer. Veri `data/yardim-kontrol.json`, motor `src/battle/he
 
 Hızlı sim (30 tohum, 3. seviye standart parti; Çöl, Kale, Mağara, Orman): 143 ve 144 bütün sütunlarda aynı (kazanç %43 / %100 /
 %67 / %67). Bu haritalarda tuzak/gizli nesne (D6), uyuyan ejderha, lav atlayışı ve kilit (D5) yok; yapay zekâ kontrole yardım etmez.
+
+## 10. BECERI-KALAN (146)
+
+İki kalan kapandı: yapay zekânın tırmanma olasılığı (`climbOdds`) kontrole yardımın avantajını sayar; Wild Shape/Polymorph biçiminde
+yetkinsiz beceri listesi (`nonProfSkills`, alt soy eki) biçimle kurulur (Wild Shape'te kalır, biçimin stat bloğundaki beceri yetkin;
+Polymorph'ta boş; çıkınca geri gelir). Ayrıntı DECISIONS.md BECERI-KALAN.
