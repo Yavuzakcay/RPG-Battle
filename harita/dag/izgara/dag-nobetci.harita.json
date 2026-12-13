@@ -1,0 +1,77 @@
+{
+ "note": "npm run v2-derle üretir (elle düzenlenmez): kaynak aynı klasördeki ızgara ve v1 haritası.",
+ "id": "dag-nobetci",
+ "bolge": "dag",
+ "gorsel": "dag/dag-nobetci",
+ "name": "Sessiz Nöbetçi",
+ "nameEn": "Silent Sentinel",
+ "environmentId": "da-u-urum",
+ "orientation": "flat-top",
+ "offset": "odd-q",
+ "size": {"cols":35,"rows":18},
+ "hexFeet": 3,
+ "tiles": [
+  "#############vvvvvsaaa...##########",
+  "#############vvvvvaaa....##########",
+  "#############vvvvgaaa.....#########",
+  "#####.#m###.a.vvv.a.........#..v###",
+  "##.g.mmm....aag......vvvvg....vv###",
+  "##...mmmmx......ll..vvvvv.g..vvvs##",
+  "##...mmmm.xx........vvvvv.....vvv..",
+  "##....mmmx..........vvv..ll...v.v..",
+  "####..xx............vvv............",
+  "####................vvv............",
+  "###.................vv.............",
+  "##.#.rrr.rrr.......................",
+  "####rrrrrrrr.......................",
+  "###.rrrrrarr.......vv..............",
+  "####.#..aa.gr....avv...ll........vv",
+  "########..g.....aav............vvvv",
+  "##########.gg...vsa.............vvv",
+  "#########g..g...vaaa.......ll..vvvv"
+ ],
+ "startZones": {
+  "players": {"colRange":[1,35],"hexes":[[3,5],[5,5],[3,7],[5,6],[3,8],[5,8],[5,9],[6,10],[6,8],[6,4],[3,6],[4,6],[4,8],[4,7],[5,7],[5,10],[6,9],[7,10],[4,5],[7,9],[7,11],[6,11],[8,10],[8,9],[8,11],[9,11],[9,10],[9,9],[9,12],[10,11],[10,10],[10,9],[11,11],[11,10],[11,9],[12,10],[12,9],[12,11],[12,8],[11,8]]},
+  "enemies": {"colRange":[1,35],"hexes":[[28,9],[30,10],[31,9],[33,10],[34,9],[30,8],[33,9],[26,10],[26,8],[31,11],[33,12],[30,11],[30,9],[29,10],[32,9],[31,10],[35,9],[35,10],[29,8],[29,9],[32,8],[26,9],[27,10],[27,8],[27,9],[32,10],[32,11],[33,11],[29,12],[30,12],[28,8],[29,11],[28,10],[34,10],[31,12],[34,8],[27,11]]},
+  "note": "Kuyruk 29: başlangıçlar sahne tasarımından."
+ },
+ "hide": {
+  "terrain": {"g":2},
+  "adjacentTo": {"r":0,"v":0,"a":0,"x":0,"m":0,"t":0},
+  "cover": {"g":"leaves"},
+  "note": "Dağ: çalılıkta (g, +2), kaya (r, v), ağaç (a), çadır/sandık (x) ve heykel (m) dibinde gizlenilir."
+ },
+ "variants": [
+  {
+   "id": "gunduz",
+   "name": "Gündüz",
+   "nameEn": "Day",
+   "image": "maps/dag/dag-nobetci-v2.webp",
+   "rules": [
+    {"id":"sentinelPuzzle","surum":8,"dc":14,"hidden":[8,13],"content":0,"note":"Heykel bulmacası: plakayı okuyan INT (History) DC 14; kılıcın gösterdiği gizli kaya hanesi açılır (Game Master içerik: 0 hazine, 1 silah, 2 ipucu, 3 pusu)."},
+    {"id":"sentinelNiche","surum":12,"chest":"nis-sandik","hidden":[8,13],"note":"Gizli niş: heykelin kılıcının gösterdiği kayada; sandık pasif Algıyla (DC 15) bulunur ya da bulmaca açar."}
+   ],
+   "effects": [
+    {"type":"birdShadow","intensity":0.6}
+   ]
+  },
+  {
+   "id": "gece",
+   "name": "Gece",
+   "nameEn": "Night",
+   "image": "maps/dag/dag-nobetci-gece-v2.webp",
+   "rules": [
+    {"id":"night","lights":[[8,7]],"brightRadiusFt":10,"dimRadiusFt":5,"lightRadiusFt":10,"passivePerceptionPenalty":5,"hideAdvantage":true,"note":"Gece: yalnızca ışık kaynaklarının çevresi aydınlık. Işıksız altıgende gizlenene karşı karanlık görüşü olmayan gözcünün pasif Algısı −5, Gizlen zarı avantajlı."},
+    {"id":"sentinelPuzzle","surum":8,"dc":14,"hidden":[8,13],"content":0},
+    {"id":"sentinelGaze","surum":8,"dc":12,"radiusFt":10,"statue":[8,7],"note":"Gece heykelin gözü parlar: 2 altıgen içinde tura başlayan parti üyesi WIS DC 12, başarısızsa bir tur Frightened."},
+    {"id":"sentinelNiche","surum":12,"chest":"nis-sandik","hidden":[8,13],"note":"Gizli niş: heykelin kılıcının gösterdiği kayada; sandık pasif Algıyla (DC 15) bulunur ya da bulmaca açar."}
+   ],
+   "effects": []
+  }
+ ],
+ "objects": [
+  {"id":"plaka","kind":"plaque","at":[10,8]},
+  {"id":"nis-sandik","kind":"chest","at":[8,13],"gizli":true,"bulDc":15}
+ ],
+ "izgara": 2
+}

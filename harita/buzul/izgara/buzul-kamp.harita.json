@@ -1,0 +1,122 @@
+{
+ "note": "npm run v2-derle üretir (elle düzenlenmez): kaynak aynı klasördeki ızgara ve v1 haritası.",
+ "id": "buzul-kamp",
+ "bolge": "buzul",
+ "gorsel": "buzul/buzul-kamp",
+ "name": "Karlı Kamp",
+ "nameEn": "Snowy Camp",
+ "environmentId": "buzul-dondurucu-so-uk",
+ "orientation": "flat-top",
+ "offset": "odd-q",
+ "size": {"cols":35,"rows":18},
+ "hexFeet": 3,
+ "tiles": [
+  "ssssssssssssssssssssssssssvvvvsssss",
+  "sssssssssssssssssssss.ssssvvvvsssss",
+  "sssssssssss.sxsx.rrrrr..s.vvv.sas.s",
+  "sssssssss...x.k.....rr....iiiia.a.s",
+  "sssssssa.......tt..xrr.....iii....s",
+  "sss.s..a.kk...kk.kk.......iiii....s",
+  "saaa.......tt..............iii.....",
+  "..a....t.tt................iii....a",
+  ".....ttttt.............a...iii....a",
+  "....ttttta..a.........aa...iii..aaa",
+  "uu.uuttt.a.aaa.a...aaaaaa..iii..aaa",
+  "uuuuu..u.aaaaaaaaaaaaaa....iii..aaa",
+  "uuuuuuuu.saaaaaaaaaaasa..uiiii.....",
+  "uuuuuuuuu.saaaasaasuuu.uuuuuuuuu.uu",
+  "uuuuuuuuuu..assuuuuuuuuuuuuuuuuuuuu",
+  "uuuuuuuuuuuu.uuuuuuuuuuuuuuuuuuuuuu",
+  "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+  "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu"
+ ],
+ "startZones": {
+  "players": {"colRange":[1,35],"hexes":[[1,8],[4,6],[5,8],[6,8],[3,10],[5,9],[9,7],[10,9],[10,8],[2,8],[5,7],[7,8],[7,9],[4,9],[5,10],[10,7],[9,10],[9,8],[9,9],[8,8],[8,7],[4,8],[6,7],[3,9],[7,7],[6,6],[8,9],[1,9],[2,9],[10,6],[9,6],[11,8],[11,7],[11,9],[7,6],[11,6],[12,8],[12,7],[12,6]]},
+  "enemies": {
+   "colRange": [1,35],
+   "hexes": [[31,5],[33,5],[31,6],[33,7],[31,8],[31,9],[32,9],[30,3],[34,3],[31,13],[33,13],[32,4],[32,5],[33,6],[32,6],[31,7],[32,7],[31,10],[29,4],[30,4],[31,12],[32,12],[32,13],[33,14],[32,8],[30,5],[30,6],[33,8],[30,7],[30,8],[30,9],[33,9],[29,5],[29,6],[29,7],[29,8],[29,9],[34,5],[34,4],[34,6],[34,7],[34,8],[32,10],[31,11],[32,11],[30,10],[30,11],[30,12],[29,10],[29,11]]
+  },
+  "note": "Kuyruk 29: başlangıçlar sahne tasarımından."
+ },
+ "hide": {
+  "terrain": {".":0,"g":2},
+  "adjacentTo": {"r":0,"v":0,"k":0,"a":0,"x":0,"m":0},
+  "cover": {".":"sand","g":"leaves"},
+  "note": "Buzul: karda gömülerek; buz kayası (r, v), taş (k), ağaç (a) ve sandık/mangal (x) dibinde gizlenilir."
+ },
+ "variants": [
+  {
+   "id": "gunduz",
+   "name": "Gündüz",
+   "nameEn": "Day",
+   "image": "maps/buzul/buzul-kamp-v2.webp",
+   "rules": [
+    {"id":"ice","terrain":"i","save":"DEX","dc":10,"onFail":"prone","endsMovement":true,"note":"Buz (i): girince DEX DC 10, başarısızsa Prone ve hareket biter (mevcut buz kuralı)."},
+    {
+     "id": "avalanche",
+     "surum": 8,
+     "warnRounds": 2,
+     "dc": 12,
+     "damage": "2d6",
+     "hexes": [[1,6],[3,7],[5,6],[7,7],[8,6],[10,6],[1,8],[3,9],[5,8],[6,8],[8,7],[10,8],[2,9],[3,10],[5,9],[6,10],[8,9],[10,10],[2,5],[2,6],[4,6],[6,6],[6,7],[8,5],[9,6],[9,7],[10,7],[1,7],[2,7],[2,8],[3,8],[4,8],[4,7],[5,7],[7,8],[7,9],[8,8],[9,8],[9,9],[1,9],[1,10],[4,9],[5,10],[6,9],[7,10],[10,9],[9,10]],
+     "note": "Çığ: Game Master tetikler; 2 tur sonra kuzeybatı yamaç eteğinde DEX DC 12, başarısızsa 2d6 ezilme + Prone (gömülme).",
+     "autoRound": 0,
+     "dir": "SE"
+    },
+    {"id":"coldExposure","surum":12,"startRound":3,"interval":3,"dc":10,"note":"Dondurucu soğuk (SRD Extreme Cold, savaş ölçeği; varsayılan kapalı): 3. turdan başlayarak her 3 turda CON DC 10, başarısızsa 1 Exhaustion; soğuk direnci/bağışıklığı olan geçer."}
+   ],
+   "effects": [
+    {"type":"iceGlint","intensity":0.6}
+   ]
+  },
+  {
+   "id": "gece",
+   "name": "Gece",
+   "nameEn": "Night",
+   "image": "maps/buzul/buzul-kamp-gece-v2.webp",
+   "rules": [
+    {"id":"ice","terrain":"i","save":"DEX","dc":10,"onFail":"prone","endsMovement":true,"note":"Buz (i): girince DEX DC 10, başarısızsa Prone ve hareket biter (mevcut buz kuralı)."},
+    {"id":"night","lights":[],"lightRadiusFt":10,"passivePerceptionPenalty":5,"hideAdvantage":true,"note":"Gece: yalnızca ışık kaynaklarının çevresi aydınlık. Işıksız altıgende gizlenene karşı karanlık görüşü olmayan gözcünün pasif Algısı −5, Gizlen zarı avantajlı."},
+    {
+     "id": "avalanche",
+     "surum": 8,
+     "warnRounds": 2,
+     "dc": 12,
+     "damage": "2d6",
+     "hexes": [[1,6],[3,7],[5,6],[7,7],[8,6],[10,6],[1,8],[3,9],[5,8],[6,8],[8,7],[10,8],[2,9],[3,10],[5,9],[6,10],[8,9],[10,10],[2,5],[2,6],[4,6],[6,6],[6,7],[8,5],[9,6],[9,7],[10,7],[1,7],[2,7],[2,8],[3,8],[4,8],[4,7],[5,7],[7,8],[7,9],[8,8],[9,8],[9,9],[1,9],[1,10],[4,9],[5,10],[6,9],[7,10],[10,9],[9,10]],
+     "autoRound": 0,
+     "dir": "SE"
+    },
+    {"id":"coldExposure","surum":12,"startRound":3,"interval":3,"dc":10,"note":"Dondurucu soğuk (SRD Extreme Cold, savaş ölçeği; varsayılan kapalı): 3. turdan başlayarak her 3 turda CON DC 10, başarısızsa 1 Exhaustion; soğuk direnci/bağışıklığı olan geçer."}
+   ],
+   "effects": [
+    {"type":"iceGlint","intensity":0.4}
+   ]
+  }
+ ],
+ "heights": [
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [-3,-3,0,-3,-3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [-3,-3,-3,-3,-3,0,0,-3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [-3,-3,-3,-3,-3,-3,-3,-3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-3,0,0,0,0,0,0,0,0,0],
+  [-3,-3,-3,-3,-3,-3,-3,-3,-3,0,0,0,0,0,0,0,0,0,0,-3,-3,-3,0,-3,-3,-3,-3,-3,-3,-3,-3,-3,0,-3,-3],
+  [-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,0,0,0,0,0,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3],
+  [-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,0,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3],
+  [-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3],
+  [-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3]
+ ],
+ "izgara": 2,
+ "kenar": {
+  "ft": 30,
+  "pay": {"1,9":47,"3,9":51,"2,10":36,"7,10":90,"5,11":51,"6,11":93,"8,11":69,"8,12":41,"23,12":42,"24,12":69,"26,12":87,"27,12":37,"28,12":90,"29,12":37,"30,12":90,"31,12":47,"33,12":84,"9,13":47,"22,13":34,"32,13":47,"10,14":40,"11,14":38,"12,15":26}
+ }
+}

@@ -4,7 +4,7 @@
   "en": "High Cliffs",
   "bolge": "dag",
   "v1": "dag-kayalik",
-  "durum": "taslak",
+  "durum": "onayli",
   "gorseller": [
     {"varyant": "gunduz", "dosya": "dag/dag-kayalik.jpg", "boyut": [2576, 1571]},
     {"varyant": "gece", "dosya": "dag/dag-kayalik-gece.jpg", "boyut": [2576, 1571], "hiza": {"olcek": [1.012, 1.007], "kayma": [0.3, -6.1]}}
