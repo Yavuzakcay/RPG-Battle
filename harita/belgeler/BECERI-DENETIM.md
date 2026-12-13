@@ -166,3 +166,8 @@ Kural: yardım eden kapsamdaki beceride/alette yetkin olmalı (alt soyun yetkins
 başka bir dost; eylem harcar; dostun o beceriyle yapacağı ilk kontrolde avantaj (kullanılınca biter), en geç yardım edenin sonraki
 turunun başında düşer. Veri `data/yardim-kontrol.json`, motor `src/battle/helpCheck.ts`, komut `help.skill`, etki
 `effect_added` (`helpCheck`). Sosyal, bilgi ve keşif kontrolleri Serüven'de.
+
+## 9. D2–D15 ölçümü
+
+Hızlı sim (30 tohum, 3. seviye standart parti; Çöl, Kale, Mağara, Orman): 143 ve 144 bütün sütunlarda aynı (kazanç %43 / %100 /
+%67 / %67). Bu haritalarda tuzak/gizli nesne (D6), uyuyan ejderha, lav atlayışı ve kilit (D5) yok; yapay zekâ kontrole yardım etmez.

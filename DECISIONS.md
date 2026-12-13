@@ -53,6 +53,9 @@ D1–D15 düzeltme listesi). Kapsam kararı: SRD'de olup eksik/yanlış olan tam
   Çok sınıf ek beceri çakışması oluşturucunun kendi seçtiği becerilerle denetlenir (kayıtlı `sheet.skills` ek beceriyi de
   taşıdığı için Arif'te yanlış alarm veriyordu; `mcImpl.problems(…, ownSkills)`). `battle.test.ts` haritasız yükselme testi D2
   gereği Athletics +2 ile.
+- **D2–D15 ölçümü:** hızlı sim (30 tohum, 3. seviye standart; Çöl/Kale/Mağara/Orman) 143 = 144 bütün sütunlarda (%43/%100/%67/%67,
+  tur 11,3/6,5/9,3/6,8). Beklenen D5/D6 imza farkı bu dört haritada çıkmaz: tuzak ve gizli nesne yok (D6), uyuyan ejderha, lav
+  atlayışı ve kilit yok (D5), yapay zekâ Yardım'ın kontrol kolunu kullanmaz ve bu haritalarda tırmanmaz.
 - **Önceden kırmızı (bu görevden bağımsız, ana dalda da):** `src/battle/mc6Jeton.test.ts` jeton özeti (ortama bağlı altın) ve
   `src/sim/balance.test.ts` "1. ve 3. seviye düşman listeleri haritanın ortam listesinden".
 - **Sürüm numaraları:** 143 V2-HARITA-MEKANIK'e (Açık Deniz) ayrılı, 144 bu görevin; sıradaki "Dar kenar" kuralı 145'i alacak.
