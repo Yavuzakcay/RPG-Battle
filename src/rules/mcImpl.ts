@@ -16,7 +16,7 @@ import type { RestState } from './rest';
 import type { CharacterStatus } from './characterRest';
 import { alternativeCantrips, spellLimits, spellOptions, tomeCantrips } from './builder';
 import { advancementSlots, casterCtx, type AdvancementSlot, type FeatCtx } from './advancement';
-import { SKILLS } from './skills';
+import { SKILLS, type Skill } from './skills';
 import { I, IMc } from './issueText';
 
 type Sheet = Pick<CharacterSheet, 'classId' | 'level' | 'subclassId' | 'classes' | 'featureChoices'>;
@@ -254,8 +254,12 @@ export const MC_IMPL = {
   },
 
   /** Çoklu sınıf sorunları (yapılandırılmış; metni oluşturucu verir). */
-  problems(sheet: Sheet & { skills?: CharacterSheet['skills'] }, scores: Scores): MulticlassProblem[] {
-    return multiclassProblems(sheet, scores, (id) => getClass(id).skillChoices.from, sheet.skills ?? []);
+  /**
+   * Görev BECERI-SRD (D13): `ownSkills` oluşturucunun kendi kaynaklarından (sınıf, geçmiş, tür, feat) seçilen beceriler; verilmezse
+   * ek beceri eksik/çakışma denetlenmez (kayıtlı `sheet.skills` çok sınıf ek becerisini de içerebilir).
+   */
+  problems(sheet: Sheet, scores: Scores, ownSkills?: readonly Skill[]): MulticlassProblem[] {
+    return multiclassProblems(sheet, scores, (id) => getClass(id).skillChoices.from, ownSkills);
   },
 
   /**
@@ -337,10 +341,10 @@ export const MC_IMPL = {
    * Oluşturucu sorunları (TR/EN `issues`): sınıf başına alt sınıf (o sınıfın alt sınıf seviyesinde), ön koşul ve sınır
    * (`multiclassProblems`), sınıf başına büyü hazırlama (`spellProblems`).
    */
-  issueTexts(s: CharacterSheet): string[] {
+  issueTexts(s: CharacterSheet, ownSkills?: readonly Skill[]): string[] {
     const out: string[] = [];
     // ALT-SINIF-KAPI-1: sınıf başına alt sınıf da zorunlu değil (eski `mcSubclass` sorunu kalktı).
-    try { out.push(...MC_IMPL.problems(s, finalScores(s)).map(problemText)); } catch (e) { out.push(e instanceof Error ? e.message : String(e)); }
+    try { out.push(...MC_IMPL.problems(s, finalScores(s), ownSkills).map(problemText)); } catch (e) { out.push(e instanceof Error ? e.message : String(e)); }
     const skip = new Set([...alternativeCantrips(s).options, ...tomeCantrips(s).options]);
     out.push(...MC_IMPL.spellProblems(s, skip).map(spellText));
     return out;

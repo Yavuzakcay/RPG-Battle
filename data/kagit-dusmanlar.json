@@ -82,6 +82,9 @@
           "investigation",
           "insight"
         ],
+        "expertise": [
+          "arcana"
+        ],
         "advancements": [
           {
             "level": 4,

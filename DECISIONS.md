@@ -48,6 +48,13 @@ D1–D15 düzeltme listesi). Kapsam kararı: SRD'de olup eksik/yanlış olan tam
 - **Altın güncellemesi:** `src/rules/fixtures/mc2-eski-yeni.json` 61 anahtar: `yeni/<sınıf>/<seviye>` kayıtlarında öneri
   uygulanmamış yeni karakter artık D11 (ve uzmanlıklı sınıflarda D12) sorununu taşır; `demo/0/Mira`'ya Wizard Scholar uzmanlığı
   (`src/screens/fixtures.ts`). Çok sınıf hesapları değişmedi.
+- **Veri/fikstür düzeltmeleri (yeni kuralların bulduğu gerçek eksikler, savaşta etkisiz):** Mora (`data/kagit-dusmanlar.json`)
+  Wizard Scholar uzmanlığı `arcana`; Hardal (`tests/fixtures/hardal.json`, Barbarian 3+) Primal Knowledge becerisi `survival`.
+  Çok sınıf ek beceri çakışması oluşturucunun kendi seçtiği becerilerle denetlenir (kayıtlı `sheet.skills` ek beceriyi de
+  taşıdığı için Arif'te yanlış alarm veriyordu; `mcImpl.problems(…, ownSkills)`). `battle.test.ts` haritasız yükselme testi D2
+  gereği Athletics +2 ile.
+- **Önceden kırmızı (bu görevden bağımsız, ana dalda da):** `src/battle/mc6Jeton.test.ts` jeton özeti (ortama bağlı altın) ve
+  `src/sim/balance.test.ts` "1. ve 3. seviye düşman listeleri haritanın ortam listesinden".
 - **Sürüm numaraları:** 143 V2-HARITA-MEKANIK'e (Açık Deniz) ayrılı, 144 bu görevin; sıradaki "Dar kenar" kuralı 145'i alacak.
   Kayıt sürümü 40 aynı (`help.skill`, `escapeCheck.skills`, `ActiveEffect.helpCheck`, `Combatant.nonProfSkills` isteğe bağlı).
 - **Bilinen eksik:** Wild Shape biçiminin becerileri `nonProfSkills` listesini yeniden kurmaz (biçimde alt soy eki yok sayılır);

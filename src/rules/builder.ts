@@ -491,7 +491,8 @@ export function characterIssues(c0: SavedCharacter, opts: { carryRule?: CarryRul
     // ALT-SINIF-KAPI-1 (kullanıcı kararı 2026-12-05): alt sınıf zorunlu değil; alt sınıf seviyesinde boş alt sınıf sorun
     // sayılmaz (kayıt, Game Master ve oda listesi engellenmez). Serüven'de alt sınıfa geçiş kapıyla (ALT-SINIF-KAPI-3).
     // Görev MC2/MC3: ön koşul, sınır, sınıf başına alt sınıf ve büyü hazırlama (tembel çoklu sınıf modülü).
-    if (multi) mcImpl().issueTexts(s).forEach(push);
+    // Görev BECERI-SRD (D13): ek beceri denetimi oluşturucunun kendi seçtiği becerilerle (kayıtlı sayfa ek beceriyi de taşıyabilir).
+    if (multi) mcImpl().issueTexts(s, withSkills(c).sheet.skills).forEach(push);
     // Görev MC2: sınıfa bağlı seçimler, o özelliği veren sınıfın kendi seviyesiyle (Metamagic, Invocation, uzmanlık).
     const of = (has: (e: { classId: string; level: number; subclassId?: string }) => boolean) => entries.find(has) ?? entries[0]!;
     // Görev SORCERER: Metamagic seçenekleri (sayı sınıf verisinden).

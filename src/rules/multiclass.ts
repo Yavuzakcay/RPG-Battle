@@ -96,7 +96,7 @@ const prereqProblem = (classId: string, scores: Scores): MulticlassProblem | nul
  * doğrulaması için `classSkills` (sınıfın beceri listesi; 'any' serbest) verilir.
  */
 export function multiclassProblems(sheet: ClassFields, scores: Scores, classSkills: (classId: string) => readonly Skill[] | 'any',
-  /** Görev BECERI-SRD (D13): karakterin kendi becerileri (sınıf, geçmiş, tür, feat; `sheet.skills`): ek beceri çakışması. */ ownSkills?: readonly Skill[]): MulticlassProblem[] {
+  /** Görev BECERI-SRD (D13): karakterin kendi becerileri (sınıf, geçmiş, tür, feat; ek beceri hariç): ek beceri çakışması. */ ownSkills?: readonly Skill[]): MulticlassProblem[] {
   const list = classesOf(sheet);
   const out: MulticlassProblem[] = [];
   if (list.length > MAX_CLASSES) out.push({ kind: 'cok', max: MAX_CLASSES, count: list.length });
