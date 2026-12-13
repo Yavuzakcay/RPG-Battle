@@ -42,16 +42,16 @@ Bunlar için kural sürümü +1 (tek sabit `HEX_V2_VERSION`), kayıt sürümü +
 
 ## 3. Aşama 2: Toplu hex'leme (biyom biyom)
 Aynı yöntemle, sırayla; her biyom bitince önizlemeler + kısa rapor, kullanıcı onayı beklenmeden sıradakine geç ama onay gereken uyumsuzlukları raporda listele:
-1. Yerleşim: Kale Önü, Kale İç Avlu (gündüz/gece), Kasaba Hanı + Han İçi, Demirci ve Tapınak, Beyaz Şehir Dış Kapı, Saray Avlusu, Taht Salonu; Kale esas (kare ve altıgen), Kale Baskını.
-2. Dağ: Karakol, Kayalık, Köprü, Nöbetçi; Dağ Etekleri Gladyatör Arenası (Tarvok).
-3. Orman: Heykel Gölü, Oduncu Kampı, Ork Kampı, Kemik Açıklığı, Heykel Mağarası.
-4. Buzul: Açık Buzul, Karlı Kamp, Buzul Kayalıkları, Buz Tapınağı.
-5. Bataklık: Kütük Adaları, Batık Çukur, Batık Kale, Cadının Kampı.
-6. Çöl: Gemi Enkazı, Sütun Harabesi, Vaha, Kanyon Nehri, Ejder Mezarı.
-7. Derinlikler: Mağara Karakolu, Lav Salonu, Mantar Mağarası, Kripta 2B odaları (Kaya Yuvarlama, Dönen Zemin, Buz Kripta). Mezar Labirenti 3D'de kalır (mimic), bu kuyrukta yok.
-8. Volkan: Işınlanma (Portal) Salonu, Lav Tapınağı, Kanyon Köprüsü, Volkanik Demirhane, Hazine Odası (savaş haritası, `volkan-hazine`, yeni), Lav Gölü (`volkan-lav-golu` = `volkan-boss.jpg` = klasik `volkan` haritası; yalnız görünen ad değişir). Derinlikler'deki `derinlikler-isinlanma-salonu.jpg` Volkan Portal Salonu değildir: ayrı, yeni harita (Derinlikler listesine; düğümü Serüven aşamasında).
-9. Hapishane Adası: Hücre Platformu, Dış Halka, Müdür Kulesi, İskele.
-10. Deniz: Gemi Güverte, Kaptan Kamarası, Alt Kısım, Ada (Titan finali), Açık Deniz.
+1. (Izgara taslakları hazır 2026-12-12, `V2-IZGARA.md`; onay ve oynanır geçiş bekliyor; Dış Kapı ve Kale Baskını'nın v2 görseli yok.) Yerleşim: Kale Önü, Kale İç Avlu (gündüz/gece), Kasaba Hanı + Han İçi, Demirci ve Tapınak, Beyaz Şehir Dış Kapı, Saray Avlusu, Taht Salonu; Kale esas (kare ve altıgen), Kale Baskını.
+2. (Izgara taslakları hazır 2026-12-12; 5 harita, 9 versiyon; onay ve oynanır geçiş bekliyor.) Dağ: Karakol, Kayalık, Köprü, Nöbetçi; Dağ Etekleri Gladyatör Arenası (Tarvok).
+3. (Izgara taslakları hazır 2026-12-12, `V2-IZGARA.md`; 7 harita, 13 versiyon; onay ve oynanır geçiş bekliyor.) Orman: Patika, Orman yolu, Heykel Gölü, Oduncu Kampı, Ork Kampı, Kemik Açıklığı, Heykel Mağarası.
+4. (Izgara taslakları hazır 2026-12-12; 4 harita, 8 versiyon; onay ve oynanır geçiş bekliyor.) Buzul: Açık Buzul, Karlı Kamp, Buzul Kayalıkları, Buz Tapınağı.
+5. (Izgara taslakları hazır 2026-12-13; 4 harita, 8 versiyon; onay ve oynanır geçiş bekliyor.) Bataklık: Kütük Adaları, Batık Çukur, Batık Kale, Cadının Kampı.
+6. (Izgara taslakları hazır 2026-12-13; 7 harita, 13 versiyon; onay ve oynanır geçiş bekliyor.) Çöl: Gemi Enkazı, Sütun Harabesi, Vaha, Kanyon Nehri, Ejder Mezarı.
+7. (Izgara taslakları hazır 2026-12-13; 10 harita, 10 versiyon; onay ve oynanır geçiş bekliyor.) Derinlikler: Mağara Karakolu, Lav Salonu, Mantar Mağarası, Kripta 2B odaları (Kaya Yuvarlama, Dönen Zemin, Buz Kripta). Mezar Labirenti 3D'de kalır (mimic), bu kuyrukta yok.
+8. (Izgara taslakları hazır 2026-12-13; 6 harita, 6 versiyon; onay ve oynanır geçiş bekliyor.) Volkan: Işınlanma (Portal) Salonu, Lav Tapınağı, Kanyon Köprüsü, Volkanik Demirhane, Hazine Odası (savaş haritası, `volkan-hazine`, yeni), Lav Gölü (`volkan-lav-golu` = `volkan-boss.jpg` = klasik `volkan` haritası; yalnız görünen ad değişir). Derinlikler'deki `derinlikler-isinlanma-salonu.jpg` Volkan Portal Salonu değildir: ayrı, yeni harita (Derinlikler listesine; düğümü Serüven aşamasında).
+9. (v2 görseli yok, v1 kalır.) Hapishane Adası: Hücre Platformu, Dış Halka, Müdür Kulesi, İskele.
+10. (Izgara taslakları hazır 2026-12-13; Güverte ve Ada, 3 versiyon; Kaptan Kamarası ve Alt Kısım görselsiz; onay ve oynanır geçiş bekliyor.) Deniz: Gemi Güverte, Kaptan Kamarası, Alt Kısım, Ada (Titan finali). (Açık Deniz ertelendi: `ACIK-DENIZ-DURUM.md`.)
 Sunaklar (26) ve Malek (7) 3D'ye kaldı, bu kuyrukta yok. Izgara ince (Aşama 1B ölçüsü): sütun/satır görselin oranından hesaplanır (21×11 yerine ≈ 35×18 civarı, 15×7 → ≈ 25×12, 31×17 → ≈ 52×28; kesin sayı hex genişliği ≈ 3 ft kuralından), her harita için `izgara.sutun/satir` veride.
 
 Her harita için ortak çıktı: `izgara`, `maske`, `engeller`, `yariEngel`, `rampa`/`yukseklik`, zemin harfleri, giriş/çıkış/kapı altıgenleri, varyant eşlemesi (gündüz/gece aynı ızgara), önizleme PNG, `harita/belgeler/V2-IZGARA.md` satırı (hex sayısı, maske alanı, engel sayısı, açık sorular). Eski JSON'daki zemin/nesne/kural/grup/hedef verisi varsa v2 görsele taşınır, kaybolmaz.
@@ -59,7 +59,7 @@ Her harita için ortak çıktı: `izgara`, `maske`, `engeller`, `yariEngel`, `ra
 ## 4. Aşama 3: Ortak yeni mekanikler (her biri kendi kural sürümü)
 - **Kale gece kapısı** (`gorev-kale-gece-kapisi.md`): 4 kademeli köprü/kepenk/kapı, zincir nesneleri, Athletics tutma, gürültü → alarm/ok/yağ; Kale esas gece (kademe 1–4) ve İç Avlu gece (kademe 2–4). **İki parça:** (a) mekanik çekirdek (kural 128, nesne türleri, zincir/kepenk/kapı, gürültü) haritadan BAĞIMSIZ yazılır, fikstür haritayla test edilir, eski v1 haritalara bağlanmaz; (b) v2 gece görselleri (kademe 1–4 ve 2–4) Aşama 2'de Kale esas ve İç Avlu'nun gece varyantı olarak bağlanır (kademe görseli = nesne durumuna göre görsel değişimi) ve kapı/zincir nesneleri o v2 ızgarada yerleştirilir.
 - **Perspektif ızgara görünümü**: ayar (ızgara göster/gizle, kenar vurgusu), `check:harita` kara ekran kontrolü yeni görsellerle.
-- **Su altı tavan ızgarası** (Açık Deniz): yatay yüzücü, derinlik ofseti ve koyulaşma, taban engelleri, derin suya düşen yüzme sınavı (mevcut kural).
+- (ERTELENDİ 2026-12-12: `ACIK-DENIZ-DURUM.md`, dal `v2-acik-deniz-park`.) **Su altı tavan ızgarası** (Açık Deniz): yatay yüzücü, derinlik ofseti ve koyulaşma, taban engelleri, derin suya düşen yüzme sınavı (mevcut kural).
 - **Arena seyirci katmanı** (yalnız görünüm): iki sprite sayfası (A kadın, B erkek; `assets-ham/harita-v2/dag/arena-seyirci-sayfa-*.jpg`), `npm run sprite-ice` hattıyla kesim, tribün poligonları harita verisinde, seed'li rastgele yerleşim, en çok N animasyon, efekt kapalı/hareketi azalt'ta statik. Arena zemin deseni (kum, yıldız deseni) görsel, mekaniği yok; "pehlivan" zorlu arazi olmaz.
 - **Merdiven/podyum yüksek zemin**: mevcut K8/K71d yüksek zemin kuralı üzerinden; yeni kural yazma, yalnız veri.
 Başka ortak mekanik gerekirse önce `DECISIONS.md`'ye öner.
@@ -112,6 +112,10 @@ Aşama 0 → 1 (pilot, kullanıcı önizlemeyi onaylar) → 2 (biyom biyom) ile 
 - **PR-B2** (davranış değişmez): hex olarak yazılmış sabitler ft'ye, `data/ayak-izi.json` + `footprint.ts` veriden; `multiHex` yalnız `hexFeet` 3 haritalarda varsayılan açık.
 - **PR-B3** (`HEX_V2`, kural sürümü 133 (132 GEM-TAM-1), kayıt sürümü 38): ince ızgara etkin; koordinat dönüştürücü, kamera, altınlar yeniden; B1 ve B2 birleşince açılır.
 
+- **Durum (2026-12-12, V2-HARITA-MEKANIK):** Aşama 0 (`V2-ENVANTER.md`: 54 harita / 85 versiyon), Aşama 1 pilotları ve 1B bitti: B1–B3 birleşti (kural sürümü 133, kayıt 38), koordinat dönüştürücü `npm run v2-koordinat`, kalan 5 ft varsayımları düzeltildi. 2B.5 (kamera ve okunabilirlik) oynanır ilk v2 haritayla, Aşama 2 başında. Yeni mekanik paketleri `data/kural-surumu.json`'daki ilk boş numarayı alır (139–141 ana dalda alındı). Aşama 2 onaylandı; 2026-12-13: görseli olan bütün biyomların ızgara taslakları hazır (Açık Deniz ertelendi, Hapishane görselsiz). Sırada kullanıcı onayı, `DECISIONS.md`'deki sorular ve haritaların oynanır hâle getirilmesi.
+
 ## 8. Kullanıcıya sorulacaklar (raporun başında)
+2026-12-12: beş yeni soru DECISIONS.md "V2-HARITA-MEKANIK Aşama 0, 1, 1B" kaydında.
+
 Kullanıcı 10 Aralık'ta yanıtladı, soru kalmadı: ayak izi tablosu onaylı (Tiny 1, Small/Medium 3, Large 7, Huge 19, Gargantuan 37); eski kayıtlar eski ızgarayla (`hexFeet: 5`) açılır; Han İçi onaylı; mimic sandık/Mezar Labirenti bu kuyrukta yok; Ejder Mezarı etkileşimi Serüven'de; Buz Kripta çukuru DEX kurtulma zarı + alt kata düşme; Taht Salonu parşömen silüeti yeterli. Not: `gorev-v2-hex-izgara.md` içindeki 21×11 ve "yeni mekanik yok" ifadeleri bu kuyrukla geçersiz; ızgara ince.
 Yeni soru çıkarsa DECISIONS.md'ye yaz ve raporun başına koy.

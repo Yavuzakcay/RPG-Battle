@@ -8,7 +8,7 @@ Bağlam: v2'de hex küçülür (Medium ≈ 3 hex, fare 1 hex), haritalar 50–59
 
 ## a) Harita JSON'unda (57 dosya, 92 varyant)
 
-Sayılar bütün haritaların toplamı; bir koordinat = `[sütun, satır]` çifti (0 tabanlı).
+Sayılar bütün haritaların toplamı; bir koordinat = `[sütun, satır]` çifti (1 tabanlı; yükleyici 0 tabanlıya çevirir. 0 tabanlı yazılan yalnız varyant `dikey.*`).
 
 | alan | nerede | kaç harita | adet | not |
 |---|---|---|---|---|
@@ -63,9 +63,9 @@ Ardından çalışan ve koordinat yazan sonradan işleyiciler (sıra önemli): `
 | `data/seruven.json` | `nodes[].kapilar[].hexes`, `girisler.*` (Hapishane), `baglantilar[].uclar.a/b` (Yeraltı nehri) | 9 + 36 + 16 = 61 | 1 tabanlı (`src/journey/seruven.ts:43`, `:54`) | |
 | `data/seferler.json` | `nodes[].giris`, `hedef.cikis`, `hedef.list[].options[][].hexes` | 10 + 3 + 3 = 16 | 1 tabanlı (dosya notu) | |
 | `data/hapishane.json` | `mahkum.hucre`, `hucreArkadasi.yer` | 2 | | |
-| `data/efekt-baglama.json` | `su.ekle.<harita>`, `su.haric.<harita>` | 91 (orman-heykel-golu 46, col-vaha 17, orman-oduncu-kampi 16, batak-cukur 10, kale-onu 2) | 0 tabanlı | Su efekti katmanı; ayrıca `kiyiUzaklik` 2, `enCokYaricap` 2 hex. |
+| `data/efekt-baglama.json` | `su.ekle.<harita>`, `su.haric.<harita>` | 91 (orman-heykel-golu 46, col-vaha 17, orman-oduncu-kampi 16, batak-cukur 10, kale-onu 2) | 1 tabanlı (`src/ui/fx/fxPlan.ts`) | Su efekti katmanı; ayrıca `kiyiUzaklik` 2, `enCokYaricap` 2 hex. |
 
-Toplam JSON dışı savaş koordinatı: **339**. Dikkat: bunların 246'sı 1 tabanlı, harita JSON'u 0 tabanlı.
+Toplam JSON dışı savaş koordinatı: **339**. Hepsi 1 tabanlı, harita JSON'u da. Alan alan katalog: `data/v2-koordinat.json` (`npm run v2-koordinat`).
 
 ### Izgaradan bağımsız (yeniden yapılmaz)
 

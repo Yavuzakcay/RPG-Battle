@@ -245,6 +245,152 @@ boss karşılaşmalarında önerim uygulanır.
   `harita/belgeler/CEKIRDEK-AYRIM.md` §8 (34 `localeCompare`, 25 dosya; 7 `Math.random` varsayılanı). Diğer adımlar ve 7 karar
   bekliyor.
 - Ayrıca: Hardal'ın 10. seviye katılış ölçümü gerekmiyor; Hazırla (Ready) yapay zekâsı (R3) APK sonrasına kaldı.
+## Açık Deniz ertelendi (kullanıcı kararı 2026-12-12)
+
+- Yüzey katmanı ve perspektif ızgara çalışması `v2-acik-deniz-park` dalında duruyor; ana işte ızgara dosyası `durum: "ertelendi"`
+  (`IZGARALAR` listesinde yok; test, tablo ve önizleme beklemez). Beş kural parçası yazılmadı.
+- Dört karar (yassılık 0,40, gerekirse 0,25; düşmanlar yüzeye çıkabilir; batık yarı hasar bu haritada kapalı; sınır iyileştirme ve desteği de
+  keser) ve kural sürümü notu `harita/belgeler/ACIK-DENIZ-DURUM.md`'de. **139 ana dalda alındı** (güncel 141, 142 de alınıyor): yeni mekanik paketleri
+  uygulanırken `data/kural-surumu.json`'daki bir sonraki boş numarayı alır.
+
+## V2 ızgara sorularının cevapları (kullanıcı kararı 2026-12-13; Bataklık, Çöl, Derinlikler, Volkan)
+
+- **Batık Çukur** uçurum kalır (-3). Çukur gazı kuralı zemin harfine değil alana bağlıdır (`wilds.ts` zaten `hexes` listesini okur); gaz alanı çukur ve
+  çevresindeki bir altıgenlik kenar olarak kondu (`yerler` `rules.#pitGas.hexes`), yoksa yalnız uçana değerdi.
+- **Sütun Harabesi portalı** dekor, işlevi yok. **Klasik Çöl akşamı** eski görselde kalır.
+- **Sahte Duvarlar'ın gizli geçitleri** ilk konumlarında kalır. Oyunda v1 haritası olmadığı için konum krokiden alındı (`gizli-gecit-1..3`): üçüncüsü
+  doğudaki iki koridorun arasındaki duvara oturuyor; birinci ve ikinci yeni çizimde koridora denk geldiğinden kuzey duvarının dibine kondu.
+- **Buz odasında kayma** altıgenin altı yönünde (mekanik yazılınca). **Demirhane'nin lav taşları** kesintisiz yürünen yol. **Portal Salonu kürsüsü** düz.
+
+## V2-HARITA-MEKANIK Aşama 2, Volkan ve Deniz ızgaraları (2026-12-13; yalnız veri ve saf modül; kural sürümü ve kayıt sürümü aynı; ızgaralar taslak)
+
+- **Volkan 6 harita, 6 versiyon:** Portal Salonu, Lav Tapınağı, Kanyon Köprüsü 35×18; Volkanik Demirhane 52×28; Lav Gölü (klasik `volkan`)
+  25×12; Hazine Odası 35×20 (yeni, v1 yok). Hepsi tek görsel.
+- **Deniz 2 harita, 3 versiyon:** Güverte 25×12 (fırtınanın görseli yok), Ada 35×20 (gündüz + gece). Ada bilerek klasik 25×12'den büyük (Titan finali).
+  Açık Deniz ertelendi; Kaptan Kamarası ve Alt Kısım'ın v2 görseli yok.
+- **Hapishane Adası:** dört haritanın da v2 görseli yok, v1 kalır.
+- **Yükseklik görselden:** Tapınak'ın taht odası ve kapı terası, Hazine'nin iki terası, Demirhane'nin kapı terası, geminin kıç ve baş güvertesi, Ada'nın
+  tepesi 1 seviye. Ters durum yok: v1'lerde yükseklik katmanı bulunmuyordu.
+- **Bilerek bölünmüş:** Lav Gölü'nün adaları yürüyerek bağlı değildir, lav atlamasıyla geçilir (testte ayrı izin).
+- Dönüştürücü: tek kaydın tam yolu (`objects[0].at`) ve sefer düğümünün `sefer.giris`/`sefer.cikis`/`sefer.hedef` kalıbı `yerler` ile elle konur.
+- Sorular cevaplandı (yukarıdaki kayıt): Demirhane'nin lav taşları, Portal Salonu'nun kürsüsü.
+
+## V2-HARITA-MEKANIK Aşama 2, Derinlikler ızgaraları (2026-12-13; yalnız veri ve saf modül; kural sürümü ve kayıt sürümü aynı; ızgaralar taslak)
+
+- **10 harita, 10 versiyon:** Lav Salonu, Işınlanma Salonu (yeni) 35×18; Maden Ocağı, Mantar Mağarası 52×28; Kripta odaları (yeni): Buz 18×11, Dönen
+  Zemin ve Kaya Yuvarlama 35×20, Sahte Duvarlar, Galeri A ve Galeri B 52×30. Mezar Labirenti 3D'de kalır.
+- **Düzeni değişen:** Maden Ocağı'nın yeni görseli v1'den ayrı; başlangıçlar ve nesneler görselden kondu, Mezar Labirenti geçişi rayların ucunda, Mora
+  kapısı kuzeydeki basamaklı ağızda. Aynı haritada iki kat geçişi varsa her biri kendi hedefinin görseldeki çıkışına oturur (`kapiHedefi`).
+- **Kripta odaları yalnız ızgara:** Dönen Zemin'in 19 portalı yer olarak işaretli, bağlantıları yazılmadı (bölmeler bu yüzden yürüyerek ulaşılmaz);
+  Kaya Yuvarlama'da kaya, çukur ve kol yerinde, çukur doldurma yok. Galeriler yeni mekanik istemez (`kripta-galeri-amaclari.md`).
+- Sorular cevaplandı (yukarıdaki kayıt): gizli geçitler, buz kayması. Bulmaca verisi dosyası bu bilgisayarda yok; kaya ve çukur yerleri görselden alındı.
+
+## V2-HARITA-MEKANIK Aşama 2, Çöl ızgaraları (2026-12-13; yalnız veri ve saf modül; kural sürümü ve kayıt sürümü aynı; ızgaralar taslak)
+
+- **7 harita, 13 versiyon:** Gemi Enkazı, Sütun Harabesi, Vaha, Kanyon Nehri, Ejder Mezarı (yeni) 35×18; klasik Çöl 25×12; Yeraltı Nehri 35×18 (son
+  ikisi seçicide gizli).
+- **Yeri değişenler:** gemi güvertesine kırık ortadan çıkılır, kıç güvertesi 1 seviye yukarıda; Vaha'nın düşmanları güneydoğu kumunda başlar.
+- Sorular cevaplandı (yukarıdaki kayıt): Harabe portalı (iki görsel: `gece`, `gece-kapali`), klasik Çöl'ün akşamı.
+
+## V2-HARITA-MEKANIK Aşama 2, Bataklık ızgaraları (2026-12-13; yalnız veri ve saf modül; kural sürümü ve kayıt sürümü aynı; ızgaralar taslak)
+
+- **4 harita, 8 versiyon:** Kütük Adaları, Batık Çukur, Batık Kale, Cadının Kampı, hepsi 35×18 (gündüz + gece).
+- **Yeri değişenler:** Batık Kale'de surun yıkık yerine çıkış eklendi; Cadının Kampı'nda kazan görseldeki yerinde, gece ışıkları iki ateşte; Kütük
+  Adaları'nda doğu adası çalılık, düşmanlar orada başlar (sazlık artık başlangıç olabilir).
+- Soru cevaplandı (yukarıdaki kayıt): Batık Çukur v1'de derin suydu, yeni görselde kuru ve dipsiz; uçurum kalır.
+
+## V2-HARITA-MEKANIK Aşama 2, Buzul ızgaraları (2026-12-12; yalnız veri ve saf modül; kural sürümü ve kayıt sürümü aynı; ızgaralar taslak)
+
+- **4 harita, 8 versiyon:** Açık Buzul, Karlı Kamp, Buzul Kayalıkları, Buz Tapınağı, hepsi 35×18. Gece görselleri gündüzle birebir aynı boyut ve
+  kadrajda (ölçülen kayma 0), `hiza` gerekmedi. Klasik Buzul'un v2 görseli yok.
+- **Yükseklik görselden:** v1'in yüksek düzlükleri (Açık Buzul'un ormanı, Karlı Kamp'ın kamp ve şelale üstü, Kayalıklar'ın doğusu, Tapınak'ın apsisi)
+  yeni görsellerde düz çizildi. Yalnız yarık (-2) ve uçurum (-3) dipleri kaldı.
+- **Yeri değişenler:** Kayalıklar'da partinin eski başlangıcı yeni görselde kayalığın içinde kaldığı için gölün doğu kıyısına alındı; mühür tek küçük
+  buz kümesine kondu. Tapınak'ta dört mangal görseldeki mangallara oturdu, öbür ikisi eski yerinde nesne olarak duruyor; donmuş şelale görselde
+  ayrıca çizilmediği için doğudaki buz duvarının içine alındı (önünden ulaşılır).
+- **Sorular (kullanıcı):**
+  1. Düzleşen yüksek zeminler (dört harita) düz mü kalsın? (Dağ'daki Kayalıklar sorusuyla aynı karar.)
+  2. Karlı Kamp'ın gece görselinde kamp ateşi yanıyor, oyunda ise o gece ışık yok. Ateş ışık versin mi?
+  3. Buzul Kayalıkları'nda partinin yeni başlangıcı (gölün doğu kıyısı) uygun mu?
+
+## V2-HARITA-MEKANIK Aşama 2, Dağ ızgaraları (2026-12-12; yalnız veri ve saf modül; kural sürümü ve kayıt sürümü aynı; ızgaralar taslak)
+
+- **5 harita, 9 versiyon:** Geçit Karakolu, Yüksek Kayalıklar, Uçurum Köprüsü, Sessiz Nöbetçi 35×18 (gündüz + gece; Köprü dışında gecede
+  `hiza`, artık sapma ortalama 1–3 px); Dağ Etekleri Arenası 44×20 (yeni, v1 yok, tek gündüz). Klasik Dağ'ın v2 görseli yok.
+- **Arena görsel sürümü v3** (eski soru kapandı): seyirci katmanı (`data/seyirci.json`) zaten bu görsele bağlı. Yerdeki üç ızgara kapak yalnız zemin.
+- **Yükseklik görselden:** Karakol'da sur üstü 1 seviye; kule çatıları kiremitli, üstünde durulmaz: balista surun kuzey ucuna, kapı kolu kapının
+  üstüne alındı. Kayalıklar'da v1'in iç içe terasları yeni görselde yok: yalnız kuzeybatı terası ve güneybatı seti 1 seviye. Köprü'nün
+  uçurumu -3 (yükseklik bölgesi artık eksi seviye alır).
+- **Sorular (kullanıcı):**
+  1. Yüksek Kayalıklar'ın basamaklı terasları yeni görselde yok. Harita düz mü kalsın?
+  2. Uçurum Köprüsü yeni görselde taş kemer değil, halatlı tahta köprü. Köprünün dayanıklılığı taş gibi mi kalsın, tahtaya mı insin?
+
+## V2-HARITA-MEKANIK Aşama 2, Orman ızgaraları (2026-12-12; yalnız veri ve saf modül; kural sürümü ve kayıt sürümü aynı; ızgaralar taslak)
+
+- **7 harita, 13 versiyon:** Patika 25×12; Orman yolu, Mielikki Gölü, Oduncu Kampı 52×28; Ork Kampı, Kemik Açıklığı, Heykel Mağarası 35×18.
+  Mağara tek (karanlık), öbürleri gündüz + gece. Gece görseli gündüzle aynı ızgarayı kullanır; Ork Kampı ve Kemik Açıklığı'nda iki görsel
+  birebir üst üste gelmediği için gecede `hiza` (ölçek + kayma) var (ölçülen artık sapma ortalama 2,6 ve 1,5 px).
+- **Yeni ızgara alanları:** görselde `hiza`; `yerler` (v1 koordinat alanının v2 görselindeki yeri: poligon ya da sıralı noktalar; meşale,
+  çadır çevresi, şelale geçidi). Geçilmez zemin harfi (uçurum `u`, `R`) altıgeni engel yapar; üstündeki köprü listede önce yazılır.
+- **Taşıma kuralları (bütün haritalar):** girişler görseldeki çıkıştan 6 altıgenden uzağa düşerse çıkışın önüne alınır (Kale Önü → Kale
+  Avlusu girişi 7 altıgen uzaktaydı); çok altıgenli nesnenin tek kaydı poligonun ortasında durur; kuru yerdeki alan derin suya taşınmaz;
+  uyuyan/alarm grubu alanı yalnız yürünür altıgene gider; `su.ekle`/`su.haric` görünüm düzeltmeleri suyu görselden çizilen v2'de boşalır.
+- **Yeni denetim:** her çıkıştan öbür bütün çıkışlara yürünebilmeli. Kare Kale'nin iç kale merdiveni avluya bağlanmıyordu; düzeltildi.
+- **Sorular (kullanıcı):**
+  1. Ork Kampı'nın sağındaki dar geçit (mağara ağzı) bir yere açılsın mı? Şimdi hedefsiz çıkış.
+  2. Heykel Mağarası'nın çıkışı kuzeydoğudaki ağız olarak işaretlendi; görselde başka açık ağız yok. Uygun mu?
+
+## V2-HARITA-MEKANIK Aşama 2, Yerleşim ızgaraları (2026-12-12; yalnız veri ve saf modül; kural sürümü ve kayıt sürümü aynı; ızgaralar taslak)
+
+- **Varsayımla ilerlendi** (kullanıcı Aşama 2'nin beklememesini istedi; aşağıdaki 1. ve 2. eski sorular yanıtsız): engel eşiği altıgen
+  merkezi; v2 görseli olmayan haritalar 5 ft kalır.
+- **Yerleşim:** 7 harita için 8 yeni ızgara: Kale Önü (gündüz ve gece ayrı), Kale Avlusu, Kasaba Hanı, Demirci ve Tapınak, Saray Avlusu
+  (35×18), Kale (kare) 31×24 ve Kale (altıgen) 52×30 (ikisi yeni, v1 yok). Taht Salonu ve Han İçi pilotlardı. Sayılar
+  `harita/belgeler/V2-IZGARA.md` (`npm run v2-izgara -- --tablo`). v2 görseli olmayan Beyaz Şehir Dış Kapı, Kasaba Lağımı, Kale ve avlu,
+  Kale Baskını, Şehir Meydanı ve Taverna v1 kalır.
+- **Ek ızgara alanları:** `zemin` (poligon → zemin harfi; su, çalı…), engelde `harf`, `nesneler` (kapı düzeneği, kol…), görselde `kademe`
+  (gece kapısı 1–4, `kapiGecidi` ile aynı numara). Yükseltinin ya da merdivenin görselde örttüğü alçak altıgen oyun dışıdır (tıklanamaz).
+  Çıkıştan yürüyerek ulaşılamayan altıgenler raporlanır ve testle sınırlıdır.
+- **Koordinat dönüştürücü:** kapı önce aynı hedefe giden çıkışa, nesne görseldeki kendi yerine gider; giriş yeri çıkışından 6 altıgenden
+  uzaksa raporda "elle bakılmalı" yazar (şimdi yalnız Kale Önü → Kale Avlusu girişi, 7 altıgen). Altı haritada yersiz koordinat yok.
+- **Sorular (kullanıcı):**
+  1. Kale Önü'nün gece görseli gündüzle aynı kameradan değil (sur ve hendek ≈ 70–110 piksel yukarıda) ve köprüsü kalkık; inik köprü, kepenk
+     ve kapı kademelerinin görseli yok. Gündüz kamerasıyla 4 kademe yeniden mi üretilsin, yoksa gecesi ayrı ızgarayla mı kalsın?
+  2. `kale-ic-avlu-gece-kademe2–4` görselleri Kale Avlusu'nun değil kare kalenin kamerasında; kare kaleye bağlandı. Kale Avlusu'nun gecesi
+     şimdi yok: yeni görsel mi gelecek, yoksa kare kale Kale Avlusu'nun yerini mi alacak?
+  3. Kale Avlusu görselinde zindan merdiveni yok; zindan geçişi batı surundaki küçük kapıya bağlandı. Uygun mu?
+  4. Merdiven yükseklikleri gözle verildi (kare kale 3, altıgen kale 2, saray ve tapınak 1 seviye; seviye 5 ft). Uygun mu?
+
+## V2-HARITA-MEKANIK Aşama 0, 1, 1B: envanter, üç pilot ızgara, koordinat dönüştürücü, kalan 5 ft varsayımları (2026-12-12; kural sürümü ve kayıt sürümü aynı; pilot onayı açıkça verilmedi; Aşama 2 kullanıcının sözüyle başladı)
+
+- **Numaralar:** kuyruk belgesindeki numaralar eskiydi. `data/kural-surumu.json`'a göre ince ızgara `HEX_V2_VERSION` **133** (kayıt
+  38) ve kale gece kapısı `KALE_KAPI_VERSION` **128** önceden birleşti; güncel sürüm 138. Bu adım yeni sürüm istemedi (5 ft
+  haritada davranış birebir aynı, oynanır 3 ft harita yok); o gün ilk boş numara 139'du (sonradan ana dalda alındı).
+- **Envanter** (`harita/belgeler/V2-ENVANTER.md` ← `python -X utf8 scripts/v2-envanter.py`): 54 harita / 85 versiyon v2 görseliyle;
+  yeni harita eklenmeyecek ("100 harita" hedefi bırakıldı); sunaklar ve Malek kapsam dışı.
+- **Izgara kuralları:** (1) hiçbir altıgen merkezi tutmayan küçük engel (ince sütun) en çok kapladığı altıgeni tutar
+  (`data/v2-izgara.json` `kucukEngelPay` 0,1); o kadarını bile kaplamayan önizlemede "hex tutmuyor" diye yazılır. (2) Izgara kaydında
+  `v1Hiza`: v1 ve v2 görselinde aynı yere düşen sütun/satır çiftleri (v2 görseli v1'in birebir aynısı değil; ör. Taht Salonu'nda taht
+  ekseni kaymış, duvar halkası yok); arası doğrusal.
+- **Koordinat dönüştürücü** (`npm run v2-koordinat -- <kimlik> --kuru`; `src/map/izgara/koordinat.ts`, alan kataloğu
+  `data/v2-koordinat.json`): v1 alan listesi kapladığı bütün v2 altıgenlerine genişler, tek nokta merkezine, kapı görseldeki çıkışa
+  gider; engele ya da maske dışına düşen en yakın uygun altıgene kayar (en çok 6) ve raporda yazılır. Katalogda olmayan koordinat
+  alanı hata verir (sessiz kayıp yok). v1 JSON'ları yalnız okunur; `--kuru` olmadan yalnız `durum: "onayli"` ızgarada
+  `<kimlik>.tasima.json` yazar. Taban: harita JSON'u, yerleşim, Serüven, sefer, hapishane ve su listesi 1 tabanlı; 0 tabanlı olan yalnız
+  varyant `dikey` (V2-HEX-BAGIMLILIK'teki ters not düzeltildi).
+- **Kalan 5 ft varsayımları** (3 ft ızgarada; 5 ft'te aynı): dikey hareketin (uçuş, tırmanma, dalış, kazma, merdiven, yarık) maliyeti tek
+  işlevden (`hexScale.ts` `dikeyHexes`/`dikeyFtWithin`: ft × çarpan / hexFeet, tam altıgene yukarı), Aura of Courage/Devotion 10/30 ft,
+  Wall of Fire yanan yüzü 10 ft, Lure ve Under the Ice bitişikliği, yürürken seviye başına ek hareket, yutulanın cesetten çıkışı.
+  ⚠ Yorum: birleşik uçuşta çapraz adım, altıgen ile 5 ft'lik düzeyin uzunu kadar (3 ft'te 5/3 altıgen; yol toplamı yukarı yuvarlanır).
+  Sığ tırmanışta gerçek uzaklıktan biraz pahalı; kuyrukta karşılığı yazılı değildi.
+- **Sorular (kullanıcı):**
+  1. Engel eşiği: bir altıgenin ne kadarı engelle kaplıysa kapalı sayılsın? Şimdi altıgen merkezi engeldeyse kapalı (Taht Salonu ≈ 41
+     altıgen, Han İçi ≈ 63). %20 kaplama eşiği 58 ve 73 altıgen kapatır (daha dar geçitler).
+  2. v2 görseli olmayan 14 harita (Kale ve avlu, Kale Baskını, Beyaz Şehir Dış Kapı, Kasaba Lağımı, Şehir Meydanı, Taverna, Dungeon,
+     iki Mağara, klasik Bataklık, Hapishane ×4) 5 ft'lik bugünkü hâliyle mi kalsın?
+  3. (Açık Deniz ızgarası: ertelendi, üstteki karar.)
+  4. (Dağ Arenası görsel sürümü: v3, üstteki Dağ kararı.)
+  5. Kripta'nın A/B galerileri ve sahte duvarları için kuyruk tablosunda mekanik yazılı değil: savaş etkisi var mı, yalnız görünüm mü?
 
 ## YOLDAS-KARAR: Hardal Demirdöğen partiye 10. seviyede Cleric 8 / Barbarian 2 katılır (2026-12-11; kural sürümü ve kayıt sürümü aynı)
 
