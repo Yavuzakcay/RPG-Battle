@@ -1959,6 +1959,12 @@ export interface ShapeStats {
   /** Görev D3 (89+): biçimdeki beceri bonusları (Wild Shape: kendi yetkinliğin biçimin değiştiricisiyle, stat bloğundaki yüksekse o; Polymorph: stat bloğu). Alan yoksa beceriler değişmez. */
   skills?: Combatant['skills'];
   /**
+   * Görev BECERI-KALAN (146+; Wild Shape ve Polymorph): biçimdeki yetkinsiz beceri listesi (`Combatant.nonProfSkills`, alt soy
+   * beceri eki). Wild Shape'te kendi listen, biçimin stat bloğundaki beceriler çıkar (yaratığın yetkinliği); Polymorph'ta boş.
+   * Alan varken reducer eskisini `prev`te saklar, bitince geri yükler; yoksa liste değişmez (145 ve altı).
+   */
+  nonProfSkills?: Skill[];
+  /**
    * Görev WS91 (91+; yalnız Wild Shape ve Polymorph): stat bloğunun kalan oyun değerleri, savaş başındaki canavar kurulumunun
    * geçişinden (`shapeMonster.ts`). Olayda son değerler; reducer uygular, bitince `prev.mon`'dan geri yükler. Alan varken
    * canavar verisi aramaları (yetenek, ek etki, Multiattack planı) biçimin kimliğiyle (`formMonsterId`).
@@ -1993,7 +1999,7 @@ export type ShapeMonsterPrev = Pick<Combatant, 'resistances' | 'immunities' | 'v
   & { effects: ActiveEffect[]; resources: Record<string, number | null> };
 /** Biçimden önceki (bırakınca dönen) değerler. */
 export type ShapePrev = Pick<Combatant, 'ac' | 'speed' | 'fly' | 'size' | 'modifiers' | 'saves' | 'weaponOptions' | 'attacksPerAction' | 'avatar'>
-  & Partial<Pick<Combatant, 'attacks' | 'multiattack' | 'swimFt' | 'skills' | 'strScore' | 'dexScore' | 'carryCapLb'>> & { mon?: ShapeMonsterPrev };
+  & Partial<Pick<Combatant, 'attacks' | 'multiattack' | 'swimFt' | 'skills' | 'nonProfSkills' | 'strScore' | 'dexScore' | 'carryCapLb'>> & { mon?: ShapeMonsterPrev };
 
 /** İsabetteki ek hasar (Sneak Attack, Hunter's Mark). */
 export interface ExtraDamage {
