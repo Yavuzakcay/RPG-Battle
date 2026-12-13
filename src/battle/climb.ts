@@ -23,6 +23,7 @@ import { mutlakFt } from './vertical';
 import { HEIGHT_RANGE } from '../map/maps';
 import type { BattleEvent, BattleState, Combatant } from './types';
 import { CLIMB_CLASSES, climbAttempt, climbCheckEvent, climbCostHexes, climbOn, cliffClass, surfaceAt } from './climbing';
+import { helpFor, helpUsed } from './helpCheck';
 import { hasStandData, landingFt, standHeights, standingOn, surTop } from './stand';
 import { bandOf } from './cells';
 import dikeyData from '../../data/dikey.json';
@@ -103,7 +104,7 @@ function executeWallClimb(state: BattleState, actor: Combatant, from: Offset, to
   const push = (evs: BattleEvent[]) => { events.push(...evs); s = applyEvents(s, evs); };
   if (kind === 'up' && !actor.climbing) {
     const r = climbAttempt(state, actor, { dc: surf.dc, carpan: surf.carpan, tr: CLIMB_CLASSES[surf.sinif]?.tr ?? surf.sinif }, `${actor.name} sura tırmanıyor (${ft} ft)`, remaining, rng);
-    push([r.event]);
+    push([r.event, ...r.extra]);
     if (!r.ok) return finish(state, events);
   }
   push(opportunityAttacks(s, actor.id, { from, to, fromAlt: alt, toAlt: endFt }, rng));
@@ -134,7 +135,7 @@ function partialRise(state: BattleState, actor: Combatant, from: Offset, cls: { 
   const push = (evs: BattleEvent[]) => { events.push(...evs); s = applyEvents(s, evs); };
   if (alt <= 0 && !actor.climbing) {
     const r = climbAttempt(state, actor, cls, `${what} (${topFt - alt} ft)`, remaining, rng);
-    push([r.event]);
+    push([r.event, ...r.extra]);
     if (!r.ok) return finish(state, events);
   }
   push(opportunityAttacks(s, actor.id, { from, to: from, fromAlt: alt, toAlt: to }, rng));
@@ -192,12 +193,13 @@ export function executeClimb(state: BattleState, actor: Combatant, to: Offset, r
   const push = (evs: BattleEvent[]) => { events.push(...evs); s = applyEvents(s, evs); };
   const me = () => s.combatants[actor.id] as Combatant;
   if (up > 0 && cls) {
-    const check = climbCheckEvent(state, actor, cls.dc, `${actor.name} ${up * levelFeet(state)} ft tırmanıyor (${cls.tr}, DC ${cls.dc})`, rng);
+    const help = helpFor(state, actor, 'athletics');
+    const check = climbCheckEvent(state, actor, cls.dc, `${actor.name} ${up * levelFeet(state)} ft tırmanıyor (${cls.tr}, DC ${cls.dc})`, rng, help);
     if (!check.roll?.success) {
-      push([{ ...check, text: `${check.text}: tutunamadı (yerinde kaldı, ${cost} altıgen hareket yandı)`, burnMove: cost }]);
+      push([{ ...check, text: `${check.text}: tutunamadı (yerinde kaldı, ${cost} altıgen hareket yandı)`, burnMove: cost }, ...helpUsed(actor, help)]);
       return finish(state, events);
     }
-    push([check]);
+    push([check, ...helpUsed(actor, help)]);
   } else if (up > 0) {
     const dc = climbDc(state);
     const check = checkEffect(actor, 'heightClimb', `${up * levelFeet(state)} ft tırmanıyor`, 'athletics', dc, rng, state);
@@ -246,7 +248,7 @@ function executeClimb59(state: BattleState, actor: Combatant, from: Offset, to: 
   const me = () => s.combatants[actor.id] as Combatant;
   if (cls && alt <= 0) {
     const r = climbAttempt(state, actor, cls, `${actor.name} ${upFt} ft tırmanıyor`, remaining, rng);
-    push([r.event]);
+    push([r.event, ...r.extra]);
     if (!r.ok) return finish(state, events);
   }
   push(opportunityAttacks(s, actor.id, { from, to, ...(alt ? { fromAlt: alt, toAlt: 0 } : {}) }, rng));

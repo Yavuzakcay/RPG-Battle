@@ -27,7 +27,10 @@ import { damageEffects } from './damage-effects';
 import { effectiveAc } from './divine';
 import { checkEffect, ruleHex, ruleOf, saveEffect } from './maprules';
 import { ruleEnabled } from './ruleControl';
-import { ruleVersion } from './ruleVersion';
+import { checkBase, ruleVersion } from './ruleVersion';
+import { finishCheck } from './effectDice';
+import { beceriSrdOn } from './beceriSrdSurum';
+import { helpBase, helpFor, helpUsed, proficientIn } from './helpCheck';
 import { applyEvents } from './reduce';
 import { fail, finish, type CommandResult } from './common';
 import { registerCommandEnd } from './turnHooks';
@@ -276,14 +279,20 @@ export function executeGatePick(state: BattleState, actor: Combatant, rng: Rng):
   const k = KALE_KAPI.kilit;
   const dc = door?.lockDc ?? k.dc;
   const bonus = actor.modifiers.dex + actor.proficiency;
-  const d = rollD20(actor.skills.sleightOfHand !== undefined ? 'advantage' : 'normal', rollTag(rng, { by: actor.id, kind: 'check', bonus }));
-  const natural = actor.traits?.includes('reliable-talent') && d.kept < 10 ? 10 : d.kept;
-  const total = natural + bonus;
+  // Görev BECERI-SRD (144+, D5): kilit açmayla aynı ortak kontrol yolu (Poisoned/Frightened, Exhaustion, Guidance, ikinci şans) ve
+  // kontrole yardım (Help, alet `thieves-tools`); 143 ve altı ham zar.
+  const srd = beceriSrdOn(state);
+  const help = helpFor(state, actor, 'thieves-tools');
+  const mode = srd ? checkBase(state, actor, helpBase(help, proficientIn(actor, 'sleightOfHand') ? 'advantage' : 'normal')) : actor.skills.sleightOfHand !== undefined ? 'advantage' : 'normal';
+  const d = rollD20(mode, rollTag(rng, { by: actor.id, kind: 'check', bonus }));
+  const fin = srd ? finishCheck(actor, 'thieves-tools', d.kept, bonus, dc, mode, rng) : null;
+  const natural = fin ? fin.natural : actor.traits?.includes('reliable-talent') && d.kept < 10 ? 10 : d.kept;
+  const total = fin ? fin.total : natural + bonus;
   const success = total >= dc;
   const fails = success ? st.lockFails : st.lockFails + 1;
   const broken = !success && fails >= k.enCokBasarisiz;
   const out: BattleEvent[] = [{ type: 'gate_roll', kind: 'pick', actorId: actor.id, round: state.round, d20: d.rolls, natural, total, dc,
-    outcome: success ? 'basarili' : 'basarisiz', lockFails: fails, ...(broken ? { lockBroken: true } : {}) }];
+    outcome: success ? 'basarili' : 'basarisiz', lockFails: fails, ...(broken ? { lockBroken: true } : {}) }, ...helpUsed(actor, help)];
   if (success) out.push(...doorOpenEvents(applyEvents(state, out), 'kilit', actor.id));
   return finish(state, out);
 }

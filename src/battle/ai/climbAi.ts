@@ -91,7 +91,7 @@ interface Option { score: number; kind: 'down' | 'move' | 'up'; to?: Offset; toF
 
 const cache = new WeakMap<BattleState, Map<string, Command | null>>();
 
-/** YZ tırmanma kararı (sürüm 57+; Çeviklik tırmanıcısı): komut ya da null. */
+/** YZ tırmanma kararı (sürüm 57+; Çeviklik tırmanıcısı; 144+ olasılık Athletics ile, `climbOdds`): komut ya da null. */
 export function wallClimbCommand(state: BattleState, actor: Combatant, foes: Combatant[], tryCmd: Try): Command | null {
   if (!actor.pos || !state.map || !dexClimber(state, actor) || actor.summon) return null;
   const alt = altitudeOf(actor);
@@ -140,7 +140,7 @@ function decide(state: BattleState, actor: Combatant, foes: Combatant[], near: R
   if (!aloft) {
     // Yerde: duvarsız yol ile tırmanma yolunu karşılaştır (K15: duvarsız yol ≥ 2 × beklenen tırmanma).
     const easiest = [...near].sort((a, b) => a.dc - b.dc)[0];
-    const p = easiest ? climbOdds(actor, easiest.dc) : 0;
+    const p = easiest ? climbOdds(actor, easiest.dc, state) : 0;
     if (p <= 0) return null;
     const walk = at(pos);
     const cross = crossFrom(top, (top / ALT.stepFt) * kTop + (1 / p - 1) * kTop);

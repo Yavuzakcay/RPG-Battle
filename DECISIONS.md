@@ -2,6 +2,71 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## BECERI-SRD: beceri denetimi, tırmanmada Athletics ve beceri düzeltmeleri (2026-12-13; kural sürümü 144, kayıt sürümü 40 aynı)
+
+Görev: 18 becerinin SRD 5.2.1 uyumu denetlendi (`harita/belgeler/BECERI-DENETIM.md`: beceri başına tablo, sürümlü/sürümsüz ayrımı,
+D1–D15 düzeltme listesi). Kapsam kararı: SRD'de olup eksik/yanlış olan tamamlanır, SRD dışı mekanik eklenmez. Tek sabit
+`src/battle/beceriSrdSurum.ts` `BECERI_SRD_VERSION`, `beceriSrdOn`.
+
+- **D1 (kullanıcı onaylı, uygulandı, 144+):** K71b duvar/uçurum/sur tırmanışının başlangıç zarı yetkinliksiz Çeviklik (d20 + DEX)
+  yerine Strength (Athletics) kontrolü, ortak beceri yolundan (`climbing.ts` `climbCheckEvent`: `skillBonus`, `checkMode`,
+  `checkBase`, `finishCheck`: yetkinlik/uzmanlık, Jack of All Trades, Rage/Remarkable Athlete avantajı, Poisoned/Frightened,
+  Reliable Talent, Guidance, Exhaustion, ikinci şanslar). DC'ler (kaba 10, duvar 12, pürüzsüz 15), maliyet çarpanları, tutmazsa
+  düşmeden yerinde kalma ve muafiyetler (tırmanma hızı, Spider Climb, uçan/süzülen) aynı. Duvar, katman uçurumu (`climb`) ve sur
+  (`move.toFt`) aynı işlevden geçtiği için üçü birlikte değişir. Olay etiketi "Athletics".
+- **YZ:** `climbOdds(c, dc, state)` 144+'da Athletics bonusu ve kontrolün kipiyle (avantaj 1 − (1 − p)², dezavantaj p²);
+  `climbAi.ts` duvar kararı ve `ai.ts` sur konma eşiği (`K73A.surBasari`) bunu kullanır. Durumsuz çağrı ve 143- eski formül.
+- **Arayüz:** Hareket menüsündeki tırmanma açıklaması 144+'da "Strength (Athletics) kontrolü DC N (bonus ±B)" (`k71.confirmAth`).
+- **Sürüm kaydı:** 143 V2-HARITA-MEKANIK oturumuna ayrılmıştı; bu görev 144'ü aldı (birleştirmeden önce ana dalda yeniden
+  denetlenecek). 143 ve altı kayıt/replay aynen (testte 143 aynı zarla eski Çeviklik sonucu verir). ⚠ 143 bu daldan sonra
+  birleşirse 144 savaşları 143'ün kapısını da içerir (`>=` kapıları); 143'ten önce kaydedilmiş 144 savaşı yoksa sorun yok.
+- **Ölçüm:** duvarlı 6 harita `src/sim/beceriSrdDuvar.test.ts` (3 tohum, 143 ↔ 144): çökme yok; Kale Baskını aynı, Ork Kampı'nda
+  144'te YZ tırmanmadı (kazanç ikisinde %100), öteki dört haritada tırmanma yok. Hızlı sim (30 tohum, 3. seviye standart; Çöl/Kale/Mağara/Orman): 143 = 144 bütün sütunlarda (%43/%100/%67/%67).
+- **D2–D9 (kullanıcı onaylı, 144+; ayrıntı `BECERI-DENETIM.md` §7):** haritasız yükselme Athletics; stabilize Medicine
+  `skillBonus`; canavar yakalaması + Restrained kaçışında Athletics ya da Acrobatics (iyisi, `escapeCheck.skills`); lav atlayışı,
+  nesne ve kale kapısı kilidi, ejderha uyanış Algısı ortak kontrol yolundan (`checkBase` + `finishCheck`); tuzak/sarmaşık/gizli
+  nesne pasif Algısı Gizlen'deki gibi (loş ışık, hafif örtü, kip ±5; `maprules.ts` `passiveAt`, kanca `moduleSlots.passive`);
+  Old Friend pasif Sezgi `passiveSkill`; paket `zarYarisi` `skillBonus` + kip, anahtar `skillKeyOf` ile normalleşir; Reliable
+  Talent yalnız yetkin becerilerde (savaşçıda `nonProfSkills`, alt soyun yetkinsiz ekleri; 143 ve altı savaşta silinir) ve Thieves'
+  Tools yetkinliğinde. 143 ve altı aynen.
+- **D10 (kullanıcı kararı, 144+): Help "Assist an Ability Check"** (SRD 5.2.1 Help): yardım eden yetkin olduğu beceriyi/aleti
+  seçer (`help.skill`, eylem), 5 ft içindeki aynı taraftan başka bir dost o beceriyle yapacağı ilk kontrolde avantaj alır,
+  kullanılınca ya da yardım edenin sonraki turunun başında biter (süren etki `helpCheck`, `untilSourceTurn`; kimlik
+  `yardim-kontrol:<yardım eden>:<anahtar>`; yeni olay yok). Kapsam yalnız savaşta gerçekten atılan kontroller (tarama
+  `BECERI-DENETIM.md` §8; `data/yardim-kontrol.json`): tırmanma (duvar/uçurum/sur, katman, haritasız), yakalanmadan ve
+  Restrained/alan/etki kaçışı, dostu kurtarma ve bataklıktan çekme, stabilize/ilk yardım (Medicine), kilit açma (Thieves' Tools).
+  Gizlen/Ara, harita kuralı kontrolleri ve tetiklenen kontroller kapsam dışı. **Sosyal, bilgi ve keşif kontrollerine yardım
+  Serüven'de** (savaşta bu kontroller atılmıyor). Saldırıya yardım (eski Help) aynen. Arayüz: Help seçeneklerine "Yardım: <beceri>"
+  kolu yalnız yardım eden kapsamda yetkinse ve 5 ft içinde uygun dost varsa; önizleme kartında "Yardım: avantaj" (kontrolde) ve
+  verilen yardım; tırmanma ipucunda "Yardım: avantaj". Yapay zekâ kullanmaz; düşman tarafı Game Master'ın yardımıyla yararlanır.
+- **D11–D13, D15 (sürümsüz, oluşturucu/kâğıt):** geçmişli karakterde türün beceri hakkı (Human Skillful, Elf Keen Senses)
+  seçilmezse sorun; eksik ya da yinelenen uzmanlık sorun, uzmanlık hakkı sınıf başına kendi seviyesiyle, seçici bütün yetkin
+  becerileri gösterir (alt sınıf, çok sınıf, Skilled); çok sınıfta sonraki sınıfların ek becerisi (Primal Knowledge) kendi seviyesi
+  ve listesiyle, eksik/çakışan çok sınıf ek becerisi sorun; karakter kâğıdında beceri ve Pasif Algı `skillBonus` üstünden (Jack of
+  All Trades). Yeni karakter önerisi tür becerisini ve uzmanlığı doldurur (`builderDefaults.ts` `withSpeciesSkills`,
+  `withExpertise`). Özet adımındaki uzmanlık denetimi seçilen becerilerle (`withSkills`). **D14** (Thaumaturge/Magician) dokunulmadı.
+- **Altın güncellemesi:** `src/rules/fixtures/mc2-eski-yeni.json` 61 anahtar: `yeni/<sınıf>/<seviye>` kayıtlarında öneri
+  uygulanmamış yeni karakter artık D11 (ve uzmanlıklı sınıflarda D12) sorununu taşır; `demo/0/Mira`'ya Wizard Scholar uzmanlığı
+  (`src/screens/fixtures.ts`). Çok sınıf hesapları değişmedi.
+- **Veri/fikstür düzeltmeleri (yeni kuralların bulduğu gerçek eksikler, savaşta etkisiz):** Mora (`data/kagit-dusmanlar.json`)
+  Wizard Scholar uzmanlığı `arcana`; Hardal (`tests/fixtures/hardal.json`, Barbarian 3+) Primal Knowledge becerisi `survival`.
+  Çok sınıf ek beceri çakışması oluşturucunun kendi seçtiği becerilerle denetlenir (kayıtlı `sheet.skills` ek beceriyi de
+  taşıdığı için Arif'te yanlış alarm veriyordu; `mcImpl.problems(…, ownSkills)`). `battle.test.ts` haritasız yükselme testi D2
+  gereği Athletics +2 ile.
+- **D2–D15 ölçümü:** hızlı sim (30 tohum, 3. seviye standart; Çöl/Kale/Mağara/Orman) 143 = 144 bütün sütunlarda (%43/%100/%67/%67,
+  tur 11,3/6,5/9,3/6,8). Beklenen D5/D6 imza farkı bu dört haritada çıkmaz: tuzak ve gizli nesne yok (D6), uyuyan ejderha, lav
+  atlayışı ve kilit yok (D5), yapay zekâ Yardım'ın kontrol kolunu kullanmaz ve bu haritalarda tırmanmaz.
+- **Önceden kırmızı (bu görevden bağımsız, ana dalda da):** `src/battle/mc6Jeton.test.ts` jeton özeti (ortama bağlı altın) ve
+  `src/sim/balance.test.ts` "1. ve 3. seviye düşman listeleri haritanın ortam listesinden".
+- **Sürüm numaraları:** 143 V2-HARITA-MEKANIK'e (Açık Deniz) ayrılı, 144 bu görevin; sıradaki "Dar kenar" kuralı 145'i alacak.
+  Kayıt sürümü 40 aynı (`help.skill`, `escapeCheck.skills`, `ActiveEffect.helpCheck`, `Combatant.nonProfSkills` isteğe bağlı).
+- **Bilinen eksik:** Wild Shape biçiminin becerileri `nonProfSkills` listesini yeniden kurmaz (biçimde alt soy eki yok sayılır);
+  YZ tırmanma olasılığı (`climbOdds`) yardım avantajını hesaba katmaz (YZ yardım vermediği için yalnız oyuncu yardımı).
+- **Test:** `src/battle/k71b.test.ts` "BECERI-SRD (144)" bloğu (Athletics bonusu, DEX sayılmaz, 143 eski sonuç, DC/maliyet,
+  Remarkable Athlete avantajı, Poisoned dezavantajı, tırmanma hızı muaf, olasılık, replay); `src/battle/beceriSrd.test.ts` (D2–D10:
+  yardım avantajı, kullanınca tükenme, süre dolunca düşme, yetkin olmayan seçemez, 143'te yok, düşman tarafı); `src/rules/builder.test.ts`
+  (D12, D13).
+
 ## OMEGA-DREN: Omega nefesinin can düşüşü alan yolunda (2026-12-12; kural sürümü 142, kayıt sürümü 40 aynı)
 
 Kullanıcı kararı: GEM-IMZA-DOGRULA denetiminde "yok" çıkan Omega nefesi "en yüksek can düşüşü" mevcut `src/battle/drain.ts` ile yeni

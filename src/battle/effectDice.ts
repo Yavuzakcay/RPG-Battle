@@ -11,6 +11,7 @@ import { extrasTotal, rollExtras, secondChanceAll, spoilChance, type ExtraDie, t
 import { rollTag, type Rng, type RollMode } from '../rules/dice';
 import { resourceLeft, type Combatant } from './types';
 import type { Ability } from '../rules/abilities';
+import type { Skill } from '../rules/skills';
 
 function diceOn(c: Combatant | undefined, on: 'attack' | 'save' | 'check', skill?: string, ability?: Ability): ExtraDie[] {
   return (c?.effects ?? [])
@@ -169,7 +170,10 @@ export const checkDice = (c: Combatant | undefined, skill?: string): ExtraDie[] 
  * becerileri tutar).
  */
 export function checkNatural(c: Combatant, skill: string, natural: number): number {
-  return natural < 10 && c.traits?.includes('reliable-talent') && skill in c.skills ? 10 : natural;
+  // Görev BECERI-SRD (144+): alt soy ekiyle `skills`'e yazılmış ama yetkin olunmayan beceride yok (`nonProfSkills` yalnız 144+
+  // savaşta bulunur); alet kontrolünde (`thieves-tools`) alet yetkinliği (SRD 5.2.1 s. 63 "skill or tool proficiencies").
+  const prof = skill === 'thieves-tools' ? !!c.toolProfs?.includes('thieves-tools') : skill in c.skills && !c.nonProfSkills?.includes(skill as Skill);
+  return natural < 10 && c.traits?.includes('reliable-talent') && prof ? 10 : natural;
 }
 
 /**

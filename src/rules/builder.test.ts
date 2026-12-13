@@ -58,3 +58,25 @@ describe('form denetimi', () => {
     expect(characterProblems(fighter({ backgroundBonuses: { str: 2, dex: 2 } })).join()).toContain('Geçersiz geçmiş bonusu');
   });
 });
+
+describe('Görev BECERI-SRD (D11–D13)', () => {
+  it('D12: uzmanlık hakkı sınıf başına kendi seviyesiyle; yinelenen ve eksik uzmanlık sorun', async () => {
+    const { expertiseKit } = await import('./builder');
+    expect(expertiseKit({ classId: 'rogue', level: 1 }).expertise).toBe(2);
+    expect(expertiseKit({ classId: 'fighter', level: 5, classes: [{ classId: 'fighter', level: 3 }, { classId: 'rogue', level: 2 }] } as never).expertise).toBe(2);
+    const rogue = (expertise: string[]) => fighter({ classId: 'rogue', level: 1, expertise } as never, { classSkills: ['stealth', 'perception', 'acrobatics', 'insight'] as never });
+    const probs = (x: SavedCharacter) => characterProblems(x).join('\n');
+    expect(probs(rogue(['stealth', 'stealth']))).toMatch(/aynı|twice|iki kez|yinelen/i);
+    expect(probs(rogue(['stealth']))).toMatch(/Uzmanlık|Expertise/);
+    expect(probs(rogue(['stealth', 'perception']))).not.toMatch(/Uzmanlık: 2|yinelen/i);
+  });
+  it('D13: çoklu sınıfta ilk sınıfın becerileri + sonraki sınıfın ek hakkı kendi listesinden', async () => {
+    const { classSkillRule, classSkillTotal } = await import('./builder');
+    const s = { classId: 'fighter', level: 6, classes: [{ classId: 'fighter', level: 3 }, { classId: 'barbarian', level: 3 }] } as never;
+    const r = classSkillRule(s);
+    expect(r.count).toBe(2);
+    expect(r.extraFrom).toEqual([{ count: 1, from: expect.any(Array) }]);
+    expect(classSkillTotal(s)).toBe(3);
+    expect(classSkillRule({ classId: 'barbarian', level: 3 }).count).toBe(3);
+  });
+});

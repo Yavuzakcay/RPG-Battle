@@ -418,6 +418,8 @@ export const TR_EXTRA = {
     mcTotal: (total: number, max: number) => `Toplam seviye en çok ${max} olabilir (${total}).`,
     mcPrereq: (cls: string, abilities: string[], any: boolean) => `Çoklu sınıf ön koşulu: ${cls} için ${abilities.join(any ? ' ya da ' : ' ve ')} en az 13 olmalı.`,
     mcSkill: (cls: string, skill: string) => `${cls} sınıfının ek becerisi kurala uymuyor: ${skill}.`,
+    mcSkillMissing: (cls: string) => `${cls} sınıfının çoklu sınıf becerisi seçilmedi.`,
+    mcSkillTaken: (cls: string, skill: string) => `${cls} sınıfının ek becerisi zaten sende (${skill}): başka bir beceri seç.`,
     mcSpellClass: (cls: string, text: string) => `${cls}: ${text}`,
     mcSpellBind: (spell: string, cls: string) => `${spell} ${cls} listesinde değil (büyünün sınıfı).`,
   },
@@ -1009,7 +1011,7 @@ export const TR_EXTRA = {
     why: whyTable('tr'),
     label: {
       move: 'Hareket', walk: 'Yürü', dash: 'Koş', disengage: 'Geri Çekil', back: '‹ Geri', jump: 'Atla', attack: 'Saldır', spell: 'Büyü',
-      hide: 'Gizlen', shove: 'İt', dodge: 'Kaçın', help: 'Yardım', stabilize: 'Stabilize et', distract: 'Dikkat dağıt', item: (name: string, n: number) => `${name} (${n})`, search: 'Ara', object: 'Nesne', throwObject: 'Nesne fırlat', stand: 'Kalk', escapeGrapple: 'Kaçmaya çalış', dropProne: 'Yere yat', releaseGrapple: (name: string) => `Yakalamayı bırak: ${name}`, shieldOff: 'Kalkanı çıkar', shieldOn: 'Kalkanı tak',
+      hide: 'Gizlen', shove: 'İt', dodge: 'Kaçın', help: 'Yardım', helpCheck: (skill: string) => `Yardım: ${skill} kontrolü`, stabilize: 'Stabilize et', distract: 'Dikkat dağıt', item: (name: string, n: number) => `${name} (${n})`, search: 'Ara', object: 'Nesne', throwObject: 'Nesne fırlat', stand: 'Kalk', escapeGrapple: 'Kaçmaya çalış', dropProne: 'Yere yat', releaseGrapple: (name: string) => `Yakalamayı bırak: ${name}`, shieldOff: 'Kalkanı çıkar', shieldOn: 'Kalkanı tak',
       escape: 'Çık', escapeSpell: 'Kurtul', extinguish: 'Ateşi söndür (Prone)', pull: 'Çek', surge: 'Action Surge', haste: 'Hızlı eylem', steer: 'Çağrıyı taşı', wind: 'Second Wind', mark: 'İşaret', weapon: 'Silah', repeat: 'Büyüyü sürdür', moveHex: 'Büyüyle taşı', commandSummons: 'Yaratıklara emret', famStrike: 'Yoldaş saldırsın', superiorDefense: 'Superior Defense', brutalPick: 'Brutal Strike', brutalName: { forceful: 'Forceful (it)', hamstring: 'Hamstring (yavaşlat)', staggering: 'Staggering (sarsıt)', sundering: 'Sundering (yar)' } as Record<string, string>, water: { whirlpool: 'Girdap', flood: 'Taşkın', part: 'Yarma', box: 'Kutu (10 ft, katı)', cage: 'Kafes (20 ft, parmaklık)' } as Record<string, string>, steed: { 'fell-glare': 'Korkunç Bakış (korkut)', 'fey-step': 'Peri Adımı (ışınlan)', 'healing-touch': 'Şifa Eli (iyileştir)' } as Record<string, string>, iswap: 'Sırayı değiş', shift: (ft: number) => `Serbest kay (${ft} ft)`, famOrder: 'Yoldaşa saldırı emri', gaze: 'İki Zihin Bakışı', sphereRoll: 'Küreyi yuvarla', sphereCarry: 'Küreyi kaldır', sphereDrop: 'Küreyi bırak', end: 'Turu bitir',
       rage: 'Rage', rageExtend: 'Rage\'i sürdür', reckless: 'Reckless Attack', offhand: 'Yan el', offhandNick: 'Yan el',
       // SD2: menüde çıkan her özellik için kısa düz Türkçe ad (ayrıntı üstüne gelince / ipucunda).
@@ -1119,6 +1121,7 @@ export const TR_EXTRA = {
     origin: { label: 'Çıkış noktası', self: 'Kendin' },
     preview: {
       mount: (ft: number, left: number): string => `Binme: hızın yarısı (${ft} ft); kalan hareket ${left} ft`, dismount: (ft: number, left: number): string => `İnme: hızın yarısı (${ft} ft); kalan hareket ${left} ft`, mountFall: 'Uçamazsın: havadaki binekten inince düşersin', mountMode: (mode: string): string => `Binek ${mode} olur`,
+      helpAdv: 'Yardım: avantaj', helpGive: (skill: string, who: string): string => `Yardım: ${who} sonraki ${skill} kontrolünde avantajlı`,
       hit: (p: string): string => `İsabet ${p}`, crit: (p: string): string => `kritik ${p}`, dmg: (r: string): string => `hasar ${r}`, heal: (r: string): string => `iyileşme ${r}`,
       save: (ab: string, dc: number, p: string): string => `${ab.toUpperCase()} kurtulma DC ${dc} · başarı ${p}`, kill: (p: string): string => `düşürme ${p}`,
       friendly: (name: string, n: number): string => `Dost: ${name} ${n} hasar alır`, self: (n: number): string => `Kendine ${n} hasar`,
@@ -1203,6 +1206,8 @@ export const TR_EXTRA = {
     sade5: { climb: (dc: number): string => `▲ Tırman (DC ${dc})`, flyUp: '▲ Uç 5 ft', highJump: 'Yerinde zıpla',
       menuBattle: 'Savaş', menuView: 'Görünüm', menuGm: 'Game Master araçları', menuSave: 'Kayıt' },
     k71: { climbStart: (dc: number, k: number): string => `▲ Tırman 5 ft (Çeviklik DC ${dc}, ×${k})`, climbUp: (k: number): string => `▲ Tırman 5 ft (×${k})`, climbDown: (k: number): string => `▼ İn 5 ft (×${k})`,
+      // Görev BECERI-SRD (144+): tırmanma kontrolü Strength (Athletics), yetkinlik uygulanır.
+      confirmAth: (dc: number, k: number, top: number, bonus: number): string => `Tırmanmaya başla: Strength (Athletics) kontrolü DC ${dc} (bonus ${bonus >= 0 ? '+' : ''}${bonus}). Tutmazsa düşmezsin ama ${k} altıgen hareket yanar. Duvar tepesi ${top} ft; tepede durulmaz, üstünden öte yana geçilir.`,
       confirm: (dc: number, k: number, top: number): string => `Tırmanmaya başla: Çeviklik kontrolü DC ${dc} (yetkinlik yok). Tutmazsa düşmezsin ama ${k} altıgen hareket yanar. Duvar tepesi ${top} ft; tepede durulmaz, üstünden öte yana geçilir.` },
     start: 'Savaşı başlat',
     explore: { go: 'Keşfe devam', hint: 'Keşif: jetona dokunup seç, yürü; giriş altıgenine varınca Serüven\'e dönülür.' },

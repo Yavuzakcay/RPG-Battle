@@ -3066,7 +3066,7 @@ function perchCommand(state: BattleState, actor: Combatant, now: Command | null,
     for (const h of climbTargets(state, actor)) {
       const top = surTop(state, h);
       const surf = top !== null ? surfaceAt(state, h) : null;
-      if (!surf || climbOdds(actor, surf.dc) < K73A.surBasari) continue;
+      if (!surf || climbOdds(actor, surf.dc, state) < K73A.surBasari) continue;
       // Kuyruk K73b (sürüm 63+): bu tura sığmayan tırmanış çok turlu başlar (tepe getirisi varsayımsal durumda ölçülür).
       if (v63 && top !== null && 1 + climbCostHexes(top - altitudeOf(actor), surf.carpan) > speedHexes(actor, state) - actor.movementUsed) {
         const multi = perchMulti(state, actor, h, top, surf.carpan, cur);

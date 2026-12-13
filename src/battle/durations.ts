@@ -21,7 +21,9 @@ import { ruleVersion } from './ruleVersion';
 import { saveDisVs, type SaveCtx } from './altSoySurum';
 import { pfegRepeatAdv } from './mind';
 import { allyEscapeEvents } from './mapcommands';
-import type { BattleEvent, BattleState, Combatant, ConditionTimer, StageSpec } from './types';
+import type { ActiveEffect, BattleEvent, BattleState, Combatant, ConditionTimer, StageSpec } from './types';
+import { beceriSrdOn } from './beceriSrdSurum';
+import { HELP_CHECK_KEYS, HELP_CHECK_PREFIX, helpKeyName, proficientIn, type HelpKey } from './helpCheck';
 
 /** Görev A3: ikinci aşamanın tanımı (eski biçim: yalnızca durum adı → kalan süre, save'siz). */
 export const stageOf = (e: string | StageSpec): StageSpec => (typeof e === 'string' ? { condition: e } : e);
@@ -214,9 +216,10 @@ const near5 = (state: BattleState, a: Combatant, b: Combatant): boolean =>
   (k73bOn(state) ? adjacent3D(state, a, b) : adjacentFt(distance(a.pos as Offset, b.pos as Offset), state));
 
 /** Yardım: eylem; bitişik düşmana karşı tarafının ilk saldırısı avantajlı, sonraki turunun başına dek. */
-export function executeHelp(state: BattleState, actor: Combatant, targetId: string, rng?: Rng): CommandResult {
+export function executeHelp(state: BattleState, actor: Combatant, targetId: string, rng?: Rng, skill?: string): CommandResult {
   const target = state.combatants[targetId];
   if (!target || !isTargetable(target)) return fail('Hedef bulunamadı.');
+  if (skill !== undefined) return executeHelpCheck(state, actor, target, skill);
   // Kuyruk A6 (sürüm 35): bitişik dosta yardım = sarsarak uyandırma (Sleep, Hypnotic Pattern: "someone … takes an action
   // to shake it"); hasarla biten uyku sayaçları ve `shakeable` etkiler biter.
   if (target.side === actor.side && target.id !== actor.id && ruleVersion(state) >= 35) {
@@ -239,6 +242,24 @@ export function executeHelp(state: BattleState, actor: Combatant, targetId: stri
   const spec: Spec = { condition: helpMark(actor.side), owner: 'source', end: 'turnStart' };
   // GENEL96: etiketin sonu `genel96.ts` `HELP_LABEL` (yardım edenin kendisi yararlanmaz; Stunning Strike ayrı).
   return finish(state, [timedCondition(state, target.id, spec, actor.id, `${actor.name}: Yardım`)]);
+}
+
+/**
+ * Görev BECERI-SRD (144+; SRD 5.2.1 s. 182–183 Help "Assist an Ability Check"): yetkin olduğun beceri/aleti seç; 5 ft içindeki
+ * dost o beceri/aletle yapacağı bir sonraki kontrolde avantaj alır, senin sonraki turunun başına dek (`helpCheck.ts`). Eylem
+ * ekonomisi eski Yardım'la aynı. Kapsam `data/yardim-kontrol.json`; yapay zekâ kullanmaz.
+ */
+function executeHelpCheck(state: BattleState, actor: Combatant, target: Combatant, skill: string): CommandResult {
+  if (!beceriSrdOn(state)) return fail('Kontrole yardım bu kural sürümünde yok.');
+  if (!HELP_CHECK_KEYS.includes(skill as HelpKey)) return fail(`${helpKeyName(skill)}: savaşta yardım edilebilecek bir kontrol değil.`);
+  if (!proficientIn(actor, skill)) return fail(`${helpKeyName(skill)}: yardım için bu beceride/alette yetkin olmalısın.`);
+  if (target.id === actor.id || target.side !== actor.side) return fail('Kontrole yardım için 5 ft içinde bir dost seç.');
+  if (isIncapacitated(target.conditions)) return fail(`${target.name} şu an kontrol yapamaz.`);
+  if (state.map && (!actor.pos || !target.pos || !near5(state, actor, target))) return fail('Kontrole yardım için dost 5 ft içinde olmalı.');
+  const name = `${actor.name}: Yardım (${helpKeyName(skill)})`;
+  return finish(state, [{ type: 'effect_added', targetId: target.id, effect: { id: `${HELP_CHECK_PREFIX}${actor.id}:${skill}`, name, sourceId: actor.id,
+    // Yardım edenin sonraki tur başı (`untilSourceTurn`); yardım eden sırasını hiç oynamazsa (düştü, ayrıldı) en geç sonraki turun sonu.
+    helpCheck: skill, untilSourceTurn: true, until: (state.round ?? 1) + 1, icon: '🤝' } as ActiveEffect }]);
 }
 
 /**

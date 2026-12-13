@@ -79,7 +79,10 @@ export type MulticlassProblem =
   | { kind: 'seviye'; classId: string; level: number }
   | { kind: 'toplam'; total: number; max: number }
   | { kind: 'onKosul'; classId: string; abilities: Ability[]; any: boolean }
-  | { kind: 'ekBeceri'; classId: string; skill: Skill };
+  | { kind: 'ekBeceri'; classId: string; skill: Skill }
+  /** Görev BECERI-SRD (D13): ek sınıfın becerisi seçilmemiş ya da zaten yetkin olunan bir beceri (yerine başka seçilmeli). */
+  | { kind: 'ekBeceriEksik'; classId: string }
+  | { kind: 'ekBeceriCakisma'; classId: string; skill: Skill };
 
 const prereqProblem = (classId: string, scores: Scores): MulticlassProblem | null => {
   const a = multiclassInfo(classId)?.anaYetenek;
@@ -92,7 +95,8 @@ const prereqProblem = (classId: string, scores: Scores): MulticlassProblem | nul
  * aranmaz (SRD: ön koşul yeni sınıf alınırken; tek sınıflı karakterde hiç uygulanmaz). Sınıf listesindeki ek beceri
  * doğrulaması için `classSkills` (sınıfın beceri listesi; 'any' serbest) verilir.
  */
-export function multiclassProblems(sheet: ClassFields, scores: Scores, classSkills: (classId: string) => readonly Skill[] | 'any'): MulticlassProblem[] {
+export function multiclassProblems(sheet: ClassFields, scores: Scores, classSkills: (classId: string) => readonly Skill[] | 'any',
+  /** Görev BECERI-SRD (D13): karakterin kendi becerileri (sınıf, geçmiş, tür, feat; ek beceri hariç): ek beceri çakışması. */ ownSkills?: readonly Skill[]): MulticlassProblem[] {
   const list = classesOf(sheet);
   const out: MulticlassProblem[] = [];
   if (list.length > MAX_CLASSES) out.push({ kind: 'cok', max: MAX_CLASSES, count: list.length });
@@ -107,8 +111,13 @@ export function multiclassProblems(sheet: ClassFields, scores: Scores, classSkil
   if (list.length > 1) {
     for (const id of seen) { const p = prereqProblem(id, scores); if (p) out.push(p); }
     list.forEach((c, i) => {
-      if (!c.ekBeceri) return;
       const rule = multiclassInfo(c.classId)?.ek.beceri;
+      // Görev BECERI-SRD (D13; SRD 5.2.1 s. 25 "As a Multiclass Character"): ek sınıfın becerisi zorunlu ve yeni bir beceri olmalı.
+      if (!c.ekBeceri) { if (i > 0 && rule && ownSkills) out.push({ kind: 'ekBeceriEksik', classId: c.classId }); return; }
+      if (i > 0 && rule && ownSkills && (ownSkills.includes(c.ekBeceri) || list.some((o, j) => j > 0 && j < i && o.ekBeceri === c.ekBeceri))) {
+        out.push({ kind: 'ekBeceriCakisma', classId: c.classId, skill: c.ekBeceri });
+        return;
+      }
       const from = classSkills(c.classId);
       if (i === 0 || !rule || (rule.liste === 'sinif' && from !== 'any' && !from.includes(c.ekBeceri))) out.push({ kind: 'ekBeceri', classId: c.classId, skill: c.ekBeceri });
     });

@@ -1251,9 +1251,9 @@ Hedefle karşılıklı zar yarışı (d20 + beceri/yetenek); kazanırsan hedef i
 
 | Alan | Tip | Zorunlu | Varsayılan | Açıklama |
 |---|---|---|---|---|
-| `beceri` | metin | hayır | — | Senin becerin (Insight, Investigation…; yoksa `yetenek`). |
+| `beceri` | metin | hayır | — | Senin becerin: beceri kimliği (insight, investigation, sleightOfHand…; 144+ SRD adı "Insight" da olur), yoksa `yetenek`. |
 | `yetenek` | yetenek | hayır | `"int"` | Senin yeteneğin. |
-| `hedefBeceri` | metin | hayır | — | Hedefin becerisi (Deception…). |
+| `hedefBeceri` | metin | hayır | — | Hedefin becerisi (deception…). |
 | `hedefYetenek` | yetenek | hayır | `"cha"` | Hedefin yeteneği. |
 | `menzilFt` | tamsayı | hayır | `30` | Hedef menzili (ft). |
 | `sure` | süre | hayır | `"kalici"` | Süre: tur sayısı (1 tur = 6 sn), "kalici" (savaş boyu) ya da KANCA-122 (122+): "tur" (yalnız bu tur: sahibinin bu turunun sonunda biter; `isaret`, `zarEtkisi`), "hedefTurBasi" / "hedefTurSonu" (etkiyi taşıyanın bir sonraki turunun başına / sonuna dek; `durumUygula`, `zarEtkisi`, `isaret`, `iyilesmeYok`; 121 ve altı yalnız bu tur). |
@@ -1261,7 +1261,7 @@ Hedefle karşılıklı zar yarışı (d20 + beceri/yetenek); kazanırsan hedef i
 Örnek:
 
 ```json
-{"tur":"zarYarisi","tetik":"bonus","hedef":"dusman","beceri":"Insight","hedefBeceri":"Deception","menzilFt":30}
+{"tur":"zarYarisi","tetik":"bonus","hedef":"dusman","beceri":"insight","hedefBeceri":"deception","menzilFt":30}
 ```
 
 ## `zarHavuzu`

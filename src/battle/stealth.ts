@@ -40,6 +40,7 @@ import type { BattleEvent, BattleState, Combatant, Command } from './types';
 import { te99On } from './te99Surum';
 import { karar104On } from './karar104Surum';
 import { yakindaOn } from './yakindaSurum';
+import { registerPassivePerception } from './moduleHooks';
 
 /** SRD 5.2.1 Hide eyleminin zorluğu (data/stealth.json). */
 export const HIDE_DC: number = stealthJson.dc;
@@ -119,6 +120,9 @@ export function passivePerception(state: BattleState, watcher: Combatant, at: Of
   }
   return stealthJson.passivePerceptionBase + skillBonus(watcher, 'perception') - dark - distracted - light - soyDis;
 }
+
+// Görev BECERI-SRD (144+, D6): tuzak ve gizli nesne pasif Algısı aynı hesaptan (`moduleHooks.ts`; döngüsüz).
+registerPassivePerception((state, watcher, at) => passivePerception(state, watcher, at));
 
 export interface HideCheck {
   /** Burada gizlenilebilir mi; değilse neden (`reason`). */

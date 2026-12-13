@@ -14,6 +14,7 @@ import { visibleReactions, type DiscoveryStore, type PreviewSettings } from '../
 import { flySpeed } from '../../battle/flight';
 import type { DefenseKey } from '../reasons';
 import { walkBudgetHexes } from '../../battle/karar101Surum';
+import { HELP_CHECK_PREFIX, helpKeyName } from '../../battle/helpCheck';
 
 export interface TargetLine {
   id: string;
@@ -52,8 +53,20 @@ export interface MovePreview {
   mystery: boolean;
   /** Görev MB6b: binme/inme maliyeti (ft; hızın yarısı), kalan hareket, binek kontrollü olur mu, havadan düşme. */
   mount?: { kind: 'mount' | 'dismount'; costFt: number; leftFt: number; control?: 'kontrollu'; fell?: boolean };
+  /** Görev BECERI-SRD (144+): kontrole yardım: bu hamlenin kontrolü yardımla avantajlı (`adv`) ya da yardım verilen dost (`give`). */
+  help?: Array<{ kind: 'adv' } | { kind: 'give'; skill: string; targetId: string }>;
   /** Ham önizleme (testler). */
   raw: CommandPreview;
+}
+
+/** Görev BECERI-SRD: kuru çalıştırmada kontrole yardım: hamle sahibinin tükenen yardımı (avantaj) ya da verilen yardım. */
+export function helpNotes(events: BattleEvent[], actorId: string | undefined): NonNullable<MovePreview['help']> {
+  const out: NonNullable<MovePreview['help']> = [];
+  for (const e of events) {
+    if (e.type === 'effect_ended' && e.targetId === actorId && e.effectId.startsWith(HELP_CHECK_PREFIX) && e.reason === 'used' && !out.some((x) => x.kind === 'adv')) out.push({ kind: 'adv' });
+    if (e.type === 'effect_added' && e.effect.helpCheck) out.push({ kind: 'give', skill: helpKeyName(e.effect.helpCheck), targetId: e.targetId });
+  }
+  return out;
 }
 
 /** Görev MB6b: binme/inme satırı (motorun `mounted`/`dismounted` olayından; kural yok). */
@@ -157,6 +170,7 @@ export function movePreview(state: BattleState, cmd: Command, ctx: CommandContex
     opportunity: p.opportunity.map((o, i) => ({ ...o, ...(oa[i]?.at ? { at: oa[i]?.at } : {}) })),
     reactions: vis.shown, mystery: vis.hidden.length > 0 && set.hints,
     ...(mountLine(state, cmd, p) ? { mount: mountLine(state, cmd, p) } : {}),
+    ...(helpNotes(p.events, 'actorId' in cmd ? cmd.actorId : undefined).length ? { help: helpNotes(p.events, 'actorId' in cmd ? cmd.actorId : undefined) } : {}),
     raw: p,
   };
 }

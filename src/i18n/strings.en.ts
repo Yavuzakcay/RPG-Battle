@@ -23,6 +23,8 @@ export const en: Strings = {
     mcTotal: (total: number, max: number) => `Total level can be at most ${max} (${total}).`,
     mcPrereq: (cls: string, abilities: string[], any: boolean) => `Multiclass prerequisite: ${cls} needs ${abilities.join(any ? ' or ' : ' and ')} of at least 13.`,
     mcSkill: (cls: string, skill: string) => `${cls} multiclass skill is not allowed: ${skill}.`,
+    mcSkillMissing: (cls: string) => `${cls} multiclass skill is not chosen.`,
+    mcSkillTaken: (cls: string, skill: string) => `${cls} multiclass skill is already yours (${skill}): pick another skill.`,
     mcSpellClass: (cls: string, text: string) => `${cls}: ${text}`,
     mcSpellBind: (spell: string, cls: string) => `${spell} is not on the ${cls} list (spell's class).`,
   },
@@ -849,7 +851,7 @@ export const en: Strings = {
     backgroundBonusMissing: (bg: { tr: string; en: string }) => `Assign the ${bg.en} background's ability increases: +2 to one score and +1 to another, or +1 to all three (SRD).`,
     rolledArray: 'Assign the six rolled values once to each score.', rollNeeded: 'Roll for the scores (4d6).',
     pointBuyRange: 'Point buy scores must be 8–15.', pointBuyCost: (cost: number, max: number) => `Point buy ${cost} points: at most ${max}.`,
-    classSkills: (why: string) => `Class skills: ${why}`, otherSkillsMax: 'At most 3 skills from background and species.',
+    classSkills: (why: string) => `Class skills: ${why}`, otherSkillsMax: 'At most 3 skills from background and species.', speciesSkillMissing: (race: string, n: number) => `${race}: choose the ${n} species skill(s).`,
     skillBothSources: 'The same skill is picked from both class and background.',
     skillFromBackground: (name: string) => `${name} already comes from your background; pick another class skill.`, skillUnknown: 'Unknown skill.', speciesSkillList: (list: string) => `The species skill must be one of: ${list}.`,
     armorMissing: 'Pick an armor.', itemRequires: (item: string, ab: string, min: number, have: number) => `${item}: requires a base ${ab} of ${min} (now ${have}; boosts from items, spells and ongoing effects do not count); the item has no effect until it is met.`, attuneMax: (max: number, n: number) => `At most ${max} items that need attunement (${n} chosen).`,
@@ -864,6 +866,7 @@ export const en: Strings = {
     metamagicCount: (count: number, n: number) => `Metamagic: pick ${count} options (${n} chosen).`, metamagicUnknown: 'Metamagic: unknown option.',
     pactBlade: 'Pact of the Blade: pick a carried melee weapon as the pact weapon.',
     expertiseMax: (max: number, n: number) => `Expertise in at most ${max} skills (${n} chosen).`,
+    expertiseMissing: (max: number, n: number) => `Expertise: choose ${max} skills (${n} chosen).`, expertiseDup: 'Expertise is given to the same skill twice.',
     expertiseList: (n: number, list: string) => `Expertise: ${n} picks only from these skills: ${list}.`,
     masteryPrefix: (why: string) => `Weapon mastery: ${why}`, handPrefix: (why: string) => `Off hand: ${why}`,
     skilledCount: (need: number, n: number) => `Skilled: pick ${need} skills (${n} chosen).`, skilledDup: 'Skilled: the same skill is picked twice.',
@@ -1537,7 +1540,7 @@ export const en: Strings = {
     why: whyTable('en'),
     label: {
       move: 'Move', walk: 'Walk', dash: 'Dash', disengage: 'Disengage', back: '‹ Back', jump: 'Jump', attack: 'Attack', spell: 'Spell',
-      hide: 'Hide', shove: 'Shove', dodge: 'Dodge', help: 'Help', stabilize: 'Stabilize', distract: 'Distract', item: (name: string, n: number) => `${name} (${n})`, search: 'Search', object: 'Object', throwObject: 'Throw object', stand: 'Stand up', escapeGrapple: 'Try to escape', dropProne: 'Drop prone', releaseGrapple: (name: string) => `Release grapple: ${name}`, shieldOff: 'Doff shield', shieldOn: 'Don shield',
+      hide: 'Hide', shove: 'Shove', dodge: 'Dodge', help: 'Help', helpCheck: (skill: string) => `Help: ${skill} check`, stabilize: 'Stabilize', distract: 'Distract', item: (name: string, n: number) => `${name} (${n})`, search: 'Search', object: 'Object', throwObject: 'Throw object', stand: 'Stand up', escapeGrapple: 'Try to escape', dropProne: 'Drop prone', releaseGrapple: (name: string) => `Release grapple: ${name}`, shieldOff: 'Doff shield', shieldOn: 'Don shield',
       escape: 'Climb out', escapeSpell: 'Break free', extinguish: 'Put out the fire (Prone)', pull: 'Pull', surge: 'Action Surge', haste: 'Haste action', steer: 'Move summon', wind: 'Second Wind', mark: 'Mark', weapon: 'Weapon', repeat: 'Continue spell', moveHex: 'Move by spell', commandSummons: 'Command creatures', famStrike: 'Familiar strikes', superiorDefense: 'Superior Defense', brutalPick: 'Brutal Strike', brutalName: { forceful: 'Forceful', hamstring: 'Hamstring', staggering: 'Staggering', sundering: 'Sundering' } as Record<string, string>, water: { whirlpool: 'Whirlpool', flood: 'Flood', part: 'Part Water', box: 'Box (10 ft, solid)', cage: 'Cage (20 ft, bars)' } as Record<string, string>, steed: { 'fell-glare': 'Fell Glare', 'fey-step': 'Fey Step', 'healing-touch': 'Healing Touch' } as Record<string, string>, iswap: 'Swap turn order', shift: (ft: number) => `Free shift (${ft} ft)`, famOrder: 'Order familiar to attack', gaze: 'Gaze of Two Minds', sphereRoll: 'Roll the sphere', sphereCarry: 'Pick up sphere', sphereDrop: 'Put down sphere', end: 'End turn',
       rage: 'Rage', rageExtend: 'Keep raging', reckless: 'Reckless Attack', offhand: 'Off hand', offhandNick: 'Off hand',
       // SD2: every feature that can appear in the menu has a short plain name here (same keys as TR).
@@ -1643,6 +1646,7 @@ export const en: Strings = {
     origin: { label: 'Point of origin', self: 'Yourself' },
     preview: {
       mount: (ft: number, left: number): string => `Mounting: half your speed (${ft} ft); ${left} ft of movement left`, dismount: (ft: number, left: number): string => `Dismounting: half your speed (${ft} ft); ${left} ft of movement left`, mountFall: 'You can\'t fly: dismounting from an airborne mount, you fall', mountMode: (mode: string): string => `The mount becomes ${mode}`,
+      helpAdv: 'Help: advantage', helpGive: (skill: string, who: string): string => `Help: ${who} has advantage on the next ${skill} check`,
       hit: (p: string): string => `Hit ${p}`, crit: (p: string): string => `crit ${p}`, dmg: (r: string): string => `damage ${r}`, heal: (r: string): string => `healing ${r}`,
       save: (ab: string, dc: number, p: string): string => `${ab.toUpperCase()} save DC ${dc} · success ${p}`, kill: (p: string): string => `drop ${p}`,
       friendly: (name: string, n: number): string => `Ally: ${name} takes ${n} damage`, self: (n: number): string => `Self ${n} damage`,
@@ -1718,6 +1722,8 @@ export const en: Strings = {
     sade5: { climb: (dc: number): string => `▲ Climb (DC ${dc})`, flyUp: '▲ Fly up 5 ft', highJump: 'High jump',
       menuBattle: 'Battle', menuView: 'Display', menuGm: 'Game Master tools', menuSave: 'Save' },
     k71: { climbStart: (dc: number, k: number): string => `▲ Climb 5 ft (Dexterity DC ${dc}, ×${k})`, climbUp: (k: number): string => `▲ Climb 5 ft (×${k})`, climbDown: (k: number): string => `▼ Climb down 5 ft (×${k})`,
+      // Görev BECERI-SRD (144+): Strength (Athletics), proficiency applies.
+      confirmAth: (dc: number, k: number, top: number, bonus: number): string => `Start climbing: Strength (Athletics) check DC ${dc} (bonus ${bonus >= 0 ? '+' : ''}${bonus}). On a failure you don't fall, but ${k} hexes of movement are lost. Wall top ${top} ft; you can't stop on top, only cross over to the other side.`,
       confirm: (dc: number, k: number, top: number): string => `Start climbing: Dexterity check DC ${dc} (no proficiency). On a failure you don't fall, but ${k} hexes of movement are lost. Wall top ${top} ft; you can't stop on top, only cross over to the other side.` },
     start: 'Start battle',
     explore: { go: 'Keep exploring', hint: 'Exploring: tap a token to pick, walk; reaching the entry hex returns to the Adventure.' },

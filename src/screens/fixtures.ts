@@ -19,6 +19,8 @@ export function demoCharacters(): SavedCharacter[] {
         ...MIRA, lineageId: 'high-elf', subclassId: 'evoker', baseScores: { str: 8, dex: 14, con: 13, int: 15, wis: 12, cha: 10 },
         spellNames: (MIRA.spellNames ?? []).filter((n) => n !== 'Cure Wounds'),
         skills: ['arcana', 'investigation', 'history', 'insight', 'perception'],
+        // Görev BECERI-SRD (D12): Wizard 2 Scholar uzmanlığı zorunlu (listeden; eksik uzmanlık artık sorun).
+        expertise: ['arcana'],
       },
     },
     {

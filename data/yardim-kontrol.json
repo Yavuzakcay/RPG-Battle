@@ -1,0 +1,5 @@
+{
+  "aciklama": "Görev BECERI-SRD (kural sürümü 144; SRD 5.2.1 s. 182–183 Help \"Assist an Ability Check\"): kontrole yardımla seçilebilen beceri/aletler. Yalnız savaşta gerçekten atılan kontrollerin kullandıkları (tırmanma, yakalamadan/Restrained'dan kaçış, etki ve batak kaçışı, dostu kurtarma, stabilize/ilk yardım, kilit açma). Sosyal, bilgi ve keşif kontrolleri Serüven'de.",
+  "anahtarlar": ["athletics", "acrobatics", "medicine", "investigation", "thieves-tools"],
+  "menzilFt": 5
+}

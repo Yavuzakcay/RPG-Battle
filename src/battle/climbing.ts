@@ -6,7 +6,7 @@
  * - **Yüzey:** bitişik, geçilmez, tepesi bilinen (`obstacleTopFt` sonlu) ve tırmanılabilir engel (`data/dikey.json` `tirmanma`:
  *   sınıf kaba DC 10 / duvar DC 12 / pürüzsüz DC 15, çarpan 2/2/3; `tirmanilmaz` listesi). Tavana tutunma yok.
  * - **Zar:** tırmanışa başlarken (yerden ilk yükseliş) bir kez Çeviklik kontrolü: d20 + DEX değiştiricisi (beceri yetkinliği yok;
- *   Akrobasi değil). Tutmazsa düşme yok; yerinde kalır, o tırmanış adımının (5 ft) hareketi (çarpan altıgen) yanar.
+ *   Akrobasi değil). Görev BECERI-SRD (144+): Strength (Athletics) kontrolü, yetkinlik uygulanır (`climbCheckEvent`). Tutmazsa düşme yok; yerinde kalır, o tırmanış adımının (5 ft) hareketi (çarpan altıgen) yanar.
  * - **Maliyet:** 5 ft dikey ya da duvarda bir altıgen = çarpan altıgen. Duvar tepesine (engel tepesi) dek; tepede DURULMAZ
  *   (K5): yalnız üstünden öte yana geçilir (`movement.ts`), sonra inilir.
  * Saf; zar `rng` ile (zar defteri ve replay aynen).
@@ -28,9 +28,12 @@ import { checkBase, ruleVersion } from './ruleVersion';
 import { spells } from '../data';
 import { dikeyOf } from './vertical';
 import { heightDelta, heightMoveRule, isCliff, katmanOn, levelFeet } from './heights';
-import type { BattleEvent, BattleState, Combatant } from './types';
+import type { ActiveEffect, BattleEvent, BattleState, Combatant } from './types';
+import { helpBase, helpFor, helpUsed } from './helpCheck';
 import type { TerrainType } from '../map/terrain';
 import { binekMb3On } from './binekSurum';
+import { beceriSrdOn } from './beceriSrdSurum';
+import { checkMode, skillBonus, SKILLS } from '../rules/skills';
 
 /** Kuyruk K71b: herkes için tırmanmanın kural sürümü. */
 export const CLIMB_VERSION = 57;
@@ -73,11 +76,13 @@ export function cliffClass(state: BattleState, to: Offset): { sinif: string; dc:
  * yok, ilk 5 ft'in hareketi (çarpan altıgen, kalan hareketle sınırlı) yanar. `what`: günlük metninin başı.
  */
 export function climbAttempt(state: BattleState, actor: Combatant, cls: { dc: number; carpan: number; tr: string }, what: string, left: number, rng: Rng):
-  { ok: boolean; event: Extract<BattleEvent, { type: 'map_effect' }> } {
-  const check = climbCheckEvent(state, actor, cls.dc, `${what} (${cls.tr}, DC ${cls.dc})`, rng);
-  if (check.roll?.success) return { ok: true, event: check };
+  { ok: boolean; event: Extract<BattleEvent, { type: 'map_effect' }>; /** Görev BECERI-SRD (144+): kullanılan kontrole yardım biter. */ extra: BattleEvent[] } {
+  const help = helpFor(state, actor, 'athletics');
+  const check = climbCheckEvent(state, actor, cls.dc, `${what} (${cls.tr}, DC ${cls.dc})`, rng, help);
+  const extra = helpUsed(actor, help);
+  if (check.roll?.success) return { ok: true, event: check, extra };
   const burn = Math.min(left, cls.carpan);
-  return { ok: false, event: { ...check, text: `${check.text}: tutunamadı (yerinde kaldı, ${burn} altıgen hareket yandı)`, burnMove: burn } };
+  return { ok: false, event: { ...check, text: `${check.text}: tutunamadı (yerinde kaldı, ${burn} altıgen hareket yandı)`, burnMove: burn }, extra };
 }
 
 const same = (a: Offset, b: Offset): boolean => a.col === b.col && a.row === b.row;
@@ -148,11 +153,35 @@ export function holdSurface(state: BattleState, c: Combatant, at: Offset | null 
   return ok.sort((a, b) => a.carpan - b.carpan || a.dc - b.dc)[0] ?? null;
 }
 
-/** Tırmanma kontrolünün başarı olasılığı (d20 + DEX ≥ DC; avantaj sayılmaz). */
-export const climbOdds = (c: Combatant, dc: number): number => Math.max(0, Math.min(1, (21 - dc + c.modifiers.dex) / 20));
+/**
+ * Tırmanma kontrolünün başarı olasılığı. 143 ve altı (ya da durumsuz çağrı): d20 + DEX ≥ DC, avantaj sayılmaz. Görev BECERI-SRD
+ * (144+): d20 + Athletics bonusu ≥ DC, kontrolün kipiyle (avantaj 1 − (1 − p)², dezavantaj p²; Rage, Remarkable Athlete,
+ * Poisoned…).
+ */
+export function climbOdds(c: Combatant, dc: number, state?: BattleState): number {
+  const p1 = (bonus: number): number => Math.max(0, Math.min(1, (21 - dc + bonus) / 20));
+  if (!state || !beceriSrdOn(state)) return p1(c.modifiers.dex);
+  const p = p1(skillBonus(c, 'athletics'));
+  const mode = checkMode(c, 'athletics', checkBase(state, c, 'normal', 'athletics'));
+  return mode === 'advantage' ? 1 - (1 - p) ** 2 : mode === 'disadvantage' ? p * p : p;
+}
 
-/** Çeviklik kontrolü (yetkinliksiz): `map_effect` (kural `climb`), zar olayda. */
-export function climbCheckEvent(state: BattleState, c: Combatant, dc: number, what: string, rng: Rng): Extract<BattleEvent, { type: 'map_effect' }> {
+/**
+ * Tırmanma kontrolü: `map_effect` (kural `climb`), zar olayda. 143 ve altı yetkinliksiz Çeviklik kontrolü; Görev BECERI-SRD (144+)
+ * Strength (Athletics) kontrolü, ortak beceri yolu (`maprules.ts` `checkEffect` ile aynı: yetkinlik/uzmanlık, Jack of All Trades,
+ * Rage/Remarkable Athlete avantajı, Poisoned/Frightened, Reliable Talent, Guidance, Exhaustion).
+ */
+export function climbCheckEvent(state: BattleState, c: Combatant, dc: number, what: string, rng: Rng, help?: ActiveEffect): Extract<BattleEvent, { type: 'map_effect' }> {
+  if (beceriSrdOn(state)) {
+    // Kontrole yardım (Help, 144+): avantaj; tüketen olay çağıranda (`helpUsed`).
+    const mode = checkMode(c, 'athletics', checkBase(state, c, helpBase(help), 'athletics'));
+    const bonus = skillBonus(c, 'athletics');
+    const d = rollD20(mode, rollTag(rng, { by: c.id, kind: 'check', bonus }));
+    const r = finishCheck(c, 'athletics', d.kept, bonus, dc, mode, rng);
+    return { type: 'map_effect', rule: 'climb', targetId: c.id, text: what,
+      roll: { label: SKILLS.athletics.name, dc, d20: d.rolls, natural: d.kept, total: r.total, success: r.total >= dc, mode },
+      ...(r.extra.length ? { bonusDice: r.extra } : {}) };
+  }
   const ab = 'dex';
   const adv = !!c.effects?.some((e) => e.checkAdv?.includes(ab));
   const dis = !!c.effects?.some((e) => e.checkDis?.includes(ab));
@@ -194,8 +223,8 @@ export function dexClimbMove(state: BattleState, actor: Combatant, from: number,
   const events: BattleEvent[] = [];
   if (from <= 0 && to > 0) {
     const r = climbAttempt(state, actor, { dc: s.dc, carpan: s.carpan, tr: CLIMB_CLASSES[s.sinif]?.tr ?? s.sinif }, `${actor.name} tırmanmaya başlıyor`, left, rng);
-    if (!r.ok) return finish(state, [r.event]);
-    events.push(r.event);
+    if (!r.ok) return finish(state, [r.event, ...r.extra]);
+    events.push(r.event, ...r.extra);
   }
   events.push({ type: 'altitude_changed', targetId: actor.id, altitudeFt: to, label: to > from ? 'Tırmanma' : 'İniş (tırmanarak)', cost, byId: actor.id, gentle: false, ...(to > 0 ? { climb: true as const } : {}) });
   return finish(state, events);

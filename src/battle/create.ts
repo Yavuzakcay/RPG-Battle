@@ -1,4 +1,5 @@
 /** Karakter formundan ve canavar şablonundan savaşçı oluşturma, savaşı başlatma. */
+import { BECERI_SRD_VERSION } from './beceriSrdSurum';
 import { hexV2On } from './hexV2Surum';
 import ayakIzi from '../../data/ayak-izi.json';
 import { HEX_FEET_DEFAULT, dataFt } from '../rules/hexScale';
@@ -478,6 +479,8 @@ function combatantFromSheetBase(
     // Görev WS92: eşyalardan gelen kurtarma eki (Wild Shape biçiminde eşya kaynaşır: biçimde düşülür).
     ...(d.itemSaveBonus ? { itemSaveBonus: d.itemSaveBonus } : {}),
     skills: d.skills,
+    // Görev BECERI-SRD (144+): alt soy ekiyle `skills`'e girmiş yetkinsiz beceriler (143 ve altı savaşta `startBattle` siler).
+    ...(d.soySkills?.length ? { nonProfSkills: d.soySkills } : {}),
     // Görev TE99: alet yetkinliği (sınıf ve geçmiş verisinden; Thieves' Tools kilit açma).
     ...((): Partial<Combatant> => { const t = [...new Set([...(multi ? mcImpl().tools(sheet) : cls.tools ?? []), ...(backgroundById(sheet.backgroundId)?.toolId ? [backgroundById(sheet.backgroundId)!.toolId!] : [])])]; return t.length ? { toolProfs: t } : {}; })(),
     ...(d.jack ? { jack: d.jack } : {}),
@@ -1039,6 +1042,8 @@ export function startBattle(
   if (rules >= SINIF97_VERSION) participants = participants.map((p) => ({ ...p, sinif97: true }));
   // KAPSAM103 (103+): durum görmeyen sınıf yardımcıları (Empowered Evocation, Gift of the Depths) için savaşçı işareti.
   if (rules >= KAPSAM103_VERSION) participants = participants.map((p) => ({ ...p, k103: true }));
+  // Görev BECERI-SRD: 143 ve altı savaşta yetkinsiz beceri listesi taşınmaz (Reliable Talent eski kuralla).
+  if (rules < BECERI_SRD_VERSION) participants = participants.map((p) => (p.nonProfSkills ? (({ nonProfSkills: _n, ...rest }) => rest)(p) : p));
   // Görev KATALOG-F0: 106 ve altı savaşta yarı can fazı bloğu taşınmaz (eski kurallar aynen).
   if (rules < FAZ2_VERSION) participants = participants.map((p) => (p.faz2 ? (({ faz2: _f, ...rest }) => rest)(p) : p));
   // Görev BOSS-ATOLYESI: 123 ve altı savaşta fazlar ve iki savunma taşınmaz (eski kurallar aynen).

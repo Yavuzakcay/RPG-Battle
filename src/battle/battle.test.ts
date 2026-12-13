@@ -118,7 +118,8 @@ describe('saldırı', () => {
 
 describe('konum değiştirme', () => {
   it('yukarı çıkmak zar kontrolü ister: başarılı', () => {
-    const s = advanceTo(setup(), 'A'); // climbMod 2, DC 12
+    // Görev BECERI-SRD (D2, kural sürümü 144): haritasız yükselme Strength (Athletics); eskiden `climbMod` 2. DC 12.
+    const s = advanceTo(setup('Düz', { A: { skills: { athletics: 2 } } }), 'A');
     const r = execute(s, { type: 'change_height', actorId: 'A', toHeight: 1 }, P1, scripted([20, 10]));
     if (!r.ok) throw new Error(r.error);
     expect(r.state.combatants.A?.height).toBe(1);

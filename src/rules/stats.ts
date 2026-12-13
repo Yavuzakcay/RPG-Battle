@@ -162,6 +162,8 @@ export interface DerivedStats {
   saveProficiencies: Ability[];
   /** Yetkin olunan becerilerin bonusları; listede olmayanın bonusu ability modifier'ıdır. */
   skills: Partial<Record<Skill, number>>;
+  /** Görev BECERI-SRD: `skills`'te olup yetkin olunmayan beceriler (alt soy beceri eki; Reliable Talent ve kontrole yardım bunlara işlemez). */
+  soySkills?: Skill[];
   spellSaveDc: number | null;
   spellAttack: number | null;
   /** 1.–9. seviye büyü slotları (9 elemanlı). */
@@ -401,13 +403,20 @@ function subclassExpertise(sheet: CharacterSheet, skills: Skill[]): Skill[] {
   return extra.length ? [...own, ...new Set(extra)] : own;
 }
 
+/**
+ * Görev BECERI-SRD (D12): yetkin olunan bütün beceriler: kendi listesi (sınıf, geçmiş, tür, feat) + alt sınıfın ve çoklu sınıfın
+ * becerileri. Uzmanlık bunlardan herhangi birine verilebilir (SRD 5.2.1 Expertise: "skill proficiencies").
+ */
+export const proficientSkills = (sheet: Pick<CharacterSheet, 'skills' | 'classId' | 'level' | 'subclassId' | 'classes'>): Skill[] => subclassSkills(sheet as CharacterSheet);
+
 /** Beceri listeleri geçerli mi: bilinen adlar, tekrar yok, uzmanlık yalnızca yetkin olunanlarda. */
 function checkSkills(sheet: CharacterSheet): void {
   const skills = sheet.skills ?? [];
   const expertise = sheet.expertise ?? [];
   for (const s of [...skills, ...expertise]) if (!isSkill(s)) throw new Error(`Bilinmeyen beceri: "${s}"`);
   if (new Set(skills).size !== skills.length) throw new Error('Beceri yetkinliği iki kez yazılmış.');
-  const bad = expertise.filter((s) => !skills.includes(s));
+  const prof = subclassSkills(sheet);
+  const bad = expertise.filter((s) => !prof.includes(s));
   if (bad.length > 0) throw new Error(`Uzmanlık yalnızca yetkin olunan beceride olur: ${bad.join(', ')}`);
 }
 
@@ -554,6 +563,7 @@ export function deriveStats(sheet: CharacterSheet): DerivedStats {
     ...(saveBonus ? { itemSaveBonus: saveBonus } : {}),
     saveProficiencies: [...cls.saves, ...kitSaves.filter((a) => !cls.saves.includes(a))],
     skills: withSoySkills(((sk) => skillTable(modifiers, prof, sk, subclassExpertise(sheet, sk)))(subclassSkills(sheet)), modifiers, jack, soyEtki?.beceri),
+    ...((): Partial<DerivedStats> => { const own = subclassSkills(sheet); const extra = (Object.keys(soyEtki?.beceri ?? {}) as Skill[]).filter((k) => !own.includes(k)); return extra.length ? { soySkills: extra } : {}; })(),
     spellSaveDc: castCls?.casting ? 8 + prof + castMod : null,
     spellAttack: castCls?.casting ? prof + castMod : null,
     spellSlots: casting ? casting.slots : spellSlotsFor(cls.id, level),

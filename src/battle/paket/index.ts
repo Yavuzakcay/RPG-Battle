@@ -8,7 +8,10 @@
 import { gap64 } from '../adjacency';
 import { adjacentFt, ftToHex, hexToFt } from '../../rules/hexScale';
 import { damageProfile as profileOf, fail, finish, type CommandResult } from '../common';
-import { saveDice } from '../effectDice';
+import { finishCheck, saveDice } from '../effectDice';
+import { beceriSrdOn } from '../beceriSrdSurum';
+import { skillCheckMode, skillKeyOf } from '../helpCheck';
+import { skillBonus } from '../../rules/skills';
 import { BEACON_K70_VERSION, beaconMax } from '../healMax';
 import { saveMode } from '../durations';
 import { damageEffects } from '../damage-effects';
@@ -42,7 +45,7 @@ import { askReaction } from '../../rules/reactionChoice';
 import { adjustDamage } from '../../rules/damage';
 import { isIncapacitated } from '../../rules/conditions';
 import { abilityModifier, type Ability } from '../../rules/abilities';
-import { rollDice, rollDie, rollTag, type Rng } from '../../rules/dice';
+import { rollD20, rollDice, rollDie, rollTag, type Rng } from '../../rules/dice';
 import { distance, isInside, type Offset } from '../../rules/hex';
 import { getMonster, items as allItems, type Monster, type MonsterAttack } from '../../data';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant, Command, ExtraDamage, SummonInfo, UsableFeature } from '../types';
@@ -588,8 +591,19 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
       if (!t) return 'Bir düşman seç.';
       const modOf = (x: Combatant, key: string | undefined) => (key && (x.skills as Record<string, number>)[key] !== undefined ? (x.skills as Record<string, number>)[key] as number
         : (x.modifiers as Record<string, number>)[key ?? 'wis'] ?? 0);
-      const mine = rollDie(20, rollTag(rng, { kind: 'check', by: a.id })) + modOf(a, val<string>(p, 'beceri') ?? val<string>(p, 'yetenek'));
-      const theirs = rollDie(20, rollTag(rng, { kind: 'check', by: t.id })) + modOf(t, val<string>(p, 'hedefBeceri') ?? val<string>(p, 'hedefYetenek'));
+      // Görev BECERI-SRD (144+, D8): beceri anahtarı kimliğe normalleşir ("Insight" → insight), ortak kontrol yolu (skillBonus:
+      // Jack/Primal Knowledge/beceri eki; kip: Poisoned/Frightened/Rage; eklenti zarları); beceri yoksa yetenek değiştiricisi.
+      const side = (x: Combatant, sk: string | undefined, ab: string | undefined): number => {
+        const skill = skillKeyOf(sk);
+        if (!skill) return rollDie(20, rollTag(rng, { kind: 'check', by: x.id })) + ((x.modifiers as Record<string, number>)[(ab ?? sk ?? 'wis').toLowerCase()] ?? 0);
+        const bonus = skillBonus(x, skill);
+        const mode = skillCheckMode(state, x, skill);
+        const d = rollD20(mode, rollTag(rng, { kind: 'check', by: x.id, bonus }));
+        return finishCheck(x, skill, d.kept, bonus, null, mode, rng).total;
+      };
+      const srd = beceriSrdOn(state);
+      const mine = srd ? side(a, val<string>(p, 'beceri'), val<string>(p, 'yetenek')) : rollDie(20, rollTag(rng, { kind: 'check', by: a.id })) + modOf(a, val<string>(p, 'beceri') ?? val<string>(p, 'yetenek'));
+      const theirs = srd ? side(t, val<string>(p, 'hedefBeceri'), val<string>(p, 'hedefYetenek')) : rollDie(20, rollTag(rng, { kind: 'check', by: t.id })) + modOf(t, val<string>(p, 'hedefBeceri') ?? val<string>(p, 'hedefYetenek'));
       out.push({ type: 'map_note', text: `${name}: ${a.name} ${mine} – ${t.name} ${theirs}` });
       if (mine > theirs) out.push({ type: 'effect_added', targetId: t.id, effect: { id: `pk-yaris:${a.id}`, name, sourceId: a.id, sneakFor: a.id, icon: '🔍', ...untilOf(state, p) } as ActiveEffect });
       return out;

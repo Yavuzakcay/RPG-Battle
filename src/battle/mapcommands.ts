@@ -8,6 +8,8 @@ import { checkBase, ruleVersion } from './ruleVersion';
 import { rollD20, rollTag, type Rng } from '../rules/dice';
 import { checkMode, skillBonus } from '../rules/skills';
 import { finishCheck } from './effectDice';
+import { beceriSrdOn } from './beceriSrdSurum';
+import { helpBase, helpFor, helpUsed } from './helpCheck';
 import { resolveAttack } from '../rules/attack';
 import { distance, sameHex, type Offset } from '../rules/hex';
 import { fail, type CommandResult } from './common';
@@ -54,9 +56,15 @@ export function executeEscape(state: BattleState, actor: Combatant, rng: Rng): C
   if (held?.escapeCheck) {
     const dc = held.escapeCheck.dc;
     // Kuyruk A6: Phantasmal Force'ta Study eylemi INT (Investigation).
-    const skill = held.escapeCheck.skill ?? 'athletics';
+    // Görev BECERI-SRD (144+, D4): canavar yakalaması + Restrained (Roper, Rug of Smothering…) SRD'deki gibi Athletics ya da
+    // Acrobatics, iyisi (`escapeCheck.skills`; 143 ve altı yalnız Athletics).
+    const pickBest = beceriSrdOn(state) && !held.escapeCheck.skill && held.escapeCheck.skills?.length;
+    const skill = pickBest ? (held.escapeCheck.skills as Array<'athletics' | 'acrobatics'>).reduce((a, b) => (skillBonus(actor, b) > skillBonus(actor, a) ? b : a))
+      : held.escapeCheck.skill ?? 'athletics';
     const bonus = skillBonus(actor, skill);
-    const mode0 = checkMode(actor, skill, checkBase(state, actor, 'normal', skill));
+    // Kontrole yardım (Help, 144+): avantaj; kontrolle biter.
+    const help = helpFor(state, actor, skill);
+    const mode0 = checkMode(actor, skill, checkBase(state, actor, helpBase(help), skill));
     // KANCA-122 B3 (Dalgıç Basınca Alışkın): Restrained kurtulmasında avantaj (avantaj ile dezavantaj birbirini götürür).
     const adv = skill !== 'investigation' && !!actor.effects?.some((e) => e.escapeAdv);
     const mode = !adv ? mode0 : mode0 === 'disadvantage' ? 'normal' : 'advantage';
@@ -66,17 +74,20 @@ export function executeEscape(state: BattleState, actor: Combatant, rng: Rng): C
     const cw = cuttingWordsCheck(state, actor, total0, dc, held.name, rng);
     const total = cw.total;
     const success = total >= dc;
-    const events: BattleEvent[] = [...cw.events, { type: 'grapple_escape', actorId: actor.id, skill, d20: d.rolls, total, dc, success, ...(extra.length ? { bonusDice: extra } : {}) }];
+    const events: BattleEvent[] = [...cw.events, { type: 'grapple_escape', actorId: actor.id, skill, d20: d.rolls, total, dc, success, ...(extra.length ? { bonusDice: extra } : {}) }, ...helpUsed(actor, help)];
     if (success) events.push({ type: 'effect_ended', targetId: actor.id, effectId: held.id, name: held.name, reason: 'save' });
     return { ok: true, state: applyEvents(state, events), events };
   }
   const bog = ruleOf(state, 'bog');
   if (!bog || !stuckInBog(state, actor)) return fail('Batağa saplanmış değil.');
   const esc = ruleObject(bog, 'escape');
-  const ev = checkEffect(actor, 'bog', 'bataktan çıkmaya çalışıyor', ruleSkill(esc.skill), ruleNumber(esc, 'dc'), rng, state);
+  const bogSkill = ruleSkill(esc.skill);
+  const help = helpFor(state, actor, bogSkill);
+  const ev = checkEffect(actor, 'bog', 'bataktan çıkmaya çalışıyor', bogSkill, ruleNumber(esc, 'dc'), rng, state, help);
   const problem = freed(state, ev, actor);
   if (problem) return fail(problem);
-  return { ok: true, state: applyEvents(state, [ev]), events: [ev] };
+  const events: BattleEvent[] = [ev, ...helpUsed(actor, help)];
+  return { ok: true, state: applyEvents(state, events), events };
 }
 
 export function executePull(state: BattleState, actor: Combatant, targetId: string, rng: Rng): CommandResult {
@@ -87,12 +98,14 @@ export function executePull(state: BattleState, actor: Combatant, targetId: stri
   if (!stuckInBog(state, target)) return fail(`${target.name} batağa saplanmış değil.`);
   if (!actor.pos || !target.pos || distance(actor.pos, target.pos) !== adjacentHexes(state)) return fail('Çekmek için bitişik olmalı.');
   const pull = ruleObject(bog, 'allyPull');
-  const ev = checkEffect(actor, 'bog', `${target.name} adlı müttefiği çekiyor`, ruleSkill(pull.skill), ruleNumber(pull, 'dc'), rng, state);
+  const pullSkill = ruleSkill(pull.skill);
+  const help = helpFor(state, actor, pullSkill);
+  const ev = checkEffect(actor, 'bog', `${target.name} adlı müttefiği çekiyor`, pullSkill, ruleNumber(pull, 'dc'), rng, state, help);
   // Zar çekenin; sonuç (yer değiştirme, sayaç) çekilene uygulanır.
   const onTarget: Extract<BattleEvent, { type: 'map_effect' }> = { ...ev, targetId: target.id, text: `${actor.name} tarafından çekiliyor` };
   const problem = freed(state, onTarget, target, actor.pos);
   if (problem) return fail(problem);
-  const events: BattleEvent[] = [onTarget];
+  const events: BattleEvent[] = [onTarget, ...helpUsed(actor, help)];
   return { ok: true, state: applyEvents(state, events), events };
 }
 
@@ -155,11 +168,12 @@ export function allyEscapeEvents(state: BattleState, actor: Combatant, target: C
   if (held.attachAuto) return [{ type: 'effect_ended', targetId: target.id, effectId: held.id, name: held.name, reason: 'save' }];
   const dc = held.escapeCheck.dc;
   const bonus = skillBonus(actor, 'athletics');
-  const mode = checkMode(actor, 'athletics', checkBase(state, actor, 'normal', 'athletics'));
+  const help = helpFor(state, actor, 'athletics');
+  const mode = checkMode(actor, 'athletics', checkBase(state, actor, helpBase(help), 'athletics'));
   const d = rollD20(mode, rollTag(rng, { kind: 'check', by: actor.id, bonus }));
   const { total, extra } = finishCheck(actor, 'athletics', d.kept, bonus, dc, mode, rng);
   const success = total >= dc;
-  const events: BattleEvent[] = [{ type: 'grapple_escape', actorId: actor.id, skill: 'athletics', d20: d.rolls, total, dc, success, ...(extra.length ? { bonusDice: extra } : {}) }];
+  const events: BattleEvent[] = [{ type: 'grapple_escape', actorId: actor.id, skill: 'athletics', d20: d.rolls, total, dc, success, ...(extra.length ? { bonusDice: extra } : {}) }, ...helpUsed(actor, help)];
   if (success) events.push({ type: 'effect_ended', targetId: target.id, effectId: held.id, name: held.name, reason: 'save' });
   return events;
 }

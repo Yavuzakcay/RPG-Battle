@@ -20,7 +20,7 @@ import { offHandAttackOption, weaponAttackOption } from '../battle/weapons';
 import { ABILITIES, abilityModifier, type Ability } from '../rules/abilities';
 import {
   POINT_BUY_BUDGET, STANDARD_ARRAY, alternativeCantrips, tomeCantrips, assignScore, resetScores, suggestScores, rollAbilityScores, rolledScores, backgroundPattern, canRaiseBonus, characterIssues, discoveryCap, discoveredSpells, secretsOpen, pointBuyCost, spellCounts, usesStandardArray, spellLimits, spellOptions, suggestedScores,
-  classScoped, featSkillCount, normalizeFeatSkills, otherSkillsOf, savableCharacter, switchClass, withSkills, type BuilderStep, type SavedCharacter,
+  classScoped, classSkillRule, classSkillTotal, expertiseKit, featSkillCount, normalizeFeatSkills, otherSkillsOf, savableCharacter, switchClass, withSkills, type BuilderStep, type SavedCharacter,
 } from '../rules/builder';
 import { averageDamage } from '../rules/crEstimate';
 import { I } from '../rules/issueText';
@@ -28,7 +28,7 @@ import { SKILLS, SKILL_IDS, type Skill } from '../rules/skills';
 import { classSpellList, type ClassSpell } from '../rules/spellList';
 import { carryLoad, type CarryLoad, type CarryRule } from '../rules/carry';
 import { storedCarryRule } from '../ui/carrySetting';
-import { MAX_ATTUNED, armorProficient, deriveStats, finalScores, type CharacterSheet, type DerivedStats } from '../rules/stats';
+import { MAX_ATTUNED, armorProficient, deriveStats, finalScores, proficientSkills, type CharacterSheet, type DerivedStats } from '../rules/stats';
 import karadulData from '../../data/karadul.json';
 import { LEVEL_CAP } from '../app/limits';
 import { roomOverlay } from '../oda/active';
@@ -200,7 +200,7 @@ export function Builder(props: { initial: SavedCharacter; onSave: (c: SavedChara
     try { return deriveStats(final.sheet); } catch { return null; }
   }, [final.sheet]);
   const steps = props.choices
-    ? wizardSteps(s).filter((x) => x === 'character' || x === 'progress' || x === 'spells' || x === 'summary' || (x === 'skills' && classKit(s.classId, s.level, s.subclassId).expertise > 0))
+    ? wizardSteps(s).filter((x) => x === 'character' || x === 'progress' || x === 'spells' || x === 'summary' || (x === 'skills' && expertiseKit(s).expertise > 0))
     : wizardSteps(s);
   const [stepId, setStepId] = useState<BuilderStep>(props.step ?? 'character');
   // ARAYUZ-SADE-2 (kullanıcı kararı 2026-11-29): yeni karakter Hızlı kur tek ekranıyla açılır; "Ayrıntılı düzenle" sihirbaza geçer.
@@ -1102,14 +1102,19 @@ function SkillsStep({ c, setC, set, expertiseOnly }: StepProps & { /** Görev B9
   const reco = useRecoSets();
   const s = c.sheet;
   const cls = getClass(s.classId);
-  const kit = classKit(s.classId, s.level, s.subclassId);
-  const classList: Skill[] = cls.skillChoices.from === 'any' ? SKILL_IDS : cls.skillChoices.from;
-  const classMax = cls.skillChoices.count + kit.extraClassSkills;
+  // Görev BECERI-SRD (D12, D13): uzmanlık hakkı sınıf başına kendi seviyesiyle; Primal Knowledge'ın ek becerisi Barbarian'ın
+  // seviyesiyle ve (çoklu sınıfta sonraki sınıfsa) kendi listesinden.
+  const kit = expertiseKit(s);
+  const rule = classSkillRule(s);
+  const listOf = (from: Skill[] | 'any'): Skill[] => (from === 'any' ? SKILL_IDS : from);
+  const classList: Skill[] = [...new Set([...listOf(rule.from), ...rule.extraFrom.flatMap((x) => listOf(x.from))])];
+  const classMax = classSkillTotal(s);
   const bg = backgroundOf(s);
   const bgSkills = backgroundSkills(s);
   const otherMax = otherSkillMax(s);
   const other = otherSkillsOf(c);
-  const known = [...c.classSkills, ...bgSkills, ...other];
+  // Görev BECERI-SRD (D12): uzmanlık yetkin olunan her beceriye (Skilled, alt sınıf ve çoklu sınıf becerileri dahil).
+  const known = proficientSkills(withSkills(c).sheet);
   const expertise = (s.expertise ?? []).filter((k) => known.includes(k));
   const abil = (k: Skill) => SKILLS[k].ability.toUpperCase();
   const classFull = c.classSkills.length >= classMax;

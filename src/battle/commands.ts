@@ -142,7 +142,9 @@ import type { RolledExtra } from '../rules/attack';
 import { executeReady } from './ready';
 import { registerReadyCast } from './moduleHooks';
 import { finishCheck } from './effectDice';
-import { checkMode } from '../rules/skills';
+import { checkMode, skillBonus } from '../rules/skills';
+import { beceriSrdOn } from './beceriSrdSurum';
+import { helpBase, helpFor, helpUsed } from './helpCheck';
 import { genel96On } from './genel96Surum';
 import { te99On } from './te99Surum';
 import { heroic112On } from './heroic112Surum';
@@ -848,14 +850,17 @@ function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, r
       events.push({ type: 'stabilized', actorId: actor.id, targetId: target.id, natural: 20, success: true });
       return { ok: true, state: applyEvents(state, events), events };
     }
-    const med = k19s ? actor.skills?.medicine ?? actor.modifiers.wis : actor.modifiers.wis;
+    // Görev BECERI-SRD (144+, D3): Medicine bonusu ortak yoldan (`skillBonus`: Jack of All Trades, eşyanın beceri eki).
+    const med = beceriSrdOn(state) ? skillBonus(actor, 'medicine') : k19s ? actor.skills?.medicine ?? actor.modifiers.wis : actor.modifiers.wis;
     // GENEL96 A16/F2/F12/B16 (sürüm 96+; SRD 5.2.1 s. 7: doğal 20/1 yalnız saldırı zarında otomatik; s. 18 Stabilizing DC 10
     // WIS (Medicine)): ortak kontrol yolu (Frightened/Poisoned/alt soy kipi, Exhaustion ve eklenti zarları, ikinci şans).
     if (genel96On(state)) {
-      const mode = checkMode(actor, 'medicine', checkBase(state, actor, 'normal', 'medicine'));
+      // Kontrole yardım (Help, 144+): avantaj; kontrolle biter.
+      const help = helpFor(state, actor, 'medicine');
+      const mode = checkMode(actor, 'medicine', checkBase(state, actor, helpBase(help), 'medicine'));
       const r = rollD20(mode, rollTag(rng, { kind: 'check', by: actor.id, bonus: med }));
       const fin = finishCheck(actor, 'medicine', r.kept, med, 10, mode, rng);
-      events.push({ type: 'stabilized', actorId: actor.id, targetId: target.id, natural: r.kept, success: fin.total >= 10 });
+      events.push({ type: 'stabilized', actorId: actor.id, targetId: target.id, natural: r.kept, success: fin.total >= 10 }, ...helpUsed(actor, help));
       return { ok: true, state: applyEvents(state, events), events };
     }
     const roll = rollD20('normal', rollTag(rng, { kind: 'check', by: actor.id, bonus: med }));
@@ -981,7 +986,7 @@ function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, r
   if (cmd.type === 'dodge') return executeDodge(state, actor);
   // Hazırla (Ready, sürüm 90; SRD 5.2.1 s.186–187).
   if (cmd.type === 'ready') return executeReady(state, actor, cmd);
-  if (cmd.type === 'help') return executeHelp(state, actor, cmd.targetId, rng);
+  if (cmd.type === 'help') return executeHelp(state, actor, cmd.targetId, rng, cmd.skill);
   if (cmd.type === 'distract') return executeDistract(state, actor, cmd.at);
   if (cmd.type === 'use_item') return executeUseItem(state, actor, cmd.itemId, cmd.targetId, rng, !!cmd.crossSide);
   if (cmd.type === 'moral_rally') return executeRally(state, cmd);
@@ -1009,11 +1014,15 @@ function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, r
       const dc = 12 + 3 * (to - from - 1);
       // GENEL96 F2 (sürüm 96+; SRD 5.2.1 s. 7): yetenek kontrolünde doğal 20/1 otomatik değil; ortak kontrol kipi ve zarları.
       const g96 = genel96On(state);
-      const mode = g96 ? checkMode(actor, 'athletics', checkBase(state, actor, 'normal', 'athletics')) : 'normal';
-      const roll = rollD20(mode, rollTag(rng, { kind: 'check', by: actor.id, bonus: actor.climbMod }));
-      const total = g96 ? finishCheck(actor, 'athletics', roll.kept, actor.climbMod, dc, mode, rng).total : roll.kept + actor.climbMod;
+      // Görev BECERI-SRD (144+, D2): tırmanma Strength (Athletics) (`climbMod` = en iyi Athletics/Acrobatics değil); kontrole yardım.
+      const climbBonus = beceriSrdOn(state) ? skillBonus(actor, 'athletics') : actor.climbMod;
+      const help = helpFor(state, actor, 'athletics');
+      const mode = g96 ? checkMode(actor, 'athletics', checkBase(state, actor, helpBase(help), 'athletics')) : 'normal';
+      const roll = rollD20(mode, rollTag(rng, { kind: 'check', by: actor.id, bonus: climbBonus }));
+      const total = g96 ? finishCheck(actor, 'athletics', roll.kept, climbBonus, dc, mode, rng).total : roll.kept + climbBonus;
       const success = g96 ? total >= dc : roll.kept === 20 || (roll.kept !== 1 && total >= dc);
       change = { type: 'height_changed', actorId: actor.id, from, to, moved: success, check: { natural: roll.kept, total, dc } };
+      events.push(...helpUsed(actor, help));
     }
     if (change.type === 'height_changed' && change.moved) {
       // Haritasız savaşta aynı yükseklikteki düşmanlar "erişimde" sayılır: ayrılmadan hemen önce

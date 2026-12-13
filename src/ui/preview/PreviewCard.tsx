@@ -48,11 +48,12 @@ export default function PreviewCard(props: { state: BattleState; cmd: Command | 
           {mp.mount.fell && <em className="warn">{P.mountFall}</em>}
         </div>
       )}
+      {mp.help?.map((h, i) => <small key={`help-${i}`} className="pv-help">{h.kind === 'adv' ? P.helpAdv : P.helpGive(h.skill, name(h.targetId))}</small>)}
       {mp.selfDamage > 0.5 && <em className="warn">{P.self(Math.round(mp.selfDamage))}</em>}
       {mp.opportunity.map((o, i) => <em key={i} className="warn">{P.oa(name(o.attackerId), o.at ? hexText(o.at) : '', Math.round(o.damage))}</em>)}
       {mp.reactions.length > 0 && <small>{P.reactions}: {mp.reactions.join(', ')}</small>}
       {mp.mystery && <span className="pv-mystery" title={P.mystery}>?</span>}
-      {mp.lines.length === 0 && !mp.mystery && <small>{P.none}</small>}
+      {mp.lines.length === 0 && !mp.mystery && !mp.help?.length && <small>{P.none}</small>}
     </div>
   );
 }

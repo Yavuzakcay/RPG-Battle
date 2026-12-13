@@ -10,6 +10,8 @@
 import { distance, type Offset } from '../rules/hex';
 import { globalRule } from './ruleControl';
 import { skillBonus } from '../rules/skills';
+import { beceriSrdOn } from './beceriSrdSurum';
+import { passiveAt } from './maprules';
 import { objectAt } from './objectData';
 import { terrainAt } from './movement';
 import { terrainOf } from '../map/terrain';
@@ -44,11 +46,13 @@ export function discoverOnEnter(state: BattleState, c: Combatant, at: Offset): B
 export function discoverOnTurnStart(state: BattleState, c: Combatant): BattleEvent[] {
   const r = globalRule(state, 'hiddenObjects');
   if (!r || !seeker(c) || !c.pos) return [];
-  const passive = 10 + skillBonus(c, 'perception');
+  const passive0 = 10 + skillBonus(c, 'perception');
   const out: BattleEvent[] = [];
   for (const o of state.map?.objects ?? []) {
     if (!concealed(state, o)) continue;
     const d = distance(o.at, c.pos);
+    // Görev BECERI-SRD (144+, D6): pasif Algı Gizlen'deki gibi ±5 (loş ışık, hafif örtü, Poisoned, alt soy).
+    const passive = beceriSrdOn(state) ? passiveAt(state, c, o.at) : passive0;
     if (adjacentFt(d, state)) out.push(...foundEvents(state, c, o, 'gizli nesneyi fark etti (yanında).'));
     else if (d <= (dataHexes(r, 'radiusFt', state, 'radius') ?? hexesWithin(15, state)) && passive >= (o.findDc ?? num(r.dc, 12))) out.push(...foundEvents(state, c, o, `gizli nesneyi fark etti (pasif Algı ${passive}).`));
   }

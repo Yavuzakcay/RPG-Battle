@@ -6,12 +6,13 @@
 import { armor, classes, getClass, obtainable, races, weapons } from '../data';
 import { ABILITIES, type Ability } from '../rules/abilities';
 import { SKILLS, SKILL_IDS, type Skill } from '../rules/skills';
-import { backgroundById, backgroundSkills, magicInitiateOf, magicInitiateOptions, originFeatOf, type Background } from '../rules/backgrounds';
+import { backgroundById, backgroundOf, backgroundSkills, magicInitiateOf, magicInitiateOptions, originFeatOf, speciesSkillChoice, type Background } from '../rules/backgrounds';
 import { classKit, defaultSubclass, subclassesOf } from '../rules/classFeatures';
 import { ASI_FEAT, advancementSlots, featById, isStyleChoice, scoresBeforeSlot, type Advancement } from '../rules/advancement';
 import { bonusesOf } from '../rules/backgrounds';
 import { masteryOptions } from '../rules/mastery';
-import { backgroundPattern, needsSubclass, spellLimits, type SavedCharacter } from '../rules/builder';
+import { backgroundPattern, expertiseKit, needsSubclass, spellLimits, withSkills, type SavedCharacter } from '../rules/builder';
+import { proficientSkills } from '../rules/stats';
 import { invocationSlots } from '../rules/invocations';
 import { genderVisible, packExperimental } from '../rules/subclasses';
 import { pickCulture } from '../ui/lineageLook';
@@ -279,6 +280,42 @@ function withKit(c: SavedCharacter): SavedCharacter {
   return { ...c, sheet: { ...sheet, weaponMasteries: masteries.length ? masteries : undefined } };
 }
 
+/** Görev BECERI-SRD (D11): türün beceri hakkı (Human Skillful, Elf Keen Senses) önerilir; geçerli seçimler kalır, sınıf ya da
+ * geçmişle çakışan ve türün listesinde olmayanlar çıkar. Geçmişsiz eski kayda dokunulmaz. */
+const SPECIES_SKILL_PREF: Skill[] = ['perception', 'insight', 'survival', 'athletics', 'stealth', 'acrobatics'];
+export function withSpeciesSkills(c: SavedCharacter): SavedCharacter {
+  const s = c.sheet;
+  if (!backgroundOf(s)) return c;
+  const sc = speciesSkillChoice(s);
+  const need = sc?.count ?? 0;
+  const taken = new Set<Skill>([...backgroundSkills(s), ...c.classSkills]);
+  const ok = (k: Skill) => !taken.has(k) && (!sc?.from || sc.from.includes(k));
+  const kept = c.otherSkills.filter(ok).slice(0, need);
+  const pool = [...SPECIES_SKILL_PREF, ...SKILL_IDS].filter((k, i, a) => a.indexOf(k) === i && ok(k) && !kept.includes(k));
+  const next = [...kept, ...pool.slice(0, Math.max(0, need - kept.length))];
+  return next.length === c.otherSkills.length && next.every((k, i) => k === c.otherSkills[i]) ? c : { ...c, otherSkills: next };
+}
+
+/** Görev BECERI-SRD (D12): eksik uzmanlık hakları yetkin becerilerden önerilir (önce listeyle sınırlı haklar, sonra sınıfın
+ * en önemli yeteneğine bağlı beceriler); yalnız ekler, kullanıcının seçimlerine dokunmaz. */
+export function withExpertise(c: SavedCharacter): SavedCharacter {
+  const s = c.sheet;
+  const kit = expertiseKit(s);
+  const prof = proficientSkills(withSkills(c).sheet);
+  const kept = s.expertise ?? [];
+  if (kept.length >= kit.expertise || prof.every((k) => kept.includes(k))) return c;
+  const order = getClass(s.classId).abilityPriority;
+  const rank = (k: Skill) => { const i = order.indexOf(SKILLS[k].ability as Ability); return i < 0 ? 99 : i; };
+  const ranked = [...prof].sort((a, b) => rank(a) - rank(b));
+  const out = [...kept];
+  for (const g of kit.expertiseLimited) {
+    const have = out.filter((k) => g.skills.includes(k)).length;
+    out.push(...ranked.filter((k) => g.skills.includes(k) && !out.includes(k)).slice(0, Math.max(0, g.count - have)));
+  }
+  out.push(...ranked.filter((k) => !out.includes(k)).slice(0, Math.max(0, kit.expertise - out.length)));
+  return { ...c, sheet: { ...s, expertise: out.length ? out : undefined } };
+}
+
 /** Yeni karakter: ad, beceriler, geçmiş bonusu ve donanım önerisiyle dolu (kayıtta var olan alanlar). */
 export function withSuggestions(c0: SavedCharacter, takenNames: readonly string[] = []): SavedCharacter {
   // Önce sınıfın zorunlu seçimleri (alt sınıf ek beceri verebilir), sonra beceriler, donanım, büyüler, yetenek artışı.
@@ -299,7 +336,7 @@ export function withSuggestions(c0: SavedCharacter, takenNames: readonly string[
   const withBg = bgDone.sheet.backgroundId !== kitted.sheet.backgroundId || !fits
     ? withMagicInitiate({ ...bgDone, sheet: { ...bgDone.sheet, backgroundBonuses: recommendedBonuses(s.classId, backgroundById(bgDone.sheet.backgroundId)) } })
     : bgDone;
-  return withMagicInitiate(withSpells({ ...withBg, sheet: withRecommendedAsi(withBg.sheet) }));
+  return withExpertise(withSpeciesSkills(withMagicInitiate(withSpells({ ...withBg, sheet: withRecommendedAsi(withBg.sheet) }))));
 }
 
 /** Sınıf değişti: dokunulmamış öneriler yeni sınıfa göre yenilenir; kullanıcının seçimleri ve geri gelen taslak ezilmez. */
@@ -316,7 +353,7 @@ export function reSuggestAfterClassSwitch(before: SavedCharacter, after: SavedCh
   if (isAutoSpells(before) && (c.sheet.spellNames ?? []).length === 0) c = withSpells(c);
   // ARAYUZ-SADE-2: dokunulmamış geçmiş yeni sınıfın önerisine geçer (bonus, beceri çakışması ve Magic Initiate ona göre).
   c = withRecommendedBackground(before, c);
-  return { ...c, sheet: withRecommendedAsi(c.sheet) };
+  return withExpertise(withSpeciesSkills({ ...c, sheet: withRecommendedAsi(c.sheet) }));
 }
 
 /** Geçmiş değişti: dokunulmamış bonus yeni geçmişe göre yenilenir; geçmişten gelen becerilerle çakışan sınıf becerisi çıkar. */
@@ -332,7 +369,7 @@ export function reSuggestAfterBackground(before: SavedCharacter, after: SavedCha
   // ARAYUZ-SADE-2: yeni geçmişin Magic Initiate seçimleri ve türün ek köken feat'i (geçmişin feat'iyle çakışmasın).
   const m = withMagicInitiate(c);
   const sf = withSpeciesFeat(m.sheet);
-  return sf === m.sheet ? m : { ...m, sheet: sf };
+  return withSpeciesSkills(sf === m.sheet ? m : { ...m, sheet: sf });
 }
 
 /** Şu anki sınıf listesi içinde mi (güvenlik). */
@@ -385,7 +422,7 @@ export function withSpeciesFeat(sheet: CharacterSheet): CharacterSheet {
 /** ARAYUZ-SADE-2: tür değişti (yeni karakter oturumu): önerilen soy/kültür ve türün ek köken feat'i. */
 export function reSuggestAfterRace(c: SavedCharacter): SavedCharacter {
   const s = withSpeciesFeat(withLineage(c.sheet));
-  return s === c.sheet ? c : { ...c, sheet: s };
+  return withSpeciesSkills(s === c.sheet ? c : { ...c, sheet: s });
 }
 
 /** Seviye değişti (yeni karakter oturumu): dokunulmamış büyü ve yetenek artışı önerileri yeni seviyeye göre yenilenir. */
@@ -393,7 +430,7 @@ export function reSuggestAfterLevel(before: SavedCharacter, after: SavedCharacte
   let c = withClassChoices(after);
   if (isAutoSkills(before)) c = { ...c, classSkills: recommendedSkills(c.sheet.classId, c.sheet.level, c.sheet.subclassId, backgroundSkills(c.sheet)) };
   if (isAutoSpells(before)) c = withSpells(c);
-  return { ...c, sheet: withRecommendedAsi(c.sheet) };
+  return withExpertise(withSpeciesSkills({ ...c, sheet: withRecommendedAsi(c.sheet) }));
 }
 
 // ------------------------------------------------------------------ SD11: açık "Önerilen" etiketi ve toplu doldur/temizle
@@ -444,7 +481,7 @@ export function applyReco(c: SavedCharacter, part: RecoPart): SavedCharacter {
   const s = c.sheet;
   switch (part) {
     case 'bonuses': return { ...c, sheet: { ...s, backgroundBonuses: recommendedBonuses(s.classId, backgroundById(s.backgroundId)) } };
-    case 'skills': return { ...c, classSkills: recommendedSkills(s.classId, s.level, s.subclassId, backgroundSkills(s)) };
+    case 'skills': return withSpeciesSkills({ ...c, classSkills: recommendedSkills(s.classId, s.level, s.subclassId, backgroundSkills(s)) });
     case 'kit': return withKit({ ...c, sheet: { ...s, offHand: undefined } });
     case 'spells': return withSpells({ ...c, sheet: { ...s, spellNames: [], spellbook: undefined } });
     case 'class': return withClassChoices({ ...c, sheet: { ...s, subclassId: undefined, metamagic: [], invocations: [] } });
