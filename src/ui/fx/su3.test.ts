@@ -100,7 +100,11 @@ describe('Kuyruk SU3: mekanik su doku listesinden bağımsız', () => {
     const all = import.meta.glob('../../{battle,rules,map,app,sim}/**/*.{ts,tsx}', { eager: true, query: '?raw', import: 'default' }) as Record<string, string>;
     const files = Object.entries(all).filter(([f]) => !/\.test\./.test(f));
     expect(files.length).toBeGreaterThan(100);
-    for (const [f, src] of files) expect(src, f).not.toMatch(/waterHexes|ui\/fx\/fxPlan|efekt-baglama\.json/);
+    // Veri dosyasının yalnız içe aktarılması yasak: v2 koordinat dönüştürücüsü (`map/izgara/koordinat.ts`) adını rapor etiketi olarak yazar.
+    const yasak = /waterHexes|ui\/fx\/fxPlan|(?:from|import|import\()\s*['"][^'"]*efekt-baglama\.json/;
+    expect("import fx from '../../data/efekt-baglama.json';").toMatch(yasak);
+    expect("await import('../../data/efekt-baglama.json')").toMatch(yasak);
+    for (const [f, src] of files) expect(src, f).not.toMatch(yasak);
   });
 });
 
