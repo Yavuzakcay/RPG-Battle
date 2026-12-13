@@ -29,6 +29,7 @@ import { creatureTypeAt, monsterAt, swimSpeedAt } from './srdD1';
 import { bicimYuzmeOn, WS87_VERSION, ws87On } from './wildShape87Surum';
 import { srdD3On } from './srdD3Surum';
 import { ws92On } from './ws92Surum';
+import { beceriKalanOn } from './beceriKalanSurum';
 import { shapeMonsterPart } from './shapeMonster';
 import { bicimKaydi, fusionBeastAt, isFusionForm, withFusionForms } from './fuzyonBicim';
 import { SKILLS, type Skill } from '../rules/skills';
@@ -72,6 +73,7 @@ export function eligibleForms(monsters: Monster[], f: UsableFeature, level: numb
  * korunur, stat bloğundaki kurtarma yüksekse o), `poly` (s.153: bütün yetenekler ve kurtarmalar biçimin stat bloğundan).
  */
 export interface ShapeOpts { swimFt?: number; srd87?: 'wild' | 'poly'; /** Görev D3 (89+): beceriler biçime göre (`wildSkills`). */ srd89?: boolean;
+  /** Görev BECERI-KALAN (146+): yetkinsiz beceri listesi biçimle birlikte (`shapeNonProf`). */ k146?: boolean;
   /** Görev WS92 (92+): eşya kaynaşır (kurtarma eki düşer; s. 43 "Objects"), biçimin STR/DEX skoru. */ ws92?: boolean }
 
 /**
@@ -104,6 +106,7 @@ export function shapeStats(m: Monster, druid: Combatant, o: ShapeOpts = {}): Sha
     avatar: monsterAvatar(m),
     ...(o.swimFt !== undefined ? { swimFt: o.swimFt } : {}),
     ...(o.srd89 && o.srd87 ? { skills: o.srd87 === 'poly' ? { ...(m.skills ?? {}) } : wildSkills(m, druid, mods) } : {}),
+    ...(o.k146 && o.srd89 && o.srd87 ? { nonProfSkills: o.srd87 === 'poly' ? [] : shapeNonProf(m, druid) } : {}),
     // Görev WS92 (92+): STR/DEX skoru biçimden (s. 43 "Game Statistics"; atlama, taşıma, sürükleme).
     ...(o.ws92 ? { scores: { str: m.abilities.str, dex: m.abilities.dex } } : {}),
   };
@@ -130,6 +133,16 @@ function wildSkills(m: Monster, druid: Combatant, mods: Combatant['modifiers']):
 }
 
 /**
+ * Görev BECERI-KALAN (146+; SRD 5.2.1 s. 43): Wild Shape'te kendi beceri değerlerin (alt soyun yetkinsiz eki dahil, `wildSkills`)
+ * kalır, yani yetkinsiz beceri listesi de kalır; biçimin stat bloğundaki beceri yaratığın yetkinliğidir, listeden çıkar.
+ * Biçimdeyken yeni biçim: asıl liste `shape.prev`'te.
+ */
+function shapeNonProf(m: Monster, druid: Combatant): Skill[] {
+  const own = (druid.shape?.prev && 'nonProfSkills' in druid.shape.prev ? druid.shape.prev.nonProfSkills : druid.nonProfSkills) ?? [];
+  return own.filter((k) => !(k in (m.skills ?? {})));
+}
+
+/**
  * SRD 5.2.1 s.43: kurtarma yetkinlikleri korunur (yaratığın yetkinliğinin üstüne), stat bloğundaki kurtarma yüksekse o.
  * Druid'in yetenek değiştiricisinin üstündeki kurtarma eki (yetkinlik, eşya, özellik) biçimin değiştiricisine eklenir.
  */
@@ -148,7 +161,7 @@ function wildSaves(m: Monster, druid: Combatant, mods: Combatant['modifiers'], w
 export function shapeOptsAt(state: BattleState, m: Monster, kind: 'wild' | 'poly'): ShapeOpts {
   if (!ws87On(state)) return {};
   return { srd87: kind, ...(bicimYuzmeOn(state) ? { swimFt: swimSpeedAt(m.id, state.kuralSurumu ?? 1) ?? 0 } : {}),
-    ...(srdD3On(state) ? { srd89: true } : {}), ...(ws92On(state) ? { ws92: true } : {}) };
+    ...(srdD3On(state) ? { srd89: true } : {}), ...(ws92On(state) ? { ws92: true } : {}), ...(beceriKalanOn(state) ? { k146: true } : {}) };
 }
 
 export function wildShapeProblem(state: BattleState, actor: Combatant, form: string | undefined, monsters: Monster[]): string | null {

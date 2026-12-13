@@ -33,6 +33,7 @@ import { helpBase, helpFor, helpUsed } from './helpCheck';
 import type { TerrainType } from '../map/terrain';
 import { binekMb3On } from './binekSurum';
 import { beceriSrdOn } from './beceriSrdSurum';
+import { beceriKalanOn } from './beceriKalanSurum';
 import { checkMode, skillBonus, SKILLS } from '../rules/skills';
 
 /** Kuyruk K71b: herkes için tırmanmanın kural sürümü. */
@@ -156,13 +157,14 @@ export function holdSurface(state: BattleState, c: Combatant, at: Offset | null 
 /**
  * Tırmanma kontrolünün başarı olasılığı. 143 ve altı (ya da durumsuz çağrı): d20 + DEX ≥ DC, avantaj sayılmaz. Görev BECERI-SRD
  * (144+): d20 + Athletics bonusu ≥ DC, kontrolün kipiyle (avantaj 1 − (1 − p)², dezavantaj p²; Rage, Remarkable Athlete,
- * Poisoned…).
+ * Poisoned…). Görev BECERI-KALAN (146+): dostun kontrole yardımı (Help, `helpCheck`) da avantaj sayılır (atışla aynı `helpBase`).
  */
 export function climbOdds(c: Combatant, dc: number, state?: BattleState): number {
   const p1 = (bonus: number): number => Math.max(0, Math.min(1, (21 - dc + bonus) / 20));
   if (!state || !beceriSrdOn(state)) return p1(c.modifiers.dex);
   const p = p1(skillBonus(c, 'athletics'));
-  const mode = checkMode(c, 'athletics', checkBase(state, c, 'normal', 'athletics'));
+  const base = beceriKalanOn(state) ? helpBase(helpFor(state, c, 'athletics')) : 'normal';
+  const mode = checkMode(c, 'athletics', checkBase(state, c, base, 'athletics'));
   return mode === 'advantage' ? 1 - (1 - p) ** 2 : mode === 'disadvantage' ? p * p : p;
 }
 

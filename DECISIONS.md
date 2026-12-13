@@ -10,6 +10,28 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   commit hafif doğrulama modunda `balance.test.ts`'i çalıştırmamış.
 - **Karar:** test daraltılmadı (her senaryonun 1/3/5 listesi kuralı korunur); listeler 5. seviye iskeletinden ortam listesine
   uyarak ölçeklendi (tablo DENGE.md "BRONZ-SENARYO-SEVIYE"), ölçülmedi.
+## BECERI-KALAN: yapay zekâ tırmanma olasılığında yardım, biçimde yetkinsiz beceri listesi (2026-12-13; kural sürümü 146, kayıt sürümü 40 aynı)
+
+BECERI-SRD'nin (144) iki bilinen eksiği kapatıldı. Tek sabit `src/battle/beceriKalanSurum.ts` `BECERI_KALAN_VERSION`, `beceriKalanOn`.
+143 V2-HARITA-MEKANIK'e (Açık Deniz), 145 "Dar kenar"a ayrılı; bu görev 146'yı aldı. 145 ve altı kayıt/replay aynen.
+
+- **1. Tırmanma olasılığı (146+):** `climbing.ts` `climbOdds` dostun kontrole yardımını (Help, `helpCheck`, `helpBase`) atışla aynı
+  yoldan sayar: yardım avantaj, dezavantajla birbirini götürür. Yapay zekânın duvar kararı (`climbAi.ts`) ve sur konma eşiği
+  (`ai.ts` `K73A.surBasari`) bunu kullanır; yapay zekâ kontrollü dost ve Game Master'ın yardım ettiği düşman ikisi de. Yapay zekâ
+  yardımı kendi vermez (144 kararı). Başka el yapımı kontrol tahmini taraması: kaçış (`escape`, `escape_grapple`) ve stabilize
+  için yapay zekâ olasılık hesaplamaz (kaçışı her zaman dener, stabilize etmez); kuru çalıştırma önizlemesi (`ai/preview.ts`) gerçek
+  komutu çalıştırdığı için yardımı zaten sayar; dalış yakalaması (`dalis.ts`) ve lav atlayışı (`jumprisk.ts`) yardım kapsamı dışında.
+- **2. Biçimde yetkinsiz beceri listesi (146+):** Wild Shape'te beceri değerleri (alt soyun yetkinsiz eki dahil) 89'dan beri biçimin
+  değiştiricisiyle kalıyordu (`wildSkills`), ama `nonProfSkills` biçimle güncellenmiyordu: biçimin stat bloğundaki beceri (yaratığın
+  yetkinliği, SRD 5.2.1 s. 43) yetkinsiz sayılıyordu (Reliable Talent, kontrole yardım). Şimdi `shape_changed.stats.nonProfSkills`:
+  Wild Shape'te asıl liste eksi biçimin stat bloğundaki beceriler (biçimdeyken yeni biçimde asıl liste `shape.prev`'ten), Polymorph'ta
+  boş (stat bloğu yerini alır; alt soy eki de gider, s. 153); reducer eskisini `prev`te saklar, biçimden çıkınca geri yükler. Alan
+  isteğe bağlı; 145 ve altı olayda yok, liste değişmez. Örümcek Biçimi ve ele geçirme dokunulmadı (becerileri değiştirmezler).
+- **Ölçüm:** hızlı sim (30 tohum, 3. seviye standart; Çöl/Kale/Mağara/Orman) 144 = 146 bütün sütunlarda (%43/%100/%67/%67).
+  Beklenen yapay zekâ imza farkı çıkmadı: simde kontrole yardım veren yok (yapay zekâ vermez, Game Master yok), bu haritalarda
+  tırmanış yok ve partide alt soy beceri ekiyle biçim değiştiren yok; iki değişiklik de ancak bu koşullarda devreye girer.
+- **Test:** `src/battle/beceriKalan.test.ts` (yardımla olasılık, dezavantajla götürme, 144'te yok; Wild Shape giriş/çıkış, biçimden
+  biçime, Polymorph, 144 eski davranış).
 
 ## BECERI-SRD: beceri denetimi, tırmanmada Athletics ve beceri düzeltmeleri (2026-12-13; kural sürümü 144, kayıt sürümü 40 aynı)
 
@@ -69,8 +91,8 @@ D1–D15 düzeltme listesi). Kapsam kararı: SRD'de olup eksik/yanlış olan tam
   `src/sim/balance.test.ts` "1. ve 3. seviye düşman listeleri haritanın ortam listesinden".
 - **Sürüm numaraları:** 143 V2-HARITA-MEKANIK'e (Açık Deniz) ayrılı, 144 bu görevin; sıradaki "Dar kenar" kuralı 145'i alacak.
   Kayıt sürümü 40 aynı (`help.skill`, `escapeCheck.skills`, `ActiveEffect.helpCheck`, `Combatant.nonProfSkills` isteğe bağlı).
-- **Bilinen eksik:** Wild Shape biçiminin becerileri `nonProfSkills` listesini yeniden kurmaz (biçimde alt soy eki yok sayılır);
-  YZ tırmanma olasılığı (`climbOdds`) yardım avantajını hesaba katmaz (YZ yardım vermediği için yalnız oyuncu yardımı).
+- **Bilinen eksik (BECERI-KALAN, 146'da kapandı):** Wild Shape biçiminde `nonProfSkills` biçimle kurulmuyordu; YZ tırmanma
+  olasılığı (`climbOdds`) yardım avantajını saymıyordu.
 - **Test:** `src/battle/k71b.test.ts` "BECERI-SRD (144)" bloğu (Athletics bonusu, DEX sayılmaz, 143 eski sonuç, DC/maliyet,
   Remarkable Athlete avantajı, Poisoned dezavantajı, tırmanma hızı muaf, olasılık, replay); `src/battle/beceriSrd.test.ts` (D2–D10:
   yardım avantajı, kullanınca tükenme, süre dolunca düşme, yetkin olmayan seçemez, 143'te yok, düşman tarafı); `src/rules/builder.test.ts`
