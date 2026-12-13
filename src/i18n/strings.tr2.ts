@@ -1203,6 +1203,8 @@ export const TR_EXTRA = {
     sade5: { climb: (dc: number): string => `▲ Tırman (DC ${dc})`, flyUp: '▲ Uç 5 ft', highJump: 'Yerinde zıpla',
       menuBattle: 'Savaş', menuView: 'Görünüm', menuGm: 'Game Master araçları', menuSave: 'Kayıt' },
     k71: { climbStart: (dc: number, k: number): string => `▲ Tırman 5 ft (Çeviklik DC ${dc}, ×${k})`, climbUp: (k: number): string => `▲ Tırman 5 ft (×${k})`, climbDown: (k: number): string => `▼ İn 5 ft (×${k})`,
+      // Görev BECERI-SRD (144+): tırmanma kontrolü Strength (Athletics), yetkinlik uygulanır.
+      confirmAth: (dc: number, k: number, top: number, bonus: number): string => `Tırmanmaya başla: Strength (Athletics) kontrolü DC ${dc} (bonus ${bonus >= 0 ? '+' : ''}${bonus}). Tutmazsa düşmezsin ama ${k} altıgen hareket yanar. Duvar tepesi ${top} ft; tepede durulmaz, üstünden öte yana geçilir.`,
       confirm: (dc: number, k: number, top: number): string => `Tırmanmaya başla: Çeviklik kontrolü DC ${dc} (yetkinlik yok). Tutmazsa düşmezsin ama ${k} altıgen hareket yanar. Duvar tepesi ${top} ft; tepede durulmaz, üstünden öte yana geçilir.` },
     start: 'Savaşı başlat',
     explore: { go: 'Keşfe devam', hint: 'Keşif: jetona dokunup seç, yürü; giriş altıgenine varınca Serüven\'e dönülür.' },

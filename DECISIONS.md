@@ -2,6 +2,30 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## BECERI-SRD: beceri denetimi ve tırmanmada Athletics (2026-12-13; kural sürümü 144, kayıt sürümü 40 aynı)
+
+Görev: 18 becerinin SRD 5.2.1 uyumu denetlendi (`harita/belgeler/BECERI-DENETIM.md`: beceri başına tablo, sürümlü/sürümsüz ayrımı,
+D1–D15 düzeltme listesi). Kapsam kararı: SRD'de olup eksik/yanlış olan tamamlanır, SRD dışı mekanik eklenmez. Tek sabit
+`src/battle/beceriSrdSurum.ts` `BECERI_SRD_VERSION`, `beceriSrdOn`.
+
+- **D1 (kullanıcı onaylı, uygulandı, 144+):** K71b duvar/uçurum/sur tırmanışının başlangıç zarı yetkinliksiz Çeviklik (d20 + DEX)
+  yerine Strength (Athletics) kontrolü, ortak beceri yolundan (`climbing.ts` `climbCheckEvent`: `skillBonus`, `checkMode`,
+  `checkBase`, `finishCheck`: yetkinlik/uzmanlık, Jack of All Trades, Rage/Remarkable Athlete avantajı, Poisoned/Frightened,
+  Reliable Talent, Guidance, Exhaustion, ikinci şanslar). DC'ler (kaba 10, duvar 12, pürüzsüz 15), maliyet çarpanları, tutmazsa
+  düşmeden yerinde kalma ve muafiyetler (tırmanma hızı, Spider Climb, uçan/süzülen) aynı. Duvar, katman uçurumu (`climb`) ve sur
+  (`move.toFt`) aynı işlevden geçtiği için üçü birlikte değişir. Olay etiketi "Athletics".
+- **YZ:** `climbOdds(c, dc, state)` 144+'da Athletics bonusu ve kontrolün kipiyle (avantaj 1 − (1 − p)², dezavantaj p²);
+  `climbAi.ts` duvar kararı ve `ai.ts` sur konma eşiği (`K73A.surBasari`) bunu kullanır. Durumsuz çağrı ve 143- eski formül.
+- **Arayüz:** Hareket menüsündeki tırmanma açıklaması 144+'da "Strength (Athletics) kontrolü DC N (bonus ±B)" (`k71.confirmAth`).
+- **Sürüm kaydı:** 143 V2-HARITA-MEKANIK oturumuna ayrılmıştı; bu görev 144'ü aldı (birleştirmeden önce ana dalda yeniden
+  denetlenecek). 143 ve altı kayıt/replay aynen (testte 143 aynı zarla eski Çeviklik sonucu verir). ⚠ 143 bu daldan sonra
+  birleşirse 144 savaşları 143'ün kapısını da içerir (`>=` kapıları); 143'ten önce kaydedilmiş 144 savaşı yoksa sorun yok.
+- **Ölçüm:** duvarlı 6 harita `src/sim/beceriSrdDuvar.test.ts` (3 tohum, 143 ↔ 144): çökme yok; Kale Baskını aynı, Ork Kampı'nda
+  144'te YZ tırmanmadı (kazanç ikisinde %100), öteki dört haritada tırmanma yok. Hızlı sim 4 senaryo (aşağıda).
+- **Bekleyen (kullanıcı onayı):** D2–D15 (`BECERI-DENETIM.md` §5); sürümlü olanlar aynı 144 sürümüne eklenecek.
+- **Test:** `src/battle/k71b.test.ts` "BECERI-SRD (144)" bloğu (Athletics bonusu, DEX sayılmaz, 143 eski sonuç, DC/maliyet,
+  Remarkable Athlete avantajı, Poisoned dezavantajı, tırmanma hızı muaf, olasılık, replay).
+
 ## OMEGA-DREN: Omega nefesinin can düşüşü alan yolunda (2026-12-12; kural sürümü 142, kayıt sürümü 40 aynı)
 
 Kullanıcı kararı: GEM-IMZA-DOGRULA denetiminde "yok" çıkan Omega nefesi "en yüksek can düşüşü" mevcut `src/battle/drain.ts` ile yeni

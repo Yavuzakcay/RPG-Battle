@@ -1718,6 +1718,8 @@ export const en: Strings = {
     sade5: { climb: (dc: number): string => `▲ Climb (DC ${dc})`, flyUp: '▲ Fly up 5 ft', highJump: 'High jump',
       menuBattle: 'Battle', menuView: 'Display', menuGm: 'Game Master tools', menuSave: 'Save' },
     k71: { climbStart: (dc: number, k: number): string => `▲ Climb 5 ft (Dexterity DC ${dc}, ×${k})`, climbUp: (k: number): string => `▲ Climb 5 ft (×${k})`, climbDown: (k: number): string => `▼ Climb down 5 ft (×${k})`,
+      // Görev BECERI-SRD (144+): Strength (Athletics), proficiency applies.
+      confirmAth: (dc: number, k: number, top: number, bonus: number): string => `Start climbing: Strength (Athletics) check DC ${dc} (bonus ${bonus >= 0 ? '+' : ''}${bonus}). On a failure you don't fall, but ${k} hexes of movement are lost. Wall top ${top} ft; you can't stop on top, only cross over to the other side.`,
       confirm: (dc: number, k: number, top: number): string => `Start climbing: Dexterity check DC ${dc} (no proficiency). On a failure you don't fall, but ${k} hexes of movement are lost. Wall top ${top} ft; you can't stop on top, only cross over to the other side.` },
     start: 'Start battle',
     explore: { go: 'Keep exploring', hint: 'Exploring: tap a token to pick, walk; reaching the entry hex returns to the Adventure.' },

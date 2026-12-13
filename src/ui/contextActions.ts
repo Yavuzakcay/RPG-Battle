@@ -8,6 +8,8 @@
 import type { BattleState, Combatant, Command } from '../battle/types';
 import { altitudeCapFt, climbingAloft, wallHex } from '../battle/altitude';
 import { climbStartInfo } from '../battle/climbing';
+import { beceriSrdOn } from '../battle/beceriSrdSurum';
+import { skillBonus } from '../rules/skills';
 import { climbs, fliesOrHovers, flySpeed } from '../battle/flight';
 import { BURROW_DEPTH_FT, canBurrow, diggable } from '../battle/burrow';
 import { k73cOn } from '../battle/k73cSurum';
@@ -43,7 +45,9 @@ export function contextStarters(state: BattleState, actor: Combatant | undefined
     out.push({ key: 'vert-climbUp', label: B.k68.climbUp, cmd: up, check: true });
   }
   const st = climbStartInfo(state, actor);
-  if (st) out.push({ key: 'vert-climbStart', label: B.sade5.climb(st.dc), cmd: up, tip: B.k71.confirm(st.dc, st.carpan, st.topFt), check: true });
+  // Görev BECERI-SRD (144+): açıklamada Strength (Athletics) bonusu; 143 ve altı yetkinliksiz Çeviklik.
+  if (st) out.push({ key: 'vert-climbStart', label: B.sade5.climb(st.dc), cmd: up,
+    tip: beceriSrdOn(state) ? B.k71.confirmAth(st.dc, st.carpan, st.topFt, skillBonus(actor, 'athletics')) : B.k71.confirm(st.dc, st.carpan, st.topFt), check: true });
   if (canBurrow(state, actor) && !actor.burrowed && alt === 0 && diggable(state, actor.pos)) {
     out.push({ key: 'vert-burrow', label: B.k73c.burrow, cmd: { type: 'vertical_move', actorId, toFt: -BURROW_DEPTH_FT }, tip: B.k73c.burrowHint, check: true });
   }

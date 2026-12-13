@@ -11,6 +11,7 @@ import { execute, replay, startBattle } from './index';
 import { chooseCommand } from './ai';
 import { seededRng } from '../rules/dice';
 import { CLIMB_CLASSES, CLIMB_VERSION, climbOdds, climbStartInfo, dexClimber, surfaceAt } from './climbing';
+import { BECERI_SRD_VERSION } from './beceriSrdSurum';
 import { fall, fallStats } from './fall';
 import { obstacleTopFt } from './cover';
 import { dikeyOf } from './vertical';
@@ -133,6 +134,50 @@ describe('K71b Çeviklik kontrolü (tırmanışın başında)', () => {
   });
   it('sürüm 56: uçuş ya da tırmanma hızı olmayan tırmanamaz (eski karar 9)', () => {
     expect(run(wall({ modifiers: DEX(5) }, 's', 56), up(5), d20(20))).toMatchObject({ ok: false, error: 'Uçuş hızın yok.' });
+  });
+});
+
+describe('BECERI-SRD (144): tırmanma kontrolü Strength (Athletics)', () => {
+  const wall = (p: Partial<Combatant> = {}, ch = 's', ver = BECERI_SRD_VERSION) => field([A(p), T()], { A: H(6), T: H(11) }, { ver, tiles: tilesWith(7, ch) });
+  const STR = (str: number, dex = 0) => ({ str, dex, con: 0, int: 0, wis: 0, cha: 0 });
+  it('d20 + Athletics bonusu (yetkinlik/uzmanlık dahil) ≥ DC; DEX sayılmaz; etiket Athletics', () => {
+    const r = ok(run(wall({ modifiers: STR(1, 5), skills: { athletics: 5 } as never }), up(5), d20(7)));
+    expect(effectOf(r)?.roll).toMatchObject({ label: 'Athletics', dc: 12, natural: 7, total: 12, success: true });
+    expect(me(r.state)).toMatchObject({ altitudeFt: 5, climbing: true, movementUsed: 2 });
+  });
+  it('yetkinsiz: STR değiştiricisi; yüksek DEX başarı getirmez (143 aynı zarla başarır)', () => {
+    const p = { modifiers: STR(0, 5) };
+    expect(effectOf(ok(run(wall(p), up(5), d20(8))))?.roll).toMatchObject({ total: 8, success: false });
+    expect(effectOf(ok(run(wall(p, 's', BECERI_SRD_VERSION - 1), up(5), d20(8))))?.roll).toMatchObject({ label: 'Çeviklik', total: 13, success: true });
+  });
+  it('DC ve maliyet aynı: pürüzsüz DC 15 ×3, başarısızlıkta düşme yok, adımın hareketi yanar', () => {
+    const r = ok(run(wall({ modifiers: STR(2) }, 'c'), up(5), d20(5)));
+    expect(effectOf(r)).toMatchObject({ burnMove: 3, roll: { dc: 15, success: false } });
+    expect(me(r.state).altitudeFt ?? 0).toBe(0);
+  });
+  it('Rage STR avantajı ve Remarkable Athlete kontrolü avantajlı yapar; Poisoned dezavantajlı', () => {
+    const adv = effectOf(ok(run(wall({ modifiers: STR(2), traits: ['remarkable-athlete'] }), up(5), d20(3, 15))));
+    expect(adv?.roll).toMatchObject({ mode: 'advantage', natural: 15, success: true });
+    const dis = effectOf(ok(run(wall({ modifiers: STR(2), conditions: ['Poisoned'] }), up(5), d20(15, 3))));
+    expect(dis?.roll).toMatchObject({ mode: 'disadvantage', natural: 3, success: false });
+  });
+  it('tırmanma hızı olan muaf (zarsız)', () => {
+    const r = ok(run(wall({ traits: ['climber'] }), up(10)));
+    expect(effectOf(r)).toBeUndefined();
+  });
+  it('olasılık (YZ): durumla Athletics bonusu ve kip; durumsuz eski DEX formülü', () => {
+    const s = wall({ modifiers: STR(1, 5), skills: { athletics: 3 } as never });
+    expect(climbOdds(me(s), 12, s)).toBeCloseTo(0.6);
+    expect(climbOdds(me(s), 12)).toBeCloseTo(0.7);
+    const old = wall({ modifiers: STR(1, 5), skills: { athletics: 3 } as never }, 's', BECERI_SRD_VERSION - 1);
+    expect(climbOdds(me(old), 12, old)).toBeCloseTo(0.7);
+    const a = wall({ modifiers: STR(1), traits: ['remarkable-athlete'] });
+    expect(climbOdds(me(a), 12, a)).toBeCloseTo(1 - 0.5 ** 2);
+  });
+  it('replay aynı durum', () => {
+    const s = wall({ modifiers: STR(3) });
+    const r = ok(run(s, up(5), d20(14)));
+    expect(replay([{ type: 'battle_started', state: s }, ...r.events] as BattleEvent[])).toEqual(r.state);
   });
 });
 
