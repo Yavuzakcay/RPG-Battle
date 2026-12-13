@@ -5,6 +5,8 @@
  * - Yol (altıgen, düzey) uzayında A* (sezgisel: max(altıgen uzaklığı, düzey farkı), tutarlı): yatay adım, düzey adımı
  *   (5 ft) ve çapraz adım (altıgen + düzey) TEK adımdır; uzaklık max(yatay, dikey) (K9). Yatay ve çapraz adımın maliyeti
  *   varış düzeyindeki zemin/alan maliyeti (`moveCostFn` o irtifada: engel tepesi K71a, altıgen tavanı, düşman hücresi).
+ * - İnce ızgara (V2-HARITA-MEKANIK 1B): düzey 5 ft kalır, altıgen hexFeet ft: düzey adımı 5 / hexFeet altıgen, çapraz adım ikisinin
+ *   uzunu (`levelStep`); yolun toplamı tam altıgene yukarı yuvarlanır (`tam`). 5 ft ızgarada aynen (1 ve 1).
  * - Düzey 0 ile üst sınır (açık gökte `ucusUstFt`, tavanlıda tavan − boy) arası; eksi düzeye uçulmaz.
  * - Düşman hücresinden geçilmez; dost hücresinden geçilir. Varış: engel altıgeni değil (tepede durulmaz, K5), hücreler boş.
  * - Her adımda 3B fırsat saldırısı (`opportunityAttacks` irtifalı adım); yeni altıgene girişte zemin/alan/aura olayları
@@ -14,6 +16,7 @@
  */
 import type { Rng } from '../rules/dice';
 import { distance, hexKey, neighbors, sameHex, type Offset } from '../rules/hex';
+import { HEX_FEET_DEFAULT, hexFeetOf, type HexScaleSrc } from '../rules/hexScale';
 import { altitudeCapFt, altitudeOf, bodyHeightFt, climbingAloft } from './altitude';
 import { katlarOf, slabBetween, slabsAt, standHeights } from './stand';
 import { bodyAt, covers } from './body';
@@ -39,6 +42,13 @@ interface Step extends AirNode { cost: number }
 
 const nk = (h: Offset, l: number) => `${h.col},${h.row},${l}`;
 const sizeOf = (s: BattleState) => ({ cols: s.map?.tiles[0]?.length ?? 0, rows: s.map?.tiles.length ?? 0 });
+
+/** Bir düzeyin (5 ft) altıgen maliyeti; 5 ft ızgarada 1, 3 ft'te 5/3. */
+const levelStep = (s: HexScaleSrc): number => HEX_FEET_DEFAULT / hexFeetOf(s);
+/** Yatay (dl 0) ve çapraz adımın maliyeti: çaprazda zeminin maliyeti ile düzey adımının büyüğü. */
+const stepCost = (c: number | null, dl: number, k: number): number | null => (c === null || !dl || k <= 1 ? c : Math.max(c, k));
+/** Yol toplamı: ince ızgarada tam altıgene yukarı (kayan nokta payıyla). */
+const tam = (x: number, k: number): number => (k === 1 ? x : Math.ceil(x - 1e-6));
 
 /** Kuyruk K71c: hava yolu araması sayacı (ölçüm ve testler). */
 export const airStats = { searches: 0, nodes: 0 };
@@ -129,7 +139,8 @@ export function airPath(state: BattleState, actor: Combatant, from: Offset, l0: 
   airStats.searches++;
   const size = sizeOf(state);
   const { fnAt, capAt, blockedBy, slabOk } = searchCtx(state, actor);
-  const h0 = (h: Offset, l: number) => Math.max(distance(h, to), Math.abs(l - lt));
+  const k1 = levelStep(state);
+  const h0 = (h: Offset, l: number) => Math.max(distance(h, to), Math.abs(l - lt) * k1);
   const g = new Map<string, number>([[nk(from, l0), 0]]);
   const prev = new Map<string, Step & { from: string }>();
   const open = new Heap<{ hex: Offset; level: number; g: number; f: number; seq: number }>();
@@ -145,12 +156,12 @@ export function airPath(state: BattleState, actor: Combatant, from: Offset, l0: 
       const path: Step[] = [];
       let k: string | undefined = goal;
       while (k && prev.has(k)) { const p = prev.get(k) as Step & { from: string }; path.unshift({ hex: p.hex, level: p.level, cost: p.cost }); k = p.from; }
-      return { path, cost: cur.g };
+      return { path, cost: tam(cur.g, k1) };
     }
     const tryStep = (h: Offset, l: number, c: number | null) => {
       if (c === null || !slabOk(cur.hex, cur.level, h, l)) return;
       const ng = cur.g + c;
-      if (ng > budget) return;
+      if (tam(ng, k1) > budget) return;
       const key = nk(h, l);
       if (ng >= (g.get(key) ?? Infinity)) return;
       g.set(key, ng);
@@ -164,14 +175,14 @@ export function airPath(state: BattleState, actor: Combatant, from: Offset, l0: 
       const t = terrainAt(state, cur.hex);
       if (t.movement === 'blocked' && !t.flyersPass && levelToFt(l) < obstacleTopFt(state, cur.hex, t)) continue;
       if (blockedBy(cur.hex, l, true)) continue;
-      tryStep(cur.hex, l, 1);
+      tryStep(cur.hex, l, k1);
     }
     // Yatay ve çapraz adım: varış düzeyinin maliyeti.
     for (const n of neighbors(cur.hex, size)) {
       for (const dl of [0, -1, 1]) {
         const l = cur.level + dl;
         if (l < 0 || l > capAt(n)) continue;
-        tryStep(n, l, fnAt(l)(n, cur.hex));
+        tryStep(n, l, stepCost(fnAt(l)(n, cur.hex), dl, k1));
       }
     }
   }
@@ -186,6 +197,7 @@ export function airReach(state: BattleState, actor: Combatant, level: number): A
   const size = sizeOf(state);
   const { fnAt, capAt, blockedBy, slabOk } = searchCtx(state, actor);
   const l0 = levelOf(altitudeOf(actor));
+  const k1 = levelStep(state);
   // Düzey eksenli Dijkstra (bütçe sınırlı; düğüm sayısı küçük).
   const best = new Map<string, number>([[nk(actor.pos, l0), 0]]);
   const open = new Heap<{ hex: Offset; level: number; g: number; f: number; seq: number }>();
@@ -198,7 +210,7 @@ export function airReach(state: BattleState, actor: Combatant, level: number): A
       if (c === null || !slabOk(cur.hex, cur.level, h, l)) return;
       const ng = cur.g + c;
       const k = nk(h, l);
-      if (ng > budget || ng >= (best.get(k) ?? Infinity)) return;
+      if (tam(ng, k1) > budget || ng >= (best.get(k) ?? Infinity)) return;
       best.set(k, ng);
       open.push({ hex: h, level: l, g: ng, f: ng, seq: seq++ });
     };
@@ -208,12 +220,12 @@ export function airReach(state: BattleState, actor: Combatant, level: number): A
       const t = terrainAt(state, cur.hex);
       if (t.movement === 'blocked' && !t.flyersPass && levelToFt(l) < obstacleTopFt(state, cur.hex, t)) continue;
       if (blockedBy(cur.hex, l, true)) continue;
-      push(cur.hex, l, 1);
+      push(cur.hex, l, k1);
     }
     for (const n of neighbors(cur.hex, size)) for (const dl of [0, -1, 1]) {
       const l = cur.level + dl;
       if (l < 0 || l > capAt(n)) continue;
-      push(n, l, fnAt(l)(n, cur.hex));
+      push(n, l, stepCost(fnAt(l)(n, cur.hex), dl, k1));
     }
   }
   const out: Array<{ to: Offset; cost: number }> = [];
@@ -221,7 +233,7 @@ export function airReach(state: BattleState, actor: Combatant, level: number): A
     const [col, row, l] = k.split(',').map(Number) as [number, number, number];
     if (l !== level || cost === 0) continue;
     const h = { col, row };
-    if (!canStop(state, actor, h, l, capAt)) out.push({ to: h, cost });
+    if (!canStop(state, actor, h, l, capAt)) out.push({ to: h, cost: tam(cost, k1) });
   }
   return out;
 }
@@ -288,7 +300,7 @@ export function executeAirMove(state: BattleState, actor: Combatant, to: Offset,
   }
   // Yarıda kesilen yürüyüş: son durulabilen düğüme geri (engel tepesinde ya da dolu hücrede durulmaz).
   while (walked.length && canStop(state, actor, (walked[walked.length - 1] as Step).hex, (walked[walked.length - 1] as Step).level, capAt)) walked.pop();
-  const spent = walked.reduce((n, s) => n + s.cost, 0);
+  const spent = tam(walked.reduce((n, s) => n + s.cost, 0), levelStep(state));
   const hexes: Offset[] = [];
   let last = from;
   for (const s of walked) if (!sameHex(s.hex, last)) { hexes.push(s.hex); last = s.hex; }

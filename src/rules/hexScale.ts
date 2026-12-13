@@ -41,6 +41,17 @@ export const adjacentFt = (d: number, s: HexScaleSrc): boolean => withinFt(d, AD
 export const costHexes = (ft: number, s: HexScaleSrc): number => Math.ceil(ft / hexFeetOf(s));
 
 /**
+ * Görev V2-HARITA-MEKANIK 1B: `ft` dikey hareketin (uçuş, tırmanma, yüzme, kazma, merdiven) altıgen maliyeti; `carpan` = her ft'in
+ * kaç ft hareket harcadığı (tırmanma 2/3, hızı olan 1). 5 ft ızgarada eski `ft / 5 × çarpan`; ince ızgarada tam altıgene yukarı.
+ */
+export function dikeyHexes(ft: number, carpan: number, s: HexScaleSrc): number {
+  const hf = hexFeetOf(s);
+  return hf === HEX_FEET_DEFAULT ? (ft / HEX_FEET_DEFAULT) * carpan : Math.ceil((ft * carpan) / hf);
+}
+/** `dikeyHexes`'in tersi: `hexes` altıgen hareketle gidilebilen dikey yol (ft; 5 ft dikey düzeyin katı). */
+export const dikeyFtWithin = (hexes: number, carpan: number, s: HexScaleSrc): number => Math.floor((hexes * hexFeetOf(s)) / (HEX_FEET_DEFAULT * carpan)) * HEX_FEET_DEFAULT;
+
+/**
  * PR-B3: 5 ft ızgara altıgeni cinsinden yazılmış ALAN sınırı (ör. Fire Storm `maxHexes` 40 = on 10 ft küp, Forcecage kutu 4 / kafes 19)
  * bu ızgarada: alan oranıyla ölçeklenir (round(n × (5 / hexFeet)²)); 5 ft ızgarada n aynen.
  */

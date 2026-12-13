@@ -48,7 +48,7 @@ import { binekMb3On } from './binekSurum';
 import { isTargetable } from './common';
 import dikeyData from '../../data/dikey.json';
 import { shape91On } from './shape91Surum';
-import { ftToHex } from '../rules/hexScale';
+import { dikeyHexes } from '../rules/hexScale';
 
 export const ALT = rules.irtifa;
 export const altitudeOn = (s: Pick<BattleState, 'kuralSurumu'>): boolean => ruleVersion(s) >= 41;
@@ -309,7 +309,7 @@ export function executeVerticalMove(state: BattleState, actor: Combatant, cmd: {
   if (flySpeed(actor) <= 0) return fail('Uçuş hızın yok.');
   // Kuyruk K71c (sürüm 58+): açık gökte uçuş üst sınırı (`ucusUstFt`, yoksa 60 ft).
   if (cellsOn(state) && to > from && to > altitudeCapFt(state, t)) return fail(`Uçuş üst sınırı ${altitudeCapFt(state, t)} ft.`);
-  const cost = ftToHex(d, state);
+  const cost = dikeyHexes(d, 1, state);
   if (actor.movementUsed + cost > speedHexes(actor, state)) return fail(`Yeterli hareket yok (${d} ft dikey = ${cost} altıgen).`);
   const rise: BattleEvent = { type: 'altitude_changed', targetId: t.id, altitudeFt: to, label: 'Uçuş', cost, byId: actor.id, gentle: false };
   // Kuyruk K71c (sürüm 58+): dikine yükselip/alçalıp 3B erişimden çıkan uçan fırsat saldırısı yer.
@@ -343,17 +343,18 @@ function k73cVerticalMove(state: BattleState, actor: Combatant, cmd: { targetId?
     if (to !== 0 && to !== -BURROW_DEPTH_FT) return fail(`Kazarak yalnız ${BURROW_DEPTH_FT} ft yer altına inilir ya da yüzeye çıkılır.`);
     if (to === from) return fail('Zaten orada.');
     const left = speedHexes({ ...actor, burrowed: true }, state) - actor.movementUsed;
-    if (left < 1) return fail('Kazma hareketi kalmadı.');
+    const digCost = dikeyHexes(Math.abs(to - from), 1, state);
+    if (left < digCost) return fail('Kazma hareketi kalmadı.');
     const cellWhy = verticalCellProblem(state, actor, from, to);
     if (cellWhy) return fail(cellWhy);
-    const ev: BattleEvent = { type: 'altitude_changed', targetId: actor.id, altitudeFt: to, label: to < 0 ? 'kazarak yer altına indi' : 'yüzeye çıktı', cost: 1, byId: actor.id, gentle: false, ...(to < 0 ? { burrow: true as const } : {}) };
+    const ev: BattleEvent = { type: 'altitude_changed', targetId: actor.id, altitudeFt: to, label: to < 0 ? 'kazarak yer altına indi' : 'yüzeye çıktı', cost: digCost, byId: actor.id, gentle: false, ...(to < 0 ? { burrow: true as const } : {}) };
     return finish(state, [ev]);
   }
   if (!inWater(state, actor) || (to >= 0 && from >= 0)) return null;
   if (to > 0) return fail('Sudan yukarı yalnız yüzeye (0 ft) çıkılır.');
   if (to < -DIVE_MAX_FT) return fail(`Su en çok ${DIVE_MAX_FT} ft derin (bu haritada derinlik verisi yok; varsayılan).`);
   if (to === from) return fail('Zaten o derinlikte.');
-  const cost = (Math.abs(to - from) / ALT.stepFt) * (hasSwimSpeed(actor, state) ? 1 : SWIM_FACTOR);
+  const cost = dikeyHexes(Math.abs(to - from), hasSwimSpeed(actor, state) ? 1 : SWIM_FACTOR, state);
   if (actor.movementUsed + cost > speedHexes(actor, state)) return fail(`Yeterli hareket yok (${Math.abs(to - from)} ft yüzme = ${cost} altıgen).`);
   const cellWhy = verticalCellProblem(state, actor, from, to);
   if (cellWhy) return fail(cellWhy);
@@ -404,7 +405,7 @@ function stairsMove(state: BattleState, actor: Combatant, from: number, to: numb
   const levels = [0, ...stairsAt(state, pos)];
   if (!levels.includes(to)) return fail(`Merdiven yalnız şu yüksekliklere çıkar: ${levels.join(', ')} ft.`);
   if (!levels.includes(from) && !standingOn(state, actor) && from !== 0) return fail('Merdivenden yalnız bir kattan öbürüne geçilir.');
-  const cost = ftToHex(Math.abs(to - from), state);
+  const cost = dikeyHexes(Math.abs(to - from), 1, state);
   if (actor.movementUsed + cost > speedHexes(actor, state)) return fail(`Yeterli hareket yok (${Math.abs(to - from)} ft merdiven = ${cost} altıgen).`);
   const cellWhy = cellsOn(state) ? verticalCellProblem(state, actor, from, to) : null;
   if (cellWhy) return fail(cellWhy);
@@ -424,7 +425,7 @@ function climbMove(state: BattleState, actor: Combatant, from: number, to: numbe
   const cap = climbCapFt(state, actor);
   if (to > cap) return fail(ceilingOver(state, actor) === null ? `Duvar boyu ${cap} ft: daha yükseğe tırmanılmaz.` : `Tavan ${ceilingOver(state, actor)} ft: en çok ${cap} ft tırmanılır.`);
   const d = Math.abs(to - from);
-  const cost = ftToHex(d, state);
+  const cost = dikeyHexes(d, 1, state);
   if (actor.movementUsed + cost > speedHexes(actor, state)) return fail(`Yeterli hareket yok (${d} ft tırmanma = ${cost} altıgen).`);
   return finish(state, [{ type: 'altitude_changed', targetId: actor.id, altitudeFt: to, label: to > from ? 'Tırmanma' : 'İniş (tırmanarak)', cost, byId: actor.id, gentle: false, ...(to > 0 ? { climb: true as const } : {}) }]);
 }

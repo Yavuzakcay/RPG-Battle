@@ -75,7 +75,7 @@ import { flyCapFt } from './battle/altitude';
 import { cloudBaseFt, cloudCastProblem, cloudPointProblem, cloudRing, stormSourceOf } from './battle/cloud';
 import { speedZero as hasSpeedZero } from './rules/conditions';
 import { distance, hexKey, sameHex, type Offset } from './rules/hex';
-import { adjacentFt, adjacentHexes, ftToHex, hexToFt } from './rules/hexScale';
+import { adjacentFt, adjacentHexes, dikeyFtWithin, dikeyHexes, ftToHex, hexToFt } from './rules/hexScale';
 import { SKILLS, SKILL_IDS, skillBonus } from './rules/skills';
 import { GM_CONTEXT, contextFor, dispatch, setDispatchSink, type RemotePrompt, type Session, type SessionWatch } from './ui/session';
 import type { UzakKomut } from './room/host';
@@ -2163,8 +2163,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     ...(inFissure(state, actor) ? [{ key: 'fissureClimb', label: B.k66.climb(-(actor.altitudeFt ?? 0)), act: () => {
       const alt = actor.altitudeFt ?? 0;
       const left = speedHexes(actor, state) - actor.movementUsed;
-      if (left >= ftToHex(-alt, state) * 2 + 1) { reset(); setPickHexCmd({ make: (h) => ({ type: 'vertical_move', actorId, toFt: 0, to: h }), hint: B.k66.climbHint }); setMode('pickHex'); setMenuOpen(false); return; }
-      run({ type: 'vertical_move', actorId, toFt: Math.min(-5, alt + Math.floor(left / 2) * 5) });
+      if (left >= dikeyHexes(-alt, 2, state) + 1) { reset(); setPickHexCmd({ make: (h) => ({ type: 'vertical_move', actorId, toFt: 0, to: h }), hint: B.k66.climbHint }); setMode('pickHex'); setMenuOpen(false); return; }
+      run({ type: 'vertical_move', actorId, toFt: Math.min(-5, alt + dikeyFtWithin(left, 2, state)) });
     } }] : []),
     // Görev ALPHAZAR-RESTRAINED (yalnız arayüz): Game Master'ın yönettiği dalışlı canavar (`data/dalis.json`; Alphazar) için
     // "Dal" (bonus eylem, mevcut `dive` komutu). Yalnız Game Master bağlamı; yapılamıyorsa motorun nedeni.

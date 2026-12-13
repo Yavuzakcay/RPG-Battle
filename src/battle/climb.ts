@@ -22,12 +22,12 @@ import { k73bOn } from './adjacency';
 import { mutlakFt } from './vertical';
 import { HEIGHT_RANGE } from '../map/maps';
 import type { BattleEvent, BattleState, Combatant } from './types';
-import { CLIMB_CLASSES, climbAttempt, climbCheckEvent, climbCostHexes, climbOn, cliffClass, surfaceAt } from './climbing';
+import { CLIMB_CLASSES, climbAttempt, climbCheckEvent, climbOn, cliffClass, surfaceAt } from './climbing';
 import { helpFor, helpUsed } from './helpCheck';
 import { hasStandData, landingFt, standHeights, standingOn, surTop } from './stand';
 import { bandOf } from './cells';
 import dikeyData from '../../data/dikey.json';
-import { adjacentHexes } from '../rules/hexScale';
+import { adjacentHexes, dikeyFtWithin, dikeyHexes } from '../rules/hexScale';
 
 const CLIFF = dikeyData.tirmanma.katmanUcurum;
 
@@ -90,7 +90,7 @@ function executeWallClimb(state: BattleState, actor: Combatant, from: Offset, to
   if (!surf) return fail('Bu duvar tırmanılmaz.');
   const endFt = kind === 'up' ? (surTop(state, to) as number) : landingFt(state, to, alt);
   const ft = Math.abs(endFt - alt);
-  const cost = 1 + climbCostHexes(ft, surf.carpan);
+  const cost = 1 + dikeyHexes(ft, surf.carpan, state);
   const remaining = speedHexes(actor, state) - actor.movementUsed;
   // Kuyruk K73b (sürüm 63+): çok turlu tırmanış: hareket yetmezse yüzde yetebildiği kadar yükselir/iner, sonraki turda sürer.
   if (cost > remaining && k73bOn(state)) {
@@ -125,8 +125,8 @@ function executeWallClimb(state: BattleState, actor: Combatant, from: Offset, to
 function partialRise(state: BattleState, actor: Combatant, from: Offset, cls: { dc: number; carpan: number; tr: string }, topFt: number, remaining: number, what: string, rng: Rng): CommandResult {
   const alt = altitudeOf(actor);
   const cap = ceilingOver(state, actor) === null ? topFt : Math.min(topFt, altitudeCapFt(state, actor));
-  const rise = Math.min(Math.floor(remaining / cls.carpan) * 5, cap - alt);
-  if (rise < 5) return fail(`Hareket yetmiyor: 5 ft tırmanma ${cls.carpan} altıgen, ${Math.max(0, remaining)} kaldı.`);
+  const rise = Math.min(dikeyFtWithin(remaining, cls.carpan, state), cap - alt);
+  if (rise < 5) return fail(`Hareket yetmiyor: 5 ft tırmanma ${dikeyHexes(5, cls.carpan, state)} altıgen, ${Math.max(0, remaining)} kaldı.`);
   const to = alt + rise;
   const cellWhy = verticalCellProblem(state, actor, alt, to);
   if (cellWhy) return fail(cellWhy);
@@ -140,7 +140,7 @@ function partialRise(state: BattleState, actor: Combatant, from: Offset, cls: { 
   }
   push(opportunityAttacks(s, actor.id, { from, to: from, fromAlt: alt, toAlt: to }, rng));
   if ((s.combatants[actor.id]?.hp ?? 0) <= 0) return finish(state, events);
-  push([{ type: 'altitude_changed', targetId: actor.id, altitudeFt: to, label: `tırmanıyor (${topFt - to} ft kaldı)`, cost: climbCostHexes(rise, cls.carpan), byId: actor.id, gentle: false, climb: true }]);
+  push([{ type: 'altitude_changed', targetId: actor.id, altitudeFt: to, label: `tırmanıyor (${topFt - to} ft kaldı)`, cost: dikeyHexes(rise, cls.carpan, state), byId: actor.id, gentle: false, climb: true }]);
   return finish(state, events);
 }
 
@@ -150,14 +150,14 @@ function partialRise(state: BattleState, actor: Combatant, from: Offset, cls: { 
  */
 function partialDescent(state: BattleState, actor: Combatant, from: Offset, to: Offset, cls: { carpan: number }, endFt: number, remaining: number, rng: Rng): CommandResult {
   const alt = altitudeOf(actor);
-  const down = Math.min(Math.floor((remaining - 1) / cls.carpan) * 5, alt - endFt);
-  if (down < 5) return fail(`Hareket yetmiyor: inmek için en az ${1 + cls.carpan} altıgen, ${Math.max(0, remaining)} kaldı.`);
+  const down = Math.min(dikeyFtWithin(remaining - 1, cls.carpan, state), alt - endFt);
+  if (down < 5) return fail(`Hareket yetmiyor: inmek için en az ${1 + dikeyHexes(5, cls.carpan, state)} altıgen, ${Math.max(0, remaining)} kaldı.`);
   const events: BattleEvent[] = [];
   let s = state;
   const push = (evs: BattleEvent[]) => { events.push(...evs); s = applyEvents(s, evs); };
   push(opportunityAttacks(s, actor.id, { from, to, fromAlt: alt, toAlt: alt - down }, rng));
   if ((s.combatants[actor.id]?.hp ?? 0) <= 0) return finish(state, events);
-  push([{ type: 'moved', actorId: actor.id, path: [to], cost: 1 + climbCostHexes(down, cls.carpan) },
+  push([{ type: 'moved', actorId: actor.id, path: [to], cost: 1 + dikeyHexes(down, cls.carpan, state) },
     { type: 'altitude_changed', targetId: actor.id, altitudeFt: alt - down, label: `surdan iniyor (${alt - down - endFt} ft kaldı)`, climb: true }]);
   return finish(state, events);
 }
@@ -235,7 +235,7 @@ function executeClimb59(state: BattleState, actor: Combatant, from: Offset, to: 
   const upFt = mutlakFt(state, { pos: to, altitudeFt: 0 }) - mutlakFt(state, actor, from);
   const cls = upFt > 0 ? cliffClass(state, to) : null;
   if (upFt > 0 && !cls) return fail(`${t.name}: bu uçurum tırmanılmaz.`);
-  const cost = cls ? 1 + climbCostHexes(upFt, cls.carpan) : 1;
+  const cost = cls ? 1 + dikeyHexes(upFt, cls.carpan, state) : 1;
   const remaining = speedHexes(actor, state) - actor.movementUsed;
   // Kuyruk K73b (sürüm 63+): çok turlu tırmanış: uçurumun yüzünde yetebildiği kadar yükselir, sonraki turda `climb` sürer.
   if (cost > remaining && cls && k73bOn(state)) return partialRise(state, actor, from, cls, alt + upFt, remaining, `${actor.name} uçuruma tırmanıyor`, rng);
@@ -277,7 +277,7 @@ function climbLabel0(state: BattleState, actor: Combatant, to: Offset): { up: bo
     const alt = altitudeOf(actor);
     const surf = surfaceAt(state, wk === 'up' ? to : from);
     const ft = Math.abs((wk === 'up' ? (surTop(state, to) as number) : landingFt(state, to, alt)) - alt);
-    return { up: wk === 'up', dc: wk === 'up' && surf && !actor.climbing ? surf.dc : null, cost: surf ? 1 + climbCostHexes(ft, surf.carpan) : null, ft };
+    return { up: wk === 'up', dc: wk === 'up' && surf && !actor.climbing ? surf.dc : null, cost: surf ? 1 + dikeyHexes(ft, surf.carpan, state) : null, ft };
   }
   if (!katmanOn(state)) {
     const up = heightDelta(state, from, to);
@@ -285,7 +285,7 @@ function climbLabel0(state: BattleState, actor: Combatant, to: Offset): { up: bo
   }
   const upFt = mutlakFt(state, { pos: to, altitudeFt: 0 }) - mutlakFt(state, actor, from);
   const cls = upFt > 0 ? cliffClass(state, to) : null;
-  return { up: upFt > 0, dc: cls && altitudeOf(actor) <= 0 ? cls.dc : null, cost: cls ? 1 + climbCostHexes(upFt, cls.carpan) : 1, ft: Math.abs(upFt) };
+  return { up: upFt > 0, dc: cls && altitudeOf(actor) <= 0 ? cls.dc : null, cost: cls ? 1 + dikeyHexes(upFt, cls.carpan, state) : 1, ft: Math.abs(upFt) };
 }
 
 /**

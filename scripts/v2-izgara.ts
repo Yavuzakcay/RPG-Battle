@@ -4,10 +4,11 @@
 //   ... -- --varyant gece                                    # ilk görsel yerine bu varyantın görseli (ad: <kimlik>-<varyant>-v2-izgara.png)
 //   ... -- --cetvel <klasör>                                 # elle köşe/poligon okumak için 100 px cetvelli kopya (depo dışına)
 //   ... -- --etiket                                          # her altıgene "sütun,satır" (1 tabanlı) yazar (elle veri girmek için)
+//   npm run v2-izgara -- --tablo                             # yalnız harita/belgeler/V2-IZGARA.md tablosu (bütün ızgaralar; görsel okunmaz)
 //   ... -- --ham <klasör>                                    # assets-ham kökü (yoksa depo kökü, sonra ana çalışma kopyası)
-// Yazar: harita/<bolge>/onizleme/<kimlik>-v2-izgara.png (v1 geniş haritaların Gemini referansı `<ad>-izgara.png` ile çakışmasın) (görsel ≤ 1600 px genişliğe küçültülür, 256 renk PNG).
+// Yazar: harita/<bolge>/onizleme/<kimlik>-v2-izgara.png (v1 geniş haritaların Gemini referansı `<ad>-izgara.png` ile çakışmasın) (görsel ≤ 1400 px genişliğe küçültülür, 256 renk PNG).
 // Renkler: maske dışı koyu; içeride ince sarı çizgi; engel kırmızı, yarı engel turuncu, rampa camgöbeği (seviye yazılı),
-// yükseklik mavi (seviye yazılı), çıkış yeşil; elle çizilen poligonlar kesikli; köşe noktaları TL/TR/BR/BL.
+// yükseklik mavi (seviye yazılı), derin su lacivert, sığ su açık mavi, uçurum mor, tahta zemin kahve, çıkış yeşil; elle çizilen poligonlar kesikli; köşe noktaları TL/TR/BR/BL.
 // Görsel kaynakları depo dışı (assets-ham/harita-v2/); önizleme PNG'si depoya girer.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -26,7 +27,8 @@ const want = args.filter((a, i) => !a.startsWith('--') && !valued.has(i));
 const varyant = opt('--varyant');
 const cetvel = opt('--cetvel');
 const etiketHepsi = args.includes('--etiket');
-const GENISLIK = 1600;
+const ZEMIN_RENK: Record<string, string> = { w: '#0a4cff', n: '#39c6ff', p: '#c98a3a' };
+const GENISLIK = 1400; // önizleme boyutu: harita başına ≈ 0,6 MB
 
 function hamKok(): string {
   const verilen = opt('--ham') ?? process.env.V2_HAM;
@@ -61,6 +63,8 @@ function svg(v: IzgaraVeri, w: number, h: number, k: number): string {
     else if (b.yariEngel) { fill = '#ff8a00'; fo = 0.4; stroke = '#ffb35c'; so = 0.9; }
     else if (b.rampa) { fill = '#00c8d8'; fo = 0.35; stroke = '#7ff4ff'; so = 0.95; sw = 1.4; }
     else if (b.seviye > 0) { fill = '#2f6bff'; fo = 0.22 + 0.12 * b.seviye; stroke = '#a9c3ff'; so = 0.9; }
+    else if (ZEMIN_RENK[b.harf]) { fill = ZEMIN_RENK[b.harf] as string; fo = 0.3; }
+    if (b.icerde && b.engel && b.harf === 'u') { fill = '#7a3cff'; stroke = '#c9a6ff'; }
     if (b.icerde && b.cikis) { fill = '#1fbf4a'; fo = 0.5; stroke = '#8dff9f'; so = 1; }
     o.push(`<polygon points="${p}" fill="${fill}" fill-opacity="${fo}" stroke="${stroke}" stroke-opacity="${so}" stroke-width="${sw}"/>`);
     if (b.icerde && (b.rampa || b.seviye > 0)) {
@@ -107,6 +111,24 @@ function cetvelSvg(w: number, h: number, k: number, gw: number, gh: number): str
   return o.join('');
 }
 
+/** `harita/belgeler/V2-IZGARA.md`: ızgara başına bir satır, sayılar modelden. */
+function tablo(): void {
+  const o = ['# v2 ızgaraları', '', '`npm run v2-izgara -- --tablo` üretir, elle düzenlenmez. Veri `harita/<bolge>/izgara/<kimlik>.json`, önizleme `harita/<bolge>/onizleme/<kimlik>-v2-izgara.png`.',
+    '', '- **Altıgen**: bütün ızgara; **içeride**: maske içi, yükseltinin altında kalmayan; **yürünür**: içeride ve engelsiz (yarı engel ve su dahil); **kopuk**: çıkıştan yürüyerek ulaşılamayan.',
+    '- Bütün ızgaralar `taslak`: oyun bu veriyi henüz okumuyor.', '',
+    '| Izgara | Bölge | v1 | Görseller | Boyut | Altıgen | İçeride | Engel | Yarı engel | Rampa | Yüksek | Çıkış altıgeni | Yürünür | Kopuk | Not |', '|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|'];
+  const t = { n: 0, toplam: 0, icerde: 0, yurunur: 0 };
+  for (const v of [...IZGARALAR].sort((a, b) => a.bolge.localeCompare(b.bolge) || a.id.localeCompare(b.id))) {
+    const m = izgaraModeli(v), z = m.ozet();
+    t.n++; t.toplam += z.toplam; t.icerde += z.icerde; t.yurunur += z.yurunur;
+    o.push(`| \`${v.id}\` ${v.ad} | ${v.bolge} | ${v.v1 ? `\`${v.v1}\`` : 'yeni'} | ${v.gorseller.map((g) => g.varyant).join(', ')} | ${v.izgara.sutun}×${v.izgara.satir} | ${z.toplam} | ${z.icerde} (%${Math.round((100 * z.icerde) / z.toplam)}) | ${z.engel} | ${z.yariEngel} | ${z.rampa} | ${z.yuksek} | ${z.cikis} | ${z.yurunur} | ${m.kopukHexler().length} | ${v.not ?? ''} |`);
+  }
+  o.push('', `Toplam ${t.n} ızgara, ${t.toplam} altıgen, ${t.icerde} içeride, ${t.yurunur} yürünür.`, '');
+  fs.writeFileSync(path.join(ROOT, 'harita', 'belgeler', 'V2-IZGARA.md'), o.join('\n'));
+  console.log(o[o.length - 2]);
+}
+if (args.includes('--tablo')) { tablo(); process.exit(0); }
+
 const HAM = path.join(hamKok(), 'harita-v2');
 const liste = IZGARALAR.filter((v) => want.length === 0 || want.includes(v.id));
 if (liste.length === 0) throw new Error(`Izgara bulunamadı: ${want.join(', ') || '(hiç yok)'}`);
@@ -121,9 +143,17 @@ for (const v of liste) {
   if (!fs.existsSync(src)) { console.error(`${v.id}: görsel yok: ${src}`); hata = true; continue; }
   const meta = await sharp(src).metadata();
   if (meta.width !== g.boyut[0] || meta.height !== g.boyut[1]) { console.error(`${v.id}: görsel ${meta.width}×${meta.height}, veride ${g.boyut.join('×')}`); hata = true; continue; }
-  const k = Math.min(1, GENISLIK / g.boyut[0]);
-  const w = Math.round(g.boyut[0] * k), h = Math.round(g.boyut[1] * k);
-  const taban = sharp(src).resize(w, h);
+  const [gw, gh] = v.gorseller[0]!.boyut;
+  const k = Math.min(1, GENISLIK / gw);
+  const w = Math.round(gw * k), h = Math.round(gh * k);
+  let taban = sharp(src).resize(w, h);
+  if (g.hiza) {
+    // Az kaymış varyant: ilk görselin çerçevesine yeniden örneklenir (ızgara ilk görselin pikselinde).
+    const { olcek: [ox, oy], kayma: [kx, ky] } = g.hiza;
+    const uW = Math.round(g.boyut[0] / ox), uH = Math.round(g.boyut[1] / oy), sol = Math.round(-kx / ox), ust = Math.round(-ky / oy);
+    const buyuk = await sharp(src).resize(uW, uH, { fit: 'fill' }).extend({ left: Math.max(0, sol), top: Math.max(0, ust), right: Math.max(0, gw - uW) + Math.max(0, -sol), bottom: Math.max(0, gh - uH) + Math.max(0, -ust), extendWith: 'copy' }).toBuffer();
+    taban = sharp(await sharp(buyuk).extract({ left: Math.max(0, -sol), top: Math.max(0, -ust), width: gw, height: gh }).toBuffer()).resize(w, h);
+  }
   if (cetvel) {
     fs.mkdirSync(cetvel, { recursive: true });
     const c = path.join(cetvel, `${v.id}-cetvel.png`);
@@ -133,8 +163,11 @@ for (const v of liste) {
   const ad = varyant && varyant !== v.gorseller[0]?.varyant ? `${v.id}-${varyant}-v2-izgara.png` : `${v.id}-v2-izgara.png`;
   const out = path.join(ROOT, 'harita', v.bolge, 'onizleme', ad);
   fs.mkdirSync(path.dirname(out), { recursive: true });
-  await taban.composite([{ input: Buffer.from(svg(v, w, h, k)) }]).png({ palette: true, colors: 256, quality: 90, effort: 8 }).toFile(out);
-  const oz = izgaraModeli(v).ozet();
+  await taban.composite([{ input: Buffer.from(svg(v, w, h, k)) }]).png({ palette: true, colors: 256, quality: 80, effort: 8 }).toFile(out);
+  const model = izgaraModeli(v), oz = model.ozet();
+  const kopuk = model.kopukHexler();
+  if (kopuk.length) console.log(`  kopuk (çıkıştan ulaşılamıyor) ${kopuk.length}: ${kopuk.map((o) => `${o.col + 1},${o.row + 1}`).join(' ')}`);
+  if (model.tutmayan.length) console.log(`  hex tutmuyor: ${model.tutmayan.join(', ')}`);
   console.log(`${yol} → ${path.relative(ROOT, out)} (${Math.round(fs.statSync(out).size / 1024)} kB) ${v.izgara.sutun}×${v.izgara.satir}: içeride ${oz.icerde}/${oz.toplam}, engel ${oz.engel}, yarı ${oz.yariEngel}, rampa ${oz.rampa}, yüksek ${oz.yuksek}, çıkış ${oz.cikis}`);
 }
 if (hata) process.exit(1);

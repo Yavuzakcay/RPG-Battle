@@ -14,7 +14,7 @@
  * Saf; zar atmaz.
  */
 import { hexKey, neighbors, type Offset } from '../rules/hex';
-import { dataFt } from '../rules/hexScale';
+import { costHexes, dataFt, hexToFt } from '../rules/hexScale';
 import { terrainOf } from '../map/terrain';
 import { globalRule } from './ruleControl';
 import { k73cOn } from './k73cSurum';
@@ -72,9 +72,9 @@ const bonusFt = (r: object): number => dataFt(r, 'rangeBonusFt', 'rangeBonusHexe
 /** Bir seviyenin ft karşılığı (Game Master parametresi; anahtar kapalıyken de gösterim için). */
 export const levelFeet = (state: Pick<BattleState, 'map'>): number => num(state.map?.ruleParams?.heightFall?.levelFt, 10);
 
-/** Tırmanma DC'si ve seviye başına ek hareket. */
+/** Tırmanma DC'si ve seviye başına ek hareket (kural değeri 5 ft altıgeni cinsinden; ince ızgarada aynı ft). */
 export const climbDc = (state: St): number => num(heightMoveRule(state)?.climbDc, 12);
-export const levelCost = (state: St): number => num(heightMoveRule(state)?.levelCost, 1);
+export const levelCost = (state: St): number => costHexes(hexToFt(num(heightMoveRule(state)?.levelCost, 1), null), state);
 
 /** İki komşu altıgen arası doğrudan yürünebilir mi (2+ seviye ve rampa yok = duvar/uçurum). */
 export function isCliff(state: Pick<BattleState, 'map'>, from: Offset, to: Offset): boolean {

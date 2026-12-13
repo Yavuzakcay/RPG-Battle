@@ -67,7 +67,7 @@ import { adjustDamage } from '../rules/damage';
 import { monsters, spells } from '../data';
 import { availableForms, wildShapeFeature } from './druid';
 import { costsFrom, distance, hexKey, neighbors, offsetToAxial, sameHex, withinRange, type Offset } from '../rules/hex';
-import { adjacentFt, adjacentHexes, ftToHex, hexesWithin, hexToFt, withinFt } from '../rules/hexScale';
+import { adjacentFt, adjacentHexes, dikeyFtWithin, dikeyHexes, ftToHex, hexesWithin, hexToFt, withinFt } from '../rules/hexScale';
 import { execute } from './commands';
 import { canSneak, meleeOf, spellOf } from './features';
 import { standUpProblem } from './grapple';
@@ -81,7 +81,7 @@ import { danceLinked, isCombined } from './danceLights';
 import { masteryMechanic } from '../rules/mastery';
 import { heightOf } from './cover';
 import { heightAt, heightCombatRule, katmanOn } from './heights';
-import { climbCostHexes, climbOdds, surfaceAt, surfacesNear } from './climbing';
+import { climbOdds, surfaceAt, surfacesNear } from './climbing';
 import { hasStandData, katlarOf, stairsAt, standAlt, standingOn, surTop } from './stand';
 import { absBand, k9On } from './vertical';
 
@@ -2845,7 +2845,7 @@ function climbToward(state: BattleState, actor: Combatant, near: (h: Offset) => 
     const left = speedHexes(actor, state) - actor.movementUsed;
     const alt = actor.altitudeFt ?? 0;
     if (face) {
-      const toFt = Math.min(face.topFt, alt + Math.floor(left / face.carpan) * 5);
+      const toFt = Math.min(face.topFt, alt + dikeyFtWithin(left, face.carpan, state));
       if (toFt > alt) {
         const cmd: Command = { type: 'vertical_move', actorId: actor.id, toFt };
         if (tryCmd(state, actor, cmd).ok) return cmd;
@@ -3068,7 +3068,7 @@ function perchCommand(state: BattleState, actor: Combatant, now: Command | null,
       const surf = top !== null ? surfaceAt(state, h) : null;
       if (!surf || climbOdds(actor, surf.dc, state) < K73A.surBasari) continue;
       // Kuyruk K73b (sürüm 63+): bu tura sığmayan tırmanış çok turlu başlar (tepe getirisi varsayımsal durumda ölçülür).
-      if (v63 && top !== null && 1 + climbCostHexes(top - altitudeOf(actor), surf.carpan) > speedHexes(actor, state) - actor.movementUsed) {
+      if (v63 && top !== null && 1 + dikeyHexes(top - altitudeOf(actor), surf.carpan, state) > speedHexes(actor, state) - actor.movementUsed) {
         const multi = perchMulti(state, actor, h, top, surf.carpan, cur);
         if (multi) return multi;
         continue;
@@ -3347,9 +3347,9 @@ function dropCommand(state: BattleState, actor: Combatant, now: Command | null, 
 function perchMulti(state: BattleState, actor: Combatant, h: Offset, top: number, carpan: number, cur: number): Command | null {
   const speed = speedHexes(actor, state);
   const left = speed - actor.movementUsed;
-  const need = 1 + climbCostHexes(top - altitudeOf(actor), carpan);
+  const need = 1 + dikeyHexes(top - altitudeOf(actor), carpan, state);
   const turns = 1 + Math.ceil((need - left) / speed);
-  if (left < carpan || speed <= 0 || turns > K73B.surTurSiniri) return null;
+  if (left < dikeyHexes(5, carpan, state) || speed <= 0 || turns > K73B.surTurSiniri) return null;
   // Getiri: yürüyerek aynı sürede bir düşmanın yanına varılabiliyorsa tırmanmaz (yol mesafesi, K73a alanı).
   if (actor.pos && approachField(state, actor, foesOf(state, actor))(actor.pos) <= left + speed * (turns - 1)) return null;
   const me: Combatant = { ...actor, pos: h, altitudeFt: top, climbing: undefined, movementUsed: speed };

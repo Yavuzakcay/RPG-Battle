@@ -1,11 +1,13 @@
 {
-  "note": "Görev V2-HARITA A (Aşama 1): v2 ızgara verisinin sınırları ve ince ızgara boyut kuralı. Izgara verisi harita/<bolge>/izgara/<kimlik>.json; modül src/map/izgara/. Oyun kuralı değil: savaş bu veriyi okumaz (Aşama 2+). `inceCarpan` [pay, payda]: v1 sütun/satır × 5/3 (5 ft hex → ≈ 3 ft hex; fiziksel boyut korunur). `kenarPayi`: köşe noktalarının görsel dışına taşabileceği pay (görsel boyutunun oranı).",
+  "note": "Görev V2-HARITA A (Aşama 1): v2 ızgara verisinin sınırları ve ince ızgara boyut kuralı. Izgara verisi harita/<bolge>/izgara/<kimlik>.json; modül src/map/izgara/. Oyun kuralı değil: savaş bu veriyi okumaz (Aşama 2+). `inceCarpan` [pay, payda]: v1 sütun/satır × 5/3 (5 ft hex → ≈ 3 ft hex; fiziksel boyut korunur). `kenarPayi`: köşe noktalarının görsel dışına taşabileceği pay (görsel boyutunun oranı). `kucukEngelPay`: hiçbir altıgen merkezini tutmayan engel poligonu, en çok kapladığı altıgeni yalnız altıgenin bu payından fazlasını kaplıyorsa tutar (yoksa önizleme betiği \"hex tutmuyor\" diye yazar). `harf`: zemin harfi varsayılanları (poligonda `harf` yoksa). `ertelendi` durumundaki ızgara testlerde, tabloda ve toplu önizlemede yoktur.",
   "inceHexFt": 3,
   "inceCarpan": [5, 3],
   "sutun": { "min": 3, "max": 120 },
   "satir": { "min": 3, "max": 80 },
   "seviye": { "min": -3, "max": 8 },
   "kenarPayi": 0.5,
-  "durumlar": ["taslak", "onayli"],
+  "kucukEngelPay": 0.1,
+  "harf": { "disari": "#", "acik": ".", "engel": "s", "yariEngel": "x" },
+  "durumlar": ["taslak", "onayli", "ertelendi"],
   "duzlemler": ["zemin", "tavan"]
 }

@@ -10,7 +10,8 @@
  * Alanlar tek çağrıda bir kez (düşmana yürüyüş alanı: çok kaynaklı, ters yönlü Dijkstra), duruma bağlı önbellek.
  */
 import { neighbors, hexKey, findPath, type Offset } from '../../rules/hex';
-import { ALT, altitudeOf, climbingAloft } from '../altitude';
+import { dikeyFtWithin, dikeyHexes } from '../../rules/hexScale';
+import { altitudeOf, climbingAloft } from '../altitude';
 import { climbOdds, dexClimber, holdSurface, surfacesNear } from '../climbing';
 import { moveCostFn, occupantAt, terrainAt } from '../movement';
 import { speedHexes } from '../reduce';
@@ -132,7 +133,7 @@ function decide(state: BattleState, actor: Combatant, foes: Combatant[], near: R
     for (const [k, c] of aloftCosts(state, actor, a)) {
       const h = parse(k);
       if (c === 0 || !standable(state, h, actor.id)) continue;
-      const score = climbCost + c + (a / ALT.stepFt) * step(h, a) + at(h);
+      const score = climbCost + c + dikeyHexes(a, step(h, a), state) + at(h);
       if (!best || score < best.score) best = { score, kind: 'move', to: h };
     }
     return best;
@@ -143,32 +144,32 @@ function decide(state: BattleState, actor: Combatant, foes: Combatant[], near: R
     const p = easiest ? climbOdds(actor, easiest.dc, state) : 0;
     if (p <= 0) return null;
     const walk = at(pos);
-    const cross = crossFrom(top, (top / ALT.stepFt) * kTop + (1 / p - 1) * kTop);
+    const cross = crossFrom(top, dikeyHexes(top, kTop, state) + (1 / p - 1) * dikeyHexes(5, kTop, state));
     if (!cross || !Number.isFinite(cross.score)) return null;
     if (Number.isFinite(walk) && walk < 2 * cross.score) return null;
-    const toFt = Math.min(top, Math.floor(left / kTop) * ALT.stepFt);
+    const toFt = Math.min(top, dikeyFtWithin(left, kTop, state));
     if (toFt <= 0) return null;
     const cmd: Command = { type: 'vertical_move', actorId: actor.id, toFt };
     return tryCmd(state, actor, cmd).ok ? cmd : null;
   }
   // Duvarda: in / ilerle / tepeye çık.
   const kHere = step(pos, alt);
-  const opts: Option[] = [{ score: (alt / ALT.stepFt) * kHere + at(pos), kind: 'down' }];
+  const opts: Option[] = [{ score: dikeyHexes(alt, kHere, state) + at(pos), kind: 'down' }];
   const move = crossFrom(alt, 0);
   if (move) opts.push(move);
   if (top > alt) {
-    const up = crossFrom(top, ((top - alt) / ALT.stepFt) * kTop);
+    const up = crossFrom(top, dikeyHexes(top - alt, kTop, state));
     if (up) opts.push({ ...up, kind: 'up', toFt: top });
   }
   const best = opts.reduce((a, b) => (b.score < a.score ? b : a));
   if (best.kind === 'down' || !Number.isFinite(best.score)) {
-    const toFt = Math.max(0, alt - Math.floor(left / kHere) * ALT.stepFt);
+    const toFt = Math.max(0, alt - dikeyFtWithin(left, kHere, state));
     if (toFt >= alt) return null;
     const cmd: Command = { type: 'vertical_move', actorId: actor.id, toFt };
     return tryCmd(state, actor, cmd).ok ? cmd : null;
   }
   if (best.kind === 'up') {
-    const toFt = Math.min(top, alt + Math.floor(left / kTop) * ALT.stepFt);
+    const toFt = Math.min(top, alt + dikeyFtWithin(left, kTop, state));
     if (toFt <= alt) return null;
     const cmd: Command = { type: 'vertical_move', actorId: actor.id, toFt };
     return tryCmd(state, actor, cmd).ok ? cmd : null;
