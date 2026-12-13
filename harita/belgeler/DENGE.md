@@ -2,6 +2,21 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: BRONZ-SENARYO-SEVIYE (2026-12-13, kural sürümü değişmedi) — bronz senaryolarının 1. ve 3. seviye listeleri, ölçülmedi
+
+`bronz-liman`, `bronz-deniz-gemi`, `bronz-deniz-ada` (DENGE-SIFIR'da yalnız boss ölçümü için eklendi; 5. seviye listesi zorunlu
+iskelet) 1. ve 3. seviye listesiz kalmıştı, `src/sim/balance.test.ts` "1. ve 3. seviye düşman listeleri" kırmızıydı. Listeler
+5. seviye iskeletinden haritanın ortam listesine (`data/monster-ortamlari.json`) uyarak kabaca ölçeklendi; **denge ölçümü
+yapılmadı**, satırlar aralık dışı olabilir:
+
+| Senaryo | 1. seviye | 3. seviye | 5. seviye (aynı) |
+|---|---|---|---|
+| bronz-liman (`sehir-meydani`; Bronz Yavru ortamda yok) | 2× guard | 1× spy | 1× bronze-dragon-wyrmling |
+| bronz-deniz-gemi | 2× giant-crab | 1× bronze-dragon-wyrmling | 1× bronze-dragon-wyrmling |
+| bronz-deniz-ada | 2× giant-crab | 1× bronze-dragon-wyrmling | 1× bronze-dragon-wyrmling |
+
+Boss satırları (13. ve 20. seviye) ve `data/boss-denge-olcum.json` imzaları değişmedi.
+
 ## Not: OMEGA-DREN (2026-12-12, kural sürümü 142) — Omega nefesinin can düşüşü, Omega yeniden ölçümü ve Omegazar ayarı
 
 Ölçüm: `npm run sim:boss -- 100 --boss <kimlik> --partiler k18-fighter,k18-wizard --kol hazırlıklı` (iki partinin ortalaması,
