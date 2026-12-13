@@ -21,7 +21,7 @@
   "ssx.ss..........x...............g..",
   "sssss...tt...llx...................",
   "ssssx........s.s...................",
-  "ssxx.s.s.x...sssss...........r.....",
+  "ssxx.s.s.x...ssssss..........r.....",
   "stx.ss.ss....ssssss....gg...rrr....",
   "tttg..s......ssssss.....g.......g..",
   "tttt.t.......ssssss......g.......ss",
@@ -92,7 +92,7 @@
   [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
  ],
  "objects": [
-  {"id":"kapi","kind":"gate","at":[20,9],"state":"closed","kaplar":[[20,10]]},
+  {"id":"kapi","kind":"gate","at":[20,9],"state":"closed","kaplar":[[20,8],[20,10]]},
   {"id":"kol","kind":"lever","at":[19,8]},
   {"id":"balista","kind":"ballista","at":[19,7]}
  ],

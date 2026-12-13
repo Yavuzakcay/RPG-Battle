@@ -22,7 +22,7 @@
  */
 import ayar from '../../../data/v2-izgara.json';
 import darKenar from '../../../data/dar-kenar.json';
-import { distance, type Offset } from '../../rules/hex';
+import { distance, neighbors, type Offset } from '../../rules/hex';
 import { isStandable, TERRAIN } from '../terrain';
 import {
   dikdortgenDortgen, duzlemBoyutu, duzlemdenHex, hexKoseleri, hexMerkezi, kaplamaOrani, poligonIcinde, ters, uygula,
@@ -295,6 +295,7 @@ export function izgaraModeli(veri: IzgaraVeri): IzgaraModeli {
       const z = veri.zemin?.find((a) => poligonIcinde(p, a.poligon)); return z ? { tur: 'zemin', a: z } : { tur: 'acik' };
     };
     const n = darKenar.ornek;
+    const kapali = new Map<HexBilgi, HexBilgi>();
     for (const b of bilgiler) {
       if (!b.icerde || b.rampa) continue;
       const ust = dusmeli.find((a) => a.ad === b.engel);
@@ -321,6 +322,7 @@ export function izgaraModeli(veri: IzgaraVeri): IzgaraModeli {
         const iyi = [...sayim.values()].sort((a, c) => c.n - a.n)[0];
         const harf = !iyi ? undefined : iyi.b.tur === 'acik' ? ayar.harf.acik : iyi.b.a?.harf ?? (iyi.b.tur === 'yari' ? ayar.harf.yariEngel : ayar.harf.engel);
         if (pay < darKenar.acilir || !iyi || !harf || !TERRAIN[harf] || !isStandable(TERRAIN[harf]!)) continue;
+        kapali.set(b, { ...b });
         delete b.engel;
         delete b.yukseklik;
         if (iyi.b.tur === 'yari') b.yariEngel = iyi.b.a!.ad;
@@ -330,6 +332,17 @@ export function izgaraModeli(veri: IzgaraVeri): IzgaraModeli {
       }
       b.kenar = pay;
       b.dusmeFt = ft;
+    }
+    // Yürünen zemine (başka açılan altıgenler üstünden de) değmeyen açılmış kenar uçurumda kalan adacıktır: geri kapanır.
+    const bagli = new Set(bilgiler.filter((b) => b.icerde && !b.engel && !b.acilan).map((b) => anahtar(b.hex)));
+    for (let degisti = true; degisti;) {
+      degisti = false;
+      for (const b of kapali.keys()) if (!bagli.has(anahtar(b.hex)) && neighbors(b.hex, { cols: sutun, rows: satir }).some((h) => bagli.has(anahtar(h)))) { bagli.add(anahtar(b.hex)); degisti = true; }
+    }
+    for (const [b, eski] of kapali) {
+      if (bagli.has(anahtar(b.hex))) continue;
+      delete b.acilan; delete b.yariEngel; delete b.kenar; delete b.dusmeFt;
+      Object.assign(b, eski);
     }
   }
 
