@@ -8,7 +8,7 @@ import { izgaraModeli, type IzgaraModeli, type IzgaraVeri } from './model';
 
 /** Depo kökünden göreli yol → veri. */
 export const IZGARA_DOSYALARI: Readonly<Record<string, IzgaraVeri>> = Object.fromEntries(
-  Object.entries(import.meta.glob<IzgaraVeri>(['../../../harita/*/izgara/*.json', '!**/*.tasima.json'], { eager: true, import: 'default' }))
+  Object.entries(import.meta.glob<IzgaraVeri>(['../../../harita/*/izgara/*.json', '!**/*.tasima.json', '!**/*.harita.json'], { eager: true, import: 'default' }))
     .map(([p, v]) => [p.replace(/^(\.\.\/)+/, ''), v]),
 );
 

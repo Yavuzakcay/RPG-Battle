@@ -11,10 +11,11 @@ import { zoneHexes } from '../battle/zones';
 import type { BattleState, Combatant } from '../battle/types';
 import { gridOf } from './mapView';
 import { ruleOf } from '../battle/maprules';
+import { kenarVerisi } from '../battle/darKenar';
 import k74 from '../../data/k74.json';
 
-export type HazardKind = 'surface' | 'aura' | 'barrier' | 'fireSpread' | 'mud' | 'move' | 'oa' | 'threat';
-export const HAZARD_KINDS: HazardKind[] = ['surface', 'aura', 'barrier', 'fireSpread', 'mud', 'move', 'oa', 'threat'];
+export type HazardKind = 'surface' | 'aura' | 'barrier' | 'fireSpread' | 'mud' | 'edge' | 'move' | 'oa' | 'threat';
+export const HAZARD_KINDS: HazardKind[] = ['surface', 'aura', 'barrier', 'fireSpread', 'mud', 'edge', 'move', 'oa', 'threat'];
 
 const FLAMMABLE = new Set(['oil', 'slick', 'burningWeb']);
 
@@ -52,6 +53,8 @@ export function hazardHexes(state: BattleState, o: { actorId?: string; movable?:
     if (r) letters.add(typeof r.terrain === 'string' ? r.terrain : def);
   }
   if (letters.size) (state.map?.tiles ?? []).forEach((row, r) => [...row].forEach((ch, c) => { if (letters.has(ch)) add({ col: c, row: r }, 'mud'); }));
+  // Dar kenar (145+): zemini uçurumla paylaşılan altıgenler.
+  for (const k of Object.keys(kenarVerisi(state)?.pay ?? {})) add(k, 'edge');
   for (const k of o.movable ?? []) add(k, 'move');
   const actor = o.actorId ? state.combatants[o.actorId] : undefined;
   if (actor) {

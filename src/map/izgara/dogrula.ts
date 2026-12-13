@@ -107,6 +107,8 @@ export function izgaraHatalari(v: IzgaraVeri, opts: { haritalar?: ReadonlySet<st
       if (a.harf === undefined ? zorunlu : typeof a.harf !== 'string' || a.harf.length !== 1 || (opts.harfler && !opts.harfler.has(a.harf))) ekle(`${ad} "${a.ad}": harf bilinen tek bir zemin harfi olmalı`);
     });
   }
+  // Dar kenar (`data/dar-kenar.json`): düşme derinliği 10 ft ve üstü (altı hasarsız), 10'un katı.
+  for (const a of [...(v.engeller ?? []), ...(v.zemin ?? [])]) if (a.dusme !== undefined && !(tamsayi(a.dusme?.ft, 10, 200) && a.dusme.ft % 10 === 0)) ekle(`"${a.ad}": dusme.ft 10..200 ve 10'un katı olmalı`);
   const nesneIds = new Set<string>();
   (v.nesneler ?? []).forEach((n, i) => {
     if (typeof n?.id !== 'string' || !NESNE.test(n.id)) ekle(`nesne ${i + 1}: id geçersiz`);

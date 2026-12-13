@@ -21,6 +21,7 @@
  *   kullanıcı kararı bekliyor; ölçüm için `kaplama` hazır.
  */
 import ayar from '../../../data/v2-izgara.json';
+import darKenar from '../../../data/dar-kenar.json';
 import { distance, type Offset } from '../../rules/hex';
 import { isStandable, TERRAIN } from '../terrain';
 import {
@@ -42,9 +43,11 @@ export interface IzgaraTanimi {
 }
 export interface AdliPoligon { ad: string; poligon: Poligon }
 /** Engel ve yarı engel: `harf` haritanın zemin harfi (`data/v2-izgara.json` `harf` varsayılanı: engel s, yarı engel x). */
-export interface EngelPoligonu extends AdliPoligon { harf?: string }
+export interface EngelPoligonu extends AdliPoligon { harf?: string; dusme?: Dusme }
 /** Engel olmayan zemin (su, köprü, çalılık…): engelsiz altıgenin harfi. */
-export interface ZeminBolgesi extends AdliPoligon { harf: string }
+export interface ZeminBolgesi extends AdliPoligon { harf: string; dusme?: Dusme }
+/** Düşülecek yer (Dar kenar kuralı, `data/dar-kenar.json`): derinlik ft. Harften tahmin edilmez; yazılmayan bölgenin kenarı yok. */
+export interface Dusme { ft: number }
 /** Görselde yeri olan harita nesnesi (kapı, kepenk, zincir, köprü): kapladığı altıgenler merkezden, yoksa ortasındaki altıgen. */
 export interface NesneYeri { id: string; tur: string; poligon: Poligon }
 export interface CikisBolgesi extends AdliPoligon { /** Hedef harita kimliği ya da null (hub/dışarı). */ hedef?: string | null }
@@ -112,6 +115,12 @@ export interface HexBilgi {
   cikis?: string;
   /** Zemin harfi (`src/map/terrain.ts`): dışarıda `#`, engel/yarı engel/zemin bölgesinin harfi, yoksa açık zemin. */
   harf: string;
+  /** Düşülecek yere değen yürünür altıgende zemin payı (yüzde; `data/dar-kenar.json` `sayilmaz` altı). */
+  kenar?: number;
+  /** Düşülecek yerin derinliği (ft; yalnız `kenar` varsa). */
+  dusmeFt?: number;
+  /** Merkezi uçurumda ama zemini yeterli olduğu için dar kenar olarak açılan altıgen. */
+  acilan?: true;
   /** Ekrandaki merkez (piksel). */
   ekran: Nokta;
 }
@@ -143,6 +152,8 @@ export interface IzgaraModeli {
   hepsi(): readonly HexBilgi[];
   /** Altıgenin ekrandaki alanının poligonla kaplanan payı (0–1). */
   kaplama(o: Offset, pol: Poligon): number;
+  /** Altıgen poligona sayılır mı: merkezi içinde, ya da dar kenar olarak açıldı ve yeterince kaplıyor (köprü kenarı). */
+  poligonTutar(b: HexBilgi, pol: Poligon): boolean;
   /** Görselde yeri verilen nesnenin altıgenleri (boşsa oyun alanı dışında). */
   nesneHexleri(id: string): Offset[];
   /** Harita JSON'unun `tiles` satırları (zemin harfleri). */
@@ -273,6 +284,55 @@ export function izgaraModeli(veri: IzgaraVeri): IzgaraModeli {
     if (z && TERRAIN[z.harf] && !isStandable(TERRAIN[z.harf]!)) b.engel = z.ad;
   }
 
+  // 5) Dar kenar: düşülecek yere (`dusme`) değen altıgende zemin payı, örnek noktalarla (üst üste binen poligonda ilk eşleşen
+  // kazanır, zemin harfiyle aynı sıra). Merkezi uçurumda ama zemini `acilir`dan çok olan altıgen baskın zeminiyle açılır.
+  const dusmeli = [...(veri.engeller ?? []), ...(veri.zemin ?? [])].filter((a) => a.dusme);
+  if (dusmeli.length) {
+    type Bolge = { tur: 'engel' | 'yari' | 'zemin' | 'acik'; a?: EngelPoligonu | ZeminBolgesi };
+    const bolgeAt = (p: Nokta): Bolge => {
+      const e = veri.engeller?.find((a) => poligonIcinde(p, a.poligon)); if (e) return { tur: 'engel', a: e };
+      const y = veri.yariEngel?.find((a) => poligonIcinde(p, a.poligon)); if (y) return { tur: 'yari', a: y };
+      const z = veri.zemin?.find((a) => poligonIcinde(p, a.poligon)); return z ? { tur: 'zemin', a: z } : { tur: 'acik' };
+    };
+    const n = darKenar.ornek;
+    for (const b of bilgiler) {
+      if (!b.icerde || b.rampa) continue;
+      const ust = dusmeli.find((a) => a.ad === b.engel);
+      if (b.engel && !ust) continue;
+      const kose = hexKoseleri(b.hex);
+      const kx = kose.map((q) => q[0]), ky = kose.map((q) => q[1]);
+      const x0 = Math.min(...kx), x1 = Math.max(...kx), y0 = Math.min(...ky), y1 = Math.max(...ky);
+      let hepsi = 0, bos = 0, ft = 0;
+      const sayim = new Map<string, { n: number; b: Bolge; seviye: number }>();
+      for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+        const q: Nokta = [x0 + ((x1 - x0) * (i + 0.5)) / n, y0 + ((y1 - y0) * (j + 0.5)) / n];
+        if (!poligonIcinde(q, kose)) continue;
+        hepsi++;
+        const p = noktaEkran(b.hex, q);
+        const g = bolgeAt(p);
+        if (g.a?.dusme) { bos++; ft = Math.max(ft, g.a.dusme.ft); continue; }
+        const k = `${g.tur}:${g.a?.ad ?? ''}`;
+        const s = sayim.get(k) ?? { n: 0, b: g, seviye: yukseklikler.find((yb) => yb.seviye >= 0 && poligonIcinde(p, yb.poligon))?.seviye ?? 0 };
+        s.n++; sayim.set(k, s);
+      }
+      const pay = Math.round((100 * (hepsi - bos)) / hepsi);
+      if (!bos || pay >= darKenar.sayilmaz) continue;
+      if (ust) {
+        const iyi = [...sayim.values()].sort((a, c) => c.n - a.n)[0];
+        const harf = !iyi ? undefined : iyi.b.tur === 'acik' ? ayar.harf.acik : iyi.b.a?.harf ?? (iyi.b.tur === 'yari' ? ayar.harf.yariEngel : ayar.harf.engel);
+        if (pay < darKenar.acilir || !iyi || !harf || !TERRAIN[harf] || !isStandable(TERRAIN[harf]!)) continue;
+        delete b.engel;
+        delete b.yukseklik;
+        if (iyi.b.tur === 'yari') b.yariEngel = iyi.b.a!.ad;
+        b.harf = harf;
+        b.seviye = iyi.seviye;
+        b.acilan = true;
+      }
+      b.kenar = pay;
+      b.dusmeFt = ft;
+    }
+  }
+
   const icindeMi = (o: Offset): boolean => o.col >= 0 && o.row >= 0 && o.col < sutun && o.row < satir;
   const ekrandanHex = (p: Nokta): Offset | null => {
     for (const m of rampalar) {
@@ -323,10 +383,11 @@ export function izgaraModeli(veri: IzgaraVeri): IzgaraModeli {
     };
   };
 
+  const poligonTutar = (b: HexBilgi, p: Poligon): boolean => poligonIcinde(b.ekran, p) || (!!b.acilan && kaplama(b.hex, p) * 100 >= darKenar.acilir);
   const nesneHexleri = (id: string): Offset[] => {
     const n = veri.nesneler?.find((x) => x.id === id);
     if (!n) return [];
-    const ic = bilgiler.filter((b) => b.icerde && poligonIcinde(b.ekran, n.poligon)).map((b) => b.hex);
+    const ic = bilgiler.filter((b) => b.icerde && poligonTutar(b, n.poligon)).map((b) => b.hex);
     if (ic.length) return ic;
     const orta: Nokta = [n.poligon.reduce((t, p) => t + p[0], 0) / n.poligon.length, n.poligon.reduce((t, p) => t + p[1], 0) / n.poligon.length];
     const o = ekrandanHex(orta);
@@ -334,7 +395,7 @@ export function izgaraModeli(veri: IzgaraVeri): IzgaraModeli {
   };
   const zeminSatirlari = (): string[] => Array.from({ length: satir }, (_, w) => Array.from({ length: sutun }, (_, c) => bilgiMap.get(anahtar({ col: c, row: w }))!.harf).join(''));
 
-  return { veri, nesneHexleri, zeminSatirlari, hexEkran, hexKoseEkran, ekrandanHex, bilgi: (o) => bilgiMap.get(anahtar(o)), hepsi: () => bilgiler, kaplama, tutmayan, kopukHexler, ozet };
+  return { veri, nesneHexleri, zeminSatirlari, hexEkran, hexKoseEkran, ekrandanHex, bilgi: (o) => bilgiMap.get(anahtar(o)), hepsi: () => bilgiler, kaplama, poligonTutar, tutmayan, kopukHexler, ozet };
 }
 
 /** Görev V2-HARITA A kuralı: ince ızgara boyutu = v1 boyutu × pay / payda (yuvarlak). 15×7 → 25×12, 21×11 → 35×18, 31×17 → 52×28. */

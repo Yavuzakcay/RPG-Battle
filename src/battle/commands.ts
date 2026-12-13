@@ -920,7 +920,7 @@ function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, r
     const stood = standUpEvents(actor, state);
     // Kuyruk 20 A2: kalkacak hareket kalmadıysa (hız 0 değilken) sürünür (SRD 5.2.1 Crawling; kural sürümü 2).
     const crawl = typeof stood === 'string' && cmd.type === 'move' && srdConditions(state) && !speedZero(actor.conditions);
-    if (crawl) return executeMove(state, actor, cmd.to, rng);
+    if (crawl) return executeMove(state, actor, cmd.to, rng, cmd.dikkatli);
     if (typeof stood === 'string') return fail(stood);
     const up = applyEvents(state, stood);
     const r = executeCommand(up, cmd, ctx, rng);
@@ -955,7 +955,7 @@ function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, r
       && !actor.effects?.some((e) => e.levitate) && !(actor.pos && stairsAt(state, actor.pos).length)))) return fail('Binici varken tırmanılamaz: bineğin tırmanma hızı yok.');
   // Kuyruk MB1 (68+, B13 ⚠): binicisi üstündeki binek kazamaz (yer altında binici yok); suya dalış serbest.
   if (actor.rider && binekOn(state) && cmd.type === 'vertical_move' && !cmd.targetId && !cmd.objectId && cmd.toFt < 0 && !inWater(state, actor)) return fail('Binici varken kazılamaz: önce binici insin.');
-  if (cmd.type === 'move') return cmd.toFt !== undefined ? executeAirMove(state, actor, cmd.to, cmd.toFt, rng) : executeMove(state, actor, cmd.to, rng);
+  if (cmd.type === 'move') return cmd.toFt !== undefined ? executeAirMove(state, actor, cmd.to, cmd.toFt, rng) : executeMove(state, actor, cmd.to, rng, cmd.dikkatli);
   if (cmd.type === 'shift_move') return executeShiftMove(state, actor, cmd.to, rng);
   if (cmd.type === 'superior_defense') return executeSuperiorDefense(state, actor);
   if (cmd.type === 'steed_action') return executeSteedAction(state, actor, cmd.kind, rng, cmd.targetId, cmd.to, !!cmd.crossSide);

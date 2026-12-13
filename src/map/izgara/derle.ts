@@ -1,0 +1,96 @@
+/**
+ * Görev V2-HARITA-MEKANIK Aşama 2: onaylı v2 ızgarasından oynanır harita kaydı (saf; `scripts/v2-derle.ts` ve test kullanır,
+ * uygulama içe aktarmaz: homografi ana parçaya girmez). Zemin harfleri, yükseklik, rampa ve dar kenar ızgaradan; kurallar,
+ * hedefler, gruplar, nesneler ve başlangıçlar v1 haritasından (koordinatları `koordinat.ts` ile taşınır). Üretilen dosya
+ * `harita/<bolge>/izgara/<kimlik>.harita.json` (RawMap biçimi, `hexFeet` 3, `izgara` 2); test yeniden derleyip karşılaştırır.
+ */
+import ayar from '../../../data/v2-izgara.json';
+import type { RawMap } from '../maps';
+import { donusturucu, koordinatlariTopla } from './koordinat';
+import type { IzgaraModeli } from './model';
+
+export interface Derleme { harita: RawMap; sorunlar: string[]; notlar: string[] }
+
+/** `variants[0].rules[2].hexes` yoluna yazar. */
+function yaz(kok: unknown, yol: string, deger: unknown): void {
+  const parca = yol.replace(/\[(\d+)\]/g, '.$1').split('.').filter(Boolean);
+  let o = kok as Record<string, unknown>;
+  for (const p of parca.slice(0, -1)) o = o[p] as Record<string, unknown>;
+  o[parca[parca.length - 1] as string] = deger;
+}
+/** v2 görselinin yolu: v1 görselinin adı + `-v2` (aynı bölge klasörü). */
+export const v2Gorsel = (image: string): string => image.replace(/\.webp$/, '-v2.webp');
+
+const boyutOf = (h: RawMap): { cols: number; rows: number } => ({ cols: h.tiles[0]!.length, rows: h.tiles.length });
+
+/**
+ * `hedefOf`: kat geçişinin gittiği haritanın v1 kaydı ve (oynanırsa) v2 modeli; model yoksa iniş koordinatı v1 kalır.
+ */
+export function derleHarita(model: IzgaraModeli, raw: RawMap, hedefOf: (id: string) => { raw: RawMap; model: IzgaraModeli | null } | null): Derleme {
+  const v = model.veri;
+  const { sutun, satir } = v.izgara;
+  const h = structuredClone(raw);
+  const sorunlar: string[] = [], notlar: string[] = [];
+  const d = donusturucu(model, { ...boyutOf(raw), tiles: raw.tiles });
+  const { kayitlar, bilinmeyen } = koordinatlariTopla(raw);
+  if (bilinmeyen.length) sorunlar.push(`katalogda olmayan koordinat: ${bilinmeyen.join(', ')}`);
+  for (const k of kayitlar) {
+    if (k.hedef) {
+      const t = hedefOf(k.hedef);
+      if (!t?.model) { notlar.push(`${k.yol}: hedef harita "${k.hedef}" v1, koordinat aynı kaldı`); continue; }
+      yaz(h, k.yol, donusturucu(t.model, { ...boyutOf(t.raw), tiles: t.raw.tiles }).tasi(k).v2);
+      continue;
+    }
+    const t = d.tasi(k);
+    if (t.v2 === null || t.notlar.some((n) => n.includes('uygun yer yok') || n.includes('tutmuyor') || n.includes('oyun alanı dışında'))) sorunlar.push(`${k.yol}: ${t.notlar.join('; ')}`);
+    yaz(h, k.yol, t.v2);
+  }
+
+  h.size = { cols: sutun, rows: satir };
+  h.hexFeet = ayar.inceHexFt;
+  h.izgara = 2;
+  h.tiles = model.zeminSatirlari();
+  // Varyantın kendi zemini: v1'de tabandan ayrılan altıgenlerin yerine varyantın harfi.
+  const v1Taban = d.ornekle<string>(raw.tiles);
+  for (const [i, va] of raw.variants.entries()) {
+    const hv = h.variants[i]!;
+    hv.image = v2Gorsel(va.image);
+    if (!va.tiles) continue;
+    const vt = d.ornekle<string>(va.tiles);
+    hv.tiles = h.tiles.map((s, r) => [...s].map((ch, c) => (vt[r]![c] !== v1Taban[r]![c] && model.bilgi({ col: c, row: r })?.icerde ? vt[r]![c]! : ch)).join(''));
+  }
+
+  const seviyeler = model.hepsi().some((b) => b.icerde && b.seviye !== 0);
+  if (seviyeler) h.heights = Array.from({ length: satir }, (_, r) => Array.from({ length: sutun }, (_, c) => { const b = model.bilgi({ col: c, row: r }); return b?.icerde ? b.seviye : 0; }));
+  else delete h.heights;
+  const rampa = model.hepsi().filter((b) => b.icerde && b.rampa);
+  if (rampa.length) h.ramps = rampa.map((b): [number, number] => [b.hex.col + 1, b.hex.row + 1]);
+  else delete h.ramps;
+
+  const kenar = model.hepsi().filter((b) => b.kenar !== undefined && !b.engel);
+  if (kenar.length) h.kenar = { ft: Math.max(...kenar.map((b) => b.dusmeFt ?? 0)), pay: Object.fromEntries(kenar.map((b) => [`${b.hex.col},${b.hex.row}`, b.kenar!])) };
+  if (new Set(kenar.map((b) => b.dusmeFt)).size > 1) notlar.push('dar kenarda birden çok derinlik: en büyüğü yazıldı');
+  delete (h as { notes?: unknown }).notes;
+  return { harita: h, sorunlar, notlar };
+}
+
+/** Okunur JSON: zemin, yükseklik ve koordinat çiftleri tek satırda. Aynı girdi aynı bayt. */
+export function haritaJson(h: RawMap): string {
+  const not = { note: 'npm run v2-derle üretir (elle düzenlenmez): kaynak aynı klasördeki ızgara ve v1 haritası.' };
+  const duz = (x: unknown): boolean => Array.isArray(x) && x.every((y) => typeof y !== 'object' || (Array.isArray(y) && y.every((z) => typeof z !== 'object')));
+  const gez = (x: unknown, ic: string): string => {
+    if (Array.isArray(x)) {
+      if (!x.length) return '[]';
+      const satirli = x.length > 4 && (typeof x[0] === 'string' && (x[0] as string).length > 12 || (Array.isArray(x[0]) && x[0].length > 4));
+      if (satirli) return `[\n${x.map((y) => `${ic} ${JSON.stringify(y)}`).join(',\n')}\n${ic}]`;
+      return duz(x) ? JSON.stringify(x) : `[\n${x.map((y) => `${ic} ${gez(y, `${ic} `)}`).join(',\n')}\n${ic}]`;
+    }
+    if (x && typeof x === 'object') {
+      const e = Object.entries(x);
+      if (e.every(([, y]) => typeof y !== 'object' || duz(y)) && JSON.stringify(x).length < 4000 && !e.some(([, y]) => Array.isArray(y) && y.length > 40)) return JSON.stringify(x);
+      return `{\n${e.map(([k, y]) => `${ic} ${JSON.stringify(k)}: ${gez(y, `${ic} `)}`).join(',\n')}\n${ic}}`;
+    }
+    return JSON.stringify(x);
+  };
+  return `${gez({ ...not, ...h }, '')}\n`;
+}

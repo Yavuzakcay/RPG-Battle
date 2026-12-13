@@ -48,7 +48,7 @@ import type { Spell } from './data';
 import { resourceLeft, type AttackOption, type BattleEvent, type BattleState, type Combatant, type Command, type CunningOption } from './battle';
 import { resourceDef, resourceUsable } from './rules/classFeatures';
 import { pickerLevels, usesShown } from './ui/slotInfo';
-import { getMap, maps } from './map/maps';
+import { getMap, haritaOf } from './map/maps';
 import { economyBlock, freeCastResource, preferBonus } from './battle/economy';
 import { readyOn } from './battle/readySurum';
 import { READY_DRAFT, ReadyPanel, type ReadyDraft } from './ui/ReadyPanel';
@@ -988,7 +988,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   // Görev HAVA-H3: şimşek parlaması motorun şimşek olaylarından (sayaç; görsel zamanlayıcı yok).
   const strikes = useMemo(() => session.events.reduce((n, e) => n + (e.type === 'map_note' && e.text === SIMSEK_NOTU ? 1 : 0), 0), [session.events]);
   const logLines = useMemo(() => (logOpen ? logEntries(session.events, state, { summary: logSummary }) : []), [logOpen, session.events, state, lang, logSummary]);
-  const mapDef = maps.find((m) => m.id === state.map?.id);
+  const mapDef = haritaOf(state.map);
   const variant = mapDef?.variants.find((v) => v.id === state.map?.variantId);
   const seyirci = variant?.seyirci ?? mapDef?.seyirci;
   // Görev KALE-GECE-KAPISI: kapı kademesinin görseli (kuralda `gorseller`; yoksa varyantın görseli).
@@ -3348,15 +3348,19 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
           {active && actor && moveAim && mode === 'idle' && (() => {
             const P = B.preview;
             const oa = moveAim.pv.opportunity;
-            const size = { w: 260, h: 60 + oa.length * 18 };
+            const ky = moveAim.pv.kenar;
+            const yuru = (dikkatli: boolean) => { const to = moveAim.to; setMoveAim(null); run({ type: 'move', actorId, to, ...(dikkatli ? { dikkatli: true } : {}) }); };
+            const size = { w: 260, h: 60 + oa.length * 18 + (ky ? 72 : 0) };
             const at = bubbleAt(px(moveAim.to), size, box, tokenR + 8);
             return (
               <div className="bubble warn" style={{ left: at.x, top: at.y, width: size.w }}>
-                <strong>{P.moveRisk(oa.length, Math.round(oa.reduce((s, o) => s + o.damage, 0)))}</strong>
+                {ky && <><strong data-testid="kenar-dc">{P.edge(ky.dc)}</strong><small>{P.edgeOdds(ky.pay, Math.round(ky.p * 100), ky.ft)}</small></>}
+                {(oa.length > 0 || !ky) && <strong>{P.moveRisk(oa.length, Math.round(oa.reduce((s, o) => s + o.damage, 0)))}</strong>}
                 {oa.map((o, i) => <small key={i}>{P.oa(state.combatants[o.attackerId]?.name ?? o.attackerId, o.at ? hexText(o.at) : '', Math.round(o.damage))}</small>)}
                 <div className="choice">
                   <button className="ghost" onClick={() => setMoveAim(null)}>{t().common.cancel}</button>
-                  <button onClick={() => { const to = moveAim.to; setMoveAim(null); run({ type: 'move', actorId, to }); }}>{P.moveGo}</button>
+                  {ky?.dikkatliP !== undefined && <button title={P.edgeCarefulNote} onClick={() => yuru(true)}>{P.edgeCareful(Math.round(ky.dikkatliP * 100))}</button>}
+                  <button onClick={() => yuru(false)}>{P.moveGo}</button>
                 </div>
               </div>
             );

@@ -17,7 +17,7 @@ import type { Offset } from '../rules/hex';
 import { SKILLS, type Skill } from '../rules/skills';
 import type { CharacterSheet } from '../rules/stats';
 import soy from '../../data/alt-soy.json';
-import { maps } from '../map/maps';
+import { haritaOf } from '../map/maps';
 import { ceilingFt } from './altitude';
 import { altSoy77On, altSoyOn, registerSoyCheck } from './altSoySurum';
 export { isPlantZone, plantChar, saveDisVs, soyFallMult, soyPlantWalker, soyTeleportEnds, type SaveCtx } from './altSoySurum';
@@ -61,7 +61,7 @@ export function soyFeatureProblem(actor: Combatant, f: UsableFeature): string | 
   return null;
 }
 
-const mapRecord = (state: Pick<BattleState, 'map'>) => maps.find((m) => m.id === state.map?.id);
+const mapRecord = (state: Pick<BattleState, 'map'>) => haritaOf(state.map);
 /** İç mekân haritası (varyantın tavanı var). */
 export const indoorMap = (state: Pick<BattleState, 'kuralSurumu' | 'map'>): boolean => !!state.map && ceilingFt(state) !== null;
 /** Yerleşim haritası (kasaba, şehir, han). */

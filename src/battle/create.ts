@@ -1,6 +1,7 @@
 /** Karakter formundan ve canavar şablonundan savaşçı oluşturma, savaşı başlatma. */
 import { BECERI_SRD_VERSION } from './beceriSrdSurum';
 import { hexV2On } from './hexV2Surum';
+import { izgaraSurumu } from './v2HaritaSurum';
 import ayakIzi from '../../data/ayak-izi.json';
 import { HEX_FEET_DEFAULT, dataFt } from '../rules/hexScale';
 import { gargantuanFits } from '../rules/footprint';
@@ -945,6 +946,7 @@ export function buildMapState(m: ReturnType<typeof getMap>, variantId: string, t
   const tiles = opened.length ? m.tiles.map((row, r) => [...row].map((ch, c) => (opened.some((o) => o.at.col === c && o.at.row === r) ? 'o' : ch)).join('')) : [...m.tiles];
   return {
     id: m.id, variantId, mirrored: m.mirrored, tiles,
+    ...(m.izgara === 2 ? { izgara: 2 as const } : {}),
     ...(options && options.length > 0 ? { options: [...options] } : {}),
     // Görev K13B: sefer haritasının ev kuralları (Klasik haritada yok).
     ...(m.seferKurallari.length ? { seferKurallari: [...m.seferKurallari] } : {}),
@@ -983,7 +985,7 @@ export function startBattle(
     // Kuyruk 19 (-2): aynalama yalnızca kural sürümü < 16 savaşlarda (eski sim/test kurulumları); yeni savaş aynalanmaz.
     // Eski aynalı kayıtlar başlangıç olayındaki zeminle oynar, buraya gelmez.
     const mirrored = (opts.kuralSurumu ?? defaultRuleVersion()) < 16 && (opts.map.mirrored ?? false);
-    const m = getMap(opts.map.id, { mirrored, ...(opts.map.variantId ? { variantId: opts.map.variantId } : {}) });
+    const m = getMap(opts.map.id, { mirrored, izgara: izgaraSurumu(opts.kuralSurumu ?? defaultRuleVersion()), ...(opts.map.variantId ? { variantId: opts.map.variantId } : {}) });
     const variant = opts.map.variantId ? m.variants.find((v) => v.id === opts.map?.variantId) : m.variants[0];
     if (!variant) throw new Error(`Harita varyantı bulunamadı: "${opts.map.variantId ?? ''}"`);
     map = buildMapState(m, variant.id, opts.map.ruleToggles ?? defaultRuleToggles(), opts.map.ruleParams, opts.map.options, opts.kuralSurumu ?? defaultRuleVersion(), opts.flags ?? []);

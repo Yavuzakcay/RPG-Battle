@@ -27,7 +27,7 @@ import { surfaceEvent } from './surfaces';
 import { sightBlockedBetween } from './cover';
 import { effectiveAc } from './divine';
 import { ruleVersion } from './ruleVersion';
-import { getMap } from '../map/maps';
+import { getMap, izgaraOf } from '../map/maps';
 import { forcedMoveEvents, pushOutcome } from './forced';
 import { downwind } from './wilds';
 import type { BattleEvent, BattleState, Combatant, MapObject, ObjectAction } from './types';
@@ -48,7 +48,7 @@ export const k26On = (s: BattleState): boolean => ruleVersion(s) >= K26_VERSION;
 /** Haritanın varyantında kural yazılı mı (Game Master kapatmış ya da sürüm yetmese de). */
 const mapHasRule = (s: BattleState, id: string): boolean => {
   if (!s.map) return false;
-  const m = getMap(s.map.id);
+  const m = getMap(s.map.id, { izgara: izgaraOf(s.map) });
   return !!(m.variants.find((v) => v.id === s.map?.variantId) ?? m.variants[0])?.rules.some((r) => r.id === id);
 };
 

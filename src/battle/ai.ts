@@ -96,7 +96,8 @@ import { dropTargets } from './drop';
 import { rageProblem, recklessProblem } from './rage';
 import { activeBuffs } from './divine';
 import { offhandProblem } from './offhand';
-import { islandJumpProblem, moveCostFn, occupantAt, speedHexes, terrainAt } from './movement';
+import { kenarOnizleme, islandJumpProblem, moveCostFn, occupantAt, speedHexes, terrainAt } from './movement';
+import { kenarDc, kenardaYurur, kenarPuani, kenarRiski, kenarsiz, kenarVerisi, kenarYeri } from './darKenar';
 import { bonusOptionsOf, freeCast } from './economy';
 import { bestAim, monsterAreaOf, pickArea } from './areaAttack';
 import { multiSpecOf, multiTotal } from './monsters';
@@ -1311,6 +1312,8 @@ function risk(state: BattleState, actor: Combatant, h: Offset): number {
   }
   if (!groundBound(actor)) return r;
   if (isRiskyHex(state, h)) r += 50;
+  // Dar kenar (145+): düşme olasılığı kadar risk.
+  r += kenarRiski(state, actor, h);
   if (state.map?.lavaWarning?.hexes.some((w) => w.col === h.col && w.row === h.row)) r += 100;
   const size = { cols: state.map?.tiles[0]?.length ?? 0, rows: state.map?.tiles.length ?? 0 };
   if (ruleOf(state, 'lavaEdge') && neighbors(h, size).some((n) => terrainAt(state, n).movement === 'deadly')) r += 8;
@@ -1406,11 +1409,31 @@ function reachable(state: BattleState, actor: Combatant): Spot[] {
     if (bodyUnfit(state, actor, to)) continue;
     out.push({ to, cost, kind: 'move' });
   }
+  kenarBedeli(state, actor, size, budget, out);
   const walk = new Set(out.map((x) => hexKey(x.to)));
   // Kuyruk K73e (sürüm 65+): batıkken ve yer altındayken atlama adayı yok (motor batık atlamada varış hücresini denetlemiyor:
   // aynı −5 ft hücreye iniş; K73E-DENETIM.md).
   if (k73eOn(state) && (actor.burrowed || submerged(state, actor))) return out;
   return [...out, ...jumps(state, actor).filter((j) => !walk.has(hexKey(j.to)))];
+}
+
+/** Dar kenar (145+): kenardan geçmeden varılamayan yerlere yolun en düşük kenar DC'sinin puanı maliyet olarak eklenir. */
+function kenarBedeli(state: BattleState, actor: Combatant, size: { cols: number; rows: number }, budget: number, spots: Spot[]): void {
+  if (!kenarVerisi(state) || !kenardaYurur(actor) || !actor.pos) return;
+  const cost = moveCostFn(state, actor);
+  const dc = (h: Offset): number => kenarYeri(state, actor, h)?.dc ?? 0;
+  let kalan = spots.filter((s) => s.kind === 'move');
+  for (const sinir of [...new Set([0, ...kalan.map((s) => dc(s.to)), ...[80, 60, 30, 10].map((p) => kenarDc(state, p) ?? 0)])].sort((a, b) => a - b)) {
+    if (!kalan.length) return;
+    const var1 = costsFrom(actor.pos, size, (h, prev) => (dc(h) > sinir ? null : cost(h, prev)), budget);
+    const puan = kenarPuani(actor, sinir);
+    kalan = kalan.filter((s) => { if (!var1.has(hexKey(s.to))) return true; if (sinir > 0) s.cost += Math.max(0, puan - kenarRiski(state, actor, s.to)); return false; });
+  }
+}
+/** Kenardan geçen yürüyüş: hareket yetiyorsa dikkatli (iki kat maliyet, avantaj). */
+function dikkatliYuru(state: BattleState, actor: Combatant, cmd: Command): Command {
+  if (cmd.type !== 'move' || cmd.toFt !== undefined) return cmd;
+  return kenarOnizleme(state, actor.id, cmd.to)?.dikkatliP !== undefined ? { ...cmd, dikkatli: true } : cmd;
 }
 
 /** Sıradaki yerlerden motorun kabul ettiği ilk yürüyüş veya atlama. */
@@ -1426,7 +1449,7 @@ function firstMove(state: BattleState, actor: Combatant, order: Spot[]): Command
     }
     const toFt = order.find((s) => s.to === to)?.toFt;
     const cmd: Command = toFt === undefined ? { type: 'move', actorId: actor.id, to } : { type: 'move', actorId: actor.id, to, toFt };
-    const r = tryCmd(state, actor, cmd);
+    const r = tryCmd(kenarsiz(state, actor.id), actor, cmd);
     if (careful && r.ok && wakesDragon(r.events)) continue;
     // Kuyruk K71c: birleşik uçuş kendi yerinde (yalnız düzey) da geçerli; varış irtifası olayda.
     if (toFt !== undefined && r.ok) {
@@ -1436,7 +1459,7 @@ function firstMove(state: BattleState, actor: Combatant, order: Spot[]): Command
     }
     const ev = r.ok ? r.events[0] : undefined;
     const last = ev?.type === 'moved' ? ev.path[ev.path.length - 1] : undefined;
-    if (last && hexKey(last) === hexKey(to)) return cmd;
+    if (last && hexKey(last) === hexKey(to)) return dikkatliYuru(state, actor, cmd);
   }
   return null;
 }

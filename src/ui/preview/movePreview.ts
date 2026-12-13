@@ -12,6 +12,7 @@ import type { BattleEvent, BattleState, Command, CommandContext } from '../../ba
 import { visibleReactions, type DiscoveryStore, type PreviewSettings } from '../../app/discovery';
 
 import { flySpeed } from '../../battle/flight';
+import { kenarOnizleme } from '../../battle/movement';
 import type { DefenseKey } from '../reasons';
 import { walkBudgetHexes } from '../../battle/karar101Surum';
 import { HELP_CHECK_PREFIX, helpKeyName } from '../../battle/helpCheck';
@@ -55,6 +56,8 @@ export interface MovePreview {
   mount?: { kind: 'mount' | 'dismount'; costFt: number; leftFt: number; control?: 'kontrollu'; fell?: boolean };
   /** Görev BECERI-SRD (144+): kontrole yardım: bu hamlenin kontrolü yardımla avantajlı (`adv`) ya da yardım verilen dost (`give`). */
   help?: Array<{ kind: 'adv' } | { kind: 'give'; skill: string; targetId: string }>;
+  /** Dar kenar (145+): yürüyüşün isteyeceği Acrobatics kontrolü (DC, düşme olasılığı; dikkatli yürünebiliyorsa onunki de). */
+  kenar?: NonNullable<ReturnType<typeof kenarOnizleme>>;
   /** Ham önizleme (testler). */
   raw: CommandPreview;
 }
@@ -150,7 +153,9 @@ export function movePreview(state: BattleState, cmd: Command, ctx: CommandContex
   const vis = visibleReactions(rows, disc, set, gm);
   const p = vis.hidden.length ? previewCommand(noReactions(state), cmd, ctx) : full;
   const oa = oaHexes(state, cmd, p.events);
+  const kenar = cmd.type === 'move' && cmd.toFt === undefined ? kenarOnizleme(state, cmd.actorId, cmd.to) : null;
   return {
+    ...(kenar ? { kenar } : {}),
     ok: p.ok, ...(p.error ? { error: p.error } : {}),
     lines: p.targets.map((t): TargetLine => {
       const sv = p.events.find((e): e is Extract<BattleEvent, { type: 'save_resolved' }> => e.type === 'save_resolved' && e.targetId === t.id);
@@ -183,7 +188,7 @@ export function movePreview(state: BattleState, cmd: Command, ctx: CommandContex
 export function moveTap(aim: { to: Offset } | null, to: Offset, on: boolean, preview: () => MovePreview): { kind: 'aim'; pv: MovePreview } | { kind: 'run' } {
   if (!on || (aim && aim.to.col === to.col && aim.to.row === to.row)) return { kind: 'run' };
   const pv = preview();
-  return pv.ok && pv.opportunity.length ? { kind: 'aim', pv } : { kind: 'run' };
+  return pv.ok && (pv.opportunity.length || pv.kenar) ? { kind: 'aim', pv } : { kind: 'run' };
 }
 
 export const pct = (p: number | undefined): string => (p === undefined ? '–' : `%${Math.round(p * 100)}`);

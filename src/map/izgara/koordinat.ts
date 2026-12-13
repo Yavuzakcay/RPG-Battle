@@ -16,7 +16,7 @@
  */
 import katalog from '../../../data/v2-koordinat.json';
 import { distance, type Offset } from '../../rules/hex';
-import { duzlemBoyutu, duzlemdenHex, hexMerkezi, poligonIcinde, type Nokta } from './geometri';
+import { duzlemBoyutu, duzlemdenHex, hexMerkezi, type Nokta } from './geometri';
 import type { HexBilgi, IzgaraModeli } from './model';
 
 export type KoordinatTuru = 'nokta' | 'alan' | 'kapi' | 'sutunAralik' | 'kutu';
@@ -207,7 +207,7 @@ export function donusturucu(model: IzgaraModeli, v1: { cols: number; rows: numbe
     const ortaya = (o: Offset): number => { const [x, y] = model.hexEkran(o); return Math.hypot(x - orta![0], y - orta![1]); };
     const nesneYeri = orta && [...model.nesneHexleri(k.nesne as string)].sort((a, b) => ortaya(a) - ortaya(b))[0];
     if (yer) {
-      if (yer.poligon) for (const b of model.hepsi()) { if (uygun(b) && poligonIcinde(b.ekran, yer.poligon)) ekle(b.hex); }
+      if (yer.poligon) for (const b of model.hepsi()) { if (uygun(b) && model.poligonTutar(b, yer.poligon)) ekle(b.hex); }
       for (const p of yer.noktalar ?? []) { const o = model.ekrandanHex(p); if (o) ekle(o); else t.notlar.push(`görseldeki nokta [${p.join(', ')}] oyun alanı dışında`); }
       t.notlar.push(sonuc.length ? `görseldeki yer: ${yer.yol}` : `görseldeki yer altıgen tutmuyor: ${yer.yol}`);
     } else if (nesneYeri) {

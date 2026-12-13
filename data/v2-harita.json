@@ -1,0 +1,4 @@
+{
+  "note": "Görev V2-HARITA-MEKANIK: oynanır v2 haritalar `harita/<bolge>/izgara/<kimlik>.harita.json` dosyası olanlardır (`npm run v2-derle`, yalnız `onayli` ızgaradan). `kapali`: sorun çıkarsa kimliği buraya yazılan harita v1 (5 ft) hâliyle oynanır; derlenen dosya silinmez.",
+  "kapali": []
+}

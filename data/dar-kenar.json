@@ -1,0 +1,13 @@
+{
+  "note": "Görev V2-HARITA-MEKANIK, \"Dar kenar\" kuralı (ev kuralı, kural sürümü 145+; `src/battle/darKenar.ts`, plan `harita/belgeler/V2-OYNANIR-PLAN.md` §4, DECISIONS.md DAR-KENAR). Zeminin bir kısmı uçurum olan altıgene kendi hareketiyle giren yaratık Acrobatics (DEX) kontrolü atar. `bantlar`: zemin payı (yüzde) `enAz` ve üstündeyse `dc`; ilk eşleşen. `sayilmaz`: bu payın üstü çizim payıdır, zar yok. `acilir`: merkezi uçurumda ama zemini en az bu kadar olan altıgen girilebilir dar kenar olur, altı kapalı kalır (v2 ızgara derlemesi, `src/map/izgara/model.ts`). `ornek`: altıgen başına örnek noktası (kenar). `dikkatli`: dikkatli hareketin maliyet çarpanı (zar avantajlı).",
+  "bantlar": [
+    { "enAz": 75, "dc": 8 },
+    { "enAz": 50, "dc": 12 },
+    { "enAz": 25, "dc": 15 },
+    { "enAz": 0, "dc": 18 }
+  ],
+  "sayilmaz": 95,
+  "acilir": 25,
+  "ornek": 15,
+  "dikkatli": { "maliyet": 2 }
+}

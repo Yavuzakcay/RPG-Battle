@@ -8,6 +8,7 @@
 import data from '../../data/kural-kontrol.json';
 import surumData from '../../data/kural-surumu.json';
 import { getMap, type MapRuleData } from '../map/maps';
+import { izgaraSurumu } from './v2HaritaSurum';
 import type { BattleState, MapState } from './types';
 import { HAVA_VERSION } from './havaSurum';
 import { withOldWeatherRules } from '../map/havaEski';
@@ -23,6 +24,8 @@ export interface RuleControlSpec { tr: string; en: string; default?: boolean; pa
   global?: boolean; surum?: number; defaults?: Record<string, RuleParamValue>;
   /** Kuyruk 26: yalnızca yükseklik katmanı (`heights`) olan haritalarda (panelde ve motorda). */
   heights?: boolean;
+  /** Dar kenar: yalnızca kenar verisi olan (v2) haritanın panelinde. */
+  kenar?: boolean;
   /** KARAR101: bu kural sürümünden başlayan savaşta varsayılan açık (`default: false` olsa da; eski savaş eski varsayılanla). */
   acikSurum?: number }
 export const RULE_CONTROL = data.rules as unknown as Record<string, RuleControlSpec>;
@@ -58,17 +61,17 @@ export function withParams(r: MapRuleData, params: RuleParams | undefined): MapR
 }
 
 /** Kuyruk 24c: harita bağımsız mekanikler (her haritada denetlenir). */
-const GLOBAL_RULES = (layered = false): Array<{ rule: MapRuleData; spec: RuleControlSpec }> =>
-  Object.entries(RULE_CONTROL).filter(([, spec]) => spec.global && (!spec.heights || layered)).map(([id, spec]) => ({ rule: { id, ...(spec.defaults ?? {}) }, spec }));
+const GLOBAL_RULES = (layered = false, kenarli = false): Array<{ rule: MapRuleData; spec: RuleControlSpec }> =>
+  Object.entries(RULE_CONTROL).filter(([, spec]) => spec.global && (!spec.heights || layered) && (!spec.kenar || kenarli)).map(([id, spec]) => ({ rule: { id, ...(spec.defaults ?? {}) }, spec }));
 
 /** Varyantın Game Master'ın denetleyebildiği kuralları (kurulum paneli) + harita bağımsız mekanikler. */
 export function controllableRules(mapId: string, variantId: string, surum?: number): Array<{ rule: MapRuleData; spec: RuleControlSpec }> {
-  const map = getMap(mapId);
+  const map = getMap(mapId, { izgara: izgaraSurumu(surum ?? surumData.surum) });
   const variant = map.variants.find((v) => v.id === variantId) ?? map.variants[0];
   // Görev HAVA-H3: kural sürümü < 125 savaşta haritanın taşınmış eski hava kuralları da denetlenir (kayıt/replay aynı).
   const own = variant?.rules ?? [];
   const rules = surum !== undefined && surum < HAVA_VERSION && variant ? withOldWeatherRules(map.id, variant.id, own) : own;
-  return [...rules.filter((r) => RULE_CONTROL[r.id] && !RULE_CONTROL[r.id]?.global).map((r) => ({ rule: r, spec: RULE_CONTROL[r.id] as RuleControlSpec })), ...GLOBAL_RULES(!!map.heights)];
+  return [...rules.filter((r) => RULE_CONTROL[r.id] && !RULE_CONTROL[r.id]?.global).map((r) => ({ rule: r, spec: RULE_CONTROL[r.id] as RuleControlSpec })), ...GLOBAL_RULES(!!map.heights, !!map.kenar)];
 }
 
 /**

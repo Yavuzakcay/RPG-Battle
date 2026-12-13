@@ -28,7 +28,7 @@ import { registerCommandEnd } from './turnHooks';
 import type { BattleEvent, BattleState, Combatant, SpellZone } from './types';
 import { neighbors, type Offset } from '../rules/hex';
 import { bodyAt, isMultiHex53 } from './body';
-import { maps } from '../map/maps';
+import { haritaOf } from '../map/maps';
 import { terrainAt } from './movement';
 import { absBand, dikeyOn, k9Ft, k9On, tavanEzme } from './vertical';
 import { k72On, katmanOn } from './heights';
@@ -143,10 +143,10 @@ export function ceilingFt(state: Pick<BattleState, 'kuralSurumu' | 'map'>, at?: 
     const e = tavanEzme(state, at);
     if (e !== undefined) return e;
   }
-  const key = `${state.map.id}\u0000${state.map.variantId}`;
+  const key = `${state.map.izgara ?? 1}\u0000${state.map.id}\u0000${state.map.variantId}`;
   let v = CEILING.get(key);
   if (v === undefined) {
-    const m = maps.find((x) => x.id === state.map?.id);
+    const m = haritaOf(state.map);
     v = (m?.variants.find((x) => x.id === state.map?.variantId) ?? m?.variants[0])?.tavanFt ?? null;
     CEILING.set(key, v);
   }
@@ -194,10 +194,10 @@ export function flyCapFt(state: Pick<BattleState, 'map'>): number {
   const m = state.map;
   if (!m) return dikeyData.ucus.ucusUstFt;
   if (m.ucusUstFt !== undefined) return m.ucusUstFt;
-  const key = `${m.id}\u0000${m.variantId}`;
+  const key = `${m.izgara ?? 1}\u0000${m.id}\u0000${m.variantId}`;
   let v = FLY_CAP.get(key);
   if (v === undefined) {
-    const def = maps.find((x) => x.id === m.id);
+    const def = haritaOf(m);
     v = (def?.variants.find((x) => x.id === m.variantId) ?? def?.variants[0])?.ucusUstFt ?? dikeyData.ucus.ucusUstFt;
     FLY_CAP.set(key, v);
   }

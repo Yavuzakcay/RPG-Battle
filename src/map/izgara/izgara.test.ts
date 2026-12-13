@@ -155,7 +155,7 @@ describe('pilot ızgaralar', () => {
     ['dag-arena', { toplam: 880, icerde: 490, engel: 22, yariEngel: 0, cikis: 5 }],
     ['dag-karakol', { toplam: 630, icerde: 630, engel: 258, yariEngel: 49, yuksek: 10, cikis: 3 }],
     ['dag-kayalik', { toplam: 630, icerde: 630, engel: 102, yariEngel: 92, yuksek: 88, cikis: 4 }],
-    ['dag-kopru', { toplam: 630, icerde: 630, engel: 250, yariEngel: 34, cikis: 6 }],
+    ['dag-kopru', { toplam: 630, icerde: 630, engel: 232, yariEngel: 34, cikis: 6 }],
     ['dag-nobetci', { toplam: 630, icerde: 483, engel: 120, yariEngel: 39, cikis: 7 }],
     ['buzul-acik', { toplam: 630, icerde: 630, engel: 98, yariEngel: 105, cikis: 8 }],
     ['buzul-kamp', { toplam: 630, icerde: 630, engel: 377, yariEngel: 22, cikis: 4 }],

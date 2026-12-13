@@ -23,7 +23,7 @@ import type { BattleEvent, BattleState, Combatant } from './types';
 const WATER_DC = (dikeyData as unknown as { suyaDusme: { dc: number } }).suyaDusme.dc;
 
 /** Düşmenin nedeni (ölçüm; günlük metni K68 ile aynı "N ft düştü"). */
-export type FallCause = 'atlama' | 'itme' | 'cokme' | 'yarik' | 'irtifa' | 'telekinezi';
+export type FallCause = 'atlama' | 'itme' | 'cokme' | 'yarik' | 'irtifa' | 'telekinezi' | 'kenar';
 
 
 /** Kuyruk K71b: düşme sayacı (testler; her çağrı bir düşme). */

@@ -21,7 +21,8 @@ import { terrainAt } from '../battle/movement';
 import { terrainSpellOn, terrainTags } from '../battle/terrainSpell';
 import { checkReach, monsterAttackReach, optionReach, spellReach, type Reach } from '../battle/range';
 import { hideInfo } from './stealthView';
-import { getMap } from '../map/maps';
+import { getMap, izgaraOf } from '../map/maps';
+import { kenarsiz } from '../battle/darKenar';
 import { TRIGGERED, activeRules, darkRule, dimLightOn, isBog, lightLevels, litHexes, ruleHex, ruleOf } from '../battle/maprules';
 import { gateAt } from '../battle/mapcommands';
 import { areaHexes } from '../rules/area';
@@ -105,9 +106,11 @@ export function movableHexes(state: BattleState, actorId: string): Map<string, n
   // Görev H1: yalnızca menzildeki altıgenler denenir (geniş haritada bütün ızgarayı denemek yavaş); hızın iki katı
   // (Dash) + 1 altıgen payı, hareket her adımda en az 1 altıgen harcar.
   const reach = Math.ceil(ftToHex(Math.max(actor.speed, actor.fly ?? 0, 30) * 2, state)) + 1;
+  // Dar kenar (145+): sabit zarla düşen yürüyüş menzili kesmesin (kenar zarı gerçek yürüyüşte atılır).
+  const deneme = kenarsiz(state, actorId);
   for (const h of allHexes(gridOf(state))) {
     if (distance(actor.pos, h) > reach) continue;
-    const r = tryCommand(state, { type: 'move', actorId, to: h });
+    const r = tryCommand(deneme, { type: 'move', actorId, to: h });
     const ev = r.ok ? r.events[0] : undefined;
     // Yol bir kural yüzünden yarıda kesiliyorsa (batak, buz) o altıgene varılamaz.
     const last = ev?.type === 'moved' ? ev.path[ev.path.length - 1] : undefined;
@@ -283,7 +286,7 @@ export function terrainInfo(state: BattleState, o: Offset, actor?: Combatant, op
 /** Kurulumda bir tarafın başlangıç altıgenleri. */
 export function startZoneOf(state: BattleState, side: Combatant['side']): Offset[] {
   if (!state.map) return [];
-  const map = getMap(state.map.id, { mirrored: state.map.mirrored, variantId: state.map.variantId });
+  const map = getMap(state.map.id, { mirrored: state.map.mirrored, variantId: state.map.variantId, izgara: izgaraOf(state.map) });
   return side === 'party' ? map.startZones.players : map.startZones.enemies;
 }
 
