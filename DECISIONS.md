@@ -16,6 +16,14 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   `scripts/mc6-jeton-ozet.ts` yerel tanı aracı olarak kaldı. Jeton verisi değişince test artık kırılmaz (bu zaten amacı
   değildi; jeton eşlemesini kendi testleri sınar: `jeton3AltSinif`, `dragonbornEskiJeton`, `baglamaKq6`…).
 
+## BRONZ-SENARYO-SEVIYE: bronz sim senaryolarına 1. ve 3. seviye listeleri (2026-12-13; kural sürümü değişmedi)
+
+- **Neden:** `bronz-liman`, `bronz-deniz-gemi`, `bronz-deniz-ada` DENGE-SIFIR ara commit'inde (36a24e36, 2026-12-11) yalnız boss
+  ölçümü (13. ve 20. seviye) için eklendi; 5. seviye listesi `SCENARIOS` yükleyicisinin zorunlu iskeleti. 1. ve 3. seviye listeleri
+  bilerek bırakılmış değil, unutulmuş: diğer 74 senaryonun hepsinde (boss senaryoları dahil) var, DECISIONS/DENGE'de istisna yok,
+  commit hafif doğrulama modunda `balance.test.ts`'i çalıştırmamış.
+- **Karar:** test daraltılmadı (her senaryonun 1/3/5 listesi kuralı korunur); listeler 5. seviye iskeletinden ortam listesine
+  uyarak ölçeklendi (tablo DENGE.md "BRONZ-SENARYO-SEVIYE"), ölçülmedi.
 ## BECERI-KALAN: yapay zekâ tırmanma olasılığında yardım, biçimde yetkinsiz beceri listesi (2026-12-13; kural sürümü 146, kayıt sürümü 40 aynı)
 
 BECERI-SRD'nin (144) iki bilinen eksiği kapatıldı. Tek sabit `src/battle/beceriKalanSurum.ts` `BECERI_KALAN_VERSION`, `beceriKalanOn`.

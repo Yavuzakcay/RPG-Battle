@@ -1978,6 +1978,12 @@
     "variantId": "gun"
    },
    "enemies": {
+    "1": {
+     "guard": 2
+    },
+    "3": {
+     "spy": 1
+    },
     "5": {
      "bronze-dragon-wyrmling": 1
     },
@@ -1994,6 +2000,12 @@
     "variantId": "gunes"
    },
    "enemies": {
+    "1": {
+     "giant-crab": 2
+    },
+    "3": {
+     "bronze-dragon-wyrmling": 1
+    },
     "5": {
      "bronze-dragon-wyrmling": 1
     },
@@ -2010,6 +2022,12 @@
     "variantId": "gunes"
    },
    "enemies": {
+    "1": {
+     "giant-crab": 2
+    },
+    "3": {
+     "bronze-dragon-wyrmling": 1
+    },
     "5": {
      "bronze-dragon-wyrmling": 1
     },
