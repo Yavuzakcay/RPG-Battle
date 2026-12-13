@@ -4,7 +4,7 @@
   "en": "Forest Path",
   "bolge": "orman",
   "v1": "orman",
-  "durum": "taslak",
+  "durum": "onayli",
   "gorseller": [
     {"varyant": "orman", "dosya": "orman/orman-yol.jpg", "boyut": [2576, 1438]},
     {"varyant": "gece", "dosya": "orman/orman-yol-gece.jpg", "boyut": [2576, 1438]}

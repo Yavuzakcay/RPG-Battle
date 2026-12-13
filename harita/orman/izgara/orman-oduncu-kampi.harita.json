@@ -1,0 +1,188 @@
+{
+ "note": "npm run v2-derle üretir (elle düzenlenmez): kaynak aynı klasördeki ızgara ve v1 haritası.",
+ "id": "orman-oduncu-kampi",
+ "bolge": "orman",
+ "gorsel": "orman/orman-oduncu-kampi",
+ "name": "Oduncu Kampı",
+ "nameEn": "Woodcutters' Camp",
+ "environmentId": "orman",
+ "orientation": "flat-top",
+ "offset": "odd-q",
+ "size": {"cols":52,"rows":28},
+ "hexFeet": 3,
+ "tiles": [
+  "aaaaaaa.....aa...g...uuuu.aaaaaaaaaaaaaaasaaaaaaaaaa",
+  "aaaaaa.g....a..rr..uuuuuu.a.asaaaaaaaaasss..aaaaaaaa",
+  "aaa.aagg......r.ruuuuuu....ssssaaaa.aa....s..saaaaaa",
+  ".a.ga.g.g..t....ppupu....sssssssaa.sssstttstssssaaaa",
+  ".a.gg....k.....pppppp...ssssssssaa.sssttttttttssaaaa",
+  "...gg..kk....uuuppppp...ssssssss.k..ssttttttt.s.aaaa",
+  ".g..g....rruuuuuuuuu.....ssssss..k.......s.s...aaaaa",
+  "gg.......uuuuuuuuuuu......sss.............sssg.aaaaa",
+  "ggg......uuuuuuuuuuu.t....................s.gg.aaaaa",
+  "gggg.....puuuuuuuuu.........................ggg.aaaa",
+  "g.g.t...ppppupuuuuu.....t..........t.k.......s......",
+  "...uuuuuppppppp.u..k.k.....tt.......t.k....sss.....a",
+  ".uuuuuuuuuppppp.....k......t.t.......k...sssss.aaaaa",
+  "uuuuuuuuuuuup..........t....ttt.....k..sssssssaaaaaa",
+  "uuuuu...uuur.r........ttt..t...........ssssssaaaaaaa",
+  "uuuuusss....r............t..t..........ssssssaaaaaaa",
+  "uuu.ssssss...............tt.............sssssaaaaaaa",
+  "uuu.ssssssss......t.......................s...aaaaaa",
+  "u...ssssssss...................................a..aa",
+  "aa..ssssssss......................................aa",
+  "aaaa..sssss..........tt..........tt...........ggg.aa",
+  "aaaaaa..s........k.ttt.......p.p.....www.w....gggaaa",
+  "aaaaaa.......t...k..t..rrrr..ppppp.wwwwwwwwwww..gaaa",
+  "aaaaaa.ggggg....k.....r.r.rw..ppppwwwwwwwwwwwwww.aaa",
+  "aaaaa.gggggggg.......wwwwwwwwwpppppwwwwwwwwwwwwwwwa.",
+  "aaaaaaaag.ggggg..wwwwwwwwwwwwwppppppw.w.w.wwwwwwwwww",
+  "aaaaaaaaaa.....wwwwwwwwwwwwwwwwwpppp...rr.....wwwwww",
+  "aaaaaaaaaa...wwwwwwwwwwwwwwwwwwwp.....r.r......wwwww"
+ ],
+ "startZones": {
+  "players": {
+   "colRange": [3,10],
+   "hexes": [[4,3],[6,4],[6,5],[9,3],[8,4],[3,7],[6,6],[7,7],[10,6],[7,5],[7,6],[6,7],[9,7],[7,4],[8,3],[9,4],[8,5],[8,6],[9,6],[9,5],[8,7],[7,8],[10,5],[10,4],[10,3],[5,5],[5,6],[5,7],[4,6],[4,7],[5,8],[6,8],[4,5],[4,4],[3,4],[3,5],[10,2],[9,2],[8,2],[7,3],[3,8]]
+  },
+  "enemies": {
+   "colRange": [18,42],
+   "hexes": [[23,12],[24,11],[28,11],[22,17],[25,19],[28,19],[26,21],[25,21],[35,11],[37,7],[42,3],[37,17],[18,15],[30,18],[28,10],[29,11],[21,17],[21,18],[24,19],[25,20],[28,18],[29,19],[27,21],[27,22],[24,20],[36,16],[37,16],[36,17],[18,16],[19,16],[26,20],[26,19],[27,20],[27,19],[26,18],[28,20],[29,20],[29,18],[30,19],[27,18],[28,17],[28,21],[29,21],[30,20],[24,12],[23,11]]
+  },
+  "note": "Kuyruk 23: başlangıçlar sahne tasarımından."
+ },
+ "hide": {
+  "terrain": {"g":2},
+  "adjacentTo": {"a":0,"r":0,"k":0,"x":0},
+  "cover": {"g":"leaves"},
+  "note": "Çalılıkta (g, +2), ağaç (a), kaya (r), kütük (k) ve fıçı/sandık (x) dibinde gizlenilir."
+ },
+ "objects": [
+  {"id":"agac1","kind":"tree","at":[14,2]},
+  {"id":"agac2","kind":"tree","at":[3,6]},
+  {"id":"kopru1","kind":"bridge","at":[19,5]},
+  {"id":"kopru2","kind":"bridge","at":[12,12]},
+  {"id":"kopru3","kind":"bridge","at":[33,25]}
+ ],
+ "goals": {
+  "mode": "any",
+  "list": [
+   {
+    "id": "oduncu",
+    "kind": "veya",
+    "options": [
+     [
+      {"id":"oduncu-yen","kind":"defeat"}
+     ],
+     [
+      {"id":"oduncu-gecis","kind":"reach","who":"all","hexes":[[38,27],[34,28],[35,28],[36,28],[37,28],[38,28],[40,28]]}
+     ]
+    ]
+   }
+  ]
+ },
+ "variants": [
+  {
+   "id": "gunduz",
+   "dikey": {
+    "harfFt": {"s":10,"O":10},
+    "surUstu": ["s","O"]
+   },
+   "name": "Gündüz",
+   "nameEn": "Day",
+   "image": "maps/orman/orman-oduncu-kampi-v2.webp",
+   "rules": [
+    {"id":"stealth","lineOfSightBlockers":["a"],"note":"Ağaçlar görüşü keser; çalılıkta ve ağaç dibinde gizlenilir."},
+    {
+     "id": "deepWater",
+     "terrain": "w",
+     "swim": true,
+     "heavyArmorSink": {"ability":"STR","skill":"Athletics","dc":12,"drownAfterRounds":3},
+     "note": "Sığ su n: zorlu zemin. Derin su w: yüzme, zorlu zemin; ağır zırhlı batabilir (mevcut derin su kuralı)."
+    },
+    {
+     "id": "treeFell",
+     "surum": 3,
+     "checkDc": 15,
+     "saveDc": 13,
+     "damage": "2d6",
+     "trees": {
+      "agac1": {"dir":"SE","lengthFt":25},
+      "agac2": {"dir":"S","lengthFt":20}
+     },
+     "note": "Kuyruk 24: devrilebilir ağaçlar STR (Athletics) DC 15 ya da HP'si bitince kuraldaki yöne devrilir; hattakiler DEX DC 13 (2d6, başarıda yarım). Gövde yarım siper (k); agac1 uçurumu tek altıgende (9,2) keser: orası geçit (p)."
+    },
+    {
+     "id": "bridgeBreak",
+     "surum": 3,
+     "bridges": {"kopru1":[[17,4],[18,4],[20,4],[16,5],[17,5],[18,5],[19,5],[20,5],[21,5],[17,6],[18,6],[19,6],[20,6],[21,6]],"kopru2":[[10,10],[9,11],[10,11],[11,11],[12,11],[14,11],[9,12],[10,12],[11,12],[12,12],[13,12],[14,12],[15,12],[11,13],[12,13],[13,13],[14,13],[15,13],[13,14]],"kopru3":[[30,22],[32,22],[30,23],[31,23],[32,23],[33,23],[34,23],[31,24],[32,24],[33,24],[34,24],[31,25],[32,25],[33,25],[34,25],[35,25],[31,26],[32,26],[33,26],[34,26],[35,26],[36,26],[33,27],[34,27],[35,27],[36,27],[33,28]]},
+     "to": {"kopru1":"u","kopru2":"u","kopru3":"w"},
+     "note": "Kuyruk 24: üç köprü HP'li nesne (kırılınca uçurum/nehir; mevcut uçurum ve derin su kuralları)."
+    },
+    {"id":"riverBlocked","surum":3,"from":"w","to":"R","note":"Kuyruk 24: Game Master anahtarı (varsayılan kapalı): açıkken nehir geçilmez (R; uçan geçer), kapalıyken yüzülerek geçilir."}
+   ],
+   "effects": [
+    {
+     "type": "lightShafts",
+     "intensity": 1,
+     "speed": 0.5,
+     "scale": "strong",
+     "params": {"alpha":0.08}
+    },
+    {
+     "type": "birdShadow",
+     "intensity": 1,
+     "scale": "strong",
+     "params": {"everySec":[28,52],"alpha":0.28}
+    }
+   ]
+  },
+  {
+   "id": "gece",
+   "dikey": {
+    "harfFt": {"s":10,"O":10},
+    "surUstu": ["s","O"]
+   },
+   "name": "Gece",
+   "nameEn": "Night",
+   "image": "maps/orman/orman-oduncu-kampi-gece-v2.webp",
+   "rules": [
+    {"id":"stealth","lineOfSightBlockers":["a"],"note":"Ağaçlar görüşü keser; çalılıkta ve ağaç dibinde gizlenilir."},
+    {
+     "id": "deepWater",
+     "terrain": "w",
+     "swim": true,
+     "heavyArmorSink": {"ability":"STR","skill":"Athletics","dc":12,"drownAfterRounds":3},
+     "note": "Sığ su n: zorlu zemin. Derin su w: yüzme, zorlu zemin; ağır zırhlı batabilir (mevcut derin su kuralı)."
+    },
+    {
+     "id": "treeFell",
+     "surum": 3,
+     "checkDc": 15,
+     "saveDc": 13,
+     "damage": "2d6",
+     "trees": {
+      "agac1": {"dir":"SE","lengthFt":25},
+      "agac2": {"dir":"S","lengthFt":20}
+     },
+     "note": "Kuyruk 24: devrilebilir ağaçlar STR (Athletics) DC 15 ya da HP'si bitince kuraldaki yöne devrilir; hattakiler DEX DC 13 (2d6, başarıda yarım). Gövde yarım siper (k); agac1 uçurumu tek altıgende (9,2) keser: orası geçit (p)."
+    },
+    {
+     "id": "bridgeBreak",
+     "surum": 3,
+     "bridges": {"kopru1":[[17,4],[18,4],[20,4],[16,5],[17,5],[18,5],[19,5],[20,5],[21,5],[17,6],[18,6],[19,6],[20,6],[21,6]],"kopru2":[[10,10],[9,11],[10,11],[11,11],[12,11],[14,11],[9,12],[10,12],[11,12],[12,12],[13,12],[14,12],[15,12],[11,13],[12,13],[13,13],[14,13],[15,13],[13,14]],"kopru3":[[30,22],[32,22],[30,23],[31,23],[32,23],[33,23],[34,23],[31,24],[32,24],[33,24],[34,24],[31,25],[32,25],[33,25],[34,25],[35,25],[31,26],[32,26],[33,26],[34,26],[35,26],[36,26],[33,27],[34,27],[35,27],[36,27],[33,28]]},
+     "to": {"kopru1":"u","kopru2":"u","kopru3":"w"},
+     "note": "Kuyruk 24: üç köprü HP'li nesne (kırılınca uçurum/nehir; mevcut uçurum ve derin su kuralları)."
+    },
+    {"id":"riverBlocked","surum":3,"from":"w","to":"R","note":"Kuyruk 24: Game Master anahtarı (varsayılan kapalı): açıkken nehir geçilmez (R; uçan geçer), kapalıyken yüzülerek geçilir."},
+    {"id":"night","lights":[[30,8],[12,21],[41,17],[41,18]],"brightRadiusFt":10,"dimRadiusFt":5,"lightRadiusFt":10,"passivePerceptionPenalty":5,"hideAdvantage":true,"note":"Gece: yalnızca ışık kaynaklarının çevresi aydınlık. Işıksız altıgende gizlenene karşı karanlık görüşü olmayan gözcünün pasif Algısı −5, Gizlen zarı avantajlı."}
+   ],
+   "effects": []
+  }
+ ],
+ "izgara": 2,
+ "kenar": {
+  "ft": 30,
+  "pay": {"19,0":31,"20,0":32,"25,0":55,"17,1":55,"18,1":26,"25,1":84,"16,2":53,"23,2":51,"24,2":61,"16,3":81,"19,3":28,"21,3":31,"22,3":43,"13,4":89,"15,4":71,"20,4":47,"11,5":80,"12,5":68,"16,5":50,"17,5":33,"9,6":89,"8,7":53,"20,7":80,"8,8":85,"20,8":81,"19,9":48,"3,10":93,"5,10":34,"6,10":66,"7,10":30,"13,10":30,"1,11":74,"2,11":92,"8,11":46,"9,11":46,"14,11":40,"15,11":27,"17,11":78,"18,11":88,"0,12":47,"10,12":45,"11,12":36,"16,12":82,"12,13":26,"13,13":90,"5,14":78,"6,14":59,"7,14":63,"11,14":88,"12,14":76,"8,15":76,"10,15":82,"3,16":30,"1,18":56,"2,18":47}
+ }
+}

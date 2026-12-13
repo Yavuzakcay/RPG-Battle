@@ -231,7 +231,7 @@ import { ObjectPanel, type ObjectPick } from './ui/gm/ObjectPanel';
 import { ObjectCard } from './ui/gm/ObjectCard';
 import { nesneOn } from './battle/nesneSurum';
 import { castBarrierKind } from './battle/castBarrier';
-import { burstSprite, objectSprite, objectStateHint, zoneLook } from './ui/sprites';
+import { burstSprite, gorseldeCizili, objectSprite, objectStateHint, zoneLook } from './ui/sprites';
 import { zoneShownTo } from './battle/hiddenZones';
 import { ruleVersion } from './battle/ruleVersion';
 import { climbs, fliesOrHovers, flySpeed, hovers, ownFlyCapFt } from './battle/flight';
@@ -2440,7 +2440,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
             return (
               <g key={`o${ob.id}`} className={`map-object ${ob.kind}${ob.state ? ` ${ob.state}` : ''}${secret ? ' secret' : ''}`} aria-hidden="true">
                 {/* Görev NESNE-SPRITE: durum sprite'ı (nesne-<ad>-<durum>) > taban sprite + durum ipucu > emoji. */}
-                {((sp, hint) => (sp
+                {!gorseldeCizili(ob.kind, state.map?.izgara) && ((sp, hint) => (sp
                   ? <>
                     {hint === 'open' && <polygon points={hexPoints(ob.at, 0.78)} className="state-hint" />}
                     <image href={`${BASE}sprites/${sp.name}.webp`} x={c.x - NW * sp.scale / 2} y={c.y - NW * sp.scale / 2} width={NW * sp.scale} height={NW * sp.scale} opacity={sp.opacity} className={`sprite${hint ? ` hint-${hint}` : ''}`} />

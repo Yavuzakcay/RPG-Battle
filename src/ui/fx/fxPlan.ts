@@ -552,6 +552,8 @@ export function waterHexes(state: Pick<BattleState, 'map' | 'hexFeet'>): WaterHe
       if (isWater(ch)) water.push({ at: { col, row }, ch }); else land.push({ col, row });
     }
   });
+  // v2 ızgarasında su harfleri görselden çizildi: v1 görseline göre yazılmış düzeltme listeleri geçmez.
+  const v2 = state.map?.izgara === 2;
   const lake = SU.havuzHaritalari.includes(id);
   const kiyi = hexesWithin(SU.kiyiUzaklikFt, state);
   // Okyanus haritasında sığ su (n) kıyı sayılmaz: kıyı yalnız gerçek karadır.
@@ -563,9 +565,9 @@ export function waterHexes(state: Pick<BattleState, 'map' | 'hexFeet'>): WaterHe
     const shore = shores.some((l) => distance(at, l) <= kiyi);
     return { at, kind: shore ? 'dalga' as const : 'havuz' as const };
   });
-  const drop = new Set((SU.haric[id] ?? []).map(([c, r]) => hexKey0(c - 1, r - 1)));
+  const drop = new Set((v2 ? [] : SU.haric[id] ?? []).map(([c, r]) => hexKey0(c - 1, r - 1)));
   let list = drop.size ? base.filter((w) => !drop.has(hexKey0(w.at.col, w.at.row))) : base;
-  const add = (SU.ekle[id] ?? []).flatMap(([c, r]): WaterHex[] => {
+  const add = (v2 ? [] : SU.ekle[id] ?? []).flatMap(([c, r]): WaterHex[] => {
     const ch = m.tiles[r - 1]?.[c - 1];
     return ch !== undefined && SU.sigHarf.includes(ch) && !list.some((w) => w.at.col === c - 1 && w.at.row === r - 1)
       ? [{ at: { col: c - 1, row: r - 1 }, kind: 'dalga', shallow: true }] : [];

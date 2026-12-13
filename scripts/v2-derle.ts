@@ -10,6 +10,7 @@ import { RAW_MAPS, validateMap, type RawMap } from '../src/map/maps';
 import { IZGARALAR } from '../src/map/izgara/veri';
 import { izgaraHatalari, izgaraModeli, type IzgaraModeli } from '../src/map/izgara';
 import { derleHarita, haritaJson } from '../src/map/izgara/derle';
+import { hariciOf } from '../src/map/izgara/harici';
 import { gecitRaporu } from '../src/map/izgara/gecit';
 import { isStandable, terrainOf } from '../src/map/terrain';
 import { gorselYaz } from './lib/v2-gorsel';
@@ -37,7 +38,7 @@ for (const v of secili) {
   const { harita, sorunlar, notlar } = derleHarita(model, raw, (id) => {
     const r = RAW_MAPS.find((m) => m.id === id), iz = IZGARALAR.find((x) => x.id === id);
     return r ? { raw: r, model: iz?.durum === 'onayli' ? modelOf(id) : null } : null;
-  });
+  }, hariciOf(v.id));
   sorunlar.push(...validateMap(harita));
   const g = gecitRaporu(harita);
   sorunlar.push(...g.sorunlar);

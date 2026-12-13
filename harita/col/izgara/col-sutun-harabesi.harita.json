@@ -1,0 +1,72 @@
+{
+ "note": "npm run v2-derle üretir (elle düzenlenmez): kaynak aynı klasördeki ızgara ve v1 haritası.",
+ "id": "col-sutun-harabesi",
+ "bolge": "col",
+ "gorsel": "col/col-sutun-harabesi",
+ "name": "Sütun Harabesi",
+ "nameEn": "Column Ruins",
+ "environmentId": "l-kavurucu-s-cak",
+ "orientation": "flat-top",
+ "offset": "odd-q",
+ "size": {"cols":35,"rows":18},
+ "hexFeet": 3,
+ "tiles": [
+  "...................................",
+  ".....................rr..r.........",
+  "......................rcrrr........",
+  ".....r.............c.cc..........rr",
+  ".....rr.r.......ck.kc.kkk.c........",
+  "rr....r..c..ckc.k...........cc.....",
+  "rrrr...c..ckk...............c......",
+  "rrrrr..kk.k.k.................cc...",
+  "rrrr..........................c..rr",
+  "r...............................rrr",
+  "tttttt.....................kkc..rrr",
+  "tttttt...............t.t.c.c.....r.",
+  "tttttr........k..kk....k........r.r",
+  "r.t.rrr....k.k..kc.cctc....k.......",
+  "r...r.r.....kc.c.k..t..............",
+  "..........c.c...k.k................",
+  "...................................",
+  "..........rr......................."
+ ],
+ "startZones": {
+  "players": {"colRange":[1,9],"hexes":[[3,10],[5,7],[5,9],[1,5],[2,10],[6,8],[6,10],[3,6],[1,11],[5,10],[7,8],[7,9],[6,9],[7,10],[2,11],[3,11],[4,10],[6,7],[5,11],[4,11],[3,12],[6,6],[7,7],[5,6],[4,6],[4,5],[2,5],[3,5],[2,4],[1,4],[7,11],[6,11]]},
+  "enemies": {
+   "colRange": [26,35],
+   "hexes": [[30,10],[32,9],[29,12],[31,11],[33,9],[28,10],[31,13],[30,13],[34,8],[33,12],[27,12],[30,9],[29,10],[31,10],[30,12],[32,10],[33,8],[27,11],[31,12],[32,12],[29,13],[29,14],[32,11],[29,11],[28,11],[28,9],[27,10],[29,9],[32,13],[31,14],[30,14],[34,7],[35,8],[26,11],[26,10],[30,8],[33,7],[32,7],[28,13],[27,13],[28,14],[29,15],[27,14],[28,8],[27,9],[26,9],[29,8],[32,14],[31,15],[30,15],[33,14]]
+  },
+  "note": "Kuyruk 27: başlangıçlar sahne tasarımından (batı parti, doğu düşman)."
+ },
+ "hide": {
+  "terrain": {".":0,"d":2,"g":2},
+  "adjacentTo": {"r":0,"k":0,"x":0,"c":0,"a":0},
+  "cover": {".":"sand","d":"sand","g":"leaves"},
+  "note": "Çöl: açık kumda kuma gömülerek, kum tepesinde (d) ve çalılıkta (g) daha kolay; kaya, sütun, sandık ve ağaç dibinde gizlenilir."
+ },
+ "variants": [
+  {
+   "id": "gunduz",
+   "name": "Gündüz",
+   "nameEn": "Day",
+   "image": "maps/col/col-sutun-harabesi-v2.webp",
+   "rules": [
+    {"id":"heat","save":"CON","dc":12,"damage":"1d4","damageType":"fire","when":"endOfOwnTurn","requires":["heavyArmor","notInShade"]}
+   ],
+   "effects": [
+    {"type":"heatHaze","intensity":0.6}
+   ]
+  },
+  {
+   "id": "gece",
+   "name": "Gece",
+   "nameEn": "Night",
+   "image": "maps/col/col-sutun-harabesi-gece-v2.webp",
+   "rules": [
+    {"id":"night","lights":[],"lightRadiusFt":10,"passivePerceptionPenalty":5,"hideAdvantage":true,"note":"Gece: yalnızca ışık kaynaklarının çevresi aydınlık. Işıksız altıgende gizlenene karşı karanlık görüşü olmayan gözcünün pasif Algısı −5, Gizlen zarı avantajlı."}
+   ],
+   "effects": []
+  }
+ ],
+ "izgara": 2
+}

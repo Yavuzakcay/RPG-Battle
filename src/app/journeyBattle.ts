@@ -5,6 +5,7 @@
  */
 import { combatantFromMonster, combatantFromSheet, type BattleState, type Combatant } from '../battle';
 import { goalsFromData } from '../battle/goals';
+import { disHedef, disHexler } from '../map/maps';
 import { getMonster } from '../data';
 import type { Rng } from '../rules/dice';
 import type { SavedCharacter } from '../rules/builder';
@@ -52,10 +53,10 @@ export function journeyBattleSession(j: JourneyState, rng: Rng): Session | null 
   if (!p?.scenario.map) return null;
   const stop = currentStop(j);
   // Kuyruk 18 V2 (sefer): durağın hedefi ve parti girişi (1 tabanlı) haritanınkinin yerine.
-  const goals = stop?.goals ? goalsFromData(stop.goals) : undefined;
+  const goals = stop?.goals ? goalsFromData(disHedef(p.scenario.map.mapId, stop.goals)) : undefined;
   return createMapBattle(p.participants, {
     ...p.scenario.map, mirrored: false, ...(goals ? { goals } : {}),
-    ...(stop?.partyStart ? { partyStart: stop.partyStart.map(([c, r]) => ({ col: c - 1, row: r - 1 })) } : {}),
+    ...(stop?.partyStart ? { partyStart: disHexler(p.scenario.map.mapId, stop.partyStart).map(([c, r]) => ({ col: c - 1, row: r - 1 })) } : {}),
     ...(j.flags?.length ? { flags: j.flags } : {}),
   }, rng);
 }

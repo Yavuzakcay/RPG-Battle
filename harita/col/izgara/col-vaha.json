@@ -4,7 +4,7 @@
   "en": "Oasis",
   "bolge": "col",
   "v1": "col-vaha",
-  "durum": "taslak",
+  "durum": "onayli",
   "gorseller": [
     {"varyant": "gunduz", "dosya": "col/col-vaha.jpg", "boyut": [2576, 1571]},
     {"varyant": "gece", "dosya": "col/col-vaha-gece.jpg", "boyut": [2576, 1571], "hiza": {"olcek": [0.9994, 1.0098], "kayma": [1.2, -7.0]}}

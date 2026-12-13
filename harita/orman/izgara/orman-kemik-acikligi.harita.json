@@ -1,0 +1,100 @@
+{
+ "note": "npm run v2-derle üretir (elle düzenlenmez): kaynak aynı klasördeki ızgara ve v1 haritası.",
+ "id": "orman-kemik-acikligi",
+ "bolge": "orman",
+ "gorsel": "orman/orman-kemik-acikligi",
+ "name": "Kemik Açıklığı",
+ "nameEn": "Bone Clearing",
+ "environmentId": "orman",
+ "orientation": "flat-top",
+ "offset": "odd-q",
+ "size": {"cols":35,"rows":18},
+ "hexFeet": 3,
+ "tiles": [
+  "aaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaa",
+  "aaaaa.aaaaag..aaaaaaaaaaa.aaaaaaaaa",
+  "aaaaa...aa..gg.g..aaa...rraaass.aaa",
+  "a.arrrg.a.r...g...aa...gr.asssss.aa",
+  "..a.rr...........aaaa.g...s.sss..aa",
+  "a..gr...........aaaaa.......s.....a",
+  "aagggg..........................gga",
+  "aa.rg.r..........................ra",
+  "aar.............................r..",
+  "...........a.aaaaa.............kkk.",
+  "aa.r...r...aaaaaaaaa.........kkkkg.",
+  "aaar...r.rrraaaaaaaa.......kkkk.g..",
+  "aaaarrr.rrrr..aaa.a.........k....aa",
+  "aaa.rr..rrrr..aaa........aaa..rr.aa",
+  "aaar.r....r..aaaa........aaa.rra..a",
+  "aa.r...a...aaaaaaa....rggaaa.r.aaaa",
+  "aa...aaa.....aaaaa....aa..a...aaaaa",
+  "aaaaaaaaa....aaaa....aaaaaa..aaaaaa"
+ ],
+ "startZones": {
+  "players": {"colRange":[1,9],"hexes":[[3,8],[3,10],[5,9],[3,11],[5,11],[1,10],[2,10],[6,8],[6,10],[6,11],[4,9],[5,10],[4,10],[6,9],[7,10],[6,12],[7,12],[7,11],[5,12],[7,9],[5,8],[4,7],[3,7],[6,7],[5,7],[4,6],[8,10],[8,9],[8,8],[3,6],[2,6],[6,6],[7,7],[4,5],[9,10],[9,9],[9,11],[9,8],[8,7]]},
+  "enemies": {
+   "colRange": [17,32],
+   "hexes": [[26,10],[28,9],[25,11],[26,13],[30,13],[23,12],[21,11],[31,8],[18,9],[21,14],[28,5],[29,16],[26,9],[27,10],[24,10],[24,11],[27,13],[29,14],[23,11],[22,10],[22,11],[31,7],[32,7],[22,14],[29,17],[25,10],[27,9],[23,10],[24,9],[25,9],[26,8],[27,11],[26,11],[28,10],[25,12],[26,12],[27,12],[25,13],[24,12],[28,11],[28,12],[29,13],[28,13],[29,12],[30,12],[29,11],[29,10]]
+  },
+  "note": "Kuyruk 23: başlangıçlar sahne tasarımından."
+ },
+ "hide": {
+  "terrain": {"g":2},
+  "adjacentTo": {"a":0,"r":0,"k":0,"x":0},
+  "cover": {"g":"leaves"},
+  "note": "Çalılıkta (g, +2), ağaç (a), kaya (r), kütük (k) ve fıçı/sandık (x) dibinde gizlenilir."
+ },
+ "objects": [
+  {"id":"kemik1","kind":"bonePile","at":[6,9]},
+  {"id":"kemik2","kind":"bonePile","at":[24,7]},
+  {"id":"kemik3","kind":"bonePile","at":[22,14]}
+ ],
+ "variants": [
+  {
+   "id": "gunduz",
+   "dikey": {
+    "harfFt": {"s":10,"O":10},
+    "surUstu": ["s","O"]
+   },
+   "name": "Gündüz",
+   "nameEn": "Day",
+   "image": "maps/orman/orman-kemik-acikligi-v2.webp",
+   "rules": [
+    {"id":"stealth","lineOfSightBlockers":["a"],"note":"Ağaçlar görüşü keser; çalılıkta ve ağaç dibinde gizlenilir."},
+    {"id":"boneRise","surum":3,"monster":"skeleton","rounds":2,"note":"Kuyruk 24: kemik/kafatası yığınları (bonePile) 2 tur sonra (3. turun başında) SRD Skeleton olarak kalkar; yığına bitişikken dağıt eylemi ya da ateş/ışıltı hasarı önler."}
+   ],
+   "effects": [
+    {
+     "type": "lightShafts",
+     "intensity": 1,
+     "speed": 0.5,
+     "scale": "strong",
+     "params": {"alpha":0.08}
+    },
+    {
+     "type": "birdShadow",
+     "intensity": 1,
+     "scale": "strong",
+     "params": {"everySec":[28,52],"alpha":0.28}
+    }
+   ]
+  },
+  {
+   "id": "gece",
+   "dikey": {
+    "harfFt": {"s":10,"O":10},
+    "surUstu": ["s","O"]
+   },
+   "name": "Gece",
+   "nameEn": "Night",
+   "image": "maps/orman/orman-kemik-acikligi-gece-v2.webp",
+   "rules": [
+    {"id":"stealth","lineOfSightBlockers":["a"],"note":"Ağaçlar görüşü keser; çalılıkta ve ağaç dibinde gizlenilir."},
+    {"id":"boneRise","surum":3,"monster":"skeleton","rounds":1,"note":"Kuyruk 24: gece yığınlar 1 tur sonra (2. turun başında) kalkar."},
+    {"id":"night","lights":[[29,7]],"brightRadiusFt":10,"dimRadiusFt":5,"lightRadiusFt":5,"passivePerceptionPenalty":5,"hideAdvantage":true,"note":"Gece: yalnızca ışık kaynaklarının çevresi aydınlık. Işıksız altıgende gizlenene karşı karanlık görüşü olmayan gözcünün pasif Algısı −5, Gizlen zarı avantajlı."}
+   ],
+   "effects": []
+  }
+ ],
+ "izgara": 2
+}

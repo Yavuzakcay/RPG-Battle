@@ -4,7 +4,7 @@
   "en": "Lake Mielikki",
   "bolge": "orman",
   "v1": "orman-heykel-golu",
-  "durum": "taslak",
+  "durum": "onayli",
   "gorseller": [
     {"varyant": "gunduz", "dosya": "orman/orman-heykel-golu.jpg", "boyut": [2576, 1622]},
     {"varyant": "gece", "dosya": "orman/orman-heykel-golu-gece.jpg", "boyut": [2576, 1622]}

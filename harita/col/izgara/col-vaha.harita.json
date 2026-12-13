@@ -1,0 +1,74 @@
+{
+ "note": "npm run v2-derle üretir (elle düzenlenmez): kaynak aynı klasördeki ızgara ve v1 haritası.",
+ "id": "col-vaha",
+ "bolge": "col",
+ "gorsel": "col/col-vaha",
+ "name": "Vaha",
+ "nameEn": "Oasis",
+ "environmentId": "l-kavurucu-s-cak",
+ "orientation": "flat-top",
+ "offset": "odd-q",
+ "size": {"cols":35,"rows":18},
+ "hexFeet": 3,
+ "tiles": [
+  "....sssssssssssssssssssssssssssssss",
+  "...ssssssssssssssssssssssssssssssss",
+  "...ssssssssssssssssssssssssssssssss",
+  "....sssssssssssssssssssssssssssssss",
+  "....s.sssssssssssssssssssssssssssss",
+  "........sssssssssssss.s..a.g..sssss",
+  "........s.s.sssssg.g.aagggagag..sss",
+  "...........rrrrggaag..gngn.nggag..s",
+  "nnnnnnnn.....r..a..n.nnwnwwwnngga.s",
+  "............rn.nnnnnnwwwwwwwwn.gag.",
+  "..........nnn.nrnnnnwwwwwwwwwnn.gg.",
+  "..............r.g.nnnwwwwwwwwnn.gga",
+  "....................nnnnwnnnng..ggg",
+  "......................nnngnggggaggg",
+  "..........................aarrrrgrr",
+  "...........................rrrr...r",
+  "...................................",
+  "..................................."
+ ],
+ "startZones": {
+  "players": {"colRange":[1,9],"hexes":[[3,12],[3,13],[5,11],[5,13],[1,11],[2,12],[6,11],[6,13],[3,15],[5,14],[3,11],[4,11],[4,13],[3,14],[4,10],[4,12],[5,12],[2,10],[2,11],[1,12],[1,13],[6,12],[7,12],[7,13],[7,14],[4,14],[2,13],[6,14],[2,14]]},
+  "enemies": {
+   "colRange": [22,35],
+   "hexes": [[24,16],[25,16],[26,16],[27,16],[24,17],[25,17],[26,17],[27,17],[28,17],[30,17],[32,17],[34,17],[24,18],[25,18],[26,18],[27,18],[28,18],[29,18],[30,18],[31,18],[32,18],[33,18],[34,18],[26,15],[29,17],[31,17],[33,17],[32,16],[24,15],[25,15],[23,16],[23,17],[23,18],[35,18],[35,17],[34,16],[33,16],[26,14],[24,14],[23,15],[25,14],[22,15],[22,16],[22,17],[22,18]]
+  },
+  "note": "Kuyruk 27: başlangıçlar sahne tasarımından (batı parti, doğu düşman)."
+ },
+ "hide": {
+  "terrain": {".":0,"d":2,"g":2},
+  "adjacentTo": {"r":0,"k":0,"x":0,"c":0,"a":0},
+  "cover": {".":"sand","d":"sand","g":"leaves"},
+  "note": "Çöl: açık kumda kuma gömülerek, kum tepesinde (d) ve çalılıkta (g) daha kolay; kaya, sütun, sandık ve ağaç dibinde gizlenilir."
+ },
+ "variants": [
+  {
+   "id": "gunduz",
+   "name": "Gündüz",
+   "nameEn": "Day",
+   "image": "maps/col/col-vaha-v2.webp",
+   "rules": [
+    {"id":"heat","save":"CON","dc":12,"damage":"1d4","damageType":"fire","when":"endOfOwnTurn","requires":["heavyArmor","notInShade"]},
+    {"id":"wormAmbush","surum":9,"monster":"ankheg","canavar":"bukrek-yavrusu","lair":[8,14],"emergeRound":3,"dc":12,"escapeDc":13,"sand":[".","d"],"note":"Kum pususu: 3. turda kumda duran, yuvaya en yakın parti üyesinin yanından Bükrek Yavrusu çıkar (kural sürümü 123+; daha eski savaşta Ankheg); Algı DC 12 sezerse kurtulur, sezmezse yakalanır (kaçış DC 13)."}
+   ],
+   "effects": [
+    {"type":"heatHaze","intensity":0.6}
+   ]
+  },
+  {
+   "id": "gece",
+   "name": "Gece",
+   "nameEn": "Night",
+   "image": "maps/col/col-vaha-gece-v2.webp",
+   "rules": [
+    {"id":"night","lights":[],"lightRadiusFt":10,"passivePerceptionPenalty":5,"hideAdvantage":true,"note":"Gece: yalnızca ışık kaynaklarının çevresi aydınlık. Işıksız altıgende gizlenene karşı karanlık görüşü olmayan gözcünün pasif Algısı −5, Gizlen zarı avantajlı."},
+    {"id":"wormAmbush","surum":9,"monster":"ankheg","canavar":"bukrek-yavrusu","lair":[8,14],"emergeRound":3,"dc":12,"escapeDc":13,"sand":[".","d"],"note":"Kum pususu: 3. turda kumda duran, yuvaya en yakın parti üyesinin yanından Bükrek Yavrusu çıkar (kural sürümü 123+; daha eski savaşta Ankheg); Algı DC 12 sezerse kurtulur, sezmezse yakalanır (kaçış DC 13)."}
+   ],
+   "effects": []
+  }
+ ],
+ "izgara": 2
+}

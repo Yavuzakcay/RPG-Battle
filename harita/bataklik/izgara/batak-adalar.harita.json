@@ -1,0 +1,105 @@
+{
+ "note": "npm run v2-derle üretir (elle düzenlenmez): kaynak aynı klasördeki ızgara ve v1 haritası.",
+ "id": "batak-adalar",
+ "bolge": "bataklik",
+ "gorsel": "bataklik/batak-adalar",
+ "name": "Kütük Adaları",
+ "nameEn": "Log Isles",
+ "environmentId": "sualt-batakl-k",
+ "orientation": "flat-top",
+ "offset": "odd-q",
+ "size": {"cols":35,"rows":18},
+ "hexFeet": 3,
+ "tiles": [
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwawwwwwwwww",
+  "wawwwwwawwwwwwwwwwwwwgwgawwwwwwwaww",
+  "waaawwwwawwwwwwwwwwgggggggwwwwaawww",
+  "waaawwwwwwwwwwwwwa.gggggggggwwawwgg",
+  "gga.wwwwwnnnwnwwwaa.ggggggggwwwgggg",
+  "gggkkwwwnnnnnw...aa...gggggwwwggggg",
+  "ggk...www.n.............g.wwww.pggg",
+  "g....pwpppp...............wppppgggg",
+  ".....ppwpwp...............pwpwggggg",
+  ".g...wwww..g.............nwnwwggggg",
+  "ggggwwwwwgggg......nnnwnnnnwwww.ggg",
+  "ggggwwwwgggggg...nnnnnnnnnnwwww.ggg",
+  "gwgwwwwwwwggggg.nnnnnnnwnwwwwwww..g",
+  "wwwwwwwwwwgggg.nnnnwwwwwwwwwwwwwww.",
+  "awwwwwwwwwggggwwwwwwwwwwwwwwwwwwwww",
+  "aawwwwwwwwwwgwwwwwwwwwwwwwwwwwwwwwa",
+  "aawwwwwwwwwwwwwwwwwwwwawwwwwwwwwwaa"
+ ],
+ "startZones": {
+  "players": {"colRange":[1,35],"hexes":[[4,6],[4,8],[2,9],[3,9],[5,8],[3,10],[5,9],[1,11],[2,10],[1,10],[4,9],[5,10],[4,7],[5,7],[3,8],[3,7],[2,8],[1,9],[4,10],[3,11],[2,11],[2,7],[1,8],[5,6],[6,8],[6,7],[6,9],[6,6],[1,12],[6,10],[5,11],[4,11],[3,12],[2,12],[2,6]]},
+  "enemies": {"colRange":[1,35],"hexes":[[32,7],[34,7],[35,7],[33,8],[34,8],[35,8],[33,9],[34,9],[35,9],[32,10],[33,10],[34,10],[35,10],[32,11],[33,11],[34,11],[35,11],[33,12],[34,12],[35,12],[33,13],[34,13],[35,13],[33,7],[32,8],[32,9],[34,6],[32,12],[32,6],[33,6],[31,7],[31,8],[31,9],[31,10],[31,11],[31,12],[35,6],[34,5],[32,13]]},
+  "note": "Kuyruk 29: başlangıçlar sahne tasarımından."
+ },
+ "hide": {
+  "terrain": {"g":2,"n":0},
+  "adjacentTo": {"a":0,"r":0,"k":0,"x":0,"m":0},
+  "cover": {"g":"leaves","n":"shadow"},
+  "note": "Bataklık: sazlık ve köklerde (g, +2), ağaç (a), taş (k), sandık/ateş (x) dibinde gizlenilir."
+ },
+ "variants": [
+  {
+   "id": "gunduz",
+   "name": "Gündüz",
+   "nameEn": "Day",
+   "image": "maps/bataklik/batak-adalar-v2.webp",
+   "rules": [
+    {
+     "id": "deepWater",
+     "terrain": "w",
+     "swim": true,
+     "heavyArmorSink": {"ability":"STR","skill":"Athletics","dc":12,"drownAfterRounds":3},
+     "note": "Sığ su ve çamur n: zorlu zemin. Koyu bataklık suyu w: derin su (yüzme, zorlu zemin; ağır zırhlı batabilir; kıyıdan uzaksa çok derin, K24d)."
+    },
+    {"id":"mudNote","terrain":"n","note":"Sığ su ve çamur: zorlu zemin, hasar yok."},
+    {"id":"sinkMud","surum":8,"terrain":"n","dc":10,"note":"Batıran çamur: ağır zırhlı çamura girince Atletizm DC 10; başarısızsa batar, yürüyüş biter."},
+    {
+     "id": "bridgeBreak",
+     "surum": 8,
+     "bridges": {"kutuk1":[[6,9],[8,9],[9,9],[10,9],[11,9],[6,10],[7,10],[9,10],[11,10]],"kutuk2":[[32,8],[28,9],[29,9],[30,9],[31,9],[27,10],[29,10]]},
+     "to": {"kutuk1":"w","kutuk2":"w"},
+     "note": "Kütük köprüler HP'li nesne: yıkılınca ada bağlantısı kopar."
+    },
+    {"id":"leeches","surum":8,"terrain":"n","dc":10,"damage":"1d4","damageType":"piercing","note":"Sülük suyu: sığ suda turunu bitiren CON DC 10, başarısızsa 1d4."}
+   ],
+   "effects": [
+    {"type":"bubbles","intensity":0.6}
+   ]
+  },
+  {
+   "id": "gece",
+   "name": "Gece",
+   "nameEn": "Night",
+   "image": "maps/bataklik/batak-adalar-gece-v2.webp",
+   "rules": [
+    {
+     "id": "deepWater",
+     "terrain": "w",
+     "swim": true,
+     "heavyArmorSink": {"ability":"STR","skill":"Athletics","dc":12,"drownAfterRounds":3},
+     "note": "Sığ su ve çamur n: zorlu zemin. Koyu bataklık suyu w: derin su (yüzme, zorlu zemin; ağır zırhlı batabilir; kıyıdan uzaksa çok derin, K24d)."
+    },
+    {"id":"mudNote","terrain":"n","note":"Sığ su ve çamur: zorlu zemin, hasar yok."},
+    {"id":"night","lights":[],"lightRadiusFt":10,"passivePerceptionPenalty":5,"hideAdvantage":true,"note":"Gece: yalnızca ışık kaynaklarının çevresi aydınlık. Işıksız altıgende gizlenene karşı karanlık görüşü olmayan gözcünün pasif Algısı −5, Gizlen zarı avantajlı."},
+    {"id":"sinkMud","surum":8,"terrain":"n","dc":10,"note":"Batıran çamur: ağır zırhlı çamura girince Atletizm DC 10; başarısızsa batar, yürüyüş biter."},
+    {
+     "id": "bridgeBreak",
+     "surum": 8,
+     "bridges": {"kutuk1":[[6,9],[8,9],[9,9],[10,9],[11,9],[6,10],[7,10],[9,10],[11,10]],"kutuk2":[[32,8],[28,9],[29,9],[30,9],[31,9],[27,10],[29,10]]},
+     "to": {"kutuk1":"w","kutuk2":"w"}
+    },
+    {"id":"leeches","surum":8,"terrain":"n","dc":10,"damage":"1d4","damageType":"piercing"}
+   ],
+   "effects": []
+  }
+ ],
+ "objects": [
+  {"id":"kutuk1","kind":"bridge","at":[9,10]},
+  {"id":"kutuk2","kind":"bridge","at":[29,10]}
+ ],
+ "izgara": 2
+}

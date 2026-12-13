@@ -4,7 +4,7 @@
   "en": "Canyon River",
   "bolge": "col",
   "v1": "col-kanyon-nehri",
-  "durum": "taslak",
+  "durum": "onayli",
   "gorseller": [
     {"varyant": "gunduz", "dosya": "col/col-kanyon-nehri.jpg", "boyut": [2576, 1571]},
     {"varyant": "gece", "dosya": "col/col-kanyon-nehri-gece.jpg", "boyut": [2576, 1571], "hiza": {"olcek": [1.0036, 1.0152], "kayma": [1.9, -11.8]}}

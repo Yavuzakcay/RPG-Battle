@@ -178,6 +178,8 @@ export interface RawMap {
   izgara?: 2;
   /** Dar kenar kuralı (sürüm 145+): düşülecek yere değen altıgende zemin payı ("sütun,satır" 0 tabanlı → yüzde) ve derinlik (ft). */
   kenar?: RawKenar;
+  /** v2: harita dosyası dışında (Serüven, sefer, yerleşim, hapishane verisi) v1 altıgeniyle yazılmış listelerin karşılığı (`disAnahtar`; 1 tabanlı). */
+  dis?: Record<string, Array<[number, number]>>;
   notes?: unknown;
 }
 
@@ -599,6 +601,19 @@ export const izgaraOf = (map: { izgara?: 2 } | undefined): Izgara => (map?.izgar
 export function haritaOf(map: { id: string; izgara?: 2 } | undefined): BattleMap | undefined {
   if (!map) return undefined;
   return (map.izgara === 2 ? V2_MAPS.get(map.id) : undefined) ?? v1Maps.find((m) => m.id === map.id) ?? maps.find((m) => m.id === map.id);
+}
+
+/** Dış koordinat listesinin anahtarı (1 tabanlı "sütun,satır" sırası). */
+export const disAnahtar = (l: readonly (readonly number[])[]): string => l.map((h) => h.join(',')).join(';');
+/** Harita dosyası dışındaki (v1 altıgeniyle yazılmış, 1 tabanlı) liste, oynanan ızgarada. v2'si olmayan haritada aynen. */
+export function disHexler(id: string, liste: Array<[number, number]>, izgara: Izgara = varsayilan): Array<[number, number]> {
+  return (izgara === 1 ? undefined : V2_RAW.get(MAP_ALIASES[id] ?? id)?.dis?.[disAnahtar(liste)]) ?? liste;
+}
+/** Hedef verisindeki (`goals` biçimi) bütün `hexes` listeleri `disHexler` ile. */
+export function disHedef<T>(id: string, hedef: T, izgara: Izgara = varsayilan): T {
+  if (Array.isArray(hedef)) return hedef.map((x) => disHedef(id, x, izgara)) as T;
+  if (!hedef || typeof hedef !== 'object') return hedef;
+  return Object.fromEntries(Object.entries(hedef).map(([k, v]) => [k, k === 'hexes' && Array.isArray(v) ? disHexler(id, v as Array<[number, number]>, izgara) : disHedef(id, v, izgara)])) as T;
 }
 
 export function getMap(id: string, opts: { mirrored?: boolean; variantId?: string; izgara?: Izgara } = {}): BattleMap {

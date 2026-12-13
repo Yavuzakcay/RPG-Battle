@@ -1,0 +1,80 @@
+{
+ "note": "npm run v2-derle üretir (elle düzenlenmez): kaynak aynı klasördeki ızgara ve v1 haritası.",
+ "id": "orman",
+ "bolge": "orman",
+ "gorsel": "orman/orman-yol",
+ "name": "Patika",
+ "environmentId": "orman",
+ "orientation": "flat-top",
+ "offset": "odd-q",
+ "size": {"cols":25,"rows":12},
+ "hexFeet": 3,
+ "tiles": [
+  "a...annnn.aaaaaaaaaaa.aaa",
+  "a..nnnkrgg...raaara.rraaa",
+  ".nnnn.....g.rg...gr...gaa",
+  "nnngk..................ga",
+  "nggggr..................a",
+  "g.r....................ra",
+  "g........................",
+  "aa...a...................",
+  "aaa..aaa.r.........a.....",
+  "a...gaaagaa......gaa.rraa",
+  ".ara.aaaaaaa....r.aaraaaa",
+  ".aaaaaaaaaaagg..aa...aaaa"
+ ],
+ "startZones": {
+  "players": {"colRange":[1,5],"hexes":[[3,2],[4,1],[3,4],[2,4],[2,6],[3,7],[5,6],[2,7],[3,8],[5,8],[2,10],[4,9],[1,11],[5,11],[3,1],[3,3],[5,2],[4,6],[5,7],[4,7],[4,8],[3,10],[4,10],[5,9],[1,12],[4,2],[5,10],[4,3],[2,3],[2,2],[2,1],[5,3],[4,4],[3,5],[4,5],[2,5],[5,5],[5,4]]},
+  "enemies": {
+   "colRange": [19,25],
+   "hexes": [[22,1],[23,4],[22,3],[21,5],[23,5],[21,6],[23,7],[25,7],[21,8],[23,9],[25,8],[21,10],[22,9],[21,12],[24,9],[21,4],[22,4],[22,5],[24,5],[23,6],[22,6],[21,7],[23,8],[22,7],[22,8],[24,7],[24,8],[21,9],[24,4],[25,9],[23,3],[21,3],[20,4],[20,5],[20,6],[20,7],[20,8],[20,3],[20,2],[19,4],[19,5],[19,6],[19,7],[19,8]]
+  },
+  "note": "Engel, su, batak, lav, ateş, tuzak ve r/a/m/v/e/u hariç tüm geçilebilir altıgenler."
+ },
+ "hide": {
+  "adjacentTo": {"a":0},
+  "note": "Ağaç (a) dibinde ve çalılıkta (g, +2) gizlenilir; açık otlu zeminde gizlenme yok."
+ },
+ "variants": [
+  {
+   "id": "orman",
+   "name": "Gündüz",
+   "nameEn": "Day",
+   "image": "maps/orman/orman-yol-v2.webp",
+   "rules": [
+    {"id":"stealth","lineOfSightBlockers":["a"],"note":"Ağaçlar görüşü keser; gizlenme yerleri haritanın \"hide\" alanında."},
+    {"id":"vineTrap","surum":3,"hexes":[[11,6],[15,5],[13,11],[16,8]],"dc":12,"perceptionDc":13,"radiusFt":10,"note":"Kuyruk 24: otların arasında gizli sarmaşık kapanı. Parti üyesi turuna 2 altıgen içinde başlar ve pasif Algısı DC 13'e yeterse fark eder; giren STR DC 12 save, başarısızsa Restrained (eylemle STR (Athletics) DC 12 kurtulma; ağ yüzeyinin kuralı). Her sarmaşık bir kez."},
+    {"id":"logCover","surum":3,"hexes":[[7,2],[4,4],[5,4]],"to":"k","note":"Kuyruk 24: derenin üstündeki devrik ağaç gövdesi yarım siper (k: zorlu, yarım örtü). Yükseklik yok (mevcut yükseklik kuralı yalnızca yüksek zemine bakar)."}
+   ],
+   "effects": [
+    {
+     "type": "lightShafts",
+     "intensity": 1,
+     "speed": 0.5,
+     "scale": "strong",
+     "params": {"alpha":0.09}
+    },
+    {
+     "type": "birdShadow",
+     "intensity": 1,
+     "scale": "strong",
+     "params": {"everySec":[28,52],"alpha":0.28}
+    }
+   ]
+  },
+  {
+   "id": "gece",
+   "name": "Gece",
+   "nameEn": "Night",
+   "image": "maps/orman/orman-yol-gece-v2.webp",
+   "rules": [
+    {"id":"stealth","lineOfSightBlockers":["a"],"note":"Ağaçlar görüşü keser; gizlenme yerleri haritanın \"hide\" alanında."},
+    {"id":"vineTrap","surum":3,"hexes":[[11,6],[15,5],[13,11],[16,8]],"dc":12,"perceptionDc":13,"radiusFt":10,"note":"Kuyruk 24: otların arasında gizli sarmaşık kapanı. Parti üyesi turuna 2 altıgen içinde başlar ve pasif Algısı DC 13'e yeterse fark eder; giren STR DC 12 save, başarısızsa Restrained (eylemle STR (Athletics) DC 12 kurtulma; ağ yüzeyinin kuralı). Her sarmaşık bir kez."},
+    {"id":"logCover","surum":3,"hexes":[[7,2],[4,4],[5,4]],"to":"k","note":"Kuyruk 24: derenin üstündeki devrik ağaç gövdesi yarım siper (k: zorlu, yarım örtü). Yükseklik yok (mevcut yükseklik kuralı yalnızca yüksek zemine bakar)."},
+    {"id":"night","lights":[[4,7],[22,4]],"lightRadiusFt":5,"passivePerceptionPenalty":5,"hideAdvantage":true,"note":"Gece: yalnızca iki açıklık ay ışığında (1 altıgen). Işıksız altıgende gizlenene karşı karanlık görüşü olmayan gözcünün pasif Algısı −5, Gizlen zarı avantajlı."}
+   ],
+   "effects": []
+  }
+ ],
+ "izgara": 2
+}

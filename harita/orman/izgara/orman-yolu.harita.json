@@ -1,0 +1,81 @@
+{
+ "note": "npm run v2-derle üretir (elle düzenlenmez): kaynak aynı klasördeki ızgara ve v1 haritası.",
+ "id": "orman-yolu",
+ "bolge": "orman",
+ "gizli": true,
+ "gorsel": "orman/orman-genis-yol",
+ "name": "Orman yolu",
+ "environmentId": "orman",
+ "orientation": "flat-top",
+ "offset": "odd-q",
+ "size": {"cols":52,"rows":28},
+ "hexFeet": 3,
+ "tiles": [
+  "aaaaaaaaaaaaaaaaaaaaaaaaaaaa.wwwwwaaaaaaaaaaaaaaaaaa",
+  "aaaaaaaaaaaaaaaaaaaaaaaaaaaawwwwwgaaaaaaaaaaaaaaaaaa",
+  "aaaaaaaaa.aaaaaaaaaaaaaaaaawwwwwwgg.a.aaa.aaaaaaaaaa",
+  "aaaaaaaaa.aaaaaaa...gggg...wwwww..g...aa...g.g.gaaaa",
+  "aaaaaa...rrraaa..g..ggggg.wwwwww.......a..ggggggaaaa",
+  "a.a.a.....r..aa.gg....g..wwwwwww..........g.g.g.aaaa",
+  ".g.g.gxx......a..k.kk....wwwwwww...r.rkk....xx..aaaa",
+  "ggggggxg........k.........wwwww...rrrrrrkkkkxx....aa",
+  "ggggggg............rrr....nnwwn....rrrr...kkkk....aa",
+  "ggggg.....k.k.....rrrrr..nnnnn..............kk..ggaa",
+  "g.g...............r.r....rnrnn..................ggaa",
+  ".......................nnnnnnrrr..................aa",
+  "...................n.nnnnnnnnnnnn...................",
+  "....................nnnnnnnnnnnnnn..................",
+  "....................nnnnnnnnnnnnnn..................",
+  ".aaa.x.x..............nnnnnnnnnnn...................",
+  "aaaaaxx.......kk.x....nrnnnnnnn....................k",
+  "aaaaa.x.........xxkk...nnnnnnnn..................kk.",
+  "aaaaaa.......aaax...kk.nnnnnnn.................kkkk.",
+  "aaaaaa.....aaaaa.......nnwnnn................kk.k..a",
+  "aaaaa......aaaaaa.g.r.wwwwnnn........aaa....kr...aaa",
+  "aaaaa....gaaaaaaa.gg.an.wwnnn........aaaa..rrrrr..aa",
+  "aaa.....gggaaaaaa..aaaaa..nwrn......aaaaaa.rrrra.aaa",
+  "aaaarr...gg.aaaaa.aaaaaaaawwwww...ggaaaaa.rrraaaaaaa",
+  "aaaarrra.aaa..a..aaaaaaaaawwwwww..gg.aaaa.rraaaaaaaa",
+  "aaa..aaaaaaaaaa..aaaaaaaaa.wwwww.aaa..a.a...aaaaaaaa",
+  "aaaaaaaaaaaaaaa..aaaaaaaaa.wwwwaaaaaa.a.....aaaaaaaa",
+  "aaaaaaaaaaaaaa...aaaaaaaaa.wwwwaaaaaa.a..aaaaaaaaaaa"
+ ],
+ "startZones": {
+  "players": {"colRange":[1,5]},
+  "enemies": {"colRange":[48,52]},
+  "note": "Parti batıda, yolun girişinde; düşman doğuda çayırın ötesinde."
+ },
+ "variants": [
+  {
+   "id": "gunduz",
+   "name": "Gündüz",
+   "nameEn": "Day",
+   "image": "maps/orman/orman-genis-yol-v2.webp",
+   "rules": [
+    {"id":"stealth","lineOfSightBlockers":["a"],"note":"Ağaçlar görüşü keser; çalılıkta ve ağaç dibinde gizlenilir."}
+   ],
+   "effects": [
+    {
+     "type": "lightShafts",
+     "intensity": 1,
+     "speed": 0.5,
+     "scale": "strong",
+     "params": {"alpha":0.09}
+    },
+    {
+     "type": "birdShadow",
+     "intensity": 1,
+     "scale": "strong",
+     "params": {"everySec":[28,52],"alpha":0.28}
+    }
+   ]
+  }
+ ],
+ "hide": {
+  "terrain": {"g":2},
+  "adjacentTo": {"a":0,"x":0,"r":0},
+  "cover": {"g":"leaves"},
+  "note": "Çalılıkta (g, +2), ağaç (a), kütük/sandık (x) ve kaya (r) dibinde gizlenilir."
+ },
+ "izgara": 2
+}

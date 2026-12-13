@@ -6,7 +6,7 @@
  */
 import type { BattleState } from '../battle';
 import { goalsFromData } from '../battle/goals';
-import { getMap } from '../map/maps';
+import { disHedef, disHexler, getMap, izgaraOf, type Izgara } from '../map/maps';
 import type { Rng } from '../rules/dice';
 import type { JourneyState } from '../journey/types';
 import { linkById, nodeKapiAt, nodeKey, nodeStop, pageById, toggleOn, type HapisBulgu, type SeruvenCommand, type SeruvenNode, type SeruvenState } from '../journey/seruven';
@@ -86,6 +86,12 @@ export function nodeJourney(s: SeruvenState, nodeId: string): JourneyState | nul
   };
 }
 
+/** Kapı ve varış altıgenleri oynanan ızgarada (veri v1 altıgeniyle yazılı; v2 haritada derlenmiş karşılığı). */
+function kapilariCevir<T extends { kapilar?: Array<{ hexes: Array<[number, number]>; to: string | null }>; girisler?: Record<string, Array<[number, number]>> }>(h: T, mapId: string, izgara?: Izgara): T {
+  return { ...h, ...(h.kapilar ? { kapilar: h.kapilar.map((k) => ({ ...k, hexes: disHexler(mapId, k.hexes, izgara) })) } : {}),
+    ...(h.girisler ? { girisler: Object.fromEntries(Object.entries(h.girisler).map(([k, l]) => [k, disHexler(mapId, l, izgara)])) } : {}) };
+}
+
 /** Haritanın gece varyantı var mı (düğümde gündüz/gece anahtarı). */
 export function nightVariant(s: SeruvenState, nodeId: string): string | null {
   const node = seruvenNode(s, nodeId);
@@ -105,8 +111,8 @@ export function seruvenBattleSession(s: SeruvenState, nodeId: string, rng: Rng):
   if (!j || !p?.scenario.map) return null;
   const stop = j.route.stops[0];
   const night = isNight(s, nodeId) && !seruvenNode(s, nodeId)?.gece && nightVariant(s, nodeId) === 'gece';
-  const goals = stop?.goals ? goalsFromData(stop.goals) : undefined;
-  const partyStart = stop?.partyStart?.map(([c, r]) => ({ col: c - 1, row: r - 1 }));
+  const goals = stop?.goals ? goalsFromData(disHedef(p.scenario.map.mapId, stop.goals)) : undefined;
+  const partyStart = (stop?.partyStart && disHexler(p.scenario.map.mapId, stop.partyStart))?.map(([c, r]) => ({ col: c - 1, row: r - 1 }));
   const map = getMap(p.scenario.map.mapId, { variantId: night ? 'gece' : p.scenario.map.variantId });
   const exits = partyStart ?? map.startZones.players;
   return createMapBattle(p.participants, {
@@ -151,13 +157,13 @@ export function linkSession(s: SeruvenState, linkId: string, rng: Rng): Session 
   const link = linkById(linkId);
   if (!link) return null;
   const fromA = s.page === link.a.page && s.at === link.a.node;
-  const start = (fromA ? link.uclar.a : link.uclar.b).map(([c, r]) => ({ col: c - 1, row: r - 1 }));
-  const exits = (fromA ? link.uclar.b : link.uclar.a).map(([c, r]) => ({ col: c - 1, row: r - 1 }));
   const j = nodeJourney({ ...s, night: [] }, s.at);
   const linkEnemies = seruvenEnemies(s, link.scenario, true, `link:${link.id}`);
   const shim = j ? { ...j, route: { ...j.route, stops: [{ id: link.id, kind: 'battle' as const, name: { tr: link.id, en: link.id }, travelHours: 0, scenario: link.scenario, ...(linkEnemies ? { enemies: linkEnemies } : {}) }] } } : null;
   const p = shim ? stopParticipants(shim) : null;
   if (!p?.scenario.map) return null;
+  const uc = (l: Array<[number, number]>) => disHexler(p.scenario.map!.mapId, l).map(([c, r]) => ({ col: c - 1, row: r - 1 }));
+  const start = uc(fromA ? link.uclar.a : link.uclar.b), exits = uc(fromA ? link.uclar.b : link.uclar.a);
   const party = p.participants.filter((c) => c.side === 'party');
   const ambush = toggleOn(s, 'koridorPususu');
   return createMapBattle(ambush ? p.participants : party, { ...p.scenario.map, mirrored: false, partyStart: start, explore: { exits }, ...seruvenHouse(s) }, rng);
@@ -182,8 +188,9 @@ export function linkCrossCommand(s: SeruvenState, linkId: string, final: BattleS
 export function yerlesimSession(s: SeruvenState, rng: Rng): Session | null {
   const cur = s.yerlesim;
   const y = cur ? yerlesimById(cur.id) : undefined;
-  const h = y && cur?.map ? yerlesimHarita(y, cur.map) : undefined;
-  if (!cur || !h) return null;
+  const h0 = y && cur?.map ? yerlesimHarita(y, cur.map) : undefined;
+  if (!cur || !h0) return null;
+  const h = kapilariCevir(h0, h0.mapId);
   const j = { ...partyJourney(s), route: { id: 'seruven', name: { tr: 'Serüven', en: 'Adventure' }, level: s.level, stops: [{ id: h.id, kind: 'battle' as const, name: { tr: h.id, en: h.id }, travelHours: 0, scenario: 'dungeon' }] } };
   const p = stopParticipants(j);
   if (!p) return null;
@@ -203,8 +210,9 @@ export function yerlesimSession(s: SeruvenState, rng: Rng): Session | null {
 export function yerlesimCrossCommand(s: SeruvenState, final: BattleState) {
   const cur = s.yerlesim;
   const y = cur ? yerlesimById(cur.id) : undefined;
-  const h = y && cur?.map ? yerlesimHarita(y, cur.map) : undefined;
-  if (!cur || !h) return null;
+  const h0 = y && cur?.map ? yerlesimHarita(y, cur.map) : undefined;
+  if (!cur || !h0) return null;
+  const h = kapilariCevir(h0, h0.mapId, izgaraOf(final.map));
   // Keşif oturumu düşmansız olduğundan savaş bitmiş sayılmayabilir: parti durumu her durumda okunur.
   const r = battleResultCommand(partyJourney(s), { ...final, status: 'finished' });
   const statuses = r.type === 'battle_result' ? r.statuses : undefined;
@@ -324,14 +332,15 @@ export function hapisSession(s: SeruvenState, nodeId: string, rng: Rng): Session
   list.push(npc(M.id, M.monster, M.tr, owner, M.hp));
   if (A.dugumler.includes(node.id)) list.push(npc(A.id, A.monster, A.tr, owner));
   const map = getMap(p.scenario.map.mapId, { variantId: p.scenario.map.variantId });
-  const doors = (node.kapilar ?? []).flatMap((k) => k.hexes.map(([c, r]) => ({ col: c - 1, row: r - 1 })));
-  const arrive = (h.from ? node.girisler?.[h.from] : undefined)?.map(([c, r]) => ({ col: c - 1, row: r - 1 }));
+  const dn = kapilariCevir(node, p.scenario.map.mapId);
+  const doors = (dn.kapilar ?? []).flatMap((k) => k.hexes.map(([c, r]) => ({ col: c - 1, row: r - 1 })));
+  const arrive = (h.from ? dn.girisler?.[h.from] : undefined)?.map(([c, r]) => ({ col: c - 1, row: r - 1 }));
   const start = arrive ?? map.startZones.players;
   const onDoor = (o: { col: number; row: number }) => doors.some((d) => d.col === o.col && d.row === o.row);
   const partyStart = [...start, ...map.startZones.players.filter((o) => !onDoor(o) && !start.some((x) => x.col === o.col && x.row === o.row))];
   let ss = createMapBattle(list, { ...p.scenario.map, mirrored: false, partyStart, ...(toggleOn(s, 'kesfeDevam') && doors.length ? { explore: { exits: doors } } : {}), ...seruvenHouse(s) }, rng);
   // Hücre bloğu geçilmeden mahkûm hedef hücrede; hücre arkadaşı kendi hücresinde.
-  const place = (id: string, at: [number, number]) => { const next = dispatch(ss, { type: 'place', actorId: id, at: { col: at[0] - 1, row: at[1] - 1 } }, rng, GM_CONTEXT); if (!next.error) ss = next; };
+  const place = (id: string, at: [number, number]) => { const v2 = disHexler(p.scenario.map!.mapId, [at])[0]!; const next = dispatch(ss, { type: 'place', actorId: id, at: { col: v2[0] - 1, row: v2[1] - 1 } }, rng, GM_CONTEXT); if (!next.error) ss = next; };
   if (!freed && node.id === HAPIS.baslangic) place(M.id, M.hucre);
   if (node.id === HAPIS.baslangic && !freed) place(A.id, A.yer);
   return ss;
@@ -352,8 +361,9 @@ export function hapisBulgu(final: BattleState): HapisBulgu {
  * bir parti üyesi kapı altıgenindeyse `hapis_kapi` (komşu düğüm ya da kaçış), değilse durumlar için `hapis_kapi` (kal).
  */
 export function hapisResultCommands(s: SeruvenState, nodeId: string, final: BattleState): SeruvenCommand[] {
-  const node = seruvenNode(s, nodeId);
-  if (!node || !s.hapis) return [];
+  const node0 = seruvenNode(s, nodeId);
+  if (!node0 || !s.hapis) return [];
+  const node = final.map ? kapilariCevir(node0, final.map.id, izgaraOf(final.map)) : node0;
   const cleared = s.done.includes(nodeKey(HAPIS.sayfa, nodeId));
   // Bitmemiş savaştan çıkış sonuç sayılmaz (geçilmiş düğümde keşif oturumu her zaman sayılır).
   if (!cleared && final.status !== 'finished') return [];
