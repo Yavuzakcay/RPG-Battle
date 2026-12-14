@@ -17,7 +17,7 @@ import { execute, type BattleState, type Combatant, type Command } from '../batt
 import { isTargetable } from '../battle/common';
 import { heightOf, highGroundOf, obstacleTopFt } from '../battle/cover';
 import { ruleVersion } from '../battle/ruleVersion';
-import { terrainAt } from '../battle/movement';
+import { moveCostFn, speedHexes, terrainAt } from '../battle/movement';
 import { terrainSpellOn, terrainTags } from '../battle/terrainSpell';
 import { checkReach, monsterAttackReach, optionReach, spellReach, type Reach } from '../battle/range';
 import { hideInfo } from './stealthView';
@@ -26,7 +26,7 @@ import { kenarsiz } from '../battle/darKenar';
 import { TRIGGERED, activeRules, darkRule, dimLightOn, isBog, lightLevels, litHexes, ruleHex, ruleOf } from '../battle/maprules';
 import { gateAt } from '../battle/mapcommands';
 import { areaHexes } from '../rules/area';
-import { distance, hexKey, type GridSize, type Offset } from '../rules/hex';
+import { costsFrom, distance, hexKey, type GridSize, type Offset } from '../rules/hex';
 import { ftToHex, hexToFt } from '../rules/hexScale';
 import { GM_CONTEXT, contextFor } from './session';
 import { hexText } from './log';
@@ -108,8 +108,12 @@ export function movableHexes(state: BattleState, actorId: string): Map<string, n
   const reach = Math.ceil(ftToHex(Math.max(actor.speed, actor.fly ?? 0, 30) * 2, state)) + 1;
   // Dar kenar (145+): sabit zarla düşen yürüyüş menzili kesmesin (kenar zarı gerçek yürüyüşte atılır).
   const deneme = kenarsiz(state, actorId);
-  for (const h of allHexes(gridOf(state))) {
-    if (distance(actor.pos, h) > reach) continue;
+  // Yalnız bütçeyle varılabilen altıgenler denenir (tek arama; öbürleri zaten "hareket yetmiyor").
+  const size = gridOf(state);
+  const varis = size ? costsFrom(actor.pos, size, moveCostFn(deneme, deneme.combatants[actorId] as Combatant), speedHexes(actor, state) - actor.movementUsed) : null;
+  for (const h of allHexes(size)) {
+    const uzak = distance(actor.pos, h);
+    if (uzak > reach || (varis && uzak > 1 && !varis.has(hexKey(h)))) continue;
     const r = tryCommand(deneme, { type: 'move', actorId, to: h });
     const ev = r.ok ? r.events[0] : undefined;
     // Yol bir kural yüzünden yarıda kesiliyorsa (batak, buz) o altıgene varılamaz.

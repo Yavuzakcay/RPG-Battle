@@ -1,0 +1,123 @@
+{
+ "note": "npm run v2-derle üretir (elle düzenlenmez): kaynak aynı klasördeki ızgara ve v1 haritası.",
+ "id": "orman-heykel-golu",
+ "bolge": "orman",
+ "gorsel": "orman/orman-heykel-golu",
+ "name": "Mielikki Gölü",
+ "nameEn": "Lake of Mielikki",
+ "environmentId": "orman",
+ "orientation": "flat-top",
+ "offset": "odd-q",
+ "size": {"cols":52,"rows":28},
+ "hexFeet": 3,
+ "tiles": [
+  "aaaaaa.aaaaaaaaaaaaaaaaassssssssssssssssssssssssssss",
+  "aaaaa...aaa...a.aaaaaaaassssssssssssssssssssssssssss",
+  "aaaaannn...gg.a..raaaaa.ssssssssssssssssssssssssssss",
+  "a.aaa.nnnn...ra.rr.aa...ssssssssssssssssssssssssssss",
+  "....a...nnn.r.......a....sssssssssssssssssssssssssss",
+  "aa.gg.....nn..............ssssssssssssssssssssssssss",
+  "aaaa..r.....nnnn............ssssssssssssssssssssssss",
+  "aaaa..........nnnn.n.nnnnnnwssssssssssssssssssssssss",
+  "aaaarr..........nnnnnnnwwwwwwwssssssssnnssssssssssss",
+  "aaaa.g.........nnnnnnwwwwwwwwwwwsssssnnnssssssssssss",
+  "aaaaagg......nnnnnnwwwwwwwwwwwwwwwnwnwnwsnsnssssssss",
+  "aaa.ggg....nnnnnnnwwwwwwwwwwwwwwwwwwwwwwwwnnnss...ss",
+  "aa.........nnnnnnnwwwwwwwwwwwwwwwwwwwwwwwwnnsss...ss",
+  "aa..rr......nnnnnnwwwwwwwwwwwwwwwwwwwwwwwwn.s.s....s",
+  "aaa...........n.nnnnwwwwwwwwwwwwwwwwwwwwwwn.......ss",
+  "a.................npnnnnwwwwwwwwwwwwwwwwwwnn......s.",
+  ".aaa..............npppnpnpwwwwwwwwwwwwwwwnnnn......a",
+  "aaaaa...............pnpppnpwwwwwwwwwwwwwwnnnn....aaa",
+  "aaaaaa.......a........nnnnnnwnwwwwwnwnnnnnn......aaa",
+  "aaaaaa.....aaaaa...r....nnnnnnnnnnnnnnn.........aaaa",
+  "aaaaaa....aaaaaaag.rr.....nnnnnnnnnnn............aaa",
+  "aaaaagg..gaaaaaaa....a........n.n............rr...aa",
+  "aaaa..g.gg.aaaaaa..aaaaa...................rrrra.aaa",
+  "..aarr..g...aaaaa..aaaaaaa.......rggg......rr.aaaaaa",
+  "..aarrra.a.a..a..aaaaaaaaa......rr.gg........aaaaaaa",
+  ".....aaaaaaaa.a..aaaaaaaaagg.....aaa.........aaaaaaa",
+  "aaaaaaaaaaaaa...aaaaaaaaaaggg...aaaaa........aaaaaaa",
+  "aaaaaaaaaaaaaa..aaaaaaaaaaggg...aaaaaa......aaaaaaaa"
+ ],
+ "startZones": {
+  "players": {"colRange":[2,11],"hexes":[[5,16],[6,16],[5,17],[6,18],[8,15],[8,17],[2,16],[6,17],[10,16],[10,18],[4,15],[7,16],[7,17],[7,18],[7,19],[8,16],[9,16],[9,17],[10,17],[9,18],[8,18],[6,15],[5,15],[4,16],[7,15],[3,16],[9,19],[8,19],[9,15],[8,14],[10,15],[11,17],[11,16],[11,18]]},
+  "enemies": {
+   "colRange": [21,50],
+   "hexes": [[47,17],[48,15],[47,20],[48,19],[50,17],[42,22],[45,21],[25,6],[27,7],[28,7],[21,8],[22,9],[34,23],[23,22],[46,16],[47,16],[46,17],[48,16],[49,16],[46,19],[46,20],[48,18],[49,19],[41,22],[41,23],[24,6],[25,7],[26,6],[26,7],[22,7],[22,8],[21,9],[21,10],[23,21],[24,21],[47,19],[47,18],[48,17],[49,17],[49,18],[46,18],[50,16],[45,20],[27,8]]
+  },
+  "note": "Kuyruk 23: başlangıçlar sahne tasarımından."
+ },
+ "hide": {
+  "terrain": {"g":2},
+  "adjacentTo": {"a":0,"r":0,"k":0,"x":0},
+  "cover": {"g":"leaves"},
+  "note": "Çalılıkta (g, +2), ağaç (a), kaya (r), kütük (k) ve fıçı/sandık (x) dibinde gizlenilir."
+ },
+ "objects": [
+  {"id":"heykelGozu","kind":"statueEye","at":[35,8],"gizli":true,"flag":"heykel-gozu-bulundu"},
+  {"id":"gecitSandik","kind":"chest","at":[49,12],"gizli":true}
+ ],
+ "variants": [
+  {
+   "id": "gunduz",
+   "dikey": {
+    "harfFt": {"s":15,"O":15},
+    "surUstu": ["s","O"]
+   },
+   "name": "Gündüz",
+   "nameEn": "Day",
+   "image": "maps/orman/orman-heykel-golu-v2.webp",
+   "rules": [
+    {"id":"stealth","lineOfSightBlockers":["a"],"note":"Ağaçlar görüşü keser; çalılıkta ve ağaç dibinde gizlenilir."},
+    {
+     "id": "deepWater",
+     "terrain": "w",
+     "swim": true,
+     "heavyArmorSink": {"ability":"STR","skill":"Athletics","dc":12,"drownAfterRounds":3},
+     "note": "Sığ su n: zorlu zemin. Derin su w: yüzme, zorlu zemin; ağır zırhlı batabilir (mevcut derin su kuralı)."
+    },
+    {"id":"waterfall","surum":3,"eyeId":"heykelGozu","dc":13,"skills":["investigation","perception"],"hexes":[[48,12],[49,12],[50,12],[48,13],[49,13],[50,13],[48,14],[49,14],[50,14]],"to":".","flag":"heykel-magarasi-kesfedildi","note":"Kuyruk 24: heykelin gözü (statueEye, heykelin yüzünde; sığ kıyıdan bitişik) INT (Investigation) ya da WIS (Perception) DC 13 ile çözülür: şelale ayrılır, şelale kayalığındaki geçit (28–29, 6–7) açılır. Arkasında sandık. Kuyruk 24b: geçide ilk giren parti üyesi heykel-magarasi-kesfedildi bayrağını üretir (sefer ekranı kullanacak)."}
+   ],
+   "effects": [
+    {
+     "type": "lightShafts",
+     "intensity": 1,
+     "speed": 0.5,
+     "scale": "strong",
+     "params": {"alpha":0.08}
+    },
+    {
+     "type": "birdShadow",
+     "intensity": 1,
+     "scale": "strong",
+     "params": {"everySec":[28,52],"alpha":0.28}
+    }
+   ]
+  },
+  {
+   "id": "gece",
+   "dikey": {
+    "harfFt": {"s":15,"O":15},
+    "surUstu": ["s","O"]
+   },
+   "name": "Gece",
+   "nameEn": "Night",
+   "image": "maps/orman/orman-heykel-golu-gece-v2.webp",
+   "rules": [
+    {"id":"stealth","lineOfSightBlockers":["a"],"note":"Ağaçlar görüşü keser; çalılıkta ve ağaç dibinde gizlenilir."},
+    {
+     "id": "deepWater",
+     "terrain": "w",
+     "swim": true,
+     "heavyArmorSink": {"ability":"STR","skill":"Athletics","dc":12,"drownAfterRounds":3},
+     "note": "Sığ su n: zorlu zemin. Derin su w: yüzme, zorlu zemin; ağır zırhlı batabilir (mevcut derin su kuralı)."
+    },
+    {"id":"waterfall","surum":3,"eyeId":"heykelGozu","dc":13,"skills":["investigation","perception"],"hexes":[[48,12],[49,12],[50,12],[48,13],[49,13],[50,13],[48,14],[49,14],[50,14]],"to":".","flag":"heykel-magarasi-kesfedildi","note":"Kuyruk 24: heykelin gözü (statueEye, heykelin yüzünde; sığ kıyıdan bitişik) INT (Investigation) ya da WIS (Perception) DC 13 ile çözülür: şelale ayrılır, şelale kayalığındaki geçit (28–29, 6–7) açılır. Arkasında sandık. Kuyruk 24b: geçide ilk giren parti üyesi heykel-magarasi-kesfedildi bayrağını üretir (sefer ekranı kullanacak)."},
+    {"id":"night","lights":[[32,13],[10,8]],"brightRadiusFt":10,"dimRadiusFt":5,"lightRadiusFt":10,"passivePerceptionPenalty":5,"hideAdvantage":true,"note":"Gece: yalnızca ışık kaynaklarının çevresi aydınlık. Işıksız altıgende gizlenene karşı karanlık görüşü olmayan gözcünün pasif Algısı −5, Gizlen zarı avantajlı."}
+   ],
+   "effects": []
+  }
+ ],
+ "izgara": 2
+}

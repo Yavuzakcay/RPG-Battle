@@ -1,0 +1,94 @@
+{
+ "note": "npm run v2-derle üretir (elle düzenlenmez): kaynak aynı klasördeki ızgara ve v1 haritası.",
+ "id": "batak-kamp",
+ "bolge": "bataklik",
+ "gorsel": "bataklik/batak-kamp",
+ "name": "Cadının Kampı",
+ "nameEn": "Witch's Camp",
+ "environmentId": "sualt-batakl-k",
+ "orientation": "flat-top",
+ "offset": "odd-q",
+ "size": {"cols":35,"rows":18},
+ "hexFeet": 3,
+ "tiles": [
+  "....ggggggggggwwwwwwwwwwwwwwwwwwwww",
+  "....ggggggggggw.wawwwawwwwwa..w.waw",
+  ".aaagwwwww.ggg.aaawwwaaaw..aa...aa.",
+  ".aaagwwwwww.g...a...wra......x..a..",
+  ".ga.wwwwwww.........r.....xxx.xxx..",
+  "gggg..www................w..xx..x..",
+  "ggg..nw..n...............ww....x...",
+  "gg.n.nn.nnn..............ww...x...a",
+  "ggnn..nnn..............ww.........a",
+  "nnnn.n.n...............ww....kkk.aa",
+  "n...nnnnnn.n...........www..k..x..a",
+  "gg.nnnnnnnnnnn...........ww...xxx..",
+  "ggnnn...n...n.n.............xx..x..",
+  "g.n............n.nn........x...xx..",
+  ".w............nnnnn....w...xxxxxx..",
+  "ww.....g.gggg.nnnnnnn.www........gg",
+  ".....ggggggggg.gn.n.n.wwwg.g.g.gggg",
+  "...gggggggggggggg.....wwwgggggggggg"
+ ],
+ "startZones": {
+  "players": {"colRange":[1,35],"hexes":[[3,8],[1,10],[3,12],[5,9],[5,8],[6,10],[2,11],[5,14],[3,15],[7,15],[3,11],[4,11],[4,9],[5,10],[4,7],[5,7],[6,9],[7,10],[4,14],[6,14],[6,15],[4,8],[5,15],[4,10],[5,11],[3,9],[3,10],[2,10],[2,9],[2,8],[1,9],[1,11],[6,8],[6,7],[4,15]]},
+  "enemies": {
+   "colRange": [1,35],
+   "hexes": [[28,7],[30,9],[31,9],[33,10],[28,10],[30,11],[31,11],[33,11],[28,9],[31,6],[33,9],[32,13],[28,8],[29,10],[32,9],[27,11],[28,11],[29,12],[30,12],[32,6],[32,8],[33,8],[29,11],[30,10],[31,10],[32,10],[29,9],[29,8],[30,8],[31,8],[32,7],[31,7],[30,7],[29,7],[30,6],[27,10],[31,12],[32,11],[27,9],[27,8],[32,12],[31,13],[33,12],[33,13],[28,6]]
+  },
+  "note": "Kuyruk 29: başlangıçlar sahne tasarımından."
+ },
+ "hide": {
+  "terrain": {"g":2,"n":0},
+  "adjacentTo": {"a":0,"r":0,"k":0,"x":0,"m":0},
+  "cover": {"g":"leaves","n":"shadow"},
+  "note": "Bataklık: sazlık ve köklerde (g, +2), ağaç (a), taş (k), sandık/ateş (x) dibinde gizlenilir."
+ },
+ "variants": [
+  {
+   "id": "gunduz",
+   "name": "Gündüz",
+   "nameEn": "Day",
+   "image": "maps/bataklik/batak-kamp-v2.webp",
+   "rules": [
+    {
+     "id": "deepWater",
+     "terrain": "w",
+     "swim": true,
+     "heavyArmorSink": {"ability":"STR","skill":"Athletics","dc":12,"drownAfterRounds":3},
+     "note": "Sığ su ve çamur n: zorlu zemin. Koyu bataklık suyu w: derin su (yüzme, zorlu zemin; ağır zırhlı batabilir; kıyıdan uzaksa çok derin, K24d)."
+    },
+    {"id":"mudNote","terrain":"n","note":"Sığ su ve çamur: zorlu zemin, hasar yok."},
+    {"id":"sinkMud","surum":8,"terrain":"n","dc":10,"note":"Batıran çamur: ağır zırhlı çamura girince Atletizm DC 10; başarısızsa batar, yürüyüş biter."},
+    {"id":"witchCauldron","surum":8,"dc":12,"hag":"green-hag","note":"Cadı kazanı: sağlamken her tur çevresinde zehirli buhar; söndürülür ya da yıkılırsa cadı bir tur saldırılarında dezavantajlı."}
+   ],
+   "effects": [
+    {"type":"bubbles","intensity":0.6}
+   ]
+  },
+  {
+   "id": "gece",
+   "name": "Gece",
+   "nameEn": "Night",
+   "image": "maps/bataklik/batak-kamp-gece-v2.webp",
+   "rules": [
+    {
+     "id": "deepWater",
+     "terrain": "w",
+     "swim": true,
+     "heavyArmorSink": {"ability":"STR","skill":"Athletics","dc":12,"drownAfterRounds":3},
+     "note": "Sığ su ve çamur n: zorlu zemin. Koyu bataklık suyu w: derin su (yüzme, zorlu zemin; ağır zırhlı batabilir; kıyıdan uzaksa çok derin, K24d)."
+    },
+    {"id":"mudNote","terrain":"n","note":"Sığ su ve çamur: zorlu zemin, hasar yok."},
+    {"id":"night","lights":[[30,6],[30,13]],"brightRadiusFt":10,"dimRadiusFt":5,"lightRadiusFt":10,"passivePerceptionPenalty":5,"hideAdvantage":true,"note":"Gece: yalnızca ışık kaynaklarının çevresi aydınlık. Işıksız altıgende gizlenene karşı karanlık görüşü olmayan gözcünün pasif Algısı −5, Gizlen zarı avantajlı."},
+    {"id":"sinkMud","surum":8,"terrain":"n","dc":10,"note":"Batıran çamur: ağır zırhlı çamura girince Atletizm DC 10; başarısızsa batar, yürüyüş biter."},
+    {"id":"witchCauldron","surum":8,"dc":12,"hag":"green-hag"}
+   ],
+   "effects": []
+  }
+ ],
+ "objects": [
+  {"id":"kazan","kind":"cauldron","at":[33,7]}
+ ],
+ "izgara": 2
+}

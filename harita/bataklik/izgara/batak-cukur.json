@@ -4,7 +4,7 @@
   "en": "Sunken Pit",
   "bolge": "bataklik",
   "v1": "batak-cukur",
-  "durum": "taslak",
+  "durum": "onayli",
   "gorseller": [
     {"varyant": "gunduz", "dosya": "bataklik/batak-cukur.jpg", "boyut": [2576, 1571]},
     {"varyant": "gece", "dosya": "bataklik/batak-cukur-gece.jpg", "boyut": [2576, 1571]}

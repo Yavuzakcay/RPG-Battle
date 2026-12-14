@@ -7,9 +7,9 @@
 import ayar from '../../../data/v2-izgara.json';
 import { footprint } from '../../rules/footprint';
 import { neighbors } from '../../rules/hex';
-import type { RawMap } from '../maps';
+import { disAnahtar, type RawMap } from '../maps';
 import { isSafeStart, terrainOf } from '../terrain';
-import { donusturucu, koordinatlariTopla } from './koordinat';
+import { donusturucu, koordinatlariTopla, type KoordinatKaydi } from './koordinat';
 import type { IzgaraModeli } from './model';
 
 const KAPILAR = new Set(['door', 'gate']);
@@ -67,7 +67,7 @@ const boyutOf = (h: RawMap): { cols: number; rows: number } => ({ cols: h.tiles[
 /**
  * `hedefOf`: kat geçişinin gittiği haritanın v1 kaydı ve (oynanırsa) v2 modeli; model yoksa iniş koordinatı v1 kalır.
  */
-export function derleHarita(model: IzgaraModeli, raw: RawMap, hedefOf: (id: string) => { raw: RawMap; model: IzgaraModeli | null } | null): Derleme {
+export function derleHarita(model: IzgaraModeli, raw: RawMap, hedefOf: (id: string) => { raw: RawMap; model: IzgaraModeli | null } | null, harici: readonly KoordinatKaydi[] = []): Derleme {
   const v = model.veri;
   const { sutun, satir } = v.izgara;
   const h = structuredClone(raw);
@@ -86,6 +86,20 @@ export function derleHarita(model: IzgaraModeli, raw: RawMap, hedefOf: (id: stri
     if (t.v2 === null || t.notlar.some((n) => n.includes('uygun yer yok') || n.includes('tutmuyor') || n.includes('oyun alanı dışında'))) sorunlar.push(`${k.yol}: ${t.notlar.join('; ')}`);
     yaz(h, k.yol, t.v2);
   }
+
+  // Serüven, sefer, yerleşim ve hapishane verisindeki v1 listelerinin karşılığı (oyun `disHexler` ile okur).
+  const dis: Record<string, Array<[number, number]>> = {};
+  for (const k of harici) {
+    const t = d.tasi(k);
+    const liste = (a: unknown): Array<[number, number]> => (Array.isArray(a) && typeof a[0] === 'number' ? [a as unknown as [number, number]] : a as Array<[number, number]>);
+    const v2 = t.v2 === null ? [] : liste(t.v2);
+    if (!v2.length) { sorunlar.push(`dış koordinat ${k.yol}: ${t.notlar.join('; ') || 'yer yok'}`); continue; }
+    const a = disAnahtar(liste(k.deger));
+    // Aynı v1 listesi birden çok yerde (giriş ve kapı): ilk kayıt kazanır; kapı altıgeni ve giriş aynı listeyse not düşülür.
+    if (dis[a] && JSON.stringify(dis[a]) !== JSON.stringify(v2)) { notlar.push(`dış koordinat ${k.yol}: aynı v1 listesi için ikinci karşılık atlandı`); continue; }
+    dis[a] = v2;
+  }
+  if (Object.keys(dis).length) h.dis = dis;
 
   h.size = { cols: sutun, rows: satir };
   h.hexFeet = ayar.inceHexFt;

@@ -237,16 +237,17 @@ export function planParticipants(plan: BattlePlan): Combatant[] {
   return [...party, ...enemies];
 }
 
-/** Kuyruk 43: bölgenin dışındaki, bölgeye en çok 3 altıgen uzak altıgenler (en yakından). */
-function nearZone(state: BattleState, zone: Offset[]): Offset[] {
+/** Kuyruk 43: bölgenin dışındaki, bölgeye en çok `enCok` altıgen uzak altıgenler (en yakından); `yasak` (karşı bölge) hariç. */
+function nearZone(state: BattleState, zone: Offset[], enCok = 3, yasak: Offset[] = []): Offset[] {
   const tiles = state.map?.tiles ?? [];
   const out: Array<{ h: Offset; d: number }> = [];
   for (let row = 0; row < tiles.length; row++) {
     for (let col = 0; col < (tiles[row]?.length ?? 0); col++) {
       const h = { col, row };
       if (zone.some((z) => z.col === col && z.row === row)) continue;
+      if (yasak.some((z) => z.col === col && z.row === row)) continue;
       const d = Math.min(...zone.map((z) => distance(z, h)));
-      if (d <= 3) out.push({ h, d });
+      if (d <= enCok) out.push({ h, d });
     }
   }
   return out.sort((a, b) => a.d - b.d || a.h.row - b.h.row || a.h.col - b.h.col).map((x) => x.h);
@@ -353,7 +354,9 @@ export function createMapBattle(
   const order = multi ? [...all].sort((a, b) => bodyAt(session.state, b, { col: 0, row: 0 }).length - bodyAt(session.state, a, { col: 0, row: 0 }).length) : all;
   for (const c of order) {
     const zone = zones[c.side];
-    const list = multi && isMultiHex(session.state, c) ? [...zone, ...nearZone(session.state, zone)] : zone;
+    // v2 (3 ft): kalabalık düşman bölgeden daha uzağa (30 ft) taşabilir; karşı tarafın bölgesine konmaz.
+    const yakin = map.izgara === 2 ? nearZone(session.state, zone, 10, zones[c.side === 'party' ? 'enemies' : 'party']) : null;
+    const list = yakin ? [...zone, ...yakin] : multi && isMultiHex(session.state, c) ? [...zone, ...nearZone(session.state, zone)] : zone;
     if (c.asleep && sleeping) placeAt(c.id, [ruleHex(session.state, sleeping.at)]);
     else if (!c.civilian) placeAt(c.id, list, c.side === 'party' ? choice.partyStart : undefined);
   }

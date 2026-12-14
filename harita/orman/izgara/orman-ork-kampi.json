@@ -4,7 +4,7 @@
   "en": "Orc Camp",
   "bolge": "orman",
   "v1": "orman-ork-kampi",
-  "durum": "taslak",
+  "durum": "onayli",
   "gorseller": [
     {"varyant": "gunduz", "dosya": "orman/orman-ork-kampi.jpg", "boyut": [2576, 1571]},
     {"varyant": "gece", "dosya": "orman/orman-ork-kampi-gece.jpg", "boyut": [2576, 1571], "hiza": {"olcek": [1.0108, 1.006], "kayma": [0.5, -4.9]}}

@@ -4,7 +4,7 @@
   "en": "Log Isles",
   "bolge": "bataklik",
   "v1": "batak-adalar",
-  "durum": "taslak",
+  "durum": "onayli",
   "gorseller": [
     {"varyant": "gunduz", "dosya": "bataklik/batak-adalar.jpg", "boyut": [2576, 1571]},
     {"varyant": "gece", "dosya": "bataklik/batak-adalar-gece.jpg", "boyut": [2576, 1571]}

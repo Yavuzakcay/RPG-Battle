@@ -1,0 +1,74 @@
+{
+ "note": "npm run v2-derle üretir (elle düzenlenmez): kaynak aynı klasördeki ızgara ve v1 haritası.",
+ "id": "col-kanyon-nehri",
+ "bolge": "col",
+ "gorsel": "col/col-kanyon-nehri",
+ "name": "Kanyon Nehri",
+ "nameEn": "Canyon River",
+ "environmentId": "l-kavurucu-s-cak",
+ "orientation": "flat-top",
+ "offset": "odd-q",
+ "size": {"cols":35,"rows":18},
+ "hexFeet": 3,
+ "tiles": [
+  "....sssssssssssssssssssssssssssssss",
+  "...ssssssssssssssssssssssssssssssss",
+  "...ssssssssssssssssssssssssssssssss",
+  "....sssssssssssssssssssssssssssssss",
+  "....s.sssssssssssssssssssssssssssss",
+  ".a......sssssssssssss.sgs.s.sssssss",
+  "nn.....ts.s.ssssss.g...t....rrsssss",
+  "nnnnnnt....rrrsgs.g...tt........s.s",
+  "nnnnnnnn.....r...................a.",
+  "n.nnnnnnww..r..w.w.w.....p.........",
+  ".......wwwwwwwwwwwwwww.wpp.w.n.n.nn",
+  "aa......wwwwwww.w...wwwwppwwwnnnnnn",
+  "a.....................r.prw.wnnnnnn",
+  "ssss..................r.......n.ngg",
+  "ssss...r.r.....t...............g.sg",
+  "ssssss..rgggg.t..s...........ssssss",
+  "ssssssssss.sgssssss.......rssssssss",
+  "ssssssssssssssssssssssrssssssssssss"
+ ],
+ "startZones": {
+  "players": {"colRange":[1,9],"hexes":[[3,13],[5,13],[6,13],[5,14],[7,15],[2,11],[2,13],[8,12],[8,14],[6,11],[4,13],[4,12],[5,12],[7,13],[7,14],[6,14],[6,15],[8,13],[9,14],[6,12],[7,12],[3,12],[5,15],[9,13],[4,11],[3,11],[5,11],[4,10],[7,16],[2,10],[3,10],[1,11],[9,12],[8,11]]},
+  "enemies": {
+   "colRange": [26,35],
+   "hexes": [[30,13],[31,13],[29,15],[31,14],[28,13],[33,13],[28,14],[31,11],[33,12],[30,11],[34,13],[28,15],[29,14],[31,12],[32,12],[30,14],[30,15],[32,14],[32,13],[33,14],[27,14],[32,10],[32,11],[33,11],[30,12],[27,16],[28,16],[29,13],[29,16],[31,15],[27,15],[34,12],[34,11],[29,12],[28,12],[27,13],[31,10],[30,10],[29,11],[28,11],[27,12],[35,13],[35,12],[35,14],[34,14]]
+  },
+  "note": "Kuyruk 27: başlangıçlar sahne tasarımından (batı parti, doğu düşman)."
+ },
+ "hide": {
+  "terrain": {".":0,"d":2,"g":2},
+  "adjacentTo": {"r":0,"k":0,"x":0,"c":0,"a":0},
+  "cover": {".":"sand","d":"sand","g":"leaves"},
+  "note": "Çöl: açık kumda kuma gömülerek, kum tepesinde (d) ve çalılıkta (g) daha kolay; kaya, sütun, sandık ve ağaç dibinde gizlenilir."
+ },
+ "variants": [
+  {
+   "id": "gunduz",
+   "name": "Gündüz",
+   "nameEn": "Day",
+   "image": "maps/col/col-kanyon-nehri-v2.webp",
+   "rules": [
+    {"id":"heat","save":"CON","dc":12,"damage":"1d4","damageType":"fire","when":"endOfOwnTurn","requires":["heavyArmor","notInShade"]},
+    {"id":"flashFlood","surum":9,"warnRounds":1,"autoRound":0,"widenFt":10,"dc":12,"damage":"1d6","dir":"SE","note":"Ani sel: Game Master tetikler (autoRound > 0 ise o turda kendiliğinden); 1 tur uyarı, nehir 2 altıgen taşar; sudakiler STR DC 12, başarısızsa 1d6 + akışla itilir."}
+   ],
+   "effects": [
+    {"type":"heatHaze","intensity":0.6}
+   ]
+  },
+  {
+   "id": "gece",
+   "name": "Gece",
+   "nameEn": "Night",
+   "image": "maps/col/col-kanyon-nehri-gece-v2.webp",
+   "rules": [
+    {"id":"night","lights":[],"lightRadiusFt":10,"passivePerceptionPenalty":5,"hideAdvantage":true,"note":"Gece: yalnızca ışık kaynaklarının çevresi aydınlık. Işıksız altıgende gizlenene karşı karanlık görüşü olmayan gözcünün pasif Algısı −5, Gizlen zarı avantajlı."},
+    {"id":"flashFlood","surum":9,"warnRounds":1,"autoRound":0,"widenFt":10,"dc":12,"damage":"1d6","dir":"SE","note":"Ani sel: Game Master tetikler (autoRound > 0 ise o turda kendiliğinden); 1 tur uyarı, nehir 2 altıgen taşar; sudakiler STR DC 12, başarısızsa 1d6 + akışla itilir."}
+   ],
+   "effects": []
+  }
+ ],
+ "izgara": 2
+}

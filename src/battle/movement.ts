@@ -262,6 +262,38 @@ export function checkMover(state: BattleState, actor: Combatant, to: Offset): Of
  * iner: oradaki altıgenler iki kat maliyetli. Yakaladığını sürükleyenin her adımı da iki kat.
  */
 export function moveCostFn(state: BattleState, actor: Combatant, dyn?: AltRef): (h: Offset, prev: Offset) => number | null {
+  // Görev V2-HARITA-MEKANIK: aynı durumun adım maliyetleri bir kez hesaplanır (menzil ve yol denemeleri aynı adımları yüzlerce
+  // kez sorar; geniş haritada saniyeler). Durum ve savaşçı değişmez, sonuç aynı.
+  if (dyn) return moveCostRaw(state, actor, dyn);
+  let m = ADIM.get(state);
+  if (!m) { m = new Map(); ADIM.set(state, m); }
+  const eski = m.get(actor.id);
+  if (eski?.actor === actor) return eski.fn;
+  let ham: ((h: Offset, prev: Offset) => number | null) | null = null;
+  const sutun = sizeOf(state).cols + 2, bellek = new Map<number, number | null>();
+  const fn = (h: Offset, prev: Offset): number | null => {
+    const k = ((h.row + 1) * sutun + h.col + 1) * 9 + (h.col - prev.col + 1) * 3 + (h.row - prev.row + 1);
+    if (Math.abs(h.col - prev.col) > 1 || Math.abs(h.row - prev.row) > 1) return (ham ??= moveCostRaw(state, actor))(h, prev);
+    let v = bellek.get(k);
+    if (v === undefined) { v = (ham ??= moveCostRaw(state, actor))(h, prev); bellek.set(k, v); }
+    return v;
+  };
+  m.set(actor.id, { actor, fn });
+  return fn;
+}
+const ADIM = new WeakMap<BattleState, Map<string, { actor: Combatant; fn: (h: Offset, prev: Offset) => number | null }>>();
+const RISK = new WeakMap<BattleState, Map<string, boolean>>();
+/** `isRiskyHex` durum başına bir kez (yol aramalarının ortak sorusu). */
+function riskliHex(state: BattleState, h: Offset): boolean {
+  let m = RISK.get(state);
+  if (!m) { m = new Map(); RISK.set(state, m); }
+  const k = hexKey(h);
+  let v = m.get(k);
+  if (v === undefined) { v = isRiskyHex(state, h); m.set(k, v); }
+  return v;
+}
+
+function moveCostRaw(state: BattleState, actor: Combatant, dyn?: AltRef): (h: Offset, prev: Offset) => number | null {
   // Kuyruk MB3 (69+, B11 ⚠): binicisi üstündeki binek yığın boyu (binek + binici) sığmayan altıgene giremez (tavan, döşeme).
   const fn0 = moveCostFlat(state, actor, dyn);
   if (!actor.rider || !binekMb3On(state) || !riderStackFt(state, actor)) return fn0;
@@ -564,7 +596,7 @@ function sphereLimit(state: BattleState, actor: Combatant): ((h: Offset, prev: O
 export function walkPath(state: BattleState, actor: Combatant, to: Offset, cost: EnterCost, remaining: number): ReturnType<typeof findPath> {
   const size = sizeOf(state);
   const from = actor.pos as Offset;
-  const risky = (h: Offset) => !sameHex(h, to) && isRiskyHex(state, h);
+  const risky = (h: Offset) => !sameHex(h, to) && riskliHex(state, h);
   const safe = (h: Offset, prev: Offset) => (risky(h) ? null : cost(h, prev));
   if (kenarVerisi(state) && kenardaYurur(actor)) {
     const dc = new Map<string, number>();

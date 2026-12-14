@@ -1,0 +1,144 @@
+{
+ "note": "npm run v2-derle üretir (elle düzenlenmez): kaynak aynı klasördeki ızgara ve v1 haritası.",
+ "id": "orman-ork-kampi",
+ "bolge": "orman",
+ "gorsel": "orman/orman-ork-kampi",
+ "name": "Ork Kampı",
+ "nameEn": "Orc Camp",
+ "environmentId": "orman",
+ "orientation": "flat-top",
+ "offset": "odd-q",
+ "size": {"cols":35,"rows":18},
+ "hexFeet": 3,
+ "tiles": [
+  "aaaaaaaaaaaaaaaaaaassssssssssssssss",
+  "aaaaaaaaaaaaaaaaaaassssssssssssssss",
+  "aaaaaaaaaaaaaaa..a.ssss.s.sssssssss",
+  "aaaaaaaaaga...rr..gss..s.ssssssssss",
+  "aaaaa..ggggs.s....g....ssssssssssss",
+  "aaaa.rrrg..ssss.mmm..ssssssssssssss",
+  "aaaa..rt..ssssss.....sssssssssss..s",
+  "aaar....t...s...........ssss..s..ss",
+  "a.rg..ss.s.....................ttss",
+  ".a...ssssss......m.......s.ss.tttaa",
+  "aaag.ssssss.....mmm.....sssss.tt.aa",
+  "aaa...s.s................ssss.tttaa",
+  "aarrr.xx..................s...tttaa",
+  ".a..rr.......................ttt..a",
+  "...........m.....sss...xxx..ttttaa.",
+  ".........x..m..sssss..xxx..ttttaaa.",
+  ".......aaaxx...ssssss....ttttttaaaa",
+  "......aaaa.g...sssssss...ttttr.aaaa"
+ ],
+ "startZones": {
+  "players": {"colRange":[20,28],"hexes":[[21,14],[23,15],[21,16],[23,17],[26,16],[25,17],[23,18],[22,17],[26,18],[22,14],[21,15],[22,15],[22,16],[24,17],[25,18],[24,18],[27,17],[26,17],[27,18],[23,16],[24,16],[24,15],[25,16],[22,13],[23,14],[24,14],[25,15],[26,15],[27,16],[21,13],[20,14],[28,17],[28,16],[28,18],[23,13],[22,12]]},
+  "enemies": {
+   "colRange": [6,30],
+   "hexes": [[29,8],[11,8],[13,9],[18,7],[20,8],[6,9],[10,8],[23,9],[24,8],[28,9],[13,13],[16,13],[20,13],[12,4],[6,13],[12,8],[14,8],[18,8],[19,8],[19,9],[22,8],[23,8],[14,13],[13,14],[17,13],[17,14],[19,13],[19,14],[7,14],[18,13],[11,9],[12,9],[18,12],[18,14],[29,9],[30,8],[10,7],[14,9],[13,10],[19,7],[20,7],[21,8],[21,9],[20,9],[22,9],[21,10],[17,8],[17,7],[9,8],[9,9],[24,9],[23,10],[22,10],[25,9]]
+  },
+  "note": "Kuyruk 23: başlangıçlar sahne tasarımından."
+ },
+ "hide": {
+  "terrain": {"g":2},
+  "adjacentTo": {"a":0,"r":0,"k":0,"x":0},
+  "cover": {"g":"leaves"},
+  "note": "Çalılıkta (g, +2), ağaç (a), kaya (r), kütük (k) ve fıçı/sandık (x) dibinde gizlenilir."
+ },
+ "objects": [
+  {"id":"cadir1","kind":"tent","at":[13,7]},
+  {"id":"cadir2","kind":"tent","at":[25,7]},
+  {"id":"cadir3","kind":"tent","at":[8,10]},
+  {"id":"cadir4","kind":"tent","at":[27,12]},
+  {"id":"cadir5","kind":"tent","at":[19,17]}
+ ],
+ "variants": [
+  {
+   "id": "gunduz",
+   "dikey": {
+    "harfFt": {"s":10,"O":10},
+    "surUstu": ["s","O"]
+   },
+   "name": "Gündüz",
+   "nameEn": "Day",
+   "image": "maps/orman/orman-ork-kampi-v2.webp",
+   "rules": [
+    {"id":"stealth","lineOfSightBlockers":["a"],"note":"Ağaçlar görüşü keser; çalılıkta ve ağaç dibinde gizlenilir."},
+    {
+     "id": "hornAlarm",
+     "surum": 3,
+     "sentryGroup": "nobet",
+     "campGroup": "kamp",
+     "delayRounds": 1,
+     "groups": [
+      {"id":"nobet","state":"calm","hexes":[[29,8]]},
+      {"id":"kamp","state":"calm","hexes":[[11,8],[13,9],[18,7],[20,8],[6,9],[10,8],[23,9],[24,8],[28,9],[13,13],[16,13],[20,13],[12,4],[6,13],[12,8],[14,8],[18,8],[19,8],[19,9],[22,8],[23,8],[14,13],[13,14],[17,13],[17,14],[19,13],[19,14],[7,14]]}
+     ],
+     "note": "Kuyruk 24: kuzeydoğu kayalığın dibindeki nöbetçi (habersiz grup) partiyi fark edince alarmlanır; alarmından 1 tur sonra tur başında ayakta ve etkinse boynuzu öttürür, çadırlardaki kamp (habersiz grup) takviye olarak alarmlanır. Nöbetçi o ana dek etkisizse alarm iptal. Gizli yaklaşan parti mevcut gizlenme/sürpriz kurallarıyla başlar (habersiz nöbetçi turunu atlar, alarmda dezavantajlı inisiyatif)."
+    },
+    {"id":"hornReinforce","surum":4,"interval":2,"waveSize":1,"maxTotal":12,"monsters":["tough","berserker"],"note":"Kuyruk 24b: boynuz çaldıktan sonra her 2 turda bir (tur başında) 1 ork takviyesi ayakta kalan çadırların yanından gelir (toplam en çok 12); bütün çadırlar yıkılınca/yanınca durur. SRD 5.2.1'de ork yok: Tough ve Berserker sırayla (zar yok). Kapalıysa eski tek seferlik davranış (yalnızca kamp alarmı)."},
+    {
+     "id": "tentFire",
+     "surum": 3,
+     "damage": "1d6",
+     "spreadFt": 20,
+     "tents": {"cadir1":[[12,5],[14,5],[12,6],[13,6],[14,6],[15,6],[11,7],[12,7],[13,7],[14,7],[15,7],[16,7],[13,8]],"cadir2":[[24,4],[26,4],[27,4],[28,4],[24,5],[25,5],[26,5],[27,5],[28,5],[22,6],[23,6],[24,6],[25,6],[26,6],[27,6],[28,6],[29,6],[22,7],[23,7],[24,7],[25,7],[26,7],[27,7],[28,7],[29,7],[25,8],[26,8],[27,8],[28,8]],"cadir3":[[7,9],[8,9],[10,9],[6,10],[7,10],[8,10],[9,10],[10,10],[11,10],[6,11],[7,11],[8,11],[9,11],[10,11],[11,11],[7,12],[9,12]],"cadir4":[[26,10],[28,10],[29,10],[25,11],[26,11],[27,11],[28,11],[29,11],[26,12],[27,12],[28,12],[29,12],[27,13]],"cadir5":[[18,15],[19,15],[20,15],[16,16],[17,16],[18,16],[19,16],[20,16],[16,17],[17,17],[18,17],[19,17],[20,17],[21,17],[16,18],[17,18],[18,18],[19,18],[20,18],[21,18],[22,18]]},
+     "note": "Kuyruk 24: ateş hasarı ya da meşale (eylem) çadırı tutuşturur (alev yüzeyi); her tur başında rüzgâr yönündeki (±60°) 4 altıgen içindeki çadıra sıçrar, yanan çadıra bitişik duran 1d6 ateş hasarı alır."
+    },
+    {"id":"wind","surum":3,"kind":"fire","dir":"NE","note":"Kuyruk 24: ortak rüzgâr kuralı (tür parametresi kind: fire | sand; çöl akşamındaki kum fırtınasıyla aynı kural). Yön Game Master kurulumunda değişir."}
+   ],
+   "effects": [
+    {
+     "type": "lightShafts",
+     "intensity": 1,
+     "speed": 0.5,
+     "scale": "strong",
+     "params": {"alpha":0.08}
+    },
+    {
+     "type": "birdShadow",
+     "intensity": 1,
+     "scale": "strong",
+     "params": {"everySec":[28,52],"alpha":0.28}
+    }
+   ]
+  },
+  {
+   "id": "gece",
+   "dikey": {
+    "harfFt": {"s":10,"O":10},
+    "surUstu": ["s","O"]
+   },
+   "name": "Gece",
+   "nameEn": "Night",
+   "image": "maps/orman/orman-ork-kampi-gece-v2.webp",
+   "rules": [
+    {"id":"stealth","lineOfSightBlockers":["a"],"note":"Ağaçlar görüşü keser; çalılıkta ve ağaç dibinde gizlenilir."},
+    {
+     "id": "hornAlarm",
+     "surum": 3,
+     "sentryGroup": "nobet",
+     "campGroup": "kamp",
+     "delayRounds": 1,
+     "groups": [
+      {"id":"nobet","state":"calm","hexes":[[29,8]]},
+      {"id":"kamp","state":"calm","hexes":[[11,8],[13,9],[18,7],[20,8],[6,9],[10,8],[23,9],[24,8],[28,9],[13,13],[16,13],[20,13],[12,4],[6,13],[12,8],[14,8],[18,8],[19,8],[19,9],[22,8],[23,8],[14,13],[13,14],[17,13],[17,14],[19,13],[19,14],[7,14]]}
+     ],
+     "note": "Kuyruk 24: kuzeydoğu kayalığın dibindeki nöbetçi (habersiz grup) partiyi fark edince alarmlanır; alarmından 1 tur sonra tur başında ayakta ve etkinse boynuzu öttürür, çadırlardaki kamp (habersiz grup) takviye olarak alarmlanır. Nöbetçi o ana dek etkisizse alarm iptal. Gizli yaklaşan parti mevcut gizlenme/sürpriz kurallarıyla başlar (habersiz nöbetçi turunu atlar, alarmda dezavantajlı inisiyatif)."
+    },
+    {"id":"hornReinforce","surum":4,"interval":2,"waveSize":1,"maxTotal":12,"monsters":["tough","berserker"],"note":"Kuyruk 24b: boynuz çaldıktan sonra her 2 turda bir (tur başında) 1 ork takviyesi ayakta kalan çadırların yanından gelir (toplam en çok 12); bütün çadırlar yıkılınca/yanınca durur. SRD 5.2.1'de ork yok: Tough ve Berserker sırayla (zar yok). Kapalıysa eski tek seferlik davranış (yalnızca kamp alarmı)."},
+    {
+     "id": "tentFire",
+     "surum": 3,
+     "damage": "1d6",
+     "spreadFt": 20,
+     "tents": {"cadir1":[[12,5],[14,5],[12,6],[13,6],[14,6],[15,6],[11,7],[12,7],[13,7],[14,7],[15,7],[16,7],[13,8]],"cadir2":[[24,4],[26,4],[27,4],[28,4],[24,5],[25,5],[26,5],[27,5],[28,5],[22,6],[23,6],[24,6],[25,6],[26,6],[27,6],[28,6],[29,6],[22,7],[23,7],[24,7],[25,7],[26,7],[27,7],[28,7],[29,7],[25,8],[26,8],[27,8],[28,8]],"cadir3":[[7,9],[8,9],[10,9],[6,10],[7,10],[8,10],[9,10],[10,10],[11,10],[6,11],[7,11],[8,11],[9,11],[10,11],[11,11],[7,12],[9,12]],"cadir4":[[26,10],[28,10],[29,10],[25,11],[26,11],[27,11],[28,11],[29,11],[26,12],[27,12],[28,12],[29,12],[27,13]],"cadir5":[[18,15],[19,15],[20,15],[16,16],[17,16],[18,16],[19,16],[20,16],[16,17],[17,17],[18,17],[19,17],[20,17],[21,17],[16,18],[17,18],[18,18],[19,18],[20,18],[21,18],[22,18]]},
+     "note": "Kuyruk 24: ateş hasarı ya da meşale (eylem) çadırı tutuşturur (alev yüzeyi); her tur başında rüzgâr yönündeki (±60°) 4 altıgen içindeki çadıra sıçrar, yanan çadıra bitişik duran 1d6 ateş hasarı alır."
+    },
+    {"id":"wind","surum":3,"kind":"fire","dir":"NE","note":"Kuyruk 24: ortak rüzgâr kuralı (tür parametresi kind: fire | sand; çöl akşamındaki kum fırtınasıyla aynı kural). Yön Game Master kurulumunda değişir."},
+    {"id":"night","lights":[[18,10],[13,9],[19,8],[12,12],[16,14],[21,15],[24,10]],"brightRadiusFt":10,"dimRadiusFt":5,"lightRadiusFt":10,"passivePerceptionPenalty":5,"hideAdvantage":true,"note":"Gece: yalnızca ışık kaynaklarının çevresi aydınlık. Işıksız altıgende gizlenene karşı karanlık görüşü olmayan gözcünün pasif Algısı −5, Gizlen zarı avantajlı."}
+   ],
+   "effects": []
+  }
+ ],
+ "izgara": 2
+}

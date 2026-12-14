@@ -70,6 +70,15 @@ Köprüsü, düz haritalar, en son eğik yerleşimler.
 - Açılan dar kenar yürünen zemine değmiyorsa (uçurumda kalan adacık) kapalı kalır.
 - Görünüm: açılış yakınlaştırması ve jeton boyu fiziksel ölçüye bağlı (3 ft altıgende 5/3 kat jeton, %60 yakınlaştırma; altıgen ≥ 44 px).
 
+- Dış koordinatlar (Serüven geçit uçları, sefer girişi/hedefi, yerleşim kapıları, hapishane): veri dosyaları v1 altıgeniyle kalır, derleyici
+  karşılıklarını haritanın `dis` tablosuna yazar, oyun `disHexler`/`disHedef` (`maps.ts`) ile okur; v1 savaşta liste aynen.
+- Otomatik yerleşimde v2'de bölgeye sığmayan kalabalık 30 ft yakınındaki boş yerlere taşar (karşı tarafın bölgesine konmaz).
+- Sağlam köprü v2 görselinde çizili: üstüne köprü sprite'ı konmaz. v1 görseline göre yazılmış su dokusu düzeltme listeleri v2'de okunmaz.
+- Ana yoldaki sağlam köprü tahta kenarına kadar yürünür zemin sayılır (Oduncu Kampı): her geçişte zar istemesin.
+
+- Hız: adım maliyeti durum başına bir kez hesaplanır (`movement.ts` `moveCostFn` ortak belleği) ve hareket menzili tek aramayla
+  süzülür (`mapView.ts` `movableHexes`). Sonuç aynı (`src/ui/menzil.test.ts`). 52×28'de 90 sn → 1 sn; eski Kale ve avlu 4,4 sn → 0,1 sn.
+
 **Dar kenar (ev kuralı; SRD'de yok)** `src/battle/darKenar.ts`, sayılar `data/dar-kenar.json`, anahtar `darKenar`
 - Zemin payı ızgaradaki uçurum poligonundan (`dusme: { ft: 30 }`) ölçülür. %75+ DC 8, %50–74 DC 12, %25–49 DC 15, altı DC 18; %95 ve üstü
   kenar sayılmaz. Çok altıgenli gövdede kapladığı altıgenlerin **ortalama** payı (iki ayağı sağlam zeminde duran kolay tutunur).
@@ -83,11 +92,14 @@ Köprüsü, düz haritalar, en son eğik yerleşimler.
 diye duruyordu, v2'de kimse uçuruma itilemezdi.
 
 **Oynanır haritalar:** Dağ: Uçurum Köprüsü, Kayalıklar, Geçit Karakolu, Nöbetçi. Buzul: Açık Buzul, Karlı Kamp, Buzul Kayalıkları, Buz
-Tapınağı. Kısa ölçüm (`npm run sim:v2`, 4 tohum, yalnız takılma/hata denetimi): hiçbir savaş sınıra takılmadı, reddedilen YZ komutu yok.
+Tapınağı. Orman: Dere Kenarı, Orman yolu, Mielikki Gölü, Heykel Mağarası, Oduncu Kampı, Ork Kampı, Kemik Açıklığı. Bataklık: dördü de.
+Çöl: klasik Çöl, Gemi Enkazı, Kanyon Nehri, Sütun Harabesi, Vaha, Yeraltı Nehri. Kısa ölçüm (`npm run sim:v2`, 3–4 tohum, yalnız takılma/hata denetimi): hiçbir savaş sınıra takılmadı, reddedilen YZ komutu yok.
 
 **Sorular (iş beklemiyor; yanındaki varsayılanla ilerleniyor)**
 1. Uçurum Köprüsü 2–3 altıgen: Medium geçer, Large ve üstü (ogre, at) geçemez. Motorda dar yere sıkışma kuralı yok. Varsayılan: geçemez.
 2. Maden Ocağı (3 ft) ↔ Mezar Labirenti (v2 görseli yok, 5 ft) kat geçişi iki ölçek ister. Varsayılan: Maden Ocağı v1'de kalır.
+3. Klasik Çöl'ün akşam görseli yok. Varsayılan: akşam savaşında gündüz görseli.
+4. Ork Kampı'nda çadırların arkasındaki dar şerit (zeminin %11'i) Medium'a kapalı. Varsayılan: görseldeki gibi kalır.
 
 ## BECERI-SRD: beceri denetimi, tırmanmada Athletics ve beceri düzeltmeleri (2026-12-13; kural sürümü 144, kayıt sürümü 40 aynı)
 

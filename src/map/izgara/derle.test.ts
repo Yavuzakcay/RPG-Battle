@@ -3,10 +3,11 @@
  * her onaylı ızgara derlenmiş, Medium gövde ana yolları yürür, görseller yerinde.
  */
 import { describe, expect, it } from 'vitest';
-import { RAW_MAPS, V2_FILES, loadMap, validateMap, type RawMap } from '../maps';
+import { RAW_MAPS, V2_FILES, disHexler, loadMap, validateMap, type RawMap } from '../maps';
 import { izgaraModeli } from './index';
 import { IZGARALAR } from './veri';
 import { derleHarita } from './derle';
+import { hariciOf } from './harici';
 import { gecitRaporu } from './gecit';
 
 const GORSELLER = new Set(Object.keys(import.meta.glob('../../../public/maps/*/*.webp')).map((p) => p.replace('../../../public/', '')));
@@ -19,7 +20,7 @@ describe('oynanır v2 haritalar', () => {
   });
   for (const [yol, dosya] of Object.entries(V2_FILES)) {
     it(`${dosya.id}: güncel, geçerli, geçitler açık`, () => {
-      const { harita, sorunlar } = derleHarita(modeller.get(dosya.id)!, rawOf(dosya.id), (id) => (rawOf(id) ? { raw: rawOf(id), model: modeller.get(id) ?? null } : null));
+      const { harita, sorunlar } = derleHarita(modeller.get(dosya.id)!, rawOf(dosya.id), (id) => (rawOf(id) ? { raw: rawOf(id), model: modeller.get(id) ?? null } : null), hariciOf(dosya.id));
       expect(sorunlar).toEqual([]);
       const { note: _n, ...d } = dosya as RawMap & { note?: string };
       expect(JSON.parse(JSON.stringify(harita)), `${yol}: npm run v2-derle -- ${dosya.id}`).toEqual(d);
@@ -28,6 +29,9 @@ describe('oynanır v2 haritalar', () => {
       const m = loadMap(dosya);
       expect(m.hexFeet).toBe(3);
       expect(m.startZones.players.length).toBeGreaterThanOrEqual(10);
+      // Serüven/sefer/yerleşim/hapishane verisinin her listesi oyun içinde bu haritanın altıgenlerine çevrilir.
+      for (const k of hariciOf(dosya.id)) for (const [c, r] of disHexler(dosya.id, (typeof (k.deger as unknown[])[0] === 'number' ? [k.deger] : k.deger) as Array<[number, number]>, 2)) expect(c <= m.size.cols && r <= m.size.rows, k.yol).toBe(true);
+      expect(Object.keys(dosya.dis ?? {}).length > 0).toBe(hariciOf(dosya.id).length > 0);
     });
   }
 });

@@ -1,0 +1,64 @@
+{
+ "note": "npm run v2-derle üretir (elle düzenlenmez): kaynak aynı klasördeki ızgara ve v1 haritası.",
+ "id": "orman-heykel-magarasi",
+ "bolge": "orman",
+ "gizli": true,
+ "gorsel": "orman/orman-heykel-magarasi",
+ "name": "Heykel Mağarası",
+ "nameEn": "Statue Cave",
+ "environmentId": "orman",
+ "orientation": "flat-top",
+ "offset": "odd-q",
+ "size": {"cols":35,"rows":18},
+ "hexFeet": 3,
+ "tiles": [
+  "###################################",
+  "###################################",
+  "###################################",
+  "#################.#.#.#e#...#######",
+  "###############crr.cc.e.....#######",
+  "###############c.n.cc..n.n.n#######",
+  "#############e#cn.......nnn########",
+  "#############..c.r.......c.########",
+  "##############..rrr......r#########",
+  "###.e.#e#####r#.r.......r.#.#.e.c.#",
+  "###...................c..........r#",
+  "###..................rc....#...rr.#",
+  "##...........###...rrrcc..####.#.##",
+  "####.........###r...r.r..e#########",
+  "####..e....e######nnnn..e##########",
+  "#####.e....#########n##############",
+  "###################################",
+  "###################################"
+ ],
+ "startZones": {
+  "players": {"colRange":[3,11],"hexes":[[8,11],[5,12],[6,12],[7,12],[8,12],[9,12],[5,13],[6,13],[7,13],[8,13],[9,13],[6,11],[7,11],[7,14],[9,11],[5,11],[6,10],[4,11],[4,12],[10,12],[10,11],[4,13],[5,14],[6,14],[9,14],[8,14],[10,13],[4,10],[3,13],[11,13],[11,12],[11,11],[5,15]]},
+  "enemies": {
+   "colRange": [14,33],
+   "hexes": [[17,8],[20,8],[15,11],[19,13],[18,14],[22,11],[30,10],[32,11],[31,13],[28,6],[22,4],[14,12],[19,8],[14,11],[19,14],[18,13],[33,11],[31,12],[15,12],[31,11],[30,11],[32,10],[30,12],[18,7],[17,7],[20,7],[19,7],[18,6],[21,8],[21,9],[20,9],[16,11],[16,10],[18,12],[19,12],[20,12],[19,15],[21,12],[20,11],[21,11],[21,10],[20,10],[22,10],[22,9],[22,8],[19,11],[19,10],[18,11],[17,12],[17,11]]
+  },
+  "note": "Kuyruk 23: başlangıçlar sahne tasarımından."
+ },
+ "hide": {
+  "terrain": {},
+  "adjacentTo": {"c":0,"r":0,"e":0},
+  "note": "Sütun, taş yığını ve kristal dibinde gizlenilir."
+ },
+ "variants": [
+  {
+   "id": "karanlik",
+   "tavanFt": 20,
+   "name": "Karanlık mağara",
+   "nameEn": "Dark cave",
+   "image": "maps/orman/orman-heykel-magarasi-v2.webp",
+   "rules": [
+    {"id":"darkness","unlitSightFt":15,"darkvisionFt":60,"lightRadiusFt":20,"lights":[],"unseenTargetsUntargetable":true,"unseenAttackerAdvantage":true,"note":"Karanlık mağara: yalnızca kristallerin (e) çevresi aydınlık; ışıksız altıgende karanlık görüşü olmayan 3 altıgen görür."}
+   ],
+   "effects": [
+    {"type":"crystalFlicker","intensity":0.6},
+    {"type":"drip","intensity":0.3}
+   ]
+  }
+ ],
+ "izgara": 2
+}

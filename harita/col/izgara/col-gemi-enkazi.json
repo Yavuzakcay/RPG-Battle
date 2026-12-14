@@ -4,7 +4,7 @@
   "en": "Shipwreck",
   "bolge": "col",
   "v1": "col-gemi-enkazi",
-  "durum": "taslak",
+  "durum": "onayli",
   "gorseller": [
     {"varyant": "gunduz", "dosya": "col/col-gemi-enkazi.jpg", "boyut": [2576, 1571]},
     {"varyant": "gece", "dosya": "col/col-gemi-enkazi-gece.jpg", "boyut": [2576, 1571]}

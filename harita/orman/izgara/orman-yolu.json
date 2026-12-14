@@ -4,7 +4,7 @@
   "en": "Forest road",
   "bolge": "orman",
   "v1": "orman-yolu",
-  "durum": "taslak",
+  "durum": "onayli",
   "gorseller": [
     {"varyant": "gunduz", "dosya": "orman/orman-genis-yol.jpg", "boyut": [2576, 1622]},
     {"varyant": "gece", "dosya": "orman/orman-genis-yol-gece.jpg", "boyut": [2576, 1622]}

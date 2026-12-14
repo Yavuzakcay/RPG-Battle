@@ -111,6 +111,10 @@ export function objectStateHint(state: string | undefined, sp: { state?: string 
   return sp && state && !sp.state && OBJECT_STATE_HINTS.includes(state) ? state : null;
 }
 
+/** v2 harita görselinde çizili olan türler (sağlam köprü): üstüne ikinci bir köprü çizilmez. */
+const GORSELDE: ReadonlySet<string> = new Set(['bridge']);
+export const gorseldeCizili = (kind: string, izgara: 2 | undefined): boolean => izgara === 2 && GORSELDE.has(kind);
+
 /** Alan çizimi: taban rengi, yumuşak taban, animasyon türü ve altıgen başına yama (varyant, dönüş, ayna, faz). */
 export interface ZonePatch { hex: Offset; name: string; rot: number; flip: boolean; phase: number; cycle: string[]; anim: SpriteAnim }
 /** Kuyruk KQ5 YZ1: tür başına yüzey stili (`data/yuzey-gorunum.json`). */
