@@ -74,6 +74,9 @@ export function useMapCamera(state: BattleState, screen: Size, scaleScreen?: Siz
   const world = worldOf(gridOf(state));
   const { sk, v1, vw, narrow, big, limits } = cameraFrame(world, screen, scaleScreen);
   const [cam0, setCam] = useState<Camera>({ x: 0, y: 0, zoom: 1 });
+  // V2-HARITA-MEKANIK: ince (3 ft) ızgarada ilk açılış penceresi v1'deki fiziksel alanı gösterir (altıgen yine ≥ 44 px).
+  const ince = (state.hexFeet ?? 5) / 5;
+  const ilk = narrow ?? (ince < 1 && sk.w > 0 ? Math.max(limits.min, ince) : null);
   // İlk kez dar bulununca bir kez varsayılan yakınlaştırma (aktif yaratık ortada); sonra kullanıcının seçimi korunur.
   const narrowDone = useRef(false);
   const [overview, setOverviewState] = useState(false);
@@ -96,12 +99,12 @@ export function useMapCamera(state: BattleState, screen: Size, scaleScreen?: Siz
   // Takip: sıra değişince aktif yaratığa kay (elle kaydırılan turda değil).
   const actorPos = state.combatants[state.order[state.turnIndex] ?? '']?.pos;
   useEffect(() => {
-    if (narrow === null || narrowDone.current) return;
+    if (ilk === null || narrowDone.current) return;
     narrowDone.current = true;
     const at = actorPos ? hexCenter(actorPos) : { x: world.w / 2, y: world.h / 2 };
-    setCam((c) => centerOn(withV({ ...c, zoom: Math.max(c.zoom, narrow) }), at, world));
+    setCam((c) => centerOn(withV({ ...c, zoom: narrow === null ? ilk : Math.max(c.zoom, narrow) }), at, world));
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [narrow]);
+  }, [ilk === null]);
   useEffect(() => {
     if (!big || !follow || !actorPos || manualTurn.current === turnKey(state)) return;
     setCam((c) => ensureVisible(clampCamera(withV(c), world), [hexCenter(actorPos)], world, 160));

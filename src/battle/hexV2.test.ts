@@ -10,7 +10,9 @@ import { bodyOf, gap, isMultiHex } from './body';
 import { standUpCost } from './grapple';
 import { HEX_V2_VERSION } from './hexV2Surum';
 import { areaHexes } from '../rules/area';
-import { adjacentFt, areaHexesAt, costHexes, hexesWithin, linearHexesAt, withinFt } from '../rules/hexScale';
+import { adjacentFt, areaHexesAt, costHexes, dikeyFtWithin, dikeyHexes, hexesWithin, linearHexesAt, withinFt } from '../rules/hexScale';
+import { fireSideHexes } from './walls';
+import { conditionAura } from './mind';
 import { gargantuanMinGrid } from '../rules/footprint';
 import { gargantuanTooBig } from '../app/setup';
 import { MAX_GRID, validateMap } from '../map/maps';
@@ -129,5 +131,50 @@ describe('V2-HARITA B3: 3 ft fikstürü', () => {
   it('en büyük harita 52×28 (31×17 @5 ft, 3 ft karşılığı)', () => {
     expect(MAX_GRID).toEqual({ cols: 52, rows: 28 });
     // Kabul / ret (52×28 geçerli, 53 sütun geçersiz) src/ui/camera.test.ts'te MAX_GRID üzerinden.
+  });
+});
+
+describe('V2-HARITA-MEKANIK 1B: dikey hareket ve kalan 5 ft varsayımları', () => {
+  it('dikey maliyet: 5 ft ızgarada ft / 5 × çarpan, 3 ft ızgarada tam altıgene yukarı; tersi bütçeyi aşmaz', () => {
+    expect([dikeyHexes(20, 2, null), dikeyHexes(15, 3, null), dikeyHexes(0, 1, null)]).toEqual([8, 9, 0]);
+    const s3 = { hexFeet: 3 };
+    expect([dikeyHexes(5, 1, s3), dikeyHexes(5, 2, s3), dikeyHexes(20, 2, s3), dikeyHexes(30, 1, s3)]).toEqual([2, 4, 14, 10]);
+    for (const src of [null, s3]) for (const k of [1, 2, 3]) for (let h = 0; h <= 20; h++) {
+      const ft = dikeyFtWithin(h, k, src);
+      expect(ft % 5).toBe(0);
+      expect(dikeyHexes(ft, k, src)).toBeLessThanOrEqual(h);
+      expect(dikeyHexes(ft + 5, k, src)).toBeGreaterThan(h);
+    }
+  });
+
+  const ucan = (ver = HEX_V2_VERSION) => placed(battle(ver, [mk('A', { ownerId: 'p1', size: 'T', fly: 30 }), mk('G', { side: 'enemies' })]).state, { A: H(3), G: H(21) });
+
+  it('uçuş: 30 ft hızla 3 ft ızgarada da en çok 30 ft yükselir (10 altıgen); 35 ft yetmez', () => {
+    const s = ucan();
+    const r = execute(s, { type: 'vertical_move', actorId: 'A', toFt: 30 }, P1, () => 0.5);
+    expect(r.ok && [r.state.combatants.A?.altitudeFt, r.state.combatants.A?.movementUsed]).toEqual([30, 10]);
+    expect(execute(s, { type: 'vertical_move', actorId: 'A', toFt: 35 }, P1, () => 0.5).ok).toBe(false);
+    const s5 = ucan(HEX_V2_VERSION - 1);
+    const r5 = execute(s5, { type: 'vertical_move', actorId: 'A', toFt: 30 }, P1, () => 0.5);
+    expect(r5.ok && r5.state.combatants.A?.movementUsed).toBe(6);
+  });
+
+  it('birleşik uçuş: çapraz adım altıgen ile 5 ft düzeyin uzunu; toplam tam altıgen', () => {
+    const git = (s: BattleState, to: Offset, toFt: number) => { const r = execute(s, { type: 'move', actorId: 'A', to, toFt }, P1, () => 0.5); return r.ok ? r.state.combatants.A?.movementUsed : r.error; };
+    // 3 ft: 3 altıgen (9 ft) + 15 ft = üç çapraz adım = 15 ft = 5 altıgen; düz 3 altıgen = 3.
+    expect(git(ucan(), H(6), 15)).toBe(5);
+    expect(git(ucan(), H(3), 5)).toBe(2);
+    expect(git(ucan(), H(6), 0)).toBe(3);
+    expect(git(ucan(HEX_V2_VERSION - 1), H(6), 15)).toBe(3);
+  });
+
+  it('Paladin aurası 10 ft (3 ft ızgarada 3 altıgen), Wall of Fire yanan yüzü 10 ft', () => {
+    const parts = [mk('A', { ownerId: 'p1', size: 'T', traits: ['aura-of-courage'] }), mk('B', { ownerId: 'p1', size: 'T' }), mk('G', { side: 'enemies' })];
+    const at = (ver: number, d: number) => conditionAura(placed(battle(ver, parts).state, { A: H(3), B: H(3, 5 + d), G: H(21) }), 'B', 'Frightened');
+    expect([at(133, 3), at(133, 4)]).toEqual([true, false]);
+    expect([at(132, 2), at(132, 3)]).toEqual([true, false]);
+    const yuz = (ver: number) => { const s = ucan(ver); return new Set(fireSideHexes(s, s.combatants.A as Combatant, [H(8, 5)], 'far').map((h) => h.col)); };
+    expect(Math.max(...yuz(133))).toBe(11);
+    expect(Math.max(...yuz(132))).toBe(10);
   });
 });

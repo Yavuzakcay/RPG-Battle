@@ -1468,6 +1468,8 @@ export interface MapState {
   /** Kuyruk K72 (sürüm 60+): çöken kat döşemesi altıgenleri ("katId|sütun,satır"; Earthquake). */
   katCokuk?: string[];
   mirrored: boolean;
+  /** Görev V2-HARITA-MEKANIK (145+): haritanın v2 ızgarası (3 ft; `map/maps.ts` `haritaOf`). Yoksa v1: eski kayıt. */
+  izgara?: 2;
   /**
    * HAVA-H1 (sürümsüz, yalnız görsel): Game Master'ın seçtiği hava (`data/hava.json` kimliği). Yoksa "Yok": hava
    * çizilmez. Başlangıç olayının durumunda taşınır (kayıt sürümü değişmez). HAVA-H3 (kural sürümü 125): mekaniği bu alandan
@@ -1586,7 +1588,7 @@ export type ObjectState = 'open' | 'closed' | 'locked' | 'tipped' | 'burning' | 
   | 'loaded' | 'spent';
 /** Görev S2: haritadaki nesne (konum, kalan HP, durum). Yıkılınca listeden çıkar. */
 export interface MapObject {
-  id: string; kind: ObjectKind; at: Offset; hp: number; state?: ObjectState; lockDc?: number; /** Görev S3: taşıyan savaşçı (retrieve). */ carriedBy?: string;
+  id: string; kind: ObjectKind; at: Offset; hp: number; state?: ObjectState; /** V2-HARITA-MEKANIK: ince (3 ft) ızgarada kapının `at` dışında kapladığı altıgenler. */ kaplar?: Offset[]; lockDc?: number; /** Görev S3: taşıyan savaşçı (retrieve). */ carriedBy?: string;
   /** Kuyruk KQ3 NA1 (sürüm 80): ağırlık (lb; Game Master ya da harita ezmesi; yoksa veriden) ve ek taşıyıcılar (ağırlığı paylaşanlar). */ agirlikLb?: number; carriers?: string[];
   /** Kuyruk A7: nesneye yapılmış ışık büyüsü (yarıçap altıgen, büyü kimliği, yapan; Light, Continual Flame). */
   light?: number; lightSpell?: string; lightBy?: string;
@@ -2034,7 +2036,7 @@ export type Command =
   /** Kuyruk K73b (sürüm 63+): gönüllü düşme: kenardan bitişik altıgene atlama ya da duvarda tutunurken kendi altıgeninde bırakma. */
   | { type: 'jump_down'; actorId: string; to: Offset }
   /** Haritalı savaş: hedef altıgene en ucuz yoldan yürür. */
-  | { type: 'move'; actorId: string; to: Offset; /** Kuyruk K71c (sürüm 58+): birleşik uçuş: hedef irtifa (ft). */ toFt?: number }
+  | { type: 'move'; actorId: string; to: Offset; /** Kuyruk K71c (sürüm 58+): birleşik uçuş: hedef irtifa (ft). */ toFt?: number; /** Dar kenar (145+): dikkatli hareket: maliyet iki katı, kenar kontrolü avantajlı. */ dikkatli?: boolean }
   /** Kuyruk 31: bitmiş Serüven savaşında keşif yürüyüşü (sıra ve hareket sınırı tur başına sıfırlanır). */
   | { type: 'explore_move'; actorId: string; to: Offset }
   /** Haritalı savaş: düz bir doğrultuda kanalın üstünden atlar (5e uzun atlama). */

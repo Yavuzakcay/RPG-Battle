@@ -21,7 +21,7 @@ import { saveEffect } from './maprules';
 import { globalRule } from './ruleControl';
 import type { AttackOption, BattleEvent, BattleState, Combatant, SpellZone } from './types';
 import { spells, type ZoneSpec } from '../data';
-import { ftToHex, hexToFt } from '../rules/hexScale';
+import { ftToHex, hexesWithin, hexToFt } from '../rules/hexScale';
 
 export const PANEL_AC = 15;
 export const PANEL_HP = 90;
@@ -180,7 +180,7 @@ export function fireSideHexes(state: BattleState, actor: Combatant, hexes: Offse
   const size = sizeOf(state);
   const keys = new Set(hexes.map(hexKey));
   const out = new Map<string, Offset>();
-  for (const w0 of hexes) for (const h of withinRange(w0, 2, size)) {
+  for (const w0 of hexes) for (const h of withinRange(w0, hexesWithin(10, state), size)) {
     if (keys.has(hexKey(h)) || out.has(hexKey(h))) continue;
     const w = hexes.reduce((a, b) => (distance(h, b) < distance(h, a) ? b : a));
     const near = distance(actor.pos, h) < distance(actor.pos, w);

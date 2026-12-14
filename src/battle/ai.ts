@@ -67,7 +67,7 @@ import { adjustDamage } from '../rules/damage';
 import { monsters, spells } from '../data';
 import { availableForms, wildShapeFeature } from './druid';
 import { costsFrom, distance, hexKey, neighbors, offsetToAxial, sameHex, withinRange, type Offset } from '../rules/hex';
-import { adjacentFt, adjacentHexes, ftToHex, hexesWithin, hexToFt, withinFt } from '../rules/hexScale';
+import { adjacentFt, adjacentHexes, dikeyFtWithin, dikeyHexes, ftToHex, hexesWithin, hexToFt, withinFt } from '../rules/hexScale';
 import { execute } from './commands';
 import { canSneak, meleeOf, spellOf } from './features';
 import { standUpProblem } from './grapple';
@@ -81,7 +81,7 @@ import { danceLinked, isCombined } from './danceLights';
 import { masteryMechanic } from '../rules/mastery';
 import { heightOf } from './cover';
 import { heightAt, heightCombatRule, katmanOn } from './heights';
-import { climbCostHexes, climbOdds, surfaceAt, surfacesNear } from './climbing';
+import { climbOdds, surfaceAt, surfacesNear } from './climbing';
 import { hasStandData, katlarOf, stairsAt, standAlt, standingOn, surTop } from './stand';
 import { absBand, k9On } from './vertical';
 
@@ -96,7 +96,8 @@ import { dropTargets } from './drop';
 import { rageProblem, recklessProblem } from './rage';
 import { activeBuffs } from './divine';
 import { offhandProblem } from './offhand';
-import { islandJumpProblem, moveCostFn, occupantAt, speedHexes, terrainAt } from './movement';
+import { kenarOnizleme, islandJumpProblem, moveCostFn, occupantAt, speedHexes, terrainAt } from './movement';
+import { kenarDc, kenardaYurur, kenarPuani, kenarRiski, kenarsiz, kenarVerisi, kenarYeri } from './darKenar';
 import { bonusOptionsOf, freeCast } from './economy';
 import { bestAim, monsterAreaOf, pickArea } from './areaAttack';
 import { multiSpecOf, multiTotal } from './monsters';
@@ -104,7 +105,7 @@ import { abilitiesOf, abilityReady } from './monsterAbilities';
 import { checkReach as reachOk, monsterAttackReach as atkReach } from './range';
 import type { MultiStep } from './types';
 import { center as hexCenter } from '../rules/area';
-import { objectAttackCommand, objectRisk } from './objects';
+import { nesneUzakligi, objectAttackCommand, objectRisk } from './objects';
 import { goalStatus, leafGoals } from './goals';
 import { ALARM, notices as noticesHero, patrolOf } from './alarm';
 import { hideCheck } from './stealth';
@@ -1311,6 +1312,8 @@ function risk(state: BattleState, actor: Combatant, h: Offset): number {
   }
   if (!groundBound(actor)) return r;
   if (isRiskyHex(state, h)) r += 50;
+  // Dar kenar (145+): düşme olasılığı kadar risk.
+  r += kenarRiski(state, actor, h);
   if (state.map?.lavaWarning?.hexes.some((w) => w.col === h.col && w.row === h.row)) r += 100;
   const size = { cols: state.map?.tiles[0]?.length ?? 0, rows: state.map?.tiles.length ?? 0 };
   if (ruleOf(state, 'lavaEdge') && neighbors(h, size).some((n) => terrainAt(state, n).movement === 'deadly')) r += 8;
@@ -1406,11 +1409,31 @@ function reachable(state: BattleState, actor: Combatant): Spot[] {
     if (bodyUnfit(state, actor, to)) continue;
     out.push({ to, cost, kind: 'move' });
   }
+  kenarBedeli(state, actor, size, budget, out);
   const walk = new Set(out.map((x) => hexKey(x.to)));
   // Kuyruk K73e (sürüm 65+): batıkken ve yer altındayken atlama adayı yok (motor batık atlamada varış hücresini denetlemiyor:
   // aynı −5 ft hücreye iniş; K73E-DENETIM.md).
   if (k73eOn(state) && (actor.burrowed || submerged(state, actor))) return out;
   return [...out, ...jumps(state, actor).filter((j) => !walk.has(hexKey(j.to)))];
+}
+
+/** Dar kenar (145+): kenardan geçmeden varılamayan yerlere yolun en düşük kenar DC'sinin puanı maliyet olarak eklenir. */
+function kenarBedeli(state: BattleState, actor: Combatant, size: { cols: number; rows: number }, budget: number, spots: Spot[]): void {
+  if (!kenarVerisi(state) || !kenardaYurur(actor) || !actor.pos) return;
+  const cost = moveCostFn(state, actor);
+  const dc = (h: Offset): number => kenarYeri(state, actor, h)?.dc ?? 0;
+  let kalan = spots.filter((s) => s.kind === 'move');
+  for (const sinir of [...new Set([0, ...kalan.map((s) => dc(s.to)), ...[80, 60, 30, 10].map((p) => kenarDc(state, p) ?? 0)])].sort((a, b) => a - b)) {
+    if (!kalan.length) return;
+    const var1 = costsFrom(actor.pos, size, (h, prev) => (dc(h) > sinir ? null : cost(h, prev)), budget);
+    const puan = kenarPuani(actor, sinir);
+    kalan = kalan.filter((s) => { if (!var1.has(hexKey(s.to))) return true; if (sinir > 0) s.cost += Math.max(0, puan - kenarRiski(state, actor, s.to)); return false; });
+  }
+}
+/** Kenardan geçen yürüyüş: hareket yetiyorsa dikkatli (iki kat maliyet, avantaj). */
+function dikkatliYuru(state: BattleState, actor: Combatant, cmd: Command): Command {
+  if (cmd.type !== 'move' || cmd.toFt !== undefined) return cmd;
+  return kenarOnizleme(state, actor.id, cmd.to)?.dikkatliP !== undefined ? { ...cmd, dikkatli: true } : cmd;
 }
 
 /** Sıradaki yerlerden motorun kabul ettiği ilk yürüyüş veya atlama. */
@@ -1426,7 +1449,7 @@ function firstMove(state: BattleState, actor: Combatant, order: Spot[]): Command
     }
     const toFt = order.find((s) => s.to === to)?.toFt;
     const cmd: Command = toFt === undefined ? { type: 'move', actorId: actor.id, to } : { type: 'move', actorId: actor.id, to, toFt };
-    const r = tryCmd(state, actor, cmd);
+    const r = tryCmd(kenarsiz(state, actor.id), actor, cmd);
     if (careful && r.ok && wakesDragon(r.events)) continue;
     // Kuyruk K71c: birleşik uçuş kendi yerinde (yalnız düzey) da geçerli; varış irtifası olayda.
     if (toFt !== undefined && r.ok) {
@@ -1436,7 +1459,7 @@ function firstMove(state: BattleState, actor: Combatant, order: Spot[]): Command
     }
     const ev = r.ok ? r.events[0] : undefined;
     const last = ev?.type === 'moved' ? ev.path[ev.path.length - 1] : undefined;
-    if (last && hexKey(last) === hexKey(to)) return cmd;
+    if (last && hexKey(last) === hexKey(to)) return dikkatliYuru(state, actor, cmd);
   }
   return null;
 }
@@ -2625,7 +2648,7 @@ function enemyDoor(state: BattleState, actor: Combatant): Command | null {
   const objs = state.map?.objects;
   if (actor.side !== 'enemies' || actor.civilian || !actor.pos || !objs?.length) return null;
   const pos = actor.pos;
-  const doors = objs.filter((o) => OBJECTS[o.kind]?.door && o.state === 'closed' && !o.carriedBy && distance(o.at, pos) === adjacentHexes(state));
+  const doors = objs.filter((o) => OBJECTS[o.kind]?.door && o.state === 'closed' && !o.carriedBy && (state.map?.izgara ? nesneUzakligi(state, actor, o) <= 1 : distance(o.at, pos) === adjacentHexes(state)));
   if (!doors.length) return null;
   // Kuyruk K62-ACIK: gizlenmiş kahraman Truesight menzilinde görülür (K63 tek sorgu).
   const foes = Object.values(state.combatants).filter((c) => c.side === 'party' && !c.civilian && c.hp > 0 && c.pos && !hiddenFromTruesight(state, actor, c));
@@ -2845,7 +2868,7 @@ function climbToward(state: BattleState, actor: Combatant, near: (h: Offset) => 
     const left = speedHexes(actor, state) - actor.movementUsed;
     const alt = actor.altitudeFt ?? 0;
     if (face) {
-      const toFt = Math.min(face.topFt, alt + Math.floor(left / face.carpan) * 5);
+      const toFt = Math.min(face.topFt, alt + dikeyFtWithin(left, face.carpan, state));
       if (toFt > alt) {
         const cmd: Command = { type: 'vertical_move', actorId: actor.id, toFt };
         if (tryCmd(state, actor, cmd).ok) return cmd;
@@ -2899,7 +2922,7 @@ function goalCommand(state: BattleState, actor: Combatant, canAct: boolean): Com
       if (limitsOn(state)) { const plan = liftPlan(state, actor, ob); if ('problem' in plan || plan.helpers.length) continue; }
       const closest = [...party].sort((a, b) => distance(a.pos as Offset, ob.at) - distance(b.pos as Offset, ob.at))[0];
       if (closest?.id !== actor.id) continue;
-      if (adjacentFt(distance(pos, ob.at), state)) return { type: 'object_use', actorId: actor.id, objectId: ob.id, action: 'take' };
+      if (adjacentFt(nesneUzakligi(state, actor, ob), state)) return { type: 'object_use', actorId: actor.id, objectId: ob.id, action: 'take' };
       const size = { cols: state.map.tiles[0]?.length ?? 0, rows: state.map.tiles.length };
       const go = moveToward(state, actor, neighbors(ob.at, size));
       if (go) return go;
@@ -2914,7 +2937,7 @@ function goalCommand(state: BattleState, actor: Combatant, canAct: boolean): Com
     if (g.kind === 'destroy' && ob && !ob.carriedBy) {
       const hit = canAct ? objectAttackCommand(actor, ob, state) : null;
       if (hit && tryCmd(state, actor, hit).ok) return hit;
-      if (canAct && !engaged && !adjacentFt(distance(pos, ob.at), state)) {
+      if (canAct && !engaged && !adjacentFt(nesneUzakligi(state, actor, ob), state)) {
         const size = { cols: state.map.tiles[0]?.length ?? 0, rows: state.map.tiles.length };
         const go = (sneak && moveToward(state, actor, neighbors(ob.at, size), sneak)) || moveToward(state, actor, neighbors(ob.at, size));
         if (go) return go;
@@ -3068,7 +3091,7 @@ function perchCommand(state: BattleState, actor: Combatant, now: Command | null,
       const surf = top !== null ? surfaceAt(state, h) : null;
       if (!surf || climbOdds(actor, surf.dc, state) < K73A.surBasari) continue;
       // Kuyruk K73b (sürüm 63+): bu tura sığmayan tırmanış çok turlu başlar (tepe getirisi varsayımsal durumda ölçülür).
-      if (v63 && top !== null && 1 + climbCostHexes(top - altitudeOf(actor), surf.carpan) > speedHexes(actor, state) - actor.movementUsed) {
+      if (v63 && top !== null && 1 + dikeyHexes(top - altitudeOf(actor), surf.carpan, state) > speedHexes(actor, state) - actor.movementUsed) {
         const multi = perchMulti(state, actor, h, top, surf.carpan, cur);
         if (multi) return multi;
         continue;
@@ -3347,9 +3370,9 @@ function dropCommand(state: BattleState, actor: Combatant, now: Command | null, 
 function perchMulti(state: BattleState, actor: Combatant, h: Offset, top: number, carpan: number, cur: number): Command | null {
   const speed = speedHexes(actor, state);
   const left = speed - actor.movementUsed;
-  const need = 1 + climbCostHexes(top - altitudeOf(actor), carpan);
+  const need = 1 + dikeyHexes(top - altitudeOf(actor), carpan, state);
   const turns = 1 + Math.ceil((need - left) / speed);
-  if (left < carpan || speed <= 0 || turns > K73B.surTurSiniri) return null;
+  if (left < dikeyHexes(5, carpan, state) || speed <= 0 || turns > K73B.surTurSiniri) return null;
   // Getiri: yürüyerek aynı sürede bir düşmanın yanına varılabiliyorsa tırmanmaz (yol mesafesi, K73a alanı).
   if (actor.pos && approachField(state, actor, foesOf(state, actor))(actor.pos) <= left + speed * (turns - 1)) return null;
   const me: Combatant = { ...actor, pos: h, altitudeFt: top, climbing: undefined, movementUsed: speed };

@@ -6,6 +6,7 @@
 import regionData from '../../harita/_ortak/harita-bolgeleri.json';
 import dikeyData from '../../data/dikey.json';
 import ayakIzi from '../../data/ayak-izi.json';
+import v2Ayar from '../../data/v2-harita.json';
 import { environments } from '../data';
 import { neighbors, type GridSize, type Offset } from '../rules/hex';
 import { TERRAIN, isSafeStart, terrainOf, type TerrainType } from './terrain';
@@ -143,7 +144,7 @@ export interface RawMap {
   /** Görev K13B: sefer haritası: açtığı ev kuralları (`data/ev-kurallari.json`, `sefer: true` olanlar). */
   seferKurallari?: string[];
   /** Görev S2: hazır nesne yerleşimi (1 tabanlı [sütun, satır]; Game Master kurulumda değiştirir). */
-  objects?: Array<{ id?: string; kind: string; at: [number, number]; state?: string; lockDc?: number; gizli?: boolean; bulDc?: number; flag?: string; /** Kuyruk K68a: yapı yüksekliği ezmesi (ft). */ yukseklikFt?: number; /** Kuyruk KQ3 NA1: ağırlık ezmesi (lb). */ agirlikLb?: number; /** DERINLIKLER-BAGLA: yalnız savaş bayrağı varken kurulur. */ bayrak?: string }>;
+  objects?: Array<{ id?: string; kind: string; at: [number, number]; /** v2: geniş kapının öteki altıgenleri. */ kaplar?: Array<[number, number]>; state?: string; lockDc?: number; gizli?: boolean; bulDc?: number; flag?: string; /** Kuyruk K68a: yapı yüksekliği ezmesi (ft). */ yukseklikFt?: number; /** Kuyruk KQ3 NA1: ağırlık ezmesi (lb). */ agirlikLb?: number; /** DERINLIKLER-BAGLA: yalnız savaş bayrağı varken kurulur. */ bayrak?: string }>;
   /** Görev S4: uyuyan/habersiz grup alanları (1 tabanlı altıgenler; durum asleep|calm|alarmed; komşular). */
   groups?: Array<{ id: string; state?: 'asleep' | 'calm' | 'alarmed'; hexes: Array<[number, number]>; links?: string[]; route?: Array<[number, number]>; pause?: number }>;
   /** Görev S3: hazır hedefler (1 tabanlı altıgenler; `battle/types` `Goals` biçimi). */
@@ -173,8 +174,14 @@ export interface RawMap {
   gorsel?: string;
   /** Kuyruk 18 V1: sefer haritası (seçicide seferin grubunda; `data/seferler.json`). */
   sefer?: string;
+  /** Görev V2-HARITA-MEKANIK: v2 ızgarasından derlenen harita (`harita/<bolge>/izgara/<kimlik>.harita.json`, `npm run v2-derle`). */
+  izgara?: 2;
+  /** Dar kenar kuralı (sürüm 145+): düşülecek yere değen altıgende zemin payı ("sütun,satır" 0 tabanlı → yüzde) ve derinlik (ft). */
+  kenar?: RawKenar;
   notes?: unknown;
 }
+
+export interface RawKenar { ft: number; pay: Record<string, number> }
 
 export interface RawSurface { kind?: string; spell?: string; hexes: Array<[number, number]> }
 
@@ -223,7 +230,7 @@ export interface BattleMap {
   /** Görev K13B: sefer haritasının açtığı ev kuralları (Klasik haritalarda boş). */
   seferKurallari: string[];
   /** Görev S2: hazır nesneler (0 tabanlı; aynalı haritada aynalı). */
-  objects: Array<{ id?: string; kind: string; at: Offset; state?: string; lockDc?: number; gizli?: boolean; bulDc?: number; flag?: string; agirlikLb?: number; /** DERINLIKLER-BAGLA: yalnız savaş bayrağı varken kurulur. */ bayrak?: string }>;
+  objects: Array<{ id?: string; kind: string; at: Offset; kaplar?: Offset[]; state?: string; lockDc?: number; gizli?: boolean; bulDc?: number; flag?: string; agirlikLb?: number; /** DERINLIKLER-BAGLA: yalnız savaş bayrağı varken kurulur. */ bayrak?: string }>;
   /** Görev S3: hazır hedefler (0 tabanlı; aynalı haritada aynalı). */
   goals?: MapGoals;
   /** Görev S4: grup alanları (0 tabanlı; aynalı haritada aynalı). */
@@ -244,6 +251,10 @@ export interface BattleMap {
   heights?: number[][];
   /** Kuyruk 26: rampa altıgenleri (0 tabanlı). */
   ramps?: Offset[];
+  /** v2 ızgarasından derlenen harita (3 ft altıgen); v1 kaydında yok. */
+  izgara?: 2;
+  /** Dar kenar: zemin payı ve derinlik (yalnız v2 haritada). */
+  kenar?: RawKenar;
 }
 
 export interface MapGoals {
@@ -457,13 +468,15 @@ function build(base: RawMap, variantId: string | undefined, mirrored: boolean): 
     explicitZones: raw.startZones.players.hexes !== undefined,
     hide: { ...(raw.hide ?? {}) },
     seferKurallari: [...(raw.seferKurallari ?? [])],
-    objects: (raw.objects ?? []).map((o) => ({ ...o, at: { col: o.at[0] - 1, row: o.at[1] - 1 } })),
+    objects: (raw.objects ?? []).map((o) => ({ ...o, at: { col: o.at[0] - 1, row: o.at[1] - 1 }, ...(o.kaplar ? { kaplar: toOffsets(o.kaplar) } : {}) } as BattleMap['objects'][number])),
     ...(raw.groups ? { groups: raw.groups.map(({ route, ...g }) => ({ ...g, hexes: g.hexes.map((h): Offset => ({ col: h[0] - 1, row: h[1] - 1 })), ...(route ? { route: route.map((h): Offset => ({ col: h[0] - 1, row: h[1] - 1 })) } : {}) })) } : {}),
     ...(raw.surfaces?.length ? { surfaces: raw.surfaces.map((x) => ({ ...x, hexes: x.hexes.map((h): Offset => ({ col: h[0] - 1, row: h[1] - 1 })) })) } : {}),
     ...(raw.bolge ? { bolge: raw.bolge } : {}),
     ...(raw.gorsel ? { gorsel: raw.gorsel } : {}),
     ...(raw.sefer ? { sefer: raw.sefer } : {}),
     ...(raw.gizli ? { gizli: true } : {}),
+    ...(raw.izgara === 2 ? { izgara: 2 as const } : {}),
+    ...(raw.kenar ? { kenar: raw.kenar } : {}),
     ...(raw.heights ? { heights: raw.heights.map((row) => [...row]) } : {}),
     ...(raw.ramps?.length ? { ramps: raw.ramps.map((h): Offset => ({ col: h[0] - 1, row: h[1] - 1 })) } : {}),
     ...(raw.goals ? { goals: {
@@ -527,7 +540,29 @@ export const MAP_FILES: Readonly<Record<string, RawMap>> = Object.fromEntries(
 /** Bütün haritalar, kimliğe göre sıralı. Yeni JSON eklemek yeter (bölge klasörüne). */
 export const RAW_MAPS: readonly RawMap[] = Object.values(MAP_FILES).sort((a, b) => a.id.localeCompare(b.id));
 
-export const maps: readonly BattleMap[] = RAW_MAPS.map((m) => loadMap(m));
+/**
+ * Görev V2-HARITA-MEKANIK: v2 ızgarasından derlenmiş haritalar (3 ft altıgen; `npm run v2-derle` üretir, elle düzenlenmez).
+ * Kimlik v1 ile aynı; v1 kaydı eski savaşlar (kural sürümü 144 ve altı) için durur. Kapatma: `data/v2-harita.json` `kapali`.
+ */
+export const V2_FILES: Readonly<Record<string, RawMap>> = Object.fromEntries(
+  Object.entries(import.meta.glob<RawMap>('../../harita/*/izgara/*.harita.json', { eager: true, import: 'default' }))
+    .filter(([, m]) => !(v2Ayar.kapali as string[]).includes(m.id)).map(([p, m]) => [p.replace(/^(\.\.\/)+/, ''), m]),
+);
+const V2_RAW = new Map(Object.values(V2_FILES).map((m) => [m.id, m]));
+const V2_MAPS = new Map([...V2_RAW].map(([id, m]) => [id, loadMap(m)]));
+
+/** v1 kataloğu (5 ft; eski kayıtlar, eski kural sürümü). */
+export const v1Maps: readonly BattleMap[] = RAW_MAPS.map((m) => loadMap(m));
+/** Güncel katalog: v2'si olan harita v2 hâliyle (seçici, yeni savaş); v1'i olmayan yeni v2 haritalar sonda değil, kimlik sırasında. */
+export const maps: readonly BattleMap[] = katalog(2);
+function katalog(i: Izgara): BattleMap[] {
+  if (i === 1) return [...v1Maps];
+  return [...v1Maps.map((m) => V2_MAPS.get(m.id) ?? m), ...[...V2_MAPS.values()].filter((m) => !v1Maps.some((x) => x.id === m.id))].sort((a, b) => a.id.localeCompare(b.id));
+}
+let varsayilan: Izgara = 2;
+/** Yeni savaşın ve kataloğun ızgarası. Yalnız testler (`src/test-setup.ts`: 1) ve sim `--izgara 1` değiştirir: v1 altıgenine yazılmış testler ve altınlar v2 haritalar açıldıkça değişmesin. */
+export function setVarsayilanIzgara(i: Izgara): void { varsayilan = i; (maps as BattleMap[]).splice(0, maps.length, ...katalog(i)); }
+export const varsayilanIzgara = (): Izgara => varsayilan;
 
 /**
  * Haritayı kimliğiyle getirir: verilen varyantın düzeniyle (yoksa ilk varyant), istenirse
@@ -556,11 +591,22 @@ export function resolveMapChoice(id: string, variantId?: string): { id: string; 
   return { id: map.id, variantId: variant?.id ?? '' };
 }
 
-export function getMap(id: string, opts: { mirrored?: boolean; variantId?: string } = {}): BattleMap {
+/** Haritanın hangi ızgarası: 2 güncel (v2'si yoksa v1), 1 eski 5 ft kayıt. Verilmezse güncel. */
+export type Izgara = 1 | 2;
+/** Savaş durumundaki haritanın ızgarası (`map.izgara`; yoksa v1: eski kayıt). */
+export const izgaraOf = (map: { izgara?: 2 } | undefined): Izgara => (map?.izgara === 2 ? 2 : 1);
+/** Savaşın haritası: durumun ızgarasındaki kayıt; haritasız savaşta ya da bilinmeyen kimlikte undefined. */
+export function haritaOf(map: { id: string; izgara?: 2 } | undefined): BattleMap | undefined {
+  if (!map) return undefined;
+  return (map.izgara === 2 ? V2_MAPS.get(map.id) : undefined) ?? v1Maps.find((m) => m.id === map.id) ?? maps.find((m) => m.id === map.id);
+}
+
+export function getMap(id: string, opts: { mirrored?: boolean; variantId?: string; izgara?: Izgara } = {}): BattleMap {
   id = MAP_ALIASES[id] ?? id;
-  const found = maps.find((m) => m.id === id);
+  const v2 = (opts.izgara ?? varsayilan) === 1 ? undefined : V2_MAPS.get(id);
+  const found = v2 ?? v1Maps.find((m) => m.id === id) ?? maps.find((m) => m.id === id);
   if (!found) throw new Error(`Harita bulunamadı: "${id}"`);
-  const raw = RAW_MAPS.find((m) => m.id === id) as RawMap;
+  const raw = (v2 ? V2_RAW.get(id) : RAW_MAPS.find((m) => m.id === id) ?? V2_RAW.get(id)) as RawMap;
   const wanted = variantOf(id, opts.variantId);
   const layout = wanted && wanted !== found.variantId ? build(raw, wanted, false) : found;
   return opts.mirrored ? mirrorMap(layout) : layout;

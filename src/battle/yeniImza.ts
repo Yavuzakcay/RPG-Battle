@@ -14,7 +14,7 @@
 import { beceriSrdOn } from './beceriSrdSurum';
 import { passiveSkill } from './helpCheck';
 import { distance, neighbors, ring, sameHex, type Offset } from '../rules/hex';
-import { ftToHex, hexToFt } from '../rules/hexScale';
+import { adjacentFt, ftToHex, hexToFt } from '../rules/hexScale';
 import tagData from '../../data/zemin-etiketleri.json';
 import { yakindaOn } from './yakindaSurum';
 import { temizlikOn } from './temizlikSurum';
@@ -362,7 +362,7 @@ registerCommandEnd((before, next, events, cmd, rng) => {
     const y = yeniOzel(next, h);
     if (h && alive(h) && h.pos && y?.binekTuzak && !h.rider) {
       const lured = Object.values(next.combatants).find((o) => alive(o) && o.pos && o.id !== h.id && !o.riding && !o.rider && rank(o) < rank(h)
-        && (o.altitudeFt ?? 0) === (h.altitudeFt ?? 0) && distance(o.pos, h.pos as Offset) <= 1
+        && (o.altitudeFt ?? 0) === (h.altitudeFt ?? 0) && adjacentFt(distance(o.pos, h.pos as Offset), next)
         && o.effects?.some((e) => e.sourceId === h.id && e.id.startsWith(`leg:${h.id}:lure`) && !before.combatants[o.id]?.effects?.some((b) => b.id === e.id)));
       if (lured) {
         out.push({ type: 'map_note', text: `${h.name}: Lure — ${lured.name} sırtına çıkıyor ve yapışıyor.` }, { type: 'mounted', actorId: lured.id, mountId: h.id, cost: 0 });
@@ -424,7 +424,7 @@ registerAfterStep((state, moverId, _from, rng) => {
   if (!alive(m) || !m.pos || (m.altitudeFt ?? 0) > 0) return [];
   for (const l of Object.values(state.combatants)) {
     const b = yeniOzel(state, l)?.buzPatlama;
-    if (!b || !alive(l) || !l.hidden || l.side === m.side || !l.pos || distance(l.pos, m.pos) > 1) continue;
+    if (!b || !alive(l) || !l.hidden || l.side === m.side || !l.pos || !adjacentFt(distance(l.pos, m.pos), state)) continue;
     const sv = saveEffect(m, 'yakinda', 'Under the Ice', 'dex', b.dc, rng, { onFailCondition: 'Prone' });
     const out: BattleEvent[] = [{ type: 'revealed', actorId: l.id, reason: 'Under the Ice: buzu kırıp çıkıyor' }, sv];
     if (sv.type === 'map_effect' && sv.roll && !sv.roll.success && !m.grapple) out.push({ type: 'grappled', targetId: m.id, by: l.id, escapeDc: b.dc, restrained: false, label: `${l.name}: Under the Ice` });

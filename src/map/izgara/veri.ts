@@ -8,11 +8,12 @@ import { izgaraModeli, type IzgaraModeli, type IzgaraVeri } from './model';
 
 /** Depo kökünden göreli yol → veri. */
 export const IZGARA_DOSYALARI: Readonly<Record<string, IzgaraVeri>> = Object.fromEntries(
-  Object.entries(import.meta.glob<IzgaraVeri>('../../../harita/*/izgara/*.json', { eager: true, import: 'default' }))
+  Object.entries(import.meta.glob<IzgaraVeri>(['../../../harita/*/izgara/*.json', '!**/*.tasima.json', '!**/*.harita.json'], { eager: true, import: 'default' }))
     .map(([p, v]) => [p.replace(/^(\.\.\/)+/, ''), v]),
 );
 
-export const IZGARALAR: readonly IzgaraVeri[] = Object.values(IZGARA_DOSYALARI).sort((a, b) => a.id.localeCompare(b.id));
+/** Çalışılan ızgaralar (`ertelendi` olanlar yok: test, tablo ve önizleme onları beklemez). */
+export const IZGARALAR: readonly IzgaraVeri[] = Object.values(IZGARA_DOSYALARI).filter((v) => v.durum !== 'ertelendi').sort((a, b) => a.id.localeCompare(b.id));
 
 /** Kimliğe göre doğrulanmış ızgara modeli; yoksa ya da geçersizse hata. */
 export function izgaraYukle(id: string, opts: Parameters<typeof izgaraHatalari>[1] = {}): IzgaraModeli {

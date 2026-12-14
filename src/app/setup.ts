@@ -13,6 +13,7 @@ import type { CharacterStatus } from '../rules/characterRest';
 import { combatantFromMonster, combatantFromSheet, defaultRuleVersion, startBattle, type BattleEvent, type BattleState, type Combatant } from '../battle';
 import type { Monster } from '../data';
 import { getMap, resolveMapChoice } from '../map/maps';
+import { izgaraSurumu } from '../battle/v2HaritaSurum';
 import { dataHexes, hexesWithin } from '../rules/hexScale';
 import { GARGANTUAN_MIN_5FT, gargantuanFits } from '../rules/footprint';
 import type { Rng } from '../rules/dice';
@@ -125,7 +126,7 @@ export interface BattlePlan {
 
 /** Varyantın uyuyan ejderha kuralı (kurulum ekranı için): seçilebilir ejderhalar ve varsayılanlar. */
 export function dragonSetup(mapId: string, variantId: string): { dragons: string[]; dragon: string; mode: DragonWakeMode; chancePct: number } | null {
-  const v = getMap(mapId, { variantId }).variants.find((x) => x.id === variantId);
+  const v = getMap(mapId, { variantId, izgara: yeniIzgara() }).variants.find((x) => x.id === variantId);
   const r = v?.rules.find((x) => x.id === 'sleepingDragon');
   if (!r) return null;
   const dragon = String(r.dragon);
@@ -135,6 +136,9 @@ export function dragonSetup(mapId: string, variantId: string): { dragons: string
   };
 }
 
+/** Yeni savaşın harita ızgarası (kural sürümünden; v2'si olmayan haritada v1). */
+const yeniIzgara = (): 1 | 2 => izgaraSurumu(defaultRuleVersion());
+
 export type CivilianPlacement = 'far' | 'middle' | 'random' | 'manual';
 
 /** Masum sayacının mutlak sınırları. */
@@ -142,7 +146,7 @@ export const CIVILIAN_LIMIT = 12;
 
 /** Haritanın masum kuralı (varsa): varsayılan sayı ve özellikler. */
 export function civilianRule(mapId: string, variantId: string): { default: number; hp: number; ac: number; speedHexes: number } | null {
-  const map = getMap(mapId);
+  const map = getMap(mapId, { izgara: yeniIzgara() });
   const rule = (map.variants.find((v) => v.id === variantId) ?? map.variants[0])?.rules.find((r) => r.id === 'objective');
   const c = rule?.civilians as { min: number; default?: number; hp: number; ac: number; speedFt?: number; speedHexes?: number } | undefined;
   // Görev V2-HARITA B2: hız veride ft (`speedFt`), burada haritanın ızgarasında altıgen.
@@ -154,7 +158,7 @@ export function civilianRule(mapId: string, variantId: string): { default: numbe
  * başlangıç bölgesi geçersiz (partinin bölgesi geçerli: masumlar partinin arkasında durabilir).
  */
 export function civilianHexProblem(mapId: string, variantId: string, mirrored: boolean, h: Offset): string | null {
-  const map = getMap(mapId, { variantId, mirrored });
+  const map = getMap(mapId, { variantId, mirrored, izgara: yeniIzgara() });
   const ch = map.tiles[h.row]?.[h.col];
   if (ch === undefined) return 'harita dışı';
   const t = terrainOf(ch);
@@ -201,7 +205,7 @@ export function planProblems(plan: BattlePlan): string[] {
   if (foes === 0) out.push('En az bir düşman seçilmeli.');
   // Görev KATALOG-GUC-TAM: yalnız dost katalog yaratığı (Dragon of Hexonia) düşman olamaz.
   for (const e of plan.enemies) if (e.monster?.id && allyOnlyMonster(e.monster.id)) out.push(`${e.monster.name} yalnız dost olabilir, düşman seçilemez.`);
-  const map = getMap(plan.mapId, { variantId: plan.variantId });
+  const map = getMap(plan.mapId, { variantId: plan.variantId, izgara: yeniIzgara() });
   if (plan.party.length > map.startZones.players.length) out.push(`Haritada en çok ${map.startZones.players.length} oyuncu yeri var.`);
   if (foes > map.startZones.enemies.length) out.push(`Haritada en çok ${map.startZones.enemies.length} düşman yeri var.`);
   if (plan.options?.includes('objective') && plan.civilianPlacement === 'manual') {
@@ -249,8 +253,8 @@ function nearZone(state: BattleState, zone: Offset[]): Offset[] {
 }
 
 /** Başlangıç bölgesindeki altıgenler, haritanın ortasına (satır 4) yakın olanlar önce. */
-function preferred(zone: Offset[]): Offset[] {
-  return [...zone].sort((a, b) => Math.abs(a.row - 3) - Math.abs(b.row - 3) || a.row - b.row || a.col - b.col);
+function preferred(zone: Offset[], orta = 3): Offset[] {
+  return [...zone].sort((a, b) => Math.abs(a.row - orta) - Math.abs(b.row - orta) || a.row - b.row || a.col - b.col);
 }
 
 /**
@@ -294,7 +298,7 @@ export function createMapBattle(
 ): Session {
   const resolved = resolveMapChoice(choice.mapId, choice.variantId);
   choice = { ...choice, mapId: resolved.id, variantId: resolved.variantId, mirrored: defaultRuleVersion() < 16 && !!choice.mirrored };
-  const map = getMap(choice.mapId, { mirrored: choice.mirrored, variantId: choice.variantId });
+  const map = getMap(choice.mapId, { mirrored: choice.mirrored, variantId: choice.variantId, izgara: yeniIzgara() });
   const { state, events } = startBattle('harita', map.environmentId, participants, rng, {
     map: {
       id: choice.mapId, variantId: choice.variantId, mirrored: choice.mirrored,
@@ -337,7 +341,9 @@ export function createMapBattle(
   const manual = placement === 'manual'
     ? (choice.civilianHexes ?? []).filter((h) => !civilianHexProblem(choice.mapId, choice.variantId, !!choice.mirrored, h)) : [];
   const unplaced = civilians.filter((c, i) => !(manual[i] && placeAt(c.id, [manual[i] as Offset])));
-  const zones = { party: choice.partyStart?.length ? [...choice.partyStart, ...preferred(map.startZones.players)] : preferred(map.startZones.players), enemies: preferred(map.startZones.enemies) };
+  // v2 haritada bölgenin kendi orta satırı (v1'in sabit 4. satırı ince ızgarada üst kenara düşer).
+  const ortaSatir = (z: Offset[]): number => (map.izgara === 2 && z.length ? Math.round(z.reduce((t, h) => t + h.row, 0) / z.length) : 3);
+  const zones = { party: choice.partyStart?.length ? [...choice.partyStart, ...preferred(map.startZones.players, ortaSatir(map.startZones.players))] : preferred(map.startZones.players, ortaSatir(map.startZones.players)), enemies: preferred(map.startZones.enemies, ortaSatir(map.startZones.enemies)) };
   // Uyuyan ejderha kuralın altıgenine (aynalıda aynalanır).
   const sleeping = ruleOf(session.state, 'sleepingDragon');
   // Kuyruk 43: çok altıgende büyük gövdeler önce yerleşir (bölgede yer daralmadan); bölgeye sığmazsa bölgenin en çok

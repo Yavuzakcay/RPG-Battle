@@ -48,7 +48,7 @@ import type { Spell } from './data';
 import { resourceLeft, type AttackOption, type BattleEvent, type BattleState, type Combatant, type Command, type CunningOption } from './battle';
 import { resourceDef, resourceUsable } from './rules/classFeatures';
 import { pickerLevels, usesShown } from './ui/slotInfo';
-import { getMap, maps } from './map/maps';
+import { getMap, haritaOf } from './map/maps';
 import { economyBlock, freeCastResource, preferBonus } from './battle/economy';
 import { readyOn } from './battle/readySurum';
 import { READY_DRAFT, ReadyPanel, type ReadyDraft } from './ui/ReadyPanel';
@@ -75,7 +75,7 @@ import { flyCapFt } from './battle/altitude';
 import { cloudBaseFt, cloudCastProblem, cloudPointProblem, cloudRing, stormSourceOf } from './battle/cloud';
 import { speedZero as hasSpeedZero } from './rules/conditions';
 import { distance, hexKey, sameHex, type Offset } from './rules/hex';
-import { adjacentFt, adjacentHexes, ftToHex, hexToFt } from './rules/hexScale';
+import { adjacentFt, adjacentHexes, dikeyFtWithin, dikeyHexes, ftToHex, hexToFt } from './rules/hexScale';
 import { SKILLS, SKILL_IDS, skillBonus } from './rules/skills';
 import { GM_CONTEXT, contextFor, dispatch, setDispatchSink, type RemotePrompt, type Session, type SessionWatch } from './ui/session';
 import type { UzakKomut } from './room/host';
@@ -136,7 +136,7 @@ import { isAirborne } from './battle/flight';
 import { LookFrame } from './ui/LookFrame';
 /** Kuyruk AS1c: alt soyu olan oyuncu karakterinin rozetine alt soy görünümü (oran, hale, filtre, kanat); diğerleri aynen. */
 const framedBadge = (c: Combatant, size: number, node: ReactNode): ReactNode => (c.avatar.look ? <LookFrame sheet={c.avatar.look} size={size} flying={isAirborne(c)}>{node}</LookFrame> : node);
-import { bossFigure, drawOrder, tokenScale } from './ui/tokenSize';
+import { bossFigure, drawOrder, tokenScaleAt } from './ui/tokenSize';
 import { actionHint, actionTip } from './ui/actionHints';
 import { contextStarters } from './ui/contextActions';
 import { activeSpecialGroups, costOfKey, pageOf, spellGroups, splitMenu, visible, type MenuItem, type SpecialGroup } from './ui/actionMenu';
@@ -241,7 +241,7 @@ import { failText, goalText } from './ui/goalText';
 import { objectAttack, objectCommand } from './ui/gm/objectActions';
 import { throwProblem } from './battle/objectMotion';
 import { concealed, objectShown } from './battle/hiddenObjects';
-import { OBJECTS, objectAt } from './battle/objectData';
+import { OBJECTS, objectAt, objectHexes, onObject } from './battle/objectData';
 import { hideBlockReason, hideCover, hideZones, revealPuff, tokenView, viewerOf } from './ui/stealthView';
 import { setViewerHpVis } from './oda/active';
 import { useWakeLock } from './ui/wakeLock';
@@ -988,7 +988,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   // Görev HAVA-H3: şimşek parlaması motorun şimşek olaylarından (sayaç; görsel zamanlayıcı yok).
   const strikes = useMemo(() => session.events.reduce((n, e) => n + (e.type === 'map_note' && e.text === SIMSEK_NOTU ? 1 : 0), 0), [session.events]);
   const logLines = useMemo(() => (logOpen ? logEntries(session.events, state, { summary: logSummary }) : []), [logOpen, session.events, state, lang, logSummary]);
-  const mapDef = maps.find((m) => m.id === state.map?.id);
+  const mapDef = haritaOf(state.map);
   const variant = mapDef?.variants.find((v) => v.id === state.map?.variantId);
   const seyirci = variant?.seyirci ?? mapDef?.seyirci;
   // Görev KALE-GECE-KAPISI: kapı kademesinin görseli (kuralda `gorseller`; yoksa varyantın görseli).
@@ -1570,14 +1570,14 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     const owner = hexOwner({ mode, goalPick }, setup, typeof objectPick === 'string' ? objectPick : undefined);
     if (goalPick && gd && (owner === 'goal-hex' || owner === 'goal-obj')) {
       if (goalPick.how === 'hex') { setGd(toggleHex(gd, goalPick.id, h)); return; }
-      const ob = state.map?.objects?.find((o) => sameHex(o.at, h));
+      const ob = state.map?.objects?.find((o) => onObject(o, h));
       if (!ob) { toast(t().oda.goal.noObjectHere); return; }
       setGd(bindObject(gd, goalPick.id, ob.id)); setGoalPick(null); toast(t().oda.goal.boundObject(ob.id));
       return;
     }
     if (mode === 'gmObject' && objectPick === 'inspect') {
       // Kuyruk KQ5 NU1: "İncele": dokunulan nesnenin kartı (ad, açıklama, ağırlık, kaldır, hedef yap).
-      const ob = state.map?.objects?.find((x) => sameHex(x.at, h) && !x.carriedBy);
+      const ob = state.map?.objects?.find((x) => onObject(x, h) && !x.carriedBy);
       if (!ob) { toast(t().na1.noObject); return; }
       setCardId(ob.id);
       return;
@@ -1595,7 +1595,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     }
     if (setup) {
       if (selected) placeAt(selected, h);
-      else { const ob = state.map?.objects?.find((x) => sameHex(x.at, h) && !x.carriedBy); if (ob) setCardId(ob.id); }
+      else { const ob = state.map?.objects?.find((x) => onObject(x, h) && !x.carriedBy); if (ob) setCardId(ob.id); }
       return;
     }
     if (exploreOn && explorerId) {
@@ -1647,7 +1647,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     if (mode === 'spells' || mode === 'areas') { reset(); return; }
     if (mode === 'tk' && spell) {
       const who = Object.values(state.combatants).find((c) => c.hp > 0 && c.pos && sameHex(c.pos, h) && c.id !== actorId);
-      const obj = (state.map?.objects ?? []).find((o) => o.at && sameHex(o.at, h) && !o.carriedBy);
+      const obj = (state.map?.objects ?? []).find((o) => o.at && onObject(o, h) && !o.carriedBy);
       if (!tkTarget) { if (who || obj) setTkTarget((who?.id ?? obj?.id) as string); return; }
       run(tkRepeat ? { type: 'spell_followup', actorId, targetId: tkTarget, targetHex: h } : { type: 'cast_spell', actorId, spellName: spell.name, targetId: tkTarget, targetHex: h, ...slotFields(slotPick) });
       return;
@@ -2163,8 +2163,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     ...(inFissure(state, actor) ? [{ key: 'fissureClimb', label: B.k66.climb(-(actor.altitudeFt ?? 0)), act: () => {
       const alt = actor.altitudeFt ?? 0;
       const left = speedHexes(actor, state) - actor.movementUsed;
-      if (left >= ftToHex(-alt, state) * 2 + 1) { reset(); setPickHexCmd({ make: (h) => ({ type: 'vertical_move', actorId, toFt: 0, to: h }), hint: B.k66.climbHint }); setMode('pickHex'); setMenuOpen(false); return; }
-      run({ type: 'vertical_move', actorId, toFt: Math.min(-5, alt + Math.floor(left / 2) * 5) });
+      if (left >= dikeyHexes(-alt, 2, state) + 1) { reset(); setPickHexCmd({ make: (h) => ({ type: 'vertical_move', actorId, toFt: 0, to: h }), hint: B.k66.climbHint }); setMode('pickHex'); setMenuOpen(false); return; }
+      run({ type: 'vertical_move', actorId, toFt: Math.min(-5, alt + dikeyFtWithin(left, 2, state)) });
     } }] : []),
     // Görev ALPHAZAR-RESTRAINED (yalnız arayüz): Game Master'ın yönettiği dalışlı canavar (`data/dalis.json`; Alphazar) için
     // "Dal" (bonus eylem, mevcut `dive` komutu). Yalnız Game Master bağlamı; yapılamıyorsa motorun nedeni.
@@ -2428,7 +2428,10 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
           })}
           {/* Görev S2: nesneler (geçici yer tutucu: renkli altıgen + simge + HP çubuğu; sprite yok). */}
           {(state.map?.objects ?? []).map((ob) => {
-            const c = hexCenter(ob.at);
+            // v2 (3 ft): geniş kapı kapladığı altıgenlerin ortasında; sprite fiziksel boyda.
+            const ms = objectHexes(ob).map(hexCenter);
+            const c = { x: ms.reduce((s, m) => s + m.x, 0) / ms.length, y: ms.reduce((s, m) => s + m.y, 0) / ms.length };
+            const NW = HEX_W * (5 / (state.hexFeet ?? 5));
             const def = OBJECTS[ob.kind];
             // Kuyruk 30 D1: bulunmamış gizli nesne oyuncuya çizilmez; Game Master görünümünde (gizlileri göster) soluk.
             const shown = iz ? nesneGorunumu(state, ob, iz) : objectShown(state, ob, showHidden);
@@ -2440,7 +2443,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                 {((sp, hint) => (sp
                   ? <>
                     {hint === 'open' && <polygon points={hexPoints(ob.at, 0.78)} className="state-hint" />}
-                    <image href={`${BASE}sprites/${sp.name}.webp`} x={c.x - HEX_W * sp.scale / 2} y={c.y - HEX_W * sp.scale / 2} width={HEX_W * sp.scale} height={HEX_W * sp.scale} opacity={sp.opacity} className={`sprite${hint ? ` hint-${hint}` : ''}`} />
+                    <image href={`${BASE}sprites/${sp.name}.webp`} x={c.x - NW * sp.scale / 2} y={c.y - NW * sp.scale / 2} width={NW * sp.scale} height={NW * sp.scale} opacity={sp.opacity} className={`sprite${hint ? ` hint-${hint}` : ''}`} />
                     {hint === 'locked' && <text x={c.x + HEX_W * 0.24} y={c.y - HEX_H * 0.22} className="object-lock">🔒</text>}
                   </>
                   : <>
@@ -2467,7 +2470,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
               .filter((c) => c.pos && c.life !== 'dead' && (c.hp > 0 || c.life !== 'alive' || c.regenPending))
               .map((c) => ({ c, view: iz ? jetonGorunumu(c, iz) : tokenView(state, c, showHidden) }))
               .filter((x) => x.view !== 'invisible')
-              .map((x) => ({ ...x, id: x.c.id, pos: x.c.pos as Offset, y: hexCenter(x.c.pos as Offset).y, scale: readableScale(tokenScale(x.c), readable) }));
+              .map((x) => ({ ...x, id: x.c.id, pos: x.c.pos as Offset, y: hexCenter(x.c.pos as Offset).y, scale: readableScale(tokenScaleAt(x.c, state), readable) }));
             // Aşağıdaki jeton üstte; büyük jeton komşusundaki küçüğü örtmez (drawOrder).
             // Kuyruk K71c: aynı yerde havadaki jeton yerdekinin üstünde çizilir (kararlı sıralama: yer sırası aynı).
             // Görev MB6b: binici bineğinden sonra (üstte) çizilir.
@@ -2704,7 +2707,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
             const c = state.combatants[fl.targetId];
             if (!c?.pos) return null;
             const p = hexCenter(c.pos);
-            const top = p.y - TOKEN_R * Math.min(1.2, tokenScale(c));
+            const top = p.y - TOKEN_R * Math.min(1.2 * 5 / (state.hexFeet ?? 5), tokenScaleAt(c, state));
             // Sprite (yüklendiyse, hareket azaltma kapalıysa) emojinin yerine geçer; sayı hep kalır.
             // Hareket azaltmada yalnızca sayı.
             const sprite = reduceMotion ? null : spriteFor(fl);
@@ -2737,7 +2740,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
             const c = state.combatants[m.targetId];
             if (!c?.pos) return null;
             const p = hexCenter(c.pos);
-            const top = p.y - TOKEN_R * Math.min(1.2, tokenScale(c)) - 30;
+            const top = p.y - TOKEN_R * Math.min(1.2 * 5 / (state.hexFeet ?? 5), tokenScaleAt(c, state)) - 30;
             return (
               <g key={m.id} className={`outcome ${m.ok ? 'ok' : 'fail'}`} transform={`translate(${p.x},${Math.max(28, top)})`} aria-hidden="true">
                 <g className="outcome-anim" style={{ animationDelay: `${m.delay}ms` }}>
@@ -3348,15 +3351,19 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
           {active && actor && moveAim && mode === 'idle' && (() => {
             const P = B.preview;
             const oa = moveAim.pv.opportunity;
-            const size = { w: 260, h: 60 + oa.length * 18 };
+            const ky = moveAim.pv.kenar;
+            const yuru = (dikkatli: boolean) => { const to = moveAim.to; setMoveAim(null); run({ type: 'move', actorId, to, ...(dikkatli ? { dikkatli: true } : {}) }); };
+            const size = { w: 260, h: 60 + oa.length * 18 + (ky ? 72 : 0) };
             const at = bubbleAt(px(moveAim.to), size, box, tokenR + 8);
             return (
               <div className="bubble warn" style={{ left: at.x, top: at.y, width: size.w }}>
-                <strong>{P.moveRisk(oa.length, Math.round(oa.reduce((s, o) => s + o.damage, 0)))}</strong>
+                {ky && <><strong data-testid="kenar-dc">{P.edge(ky.dc)}</strong><small>{P.edgeOdds(ky.pay, Math.round(ky.p * 100), ky.ft)}</small></>}
+                {(oa.length > 0 || !ky) && <strong>{P.moveRisk(oa.length, Math.round(oa.reduce((s, o) => s + o.damage, 0)))}</strong>}
                 {oa.map((o, i) => <small key={i}>{P.oa(state.combatants[o.attackerId]?.name ?? o.attackerId, o.at ? hexText(o.at) : '', Math.round(o.damage))}</small>)}
                 <div className="choice">
                   <button className="ghost" onClick={() => setMoveAim(null)}>{t().common.cancel}</button>
-                  <button onClick={() => { const to = moveAim.to; setMoveAim(null); run({ type: 'move', actorId, to }); }}>{P.moveGo}</button>
+                  {ky?.dikkatliP !== undefined && <button title={P.edgeCarefulNote} onClick={() => yuru(true)}>{P.edgeCareful(Math.round(ky.dikkatliP * 100))}</button>}
+                  <button onClick={() => yuru(false)}>{P.moveGo}</button>
                 </div>
               </div>
             );

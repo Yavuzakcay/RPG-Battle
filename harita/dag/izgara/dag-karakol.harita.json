@@ -1,0 +1,100 @@
+{
+ "note": "npm run v2-derle üretir (elle düzenlenmez): kaynak aynı klasördeki ızgara ve v1 haritası.",
+ "id": "dag-karakol",
+ "bolge": "dag",
+ "gorsel": "dag/dag-karakol",
+ "name": "Geçit Karakolu",
+ "nameEn": "Pass Outpost",
+ "environmentId": "da-u-urum",
+ "orientation": "flat-top",
+ "offset": "odd-q",
+ "size": {"cols":35,"rows":18},
+ "hexFeet": 3,
+ "tiles": [
+  "tttttttssssssssssssssssssssssssssss",
+  "tttttttssssssssssssssssssssssssssss",
+  "tttgttttsssssssssssssssssssssssssss",
+  "tttttttt..sssssssssssssssssssssssss",
+  "ttttt.ss.x.ss.sssssssssg..s.s....ss",
+  "sttx.xss.ssx...sss.ss..gg....r....s",
+  "s...x.....xx...ss..s..g.....rrr.gg.",
+  "ssx.ss..........x...............g..",
+  "sssss...tt...llx...................",
+  "ssssx........s.s...................",
+  "ssxx.s.s.x...ssssss..........r.....",
+  "stx.ss.ss....ssssss....gg...rrr....",
+  "tttg..s......ssssss.....g.......g..",
+  "tttt.t.......ssssss......g.......ss",
+  "tttttttt......sssrr.......g.sssssss",
+  "tttttttttt.ttttt.rr..sss.s.ssssssss",
+  "tggttttttttgttta.aassssssssssssssss",
+  "ggtttttttgttgtaaaaassssssssssssssss"
+ ],
+ "startZones": {
+  "players": {"colRange":[1,35],"hexes":[[28,7],[28,9],[30,8],[30,10],[31,8],[31,9],[33,10],[33,9],[31,11],[28,10],[28,8],[29,8],[29,9],[30,9],[29,10],[32,7],[32,9],[31,10],[32,8],[32,10],[27,11],[28,11],[29,11],[27,10],[27,9],[27,8],[33,8],[27,7],[28,6],[34,9],[34,8],[34,10],[33,11],[32,11],[33,7],[34,7],[32,6]]},
+  "enemies": {
+   "colRange": [1,35],
+   "hexes": [[5,6],[4,7],[4,8],[6,10],[8,7],[8,9],[5,11],[7,7],[10,10],[15,6],[13,12],[11,9],[6,9],[7,10],[8,8],[6,7],[9,10],[12,9],[11,10],[6,6],[5,7],[4,6],[5,10],[7,9],[8,10],[7,11],[7,8],[9,11],[6,5],[5,5],[4,5],[3,7],[3,8],[3,6],[11,11],[10,11],[12,10],[12,11],[13,11],[13,10],[11,12],[12,12],[13,13],[13,9],[6,4],[5,4]]
+  },
+  "note": "Kuyruk 29: başlangıçlar sahne tasarımından."
+ },
+ "hide": {
+  "terrain": {"g":2},
+  "adjacentTo": {"r":0,"v":0,"a":0,"x":0,"m":0,"t":0},
+  "cover": {"g":"leaves"},
+  "note": "Dağ: çalılıkta (g, +2), kaya (r, v), ağaç (a), çadır/sandık (x) ve heykel (m) dibinde gizlenilir."
+ },
+ "variants": [
+  {
+   "id": "gunduz",
+   "name": "Gündüz",
+   "nameEn": "Day",
+   "image": "maps/dag/dag-karakol-v2.webp",
+   "rules": [
+    {"id":"gateLever","surum":12,"lever":"kol","gate":"kapi","note":"Kapı kolu: kalenin içindeki kol çekilince kapı açılır ya da kapanır (eylem; kapı altında yaratık varsa kapanmaz)."},
+    {"id":"ballista","surum":12,"attackBonus":6,"damage":"3d10","range":[120,480],"note":"Balista (kuzey kule): bitişikteki yaratık eylemle yükler, eylemle ateşler; +6, 3d10 delici, 120/480 ft."}
+   ],
+   "effects": [
+    {"type":"birdShadow","intensity":0.6}
+   ]
+  },
+  {
+   "id": "gece",
+   "name": "Gece",
+   "nameEn": "Night",
+   "image": "maps/dag/dag-karakol-gece-v2.webp",
+   "rules": [
+    {"id":"night","lights":[[20,9],[9,9]],"brightRadiusFt":10,"dimRadiusFt":5,"lightRadiusFt":10,"passivePerceptionPenalty":5,"hideAdvantage":true,"note":"Gece: yalnızca ışık kaynaklarının çevresi aydınlık. Işıksız altıgende gizlenene karşı karanlık görüşü olmayan gözcünün pasif Algısı −5, Gizlen zarı avantajlı."},
+    {"id":"gateLever","surum":12,"lever":"kol","gate":"kapi","note":"Kapı kolu: kalenin içindeki kol çekilince kapı açılır ya da kapanır (eylem; kapı altında yaratık varsa kapanmaz)."},
+    {"id":"ballista","surum":12,"attackBonus":6,"damage":"3d10","range":[120,480],"note":"Balista (kuzey kule): bitişikteki yaratık eylemle yükler, eylemle ateşler; +6, 3d10 delici, 120/480 ft."}
+   ],
+   "effects": []
+  }
+ ],
+ "heights": [
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+ ],
+ "objects": [
+  {"id":"kapi","kind":"gate","at":[20,9],"state":"closed","kaplar":[[20,8],[20,10]]},
+  {"id":"kol","kind":"lever","at":[19,8]},
+  {"id":"balista","kind":"ballista","at":[19,7]}
+ ],
+ "izgara": 2
+}

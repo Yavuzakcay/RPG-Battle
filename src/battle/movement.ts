@@ -16,14 +16,15 @@ import { globalRule } from './ruleControl';
 import { spells } from '../data';
 import { fearBlocksStep, ruleVersion, srdConditions } from './ruleVersion';
 import { phaseOf } from './phase';
-import { objectAt, withObject } from './objectData';
+import { objectAt, onObject, withObject } from './objectData';
 import { bodyAt, covers, isMultiHex, isMultiHex53 } from './body';
 import { leashBlocks, leashOf } from './leash';
-import { getMap } from '../map/maps';
+import { getMap, izgaraOf } from '../map/maps';
+import { dikkatliCarpan, kenarAdimi, kenarDc, kenardaYurur, kenarDusmeP, kenarOlaylari, kenarVerisi, kenarYeri } from './darKenar';
 import { enterCost, terrainOf, type TerrainType } from '../map/terrain';
 import { isIncapacitated, speedZero } from '../rules/conditions';
 import {
-  AXIAL_DIRECTIONS, axialToOffset, directionTo, distance, findPath, hexKey, isInside, neighbors, offsetToAxial, sameHex,
+  AXIAL_DIRECTIONS, axialToOffset, directionTo, distance, findPath, type EnterCost, hexKey, isInside, neighbors, offsetToAxial, sameHex,
   type Offset,
 } from '../rules/hex';
 import { canControl, fail, finish, isIntangible, isTargetable, type CommandResult, type Failure } from './common';
@@ -208,7 +209,7 @@ export function executePlace(state: BattleState, actorId: string, at: Offset, ct
     if (why) return fail(why);
   }
   if (!ctx.isGm) {
-    const map = getMap(state.map.id, { mirrored: state.map.mirrored, variantId: state.map.variantId });
+    const map = getMap(state.map.id, { mirrored: state.map.mirrored, variantId: state.map.variantId, izgara: izgaraOf(state.map) });
     const zone = actor.side === 'party' ? map.startZones.players : map.startZones.enemies;
     // KQ6-8 (sürüm 82): yüzücü canavar bölgeye bitişik su altıgenine de konabilir.
     const swimNear = !!actor.swimFt && yuzmeOn(state) && waterHexAt(state, at) && zone.some((h) => adjacentFt(distance(h, at), state));
@@ -425,7 +426,7 @@ function hexCostFn(state: BattleState, actor: Combatant, dyn?: AltRef): (h: Offs
   const grip = s2 && !!actor.effects?.some((e) => e.levitate) && flySpeed(actor) <= 0;
   const size0 = sizeOf(state);
   const wallNear = (h: Offset) => neighbors(h, size0).some((n) => terrainAt(state, n).movement === 'blocked');
-  const doorAt = (h: Offset) => (state.map?.objects ?? []).some((o) => (o.kind === 'door' || o.kind === 'gate') && o.state !== 'open' && sameHex(o.at, h));
+  const doorAt = (h: Offset) => (state.map?.objects ?? []).some((o) => (o.kind === 'door' || o.kind === 'gate') && o.state !== 'open' && onObject(o, h));
   const sphere = s2 ? sphereLimit(state, actor) : null;
   // Kuyruk K68b (sürüm 52): tavana değen Levitate'li her yerde tavana itinerek ilerler (SRD "against … a ceiling").
   const gripCeil = grip && atCeiling(state, actor);
@@ -556,7 +557,41 @@ function sphereLimit(state: BattleState, actor: Combatant): ((h: Offset, prev: O
   };
 }
 
-export function executeMove(state: BattleState, actor: Combatant, to: Offset, rng: Rng): CommandResult {
+/**
+ * Yürüyüşün yolu: önce tehlikeli altıgenlerden (alev, batak, buz, bilinen tuzak) ve dar kenardan geçmeyen yol, yoksa en düşük
+ * kenar DC'li, yoksa en ucuzu. Dar kenar yalnız 145+ v2 haritada (`darKenar.ts`); öbür haritada eski iki aşama.
+ */
+export function walkPath(state: BattleState, actor: Combatant, to: Offset, cost: EnterCost, remaining: number): ReturnType<typeof findPath> {
+  const size = sizeOf(state);
+  const from = actor.pos as Offset;
+  const risky = (h: Offset) => !sameHex(h, to) && isRiskyHex(state, h);
+  const safe = (h: Offset, prev: Offset) => (risky(h) ? null : cost(h, prev));
+  if (kenarVerisi(state) && kenardaYurur(actor)) {
+    const dc = new Map<string, number>();
+    const dcAt = (h: Offset): number => { const k = hexKey(h); let v = dc.get(k); if (v === undefined) { v = kenarYeri(state, actor, h)?.dc ?? 0; dc.set(k, v); } return v; };
+    const enAz = dcAt(to);
+    for (const sinir of [...new Set([0, 1, 2, 3].map((i) => kenarDc(state, [100, 75, 50, 25][i] as number) ?? 0))].sort((a, b) => a - b)) {
+      if (sinir < enAz) continue;
+      const p = findPath(from, to, size, (h, prev) => (dcAt(h) > sinir ? null : safe(h, prev)), remaining);
+      if (p) return p;
+    }
+  }
+  return findPath(from, to, size, safe, remaining) ?? findPath(from, to, size, cost, remaining);
+}
+
+/** Dar kenar önizlemesi: bu yürüyüş zar istiyor mu (DC, zemin payı, düşme olasılığı) ve dikkatli yürünebiliyor mu. */
+export function kenarOnizleme(state: BattleState, actorId: string, to: Offset): { at: Offset; dc: number; pay: number; ft: number; p: number; dikkatliP?: number } | null {
+  const c = state.combatants[actorId];
+  if (!c?.pos || !kenarVerisi(state)) return null;
+  const cost = moveCostFn(state, c), kalan = speedHexes(c, state) - c.movementUsed;
+  const yol = walkPath(state, c, to, cost, kalan);
+  const k = yol && kenarAdimi(state, c, yol.path);
+  if (!k) return null;
+  const carpan = dikkatliCarpan(state);
+  return { at: k.at, dc: k.dc, pay: k.pay, ft: k.ft, p: kenarDusmeP(c, k.dc), ...(carpan !== null && yol.cost * carpan <= kalan ? { dikkatliP: kenarDusmeP(c, k.dc, true) } : {}) };
+}
+
+export function executeMove(state: BattleState, actor: Combatant, to: Offset, rng: Rng, dikkatli = false): CommandResult {
   const from = checkMover(state, actor, to);
   if ('ok' in from) return from;
   const size = sizeOf(state);
@@ -573,19 +608,21 @@ export function executeMove(state: BattleState, actor: Combatant, to: Offset, rn
     if (target.movement === 'deadly' && !lavaSafe && !onTop) return fail(`${hexLabel(h)} lav: gönüllü olarak girilemez.`);
     // Kuyruk S2 (sürüm 41, Gaseous Form): kapı aralığında ve başka yaratığın altıgeninde durabilir.
     const s2gas = ruleVersion(state) >= 41 && actor.effects?.some((e) => e.shareSpace);
-    const doorGap = ruleVersion(state) >= 41 && actor.effects?.some((e) => e.squeeze) && (state.map?.objects ?? []).some((o) => (o.kind === 'door' || o.kind === 'gate') && o.state !== 'open' && sameHex(o.at, h));
+    const doorGap = ruleVersion(state) >= 41 && actor.effects?.some((e) => e.squeeze) && (state.map?.objects ?? []).some((o) => (o.kind === 'door' || o.kind === 'gate') && o.state !== 'open' && onObject(o, h));
     if (target.movement === 'blocked' && !doorGap && !onTop) return fail(`${hexLabel(h)} geçilmez (${target.name}).`);
     // Görev SWARM95 (95+): SRD Swarm altıgen paylaşımı (sürü herkesin altıgeninde, herkes sürünün altıgeninde durur).
     const other = blockingOccupant(state, actor, h, cellsOn(state) ? bandOf(actor) : undefined);
     if (other && !s2gas) return fail(`${hexLabel(h)} dolu (${other.name}).`);
   }
 
-  const cost = moveCostFn(state, actor);
+  const cost0 = moveCostFn(state, actor);
+  // Dar kenar (145+): dikkatli hareket: her altıgen iki kat, kenar kontrolü avantajlı.
+  const carpan = dikkatli ? dikkatliCarpan(state) : 1;
+  if (carpan === null) return fail('Dikkatli hareket yalnız dar kenarı olan haritada.');
+  const cost: EnterCost = carpan === 1 ? cost0 : (h, prev) => { const c = cost0(h, prev); return c === null ? null : c * carpan; };
   const remaining = speedHexes(actor, state) - actor.movementUsed;
-  // Önce tehlikeli altıgenlerden (alev, batak, buz, bilinen tuzak) geçmeyen yol; yoksa en ucuzu.
-  const risky = (h: Offset) => !sameHex(h, to) && isRiskyHex(state, h);
-  const safe = (h: Offset, prev: Offset) => (risky(h) ? null : cost(h, prev));
-  const path = findPath(from, to, size, safe, remaining) ?? findPath(from, to, size, cost, remaining);
+  // Önce tehlikeli altıgenlerden (alev, batak, buz, bilinen tuzak, dar kenar) geçmeyen yol; yoksa en ucuzu.
+  const path = walkPath(state, actor, to, cost, remaining);
   if (!path) {
     // Kuyruk 21 D2b: bitişik yokuş yukarı yürüyen merdiven basamağına adım: adım atılır, bir altıgen geri kayılır.
     if (!flying && distance(from, to) === adjacentHexes(state) && isUphillStep(state, from, to)) {
@@ -612,6 +649,8 @@ export function executeMove(state: BattleState, actor: Combatant, to: Offset, rn
   let prev = from;
   let current = state;
   const down = () => ((current.combatants[actor.id] as Combatant).hp <= 0);
+  // Dar kenar (145+): yürüyüş başına tek zar, yoldaki en yüksek DC'li yerde.
+  const kenar = kenarAdimi(state, actor, path.path);
   // Hazırla (Ready, sürüm 90): yürüyüş sırasında hazırlanan hareketle yola giren yaratık: önceden bulunan yol artık dolu
   // altıgenden geçemez (düşman) ya da orada bitemez (dost); yürüyüş bir önceki altıgende durur.
   let readyMoved = false;
@@ -632,7 +671,13 @@ export function executeMove(state: BattleState, actor: Combatant, to: Offset, rn
     const me = current.combatants[actor.id] as Combatant;
     // Kuyruk K73c (sürüm 64+): yer altındaki (kazan) yer üstü zemin, aura, alan ve canavar adımı etkilerinden geçmez.
     if (me.burrowed && k73cOn(current)) { prev = step; continue; }
-    const entered = bodyEnterEvents(current, me, prev, step, rng);
+    if (kenar?.i === i) {
+      const k = kenarOlaylari(current, actor.id, kenar, path.path, rng, dikkatli);
+      effects.push(...k.events);
+      current = applyEvents(current, k.events);
+      if (k.dustu) break;
+    }
+    const entered = bodyEnterEvents(current, current.combatants[actor.id] as Combatant, prev, step, rng);
     effects.push(...entered.events);
     current = applyEvents(current, entered.events);
     const aura = down() ? [] : auraStepEvents(current, actor.id, prev, step, rng);
@@ -889,7 +934,16 @@ export function executeJump(state: BattleState, actor: Combatant, to: Offset, rn
   const jumped: BattleEvent = useSpell
     ? { type: 'jumped', actorId: actor.id, from, to, gap, cost, running, traitTurns: { [SPELL_JUMP]: turnKey(state) } }
     : { type: 'jumped', actorId: actor.id, from, to, gap, cost, running };
-  return finish(state, [jumped, ...landingSlide(state, actor, jumped), ...roughLanding(state, actor, landing, rng)]);
+  const inis = [jumped, ...landingSlide(state, actor, jumped), ...roughLanding(state, actor, landing, rng)];
+  return finish(state, [...inis, ...jumpEdge(state, actor, to, inis, rng)]);
+}
+
+/** Dar kenar (145+): kenara atlayarak inen yaratığın kontrolü (kullanıcı kararı 5; yürüyüşle aynı kural). */
+function jumpEdge(state: BattleState, actor: Combatant, to: Offset, done: BattleEvent[], rng: Rng): BattleEvent[] {
+  const k = kenarAdimi(state, actor, [to]);
+  const s = k && applyEvents(state, done);
+  if (!k || !s || !sameHex(s.combatants[actor.id]?.pos ?? to, to) || (s.combatants[actor.id]?.hp ?? 0) <= 0) return [];
+  return kenarOlaylari(s, actor.id, k, [to], rng).events;
 }
 
 /**

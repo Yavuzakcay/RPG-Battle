@@ -23,6 +23,9 @@ export function tokenScale(c: { side: Combatant['side']; size: Size; civilian?: 
   return (c.avatar?.scale ?? SCALE[c.size] ?? 1) * k;
 }
 
+/** V2-HARITA-MEKANIK: jetonun boyu fiziksel: ölçekler 5 ft altıgene göre, ince ızgarada (3 ft) altıgen başına 5/3 büyür. */
+export const tokenScaleAt = (c: Parameters<typeof tokenScale>[0], state: { hexFeet?: number }): number => tokenScale(c) * (5 / (state.hexFeet ?? 5));
+
 /** Görev MORA-DENGE-VE-AD (3. iş): kırpılmış boss görselinin jeton kutusundaki figür ölçüsü (`data/token-sizes.json` `bossFigur`). */
 export interface BossFigure { ust: number; alt: number; oran: number; rozetBosluk: number }
 const BOSS_FIG = (sizes as unknown as { bossFigur?: { ust: number; alt: number; rozetBosluk: number; oran: Record<string, number> } }).bossFigur;

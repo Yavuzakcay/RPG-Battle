@@ -41,6 +41,7 @@ import { katlarOf, landingFt, slabBetween, standHeights, standingOn } from './st
 import { collisionDice, collisionOn, forcedMove, MOTION } from './motion';
 import { sinif97On } from './sinif97Surum';
 import { kalan100On } from './kalan100Surum';
+import { v2HaritaOn } from './v2HaritaSurum';
 import { adjacentFt, adjacentHexes } from '../rules/hexScale';
 
 /** Bir yükseklik seviyesi kaç ft (tırmanma 2 altıgen = 10 ft). */
@@ -84,13 +85,18 @@ export function pushOutcome(state: BattleState, target: Combatant, from: Offset,
     // Kuyruk K69 (sürüm 53): gövdenin herhangi bir altıgeni açık yarığa denk gelirse gövde yarığa düşer (tek düşme, derinlik
     // kadar; çapa en yakın yarık altıgenine: K66 madde 14 yaklaşımı); herhangi bir altıgeni lavsa lav (uçan hariç).
     const k69 = ruleVersion(state) >= 53;
+    const v2 = v2HaritaOn(state);
     let pit: Offset | null = null;
+    let chasm: Offset | null = null;
     let lava = false;
     for (const h of bodyAt(state, target, to)) {
       if (!isInside(h, sizeOf(state))) return { ok: false, reason: 'harita dışı' };
       const o = arrivalOccupant(state, target, h, moverBand(state, target));
       if (o) return { ok: false, reason: `arkada ${o.name} var` };
       const th = terrainAt(state, h);
+      // V2-HARITA-MEKANIK (145+): haritanın sabit uçurumu da çok altıgenli gövdeyi durdurmaz (144'te "arkada uçurum" deyip itme
+      // bitiyordu; 5 ft ızgarada tek altıgenli gövde zaten düşüyordu): gövdenin bir altıgeni boşluğa gelirse düşer.
+      if (v2 && th.char === 'u' && fissureDepthAt(state, h) <= 0) { if (!flies(target) && (!chasm || distance(h, to) < distance(chasm, to))) chasm = h; continue; }
       if (k69 && th.char === 'u' && !flies(target) && fissureDepthAt(state, h) > 0) { if (!pit || distance(h, to) < distance(pit, to)) pit = h; continue; }
       if (th.movement === 'blocked') return { ok: false, reason: `arkada ${th.name.toLowerCase()}` };
       if (k69 && th.movement === 'deadly' && !lavaSafe(target)) lava = true;
@@ -99,6 +105,7 @@ export function pushOutcome(state: BattleState, target: Combatant, from: Offset,
       const depth = fissureDepthAt(state, pit);
       return { ok: true, to: pit, kind: 'fall', fallFeet: depth, fissureFt: depth, note: `Gövde yarığa düşer: ${depth} ft (${Math.min(20, depth / 10)}d6)` };
     }
+    if (chasm) return { ok: true, to: chasm, kind: 'chasm', fallFeet: CHASM_FEET + terrainAt(state, from).height * LEVEL_FEET, note: `Uçurum! ${CHASM_FEET + terrainAt(state, from).height * LEVEL_FEET} ft düşer (${Math.min(20, CHASM_FEET / 10 + terrainAt(state, from).height)}d6)` };
     if (lava) return { ok: true, to, kind: 'lava', fallFeet: 0, note: 'Gövde lava girdi! Düşerse ölür' };
   }
   const t = terrainAt(state, to);

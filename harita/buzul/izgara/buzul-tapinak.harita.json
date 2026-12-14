@@ -1,0 +1,122 @@
+{
+ "note": "npm run v2-derle üretir (elle düzenlenmez): kaynak aynı klasördeki ızgara ve v1 haritası.",
+ "id": "buzul-tapinak",
+ "bolge": "buzul",
+ "gorsel": "buzul/buzul-tapinak",
+ "name": "Buz Tapınağı",
+ "nameEn": "Ice Temple",
+ "environmentId": "buzul-dondurucu-so-uk",
+ "orientation": "flat-top",
+ "offset": "odd-q",
+ "size": {"cols":35,"rows":18},
+ "hexFeet": 3,
+ "tiles": [
+  "sssssuuuuuu....sss.s....vvvvvvvvvvv",
+  "sssuuuuuuu.....sss.sss....vvvvvvvvv",
+  "uuuuuuuuuu....s.xx.xxxs...vvvvvvvvv",
+  "uuuuuuuuuu...s..x...xxs.....v.vvvvv",
+  "uuuuuuuuu...tsx......xss.......vvvv",
+  "uuuuuuuuu...ttx.m...m.sss..ss...vvv",
+  "..u.u.u.....tt........s.....s...vvv",
+  ".......s.....................s...vv",
+  "..ssss.s..sst.........s.....ss....v",
+  "..s..........................s...vv",
+  "..s...m...m.s..s.............s..vvv",
+  "..s.........s....m..mmsts....s..vvv",
+  "..sx.......x...s.m..mms.t..ss....vv",
+  "..ss.sms.smss..s.m..mms...sss....vv",
+  "..sssssssssss..s.l...xs.........vvv",
+  "...tttttt......sxxlll.s..........vv",
+  "...............s..llx.s.........vvv",
+  "..................l.x.s........vvvv"
+ ],
+ "startZones": {
+  "players": {"colRange":[1,35],"hexes":[[6,18],[8,17],[10,18],[11,17],[13,18],[10,16],[13,17],[15,17],[15,16],[5,17],[6,17],[7,18],[8,18],[10,17],[9,18],[12,17],[11,18],[12,18],[9,17],[12,16],[13,16],[14,16],[14,17],[15,18],[14,18],[14,15],[15,15],[4,17],[5,18],[4,18],[7,17],[8,16],[11,16],[9,16],[6,16],[7,16],[5,16]]},
+  "enemies": {
+   "colRange": [1,35],
+   "hexes": [[18,4],[20,5],[18,6],[20,6],[18,7],[20,8],[21,8],[18,9],[20,10],[21,9],[18,10],[20,11],[19,5],[18,5],[19,6],[19,7],[20,7],[18,8],[19,8],[19,9],[21,7],[22,7],[20,9],[19,10],[22,9],[21,10],[17,11],[18,11],[19,11],[19,12],[20,12],[22,8],[17,10],[17,9],[17,8],[17,7],[19,4],[20,4],[18,3],[17,4],[17,5],[22,6],[16,10],[16,9],[16,8],[17,12],[19,13]]
+  },
+  "note": "Kuyruk 29: başlangıçlar sahne tasarımından."
+ },
+ "hide": {
+  "terrain": {".":0,"g":2},
+  "adjacentTo": {"r":0,"v":0,"k":0,"a":0,"x":0,"m":0},
+  "cover": {".":"sand","g":"leaves"},
+  "note": "Buzul: karda gömülerek; buz kayası (r, v), taş (k), ağaç (a) ve sandık/mangal (x) dibinde gizlenilir."
+ },
+ "variants": [
+  {
+   "id": "gunduz",
+   "dikey": {
+    "harfFt": {"s":20,"O":20}
+   },
+   "name": "Gündüz",
+   "nameEn": "Day",
+   "image": "maps/buzul/buzul-tapinak-v2.webp",
+   "rules": [
+    {"id":"ice","terrain":"i","save":"DEX","dc":10,"onFail":"prone","endsMovement":true,"note":"Buz (i): girince DEX DC 10, başarısızsa Prone ve hareket biter (mevcut buz kuralı)."},
+    {"id":"brazierLight","brightRadiusFt":10,"dimRadiusFt":5,"surum":8,"radiusFt":10,"note":"Mangallar ışık verir; söndürülen mangal (bitişikken eylem) karanlık bırakır."},
+    {"id":"frozenFall","surum":12,"object":"selale","hexes":[[34,7],[34,8],[35,8]],"to":".","flag":"buzul-selale-gecidi","note":"Donmuş şelale (doğu duvarı): saldırıyla kırılır ya da ateşle eritilir (ateş iki kat); ardındaki geçit açılır, keşif bayrağı."}
+   ],
+   "effects": [
+    {"type":"iceGlint","intensity":0.6}
+   ]
+  },
+  {
+   "id": "gece",
+   "dikey": {
+    "harfFt": {"s":20,"O":20}
+   },
+   "name": "Gece",
+   "nameEn": "Night",
+   "image": "maps/buzul/buzul-tapinak-gece-v2.webp",
+   "rules": [
+    {"id":"ice","terrain":"i","save":"DEX","dc":10,"onFail":"prone","endsMovement":true,"note":"Buz (i): girince DEX DC 10, başarısızsa Prone ve hareket biter (mevcut buz kuralı)."},
+    {"id":"night","lights":[],"lightRadiusFt":10,"passivePerceptionPenalty":5,"hideAdvantage":true,"note":"Gece: yalnızca ışık kaynaklarının çevresi aydınlık. Işıksız altıgende gizlenene karşı karanlık görüşü olmayan gözcünün pasif Algısı −5, Gizlen zarı avantajlı."},
+    {"id":"brazierLight","brightRadiusFt":10,"dimRadiusFt":5,"surum":8,"radiusFt":10},
+    {"id":"darkness","surum":8,"unlitSightFt":15,"darkvisionFt":60,"lightRadiusFt":10,"lights":[],"unseenTargetsUntargetable":true,"unseenAttackerAdvantage":true},
+    {"id":"frozenFall","surum":12,"object":"selale","hexes":[[34,7],[34,8],[35,8]],"to":".","flag":"buzul-selale-gecidi","note":"Donmuş şelale (doğu duvarı): saldırıyla kırılır ya da ateşle eritilir (ateş iki kat); ardındaki geçit açılır, keşif bayrağı."}
+   ],
+   "effects": [
+    {"type":"iceGlint","intensity":0.4}
+   ]
+  }
+ ],
+ "objects": [
+  {"id":"mangal1","kind":"brazier","at":[16,7]},
+  {"id":"mangal2","kind":"brazier","at":[22,7]},
+  {"id":"mangal3","kind":"brazier","at":[18,11]},
+  {"id":"mangal4","kind":"brazier","at":[21,11]},
+  {"id":"mangal5","kind":"brazier","at":[26,8]},
+  {"id":"mangal6","kind":"brazier","at":[6,11]},
+  {"id":"duvar1","kind":"crackedWall","at":[13,13]},
+  {"id":"duvar2","kind":"crackedWall","at":[23,8]},
+  {"id":"duvar3","kind":"crackedWall","at":[16,12]},
+  {"id":"selale","kind":"frozenFall","at":[35,8]}
+ ],
+ "heights": [
+  [0,0,0,0,0,-3,-3,-3,-3,-3,-3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,-3,-3,-3,-3,-3,-3,-3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [-3,-3,-3,-3,-3,-3,-3,-3,-3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [-3,-3,-3,-3,-3,-3,-3,-3,-3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,-3,0,-3,0,-3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+ ],
+ "izgara": 2,
+ "kenar": {
+  "ft": 30,
+  "pay": {"11,0":62,"12,0":71,"10,1":40,"9,4":41,"0,6":56,"1,6":92,"3,6":61,"5,6":45,"7,6":89,"8,6":85,"6,7":93}
+ }
+}

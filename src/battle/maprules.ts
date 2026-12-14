@@ -27,7 +27,7 @@ import { senseSees, sightSenseFt } from './sight';
 import { extrasTotal, rollExtras, type ExtraDie } from '../rules/attack';
 import { finishCheck, saveDice } from './effectDice';
 import { saveMode } from './durations';
-import { getMap, type MapRuleData } from '../map/maps';
+import { getMap, izgaraOf, type MapRuleData } from '../map/maps';
 import { mechanicsAt } from './spellVersion';
 import { spells } from '../data';
 import { terrainOf, type TerrainType } from '../map/terrain';
@@ -58,7 +58,7 @@ export const TRIGGERED = ['eruption', 'lavaRise', 'swell', 'avalanche', 'flashFl
 /** Varyantın kuralları; isteğe bağlı edilgen kurallar yalnızca açıldıysa. */
 export function activeRules(state: BattleState): MapRuleData[] {
   if (!state.map) return [];
-  const map = getMap(state.map.id);
+  const map = getMap(state.map.id, { izgara: izgaraOf(state.map) });
   const variant = map.variants.find((v) => v.id === state.map?.variantId) ?? map.variants[0];
   const options = state.map.options ?? [];
   const v = ruleVersion(state);
@@ -186,9 +186,10 @@ export function saveEffect(
 
 /** Beceri kontrollü etki (bataktan çıkış, batma). */
 export function checkEffect(c: Combatant, rule: string, what: string, sk: Skill, dc: number, rng: Rng, state?: BattleState,
-  /** Görev BECERI-SRD (144+): kontrole yardım etkisi (avantaj; tüketen olay çağıranda, `helpCheck.ts` `helpUsed`). */ help?: ActiveEffect): Extract<BattleEvent, { type: 'map_effect' }> {
+  /** Görev BECERI-SRD (144+): kontrole yardım etkisi (avantaj; tüketen olay çağıranda, `helpCheck.ts` `helpUsed`). */ help?: ActiveEffect,
+  /** Dar kenar: dikkatli hareket (avantaj). */ avantaj?: boolean): Extract<BattleEvent, { type: 'map_effect' }> {
   const base0 = sk === 'stealth' && c.stealthDisadvantage ? 'disadvantage' : 'normal';
-  const base = !help ? base0 : base0 === 'disadvantage' ? 'normal' : 'advantage';
+  const base = !help && !avantaj ? base0 : base0 === 'disadvantage' ? 'normal' : 'advantage';
   const mode = checkMode(c, sk, state ? checkBase(state, c, base, sk) : base);
   // Reliable Talent, eklenti zarları ve ikinci şans (Görev F; `finishCheck`).
   const d = rollD20(mode, rollTag(rng, { by: c.id, bonus: skillBonus(c, sk) }));

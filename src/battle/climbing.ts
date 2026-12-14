@@ -15,6 +15,7 @@ import dikeyData from '../../data/dikey.json';
 import { isIncapacitated, speedZero } from '../rules/conditions';
 import { rollD20, rollTag, type Rng } from '../rules/dice';
 import { neighbors, type Offset } from '../rules/hex';
+import { dikeyHexes } from '../rules/hexScale';
 import { ALT, altitudeCapFt, altitudeOf, ceilingOver } from './altitude';
 import { bodyAt, isMultiHex53 } from './body';
 import { fail, finish, type CommandResult } from './common';
@@ -53,9 +54,6 @@ const pick = (table: Table, key: string | undefined): string | null => (!key || 
 /** Tırmanılabilir yüzey (sınıf, DC, çarpan, tepe). Kuyruk K71d: `cliff` katman uçurumunun yüzü (tepe = zemin farkı). */
 export interface ClimbSurface { sinif: string; dc: number; carpan: number; topFt: number; hex: Offset; cliff?: true }
 
-/** Kuyruk K71d: tırmanılan ft'nin hareket maliyeti (altıgen): her 5 ft = çarpan altıgen (SRD Climbing: her ft 1 ek ft). */
-export const climbCostHexes = (ft: number, carpan: number): number => (ft / ALT.stepFt) * carpan;
-
 /**
  * Kuyruk K71d (sürüm 59+): katman uçurumu yüzeyinin sınıfı (`climb` komutu ve uçurum yüzü). Varış altıgeninin harfi için varyant
  * `dikey.yuzey` ezmesi (`tirmanilmaz`: null), yoksa `katmanUcurum` (kaba); varış zorlu araziyse çarpan en az `zorluCarpan` (SRD:
@@ -74,7 +72,7 @@ export function cliffClass(state: BattleState, to: Offset): { sinif: string; dc:
 
 /**
  * Tırmanışın başlangıç zarı (K71b iç işlevi; duvar, uçurum yüzü ve katman `climb` komutu ortak): Çeviklik kontrolü; tutmazsa düşme
- * yok, ilk 5 ft'in hareketi (çarpan altıgen, kalan hareketle sınırlı) yanar. `what`: günlük metninin başı.
+ * yok, ilk 5 ft'in hareketi (5 ft × çarpan, kalan hareketle sınırlı) yanar. `what`: günlük metninin başı.
  */
 export function climbAttempt(state: BattleState, actor: Combatant, cls: { dc: number; carpan: number; tr: string }, what: string, left: number, rng: Rng):
   { ok: boolean; event: Extract<BattleEvent, { type: 'map_effect' }>; /** Görev BECERI-SRD (144+): kullanılan kontrole yardım biter. */ extra: BattleEvent[] } {
@@ -82,7 +80,7 @@ export function climbAttempt(state: BattleState, actor: Combatant, cls: { dc: nu
   const check = climbCheckEvent(state, actor, cls.dc, `${what} (${cls.tr}, DC ${cls.dc})`, rng, help);
   const extra = helpUsed(actor, help);
   if (check.roll?.success) return { ok: true, event: check, extra };
-  const burn = Math.min(left, cls.carpan);
+  const burn = Math.min(left, dikeyHexes(ALT.stepFt, cls.carpan, state));
   return { ok: false, event: { ...check, text: `${check.text}: tutunamadı (yerinde kaldı, ${burn} altıgen hareket yandı)`, burnMove: burn }, extra };
 }
 
@@ -219,7 +217,7 @@ export function dexClimbMove(state: BattleState, actor: Combatant, from: number,
   const s = holdSurface(state, actor, actor.pos, Math.max(from, to));
   if (!s) return fail('Bu irtifada tutunacak yüzey yok.');
   const d = Math.abs(to - from);
-  const cost = climbCostHexes(d, s.carpan);
+  const cost = dikeyHexes(d, s.carpan, state);
   const left = speedHexes(actor, state) - actor.movementUsed;
   if (cost > left) return fail(`Yeterli hareket yok (${d} ft tırmanma = ${cost} altıgen).`);
   const events: BattleEvent[] = [];

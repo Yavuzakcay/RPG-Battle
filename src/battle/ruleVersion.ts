@@ -4,6 +4,7 @@
  */
 import data from '../../data/kural-surumu.json';
 import { distance } from '../rules/hex';
+import { withinFt } from '../rules/hexScale';
 import { lineOfFire } from './cover';
 import { globalRule } from './ruleControl';
 import type { Skill } from '../rules/skills';
@@ -45,7 +46,7 @@ export function inProtectiveAura(state: BattleState, c: Combatant, trait: string
   if (!globalRule(state, 'featuresK19')) return false;
   return Object.values(state.combatants).some((p) => p.hp > 0 && p.side === c.side && p.traits?.includes(trait) && !p.conditions.some((x) => INCAP.includes(x))
     // Aura Expansion (Paladin 18): 30 ft.
-    && (p.id === c.id || (!!p.pos && !!c.pos && distance(p.pos, c.pos) <= ((p.level ?? 0) >= 18 ? 6 : 2))));
+    && (p.id === c.id || (!!p.pos && !!c.pos && withinFt(distance(p.pos, c.pos), (p.level ?? 0) >= 18 ? 30 : 10, state))));
 }
 
 export function frightenedNow(state: BattleState, c: Combatant): boolean {

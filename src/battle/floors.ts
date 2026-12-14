@@ -12,7 +12,7 @@
  */
 import { rollD20, rollTag, type Rng } from '../rules/dice';
 import { distance, hexKey, neighbors, type Offset } from '../rules/hex';
-import { environmentFor, getMap } from '../map/maps';
+import { environmentFor, getMap, izgaraOf } from '../map/maps';
 import { getMonster } from '../data';
 import { buildMapState, combatantFromMonster } from './create';
 import { fail, finish, type CommandResult } from './common';
@@ -83,7 +83,7 @@ export function executeChangeFloor(state: BattleState, actor: Combatant, rng: Rn
   const link = floorLinkOf(state, actor) as FloorLink;
   const from = state.map?.id as string;
   const stored = state.floors?.[link.to];
-  const m = getMap(link.to, link.toVariant ? { variantId: link.toVariant } : {});
+  const m = getMap(link.to, { izgara: izgaraOf(state.map), ...(link.toVariant ? { variantId: link.toVariant } : {}) });
   const variantId = link.toVariant ?? m.variants[0]?.id ?? '';
   const map = stored ?? buildMapState(m, variantId, state.map?.ruleToggles ?? {}, state.map?.ruleParams, undefined, state.kuralSurumu ?? 1, state.flags ?? []);
   const env = environmentFor(m, variantId);

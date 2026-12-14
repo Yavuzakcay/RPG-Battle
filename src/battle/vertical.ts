@@ -5,7 +5,7 @@
  * `altitude.ts` `ceilingFt(state, at)` (tavan). Sürüm 55 ve altında hiçbiri okunmaz. Saf.
  */
 import dikeyData from '../../data/dikey.json';
-import { maps, type MapDikey } from '../map/maps';
+import { haritaOf, type MapDikey } from '../map/maps';
 import type { Offset } from '../rules/hex';
 import { heightAt, heightMoveRule, k72On, katmanOn, layerActive, levelFeet } from './heights';
 import { bandOf, type Band } from './cells';
@@ -27,10 +27,10 @@ export function dikeyOf(state: Pick<BattleState, 'map'>): MapDikey | null {
   const m = state.map;
   if (!m) return null;
   if (m.dikey) return m.dikey;
-  const key = `${m.id}\u0000${m.variantId}`;
+  const key = `${m.izgara ?? 1}\u0000${m.id}\u0000${m.variantId}`;
   let v = VARIANT.get(key);
   if (v === undefined) {
-    const def = maps.find((x) => x.id === m.id);
+    const def = haritaOf(m);
     v = (def?.variants.find((x) => x.id === m.variantId) ?? def?.variants[0])?.dikey ?? null;
     VARIANT.set(key, v);
   }

@@ -34,12 +34,17 @@ export const kegRadius = (s: HexScaleSrc): number => hexesWithin(OBJECT_DATA.keg
 
 const key = (h: Offset) => `${h.col},${h.row}`;
 
+/** Nesnenin kapladığı altıgenler (çoğunda yalnız `at`; v2 haritada geniş kapı). */
+export const objectHexes = (o: Pick<MapObject, 'at' | 'kaplar'>): Offset[] => (o.kaplar ? [o.at, ...o.kaplar] : [o.at]);
+/** Nesne bu altıgende mi. */
+export const onObject = (o: Pick<MapObject, 'at' | 'kaplar'>, h: Offset): boolean => key(o.at) === key(h) || !!o.kaplar?.some((x) => key(x) === key(h));
+
 /** Altıgendeki nesne (yoksa undefined). */
 export function objectAt(state: Pick<BattleState, 'map'>, h: Offset): MapObject | undefined {
   const list = state.map?.objects;
   if (!list?.length) return undefined;
   const k = key(h);
-  return list.find((o) => !o.carriedBy && key(o.at) === k);
+  return list.find((o) => !o.carriedBy && (key(o.at) === k || (o.kaplar !== undefined && onObject(o, h))));
 }
 
 /** Zeminin nesneyle birleşik hâli: hareket ve görüş nesneden, örtü ikisinin büyüğü; ad nesnenin. */

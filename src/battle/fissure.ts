@@ -42,7 +42,7 @@ import { moveCostFn, occupantAt, terrainAt } from './movement';
 import { registerCommandEnd } from './turnHooks';
 import { zoneSpecOf } from './zones';
 import type { BattleEvent, BattleState, Combatant, SpellZone } from './types';
-import { dataHexes, ftToHex, hexToFt, adjacentHexes } from '../rules/hexScale';
+import { dataHexes, dikeyFtWithin, dikeyHexes, hexToFt, adjacentHexes } from '../rules/hexScale';
 
 export const FISSURE_VERSION = 50;
 export const fissureOn = (s: Pick<BattleState, 'kuralSurumu'>): boolean => ruleVersion(s) >= FISSURE_VERSION;
@@ -245,7 +245,7 @@ export function executeFissureClimb(s: BattleState, actor: Combatant, cmd: { toF
   if (!Number.isFinite(toFt) || toFt % 5 !== 0 || toFt <= from || toFt > 0) return fail(`Yarıktan tırman: ${from} ft'ten 0 ft'e dek, 5 ft adımla.`);
   if (speedZero(actor.conditions) || effectSpeedZero(actor)) return fail('Hareket edemiyor: hızı 0.');
   if (!actor.pos) return fail('Konum yok.');
-  const climb = ftToHex(toFt - from, s) * 2;
+  const climb = dikeyHexes(toFt - from, 2, s);
   const events: BattleEvent[] = [{ type: 'altitude_changed', targetId: actor.id, altitudeFt: toFt, label: 'yarıkta tırmanma', cost: climb, byId: actor.id }];
   let cost = climb;
   if (toFt === 0) {
@@ -360,7 +360,7 @@ export function fissureClimbCommand(s: BattleState, actor: Combatant, foes: Comb
   if (!inFissure(s, actor) || !actor.pos) return null;
   const alt = altitudeOf(actor);
   const left = speedHexes(actor, s) - actor.movementUsed;
-  const need = ftToHex(-alt, s) * 2;
+  const need = dikeyHexes(-alt, 2, s);
   if (left >= need + 1) {
     const cost = moveCostFn(s, actor);
     const exits = neighbors(actor.pos, sizeOf(s)).filter((h) => !fissureAt(s, h) && !occupantAt(s, h, actor.id) && cost(h, actor.pos as Offset) !== null
@@ -369,7 +369,7 @@ export function fissureClimbCommand(s: BattleState, actor: Combatant, foes: Comb
     const to = exits.sort((a, b) => near(a) - near(b) || a.row - b.row || a.col - b.col)[0];
     if (to) return { toFt: 0, to };
   }
-  const up = Math.min(-5, alt + hexToFt(Math.floor(left / 2), s));
+  const up = Math.min(-5, alt + dikeyFtWithin(left, 2, s));
   return up > alt ? { toFt: up } : null;
 }
 

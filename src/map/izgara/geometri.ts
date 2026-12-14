@@ -119,6 +119,30 @@ export function poligonIcinde(p: Nokta, pol: Poligon): boolean {
   return ic;
 }
 
+/**
+ * `pol` poligonunun dışbükey `disbukey` içinde kalan parçasının alanı, `disbukey` alanına oranı (0–1). Sutherland–Hodgman:
+ * kesen taraf dışbükey olmalı (altıgenin ekrandaki hâli her homografide dışbükeydir); `pol` içbükey olabilir.
+ */
+export function kaplamaOrani(disbukey: Poligon, pol: Poligon): number {
+  const tam = isaretliAlan(disbukey);
+  if (Math.abs(tam) < 1e-9) return 0;
+  const yon = Math.sign(tam);
+  let kalan: Nokta[] = [...pol];
+  for (let i = 0; i < disbukey.length && kalan.length; i++) {
+    const a = disbukey[i] as Nokta, b = disbukey[(i + 1) % disbukey.length] as Nokta;
+    const yan = (p: Nokta): number => yon * ((b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]));
+    const cikti: Nokta[] = [];
+    for (let j = 0; j < kalan.length; j++) {
+      const p = kalan[j] as Nokta, q = kalan[(j + 1) % kalan.length] as Nokta;
+      const sp = yan(p), sq = yan(q);
+      if (sp >= 0) cikti.push(p);
+      if (sp >= 0 !== sq >= 0) { const t = sp / (sp - sq); cikti.push([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]); }
+    }
+    kalan = cikti;
+  }
+  return kalan.length < 3 ? 0 : Math.abs(isaretliAlan(kalan) / tam);
+}
+
 /** İşaretli alan (y aşağı ekranda pozitif = saat yönü). */
 export function isaretliAlan(pol: Poligon): number {
   let s = 0;

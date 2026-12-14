@@ -4,6 +4,7 @@
   "en": "Throne Room",
   "bolge": "yerlesim",
   "v1": "kale-taht-salonu",
+  "v1Hiza": { "sutun": [[2, 1], [6, 12], [8, 16], [10, 19], [14, 25]], "satir": [[1, 1], [7, 12]] },
   "durum": "taslak",
   "gorseller": [
     {
@@ -20,7 +21,7 @@
     "aci": 35,
     "seviyeKayma": [0, -45]
   },
-  "maske": [[[841, 323], [2576, 757], [2576, 902], [1734, 1449], [971, 1449], [25, 853]]],
+  "maske": [[[841, 323], [2576, 757], [2480, 880], [2350, 965], [2270, 1060], [2130, 1180], [2000, 1270], [1860, 1449], [1310, 1449], [1160, 1380], [1030, 1315], [930, 1270], [875, 1245], [860, 1190], [820, 1120], [760, 1060], [700, 1040], [640, 1045], [580, 1075], [560, 1100], [505, 1080], [440, 1045], [340, 1005], [290, 980], [150, 915], [95, 890], [25, 853]]],
   "engeller": [
     {
       "ad": "sutun-1",
@@ -137,8 +138,8 @@
     {
       "ad": "ana-kapi",
       "hedef": null,
-      "poligon": [[708, 1030], [869, 990], [918, 1071], [773, 1127]]
+      "poligon": [[815, 1095], [905, 1035], [1030, 1195], [935, 1275], [875, 1240]]
     }
   ],
-  "not": "Pilot (V2-HARITA A). İzometrik görsel: sütunlar arka duvar boyunca (sol üst → sağ), satırlar sol duvar boyunca. Podyum basamakları seviye 1, taht platformu 2; sol kıvrımlı merdiven duvar boyunca yükselir (kendi dört köşesi), sağ alçak merdiven. Sıralar yarı engel. Masadaki parşömen yalnız görsel. Merdiven üst seviyeleri sol 3, sağ 2 (kullanıcı kararı 2026-12-10)."
+  "not": "Pilot (V2-HARITA A). İzometrik görsel: sütunlar arka duvar boyunca (sol üst → sağ), satırlar sol duvar boyunca. Podyum basamakları seviye 1, taht platformu 2; sol kıvrımlı merdiven duvar boyunca yükselir (kendi dört köşesi), sağ alçak merdiven. Sıralar yarı engel. Masadaki parşömen yalnız görsel. Maske yalnız görünen zemin: ön duvarın ve kapı kemerinin arkasında kalan yer dışarıda; çıkış halının kemer dibindeki başı (V2-HARITA-MEKANIK). Merdiven üst seviyeleri sol 3, sağ 2 (kullanıcı kararı 2026-12-10)."
 }

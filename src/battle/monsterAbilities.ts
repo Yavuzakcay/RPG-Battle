@@ -12,7 +12,7 @@
 import { basariBagisikId, basariBagisikOn } from './basariBagisikSurum';
 import { yakindaOn } from './yakindaSurum';
 import { notesOf, ozelKapali, ozelOf } from './ozelCanavar';
-import { adjacentFt, adjacentHexes, ftToHex, hexesWithin, hexToFt, withinFt } from '../rules/hexScale';
+import { adjacentFt, adjacentHexes, costHexes, ftToHex, hexesWithin, hexToFt, withinFt } from '../rules/hexScale';
 import { forcedMove, MOTION_VERSION } from './motion';
 import { ruleVersion } from './ruleVersion';
 import data from '../../data/canavar-yetenekleri.json';
@@ -699,7 +699,7 @@ export function monsterTurnEvents(state: BattleState, c: Combatant, when: 'start
   const corpse = insideEffect(c);
   if (when === 'start' && c.hp > 0 && corpse?.swallow?.corpse) {
     out.push({ type: 'effect_ended', targetId: c.id, effectId: corpse.id, name: corpse.name, reason: 'expired' },
-      { type: 'map_effect', rule: 'srdK19', targetId: c.id, text: 'Cesetten çıktı (5 ft, Prone)', addCondition: 'Prone', burnMove: 1, swallowLog: 'exited' });
+      { type: 'map_effect', rule: 'srdK19', targetId: c.id, text: 'Cesetten çıktı (5 ft, Prone)', addCondition: 'Prone', burnMove: costHexes(5, state), swallowLog: 'exited' });
   }
   // Yutulanlar: yutanın tur başında hasar (Görev D1, 86+ veri: `at: 'end'` tur sonunda; Giant Frog `disgorge`: yutulduğu
   // turdan sonraki ilk tur sonunda bir kez, ölmezse kusulur ve Prone).

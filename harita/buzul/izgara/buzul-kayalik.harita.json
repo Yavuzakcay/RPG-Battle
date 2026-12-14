@@ -1,0 +1,108 @@
+{
+ "note": "npm run v2-derle üretir (elle düzenlenmez): kaynak aynı klasördeki ızgara ve v1 haritası.",
+ "id": "buzul-kayalik",
+ "bolge": "buzul",
+ "gorsel": "buzul/buzul-kayalik",
+ "name": "Buzul Kayalıkları",
+ "nameEn": "Glacier Cliffs",
+ "environmentId": "buzul-dondurucu-so-uk",
+ "orientation": "flat-top",
+ "offset": "odd-q",
+ "size": {"cols":35,"rows":18},
+ "hexFeet": 3,
+ "tiles": [
+  "vvvvvvvvvvvvvvv...............uuuuu",
+  "vvvvvvvvvvvvvvvv.......rrr....uuuuu",
+  "vvvvvvvvvvv.vvvv.v.....rrrr...uuuuu",
+  "vvvvvvvvvi.i.vvvvv.....rr.r.....uuu",
+  "vvvvvvvviiii.vvvvv..............uuu",
+  "vvvvvvvviiii.vvvvvv.............uuu",
+  "vvvvvvvv.iiivvvvv..........r...uuuu",
+  "vvvvv.v..ii.tttvv........rrr...uuuu",
+  "vvvvvi.iiiii.tt..............r..uuu",
+  "vvvvviiiiiiii.......vv.v...rrr..uuu",
+  "vvvvvv.iiiiii......vvv.vvrrrrr..uuu",
+  "vvvvv..iiiiiii....vvvvvvv.rarr..uuu",
+  "aa.....iiiiii.....vvvvv.v..a....uuu",
+  "aaaa.iiiiiiii.....vvv.v..aaa....uuu",
+  "aaaa.iiviiivi.......v....aaaa..uuuu",
+  "aaaaavvvvvvvvv...........aaaa..uuuu",
+  "aaaaaavvvvvvvvvv.v........a....uuuu",
+  "aaaaaavvvvvvvvvvvvvv...........uuuu"
+ ],
+ "startZones": {
+  "players": {"colRange":[1,35],"hexes":[[18,12],[15,13],[16,13],[17,13],[18,13],[15,14],[16,14],[17,14],[18,14],[15,15],[16,15],[17,15],[18,15],[15,16],[16,16],[17,16],[18,16],[16,12],[17,12],[17,17],[18,11],[15,12],[16,11],[17,11],[14,12],[14,13],[14,14],[14,15],[19,15],[19,16],[19,17],[18,10],[19,11],[15,11]]},
+  "enemies": {
+   "colRange": [1,35],
+   "hexes": [[21,8],[23,9],[25,8],[23,7],[26,6],[28,6],[28,4],[21,5],[23,5],[29,7],[30,5],[20,6],[21,7],[22,7],[22,8],[23,8],[24,8],[24,7],[25,7],[26,7],[27,7],[28,5],[27,6],[21,4],[22,4],[22,5],[23,6],[30,6],[30,7],[29,5],[29,6],[19,7],[20,7],[24,6],[22,6],[25,6],[24,5],[26,5],[27,5],[25,5],[26,4]]
+  },
+  "note": "Kuyruk 29: başlangıçlar sahne tasarımından."
+ },
+ "hide": {
+  "terrain": {".":0,"g":2},
+  "adjacentTo": {"r":0,"v":0,"k":0,"a":0,"x":0,"m":0},
+  "cover": {".":"sand","g":"leaves"},
+  "note": "Buzul: karda gömülerek; buz kayası (r, v), taş (k), ağaç (a) ve sandık/mangal (x) dibinde gizlenilir."
+ },
+ "variants": [
+  {
+   "id": "gunduz",
+   "name": "Gündüz",
+   "nameEn": "Day",
+   "image": "maps/buzul/buzul-kayalik-v2.webp",
+   "rules": [
+    {"id":"ice","terrain":"i","save":"DEX","dc":10,"onFail":"prone","endsMovement":true,"note":"Buz (i): girince DEX DC 10, başarısızsa Prone ve hareket biter (mevcut buz kuralı)."},
+    {"id":"iceSeal","surum":8,"content":0,"monster":"ice-mephit","count":2,"note":"Mühür: yıkılınca (ateş/ışık ya da saldırı) altında hazine ya da pusu (Game Master: içerik 0 hazine, 1 pusu)."},
+    {"id":"coldExposure","surum":12,"startRound":3,"interval":3,"dc":10,"note":"Dondurucu soğuk (SRD Extreme Cold, savaş ölçeği; varsayılan kapalı): 3. turdan başlayarak her 3 turda CON DC 10, başarısızsa 1 Exhaustion; soğuk direnci/bağışıklığı olan geçer."},
+    {"id":"avalanche","surum":12,"warnRounds":1,"autoRound":4,"dc":12,"damage":"2d6","dir":"S","hexes":[[18,7],[20,8],[21,8],[23,9],[25,8],[30,8],[31,8],[18,9],[20,10],[21,9],[23,10],[25,9],[26,10],[28,9],[31,9],[18,8],[19,8],[19,9],[21,7],[22,7],[22,8],[23,8],[24,8],[24,7],[25,7],[29,8],[29,9],[31,7],[32,7],[20,9],[19,10],[22,9],[21,10],[24,9],[25,10],[26,9],[27,10],[32,9],[31,10]],"note":"Çığ: 4. turda kendiliğinden uyarı (Game Master daha önce tetikleyebilir), bir tur sonra kuzeydoğu sırtının altındaki şeritte DEX DC 12, başarısızsa 2d6 ezilme + Prone ve bir altıgen güneye sürüklenme."}
+   ],
+   "effects": [
+    {"type":"iceGlint","intensity":0.6}
+   ]
+  },
+  {
+   "id": "gece",
+   "name": "Gece",
+   "nameEn": "Night",
+   "image": "maps/buzul/buzul-kayalik-gece-v2.webp",
+   "rules": [
+    {"id":"ice","terrain":"i","save":"DEX","dc":10,"onFail":"prone","endsMovement":true,"note":"Buz (i): girince DEX DC 10, başarısızsa Prone ve hareket biter (mevcut buz kuralı)."},
+    {"id":"night","lights":[],"lightRadiusFt":10,"passivePerceptionPenalty":5,"hideAdvantage":true,"note":"Gece: yalnızca ışık kaynaklarının çevresi aydınlık. Işıksız altıgende gizlenene karşı karanlık görüşü olmayan gözcünün pasif Algısı −5, Gizlen zarı avantajlı."},
+    {"id":"iceSeal","surum":8,"content":0,"monster":"ice-mephit","count":2},
+    {"id":"coldExposure","surum":12,"startRound":3,"interval":3,"dc":10,"note":"Dondurucu soğuk (SRD Extreme Cold, savaş ölçeği; varsayılan kapalı): 3. turdan başlayarak her 3 turda CON DC 10, başarısızsa 1 Exhaustion; soğuk direnci/bağışıklığı olan geçer."},
+    {"id":"avalanche","surum":12,"warnRounds":1,"autoRound":4,"dc":12,"damage":"2d6","dir":"S","hexes":[[18,7],[20,8],[21,8],[23,9],[25,8],[30,8],[31,8],[18,9],[20,10],[21,9],[23,10],[25,9],[26,10],[28,9],[31,9],[18,8],[19,8],[19,9],[21,7],[22,7],[22,8],[23,8],[24,8],[24,7],[25,7],[29,8],[29,9],[31,7],[32,7],[20,9],[19,10],[22,9],[21,10],[24,9],[25,10],[26,9],[27,10],[32,9],[31,10]],"note":"Çığ: 4. turda kendiliğinden uyarı (Game Master daha önce tetikleyebilir), bir tur sonra kuzeydoğu sırtının altındaki şeritte DEX DC 12, başarısızsa 2d6 ezilme + Prone ve bir altıgen güneye sürüklenme."}
+   ],
+   "effects": [
+    {"type":"iceGlint","intensity":0.4}
+   ]
+  }
+ ],
+ "heights": [
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-3,-3,-3,-3,-3],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-3,-3,-3,-3,-3],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-3,-3,-3,-3,-3],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-3,-3,-3],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-3,-3,-3],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-3,-3,-3],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-3,-3,-3,-3],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-3,-3,-3,-3],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-3,-3,-3],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-3,-3,-3],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-3,-3,-3],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-3,-3,-3],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-3,-3,-3],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-3,-3,-3],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-3,-3,-3,-3],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-3,-3,-3,-3],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-3,-3,-3,-3],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-3,-3,-3,-3]
+ ],
+ "objects": [
+  {"id":"muhur","kind":"iceSeal","at":[21,6]}
+ ],
+ "izgara": 2,
+ "kenar": {
+  "ft": 30,
+  "pay": {"29,0":87,"29,1":91,"31,3":75,"31,4":71,"31,5":63,"30,6":93,"30,7":39,"31,8":71,"31,9":49,"31,10":73,"31,11":61,"31,12":59,"31,13":49,"30,14":89,"30,15":63,"30,16":54,"29,17":33,"30,17":40}
+ }
+}
