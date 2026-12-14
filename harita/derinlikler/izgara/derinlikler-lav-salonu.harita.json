@@ -1,0 +1,101 @@
+{
+ "note": "npm run v2-derle üretir (elle düzenlenmez): kaynak aynı klasördeki ızgara ve v1 haritası.",
+ "id": "derinlikler-lav-salonu",
+ "bolge": "derinlikler",
+ "gorsel": "derinlikler/derinlikler-lav-salonu",
+ "name": "Lav Salonu",
+ "nameEn": "Lava Hall",
+ "environmentId": "volkan-lav",
+ "orientation": "flat-top",
+ "offset": "odd-q",
+ "size": {"cols":35,"rows":18},
+ "hexFeet": 3,
+ "tiles": [
+  "##############s~~~~~s##############",
+  "##############s~~~~~s##############",
+  "##############s~~~~~s##############",
+  "#####.tt......ppppppp.......ttt.###",
+  "#####.ttt.....ppppppp.......tttt###",
+  "#####.......c..~~~~~..c.......t.###",
+  "#####.......c..~~~~~..ctt........##",
+  "####...........t~t~t....t.........#",
+  "####..........ttttttt.............#",
+  "###...........t~t~t~t.............#",
+  "###........c...~~~~~..............#",
+  "###.......cctt.~~~~~.............##",
+  "###.......tttt.~~~~~..ctt........##",
+  "###.......t.t.ppppppp.ctt....t.t..#",
+  "###t..........ppppppp........ttt..#",
+  "###t...........~~~~~.........ttt..#",
+  "##############s~~~~~s##############",
+  "##############s~~~~~s##############"
+ ],
+ "startZones": {
+  "players": {"colRange":[25,34],"hexes":[[30,8],[31,8],[30,10],[31,9],[33,10],[31,11],[28,9],[26,10],[26,8],[29,8],[29,9],[31,7],[32,7],[30,9],[29,10],[32,9],[31,10],[32,10],[26,9],[27,10],[27,8],[27,9],[28,8],[30,7],[32,8],[28,10],[29,11],[27,11],[28,11],[33,11],[32,11],[34,10],[31,12],[25,10],[25,9],[25,11]]},
+  "enemies": {
+   "colRange": [4,15],
+   "hexes": [[6,5],[8,9],[5,14],[10,8],[10,11],[12,4],[12,14],[8,6],[8,12],[13,10],[15,8],[15,11],[4,14],[9,8],[9,9],[9,12],[10,12],[11,4],[11,5],[9,6],[14,7],[15,7],[14,10],[14,11],[8,8],[9,7],[8,7],[10,7],[9,13],[13,11],[10,6],[10,5],[10,4],[11,6],[12,5],[9,5],[8,5],[7,6],[7,5],[7,7],[6,6],[7,8],[7,9],[11,7],[11,8],[12,6],[8,4],[9,4],[6,7],[6,8],[12,7],[6,4]]
+  },
+  "note": "DERINLIKLER-BAGLA: parti girişin yanında, düşmanlar karşı tarafta (v2 görseli)."
+ },
+ "sefer": "derinlikler",
+ "hide": {
+  "terrain": {},
+  "adjacentTo": {"m":0,"x":0,"r":0,"v":0},
+  "note": "Sütun, kaya, dikit, sandık ve fıçı arkasında gizlenilir."
+ },
+ "objects": [
+  {"kind":"brazier","at":[28,7]},
+  {"kind":"brazier","at":[33,7]},
+  {"kind":"brazier","at":[30,11]},
+  {"kind":"brazier","at":[33,12]},
+  {"id":"lav-kapisi","kind":"door","at":[34,9],"state":"open","bayrak":"mora-oldu","kaplar":[[33,9]]}
+ ],
+ "goals": {
+  "mode": "any",
+  "list": [
+   {
+    "id": "lav",
+    "kind": "veya",
+    "options": [
+     [
+      {"id":"lav-yen","kind":"defeat"}
+     ],
+     [
+      {"id":"lav-bati","kind":"reach","who":"all","hexes":[[5,8],[4,10],[5,9],[6,8],[6,10],[5,10],[7,8],[7,9],[6,9],[7,10]]}
+     ]
+    ]
+   }
+  ]
+ },
+ "variants": [
+  {
+   "id": "varsayilan",
+   "tavanFt": 30,
+   "name": "Derinlikler",
+   "nameEn": "The Depths",
+   "image": "maps/derinlikler/derinlikler-lav-salonu-v2.webp",
+   "rules": [
+    {"id":"trap","hidden":true,"perceptionDc":13,"save":"DEX","dc":13,"damage":"2d6","damageType":"piercing","once":true},
+    {
+     "id": "lavaEdge",
+     "save": null,
+     "damage": "1d6",
+     "damageType": "fire",
+     "when": "startOfOwnTurn",
+     "requires": ["adjacentToLava"],
+     "note": "Lava bitişik altıgende tur başında 1d6 ateş (Volkan kuralı)."
+    },
+    {"id":"floorLink","surum":15,"to":"derinlikler-magara-karakol","toVariant":"varsayilan","at":[[34,8],[33,9],[34,9],[33,10]],"arrive":[[20,3],[21,4],[22,4],[23,4],[20,4],[21,5],[22,5],[23,5],[25,4],[20,5],[21,6],[22,6]],"bayrak":"mora-oldu","note":"DERINLIKLER-BAGLA: doğu rün kapısı Maden Ocağı'nın sol üst köşesine; yalnız Mora ölünce (`mora-oldu`)."}
+   ],
+   "effects": [
+    {"kind":"lav","intensity":0.8,"speed":1,"ember":40,"smoke":0.06},
+    {"type":"lavaGlow","intensity":0.6},
+    {"type":"sparks","intensity":0.5},
+    {"type":"heatHaze","intensity":0.4}
+   ]
+  }
+ ],
+ "dis": {"20,6;20,5;20,7;19,6;19,5;19,7":[[33,10],[33,9],[33,12],[31,9],[31,8],[31,11],[32,8],[33,8],[32,11],[33,11],[32,9],[31,10],[31,7],[32,7],[32,10]]},
+ "izgara": 2
+}

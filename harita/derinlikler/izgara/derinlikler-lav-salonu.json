@@ -4,7 +4,7 @@
   "en": "Lava Hall",
   "bolge": "derinlikler",
   "v1": "derinlikler-lav-salonu",
-  "durum": "taslak",
+  "durum": "onayli",
   "gorseller": [
     {"varyant": "varsayilan", "dosya": "derinlikler/derinlikler-lav-salonu.jpg", "boyut": [2624, 1600]}
   ],

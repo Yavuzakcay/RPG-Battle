@@ -5,6 +5,12 @@
  */
 import type { BattleEvent, BattleState, Combatant } from './types';
 
+/** Görev V2-HARITA-MEKANIK: durumun altıgen ölçeği (5 ft ve tek altıgen alan olarak yazılmaz). */
+export function olcekli(state: BattleState, o: { hexFeet: number; multiHex: boolean; multiHexMax?: 'H' }): BattleState {
+  const { hexFeet: _f, multiHex: _m, multiHexMax: _x, ...rest } = state;
+  return { ...rest, ...(o.hexFeet !== 5 ? { hexFeet: o.hexFeet } : {}), ...(o.multiHex ? { multiHex: true } : {}), ...(o.multiHex && o.multiHexMax ? { multiHexMax: o.multiHexMax } : {}) } as BattleState;
+}
+
 /** Reducer: kat değişimi (etkin harita, saklanan katlar, savaşçılar, sıra). */
 export function applyFloorChange(state: BattleState, e: Extract<BattleEvent, { type: 'floor_changed' }>): BattleState {
   const combatants: Record<string, Combatant> = { ...state.combatants };
@@ -29,6 +35,7 @@ export function applyFloorChange(state: BattleState, e: Extract<BattleEvent, { t
   const floors = { ...(state.floors ?? {}) };
   delete floors[e.to];
   floors[e.from] = e.prev;
-  return { ...state, map: e.map, environmentId: e.environmentId, floors, combatants, order, turnIndex: Math.max(0, order.indexOf(current ?? '')) };
+  const s = e.olcek ? olcekli(state, e.olcek) : state;
+  return { ...s, map: e.map, environmentId: e.environmentId, floors, combatants, order, turnIndex: Math.max(0, order.indexOf(current ?? '')) };
 }
 

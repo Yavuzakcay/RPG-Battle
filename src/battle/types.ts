@@ -2699,7 +2699,8 @@ export type BattleEvent =
   | { type: 'zone_created'; zone: SpellZone }
   /** Kuyruk 18 H4: kat değişimi (bkz. `floors.ts`). */
   | { type: 'floor_changed'; actorId: string; from: string; to: string; map: NonNullable<BattleState['map']>; prev: NonNullable<BattleState['map']>; environmentId: string;
-      moved: Array<{ id: string; pos: Offset | null }>; parked: Array<{ id: string; pos: Offset }>; restored: string[]; added: Combatant[]; hexesUsed: number }
+      moved: Array<{ id: string; pos: Offset | null }>; parked: Array<{ id: string; pos: Offset }>; restored: string[]; added: Combatant[]; hexesUsed: number;
+      /** Görev V2-HARITA-MEKANIK (145+): iki katın altıgen ölçeği farklıysa yeni katınki (5 ft ↔ 3 ft) ve çok altıgen ayarı. */ olcek?: { hexFeet: number; multiHex: boolean; multiHexMax?: 'H' } }
   | { type: 'zone_moved'; zoneId: string; hexes: Offset[]; /** Kuyruk 18b: yeni bitiş turu (seyrelme, dağılma). */ until?: number; /** Kuyruk 19 */ center?: Offset }
   | { type: 'zone_triggered'; zoneId: string; targetId: string; turn: string }
   /** Kuyruk 19: alanın verdiği hasar bütçeye yazılır (Guardian of Faith). */

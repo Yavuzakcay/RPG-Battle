@@ -4,11 +4,11 @@
   "en": "Lava Lake",
   "bolge": "volkan",
   "v1": "volkan",
-  "durum": "taslak",
+  "durum": "onayli",
   "gorseller": [
     {"varyant": "normal", "dosya": "volkan/volkan-boss.jpg", "boyut": [2528, 1696]}
   ],
-  "izgara": {"sutun": 25, "satir": 12, "kose": [[0, 130], [2528, 130], [2528, 1600], [0, 1600]], "duzlem": "zemin", "aci": 50, "seviyeKayma": [0, 0]},
+  "izgara": {"sutun": 35, "satir": 17, "kose": [[0, 130], [2528, 130], [2528, 1600], [0, 1600]], "duzlem": "zemin", "aci": 50, "seviyeKayma": [0, 0]},
   "engeller": [
     {"ad": "kaya-sol", "harf": "r", "poligon": [[190, 770], [370, 770], [370, 900], [190, 900]]},
     {"ad": "dikit-sol-1", "harf": "v", "poligon": [[500, 750], [620, 750], [620, 870], [500, 870]]},

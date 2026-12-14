@@ -20,6 +20,7 @@ import { rollD20, rollDie, rollTag, type Rng } from '../rules/dice';
 import { distance, sameHex, type Offset } from '../rules/hex';
 import { skillBonus } from '../rules/skills';
 import { fail, finish, isTargetable, type CommandResult } from './common';
+import { gap } from './body';
 import { ruleOf } from './maprules';
 import type { BattleEvent, BattleState, Combatant, Command, CommandContext } from './types';
 import { hiddenTo } from './k74Surum';
@@ -78,6 +79,9 @@ function loudSources(state: BattleState, cmd: Command): Offset[] {
   return [];
 }
 
+/** Yaratık `h` çapasındayken gövdesi ejderhanın gövdesine bitişik mi (v2 harita; gövdeler birden çok altıgen). */
+export const ejderhaYaninda = (state: BattleState, d: Combatant, c: Combatant, h: Offset): boolean => gap(state, { ...c, pos: h }, d) <= adjacentHexes(state);
+
 /**
  * Komuttan sonra ejderha uyandı mı: hasar, bitişik altıgene giriş, gürültü. Komutun olayları
  * uygulandıktan sonraki durumla karşılaştırılır; uyandıysa `dragon_woke` olayı.
@@ -91,14 +95,15 @@ export function dragonWakeAfter(before: BattleState, after: BattleState, events:
   if (w.onDamage && now.hp < d.hp) return { type: 'dragon_woke', actorId: d.id, reason: 'hasar aldı' };
   const at = d.pos;
   if (w.adjacent) {
-    const near = (h: Offset) => distance(h, at) === adjacentHexes(before);
+    const v2 = before.map?.izgara === 2;
+    const near = (h: Offset, c?: Combatant) => (v2 && c ? ejderhaYaninda(before, d, c, h) : distance(h, at) === adjacentHexes(before));
     for (const e of events) {
-      if (e.type === 'moved' && e.path.some(near)) return { type: 'dragon_woke', actorId: d.id, reason: 'yanına biri girdi', byId: e.actorId };
-      if (e.type === 'jumped' && near(e.to)) return { type: 'dragon_woke', actorId: d.id, reason: 'yanına biri atladı', byId: e.actorId };
+      if (e.type === 'moved' && e.path.some((h) => near(h, after.combatants[e.actorId]))) return { type: 'dragon_woke', actorId: d.id, reason: 'yanına biri girdi', byId: e.actorId };
+      if (e.type === 'jumped' && near(e.to, after.combatants[e.actorId])) return { type: 'dragon_woke', actorId: d.id, reason: 'yanına biri atladı', byId: e.actorId };
     }
     for (const c of Object.values(after.combatants)) {
       const was = before.combatants[c.id]?.pos;
-      if (c.id === d.id || !c.pos || !isTargetable(c) || !near(c.pos)) continue;
+      if (c.id === d.id || !c.pos || !isTargetable(c) || !near(c.pos, c)) continue;
       if (!was || !sameHex(was, c.pos)) return { type: 'dragon_woke', actorId: d.id, reason: 'yanına biri girdi', byId: c.id };
     }
   }

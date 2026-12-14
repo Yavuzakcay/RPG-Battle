@@ -74,7 +74,7 @@ import { standUpProblem } from './grapple';
 import { pushOutcome, shoveDc, shoveHex, sizeRank } from './forced';
 import { cunningOptions, hasTrait } from './classTraits';
 import { jumpTargets, lavaOver } from './jumprisk';
-import { sleepingDragon, turnKey, wakeRule, wakesDragon } from './dragon';
+import { ejderhaYaninda, sleepingDragon, turnKey, wakeRule, wakesDragon } from './dragon';
 import { currentActorId, isTargetable } from './common';
 import { canSee, hasDarkness, isRiskyHex, perceivedLevel, ruleOf, stuckInBog } from './maprules';
 import { danceLinked, isCombined } from './danceLights';
@@ -1332,7 +1332,7 @@ function dragonRisk(state: BattleState, actor: Combatant, h: Offset): number {
   const d = sleepingDragon(state);
   if (!d?.pos || d.id === actor.id || rousing(state, actor)) return 0;
   const dist = distance(h, d.pos);
-  if (adjacentFt(dist, state)) return 60;
+  if (state.map?.izgara === 2 ? ejderhaYaninda(state, d, actor, h) : adjacentFt(dist, state)) return 60;
   return actor.side === 'party' && hexToFt(dist, state) <= wakeRule(state).perceptionFt ? 25 : 0;
 }
 
@@ -1343,7 +1343,23 @@ function rousing(state: BattleState, actor: Combatant): boolean {
 
 /** Yapay zekâ düşmanı ejderhayı uyandıracak hiçbir şey yapmamalı mı (`never`, `gm`, ya da `chance` tutmadıysa). */
 function mustNotWake(state: BattleState, actor: Combatant): boolean {
-  return actor.side === 'enemies' && !actor.civilian && sleepingDragon(state) !== undefined && !rousing(state, actor);
+  // V2-HARITA-MEKANIK: v2 haritada ejderhanın gövdesi büyüktür, alan büyüsü kolay değer; parti de uyandırmaz.
+  return (actor.side === 'enemies' || state.map?.izgara === 2) && !actor.civilian && sleepingDragon(state) !== undefined && !rousing(state, actor);
+}
+
+/** Parti (v2 harita): ejderhayı uyandıran büyü yerine, o büyü listede yokmuş gibi seçilen hamle (en çok 4 büyü elenir). */
+function sessizHamle(state: BattleState, actor: Combatant, ilk: Command, end: Command): Command | null {
+  let cmd = ilk;
+  let me = actor;
+  for (let i = 0; i < 4 && cmd.type === 'cast_spell'; i++) {
+    const ad = cmd.spellName;
+    me = { ...me, spellNames: me.spellNames.filter((x) => x !== ad) };
+    const s = { ...state, combatants: { ...state.combatants, [me.id]: me } };
+    cmd = withMetamagic(s, me, decide(s, me, end), end);
+    const r = tryCmd(state, actor, cmd);
+    if (cmd.type === 'end_turn' || (r.ok && !wakesDragon(r.events))) return cmd;
+  }
+  return null;
 }
 
 /** Kuyruk K71c: `toFt` verilirse birleşik uçuş (o irtifaya, `move.toFt`). */
@@ -1952,7 +1968,7 @@ export function chooseCommand(state: BattleState): Command {
   // Ejderhayı uyandırmaması gereken düşman: komut yine de uyandırıyorsa (gürültülü saldırı gibi) yapmaz.
   if (cmd.type !== 'end_turn' && mustNotWake(state, actor)) {
     const r = tryCmd(state, actor, cmd);
-    if (r.ok && wakesDragon(r.events)) return end;
+    if (r.ok && wakesDragon(r.events)) return (actor.side === 'party' ? sessizHamle(state, actor, cmd, end) : null) ?? end;
   }
   return cmd;
 }

@@ -1,0 +1,99 @@
+{
+ "note": "npm run v2-derle üretir (elle düzenlenmez): kaynak aynı klasördeki ızgara ve v1 haritası.",
+ "id": "kanyon-koprusu",
+ "bolge": "volkan",
+ "gorsel": "volkan/volkan-kopru",
+ "name": "Kanyon Köprüsü",
+ "nameEn": "Canyon Bridge",
+ "environmentId": "volkan-lav",
+ "orientation": "flat-top",
+ "offset": "odd-q",
+ "size": {"cols":35,"rows":18},
+ "hexFeet": 3,
+ "tiles": [
+  "#################~~~~##############",
+  "###############~~~~~~##############",
+  "#############~~~~~~...#..xxx.######",
+  "###########~~~~~~~...m....x.....###",
+  "###########~~~~~~~.#..m........x.##",
+  "##########~~~~~~~##ppppp.......xx##",
+  "####.rrrr###~~~ppppppppp.m...xx.###",
+  "###r.rr.r.##~pppppppp####mm.....###",
+  "##rr......m.ppppppp#########.#.####",
+  "##r...........ppp###~##############",
+  "##............p####~~~#############",
+  "##............mmm##~~~~~###########",
+  "#lll..........mmm#~#~~~~~~#########",
+  "##lll...........rr..~~~~~~#########",
+  "###lll..........r..#~~~~~~~~#######",
+  "####l###...rrrr....#~~~~~~~~#######",
+  "#########..rrrr..#####~~~~~~~~#####",
+  "##########..rrr..#####~~~~~~~~~~###"
+ ],
+ "startZones": {
+  "players": {"colRange":[23,35],"hexes":[[26,4],[24,5],[25,5],[26,5],[27,5],[28,5],[29,5],[30,5],[25,6],[26,6],[27,6],[28,6],[29,6],[31,6],[28,7],[28,8],[27,7],[28,4],[27,4],[30,6],[29,7],[29,8],[30,7],[31,7],[26,3],[25,4],[24,4],[24,6],[25,7],[23,6],[30,4],[29,4],[31,5],[28,3]]},
+  "enemies": {
+   "colRange": [3,18],
+   "hexes": [[5,12],[6,10],[8,9],[10,10],[8,12],[10,13],[12,12],[13,12],[6,13],[9,15],[11,15],[14,14],[14,10],[16,8],[18,7],[15,9],[10,14],[11,14],[11,13],[9,14],[9,13],[8,13],[7,13],[6,12],[6,11],[7,12],[5,11],[5,13],[7,11],[7,10],[8,10],[8,11],[9,10],[9,11],[9,12],[10,12],[10,11],[11,12],[11,11],[12,11],[12,13],[13,13],[13,11],[14,11],[14,12],[7,14],[8,14],[10,15],[12,14]]
+  },
+  "note": "Kuyruk 18 V1: başlangıçlar sefer tasarımındaki konumlardan."
+ },
+ "sefer": "volkan",
+ "hide": {
+  "terrain": {},
+  "adjacentTo": {"m":0,"c":0,"x":0,"r":0},
+  "note": "Sütun, heykel, sandık ve kaya arkasında gizlenilir."
+ },
+ "seferKurallari": ["barutPatlama"],
+ "objects": [
+  {"kind":"powderKeg","at":[32,8]},
+  {"kind":"powderKeg","at":[26,13]},
+  {"kind":"oilBarrel","at":[28,6]}
+ ],
+ "goals": {
+  "mode": "any",
+  "list": [
+   {
+    "id": "kopru",
+    "kind": "veya",
+    "options": [
+     [
+      {"id":"kopru-yen","kind":"defeat"}
+     ],
+     [
+      {"id":"kopru-cikis","kind":"reach","who":"all","hexes":[[2,13],[3,13],[4,13],[3,14],[4,14],[5,14],[4,15],[5,15],[6,15],[5,16]]}
+     ]
+    ]
+   }
+  ]
+ },
+ "variants": [
+  {
+   "id": "varsayilan",
+   "dikey": {
+    "harfFt": {"s":20,"O":20}
+   },
+   "name": "Volkan Seferi",
+   "nameEn": "Volcano Expedition",
+   "image": "maps/volkan/volkan-kopru-v2.webp",
+   "rules": [
+    {
+     "id": "lavaEdge",
+     "save": null,
+     "damage": "1d6",
+     "damageType": "fire",
+     "when": "startOfOwnTurn",
+     "requires": ["adjacentToLava"],
+     "note": "Lava bitişik altıgende tur başında 1d6 ateş (Volkan kuralı)."
+    },
+    {"id":"climb","heightDiffCost":2,"note":"Bir seviye yukarı çıkmak 2 altıgenlik hareket harcar (merdivenler basamak: ek maliyet yok)."}
+   ],
+   "effects": [
+    {"kind":"lav","intensity":0.8,"speed":1,"ember":40,"smoke":0.06},
+    {"type":"lavaGlow","intensity":0.6},
+    {"type":"sparks","intensity":0.5}
+   ]
+  }
+ ],
+ "izgara": 2
+}

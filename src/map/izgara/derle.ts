@@ -9,7 +9,7 @@ import { footprint } from '../../rules/footprint';
 import { neighbors } from '../../rules/hex';
 import { disAnahtar, type RawMap } from '../maps';
 import { isSafeStart, terrainOf } from '../terrain';
-import { donusturucu, koordinatlariTopla, type KoordinatKaydi } from './koordinat';
+import { inisKaydi, donusturucu, koordinatlariTopla, type KoordinatKaydi } from './koordinat';
 import type { IzgaraModeli } from './model';
 
 const KAPILAR = new Set(['door', 'gate']);
@@ -79,7 +79,7 @@ export function derleHarita(model: IzgaraModeli, raw: RawMap, hedefOf: (id: stri
     if (k.hedef) {
       const t = hedefOf(k.hedef);
       if (!t?.model) { notlar.push(`${k.yol}: hedef harita "${k.hedef}" v1, koordinat aynı kaldı`); continue; }
-      yaz(h, k.yol, donusturucu(t.model, { ...boyutOf(t.raw), tiles: t.raw.tiles }).tasi(k).v2);
+      yaz(h, k.yol, donusturucu(t.model, { ...boyutOf(t.raw), tiles: t.raw.tiles }).tasi(inisKaydi(k, raw.id)).v2);
       continue;
     }
     const t = d.tasi(k);

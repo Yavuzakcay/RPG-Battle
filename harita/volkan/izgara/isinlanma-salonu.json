@@ -4,7 +4,7 @@
   "en": "Portal Hall",
   "bolge": "volkan",
   "v1": "isinlanma-salonu",
-  "durum": "taslak",
+  "durum": "onayli",
   "gorseller": [
     {"varyant": "varsayilan", "dosya": "volkan/volkan-portal-salonu.jpg", "boyut": [2528, 1696]}
   ],

@@ -8,10 +8,13 @@ import seferler from '../../../data/seferler.json';
 import seruven from '../../../data/seruven.json';
 import senaryolar from '../../../data/sim-senaryolar.json';
 import yerlesim from '../../../data/yerlesim.json';
-import { hariciKoordinatlar, type KoordinatKaydi } from './koordinat';
+import { RAW_MAPS } from '../maps';
+import { hariciKoordinatlar, inisKaydi, koordinatlariTopla, type KoordinatKaydi } from './koordinat';
 
 const veri = {
   yerlesim, seruven, seferler, hapishane, efekt: {},
   senaryoHarita: new Map((senaryolar as unknown as { scenarios: { id: string; map?: { mapId: string } }[] }).scenarios.flatMap((s) => (s.map ? [[s.id, s.map.mapId] as const] : []))),
 };
-export const hariciOf = (id: string): KoordinatKaydi[] => hariciKoordinatlar(id, veri).map((x) => x.kayit);
+/** Öbür haritaların bu haritaya açılan kat bağları (`floorLink` `arrive`/`enemyAt`): v2'si olmayan kattan inişte `dis` okunur. */
+const katlar = (id: string): KoordinatKaydi[] => RAW_MAPS.flatMap((m) => koordinatlariTopla(m).kayitlar.filter((k) => k.hedef === id).map((k) => inisKaydi(k, m.id)));
+export const hariciOf = (id: string): KoordinatKaydi[] => [...hariciKoordinatlar(id, veri).map((x) => x.kayit), ...katlar(id)];

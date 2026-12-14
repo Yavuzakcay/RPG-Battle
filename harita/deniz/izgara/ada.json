@@ -4,7 +4,7 @@
   "en": "Island",
   "bolge": "deniz",
   "v1": "ada",
-  "durum": "taslak",
+  "durum": "onayli",
   "gorseller": [
     {"varyant": "gunes", "dosya": "deniz/deniz-ada.jpg", "boyut": [2480, 1664]},
     {"varyant": "gece", "dosya": "deniz/deniz-ada-gece.jpg", "boyut": [2480, 1664]}

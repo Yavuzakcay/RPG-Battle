@@ -4,7 +4,7 @@
   "en": "Deck",
   "bolge": "deniz",
   "v1": "gemi",
-  "durum": "taslak",
+  "durum": "onayli",
   "gorseller": [
     {"varyant": "gunes", "dosya": "deniz/deniz-gemi.jpg", "boyut": [2480, 1664]}
   ],

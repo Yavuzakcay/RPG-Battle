@@ -1,0 +1,149 @@
+{
+ "note": "npm run v2-derle üretir (elle düzenlenmez): kaynak aynı klasördeki ızgara ve v1 haritası.",
+ "id": "volkan",
+ "bolge": "volkan",
+ "gorsel": "volkan/volkan-boss",
+ "name": "Lav Adaları",
+ "nameEn": "Lava Isles",
+ "environmentId": "volkan-lav",
+ "orientation": "flat-top",
+ "offset": "odd-q",
+ "size": {"cols":35,"rows":17},
+ "hexFeet": 3,
+ "tiles": [
+  "~~~~~~~~~~~~~~~~~~~.~~~~~~~~~~~~~~~",
+  "~~~~~~~~~.~..~~~~~~~.~~...~~~~~~~~~",
+  "~~~~~~~~~~...~~~~.~~~~~...~~~~~~~~~",
+  "~~~~~~~~~~~~~~.~~~~..~~~.~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~.~.~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~.........~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~..........~~~~~~~~~~~~",
+  "~~~r~.~v~~~~............~~~v~v~v~~~",
+  "~~rrr.....~~............~~v.v.vk~~~",
+  "~~........~~~..........~~......kk~~",
+  "~~........~~~..........~~......vv~~",
+  "~~.vv..v.~~~~~.........~~....r.vv~~",
+  "~~.~v~.~~~~~~~~~~~~~~~~~~~..rr.vv~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~.~...~~~~",
+  "~~~~~~~~~.~.~~~~~~~~~~~.~.~~~~~~~~~",
+  "~~~~~~~~.....~~~...~~~...~~~~~~~~~~",
+  "~~~~~~~~.~.~~~~~~~~~~~.~~~~~~~~~~~~"
+ ],
+ "startZones": {
+  "players": {"colRange":[1,10],"hexes":[[6,8],[6,9],[7,9],[8,9],[10,9],[3,10],[4,10],[5,10],[6,10],[7,10],[8,10],[9,10],[10,10],[3,11],[4,11],[5,11],[6,11],[7,11],[8,11],[9,11],[10,11],[9,9],[7,12],[9,12],[3,12],[6,12],[7,13],[3,13]]},
+  "enemies": {"colRange":[26,35],"hexes":[[28,9],[30,9],[27,10],[28,10],[29,10],[30,10],[31,10],[26,11],[27,11],[28,11],[29,11],[30,11],[31,11],[26,12],[27,12],[28,12],[29,12],[27,13],[28,13],[26,10],[32,10],[32,9],[31,12],[27,14],[33,10],[29,14],[31,13],[30,14],[31,14]]},
+  "note": "Oyuncular sol adada, düşmanlar sağ adada (10'ar altıgen). Üç büyük ada arasında 2 sütun lav; adacıklar 1–2 altıgen."
+ },
+ "hide": {"note":"Lav adalarında gizlenme yeri yok."},
+ "variants": [
+  {
+   "id": "normal",
+   "name": "Volkan",
+   "image": "maps/volkan/volkan-boss-v2.webp",
+   "rules": [
+    {
+     "id": "lavaEdge",
+     "save": null,
+     "damage": "1d6",
+     "damageType": "fire",
+     "when": "startOfOwnTurn",
+     "requires": ["adjacentToLava"]
+    },
+    {"id":"eruption","optional":true,"trigger":"gm","everyRounds":3,"radiusFt":5,"save":"DEX","dc":13,"damage":"4d6","damageType":"fire","halfOnSave":true},
+    {"id":"lavaRise","optional":true,"trigger":"gm","startRound":4,"everyRounds":2,"warnRoundsBefore":1,"effect":"edgeRingOfLandBecomesLava"},
+    {
+     "id": "lavJump",
+     "over": ["~"],
+     "check": {"skill":"athletics","dcBase":10,"dcPer5Ft":2},
+     "natural20": "safe",
+     "natural1": "fall",
+     "onFail": {"damage":"2d6","damageType":"fire","condition":"Burning"},
+     "fall": "deadly",
+     "burning": {"damage":"1d6","damageType":"fire","save":"DEX","dc":10},
+     "note": "Ada atlaması (veri): lav üstünden herhangi bir adanın herhangi bir boş altıgenine, mesafe sınırı yok; hareketin yerine geçer (bu tur yürünmemiş olmalı, tüm hareketi harcar). Hedef adada düşman olabilir (foeIsland: allow; \"reject\" ise reddedilir); dolu hedef altıgen reddedilir. d20 + Athletics, DC = dcBase + dcPerExtraHex × (lav altıgeni − 1), üst sınır yok; uçan zarsız. Doğal 20 güvenli, doğal 1 lava düşer, başarısızsa hedefe iner ama yanar (2d6 ateş + Burning). Burning: tur başında 1d6 ateş, DEX DC 10 ile söner.",
+     "foeIsland": "allow"
+    }
+   ],
+   "effects": [
+    {"kind":"lav","intensity":0.8,"speed":1,"ember":40,"smoke":0.06},
+    {"type":"lavaGlow","intensity":0.7},
+    {"type":"sparks","intensity":0.6},
+    {"type":"heatHaze","intensity":0.4}
+   ]
+  },
+  {
+   "id": "uyuyan-ejderha",
+   "name": "Uyuyan ejderha",
+   "image": "maps/volkan/volkan-boss-v2.webp",
+   "rules": [
+    {
+     "id": "lavaEdge",
+     "save": null,
+     "damage": "1d6",
+     "damageType": "fire",
+     "when": "startOfOwnTurn",
+     "requires": ["adjacentToLava"]
+    },
+    {"id":"eruption","optional":true,"trigger":"gm","everyRounds":3,"radiusFt":5,"save":"DEX","dc":13,"damage":"4d6","damageType":"fire","halfOnSave":true},
+    {"id":"lavaRise","optional":true,"trigger":"gm","startRound":4,"everyRounds":2,"warnRoundsBefore":1,"effect":"edgeRingOfLandBecomesLava"},
+    {
+     "id": "lavJump",
+     "over": ["~"],
+     "check": {"skill":"athletics","dcBase":10,"dcPer5Ft":2},
+     "natural20": "safe",
+     "natural1": "fall",
+     "onFail": {"damage":"2d6","damageType":"fire","condition":"Burning"},
+     "fall": "deadly",
+     "burning": {"damage":"1d6","damageType":"fire","save":"DEX","dc":10},
+     "note": "Ada atlaması (veri): lav üstünden herhangi bir adanın herhangi bir boş altıgenine, mesafe sınırı yok; hareketin yerine geçer (bu tur yürünmemiş olmalı, tüm hareketi harcar). Hedef adada düşman olabilir (foeIsland: allow; \"reject\" ise reddedilir); dolu hedef altıgen reddedilir. d20 + Athletics, DC = dcBase + dcPerExtraHex × (lav altıgeni − 1), üst sınır yok; uçan zarsız. Doğal 20 güvenli, doğal 1 lava düşer, başarısızsa hedefe iner ama yanar (2d6 ateş + Burning). Burning: tur başında 1d6 ateş, DEX DC 10 ile söner.",
+     "foeIsland": "allow"
+    },
+    {
+     "id": "sleepingDragon",
+     "dragon": "young-red-dragon",
+     "dragons": ["young-red-dragon","adult-red-dragon","ancient-red-dragon","red-dragon-wyrmling"],
+     "at": [18,8],
+     "wake": {
+      "onDamage": true,
+      "adjacent": true,
+      "loudFt": 25,
+      "loud": {"damageTypes":["thunder"],"names":["Thunderwave","Shatter","Thunderclap","Thunder Step"],"words":["roar","screech","shriek","howl","thunder"]},
+      "perceptionFt": 25,
+      "perceptionDc": 12
+     },
+     "dragonWake": "never",
+     "chancePct": 2,
+     "note": "Orta adanın kraterinde (H, sütun 8 satır 3) uyuyan kırmızı ejderha. Uykuda turunu atlar, hareket etmez, ona yakın dövüş saldırıları avantajlı. Uyanır: herhangi bir hasar; 25 ft içinde gürültülü büyü/yetenek (gök gürültüsü vb.); bitişik altıgene bir yaratık girerse; her tur sonunda 25 ft içindeki gizlenmemiş her karakter için Algı (d20 + Perception ≥ 12). Uyanık düşmanlar yenilince parti kazanır (ejderha uyurken sıvışılır). dragonWake (yalnızca yapay zekâ düşmanları): never / chance (chancePct) / gm."
+    },
+    {"id":"lairEruption","surum":11,"dc":15,"damage":"3d6","damageType":"fire","count":2,"note":"Kuyruk 33 M2: in olayı (inisiyatif 20 = tur başı). Ejderha uyanık ve ayaktayken her tur başında yerdeki parti üyelerinden en çok `count` tanesinin altıgeninde lav püskürür: DEX save, ateş hasarı (yarı), altıgen bir tur alev yüzeyi. Game Master anahtarı."}
+   ],
+   "effects": [
+    {"kind":"lav","intensity":0.8,"speed":1,"ember":40,"smoke":0.06},
+    {"type":"lavaGlow","intensity":0.7},
+    {"type":"sparks","intensity":0.6},
+    {"type":"heatHaze","intensity":0.4}
+   ]
+  }
+ ],
+ "dis": {"1,3;1,4;1,5;2,2;2,3;2,4;2,5;3,3;3,4;3,5":[[6,8],[6,9],[7,9],[8,9],[10,9],[3,10],[4,10],[5,10],[6,10],[7,10],[8,10],[9,10],[10,10],[3,11],[4,11],[5,11],[6,11],[7,11],[8,11],[9,11],[10,11]],"15,3;15,4;15,5":[[30,9],[30,10],[31,10],[30,11],[31,11],[31,12]]},
+ "izgara": 2,
+ "heights": [
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,1,0,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+ ]
+}
