@@ -5,7 +5,7 @@
   "bolge": "yerlesim",
   "v1": "kale-ic-avlu",
   "v1Hiza": { "sutun": [[1, 1], [11, 18], [21, 35]], "satir": [[3, 1], [8, 11], [11, 17]] },
-  "durum": "taslak",
+  "durum": "onayli",
   "gorseller": [
     { "varyant": "gunduz", "dosya": "yerlesim/kale-avlu.jpg", "boyut": [2480, 1664] }
   ],

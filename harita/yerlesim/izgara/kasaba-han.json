@@ -5,7 +5,7 @@
   "bolge": "yerlesim",
   "v1": "kasaba-han",
   "v1Hiza": { "sutun": [[1, 1], [10, 17], [14, 23], [21, 35]], "satir": [[1, 1], [5, 8], [10, 15], [11, 17]] },
-  "durum": "taslak",
+  "durum": "onayli",
   "gorseller": [
     { "varyant": "gunduz", "dosya": "yerlesim/kasaba-han.jpg", "boyut": [2480, 1664] },
     { "varyant": "gece", "dosya": "yerlesim/kasaba-han-gece.jpg", "boyut": [2480, 1664] }

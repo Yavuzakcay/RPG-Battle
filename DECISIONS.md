@@ -82,6 +82,10 @@ Köprüsü, düz haritalar, en son eğik yerleşimler.
 - Kat geçişi iki ölçek arasında (`floor_changed.olcek`): v2 katı 3 ft ve gövdeli, v2 görseli olmayan Mezar Labirenti 5 ft ve tek altıgen.
   İniş, görselde geldiği haritaya dönen çıkışın önünde (`koordinat.ts` `inisKaydi`); test `src/battle/katGecisV2.test.ts`.
 - Lav Gölü ızgarası 25×12 yerine 35×17 (Ada gibi bilerek büyük): sol adaya 4–6 kişilik parti sığsın.
+- Eğik (perspektifli) görsel düzleştirilir (`scripts/lib/v2-gorsel.ts` `duzlestir`): her piksel, altıgeninin seviyesi ve rampası dahil görseldeki
+  yerinden alınır; savaş ekranı düz çizer, altıgenler zemine oturur, ayakta duran nesneler biraz uzar. Beş yerleşim böyle açıldı.
+- Kendi gece görseli olmayan yerleşimde (Kale Avlusu, Kale Önü) gündüz görseli karartılır.
+- Yerleşim/Serüven giriş listelerinden yürüyerek ulaşılamayan altıgenler (hendek, surun dışı) düşer (`derle.ts`).
 - Lav animasyonu: v2 görselinin kendi maskesi (`npm run lav-maske` artık `izgara/*.harita.json` görsellerini de üretir).
 - Uyuyan ejderha, **yalnız v2 haritada** (`map.izgara: 2`; yalnız 145+ yeni savaşta yazılır, eski kayıt/replay ve v1 savaş aynı):
   - motor (`dragon.ts` `ejderhaYaninda`): "bitişiğine giren uyandırır" çapadan değil gövdeden gövdeye ölçülür (kural metni aynı);
@@ -106,6 +110,7 @@ diye duruyordu, v2'de kimse uçuruma itilemezdi.
 Tapınağı. Orman: Dere Kenarı, Orman yolu, Mielikki Gölü, Heykel Mağarası, Oduncu Kampı, Ork Kampı, Kemik Açıklığı. Bataklık: dördü de.
 Çöl: klasik Çöl, Gemi Enkazı, Kanyon Nehri, Sütun Harabesi, Vaha, Yeraltı Nehri. Derinlikler: Lav
 Salonu, Maden Ocağı, Mantar Mağarası. Volkan: Portal Salonu, Kanyon Köprüsü, Lav Tapınağı, Volkanik Demirhane, Lav Gölü. Deniz: Ada, Gemi.
+Yerleşim: Saray Avlusu, Kale Avlusu, Kale Önü, Demirci ve Tapınak, Kasaba Hanı. Toplam 40.
 Kısa ölçüm (`npm run sim:v2`, 3–4 tohum, yalnız takılma/hata denetimi): hiçbir savaş sınıra takılmadı, reddedilen YZ komutu yok.
 
 **Sorular (iş beklemiyor; yanındaki varsayılanla ilerleniyor)**
@@ -115,6 +120,12 @@ Kısa ölçüm (`npm run sim:v2`, 3–4 tohum, yalnız takılma/hata denetimi): 
 4. Ork Kampı'nda çadırların arkasındaki dar şerit (zeminin %11'i) Medium'a kapalı. Varsayılan: görseldeki gibi kalır.
 5. Uyuyan ejderhada v2 partisi v1'den kolay kazanıyor (yapay zekâ artık uyandırmıyor). Varsayılan: kalır; aynı özen v1'e de istenirse yeni
    kural sürümü gerekir.
+6. Taht Salonu'nun v2 görseli izometrik: düzleştirilince sütunlar yere devrilmiş görünüyor. Varsayılan: eski görselinde (5 ft) kalır; seçenekler
+   tam üstten çizilmiş yeni görsel ya da savaş ekranına perspektif çizim (tahmin 10–15 saat).
+7. Kale Önü'nün gece görselinde köprü kalkık ve hendek başka yerde. Varsayılan: gece de köprü inik (karartılmış gündüz); kalkık köprülü görsel
+   gece kapısı mekaniğine (KALE-GECE-KAPISI) bağlanınca kullanılır.
+8. Mağara Karakolu ve Mantar Mağarası'nda dar kenar sık: savaş başına ≈7–8 zar, ≈2 düşme (30 tohum, DENGE.md). Parti yine %100 kazanıyor.
+   Varsayılan: böyle kalır; seçenekler bu iki haritada patikayı genişletmek ya da DC'yi düşürmek.
 
 ## BECERI-SRD: beceri denetimi, tırmanmada Athletics ve beceri düzeltmeleri (2026-12-13; kural sürümü 144, kayıt sürümü 40 aynı)
 
