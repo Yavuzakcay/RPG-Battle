@@ -348,6 +348,11 @@ input[type='number'] { width: 90px; }
 .token.rage-still .rage-flames .rf { animation: none; }
 @keyframes rage-flame { from { transform: scale(1, .82); opacity: .95; } to { transform: scale(.86, 1.12); opacity: .75; } }
 @media (prefers-reduced-motion: reduce) { .token.st-rage .token-filter, .rage-flames .rf { animation: none; } }
+/* DUSMUS-GOSTER: uçurumun dibindeki jeton soluk; altında derinlik rozeti. */
+.token.dipte .fig { opacity: 0.75; }
+.dip-badge { pointer-events: none; }
+.dip-badge rect { fill: rgba(12, 16, 24, 0.88); stroke: #ffb35c; stroke-width: 1.5; }
+.dip-badge text { fill: #ffd9a8; font: 700 15px sans-serif; text-anchor: middle; }
 .token.burrowed .token-filter { opacity: 0.35; filter: grayscale(0.6) sepia(0.4); }
 .token.submerged .token-filter { opacity: 0.6; filter: hue-rotate(160deg) saturate(0.7); }
 .air-shadow { fill: rgba(0, 0, 0, 0.38); }

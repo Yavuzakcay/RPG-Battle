@@ -2,6 +2,22 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## JETON-SIGDIRMA ve DUSMUS-GOSTER: kırpılmayan jetonlar, uçurum dibindeki yaratık (2026-12-14; yalnız görünüm, kural ve kayıt sürümü aynı)
+
+- **Neden kırpılıyordu:** `public/boss/` jetonlarının çoğu kare değil; savaş jetonu (`TokenFigure`) görseli kare kutuya `slice` ile
+  çiziyor, uzun kenarın iki ucu gidiyordu. Dosyaların kesimi sağlam, resimlere dokunulmadı.
+- **Karar:** kare olmayan her jeton (70 düşman: 25 füzyon + 45 öbür; + verideki 47 yoldaş, durum, faz ve Dungeondex görseli)
+  `data/jeton-figur.json` tablosunda: alfa sınırı (`kutu`) ve figürün en/boy oranı; üretici `python -X utf8 scripts/jeton-figur.py`
+  (`--denetle`). Yeni kare olmayan `boss/` görseli eklenince yeniden çalıştırılır (füzyonları test denetler).
+- **Ölçek:** figür orantılı, saydam kenar dışarıda, ayak çizgisi ortak (0,969). En × boy = jeton kutusu², yani kare jetonla aynı alan;
+  üst sınır en 1,25, boy 1,15 (çok geniş figür bu yüzden alanca küçülür). Uzun kenar hiçbir zaman jeton kutusundan kısa değil.
+- **Değişmeyen:** `tokenScale`, `okunabilirlik` değerleri ve alt sınırlar, v2 ayak izi (gövde altıgenleri), tıklama alanı, çizim
+  sırası, rozet yeri; kare görseller ve eski `bossFigur` listesi (Hex, Tarvok, Mora, Delta hattı).
+- **Düşmüş yaratık:** çapası uçurum (`u`) altıgeninde olan, uçmayan, tutunmayan yaratık (`src/ui/ucurumDibi.ts`) soluk (%75) ve HP
+  çubuğunun altında "−30 ft" rozetli (derinlik harita `kenar.ft`, yoksa 30). Earthquake yarığının kendi ↓ rozeti aynı.
+- **Kanıt:** `docs/jeton-sigdirma/` (önce/sonra), kontrol sayfası `/onizleme-jeton.html`; testler `src/ui/jetonSigdir.test.ts`,
+  `src/ui/ucurumDibi.test.ts`.
+
 ## MC6-JETON-ORTAM: `mc6Jeton.test.ts` jeton özeti altını yerine ortamdan bağımsız denetim (2026-12-13; kural ve kayıt sürümü aynı)
 
 - **Neden kırmızıydı:** ne jeton/veri değişikliği ne kod hatası; altın ortama bağlıydı. Özet `ce62beb5` (MC6, 11-26, bulut)
