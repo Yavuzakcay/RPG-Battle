@@ -1,0 +1,102 @@
+{
+ "note": "npm run v2-derle üretir (elle düzenlenmez): kaynak aynı klasördeki ızgara ve v1 haritası.",
+ "id": "isinlanma-salonu",
+ "bolge": "volkan",
+ "gorsel": "volkan/volkan-portal-salonu",
+ "name": "Portal Salonu",
+ "nameEn": "Portal Hall",
+ "environmentId": "volkan-lav",
+ "orientation": "flat-top",
+ "offset": "odd-q",
+ "size": {"cols":35,"rows":18},
+ "hexFeet": 3,
+ "tiles": [
+  "###################################",
+  "###################################",
+  "################lll################",
+  "#########.#m#.#.lll.#.#m#m#.#######",
+  "###~~~~~..mmm..........mmm..~~#####",
+  "####~~~~.......ppppp........~~#####",
+  "####~~~l......ppppppp......l~~~####",
+  "####~~~ll.....ppppppp.....ll~~~~###",
+  "#####~~.l.....ppppppp.......~~~~###",
+  "####~~...xx....ppppp.....x...~~~###",
+  "###~~~...xxx............xxx..~~~###",
+  "###~~~.c..x.............x..cc~~~###",
+  "##~~~~.~.~.~.~.l.l.l.~.~.~.~c~~~~##",
+  "##~~~~~~~~~~~~~lllll~~~~~~~~~~~~~##",
+  "##~~~~~~~~~~~~~lllll~~~~~~~~~~~~~##",
+  "##~~~~~~~~~~~~~ppppp~~~~~~~~~~~~~##",
+  "##~#~#~#~#~####ppppp####~#~#~#~#~##",
+  "###############ppppp###############"
+ ],
+ "startZones": {
+  "players": {"colRange":[14,22],"hexes":[[16,13],[18,13],[20,13],[16,14],[17,14],[18,14],[19,14],[20,14],[16,15],[17,15],[18,15],[19,15],[20,15],[16,16],[17,16],[18,16],[19,16],[20,16],[16,17],[17,17],[18,17],[19,17],[20,17],[16,18],[17,18],[18,18],[19,18],[20,18],[17,13],[19,13],[18,12],[16,12],[17,12],[15,13],[20,12],[19,12],[18,11],[21,13]]},
+  "enemies": {
+   "colRange": [9,28],
+   "hexes": [[10,4],[14,4],[17,3],[19,3],[22,4],[28,4],[10,5],[14,5],[15,5],[21,5],[23,5],[22,5],[11,6],[13,7],[15,6],[21,6],[23,7],[25,6],[16,8],[20,8],[13,6],[23,6],[12,6],[14,6],[22,6],[24,6],[17,8],[17,9],[19,8],[19,9],[18,8],[18,7],[18,9],[9,5],[18,3],[17,4],[19,4],[18,4],[9,6],[10,6],[11,7],[12,7],[16,5],[16,4],[17,5],[20,4],[20,5]]
+  },
+  "note": "Kuyruk 18 V1: başlangıçlar sefer tasarımındaki konumlardan."
+ },
+ "sefer": "volkan",
+ "hide": {
+  "terrain": {},
+  "adjacentTo": {"m":0,"c":0,"x":0,"r":0},
+  "note": "Sütun, heykel, sandık ve kaya arkasında gizlenilir."
+ },
+ "seferKurallari": ["barutPatlama"],
+ "objects": [
+  {"id":"malzeme1","kind":"chest","at":[10,11]},
+  {"id":"malzeme2","kind":"chest","at":[12,11]},
+  {"id":"malzeme3","kind":"chest","at":[25,12]},
+  {"kind":"powderKeg","at":[30,8]}
+ ],
+ "goals": {
+  "mode": "any",
+  "list": [
+   {
+    "id": "salon",
+    "kind": "veya",
+    "options": [
+     [
+      {"id":"salon-yen","kind":"defeat"}
+     ],
+     [
+      {"id":"malzeme1","kind":"retrieve","objectId":"malzeme1","hexes":[[18,7],[19,7],[19,8]]},
+      {"id":"malzeme2","kind":"retrieve","objectId":"malzeme2","hexes":[[18,7],[19,7],[19,8]]},
+      {"id":"malzeme3","kind":"retrieve","objectId":"malzeme3","hexes":[[18,7],[19,7],[19,8]]}
+     ]
+    ]
+   }
+  ]
+ },
+ "variants": [
+  {
+   "id": "varsayilan",
+   "dikey": {
+    "harfFt": {"s":20,"O":20}
+   },
+   "name": "Volkan Seferi",
+   "nameEn": "Volcano Expedition",
+   "image": "maps/volkan/volkan-portal-salonu-v2.webp",
+   "rules": [
+    {
+     "id": "lavaEdge",
+     "save": null,
+     "damage": "1d6",
+     "damageType": "fire",
+     "when": "startOfOwnTurn",
+     "requires": ["adjacentToLava"],
+     "note": "Lava bitişik altıgende tur başında 1d6 ateş (Volkan kuralı)."
+    },
+    {"id":"climb","heightDiffCost":2,"note":"Bir seviye yukarı çıkmak 2 altıgenlik hareket harcar (merdivenler basamak: ek maliyet yok)."}
+   ],
+   "effects": [
+    {"kind":"lav","intensity":0.8,"speed":1,"ember":40,"smoke":0.06},
+    {"type":"lavaGlow","intensity":0.6},
+    {"type":"sparks","intensity":0.5}
+   ]
+  }
+ ],
+ "izgara": 2
+}

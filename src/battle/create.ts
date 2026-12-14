@@ -929,9 +929,9 @@ export function civilianCombatant(index: number, stats: { hp: number; ac: number
  */
 /** Kuyruk 43: Gargantuan'ın 19 altıgeni yalnızca orta/geniş haritada (en az 21×11; V2-HARITA B3: fiziksel sınır, 3 ft'te 35×18). */
 /** Görev V2-HARITA B2: çok altıgen varsayılan açık mı (`data/ayak-izi.json` `cokAltigenVarsayilan`; 5 ft haritada hayır). */
-const multiHexDefault = (hexFeet: number | undefined): boolean => hexFeet !== undefined && (ayakIzi.cokAltigenVarsayilan as number[]).includes(hexFeet);
+export const multiHexDefault = (hexFeet: number | undefined): boolean => hexFeet !== undefined && (ayakIzi.cokAltigenVarsayilan as number[]).includes(hexFeet);
 
-function multiHexWide(map: { tiles?: string[] }, hexFeet: number | undefined): boolean {
+export function multiHexWide(map: { tiles?: string[] }, hexFeet: number | undefined): boolean {
   return gargantuanFits({ cols: map.tiles?.[0]?.length ?? 0, rows: map.tiles?.length ?? 0 }, { hexFeet });
 }
 

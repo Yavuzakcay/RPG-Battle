@@ -64,7 +64,10 @@ function mapJobs(): Job[] {
   for (const bolge of fs.readdirSync(path.join(ROOT, 'harita'))) {
     const dir = path.join(ROOT, 'harita', bolge);
     if (bolge === 'belgeler' || bolge === '_ortak' || !fs.statSync(dir).isDirectory()) continue;
-    for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.json'))) {
+    // v2 haritalar (`izgara/<kimlik>.harita.json`): kimlik aynı, görsel `<ad>-v2.webp`.
+    const izgara = path.join(dir, 'izgara');
+    const v2 = fs.existsSync(izgara) ? fs.readdirSync(izgara).filter((x) => x.endsWith('.harita.json')).map((x) => `izgara/${x}`) : [];
+    for (const f of [...fs.readdirSync(dir).filter((x) => x.endsWith('.json')), ...v2]) {
       const raw = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')) as { id?: string; variants?: Array<{ image?: string }> };
       if (!raw.id || !ids.includes(raw.id)) continue;
       const images = [...new Set((raw.variants ?? []).map((v) => v.image).filter((x): x is string => !!x))];

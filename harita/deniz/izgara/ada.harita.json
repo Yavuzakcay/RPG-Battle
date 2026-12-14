@@ -1,0 +1,102 @@
+{
+ "note": "npm run v2-derle üretir (elle düzenlenmez): kaynak aynı klasördeki ızgara ve v1 haritası.",
+ "id": "ada",
+ "bolge": "deniz",
+ "gorsel": "deniz/deniz-ada",
+ "name": "Ada",
+ "environmentId": "d-z-zemin",
+ "orientation": "flat-top",
+ "offset": "odd-q",
+ "size": {"cols":35,"rows":20},
+ "hexFeet": 3,
+ "tiles": [
+  "wwwwwwwwwwwwwwwwwnwwwwwwwnwnwwwwwww",
+  "wwwwwwwwwwwwwwwnn.nnwwwwn.n.nnwwwww",
+  "wwwwwwwwwnwnwnn.....nnwnn...nnwwwww",
+  "wwwwwnnnnnnnn........nwwn....nnwwww",
+  "wwwwwnn....a.a...a..rnnnn....nwwwww",
+  "wwwnn....aaaaarraaa.r.n.n....nwwwww",
+  "wwwn....aaaaaarr...rr.........n.nnw",
+  "wwwn...aaaaaaarrrllrr....aaa..rrnnw",
+  "wwwn...aaaa.aa..r.l.r.....aa..rrrnn",
+  "wnnr...aa...aa............a.r...nnn",
+  "wnrr...aaa.aaa.aaaa..aaa......rrrnn",
+  "nnrrrr..aa..aaaaaaa..aaaaa.rrrrrrnn",
+  "nnnnrrr.g....raaa..rr.aaa...rrnnnnw",
+  "wwnnnnrr.r..rra......aaaa....nnnnww",
+  "wwwwnnnrr...........g.a.....nnnwwww",
+  "wwwwwwnnnn.................nnnwwwww",
+  "wwwwwwwwnnnnnn.n.......nnnnnnwwwwww",
+  "wwwwwwwwwwnwnwnn.....nnnnwnwwwwwwww",
+  "wwwwwwwwwwwwwwwwnnnnnnnwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+ ],
+ "startZones": {
+  "players": {"colRange":[3,17],"hexes":[[8,5],[6,6],[7,6],[8,6],[9,6],[5,7],[6,7],[7,7],[8,7],[5,8],[6,8],[7,8],[5,9],[6,9],[7,9],[9,5],[8,4],[7,5],[6,5],[5,6],[10,5],[4,6],[4,7],[4,8],[4,9],[5,10],[7,10],[6,10],[10,4],[9,4],[8,3],[7,4],[6,4],[5,5],[4,5],[11,5]]},
+  "enemies": {
+   "colRange": [19,33],
+   "hexes": [[22,8],[24,8],[22,9],[23,9],[24,9],[25,9],[23,10],[24,10],[25,10],[28,10],[30,10],[25,11],[26,11],[27,11],[29,11],[26,10],[23,8],[26,9],[28,11],[27,12],[22,7],[25,8],[24,7],[23,7],[22,10],[21,10],[30,11],[22,6],[25,7],[24,6],[23,6],[26,7],[21,11],[20,10],[20,9],[22,5],[26,6],[25,6],[24,5],[23,5],[27,7]]
+  },
+  "note": "Engel, su, batak, lav, ateş, tuzak ve r/a/m/v/e/u hariç tüm geçilebilir altıgenler."
+ },
+ "hide": {
+  "adjacentTo": {"r":0,"a":0},
+  "note": "Kaya (r) ve ağaç (a) arkasında gizlenilir."
+ },
+ "variants": [
+  {
+   "id": "gunes",
+   "name": "Güneşli",
+   "image": "maps/deniz/deniz-ada-v2.webp",
+   "rules": [
+    {
+     "id": "deepWater",
+     "terrain": "w",
+     "swim": true,
+     "heavyArmorSink": {"ability":"STR","skill":"Athletics","dc":12,"drownAfterRounds":3},
+     "note": "Sığ su n: zorlu zemin. Derin su w: yüzme, zorlu zemin."
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "firtina",
+   "name": "Fırtınalı",
+   "image": "maps/deniz/deniz-ada-firtina-v2.webp",
+   "environmentId": "f-rt-na-ya-mur",
+   "rules": [
+    {
+     "id": "deepWater",
+     "terrain": "w",
+     "swim": true,
+     "heavyArmorSink": {"ability":"STR","skill":"Athletics","dc":12,"drownAfterRounds":3},
+     "note": "Sığ su n: zorlu zemin. Derin su w: yüzme, zorlu zemin."
+    }
+   ],
+   "effects": []
+  }
+ ],
+ "izgara": 2,
+ "heights": [
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+ ]
+}

@@ -79,6 +79,17 @@ Köprüsü, düz haritalar, en son eğik yerleşimler.
 - Hız: adım maliyeti durum başına bir kez hesaplanır (`movement.ts` `moveCostFn` ortak belleği) ve hareket menzili tek aramayla
   süzülür (`mapView.ts` `movableHexes`). Sonuç aynı (`src/ui/menzil.test.ts`). 52×28'de 90 sn → 1 sn; eski Kale ve avlu 4,4 sn → 0,1 sn.
 
+- Kat geçişi iki ölçek arasında (`floor_changed.olcek`): v2 katı 3 ft ve gövdeli, v2 görseli olmayan Mezar Labirenti 5 ft ve tek altıgen.
+  İniş, görselde geldiği haritaya dönen çıkışın önünde (`koordinat.ts` `inisKaydi`); test `src/battle/katGecisV2.test.ts`.
+- Lav Gölü ızgarası 25×12 yerine 35×17 (Ada gibi bilerek büyük): sol adaya 4–6 kişilik parti sığsın.
+- Lav animasyonu: v2 görselinin kendi maskesi (`npm run lav-maske` artık `izgara/*.harita.json` görsellerini de üretir).
+- Uyuyan ejderha, **yalnız v2 haritada** (`map.izgara: 2`; yalnız 145+ yeni savaşta yazılır, eski kayıt/replay ve v1 savaş aynı):
+  - motor (`dragon.ts` `ejderhaYaninda`): "bitişiğine giren uyandırır" çapadan değil gövdeden gövdeye ölçülür (kural metni aynı);
+  - yapay zekâ (`ai.ts` `mustNotWake`, `sessizHamle`): parti de uyandıran hamleyi yapmaz, büyü uyandırıyorsa başka hamle seçer. Önceden
+    yalnız düşmanlar sakınıyordu; v2'de gövde 7 altıgen olduğu için partinin Shatter'ı 10 savaşın 7–9'unda ejderhayı uyandırıyordu.
+  - 100 tohum, 5. seviye standart, kazanma v1 → v2 (uyanma sayısı): Young %86 → %100 (14 → 0), Adult ve Ancient %94 → %100 (6 → 0),
+    Wyrmling %59 → %93 (47 → 6; v2'de 2 savaş tur sınırında), "şansa bağlı" %91 → %94 (9 → 6). Test `src/battle/ejderhaV2.test.ts`.
+
 **Dar kenar (ev kuralı; SRD'de yok)** `src/battle/darKenar.ts`, sayılar `data/dar-kenar.json`, anahtar `darKenar`
 - Zemin payı ızgaradaki uçurum poligonundan (`dusme: { ft: 30 }`) ölçülür. %75+ DC 8, %50–74 DC 12, %25–49 DC 15, altı DC 18; %95 ve üstü
   kenar sayılmaz. Çok altıgenli gövdede kapladığı altıgenlerin **ortalama** payı (iki ayağı sağlam zeminde duran kolay tutunur).
@@ -93,13 +104,17 @@ diye duruyordu, v2'de kimse uçuruma itilemezdi.
 
 **Oynanır haritalar:** Dağ: Uçurum Köprüsü, Kayalıklar, Geçit Karakolu, Nöbetçi. Buzul: Açık Buzul, Karlı Kamp, Buzul Kayalıkları, Buz
 Tapınağı. Orman: Dere Kenarı, Orman yolu, Mielikki Gölü, Heykel Mağarası, Oduncu Kampı, Ork Kampı, Kemik Açıklığı. Bataklık: dördü de.
-Çöl: klasik Çöl, Gemi Enkazı, Kanyon Nehri, Sütun Harabesi, Vaha, Yeraltı Nehri. Kısa ölçüm (`npm run sim:v2`, 3–4 tohum, yalnız takılma/hata denetimi): hiçbir savaş sınıra takılmadı, reddedilen YZ komutu yok.
+Çöl: klasik Çöl, Gemi Enkazı, Kanyon Nehri, Sütun Harabesi, Vaha, Yeraltı Nehri. Derinlikler: Lav
+Salonu, Maden Ocağı, Mantar Mağarası. Volkan: Portal Salonu, Kanyon Köprüsü, Lav Tapınağı, Volkanik Demirhane, Lav Gölü. Deniz: Ada, Gemi.
+Kısa ölçüm (`npm run sim:v2`, 3–4 tohum, yalnız takılma/hata denetimi): hiçbir savaş sınıra takılmadı, reddedilen YZ komutu yok.
 
 **Sorular (iş beklemiyor; yanındaki varsayılanla ilerleniyor)**
 1. Uçurum Köprüsü 2–3 altıgen: Medium geçer, Large ve üstü (ogre, at) geçemez. Motorda dar yere sıkışma kuralı yok. Varsayılan: geçemez.
-2. Maden Ocağı (3 ft) ↔ Mezar Labirenti (v2 görseli yok, 5 ft) kat geçişi iki ölçek ister. Varsayılan: Maden Ocağı v1'de kalır.
+2. Mezar Labirenti'nin v2 görseli yok: kat geçişi iki ölçek arasında çalışıyor, o kat eski görselde. Görsel gelirse ızgarası çizilir.
 3. Klasik Çöl'ün akşam görseli yok. Varsayılan: akşam savaşında gündüz görseli.
 4. Ork Kampı'nda çadırların arkasındaki dar şerit (zeminin %11'i) Medium'a kapalı. Varsayılan: görseldeki gibi kalır.
+5. Uyuyan ejderhada v2 partisi v1'den kolay kazanıyor (yapay zekâ artık uyandırmıyor). Varsayılan: kalır; aynı özen v1'e de istenirse yeni
+   kural sürümü gerekir.
 
 ## BECERI-SRD: beceri denetimi, tırmanmada Athletics ve beceri düzeltmeleri (2026-12-13; kural sürümü 144, kayıt sürümü 40 aynı)
 

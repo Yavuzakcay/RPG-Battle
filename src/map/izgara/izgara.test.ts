@@ -126,7 +126,7 @@ describe('pilot ızgaralar', () => {
 
   it('v1 karşılığı olanın boyutu ince ızgara kuralına uyar', () => {
     for (const v of IZGARALAR) {
-      if (!v.v1 || v.id === 'ada') continue; // Ada bilerek büyük (35×20): Titan finali
+      if (!v.v1 || v.id === 'ada' || v.id === 'volkan') continue; // Bilerek büyük: Ada 35×20 (Titan finali), Lav Gölü 35×17 (adaya parti sığsın)
       const raw = RAW_MAPS.find((m) => m.id === v.v1)!;
       const size = (raw as { size?: { cols: number; rows: number } }).size ?? { cols: 15, rows: 7 };
       expect({ sutun: v.izgara.sutun, satir: v.izgara.satir }, v.id).toEqual(inceBoyut(size, ayar.inceCarpan as [number, number]));
@@ -185,7 +185,7 @@ describe('pilot ızgaralar', () => {
     ['isinlanma-salonu', { toplam: 630, icerde: 380, engel: 166, yariEngel: 11, cikis: 8 }],
     ['kanyon-koprusu', { toplam: 630, icerde: 331, engel: 109, yariEngel: 34, cikis: 14 }],
     ['lav-tapinagi', { toplam: 630, icerde: 452, engel: 113, yariEngel: 57, yuksek: 39, cikis: 8 }],
-    ['volkan', { toplam: 300, icerde: 300, engel: 212, yariEngel: 2, yuksek: 17, cikis: 0 }],
+    ['volkan', { toplam: 595, icerde: 595, engel: 427, yariEngel: 3, yuksek: 37, cikis: 0 }],
     ['volkan-hazine', { toplam: 700, icerde: 443, engel: 187, yariEngel: 28, yuksek: 65, cikis: 13 }],
     ['volkanik-demirhane', { toplam: 1456, icerde: 982, engel: 305, yariEngel: 113, yuksek: 51, cikis: 7 }],
     ['ada', { toplam: 700, icerde: 700, engel: 130, yariEngel: 3, yuksek: 13, cikis: 0 }],
@@ -201,7 +201,7 @@ describe('bütün ızgaralar', () => {
   it('çıkıştan ulaşılamayan altıgen yalnız bilinen yerlerde (iç avlunun hendeği ve dış suru)', () => {
     const izin: Record<string, number> = { 'kale-ic-avlu': 57, 'kale-onu-gece': 1, 'kale-taht-salonu': 1,
       'derinlikler-kripta-donen-zemin': 153, // bölmeler yalnız portallarla bağlı
-      volkan: 86 }; // adalar arası lav, kayalardan atlanır
+      volkan: 190 }; // adalar arası lav, kayalardan atlanır
     for (const v of IZGARALAR) expect(izgaraModeli(v).kopukHexler().length, v.id).toBeLessThanOrEqual(izin[v.id] ?? 0);
   });
 
@@ -305,7 +305,7 @@ describe('Bataklık, Çöl, Derinlikler, Volkan ve Deniz ızgaraları', () => {
 
   it('Lav Gölü: üç ada birbirine yürünmez', () => {
     const m = izgaraModeli(al('volkan'));
-    expect(m.hepsi().filter((b) => b.icerde && !b.engel).length).toBeLessThan(100);
+    expect(m.hepsi().filter((b) => b.icerde && !b.engel).length).toBeLessThan(200);
     expect(m.kopukHexler().length).toBeGreaterThan(0);
   });
 

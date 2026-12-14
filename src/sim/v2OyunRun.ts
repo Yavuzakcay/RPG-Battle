@@ -27,11 +27,11 @@ args = args.filter((x) => x !== '--yalniz-v2');
 const runs = Number(args[0] ?? 5) || 5;
 const v2 = new Set(Object.values(V2_FILES).map((m) => m.id));
 const secili = SCENARIOS.filter((s) => (args.length > 1 ? args.slice(1).includes(s.id) : v2.has(s.map?.mapId ?? '')));
-console.log('| Senaryo | Izgara | Kazanma | Tur (ort.) | Sınıra takılan | Kenar zarı | Kenardan düşen | Reddedilen YZ komutu | ms/karar |');
-console.log('|---|---|---:|---:|---:|---:|---:|---:|---:|');
+console.log('| Senaryo | Izgara | Kazanma | Tur (ort.) | Sınıra takılan | Kenar zarı | Kenardan düşen | Reddedilen YZ komutu | Uyanan ejderha | ms/karar |');
+console.log('|---|---|---:|---:|---:|---:|---:|---:|---:|---:|');
 for (const sc of secili) for (const surum of yalniz ? [V2_HARITA_VERSION] : [V2_HARITA_VERSION - 1, V2_HARITA_VERSION]) {
   setDefaultRuleVersion(surum);
-  let kazanma = 0, tur = 0, sinir = 0, zar = 0, dusen = 0, red = 0, karar = 0, ms = 0;
+  let kazanma = 0, tur = 0, sinir = 0, zar = 0, dusen = 0, red = 0, karar = 0, ms = 0, uyanan = 0;
   const hatalar = new Map<string, number>();
   for (let seed = 1; seed <= runs; seed++) {
     const rng = seeded(seed);
@@ -39,6 +39,7 @@ for (const sc of secili) for (const surum of yalniz ? [V2_HARITA_VERSION] : [V2_
     const uygula = (cmd: Command, id: string): boolean => {
       const r = execute(s, cmd, contextFor(s, id), rng);
       if (!r.ok) { red++; hatalar.set(`${cmd.type}: ${r.error}`, (hatalar.get(`${cmd.type}: ${r.error}`) ?? 0) + 1); return false; }
+      for (const e of r.events) if (e.type === 'dragon_woke') uyanan++;
       for (const e of r.events) if (e.type === 'map_effect' && e.rule === 'darKenar') { zar++; if (!e.roll?.success) dusen++; }
       s = r.state;
       return true;
@@ -56,6 +57,6 @@ for (const sc of secili) for (const surum of yalniz ? [V2_HARITA_VERSION] : [V2_
     tur += s.round;
     if (s.status === 'active') sinir++; else if (winnerOf(s) === 'party') kazanma++;
   }
-  console.log(`| ${sc.id} | ${surum >= V2_HARITA_VERSION && v2.has(sc.map?.mapId ?? '') ? 'v2' : 'v1'} | %${Math.round((100 * kazanma) / runs)} | ${(tur / runs).toFixed(1)} | ${sinir} | ${zar} | ${dusen} | ${red} | ${(ms / karar).toFixed(0)} |`);
+  console.log(`| ${sc.id} | ${surum >= V2_HARITA_VERSION && v2.has(sc.map?.mapId ?? '') ? 'v2' : 'v1'} | %${Math.round((100 * kazanma) / runs)} | ${(tur / runs).toFixed(1)} | ${sinir} | ${zar} | ${dusen} | ${red} | ${uyanan} | ${(ms / karar).toFixed(0)} |`);
   for (const [h, n] of hatalar) console.log(`    ${n}× ${h}`);
 }

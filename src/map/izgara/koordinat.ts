@@ -92,6 +92,9 @@ export function koordinatlariTopla(harita: unknown): { kayitlar: KoordinatKaydi[
   return { kayitlar, bilinmeyen };
 }
 
+/** Kat bağının iniş listesi (`arrive`): görselde geldiği haritaya dönen çıkıştan uzağa düşerse o çıkışın önüne alınır. */
+export const inisKaydi = (k: KoordinatKaydi, kaynakHarita: string): KoordinatKaydi => (k.yol.endsWith('.arrive') ? { ...k, kapiHedefi: kaynakHarita, tanim: { ...k.tanim, tur: 'alan', yurunur: true } } : k);
+
 export interface Donusturucu {
   /** v1 altıgeninin merkezinin düştüğü v2 altıgeni (ızgaraya sıkıştırılır; maske/engel denetlenmez). */
   merkez(o: Offset): Offset;
