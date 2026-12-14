@@ -89,10 +89,13 @@ export function derleHarita(model: IzgaraModeli, raw: RawMap, hedefOf: (id: stri
 
   // Serüven, sefer, yerleşim ve hapishane verisindeki v1 listelerinin karşılığı (oyun `disHexler` ile okur).
   const dis: Record<string, Array<[number, number]>> = {};
+  // Giriş listesi ulaşılamayan yere (hendek, surun dışı) taşmasın: ilk altıgeni ulaşılır olan listede kopuk altıgenler düşer.
+  const kopuk = new Set(model.kopukHexler().map((o) => `${o.col + 1},${o.row + 1}`));
+  const bagli = (a: Array<[number, number]>): Array<[number, number]> => (a[0] && !kopuk.has(a[0].join(',')) ? a.filter((x) => !kopuk.has(x.join(','))) : a);
   for (const k of harici) {
     const t = d.tasi(k);
     const liste = (a: unknown): Array<[number, number]> => (Array.isArray(a) && typeof a[0] === 'number' ? [a as unknown as [number, number]] : a as Array<[number, number]>);
-    const v2 = t.v2 === null ? [] : liste(t.v2);
+    const v2 = t.v2 === null ? [] : bagli(liste(t.v2));
     if (!v2.length) { sorunlar.push(`dış koordinat ${k.yol}: ${t.notlar.join('; ') || 'yer yok'}`); continue; }
     const a = disAnahtar(liste(k.deger));
     // Aynı v1 listesi birden çok yerde (giriş ve kapı): ilk kayıt kazanır; kapı altıgeni ve giriş aynı listeyse not düşülür.
@@ -138,7 +141,7 @@ export function derleHarita(model: IzgaraModeli, raw: RawMap, hedefOf: (id: stri
   }
 
   const seviyeler = model.hepsi().some((b) => b.icerde && b.seviye !== 0);
-  if (seviyeler) h.heights = Array.from({ length: satir }, (_, r) => Array.from({ length: sutun }, (_, c) => { const b = model.bilgi({ col: c, row: r }); return b?.icerde ? b.seviye : 0; }));
+  if (seviyeler) h.heights = Array.from({ length: satir }, (_, r) => Array.from({ length: sutun }, (_, c) => { const b = model.bilgi({ col: c, row: r }); return b?.icerde ? Math.round(b.seviye) : 0; }));
   else delete h.heights;
   const rampa = model.hepsi().filter((b) => b.icerde && b.rampa);
   if (rampa.length) h.ramps = rampa.map((b): [number, number] => [b.hex.col + 1, b.hex.row + 1]);

@@ -1,0 +1,77 @@
+{
+ "note": "npm run v2-derle üretir (elle düzenlenmez): kaynak aynı klasördeki ızgara ve v1 haritası.",
+ "id": "kale-onu",
+ "bolge": "yerlesim",
+ "gorsel": "yerlesim/kale-onu",
+ "name": "Kale Önü",
+ "nameEn": "Before the Castle",
+ "environmentId": "d-z-zemin",
+ "orientation": "flat-top",
+ "offset": "odd-q",
+ "size": {"cols":35,"rows":18},
+ "hexFeet": 3,
+ "startZones": {
+  "players": {"colRange":[14,22],"hexes":[[15,16],[16,16],[18,15],[20,16],[21,16],[15,18],[16,18],[18,17],[20,18],[21,18],[14,15],[15,15],[14,16],[17,16],[16,17],[17,17],[18,16],[19,16],[19,17],[20,17],[21,15],[22,15],[22,16],[14,17],[15,17],[14,18],[17,18],[18,18],[19,18],[21,17],[22,17],[22,18],[16,15]]},
+  "enemies": {"colRange":[21,29],"hexes":[[21,8],[23,9],[25,8],[27,9],[28,7],[21,10],[23,11],[25,10],[26,10],[28,9],[21,7],[22,7],[22,8],[23,8],[24,8],[24,7],[25,7],[26,8],[27,8],[26,9],[28,8],[29,8],[21,9],[22,9],[22,10],[23,10],[24,10],[24,9],[25,9],[26,11],[26,7],[27,10],[25,11],[27,7],[24,11],[27,11],[29,9],[28,10],[29,10],[23,7]]},
+  "note": "Kuyruk 34a: parti güneyden (çıkış/kapı tarafı), düşman kuzeyden."
+ },
+ "hide": {
+  "terrain": {"g":0},
+  "adjacentTo": {"s":0,"m":0,"x":0,"a":0,"r":0},
+  "note": "Yerleşim: sur, sütun, heykel, sandık, araba, ağaç ve kaya dibinde; çit ve çalılıkta gizlenilir."
+ },
+ "variants": [
+  {
+   "id": "gunduz",
+   "dikey": {
+    "harfFt": {"s":30,"O":30},
+    "yuzey": {"s":"kaba"},
+    "surUstu": ["s","O"]
+   },
+   "name": "Gündüz",
+   "nameEn": "Day",
+   "image": "maps/yerlesim/kale-onu-v2.webp",
+   "rules": [],
+   "effects": []
+  },
+  {
+   "id": "gece",
+   "dikey": {
+    "harfFt": {"s":30,"O":30},
+    "yuzey": {"s":"kaba"},
+    "surUstu": ["s","O"]
+   },
+   "name": "Gece",
+   "nameEn": "Night",
+   "image": "maps/yerlesim/kale-onu-gece-v2.webp",
+   "rules": [
+    {"id":"night","lights":[[18,2],[15,1],[21,1],[8,11]],"brightRadiusFt":10,"dimRadiusFt":5,"lightRadiusFt":10,"passivePerceptionPenalty":5,"hideAdvantage":true,"note":"Gece: meşale ve fenerlerin 2 altıgeni aydınlık. Işıksız altıgende gizlenene karşı karanlık görüşü olmayan gözcünün pasif Algısı −5, Gizlen zarı avantajlı."}
+   ],
+   "effects": [
+    {"type":"flicker","intensity":0.5}
+   ]
+  }
+ ],
+ "tiles": [
+  "ww..s.......sss..p.psss.......s..ww",
+  "wwww.w.w.w.w...ppppp...w.w.w.w.wwww",
+  "wwwwwwwwwwwwwwwwppppwwwwwwwwwwwwwww",
+  "..w.wwwwwwwwwwwwppppwwwwwwwwwwwwwww",
+  "............wwwwpppwwww............",
+  "...kk......k....p.p................",
+  "..kkkkkk..kk....................rr.",
+  ".kkkkkkx..kkk.................xxrr.",
+  ".kkkxxxxx.xxk.................xx...",
+  "..k.xxx.....k.............xxx......",
+  "......x...................xxx......",
+  "...xx..........................x..a",
+  "aakkxx..xxx..................xxx..a",
+  "aakkxx.xxx.kk................xx...a",
+  "aakkk...xkkkk..................rrr.",
+  "a..k....kkkkx.................rrraa",
+  "aa.a......kxx.............aa..r..aa",
+  "aaaaaa...................aaaa...aaa"
+ ],
+ "dis": {"11,1;11,2":[[17,1],[18,1],[19,1]],"10,11;11,11;12,11":[[16,18],[18,18],[20,18]],"11,6;10,6;12,6;11,7;10,7;12,7":[[18,7],[16,8],[20,8],[18,9],[16,10],[20,10],[18,8],[17,8],[16,9],[17,9],[19,8],[19,9],[20,9],[18,10],[17,10],[16,11],[17,11],[19,10],[19,11],[20,11]],"9,9;10,9;11,9;12,9;13,9;11,10":[[15,14],[16,14],[18,13],[20,14],[21,14],[18,15],[14,13],[15,13],[14,14],[17,14],[16,15],[17,15],[18,14],[19,14],[19,15],[20,15],[21,13],[22,13],[22,14],[18,16]]},
+ "izgara": 2
+}

@@ -142,6 +142,8 @@ interface RampaModeli { r: Rampa; H?: Homografi; Hi?: Homografi; kutu?: [number,
 
 export interface IzgaraModeli {
   veri: IzgaraVeri;
+  /** Altıgenin içindeki düzlem noktasının ekrandaki yeri (altıgenin seviyesi ve rampası dahil; eğik görselin düzleştirilmesi). */
+  noktaEkran(o: Offset, p: Nokta): Nokta;
   /** Altıgenin ekran merkezi (piksel). */
   hexEkran(o: Offset): Nokta;
   /** Altıgenin ekrandaki 6 köşesi. */
@@ -408,7 +410,7 @@ export function izgaraModeli(veri: IzgaraVeri): IzgaraModeli {
   };
   const zeminSatirlari = (): string[] => Array.from({ length: satir }, (_, w) => Array.from({ length: sutun }, (_, c) => bilgiMap.get(anahtar({ col: c, row: w }))!.harf).join(''));
 
-  return { veri, nesneHexleri, zeminSatirlari, hexEkran, hexKoseEkran, ekrandanHex, bilgi: (o) => bilgiMap.get(anahtar(o)), hepsi: () => bilgiler, kaplama, poligonTutar, tutmayan, kopukHexler, ozet };
+  return { veri, nesneHexleri, zeminSatirlari, noktaEkran, hexEkran, hexKoseEkran, ekrandanHex, bilgi: (o) => bilgiMap.get(anahtar(o)), hepsi: () => bilgiler, kaplama, poligonTutar, tutmayan, kopukHexler, ozet };
 }
 
 /** Görev V2-HARITA A kuralı: ince ızgara boyutu = v1 boyutu × pay / payda (yuvarlak). 15×7 → 25×12, 21×11 → 35×18, 31×17 → 52×28. */

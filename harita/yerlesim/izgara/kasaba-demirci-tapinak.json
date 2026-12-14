@@ -4,7 +4,7 @@
   "en": "Smithy and Temple",
   "bolge": "yerlesim",
   "v1": "kasaba-demirci-tapinak",
-  "durum": "taslak",
+  "durum": "onayli",
   "gorseller": [
     { "varyant": "gunduz", "dosya": "yerlesim/kasaba-demirci-tapinak.jpg", "boyut": [2480, 1664] },
     { "varyant": "gece", "dosya": "yerlesim/kasaba-demirci-tapinak-gece.jpg", "boyut": [2480, 1664] }

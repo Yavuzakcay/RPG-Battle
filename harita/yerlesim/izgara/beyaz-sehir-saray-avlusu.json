@@ -5,7 +5,7 @@
   "bolge": "yerlesim",
   "v1": "beyaz-sehir-saray-avlusu",
   "v1Hiza": { "sutun": [[1, 1], [11, 18], [21, 35]], "satir": [[2, 1], [7, 9], [11, 18]] },
-  "durum": "taslak",
+  "durum": "onayli",
   "gorseller": [
     { "varyant": "gunduz", "dosya": "yerlesim/beyaz-sehir-saray-avlusu.jpg", "boyut": [2480, 1664] },
     { "varyant": "gece", "dosya": "yerlesim/beyaz-sehir-saray-avlusu-gece.jpg", "boyut": [2480, 1664] }
