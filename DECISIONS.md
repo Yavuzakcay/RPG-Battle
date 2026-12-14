@@ -124,6 +124,8 @@ Kısa ölçüm (`npm run sim:v2`, 3–4 tohum, yalnız takılma/hata denetimi): 
    tam üstten çizilmiş yeni görsel ya da savaş ekranına perspektif çizim (tahmin 10–15 saat).
 7. Kale Önü'nün gece görselinde köprü kalkık ve hendek başka yerde. Varsayılan: gece de köprü inik (karartılmış gündüz); kalkık köprülü görsel
    gece kapısı mekaniğine (KALE-GECE-KAPISI) bağlanınca kullanılır.
+8. Mağara Karakolu ve Mantar Mağarası'nda dar kenar sık: savaş başına ≈7–8 zar, ≈2 düşme (30 tohum, DENGE.md). Parti yine %100 kazanıyor.
+   Varsayılan: böyle kalır; seçenekler bu iki haritada patikayı genişletmek ya da DC'yi düşürmek.
 
 ## BECERI-SRD: beceri denetimi, tırmanmada Athletics ve beceri düzeltmeleri (2026-12-13; kural sürümü 144, kayıt sürümü 40 aynı)
 

@@ -2,6 +2,64 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: V2-HARITA-MEKANIK (2026-12-14, kural sürümü 145+) — v1 ve v2 ızgara yan yana, düzeltme yapılmadı
+
+Ölçüm: `npm run sim:v2 -- 30 <senaryo>` (5. seviye standart parti, iki taraf yapay zekâ, aynı tohumlar; v2 haritası olan 44 senaryo).
+30 tohumda kazanma payı ±%9–18; küçük farklar gürültüdür. Reddedilen yapay zekâ komutu yok; tur sınırına yalnız `col` v1'de 1 savaş takıldı.
+Düşman listeleri ve canavar verisi değişmedi. Karar süresi iki süreç grubu yan yana koşarken ölçüldü, yalnız oranı anlamlı.
+Uyuyan ejderha senaryolarının 100 tohumlu ölçümü DECISIONS.md V2-OYNANIR'da.
+
+Belirgin farklar: kolaylaşanlar `k29-buzul-kamp` (%53 → %100), `orman-gece` (%50 → %90), `k29-dag-karakol` (%70 → %100), `orman` (%67 → %93);
+zorlaşanlar `k29-dag-nobetci` (%100 → %83), `volkan` (%100 → %87), `k29-buzul-kayalik` (%100 → %90).
+Dar kenar en çok `derin-karakol` ve `derin-mantar`'da çalışıyor: savaş başına ≈7–8 zar, ≈2 düşme.
+
+| Senaryo | Kazanma v1 | Kazanma v2 | Tur v1 | Tur v2 | v2 kenar zarı / düşen | ms/karar v1 | ms/karar v2 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| bronz-deniz-ada | %100 | %100 | 1.3 | 2.4 | 0 / 0 | 22 | 63 |
+| bronz-deniz-gemi | %100 | %100 | 1.0 | 1.5 | 0 / 0 | 51 | 58 |
+| col | %67 | %83 | 9.0 | 6.8 | 0 / 0 | 75 | 106 |
+| derin-karakol | %100 | %100 | 5.5 | 6.5 | 254 / 72 | 33 | 93 |
+| derin-lav | %83 | %83 | 4.9 | 5.7 | 0 / 0 | 46 | 71 |
+| derin-mantar | %100 | %100 | 3.9 | 4.7 | 212 / 64 | 39 | 40 |
+| k29-batak-adalar | %100 | %100 | 1.7 | 1.6 | 0 / 0 | 71 | 108 |
+| k29-batak-cukur | %100 | %100 | 1.9 | 1.9 | 4 / 1 | 71 | 124 |
+| k29-batak-kale | %100 | %100 | 1.5 | 2.0 | 0 / 0 | 74 | 62 |
+| k29-batak-kamp | %100 | %100 | 2.9 | 2.7 | 0 / 0 | 73 | 114 |
+| k29-buzul-acik | %100 | %100 | 2.7 | 2.9 | 5 / 1 | 68 | 124 |
+| k29-buzul-kamp | %53 | %100 | 9.4 | 5.7 | 1 / 0 | 39 | 87 |
+| k29-buzul-kayalik | %100 | %90 | 3.7 | 3.1 | 0 / 0 | 47 | 117 |
+| k29-buzul-tapinak | %100 | %100 | 2.4 | 2.5 | 0 / 0 | 55 | 89 |
+| k29-col-gemi-enkazi | %100 | %100 | 2.5 | 2.3 | 0 / 0 | 72 | 117 |
+| k29-col-kanyon-nehri | %100 | %100 | 3.0 | 2.5 | 0 / 0 | 74 | 110 |
+| k29-col-sutun-harabesi | %100 | %100 | 2.1 | 2.3 | 0 / 0 | 85 | 129 |
+| k29-col-vaha | %100 | %100 | 4.1 | 2.6 | 0 / 0 | 50 | 125 |
+| k29-dag-karakol | %70 | %100 | 6.0 | 8.7 | 0 / 0 | 61 | 128 |
+| k29-dag-kayalik | %73 | %70 | 7.2 | 7.8 | 0 / 0 | 66 | 96 |
+| k29-dag-kopru | %100 | %100 | 2.3 | 2.2 | 0 / 0 | 52 | 109 |
+| k29-dag-nobetci | %100 | %83 | 10.9 | 9.3 | 0 / 0 | 67 | 127 |
+| k32-yeralti-nehri | %100 | %100 | 1.0 | 1.0 | 0 / 0 | 33 | 65 |
+| k34-beyaz-sehir-saray-avlusu | %100 | %100 | 2.8 | 2.8 | 0 / 0 | 69 | 81 |
+| k34-kale-ic-avlu | %100 | %100 | 2.8 | 2.7 | 0 / 0 | 87 | 75 |
+| k34-kale-onu | %100 | %100 | 2.5 | 2.5 | 0 / 0 | 69 | 89 |
+| k34-kasaba-han | %100 | %100 | 2.4 | 2.6 | 0 / 0 | 75 | 70 |
+| k35-kasaba-demirci-tapinak | %100 | %100 | 2.5 | 2.6 | 0 / 0 | 60 | 72 |
+| k36-suc-soygun | %100 | %100 | 2.6 | 2.9 | 0 / 0 | 63 | 70 |
+| k36-suc-soylu | %100 | %100 | 2.6 | 2.9 | 0 / 0 | 68 | 79 |
+| orman-gece | %50 | %90 | 6.7 | 7.0 | 0 / 0 | 56 | 82 |
+| orman-heykel | %100 | %100 | 3.3 | 3.0 | 0 / 0 | 85 | 211 |
+| orman-kemik | %100 | %100 | 3.7 | 2.8 | 0 / 0 | 58 | 96 |
+| orman-magara | %100 | %100 | 3.4 | 2.9 | 0 / 0 | 68 | 83 |
+| orman-oduncu | %100 | %100 | 3.8 | 3.2 | 114 / 22 | 52 | 86 |
+| orman-ork | %93 | %100 | 5.8 | 4.8 | 0 / 0 | 85 | 104 |
+| orman-yolu-avcilar | %100 | %100 | 2.7 | 2.3 | 0 / 0 | 57 | 148 |
+| orman-yolu-pusu | %100 | %100 | 4.2 | 4.3 | 0 / 0 | 68 | 175 |
+| orman | %67 | %93 | 6.3 | 6.9 | 0 / 0 | 57 | 88 |
+| sefer-demirhane | %100 | %100 | 2.9 | 4.1 | 0 / 0 | 61 | 69 |
+| sefer-kopru | %100 | %100 | 2.1 | 1.9 | 0 / 0 | 50 | 63 |
+| sefer-salon | %100 | %100 | 2.1 | 2.0 | 0 / 0 | 57 | 60 |
+| sefer-tapinak | %90 | %93 | 4.2 | 4.3 | 0 / 0 | 70 | 61 |
+| volkan | %100 | %87 | 5.4 | 6.8 | 0 / 0 | 63 | 100 |
+
 ## Not: BRONZ-SENARYO-SEVIYE (2026-12-13, kural sürümü değişmedi) — bronz senaryolarının 1. ve 3. seviye listeleri, ölçülmedi
 
 `bronz-liman`, `bronz-deniz-gemi`, `bronz-deniz-ada` (DENGE-SIFIR'da yalnız boss ölçümü için eklendi; 5. seviye listesi zorunlu
