@@ -1,6 +1,6 @@
 # Bumerang ve yuvalı silah/zırh aileleri planı (Görev BUMERANG)
 
-Yalnız plan; kod yok. Kullanıcı onaylı mekanik donması istisnası (bumerang geri dönme kuralı + silah yuvası). Kaynak: `birlesik` d7dbad7a (kural sürümü 146, kayıt sürümü `SAVE_VERSION` 41). PR'lar `birlesik`'e açılır; birleştirme kullanıcı onayıyla. **PR 84 (jeton sığdırma) birleşmeden PR 1'e başlanmaz.** Kural ve kayıt sürümü başlangıçta boştaki ilk numara (öngörü 147 / 42; sabit varsayılmaz).
+Yalnız plan; kod yok. Kullanıcı onaylı mekanik donması istisnası (bumerang geri dönme kuralı + silah yuvası). Kaynak: `birlesik` d7dbad7a (kural sürümü 146, kayıt sürümü `SAVE_VERSION` 41). PR'lar `birlesik`'e açılır; birleştirme kullanıcı onayıyla. PR 84 (jeton sığdırma) ve PR 86 birleşti (2026-12-15); PR 1 kullanıcı onayıyla başlar. Kural ve kayıt sürümü başlangıçta boştaki ilk numara (öngörü 147 / 42; sabit varsayılmaz).
 
 Karar paketi 2026-12-15 öncekilerin yerine geçer.
 
@@ -219,14 +219,40 @@ Taş zarı tabandan bağımsız olduğu için küçük zarlı silahlarda payı b
 
 ### 6.4 Zırh: L7'de Sv.3 bağışıklığı (boss ölçümü, 100 tohum)
 
-Yöntem: `npm run sim:boss`, Normal liste, iki parti ortalaması (`k18-fighter`, `k18-wizard`), parti 20. seviye, 100 tohum; DENGE-DEVAM 4 ile aynı (hedef Mühür Sv.3 %45–65, Kadim taş ejderha %20–30). Kollar: **direnç** (bugünkü "hazırlıklı" kol, Sv.2 zırh ≈ yedek (1)'in alt sınırı) ve **bağışıklık** (L7 zırhta Sv.3 bağışıklığı). Bağışıklık kolu yalnız atılan ölçüm kopyasında bir satırla (`sim:hazirlik` etkisinde `resist` yerine `immuneDamage`); depoya kod girmedi.
+Yöntem: `npm run sim:boss -- 100 --boss <kimlik> --partiler <parti> --kol hazırlıklı --zorluk normal`, iki parti (`k18-fighter`, `k18-wizard`) ortalaması, parti 20. seviye, tohum 1–100. Kollar: **direnç** (bugünkü "hazırlıklı" kol: partiye bossun elementine direnç; yedek (1)'in tabanı) ve **bağışık** (aynı element bağışıklık = L7 zırhta Sv.3). Bağışık kol yalnız atılan ölçüm kopyasında bir satırla (`src/sim/balance.ts` `sim:hazirlik` etkisinde `resist` yerine `immuneDamage`); depoya kod girmedi. Hedefler (DENGE-DEVAM 4, DENGE-SIFIR): Mühür Sv.3 %45–65, Kadim taş ejderha %20–30. Kongark v2'de 10 tohum (aşağıda neden).
 
-Ölçüm sürüyor; sonuç bu bölüme eklenecek.
+Ölçüm iki kural sürümünde: **146** (güncel, v2 haritalar 3 ft) ve **144** (v1, DENGE-SIFIR tabanıyla aynı ızgara). Kadim satırlarının DENGE-SIFIR değerleri (%22–26) yalnız 144'te tekrar çıkıyor; 146'da aynı haritaların v2 kaydı savaşı baştan değiştiriyor.
+
+| Boss | Element | 146 direnç | 146 bağışık | 144 direnç | 144 bağışık | Hedef |
+|---|---|---:|---:|---:|---:|---|
+| Sigmazar (Kadim) | radiant | %0,5 | %5 | %26 | **%78,5** | %20–30 |
+| Omegazar (Kadim) | necrotic | %88 | %97,5 | %22 | **%46** | %20–30 |
+| Deltazar (Kadim) | psychic | %81 | %95,5 | %25,5 | **%99** | %20–30 |
+| Alphazar (Kadim) | thunder | %100 | %100 | %23,5 | **%53,5** | %20–30 |
+| Gammazar (Kadim) | force | %100 | %100 | %22,5 | **%61** | %20–30 |
+| Cimbombom (Sv.3) | fire | %55,5 | **%69,5** | %97 | %99,5 | %45–65 |
+| Kongark (Sv.3) | force | %0 (10 tohum, hepsi 30 tur) | %0 (aynı) | %98 | %100 | %45–65 |
+| Cerbones (Sv.3) | necrotic | %100 | %100 | — | — | %45–65 |
+| Mirage (Sv.3) | psychic | %99,5 | %100 | (%100, 20 tohum) | — | %45–65 |
+| Gongar (Sv.3) | thunder | %100 | %100 | — | — | %45–65 |
+| Lightaur (Sv.3) | radiant | %98 | %100 | — | — | %45–65 |
+| Hydraxe (Sv.3) | acid | %100 | %100 | — | — | %45–65 |
+| Mothraq (Sv.3) | poison | %100 | %100 | — | — | %45–65 |
+| Stormer (Sv.3) | lightning | %99,5 | %100 | — | — | %45–65 |
+| Wolfgang (Sv.3) | cold | %100 | %100 | — | — | %45–65 |
+
+Sonuç:
+
+- **Kadim taş ejderhalar (144, kayıtlı taban):** bağışıklık beşini de hedefin dışına itiyor: +24 (Omega) ile +73,5 (Delta) puan. Delta en çok etkileniyor (asıl hasarı psişik nefes ve aura). **Aralık dışı → yedek gerekli.**
+- **Mühür Sv.3:** bugünkü partiyle 10 bossun 8'i direnç kolunda bile %98–100; bağışıklık bunlarda fark yaratmıyor (zaten tavanda). Bu kayma zırhtan bağımsız ve eski: DENGE-DEVAM 4 (%46–59) eski partiyle ölçülmüştü; DENGE-DUZELT-2'de parti `bh-*` üyelerine geçince Sv.3 satırları yeniden ölçülmemiş (Mirage 144'te de %100). Bağışıklığın ölçülebildiği tek Mühür satırı Cimbombom (146: %55,5 → %69,5, hedefin üstüne).
+- **v2 haritası farkı (ayrı iş):** Kadim satırları 146'da dağılıyor (Sigma %0,5; Alpha, Gamma %100); Kongark 146'da `k29-dag-karakol` v2'de 20 savaşın hepsi 30 tur sınırında berabere (kimse kimseye ulaşamıyor), 144'te %98 ve 8 turda bitiyor. Bunlar V2-HARITA-MEKANIK'in boss satırlarına dokunan, bu plandan bağımsız sorunları; DENGE.md'ye ayrı görevde işlenmeli.
+
+**Öneri: yedek (1).** L7 zırhta Sv.3 = kendi elementine **direnç + küçük ek** (öneri: Sv.1'in mevcut `k109.flatReduce` −3'ü dirençten sonra, yani "direnç, sonra −3"); bağışıklık yalnız Hex's Paladin Armor'da (bugünkü `konak.ozel`, dokunulmaz). Direnç kolu = yedek (1)'in tabanı ve Kadim satırlarında hedefte (%22–26); −3 eki isabet başına küçük, ancak ayrı ölçülmedi (PR 3c'de 100 tohumla ölçülür, aralık dışıysa ek kaldırılır). Yedek (2) (bağışıklık yalnız Hex'in benzersiz Sv.3 taşlarına) etkiyi değil sıklığı sınırlar: aynı elementin benzersiz taşına sahip oyuncu Kadim'i yine %46–99'a çeker (Gongar'ın taşı thunder → Alphazar %53,5; Mirage'ın psychic → Deltazar %99); bu yüzden önerilmez.
 
 ## 7. PR 3c: zırh aileleri (12 ırk × 7 evre)
 
 - Irk listesi kullanıcıdan bekleniyor (bilinen 10: SRD 9 + Celestial). Irk kilidi yok (yalnız görünüm/tema); uyum koşulu yok ya da sınıf kilidi gerekmez.
-- Soket mevcut (zırh konağı); taş sınırları silahlardaki gibi (evre → kademe, `konak.aile` `"zirh"`). Koruma mevcut taş etkisinden (§4.8, değiştirilmez); L7 Sv.3 etkisi §6.4 sonucuna göre.
+- Soket mevcut (zırh konağı); taş sınırları silahlardaki gibi (evre → kademe, `konak.aile` `"zirh"`). Koruma mevcut taş etkisinden (§4.8, değiştirilmez); L7 Sv.3 zırhta bağışıklık değil direnç + −3 (§6.4 yedek (1), karar 4).
 - Hafif zırhlı ırk aileleri (Elf, Halfling, Gnome, Tiefling) büyücü sınıflar için: **Wizard ve Sorcerer'ın zırh eğitimi yok**; eğitimsiz zırhta motor (TE99) inisiyatif/Gizlen dezavantajı ve yalnız STR/DEX saldırısı uygular, SRD büyü yapmayı da yasaklar. Bard ve Warlock hafif zırhta eğitimli. Bkz. §9 karar 2.
 - Cübbe ailesi ayrı iş (APK sonrası).
 
@@ -242,7 +268,7 @@ Yöntem: `npm run sim:boss`, Normal liste, iki parti ortalaması (`k18-fighter`,
 1. **Pakt Kılıcı (Rapier) yetkinliği:** Warlock yalnız Pact of the Blade'in pakt silahında yetkin. Seçenekler: (a) uyum koşulu "Warlock + Pact of the Blade, pakt silahı bu Rapier" (mevcut mekanik, CHA ve yetkinlik pakttan; öneri); (b) eşyaya silah yetkinliği veren yeni ilkel (yeni mekanik); (c) taban basit silah (Dagger/Sickle).
 2. **Hafif zırh aileleri büyücülere:** (a) eşyaya zırh eğitimi (yeni mekanik: `yetkinlik` ilkeli bugün yalnız alt sınıftan okunuyor); (b) bu aileler zırhsız giysi (cübbe gibi `unarmoredBase`; mevcut) ama cübbe yuvası Sv.1 almıyor ve nadirlik istiyor: aile listesi bunu ezer (veri); (c) hafif zırh kalır, büyücüler eğitimsiz. Öneri (b).
 3. **L7 + Sv.3 dengesi** (§6.3): öneri Sv.3 ek hasarı turda bir.
-4. **L7 Sv.3 zırh** (§6.4): ölçüm sonucuna göre.
+4. **L7 Sv.3 zırh** (§6.4): bağışıklık Kadim taş ejderhaları %46–99'a çıkarıyor (hedef %20–30). Öneri yedek (1): L7 zırhta Sv.3 = direnç + dirençten sonra −3; bağışıklık yalnız Hex'te.
 5. **Büyü silahında taş türü:** taş takılınca silahın kendi hasarı da taşın elementine döner (öneri; `forceType`), yoksa yalnız ek zar.
 6. **Dükkân:** her evre satırı satılsın mı; L7 dükkânda olsun mu (öneri: hayır).
 7. **Aile adları** (EN) ve kimlikler (`<aile>/<evre>`).
