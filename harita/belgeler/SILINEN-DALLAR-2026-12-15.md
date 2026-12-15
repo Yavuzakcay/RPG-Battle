@@ -1,7 +1,6 @@
-# SILINEN-DALLAR: 2026-12-15'te silinen uzak dallar
+# SILINEN-DALLAR: 2026-12-15'te silinmesi onaylanan uzak dallar
 
-Tarih 2026-12-15. Karşılaştırma ucu: `origin/birlesik` = `d7dbad7a`. Kullanıcı onayıyla 49 uzak dal `git push origin --delete`
-ile silindi. Dal listesi ve gruplar `harita/belgeler/ESKI-DALLAR.md` (2026-12-12) ve aynı günün dal raporundan.
+Tarih 2026-12-15. Karşılaştırma ucu: `origin/birlesik` = `d7dbad7a`. Kullanıcı 49 uzak dalın silinmesini onayladı. Dal listesi ve gruplar `harita/belgeler/ESKI-DALLAR.md` (2026-12-12) ve aynı günün dal raporundan.
 
 - **Grup 1 (41 dal):** `birlesik`'te olmayan commit'i 0 olan, tamamen birleşmiş dallar. Silinmeleri hiçbir commit'i
   kaybettirmez.
@@ -13,6 +12,19 @@ Silinmeyenler: `birlesik`, `main`, `jeton-sigdirma` (PR #84), `bumerang-plan` (P
 ertelendi), bütün `wip/*` dalları (ham görseller ve Görev F/K75b denemeleri) ve içeriği yalnız dalda kalan 9 dal
 (`yz-denge-a/b/c`, `boss-hedef-parti`, `tas-ejderha-tablo`, `claude/practical-fermat-kebxgc`,
 `claude/brave-meitner-yaky4c`, `yz-duzelt`).
+
+## Durum
+
+Bulut oturumundan silme denendi, depo erişim politikası reddetti (HTTP 403): bulut oturumu yalnız kendi çalışma dalına
+yazabiliyor. Bu yüzden dallar henüz silinmedi; silme kullanıcının bilgisayarından yapılır. Önce aşağıdaki SHA'ların
+uzaktakiyle aynı olduğuna bakılır (`git fetch --prune` sonra `git rev-parse origin/<dal>`), sonra:
+
+```
+git push origin --delete v2-harita-mekanik-1 v2-harita-mekanik-2 v2-harita-mekanik-3 v2-harita-mekanik-4 claude/mc6-jeton-1797164410 claude/sharp-brown-frhhzy claude/omega-dren claude/kind-pasteur-n5ps7c claude/magical-hawking-kkup6w claude/wizardly-turing-pck0mx claude/renkli-kadim-denge-2 gem-tam-3 cekirdek-ayrim-envanter icerik-depoya-al delta-yavru-ayna delta-gorsel claude/adoring-ptolemy-gd05wt gem-tam-2 claude/v2-yz-hiz gem-tam-1 claude/v2-harita-b3 claude/kale-dongu-duzelt-circular-bhd9l7 claude/v2-harita-b2 gem-denge arena-seyirci-sira arena-seyirci-duzelt lav-test-sayisi claude/birlestir-3 birlesik-toplu boss-esya-kanca boss-karakter-veri boss-tani claude/affectionate-brown-mwioh0 claude/bilgi-kutusu-kapat-u1ve8q claude/eager-cray-7wnwf8 claude/elegant-thompson-os0qhw claude/great-bardeen-ethdjf claude/modest-dijkstra-ea29oi claude/sakatlik-s4-fixes-togt0h katalog-f2-kadim-yaratiklar claude/renkli-ejderha-denge-d6jd6j gem-egri claude/blissful-ptolemy-odj2ve katalog-ikon-imza katalog-ikon claude/k74-truesight-hallow-r7nc2k claude/sd4-aciklamalar-turkce-jpx1d3 claude/as1b-creator-lineage-view-kdzlzv
+git push origin --delete claude/exciting-bell-rdxnot
+```
+
+`claude/exciting-bell-rdxnot` bu belgeyi hazırlayan oturumun çalışma dalı; en son silinir.
 
 ## Geri alma
 
