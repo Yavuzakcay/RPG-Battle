@@ -3,8 +3,10 @@
  * Ölçekler `data/token-sizes.json`: canavarda boyut sınıfı, oyuncu karakterinde ırk → hex genişliği çarpanı (1 = Medium).
  */
 import sizes from '../../data/token-sizes.json';
+import figurler from '../../data/jeton-figur.json';
 import { distance, type Offset } from '../rules/hex';
 import type { Combatant } from '../battle/types';
+import type { BossFigure } from './figureRect';
 
 type Size = Combatant['size'];
 const SCALE = sizes.scale as Record<Size, number>;
@@ -26,12 +28,24 @@ export function tokenScale(c: { side: Combatant['side']; size: Size; civilian?: 
 /** V2-HARITA-MEKANIK: jetonun boyu fiziksel: ölçekler 5 ft altıgene göre, ince ızgarada (3 ft) altıgen başına 5/3 büyür. */
 export const tokenScaleAt = (c: Parameters<typeof tokenScale>[0], state: { hexFeet?: number }): number => tokenScale(c) * (5 / (state.hexFeet ?? 5));
 
-/** Görev MORA-DENGE-VE-AD (3. iş): kırpılmış boss görselinin jeton kutusundaki figür ölçüsü (`data/token-sizes.json` `bossFigur`). */
-export interface BossFigure { ust: number; alt: number; oran: number; rozetBosluk: number }
 const BOSS_FIG = (sizes as unknown as { bossFigur?: { ust: number; alt: number; rozetBosluk: number; oran: Record<string, number> } }).bossFigur;
-/** Görselin boss figür ölçüsü (listede yoksa null: jeton eskisi gibi tam kutu). */
+const JETON = figurler as unknown as { olcu: { enCokEn: number; enCokBoy: number; ayak: number }; jeton: Record<string, { oran: number; kutu?: [number, number, number, number] }> };
+/**
+ * JETON-SIGDIRMA (yalnız görünüm; `data/jeton-figur.json`): kare olmayan jetonun figürü kırpılmadan ve orantılı. Alan kare jetonunkine
+ * eşit (en × boy = 1 jeton kutusu²), üst sınırlarla; uzun kenar hiçbir zaman jeton kutusundan kısa değil, okunabilirlik alt sınırı
+ * (`tokenReadability`) jeton kutusunda kalır. Jeton ölçeği, ayak izi ve tıklama alanı değişmez.
+ */
+function sigdirilmis(src: string): BossFigure | null {
+  const j = JETON.jeton[src];
+  if (!j) return null;
+  const { enCokEn, enCokBoy, ayak } = JETON.olcu;
+  const en = Math.min(Math.sqrt(j.oran), enCokEn, enCokBoy * j.oran), boy = en / j.oran;
+  return { ust: ayak - boy, alt: ayak, oran: j.oran, rozetBosluk: 0, sigdir: { kutu: j.kutu ?? [0, 0, 1, 1], en, boy } };
+}
+/** Görselin boss figür ölçüsü (iki listede de yoksa null: kare görsel, jeton eskisi gibi tam kutu). */
 export function bossFigure(src: string | null | undefined): BossFigure | null {
   const oran = src && BOSS_FIG ? BOSS_FIG.oran[src] : undefined;
+  if (src && !oran) return sigdirilmis(src);
   return BOSS_FIG && oran ? { ust: BOSS_FIG.ust, alt: BOSS_FIG.alt, oran, rozetBosluk: BOSS_FIG.rozetBosluk } : null;
 }
 

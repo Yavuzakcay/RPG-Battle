@@ -93,7 +93,7 @@ const mapRegionOf = (id: string): string | undefined => { try { return getMap(id
  */
 function badgeX(c: { avatar: { src: string } }, x: number, r: number, scale: number, badge: number): number {
   const f = bossFigure(c.avatar.src);
-  if (!f) return x - r * 0.62;
+  if (!f || f.sigdir) return x - r * 0.62;
   const w = 2 * r * scale;
   return x - (w * (f.alt - f.ust) * f.oran) / 2 - w * f.rozetBosluk - 11 * Math.max(1, badge);
 }
@@ -137,6 +137,7 @@ import { LookFrame } from './ui/LookFrame';
 /** Kuyruk AS1c: alt soyu olan oyuncu karakterinin rozetine alt soy görünümü (oran, hale, filtre, kanat); diğerleri aynen. */
 const framedBadge = (c: Combatant, size: number, node: ReactNode): ReactNode => (c.avatar.look ? <LookFrame sheet={c.avatar.look} size={size} flying={isAirborne(c)}>{node}</LookFrame> : node);
 import { bossFigure, drawOrder, tokenScaleAt } from './ui/tokenSize';
+import { ucurumDibi } from './ui/ucurumDibi';
 import { actionHint, actionTip } from './ui/actionHints';
 import { contextStarters } from './ui/contextActions';
 import { activeSpecialGroups, costOfKey, pageOf, spellGroups, splitMenu, visible, type MenuItem, type SpecialGroup } from './ui/actionMenu';
@@ -2574,11 +2575,13 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                   loops.has(c.id) ? 'has-fx' : '', offLevel ? 'air-dim' : '', lift ? 'aloft' : '',
                   // Kuyruk K73c (sürüm 64+): yer altındaki (kazan) ve batık jeton soluk/yarı saydam.
                   c.burrowed ? 'burrowed' : '', !c.burrowed && (c.altitudeFt ?? 0) < 0 && submerged(state, c) ? 'submerged' : ''].join(' ');
+                // DUSMUS-GOSTER (yalnız görünüm): uçurumun dibindeki yaratık soluk, altında derinlik rozeti.
+                const dipFt = ucurumDibi(state, c);
                 const cover = view !== 'normal' ? hideCover(state, c.pos as Offset) : null;
                 // Figür altıgen merkezinde ortalı, ölçekle her yöne eşit büyür; Zzz rozeti figürün tepesine yakın.
                 const top = p.y - r * scale;
                 return (
-                  <g key={c.id} className={cls}>
+                  <g key={c.id} className={dipFt === null ? cls : `${cls} dipte`}>
                     {lift > 0 && <ellipse cx={p0.x} cy={p0.y + r * 0.55} rx={r * 0.8} ry={r * 0.26} className="air-shadow" aria-hidden="true" />}
                     {lift > 0 && <line x1={p0.x} y1={p0.y + r * 0.5} x2={p.x} y2={p.y + r * 0.9} className="air-tether" aria-hidden="true" />}
                     {filters.includes('prone') && <ellipse cx={p.x} cy={p.y + r * 0.62} rx={r * 0.95} ry={r * 0.32} className="prone-shadow" aria-hidden="true" />}
@@ -2635,6 +2638,13 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                         <rect x={p.x - r} y={stack ? top - 3 - readable.hpH : p.y + r + 3} width={2 * r * f} height={readable.hpH} className="hp" />
                       </>);
                     })()}
+                    {dipFt !== null && (
+                      <g className="dip-badge" transform={`translate(${p.x},${p.y + r + 8 + readable.hpH * (c.moralMax !== undefined ? 1.6 : 1)}) scale(${readable.badge.toFixed(2)})`}>
+                        <title>{B.dipte.title(dipFt)}</title>
+                        <rect x={-32} y={0} width={64} height={22} rx={11} />
+                        <text x={0} y={16.5}>{B.dipte.badge(dipFt)}</text>
+                      </g>
+                    )}
                     {/* Kuyruk K48: Moral çubuğu (tam mod; HP'nin altında, ayrı renk). */}
                     {c.moralMax !== undefined && !stack && (<>
                       <rect x={p.x - r} y={p.y + r + 4 + readable.hpH} width={2 * r} height={readable.hpH / 2} className="hpbg" />

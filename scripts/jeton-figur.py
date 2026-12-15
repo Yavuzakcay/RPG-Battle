@@ -1,0 +1,73 @@
+# -*- coding: utf-8 -*-
+"""Jeton figür ölçüsü (JETON-SIGDIRMA; yalnız görünüm): kare olmayan `public/boss/` jetonlarının alfa sınırı → `data/jeton-figur.json`.
+
+Savaş jetonu (`src/ui/Avatar.tsx` `TokenFigure`) kare olmayan görseli kare kutuya kırparak çiziyordu. Artık bu tablodaki görsel
+saydam kenarı atılmış figürüyle, orantısı bozulmadan çizilir (`src/ui/tokenSize.ts` `bossFigure`). Resim dosyalarına dokunmaz.
+
+Çalıştırma: python -X utf8 scripts/jeton-figur.py [--denetle]
+"""
+import glob
+import json
+import os
+import re
+import sys
+
+from PIL import Image
+
+KOK = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+CIKTI = os.path.join(KOK, 'data', 'jeton-figur.json')
+ALFA = 8       # bu değerin üstündeki piksel figürden sayılır (yumuşak kenar ve ince bıyık da kesilmez)
+KARE = 0.02    # en/boy farkı bunun altındaysa görsel kare sayılır, eski tam kutu çizimi kalır
+
+NOT = ('JETON-SIGDIRMA (yalnız görünüm; `python -X utf8 scripts/jeton-figur.py` üretir, elle yalnız `olcu` düzenlenir): kare olmayan boss/füzyon '
+       'jetonlarının alfa sınırı. `kutu` = [sol, üst, sağ, alt] görselin eninin/boyunun oranı (saydam kenar dışarıda), `oran` = figürün en / boy oranı. '
+       'Figür kırpılmadan, orantılı çizilir; alanı aynı boyut sınıfındaki kare jetonunkine eşit (en × boy = jeton kutusu²), `olcu.enCokEn` ve '
+       '`olcu.enCokBoy` (jeton kutusunun katı) aşılmaz, ayak çizgisi `olcu.ayak`. Jeton ölçeği, tokenReadability alt sınırları, ayak izi ve tıklama '
+       'alanı değişmez. `bossFigur` (data/token-sizes.json) listesindeki görseller burada yok.')
+
+
+def basvurular():
+    """Verideki bütün `boss/*.webp` başvuruları (jeton, durum ve faz görselleri)."""
+    s = set()
+    for f in glob.glob(os.path.join(KOK, 'data', '**', '*.json'), recursive=True):
+        if os.path.basename(f) == os.path.basename(CIKTI):
+            continue
+        with open(f, encoding='utf-8') as h:
+            s.update(re.findall(r'"(boss/[^"/]+\.webp)"', h.read()))
+    return sorted(s)
+
+
+def main():
+    with open(os.path.join(KOK, 'data', 'token-sizes.json'), encoding='utf-8') as h:
+        eski = set(json.load(h)['bossFigur']['oran'])
+    olcu = {'enCokEn': 1.25, 'enCokBoy': 1.15, 'ayak': 0.969}
+    if os.path.exists(CIKTI):
+        with open(CIKTI, encoding='utf-8') as h:
+            olcu = json.load(h)['olcu']
+    jeton = {}
+    for a in basvurular():
+        p = os.path.join(KOK, 'public', a)
+        if a in eski or not os.path.exists(p):
+            continue
+        im = Image.open(p).convert('RGBA')
+        w, h = im.size
+        if abs(w / h - 1) <= KARE:
+            continue
+        x0, y0, x1, y1 = im.split()[3].point(lambda v: 255 if v > ALFA else 0).getbbox()
+        jeton[a] = {'oran': round((x1 - x0) / (y1 - y0), 4), 'boyut': [w, h]}
+        if (x0, y0, x1, y1) != (0, 0, w, h):
+            jeton[a]['kutu'] = [round(x0 / w, 4), round(y0 / h, 4), round(x1 / w, 4), round(y1 / h, 4)]
+    satir = ',\n'.join(f'    {json.dumps(k)}: {json.dumps(v)}' for k, v in jeton.items())
+    metin = f'{{\n  "not": {json.dumps(NOT, ensure_ascii=False)},\n  "olcu": {json.dumps(olcu)},\n  "jeton": {{\n{satir}\n  }}\n}}\n'
+    if '--denetle' in sys.argv:
+        with open(CIKTI, encoding='utf-8') as h:
+            ayni = h.read() == metin
+        print('güncel' if ayni else 'ESKİ: betiği yeniden çalıştır')
+        sys.exit(0 if ayni else 1)
+    with open(CIKTI, 'w', encoding='utf-8', newline='\n') as h:
+        h.write(metin)
+    print(len(jeton), 'jeton →', os.path.relpath(CIKTI, KOK))
+
+
+if __name__ == '__main__':
+    main()
