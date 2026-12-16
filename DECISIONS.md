@@ -2,6 +2,26 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ALTSINIF-GOVDE-IKON: alt sınıf gövde ikonları, L6 ve L7 (2026-12-16; yalnız görünüm, kural ve kayıt sürümü aynı)
+
+- **Kapsam:** her alt sınıfın gövde eşyası (zırh/cüppe) için seviye kademesi L6 ve L7. L1–L5 sınıfın genel ikonları
+  (`assets-ham/esya/govde-<sınıf>.jpg`) bu görevde kesilmedi; L4–L5'e alt sınıf rengi sonra kodla eklenecek.
+- **Eşleme dosyası:** istenen `data/silah-govde-ikon-esleme.json` hiçbir dalda yoktu; aynı adla oluşturuldu (`govde` bölümü elle:
+  sayfa, düzen, sütun sahipleri, ödünç, bağlanmayan ve genel ikonda kalanlar; `silah` ileride için boş). Kesim
+  `python -X utf8 scripts/altsinif-govde-ikon.py` → `public/esya/govde/` (+ `kucuk/`), üretilen `data/govde-ikon.json`, rapor
+  `harita/belgeler/ALTSINIF-GOVDE-IKON.md`.
+- **Klasör:** `public/esya/` kökü yerine `public/esya/govde/`: kökteki her dosya bir oyun eşyası kaydı olmalı (`esyaIkon.test.ts`) ve
+  `npm run esya-ikon -- --temizle` kayıtsız dosyaları siler (mühür taşlarının `muhur/` alt klasörü gibi).
+- **Kesim:** zemin rengi köşelerden (Wizard Harita pembe), uzaklıktan yumuşak alfa, kenarda zemin rengi geri çıkarılır ve yarı saydam
+  kenarda zemin kroması bastırılır; yeşil öğesi olmayan Karadul, Berserker ve Gladyatör sayfalarında bütün ikonda. Sayfanın sağ
+  kenarındaki açık çizgi (2–3 px) yok sayılır; birbirine değen alt sıra ikonları en dolu satırın sütun merkezlerine göre en az kesen
+  dikişle ayrılır; Gladyatör'ün parçaları en yakın gövdeye bağlanır, sayfa rakamları atılır. Kalıntı ölçümü 186/186 eşik altında.
+- **Yorumlar (⚠):** `vahset-yolu` (artık Kutsal Hiddet) ve `warrior-of-the-open-hand` (artık Sadelik) görev listesinde "genel ikon"
+  olduğu için eski adlı çizimleri (Vahşet, Açık El) bağlanmadı. Keskinlik'e A (monk-alt1) bağlandı, B yedek. İnfazcı'nın ayrı sayfası
+  yok; rogue-alt2 sütun 4 ("İnfazcı-yedek") bağlandı. Kanarya veride alt sınıf değil: dosyası yazıldı, `data/govde-ikon.json` `ekler`'de.
+- **Oyunda:** Dungeondex alt sınıf kartında "Gövde görünümü" (L6, L7; `src/ui/GovdeIkonlari.tsx`, okuyucu `src/ui/govdeIkon.ts`).
+  Karakterin seviyesine göre kademe seçimi ve L1–L5 yok (seviye ↔ kademe eşlemesi kararı bekliyor). Kontrol `/onizleme-govde.html`.
+
 ## JETON-SIGDIRMA ve DUSMUS-GOSTER: kırpılmayan jetonlar, uçurum dibindeki yaratık (2026-12-14; yalnız görünüm, kural ve kayıt sürümü aynı)
 
 - **Neden kırpılıyordu:** `public/boss/` jetonlarının çoğu kare değil; savaş jetonu (`TokenFigure`) görseli kare kutuya `slice` ile
