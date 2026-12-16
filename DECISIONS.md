@@ -2,6 +2,21 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## OMEGA-YZ-150: kazan yaratığın yüzeye çıkış kararı (2026-12-16; kural sürümü 150, kayıt sürümü aynı)
+
+- **Sorun:** Kemik Açıklığı'nda (v2) Omegazar ve Omeganite satırlarında tur sınırı. İzden iki neden:
+  1. **Omegazar (Kadim, Gargantuan):** canı düşünce yer altına kazıyor; çıkmak isteyince motor "Hücre dolu" diye reddediyor (parti gövdesinin üstünde duruyor). Yapay zekâ başka bir şey denemeden turu bitiriyordu (25 tur boş).
+  2. **Omeganite (Yetişkin):** her tur çık, saldır, imzayla yeniden kaz, yer altında uzaklaş; partinin sırasında hedef yok (yapay zekâ Hazırla eylemini kullanmaz).
+- **Kullanıcı kararı (yalnız yapay zekâ, oyuncu mekaniği değişmez):** yüzeye çıkış engelliyse en yakın boş yere yürüsün; N kez art arda yer altında kalırsa ya da N tur vurulamazsa yüzeyde kalsın; N veride, 2.
+- **Uygulama (150+):**
+  - Sayaç `Combatant.yerAltiTur`: reducer `turn_ended`'de turunu yer altında bitiren +1, yüzeyde bitirenin alanı kalkar. Olay yok; yalnız 150+ savaşta yazılır.
+  - "N tur vurulamazsa" aynı sayaçla okunur: turunu yer altında bitiren yaratığa parti o turda vuramaz (yer altındaki hedeflenemez). Ayrı bir "vurulma" sayacı yok.
+  - `ai.ts` `surfaceOrWalk150`: çıkış engelliyse yer altında en ucuzdan başlayarak (en çok `k150.adayEnCok` yer) çıkılabilir ilk yere yürür, sonraki adımda çıkar. Omega için `omegaUp150` (eylemi duruyorken ya da sınırdayken; imza yapay zekâsından önce); genel kazıcılar için `burrowCommand65` (kaçışta turu yer altında başladıysa çıkış niyeti tur boyunca sürer).
+  - Sayaç `k150.yerAltiTur`'a (2) ulaşınca o tur yüzeye çıkar, yeniden kazmaz: K73e kaçış/yaklaşma kazısı yok, Omega imza kazısı yok. Kapsam bütün kazıcılar (K73e kararı ortak; kazıcısız senaryolarda imza aynı).
+  - Omega Kadim'in `tekTur` ve `zorunlu` mekaniği (tur sonu kendiliğinden çıkış/kazı) değişmedi.
+- **Ölçüm (4 tohum, `sim:boss`, standart parti):** 148'de Omegazar 3 kolda z1, Omeganite iki Normal kolda z1/z2. 150'de 8 ölçümün hiçbirinde tur sınırı yok. Omeganite belirgin kolaylaştı (Normal dirençsiz 1/4 → 4/4); denge v2 yeniden ölçümünde (100 tohum) görülecek, düzeltme yok.
+- **Testler:** `src/battle/omegaYz150.test.ts` (sayaç, sınırda çıkış ve kazmama, engelli çıkışta yürüyüp çıkma), regresyon `src/sim/omegaYzRegresyon.test.ts` (Çöl, Kale, Mağara, Orman 1 tohum: 150 = 149); K73e/K73f/K73c/gem testleri yeşil.
+
 ## YENILENME-149: 0 HP'den kalkma yalnız Troll ve Troll Limb'de (2026-12-16; kural sürümü 149, kayıt sürümü aynı)
 
 - **Sorun:** Lightaur satırında (Demirci ve Tapınak, v2) tur sınırı. Neden: motor `regeneration` alanı olan her canavara Troll'ün "0 HP'de ölmez, tur başında yenilenip kalkar" kuralını uyguluyordu (`damage-effects.ts` `regen_pending`). Lighty 0 HP'ye inince ölmüyor, tur başında 5 HP ile kalkıp saldırıyordu; yapay zekâ 0 HP'de bekleyen yenilenene ateş/asit yoksa vurmadığı için döngü tur sınırına dek sürüyordu.
