@@ -154,7 +154,7 @@ Bu plan **element taşlarını** silah ailelerine açar. Mühür Taşı sistemi 
 
 ### 5.1 Veri şeması önerisi
 
-- `data/esya-aileleri.json` (elle): `evreler` (7 satır: bonus, nadirlik, yuva kademesi, fiyat), `silah` ve `zirh` aile listeleri (aile kimliği, sınıf/ırk teması, taban, 7 EN/TR ad, ortak ilkeller, evre ilkel farkları; bumerangda kol sayısı yalnız ikon/ad).
+- `data/esya-aileleri.json` (elle): `evreler` (7 satır: bonus, nadirlik, yuva kademesi, fiyat), `silah` ve `zirh` aile listeleri (aile kimliği, sınıf teması, taban, 7 EN/TR ad, ortak ilkeller, evre ilkel farkları; bumerangda kol sayısı yalnız ikon/ad).
 - Üretici `node scripts/esya-aileleri.mjs` (idempotent) → `items-katalog.json` satırları: kimlik `<aile>/<evre>` (proje varyant biçimi), `aile`, `evre` alanları, `bonus.weapon`, nadirlik, `uyumSinif`, `paket.s<N>`; `esya-silah-bagi` satırları; ikon manifesti hedefleri. Her evre ayrı satır: oluşturucu/Game Master donanım seçiminde ve dükkânda ayrı seçilir.
 - Dükkân: her evre satırı (öneri fiyat SRD değer tablosu: L1 10, L2 400, L3 450, L4 500, L5 4000, L6 5000, L7 dükkânda yok, yalnız Game Master/ganimet; karar §9).
 - Demirci geliştirmesi (altın + malzeme, seviye kapıları) Serüven aşamasında; şema hazır (aile + evre + aile anahtarlı yuva).
@@ -214,7 +214,7 @@ Taş zarı tabandan bağımsız olduğu için küçük zarlı silahlarda payı b
 | Büyük Kılıç L7 taşsız | Legendary | 15,0 |
 
 - **Sorun:** L7 + Sv.3 bütün katalog Legendary silahlarının (en güçlü koşulsuz ek 2d6) ve SRD Legendary'lerin koşulsuz değerinin üstünde; çok saldırılı sınıflarda tur başına +18…+36.
-- **Öneri (karar §9):** (a) kabul: Sv.3 boss ganimeti, Legendary sınırında; (b) Sv.3 ek hasarı turda bir (Hükümdar Vuruşu ve Sv.2 zırh +1d4 gibi): çok saldırılıda +9/tur, tek saldırılı aileler ve bumerang etkilenmez; (c) Sv.3 +2d8 yerine +2d6 (Sv.2 ile aynı zar, fark yalnız L7 +3). Öneri (b).
+- **Öneri (karar §9, kullanıcı kararı bekliyor):** (a) kabul: Sv.3 boss ganimeti, Legendary sınırında; (b) Sv.3 ek hasarı turda bir (Hükümdar Vuruşu ve Sv.2 zırh +1d4 gibi): çok saldırılıda +9/tur, tek saldırılı aileler ve bumerang etkilenmez; (c) Sv.3 +2d8 yerine +2d6 (Sv.2 ile aynı zar, fark yalnız L7 +3). Öneri (b).
 - Erken evre: L3 + Sv.1 (+1d8) 3. seviyede isabet başı hasarı %55–80 artırır (SRD'de Uncommon +1 silah yalnız +1; Rare Flame Tongue +2d6). Sv.1 boss ganimeti (Cim, Kongcuk… 3. seviye) olduğu için kabul edilebilir; Dungeondex öncesi tam test turunda izlenmeli.
 
 ### 6.4 Zırh: L7'de Sv.3 bağışıklığı (boss ölçümü, 100 tohum)
@@ -249,12 +249,19 @@ Sonuç:
 
 **Öneri: yedek (1).** L7 zırhta Sv.3 = kendi elementine **direnç + küçük ek** (öneri: Sv.1'in mevcut `k109.flatReduce` −3'ü dirençten sonra, yani "direnç, sonra −3"); bağışıklık yalnız Hex's Paladin Armor'da (bugünkü `konak.ozel`, dokunulmaz). Direnç kolu = yedek (1)'in tabanı ve Kadim satırlarında hedefte (%22–26); −3 eki isabet başına küçük, ancak ayrı ölçülmedi (PR 3c'de 100 tohumla ölçülür, aralık dışıysa ek kaldırılır). Yedek (2) (bağışıklık yalnız Hex'in benzersiz Sv.3 taşlarına) etkiyi değil sıklığı sınırlar: aynı elementin benzersiz taşına sahip oyuncu Kadim'i yine %46–99'a çeker (Gongar'ın taşı thunder → Alphazar %53,5; Mirage'ın psychic → Deltazar %99); bu yüzden önerilmez.
 
-## 7. PR 3c: zırh aileleri (12 ırk × 7 evre)
+## 7. PR 3c: zırh aileleri (12 sınıf × 7 evre = 84 kayıt)
 
-- Irk listesi kullanıcıdan bekleniyor (bilinen 10: SRD 9 + Celestial). Irk kilidi yok (yalnız görünüm/tema); uyum koşulu yok ya da sınıf kilidi gerekmez.
-- Soket mevcut (zırh konağı); taş sınırları silahlardaki gibi (evre → kademe, `konak.aile` `"zirh"`). Koruma mevcut taş etkisinden (§4.8, değiştirilmez); L7 Sv.3 zırhta bağışıklık değil direnç + −3 (§6.4 yedek (1), karar 4).
-- Hafif zırhlı ırk aileleri (Elf, Halfling, Gnome, Tiefling) büyücü sınıflar için: **Wizard ve Sorcerer'ın zırh eğitimi yok**; eğitimsiz zırhta motor (TE99) inisiyatif/Gizlen dezavantajı ve yalnız STR/DEX saldırısı uygular, SRD büyü yapmayı da yasaklar. Bard ve Warlock hafif zırhta eğitimli. Bkz. §9 karar 2.
-- Cübbe ailesi ayrı iş (APK sonrası).
+Karar 2026-12-16: zırh aileleri **sınıfa göre** (önceki 12 ırk fikri ve §9 karar 2 iptal). Her aile yalnız kendi sınıfına uyumlu (`uyumSinif`, §4.2); cübbe ve zırh karışık, taban sınıfın SRD zırh eğitimine göre seçilir, böylece yeni eğitim mekaniği gerekmez:
+
+| Taban | Sınıflar | Not |
+|---|---|---|
+| Cübbe (zırhsız giysi) | Wizard, Sorcerer, Monk | Eğitim gerekmez. Monk'ta cübbe `unarmoredBase` vermez (Unarmored Defense bozulmasın), yalnız bonus + yuva; PR 3c'de doğrulanır |
+| Hafif zırh | Bard, Rogue, Warlock | SRD hafif zırh eğitimi var |
+| Orta zırh | Barbarian, Cleric, Druid, Ranger | Barbarian'da Unarmored Defense'tan vazgeçilir (oyuncu seçimi) |
+| Ağır zırh | Fighter, Paladin | Hex's Paladin Armor ayrı kalır, bu aileye girmez |
+
+- Soket mevcut; taş sınırları silahlardaki gibi (evre → kademe, `konak.aile` `"zirh"`). Cübbe tabanlı ailelerde aile listesi bugünkü cübbe kuralını (Sv.1 yok, nadirlik şartı) ezer. Koruma mevcut taş etkisinden (§4.8, değiştirilmez); **L7 Sv.3: direnç, sonra −3; bağışıklık yalnız Hex's Paladin Armor** (karar 4, onaylı).
+- Ayrı cübbe ailesi işi kalktı (cübbeler bu 84 kaydın içinde).
 
 ## 8. Testler
 
@@ -263,15 +270,20 @@ Sonuç:
 - PR 3a: `sockets.test.ts` (aile konağı, evre → kademe, Sv.3 yalnız L7, Hex çıktısı aynı, taş tek yerde, savunma bastırma), savaş testi (yalnız bağlı silahta ek zar, kritikte ikiye katlanma, büyü silahında `forceType`, eski sürümde etkisiz), uyum sınıf kilidi (tek ve çoklu sınıf), ışıma yardımcısı, üretici idempotent, `srdIds`/`katalog.test.ts`.
 - PR 3b/3c: aile başına veri testi (7 satır, taban, ustalık, yetkinlik, `uyumSinif`).
 
-## 9. Senin kararın (DUR noktaları)
+## 9. Kararlar
 
-1. **Pakt Kılıcı (Rapier) yetkinliği:** Warlock yalnız Pact of the Blade'in pakt silahında yetkin. Seçenekler: (a) uyum koşulu "Warlock + Pact of the Blade, pakt silahı bu Rapier" (mevcut mekanik, CHA ve yetkinlik pakttan; öneri); (b) eşyaya silah yetkinliği veren yeni ilkel (yeni mekanik); (c) taban basit silah (Dagger/Sickle).
-2. **Hafif zırh aileleri büyücülere:** (a) eşyaya zırh eğitimi (yeni mekanik: `yetkinlik` ilkeli bugün yalnız alt sınıftan okunuyor); (b) bu aileler zırhsız giysi (cübbe gibi `unarmoredBase`; mevcut) ama cübbe yuvası Sv.1 almıyor ve nadirlik istiyor: aile listesi bunu ezer (veri); (c) hafif zırh kalır, büyücüler eğitimsiz. Öneri (b).
-3. **L7 + Sv.3 dengesi** (§6.3): öneri Sv.3 ek hasarı turda bir.
-4. **L7 Sv.3 zırh** (§6.4): bağışıklık Kadim taş ejderhaları %46–99'a çıkarıyor (hedef %20–30). Öneri yedek (1): L7 zırhta Sv.3 = direnç + dirençten sonra −3; bağışıklık yalnız Hex'te.
-5. **Büyü silahında taş türü:** taş takılınca silahın kendi hasarı da taşın elementine döner (öneri; `forceType`), yoksa yalnız ek zar.
-6. **Dükkân:** her evre satırı satılsın mı; L7 dükkânda olsun mu (öneri: hayır).
-7. **Aile adları** (EN) ve kimlikler (`<aile>/<evre>`).
+Onaylı (2026-12-16):
+
+- **1. Pakt Kılıcı uyumu:** Warlock + Pact of the Blade koşulu (pakt silahı bu Rapier; CHA ve yetkinlik pakttan).
+- **4. L7 Sv.3 zırh:** yedek (1): direnç, sonra −3; bağışıklık yalnız Hex's Paladin Armor.
+- **6. Dükkân:** L7 dükkânda satılmaz (yalnız Game Master/ganimet).
+- **2. Hafif zırh aileleri ırka göre:** iptal; zırh aileleri sınıfa göre (§7).
+
+Kullanıcı kararı bekliyor (önerilerim geçerli sayılmaz):
+
+- **3. L7 + Sv.3 silah ek hasarı** (§6.3): turda bir mi, her isabette mi.
+- **5. Büyü silahında taş türü:** taş takılınca silahın kendi hasarı da taşın elementine dönsün mü, yoksa yalnız ek zar mı.
+- **7. Aile adları** (EN) ve kimlikler (`<aile>/<evre>`).
 
 ## 10. Süre ve sıra
 
@@ -282,9 +294,9 @@ Sonuç:
 | **APK yolu** | **PR 1 + 2** | **12–16 saat** |
 | 3a | Yuva genelleştirme, taş ek hasarı ve kritik, uyum sınıf kilidi, 10 İlkel taş + ganimet verisi, taş tek yerde, ışıma/taş ikonu, aile şeması + üretici, 7 bumerang | 16–20 saat |
 | 3b | 11 silah ailesi, 3–4 PR (aile başına veri, açıklama, ikon, test) | 22–33 saat |
-| 3c | 12 zırh ailesi (ırk listesi ve karar 2 sonrası) + cübbe/zırh yuva düzeltmesi | 26–32 saat |
+| 3c | 12 sınıf zırh ailesi (cübbe/hafif/orta/ağır) + cübbe/zırh yuva düzeltmesi | 26–32 saat |
 | **Toplam** | | **76–101 saat** |
 
-Sonraki iş (APK sonrası, yalnız başlık): silah ailelerinin sırası Büyük Kılıç, Asa, Kırbaç, Zincir, Yelpaze, sonra kalanlar; cübbe ailesi; demirci geliştirmesi; Serüven ganimet dağıtımı; düşman bumerangı.
+Sonraki iş (APK sonrası, yalnız başlık): silah ailelerinin sırası Büyük Kılıç, Asa, Kırbaç, Zincir, Yelpaze, sonra kalanlar; demirci geliştirmesi; Serüven ganimet dağıtımı; düşman bumerangı.
 
 **Riskler:** kural/kayıt numarası çakışması (başlangıçta boştaki numara); iki taş sisteminin aynı silahta birikmesi (§4.1); L7 + Sv.3 dengesi (§6.3); büyücü zırhı (§7); 84 + 84 ikon sayfası Gemini'ye bağlı (ikonsuz birleşebilir); Serüven ganimet dağıtımı yok (İlkel taşlar şimdilik yalnız Game Master/oluşturucuda).
