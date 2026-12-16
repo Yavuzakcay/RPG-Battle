@@ -44,3 +44,26 @@ export function airShadowOpacity(altFt: number): number {
 export function coveredBy(p: { x: number; y: number }, radius: number, q: { x: number; y: number }): boolean {
   return Math.abs(q.x - p.x) < radius * HAVADA.ortme.kutuEn && Math.abs(q.y - p.y) < radius * HAVADA.ortme.kutuBoy;
 }
+
+type Box = { x: number; y: number; w: number; h: number };
+/**
+ * GARGANTUAN-UCUS: irtifa rozetinin yeri (dünya birimi; `x` rozetin ortası, `y` alt kenarı). Önce jetonun tepesinde (`top`);
+ * görünen pencerenin (`view`: kamera penceresi ya da bütün harita) üst kenarına taşıyorsa jetonun sağında, sığmazsa solunda,
+ * o da olmazsa altında. Son olarak pencereye kırpılır: rozet her zaman tam görünür. `half` jeton resminin yarı eni, `bottom`
+ * resmin alt kenarı, `pw`/`ph` rozetin ölçekli eni ve boyu.
+ */
+export function altPillPos(p: { x: number; top: number; bottom: number; half: number }, pw: number, ph: number, view: Box, pad = 4): { x: number; y: number } {
+  const L = view.x + pad, R = view.x + view.w - pad, T = view.y + pad, B = view.y + view.h - pad;
+  const gap = 6;
+  let x = p.x, y = p.top - pad;
+  if (y - ph < T) {
+    const sideY = Math.max(T, p.top) + ph;
+    const right = p.x + p.half + gap + pw / 2, left = p.x - p.half - gap - pw / 2;
+    if (right + pw / 2 <= R) { x = right; y = sideY; }
+    else if (left - pw / 2 >= L) { x = left; y = sideY; }
+    else { y = p.bottom + gap + ph; }
+  }
+  x = Math.min(Math.max(x, L + pw / 2), R - pw / 2);
+  y = Math.min(Math.max(y, T + ph), B);
+  return { x, y };
+}

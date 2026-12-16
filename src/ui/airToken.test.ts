@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { HAVADA, airLiftOf, airShadowBox, airShadowOpacity, coveredBy } from './airToken';
+import { HAVADA, airLiftOf, airShadowBox, airShadowOpacity, coveredBy, altPillPos } from './airToken';
 
 // GARGANTUAN-UCUS (yalnız görünüm): havadaki jetonun yükselmesi, gölgesi ve örtme denetimi.
 describe('havadaki jeton', () => {
@@ -28,5 +28,21 @@ describe('havadaki jeton', () => {
   it('örtme: resmin kutusu içindeki jeton örtülür', () => {
     expect(coveredBy({ x: 0, y: 0 }, 100, { x: 50, y: 60 })).toBe(true);
     expect(coveredBy({ x: 0, y: 0 }, 100, { x: 95, y: 0 })).toBe(false);
+  });
+  it('irtifa rozeti: tepede yer yoksa yanına, yan da yoksa altına; her zaman pencere içinde', () => {
+    const view = { x: 0, y: 0, w: 1000, h: 600 };
+    // Tepede yer var: jetonun üstünde.
+    expect(altPillPos({ x: 500, top: 200, bottom: 400, half: 100 }, 80, 30, view)).toEqual({ x: 500, y: 196 });
+    // Üst kenarda: sağda, pencere içinde.
+    const s = altPillPos({ x: 500, top: 10, bottom: 300, half: 100 }, 80, 30, view);
+    expect(s.x).toBeGreaterThan(600); expect(s.y - 30).toBeGreaterThanOrEqual(4);
+    // Sağda yer yok: solda.
+    expect(altPillPos({ x: 900, top: 10, bottom: 300, half: 100 }, 80, 30, view).x).toBeLessThan(800);
+    // İki yan da dar: altında.
+    const a = altPillPos({ x: 500, top: 10, bottom: 300, half: 460 }, 80, 30, { x: 0, y: 0, w: 1000, h: 600 });
+    expect(a.y).toBeGreaterThan(300);
+    // Kamera penceresi kaymışsa onun üst kenarına göre.
+    const k = altPillPos({ x: 500, top: 210, bottom: 500, half: 100 }, 80, 30, { x: 0, y: 200, w: 1000, h: 600 });
+    expect(k.y - 30).toBeGreaterThanOrEqual(204);
   });
 });

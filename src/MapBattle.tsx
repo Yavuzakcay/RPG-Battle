@@ -131,7 +131,7 @@ import { wishCandidates } from './battle/spells69';
 import { movableZoneOf } from './battle/zones';
 import { DANCE_COMBINED, danceAddProblem, danceMax } from './battle/danceLights';
 import { AvatarBadge, AvatarCircle } from './ui/Avatar';
-import { HAVADA, airLiftOf, airShadowBox, airShadowOpacity, coveredBy } from './ui/airToken';
+import { HAVADA, airLiftOf, airShadowBox, airShadowOpacity, altPillPos, coveredBy } from './ui/airToken';
 import { naturalLeft } from './ui/tokenMirror';
 import { facesLeft as tokenFacesLeft } from './ui/tokenFacing';
 import { isAirborne } from './battle/flight';
@@ -2487,6 +2487,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
             const r = TOKEN_R;
             // GARGANTUAN-UCUS (yalnız görünüm): havadaki jetonun çizildiği yer; altında daha alçak bir yaratığın jetonu kalırsa
             // o yaratık havadakinin üstünde küçük halkalı jetonla gösterilir (`peeks`; denemede yarı saydamlıktan temiz).
+            // GARGANTUAN-UCUS: görünen pencere (dünya birimi): kamera penceresi ya da bütün harita (irtifa rozeti kırpılmasın).
+            const pillView = cam.big ? { x: cam.cam.x, y: cam.cam.y, w: cam.screen.w / cam.k, h: cam.screen.h / cam.k } : { x: 0, y: 0, w: cam.world.w, h: cam.world.h };
             const drawnAt = (c: Combatant) => { const q = tokenCenter(state, c); const l = airLift(c); return l ? { x: q.x + TOKEN_R * HAVADA.kayX, y: q.y - l } : q; };
             const aloftShown = ordered.filter((x) => x.view === 'normal' && airLift(x.c) > 0 && !riderStack(state, x.c) && !swallowedStack(x.c));
             const peeks = ordered.filter((b) => b.view === 'normal' && aloftShown.some((a) => a.c.id !== b.c.id
@@ -2714,8 +2716,11 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                       // GARGANTUAN-UCUS: irtifa rozeti jetonun tepesinde, koyu zeminli ve okunur (okunabilirlik çarpanıyla büyür).
                       const label = `${climbingAloft(c) ? '⇡' : '↑'}${c.altitudeFt} ft`;
                       const fs = HAVADA.rozet.yazi, w = label.length * fs * 0.58 + fs * 0.9, h = fs * 1.35;
+                      // Görünen pencerenin üst kenarına taşıyorsa jetonun yanına ya da altına (her zaman tam görünür).
+                      const k = Math.max(1, readable.badge);
+                      const at = altPillPos({ x: p.x, top, bottom: p.y + r * scale, half: r * scale * 0.8 }, w * k, h * k, pillView);
                       return (
-                        <g className="alt-pill" transform={`translate(${p.x},${Math.max(h * readable.badge + 4, top - 4)}) scale(${Math.max(1, readable.badge).toFixed(2)})`}>
+                        <g className="alt-pill" transform={`translate(${at.x},${at.y}) scale(${k.toFixed(2)})`}>
                           <title>{climbingAloft(c) ? B.k68.climbing(c.altitudeFt ?? 0, atCeiling(state, c)) : B.s2.altitude(c.altitudeFt ?? 0)}</title>
                           <rect x={-w / 2} y={-h} width={w} height={h} rx={h / 2} />
                           <text x={0} y={-h * 0.28} style={{ fontSize: fs }}>{label}</text>

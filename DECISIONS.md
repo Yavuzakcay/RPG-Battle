@@ -18,6 +18,8 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   taşmasın diye sınırlanır (⚠ orada 30/60 ft farkı küçülür, rozet gösterir). Gölge `beams` katmanında (gövde tabanının yanında, bütün
   jetonların altında), gövde izi genişliğinin 0,9'u, boy × 0,42, opaklık 0,5'ten yükseldikçe 0,28'e. İp gölgeden jetonun ayağına.
   İrtifa rozeti (`alt-pill`) jetonun tepesinde koyu zeminli "↑60 ft"; durum rozetlerinden çıktı (eksi irtifa, yarık, aynen).
+- **Rozet kırpılması (PR 99 eki):** rozet görünen pencerenin (kamera penceresi ya da bütün harita) üst kenarına taşıyorsa jetonun
+  sağına, sığmazsa soluna, o da olmazsa altına geçer, sonra pencereye kırpılır (`altPillPos`); her zaman tam görünür.
 - **Örtme seçimi:** iki seçenek ekran görüntüsüyle denendi (Açık Buzul, ejderha 30 ft'te Bor ile Mira'nın üstünde). Yarı saydam ejderha
   (0,6) bulanık, ejderha da altındaki de okunmuyor; **işaret seçildi:** havadakinin resmi altında kalan daha alçak yaratık, havadakinin
   üstünde halkalı küçük jetonla (yarıçap 0,75 × Medium, taraf renginde halka) gösterilir.
@@ -33,6 +35,14 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   için 3 ft haritada motor çok altıgeni hep açıyordu (`multiHexDefault`); seçici uyarıları bu yüzden hiç çalışmıyordu. Seçici artık
   motorun gerçek değerini kullanır, kutu 3 ft haritada açık ve kilitli görünür. Sonuç: 25×12 v2 haritalarda (Gemi, Dere Kenarı)
   Gargantuan artık seçilemez (eskiden kurulup motorun Huge yedeğiyle oynanıyordu).
+- **Ayrı iş (açık, düzeltilmedi):** (1) Gargantuan'ın Game Master seçicisinde reddedildiği haritalarda hazır satırlar motorun Huge
+  yedeğiyle kuruluyor (Dere Kenarı, gizli Çöl, Gemi 25×12; Volkan 35×17): `bronz-deniz-gemi` 20, `col`/`orman` 20, sim-boss
+  Ancient Blue/Green/Brass/Gold (Normal)/Red, `gonca-i-bukrek`; Serüven'de Dere Kenarı ("patika") 20. seviyede Ancient Green
+  Dragon ile kurulur ama 19 altıgen. (2) Gerçekten kurulamayanlar: sim-boss Ancient White/Silver (Buzul Tapınağı, iki zorluk) ve
+  Serüven bölge üreteci 11+ seviyede Roc, 20'de Ancient White/Brass + Roc/Purple Worm seçince Buzul Tapınağı'nda her zaman,
+  Açık Buzul, Buzul Kampı, Nöbetçi, Köprü ve Vaha'da ikinci Gargantuan'da ("Henüz yerleşmeyenler var"; Serüven kurulumda takılır).
+  (3) `galeri.test.tsx` "izin listesi dışında ikonsuz eşya yok": BUMERANG PR 1 (9b40f4f2) ikonsuz `boomerang` eşyasını ekledi ama
+  `data/esya-ikonsuz-izin.json`'a yazmadı; bu işten önce de kırmızı.
 - **Testler:** `src/ui/airToken.test.ts`, `src/app/gargantuanRoom.test.ts`; güncellenen: `src/ui/tokenSize.test.ts` (G 3 → 4, kullanıcı
   kararı), `src/battle/k69.test.ts` (ret metni artık ölçek parametreli işlev).
 
