@@ -2,6 +2,13 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## V2-KILIT-B2 Orman: Kadim Yeşil Oduncu Kampı'na (2026-12-16; yalnız sim verisi, kural ve kayıt sürümü aynı)
+
+- **Sorun (Kadim ejder denetimi):** Kadim Yeşil'in haritası Patika (`orman`, v2'de 25×12), Gargantuan'ın en küçük ızgarasının (3 ft'te 35×18) altında; motor gövdeyi 37 yerine 19 altıgene (Huge ayak izi) kırpıyordu. Kurulum çalışıyordu ama ejderha gerçek Gargantuan değildi.
+- **Kullanıcı kararı (geçici; Orman'a kendi ejder haritası yapılınca değişecek):** `ancient-green-dragon` `senaryo`: `orman` → `orman-oduncu` (Oduncu Kampı, 52×28; Kolay da aynı harita). İki ölçüm (Normal + Kolay) `data/boss-denge-olcum.json` `bekliyor` listesinde; yeni ölçüm v2 ölçüm planında.
+- **Deneme (4 tohum, `k18-fighter` + `k18-wizard`, iki kol, iki zorluk, kural sürümü 150):** sekiz ölçümün hepsi kuruldu, tur sınırına takılan yok (dirençsiz Normal %25, hazırlıklı Normal %75, Kolay %88/%88; 4 tohum, denge sonucu değil).
+- **Dokunulmayan:** Kadim Kırmızı (Lav Adaları, 35×17) ve uyuyan varyantı: kullanıcı Lav Gölü'nü büyütüp ortasına bazalt düzlük ekleyecek, yeni görsel gelince yeni boyuta bağlanacak.
+
 ## OMEGA-YZ-150: kazan yaratığın yüzeye çıkış kararı (2026-12-16; kural sürümü 150, kayıt sürümü aynı)
 
 - **Sorun:** Kemik Açıklığı'nda (v2) Omegazar ve Omeganite satırlarında tur sınırı. İzden iki neden:
