@@ -1,6 +1,6 @@
 /**
  * Görev ALTSINIF-GOVDE-IKON (yalnız görünüm): alt sınıfın L6/L7 gövde ikonları yan yana (Dungeondex alt sınıf kartı).
- * Kaydı olmayan alt sınıfta hiçbir şey çizilmez.
+ * Kendi çizimi olmayan alt sınıf sınıfın genel L6/L7'sini gösterir (ayrı etiket yok; GOVDE-IKON-GENEL); ikon yoksa hiçbir şey çizilmez.
  */
 import { t } from '../i18n';
 import { GOVDE_KADEMELERI, govdeIkonlari } from './govdeIkon';

@@ -8,9 +8,22 @@
    "567": "tek satır 3 ikon (seviye 5-6-7): L6 ortadaki, L7 sağdaki; soldaki kullanılmaz",
    "47": "tek satır 4 ikon (seviye 4-7): L6 3., L7 4.",
    "dikey2": "üstteki L6, alttaki L7",
-   "alt-orta-sag": "Gladyatör: 2 sıra, alt sıranın ortası L6, sağı L7 (parçalar büyük kapamayla tek ikona)"
+   "alt-orta-sag": "Gladyatör: 2 sıra, alt sıranın ortası L6, sağı L7 (parçalar büyük kapamayla tek ikona)",
+   "genel": "sınıfın genel gövde ikonları (sayfada `genel: true`, ham sayfa alt-sinif-zirh/ klasörünün üstünde): üst sıra L1–L4, alt sıra L5–L7; çıktı govde-<sınıf>-l1..l7.webp, veride `genel`; L6/L7 kendi ikonu olmayan alt sınıfların yedeği"
   },
   "sayfalar": [
+   { "dosya": "govde-barbarian.jpg", "sinif": "barbarian", "duzen": "genel", "genel": true },
+   { "dosya": "govde-bard.jpg", "sinif": "bard", "duzen": "genel", "genel": true },
+   { "dosya": "govde-cleric.jpg", "sinif": "cleric", "duzen": "genel", "genel": true },
+   { "dosya": "govde-druid.jpg", "sinif": "druid", "duzen": "genel", "genel": true },
+   { "dosya": "govde-fighter.jpg", "sinif": "fighter", "duzen": "genel", "genel": true },
+   { "dosya": "govde-monk.jpg", "sinif": "monk", "duzen": "genel", "genel": true },
+   { "dosya": "govde-paladin.jpg", "sinif": "paladin", "duzen": "genel", "genel": true },
+   { "dosya": "govde-ranger.jpg", "sinif": "ranger", "duzen": "genel", "genel": true },
+   { "dosya": "govde-rogue.jpg", "sinif": "rogue", "duzen": "genel", "genel": true },
+   { "dosya": "govde-sorcerer.jpg", "sinif": "sorcerer", "duzen": "genel", "genel": true },
+   { "dosya": "govde-warlock.jpg", "sinif": "warlock", "duzen": "genel", "genel": true },
+   { "dosya": "govde-wizard.jpg", "sinif": "wizard", "duzen": "genel", "genel": true },
    { "dosya": "govde-barbarian-alt1.jpg", "sinif": "barbarian", "duzen": "std", "ogeler": ["varis-yolu", "element-yolu", "kaos-yolu", "saman-yolu"] },
    { "dosya": "govde-barbarian-alt2.jpg", "sinif": "barbarian", "duzen": "std", "ogeler": ["ilkelligin-yolu", "vahset-yolu", "heybet-yolu"] },
    { "dosya": "govde-barbarian-berserker-deneme.jpg", "sinif": "barbarian", "duzen": "dikey2", "ogeler": ["path-of-the-berserker"], "despill": "tum" },
