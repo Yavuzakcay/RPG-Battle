@@ -131,6 +131,8 @@ import { wishCandidates } from './battle/spells69';
 import { movableZoneOf } from './battle/zones';
 import { DANCE_COMBINED, danceAddProblem, danceMax } from './battle/danceLights';
 import { AvatarBadge, AvatarCircle } from './ui/Avatar';
+import { HAVADA, airLiftOf, airShadowBox, airShadowOpacity, coveredBy } from './ui/airToken';
+import { naturalLeft } from './ui/tokenMirror';
 import { facesLeft as tokenFacesLeft } from './ui/tokenFacing';
 import { isAirborne } from './battle/flight';
 import { LookFrame } from './ui/LookFrame';
@@ -1246,8 +1248,14 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     : active && mode === 'idle' ? movableHexes(state, moverFor(state, actorId)) : new Map<string, number>()), [state, active, actorId, mode, exploreOn, explorerId, airOn, airLevel]);
   // Kuyruk K71c: havadaki jetonun yukarı kayması (px; düzey başına, en çok bir jeton yarıçapı) ve seçili düzeyde mi.
   // Kuyruk U1a: süzülen (yere değmez) irtifa 0'da da hafif yukarıda ve gölgeli (K71c havadaki jetonla aynı çizim).
-  const airLift = (c: Combatant): number => (cellsOn(state) && (c.altitudeFt ?? 0) > 0 ? Math.min(TOKEN_R * 1.1, TOKEN_R * 0.45 + levelOf(c.altitudeFt ?? 0) * TOKEN_R * 0.1)
-    : (c.altitudeFt ?? 0) === 0 && hovers(c) ? TOKEN_R * 0.25 : 0);
+  // GARGANTUAN-UCUS (yalnız görünüm): yükselme jeton boyuyla ve irtifayla ölçeklenir (üst sınır yok; `ui/airToken.ts`).
+  const airLift = (c: Combatant): number => {
+    const alt = c.altitudeFt ?? 0;
+    const up = cellsOn(state) && alt > 0, hov = alt === 0 && hovers(c);
+    if (!up && !hov) return 0;
+    const R = TOKEN_R * readableScale(tokenScaleAt(c, state), readable);
+    return airLiftOf(up ? alt : 0, hov, R, TOKEN_R, tokenCenter(state, c).y - R - HAVADA.rozet.yazi * 2.4 * Math.max(1, readable.badge));
+  };
   const inLevel = (c: Combatant): boolean => { const b = bandOf(c); return b.lo <= airLevel && airLevel <= b.hi; };
   const onExit = props.onExit;
   const moved = useRef(false);
@@ -2477,6 +2485,12 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
             // Görev MB6b: binici bineğinden sonra (üstte) çizilir.
             const ordered = swallowedOnTop(ridersOnTop(state, cellsOn(state) ? [...drawOrder(shown)].sort((a, b) => (a.c.altitudeFt ?? 0) - (b.c.altitudeFt ?? 0)) : drawOrder(shown)));
             const r = TOKEN_R;
+            // GARGANTUAN-UCUS (yalnız görünüm): havadaki jetonun çizildiği yer; altında daha alçak bir yaratığın jetonu kalırsa
+            // o yaratık havadakinin üstünde küçük halkalı jetonla gösterilir (`peeks`; denemede yarı saydamlıktan temiz).
+            const drawnAt = (c: Combatant) => { const q = tokenCenter(state, c); const l = airLift(c); return l ? { x: q.x + TOKEN_R * HAVADA.kayX, y: q.y - l } : q; };
+            const aloftShown = ordered.filter((x) => x.view === 'normal' && airLift(x.c) > 0 && !riderStack(state, x.c) && !swallowedStack(x.c));
+            const peeks = ordered.filter((b) => b.view === 'normal' && aloftShown.some((a) => a.c.id !== b.c.id
+              && (b.c.altitudeFt ?? 0) < (a.c.altitudeFt ?? 0) && coveredBy(drawnAt(a.c), r * a.scale, drawnAt(b.c))));
             // Sürekli durum efektleri (Görev V, V2): jeton başına tek efekt (çoklu durumda sırayla), ekranda en çok sekiz
             // animasyon; efekt ayarı kapalıysa yok; tek seferlik hasar efekti oynarken o jetonun döngüsü duraklar.
             // Görev E1: efekt ayarı kapalıyken de durum gösterilir, yalnızca animasyonsuz (tek sabit kare). Tek seferlik efekt
@@ -2505,6 +2519,20 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                 {Object.values(state.combatants).filter((c) => c.pos && c.hp > 0 && !c.summon?.gone && isMultiHex(state, c)).map((c) => (
                   <g key={`body${c.id}`} className={`body-base ${c.side}`}>{bodyOf(state, c).map((h) => <polygon key={hexKey(h)} points={hexPoints(h, 0.94)} />)}</g>
                 ))}
+                {/* GARGANTUAN-UCUS: havadaki yaratığın gölgesi asıl yerde (gövde izinin ortası, gövde genişliğinde), bütün jetonların
+                    altında: kendi resmi kararmış, basık ve yarı saydam; resimsiz jetonda elips. Yükseldikçe solar. */}
+                {aloftShown.map(({ c }) => {
+                  const b = airShadowBox(bodyOf(state, c).map(hexCenter), HEX_W);
+                  const op = airShadowOpacity(c.altitudeFt ?? 0);
+                  const src = c.avatar.src;
+                  if (!src) return <ellipse key={`sh${c.id}`} cx={b.cx} cy={b.cy} rx={b.w / 2} ry={b.h / 2} className="air-shadow" style={{ opacity: op }} />;
+                  const flip = (!c.civilian && facesLeft(c)) !== naturalLeft(src);
+                  return (
+                    <image key={`sh${c.id}`} href={src.startsWith('data:') ? src : `${BASE}${src}`} x={b.cx - b.w / 2} y={b.cy - b.h / 2} width={b.w} height={b.h}
+                      preserveAspectRatio="none" className="air-shadow-img" style={{ opacity: op, filter: `brightness(0) blur(${HAVADA.golge.bulanik}px)` }}
+                      transform={flip ? `translate(${2 * b.cx} 0) scale(-1 1)` : undefined} />
+                  );
+                })}
                 {moveAim && actor && isMultiHex(state, actor) && (
                   <g key="bodyAim" className="body-base aim">{bodyAt(state, actor, moveAim.to).map((h) => <polygon key={hexKey(h)} points={hexPoints(h, 0.94)} />)}</g>
                 )}
@@ -2560,7 +2588,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                 const scale = stack ? scale0 * stack.scale : shared ? scale0 * SHARE_SHIFT.olcek : scale0;
                 const p0 = tokenCenter(state, c);
                 const lift = airLift(c);
-                const p1 = lift ? { x: p0.x + TOKEN_R * 0.35, y: p0.y - lift } : p0;
+                const p1 = lift ? { x: p0.x + TOKEN_R * HAVADA.kayX, y: p0.y - lift } : p0;
                 const p = stack ? { x: p1.x, y: p1.y - r * stack.lift } : shared ? { x: p1.x + r * SHARE_SHIFT.x, y: p1.y + r * SHARE_SHIFT.y } : p1;
                 const mk0 = c.hp > 0 && !c.summon?.gone && view === 'normal' ? swarmKind(c) : null;
                 if (mk0) moteItems.push({ id: c.id, x: p.x, y: p.y, r: r * Math.max(1, scale), kind: mk0 });
@@ -2582,8 +2610,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                 const top = p.y - r * scale;
                 return (
                   <g key={c.id} className={dipFt === null ? cls : `${cls} dipte`}>
-                    {lift > 0 && <ellipse cx={p0.x} cy={p0.y + r * 0.55} rx={r * 0.8} ry={r * 0.26} className="air-shadow" aria-hidden="true" />}
-                    {lift > 0 && <line x1={p0.x} y1={p0.y + r * 0.5} x2={p.x} y2={p.y + r * 0.9} className="air-tether" aria-hidden="true" />}
+                    {/* GARGANTUAN-UCUS: gölge yerde ayrı katmanda (bütün jetonların altında); ip gölgeden jetonun ayağına. */}
+                    {lift > 0 && <line x1={p0.x} y1={p0.y} x2={p.x} y2={p.y + r * scale * 0.85} className="air-tether" aria-hidden="true" />}
                     {filters.includes('prone') && <ellipse cx={p.x} cy={p.y + r * 0.62} rx={r * 0.95} ry={r * 0.32} className="prone-shadow" aria-hidden="true" />}
                     <g className="token-filter" style={look.filter || look.opacity < 1 ? { filter: look.filter || undefined, opacity: look.opacity } : undefined}
                       transform={look.shrink < 1 || look.tilt ? `translate(${p.x} ${p.y}) rotate(${look.tilt ?? 0}) scale(${look.shrink}) translate(${-p.x} ${-p.y})` : undefined}>
@@ -2653,8 +2681,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                     {(() => {
                       // Kuyruk A2: en çok 3 rozet (öncelik veriden), fazlası "+N".
                       const all = [...statusIcons(c), ...effectIcons(state, c), ...(c.concentration ? [{ key: 'conc', icon: '◎', title: t().view.concentrating(c.concentration.spell) }] : []), ...(needSensed(state, c) ? [{ key: 'need', icon: '🕯', title: N.featureName['imza:imza_hizir/sense-of-need'] ?? 'Muhtaç Sezgisi' }] : []),
-                        // Kuyruk S2: irtifa rozeti.
-                        ...((c.altitudeFt ?? 0) > 0 ? [{ key: 'alt', icon: `${climbingAloft(c) ? '⇡' : '↑'}${c.altitudeFt}`, title: climbingAloft(c) ? B.k68.climbing(c.altitudeFt ?? 0, atCeiling(state, c)) : B.s2.altitude(c.altitudeFt ?? 0) }] : []),
+                        // Kuyruk S2: irtifa rozeti (GARGANTUAN-UCUS: ayrı, okunur rozet; aşağıda `alt-pill`).
                         // Kuyruk K66a: yarıkta (eksi irtifa).
                         ...((c.altitudeFt ?? 0) < 0 ? [{ key: 'alt', icon: `↓${-(c.altitudeFt ?? 0)}`, title: B.k66.inFissure(-(c.altitudeFt ?? 0)) }] : []),
                         // Kuyruk K66b: enkaz altında.
@@ -2683,6 +2710,18 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                         </g>
                       );
                     })()}
+                    {(c.altitudeFt ?? 0) > 0 && (() => {
+                      // GARGANTUAN-UCUS: irtifa rozeti jetonun tepesinde, koyu zeminli ve okunur (okunabilirlik çarpanıyla büyür).
+                      const label = `${climbingAloft(c) ? '⇡' : '↑'}${c.altitudeFt} ft`;
+                      const fs = HAVADA.rozet.yazi, w = label.length * fs * 0.58 + fs * 0.9, h = fs * 1.35;
+                      return (
+                        <g className="alt-pill" transform={`translate(${p.x},${Math.max(h * readable.badge + 4, top - 4)}) scale(${Math.max(1, readable.badge).toFixed(2)})`}>
+                          <title>{climbingAloft(c) ? B.k68.climbing(c.altitudeFt ?? 0, atCeiling(state, c)) : B.s2.altitude(c.altitudeFt ?? 0)}</title>
+                          <rect x={-w / 2} y={-h} width={w} height={h} rx={h / 2} />
+                          <text x={0} y={-h * 0.28} style={{ fontSize: fs }}>{label}</text>
+                        </g>
+                      );
+                    })()}
                     {c.asleep && (
                       <g className="zzz" transform={`translate(${p.x + r * 0.62},${Math.max(30, Math.min(top + r * 0.4, p.y - r * 0.7))})`}>
                         <rect x={-4} y={-22} width={58} height={28} rx={14} />
@@ -2692,24 +2731,35 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                   </g>
                 );
               }),
+              <g key="peeks" className="air-peeks" aria-hidden="true">
+                {peeks.map(({ c }) => { const q = drawnAt(c); const pr = TOKEN_R * HAVADA.ortme.isaretR; return (
+                  <g key={`pk${c.id}`} className={`air-peek ${c.side}`}>
+                    <circle cx={q.x} cy={q.y} r={pr} className="air-peek-ring" />
+                    <AvatarCircle avatar={c.avatar} cx={q.x} cy={q.y} r={pr * 0.9} flip={!c.civilian && facesLeft(c)} scale={1} />
+                  </g>
+                ); })}
+              </g>,
               <Suspense key="swarm-motes" fallback={null}>
                 <SwarmMotes motes={planMotes(moteItems, { enabled: fxOn, reduceMotion, budget: MAX_ANIMATED - fxShotInfo.count - loopAnimated.length - floats.length })} />
               </Suspense>,
               // Tıklama alanları en üstte, her jetonun yalnızca kendi altıgeninde: büyük jeton komşuyu kapatmaz.
               // Görev SWARM95: paylaşılan altıgende sürünün (kaymış, küçük) tıklama alanı en sonda (üstte).
               <g key="hits" className="token-hits">
-                {[...ordered.filter(({ c }) => !(airOn && !inLevel(c)))].sort((a, b) => Number(swarmShared(a.c)) - Number(swarmShared(b.c))).flatMap(({ c }) => bodyOf(state, c).map((h, i) => {
+                {/* GARGANTUAN-UCUS: havadakinin alanları önce (altta): üstüne binen yerdeki yaratık kendi altıgeninden seçilir. */}
+                {[...ordered.filter(({ c }) => !(airOn && !inLevel(c)))].sort((a, b) => (Number(swarmShared(a.c)) * 2 + Number(airLift(a.c) <= 0)) - (Number(swarmShared(b.c)) * 2 + Number(airLift(b.c) <= 0))).flatMap(({ c, scale }) => {
                   // Görev A6: çok altıgenli gövdenin her altıgeni tıklanır (tek altıgenlide yalnızca kendi altıgeni).
-                  // Kuyruk K71c: havadaki jetonun tıklama alanı kaldırılmış konumunda.
+                  // GARGANTUAN-UCUS: havadaki jetonun alanı gövde izi (gölge, asıl yer) + kaldırılmış resmin üstünde tek daire.
                   const sh = !riderStack(state, c) && !swallowedStack(c) && swarmShared(c);
-                  const p = ((q, l) => ({ x: q.x + (l ? TOKEN_R * 0.35 : 0) + (sh ? r * SHARE_SHIFT.x : 0), y: q.y - l + (sh ? r * SHARE_SHIFT.y : 0) }))(hexCenter(h), airLift(c));
+                  const l = airLift(c);
+                  const spots = bodyOf(state, c).map((h) => ({ x: hexCenter(h).x + (sh ? r * SHARE_SHIFT.x : 0), y: hexCenter(h).y + (sh ? r * SHARE_SHIFT.y : 0), rr: sh ? r * SHARE_SHIFT.olcek : r }));
+                  if (l > 0) { const q = drawnAt(c); spots.push({ x: q.x, y: q.y, rr: r * Math.max(1, scale) * 0.75 }); }
                   const pr = press(c.pos as Offset);
-                  return (
-                    <circle key={i ? `${c.id}:${i}` : c.id} cx={p.x} cy={p.y} r={sh ? r * SHARE_SHIFT.olcek : r} className={`hit${setup ? ' draggable' : ''}`} data-id={c.id} data-hex={hexKey(c.pos as Offset)}
+                  return spots.map((p, i) => (
+                    <circle key={i ? `${c.id}:${i}` : c.id} cx={p.x} cy={p.y} r={p.rr} className={`hit${setup ? ' draggable' : ''}`} data-id={c.id} data-hex={hexKey(c.pos as Offset)}
                       onClick={() => onToken(c)} {...pr}
                       onPointerDown={(e) => { pr.onPointerDown(); if (setup) { dragId.current = c.id; setSelected(c.id); (e.target as Element).releasePointerCapture?.(e.pointerId); } }} />
-                  );
-                }))}
+                  ));
+                })}
               </g>,
             ];
           })()}

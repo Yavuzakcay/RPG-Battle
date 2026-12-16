@@ -2,6 +2,40 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## GARGANTUAN-UCUS: havadaki jeton ve Gargantuan seçici uyarıları (2026-12-16; yalnız görünüm, kural sürümü ve kayıt sürümü aynı)
+
+- **Denetim:** v2 (3 ft) haritada Kadim Beyaz Ejderha: havadaki jeton yerdekinden ayırt edilmiyordu (yükselme en çok 25 px, 30 ft ile 60 ft
+  aynı; gölge 37×12 px'lik elips ve büyük jetonun arkasında görünmüyordu; irtifa yalnız 25×15 px'lik "↑60"), yerdeki yaratığın jetonu
+  uçan ejderhanın resminin altında tamamen kayboluyordu. Buzul Tapınağı ve Ork Kampı (35×18) seçicide Gargantuan'a izin veriyor ama
+  haritada 37 altıgenlik gövdeye hiç çapa yok, savaş başlamıyordu ("Henüz yerleşmeyenler var"). Ret metni 3 ft haritada yanlıştı
+  ("19 altıgen, en az 21×11").
+- **Kullanıcı kararları:** gölge asıl yerde, bütün jetonların altında, gövdeye göre boyutta, yaratığın kendi resmi kararmış/basık/yarı
+  saydam; yükselme jeton boyuyla ve irtifayla, 25 px sınırı yok; altında kalan yaratık için saydamlık ya da işaret (görüntüye bakılarak);
+  irtifa rozeti büyük; Gargantuan jeton ölçeği 3 → 4,5 denenip çok büyükse 4; ret metni ölçeğe göre; açık alan yoksa seçicide uyarı.
+  Ayrı uçuş pozu yok.
+- **Uygulama (`src/ui/airToken.ts`, değerler `data/token-sizes.json` `havada`):** yükselme R × (0,25 + min(irtifa, 60) / 40 +
+  max(0, irtifa − 60) / 200), R = jetonun çizilen yarıçapı (en az 1,2 × Medium); harita üst kenarında jeton ve rozet haritanın dışına
+  taşmasın diye sınırlanır (⚠ orada 30/60 ft farkı küçülür, rozet gösterir). Gölge `beams` katmanında (gövde tabanının yanında, bütün
+  jetonların altında), gövde izi genişliğinin 0,9'u, boy × 0,42, opaklık 0,5'ten yükseldikçe 0,28'e. İp gölgeden jetonun ayağına.
+  İrtifa rozeti (`alt-pill`) jetonun tepesinde koyu zeminli "↑60 ft"; durum rozetlerinden çıktı (eksi irtifa, yarık, aynen).
+- **Örtme seçimi:** iki seçenek ekran görüntüsüyle denendi (Açık Buzul, ejderha 30 ft'te Bor ile Mira'nın üstünde). Yarı saydam ejderha
+  (0,6) bulanık, ejderha da altındaki de okunmuyor; **işaret seçildi:** havadakinin resmi altında kalan daha alçak yaratık, havadakinin
+  üstünde halkalı küçük jetonla (yarıçap 0,75 × Medium, taraf renginde halka) gösterilir.
+- **Tıklama alanı:** havadaki yaratığın alanı gövde izi (gölge, asıl yer) + kalkmış resmin üstünde tek daire; havadakinin alanları önce,
+  yerdekiler sonra çizilir (üst üste binen yerde yerdeki yaratık kendi altıgeninden seçilir). Eski: gövde altıgenleri yükselme kadar kayık.
+- **Gargantuan ölçeği 4:** 4,5'te jeton gövde izinin %87'si (Medium'da %72) ve 60 ft'te ekranın üçte birini kaplıyor; 4'te oran %77,
+  Medium'a yakın. 5 ft haritalarda da geçerli (ölçek tek tablo).
+- **Seçici:** ret metni `gargantuanSmall(altıgen, sütun, satır)` ölçekten (`hexCountAt`, `gargantuanMinGrid`). Yeni `gargantuanHasRoom`
+  / `gargantuanNoRoom` (`src/app/setup.ts`): haritanın (varyantın) en az bir çapasında gövdenin bütün altıgenleri `placeProblem`'den
+  geçiyor mu (diğer yaratıklar sayılmaz; yüzücü için derin su serbest; boyut sınırı altındaysa motorun Huge yedeği); önbellekli. Yoksa
+  plan sorunu "Bu haritada sığacak yer yok" + canavar satırında ⚠. Bugün 0 çapalı: Buzul Tapınağı, Ork Kampı.
+- **⚠ Bulunan ek hata:** GM kurulumunun "Çok altıgen" kutusu varsayılan kapalı görünüyordu, ama kapalı değer motora hiç gönderilmediği
+  için 3 ft haritada motor çok altıgeni hep açıyordu (`multiHexDefault`); seçici uyarıları bu yüzden hiç çalışmıyordu. Seçici artık
+  motorun gerçek değerini kullanır, kutu 3 ft haritada açık ve kilitli görünür. Sonuç: 25×12 v2 haritalarda (Gemi, Dere Kenarı)
+  Gargantuan artık seçilemez (eskiden kurulup motorun Huge yedeğiyle oynanıyordu).
+- **Testler:** `src/ui/airToken.test.ts`, `src/app/gargantuanRoom.test.ts`; güncellenen: `src/ui/tokenSize.test.ts` (G 3 → 4, kullanıcı
+  kararı), `src/battle/k69.test.ts` (ret metni artık ölçek parametreli işlev).
+
 ## V2-KILIT-A: yolu kesen kapı yapay zekâsı (2026-12-16; kural sürümü 148, kayıt sürümü aynı)
 
 - **Sorun:** v2 Dağ Karakolu'nda (`k29-dag-karakol`, 3 ft) Kongark satırı 30 tur kilitleniyordu (Normal 0/4, ort. 31 tur):
