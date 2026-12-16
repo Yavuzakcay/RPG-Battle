@@ -2,9 +2,19 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ALTSINIF-GOVDE-IKON-2: Kutsal Hiddet ve Sadelik çizimleri bağlandı, L6/L7 eşya evresi (2026-12-16; yalnız görünüm, kural ve kayıt sürümü aynı)
+
+- **Kullanıcı kararı (1):** L6/L7 karakter seviyesi değil, gövde eşyasının evresi. Seviyeye göre seçim kuralı yazılmaz; eşya evre
+  sistemi gelince bağlanır, o zamana dek Dungeondex alt sınıf kartı yeterli.
+- **Kullanıcı kararı (2):** eski adlı çizimler yeni adın aynı alt sınıfıysa yeni kimliğe bağlanır. İkisi de aynı: `vahset-yolu`
+  Vahşet Yolu → Kutsal Hiddet Yolu (`icerik/_ad-degisiklikleri.md`, yerel; kimlik, 4 özellik, seviye ve sıra aynı, yalnız adlar),
+  `warrior-of-the-open-hand` Açık El Savaşçısı → Sadelik Disiplini (`harita/belgeler/AS2-FARKLAR.md`; SRD Warrior of the Open Hand,
+  özellikler aynı). barbarian-alt2 sütun 2 ve monk-alt1 sütun 1 bu kimliklere bağlandı (4 ikon + küçük kopyaları; kalan 186 dosya
+  yeniden kesimde bayt bayt aynı). Genel ikonda kalan 29 → 27, eşlenen 92 → 94 alt sınıf (+ Kanarya `ekler`), kalıntı 190/190 eşik altı.
+
 ## ALTSINIF-GOVDE-IKON: alt sınıf gövde ikonları, L6 ve L7 (2026-12-16; yalnız görünüm, kural ve kayıt sürümü aynı)
 
-- **Kapsam:** her alt sınıfın gövde eşyası (zırh/cüppe) için seviye kademesi L6 ve L7. L1–L5 sınıfın genel ikonları
+- **Kapsam:** her alt sınıfın gövde eşyası (zırh/cüppe) için evre L6 ve L7 (eşyanın evresi, karakter seviyesi değil; ALTSINIF-GOVDE-IKON-2). L1–L5 sınıfın genel ikonları
   (`assets-ham/esya/govde-<sınıf>.jpg`) bu görevde kesilmedi; L4–L5'e alt sınıf rengi sonra kodla eklenecek.
 - **Eşleme dosyası:** istenen `data/silah-govde-ikon-esleme.json` hiçbir dalda yoktu; aynı adla oluşturuldu (`govde` bölümü elle:
   sayfa, düzen, sütun sahipleri, ödünç, bağlanmayan ve genel ikonda kalanlar; `silah` ileride için boş). Kesim
@@ -17,10 +27,10 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   kenarındaki açık çizgi (2–3 px) yok sayılır; birbirine değen alt sıra ikonları en dolu satırın sütun merkezlerine göre en az kesen
   dikişle ayrılır; Gladyatör'ün parçaları en yakın gövdeye bağlanır, sayfa rakamları atılır. Kalıntı ölçümü 186/186 eşik altında.
 - **Yorumlar (⚠):** `vahset-yolu` (artık Kutsal Hiddet) ve `warrior-of-the-open-hand` (artık Sadelik) görev listesinde "genel ikon"
-  olduğu için eski adlı çizimleri (Vahşet, Açık El) bağlanmadı. Keskinlik'e A (monk-alt1) bağlandı, B yedek. İnfazcı'nın ayrı sayfası
+  olduğu için eski adlı çizimleri (Vahşet, Açık El) bağlanmadı (ALTSINIF-GOVDE-IKON-2'de bağlandı). Keskinlik'e A (monk-alt1) bağlandı, B yedek. İnfazcı'nın ayrı sayfası
   yok; rogue-alt2 sütun 4 ("İnfazcı-yedek") bağlandı. Kanarya veride alt sınıf değil: dosyası yazıldı, `data/govde-ikon.json` `ekler`'de.
 - **Oyunda:** Dungeondex alt sınıf kartında "Gövde görünümü" (L6, L7; `src/ui/GovdeIkonlari.tsx`, okuyucu `src/ui/govdeIkon.ts`).
-  Karakterin seviyesine göre kademe seçimi ve L1–L5 yok (seviye ↔ kademe eşlemesi kararı bekliyor). Kontrol `/onizleme-govde.html`.
+  L1–L5 yok; evre seçimi eşya evre sistemiyle gelecek (ALTSINIF-GOVDE-IKON-2). Kontrol `/onizleme-govde.html`.
 ## BUMERANG-PR1: bumerang bekleme mekaniği ve düz Boomerang (2026-12-16; kural sürümü 147, kayıt sürümü 42)
 
 - **Kaynak:** `harita/belgeler/BUMERANG-PLAN.md` §1–2 (kullanıcı onaylı mekanik istisnası). Kural: tur N atılır, N + 1 uçuşta,

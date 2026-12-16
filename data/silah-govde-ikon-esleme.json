@@ -1,5 +1,5 @@
 {
- "note": "Görev ALTSINIF-GOVDE-IKON (elle): alt sınıf gövde (zırh/cüppe) ikonlarının ham sayfa düzeni ve sahipliği. Seviye kademeleri: L1–L5 sınıfa özgü genel ikonlar (assets-ham/esya/govde-<sınıf>.jpg, henüz kesilmedi; L4–L5'e alt sınıf rengi kodla eklenecek), L6 ve L7 alt sınıfa özgü (bu dosya). `silah` bölümü ileride silah ikonları için ayrıldı (boş). Kesim: python -X utf8 scripts/altsinif-govde-ikon.py → public/esya/govde/ + data/govde-ikon.json + harita/belgeler/ALTSINIF-GOVDE-IKON.md.",
+ "note": "Görev ALTSINIF-GOVDE-IKON (elle): alt sınıf gövde (zırh/cüppe) ikonlarının ham sayfa düzeni ve sahipliği. Evreler gövde eşyasının evresidir (karakter seviyesi değil; eşya evre sistemi gelince bağlanır): L1–L5 sınıfa özgü genel ikonlar (assets-ham/esya/govde-<sınıf>.jpg, henüz kesilmedi; L4–L5'e alt sınıf rengi kodla eklenecek), L6 ve L7 alt sınıfa özgü (bu dosya). `silah` bölümü ileride silah ikonları için ayrıldı (boş). Kesim: python -X utf8 scripts/altsinif-govde-ikon.py → public/esya/govde/ + data/govde-ikon.json + harita/belgeler/ALTSINIF-GOVDE-IKON.md.",
  "silah": {},
  "govde": {
   "kaynak": "assets-ham/esya/alt-sinif-zirh/ (depo dışı; ana checkout'ta)",
@@ -12,7 +12,7 @@
   },
   "sayfalar": [
    { "dosya": "govde-barbarian-alt1.jpg", "sinif": "barbarian", "duzen": "std", "ogeler": ["varis-yolu", "element-yolu", "kaos-yolu", "saman-yolu"] },
-   { "dosya": "govde-barbarian-alt2.jpg", "sinif": "barbarian", "duzen": "std", "ogeler": ["ilkelligin-yolu", "_vahset", "heybet-yolu"] },
+   { "dosya": "govde-barbarian-alt2.jpg", "sinif": "barbarian", "duzen": "std", "ogeler": ["ilkelligin-yolu", "vahset-yolu", "heybet-yolu"] },
    { "dosya": "govde-barbarian-berserker-deneme.jpg", "sinif": "barbarian", "duzen": "dikey2", "ogeler": ["path-of-the-berserker"], "despill": "tum" },
    { "dosya": "govde-bard-alt1.jpg", "sinif": "bard", "duzen": "std", "ogeler": ["college-of-lore", "agit-koleji", "akrobat-koleji", "arzu-koleji"] },
    { "dosya": "govde-bard-alt2.jpg", "sinif": "bard", "duzen": "std", "ogeler": ["varolus-koleji", "imza_sair"] },
@@ -28,7 +28,7 @@
    { "dosya": "govde-fighter-imparator.jpg", "sinif": "fighter", "duzen": "47", "ogeler": ["imza_imparator"] },
    { "dosya": "govde-fighter-gladyator.jpg", "sinif": "fighter", "duzen": "alt-orta-sag", "ogeler": ["champion"], "kapama": 0, "ayri": 100, "birlestir": 40, "despill": "tum" },
    { "dosya": "govde-fighter-yeniceri.jpg", "sinif": "fighter", "duzen": "dikey2", "ogeler": ["samuray"] },
-   { "dosya": "govde-monk-alt1.jpg", "sinif": "monk", "duzen": "std", "ogeler": ["_acik-el", "astral-disiplini", "azizlik-disiplini", "keskinlik-disiplini"] },
+   { "dosya": "govde-monk-alt1.jpg", "sinif": "monk", "duzen": "std", "ogeler": ["warrior-of-the-open-hand", "astral-disiplini", "azizlik-disiplini", "keskinlik-disiplini"] },
    { "dosya": "govde-monk-alt2.jpg", "sinif": "monk", "duzen": "std", "ogeler": ["element-disiplini", "isik-disiplini", "karanlik-disiplini", "_keskinlik-b"] },
    { "dosya": "govde-monk-ejder.jpg", "sinif": "monk", "duzen": "47", "ogeler": ["ejderha-disiplini"] },
    { "dosya": "govde-paladin-alt1.jpg", "sinif": "paladin", "duzen": "std", "ogeler": ["oath-of-devotion", "antik-yemin", "biat-yemini", "fetih-yemini"] },
@@ -63,22 +63,18 @@
    { "sayfa": "govde-wizard-alt2-onceki.jpg", "kaynakSutun": "_serap-eski", "kaynakSeviye": "l6", "sinif": "wizard", "alt": "simya-ogretisi", "seviyeler": ["l6", "l7"], "not": "tek kıyafet: eski Serap L6'sı Simya'nın L6 ve L7'si" }
   ],
   "baglanmayan": [
-   { "sayfa": "govde-barbarian-alt2.jpg", "sutun": 2, "ad": "Vahşet", "neden": "`vahset-yolu` kimliğinin adı artık Kutsal Hiddet Yolu; Kutsal Hiddet genel ikonda kalır (görev listesi)" },
-   { "sayfa": "govde-monk-alt1.jpg", "sutun": 1, "ad": "Açık El", "neden": "`warrior-of-the-open-hand` kimliğinin adı artık Sadelik Disiplini; Sadelik genel ikonda kalır (görev listesi)" },
    { "sayfa": "govde-monk-alt2.jpg", "sutun": 4, "ad": "Keskinlik-B", "neden": "Keskinlik'e A (monk-alt1 sütun 4) bağlandı; B yedek" },
    { "sayfa": "govde-fighter-alt3.jpg", "sutun": 3, "ad": "İmparator-yedek", "neden": "İmparator kendi sayfasından (govde-fighter-imparator)" },
    { "sayfa": "govde-druid-alt2-uyku-yeni.jpg", "sutun": 3, "ad": "siyah-bordo", "neden": "kullanılmaz" },
    { "sayfa": "govde-wizard-koray-savas-modu.jpg", "sutun": 0, "ad": "Koray savaş modu", "neden": "yalnız Serüven için saklanır, oyuna bağlanmaz" }
   ],
   "genelIkon": [
-   { "sinif": "barbarian", "alt": "vahset-yolu", "ad": "Kutsal Hiddet Yolu", "neden": "çizilmedi" },
    { "sinif": "barbarian", "alt": "imza_geride_kalan", "ad": "Geride Kalanın Yolu", "neden": "çizilmedi" },
    { "sinif": "bard", "alt": "hatip-koleji", "ad": "Hatip Koleji", "neden": "çizilmedi" },
    { "sinif": "bard", "alt": "islik-koleji", "ad": "Islık Koleji", "neden": "çizilmedi" },
    { "sinif": "cleric", "alt": "demirci-alani", "ad": "Demirci Manastırı", "neden": "çizilmedi" },
    { "sinif": "druid", "alt": "circle-of-the-land", "ad": "Toprak Çemberi", "neden": "çizilmedi" },
    { "sinif": "druid", "alt": "curuyus-cemberi", "ad": "Çürüyüş Çemberi", "neden": "çizilmedi" },
-   { "sinif": "monk", "alt": "warrior-of-the-open-hand", "ad": "Sadelik Disiplini", "neden": "çizilmedi (Açık El çizimi eski ada ait)" },
    { "sinif": "monk", "alt": "ayyaslik-disiplini", "ad": "Diyojen Disiplini", "neden": "çizilmedi" },
    { "sinif": "monk", "alt": "olumsuzluk-disiplini", "ad": "Ölümsüzlük Disiplini", "neden": "çizilmedi" },
    { "sinif": "monk", "alt": "imza_bilge", "ad": "Yaşlı Bilge Disiplini", "neden": "çizilmedi" },
