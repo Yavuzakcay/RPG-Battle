@@ -1106,7 +1106,7 @@
     {
       "id": "ancient-blue-dragon",
       "ad": "Mavi ejderha (Kadim, SRD)",
-      "senaryo": "col",
+      "senaryo": "k29-col-gemi-enkazi",
       "seviye": 20,
       "normal": {
         "ancient-blue-dragon": 1,
@@ -1427,7 +1427,7 @@
     {
       "id": "ancient-brass-dragon",
       "ad": "Pirinç ejderha (Kadim, SRD)",
-      "senaryo": "col",
+      "senaryo": "k29-col-gemi-enkazi",
       "seviye": 20,
       "normal": {
         "ancient-brass-dragon": 1,
@@ -1665,7 +1665,7 @@
     {
       "id": "ancient-gold-dragon",
       "ad": "Altın ejderha (Kadim, SRD)",
-      "senaryo": "col",
+      "senaryo": "k29-col-gemi-enkazi",
       "seviye": 20,
       "normal": {
         "ancient-gold-dragon": 1,
