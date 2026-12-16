@@ -1,6 +1,6 @@
 /** Karakter formundan ve canavar şablonundan savaşçı oluşturma, savaşı başlatma. */
 import { BECERI_SRD_VERSION } from './beceriSrdSurum';
-import { YENILENME_VERSION, sifirdanKalkar } from './yenilenmeSurum';
+import { YENILENME_VERSION, YENILENME151_VERSION, sifirdanKalkar } from './yenilenmeSurum';
 import { hexV2On } from './hexV2Surum';
 import { izgaraSurumu } from './v2HaritaSurum';
 import ayakIzi from '../../data/ayak-izi.json';
@@ -786,6 +786,8 @@ export function combatantFromMonster(
     regenPending: false,
     // Görev YENILENME-149 (149+, SRD 5.2.1): 0 HP'den kalkma yalnız listedeki canavarda (Troll, Troll Limb).
     ...(v >= YENILENME_VERSION && monster.regeneration ? { regenSifir: sifirdanKalkar(sablon ?? monster.id) } : {}),
+    // Görev YENILENME-151 (151+, SRD 5.2.1): ateş/asidin yenilenmeyi kesmesi de yalnız aynı listede (Troll ailesi).
+    ...(v >= YENILENME151_VERSION && monster.regeneration ? { regenAtesAsit: sifirdanKalkar(sablon ?? monster.id) } : {}),
     life: 'alive',
     deathSaves: { successes: 0, failures: 0 },
     weaponOptions: [],

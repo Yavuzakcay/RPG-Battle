@@ -2,6 +2,13 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## YENILENME-151: ateş/asit yalnız Troll ailesinin yenilenmesini keser (2026-12-16; kural sürümü 151, kayıt sürümü aynı)
+
+- **Karar (kullanıcı):** SRD 5.2.1 düzeltmesi, yeni mekanik değil. SRD'de "If the troll takes Acid or Fire damage, this trait doesn't function on the troll's next turn" yalnız Troll ve Troll Limb metninde; Oni ve Shield Guardian'ın Regeneration'ı ateş/asitle kesilmez ("if it has at least 1 Hit Point"), özgün Lighty ve Lightaur'da da bu kural yok. 149'un mantığıyla aynı liste (`data/yenilenme.json` `sifirdanKalkar`) ve aynı biçim: 151+ kurulan canavar savaşçısına `regenAtesAsit` yazılır (`create.ts`), alan yoksa (150 ve altı kayıt/replay) eski davranış.
+- **Değişen yerler:** `damage-effects.ts` `regen_blocked` (ateş/asit) yalnız `regenAtesAsit !== false`; yapay zekânın yenilenen hedefe ateş/asit tercihi (`ai.ts` `regenCuttable`, `yenilenmeKesme` çarpanı) aynı koşulla; Game Master kurulumundaki "ateş ya da asit hasarı ister" uyarısı (`encounterWarn.ts` `regenWarning`) yalnız 0 HP'den kalkan ve ateş/asitle kesilen düşmana (149'dan beri Oni ve ötekiler 0 HP'de öldüğü için uyarı zaten yersizdi).
+- **Doğrulama:** `src/battle/yenilenme151.test.ts` (Troll/Troll Limb kesilir, Oni/Shield Guardian/Lighty/Lightaur 151'de kesilmez, 150'de kesilir, alansız eski kayıt, uyarı); regresyon `src/sim/yenilenme151Regresyon.test.ts` Çöl/Kale/Mağara/Orman 1 tohum 151 = 150.
+- **Etki:** Lightaur/Lighty satırlarında ateş/asit artık yenilenmeyi durdurmuyor; denge etkisi yeniden ölçümde (57 satır, 100 tohum) görülecek, düzeltilmez.
+
 ## OMEGA-YZ-150: kazan yaratığın yüzeye çıkış kararı (2026-12-16; kural sürümü 150, kayıt sürümü aynı)
 
 - **Sorun:** Kemik Açıklığı'nda (v2) Omegazar ve Omeganite satırlarında tur sınırı. İzden iki neden:

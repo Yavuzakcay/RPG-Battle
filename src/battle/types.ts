@@ -1312,6 +1312,8 @@ export interface Combatant {
   regenPending: boolean;
   /** Görev YENILENME-149 (149+ kurulan canavar): 0 HP'den kalkar mı (`data/yenilenme.json`); yoksa (148 ve altı) eski davranış: kalkar. */
   regenSifir?: boolean;
+  /** Görev YENILENME-151 (151+ kurulan canavar): ateş/asit yenilenmeyi keser mi (aynı liste, `data/yenilenme.json`); yoksa (150 ve altı) keser. */
+  regenAtesAsit?: boolean;
   /** Karakterin yaşam durumu: ayakta, ölmekte (0 HP), stabil veya ölü. */
   life: 'alive' | 'dying' | 'stable' | 'dead';
   /** Görev A5: her turda ek bonus eylem sayısı (sınıf/alt sınıf özelliği `stat: extraBonusActions`). */
