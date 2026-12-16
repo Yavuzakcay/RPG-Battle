@@ -26,6 +26,10 @@
     "l6": "esya/govde/govde-barbarian-saman-yolu-l6.webp",
     "l7": "esya/govde/govde-barbarian-saman-yolu-l7.webp"
    },
+   "vahset-yolu": {
+    "l6": "esya/govde/govde-barbarian-vahset-yolu-l6.webp",
+    "l7": "esya/govde/govde-barbarian-vahset-yolu-l7.webp"
+   },
    "varis-yolu": {
     "l6": "esya/govde/govde-barbarian-varis-yolu-l6.webp",
     "l7": "esya/govde/govde-barbarian-varis-yolu-l7.webp"
@@ -191,6 +195,10 @@
    "keskinlik-disiplini": {
     "l6": "esya/govde/govde-monk-keskinlik-disiplini-l6.webp",
     "l7": "esya/govde/govde-monk-keskinlik-disiplini-l7.webp"
+   },
+   "warrior-of-the-open-hand": {
+    "l6": "esya/govde/govde-monk-warrior-of-the-open-hand-l6.webp",
+    "l7": "esya/govde/govde-monk-warrior-of-the-open-hand-l7.webp"
    }
   },
   "paladin": {
