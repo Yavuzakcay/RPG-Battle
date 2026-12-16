@@ -35,7 +35,7 @@ Süreler tahmindir (tek oturumda odaklı çalışma saati; uzun ölçüm koşula
    (`mapOf(state)`) geçer ve bu alana göre doğru kaydı okur. Ses, Serüven, yerleşim ve canavar ortamı kimlikle çalışmaya devam eder.
    - Elenen seçenek: v2'ye ayrı kimlik vermek. Bütün kimlik eşlemeleri iki katına çıkar ve sessiz kopukluk riski doğar.
 3. **Harita başına açılır:** `data/v2-harita.json` açık listesi. Sorunlu harita tek satırla v1'e döner.
-4. **Kural sürümü 143** (ana dalda en son 142; 143 bu işe ayrılmış). 142 ve altı her zaman v1 okur. `map.izgara` başlangıç durumuna yeni
+4. **Kural sürümü 143** (plan anındaki öngörü; uygulamada 145 oldu; 143 boş, hiçbir savaşta kullanılmadı). 142 ve altı her zaman v1 okur. `map.izgara` başlangıç durumuna yeni
    alan olduğundan kayıt sürümü 40 → 41.
 
 ### 2.2 Harita dışındaki koordinatlar
@@ -84,7 +84,7 @@ her çıkışa Medium gövde geçer" diye denetlesin. Large'ın geçemediği yer
 | Adım | İçerik | Saat |
 |---|---|---|
 | 0 | Dalı ana dalla birleştir (28 commit geride; çakışma denetiminde sorun görünmedi), hafif doğrulama | 1 |
-| 1 | Derleme betiği, `mapOf`, sürüm 143, kayıt 41, açık liste, testler | 6–8 |
+| 1 | Derleme betiği, `mapOf`, sürüm 143 (uygulamada 145; 143 boş, hiçbir savaşta kullanılmadı), kayıt 41, açık liste, testler | 6–8 |
 | 2 | Görsel hattı (kırpma, gece/kademe, lav maskesi, boyut denetimi) | 3–4 |
 | 3 | **Pilot: Dağ Köprü** (köprü, uçurum, yükseklik, rüzgâr bir arada): geçit düzeltmesi, oynama, telefon ve masaüstü görüntüsü, YZ süresi | 5–7 |
 | 4 | **Dar kenar** kuralı (§4) pilotta | 6–8 |
@@ -172,7 +172,7 @@ Senin yazdığın "altıgen başına ilk giriş" de yapılabilir; seçim senin (
 ### 4.5 Testler
 
 Oran bantları ve DC; sınır %95; tur kaydı; muafiyetler; itme/ışınlanmada zar yok; gövde ortalaması; dikkatli hareket; düşme yeri ve hasar;
-önizleme = gerçek sonuç; anahtar kapalı; sürüm 143 = kuralsız; 5 ft haritada hiç tetiklenmez; kayıt ve replay.
+önizleme = gerçek sonuç; anahtar kapalı; sürüm 143 = kuralsız (uygulamada 144 ve altı; 143 boş, hiçbir savaşta kullanılmadı); 5 ft haritada hiç tetiklenmez; kayıt ve replay.
 
 ## 5. Riskler
 
@@ -196,4 +196,4 @@ Oran bantları ve DC; sınır %95; tur kaydı; muafiyetler; itme/ışınlanmada 
 4. **Seviye:** 10 ft; motorun mevcut değeri, tek kaynak.
 5. **Kapsam:** lavda ve teras kenarında Dar kenar yok; kenara atlayarak inişte zar atılır.
 6. **Sıra:** pilot Dağ Köprü (Dar kenar dahil), sonra düz haritalar, en son eğik yerleşimler. Pilotta durulmaz; her biyom sonunda kısa rapor, birlesik'e rebase, biyom grubu başına ayrı PR (birleştirme kullanıcı onayıyla). Soru çıkarsa `DECISIONS.md`'ye yazılır, makul varsayılanla ilerlenir.
-7. **Sürüm numaraları:** 143 Açık Deniz'e, 144 beceri görevine ayrılı; Dar kenar 145 (birleştirmeden önce ana dalda yeniden bakılır).
+7. **Sürüm numaraları:** 143 boş, hiçbir savaşta kullanılmadı (Açık Deniz'e ayrılmıştı, iş ertelendi); 144 BECERI-SRD; 145 V2-HARITA-MEKANIK'in tamamı (v2 haritalar ve Dar kenar birlikte).
