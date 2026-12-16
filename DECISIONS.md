@@ -2,6 +2,14 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## YENILENME-149: 0 HP'den kalkma yalnız Troll ve Troll Limb'de (2026-12-16; kural sürümü 149, kayıt sürümü aynı)
+
+- **Sorun:** Lightaur satırında (Demirci ve Tapınak, v2) tur sınırı. Neden: motor `regeneration` alanı olan her canavara Troll'ün "0 HP'de ölmez, tur başında yenilenip kalkar" kuralını uyguluyordu (`damage-effects.ts` `regen_pending`). Lighty 0 HP'ye inince ölmüyor, tur başında 5 HP ile kalkıp saldırıyordu; yapay zekâ 0 HP'de bekleyen yenilenene ateş/asit yoksa vurmadığı için döngü tur sınırına dek sürüyordu.
+- **SRD 5.2.1:** yalnız Troll'ün metni 0 HP'den kalkmayı söyler ("The troll dies only if it starts its turn with 0 Hit Points and doesn't regenerate"); Troll Limb aynı metin ailesi. Oni ve Shield Guardian: "regains 10 Hit Points at the start of each of its turns if it has at least 1 Hit Point". Lighty (5) ve Lightaur (10) özgün; tasarım belgesi yenilenmeyi etkin cana iyileşme olarak saymış (KATALOG-F-TASARIM).
+- **Kullanıcı kararı (SRD düzeltmesi, yeni mekanik değil):** 0 HP'den kalkma yalnız Troll ve Troll Limb'de (`data/yenilenme.json` `sifirdanKalkar`); Oni, Shield Guardian, Lighty, Lightaur 0 HP'de ölür. 149+ kurulan canavar savaşçısına `regenSifir` yazılır (`create.ts`; kayıtlı canavarda şablonun kimliği); alan yoksa (148 ve altı kayıt/replay) eski davranış.
+- **Dokunulmayan fark (⚠, bilgi):** ateş/asit yenilenmeyi engeller kuralı bütün yenilenenlerde (`blockedNow`); SRD'de yalnız Troll ve Troll Limb'in metninde. Oni ve Shield Guardian'da ateş/asit bir sonraki turun yenilenmesini hâlâ engeller. Bu görevin kapsamı dışında bırakıldı.
+- **Testler:** `src/battle/yenilenme149.test.ts` (Troll/Troll Limb kalkar; Oni, Shield Guardian, Lighty, Lightaur 149'da ölür, 148'de kalkar; alansız eski savaşçı eski davranış), regresyon `src/sim/yenilenmeRegresyon.test.ts` (Çöl, Kale, Mağara, Orman 1 tohum: 149 = 148).
+
 ## V2-KILIT-B2: Kadim (Gargantuan) Çöl satırları 35×18 haritaya (2026-12-16; yalnız sim verisi, kural ve kayıt sürümü aynı)
 
 - **Sorun:** v2'de (3 ft) Gargantuan gövdesi 37 altıgen; en küçük harita 35×18 (`gargantuanMinGrid`). Boss ölçümünün `col` senaryosu v2'de 25×12; Kadim Mavi, Pirinç ve Altın bu haritada ölçülüyordu (Game Master seçicisi bu haritayı Gargantuan için reddeder, sim denetlemez). Ancient Brass Normal hazırlıklı kolunda tur sınırı (z1) bundan: boss partiye hiç ulaşamıyor.

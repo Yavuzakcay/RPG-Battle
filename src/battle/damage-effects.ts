@@ -99,8 +99,9 @@ export function damageEffects(
     hpAfter = 1;
   }
 
-  // Yenilenme: 0 HP'de ama acid/fire ile engellenmediyse tur başında ayağa kalkabilir.
-  if (hpAfter === 0 && target.regeneration > 0 && !blockedNow && !target.regenBlocked && !target.effects?.some((e) => e.noRegen)) {
+  // Yenilenme: 0 HP'de ama acid/fire ile engellenmediyse tur başında ayağa kalkabilir. YENILENME-149 (149+ kurulan canavar,
+  // `regenSifir`): yalnız SRD'de 0 HP'den kalkan (Troll, Troll Limb); öteki yenilenen 0 HP'de ölür.
+  if (hpAfter === 0 && target.regeneration > 0 && target.regenSifir !== false && !blockedNow && !target.regenBlocked && !target.effects?.some((e) => e.noRegen)) {
     effects.push({ kind: 'regen_pending' });
   }
 
