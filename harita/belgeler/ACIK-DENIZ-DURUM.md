@@ -15,7 +15,7 @@ bu harita beklenmez, testlerde ve toplu ızgara üretiminde yoktur. Yüzey kural
 ## Kural sürümü
 
 Eski rapor ve notlarda geçen **139 bu işin sürümü değildir**: numara ana dalda başka işe verildi (139 TEMIZLIK-DND, 140 GEM-IMZA-DOGRULA,
-141 OMEGA-YUTMA; 142 de alınıyor). Uygulamaya başlarken `data/kural-surumu.json`'a bakılır ve o günkü **bir sonraki boş numara** alınır.
+141 OMEGA-YUTMA; 142 de alınıyor). Uygulamaya başlarken `data/kural-surumu.json`'a bakılır ve o günkü **bir sonraki boş numara** alınır. 143 boş, hiçbir savaşta kullanılmadı: bu işe ayrılmıştı, iş ertelendiği için boş kaldı ve geri kullanılmaz.
 
 ## Dalda hazır olan (yalnız ızgara ve görünüm)
 
