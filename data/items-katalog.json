@@ -31117,6 +31117,70 @@
      ]
     }
    }
+  },
+  {
+   "id": "boomerang",
+   "name": "Boomerang",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Kavisli, dengeli ahşap fırlatma silahı: atıldığı turdan sonraki tur havada döner, bir sonraki turda yeniden atılmaya hazırdır; hiç yere düşmez.",
+   "effects": {},
+   "weight": 0.5,
+   "katalog": {
+    "ref": "OZGUN#8",
+    "tr": "Bumerang",
+    "nadirlik": "siradan",
+    "tur": "silah",
+    "yuva": "Basit silah (menzilli fırlatma)",
+    "fiyatGp": 10,
+    "taban": "dart",
+    "tabanFarki": "1d4 delici yerine 1d8 ezici; atıldıktan sonra bir tur uçuşta",
+    "hasar": "1d8 ezici",
+    "ustalik": "Vex",
+    "silahOzellikleri": [
+     "Finesse",
+     "Thrown"
+    ],
+    "menzil": "20/60 ft (geri döner)",
+    "ozet": "Kavisli, dengeli ahşap fırlatma silahı: atıldığı turdan sonraki tur havada döner, bir sonraki turda yeniden atılmaya hazırdır; hiç yere düşmez.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Hasar: 1d8 ezici hasarı; Finesse ve Thrown (20/60 ft) özelliklidir; ustalığı Vex.",
+      "durum": "calisir",
+      "not": "BUMERANG (kural sürümü 147): taban silah dart; hasar zarı ve türü silah özelliği gücüyle."
+     },
+     {
+      "ad": "Geri Dönüş",
+      "metin": "Tur N atılır, N + 1 turunda havadadır (kullanılamaz), N + 2 turunda yeniden hazırdır. Aynı turda ikinci kez atılamaz; yere düşmez, sahibi bayılsa da elinde kalır.",
+      "durum": "calisir",
+      "not": "BUMERANG (kural sürümü 147): `bumerang` ilkeli (bekleme 1)."
+     }
+    ],
+    "riskler": "Atıldıktan sonraki tur kullanılamaz (Extra Attack, Hazırla, fırsat saldırısı dahil); o tur başka silaha geçmek gerekir. Maliyet: 10 GP · Ağırlık: 0,5 lb",
+    "kimlerKullanamaz": "Simple silah yetkinliği olmayan saldırı zarına yetkinlik bonusunu ekleyemez."
+   },
+   "paket": {
+    "s147": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Geri Dönüş",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "zar": "1d8",
+         "hasarTuru": "bludgeoning"
+        },
+        {
+         "tur": "bumerang",
+         "bekleme": 1
+        }
+       ]
+      }
+     ]
+    }
+   }
   }
  ]
 }

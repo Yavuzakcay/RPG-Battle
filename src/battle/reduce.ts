@@ -44,6 +44,7 @@ import { karar101On } from './karar101Surum';
 import { syncKarar101 } from './karar101';
 import { sakatlikEffect, sakatlikKaldirPatch, sakatlikPatch } from './sakatlik';
 import { ftToHex, hexToFt, withinFt, type HexScaleSrc } from '../rules/hexScale';
+import { bumerangPrune } from './bumerang';
 
 /** Yürüyüşün sonundaki düz koşuyu bulur; önceki koşu aynı yönde sürüyorsa üstüne ekler. */
 function runAfter(start: Offset, path: Offset[], before: Combatant['run']): Combatant['run'] {
@@ -755,6 +756,8 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
           economy: { ...FRESH_ECONOMY, slotTurn: nx.economy.slotTurn, ...(openBonus && nx.zihin!.acilisBonus === event.round ? { bonus: true } : {}) },
           ...(openBonus ? { zihin: openZihin } : {}),
           ...(heroic || boonRefill(nx) ? { resources: { ...nx.resources, ...(heroic ? { heroicInspiration: 1 } : {}), ...boonRefill(nx) } } : {}),
+          // Görev BUMERANG PR 1 (147+): dönmüş bumerangların kaydı sahibin tur başında silinir (yalnız kaydı olanda).
+          ...(nx.bumerangUcusta ? { bumerangUcusta: bumerangPrune(nx.bumerangUcusta, event.round) } : {}),
         })
         : next;
       // Kuyruk MB2 (74+): binicinin turu bineğin de turu: kontrollü bineğin hareketi ve ekonomisi tazelenir.
@@ -1651,6 +1654,11 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
       return withCombatant(state, event.actorId, { heads: event.heads, headsLost: event.lost, headsFire: event.fire, headsTurnHp: event.turnHp });
     case 'burst_done':
       return withCombatant(state, event.actorId, { burstDone: true });
+    case 'boomerang_thrown': {
+      // Görev BUMERANG PR 1 (147+): atılan bumerang `donus` turuna dek uçuşta.
+      const c = state.combatants[event.actorId];
+      return c ? withCombatant(state, c.id, { bumerangUcusta: { ...c.bumerangUcusta, [event.weaponId]: event.donus } }) : state;
+    }
     case 'inspiration_granted': {
       // Görev HEROIC-INSPIRATION-TAM (111+): hak alana 1 (en çok bir); `lost` durumu değiştirmez.
       const to = event.toId ? state.combatants[event.toId] : undefined;

@@ -1050,7 +1050,8 @@ export interface KatalogEsya {
   tr: string;
   /** Görev BOSS-IMZA-GORSEL: değişmeden önceki EN ad (kayıt geçişi `data/esya-ad-degisim.json`). */
   eskiAd?: string;
-  nadirlik: 'olagandisi' | 'nadir' | 'cokNadir' | 'efsanevi' | 'yadigar';
+  /** Görev BUMERANG PR 1: `siradan` (Common; düz Boomerang). */
+  nadirlik: 'siradan' | 'olagandisi' | 'nadir' | 'cokNadir' | 'efsanevi' | 'yadigar';
   tur: 'silah' | 'zirh' | 'kalkan' | 'tuketilebilir' | 'aksesuar' | 'sihirli';
   /** PDF başlığındaki sınıf/yuva ("Savaş silahı (yakın dövüş)", "başlık", "yüzük"…). */
   yuva: string;

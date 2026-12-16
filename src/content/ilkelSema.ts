@@ -858,6 +858,12 @@ export const ILKELLER: Record<string, IlkelSpec> = {
     sistem: 'Savaşçı kurulurken bağlı silahın saldırı seçenekleri (`create.ts`; 136+ savaş).',
     ornek: { tur: 'silahOzelligi', yetenek: 'strDex', agirYok: true },
   },
+  bumerang: {
+    not: '147 (Görev BUMERANG): bağlı silahın atış seçeneği bumerang olur: tur N atılır, N + 1 uçuşta, N + 1 + bekleme hazır (savaş turu sayacı); aynı turda ikinci atış yok, hiç yere düşmez, sahibi bayılınca elinde kalır.', tetikler: ['pasif'],
+    alanlar: { bekleme: N('Uçuşta geçen tur sayısı (1: tur N atılır, N + 2 hazır).', { varsayilan: 1, dogrula: (v) => !Number.isInteger(v) || (v as number) < 1 || (v as number) > 3 }) },
+    sistem: 'Savaşçı kurulurken bağlı silahın menzilli seçeneğine `bumerang` (`create.ts`); kapı `battle/bumerang.ts` `bumerangProblem`, kayıt olayı `boomerang_thrown` (147+ savaş).',
+    ornek: { tur: 'bumerang', bekleme: 1 },
+  },
   aniOlum: {
     not: '136 (Tur 5): anında ölüm (Nine Lives Stealer, Vorpal Sword, Talisman of Pure Good). Kurtulmalı: geçemeyen ölür (Death Ward bir kez boşa çıkarır), geçen `basariZar` hasarı alır. `kafa`: kurtulmasız kafa kesme; kesilemeyen (kesme hasarına bağışık, başsız tür: ooze, elemental, plant; Gargantuan) ya da Legendary Resistance harcayan `yerineZar` alır.',
     tetikler: ['isabet', 'eylem'], hedefler: ['vurulan', 'dusman'],

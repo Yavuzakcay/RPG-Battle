@@ -94,6 +94,7 @@ import { resourceLeft, type AttackOption, type BattleEvent, type BattleState, ty
 import { hiddenTo } from './k74Surum';
 import { attackCtx96 } from './genel96';
 import { te99On } from './te99Surum';
+import { bumerangProblem, bumerangThrowEvents } from './bumerang';
 
 const profileOf = (c: Combatant) => damageProfile(c);
 
@@ -224,6 +225,9 @@ export function weaponAttackEvents(
   // Rage: STR saldırısının hasarına Rage hasarı eklenir (isabette). Güçlendirmeler (Sacred Weapon, Magic Weapon):
   // saldırı/hasar bonusu; Radiant seçeneğinde hedefe göre en iyi hasar türü.
   // KARAR101 (101+): yakalama tutarken Two-Handed yok, Versatile tek elle (fırsat saldırısı ve Hazırla da bu yoldan).
+  // Görev BUMERANG PR 1 (147+): uçuştaki bumerang atılamaz (saldırı, Hazırla, Haste, fırsat saldırısı bu yoldan).
+  const boom = bumerangProblem(state, actor, base);
+  if (boom) return fail(boom);
   const hands = grappleHands(state, actor, base);
   if ('problem' in hands) return fail(hands.problem);
   base = hands.ok;
@@ -444,7 +448,7 @@ export function weaponAttackEvents(
     ...(hr?.deflected ? { deflected: hr.deflected } : {}),
     ...(result.extra ? { bonusDice: result.extra } : {}),
   };
-  const before = [...marks.used, ...(hr?.events ?? []), ...(giant && hit ? giant.before : []), attackEvent,
+  const before = [...marks.used, ...(hr?.events ?? []), ...(giant && hit ? giant.before : []), attackEvent, ...bumerangThrowEvents(state, actor, base),
     ...(coat && hit ? [{ type: 'effect_ended' as const, targetId: actor.id, effectId: coat.id, name: coat.name, reason: 'used' as const }] : [])];
   if (giant && hit) before.push(...giant.after(applyEvents(state, before)));
   // Kuyruk K48: Karadul vuruş sonrası (zehir, Stunned, Son Öpücük kullanımı) ve büyüleyenin tarafı saldırınca bakışın bitmesi.

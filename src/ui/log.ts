@@ -367,6 +367,9 @@ export function describeEvent(event: BattleEvent, state: BattleState): string {
       return L.headsChanged(n(event.actorId), event.heads);
     case 'burst_done':
       return '';
+    // Görev BUMERANG PR 1 (147+): atış saldırı satırında; uçuşta/döndü notu PR 2'de.
+    case 'boomerang_thrown':
+      return '';
     case 'time_stop':
       return L.timeStop(n(event.actorId), event.turns);
     case 'time_stop_ended':

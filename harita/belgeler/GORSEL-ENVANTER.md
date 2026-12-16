@@ -9,7 +9,7 @@
 | Kategori | Kayıt | Var | Genel | Yedek | Kaynak (eşlemede) |
 |---|---|---|---|---|---|
 | Büyü | 339 | 190 | 40 | 109 | efekt 228, ikon 2, yedek 109 |
-| Eşya | 825 | 825 | 0 | 0 | ikon 825 |
+| Eşya | 826 | 825 | 0 | 1 | ikon 825, yedek 1 |
 | Canavar | 451 | 451 | 0 | 0 | jeton 451 |
 | Tür | 10 | 10 | 0 | 0 | jeton 10 |
 | Alt soy | 41 | 34 | 7 | 0 | jeton 41 |
@@ -24,9 +24,9 @@
 | Harita nesnesi | 34 | 34 | 0 | 0 | efekt 34 |
 | Büyü alanı (savaşta) | 36 | 36 | 0 | 0 | efekt 36 |
 | Zar teması | 80 | 80 | 0 | 0 | ikon 80 |
-| **Toplam** | **2040** | **1817** | **47** | **176** | |
+| **Toplam** | **2041** | **1817** | **47** | **177** | |
 
-Dungeondex denetimi: Dungeondex'in 1873 kaydının hepsi eşlemede, her `ref` çözülüyor (public/ dosyası ya da `yedekler` anahtarı): sorun 0. CSV 149 satır.
+Dungeondex denetimi: Dungeondex'in 1874 kaydının hepsi eşlemede, her `ref` çözülüyor (public/ dosyası ya da `yedekler` anahtarı): sorun 0. CSV 150 satır.
 
 ## Eksik ve düzeltilecek
 
@@ -34,7 +34,7 @@ Büyükten küçüğe (kayıt sayısı × oyuncunun gördüğü yer). Görsel ek
 
 | # | Eksik | Kayıt | Etki | Çözüm |
 |---|---|---|---|---|
-| 1 | Eşya ikonu | 825/825 yok | Hiçbir ekranda eşya ikonu yok (bkz. h): oluşturucu, karakter kâğıdı, savaş Eşya menüsü, Dungeondex, dükkân yalnız ad | Gemini: `public/esya/<kimlik>.webp` (öncelik: 319 sihirli eşya; nadirlik rengi çerçevede). Ara çözüm: tür glifi + nadirlik çerçevesi (eşlemede hazır) |
+| 1 | Eşya ikonu | 826/826 yok | Hiçbir ekranda eşya ikonu yok (bkz. h): oluşturucu, karakter kâğıdı, savaş Eşya menüsü, Dungeondex, dükkân yalnız ad | Gemini: `public/esya/<kimlik>.webp` (öncelik: 319 sihirli eşya; nadirlik rengi çerçevede). Ara çözüm: tür glifi + nadirlik çerçevesi (eşlemede hazır) |
 | 2 | Büyü kart görseli (savaş dışı) | 108 savaş dışı + 1 savaşta görselsiz | Dungeondex büyü kartında görsel yok; savaşta görsel üretmeyen 1 büyü (wish) | Gemini: `public/buyu/<kimlik>.webp` kart ikonu; ara çözüm okul glifi |
 | 3 | Harita nesnesi sprite'ı | 0/34 emoji | Haritada nesne emoji (yazı tipine göre değişir, telefonda farklı görünür) | Gemini: `assets-ham/sprite/nesne-<ad>.png` → `npm run sprite-ice` |
 | 4 | Zar temaları | 80 tanımlı, 80 setli; 0 Alignment seti yok; 100 hedefine 20 tema tanımsız | Alignment zarları klasik görselle (3D renkleri farklı) | Gemini: 9 Alignment seti + 20 yeni tema (bkz. e) |
@@ -72,7 +72,7 @@ Büyüye özel = çizilen efekt büyünün kendi bağlamasından (`efekt-baglama
 
 **Yalnız rozetli (1):** `enhance-ability`. `rozetBuyu`'ya bağlı 17 büyüden 16 tanesi rozetin yanında sprite efekti de oynatıyor (E5 canlandırması ya da koruma satırı).
 
-**Birden çok büyünün paylaştığı efekt** (gözlenen çizimlerde; 44 efekt ≥ 2 büyüde, ilk 20):
+**Birden çok büyünün paylaştığı efekt** (gözlenen çizimlerde; 45 efekt ≥ 2 büyüde, ilk 20):
 
 | Efekt | Büyü | Büyüler |
 |---|---|---|
@@ -82,7 +82,7 @@ Büyüye özel = çizilen efekt büyünün kendi bağlamasından (`efekt-baglama
 | `koruma-kutsama` | 8 | aid, animal-shapes, beacon-of-hope, false-life, guidance, polymorph, shapechange, true-polymorph |
 | `alan-psisik` | 8 | befuddlement, confusion, dissonant-whispers, mind-spike, phantasmal-force, phantasmal-killer, vicious-mockery, weird |
 | `donusum-flas` | 7 | alter-self, animal-shapes, blur, mirror-image, polymorph, shapechange, true-polymorph |
-| `itme-toz` | 7 | gust-of-wind, prismatic-wall, telekinesis, thunderwave, wall-of-force, wall-of-ice, wall-of-stone |
+| `itme-toz` | 7 | forcecage, gust-of-wind, prismatic-wall, thunderwave, wall-of-force, wall-of-ice, wall-of-stone |
 | `koruma-kalkan` | 6 | barkskin, haste, mage-armor, shield, shield-of-faith, warding-bond |
 | `run-cember` | 5 | banishment, blink, etherealness, maze, plane-shift |
 | `gokten-sutun` | 5 | conjure-celestial, divine-word, flame-strike, moonbeam, sacred-flame |
@@ -112,7 +112,7 @@ Eşyanın hiçbir görseli yok: `src/ui/icons.tsx` yalnız ana menünün 10 SVG 
 | donanım | 80 |
 | silah | 38 |
 | zırh | 12 |
-| sihirli eşya (sıradan) | 2 |
+| sihirli eşya (sıradan) | 3 |
 
 | Tür yedeği (eşleme `ref`) | Glif | Kayıt |
 |---|---|---|
@@ -891,6 +891,7 @@ Eşyanın hiçbir görseli yok: `src/ui/icons.tsx` yalnız ana menünün 10 SVG 
 | `esya/sacred-yataghan.webp` |  | 1 |
 | `esya/bukrek-fang.webp` |  | 1 |
 | `esya/bukrek-blade.webp` |  | 1 |
+| `yedek:esya-silah` | ⚔ | 1 |
 | `esya/dagger.webp` |  | 1 |
 | `esya/handaxe.webp` |  | 1 |
 | `esya/javelin.webp` |  | 1 |
@@ -1079,7 +1080,7 @@ Bütün glifler eşlemenin `yedekler` tablosunda (tek kaynak); galeri ve vitrin 
 
 ## Öneri (sıra)
 
-1. Eşya ikonları (825; önce 319 sihirli eşya ve 38 silah): Gemini, 128 px saydam, `public/esya/<kimlik>.webp`; eşleme betiği dosyayı görünce `kaynak: ikon` yapar (yeniden `npm run dd-gorsel`).
+1. Eşya ikonları (826; önce 319 sihirli eşya ve 38 silah): Gemini, 128 px saydam, `public/esya/<kimlik>.webp`; eşleme betiği dosyayı görünce `kaynak: ikon` yapar (yeniden `npm run dd-gorsel`).
 2. Görselsiz büyülerin kart ikonları (savaş dışı 108 + savaşta 1): `public/buyu/<kimlik>.webp` (betik görünce `kaynak: ikon`).
 3. Harita nesnesi sprite'ları (0 emoji): mevcut `nesne-<ad>` hattı (`npm run sprite-ice`).
 4. Zar: 0 Alignment seti, sonra 100 hedefine 20 tema (önce kimlik listesi kullanıcıdan).
