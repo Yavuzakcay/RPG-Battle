@@ -2,6 +2,13 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## V2-KILIT-B2 Buzul: Kadim Beyaz ve Gümüş Buzul Kayalık'a (2026-12-16; yalnız sim verisi, kural ve kayıt sürümü aynı)
+
+- **Sorun:** v2 Buzul Tapınağı'nda (35×18) Gargantuan gövdesinin (37 altıgen) sığdığı hiç çapa yok; bütün harita tarandı. Başlangıç bölgesini genişletmek bu yüzden yetmiyor; Kadim Beyaz ve Gümüş satırları kurulamıyordu ("Henüz yerleşmeyenler var").
+- **Adaylar (4 tohum, standart parti, iki kol, iki zorluk, kural sürümü 148):** Açık Buzul, Buzul Kamp, Buzul Kayalık: üçünde iki ejderha da kuruldu, tur sınırına takılan yok.
+- **Kullanıcı kararı (geçici; kendi ejder haritası gelince değişecek):** `ancient-white-dragon` (`senaryo` ve `kolaySenaryo`) ve `ancient-silver-dragon` `senaryo`: `k29-buzul-tapinak` → `k29-buzul-kayalik`. Dört ölçüm (Normal + Kolay) `data/boss-denge-olcum.json` `bekliyor` listesinde; yeni ölçüm v2 ölçüm planında.
+- **Çöl satırları (V2-KILIT-B2):** Gemi Enkazı da geçici (kullanıcı kararı): Ejder Mezarı haritası hazır olunca Kadim Mavi, Pirinç ve Altın ona taşınacak.
+
 ## V2-KILIT-B2: Kadim (Gargantuan) Çöl satırları 35×18 haritaya (2026-12-16; yalnız sim verisi, kural ve kayıt sürümü aynı)
 
 - **Sorun:** v2'de (3 ft) Gargantuan gövdesi 37 altıgen; en küçük harita 35×18 (`gargantuanMinGrid`). Boss ölçümünün `col` senaryosu v2'de 25×12; Kadim Mavi, Pirinç ve Altın bu haritada ölçülüyordu (Game Master seçicisi bu haritayı Gargantuan için reddeder, sim denetlemez). Ancient Brass Normal hazırlıklı kolunda tur sınırı (z1) bundan: boss partiye hiç ulaşamıyor.
