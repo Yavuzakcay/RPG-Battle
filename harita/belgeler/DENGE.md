@@ -2,6 +2,20 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: V2-KILIT-A (2026-12-16, kural sürümü 148) — Kongark kilitlenmesi, ayar yapılmadı
+
+Ölçüm: `npm run sim:boss -- N --boss kongark --parti k18-fighter --kol hazırlıklı --zorluk normal [--kural-surumu V]` (v2 Dağ Karakolu,
+3 ft, çok altıgen varsayılan açık). Kural sürümü sırası teyidi (5 tohum): kilit v2 haritanın geldiği 145'te başlıyor, 146 (BECERI-KALAN)
+değiştirmiyor. 148: yapay zekâ kale kapısını açıp içeri giriyor; Kongark (Huge) ve Kongilla (Large) hâlâ ceplerinden çıkamıyor (V2-KILIT-B).
+Hedef %45–65; aralık üstü, ayar yapılmadı (kullanıcı kararı).
+
+| Sürüm | Tohum | Kazanma | Berabere | Ort. tur |
+|---|---:|---:|---:|---:|
+| 144 | 5 | %100 | 0 | 8,4 |
+| 145 | 5 | %0 | 5 | 31,0 |
+| 146 | 5 | %0 | 5 | 31,0 |
+| 148 | 100 | %99 | 1 | 7,5 |
+
 ## Not: V2-HARITA-MEKANIK (2026-12-14, kural sürümü 145+) — v1 ve v2 ızgara yan yana, düzeltme yapılmadı
 
 Ölçüm: `npm run sim:v2 -- 30 <senaryo>` (5. seviye standart parti, iki taraf yapay zekâ, aynı tohumlar; v2 haritası olan 44 senaryo).
