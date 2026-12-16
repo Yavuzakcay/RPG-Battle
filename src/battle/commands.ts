@@ -149,6 +149,18 @@ import { genel96On } from './genel96Surum';
 import { te99On } from './te99Surum';
 import { heroic112On } from './heroic112Surum';
 import { executeBridgeCatch, executeGateGmOpen, executeGateLift, executeGatePick, gateRoundEvents } from './kaleKapi';
+import { bumerangProblem, bumerangThrowEvents } from './bumerang';
+import type { AttackOption } from './types';
+
+/** Görev BUMERANG PR 1 (147+): nesne/kapı saldırısında atılan bumerang uçuşa geçer (savaş bitişinden önce kaydedilir). */
+function withBumerangThrow(state: BattleState, actor: Combatant, option: AttackOption, r: CommandResult): CommandResult {
+  if (!r.ok) return r;
+  const ev = bumerangThrowEvents(state, actor, option);
+  if (!ev.length) return r;
+  const at = r.events.findIndex((e) => e.type === 'battle_finished');
+  const events = at < 0 ? [...r.events, ...ev] : [...r.events.slice(0, at), ...ev, ...r.events.slice(at)];
+  return { ok: true, events, state: applyEvents(r.state, ev) };
+}
 
 export type { CommandResult } from './common';
 export { canControl, currentActorId } from './common';
@@ -697,6 +709,11 @@ function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, r
     const hands = grappleHands(state, actor, cmd.option);
     if ('problem' in hands) return fail(hands.problem);
   }
+  // Görev BUMERANG PR 1 (147+): uçuştaki bumerang nesneye ve kapıya da atılamaz (saldırı yolu `weaponAttackEvents`'te).
+  if ((cmd.type === 'attack_object' || cmd.type === 'attack_gate') && cmd.option) {
+    const boom = bumerangProblem(state, actor, cmd.option);
+    if (boom) return fail(boom);
+  }
   // Görev TE99 (99+, SRD 5.2.1 s. 90 Two-Handed): kalkan takılıyken iki elli silahla saldırı yok (KARAR101: `shield_toggle`).
   if ((cmd.type === 'attack' || cmd.type === 'horde_breaker' || cmd.type === 'attack_object' || cmd.type === 'attack_gate') && 'option' in cmd && cmd.option?.shieldBusy && te99On(state)) return fail(`${cmd.option.label}: kalkan takılıyken iki elli silah kullanılamaz.`);
   // Görev WS92 (92+): yutan midesinde yaratık varken Bite'ı kullanamaz (Giant Frog/Toad; biçimde de).
@@ -982,7 +999,7 @@ function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, r
     if (!actor.economy.action || actor.economy.attacksLeft > 0) return fail('Önce eylemini kullanmalısın.');
     return finish(state, [{ type: 'haste_action', actorId: actor.id }]);
   }
-  if (cmd.type === 'attack_gate') return executeAttackGate(state, actor, cmd.at, cmd.option, rng);
+  if (cmd.type === 'attack_gate') return withBumerangThrow(state, actor, cmd.option, executeAttackGate(state, actor, cmd.at, cmd.option, rng));
   if (cmd.type === 'dodge') return executeDodge(state, actor);
   // Hazırla (Ready, sürüm 90; SRD 5.2.1 s.186–187).
   if (cmd.type === 'ready') return executeReady(state, actor, cmd);
@@ -1060,7 +1077,7 @@ function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, r
     const hid = state.map?.objects?.find((o) => o.id === cmd.objectId);
     if (hid && concealed(state, hid)) return fail('Böyle bir nesne görünmüyor.');
   }
-  if (cmd.type === 'attack_object') return executeAttackObject(state, actor, cmd.objectId, cmd.option, rng);
+  if (cmd.type === 'attack_object') return withBumerangThrow(state, actor, cmd.option, executeAttackObject(state, actor, cmd.objectId, cmd.option, rng));
   // Kuyruk 24: Orman nesneleri (heykelin gözü, çadır, ağaç, kemik yığını) önce; değilse genel nesne kuralları.
   // Görev K26: kola bağlı kapı, balista.
   // A1: oyuncunun "Nesne fırlat" komutu (K53 nesne hareketi).

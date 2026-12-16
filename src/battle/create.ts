@@ -59,8 +59,9 @@ import { celestialFeatures, withCelestial } from './celestial';
 import { withMorale } from './morale';
 import { karadulFeatures, withKaradul } from './karadul';
 import { imzaFeatures, imzaId, isImza, withImza } from './imza';
-import { itemBag, itemSpells136, itemStat136, mergeBags, paketBag, weaponProps136, type PaketBag, type WeaponProps136 } from './paket/bag';
+import { itemBag, itemSpells136, itemStat136, mergeBags, paketBag, weaponProps136, bumerangProps, type PaketBag, type WeaponProps136 } from './paket/bag';
 import { YAKINDA_VERSION } from './yakindaSurum';
+import { BUMERANG_VERSION } from './bumerangSurum';
 import { paketInitAdv, withPaket } from './paket/core';
 import { withMonsterTraits } from './monsterTraits';
 import { monsterPhase } from './phase';
@@ -270,7 +271,10 @@ function combatantFromSheet0Items(
   // Görev YAKINDA-SIFIR (136+): eşya güçlerinin büyü DC'si / büyü saldırısı (`buyuGucu`; beceri ekleri süren etkiyle, `passiveBody`).
   const st = defaultRuleVersion() >= YAKINDA_VERSION && ib ? itemStat136(ib.bag) : null;
   const wp = st ? weaponProps136(ib?.bag) : [];
-  const c2a = wp.length ? { ...c1, weaponOptions: c1.weaponOptions.map((o) => withWeaponProps136(o, c1, wp)) } : c1;
+  const c2w = wp.length ? { ...c1, weaponOptions: c1.weaponOptions.map((o) => withWeaponProps136(o, c1, wp)) } : c1;
+  // Görev BUMERANG PR 1 (147+): bumerang eşyasının bağlı silahının atış seçeneği (`bumerang` ilkeli).
+  const bp = st && defaultRuleVersion() >= BUMERANG_VERSION ? bumerangProps(ib?.bag) : [];
+  const c2a = bp.length ? { ...c2w, weaponOptions: c2w.weaponOptions.map((o) => withBumerang(o, bp)) } : c2w;
   // Tur 4 (`zarEtkisi.yanElDegistirici`): yan el saldırısının hasarına artı yetenek değiştiricisi (Two-Weapon Fighting yoksa).
   const c2 = st?.offhand && !featEffects(sheetFeats(sheet)).offhandModifier && c2a.offHandOption
     ? { ...c2a, offHandOption: withOffhandMod136(c2a.offHandOption) } : c2a;
@@ -1206,6 +1210,14 @@ function withOffhandMod136(o: AttackOption): AttackOption {
  * yetenek (Finesse benzeri strDex, strInt, büyü yeteneği ya da sabit), hasar türü, Heavy yok, erişim. Yetenek değişiminde saldırı
  * bonusu ve hasar sabiti farkla güncellenir.
  */
+/** Görev BUMERANG PR 1 (147+): bağlı silahın menzilli (atış) seçeneğine bumerang kuralı (sürüm seçenekleri dahil). */
+function withBumerang(o: AttackOption, list: Array<{ silah: string | null | undefined; bekleme: number }>): AttackOption {
+  const hit = o.weaponId && !o.spell ? list.find((x) => x.silah === o.weaponId) : undefined;
+  if (!hit) return o;
+  const one = (opt: AttackOption): AttackOption => (opt.ranged ? { ...opt, bumerang: { bekleme: hit.bekleme } } : opt);
+  return { ...one(o), ...(o.te99Alt ? { te99Alt: one(o.te99Alt) } : {}), ...(o.k104Alt ? { k104Alt: one(o.k104Alt) } : {}) };
+}
+
 function withWeaponProps136(o: AttackOption, c: Combatant, list: Array<{ silah: string | null | undefined; props: WeaponProps136 }>): AttackOption {
   if (!o.weaponId || o.weaponId === 'unarmed-strike' || o.spell) return o;
   const hits = list.filter((x) => x.silah === undefined ? false : x.silah === o.weaponId);

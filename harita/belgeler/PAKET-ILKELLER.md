@@ -6,7 +6,7 @@ Bu belge `src/content/ilkelSema.ts` tablosundan üretilir (`npx vite-node script
 
 Ek paket alt sınıfının her özelliği `ilkeller` dizisi taşıyabilir: `"ilkeller": [{ "tur": "ekHasar", ... }, ...]`. Eski alanlar (`effect`: stat, trait, reaction, effect) aynen çalışır; ikisi birlikte de yazılabilir. Paket düzeyinde `yaratiklar` dizisi `cagir` ilkelinin çağırdığı yaratıkları tanımlar.
 
-İlkeller (68; P6: zarMuhru, engeldenGec eklendi):
+İlkeller (69; P6: zarMuhru, engeldenGec eklendi):
 
 | İlkel | Ne yapar | Tetikler | Mevcut sistem |
 |---|---|---|---|
@@ -74,6 +74,7 @@ Ek paket alt sınıfının her özelliği `ilkeller` dizisi taşıyabilir: `"ilk
 | `buyuGucu` | 136: büyü kurtarma DC'si ve büyü saldırısı eklentisi (koşulsuz pasif). | `pasif` | Savaşçı kurulurken `spellSaveDc`/`spellAttack` (136+ savaş). |
 | `beceriBonusu` | 136: beceri kontrollerine sabit eklenti (eksi olabilir) ya da avantaj (pasif; koşullu da). | `pasif` | Süren etki `skillPlus136` (`rules/skills.ts` `skillBonus`; koşullu da) ve avantaj `checkAdvSkill` (136+ savaş). |
 | `silahOzelligi` | 136: eşya silahının özelliği (bağlı silah): saldırı/hasar yeteneği seçimi, hasar türü, Heavy yok, erişim; hasar zarı, ustalık, Light, Two-Handed, menzil (katalog silahının taban silahtan farkı). | `pasif` | Savaşçı kurulurken bağlı silahın saldırı seçenekleri (`create.ts`; 136+ savaş). |
+| `bumerang` | 147 (Görev BUMERANG): bağlı silahın atış seçeneği bumerang olur: tur N atılır, N + 1 uçuşta, N + 1 + bekleme hazır (savaş turu sayacı); aynı turda ikinci atış yok, hiç yere düşmez, sahibi bayılınca elinde kalır. | `pasif` | Savaşçı kurulurken bağlı silahın menzilli seçeneğine `bumerang` (`create.ts`); kapı `battle/bumerang.ts` `bumerangProblem`, kayıt olayı `boomerang_thrown` (147+ savaş). |
 | `aniOlum` | 136 (Tur 5): anında ölüm (Nine Lives Stealer, Vorpal Sword, Talisman of Pure Good). Kurtulmalı: geçemeyen ölür (Death Ward bir kez boşa çıkarır), geçen `basariZar` hasarı alır. `kafa`: kurtulmasız kafa kesme; kesilemeyen (kesme hasarına bağışık, başsız tür: ooze, elemental, plant; Gargantuan) ya da Legendary Resistance harcayan `yerineZar` alır. | `isabet`, `eylem` | Ölüm `damageEffect` (can + azami can: `instant_death`; Power Word Kill yolu, `spells69.ts`); kurtulma `resolveSave` + `saveMode`; `paket/p136.ts` `aniOlumRun`. |
 | `bedel` | 136: kendine direnç dışı hasar (güç bedeli). | `eylem`, `bonus` | `effect_tick` (direnç uygulanmaz). |
 | `sonrakiIsabet` | 136: sonraki isabetli saldırına ek hasar (bir kez); istenirse o turdaki saldırılara avantaj ya da bonus. | `bonus`, `eylem`, `isabet`, `oldurunce`, `turBasi`, `hasarVerince`, `kurtulunca`, `iyilestirince`, `durumVerince`, `dashYapinca`, `ziplayinca`, `yakinVuruldum`, `iskalandim`, `iyilesince`, `saldirmadanTurSonu`, `kurtulamadi`, `buyuVerince`, `uzaktanIskalandim`, `bicimeGirince`, `turSonu` | Sahibinde süren etki `p136Next` (isabet kancası harcar), `attackAdv`/`attackBonus136`. |
@@ -1566,6 +1567,23 @@ Silahla bağ: zorla elinden alınamaz (Incapacitated değilken) ve yere düşmü
 
 ```json
 {"tur":"silahOzelligi","yetenek":"strDex","agirYok":true}
+```
+
+## `bumerang`
+
+147 (Görev BUMERANG): bağlı silahın atış seçeneği bumerang olur: tur N atılır, N + 1 uçuşta, N + 1 + bekleme hazır (savaş turu sayacı); aynı turda ikinci atış yok, hiç yere düşmez, sahibi bayılınca elinde kalır.
+
+- Tetikler: `pasif` (varsayılan `pasif`).
+- Sistem ve kanca: Savaşçı kurulurken bağlı silahın menzilli seçeneğine `bumerang` (`create.ts`); kapı `battle/bumerang.ts` `bumerangProblem`, kayıt olayı `boomerang_thrown` (147+ savaş).
+
+| Alan | Tip | Zorunlu | Varsayılan | Açıklama |
+|---|---|---|---|---|
+| `bekleme` | tamsayı | hayır | `1` | Uçuşta geçen tur sayısı (1: tur N atılır, N + 2 hazır). |
+
+Örnek:
+
+```json
+{"tur":"bumerang","bekleme":1}
 ```
 
 ## `aniOlum`

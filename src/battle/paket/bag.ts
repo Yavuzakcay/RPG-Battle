@@ -13,6 +13,7 @@ import { ILKELLER, kullanimKaynak, paketKaynakId } from '../../content/ilkelSema
 import { KATALOG110_VERSION } from '../katalog110Surum';
 import { TEMIZLIK_VERSION } from '../temizlikSurum';
 import { YAKINDA_VERSION } from '../yakindaSurum';
+import { BUMERANG_VERSION } from '../bumerangSurum';
 import type { CharacterSheet } from '../../rules/stats';
 
 export type Ilkel = Record<string, unknown> & { tur: string };
@@ -101,7 +102,9 @@ export function itemBag(names: string[], /** GECE-KATALOG-KALAN: savaşın kural
       s113?: { ilkeller?: Ilkel[]; ozellikler?: Array<{ id: string; ad: string; ilkeller: Ilkel[] }> }; s114?: { ilkeller?: Ilkel[] }; s119?: { ilkeller?: Ilkel[] }; s122?: { ilkeller?: Ilkel[] };
       s136?: { ozellikler?: Array<{ id: string; ad: string; ilkeller: Ilkel[]; bag?: 'yok' | 'silahsiz'; /** Tur 5 */ yuva?: 'silah' | 'zirh' | 'tilsim' }> };
       /** Görev TEMIZLIK-DND D (137): aynı kimlikli s136 özelliğinin yerine geçer. */
-      s137?: { ozellikler?: Array<{ id: string; ad: string; ilkeller: Ilkel[]; bag?: 'yok' | 'silahsiz'; yuva?: 'silah' | 'zirh' | 'tilsim' }> } } } | undefined);
+      s137?: { ozellikler?: Array<{ id: string; ad: string; ilkeller: Ilkel[]; bag?: 'yok' | 'silahsiz'; yuva?: 'silah' | 'zirh' | 'tilsim' }> };
+      /** Görev BUMERANG PR 1 (147): bumerang eşyalarının gücü (s136 biçimi; 146 ve altında yüklenmez, eşya taban silah gibi). */
+      s147?: { ozellikler?: Array<{ id: string; ad: string; ilkeller: Ilkel[]; bag?: 'yok' | 'silahsiz'; yuva?: 'silah' | 'zirh' | 'tilsim' }> } } } | undefined);
     // GECE-KATALOG-KALAN (kural sürümü 110): katalog kanca listesinin 2. turu `paket.s110` (109 ve altında yüklenmez).
     // Görev BOSS-ESYA-KANCA (113): `paket.s113` (ilkeller eşyanın özelliğine; `ozellikler` ayrı düğmeli özellikler, kaynaklar ortak).
     const s113 = ruleVersion >= BOSS_ESYA113_VERSION ? it?.paket?.s113 : undefined;
@@ -120,6 +123,7 @@ export function itemBag(names: string[], /** GECE-KATALOG-KALAN: savaşın kural
     // Görev TEMIZLIK-DND D (137): `paket.s137` aynı kimlikli s136 gücünün yerine geçer (alan/hedefleme düzeltmeleri; 136 ve altı aynen).
     const s137 = ruleVersion >= TEMIZLIK_VERSION ? it?.paket?.s137?.ozellikler ?? [] : [];
     const s136 = (ruleVersion >= YAKINDA_VERSION ? it?.paket?.s136?.ozellikler ?? [] : []).map((o) => s137.find((x) => x.id === o.id) ?? o)
+      .concat(ruleVersion >= BUMERANG_VERSION ? it?.paket?.s147?.ozellikler ?? [] : [])
       .filter((o) => !o.yuva || o.yuva === (slot ?? 'tilsim'));
     if (!it || (!all.length && !s113?.ozellikler?.length && !s136.length)) continue;
     const ref = (id: string) => `${it.id}-${id}`;
@@ -225,6 +229,16 @@ export function weaponProps136(bag: PaketBag | undefined): Array<{ silah: string
       ...(typeof p.zar === 'string' ? { zar: p.zar } : {}), ...(typeof p.zarIkiEl === 'string' ? { zarIkiEl: p.zarIkiEl } : {}),
       ...(typeof p.ustalik === 'string' ? { ustalik: p.ustalik } : {}), ...(p.hafif === true ? { hafif: true } : {}), ...(p.ikiEl === true ? { ikiEl: true } : {}),
       ...(Array.isArray(p.menzil) && p.menzil.length === 2 ? { menzil: [Number(p.menzil[0]), Number(p.menzil[1])] as [number, number] } : {}) } });
+  }
+  return out;
+}
+
+/** Görev BUMERANG PR 1 (147): eşya gücünün bumerang kuralı (`bumerang` ilkeli) bağlı silahıyla. */
+export function bumerangProps(bag: PaketBag | undefined): Array<{ silah: string | null | undefined; bekleme: number }> {
+  const out: Array<{ silah: string | null | undefined; bekleme: number }> = [];
+  for (const f of bag?.ozellikler ?? []) for (const p of f.ilkeller) {
+    if (p.tur !== 'bumerang') continue;
+    out.push({ silah: f.silah, bekleme: typeof p.bekleme === 'number' ? p.bekleme : 1 });
   }
   return out;
 }

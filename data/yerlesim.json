@@ -99,6 +99,12 @@
    "en": "Rations",
    "srd": "gear:rations",
    "fiyat": 1
+  },
+  {
+   "id": "boomerang",
+   "tr": "Bumerang",
+   "en": "Boomerang",
+   "fiyat": 10
   }
  ],
  "satisOrani": 0.5,
