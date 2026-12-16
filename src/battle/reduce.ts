@@ -2,6 +2,7 @@
  * Olayları duruma uygular. Saf fonksiyondur: aynı olaylar aynı sırayla uygulanınca
  * her cihazda ve sunucuda tamamen aynı durum çıkar.
  */
+import { omegaYzOn } from './omegaYzSurum';
 import { dalisSpec } from './dalisCore';
 import { b94On, weaponBase } from './b94Surum';
 import { sourceDown } from './sourceDown';
@@ -717,6 +718,11 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
       else if (state.reflexResume !== undefined) { const { reflexResume: _r, ...rest } = next; next = rest as BattleState; }
       // Rage: biten turun uzatması harcandı; sonraki turunda yeniden uzatılmalı.
       const ender = next.combatants[event.actorId];
+      // Görev OMEGA-YZ-150 (150+): yapay zekânın kazı sayacı: turunu yer altında bitiren +1, yüzeyde bitiren sıfırlanır (alan kalkar).
+      if (ender && omegaYzOn(next) && (ender.burrowed || ender.yerAltiTur !== undefined)) {
+        const { yerAltiTur: _y, ...rest } = ender;
+        next = { ...next, combatants: { ...next.combatants, [ender.id]: ender.burrowed ? { ...rest, yerAltiTur: (ender.yerAltiTur ?? 0) + 1 } : rest } };
+      }
       if (ender?.rage?.refreshed) next = withCombatant(next, ender.id, { rage: { ...ender.rage, refreshed: false } });
       // Kuyruk 19 (11–20): "geçerli turun sonuna dek" süren etkiler (Superior Hunter's Defense) biten turla biter.
       for (const c of Object.values(next.combatants)) {
