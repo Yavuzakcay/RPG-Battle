@@ -39,6 +39,8 @@ import { foeField, wallClimbCommand } from './ai/climbAi';
 import { bodyUnfit, riderStays } from './ai/binekMb5';
 import { mountDecision } from './ai/k75';
 import { controlledMountOf } from './binekMb2';
+import { closedDoors, doorsOpen } from './ai/kapiYol';
+import { kapiYolOn } from './kapiYolSurum';
 import { approachField, engaged, highGroundBonus, k73aOn, K73A, landingWanted, riseFt, concentrationFlight } from './ai/k73a';
 import { K73B } from './ai/k73b';
 import { K73C } from './ai/k73c';
@@ -103,7 +105,7 @@ import { bestAim, monsterAreaOf, pickArea } from './areaAttack';
 import { multiSpecOf, multiTotal } from './monsters';
 import { abilitiesOf, abilityReady } from './monsterAbilities';
 import { checkReach as reachOk, monsterAttackReach as atkReach } from './range';
-import type { MultiStep } from './types';
+import type { MapObject, MultiStep } from './types';
 import { center as hexCenter } from '../rules/area';
 import { nesneUzakligi, objectAttackCommand, objectRisk } from './objects';
 import { goalStatus, leafGoals } from './goals';
@@ -275,10 +277,10 @@ function avg(dice: string | undefined): number {
 }
 
 /** Saldırılabilir karşı taraf: ayakta, gizlenmemiş, görülen. */
-function foesOf(state: BattleState, actor: Combatant): Combatant[] {
+function foesOf(state: BattleState, actor: Combatant, sight = true): Combatant[] {
   const other = actor.side === 'enemies' ? 'party' : 'enemies';
   const all = Object.values(state.combatants).filter(
-    (c) => c.side === other && c.hp > 0 && isTargetable(c) && !hiddenFromTruesight(state, actor, c) && !c.asleep && canSee(state, actor, c) && !(c.summon?.intangible && !c.summon.gone)
+    (c) => c.side === other && c.hp > 0 && isTargetable(c) && !hiddenFromTruesight(state, actor, c) && !c.asleep && (!sight || canSee(state, actor, c)) && !(c.summon?.intangible && !c.summon.gone)
       // Görev S4: açık bir sızma hedefi (ulaş, yok et, al) varken parti habersiz düşmana dokunmaz.
       && !(c.unaware && sneaking(state))
       // Görev TEMIZLIK-DND (137+): Old Friend kılığındaki yaratığa asıl dostları dokunmaz (onu tanırlar).
@@ -2413,6 +2415,9 @@ function decide(state: BattleState, actor: Combatant, end: Command): Command {
   // Kuyruk 14 K14A: düşman, yolundaki kapalı (kilitsiz) kapıyı tek etkileşimle açar (kırmaz, kilidi açmaz).
   const door = enemyDoor(state, actor);
   if (door) return door;
+  // Görev V2-KILIT PR A (148+): yolu kesen kapı (iki taraf): kapıya yürür, açar; kilitliyse kolunu çeker ya da kırar.
+  const doorPath = kapiYolOn(state) ? doorPathCommand(state, actor, canAct) : null;
+  if (doorPath) return doorPath;
   // Kuyruk 16 K16D: barut fıçısı (alanında ≥ 2 kahraman, hiç müttefik yok) ve hedef taşıyıcısını/çıkışı kesme.
   const keg = canAct && aiOn(state, 'aiKeg') ? enemyKeg(state, actor) : null;
   if (keg) return keg;
@@ -2675,6 +2680,60 @@ function enemyDoor(state: BattleState, actor: Combatant): Command | null {
   const cmd: Command = { type: 'object_use', actorId: actor.id, objectId: door.id, action: 'open' };
   return tryCmd(state, actor, cmd).ok ? cmd : null;
 }
+
+/**
+ * Görev V2-KILIT PR A (kural sürümü 148; `kapiYolSurum.ts`): yolu kesen kapı. Kapalı ya da kilitli kapı (`door` işaretli nesne)
+ * düşmana yürüme yolunu kesiyorsa (kapı açıkken yol var; kapalıyken yok ya da en az `DUVAR_FARK` altıgen uzun) ve yaratık bu tur
+ * hiçbir düşmana saldıramıyorsa: bitişikse açar; bitişikteki bağlı kolu (`gateLever`) çeker; kilitliyse (ya da bitişikken
+ * açamıyorsa) eylemi varsa kapıyı kırar (`attack_object`; nesnenin bağışık olmadığı en yüksek ortalama hasarlı saldırı); değilse kapı açık
+ * sayılan yol alanında düşmana en çok yaklaşan yere yürür (kapının önüne). Düşmanlar görüş aranmadan sayılır (duvar arkasındaki
+ * bilinen düşman; gizlenmiş olan değil). Yeni taktik değil: oyuncunun yapabildiği komutlarla yolu açmak. İki taraf.
+ */
+function doorPathCommand(state: BattleState, actor: Combatant, canAct: boolean): Command | null {
+  if (!state.map || !actor.pos || actor.civilian || actor.summon || riderStays(state, actor)) return null;
+  const doors = closedDoors(state);
+  if (!doors.length) return null;
+  const foes = foesOf(state, actor, false);
+  if (!foes.length || bestNow(state, actor)) return null;
+  const pos = actor.pos;
+  const real = approachField(state, actor, foes)(pos);
+  const blocking = doors
+    .sort((a, b) => nesneUzakligi(state, actor, a) - nesneUzakligi(state, actor, b)).slice(0, KAPI_ADAY)
+    .map((d) => ({ d, v: approachField(doorsOpen(state, [d.id]), actor, foes)(pos) }))
+    .filter((x) => Number.isFinite(x.v) && (!Number.isFinite(real) || real - x.v >= DUVAR_FARK))
+    .sort((a, b) => a.v - b.v);
+  if (!blocking.length) return null;
+  const near = (o: MapObject) => adjacentFt(nesneUzakligi(state, actor, o), state);
+  const lever = ruleOf(state, 'gateLever');
+  for (const { d } of blocking) {
+    const tries: Command[] = [];
+    if (near(d) && d.state !== 'locked') tries.push({ type: 'object_use', actorId: actor.id, objectId: d.id, action: 'open' });
+    const kol = lever && lever.gate === d.id ? state.map.objects?.find((o) => o.id === lever.lever && !o.carriedBy) : undefined;
+    if (kol && near(kol)) tries.push({ type: 'object_use', actorId: actor.id, objectId: kol.id, action: 'pull' });
+    // Kilitsiz kapı kırılmaz, açılır (yanına yürünür); kırma kilitli kapıda ya da bitişikken açılamayınca.
+    if (canAct && (d.state === 'locked' || near(d))) {
+      const def = OBJECTS[d.kind];
+      const opts = [...actor.weaponOptions, ...actor.attacks.filter((a) => a.damageDice && !a.save && !a.area).map(monsterOption)]
+        .filter((o) => !['poison', 'psychic'].includes(o.damageType ?? 'bludgeoning') && !(def?.yalnizHasar && !def.yalnizHasar.includes(o.damageType ?? 'bludgeoning')))
+        .sort((a, b) => avg(b.damage) - avg(a.damage));
+      const dFt = hexToFt(nesneUzakligi(state, actor, d), state);
+      const pick = opts.find((o) => (o.ranged ? dFt <= (o.range?.[1] ?? 0) : dFt <= (o.reachFt ?? 5)));
+      if (pick) tries.push({ type: 'attack_object', actorId: actor.id, objectId: d.id, option: pick });
+    }
+    for (const cmd of tries) if (tryCmd(state, actor, cmd).ok) return cmd;
+  }
+  // Kapıya yürü: kapı açık sayılan yol alanında (düşmana uzaklık) en çok yaklaştıran yer.
+  if (actor.movementUsed >= speedHexes(actor, state)) return null;
+  const field = approachField(doorsOpen(state, [(blocking[0] as { d: MapObject }).d.id]), actor, foes);
+  const here = field(pos);
+  const spots = reachable(state, actor)
+    .filter((s) => s.kind === 'move' && field(s.to) < here)
+    .map((s) => ({ ...s, score: field(s.to) * 10 + risk(state, actor, s.to) + s.cost }))
+    .sort((a, b) => a.score - b.score);
+  return guardMove(state, actor, firstMove(state, actor, spots));
+}
+/** Yol karşılaştırması yapılan en yakın kapı sayısı (yol alanı kapı başına bir kez). */
+const KAPI_ADAY = 4;
 
 /**
  * Kuyruk 16 K16D: açık "al ve çıkar" hedefinde nesneyi taşıyan kahraman; yoksa açık "ulaş" ya da "al ve çıkar" hedefinin

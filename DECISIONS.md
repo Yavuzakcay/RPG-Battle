@@ -2,6 +2,28 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## V2-KILIT-A: yolu kesen kapı ve çok altıgenli düşmanın yanına yaklaşma (2026-12-16; kural sürümü 148, kayıt sürümü aynı)
+
+- **Sorun:** v2 haritada (145+) Kongark savaşı (Dağ Karakolu, `k29-dag-karakol`) her tohumda 30 turda berabere bitiyordu (144'te
+  5/5 kazanılıyor, ort. 8,4 tur). Tanı ve plan `harita/belgeler/V2-KILIT-PLAN.md`; kullanıcı kararları aynı belgede §4.
+- **Kök neden 1 (kapı):** v2 ızgarasında kale kapısı (`kapi`) açık alanda tek altıgen ve Medium üçgen gövdenin (3 altıgen)
+  geçeceği yeri kesiyor; kapı kilitsiz ama parti yapay zekâsı kapı açmayı bilmiyordu (`enemyDoor` yalnız düşman ve düz mesafe).
+  148+: `ai.ts` `doorPathCommand` (iki taraf): kapalı/kilitli kapı (`door` işaretli nesne) düşmana yürüme yolunu kesiyorsa (kapı
+  açıkken yol var; kapalıyken yok ya da en az `DUVAR_FARK` = 3 altıgen uzun) ve bu tur saldırı yoksa: bitişikse açar, bitişikteki
+  bağlı kolu (`gateLever`) çeker, kilitliyse (ya da bitişikken açamıyorsa) kırar (`attack_object`, bağışık olmadığı en yüksek
+  ortalama hasar); değilse kapı açık sayılan yol alanında yürür. Kilitsiz kapı kırılmaz. Düşmanlar görüş aranmadan sayılır
+  (`foesOf(…, false)`: duvar arkasındaki bilinen düşman; gizlenmiş olan değil). Yardımcılar `ai/kapiYol.ts` (`closedDoors`,
+  `doorsOpen`: kapının açık sayıldığı durum kopyası, komut değil). En yakın 4 kapı denenir.
+- **Kök neden 2 (yaklaşma alanı, tanıda görülmedi):** `ai/climbAi.ts` `foeField` (K73a yaklaşma alanı) düşmanın yalnız çapa
+  komşularından başlıyordu; Huge (19 altıgen) düşmanda bunların hepsi kendi gövdesi, alan boş kalıyor ve yol "yok" görünüyordu.
+  148+: çok altıgenli düşmanda ya da yürüyende alan, yürüyenin gövdesini düşmanın gövdesine bitişik koyan ve gövdesi sığan
+  (`bodyFitProblem`) çapalardan başlar. Tek altıgenlilerde eskisiyle aynı.
+- **Kapsam dışı (PR B, 149):** Kongark (Huge) ve Kongilla (Large) kapı açıkken de kendi ceplerinden çıkamıyor (ayak izi dar geçide
+  sığmıyor); parti içeri girip saldırır.
+- **Doğrulama:** `src/battle/kapiYol.test.ts` (açar, yürür, kırar, düşman tarafı, yol kesmeyen kapıya dokunmaz, Huge düşmanın
+  yaklaşma alanı); `src/sim/kapiYolRegresyon.test.ts` 148 = 147 (Çöl/Kale/Mağara/Orman, 1 tohum, v1 test ızgarası). Kongark
+  ölçümü `harita/belgeler/DENGE.md` "V2-KILIT-A". Sim aracı: `sim:boss -- --cok-altigen acik|kapali` (yalnız ölçüm).
+
 ## BUMERANG-PR1: bumerang bekleme mekaniği ve düz Boomerang (2026-12-16; kural sürümü 147, kayıt sürümü 42)
 
 - **Kaynak:** `harita/belgeler/BUMERANG-PLAN.md` §1–2 (kullanıcı onaylı mekanik istisnası). Kural: tur N atılır, N + 1 uçuşta,

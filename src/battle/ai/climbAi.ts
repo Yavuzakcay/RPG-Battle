@@ -9,11 +9,14 @@
  *   geçip in. Eşitlikte iner.
  * Alanlar tek çağrıda bir kez (düşmana yürüyüş alanı: çok kaynaklı, ters yönlü Dijkstra), duruma bağlı önbellek.
  */
-import { neighbors, hexKey, findPath, type Offset } from '../../rules/hex';
+import { neighbors, hexKey, findPath, withinRange, type Offset } from '../../rules/hex';
+import { footprintDistance } from '../../rules/footprint';
+import { bodyAt, bodyOf, isMultiHex } from '../body';
+import { kapiYolOn } from '../kapiYolSurum';
 import { dikeyFtWithin, dikeyHexes } from '../../rules/hexScale';
 import { altitudeOf, climbingAloft } from '../altitude';
 import { climbOdds, dexClimber, holdSurface, surfacesNear } from '../climbing';
-import { moveCostFn, occupantAt, terrainAt } from '../movement';
+import { bodyFitProblem, moveCostFn, occupantAt, terrainAt } from '../movement';
 import { speedHexes } from '../reduce';
 import type { BattleState, Combatant, Command } from '../types';
 
@@ -28,14 +31,33 @@ const standable = (s: BattleState, h: Offset, me: string): boolean => {
   return t.movement !== 'blocked' && t.movement !== 'deadly' && !occupantAt(s, h, me);
 };
 
+/** Ayak izinin yarıçapı (altıgen sayısından: 1 → 0, 3 → 1, 7 → 1, 19 → 2, 37 → 3). */
+const bodyRadius = (n: number): number => (n <= 1 ? 0 : n <= 7 ? 1 : n <= 19 ? 2 : 3);
+
 /** Çok kaynaklı Dijkstra: her altıgenden düşman yanına yürüyüş maliyeti (ters yön: `cost(cur, n)`). */
 export function foeField(state: BattleState, actor: Combatant, foes: Combatant[], cost: Cost): Map<string, number> {
   climbAiStats.fields++;
   const size = sizeOf(state);
   const best = new Map<string, number>();
   const open: Array<{ hex: Offset; cost: number }> = [];
+  // Görev V2-KILIT PR A (148+): çok altıgenli düşmanın (ya da yürüyenin) yanı gövdeden: çapası gövdesini düşmanın gövdesine
+  // bitişik koyan, gövdesi sığan altıgenler (147 ve altı: düşmanın çapa komşuları; Huge düşmanda hepsi kendi gövdesiydi).
+  const bodySeeds = kapiYolOn(state);
   for (const f of foes) {
     if (!f.pos) continue;
+    const fb = bodySeeds ? bodyOf(state, f) : [];
+    if (bodySeeds && (fb.length > 1 || isMultiHex(state, actor))) {
+      const reach = bodyRadius(fb.length) + bodyRadius(bodyAt(state, actor, f.pos).length) + 1;
+      for (const n of withinRange(f.pos, reach, size)) {
+        if (best.has(hexKey(n))) continue;
+        if (footprintDistance(bodyAt(state, actor, n), fb) !== 1) continue;
+        const mine = actor.pos && n.col === actor.pos.col && n.row === actor.pos.row;
+        if (!mine && (isMultiHex(state, actor) ? bodyFitProblem(state, actor, n, [actor.id]) !== null : !standable(state, n, actor.id))) continue;
+        best.set(hexKey(n), 0);
+        open.push({ hex: n, cost: 0 });
+      }
+      continue;
+    }
     for (const n of neighbors(f.pos, size)) {
       if (!standable(state, n, actor.id) && !(actor.pos && n.col === actor.pos.col && n.row === actor.pos.row)) continue;
       if (best.has(hexKey(n))) continue;
