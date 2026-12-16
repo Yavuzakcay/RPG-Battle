@@ -35,14 +35,14 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   için 3 ft haritada motor çok altıgeni hep açıyordu (`multiHexDefault`); seçici uyarıları bu yüzden hiç çalışmıyordu. Seçici artık
   motorun gerçek değerini kullanır, kutu 3 ft haritada açık ve kilitli görünür. Sonuç: 25×12 v2 haritalarda (Gemi, Dere Kenarı)
   Gargantuan artık seçilemez (eskiden kurulup motorun Huge yedeğiyle oynanıyordu).
-- **Ayrı iş (açık, düzeltilmedi):** (1) Gargantuan'ın Game Master seçicisinde reddedildiği haritalarda hazır satırlar motorun Huge
-  yedeğiyle kuruluyor (Dere Kenarı, gizli Çöl, Gemi 25×12; Volkan 35×17): `bronz-deniz-gemi` 20, `col`/`orman` 20, sim-boss
-  Ancient Blue/Green/Brass/Gold (Normal)/Red, `gonca-i-bukrek`; Serüven'de Dere Kenarı ("patika") 20. seviyede Ancient Green
-  Dragon ile kurulur ama 19 altıgen. (2) Gerçekten kurulamayanlar: sim-boss Ancient White/Silver (Buzul Tapınağı, iki zorluk) ve
-  Serüven bölge üreteci 11+ seviyede Roc, 20'de Ancient White/Brass + Roc/Purple Worm seçince Buzul Tapınağı'nda her zaman,
-  Açık Buzul, Buzul Kampı, Nöbetçi, Köprü ve Vaha'da ikinci Gargantuan'da ("Henüz yerleşmeyenler var"; Serüven kurulumda takılır).
-  (3) `galeri.test.tsx` "izin listesi dışında ikonsuz eşya yok": BUMERANG PR 1 (9b40f4f2) ikonsuz `boomerang` eşyasını ekledi ama
-  `data/esya-ikonsuz-izin.json`'a yazmadı; bu işten önce de kırmızı.
+- **Ayrı iş (açık, düzeltilmedi; birlesik 0f37b782 üstünde taranmış):** (1) Gargantuan'ın Game Master seçicisinde reddedildiği
+  haritalarda hazır satırlar motorun Huge yedeğiyle (19 altıgen) kuruluyor: sim-senaryolar `bronz-deniz-gemi`, `col`, `orman` 20,
+  sim-boss Ancient Green (Dere Kenarı) ve Ancient Red (Volkan 35×17) iki zorlukta, sim-yeni `gonca-i-bukrek` (gizli Çöl); Serüven'de
+  Dere Kenarı ("patika") 20. seviyede Ancient Green Dragon ile kurulur, 19 altıgen. (2) Gerçekten kurulamayan: Serüven bölge
+  üreteci (`seruvenEnemyPlan` `uretec`) 11+ seviyede Roc, 15+ Purple Worm, 20'de Ancient White/Brass seçebiliyor; Buzul Tapınağı'nda
+  her Gargantuan, Açık Buzul, Buzul Kampı, Nöbetçi, Köprü ve Vaha'da ikinci Gargantuan otomatik yerleşmiyor ("Henüz yerleşmeyenler
+  var"; Serüven kurulumunda takılır). (3) `galeri.test.tsx` "izin listesi dışında ikonsuz eşya yok": BUMERANG PR 1 (9b40f4f2) ikonsuz
+  `boomerang` eşyasını ekledi ama `data/esya-ikonsuz-izin.json`'a yazmadı; bu işten önce de kırmızı.
 - **Testler:** `src/ui/airToken.test.ts`, `src/app/gargantuanRoom.test.ts`; güncellenen: `src/ui/tokenSize.test.ts` (G 3 → 4, kullanıcı
   kararı), `src/battle/k69.test.ts` (ret metni artık ölçek parametreli işlev).
 ## OMEGA-YZ-150: kazan yaratığın yüzeye çıkış kararı (2026-12-16; kural sürümü 150, kayıt sürümü aynı)
