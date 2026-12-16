@@ -116,6 +116,8 @@ import { reactionHurtsSide } from './hexResolver';
 import { terrainEndangersSide } from './terrainSpell';
 import type { Spell } from '../data/types';
 import aiData from '../../data/yapay-zeka.json';
+import { kapiKolOn } from './kapiKolSurum';
+import { moduleSlots } from './moduleHooks';
 
 /** Kuyruk 41b: yenilenen hedefe ateş/asit (yenilenmeyi keser) seçeneğinin puan çarpanı. */
 const REGEN_CUT: number = aiData.yenilenmeKesme;
@@ -2413,6 +2415,9 @@ function decide(state: BattleState, actor: Combatant, end: Command): Command {
   // Kuyruk 14 K14A: düşman, yolundaki kapalı (kilitsiz) kapıyı tek etkileşimle açar (kırmaz, kilidi açmaz).
   const door = enemyDoor(state, actor);
   if (door) return door;
+  // Görev V2-KILIT A (148+): yolu kesen kapı: iki taraf elle açar, kendi tarafındaki kolu çeker ya da kapıya saldırır.
+  const gate = kapiKolOn(state) ? blockingGateCommand(state, actor, canAct) : null;
+  if (gate) return gate;
   // Kuyruk 16 K16D: barut fıçısı (alanında ≥ 2 kahraman, hiç müttefik yok) ve hedef taşıyıcısını/çıkışı kesme.
   const keg = canAct && aiOn(state, 'aiKeg') ? enemyKeg(state, actor) : null;
   if (keg) return keg;
@@ -2674,6 +2679,101 @@ function enemyDoor(state: BattleState, actor: Combatant): Command | null {
   if (!door) return null;
   const cmd: Command = { type: 'object_use', actorId: actor.id, objectId: door.id, action: 'open' };
   return tryCmd(state, actor, cmd).ok ? cmd : null;
+}
+
+/**
+ * Görev V2-KILIT A (kural sürümü 148; `kapiKolSurum.ts`): yolu kesen kapı. Kapalı kapı (OBJECTS `door`: kapı, kale kapısı)
+ * yaratığın en yakın düşmana yürüme yolunu kesiyorsa (kapı açıkken maliyet en az `k148.farkFt` kısa ya da kapalıyken hiç yol
+ * yok) sırayla: (1) kilitli değilse elle açar (serbest etkileşim; bu tur bitişik bir yere yürüyebiliyorsa önce oraya); (2) kapıya bağlı kol (`gateLever`) kendi
+ * tarafındaysa (kapı kapalıyken yürünerek ulaşılıyor) bitişikse çeker, değilse ona yürür; (3) kol yoksa ya da erişilemiyorsa
+ * kapıya saldırır (silah ya da canavar saldırısı; nesnenin bağışık olduğu tür elenir, beklenen hasarı en yüksek), erişimde
+ * değilse saldırabileceği yere, o da yoksa kapıya yürür. İki taraf. Bu tur yürüyerek düşmana ulaşabilen ya da saldırabilen
+ * karışmaz. Kapıyı kapatmaz; büyüyle kırmaz.
+ */
+const K148 = (aiData as unknown as { k148: { farkFt: number; aramaFt: number; saldiriYeri: number } }).k148;
+const OBJECT_IMMUNE = new Set(['poison', 'psychic']);
+function blockingGateCommand(state: BattleState, actor: Combatant, canAct: boolean): Command | null {
+  const map = state.map;
+  if (!map || !actor.pos || actor.civilian || riderStays(state, actor)) return null;
+  const objs = map.objects ?? [];
+  const gates = objs.filter((o) => OBJECTS[o.kind]?.door && o.state !== 'open' && !o.carriedBy);
+  if (!gates.length) return null;
+  const foes = foesOf(state, actor).filter((f) => f.pos && f.hp > 0);
+  if (!foes.length) return null;
+  const me = actor.pos;
+  const size = { cols: map.tiles[0]?.length ?? 0, rows: map.tiles.length };
+  const limit = ftToHex(K148.aramaFt, state);
+  const toFoe = (st: BattleState): number => {
+    const costs = costsFrom(me, size, moveCostFn(st, actor), limit);
+    let best = Infinity;
+    for (const f of foes) for (const n of neighbors(f.pos as Offset, size)) best = Math.min(best, costs.get(hexKey(n)) ?? Infinity);
+    return best;
+  };
+  const budget = speedHexes(actor, state) - actor.movementUsed;
+  const closed = toFoe(state);
+  // Bu tur yürüyerek düşmana ulaşır ya da şimdi saldırabilir: normal akış.
+  if (closed <= budget) return null;
+  const attackNow = (c: Combatant, st: BattleState) => foes.some((f) => monsterCommands(c, f.id, true).some((cmd) => tryCmd(st, c, cmd).ok)
+    || c.weaponOptions.some((o) => tryCmd(st, c, { type: 'attack', actorId: c.id, targetId: f.id, option: o } as Command).ok));
+  if (canAct && attackNow(actor, state)) return null;
+  const fark = ftToHex(K148.farkFt, state);
+  const hasMove = budget > 0;
+  for (const g of [...gates].sort((a, b) => distance(me, a.at) - distance(me, b.at))) {
+    const open: BattleState = { ...state, map: { ...map, objects: objs.map((o) => (o.id === g.id ? { ...o, state: 'open' as const } : o)) } };
+    const without = toFoe(open);
+    if (!Number.isFinite(without) || (Number.isFinite(closed) && closed - without < fark)) continue;
+    // (1) Elle aç (kilitsiz; bitişik, serbest etkileşim).
+    const openCmd: Command = { type: 'object_use', actorId: actor.id, objectId: g.id, action: 'open' };
+    if (g.state !== 'locked' && tryCmd(state, actor, openCmd).ok) return openCmd;
+    // Bu tur kapıya bitişik bir yere yürüyebiliyorsa önce oraya (açmak saldırmaktan ucuz).
+    if (g.state !== 'locked' && hasMove) {
+      const near = reachable(state, actor).filter((sp) => sp.kind === 'move' && adjacentFt(nesneUzakligi(at(state, actor, sp.to), { ...actor, pos: sp.to }, g), state))
+        .sort((a, b) => a.cost - b.cost);
+      const go = firstMove(state, actor, near);
+      if (go) return go;
+    }
+    // (2) Kapıya bağlı kol kendi tarafındaysa.
+    const rule = ruleOf(state, 'gateLever');
+    const lever = rule && rule.gate === g.id ? objs.find((o) => o.id === rule.lever && o.kind === 'lever' && !o.carriedBy) : undefined;
+    if (lever) {
+      const fromLever = costsFrom(lever.at, size, moveCostFn(state, actor), limit);
+      if (Number.isFinite(fromLever.get(hexKey(me)) ?? Infinity)) {
+        const pull: Command = { type: 'object_use', actorId: actor.id, objectId: lever.id, action: 'pull' };
+        if (canAct && tryCmd(state, actor, pull).ok) return pull;
+        if (adjacentFt(nesneUzakligi(state, actor, lever), state) || !hasMove) return null;
+        const here = fromLever.get(hexKey(me)) ?? Infinity;
+        const spots = reachable(state, actor).filter((sp) => sp.kind === 'move' && (fromLever.get(hexKey(sp.to)) ?? Infinity) < here)
+          .sort((a, b) => (fromLever.get(hexKey(a.to)) ?? Infinity) - (fromLever.get(hexKey(b.to)) ?? Infinity) || a.cost - b.cost);
+        return firstMove(state, actor, spots);
+      }
+    }
+    // (3) Kapıya saldır (kale gece kapısı gibi saldırılamayan kapıda yok).
+    if (moduleSlots.gate?.attackProblem(state, g)) continue;
+    const options = [...actor.weaponOptions, ...actor.attacks.filter((a) => a.damageDice && !a.save && !a.area).map(monsterOption)]
+      .filter((o) => !OBJECT_IMMUNE.has(o.damageType ?? 'bludgeoning'))
+      .sort((a, b) => avg(b.damage) - avg(a.damage));
+    if (!options.length) continue;
+    const strike = (c: Combatant, st: BattleState): Command | null => {
+      for (const o of options) {
+        const cmd: Command = { type: 'attack_object', actorId: c.id, objectId: g.id, option: o };
+        if (tryCmd(st, c, cmd).ok) return cmd;
+      }
+      return null;
+    };
+    if (canAct) {
+      const hit = strike(actor, state);
+      if (hit) return hit;
+    }
+    if (!hasMove || (!canAct && adjacentFt(nesneUzakligi(state, actor, g), state))) return null;
+    const spots = reachable(state, actor).filter((sp) => sp.kind === 'move');
+    const fromGate = costsFrom(g.at, size, moveCostFn(open, actor), limit);
+    const gd = (h: Offset) => fromGate.get(hexKey(h)) ?? Infinity;
+    const attackSpots = canAct ? [...spots].sort((a, b) => a.cost - b.cost).slice(0, K148.saldiriYeri)
+      .filter((sp) => strike({ ...actor, pos: sp.to }, at(state, actor, sp.to)) !== null) : [];
+    const toward = spots.filter((sp) => gd(sp.to) < gd(me)).sort((a, b) => gd(a.to) - gd(b.to) || a.cost - b.cost);
+    return firstMove(state, actor, [...attackSpots, ...toward]);
+  }
+  return null;
 }
 
 /**
