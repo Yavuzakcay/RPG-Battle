@@ -2,6 +2,16 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## V2-KILIT-B2: Kadim (Gargantuan) Çöl satırları 35×18 haritaya (2026-12-16; yalnız sim verisi, kural ve kayıt sürümü aynı)
+
+- **Sorun:** v2'de (3 ft) Gargantuan gövdesi 37 altıgen; en küçük harita 35×18 (`gargantuanMinGrid`). Boss ölçümünün `col` senaryosu v2'de 25×12; Kadim Mavi, Pirinç ve Altın bu haritada ölçülüyordu (Game Master seçicisi bu haritayı Gargantuan için reddeder, sim denetlemez). Ancient Brass Normal hazırlıklı kolunda tur sınırı (z1) bundan: boss partiye hiç ulaşamıyor.
+- **Kullanıcı kararı (B2, veri düzeltmesi, yeni ev kuralı yok):** satırlar 35×18 ya da daha büyük mevcut bir haritaya taşınır; Çöl büyütülmez (yeni görsel gerekir).
+- **Adaylar (4 tohum, standart parti, iki kol, iki zorluk, kural sürümü 148):** Çöl paketinin dört 35×18 haritası denendi. Kanyon Nehri: Mavi ve Pirinç yerleşemiyor (haritada Gargantuan'ın sığdığı tek çapa var). Sütun Harabesi: Mavi ve Pirinç hazırlıklı Normal'de z1. Vaha: kurulur, takılma yok, ama kum pususu kuralı (Bükrek Yavrusu) ek düşman katıyor. **Gemi Enkazı:** üç ejderhanın 12 ölçümünün hepsi kuruldu, tur sınırına takılan yok.
+- **Uygulama:** `data/sim-boss.json` `ancient-blue-dragon`, `ancient-brass-dragon`, `ancient-gold-dragon` `senaryo`: `col` → `k29-col-gemi-enkazi`. Altın'ın Kolay haritası (`kolaySenaryo` `k34-kale-ic-avlu`, 35×18) aynı. Eşlikçi Yetişkinler (Huge, 19 altıgen) aynı satırda taşındı.
+- **Kilit:** ayar imzası değiştiği için beş ölçüm (`ancient-blue-dragon` ve `ancient-brass-dragon` Normal + Kolay, `ancient-gold-dragon` Normal) `data/boss-denge-olcum.json` yeni `bekliyor` listesinde; bu satırlarda imza, tohum ve aralık denetlenmez, aile sırası eski ölçümle denetlenir. Güncel ayarla ölçüm kaydedilince satır listeden çıkarılmalı (`bossDengeKilit.ts` bunu ister). Yeni ölçüm v2 ölçüm planında (100 tohum).
+- **Buzul Tapınağı (Kadim Beyaz ve Gümüş):** başlangıç bölgesini genişletmek yetmiyor: v2 haritasında Gargantuan gövdesinin sığdığı hiç çapa yok (bütün harita tarandı). Karar bekliyor; bu PR'da değişiklik yok.
+- **Dağ Karakolu kapısı:** dokunulmadı (kullanıcı kararı; A'dan sonra kilit yok).
+
 ## V2-KILIT-A: yolu kesen kapı yapay zekâsı (2026-12-16; kural sürümü 148, kayıt sürümü aynı)
 
 - **Sorun:** v2 Dağ Karakolu'nda (`k29-dag-karakol`, 3 ft) Kongark satırı 30 tur kilitleniyordu (Normal 0/4, ort. 31 tur):

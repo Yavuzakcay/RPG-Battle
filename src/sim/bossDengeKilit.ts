@@ -19,6 +19,11 @@ export interface OlcumDosyasi {
   enAzTohum: number;
   /** `<kimlik>.<zorluk>` → gerekçe: aralık dışı kalması kullanıcı kararıyla kabul edilen satır (aile sırası yine denetlenir). */
   istisna?: Record<string, string>;
+  /**
+   * V2-KILIT B2: `<kimlik>.<zorluk>` → gerekçe: ayarı (harita) değişti, yeni ölçüm bekleniyor. Bu satırda imza, tohum ve
+   * aralık denetlenmez (aile sırası eski ölçümle denetlenir); ölçüm güncel ayarla kaydedilince listeden çıkarılmalı (test denetler).
+   */
+  bekliyor?: Record<string, string>;
   satirlar: Record<string, Partial<Record<Zorluk, Olcum>>>;
 }
 
@@ -53,6 +58,10 @@ export function kilitSorunlari(f: OlcumDosyasi, rows: BossSatir[]): string[] {
     for (const d of ['normal', 'kolay'] as const) {
       const o = f.satirlar[b.id]?.[d];
       if (!o) { out.push(`${b.id} ${d}: ölçüm yok`); continue; }
+      if (f.bekliyor?.[`${b.id}.${d}`]) {
+        if (o.imza === ayarImzasi(b, d)) out.push(`${b.id} ${d}: ölçüm güncel ayarla kayıtlı, "bekliyor" listesinden çıkar`);
+        continue;
+      }
       if (o.tohum < f.enAzTohum) out.push(`${b.id} ${d}: ${o.tohum} tohum (< ${f.enAzTohum})`);
       if (o.imza !== ayarImzasi(b, d)) out.push(`${b.id} ${d}: ölçüm eski ayarla (${o.imza} ≠ ${ayarImzasi(b, d)})`);
       const [lo, hi] = hedefAraligi(f, b, d);
