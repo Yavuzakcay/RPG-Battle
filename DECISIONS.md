@@ -2,6 +2,27 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## V2-KILIT-A: yolu kesen kapı yapay zekâsı (2026-12-16; kural sürümü 148, kayıt sürümü aynı)
+
+- **Sorun:** v2 Dağ Karakolu'nda (`k29-dag-karakol`, 3 ft) Kongark satırı 30 tur kilitleniyordu (Normal 0/4, ort. 31 tur):
+  kapalı 3 altıgenlik kale kapısı görüşü ve yolu kesiyor, yapay zekâ kolu çekmiyor ve kapıya saldırmıyordu; iki taraf turu bitiriyordu.
+  147'de kapı yalnız düşman tarafından ve yalnız bitişikken açılıyordu (`enemyDoor`).
+- **Kullanıcı kararı (kapsam):** yalnız yapay zekâ davranışı, iki taraf, kural sürümü 148; yeni oyuncu mekaniği yok. Yolu kesen kapı için
+  kendi tarafındaki kolu çek, kol yoksa ya da erişilemiyorsa kapıya saldır.
+- **Uygulama:** `ai.ts` `blockingGateCommand` (`kapiKolOn`, `src/battle/kapiKolSurum.ts`; parametreler `data/yapay-zeka.json` `k148`).
+  Kapı yolu kesiyor sayılır: kapı açıkken en yakın düşmana yürüme maliyeti en az 15 ft kısalıyor ya da kapalıyken hiç yol yok. Bu tur
+  yürüyerek düşmana ulaşabilen ya da saldırabilen karışmaz. Sıra: kilitsizse elle aç (bitişik değilse bu tur bitişik olabileceği yere
+  yürü), kapıya bağlı kol (`gateLever`) kapı kapalıyken yürünerek ulaşılıyorsa çek ya da ona yürü, yoksa kapıya saldır (silah/canavar
+  saldırısı; Poison/Psychic elenir, beklenen hasarı en yüksek), erişimde değilse saldırabileceği yere, o da yoksa kapıya yürü.
+  Saldırılamayan kapı (kale gece kapısı kepengi, `moduleSlots.gate`) atlanır. Kapı kapatılmaz, büyüyle kırılmaz.
+- **⚠ Yorum:** kapsamda yazmayan "kilitsiz kapıyı elle açma" adımı eklendi. Kale kapısı (`gate`) kapı türü olduğu için zaten elle
+  açılabiliyor (Görev S2 kuralı, yeni mekanik değil); açılabilen kapıya saldırmak ya da kolu aramak anlamsız olurdu. Kilitli kapıda
+  kapsamdaki sıra (kol → saldırı) aynen.
+- **Ölçüm:** `npm run sim:boss -- 4 --boss kongark`: Normal dirençsiz 3/4 (9,5 tur), hazırlıklı 4/4 (7,8 tur); Kolay 3/4 ve 4/4
+  (5–6 tur); tur sınırına takılan yok. İzde kapıyı birinci turda parti açıyor.
+- **Eski kayıt:** 147 ve altı aynen (`enemyDoor`); yeni olay ya da kayıt alanı yok. Testler `src/battle/kapiKol148.test.ts`; hızlı regresyon `src/sim/kapiKolRegresyon.test.ts` (Çöl/Kale/Mağara/Orman 1 tohum: 148 imzası 147 ile aynı).
+- **B (çok altıgen):** ayrı karar; Huge gövde (19 altıgen, 5 geniş) 3 altıgenlik kapıdan yine geçemez (SRD 5.2.1'de sıkışma kuralı yok).
+
 ## ALTSINIF-GOVDE-IKON-2: Kutsal Hiddet ve Sadelik çizimleri bağlandı, L6/L7 eşya evresi (2026-12-16; yalnız görünüm, kural ve kayıt sürümü aynı)
 
 - **Kullanıcı kararı (1):** L6/L7 karakter seviyesi değil, gövde eşyasının evresi. Seviyeye göre seçim kuralı yazılmaz; eşya evre
