@@ -2,6 +2,33 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## EJDER-MEZARI: Çöl'ün Gargantuan Kadim ejderhaları Ejder Mezarı'nda (2026-12-16; kural ve kayıt sürümü aynı)
+
+- **Sorun:** Çöl'ün Kadim Pirinç, Mavi ve Altın satırları (`data/sim-boss.json`) `col` senaryosundaydı; `col`'un v2'si 25×12, Gargantuan
+  sınırı (3 ft'te 35×18) altında: Kadim Huge'a kırpılıyor (19 altıgen) ve başlangıçta 2–7 çapada sıkışıyordu.
+- **Kullanıcı kararı:** başka haritaya taşımak yerine Ejder Mezarı (v2 taslağı, gündüz görseli onaylı) oynanır yapılır; yalnız gündüz
+  (gece ayrı görev); Tarvok'un kafatasına saplı eski kılıcı süs, mekaniği yok; Çöl'ün öbür haritaları ve küçük ejderha satırları aynen.
+- **Izgara 35×19 (en az 35×18 istendi):** görsel 2576×1622, oran 1,588. 35×18 düzlemi 1,654 (görsel dikeyde %4 basılırdı), 35×19 düzlemi
+  1,569 (%1,2 fark): kırpma ve yeni görsel gerekmedi. Öbür seçenekler (uygulanmadı): 35×18 ile %4 basık görsel; 35×18 ile görselin üstünden
+  ve altından toplam ≈ 65 px kırpma (2576×1557); yanları genişletilmiş yeni görsel (≈ 2680×1622).
+- **Derleyici:** v1'i olmayan harita için `derleYeni` (`src/map/izgara/derle.ts`): ızgara dosyasındaki `harita` bloğu (ad, ortam,
+  gizlenme, varyantlar) + zemin ızgaradan + başlangıç alanları `yerler` poligonlarından (`startZones.players.hexes`,
+  `startZones.enemies.hexes`); `npm run v2-derle -- col-ejder-mezari` bu yoldan derler. `getMap` v1 ızgarasında (eski kural sürümü,
+  testler) v1'i olmayan haritayı v2 hâliyle açar (`src/map/maps.ts`).
+- **Harita:** gündüz kuralı ve efekti öbür Çöl gündüzleriyle aynı (`heat`, `heatHaze`); gizlenme Vaha'nınki. Kılıç `tarvok-kilici`
+  (engel `v`, kafatası gibi geçilmez; kafatasıyla arasında kopuk cep kalmasın diye kafatasına dek uzanır); kumdaki küçük kılıç
+  `saplanmis-silah` yarı engel kaldı. Parti batıda (sütun 2–8, 34 altıgen), düşman ortada-doğuda (sütun 19–29, 82 altıgen).
+- **Senaryo:** `col-ejder-mezari` (`data/sim-senaryolar.json`; 1/3/5 listeleri Sütun Harabesi'nden); üç satırın `senaryo`'su bu
+  (Kadim Altın'ın Kolay haritası `k34-kale-ic-avlu` aynen).
+- **Sığma testi** (`src/sim/ejderMezari.test.ts`, çok altıgen açık): üç satırda herkes yerleşir, Gargantuan tam gövdeyle (3 ft'te 37
+  altıgen; 5 ft'in 19'u), haritada 35 çapaya sığar; ejderha partiye, her partili ejderhaya yürüyerek ulaşır.
+- **Görsel:** ham görsel depo dışında (`assets-ham/harita-v2/col/col-ejder-mezari.jpg`); `public/maps/col/col-ejder-mezari-v2.webp`
+  kullanıcının makinesinde `npm run v2-derle -- col-ejder-mezari --gorsel` ile üretilir (o gelene dek `derle.test.ts` görseli ister).
+- **Ölçüm (kilit, ayar yok):** Normal Mavi %84, Pirinç %95, Altın %92; Kolay Mavi %100, Pirinç %99 (Altın'ın Kolay'ı Kale avlusunda,
+  eski ölçüm geçerli). Hepsi aralık dışı (Normal %30–50, Kolay %70–85): `data/boss-denge-olcum.json` `istisna`'da "Kullanıcı kararı
+  bekliyor". Normal aile sırası (Yetişkin > Kadim) üç ailede bozuk; kilidin bu denetiminin istisnası yok, `bossDengeKilit.test.ts` kırmızı.
+  Tablo `harita/belgeler/DENGE.md` "EJDER-MEZARI".
+
 ## V2-KILIT-A: yolu kesen kapı yapay zekâsı (2026-12-16; kural sürümü 148, kayıt sürümü aynı)
 
 - **Sorun:** v2 Dağ Karakolu'nda (`k29-dag-karakol`, 3 ft) Kongark satırı 30 tur kilitleniyordu (Normal 0/4, ort. 31 tur):

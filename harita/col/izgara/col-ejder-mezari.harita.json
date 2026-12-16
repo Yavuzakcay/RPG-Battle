@@ -1,0 +1,62 @@
+{
+ "note": "npm run v2-derle üretir (elle düzenlenmez): kaynak aynı klasördeki ızgara ve v1 haritası.",
+ "id": "col-ejder-mezari",
+ "bolge": "col",
+ "gorsel": "col/col-ejder-mezari",
+ "name": "Ejder Mezarı",
+ "nameEn": "Dragon's Grave",
+ "environmentId": "l-kavurucu-s-cak",
+ "orientation": "flat-top",
+ "offset": "odd-q",
+ "size": {"cols":35,"rows":19},
+ "tiles": [
+  "...........vvvss..............sssss",
+  ".s.........vvvvss............ss.sss",
+  "ss.......v.vvvv.............s.....s",
+  "ssss....vvvvvvvv...................",
+  "ssss....vvvvvvvvv................rr",
+  "sss.....vvvvvvvvv....c.c...........",
+  "sss.....vvvvvvvvv........c.........",
+  "s.......vvvvvvvvv.........c........",
+  ".........rvvvvvvv............c...v.",
+  "........rr....vvv..............c.v.",
+  "....c.c..........................vv",
+  "...........................rr..kkvv",
+  "..............................kkkvv",
+  "..c......................r...kkk.vv",
+  "...c....................r....kkvvvv",
+  ".s...c..................k...kvvvvvv",
+  "sss............r........k..v.vvvvvv",
+  "ssssssc...c...r..........vvvvvvvvvv",
+  "sssssss................vvvvvvvvvvvv"
+ ],
+ "startZones": {
+  "players": {"colRange":[2,8],"hexes":[[2,11],[3,11],[4,11],[6,11],[8,11],[2,12],[3,12],[4,12],[5,12],[6,12],[7,12],[8,12],[2,13],[3,13],[4,13],[5,13],[6,13],[7,13],[8,13],[2,14],[4,14],[5,14],[6,14],[7,14],[8,14],[2,15],[3,15],[5,15],[6,15],[7,15],[8,15],[3,16],[5,16],[7,16]]},
+  "enemies": {
+   "colRange": [19,29],
+   "hexes": [[20,8],[22,8],[24,8],[26,8],[28,8],[19,9],[20,9],[21,9],[22,9],[23,9],[24,9],[25,9],[26,9],[27,9],[28,9],[29,9],[19,10],[20,10],[21,10],[22,10],[23,10],[24,10],[25,10],[26,10],[27,10],[28,10],[29,10],[19,11],[20,11],[21,11],[22,11],[23,11],[24,11],[25,11],[26,11],[27,11],[28,11],[29,11],[19,12],[20,12],[21,12],[22,12],[23,12],[24,12],[25,12],[26,12],[27,12],[19,13],[20,13],[21,13],[22,13],[23,13],[24,13],[25,13],[26,13],[27,13],[28,13],[29,13],[19,14],[20,14],[21,14],[22,14],[23,14],[24,14],[25,14],[27,14],[28,14],[29,14],[19,15],[20,15],[21,15],[22,15],[23,15],[24,15],[26,15],[27,15],[28,15],[29,15],[19,16],[21,16],[23,16],[27,16]]
+  }
+ },
+ "hide": {
+  "terrain": {".":0,"d":2,"g":2},
+  "adjacentTo": {"r":0,"k":0,"x":0,"c":0,"a":0},
+  "cover": {".":"sand","d":"sand","g":"leaves"},
+  "note": "Çöl: açık kumda kuma gömülerek, kum tepesinde (d) ve çalılıkta (g) daha kolay; kaya, sütun, sandık ve ağaç dibinde gizlenilir."
+ },
+ "variants": [
+  {
+   "id": "gunduz",
+   "name": "Gündüz",
+   "nameEn": "Day",
+   "image": "maps/col/col-ejder-mezari-v2.webp",
+   "rules": [
+    {"id":"heat","save":"CON","dc":12,"damage":"1d4","damageType":"fire","when":"endOfOwnTurn","requires":["heavyArmor","notInShade"]}
+   ],
+   "effects": [
+    {"type":"heatHaze","intensity":0.6}
+   ]
+  }
+ ],
+ "hexFeet": 3,
+ "izgara": 2
+}

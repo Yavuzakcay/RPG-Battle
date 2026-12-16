@@ -68,8 +68,6 @@ const boyutOf = (h: RawMap): { cols: number; rows: number } => ({ cols: h.tiles[
  * `hedefOf`: kat geçişinin gittiği haritanın v1 kaydı ve (oynanırsa) v2 modeli; model yoksa iniş koordinatı v1 kalır.
  */
 export function derleHarita(model: IzgaraModeli, raw: RawMap, hedefOf: (id: string) => { raw: RawMap; model: IzgaraModeli | null } | null, harici: readonly KoordinatKaydi[] = []): Derleme {
-  const v = model.veri;
-  const { sutun, satir } = v.izgara;
   const h = structuredClone(raw);
   const sorunlar: string[] = [], notlar: string[] = [];
   const d = donusturucu(model, { ...boyutOf(raw), tiles: raw.tiles });
@@ -103,18 +101,54 @@ export function derleHarita(model: IzgaraModeli, raw: RawMap, hedefOf: (id: stri
     dis[a] = v2;
   }
   if (Object.keys(dis).length) h.dis = dis;
+  return bitir(model, h, raw, sorunlar, notlar, d.ornekle);
+}
 
+/** Görev EJDER-MEZARI: başlangıç alanının görseldeki poligonundaki yürünür altıgenler (1 tabanlı). */
+function poligonAlani(model: IzgaraModeli, yol: string): number[][] | null {
+  const y = model.veri.yerler?.find((x) => x.yol === yol);
+  if (!y?.poligon) return null;
+  return model.hepsi().filter((b) => b.icerde && !b.engel && !b.yariEngel && model.poligonTutar(b, y.poligon!)).map((b) => [b.hex.col + 1, b.hex.row + 1]);
+}
+
+/**
+ * Görev EJDER-MEZARI: v1'i olmayan yeni harita (`v1: null`, `harita` bloğu). Koordinat taşınmaz: zemin, yükseklik ve dar kenar
+ * ızgaradan, başlangıç alanları `yerler` poligonlarından; kural, nesne ve hedef yok (yalnız bloktakiler).
+ */
+export function derleYeni(model: IzgaraModeli): Derleme {
+  const v = model.veri, k = v.harita;
+  const sorunlar: string[] = [], notlar: string[] = [];
+  if (v.v1 !== null || !k) return { harita: null as unknown as RawMap, sorunlar: [`${v.id}: yeni harita değil (v1 ${v.v1}, harita bloğu ${k ? 'var' : 'yok'})`], notlar };
+  const { sutun } = v.izgara;
+  const alan = (yan: 'players' | 'enemies'): { colRange: [number, number]; hexes: number[][] } => {
+    const hexes = poligonAlani(model, `startZones.${yan}.hexes`);
+    if (!hexes?.length) sorunlar.push(`startZones.${yan}.hexes: görselde yer yok (yerler poligonu)`);
+    return { colRange: [sutun, 1], hexes: hexes ?? [] };
+  };
+  const raw = {
+    id: v.id, bolge: v.bolge, gorsel: `${v.bolge}/${v.id}`, name: k.name, ...(k.nameEn ? { nameEn: k.nameEn } : {}),
+    environmentId: k.environmentId, ...(k.gizli ? { gizli: true } : {}), orientation: 'flat-top', offset: 'odd-q',
+    size: { cols: sutun, rows: v.izgara.satir }, tiles: [], startZones: { players: alan('players'), enemies: alan('enemies') },
+    ...(k.hide ? { hide: structuredClone(k.hide) } : {}),
+    variants: k.variants.map((va) => ({ ...structuredClone(va), rules: structuredClone(va.rules ?? []) })),
+  } as unknown as RawMap;
+  return bitir(model, structuredClone(raw), raw, sorunlar, notlar);
+}
+
+/** Derlemenin ortak sonu (v1'den derlenen ve v1'i olmayan yeni harita): zemin, varyant görseli, kapı, başlangıç, yükseklik, dar kenar. */
+function bitir(model: IzgaraModeli, h: RawMap, raw: RawMap, sorunlar: string[], notlar: string[], ornekle?: <T>(tablo: readonly ArrayLike<T>[]) => T[][]): Derleme {
+  const { sutun, satir } = model.veri.izgara;
   h.size = { cols: sutun, rows: satir };
   h.hexFeet = ayar.inceHexFt;
   h.izgara = 2;
   h.tiles = model.zeminSatirlari();
   // Varyantın kendi zemini: v1'de tabandan ayrılan altıgenlerin yerine varyantın harfi.
-  const v1Taban = d.ornekle<string>(raw.tiles);
+  const v1Taban = ornekle ? ornekle<string>(raw.tiles) : [];
   for (const [i, va] of raw.variants.entries()) {
     const hv = h.variants[i]!;
     hv.image = v2Gorsel(va.image);
-    if (!va.tiles) continue;
-    const vt = d.ornekle<string>(va.tiles);
+    if (!va.tiles || !ornekle) continue;
+    const vt = ornekle<string>(va.tiles);
     hv.tiles = h.tiles.map((s, r) => [...s].map((ch, c) => (vt[r]![c] !== v1Taban[r]![c] && model.bilgi({ col: c, row: r })?.icerde ? vt[r]![c]! : ch)).join(''));
   }
 

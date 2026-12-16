@@ -9,7 +9,7 @@ import path from 'node:path';
 import { RAW_MAPS, validateMap, type RawMap } from '../src/map/maps';
 import { IZGARALAR } from '../src/map/izgara/veri';
 import { izgaraHatalari, izgaraModeli, type IzgaraModeli } from '../src/map/izgara';
-import { derleHarita, haritaJson } from '../src/map/izgara/derle';
+import { derleHarita, derleYeni, haritaJson } from '../src/map/izgara/derle';
 import { hariciOf } from '../src/map/izgara/harici';
 import { gecitRaporu } from '../src/map/izgara/gecit';
 import { isStandable, terrainOf } from '../src/map/terrain';
@@ -19,7 +19,9 @@ const ROOT = path.join(import.meta.dirname ?? '.', '..');
 const args = process.argv.slice(2);
 const kuru = args.includes('--kuru'), gorsel = args.includes('--gorsel');
 const want = args.filter((a) => !a.startsWith('--'));
-const secili = IZGARALAR.filter((v) => v.v1 && v.id === v.v1 && (want.length ? want.includes(v.id) : v.durum === 'onayli'));
+// Görev EJDER-MEZARI: v1'i olmayan yeni harita (`v1: null` + `harita` bloğu) de derlenir (`derleYeni`).
+const yeni = (v: (typeof IZGARALAR)[number]): boolean => v.v1 === null && !!v.harita;
+const secili = IZGARALAR.filter((v) => ((v.v1 && v.id === v.v1) || yeni(v)) && (want.length ? want.includes(v.id) : v.durum === 'onayli'));
 for (const w of want) if (!secili.some((v) => v.id === w)) throw new Error(`"${w}" ızgarası yok (ya da v1 karşılığı başka kimlikte)`);
 const modeller = new Map<string, IzgaraModeli>();
 const modelOf = (id: string): IzgaraModeli | null => {
@@ -33,12 +35,13 @@ let hata = false;
 for (const v of secili) {
   const e = izgaraHatalari(v);
   if (e.length) { console.error(e.join('\n')); hata = true; continue; }
-  const raw = RAW_MAPS.find((m) => m.id === v.v1) as RawMap;
   const model = modelOf(v.id)!;
-  const { harita, sorunlar, notlar } = derleHarita(model, raw, (id) => {
+  const { harita, sorunlar, notlar } = yeni(v) ? derleYeni(model) : derleHarita(model, RAW_MAPS.find((m) => m.id === v.v1) as RawMap, (id) => {
     const r = RAW_MAPS.find((m) => m.id === id), iz = IZGARALAR.find((x) => x.id === id);
     return r ? { raw: r, model: iz?.durum === 'onayli' ? modelOf(id) : null } : null;
   }, hariciOf(v.id));
+  // Yeni haritada "v1" boyutu yok: kaynak boyutu ızgaranınki, varyant listesi derlenmişinki (görsel yazımı için).
+  const raw = yeni(v) ? harita : RAW_MAPS.find((m) => m.id === v.v1) as RawMap;
   sorunlar.push(...validateMap(harita));
   const g = gecitRaporu(harita);
   sorunlar.push(...g.sorunlar);
