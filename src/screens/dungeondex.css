@@ -69,3 +69,8 @@
 /* MUHUR-YUVA-DOLU: mühür boş | dolu yan yana */
 .dex-sigil { display: flex; gap: 4%; align-items: center; justify-content: center; }
 .dex-sigil .sigil-icon { width: 46% !important; height: auto !important; aspect-ratio: 1; }
+/* Görev ALTSINIF-GOVDE-IKON: alt sınıf kartında L6/L7 gövde ikonları. */
+.dex-govde-ikonlar { display: flex; gap: 12px; flex-wrap: wrap; }
+.dex-govde-ikon { margin: 0; display: grid; justify-items: center; gap: 2px; }
+.dex-govde-ikon img { width: 96px; height: 96px; object-fit: contain; }
+.dex-govde-ikon figcaption { font-size: 0.8rem; opacity: 0.8; }

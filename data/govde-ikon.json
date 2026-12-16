@@ -1,0 +1,405 @@
+{
+ "note": "ÜRETİLİR: python -X utf8 scripts/altsinif-govde-ikon.py (elle düzenlenmez). Görev ALTSINIF-GOVDE-IKON: alt sınıf gövde (zırh/cüppe) ikonlarının L6/L7 dosyaları; kaynak ve düzen data/silah-govde-ikon-esleme.json `govde`. Burada olmayan alt sınıf L6/L7 için sınıfın genel gövde ikonunu kullanır (L1–L7 genel ikonlar henüz kesilmedi).",
+ "ikonlar": {
+  "barbarian": {
+   "element-yolu": {
+    "l6": "esya/govde/govde-barbarian-element-yolu-l6.webp",
+    "l7": "esya/govde/govde-barbarian-element-yolu-l7.webp"
+   },
+   "heybet-yolu": {
+    "l6": "esya/govde/govde-barbarian-heybet-yolu-l6.webp",
+    "l7": "esya/govde/govde-barbarian-heybet-yolu-l7.webp"
+   },
+   "ilkelligin-yolu": {
+    "l6": "esya/govde/govde-barbarian-ilkelligin-yolu-l6.webp",
+    "l7": "esya/govde/govde-barbarian-ilkelligin-yolu-l7.webp"
+   },
+   "kaos-yolu": {
+    "l6": "esya/govde/govde-barbarian-kaos-yolu-l6.webp",
+    "l7": "esya/govde/govde-barbarian-kaos-yolu-l7.webp"
+   },
+   "path-of-the-berserker": {
+    "l6": "esya/govde/govde-barbarian-path-of-the-berserker-l6.webp",
+    "l7": "esya/govde/govde-barbarian-path-of-the-berserker-l7.webp"
+   },
+   "saman-yolu": {
+    "l6": "esya/govde/govde-barbarian-saman-yolu-l6.webp",
+    "l7": "esya/govde/govde-barbarian-saman-yolu-l7.webp"
+   },
+   "varis-yolu": {
+    "l6": "esya/govde/govde-barbarian-varis-yolu-l6.webp",
+    "l7": "esya/govde/govde-barbarian-varis-yolu-l7.webp"
+   }
+  },
+  "bard": {
+   "agit-koleji": {
+    "l6": "esya/govde/govde-bard-agit-koleji-l6.webp",
+    "l7": "esya/govde/govde-bard-agit-koleji-l7.webp"
+   },
+   "akrobat-koleji": {
+    "l6": "esya/govde/govde-bard-akrobat-koleji-l6.webp",
+    "l7": "esya/govde/govde-bard-akrobat-koleji-l7.webp"
+   },
+   "arzu-koleji": {
+    "l6": "esya/govde/govde-bard-arzu-koleji-l6.webp",
+    "l7": "esya/govde/govde-bard-arzu-koleji-l7.webp"
+   },
+   "college-of-lore": {
+    "l6": "esya/govde/govde-bard-college-of-lore-l6.webp",
+    "l7": "esya/govde/govde-bard-college-of-lore-l7.webp"
+   },
+   "harp-koleji": {
+    "l6": "esya/govde/govde-bard-harp-koleji-l6.webp",
+    "l7": "esya/govde/govde-bard-harp-koleji-l7.webp"
+   },
+   "imza_sair": {
+    "l6": "esya/govde/govde-bard-imza_sair-l6.webp",
+    "l7": "esya/govde/govde-bard-imza_sair-l7.webp"
+   },
+   "varolus-koleji": {
+    "l6": "esya/govde/govde-bard-varolus-koleji-l6.webp",
+    "l7": "esya/govde/govde-bard-varolus-koleji-l7.webp"
+   }
+  },
+  "cleric": {
+   "aydin-alani": {
+    "l6": "esya/govde/govde-cleric-aydin-alani-l6.webp",
+    "l7": "esya/govde/govde-cleric-aydin-alani-l7.webp"
+   },
+   "firtina-alani": {
+    "l6": "esya/govde/govde-cleric-firtina-alani-l6.webp",
+    "l7": "esya/govde/govde-cleric-firtina-alani-l7.webp"
+   },
+   "imza_birlik": {
+    "l6": "esya/govde/govde-cleric-imza_birlik-l6.webp",
+    "l7": "esya/govde/govde-cleric-imza_birlik-l7.webp"
+   },
+   "life-domain": {
+    "l6": "esya/govde/govde-cleric-life-domain-l6.webp",
+    "l7": "esya/govde/govde-cleric-life-domain-l7.webp"
+   },
+   "mezar-alani": {
+    "l6": "esya/govde/govde-cleric-mezar-alani-l6.webp",
+    "l7": "esya/govde/govde-cleric-mezar-alani-l7.webp"
+   },
+   "savas-alani": {
+    "l6": "esya/govde/govde-cleric-savas-alani-l6.webp",
+    "l7": "esya/govde/govde-cleric-savas-alani-l7.webp"
+   },
+   "yakamoz-alani": {
+    "l6": "esya/govde/govde-cleric-yakamoz-alani-l6.webp",
+    "l7": "esya/govde/govde-cleric-yakamoz-alani-l7.webp"
+   }
+  },
+  "druid": {
+   "anka-cemberi": {
+    "l6": "esya/govde/govde-druid-anka-cemberi-l6.webp",
+    "l7": "esya/govde/govde-druid-anka-cemberi-l7.webp"
+   },
+   "cagri-cemberi": {
+    "l6": "esya/govde/govde-druid-cagri-cemberi-l6.webp",
+    "l7": "esya/govde/govde-druid-cagri-cemberi-l7.webp"
+   },
+   "element-cemberi": {
+    "l6": "esya/govde/govde-druid-element-cemberi-l6.webp",
+    "l7": "esya/govde/govde-druid-element-cemberi-l7.webp"
+   },
+   "feza-cemberi": {
+    "l6": "esya/govde/govde-druid-feza-cemberi-l6.webp",
+    "l7": "esya/govde/govde-druid-feza-cemberi-l7.webp"
+   },
+   "karadul-cemberi": {
+    "l6": "esya/govde/govde-druid-karadul-cemberi-l6.webp",
+    "l7": "esya/govde/govde-druid-karadul-cemberi-l7.webp"
+   },
+   "uyku-cemberi": {
+    "l6": "esya/govde/govde-druid-uyku-cemberi-l6.webp",
+    "l7": "esya/govde/govde-druid-uyku-cemberi-l7.webp"
+   }
+  },
+  "fighter": {
+   "capkin-kavalye": {
+    "l6": "esya/govde/govde-fighter-capkin-kavalye-l6.webp",
+    "l7": "esya/govde/govde-fighter-capkin-kavalye-l7.webp"
+   },
+   "champion": {
+    "l6": "esya/govde/govde-fighter-champion-l6.webp",
+    "l7": "esya/govde/govde-fighter-champion-l7.webp"
+   },
+   "cift-dikis": {
+    "l6": "esya/govde/govde-fighter-cift-dikis-l6.webp",
+    "l7": "esya/govde/govde-fighter-cift-dikis-l7.webp"
+   },
+   "hissi-kablel": {
+    "l6": "esya/govde/govde-fighter-hissi-kablel-l6.webp",
+    "l7": "esya/govde/govde-fighter-hissi-kablel-l7.webp"
+   },
+   "hokkabaz": {
+    "l6": "esya/govde/govde-fighter-hokkabaz-l6.webp",
+    "l7": "esya/govde/govde-fighter-hokkabaz-l7.webp"
+   },
+   "imza_imparator": {
+    "l6": "esya/govde/govde-fighter-imza_imparator-l6.webp",
+    "l7": "esya/govde/govde-fighter-imza_imparator-l7.webp"
+   },
+   "ninja": {
+    "l6": "esya/govde/govde-fighter-ninja-l6.webp",
+    "l7": "esya/govde/govde-fighter-ninja-l7.webp"
+   },
+   "pehlivan": {
+    "l6": "esya/govde/govde-fighter-pehlivan-l6.webp",
+    "l7": "esya/govde/govde-fighter-pehlivan-l7.webp"
+   },
+   "sahin-gozlu": {
+    "l6": "esya/govde/govde-fighter-sahin-gozlu-l6.webp",
+    "l7": "esya/govde/govde-fighter-sahin-gozlu-l7.webp"
+   },
+   "samuray": {
+    "l6": "esya/govde/govde-fighter-samuray-l6.webp",
+    "l7": "esya/govde/govde-fighter-samuray-l7.webp"
+   },
+   "sancaktar": {
+    "l6": "esya/govde/govde-fighter-sancaktar-l6.webp",
+    "l7": "esya/govde/govde-fighter-sancaktar-l7.webp"
+   }
+  },
+  "monk": {
+   "astral-disiplini": {
+    "l6": "esya/govde/govde-monk-astral-disiplini-l6.webp",
+    "l7": "esya/govde/govde-monk-astral-disiplini-l7.webp"
+   },
+   "azizlik-disiplini": {
+    "l6": "esya/govde/govde-monk-azizlik-disiplini-l6.webp",
+    "l7": "esya/govde/govde-monk-azizlik-disiplini-l7.webp"
+   },
+   "ejderha-disiplini": {
+    "l6": "esya/govde/govde-monk-ejderha-disiplini-l6.webp",
+    "l7": "esya/govde/govde-monk-ejderha-disiplini-l7.webp"
+   },
+   "element-disiplini": {
+    "l6": "esya/govde/govde-monk-element-disiplini-l6.webp",
+    "l7": "esya/govde/govde-monk-element-disiplini-l7.webp"
+   },
+   "isik-disiplini": {
+    "l6": "esya/govde/govde-monk-isik-disiplini-l6.webp",
+    "l7": "esya/govde/govde-monk-isik-disiplini-l7.webp"
+   },
+   "karanlik-disiplini": {
+    "l6": "esya/govde/govde-monk-karanlik-disiplini-l6.webp",
+    "l7": "esya/govde/govde-monk-karanlik-disiplini-l7.webp"
+   },
+   "keskinlik-disiplini": {
+    "l6": "esya/govde/govde-monk-keskinlik-disiplini-l6.webp",
+    "l7": "esya/govde/govde-monk-keskinlik-disiplini-l7.webp"
+   }
+  },
+  "paladin": {
+   "antik-yemin": {
+    "l6": "esya/govde/govde-paladin-antik-yemin-l6.webp",
+    "l7": "esya/govde/govde-paladin-antik-yemin-l7.webp"
+   },
+   "biat-yemini": {
+    "l6": "esya/govde/govde-paladin-biat-yemini-l6.webp",
+    "l7": "esya/govde/govde-paladin-biat-yemini-l7.webp"
+   },
+   "fetih-yemini": {
+    "l6": "esya/govde/govde-paladin-fetih-yemini-l6.webp",
+    "l7": "esya/govde/govde-paladin-fetih-yemini-l7.webp"
+   },
+   "imza_hizir": {
+    "l6": "esya/govde/govde-paladin-imza_hizir-l6.webp",
+    "l7": "esya/govde/govde-paladin-imza_hizir-l7.webp"
+   },
+   "intikam-yemini": {
+    "l6": "esya/govde/govde-paladin-intikam-yemini-l6.webp",
+    "l7": "esya/govde/govde-paladin-intikam-yemini-l7.webp"
+   },
+   "kefaret-yemini": {
+    "l6": "esya/govde/govde-paladin-kefaret-yemini-l6.webp",
+    "l7": "esya/govde/govde-paladin-kefaret-yemini-l7.webp"
+   },
+   "muhafiz-yemini": {
+    "l6": "esya/govde/govde-paladin-muhafiz-yemini-l6.webp",
+    "l7": "esya/govde/govde-paladin-muhafiz-yemini-l7.webp"
+   },
+   "oath-of-devotion": {
+    "l6": "esya/govde/govde-paladin-oath-of-devotion-l6.webp",
+    "l7": "esya/govde/govde-paladin-oath-of-devotion-l7.webp"
+   },
+   "zafer-yemini": {
+    "l6": "esya/govde/govde-paladin-zafer-yemini-l6.webp",
+    "l7": "esya/govde/govde-paladin-zafer-yemini-l7.webp"
+   }
+  },
+  "ranger": {
+   "avare": {
+    "l6": "esya/govde/govde-ranger-avare-l6.webp",
+    "l7": "esya/govde/govde-ranger-avare-l7.webp"
+   },
+   "coban": {
+    "l6": "esya/govde/govde-ranger-coban-l6.webp",
+    "l7": "esya/govde/govde-ranger-coban-l7.webp"
+   },
+   "ejder-muhafizi": {
+    "l6": "esya/govde/govde-ranger-ejder-muhafizi-l6.webp",
+    "l7": "esya/govde/govde-ranger-ejder-muhafizi-l7.webp"
+   },
+   "hunter": {
+    "l6": "esya/govde/govde-ranger-hunter-l6.webp",
+    "l7": "esya/govde/govde-ranger-hunter-l7.webp"
+   },
+   "ibliskiran": {
+    "l6": "esya/govde/govde-ranger-ibliskiran-l6.webp",
+    "l7": "esya/govde/govde-ranger-ibliskiran-l7.webp"
+   },
+   "imza_ciftci": {
+    "l6": "esya/govde/govde-ranger-imza_ciftci-l6.webp",
+    "l7": "esya/govde/govde-ranger-imza_ciftci-l7.webp"
+   },
+   "imza_dalgic": {
+    "l6": "esya/govde/govde-ranger-imza_dalgic-l6.webp",
+    "l7": "esya/govde/govde-ranger-imza_dalgic-l7.webp"
+   },
+   "izci": {
+    "l6": "esya/govde/govde-ranger-izci-l6.webp",
+    "l7": "esya/govde/govde-ranger-izci-l7.webp"
+   },
+   "kovanci": {
+    "l6": "esya/govde/govde-ranger-kovanci-l6.webp",
+    "l7": "esya/govde/govde-ranger-kovanci-l7.webp"
+   },
+   "seyyah": {
+    "l6": "esya/govde/govde-ranger-seyyah-l6.webp",
+    "l7": "esya/govde/govde-ranger-seyyah-l7.webp"
+   }
+  },
+  "rogue": {
+   "dedektif": {
+    "l6": "esya/govde/govde-rogue-dedektif-l6.webp",
+    "l7": "esya/govde/govde-rogue-dedektif-l7.webp"
+   },
+   "illuzyonist": {
+    "l6": "esya/govde/govde-rogue-illuzyonist-l6.webp",
+    "l7": "esya/govde/govde-rogue-illuzyonist-l7.webp"
+   },
+   "imza_infazci": {
+    "l6": "esya/govde/govde-rogue-imza_infazci-l6.webp",
+    "l7": "esya/govde/govde-rogue-imza_infazci-l7.webp"
+   },
+   "kamufle": {
+    "l6": "esya/govde/govde-rogue-kamufle-l6.webp",
+    "l7": "esya/govde/govde-rogue-kamufle-l7.webp"
+   },
+   "kasif": {
+    "l6": "esya/govde/govde-rogue-kasif-l6.webp",
+    "l7": "esya/govde/govde-rogue-kasif-l7.webp"
+   },
+   "psisik-hancerler-kirpi": {
+    "l6": "esya/govde/govde-rogue-psisik-hancerler-kirpi-l6.webp",
+    "l7": "esya/govde/govde-rogue-psisik-hancerler-kirpi-l7.webp"
+   },
+   "silahsor": {
+    "l6": "esya/govde/govde-rogue-silahsor-l6.webp",
+    "l7": "esya/govde/govde-rogue-silahsor-l7.webp"
+   },
+   "suikastci": {
+    "l6": "esya/govde/govde-rogue-suikastci-l6.webp",
+    "l7": "esya/govde/govde-rogue-suikastci-l7.webp"
+   },
+   "thief": {
+    "l6": "esya/govde/govde-rogue-thief-l6.webp",
+    "l7": "esya/govde/govde-rogue-thief-l7.webp"
+   }
+  },
+  "sorcerer": {
+   "alevbaz": {
+    "l6": "esya/govde/govde-sorcerer-alevbaz-l6.webp",
+    "l7": "esya/govde/govde-sorcerer-alevbaz-l7.webp"
+   },
+   "draconic-sorcery": {
+    "l6": "esya/govde/govde-sorcerer-draconic-sorcery-l6.webp",
+    "l7": "esya/govde/govde-sorcerer-draconic-sorcery-l7.webp"
+   },
+   "paratoner": {
+    "l6": "esya/govde/govde-sorcerer-paratoner-l6.webp",
+    "l7": "esya/govde/govde-sorcerer-paratoner-l7.webp"
+   }
+  },
+  "warlock": {
+   "fiend-patron": {
+    "l6": "esya/govde/govde-warlock-fiend-patron-l6.webp",
+    "l7": "esya/govde/govde-warlock-fiend-patron-l7.webp"
+   },
+   "kargisci": {
+    "l6": "esya/govde/govde-warlock-kargisci-l6.webp",
+    "l7": "esya/govde/govde-warlock-kargisci-l7.webp"
+   },
+   "kraken": {
+    "l6": "esya/govde/govde-warlock-kraken-l6.webp",
+    "l7": "esya/govde/govde-warlock-kraken-l7.webp"
+   }
+  },
+  "wizard": {
+   "aldatma-ogretisi": {
+    "l6": "esya/govde/govde-wizard-aldatma-ogretisi-l6.webp",
+    "l7": "esya/govde/govde-wizard-aldatma-ogretisi-l7.webp"
+   },
+   "anka-ogretisi": {
+    "l6": "esya/govde/govde-wizard-anka-ogretisi-l6.webp",
+    "l7": "esya/govde/govde-wizard-anka-ogretisi-l7.webp"
+   },
+   "diriltme-ogretisi": {
+    "l6": "esya/govde/govde-wizard-diriltme-ogretisi-l6.webp",
+    "l7": "esya/govde/govde-wizard-diriltme-ogretisi-l7.webp"
+   },
+   "evoker": {
+    "l6": "esya/govde/govde-wizard-evoker-l6.webp",
+    "l7": "esya/govde/govde-wizard-evoker-l7.webp"
+   },
+   "imza_harita": {
+    "l6": "esya/govde/govde-wizard-imza_harita-l6.webp",
+    "l7": "esya/govde/govde-wizard-imza_harita-l7.webp"
+   },
+   "kehanet-ogretisi": {
+    "l6": "esya/govde/govde-wizard-kehanet-ogretisi-l6.webp",
+    "l7": "esya/govde/govde-wizard-kehanet-ogretisi-l7.webp"
+   },
+   "kilic-sarkisi-ogretisi": {
+    "l6": "esya/govde/govde-wizard-kilic-sarkisi-ogretisi-l6.webp",
+    "l7": "esya/govde/govde-wizard-kilic-sarkisi-ogretisi-l7.webp"
+   },
+   "serap-ogretisi": {
+    "l6": "esya/govde/govde-wizard-serap-ogretisi-l6.webp",
+    "l7": "esya/govde/govde-wizard-serap-ogretisi-l7.webp"
+   },
+   "siginak-ogretisi": {
+    "l6": "esya/govde/govde-wizard-siginak-ogretisi-l6.webp",
+    "l7": "esya/govde/govde-wizard-siginak-ogretisi-l7.webp"
+   },
+   "simya-ogretisi": {
+    "l6": "esya/govde/govde-wizard-simya-ogretisi-l6.webp",
+    "l7": "esya/govde/govde-wizard-simya-ogretisi-l7.webp"
+   },
+   "tezahur-ogretisi": {
+    "l6": "esya/govde/govde-wizard-tezahur-ogretisi-l6.webp",
+    "l7": "esya/govde/govde-wizard-tezahur-ogretisi-l7.webp"
+   },
+   "uzay-bukme-ogretisi": {
+    "l6": "esya/govde/govde-wizard-uzay-bukme-ogretisi-l6.webp",
+    "l7": "esya/govde/govde-wizard-uzay-bukme-ogretisi-l7.webp"
+   },
+   "zamanalti-ogretisi": {
+    "l6": "esya/govde/govde-wizard-zamanalti-ogretisi-l6.webp",
+    "l7": "esya/govde/govde-wizard-zamanalti-ogretisi-l7.webp"
+   }
+  }
+ },
+ "ekler": {
+  "rogue": {
+   "kanarya": {
+    "l6": "esya/govde/govde-rogue-kanarya-l6.webp",
+    "l7": "esya/govde/govde-rogue-kanarya-l7.webp"
+   }
+  }
+ }
+}
