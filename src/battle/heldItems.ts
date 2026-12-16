@@ -18,6 +18,7 @@ import { applyEvents } from './reduce';
 import { economyCost } from './economy';
 import type { BattleEvent, BattleState, Combatant } from './types';
 import { adjacentFt } from '../rules/hexScale';
+import { bumerangOn } from './bumerangSurum';
 
 export const handsOn = (s: Pick<BattleState, 'kuralSurumu'>): boolean => ruleVersion(s) >= 41;
 
@@ -113,6 +114,8 @@ export function unconsciousDropEvents(before: BattleState, after: BattleState): 
   for (const c of Object.values(after.combatants)) {
     if (!c.pos || c.offFloor || !c.conditions.includes('Unconscious') || before.combatants[c.id]?.conditions.includes('Unconscious')) continue;
     for (const item of heldWeapons(c)) {
+      // Görev BUMERANG PR 1 (147+): bumerang düşmez, sahibinde kalır.
+      if (bumerangOn(after) && c.weaponOptions.some((o) => o.weaponId === item && o.bumerang)) continue;
       const evs = dropEvents(cur, cur.combatants[c.id] as Combatant, item, 'bayıldı, elinden düştü', true);
       if (!evs.length) continue;
       out.push(...evs);

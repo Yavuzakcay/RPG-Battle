@@ -21,6 +21,27 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   yok; rogue-alt2 sütun 4 ("İnfazcı-yedek") bağlandı. Kanarya veride alt sınıf değil: dosyası yazıldı, `data/govde-ikon.json` `ekler`'de.
 - **Oyunda:** Dungeondex alt sınıf kartında "Gövde görünümü" (L6, L7; `src/ui/GovdeIkonlari.tsx`, okuyucu `src/ui/govdeIkon.ts`).
   Karakterin seviyesine göre kademe seçimi ve L1–L5 yok (seviye ↔ kademe eşlemesi kararı bekliyor). Kontrol `/onizleme-govde.html`.
+## BUMERANG-PR1: bumerang bekleme mekaniği ve düz Boomerang (2026-12-16; kural sürümü 147, kayıt sürümü 42)
+
+- **Kaynak:** `harita/belgeler/BUMERANG-PLAN.md` §1–2 (kullanıcı onaylı mekanik istisnası). Kural: tur N atılır, N + 1 uçuşta,
+  N + 2 hazır; savaş turu sayacı (`state.round`; Time Stop'ta tur ilerlemez, uçuşta kalır). Aynı turda ikinci atış yok (Extra
+  Attack dahil). Sınırsız, yere düşmez; sahibi bayılınca elinde kalır. El modeli değişmez.
+- **Veri:** paket ilkeli `bumerang` (`{ tur: 'bumerang', bekleme: 1 }`; `ilkelSema.ts`, 69 ilkel). Düz Boomerang
+  `data/items-katalog.json` (`OZGUN#8`, Common = katalog nadirliği `siradan`, 10 gp, taban Dart, bağ `esya-silah-bagi.json`);
+  güç katmanı `paket.s147` (`silahOzelligi` 1d8 ezici + `bumerang`), 146 ve altında yüklenmez: eşya düz Dart. Vex Dart'ın
+  kendi ustalığı. Dükkân satırı `data/yerlesim.json` (`DukkanUrun.srd` artık isteğe bağlı; Serüven eşyası, karaktere geçmez).
+- **Motor:** savaş başında bağlı silahın menzilli seçeneğine `AttackOption.bumerang` (`create.ts` `withBumerang`, sürüm
+  seçenekleri dahil). Kapı `src/battle/bumerang.ts` `bumerangProblem`: `weaponAttackEvents` başında (saldırı, Hazırla, Haste,
+  fırsat saldırısı aynı yoldan) ve nesne/kapı saldırısında (`commands.ts`). Kural seçenekte yoksa savaşçının aynı silah kimlikli
+  seçeneğinden bulunur (komuttan süzülmüş seçenek kapıyı atlatmaz).
+- **Plandan sapma:** plan `attack_resolved.bumerang` alanı diyordu; nesne ve kapı saldırısı `attack_resolved` üretmediği için
+  ayrı olay `boomerang_thrown { actorId, weaponId, donus }` (`donus = round + 1 + bekleme`; ıskada da). Reducer savaşçıya
+  `bumerangUcusta[silah] = donus` yazar; dönüş olaysız; süresi geçen kayıt sahibin tur başında silinir (`turn_ended`).
+  Günlükte satır yok (PR 2: uçuşta/döndü notu, rozet, YZ).
+- **YZ:** PR 1'de yalnız doğruluk (uçuştaki seçenek kuru çalıştırmada reddedilir). Sim partilerinde bumerang yok: 147 = 146
+  (Çöl/Kale/Mağara/Orman, 1 tohum, `src/sim/bumerangRegresyon.test.ts`).
+- **İkon:** ham sayfa bu ortamda yok; Dungeondex yedek glif (`yedek:esya-silah`). `npm run dd-gorsel` yeniden üretildi
+  (büyü notlarındaki küçük kayma güncel motordan; bu işle ilgisiz).
 
 ## JETON-SIGDIRMA ve DUSMUS-GOSTER: kırpılmayan jetonlar, uçurum dibindeki yaratık (2026-12-14; yalnız görünüm, kural ve kayıt sürümü aynı)
 

@@ -916,6 +916,8 @@ export type ReadyResponse =
 /** Kurulmuş hazırlık (`readied` olayı). Tutulan büyünün konsantrasyon adı `ready:<büyü>`. */
 export interface ReadiedAction { trigger: string; sourceId?: string; hex?: Offset; response: ReadyResponse; round: number }
 export interface Combatant {
+  /** Görev BUMERANG PR 1 (147+): uçuştaki bumerang silahları: silah kimliği → hazır olacağı savaş turu (`boomerang_thrown`). */
+  bumerangUcusta?: Record<string, number>;
   /** Görev GEM-KADIM-DENGE (131+): taş ejderha imzasının can çarpanı uygulandı (`data/gem-imza.json` `s131.canCarpani`; bir kez). */
   gemCan?: true;
   /** Hazırla (Ready, sürüm 90): kurulmuş hazırlık (bir anda bir tane; tetikte ya da sonraki tur başında biter). */
@@ -1867,6 +1869,11 @@ export interface AttackOption {
   reachFt?: number;
   /** Menzilli saldırının normal ve uzun menzili (ft). */
   range?: [number, number];
+  /**
+   * Görev BUMERANG PR 1 (147+, paket `bumerang`): atılan silah uçuşta kalır; tur N atılır, N + 1 uçuşta, N + 1 + `bekleme` hazır
+   * (savaş turu sayacı). Savaş başında eşya katmanından (`create.ts`).
+   */
+  bumerang?: { bekleme: number };
   /** Kuyruk S2 (paket `silahFirlat`): fırlatılan silah saldırıdan sonra ele döner (elden çıkmaz). */
   returns?: boolean;
   /** Görev B98: Thrown özelliğiyle fırlatılan Melee silah (SRD 5.2.1 s. 89 Thrown: "If the weapon is a Melee weapon"). */
@@ -2803,6 +2810,8 @@ export type BattleEvent =
   | { type: 'ai_role_set'; targetId: string; role: 'hasarci' | 'kontrolcu' | 'destek' | 'tank' | null }
   /** Görev HEROIC-INSPIRATION-TAM (112+; kayıt sürümü 30): Heroic Inspiration `toId`'ye geldi; `lost`: hedefte vardı, aktarılmadı. */
   | { type: 'inspiration_granted'; targetId: string; toId?: string; lost?: true }
+  /** Görev BUMERANG PR 1 (147+, kayıt 42): bumerang atıldı; `donus` turunda yeniden kullanılabilir (dönüş olaysız). */
+  | { type: 'boomerang_thrown'; actorId: string; weaponId: string; donus: number }
   /** Kuyruk 19: canavar yeteneğinin şarjı (kullanıldı ya da tur başı d6). */
   | { type: 'ability_recharge'; actorId: string; abilityId: string; used?: boolean; d6?: number; recharged?: boolean }
   /** Kuyruk 19 (Hydra Multiple Heads): baş sayısı, son turundan beri ölen, ateş hasarı aldı mı, turun başındaki HP. */

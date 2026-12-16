@@ -115,7 +115,8 @@ describe('kimlik kuralı: oyun verisi SRD kayıtlarına bağlı', () => {
       // Görev IKON-KUCUK-TUR: PDF'te olmayan özgün eşya `OZGUN#N` (kullanıcı kararı 2026-11-30: Phoenix Flame Torch).
       expect(k.ref, i.id).toMatch(/^(S1|S2|KY|ZK|GY|YT|TK|BOSS|OZGUN)#\d+[a-z]?$/);
       expect(refs.has(k.ref), `${k.ref} yineleniyor`).toBe(false); refs.add(k.ref);
-      expect(['olagandisi', 'nadir', 'cokNadir', 'efsanevi', 'yadigar']).toContain(k.nadirlik);
+      // Görev BUMERANG PR 1: `siradan` (düz Boomerang, Common).
+      expect(['siradan', 'olagandisi', 'nadir', 'cokNadir', 'efsanevi', 'yadigar']).toContain(k.nadirlik);
       expect(['silah', 'zirh', 'kalkan', 'tuketilebilir', 'aksesuar', 'sihirli']).toContain(k.tur);
       expect(k.tr.length, i.id).toBeGreaterThan(2);
       for (const o of k.ozellikler) {

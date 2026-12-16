@@ -18,7 +18,8 @@ export interface Yerlesim {
   hub: { dukkan: boolean; han: boolean; gorevler: string[]; /** Kuyruk 36: tapınak (Tasmayı çıkar). */ tapinak?: boolean };
   haritalar: YerlesimHarita[];
 }
-export interface DukkanUrun { id: string; tr: string; en: string; srd: string; fiyat: number; tur?: 'iksir' }
+/** Görev BUMERANG PR 1: `srd` isteğe bağlı (özgün katalog eşyası: Boomerang; kimlik `data/items-katalog.json`). */
+export interface DukkanUrun { id: string; tr: string; en: string; srd?: string; fiyat: number; tur?: 'iksir' }
 export interface Gorev {
   id: string; tr: string; en: string; npc: { tr: string; en: string }; aciklama: { tr: string; en: string };
   hedef: { page: string; node: string }; odul: { gold: number };
