@@ -2,6 +2,18 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## V2-KILIT-B (B2): Kadim Beyaz ve Kadim Gümüş Açık Buzul'da (2026-12-16; kural ve kayıt sürümü aynı, yalnız veri)
+
+- **Kullanıcı kararı (kapsam):** B yalnız veri düzeltmesi; kural, ev kuralı ve çok altıgen varsayılanı değişmez. Çöl'ün Gargantuan
+  satırları ayrı görevde Ejder Mezarı'na (EJDER-MEZARI); Buz Tapınağı'na dokunulmaz.
+- **Sorun:** Buz Tapınağı (`k29-buzul-tapinak`, v2 35×18) duvar, direk ve mangalla dolu: Gargantuan gövdenin (3 ft'te 37 altıgen,
+  7 geniş) sığdığı tek çapa yok, Huge 3 çapaya sığıyor. Kadim Beyaz ve Kadim Gümüş satırlarında savaş kurulamıyordu ("Henüz
+  yerleşmeyenler var"). Başlangıç alanını 47 → 135 altıgene genişletmek denendi, çözmedi, geri alındı.
+- **Karar:** iki satır (Normal; Kadim Beyaz'ın Kolay haritası da Tapınak'tı) Açık Buzul'a (`k29-buzul-acik`, 35×18): Gargantuan 113
+  çapaya sığıyor, eşlikçilerle herkes yerleşiyor. Tapınak'taki Huge ve daha küçük ejderha satırları aynen.
+- **Test:** `src/sim/buzulKadim.test.ts` (çok altıgen açık; Normal ve Kolay): herkes yerleşir, Gargantuan 37 altıgen, iki taraf
+  yürüyerek birbirine ulaşır. Ölçüm aracı: `npm run sim:boss -- … --cok-altigen acik|kapali` (yalnız simülasyon; `balance.ts` `setMultiHex`).
+
 ## V2-KILIT-A: yolu kesen kapı yapay zekâsı (2026-12-16; kural sürümü 148, kayıt sürümü aynı)
 
 - **Sorun:** v2 Dağ Karakolu'nda (`k29-dag-karakol`, 3 ft) Kongark satırı 30 tur kilitleniyordu (Normal 0/4, ort. 31 tur):
