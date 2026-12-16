@@ -25,4 +25,12 @@ describe('DENGE-SIFIR: ejderha boss dengesi kilidi', () => {
     expect(s.some((x) => x.startsWith(`${b.id} kolay: ölçüm eski ayarla`))).toBe(true);
     expect(s.some((x) => x.includes(`${yavru.id} %`) && x.includes('sırası bozuk'))).toBe(true);
   });
+  it('V2-KILIT B2: "bekliyor" satırı eski ayarla geçer; güncel ölçüm kaydedilince listeden çıkarılması istenir', () => {
+    const b = ejderhaSatirlari(rows).find((x) => x.id === 'ancient-blue-dragon')!;
+    expect(f.bekliyor?.['ancient-blue-dragon.normal']).toBeTruthy();
+    const guncel: OlcumDosyasi = { ...f, satirlar: { ...f.satirlar, [b.id]: { ...f.satirlar[b.id], normal: { yuzde: 40, tohum: 100, imza: ayarImzasi(b, 'normal') } } } };
+    expect(kilitSorunlari(guncel, rows)).toContain('ancient-blue-dragon normal: ölçüm güncel ayarla kayıtlı, "bekliyor" listesinden çıkar');
+    const { bekliyor: _b, ...bekleyensiz } = f;
+    expect(kilitSorunlari(bekleyensiz, rows).some((x) => x.startsWith('ancient-blue-dragon normal: ölçüm eski ayarla'))).toBe(true);
+  });
 });
