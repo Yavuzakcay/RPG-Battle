@@ -88,6 +88,7 @@
         "en": "Lion of the Hell"
       },
       "ganimet": "ember-core",
+      "ganimetEk": "primal-elemental-stone-fire",
       "ortam": [
         "volkanik-demirhane",
         "lav-tapinagi",
@@ -385,6 +386,7 @@
         "en": "Kong of the Void"
       },
       "ganimet": "void-fracture",
+      "ganimetEk": "primal-elemental-stone-force",
       "ortam": [
         "dag-karakol",
         "kanyon-koprusu",
@@ -692,6 +694,7 @@
         "en": "Crematorium"
       },
       "ganimet": "sepulcher-orb",
+      "ganimetEk": "primal-elemental-stone-necrotic",
       "ortam": [
         "orman-kemik-acikligi",
         "derinlikler-mezar-labirenti"
@@ -967,6 +970,7 @@
         "en": "Life Stealer"
       },
       "ganimet": "whisper-crystal",
+      "ganimetEk": "primal-elemental-stone-psychic",
       "ortam": [
         "col-sutun-harabesi",
         "isinlanma-salonu",
@@ -1265,6 +1269,7 @@
         "en": "Bell Shell Brute"
       },
       "ganimet": "resonance-seal",
+      "ganimetEk": "primal-elemental-stone-thunder",
       "ortam": [
         "col-kanyon-nehri",
         "col-sutun-harabesi",
@@ -1594,6 +1599,7 @@
         "en": "Bull of Celestial"
       },
       "ganimet": "blinding-sun-shard",
+      "ganimetEk": "primal-elemental-stone-radiant",
       "ortam": [
         "kasaba-demirci-tapinak",
         "buzul-tapinak",
@@ -1924,6 +1930,7 @@
         "en": "Sulphur Hydra"
       },
       "ganimet": "dissolution-drop",
+      "ganimetEk": "primal-elemental-stone-acid",
       "ortam": [
         "batak-cukur",
         "batak-adalar",
@@ -2215,6 +2222,7 @@
         "en": "Spore Moth"
       },
       "ganimet": "venom-essence",
+      "ganimetEk": "primal-elemental-stone-poison",
       "ortam": [
         "derinlikler-mantar-magarasi",
         "orman-kemik-acikligi",
@@ -2535,6 +2543,7 @@
         "en": "Thunder Stallion"
       },
       "ganimet": "storm-spire",
+      "ganimetEk": "primal-elemental-stone-lightning",
       "ortam": [
         "dag-kayalik",
         "dag-kopru",
@@ -2829,6 +2838,7 @@
         "en": "Blizzard Wolf"
       },
       "ganimet": "frost-heart",
+      "ganimetEk": "primal-elemental-stone-cold",
       "ortam": [
         "buzul-kayalik",
         "buzul-acik",

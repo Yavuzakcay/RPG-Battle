@@ -181,6 +181,13 @@
     "umbral-sigil-stone": "any",
     "radiant-sigil-stone": "any",
     "aether-core-stone": "any",
-    "ancient-imbuement-relic": "any"
+    "ancient-imbuement-relic": "any",
+    "boomerang-l1": ["dart"],
+    "boomerang-l2": ["dart"],
+    "boomerang-l3": ["dart"],
+    "boomerang-l4": ["dart"],
+    "boomerang-l5": ["dart"],
+    "boomerang-l6": ["dart"],
+    "boomerang-l7": ["dart"]
   }
 }

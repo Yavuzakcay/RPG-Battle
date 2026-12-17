@@ -1,0 +1,73 @@
+{
+ "_not": "Görev SILAH-AILELERI (PR 3a; harita/belgeler/BUMERANG-PLAN.md §4–5, DECISIONS.md SILAH-AILELERI-3A): yuvalı silah aileleri. Elle düzenlenir; üretici `node scripts/esya-aileleri.mjs` (idempotent) buradan data/items-katalog.json aile satırlarını (kimlik `<aile>-l<evre>`), İlkel Element Taşlarını, element taşlarının 'Silah yuvasında' satırını, data/esya-silah-bagi.json bağlarını, data/yuva-kurallari.json `konak.aile` ve İlkel taş kayıtlarını, data/yerlesim.json dükkân satırlarını (L7 yok) ve data/esya-ikonsuz-izin.json `silah-aileleri-154` grubunu yazar. Evre → yuva kademesi `evreler[].yuva` (src/rules/sockets.ts okur). Kural sürümü 154 (`src/battle/silahAileSurum.ts`).",
+ "surum": 154,
+ "evreler": [
+  { "evre": 1, "bonus": 0, "nadirlik": "siradan", "yuva": 0, "fiyatGp": 10 },
+  { "evre": 2, "bonus": 1, "nadirlik": "olagandisi", "yuva": 0, "fiyatGp": 400 },
+  { "evre": 3, "bonus": 1, "nadirlik": "olagandisi", "yuva": 1, "fiyatGp": 450 },
+  { "evre": 4, "bonus": 1, "nadirlik": "olagandisi", "yuva": 1, "fiyatGp": 500 },
+  { "evre": 5, "bonus": 2, "nadirlik": "nadir", "yuva": 2, "fiyatGp": 4000 },
+  { "evre": 6, "bonus": 2, "nadirlik": "nadir", "yuva": 2, "fiyatGp": 5000 },
+  { "evre": 7, "bonus": 3, "nadirlik": "efsanevi", "yuva": 3, "fiyatGp": null }
+ ],
+ "tasHasari": { "1": "1d8", "2": "2d6", "3": "2d8" },
+ "_tasTurdaBir": "Kullanıcı kararı bekliyordu (plan §9 karar 3); makul varsayım (b): Sv.3 taşın silah ek hasarı turda bir (Hükümdar Vuruşu gibi), Sv.1 ve Sv.2 her isabette.",
+ "tasTurdaBir": [3],
+ "isima": {
+  "_not": "Takılı taşın element rengi ve kademe şiddeti (yalnız görünüm; src/ui/stoneGlow.ts). Altın yüzeyli ikonda şiddet `altinCarpan` ile çarpılır.",
+  "renkler": {
+   "fire": "#ff6a2a", "cold": "#7fd3ff", "lightning": "#ffe14a", "thunder": "#9b8cff", "acid": "#8be04e",
+   "poison": "#4ec27a", "radiant": "#fff2a8", "necrotic": "#8a5cb8", "psychic": "#ff6fd8", "force": "#6aa8ff"
+  },
+  "kademe": { "1": 0.35, "2": 0.6, "3": 0.9 },
+  "altinCarpan": 0.5
+ },
+ "elementler": {
+  "fire": { "en": "Fire", "tr": "Ateş" }, "cold": { "en": "Cold", "tr": "Soğuk" }, "lightning": { "en": "Lightning", "tr": "Yıldırım" },
+  "thunder": { "en": "Thunder", "tr": "Gürültü" }, "acid": { "en": "Acid", "tr": "Asit" }, "poison": { "en": "Poison", "tr": "Zehir" },
+  "radiant": { "en": "Radiant", "tr": "Işıltı" }, "necrotic": { "en": "Necrotic", "tr": "Nekrotik" }, "psychic": { "en": "Psychic", "tr": "Psişik" },
+  "force": { "en": "Force", "tr": "Kuvvet" }
+ },
+ "ilkelTaslar": {
+  "_not": "Plan §4.5: 10 benzersiz Sv.3 taşı Hex'in zırhına kaynaşık olduğu için aile silahlarının L7 yuvası için ayrı Sv.3 kayıtları. Kimlik `primal-elemental-stone-<tür>`. Hex'in özel konağına takılmaz. Ganimet: Sv.3 Mühür Ruhu kaydında `ganimetEk` (benzersiz taş ilk zaferde, İlkel taş sonraki zaferlerde; dağıtım Serüven aşamasında).",
+  "taban": { "en": "Primal Elemental Stone", "tr": "İlkel Element Taşı" },
+  "fiyatGp": null
+ },
+ "silah": [
+  {
+   "id": "boomerang",
+   "sinif": "ranger",
+   "sinifAd": "Ranger",
+   "grup": "menzilli",
+   "taban": "dart",
+   "buyuSilahi": false,
+   "yuvaMetni": "Basit silah (menzilli fırlatma)",
+   "hasar": "1d8 ezici",
+   "ustalik": "Vex",
+   "silahOzellikleri": ["Finesse", "Thrown"],
+   "menzil": "20/60 ft (geri döner)",
+   "agirlik": 0.5,
+   "ozet": "Ranger'ların ustalık bumerangı: atıldığı turdan sonraki tur havada döner, bir sonraki turda yeniden atılmaya hazırdır; hiç yere düşmez. Evre yükseldikçe kanat sayısı, büyülü bonusu ve element taşı yuvası büyür.",
+   "guc": {
+    "ad": "Geri Dönüş",
+    "metin": "Hasar 1d8 ezici (Dart'ın 1d4 delicisi yerine). Tur N atılır, N + 1 turunda havadadır (kullanılamaz), N + 2 turunda yeniden hazırdır. Aynı turda ikinci kez atılamaz; yere düşmez, sahibi bayılsa da elinde kalır.",
+    "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` + `bumerang` ilkeli (bekleme 1)."
+   },
+   "ilkeller": [
+    { "tur": "silahOzelligi", "zar": "1d8", "hasarTuru": "bludgeoning" },
+    { "tur": "bumerang", "bekleme": 1 }
+   ],
+   "riskler": "Atıldıktan sonraki tur kullanılamaz (Extra Attack, Hazırla, fırsat saldırısı dahil); o tur başka silaha geçmek gerekir.",
+   "evreler": [
+    { "en": "Hunter's Boomerang", "tr": "Avcı Bumerangı", "kol": 2 },
+    { "en": "Steel Boomerang", "tr": "Çelik Bumerang", "kol": 2 },
+    { "en": "Tri-Wing Boomerang", "tr": "Üç Kanatlı Bumerang", "kol": 3 },
+    { "en": "Cross-Wing Boomerang", "tr": "Dört Kanatlı Bumerang", "kol": 4 },
+    { "en": "Star Boomerang", "tr": "Yıldız Bumerang", "kol": 5 },
+    { "en": "Sixfold Boomerang", "tr": "Altı Kanatlı Bumerang", "kol": 6 },
+    { "en": "Eightfold Tempest Boomerang", "tr": "Sekiz Kanatlı Fırtına Bumerangı", "kol": 8 }
+   ]
+  }
+ ],
+ "zirh": []
+}

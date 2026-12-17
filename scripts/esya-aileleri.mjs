@@ -1,0 +1,200 @@
+#!/usr/bin/env node
+/**
+ * Görev SILAH-AILELERI (PR 3a; harita/belgeler/BUMERANG-PLAN.md §5.1): yuvalı silah ailelerinin üreticisi. Tek kaynak
+ * `data/esya-aileleri.json` (elle). İdempotent: her çalıştırma aile satırlarını silip yeniden yazar, ikinci çalıştırma dosyaları
+ * değiştirmez.
+ *
+ * Yazdıkları:
+ * - data/items-katalog.json: aile eşyaları (kimlik `<aile>-l<evre>`, `aile`, `evre`, `uyumSinif`, `bonus.weapon`, `paket.s154`),
+ *   10 İlkel Element Taşı (`primal-elemental-stone-<tür>`), Çatlak/Uyanmış taşlarda "Silah yuvasında" satırı;
+ * - data/esya-silah-bagi.json: aile eşyası → taban silah;
+ * - data/yuva-kurallari.json: `konak.aile` (aile → `true` silah / `"zirh"`) ve İlkel taş kayıtları;
+ * - data/yerlesim.json: dükkân satırları (L7 dükkânda yok, plan §9 karar 6);
+ * - data/bosslar-muhur.json: Sv.3 Mühür Ruhlarına `ganimetEk` (İlkel taş);
+ * - data/esya-ikonsuz-izin.json: ikonu henüz kesilmemiş aile eşyaları ve İlkel taşlar (grup `silah-aileleri-154`).
+ *
+ * Biçim korunur: sayılar kaynak metinleriyle (`6.0`), girinti ve satır sonu her dosyanın kendi biçimi.
+ * Kullanım: node scripts/esya-aileleri.mjs [--kuru]
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+
+const KURU = process.argv.includes('--kuru');
+const kok = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const yol = (p) => path.join(kok, p);
+const oku = (p) => fs.readFileSync(yol(p), 'utf8');
+/** Sayıların kaynak metnini koruyan okuma (`6.0` → `6.0`). */
+const coz = (s) => JSON.parse(s, (_k, v, c) => (typeof v === 'number' && c && c.source !== String(v) ? JSON.rawJSON(c.source) : v));
+const degisen = [];
+function yaz(p, metin) {
+  if (oku(p) === metin) return;
+  degisen.push(p);
+  if (!KURU) fs.writeFileSync(yol(p), metin);
+}
+
+const A = JSON.parse(oku('data/esya-aileleri.json'));
+const SURUM = A.surum;
+const EL = A.elementler;
+const evreKimlik = (aile, n) => `${aile}-l${n}`;
+const ilkelKimlik = (tur) => `primal-elemental-stone-${tur}`;
+const TURLER = Object.keys(EL);
+const SV = { 1: 'Sv.1', 2: 'Sv.2', 3: 'Sv.3' };
+const zarIki = (z) => z.replace(/^(\d+)d/, (_m, n) => `${Number(n) * 2}d`);
+
+/** Taşın "Silah yuvasında" satırı (kademe 1/2/3). */
+function silahYuvasiSatiri(kademe, tur) {
+  const z = A.tasHasari[String(kademe)];
+  const turTr = EL[tur].tr.toLocaleLowerCase('tr');
+  const evre = kademe === 1 ? 'L3 ve üstü' : kademe === 2 ? 'L5 ve üstü' : 'L7';
+  const turda = A.tasTurdaBir.includes(kademe);
+  const savunma = kademe === 1 ? 'zırhtaki −3 azaltma' : kademe === 2 ? 'zırhtaki direnç ve +1d4' : 'zırhtaki koruma';
+  return {
+    ad: 'Silah yuvasında',
+    metin: `Sınıf silahı ailesinin ${evre} evresindeki element yuvasına takılabilir. Silah yuvasında ${savunma} işlemez; bunun yerine o silahın ${turda ? 'isabetine turda bir kez' : 'her isabetine'} +${z} ${turTr} hasarı ekler (kritikte ${zarIki(z)}). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da ${turTr} türüne döner.`,
+    durum: 'calisir',
+    not: `SILAH-AILELERI (kural sürümü ${SURUM}): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets).`,
+  };
+}
+
+// ——— Aile eşyaları ———
+const SILAH_ADI = { dart: 'Dart' };
+function aileEsyalari(f) {
+  return A.evreler.map((e) => {
+    const ad = f.evreler[e.evre - 1];
+    const id = evreKimlik(f.id, e.evre);
+    const bonus = e.bonus;
+    const taban = SILAH_ADI[f.taban] ?? f.taban;
+    const ozellikler = [{
+      ad: 'Silah',
+      metin: `Taban ${taban}: ${f.hasar}; ${f.silahOzellikleri.join(', ')}${f.menzil ? ` (${f.menzil})` : ''}; ustalığı ${f.ustalik}.${bonus ? ` Saldırı ve hasar zarlarına +${bonus} (yalnız bu silahla).` : ''}`,
+      durum: 'calisir',
+      not: `SILAH-AILELERI (kural sürümü ${SURUM}): taban silah \`${f.taban}\` (data/esya-silah-bagi.json)${bonus ? ', büyülü bonus `bonus.weapon`' : ''}.`,
+    }];
+    if (f.guc) ozellikler.push({ ad: f.guc.ad, metin: f.guc.metin, durum: 'calisir', not: f.guc.not });
+    if (e.yuva > 0) {
+      const izin = e.yuva === 1 ? 'Sv.1 (Çatlak Element Taşı)' : e.yuva === 2 ? 'Sv.1 ya da Sv.2 (Çatlak/Uyanmış Element Taşı)' : 'Sv.1, Sv.2 ya da Sv.3 (İlkel Element Taşı)';
+      ozellikler.push({
+        ad: 'Element yuvası',
+        metin: `Savaş dışında bir element taşı takılır ya da çıkarılır: ${izin}. Taş bu silahın isabetine kendi türünden ek hasar verir: Sv.1 +${A.tasHasari['1']}, Sv.2 +${A.tasHasari['2']}, Sv.3 +${A.tasHasari['3']} (turda bir kez); kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.${f.buyuSilahi ? ' Taş takılıyken silahın kendi hasarı da taşın türüne döner.' : ''}`,
+        durum: 'calisir',
+        not: `SILAH-AILELERI (kural sürümü ${SURUM}): aile konağı (yuva anahtarı \`${f.id}\`, kademe evreden), src/rules/sockets.ts.`,
+      });
+    }
+    ozellikler.push({
+      ad: 'Sınıf uyumu',
+      metin: `Yalnız ${f.sinifAd} uyumlanabilir (çoklu sınıfta ${f.sinifAd} sınıfı yeter)${f.uyumKosulMetni ? `; ${f.uyumKosulMetni}` : ''}. Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.`,
+      durum: 'calisir',
+      not: 'SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames).',
+    });
+    const katalog = {
+      ref: `AILE#${id}`, tr: ad.tr, nadirlik: e.nadirlik, tur: 'silah', yuva: f.yuvaMetni, uyumKosulu: f.sinifAd, fiyatGp: e.fiyatGp,
+      taban: f.taban, ...(f.tabanFarki ? { tabanFarki: f.tabanFarki } : {}), hasar: f.hasar, ustalik: f.ustalik, silahOzellikleri: f.silahOzellikleri,
+      ...(f.menzil ? { menzil: f.menzil } : {}), ...(bonus ? { bonus: `+${bonus}` } : {}),
+      ozet: `${f.ozet} Evre ${e.evre}/7${ad.kol ? ` (${ad.kol} kanat)` : ''}.`,
+      ozellikler,
+      riskler: `${f.riskler ? `${f.riskler} ` : ''}Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: ${e.fiyatGp === null ? 'satılmaz (yalnız Game Master ya da ganimet)' : `${e.fiyatGp} GP`} · Ağırlık: ${String(f.agirlik).replace('.', ',')} lb`,
+      kimlerKullanamaz: `${f.sinifAd} sınıfı olmayan karakter uyumlanamaz.${f.yetkinlikMetni ? ` ${f.yetkinlikMetni}` : ''}`,
+    };
+    const paket = f.ilkeller?.length ? { [`s${SURUM}`]: { ozellikler: [{ id: 'o1', ad: f.guc?.ad ?? ad.en, ilkeller: f.ilkeller }] } } : undefined;
+    return {
+      id, name: ad.en, kaynak: 'katalog-1', attunement: true, text: f.ozet, weight: f.agirlik, effects: {},
+      ...(bonus ? { bonus: { weapon: bonus } } : {}),
+      aile: f.id, evre: e.evre, uyumSinif: [f.sinif], ...(f.uyumKosul ? { uyumKosul: f.uyumKosul } : {}),
+      katalog, ...(paket ? { paket } : {}),
+    };
+  });
+}
+
+// ——— İlkel Element Taşları ———
+function ilkelTas(tur) {
+  const t = A.ilkelTaslar.taban;
+  return {
+    id: ilkelKimlik(tur), name: `${t.en} (${EL[tur].en})`, kaynak: 'katalog-1', attunement: false,
+    text: `Sınıf silahının yedinci evresindeki yuvaya takılan Seviye 3 element taşı: ${EL[tur].tr.toLocaleLowerCase('tr')} gücünü silahın isabetine yükler.`,
+    weight: 0.5, effects: {},
+    katalog: {
+      ref: `AILE#ilkel-${tur}`, tr: `${t.tr} (${EL[tur].tr})`, nadirlik: 'efsanevi', tur: 'sihirli', yuva: 'Seviye 3 taş (sınıf silahı L7 yuvası)', fiyatGp: A.ilkelTaslar.fiyatGp,
+      ozet: `Mühür Ruhlarının özünden damıtılmış Seviye 3 element taşı. Hex'in zırhına kaynaşan benzersiz taşların aksine sınıf silahının yedinci evresine takılır ve çıkarılabilir.`,
+      ozellikler: [silahYuvasiSatiri(3, tur)],
+      riskler: "Yalnız sınıf silahının L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, kalkana ve cübbeye takılmaz.",
+      kimlerKullanamaz: 'L7 sınıf silahı taşımayan karakter kullanamaz.',
+    },
+  };
+}
+
+const aileler = A.silah;
+const aileEsya = aileler.flatMap(aileEsyalari);
+const ilkeller = TURLER.map(ilkelTas);
+const uretilen = new Set([...aileEsya, ...ilkeller].map((x) => x.id));
+
+// 1) Eşya kataloğu.
+{
+  const s = oku('data/items-katalog.json');
+  const j = coz(s);
+  const tasKademe = (id) => (id.startsWith('cracked-elemental-stone-') ? 1 : id.startsWith('awakened-elemental-stone-') ? 2 : 0);
+  const kalan = j.esyalar.filter((x) => !x.aile && !String(x.id).startsWith('primal-elemental-stone-') && !uretilen.has(x.id)).map((x) => {
+    const k = tasKademe(x.id);
+    if (!k || !x.katalog) return x;
+    const tur = x.id.replace(/^(cracked|awakened)-elemental-stone-/, '');
+    const satir = silahYuvasiSatiri(k, tur);
+    const oz = x.katalog.ozellikler.filter((o) => o.ad !== satir.ad);
+    return { ...x, katalog: { ...x.katalog, ozellikler: [...oz, satir] } };
+  });
+  j.esyalar = [...kalan, ...aileEsya, ...ilkeller];
+  yaz('data/items-katalog.json', JSON.stringify(j, null, 1));
+}
+
+// 2) Silah bağı (kendi satır biçimi).
+{
+  const j = JSON.parse(oku('data/esya-silah-bagi.json'));
+  const e = Object.fromEntries(Object.entries(j.esyalar).filter(([k]) => !uretilen.has(k)));
+  for (const x of aileEsya) e[x.id] = [x.katalog.taban];
+  const v = (x) => (Array.isArray(x) ? `[${x.map((y) => JSON.stringify(y)).join(', ')}]` : JSON.stringify(x));
+  yaz('data/esya-silah-bagi.json', `{\n  "_not": ${JSON.stringify(j._not)},\n  "esyalar": {\n${Object.entries(e).map(([k, x]) => `    ${JSON.stringify(k)}: ${v(x)}`).join(',\n')}\n  }\n}\n`);
+}
+
+// 3) Yuva kuralları.
+{
+  const j = coz(oku('data/yuva-kurallari.json'));
+  j.konak.aile = Object.fromEntries([...A.silah.map((f) => [f.id, true]), ...A.zirh.map((f) => [f.id, 'zirh'])]);
+  for (const tur of TURLER) j.taslar[ilkelKimlik(tur)] = { kademe: 3, tur, ilkel: true, etki: { resist: [tur], k109: { flatReduce: { [tur]: 3 } } } };
+  yaz('data/yuva-kurallari.json', JSON.stringify(j, null, 1));
+}
+
+// 4) Dükkân (L7 yok).
+{
+  const j = coz(oku('data/yerlesim.json'));
+  const kalan = j.dukkan.filter((u) => !uretilen.has(u.id));
+  const yeni = aileEsya.filter((x) => x.katalog.fiyatGp !== null).map((x) => ({ id: x.id, tr: x.katalog.tr, en: x.name, fiyat: x.katalog.fiyatGp }));
+  j.dukkan = [...kalan, ...yeni];
+  yaz('data/yerlesim.json', `${JSON.stringify(j, null, 1)}\n`);
+}
+
+// 5) Sv.3 Mühür Ruhlarına İlkel taş ganimeti.
+{
+  const j = coz(oku('data/bosslar-muhur.json'));
+  const kurallar = JSON.parse(oku('data/yuva-kurallari.json')).taslar;
+  j.canavarlar = j.canavarlar.map((b) => {
+    const st = b.ganimet ? kurallar[b.ganimet] : undefined;
+    const { ganimetEk: _g, ...rest } = b;
+    if (b.kademe !== 3 || !st || st.kademe !== 3) return rest;
+    const out = {};
+    for (const [k, v] of Object.entries(rest)) { out[k] = v; if (k === 'ganimet') out.ganimetEk = ilkelKimlik(st.tur); }
+    return out;
+  });
+  yaz('data/bosslar-muhur.json', `${JSON.stringify(j, null, 2)}\n`);
+}
+
+// 6) İkonsuz izin listesi: ikonu kesilmemiş üretilen eşyalar.
+{
+  const j = JSON.parse(oku('data/esya-ikonsuz-izin.json'));
+  const eksik = [...uretilen].filter((id) => !fs.existsSync(yol(`public/esya/${id}.webp`)));
+  const g = { ...j.gruplar };
+  delete g[`silah-aileleri-${SURUM}`];
+  if (eksik.length) g[`silah-aileleri-${SURUM}`] = eksik;
+  j.gruplar = g;
+  yaz('data/esya-ikonsuz-izin.json', `${JSON.stringify(j, null, 1)}\n`);
+}
+
+console.log(`${aileler.length} silah ailesi, ${aileEsya.length} aile eşyası, ${ilkeller.length} İlkel taş.`);
+console.log(degisen.length ? `${KURU ? 'Değişecek' : 'Yazıldı'}: ${degisen.join(', ')}` : 'Değişiklik yok.');

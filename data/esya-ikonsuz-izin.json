@@ -3,6 +3,25 @@
  "gruplar": {
   "bumerang-147": [
    "boomerang"
+  ],
+  "silah-aileleri-154": [
+   "boomerang-l1",
+   "boomerang-l2",
+   "boomerang-l3",
+   "boomerang-l4",
+   "boomerang-l5",
+   "boomerang-l6",
+   "boomerang-l7",
+   "primal-elemental-stone-fire",
+   "primal-elemental-stone-cold",
+   "primal-elemental-stone-lightning",
+   "primal-elemental-stone-thunder",
+   "primal-elemental-stone-acid",
+   "primal-elemental-stone-poison",
+   "primal-elemental-stone-radiant",
+   "primal-elemental-stone-necrotic",
+   "primal-elemental-stone-psychic",
+   "primal-elemental-stone-force"
   ]
  }
 }

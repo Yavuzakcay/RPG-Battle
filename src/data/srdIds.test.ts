@@ -113,7 +113,8 @@ describe('kimlik kuralı: oyun verisi SRD kayıtlarına bağlı', () => {
       const k = i.katalog!;
       expect(k, i.id).toBeDefined();
       // Görev IKON-KUCUK-TUR: PDF'te olmayan özgün eşya `OZGUN#N` (kullanıcı kararı 2026-11-30: Phoenix Flame Torch).
-      expect(k.ref, i.id).toMatch(/^(S1|S2|KY|ZK|GY|YT|TK|BOSS|OZGUN)#\d+[a-z]?$/);
+      // Görev SILAH-AILELERI: üretilen aile eşyaları ve İlkel taşlar `AILE#<kimlik>` (scripts/esya-aileleri.mjs).
+      expect(k.ref, i.id).toMatch(/^((S1|S2|KY|ZK|GY|YT|TK|BOSS|OZGUN)#\d+[a-z]?|AILE#[a-z0-9-]+)$/);
       expect(refs.has(k.ref), `${k.ref} yineleniyor`).toBe(false); refs.add(k.ref);
       // Görev BUMERANG PR 1: `siradan` (düz Boomerang, Common).
       expect(['siradan', 'olagandisi', 'nadir', 'cokNadir', 'efsanevi', 'yadigar']).toContain(k.nadirlik);

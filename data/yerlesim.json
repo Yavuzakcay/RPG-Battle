@@ -105,6 +105,42 @@
    "tr": "Bumerang",
    "en": "Boomerang",
    "fiyat": 10
+  },
+  {
+   "id": "boomerang-l1",
+   "tr": "Avcı Bumerangı",
+   "en": "Hunter's Boomerang",
+   "fiyat": 10
+  },
+  {
+   "id": "boomerang-l2",
+   "tr": "Çelik Bumerang",
+   "en": "Steel Boomerang",
+   "fiyat": 400
+  },
+  {
+   "id": "boomerang-l3",
+   "tr": "Üç Kanatlı Bumerang",
+   "en": "Tri-Wing Boomerang",
+   "fiyat": 450
+  },
+  {
+   "id": "boomerang-l4",
+   "tr": "Dört Kanatlı Bumerang",
+   "en": "Cross-Wing Boomerang",
+   "fiyat": 500
+  },
+  {
+   "id": "boomerang-l5",
+   "tr": "Yıldız Bumerang",
+   "en": "Star Boomerang",
+   "fiyat": 4000
+  },
+  {
+   "id": "boomerang-l6",
+   "tr": "Altı Kanatlı Bumerang",
+   "en": "Sixfold Boomerang",
+   "fiyat": 5000
   }
  ],
  "satisOrani": 0.5,
