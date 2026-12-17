@@ -34,6 +34,14 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   henüz yok (bileşen parametre alır).
 - **İkon:** 7 bumerang + 10 İlkel taş ikonsuz birleşir (izin listesi); kesim kullanıcıda yerelde (`npm run esya-ikon`), not
   `harita/belgeler/SILAH-AILELERI-KESIM.md`.
+## V2-HAM-GORSEL: v2 ham görseli uzantısız ve ölçekli (2026-12-17; kural ve kayıt sürümü aynı, yalnız betik)
+
+- **Kullanıcı onayı (PR #113 planı, "derleme betiği değişikliği de uygun"):** ızgara dosyasındaki görsel adı (`gorseller[].dosya`)
+  uzantısız yazılabilir (`orman/orman-aciklik`): `v2-derle`, `v2-izgara`, `v2-koordinat` sırayla `.jpg/.jpeg/.png/.webp` dener
+  (`scripts/lib/v2-ham.ts` `hamDosya`). Uzantılı adlar aynen çalışır.
+- Ham görsel ızgaradaki `boyut`la aynı oranda (en çok %0,5 fark) ama başka boyuttaysa köşeler ve kırpma ölçeklenir (`hamOlcek`); oran
+  farklıysa eskisi gibi hata. `hiza`'lı (gece karesi gündüze hizalanan) görselde ölçek yok. Doğrulayıcı (`dogrula.ts`) uzantısız adı kabul
+  eder. Test `scripts/lib/v2-ham.test.ts`.
 ## BUYUK-MAGARA: Purple Worm'lü 15. seviye listesi Büyük Mağara'da (2026-12-17; kural ve kayıt sürümü aynı)
 
 - Plan `harita/belgeler/DERINLIK-MAGARA-PLAN.md` (PR #113, 41×21). Yeni v2 harita `derinlikler-buyuk-magara` "Büyük Mağara" (EN Great
