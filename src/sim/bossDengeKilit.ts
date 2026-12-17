@@ -2,7 +2,7 @@
  * DENGE-SIFIR (kilit): ejderha boss satırlarının (`data/sim-boss.json` `renkli` ve `mucevher`) kayıtlı ölçümleri
  * (`data/boss-denge-olcum.json`). Ölçüm koşturulmaz; test (`bossDengeKilit.test.ts`) yalnız kayıtlı sonuçları denetler:
  * her satırın Normal ve Kolay ölçümü var, hedef aralıkta, en az `enAzTohum` tohumla, satırın bugünkü ayarıyla (imza) alınmış,
- * Normal'de aile sırası (Yavru > Genç > Yetişkin > Kadim) tutuyor. Saf.
+ * Normal'de aile sırası (Yavru > Genç > Yetişkin > Kadim) tutuyor (`siraIstisna` çiftleri hariç). Saf.
  */
 import gemTam3 from '../../data/gem-tam3.json';
 
@@ -19,6 +19,11 @@ export interface OlcumDosyasi {
   enAzTohum: number;
   /** `<kimlik>.<zorluk>` → gerekçe: aralık dışı kalması kullanıcı kararıyla kabul edilen satır (aile sırası yine denetlenir). */
   istisna?: Record<string, string>;
+  /**
+   * Normal aile sırası istisnası (geçici; kullanıcı kararı 2026-12-17): `<önceki evrenin kimliği> > <sonraki evrenin kimliği>` → gerekçe.
+   * Yalnız o iki satırın karşılaştırması atlanır; ailenin öbür evreleri yine denetlenir. Aralık denetimi `istisna`'dan ayrı.
+   */
+  siraIstisna?: Record<string, string>;
   /**
    * V2-KILIT B2: `<kimlik>.<zorluk>` → gerekçe: ayarı (harita) değişti, yeni ölçüm bekleniyor. Bu satırda imza, tohum ve
    * aralık denetlenmez (aile sırası eski ölçümle denetlenir); ölçüm güncel ayarla kaydedilince listeden çıkarılmalı (test denetler).
@@ -75,6 +80,7 @@ export function kilitSorunlari(f: OlcumDosyasi, rows: BossSatir[]): string[] {
     const s = [...g].sort((x, y) => (x.evre ?? 0) - (y.evre ?? 0));
     for (let i = 1; i < s.length; i++) {
       const a = f.satirlar[s[i - 1]!.id]?.normal?.yuzde, c = f.satirlar[s[i]!.id]?.normal?.yuzde;
+      if (f.siraIstisna?.[`${s[i - 1]!.id} > ${s[i]!.id}`]) continue;
       if (a !== undefined && c !== undefined && !(a > c)) out.push(`${k}: Normal sırası bozuk (${s[i - 1]!.id} %${a} ≤ ${s[i]!.id} %${c})`);
     }
   }

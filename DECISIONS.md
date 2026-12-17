@@ -2,6 +2,16 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## KILIT-SIRA-ISTISNA: ejderha kilidinde geçici aile sırası istisnası (2026-12-17; kural ve kayıt sürümü aynı, yalnız test tarafı)
+
+- **Sorun:** v2 haritada (3 ft, çok altıgen açık) Gargantuan Kadim tam gövdeyle oynanınca beş ailede Kadim, Yetişkin'den kolay çıktı
+  (Görev V2-KILIT-B: Beyaz, Gümüş; EJDER-MEZARI: Mavi, Pirinç, Altın). Kilidin Normal aile sırası denetiminin istisna yolu yoktu.
+- **Kullanıcı kararı:** ayar yok; sıra denetimine geçici istisna, gerekçe "v2 ölçümü, karar bekliyor"; düşman listesi ve canavar
+  verisi değişmez; düzeltmeye kullanıcı karar verecek.
+- **Uygulama:** `data/boss-denge-olcum.json` `siraIstisna` (`<önceki evre> > <sonraki evre>` → gerekçe), `bossDengeKilit.ts` yalnız o
+  çiftin karşılaştırmasını atlar (ailenin öbür evreleri ve aralık denetimi sürer). Çiftler: Yetişkin > Kadim; Beyaz, Gümüş, Mavi,
+  Pirinç, Altın. Test, istisnadaki her anahtarın gerçek bir ardışık evre çifti olduğunu denetler.
+
 ## GARGANTUAN-UCUS: havadaki jeton ve Gargantuan seçici uyarıları (2026-12-16; yalnız görünüm, kural sürümü ve kayıt sürümü aynı)
 
 - **Denetim:** v2 (3 ft) haritada Kadim Beyaz Ejderha: havadaki jeton yerdekinden ayırt edilmiyordu (yükselme en çok 25 px, 30 ft ile 60 ft
