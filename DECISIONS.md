@@ -23,7 +23,8 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Sığma testi** (`src/sim/ejderMezari.test.ts`, çok altıgen açık): üç satırda herkes yerleşir, Gargantuan tam gövdeyle (3 ft'te 37
   altıgen; 5 ft'in 19'u), haritada 35 çapaya sığar; ejderha partiye, her partili ejderhaya yürüyerek ulaşır.
 - **Görsel:** ham görsel depo dışında (`assets-ham/harita-v2/col/col-ejder-mezari.jpg`); `public/maps/col/col-ejder-mezari-v2.webp`
-  kullanıcının makinesinde `npm run v2-derle -- col-ejder-mezari --gorsel` ile üretilir (o gelene dek `derle.test.ts` görseli ister).
+  kullanıcının makinesinde `npm run v2-derle -- col-ejder-mezari --gorsel` ile üretilir; o gelene dek `derle.test.ts` v1'i olmayan
+  haritada yalnız "görsel yok" denetimini atlar (kullanıcı kararı 2026-12-17), görsel gelince denetlenir.
 - **Ölçüm (kilit, ayar yok):** Normal Mavi %84, Pirinç %95, Altın %92; Kolay Mavi %100, Pirinç %99 (Altın'ın Kolay'ı Kale avlusunda,
   eski ölçüm geçerli). Hepsi aralık dışı (Normal %30–50, Kolay %70–85): `data/boss-denge-olcum.json` `istisna`'da "Kullanıcı kararı
   bekliyor". Normal aile sırası (Yetişkin > Kadim) üç ailede bozuk; kilidin bu denetiminin istisnası yok, `bossDengeKilit.test.ts` kırmızı.

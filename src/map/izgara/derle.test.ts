@@ -27,7 +27,10 @@ describe('oynanır v2 haritalar', () => {
       expect(sorunlar).toEqual([]);
       const { note: _n, ...d } = dosya as RawMap & { note?: string };
       expect(JSON.parse(JSON.stringify(harita)), `${yol}: npm run v2-derle -- ${dosya.id}`).toEqual(d);
-      expect(validateMap(dosya, { images: GORSELLER })).toEqual([]);
+      // EJDER-MEZARI (kullanıcı kararı 2026-12-17): v1'i olmayan haritanın görseli ham kaynaktan yalnız kullanıcının makinesinde
+      // üretilir (`npm run v2-derle -- <kimlik> --gorsel`); görsel gelene dek yalnız "görsel yok" denetimi atlanır, gelince denetlenir.
+      const gorselBekliyor = (e: string) => yeniMi(dosya.id) && /: görsel yok "/.test(e);
+      expect(validateMap(dosya, { images: GORSELLER }).filter((e) => !gorselBekliyor(e))).toEqual([]);
       expect(gecitRaporu(dosya).sorunlar).toEqual([]);
       const m = loadMap(dosya);
       expect(m.hexFeet).toBe(3);
