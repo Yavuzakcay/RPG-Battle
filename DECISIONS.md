@@ -2,6 +2,25 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## UCUS-YZ-152: hat nefesi menzilli, uçan boss tehdidi gövdeden (2026-12-17; kural sürümü 152, kayıt sürümü aynı)
+
+- **Karar (kullanıcı, uçuş yapay zekâsı raporundan sonra):** yalnız iki hata düzeltilir, yeni taktik yok. Vur-kaç, nefes menzilinde
+  bekleme ve uçan boss kuralını v2'ye (dikey kalkış) taşıma 60 satırlık yeniden ölçümün sonucuna kaldı. Bu düzeltme ölçümden
+  önce birleşir (ölçüm iki kez yapılmasın).
+- **1. Hat nefesi menzilli:** hat biçimli canavar alan saldırıları veride `ranged: false, reachFt: 5` (ayrıştırıcı hat alanını
+  menzil saymıyor; 72 nefesin 19'u: Siyah/Pirinç/Bakır Acid ve Fire Breath, Mavi/Bronz Lightning Breath (Yavru–Yetişkin), Behir).
+  Uçanın "menzilli hamle" kararı (`ai.ts` `rangedCommand`, K73a/K73b yükselmesi) bu yüzden nefes turunda yükselmiyordu. 152+:
+  `area.shape === 'line'` olan saldırı da menzilli (`ucusYz152Surum.ts` `menzilliSaldiri`). Canavar verisi değişmedi.
+- **2. Uçan boss kuralında tehdit gövdeden:** `bossFlightMove` (Kuyruk 33) yerdeki düşmanın bitişikliğini merkez uzaklığıyla
+  ölçüyordu; 3 ft haritada çok altıgen açık olduğundan Gargantuan gövdesine bitişik düşman merkezden ≥ 4 altıgen uzakta kalıyor,
+  kural fiilen hiç tetiklenmiyordu. 152+: gövde aralığı (`footprintDistance`). Kuralın kendisi (eylemden sonra yatayda erişim
+  dışına kayma, irtifa vermez) aynen.
+- **Kapsam dışı (rapor, değişmedi):** `riseFt` ve `engaged` (`ai/k73a.ts`) de merkez uzaklığı kullanıyor (Gargantuan'da tehdit
+  geç sayılıyor); kullanıcı yalnız uçan boss kuralını istedi.
+- **Doğrulama:** `src/battle/ucusYz152.test.ts` (dört hat nefesi 152'de menzilli, 151'de değil; koni ve yakın dövüş aynı; gövdeye
+  bitişik düşman 152'de ejderhayı kaldırır, 151'de kaldırmaz); regresyon `src/sim/ucusYz152Regresyon.test.ts` Çöl/Kale/Mağara/Orman
+  1 tohum 152 = 151; boss/gem/K73a/K73b/YZ testleri yeşil. Denge etkisi 60 satırlık yeniden ölçümde.
+
 ## EJDER-MEZARI: Çöl'ün Gargantuan Kadim ejderhaları Ejder Mezarı'nda (2026-12-16; kural ve kayıt sürümü aynı)
 
 - **Sorun:** Çöl'ün Kadim Pirinç, Mavi ve Altın satırları (`data/sim-boss.json`) `col` senaryosundaydı; `col`'un v2'si 25×12, Gargantuan
