@@ -31,6 +31,28 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   eski ölçüm geçerli). Hepsi aralık dışı (Normal %30–50, Kolay %70–85): `data/boss-denge-olcum.json` `istisna`'da "Kullanıcı kararı
   bekliyor". Normal aile sırası (Yetişkin > Kadim) üç ailede bozuk; kilidin bu denetiminin istisnası yok, `bossDengeKilit.test.ts` kırmızı.
   Tablo `harita/belgeler/DENGE.md` "EJDER-MEZARI".
+- **Birleştirme (2026-12-17, kullanıcı onayı: "#103/#104 kilit istisna düzeltmesiyle"):** V2-KILIT B2'nin (#95) geçici Gemi
+  Enkazı taşımasının yerine bu karar geçerli (Mavi, Pirinç, Altın Normal Ejder Mezarı'nda; Altın'ın Kolay'ı Kale Avlusu). Beş
+  ölçümün istisna notları `bekliyor`'a taşındı: V2-OLCUM-IMZA'dan sonra kayıtlı ölçüm ızgarasız imzalı ve z'siz (Pirinç Normal'de
+  tur sınırı da vardı), 60 satırlık yeniden ölçüme giriyor. Normal aile sırası KILIT-SIRA-ISTISNA (#106) `siraIstisna` ile geçici atlanır.
+
+## V2-KILIT-B (B2): Kadim Beyaz ve Kadim Gümüş Açık Buzul'da (2026-12-16; kural ve kayıt sürümü aynı, yalnız veri)
+
+- **Kullanıcı kararı (kapsam):** B yalnız veri düzeltmesi; kural, ev kuralı ve çok altıgen varsayılanı değişmez. Çöl'ün Gargantuan
+  satırları ayrı görevde Ejder Mezarı'na (EJDER-MEZARI); Buz Tapınağı'na dokunulmaz.
+- **Sorun:** Buz Tapınağı (`k29-buzul-tapinak`, v2 35×18) duvar, direk ve mangalla dolu: Gargantuan gövdenin (3 ft'te 37 altıgen,
+  7 geniş) sığdığı tek çapa yok, Huge 3 çapaya sığıyor. Kadim Beyaz ve Kadim Gümüş satırlarında savaş kurulamıyordu ("Henüz
+  yerleşmeyenler var"). Başlangıç alanını 47 → 135 altıgene genişletmek denendi, çözmedi, geri alındı.
+- **Karar:** iki satır (Normal; Kadim Beyaz'ın Kolay haritası da Tapınak'tı) Açık Buzul'a (`k29-buzul-acik`, 35×18): Gargantuan 113
+  çapaya sığıyor, eşlikçilerle herkes yerleşiyor. Tapınak'taki Huge ve daha küçük ejderha satırları aynen.
+- **Test:** `src/sim/buzulKadim.test.ts` (çok altıgen açık; Normal ve Kolay): herkes yerleşir, Gargantuan 37 altıgen, iki taraf
+  yürüyerek birbirine ulaşır. Ölçüm aracı: `npm run sim:boss -- … --cok-altigen acik|kapali` (yalnız simülasyon; `balance.ts` `setMultiHex`).
+- **Birleştirme (2026-12-17, kullanıcı onayı: "#103/#104 kilit istisna düzeltmesiyle"):** V2-KILIT B2 Buzul'un (#96) geçici
+  Buzul Kayalık taşımasının yerine bu karar geçerli: iki satır Açık Buzul'da. Dört ölçümün (%99/%100, %92/%100) istisna notları
+  `bekliyor`'a taşındı: V2-OLCUM-IMZA'dan sonra kayıtlı ölçüm ızgarasız imzalı ve z'siz, 60 satırlık yeniden ölçüme giriyor.
+  Bu ölçümlerin Yetişkin satırının üstünde kalıp kırdığı Normal aile sırası KILIT-SIRA-ISTISNA'nın (#106) `siraIstisna`
+  çiftleriyle geçici olarak atlanır; kilit kodu değişmedi.
+
 ## KILIT-SIRA-ISTISNA: ejderha kilidinde geçici aile sırası istisnası (2026-12-17; kural ve kayıt sürümü aynı, yalnız test tarafı)
 
 - **Sorun:** v2 haritada (3 ft, çok altıgen açık) Gargantuan Kadim tam gövdeyle oynanınca beş ailede Kadim, Yetişkin'den kolay çıktı
