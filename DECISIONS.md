@@ -2,6 +2,22 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## KADIM-ACIKLIK: Kadim Yeşil'in kendi haritası Kadim Açıklık (2026-12-17; kural ve kayıt sürümü aynı)
+
+- Plan `harita/belgeler/ORMAN-ACIKLIK-PLAN.md` (PR #113, 41×21; 58×25 önerisi geçersiz). Yeni v2 harita `orman-aciklik` "Kadim
+  Açıklık" (EN Ancient Glade; kullanıcı kararı, planın "Orman Açıklığı" adı yerine), v1'i yok (`derleYeni`), gündüz + gece aynı
+  kadraj ve aynı zemin. Engel yalnız ağaç gövdeleri (kök yayılımıyla) ve kenardaki sık orman (`a`); taçların altı yürünür. Dere sığ su
+  `n` (planın tablosundaki `w` derin sudur; kullanıcının "dere sığ su" kararıyla `n`). Kütük `k`, kayalar `r`; küçük taşlar süs.
+  Dört patika ağzı çıkış. Gece ışıksız (görselde ışık kaynağı yok).
+- `ancient-green-dragon` satırı (Normal + Kolay) Oduncu Kampı'ndan yeni senaryo `orman-aciklik`'e. Senaryonun 1/3/5 listeleri
+  `orman` senaryosunun kopyası (her senaryoda gerekli); bu canavarlara ve dört yeşil ejderhaya ortam `orman-aciklik`. Yeni ölçüm
+  yok (ölçüm ayrı oturumda): satır `bekliyor`'da, gerekçe güncellendi.
+- Hata düzeltmesi (`src/map/maps.ts` `resolveMapChoice`): v1'i olmayan v2 harita, testlerin v1 kataloğunda kataloğun ilk haritasına
+  (Ada, 15×7) düşüyordu; `getMap` gibi v2 kaydına bakar. Ejder Mezarı senaryosu da testte bundan sonra gerçekten Ejder Mezarı'nda kurulur.
+- Görsel (Plan B): ham görseller kullanıcının makinesinde (`assets-ham/harita-v2/orman/orman-aciklik.png`, `-gece.png`, 2880×1440);
+  `npm run v2-derle -- orman-aciklik --gorsel` → `public/maps/orman/orman-aciklik-v2.webp`, `-gece-v2.webp` (2880 genişlik). O gelene
+  dek `derle.test` yalnız "görsel yok" denetimini atlar.
+
 ## EJDER-MEZARI-ORTAM: Ejder Mezarı canavar ortamları (2026-12-17; kural ve kayıt sürümü aynı, yalnız veri)
 
 - `col-ejder-mezari` senaryosunun Seviye 1/3 listelerindeki Dust Mephit, Jackal ve Gnoll Warrior'ın ortam listesine

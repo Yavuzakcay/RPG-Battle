@@ -1,6 +1,6 @@
 # Orman Açıklığı (açık ejder haritası) planı
 
-Durum: **plan, kod yok** (2026-12-17, kullanıcı yanıtları ve görsellerle güncellendi). Uygulama kullanıcı onayından sonra ayrı PR'da.
+Durum: **uygulandı** (Görev KADIM-ACIKLIK, 2026-12-17; DECISIONS.md KADIM-ACIKLIK). Plandan farklar (kullanıcı kararları): ad **Kadim Açıklık** (EN *Ancient Glade*); dere sığ su `n` (tablodaki `w` derin sudur); engel ağaç gövdeleri ve kenardaki sık orman; §6.5 ölçümü yapılmadı (ölçüm ayrı oturumda; satır `bekliyor`'da). Görsel webp kullanıcının makinesinde üretilir (§5).
 
 ## 1. Neden
 

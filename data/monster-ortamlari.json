@@ -1300,7 +1300,8 @@
    "orman-oduncu-kampi",
    "orman-kemik-acikligi",
    "orman-heykel-magarasi",
-   "yeralti-nehri"
+   "yeralti-nehri",
+   "orman-aciklik"
   ],
   "ad": "Goblin Warrior",
   "crSayi": 0.25
@@ -1632,7 +1633,8 @@
    "dag-kayalik",
    "dag-kopru",
    "dag-nobetci",
-   "orman-heykel-golu"
+   "orman-heykel-golu",
+   "orman-aciklik"
   ],
   "ad": "Wolf",
   "crSayi": 0.25,
@@ -2341,7 +2343,8 @@
    "dag-kayalik",
    "dag-kopru",
    "dag-nobetci",
-   "orman-heykel-golu"
+   "orman-heykel-golu",
+   "orman-aciklik"
   ],
   "ad": "Dire Wolf",
   "crSayi": 1,
@@ -2460,7 +2463,8 @@
    "orman-heykel-golu",
    "orman-oduncu-kampi",
    "orman-ork-kampi",
-   "yeralti-nehri"
+   "yeralti-nehri",
+   "orman-aciklik"
   ],
   "ad": "Giant Spider",
   "crSayi": 1
@@ -3025,7 +3029,8 @@
    "derinlikler-magara-karakol",
    "derinlikler-mezar-labirenti",
    "orman-heykel-magarasi",
-   "yeralti-nehri"
+   "yeralti-nehri",
+   "orman-aciklik"
   ],
   "ad": "Ettercap",
   "crSayi": 2
@@ -3186,7 +3191,8 @@
   "tema": "Ejderhalar (yeşil)",
   "ortam": [
    "orman",
-   "orman-yolu"
+   "orman-yolu",
+   "orman-aciklik"
   ],
   "ad": "Green Dragon Wyrmling",
   "crSayi": 2
@@ -3970,7 +3976,8 @@
    "dag-kopru",
    "dag-nobetci",
    "orman-heykel-golu",
-   "orman-ork-kampi"
+   "orman-ork-kampi",
+   "orman-aciklik"
   ],
   "ad": "Owlbear",
   "crSayi": 3,
@@ -4071,7 +4078,8 @@
    "dag-karakol",
    "dag-kayalik",
    "dag-kopru",
-   "dag-nobetci"
+   "dag-nobetci",
+   "orman-aciklik"
   ],
   "ad": "Werewolf",
   "crSayi": 3,
@@ -5448,7 +5456,8 @@
   "tema": "Ejderhalar (yeşil)",
   "ortam": [
    "orman",
-   "orman-yolu"
+   "orman-yolu",
+   "orman-aciklik"
   ],
   "ad": "Young Green Dragon",
   "crSayi": 8
@@ -6108,7 +6117,8 @@
   "tema": "Ejderhalar (yeşil)",
   "ortam": [
    "orman",
-   "orman-yolu"
+   "orman-yolu",
+   "orman-aciklik"
   ],
   "ad": "Adult Green Dragon",
   "crSayi": 15
@@ -6481,7 +6491,8 @@
   "tema": "Ejderhalar (yeşil)",
   "ortam": [
    "orman",
-   "orman-yolu"
+   "orman-yolu",
+   "orman-aciklik"
   ],
   "ad": "Ancient Green Dragon",
   "crSayi": 22
