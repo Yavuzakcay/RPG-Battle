@@ -55,7 +55,8 @@ export function damageEffects(
   const taken = applied;
   applied -= temp;
   let hpAfter = applyDamage(target.hp, applied);
-  const blockedNow = target.regeneration > 0 && applied > 0 && (type === 'acid' || type === 'fire');
+  // YENILENME-151 (151+ kurulan canavar, `regenAtesAsit`): ateş/asit yalnız Troll ailesinin yenilenmesini keser.
+  const blockedNow = target.regeneration > 0 && target.regenAtesAsit !== false && applied > 0 && (type === 'acid' || type === 'fire');
   if (blockedNow) effects.push({ kind: 'regen_blocked' });
 
   // Undead Fortitude: 0 HP'ye düşünce CON save (DC 5 + hasar); radiant ve kritik vuruş bunu atlar.
