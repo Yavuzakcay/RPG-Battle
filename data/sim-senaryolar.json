@@ -1483,6 +1483,35 @@
    }
   },
   {
+   "id": "orman-aciklik",
+   "name": "Orman — Orman Açıklığı",
+   "map": {
+    "mapId": "orman-aciklik",
+    "variantId": "gunduz"
+   },
+   "enemies": {
+    "1": {
+     "wolf": 4,
+     "goblin-warrior": 4,
+     "giant-spider": 1
+    },
+    "3": {
+     "owlbear": 2,
+     "dire-wolf": 3,
+     "giant-spider": 1,
+     "wolf": 2
+    },
+    "5": {
+     "owlbear": 2,
+     "werewolf": 2,
+     "giant-spider": 3,
+     "dire-wolf": 3,
+     "ettercap": 2,
+     "wolf": 2
+    }
+   }
+  },
+  {
    "id": "k29-buzul-kayalik",
    "name": "Buzul — Buzul Kayalıkları",
    "map": {

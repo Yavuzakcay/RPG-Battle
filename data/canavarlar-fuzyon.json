@@ -1621,6 +1621,7 @@
    "tema": "Füzyon",
    "ortam": [
     "orman",
+    "orman-aciklik",
     "dag",
     "duz-zemin",
     "orman-yolu",
@@ -1815,6 +1816,7 @@
    "tema": "Füzyon",
    "ortam": [
     "orman",
+    "orman-aciklik",
     "dag",
     "orman-yolu",
     "orman-oduncu-kampi",

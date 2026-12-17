@@ -1,0 +1,65 @@
+{
+  "id": "orman-aciklik",
+  "ad": "Orman Açıklığı",
+  "en": "Forest Clearing",
+  "bolge": "orman",
+  "v1": null,
+  "durum": "onayli",
+  "gorseller": [
+    {"varyant": "gunduz", "dosya": "orman/orman-aciklik", "boyut": [2000, 1000]},
+    {"varyant": "gece", "dosya": "orman/orman-aciklik-gece", "boyut": [2000, 1000]}
+  ],
+  "izgara": {"sutun": 41, "satir": 21, "kose": [[0, 0], [2000, 0], [2000, 1000], [0, 1000]], "duzlem": "zemin", "aci": 50},
+  "engeller": [
+    {"ad": "orman-kuzey", "harf": "a", "poligon": [[0, 0], [1740, 0], [1700, 70], [1500, 90], [1420, 60], [1200, 50], [1000, 80], [900, 50], [700, 70], [500, 50], [300, 70], [230, 40], [100, 60], [30, 100], [0, 100]]},
+    {"ad": "orman-kuzeydogu", "harf": "a", "poligon": [[1880, 0], [2000, 0], [2000, 230], [1960, 210], [1900, 120], [1880, 60]]},
+    {"ad": "agac-kuzeybati", "harf": "a", "poligon": [[20, 90], [100, 90], [110, 200], [30, 210]]},
+    {"ad": "agac-kuzeybati-2", "harf": "a", "poligon": [[355, 60], [440, 60], [440, 180], [360, 185]]},
+    {"ad": "agac-kuzey-buyuk-bati", "harf": "a", "poligon": [[570, 110], [690, 110], [700, 250], [730, 320], [540, 320], [570, 250]]},
+    {"ad": "agac-kuzey-orta", "harf": "a", "poligon": [[805, 40], [895, 40], [900, 190], [800, 195]]},
+    {"ad": "agac-kuzey-orta-2", "harf": "a", "poligon": [[1090, 30], [1180, 30], [1185, 200], [1085, 200]]},
+    {"ad": "agac-kuzey-buyuk-dogu", "harf": "a", "poligon": [[1290, 80], [1420, 80], [1420, 250], [1450, 320], [1240, 320], [1290, 250]]},
+    {"ad": "agac-kuzeydogu", "harf": "a", "poligon": [[1530, 90], [1610, 90], [1610, 200], [1530, 200]]},
+    {"ad": "agac-dogu-ust", "harf": "a", "poligon": [[1815, 260], [1895, 260], [1900, 400], [1810, 400]]},
+    {"ad": "agac-dogu-kenar", "harf": "a", "poligon": [[1895, 480], [2000, 480], [2000, 680], [1890, 670]]},
+    {"ad": "agac-dogu-buyuk", "harf": "a", "poligon": [[1560, 560], [1680, 560], [1690, 720], [1730, 810], [1500, 810], [1550, 720]]},
+    {"ad": "agac-bati-buyuk", "harf": "a", "poligon": [[300, 520], [420, 520], [430, 640], [500, 720], [260, 720], [300, 640]]},
+    {"ad": "agac-bati-kenar", "harf": "a", "poligon": [[0, 330], [100, 330], [100, 490], [0, 490]]},
+    {"ad": "agac-bati-2", "harf": "a", "poligon": [[135, 300], [205, 300], [205, 420], [135, 420]]},
+    {"ad": "agac-guneybati", "harf": "a", "poligon": [[0, 790], [85, 790], [85, 920], [0, 920]]},
+    {"ad": "agac-guney-bati", "harf": "a", "poligon": [[640, 830], [750, 830], [760, 1000], [630, 1000]]},
+    {"ad": "agac-guney-dogu", "harf": "a", "poligon": [[1280, 790], [1390, 790], [1400, 1000], [1270, 1000]]},
+    {"ad": "orman-guneydogu", "harf": "a", "poligon": [[1780, 860], [2000, 760], [2000, 1000], [1700, 1000]]},
+    {"ad": "orman-guneybati", "harf": "a", "poligon": [[0, 940], [120, 960], [200, 1000], [0, 1000]]}
+  ],
+  "yariEngel": [
+    {"ad": "kutuk-kuzey", "harf": "k", "poligon": [[1125, 240], [1290, 175], [1305, 220], [1170, 285]]},
+    {"ad": "kutuk-guney", "harf": "k", "poligon": [[1100, 865], [1190, 820], [1290, 845], [1255, 930], [1110, 925]]},
+    {"ad": "kaya-kuzey", "harf": "r", "poligon": [[700, 185], [790, 175], [805, 240], [725, 252]]},
+    {"ad": "kaya-bati", "harf": "r", "poligon": [[410, 575], [500, 578], [530, 630], [420, 632]]},
+    {"ad": "kaya-dogu", "harf": "r", "poligon": [[1455, 385], [1502, 378], [1512, 445], [1460, 442]]},
+    {"ad": "kaya-guney", "harf": "r", "poligon": [[805, 855], [872, 850], [882, 902], [812, 902]]}
+  ],
+  "zemin": [
+    {"ad": "dere", "harf": "n", "poligon": [[0, 590], [90, 600], [150, 650], [200, 700], [230, 780], [300, 840], [420, 880], [480, 930], [560, 1000], [400, 1000], [330, 960], [200, 905], [130, 850], [115, 760], [95, 690], [40, 662], [0, 662]]}
+  ],
+  "yerler": [
+    {"yol": "startZones.players.hexes", "poligon": [[860, 800], [1100, 800], [1100, 1000], [860, 1000]]},
+    {"yol": "startZones.enemies.hexes", "poligon": [[560, 220], [1480, 220], [1480, 660], [560, 660]]}
+  ],
+  "harita": {
+    "name": "Orman Açıklığı",
+    "nameEn": "Forest Clearing",
+    "environmentId": "orman",
+    "hide": {"terrain": {"g": 2}, "adjacentTo": {"a": 0, "r": 0, "k": 0}, "cover": {"g": "leaves"}, "note": "Ağaç (a), kaya (r) ve kütük (k) dibinde gizlenilir; açık çimende gizlenme yok."},
+    "variants": [
+      {"id": "gunduz", "name": "Gündüz", "nameEn": "Day", "image": "maps/orman/orman-aciklik.webp", "rules": [{"id": "stealth", "lineOfSightBlockers": ["a"], "note": "Ağaçlar görüşü keser; gizlenme yerleri haritanın \"hide\" alanında."}], "effects": [{"type": "lightShafts", "intensity": 1, "speed": 0.5, "scale": "strong", "params": {"alpha": 0.08}}, {"type": "birdShadow", "intensity": 1, "scale": "strong", "params": {"everySec": [28, 52], "alpha": 0.28}}]},
+      {"id": "gece", "name": "Gece", "nameEn": "Night", "image": "maps/orman/orman-aciklik-gece.webp", "rules": [{"id": "stealth", "lineOfSightBlockers": ["a"], "note": "Ağaçlar görüşü keser; gizlenme yerleri haritanın \"hide\" alanında."}, {"id": "night", "lights": [], "lightRadiusFt": 5, "passivePerceptionPenalty": 5, "hideAdvantage": true, "note": "Gece: ay ışığı yalnız görselde; ışık kaynağı yok. Işıksız altıgende gizlenene karşı karanlık görüşü olmayan gözcünün pasif Algısı −5, Gizlen zarı avantajlı."}], "effects": []}
+    ]
+  },
+  "cikis": [
+    {"ad": "kuzeydogu-patika", "hedef": null, "poligon": [[1745, 0], [1870, 0], [1870, 60], [1745, 60]]},
+    {"ad": "guney-patika", "hedef": null, "poligon": [[880, 950], [1140, 950], [1140, 1000], [880, 1000]]}
+  ],
+  "not": "Yeni harita (v1 yok; ORMAN-ACIKLIK: açık ejder haritası, gündüz + gece aynı kadraj, `hiza` yok). Görsel 2:1; koordinatlar 2000×1000 referansında, ham görsel aynı oranda başka boyutta olabilir (derleme ölçekler). Ağaçlarda yalnız gövde ve kök tabanı engel, taç görsel. Açıklığın ortası Gargantuan (37 hücre) için boş."
+}

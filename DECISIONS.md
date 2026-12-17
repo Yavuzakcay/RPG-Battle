@@ -2,6 +2,28 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ORMAN-ACIKLIK: Orman Açıklığı, Kadim Yeşil'in açık haritası (2026-12-17; kural ve kayıt sürümü aynı, yeni harita)
+
+- **Kullanıcı kararı (plan `harita/belgeler/ORMAN-ACIKLIK-PLAN.md`, PR A):** yeni v2 harita `orman-aciklik` (TR "Orman Açıklığı", EN
+  "Forest Clearing"), yalnız v2 (v1'i yok, `derleYeni`), **41×21** (861 altıgen, 3 ft), gündüz + gece aynı ızgara, `hiza` yok. Ejder
+  yuvası değil, düz açık harita (yuva yalnız Lav Gölü'nde).
+- **Zemin:** ağaç gövdeleri ve kenar ormanı `a` (203 engel), kütükler `k`, kaya kümeleri `r` (17 yarı engel), batıdaki dere `n` (sığ su);
+  çıkışlar kuzeydoğu ve güney patika (7). Parti başlangıcı güney patika (satır 16–21), düşman bölgesi açıklığın ortası ve kuzeyi (165 altıgen; 5. seviyenin 16 düşmanı sığsın);
+  Gargantuan çapası açıklığın ortasında açık zemine sığar.
+- **Satır:** `data/sim-boss.json` `ancient-green-dragon` Oduncu Kampı'ndaki (EJDER-BIYOM'un geçici yeri) yerinden `orman-aciklik`
+  senaryosuna; ölçüm `bekliyor` (100 tohumla yeniden ölçülecek, 1. aşamanın Oduncu Kampı sonucu bu satır için eskidi). Yetişkin Yeşil
+  Patika'da kalır. Yeni senaryo `orman-aciklik` (1/3/5. seviye listeleri Patika'nınki); listelerdeki canavarların ortamına
+  `orman-aciklik` eklendi (`data/monster-ortamlari.json`). Serüven düğümü yok; Game Master seçicisinde Orman bölgesinde görünür.
+- **Derleme betiği:** ham görsel adı ızgarada uzantısız yazılabilir (`orman/orman-aciklik`), betik `.jpg/.jpeg/.png/.webp` dener;
+  ham görsel ızgaradaki `boyut`la aynı oranda (en çok %0,5 fark) başka boyuttaysa köşeler ve kırpma ölçeklenir (`scripts/lib/v2-ham.ts`
+  `hamDosya`/`hamOlcek`; `hiza`'lı görselde ölçek yok). Uzantılı eski adlar aynen çalışır.
+- **Kullanıcının adımı:** ham görseller `assets-ham/harita-v2/orman/orman-aciklik` ve `orman-aciklik-gece` (jpg ya da png, oran 2:1),
+  sonra `npm run v2-derle -- orman-aciklik --gorsel` → `public/maps/orman/orman-aciklik-v2.webp`, `orman-aciklik-gece-v2.webp`.
+- **Düzeltme:** `resolveMapChoice` v1'i olmayan v2 haritayı v1 ızgarasında (testler, eski kural sürümü) kataloğun ilk haritasına
+  (Ada) düşürüyordu; artık `getMap` gibi v2 hâliyle açar (EJDER-MEZARI'nin `balance.test` satırı da bu yüzden Ada'da kuruluyordu).
+  Ebeveyni bu listelerde olan iki füzyonun ortamı üreticiyle güncellendi, üreticinin öbür çıktılarındaki ilgisiz farklar alınmadı.
+- Test `src/sim/ormanAciklik.test.ts` (ejderha 37 altıgen, kimse bitişik değil, iki taraf yürüyerek ulaşır), `scripts/lib/v2-ham.test.ts`.
+
 ## EJDER-MEZARI-ORTAM: Ejder Mezarı canavar ortamları (2026-12-17; kural ve kayıt sürümü aynı, yalnız veri)
 
 - `col-ejder-mezari` senaryosunun Seviye 1/3 listelerindeki Dust Mephit, Jackal ve Gnoll Warrior'ın ortam listesine

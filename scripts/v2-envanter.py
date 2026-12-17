@@ -34,6 +34,7 @@ EK = {
     'volkan-hazine': 'yeni harita: portal (K53), hazine terası yüksekliği, iki köprü girişi, iskelet ve sütun engeli',
     'volkan': 'taşı; görünen ad "Lav Adaları" → "Lav Gölü"',
     'col-ejder-mezari': 'yalnız görsel + ızgara; etkileşimi Serüven aşamasında',
+    'orman-aciklik': 'yeni harita (yalnız v2): Kadim Yeşil satırı; düğümü Serüven aşamasında',
     'dag-arena': 'seyirci katmanı (hazır, sürümsüz); zemin deseni yalnız görsel',
     'gemi': 'taşı: `floorLink`, çürük güverte, derin su; ambar su basması YENİ bağlama',
     'ada': 'taşı; kıyı/kayalık/plato yükseklik katmanı YENİ (yalnız veri)',

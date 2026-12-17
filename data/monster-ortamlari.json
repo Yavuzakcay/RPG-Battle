@@ -1285,6 +1285,7 @@
    "dungeon",
    "magara",
    "orman",
+   "orman-aciklik",
    "orman-yolu",
    "kale-avlu",
    "magara-genis",
@@ -1618,6 +1619,7 @@
   "tema": "Hayvanlar (kara)",
   "ortam": [
    "orman",
+   "orman-aciklik",
    "dag",
    "duz-zemin",
    "orman-yolu",
@@ -2328,6 +2330,7 @@
   "tema": "Hayvanlar (kara)",
   "ortam": [
    "orman",
+   "orman-aciklik",
    "dag",
    "orman-yolu",
    "orman-oduncu-kampi",
@@ -2448,6 +2451,7 @@
   "ortam": [
    "magara",
    "orman",
+   "orman-aciklik",
    "dungeon",
    "orman-yolu",
    "magara-genis",
@@ -3016,6 +3020,7 @@
   "tema": "Canavarlar ve Underdark yaratıkları",
   "ortam": [
    "orman",
+   "orman-aciklik",
    "magara",
    "dungeon",
    "orman-yolu",
@@ -3957,6 +3962,7 @@
   "tema": "Canavarlar ve Underdark yaratıkları",
   "ortam": [
    "orman",
+   "orman-aciklik",
    "dag",
    "orman-yolu",
    "orman-oduncu-kampi",
@@ -4061,6 +4067,7 @@
   "tema": "Gelişmiş kurt-insanlar",
   "ortam": [
    "orman",
+   "orman-aciklik",
    "duz-zemin",
    "dag",
    "orman-yolu",

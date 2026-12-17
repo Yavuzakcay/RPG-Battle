@@ -152,6 +152,7 @@ describe('pilot ızgaralar', () => {
     ['orman-kemik-acikligi', { toplam: 630, icerde: 630, engel: 243, yariEngel: 77, cikis: 3 }],
     ['orman-oduncu-kampi', { toplam: 1456, icerde: 1456, engel: 481, yariEngel: 142, cikis: 8 }],
     ['orman-ork-kampi', { toplam: 630, icerde: 630, engel: 299, yariEngel: 38, cikis: 5 }],
+    ['orman-aciklik', { toplam: 861, icerde: 861, engel: 203, yariEngel: 17, cikis: 7 }],
     ['dag-arena', { toplam: 880, icerde: 490, engel: 22, yariEngel: 0, cikis: 5 }],
     ['dag-karakol', { toplam: 630, icerde: 630, engel: 253, yariEngel: 51, yuksek: 10, cikis: 3 }],
     ['dag-kayalik', { toplam: 630, icerde: 630, engel: 102, yariEngel: 92, yuksek: 88, cikis: 4 }],
