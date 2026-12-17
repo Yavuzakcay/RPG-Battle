@@ -2,6 +2,24 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## LISTE-TASIMA: Gargantuan satırları sığan haritalara (2026-12-17; kullanıcı kararı, geçici; yalnız veri, kural sürümü aynı, denge ölçümü yeniden ölçüm turunda)
+
+GARGANTUAN-UCUS taraması: aşağıdaki satırlar v2'de 35×18'den küçük haritada (Gargantuan 37 altıgen sığmıyor) motorun Huge yedeğiyle
+(`multiHexMax: 'H'`) kuruluyordu.
+- **Bronz ejderha:** `bronz-deniz-gemi` (Güverte, 25×12) 20. seviye `ancient-bronze-dragon` → `adult-bronze-dragon` (Huge). Kadim Bronz
+  `bronz-deniz-ada`'da (35×20) kalır (sim-boss satırı da Ada'da).
+- **Kadim Yeşil:** boss satırının Oduncu Kampı'na taşınması bu PR birleşmeden önce `birlesik`'e girdi (V2-KILIT-B2 Orman, aşağıda;
+  `bekliyor` satırları dahil); burada yinelenmedi.
+- **Patika (Serüven `orman` düğümü):** `orman` 20. seviye listesi `ancient-green-dragon` + Troll → `adult-green-dragon` + Troll (Troll
+  aynen bırakıldı; yalnız Kadim → Yetişkin).
+- **Gonca-i Bükrek:** `data/sim-yeni.json` `col` (gizli klasik Çöl, 25×12) → `k29-col-vaha` (Vaha, 35×18). **Neden Vaha:** Vaha'nın
+  kum pususu (`wormAmbush`, kural sürümü 123'ten beri yaratığı Bükrek Yavrusu) bu boss'un kendi yavrusunu kumdan çıkarıyor: ana solucanın
+  yuvası olarak tematik ve mekanik olarak tek uyan harita. Gemi Enkazı'nın kendi mekaniği çürük güverte (`rottenDeck`), solucanla ilgisi
+  yok. ⚠ Pusu savaşa ek yavru katar: ölçüm bunu içerecek, ayrı satır olarak raporlanır. Geçici: Ejder Mezarı (EJDER-MEZARI, aşağıda) bu
+  PR'dan önce birleşti; Gonca-i Bükrek'in oraya taşınması ayrı kullanıcı kararı.
+- **Dokunulmadı:** Ancient Red ve uyuyan varyantı (`volkan` 35×17; Lav Gölü büyütülene dek ölçümleri `bekliyor`), `col` 20 (Ancient Blue; gizli harita).
+- **Doğrulama:** sim-senaryolar/sim-boss/sim-yeni kurulum taraması: taşınan üç satır tam Gargantuan gövdesiyle kuruluyor, Gemi ve
+  Patika'da Gargantuan yok, kurulum hatası 0 (Kadim Yeşil Oduncu Kampı'nda tam boy kuruluyor). Ölçüm yok (yeniden ölçüm turu).
 ## URETEC-GARGANTUAN: bölge üreteci en çok bir Gargantuan, yeri olmayan haritada hiç (2026-12-17; kural sürümü ve kayıt sürümü aynı)
 
 - **Sorun (GARGANTUAN-UCUS taraması):** Serüven'in 6+ seviye bölge üreteci (`regionEncounter`) 11+'da Roc, 15+'da Purple Worm, 20'de
