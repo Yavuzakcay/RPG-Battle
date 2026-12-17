@@ -612,7 +612,8 @@ const variantOf = (mapId: string, variantId: string | undefined): string | undef
  * eski kimlik eşlenir, bilinmeyen harita ilk haritaya, bilinmeyen varyant haritanın ilk varyantına düşer.
  */
 export function resolveMapChoice(id: string, variantId?: string): { id: string; variantId: string } {
-  const map = maps.find((m) => m.id === (MAP_ALIASES[id] ?? id)) ?? maps[0];
+  // KADIM-ACIKLIK: v1'i olmayan yeni harita v1 kataloğunda (testler, eski kural sürümü) da kendisi (getMap gibi); eskiden ilk haritaya düşüyordu.
+  const map = maps.find((m) => m.id === (MAP_ALIASES[id] ?? id)) ?? V2_MAPS.get(MAP_ALIASES[id] ?? id) ?? maps[0];
   if (!map) throw new Error('Harita kataloğu boş');
   const wanted = variantOf(map.id, variantId);
   const variant = map.variants.find((v) => v.id === wanted) ?? map.variants[0];

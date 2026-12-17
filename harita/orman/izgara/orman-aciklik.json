@@ -1,0 +1,936 @@
+{
+ "id": "orman-aciklik",
+ "ad": "Kadim Açıklık",
+ "en": "Ancient Glade",
+ "bolge": "orman",
+ "v1": null,
+ "durum": "onayli",
+ "gorseller": [
+  {
+   "varyant": "gunduz",
+   "dosya": "orman/orman-aciklik.png",
+   "boyut": [
+    2880,
+    1440
+   ],
+   "en": 2880
+  },
+  {
+   "varyant": "gece",
+   "dosya": "orman/orman-aciklik-gece.png",
+   "boyut": [
+    2880,
+    1440
+   ]
+  }
+ ],
+ "izgara": {
+  "sutun": 41,
+  "satir": 21,
+  "kose": [
+   [
+    0,
+    0
+   ],
+   [
+    2880,
+    0
+   ],
+   [
+    2880,
+    1440
+   ],
+   [
+    0,
+    1440
+   ]
+  ],
+  "duzlem": "zemin",
+  "aci": 60
+ },
+ "engeller": [
+  {
+   "ad": "agac-kuzeybati",
+   "harf": "a",
+   "poligon": [
+    [
+     821,
+     216
+    ],
+    [
+     950,
+     216
+    ],
+    [
+     1008,
+     461
+    ],
+    [
+     778,
+     461
+    ]
+   ]
+  },
+  {
+   "ad": "agac-kuzeydogu",
+   "harf": "a",
+   "poligon": [
+    [
+     1872,
+     158
+    ],
+    [
+     1980,
+     158
+    ],
+    [
+     2030,
+     446
+    ],
+    [
+     1829,
+     446
+    ]
+   ]
+  },
+  {
+   "ad": "agac-bati",
+   "harf": "a",
+   "poligon": [
+    [
+     432,
+     749
+    ],
+    [
+     562,
+     749
+    ],
+    [
+     605,
+     1022
+    ],
+    [
+     403,
+     1022
+    ]
+   ]
+  },
+  {
+   "ad": "agac-dogu",
+   "harf": "a",
+   "poligon": [
+    [
+     2261,
+     806
+    ],
+    [
+     2383,
+     806
+    ],
+    [
+     2448,
+     1152
+    ],
+    [
+     2218,
+     1152
+    ]
+   ]
+  },
+  {
+   "ad": "agac-guneybati",
+   "harf": "a",
+   "poligon": [
+    [
+     950,
+     1224
+    ],
+    [
+     1087,
+     1224
+    ],
+    [
+     1109,
+     1440
+    ],
+    [
+     936,
+     1440
+    ]
+   ]
+  },
+  {
+   "ad": "agac-guneydogu",
+   "harf": "a",
+   "poligon": [
+    [
+     1829,
+     1181
+    ],
+    [
+     1966,
+     1181
+    ],
+    [
+     2002,
+     1440
+    ],
+    [
+     1814,
+     1440
+    ]
+   ]
+  },
+  {
+   "ad": "agac-arka-1",
+   "harf": "a",
+   "poligon": [
+    [
+     526,
+     86
+    ],
+    [
+     619,
+     86
+    ],
+    [
+     634,
+     259
+    ],
+    [
+     526,
+     259
+    ]
+   ]
+  },
+  {
+   "ad": "agac-arka-2",
+   "harf": "a",
+   "poligon": [
+    [
+     1174,
+     43
+    ],
+    [
+     1267,
+     43
+    ],
+    [
+     1282,
+     288
+    ],
+    [
+     1166,
+     288
+    ]
+   ]
+  },
+  {
+   "ad": "agac-arka-3",
+   "harf": "a",
+   "poligon": [
+    [
+     1591,
+     43
+    ],
+    [
+     1678,
+     43
+    ],
+    [
+     1692,
+     310
+    ],
+    [
+     1577,
+     310
+    ]
+   ]
+  },
+  {
+   "ad": "agac-arka-4",
+   "harf": "a",
+   "poligon": [
+    [
+     2196,
+     58
+    ],
+    [
+     2290,
+     58
+    ],
+    [
+     2304,
+     259
+    ],
+    [
+     2196,
+     259
+    ]
+   ]
+  },
+  {
+   "ad": "agac-sag",
+   "harf": "a",
+   "poligon": [
+    [
+     2606,
+     403
+    ],
+    [
+     2707,
+     403
+    ],
+    [
+     2722,
+     605
+    ],
+    [
+     2592,
+     605
+    ]
+   ]
+  },
+  {
+   "ad": "orman-kuzey-1",
+   "harf": "a",
+   "poligon": [
+    [
+     0,
+     0
+    ],
+    [
+     158,
+     0
+    ],
+    [
+     158,
+     79
+    ],
+    [
+     0,
+     79
+    ]
+   ]
+  },
+  {
+   "ad": "orman-kuzey-2",
+   "harf": "a",
+   "poligon": [
+    [
+     317,
+     0
+    ],
+    [
+     2434,
+     0
+    ],
+    [
+     2434,
+     79
+    ],
+    [
+     317,
+     79
+    ]
+   ]
+  },
+  {
+   "ad": "orman-kuzey-3",
+   "harf": "a",
+   "poligon": [
+    [
+     2563,
+     0
+    ],
+    [
+     2880,
+     0
+    ],
+    [
+     2880,
+     79
+    ],
+    [
+     2563,
+     79
+    ]
+   ]
+  },
+  {
+   "ad": "orman-bati",
+   "harf": "a",
+   "poligon": [
+    [
+     0,
+     79
+    ],
+    [
+     108,
+     79
+    ],
+    [
+     108,
+     1440
+    ],
+    [
+     0,
+     1440
+    ]
+   ]
+  },
+  {
+   "ad": "orman-dogu-1",
+   "harf": "a",
+   "poligon": [
+    [
+     2779,
+     79
+    ],
+    [
+     2880,
+     79
+    ],
+    [
+     2880,
+     749
+    ],
+    [
+     2779,
+     749
+    ]
+   ]
+  },
+  {
+   "ad": "orman-dogu-2",
+   "harf": "a",
+   "poligon": [
+    [
+     2779,
+     936
+    ],
+    [
+     2880,
+     936
+    ],
+    [
+     2880,
+     1440
+    ],
+    [
+     2779,
+     1440
+    ]
+   ]
+  },
+  {
+   "ad": "orman-guneybati",
+   "harf": "a",
+   "poligon": [
+    [
+     108,
+     1267
+    ],
+    [
+     245,
+     1282
+    ],
+    [
+     259,
+     1440
+    ],
+    [
+     108,
+     1440
+    ]
+   ]
+  },
+  {
+   "ad": "orman-guney-1",
+   "harf": "a",
+   "poligon": [
+    [
+     259,
+     1354
+    ],
+    [
+     1253,
+     1354
+    ],
+    [
+     1253,
+     1440
+    ],
+    [
+     259,
+     1440
+    ]
+   ]
+  },
+  {
+   "ad": "orman-guney-2",
+   "harf": "a",
+   "poligon": [
+    [
+     1613,
+     1354
+    ],
+    [
+     2779,
+     1354
+    ],
+    [
+     2779,
+     1440
+    ],
+    [
+     1613,
+     1440
+    ]
+   ]
+  },
+  {
+   "ad": "orman-guneydogu",
+   "harf": "a",
+   "poligon": [
+    [
+     2448,
+     1238
+    ],
+    [
+     2779,
+     1224
+    ],
+    [
+     2779,
+     1354
+    ],
+    [
+     2448,
+     1354
+    ]
+   ]
+  }
+ ],
+ "yariEngel": [
+  {
+   "ad": "kutuk-kuzey",
+   "harf": "k",
+   "poligon": [
+    [
+     1627,
+     274
+    ],
+    [
+     1858,
+     274
+    ],
+    [
+     1858,
+     389
+    ],
+    [
+     1627,
+     389
+    ]
+   ]
+  },
+  {
+   "ad": "kutuk-guney",
+   "harf": "k",
+   "poligon": [
+    [
+     1584,
+     1188
+    ],
+    [
+     1822,
+     1188
+    ],
+    [
+     1822,
+     1303
+    ],
+    [
+     1584,
+     1303
+    ]
+   ]
+  },
+  {
+   "ad": "kaya-kuzey",
+   "harf": "r",
+   "poligon": [
+    [
+     1001,
+     266
+    ],
+    [
+     1181,
+     266
+    ],
+    [
+     1181,
+     353
+    ],
+    [
+     1001,
+     353
+    ]
+   ]
+  },
+  {
+   "ad": "kaya-dogu",
+   "harf": "r",
+   "poligon": [
+    [
+     2088,
+     540
+    ],
+    [
+     2182,
+     540
+    ],
+    [
+     2182,
+     641
+    ],
+    [
+     2088,
+     641
+    ]
+   ]
+  },
+  {
+   "ad": "kaya-bati",
+   "harf": "r",
+   "poligon": [
+    [
+     576,
+     828
+    ],
+    [
+     727,
+     828
+    ],
+    [
+     727,
+     900
+    ],
+    [
+     576,
+     900
+    ]
+   ]
+  },
+  {
+   "ad": "kaya-guney",
+   "harf": "r",
+   "poligon": [
+    [
+     1152,
+     1231
+    ],
+    [
+     1267,
+     1231
+    ],
+    [
+     1267,
+     1303
+    ],
+    [
+     1152,
+     1303
+    ]
+   ]
+  }
+ ],
+ "zemin": [
+  {
+   "ad": "dere",
+   "harf": "n",
+   "poligon": [
+    [
+     108,
+     828
+    ],
+    [
+     115,
+     842
+    ],
+    [
+     216,
+     922
+    ],
+    [
+     302,
+     1008
+    ],
+    [
+     374,
+     1123
+    ],
+    [
+     490,
+     1210
+    ],
+    [
+     619,
+     1267
+    ],
+    [
+     720,
+     1354
+    ],
+    [
+     806,
+     1440
+    ],
+    [
+     590,
+     1440
+    ],
+    [
+     504,
+     1361
+    ],
+    [
+     360,
+     1274
+    ],
+    [
+     230,
+     1181
+    ],
+    [
+     158,
+     1066
+    ],
+    [
+     108,
+     994
+    ]
+   ]
+  }
+ ],
+ "yerler": [
+  {
+   "yol": "startZones.players.hexes",
+   "poligon": [
+    [
+     1267,
+     1066
+    ],
+    [
+     1584,
+     1066
+    ],
+    [
+     1584,
+     1354
+    ],
+    [
+     1267,
+     1354
+    ]
+   ]
+  },
+  {
+   "yol": "startZones.enemies.hexes",
+   "poligon": [
+    [
+     778,
+     331
+    ],
+    [
+     2088,
+     331
+    ],
+    [
+     2088,
+     965
+    ],
+    [
+     778,
+     965
+    ]
+   ]
+  }
+ ],
+ "cikis": [
+  {
+   "ad": "patika-kuzeybati",
+   "hedef": null,
+   "poligon": [
+    [
+     158,
+     0
+    ],
+    [
+     317,
+     0
+    ],
+    [
+     317,
+     79
+    ],
+    [
+     158,
+     79
+    ]
+   ]
+  },
+  {
+   "ad": "patika-kuzeydogu",
+   "hedef": null,
+   "poligon": [
+    [
+     2434,
+     0
+    ],
+    [
+     2563,
+     0
+    ],
+    [
+     2563,
+     79
+    ],
+    [
+     2434,
+     79
+    ]
+   ]
+  },
+  {
+   "ad": "patika-dogu",
+   "hedef": null,
+   "poligon": [
+    [
+     2779,
+     749
+    ],
+    [
+     2880,
+     749
+    ],
+    [
+     2880,
+     936
+    ],
+    [
+     2779,
+     936
+    ]
+   ]
+  },
+  {
+   "ad": "patika-guney",
+   "hedef": null,
+   "poligon": [
+    [
+     1253,
+     1354
+    ],
+    [
+     1613,
+     1354
+    ],
+    [
+     1613,
+     1440
+    ],
+    [
+     1253,
+     1440
+    ]
+   ]
+  }
+ ],
+ "harita": {
+  "name": "Kadim Açıklık",
+  "nameEn": "Ancient Glade",
+  "environmentId": "orman",
+  "hide": {
+   "terrain": {
+    "g": 2
+   },
+   "adjacentTo": {
+    "a": 0,
+    "r": 0,
+    "k": 0
+   },
+   "cover": {
+    "g": "leaves"
+   },
+   "note": "Ağaç (a), kaya (r) ve kütük (k) dibinde gizlenilir."
+  },
+  "variants": [
+   {
+    "id": "gunduz",
+    "name": "Gündüz",
+    "nameEn": "Day",
+    "image": "maps/orman/orman-aciklik.webp",
+    "rules": [
+     {
+      "id": "stealth",
+      "lineOfSightBlockers": [
+       "a"
+      ],
+      "note": "Ağaç gövdeleri ve sık orman görüşü keser; ağaç, kaya ve kütük dibinde gizlenilir."
+     }
+    ],
+    "effects": [
+     {
+      "type": "lightShafts",
+      "intensity": 1,
+      "speed": 0.5,
+      "scale": "strong",
+      "params": {
+       "alpha": 0.08
+      }
+     },
+     {
+      "type": "birdShadow",
+      "intensity": 1,
+      "scale": "strong",
+      "params": {
+       "everySec": [
+        28,
+        52
+       ],
+       "alpha": 0.28
+      }
+     }
+    ]
+   },
+   {
+    "id": "gece",
+    "name": "Gece",
+    "nameEn": "Night",
+    "image": "maps/orman/orman-aciklik-gece.webp",
+    "rules": [
+     {
+      "id": "stealth",
+      "lineOfSightBlockers": [
+       "a"
+      ],
+      "note": "Ağaç gövdeleri ve sık orman görüşü keser; ağaç, kaya ve kütük dibinde gizlenilir."
+     },
+     {
+      "id": "night",
+      "lights": [],
+      "brightRadiusFt": 10,
+      "dimRadiusFt": 5,
+      "lightRadiusFt": 5,
+      "passivePerceptionPenalty": 5,
+      "hideAdvantage": true,
+      "note": "Gece: görselde ışık kaynağı yok (açıklığın ortasındaki ay ışığı yalnız görsel). Gizlenene karşı karanlık görüşü olmayan gözcünün pasif Algısı −5, Gizlen zarı avantajlı."
+     }
+    ]
+   }
+  ]
+ },
+ "not": "Yeni harita (v1 yok; KADIM-ACIKLIK, plan harita/belgeler/ORMAN-ACIKLIK-PLAN.md): 41×21, 2:1. Engel yalnız ağaç gövdeleri (kök yayılımıyla) ve kenardaki sık orman; taçların altı yürünür (görsel). Dere sığ su (n), basamak taşları ayrı yazılmadı. Kütük (k) ve kayalar (r) siper; çimendeki küçük taşlar süs. Gündüz ve gece aynı kadraj (hiza yok). Çıkışlar dört patika ağzı."
+}
