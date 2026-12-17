@@ -51,7 +51,9 @@ export async function gorselYaz(root: string, v: IzgaraVeri, harita: RawMap, raw
   const [a, b, c] = v.izgara.kose;
   const kutu = { x0: a[0], y0: a[1], x1: b[0], y1: c[1] };
   const { g, y } = duzlemBoyutu(harita.size.cols, harita.size.rows);
-  const en = duz ? Math.round(Math.min(EN, Math.max(kutu.x1 - kutu.x0, 1400))) : EN, boy = Math.round((en * y) / g);
+  // LAV-GOLU-153: ilk görselin `en` alanı varsayılan üst sınırı (2048) ezer (büyük ızgarada altıgen başına piksel düşmesin).
+  const enUst = v.gorseller[0]?.en ?? EN;
+  const en = duz ? Math.round(Math.min(enUst, Math.max(kutu.x1 - kutu.x0, 1400))) : enUst, boy = Math.round((en * y) / g);
   for (const va of raw.variants) {
     const gr = v.gorseller.find((x) => x.varyant === va.id) ?? v.gorseller[0]!;
     const karart = gr.varyant !== va.id && va.id === 'gece';

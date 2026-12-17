@@ -10,6 +10,30 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   öbür çıktılarındaki ilgisiz farklar alınmadı) iki ebeveynin birleşimi.
 - Testler v1 ızgarasında çalışır; v1'i olmayan v2 harita (Ejder Mezarı) v1 kataloğunda yok. `monsterEnv.test`, `fuzyon.test` ortam
   kimliği denetimine v2 harita dosyalarının kimliklerini de katar (`V2_FILES`).
+## LAV-GOLU-153: Lav Gölü 62×31, Gargantuan krater ağzında (2026-12-17; kural sürümü 153, kayıt sürümü 43; yalnız harita değişimi)
+
+- **Kullanıcı kararı:** Lav Gölü (`volkan`) v2 ızgarası Gargantuan (37 altıgen, 7 geniş) krater ağzına sığacak kadar büyür; görsel
+  `volkan-boss-yeni` (2880×1440, ham PNG `assets-ham/harita-v2/volkan/`), ızgara **62×31** (çıktı 2880 px, ızgaranın ilk görselinde
+  yeni `en` alanı). `MAX_GRID` 52×28 → 62×31. Volkanik Demirhane (52×28) ile karşılaştırma ve ölçüler planda.
+- **Zemin (yeni mekanik yok):** krater ağzı `f` Alev (normal zemin + tur sonu 1d6 ateş; uçan muaf), lav denizi `~` ölümcül kalır. Önceki
+  mesajdaki "ateş bağışıklığı lava girer" kuralı kullanıcı kararıyla iptal. Ağız ve kenar yükselti 2 (iç içe alçak bölge "altında"
+  sayılacağı için ağız da 2), koni 1, kaya halkası `r` (zorlu), dikit `v` engel.
+- **Hücre sayıları (derlenmiş 62×31, 1922 altıgen):** ağız 22 (`f`, seviye 2), kenar 75 (`.`, seviye 2), koni 170 (seviye 1), kaya halkası
+  104 (`r`), düz zemin 369 (ana adada 212, 16 küçük adada 157), lav 1178, dikit 4. Ana ada tek bileşen 583 altıgen. Başlangıç bölgeleri
+  parti 34, düşman 38 altıgen.
+- **Ejderha yeri:** uyuyan ejderha yuvası (`sleepingDragon.at`) ağzın ortası; uyuyan Kadim Kızıl çapası 31,12 (1 tabanlı), gövdesinin
+  37 altıgeni 20 ağız `f` + 17 kenar/koni, hiçbiri `~` ya da engel değil (test `src/battle/lavGolu153.test.ts`).
+- **Captive Dragon:** uyuyan ejderha varyantının seçilebilir listesine `tutsak-dragon` eklendi (`harita/volkan/volkan-boss.json`), Game
+  Master kurulumda seçer; zincir Game Master'ın Restrained'ı. Uçuş hızı olduğu için lav/alev zemini ona işlemez (mevcut kural).
+- **Kadim Kızıl:** `data/sim-boss.json` `ancient-red-dragon` satırı Lav Tapınağı'ndan (`sefer-tapinak`, EJDER-BIYOM'un geçici taşıması)
+  `volkan`'a döndü; Normal ve Kolay'da Gargantuan tam gövdeyle kurulur, iki taraf birbirine yürür (`src/sim/ejderBiyom.test.ts`).
+  ⚠ Uyanık (normal varyant) savaşta otomatik yerleşim ejderhayı düşman başlangıç bölgesine (kraterin doğusu, çapa 41,16) koyar; kratere
+  yalnız uyuyan varyantta ya da Game Master elle koyunca girer. Ölçümler `bekliyor` (yeniden ölçüm turu), denge ölçülmedi.
+- **Eski kayıt dondurma:** eski v2 hâli `harita/volkan/izgara/volkan.s145.harita.json` (`donmus.surumAlti: 153`, görsel
+  `volkan-boss-v2-s145.webp` + lav maskesi), 152 ve altında başlamış savaş ve kayıt onu açar; yeni savaş `map.haritaSurum: 153` taşır
+  (`getMap(…, { surum })`, `haritaSecimi`, `haritaOf`). v1 kayıtları (izgara 1) etkilenmez.
+- **Bilgi:** `src/sim/balance.test.ts` "ortam listesinden" testi `col-ejder-mezari` (dust-mephit) yüzünden HEAD'de de kırmızı; bu
+  görevle ilgisiz, dokunulmadı.
 
 ## EJDER-BIYOM: renkli ejderha boss satırları yaşam alanına göre (2026-12-17; kural ve kayıt sürümü aynı, yalnız sim verisi)
 
