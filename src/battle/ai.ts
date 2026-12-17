@@ -125,6 +125,8 @@ const REGEN_CUT: number = aiData.yenilenmeKesme;
 /** Görev DENGE-SIFIR (138+): yalnız büyüye inmiş Multiattack'ta saldırı yerine yürüme (`data/yapay-zeka.json` `dengeSifir`). */
 const DS = aiData.dengeSifir;
 const cutsRegen = (type: string | undefined): boolean => type === 'fire' || type === 'acid';
+/** YENILENME-151: hedefin yenilenmesini ateş/asit keser mi (151+ yalnız Troll ailesi; alan yoksa eski davranış). */
+const regenCuttable = (t: Combatant): boolean => t.regeneration > 0 && t.regenAtesAsit !== false;
 import { resourceLeft, type AttackOption, type BattleState, type Combatant, type Command, type CommandContext, type CunningOption } from './types';
 import { climbs, fliesOrHovers, flySpeed, groundBound, isAirborne } from './flight';
 import { altitudeCapFt, altitudeOf, climbCapFt, climbingAloft, wallHex } from './altitude';
@@ -395,7 +397,7 @@ function partyOptions(actor: Combatant, target: Combatant, state?: BattleState):
     const pactExtra = o.pact && actor.economy.attacksLeft <= 0 ? Math.max(0, (actor.pactAttacks ?? 0) - actor.attacksPerAction) * avg(o.damage) : 0;
     // Görev BOSS-ATOLYESI (124+): büyüsüz silaha bağışık/dirençli hedefe büyüsüz silahın puanı 0 / yarı (büyülü silah öne geçer).
     const base = (avg(o.damage) + mastery + pactExtra + (opens && off ? avg(off.damage) : 0)) * (state ? guardFactor(state, actor, target, o) : 1);
-    out.push({ cmd: { type: 'attack', actorId: actor.id, targetId: target.id, option: o }, score: target.regeneration > 0 && cutsRegen(o.damageType) ? base * REGEN_CUT : base });
+    out.push({ cmd: { type: 'attack', actorId: actor.id, targetId: target.id, option: o }, score: regenCuttable(target) && cutsRegen(o.damageType) ? base * REGEN_CUT : base });
   }
   for (const s of castable(actor)) {
     const m = s.mechanics;
@@ -414,7 +416,7 @@ function partyOptions(actor: Combatant, target: Combatant, state?: BattleState):
     // dezavantajlı); hedefi öldürmeyecekse puan yarıya iner (yine de en iyi seçenekse atılır).
     const fire = (choice ?? m.damageType) === 'fire';
     const steam = !!state && fire && !!target.pos && surfacesReact(state) && isWater(state, target.pos) && avg(m.damage) * rays * scale < target.hp;
-    const regen = target.regeneration > 0 && cutsRegen(choice ?? m.damageType) ? REGEN_CUT : 1;
+    const regen = regenCuttable(target) && cutsRegen(choice ?? m.damageType) ? REGEN_CUT : 1;
     out.push({ cmd: { type: 'cast_spell', actorId: actor.id, spellName: s.name, targetId: target.id, ...(choice ? { choice } : {}) },
       score: (steam ? base * STEAM_PENALTY : base) * regen });
   }

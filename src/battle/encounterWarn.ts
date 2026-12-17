@@ -26,6 +26,6 @@ export function hasFireOrAcid(c: Combatant): boolean {
 export function regenWarning(participants: readonly Combatant[]): string[] {
   const party = participants.filter((c) => c.side === 'party' && !c.civilian);
   if (party.length === 0 || party.some(hasFireOrAcid)) return [];
-  const names = participants.filter((c) => c.side === 'enemies' && c.regeneration > 0).map((c) => c.name.replace(/\s+\d+$/, ''));
+  const names = participants.filter((c) => c.side === 'enemies' && c.regeneration > 0 && c.regenSifir !== false && c.regenAtesAsit !== false).map((c) => c.name.replace(/\s+\d+$/, ''));
   return [...new Set(names)];
 }
