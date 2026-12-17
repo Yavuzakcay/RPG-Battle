@@ -63,10 +63,10 @@
   "ancient-brass-dragon.normal": "V2-KILIT B2 (2026-12-16, kullanıcı kararı): Kadim (Gargantuan) satırı v2'de 25×12 Çöl haritasına sığmıyordu (3 ft'te en küçük 35×18); harita k29-col-gemi-enkazi oldu (35×18). Yeni ölçüm v2 ölçüm planında (100 tohum); o zamana dek bekliyor.",
   "ancient-brass-dragon.kolay": "V2-KILIT B2 (2026-12-16, kullanıcı kararı): Kadim (Gargantuan) satırı v2'de 25×12 Çöl haritasına sığmıyordu (3 ft'te en küçük 35×18); harita k29-col-gemi-enkazi oldu (35×18). Yeni ölçüm v2 ölçüm planında (100 tohum); o zamana dek bekliyor.",
   "ancient-gold-dragon.normal": "V2-KILIT B2 (2026-12-16, kullanıcı kararı): Kadim (Gargantuan) satırı v2'de 25×12 Çöl haritasına sığmıyordu (3 ft'te en küçük 35×18); harita k29-col-gemi-enkazi oldu (35×18). Yeni ölçüm v2 ölçüm planında (100 tohum); o zamana dek bekliyor.",
-  "ancient-white-dragon.normal": "V2-KILIT B2 Buzul (2026-12-16, kullanıcı kararı, geçici: kendi ejder haritası gelince değişecek): Kadim (Gargantuan) satırı v2 Buzul Tapınağı'na hiç yerleşemiyordu (haritada gövdenin sığdığı çapa yok); harita k29-buzul-kayalik oldu (35×18). Yeni ölçüm v2 ölçüm planında (100 tohum); o zamana dek bekliyor.",
-  "ancient-white-dragon.kolay": "V2-KILIT B2 Buzul (2026-12-16, kullanıcı kararı, geçici: kendi ejder haritası gelince değişecek): Kadim (Gargantuan) satırı v2 Buzul Tapınağı'na hiç yerleşemiyordu (haritada gövdenin sığdığı çapa yok); harita k29-buzul-kayalik oldu (35×18). Yeni ölçüm v2 ölçüm planında (100 tohum); o zamana dek bekliyor.",
-  "ancient-silver-dragon.normal": "V2-KILIT B2 Buzul (2026-12-16, kullanıcı kararı, geçici: kendi ejder haritası gelince değişecek): Kadim (Gargantuan) satırı v2 Buzul Tapınağı'na hiç yerleşemiyordu (haritada gövdenin sığdığı çapa yok); harita k29-buzul-kayalik oldu (35×18). Yeni ölçüm v2 ölçüm planında (100 tohum); o zamana dek bekliyor.",
-  "ancient-silver-dragon.kolay": "V2-KILIT B2 Buzul (2026-12-16, kullanıcı kararı, geçici: kendi ejder haritası gelince değişecek): Kadim (Gargantuan) satırı v2 Buzul Tapınağı'na hiç yerleşemiyordu (haritada gövdenin sığdığı çapa yok); harita k29-buzul-kayalik oldu (35×18). Yeni ölçüm v2 ölçüm planında (100 tohum); o zamana dek bekliyor.",
+  "ancient-white-dragon.normal": "V2-KILIT-B (B2) Açık Buzul (2026-12-16, kullanıcı kararı; #96'nın geçici Buzul Kayalık taşımasının yerine, kendi ejder haritası gelince değişecek): satır k29-buzul-acik'ta (35×18). V2-OLCUM-IMZA'dan sonra istisnadan bekliyor'a alındı: kayıtlı ölçüm ızgarasız imzalı ve z'siz; 100 tohumla yeniden ölçülecek. Eski istisna notu: Görev V2-KILIT-B (B2, kural sürümü 148; kullanıcı kararı 2026-12-16: Buzul Tapınağı'nda Gargantuan gövde (3 ft, 37 altıgen) duracak yer olmadığı için satır Açık Buzul'a (35×18) taşındı, ayar yapılmadı). %99 (100 tohum, Fighter %100 / Wizard %98, hedef %30–50). Öneri yok. Kullanıcı kararı bekliyor.",
+  "ancient-white-dragon.kolay": "V2-KILIT-B (B2) Açık Buzul (2026-12-16, kullanıcı kararı; #96'nın geçici Buzul Kayalık taşımasının yerine, kendi ejder haritası gelince değişecek): satır k29-buzul-acik'ta (35×18). V2-OLCUM-IMZA'dan sonra istisnadan bekliyor'a alındı: kayıtlı ölçüm ızgarasız imzalı ve z'siz; 100 tohumla yeniden ölçülecek. Eski istisna notu: Görev V2-KILIT-B (B2, kural sürümü 148; kullanıcı kararı 2026-12-16: Buzul Tapınağı'nda Gargantuan gövde (3 ft, 37 altıgen) duracak yer olmadığı için satır Açık Buzul'a (35×18) taşındı, ayar yapılmadı). %100 (100 tohum, iki parti %100, hedef %70–85). Öneri yok. Kullanıcı kararı bekliyor.",
+  "ancient-silver-dragon.normal": "V2-KILIT-B (B2) Açık Buzul (2026-12-16, kullanıcı kararı; #96'nın geçici Buzul Kayalık taşımasının yerine, kendi ejder haritası gelince değişecek): satır k29-buzul-acik'ta (35×18). V2-OLCUM-IMZA'dan sonra istisnadan bekliyor'a alındı: kayıtlı ölçüm ızgarasız imzalı ve z'siz; 100 tohumla yeniden ölçülecek. Eski istisna notu: Görev V2-KILIT-B (B2, kural sürümü 148; kullanıcı kararı 2026-12-16: Buzul Tapınağı'nda Gargantuan gövde (3 ft, 37 altıgen) duracak yer olmadığı için satır Açık Buzul'a (35×18) taşındı, ayar yapılmadı). %92 (100 tohum, iki parti %92, hedef %30–50). Öneri yok. Kullanıcı kararı bekliyor.",
+  "ancient-silver-dragon.kolay": "V2-KILIT-B (B2) Açık Buzul (2026-12-16, kullanıcı kararı; #96'nın geçici Buzul Kayalık taşımasının yerine, kendi ejder haritası gelince değişecek): satır k29-buzul-acik'ta (35×18). V2-OLCUM-IMZA'dan sonra istisnadan bekliyor'a alındı: kayıtlı ölçüm ızgarasız imzalı ve z'siz; 100 tohumla yeniden ölçülecek. Eski istisna notu: Görev V2-KILIT-B (B2, kural sürümü 148; kullanıcı kararı 2026-12-16: Buzul Tapınağı'nda Gargantuan gövde (3 ft, 37 altıgen) duracak yer olmadığı için satır Açık Buzul'a (35×18) taşındı, ayar yapılmadı). %100 (100 tohum, iki parti %100, hedef %70–85). Öneri yok. Kullanıcı kararı bekliyor.",
   "ancient-green-dragon.normal": "V2-KILIT B2 Orman (2026-12-16, kullanıcı kararı, geçici: Orman'a kendi ejder haritası gelince değişecek): Kadim (Gargantuan) satırı v2 Patika'da (25×12) 35×18 altında kaldığı için gövdesi 19 altıgene kırpılıyordu; harita orman-oduncu (Oduncu Kampı) oldu. Yeni ölçüm v2 ölçüm planında (100 tohum); o zamana dek bekliyor.",
   "ancient-green-dragon.kolay": "V2-KILIT B2 Orman (2026-12-16, kullanıcı kararı, geçici: Orman'a kendi ejder haritası gelince değişecek): Kadim (Gargantuan) satırı v2 Patika'da (25×12) 35×18 altında kaldığı için gövdesi 19 altıgene kırpılıyordu; harita orman-oduncu (Oduncu Kampı) oldu. Yeni ölçüm v2 ölçüm planında (100 tohum); o zamana dek bekliyor.",
   "sigmlet.normal": "V2-OLCUM-IMZA (2026-12-16): ölçüm imzasına ızgara (i1/i2) ve kayda tur sınırı sayısı (z) eklendi; bu ölçüm ızgarasız imzalı ve z'siz (çoğu v1'de, 2026-12-11/12). 100 tohumla yeniden ölçülecek (ölçüm planı); o zamana dek bekliyor.",
@@ -728,16 +728,16 @@
   },
   "ancient-white-dragon": {
    "normal": {
-    "yuzde": 36,
+    "yuzde": 99,
     "tohum": 100,
-    "imza": "k29-buzul-tapinak|20|{\"adult-white-dragon\":1,\"ancient-white-dragon\":1,\"young-white-dragon\":3}|null|",
-    "tarih": "2026-12-11"
+    "imza": "k29-buzul-acik|20|{\"adult-white-dragon\":1,\"ancient-white-dragon\":1,\"young-white-dragon\":3}|null|",
+    "tarih": "2026-12-16"
    },
    "kolay": {
-    "yuzde": 71,
+    "yuzde": 100,
     "tohum": 100,
-    "imza": "k29-buzul-tapinak|20|{\"adult-white-dragon\":1,\"ancient-white-dragon\":1,\"young-white-dragon\":1}|null|",
-    "tarih": "2026-12-11"
+    "imza": "k29-buzul-acik|20|{\"adult-white-dragon\":1,\"ancient-white-dragon\":1,\"young-white-dragon\":1}|null|",
+    "tarih": "2026-12-16"
    }
   },
   "brass-dragon-wyrmling": {
@@ -1008,16 +1008,16 @@
   },
   "ancient-silver-dragon": {
    "normal": {
-    "yuzde": 31,
+    "yuzde": 92,
     "tohum": 100,
-    "imza": "k29-buzul-tapinak|20|{\"ancient-silver-dragon\":1}|null|",
-    "tarih": "2026-12-11"
+    "imza": "k29-buzul-acik|20|{\"ancient-silver-dragon\":1}|null|",
+    "tarih": "2026-12-16"
    },
    "kolay": {
-    "yuzde": 76,
+    "yuzde": 100,
     "tohum": 100,
-    "imza": "k29-buzul-tapinak|20|{\"ancient-silver-dragon\":1}|{\"kurtarmaAvantaji\":[\"con\"],\"geciciCan\":400}|",
-    "tarih": "2026-12-11"
+    "imza": "k29-buzul-acik|20|{\"ancient-silver-dragon\":1}|{\"kurtarmaAvantaji\":[\"con\"],\"geciciCan\":400}|",
+    "tarih": "2026-12-16"
    }
   }
  }
