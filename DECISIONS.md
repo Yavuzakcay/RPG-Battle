@@ -2,6 +2,26 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## URETEC-GARGANTUAN: bölge üreteci en çok bir Gargantuan, yeri olmayan haritada hiç (2026-12-17; kural sürümü ve kayıt sürümü aynı)
+
+- **Sorun (GARGANTUAN-UCUS taraması):** Serüven'in 6+ seviye bölge üreteci (`regionEncounter`) 11+'da Roc, 15+'da Purple Worm, 20'de
+  Ancient White/Brass seçiyordu. Buzul Tapınağı'nda (35×18, v2) 37 altıgenlik gövdeye hiç çapa yok, savaş "Henüz yerleşmeyenler var"
+  ile kurulamıyordu; Açık Buzul, Buzul Kampı, Nöbetçi, Köprü ve Vaha'da ikinci Gargantuan aynı hatayı veriyordu.
+- **Kullanıcı kararı:** haritada Gargantuan'a yer yoksa üreteç seçmesin; bir karşılaşmada en çok bir Gargantuan.
+- **Uygulama:** `data/bolge-karsilasma.json` `kurallar.gargantuanEnCok: 1` (lider ve yardımcılar, `efsaneviEnCok` ile aynı biçimde;
+  `isGargantuan`); `regionEncounter` `opts.uygun` havuzu süzer. Serüven (`seruvenEnemies.ts` `placeableIn`): Gargantuan yalnız
+  senaryonun haritasında, senaryo varyantında ve varsa `gece` varyantında (düşman listesi gündüz/gece seçiminden önce kurulur)
+  gerçek gövdesine (`shape: 'G'`, boyut sınırının altında yer yok; motorun Huge yedeği sayılmaz) yer varsa; yüzen canavarda derin su
+  yer sayılır. Çok altıgen kapalı haritada (5 ft) gövde tek altıgen, süzgeç bir şey yapmaz.
+- **Oda denetimi taşındı:** GARGANTUAN-UCUS'un `gargantuanHasRoom` gövdesi `src/battle/gargantuanRoom.ts`'e (`gargantuanRoomAt`,
+  `gargantuanPlaceable`, `yeniIzgara`); `journey/` `app/setup`'ı içe aktarmasın diye. `app/setup.ts` aynı adla sarar (`'auto'`), seçici
+  davranışı aynı.
+- **Kural sürümü yok:** üreteç savaş kuralı değil (`seruvenEnemies.ts` belgesi): GM anahtarı ve kural sürümü yok, kayıtlı savaş kendi
+  düşman listesiyle sürer. Yalnız yeni üretilen listeler değişir; aynı tohumla eski Serüven düğümü bundan sonra farklı liste görebilir
+  (Gargantuan'lı planlarda). `sim:bolge` ölçümleri (bölge haritaları) birden çok Gargantuan'lı karşılaşmalarda değişir; yeniden ölçüm
+  turuna.
+- **Doğrulama:** Serüven taraması (28 senaryo × 6–20 seviye × 40 tohum × parti 3/4/6): kurulum hatası 8 → 0, birden çok Gargantuan
+  0; Buzul Tapınağı'nda Gargantuan artık gelmiyor. Testler `src/journey/uretecGargantuan.test.ts`.
 ## UCUS-YZ-152: hat nefesi menzilli, uçan boss tehdidi gövdeden (2026-12-17; kural sürümü 152, kayıt sürümü aynı)
 
 - **Karar (kullanıcı, uçuş yapay zekâsı raporundan sonra):** yalnız iki hata düzeltilir, yeni taktik yok. Vur-kaç, nefes menzilinde
