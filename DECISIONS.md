@@ -2,6 +2,14 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## EJDER-MEZARI-ORTAM: Ejder Mezarı canavar ortamları (2026-12-17; kural ve kayıt sürümü aynı, yalnız veri)
+
+- `col-ejder-mezari` senaryosunun Seviye 1/3 listelerindeki Dust Mephit, Jackal ve Gnoll Warrior'ın ortam listesine
+  `col-ejder-mezari` eklendi (`data/monster-ortamlari.json`); `balance.test` "düşmanlar haritanın ortamına uyar" denetimi yeşil.
+  Jackal ebeveyni olan Sky Jackal füzyonunun ortamı da (`data/canavarlar-fuzyon.json`, `scripts/fuzyon-canavarlar.ts` ile; üreticinin
+  öbür çıktılarındaki ilgisiz farklar alınmadı) iki ebeveynin birleşimi.
+- Testler v1 ızgarasında çalışır; v1'i olmayan v2 harita (Ejder Mezarı) v1 kataloğunda yok. `monsterEnv.test`, `fuzyon.test` ortam
+  kimliği denetimine v2 harita dosyalarının kimliklerini de katar (`V2_FILES`).
 ## LAV-GOLU-153: Lav Gölü 62×31, Gargantuan krater ağzında (2026-12-17; kural sürümü 153, kayıt sürümü 43; yalnız harita değişimi)
 
 - **Kullanıcı kararı:** Lav Gölü (`volkan`) v2 ızgarası Gargantuan (37 altıgen, 7 geniş) krater ağzına sığacak kadar büyür; görsel
