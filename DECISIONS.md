@@ -2,6 +2,24 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## BUYUK-MAGARA: Purple Worm'lü 15. seviye listesi Büyük Mağara'da (2026-12-17; kural ve kayıt sürümü aynı)
+
+- Plan `harita/belgeler/DERINLIK-MAGARA-PLAN.md` (PR #113, 41×21). Yeni v2 harita `derinlikler-buyuk-magara` "Büyük Mağara" (EN Great
+  Cavern), v1'i yok (`derleYeni`), tek varyant `karanlik`, `tavanFt` 60 (uçuş üst sınırı Gargantuan 40, Medium 55 ft), ortam
+  `yeralt-ma-ara` (taş zemin kazılmaz). Işıksız karanlık klasik Mağara'nın `darkness` değerleriyle, `lights` boş (kullanıcı kararı:
+  parlayan mantarlar yalnız süs). Dikitler `v`, büyük kayalar `r`; ince çatlaklar süs.
+- Havuz tamamen derin su `w`: planın sığ kıyısı `n` olsaydı mağara ortamında da kazılabilirdi (`data/dikey.json` `kazma.kayaHarfler`
+  yalnız `.`/`g`), "kazma yok" kararını delerdi. Havuz kıyıdan en çok 3 altıgen: `deepWaterLimit` eşiği aşılmaz, su yüzülerek geçilir.
+- Yarıkta 7 hücrelik taş geçit (kullanıcı kararı; Gargantuan gövdesinin çapı): ölçüm, yarığın güneyinde duvara 3–4 satır olduğunu
+  gösterdi, Purple Worm doğu girintisine ancak yarığın kuzeydoğu yarısı taş olunca geçiyor. Kalan yarık güneybatı ucunda 3 altıgen
+  `u`. ⚠ Görselde mavi ışıklı çatlağın üst kısmı yürünür (görsel değişmedi).
+- Yeni senaryo `buyuk-magara`: 15. seviye listesi (Purple Worm 1, Behir 2, Aboleth 1, Stone Golem 1) `magara`'dan taşındı; 1/3/5
+  listeleri `magara`'nın kopyası (her senaryoda gerekli). `magara` 15. seviyede 5. seviye listesine düşer (kullanıcı kararı). Bu
+  canavarlara ortam `derinlikler-buyuk-magara`. Ölçüm yok (ayrı oturum; plan §6.5: `npm run sim:tek -- 100 buyuk-magara --seviye 15`).
+- Görsel (Plan B): ham görsel kullanıcının makinesinde (`assets-ham/harita-v2/derinlikler/derinlikler-buyuk-magara.png`, 2880×1440);
+  `npm run v2-derle -- derinlikler-buyuk-magara --gorsel` → `public/maps/derinlikler/derinlikler-buyuk-magara-v2.webp`.
+- Testler `src/sim/buyukMagara.test.ts` (yerleşim, karşılıklı ulaşma, geçit, tavan, derin su, kazma), ızgara sayımı.
+
 ## KADIM-ACIKLIK: Kadim Yeşil'in kendi haritası Kadim Açıklık (2026-12-17; kural ve kayıt sürümü aynı)
 
 - Plan `harita/belgeler/ORMAN-ACIKLIK-PLAN.md` (PR #113, 41×21; 58×25 önerisi geçersiz). Yeni v2 harita `orman-aciklik` "Kadim

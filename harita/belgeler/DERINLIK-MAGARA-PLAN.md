@@ -1,6 +1,6 @@
 # Büyük Mağara (Derinlikler, açık harita) planı
 
-Durum: **plan, kod yok** (2026-12-17, kullanıcı yanıtları ve görselle güncellendi). Uygulama kullanıcı onayından sonra ayrı PR'da.
+Durum: **uygulandı** (Görev BUYUK-MAGARA, 2026-12-17; DECISIONS.md). Farklar: havuz tamamen derin su `w` (sığ su `n` mağarada da kazılabilir); yarıkta 7 hücrelik taş geçit (kullanıcı kararı) kuzeydoğu yarısında, güneybatı ucu 3 altıgen `u`; senaryo `buyuk-magara` 1/3/5 listeleri `magara`'nın kopyası, `magara`'nın 15. seviye listesi kaldırıldı (5. seviye listesine düşer); §6.5 ölçüm yapılmadı (ayrı oturum).
 
 ## 1. Neden
 

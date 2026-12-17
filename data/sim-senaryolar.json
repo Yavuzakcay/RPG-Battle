@@ -373,15 +373,46 @@
      "troll": 1,
      "ettin": 1
     },
+    "20": {
+     "lich": 1,
+     "mummy-lord": 1
+    }
+   }
+  },
+  {
+   "id": "buyuk-magara",
+   "name": "Derinlikler — Büyük Mağara",
+   "map": {
+    "mapId": "derinlikler-buyuk-magara",
+    "variantId": "karanlik"
+   },
+   "enemies": {
+    "1": {
+     "goblin-warrior": 4,
+     "grimlock": 2,
+     "darkmantle": 2
+    },
+    "3": {
+     "ghoul": 1,
+     "giant-spider": 2,
+     "ettercap": 1,
+     "bugbear-warrior": 2,
+     "ogre": 2
+    },
+    "5": {
+     "troll": 1,
+     "giant-spider": 2,
+     "ghoul": 1,
+     "darkmantle": 1,
+     "ettercap": 1,
+     "ogre": 1,
+     "grimlock": 1
+    },
     "15": {
      "purple-worm": 1,
      "behir": 2,
      "aboleth": 1,
      "stone-golem": 1
-    },
-    "20": {
-     "lich": 1,
-     "mummy-lord": 1
     }
    }
   },
