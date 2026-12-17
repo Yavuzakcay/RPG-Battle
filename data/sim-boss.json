@@ -1186,7 +1186,7 @@
     {
       "id": "ancient-green-dragon",
       "ad": "Yeşil ejderha (Kadim, SRD)",
-      "senaryo": "orman",
+      "senaryo": "orman-oduncu",
       "seviye": 20,
       "normal": {
         "ancient-green-dragon": 1,

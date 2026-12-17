@@ -19,7 +19,9 @@ describe('K69 sınırlar', () => {
     expect(gargantuanTooBig({ cols: 31, rows: 17 }, garg, true)).toBe(false);
     expect(gargantuanTooBig({ cols: 15, rows: 7 }, garg, false)).toBe(false);
     expect(gargantuanTooBig({ cols: 15, rows: 7 }, [{ monster: { size: 'H' as const } }], true)).toBe(false);
-    expect(t().gm.multiHex.gargantuanSmall).toMatch(/21×11/);
+    // GARGANTUAN-UCUS: ret metni ölçeğe göre (5 ft: 19 altıgen, 21×11; 3 ft: 37 altıgen, 35×18).
+    expect(t().gm.multiHex.gargantuanSmall(19, 21, 11)).toMatch(/19.*21×11/);
+    expect(t().gm.multiHex.gargantuanSmall(37, 35, 18)).toMatch(/37.*35×18/);
   });
 });
 
