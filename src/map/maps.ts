@@ -619,7 +619,8 @@ export function disHedef<T>(id: string, hedef: T, izgara: Izgara = varsayilan): 
 export function getMap(id: string, opts: { mirrored?: boolean; variantId?: string; izgara?: Izgara } = {}): BattleMap {
   id = MAP_ALIASES[id] ?? id;
   const v2 = (opts.izgara ?? varsayilan) === 1 ? undefined : V2_MAPS.get(id);
-  const found = v2 ?? v1Maps.find((m) => m.id === id) ?? maps.find((m) => m.id === id);
+  // Görev EJDER-MEZARI: v1'i olmayan yeni harita v1 ızgarasında da (eski kural sürümü, testler) tek kaydıyla, v2 hâliyle açılır.
+  const found = v2 ?? v1Maps.find((m) => m.id === id) ?? maps.find((m) => m.id === id) ?? V2_MAPS.get(id);
   if (!found) throw new Error(`Harita bulunamadı: "${id}"`);
   const raw = (v2 ? V2_RAW.get(id) : RAW_MAPS.find((m) => m.id === id) ?? V2_RAW.get(id)) as RawMap;
   const wanted = variantOf(id, opts.variantId);

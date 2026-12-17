@@ -58,11 +58,11 @@
   "adult-gold-dragon > ancient-gold-dragon": "Geçici (kullanıcı kararı 2026-12-17): v2 ölçümü, karar bekliyor. v2 haritada (3 ft, çok altıgen açık) Gargantuan Kadim tam gövdeyle oynanınca Kadim satırı Yetişkin'den kolaylaştı (Görev V2-KILIT-B ve EJDER-MEZARI). Düşman listesi ve canavar verisi değişmedi; düzeltmeye kullanıcı karar verecek."
  },
  "bekliyor": {
-  "ancient-blue-dragon.normal": "V2-KILIT B2 (2026-12-16, kullanıcı kararı): Kadim (Gargantuan) satırı v2'de 25×12 Çöl haritasına sığmıyordu (3 ft'te en küçük 35×18); harita k29-col-gemi-enkazi oldu (35×18). Yeni ölçüm v2 ölçüm planında (100 tohum); o zamana dek bekliyor.",
-  "ancient-blue-dragon.kolay": "V2-KILIT B2 (2026-12-16, kullanıcı kararı): Kadim (Gargantuan) satırı v2'de 25×12 Çöl haritasına sığmıyordu (3 ft'te en küçük 35×18); harita k29-col-gemi-enkazi oldu (35×18). Yeni ölçüm v2 ölçüm planında (100 tohum); o zamana dek bekliyor.",
-  "ancient-brass-dragon.normal": "V2-KILIT B2 (2026-12-16, kullanıcı kararı): Kadim (Gargantuan) satırı v2'de 25×12 Çöl haritasına sığmıyordu (3 ft'te en küçük 35×18); harita k29-col-gemi-enkazi oldu (35×18). Yeni ölçüm v2 ölçüm planında (100 tohum); o zamana dek bekliyor.",
-  "ancient-brass-dragon.kolay": "V2-KILIT B2 (2026-12-16, kullanıcı kararı): Kadim (Gargantuan) satırı v2'de 25×12 Çöl haritasına sığmıyordu (3 ft'te en küçük 35×18); harita k29-col-gemi-enkazi oldu (35×18). Yeni ölçüm v2 ölçüm planında (100 tohum); o zamana dek bekliyor.",
-  "ancient-gold-dragon.normal": "V2-KILIT B2 (2026-12-16, kullanıcı kararı): Kadim (Gargantuan) satırı v2'de 25×12 Çöl haritasına sığmıyordu (3 ft'te en küçük 35×18); harita k29-col-gemi-enkazi oldu (35×18). Yeni ölçüm v2 ölçüm planında (100 tohum); o zamana dek bekliyor.",
+  "ancient-blue-dragon.normal": "EJDER-MEZARI (2026-12-16, kullanıcı kararı; V2-KILIT B2'nin geçici Gemi Enkazı taşımasının yerine): satır col-ejder-mezari'da (35×19). V2-OLCUM-IMZA'dan sonra istisnadan bekliyor'a alındı: kayıtlı ölçüm ızgarasız imzalı ve z'siz; 100 tohumla yeniden ölçülecek. Eski istisna notu: Görev EJDER-MEZARI (kural sürümü 148; kullanıcı kararı 2026-12-16: Çöl'ün Gargantuan Kadim satırları v2 Ejder Mezarı'na (`col-ejder-mezari`, 35×19, 3 ft) bağlandı, ayar yapılmadı). %84 (100 tohum, Fighter %82 / Wizard %86, hedef %30–50). Öneri yok. Kullanıcı kararı bekliyor.",
+  "ancient-blue-dragon.kolay": "EJDER-MEZARI (2026-12-16, kullanıcı kararı; V2-KILIT B2'nin geçici Gemi Enkazı taşımasının yerine): satır col-ejder-mezari'da (35×19). V2-OLCUM-IMZA'dan sonra istisnadan bekliyor'a alındı: kayıtlı ölçüm ızgarasız imzalı ve z'siz; 100 tohumla yeniden ölçülecek. Eski istisna notu: Görev EJDER-MEZARI (kural sürümü 148; kullanıcı kararı 2026-12-16: Çöl'ün Gargantuan Kadim satırları v2 Ejder Mezarı'na (`col-ejder-mezari`, 35×19, 3 ft) bağlandı, ayar yapılmadı). %100 (100 tohum, Fighter %100 / Wizard %99, hedef %70–85). Öneri yok. Kullanıcı kararı bekliyor.",
+  "ancient-brass-dragon.normal": "EJDER-MEZARI (2026-12-16, kullanıcı kararı; V2-KILIT B2'nin geçici Gemi Enkazı taşımasının yerine): satır col-ejder-mezari'da (35×19). V2-OLCUM-IMZA'dan sonra istisnadan bekliyor'a alındı: kayıtlı ölçüm ızgarasız imzalı ve z'siz; 100 tohumla yeniden ölçülecek. Eski istisna notu: Görev EJDER-MEZARI (kural sürümü 148; kullanıcı kararı 2026-12-16: Çöl'ün Gargantuan Kadim satırları v2 Ejder Mezarı'na (`col-ejder-mezari`, 35×19, 3 ft) bağlandı, ayar yapılmadı). %95 (100 tohum, Fighter %94 / Wizard %96; tur sınırı 2 + 3, hedef %30–50). Öneri yok. Kullanıcı kararı bekliyor.",
+  "ancient-brass-dragon.kolay": "EJDER-MEZARI (2026-12-16, kullanıcı kararı; V2-KILIT B2'nin geçici Gemi Enkazı taşımasının yerine): satır col-ejder-mezari'da (35×19). V2-OLCUM-IMZA'dan sonra istisnadan bekliyor'a alındı: kayıtlı ölçüm ızgarasız imzalı ve z'siz; 100 tohumla yeniden ölçülecek. Eski istisna notu: Görev EJDER-MEZARI (kural sürümü 148; kullanıcı kararı 2026-12-16: Çöl'ün Gargantuan Kadim satırları v2 Ejder Mezarı'na (`col-ejder-mezari`, 35×19, 3 ft) bağlandı, ayar yapılmadı). %99 (100 tohum, Fighter %100 / Wizard %98, hedef %70–85). Öneri yok. Kullanıcı kararı bekliyor.",
+  "ancient-gold-dragon.normal": "EJDER-MEZARI (2026-12-16, kullanıcı kararı; V2-KILIT B2'nin geçici Gemi Enkazı taşımasının yerine): satır col-ejder-mezari'da (35×19). V2-OLCUM-IMZA'dan sonra istisnadan bekliyor'a alındı: kayıtlı ölçüm ızgarasız imzalı ve z'siz; 100 tohumla yeniden ölçülecek. Eski istisna notu: Görev EJDER-MEZARI (kural sürümü 148; kullanıcı kararı 2026-12-16: Çöl'ün Gargantuan Kadim satırları v2 Ejder Mezarı'na (`col-ejder-mezari`, 35×19, 3 ft) bağlandı, ayar yapılmadı). %92 (100 tohum, Fighter %89 / Wizard %94, hedef %30–50). Öneri yok. Kullanıcı kararı bekliyor.",
   "ancient-white-dragon.normal": "V2-KILIT-B (B2) Açık Buzul (2026-12-16, kullanıcı kararı; #96'nın geçici Buzul Kayalık taşımasının yerine, kendi ejder haritası gelince değişecek): satır k29-buzul-acik'ta (35×18). V2-OLCUM-IMZA'dan sonra istisnadan bekliyor'a alındı: kayıtlı ölçüm ızgarasız imzalı ve z'siz; 100 tohumla yeniden ölçülecek. Eski istisna notu: Görev V2-KILIT-B (B2, kural sürümü 148; kullanıcı kararı 2026-12-16: Buzul Tapınağı'nda Gargantuan gövde (3 ft, 37 altıgen) duracak yer olmadığı için satır Açık Buzul'a (35×18) taşındı, ayar yapılmadı). %99 (100 tohum, Fighter %100 / Wizard %98, hedef %30–50). Öneri yok. Kullanıcı kararı bekliyor.",
   "ancient-white-dragon.kolay": "V2-KILIT-B (B2) Açık Buzul (2026-12-16, kullanıcı kararı; #96'nın geçici Buzul Kayalık taşımasının yerine, kendi ejder haritası gelince değişecek): satır k29-buzul-acik'ta (35×18). V2-OLCUM-IMZA'dan sonra istisnadan bekliyor'a alındı: kayıtlı ölçüm ızgarasız imzalı ve z'siz; 100 tohumla yeniden ölçülecek. Eski istisna notu: Görev V2-KILIT-B (B2, kural sürümü 148; kullanıcı kararı 2026-12-16: Buzul Tapınağı'nda Gargantuan gövde (3 ft, 37 altıgen) duracak yer olmadığı için satır Açık Buzul'a (35×18) taşındı, ayar yapılmadı). %100 (100 tohum, iki parti %100, hedef %70–85). Öneri yok. Kullanıcı kararı bekliyor.",
   "ancient-silver-dragon.normal": "V2-KILIT-B (B2) Açık Buzul (2026-12-16, kullanıcı kararı; #96'nın geçici Buzul Kayalık taşımasının yerine, kendi ejder haritası gelince değişecek): satır k29-buzul-acik'ta (35×18). V2-OLCUM-IMZA'dan sonra istisnadan bekliyor'a alındı: kayıtlı ölçüm ızgarasız imzalı ve z'siz; 100 tohumla yeniden ölçülecek. Eski istisna notu: Görev V2-KILIT-B (B2, kural sürümü 148; kullanıcı kararı 2026-12-16: Buzul Tapınağı'nda Gargantuan gövde (3 ft, 37 altıgen) duracak yer olmadığı için satır Açık Buzul'a (35×18) taşındı, ayar yapılmadı). %92 (100 tohum, iki parti %92, hedef %30–50). Öneri yok. Kullanıcı kararı bekliyor.",
@@ -560,16 +560,16 @@
   },
   "ancient-blue-dragon": {
    "normal": {
-    "yuzde": 43,
-    "tohum": 100,
-    "imza": "col|20|{\"adult-blue-dragon\":2,\"ancient-blue-dragon\":1}|null|",
-    "tarih": "2026-12-11"
-   },
-   "kolay": {
     "yuzde": 84,
     "tohum": 100,
-    "imza": "col|20|{\"adult-blue-dragon\":2,\"ancient-blue-dragon\":1}|{\"geciciCan\":100}|",
-    "tarih": "2026-12-11"
+    "imza": "col-ejder-mezari|20|{\"adult-blue-dragon\":2,\"ancient-blue-dragon\":1}|null|",
+    "tarih": "2026-12-16"
+   },
+   "kolay": {
+    "yuzde": 100,
+    "tohum": 100,
+    "imza": "col-ejder-mezari|20|{\"adult-blue-dragon\":2,\"ancient-blue-dragon\":1}|{\"geciciCan\":100}|",
+    "tarih": "2026-12-16"
    }
   },
   "green-dragon-wyrmling": {
@@ -784,16 +784,16 @@
   },
   "ancient-brass-dragon": {
    "normal": {
-    "yuzde": 36,
+    "yuzde": 95,
     "tohum": 100,
-    "imza": "col|20|{\"adult-brass-dragon\":1,\"ancient-brass-dragon\":1,\"young-brass-dragon\":2}|null|",
-    "tarih": "2026-12-11"
+    "imza": "col-ejder-mezari|20|{\"adult-brass-dragon\":1,\"ancient-brass-dragon\":1,\"young-brass-dragon\":2}|null|",
+    "tarih": "2026-12-16"
    },
    "kolay": {
-    "yuzde": 85,
+    "yuzde": 99,
     "tohum": 100,
-    "imza": "col|20|{\"ancient-brass-dragon\":1}|null|",
-    "tarih": "2026-12-11"
+    "imza": "col-ejder-mezari|20|{\"ancient-brass-dragon\":1}|null|",
+    "tarih": "2026-12-16"
    }
   },
   "bronze-dragon-wyrmling": {
@@ -952,10 +952,10 @@
   },
   "ancient-gold-dragon": {
    "normal": {
-    "yuzde": 38,
+    "yuzde": 92,
     "tohum": 100,
-    "imza": "col|20|{\"ancient-gold-dragon\":1,\"gold-dragon-wyrmling\":1}|null|",
-    "tarih": "2026-12-11"
+    "imza": "col-ejder-mezari|20|{\"ancient-gold-dragon\":1,\"gold-dragon-wyrmling\":1}|null|",
+    "tarih": "2026-12-16"
    },
    "kolay": {
     "yuzde": 73,

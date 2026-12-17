@@ -2,6 +2,40 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## EJDER-MEZARI: Çöl'ün Gargantuan Kadim ejderhaları Ejder Mezarı'nda (2026-12-16; kural ve kayıt sürümü aynı)
+
+- **Sorun:** Çöl'ün Kadim Pirinç, Mavi ve Altın satırları (`data/sim-boss.json`) `col` senaryosundaydı; `col`'un v2'si 25×12, Gargantuan
+  sınırı (3 ft'te 35×18) altında: Kadim Huge'a kırpılıyor (19 altıgen) ve başlangıçta 2–7 çapada sıkışıyordu.
+- **Kullanıcı kararı:** başka haritaya taşımak yerine Ejder Mezarı (v2 taslağı, gündüz görseli onaylı) oynanır yapılır; yalnız gündüz
+  (gece ayrı görev); Tarvok'un kafatasına saplı eski kılıcı süs, mekaniği yok; Çöl'ün öbür haritaları ve küçük ejderha satırları aynen.
+- **Izgara 35×19 (en az 35×18 istendi):** görsel 2576×1622, oran 1,588. 35×18 düzlemi 1,654 (görsel dikeyde %4 basılırdı), 35×19 düzlemi
+  1,569 (%1,2 fark): kırpma ve yeni görsel gerekmedi. Öbür seçenekler (uygulanmadı): 35×18 ile %4 basık görsel; 35×18 ile görselin üstünden
+  ve altından toplam ≈ 65 px kırpma (2576×1557); yanları genişletilmiş yeni görsel (≈ 2680×1622).
+- **Derleyici:** v1'i olmayan harita için `derleYeni` (`src/map/izgara/derle.ts`): ızgara dosyasındaki `harita` bloğu (ad, ortam,
+  gizlenme, varyantlar) + zemin ızgaradan + başlangıç alanları `yerler` poligonlarından (`startZones.players.hexes`,
+  `startZones.enemies.hexes`); `npm run v2-derle -- col-ejder-mezari` bu yoldan derler. `getMap` v1 ızgarasında (eski kural sürümü,
+  testler) v1'i olmayan haritayı v2 hâliyle açar (`src/map/maps.ts`).
+- **Harita:** gündüz kuralı ve efekti öbür Çöl gündüzleriyle aynı (`heat`, `heatHaze`); gizlenme Vaha'nınki. Kılıç `tarvok-kilici`
+  (engel `v`, kafatası gibi geçilmez; kafatasıyla arasında kopuk cep kalmasın diye kafatasına dek uzanır); kumdaki küçük kılıç
+  `saplanmis-silah` yarı engel kaldı. Parti batıda (sütun 2–8, 34 altıgen), düşman ortada-doğuda (sütun 19–29, 82 altıgen).
+- **V2-KILIT-B2 ile:** B2'nin geçici Gemi Enkazı taşıması (`k29-col-gemi-enkazi`) bunun yerine geçti; B2 kaydı Ejder Mezarı hazır olunca
+  taşınacağını yazıyordu. `bekliyor` gerekçeleri güncellendi.
+- **Senaryo:** `col-ejder-mezari` (`data/sim-senaryolar.json`; 1/3/5 listeleri Sütun Harabesi'nden); üç satırın `senaryo`'su bu
+  (Kadim Altın'ın Kolay haritası `k34-kale-ic-avlu` aynen).
+- **Sığma testi** (`src/sim/ejderMezari.test.ts`, çok altıgen açık): üç satırda herkes yerleşir, Gargantuan tam gövdeyle (3 ft'te 37
+  altıgen; 5 ft'in 19'u), haritada 35 çapaya sığar; ejderha partiye, her partili ejderhaya yürüyerek ulaşır.
+- **Görsel:** ham görsel depo dışında (`assets-ham/harita-v2/col/col-ejder-mezari.jpg`); `public/maps/col/col-ejder-mezari-v2.webp`
+  kullanıcının makinesinde `npm run v2-derle -- col-ejder-mezari --gorsel` ile üretilir; o gelene dek `derle.test.ts` v1'i olmayan
+  haritada yalnız "görsel yok" denetimini atlar (kullanıcı kararı 2026-12-17), görsel gelince denetlenir.
+- **Ölçüm (kilit, ayar yok):** Normal Mavi %84, Pirinç %95, Altın %92; Kolay Mavi %100, Pirinç %99 (Altın'ın Kolay'ı Kale avlusunda,
+  eski ölçüm geçerli). Hepsi aralık dışı (Normal %30–50, Kolay %70–85): `data/boss-denge-olcum.json` `istisna`'da "Kullanıcı kararı
+  bekliyor". Normal aile sırası (Yetişkin > Kadim) üç ailede bozuk; kilidin bu denetiminin istisnası yok, `bossDengeKilit.test.ts` kırmızı.
+  Tablo `harita/belgeler/DENGE.md` "EJDER-MEZARI".
+- **Birleştirme (2026-12-17, kullanıcı onayı: "#103/#104 kilit istisna düzeltmesiyle"):** V2-KILIT B2'nin (#95) geçici Gemi
+  Enkazı taşımasının yerine bu karar geçerli (Mavi, Pirinç, Altın Normal Ejder Mezarı'nda; Altın'ın Kolay'ı Kale Avlusu). Beş
+  ölçümün istisna notları `bekliyor`'a taşındı: V2-OLCUM-IMZA'dan sonra kayıtlı ölçüm ızgarasız imzalı ve z'siz (Pirinç Normal'de
+  tur sınırı da vardı), 60 satırlık yeniden ölçüme giriyor. Normal aile sırası KILIT-SIRA-ISTISNA (#106) `siraIstisna` ile geçici atlanır.
+
 ## V2-KILIT-B (B2): Kadim Beyaz ve Kadim Gümüş Açık Buzul'da (2026-12-16; kural ve kayıt sürümü aynı, yalnız veri)
 
 - **Kullanıcı kararı (kapsam):** B yalnız veri düzeltmesi; kural, ev kuralı ve çok altıgen varsayılanı değişmez. Çöl'ün Gargantuan
