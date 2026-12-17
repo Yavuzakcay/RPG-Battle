@@ -1479,6 +1479,11 @@ export interface MapState {
   /** Görev V2-HARITA-MEKANIK (145+): haritanın v2 ızgarası (3 ft; `map/maps.ts` `haritaOf`). Yoksa v1: eski kayıt. */
   izgara?: 2;
   /**
+   * LAV-GOLU-153: dondurulmuş eski v2 hâli olan haritada güncel hâlin sürümü (153+ savaş; `map/maps.ts` `haritaSecimi`, `haritaOf`).
+   * Yoksa v2 savaşı dondurulmuş eski hâli açar (152 ve altında başlamış savaş, eski kayıt).
+   */
+  haritaSurum?: number;
+  /**
    * HAVA-H1 (sürümsüz, yalnız görsel): Game Master'ın seçtiği hava (`data/hava.json` kimliği). Yoksa "Yok": hava
    * çizilmez. Başlangıç olayının durumunda taşınır (kayıt sürümü değişmez). HAVA-H3 (kural sürümü 125): mekaniği bu alandan
    * (`src/battle/hava.ts`, `havaTur.ts`); 124 ve altında yalnız görsel.
