@@ -24,6 +24,19 @@ describe('DENGE-SIFIR: ejderha boss dengesi kilidi', () => {
     expect(s.some((x) => x.startsWith(`${b.id} normal: %99 aralık dışı`))).toBe(true);
     expect(s.some((x) => x.startsWith(`${b.id} kolay: ölçüm eski ayarla`))).toBe(true);
     expect(s.some((x) => x.includes(`${yavru.id} %`) && x.includes('sırası bozuk'))).toBe(true);
+    // Sıra istisnası yalnız adı geçen çifti atlar; aralık denetimi sürer.
+    const istisnali = kilitSorunlari({ ...bozuk, siraIstisna: { [`${yavru.id} > ${b.id}`]: 'deneme' } }, rows);
+    expect(istisnali.some((x) => x.includes(`${yavru.id} %`) && x.includes('sırası bozuk'))).toBe(false);
+    expect(istisnali.some((x) => x.startsWith(`${b.id} normal: %99 aralık dışı`))).toBe(true);
+  });
+  it('sıra istisnası yalnız var olan ardışık evre çiftini adlandırır (yazım hatası sessizce geçmesin)', () => {
+    const ciftler = new Set<string>();
+    const ej = ejderhaSatirlari(rows);
+    for (const x of ej) {
+      const sonraki = ej.find((y) => y !== x && (x.mucevher ? y.hat === x.hat : y.aile === x.aile) && !!y.mucevher === !!x.mucevher && y.evre === (x.evre ?? 0) + 1);
+      if (sonraki) ciftler.add(`${x.id} > ${sonraki.id}`);
+    }
+    for (const k of Object.keys(f.siraIstisna ?? {})) expect(ciftler.has(k), k).toBe(true);
   });
   it('V2-KILIT B2: "bekliyor" satırı eski ayarla geçer; güncel ölçüm kaydedilince listeden çıkarılması istenir', () => {
     const b = ejderhaSatirlari(rows).find((x) => x.id === 'ancient-blue-dragon')!;
