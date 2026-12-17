@@ -12,7 +12,8 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Taşınan:** Altın ailesi yerleşimlerdeydi (Kasaba Hanı, Kale avlusu, Kale Önü): Yavru → Dağ Kayalık (ıssız plato), Genç → Sütun
   Harabesi (antik tapınak kalıntısı), Yetişkin → Mielikki Gölü (şelale), Kadim Ejder Mezarı'nda kaldı (sıcak ova). Altın'ın ayrı Kolay
   haritaları (Kale Önü, Çöl, Kale avlusu) kalktı, Kolay da aynı haritada. Kadim Kızıl Volkan'dan (35×17, Gargantuan gövdesi 3 ft'te
-  Huge'a kırpılıyordu) Lav Tapınağı'na (35×18).
+  Huge'a kırpılıyordu) Lav Tapınağı'na (35×18). **Geçici** (kullanıcı kararı 2026-12-17): Lav Gölü (`volkan`) büyütülünce (görseli
+  kullanıcı hazırlıyor) Kadim Kızıl oraya bağlanacak; uyuyan Kadim varyantı (`volkan-ejder-ancient`) ve Volkan'ın öbür satırları aynen.
 - **Kurulum:** Kadim satırlarında ve taşınan satırlarda (v2, çok altıgen açık) herkes yerleşir, Large/Huge/Gargantuan gövde kırpılmaz;
   taşınan satırlarda iki taraf yürüyerek birbirine ulaşır (test).
 - **Kilit:** taşınan satırların ölçümleri zaten `bekliyor`'daydı (V2-OLCUM-IMZA); gerekçelerine taşıma eklendi. Denge ölçülmedi.
