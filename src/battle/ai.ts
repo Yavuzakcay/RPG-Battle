@@ -22,7 +22,7 @@
  * olan büyücü yeni bir konsantrasyon büyüsü yapmaz.
  */
 import { gemImzaAiCommand } from './gemImza';
-import { gemOmegaTekTur } from './gemImzaCore';
+import { gemOmegaTekTur, gemSpec } from './gemImzaCore';
 import { dalisAiCommand, dalisSpec } from './dalis';
 import { ownDroppedNear } from './heldItems';
 import { TRANSMUTE_TYPES } from './sorcerer';
@@ -103,7 +103,7 @@ import { bestAim, monsterAreaOf, pickArea } from './areaAttack';
 import { multiSpecOf, multiTotal } from './monsters';
 import { abilitiesOf, abilityReady } from './monsterAbilities';
 import { checkReach as reachOk, monsterAttackReach as atkReach } from './range';
-import type { MultiStep } from './types';
+import type { CombatantAttack, MultiStep } from './types';
 import { center as hexCenter } from '../rules/area';
 import { nesneUzakligi, objectAttackCommand, objectRisk } from './objects';
 import { goalStatus, leafGoals } from './goals';
@@ -116,12 +116,18 @@ import { reactionHurtsSide } from './hexResolver';
 import { terrainEndangersSide } from './terrainSpell';
 import type { Spell } from '../data/types';
 import aiData from '../../data/yapay-zeka.json';
+import { kapiKolOn } from './kapiKolSurum';
+import { omegaYzOn } from './omegaYzSurum';
+import { menzilliSaldiri, ucusYz152On } from './ucusYz152Surum';
+import { moduleSlots } from './moduleHooks';
 
 /** Kuyruk 41b: yenilenen hedefe ateş/asit (yenilenmeyi keser) seçeneğinin puan çarpanı. */
 const REGEN_CUT: number = aiData.yenilenmeKesme;
 /** Görev DENGE-SIFIR (138+): yalnız büyüye inmiş Multiattack'ta saldırı yerine yürüme (`data/yapay-zeka.json` `dengeSifir`). */
 const DS = aiData.dengeSifir;
 const cutsRegen = (type: string | undefined): boolean => type === 'fire' || type === 'acid';
+/** YENILENME-151: hedefin yenilenmesini ateş/asit keser mi (151+ yalnız Troll ailesi; alan yoksa eski davranış). */
+const regenCuttable = (t: Combatant): boolean => t.regeneration > 0 && t.regenAtesAsit !== false;
 import { resourceLeft, type AttackOption, type BattleState, type Combatant, type Command, type CommandContext, type CunningOption } from './types';
 import { climbs, fliesOrHovers, flySpeed, groundBound, isAirborne } from './flight';
 import { altitudeCapFt, altitudeOf, climbCapFt, climbingAloft, wallHex } from './altitude';
@@ -392,7 +398,7 @@ function partyOptions(actor: Combatant, target: Combatant, state?: BattleState):
     const pactExtra = o.pact && actor.economy.attacksLeft <= 0 ? Math.max(0, (actor.pactAttacks ?? 0) - actor.attacksPerAction) * avg(o.damage) : 0;
     // Görev BOSS-ATOLYESI (124+): büyüsüz silaha bağışık/dirençli hedefe büyüsüz silahın puanı 0 / yarı (büyülü silah öne geçer).
     const base = (avg(o.damage) + mastery + pactExtra + (opens && off ? avg(off.damage) : 0)) * (state ? guardFactor(state, actor, target, o) : 1);
-    out.push({ cmd: { type: 'attack', actorId: actor.id, targetId: target.id, option: o }, score: target.regeneration > 0 && cutsRegen(o.damageType) ? base * REGEN_CUT : base });
+    out.push({ cmd: { type: 'attack', actorId: actor.id, targetId: target.id, option: o }, score: regenCuttable(target) && cutsRegen(o.damageType) ? base * REGEN_CUT : base });
   }
   for (const s of castable(actor)) {
     const m = s.mechanics;
@@ -411,7 +417,7 @@ function partyOptions(actor: Combatant, target: Combatant, state?: BattleState):
     // dezavantajlı); hedefi öldürmeyecekse puan yarıya iner (yine de en iyi seçenekse atılır).
     const fire = (choice ?? m.damageType) === 'fire';
     const steam = !!state && fire && !!target.pos && surfacesReact(state) && isWater(state, target.pos) && avg(m.damage) * rays * scale < target.hp;
-    const regen = target.regeneration > 0 && cutsRegen(choice ?? m.damageType) ? REGEN_CUT : 1;
+    const regen = regenCuttable(target) && cutsRegen(choice ?? m.damageType) ? REGEN_CUT : 1;
     out.push({ cmd: { type: 'cast_spell', actorId: actor.id, spellName: s.name, targetId: target.id, ...(choice ? { choice } : {}) },
       score: (steam ? base * STEAM_PENALTY : base) * regen });
   }
@@ -2111,7 +2117,10 @@ function bossFlightMove(state: BattleState, actor: Combatant): Command | null {
   if (!actor.economy.action || actor.economy.attacksLeft > 0) return null;
   const ground = foesOf(state, actor).filter((f) => f.pos && !isAirborne(f));
   if (!ground.length) return null;
-  const threat = (h: Offset) => ground.some((f) => adjacentFt(distance(f.pos as Offset, h), state));
+  // Görev UCUS-YZ-152 (152+): tehdit gövdeden (çok altıgenli gövdeye bitişik düşman); 151 ve altı merkezden.
+  const threat = ucusYz152On(state)
+    ? (h: Offset) => ground.some((f) => adjacentFt(footprintDistance(bodyAt(state, actor, h), bodyOf(state, f)), state))
+    : (h: Offset) => ground.some((f) => adjacentFt(distance(f.pos as Offset, h), state));
   if (!threat(actor.pos)) return null;
   const size = { cols: state.map.tiles[0]?.length ?? 0, rows: state.map.tiles.length };
   const budget = speedHexes(actor, state) - actor.movementUsed;
@@ -2413,6 +2422,9 @@ function decide(state: BattleState, actor: Combatant, end: Command): Command {
   // Kuyruk 14 K14A: düşman, yolundaki kapalı (kilitsiz) kapıyı tek etkileşimle açar (kırmaz, kilidi açmaz).
   const door = enemyDoor(state, actor);
   if (door) return door;
+  // Görev V2-KILIT A (148+): yolu kesen kapı: iki taraf elle açar, kendi tarafındaki kolu çeker ya da kapıya saldırır.
+  const gate = kapiKolOn(state) ? blockingGateCommand(state, actor, canAct) : null;
+  if (gate) return gate;
   // Kuyruk 16 K16D: barut fıçısı (alanında ≥ 2 kahraman, hiç müttefik yok) ve hedef taşıyıcısını/çıkışı kesme.
   const keg = canAct && aiOn(state, 'aiKeg') ? enemyKeg(state, actor) : null;
   if (keg) return keg;
@@ -2435,8 +2447,12 @@ function decide(state: BattleState, actor: Combatant, end: Command): Command {
   const dalis = dalisAiCommand(state, actor, (c) => tryCmd(state, actor, c).ok);
   if (dalis) return dalis;
   // Görev GEM-IMZA-HAREKET (130+): taş ejderha imzası (Sigma/Gamma turun başında; Omega/Delta saldırı için iner, sonra kazar/yükselir).
+  // Görev OMEGA-YZ-150 (150+): yer altındaki Omega saldırmak için (ya da art arda yer altı sınırında) çıkamıyorsa (hücre dolu)
+  // yer altında en yakın çıkılabilir yere yürür; sınırdaysa bu tur imzayla yeniden kazmaz.
+  const up150 = omegaYzOn(state) ? omegaUp150(state, actor) : null;
+  if (up150) return up150;
   const gem = gemImzaAiCommand(state, actor, (c) => tryCmd(state, actor, c).ok);
-  if (gem) return gem;
+  if (gem && !(gem.type === 'monster_ability' && forcedUp150(state, actor))) return gem;
   const now = evaluatedNow(state, actor);
   // Kuyruk K73a (sürüm 62+): menzilli uçan parti üyesi yerdeki yakın dövüşçülerin erişiminin üstüne yükselir; menzilli
   // yürüyen sur tepesine tırmanır (uçan konar): saldırmadan önce, bitişikte düşman yokken, oradan da saldırabiliyorsa.
@@ -2674,6 +2690,134 @@ function enemyDoor(state: BattleState, actor: Combatant): Command | null {
   if (!door) return null;
   const cmd: Command = { type: 'object_use', actorId: actor.id, objectId: door.id, action: 'open' };
   return tryCmd(state, actor, cmd).ok ? cmd : null;
+}
+
+/**
+ * Görev V2-KILIT A (kural sürümü 148; `kapiKolSurum.ts`): yolu kesen kapı. Kapalı kapı (OBJECTS `door`: kapı, kale kapısı)
+ * yaratığın en yakın düşmana yürüme yolunu kesiyorsa (kapı açıkken maliyet en az `k148.farkFt` kısa ya da kapalıyken hiç yol
+ * yok) sırayla: (1) kilitli değilse elle açar (serbest etkileşim; bu tur bitişik bir yere yürüyebiliyorsa önce oraya); (2) kapıya bağlı kol (`gateLever`) kendi
+ * tarafındaysa (kapı kapalıyken yürünerek ulaşılıyor) bitişikse çeker, değilse ona yürür; (3) kol yoksa ya da erişilemiyorsa
+ * kapıya saldırır (silah ya da canavar saldırısı; nesnenin bağışık olduğu tür elenir, beklenen hasarı en yüksek), erişimde
+ * değilse saldırabileceği yere, o da yoksa kapıya yürür. İki taraf. Bu tur yürüyerek düşmana ulaşabilen ya da saldırabilen
+ * karışmaz. Kapıyı kapatmaz; büyüyle kırmaz.
+ */
+const K148 = (aiData as unknown as { k148: { farkFt: number; aramaFt: number; saldiriYeri: number } }).k148;
+
+const K150 = (aiData as unknown as { k150: { yerAltiTur: number; adayEnCok: number } }).k150;
+
+/** Görev OMEGA-YZ-150: turunu art arda `k150.yerAltiTur` kez yer altında bitirmiş (parti o turlarda vuramadı): bu tur yüzeyde kalır. */
+const forcedUp150 = (state: BattleState, actor: Combatant): boolean => omegaYzOn(state) && (actor.yerAltiTur ?? 0) >= K150.yerAltiTur;
+
+/**
+ * Görev OMEGA-YZ-150: yüzeye çıkar; çıkış engelliyse (gövdenin üstündeki hücre dolu) yer altında en ucuz yerden başlayarak
+ * çıkılabilir ilk yere yürür (çıkış sonraki adımda). Yoksa null.
+ */
+function surfaceOrWalk150(state: BattleState, actor: Combatant): Command | null {
+  const up: Command = { type: 'vertical_move', actorId: actor.id, toFt: 0 };
+  if (tryCmd(state, actor, up).ok) return up;
+  const left = speedHexes(actor, state) - actor.movementUsed;
+  if (left <= 0) return null;
+  const spots = reachable(state, actor).filter((sp) => sp.kind !== 'jump' && sp.cost <= left)
+    .sort((a, b) => a.cost - b.cost || a.to.row - b.to.row || a.to.col - b.to.col).slice(0, K150.adayEnCok);
+  for (const sp of spots) {
+    const go: Command = { type: 'move', actorId: actor.id, to: sp.to };
+    const r = tryCmd(state, actor, go);
+    if (!r.ok) continue;
+    const me = r.state.combatants[actor.id];
+    if (me && me.burrowed && tryCmd(r.state, me, up).ok) return go;
+  }
+  return null;
+}
+
+/** Görev OMEGA-YZ-150: yer altındaki Omega eylemi duruyorsa (ya da sınırdaysa) çıkar; çıkış engelliyse çıkılabilir yere yürür. */
+function omegaUp150(state: BattleState, actor: Combatant): Command | null {
+  if (!actor.burrowed || !actor.pos || gemSpec(state, actor)?.hat !== 'omega') return null;
+  if (actor.economy.action && !forcedUp150(state, actor)) return null;
+  return surfaceOrWalk150(state, actor);
+}
+const OBJECT_IMMUNE = new Set(['poison', 'psychic']);
+function blockingGateCommand(state: BattleState, actor: Combatant, canAct: boolean): Command | null {
+  const map = state.map;
+  if (!map || !actor.pos || actor.civilian || riderStays(state, actor)) return null;
+  const objs = map.objects ?? [];
+  const gates = objs.filter((o) => OBJECTS[o.kind]?.door && o.state !== 'open' && !o.carriedBy);
+  if (!gates.length) return null;
+  const foes = foesOf(state, actor).filter((f) => f.pos && f.hp > 0);
+  if (!foes.length) return null;
+  const me = actor.pos;
+  const size = { cols: map.tiles[0]?.length ?? 0, rows: map.tiles.length };
+  const limit = ftToHex(K148.aramaFt, state);
+  const toFoe = (st: BattleState): number => {
+    const costs = costsFrom(me, size, moveCostFn(st, actor), limit);
+    let best = Infinity;
+    for (const f of foes) for (const n of neighbors(f.pos as Offset, size)) best = Math.min(best, costs.get(hexKey(n)) ?? Infinity);
+    return best;
+  };
+  const budget = speedHexes(actor, state) - actor.movementUsed;
+  const closed = toFoe(state);
+  // Bu tur yürüyerek düşmana ulaşır ya da şimdi saldırabilir: normal akış.
+  if (closed <= budget) return null;
+  const attackNow = (c: Combatant, st: BattleState) => foes.some((f) => monsterCommands(c, f.id, true).some((cmd) => tryCmd(st, c, cmd).ok)
+    || c.weaponOptions.some((o) => tryCmd(st, c, { type: 'attack', actorId: c.id, targetId: f.id, option: o } as Command).ok));
+  if (canAct && attackNow(actor, state)) return null;
+  const fark = ftToHex(K148.farkFt, state);
+  const hasMove = budget > 0;
+  for (const g of [...gates].sort((a, b) => distance(me, a.at) - distance(me, b.at))) {
+    const open: BattleState = { ...state, map: { ...map, objects: objs.map((o) => (o.id === g.id ? { ...o, state: 'open' as const } : o)) } };
+    const without = toFoe(open);
+    if (!Number.isFinite(without) || (Number.isFinite(closed) && closed - without < fark)) continue;
+    // (1) Elle aç (kilitsiz; bitişik, serbest etkileşim).
+    const openCmd: Command = { type: 'object_use', actorId: actor.id, objectId: g.id, action: 'open' };
+    if (g.state !== 'locked' && tryCmd(state, actor, openCmd).ok) return openCmd;
+    // Bu tur kapıya bitişik bir yere yürüyebiliyorsa önce oraya (açmak saldırmaktan ucuz).
+    if (g.state !== 'locked' && hasMove) {
+      const near = reachable(state, actor).filter((sp) => sp.kind === 'move' && adjacentFt(nesneUzakligi(at(state, actor, sp.to), { ...actor, pos: sp.to }, g), state))
+        .sort((a, b) => a.cost - b.cost);
+      const go = firstMove(state, actor, near);
+      if (go) return go;
+    }
+    // (2) Kapıya bağlı kol kendi tarafındaysa.
+    const rule = ruleOf(state, 'gateLever');
+    const lever = rule && rule.gate === g.id ? objs.find((o) => o.id === rule.lever && o.kind === 'lever' && !o.carriedBy) : undefined;
+    if (lever) {
+      const fromLever = costsFrom(lever.at, size, moveCostFn(state, actor), limit);
+      if (Number.isFinite(fromLever.get(hexKey(me)) ?? Infinity)) {
+        const pull: Command = { type: 'object_use', actorId: actor.id, objectId: lever.id, action: 'pull' };
+        if (canAct && tryCmd(state, actor, pull).ok) return pull;
+        if (adjacentFt(nesneUzakligi(state, actor, lever), state) || !hasMove) return null;
+        const here = fromLever.get(hexKey(me)) ?? Infinity;
+        const spots = reachable(state, actor).filter((sp) => sp.kind === 'move' && (fromLever.get(hexKey(sp.to)) ?? Infinity) < here)
+          .sort((a, b) => (fromLever.get(hexKey(a.to)) ?? Infinity) - (fromLever.get(hexKey(b.to)) ?? Infinity) || a.cost - b.cost);
+        return firstMove(state, actor, spots);
+      }
+    }
+    // (3) Kapıya saldır (kale gece kapısı gibi saldırılamayan kapıda yok).
+    if (moduleSlots.gate?.attackProblem(state, g)) continue;
+    const options = [...actor.weaponOptions, ...actor.attacks.filter((a) => a.damageDice && !a.save && !a.area).map(monsterOption)]
+      .filter((o) => !OBJECT_IMMUNE.has(o.damageType ?? 'bludgeoning'))
+      .sort((a, b) => avg(b.damage) - avg(a.damage));
+    if (!options.length) continue;
+    const strike = (c: Combatant, st: BattleState): Command | null => {
+      for (const o of options) {
+        const cmd: Command = { type: 'attack_object', actorId: c.id, objectId: g.id, option: o };
+        if (tryCmd(st, c, cmd).ok) return cmd;
+      }
+      return null;
+    };
+    if (canAct) {
+      const hit = strike(actor, state);
+      if (hit) return hit;
+    }
+    if (!hasMove || (!canAct && adjacentFt(nesneUzakligi(state, actor, g), state))) return null;
+    const spots = reachable(state, actor).filter((sp) => sp.kind === 'move');
+    const fromGate = costsFrom(g.at, size, moveCostFn(open, actor), limit);
+    const gd = (h: Offset) => fromGate.get(hexKey(h)) ?? Infinity;
+    const attackSpots = canAct ? [...spots].sort((a, b) => a.cost - b.cost).slice(0, K148.saldiriYeri)
+      .filter((sp) => strike({ ...actor, pos: sp.to }, at(state, actor, sp.to)) !== null) : [];
+    const toward = spots.filter((sp) => gd(sp.to) < gd(me)).sort((a, b) => gd(a.to) - gd(b.to) || a.cost - b.cost);
+    return firstMove(state, actor, [...attackSpots, ...toward]);
+  }
+  return null;
 }
 
 /**
@@ -3033,10 +3177,12 @@ function rangedCommand(cmd: Command | null, state?: BattleState, actor?: Combata
   // Kuyruk K73b (sürüm 63+): canavar saldırısı (düşman tarafındaki uçan okçu): saldırının kendisi ya da Multiattack planının
   // bütün saldırıları menzilli; plansız Multiattack'ta hedef bitişik değilse.
   if (state && actor && k73bOn(state)) {
-    if (cmd.type === 'monster_attack') return !!actor.attacks[cmd.attackIndex]?.ranged;
+    // Görev UCUS-YZ-152 (152+): hat biçimli alan saldırısı (hat nefesi; veride `ranged: false`) da menzilli.
+    const uzak = (a: CombatantAttack | undefined): boolean => menzilliSaldiri(state, a);
+    if (cmd.type === 'monster_attack') return uzak(actor.attacks[cmd.attackIndex]);
     if (cmd.type === 'multiattack') {
       const steps = (cmd.plan ?? []).filter((x) => x.attack);
-      if (steps.length) return steps.every((x) => actor.attacks.find((a) => a.name === x.attack)?.ranged);
+      if (steps.length) return steps.every((x) => uzak(actor.attacks.find((a) => a.name === x.attack)));
       const t = state.combatants[cmd.targetId];
       return !!t?.pos && !!actor.pos && !adjacentFt(gap(state, actor, t), state);
     }
@@ -3236,9 +3382,14 @@ function burrowCommand65(state: BattleState, actor: Combatant, now: Command | nu
   const low = actor.hp <= actor.maxHp * (v66 ? K73F.kacisCan : K73E.kacisCan);
   const sensed = someoneSensesUnder(foes);
   const fleeing = v66 && low && !sensed;
+  const v150 = omegaYzOn(state);
   if (actor.burrowed) {
+    // Görev OMEGA-YZ-150: art arda yer altı sınırında yüzeye (engelliyse çıkılabilir yere yürüyerek).
+    if (v150 && forcedUp150(state, actor)) return surfaceOrWalk150(state, actor);
     if (fleeing) {
       // Turun başında (bu tur hareket yok) yer altındaysa çıkar ve dövüşür: kovalanırken sonsuz kaçış (zaman aşımı) yok.
+      // OMEGA-YZ-150: turu yer altında başladıysa (`yerAltiTur`) çıkış niyeti tur boyunca sürer; engelliyse çıkılabilir yere yürür.
+      if (v150 && (actor.movementUsed === 0 || (actor.yerAltiTur ?? 0) >= 1)) return surfaceOrWalk150(state, actor);
       if (actor.movementUsed === 0) { if (tryCmd(state, actor, surface).ok) { k73eStats.surface++; return surface; } return null; }
       // Bu tur kazdı ya da yer altında yürüdü: yalnız uzaklaşır (en uzak), uzaklaşamıyorsa yer altında kalır (yaklaşma ve
       // çıkış yok: aynı tur kaz-çık ya da kaç-yaklaş salınımı olmaz).
@@ -3249,16 +3400,22 @@ function burrowCommand65(state: BattleState, actor: Combatant, now: Command | nu
       if (go) k73eStats.digRetreat++;
       return go;
     }
-    if (adjacentFt(near(pos), state)) { if (tryCmd(state, actor, surface).ok) { k73eStats.surface++; return surface; } return null; }
+    if (adjacentFt(near(pos), state)) {
+      if (v150) return surfaceOrWalk150(state, actor);
+      if (tryCmd(state, actor, surface).ok) { k73eStats.surface++; return surface; } return null;
+    }
     const left = speedHexes(actor, state) - actor.movementUsed;
     const spots = reachable(state, actor).filter((sp) => sp.cost <= left - 1 && near(sp.to) < near(pos))
       .sort((a, b) => near(a.to) - near(b.to) || a.cost - b.cost);
     const go = firstMove(state, actor, spots);
     if (go) return go;
+    if (v150) return surfaceOrWalk150(state, actor);
     if (tryCmd(state, actor, surface).ok) { k73eStats.surface++; return surface; }
     return null;
   }
   if (altitudeOf(actor) !== 0 || !diggable(state, pos, actor)) return null;
+  // Görev OMEGA-YZ-150: art arda yer altı sınırına gelmiş yaratık bu tur yeniden kazmaz.
+  if (v150 && forcedUp150(state, actor)) return null;
   // GEM-IMZA-DOGRULA (140+): Omega yutacağı rakibi tutarken kazmaz (kazı yakalamayı bitirir).
   if (gemDogrulaOn(state) && omegaHolds(state, actor)) return null;
   const dig: Command = { type: 'vertical_move', actorId: actor.id, toFt: -BURROW_DEPTH_FT };

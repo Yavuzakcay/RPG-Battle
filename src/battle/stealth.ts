@@ -20,7 +20,7 @@ import { finishCheck } from './effectDice';
 import stealthJson from '../../data/stealth.json';
 import s2rules from '../../data/s2-kurallar.json';
 import { lightlyObscured } from './zones';
-import { getMap, izgaraOf, type HideCover } from '../map/maps';
+import { getMap, haritaSecimi, type HideCover } from '../map/maps';
 import { rollD20, rollTag, type Rng } from '../rules/dice';
 import type { Offset } from '../rules/hex';
 import { isIncapacitated } from '../rules/conditions';
@@ -49,7 +49,7 @@ interface HideRules { terrain: Record<string, number>; adjacentTo: Record<string
 
 /** Genel kurallar ve haritanınkiler birleşik (aynı harf haritada ezilir). */
 export function hideRulesOf(state: BattleState): HideRules {
-  const own = state.map ? getMap(state.map.id, { izgara: izgaraOf(state.map) }).hide : {};
+  const own = state.map ? getMap(state.map.id, haritaSecimi(state.map)).hide : {};
   return {
     terrain: { ...stealthJson.terrain, ...(own.terrain ?? {}) } as Record<string, number>,
     adjacentTo: { ...stealthJson.adjacentTo, ...(own.adjacentTo ?? {}) } as Record<string, number>,

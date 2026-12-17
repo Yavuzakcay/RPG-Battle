@@ -68,6 +68,7 @@ export function izgaraHatalari(v: IzgaraVeri, opts: { haritalar?: ReadonlySet<st
         if (i === 0) ekle('ilk görselde hiza olmaz (ızgara ona bağlı)');
         if (!nokta(o) || !nokta(k) || o.some((n: number) => n < 0.9 || n > 1.1) || k.some((n: number) => Math.abs(n) > 200)) ekle(`görsel ${i + 1}: hiza.olcek 0,9..1,1 ve hiza.kayma ±200 piksel olmalı`);
       }
+      if (g?.en !== undefined && (i !== 0 || !tamsayi(g.en, 512, 4096) || (Array.isArray(g.boyut) && g.en > g.boyut[0]))) ekle(`görsel ${i + 1}: en yalnız ilk görselde, 512..4096 ve görsel eninden büyük olmamalı`);
       if (typeof g?.dosya !== 'string' || !GORSEL.test(g.dosya)) ekle(`görsel ${i + 1}: dosya "<bolge>/<ad>.jpg|png|webp" olmalı`);
       if (!Array.isArray(g?.boyut) || g.boyut.length !== 2 || !g.boyut.every((n: unknown) => tamsayi(n, 1, 20000))) ekle(`görsel ${i + 1}: boyut [genişlik, yükseklik] olmalı`);
       else if (g.kademe !== undefined && !tamsayi(g.kademe, 1, 4)) ekle(`görsel ${i + 1}: kademe 1..4 olmalı`);

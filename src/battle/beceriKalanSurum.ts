@@ -5,7 +5,7 @@
  * 2) Wild Shape / Polymorph biçiminde yetkinsiz beceri listesi (`Combatant.nonProfSkills`, alt soy beceri eki) biçimle birlikte
  *    kurulur: Wild Shape'te kalır, biçimin stat bloğundaki beceri yetkin sayılır; Polymorph'ta boşalır (stat bloğu yerini alır);
  *    biçimden çıkınca eski liste geri gelir (`shape_changed.stats.nonProfSkills`).
- * 143 V2-HARITA-MEKANIK'e, 145 "Dar kenar"a ayrılı. 145 ve altı kayıt/replay aynen. Tek sabit.
+ * 143 boş, hiçbir savaşta kullanılmadı; 145 V2-HARITA-MEKANIK (v2'nin tamamı, Dar kenar dahil). 145 ve altı kayıt/replay aynen. Tek sabit.
  */
 import type { BattleState } from './types';
 

@@ -6,12 +6,15 @@
  * Taş ejderhanın `gem-tam3` katmanı imzada bugünkü hâliyle durduğundan klasörler ölçüm sırasıyla verilmeli (sonraki yazar).
  * `--gem` ezmeli iş yalnız ezme `gem-tam3.json` `s142`'deki (yoksa `s140`, `s138`) hâliyle aynıysa yazılır. `--destek` Normal'e de uygulandığından o işin Normal sonucu yazılmaz. Değer iki partinin ortalaması (`**NN%**`), tohum parti
  * satırından. `--yalniz <id,…>`: yalnız bu satırlar.
+ * V2-OLCUM-IMZA: kayda tur sınırına takılan tohum sayısı (`z`, iki partinin toplamı) ve kural sürümü (`--kural-surumu` yoksa
+ * güncel) yazılır; güncel imzayla yazılan ölçümün "bekliyor" kaydı silinir.
  */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import boss from '../../data/sim-boss.json';
 import gem3 from '../../data/gem-tam3.json';
 import { ayarImzasi, type BossSatir, type OlcumDosyasi, type Zorluk } from './bossDengeKilit';
+import { CURRENT_RULES } from '../battle/ruleVersion';
 
 declare const process: { argv: string[] };
 const args = process.argv.slice(2).filter((a) => a !== '--');
@@ -64,11 +67,15 @@ for (const l of readFileSync(isDosyasi, 'utf8').split('\n').map((x) => x.trim())
     const d: Zorluk = satir.includes('| Kolay |') ? 'kolay' : 'normal';
     if (d === 'normal' && parca.includes('--destek')) continue;
     const yuzde = Number((satir.match(/\*\*(\d+)%\*\*/) ?? [])[1]);
-    const tohum = Math.min(...metin.split('\n').filter((x) => x.includes(d === 'kolay' ? '| Kolay |' : '| Normal |') && /\(\d+\/\d+\)/.test(x))
-      .map((x) => Number((x.match(/\(\d+\/(\d+)\)/) ?? [])[1])));
+    const partiSatirlari = metin.split('\n').filter((x) => x.includes(d === 'kolay' ? '| Kolay |' : '| Normal |') && /\(\d+\/\d+\)/.test(x));
+    const tohum = Math.min(...partiSatirlari.map((x) => Number((x.match(/\(\d+\/(\d+)\)/) ?? [])[1])));
+    // V2-OLCUM-IMZA: tur sınırına takılan tohumlar (`bossRun.ts` ` zN`), partiler toplamı.
+    const z = partiSatirlari.reduce((t, x) => t + Number((x.match(/\) z(\d+) \|/) ?? [])[1] ?? 0), 0);
+    const kuralSurumu = Number(deger(parca, '--kural-surumu') ?? CURRENT_RULES);
     const imza = ayarImzasi(b, d);
     if (imza !== ayarImzasi(satir0, d)) { eski++; continue; }
-    f.satirlar[b.id] = { ...f.satirlar[b.id], [d]: { yuzde, tohum, imza, tarih } };
+    f.satirlar[b.id] = { ...f.satirlar[b.id], [d]: { yuzde, tohum, imza, tarih, z, kuralSurumu } };
+    if (f.bekliyor) delete f.bekliyor[`${b.id}.${d}`];
     n++;
   }
 }

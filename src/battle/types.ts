@@ -1017,6 +1017,8 @@ export interface Combatant {
   burrowFt?: number;
   /** Kuyruk K73c (sürüm 64+): yer altında (kazarak; `altitude_changed.burrow`, irtifa eksi). Hedeflenemez, saldıramaz. */
   burrowed?: true;
+  /** Görev OMEGA-YZ-150 (150+, yalnız yapay zekânın okuduğu sayaç): kendi turunu art arda yer altında bitirme sayısı (reducer `turn_ended`). */
+  yerAltiTur?: number;
   senses?: { blindsight?: number; truesight?: number; tremorsense?: number };
   /** Kuyruk 19: içinde bulunduğu auranın verdiği dirençler (Aura of Life; reducer `syncAuras`). */
   auraResist?: string[];
@@ -1308,6 +1310,10 @@ export interface Combatant {
   regenBlocked: boolean;
   /** 0 HP'ye düştü ama turu başında yenilenip ayağa kalkabilir. */
   regenPending: boolean;
+  /** Görev YENILENME-149 (149+ kurulan canavar): 0 HP'den kalkar mı (`data/yenilenme.json`); yoksa (148 ve altı) eski davranış: kalkar. */
+  regenSifir?: boolean;
+  /** Görev YENILENME-151 (151+ kurulan canavar): ateş/asit yenilenmeyi keser mi (aynı liste, `data/yenilenme.json`); yoksa (150 ve altı) keser. */
+  regenAtesAsit?: boolean;
   /** Karakterin yaşam durumu: ayakta, ölmekte (0 HP), stabil veya ölü. */
   life: 'alive' | 'dying' | 'stable' | 'dead';
   /** Görev A5: her turda ek bonus eylem sayısı (sınıf/alt sınıf özelliği `stat: extraBonusActions`). */
@@ -1472,6 +1478,11 @@ export interface MapState {
   mirrored: boolean;
   /** Görev V2-HARITA-MEKANIK (145+): haritanın v2 ızgarası (3 ft; `map/maps.ts` `haritaOf`). Yoksa v1: eski kayıt. */
   izgara?: 2;
+  /**
+   * LAV-GOLU-153: dondurulmuş eski v2 hâli olan haritada güncel hâlin sürümü (153+ savaş; `map/maps.ts` `haritaSecimi`, `haritaOf`).
+   * Yoksa v2 savaşı dondurulmuş eski hâli açar (152 ve altında başlamış savaş, eski kayıt).
+   */
+  haritaSurum?: number;
   /**
    * HAVA-H1 (sürümsüz, yalnız görsel): Game Master'ın seçtiği hava (`data/hava.json` kimliği). Yoksa "Yok": hava
    * çizilmez. Başlangıç olayının durumunda taşınır (kayıt sürümü değişmez). HAVA-H3 (kural sürümü 125): mekaniği bu alandan

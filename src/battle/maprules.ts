@@ -27,7 +27,7 @@ import { senseSees, sightSenseFt } from './sight';
 import { extrasTotal, rollExtras, type ExtraDie } from '../rules/attack';
 import { finishCheck, saveDice } from './effectDice';
 import { saveMode } from './durations';
-import { getMap, izgaraOf, type MapRuleData } from '../map/maps';
+import { getMap, haritaSecimi, type MapRuleData } from '../map/maps';
 import { mechanicsAt } from './spellVersion';
 import { spells } from '../data';
 import { terrainOf, type TerrainType } from '../map/terrain';
@@ -58,7 +58,7 @@ export const TRIGGERED = ['eruption', 'lavaRise', 'swell', 'avalanche', 'flashFl
 /** Varyantın kuralları; isteğe bağlı edilgen kurallar yalnızca açıldıysa. */
 export function activeRules(state: BattleState): MapRuleData[] {
   if (!state.map) return [];
-  const map = getMap(state.map.id, { izgara: izgaraOf(state.map) });
+  const map = getMap(state.map.id, haritaSecimi(state.map));
   const variant = map.variants.find((v) => v.id === state.map?.variantId) ?? map.variants[0];
   const options = state.map.options ?? [];
   const v = ruleVersion(state);

@@ -279,7 +279,8 @@
    "col-gemi-enkazi",
    "col-sutun-harabesi",
    "col-vaha",
-   "col-kanyon-nehri"
+   "col-kanyon-nehri",
+   "col-ejder-mezari"
   ],
   "ad": "Jackal",
   "crSayi": 0
@@ -1766,6 +1767,7 @@
    "col-sutun-harabesi",
    "col-vaha",
    "col-kanyon-nehri",
+   "col-ejder-mezari",
    "buzul-kamp",
    "buzul-kayalik",
    "buzul-acik",
@@ -1833,7 +1835,8 @@
    "col-gemi-enkazi",
    "col-sutun-harabesi",
    "col-vaha",
-   "col-kanyon-nehri"
+   "col-kanyon-nehri",
+   "col-ejder-mezari"
   ],
   "ad": "Gnoll Warrior",
   "crSayi": 0.5
@@ -3308,7 +3311,8 @@
    "derinlikler-mezar-labirenti",
    "derinlikler-mantar-magarasi",
    "orman-heykel-magarasi",
-   "yeralti-nehri"
+   "yeralti-nehri",
+   "col-ejder-mezari"
   ],
   "ad": "Minotaur Skeleton",
   "crSayi": 2

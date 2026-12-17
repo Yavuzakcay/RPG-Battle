@@ -19,7 +19,7 @@ import { phaseOf } from './phase';
 import { objectAt, onObject, withObject } from './objectData';
 import { bodyAt, covers, isMultiHex, isMultiHex53 } from './body';
 import { leashBlocks, leashOf } from './leash';
-import { getMap, izgaraOf } from '../map/maps';
+import { getMap, haritaSecimi } from '../map/maps';
 import { dikkatliCarpan, kenarAdimi, kenarDc, kenardaYurur, kenarDusmeP, kenarOlaylari, kenarVerisi, kenarYeri } from './darKenar';
 import { enterCost, terrainOf, type TerrainType } from '../map/terrain';
 import { isIncapacitated, speedZero } from '../rules/conditions';
@@ -209,7 +209,7 @@ export function executePlace(state: BattleState, actorId: string, at: Offset, ct
     if (why) return fail(why);
   }
   if (!ctx.isGm) {
-    const map = getMap(state.map.id, { mirrored: state.map.mirrored, variantId: state.map.variantId, izgara: izgaraOf(state.map) });
+    const map = getMap(state.map.id, { mirrored: state.map.mirrored, variantId: state.map.variantId, ...haritaSecimi(state.map) });
     const zone = actor.side === 'party' ? map.startZones.players : map.startZones.enemies;
     // KQ6-8 (sürüm 82): yüzücü canavar bölgeye bitişik su altıgenine de konabilir.
     const swimNear = !!actor.swimFt && yuzmeOn(state) && waterHexAt(state, at) && zone.some((h) => adjacentFt(distance(h, at), state));

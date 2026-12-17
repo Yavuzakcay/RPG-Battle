@@ -2,7 +2,7 @@
 import { describe, it, expect } from 'vitest';
 import { monsters } from './index';
 import { MONSTER_ENVS, TIERS, crNumber, envProblems, fitsMap, monsterEnv, tierOf, winterPick } from './monsterEnv';
-import { maps } from '../map/maps';
+import { maps, V2_FILES } from '../map/maps';
 
 
 describe('canavar ortamları', () => {
@@ -24,7 +24,8 @@ describe('canavar ortamları', () => {
     }
   });
   it('her ortam kimliği gerçek bir harita ya da "duz-zemin"; bilinmeyen kimlik hata verir', () => {
-    const ids = maps.map((m) => m.id);
+    // v1'i olmayan v2 haritalar (Ejder Mezarı) testlerin v1 kataloğunda yok: kimlikleri v2 dosyalarından.
+    const ids = [...new Set([...maps.map((m) => m.id), ...Object.values(V2_FILES).map((m) => m.id)])];
     expect(envProblems(MONSTER_ENVS, ids)).toEqual([]);
     const bad = [{ ...(MONSTER_ENVS[0] as (typeof MONSTER_ENVS)[number]), id: 'x', ortam: ['dag', 'buzul'] }];
     expect(envProblems(bad, ids)).toEqual(['x: bilinmeyen ortam "buzul"']);

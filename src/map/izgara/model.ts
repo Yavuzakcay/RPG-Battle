@@ -65,12 +65,21 @@ export interface Rampa {
 }
 /** `seviye` eksi olabilir (uçurum dibi). */
 export interface YukseklikBolgesi { ad: string; seviye: number; poligon: Poligon }
-export interface IzgaraGorseli { varyant: string; /** `assets-ham/harita-v2/` altına göreli. */ dosya: string; boyut: readonly [number, number]; /** Kapı gecidi kademesi (`kapiGecidi`, 1–4). */ kademe?: number; /** İlk görselle aynı kamera, az kaymış: ilk görselin pikseli × `olcek` + `kayma` = bu görselin pikseli (görsel ilk görselin çerçevesine yeniden örneklenir). */ hiza?: GorselHizasi }
+export interface IzgaraGorseli { varyant: string; /** `assets-ham/harita-v2/` altına göreli. */ dosya: string; boyut: readonly [number, number]; /** Kapı gecidi kademesi (`kapiGecidi`, 1–4). */ kademe?: number; /** İlk görselle aynı kamera, az kaymış: ilk görselin pikseli × `olcek` + `kayma` = bu görselin pikseli (görsel ilk görselin çerçevesine yeniden örneklenir). */ hiza?: GorselHizasi; /** LAV-GOLU-153: oyun görselinin eni (px; yoksa 2048, `scripts/lib/v2-gorsel.ts`). Yalnız ilk görselde. */ en?: number }
 export interface GorselHizasi { olcek: readonly [number, number]; kayma: readonly [number, number] }
 /**
  * Görselde yeri belli olan v1 koordinat alanı (köprü altıgenleri, çadır, ışık…): dönüştürücü eski yeri taşımaz, burayı yazar.
  * `yol`: kural/alan kalıbı (ör. `rules.#bridgeBreak.bridges.kopru1`). `poligon`: içindeki altıgenler; `noktalar`: sırayla tek altıgenler.
  */
+/** Yeni haritanın v1'den bağımsız alanları (RawMap'in koordinatsız parçası); varyant görseli v1 adıyla, derlemede `-v2` eklenir. */
+export interface YeniHarita {
+  name: string;
+  nameEn?: string;
+  environmentId: string;
+  gizli?: boolean;
+  hide?: unknown;
+  variants: ReadonlyArray<{ id: string; name: string; nameEn?: string; image: string; rules?: readonly unknown[]; effects?: readonly unknown[] }>;
+}
 export interface KoordinatYeri { yol: string; poligon?: Poligon; noktalar?: readonly Nokta[] }
 
 export interface IzgaraVeri {
@@ -99,6 +108,11 @@ export interface IzgaraVeri {
   rampa?: readonly Rampa[];
   yukseklik?: readonly YukseklikBolgesi[];
   cikis?: readonly CikisBolgesi[];
+  /**
+   * Görev EJDER-MEZARI: v1'i olmayan (`v1: null`) yeni haritanın kaynağı. Koordinat yok: başlangıç alanları `yerler`
+   * (`startZones.players.hexes`, `startZones.enemies.hexes`) poligonlarından, zemin ızgaradan (`derle.ts` `derleYeni`).
+   */
+  harita?: YeniHarita;
   not?: string;
 }
 

@@ -272,13 +272,17 @@ const withEnemyRider = (st: BattleState): BattleState => {
   };
 };
 
+/** Görev V2-KILIT (yalnız ölçüm): çok altıgen açık/kapalı zorlaması (`createMapBattle` `multiHex`; yoksa haritanın varsayılanı). */
+let simMultiHex: boolean | undefined;
+export function setMultiHex(v: boolean | undefined): void { simMultiHex = v; }
+
 export function setupBattle(s: Scenario, rng: Rng, level: number = DEFAULT_LEVEL): BattleState {
   const alarm = (st: BattleState): BattleState => (!st.groups?.length || alarmMode === 'normal' ? st
     : alarmMode === 'yok' ? { ...st, alarmEnabled: false } : { ...st, groups: st.groups.map((g) => ({ ...g, state: 'alarmed' as const })) });
   const yz = yzOf();
   const flag = (st: BattleState): BattleState => withPartyResist(alarm({ ...(surfaceReactions ? st : { ...st, yuzeyEtkilesimi: false }), ...(yz ? { yz } : {}) }));
   if (!s.map) return withEnemyRider(withPartySupport(flag(startBattle('sim', 'd-z-zemin', participants(s, level), rng).state)));
-  const session = createMapBattle(participants(s, level), { ...s.map, mirrored: false, ...(simHouseRules ? { houseRules: simHouseRules } : {}) }, rng);
+  const session = createMapBattle(participants(s, level), { ...s.map, mirrored: false, ...(simHouseRules ? { houseRules: simHouseRules } : {}), ...(simMultiHex !== undefined ? { multiHex: simMultiHex } : {}) }, rng);
   const gm = { playerId: 'gm', isGm: true };
   const state = session.state;
   const r = execute(flag(state), { type: 'start_battle' }, gm, rng);

@@ -26,7 +26,9 @@ import { statusBlock } from '../app/partyStatus';
 import { sheetFoeCr } from '../app/sheetFoe';
 import { regenWarning } from '../battle/encounterWarn';
 import { planDifficulty } from '../app/karsilasmaZorluk';
-import { createMapBattle, gargantuanTooBig, customMonster, customMonsterCr, customMonsterProblems, planParticipants, planProblems, type CustomMonsterInput, civilianHexProblem, civilianRule, dragonSetup, maxCivilians, type CivilianPlacement } from '../app/setup';
+import { gargantuanMinGrid, hexCountAt } from '../rules/footprint';
+import { multiHexDefault } from '../battle/create';
+import { createMapBattle, gargantuanNoRoom, gargantuanTooBig, customMonster, customMonsterCr, customMonsterProblems, planParticipants, planProblems, type CustomMonsterInput, civilianHexProblem, civilianRule, dragonSetup, maxCivilians, type CivilianPlacement } from '../app/setup';
 import { allHexes, hexCenter, hexPoints, worldOf } from '../ui/mapView';
 import type { Offset } from '../rules/hex';
 import { newId } from '../app/storage';
@@ -196,7 +198,10 @@ export function GmScreen(props: {
   const diceMode: DiceMode = room ? room.ayarlar.zarModu : diceModeLocal;
   // Kuyruk 43: çok altıgenli büyük yaratıklar (deneysel, varsayılan kapalı).
   const [multiHexLocal, setMultiHexLocal] = useState(false);
-  const multiHex = room ? room.ayarlar.gelismis.cokAltigen : multiHexLocal;
+  // GARGANTUAN-UCUS: motor 3 ft (v2) haritada çok altıgeni her zaman açar (kapalı değer motora gönderilmez: `multiHexDefault`);
+  // seçicinin Gargantuan uyarıları ve kutu bu gerçek durumu gösterir (kutu orada kilitli).
+  const multiHexForced = multiHexDefault(map?.hexFeet);
+  const multiHex = (room ? room.ayarlar.gelismis.cokAltigen : multiHexLocal) || multiHexForced;
   const setMultiHex = (v: boolean) => (room ? rm((o) => ({ ...o, ayarlar: { ...o.ayarlar, gelismis: { ...o.ayarlar.gelismis, cokAltigen: v } } })) : setMultiHexLocal(v));
   // HAVA-H1: hava (yalnız görsel; varsayılan Yok).
   const [weather, setWeather] = useState<string>(NO_WEATHER);
@@ -277,7 +282,13 @@ export function GmScreen(props: {
   // Kuyruk K69: çok altıgen açıkken Gargantuan yalnız orta/geniş haritada (5 ft'te en az 21×11, 3 ft'te 35×18); klasik haritada red.
   const smallMap = gargantuanTooBig(map?.size, [{ monster: { size: 'G' } }], true, map?.hexFeet);
   const gargSmall = gargantuanTooBig(map?.size, plan.enemies, multiHex, map?.hexFeet);
-  const problems = [...planProblems(plan), ...(gargSmall ? [t().gm.multiHex.gargantuanSmall] : [])];
+  // GARGANTUAN-UCUS: ret metni haritanın ölçeğinden (3 ft: 37 altıgen, en az 35×18); boyut yetse de açık alan yoksa uyarı.
+  const gargHex = hexCountAt('G', map?.hexFeet ?? 5), gargMin = gargantuanMinGrid({ hexFeet: map?.hexFeet });
+  const gargSmallText = t().gm.multiHex.gargantuanSmall(gargHex, gargMin.cols, gargMin.rows);
+  const noRoomMap = !smallMap && gargantuanNoRoom(map?.id, variant?.id, [{ monster: { size: 'G' } }], true);
+  const gargNoRoom = !gargSmall && gargantuanNoRoom(map?.id, variant?.id, plan.enemies, multiHex);
+  const gargNoRoomText = t().gm.multiHex.gargantuanNoRoom(gargHex);
+  const problems = [...planProblems(plan), ...(gargSmall ? [gargSmallText] : []), ...(gargNoRoom ? [gargNoRoomText] : [])];
   // Denge turu (madde 6): yenilenen düşman (Troll) varken partide ateş/asit kaynağı yoksa uyarı.
   const regenFoes = plan.enemies.some((e) => (e.monster.regeneration ?? 0) > 0) ? regenWarning(planParticipants(plan)) : [];
   // TEMIZLIK-DND C kararı: SRD 5.2.1 karşılaşma bütçesi (yalnız gösterim) ve tek boss ipucu.
@@ -294,7 +305,7 @@ export function GmScreen(props: {
   // ARAYUZ-SADE-3: canavar satırı (seçilenler ve kademe katları ortak).
   const monsterRow = (m: Monster) => (
           <div className="monster-row" key={m.id}>
-            <span><b>{m.name}</b>{winterPick(m.id, variant.id) && <span className="winter" title={G.winter}> ❄</span>}{multiHex && smallMap && m.size === 'G' && <span className="garg-small" title={G.multiHex.gargantuanSmall}> ⚠</span>} <small>CR {m.cr} · HP {m.hp} · AC {m.ac}{monsterEnv(m.id) ? ` · ${monsterEnv(m.id)?.tema}` : ''}</small></span>
+            <span><b>{m.name}</b>{winterPick(m.id, variant.id) && <span className="winter" title={G.winter}> ❄</span>}{multiHex && (smallMap || noRoomMap) && m.size === 'G' && <span className="garg-small" title={smallMap ? gargSmallText : gargNoRoomText}> ⚠</span>} <small>CR {m.cr} · HP {m.hp} · AC {m.ac}{monsterEnv(m.id) ? ` · ${monsterEnv(m.id)?.tema}` : ''}</small></span>
             {customs.some((x) => x.id === m.id) && (confirmDelete === m.id
               ? <span className="confirm">
                   <button className="danger" onClick={() => {
@@ -657,7 +668,7 @@ export function GmScreen(props: {
           <GoalsPanel value={goalDraft === undefined ? draftFromGoals(mapGoals) : goalDraft} mapGoals={mapGoals} objects={mapObjects} size={map?.size ?? { cols: 15, rows: 7 }} onChange={(d) => setGoalDraft(() => d)} />
           {room && <Fold title={t().setupUi.advanced} help={t().setupUi.advancedHelp} className="gm-advanced"><fieldset className="oda-lock" disabled={roomLocked}>
           <label className="multihex-toggle" title={G.multiHex.note}>
-            <input type="checkbox" checked={multiHex} onChange={(e: { target: { checked: boolean } }) => setMultiHex(e.target.checked)} /> {G.multiHex.label}
+            <input type="checkbox" checked={multiHex} disabled={multiHexForced} onChange={(e: { target: { checked: boolean } }) => setMultiHex(e.target.checked)} /> {G.multiHex.label}
           </label>
           <small className="mute multihex-note">{G.multiHex.note}</small>
           <MapRulesPanel key={`${map.id}/${variant.id}`} mapId={map.id} variantId={variant.id} toggles={ruleToggles} params={ruleParams}

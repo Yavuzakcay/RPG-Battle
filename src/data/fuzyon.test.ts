@@ -9,7 +9,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { combatantFromMonster } from '../battle';
 import { polymorphForms } from '../battle/polymorph';
 import type { Combatant } from '../battle/types';
-import { maps } from '../map/maps';
+import { maps, V2_FILES } from '../map/maps';
 import { setLang } from '../i18n';
 import { buildDex, loadDexExtras, type DexEntry } from '../dungeondex/catalog';
 import { crEtiketi, fuzyonUret, ilkOzellik, ortHiz, ortYukari, type FuzyonEbeveyn } from '../rules/fuzyon';
@@ -151,7 +151,7 @@ describe('KESIM-VE-EKLEME B: füzyon kayıtları', () => {
   });
 
   it('grup "Füzyon", ortam iki ebeveynin birleşimi ve geçerli harita kimlikleri; Game Master seçicisinde', () => {
-    const mapIds = new Set(maps.map((x) => x.id));
+    const mapIds = new Set([...maps.map((x) => x.id), ...Object.values(V2_FILES).map((x) => x.id)]);
     const sec = new Set(selectableKatalogMonsters().map((m) => m.id));
     for (const m of F.canavarlar) {
       const e = monsterEnv(m.id) as MonsterEnv;

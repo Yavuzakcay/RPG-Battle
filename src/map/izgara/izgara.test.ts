@@ -126,7 +126,7 @@ describe('pilot ızgaralar', () => {
 
   it('v1 karşılığı olanın boyutu ince ızgara kuralına uyar', () => {
     for (const v of IZGARALAR) {
-      if (!v.v1 || v.id === 'ada' || v.id === 'volkan') continue; // Bilerek büyük: Ada 35×20 (Titan finali), Lav Gölü 35×17 (adaya parti sığsın)
+      if (!v.v1 || v.id === 'ada' || v.id === 'volkan') continue; // Bilerek büyük: Ada 35×20 (Titan finali), Lav Gölü 62×31 (LAV-GOLU-153: Gargantuan krater ağzına sığsın)
       const raw = RAW_MAPS.find((m) => m.id === v.v1)!;
       const size = (raw as { size?: { cols: number; rows: number } }).size ?? { cols: 15, rows: 7 };
       expect({ sutun: v.izgara.sutun, satir: v.izgara.satir }, v.id).toEqual(inceBoyut(size, ayar.inceCarpan as [number, number]));
@@ -166,7 +166,7 @@ describe('pilot ızgaralar', () => {
     ['batak-kale', { toplam: 630, icerde: 630, engel: 116, yariEngel: 187, cikis: 4 }],
     ['batak-kamp', { toplam: 630, icerde: 630, engel: 29, yariEngel: 125, cikis: 4 }],
     ['col', { toplam: 300, icerde: 300, engel: 18, yariEngel: 41, cikis: 6 }],
-    ['col-ejder-mezari', { toplam: 630, icerde: 630, engel: 155, yariEngel: 18, cikis: 11 }],
+    ['col-ejder-mezari', { toplam: 665, icerde: 665, engel: 179, yariEngel: 24, cikis: 11 }],
     ['col-gemi-enkazi', { toplam: 630, icerde: 630, engel: 97, yariEngel: 49, yuksek: 13, cikis: 11 }],
     ['col-kanyon-nehri', { toplam: 630, icerde: 630, engel: 282, yariEngel: 28, cikis: 10 }],
     ['col-sutun-harabesi', { toplam: 630, icerde: 630, engel: 29, yariEngel: 78, cikis: 9 }],
@@ -185,7 +185,7 @@ describe('pilot ızgaralar', () => {
     ['isinlanma-salonu', { toplam: 630, icerde: 380, engel: 166, yariEngel: 11, cikis: 8 }],
     ['kanyon-koprusu', { toplam: 630, icerde: 331, engel: 109, yariEngel: 34, cikis: 14 }],
     ['lav-tapinagi', { toplam: 630, icerde: 452, engel: 113, yariEngel: 57, yuksek: 39, cikis: 8 }],
-    ['volkan', { toplam: 595, icerde: 595, engel: 427, yariEngel: 3, yuksek: 37, cikis: 0 }],
+    ['volkan', { toplam: 1922, icerde: 1922, engel: 1182, yariEngel: 104, yuksek: 267, cikis: 0 }],
     ['volkan-hazine', { toplam: 700, icerde: 443, engel: 187, yariEngel: 28, yuksek: 65, cikis: 13 }],
     ['volkanik-demirhane', { toplam: 1456, icerde: 982, engel: 305, yariEngel: 113, yuksek: 51, cikis: 7 }],
     ['ada', { toplam: 700, icerde: 700, engel: 130, yariEngel: 3, yuksek: 13, cikis: 0 }],
@@ -201,7 +201,7 @@ describe('bütün ızgaralar', () => {
   it('çıkıştan ulaşılamayan altıgen yalnız bilinen yerlerde (iç avlunun hendeği ve dış suru)', () => {
     const izin: Record<string, number> = { 'kale-ic-avlu': 57, 'kale-onu-gece': 1, 'kale-taht-salonu': 1,
       'derinlikler-kripta-donen-zemin': 153, // bölmeler yalnız portallarla bağlı
-      volkan: 190 }; // adalar arası lav, kayalardan atlanır
+      volkan: 740 }; // çıkışsız: yürünür her altıgen sayılır (LAV-GOLU-153; ana ada + 17 küçük ada, aralarında lav)
     for (const v of IZGARALAR) expect(izgaraModeli(v).kopukHexler().length, v.id).toBeLessThanOrEqual(izin[v.id] ?? 0);
   });
 
@@ -303,9 +303,12 @@ describe('Bataklık, Çöl, Derinlikler, Volkan ve Deniz ızgaraları', () => {
     }
   });
 
-  it('Lav Gölü: üç ada birbirine yürünmez', () => {
+  it('Lav Gölü (LAV-GOLU-153): ana ada ve küçük adalar lavla ayrık, krater ağzı Alev', () => {
     const m = izgaraModeli(al('volkan'));
-    expect(m.hepsi().filter((b) => b.icerde && !b.engel).length).toBeLessThan(200);
+    const yurunur = m.hepsi().filter((b) => b.icerde && !b.engel);
+    expect(yurunur.length).toBeGreaterThan(700);
+    expect(yurunur.length).toBeLessThan(800);
+    expect(yurunur.filter((b) => b.harf === 'f' && b.seviye === 2).length).toBeGreaterThanOrEqual(20);
     expect(m.kopukHexler().length).toBeGreaterThan(0);
   });
 

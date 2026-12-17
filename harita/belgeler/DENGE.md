@@ -2,6 +2,53 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: EJDER-MEZARI (2026-12-16, kural sürümü 148 değişmedi) — Çöl'ün Gargantuan Kadim satırları Ejder Mezarı'nda, düzeltme yapılmadı
+
+Kullanıcı kararı: ayar yok, öneri yok. Satırlar `col`'dan (v2 25×12, Gargantuan Huge'a kırpılıyordu) `col-ejder-mezari`'ya (v2 35×19, 3 ft, çok altıgen açık) bağlandı.
+Ölçüm: `npm run sim:boss -- 100 --boss <id> --partiler k18-fighter,k18-wizard --kol hazırlıklı --zorluk normal|kolay` (20. seviye, 100 tohum, iki partinin ortalaması).
+Önceki değerler `col`'da (Kadim Altın Kolay: Kale avlusu, değişmedi) alınmıştı.
+
+| Satır | Zorluk | Önce (`col`) | Şimdi (Ejder Mezarı) | Fighter / Wizard | Hedef |
+|---|---|---|---|---|---|
+| Kadim Mavi | Normal | %43 | **%84** | %82 / %86 | %30–50 |
+| Kadim Mavi | Kolay | %84 | **%100** | %100 / %99 | %70–85 |
+| Kadim Pirinç | Normal | %36 | **%95** | %94 / %96 (5 tur sınırı) | %30–50 |
+| Kadim Pirinç | Kolay | %85 | **%99** | %100 / %98 (2 tur sınırı) | %70–85 |
+| Kadim Altın | Normal | %38 | **%92** | %89 / %94 | %30–50 |
+| Kadim Altın | Kolay | %73 (Kale avlusu) | aynı, ölçülmedi | — | %70–85 |
+
+Beşi aralık dışı; `data/boss-denge-olcum.json` `istisna`'da "Kullanıcı kararı bekliyor". Normal aile sırası üç ailede bozuk
+(Yetişkin Mavi %60 ≤ Kadim %84, Yetişkin Pirinç %59 ≤ Kadim %95, Yetişkin Altın %55 ≤ Kadim %92); kilidin sıra denetiminin istisnası yok, test kırmızı.
+
+## Not: V2-KILIT-B (B2) (2026-12-16, kural sürümü 148 değişmedi) — Kadim Beyaz ve Gümüş Açık Buzul'da, çok altıgen açık/kapalı bilgi ölçümü, düzeltme yapılmadı
+
+Kullanıcı kararı: ayar yok, öneri yok; kural, ev kuralı ve `multiHex` varsayılanı değişmedi. Bütün ölçümler 100 tohum, 20. seviye, kol hazırlıklı.
+
+**Kilit ölçümü (resmî, Fighter ve Wizard partilerinin ortalaması):** `npm run sim:boss -- 100 --boss <id> --partiler k18-fighter,k18-wizard --kol hazırlıklı`.
+Tapınak'ta Gargantuan gövde yerleşemediği için satırlar Açık Buzul'a (`k29-buzul-acik`) taşındı; önceki değerler 2026-12-11'de Tapınak'ta alınmıştı.
+
+| Satır | Zorluk | Önce (Tapınak) | Şimdi (Açık Buzul) | Fighter / Wizard | Hedef |
+|---|---|---|---|---|---|
+| Kadim Beyaz | Normal | %36 | **%99** | %100 / %98 | %30–50 |
+| Kadim Beyaz | Kolay | %71 | **%100** | %100 / %100 | %70–85 |
+| Kadim Gümüş | Normal | %31 | **%92** | %92 / %92 (8 tur sınırı) | %30–50 |
+| Kadim Gümüş | Kolay | %76 | **%100** | %100 / %100 | %70–85 |
+
+Dördü de aralık dışı; `data/boss-denge-olcum.json` `istisna`'da "Kullanıcı kararı bekliyor". Normal aile sırası iki ailede bozuk
+(Yetişkin Beyaz %59 ≤ Kadim %99, Yetişkin Gümüş %57 ≤ Kadim %92); kilidin sıra denetiminin istisnası yok, test bu iki satırda kırmızı.
+
+**Çok altıgen açık/kapalı (yalnız bilgi, Fighter partisi, Normal):** `npm run sim:boss -- 100 --boss <id> --parti k18-fighter --kol hazırlıklı --zorluk normal --cok-altigen acik|kapali`.
+Açık sütun kullanıcının istediği değerler; Kongark dışındakiler birleştirilmemiş V2-KILIT-B dalında (kural sürümü 149, dar geçitte durma) ölçüldü,
+dal PR'a dönüşmedi. Kongark'ın açık ölçümü 148'de de tekrarlandı. Kapalı sütun 148 (bu dal).
+
+| Boss | Açık | Kapalı (148) | Hedef |
+|---|---|---|---|
+| Kongark (Sv.3) | %100 (149); %99 (148, 1 tur sınırı) | %92 | %45–65 |
+| Gammazar (Kadim) | %100 | %19 | %20–30 |
+| Alphazar (Kadim) | %100 | %76 | %20–30 |
+| Deltazar (Kadim) | %58 (2 tur sınırı) | %33 | %20–30 |
+| Sigmazar (Kadim) | %0 | %2 | %20–30 |
+
 ## Not: V2-HARITA-MEKANIK (2026-12-14, kural sürümü 145+) — v1 ve v2 ızgara yan yana, düzeltme yapılmadı
 
 Ölçüm: `npm run sim:v2 -- 30 <senaryo>` (5. seviye standart parti, iki taraf yapay zekâ, aynı tohumlar; v2 haritası olan 44 senaryo).

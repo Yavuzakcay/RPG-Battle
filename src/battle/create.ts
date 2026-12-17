@@ -1,5 +1,6 @@
 /** Karakter formundan ve canavar şablonundan savaşçı oluşturma, savaşı başlatma. */
 import { BECERI_SRD_VERSION } from './beceriSrdSurum';
+import { YENILENME_VERSION, YENILENME151_VERSION, sifirdanKalkar } from './yenilenmeSurum';
 import { hexV2On } from './hexV2Surum';
 import { izgaraSurumu } from './v2HaritaSurum';
 import ayakIzi from '../../data/ayak-izi.json';
@@ -783,6 +784,10 @@ export function combatantFromMonster(
     rechargeUsed: [],
     regenBlocked: false,
     regenPending: false,
+    // Görev YENILENME-149 (149+, SRD 5.2.1): 0 HP'den kalkma yalnız listedeki canavarda (Troll, Troll Limb).
+    ...(v >= YENILENME_VERSION && monster.regeneration ? { regenSifir: sifirdanKalkar(sablon ?? monster.id) } : {}),
+    // Görev YENILENME-151 (151+, SRD 5.2.1): ateş/asidin yenilenmeyi kesmesi de yalnız aynı listede (Troll ailesi).
+    ...(v >= YENILENME151_VERSION && monster.regeneration ? { regenAtesAsit: sifirdanKalkar(sablon ?? monster.id) } : {}),
     life: 'alive',
     deathSaves: { successes: 0, failures: 0 },
     weaponOptions: [],
@@ -951,6 +956,8 @@ export function buildMapState(m: ReturnType<typeof getMap>, variantId: string, t
   return {
     id: m.id, variantId, mirrored: m.mirrored, tiles,
     ...(m.izgara === 2 ? { izgara: 2 as const } : {}),
+    // LAV-GOLU-153: dondurulmuş eski hâli olan haritanın güncel hâli (153+ savaşında `getMap` bunu verir).
+    ...(m.haritaSurum !== undefined ? { haritaSurum: m.haritaSurum } : {}),
     ...(options && options.length > 0 ? { options: [...options] } : {}),
     // Görev K13B: sefer haritasının ev kuralları (Klasik haritada yok).
     ...(m.seferKurallari.length ? { seferKurallari: [...m.seferKurallari] } : {}),
@@ -989,7 +996,7 @@ export function startBattle(
     // Kuyruk 19 (-2): aynalama yalnızca kural sürümü < 16 savaşlarda (eski sim/test kurulumları); yeni savaş aynalanmaz.
     // Eski aynalı kayıtlar başlangıç olayındaki zeminle oynar, buraya gelmez.
     const mirrored = (opts.kuralSurumu ?? defaultRuleVersion()) < 16 && (opts.map.mirrored ?? false);
-    const m = getMap(opts.map.id, { mirrored, izgara: izgaraSurumu(opts.kuralSurumu ?? defaultRuleVersion()), ...(opts.map.variantId ? { variantId: opts.map.variantId } : {}) });
+    const m = getMap(opts.map.id, { mirrored, izgara: izgaraSurumu(opts.kuralSurumu ?? defaultRuleVersion()), surum: opts.kuralSurumu ?? defaultRuleVersion(), ...(opts.map.variantId ? { variantId: opts.map.variantId } : {}) });
     const variant = opts.map.variantId ? m.variants.find((v) => v.id === opts.map?.variantId) : m.variants[0];
     if (!variant) throw new Error(`Harita varyantı bulunamadı: "${opts.map.variantId ?? ''}"`);
     map = buildMapState(m, variant.id, opts.map.ruleToggles ?? defaultRuleToggles(), opts.map.ruleParams, opts.map.options, opts.kuralSurumu ?? defaultRuleVersion(), opts.flags ?? []);

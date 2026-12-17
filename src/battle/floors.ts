@@ -100,7 +100,7 @@ export function executeChangeFloor(state: BattleState, actor: Combatant, rng: Rn
   const link = floorLinkOf(state, actor) as FloorLink;
   const from = state.map?.id as string;
   const stored = state.floors?.[link.to];
-  const m = getMap(link.to, { izgara: izgaraSurumu(state.kuralSurumu ?? 1), ...(link.toVariant ? { variantId: link.toVariant } : {}) });
+  const m = getMap(link.to, { izgara: izgaraSurumu(state.kuralSurumu ?? 1), surum: state.kuralSurumu ?? 1, ...(link.toVariant ? { variantId: link.toVariant } : {}) });
   const variantId = link.toVariant ?? m.variants[0]?.id ?? '';
   const map = stored ?? buildMapState(m, variantId, state.map?.ruleToggles ?? {}, state.map?.ruleParams, undefined, state.kuralSurumu ?? 1, state.flags ?? []);
   const env = environmentFor(m, variantId);

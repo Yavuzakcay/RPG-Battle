@@ -55,7 +55,8 @@ export function damageEffects(
   const taken = applied;
   applied -= temp;
   let hpAfter = applyDamage(target.hp, applied);
-  const blockedNow = target.regeneration > 0 && applied > 0 && (type === 'acid' || type === 'fire');
+  // YENILENME-151 (151+ kurulan canavar, `regenAtesAsit`): ateş/asit yalnız Troll ailesinin yenilenmesini keser.
+  const blockedNow = target.regeneration > 0 && target.regenAtesAsit !== false && applied > 0 && (type === 'acid' || type === 'fire');
   if (blockedNow) effects.push({ kind: 'regen_blocked' });
 
   // Undead Fortitude: 0 HP'ye düşünce CON save (DC 5 + hasar); radiant ve kritik vuruş bunu atlar.
@@ -99,8 +100,9 @@ export function damageEffects(
     hpAfter = 1;
   }
 
-  // Yenilenme: 0 HP'de ama acid/fire ile engellenmediyse tur başında ayağa kalkabilir.
-  if (hpAfter === 0 && target.regeneration > 0 && !blockedNow && !target.regenBlocked && !target.effects?.some((e) => e.noRegen)) {
+  // Yenilenme: 0 HP'de ama acid/fire ile engellenmediyse tur başında ayağa kalkabilir. YENILENME-149 (149+ kurulan canavar,
+  // `regenSifir`): yalnız SRD'de 0 HP'den kalkan (Troll, Troll Limb); öteki yenilenen 0 HP'de ölür.
+  if (hpAfter === 0 && target.regeneration > 0 && target.regenSifir !== false && !blockedNow && !target.regenBlocked && !target.effects?.some((e) => e.noRegen)) {
     effects.push({ kind: 'regen_pending' });
   }
 

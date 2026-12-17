@@ -20,7 +20,8 @@ export const MAP_SIZES = { standard: { cols: 15, rows: 7 }, medium: { cols: 21, 
 /** Görev H2: standart (15×7) pencereden büyük harita (Game Master seçicisinde "Geniş haritalar"). */
 export const isWideMap = (m: { size: GridSize }): boolean => m.size.cols > GRID.cols || m.size.rows > GRID.rows;
 export const MIN_GRID: GridSize = { cols: 5, rows: 5 };
-export const MAX_GRID: GridSize = { cols: 52, rows: 28 };
+/** LAV-GOLU-153: 52×28 → 62×31 (Lav Gölü, Gargantuan kratere sığsın). */
+export const MAX_GRID: GridSize = { cols: 62, rows: 31 };
 
 /**
  * Harita kuralı: kimliği ve JSON'daki parametreleri (DC, hasar, tur sayısı...). Görev V2-HARITA B2: mesafeler ft olarak yazılır
@@ -176,6 +177,11 @@ export interface RawMap {
   sefer?: string;
   /** Görev V2-HARITA-MEKANIK: v2 ızgarasından derlenen harita (`harita/<bolge>/izgara/<kimlik>.harita.json`, `npm run v2-derle`). */
   izgara?: 2;
+  /**
+   * LAV-GOLU-153: dondurulmuş eski v2 hâli (`harita/<bolge>/izgara/<kimlik>.s<N>.harita.json`): kural sürümü `surumAlti`'nın altındaki
+   * savaşlar (ve kayıtları) bunu açar; güncel derleme aynı kimlikle ayrı dosyada. Elle düzenlenmez, yeniden derlenmez.
+   */
+  donmus?: { surumAlti: number };
   /** Dar kenar kuralı (sürüm 145+): düşülecek yere değen altıgende zemin payı ("sütun,satır" 0 tabanlı → yüzde) ve derinlik (ft). */
   kenar?: RawKenar;
   /** v2: harita dosyası dışında (Serüven, sefer, yerleşim, hapishane verisi) v1 altıgeniyle yazılmış listelerin karşılığı (`disAnahtar`; 1 tabanlı). */
@@ -255,6 +261,11 @@ export interface BattleMap {
   ramps?: Offset[];
   /** v2 ızgarasından derlenen harita (3 ft altıgen); v1 kaydında yok. */
   izgara?: 2;
+  /**
+   * LAV-GOLU-153: haritanın dondurulmuş eski v2 hâli varsa güncel hâlin sürümü (o sürümden itibaren açılır; savaş durumuna
+   * `map.haritaSurum` olarak yazılır, `haritaOf`). Dondurulmuş hâlde ve eski hâli olmayan haritada yok.
+   */
+  haritaSurum?: number;
   /** Dar kenar: zemin payı ve derinlik (yalnız v2 haritada). */
   kenar?: RawKenar;
 }
@@ -546,12 +557,27 @@ export const RAW_MAPS: readonly RawMap[] = Object.values(MAP_FILES).sort((a, b) 
  * Görev V2-HARITA-MEKANIK: v2 ızgarasından derlenmiş haritalar (3 ft altıgen; `npm run v2-derle` üretir, elle düzenlenmez).
  * Kimlik v1 ile aynı; v1 kaydı eski savaşlar (kural sürümü 144 ve altı) için durur. Kapatma: `data/v2-harita.json` `kapali`.
  */
-export const V2_FILES: Readonly<Record<string, RawMap>> = Object.fromEntries(
-  Object.entries(import.meta.glob<RawMap>('../../harita/*/izgara/*.harita.json', { eager: true, import: 'default' }))
-    .filter(([, m]) => !(v2Ayar.kapali as string[]).includes(m.id)).map(([p, m]) => [p.replace(/^(\.\.\/)+/, ''), m]),
-);
+const V2_GLOB = Object.entries(import.meta.glob<RawMap>('../../harita/*/izgara/*.harita.json', { eager: true, import: 'default' }))
+  .filter(([, m]) => !(v2Ayar.kapali as string[]).includes(m.id)).map(([p, m]) => [p.replace(/^(\.\.\/)+/, ''), m] as const);
+export const V2_FILES: Readonly<Record<string, RawMap>> = Object.fromEntries(V2_GLOB.filter(([, m]) => !m.donmus));
+/**
+ * LAV-GOLU-153: dondurulmuş eski v2 hâller (kimlik → `surumAlti` sırasıyla). Kural sürümü `surumAlti`'nın altındaki savaş ilk
+ * uyanını açar; yeni savaş güncel derlemeyi (`V2_MAPS`) açar ve durumuna `map.haritaSurum` yazılır.
+ */
+export const V2_DONMUS_FILES: Readonly<Record<string, RawMap>> = Object.fromEntries(V2_GLOB.filter(([, m]) => !!m.donmus));
+const V2_DONMUS = new Map<string, Array<{ surumAlti: number; raw: RawMap; map: BattleMap }>>();
+for (const m of Object.values(V2_DONMUS_FILES)) {
+  const l = V2_DONMUS.get(m.id) ?? [];
+  l.push({ surumAlti: m.donmus!.surumAlti, raw: m, map: loadMap(m) });
+  V2_DONMUS.set(m.id, l.sort((a, b) => a.surumAlti - b.surumAlti));
+}
+/** Kural sürümüne uyan dondurulmuş hâl (yoksa undefined: güncel derleme). `surum` verilmezse güncel. */
+const donmusOf = (id: string, surum: number | undefined) => (surum === undefined ? undefined : V2_DONMUS.get(id)?.find((d) => surum < d.surumAlti));
 const V2_RAW = new Map(Object.values(V2_FILES).map((m) => [m.id, m]));
-const V2_MAPS = new Map([...V2_RAW].map(([id, m]) => [id, loadMap(m)]));
+const V2_MAPS = new Map([...V2_RAW].map(([id, m]) => {
+  const surum = V2_DONMUS.get(id)?.at(-1)?.surumAlti;
+  return [id, surum === undefined ? loadMap(m) : { ...loadMap(m), haritaSurum: surum }];
+}));
 
 /** v1 kataloğu (5 ft; eski kayıtlar, eski kural sürümü). */
 export const v1Maps: readonly BattleMap[] = RAW_MAPS.map((m) => loadMap(m));
@@ -597,10 +623,17 @@ export function resolveMapChoice(id: string, variantId?: string): { id: string; 
 export type Izgara = 1 | 2;
 /** Savaş durumundaki haritanın ızgarası (`map.izgara`; yoksa v1: eski kayıt). */
 export const izgaraOf = (map: { izgara?: 2 } | undefined): Izgara => (map?.izgara === 2 ? 2 : 1);
+/**
+ * LAV-GOLU-153: savaş durumundaki haritanın `getMap` seçimi (ızgara ve harita sürümü). v2 savaşında `map.haritaSurum` yoksa (152 ve
+ * altında başlamış savaş ya da kayıt) dondurulmuş eski hâl açılır; eski hâli olmayan haritada fark yok.
+ */
+export const haritaSecimi = (map: { izgara?: 2; haritaSurum?: number } | undefined): { izgara: Izgara; surum?: number } =>
+  (map?.izgara === 2 ? { izgara: 2, surum: map.haritaSurum ?? 0 } : { izgara: izgaraOf(map) });
 /** Savaşın haritası: durumun ızgarasındaki kayıt; haritasız savaşta ya da bilinmeyen kimlikte undefined. */
-export function haritaOf(map: { id: string; izgara?: 2 } | undefined): BattleMap | undefined {
+export function haritaOf(map: { id: string; izgara?: 2; haritaSurum?: number } | undefined): BattleMap | undefined {
   if (!map) return undefined;
-  return (map.izgara === 2 ? V2_MAPS.get(map.id) : undefined) ?? v1Maps.find((m) => m.id === map.id) ?? maps.find((m) => m.id === map.id);
+  return (map.izgara === 2 ? donmusOf(map.id, map.haritaSurum ?? 0)?.map ?? V2_MAPS.get(map.id) : undefined)
+    ?? v1Maps.find((m) => m.id === map.id) ?? maps.find((m) => m.id === map.id);
 }
 
 /** Dış koordinat listesinin anahtarı (1 tabanlı "sütun,satır" sırası). */
@@ -616,14 +649,21 @@ export function disHedef<T>(id: string, hedef: T, izgara: Izgara = varsayilan): 
   return Object.fromEntries(Object.entries(hedef).map(([k, v]) => [k, k === 'hexes' && Array.isArray(v) ? disHexler(id, v as Array<[number, number]>, izgara) : disHedef(id, v, izgara)])) as T;
 }
 
-export function getMap(id: string, opts: { mirrored?: boolean; variantId?: string; izgara?: Izgara } = {}): BattleMap {
+/**
+ * `surum` (LAV-GOLU-153): savaşın kural sürümü ya da `haritaSecimi`'nin sürümü; dondurulmuş eski v2 hâli olan haritada sürüm
+ * `surumAlti`'nın altındaysa o açılır. Verilmezse güncel (seçici, kurulum ekranı).
+ */
+export function getMap(id: string, opts: { mirrored?: boolean; variantId?: string; izgara?: Izgara; surum?: number } = {}): BattleMap {
   id = MAP_ALIASES[id] ?? id;
-  const v2 = (opts.izgara ?? varsayilan) === 1 ? undefined : V2_MAPS.get(id);
-  const found = v2 ?? v1Maps.find((m) => m.id === id) ?? maps.find((m) => m.id === id);
+  const don = (opts.izgara ?? varsayilan) === 1 ? undefined : donmusOf(id, opts.surum);
+  const v2 = (opts.izgara ?? varsayilan) === 1 ? undefined : don?.map ?? V2_MAPS.get(id);
+  // Görev EJDER-MEZARI: v1'i olmayan yeni harita v1 ızgarasında da (eski kural sürümü, testler) tek kaydıyla, v2 hâliyle açılır.
+  const found = v2 ?? v1Maps.find((m) => m.id === id) ?? maps.find((m) => m.id === id) ?? V2_MAPS.get(id);
   if (!found) throw new Error(`Harita bulunamadı: "${id}"`);
-  const raw = (v2 ? V2_RAW.get(id) : RAW_MAPS.find((m) => m.id === id) ?? V2_RAW.get(id)) as RawMap;
+  const raw = (v2 ? don?.raw ?? V2_RAW.get(id) : RAW_MAPS.find((m) => m.id === id) ?? V2_RAW.get(id)) as RawMap;
   const wanted = variantOf(id, opts.variantId);
-  const layout = wanted && wanted !== found.variantId ? build(raw, wanted, false) : found;
+  const built = wanted && wanted !== found.variantId ? build(raw, wanted, false) : found;
+  const layout = found.haritaSurum !== undefined && built.haritaSurum === undefined ? { ...built, haritaSurum: found.haritaSurum } : built;
   return opts.mirrored ? mirrorMap(layout) : layout;
 }
 
