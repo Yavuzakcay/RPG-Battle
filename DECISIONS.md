@@ -2,6 +2,15 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## V2-HAM-GORSEL: v2 ham görseli uzantısız ve ölçekli (2026-12-17; kural ve kayıt sürümü aynı, yalnız betik)
+
+- **Kullanıcı onayı (PR #113 planı, "derleme betiği değişikliği de uygun"):** ızgara dosyasındaki görsel adı (`gorseller[].dosya`)
+  uzantısız yazılabilir (`orman/orman-aciklik`): `v2-derle`, `v2-izgara`, `v2-koordinat` sırayla `.jpg/.jpeg/.png/.webp` dener
+  (`scripts/lib/v2-ham.ts` `hamDosya`). Uzantılı adlar aynen çalışır.
+- Ham görsel ızgaradaki `boyut`la aynı oranda (en çok %0,5 fark) ama başka boyuttaysa köşeler ve kırpma ölçeklenir (`hamOlcek`); oran
+  farklıysa eskisi gibi hata. `hiza`'lı (gece karesi gündüze hizalanan) görselde ölçek yok. Doğrulayıcı (`dogrula.ts`) uzantısız adı kabul
+  eder. Test `scripts/lib/v2-ham.test.ts`.
+
 ## KADIM-ACIKLIK: Kadim Yeşil'in kendi haritası Kadim Açıklık (2026-12-17; kural ve kayıt sürümü aynı)
 
 - Plan `harita/belgeler/ORMAN-ACIKLIK-PLAN.md` (PR #113, 41×21; 58×25 önerisi geçersiz). Yeni v2 harita `orman-aciklik` "Kadim

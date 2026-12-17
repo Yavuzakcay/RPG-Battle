@@ -9,7 +9,8 @@ import type { GorselHizasi, IzgaraVeri } from './model';
 const KIMLIK = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 /** Nesne kimliği v1 haritasındaki gibi (ör. `heykelGozu`). */
 const NESNE = /^[a-z0-9]+(-?[A-Za-z0-9]+)*$/;
-const GORSEL = /^[a-z0-9-]+\/[A-Za-z0-9._-]+\.(jpe?g|png|webp)$/;
+/** ORMAN-ACIKLIK: uzantı isteğe bağlı (yoksa derleme `.jpg`, `.jpeg`, `.png`, `.webp` arar; `scripts/lib/v2-gorsel.ts` `hamDosya`). */
+const GORSEL = /^[a-z0-9-]+\/[A-Za-z0-9_-]+(\.(jpe?g|png|webp))?$/;
 
 const tamsayi = (v: unknown, min: number, max: number): boolean => Number.isInteger(v) && (v as number) >= min && (v as number) <= max;
 const nokta = (p: unknown): boolean => Array.isArray(p) && p.length === 2 && p.every((x) => typeof x === 'number' && Number.isFinite(x));
@@ -69,7 +70,7 @@ export function izgaraHatalari(v: IzgaraVeri, opts: { haritalar?: ReadonlySet<st
         if (!nokta(o) || !nokta(k) || o.some((n: number) => n < 0.9 || n > 1.1) || k.some((n: number) => Math.abs(n) > 200)) ekle(`görsel ${i + 1}: hiza.olcek 0,9..1,1 ve hiza.kayma ±200 piksel olmalı`);
       }
       if (g?.en !== undefined && (i !== 0 || !tamsayi(g.en, 512, 4096) || (Array.isArray(g.boyut) && g.en > g.boyut[0]))) ekle(`görsel ${i + 1}: en yalnız ilk görselde, 512..4096 ve görsel eninden büyük olmamalı`);
-      if (typeof g?.dosya !== 'string' || !GORSEL.test(g.dosya)) ekle(`görsel ${i + 1}: dosya "<bolge>/<ad>.jpg|png|webp" olmalı`);
+      if (typeof g?.dosya !== 'string' || !GORSEL.test(g.dosya)) ekle(`görsel ${i + 1}: dosya "<bolge>/<ad>" ya da "<bolge>/<ad>.jpg|png|webp" olmalı`);
       if (!Array.isArray(g?.boyut) || g.boyut.length !== 2 || !g.boyut.every((n: unknown) => tamsayi(n, 1, 20000))) ekle(`görsel ${i + 1}: boyut [genişlik, yükseklik] olmalı`);
       else if (g.kademe !== undefined && !tamsayi(g.kademe, 1, 4)) ekle(`görsel ${i + 1}: kademe 1..4 olmalı`);
       else if (!boyut) boyut = g.boyut;
