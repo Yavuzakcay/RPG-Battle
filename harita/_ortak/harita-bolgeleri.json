@@ -40,7 +40,7 @@
     {
       "id": "orman",
       "ad": "Orman",
-      "aciklama": "Dere Kenarı (klasik orman: gündüz, gece), geniş Orman yolu, Kuyruk 23 Orman paketi: Heykel Gölü, Oduncu Kampı (31×17), Ork Kampı, Kemik Açıklığı (21×11; gündüz ve gece) ve Kuyruk 24 Heykel Mağarası (21×11, yeraltı, karanlık)."
+      "aciklama": "Dere Kenarı (klasik orman: gündüz, gece), geniş Orman yolu, Kuyruk 23 Orman paketi: Heykel Gölü, Oduncu Kampı (31×17), Ork Kampı, Kemik Açıklığı (21×11; gündüz ve gece) ve Kuyruk 24 Heykel Mağarası (21×11, yeraltı, karanlık). KADIM-ACIKLIK: Kadim Açıklık (orman-aciklik, yalnız v2 41×21; gündüz ve gece; Kadim Yeşil ejderhanın haritası)."
     },
     {
       "id": "sehir",
@@ -60,7 +60,7 @@
     {
       "id": "derinlikler",
       "ad": "Derinlikler",
-      "aciklama": "Kuyruk 21: Derinlikler yeraltı seferi (dallanan): Mağara Karakolu, Mezar Labirenti, Mantar Mağarası, Lav Salonu; zemin `npm run harita-zemin` + duzeltme/. Planlananlar henüz kaydı olmayan adlar.",
+      "aciklama": "Kuyruk 21: Derinlikler yeraltı seferi (dallanan): Mağara Karakolu, Mezar Labirenti, Mantar Mağarası, Lav Salonu; zemin `npm run harita-zemin` + duzeltme/. Planlananlar henüz kaydı olmayan adlar. BUYUK-MAGARA: Büyük Mağara (`derinlikler-buyuk-magara`, yalnız v2, 41×21, karanlık, tavan 60 ft; Purple Worm'lü 15. seviye listesi).",
       "planlanan": [
         "derinlikler-hazine-odasi",
         "derinlikler-tuzakli-salon"

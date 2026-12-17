@@ -1,11 +1,14 @@
 """
-Görev ALTSINIF-GOVDE-IKON: alt sınıf gövde (zırh/cüppe) ikonlarının L6/L7 kesimi.
+Görev ALTSINIF-GOVDE-IKON: alt sınıf gövde (zırh/cüppe) ikonlarının L6/L7 kesimi; Görev GOVDE-IKON-GENEL: sınıfın genel
+gövde ikonları L1–L7 (sayfada `genel: true`, düzen `genel`: üst satır L1–L4, alt satır L5–L7; ham sayfa `--kaynak`'ın üst
+klasöründe `govde-<sınıf>.jpg`). L1–L7 karakter seviyesi değil, gövde eşyasının evresi.
 
 Kaynak: ham sayfalar `assets-ham/esya/alt-sinif-zirh/` (depo dışı; --kaynak ile başka klasör). Düz zemin (yeşil, Wizard Harita
 sayfasında pembe) köşelerden ölçülür. Sayfa düzeni ve sahiplik `data/silah-govde-ikon-esleme.json` `govde.sayfalar`'da (elle);
 ödünç ikonlar `govde.odunc`. Çıktı:
   public/esya/govde/govde-<sınıf>-<altsınıf>-l6|l7.webp (256 px, şeffaf) + public/esya/govde/kucuk/ (96 px)
-  data/govde-ikon.json (üretilir: sınıf → alt sınıf → {l6, l7}; oyun bunu okur)
+  public/esya/govde/govde-<sınıf>-l1..l7.webp (genel; aynı klasör ve küçük kopya)
+  data/govde-ikon.json (üretilir: `ikonlar` sınıf → alt sınıf → {l6, l7}; `genel` sınıf → {l1..l7}; oyun bunu okur)
   harita/belgeler/ALTSINIF-GOVDE-IKON.md (rapor: sayılar, yeşil kalıntı ölçümü, eşlenmeyen kimlikler)
 Kesim: zemin uzaklığından yumuşak alfa (t0..t1), kenarda zemin rengi geri çıkarılır (decontam) + kenar bandında renk taşması
 bastırılır (despill; sayfada `despill: "tum"` bütün ikonda), bileşenler küçültülmüş maskede kapamayla birleşir (sayfa `kapama`),
@@ -32,6 +35,7 @@ VARSAYILAN_KAYNAK = os.path.normpath(os.path.join(ROOT, '..', 'RPG-Battle', 'ass
 
 BUYUK, KUCUK, PAY = 256, 96, 4
 OLCEK = 4  # bileşen bulma küçültmesi
+GENEL = ''  # genel sayfanın sahibi (alt sınıf yok)
 
 
 def zemin_rengi(a):
@@ -221,6 +225,12 @@ def secimler(sayfa, satir):
             hata.append(f"dikey2 düzen 2 ikon bekler, {len(tum)} bulundu")
         if len(tum) >= 2:
             out += [(og[0], 'l6', tum[0]), (og[0], 'l7', tum[-1])]
+    elif d == 'genel':
+        if [len(x) for x in satir] != [4, 3]:
+            hata.append(f"genel düzen satırları [4, 3] bekler, {[len(x) for x in satir]} bulundu")
+        if len(satir) >= 2:
+            for k, ik in enumerate(satir[0][:4] + satir[1][:3]):
+                out.append((GENEL, f"l{k + 1}", ik))
     elif d == 'alt-orta-sag':
         if len(satir) < 2 or len(satir[-1]) != 3:
             hata.append(f"alt satırda 3 ikon bekleniyordu: satırlar {[len(r) for r in satir]}")
@@ -359,7 +369,7 @@ def main():
         ad = s['dosya']
         if yalniz and ad.replace('.jpg', '') not in yalniz and ad not in yalniz:
             continue
-        yol = os.path.join(arg.kaynak, ad)
+        yol = os.path.join(os.path.dirname(os.path.normpath(arg.kaynak)) if s.get('genel') else arg.kaynak, ad)
         if not os.path.exists(yol):
             hatalar.append(f"{ad}: dosya yok")
             continue
@@ -368,7 +378,9 @@ def main():
         t0, t1 = s.get('t0', 50), s.get('t1', 130)
         alfa = alfa_hesapla(a, bg, t0, t1)
         ikonlar = bilesenler(alfa, s.get('kapama', 2), s.get('ayri', 60), s.get('birlestir', 0))
-        satir = ayir(satirlara(ikonlar))
+        satir = satirlara(ikonlar)
+        if s['duzen'] != 'genel':  # genel sayfada alt satır (3) üst satırın 4 sütununa bölünmez
+            satir = ayir(satir)
         sec, h = secimler(s, satir)
         for x in h:
             hatalar.append(f"{ad}: {x}")
@@ -384,7 +396,7 @@ def main():
             for (sn, al, hs) in adlar:
                 if al.startswith('_'):
                     continue  # bağlanmayan sütun (yalnız ölçülür)
-                dosya = f"govde-{sn}-{al}-{hs}.webp"
+                dosya = f"govde-{sn}-{hs}.webp" if al == GENEL else f"govde-{sn}-{al}-{hs}.webp"
                 if not arg.kuru:
                     buyuk.save(os.path.join(OUT, dosya), 'WEBP', quality=90, alpha_quality=100, method=4)
                     kucuk.save(os.path.join(OUTK, dosya), 'WEBP', quality=90, alpha_quality=100, method=4)
@@ -397,21 +409,26 @@ def main():
         print(f"{ad}: satırlar {[len(r) for r in satir]}, seçilen {len(sec)}")
     # üretilen veri (yalnız tam çalıştırmada bütünüyle yazılır)
     if not arg.kuru and not yalniz:
-        ikon, ek = {}, {}
+        ikon, ek, genel = {}, {}, {}
         for (sn, al), v in sorted(yazilan.items()):
+            if al == GENEL:
+                genel[sn] = {f"l{n}": v.get(f"l{n}") for n in range(1, 8)}
+                continue
             (ek if (sn, al) in ekler else ikon).setdefault(sn, {})[al] = {'l6': v.get('l6'), 'l7': v.get('l7')}
         cikti = {
-            'note': 'ÜRETİLİR: python -X utf8 scripts/altsinif-govde-ikon.py (elle düzenlenmez). Görev ALTSINIF-GOVDE-IKON: alt sınıf gövde (zırh/cüppe) ikonlarının L6/L7 dosyaları; kaynak ve düzen data/silah-govde-ikon-esleme.json `govde`. Burada olmayan alt sınıf L6/L7 için sınıfın genel gövde ikonunu kullanır (L1–L7 genel ikonlar henüz kesilmedi).',
+            'note': 'ÜRETİLİR: python -X utf8 scripts/altsinif-govde-ikon.py (elle düzenlenmez). Görev ALTSINIF-GOVDE-IKON: alt sınıf gövde (zırh/cüppe) ikonlarının L6/L7 dosyaları; kaynak ve düzen data/silah-govde-ikon-esleme.json `govde`. L1–L7 karakter seviyesi değil, gövde eşyasının evresi. `ikonlar` içinde olmayan alt sınıf L6/L7 için `genel` içindeki sınıf ikonunu kullanır (Görev GOVDE-IKON-GENEL).',
             'ikonlar': ikon,
+            'genel': genel,
             'ekler': ek,
         }
         with open(URETILEN, 'w', encoding='utf8') as f:
             json.dump(cikti, f, ensure_ascii=False, indent=1)
             f.write('\n')
-        rapor(es, {k: v for k, v in yazilan.items() if k not in ekler}, olcum, hatalar)
+        rapor(es, {k: v for k, v in yazilan.items() if k not in ekler and k[1] != GENEL}, olcum, hatalar,
+              sorted(sn for (sn, al) in yazilan if al == GENEL))
     if arg.kontrol:
         kontrol_gorseli(kontrol, arg.kontrol)
-    print(f"{len(olcum)} ikon, {len(yazilan)} alt sınıf; hata {len(hatalar)}")
+    print(f"{len(olcum)} ikon, {sum(1 for k in yazilan if k[1] != GENEL)} alt sınıf, {sum(1 for k in yazilan if k[1] == GENEL)} genel sınıf; hata {len(hatalar)}")
     for x in hatalar:
         print('  HATA', x)
     kotu = [o for o in olcum if o['kenar'] > 40 or o['ic'] > 30]
@@ -420,10 +437,11 @@ def main():
     return 1 if hatalar else 0
 
 
-def rapor(es, yazilan, olcum, hatalar):
-    sat = ['# Alt sınıf gövde ikonları (L6/L7)', '',
-           'Üretilir: `python -X utf8 scripts/altsinif-govde-ikon.py` (Görev ALTSINIF-GOVDE-IKON). Kaynak düzeni `data/silah-govde-ikon-esleme.json` `govde`, çıktı `public/esya/govde/` (+ `kucuk/`), oyun verisi `data/govde-ikon.json`.', '',
+def rapor(es, yazilan, olcum, hatalar, genel):
+    sat = ['# Gövde ikonları (genel L1–L7, alt sınıf L6/L7)', '',
+           'Üretilir: `python -X utf8 scripts/altsinif-govde-ikon.py` (Görev ALTSINIF-GOVDE-IKON, GOVDE-IKON-GENEL). Kaynak düzeni `data/silah-govde-ikon-esleme.json` `govde`, çıktı `public/esya/govde/` (+ `kucuk/`), oyun verisi `data/govde-ikon.json`. L1–L7 gövde eşyasının evresi (karakter seviyesi değil).', '',
            f"- Kesilen dosya: {len(olcum)} (256 px) + {len(olcum)} (96 px)",
+           f"- Genel ikonlu sınıf: {len(genel)} × 7 (L1–L7; {', '.join(genel)})",
            f"- Eşlenen alt sınıf: {len(yazilan)} (ödünç: Uzay Bükme ve Simya, tek kıyafet L6 = L7; ayrıca Kanarya yoldaşı `ekler`'de)",
            f"- Kesim hatası: {len(hatalar)}", '']
     if hatalar:
@@ -437,7 +455,7 @@ def rapor(es, yazilan, olcum, hatalar):
     if not any(o['kenar'] > 40 or o['ic'] > 30 for o in olcum):
         sat.append('| (eşik üstü ikon yok) | | | |')
     sat += ['', f"Eşik altında kalan: {sum(1 for o in olcum if o['kenar'] <= 40 and o['ic'] <= 30)} / {len(olcum)}", '']
-    sat += ['## Bağlanmayan / genel ikonda kalan alt sınıflar', '']
+    sat += ['## Genel ikonda kalan alt sınıflar (L6/L7 yedeği sınıfın genel ikonu)', '']
     for x in es.get('genelIkon', []):
         sat.append(f"- `{x['sinif']}/{x['alt']}` ({x['ad']}): {x['neden']}")
     sat += ['', '## Kesilip bağlanmayan sütunlar', '']

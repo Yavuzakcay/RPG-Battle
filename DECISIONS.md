@@ -50,6 +50,39 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   henüz yok (bileşen parametre alır).
 - **İkon:** 7 bumerang + 10 İlkel taş ikonsuz birleşir (izin listesi); kesim kullanıcıda yerelde (`npm run esya-ikon`), not
   `harita/belgeler/SILAH-AILELERI-KESIM.md`.
+## BUYUK-MAGARA: Purple Worm'lü 15. seviye listesi Büyük Mağara'da (2026-12-17; kural ve kayıt sürümü aynı)
+
+- Plan `harita/belgeler/DERINLIK-MAGARA-PLAN.md` (PR #113, 41×21). Yeni v2 harita `derinlikler-buyuk-magara` "Büyük Mağara" (EN Great
+  Cavern), v1'i yok (`derleYeni`), tek varyant `karanlik`, `tavanFt` 60 (uçuş üst sınırı Gargantuan 40, Medium 55 ft), ortam
+  `yeralt-ma-ara` (taş zemin kazılmaz). Işıksız karanlık klasik Mağara'nın `darkness` değerleriyle, `lights` boş (kullanıcı kararı:
+  parlayan mantarlar yalnız süs). Dikitler `v`, büyük kayalar `r`; ince çatlaklar süs.
+- Havuz tamamen derin su `w`: planın sığ kıyısı `n` olsaydı mağara ortamında da kazılabilirdi (`data/dikey.json` `kazma.kayaHarfler`
+  yalnız `.`/`g`), "kazma yok" kararını delerdi. Havuz kıyıdan en çok 3 altıgen: `deepWaterLimit` eşiği aşılmaz, su yüzülerek geçilir.
+- Yarıkta 7 hücrelik taş geçit (kullanıcı kararı; Gargantuan gövdesinin çapı): ölçüm, yarığın güneyinde duvara 3–4 satır olduğunu
+  gösterdi, Purple Worm doğu girintisine ancak yarığın kuzeydoğu yarısı taş olunca geçiyor. Kalan yarık güneybatı ucunda 3 altıgen
+  `u`. ⚠ Görselde mavi ışıklı çatlağın üst kısmı yürünür (görsel değişmedi).
+- Yeni senaryo `buyuk-magara`: 15. seviye listesi (Purple Worm 1, Behir 2, Aboleth 1, Stone Golem 1) `magara`'dan taşındı; 1/3/5
+  listeleri `magara`'nın kopyası (her senaryoda gerekli). `magara` 15. seviyede 5. seviye listesine düşer (kullanıcı kararı). Bu
+  canavarlara ortam `derinlikler-buyuk-magara`. Ölçüm yok (ayrı oturum; plan §6.5: `npm run sim:tek -- 100 buyuk-magara --seviye 15`).
+- Görsel (Plan B): ham görsel kullanıcının makinesinde (`assets-ham/harita-v2/derinlikler/derinlikler-buyuk-magara.png`, 2880×1440);
+  `npm run v2-derle -- derinlikler-buyuk-magara --gorsel` → `public/maps/derinlikler/derinlikler-buyuk-magara-v2.webp`.
+- Testler `src/sim/buyukMagara.test.ts` (yerleşim, karşılıklı ulaşma, geçit, tavan, derin su, kazma), ızgara sayımı.
+
+## KADIM-ACIKLIK: Kadim Yeşil'in kendi haritası Kadim Açıklık (2026-12-17; kural ve kayıt sürümü aynı)
+
+- Plan `harita/belgeler/ORMAN-ACIKLIK-PLAN.md` (PR #113, 41×21; 58×25 önerisi geçersiz). Yeni v2 harita `orman-aciklik` "Kadim
+  Açıklık" (EN Ancient Glade; kullanıcı kararı, planın "Orman Açıklığı" adı yerine), v1'i yok (`derleYeni`), gündüz + gece aynı
+  kadraj ve aynı zemin. Engel yalnız ağaç gövdeleri (kök yayılımıyla) ve kenardaki sık orman (`a`); taçların altı yürünür. Dere sığ su
+  `n` (planın tablosundaki `w` derin sudur; kullanıcının "dere sığ su" kararıyla `n`). Kütük `k`, kayalar `r`; küçük taşlar süs.
+  Dört patika ağzı çıkış. Gece ışıksız (görselde ışık kaynağı yok).
+- `ancient-green-dragon` satırı (Normal + Kolay) Oduncu Kampı'ndan yeni senaryo `orman-aciklik`'e. Senaryonun 1/3/5 listeleri
+  `orman` senaryosunun kopyası (her senaryoda gerekli); bu canavarlara ve dört yeşil ejderhaya ortam `orman-aciklik`. Yeni ölçüm
+  yok (ölçüm ayrı oturumda): satır `bekliyor`'da, gerekçe güncellendi.
+- Hata düzeltmesi (`src/map/maps.ts` `resolveMapChoice`): v1'i olmayan v2 harita, testlerin v1 kataloğunda kataloğun ilk haritasına
+  (Ada, 15×7) düşüyordu; `getMap` gibi v2 kaydına bakar. Ejder Mezarı senaryosu da testte bundan sonra gerçekten Ejder Mezarı'nda kurulur.
+- Görsel (Plan B): ham görseller kullanıcının makinesinde (`assets-ham/harita-v2/orman/orman-aciklik.png`, `-gece.png`, 2880×1440);
+  `npm run v2-derle -- orman-aciklik --gorsel` → `public/maps/orman/orman-aciklik-v2.webp`, `-gece-v2.webp` (2880 genişlik). O gelene
+  dek `derle.test` yalnız "görsel yok" denetimini atlar.
 
 ## EJDER-MEZARI-ORTAM: Ejder Mezarı canavar ortamları (2026-12-17; kural ve kayıt sürümü aynı, yalnız veri)
 
@@ -343,6 +376,18 @@ GARGANTUAN-UCUS taraması: aşağıdaki satırlar v2'de 35×18'den küçük hari
   (5–6 tur); tur sınırına takılan yok. İzde kapıyı birinci turda parti açıyor.
 - **Eski kayıt:** 147 ve altı aynen (`enemyDoor`); yeni olay ya da kayıt alanı yok. Testler `src/battle/kapiKol148.test.ts`; hızlı regresyon `src/sim/kapiKolRegresyon.test.ts` (Çöl/Kale/Mağara/Orman 1 tohum: 148 imzası 147 ile aynı).
 - **B (çok altıgen):** ayrı karar; Huge gövde (19 altıgen, 5 geniş) 3 altıgenlik kapıdan yine geçemez (SRD 5.2.1'de sıkışma kuralı yok).
+
+## GOVDE-IKON-GENEL: sınıfların genel gövde ikonları L1–L7, kendi çizimi olmayan alt sınıfa L6/L7 yedeği (2026-12-16; yalnız görünüm, kural ve kayıt sürümü aynı)
+
+- **Kesim:** 12 sınıf sayfası (`assets-ham/esya/govde-<sınıf>.jpg`, depo dışı; üst sıra L1–L4, alt sıra L5–L7) aynı betikle
+  (`scripts/altsinif-govde-ikon.py`, yeni düzen `genel`, sayfada `genel: true`). Despill ve klasör kuralı aynı: `public/esya/govde/`,
+  96 px kopya `kucuk/`. Dosya adı `govde-<sınıf>-l1..l7.webp`, veride `data/govde-ikon.json` `genel`. Genel sayfada alt sıranın
+  3 ikonu üst sıranın 4 sütununa bölünmez (`ayir` atlanır). 84 ikon; kalan 190 dosya bayt bayt aynı, kalıntı 274/274 eşik altında.
+- **Yedek:** kendi L6/L7 çizimi olmayan alt sınıf, sınıfın genel L6/L7'sini alır (`govdeIkonlari`): şu an genel ikonda kalan 27
+  alt sınıf. Alt sınıf olmayan sahip (Kanarya, `ekler`) yedek almaz. Dungeondex'te "genel" etiketi ya da ayrım yok (kullanıcı kararı).
+  Paketler yüklüyken bilinen her alt sınıfın L6/L7'si var (test).
+- **L1–L5:** oyunda henüz gösterilmiyor; `govdeGenel(sınıf)` L1–L7'yi verir. Eşya evre sistemi gelince bağlanır (ALTSINIF-GOVDE-IKON-2).
+  Kontrol `/onizleme-govde.html?v=genel`, görsel `harita/belgeler/GOVDE-IKON-GENEL.jpg`.
 
 ## ALTSINIF-GOVDE-IKON-2: Kutsal Hiddet ve Sadelik çizimleri bağlandı, L6/L7 eşya evresi (2026-12-16; yalnız görünüm, kural ve kayıt sürümü aynı)
 

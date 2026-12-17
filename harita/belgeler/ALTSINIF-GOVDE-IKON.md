@@ -1,8 +1,9 @@
-# Alt sınıf gövde ikonları (L6/L7)
+# Gövde ikonları (genel L1–L7, alt sınıf L6/L7)
 
-Üretilir: `python -X utf8 scripts/altsinif-govde-ikon.py` (Görev ALTSINIF-GOVDE-IKON). Kaynak düzeni `data/silah-govde-ikon-esleme.json` `govde`, çıktı `public/esya/govde/` (+ `kucuk/`), oyun verisi `data/govde-ikon.json`.
+Üretilir: `python -X utf8 scripts/altsinif-govde-ikon.py` (Görev ALTSINIF-GOVDE-IKON, GOVDE-IKON-GENEL). Kaynak düzeni `data/silah-govde-ikon-esleme.json` `govde`, çıktı `public/esya/govde/` (+ `kucuk/`), oyun verisi `data/govde-ikon.json`. L1–L7 gövde eşyasının evresi (karakter seviyesi değil).
 
-- Kesilen dosya: 190 (256 px) + 190 (96 px)
+- Kesilen dosya: 274 (256 px) + 274 (96 px)
+- Genel ikonlu sınıf: 12 × 7 (L1–L7; barbarian, bard, cleric, druid, fighter, monk, paladin, ranger, rogue, sorcerer, warlock, wizard)
 - Eşlenen alt sınıf: 94 (ödünç: Uzay Bükme ve Simya, tek kıyafet L6 = L7; ayrıca Kanarya yoldaşı `ekler`'de)
 - Kesim hatası: 0
 
@@ -14,9 +15,9 @@
 |---|---|---:|---:|
 | (eşik üstü ikon yok) | | | |
 
-Eşik altında kalan: 190 / 190
+Eşik altında kalan: 274 / 274
 
-## Bağlanmayan / genel ikonda kalan alt sınıflar
+## Genel ikonda kalan alt sınıflar (L6/L7 yedeği sınıfın genel ikonu)
 
 - `barbarian/imza_geride_kalan` (Geride Kalanın Yolu): çizilmedi
 - `bard/hatip-koleji` (Hatip Koleji): çizilmedi

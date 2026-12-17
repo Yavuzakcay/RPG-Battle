@@ -1,5 +1,5 @@
 {
- "note": "ÜRETİLİR: python -X utf8 scripts/altsinif-govde-ikon.py (elle düzenlenmez). Görev ALTSINIF-GOVDE-IKON: alt sınıf gövde (zırh/cüppe) ikonlarının L6/L7 dosyaları; kaynak ve düzen data/silah-govde-ikon-esleme.json `govde`. Burada olmayan alt sınıf L6/L7 için sınıfın genel gövde ikonunu kullanır (L1–L7 genel ikonlar henüz kesilmedi).",
+ "note": "ÜRETİLİR: python -X utf8 scripts/altsinif-govde-ikon.py (elle düzenlenmez). Görev ALTSINIF-GOVDE-IKON: alt sınıf gövde (zırh/cüppe) ikonlarının L6/L7 dosyaları; kaynak ve düzen data/silah-govde-ikon-esleme.json `govde`. L1–L7 karakter seviyesi değil, gövde eşyasının evresi. `ikonlar` içinde olmayan alt sınıf L6/L7 için `genel` içindeki sınıf ikonunu kullanır (Görev GOVDE-IKON-GENEL).",
  "ikonlar": {
   "barbarian": {
    "element-yolu": {
@@ -400,6 +400,116 @@
     "l6": "esya/govde/govde-wizard-zamanalti-ogretisi-l6.webp",
     "l7": "esya/govde/govde-wizard-zamanalti-ogretisi-l7.webp"
    }
+  }
+ },
+ "genel": {
+  "barbarian": {
+   "l1": "esya/govde/govde-barbarian-l1.webp",
+   "l2": "esya/govde/govde-barbarian-l2.webp",
+   "l3": "esya/govde/govde-barbarian-l3.webp",
+   "l4": "esya/govde/govde-barbarian-l4.webp",
+   "l5": "esya/govde/govde-barbarian-l5.webp",
+   "l6": "esya/govde/govde-barbarian-l6.webp",
+   "l7": "esya/govde/govde-barbarian-l7.webp"
+  },
+  "bard": {
+   "l1": "esya/govde/govde-bard-l1.webp",
+   "l2": "esya/govde/govde-bard-l2.webp",
+   "l3": "esya/govde/govde-bard-l3.webp",
+   "l4": "esya/govde/govde-bard-l4.webp",
+   "l5": "esya/govde/govde-bard-l5.webp",
+   "l6": "esya/govde/govde-bard-l6.webp",
+   "l7": "esya/govde/govde-bard-l7.webp"
+  },
+  "cleric": {
+   "l1": "esya/govde/govde-cleric-l1.webp",
+   "l2": "esya/govde/govde-cleric-l2.webp",
+   "l3": "esya/govde/govde-cleric-l3.webp",
+   "l4": "esya/govde/govde-cleric-l4.webp",
+   "l5": "esya/govde/govde-cleric-l5.webp",
+   "l6": "esya/govde/govde-cleric-l6.webp",
+   "l7": "esya/govde/govde-cleric-l7.webp"
+  },
+  "druid": {
+   "l1": "esya/govde/govde-druid-l1.webp",
+   "l2": "esya/govde/govde-druid-l2.webp",
+   "l3": "esya/govde/govde-druid-l3.webp",
+   "l4": "esya/govde/govde-druid-l4.webp",
+   "l5": "esya/govde/govde-druid-l5.webp",
+   "l6": "esya/govde/govde-druid-l6.webp",
+   "l7": "esya/govde/govde-druid-l7.webp"
+  },
+  "fighter": {
+   "l1": "esya/govde/govde-fighter-l1.webp",
+   "l2": "esya/govde/govde-fighter-l2.webp",
+   "l3": "esya/govde/govde-fighter-l3.webp",
+   "l4": "esya/govde/govde-fighter-l4.webp",
+   "l5": "esya/govde/govde-fighter-l5.webp",
+   "l6": "esya/govde/govde-fighter-l6.webp",
+   "l7": "esya/govde/govde-fighter-l7.webp"
+  },
+  "monk": {
+   "l1": "esya/govde/govde-monk-l1.webp",
+   "l2": "esya/govde/govde-monk-l2.webp",
+   "l3": "esya/govde/govde-monk-l3.webp",
+   "l4": "esya/govde/govde-monk-l4.webp",
+   "l5": "esya/govde/govde-monk-l5.webp",
+   "l6": "esya/govde/govde-monk-l6.webp",
+   "l7": "esya/govde/govde-monk-l7.webp"
+  },
+  "paladin": {
+   "l1": "esya/govde/govde-paladin-l1.webp",
+   "l2": "esya/govde/govde-paladin-l2.webp",
+   "l3": "esya/govde/govde-paladin-l3.webp",
+   "l4": "esya/govde/govde-paladin-l4.webp",
+   "l5": "esya/govde/govde-paladin-l5.webp",
+   "l6": "esya/govde/govde-paladin-l6.webp",
+   "l7": "esya/govde/govde-paladin-l7.webp"
+  },
+  "ranger": {
+   "l1": "esya/govde/govde-ranger-l1.webp",
+   "l2": "esya/govde/govde-ranger-l2.webp",
+   "l3": "esya/govde/govde-ranger-l3.webp",
+   "l4": "esya/govde/govde-ranger-l4.webp",
+   "l5": "esya/govde/govde-ranger-l5.webp",
+   "l6": "esya/govde/govde-ranger-l6.webp",
+   "l7": "esya/govde/govde-ranger-l7.webp"
+  },
+  "rogue": {
+   "l1": "esya/govde/govde-rogue-l1.webp",
+   "l2": "esya/govde/govde-rogue-l2.webp",
+   "l3": "esya/govde/govde-rogue-l3.webp",
+   "l4": "esya/govde/govde-rogue-l4.webp",
+   "l5": "esya/govde/govde-rogue-l5.webp",
+   "l6": "esya/govde/govde-rogue-l6.webp",
+   "l7": "esya/govde/govde-rogue-l7.webp"
+  },
+  "sorcerer": {
+   "l1": "esya/govde/govde-sorcerer-l1.webp",
+   "l2": "esya/govde/govde-sorcerer-l2.webp",
+   "l3": "esya/govde/govde-sorcerer-l3.webp",
+   "l4": "esya/govde/govde-sorcerer-l4.webp",
+   "l5": "esya/govde/govde-sorcerer-l5.webp",
+   "l6": "esya/govde/govde-sorcerer-l6.webp",
+   "l7": "esya/govde/govde-sorcerer-l7.webp"
+  },
+  "warlock": {
+   "l1": "esya/govde/govde-warlock-l1.webp",
+   "l2": "esya/govde/govde-warlock-l2.webp",
+   "l3": "esya/govde/govde-warlock-l3.webp",
+   "l4": "esya/govde/govde-warlock-l4.webp",
+   "l5": "esya/govde/govde-warlock-l5.webp",
+   "l6": "esya/govde/govde-warlock-l6.webp",
+   "l7": "esya/govde/govde-warlock-l7.webp"
+  },
+  "wizard": {
+   "l1": "esya/govde/govde-wizard-l1.webp",
+   "l2": "esya/govde/govde-wizard-l2.webp",
+   "l3": "esya/govde/govde-wizard-l3.webp",
+   "l4": "esya/govde/govde-wizard-l4.webp",
+   "l5": "esya/govde/govde-wizard-l5.webp",
+   "l6": "esya/govde/govde-wizard-l6.webp",
+   "l7": "esya/govde/govde-wizard-l7.webp"
   }
  },
  "ekler": {
