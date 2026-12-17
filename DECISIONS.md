@@ -16,9 +16,18 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Birleştirme (2026-12-17, kullanıcı onayı: "#103/#104 kilit istisna düzeltmesiyle"):** V2-KILIT B2 Buzul'un (#96) geçici
   Buzul Kayalık taşımasının yerine bu karar geçerli: iki satır Açık Buzul'da. Dört ölçümün (%99/%100, %92/%100) istisna notları
   `bekliyor`'a taşındı: V2-OLCUM-IMZA'dan sonra kayıtlı ölçüm ızgarasız imzalı ve z'siz, 60 satırlık yeniden ölçüme giriyor.
-  Kilit (`bossDengeKilit.ts`): bekleyen Normal ölçüm artık aile sırasına girmez (bu ölçümler Yetişkin satırının üstünde kalıp
-  sırayı kırıyordu; bayat ölçümle sıra denetimi anlamsız); test `bossDengeKilit.test.ts`.
+  Bu ölçümlerin Yetişkin satırının üstünde kalıp kırdığı Normal aile sırası KILIT-SIRA-ISTISNA'nın (#106) `siraIstisna`
+  çiftleriyle geçici olarak atlanır; kilit kodu değişmedi.
 
+## KILIT-SIRA-ISTISNA: ejderha kilidinde geçici aile sırası istisnası (2026-12-17; kural ve kayıt sürümü aynı, yalnız test tarafı)
+
+- **Sorun:** v2 haritada (3 ft, çok altıgen açık) Gargantuan Kadim tam gövdeyle oynanınca beş ailede Kadim, Yetişkin'den kolay çıktı
+  (Görev V2-KILIT-B: Beyaz, Gümüş; EJDER-MEZARI: Mavi, Pirinç, Altın). Kilidin Normal aile sırası denetiminin istisna yolu yoktu.
+- **Kullanıcı kararı:** ayar yok; sıra denetimine geçici istisna, gerekçe "v2 ölçümü, karar bekliyor"; düşman listesi ve canavar
+  verisi değişmez; düzeltmeye kullanıcı karar verecek.
+- **Uygulama:** `data/boss-denge-olcum.json` `siraIstisna` (`<önceki evre> > <sonraki evre>` → gerekçe), `bossDengeKilit.ts` yalnız o
+  çiftin karşılaştırmasını atlar (ailenin öbür evreleri ve aralık denetimi sürer). Çiftler: Yetişkin > Kadim; Beyaz, Gümüş, Mavi,
+  Pirinç, Altın. Test, istisnadaki her anahtarın gerçek bir ardışık evre çifti olduğunu denetler.
 ## V2-OLCUM-IMZA: boss ölçüm imzasına ızgara, kayda tur sınırı (z) (2026-12-16; yalnız sim/kilit, kural ve kayıt sürümü aynı)
 
 - **Neden (kullanıcı onaylı ölçüm planı, madde 1–2):** ejderha boss kilidinin imzası (`src/sim/bossDengeKilit.ts` `ayarImzasi`) ızgarayı içermiyordu; v1'den v2'ye geçen 57 satırın 2026-12-11/12 v1 ölçümleri "güncel" görünüyordu. Ölçüm kaydında tur sınırına takılma da yoktu, bu yüzden Kongark türü takılmayı kilit yakalayamadı.
