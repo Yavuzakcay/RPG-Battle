@@ -635,6 +635,8 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
     // P9 (sürüm 38+): zaman durdurma (Time Stop yolu).
     case 'zamanDurdur': {
       if (!p9On(state)) return [];
+      // PAKET-DUZELT-154 (154+): zincirlenemez: zaman zaten durmuşken (ek turlarda ya da aynı turda yeniden) kullanılamaz.
+      if (paket154On(state) && (state.timeStop?.actorId === a.id || (state.timeStopTurn ?? 0) > 0)) return 'Zaman zaten durdu: ek turda yeniden kullanılamaz.';
       const n = Math.max(1, Math.min(6, amount(p.sayi, a, rng)));
       return [{ type: 'time_stop', actorId: a.id, turns: n }];
     }

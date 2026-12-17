@@ -14,6 +14,9 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   154+: yalnız Divination büyüsünde (`yuvaGeriKazan.okul`), turda bir kez (`turdaBir`) ve harcanandan en az bir seviye düşük
   (`dusukSeviye`; 1. seviye slotla yuva yok ve turda bir hakkı yanmaz), en çok 5. seviye (SRD Expert Divination). ⚠ "Harcanmış bir
   yuva" denetimi yok: düşük seviyedeki yuva dolu olsa da eklenir (önceki yol gibi `slot_created`). Kart metni "Turda bir kez".
+- **(2) Paradoks "Zaman Durgunluğu" (`zamanDurdur`):** `time_stop` kalan ek turu yeniden yazdığı için ek turdaki eylemle yeniden
+  kullanılıp sonsuz zincirleniyordu (her ek turda bonus eylem ve hareket). 154+: zaman durmuşken (`state.timeStop` sahibi ya da ek
+  turdayken `timeStopTurn`) ilkel reddedilir; sonraki gerçek turunda yeniden kullanılır. Yalnız paket ilkeli; SRD Time Stop büyüsü aynı.
 
 ## BUYUK-MAGARA: Purple Worm'lü 15. seviye listesi Büyük Mağara'da (2026-12-17; kural ve kayıt sürümü aynı)
 

@@ -86,3 +86,44 @@ describe('Kehanet Öğretisi: Uzman Kahin (yuvaGeriKazan)', () => {
     same(r);
   });
 });
+
+describe('Paradoks: Zaman Durgunluğu (zamanDurdur) zincirlenemez', () => {
+  const key = 'pk:paradoks/zaman-durgunlugu:eylem';
+  const stop = (kuralSurumu?: number) => {
+    const r = kitArena({ cls: 'warlock', sub: 'paradoks', level: 14, ...(kuralSurumu ? { kuralSurumu } : {}) });
+    r.do({ type: 'use_feature', actorId: 'A', feature: key });
+    expect(r.state.timeStop).toEqual({ actorId: 'A', left: 1 });
+    r.do({ type: 'end_turn', actorId: 'A' });
+    // Ek tur: sıra yine A'da.
+    expect(r.state.order[r.state.turnIndex]).toBe('A');
+    expect(r.state.timeStopTurn).toBe(1);
+    return r;
+  };
+  it('154: ek turdaki eylemle yeniden kullanılamaz; ek tur bitince sıra ötekilere geçer', () => {
+    const r = stop();
+    const again = r.try({ type: 'use_feature', actorId: 'A', feature: key });
+    expect(again.ok).toBe(false);
+    r.do({ type: 'end_turn', actorId: 'A' });
+    expect(r.state.order[r.state.turnIndex]).not.toBe('A');
+    expect(r.state.timeStop).toBeUndefined();
+    same(r);
+  });
+  it('154: sonraki gerçek turunda yeniden kullanılır', () => {
+    const r = stop();
+    r.do({ type: 'end_turn', actorId: 'A' });
+    for (let id = r.state.order[r.state.turnIndex] as string; id !== 'A'; id = r.state.order[r.state.turnIndex] as string) {
+      if (r.c(id).ownerId === 'p1') r.do({ type: 'end_turn', actorId: id }); else r.gm({ type: 'end_turn', actorId: id });
+    }
+    r.do({ type: 'use_feature', actorId: 'A', feature: key });
+    expect(r.state.timeStop).toEqual({ actorId: 'A', left: 1 });
+    same(r);
+  });
+  it('153: eski davranış (ek turda yeniden kullanılır, zincir sürer)', () => {
+    const r = stop(153);
+    r.do({ type: 'use_feature', actorId: 'A', feature: key });
+    expect(r.state.timeStop).toEqual({ actorId: 'A', left: 1 });
+    r.do({ type: 'end_turn', actorId: 'A' });
+    expect(r.state.order[r.state.turnIndex]).toBe('A');
+    same(r);
+  });
+});
