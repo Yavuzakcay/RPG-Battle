@@ -1460,6 +1460,29 @@
    }
   },
   {
+   "id": "col-ejder-mezari",
+   "name": "Çöl — Ejder Mezarı",
+   "map": {
+    "mapId": "col-ejder-mezari",
+    "variantId": "gunduz"
+   },
+   "enemies": {
+    "1": {
+     "dust-mephit": 2,
+     "jackal": 2
+    },
+    "3": {
+     "dust-mephit": 3,
+     "gnoll-warrior": 2
+    },
+    "5": {
+     "minotaur-skeleton": 2,
+     "dust-mephit": 3,
+     "gnoll-warrior": 2
+    }
+   }
+  },
+  {
    "id": "k29-buzul-kayalik",
    "name": "Buzul — Buzul Kayalıkları",
    "map": {

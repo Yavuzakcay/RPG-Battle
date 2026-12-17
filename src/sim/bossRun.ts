@@ -11,6 +11,7 @@
  * virgüllü liste; yoksa `--parti` (varsayılan standart). `--kol dirençsiz|hazırlıklı` tek kol; `--cizgi soguk` aynı çizginin
  * üç kademesi. Satır başına süre (sn) yazılır.
  *   npm run sim:boss -- 100 --boss wolfgang --partiler k18
+ * Görev V2-KILIT: `--cok-altigen acik|kapali` çok altıgeni zorlar (yoksa haritanın varsayılanı).
  */
 import { loadTrExtra } from '../i18n';
 import { loadClassData, loadMonsters } from '../data';
@@ -18,7 +19,7 @@ import data from '../../data/sim-boss.json';
 await Promise.all([loadMonsters(), loadClassData(), loadTrExtra()]);
 // Görev AS2: alt sınıf paketi (icerik/ ya da 12 kaydın fikstürü).
 await (await import('./simIcerik')).loadSimContent();
-const { SCENARIOS, PARTY_KINDS, measure, setPartyKind, setPartyResist, setPartySupport, setEnemyRider } = await import('./balance');
+const { SCENARIOS, PARTY_KINDS, measure, setPartyKind, setPartyResist, setPartySupport, setEnemyRider, setMultiHex } = await import('./balance');
 type PartySupport = import('./balance').PartySupport;
 
 declare const process: { argv: string[] };
@@ -37,6 +38,8 @@ if (opt('--gem')) {
   // OMEGA-DREN: 142+ savaşta `s142` en üstte.
   GEM3.s142 = { ...GEM3.s142, ...aday };
 }
+// Görev V2-KILIT: `--cok-altigen acik|kapali` çok altıgeni zorlar (yoksa haritanın varsayılanı: 3 ft haritada açık).
+if (opt('--cok-altigen')) setMultiHex(opt('--cok-altigen') === 'acik');
 // RENKLI-KADIM-DENGE-2: `kolaySenaryo` / `kolaySeviye` Kolay ölçümünün haritası ve parti seviyesi (yoksa satırınki).
 type Boss = { id: string; ad: string; senaryo: string; seviye: number; normal: Record<string, number>; kolay: Record<string, number>; element?: string; cizgi?: string; kolaySenaryo?: string; kolaySeviye?: number; kolayDestek?: PartySupport; binici?: string };
 const list = (data.bosslar as unknown as Boss[]).filter((b) => (!opt('--boss') || b.id === opt('--boss')) && (!opt('--cizgi') || b.cizgi === opt('--cizgi')));

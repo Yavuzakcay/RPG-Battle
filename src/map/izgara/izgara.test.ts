@@ -166,7 +166,7 @@ describe('pilot ızgaralar', () => {
     ['batak-kale', { toplam: 630, icerde: 630, engel: 116, yariEngel: 187, cikis: 4 }],
     ['batak-kamp', { toplam: 630, icerde: 630, engel: 29, yariEngel: 125, cikis: 4 }],
     ['col', { toplam: 300, icerde: 300, engel: 18, yariEngel: 41, cikis: 6 }],
-    ['col-ejder-mezari', { toplam: 630, icerde: 630, engel: 155, yariEngel: 18, cikis: 11 }],
+    ['col-ejder-mezari', { toplam: 665, icerde: 665, engel: 179, yariEngel: 24, cikis: 11 }],
     ['col-gemi-enkazi', { toplam: 630, icerde: 630, engel: 97, yariEngel: 49, yuksek: 13, cikis: 11 }],
     ['col-kanyon-nehri', { toplam: 630, icerde: 630, engel: 282, yariEngel: 28, cikis: 10 }],
     ['col-sutun-harabesi', { toplam: 630, icerde: 630, engel: 29, yariEngel: 78, cikis: 9 }],

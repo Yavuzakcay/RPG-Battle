@@ -13,7 +13,7 @@ import type { CharacterStatus } from '../rules/characterRest';
 import { combatantFromMonster, combatantFromSheet, defaultRuleVersion, startBattle, type BattleEvent, type BattleState, type Combatant } from '../battle';
 import type { Monster } from '../data';
 import { getMap, resolveMapChoice } from '../map/maps';
-import { izgaraSurumu } from '../battle/v2HaritaSurum';
+import { gargantuanRoomAt, yeniIzgara as yeniIzgaraOf } from '../battle/gargantuanRoom';
 import { dataHexes, hexesWithin } from '../rules/hexScale';
 import { GARGANTUAN_MIN_5FT, gargantuanFits } from '../rules/footprint';
 import type { Rng } from '../rules/dice';
@@ -22,10 +22,8 @@ import { costsFrom, distance, hexKey, type Offset } from '../rules/hex';
 import { enterCost, terrainOf } from '../map/terrain';
 import { isRiskyHex, ruleHex, ruleOf, trapHexes } from '../battle/maprules';
 import { bodyAt, isMultiHex } from '../battle/body';
-import { buildMapState } from '../battle/create';
 import { swimSpeedAt } from '../battle/srdD1';
-import { placeProblem } from '../battle/movement';
-import { footprint, isMultiSize } from '../rules/footprint';
+import { isMultiSize } from '../rules/footprint';
 import type { DiceRoll, DragonWakeMode, Goals, GroupState } from '../battle/types';
 import { isRecording, type DiceMode } from '../rules/manualDice';
 import type { CharacterSheet } from '../rules/stats';
@@ -141,7 +139,7 @@ export function dragonSetup(mapId: string, variantId: string): { dragons: string
 }
 
 /** Yeni savaşın harita ızgarası (kural sürümünden; v2'si olmayan haritada v1). */
-const yeniIzgara = (): 1 | 2 => izgaraSurumu(defaultRuleVersion());
+const yeniIzgara = yeniIzgaraOf;
 
 export type CivilianPlacement = 'far' | 'middle' | 'random' | 'manual';
 
@@ -205,26 +203,7 @@ export function gargantuanTooBig(size: { cols: number; rows: number } | undefine
  * ölümcül zemin, yüzemeyen için derin su değil) yer var. Diğer yaratıklar hesaba katılmaz (kurulumda Game Master taşıyabilir).
  * Boyut sınırının altındaki haritada motorun yedek şekli (Huge, `multiHexMax`) denenir. Sonuç harita/varyant/yüzme başına önbellekte.
  */
-const roomCache = new Map<string, boolean>();
-export function gargantuanHasRoom(mapId: string, variantId: string, swims = false): boolean {
-  const key = `${mapId}:${variantId}:${swims ? 1 : 0}`;
-  const hit = roomCache.get(key);
-  if (hit !== undefined) return hit;
-  const m = getMap(mapId, { variantId, izgara: yeniIzgara() });
-  const hexFeet = m.hexFeet ?? 5;
-  const size = gargantuanFits(m.size, { hexFeet }) ? 'G' : 'H';
-  const rules = defaultRuleVersion();
-  const state = { id: 'oda-tarama', environmentId: m.environmentId, status: 'setup', round: 1, order: [], turnIndex: 0, combatants: {},
-    map: buildMapState(m, variantId, {}, undefined, undefined, rules), kuralSurumu: rules, multiHex: true,
-    ...(hexFeet !== 5 ? { hexFeet } : {}) } as unknown as BattleState;
-  const actor = swims ? { swimFt: 30 } : undefined;
-  let ok = false;
-  for (let row = 0; row < m.size.rows && !ok; row++) for (let col = 0; col < m.size.cols && !ok; col++) {
-    ok = footprint({ col, row }, size, hexFeet).every((h) => placeProblem(state, h, actor) === null);
-  }
-  roomCache.set(key, ok);
-  return ok;
-}
+export const gargantuanHasRoom = (mapId: string, variantId: string, swims = false): boolean => gargantuanRoomAt(mapId, variantId, swims, 'auto');
 /** Çok altıgen açıkken plandaki bir Gargantuan için haritada sığacak çapa yok mu (boyut reddinden bağımsız). */
 export function gargantuanNoRoom(mapId: string | undefined, variantId: string | undefined, enemies: ReadonlyArray<{ monster: Pick<Monster, 'size'> & Partial<Pick<Monster, 'id' | 'swim'>> }>, multiHex: boolean): boolean {
   if (!multiHex || !mapId || !variantId) return false;

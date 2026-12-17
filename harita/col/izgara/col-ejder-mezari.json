@@ -4,15 +4,16 @@
   "en": "Dragon's Grave",
   "bolge": "col",
   "v1": null,
-  "durum": "taslak",
+  "durum": "onayli",
   "gorseller": [
     {"varyant": "gunduz", "dosya": "col/col-ejder-mezari.jpg", "boyut": [2576, 1622]},
     {"varyant": "gece", "dosya": "col/col-ejder-mezari-gece.jpg", "boyut": [2576, 1622]}
   ],
-  "izgara": {"sutun": 35, "satir": 18, "kose": [[0, 0], [2576, 0], [2576, 1622], [0, 1622]], "duzlem": "zemin", "aci": 50},
+  "izgara": {"sutun": 35, "satir": 19, "kose": [[0, 0], [2576, 0], [2576, 1622], [0, 1622]], "duzlem": "zemin", "aci": 50},
   "engeller": [
     {"ad": "kafatasi", "harf": "v", "poligon": [[590, 250], [700, 220], [950, 250], [1200, 260], [1240, 480], [1250, 700], [1240, 820], [1080, 840], [900, 760], [760, 740], [640, 650], [610, 590], [590, 420]]},
     {"ad": "kayalik-kuzeybati", "harf": "s", "poligon": [[0, 140], [130, 150], [220, 250], [330, 440], [210, 540], [80, 640], [0, 640]]},
+    {"ad": "tarvok-kilici", "harf": "v", "poligon": [[810, 90], [900, 0], [960, 0], [1100, 140], [1100, 260], [810, 260]]},
     {"ad": "kayalik-kuzey", "harf": "s", "poligon": [[940, 0], [1160, 0], [1240, 130], [1180, 190], [1120, 170]]},
     {"ad": "kayalik-kuzeydogu", "harf": "s", "poligon": [[2080, 220], [2150, 100], [2270, 0], [2576, 0], [2576, 250], [2470, 240], [2350, 130], [2230, 200]]},
     {"ad": "kayalik-guneybati", "harf": "s", "poligon": [[0, 1310], [200, 1340], [290, 1440], [440, 1460], [540, 1571], [640, 1622], [0, 1622]]},
@@ -40,9 +41,14 @@
     {"ad": "kaya-4", "harf": "r", "poligon": [[1780, 1150], [1900, 1140], [1900, 1210], [1780, 1210]]},
     {"ad": "kaya-5", "harf": "r", "poligon": [[2460, 320], [2576, 310], [2576, 430], [2450, 430]]}
   ],
+  "yerler": [
+    {"yol": "startZones.players.hexes", "poligon": [[60, 860], [560, 860], [560, 1300], [60, 1300]]},
+    {"yol": "startZones.enemies.hexes", "poligon": [[1350, 640], [2100, 640], [2100, 1300], [1350, 1300]]}
+  ],
+  "harita": {"name": "Ejder Mezarı", "nameEn": "Dragon's Grave", "environmentId": "l-kavurucu-s-cak", "hide": {"terrain": {".": 0, "d": 2, "g": 2}, "adjacentTo": {"r": 0, "k": 0, "x": 0, "c": 0, "a": 0}, "cover": {".": "sand", "d": "sand", "g": "leaves"}, "note": "Çöl: açık kumda kuma gömülerek, kum tepesinde (d) ve çalılıkta (g) daha kolay; kaya, sütun, sandık ve ağaç dibinde gizlenilir."}, "variants": [{"id": "gunduz", "name": "Gündüz", "nameEn": "Day", "image": "maps/col/col-ejder-mezari.webp", "rules": [{"id": "heat", "save": "CON", "dc": 12, "damage": "1d4", "damageType": "fire", "when": "endOfOwnTurn", "requires": ["heavyArmor", "notInShade"]}], "effects": [{"type": "heatHaze", "intensity": 0.6}]}]},
   "cikis": [
     {"ad": "bati", "hedef": null, "poligon": [[0, 690], [60, 690], [60, 1280], [0, 1280]]},
     {"ad": "dogu", "hedef": null, "poligon": [[2510, 440], [2576, 440], [2576, 760], [2510, 760]]}
   ],
-  "not": "Yeni harita (v1 yok). Kafatası ve saplanmış kılıç geçilmez; ağzın içi oyun alanı değil."
+  "not": "Yeni harita (v1 yok; EJDER-MEZARI: oynanır, yalnız gündüz, 35×19: görsel oranı 1,588, 35×18 düzlemi 1,654, 35×19 1,569). Kafatası ve kafatasına saplı dev kılıç (Tarvok'un eski kılıcı, `tarvok-kilici`: süs, mekaniği yok) geçilmez; ağzın içi oyun alanı değil. Kumdaki küçük kılıç `saplanmis-silah` yarı engel."
 }
