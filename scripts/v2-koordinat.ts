@@ -18,6 +18,7 @@ import hapishane from '../data/hapishane.json';
 import efekt from '../data/efekt-baglama.json';
 import senaryolar from '../data/sim-senaryolar.json';
 import { RAW_MAPS } from '../src/map/maps';
+import { hamDosya } from './lib/v2-ham';
 import { terrainOf } from '../src/map/terrain';
 import { IZGARALAR } from '../src/map/izgara/veri';
 import { duzlemBoyutu, donusturucu, hariciKoordinatlar, inceBoyut, izgaraHatalari, izgaraModeli, koordinatlariTopla, type IzgaraModeli, type IzgaraVeri, type Tasima } from '../src/map/izgara';
@@ -77,7 +78,7 @@ async function resim(v: IzgaraVeri, m: IzgaraModeli, liste: Tasima[], klasor: st
   o.push('</svg>');
   fs.mkdirSync(klasor, { recursive: true });
   const cikti = path.join(klasor, `${v.id}-v2-tasima.png`);
-  await sharp(path.join(ham, 'harita-v2', g.dosya)).resize(w, h).composite([{ input: Buffer.from(o.join('')) }]).png({ palette: true }).toFile(cikti);
+  await sharp(hamDosya(path.join(ham, 'harita-v2'), g.dosya)).resize(w, h).composite([{ input: Buffer.from(o.join('')) }]).png({ palette: true }).toFile(cikti);
   console.log(`  önizleme: ${cikti} (mavi parti, kırmızı düşman, yeşil kapı, sarı giriş, mor nokta, turuncu alan)`);
 }
 

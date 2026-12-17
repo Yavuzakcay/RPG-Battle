@@ -9,6 +9,9 @@ import sharp from 'sharp';
 import type { RawMap } from '../../src/map/maps';
 import { v2Gorsel } from '../../src/map/izgara/derle';
 import { duzlemBoyutu, duzlemdenHex, izgaraModeli, type IzgaraVeri } from '../../src/map/izgara';
+import { hamDosya, hamOlcek } from './v2-ham';
+
+export { HAM_UZANTILAR, hamDosya, hamOlcek } from './v2-ham';
 
 /** En büyük kenar (px): büyük haritada kamera yakınlaştırır; dosya boyu telefon bütçesi. */
 const EN = 2048;
@@ -59,19 +62,22 @@ export async function gorselYaz(root: string, v: IzgaraVeri, harita: RawMap, raw
     const karart = gr.varyant !== va.id && va.id === 'gece';
     if (gr.varyant !== va.id) console.log(`  not: "${va.id}" varyantının kendi görseli yok, "${gr.varyant}" ${karart ? 'karartılarak ' : ''}kullanıldı`);
     const [ox, oy] = gr.hiza?.olcek ?? [1, 1], [kx, ky] = gr.hiza?.kayma ?? [0, 0];
-    const meta = await sharp(path.join(ham, gr.dosya)).metadata();
+    const dosya = hamDosya(ham, gr.dosya);
+    const meta = await sharp(dosya).metadata();
     const W = meta.width!, H = meta.height!;
-    if (!gr.hiza && (W !== gr.boyut[0] || H !== gr.boyut[1])) throw new Error(`${gr.dosya}: boyut ${W}×${H}, ızgarada ${gr.boyut.join('×')}`);
+    // Hizalı görselde boyut denetimi yok (bugünkü gibi); öbüründe aynı oranda başka boyut ölçeklenir.
+    const s = gr.hiza ? 1 : hamOlcek(W, H, gr.boyut, gr.dosya);
+    if (s !== 1) console.log(`  not: ${gr.dosya} ${W}×${H}, ızgara ${gr.boyut.join('×')} için yazılmış; ×${s.toFixed(4)} ölçeklendi`);
     if (!duz) {
       const cikti = path.join(root, 'public', v2Gorsel(va.image));
-      await sharp(await duzlestir(v, path.join(ham, gr.dosya), en, boy, (x, y) => [x * ox + kx, y * oy + ky]), { raw: { width: en, height: boy, channels: 3 } })
+      await sharp(await duzlestir(v, dosya, en, boy, (x, y) => [(x * ox + kx) * s, (y * oy + ky) * s]), { raw: { width: en, height: boy, channels: 3 } })
         .linear(karart ? [0.44, 0.5, 0.68] : [1, 1, 1], [0, 0, 0]).webp({ quality: 76, effort: 6 }).toFile(cikti);
       console.log(`  görsel (düzleştirildi): ${gr.dosya} → public/${v2Gorsel(va.image)} ${en}×${boy} (${Math.round(fs.statSync(cikti).size / 1024)} kB)`);
       continue;
     }
-    const x0 = kutu.x0 * ox + kx, x1 = kutu.x1 * ox + kx, y0 = kutu.y0 * oy + ky, y1 = kutu.y1 * oy + ky;
+    const x0 = (kutu.x0 * ox + kx) * s, x1 = (kutu.x1 * ox + kx) * s, y0 = (kutu.y0 * oy + ky) * s, y1 = (kutu.y1 * oy + ky) * s;
     const pay = { left: Math.max(0, Math.ceil(-x0)), top: Math.max(0, Math.ceil(-y0)), right: Math.max(0, Math.ceil(x1 - W)), bottom: Math.max(0, Math.ceil(y1 - H)) };
-    const dolgu = await sharp(path.join(ham, gr.dosya)).extend({ ...pay, extendWith: 'copy' }).toBuffer();
+    const dolgu = await sharp(dosya).extend({ ...pay, extendWith: 'copy' }).toBuffer();
     const cikti = path.join(root, 'public', v2Gorsel(va.image));
     await sharp(dolgu).extract({ left: Math.round(x0 + pay.left), top: Math.round(y0 + pay.top), width: Math.round(x1 - x0), height: Math.round(y1 - y0) })
       .resize(en, boy, { fit: 'fill' }).webp({ quality: 76, effort: 6 }).toFile(cikti);

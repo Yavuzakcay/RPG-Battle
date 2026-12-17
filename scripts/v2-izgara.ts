@@ -18,6 +18,7 @@ import { IZGARALAR, IZGARA_DOSYALARI } from '../src/map/izgara/veri';
 import { izgaraHatalari } from '../src/map/izgara/dogrula';
 import { izgaraModeli, type IzgaraVeri } from '../src/map/izgara/model';
 import type { Nokta, Poligon } from '../src/map/izgara/geometri';
+import { hamDosya, hamOlcek } from './lib/v2-ham';
 
 const ROOT = path.join(import.meta.dirname ?? '.', '..');
 const args = process.argv.slice(2);
@@ -139,10 +140,12 @@ for (const v of liste) {
   if (e.length) { console.error(e.join('\n')); hata = true; continue; }
   const g = varyant ? v.gorseller.find((x) => x.varyant === varyant) : v.gorseller[0];
   if (!g) { console.error(`${v.id}: "${varyant}" varyant görseli yok`); hata = true; continue; }
-  const src = path.join(HAM, g.dosya);
-  if (!fs.existsSync(src)) { console.error(`${v.id}: görsel yok: ${src}`); hata = true; continue; }
+  let src: string;
+  try { src = hamDosya(HAM, g.dosya); } catch (e) { console.error(`${v.id}: görsel yok: ${(e as Error).message}`); hata = true; continue; }
   const meta = await sharp(src).metadata();
-  if (meta.width !== g.boyut[0] || meta.height !== g.boyut[1]) { console.error(`${v.id}: görsel ${meta.width}×${meta.height}, veride ${g.boyut.join('×')}`); hata = true; continue; }
+  // Hizasız görsel aynı oranda başka boyutta olabilir (önizleme zaten ilk görselin boyutuna örnekler); hizalıda boyut birebir.
+  try { if (g.hiza ? meta.width !== g.boyut[0] || meta.height !== g.boyut[1] : (hamOlcek(meta.width!, meta.height!, g.boyut, g.dosya), false)) throw new Error(`görsel ${meta.width}×${meta.height}, veride ${g.boyut.join('×')}`); }
+  catch (e) { console.error(`${v.id}: ${(e as Error).message}`); hata = true; continue; }
   const [gw, gh] = v.gorseller[0]!.boyut;
   const k = Math.min(1, GENISLIK / gw);
   const w = Math.round(gw * k), h = Math.round(gh * k);
