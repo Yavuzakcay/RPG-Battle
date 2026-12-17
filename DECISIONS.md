@@ -2,6 +2,24 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## EJDER-BIYOM: renkli ejderha boss satırları yaşam alanına göre (2026-12-17; kural ve kayıt sürümü aynı, yalnız sim verisi)
+
+- **Kullanıcı kararı:** ejderha boss satırlarının haritası ailenin yaşam alanına göre (kullanıcının paylaştığı kromatik/metalik
+  özet). Aile → bölge tablosu `data/ejder-biyom.json`; test `src/sim/ejderBiyom.test.ts` her renkli satırın Normal ve Kolay haritasının
+  bölgesini denetler.
+- **Zaten uyanlar (değişmedi):** Kızıl (Volkan, Lav Salonu, Dağ Karakolu), Mavi ve Pirinç (Çöl), Yeşil (Orman), Siyah (Bataklık),
+  Beyaz ve Gümüş (Buzul), Bronz (Hapishane iskelesi/Dış Halka, Liman, Ada), Bakır (Dağ).
+- **Taşınan:** Altın ailesi yerleşimlerdeydi (Kasaba Hanı, Kale avlusu, Kale Önü): Yavru → Dağ Kayalık (ıssız plato), Genç → Sütun
+  Harabesi (antik tapınak kalıntısı), Yetişkin → Mielikki Gölü (şelale), Kadim Ejder Mezarı'nda kaldı (sıcak ova). Altın'ın ayrı Kolay
+  haritaları (Kale Önü, Çöl, Kale avlusu) kalktı, Kolay da aynı haritada. Kadim Kızıl Volkan'dan (35×17, Gargantuan gövdesi 3 ft'te
+  Huge'a kırpılıyordu) Lav Tapınağı'na (35×18). **Geçici** (kullanıcı kararı 2026-12-17): Lav Gölü (`volkan`) büyütülünce (görseli
+  kullanıcı hazırlıyor) Kadim Kızıl oraya bağlanacak; uyuyan Kadim varyantı (`volkan-ejder-ancient`) ve Volkan'ın öbür satırları aynen.
+- **Kurulum:** Kadim satırlarında ve taşınan satırlarda (v2, çok altıgen açık) herkes yerleşir, Large/Huge/Gargantuan gövde kırpılmaz;
+  taşınan satırlarda iki taraf yürüyerek birbirine ulaşır (test).
+- **Kilit:** taşınan satırların ölçümleri zaten `bekliyor`'daydı (V2-OLCUM-IMZA); gerekçelerine taşıma eklendi. Denge ölçülmedi.
+- **Bilgi (dokunulmadı):** Bronz Yavru/Genç/Yetişkin v1 haritalarda (Hapishane, Şehir Meydanı; v2'leri yok), Large/Huge gövde orada tek
+  altıgen; Yetişkin Mavi klasik Çöl'de (25×12).
+
 ## LISTE-TASIMA: Gargantuan satırları sığan haritalara (2026-12-17; kullanıcı kararı, geçici; yalnız veri, kural sürümü aynı, denge ölçümü yeniden ölçüm turunda)
 
 GARGANTUAN-UCUS taraması: aşağıdaki satırlar v2'de 35×18'den küçük haritada (Gargantuan 37 altıgen sığmıyor) motorun Huge yedeğiyle

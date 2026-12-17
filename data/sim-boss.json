@@ -1268,7 +1268,7 @@
     {
       "id": "ancient-red-dragon",
       "ad": "Kızıl ejderha (Kadim, SRD)",
-      "senaryo": "volkan",
+      "senaryo": "sefer-tapinak",
       "seviye": 20,
       "normal": {
         "ancient-red-dragon": 1,
@@ -1608,7 +1608,7 @@
     {
       "id": "gold-dragon-wyrmling",
       "ad": "Altın ejderha (Yavru, SRD)",
-      "senaryo": "k34-kasaba-han",
+      "senaryo": "k29-dag-kayalik",
       "seviye": 5,
       "normal": {
         "gold-dragon-wyrmling": 4,
@@ -1629,7 +1629,7 @@
     {
       "id": "young-gold-dragon",
       "ad": "Altın ejderha (Genç, SRD)",
-      "senaryo": "k34-kale-ic-avlu",
+      "senaryo": "k29-col-sutun-harabesi",
       "seviye": 7,
       "normal": {
         "young-gold-dragon": 1,
@@ -1639,7 +1639,6 @@
         "young-gold-dragon": 1,
         "gold-dragon-wyrmling": 3
       },
-      "kolaySenaryo": "k34-kale-onu",
       "element": "fire",
       "aile": "gold",
       "evre": 2,
@@ -1648,7 +1647,7 @@
     {
       "id": "adult-gold-dragon",
       "ad": "Altın ejderha (Yetişkin, SRD)",
-      "senaryo": "k34-kasaba-han",
+      "senaryo": "orman-heykel",
       "seviye": 13,
       "normal": {
         "adult-gold-dragon": 1
@@ -1656,7 +1655,6 @@
       "kolay": {
         "adult-gold-dragon": 1
       },
-      "kolaySenaryo": "col",
       "element": "fire",
       "aile": "gold",
       "evre": 3,
@@ -1674,7 +1672,6 @@
       "kolay": {
         "ancient-gold-dragon": 1
       },
-      "kolaySenaryo": "k34-kale-ic-avlu",
       "element": "fire",
       "aile": "gold",
       "evre": 4,

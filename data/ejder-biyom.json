@@ -1,0 +1,15 @@
+{
+ "_aciklama": "EJDER-BIYOM (kullanıcı kararı 2026-12-17): renkli SRD ejderha ailelerinin yaşam alanı ve boss satırlarının (data/sim-boss.json renkli) haritasının bölgesi (harita/_ortak/harita-bolgeleri.json; haritanın `bolge` alanı). Test src/sim/ejderBiyom.test.ts: her satırın Normal ve Kolay haritası ailenin bölgelerinden biri. Kromatik/metalik ejderhaların yaşam alanı D&D'nin yaygın betimlemesi (kullanıcının paylaştığı özet).",
+ "aileler": {
+  "red": { "biyom": "Yüksek volkanik dağlar, lav nehirli mağaralar, sarp kayalık zirveler", "bolgeler": ["volkan", "derinlikler", "dag"] },
+  "blue": { "biyom": "Kurak çöller, fırtınalı kanyonlar, kum tepeleri, kayalık kıyılar", "bolgeler": ["col"] },
+  "green": { "biyom": "Kadim ve sık ormanlar, cangıllar, dev ağaçların gölgesindeki mağaralar", "bolgeler": ["orman"] },
+  "black": { "biyom": "Çürümüş bataklıklar, sığ sulak alanlar, terk edilmiş antik harabeler", "bolgeler": ["bataklik"] },
+  "white": { "biyom": "Dondurucu kutup bölgeleri, buzullar, karlı yüksek dağ zirveleri", "bolgeler": ["buzul", "dag"] },
+  "gold": { "biyom": "Sıcak ovalar, ıssız platolar, gizli şelale arkaları, antik tapınak kalıntıları", "bolgeler": ["col", "orman", "dag"] },
+  "silver": { "biyom": "En yüksek karlı dağ zirveleri; insan kılığında şehirler", "bolgeler": ["buzul", "dag", "yerlesim", "sehir"] },
+  "bronze": { "biyom": "Ilıman kıyılar, deniz mağaraları, adalar", "bolgeler": ["deniz", "hapishane", "sehir"] },
+  "copper": { "biyom": "Sıcak ve kurak tepeler, kayalık kanyonlar, labirent mağaralar", "bolgeler": ["dag", "col", "derinlikler"] },
+  "brass": { "biyom": "Kavurucu çöller, kumlu mağaralar, rüzgârla aşınmış kaya kuleleri", "bolgeler": ["col"] }
+ }
+}
