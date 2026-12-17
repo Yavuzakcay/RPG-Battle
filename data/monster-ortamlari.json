@@ -1301,7 +1301,8 @@
    "orman-kemik-acikligi",
    "orman-heykel-magarasi",
    "yeralti-nehri",
-   "orman-aciklik"
+   "orman-aciklik",
+   "derinlikler-buyuk-magara"
   ],
   "ad": "Goblin Warrior",
   "crSayi": 0.25
@@ -1319,7 +1320,8 @@
    "derinlikler-mezar-labirenti",
    "derinlikler-mantar-magarasi",
    "orman-heykel-magarasi",
-   "yeralti-nehri"
+   "yeralti-nehri",
+   "derinlikler-buyuk-magara"
   ],
   "ad": "Grimlock",
   "crSayi": 0.25
@@ -1753,7 +1755,8 @@
    "derinlikler-magara-karakol",
    "derinlikler-mezar-labirenti",
    "derinlikler-mantar-magarasi",
-   "yeralti-nehri"
+   "yeralti-nehri",
+   "derinlikler-buyuk-magara"
   ],
   "ad": "Darkmantle",
   "crSayi": 0.5
@@ -2286,7 +2289,8 @@
    "derinlikler-mezar-labirenti",
    "derinlikler-mantar-magarasi",
    "orman-heykel-magarasi",
-   "yeralti-nehri"
+   "yeralti-nehri",
+   "derinlikler-buyuk-magara"
   ],
   "ad": "Bugbear Warrior",
   "crSayi": 1
@@ -2393,7 +2397,8 @@
    "orman-oduncu-kampi",
    "orman-ork-kampi",
    "orman-heykel-magarasi",
-   "yeralti-nehri"
+   "yeralti-nehri",
+   "derinlikler-buyuk-magara"
   ],
   "ad": "Ghoul",
   "crSayi": 1
@@ -2464,7 +2469,8 @@
    "orman-oduncu-kampi",
    "orman-ork-kampi",
    "yeralti-nehri",
-   "orman-aciklik"
+   "orman-aciklik",
+   "derinlikler-buyuk-magara"
   ],
   "ad": "Giant Spider",
   "crSayi": 1
@@ -3030,7 +3036,8 @@
    "derinlikler-mezar-labirenti",
    "orman-heykel-magarasi",
    "yeralti-nehri",
-   "orman-aciklik"
+   "orman-aciklik",
+   "derinlikler-buyuk-magara"
   ],
   "ad": "Ettercap",
   "crSayi": 2
@@ -3374,7 +3381,8 @@
    "orman-oduncu-kampi",
    "orman-kemik-acikligi",
    "orman-heykel-magarasi",
-   "yeralti-nehri"
+   "yeralti-nehri",
+   "derinlikler-buyuk-magara"
   ],
   "ad": "Ogre",
   "crSayi": 2
@@ -4835,7 +4843,8 @@
    "derinlikler-mezar-labirenti",
    "derinlikler-mantar-magarasi",
    "orman-heykel-magarasi",
-   "yeralti-nehri"
+   "yeralti-nehri",
+   "derinlikler-buyuk-magara"
   ],
   "ad": "Troll",
   "crSayi": 5
@@ -5617,7 +5626,8 @@
    "derinlikler-mezar-labirenti",
    "derinlikler-mantar-magarasi",
    "orman-heykel-magarasi",
-   "yeralti-nehri"
+   "yeralti-nehri",
+   "derinlikler-buyuk-magara"
   ],
   "ad": "Aboleth",
   "crSayi": 10
@@ -5690,7 +5700,8 @@
    "derinlikler-mezar-labirenti",
    "derinlikler-mantar-magarasi",
    "orman-heykel-magarasi",
-   "yeralti-nehri"
+   "yeralti-nehri",
+   "derinlikler-buyuk-magara"
   ],
   "ad": "Stone Golem",
   "crSayi": 10
@@ -5759,7 +5770,8 @@
    "derinlikler-mezar-labirenti",
    "derinlikler-mantar-magarasi",
    "orman-heykel-magarasi",
-   "yeralti-nehri"
+   "yeralti-nehri",
+   "derinlikler-buyuk-magara"
   ],
   "ad": "Behir",
   "crSayi": 11
@@ -6156,7 +6168,8 @@
    "derinlikler-mezar-labirenti",
    "derinlikler-mantar-magarasi",
    "orman-heykel-magarasi",
-   "yeralti-nehri"
+   "yeralti-nehri",
+   "derinlikler-buyuk-magara"
   ],
   "ad": "Purple Worm",
   "crSayi": 15
