@@ -66,7 +66,7 @@ const GLOBAL_RULES = (layered = false, kenarli = false): Array<{ rule: MapRuleDa
 
 /** Varyantın Game Master'ın denetleyebildiği kuralları (kurulum paneli) + harita bağımsız mekanikler. */
 export function controllableRules(mapId: string, variantId: string, surum?: number): Array<{ rule: MapRuleData; spec: RuleControlSpec }> {
-  const map = getMap(mapId, { izgara: izgaraSurumu(surum ?? surumData.surum) });
+  const map = getMap(mapId, { izgara: izgaraSurumu(surum ?? surumData.surum), surum: surum ?? surumData.surum });
   const variant = map.variants.find((v) => v.id === variantId) ?? map.variants[0];
   // Görev HAVA-H3: kural sürümü < 125 savaşta haritanın taşınmış eski hava kuralları da denetlenir (kayıt/replay aynı).
   const own = variant?.rules ?? [];

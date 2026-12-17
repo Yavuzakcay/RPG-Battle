@@ -128,9 +128,9 @@ describe('V2-HARITA B3: 3 ft fikstürü', () => {
     expect(battle().state.multiHexMax).toBe('H');
   });
 
-  it('en büyük harita 52×28 (31×17 @5 ft, 3 ft karşılığı)', () => {
-    expect(MAX_GRID).toEqual({ cols: 52, rows: 28 });
-    // Kabul / ret (52×28 geçerli, 53 sütun geçersiz) src/ui/camera.test.ts'te MAX_GRID üzerinden.
+  it('en büyük harita 62×31 (LAV-GOLU-153: Lav Gölü; önce 52×28 = 31×17 @5 ft)', () => {
+    expect(MAX_GRID).toEqual({ cols: 62, rows: 31 });
+    // Kabul / ret (62×31 geçerli, 63 sütun geçersiz) src/ui/camera.test.ts'te MAX_GRID üzerinden.
   });
 });
 

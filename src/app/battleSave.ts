@@ -4,7 +4,7 @@
  * JSON ya da oynatılamayan günlük hata fırlatmaz, "yüklenemedi" sonucu döner.
  */
 import { replay, type BattleEvent } from '../battle';
-import { getMap, izgaraOf } from '../map/maps';
+import { getMap, haritaSecimi } from '../map/maps';
 import { createSession, type Session } from '../ui/session';
 import { externalSubclasses } from '../rules/subclasses';
 
@@ -56,17 +56,18 @@ export { SAVE_KEY, hasSavedBattle };
  * `sahteDost` (Old Friend kılığı), bağlı gövde türü `kalp` (Living Inn/Throne).
  * 41: Görev V2-HARITA-MEKANIK (kural sürümü 145): başlangıç durumunda `map.izgara` (v2 ızgara), `move.dikkatli`.
  * 42: Görev BUMERANG PR 1 (kural sürümü 147): `boomerang_thrown` olayı (savaşçıda `bumerangUcusta`).
+ * 43: Görev LAV-GOLU-153 (kural sürümü 153): başlangıç durumunda `map.haritaSurum` (dondurulmuş eski hâli olan haritanın güncel hâli).
  * Eski sürümler oynatılmaz: "yüklenemedi".
  */
-export const SAVE_VERSION = 42;
+export const SAVE_VERSION = 43;
 /**
- * Yüklenebilen sürümler: her sürümün olayları bir sonrakinin alt kümesi. 3–40: `map.izgara` yok (v1, 5 ft harita). 3–39: kopya alanı, kılık ve kalp gövdesi yok (reducer aynı okur). 3–38: imza kurulum olayı yok (reducer aynı okur). 3–37: `hexFeet` yok (5 ft ızgara; reducer aynı okur). 3–36: kuvvet kalkanı hasar etkisi yok (reducer aynı okur). 3–35: kale kapısı olayları yok (reducer aynı okur). 3–34: dalış yakalama olayı yok (reducer aynı okur). 33–34: aynı olay biçimi (34 yalnız kural sürümü ayrımı). 3–32: boss savunma ve çok faz alanları yok (reducer aynı okur). 3–31: açılış hamlesi alanı yok (reducer aynı okur). 3–30: zihin atlama olayları yok (reducer aynı okur). 3–29: Heroic Inspiration verme olayı yok (reducer aynı okur). 3–28: sakatlık alanı yok (reducer aynı okur). 3–27: yarı can fazı olayı yok (reducer aynı okur). 3–26: Pact havuzu olayı yok (reducer aynı okur). 3–25: KARAR104 olayları yok (reducer aynı okur). 3–24: KARAR101 olayları yok (reducer aynı okur). 3–23: Ready olayı yok (reducer aynı okur). 3–22: nesne ağırlığı/ortak taşıma yok (reducer aynı okur; kural sürümü 79 ve altı eski kurallar). 3: görünümü olmayan masumlar tohumlu
+ * Yüklenebilen sürümler: her sürümün olayları bir sonrakinin alt kümesi. 3–42: `map.haritaSurum` yok (v2 savaşı dondurulmuş eski harita hâlini açar). 3–40: `map.izgara` yok (v1, 5 ft harita). 3–39: kopya alanı, kılık ve kalp gövdesi yok (reducer aynı okur). 3–38: imza kurulum olayı yok (reducer aynı okur). 3–37: `hexFeet` yok (5 ft ızgara; reducer aynı okur). 3–36: kuvvet kalkanı hasar etkisi yok (reducer aynı okur). 3–35: kale kapısı olayları yok (reducer aynı okur). 3–34: dalış yakalama olayı yok (reducer aynı okur). 33–34: aynı olay biçimi (34 yalnız kural sürümü ayrımı). 3–32: boss savunma ve çok faz alanları yok (reducer aynı okur). 3–31: açılış hamlesi alanı yok (reducer aynı okur). 3–30: zihin atlama olayları yok (reducer aynı okur). 3–29: Heroic Inspiration verme olayı yok (reducer aynı okur). 3–28: sakatlık alanı yok (reducer aynı okur). 3–27: yarı can fazı olayı yok (reducer aynı okur). 3–26: Pact havuzu olayı yok (reducer aynı okur). 3–25: KARAR104 olayları yok (reducer aynı okur). 3–24: KARAR101 olayları yok (reducer aynı okur). 3–23: Ready olayı yok (reducer aynı okur). 3–22: nesne ağırlığı/ortak taşıma yok (reducer aynı okur; kural sürümü 79 ve altı eski kurallar). 3: görünümü olmayan masumlar tohumlu
  * varsayılana düşer. 3–4: zar modu yok (otomatik), zar kaydı yok. 3–6: kaynaklar üç alanlı nesne (sıfırlar dahil);
  * yeni kayıt biçimiyle aynı okunur (olmayan kaynak 0). 3–7: ustalık olayı yok (savaşçılarda işaret yok). 3–8: Rage olayları yok
  * (Barbarian savaşçısında Rage alanları yok: Rage düğmesi görünmez). 3–9: yan el yok. 3–10: Paladin alanları yok (özellik düğmeleri görünmez). 3–11: Monk alanları yok.
  * 3–21: dikkat dağıtma, eşya kullanımı ve Legendary Resistance yok (reducer aynı okur). 3–20: doğaçlama silah ve anahtar nesnesi yok (reducer aynı okur). 3–19: geçmiş yok (savaşçılarda `backgroundId` yok; eski karakterler geçmişsiz oynar). 3–18: büyü alanı yok (haritada `zones` yok). 3–17: Görev F alanları yok (savaşçılarda işaret yok: özellikler çalışmaz, eski davranış). 3–16: `content` yok (dış içerik yoktu). 3–15: alan olayı yok (nefesler tek hedefli `save_resolved`; reducer aynı okur). 3–14: çağrılmış yaratık yok. 3–13: etki alanları yok (Bless vb. çalışmıyordu; savaşçılarda `effects` yok). 3–12: tepki alanları yok (fırsat saldırısı ve Deflect Attacks `action_used`/`deflected` ile harcanmış; reducer ikisini de okur).
  */
-export const LOADABLE_VERSIONS: readonly number[] = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42];
+export const LOADABLE_VERSIONS: readonly number[] = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43];
 
 /** `hp`: düşman HP görünürlüğü (Görev OD1B; yalnız görünüm, olay biçimi aynı: sürüm artmaz; yoksa Tam). */
 interface SaveFile { version: number; savedAt: string; events: BattleEvent[]; content?: string[]; hp?: HpVis }
@@ -112,7 +113,7 @@ export function migrateFlippedMaps(events: BattleEvent[]): BattleEvent[] {
     if (e.type !== 'battle_started' || !e.state.map) return e;
     const m = e.state.map;
     try {
-      const same = (o: boolean) => getMap(m.id, { variantId: m.variantId, mirrored: o, izgara: izgaraOf(m) }).tiles.join('\n') === m.tiles.join('\n');
+      const same = (o: boolean) => getMap(m.id, { variantId: m.variantId, mirrored: o, ...haritaSecimi(m) }).tiles.join('\n') === m.tiles.join('\n');
       if (same(m.mirrored) || !same(!m.mirrored)) return e;
       return { ...e, state: { ...e.state, map: { ...m, mirrored: !m.mirrored } } };
     } catch {

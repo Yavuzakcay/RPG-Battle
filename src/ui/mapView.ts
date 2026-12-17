@@ -21,7 +21,7 @@ import { moveCostFn, speedHexes, terrainAt } from '../battle/movement';
 import { terrainSpellOn, terrainTags } from '../battle/terrainSpell';
 import { checkReach, monsterAttackReach, optionReach, spellReach, type Reach } from '../battle/range';
 import { hideInfo } from './stealthView';
-import { getMap, izgaraOf } from '../map/maps';
+import { getMap, haritaSecimi } from '../map/maps';
 import { kenarsiz } from '../battle/darKenar';
 import { TRIGGERED, activeRules, darkRule, dimLightOn, isBog, lightLevels, litHexes, ruleHex, ruleOf } from '../battle/maprules';
 import { gateAt } from '../battle/mapcommands';
@@ -290,7 +290,7 @@ export function terrainInfo(state: BattleState, o: Offset, actor?: Combatant, op
 /** Kurulumda bir tarafın başlangıç altıgenleri. */
 export function startZoneOf(state: BattleState, side: Combatant['side']): Offset[] {
   if (!state.map) return [];
-  const map = getMap(state.map.id, { mirrored: state.map.mirrored, variantId: state.map.variantId, izgara: izgaraOf(state.map) });
+  const map = getMap(state.map.id, { mirrored: state.map.mirrored, variantId: state.map.variantId, ...haritaSecimi(state.map) });
   return side === 'party' ? map.startZones.players : map.startZones.enemies;
 }
 
