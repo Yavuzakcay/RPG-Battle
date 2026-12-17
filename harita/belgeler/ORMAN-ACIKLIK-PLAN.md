@@ -1,6 +1,6 @@
-# Orman açıklığı (açık ejder haritası) planı
+# Orman Açıklığı (açık ejder haritası) planı
 
-Durum: **plan, kod yok** (2026-12-17, kullanıcı yanıtlarıyla güncellendi). Uygulama kullanıcı onayından sonra ayrı PR'da yapılacak.
+Durum: **plan, kod yok** (2026-12-17, kullanıcı yanıtları ve görsellerle güncellendi). Uygulama kullanıcı onayından sonra ayrı PR'da.
 
 ## 1. Neden
 
@@ -10,77 +10,82 @@ Durum: **plan, kod yok** (2026-12-17, kullanıcı yanıtlarıyla güncellendi). 
 
 ## 2. Hedef
 
-Yeni v2 harita **Orman Açıklığı**, düz **açık** ejder haritası (yuva değil; yuva yalnız Lav Gölü'nde). Kimlik önerisi
-`orman-ejder-acikligi`, dosya tabanı aynı. v1'i yok; Ejder Mezarı (`col-ejder-mezari`) gibi ızgara dosyasındaki `harita` bloğu ve
-`yerler` poligonlarıyla derlenir (`derle.ts` `derleYeni`).
+Yeni v2 harita **Orman Açıklığı** (EN *Forest Clearing*), düz **açık** harita (yuva değil; yuva yalnız Lav Gölü'nde). Kimlik
+**`orman-aciklik`**, dosya tabanı aynı, bölge `orman`. v1'i yok; Ejder Mezarı (`col-ejder-mezari`) gibi ızgara dosyasındaki `harita`
+bloğu ve `yerler` poligonlarıyla derlenir (`derle.ts` `derleYeni`).
 
-- **Görseller:** kullanıcının iki görseli, gündüz ve gece, 2:1. Ham PNG'ler `assets-ham/harita-v2/orman/` (depo dışı). Gece aynı
-  ızgarayı kullanır; gece karesi gündüzle üst üste gelmezse Orman paketindeki gibi `hiza` (ölçek + kayma) yazılır.
-- **Varyantlar:** `gunduz` ve `gece` (Orman paketinin öbür haritaları gibi; gece ışıkları görselde ne varsa ona göre).
-- **Yeni mekanik yok.** Zemin harfleri mevcut tablodan: ağaç/sık orman engel ya da yarı engel, çalılık gizlenme yeri (`hide`),
-  kütük siperi (`logCover`) görselde kütük varsa, sığ su görselde dere varsa.
+- **Görseller:** gündüz + gece, 2:1, **aynı kadraj** (iki görsel üst üste aynı; `hiza` gerekmez). Ölçüm kullanıcının gönderdiği
+  2000×1000 kopyalardan; ham görsel daha büyükse oran aynı kaldıkça ızgara geçerli, köşeler ham pikselde yazılır.
+- **Varyantlar:** `gunduz`, `gece` (gece ışığı görselde yok: ay ışığı açıklığın ortasında, ayrı ışık kaynağı yazılmaz).
+- **Yeni mekanik yok.**
 
-## 3. Izgara (görselden ölçülecek)
+## 3. Izgara: **41×21 (861 hücre)**
 
-Kural (kullanıcı): ortadaki açık alanın çapı **en az 10 hücre**, Gargantuan (37 hücre, 7 geniş) rahat sığar; görselin 2:1 oranına uyan
-**en küçük** ızgara seçilir.
+Kural: ortadaki açık alanın çapı en az 10 hücre, Gargantuan (37 hücre, 7 geniş) rahat sığar, 2:1 orana uyan en küçük ızgara
+(sütun : satır = 2 : 1, Lav Gölü 62×31 gibi; adaylar 41×21 … 52×26).
 
-Lav Gölü'nde (2880×1440, 2:1) ızgara 62×31, yani sütun : satır = 2 : 1; aynı oran kullanılır. Hücre genişliği = görsel eni / sütun
-sayısı, bu yüzden en küçük sütun sayısı:
+- **Ölçüm:** 41×21'de hücre ≈ 48,8 × 47,6 px (2000×1000 kopyada). Açıklığın çimenli kısmı yatayda ≈ 520–1480 px (≈ 20 sütun), dikeyde
+  ≈ 250–760 px (≈ 11 satır). 10 hücre çaplı daire (yarıçap 5, 91 hücre) ve Gargantuan gövdesi tamamen çimende; ağaç, kaya ya da kütüğe
+  değmiyor. Daha büyük aday gerekmiyor.
+- **G çapası:** sütun **21**, satır **11** (1 tabanlı). Gövde: sütun 18–24, satır 8–14.
 
-> sütun ≥ 10 × görsel eni / açık alanın piksel çapı
+Bölgeler (1 tabanlı sütun, satır; yaklaşık, derlemede poligonla kesinleşir):
 
-| Izgara | Hücre | Açık alan görsel eninin en az ne kadarı olmalı | Not |
+| Öğe | Görsel (2000×1000 px) | Izgara | Zemin |
 |---|---|---|---|
-| 41×21 | 861 | %24,4 | en küçük aday |
-| 44×22 | 968 | %22,7 | |
-| 46×23 | 1058 | %21,7 | |
-| 48×24 | 1152 | %20,8 | |
-| 50×25 | 1250 | %20,0 | |
-| 52×26 | 1352 | %19,2 | en büyük aday |
+| Açıklık (çimen) | 520–1480, 250–760 | 11–30, 6–16 | düz |
+| Patikalar (4 ağız: kuzeybatı, kuzeydoğu, doğu, güney) | — | kenarlar | düz |
+| Dere ve şelalecik | 0–600, 560–1000 (çapraz) | 1–12, 12–21 | sığ su `w`; basamak taşları düz |
+| Kütük (kuzey) | 1130–1300, 180–270 | 24–27, 4–6 | kütük siperi `k` |
+| Kütük (güney) | 1100–1250, 820–920 | 23–26, 18–20 | kütük siperi `k` |
+| Yosunlu kaya (kuzey) | 690–800, 180–240 | 15–17, 4–5 | yarı engel |
+| Ağaç gövdeleri | görselden | — | engel (yalnız taban; taç görsel) |
+| Sık orman (kenarlar) | görselden | — | engel / harita dışı |
+| Çalılık | görselden | — | gizlenme yeri (`hide`) |
+| Küçük taşlar, otlar | — | — | süs |
 
-- **Seçim:** görselde açık alanın en dar yerdeki piksel çapı ölçülür, tablodan koşulu sağlayan ilk satır alınır. Ölçüm görselin
-  perspektifli düzleminde yapılır (köşeler `izgara.kose`); açıklık dar ekseninde de 10 hücre olmalı.
-- **G yeri:** Kadim Yeşil'in çapası açık alanın ortası (yaklaşık sütun C/2, satır R/2; kesin hücre görselden). Gövdenin 37 hücresi
-  açık alanda, hiçbiri ağaç/engel değil; test denetler.
-- **Başlangıç bölgeleri:** parti batı kenarda, ejderha açıklığın ortasında ya da doğu yarısında. Otomatik yerleşim Gargantuan'ı
-  açıklığa koymalı (Lav Gölü'ndeki ⚠ "uyanık savaşta düşman bölgesine kondu" durumu burada olmamalı: düşman başlangıç poligonu
-  açıklığı kapsar).
-- Kesin boyut, hücre sayısı, açık alan çapı ve G çapası görseller gelince bu bölüme yazılır. **Görseller bu oturuma ulaşmadı**
-  (ekler yükleme klasöründe yok); ölçüm için yeniden gönderilmeleri ya da `assets-ham/harita-v2/orman/` dosya adlarının bildirilmesi
-  gerekiyor.
+- **Başlangıç bölgeleri:** parti güney patika ağzı (sütun 19–24, satır 17–21); düşman (Kadim Yeşil + eşlik edenler) açıklık, G çapası
+  bölgenin içinde (otomatik yerleşim Gargantuan'ı açıklığa koyar; Lav Gölü'ndeki "uyanık savaşta düşman bölgesine kondu" ⚠ burada
+  olmamalı, test denetler).
 
 ## 4. Bağlanacak satırlar (kullanıcı kararı)
 
 | Satır | Bugün | Plan |
 |---|---|---|
-| Kadim Yeşil (`ancient-green-dragon`) Normal + Kolay | Oduncu Kampı (geçici) | **Orman Açıklığı** (Normal ve Kolay aynı harita) |
+| Kadim Yeşil (`ancient-green-dragon`) Normal + Kolay | Oduncu Kampı (geçici) | **Orman Açıklığı** (ikisi aynı harita) |
 | Yetişkin Yeşil (`adult-green-dragon`) | Patika (20. seviye listesi Adult Green + Troll) | **Değişmez** |
 | Genç / Yavru Yeşil | Kemik Açıklığı, Patika gecesi | Değişmez |
 
-Orman'daki başka Gargantuan satırı yok (Orman'da yalnız Kadim Yeşil). Bölge üreteci (`data/bolge-karsilasma.json`) Orman haritası
-olarak Patika'yı kullanmaya devam eder; değişmez.
+Orman'da başka Gargantuan satırı yok. Bölge üreteci Orman için Patika'da kalır.
 
-## 5. Uygulama adımları (onaydan sonra)
+## 5. Dosyalar (Plan B: görselli derleme kullanıcıda, Ejder Mezarı gibi)
 
-1. Görselleri al, açık alanı ölç, §3'ten ızgarayı seç, kullanıcıya boyut + hücre sayısı + G çapasıyla bildir.
-2. Izgara dosyası `harita/orman/izgara/orman-ejder-acikligi.json`: `izgara` (4 köşe), `maske`, `engeller`, `yariEngel`, `zemin`
-   poligonları, `yerler` (parti ve düşman başlangıçları), görselde gece `hiza` gerekirse, `harita` bloğu (`name`/`nameEn`,
-   `environmentId: orman`, `hide`, `variants: gunduz, gece`), `durum: onayli`.
-3. Derleme: `npm run v2-derle -- orman-ejder-acikligi --gorsel` (görsel yokken derleme testi Ejder Mezarı gibi yalnız "görsel yok"
-   adımını atlar).
-4. Bölge listesi (`harita/_ortak/harita-bolgeleri.json`, Orman) ve görünen adlar TR/EN.
-5. Senaryo `data/sim-senaryolar.json` (`orman-ejder`), `data/sim-boss.json` `ancient-green-dragon` → yeni senaryo; eski ölçümler
-   `bekliyor` listesine gerekçesiyle. `data/monster-ortamlari.json`: senaryodaki düşmanların ortamına yeni kimlik (balance.test).
-6. Testler: Gargantuan tam gövdeyle (37 hücre, kırpmasız) kurulur, parti ve ejderha karşılıklı yürür (`src/sim/ejderBiyom.test.ts`
-   deseni), bölge denetimi (yeşil → orman) geçer; gece ve gündüz aynı ızgara; `check:harita`.
-7. 100 tohum ölçüm (Normal + Kolay), kayıt `bossDengeKaydet`. Düzeltme yok, sonuç kullanıcıya.
+| Dosya | Kim | Not |
+|---|---|---|
+| `assets-ham/harita-v2/orman/orman-aciklik.png` | kullanıcı | gündüz ham görsel (depo dışı; jpg ise adı `.jpg`, bildir) |
+| `assets-ham/harita-v2/orman/orman-aciklik-gece.png` | kullanıcı | gece ham görsel, aynı boyut |
+| `harita/orman/izgara/orman-aciklik.json` | ben | ızgara + `harita` bloğu; `gorseller[].dosya` yukarıdaki iki yol, `boyut` ham görselin pikseli |
+| `harita/orman/izgara/orman-aciklik.harita.json` | ben (`npm run v2-derle -- orman-aciklik`) | derlenmiş harita, elle düzenlenmez |
+| `public/maps/orman/orman-aciklik-v2.webp` | kullanıcı (`npm run v2-derle -- orman-aciklik --gorsel`) | gündüz oyun görseli |
+| `public/maps/orman/orman-aciklik-gece-v2.webp` | kullanıcı (aynı komut) | gece oyun görseli |
 
-## 6. Sürüm
+Ham görselin pikseli 2000×1000'den farklıysa (ör. 2880×1440) bildirilsin; köşeler o boyuta yazılır. Görsel gelene dek derleme testi
+Ejder Mezarı gibi yalnız "görsel yok" adımını atlar.
 
-Yeni harita, v1'i yok, eski kayıtların açtığı bir haritanın yerine geçmiyor: **kural sürümü ve kayıt sürümü değişmez** (Ejder Mezarı
-ile aynı; doğrulandı: `getMap` yeni kimliği v1'de de v2 hâliyle açar, eski kayıtlarda bu kimlik yok).
+## 6. Uygulama adımları (onaydan sonra)
 
-## 7. Serüven
+1. `harita/orman/izgara/orman-aciklik.json`: `izgara` (41×21, 4 köşe), `maske`, `engeller`, `yariEngel`, `zemin` (§3 tablo), `yerler`
+   (başlangıçlar), `harita` bloğu (`name` "Orman Açıklığı", `nameEn` "Forest Clearing", `environmentId: orman`, `hide`, `variants:
+   gunduz, gece`), `durum: onayli`; derleme.
+2. Bölge listesi (`harita/_ortak/harita-bolgeleri.json`, Orman) ve görünen adlar TR/EN.
+3. Senaryo `data/sim-senaryolar.json` `orman-aciklik`, `data/sim-boss.json` `ancient-green-dragon` → yeni senaryo; eski ölçümler
+   `bekliyor` listesine gerekçesiyle; `data/monster-ortamlari.json` senaryodaki düşmanlara yeni kimlik (balance.test).
+4. Testler: Gargantuan 37 hücre kırpmasız kurulur, G çapası açıklıkta; parti ve ejderha karşılıklı yürür (`ejderBiyom.test.ts`
+   deseni); bölge denetimi (yeşil → orman); gündüz ve gece aynı ızgara; `check:harita`.
+5. 100 tohum ölçüm (Normal + Kolay), kayıt `bossDengeKaydet`; düzeltme yok.
 
-Serüven düğümüne **bağlanmaz** (kullanıcı kararı); Serüven aşamasında ele alınır. Yalnız Game Master seçicisi ve sim.
+## 7. Sürüm ve Serüven
+
+- Yeni harita, v1'i yok, eski kayıtların açtığı bir haritanın yerine geçmiyor: **kural sürümü ve kayıt sürümü değişmez** (Ejder Mezarı
+  ile aynı; `getMap` yeni kimliği v1 ızgarasında da v2 hâliyle açar).
+- Serüven düğümüne **bağlanmaz**; Serüven aşamasında.
