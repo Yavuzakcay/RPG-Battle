@@ -1106,7 +1106,7 @@
     {
       "id": "ancient-blue-dragon",
       "ad": "Mavi ejderha (Kadim, SRD)",
-      "senaryo": "k29-col-gemi-enkazi",
+      "senaryo": "col-ejder-mezari",
       "seviye": 20,
       "normal": {
         "ancient-blue-dragon": 1,
@@ -1186,7 +1186,7 @@
     {
       "id": "ancient-green-dragon",
       "ad": "Yeşil ejderha (Kadim, SRD)",
-      "senaryo": "orman",
+      "senaryo": "orman-oduncu",
       "seviye": 20,
       "normal": {
         "ancient-green-dragon": 1,
@@ -1349,7 +1349,7 @@
     {
       "id": "ancient-white-dragon",
       "ad": "Beyaz ejderha (Kadim, SRD)",
-      "senaryo": "k29-buzul-kayalik",
+      "senaryo": "k29-buzul-acik",
       "seviye": 20,
       "normal": {
         "ancient-white-dragon": 1,
@@ -1361,7 +1361,7 @@
         "adult-white-dragon": 1,
         "young-white-dragon": 1
       },
-      "kolaySenaryo": "k29-buzul-kayalik",
+      "kolaySenaryo": "k29-buzul-acik",
       "element": "cold",
       "aile": "white",
       "evre": 4,
@@ -1427,7 +1427,7 @@
     {
       "id": "ancient-brass-dragon",
       "ad": "Pirinç ejderha (Kadim, SRD)",
-      "senaryo": "k29-col-gemi-enkazi",
+      "senaryo": "col-ejder-mezari",
       "seviye": 20,
       "normal": {
         "ancient-brass-dragon": 1,
@@ -1665,7 +1665,7 @@
     {
       "id": "ancient-gold-dragon",
       "ad": "Altın ejderha (Kadim, SRD)",
-      "senaryo": "k29-col-gemi-enkazi",
+      "senaryo": "col-ejder-mezari",
       "seviye": 20,
       "normal": {
         "ancient-gold-dragon": 1,
@@ -1744,7 +1744,7 @@
     {
       "id": "ancient-silver-dragon",
       "ad": "Gümüş ejderha (Kadim, SRD)",
-      "senaryo": "k29-buzul-kayalik",
+      "senaryo": "k29-buzul-acik",
       "seviye": 20,
       "normal": {
         "ancient-silver-dragon": 1

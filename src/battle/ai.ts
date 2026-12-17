@@ -103,7 +103,7 @@ import { bestAim, monsterAreaOf, pickArea } from './areaAttack';
 import { multiSpecOf, multiTotal } from './monsters';
 import { abilitiesOf, abilityReady } from './monsterAbilities';
 import { checkReach as reachOk, monsterAttackReach as atkReach } from './range';
-import type { MultiStep } from './types';
+import type { CombatantAttack, MultiStep } from './types';
 import { center as hexCenter } from '../rules/area';
 import { nesneUzakligi, objectAttackCommand, objectRisk } from './objects';
 import { goalStatus, leafGoals } from './goals';
@@ -118,6 +118,7 @@ import type { Spell } from '../data/types';
 import aiData from '../../data/yapay-zeka.json';
 import { kapiKolOn } from './kapiKolSurum';
 import { omegaYzOn } from './omegaYzSurum';
+import { menzilliSaldiri, ucusYz152On } from './ucusYz152Surum';
 import { moduleSlots } from './moduleHooks';
 
 /** Kuyruk 41b: yenilenen hedefe ateş/asit (yenilenmeyi keser) seçeneğinin puan çarpanı. */
@@ -125,6 +126,8 @@ const REGEN_CUT: number = aiData.yenilenmeKesme;
 /** Görev DENGE-SIFIR (138+): yalnız büyüye inmiş Multiattack'ta saldırı yerine yürüme (`data/yapay-zeka.json` `dengeSifir`). */
 const DS = aiData.dengeSifir;
 const cutsRegen = (type: string | undefined): boolean => type === 'fire' || type === 'acid';
+/** YENILENME-151: hedefin yenilenmesini ateş/asit keser mi (151+ yalnız Troll ailesi; alan yoksa eski davranış). */
+const regenCuttable = (t: Combatant): boolean => t.regeneration > 0 && t.regenAtesAsit !== false;
 import { resourceLeft, type AttackOption, type BattleState, type Combatant, type Command, type CommandContext, type CunningOption } from './types';
 import { climbs, fliesOrHovers, flySpeed, groundBound, isAirborne } from './flight';
 import { altitudeCapFt, altitudeOf, climbCapFt, climbingAloft, wallHex } from './altitude';
@@ -395,7 +398,7 @@ function partyOptions(actor: Combatant, target: Combatant, state?: BattleState):
     const pactExtra = o.pact && actor.economy.attacksLeft <= 0 ? Math.max(0, (actor.pactAttacks ?? 0) - actor.attacksPerAction) * avg(o.damage) : 0;
     // Görev BOSS-ATOLYESI (124+): büyüsüz silaha bağışık/dirençli hedefe büyüsüz silahın puanı 0 / yarı (büyülü silah öne geçer).
     const base = (avg(o.damage) + mastery + pactExtra + (opens && off ? avg(off.damage) : 0)) * (state ? guardFactor(state, actor, target, o) : 1);
-    out.push({ cmd: { type: 'attack', actorId: actor.id, targetId: target.id, option: o }, score: target.regeneration > 0 && cutsRegen(o.damageType) ? base * REGEN_CUT : base });
+    out.push({ cmd: { type: 'attack', actorId: actor.id, targetId: target.id, option: o }, score: regenCuttable(target) && cutsRegen(o.damageType) ? base * REGEN_CUT : base });
   }
   for (const s of castable(actor)) {
     const m = s.mechanics;
@@ -414,7 +417,7 @@ function partyOptions(actor: Combatant, target: Combatant, state?: BattleState):
     // dezavantajlı); hedefi öldürmeyecekse puan yarıya iner (yine de en iyi seçenekse atılır).
     const fire = (choice ?? m.damageType) === 'fire';
     const steam = !!state && fire && !!target.pos && surfacesReact(state) && isWater(state, target.pos) && avg(m.damage) * rays * scale < target.hp;
-    const regen = target.regeneration > 0 && cutsRegen(choice ?? m.damageType) ? REGEN_CUT : 1;
+    const regen = regenCuttable(target) && cutsRegen(choice ?? m.damageType) ? REGEN_CUT : 1;
     out.push({ cmd: { type: 'cast_spell', actorId: actor.id, spellName: s.name, targetId: target.id, ...(choice ? { choice } : {}) },
       score: (steam ? base * STEAM_PENALTY : base) * regen });
   }
@@ -2114,7 +2117,10 @@ function bossFlightMove(state: BattleState, actor: Combatant): Command | null {
   if (!actor.economy.action || actor.economy.attacksLeft > 0) return null;
   const ground = foesOf(state, actor).filter((f) => f.pos && !isAirborne(f));
   if (!ground.length) return null;
-  const threat = (h: Offset) => ground.some((f) => adjacentFt(distance(f.pos as Offset, h), state));
+  // Görev UCUS-YZ-152 (152+): tehdit gövdeden (çok altıgenli gövdeye bitişik düşman); 151 ve altı merkezden.
+  const threat = ucusYz152On(state)
+    ? (h: Offset) => ground.some((f) => adjacentFt(footprintDistance(bodyAt(state, actor, h), bodyOf(state, f)), state))
+    : (h: Offset) => ground.some((f) => adjacentFt(distance(f.pos as Offset, h), state));
   if (!threat(actor.pos)) return null;
   const size = { cols: state.map.tiles[0]?.length ?? 0, rows: state.map.tiles.length };
   const budget = speedHexes(actor, state) - actor.movementUsed;
@@ -3171,10 +3177,12 @@ function rangedCommand(cmd: Command | null, state?: BattleState, actor?: Combata
   // Kuyruk K73b (sürüm 63+): canavar saldırısı (düşman tarafındaki uçan okçu): saldırının kendisi ya da Multiattack planının
   // bütün saldırıları menzilli; plansız Multiattack'ta hedef bitişik değilse.
   if (state && actor && k73bOn(state)) {
-    if (cmd.type === 'monster_attack') return !!actor.attacks[cmd.attackIndex]?.ranged;
+    // Görev UCUS-YZ-152 (152+): hat biçimli alan saldırısı (hat nefesi; veride `ranged: false`) da menzilli.
+    const uzak = (a: CombatantAttack | undefined): boolean => menzilliSaldiri(state, a);
+    if (cmd.type === 'monster_attack') return uzak(actor.attacks[cmd.attackIndex]);
     if (cmd.type === 'multiattack') {
       const steps = (cmd.plan ?? []).filter((x) => x.attack);
-      if (steps.length) return steps.every((x) => actor.attacks.find((a) => a.name === x.attack)?.ranged);
+      if (steps.length) return steps.every((x) => uzak(actor.attacks.find((a) => a.name === x.attack)));
       const t = state.combatants[cmd.targetId];
       return !!t?.pos && !!actor.pos && !adjacentFt(gap(state, actor, t), state);
     }
