@@ -31335,7 +31335,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Dart: 1d8 ezici; Finesse, Thrown (20/60 ft (geri döner)); ustalığı Vex.",
+      "metin": "Taban Dart: 1d8 ezici; Finesse, Thrown; menzil 20/60 ft (geri döner); ustalığı Vex.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dart` (data/esya-silah-bagi.json)."
      },
@@ -31414,7 +31414,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Dart: 1d8 ezici; Finesse, Thrown (20/60 ft (geri döner)); ustalığı Vex. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "metin": "Taban Dart: 1d8 ezici; Finesse, Thrown; menzil 20/60 ft (geri döner); ustalığı Vex. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dart` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -31493,7 +31493,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Dart: 1d8 ezici; Finesse, Thrown (20/60 ft (geri döner)); ustalığı Vex. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "metin": "Taban Dart: 1d8 ezici; Finesse, Thrown; menzil 20/60 ft (geri döner); ustalığı Vex. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dart` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -31578,7 +31578,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Dart: 1d8 ezici; Finesse, Thrown (20/60 ft (geri döner)); ustalığı Vex. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "metin": "Taban Dart: 1d8 ezici; Finesse, Thrown; menzil 20/60 ft (geri döner); ustalığı Vex. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dart` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -31663,7 +31663,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Dart: 1d8 ezici; Finesse, Thrown (20/60 ft (geri döner)); ustalığı Vex. Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
+      "metin": "Taban Dart: 1d8 ezici; Finesse, Thrown; menzil 20/60 ft (geri döner); ustalığı Vex. Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dart` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -31748,7 +31748,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Dart: 1d8 ezici; Finesse, Thrown (20/60 ft (geri döner)); ustalığı Vex. Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
+      "metin": "Taban Dart: 1d8 ezici; Finesse, Thrown; menzil 20/60 ft (geri döner); ustalığı Vex. Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dart` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -31833,7 +31833,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Dart: 1d8 ezici; Finesse, Thrown (20/60 ft (geri döner)); ustalığı Vex. Saldırı ve hasar zarlarına +3 (yalnız bu silahla).",
+      "metin": "Taban Dart: 1d8 ezici; Finesse, Thrown; menzil 20/60 ft (geri döner); ustalığı Vex. Saldırı ve hasar zarlarına +3 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dart` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
