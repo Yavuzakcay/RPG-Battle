@@ -2,6 +2,25 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## LISTE-TASIMA: Gargantuan satırları sığan haritalara (2026-12-17; kullanıcı kararı, geçici; yalnız veri, kural sürümü aynı, denge ölçümü yeniden ölçüm turunda)
+
+GARGANTUAN-UCUS taraması: aşağıdaki satırlar v2'de 35×18'den küçük haritada (Gargantuan 37 altıgen sığmıyor) motorun Huge yedeğiyle
+(`multiHexMax: 'H'`) kuruluyordu.
+- **Bronz ejderha:** `bronz-deniz-gemi` (Güverte, 25×12) 20. seviye `ancient-bronze-dragon` → `adult-bronze-dragon` (Huge). Kadim Bronz
+  `bronz-deniz-ada`'da (35×20) kalır (sim-boss satırı da Ada'da).
+- **Kadim Yeşil:** `data/sim-boss.json` `ancient-green-dragon` `orman` (Dere Kenarı, 25×12) → `orman-oduncu` (Oduncu Kampı, v2 52×28);
+  geçici, Orman'a kendi ejder haritası gelince değişir. Ölçüm kilidinde (`data/boss-denge-olcum.json`) iki satır `bekliyor`.
+- **Patika (Serüven `orman` düğümü):** `orman` 20. seviye listesi `ancient-green-dragon` + Troll → `adult-green-dragon` + Troll (Troll
+  aynen bırakıldı; yalnız Kadim → Yetişkin).
+- **Gonca-i Bükrek:** `data/sim-yeni.json` `col` (gizli klasik Çöl, 25×12) → `k29-col-vaha` (Vaha, 35×18). **Neden Vaha:** Vaha'nın
+  kum pususu (`wormAmbush`, kural sürümü 123'ten beri yaratığı Bükrek Yavrusu) bu boss'un kendi yavrusunu kumdan çıkarıyor: ana solucanın
+  yuvası olarak tematik ve mekanik olarak tek uyan harita. Gemi Enkazı'nın kendi mekaniği çürük güverte (`rottenDeck`), solucanla ilgisi
+  yok; üstelik Kadim Mavi/Pirinç/Altın satırları zaten orada. ⚠ Pusu savaşa ek yavru katar: ölçüm bunu içerecek. Geçici, Ejder Mezarı
+  hazır olunca değişebilir.
+- **Dokunulmadı:** Ancient Red ve uyuyan varyantı (`volkan` 35×17; Lav Gölü büyütülünce), `col` 20 (Ancient Blue; gizli harita).
+- **Doğrulama:** sim-senaryolar/sim-boss/sim-yeni kurulum taraması: taşınan üç satır tam Gargantuan gövdesiyle kuruluyor, Gemi ve
+  Patika'da Gargantuan yok, kurulum hatası 0. Ölçüm yok (yeniden ölçüm turu).
+
 ## GARGANTUAN-UCUS: havadaki jeton ve Gargantuan seçici uyarıları (2026-12-16; yalnız görünüm, kural sürümü ve kayıt sürümü aynı)
 
 - **Denetim:** v2 (3 ft) haritada Kadim Beyaz Ejderha: havadaki jeton yerdekinden ayırt edilmiyordu (yükselme en çok 25 px, 30 ft ile 60 ft
