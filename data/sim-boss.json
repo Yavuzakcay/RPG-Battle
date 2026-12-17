@@ -1186,7 +1186,7 @@
     {
       "id": "ancient-green-dragon",
       "ad": "Yeşil ejderha (Kadim, SRD)",
-      "senaryo": "orman",
+      "senaryo": "orman-oduncu",
       "seviye": 20,
       "normal": {
         "ancient-green-dragon": 1,
@@ -1349,7 +1349,7 @@
     {
       "id": "ancient-white-dragon",
       "ad": "Beyaz ejderha (Kadim, SRD)",
-      "senaryo": "k29-buzul-tapinak",
+      "senaryo": "k29-buzul-kayalik",
       "seviye": 20,
       "normal": {
         "ancient-white-dragon": 1,
@@ -1361,7 +1361,7 @@
         "adult-white-dragon": 1,
         "young-white-dragon": 1
       },
-      "kolaySenaryo": "k29-buzul-tapinak",
+      "kolaySenaryo": "k29-buzul-kayalik",
       "element": "cold",
       "aile": "white",
       "evre": 4,
@@ -1744,7 +1744,7 @@
     {
       "id": "ancient-silver-dragon",
       "ad": "Gümüş ejderha (Kadim, SRD)",
-      "senaryo": "k29-buzul-tapinak",
+      "senaryo": "k29-buzul-kayalik",
       "seviye": 20,
       "normal": {
         "ancient-silver-dragon": 1

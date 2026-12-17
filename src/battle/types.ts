@@ -1017,6 +1017,8 @@ export interface Combatant {
   burrowFt?: number;
   /** Kuyruk K73c (sürüm 64+): yer altında (kazarak; `altitude_changed.burrow`, irtifa eksi). Hedeflenemez, saldıramaz. */
   burrowed?: true;
+  /** Görev OMEGA-YZ-150 (150+, yalnız yapay zekânın okuduğu sayaç): kendi turunu art arda yer altında bitirme sayısı (reducer `turn_ended`). */
+  yerAltiTur?: number;
   senses?: { blindsight?: number; truesight?: number; tremorsense?: number };
   /** Kuyruk 19: içinde bulunduğu auranın verdiği dirençler (Aura of Life; reducer `syncAuras`). */
   auraResist?: string[];
@@ -1308,6 +1310,10 @@ export interface Combatant {
   regenBlocked: boolean;
   /** 0 HP'ye düştü ama turu başında yenilenip ayağa kalkabilir. */
   regenPending: boolean;
+  /** Görev YENILENME-149 (149+ kurulan canavar): 0 HP'den kalkar mı (`data/yenilenme.json`); yoksa (148 ve altı) eski davranış: kalkar. */
+  regenSifir?: boolean;
+  /** Görev YENILENME-151 (151+ kurulan canavar): ateş/asit yenilenmeyi keser mi (aynı liste, `data/yenilenme.json`); yoksa (150 ve altı) keser. */
+  regenAtesAsit?: boolean;
   /** Karakterin yaşam durumu: ayakta, ölmekte (0 HP), stabil veya ölü. */
   life: 'alive' | 'dying' | 'stable' | 'dead';
   /** Görev A5: her turda ek bonus eylem sayısı (sınıf/alt sınıf özelliği `stat: extraBonusActions`). */

@@ -74,5 +74,10 @@
     "yerAday": 8,
     "oran": 1.25
   },
-  "k148": {"_aciklama": "Görev V2-KILIT A (kural sürümü 148; ai.ts blockingGateCommand): kapalı kapı yolu kesiyor sayılır: kapı açıkken en yakın düşmana yürüme maliyeti en az farkFt kısalıyor ya da kapalıyken hiç yol yok (arama sınırı aramaFt). Bu tur yürüyerek düşmana ulaşabilen ya da saldırabilen karışmaz. Saldırı yeri adayı en çok saldiriYeri (en ucuz).", "farkFt": 15, "aramaFt": 600, "saldiriYeri": 30}
+  "k148": {"_aciklama": "Görev V2-KILIT A (kural sürümü 148; ai.ts blockingGateCommand): kapalı kapı yolu kesiyor sayılır: kapı açıkken en yakın düşmana yürüme maliyeti en az farkFt kısalıyor ya da kapalıyken hiç yol yok (arama sınırı aramaFt). Bu tur yürüyerek düşmana ulaşabilen ya da saldırabilen karışmaz. Saldırı yeri adayı en çok saldiriYeri (en ucuz).", "farkFt": 15, "aramaFt": 600, "saldiriYeri": 30},
+  "k150": {
+    "_aciklama": "Görev OMEGA-YZ-150 (kural sürümü 150; yalnız yapay zekâ): kazan yaratık kendi turunu art arda yerAltiTur kez yer altında bitirdiyse o tur yüzeye çıkar ve yeniden kazmaz; yüzeye çıkış engelliyse yer altında en yakın çıkılabilir yere yürür (en çok adayEnCok yer denenir, en ucuzdan).",
+    "yerAltiTur": 2,
+    "adayEnCok": 80
+  }
 }

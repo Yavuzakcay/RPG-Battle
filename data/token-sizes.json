@@ -6,7 +6,7 @@
     "M": 1,
     "L": 1.5,
     "H": 2,
-    "G": 3
+    "G": 4
   },
   "race": {
     "halfling": 0.5,
@@ -51,5 +51,31 @@
     "boss/deltyr.webp": 1.45,
     "boss/deltadrake.webp": 1.44,
     "boss/deltawyrm.webp": 1.36
+  },
+  "havada": {
+    "not": "GARGANTUAN-UCUS (yalnız görünüm): havadaki jeton. Yükselme jeton yarıçapıyla (R = TOKEN_R × ölçek, en az enAzR × TOKEN_R) ve irtifayla ölçeklenir: R × (taban + min(irtifa, ustFt) / ftBolen + max(0, irtifa − ustFt) / ustSonrasiBolen); üst sınır yok (yalnız harita üst kenarında jeton ve rozet haritanın dışına taşmaz). Süzülen (irtifa 0) R × suzulme. kayX: yukarı kalkan jetonun sağa kayması (TOKEN_R katı). golge: yaratığın kendi resmi kararmış, basık ve yarı saydam, asıl yerde (gövde izinin ortası), bütün jetonların altında; en = gövde izi genişliği × en, boy = en × basiklik, opaklık irtifayla azalır (opaklik − irtifa × opaklikFt, en az enAzOpaklik), bulanik px. ortme: havadaki jetonun resmi (kutu: R × kutuEn yatay, R × kutuBoy dikey) altında daha alçak bir yaratığın jetonunu örterse o yaratık havadakinin üstünde halkalı küçük jetonla gösterilir (yarıçap TOKEN_R × isaretR). rozet: irtifa rozeti yazı boyu (dünya birimi; okunabilirlik çarpanıyla büyür).",
+    "taban": 0.25,
+    "ftBolen": 40,
+    "ustFt": 60,
+    "ustSonrasiBolen": 200,
+    "enAzR": 1.2,
+    "suzulme": 0.15,
+    "kayX": 0.35,
+    "golge": {
+      "en": 0.9,
+      "basiklik": 0.42,
+      "opaklik": 0.5,
+      "opaklikFt": 0.0025,
+      "enAzOpaklik": 0.28,
+      "bulanik": 1.5
+    },
+    "ortme": {
+      "isaretR": 0.75,
+      "kutuEn": 0.8,
+      "kutuBoy": 0.95
+    },
+    "rozet": {
+      "yazi": 22
+    }
   }
 }

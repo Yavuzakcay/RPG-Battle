@@ -18,6 +18,8 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Harita:** gündüz kuralı ve efekti öbür Çöl gündüzleriyle aynı (`heat`, `heatHaze`); gizlenme Vaha'nınki. Kılıç `tarvok-kilici`
   (engel `v`, kafatası gibi geçilmez; kafatasıyla arasında kopuk cep kalmasın diye kafatasına dek uzanır); kumdaki küçük kılıç
   `saplanmis-silah` yarı engel kaldı. Parti batıda (sütun 2–8, 34 altıgen), düşman ortada-doğuda (sütun 19–29, 82 altıgen).
+- **V2-KILIT-B2 ile:** B2'nin geçici Gemi Enkazı taşıması (`k29-col-gemi-enkazi`) bunun yerine geçti; B2 kaydı Ejder Mezarı hazır olunca
+  taşınacağını yazıyordu. `bekliyor` gerekçeleri güncellendi.
 - **Senaryo:** `col-ejder-mezari` (`data/sim-senaryolar.json`; 1/3/5 listeleri Sütun Harabesi'nden); üç satırın `senaryo`'su bu
   (Kadim Altın'ın Kolay haritası `k34-kale-ic-avlu` aynen).
 - **Sığma testi** (`src/sim/ejderMezari.test.ts`, çok altıgen açık): üç satırda herkes yerleşir, Gargantuan tam gövdeyle (3 ft'te 37
@@ -29,6 +31,118 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   eski ölçüm geçerli). Hepsi aralık dışı (Normal %30–50, Kolay %70–85): `data/boss-denge-olcum.json` `istisna`'da "Kullanıcı kararı
   bekliyor". Normal aile sırası (Yetişkin > Kadim) üç ailede bozuk; kilidin bu denetiminin istisnası yok, `bossDengeKilit.test.ts` kırmızı.
   Tablo `harita/belgeler/DENGE.md` "EJDER-MEZARI".
+## KILIT-SIRA-ISTISNA: ejderha kilidinde geçici aile sırası istisnası (2026-12-17; kural ve kayıt sürümü aynı, yalnız test tarafı)
+
+- **Sorun:** v2 haritada (3 ft, çok altıgen açık) Gargantuan Kadim tam gövdeyle oynanınca beş ailede Kadim, Yetişkin'den kolay çıktı
+  (Görev V2-KILIT-B: Beyaz, Gümüş; EJDER-MEZARI: Mavi, Pirinç, Altın). Kilidin Normal aile sırası denetiminin istisna yolu yoktu.
+- **Kullanıcı kararı:** ayar yok; sıra denetimine geçici istisna, gerekçe "v2 ölçümü, karar bekliyor"; düşman listesi ve canavar
+  verisi değişmez; düzeltmeye kullanıcı karar verecek.
+- **Uygulama:** `data/boss-denge-olcum.json` `siraIstisna` (`<önceki evre> > <sonraki evre>` → gerekçe), `bossDengeKilit.ts` yalnız o
+  çiftin karşılaştırmasını atlar (ailenin öbür evreleri ve aralık denetimi sürer). Çiftler: Yetişkin > Kadim; Beyaz, Gümüş, Mavi,
+  Pirinç, Altın. Test, istisnadaki her anahtarın gerçek bir ardışık evre çifti olduğunu denetler.
+## V2-OLCUM-IMZA: boss ölçüm imzasına ızgara, kayda tur sınırı (z) (2026-12-16; yalnız sim/kilit, kural ve kayıt sürümü aynı)
+
+- **Neden (kullanıcı onaylı ölçüm planı, madde 1–2):** ejderha boss kilidinin imzası (`src/sim/bossDengeKilit.ts` `ayarImzasi`) ızgarayı içermiyordu; v1'den v2'ye geçen 57 satırın 2026-12-11/12 v1 ölçümleri "güncel" görünüyordu. Ölçüm kaydında tur sınırına takılma da yoktu, bu yüzden Kongark türü takılmayı kilit yakalayamadı.
+- **İmza:** sonuna senaryonun ızgarası eklendi (`i2` v2 3 ft, `i1` v1 5 ft, `i0` haritasız). Izgara veriden okunur (`senaryoIzgarasi`: senaryonun haritası `harita/*/izgara/*.harita.json` olarak derlenmiş ve `data/v2-harita.json` `kapali`'da değilse 2); test ortamının v1 varsayılanından bağımsız. Bugün 112 ölçüm `i2`, 8 ölçüm `i1` (Hapishane, Kasaba Lağımı, Bronz Liman).
+- **Kayıt:** `z` (tur sınırına takılan tohum, iki partinin toplamı) ve `kuralSurumu` (bilgi; imzaya girmez). Kilit `z > 0` ve `z`siz ölçümü reddeder. `bossDengeKaydet.ts` `bossRun.ts` çıktısındaki ` zN`'yi toplar, `--kural-surumu` yoksa güncel sürümü yazar, güncel imzayla yazdığı ölçümün "bekliyor" kaydını siler.
+- **Geçiş:** bütün imzalar değiştiği için 60 satırın 120 ölçümü `bekliyor`'da (önceden olan 9'un gerekçesi aynen; yeni 111'i ortak "V2-OLCUM-IMZA" gerekçesiyle). Kilit bu PR'da yeşil kalır; yeni ölçüm (100 tohum) ayrı PR'da yazılınca kayıtlar kendiliğinden listeden düşer. Planda "57 satır" denmişti; v1'deki 3 satır da z'siz olduğu için ölçüme girer (toplam 60).
+- **Doğrulama:** `src/sim/bossDengeKilit.test.ts` (ızgara imzası, z > 0 ve z'siz ölçüm kilidi kırar, z 0 geçer); kayıt betiği örnek çıktıyla denendi (z toplamı, bekliyor silme).
+
+## V2-KILIT-B2 Orman: Kadim Yeşil Oduncu Kampı'na (2026-12-16; yalnız sim verisi, kural ve kayıt sürümü aynı)
+
+- **Sorun (Kadim ejder denetimi):** Kadim Yeşil'in haritası Patika (`orman`, v2'de 25×12), Gargantuan'ın en küçük ızgarasının (3 ft'te 35×18) altında; motor gövdeyi 37 yerine 19 altıgene (Huge ayak izi) kırpıyordu. Kurulum çalışıyordu ama ejderha gerçek Gargantuan değildi.
+- **Kullanıcı kararı (geçici; Orman'a kendi ejder haritası yapılınca değişecek):** `ancient-green-dragon` `senaryo`: `orman` → `orman-oduncu` (Oduncu Kampı, 52×28; Kolay da aynı harita). İki ölçüm (Normal + Kolay) `data/boss-denge-olcum.json` `bekliyor` listesinde; yeni ölçüm v2 ölçüm planında.
+- **Deneme (4 tohum, `k18-fighter` + `k18-wizard`, iki kol, iki zorluk, kural sürümü 150):** sekiz ölçümün hepsi kuruldu, tur sınırına takılan yok (dirençsiz Normal %25, hazırlıklı Normal %75, Kolay %88/%88; 4 tohum, denge sonucu değil).
+- **Dokunulmayan:** Kadim Kırmızı (Lav Adaları, 35×17) ve uyuyan varyantı: kullanıcı Lav Gölü'nü büyütüp ortasına bazalt düzlük ekleyecek, yeni görsel gelince yeni boyuta bağlanacak.
+
+## YENILENME-151: ateş/asit yalnız Troll ailesinin yenilenmesini keser (2026-12-16; kural sürümü 151, kayıt sürümü aynı)
+
+- **Karar (kullanıcı):** SRD 5.2.1 düzeltmesi, yeni mekanik değil. SRD'de "If the troll takes Acid or Fire damage, this trait doesn't function on the troll's next turn" yalnız Troll ve Troll Limb metninde; Oni ve Shield Guardian'ın Regeneration'ı ateş/asitle kesilmez ("if it has at least 1 Hit Point"), özgün Lighty ve Lightaur'da da bu kural yok. 149'un mantığıyla aynı liste (`data/yenilenme.json` `sifirdanKalkar`) ve aynı biçim: 151+ kurulan canavar savaşçısına `regenAtesAsit` yazılır (`create.ts`), alan yoksa (150 ve altı kayıt/replay) eski davranış.
+- **Değişen yerler:** `damage-effects.ts` `regen_blocked` (ateş/asit) yalnız `regenAtesAsit !== false`; yapay zekânın yenilenen hedefe ateş/asit tercihi (`ai.ts` `regenCuttable`, `yenilenmeKesme` çarpanı) aynı koşulla; Game Master kurulumundaki "ateş ya da asit hasarı ister" uyarısı (`encounterWarn.ts` `regenWarning`) yalnız 0 HP'den kalkan ve ateş/asitle kesilen düşmana (149'dan beri Oni ve ötekiler 0 HP'de öldüğü için uyarı zaten yersizdi).
+- **Doğrulama:** `src/battle/yenilenme151.test.ts` (Troll/Troll Limb kesilir, Oni/Shield Guardian/Lighty/Lightaur 151'de kesilmez, 150'de kesilir, alansız eski kayıt, uyarı); regresyon `src/sim/yenilenme151Regresyon.test.ts` Çöl/Kale/Mağara/Orman 1 tohum 151 = 150.
+- **Etki:** Lightaur/Lighty satırlarında ateş/asit artık yenilenmeyi durdurmuyor; denge etkisi yeniden ölçümde (57 satır, 100 tohum) görülecek, düzeltilmez.
+
+## GARGANTUAN-UCUS: havadaki jeton ve Gargantuan seçici uyarıları (2026-12-16; yalnız görünüm, kural sürümü ve kayıt sürümü aynı)
+
+- **Denetim:** v2 (3 ft) haritada Kadim Beyaz Ejderha: havadaki jeton yerdekinden ayırt edilmiyordu (yükselme en çok 25 px, 30 ft ile 60 ft
+  aynı; gölge 37×12 px'lik elips ve büyük jetonun arkasında görünmüyordu; irtifa yalnız 25×15 px'lik "↑60"), yerdeki yaratığın jetonu
+  uçan ejderhanın resminin altında tamamen kayboluyordu. Buzul Tapınağı ve Ork Kampı (35×18) seçicide Gargantuan'a izin veriyor ama
+  haritada 37 altıgenlik gövdeye hiç çapa yok, savaş başlamıyordu ("Henüz yerleşmeyenler var"). Ret metni 3 ft haritada yanlıştı
+  ("19 altıgen, en az 21×11").
+- **Kullanıcı kararları:** gölge asıl yerde, bütün jetonların altında, gövdeye göre boyutta, yaratığın kendi resmi kararmış/basık/yarı
+  saydam; yükselme jeton boyuyla ve irtifayla, 25 px sınırı yok; altında kalan yaratık için saydamlık ya da işaret (görüntüye bakılarak);
+  irtifa rozeti büyük; Gargantuan jeton ölçeği 3 → 4,5 denenip çok büyükse 4; ret metni ölçeğe göre; açık alan yoksa seçicide uyarı.
+  Ayrı uçuş pozu yok.
+- **Uygulama (`src/ui/airToken.ts`, değerler `data/token-sizes.json` `havada`):** yükselme R × (0,25 + min(irtifa, 60) / 40 +
+  max(0, irtifa − 60) / 200), R = jetonun çizilen yarıçapı (en az 1,2 × Medium); harita üst kenarında jeton ve rozet haritanın dışına
+  taşmasın diye sınırlanır (⚠ orada 30/60 ft farkı küçülür, rozet gösterir). Gölge `beams` katmanında (gövde tabanının yanında, bütün
+  jetonların altında), gövde izi genişliğinin 0,9'u, boy × 0,42, opaklık 0,5'ten yükseldikçe 0,28'e. İp gölgeden jetonun ayağına.
+  İrtifa rozeti (`alt-pill`) jetonun tepesinde koyu zeminli "↑60 ft"; durum rozetlerinden çıktı (eksi irtifa, yarık, aynen).
+- **Rozet kırpılması (PR 99 eki):** rozet görünen pencerenin (kamera penceresi ya da bütün harita) üst kenarına taşıyorsa jetonun
+  sağına, sığmazsa soluna, o da olmazsa altına geçer, sonra pencereye kırpılır (`altPillPos`); her zaman tam görünür.
+- **Örtme seçimi:** iki seçenek ekran görüntüsüyle denendi (Açık Buzul, ejderha 30 ft'te Bor ile Mira'nın üstünde). Yarı saydam ejderha
+  (0,6) bulanık, ejderha da altındaki de okunmuyor; **işaret seçildi:** havadakinin resmi altında kalan daha alçak yaratık, havadakinin
+  üstünde halkalı küçük jetonla (yarıçap 0,75 × Medium, taraf renginde halka) gösterilir.
+- **Tıklama alanı:** havadaki yaratığın alanı gövde izi (gölge, asıl yer) + kalkmış resmin üstünde tek daire; havadakinin alanları önce,
+  yerdekiler sonra çizilir (üst üste binen yerde yerdeki yaratık kendi altıgeninden seçilir). Eski: gövde altıgenleri yükselme kadar kayık.
+- **Gargantuan ölçeği 4:** 4,5'te jeton gövde izinin %87'si (Medium'da %72) ve 60 ft'te ekranın üçte birini kaplıyor; 4'te oran %77,
+  Medium'a yakın. 5 ft haritalarda da geçerli (ölçek tek tablo).
+- **Seçici:** ret metni `gargantuanSmall(altıgen, sütun, satır)` ölçekten (`hexCountAt`, `gargantuanMinGrid`). Yeni `gargantuanHasRoom`
+  / `gargantuanNoRoom` (`src/app/setup.ts`): haritanın (varyantın) en az bir çapasında gövdenin bütün altıgenleri `placeProblem`'den
+  geçiyor mu (diğer yaratıklar sayılmaz; yüzücü için derin su serbest; boyut sınırı altındaysa motorun Huge yedeği); önbellekli. Yoksa
+  plan sorunu "Bu haritada sığacak yer yok" + canavar satırında ⚠. Bugün 0 çapalı: Buzul Tapınağı, Ork Kampı.
+- **⚠ Bulunan ek hata:** GM kurulumunun "Çok altıgen" kutusu varsayılan kapalı görünüyordu, ama kapalı değer motora hiç gönderilmediği
+  için 3 ft haritada motor çok altıgeni hep açıyordu (`multiHexDefault`); seçici uyarıları bu yüzden hiç çalışmıyordu. Seçici artık
+  motorun gerçek değerini kullanır, kutu 3 ft haritada açık ve kilitli görünür. Sonuç: 25×12 v2 haritalarda (Gemi, Dere Kenarı)
+  Gargantuan artık seçilemez (eskiden kurulup motorun Huge yedeğiyle oynanıyordu).
+- **Ayrı iş (açık, düzeltilmedi; birlesik 0f37b782 üstünde taranmış):** (1) Gargantuan'ın Game Master seçicisinde reddedildiği
+  haritalarda hazır satırlar motorun Huge yedeğiyle (19 altıgen) kuruluyor: sim-senaryolar `bronz-deniz-gemi`, `col`, `orman` 20,
+  sim-boss Ancient Green (Dere Kenarı) ve Ancient Red (Volkan 35×17) iki zorlukta, sim-yeni `gonca-i-bukrek` (gizli Çöl); Serüven'de
+  Dere Kenarı ("patika") 20. seviyede Ancient Green Dragon ile kurulur, 19 altıgen. (2) Gerçekten kurulamayan: Serüven bölge
+  üreteci (`seruvenEnemyPlan` `uretec`) 11+ seviyede Roc, 15+ Purple Worm, 20'de Ancient White/Brass seçebiliyor; Buzul Tapınağı'nda
+  her Gargantuan, Açık Buzul, Buzul Kampı, Nöbetçi, Köprü ve Vaha'da ikinci Gargantuan otomatik yerleşmiyor ("Henüz yerleşmeyenler
+  var"; Serüven kurulumunda takılır). (3) `galeri.test.tsx` "izin listesi dışında ikonsuz eşya yok": BUMERANG PR 1 (9b40f4f2) ikonsuz
+  `boomerang` eşyasını ekledi ama `data/esya-ikonsuz-izin.json`'a yazmadı; bu işten önce de kırmızı.
+- **Testler:** `src/ui/airToken.test.ts`, `src/app/gargantuanRoom.test.ts`; güncellenen: `src/ui/tokenSize.test.ts` (G 3 → 4, kullanıcı
+  kararı), `src/battle/k69.test.ts` (ret metni artık ölçek parametreli işlev).
+## OMEGA-YZ-150: kazan yaratığın yüzeye çıkış kararı (2026-12-16; kural sürümü 150, kayıt sürümü aynı)
+
+- **Sorun:** Kemik Açıklığı'nda (v2) Omegazar ve Omeganite satırlarında tur sınırı. İzden iki neden:
+  1. **Omegazar (Kadim, Gargantuan):** canı düşünce yer altına kazıyor; çıkmak isteyince motor "Hücre dolu" diye reddediyor (parti gövdesinin üstünde duruyor). Yapay zekâ başka bir şey denemeden turu bitiriyordu (25 tur boş).
+  2. **Omeganite (Yetişkin):** her tur çık, saldır, imzayla yeniden kaz, yer altında uzaklaş; partinin sırasında hedef yok (yapay zekâ Hazırla eylemini kullanmaz).
+- **Kullanıcı kararı (yalnız yapay zekâ, oyuncu mekaniği değişmez):** yüzeye çıkış engelliyse en yakın boş yere yürüsün; N kez art arda yer altında kalırsa ya da N tur vurulamazsa yüzeyde kalsın; N veride, 2.
+- **Uygulama (150+):**
+  - Sayaç `Combatant.yerAltiTur`: reducer `turn_ended`'de turunu yer altında bitiren +1, yüzeyde bitirenin alanı kalkar. Olay yok; yalnız 150+ savaşta yazılır.
+  - "N tur vurulamazsa" aynı sayaçla okunur: turunu yer altında bitiren yaratığa parti o turda vuramaz (yer altındaki hedeflenemez). Ayrı bir "vurulma" sayacı yok.
+  - `ai.ts` `surfaceOrWalk150`: çıkış engelliyse yer altında en ucuzdan başlayarak (en çok `k150.adayEnCok` yer) çıkılabilir ilk yere yürür, sonraki adımda çıkar. Omega için `omegaUp150` (eylemi duruyorken ya da sınırdayken; imza yapay zekâsından önce); genel kazıcılar için `burrowCommand65` (kaçışta turu yer altında başladıysa çıkış niyeti tur boyunca sürer).
+  - Sayaç `k150.yerAltiTur`'a (2) ulaşınca o tur yüzeye çıkar, yeniden kazmaz: K73e kaçış/yaklaşma kazısı yok, Omega imza kazısı yok. Kapsam bütün kazıcılar (K73e kararı ortak; kazıcısız senaryolarda imza aynı).
+  - Omega Kadim'in `tekTur` ve `zorunlu` mekaniği (tur sonu kendiliğinden çıkış/kazı) değişmedi.
+- **Ölçüm (4 tohum, `sim:boss`, standart parti):** 148'de Omegazar 3 kolda z1, Omeganite iki Normal kolda z1/z2. 150'de 8 ölçümün hiçbirinde tur sınırı yok. Omeganite belirgin kolaylaştı (Normal dirençsiz 1/4 → 4/4); denge v2 yeniden ölçümünde (100 tohum) görülecek, düzeltme yok.
+- **Testler:** `src/battle/omegaYz150.test.ts` (sayaç, sınırda çıkış ve kazmama, engelli çıkışta yürüyüp çıkma), regresyon `src/sim/omegaYzRegresyon.test.ts` (Çöl, Kale, Mağara, Orman 1 tohum: 150 = 149); K73e/K73f/K73c/gem testleri yeşil.
+
+## YENILENME-149: 0 HP'den kalkma yalnız Troll ve Troll Limb'de (2026-12-16; kural sürümü 149, kayıt sürümü aynı)
+
+- **Sorun:** Lightaur satırında (Demirci ve Tapınak, v2) tur sınırı. Neden: motor `regeneration` alanı olan her canavara Troll'ün "0 HP'de ölmez, tur başında yenilenip kalkar" kuralını uyguluyordu (`damage-effects.ts` `regen_pending`). Lighty 0 HP'ye inince ölmüyor, tur başında 5 HP ile kalkıp saldırıyordu; yapay zekâ 0 HP'de bekleyen yenilenene ateş/asit yoksa vurmadığı için döngü tur sınırına dek sürüyordu.
+- **SRD 5.2.1:** yalnız Troll'ün metni 0 HP'den kalkmayı söyler ("The troll dies only if it starts its turn with 0 Hit Points and doesn't regenerate"); Troll Limb aynı metin ailesi. Oni ve Shield Guardian: "regains 10 Hit Points at the start of each of its turns if it has at least 1 Hit Point". Lighty (5) ve Lightaur (10) özgün; tasarım belgesi yenilenmeyi etkin cana iyileşme olarak saymış (KATALOG-F-TASARIM).
+- **Kullanıcı kararı (SRD düzeltmesi, yeni mekanik değil):** 0 HP'den kalkma yalnız Troll ve Troll Limb'de (`data/yenilenme.json` `sifirdanKalkar`); Oni, Shield Guardian, Lighty, Lightaur 0 HP'de ölür. 149+ kurulan canavar savaşçısına `regenSifir` yazılır (`create.ts`; kayıtlı canavarda şablonun kimliği); alan yoksa (148 ve altı kayıt/replay) eski davranış.
+- **Dokunulmayan fark (⚠, bilgi):** ateş/asit yenilenmeyi engeller kuralı bütün yenilenenlerde (`blockedNow`); SRD'de yalnız Troll ve Troll Limb'in metninde. Oni ve Shield Guardian'da ateş/asit bir sonraki turun yenilenmesini hâlâ engeller. Bu görevin kapsamı dışında bırakıldı.
+- **Testler:** `src/battle/yenilenme149.test.ts` (Troll/Troll Limb kalkar; Oni, Shield Guardian, Lighty, Lightaur 149'da ölür, 148'de kalkar; alansız eski savaşçı eski davranış), regresyon `src/sim/yenilenmeRegresyon.test.ts` (Çöl, Kale, Mağara, Orman 1 tohum: 149 = 148).
+## V2-KILIT-B2 Buzul: Kadim Beyaz ve Gümüş Buzul Kayalık'a (2026-12-16; yalnız sim verisi, kural ve kayıt sürümü aynı)
+
+- **Sorun:** v2 Buzul Tapınağı'nda (35×18) Gargantuan gövdesinin (37 altıgen) sığdığı hiç çapa yok; bütün harita tarandı. Başlangıç bölgesini genişletmek bu yüzden yetmiyor; Kadim Beyaz ve Gümüş satırları kurulamıyordu ("Henüz yerleşmeyenler var").
+- **Adaylar (4 tohum, standart parti, iki kol, iki zorluk, kural sürümü 148):** Açık Buzul, Buzul Kamp, Buzul Kayalık: üçünde iki ejderha da kuruldu, tur sınırına takılan yok.
+- **Kullanıcı kararı (geçici; kendi ejder haritası gelince değişecek):** `ancient-white-dragon` (`senaryo` ve `kolaySenaryo`) ve `ancient-silver-dragon` `senaryo`: `k29-buzul-tapinak` → `k29-buzul-kayalik`. Dört ölçüm (Normal + Kolay) `data/boss-denge-olcum.json` `bekliyor` listesinde; yeni ölçüm v2 ölçüm planında.
+- **Çöl satırları (V2-KILIT-B2):** Gemi Enkazı da geçici (kullanıcı kararı): Ejder Mezarı haritası hazır olunca Kadim Mavi, Pirinç ve Altın ona taşınacak.
+
+## V2-KILIT-B2: Kadim (Gargantuan) Çöl satırları 35×18 haritaya (2026-12-16; yalnız sim verisi, kural ve kayıt sürümü aynı)
+
+- **Sorun:** v2'de (3 ft) Gargantuan gövdesi 37 altıgen; en küçük harita 35×18 (`gargantuanMinGrid`). Boss ölçümünün `col` senaryosu v2'de 25×12; Kadim Mavi, Pirinç ve Altın bu haritada ölçülüyordu (Game Master seçicisi bu haritayı Gargantuan için reddeder, sim denetlemez). Ancient Brass Normal hazırlıklı kolunda tur sınırı (z1) bundan: boss partiye hiç ulaşamıyor.
+- **Kullanıcı kararı (B2, veri düzeltmesi, yeni ev kuralı yok):** satırlar 35×18 ya da daha büyük mevcut bir haritaya taşınır; Çöl büyütülmez (yeni görsel gerekir).
+- **Adaylar (4 tohum, standart parti, iki kol, iki zorluk, kural sürümü 148):** Çöl paketinin dört 35×18 haritası denendi. Kanyon Nehri: Mavi ve Pirinç yerleşemiyor (haritada Gargantuan'ın sığdığı tek çapa var). Sütun Harabesi: Mavi ve Pirinç hazırlıklı Normal'de z1. Vaha: kurulur, takılma yok, ama kum pususu kuralı (Bükrek Yavrusu) ek düşman katıyor. **Gemi Enkazı:** üç ejderhanın 12 ölçümünün hepsi kuruldu, tur sınırına takılan yok.
+- **Uygulama:** `data/sim-boss.json` `ancient-blue-dragon`, `ancient-brass-dragon`, `ancient-gold-dragon` `senaryo`: `col` → `k29-col-gemi-enkazi`. Altın'ın Kolay haritası (`kolaySenaryo` `k34-kale-ic-avlu`, 35×18) aynı. Eşlikçi Yetişkinler (Huge, 19 altıgen) aynı satırda taşındı.
+- **Kilit:** ayar imzası değiştiği için beş ölçüm (`ancient-blue-dragon` ve `ancient-brass-dragon` Normal + Kolay, `ancient-gold-dragon` Normal) `data/boss-denge-olcum.json` yeni `bekliyor` listesinde; bu satırlarda imza, tohum ve aralık denetlenmez, aile sırası eski ölçümle denetlenir. Güncel ayarla ölçüm kaydedilince satır listeden çıkarılmalı (`bossDengeKilit.ts` bunu ister). Yeni ölçüm v2 ölçüm planında (100 tohum).
+- **Buzul Tapınağı (Kadim Beyaz ve Gümüş):** başlangıç bölgesini genişletmek yetmiyor: v2 haritasında Gargantuan gövdesinin sığdığı hiç çapa yok (bütün harita tarandı). Karar bekliyor; bu PR'da değişiklik yok.
+- **Dağ Karakolu kapısı:** dokunulmadı (kullanıcı kararı; A'dan sonra kilit yok).
 
 ## V2-KILIT-A: yolu kesen kapı yapay zekâsı (2026-12-16; kural sürümü 148, kayıt sürümü aynı)
 

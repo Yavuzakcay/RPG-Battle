@@ -9,9 +9,9 @@ import { races } from '../data';
 const t = (id: string, col: number, row: number, scale: number) => ({ id, pos: { col, row }, y: row * 100 + (col % 2) * 50, scale });
 
 describe('jeton boyutu', () => {
-  it('ölçekler JSON\'dan: Tiny 0.3, Small 0.5, Medium 1, Large 1.5, Huge 2, Gargantuan 3', () => {
-    expect(sizes.scale).toEqual({ T: 0.3, S: 0.5, M: 1, L: 1.5, H: 2, G: 3 });
-    expect((['T', 'S', 'M', 'L', 'H', 'G'] as const).map((size) => tokenScale({ side: 'enemies', size }))).toEqual([0.3, 0.5, 1, 1.5, 2, 3]);
+  it('ölçekler JSON\'dan: Tiny 0.3, Small 0.5, Medium 1, Large 1.5, Huge 2, Gargantuan 4 (GARGANTUAN-UCUS: kullanıcı kararı, 3 → 4)', () => {
+    expect(sizes.scale).toEqual({ T: 0.3, S: 0.5, M: 1, L: 1.5, H: 2, G: 4 });
+    expect((['T', 'S', 'M', 'L', 'H', 'G'] as const).map((size) => tokenScale({ side: 'enemies', size }))).toEqual([0.3, 0.5, 1, 1.5, 2, 4]);
   });
   it('oyuncu karakterleri ırktan (JSON), boyut sınıfından değil; tabloda olmayan ırk ve masum 1', () => {
     expect(sizes.race).toEqual({ halfling: 0.5, gnome: 0.5, dwarf: 0.75, human: 1, elf: 1, tiefling: 1, celestial: 1.05, orc: 1.2, dragonborn: 1.25, goliath: 1.4 });
