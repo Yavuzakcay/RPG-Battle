@@ -11,6 +11,21 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Uygulama:** `data/boss-denge-olcum.json` `siraIstisna` (`<önceki evre> > <sonraki evre>` → gerekçe), `bossDengeKilit.ts` yalnız o
   çiftin karşılaştırmasını atlar (ailenin öbür evreleri ve aralık denetimi sürer). Çiftler: Yetişkin > Kadim; Beyaz, Gümüş, Mavi,
   Pirinç, Altın. Test, istisnadaki her anahtarın gerçek bir ardışık evre çifti olduğunu denetler.
+## V2-OLCUM-IMZA: boss ölçüm imzasına ızgara, kayda tur sınırı (z) (2026-12-16; yalnız sim/kilit, kural ve kayıt sürümü aynı)
+
+- **Neden (kullanıcı onaylı ölçüm planı, madde 1–2):** ejderha boss kilidinin imzası (`src/sim/bossDengeKilit.ts` `ayarImzasi`) ızgarayı içermiyordu; v1'den v2'ye geçen 57 satırın 2026-12-11/12 v1 ölçümleri "güncel" görünüyordu. Ölçüm kaydında tur sınırına takılma da yoktu, bu yüzden Kongark türü takılmayı kilit yakalayamadı.
+- **İmza:** sonuna senaryonun ızgarası eklendi (`i2` v2 3 ft, `i1` v1 5 ft, `i0` haritasız). Izgara veriden okunur (`senaryoIzgarasi`: senaryonun haritası `harita/*/izgara/*.harita.json` olarak derlenmiş ve `data/v2-harita.json` `kapali`'da değilse 2); test ortamının v1 varsayılanından bağımsız. Bugün 112 ölçüm `i2`, 8 ölçüm `i1` (Hapishane, Kasaba Lağımı, Bronz Liman).
+- **Kayıt:** `z` (tur sınırına takılan tohum, iki partinin toplamı) ve `kuralSurumu` (bilgi; imzaya girmez). Kilit `z > 0` ve `z`siz ölçümü reddeder. `bossDengeKaydet.ts` `bossRun.ts` çıktısındaki ` zN`'yi toplar, `--kural-surumu` yoksa güncel sürümü yazar, güncel imzayla yazdığı ölçümün "bekliyor" kaydını siler.
+- **Geçiş:** bütün imzalar değiştiği için 60 satırın 120 ölçümü `bekliyor`'da (önceden olan 9'un gerekçesi aynen; yeni 111'i ortak "V2-OLCUM-IMZA" gerekçesiyle). Kilit bu PR'da yeşil kalır; yeni ölçüm (100 tohum) ayrı PR'da yazılınca kayıtlar kendiliğinden listeden düşer. Planda "57 satır" denmişti; v1'deki 3 satır da z'siz olduğu için ölçüme girer (toplam 60).
+- **Doğrulama:** `src/sim/bossDengeKilit.test.ts` (ızgara imzası, z > 0 ve z'siz ölçüm kilidi kırar, z 0 geçer); kayıt betiği örnek çıktıyla denendi (z toplamı, bekliyor silme).
+
+## V2-KILIT-B2 Orman: Kadim Yeşil Oduncu Kampı'na (2026-12-16; yalnız sim verisi, kural ve kayıt sürümü aynı)
+
+- **Sorun (Kadim ejder denetimi):** Kadim Yeşil'in haritası Patika (`orman`, v2'de 25×12), Gargantuan'ın en küçük ızgarasının (3 ft'te 35×18) altında; motor gövdeyi 37 yerine 19 altıgene (Huge ayak izi) kırpıyordu. Kurulum çalışıyordu ama ejderha gerçek Gargantuan değildi.
+- **Kullanıcı kararı (geçici; Orman'a kendi ejder haritası yapılınca değişecek):** `ancient-green-dragon` `senaryo`: `orman` → `orman-oduncu` (Oduncu Kampı, 52×28; Kolay da aynı harita). İki ölçüm (Normal + Kolay) `data/boss-denge-olcum.json` `bekliyor` listesinde; yeni ölçüm v2 ölçüm planında.
+- **Deneme (4 tohum, `k18-fighter` + `k18-wizard`, iki kol, iki zorluk, kural sürümü 150):** sekiz ölçümün hepsi kuruldu, tur sınırına takılan yok (dirençsiz Normal %25, hazırlıklı Normal %75, Kolay %88/%88; 4 tohum, denge sonucu değil).
+- **Dokunulmayan:** Kadim Kırmızı (Lav Adaları, 35×17) ve uyuyan varyantı: kullanıcı Lav Gölü'nü büyütüp ortasına bazalt düzlük ekleyecek, yeni görsel gelince yeni boyuta bağlanacak.
+
 ## YENILENME-151: ateş/asit yalnız Troll ailesinin yenilenmesini keser (2026-12-16; kural sürümü 151, kayıt sürümü aynı)
 
 - **Karar (kullanıcı):** SRD 5.2.1 düzeltmesi, yeni mekanik değil. SRD'de "If the troll takes Acid or Fire damage, this trait doesn't function on the troll's next turn" yalnız Troll ve Troll Limb metninde; Oni ve Shield Guardian'ın Regeneration'ı ateş/asitle kesilmez ("if it has at least 1 Hit Point"), özgün Lighty ve Lightaur'da da bu kural yok. 149'un mantığıyla aynı liste (`data/yenilenme.json` `sifirdanKalkar`) ve aynı biçim: 151+ kurulan canavar savaşçısına `regenAtesAsit` yazılır (`create.ts`), alan yoksa (150 ve altı kayıt/replay) eski davranış.
