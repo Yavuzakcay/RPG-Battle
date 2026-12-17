@@ -7,7 +7,7 @@ import uretilen from '../../data/govde-ikon.json';
 import esleme from '../../data/silah-govde-ikon-esleme.json';
 import imza from '../../data/imza.json';
 import karadul from '../../data/karadul.json';
-import { govdeIkonlari, govdeKucuk } from './govdeIkon';
+import { GOVDE_EVRELERI, govdeGenel, govdeIkonlari, govdeKucuk } from './govdeIkon';
 
 const ad = (f: string) => f.slice(f.lastIndexOf('/') + 1);
 const BUYUK = new Set(Object.keys(import.meta.glob('/public/esya/govde/*.webp')).map(ad));
@@ -27,6 +27,8 @@ function bilinen(): Map<string, Set<string>> {
 type Ikonlar = Record<string, Record<string, { l6: string | null; l7: string | null }>>;
 const IKONLAR = (uretilen as { ikonlar: Ikonlar }).ikonlar;
 const EKLER = (uretilen as { ekler?: Ikonlar }).ekler ?? {};
+const GENEL = (uretilen as { genel?: Record<string, Record<string, string | null>> }).genel ?? {};
+const SINIFLAR = ['barbarian', 'bard', 'cleric', 'druid', 'fighter', 'monk', 'paladin', 'ranger', 'rogue', 'sorcerer', 'warlock', 'wizard'];
 
 describe('Alt sınıf gövde ikonları (L6/L7)', () => {
   it('her kaydın iki kademesi var, dosya adı kurala uyar, 256 ve 96 px dosyası mevcut', () => {
@@ -41,6 +43,17 @@ describe('Alt sınıf gövde ikonları (L6/L7)', () => {
     }
     expect(BUYUK.size).toBe(KUCUK.size);
   });
+  it('12 sınıfın genel L1–L7 ikonu var, dosya adı kurala uyar, 256 ve 96 px dosyası mevcut', () => {
+    expect(Object.keys(GENEL).sort()).toEqual(SINIFLAR);
+    for (const c of SINIFLAR) for (const e of GOVDE_EVRELERI) {
+      const yol = GENEL[c]?.[e];
+      expect(yol, `${c} ${e}`).toBe(`esya/govde/govde-${c}-${e}.webp`);
+      expect(BUYUK.has(ad(yol!)), yol!).toBe(true);
+      expect(KUCUK.has(ad(yol!)), yol!).toBe(true);
+      expect(govdeGenel(c)?.[e]).toBe(yol);
+    }
+    expect(govdeGenel('yok')).toBeNull();
+  });
   it('eşlenen kimlikler gerçek alt sınıf; genel ikonda kalanlarla çakışmaz; Kanarya alt sınıf değil', () => {
     const b = bilinen();
     const paketVar = Object.keys(PAKET).length > 0;
@@ -53,9 +66,18 @@ describe('Alt sınıf gövde ikonları (L6/L7)', () => {
     expect(IKONLAR.rogue?.kanarya).toBeUndefined();
     expect(govdeIkonlari('rogue', 'kanarya')).toBeNull();
   });
+  it('genel ikonda kalan alt sınıflar sınıfın genel L6/L7 yedeğini alır; bilinen her alt sınıfın L6/L7 ikonu var', () => {
+    const genelIkon = (esleme as { govde: { genelIkon: Array<{ sinif: string; alt: string }> } }).govde.genelIkon;
+    expect(genelIkon.length).toBe(27);
+    for (const g of genelIkon) {
+      expect(govdeIkonlari(g.sinif, g.alt), `${g.sinif}/${g.alt}`).toEqual({ l6: `esya/govde/govde-${g.sinif}-l6.webp`, l7: `esya/govde/govde-${g.sinif}-l7.webp` });
+    }
+    expect(govdeIkonlari('wizard', 'hattat-ogretisi')).toEqual({ l6: 'esya/govde/govde-wizard-l6.webp', l7: 'esya/govde/govde-wizard-l7.webp' });
+    if (Object.keys(PAKET).length === 0) return; // paketsiz ortamda bütün liste bilinmez
+    for (const [c, ids] of bilinen()) for (const s of ids) expect(govdeIkonlari(c, s), `${c}/${s}`).not.toBeNull();
+  });
   it('okuyucu: kaydı olan alt sınıf iki yol, olmayan ve alt sınıfsız null', () => {
     expect(govdeIkonlari('wizard', 'imza_harita')).toEqual({ l6: 'esya/govde/govde-wizard-imza_harita-l6.webp', l7: 'esya/govde/govde-wizard-imza_harita-l7.webp' });
-    expect(govdeIkonlari('wizard', 'hattat-ogretisi')).toBeNull();
     expect(govdeIkonlari('wizard', undefined)).toBeNull();
     // ödünç: Uzay Bükme'nin iki kademesi aynı çizim (dosyalar ayrı, adları kuralda)
     expect(govdeIkonlari('wizard', 'uzay-bukme-ogretisi')).not.toBeNull();
