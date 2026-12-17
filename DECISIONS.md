@@ -2,6 +2,14 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## V2-OLCUM-IMZA: boss ölçüm imzasına ızgara, kayda tur sınırı (z) (2026-12-16; yalnız sim/kilit, kural ve kayıt sürümü aynı)
+
+- **Neden (kullanıcı onaylı ölçüm planı, madde 1–2):** ejderha boss kilidinin imzası (`src/sim/bossDengeKilit.ts` `ayarImzasi`) ızgarayı içermiyordu; v1'den v2'ye geçen 57 satırın 2026-12-11/12 v1 ölçümleri "güncel" görünüyordu. Ölçüm kaydında tur sınırına takılma da yoktu, bu yüzden Kongark türü takılmayı kilit yakalayamadı.
+- **İmza:** sonuna senaryonun ızgarası eklendi (`i2` v2 3 ft, `i1` v1 5 ft, `i0` haritasız). Izgara veriden okunur (`senaryoIzgarasi`: senaryonun haritası `harita/*/izgara/*.harita.json` olarak derlenmiş ve `data/v2-harita.json` `kapali`'da değilse 2); test ortamının v1 varsayılanından bağımsız. Bugün 112 ölçüm `i2`, 8 ölçüm `i1` (Hapishane, Kasaba Lağımı, Bronz Liman).
+- **Kayıt:** `z` (tur sınırına takılan tohum, iki partinin toplamı) ve `kuralSurumu` (bilgi; imzaya girmez). Kilit `z > 0` ve `z`siz ölçümü reddeder. `bossDengeKaydet.ts` `bossRun.ts` çıktısındaki ` zN`'yi toplar, `--kural-surumu` yoksa güncel sürümü yazar, güncel imzayla yazdığı ölçümün "bekliyor" kaydını siler.
+- **Geçiş:** bütün imzalar değiştiği için 60 satırın 120 ölçümü `bekliyor`'da (önceden olan 9'un gerekçesi aynen; yeni 111'i ortak "V2-OLCUM-IMZA" gerekçesiyle). Kilit bu PR'da yeşil kalır; yeni ölçüm (100 tohum) ayrı PR'da yazılınca kayıtlar kendiliğinden listeden düşer. Planda "57 satır" denmişti; v1'deki 3 satır da z'siz olduğu için ölçüme girer (toplam 60).
+- **Doğrulama:** `src/sim/bossDengeKilit.test.ts` (ızgara imzası, z > 0 ve z'siz ölçüm kilidi kırar, z 0 geçer); kayıt betiği örnek çıktıyla denendi (z toplamı, bekliyor silme).
+
 ## V2-KILIT-B2 Orman: Kadim Yeşil Oduncu Kampı'na (2026-12-16; yalnız sim verisi, kural ve kayıt sürümü aynı)
 
 - **Sorun (Kadim ejder denetimi):** Kadim Yeşil'in haritası Patika (`orman`, v2'de 25×12), Gargantuan'ın en küçük ızgarasının (3 ft'te 35×18) altında; motor gövdeyi 37 yerine 19 altıgene (Huge ayak izi) kırpıyordu. Kurulum çalışıyordu ama ejderha gerçek Gargantuan değildi.
