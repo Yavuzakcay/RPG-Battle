@@ -1096,7 +1096,10 @@ export function startBattle(
   if (rules >= KANCA122_VERSION) participants = participants.map((p) => {
     const force = (p.itemHits ?? []).filter((h) => h.forceType);
     if (!force.length) return p;
-    const forced = (o: AttackOption) => { const h = force.find((x) => !!o.weaponId && (x.bound !== undefined ? x.bound : x.weaponId) === o.weaponId); if (!h) return o; const { altDamageType: _a, ...rest } = o; return { ...rest, damageType: h.forceType as string }; };
+    // Görev SILAH-AILELERI (154+): Pact of the Blade'in tür seçeneği (`altDamageTypes`) de kalkar (taşlı Pakt Kılıcı: bütün hasar taşın türünde).
+    const forced = (o: AttackOption) => { const h = force.find((x) => !!o.weaponId && (x.bound !== undefined ? x.bound : x.weaponId) === o.weaponId); if (!h) return o; const { altDamageType: _a, ...rest } = o;
+      if (rules >= SILAH_AILE_VERSION) delete (rest as { altDamageTypes?: string[] }).altDamageTypes;
+      return { ...rest, damageType: h.forceType as string }; };
     return { ...p, weaponOptions: p.weaponOptions.map(forced), ...(p.shieldBlocked ? { shieldBlocked: p.shieldBlocked.map(forced) } : {}) };
   });
   // Görev B94 (sürüm 94+, SRD 5.2.1 s. 46 Natural Recovery: "a spell … from your Circle Spells feature"): seçili arazinin dışındaki

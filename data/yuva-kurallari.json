@@ -72,7 +72,18 @@
    }
   },
   "aile": {
-   "boomerang": true
+   "oath-greatsword": true,
+   "war-halberd": true,
+   "rage-flail": true,
+   "censer-mace": true,
+   "arcane-staff": true,
+   "eye-medallion": true,
+   "war-fan": true,
+   "boomerang": true,
+   "chakram": true,
+   "shadow-whip": true,
+   "moon-sickle": true,
+   "pact-blade": true
   }
  },
  "taslar": {

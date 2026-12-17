@@ -57,7 +57,8 @@ function silahYuvasiSatiri(kademe, tur) {
 }
 
 // ——— Aile eşyaları ———
-const SILAH_ADI = { dart: 'Dart' };
+const SILAHLAR = JSON.parse(oku('data/weapons.json'));
+const SILAH_ADI = Object.fromEntries((Array.isArray(SILAHLAR) ? SILAHLAR : SILAHLAR.weapons).map((w) => [w.id, w.name]));
 function aileEsyalari(f) {
   return A.evreler.map((e) => {
     const ad = f.evreler[e.evre - 1];
@@ -66,7 +67,7 @@ function aileEsyalari(f) {
     const taban = SILAH_ADI[f.taban] ?? f.taban;
     const ozellikler = [{
       ad: 'Silah',
-      metin: `Taban ${taban}: ${f.hasar}; ${f.silahOzellikleri.join(', ')}${f.menzil ? ` (${f.menzil})` : ''}; ustalığı ${f.ustalik}.${bonus ? ` Saldırı ve hasar zarlarına +${bonus} (yalnız bu silahla).` : ''}`,
+      metin: `Taban ${taban}: ${[f.hasar, f.silahOzellikleri.join(', '), f.menzil ? `menzil ${f.menzil}` : ''].filter(Boolean).join('; ')}; ustalığı ${f.ustalik}.${bonus ? ` Saldırı ve hasar zarlarına +${bonus} (yalnız bu silahla).` : ''}`,
       durum: 'calisir',
       not: `SILAH-AILELERI (kural sürümü ${SURUM}): taban silah \`${f.taban}\` (data/esya-silah-bagi.json)${bonus ? ', büyülü bonus `bonus.weapon`' : ''}.`,
     }];
