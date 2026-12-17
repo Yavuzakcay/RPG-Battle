@@ -1,0 +1,88 @@
+/**
+ * Görev PAKET-DUZELT-154 (kural sürümü 154; DECISIONS.md PAKET-DUZELT-154): Wizard–Paradoks çoklu sınıf raporundaki paket
+ * hataları. Paketler depodaki `icerik/` dosyalarından (Kehanet Öğretisi, Paradoks); 153 ve altı eski davranış. Replay aynı.
+ */
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import wizard from '../../icerik/ek-wizard.json';
+import warlock from '../../icerik/ek-warlock.json';
+import { validatePack } from '../content/schema';
+import { applyPackSubclasses } from '../content/paket';
+import { classData } from '../data';
+import { kitArena } from './k54bKit';
+import { replay } from './reduce';
+import { PAKET154_VERSION } from './paket154Surum';
+import kural from '../../data/kural-surumu.json';
+import type { BattleEvent, Combatant } from './types';
+
+const USED = ['kehanet-ogretisi', 'siginak-ogretisi', 'paradoks'];
+beforeEach(() => {
+  const subs = [];
+  // Test kurulumunun SRD fikstürüyle (evoker…) çakışmasın: yalnız bu görevin alt sınıfları.
+  for (const pack of [wizard, warlock]) {
+    const only = { ...pack, subclasses: pack.subclasses.filter((s) => USED.includes(s.id)) };
+    const r = validatePack(only, { taken: classData.subclasses.map((s) => s.id), packs: [] });
+    if (!r.ok) throw new Error(JSON.stringify(r.errors));
+    subs.push(...r.pack.subclasses);
+  }
+  applyPackSubclasses(subs);
+});
+afterEach(() => applyPackSubclasses([]));
+
+type Run = ReturnType<typeof kitArena>;
+const patch = (r: Run, id: string, p: Partial<Combatant>) => { r.state = { ...r.state, combatants: { ...r.state.combatants, [id]: { ...(r.state.combatants[id] as Combatant), ...p } } }; };
+const rebase = (r: Run) => { r.events = [{ type: 'battle_started', state: r.state } as BattleEvent]; };
+const same = (r: Run) => expect(JSON.stringify(replay(r.events).combatants)).toBe(JSON.stringify(r.state.combatants));
+const created = (evs: BattleEvent[]) => evs.filter((e): e is Extract<BattleEvent, { type: 'slot_created' }> => e.type === 'slot_created').map((e) => e.level);
+
+describe('PAKET-DUZELT-154', () => {
+  it('güncel kural sürümü 154', () => {
+    expect(PAKET154_VERSION).toBe(154);
+    expect(kural.surum).toBeGreaterThanOrEqual(PAKET154_VERSION);
+  });
+});
+
+describe('Kehanet Öğretisi: Uzman Kahin (yuvaGeriKazan)', () => {
+  const seer = (kuralSurumu?: number) => {
+    const r = kitArena({ cls: 'wizard', sub: 'kehanet-ogretisi', level: 6, ...(kuralSurumu ? { kuralSurumu } : {}) });
+    patch(r, 'A', { spellNames: ['Magic Missile', 'See Invisibility', 'Mind Spike'], spellSlots: [4, 3, 3, 0, 0, 0, 0, 0, 0] });
+    rebase(r);
+    return r;
+  };
+  const cast = (r: Run, spellName: string, slotLevel: number, targetId?: string) =>
+    r.do({ type: 'cast_spell', actorId: 'A', spellName, slotLevel, ...(targetId ? { targetId } : {}) });
+
+  it('154: savaş başında sürüm katmanı ilkele yazılır', () => {
+    const p = seer().c('A').paket?.ozellikler.find((f) => f.key.endsWith('/uzman-kahin'))?.ilkeller[0];
+    expect(p).toMatchObject({ tur: 'yuvaGeriKazan', okul: 'Divination', dusukSeviye: true, turdaBir: true });
+    expect(p?.s154).toBeUndefined();
+  });
+  it('154: Divination olmayan büyü yuva vermez', () => {
+    const r = seer();
+    expect(created(cast(r, 'Magic Missile', 1, 'B'))).toEqual([]);
+    same(r);
+  });
+  it('154: Divination büyüsü harcanandan bir düşük yuva verir, turda bir kez', () => {
+    const r = seer();
+    expect(created(cast(r, 'See Invisibility', 2, 'A'))).toEqual([1]);
+    r.fresh();
+    expect(created(cast(r, 'Mind Spike', 2, 'B'))).toEqual([]);
+    same(r);
+  });
+  it('154: 1. seviye slotla Divination büyüsü yuva vermez ve turda bir hakkını yakmaz', () => {
+    const r = seer();
+    patch(r, 'A', { spellNames: ['Detect Magic', 'See Invisibility'] });
+    rebase(r);
+    expect(created(cast(r, 'Detect Magic', 1))).toEqual([]);
+    r.fresh();
+    expect(created(cast(r, 'See Invisibility', 3, 'A'))).toEqual([2]);
+    same(r);
+  });
+  it('153: eski davranış (her slotlu büyüde 5. seviye yuva)', () => {
+    const r = seer(153);
+    const p = r.c('A').paket?.ozellikler.find((f) => f.key.endsWith('/uzman-kahin'))?.ilkeller[0];
+    expect(p?.okul).toBeUndefined();
+    expect(p?.s154).toBeUndefined();
+    expect(created(cast(r, 'Magic Missile', 1, 'B'))).toEqual([5]);
+    same(r);
+  });
+});

@@ -246,15 +246,20 @@
             "en": "Expert Seer"
           },
           "description": {
-            "tr": "Kehanet büyüsü attığında, harcanandan daha düşük seviyeli bir büyü yuvasını geri kazanırsın.",
-            "en": "Kehanet büyüsü attığında, harcanandan daha düşük seviyeli bir büyü yuvasını geri kazanırsın."
+            "tr": "Kehanet (Divination) büyüsü attığında, harcanandan daha düşük seviyeli bir büyü yuvasını (en çok 5. seviye) geri kazanırsın. Turda bir kez.",
+            "en": "Kehanet (Divination) büyüsü attığında, harcanandan daha düşük seviyeli bir büyü yuvasını (en çok 5. seviye) geri kazanırsın. Turda bir kez."
           },
           "status": "calisir",
           "ilkeller": [
             {
               "tur": "yuvaGeriKazan",
               "tetik": "buyuYuvasi",
-              "enCokSeviye": 5
+              "enCokSeviye": 5,
+              "s154": {
+                "okul": "Divination",
+                "dusukSeviye": true,
+                "turdaBir": true
+              }
             }
           ]
         },

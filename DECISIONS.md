@@ -2,6 +2,19 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## PAKET-DUZELT-154: Wizard–Paradoks çoklu sınıf hataları (2026-12-17; kural sürümü 154, kayıt sürümü aynı)
+
+- **Kaynak:** Paradoks (Warlock) + Wizard çoklu sınıf incelemesi (yalnız rapor, ölçüm yok); kullanıcı kararıyla dört hata düzeltildi.
+  Hepsi kural sürümü 154'te (`src/battle/paket154Surum.ts` `PAKET154_VERSION`); 153 ve altı savaş/kayıt/replay eski davranışla.
+- **Sürüm katmanı `s154`:** paket ilkelinde isteğe bağlı `s154` nesnesi (aynı ilkelin alanları; `tur` ve iç içe katman yok, şema
+  doğrular). Savaş başında (`create.ts` `startBattle`, `paket/paket154.ts` `paket154`) 154+ savaşta ilkelin üstüne yazılır, altında
+  atılır. Torba savaşçıda kopya olduğundan eski kayıtların replay'i değişmez; eski sürümle kurulan yeni savaş da eski davranışı görür.
+- **(1) Kehanet Öğretisi "Uzman Kahin":** 153 ve altında `buyuYuvasi` tetiği okula bakmadan her slotlu büyüde (Pact slotu dahil) ve
+  sınırsız, en yüksek uygun seviyede (dizi hep 9 elemanlı olduğundan fiilen hep 5.) yuva veriyordu: sınırsız 5. seviye yuva döngüsü.
+  154+: yalnız Divination büyüsünde (`yuvaGeriKazan.okul`), turda bir kez (`turdaBir`) ve harcanandan en az bir seviye düşük
+  (`dusukSeviye`; 1. seviye slotla yuva yok ve turda bir hakkı yanmaz), en çok 5. seviye (SRD Expert Divination). ⚠ "Harcanmış bir
+  yuva" denetimi yok: düşük seviyedeki yuva dolu olsa da eklenir (önceki yol gibi `slot_created`). Kart metni "Turda bir kez".
+
 ## BUYUK-MAGARA: Purple Worm'lü 15. seviye listesi Büyük Mağara'da (2026-12-17; kural ve kayıt sürümü aynı)
 
 - Plan `harita/belgeler/DERINLIK-MAGARA-PLAN.md` (PR #113, 41×21). Yeni v2 harita `derinlikler-buyuk-magara` "Büyük Mağara" (EN Great

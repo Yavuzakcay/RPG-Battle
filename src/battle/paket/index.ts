@@ -67,6 +67,7 @@ import { mountRuleOf } from '../riderCore';
 import { lateSummonEvents } from '../monsterSetup';
 import { olayTaramasi, olayTuruOf, olayUygun, type Olay136 } from './p136';
 import { yakindaOn } from '../yakindaSurum';
+import { paket154On } from '../paket154Surum';
 import { temizlikOn } from '../temizlikSurum';
 
 export { paketHex, paketTargeted, withPaket } from './core';
@@ -89,6 +90,8 @@ interface Ctx {
   olay?: Olay136;
   /** Tur 5: isabetin saldırı zarı doğal 20 (`aniOlum.dogal20`). */
   nat20?: boolean;
+  /** PAKET-DUZELT-154 (`buyuYuvasi`): harcanan slotun seviyesi (`yuvaGeriKazan.dusukSeviye`). */
+  slotLevel?: number;
 }
 
 const nameOf = (c: Ctx) => (c.p.ad as string | undefined) ?? c.feat.ad;
@@ -649,7 +652,9 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
     }
     // P7: büyü yuvası geri kazanma (sınır içindeki en yüksek seviye).
     case 'yuvaGeriKazan': {
-      const cap = Math.min(flatNum(val(p, 'enCokSeviye'), a), a.spellSlots.length);
+      // PAKET-DUZELT-154 (154+): `dusukSeviye`: harcanandan en az bir seviye düşük (SRD Expert Divination).
+      const low = paket154On(state) && p.dusukSeviye === true && c.slotLevel !== undefined ? c.slotLevel - 1 : Infinity;
+      const cap = Math.min(flatNum(val(p, 'enCokSeviye'), a), a.spellSlots.length, low);
       if (cap < 1) return 'Büyü yuvası yok.';
       return [{ type: 'slot_created', actorId: a.id, level: cap }];
     }
@@ -937,7 +942,8 @@ export function executePaket(state: BattleState, actor: Combatant, f: UsableFeat
 function autoEvents(state: BattleState, actorId: string, tetik: string, rng: Rng, hit?: Combatant, only?: (p: Ilkel) => boolean,
   /** KANCA-122 (isabet): kritik (122+ `kritik` koşulu), özellik süzgeci (bağlı silah) ve uygulanan hasar dökümü (`canCal`). */ opt: { crit?: boolean; featOk?: (f: PaketOzellik) => boolean; dealt?: HitDealt;
     /** Görev YAKINDA-SIFIR (136+): tetikleyen olay ve bu tetikte kaynağı harcanmış özellikler (`bagli` ilkeller yalnız onlarda, ücretsiz). */ olay?: Olay136; fired?: Set<string>;
-    /** 136+: isabetin saldırı türü (`saldiriTuru` süzgeci) ve avantajı (`avantajli` koşulu). */ kind?: { spell: boolean; melee: boolean; ranged: boolean }; adv?: boolean; nat20?: boolean } = {}): BattleEvent[] {
+    /** 136+: isabetin saldırı türü (`saldiriTuru` süzgeci) ve avantajı (`avantajli` koşulu). */ kind?: { spell: boolean; melee: boolean; ranged: boolean }; adv?: boolean; nat20?: boolean;
+    /** PAKET-DUZELT-154 (`buyuYuvasi`): harcanan slotun seviyesi. */ slotLevel?: number } = {}): BattleEvent[] {
   const out: BattleEvent[] = [];
   let cur = state;
   const a0 = state.combatants[actorId];
@@ -962,7 +968,7 @@ function autoEvents(state: BattleState, actorId: string, tetik: string, rng: Rng
     // Görev TEMIZLIK-DND (137+): tepkiyle sorulmamış, yük harcayan güç sahibine sorulur.
     if (!pre.length && !bagli && !powerOk(cur, a, feat, p, i, costOf(a, p), tetik, rng, hit?.id)) return;
     const base = pre.length ? applyEvents(cur, pre) : cur;
-    const r = runPrim(base, { actor: base.combatants[actorId] as Combatant, feat, p, i, rng, hit: hit ? base.combatants[hit.id] ?? hit : undefined, manual: false, ...(opt.dealt ? { dealt: opt.dealt } : {}), ...(opt.olay ? { olay: opt.olay } : {}), ...(opt.nat20 ? { nat20: true } : {}) });
+    const r = runPrim(base, { actor: base.combatants[actorId] as Combatant, feat, p, i, rng, hit: hit ? base.combatants[hit.id] ?? hit : undefined, manual: false, ...(opt.dealt ? { dealt: opt.dealt } : {}), ...(opt.olay ? { olay: opt.olay } : {}), ...(opt.nat20 ? { nat20: true } : {}), ...(opt.slotLevel !== undefined ? { slotLevel: opt.slotLevel } : {}) });
     if (typeof r === 'string' || !r.length) return;
     const k = bagli ? null : costOf(a, p);
     if (v136) fired.add(feat.key);
@@ -1158,7 +1164,14 @@ registerCommandEnd((before, next, events0, cmd, rng) => {
     if (b && n && n.hp > 0 && (n.hp < b.hp || (n.tempHp ?? 0) < (b.tempHp ?? 0))) push(autoEvents(cur, c.id, 'hasarAlinca', rng));
   }
   // P7: slotlu büyü yapınca (`buyuYuvasi`; merkez kendi altıgeni).
-  if (cmd.type === 'cast_spell' && events0.some((e) => e.type === 'slot_spent' && e.actorId === cmd.actorId) && cur.combatants[cmd.actorId]?.paket) push(autoEvents(cur, cmd.actorId, 'buyuYuvasi', rng));
+  if (cmd.type === 'cast_spell' && events0.some((e) => e.type === 'slot_spent' && e.actorId === cmd.actorId) && cur.combatants[cmd.actorId]?.paket) {
+    // PAKET-DUZELT-154 (154+): `okul` süzgeci (büyünün okulu) ve `dusukSeviye` için harcanan slotun seviyesi.
+    const v154 = paket154On(cur);
+    const spent = events0.find((e): e is Extract<BattleEvent, { type: 'slot_spent' }> => e.type === 'slot_spent' && e.actorId === cmd.actorId);
+    const school = v154 ? spellOf(cmd.spellName)?.school : undefined;
+    const only = v154 ? (p: Ilkel) => typeof p.okul !== 'string' || p.okul === school : undefined;
+    push(autoEvents(cur, cmd.actorId, 'buyuYuvasi', rng, undefined, only, v154 && spent ? { slotLevel: spent.level } : {}));
+  }
   // P7: sıfır cana düşünce (ölümden dönüş dışındaki ilkeller; ör. koruyucu çağırma).
   for (const c of owners) {
     const b = before.combatants[c.id];
