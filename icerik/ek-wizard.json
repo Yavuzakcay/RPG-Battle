@@ -222,11 +222,20 @@
             "en": "Seal of Fate"
           },
           "description": {
-            "tr": "Uzun dinlenmede havuzda 2 adet d20 saklarsın; görülen bir zar yerine bu zarlardan birini yazdırırsın.",
-            "en": "Uzun dinlenmede havuzda 2 adet d20 saklarsın; görülen bir zar yerine bu zarlardan birini yazdırırsın."
+            "tr": "Uzun dinlenmede havuzda 2 adet d20 saklarsın; görülen bir zar yerine bu zarlardan birini yazdırırsın. Harcanan zar uzun dinlenmeye dek dönmez.",
+            "en": "Uzun dinlenmede havuzda 2 adet d20 saklarsın; görülen bir zar yerine bu zarlardan birini yazdırırsın. Harcanan zar uzun dinlenmeye dek dönmez."
           },
           "status": "calisir",
           "ilkeller": [
+            {
+              "tur": "kaynak",
+              "id": "kader-muhru",
+              "sayi": {
+                "1": 2,
+                "14": 3
+              },
+              "yenilenme": "uzun"
+            },
             {
               "tur": "zarMuhru",
               "sayi": 2,
@@ -234,7 +243,13 @@
                 "kendi",
                 "dost",
                 "dusman"
-              ]
+              ],
+              "s154": {
+                "kaynak": {
+                  "id": "kader-muhru",
+                  "maliyet": 1
+                }
+              }
             }
           ]
         },
@@ -304,7 +319,13 @@
                 "kendi",
                 "dost",
                 "dusman"
-              ]
+              ],
+              "s154": {
+                "kaynak": {
+                  "id": "kader-muhru",
+                  "maliyet": 1
+                }
+              }
             }
           ]
         }

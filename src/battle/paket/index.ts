@@ -1137,16 +1137,26 @@ registerCommandEnd((before, next, events0, cmd, rng) => {
     registerAllRiders(cur);
     for (const c of owners) push(autoEvents(cur, c.id, 'savasBasi', rng));
     // P6: zar mührü: saklı d20'ler (her biri ayrı süren etki; kaynak verilirse kalan kullanım kadar).
-    for (const c0 of owners) for (const f of c0.paket?.ozellikler ?? []) for (const p of f.ilkeller.filter((x) => x.tur === 'zarMuhru')) {
-      const c = cur.combatants[c0.id] as Combatant;
-      const k = costOf(c, p);
-      const n = Math.max(0, Math.min(flatNum(p.sayi, c), k ? c.resources[k.id] ?? 0 : 20));
-      const evs: BattleEvent[] = [];
-      for (let j = 0; j < n; j++) {
-        const v = rollDie(20, rollTag(rng, { kind: 'check', by: c.id }));
-        evs.push({ type: 'effect_added', targetId: c.id, effect: { id: `pk-muhur:${c.id}:${j + 1}`, name: (p.ad as string | undefined) ?? f.ad, sourceId: c.id, pkMuhur: v, icon: '◉' } });
+    // PAKET-DUZELT-154 (154+): aynı kaynağı harcayan ilkeller kalan kullanımı paylaşır (Kader Mührü + Ulu Önsezi) ve zarların
+    // kimliği savaşçı başına sıralı (153 ve altında ikinci ilkelin zarı birincinin kimliğini ezerdi).
+    const v154 = paket154On(cur);
+    for (const c0 of owners) {
+      const used: Record<string, number> = {};
+      let seq = 0;
+      for (const f of c0.paket?.ozellikler ?? []) for (const p of f.ilkeller.filter((x) => x.tur === 'zarMuhru')) {
+        const c = cur.combatants[c0.id] as Combatant;
+        const k = costOf(c, p);
+        const left = k ? (c.resources[k.id] ?? 0) - (v154 ? used[k.id] ?? 0 : 0) : 20;
+        const n = Math.max(0, Math.min(flatNum(p.sayi, c), left));
+        if (k && v154) used[k.id] = (used[k.id] ?? 0) + n;
+        const evs: BattleEvent[] = [];
+        for (let j = 0; j < n; j++) {
+          const v = rollDie(20, rollTag(rng, { kind: 'check', by: c.id }));
+          evs.push({ type: 'effect_added', targetId: c.id, effect: { id: `pk-muhur:${c.id}:${(v154 ? seq : 0) + j + 1}`, name: (p.ad as string | undefined) ?? f.ad, sourceId: c.id, pkMuhur: v, icon: '◉' } });
+        }
+        seq += n;
+        push(evs);
       }
-      push(evs);
     }
   }
   // P6: bu tur büyü yapıldı (koşul `buyuTurunda`).

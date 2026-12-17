@@ -17,6 +17,12 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **(2) Paradoks "Zaman Durgunluğu" (`zamanDurdur`):** `time_stop` kalan ek turu yeniden yazdığı için ek turdaki eylemle yeniden
   kullanılıp sonsuz zincirleniyordu (her ek turda bonus eylem ve hareket). 154+: zaman durmuşken (`state.timeStop` sahibi ya da ek
   turdayken `timeStopTurn`) ilkel reddedilir; sonraki gerçek turunda yeniden kullanılır. Yalnız paket ilkeli; SRD Time Stop büyüsü aynı.
+- **(3) Kehanet Öğretisi "Kader Mührü":** metin "uzun dinlenmede" derken kaynak tanımlı değildi; saklı zarlar her savaş başında dolu
+  geliyordu. Yeni kaynak `kader-muhru` (uzun dinlenme; Wizard 1–13'te 2, 14'te 3 kullanım; sınıf kaynakları tablosunda
+  `pk-kehanet-ogretisi-kader-muhru`, savaş sonu karaktere yazılır). 154+: Kader Mührü ve Ulu Önsezi `zarMuhru` ilkelleri bu kaynağı
+  harcar (`s154.kaynak`); savaş başında kalan kullanım kadar zar saklanır (iki ilkel ortak bütçe), harcanan zar kaynağı düşürür.
+  Aynı düzeltmede 154+ saklı zar kimlikleri savaşçı başına sıralı: 153'te Ulu Önsezi'nin zarı Kader Mührü'nün ilk zarının kimliğini
+  (`pk-muhur:<id>:1`) ezdiğinden 14. seviyede 3 değil 2 zar vardı. Kaynak tanımı sürümsüz (153'te görünür ama harcanmaz).
 
 ## BUYUK-MAGARA: Purple Worm'lü 15. seviye listesi Büyük Mağara'da (2026-12-17; kural ve kayıt sürümü aynı)
 

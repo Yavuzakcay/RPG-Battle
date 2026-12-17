@@ -9,7 +9,11 @@ import { validatePack } from '../content/schema';
 import { applyPackSubclasses } from '../content/paket';
 import { classData } from '../data';
 import { kitArena } from './k54bKit';
-import { replay } from './reduce';
+import { applyEvents, replay } from './reduce';
+import { execute } from './commands';
+import { GM } from './fixtures';
+import { resolveSave } from '../rules/attack';
+import { saveDice } from './effectDice';
 import { PAKET154_VERSION } from './paket154Surum';
 import kural from '../../data/kural-surumu.json';
 import type { BattleEvent, Combatant } from './types';
@@ -125,5 +129,46 @@ describe('Paradoks: Zaman Durgunluğu (zamanDurdur) zincirlenemez', () => {
     r.do({ type: 'end_turn', actorId: 'A' });
     expect(r.state.order[r.state.turnIndex]).toBe('A');
     same(r);
+  });
+});
+
+describe('Kehanet Öğretisi: Kader Mührü uzun dinlenme kaynağı', () => {
+  const RES = 'pk-kehanet-ogretisi-kader-muhru';
+  const begin = (level: number, opts: { kuralSurumu?: number; left?: number } = {}) => {
+    const r = kitArena({ cls: 'wizard', sub: 'kehanet-ogretisi', level, ...(opts.kuralSurumu ? { kuralSurumu: opts.kuralSurumu } : {}) });
+    if (opts.left !== undefined) patch(r, 'A', { resources: { ...r.c('A').resources, [RES]: opts.left } });
+    r.state = { ...r.state, status: 'setup' as const };
+    const res = execute(r.state, { type: 'start_battle' }, GM, () => 0.99);
+    if (!res.ok) throw new Error(res.error);
+    r.state = res.state; r.events.push(...res.events);
+    return r;
+  };
+  const stored = (r: Run) => (r.c('A').effects ?? []).filter((e) => e.pkMuhur !== undefined);
+
+  it('kaynak tanımı: Wizard 6\'da 2, 14\'te 3 kullanım', () => {
+    expect(begin(6).c('A').resources[RES]).toBe(2);
+    expect(begin(14).c('A').resources[RES]).toBe(3);
+  });
+  it('154: 14. seviyede 3 ayrı saklı zar (153\'te ikinci ilkel ilk zarın kimliğini ezerdi: 2)', () => {
+    const r = begin(14);
+    expect(stored(r).map((e) => e.id)).toEqual(['pk-muhur:A:1', 'pk-muhur:A:2', 'pk-muhur:A:3']);
+    same(r);
+    expect(stored(begin(14, { kuralSurumu: 153 }))).toHaveLength(2);
+  });
+  it('154: savaş başında kalan kullanım kadar zar; harcanan zar kaynağı düşürür', () => {
+    expect(stored(begin(14, { left: 1 }))).toHaveLength(1);
+    expect(stored(begin(6, { left: 0 }))).toHaveLength(0);
+    const r = begin(6);
+    const c = r.c('C');
+    const sv = resolveSave({ extra: saveDice(c, 'dex'), modifier: 0, dc: 15, mode: 'normal' }, () => 0.1);
+    expect(sv.success).toBe(true);
+    const after = applyEvents(r.state, [{ type: 'save_resolved', actorId: 'B', targetId: 'C', label: 'x', ability: 'dex', dc: 15, mode: 'normal', reasons: [], d20: [3], natural: 3, total: 20, success: true,
+      damageRolls: [], rawDamage: 0, appliedDamage: 0, damageType: '', damageNote: null, targetHpAfter: c.hp, conditionsAdded: [], effects: [], bonusDice: sv.extra } as BattleEvent]);
+    expect(after.combatants.A!.resources[RES]).toBe(1);
+  });
+  it('153: kaynak harcanmaz, her savaş dolu (eski davranış)', () => {
+    expect(stored(begin(6, { kuralSurumu: 153, left: 0 }))).toHaveLength(2);
+    const p = begin(6, { kuralSurumu: 153 }).c('A').paket?.ozellikler.find((f) => f.key.endsWith('/kader-muhru'))?.ilkeller.find((x) => x.tur === 'zarMuhru');
+    expect(p?.kaynak).toBeUndefined();
   });
 });
