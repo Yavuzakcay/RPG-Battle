@@ -172,3 +172,39 @@ describe('Kehanet Öğretisi: Kader Mührü uzun dinlenme kaynağı', () => {
     expect(p?.kaynak).toBeUndefined();
   });
 });
+
+describe('Çoklu sınıf: $lvl her özelliğin kendi sınıfının seviyesi', () => {
+  type Entry = { classId: string; level: number; subclassId: string };
+  const WL: Entry = { classId: 'warlock', level: 14, subclassId: 'paradoks' };
+  const WZ: Entry = { classId: 'wizard', level: 6, subclassId: 'siginak-ogretisi' };
+  const begin = (classes: Entry[], kuralSurumu?: number) => {
+    const first = classes[0] as Entry;
+    const r = kitArena({ cls: first.classId, sub: first.subclassId, level: 20, scores: { int: 14, cha: 14 }, sheet: { classes }, ...(kuralSurumu ? { kuralSurumu } : {}) });
+    r.state = { ...r.state, status: 'setup' as const };
+    const res = execute(r.state, { type: 'start_battle' }, GM, () => 0.5);
+    if (!res.ok) throw new Error(res.error);
+    r.state = res.state; r.events.push(...res.events);
+    return r;
+  };
+  const shelter = (r: Run) => r.c('A').paket?.ozellikler.find((f) => f.key.endsWith('/kalkan-aktarimi'))?.ilkeller[0];
+
+  it('154: Warlock ilk sınıfken Sığınak (Wizard 6) 2×6+INT geçici can ve tepki azaltması', () => {
+    const r = begin([WL, WZ]);
+    expect(r.c('A').classLevels).toMatchObject({ paradoks: 14, 'siginak-ogretisi': 6 });
+    expect(r.c('A').tempHp).toBe(2 * 6 + 2);
+    expect(shelter(r)?.miktar).toBe('6+6+$int');
+    same(r);
+  });
+  it('153: eski davranış (birleşen torbanın ilk alt sınıfı: 2×14+INT)', () => {
+    const r = begin([WL, WZ], 153);
+    expect(r.c('A').tempHp).toBe(2 * 14 + 2);
+    expect(shelter(r)?.miktar).toBe('$lvl+$lvl+$int');
+    same(r);
+  });
+  it('Wizard ilk sınıfken iki sürümde de 2×6+INT; tek sınıflı karakter değişmez', () => {
+    expect(begin([WZ, WL]).c('A').tempHp).toBe(2 * 6 + 2);
+    expect(begin([WZ, WL], 153).c('A').tempHp).toBe(2 * 6 + 2);
+    const solo = kitArena({ cls: 'wizard', sub: 'siginak-ogretisi', level: 6, scores: { int: 14 } });
+    expect(solo.c('A').paket?.ozellikler.find((f) => f.key.endsWith('/kalkan-aktarimi'))?.ilkeller[0]?.miktar).toBe('$lvl+$lvl+$int');
+  });
+});

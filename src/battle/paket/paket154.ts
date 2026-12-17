@@ -6,6 +6,7 @@
 import type { Combatant } from '../types';
 import type { Ilkel, PaketBag } from './bag';
 import { PAKET154_VERSION } from '../paket154Surum';
+import { ucusAt } from '../flightPrim';
 
 /** İlkelin 154 katmanı (154+ birleşir, altında atılır). Katmansız ilkel aynen döner. */
 export function ilkel154(p: Ilkel, rules: number): Ilkel {
@@ -21,9 +22,59 @@ export function bag154(bag: PaketBag, rules: number): PaketBag {
   return { ...bag, ozellikler: bag.ozellikler.map((f) => (f.ilkeller.some((p) => p.s154 !== undefined) ? { ...f, ilkeller: f.ilkeller.map((p) => ilkel154(p, rules)) } : f)) };
 }
 
-/** Savaş başı (`create.ts` `startBattle`): savaşçının paket torbası savaşın kural sürümüyle. */
+const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
+/** Seviye tablosu (`{ "3": x, "11": y }`): bütün anahtarlar sayı (`core.ts` `byLevel` ile aynı okuma). */
+const isLevelTable = (v: Record<string, unknown>): boolean => { const k = Object.keys(v); return k.length > 0 && k.every((x) => /^\d+$/.test(x)); };
+
+/**
+ * Değerdeki seviye belirteçleri (`$lvlYari`, `$lvl2`, `$lvl`; `core.ts` `formul` ile aynı sıra) ve seviye tabloları verilen
+ * seviyeyle çözülür (tablo eşiğin altındaysa 0: `formul` gibi). İç içe nesne/dizi gezilir; başka alan aynen.
+ */
+export function atLevel(v: unknown, level: number): unknown {
+  if (typeof v === 'string') return v.replace(/\$(lvlYari|lvl2|lvl)/g, (_, k: string) => String(k === 'lvlYari' ? Math.max(1, Math.floor(level / 2)) : k === 'lvl2' ? 2 * level : level));
+  if (Array.isArray(v)) return v.map((x) => atLevel(x, level));
+  if (!isObj(v)) return v;
+  if (isLevelTable(v)) {
+    const hit = Object.entries(v).filter(([l]) => level >= Number(l)).sort((a, b) => Number(b[0]) - Number(a[0]))[0];
+    return hit ? atLevel(hit[1], level) : 0;
+  }
+  return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, atLevel(x, level)]));
+}
+
+/** İlkel kendi sınıf seviyesiyle: belirteçler ve tablolar, uçuş eşiği (`ucusAt`), çağrının seviyesi (`seviye154`). */
+function ilkelAt(p: Ilkel, level: number): Ilkel {
+  const q = (typeof p.seviyeEsigi === 'number' ? (({ seviyeEsigi: _e, esikSonrasi: _s, ...rest }) => rest)(ucusAt(p, level)) : p) as Ilkel;
+  const out = atLevel(q, level) as Ilkel;
+  return q.tur === 'cagir' ? { ...out, seviye154: level } : out;
+}
+
+/**
+ * PAKET-DUZELT-154 (154+): çoklu sınıfta birleşen torbanın `$lvl`'i (`core.ts` `paketLevel`) torbanın ilk alt sınıfının sınıf
+ * seviyesini okur. İlk alt sınıftan başka alt sınıfın özellikleri ve çağırdıkları yaratıklar savaş başında kendi sınıf
+ * seviyesiyle çözülür (`classLevels`, alt sınıf kimliği → o sınıfın seviyesi). Tek sınıflı savaşçıda ve ilk alt sınıfta değişmez.
+ */
+export function bagLevels154(c: Pick<Combatant, 'classLevels'>, bag: PaketBag): PaketBag {
+  const levels = c.classLevels;
+  if (!levels) return bag;
+  const own = (f: { altSinif?: string }) => (f.altSinif && f.altSinif !== bag.altSinif ? levels[f.altSinif] : undefined);
+  if (!bag.ozellikler.some((f) => own(f) !== undefined)) return bag;
+  const yaratiklar = { ...(bag.yaratiklar ?? {}) };
+  const ozellikler = bag.ozellikler.map((f) => {
+    const level = own(f);
+    if (level === undefined) return f;
+    for (const p of f.ilkeller) {
+      const ref = p.tur === 'cagir' && typeof p.yaratik === 'string' ? p.yaratik : undefined;
+      if (ref && bag.yaratiklar?.[ref]) yaratiklar[ref] = atLevel(bag.yaratiklar[ref], level) as Record<string, unknown>;
+    }
+    return { ...f, ilkeller: f.ilkeller.map((p) => ilkelAt(p, level)) };
+  });
+  return { ...bag, ozellikler, ...(bag.yaratiklar ? { yaratiklar } : {}) };
+}
+
+/** Savaş başı (`create.ts` `startBattle`): savaşçının paket torbası savaşın kural sürümüyle (katman, 154+ sınıf seviyeleri). */
 export function paket154(c: Combatant, rules: number): Combatant {
   if (!c.paket) return c;
-  const bag = bag154(c.paket, rules);
+  let bag = bag154(c.paket, rules);
+  if (rules >= PAKET154_VERSION) bag = bagLevels154(c, bag);
   return bag === c.paket ? c : { ...c, paket: bag };
 }

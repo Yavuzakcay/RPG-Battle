@@ -23,6 +23,11 @@ export interface PaketOzellik {
   ad: string;
   ilkeller: Ilkel[];
   /**
+   * PAKET-DUZELT-154: özelliğin alt sınıfı (çoklu sınıfta birleşen torbada `$lvl` bu alt sınıfın sınıf seviyesiyle; savaş başında
+   * `paket/paket154.ts` çözer). Eşya özelliğinde yok.
+   */
+  altSinif?: string;
+  /**
    * KANCA-122 (A1b): eşya özelliğinin bağlı olduğu silah (KARAR104 bağı, `rules/itemBinding.ts`): silah kimliği, `null` uygun silah yok;
    * yoksa (alt sınıf ya da silaha bağlanmayan eşya) süzgeç yok. 122+ savaşta isabet ilkelleri yalnız bu silahla (`featWeaponOk`).
    */
@@ -60,7 +65,7 @@ export function paketBag(sheet: Pick<CharacterSheet, 'classId' | 'subclassId' | 
   const at = getProgression(sheet.classId).subclassLevel ?? 3;
   if (sheet.level < at) return undefined;
   const ozellikler = sub.features.filter((f) => Math.max(f.level, at) <= sheet.level && f.ilkeller?.length)
-    .map((f) => ({ key: `${sub.id}/${f.id}`, ad: f.name.tr || f.name.en, ilkeller: (f.ilkeller ?? []).filter((p) => !!ILKELLER[p.tur as string])
+    .map((f) => ({ key: `${sub.id}/${f.id}`, ad: f.name.tr || f.name.en, altSinif: sub.id, ilkeller: (f.ilkeller ?? []).filter((p) => !!ILKELLER[p.tur as string])
       // Kuyruk P12: rastgele büyü listesi: oluşturucuda seçilen büyüler (`featureChoices["<özellik>/dilek<n>"]`) ilkele gömülür.
       .map((p) => (p.tur === 'buyuVer' && p.rastgeleListe ? { ...p, secilenler: wishPicks(sheet.featureChoices, `${sheet.classId}/${sub.id}:${f.id}`, (p.rastgeleListe as { sayi?: number }).sayi ?? 8) } : p)) as Ilkel[] }))
     .filter((f) => f.ilkeller.length > 0);

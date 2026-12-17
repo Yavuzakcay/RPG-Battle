@@ -838,7 +838,7 @@ function summonEvents(state: BattleState, c: Ctx): BattleEvent[] | string {
     const { reactions: _r, reactionUses: _u, ...base } = combatantFromMonster(monster, { id, name: `${monster.name} (${a.name})`, height: a.height, kuralSurumu: state.kuralSurumu ?? 1 });
     const initiative = own ? rollDie(20, rollTag(c.rng, { kind: 'initiative', by: id, bonus: abilityModifier(monster.abilities.dex) })) + abilityModifier(monster.abilities.dex) : a.initiative;
     const summon: SummonInfo = {
-      by: a.id, spellId, spell: nameOf(c), turn: own ? 'own' : 'after-owner', level: paketLevel(a), ...(conc ? { concentration: true } : {}),
+      by: a.id, spellId, spell: nameOf(c), turn: own ? 'own' : 'after-owner', level: typeof p.seviye154 === 'number' ? p.seviye154 : paketLevel(a), ...(conc ? { concentration: true } : {}),
       ...(sure === 'kalici' ? {} : { until: cur.round + sure - 1 }),
       ...(val<boolean>(p, 'sahipOlunceKaybolur') ? { endsOnOwnerDeath: true } : {}),
       ...(!eylemler.includes('saldiri') ? { noAttack: true } : {}),

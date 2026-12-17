@@ -23,6 +23,16 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   harcar (`s154.kaynak`); savaş başında kalan kullanım kadar zar saklanır (iki ilkel ortak bütçe), harcanan zar kaynağı düşürür.
   Aynı düzeltmede 154+ saklı zar kimlikleri savaşçı başına sıralı: 153'te Ulu Önsezi'nin zarı Kader Mührü'nün ilk zarının kimliğini
   (`pk-muhur:<id>:1`) ezdiğinden 14. seviyede 3 değil 2 zar vardı. Kaynak tanımı sürümsüz (153'te görünür ama harcanmaz).
+- **(4) Çoklu sınıfta `$lvl`:** torbalar birleşirken (`bag.ts` `mergeBags`) alt sınıf kimliği ilk sınıfınki kaldığından `paketLevel`
+  bütün paket özelliklerinde ilk sınıfın seviyesini okuyordu (Warlock 14 / Wizard 6'da Sığınak'ın 2×$lvl+INT'i 2×14+INT). Özellik
+  artık alt sınıfını taşır (`PaketOzellik.altSinif`, sürümsüz veri). 154+: savaş başında (`paket154.ts` `bagLevels154`) ilk alt
+  sınıftan başka alt sınıfın ilkelleri kendi sınıf seviyesiyle (`classLevels`) çözülür: `$lvl`/`$lvl2`/`$lvlYari`, seviye tabloları,
+  uçuş eşiği (`ucusAt`), çağrının seviyesi (`seviye154`) ve çağırdığı paket yaratığının formülleri. Tek sınıflı savaşçıda ve ilk alt
+  sınıfta hiçbir şey değişmez. ⚠ Kapsam dışı kalan: eşya özelliklerinin `$lvl`'i çoklu sınıfta ilk alt sınıfın seviyesi (eskisi gibi),
+  ikinci alt sınıfın paket yaratığının canavar kimliği ilk alt sınıfın önekiyle (`paketMonsterId`; yalnız kimlik).
+- **Testler:** `src/battle/paket154.test.ts` (dört düzeltme, 153 ↔ 154, replay). Denge ölçümü yok (kullanıcı kararı). Hızlı regresyon
+  `mc3Regresyon`, `kanca122Regresyon` yeşil. `src/battle/paket/pilot.test.ts` ("her ilkel en az bir kez kullanılmış") `birlesik`'te
+  de kırmızı (pilot fikstüründe `bumerang` yok); bu görevle ilgisiz, dokunulmadı.
 
 ## BUYUK-MAGARA: Purple Worm'lü 15. seviye listesi Büyük Mağara'da (2026-12-17; kural ve kayıt sürümü aynı)
 
