@@ -1,7 +1,8 @@
 /**
  * Görev ALTSINIF-GOVDE-IKON kontrol sayfası (yalnız geliştirme; `npm run dev` → /onizleme-govde.html; build girdisi değil).
  * Varsayılan: 12 sınıftan birer alt sınıfın L6/L7 ikonu, Dungeondex kartındaki bileşenle (`GovdeIkonlari`). `?v=hepsi`: bütün
- * eşlenen alt sınıflar; `?v=dex&id=<alt sınıf>`: gerçek Dungeondex alt sınıf kartı (kapaksız).
+ * eşlenen alt sınıflar; `?v=genel`: 12 sınıfın genel L1–L7 ikonları (GOVDE-IKON-GENEL); `?v=dex&id=<alt sınıf>`: gerçek Dungeondex
+ * alt sınıf kartı (kapaksız; kendi çizimi olmayan alt sınıfta genel L6/L7).
  */
 import { createRoot } from 'react-dom/client';
 import '../styles.css';
@@ -11,7 +12,7 @@ import { classes, loadClassData, loadMonsters } from '../data';
 import { removeStaticSplash } from '../ui/splashBoot';
 import { Dungeondex } from '../screens/Dungeondex';
 import { GovdeIkonlari } from '../ui/GovdeIkonlari';
-import { govdeIkonluAltSiniflar } from '../ui/govdeIkon';
+import { GOVDE_EVRELERI, govdeGenel, govdeIkonluAltSiniflar } from '../ui/govdeIkon';
 import { subclassesOf } from '../rules/classFeatures';
 import { loadLocalFolder } from '../content/store';
 
@@ -40,6 +41,22 @@ function Izgara(props: { hepsi: boolean }) {
   );
 }
 
+const BASE = import.meta.env.BASE_URL;
+
+function GenelTablo() {
+  return (
+    <div style={{ padding: 12, color: '#e8e2d4', display: 'grid', gridTemplateColumns: '90px repeat(7, 96px)', gap: 6, alignItems: 'center' }}>
+      <span />
+      {GOVDE_EVRELERI.map((e) => <strong key={e} style={{ textAlign: 'center' }}>{e.toUpperCase()}</strong>)}
+      {classes.map((c) => {
+        const g = govdeGenel(c.id);
+        return [<strong key={c.id} style={{ fontSize: 13 }}>{c.name}</strong>,
+          ...GOVDE_EVRELERI.map((e) => g ? <img key={`${c.id}-${e}`} src={`${BASE}${g[e]}`} alt={`${c.name} ${e}`} width={96} height={96} /> : <span key={`${c.id}-${e}`}>—</span>)];
+      })}
+    </div>
+  );
+}
+
 removeStaticSplash();
 void (async () => {
   await ensureLang();
@@ -48,5 +65,5 @@ void (async () => {
   const root = createRoot(document.getElementById('root')!);
   const v = q.get('v');
   root.render(v === 'dex' ? <Dungeondex onBack={() => {}} cover={false} initial={{ cat: 'altsinif', id: q.get('id') ?? 'element-yolu' }} />
-    : <Izgara hepsi={v === 'hepsi'} />);
+    : v === 'genel' ? <GenelTablo /> : <Izgara hepsi={v === 'hepsi'} />);
 })();

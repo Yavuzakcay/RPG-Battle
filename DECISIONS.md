@@ -295,6 +295,18 @@ GARGANTUAN-UCUS taraması: aşağıdaki satırlar v2'de 35×18'den küçük hari
 - **Eski kayıt:** 147 ve altı aynen (`enemyDoor`); yeni olay ya da kayıt alanı yok. Testler `src/battle/kapiKol148.test.ts`; hızlı regresyon `src/sim/kapiKolRegresyon.test.ts` (Çöl/Kale/Mağara/Orman 1 tohum: 148 imzası 147 ile aynı).
 - **B (çok altıgen):** ayrı karar; Huge gövde (19 altıgen, 5 geniş) 3 altıgenlik kapıdan yine geçemez (SRD 5.2.1'de sıkışma kuralı yok).
 
+## GOVDE-IKON-GENEL: sınıfların genel gövde ikonları L1–L7, kendi çizimi olmayan alt sınıfa L6/L7 yedeği (2026-12-16; yalnız görünüm, kural ve kayıt sürümü aynı)
+
+- **Kesim:** 12 sınıf sayfası (`assets-ham/esya/govde-<sınıf>.jpg`, depo dışı; üst sıra L1–L4, alt sıra L5–L7) aynı betikle
+  (`scripts/altsinif-govde-ikon.py`, yeni düzen `genel`, sayfada `genel: true`). Despill ve klasör kuralı aynı: `public/esya/govde/`,
+  96 px kopya `kucuk/`. Dosya adı `govde-<sınıf>-l1..l7.webp`, veride `data/govde-ikon.json` `genel`. Genel sayfada alt sıranın
+  3 ikonu üst sıranın 4 sütununa bölünmez (`ayir` atlanır). 84 ikon; kalan 190 dosya bayt bayt aynı, kalıntı 274/274 eşik altında.
+- **Yedek:** kendi L6/L7 çizimi olmayan alt sınıf, sınıfın genel L6/L7'sini alır (`govdeIkonlari`): şu an genel ikonda kalan 27
+  alt sınıf. Alt sınıf olmayan sahip (Kanarya, `ekler`) yedek almaz. Dungeondex'te "genel" etiketi ya da ayrım yok (kullanıcı kararı).
+  Paketler yüklüyken bilinen her alt sınıfın L6/L7'si var (test).
+- **L1–L5:** oyunda henüz gösterilmiyor; `govdeGenel(sınıf)` L1–L7'yi verir. Eşya evre sistemi gelince bağlanır (ALTSINIF-GOVDE-IKON-2).
+  Kontrol `/onizleme-govde.html?v=genel`, görsel `harita/belgeler/GOVDE-IKON-GENEL.jpg`.
+
 ## ALTSINIF-GOVDE-IKON-2: Kutsal Hiddet ve Sadelik çizimleri bağlandı, L6/L7 eşya evresi (2026-12-16; yalnız görünüm, kural ve kayıt sürümü aynı)
 
 - **Kullanıcı kararı (1):** L6/L7 karakter seviyesi değil, gövde eşyasının evresi. Seviyeye göre seçim kuralı yazılmaz; eşya evre
