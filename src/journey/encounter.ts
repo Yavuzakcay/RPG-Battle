@@ -5,6 +5,8 @@
  * 1. Lider: CR ≤ seviye + `liderCrEk`, XP ≤ bütçe × `liderPay`; en yüksek XP'li üç adaydan biri.
  * 2. Yardımcılar: XP'si liderin en az 1/`yardimciOran`'ı, kalan bütçeye sığan türler; toplam en çok `enCok` düşman,
  *    en çok `efsaneviEnCok` efsanevi canavar. Bütçe seviyeye göre `seviyeCarpani` ile çarpılır (yoksa 1).
+ * URETEC-GARGANTUAN: karşılaşmada en çok `gargantuanEnCok` (1) Gargantuan; `uygun` verilirse (Serüven: haritada gövdeye yer)
+ *    havuz ondan geçmeyeni seçmez.
  */
 import data from '../../data/bolge-karsilasma.json';
 import butce from '../../data/butce.json';
@@ -20,7 +22,7 @@ export interface Region {
   /** Bölge zorluk çarpanı (bütçe × çarpan). */
   carpan: number;
 }
-interface Rules { liderCrEk: number; enCok: number; yardimciOran: number; altSinir: number; liderPay: number; efsaneviEnCok: number }
+interface Rules { liderCrEk: number; enCok: number; yardimciOran: number; altSinir: number; liderPay: number; efsaneviEnCok: number; gargantuanEnCok: number }
 
 export const REGIONS: readonly Region[] = data.bolgeler as Region[];
 export const ENCOUNTER_RULES: Rules = data.kurallar;
@@ -37,6 +39,11 @@ const LEVEL_MULT = (data as { seviyeCarpani?: Record<string, number> }).seviyeCa
 /** Efsanevi eylemli canavar mı (SRD "Legendary Actions"; canavar verisi yüklü olmalı). */
 export function isLegendary(id: string): boolean {
   try { return (getMonster(id).unsupported ?? []).some((u: string) => u.startsWith('Legendary Actions')); } catch { return false; }
+}
+
+/** Gargantuan canavar mı (canavar verisi yüklü olmalı; bilinmeyen değil). */
+export function isGargantuan(id: string): boolean {
+  try { return getMonster(id).size === 'G'; } catch { return false; }
 }
 
 /** Seviye bütçe çarpanı (`seviyeCarpani`; yoksa 1). */
@@ -59,11 +66,11 @@ export interface Encounter {
 const pick = <T>(list: readonly T[], rng: Rng): T => list[Math.min(list.length - 1, Math.floor(rng() * list.length))] as T;
 
 /** Bölge ve parti seviyeleri için karşılaşma. `multiplier` bölgenin çarpanının üstüne (ölçüm için). */
-export function regionEncounter(region: Region, levels: number[], rng: Rng, opts: { difficulty?: EncounterDifficulty; multiplier?: number; rules?: Partial<Rules> } = {}): Encounter {
+export function regionEncounter(region: Region, levels: number[], rng: Rng, opts: { difficulty?: EncounterDifficulty; multiplier?: number; rules?: Partial<Rules>; uygun?: (id: string) => boolean } = {}): Encounter {
   const rules = { ...ENCOUNTER_RULES, ...opts.rules };
   const level = Math.max(1, Math.round(levels.reduce((a, b) => a + b, 0) / Math.max(1, levels.length)));
   const budget = Math.round(encounterBudget(levels, opts.difficulty ?? DEFAULT_DIFFICULTY) * region.carpan * levelMultiplier(level) * (opts.multiplier ?? 1));
-  const pool = regionMonsters(region);
+  const pool = opts.uygun ? regionMonsters(region).filter((m) => opts.uygun?.(m.id)) : regionMonsters(region);
   if (pool.length === 0) return { enemies: {}, budget, xp: 0 };
   const leaders = pool.filter((m) => m.crSayi <= level + rules.liderCrEk && crXp(m.cr) <= budget * rules.liderPay);
   const top = leaders.slice(-3);
@@ -72,17 +79,19 @@ export function regionEncounter(region: Region, levels: number[], rng: Rng, opts
   let left = budget - crXp(leader.cr);
   let count = 1;
   let legendary = isLegendary(leader.id) ? 1 : 0;
+  let gargantuan = isGargantuan(leader.id) ? 1 : 0;
   const floor = crXp(leader.cr) / rules.yardimciOran;
   // Yardımcılar: önce büyük türler (en çok iki tür), sonra kalan bütçe.
   for (let kinds = 0; kinds < 3 && count < rules.enCok; kinds++) {
-    const fits = pool.filter((m) => crXp(m.cr) >= floor && crXp(m.cr) <= left && m.crSayi <= level + rules.liderCrEk && (legendary < rules.efsaneviEnCok || !isLegendary(m.id)));
+    const fits = pool.filter((m) => crXp(m.cr) >= floor && crXp(m.cr) <= left && m.crSayi <= level + rules.liderCrEk && (legendary < rules.efsaneviEnCok || !isLegendary(m.id)) && (gargantuan < rules.gargantuanEnCok || !isGargantuan(m.id)));
     if (fits.length === 0) break;
     // Kalan yuvaları dolduracak kadar büyük olanlardan seç (çok sayıda ufak yaratık yerine).
     const slots = rules.enCok - count;
     const big = fits.filter((m) => crXp(m.cr) * slots >= left * 0.5);
     const kind = pick(big.length > 0 ? big.slice(-4) : fits.slice(-4), rng);
-    const n = Math.max(1, Math.min(slots, Math.floor(left / crXp(kind.cr)), 3, isLegendary(kind.id) ? rules.efsaneviEnCok - legendary : 3));
+    const n = Math.max(1, Math.min(slots, Math.floor(left / crXp(kind.cr)), 3, isLegendary(kind.id) ? rules.efsaneviEnCok - legendary : 3, isGargantuan(kind.id) ? rules.gargantuanEnCok - gargantuan : 3));
     if (isLegendary(kind.id)) legendary += n;
+    if (isGargantuan(kind.id)) gargantuan += n;
     enemies[kind.id] = (enemies[kind.id] ?? 0) + n;
     left -= n * crXp(kind.cr);
     count += n;
