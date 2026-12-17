@@ -1,72 +1,98 @@
-# Derinlikler mağarası (ejder haritası) planı
+# Derinlikler mağarası (açık ejder haritası) planı
 
-Durum: **plan, kod yok** (2026-12-17). Uygulama kullanıcı onayından sonra ayrı PR'da yapılacak.
+Durum: **plan, kod yok** (2026-12-17, kullanıcı yanıtlarıyla güncellendi). Uygulama kullanıcı onayından sonra ayrı PR'da yapılacak.
 
 ## 1. Neden
 
-- Ejder yaşam alanı tablosunda (`data/ejder-biyom.json`) Derinlikler üç ailede var: Kızıl (volkan, derinlikler, dağ), Bakır (dağ, çöl,
-  derinlikler) ve yeraltı ile ilgili satırlar. Bugün Derinlikler'de yalnız Yetişkin Kızıl duruyor (`derin-lav`, Lav Salonu 35×18).
-- Derinlikler'in v2 haritaları ejder yuvası olarak uygun değil:
-  - Lav Salonu 35×18: Gargantuan'ın en küçük ızgarası tam sınırda, oynanır alan %67 (419 altıgen), lav akıntısı köprülerle bölünmüş;
-    Gargantuan gövdesi köprüden geçemez.
-  - Maden Ocağı ve Mantar Mağarası 52×28: büyük ama dar koridorlu (ray koridoru, salon ve kuyu; gölet ve geçilmez yarık), açık bir
-    yuva alanı yok; Mora kapısı ve Mezar Labirenti iniş bağları Serüven için önemli, değiştirilmemeli.
-  - Kripta haritaları bulmaca ve labirent.
-- Kadim satırların hepsi şu an kendi bölgelerinde sığıyor; bu harita bir **eksiği kapatmaz**, Derinlikler'e kendi ejder yuvasını verir.
-  Hangi satırların bağlanacağı kullanıcının kararı (§3).
+- Derinlikler'in v2 haritalarında Gargantuan'ın rahat dolaşacağı açık bir alan yok: Lav Salonu 35×18 sınırda ve köprülerle bölünmüş;
+  Maden Ocağı ve Mantar Mağarası 52×28 ama koridorlu (Serüven bağları ve Mora kapısı orada, değiştirilmez); Kriptalar bulmaca/labirent.
+- Yeraltının tek Gargantuan canavarı Purple Worm (CR 15) bugün yalnız klasik Mağara'nın (`magara`, v1 15×7) 15. seviye listesinde;
+  klasik haritada gövdesi Huge'a kırpılıyor.
 
 ## 2. Hedef
 
-Yeni v2 harita **Derinlikler mağarası (ejder yuvası)**. Kimlik önerisi `derinlikler-ejder-magarasi`. v1'i yok; Ejder Mezarı gibi
-`derleYeni` ile.
+Yeni v2 harita **Derinlikler Mağarası**, düz **açık** harita (yuva değil; yuva yalnız Lav Gölü'nde). Kimlik önerisi
+`derinlikler-ejder-magarasi` (adı "ejder" yerine genel tutulabilir: `derinlikler-buyuk-magara`; kullanıcı seçer). v1'i yok; Ejder
+Mezarı gibi `derleYeni`.
 
-- **Boyut:** en az 35×18; öneri **52×28** (Derinlikler'in büyük haritalarıyla aynı ölçek). Görselin oranından kesinleşir.
-- **Tek karanlık varyant** (`karanlik`; Heykel Mağarası ve Kasaba Lağımı gibi), harita ışıkları birkaç kristal ve lav çatlağından.
-  Gece görüşü (`nightVision`) ve loş ışık modeli mevcut kurallarla işler; yeni mekanik yok.
-- **Düzen (görsel şartnamesi taslağı):**
-  - Ortada yüksek tavanlı geniş bir mağara salonu: Gargantuan gövdesinin (37 altıgen, 7 geniş) dolaşabileceği açık zemin.
-  - Salonun girişi dar değil: Gargantuan'ın parti alanına yürüyebilmesi için en az 7 altıgen geniş bir ağız (V2-KILIT dar geçit
-    kuralı: gövdesi sığmayan hücrede durulmaz).
-  - Kenarlarda sarkıt/dikit (`v` engel), kaya yığınları (yarı engel, siper), birkaç alçak çıkıntı (yükselti 1, rampa ile).
-  - Yuva: hazine yığını ve kemikler (yalnız görsel, süs). Serüven ödülü ayrı karar.
-  - İsteğe bağlı ince bir lav çatlağı (`l`, mevcut lav kuralı) ya da yeraltı göleti (sığ su). Derin su ve uçurum önerilmez
-    (Gargantuan uçuş/düşme kalıpları sade kalsın).
-  - **Tavan:** yüksek tavan (`tavanFt`) uçan ejderhanın yükselmesine izin verecek kadar; değer tek yerde (ızgara/harita verisi).
-    Alçak tavan seçilirse Gargantuan uçamaz; bu bir tasarım kararı (§6).
-  - Parti girişi bir tünel ağzından (batı ya da güney kenar), ejderhanın başlangıcı salonun karşı yarısında.
+- **Görsel:** kullanıcının görseli, 2:1, yüksek mağara. Ham PNG `assets-ham/harita-v2/derinlikler/` (depo dışı).
+- **Varyant:** tek `karanlik` (Heykel Mağarası, Kasaba Lağımı gibi). Işıklar görseldeki ışık kaynaklarından (varsa parlayan mantar ya
+  da kristal); gece görüşü ve loş ışık mevcut kurallarla.
+- **Zemin (görselden):**
+  - **Yeraltı havuzu** (köşede): kıyı şeridi sığ su `w`, ortası derin su; sığ/derin ayrımı görseldeki renkten çizilir. Derin su mevcut
+    kuralla (`deepWaterLimit`: kıyıdan ≥ 3 altıgen yalnız yüzen/uçan). Aboleth gibi yüzücüler için anlamlı.
+  - **Ortada çatlak (yarık):** uçurum `u` (geçilmez, düşme kuralları mevcut). Yarık haritayı ikiye bölmemeli: yarığın uçlarında en az
+    7 hücre geniş yürünür geçit bırakılır (V2-KILIT dar geçit kuralı: Gargantuan gövdesi sığmayan hücrede durmaz). Test: her başlangıç
+    bölgesinden öbürüne Gargantuan gövdesiyle yürüme yolu var.
+  - **Mantarlar süs:** mekaniği yok (engel değil, ışık değil). Görselde dev gövdeli mantar varsa v2 kuralıyla yalnız tabanı engel
+    (kullanıcı "süs" dediği için öneri: hiçbiri engel değil).
+  - **Lav yok.**
+- **Tavan:** en az 40–60 ft (kullanıcı); öneri **60 ft** (`tavanFt`, harita verisinde tek değer). Uçuş üst sınırı tavan − boy: Gargantuan
+  (4 düzey, 20 ft) için 40 ft, Huge 45 ft, Medium 55 ft. 40 ft seçilirse Gargantuan'ın uçuş payı 20 ft kalır.
+- **Kazma:** mağara ortamında `.` taş döşeme sayılır (`data/dikey.json` `kazma.kayaOrtam`); Purple Worm burada kazamaz (bugünkü kural,
+  SRD Burrow Speed: katı kaya yalnız özel özellikle). Kazmasının işlemesi istenirse görselde toprak/moloz zemin poligonu (`kazma.harfler`)
+  çizilir; bu yeni mekanik değil, zemin harfi seçimi. Karar kullanıcıda (§7).
 
-## 3. Bağlanacak satırlar (karar kullanıcıda)
+## 3. Izgara (görselden ölçülecek)
 
-| Seçenek | Satır | Bugün | Not |
-|---|---|---|---|
-| A | Yetişkin Kızıl (`adult-red-dragon`) | Lav Salonu (35×18) | Huge; Lav Salonu'nda sığıyor, taşıma şart değil |
-| B | Kadim Bakır (`ancient-copper-dragon`) | Dağ Nöbetçi | Dağ yaşam alanı uygun; Derinlikler ikinci seçenek |
-| C | Yalnız Game Master seçicisi ve Serüven | — | Boss satırı taşınmaz, harita ortamlı karşılaşmalar için |
+Orman Açıklığı planıyla aynı kural: ortadaki açık alanın çapı **en az 10 hücre**, Gargantuan (37 hücre) rahat sığar, 2:1 orana uyan
+**en küçük** ızgara (sütun : satır = 2 : 1, Lav Gölü 62×31 gibi).
 
-Kadim Kızıl Lav Gölü'ne bağlanıyor (PR #112, LAV-GOLU-153); bu planın dışında.
+> sütun ≥ 10 × görsel eni / açık alanın piksel çapı
 
-## 4. Uygulama adımları (onaydan sonra)
+| Izgara | Hücre | Açık alan görsel eninin en az ne kadarı olmalı |
+|---|---|---|
+| 41×21 | 861 | %24,4 |
+| 44×22 | 968 | %22,7 |
+| 46×23 | 1058 | %21,7 |
+| 48×24 | 1152 | %20,8 |
+| 50×25 | 1250 | %20,0 |
+| 52×26 | 1352 | %19,2 |
 
-1. Kullanıcı görseli hazırlar, ham PNG `assets-ham/harita-v2/derinlikler/`.
-2. Izgara dosyası `harita/derinlikler/izgara/derinlikler-ejder-magarasi.json` (`izgara`, `maske`, `engeller`, `yariEngel`, `zemin`,
-   `yukseklik`/`rampa` gerekirse, `yerler`, `harita` bloğu: `environmentId` Derinlikler ortamı, `variants: karanlik`, ışıklar),
-   `durum: onayli`.
-3. `npm run v2-derle -- derinlikler-ejder-magarasi --gorsel` (görsel gelene dek derleme testi yalnız "görsel yok" adımını atlar).
-4. Bölge listesi ve görünen adlar TR/EN; seçicide Derinlikler (alt bölge Yeraltı).
-5. Seçilen satırlar için senaryo ve `data/sim-boss.json` bağı; eski ölçümler `bekliyor`.
-6. Testler: Gargantuan (seçilirse) kırpmasız kurulur, giriş ağzından karşılıklı yürüme yolu var, tavan uçuş üst sınırını doğru keser,
-   bölge denetimi (`ejderBiyom.test.ts`) geçer; `check:harita`.
-7. 100 tohum ölçüm (Normal + Kolay), kayıt `bossDengeKaydet`.
+- Açık alan ölçülürken yarık ve havuz dışarıda bırakılır: 10 hücre çaplı alan kuru, düz zeminde olmalı.
+- **G yeri:** Purple Worm çapası açık alanın ortası (kesin hücre görselden); 37 hücrenin hiçbiri `u`, su ya da engel değil.
+- Kesin boyut, hücre sayısı ve G çapası görsel gelince yazılır. **Görsel bu oturuma ulaşmadı** (ekler yükleme klasöründe yok).
 
-## 5. Sürüm
+## 4. Bağlanacak satırlar (kullanıcı kararı)
 
-Yeni harita, v1'i yok: **kural sürümü ve kayıt sürümü değişmez**. Var olan bir Derinlikler haritasının büyütülmesi önerilmiyor
-(Serüven bağları ve Mora kapısı bayrağı o haritalarda).
+| Satır | Bugün | Plan |
+|---|---|---|
+| Purple Worm (Gargantuan) | klasik Mağara 15. seviye listesi (15×7, Huge'a kırpılı) | **Derinlikler Mağarası** |
+| Game Master seçicisi | — | Derinlikler bölgesinde (alt bölge Yeraltı) |
+| Yetişkin Kızıl (`adult-red-dragon`) | Lav Salonu | **Değişmez** |
 
-## 6. Açık sorular
+**Mağarada uygun Gargantuan senaryosu (mevcut veriden):**
 
-1. Hangi satırlar bağlanacak (§3: A, B, C ya da başka)?
-2. Boyut 52×28 mi, 35×18–19 mu?
-3. Tavan: uçan ejderha yükselebilsin mi (yüksek tavan), yoksa mağara uçuşu kıssın mı?
-4. Lav çatlağı mı, yeraltı göleti mi, ikisi de yok mu?
-5. Serüven'de bir düğüme (Derinlikler sayfası) bağlansın mı?
+| Kaynak | Liste | Not |
+|---|---|---|
+| `data/sim-senaryolar.json` `magara`, 15. seviye | Purple Worm 1, Behir 2, Aboleth 1, Stone Golem 1 | Tek Gargantuan'lı yeraltı listesi; Aboleth havuzla anlamlı. Öneri: yeni senaryo `derinlik-magara` bu listeyle (15. seviye), klasik `magara` senaryosu olduğu gibi kalır. |
+| Bölge üreteci (`data/bolge-karsilasma.json`) | — | Derinlikler bölgesi tanımlı değil; eklenirse URETEC-GARGANTUAN kuralıyla Purple Worm bu haritada yer bulur. Bu plan eklemiyor. |
+
+Öbür Gargantuan canavarların (Roc, Dragon Turtle, Kraken, Tarrasque, Kadim ejderhalar) ortam listesinde Derinlikler yok; Purple Worm'un
+ortamında Derinlikler haritaları var (`data/monster-ortamlari.json`), yeni kimlik eklenir.
+
+Purple Worm bir boss kilidi satırı değil (`data/sim-boss.json`'da yok); ölçümü senaryo simülasyonuyla:
+`npm run sim:tek -- 100 derinlik-magara --seviye 15` (hedef ve kayıt `harita/belgeler/DENGE.md`; düzeltme yok).
+
+## 5. Uygulama adımları (onaydan sonra)
+
+1. Görseli al, açık alanı ölç, §3'ten ızgarayı seç, kullanıcıya boyut + hücre sayısı + G çapasıyla bildir.
+2. Izgara dosyası `harita/derinlikler/izgara/<kimlik>.json` (`izgara`, `maske`, `engeller`, `yariEngel`, `zemin`: `w` sığ, derin su,
+   `u` yarık; `yerler`, `harita` bloğu: `environmentId` Derinlikler, `variants: karanlik`, `tavanFt: 60`, ışıklar), `durum: onayli`.
+3. `npm run v2-derle -- <kimlik> --gorsel` (görsel yokken derleme testi yalnız "görsel yok" adımını atlar).
+4. Bölge listesi ve görünen adlar TR/EN; seçicide Derinlikler.
+5. Senaryo `derinlik-magara` (15. seviye listesi), `monster-ortamlari.json`'a kimlik (Purple Worm, Behir, Aboleth, Stone Golem).
+6. Testler: Purple Worm tam gövdeyle (37 hücre) kurulur; yarığın iki yakası Gargantuan gövdesiyle yürünür bağlı; tavan uçuş üst
+   sınırını (tavan − boy) doğru verir; havuzda derin su kuralı işler; `check:harita`.
+7. 100 tohum ölçüm; sonuç kullanıcıya, düzeltme yok.
+
+## 6. Sürüm
+
+Yeni harita, v1'i yok: **kural sürümü ve kayıt sürümü değişmez** (doğrulandı, Ejder Mezarı ile aynı durum). Var olan Derinlikler
+haritaları değişmez.
+
+## 7. Serüven ve açık soru
+
+- Serüven düğümüne **bağlanmaz** (kullanıcı kararı); Serüven aşamasında.
+- Açık soru: Purple Worm'un kazması bu haritada işlesin mi (toprak/moloz zemin poligonu) yoksa taş mağara olarak kalsın mı?
+- Açık soru: kimlik/ad `derinlikler-ejder-magarasi` mı, genel `derinlikler-buyuk-magara` ("Büyük Mağara") mı?
