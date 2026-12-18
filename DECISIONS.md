@@ -2,6 +2,19 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## YADIGAR-IKON: alt sınıf yadigârları görsel ve bilgi olarak bağlandı, kalan ikonlar kesildi (2026-12-18; kural ve kayıt sürümü aynı)
+
+- **Karar (kullanıcı):** yadigâr şimdilik yalnız ikon, Türkçe ad, 1–2 cümlelik tema metni ve "Bu eşyanın etkisi Serüven'de açılacak." notu.
+  Gerçek etki, Wizard asasının dönüşümü, Paradoks'un asa + değneği ve değneğin odak olması Serüven aşamasında; savaş motoruna dokunulmadı.
+- **Alan adı `subclassRelic`** (`data/alt-sinif-yadigar.json`): `yadigar` zaten bir nadirlik adı. İkinci eşyalar `ek`, Wizard'ın 7. evre
+  asası `asa`. 121 alt sınıfın hepsi bir kez eşli; test eksik, çift ve kural iddiası taşıyan metni reddeder.
+- **Gösterim:** Dungeondex alt sınıf sayfası (asa dahil) ve sihirbazın alt sınıf kartı (`src/ui/YadigarKarti.tsx`). Veri ayrı tembel
+  parçada; ana parça 457 kB / 500 kB.
+- **Kesim:** 84 silah ailesi, 120 yadigâr, 7 ikinci eşya, 15 asa, 72 çalgı görünümü (24 çalgı × 3). Anka Çemberi depodaki meşaleyi kullanır.
+  Yeni betik `scripts/alt-sinif-yadigar.mjs` kendi düzen dosyasıyla çalışır (yerel eşleme dosyası gerekmez). `esya-ikon.mjs` pembe zemini
+  macenta sayar ve yeşil zeminli serbest dizili sayfayı keser; `esya-aileleri.mjs` Windows'ta da çalışır.
+- **Çalgılar bağlanmadı:** ayrı aile, oyun kaydı yok. Kalanlar ve belirsizler `harita/belgeler/YADIGAR-IKON.md`.
+
 ## KARA-EKRAN-V2: check:harita derlenmiş v2 haritaları da tarar (2026-12-18; kural ve kayıt sürümü aynı, yalnız betik)
 
 - **Neden:** `scripts/kara-ekran.mjs` haritaları yalnız `harita/<bolge>/*.json` (v1) dosyalarından listeliyordu; v1'i olmayan v2
