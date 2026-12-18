@@ -2,6 +2,48 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## PAKET-DUZELT-156: paket ve imza alt sınıfı tarama bulguları (2026-12-18; kural sürümü 156 (açılışta 155), kayıt sürümü aynı)
+
+- **Kaynak:** `harita/belgeler/PAKET-HATA-TARAMA.md` (yalnız rapor); kullanıcı kararıyla dört iş, her biri ayrı commit. Hepsi kural
+  sürümü 156'da (`src/battle/paket156Surum.ts` `PAKET156_VERSION`); 155 ve altı savaş/kayıt/replay eski davranışla. Yeni mekanik yok:
+  yalnız veri ve yorumlayıcının metne uyması. ⚠ Numara: görev 155 olarak açıldı; 155'i PAKET-DUZELT-155 (#122)
+  aldığı için birleştirmede (2026-12-18) 156'ya taşındı (sabit `PAKET156_VERSION`, katman `s156`, `surumMin` 156, testler
+  `paket156.test.ts`; 155 katmanı `s155` #122'nin).
+- **Sürüm katmanı `s156` ve `surumMin`:** `s155` gibi savaş başında (`paket/paket155.ts` `ilkel156`, `bag155`) 156+ savaşta ilkelin
+  üstüne yazılır, 155 ve altında atılır; ek olarak `s156.kapali: true` ilkeli 156+ savaştan çıkarır, `surumMin: N` ilkel yalnız N ve
+  üstünde var (ilkelin `tur`'u değişecekse: eski ilkel `kapali`, yeni ilkel `surumMin`). Şema (`ilkelSema.ts`) ikisini doğrular.
+- **(1) Kalıp 4, bedava ışınlanmalar:** 155 ve altında dört özellik eylemsiz `serbest` düğmeydi, her tur sınırsız. 156+:
+  - Sürü Formu (Kovancı 15): eski ilkel kapalı, yerine BOSS-ESYA-KANCA'nın (113) yolu `tepki` `hasarAlinca` `yariya` `sonraIsinlanFt: 30`:
+    hasar alınca tepkiyle o hasar yarıya ("Direnç") ve düşmanlardan en uzak görülen boş altıgene ışınlanma.
+  - Pus Firarı (Ruhsar 6), Alev Kanatlı Kaçış (Anka 10): `isinlan` `tetik: hasarAlinca` + `tepkiyle` (136 otomatik tepki yolu); varış
+    aynı seçim (`paket/kacis.ts` `escapeHex`, p113'ten taşındı; `isinlan` kendiliğinden tetikte hedefsizse onu kullanır). Pus Firarı'nın
+    Görünmez'i aynı tepkiye bağlı (`bagli`; eski eylem düğmesi kalktı). ⚠ Alev Kanatlı Kaçış'ın "geride 2d8 ateş patlaması" metinde
+    yarıçap ve kurtulma vermiyor: eklenmedi (155'te de yoktu). "Sis içinde" süs.
+  - Işınlanan Saldırı (Seyyah 11): metinde tepki ve hasar yok ("vuruşlardan önce"); düğme kaldı, turda bir (`turdaBir`). ⚠ "2 farklı
+    hedefe vurursa 3. vuruş" yeni mekanik gerektirir, eklenmedi.
+- **(2) İki imza alt sınıfı (çoklu sınıf):** 155 ve altında savaşçıya yalnız ilk imza alt sınıfı yazılıyor, ikincinin eylem düğmeleri
+  geliyor ama pasifleri yüklenmiyor ve seviye formülleri ilkinin sınıf seviyesini okuyordu. 156+ savaş başında (`imza.ts` `withImza`)
+  `classLevels`'taki 3+ seviyeli bütün imza alt sınıfları `Combatant.imzalar`'a (iki ve üstüyse; ilki yine `imza`); `imzaPasifler`
+  hepsinin pasiflerini kendi sınıf seviyesiyle döner; eylem ve pasif auraları kendi alt sınıfının gözüyle (`imzaView`); modül kapıları
+  `hasImza`, seviye `imzaLevelOf`/`pasifSeviye` (`imza54`, `imza122`, `imzaK54c`, `imzaBirlik`, `imzaInfazci`, `imzaHarita`, `ai.ts`).
+  Tek imzalı savaşçıda alan yok, her şey aynı.
+- **(3) Cleric + Paladin Channel Divinity:** çoklu sınıfta kaynak `channelDivinity@cleric` / `@paladin` (MC4 K6) iken paket ilkelleri
+  `channelDivinity` arıyor, 9 özellik hiç ödenemiyordu. 156+ savaş başında (`paket155.ts` `bagPools156`) ilkelin kaynak başvurusu
+  (`kaynak`, `yenile`, `ekKaynak`, `yedek`) savaşçıda yoksa özelliğin alt sınıfının sınıfının havuzuna çevrilir. ⚠ Eşya özelliği (alt
+  sınıfsız) çevrilmez.
+- **(4) Kalıp 2, metni koşul söyleyen özellikler (13 özellik, `s156`):** loş/karanlıkta (`kendiLos`): Karanlık Disiplini Karanlıkta
+  Sıçrama ve Gölge Kefen, Lanetli Gölgeden Gölgeye, Yakamoz Karanlık Yürüyüşü (⚠ varışın karanlık olması denetlenmez); Harp Koleji
+  Kombinasyon büyü yapılan turda (`buyuTurunda`); Element Vahşi Darbe biçimdeyken (`kendiSekilli`); Fetih Korku Aurası yalnız
+  Frightened düşmanlara (aura `hedefDurum`; ⚠ korkunun kaynağı ve "hız 0" denetlenmez); Psişik Kirpi Zihin Kesisi yalnız silah
+  isabetinde (`saldiriTuru`; ⚠ "bıçak" ayrımı yok); Fırtına Gök Savuruşu yalnız şimşek hasarında, Alevbaz Termal İntikal yalnız ateş
+  hasarında ve vurulanın altıgeninde (`hasarVerince` + `olayTurleri`; hedef başına olay); Sığınak Sihir Zırhı savaş başında değil
+  Abjuration slotlu büyüsüyle (`gecicCan` için `buyuYuvasi` + `okul` şemaya açıldı); Harp Öğretisi Kudret Birikimi karşı büyüyle
+  (`olay: karsiBuyu`; `depo`suz sayaç 155'te bunu ıskalanma sayıyordu, 156+ `paket/karsiBuyu.ts` `counterOrDispel`; ⚠ "Seviye/2
+  hasar" harcama biçimi aynı); Kefaret Sulh Habercisi Radiant yansıtır (`yansit` yazılı `hasarTuru`'nu 156+ okur).
+  Dokunulmayan 28 satır (belirsiz ya da yeni mekanik gerektiren) PR açıklamasında listeli.
+- **Testler:** `src/battle/paket156.test.ts` (dört iş, 155 ↔ 156, replay). `paket155.test.ts` Sığınak geçici can ölçümleri 155'e
+  sabitlendi. Denge ölçümü yok (kullanıcı kararı). `src/battle/paket/pilot.test.ts` `birlesik`'te de kırmızı (`bumerang`), ilgisiz.
+
 ## PAKET-DUZELT-155: Wizard–Paradoks çoklu sınıf hataları (2026-12-17, birleştirmede 2026-12-18; kural sürümü 155, kayıt sürümü aynı)
 
 - **Sürüm numarası:** dalda 154 idi; SILAH-AILELERI 3a (#119) 154'ü önce aldığı için birleştirmede 155'e taşındı (sabit, ilkel
