@@ -214,7 +214,10 @@ export function PlateText(props: { name: string; tag?: string }) {
     run();
     const ro = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(run);
     ro?.observe(box);
-    return () => ro?.disconnect();
+    // Görev BASLIK-FONT: başlık yazı tipi (swap) sonradan yüklenince ad eni değişir; yeniden sığdır.
+    const fonts = typeof document === 'undefined' ? undefined : document.fonts;
+    fonts?.addEventListener?.('loadingdone', run);
+    return () => { ro?.disconnect(); fonts?.removeEventListener?.('loadingdone', run); };
   }, [props.name, props.tag]);
   return (
     <span ref={ref} className={`ddk-plate${fit.cut ? ' ddk-plate-cut' : ''}`} data-tag={fit.tag ? '1' : ''} data-cut={fit.cut ? '1' : ''} data-lines={fit.lines}
