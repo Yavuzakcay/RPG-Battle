@@ -244,7 +244,7 @@
                 "dost",
                 "dusman"
               ],
-              "s154": {
+              "s155": {
                 "kaynak": {
                   "id": "kader-muhru",
                   "maliyet": 1
@@ -270,7 +270,7 @@
               "tur": "yuvaGeriKazan",
               "tetik": "buyuYuvasi",
               "enCokSeviye": 5,
-              "s154": {
+              "s155": {
                 "okul": "Divination",
                 "dusukSeviye": true,
                 "turdaBir": true
@@ -320,7 +320,7 @@
                 "dost",
                 "dusman"
               ],
-              "s154": {
+              "s155": {
                 "kaynak": {
                   "id": "kader-muhru",
                   "maliyet": 1
