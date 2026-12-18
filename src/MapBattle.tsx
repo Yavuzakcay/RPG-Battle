@@ -4156,7 +4156,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const baglantiDurumu = props.watch?.connection?.() ?? 'bagli';
   const watchBar = props.watch ? (
     <div className={`oda-izle-bar${watchCtl ? ' playing' : ''}${baglantiDurumu !== 'bagli' ? ' kopuk' : ''}`} role="status" data-testid="oda-izle-bar">
-      <span>{baglantiDurumu === 'yeniden' ? t().odaCevrimici.reconnecting : baglantiDurumu === 'koptu' ? t().odaCevrimici.reconnectFailed : watchCtl ? t().odaCevrimici.playing : t().odaCevrimici.watching}</span>
+      <span>{baglantiDurumu === 'yeniden' ? props.watch.connectionNote?.() ?? t().odaCevrimici.reconnecting : baglantiDurumu === 'koptu' ? t().odaCevrimici.reconnectFailed : watchCtl ? t().odaCevrimici.playing : t().odaCevrimici.watching}</span>
       <button type="button" onClick={() => props.onExit(session.state)}>{props.exitLabel ?? t().odaCevrimici.leaveWatch}</button>
     </div>
   ) : kararBar;

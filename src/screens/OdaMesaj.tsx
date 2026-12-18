@@ -6,7 +6,38 @@ import { useEffect, useState } from 'react';
 import { t } from '../i18n';
 import type { OzelKayit } from '../room/host';
 import { OZEL_MESAJ_AZAMI } from '../room/protocol';
+import { kodGoster } from '../room/code';
 import { aktifHost, aktifIstemci, hostAbone, ozelAboneOl } from './odaCanli';
+
+/**
+ * Görev ODA-7 (Play kullanıcı içeriği politikası): "Bildir". Rapor metni (oda kodu, bildirilen, son mesajlar) build'deki
+ * `VITE_ODA_BILDIR` adresine (mailto: ya da https form) açılır; adres yoksa panoya kopyalanır. Metin yalnız bu cihazdan
+ * çıkar; sunucuya gitmez. Dönen metin kullanıcıya gösterilir.
+ */
+export async function bildir(kod: string, kim: string, kayitlar: readonly OzelKayit[]): Promise<string> {
+  const C = t().odaCevrimici;
+  const satirlar = kayitlar.slice(-10).map((k) => `[${k.zaman}] ${k.yon === 'gm' ? C.msgFromGm : kim}: ${k.metin}`).join('\n');
+  const govde = C.reportBody(kodGoster(kod), kim, satirlar);
+  const hedef = (import.meta.env.VITE_ODA_BILDIR as string | undefined)?.trim();
+  if (hedef && /^(mailto:|https:\/\/)/.test(hedef)) {
+    const ek = `${hedef.includes('?') ? '&' : '?'}subject=${encodeURIComponent(C.reportSubject)}&body=${encodeURIComponent(govde)}`;
+    try { window.open(hedef + ek, '_blank', 'noopener'); return C.reportOpened; } catch { /* panoya düş */ }
+  }
+  try { await navigator.clipboard.writeText(govde); return C.reportCopied; } catch { return C.reportFailed; }
+}
+
+/** Sustur + Bildir satırı (GM üye yazışmasında ve oyuncunun gelen kutusunda). */
+function GuvenlikSatiri(props: { susturuldu: boolean; onSustur: (acik: boolean) => void; onBildir: () => Promise<string> }) {
+  const C = t().odaCevrimici;
+  const [bilgi, setBilgi] = useState<string | null>(null);
+  return (
+    <div className="set-btns oda-guvenlik">
+      <button type="button" className="ghost" data-testid="oda-sustur" aria-pressed={props.susturuldu} onClick={() => props.onSustur(!props.susturuldu)}>{props.susturuldu ? C.unmute : C.mute}</button>
+      <button type="button" className="ghost" data-testid="oda-bildir" onClick={() => { void props.onBildir().then((m) => { props.onSustur(true); setBilgi(m); }); }}>⚑ {C.report}</button>
+      {bilgi && <small className="mute" role="status">{bilgi}</small>}
+    </div>
+  );
+}
 
 const useYenile = (): (() => void) => { const [, set] = useState(0); return () => set((n) => n + 1); };
 const saat = (iso: string): string => { const d = new Date(iso); return Number.isNaN(d.getTime()) ? '' : d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); };
@@ -50,8 +81,16 @@ export function GmUyeMesaji(props: { odaId: string; istemciId: string; ad: strin
   const host = aktifHost(props.odaId);
   useEffect(() => { host?.okundu(props.istemciId); });
   if (!host) return null;
-  return <MesajZinciri gm kayitlar={host.mesajlar(props.istemciId)} title={C.msgTo(props.ad)} testId="oda-gm-mesaj"
-    onSend={(m) => !!host.ozelGonder(props.istemciId, m)} />;
+  const sus = host.susturulan.has(props.istemciId);
+  return (
+    <>
+      <MesajZinciri gm kayitlar={host.mesajlar(props.istemciId)} title={C.msgTo(props.ad)} testId="oda-gm-mesaj"
+        onSend={(m) => !!host.ozelGonder(props.istemciId, m)} />
+      {sus && <p className="mute">{C.mutedGm}</p>}
+      <GuvenlikSatiri susturuldu={sus} onSustur={(a) => { host.sustur(props.istemciId, a); yenile(); }}
+        onBildir={() => bildir(host.kod, props.ad, host.mesajlar(props.istemciId))} />
+    </>
+  );
 }
 
 /** Game Master: herkese mesaj (her üyeye ayrı kayıt). */
@@ -70,8 +109,15 @@ export function OyuncuMesajKutusu() {
   const c = aktifIstemci();
   useEffect(() => { if (c && c.okunmamis) c.okundu(); });
   if (!c) return null;
-  return <MesajZinciri gm={false} kayitlar={c.ozelMesajlar} title={C.msgInbox} testId="oda-oyuncu-mesaj"
-    onSend={(m) => { const ok = c.ozelYanit(m); if (ok) yenile(); return ok; }} />;
+  return (
+    <>
+      <MesajZinciri gm={false} kayitlar={c.ozelMesajlar} title={C.msgInbox} testId="oda-oyuncu-mesaj"
+        onSend={(m) => { const ok = c.ozelYanit(m); if (ok) yenile(); return ok; }} />
+      {c.susturuldu && <p className="mute">{C.mutedPlayer}</p>}
+      <GuvenlikSatiri susturuldu={c.susturuldu} onSustur={(a) => { c.susturuldu = a; yenile(); }}
+        onBildir={() => bildir(c.kod, c.oda?.gmAdi ?? C.msgFromGm, c.ozelMesajlar)} />
+    </>
+  );
 }
 
 /** Savaş ekranı: ✉ düğmesi (okunmamış sayısıyla) ve açılır mesaj paneli. GM'de üye seçici, oyuncuda gelen kutusu. */
