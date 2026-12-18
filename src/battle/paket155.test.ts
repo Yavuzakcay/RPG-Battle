@@ -6,6 +6,9 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import ranger from '../../icerik/ek-ranger.json';
 import warlock from '../../icerik/ek-warlock.json';
 import wizard from '../../icerik/ek-wizard.json';
+import cleric from '../../icerik/ek-cleric.json';
+import paladin from '../../icerik/ek-paladin.json';
+import { canPay, type Ilkel } from './paket/core';
 import { validatePack } from '../content/schema';
 import { applyPackSubclasses } from '../content/paket';
 import { classData } from '../data';
@@ -161,5 +164,40 @@ describe('İki imza alt sınıfı (çoklu sınıf)', () => {
     expect(a.imzalar).toBeUndefined();
     expect(fx(a)).toContain('imza:imza_geride_kalan/standing-in-rage');
     expect(fx(a)).not.toContain('imza:imza_dalgic/deep-breath');
+  });
+});
+
+describe('Cleric + Paladin: Channel Divinity havuzları', () => {
+  beforeEach(() => {
+    const subs = [];
+    for (const [pack, id] of [[cleric, 'aydin-alani'], [paladin, 'intikam-yemini']] as const) {
+      const only = { ...pack, subclasses: pack.subclasses.filter((s) => s.id === id) };
+      const r = validatePack(only, { taken: classData.subclasses.map((s) => s.id), packs: [] });
+      if (!r.ok) throw new Error(JSON.stringify(r.errors));
+      subs.push(...r.pack.subclasses);
+    }
+    applyPackSubclasses(subs);
+  });
+  const sheet = () => syncClassFields({ ...newCharacter('p155cd').sheet, backgroundBonuses: {}, baseScores: { str: 14, dex: 10, con: 14, int: 10, wis: 14, cha: 14 },
+    armorName: 'Zırhsız', shield: false, weapons: [], offHand: undefined, advancements: [],
+    classes: [{ classId: 'cleric', subclassId: 'aydin-alani', level: 3 }, { classId: 'paladin', subclassId: 'intikam-yemini', level: 3 }] } as CharacterSheet);
+  const start = (kuralSurumu: number) => startBattle('p155', 'p155', [combatantFromSheet(sheet(), { id: 'A', ownerId: 'p1' }), mk('B', { side: 'enemies' })], () => 0.5,
+    { map: { id: 'col' }, kuralSurumu }).state.combatants.A as Combatant;
+  const prim = (c: Combatant, feat: string) => c.paket?.ozellikler.find((f) => f.key.endsWith(`/${feat}`))?.ilkeller[0] as Ilkel;
+
+  it('155: paket ilkeli kendi sınıfının havuzunu harcar', () => {
+    const a = start(155);
+    expect(a.resources['channelDivinity@cleric']).toBeGreaterThan(0);
+    expect(a.resources['channelDivinity@paladin']).toBeGreaterThan(0);
+    expect((prim(a, 'safak-patlamasi').kaynak as { id: string }).id).toBe('channelDivinity@cleric');
+    expect((prim(a, 'dusman-yemini').kaynak as { id: string }).id).toBe('channelDivinity@paladin');
+    expect(canPay(a, prim(a, 'safak-patlamasi'))).toBe(true);
+    expect(canPay(a, prim(a, 'dusman-yemini'))).toBe(true);
+  });
+
+  it('154: eski kimlik (havuz bulunamaz)', () => {
+    const a = start(154);
+    expect((prim(a, 'safak-patlamasi').kaynak as { id: string }).id).toBe('channelDivinity');
+    expect(canPay(a, prim(a, 'safak-patlamasi'))).toBe(false);
   });
 });

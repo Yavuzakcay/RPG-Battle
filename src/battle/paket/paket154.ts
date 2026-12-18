@@ -8,6 +8,8 @@ import type { Ilkel, PaketBag } from './bag';
 import { PAKET154_VERSION } from '../paket154Surum';
 import { PAKET155_VERSION } from '../paket155Surum';
 import { ucusAt } from '../flightPrim';
+import { classData } from '../../data';
+import { externalSubclasses } from '../../rules/subclasses';
 
 /** İlkelin 154 katmanı (154+ birleşir, altında atılır). Katmansız ilkel aynen döner. */
 export function ilkel154(p: Ilkel, rules: number): Ilkel {
@@ -92,10 +94,47 @@ export function bagLevels154(c: Pick<Combatant, 'classLevels'>, bag: PaketBag): 
   return { ...bag, ozellikler, ...(bag.yaratiklar ? { yaratiklar } : {}) };
 }
 
-/** Savaş başı (`create.ts` `startBattle`): savaşçının paket torbası savaşın kural sürümüyle (katman, 154+ sınıf seviyeleri). */
+/** Alt sınıfın sınıfı (oyunun kendi alt sınıfları ve dış paketler). */
+const classOfSub = (sub: string | undefined): string | undefined =>
+  sub ? (classData.subclasses.find((s) => s.id === sub) ?? externalSubclasses().find((s) => s.id === sub))?.class : undefined;
+/** Kaynak başvurusu taşıyan alanlar (`{ id, maliyet }`). */
+const KAYNAK_ALANLARI = ['kaynak', 'yenile', 'ekKaynak', 'yedek'] as const;
+
+/**
+ * PAKET-DUZELT-155 (155+): çoklu sınıfta birden çok sınıfın verdiği kaynak sınıf başına ayrı havuz (`mcImpl.renames`:
+ * Cleric + Paladin'de `channelDivinity@cleric` / `channelDivinity@paladin`). Paket ilkelinin kaynak başvurusu (`kaynak`,
+ * `yenile`, `ekKaynak`, `yedek`) savaşçıda yoksa özelliğin alt sınıfının sınıfının havuzuna çevrilir. Tek sınıfta değişmez.
+ */
+export function bagPools155(c: Pick<Combatant, 'resources'>, bag: PaketBag): PaketBag {
+  const res = c.resources ?? {};
+  if (!Object.keys(res).some((k) => k.includes('@'))) return bag;
+  const fix = (p: Ilkel, cls: string): Ilkel => {
+    let out = p;
+    for (const k of KAYNAK_ALANLARI) {
+      const ref = out[k] as { id?: unknown } | undefined;
+      if (!isObj(ref) || typeof ref.id !== 'string' || ref.id in res) continue;
+      const to = `${ref.id}@${cls}`;
+      if (to in res) out = { ...out, [k]: { ...ref, id: to } } as Ilkel;
+    }
+    return out;
+  };
+  let changed = false;
+  const ozellikler = bag.ozellikler.map((f) => {
+    const cls = classOfSub(f.altSinif ?? bag.altSinif);
+    if (!cls) return f;
+    const ilkeller = f.ilkeller.map((p) => fix(p, cls));
+    if (ilkeller.every((p, i) => p === f.ilkeller[i])) return f;
+    changed = true;
+    return { ...f, ilkeller };
+  });
+  return changed ? { ...bag, ozellikler } : bag;
+}
+
+/** Savaş başı (`create.ts` `startBattle`): savaşçının paket torbası savaşın kural sürümüyle (katman, 154+ sınıf seviyeleri, 155+ sınıf havuzları). */
 export function paket154(c: Combatant, rules: number): Combatant {
   if (!c.paket) return c;
   let bag = bag154(c.paket, rules);
   if (rules >= PAKET154_VERSION) bag = bagLevels154(c, bag);
+  if (rules >= PAKET155_VERSION) bag = bagPools155(c, bag);
   return bag === c.paket ? c : { ...c, paket: bag };
 }
