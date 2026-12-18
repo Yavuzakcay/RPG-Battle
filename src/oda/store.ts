@@ -3,6 +3,7 @@
  * Dosya: `{ surum, odalar: Oda[] }`. Ağ yok; çevrimiçi aşamada aynı model eşzamanlanır.
  */
 import { ODA_KEY, ODA_SURUM, cleanName, newRoom, normalizeRoom, type CevrimiciGirdi, type Oda, type OdaKurallar, type SonSavas } from './model';
+import type { SavedCharacter } from '../rules/builder';
 import { MAX_PARTY } from '../app/limits';
 import { newId } from '../app/storage';
 
@@ -52,5 +53,10 @@ export function addOnlineCopy(o: Oda, g: CevrimiciGirdi): Oda {
 }
 export const removeOnlineCopy = (o: Oda, karakterId: string): Oda =>
   o.cevrimici.some((x) => x.karakterId === karakterId) ? { ...leaveRoom(o, karakterId), cevrimici: o.cevrimici.filter((x) => x.karakterId !== karakterId) } : o;
+/** Görev ODA-6a: kopyanın yeni hâli (GM ya da oyuncu değiştirdi); kopya odada değilse oda aynen. */
+export const updateOnlineCopy = (o: Oda, kopya: SavedCharacter, rev: number): Oda =>
+  o.cevrimici.some((x) => x.karakterId === kopya.id)
+    ? { ...o, cevrimici: o.cevrimici.map((x) => (x.karakterId === kopya.id ? { ...x, kopya, rev } : x)) }
+    : o;
 /** Çevrimiçi oda kapanınca kopyalar partiden çıkar. */
 export const clearOnlineCopies = (o: Oda): Oda => o.cevrimici.reduce((r, g) => removeOnlineCopy(r, g.karakterId), o);

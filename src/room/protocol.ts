@@ -39,7 +39,9 @@ export type Asama = 'lobi' | 'kurulum' | 'savas' | 'bitti';
 
 /** Görev ODA-4: kopan üye için Game Master kararı (bekle / yapay zekâ oynasın / GM oynasın). */
 export type UyeKarari = 'bekle' | 'yz' | 'gm';
-export interface UyeOzeti { istemciId: string; ad: string; rol: Rol; bagli: boolean; karakterler: string[]; karar?: UyeKarari }
+/** Görev ODA-6a: oyuncuların gördüğü kopya özeti (kâğıdın kendisi yalnız sahibine ve GM'e). */
+export interface KartOzeti { id: string; ad: string; classId: string; level: number; classes?: Array<{ classId: string; level: number }> }
+export interface UyeOzeti { istemciId: string; ad: string; rol: Rol; bagli: boolean; karakterler: string[]; karar?: UyeKarari; kartlar?: KartOzeti[] }
 
 /** Oda ayarlarının istemciye giden özeti (`src/oda/model.ts`'ten türetilir). */
 export interface OdaOzeti {

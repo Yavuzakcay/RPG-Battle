@@ -237,7 +237,14 @@ export class OdaHost {
   }
 
   odaOzeti(): OdaOzeti {
-    const uyeler: UyeOzeti[] = [...this.uyeler.values()].map((u) => ({ istemciId: u.istemciId, ad: u.ad, rol: u.rol, bagli: u.bagli, karakterler: [...u.kopyalar.keys()], ...(u.karar ? { karar: u.karar } : {}) }));
+    const kart = (k: SavedCharacter) => ({
+      id: k.id, ad: k.sheet.name, classId: k.sheet.classId, level: k.sheet.level,
+      ...(k.sheet.classes?.length ? { classes: k.sheet.classes.map((e) => ({ classId: e.classId, level: e.level })) } : {}),
+    });
+    const uyeler: UyeOzeti[] = [...this.uyeler.values()].map((u) => ({
+      istemciId: u.istemciId, ad: u.ad, rol: u.rol, bagli: u.bagli, karakterler: [...u.kopyalar.keys()], ...(u.karar ? { karar: u.karar } : {}),
+      ...(u.kopyalar.size ? { kartlar: [...u.kopyalar.values()].map(kart) } : {}),
+    }));
     return { ...this.oda, asama: this.asama, uyeler, yzKarakterler: [...this.yzKarakterler] };
   }
 
@@ -464,6 +471,7 @@ export class OdaHost {
     u.kopyalar.set(kopya.id, kopya);
     if (kimden !== 'sonuc') this.kopyaYolla(u, kopya.id, kimden, alanlar, cakisan);
     this.s.olay?.({ tur: 'karakter_degisti', istemciId: u.istemciId, kopya, rev, kimden });
+    if (alanlar.some((x) => x === 'sheet.name' || x === 'sheet.level' || x === 'sheet.classId' || x === 'sheet.classes' || x === 'sheet')) this.durumYay();
     return rev;
   }
 
