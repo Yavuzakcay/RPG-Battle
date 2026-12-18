@@ -1116,7 +1116,9 @@ registerAfterAttack((state, attackerId, targetId, info, rng) => {
       let dmg = Math.max(1, Math.floor(info.dealt * Number(val(p, 'oran') ?? 1)));
       const out: BattleEvent[] = [react];
       if (p.save) { const sv = saveEvent(applyEvents(state, [react]), { actor: g, feat, p, i, rng, manual: false }, attacker, null, '', false); out.push(sv.ev); if (sv.success) dmg = Math.floor(dmg / 2); }
-      if (dmg > 0) out.push(hitEffect(attacker, 'paket', name, { damage: String(dmg), damageType: info.damageType || 'force' }, rng));
+      // PAKET-DUZELT-155 (155+): ilkelde yazılı `hasarTuru` (Sulh Habercisi: Radiant) gelen hasarın türünün yerine.
+      const tur = paket155On(state) && typeof p.hasarTuru === 'string' ? p.hasarTuru : info.damageType || 'force';
+      if (dmg > 0) out.push(hitEffect(attacker, 'paket', name, { damage: String(dmg), damageType: tur }, rng));
       return out;
     }
   }

@@ -643,7 +643,10 @@
               "tur": "buyuluVurus",
               "kapsam": [
                 "kendi"
-              ]
+              ],
+              "s155": {
+                "kosul": ["kendiSekilli"]
+              }
             }
           ]
         },

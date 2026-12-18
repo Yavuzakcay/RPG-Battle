@@ -139,7 +139,11 @@
             {
               "tur": "gecicCan",
               "tetik": "savasBasi",
-              "miktar": "$lvl+$lvl+$int"
+              "miktar": "$lvl+$lvl+$int",
+              "s155": {
+                "tetik": "buyuYuvasi",
+                "okul": "Abjuration"
+              }
             }
           ]
         },
@@ -1069,7 +1073,10 @@
               "tur": "gucDeposu",
               "olay": "buyuYuvasi",
               "zar": "1d6",
-              "enCok": 3
+              "enCok": 3,
+              "s155": {
+                "olay": "karsiBuyu"
+              }
             }
           ]
         },

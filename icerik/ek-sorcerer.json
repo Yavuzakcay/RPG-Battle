@@ -475,7 +475,10 @@
             {
               "tur": "isinlan",
               "tetik": "bonus",
-              "mesafeFt": 120
+              "mesafeFt": 120,
+              "s155": {
+                "kosul": ["kendiLos"]
+              }
             }
           ]
         },
@@ -766,7 +769,11 @@
               ],
               "hasar": "$lvl",
               "hasarTuru": "fire",
-              "zorluArazi": true
+              "zorluArazi": true,
+              "s155": {
+                "tetik": "hasarVerince",
+                "olayTurleri": ["fire"]
+              }
             }
           ]
         },

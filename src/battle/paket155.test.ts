@@ -8,6 +8,14 @@ import warlock from '../../icerik/ek-warlock.json';
 import wizard from '../../icerik/ek-wizard.json';
 import cleric from '../../icerik/ek-cleric.json';
 import paladin from '../../icerik/ek-paladin.json';
+import monk from '../../icerik/ek-monk.json';
+import sorcerer from '../../icerik/ek-sorcerer.json';
+import bard from '../../icerik/ek-bard.json';
+import rogue from '../../icerik/ek-rogue.json';
+import druid from '../../icerik/ek-druid.json';
+import { execute } from './commands';
+import { GM } from './fixtures';
+import { lightLevelAt } from './maprules';
 import { canPay, type Ilkel } from './paket/core';
 import { validatePack } from '../content/schema';
 import { applyPackSubclasses } from '../content/paket';
@@ -199,5 +207,113 @@ describe('Cleric + Paladin: Channel Divinity havuzları', () => {
     const a = start(154);
     expect((prim(a, 'safak-patlamasi').kaynak as { id: string }).id).toBe('channelDivinity');
     expect(canPay(a, prim(a, 'safak-patlamasi'))).toBe(false);
+  });
+});
+
+describe('Kalıp 2: metni koşul söyleyen özellikler (155)', () => {
+  const PACKS = [ranger, warlock, wizard, cleric, paladin, monk, sorcerer, bard, rogue, druid];
+  const load = (ids: string[]) => {
+    const subs = [];
+    for (const pack of PACKS) {
+      const only = { ...pack, subclasses: (pack.subclasses as { id: string }[]).filter((s) => ids.includes(s.id)) };
+      if (!only.subclasses.length) continue;
+      const r = validatePack(only, { taken: classData.subclasses.map((s) => s.id), packs: [] });
+      if (!r.ok) throw new Error(JSON.stringify(r.errors));
+      subs.push(...r.pack.subclasses);
+    }
+    applyPackSubclasses(subs);
+  };
+  const arena = (cls: string, sub: string, level: number, kuralSurumu?: number, extra: Partial<Parameters<typeof kitArena>[0]> = {}) => {
+    load([sub]);
+    return kitArena({ cls, sub, level, ...(kuralSurumu ? { kuralSurumu } : {}), ...extra });
+  };
+  /** A'nın altıgenine büyülü karanlık (Darkness alanı) koy ya da kaldır. */
+  const dark = (r: Run, on: boolean) => {
+    const map = r.state.map as NonNullable<BattleState['map']>;
+    const zones = (map.zones ?? []).filter((z) => z.id !== 't-dark');
+    const z = { id: 't-dark', spellId: 'darkness', name: 'Darkness', casterId: 'B', side: 'enemies', hexes: [r.c('A').pos], until: 99 } as unknown as NonNullable<typeof map.zones>[number];
+    r.state = { ...r.state, map: { ...map, zones: on ? [...zones, z] : zones } };
+  };
+  const btn = (r: Run, feat: string) => buttons(r).find((k) => k.includes(feat)) as string;
+
+  it('Karanlık Disiplini Karanlıkta Sıçrama: 155 yalnız loş/karanlıkta, 154 her yerde', () => {
+    const r = arena('monk', 'karanlik-disiplini', 6);
+    const go = (x: Run) => x.try({ type: 'use_feature', actorId: 'A', feature: btn(x, 'golge-adimi'), to: { col: 1, row: 3 } });
+    dark(r, false);
+    expect(lightLevelAt(r.state, r.c('A').pos as { col: number; row: number })).toBe('bright');
+    expect(go(r).ok).toBe(false);
+    dark(r, true);
+    expect(lightLevelAt(r.state, r.c('A').pos as { col: number; row: number })).not.toBe('bright');
+    expect(go(r).ok).toBe(true);
+    const old = arena('monk', 'karanlik-disiplini', 6, 154);
+    dark(old, false);
+    expect(go(old).ok).toBe(true);
+  });
+
+  it('Harp Koleji Kombinasyon: 155 yalnız büyü yapılan tur', () => {
+    const r = arena('bard', 'harp-koleji', 14);
+    expect(prims(r, 'kombinasyon')[0]?.kosul).toEqual(['buyuTurunda']);
+    expect(r.try({ type: 'use_feature', actorId: 'A', feature: btn(r, 'kombinasyon'), targetId: 'B' }).ok).toBe(false);
+    expect(prims(arena('bard', 'harp-koleji', 14, 154), 'kombinasyon')[0]?.kosul).toBeUndefined();
+  });
+
+  it('Fırtına Manastırı Gök Savuruşu: 155 şimşek hasarında, silah isabetinde değil', () => {
+    const r = arena('cleric', 'firtina-alani', 6);
+    expect(prims(r, 'yildirim-itisi')[0]).toMatchObject({ tetik: 'hasarVerince', olayTurleri: ['lightning'], hedef: 'olaydaki' });
+    expect(prims(arena('cleric', 'firtina-alani', 6, 154), 'yildirim-itisi')[0]?.tetik).toBe('isabet');
+  });
+
+  it('Psişik Kirpi Zihin Kesisi, Fetih Korku Aurası, Element Vahşi Darbe, Alevbaz, Sığınak, Harp Öğretisi: 155 katmanı; 154 eski', () => {
+    const cases: [string, string, number, string, Record<string, unknown>][] = [
+      ['rogue', 'psisik-hancerler-kirpi', 17, 'zihin-yirtici', { saldiriTuru: 'silah' }],
+      ['paladin', 'fetih-yemini', 7, 'korku-aurasi', { hedefDurum: 'Frightened' }],
+      ['druid', 'element-cemberi', 6, 'ilkel-vurus', { kosul: ['kendiSekilli'] }],
+      ['sorcerer', 'alevbaz', 3, 'termal-intikal', { tetik: 'hasarVerince', olayTurleri: ['fire'] }],
+      ['wizard', 'siginak-ogretisi', 6, 'buyulu-kalkan', { tetik: 'buyuYuvasi', okul: 'Abjuration' }],
+      ['wizard', 'harp-ogretisi', 6, 'guc-deposu', { olay: 'karsiBuyu' }],
+      ['paladin', 'kefaret-yemini', 3, 'baris-elcisi', { hasarTuru: 'radiant' }],
+      ['sorcerer', 'lanetli', 14, 'golge-adimi', { kosul: ['kendiLos'] }],
+      ['cleric', 'yakamoz-alani', 6, 'karanlik-adimlari', { kosul: ['kendiLos'] }],
+      ['monk', 'karanlik-disiplini', 11, 'golge-pelerini', { kosul: ['kendiLos'] }],
+    ];
+    for (const [cls, sub, level, feat, layer] of cases) {
+      expect(prims(arena(cls, sub, level), feat)[0], `${sub}/${feat}`).toMatchObject(layer);
+      const old = prims(arena(cls, sub, level, 154), feat)[0] as Record<string, unknown>;
+      for (const k of Object.keys(layer)) expect(old[k], `${sub}/${feat} 154 ${k}`).not.toEqual(layer[k]);
+    }
+  });
+
+  it('Sığınak Sihir Zırhı: 155 savaş başında geçici can yok', () => {
+    const r = arena('wizard', 'siginak-ogretisi', 6, undefined, { scores: { int: 14 } });
+    const s = execute({ ...r.state, status: 'setup' }, { type: 'start_battle' }, GM, () => 0.5);
+    expect(s.ok && (s.state.combatants.A?.tempHp ?? 0)).toBe(0);
+    const old = arena('wizard', 'siginak-ogretisi', 6, 154, { scores: { int: 14 } });
+    const s2 = execute({ ...old.state, status: 'setup' }, { type: 'start_battle' }, GM, () => 0.5);
+    expect(s2.ok && s2.state.combatants.A?.tempHp).toBe(2 * 6 + 2);
+  });
+
+  it('Sığınak Sihir Zırhı (155): Abjuration slotlu büyüsünde geçici can, başka okulda yok', () => {
+    const r = arena('wizard', 'siginak-ogretisi', 6, undefined, { scores: { int: 14 } });
+    patch(r, 'A', { spellNames: ['Mage Armor', 'Magic Missile'], spellSlots: [4, 3, 3, 0, 0, 0, 0, 0, 0] });
+    rebase(r);
+    r.do({ type: 'cast_spell', actorId: 'A', spellName: 'Magic Missile', slotLevel: 1, targetId: 'B' });
+    expect(r.c('A').tempHp ?? 0).toBe(0);
+    r.fresh();
+    rebase(r);
+    r.do({ type: 'cast_spell', actorId: 'A', spellName: 'Mage Armor', slotLevel: 1, targetId: 'A' });
+    expect(r.c('A').tempHp).toBe(2 * 6 + 2);
+    same(r);
+  });
+
+  it('Kefaret Sulh Habercisi (155): dosta vurulan hasar Radiant olarak geri yansır', () => {
+    const run = (v?: number) => {
+      const r = arena('paladin', 'kefaret-yemini', 3, v, { enemy: { weaponOptions: [club], hp: 200, maxHp: 200 }, place: { C: { col: 5, row: 3 } } });
+      r.state = { ...r.state, turnIndex: r.state.order.indexOf('B') };
+      rebase(r);
+      return r.gm({ type: 'attack', actorId: 'B', targetId: 'C', option: club });
+    };
+    const typeTo = (evs: BattleEvent[]) => JSON.stringify(evs.filter((e) => (e as { targetId?: string }).targetId === 'B'));
+    expect(typeTo(run())).toContain('"radiant"');
+    expect(typeTo(run(154))).not.toContain('"radiant"');
   });
 });

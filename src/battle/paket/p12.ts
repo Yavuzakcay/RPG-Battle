@@ -33,6 +33,7 @@ import { OBJECTS } from '../objectData';
 import { applyEvents } from '../reduce';
 import { turnKey } from '../economy';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant, UsableFeature } from '../types';
+import { counterOrDispel } from './karsiBuyu';
 import { alive, dcOf, flatNum, formul, resKey, usedKey, usedThisTurn, val } from './core';
 import {
   DILEK, VERTIGO, VERTIGO_FX, p12On, p12Ref, refsOf, rowName, vertigoRow, vertigoSides, wishCount, wishList, type Ref, type VertigoRow,
@@ -48,17 +49,6 @@ const feetTo = (a: Combatant, b: { pos?: Offset | null }, s: HexScaleSrc) => (a.
 const depoRefs = (c: Combatant | undefined): Ref[] => refsOf(c, 'gucDeposu').filter((r) => !!r.p.depo);
 const depoKey = (c: Combatant, r: Ref): string => resKey(c, (r.p.depo as { id: string }).id);
 
-/** `karsiBuyu`: bu komutta düşman büyüsünü Counterspell ile durdurdu ya da Dispel Magic ile kırdı. */
-function counterOrDispel(before: BattleState, events: BattleEvent[], c: Combatant, castBy?: string, spellName?: string): boolean {
-  const countered = events.some((e) => e.type === 'reaction_used' && e.actorId === c.id && e.trigger === 'cast')
-    && events.some((e) => e.type === 'spell_cast' && e.note.startsWith('Counterspell') && before.combatants[e.actorId]?.side !== c.side);
-  if (countered) return true;
-  if (castBy !== c.id || spells.find((s) => s.name === spellName)?.mechanics.kind !== 'dispel') return false;
-  const foe = (id: string | undefined) => !!id && !!before.combatants[id] && before.combatants[id]?.side !== c.side;
-  return events.some((e) => (e.type === 'effect_ended' && e.reason === 'dispelled' && foe(before.combatants[e.targetId]?.effects?.find((x) => x.id === e.effectId)?.sourceId))
-    || (e.type === 'zone_ended' && e.reason === 'dispelled' && (before.map?.zones ?? []).some((z) => z.id === e.zoneId && z.side !== c.side))
-    || (e.type === 'summon_vanished' && e.reason === 'dispelled' && foe(e.ownerId)));
-}
 
 registerCommandEnd((before, next, events, cmd, rng) => {
   if (!p12On(next)) return [];

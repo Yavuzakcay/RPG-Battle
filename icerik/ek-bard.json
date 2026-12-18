@@ -790,7 +790,10 @@
           "ilkeller": [
             {
               "tur": "ekSaldiri",
-              "tetik": "bonus"
+              "tetik": "bonus",
+              "s155": {
+                "kosul": ["buyuTurunda"]
+              }
             }
           ]
         }

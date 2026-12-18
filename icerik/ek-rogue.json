@@ -513,7 +513,10 @@
                 ]
               },
               "sure": 10,
-              "turdaBir": true
+              "turdaBir": true,
+              "s155": {
+                "saldiriTuru": "silah"
+              }
             }
           ]
         }
