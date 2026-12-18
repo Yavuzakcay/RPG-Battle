@@ -12,7 +12,7 @@ Yalnız görünüm ve bilgi; mekanik, kural sürümü (156) ve kayıt sürümü 
 | Bard çalgısı (yadigâr değil) | 72 = 24 çalgı × 3 görünüm | `public/esya/calgi/calgi-<çalgı>-<1..3>.webp` | aynı |
 | Silah ailesi | 84 = 12 aile × 7 evre | `public/esya/<aile>-l<evre>.webp` | `npm run esya-ikon` (`data/katalog-ikon-sayfalar.json`, `silah-*` sayfaları) |
 
-Toplam 298 yeni ikon. Disk: yadigâr + asa 3,4 MB, çalgı 1,7 MB, silah 1,5 MB. Görseller açılınca yüklenir; yadigâr verisi ayrı
+Toplam 298 yeni ikon. Boyut: yadigâr + asa 2,6 MB, çalgı 1,4 MB, silah 1,1 MB (596 webp, toplam 5,1 MB). Görseller açılınca yüklenir; yadigâr verisi ayrı
 tembel parçada (≈41 kB), ana parçaya girmez (build: 457 kB / 500 kB).
 
 ## Veri ve arayüz
@@ -26,6 +26,12 @@ tembel parçada (≈41 kB), ana parçaya girmez (build: 457 kB / 500 kB).
 ## Eşleme
 
 121 alt sınıfın hepsi tam bir kez eşlendi; eksik yok, çift yok (`src/ui/yadigar.test.tsx` denetler).
+
+## Ayrı işler (açık)
+
+1. **İkonsuz 11 eşya:** 10 İlkel Element Taşı (`primal-elemental-stone-<tür>`) ve düz `boomerang`. Kesim adımları
+   `SILAH-AILELERI-KESIM.md`; o zamana dek `data/esya-ikonsuz-izin.json`'da kalırlar.
+2. **Çalgı adları:** ud/lavta ayrımı ve klavsen kullanıcı onayı bekliyor; ad değişirse kimlik (`calgi-<ad>-<n>`) oyuna bağlanmadan önce değişmeli.
 
 ## Kullanıcı gözüne kalanlar (düzeltilmedi)
 
