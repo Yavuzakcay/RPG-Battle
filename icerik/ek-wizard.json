@@ -222,11 +222,20 @@
             "en": "Seal of Fate"
           },
           "description": {
-            "tr": "Uzun dinlenmede havuzda 2 adet d20 saklarsın; görülen bir zar yerine bu zarlardan birini yazdırırsın.",
-            "en": "Uzun dinlenmede havuzda 2 adet d20 saklarsın; görülen bir zar yerine bu zarlardan birini yazdırırsın."
+            "tr": "Uzun dinlenmede havuzda 2 adet d20 saklarsın; görülen bir zar yerine bu zarlardan birini yazdırırsın. Harcanan zar uzun dinlenmeye dek dönmez.",
+            "en": "Uzun dinlenmede havuzda 2 adet d20 saklarsın; görülen bir zar yerine bu zarlardan birini yazdırırsın. Harcanan zar uzun dinlenmeye dek dönmez."
           },
           "status": "calisir",
           "ilkeller": [
+            {
+              "tur": "kaynak",
+              "id": "kader-muhru",
+              "sayi": {
+                "1": 2,
+                "14": 3
+              },
+              "yenilenme": "uzun"
+            },
             {
               "tur": "zarMuhru",
               "sayi": 2,
@@ -234,7 +243,13 @@
                 "kendi",
                 "dost",
                 "dusman"
-              ]
+              ],
+              "s154": {
+                "kaynak": {
+                  "id": "kader-muhru",
+                  "maliyet": 1
+                }
+              }
             }
           ]
         },
@@ -246,15 +261,20 @@
             "en": "Expert Seer"
           },
           "description": {
-            "tr": "Kehanet büyüsü attığında, harcanandan daha düşük seviyeli bir büyü yuvasını geri kazanırsın.",
-            "en": "Kehanet büyüsü attığında, harcanandan daha düşük seviyeli bir büyü yuvasını geri kazanırsın."
+            "tr": "Kehanet (Divination) büyüsü attığında, harcanandan daha düşük seviyeli bir büyü yuvasını (en çok 5. seviye) geri kazanırsın. Turda bir kez.",
+            "en": "Kehanet (Divination) büyüsü attığında, harcanandan daha düşük seviyeli bir büyü yuvasını (en çok 5. seviye) geri kazanırsın. Turda bir kez."
           },
           "status": "calisir",
           "ilkeller": [
             {
               "tur": "yuvaGeriKazan",
               "tetik": "buyuYuvasi",
-              "enCokSeviye": 5
+              "enCokSeviye": 5,
+              "s154": {
+                "okul": "Divination",
+                "dusukSeviye": true,
+                "turdaBir": true
+              }
             }
           ]
         },
@@ -299,7 +319,13 @@
                 "kendi",
                 "dost",
                 "dusman"
-              ]
+              ],
+              "s154": {
+                "kaynak": {
+                  "id": "kader-muhru",
+                  "maliyet": 1
+                }
+              }
             }
           ]
         }

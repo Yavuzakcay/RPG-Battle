@@ -178,6 +178,8 @@ export const ORTAK_ALANLAR: Record<string, AlanSpec> = {
   kaynak: { tip: 'kaynakRef', not: 'Harcanan kaynak: `{ "id": "<kaynak ilkeli id ya da sınıf kaynağı (rage, focus, channelDivinity…)>", "maliyet": 1 }`. Düğmede yalnızca ilk kaynaklı ilkel harcar (düğme başına bir kez).' },
   kosul: { tip: 'kosullar', not: 'Hepsi doğruysa çalışır: ofke, yarimCanAlti, zirhsiz, avantajli (isabet), dostBitisik (hedefe bitişik dost), konsantrasyon, buyuTurunda (bu tur büyü yaptın), seviyeliBuyuTurunda (bu tur slotlu büyü), hedefBuyuk (hedef senden büyük), bicim:<id>, isaretli:<id> (hedef bu işaretle işaretli), harita:<bölge> (savaş haritasının bölgesi); P9: flurryVurusu (bu tur Flurry of Blows kullanıldı), ilkTur (savaşın 1. turu); P11: zarYarisi (hedefe karşı `zarYarisi` kazanıldı); 110: yariCan (canın yarısı ya da altı), yarali, kalkansiz, hedefYariCan, hedefTamCan, kritik (isabet kritik), hedefOynamadi (savaşın 1. turunda hedef henüz oynamadı), hedefDurum:<A>/<B>, hedefTur:<a>/<b>, hedefBoyut:<boy> (en az); 122: kendiDurum:<A>/<B> (kendinde durumlardan biri), yutuldu (bir yaratığın midesindesin), hedefTutan (hedef seni tutuyor), hedefsiz bağlamda (pasif, düğme) dostBitisik = senin 5 ft içinde bilinci açık bir dost.' },
   turdaBir: B('Turda en çok bir kez (her savaşçının kendi turu sayılır).'),
+  /** PAKET-DUZELT-154 */
+  s154: { tip: 'nesne', not: 'Sürüm katmanı: 154+ savaşta savaş başında ilkelin üstüne yazılan alanlar (aynı ilkelin alanları; `tur` ve iç içe katman yok); 153 ve altında atılır (`paket/paket154.ts`).' },
   /** YAKINDA-SIFIR (136). */
   bagli: B('136: aynı özelliğin bu tetikteki kaynaklı ilkeli bu olayda çalıştıysa çalışır; kendisi kaynak harcamaz (bir yükle birden çok etki).'),
   tepkiyle: B('136 otomatik tetiklerde: tepki hakkı harcanır (yoksa çalışmaz; oyuncuya tepki sorusu). Aynı özelliğin `bagli` ilkelleri onunla çalışır.'),
@@ -588,8 +590,10 @@ export const ILKELLER: Record<string, IlkelSpec> = {
   },
   yuvaGeriKazan: {
     not: 'Bir büyü yuvası geri kazanılır (en çok `enCokSeviye`; büyücünün en yüksek uygun seviyesinde).', tetikler: ['bonus', 'eylem', 'oldurunce', 'turBasi', 'buyuYuvasi'],
-    alanlar: { enCokSeviye: N('Yuva seviyesi sınırı.', { varsayilan: 3 }) },
-    sistem: '`slot_created` olayı (Flexible Casting yolu). Hangi yuvanın harcandığı bilinmez: uygun en yüksek seviye (kısmi değil, sınır veride).',
+    alanlar: { enCokSeviye: N('Yuva seviyesi sınırı.', { varsayilan: 3 }),
+      /** PAKET-DUZELT-154 */ okul: { tip: 'metin', not: '154 (`buyuYuvasi`): yalnız bu okulun (Divination…) slotlu büyüsünde.' },
+      dusukSeviye: B('154 (`buyuYuvasi`): geri gelen yuva harcanandan en az bir seviye düşük (1. seviye slotla hiç yok); `enCokSeviye` yine sınır.') },
+    sistem: '`slot_created` olayı (Flexible Casting yolu). Hangi yuvanın harcandığı bilinmez: uygun en yüksek seviye (kısmi değil, sınır veride). 154+ `buyuYuvasi` tetiğinde `okul` ve `dusukSeviye` harcanan slotun büyüsüne ve seviyesine bakar.',
     ornek: { tur: 'yuvaGeriKazan', tetik: 'bonus', enCokSeviye: 2, kaynak: { id: 'kehanet', maliyet: 1 } },
   },
   meydanOkuma: {
@@ -1054,14 +1058,17 @@ export function ilkelErrors(list: unknown, path: string, ctx: { kaynaklar: Set<s
     if (!isObj(raw)) { out.push({ path: p, kod: 'ilkelDeger', alan: 'ilkel' }); return; }
     const spec = typeof raw.tur === 'string' ? ILKELLER[raw.tur] : undefined;
     if (!spec) { out.push({ path: `${p}.tur`, kod: 'ilkelTur', alan: String(raw.tur) }); return; }
-    for (const [k, v] of Object.entries(raw)) {
-      if (k === 'tur') continue;
-      const a = spec.alanlar[k] ?? ORTAK_ALANLAR[k];
-      if (!a || (k === 'hedef' && !spec.hedefler)) { out.push({ path: `${p}.${k}`, kod: 'ilkelAlan', alan: k }); continue; }
-      if (k === 'tetik') { if (!spec.tetikler.includes(v as Tetik)) out.push({ path: `${p}.${k}`, kod: 'ilkelDeger', alan: k }); continue; }
-      if (k === 'hedef') { if (!spec.hedefler?.includes(v as Hedef)) out.push({ path: `${p}.${k}`, kod: 'ilkelDeger', alan: k }); continue; }
-      if (alanHatasi(a, v, c)) out.push({ path: `${p}.${k}`, kod: a.tip === 'yaratikRef' ? 'yaratikRef' : a.tip === 'kaynakRef' ? 'kaynakRef' : 'ilkelDeger', alan: k });
-    }
+    const alanlar = (obj: Record<string, unknown>, at: string, katman: boolean) => { for (const [k, v] of Object.entries(obj)) {
+      if (k === 'tur' && !katman) continue;
+      // PAKET-DUZELT-154: sürüm katmanı aynı ilkelin alanlarıyla doğrulanır (iç içe katman ve `tur` yok).
+      if (k === 's154' && !katman) { if (isObj(v)) alanlar(v, `${at}.s154`, true); else out.push({ path: `${at}.${k}`, kod: 'ilkelDeger', alan: k }); continue; }
+      const a = k === 'tur' || k === 's154' ? undefined : spec.alanlar[k] ?? ORTAK_ALANLAR[k];
+      if (!a || (k === 'hedef' && !spec.hedefler)) { out.push({ path: `${at}.${k}`, kod: 'ilkelAlan', alan: k }); continue; }
+      if (k === 'tetik') { if (!spec.tetikler.includes(v as Tetik)) out.push({ path: `${at}.${k}`, kod: 'ilkelDeger', alan: k }); continue; }
+      if (k === 'hedef') { if (!spec.hedefler?.includes(v as Hedef)) out.push({ path: `${at}.${k}`, kod: 'ilkelDeger', alan: k }); continue; }
+      if (alanHatasi(a, v, c)) out.push({ path: `${at}.${k}`, kod: a.tip === 'yaratikRef' ? 'yaratikRef' : a.tip === 'kaynakRef' ? 'kaynakRef' : 'ilkelDeger', alan: k });
+    } };
+    alanlar(raw, p, false);
     for (const [k, a] of Object.entries(spec.alanlar)) if (a.zorunlu && raw[k] === undefined) out.push({ path: `${p}.${k}`, kod: 'ilkelEksik', alan: k });
     // Etkiye göre gerekenler.
     if (raw.tur === 'aura') {

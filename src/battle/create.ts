@@ -64,6 +64,7 @@ import { itemBag, itemSpells136, itemStat136, mergeBags, paketBag, weaponProps13
 import { YAKINDA_VERSION } from './yakindaSurum';
 import { BUMERANG_VERSION } from './bumerangSurum';
 import { paketInitAdv, withPaket } from './paket/core';
+import { paket154 } from './paket/paket154';
 import { withMonsterTraits } from './monsterTraits';
 import { monsterPhase } from './phase';
 import yuzeyler from '../../data/yuzeyler.json';
@@ -1057,6 +1058,8 @@ export function startBattle(
   if (rules >= KAPSAM103_VERSION) participants = participants.map((p) => ({ ...p, k103: true }));
   // Görev BECERI-SRD: 143 ve altı savaşta yetkinsiz beceri listesi taşınmaz (Reliable Talent eski kuralla).
   if (rules < BECERI_SRD_VERSION) participants = participants.map((p) => (p.nonProfSkills ? (({ nonProfSkills: _n, ...rest }) => rest)(p) : p));
+  // Görev PAKET-DUZELT-154: paket ilkellerinin sürüm katmanı (`s154`; 154+ ilkele yazılır, altında atılır).
+  participants = participants.map((p) => paket154(p, rules));
   // Görev KATALOG-F0: 106 ve altı savaşta yarı can fazı bloğu taşınmaz (eski kurallar aynen).
   if (rules < FAZ2_VERSION) participants = participants.map((p) => (p.faz2 ? (({ faz2: _f, ...rest }) => rest)(p) : p));
   // Görev BOSS-ATOLYESI: 123 ve altı savaşta fazlar ve iki savunma taşınmaz (eski kurallar aynen).
