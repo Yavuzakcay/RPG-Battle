@@ -11,7 +11,7 @@
  */
 import { gap64 } from './adjacency';
 import { hexToFt } from '../rules/hexScale';
-import { imzaOn, imzaPasifler, imzaLevel } from './imzaCore';
+import { hasImza, imzaOn, imzaPasifler, imzaLevelOf } from './imzaCore';
 import { ruleVersion } from './ruleVersion';
 import { registerCommandEnd } from './turnHooks';
 import { isIncapacitated } from '../rules/conditions';
@@ -23,7 +23,7 @@ const modOf = (c: Combatant, a: string) => (c.modifiers as Record<string, number
 /** Savaşçının bağı (bağı kuran rahibin kimliği); yoksa null. */
 export const bondOwner = (c: Combatant): string | null => c.effects?.find((e) => e.id.startsWith(BOND))?.id.slice(BOND.length) ?? null;
 function pasif(state: BattleState, cleric: Combatant | undefined, ozellik: string): Record<string, unknown> | null {
-  if (!cleric || cleric.imza !== 'imza_birlik' || ruleVersion(state) < BIRLIK_VERSION || !imzaOn(state, cleric.imza)) return null;
+  if (!cleric || !hasImza(cleric, 'imza_birlik') || ruleVersion(state) < BIRLIK_VERSION || !imzaOn(state, 'imza_birlik')) return null;
   return imzaPasifler(cleric).find((p) => p.ozellik === ozellik)?.etki ?? null;
 }
 
@@ -41,13 +41,13 @@ export function shoulderOf(state: BattleState, c: Combatant): Combatant['shoulde
   return undefined;
 }
 /** Hesap gerekir mi (savaşta Birlik rahibi var). */
-export const anyBirlik = (state: BattleState): boolean => ruleVersion(state) >= BIRLIK_VERSION && Object.values(state.combatants).some((c) => c.imza === 'imza_birlik');
+export const anyBirlik = (state: BattleState): boolean => ruleVersion(state) >= BIRLIK_VERSION && Object.values(state.combatants).some((c) => hasImza(c, 'imza_birlik'));
 
 /** Barış Azizi koruması (havuz kurulurken; 17. seviye, kaynak duruyorsa). */
 export function unbrokenGuard(state: BattleState, cleric: Combatant): { ownerId: string; hp: number; resource: string } | undefined {
   const prm = pasif(state, cleric, 'unbroken-union')?.yikilmaz as { carpan: number; kaynak: string } | undefined;
   if (!prm || (cleric.resources[prm.kaynak] ?? 0) < 1) return undefined;
-  return { ownerId: cleric.id, hp: prm.carpan * imzaLevel(cleric), resource: prm.kaynak };
+  return { ownerId: cleric.id, hp: prm.carpan * imzaLevelOf(cleric, 'imza_birlik'), resource: prm.kaynak };
 }
 
 // Ortak Şifa: komut sonu (rahibin büyüsüyle Bağlı dost iyileşti).

@@ -4,7 +4,7 @@
  * Poisoned (1 tur; imza `sure` 1 ile aynı süre modeli). Sayılar `data/imza.json` pasifinde (`savunmaSporu`). 121 ve altı savaşta
  * hiç çalışmaz. Kayıtla bağlanır (`registerAfterAttack`; döngüsel içe aktarma yok). Saf.
  */
-import { byLevel, imzaLevel, imzaOn, imzaPasifler } from './imzaCore';
+import { byLevel, hasImza, imzaLevelOf, imzaOn, imzaPasifler } from './imzaCore';
 import { kanca122On } from './kanca122Surum';
 import { canReact, reactionUsed } from './reactions';
 import { registerAfterAttack } from './reactionHooks';
@@ -36,7 +36,7 @@ const SPEC = { id: 'imza-savunma-sporu', name: 'Savunma Sporu' };
 
 /** Korucunun Savunma Sporu tanımı (alt sınıf, seviye, sürüm 122+); yoksa null. */
 export function defensiveSporeOf(state: BattleState, c: Combatant): SavunmaSporu | null {
-  if (c.imza !== 'imza_ciftci' || !kanca122On(state) || !imzaOn(state, c.imza)) return null;
+  if (!hasImza(c, 'imza_ciftci') || !kanca122On(state) || !imzaOn(state, 'imza_ciftci')) return null;
   const p = imzaPasifler(c).find((x) => x.ozellik === 'defensive-spores' && (state.kuralSurumu ?? 1) >= (x.surumMin ?? 0));
   return (p?.etki.savunmaSporu as SavunmaSporu | undefined) ?? null;
 }
@@ -46,7 +46,7 @@ const mod = (c: Combatant, a: Ability) => (c.modifiers as Record<string, number>
 export function defensiveSporeEvents(state: BattleState, victimId: string, attackerId: string, rng: Rng): BattleEvent[] {
   const v = state.combatants[victimId];
   const a = state.combatants[attackerId];
-  if (!v || !a || v.hp <= 0 || a.hp <= 0 || a.side === v.side || !canReact(v) || imzaLevel(v) < 7) return [];
+  if (!v || !a || v.hp <= 0 || a.hp <= 0 || a.side === v.side || !canReact(v) || imzaLevelOf(v, 'imza_ciftci') < 7) return [];
   const spec = defensiveSporeOf(state, v);
   if (!spec || resourceLeft(v, spec.kaynak) < spec.maliyet) return [];
   // Öneri (yapay zekâ): saldıran zaten zehirli ya da Poisoned'a bağışık değilse.
@@ -85,7 +85,7 @@ export const DALGIC = 'imza_dalgic';
 interface Zipkin { zar: Record<string, string>; tur: string; tasmaFt: number; hedef: Record<string, number>; cekFt: number; save: Ability; dc: Ability[] }
 interface Vurgun { zar: string; tur: string; save: Ability; dc: Ability[] }
 
-const dalgicOn = (state: BattleState, c: Combatant): boolean => c.imza === DALGIC && kanca122On(state) && imzaOn(state, c.imza);
+const dalgicOn = (state: BattleState, c: Combatant): boolean => hasImza(c, DALGIC) && kanca122On(state) && imzaOn(state, DALGIC);
 const pasifOf = (state: BattleState, c: Combatant, ozellik: string): Record<string, unknown> | undefined =>
   dalgicOn(state, c) ? imzaPasifler(c).find((p) => p.ozellik === ozellik && (state.kuralSurumu ?? 1) >= (p.surumMin ?? 0))?.etki : undefined;
 const dcOf = (c: Combatant, abs: Ability[]) => 8 + c.proficiency + Math.max(...abs.map((x) => mod(c, x)));
@@ -105,7 +105,7 @@ const harpoonFx = (c: Combatant, byId: string) => c.effects!.find((e) => e.id ==
 export function harpoonHit(state: BattleState, actor: Combatant, target: Combatant, critical: boolean, rng: Rng): { extras: ExtraDamage[]; after: BattleEvent[] } | null {
   const z = harpoonOf(state, actor);
   if (!z || target.side === actor.side) return null;
-  const lvl = imzaLevel(actor);
+  const lvl = imzaLevelOf(actor, DALGIC);
   const cap = byLevel(z.hedef, lvl) ?? 1;
   const turn = turnKey(state);
   const slot = Array.from({ length: cap }, (_, i) => `imza:zipkin#${i + 1}`).find((k) => actor.traitTurns?.[k] !== turn);
@@ -223,7 +223,7 @@ export const darkvisionPlusFt = (c: Combatant, p: { yoksa: number; varsa: number
  * alınabilir; görünmezliğin dezavantajı sürer). Incapacitated iken sezmez. 136 ve altında yalnız Tremorsense (yer altı hedefleme).
  */
 export function webSenseKnows(state: Pick<BattleState, 'map' | 'kuralSurumu'> & Partial<Pick<BattleState, 'houseRules' | 'hexFeet'>>, observer: Combatant, target: Combatant): boolean {
-  if (!temizlikOn(state) || observer.imza !== 'imza_ciftci' || !imzaOn(state as BattleState, observer.imza)) return false;
+  if (!temizlikOn(state) || !hasImza(observer, 'imza_ciftci') || !imzaOn(state as BattleState, 'imza_ciftci')) return false;
   if (!imzaPasifler(observer).some((p) => p.ozellik === 'web-sense') || isIncapacitated(observer.conditions)) return false;
   if (!observer.pos || !target.pos) return false;
   const yerde = (c: Combatant) => (c.altitudeFt ?? 0) <= 0 && !c.effects?.some((e) => e.airborne || e.hover);

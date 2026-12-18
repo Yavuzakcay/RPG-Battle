@@ -13,7 +13,16 @@ import { kitArena } from './k54bKit';
 import { replay } from './reduce';
 import { PAKET155_VERSION } from './paket155Surum';
 import kural from '../../data/kural-surumu.json';
-import type { AttackOption, BattleEvent, Combatant } from './types';
+import { combatantFromSheet, startBattle } from './create';
+import { mk } from './fixtures';
+import { hasImza, imzaLevelOf } from './imzaCore';
+import { harpoonOf } from './imza122';
+import { newCharacter } from '../rules/builder';
+import { syncClassFields } from '../rules/multiclass';
+import type { CharacterSheet } from '../rules/stats';
+import type { AttackOption, BattleEvent, BattleState, Combatant } from './types';
+
+const minState = { houseRules: {}, map: undefined } as unknown as BattleState;
 
 const USED = ['kovanci', 'seyyah', 'ruhsar', 'anka-ogretisi'];
 beforeEach(() => {
@@ -121,5 +130,36 @@ describe('Kalıp 4: bedava ışınlanmalar hasar alınca tepkiyle', () => {
     expect(a.ok).toBe(true);
     if (a.ok) old.state = a.state;
     expect(use(old).ok).toBe(true);
+  });
+});
+
+describe('İki imza alt sınıfı (çoklu sınıf)', () => {
+  const sheet = () => {
+    const c = newCharacter('p155');
+    return syncClassFields({ ...c.sheet, backgroundBonuses: {}, baseScores: { str: 14, dex: 14, con: 14, int: 10, wis: 14, cha: 10 }, armorName: 'Zırhsız', shield: false,
+      weapons: [], offHand: undefined, advancements: [],
+      classes: [{ classId: 'barbarian', subclassId: 'imza_geride_kalan', level: 3 }, { classId: 'ranger', subclassId: 'imza_dalgic', level: 4 }] } as CharacterSheet);
+  };
+  const start = (kuralSurumu: number) => startBattle('p155', 'p155', [combatantFromSheet(sheet(), { id: 'A', ownerId: 'p1' }), mk('B', { side: 'enemies' })], () => 0.5,
+    { map: { id: 'col' }, kuralSurumu }).state.combatants.A as Combatant;
+  const fx = (c: Combatant) => (c.effects ?? []).map((e) => e.id);
+
+  it('155: iki imzanın pasifleri yüklenir, her biri kendi sınıf seviyesiyle', () => {
+    const a = start(155);
+    expect(a.imza).toBe('imza_geride_kalan');
+    expect(a.imzalar).toEqual(['imza_geride_kalan', 'imza_dalgic']);
+    expect(fx(a)).toContain('imza:imza_geride_kalan/standing-in-rage');
+    expect(fx(a)).toContain('imza:imza_dalgic/deep-breath');
+    expect(imzaLevelOf(a, 'imza_dalgic')).toBe(4);
+    expect(imzaLevelOf(a, 'imza_geride_kalan')).toBe(3);
+    expect(hasImza(a, 'imza_dalgic')).toBe(true);
+    expect(harpoonOf({ ...minState, kuralSurumu: 155 } as BattleState, a)).not.toBeNull();
+  });
+
+  it('154: yalnız ilk imzanın pasifleri (eski davranış)', () => {
+    const a = start(154);
+    expect(a.imzalar).toBeUndefined();
+    expect(fx(a)).toContain('imza:imza_geride_kalan/standing-in-rage');
+    expect(fx(a)).not.toContain('imza:imza_dalgic/deep-breath');
   });
 });

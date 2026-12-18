@@ -947,6 +947,8 @@ export interface Combatant {
   freeSpellsPre94?: Record<string, string>;
   /** Kuyruk K50: imza alt sınıfı (`data/imza.json`; pasifler, saldırı kancası). */
   imza?: string;
+  /** PAKET-DUZELT-155 (155+ savaş başı, `withImza`): çoklu sınıfta bütün imza alt sınıfları (iki ve üstüyse; ilki `imza`). */
+  imzalar?: string[];
   /** Y1 G2: yapay zekâ rolü (Game Master `set_ai_role`; yoksa veriden türetilir, `ai/evaluate.ts`). */
   aiRole?: 'hasarci' | 'kontrolcu' | 'destek' | 'tank';
   /** Kuyruk K50: Taht Varlığı aurasından WIS kurtulma bonusu (reducer sonu `syncAuras`). */
