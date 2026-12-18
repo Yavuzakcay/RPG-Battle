@@ -19,8 +19,9 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Doğrulama:** gerçek tarayıcıda `/onizleme-font.html` (yalnız geliştirme; TR/EN gerçek başlık sınıfları): font yüklendi, ç ğ ı i ö ş ü
   Ç Ğ İ Ö Ş Ü â î û fontun kendi gliflerinden (cmap'te tam), `lang="tr"` büyük harfte i → İ. Ana ekranda başlıklar Mahser Drakon,
   açıklamalar Atkinson Hyperlegible.
-- **Not (font tasarımı):** düz "I"nın gövdesinin ortasında elmas süs var, "İ"de süs harfin üstünde; büyük boyda ayrılıyor, küçük boyda
-  "I" noktalı gibi okunabilir. Font değişmedi; gerekirse fontun "I" glifi elle düzeltilir.
+- **"I" ve "İ" glifleri (bilinçli tasarım, değişmeyecek):** düz "I"nın gövdesinin ortasındaki elmas süs ve "İ"nin üstündeki süs fontun
+  tasarımıdır (kullanıcı kararı 2026-12-18); glif düzeltilmez.
+
 ## ODA-6: canlı karakter kâğıdı ve özel mesaj; ODA-7 internet planı (2026-12-18; kural sürümü 156, SAVE_VERSION 43, karakter kayıt sürümü 4 aynı)
 
 - **Kullanıcı kararları:** oda koduyla, hesapsız (Supabase/Google sonra); ODA-TASARIM §8'in 8 maddesinde belgenin önerisi (O3–O5'te
