@@ -24,6 +24,7 @@ import { ProspektusSections } from '../dungeondex/prospektus/ProspektusSections'
 import { currentVariant, defeatedBosses, itemVariants } from '../app/itemVariant';
 import { LazySigilIcon, SIGIL_HOST } from '../ui/sigilLazy';
 import { GovdeIkonlari } from '../ui/GovdeIkonlari';
+import { YadigarKarti } from '../ui/YadigarKarti';
 import './dungeondex.css';
 
 const BASE = import.meta.env.BASE_URL;
@@ -392,6 +393,8 @@ function Card(props: { entry: DexEntry; onLink: (l: DexLink) => void }) {
       {e.facts.length > 0 && (
         <dl className="dex-facts">{e.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       )}
+      {/* Görev YADIGAR-IKON: alt sınıfın yadigârı (yalnız görünüm ve bilgi). */}
+      {e.cat === 'altsinif' && e.f.cls && <YadigarKarti classId={e.f.cls} subclassId={e.id} />}
       {/* Görev ALTSINIF-GOVDE-IKON: alt sınıfın L6/L7 gövde ikonları (kaydı yoksa çizilmez). */}
       {e.cat === 'altsinif' && e.f.cls && <GovdeIkonlari classId={e.f.cls} subclassId={e.id} />}
       {pro && <ProspektusSections sections={pro} />}

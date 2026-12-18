@@ -10,18 +10,33 @@
  * Tarayıcı yolu `PW_CHROMIUM` ile verilebilir. Harita kimlikleri
  * verilirse yalnızca onlar (`npm run check:harita -- col magara`).
  * Menü videosu (H.264) savaş ekranında yok; başsız Chromium'da oynatılamaması kontrolü etkilemez.
+ *
+ * KARA-EKRAN-V2: v1 kayıtlarından (`harita/<bolge>/<ad>.json`) sonra derlenmiş v2 kayıtları (`harita/<bolge>/izgara/<kimlik>.harita.json`;
+ * dondurulmuş eski hâller `*.s<N>.harita.json` ve `data/v2-harita.json` `kapali` hariç) da denenir; v1'i olmayan v2 haritalar
+ * (Ejder Mezarı, Kadim Açıklık, Büyük Mağara) yalnız buradan gelir. Satır adı v2'de `<kimlik>-<varyant>-v2-<boyut>`, ölçüt aynı;
+ * görsel karşılaştırması v2 varyantın kendi görseliyle. Yeni savaş v2'si olan haritayı v2 hâliyle açar; v1 satırları eskisi gibi
+ * (aynı yol, v1 varyantı ve v1 görseliyle) kalır. Yalnız birini denemek: `-- --v1` ya da `-- --v2` (kimliklerle birlikte de).
  */
 import { chromium } from 'playwright';
 import { createServer } from 'vite';
-import { readFileSync, readdirSync, mkdirSync } from 'node:fs';
+import { readFileSync, readdirSync, mkdirSync, existsSync } from 'node:fs';
 
 const OUT = 'test-results/kara-ekran';
-const only = process.argv.slice(2).filter((a) => !a.startsWith('--'));
+const args = process.argv.slice(2);
+const only = args.filter((a) => !a.startsWith('--'));
+const want = { v1: !args.includes('--v2') || args.includes('--v1'), v2: !args.includes('--v1') || args.includes('--v2') };
+const regions = readdirSync('harita').filter((d) => d !== 'belgeler' && d !== '_ortak');
 // Kuyruk 19C: harita/<bolge>/<ad>.json (belgeler ve _ortak hariç).
-const mapFiles = readdirSync('harita').filter((d) => d !== 'belgeler' && d !== '_ortak').flatMap((d) => readdirSync(`harita/${d}`).filter((f) => f.endsWith('.json')).map((f) => `harita/${d}/${f}`));
-const maps = mapFiles.map((f) => JSON.parse(readFileSync(f, 'utf8')))
-  .filter((m) => only.length === 0 || only.includes(m.id))
-  .sort((a, b) => a.id.localeCompare(b.id));
+const mapFiles = regions.flatMap((d) => readdirSync(`harita/${d}`).filter((f) => f.endsWith('.json')).map((f) => `harita/${d}/${f}`));
+// KARA-EKRAN-V2: derlenmiş v2 kayıtları (yükleyicinin `V2_FILES` seçimiyle aynı: dondurulmuş ve kapatılmış olanlar yok).
+const v2Kapali = new Set(JSON.parse(readFileSync('data/v2-harita.json', 'utf8')).kapali ?? []);
+const v2Files = regions.filter((d) => existsSync(`harita/${d}/izgara`))
+  .flatMap((d) => readdirSync(`harita/${d}/izgara`).filter((f) => f.endsWith('.harita.json') && !/\.s\d+\.harita\.json$/.test(f)).map((f) => `harita/${d}/izgara/${f}`));
+const load = (files, v2) => files.map((f) => ({ map: JSON.parse(readFileSync(f, 'utf8')), v2 }))
+  .filter(({ map }) => !map.donmus && !(v2 && v2Kapali.has(map.id)))
+  .filter(({ map }) => only.length === 0 || only.includes(map.id))
+  .sort((a, b) => a.map.id.localeCompare(b.map.id));
+const maps = [...(want.v1 ? load(mapFiles, false) : []), ...(want.v2 ? load(v2Files, true) : [])];
 const sizes = [['telefon', 844, 390]];
 
 /** Sahne görüntüsü görselin parlaklığının en az bu oranında olmalı. */
@@ -131,13 +146,15 @@ async function newPage() {
 
 let failures = 0;
 let tried = 0;
+/** KARA-EKRAN-V2: denenen satırlar kaynağa göre (varyant sayısı). */
+const triedBy = { v1: 0, v2: 0 };
 const rows = [];
 const failed = [];
-for (const map of maps) {
+for (const { map, v2 } of maps) {
   // Kuyruk 19: her harita × mod (varyant: gündüz, gece, fırtına, sis…) tek kez, yalnızca telefon görünümü; PC, efekt ve
   // ayna varyantı denenmez.
   for (const v of map.variants) {
-    const name = `${map.id}-${v.id}-${size}`;
+    const name = `${map.id}-${v.id}${v2 ? '-v2' : ''}-${size}`;
     // Bir denetim başarısızsa bir kez daha denenir; yine olmazsa HATA yazılır ve sıradakine geçilir.
     for (let attempt = 1; attempt <= 2; attempt++) {
       let page;
@@ -187,7 +204,7 @@ for (const map of maps) {
         if (stage.mean < art.mean * MIN_RATIO) bad.push(`karanlık: parlaklık ${stage.mean.toFixed(0)} < ${(art.mean * MIN_RATIO).toFixed(0)}`);
         if (stage.empty > art.empty + MAX_EXTRA_EMPTY) bad.push(`boş piksel %${(stage.empty * 100).toFixed(0)} (görsel %${(art.empty * 100).toFixed(0)})`);
         if (bad.length && attempt === 1) { console.log(`yeniden  ${name.padEnd(42)} ${bad.join('; ')}`); continue; }
-        tried++;
+        tried++; triedBy[v2 ? 'v2' : 'v1']++;
         if (bad.length) { failures++; failed.push([name, bad[0]]); await page.screenshot({ path: `${OUT}/${name}.png` }); }
         rows.push(`${bad.length ? 'HATA' : 'tamam'}  ${name.padEnd(42)} parlaklık ${stage.mean.toFixed(0).padStart(3)} / görsel ${art.mean.toFixed(0).padStart(3)}  boş %${(stage.empty * 100).toFixed(0).padStart(2)}${bad.length ? `  ${bad.join('; ')}` : ''}`);
         console.log(rows[rows.length - 1]);
@@ -196,7 +213,7 @@ for (const map of maps) {
         const msg = String(e?.message ?? e).split('\n')[0];
         if (page) await page.screenshot({ path: `${OUT}/${name}.png` }).catch(() => {});
         if (attempt === 1) { console.log(`yeniden  ${name.padEnd(42)} ${msg}`); continue; }
-        failures++; tried++; failed.push([name, msg]);
+        failures++; tried++; triedBy[v2 ? 'v2' : 'v1']++; failed.push([name, msg]);
         rows.push(`HATA   ${name.padEnd(42)} ${msg}`);
         console.log(rows[rows.length - 1]);
       } finally {
@@ -207,6 +224,6 @@ for (const map of maps) {
 }
 await browser.close();
 await server.close();
-console.log(`\nDenenen ${tried}, geçen ${tried - failures}, düşen ${failures}.${failures ? ` Ekran görüntüleri: ${OUT}/` : ''}`);
+console.log(`\nDenenen ${tried} (v1 ${triedBy.v1}, v2 ${triedBy.v2} varyant; v2 harita ${new Set(maps.filter((m) => m.v2).map((m) => m.map.id)).size}), geçen ${tried - failures}, düşen ${failures}.${failures ? ` Ekran görüntüleri: ${OUT}/` : ''}`);
 for (const [n, m] of failed) console.log(`  düştü  ${n}  ilk hata: ${m}`);
 process.exit(failures ? 1 : 0);

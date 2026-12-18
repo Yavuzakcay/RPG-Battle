@@ -1431,6 +1431,8 @@ export const TR_EXTRA = {
     sec: { features: 'Özellikler', traits: 'Tür özellikleri', links: 'İlgili kayıtlar', places: 'Ortamlar', desc: 'Açıklama', buff: 'Artı', debuff: 'Eksi', classFeatures: 'Seviye 1–20 sınıf özellikleri', classOptions: 'Sınıf seçenekleri', monsterFeatures: 'Özellikler ve eylemler' },
     status: { calisir: 'çalışır', kismi: 'kısmi', planli: 'planlı', hikaye: 'hikâye', calismiyor: 'çalışmıyor' } as Record<string, string>,
     govde: { title: 'Gövde görünümü', level: (n: number) => `L${n}`, alt: (n: number) => `L${n} gövde ikonu` },
+    /** Görev YADIGAR-IKON: alt sınıf yadigârı (yalnız görünüm; etkisi Serüven aşamasında). */
+    yadigar: { title: 'Yadigâr', note: 'Bu eşyanın etkisi Serüven\'de açılacak.', staff: 'Öğretinin asası. Wizard\'ın asası son evresinde, Serüven\'de bu hâle dönüşecek.' },
     noDesc: 'Türkçe açıklama henüz yok.',
     monsterSummary: (size: string, type: string, cr: string, ac: number, hp: number) => `${size} ${type}; CR ${cr}, AC ${ac}, ${hp} HP.`,
     /** KATALOG-F2: katalog canavarının hız türleri ve haritadaki kaplaması (altıgen). */

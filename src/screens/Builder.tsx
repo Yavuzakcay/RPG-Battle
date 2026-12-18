@@ -65,6 +65,7 @@ import onerilen from '../../data/onerilen-baslangic.json';
 import { EquipmentStep } from './builder/Equipment';
 import { FeaturesPanel } from './builder/Features';
 import { MulticlassPanel } from './builder/Multiclass';
+import { YadigarKarti } from '../ui/YadigarKarti';
 import { classesOf, isMultiSheet, mcImpl } from '../rules/mcHook';
 import { StepBoundary } from '../ui/StepBoundary';
 import { useDiceFlow } from '../ui/diceFlow';
@@ -808,7 +809,7 @@ function ClassStep({ c, setC, set, suggest, taken, lockClass }: StepProps & { /*
     return (
       <>
         <MulticlassPanel sheet={s} setSheet={(f) => setC((x) => ({ ...x, sheet: f(x.sheet) }))} />
-        {classesOf(s).map((e) => <section key={e.classId} className="mc-features"><h4>{T.mc.featuresFor(getClass(e.classId).name, e.level)}</h4>{featuresOf(e)}</section>)}
+        {classesOf(s).map((e) => <section key={e.classId} className="mc-features"><h4>{T.mc.featuresFor(getClass(e.classId).name, e.level)}</h4><YadigarKarti classId={e.classId} subclassId={e.subclassId} kompakt />{featuresOf(e)}</section>)}
       </>
     );
   }
@@ -833,6 +834,8 @@ function ClassStep({ c, setC, set, suggest, taken, lockClass }: StepProps & { /*
             {subclassMissing(s.classId, s.subclassId) && <option value={s.subclassId}>{T.subclassMissing(s.subclassId ?? '')}</option>}
           </select>
         </label>
+        {/* Görev YADIGAR-IKON: seçili alt sınıfın yadigârı (yalnız görünüm ve bilgi). */}
+        <YadigarKarti classId={s.classId} subclassId={s.subclassId} kompakt />
       </>)}
       {lockClass && subLevel !== null && subs.length > 0 && s.level >= subLevel && <p className="mute">{T.subclassGateOnly}</p>}
       {swap && <p className="warn">{T.karadulWarn} {T.karadulSwap(swap)}</p>}

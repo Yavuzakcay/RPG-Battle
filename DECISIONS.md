@@ -2,6 +2,49 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## IKONSUZ-11: ikonsuz eşya kalmadı, çalgı adları onaylandı (2026-12-18; kural ve kayıt sürümü aynı, yalnız görünüm)
+
+- **İlkel Element Taşları (10):** Sv.3 kayıtlardır (Sv.1 Çatlak, Sv.2 Uyanmış ayrı kayıt ve ikonlu). Aynı elementin benzersiz Sv.3 mühür
+  taşının ikonunu paylaşırlar (`data/katalog-ikon-sayfalar.json` `ayniGorsel`, ör. `ember-core` → `primal-elemental-stone-fire`). Kullanıcı kabul etti.
+- **Düz `boomerang`:** `bumerang-ikonlari.jpg`'nin ilk hücresi (ahşap); diğer 11 çizimin oyunda kaydı yok, kesilmedi.
+- **Sonuç:** 920 oyun eşyasının hepsi ikonlu; `data/esya-ikonsuz-izin.json` `gruplar` boş (yeni ikonsuz eşya testi kırar).
+- **Çalgı adları (kullanıcı onayı):** Klavsen → Virjinal (`calgi-virjinal-<n>`), diğer 23 ad aynen. Çalgılar hâlâ oyun kaydına bağlı
+  değil. Tablo `harita/belgeler/YADIGAR-IKON.md`; YADIGAR-IKON'daki iki açık iş kapandı.
+
+## YADIGAR-IKON: alt sınıf yadigârları görsel ve bilgi olarak bağlandı, kalan ikonlar kesildi (2026-12-18; kural ve kayıt sürümü aynı)
+
+- **Karar (kullanıcı):** yadigâr şimdilik yalnız ikon, Türkçe ad, 1–2 cümlelik tema metni ve "Bu eşyanın etkisi Serüven'de açılacak." notu.
+  Gerçek etki, Wizard asasının dönüşümü, Paradoks'un asa + değneği ve değneğin odak olması Serüven aşamasında; savaş motoruna dokunulmadı.
+- **Alan adı `subclassRelic`** (`data/alt-sinif-yadigar.json`): `yadigar` zaten bir nadirlik adı. İkinci eşyalar `ek`, Wizard'ın 7. evre
+  asası `asa`. 121 alt sınıfın hepsi bir kez eşli; test eksik, çift ve kural iddiası taşıyan metni reddeder.
+- **Gösterim:** Dungeondex alt sınıf sayfası (asa dahil) ve sihirbazın alt sınıf kartı (`src/ui/YadigarKarti.tsx`). Veri ayrı tembel
+  parçada; ana parça 457 kB / 500 kB.
+- **Kesim:** 84 silah ailesi, 120 yadigâr, 7 ikinci eşya, 15 asa, 72 çalgı görünümü (24 çalgı × 3). Anka Çemberi depodaki meşaleyi kullanır.
+  Yeni betik `scripts/alt-sinif-yadigar.mjs` kendi düzen dosyasıyla çalışır (yerel eşleme dosyası gerekmez). `esya-ikon.mjs` pembe zemini
+  macenta sayar ve yeşil zeminli serbest dizili sayfayı keser; `esya-aileleri.mjs` Windows'ta da çalışır.
+- **Çalgılar bağlanmadı:** ayrı aile, oyun kaydı yok. Ayrı iş olarak açık: ikonsuz 11 eşya (10 İlkel Element
+  Taşı + düz `boomerang`) ve çalgı adları (ud/lavta, klavsen); liste `harita/belgeler/YADIGAR-IKON.md`.
+
+## KARA-EKRAN-V2: check:harita derlenmiş v2 haritaları da tarar (2026-12-18; kural ve kayıt sürümü aynı, yalnız betik)
+
+- **Neden:** `scripts/kara-ekran.mjs` haritaları yalnız `harita/<bolge>/*.json` (v1) dosyalarından listeliyordu; v1'i olmayan v2
+  haritalar (Ejder Mezarı, Kadim Açıklık, Büyük Mağara) hiç denenmiyordu (`-- orman-aciklik` → "Denenen 0").
+- **Ne:** v1 kayıtlarından sonra `harita/<bolge>/izgara/*.harita.json` da denenir; yükleyicinin `V2_FILES` seçimiyle aynı: dondurulmuş
+  `*.s<N>.harita.json` (`donmus`) ve `data/v2-harita.json` `kapali` hariç. Ölçüt aynı (görsel yüklenemedi, sayfa hatası, mutlak
+  parlaklık, görsele göre parlaklık oranı, boş piksel), bütün varyantlar; görsel karşılaştırması v2 varyantın kendi görseliyle.
+  Satır adı `<kimlik>-<varyant>-v2-telefon`. `-- --v1` / `-- --v2` yalnız birini dener; özet satırı v1/v2 varyant sayısını yazar.
+- **v1 satırları korundu:** yol, varyant ve karşılaştırılan görsel aynı. ⚠ Yeni savaş v2'si olan haritayı v2 hâliyle açtığından v1
+  satırı fiilen v2 sahnesini v1 görseliyle ölçüyor (eskiden de böyleydi; değiştirilmedi).
+- **Ölçüm (2026-12-18):** değişiklik öncesi v1 92/92; sonrası 166/166 (v1 92 aynı ad ve durumla, v2 43 harita / 74 varyant; v1'i
+  olmayan 3 harita / 4 varyant dahil). Görseli eksik ya da yolu bozuk v2 varyantı yok. Sahne parlaklığı koşudan koşuya oynar
+  (aynı betikle `orman-oduncu-kampi` gece 57 ve 98; rastgele yerleşim), ölçüt bu payla geçiyor.
+
+## GITIGNORE-ALT-SINIF-KONTROL: yerel alt sınıf kontrol aracı depo dışı (2026-12-18; kural ve kayıt sürümü aynı, yalnız .gitignore)
+
+- `.gitignore`'a eklendi: `harita/belgeler/ALT-SINIF-KONTROL/`, `harita/belgeler/ALT-SINIF-ESYA-RAPOR.md`, `icerik-fighter-alt-sinif.jpg`,
+  `scripts/alt-sinif-kontrol.py`. Kullanıcı kararı: yerel kontrol aracı ve çıktıları commit edilmez. Dördü de depoda izlenmiyordu;
+  izlenen dosya çıkarılmadı.
+
 ## PAKET-DUZELT-156: paket ve imza alt sınıfı tarama bulguları (2026-12-18; kural sürümü 156 (açılışta 155), kayıt sürümü aynı)
 
 - **Kaynak:** `harita/belgeler/PAKET-HATA-TARAMA.md` (yalnız rapor); kullanıcı kararıyla dört iş, her biri ayrı commit. Hepsi kural
