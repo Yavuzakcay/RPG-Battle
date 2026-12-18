@@ -70,6 +70,20 @@
     "ruh": true,
     "not": "Koruyucu Ejderha Mührü: boss ruhlarını (Seviye 3 taşları) toplayan artifact yuvası; ejder tasviri yok."
    }
+  },
+  "aile": {
+   "oath-greatsword": true,
+   "war-halberd": true,
+   "rage-flail": true,
+   "censer-mace": true,
+   "arcane-staff": true,
+   "eye-medallion": true,
+   "war-fan": true,
+   "boomerang": true,
+   "chakram": true,
+   "shadow-whip": true,
+   "moon-sickle": true,
+   "pact-blade": true
   }
  },
  "taslar": {
@@ -321,6 +335,156 @@
     "immuneDamage": [
      "force"
     ]
+   }
+  },
+  "primal-elemental-stone-fire": {
+   "kademe": 3,
+   "tur": "fire",
+   "ilkel": true,
+   "etki": {
+    "resist": [
+     "fire"
+    ],
+    "k109": {
+     "flatReduce": {
+      "fire": 3
+     }
+    }
+   }
+  },
+  "primal-elemental-stone-cold": {
+   "kademe": 3,
+   "tur": "cold",
+   "ilkel": true,
+   "etki": {
+    "resist": [
+     "cold"
+    ],
+    "k109": {
+     "flatReduce": {
+      "cold": 3
+     }
+    }
+   }
+  },
+  "primal-elemental-stone-lightning": {
+   "kademe": 3,
+   "tur": "lightning",
+   "ilkel": true,
+   "etki": {
+    "resist": [
+     "lightning"
+    ],
+    "k109": {
+     "flatReduce": {
+      "lightning": 3
+     }
+    }
+   }
+  },
+  "primal-elemental-stone-thunder": {
+   "kademe": 3,
+   "tur": "thunder",
+   "ilkel": true,
+   "etki": {
+    "resist": [
+     "thunder"
+    ],
+    "k109": {
+     "flatReduce": {
+      "thunder": 3
+     }
+    }
+   }
+  },
+  "primal-elemental-stone-acid": {
+   "kademe": 3,
+   "tur": "acid",
+   "ilkel": true,
+   "etki": {
+    "resist": [
+     "acid"
+    ],
+    "k109": {
+     "flatReduce": {
+      "acid": 3
+     }
+    }
+   }
+  },
+  "primal-elemental-stone-poison": {
+   "kademe": 3,
+   "tur": "poison",
+   "ilkel": true,
+   "etki": {
+    "resist": [
+     "poison"
+    ],
+    "k109": {
+     "flatReduce": {
+      "poison": 3
+     }
+    }
+   }
+  },
+  "primal-elemental-stone-radiant": {
+   "kademe": 3,
+   "tur": "radiant",
+   "ilkel": true,
+   "etki": {
+    "resist": [
+     "radiant"
+    ],
+    "k109": {
+     "flatReduce": {
+      "radiant": 3
+     }
+    }
+   }
+  },
+  "primal-elemental-stone-necrotic": {
+   "kademe": 3,
+   "tur": "necrotic",
+   "ilkel": true,
+   "etki": {
+    "resist": [
+     "necrotic"
+    ],
+    "k109": {
+     "flatReduce": {
+      "necrotic": 3
+     }
+    }
+   }
+  },
+  "primal-elemental-stone-psychic": {
+   "kademe": 3,
+   "tur": "psychic",
+   "ilkel": true,
+   "etki": {
+    "resist": [
+     "psychic"
+    ],
+    "k109": {
+     "flatReduce": {
+      "psychic": 3
+     }
+    }
+   }
+  },
+  "primal-elemental-stone-force": {
+   "kademe": 3,
+   "tur": "force",
+   "ilkel": true,
+   "etki": {
+    "resist": [
+     "force"
+    ],
+    "k109": {
+     "flatReduce": {
+      "force": 3
+     }
+    }
    }
   }
  }

@@ -9,7 +9,7 @@
 | Kategori | Kayıt | Var | Genel | Yedek | Kaynak (eşlemede) |
 |---|---|---|---|---|---|
 | Büyü | 339 | 190 | 40 | 109 | efekt 228, ikon 2, yedek 109 |
-| Eşya | 826 | 825 | 0 | 1 | ikon 825, yedek 1 |
+| Eşya | 920 | 825 | 0 | 95 | ikon 825, yedek 95 |
 | Canavar | 451 | 451 | 0 | 0 | jeton 451 |
 | Tür | 10 | 10 | 0 | 0 | jeton 10 |
 | Alt soy | 41 | 34 | 7 | 0 | jeton 41 |
@@ -24,9 +24,9 @@
 | Harita nesnesi | 34 | 34 | 0 | 0 | efekt 34 |
 | Büyü alanı (savaşta) | 36 | 36 | 0 | 0 | efekt 36 |
 | Zar teması | 80 | 80 | 0 | 0 | ikon 80 |
-| **Toplam** | **2041** | **1817** | **47** | **177** | |
+| **Toplam** | **2135** | **1817** | **47** | **271** | |
 
-Dungeondex denetimi: Dungeondex'in 1874 kaydının hepsi eşlemede, her `ref` çözülüyor (public/ dosyası ya da `yedekler` anahtarı): sorun 0. CSV 150 satır.
+Dungeondex denetimi: Dungeondex'in 1968 kaydının hepsi eşlemede, her `ref` çözülüyor (public/ dosyası ya da `yedekler` anahtarı): sorun 0. CSV 244 satır.
 
 ## Eksik ve düzeltilecek
 
@@ -34,7 +34,7 @@ Büyükten küçüğe (kayıt sayısı × oyuncunun gördüğü yer). Görsel ek
 
 | # | Eksik | Kayıt | Etki | Çözüm |
 |---|---|---|---|---|
-| 1 | Eşya ikonu | 826/826 yok | Hiçbir ekranda eşya ikonu yok (bkz. h): oluşturucu, karakter kâğıdı, savaş Eşya menüsü, Dungeondex, dükkân yalnız ad | Gemini: `public/esya/<kimlik>.webp` (öncelik: 319 sihirli eşya; nadirlik rengi çerçevede). Ara çözüm: tür glifi + nadirlik çerçevesi (eşlemede hazır) |
+| 1 | Eşya ikonu | 920/920 yok | Hiçbir ekranda eşya ikonu yok (bkz. h): oluşturucu, karakter kâğıdı, savaş Eşya menüsü, Dungeondex, dükkân yalnız ad | Gemini: `public/esya/<kimlik>.webp` (öncelik: 319 sihirli eşya; nadirlik rengi çerçevede). Ara çözüm: tür glifi + nadirlik çerçevesi (eşlemede hazır) |
 | 2 | Büyü kart görseli (savaş dışı) | 108 savaş dışı + 1 savaşta görselsiz | Dungeondex büyü kartında görsel yok; savaşta görsel üretmeyen 1 büyü (wish) | Gemini: `public/buyu/<kimlik>.webp` kart ikonu; ara çözüm okul glifi |
 | 3 | Harita nesnesi sprite'ı | 0/34 emoji | Haritada nesne emoji (yazı tipine göre değişir, telefonda farklı görünür) | Gemini: `assets-ham/sprite/nesne-<ad>.png` → `npm run sprite-ice` |
 | 4 | Zar temaları | 80 tanımlı, 80 setli; 0 Alignment seti yok; 100 hedefine 20 tema tanımsız | Alignment zarları klasik görselle (3D renkleri farklı) | Gemini: 9 Alignment seti + 20 yeni tema (bkz. e) |
@@ -105,14 +105,14 @@ Eşyanın hiçbir görseli yok: `src/ui/icons.tsx` yalnız ana menünün 10 SVG 
 
 | Tür | Kayıt |
 |---|---|
-| sihirli eşya (nadir) | 240 |
-| sihirli eşya (olağandışı) | 198 |
+| sihirli eşya (nadir) | 264 |
+| sihirli eşya (olağandışı) | 234 |
 | sihirli eşya (çok nadir) | 160 |
-| sihirli eşya (efsanevi) | 95 |
+| sihirli eşya (efsanevi) | 117 |
 | donanım | 80 |
 | silah | 38 |
+| sihirli eşya (sıradan) | 15 |
 | zırh | 12 |
-| sihirli eşya (sıradan) | 3 |
 
 | Tür yedeği (eşleme `ref`) | Glif | Kayıt |
 |---|---|---|
@@ -891,7 +891,8 @@ Eşyanın hiçbir görseli yok: `src/ui/icons.tsx` yalnız ana menünün 10 SVG 
 | `esya/sacred-yataghan.webp` |  | 1 |
 | `esya/bukrek-fang.webp` |  | 1 |
 | `esya/bukrek-blade.webp` |  | 1 |
-| `yedek:esya-silah` | ⚔ | 1 |
+| `yedek:esya-silah` | ⚔ | 85 |
+| `yedek:esya-sihirli` | ✦ | 10 |
 | `esya/dagger.webp` |  | 1 |
 | `esya/handaxe.webp` |  | 1 |
 | `esya/javelin.webp` |  | 1 |
@@ -958,7 +959,7 @@ Jeton: `public/monsters/<kimlik>.webp` (256×256; `monsterAvatar`). **451/330 do
 | M | 126 | 1,00 | 0,72 | 1 |
 | L | 107 | 1,50 | 1,08 | 3 |
 | H | 34 | 2,00 | 1,44 | 7 |
-| G | 15 | 3,00 | 2,16 | 19 |
+| G | 15 | 4,00 | 2,88 | 19 |
 
 ## (d) Tür (10), alt soy (41), sınıf (12), alt sınıf (120)
 
@@ -1032,7 +1033,7 @@ Dünya ölçüsü 15×7 = 1280×715; altıgen eni 111,3 px, yüksekliği 95,3 px
 | M | 1,0 | 0,72 | 1 | 1,0 | %72 |
 | L | 1,5 | 1,08 | 3 | 2,0 | %54 |
 | H | 2,0 | 1,44 | 7 | 3,0 | %48 |
-| G | 3,0 | 2,16 | 19 | 5,0 | %43 |
+| G | 4,0 | 2,88 | 19 | 5,0 | %58 |
 
 Kapalıyken (varsayılan) Large 1,08, Huge 1,44, Gargantuan 2,16 altıgen yüksekliğinde çizilir: tek altıgende duran yaratık için okunur, komşuya taşma bilinçli. Açıkken jeton gövdenin yarısı kadar kalır (Huge ≈ %48, Gargantuan ≈ %43): gövde tabanı (`.body-base`) gövdeyi gösterir ama jeton küçük görünür. Öneri: `multiHex` açıkken ölçek = gövde yüksekliği × 0,72 (ayrı görev; bu görevde değiştirilmedi, deneysel anahtar).
 
@@ -1080,7 +1081,7 @@ Bütün glifler eşlemenin `yedekler` tablosunda (tek kaynak); galeri ve vitrin 
 
 ## Öneri (sıra)
 
-1. Eşya ikonları (826; önce 319 sihirli eşya ve 38 silah): Gemini, 128 px saydam, `public/esya/<kimlik>.webp`; eşleme betiği dosyayı görünce `kaynak: ikon` yapar (yeniden `npm run dd-gorsel`).
+1. Eşya ikonları (920; önce 319 sihirli eşya ve 38 silah): Gemini, 128 px saydam, `public/esya/<kimlik>.webp`; eşleme betiği dosyayı görünce `kaynak: ikon` yapar (yeniden `npm run dd-gorsel`).
 2. Görselsiz büyülerin kart ikonları (savaş dışı 108 + savaşta 1): `public/buyu/<kimlik>.webp` (betik görünce `kaynak: ikon`).
 3. Harita nesnesi sprite'ları (0 emoji): mevcut `nesne-<ad>` hattı (`npm run sprite-ice`).
 4. Zar: 0 Alignment seti, sonra 100 hedefine 20 tema (önce kimlik listesi kullanıcıdan).

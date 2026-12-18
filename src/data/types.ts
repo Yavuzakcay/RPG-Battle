@@ -1096,6 +1096,16 @@ export interface Item {
   cerceve?: true;
   /** Tur 5: aynı uyum grubundaki eşyalar tek uyum yuvası sayılır (Twins of Night and Day). */
   uyumGrubu?: string;
+  /**
+   * Görev SILAH-AILELERI (PR 3a; `data/esya-aileleri.json` ← `scripts/esya-aileleri.mjs`): yuvalı silah ailesi kimliği ve evresi (1–7).
+   * Yuva anahtarı aile kimliği (`yuvalar[aile]`), yuva kademesi evreden (`src/rules/sockets.ts`).
+   */
+  aile?: string;
+  evre?: number;
+  /** SILAH-AILELERI: uyum sınıfa kilitli (sınıf kimlikleri; çoklu sınıfta biri yeter). Karşılanmazsa eşya etkisiz (`activeItemNames`, sürümsüz). */
+  uyumSinif?: string[];
+  /** SILAH-AILELERI (3b): ek uyum koşulu (`pact-of-the-blade`: Warlock'un Pact of the Blade Invocation'ı). */
+  uyumKosul?: string;
   /** Tur 5 (136): çerçevenin taşa göre +1 yetenek artışı (taş kimliği → yetenek; tavan 20). */
   cerceveNitelik?: Record<string, 'str' | 'dex' | 'con' | 'int' | 'wis' | 'cha'>;
   name: string;

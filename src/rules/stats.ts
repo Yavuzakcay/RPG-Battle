@@ -218,7 +218,8 @@ export function attunementCount(names: readonly string[]): number {
  * Görev K4: etkisi uygulanan eşyalar. Uyum gerektirmeyenlerin hepsi; uyum gerektirenlerden listedeki ilk 3'ü (fazlası
  * oluşturucuda sorun sayılır, eski kayıtta etkisiz kalır).
  */
-export function activeItemNames(sheet: Pick<CharacterSheet, 'itemNames'> & Partial<Pick<CharacterSheet, 'yuvalar' | 'armorName' | 'shield'>>): string[] {
+export function activeItemNames(sheet: Pick<CharacterSheet, 'itemNames'> & Partial<Pick<CharacterSheet, 'yuvalar' | 'armorName' | 'shield' | 'classId' | 'level' | 'subclassId' | 'classes' | 'invocations'>>): string[] {
+  // Görev SILAH-AILELERI: sınıfa kilitli uyum (`Item.uyumSinif`; sürümsüz): kilidi karşılanmayan eşya etkisiz ve uyum yuvası tutmaz.
   const names = attunedItemNames(sheet);
   // Görev MORA-CUBBE-VE-DENGE: giyme şartı (`Item.requires`) çıplak puana bakar (`bareScores`); karşılanmayan eşya etkisiz
   // (4. uyumlu eşya gibi). Puanı olmayan kısmi kayıtta (yalnız eşya listesi) şart denetlenemez, eşya etkin sayılır.
@@ -236,6 +237,20 @@ export function effectItemNames(sheet: Parameters<typeof activeItemNames>[0] & P
   return sheet.muhurYuva ? names.filter((n) => tilsimEffectsOn(sheet, n)) : names;
 }
 
+/**
+ * Görev SILAH-AILELERI (PR 3a; plan §4.2): eşyanın sınıf kilidi karşılanıyor mu. Kilitsiz eşya hep; sınıfı bilinmeyen kısmi kayıtta
+ * (yalnız eşya listesi) denetlenmez. Çoklu sınıfta sınıflardan biri yeter. `uyumKosul: pact-of-the-blade` ayrıca Warlock'un
+ * Pact of the Blade Invocation'ını ister.
+ */
+export function classLockMet(it: Pick<Item, 'uyumSinif' | 'uyumKosul'> | undefined, sheet: Partial<Pick<CharacterSheet, 'classId' | 'level' | 'subclassId' | 'classes' | 'invocations'>>): boolean {
+  const lock = it?.uyumSinif;
+  if (!lock?.length || !sheet.classId) return true;
+  const cls = classesOf({ classId: sheet.classId, level: sheet.level ?? 1, subclassId: sheet.subclassId, classes: sheet.classes });
+  if (!cls.some((c) => lock.includes(c.classId))) return false;
+  if (it?.uyumKosul === 'pact-of-the-blade') return (sheet.invocations ?? []).some((x) => x.split(':')[0] === 'pact-of-the-blade');
+  return true;
+}
+
 /** Görev MORA-CUBBE-VE-DENGE: eşyanın giyme şartı bu puanlarla karşılanıyor mu (şartsız eşya hep). */
 export function requirementMet(it: Pick<Item, 'requires'> | undefined, scores: Scores): boolean {
   const r = it?.requires;
@@ -243,7 +258,7 @@ export function requirementMet(it: Pick<Item, 'requires'> | undefined, scores: S
 }
 
 /** Uyum sınırı ve yuva kuralıyla taşınan eşyalar (giyme şartı denetlenmeden; `activeItemNames` şartı ekler). */
-function attunedItemNames(sheet: Pick<CharacterSheet, 'itemNames'> & Partial<Pick<CharacterSheet, 'yuvalar' | 'armorName' | 'shield'>>): string[] {
+function attunedItemNames(sheet: Pick<CharacterSheet, 'itemNames'> & Partial<Pick<CharacterSheet, 'yuvalar' | 'armorName' | 'shield' | 'classId' | 'level' | 'subclassId' | 'classes' | 'invocations'>>): string[] {
   let attuned = 0;
   // Görev YAKINDA-SIFIR Tur 5: aynı uyum grubu (`uyumGrubu`) tek uyum yuvası (ilk üyenin sonucu ötekilere de).
   const groups = new Map<string, boolean>();
@@ -251,6 +266,8 @@ function attunedItemNames(sheet: Pick<CharacterSheet, 'itemNames'> & Partial<Pic
     const it = itemList.find((i) => i.name === n);
     // Görev KATALOG-GUC-TAM D: yuva sistemine kayıtlı mühür taşı gevşek taşınınca etkisiz (yalnız yuvada; `sockets.ts`).
     if (it && socketImpl()?.isStone(it.id)) return false;
+    // Görev SILAH-AILELERI: sınıf kilidi karşılanmayan eşyaya uyumlanılamaz (etkisiz; uyum yuvası tutmaz).
+    if (it?.uyumSinif && !classLockMet(it, sheet)) return false;
     if (!it?.attunement) return true;
     const g = it.uyumGrubu;
     if (g && groups.has(g)) return groups.get(g) as boolean;

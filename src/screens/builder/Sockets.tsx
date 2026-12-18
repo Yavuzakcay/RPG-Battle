@@ -5,7 +5,8 @@
  */
 import { items } from '../../data';
 import { t } from '../../i18n';
-import { STONE_IDS, socketHosts, socketProblem } from '../../rules/sockets';
+import { STONE_IDS, socketHosts, socketProblem, stoneUsedElsewhere } from '../../rules/sockets';
+import StoneGlowIcon from '../../ui/StoneGlowIcon';
 import type { CharacterSheet } from '../../rules/stats';
 import { Fold, InfoPop } from './shared';
 import { Suspense } from 'react';
@@ -34,12 +35,16 @@ export function SocketPanel({ sheet: s, set }: { sheet: CharacterSheet; set: Set
       {!hosts.length && <p className="mute">{W.socketNone}</p>}
       {hosts.map((h) => {
         const cur = s.yuvalar?.[h.key] ?? [];
-        const ok = STONE_IDS.filter((id) => !socketProblem(h, id));
+        // Görev SILAH-AILELERI: bir taş tek yuvada (başka konakta takılı taş listelenmez).
+        const ok = STONE_IDS.filter((id) => !socketProblem(h, id) && !stoneUsedElsewhere(s, h.key, id));
+        const famItem = h.family ? items.find((i) => i.name === h.name) : undefined;
         return (
           <div key={h.key} className="socket-host">
             {/* MUHUR-YUVA-DOLU: Koruyucu Ejderha Mührü ikonu takılı taşlarla (yalnız görünüm). */}
             {h.key === SIGIL_HOST && <Suspense fallback={null}><LazySigilIcon taslar={cur} size={96} alt={h.name} className="socket-sigil" /></Suspense>}
-            <b>{h.name}</b> <small className="mute">{W.socketTier(h.tier)}{h.permanent ? ` · ${W.socketPermanent}` : ''}</small>
+            {/* SILAH-AILELERI: sınıf silahının ikonu, takılı taşın ışıması ve taş ikonu (yalnız görünüm). */}
+            {famItem && <StoneGlowIcon itemId={famItem.id} stoneId={cur[0] ?? null} size={48} alt={h.name} />}
+            <b>{h.name}</b> <small className="mute">{W.socketTier(h.tier)}{h.permanent ? ` · ${W.socketPermanent}` : ''}{h.weapon ? ` · ${W.socketWeapon}` : ''}</small>
             <ul className="eq-list">
               {Array.from({ length: Math.min(h.slots, cur.length + 1) }, (_, i) => {
                 const val = cur[i] ?? '';
