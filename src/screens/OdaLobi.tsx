@@ -7,7 +7,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { t } from '../i18n';
 import type { Oda } from '../oda/model';
-import { addOnlineCopy, clearOnlineCopies, removeOnlineCopy } from '../oda/store';
+import { addOnlineCopy, clearOnlineCopies, removeOnlineCopy, updateOnlineCopy } from '../oda/store';
+import { GmHerkeseMesaj, GmUyeMesaji, OyuncuMesajKutusu } from './OdaMesaj';
 import type { SavedCharacter } from '../rules/builder';
 import type { RemotePrompt, SessionWatch } from '../ui/session';
 import { DicePrompt } from '../ui/DicePrompt';
@@ -23,7 +24,7 @@ import {
 const useYenile = (): (() => void) => { const [, set] = useState(0); return () => set((n) => n + 1); };
 
 /** Game Master: odayı çevrimiçi aç/kapat, kod ve katılanlar. Karakter kopyaları oda kaydına yazılır. */
-export function OdaCevrimiciPanel(props: { room: Oda; onChange: (fn: (o: Oda) => Oda) => void }) {
+export function OdaCevrimiciPanel(props: { room: Oda; onChange: (fn: (o: Oda) => Oda) => void; /** Görev ODA-6a: kopyayı sihirbazda düzenle. */ onEditCopy?: (c: SavedCharacter) => void }) {
   const C = t().odaCevrimici;
   const yenile = useYenile();
   const [hata, setHata] = useState<string | null>(null);
@@ -36,8 +37,18 @@ export function OdaCevrimiciPanel(props: { room: Oda; onChange: (fn: (o: Oda) =>
   useEffect(() => hostAbone((e) => {
     if (e.tur === 'karakter_geldi') change.current((o) => addOnlineCopy(o, { karakterId: e.kopya.id, istemciId: e.istemciId, kopya: e.kopya, kopyaZamani: new Date().toISOString() }));
     if (e.tur === 'karakter_gitti') change.current((o) => removeOnlineCopy(o, e.karakterId));
+    // Görev ODA-6a: kopyanın yeni hâli (GM, oyuncu ya da savaş sonucu) oda kaydına.
+    if (e.tur === 'karakter_degisti') change.current((o) => updateOnlineCopy(o, e.kopya, e.rev));
     yenile();
   }), []);
+  // Görev ODA-6a: lobi kapalıyken gelen sürümler (oda kaydı odaCanli'den yazıldı ama bu ekranın durumu eski olabilir).
+  useEffect(() => {
+    const h = aktifHost(room.id);
+    if (!h) return;
+    const eski = h.kopyalar().filter(({ kopya }) => (room.cevrimici.find((g) => g.karakterId === kopya.id)?.rev ?? 0) < h.karakterRev(kopya.id));
+    if (eski.length) change.current((o) => eski.reduce((r, { kopya }) => updateOnlineCopy(r, kopya, h.karakterRev(kopya.id)), o));
+  }, [room.id]);
+  const [mesajUye, setMesajUye] = useState<string | null>(null);
   // Görev ODA-4: sayfa yenilendiyse önceki çevrimiçi oda aynı kodla, kayıtlı üyelerle geri açılır.
   useEffect(() => { if (diriltilebilir(room.id)) void hostDirilt(room.id, room).then(() => yenile()); }, [room.id]);
   const host = aktifHost(room.id);
@@ -89,13 +100,26 @@ export function OdaCevrimiciPanel(props: { room: Oda; onChange: (fn: (o: Oda) =>
           <h3>{C.members}</h3>
           {uyeler.length === 0 && <p className="empty-state">{C.noMembers}</p>}
           <ul className="oda-list">
-            {uyeler.map((u) => (
-              <li key={u.istemciId} className="oda-card">
-                <div className="oda-card-text"><strong>{u.ad}</strong> <small className="mute">{u.bagli ? C.online : C.offline}{u.rol === 'izleyici' ? ` · ${C.watcher}` : ''} · {C.copies(u.kopyalar.size)}</small></div>
-                {[...u.kopyalar.values()].map((k) => <span key={k.id} className="chip on">{k.sheet.name} <small>({C.copyBadge})</small></span>)}
-              </li>
-            ))}
+            {uyeler.map((u) => {
+              const okunmamis = host?.okunmamis(u.istemciId) ?? 0;
+              return (
+                <li key={u.istemciId} className="oda-card oda-uye">
+                  <div className="oda-card-text"><strong>{u.ad}</strong> <small className="mute">{u.bagli ? C.online : C.offline}{u.rol === 'izleyici' ? ` · ${C.watcher}` : ''} · {C.copies(u.kopyalar.size)}</small></div>
+                  {[...u.kopyalar.values()].map((k) => (
+                    <span key={k.id} className="chip on">{k.sheet.name} <small>({sheetClassLevel(k.sheet)} · {C.copyBadge})</small>
+                      {props.onEditCopy && <button type="button" className="ghost oda-kopya-duzenle" data-testid="oda-kopya-duzenle" disabled={host?.asama === 'savas' || host?.asama === 'kurulum'} onClick={() => props.onEditCopy?.(k)}>✎ {C.editCopy}</button>}
+                    </span>
+                  ))}
+                  <button type="button" className={mesajUye === u.istemciId ? 'cta' : 'ghost'} data-testid="oda-mesaj-uye" aria-label={okunmamis ? C.msgNew(okunmamis) : C.msg}
+                    onClick={() => setMesajUye(mesajUye === u.istemciId ? null : u.istemciId)}>✉{okunmamis ? ` ${okunmamis}` : ''}</button>
+                  {mesajUye === u.istemciId && <GmUyeMesaji odaId={room.id} istemciId={u.istemciId} ad={u.ad} />}
+                </li>
+              );
+            })}
           </ul>
+          {uyeler.length > 1 && (
+            <details className="help-fold"><summary>✉ {C.msgAllTitle}</summary><GmHerkeseMesaj odaId={room.id} /></details>
+          )}
           <div className="set-btns"><button type="button" className="ghost" onClick={() => { void kapat(); }}>{C.close}</button></div>
         </>
       )}
@@ -130,7 +154,8 @@ export function OdaKodlaKatil(props: { characters: SavedCharacter[]; onWatch: (w
   useEffect(() => c?.abone((o) => {
     if (o.tur === 'kabul') { const k = kimlikOku(); kimlikYaz({ ...k, istemciId: c.istemciId, anahtarlar: { ...k.anahtarlar, [c.kod]: o.anahtar } }); }
     if (o.tur === 'red') setHata(o.neden === 'surum' ? `${C.rejected.surum} (${C.versionField[o.ayrinti ?? ''] ?? o.ayrinti ?? ''})` : C.rejected[o.neden] ?? o.neden);
-    if (o.tur === 'karakter_red') setHata(C.charRejected[o.neden] ?? o.neden);
+    // Görev ODA-6a: `eski` (taban eskidi) kendiliğinden düzelir; geçersiz canlı değişiklikte ilk sorun da yazılır.
+    if (o.tur === 'karakter_red' && o.neden !== 'eski') setHata(`${C.charRejected[o.neden] ?? o.neden}${o.neden === 'gecersiz' && o.ayrinti && o.ayrinti !== 'kimlik' ? ` ${o.ayrinti}` : ''}`);
     if (o.tur === 'kapandi') setHata(C.closed);
     if (o.tur === 'baglanti' && o.d.tur === 'koptu') setHata(C.reconnecting);
     if (o.tur === 'kabul') { setHata(null); setBilgi(null); }
@@ -208,7 +233,7 @@ export function OdaKodlaKatil(props: { characters: SavedCharacter[]; onWatch: (w
         <>
           <h3>{C.members}</h3>
           <ul className="oda-rules-read">
-            {oda.uyeler.map((u) => <li key={u.istemciId} className={u.bagli ? 'on' : ''}>{u.ad}{u.istemciId === c.istemciId ? ' ★' : ''}: <b>{u.bagli ? C.online : C.offline}</b>{u.karakterler.length ? ` · ${C.copies(u.karakterler.length)}` : ''}</li>)}
+            {oda.uyeler.map((u) => <li key={u.istemciId} className={u.bagli ? 'on' : ''}>{u.ad}{u.istemciId === c.istemciId ? ' ★' : ''}: <b>{u.bagli ? C.online : C.offline}</b>{u.kartlar?.length ? ` · ${u.kartlar.map((k) => `${k.ad} (${sheetClassLevel(k)})`).join(', ')}` : u.karakterler.length ? ` · ${C.copies(u.karakterler.length)}` : ''}</li>)}
           </ul>
         </>
       )}
@@ -220,7 +245,7 @@ export function OdaKodlaKatil(props: { characters: SavedCharacter[]; onWatch: (w
           return (
             <li key={ch.id} className="oda-card">
               <div className="oda-card-text"><strong>{ch.sheet.name}</strong> <small className="mute">{sheetClassLevel(ch.sheet)}</small></div>
-              {sent && <span className="chip on oda-ready">{C.sent}</span>}
+              {sent && <span className="chip on oda-ready" title={C.live}>{C.sent} · ⟳</span>}
               {sent
                 ? <button type="button" className="ghost" disabled={kilitli} onClick={() => c.karakterGeriAl(ch.id)}>{C.withdraw}</button>
                 : <button type="button" className="cta" disabled={kilitli || !oda} data-testid="oda-kopya-gonder" onClick={() => { setHata(null); c.karakterGonder(ch); }}>{C.send}</button>}
@@ -228,6 +253,8 @@ export function OdaKodlaKatil(props: { characters: SavedCharacter[]; onWatch: (w
           );
         })}
       </ul>
+      {gonderilen.size > 0 && <p className="mute">{C.live}</p>}
+      <OyuncuMesajKutusu />
       <div className="set-btns">
         {c.durum && <button type="button" className="cta" data-testid="oda-izle" onClick={() => props.onWatch(izleme)}>{C.watch}</button>}
         <button type="button" className="ghost" onClick={() => { void istemciAyril().then(() => { setC(null); setHata(null); }); }}>{C.leave}</button>
