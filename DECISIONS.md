@@ -2,6 +2,12 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## GITIGNORE-ALT-SINIF-KONTROL: yerel alt sınıf kontrol aracı depo dışı (2026-12-18; kural ve kayıt sürümü aynı, yalnız .gitignore)
+
+- `.gitignore`'a eklendi: `harita/belgeler/ALT-SINIF-KONTROL/`, `harita/belgeler/ALT-SINIF-ESYA-RAPOR.md`, `icerik-fighter-alt-sinif.jpg`,
+  `scripts/alt-sinif-kontrol.py`. Kullanıcı kararı: yerel kontrol aracı ve çıktıları commit edilmez. Dördü de depoda izlenmiyordu;
+  izlenen dosya çıkarılmadı.
+
 ## PAKET-DUZELT-156: paket ve imza alt sınıfı tarama bulguları (2026-12-18; kural sürümü 156 (açılışta 155), kayıt sürümü aynı)
 
 - **Kaynak:** `harita/belgeler/PAKET-HATA-TARAMA.md` (yalnız rapor); kullanıcı kararıyla dört iş, her biri ayrı commit. Hepsi kural
