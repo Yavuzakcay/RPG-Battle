@@ -1,6 +1,6 @@
 # Görev BASLIK-FONT: başlık yazı tipi (Mahser Drakon) → public/font/ (woff2; brotli yoksa woff).
-# Kaynak: assets-ham/font/MahserDrakon-Regular.ttf (yoksa .woff; depo dışı ham).
-# Meta veri: name tablosunda Copyright (0) ve Designer (9) satırı "Dice & Hex özgün yazı tipi" olarak yazılır;
+# Kaynak: assets-ham/font/MahserDrakon-Regular.ttf (yoksa .woff; depo dışı ham) ya da --kaynak <dosya>; depoda yalnız woff2 kalır.
+# Meta veri: name tablosunda Copyright (0) ve Designer (9) satırı TELIF olarak yazılır;
 # glifler ve diğer tablolar olduğu gibi kalır (fontTools kayıpsız yeniden paketler).
 # Türkçe denetimi: ç ğ ı i ö ş ü Ç Ğ İ Ö Ş Ü (+ â î û Â Î Û) fontun cmap'inde yoksa uyarır (tarayıcı o harfi yedek fonttan çizer).
 # Gerek: pip install fonttools brotli
@@ -15,8 +15,8 @@ from fontTools.ttLib import TTFont
 AD = 'MahserDrakon-Regular'
 KAYNAK_KLASOR = os.path.join('assets-ham', 'font')
 HEDEF_KLASOR = os.path.join('public', 'font')
-TELIF = 'Dice & Hex özgün yazı tipi'
-YAZAR = 'Dice & Hex özgün yazı tipi'
+TELIF = 'Mahşer Drakon — Dice & Hex için ChatGPT (OpenAI) ile üretilmiş özgün yazı tipi'
+YAZAR = TELIF
 TURKCE = 'çğıiöşüÇĞİÖŞÜâîûÂÎÛ'
 
 
@@ -30,17 +30,22 @@ def kaynak_bul(acik):
     return None
 
 
+# Mac (platform 1) kayıtları mac_roman: ş ğ ı İ yok, harf karşılığıyla yazılır; Windows/Unicode kayıtları tam metin.
+MAC_KARSILIK = str.maketrans({'ş': 's', 'Ş': 'S', 'ğ': 'g', 'Ğ': 'G', 'ı': 'i', 'İ': 'I'})
+
+
 def meta_yaz(font):
     ad = font['name']
     for kimlik, metin in ((0, TELIF), (9, YAZAR)):
         # Var olan bütün kayıtları değiştir; yoksa Windows (3,1,0x409) ve Mac (1,0,0) kaydı ekle.
         var = [r for r in ad.names if r.nameID == kimlik]
+        yaz = lambda pl, enc, dil: ad.setName(metin.translate(MAC_KARSILIK) if pl == 1 else metin, kimlik, pl, enc, dil)
         for r in var:
-            ad.setName(metin, kimlik, r.platformID, r.platEncID, r.langID)
+            yaz(r.platformID, r.platEncID, r.langID)
         if not any(r.platformID == 3 for r in var):
-            ad.setName(metin, kimlik, 3, 1, 0x409)
+            yaz(3, 1, 0x409)
         if not any(r.platformID == 1 for r in var) and any(r.platformID == 1 for r in ad.names):
-            ad.setName(metin, kimlik, 1, 0, 0)
+            yaz(1, 0, 0)
 
 
 def main():
