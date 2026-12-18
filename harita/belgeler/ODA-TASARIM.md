@@ -33,7 +33,10 @@ kovası, `hiz`). `adapters/supabase.ts` yalnız yer tutucu arayüz (bağlanmaz);
 **O6 uygulandı (Görev ODA-6, 2026-12-18):** canlı karakter kâğıdı (6a: GM'in kopyadaki değişikliği sahibinin asıl karakterine anında,
 oyuncunun kaydı odaya yama olarak; sürüm + üç yönlü birleştirme, aynı alanda GM kazanır) ve özel mesaj (6b: GM ↔ tek oyuncu, herkese,
 okundu bilgisi, kopuğa dönünce). Protokol 1 → 2; kural, kayıt ve karakter kayıt sürümü aynı. Ayrıntı §9 ve DECISIONS.md ODA-6.
-**ODA-7 (internet taşıma katmanı) yalnız plan:** §10, kullanıcı seçimi bekliyor.
+**O7 uygulandı (Görev ODA-7, 2026-12-18; kullanıcı seçimi Cloudflare Workers + Durable Objects):** `oda-sunucu-cf/` (Worker + oda başına
+Durable Object, çekirdek `aktarici.ts` aynen), internet bağdaştırıcısı `src/room/adapters/internet.ts`, 8 karakter kod, GM anahtarı (özeti
+sunucuda), 24 saat bekleme, Sustur/Bildir, internette katılım onayı varsayılan açık. Belgeden farklar ve ayrıntı §10.6; kurulum ve dağıtım
+adımları `oda-sunucu-cf/README.md`.
 
 Amaç: Game Master'ın savaşta yaptığı her değişiklik oyuncuların cihazına anında yansısın. Her oyuncu kendi karakterini kendi
 cihazından oynasın. İlk sürümde hesap yok, katılım oda koduyla. Google/Supabase girişi en son, yalnız bir bağlantı türü olarak eklenir.
@@ -369,7 +372,7 @@ kopuk kuyruğu, herkese, sınırlar), `src/screens/oda6Canli.test.ts` (uygulama 
 
 ---
 
-## 10. ODA-7: internet taşıma katmanı (PLAN; kod yok, kullanıcı seçimi bekliyor)
+## 10. ODA-7: internet taşıma katmanı (uygulandı 2026-12-18: B, Cloudflare; §10.6)
 
 Hedef: D&D Beyond gibi her yerden erişim. Oyun tarafı hazır: GM cihazı yetkili tek taraf, aktarıcı yalnız zarfı yönlendirir
 (`src/room/aktarici.ts`, saf; `kimden`'i aktarıcı yazar, aday bağlantı + `Zarf.bag`, hız sınırı). İnternette yapılacak iş bu aktarıcıyı
@@ -443,3 +446,34 @@ koşar; DO sarmalayıcısı için `aktarici.test.ts`'teki senaryolar Miniflare i
    (PowerShell).
 3. Sonra: sıkı mod kararı (madde 1), Google girişi (yalnız kimlik).
 
+### 10.6 Uygulama (Görev ODA-7, 2026-12-18)
+
+Kullanıcı seçimi **B (Cloudflare Workers + Durable Objects)**; Fly.io yedek olarak yazılı kaldı, uygulanmadı.
+
+- **Sunucu `oda-sunucu-cf/`** (planda `worker/oda/`): `wrangler.toml` (hesap kimliği yok; `BEKLEME_SAAT`, `IZINLI_KOKENLER` değişkenleri,
+  SQLite'lı DO, `[[ratelimits]]`), `src/index.ts` (≈ 230 satır sarmalayıcı, paket 16 KB). Oda kodu → `idFromName`; nesnede
+  `aktarici.ts` çekirdeği tek oda için. Çekirdeğe eklenenler (yerel ağ davranışı aynı): kod deseni seçeneği, `olay` (`host_gitti`,
+  `acik`), nabız `{k:'p'}` → `{k:'pp'}` (DO'da `setWebSocketAutoResponse`, nesneyi uyandırmaz), `baglantiDurumu`/`geriYukle` (WebSocket
+  Hibernation: soket ekinden geri kurulum), `hostuDusur` (devralma).
+- **GM anahtarı:** 128 bit, GM cihazında `rpg-battle-oda-canli` kaydında (sayfa yenilenince aynı kod); host `katil` çerçevesinde gider,
+  DO özetini (`SHA-256`) saklar, çekirdeğe anahtarsız geçer. Kod boşsa alır; ayrılıysa özet eşleşmeli; 10 dakikada 10 yanlış → 10 dakika
+  kilit. **Devralma (plandan ek):** doğru anahtarla gelen yeni host bağlantısı eski (kopmuş ama sunucunun henüz kapatmadığı) host
+  bağlantısını `degisti` ile düşürür: telefonda ağ değişince GM beklemeden döner.
+- **GM'in kendi bağlantısı kopunca (plandan ek):** `OdaHost.yenidenBaglan(transport)` aynı kod, üyeler, savaş ve mesajlarla yeniden
+  sahiplenir (4 sn arayla 10 dakika; `odaCanli.ts` `hostKoptu`). Üyeler `host_gitti` alır, anahtarlarıyla döner, aynı dönemde eksik
+  olayları alır. Sayfa yenilenirse O4 diriltmesi (GM anahtarıyla).
+- **24 saat:** host koparsa (açık `ayril` değilse) DO alarmı `BEKLEME_SAAT` sonra kaydı siler; açık kapanışta hemen silinir. Oyuncu
+  internette 8 sn × 22, sonra 30 sn arayla 24 saate dek dener ("Game Master bağlı değil, bekleniyor…").
+- **Hız sınırı:** IP başına dakikada **60** bağlantı (plandaki 20 değil: aynı evdeki oyuncular aynı IP'den yeniden bağlanırken sınıra
+  takılmasın; 31⁸ kodda tahmin yine anlamsız), nesne başına kaynak başına dakikada 60 katılım, bağlantı başına saniyede 60 mesaj.
+- **Parçalama:** bağdaştırıcı 300 000 karakterden uzun mesajı `parcala` ile böler, alıcı bağdaştırıcı birleştirir (Workers ileti sınırı);
+  DO tek iletide 310 000 karakter kabul eder. Arayüz değişmedi.
+- **Tür seçimi:** `VITE_ODA_URL` (build) ya da `rpg-battle-oda-sunucu` (geliştirme/test) ayarlıysa host önce internette açar; oyuncunun türü
+  kodun biçiminden (8 karakter = internet). `wss` zorunlu; `ws://` yalnız `localhost`/`127.0.0.1` (wrangler dev).
+- **UGC (Play):** Sustur (GM: üyenin yanıtları alınmaz; oyuncu: GM mesajları saklanmaz, alındı yine gider), Bildir (rapor metni
+  `VITE_ODA_BILDIR` mailto/https adresine açılır, yoksa panoya; bildirince susturur; sunucuya gitmez), kural notu + `VITE_ODA_KOSULLAR`
+  bağlantısı. Üyeyi odadan atma eklenmedi (ret yalnız bekleyen katılımda); Play için yeterli sayıldı, gerekirse ayrı iş.
+- **Sınama:** `src/room/oda7.test.ts` (çekirdek kancaları, ws aktarıcısında parçalı mesaj ve GM'in yeniden sahiplenmesi, susturma);
+  `scripts/oda-cf-e2e.ts` yerel `wrangler dev` üstünde ham çerçeveler (A1–A9) + gerçek host/istemci (B1–B6); `scripts/oda7-e2e.mjs` iki
+  tarayıcı bağlamı (internet odası, katılım onayı, mesaj, susturma, Bildir, GM sayfayı yeniler → oyuncu bekler → aynı kodla döner).
+  Gerçek Cloudflare'de uyku (hibernation) dönüşü yerelde sınanamadı; geri kurulum birim testinde.
