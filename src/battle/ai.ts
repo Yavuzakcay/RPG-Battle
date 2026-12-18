@@ -119,6 +119,7 @@ import aiData from '../../data/yapay-zeka.json';
 import { kapiKolOn } from './kapiKolSurum';
 import { omegaYzOn } from './omegaYzSurum';
 import { menzilliSaldiri, ucusYz152On } from './ucusYz152Surum';
+import { govdeYzOn } from './govdeYzSurum';
 import { moduleSlots } from './moduleHooks';
 
 /** Kuyruk 41b: yenilenen hedefe ateş/asit (yenilenmeyi keser) seçeneğinin puan çarpanı. */
@@ -132,7 +133,7 @@ import { resourceLeft, type AttackOption, type BattleState, type Combatant, type
 import { climbs, fliesOrHovers, flySpeed, groundBound, isAirborne } from './flight';
 import { altitudeCapFt, altitudeOf, climbCapFt, climbingAloft, wallHex } from './altitude';
 import { legendaryOf } from './boss';
-import { bodyAt, bodyOf, gap, touchesHexes } from './body';
+import { bodyAt, bodyOf, gap, gapAt, touchesHexes } from './body';
 import { whirlpoolCast, whirlpoolSize } from './girdap';
 import { footprintDistance } from '../rules/footprint';
 import { globalRule } from './ruleControl';
@@ -333,10 +334,26 @@ function byPriority(actor: Combatant, foes: Combatant[], state?: BattleState): C
   const key = (c: Combatant) => (runner?.id === c.id ? 0 : 1);
   // Kuyruk K54b (İnfazcı): hükümlü öne geçer (gizli saldırı fırsatı: yanında dost varsa daha da önde).
   const verdict = (c: Combatant) => (hasImza(actor, 'imza_infazci') && c.effects?.some((e) => e.id === `imza:imza_infazci/verdict:${actor.id}`)
-    ? (state && c.pos && Object.values(state.combatants).some((x) => x.id !== actor.id && x.side === actor.side && x.hp > 0 && x.pos && adjacentFt(distance(x.pos, c.pos as Offset), state)) ? 0 : 1) : 2);
+    ? (state && c.pos && Object.values(state.combatants).some((x) => x.id !== actor.id && x.side === actor.side && x.hp > 0 && x.pos && adjacentFt(gapYz(state, x, c), state)) ? 0 : 1) : 2);
   return [...foes].sort((a, b) => key(a) - key(b) || held(a) - held(b) || verdict(a) - verdict(b) || vexed(a) - vexed(b) || guard(a) - guard(b) || d(a) - d(b) || a.hp / a.maxHp - b.hp / b.maxHp);
 }
 
+
+/**
+ * Görev GOVDE-YZ-157: `at` çapasında duran `actor` ile `f` arası, altıgen (157+ gövdeden `gap`; 156 ve altı çapa–çapa). Tek altıgenli
+ * iki yaratıkta ikisi aynı.
+ */
+function gapFromSpot(state: BattleState, actor: Combatant, at: Offset, f: Pick<Combatant, 'size' | 'pos'>): number {
+  if (!f.pos) return Infinity;
+  if (!govdeYzOn(state)) return distance(at, f.pos);
+  return gap(state, { size: actor.size, pos: at, riding: actor.riding } as Pick<Combatant, 'size' | 'pos' | 'riding'>, f);
+}
+
+/** Görev GOVDE-YZ-157: iki yaratık arası, altıgen (157+ gövdeden; 156 ve altı çapa–çapa). */
+function gapYz(state: BattleState, a: Combatant, b: Combatant): number {
+  if (!a.pos || !b.pos) return Infinity;
+  return govdeYzOn(state) ? gap(state, a, b) : distance(a.pos, b.pos);
+}
 /** Düşmanın saldırı komutları, öncelik sırasıyla. */
 function monsterCommands(actor: Combatant, targetId: string, mapped = false): Command[] {
   const ready = actor.attacks
@@ -818,7 +835,7 @@ function climbAwayCmd(state: BattleState, actor: Combatant, foes: Combatant[]): 
   const alt = actor.altitudeFt ?? 0;
   if (alt < 0 || !wallHex(state, actor.pos)) return null;
   const me = actor.pos;
-  const melee = foes.filter((f) => f.pos && f.hp > 0 && !isAirborne(f) && (f.altitudeFt ?? 0) <= 0 && adjacentFt(distance(me, f.pos), state));
+  const melee = foes.filter((f) => f.pos && f.hp > 0 && !isAirborne(f) && (f.altitudeFt ?? 0) <= 0 && adjacentFt(gapFromSpot(state, actor, me, f), state));
   if (!melee.length) return null;
   const left = speedHexes(actor, state) - actor.movementUsed;
   // PR-B3: kalan altıgen → ft, dikey düzey 5 ft'in katına (5 ft ızgarada left * 5).
@@ -2490,7 +2507,7 @@ function decide(state: BattleState, actor: Combatant, end: Command): Command {
       const better = reachable(state, actor)
         .filter((sp) => risk(state, actor, sp.to) < 50)
         // YZ-DUZELT (114, tekil kapanma): yalnız bir düşmana bitişik yerler (en ucuz 24'ü; uzaktaki parti listeye girer).
-        .filter((sp) => !closer || foesNow.some((f) => adjacentFt(distance(sp.to, f.pos as Offset), state)))
+        .filter((sp) => !closer || foesNow.some((f) => adjacentFt(gapFromSpot(state, actor, sp.to, f), state)))
         .sort((a, b) => a.cost - b.cost)
         .slice(0, 24)
         .filter((sp) => {
@@ -2514,7 +2531,7 @@ function decide(state: BattleState, actor: Combatant, end: Command): Command {
     const here = scoredCandidates(state, actor).scored[0]?.score ?? 0;
     const foes0 = foesOf(state, actor).filter((f) => f.pos);
     const spots = reachable(state, actor).filter((sp) => sp.kind === 'move' && risk(state, actor, sp.to) < 50
-      && foes0.some((f) => adjacentFt(distance(sp.to, f.pos as Offset), state))).sort((a, b) => a.cost - b.cost).slice(0, DS.yerAday);
+      && foes0.some((f) => adjacentFt(gapFromSpot(state, actor, sp.to, f), state))).sort((a, b) => a.cost - b.cost).slice(0, DS.yerAday);
     const better = spots.filter((sp) => {
       const there = at(state, actor, sp.to);
       return (scoredCandidates(there, there.combatants[actor.id] as Combatant).scored[0]?.score ?? 0) >= Math.max(here, 0) * DS.oran + 1;
@@ -2539,7 +2556,7 @@ function decide(state: BattleState, actor: Combatant, end: Command): Command {
       const seen = new Set<string>();
       const spots: Spot[] = [];
       for (const sp of reachable(state, actor).filter((x) => risk(state, actor, x.to) < 50).sort((a, b) => a.cost - b.cost).slice(0, 30)) {
-        const tgt = foesOf(state, actor).filter((f) => f.pos && adjacentFt(distance(sp.to, f.pos), state)).map((f) => f.id).sort().join(',');
+        const tgt = foesOf(state, actor).filter((f) => f.pos && adjacentFt(gapFromSpot(state, actor, sp.to, f), state)).map((f) => f.id).sort().join(',');
         if (!tgt || seen.has(tgt)) continue;
         seen.add(tgt);
         spots.push(sp);
@@ -2905,7 +2922,7 @@ function partyTent(state: BattleState, actor: Combatant): Command | null {
   const pos = actor.pos;
   const near = [...tents].sort((a, b) => distance(a.at, pos) - distance(b.at, pos));
   // Bitişikteki çadır tutuşturulur (çadır yangını kuralı; eylem): dövüşte bile değer, çadır ve yanındakiler yanar.
-  for (const t of near.filter((x) => adjacentFt(distance(x.at, pos), state))) {
+  for (const t of near.filter((x) => adjacentFt(govdeYzOn(state) ? gapAt(state, actor, pos, x.at) : distance(x.at, pos), state))) {
     const cmd: Command = { type: 'object_use', actorId: actor.id, objectId: t.id, action: 'ignite' };
     if (tryCmd(state, actor, cmd).ok) return cmd;
   }
@@ -3604,9 +3621,9 @@ function familiarCommand(state: BattleState, actor: Combatant, canAct: boolean, 
       if (tryCmd(state, actor, help).ok) return help;
     }
   }
-  if (owner?.pos && actor.pos && !adjacentFt(distance(owner.pos, actor.pos), state)) {
+  if (owner?.pos && actor.pos && !adjacentFt(gapYz(state, owner, actor), state)) {
     const spots = reachable(state, actor)
-      .filter((s) => owner.pos && distance(s.to, owner.pos) === adjacentHexes(state) && risk(state, actor, s.to) < 50)
+      .filter((s) => owner.pos && gapFromSpot(state, actor, s.to, owner) === adjacentHexes(state) && risk(state, actor, s.to) < 50)
       .sort((a, b) => risk(state, actor, a.to) - risk(state, actor, b.to) || a.cost - b.cost);
     const go = firstMove(state, actor, spots);
     if (go) return go;
@@ -4092,7 +4109,7 @@ function nearImzaMove(state: BattleState, actor: Combatant, canAct: boolean, now
   if (imzaBest(state, actor) >= here) return null;
   let best: { sp: Spot; v: number } | null = null;
   const spots = reachable(state, actor).filter((sp) => sp.kind === 'move' && risk(state, actor, sp.to) < 20
-    && !foes.some((f) => f.pos && adjacentFt(distance(f.pos, sp.to), state)) && foes.some((f) => f.pos && withinFt(distance(f.pos, sp.to), 30, state)))
+    && !foes.some((f) => f.pos && adjacentFt(gapFromSpot(state, actor, sp.to, f), state)) && foes.some((f) => f.pos && withinFt(gapFromSpot(state, actor, sp.to, f), 30, state)))
     .sort((a, b) => a.cost - b.cost).slice(0, 12);
   for (const sp of spots) {
     const there = at(state, actor, sp.to);
