@@ -11,7 +11,7 @@ import data from '../../data/imza.json';
 import { gap64 } from './adjacency';
 import { damageProfile as profileOf, fail, finish, isTargetable, type CommandResult } from './common';
 import { byLevel, imzaId, imzaOn, imzaPasifler, isImza, imzaLevel, imzaLevelOf, imzalarFrom, imzalarOf, imzaView } from './imzaCore';
-import { PAKET155_VERSION } from './paket155Surum';
+import { PAKET156_VERSION } from './paket156Surum';
 import { saveDice } from './effectDice';
 import { saveMode } from './durations';
 import { damageEffects } from './damage-effects';
@@ -126,8 +126,8 @@ export function withImza(state: BattleState): BattleState {
     if (!imzaOn(state, imzaOf(c))) { combatants[id] = { ...c, features: (c.features ?? []).filter((f) => !f.key.startsWith('imza:')) }; continue; }
     // Kuyruk K54: sürüm 25 öncesi savaşta yeni eylemler yok.
     const v = ruleVersion(state);
-    // PAKET-DUZELT-155 (155+): çoklu sınıfta ikinci imza alt sınıfının pasifleri de (kendi sınıf seviyesiyle).
-    const hepsi = v >= PAKET155_VERSION ? imzalarFrom(c) : undefined;
+    // PAKET-DUZELT-156 (156+): çoklu sınıfta ikinci imza alt sınıfının pasifleri de (kendi sınıf seviyesiyle).
+    const hepsi = v >= PAKET156_VERSION ? imzalarFrom(c) : undefined;
     if (hepsi) c = { ...c, imzalar: hepsi };
     const old = v < K54_VERSION;
     const feats0 = c.features ?? [];
@@ -247,7 +247,7 @@ const needsEffect = (spec: ImzaSpec, actor: Combatant): boolean => {
 export function imzaProblem(state: BattleState, actor0: Combatant, f: UsableFeature, targetId?: string, to?: Offset): string | null {
   const spec = IMZA_SPECS[f.key];
   if (!spec) return 'Bilinmeyen özellik.';
-  // PAKET-DUZELT-155: iki imza alt sınıfında eylem kendi alt sınıfının gözüyle (seviye belirteçleri).
+  // PAKET-DUZELT-156: iki imza alt sınıfında eylem kendi alt sınıfının gözüyle (seviye belirteçleri).
   const actor = imzaView(actor0, spec.sinif);
   if (!imzaOn(state, imzaOf(actor))) return `${f.name}: imza alt sınıf ev kuralı kapalı.`;
   if (isIncapacitated(actor.conditions)) return 'Incapacitated iken kullanılamaz.';

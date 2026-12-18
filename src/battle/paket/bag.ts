@@ -24,8 +24,8 @@ export interface PaketOzellik {
   ad: string;
   ilkeller: Ilkel[];
   /**
-   * PAKET-DUZELT-154: özelliğin alt sınıfı (çoklu sınıfta birleşen torbada `$lvl` bu alt sınıfın sınıf seviyesiyle; savaş başında
-   * `paket/paket154.ts` çözer). Eşya özelliğinde yok.
+   * PAKET-DUZELT-155: özelliğin alt sınıfı (çoklu sınıfta birleşen torbada `$lvl` bu alt sınıfın sınıf seviyesiyle; savaş başında
+   * `paket/paket155.ts` çözer). Eşya özelliğinde yok.
    */
   altSinif?: string;
   /**

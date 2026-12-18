@@ -178,11 +178,11 @@ export const ORTAK_ALANLAR: Record<string, AlanSpec> = {
   kaynak: { tip: 'kaynakRef', not: 'Harcanan kaynak: `{ "id": "<kaynak ilkeli id ya da sınıf kaynağı (rage, focus, channelDivinity…)>", "maliyet": 1 }`. Düğmede yalnızca ilk kaynaklı ilkel harcar (düğme başına bir kez).' },
   kosul: { tip: 'kosullar', not: 'Hepsi doğruysa çalışır: ofke, yarimCanAlti, zirhsiz, avantajli (isabet), dostBitisik (hedefe bitişik dost), konsantrasyon, buyuTurunda (bu tur büyü yaptın), seviyeliBuyuTurunda (bu tur slotlu büyü), hedefBuyuk (hedef senden büyük), bicim:<id>, isaretli:<id> (hedef bu işaretle işaretli), harita:<bölge> (savaş haritasının bölgesi); P9: flurryVurusu (bu tur Flurry of Blows kullanıldı), ilkTur (savaşın 1. turu); P11: zarYarisi (hedefe karşı `zarYarisi` kazanıldı); 110: yariCan (canın yarısı ya da altı), yarali, kalkansiz, hedefYariCan, hedefTamCan, kritik (isabet kritik), hedefOynamadi (savaşın 1. turunda hedef henüz oynamadı), hedefDurum:<A>/<B>, hedefTur:<a>/<b>, hedefBoyut:<boy> (en az); 122: kendiDurum:<A>/<B> (kendinde durumlardan biri), yutuldu (bir yaratığın midesindesin), hedefTutan (hedef seni tutuyor), hedefsiz bağlamda (pasif, düğme) dostBitisik = senin 5 ft içinde bilinci açık bir dost.' },
   turdaBir: B('Turda en çok bir kez (her savaşçının kendi turu sayılır).'),
-  /** PAKET-DUZELT-154 */
-  s154: { tip: 'nesne', not: 'Sürüm katmanı: 154+ savaşta savaş başında ilkelin üstüne yazılan alanlar (aynı ilkelin alanları; `tur` ve iç içe katman yok); 153 ve altında atılır (`paket/paket154.ts`).' },
   /** PAKET-DUZELT-155 */
-  s155: { tip: 'nesne', not: 'Sürüm katmanı: 155+ savaşta savaş başında ilkelin üstüne yazılan alanlar (aynı ilkelin alanları; `tur` ve iç içe katman yok); `"kapali": true` ilkeli 155+ savaştan çıkarır (yerine `surumMin` ilkeli gelir); 154 ve altında atılır (`paket/paket154.ts`).' },
-  surumMin: N('155: ilkel yalnız bu kural sürümü ve üstündeki savaşta var (altında savaş başında çıkar; `s155.kapali` ilkelin yeni hâli).'),
+  s155: { tip: 'nesne', not: 'Sürüm katmanı: 155+ savaşta savaş başında ilkelin üstüne yazılan alanlar (aynı ilkelin alanları; `tur` ve iç içe katman yok); 154 ve altında atılır (`paket/paket155.ts`).' },
+  /** PAKET-DUZELT-156 */
+  s156: { tip: 'nesne', not: 'Sürüm katmanı: 156+ savaşta savaş başında ilkelin üstüne yazılan alanlar (aynı ilkelin alanları; `tur` ve iç içe katman yok); `"kapali": true` ilkeli 156+ savaştan çıkarır (yerine `surumMin` ilkeli gelir); 155 ve altında atılır (`paket/paket155.ts`).' },
+  surumMin: N('156: ilkel yalnız bu kural sürümü ve üstündeki savaşta var (altında savaş başında çıkar; `s156.kapali` ilkelin yeni hâli).'),
   /** YAKINDA-SIFIR (136). */
   bagli: B('136: aynı özelliğin bu tetikteki kaynaklı ilkeli bu olayda çalıştıysa çalışır; kendisi kaynak harcamaz (bir yükle birden çok etki).'),
   tepkiyle: B('136 otomatik tetiklerde: tepki hakkı harcanır (yoksa çalışmaz; oyuncuya tepki sorusu). Aynı özelliğin `bagli` ilkelleri onunla çalışır.'),
@@ -256,7 +256,7 @@ export const ILKELLER: Record<string, IlkelSpec> = {
         /** P9 */ 'hizSifir', 'hareketEt', 'buyuIptal', 'hasarEkle', /** P10 */ 'avantajSifirla'], 'Tepkinin etkisi: AC, hasar azaltma, yarıya, direnç (yarıya), karşı vuruş, ıskalatma, başka hedefe saptırma, kritiği normal vuruşa çevirme, d20 testini başarı/başarısızlık sayma; P7: saldiriYap (saldırgana silah saldırısı, erişimdeyse), yansit (alınan hasarın `oran` katı saldırgana; kurtulma verilirse yarıya); P9: hizSifir (olaydaki düşmanın hızı turunun sonuna dek 0; kurtulma verilirse başarısızlıkta), hareketEt (yarı hızın kadar fırsat saldırısı tetiklemeden uzaklaş; banaIsabet), buyuIptal (büyü boşa gider; kurtulma verilirse başarısızlıkta; eylem harcanır, yuva harcanmaz), hasarEkle (olaydaki düşmana `miktar` hasar, tür `hasarTuru`); P10: avantajSifirla (hedefAlindi: bu saldırıda avantaj ve dezavantaj sıfırlanır, zar normal).', { zorunlu: true, varsayilan: undefined }),
       yon: E(['uzak', 'yakin'], 'P10 hareketEt: olaydaki yaratıktan uzaklaş ya da ona yaklaş (bitişiğe).'),
       geriTepme: F('P10 buyuIptal: büyü boşa gidince büyücüye bu hasar (tür `hasarTuru`).'),
-      hasarTuru: { tip: 'hasarTuru', varsayilan: 'force', not: 'P9 hasarEkle: hasar türü. 155 yansit: yazılıysa geri yansıyan hasarın türü (yoksa gelen hasarınki).' },
+      hasarTuru: { tip: 'hasarTuru', varsayilan: 'force', not: 'P9 hasarEkle: hasar türü. 156 yansit: yazılıysa geri yansıyan hasarın türü (yoksa gelen hasarınki).' },
       iptal: B('P9 dusmanBuyuAtiyor + saldiriYap: saldırı isabet ederse büyü boşa gider.'),
       calar: B('P11 buyuIptal: boşa giden büyü çalınır (süren etki `grantSpell`; slotsuz bir kez yapılır). Sürüm 42+.'),
       oran: { tip: 'sayi', varsayilan: 1, not: 'yansit: hasarın oranı (0,5 = yarısı; P7).' },
@@ -281,10 +281,10 @@ export const ILKELLER: Record<string, IlkelSpec> = {
     kismiTetik: [],
   },
   gecicCan: {
-    not: 'Geçici can.', tetikler: ['eylem', 'bonus', 'serbest', 'savasBasi', 'turBasi', 'oldurunce', 'isabet', 'hasarAlinca', ...OLAY_TETIKLERI, /** PAKET-DUZELT-155 */ 'buyuYuvasi'],
+    not: 'Geçici can.', tetikler: ['eylem', 'bonus', 'serbest', 'savasBasi', 'turBasi', 'oldurunce', 'isabet', 'hasarAlinca', ...OLAY_TETIKLERI, /** PAKET-DUZELT-156 */ 'buyuYuvasi'],
     hedefler: ['kendi', 'dost', 'dostVeyaKendi', 'dostlar', 'olaydaki'],
     alanlar: { miktar: F('Geçici can (`"1d8+$lvl"`).', { zorunlu: true }), menzilFt: MENZIL, yaricapFt: YARICAP,
-      /** PAKET-DUZELT-155 */ okul: { tip: 'metin', not: '155 (`buyuYuvasi`): yalnız bu okulun (Abjuration…) slotlu büyüsünde.' } },
+      /** PAKET-DUZELT-156 */ okul: { tip: 'metin', not: '156 (`buyuYuvasi`): yalnız bu okulun (Abjuration…) slotlu büyüsünde.' } },
     sistem: '`temp_hp` olayı (fazlası birikmez; yükseği kalır).',
     ornek: { tur: 'gecicCan', tetik: 'oldurunce', miktar: '$lvl' },
   },
@@ -372,7 +372,7 @@ export const ILKELLER: Record<string, IlkelSpec> = {
     ornek: { tur: 'ucus', id: 'suzul', tetik: 'bonus', hizCarpani: 1, sureDakika: 1, kullanim: { sayi: 1, yenilenme: 'uzun' }, azamiIrtifaFt: 5, yeredegmez: true },
   },
   isinlan: {
-    not: 'Kendini görülen boş altıgene ışınlar. 155 `hasarAlinca` (`tepkiyle`): varış, menzilde görülen ve düşmanlardan en uzak boş altıgen.', tetikler: ['bonus', 'eylem', 'serbest', /** PAKET-DUZELT-155 */ 'hasarAlinca'],
+    not: 'Kendini görülen boş altıgene ışınlar. 156 `hasarAlinca` (`tepkiyle`): varış, menzilde görülen ve düşmanlardan en uzak boş altıgen.', tetikler: ['bonus', 'eylem', 'serbest', /** PAKET-DUZELT-156 */ 'hasarAlinca'],
     alanlar: { mesafeFt: N('En çok uzaklık (ft).', { zorunlu: true }), gorus: B('Varış görülmeli.', true) },
     sistem: 'K53 tek ışınlanma girişi (`teleport.ts` `teleportEvent`, `motion.ts` `withArrival`).',
     ornek: { tur: 'isinlan', tetik: 'bonus', mesafeFt: 30, kaynak: { id: 'golge-adimi', maliyet: 1 } },
@@ -595,9 +595,9 @@ export const ILKELLER: Record<string, IlkelSpec> = {
   yuvaGeriKazan: {
     not: 'Bir büyü yuvası geri kazanılır (en çok `enCokSeviye`; büyücünün en yüksek uygun seviyesinde).', tetikler: ['bonus', 'eylem', 'oldurunce', 'turBasi', 'buyuYuvasi'],
     alanlar: { enCokSeviye: N('Yuva seviyesi sınırı.', { varsayilan: 3 }),
-      /** PAKET-DUZELT-154 */ okul: { tip: 'metin', not: '154 (`buyuYuvasi`): yalnız bu okulun (Divination…) slotlu büyüsünde.' },
-      dusukSeviye: B('154 (`buyuYuvasi`): geri gelen yuva harcanandan en az bir seviye düşük (1. seviye slotla hiç yok); `enCokSeviye` yine sınır.') },
-    sistem: '`slot_created` olayı (Flexible Casting yolu). Hangi yuvanın harcandığı bilinmez: uygun en yüksek seviye (kısmi değil, sınır veride). 154+ `buyuYuvasi` tetiğinde `okul` ve `dusukSeviye` harcanan slotun büyüsüne ve seviyesine bakar.',
+      /** PAKET-DUZELT-155 */ okul: { tip: 'metin', not: '155 (`buyuYuvasi`): yalnız bu okulun (Divination…) slotlu büyüsünde.' },
+      dusukSeviye: B('155 (`buyuYuvasi`): geri gelen yuva harcanandan en az bir seviye düşük (1. seviye slotla hiç yok); `enCokSeviye` yine sınır.') },
+    sistem: '`slot_created` olayı (Flexible Casting yolu). Hangi yuvanın harcandığı bilinmez: uygun en yüksek seviye (kısmi değil, sınır veride). 155+ `buyuYuvasi` tetiğinde `okul` ve `dusukSeviye` harcanan slotun büyüsüne ve seviyesine bakar.',
     ornek: { tur: 'yuvaGeriKazan', tetik: 'bonus', enCokSeviye: 2, kaynak: { id: 'kehanet', maliyet: 1 } },
   },
   meydanOkuma: {
@@ -705,7 +705,7 @@ export const ILKELLER: Record<string, IlkelSpec> = {
   },
   gucDeposu: {
     not: 'Olay oldukça güç biriktirirsin; silah isabetinde biriken güç × zar ek hasar olarak boşalır.', tetikler: ['pasif'],
-    alanlar: { olay: E(['buyuYuvasi', 'hasarAlinca', 'iskalandi', /** P12 */ 'karsiBuyu'], 'Sayaç ne zaman artar: slotlu büyü yaptın, hasar aldın, sana saldırı ıskaladı; P12 `karsiBuyu`: düşman büyüsünü Counterspell ile durdurdun ya da Dispel Magic ile kırdın (komut başına +1; `depo`suz sayaçta 155+).'),
+    alanlar: { olay: E(['buyuYuvasi', 'hasarAlinca', 'iskalandi', /** P12 */ 'karsiBuyu'], 'Sayaç ne zaman artar: slotlu büyü yaptın, hasar aldın, sana saldırı ıskaladı; P12 `karsiBuyu`: düşman büyüsünü Counterspell ile durdurdun ya da Dispel Magic ile kırdın (komut başına +1; `depo`suz sayaçta 156+).'),
       zar: F('Güç başına ek hasar (`harca: isabet`te gerekli).'), enCok: N('Sayaç üst sınırı (P12 `depo` verilirse kaynağın üst sınırı geçerli).'), hasarTuru: { tip: 'hasarTuru', not: 'Ek hasar türü (yoksa silahınki; `buyuHasari`nda varsayılan force).' },
       /** P12 */ depo: { tip: 'kaynakRef', not: 'P12: sayaç bir kaynakta (`kaynak` ilkeli, `yenilenme: "depo"`, `sayi` üst sınır ör. "$int"): savaşlar arası taşınır, dinlenmeyle döner.' },
       harca: E(['isabet', 'buyuHasari'], 'Nasıl boşalır: isabet = silah isabetinde sayaç × zar (P11); P12 buyuHasari = büyün bir yaratığa/nesneye hasar verince turda bir kez 1 güç harcayıp `harcaHasar` ek hasar (çok hedefli/çok oklu büyüde tek hedefe bir kez; seçim).'),
@@ -1064,17 +1064,17 @@ export function ilkelErrors(list: unknown, path: string, ctx: { kaynaklar: Set<s
     if (!spec) { out.push({ path: `${p}.tur`, kod: 'ilkelTur', alan: String(raw.tur) }); return; }
     const alanlar = (obj: Record<string, unknown>, at: string, katman: boolean) => { for (const [k, v] of Object.entries(obj)) {
       if (k === 'tur' && !katman) continue;
-      // PAKET-DUZELT-154: sürüm katmanı aynı ilkelin alanlarıyla doğrulanır (iç içe katman ve `tur` yok).
-      if (k === 's154' && !katman) { if (isObj(v)) alanlar(v, `${at}.s154`, true); else out.push({ path: `${at}.${k}`, kod: 'ilkelDeger', alan: k }); continue; }
-      // PAKET-DUZELT-155: aynı biçimde; katmanda yalnız `kapali: true` ek alanı.
-      if (k === 's155' && !katman) {
+      // PAKET-DUZELT-155: sürüm katmanı aynı ilkelin alanlarıyla doğrulanır (iç içe katman ve `tur` yok).
+      if (k === 's155' && !katman) { if (isObj(v)) alanlar(v, `${at}.s155`, true); else out.push({ path: `${at}.${k}`, kod: 'ilkelDeger', alan: k }); continue; }
+      // PAKET-DUZELT-156: aynı biçimde; katmanda yalnız `kapali: true` ek alanı.
+      if (k === 's156' && !katman) {
         if (!isObj(v) || (v.kapali !== undefined && v.kapali !== true)) { out.push({ path: `${at}.${k}`, kod: 'ilkelDeger', alan: k }); continue; }
         const { kapali: _k, ...rest } = v;
-        alanlar(rest, `${at}.s155`, true);
+        alanlar(rest, `${at}.s156`, true);
         continue;
       }
-      if (katman && (k === 's155' || k === 'surumMin')) { out.push({ path: `${at}.${k}`, kod: 'ilkelAlan', alan: k }); continue; }
-      const a = k === 'tur' || k === 's154' ? undefined : spec.alanlar[k] ?? ORTAK_ALANLAR[k];
+      if (katman && (k === 's156' || k === 'surumMin')) { out.push({ path: `${at}.${k}`, kod: 'ilkelAlan', alan: k }); continue; }
+      const a = k === 'tur' || k === 's155' ? undefined : spec.alanlar[k] ?? ORTAK_ALANLAR[k];
       if (!a || (k === 'hedef' && !spec.hedefler)) { out.push({ path: `${at}.${k}`, kod: 'ilkelAlan', alan: k }); continue; }
       if (k === 'tetik') { if (!spec.tetikler.includes(v as Tetik)) out.push({ path: `${at}.${k}`, kod: 'ilkelDeger', alan: k }); continue; }
       if (k === 'hedef') { if (!spec.hedefler?.includes(v as Hedef)) out.push({ path: `${at}.${k}`, kod: 'ilkelDeger', alan: k }); continue; }

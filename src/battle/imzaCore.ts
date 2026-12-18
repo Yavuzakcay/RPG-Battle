@@ -38,8 +38,8 @@ export function byLevel<T>(table: Record<string, T> | undefined, level: number):
 export const imzaLevel = (c: Pick<Combatant, 'level' | 'classLevels' | 'imza'>): number => levelIn(c, c.imza);
 
 /**
- * PAKET-DUZELT-155 (155+): çoklu sınıfta birden çok imza alt sınıfı. Savaş başında (`imza.ts` `withImza`) `classLevels`'ta
- * 3+ seviyeli bütün imza alt sınıfları `imzalar`'a yazılır (iki ve üstüyse); 154 ve altında alan yok, yalnız `imza` (ilki).
+ * PAKET-DUZELT-156 (156+): çoklu sınıfta birden çok imza alt sınıfı. Savaş başında (`imza.ts` `withImza`) `classLevels`'ta
+ * 3+ seviyeli bütün imza alt sınıfları `imzalar`'a yazılır (iki ve üstüyse); 155 ve altında alan yok, yalnız `imza` (ilki).
  */
 export const imzalarOf = (c: Pick<Combatant, 'imza' | 'imzalar'>): string[] => c.imzalar ?? (c.imza ? [c.imza] : []);
 export const hasImza = (c: Pick<Combatant, 'imza' | 'imzalar'> | undefined, id: string): boolean => !!c && (c.imza === id || !!c.imzalar?.includes(id));
@@ -56,7 +56,7 @@ export function pasifSeviye(c: Combatant, ozellik: string): number {
   const p = PASIF.find((x) => x.ozellik === ozellik && c.imzalar!.includes(x.sinif));
   return p ? levelIn(c, p.sinif) : imzaLevel(c);
 }
-/** 155+ savaş başı: savaşçının bütün imza alt sınıfları (iki ve üstüyse; yoksa `undefined`). */
+/** 156+ savaş başı: savaşçının bütün imza alt sınıfları (iki ve üstüyse; yoksa `undefined`). */
 export function imzalarFrom(c: Pick<Combatant, 'imza' | 'classLevels'>): string[] | undefined {
   if (!c.imza || !c.classLevels) return undefined;
   const all = [c.imza, ...Object.entries(c.classLevels).filter(([k, l]) => k !== c.imza && isImza(k) && l >= 3).map(([k]) => imzaId(k) as string)];

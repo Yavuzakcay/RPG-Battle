@@ -1,6 +1,6 @@
 /**
  * Paket ışınlanmasının kendiliğinden varış yeri (yaprak modül): BOSS-ESYA-KANCA (113) Gölge Kayması'nın tepki ardı
- * ışınlanması (`p113.ts`) ve PAKET-DUZELT-155 `isinlan` `hasarAlinca` tetiği (`index.ts`) aynı seçimi kullanır.
+ * ışınlanması (`p113.ts`) ve PAKET-DUZELT-156 `isinlan` `hasarAlinca` tetiği (`index.ts`) aynı seçimi kullanır.
  */
 import type { BattleState, Combatant } from '../types';
 import { teleportProblem } from '../teleport';

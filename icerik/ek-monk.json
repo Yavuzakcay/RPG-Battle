@@ -1004,7 +1004,7 @@
               "tur": "isinlan",
               "tetik": "bonus",
               "mesafeFt": 60,
-              "s155": {
+              "s156": {
                 "kosul": ["kendiLos"]
               }
             }
@@ -1027,7 +1027,7 @@
               "tur": "gorunmezlik",
               "tetik": "eylem",
               "sure": 10,
-              "s155": {
+              "s156": {
                 "kosul": ["kendiLos"]
               }
             }

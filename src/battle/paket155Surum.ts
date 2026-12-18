@@ -1,9 +1,9 @@
 /**
- * Görev PAKET-DUZELT-155 (kural sürümü 155; DECISIONS.md PAKET-DUZELT-155): `harita/belgeler/PAKET-HATA-TARAMA.md` raporundaki
- * paket ve imza alt sınıfı bulgularının düzeltmesi. İlkellerin sürüm katmanı `s155` (savaş başında 155+ savaşta ilkelin
- * üstüne yazılır ya da `kapali` ile ilkeli düşürür, 154 ve altında atılır) ve `surumMin` (yalnız o sürüm ve üstünde var olan
- * ilkel; `paket/paket154.ts`). Bedava ışınlanmalar hasar alınca tepkiyle, ikinci imza alt sınıfının pasifleri, Cleric+Paladin
- * Channel Divinity havuzları, metni koşul söyleyen özelliklerin koşulu. Tek sabit.
+ * Görev PAKET-DUZELT-155 (kural sürümü 155; DECISIONS.md PAKET-DUZELT-155): Wizard–Paradoks çoklu sınıf raporundaki dört paket
+ * hatasının düzeltmesi. İlkellerin sürüm katmanı `s155` (savaş başında 155+ savaşta ilkelin üstüne yazılır, 154 ve altında
+ * atılır; `paket/paket155.ts`), Kehanet "Uzman Kahin" yalnız Divination ve turda bir (`yuvaGeriKazan.okul`/`dusukSeviye`),
+ * Paradoks "Zaman Durgunluğu" ek turda yeniden kullanılamaz (`zamanDurdur`), Kader Mührü uzun dinlenme kaynağı, çoklu sınıfta
+ * `$lvl` her özelliğin kendi sınıfının seviyesi. Tek sabit.
  */
 import type { BattleState } from './types';
 

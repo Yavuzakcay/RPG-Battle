@@ -361,7 +361,7 @@
        "mesafeFt": 10,
        "boyutSiniri": "L",
        "turdaBir": true,
-       "s155": {
+       "s156": {
         "tetik": "hasarVerince",
         "olayTurleri": ["lightning"],
         "hedef": "olaydaki"
@@ -629,7 +629,7 @@
         "sayi": 1,
         "yenilenme": "uzun"
        },
-       "s155": {
+       "s156": {
         "kosul": ["kendiLos"]
        }
       }

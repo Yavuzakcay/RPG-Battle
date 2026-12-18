@@ -19,7 +19,7 @@ import { registerCommandEnd } from '../turnHooks';
 import { canPay, flatNum, formul, val } from './core';
 import { p11On, payEvents, prims } from './p11';
 import { p12On } from './p12surum';
-import { paket155On } from '../paket155Surum';
+import { paket156On } from '../paket156Surum';
 import { counterOrDispel } from './karsiBuyu';
 import { rollExploding } from '../../rules/dice';
 
@@ -61,8 +61,8 @@ const DEPO = (id: string) => `pk-depo:${id}`;
 /** Komut sonu: `gucDeposu.olay` her gerçekleşmede sayaç +1 (en çok `enCok`). */
 registerCommandEnd((before, next, events, cmd) => {
   if (!p11On(next)) return [];
-  // PAKET-DUZELT-155 (155+): depsuz sayaçta `karsiBuyu` olayı (önceden ıskalanma sayılıyordu).
-  const v155 = paket155On(next);
+  // PAKET-DUZELT-156 (156+): depsuz sayaçta `karsiBuyu` olayı (önceden ıskalanma sayılıyordu).
+  const v156 = paket156On(next);
   const castBy = cmd.type === 'cast_spell' ? cmd.actorId : undefined;
   const spellName = cmd.type === 'cast_spell' ? cmd.spellName : undefined;
   const out: BattleEvent[] = [];
@@ -73,7 +73,7 @@ registerCommandEnd((before, next, events, cmd) => {
       const olay = val<string>(r.p, 'olay');
       const n = olay === 'buyuYuvasi' ? events.filter((e) => e.type === 'slot_spent' && e.actorId === c.id).length
         : olay === 'hasarAlinca' ? ((before.combatants[c.id]?.hp ?? 0) > c.hp ? 1 : 0)
-          : v155 && olay === 'karsiBuyu' ? (counterOrDispel(before, events, c, castBy, spellName) ? 1 : 0)
+          : v156 && olay === 'karsiBuyu' ? (counterOrDispel(before, events, c, castBy, spellName) ? 1 : 0)
             : events.filter((e) => e.type === 'attack_resolved' && e.targetId === c.id && !e.hit).length;
       if (!n) continue;
       const have = c.effects?.find((e) => e.id === DEPO(c.id))?.pkCharge ?? 0;

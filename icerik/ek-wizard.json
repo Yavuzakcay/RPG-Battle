@@ -140,7 +140,7 @@
               "tur": "gecicCan",
               "tetik": "savasBasi",
               "miktar": "$lvl+$lvl+$int",
-              "s155": {
+              "s156": {
                 "tetik": "buyuYuvasi",
                 "okul": "Abjuration"
               }
@@ -248,7 +248,7 @@
                 "dost",
                 "dusman"
               ],
-              "s154": {
+              "s155": {
                 "kaynak": {
                   "id": "kader-muhru",
                   "maliyet": 1
@@ -274,7 +274,7 @@
               "tur": "yuvaGeriKazan",
               "tetik": "buyuYuvasi",
               "enCokSeviye": 5,
-              "s154": {
+              "s155": {
                 "okul": "Divination",
                 "dusukSeviye": true,
                 "turdaBir": true
@@ -324,7 +324,7 @@
                 "dost",
                 "dusman"
               ],
-              "s154": {
+              "s155": {
                 "kaynak": {
                   "id": "kader-muhru",
                   "maliyet": 1
@@ -1074,7 +1074,7 @@
               "olay": "buyuYuvasi",
               "zar": "1d6",
               "enCok": 3,
-              "s155": {
+              "s156": {
                 "olay": "karsiBuyu"
               }
             }
@@ -1387,7 +1387,7 @@
               "tur": "isinlan",
               "tetik": "serbest",
               "mesafeFt": 30,
-              "s155": {
+              "s156": {
                 "tetik": "hasarAlinca",
                 "tepkiyle": true
               }

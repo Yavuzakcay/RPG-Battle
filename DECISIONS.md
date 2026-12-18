@@ -2,76 +2,37 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
-## PAKET-DUZELT-155: paket ve imza alt sınıfı tarama bulguları (2026-12-18; kural sürümü 155, kayıt sürümü aynı)
+## PAKET-DUZELT-155: Wizard–Paradoks çoklu sınıf hataları (2026-12-17, birleştirmede 2026-12-18; kural sürümü 155, kayıt sürümü aynı)
 
-- **Kaynak:** `harita/belgeler/PAKET-HATA-TARAMA.md` (yalnız rapor); kullanıcı kararıyla dört iş, her biri ayrı commit. Hepsi kural
-  sürümü 155'te (`src/battle/paket155Surum.ts` `PAKET155_VERSION`); 154 ve altı savaş/kayıt/replay eski davranışla. Yeni mekanik yok:
-  yalnız veri ve yorumlayıcının metne uyması. ⚠ Numara: 154 iki görevde (SILAH-AILELERI 3a `birlesik`'te, PAKET-DUZELT-154 açık
-  PR #122); bu görev #122'nin üstünde, 155. #122 başka numaraya taşınırsa bu görev de onunla kayar.
-- **Sürüm katmanı `s155` ve `surumMin`:** `s154` gibi savaş başında (`paket/paket154.ts` `ilkel155`, `bag154`) 155+ savaşta ilkelin
-  üstüne yazılır, 154 ve altında atılır; ek olarak `s155.kapali: true` ilkeli 155+ savaştan çıkarır, `surumMin: N` ilkel yalnız N ve
-  üstünde var (ilkelin `tur`'u değişecekse: eski ilkel `kapali`, yeni ilkel `surumMin`). Şema (`ilkelSema.ts`) ikisini doğrular.
-- **(1) Kalıp 4, bedava ışınlanmalar:** 154 ve altında dört özellik eylemsiz `serbest` düğmeydi, her tur sınırsız. 155+:
-  - Sürü Formu (Kovancı 15): eski ilkel kapalı, yerine BOSS-ESYA-KANCA'nın (113) yolu `tepki` `hasarAlinca` `yariya` `sonraIsinlanFt: 30`:
-    hasar alınca tepkiyle o hasar yarıya ("Direnç") ve düşmanlardan en uzak görülen boş altıgene ışınlanma.
-  - Pus Firarı (Ruhsar 6), Alev Kanatlı Kaçış (Anka 10): `isinlan` `tetik: hasarAlinca` + `tepkiyle` (136 otomatik tepki yolu); varış
-    aynı seçim (`paket/kacis.ts` `escapeHex`, p113'ten taşındı; `isinlan` kendiliğinden tetikte hedefsizse onu kullanır). Pus Firarı'nın
-    Görünmez'i aynı tepkiye bağlı (`bagli`; eski eylem düğmesi kalktı). ⚠ Alev Kanatlı Kaçış'ın "geride 2d8 ateş patlaması" metinde
-    yarıçap ve kurtulma vermiyor: eklenmedi (154'te de yoktu). "Sis içinde" süs.
-  - Işınlanan Saldırı (Seyyah 11): metinde tepki ve hasar yok ("vuruşlardan önce"); düğme kaldı, turda bir (`turdaBir`). ⚠ "2 farklı
-    hedefe vurursa 3. vuruş" yeni mekanik gerektirir, eklenmedi.
-- **(2) İki imza alt sınıfı (çoklu sınıf):** 154 ve altında savaşçıya yalnız ilk imza alt sınıfı yazılıyor, ikincinin eylem düğmeleri
-  geliyor ama pasifleri yüklenmiyor ve seviye formülleri ilkinin sınıf seviyesini okuyordu. 155+ savaş başında (`imza.ts` `withImza`)
-  `classLevels`'taki 3+ seviyeli bütün imza alt sınıfları `Combatant.imzalar`'a (iki ve üstüyse; ilki yine `imza`); `imzaPasifler`
-  hepsinin pasiflerini kendi sınıf seviyesiyle döner; eylem ve pasif auraları kendi alt sınıfının gözüyle (`imzaView`); modül kapıları
-  `hasImza`, seviye `imzaLevelOf`/`pasifSeviye` (`imza54`, `imza122`, `imzaK54c`, `imzaBirlik`, `imzaInfazci`, `imzaHarita`, `ai.ts`).
-  Tek imzalı savaşçıda alan yok, her şey aynı.
-- **(3) Cleric + Paladin Channel Divinity:** çoklu sınıfta kaynak `channelDivinity@cleric` / `@paladin` (MC4 K6) iken paket ilkelleri
-  `channelDivinity` arıyor, 9 özellik hiç ödenemiyordu. 155+ savaş başında (`paket154.ts` `bagPools155`) ilkelin kaynak başvurusu
-  (`kaynak`, `yenile`, `ekKaynak`, `yedek`) savaşçıda yoksa özelliğin alt sınıfının sınıfının havuzuna çevrilir. ⚠ Eşya özelliği (alt
-  sınıfsız) çevrilmez.
-- **(4) Kalıp 2, metni koşul söyleyen özellikler (13 özellik, `s155`):** loş/karanlıkta (`kendiLos`): Karanlık Disiplini Karanlıkta
-  Sıçrama ve Gölge Kefen, Lanetli Gölgeden Gölgeye, Yakamoz Karanlık Yürüyüşü (⚠ varışın karanlık olması denetlenmez); Harp Koleji
-  Kombinasyon büyü yapılan turda (`buyuTurunda`); Element Vahşi Darbe biçimdeyken (`kendiSekilli`); Fetih Korku Aurası yalnız
-  Frightened düşmanlara (aura `hedefDurum`; ⚠ korkunun kaynağı ve "hız 0" denetlenmez); Psişik Kirpi Zihin Kesisi yalnız silah
-  isabetinde (`saldiriTuru`; ⚠ "bıçak" ayrımı yok); Fırtına Gök Savuruşu yalnız şimşek hasarında, Alevbaz Termal İntikal yalnız ateş
-  hasarında ve vurulanın altıgeninde (`hasarVerince` + `olayTurleri`; hedef başına olay); Sığınak Sihir Zırhı savaş başında değil
-  Abjuration slotlu büyüsüyle (`gecicCan` için `buyuYuvasi` + `okul` şemaya açıldı); Harp Öğretisi Kudret Birikimi karşı büyüyle
-  (`olay: karsiBuyu`; `depo`suz sayaç 154'te bunu ıskalanma sayıyordu, 155+ `paket/karsiBuyu.ts` `counterOrDispel`; ⚠ "Seviye/2
-  hasar" harcama biçimi aynı); Kefaret Sulh Habercisi Radiant yansıtır (`yansit` yazılı `hasarTuru`'nu 155+ okur).
-  Dokunulmayan 28 satır (belirsiz ya da yeni mekanik gerektiren) PR açıklamasında listeli.
-- **Testler:** `src/battle/paket155.test.ts` (dört iş, 154 ↔ 155, replay). `paket154.test.ts` Sığınak geçici can ölçümleri 154'e
-  sabitlendi. Denge ölçümü yok (kullanıcı kararı). `src/battle/paket/pilot.test.ts` `birlesik`'te de kırmızı (`bumerang`), ilgisiz.
-
-## PAKET-DUZELT-154: Wizard–Paradoks çoklu sınıf hataları (2026-12-17; kural sürümü 154, kayıt sürümü aynı)
-
+- **Sürüm numarası:** dalda 154 idi; SILAH-AILELERI 3a (#119) 154'ü önce aldığı için birleştirmede 155'e taşındı (sabit, ilkel
+  katmanı `s155`, veri, testler). 154 burada "eski davranış" demektir (SILAH-AILELERI dahil, bu düzeltmeler hariç).
 - **Kaynak:** Paradoks (Warlock) + Wizard çoklu sınıf incelemesi (yalnız rapor, ölçüm yok); kullanıcı kararıyla dört hata düzeltildi.
-  Hepsi kural sürümü 154'te (`src/battle/paket154Surum.ts` `PAKET154_VERSION`); 153 ve altı savaş/kayıt/replay eski davranışla.
-- **Sürüm katmanı `s154`:** paket ilkelinde isteğe bağlı `s154` nesnesi (aynı ilkelin alanları; `tur` ve iç içe katman yok, şema
-  doğrular). Savaş başında (`create.ts` `startBattle`, `paket/paket154.ts` `paket154`) 154+ savaşta ilkelin üstüne yazılır, altında
+  Hepsi kural sürümü 155'te (`src/battle/paket155Surum.ts` `PAKET155_VERSION`); 154 ve altı savaş/kayıt/replay eski davranışla.
+- **Sürüm katmanı `s155`:** paket ilkelinde isteğe bağlı `s155` nesnesi (aynı ilkelin alanları; `tur` ve iç içe katman yok, şema
+  doğrular). Savaş başında (`create.ts` `startBattle`, `paket/paket155.ts` `paket155`) 155+ savaşta ilkelin üstüne yazılır, altında
   atılır. Torba savaşçıda kopya olduğundan eski kayıtların replay'i değişmez; eski sürümle kurulan yeni savaş da eski davranışı görür.
-- **(1) Kehanet Öğretisi "Uzman Kahin":** 153 ve altında `buyuYuvasi` tetiği okula bakmadan her slotlu büyüde (Pact slotu dahil) ve
+- **(1) Kehanet Öğretisi "Uzman Kahin":** 154 ve altında `buyuYuvasi` tetiği okula bakmadan her slotlu büyüde (Pact slotu dahil) ve
   sınırsız, en yüksek uygun seviyede (dizi hep 9 elemanlı olduğundan fiilen hep 5.) yuva veriyordu: sınırsız 5. seviye yuva döngüsü.
-  154+: yalnız Divination büyüsünde (`yuvaGeriKazan.okul`), turda bir kez (`turdaBir`) ve harcanandan en az bir seviye düşük
+  155+: yalnız Divination büyüsünde (`yuvaGeriKazan.okul`), turda bir kez (`turdaBir`) ve harcanandan en az bir seviye düşük
   (`dusukSeviye`; 1. seviye slotla yuva yok ve turda bir hakkı yanmaz), en çok 5. seviye (SRD Expert Divination). ⚠ "Harcanmış bir
   yuva" denetimi yok: düşük seviyedeki yuva dolu olsa da eklenir (önceki yol gibi `slot_created`). Kart metni "Turda bir kez".
 - **(2) Paradoks "Zaman Durgunluğu" (`zamanDurdur`):** `time_stop` kalan ek turu yeniden yazdığı için ek turdaki eylemle yeniden
-  kullanılıp sonsuz zincirleniyordu (her ek turda bonus eylem ve hareket). 154+: zaman durmuşken (`state.timeStop` sahibi ya da ek
+  kullanılıp sonsuz zincirleniyordu (her ek turda bonus eylem ve hareket). 155+: zaman durmuşken (`state.timeStop` sahibi ya da ek
   turdayken `timeStopTurn`) ilkel reddedilir; sonraki gerçek turunda yeniden kullanılır. Yalnız paket ilkeli; SRD Time Stop büyüsü aynı.
 - **(3) Kehanet Öğretisi "Kader Mührü":** metin "uzun dinlenmede" derken kaynak tanımlı değildi; saklı zarlar her savaş başında dolu
   geliyordu. Yeni kaynak `kader-muhru` (uzun dinlenme; Wizard 1–13'te 2, 14'te 3 kullanım; sınıf kaynakları tablosunda
-  `pk-kehanet-ogretisi-kader-muhru`, savaş sonu karaktere yazılır). 154+: Kader Mührü ve Ulu Önsezi `zarMuhru` ilkelleri bu kaynağı
-  harcar (`s154.kaynak`); savaş başında kalan kullanım kadar zar saklanır (iki ilkel ortak bütçe), harcanan zar kaynağı düşürür.
-  Aynı düzeltmede 154+ saklı zar kimlikleri savaşçı başına sıralı: 153'te Ulu Önsezi'nin zarı Kader Mührü'nün ilk zarının kimliğini
-  (`pk-muhur:<id>:1`) ezdiğinden 14. seviyede 3 değil 2 zar vardı. Kaynak tanımı sürümsüz (153'te görünür ama harcanmaz).
+  `pk-kehanet-ogretisi-kader-muhru`, savaş sonu karaktere yazılır). 155+: Kader Mührü ve Ulu Önsezi `zarMuhru` ilkelleri bu kaynağı
+  harcar (`s155.kaynak`); savaş başında kalan kullanım kadar zar saklanır (iki ilkel ortak bütçe), harcanan zar kaynağı düşürür.
+  Aynı düzeltmede 155+ saklı zar kimlikleri savaşçı başına sıralı: 154'te Ulu Önsezi'nin zarı Kader Mührü'nün ilk zarının kimliğini
+  (`pk-muhur:<id>:1`) ezdiğinden 14. seviyede 3 değil 2 zar vardı. Kaynak tanımı sürümsüz (154'te görünür ama harcanmaz).
 - **(4) Çoklu sınıfta `$lvl`:** torbalar birleşirken (`bag.ts` `mergeBags`) alt sınıf kimliği ilk sınıfınki kaldığından `paketLevel`
   bütün paket özelliklerinde ilk sınıfın seviyesini okuyordu (Warlock 14 / Wizard 6'da Sığınak'ın 2×$lvl+INT'i 2×14+INT). Özellik
-  artık alt sınıfını taşır (`PaketOzellik.altSinif`, sürümsüz veri). 154+: savaş başında (`paket154.ts` `bagLevels154`) ilk alt
+  artık alt sınıfını taşır (`PaketOzellik.altSinif`, sürümsüz veri). 155+: savaş başında (`paket155.ts` `bagLevels155`) ilk alt
   sınıftan başka alt sınıfın ilkelleri kendi sınıf seviyesiyle (`classLevels`) çözülür: `$lvl`/`$lvl2`/`$lvlYari`, seviye tabloları,
-  uçuş eşiği (`ucusAt`), çağrının seviyesi (`seviye154`) ve çağırdığı paket yaratığının formülleri. Tek sınıflı savaşçıda ve ilk alt
+  uçuş eşiği (`ucusAt`), çağrının seviyesi (`seviye155`) ve çağırdığı paket yaratığının formülleri. Tek sınıflı savaşçıda ve ilk alt
   sınıfta hiçbir şey değişmez. ⚠ Kapsam dışı kalan: eşya özelliklerinin `$lvl`'i çoklu sınıfta ilk alt sınıfın seviyesi (eskisi gibi),
   ikinci alt sınıfın paket yaratığının canavar kimliği ilk alt sınıfın önekiyle (`paketMonsterId`; yalnız kimlik).
-- **Testler:** `src/battle/paket154.test.ts` (dört düzeltme, 153 ↔ 154, replay). Denge ölçümü yok (kullanıcı kararı). Hızlı regresyon
+- **Testler:** `src/battle/paket155.test.ts` (dört düzeltme, 154 ↔ 155, replay). Denge ölçümü yok (kullanıcı kararı). Hızlı regresyon
   `mc3Regresyon`, `kanca122Regresyon` yeşil. `src/battle/paket/pilot.test.ts` ("her ilkel en az bir kez kullanılmış") `birlesik`'te
   de kırmızı (pilot fikstüründe `bumerang` yok); bu görevle ilgisiz, dokunulmadı.
 

@@ -850,7 +850,7 @@
               "etki": "hasar",
               "zar": "$cha",
               "hasarTuru": "psychic",
-              "s155": {
+              "s156": {
                 "hedefDurum": "Frightened"
               }
             }
@@ -944,7 +944,7 @@
               "olay": "dostaVuruldu",
               "etki": "yansit",
               "oran": 1,
-              "s155": {
+              "s156": {
                 "hasarTuru": "radiant"
               }
             }

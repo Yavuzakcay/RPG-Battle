@@ -497,7 +497,7 @@
               "tur": "isinlan",
               "tetik": "serbest",
               "mesafeFt": 60,
-              "s155": {
+              "s156": {
                 "tetik": "hasarAlinca",
                 "tepkiyle": true
               }
@@ -507,7 +507,7 @@
               "tetik": "eylem",
               "sure": 1,
               "saldirincaBiter": true,
-              "s155": {
+              "s156": {
                 "tetik": "hasarAlinca",
                 "bagli": true
               }

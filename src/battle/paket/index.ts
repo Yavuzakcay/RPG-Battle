@@ -67,8 +67,8 @@ import { mountRuleOf } from '../riderCore';
 import { lateSummonEvents } from '../monsterSetup';
 import { olayTaramasi, olayTuruOf, olayUygun, type Olay136 } from './p136';
 import { yakindaOn } from '../yakindaSurum';
-import { paket154On } from '../paket154Surum';
 import { paket155On } from '../paket155Surum';
+import { paket156On } from '../paket156Surum';
 import { escapeHex } from './kacis';
 import { temizlikOn } from '../temizlikSurum';
 
@@ -92,7 +92,7 @@ interface Ctx {
   olay?: Olay136;
   /** Tur 5: isabetin saldırı zarı doğal 20 (`aniOlum.dogal20`). */
   nat20?: boolean;
-  /** PAKET-DUZELT-154 (`buyuYuvasi`): harcanan slotun seviyesi (`yuvaGeriKazan.dusukSeviye`). */
+  /** PAKET-DUZELT-155 (`buyuYuvasi`): harcanan slotun seviyesi (`yuvaGeriKazan.dusukSeviye`). */
   slotLevel?: number;
 }
 
@@ -478,8 +478,8 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
     }
     case 'isinlan': {
       if (!state.map || !a.pos) return 'Işınlanma yalnızca haritalı savaşta.';
-      // PAKET-DUZELT-155 (155+): kendiliğinden tetikte (`hasarAlinca` tepkisi) varış, menzilde görülen ve düşmanlardan en uzak boş altıgen.
-      const to = c.to ?? (!c.manual && paket155On(state) ? escapeHex(state, a, ft(p, 'mesafeFt', a)) ?? undefined : undefined);
+      // PAKET-DUZELT-156 (156+): kendiliğinden tetikte (`hasarAlinca` tepkisi) varış, menzilde görülen ve düşmanlardan en uzak boş altıgen.
+      const to = c.to ?? (!c.manual && paket156On(state) ? escapeHex(state, a, ft(p, 'mesafeFt', a)) ?? undefined : undefined);
       if (!to) return 'Varış altıgenini seç.';
       const why = teleportProblem(state, a, to, { rangeFt: ft(p, 'mesafeFt', a), sight: val<boolean>(p, 'gorus') });
       if (why) return why;
@@ -638,8 +638,8 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
     // P9 (sürüm 38+): zaman durdurma (Time Stop yolu).
     case 'zamanDurdur': {
       if (!p9On(state)) return [];
-      // PAKET-DUZELT-154 (154+): zincirlenemez: zaman zaten durmuşken (ek turlarda ya da aynı turda yeniden) kullanılamaz.
-      if (paket154On(state) && (state.timeStop?.actorId === a.id || (state.timeStopTurn ?? 0) > 0)) return 'Zaman zaten durdu: ek turda yeniden kullanılamaz.';
+      // PAKET-DUZELT-155 (155+): zincirlenemez: zaman zaten durmuşken (ek turlarda ya da aynı turda yeniden) kullanılamaz.
+      if (paket155On(state) && (state.timeStop?.actorId === a.id || (state.timeStopTurn ?? 0) > 0)) return 'Zaman zaten durdu: ek turda yeniden kullanılamaz.';
       const n = Math.max(1, Math.min(6, amount(p.sayi, a, rng)));
       return [{ type: 'time_stop', actorId: a.id, turns: n }];
     }
@@ -657,8 +657,8 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
     }
     // P7: büyü yuvası geri kazanma (sınır içindeki en yüksek seviye).
     case 'yuvaGeriKazan': {
-      // PAKET-DUZELT-154 (154+): `dusukSeviye`: harcanandan en az bir seviye düşük (SRD Expert Divination).
-      const low = paket154On(state) && p.dusukSeviye === true && c.slotLevel !== undefined ? c.slotLevel - 1 : Infinity;
+      // PAKET-DUZELT-155 (155+): `dusukSeviye`: harcanandan en az bir seviye düşük (SRD Expert Divination).
+      const low = paket155On(state) && p.dusukSeviye === true && c.slotLevel !== undefined ? c.slotLevel - 1 : Infinity;
       const cap = Math.min(flatNum(val(p, 'enCokSeviye'), a), a.spellSlots.length, low);
       if (cap < 1) return 'Büyü yuvası yok.';
       return [{ type: 'slot_created', actorId: a.id, level: cap }];
@@ -841,7 +841,7 @@ function summonEvents(state: BattleState, c: Ctx): BattleEvent[] | string {
     const { reactions: _r, reactionUses: _u, ...base } = combatantFromMonster(monster, { id, name: `${monster.name} (${a.name})`, height: a.height, kuralSurumu: state.kuralSurumu ?? 1 });
     const initiative = own ? rollDie(20, rollTag(c.rng, { kind: 'initiative', by: id, bonus: abilityModifier(monster.abilities.dex) })) + abilityModifier(monster.abilities.dex) : a.initiative;
     const summon: SummonInfo = {
-      by: a.id, spellId, spell: nameOf(c), turn: own ? 'own' : 'after-owner', level: typeof p.seviye154 === 'number' ? p.seviye154 : paketLevel(a), ...(conc ? { concentration: true } : {}),
+      by: a.id, spellId, spell: nameOf(c), turn: own ? 'own' : 'after-owner', level: typeof p.seviye155 === 'number' ? p.seviye155 : paketLevel(a), ...(conc ? { concentration: true } : {}),
       ...(sure === 'kalici' ? {} : { until: cur.round + sure - 1 }),
       ...(val<boolean>(p, 'sahipOlunceKaybolur') ? { endsOnOwnerDeath: true } : {}),
       ...(!eylemler.includes('saldiri') ? { noAttack: true } : {}),
@@ -948,7 +948,7 @@ function autoEvents(state: BattleState, actorId: string, tetik: string, rng: Rng
   /** KANCA-122 (isabet): kritik (122+ `kritik` koşulu), özellik süzgeci (bağlı silah) ve uygulanan hasar dökümü (`canCal`). */ opt: { crit?: boolean; featOk?: (f: PaketOzellik) => boolean; dealt?: HitDealt;
     /** Görev YAKINDA-SIFIR (136+): tetikleyen olay ve bu tetikte kaynağı harcanmış özellikler (`bagli` ilkeller yalnız onlarda, ücretsiz). */ olay?: Olay136; fired?: Set<string>;
     /** 136+: isabetin saldırı türü (`saldiriTuru` süzgeci) ve avantajı (`avantajli` koşulu). */ kind?: { spell: boolean; melee: boolean; ranged: boolean }; adv?: boolean; nat20?: boolean;
-    /** PAKET-DUZELT-154 (`buyuYuvasi`): harcanan slotun seviyesi. */ slotLevel?: number } = {}): BattleEvent[] {
+    /** PAKET-DUZELT-155 (`buyuYuvasi`): harcanan slotun seviyesi. */ slotLevel?: number } = {}): BattleEvent[] {
   const out: BattleEvent[] = [];
   let cur = state;
   const a0 = state.combatants[actorId];
@@ -1116,8 +1116,8 @@ registerAfterAttack((state, attackerId, targetId, info, rng) => {
       let dmg = Math.max(1, Math.floor(info.dealt * Number(val(p, 'oran') ?? 1)));
       const out: BattleEvent[] = [react];
       if (p.save) { const sv = saveEvent(applyEvents(state, [react]), { actor: g, feat, p, i, rng, manual: false }, attacker, null, '', false); out.push(sv.ev); if (sv.success) dmg = Math.floor(dmg / 2); }
-      // PAKET-DUZELT-155 (155+): ilkelde yazılı `hasarTuru` (Sulh Habercisi: Radiant) gelen hasarın türünün yerine.
-      const tur = paket155On(state) && typeof p.hasarTuru === 'string' ? p.hasarTuru : info.damageType || 'force';
+      // PAKET-DUZELT-156 (156+): ilkelde yazılı `hasarTuru` (Sulh Habercisi: Radiant) gelen hasarın türünün yerine.
+      const tur = paket156On(state) && typeof p.hasarTuru === 'string' ? p.hasarTuru : info.damageType || 'force';
       if (dmg > 0) out.push(hitEffect(attacker, 'paket', name, { damage: String(dmg), damageType: tur }, rng));
       return out;
     }
@@ -1142,22 +1142,22 @@ registerCommandEnd((before, next, events0, cmd, rng) => {
     registerAllRiders(cur);
     for (const c of owners) push(autoEvents(cur, c.id, 'savasBasi', rng));
     // P6: zar mührü: saklı d20'ler (her biri ayrı süren etki; kaynak verilirse kalan kullanım kadar).
-    // PAKET-DUZELT-154 (154+): aynı kaynağı harcayan ilkeller kalan kullanımı paylaşır (Kader Mührü + Ulu Önsezi) ve zarların
-    // kimliği savaşçı başına sıralı (153 ve altında ikinci ilkelin zarı birincinin kimliğini ezerdi).
-    const v154 = paket154On(cur);
+    // PAKET-DUZELT-155 (155+): aynı kaynağı harcayan ilkeller kalan kullanımı paylaşır (Kader Mührü + Ulu Önsezi) ve zarların
+    // kimliği savaşçı başına sıralı (154 ve altında ikinci ilkelin zarı birincinin kimliğini ezerdi).
+    const v155 = paket155On(cur);
     for (const c0 of owners) {
       const used: Record<string, number> = {};
       let seq = 0;
       for (const f of c0.paket?.ozellikler ?? []) for (const p of f.ilkeller.filter((x) => x.tur === 'zarMuhru')) {
         const c = cur.combatants[c0.id] as Combatant;
         const k = costOf(c, p);
-        const left = k ? (c.resources[k.id] ?? 0) - (v154 ? used[k.id] ?? 0 : 0) : 20;
+        const left = k ? (c.resources[k.id] ?? 0) - (v155 ? used[k.id] ?? 0 : 0) : 20;
         const n = Math.max(0, Math.min(flatNum(p.sayi, c), left));
-        if (k && v154) used[k.id] = (used[k.id] ?? 0) + n;
+        if (k && v155) used[k.id] = (used[k.id] ?? 0) + n;
         const evs: BattleEvent[] = [];
         for (let j = 0; j < n; j++) {
           const v = rollDie(20, rollTag(rng, { kind: 'check', by: c.id }));
-          evs.push({ type: 'effect_added', targetId: c.id, effect: { id: `pk-muhur:${c.id}:${(v154 ? seq : 0) + j + 1}`, name: (p.ad as string | undefined) ?? f.ad, sourceId: c.id, pkMuhur: v, icon: '◉' } });
+          evs.push({ type: 'effect_added', targetId: c.id, effect: { id: `pk-muhur:${c.id}:${(v155 ? seq : 0) + j + 1}`, name: (p.ad as string | undefined) ?? f.ad, sourceId: c.id, pkMuhur: v, icon: '◉' } });
         }
         seq += n;
         push(evs);
@@ -1182,12 +1182,12 @@ registerCommandEnd((before, next, events0, cmd, rng) => {
   }
   // P7: slotlu büyü yapınca (`buyuYuvasi`; merkez kendi altıgeni).
   if (cmd.type === 'cast_spell' && events0.some((e) => e.type === 'slot_spent' && e.actorId === cmd.actorId) && cur.combatants[cmd.actorId]?.paket) {
-    // PAKET-DUZELT-154 (154+): `okul` süzgeci (büyünün okulu) ve `dusukSeviye` için harcanan slotun seviyesi.
-    const v154 = paket154On(cur);
+    // PAKET-DUZELT-155 (155+): `okul` süzgeci (büyünün okulu) ve `dusukSeviye` için harcanan slotun seviyesi.
+    const v155 = paket155On(cur);
     const spent = events0.find((e): e is Extract<BattleEvent, { type: 'slot_spent' }> => e.type === 'slot_spent' && e.actorId === cmd.actorId);
-    const school = v154 ? spellOf(cmd.spellName)?.school : undefined;
-    const only = v154 ? (p: Ilkel) => typeof p.okul !== 'string' || p.okul === school : undefined;
-    push(autoEvents(cur, cmd.actorId, 'buyuYuvasi', rng, undefined, only, v154 && spent ? { slotLevel: spent.level } : {}));
+    const school = v155 ? spellOf(cmd.spellName)?.school : undefined;
+    const only = v155 ? (p: Ilkel) => typeof p.okul !== 'string' || p.okul === school : undefined;
+    push(autoEvents(cur, cmd.actorId, 'buyuYuvasi', rng, undefined, only, v155 && spent ? { slotLevel: spent.level } : {}));
   }
   // P7: sıfır cana düşünce (ölümden dönüş dışındaki ilkeller; ör. koruyucu çağırma).
   for (const c of owners) {

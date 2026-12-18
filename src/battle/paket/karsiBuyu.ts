@@ -1,6 +1,6 @@
 /**
- * Paket `gucDeposu` `olay: karsiBuyu` sayacının olayı (yaprak modül): Kuyruk P12 depolu sayaç (`p12.ts`) ve PAKET-DUZELT-155
- * depsuz sayaç (`p11hooks.ts`, 155+) aynı denetimi kullanır.
+ * Paket `gucDeposu` `olay: karsiBuyu` sayacının olayı (yaprak modül): Kuyruk P12 depolu sayaç (`p12.ts`) ve PAKET-DUZELT-156
+ * depsuz sayaç (`p11hooks.ts`, 156+) aynı denetimi kullanır.
  */
 import { spells } from '../../data';
 import type { BattleEvent, BattleState, Combatant } from '../types';

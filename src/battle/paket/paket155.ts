@@ -1,50 +1,50 @@
 /**
- * Görev PAKET-DUZELT-154 (kural sürümü 154; DECISIONS.md PAKET-DUZELT-154): ilkellerin sürüm katmanı. Veride ilkelin `s154`
- * alanı (aynı ilkelin alanları) 154+ savaşta savaş başında ilkelin üstüne yazılır, 153 ve altında atılır: eski kayıt ve
+ * Görev PAKET-DUZELT-155 (kural sürümü 155; DECISIONS.md PAKET-DUZELT-155): ilkellerin sürüm katmanı. Veride ilkelin `s155`
+ * alanı (aynı ilkelin alanları) 155+ savaşta savaş başında ilkelin üstüne yazılır, 154 ve altında atılır: eski kayıt ve
  * eski sürümle kurulan savaş eski davranışla oynar (torba savaşçıda kopya; replay paketten bağımsız). Yaprak modül.
  */
 import type { Combatant } from '../types';
 import type { Ilkel, PaketBag } from './bag';
-import { PAKET154_VERSION } from '../paket154Surum';
 import { PAKET155_VERSION } from '../paket155Surum';
+import { PAKET156_VERSION } from '../paket156Surum';
 import { ucusAt } from '../flightPrim';
 import { classData } from '../../data';
 import { externalSubclasses } from '../../rules/subclasses';
 
-/** İlkelin 154 katmanı (154+ birleşir, altında atılır). Katmansız ilkel aynen döner. */
-export function ilkel154(p: Ilkel, rules: number): Ilkel {
-  const layer = p.s154;
+/** İlkelin 155 katmanı (155+ birleşir, altında atılır). Katmansız ilkel aynen döner. */
+export function ilkel155(p: Ilkel, rules: number): Ilkel {
+  const layer = p.s155;
   if (layer === undefined) return p;
-  const { s154: _s, ...rest } = p;
-  return (rules >= PAKET154_VERSION && typeof layer === 'object' && layer !== null ? { ...rest, ...(layer as Record<string, unknown>) } : rest) as Ilkel;
+  const { s155: _s, ...rest } = p;
+  return (rules >= PAKET155_VERSION && typeof layer === 'object' && layer !== null ? { ...rest, ...(layer as Record<string, unknown>) } : rest) as Ilkel;
 }
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 
 /**
- * PAKET-DUZELT-155: ilkelin 155 katmanı ve sürüm alt sınırı. `surumMin: N` olan ilkel N'nin altındaki savaşta yok (bu sürümle
- * gelen yeni ilkel); `s155` 155+ savaşta ilkelin üstüne yazılır, `s155.kapali: true` ilkeli 155+ savaştan çıkarır (yerini
- * yeni ilkel alır), 154 ve altında katman atılır. Düşen ilkel `null`.
+ * PAKET-DUZELT-156: ilkelin 156 katmanı ve sürüm alt sınırı. `surumMin: N` olan ilkel N'nin altındaki savaşta yok (bu sürümle
+ * gelen yeni ilkel); `s156` 156+ savaşta ilkelin üstüne yazılır, `s156.kapali: true` ilkeli 156+ savaştan çıkarır (yerini
+ * yeni ilkel alır), 155 ve altında katman atılır. Düşen ilkel `null`.
  */
-export function ilkel155(p: Ilkel, rules: number): Ilkel | null {
+export function ilkel156(p: Ilkel, rules: number): Ilkel | null {
   if (typeof p.surumMin === 'number' && rules < p.surumMin) return null;
   let q = p;
   if (q.surumMin !== undefined) { const { surumMin: _m, ...rest } = q; q = rest as Ilkel; }
-  const layer = q.s155;
+  const layer = q.s156;
   if (layer === undefined) return q;
-  const { s155: _s, ...rest } = q;
-  if (rules < PAKET155_VERSION || !isObj(layer)) return rest as Ilkel;
+  const { s156: _s, ...rest } = q;
+  if (rules < PAKET156_VERSION || !isObj(layer)) return rest as Ilkel;
   if (layer.kapali === true) return null;
   return { ...rest, ...layer } as Ilkel;
 }
 
-const layered = (p: Ilkel): boolean => p.s154 !== undefined || p.s155 !== undefined || p.surumMin !== undefined;
+const layered = (p: Ilkel): boolean => p.s155 !== undefined || p.s156 !== undefined || p.surumMin !== undefined;
 
-/** Torbadaki bütün ilkellere sürüm katmanları (154, 155; düşen ilkeller çıkar). */
-export function bag154(bag: PaketBag, rules: number): PaketBag {
+/** Torbadaki bütün ilkellere sürüm katmanları (155, 156; düşen ilkeller çıkar). */
+export function bag155(bag: PaketBag, rules: number): PaketBag {
   if (!bag.ozellikler.some((f) => f.ilkeller.some(layered))) return bag;
   return { ...bag, ozellikler: bag.ozellikler.map((f) => (f.ilkeller.some(layered)
-    ? { ...f, ilkeller: f.ilkeller.map((p) => ilkel155(ilkel154(p, rules), rules)).filter((p): p is Ilkel => p !== null) } : f)) };
+    ? { ...f, ilkeller: f.ilkeller.map((p) => ilkel156(ilkel155(p, rules), rules)).filter((p): p is Ilkel => p !== null) } : f)) };
 }
 /** Seviye tablosu (`{ "3": x, "11": y }`): bütün anahtarlar sayı (`core.ts` `byLevel` ile aynı okuma). */
 const isLevelTable = (v: Record<string, unknown>): boolean => { const k = Object.keys(v); return k.length > 0 && k.every((x) => /^\d+$/.test(x)); };
@@ -64,19 +64,19 @@ export function atLevel(v: unknown, level: number): unknown {
   return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, atLevel(x, level)]));
 }
 
-/** İlkel kendi sınıf seviyesiyle: belirteçler ve tablolar, uçuş eşiği (`ucusAt`), çağrının seviyesi (`seviye154`). */
+/** İlkel kendi sınıf seviyesiyle: belirteçler ve tablolar, uçuş eşiği (`ucusAt`), çağrının seviyesi (`seviye155`). */
 function ilkelAt(p: Ilkel, level: number): Ilkel {
   const q = (typeof p.seviyeEsigi === 'number' ? (({ seviyeEsigi: _e, esikSonrasi: _s, ...rest }) => rest)(ucusAt(p, level)) : p) as Ilkel;
   const out = atLevel(q, level) as Ilkel;
-  return q.tur === 'cagir' ? { ...out, seviye154: level } : out;
+  return q.tur === 'cagir' ? { ...out, seviye155: level } : out;
 }
 
 /**
- * PAKET-DUZELT-154 (154+): çoklu sınıfta birleşen torbanın `$lvl`'i (`core.ts` `paketLevel`) torbanın ilk alt sınıfının sınıf
+ * PAKET-DUZELT-155 (155+): çoklu sınıfta birleşen torbanın `$lvl`'i (`core.ts` `paketLevel`) torbanın ilk alt sınıfının sınıf
  * seviyesini okur. İlk alt sınıftan başka alt sınıfın özellikleri ve çağırdıkları yaratıklar savaş başında kendi sınıf
  * seviyesiyle çözülür (`classLevels`, alt sınıf kimliği → o sınıfın seviyesi). Tek sınıflı savaşçıda ve ilk alt sınıfta değişmez.
  */
-export function bagLevels154(c: Pick<Combatant, 'classLevels'>, bag: PaketBag): PaketBag {
+export function bagLevels155(c: Pick<Combatant, 'classLevels'>, bag: PaketBag): PaketBag {
   const levels = c.classLevels;
   if (!levels) return bag;
   const own = (f: { altSinif?: string }) => (f.altSinif && f.altSinif !== bag.altSinif ? levels[f.altSinif] : undefined);
@@ -101,11 +101,11 @@ const classOfSub = (sub: string | undefined): string | undefined =>
 const KAYNAK_ALANLARI = ['kaynak', 'yenile', 'ekKaynak', 'yedek'] as const;
 
 /**
- * PAKET-DUZELT-155 (155+): çoklu sınıfta birden çok sınıfın verdiği kaynak sınıf başına ayrı havuz (`mcImpl.renames`:
+ * PAKET-DUZELT-156 (156+): çoklu sınıfta birden çok sınıfın verdiği kaynak sınıf başına ayrı havuz (`mcImpl.renames`:
  * Cleric + Paladin'de `channelDivinity@cleric` / `channelDivinity@paladin`). Paket ilkelinin kaynak başvurusu (`kaynak`,
  * `yenile`, `ekKaynak`, `yedek`) savaşçıda yoksa özelliğin alt sınıfının sınıfının havuzuna çevrilir. Tek sınıfta değişmez.
  */
-export function bagPools155(c: Pick<Combatant, 'resources'>, bag: PaketBag): PaketBag {
+export function bagPools156(c: Pick<Combatant, 'resources'>, bag: PaketBag): PaketBag {
   const res = c.resources ?? {};
   if (!Object.keys(res).some((k) => k.includes('@'))) return bag;
   const fix = (p: Ilkel, cls: string): Ilkel => {
@@ -130,11 +130,11 @@ export function bagPools155(c: Pick<Combatant, 'resources'>, bag: PaketBag): Pak
   return changed ? { ...bag, ozellikler } : bag;
 }
 
-/** Savaş başı (`create.ts` `startBattle`): savaşçının paket torbası savaşın kural sürümüyle (katman, 154+ sınıf seviyeleri, 155+ sınıf havuzları). */
-export function paket154(c: Combatant, rules: number): Combatant {
+/** Savaş başı (`create.ts` `startBattle`): savaşçının paket torbası savaşın kural sürümüyle (katman, 155+ sınıf seviyeleri, 156+ sınıf havuzları). */
+export function paket155(c: Combatant, rules: number): Combatant {
   if (!c.paket) return c;
-  let bag = bag154(c.paket, rules);
-  if (rules >= PAKET154_VERSION) bag = bagLevels154(c, bag);
-  if (rules >= PAKET155_VERSION) bag = bagPools155(c, bag);
+  let bag = bag155(c.paket, rules);
+  if (rules >= PAKET155_VERSION) bag = bagLevels155(c, bag);
+  if (rules >= PAKET156_VERSION) bag = bagPools156(c, bag);
   return bag === c.paket ? c : { ...c, paket: bag };
 }
