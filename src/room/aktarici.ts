@@ -10,6 +10,10 @@
  *   bağlantı kapanır; yanlış anahtarla gelen hiçbir zaman bağlanmaz, başkasının mesajını alamaz.
  * - Host kopunca odadakilere `host_gitti` gider ve oda kapanır (yeniden açma O4). Bağlı oyuncu kopunca host'a
  *   `uye_gitti`.
+ * - Görev ODA-7: internet barındırması (Cloudflare Durable Object, `oda-sunucu-cf/`) aynı çekirdeği oda başına bir nesnede
+ *   çalıştırır: kod biçimi ayarlanır (`AktariciSecenek.kod`), host ayrılınca `olay` (kod GM anahtarına 24 saat ayrılı
+ *   kalsın diye; açık `ayril` ile kapanınca hemen boşalır), nesne uykudan (hibernation) uyanınca bağlantılar
+ *   `geriYukle` ile kurulur (`baglantiDurumu` soket ekine yazılır). `{k:'p'}` uygulama nabzı `{k:'pp'}` ile yanıtlanır.
  * - Görev ODA-5 (madde 7): hız sınırı. Aynı kaynaktan (soketin `kaynak`ı: uzak adres; yoksa soket) dakikada en çok
  *   `katilDk` katılım denemesi (6 haneli kodu deneyerek odaya düşmeyi zorlaştırır); fazlasına `hiz` ve kapanış. Bağlantı
  *   başına saniyede `mesajSn` mesaj (kova `mesajSn × 3`); taşan mesaj atılır, kova üç kez taşarsa bağlantı kapanır.
@@ -28,9 +32,11 @@ export interface AktariciSoket {
 
 /** İstemci (tarayıcı) → aktarıcı çerçeveleri. */
 export type IstemciCercevesi =
-  | { k: 'katil'; kod: string; uye: { istemciId: string; rol: Rol } }
+  | { k: 'katil'; kod: string; uye: { istemciId: string; rol: Rol }; /** Görev ODA-7: host'un Game Master anahtarı (yalnız internet aktarıcısı okur). */ gmAnahtar?: string }
   | { k: 'z'; kime?: string; bag?: string; m: OdaMesaji }
-  | { k: 'ayril' };
+  | { k: 'ayril' }
+  /** Görev ODA-7: uygulama nabzı (internet bağlantısı boşta kopmasın). */
+  | { k: 'p' };
 
 /** Aktarıcı → istemci çerçeveleri. */
 export type SunucuCercevesi =
@@ -41,17 +47,33 @@ export type SunucuCercevesi =
   | { k: 'host_gitti' }
   | { k: 'degisti' }
   /** Görev ODA-5: hız sınırı aşıldı (bağlantı kapanır). */
-  | { k: 'hiz' };
+  | { k: 'hiz' }
+  /** Görev ODA-7: nabız yanıtı. */
+  | { k: 'pp' };
+
+/** Görev ODA-7: bağlantının kalıcı hâli (Durable Object soket ekine yazılır, uykudan dönüşte `geriYukle`). */
+export interface BaglantiKaydi { oda: string | null; istemciId: string | null; rol: Rol | null; bagli: boolean }
+
+/** Görev ODA-7: aktarıcı olayları (sarmalayıcı için; oyun bilgisi taşımaz). */
+export type AktariciOlayi = { tur: 'host_gitti'; kod: string; /** Host `ayril` gönderdi (Game Master odayı kapattı). */ acik: boolean };
+
+export interface AktariciSecenek {
+  /** Geçerli oda kodu biçimi (varsayılan 6 hane). */
+  kod?: RegExp;
+  olay?: (e: AktariciOlayi) => void;
+}
 
 /** Görev ODA-5: hız sınırı ayarı. */
 export interface HizSiniri { katilDk: number; mesajSn: number }
 export const HIZ_VARSAYILAN: HizSiniri = { katilDk: 20, mesajSn: 60 };
 
-interface Baglanti { soket: AktariciSoket; oda: string | null; istemciId: string | null; rol: Rol | null; bagli: boolean; kapandi: boolean; kova: number; kovaZamani: number; tasma: number }
+interface Baglanti { soket: AktariciSoket; oda: string | null; istemciId: string | null; rol: Rol | null; bagli: boolean; kapandi: boolean; kova: number; kovaZamani: number; tasma: number; ayrildi?: boolean }
 interface Oda { kod: string; host: Baglanti; uyeler: Map<string, Baglanti> }
 
 const KIMLIK = /^[\w.:-]{1,64}$/;
 const KOD = /^[1-9]\d{5}$/;
+/** Görev ODA-7: internet oda kodu (8 karakter, karışmayan 31 harf; `code.ts` `INTERNET_KOD`). */
+export const INTERNET_KOD_DESENI = /^[A-HJKMNP-Z2-9]{8}$/;
 
 export class Aktarici {
   readonly sayac = { bozuk: 0, iletilen: 0, hiz: 0 };
@@ -59,7 +81,10 @@ export class Aktarici {
   private readonly odalar = new Map<string, Oda>();
   /** Kaynak başına son katılım denemelerinin zamanları (ms). */
   private readonly katilimlar = new Map<string, number[]>();
-  constructor(private readonly azami = MESAJ_AZAMI + 1000, private readonly hiz: HizSiniri = HIZ_VARSAYILAN, private readonly simdi: () => number = Date.now) {}
+  private readonly kodDeseni: RegExp;
+  constructor(private readonly azami = MESAJ_AZAMI + 1000, private readonly hiz: HizSiniri = HIZ_VARSAYILAN, private readonly simdi: () => number = Date.now, private readonly secenek: AktariciSecenek = {}) {
+    this.kodDeseni = secenek.kod ?? KOD;
+  }
 
   get odaSayisi(): number { return this.odalar.size; }
   /** Tanı: odadaki bağlı oyuncu kimlikleri. */
@@ -67,6 +92,48 @@ export class Aktarici {
 
   baglandi(soket: AktariciSoket): void {
     this.baglantilar.set(soket.id, { soket, oda: null, istemciId: null, rol: null, bagli: false, kapandi: false, kova: this.hiz.mesajSn * 3, kovaZamani: this.simdi(), tasma: 0 });
+  }
+
+  /** Görev ODA-7: bağlantının kalıcı hâli (yoksa null). */
+  baglantiDurumu(id: string): BaglantiKaydi | null {
+    const b = this.baglantilar.get(id);
+    return b && !b.kapandi ? { oda: b.oda, istemciId: b.istemciId, rol: b.rol, bagli: b.bagli } : null;
+  }
+
+  /** Bu kodda bağlı bir host var mı. */
+  hostVar(kod: string): boolean { return this.odalar.has(kod); }
+
+  /**
+   * Görev ODA-7: koddaki host bağlantısını düşürür (`degisti`): aynı GM anahtarıyla gelen yeni bağlantı (ağ değişti, eski
+   * soket henüz kapanmadı) odayı devralır. Üyelere `host_gitti` gider; anahtarlarıyla yeni host'a dönerler.
+   */
+  hostuDusur(kod: string): void {
+    const oda = this.odalar.get(kod);
+    if (!oda) return;
+    const h = oda.host;
+    this.yolla(h, { k: 'degisti' });
+    this.kapat(h);
+    this.kapandi(h.soket);
+  }
+
+  /**
+   * Görev ODA-7: uykudan dönen bağlantıyı önceki hâliyle kurar (önce host'lar, sonra üyeler ve adaylar). Host'u olmayan
+   * oda bağlantısı odasız kalır (kapanması beklenir).
+   */
+  geriYukle(soket: AktariciSoket, k: BaglantiKaydi): void {
+    this.baglandi(soket);
+    const b = this.baglantilar.get(soket.id) as Baglanti;
+    if (!k.oda || !k.istemciId || !k.rol) return;
+    if (k.rol === 'host' && k.bagli) {
+      if (this.odalar.has(k.oda)) return;
+      Object.assign(b, { oda: k.oda, istemciId: k.istemciId, rol: 'host', bagli: true });
+      this.odalar.set(k.oda, { kod: k.oda, host: b, uyeler: new Map() });
+      return;
+    }
+    const oda = this.odalar.get(k.oda);
+    if (!oda) return;
+    Object.assign(b, { oda: k.oda, istemciId: k.istemciId, rol: k.rol, bagli: k.bagli });
+    if (k.bagli) oda.uyeler.set(k.istemciId, b);
   }
 
   kapandi(soket: AktariciSoket): void {
@@ -78,6 +145,7 @@ export class Aktarici {
     if (!oda) return;
     if (oda.host === b) {
       this.odalar.delete(oda.kod);
+      this.secenek.olay?.({ tur: 'host_gitti', kod: oda.kod, acik: !!b.ayrildi });
       for (const x of this.baglantilar.values()) {
         if (x.oda !== oda.kod) continue;
         this.yolla(x, { k: 'host_gitti' });
@@ -101,7 +169,8 @@ export class Aktarici {
     let f: IstemciCercevesi;
     try { f = JSON.parse(veri) as IstemciCercevesi; } catch { this.sayac.bozuk++; return; }
     if (!f || typeof f !== 'object' || typeof (f as { k?: unknown }).k !== 'string') { this.sayac.bozuk++; return; }
-    if (f.k === 'ayril') { this.kapat(b); this.kapandi(soket); return; }
+    if (f.k === 'p') { this.yolla(b, { k: 'pp' }); return; }
+    if (f.k === 'ayril') { b.ayrildi = true; this.kapat(b); this.kapandi(soket); return; }
     if (f.k === 'katil') { this.katil(b, f); return; }
     if (f.k !== 'z' || !f.m || typeof f.m !== 'object' || typeof (f.m as { t?: unknown }).t !== 'string') { this.sayac.bozuk++; return; }
     const oda = b.oda ? this.odalar.get(b.oda) : undefined;
@@ -151,7 +220,7 @@ export class Aktarici {
       this.yolla(b, { k: 'hiz' }); this.kapat(b); return;
     }
     const id = f.uye?.istemciId, rol = f.uye?.rol;
-    if (b.oda || typeof f.kod !== 'string' || !KOD.test(f.kod) || typeof id !== 'string' || !KIMLIK.test(id) || (rol !== 'host' && rol !== 'oyuncu' && rol !== 'izleyici')) {
+    if (b.oda || typeof f.kod !== 'string' || !this.kodDeseni.test(f.kod) || typeof id !== 'string' || !KIMLIK.test(id) || (rol !== 'host' && rol !== 'oyuncu' && rol !== 'izleyici')) {
       this.yolla(b, { k: 'gecersiz' }); this.kapat(b); return;
     }
     const oda = this.odalar.get(f.kod);
