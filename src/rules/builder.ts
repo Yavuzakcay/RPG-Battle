@@ -14,7 +14,7 @@ import { ABILITIES, type Ability } from './abilities';
 import { rollDice, rollTag, type Rng } from './dice';
 import { SKILL_IDS, SKILLS, type Skill } from './skills';
 import { backgroundById, backgroundOf, backgroundSkills, bonusesOf, magicInitiateProblems, otherSkillMax, speciesSkillChoice } from './backgrounds';
-import { MAX_ATTUNED, attunementCount, bareScores, classSkillProblem, deriveStats, finalScores, proficientSkills, requirementMet, spellSlotsFor, type CharacterSheet, type Scores } from './stats';
+import { MAX_ATTUNED, attunementCount, bareScores, classLockMet, classSkillProblem, deriveStats, finalScores, proficientSkills, requirementMet, spellSlotsFor, type CharacterSheet, type Scores } from './stats';
 import { advancementProblems, featEffects, sheetFeatCtx, sheetFeats } from './advancement';
 import { classesOf, isMultiSheet as isMulticlass, mcImpl } from './mcHook';
 import { classKit, gainedFeatures, optionTraining, subclassLevel, subclassesOf, tableValue } from './classFeatures';
@@ -23,6 +23,7 @@ import { carryLoad, type CarryRule } from './carry';
 import { offHandProblem } from './hands';
 import type { CharacterStatus } from './characterRest';
 import { I } from './issueText';
+import { boundWeaponName } from './itemBinding';
 
 export const STANDARD_ARRAY = [15, 14, 13, 12, 10, 8] as const;
 export const POINT_BUY_BUDGET = 27;
@@ -430,6 +431,19 @@ export function characterIssues(c0: SavedCharacter, opts: { carryRule?: CarryRul
     let sc: Scores | null = null;
     try { sc = bareScores(s); } catch { sc = null; }
     if (sc) for (const it of gated) if (!requirementMet(it, sc)) push(I().itemRequires(it!.name, it!.requires!.ability.toUpperCase(), it!.requires!.min, sc[it!.requires!.ability]));
+  }
+  // Görev SILAH-AILELERI: sınıfa kilitli uyum; bir aileden tek eşya (yuva aile anahtarlı); bir silaha tek aile eşyası.
+  const fam = s.itemNames.map((n) => items.find((i) => i.name === n)).filter((i): i is NonNullable<typeof i> => !!i?.uyumSinif || !!i?.aile);
+  for (const it of fam) if (it.uyumSinif && !classLockMet(it, s)) {
+    const cls = it.uyumSinif.map((x) => classes.find((k) => k.id === x)?.name ?? x).join('/');
+    push(I().itemClassLock(it.name, it.uyumKosul === 'pact-of-the-blade' ? `${cls} (Pact of the Blade)` : cls));
+  }
+  const famW = fam.filter((i) => i.aile);
+  for (let a = 0; a < famW.length; a++) for (let b = a + 1; b < famW.length; b++) {
+    const x = famW[a]!, y = famW[b]!;
+    if (x.aile === y.aile) { push(I().familyDup(x.name, y.name)); continue; }
+    const w = boundWeaponName(s, x.name);
+    if (w && w === boundWeaponName(s, y.name)) push(I().familySameWeapon(x.name, y.name, w));
   }
   // Görev K5: SRD taşıma sınırı (yalnızca oluşturucu sorar; kayıtlı karakter listede ve savaşta engellenmez).
   if (opts.carryRule === 'srd') {

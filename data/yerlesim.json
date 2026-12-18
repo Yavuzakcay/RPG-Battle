@@ -105,6 +105,438 @@
    "tr": "Bumerang",
    "en": "Boomerang",
    "fiyat": 10
+  },
+  {
+   "id": "oath-greatsword-l1",
+   "tr": "Silahtar Kılıcı",
+   "en": "Squire's Greatsword",
+   "fiyat": 10
+  },
+  {
+   "id": "oath-greatsword-l2",
+   "tr": "Çelik Yemin Kılıcı",
+   "en": "Steel Oath Greatsword",
+   "fiyat": 400
+  },
+  {
+   "id": "oath-greatsword-l3",
+   "tr": "Ant Bekçisi Kılıcı",
+   "en": "Vowkeeper Greatsword",
+   "fiyat": 450
+  },
+  {
+   "id": "oath-greatsword-l4",
+   "tr": "Tapınak Şövalyesi Kılıcı",
+   "en": "Templar Greatsword",
+   "fiyat": 500
+  },
+  {
+   "id": "oath-greatsword-l5",
+   "tr": "Şafak Muhafızı Kılıcı",
+   "en": "Dawnward Greatsword",
+   "fiyat": 4000
+  },
+  {
+   "id": "oath-greatsword-l6",
+   "tr": "Kutsayıcı Kılıç",
+   "en": "Sanctifier Greatsword",
+   "fiyat": 5000
+  },
+  {
+   "id": "war-halberd-l1",
+   "tr": "Acemi Teberi",
+   "en": "Recruit's Halberd",
+   "fiyat": 10
+  },
+  {
+   "id": "war-halberd-l2",
+   "tr": "Çelik Teber",
+   "en": "Steel Halberd",
+   "fiyat": 400
+  },
+  {
+   "id": "war-halberd-l3",
+   "tr": "Muhafız Teberi",
+   "en": "Warden's Halberd",
+   "fiyat": 450
+  },
+  {
+   "id": "war-halberd-l4",
+   "tr": "Saf Yaran Teber",
+   "en": "Line-Breaker Halberd",
+   "fiyat": 500
+  },
+  {
+   "id": "war-halberd-l5",
+   "tr": "Öncü Teberi",
+   "en": "Vanguard Halberd",
+   "fiyat": 4000
+  },
+  {
+   "id": "war-halberd-l6",
+   "tr": "Komutan Teberi",
+   "en": "Warlord's Halberd",
+   "fiyat": 5000
+  },
+  {
+   "id": "rage-flail-l1",
+   "tr": "Kavgacı Zinciri",
+   "en": "Brawler's Flail",
+   "fiyat": 10
+  },
+  {
+   "id": "rage-flail-l2",
+   "tr": "Çelik Zincir",
+   "en": "Steel Flail",
+   "fiyat": 400
+  },
+  {
+   "id": "rage-flail-l3",
+   "tr": "Kemik Kıran Zincir",
+   "en": "Bonecrack Flail",
+   "fiyat": 450
+  },
+  {
+   "id": "rage-flail-l4",
+   "tr": "Demir Uluma Zinciri",
+   "en": "Ironhowl Flail",
+   "fiyat": 500
+  },
+  {
+   "id": "rage-flail-l5",
+   "tr": "Öfke Zinciri",
+   "en": "Ragechain Flail",
+   "fiyat": 4000
+  },
+  {
+   "id": "rage-flail-l6",
+   "tr": "Kan Fırtınası Zinciri",
+   "en": "Bloodstorm Flail",
+   "fiyat": 5000
+  },
+  {
+   "id": "censer-mace-l1",
+   "tr": "Rahip Adayı Tütsü Gürzü",
+   "en": "Acolyte's Censer Mace",
+   "fiyat": 10
+  },
+  {
+   "id": "censer-mace-l2",
+   "tr": "Çelik Tütsü Gürzü",
+   "en": "Steel Censer Mace",
+   "fiyat": 400
+  },
+  {
+   "id": "censer-mace-l3",
+   "tr": "Adak Tütsü Gürzü",
+   "en": "Votive Censer Mace",
+   "fiyat": 450
+  },
+  {
+   "id": "censer-mace-l4",
+   "tr": "Dua Tütsü Gürzü",
+   "en": "Litany Censer Mace",
+   "fiyat": 500
+  },
+  {
+   "id": "censer-mace-l5",
+   "tr": "Mabet Tütsü Gürzü",
+   "en": "Sanctum Censer Mace",
+   "fiyat": 4000
+  },
+  {
+   "id": "censer-mace-l6",
+   "tr": "Başrahip Tütsü Gürzü",
+   "en": "Hierophant Censer Mace",
+   "fiyat": 5000
+  },
+  {
+   "id": "arcane-staff-l1",
+   "tr": "Çırak Asası",
+   "en": "Apprentice's Staff",
+   "fiyat": 10
+  },
+  {
+   "id": "arcane-staff-l2",
+   "tr": "Çelik Halkalı Asa",
+   "en": "Steelbound Staff",
+   "fiyat": 400
+  },
+  {
+   "id": "arcane-staff-l3",
+   "tr": "Rün Ağacı Asası",
+   "en": "Runewood Staff",
+   "fiyat": 450
+  },
+  {
+   "id": "arcane-staff-l4",
+   "tr": "Büyücü Asası",
+   "en": "Arcanist's Staff",
+   "fiyat": 500
+  },
+  {
+   "id": "arcane-staff-l5",
+   "tr": "Yıldız Asası",
+   "en": "Astral Staff",
+   "fiyat": 4000
+  },
+  {
+   "id": "arcane-staff-l6",
+   "tr": "Başbüyücü Asası",
+   "en": "Archmage's Staff",
+   "fiyat": 5000
+  },
+  {
+   "id": "eye-medallion-l1",
+   "tr": "Pırıltı Göz Madalyonu",
+   "en": "Glimmer Eye Medallion",
+   "fiyat": 10
+  },
+  {
+   "id": "eye-medallion-l2",
+   "tr": "Çelik Göz Madalyonu",
+   "en": "Steel Eye Medallion",
+   "fiyat": 400
+  },
+  {
+   "id": "eye-medallion-l3",
+   "tr": "Gözcü Göz Madalyonu",
+   "en": "Watcher's Eye Medallion",
+   "fiyat": 450
+  },
+  {
+   "id": "eye-medallion-l4",
+   "tr": "Kâhin Göz Madalyonu",
+   "en": "Seer's Eye Medallion",
+   "fiyat": 500
+  },
+  {
+   "id": "eye-medallion-l5",
+   "tr": "Soy Göz Madalyonu",
+   "en": "Bloodline Eye Medallion",
+   "fiyat": 4000
+  },
+  {
+   "id": "eye-medallion-l6",
+   "tr": "Taşkın Göz Madalyonu",
+   "en": "Wildsurge Eye Medallion",
+   "fiyat": 5000
+  },
+  {
+   "id": "war-fan-l1",
+   "tr": "Ozan Yelpazesi",
+   "en": "Minstrel's War Fan",
+   "fiyat": 10
+  },
+  {
+   "id": "war-fan-l2",
+   "tr": "Çelik Yelpaze",
+   "en": "Steel War Fan",
+   "fiyat": 400
+  },
+  {
+   "id": "war-fan-l3",
+   "tr": "Destan Yelpazesi",
+   "en": "Ballad War Fan",
+   "fiyat": 450
+  },
+  {
+   "id": "war-fan-l4",
+   "tr": "Koro Yelpazesi",
+   "en": "Chorus War Fan",
+   "fiyat": 500
+  },
+  {
+   "id": "war-fan-l5",
+   "tr": "Yükseliş Yelpazesi",
+   "en": "Crescendo War Fan",
+   "fiyat": 4000
+  },
+  {
+   "id": "war-fan-l6",
+   "tr": "Bis Yelpazesi",
+   "en": "Encore War Fan",
+   "fiyat": 5000
+  },
+  {
+   "id": "boomerang-l1",
+   "tr": "Avcı Bumerangı",
+   "en": "Hunter's Boomerang",
+   "fiyat": 10
+  },
+  {
+   "id": "boomerang-l2",
+   "tr": "Çelik Bumerang",
+   "en": "Steel Boomerang",
+   "fiyat": 400
+  },
+  {
+   "id": "boomerang-l3",
+   "tr": "Üç Kanatlı Bumerang",
+   "en": "Tri-Wing Boomerang",
+   "fiyat": 450
+  },
+  {
+   "id": "boomerang-l4",
+   "tr": "Dört Kanatlı Bumerang",
+   "en": "Cross-Wing Boomerang",
+   "fiyat": 500
+  },
+  {
+   "id": "boomerang-l5",
+   "tr": "Yıldız Bumerang",
+   "en": "Star Boomerang",
+   "fiyat": 4000
+  },
+  {
+   "id": "boomerang-l6",
+   "tr": "Altı Kanatlı Bumerang",
+   "en": "Sixfold Boomerang",
+   "fiyat": 5000
+  },
+  {
+   "id": "chakram-l1",
+   "tr": "Mürit Çakramı",
+   "en": "Novice's Chakram",
+   "fiyat": 10
+  },
+  {
+   "id": "chakram-l2",
+   "tr": "Çelik Çakram",
+   "en": "Steel Chakram",
+   "fiyat": 400
+  },
+  {
+   "id": "chakram-l3",
+   "tr": "Rüzgâr Adımı Çakramı",
+   "en": "Wind-Step Chakram",
+   "fiyat": 450
+  },
+  {
+   "id": "chakram-l4",
+   "tr": "Nilüfer Çakramı",
+   "en": "Lotus Chakram",
+   "fiyat": 500
+  },
+  {
+   "id": "chakram-l5",
+   "tr": "Durgun Su Çakramı",
+   "en": "Still Water Chakram",
+   "fiyat": 4000
+  },
+  {
+   "id": "chakram-l6",
+   "tr": "Güneş Halkası Çakramı",
+   "en": "Sun-Ring Chakram",
+   "fiyat": 5000
+  },
+  {
+   "id": "shadow-whip-l1",
+   "tr": "Yankesici Kırbacı",
+   "en": "Cutpurse Whip",
+   "fiyat": 10
+  },
+  {
+   "id": "shadow-whip-l2",
+   "tr": "Çelik Uçlu Kırbaç",
+   "en": "Steel-Tipped Whip",
+   "fiyat": 400
+  },
+  {
+   "id": "shadow-whip-l3",
+   "tr": "Engerek Kırbacı",
+   "en": "Viper Whip",
+   "fiyat": 450
+  },
+  {
+   "id": "shadow-whip-l4",
+   "tr": "Gölge Şaklak Kırbacı",
+   "en": "Shadowlash Whip",
+   "fiyat": 500
+  },
+  {
+   "id": "shadow-whip-l5",
+   "tr": "Gece İğnesi Kırbacı",
+   "en": "Nightsting Whip",
+   "fiyat": 4000
+  },
+  {
+   "id": "shadow-whip-l6",
+   "tr": "Lonca Başı Kırbacı",
+   "en": "Guildmaster's Whip",
+   "fiyat": 5000
+  },
+  {
+   "id": "moon-sickle-l1",
+   "tr": "Toplayıcı Orağı",
+   "en": "Gatherer's Sickle",
+   "fiyat": 10
+  },
+  {
+   "id": "moon-sickle-l2",
+   "tr": "Çelik Orak",
+   "en": "Steel Sickle",
+   "fiyat": 400
+  },
+  {
+   "id": "moon-sickle-l3",
+   "tr": "Diken Ay Orağı",
+   "en": "Thornmoon Sickle",
+   "fiyat": 450
+  },
+  {
+   "id": "moon-sickle-l4",
+   "tr": "Koru Bekçisi Orağı",
+   "en": "Grovewarden Sickle",
+   "fiyat": 500
+  },
+  {
+   "id": "moon-sickle-l5",
+   "tr": "Hasat Ayı Orağı",
+   "en": "Harvestmoon Sickle",
+   "fiyat": 4000
+  },
+  {
+   "id": "moon-sickle-l6",
+   "tr": "Yabani Yürek Orağı",
+   "en": "Wildheart Sickle",
+   "fiyat": 5000
+  },
+  {
+   "id": "pact-blade-l1",
+   "tr": "Mürit Pakt Kılıcı",
+   "en": "Initiate's Pact Blade",
+   "fiyat": 10
+  },
+  {
+   "id": "pact-blade-l2",
+   "tr": "Çelik Pakt Kılıcı",
+   "en": "Steel Pact Blade",
+   "fiyat": 400
+  },
+  {
+   "id": "pact-blade-l3",
+   "tr": "Damgalı Pakt Kılıcı",
+   "en": "Sigil Pact Blade",
+   "fiyat": 450
+  },
+  {
+   "id": "pact-blade-l4",
+   "tr": "Fısıltı Pakt Kılıcı",
+   "en": "Whisper Pact Blade",
+   "fiyat": 500
+  },
+  {
+   "id": "pact-blade-l5",
+   "tr": "Lanet Bağlı Pakt Kılıcı",
+   "en": "Hexbound Pact Blade",
+   "fiyat": 4000
+  },
+  {
+   "id": "pact-blade-l6",
+   "tr": "Hami Pakt Kılıcı",
+   "en": "Patron's Pact Blade",
+   "fiyat": 5000
   }
  ],
  "satisOrani": 0.5,

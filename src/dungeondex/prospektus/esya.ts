@@ -69,6 +69,11 @@ export function muhurRuhu(id: string): { id: string; name: string; kademe: numbe
   return m && m.kademe ? { id: m.id, name: m.name, kademe: m.kademe } : null;
 }
 
+/** Görev SILAH-AILELERI: İlkel Element Taşını sonraki zaferlerde düşüren Mühür Ruhları (`data/bosslar-muhur.json` `ganimetEk`). */
+export function ilkelTasKaynagi(id: string): string[] {
+  return katalogMonsters.filter((x) => (x as Monster & { ganimetEk?: string }).ganimetEk === id).map((m) => m.name);
+}
+
 /** Silah özelliği → `ozellik` anahtarı. */
 const weaponProps = (w: Weapon): string[] => [
   w.light && 'light', w.finesse && 'finesse', w.thrown && 'thrown', w.versatileDamage && 'versatile', w.reach && 'reach',
@@ -148,6 +153,8 @@ export function esyaProspektus(id: string, L: ProStrings, lang: Lang): ProSectio
       if (bilgi) S.ne.push({ text: bilgi });
       else S.ne.push(...par(trAciklama('muhurTasi', id)));
     }
+    const ek = ilkelTasKaynagi(id);
+    if (ek.length) S.ne.push(...row(L.muhur.ganimetEk, ek.join(', ')));
     for (const o of k.ozellikler) S.nasil.push({ label: `${o.ad} · ${L.katDurum[o.durum] ?? o.durum}`, text: o.not ? `${o.metin} (${o.not})` : o.metin, trOnly: tr || undefined });
     S.etken.push(...row(L.l.category, k.yuva, T));
     // Görev KATALOG-GUC-TAM D: mühür taşı yuvaya takılır (gevşek taş etkisiz; `src/rules/sockets.ts`).
