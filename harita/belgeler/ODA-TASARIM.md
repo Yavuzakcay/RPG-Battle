@@ -30,6 +30,11 @@ O1'den), savaş sonucunun karaktere dönüşü (`karakter_sonuc`, madde 8). Ayr�
 `OdaHost.katilimOnayi` + `onay_bekle`/`red{onay}`; aktarıcıda kaynak başına dakikada 20 katılım denemesi ve oyuncu bağlantısı başına mesaj
 kovası, `hiz`). `adapters/supabase.ts` yalnız yer tutucu arayüz (bağlanmaz); Supabase/Google girişi sonraya. Ayrıntı DECISIONS.md ODA-5.
 
+**O6 uygulandı (Görev ODA-6, 2026-12-18):** canlı karakter kâğıdı (6a: GM'in kopyadaki değişikliği sahibinin asıl karakterine anında,
+oyuncunun kaydı odaya yama olarak; sürüm + üç yönlü birleştirme, aynı alanda GM kazanır) ve özel mesaj (6b: GM ↔ tek oyuncu, herkese,
+okundu bilgisi, kopuğa dönünce). Protokol 1 → 2; kural, kayıt ve karakter kayıt sürümü aynı. Ayrıntı §9 ve DECISIONS.md ODA-6.
+**ODA-7 (internet taşıma katmanı) yalnız plan:** §10, kullanıcı seçimi bekliyor.
+
 Amaç: Game Master'ın savaşta yaptığı her değişiklik oyuncuların cihazına anında yansısın. Her oyuncu kendi karakterini kendi
 cihazından oynasın. İlk sürümde hesap yok, katılım oda koduyla. Google/Supabase girişi en son, yalnız bir bağlantı türü olarak eklenir.
 Ağ katmanı bu yüzden değiştirilebilir olmalı.
@@ -318,3 +323,123 @@ Büyüklük: **K** küçük (≈1 oturum), **O** orta (2–3), **B** büyük (4+
 6. **Mobil/APK ve şifresiz bağlantı.** Uygulama `https`'ten ya da APK WebView'dan açılırsa `ws://192.168…` karışık içerik ya da cleartext yasağına takılır. **Öneri:** yerel ağda oyuncular uygulamayı oda sunucusunun kendi `http://` adresinden açsın (sunucu `dist/`'i de sunar). APK için cleartext izni ayrı karar. İnternet odaları O5'te `wss://` (Supabase) ile.
 7. **Oda kodu güvenliği.** 6 hane tahmin edilebilir; internette biri odaya düşebilir. **Öneri:** yerel ağda yeterli. O5'te GM'in **katılım onayı** ("X katılmak istiyor: Kabul/Ret"), aktarıcıda hız sınırı, savaş sürerken yeni katılımı yalnız izleyici olarak almak.
 8. **Savaş sonucunun karaktere dönüşü.** Bugün savaş sonu HP/kaynak/slot/Exhaustion karakter kaydına yazılıyor. Çevrimiçide karakter oyuncunun cihazında, savaştaki ise kopya. Oyuncu bu arada karakteri değiştirmiş olabilir. **Öneri:** savaş bitince host her sahibine `karakter_sonuc` göndersin, oyuncu cihazı otomatik uygulasın. Kopyada `kopyaZamani` damgası tutulsun; asıl karakter o tarihten sonra değişmişse "Savaş sonucu uygulanacak: üzerine yaz / atla" sorulsun. Savaş ortasında yeni karakter eklenmesin (yalnız kurulumda).
+
+---
+
+## 9. Canlı karakter kâğıdı ve özel mesaj (Görev ODA-6, uygulandı)
+
+Savaş dışı ayrı bir hat: savaş olaylarına (`BattleEvent`), `execute`/reducer yoluna, kural sürümüne (156), `SAVE_VERSION`'a (43) ve karakter
+kayıt sürümüne (4) dokunmaz. Savaş içindeki HP/durum eskisi gibi savaş olaylarıyla akar; savaş sonu `karakter_sonuc` ile.
+
+### 9.1 Canlı kâğıt (6a)
+
+- **Saf çekirdek** `src/room/karakter.ts`: `karakterFarki(a, b)` yol tabanlı yama (düz nesnede alan alan; dizi ve ilkel değer tek yaprak,
+  `id` hiç), `yamaUygula`, `yamaGecerli` (en çok 400 adım, `id`/`__proto__` yasak), `ucYonluBirlestir(taban, ust, alt)`: farklı alanlar ikisi
+  de kalır, çakışan yolda (biri ötekinin öneki) `ust` kazanır, atılan yollar `cakisan`.
+- **Host** her kopya için sürüm (`rev`) ve son 16 sürümü tutar. İlk gönderim sürüm 0. Yetki: GM bütün kopyalar (`karakterDuzenle`), oyuncu
+  yalnız kendi kopyası (`karakter_degistir{karakterId, tabanRev, yama}`). Taban güncelse yama doğrudan; eskiyse üç yönlü birleştirme (odadaki
+  güncel hâl kazanır); taban geçmişte yoksa `karakter_red{eski}` + güncel kopya (istemci onun üstüne yeniden kurar). Doğrulama göreli:
+  oyuncunun değişikliği **yeni** `characterProblems` sorunu getirirse `karakter_red{gecersiz}` (GM'in seviye artışı gibi bekleyen seçimler
+  oyuncuyu kilitlemesin). Savaş ve kurulumda kâğıt kilitli (`kilitli`; GM için de).
+- **Yayın** yalnız sahibine: `karakter_degisti{karakterId, rev, kopya, kimden, alanlar, cakisan?}` (tam kopya: kâğıt küçük, istemci eksik
+  sürümle uğraşmaz). Öbür oyuncular kâğıdı değil, `oda_durumu` içindeki özeti görür (`UyeOzeti.kartlar`: ad, sınıf, seviye).
+- **Oyuncu cihazı**: `OdaIstemci.kopyalar` (odadaki hâl + sürüm). Gelen yeni hâl asıl karaktere `ucYonluBirlestir(önceki oda hâli, yeni oda
+  hâli, yerel)` ile yazılır (gönderilmemiş yerel değişiklik korunur, çakışan alanda GM kazanır); bildirim "Game Master değiştirdi: Ada
+  (Seviye 4 → 5)". Ters yön: uygulama kökü her kayıtta `karakterlerKaydedildi` çağırır, istemci odadaki hâlden farkı gönderir (savaşta
+  göndermez). Ana parçada yalnız `src/oda/canliKarakter.ts` (yazıcı + gönderici kancası); kalan kod tembel parçada.
+- **Çevrimdışı**: kopuk oyuncu dönünce host kopyalarının güncel hâlini yollar (`kimden: 'oda'`); istemci birleştirir ve kendi farkını
+  gönderir. Sayfa yenilenmişse önceki oda hâli bilinmez: odadaki hâl geçerli olur (bilinen sınır).
+- **GM tarafı**: lobide kopya çipinde "✎ Düzenle" (sihirbaz; kayıt GM'in deposuna değil kopyaya), kurulumdaki seviye/ilham/Alignment/dinlenme
+  araçları kopyaya yazar (`hostKopyaDuzenle`); oda kaydında `CevrimiciGirdi.rev` (isteğe bağlı, `ODA_SURUM` aynı). Diriltmede sürümler
+  `KayitliUye.revler` ile korunur. Savaş sonucu kopyaya da yazılır (yeni sürüm, `karakter_sonuc.rev`); asıl karaktere uygulanması Karar 8'deki
+  gibi.
+
+### 9.2 Özel mesaj (6b)
+
+- `ozel_mesaj{id, metin, zaman, herkese?}` host → yalnız alıcı; `ozel_alindi{id}` (✓ ulaştı); `ozel_yanit{id, metin}` oyuncu → yalnız GM.
+  Düz metin, en çok 500 karakter; oyuncu yanıtı dakikada en çok 10 (host sayar). Kopuk üyeye döndüğünde (ulaşmamışlar bir kez daha);
+  herkese = her üyeye ayrı kayıt. Savaş günlüğüne, kayda ve tekrar oynatmaya girmez; host üye başına son 50 mesajı bellekte tutar
+  (diriltmede yazışma geri gelmez, bilinen sınır).
+- Aktarıcı (yerel ağ) `kime`'yi yalnız alıcıya iletir; sekme bağdaştırıcısında herkes alır, alıcı olmayan süzer (aynı tarayıcı).
+- Arayüz: GM lobisinde üye satırında ✉ (okunmamış sayısı) ve "Herkese mesaj"; oyuncu lobisinde gelen kutusu + yanıt; savaş ekranında
+  sağ üstte ✉ düğmesi ve açılır panel (GM'de üye seçici). Bileşenler `src/screens/OdaMesaj.tsx` (tembel).
+
+Testler: `src/room/oda6.test.ts` (fark/birleştirme, sürüm, yetki, geçersiz, kilit, eski taban, kopma, diriltme, mesaj yalnız alıcıya,
+kopuk kuyruğu, herkese, sınırlar), `src/screens/oda6Canli.test.ts` (uygulama yapıştırıcısı uçtan uca, sekme bağlantısı).
+
+---
+
+## 10. ODA-7: internet taşıma katmanı (PLAN; kod yok, kullanıcı seçimi bekliyor)
+
+Hedef: D&D Beyond gibi her yerden erişim. Oyun tarafı hazır: GM cihazı yetkili tek taraf, aktarıcı yalnız zarfı yönlendirir
+(`src/room/aktarici.ts`, saf; `kimden`'i aktarıcı yazar, aday bağlantı + `Zarf.bag`, hız sınırı). İnternette yapılacak iş bu aktarıcıyı
+`wss://` ile barındırmak ve güvenlik eklerini koymaktır.
+
+### 10.1 Barındırma seçenekleri
+
+Fiyatlar 2026-12 itibarıyla kamuya açık fiyat sayfaları ve üçüncü taraf özetlerinden; bağlamadan önce resmî sayfada doğrulanmalı.
+Kullanım tahmini: 4 oyunculu bir oturumda saatte ≈300 komut → ≈1500 giden + birkaç yüz gelen küçük mesaj; savaş başında tek `anlik`
+(genelde < 200 kB, en kötü birkaç MB → parçalama zaten var).
+
+| Seçenek | Aylık maliyet | Kurulum | Gecikme (Türkiye) | Ölçek | Bakım |
+|---|---|---|---|---|---|
+| **A. VPS + mevcut Node aktarıcı** (ör. Hetzner CX22, Caddy ile TLS) | ≈€4–4,5 + alan adı (≈€10/yıl) | Orta: sunucu, alan adı, TLS, systemd, güvenlik duvarı | Tek bölge (DE/FI) ≈40–70 ms | Tek çekirdek binlerce WebSocket; yüzlerce eşzamanlı oda rahat | En yüksek: işletim sistemi yamaları, izleme, yedek, DoS |
+| **B. Cloudflare Workers + Durable Objects** (oda başına bir DO, WebSocket Hibernation) | Workers Paid $5 (kotalar içinde kalır); ücretsiz planda da SQLite DO var, sınırlı | Düşük–orta: `aktarici.ts` çekirdeği DO'ya ≈150–200 satır sarmalayıcı, `wrangler deploy`; `*.workers.dev` TLS hazır | Oda ilk açanın yakınına yerleşir (İstanbul PoP); ≈10–40 ms | Oda başına ayrı nesne: pratikte sınırsız; tek DO tek oda trafiği için fazlasıyla yeter | En düşük: sunucu yok; yalnız kod güncellemesi |
+| **C. Fly.io + mevcut Node aktarıcı** (Docker, `shared-cpu-1x` 256 MB) | ≈$2,2 (ücretsiz katman yok); en az 1 makine hep açık olmalı | Orta: Dockerfile, `fly deploy`; `*.fly.dev` TLS hazır | Seçilen bölge (fra/ams) ≈40–60 ms | Tek küçük VM yüzlerce oda; büyüyünce ölçeklenir | Düşük–orta: imaj, bölge, otomatik durdurma ayarı (WebSocket'i koparmasın) |
+| **D. Supabase Realtime** (Broadcast + Presence) | Ücretsiz: 200 eşzamanlı bağlantı, 100 mesaj/sn, 256 kB yük, aylık ≈2 M mesaj; 1 hafta boşta kalan proje uyur. Pro $25 | Orta–yüksek: SDK (tembel parça), anonim oturum, kanal yetkisi (RLS) | Supabase bölgesi (ör. eu-central) ≈40–70 ms | Ücretsiz planda 200 bağlantı ≈40 oda | Düşük ama **mimariye uymuyor**: sunucu tarafında aktarıcı mantığı yok, `kimden`'i istemci yazar (sahte gönderen), aday bağlantı/`bag` ve hız sınırı kurulamaz; yayın alıcı başına sayılır |
+
+**Öneri: B (Cloudflare Workers + Durable Objects).** Sebepler: saf aktarıcı çekirdeği olduğu gibi taşınır (mimari aynen: `kimden`'i
+aktarıcı yazar, aday bağlantı, hız sınırı); `wss` ve TLS hazır; oda başına ayrı nesne doğal yalıtım ve sınırsız ölçek; Hibernation ile
+boşta maliyet ≈0; sunucu bakımı yok; oda kodu rezervasyonu ve GM anahtarı için DO deposu hazır. Yedek: **C** (mevcut `aktariciNode.ts`
+değişmeden Docker'da). D'yi, sunucu tarafı mantığı olmadığı için önermem; Google girişi gerekirse sonra yalnız kimlik için eklenebilir.
+
+### 10.2 Güvenlik
+
+- **Oda kodu:** internet odasında 8 karakter, karışmayan 31 harfli alfabe (`0/O`, `1/I/L` yok; ≈31⁸ ≈ 8,5 × 10¹¹), `crypto.getRandomValues`.
+  Yerel ağda 6 hane kalır. Katılım adresi `…/?oda=<kod>` (QR zaten var). Dakikada 20 katılım denemesi kaynak başına (aktarıcıda var) +
+  kod başına başarısız deneme sayacı (10 yanlış → kod 10 dk kilit).
+- **wss zorunlu:** internet bağdaştırıcısı yalnız `wss://`; `ws://` yalnız yerel ağ ve geliştirme. Uygulama `https`'ten açılınca zaten
+  zorunlu (karışık içerik).
+- **GM kimliği (hesapsız):** oda açılışında GM cihazı 128 bitlik rastgele **GM anahtarı** üretir, yalnız kendi `localStorage`'ında
+  (`rpg-battle-oda-canli`) tutar; aktarıcı yalnız özetini (SHA-256) saklar. Kodu sahiplenmek ve diriltmek GM anahtarı ister; yanlış anahtar
+  `kod_dolu`. Böylece GM'in sekmesi kapanınca biri aynı kodu alıp sahte GM olamaz (bugün yerel ağda host gidince kod boşalıyor).
+  Oyuncuların oturum anahtarı (O1) aynen; katılım onayı internet odasında varsayılan açık (madde 7).
+- **Mesaj boyutu ve hız:** aktarıcıda bağlantı başına mesaj kovası (var); Workers WebSocket ileti sınırına göre `parcala` azamisi
+  (≈1 MiB altı) bağdaştırıcıda ayarlanır.
+- **Gizlilik:** görünüm süzgeci (O3) ev masası için yeterli; ham olaylar oyuncu cihazına gider. İnternette yabancılarla oynanacaksa
+  sıkı mod (host'un izdüşürdüğü durum) ayrı karar (madde 1).
+- **Çevrimdışı GM:** yetkili taraf GM cihazı; sunucuda oyun durumu yok. GM kopunca aktarıcı odayı **beklemede** tutar (kod GM anahtarına
+  ayrılı, varsayılan 24 saat, DO alarmıyla silinir); oyuncular "Game Master bağlı değil, bekleniyor…" görür, lobi ve kendi karakterleri
+  açık kalır, savaş donar. İstemcinin yeniden bağlanma döngüsü internet odasında uzun aralıkla sürer (ör. 4 sn × 45, sonra 30 sn).
+  GM dönünce O4 diriltmesi (aynı kod, kayıtlı savaş, üyeler anahtarlarıyla) çalışır. 24 saat dolunca kod serbest, oyuncular yeniden
+  davet edilir.
+
+### 10.3 APK, şifresiz bağlantı, mağaza politikası
+
+- Depoda henüz Android sarmalayıcı yok (APK ayrı görev). Android 9+ şifresiz trafiği varsayılan kapatır. İnternet odası `wss://`
+  olduğundan **şifresiz bağlantı izni gerekmez**; mağaza açısından sorun yok.
+- Yerel ağ (`ws://192.168…`) APK içinden ancak `network_security_config` ile genel şifresiz izinle (IP aralığı tanımlanamaz) olur. Play bunu
+  yasaklamaz ama Veri güvenliği formunda "aktarımda şifreleme" beyanıyla çelişir ve denetimde uyarı alır. **Öneri:** APK yalnız internet
+  odasını (wss) kullansın; yerel ağ, tarayıcıdan oda sunucusunun adresiyle açılınca (bugünkü yol) kalsın.
+- **Kullanıcı içeriği:** özel mesaj ve karakter/oda adları Play'in kullanıcı içeriği (UGC) politikasına girer: uygulama içinde
+  **bildir** ve **engelle/sustur**, kullanım koşulları ve iletişim yolu ister. ODA-7 kapsamına eklenecek: GM'in üyeyi odadan atması
+  (var: ret), oyuncunun bir üyeyi/GM'i susturması, "Bildir" (e-posta ya da form bağlantısı). Veri güvenliği formunda paylaşılan veri: görünen
+  ad, oda kodu, mesajlar (geçici, sunucuda saklanmaz).
+
+### 10.4 `RoomTransport` yeni bağlantıyı değişmeden alıyor mu
+
+**Evet (arayüz değişmez).** Doğrulandı: `katil/gonder(m, kime?, bag?)/dinle/durum/ayril` ve `BaglantiHatasi` nedenleri (`kod_dolu`,
+`oda_yok`, `kapali`, `hiz`) internet aktarıcısını karşılıyor; GM anahtarı uyuşmazlığı `kod_dolu`'ya düşer. Var olan `adapters/websocket.ts`
+`wss://` adresiyle aynen çalışır (`odaUrl` sayfa `https` ise `wss` kurar; yeni bağdaştırıcı = aynı sınıf + başka URL). Yapılacak tek tip
+değişikliği `TransportTuru` birleşimine bir ad (`'internet'`) ve arayüz etiketi; host, istemci, protokol, ekranlar değişmez.
+`baglantiSec` sırası: ayarlı internet adresi (`VITE_ODA_URL`) → yerel ağ → sekme. Çekirdek testleri (O1–O6) bellek hub'ında aynen
+koşar; DO sarmalayıcısı için `aktarici.test.ts`'teki senaryolar Miniflare ile.
+
+### 10.5 Aşama önerisi (seçimden sonra)
+
+1. ODA-7a (K–O): DO aktarıcısı (`worker/oda/`, `aktarici.ts` çekirdeği), GM anahtarı + kod rezervasyonu + 24 saat bekleme, 8 karakter kod,
+   `TransportTuru` `'internet'`, `VITE_ODA_URL`, uzun yeniden bağlanma; testler + Miniflare.
+2. ODA-7b (K): UGC araçları (sustur, bildir, kullanım koşulları bağlantısı), katılım onayı varsayılan açık, belge ve dağıtım talimatı
+   (PowerShell).
+3. Sonra: sıkı mod kararı (madde 1), Google girişi (yalnız kimlik).
+
