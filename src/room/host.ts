@@ -20,7 +20,8 @@ import { komutYetkisi } from './auth';
 import type { SavedCharacter } from '../rules/builder';
 import { anahtarUret } from './code';
 import { kanonikJson, ozet } from './hash';
-import { istemciMesajiMi, mesajMi, type Asama, type HostMesaji, type IstemciMesaji, type OdaOzeti, type SurumBilgisi, type UyeKarari, type UyeOzeti } from './protocol';
+import { karakterFarki, ucYonluBirlestir, yamaAlanlari, yamaUygula, type Yama } from './karakter';
+import { istemciMesajiMi, mesajMi, OZEL_MESAJ_AZAMI, type Asama, type HostMesaji, type IstemciMesaji, type OdaOzeti, type SurumBilgisi, type UyeKarari, type UyeOzeti } from './protocol';
 import { surumUyusmazligi } from './surum';
 import type { BaglantiDurumu, Rol, RoomTransport, Zarf } from './transport';
 
@@ -41,8 +42,22 @@ export interface HostUye {
   karar?: UyeKarari;
 }
 
-/** Görev ODA-4: host sayfası yeniden açılınca odayı aynı kodla diriltmek için saklanan üye bilgisi (kopyalar oda kaydında). */
-export interface KayitliUye { istemciId: string; ad: string; anahtar: string; rol: Rol; kopyalar: SavedCharacter[] }
+/**
+ * Görev ODA-4: host sayfası yeniden açılınca odayı aynı kodla diriltmek için saklanan üye bilgisi (kopyalar oda kaydında).
+ * Görev ODA-6a: `revler` kopyaların sürümü (yoksa 0).
+ */
+export interface KayitliUye { istemciId: string; ad: string; anahtar: string; rol: Rol; kopyalar: SavedCharacter[]; revler?: Record<string, number> }
+
+/** Görev ODA-6b: özel mesaj kaydı (Game Master ↔ tek oyuncu; savaş günlüğüne ve kayda girmez). */
+export interface OzelKayit { id: string; yon: 'gm' | 'oyuncu'; metin: string; zaman: string; alindi?: boolean; herkese?: true }
+
+/** Görev ODA-6a: GM düzenlemesinin sonucu. */
+export type DuzenlemeSonucu = 'tamam' | 'ayni' | 'yok' | 'kilitli';
+
+/** Görev ODA-6a: kopyanın son kaç sürümü saklanır (bu kadar eski tabandan gelen oyuncu yaması birleştirilir). */
+export const KARAKTER_GECMIS = 16;
+/** Görev ODA-6b: üye başına saklanan son mesaj; oyuncu yanıtı dakikada en çok. */
+export const OZEL_KAYIT_AZAMI = 50, OZEL_YANIT_DAKIKA = 10;
 
 /** Görev ODA-2: yetkisi denetlenmiş uzak komut (GM'in savaş ekranı çalıştırır, sonucu `komutSonucu` ile bildirir). */
 export interface UzakKomut { istemciId: string; istekId: string; cmd: Command; ctx: CommandContext; ownerId: string }
@@ -60,7 +75,11 @@ export type HostOlayi =
   /** Görev ODA-4: üyenin bağlantısı ya da kararı değişti. */
   | { tur: 'karar'; istemciId: string }
   /** Görev ODA-5: katılım onayı açıkken yeni biri katılmak istiyor (ya da istek kapandı). */
-  | { tur: 'katilim' };
+  | { tur: 'katilim' }
+  /** Görev ODA-6a: kopya değişti (GM, oyuncu ya da savaş sonucu); oda kaydına yazılır. */
+  | { tur: 'karakter_degisti'; istemciId: string; kopya: SavedCharacter; rev: number; kimden: string }
+  /** Görev ODA-6b: özel mesaj geldi ya da ulaştı. */
+  | { tur: 'mesaj'; istemciId: string };
 
 export interface HostSecenek {
   transport: RoomTransport;
@@ -91,6 +110,10 @@ export interface HostSecenek {
   katilimOnayi?: boolean;
   /** Görev ODA-4 (madde 8): savaş bitince kopyanın yeni durumu (`applyBattleResult`); null: savaşta değil. */
   sonuc?: (kopya: SavedCharacter, state: BattleState) => unknown;
+  /** Görev ODA-6a: kopyanın sorunları (`characterProblems`); oyuncunun değişikliği yeni sorun getirirse reddedilir. */
+  karakterSorunlari?: (kopya: SavedCharacter) => string[];
+  /** Görev ODA-6b: saat (ms; mesaj zamanı ve yanıt sınırı). Varsayılan `Date.now`. */
+  simdi?: () => number;
 }
 
 const asamaOf = (s: BattleState | null): Asama =>
@@ -116,7 +139,7 @@ export class OdaHost {
   private durumu: BattleState | null = null;
   private donem: number;
   /** Görev ODA-4: gönderilmeyi bekleyen savaş sonuçları (kopuk üye döndüğünde). */
-  private readonly sonuclar = new Map<string, Array<{ karakterId: string; durum: unknown; kimlik: string }>>();
+  private readonly sonuclar = new Map<string, Array<{ karakterId: string; durum: unknown; kimlik: string; rev?: number }>>();
   /** Görev ODA-5: onay bekleyen katılımlar (istemciId → istek). */
   private readonly bekleyenKatilim = new Map<string, { ad: string; m: IstemciMesaji & { t: 'katil' }; bag?: string }>();
   /** Görev ODA-5: katılım onayı açık mı. */
@@ -126,6 +149,14 @@ export class OdaHost {
   private oda: OdaBilgisi;
   private kapali = false;
   private readonly cozucu: Array<() => void> = [];
+  /** Görev ODA-6a: kopya sürümleri ve son sürümleri (karakter kimliği → …). */
+  private readonly revler = new Map<string, number>();
+  private readonly gecmis = new Map<string, Array<{ rev: number; kopya: SavedCharacter }>>();
+  /** Görev ODA-6b: üye başına özel mesajlar, GM'in okumadığı yanıt sayısı, oyuncu yanıt zamanları. */
+  private readonly ozel = new Map<string, OzelKayit[]>();
+  private readonly okunmadi = new Map<string, number>();
+  private readonly yanitZamani = new Map<string, number[]>();
+  private ozelSayaci = 0;
 
   constructor(s: HostSecenek) {
     this.s = s;
@@ -135,12 +166,16 @@ export class OdaHost {
     this.katilimOnayi = s.katilimOnayi ?? false;
     for (const u of s.oncekiUyeler ?? []) {
       this.uyeler.set(u.istemciId, { istemciId: u.istemciId, ad: u.ad, anahtar: u.anahtar, rol: u.rol, bagli: false, kopyalar: new Map(u.kopyalar.map((k) => [k.id, k])) });
+      for (const k of u.kopyalar) this.surumBaslat(k, u.revler?.[k.id] ?? 0);
     }
   }
 
   /** Görev ODA-4: diriltme için üyeler (anahtar + kopyalar). */
   kayitliUyeler(): KayitliUye[] {
-    return [...this.uyeler.values()].map((u) => ({ istemciId: u.istemciId, ad: u.ad, anahtar: u.anahtar, rol: u.rol, kopyalar: [...u.kopyalar.values()] }));
+    return [...this.uyeler.values()].map((u) => ({
+      istemciId: u.istemciId, ad: u.ad, anahtar: u.anahtar, rol: u.rol, kopyalar: [...u.kopyalar.values()],
+      revler: Object.fromEntries([...u.kopyalar.keys()].map((id) => [id, this.karakterRev(id)])),
+    }));
   }
 
   /** Görev ODA-4: bu `ownerId`'nin (karakter kopyası) sahibi üye, bağlı olsun olmasın. */
@@ -256,7 +291,10 @@ export class OdaHost {
       const liste = [...u.kopyalar.values()].flatMap((k) => {
         if (!Object.values(st.combatants).some((c) => c.ownerId === k.id && c.side === 'party')) return [];
         const durum = f(k, st);
-        return durum && typeof durum === 'object' ? [{ karakterId: k.id, durum, kimlik: `${this.donem}:${this.log.length}:${k.id}` }] : [];
+        if (!durum || typeof durum !== 'object') return [];
+        // Görev ODA-6a: kopya da sonucu taşır (yeni sürüm); sahibinin asıl karakterine uygulanması Karar 8'deki gibi.
+        const rev = this.surumYaz(u, { ...k, status: durum as SavedCharacter['status'] }, 'sonuc', ['status']);
+        return [{ karakterId: k.id, durum, kimlik: `${this.donem}:${this.log.length}:${k.id}`, rev }];
       });
       if (!liste.length) continue;
       this.sonuclar.set(u.istemciId, liste);
@@ -329,6 +367,53 @@ export class OdaHost {
     this.s.olay?.({ tur: 'istemler' });
   }
 
+  // ---- Görev ODA-6a: canlı karakter kâğıdı ----
+
+  /** Kopyanın odadaki sürümü (yoksa 0). */
+  karakterRev(karakterId: string): number { return this.revler.get(karakterId) ?? 0; }
+
+  /**
+   * Game Master kopyayı değiştirdi (seviye, ilham, Alignment, dinlenme, sihirbaz): yeni sürüm, sahibine anında. Savaş ve
+   * kurulumda kâğıt kilitli (HP ve durum savaş olaylarıyla akar).
+   */
+  karakterDuzenle(karakterId: string, yeni: SavedCharacter): DuzenlemeSonucu {
+    const u = this.uyesi(karakterId);
+    const k = u?.kopyalar.get(karakterId);
+    if (!u || !k || yeni.id !== karakterId) return 'yok';
+    if (this.kilitli()) return 'kilitli';
+    const yama = karakterFarki(k, yeni);
+    if (!yama.length) return 'ayni';
+    this.surumYaz(u, yamaUygula(k, yama), 'gm', yamaAlanlari(yama));
+    return 'tamam';
+  }
+
+  // ---- Görev ODA-6b: özel mesaj ----
+
+  /** Üyeyle yazışma (eskiden yeniye). */
+  mesajlar(istemciId: string): readonly OzelKayit[] { return this.ozel.get(istemciId) ?? []; }
+  /** GM'in okumadığı yanıt sayısı; `okundu` sıfırlar. */
+  okunmamis(istemciId: string): number { return this.okunmadi.get(istemciId) ?? 0; }
+  okundu(istemciId: string): void { if (this.okunmadi.delete(istemciId)) this.s.olay?.({ tur: 'mesaj', istemciId }); }
+
+  /** GM'den tek üyeye özel mesaj (kopuksa döndüğünde gider). Metin boş ya da uzunsa null. */
+  ozelGonder(istemciId: string, metin: string, herkese?: true): OzelKayit | null {
+    const u = this.uyeler.get(istemciId);
+    const m = metin.trim();
+    if (!u || !m || m.length > OZEL_MESAJ_AZAMI) return null;
+    const k: OzelKayit = { id: `m${++this.ozelSayaci}-${this.donem}`, yon: 'gm', metin: m, zaman: this.saat(), ...(herkese ? { herkese } : {}) };
+    this.ozelEkle(istemciId, k);
+    if (u.bagli) this.ozelYolla(istemciId, k);
+    this.s.olay?.({ tur: 'mesaj', istemciId });
+    return k;
+  }
+
+  /** Herkese (her üyeye ayrı kayıt; okundu bilgisi kişi başına). */
+  ozelHerkese(metin: string): number {
+    let n = 0;
+    for (const id of this.uyeler.keys()) if (this.ozelGonder(id, metin, true)) n++;
+    return n;
+  }
+
   async kapat(neden = 'kapandi'): Promise<void> {
     if (this.kapali) return;
     for (const id of [...this.istemler.keys()]) this.istemKapat(id);
@@ -361,6 +446,75 @@ export class OdaHost {
   }
 
   // ---- iç ----
+
+  private kilitli(): boolean { return this.asama === 'savas' || this.asama === 'kurulum'; }
+  private saat(): string { return new Date((this.s.simdi ?? Date.now)()).toISOString(); }
+
+  private surumBaslat(k: SavedCharacter, rev: number): void {
+    this.revler.set(k.id, rev);
+    this.gecmis.set(k.id, [{ rev, kopya: k }]);
+  }
+
+  /** Kopyanın yeni sürümü: geçmişe, üyeye, sahibine (`sonuc` hariç: o `karakter_sonuc` ile gider) ve GM'e. */
+  private surumYaz(u: HostUye, kopya: SavedCharacter, kimden: string, alanlar: string[], cakisan?: string[]): number {
+    const rev = this.karakterRev(kopya.id) + 1;
+    this.revler.set(kopya.id, rev);
+    const g = [...(this.gecmis.get(kopya.id) ?? []), { rev, kopya }];
+    this.gecmis.set(kopya.id, g.slice(-KARAKTER_GECMIS));
+    u.kopyalar.set(kopya.id, kopya);
+    if (kimden !== 'sonuc') this.kopyaYolla(u, kopya.id, kimden, alanlar, cakisan);
+    this.s.olay?.({ tur: 'karakter_degisti', istemciId: u.istemciId, kopya, rev, kimden });
+    return rev;
+  }
+
+  private kopyaYolla(u: HostUye, karakterId: string, kimden: string, alanlar: string[], cakisan?: string[]): void {
+    const kopya = u.kopyalar.get(karakterId);
+    if (!kopya || !u.bagli) return;
+    this.gonder({ t: 'karakter_degisti', karakterId, rev: this.karakterRev(karakterId), kopya, kimden, alanlar, ...(cakisan?.length ? { cakisan } : {}) }, u.istemciId);
+  }
+
+  /** Oyuncunun yaması: taban sürüm güncelse doğrudan, eskiyse üç yönlü birleştirme (çakışan alanda oda/GM kazanır). */
+  private karakterDegistirAl(u: HostUye, karakterId: string, tabanRev: number, yama: Yama): void {
+    const red = (neden: 'gecersiz' | 'kilitli' | 'eski' | 'yetki', ayrinti?: string) =>
+      this.gonder({ t: 'karakter_red', karakterId, neden, ...(ayrinti ? { ayrinti } : {}) }, u.istemciId);
+    const simdiki = u.kopyalar.get(karakterId);
+    if (!simdiki) { red('yetki'); return; }
+    if (this.kilitli()) { red('kilitli'); return; }
+    const taban = this.gecmis.get(karakterId)?.find((x) => x.rev === tabanRev)?.kopya;
+    // Taban artık geçmişte yok: güncel kopya gider, istemci onun üstüne yeniden kurar.
+    if (!taban) { red('eski'); this.kopyaYolla(u, karakterId, 'oda', []); return; }
+    const oyuncu = { ...yamaUygula(taban, yama), id: karakterId };
+    const b = tabanRev === this.karakterRev(karakterId) ? { sonuc: oyuncu, cakisan: [] } : ucYonluBirlestir(taban, simdiki, oyuncu);
+    const fark = karakterFarki(simdiki, b.sonuc);
+    if (!fark.length) { this.kopyaYolla(u, karakterId, u.istemciId, [], b.cakisan); return; }
+    const sorun = this.s.karakterSorunlari;
+    if (sorun) {
+      const once = new Set(sorun(simdiki));
+      const yeni = sorun(b.sonuc).filter((x) => !once.has(x));
+      if (yeni.length) { red('gecersiz', yeni[0]); return; }
+    }
+    this.surumYaz(u, b.sonuc, u.istemciId, yamaAlanlari(fark), b.cakisan);
+  }
+
+  private ozelEkle(istemciId: string, k: OzelKayit): void {
+    const l = [...(this.ozel.get(istemciId) ?? []), k];
+    this.ozel.set(istemciId, l.slice(-OZEL_KAYIT_AZAMI));
+  }
+
+  private ozelYolla(istemciId: string, k: OzelKayit): void {
+    this.gonder({ t: 'ozel_mesaj', id: k.id, metin: k.metin, zaman: k.zaman, ...(k.herkese ? { herkese: k.herkese } : {}) }, istemciId);
+  }
+
+  private ozelYanitAl(u: HostUye, id: string, metin: string): void {
+    const simdi = (this.s.simdi ?? Date.now)();
+    const z = (this.yanitZamani.get(u.istemciId) ?? []).filter((x) => simdi - x < 60_000);
+    if (z.length >= OZEL_YANIT_DAKIKA || this.mesajlar(u.istemciId).some((x) => x.id === id)) { this.bozuk++; return; }
+    z.push(simdi);
+    this.yanitZamani.set(u.istemciId, z);
+    this.ozelEkle(u.istemciId, { id, yon: 'oyuncu', metin: metin.trim(), zaman: this.saat() });
+    this.okunmadi.set(u.istemciId, this.okunmamis(u.istemciId) + 1);
+    this.s.olay?.({ tur: 'mesaj', istemciId: u.istemciId });
+  }
 
   private gonder(m: HostMesaji, kime?: string, bag?: string): void {
     if (!this.kapali) this.s.transport.gonder(m, kime, bag);
@@ -419,6 +573,13 @@ export class OdaHost {
         this.durumYay();
         return;
       case 'komut': this.komutAl(u, m.istekId, m.cmd); return;
+      case 'karakter_degistir': this.karakterDegistirAl(u, m.karakterId, m.tabanRev, m.yama); return;
+      case 'ozel_yanit': this.ozelYanitAl(u, m.id, m.metin); return;
+      case 'ozel_alindi': {
+        const k = this.mesajlar(u.istemciId).find((x) => x.id === m.id && x.yon === 'gm');
+        if (k && !k.alindi) { k.alindi = true; this.s.olay?.({ tur: 'mesaj', istemciId: u.istemciId }); }
+        return;
+      }
       case 'zar_cevap': {
         const i = this.istemler.get(m.istekId);
         if (!i || i.istemciId !== u.istemciId || i.tur !== 'zar') { this.bozuk++; return; }
@@ -495,6 +656,10 @@ export class OdaHost {
       else this.ozetGonder(kimden);
     } else if (this.log.length || eski) this.anlikGonder(kimden);
     this.sonucYolla(kimden);
+    // Görev ODA-6a: dönen üyeye kopyalarının güncel hâli (kopukken GM değiştirmiş olabilir; istemci kendi değişikliğini birleştirir).
+    if (eski) for (const id of u.kopyalar.keys()) this.kopyaYolla(u, id, 'oda', []);
+    // Görev ODA-6b: ulaşmamış özel mesajlar.
+    for (const k of this.mesajlar(kimden)) if (k.yon === 'gm' && !k.alindi) this.ozelYolla(kimden, k);
   }
 
   private karakterAl(u: HostUye, kopya: SavedCharacter): void {
@@ -506,8 +671,18 @@ export class OdaHost {
       this.gonder({ t: 'karakter_red', karakterId: kopya.id, neden: 'gecersiz', ayrinti: 'kimlik' }, u.istemciId);
       return;
     }
-    u.kopyalar.set(kopya.id, kopya);
     if (u.rol === 'izleyici') u.rol = 'oyuncu';
+    // Görev ODA-6a: ilk gönderim sürüm 0; aynı kopyanın yeniden gönderimi tam değişiklik (yeni sürüm).
+    const eski = u.kopyalar.get(kopya.id);
+    if (eski) {
+      const fark = karakterFarki(eski, kopya);
+      if (fark.length) this.surumYaz(u, kopya, u.istemciId, yamaAlanlari(fark)); else this.kopyaYolla(u, kopya.id, u.istemciId, []);
+      this.durumYay();
+      return;
+    }
+    u.kopyalar.set(kopya.id, kopya);
+    this.surumBaslat(kopya, 0);
+    this.kopyaYolla(u, kopya.id, u.istemciId, []);
     this.s.olay?.({ tur: 'karakter_geldi', istemciId: u.istemciId, kopya });
     this.durumYay();
   }

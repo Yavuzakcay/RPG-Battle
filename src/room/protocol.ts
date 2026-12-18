@@ -6,10 +6,16 @@
  */
 import type { BattleEvent, BattleState, Command } from '../battle/types';
 import type { SavedCharacter } from '../rules/builder';
+import { yamaGecerli, type Yama } from './karakter';
 import type { Rol } from './transport';
 
-/** Protokol sürümü: mesaj biçimi değişince artar (katılımda eşit olmalı). */
-export const ODA_PROTOKOL = 1;
+/**
+ * Protokol sürümü: mesaj biçimi değişince artar (katılımda eşit olmalı). 2: Görev ODA-6 (canlı karakter kâğıdı
+ * `karakter_degistir`/`karakter_degisti`, özel mesaj `ozel_mesaj`/`ozel_yanit`/`ozel_alindi`).
+ */
+export const ODA_PROTOKOL = 2;
+/** Görev ODA-6b: özel mesajın azami uzunluğu (karakter). */
+export const OZEL_MESAJ_AZAMI = 500;
 /** Tek mesajın azami boyutu (JSON karakter sayısı); büyük `anlik` parçalanır. */
 export const MESAJ_AZAMI = 4_000_000;
 
@@ -24,6 +30,8 @@ export interface SurumBilgisi {
   /** `defaultRuleVersion()`: yeni savaşın kural sürümü. */
   kuralSurumu: number;
 }
+
+export type KarakterRedNedeni = 'gecersiz' | 'dolu' | 'kilitli' | 'eski' | 'yetki';
 
 /** Görev ODA-5: `onay` = Game Master katılımı reddetti (katılım onayı açıkken). */
 export type RedNedeni = 'surum' | 'anahtar' | 'dolu' | 'kilitli' | 'kapali' | 'onay';
@@ -52,6 +60,12 @@ export type IstemciMesaji =
   | ({ t: 'katil'; istemciId: string; ad: string; anahtar?: string; sonSeq?: number; donem?: number } & SurumBilgisi)
   | { t: 'karakter_gonder'; kopya: SavedCharacter }
   | { t: 'karakter_geri_al'; karakterId: string }
+  /** Görev ODA-6a: oyuncu kendi kopyasını değiştirdi (`tabanRev` sürümünden yama; host birleştirir). */
+  | { t: 'karakter_degistir'; karakterId: string; tabanRev: number; yama: Yama }
+  /** Görev ODA-6b: oyuncunun Game Master'a yanıtı (yalnız GM görür). */
+  | { t: 'ozel_yanit'; id: string; metin: string }
+  /** Görev ODA-6b: özel mesaj bu cihaza ulaştı. */
+  | { t: 'ozel_alindi'; id: string }
   | { t: 'komut'; istekId: string; cmd: Command; tabanSeq: number }
   | { t: 'zar_cevap'; istekId: string; degerler?: number[]; otomatik?: true }
   | { t: 'tepki_cevap'; istekId: string; cevap: unknown }
@@ -73,8 +87,18 @@ export type HostMesaji =
    */
   | { t: 'anlik'; donem: number; tabanSeq: number; durum?: BattleState; olaylar: BattleEvent[] }
   | { t: 'olaylar'; donem: number; ilkSeq: number; olaylar: BattleEvent[]; istekId?: string; kimden?: string }
-  /** Karakter kopyası kabul edilmedi (geçersiz, oda dolu, savaş sürüyor). */
-  | { t: 'karakter_red'; karakterId: string; neden: 'gecersiz' | 'dolu' | 'kilitli'; ayrinti?: string }
+  /**
+   * Karakter kopyası ya da değişikliği kabul edilmedi (geçersiz, oda dolu, savaş sürüyor). Görev ODA-6a: `eski` (taban
+   * sürüm geçmişte yok; ardından güncel kopya gelir), `yetki` (başkasının karakteri).
+   */
+  | { t: 'karakter_red'; karakterId: string; neden: KarakterRedNedeni; ayrinti?: string }
+  /**
+   * Görev ODA-6a: kopyanın odadaki güncel hâli (yalnız sahibine). `kimden`: değiştiren (`gm`, oyuncunun istemciId'si ya
+   * da `oda`: katılımda eşitleme). `alanlar`: değişen alanlar (bildirim); `cakisan`: oyuncunun GM yüzünden atılan alanları.
+   */
+  | { t: 'karakter_degisti'; karakterId: string; rev: number; kopya: SavedCharacter; kimden: string; alanlar: string[]; cakisan?: string[] }
+  /** Görev ODA-6b: Game Master'ın özel mesajı (yalnız alıcıya; `herkese`: herkese gönderilenin kopyası). */
+  | { t: 'ozel_mesaj'; id: string; metin: string; zaman: string; herkese?: true }
   | { t: 'komut_red'; istekId: string; neden: 'yetki' | 'gecersiz' | 'bekle' | 'izleyici'; hata?: string }
   | { t: 'zar_iste'; istekId: string; istek: unknown }
   | { t: 'tepki_sor'; istekId: string; istek: unknown; sureMs: number }
@@ -84,7 +108,7 @@ export type HostMesaji =
   | { t: 'ozet'; donem: number; seq: number; hash: string }
   | { t: 'uye_durumu'; istemciId: string; bagli: boolean; karar?: UyeKarari }
   /** Görev ODA-4 (madde 8): savaş sonu karakter durumu (HP/kaynak/slot/Exhaustion); `kimlik` aynı sonucu bir kez uygulamak için. */
-  | { t: 'karakter_sonuc'; karakterId: string; durum: unknown; kimlik: string }
+  | { t: 'karakter_sonuc'; karakterId: string; durum: unknown; kimlik: string; /** Görev ODA-6a: sonuçla kopyanın yeni sürümü. */ rev?: number }
   | { t: 'oda_kapandi'; neden: string };
 
 /** Büyük mesajın parçası (O5 aktarıcısının boyut sınırı için; bellek ve sekmede gerekmez). */
@@ -103,6 +127,8 @@ const REDLER: readonly string[] = ['surum', 'anahtar', 'dolu', 'kilitli', 'kapal
 const ASAMALAR: readonly string[] = ['lobi', 'kurulum', 'savas', 'bitti'];
 const KARARLAR: readonly string[] = ['bekle', 'yz', 'gm'];
 const strArr = (v: unknown): v is string[] => arr(v) && v.every(str);
+const metin = (v: unknown): v is string => str(v) && v.trim().length > 0 && v.length <= OZEL_MESAJ_AZAMI;
+const KARAKTER_REDLER: readonly string[] = ['gecersiz', 'dolu', 'kilitli', 'eski', 'yetki'];
 
 /** Tür başına alan denetimi (boyut ayrı). */
 const DENETIM: Record<string, (m: Record<string, unknown>) => boolean> = {
@@ -110,6 +136,9 @@ const DENETIM: Record<string, (m: Record<string, unknown>) => boolean> = {
     && int(m.protokol) && str(m.uygulama) && num(m.kuralSurumu),
   karakter_gonder: (m) => obj(m.kopya) && str(m.kopya.id) && obj(m.kopya.sheet),
   karakter_geri_al: (m) => str(m.karakterId),
+  karakter_degistir: (m) => str(m.karakterId) && int(m.tabanRev) && (m.tabanRev as number) >= 0 && yamaGecerli(m.yama),
+  ozel_yanit: (m) => str(m.id) && metin(m.metin),
+  ozel_alindi: (m) => str(m.id),
   komut: (m) => str(m.istekId) && obj(m.cmd) && str(m.cmd.type) && int(m.tabanSeq),
   zar_cevap: (m) => str(m.istekId) && (m.otomatik === true || (arr(m.degerler) && m.degerler.every(num))),
   tepki_cevap: (m) => str(m.istekId),
@@ -131,9 +160,12 @@ const DENETIM: Record<string, (m: Record<string, unknown>) => boolean> = {
   bekleniyor: (m) => str(m.kim) && (m.tur === 'zar' || m.tur === 'tepki'),
   istem_iptal: (m) => str(m.istekId),
   ozet: (m) => int(m.donem) && int(m.seq) && str(m.hash),
-  karakter_red: (m) => str(m.karakterId) && ['gecersiz', 'dolu', 'kilitli'].includes(m.neden as string) && opt(m.ayrinti, str),
+  karakter_red: (m) => str(m.karakterId) && KARAKTER_REDLER.includes(m.neden as string) && opt(m.ayrinti, str),
+  karakter_degisti: (m) => str(m.karakterId) && int(m.rev) && obj(m.kopya) && m.kopya.id === m.karakterId && obj(m.kopya.sheet) && str(m.kimden)
+    && strArr(m.alanlar) && opt(m.cakisan, strArr),
+  ozel_mesaj: (m) => str(m.id) && metin(m.metin) && str(m.zaman) && (m.herkese === undefined || m.herkese === true),
   uye_durumu: (m) => str(m.istemciId) && typeof m.bagli === 'boolean' && (m.karar === undefined || KARARLAR.includes(m.karar as string)),
-  karakter_sonuc: (m) => str(m.karakterId) && obj(m.durum) && str(m.kimlik),
+  karakter_sonuc: (m) => str(m.karakterId) && obj(m.durum) && str(m.kimlik) && opt(m.rev, int),
   oda_kapandi: (m) => str(m.neden),
   parca: (m) => str(m.kimlik) && int(m.i) && int(m.n) && (m.n as number) > 0 && (m.i as number) >= 0 && (m.i as number) < (m.n as number) && str(m.veri),
 };
@@ -152,7 +184,7 @@ export function mesajMi(x: unknown, azami = MESAJ_AZAMI): x is OdaMesaji {
 
 /** İstemciden host'a gidebilecek tür mü (host yalnız bunları işler). */
 export const istemciMesajiMi = (m: OdaMesaji): m is IstemciMesaji =>
-  ['katil', 'karakter_gonder', 'karakter_geri_al', 'komut', 'zar_cevap', 'tepki_cevap', 'yakala', 'ayril', 'nabiz'].includes(m.t);
+  ['katil', 'karakter_gonder', 'karakter_geri_al', 'karakter_degistir', 'ozel_yanit', 'ozel_alindi', 'komut', 'zar_cevap', 'tepki_cevap', 'yakala', 'ayril', 'nabiz'].includes(m.t);
 
 /** Büyük mesajı `azami` karakterlik parçalara böler (sığıyorsa tek öğe: mesajın kendisi). */
 export function parcala(m: OdaMesaji, kimlik: string, azami = MESAJ_AZAMI): OdaMesaji[] {
