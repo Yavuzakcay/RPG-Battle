@@ -54,7 +54,11 @@ export interface OdaAyarlar {
  * Görev ODA-1: çevrimiçi odada oyuncunun gönderdiği karakter kopyası (asıl kayıt oyuncunun cihazında kalır).
  * `kopyaZamani`: Karar 8 (savaş sonucu dönüşünde asıl karakter bu tarihten sonra değiştiyse sorulur; O2+).
  */
-export interface CevrimiciGirdi { karakterId: string; istemciId: string; kopya: SavedCharacter; kopyaZamani: string }
+export interface CevrimiciGirdi {
+  karakterId: string; istemciId: string; kopya: SavedCharacter; kopyaZamani: string;
+  /** Görev ODA-6a: kopyanın odadaki sürümü (canlı karakter kâğıdı); yoksa 0. */
+  rev?: number;
+}
 
 export interface SonSavas { zaman: string; harita: string; sonuc: 'zafer' | 'yenilgi' | 'bitmedi' }
 
@@ -143,7 +147,7 @@ function cevrimiciOf(v: unknown): CevrimiciGirdi[] {
     const k = g.kopya as { id?: unknown; sheet?: unknown } | null;
     if (typeof g.karakterId !== 'string' || typeof g.istemciId !== 'string' || !k || typeof k !== 'object' || k.id !== g.karakterId || !k.sheet) continue;
     if (out.some((o) => o.karakterId === g.karakterId)) continue;
-    out.push({ karakterId: g.karakterId, istemciId: g.istemciId, kopya: g.kopya as SavedCharacter, kopyaZamani: typeof g.kopyaZamani === 'string' ? g.kopyaZamani : '' });
+    out.push({ karakterId: g.karakterId, istemciId: g.istemciId, kopya: g.kopya as SavedCharacter, kopyaZamani: typeof g.kopyaZamani === 'string' ? g.kopyaZamani : '', ...(Number.isInteger(g.rev) && (g.rev as number) > 0 ? { rev: g.rev as number } : {}) });
   }
   return out.slice(0, MAX_PARTY);
 }

@@ -18,9 +18,10 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const KURU = process.argv.includes('--kuru');
-const kok = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const kok = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const yol = (p) => path.join(kok, p);
 const oku = (p) => fs.readFileSync(yol(p), 'utf8');
 /** Sayıların kaynak metnini koruyan okuma (`6.0` → `6.0`). */

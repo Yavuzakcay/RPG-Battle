@@ -201,6 +201,8 @@ import { SoundPanel } from './ui/SoundPanel';
 
 // Zar tepsisi (animasyon) ayrı, tembel parça: ilk zar atılınca yüklenir.
 const DiceTray = lazy(() => import('./ui/DiceTray'));
+// Görev ODA-6b: çevrimiçi odada özel mesaj düğmesi (Game Master ve oyuncu; yalnız odada yüklenir).
+const OdaMesajDugmesi = lazy(() => import('./screens/OdaMesaj').then((m) => ({ default: m.OdaMesajDugmesi })));
 // Kuyruk MB6: havada inme irtifa seçici (yalnız bu kipte yüklenir).
 const DismountPicker = lazy(() => import('./ui/DismountPicker'));
 // Hareketli harita katmanı (Adım 10c, Görev M): ayrı parça, savaş ekranı açılınca yüklenir.
@@ -4158,10 +4160,13 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
       <button type="button" onClick={() => props.onExit(session.state)}>{props.exitLabel ?? t().odaCevrimici.leaveWatch}</button>
     </div>
   ) : kararBar;
+  const mesajDugmesi = odaHost || props.watch
+    ? <Suspense fallback={null}><OdaMesajDugmesi gm={!props.watch} {...(odaId ? { odaId } : {})} /></Suspense>
+    : null;
   if (!portrait) {
     return (
       <div className={`mb-screen${props.watch && !watchCtl ? ' watching' : ''}`}>
-        {watchBar}
+        {watchBar}{mesajDugmesi}
         {stageNode}
         <p className="portrait-hint">{B.portrait}</p>
       </div>
@@ -4173,7 +4178,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const canCancel = mode !== 'idle' || !!moveAim || !!jumpAim;
   return (
     <div className={`mb-screen portrait${props.watch && !watchCtl ? ' watching' : ''}`}>
-      {watchBar}
+      {watchBar}{mesajDugmesi}
       <div className="pt-top" ref={setPtTop} />
       <div className="pt-map" ref={setPtMap}>{stageNode}</div>
       <div className={`pt-sheet${sheetOpen ? ' open' : ''}`} data-testid="sheet" role="region" aria-label={S.label}

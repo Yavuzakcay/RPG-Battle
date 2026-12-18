@@ -61,8 +61,11 @@ export const ESIK = { alt: 45, ust: 160, delik: 55, delikMinPx: 3, yesilFark: 20
   /** Gölgeli macenta delik (manifest `macentaDelik`, IKON-KUCUK-TUR): çekirdek ve gevşek büyüme eşikleri, bileşen boyu (kaynak px; golgeliDelikler). */
   delikG: 0.3, delikMin: 25, delikBG: 20, delikOran: 0.2, delikGevsekR: 40, delikGevsekB: -15, delikGevsekS: 0.75, delikGevsekPembe: 15, delikBGSoluk: 5, delikS: 0.65, delikBuyu: 4, delikEnAz: 4, delikEnCok: 2500 };
 
-/** Zemin kipi: köşeden okunan zemin rengi macentaysa 'macenta', değilse 'yesil' (önceki sayfaların hepsi). */
-export const zeminKipi = (zemin) => (isMagenta(zemin[0], zemin[1], zemin[2]) ? 'macenta' : 'yesil');
+/** Zemin kipi: köşeden okunan zemin rengi macenta ya da pembeyse (YADIGAR-IKON: #FF69B4) 'macenta', değilse 'yesil'. */
+export const zeminKipi = ([r, g, b]) => (isMagenta(r, g, b) || (r - g > 90 && b - g > 40) ? 'macenta' : 'yesil');
+
+/** Yeşil zemin pikseli (serbest dizili yeşil sayfada nesne kutuları; `isMagenta`'nın karşılığı). */
+export const yesilZemin = (r, g, b) => g - Math.max(r, b) > 90;
 
 /** Zemin tonu (taşkın dolgu ve delik adayı; gevşek, uzaklık eşiğiyle birlikte): yeşilde G baskın, macentada macenta fazlası min(R, B) − G > 0. */
 const ZEMIN_TONU = {
@@ -241,13 +244,14 @@ export function hucreler(W, H, sayfa) {
 }
 
 /**
- * Görev IKON-KUCUK-TUR: serbest dizili sayfa (`yerlesim: "bilesen"`; ızgara yok). Nesneler sayfa kenarından macenta taşkın dolgusuyla
+ * Görev IKON-KUCUK-TUR: serbest dizili sayfa (`yerlesim: "bilesen"`; ızgara yok; YADIGAR-IKON'dan beri yeşil zemin de, `zeminMi` =
+ * `yesilZemin`: silah ailesi sayfalarında alt sıra ortalı, ızgaraya oturmuyor). Nesneler sayfa kenarından zemin taşkın dolgusuyla
  * (madalyon çekirdeği `edgeKeyMask`) bağlı bileşen olarak bulunur; en büyük `n` bileşen nesnedir, kalan küçük parçalar (alev ucu,
  * kopuk kıvılcım) kutusu `birlesme` px içindeki nesneye katılır. Kutular okuma sırasıyla (üst sıra soldan sağa, sonra alt sıra)
  * ve `pay` px payla döner; öğe sırası = okuma sırası. Kırpım, anahtar ve kare tuvale sığdırma ızgaralı sayfayla aynı (aynı doluluk).
  */
-export function bilesenKutulari(data, W, H, n, { pay = 16, birlesme = 48, enAz = 400 } = {}) {
-  const comps = components(edgeKeyMask(data, W, H, isMagenta), W, H, 20).sort((a, b) => b.area - a.area);
+export function bilesenKutulari(data, W, H, n, { pay = 16, birlesme = 48, enAz = 400, zeminMi = isMagenta } = {}) {
+  const comps = components(edgeKeyMask(data, W, H, zeminMi), W, H, 20).sort((a, b) => b.area - a.area);
   const ana = comps.slice(0, n).filter((c) => c.area >= enAz).map((c) => ({ ...c }));
   for (const c of comps.slice(n)) {
     const ara = (k) => Math.max(0, k.x0 - c.x1, c.x0 - k.x1, k.y0 - c.y1, c.y0 - k.y1);
@@ -677,7 +681,7 @@ export async function sayfaIsle(dosyaYolu, sayfa, hepsiniTut, tamDespill = new S
   const out = [];
   // Görev IKON-KUCUK-TUR: serbest dizili sayfada hücre yerine nesne kutusu (bağlı bileşen; pay kutuya dahil, ek taşma payı yok).
   const serbest = sayfa.yerlesim === 'bilesen';
-  const rects = serbest ? bilesenKutulari(data, W, H, sayfa.ogeler.filter((o) => o?.id).length) : hucreler(W, H, sayfa);
+  const rects = serbest ? bilesenKutulari(data, W, H, sayfa.ogeler.filter((o) => o?.id).length, { zeminMi: zeminKipi(zemin) === 'macenta' ? isMagenta : yesilZemin }) : hucreler(W, H, sayfa);
   for (let k = 0; k < rects.length && k < sayfa.ogeler.length; k++) {
     const o = sayfa.ogeler[k];
     if (!o?.id) { out.push({ hucre: k + 1, id: null }); continue; }
@@ -724,7 +728,7 @@ function sar(t, n) {
 const xml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 /** Etiketli kontrol görseli: her hücrede işlenmiş ikon (dama zemin üstünde), altında "#n kimlik"; ezilen/atlanan/belirsiz işaretli. */
-async function kontrolGorseli(ad, sayfa, sonuc, son, belirsizIdler, kayitsiz, hedef) {
+export async function kontrolGorseli(ad, sayfa, sonuc, son, belirsizIdler, kayitsiz, hedef) {
   const C = 200; const ET = 58; const K = sayfa.kolon; const R = Math.ceil(sonuc.length / K);
   const W = K * C; const H = 34 + R * (C + ET);
   const dama = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs><pattern id="d" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#8a8f98"/><rect width="10" height="10" fill="#6e737c"/><rect x="10" y="10" width="10" height="10" fill="#6e737c"/></pattern></defs><rect width="${W}" height="${H}" fill="#1d2026"/>${sonuc.map((s, i) => `<rect x="${(i % K) * C + 4}" y="${34 + Math.floor(i / K) * (C + ET) + 4}" width="${C - 8}" height="${C - 8}" fill="url(#d)"/>`).join('')}</svg>`);

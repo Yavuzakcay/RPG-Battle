@@ -14,7 +14,9 @@ import { SegRow } from '../ui/settings/SegRow';
 import { DICE_MODES, type DiceMode } from '../rules/manualDice';
 import { HP_VIS, setRoomOverlay, type HpVis, type RoomOverlay } from '../oda/active';
 import { overlayOf, rulesSummary, cleanName, ODA_AD_MAX, type AiDiff, type Oda, type OdaKurallar } from '../oda/model';
-import { createRoom, deleteRoom, isLocked, joinRoom, leaveRoom, loadRooms, renameRoom, saveRooms, unlockRoom, updateRoom } from '../oda/store';
+import { createRoom, deleteRoom, isLocked, joinRoom, leaveRoom, loadRooms, renameRoom, saveRooms, unlockRoom, updateOnlineCopy, updateRoom } from '../oda/store';
+import { kanonikJson } from '../room/hash';
+import { hostKopyaDuzenle } from './odaCanli';
 import { journeyEnabled } from '../app/features';
 import { storedCarryRule } from '../ui/carrySetting';
 import { loadSettings } from '../app/discovery';
@@ -129,6 +131,8 @@ export function OdaKur(props: {
   onResume?: (odaId: string) => void; roomId?: string;
   /** ANA-MENU-SADELESTIR: odaya bağlı olmayan kayıtlı savaşı aç (eski Hızlı savaş kaydı; App yükler). */
   onResumeUnbound?: () => void;
+  /** Görev ODA-6a: çevrimiçi kopyayı sihirbazda düzenle (App sihirbazı açar, kayıt kopyaya gider). */
+  onEditCopy?: (c: SavedCharacter, odaId: string) => void;
 }) {
   const O = t().oda, C = t().common;
   const [rooms, commit] = useRooms();
@@ -151,16 +155,25 @@ export function OdaKur(props: {
     const copyIds = new Set(room.cevrimici.map((g) => g.karakterId));
     const characters = copyIds.size ? [...props.characters.filter((c) => !copyIds.has(c.id)), ...room.cevrimici.map((g) => g.kopya)] : props.characters;
     const onUpdate = props.onUpdateCharacters;
+    // Görev ODA-6a: GM'in kopyadaki değişikliği (seviye, ilham, Alignment, dinlenme) host'a ve sahibine; host yoksa yalnız oda kaydına.
+    const updateCharacters = (list: SavedCharacter[]) => {
+      for (const c of list) {
+        const g = room.cevrimici.find((x) => x.karakterId === c.id);
+        if (!g || kanonikJson(g.kopya) === kanonikJson(c)) continue;
+        if (hostKopyaDuzenle(room.id, c) === null) change((o) => updateOnlineCopy(o, c, g.rev ?? 0));
+      }
+      onUpdate?.(copyIds.size ? list.flatMap((c) => (!copyIds.has(c.id) ? [c] : props.characters.filter((x) => x.id === c.id))) : list);
+    };
     return (
       <GmScreen characters={characters} room={room} locked={locked} onRoomChange={change} autoParty={fresh === room.id}
         {...(locked ? { roomTop: <RoomLockNote onUnlock={() => change((o) => unlockRoom(o))} {...(props.onResume ? { onBackToBattle: () => props.onResume?.(room.id) } : {})} /> } : {})}
         onBack={() => setSel(null)} backLabel={O.back} title={`${O.createTitle}: ${room.ad}`}
         onStart={(s, gd) => { change((o) => ({ ...o, kilit: { baslangic: new Date().toISOString() } })); props.onStart(s, room.id, gd); }}
-        {...(onUpdate ? { onUpdateCharacters: (list: SavedCharacter[]) => onUpdate(copyIds.size ? list.flatMap((c) => (!copyIds.has(c.id) ? [c] : props.characters.filter((x) => x.id === c.id))) : list) } : {})} {...(props.onSefer ? { onSefer: props.onSefer } : {})}
+        {...(onUpdate || copyIds.size ? { onUpdateCharacters: updateCharacters } : {})} {...(props.onSefer ? { onSefer: props.onSefer } : {})}
         roomPanel={<><RoomPanel room={room} locked={locked} onChange={change}
           onRename={(ad, g) => commit((l) => updateRoom(renameRoom(l, room.id, ad), room.id, (o) => ({ ...o, gmAdi: g.trim().slice(0, ODA_AD_MAX) })))}
           onUnlock={() => change((o) => unlockRoom(o))}
-          {...(props.onResume && locked ? { onBackToBattle: () => props.onResume?.(room.id) } : {})} /><OdaCevrimiciPanel room={room} onChange={change} /></>} />
+          {...(props.onResume && locked ? { onBackToBattle: () => props.onResume?.(room.id) } : {})} /><OdaCevrimiciPanel room={room} onChange={change} {...(props.onEditCopy && !locked ? { onEditCopy: (c: SavedCharacter) => props.onEditCopy?.(c, room.id) } : {})} /></>} />
     );
   }
   return (

@@ -694,7 +694,7 @@ export const TR_EXTRA = {
     connected: (code: string): string => `Bağlı: oda ${code}`, connecting: 'Bağlanıyor…', lost: 'Bağlantı koptu.', closed: 'Game Master odayı kapattı.',
     stage: { lobi: 'Lobi', kurulum: 'Savaş kuruluyor', savas: 'Savaş sürüyor', bitti: 'Savaş bitti' } as Record<string, string>,
     myChars: 'Karakterlerin', send: 'Kopya gönder', sent: 'Gönderildi', withdraw: 'Geri al',
-    charRejected: { gecersiz: 'Karakter kabul edilmedi (geçersiz).', dolu: 'Parti dolu.', kilitli: 'Savaş sürerken karakter gönderilemez.' } as Record<string, string>,
+    charRejected: { gecersiz: 'Karakter kabul edilmedi (geçersiz).', dolu: 'Parti dolu.', kilitli: 'Savaş sürerken karakter gönderilemez.', yetki: 'Bu karakter senin değil.', eski: '' } as Record<string, string>,
     cmdRejected: { yetki: 'Bu savaşçıyı yönetemezsin.', izleyici: 'İzleyici komut gönderemez.', bekle: 'Şu an komut gönderilemez (Game Master bekliyor).', gecersiz: 'Komut reddedildi.' } as Record<string, string>,
     remoteWait: (name: string): string => `${name} oyuncusunun cihazından bekleniyor. İstersen sen karar ver.`,
     remoteFrom: 'Game Master istiyor',
@@ -724,6 +724,25 @@ export const TR_EXTRA = {
     joinUrl: 'Telefonlar uygulamayı bu adresten açsın (aynı Wi-Fi):',
     notServer: 'Bu sayfa oda sunucusundan açılmadı: telefonlar bağlanamaz. Bilgisayarda npm run oda-sunucu çalıştır ve uygulamayı onun yazdığı adresten aç.',
     watch: 'Savaşı izle', watching: 'İzliyorsun: Game Master\'ın savaşı (salt izleme)', leaveWatch: 'Lobiye dön',
+    /** Görev ODA-6a: canlı karakter kâğıdı */
+    gmChanged: (name: string, what: string): string => `Game Master değiştirdi: ${name}${what ? ` (${what})` : ''}.`,
+    conflict: (what: string): string => `Game Master aynı alanı değiştirdi, onunki kaldı: ${what}.`,
+    fieldLevel: (from: number, to: number): string => `Seviye ${from} → ${to}`,
+    fieldOther: (n: number): string => `${n} alan daha`,
+    fieldNames: {
+      'sheet.name': 'ad', status: 'HP ve kaynaklar', 'status.hp': 'HP', 'status.hitDiceSpent': 'HP zarları', 'status.resources': 'kaynaklar', 'status.slots': 'büyü yuvaları', hizalanma: 'Alignment', levelLog: 'seviye geçmişi',
+      'sheet.classes': 'sınıflar', 'sheet.subclassId': 'alt sınıf', 'sheet.baseScores': 'yetenek puanları', 'sheet.itemNames': 'eşya', 'sheet.armorName': 'zırh', 'sheet.shield': 'kalkan', 'sheet.spellNames': 'büyüler', 'sheet.spellbook': 'büyü kitabı',
+      'sheet.avatar': 'jeton', hikaye: 'hikâye', zar: 'zar', classSkills: 'beceriler', otherSkills: 'beceriler',
+    } as Record<string, string>,
+    editCopy: 'Düzenle', edited: (name: string): string => `${name}: değişiklik oyuncuya gitti.`,
+    editLocked: 'Savaş sürerken karakter kâğıdı kilitli.',
+    liveRejected: { gecersiz: 'Değişikliğin odaya gitmedi (geçersiz):', kilitli: 'Savaş sürerken değişikliğin odaya gitmez.', yetki: 'Bu karakter senin değil.', eski: '' } as Record<string, string>,
+    live: 'Canlı: değişiklikler odaya anında gider',
+    /** Görev ODA-6b: özel mesaj */
+    msg: 'Mesaj', msgTo: (name: string): string => `${name} ile mesajlaşma`, msgAll: 'Herkese', msgAllTitle: 'Herkese mesaj',
+    msgPlaceholder: 'Yalnız alıcı görür', msgSend: 'Gönder', msgDelivered: 'ulaştı', msgPending: 'bekliyor (bağlı değil)',
+    msgInbox: 'Game Master\'tan mesajlar', msgEmpty: 'Henüz mesaj yok.', msgReply: 'Game Master\'a yanıt', msgFromGm: 'Game Master', msgYou: 'Sen', msgAllBadge: 'herkese',
+    msgNew: (n: number): string => `${n} yeni mesaj`, msgClose: 'Kapat',
   },
   roomRules: {
     title: 'Oda kuralları', help: 'Oda kurarken seçilir. Her savaşta aynı kalır.',
@@ -1431,6 +1450,8 @@ export const TR_EXTRA = {
     sec: { features: 'Özellikler', traits: 'Tür özellikleri', links: 'İlgili kayıtlar', places: 'Ortamlar', desc: 'Açıklama', buff: 'Artı', debuff: 'Eksi', classFeatures: 'Seviye 1–20 sınıf özellikleri', classOptions: 'Sınıf seçenekleri', monsterFeatures: 'Özellikler ve eylemler' },
     status: { calisir: 'çalışır', kismi: 'kısmi', planli: 'planlı', hikaye: 'hikâye', calismiyor: 'çalışmıyor' } as Record<string, string>,
     govde: { title: 'Gövde görünümü', level: (n: number) => `L${n}`, alt: (n: number) => `L${n} gövde ikonu` },
+    /** Görev YADIGAR-IKON: alt sınıf yadigârı (yalnız görünüm; etkisi Serüven aşamasında). */
+    yadigar: { title: 'Yadigâr', note: 'Bu eşyanın etkisi Serüven\'de açılacak.', staff: 'Öğretinin asası. Wizard\'ın asası son evresinde, Serüven\'de bu hâle dönüşecek.' },
     noDesc: 'Türkçe açıklama henüz yok.',
     monsterSummary: (size: string, type: string, cr: string, ac: number, hp: number) => `${size} ${type}; CR ${cr}, AC ${ac}, ${hp} HP.`,
     /** KATALOG-F2: katalog canavarının hız türleri ve haritadaki kaplaması (altıgen). */

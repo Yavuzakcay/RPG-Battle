@@ -11,10 +11,10 @@ Manifest `data/esya-ikon-sayfalar.json`, ham sayfalar `assets-ham/esya/` (depo d
 
 ## Özet
 
-- İşlenen sayfa: 40 (yoksayılan: `zirh-donanim`, `duzeltme-1`, `pilot`, `glif-1`, `glif-2`).
-- Oyun eşya kaydı: 449 (sihirli 319 + donanım 80 + silah 38 + zırh 12); ikonlu **449**, ikonsuz **0**.
-- `public/esya/`: yalnız oyun kayıtları, 449 × 256 px + 449 × 96 px, toplam **9.0 MB** (256 px 7381 kB, 96 px 1884 kB). Ana parçaya girmez.
-- Varyant eşlendi **15**, eşleşmeyen **64**, belirsiz **0**; SRD üst kimliği kopyası **11** kimlik → 57 kayıt; kayıtsız (yazılmadı) **89** (64 eşleşmeyen varyant + 25 diğer).
+- İşlenen sayfa: 41 (yoksayılan: `zirh-donanim`, `duzeltme-1`, `pilot`, `glif-1`, `glif-2`).
+- Oyun eşya kaydı: 920 (sihirli 790 + donanım 80 + silah 38 + zırh 12); ikonlu **920**, ikonsuz **0**.
+- `public/esya/`: yalnız oyun kayıtları, 923 × 256 px + 923 × 96 px, toplam **17.6 MB** (256 px 14277 kB, 96 px 3733 kB). Ana parçaya girmez.
+- Varyant eşlendi **15**, eşleşmeyen **64**, belirsiz **0**; SRD üst kimliği kopyası **11** kimlik → 42 kayıt; kayıtsız (yazılmadı) **89** (64 eşleşmeyen varyant + 25 diğer).
 - Ezilen hücre: 68. `ayniGorsel` uygulanamayan: potions-of-healing: kaynak kimliğin hücresi yok (potion-of-healing kopyalanmadı).
 - Tam despill (cam içi yeşil ton): `potion-of-healing`, `potion-of-greater-healing`, `potion-of-superior-healing`, `potion-of-supreme-healing`.
 
@@ -127,13 +127,13 @@ Kural (oyun kayıtlarından): `<ana>/<varyant>` → `srd` kimliği `<ana>` olan 
 
 Üst kimliğin ikonu, kendi varyant ikonu olmayan bütün açılmış kayıtlara kopyalanır.
 
-- `ammunition-1-2-or-3` → `ammunition-1`, `ammunition-2`, `ammunition-3`
-- `weapon-1-2-or-3` → `weapon-1`, `weapon-2`, `weapon-3`
-- `armor-1-2-or-3` → `armor-1`, `armor-2`, `armor-3`
+- `ammunition-1-2-or-3` → — (hepsinin kendi varyant ikonu var)
+- `weapon-1-2-or-3` → — (hepsinin kendi varyant ikonu var)
+- `armor-1-2-or-3` → — (hepsinin kendi varyant ikonu var)
 - `armor-of-resistance` → `armor-of-resistance-acid`, `armor-of-resistance-bludgeoning`, `armor-of-resistance-cold`, `armor-of-resistance-fire`, `armor-of-resistance-force`, `armor-of-resistance-lightning`, `armor-of-resistance-necrotic`, `armor-of-resistance-piercing`, `armor-of-resistance-poison`, `armor-of-resistance-psychic`, `armor-of-resistance-radiant`, `armor-of-resistance-slashing`, `armor-of-resistance-thunder`
 - `armor-of-vulnerability` → `armor-of-vulnerability-bludgeoning`, `armor-of-vulnerability-piercing`, `armor-of-vulnerability-slashing`
-- `shield-1-2-or-3` → `shield-1`, `shield-2`, `shield-3`
-- `wand-of-the-war-mage-1-2-or-3` → `wand-of-the-war-mage-1`, `wand-of-the-war-mage-2`, `wand-of-the-war-mage-3`
+- `shield-1-2-or-3` → — (hepsinin kendi varyant ikonu var)
+- `wand-of-the-war-mage-1-2-or-3` → — (hepsinin kendi varyant ikonu var)
 - `ring-of-resistance` → `ring-of-resistance-acid`, `ring-of-resistance-bludgeoning`, `ring-of-resistance-cold`, `ring-of-resistance-fire`, `ring-of-resistance-force`, `ring-of-resistance-lightning`, `ring-of-resistance-necrotic`, `ring-of-resistance-piercing`, `ring-of-resistance-poison`, `ring-of-resistance-psychic`, `ring-of-resistance-radiant`, `ring-of-resistance-slashing`, `ring-of-resistance-thunder`
 - `potion-of-giant-strength` → — (hepsinin kendi varyant ikonu var)
 - `potion-of-resistance` → `potion-of-resistance-acid`, `potion-of-resistance-bludgeoning`, `potion-of-resistance-cold`, `potion-of-resistance-fire`, `potion-of-resistance-force`, `potion-of-resistance-lightning`, `potion-of-resistance-necrotic`, `potion-of-resistance-piercing`, `potion-of-resistance-poison`, `potion-of-resistance-psychic`, `potion-of-resistance-radiant`, `potion-of-resistance-slashing`, `potion-of-resistance-thunder`

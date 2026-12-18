@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { classDataLoaded, loadClassData, loadMonsters, monstersLoaded } from './data';
 import { loadWingData } from './ui/wingData';
 import { Home, PlayerScreen } from './screens/Screens';
@@ -20,6 +20,7 @@ import { badgeChain, preloadImages } from './ui/Avatar';
 import { sheetAvatar } from './battle/avatar';
 import { t, useLang } from './i18n';
 import type { GoalsDraft } from './oda/hedef';
+import { canliYaziciAyarla, karakterlerKaydedildi } from './oda/canliKarakter';
 import { setBattleHpVis, setRoomOverlay, type HpVis, type RoomOverlay } from './oda/active';
 import { useResolvedTheme } from './ui/theme';
 import { menuScene, useSceneRequest, useSoundBoot } from './ui/audio/sound';
@@ -64,7 +65,7 @@ const Galeri = lazy(() => import('./ui/galeri/Galeri'));
 type Screen =
   | { name: 'home' }
   | { name: 'player' }
-  | { name: 'builder'; character: SavedCharacter; /** Görev OD1B: odaya katıl ekranından açıldı (oda kuralları oluşturucuda geçerli). */ oda?: { id: string; overlay: RoomOverlay } }
+  | { name: 'builder'; character: SavedCharacter; /** Görev OD1B: odaya katıl ekranından açıldı (oda kuralları oluşturucuda geçerli). */ oda?: { id: string; overlay: RoomOverlay }; /** Görev ODA-6a: Game Master çevrimiçi kopyayı düzenliyor (oda kimliği; kayıt kopyaya ve oyuncuya). */ kopyaOda?: string }
   | { name: 'gm' }
   | { name: 'notes'; character: SavedCharacter }
   | { name: 'oda'; roomId?: string }
@@ -183,7 +184,10 @@ function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen)
   useEffect(() => {
     if (screen.name === 'player' && classInfo.ready) void importBuilder().catch(() => { /* Sihirbaza girilince yeniden denenir. */ });
   }, [screen.name, classInfo.ready]);
-  const store = (list: SavedCharacter[]) => { setCharacters(list); saveCharacters(list); };
+  // Görev ODA-6a: oda istemcisi Game Master'ın değişikliğini ekran açık olmasa da yazar (güncel listeyle).
+  const charsRef = useRef(characters);
+  charsRef.current = characters;
+  const store = (list: SavedCharacter[]) => { charsRef.current = list; setCharacters(list); saveCharacters(list); karakterlerKaydedildi(list); };
   // Kuyruk KQ4 CK1: karakter kâğıdı penceresi (listeden).
   const [sheetFor, setSheetFor] = useState<SavedCharacter | null>(null);
   const home = () => setScreen({ name: 'home' });
@@ -210,6 +214,16 @@ function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen)
     ].filter(Boolean).join(' '));
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [classInfo.ready]);
+  useEffect(() => {
+    canliYaziciAyarla((fn, bildirim) => {
+      const once = charsRef.current;
+      const sonra = fn(once);
+      if (sonra !== once) store(sonra);
+      if (bildirim) setSubclassNotice(bildirim);
+    });
+    return () => canliYaziciAyarla(null);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const notice = subclassNotice && (
     <div className="subclass-notice" role="status">
       <span>{subclassNotice}</span> <button type="button" onClick={() => setSubclassNotice(null)}>{t().common.close}</button>
@@ -246,9 +260,15 @@ function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen)
     case 'builder':
       // Görev SD3: yeni karakter (adsız, becerisiz) önerilen başlangıç değerleriyle açılır.
       return <Builder initial={screen.character} suggest={screen.character.sheet.name === '' && screen.character.classSkills.length === 0}
-        takenNames={characters.filter((x) => x.id !== screen.character.id).map((x) => x.sheet.name)}
-        onCancel={() => setScreen(screen.oda ? { name: 'katil', roomId: screen.oda.id } : { name: 'player' })}
+        takenNames={screen.kopyaOda ? [] : characters.filter((x) => x.id !== screen.character.id).map((x) => x.sheet.name)}
+        onCancel={() => setScreen(screen.kopyaOda ? { name: 'oda', roomId: screen.kopyaOda } : screen.oda ? { name: 'katil', roomId: screen.oda.id } : { name: 'player' })}
         onSave={(c) => {
+          const kopyaOda = screen.kopyaOda;
+          if (kopyaOda) {
+            // Kopya Game Master'ın karakter deposuna yazılmaz: oda kaydına ve (çevrimiçiyse) sahibine.
+            void import('./screens/odaCanli').then((m) => { m.kopyaSihirbazdan(kopyaOda, c); setScreen({ name: 'oda', roomId: kopyaOda }); });
+            return;
+          }
           store(characters.some((x) => x.id === c.id) ? characters.map((x) => (x.id === c.id ? c : x)) : [...characters, c]);
           setScreen(screen.oda ? { name: 'katil', roomId: screen.oda.id } : { name: 'player' });
         }} />;
@@ -259,7 +279,7 @@ function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen)
     case 'oda':
       if (!data.ready) return <Loading error={data.error} />;
       return <OdaKur characters={characters} onBack={home} roomId={screen.roomId} onStart={(session, oda, goalDraft) => setScreen({ name: 'battle', session, oda, ...(goalDraft ? { goalDraft } : {}) })}
-        onUpdateCharacters={store} onSefer={(id) => setScreen({ name: 'journey', preset: id })}
+        onUpdateCharacters={store} onEditCopy={(c, oda) => setScreen({ name: 'builder', character: c, kopyaOda: oda })} onSefer={(id) => setScreen({ name: 'journey', preset: id })}
         onResume={(oda) => {
           void import('./app/battleSave').then(({ loadBattle }) => {
             const r = loadBattle();

@@ -12,7 +12,9 @@ import type { DiceRequest } from '../rules/dice';
 import type { ReactionAnswer, ReactionRequest } from '../rules/reactionChoice';
 import type { SavedCharacter } from '../rules/builder';
 import { kanonikJson, ozet } from './hash';
-import { mesajMi, type HostMesaji, type IstemciMesaji, type OdaOzeti, type RedNedeni, type SurumBilgisi } from './protocol';
+import type { OzelKayit } from './host';
+import { karakterFarki } from './karakter';
+import { mesajMi, OZEL_MESAJ_AZAMI, type HostMesaji, type IstemciMesaji, type OdaOzeti, type RedNedeni, type SurumBilgisi } from './protocol';
 import { dinleyiciler, type BaglantiDurumu, type Rol, type RoomTransport, type Zarf } from './transport';
 
 export type IstemciOlayi =
@@ -33,6 +35,13 @@ export type IstemciOlayi =
   | { tur: 'bekleniyor'; kim: string; neYi: 'zar' | 'tepki' }
   /** Görev ODA-4 (madde 8): savaş sonu karakter durumu. */
   | { tur: 'karakter_sonuc'; karakterId: string; durum: unknown; kimlik: string }
+  /**
+   * Görev ODA-6a: kopyanın odadaki hâli değişti. `onceki`: bu cihazın bildiği önceki oda hâli (ilk eşitlemede yok);
+   * uygulama asıl karakteri `onceki` → `kopya` farkıyla günceller, kendi gönderilmemiş değişikliğini korur.
+   */
+  | { tur: 'karakter_degisti'; karakterId: string; onceki?: SavedCharacter; kopya: SavedCharacter; rev: number; kimden: string; alanlar: string[]; cakisan?: string[] }
+  /** Görev ODA-6b: Game Master'dan özel mesaj geldi. */
+  | { tur: 'ozel'; kayit: OzelKayit }
   | { tur: 'baglanti'; d: BaglantiDurumu };
 
 export interface IstemciSecenek {
@@ -125,6 +134,37 @@ export class OdaIstemci {
   readonly gonderilen = new Map<string, string>();
   karakterGonder(kopya: SavedCharacter): void { this.gonderilen.set(kopya.id, kanonikJson(kopya)); this.gonder({ t: 'karakter_gonder', kopya }); }
 
+  /** Görev ODA-6a: kopyaların odadaki hâli ve sürümü (host'un son bildirdiği). */
+  readonly kopyalar = new Map<string, { rev: number; kopya: SavedCharacter }>();
+  /**
+   * Görev ODA-6a: asıl karakter değişti: odadaki hâlinden farkı yama olarak gider (yoksa ya da kopya odada değilse
+   * false). Odadaki hâl host'un yanıtıyla (`karakter_degisti`) güncellenir.
+   */
+  karakterDegistir(ch: SavedCharacter): boolean {
+    const k = this.kopyalar.get(ch.id);
+    if (!k) return false;
+    const yama = karakterFarki(k.kopya, ch);
+    if (!yama.length) return false;
+    this.gonderilen.set(ch.id, kanonikJson(ch));
+    this.gonder({ t: 'karakter_degistir', karakterId: ch.id, tabanRev: k.rev, yama });
+    return true;
+  }
+
+  /** Görev ODA-6b: Game Master'la yazışma (eskiden yeniye) ve okunmamış mesaj sayısı. */
+  readonly ozelMesajlar: OzelKayit[] = [];
+  okunmamis = 0;
+  private yanitSayaci = 0;
+  /** Game Master'a yanıt (yalnız GM görür). Metin boş ya da uzunsa false. */
+  ozelYanit(metin: string): boolean {
+    const m = metin.trim();
+    if (!m || m.length > OZEL_MESAJ_AZAMI) return false;
+    const id = `${this.istemciId}-y${++this.yanitSayaci}-${Date.now().toString(36)}`;
+    this.ozelMesajlar.push({ id, yon: 'oyuncu', metin: m, zaman: new Date().toISOString() });
+    this.gonder({ t: 'ozel_yanit', id, metin: m });
+    return true;
+  }
+  okundu(): void { this.okunmamis = 0; }
+
   /** Görev ODA-2: kendi karakterinin komutu (host yetkiyi denetler, olaylar yayınla gelir). İstek kimliği döner. */
   komutGonder(cmd: Command): string {
     const istekId = `${this.istemciId}-${++this.istekSayaci}`;
@@ -136,7 +176,7 @@ export class OdaIstemci {
     this.gonder(degerler ? { t: 'zar_cevap', istekId, degerler } : { t: 'zar_cevap', istekId, otomatik: true });
   }
   tepkiCevap(istekId: string, cevap: ReactionAnswer): void { this.gonder({ t: 'tepki_cevap', istekId, cevap }); }
-  karakterGeriAl(karakterId: string): void { this.gonder({ t: 'karakter_geri_al', karakterId }); }
+  karakterGeriAl(karakterId: string): void { this.kopyalar.delete(karakterId); this.gonder({ t: 'karakter_geri_al', karakterId }); }
 
   async ayril(): Promise<void> {
     this.gonder({ t: 'ayril' });
@@ -184,7 +224,30 @@ export class OdaIstemci {
       case 'tepki_sor': this.ol.yay({ tur: 'tepki_sor', istekId: m.istekId, istek: m.istek as ReactionRequest, sureMs: m.sureMs }); return;
       case 'istem_iptal': this.ol.yay({ tur: 'istem_iptal', istekId: m.istekId }); return;
       case 'bekleniyor': this.ol.yay({ tur: 'bekleniyor', kim: m.kim, neYi: m.tur }); return;
-      case 'karakter_sonuc': this.ol.yay({ tur: 'karakter_sonuc', karakterId: m.karakterId, durum: m.durum, kimlik: m.kimlik }); return;
+      case 'karakter_sonuc': {
+        const k = this.kopyalar.get(m.karakterId);
+        if (k && m.rev !== undefined && m.rev > k.rev) this.kopyalar.set(m.karakterId, { rev: m.rev, kopya: { ...k.kopya, status: m.durum as SavedCharacter['status'] } });
+        this.ol.yay({ tur: 'karakter_sonuc', karakterId: m.karakterId, durum: m.durum, kimlik: m.kimlik });
+        return;
+      }
+      case 'karakter_degisti': {
+        const k = this.kopyalar.get(m.karakterId);
+        // Eski ya da yinelenen sürüm atlanır (aynı sürümün yeniden gönderimi yalnız katılım eşitlemesi).
+        if (k && m.rev < k.rev) { this.sayac.yinelenen++; return; }
+        this.kopyalar.set(m.karakterId, { rev: m.rev, kopya: m.kopya });
+        this.ol.yay({ tur: 'karakter_degisti', karakterId: m.karakterId, ...(k ? { onceki: k.kopya } : {}), kopya: m.kopya, rev: m.rev, kimden: m.kimden, alanlar: m.alanlar, ...(m.cakisan ? { cakisan: m.cakisan } : {}) });
+        return;
+      }
+      case 'ozel_mesaj': {
+        this.gonder({ t: 'ozel_alindi', id: m.id });
+        if (this.ozelMesajlar.some((x) => x.id === m.id)) return;
+        const kayit: OzelKayit = { id: m.id, yon: 'gm', metin: m.metin, zaman: m.zaman, ...(m.herkese ? { herkese: m.herkese } : {}) };
+        this.ozelMesajlar.push(kayit);
+        if (this.ozelMesajlar.length > 50) this.ozelMesajlar.shift();
+        this.okunmamis++;
+        this.ol.yay({ tur: 'ozel', kayit });
+        return;
+      }
       case 'uye_durumu': {
         // oda_durumu da gelir; burada yalnız üyenin bağlantısı/kararı anında güncellenir.
         const u = this.oda?.uyeler.find((x) => x.istemciId === m.istemciId);

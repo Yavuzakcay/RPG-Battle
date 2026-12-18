@@ -2123,6 +2123,462 @@
    ]
   },
   {
+   "dosya": "silah-buyuk-kilic.jpg",
+   "kolon": 4,
+   "satir": 2,
+   "yerlesim": "bilesen",
+   "not": "Sınıf silahı ailesi (SILAH-AILELERI): yeşil zemin, 4 + 3 ortalı dizilim; hücre bağlı bileşenden, okuma sırası L1–L7.",
+   "ogeler": [
+    {
+     "id": "oath-greatsword-l1",
+     "ad": "Squire's Greatsword"
+    },
+    {
+     "id": "oath-greatsword-l2",
+     "ad": "Steel Oath Greatsword"
+    },
+    {
+     "id": "oath-greatsword-l3",
+     "ad": "Vowkeeper Greatsword"
+    },
+    {
+     "id": "oath-greatsword-l4",
+     "ad": "Templar Greatsword"
+    },
+    {
+     "id": "oath-greatsword-l5",
+     "ad": "Dawnward Greatsword"
+    },
+    {
+     "id": "oath-greatsword-l6",
+     "ad": "Sanctifier Greatsword"
+    },
+    {
+     "id": "oath-greatsword-l7",
+     "ad": "Oathsworn Radiance"
+    }
+   ]
+  },
+  {
+   "dosya": "silah-teber.jpg",
+   "kolon": 4,
+   "satir": 2,
+   "yerlesim": "bilesen",
+   "not": "Sınıf silahı ailesi (SILAH-AILELERI): yeşil zemin, 4 + 3 ortalı dizilim; hücre bağlı bileşenden, okuma sırası L1–L7.",
+   "ogeler": [
+    {
+     "id": "war-halberd-l1",
+     "ad": "Recruit's Halberd"
+    },
+    {
+     "id": "war-halberd-l2",
+     "ad": "Steel Halberd"
+    },
+    {
+     "id": "war-halberd-l3",
+     "ad": "Warden's Halberd"
+    },
+    {
+     "id": "war-halberd-l4",
+     "ad": "Line-Breaker Halberd"
+    },
+    {
+     "id": "war-halberd-l5",
+     "ad": "Vanguard Halberd"
+    },
+    {
+     "id": "war-halberd-l6",
+     "ad": "Warlord's Halberd"
+    },
+    {
+     "id": "war-halberd-l7",
+     "ad": "Champion's Crescent Halberd"
+    }
+   ]
+  },
+  {
+   "dosya": "silah-zincir.jpg",
+   "kolon": 4,
+   "satir": 2,
+   "yerlesim": "bilesen",
+   "not": "Sınıf silahı ailesi (SILAH-AILELERI): yeşil zemin, 4 + 3 ortalı dizilim; hücre bağlı bileşenden, okuma sırası L1–L7.",
+   "ogeler": [
+    {
+     "id": "rage-flail-l1",
+     "ad": "Brawler's Flail"
+    },
+    {
+     "id": "rage-flail-l2",
+     "ad": "Steel Flail"
+    },
+    {
+     "id": "rage-flail-l3",
+     "ad": "Bonecrack Flail"
+    },
+    {
+     "id": "rage-flail-l4",
+     "ad": "Ironhowl Flail"
+    },
+    {
+     "id": "rage-flail-l5",
+     "ad": "Ragechain Flail"
+    },
+    {
+     "id": "rage-flail-l6",
+     "ad": "Bloodstorm Flail"
+    },
+    {
+     "id": "rage-flail-l7",
+     "ad": "Worldbreaker Flail"
+    }
+   ]
+  },
+  {
+   "dosya": "silah-tutsu-gurzu.jpg",
+   "kolon": 4,
+   "satir": 2,
+   "yerlesim": "bilesen",
+   "not": "Sınıf silahı ailesi (SILAH-AILELERI): yeşil zemin, 4 + 3 ortalı dizilim; hücre bağlı bileşenden, okuma sırası L1–L7.",
+   "ogeler": [
+    {
+     "id": "censer-mace-l1",
+     "ad": "Acolyte's Censer Mace"
+    },
+    {
+     "id": "censer-mace-l2",
+     "ad": "Steel Censer Mace"
+    },
+    {
+     "id": "censer-mace-l3",
+     "ad": "Votive Censer Mace"
+    },
+    {
+     "id": "censer-mace-l4",
+     "ad": "Litany Censer Mace"
+    },
+    {
+     "id": "censer-mace-l5",
+     "ad": "Sanctum Censer Mace"
+    },
+    {
+     "id": "censer-mace-l6",
+     "ad": "Hierophant Censer Mace"
+    },
+    {
+     "id": "censer-mace-l7",
+     "ad": "Censer of the Last Rite"
+    }
+   ]
+  },
+  {
+   "dosya": "silah-asa.jpg",
+   "kolon": 4,
+   "satir": 2,
+   "yerlesim": "bilesen",
+   "not": "Sınıf silahı ailesi (SILAH-AILELERI): yeşil zemin, 4 + 3 ortalı dizilim; hücre bağlı bileşenden, okuma sırası L1–L7.",
+   "ogeler": [
+    {
+     "id": "arcane-staff-l1",
+     "ad": "Apprentice's Staff"
+    },
+    {
+     "id": "arcane-staff-l2",
+     "ad": "Steelbound Staff"
+    },
+    {
+     "id": "arcane-staff-l3",
+     "ad": "Runewood Staff"
+    },
+    {
+     "id": "arcane-staff-l4",
+     "ad": "Arcanist's Staff"
+    },
+    {
+     "id": "arcane-staff-l5",
+     "ad": "Astral Staff"
+    },
+    {
+     "id": "arcane-staff-l6",
+     "ad": "Archmage's Staff"
+    },
+    {
+     "id": "arcane-staff-l7",
+     "ad": "Staff of the First Word"
+    }
+   ]
+  },
+  {
+   "dosya": "silah-goz-madalyonu.jpg",
+   "kolon": 4,
+   "satir": 2,
+   "yerlesim": "bilesen",
+   "not": "Sınıf silahı ailesi (SILAH-AILELERI): yeşil zemin, 4 + 3 ortalı dizilim; hücre bağlı bileşenden, okuma sırası L1–L7.",
+   "ogeler": [
+    {
+     "id": "eye-medallion-l1",
+     "ad": "Glimmer Eye Medallion"
+    },
+    {
+     "id": "eye-medallion-l2",
+     "ad": "Steel Eye Medallion"
+    },
+    {
+     "id": "eye-medallion-l3",
+     "ad": "Watcher's Eye Medallion"
+    },
+    {
+     "id": "eye-medallion-l4",
+     "ad": "Seer's Eye Medallion"
+    },
+    {
+     "id": "eye-medallion-l5",
+     "ad": "Bloodline Eye Medallion"
+    },
+    {
+     "id": "eye-medallion-l6",
+     "ad": "Wildsurge Eye Medallion"
+    },
+    {
+     "id": "eye-medallion-l7",
+     "ad": "Eye of the Unbound"
+    }
+   ]
+  },
+  {
+   "dosya": "silah-yelpaze.jpg",
+   "kolon": 4,
+   "satir": 2,
+   "yerlesim": "bilesen",
+   "not": "Sınıf silahı ailesi (SILAH-AILELERI): yeşil zemin, 4 + 3 ortalı dizilim; hücre bağlı bileşenden, okuma sırası L1–L7.",
+   "ogeler": [
+    {
+     "id": "war-fan-l1",
+     "ad": "Minstrel's War Fan"
+    },
+    {
+     "id": "war-fan-l2",
+     "ad": "Steel War Fan"
+    },
+    {
+     "id": "war-fan-l3",
+     "ad": "Ballad War Fan"
+    },
+    {
+     "id": "war-fan-l4",
+     "ad": "Chorus War Fan"
+    },
+    {
+     "id": "war-fan-l5",
+     "ad": "Crescendo War Fan"
+    },
+    {
+     "id": "war-fan-l6",
+     "ad": "Encore War Fan"
+    },
+    {
+     "id": "war-fan-l7",
+     "ad": "Fan of the Final Verse"
+    }
+   ]
+  },
+  {
+   "dosya": "silah-bumerang.jpg",
+   "kolon": 4,
+   "satir": 2,
+   "yerlesim": "bilesen",
+   "not": "Sınıf silahı ailesi (SILAH-AILELERI): yeşil zemin, 4 + 3 ortalı dizilim; hücre bağlı bileşenden, okuma sırası L1–L7.",
+   "ogeler": [
+    {
+     "id": "boomerang-l1",
+     "ad": "Hunter's Boomerang"
+    },
+    {
+     "id": "boomerang-l2",
+     "ad": "Steel Boomerang"
+    },
+    {
+     "id": "boomerang-l3",
+     "ad": "Tri-Wing Boomerang"
+    },
+    {
+     "id": "boomerang-l4",
+     "ad": "Cross-Wing Boomerang"
+    },
+    {
+     "id": "boomerang-l5",
+     "ad": "Star Boomerang"
+    },
+    {
+     "id": "boomerang-l6",
+     "ad": "Sixfold Boomerang"
+    },
+    {
+     "id": "boomerang-l7",
+     "ad": "Eightfold Tempest Boomerang"
+    }
+   ]
+  },
+  {
+   "dosya": "silah-cakram.jpg",
+   "kolon": 4,
+   "satir": 2,
+   "yerlesim": "bilesen",
+   "not": "Sınıf silahı ailesi (SILAH-AILELERI): yeşil zemin, 4 + 3 ortalı dizilim; hücre bağlı bileşenden, okuma sırası L1–L7.",
+   "ogeler": [
+    {
+     "id": "chakram-l1",
+     "ad": "Novice's Chakram"
+    },
+    {
+     "id": "chakram-l2",
+     "ad": "Steel Chakram"
+    },
+    {
+     "id": "chakram-l3",
+     "ad": "Wind-Step Chakram"
+    },
+    {
+     "id": "chakram-l4",
+     "ad": "Lotus Chakram"
+    },
+    {
+     "id": "chakram-l5",
+     "ad": "Still Water Chakram"
+    },
+    {
+     "id": "chakram-l6",
+     "ad": "Sun-Ring Chakram"
+    },
+    {
+     "id": "chakram-l7",
+     "ad": "Chakram of the Empty Hand"
+    }
+   ]
+  },
+  {
+   "dosya": "silah-kirbac.jpg",
+   "kolon": 4,
+   "satir": 2,
+   "yerlesim": "bilesen",
+   "not": "Sınıf silahı ailesi (SILAH-AILELERI): yeşil zemin, 4 + 3 ortalı dizilim; hücre bağlı bileşenden, okuma sırası L1–L7.",
+   "ogeler": [
+    {
+     "id": "shadow-whip-l1",
+     "ad": "Cutpurse Whip"
+    },
+    {
+     "id": "shadow-whip-l2",
+     "ad": "Steel-Tipped Whip"
+    },
+    {
+     "id": "shadow-whip-l3",
+     "ad": "Viper Whip"
+    },
+    {
+     "id": "shadow-whip-l4",
+     "ad": "Shadowlash Whip"
+    },
+    {
+     "id": "shadow-whip-l5",
+     "ad": "Nightsting Whip"
+    },
+    {
+     "id": "shadow-whip-l6",
+     "ad": "Guildmaster's Whip"
+    },
+    {
+     "id": "shadow-whip-l7",
+     "ad": "Whip of the Unseen Hand"
+    }
+   ]
+  },
+  {
+   "dosya": "silah-orak.jpg",
+   "kolon": 4,
+   "satir": 2,
+   "yerlesim": "bilesen",
+   "not": "Sınıf silahı ailesi (SILAH-AILELERI): yeşil zemin, 4 + 3 ortalı dizilim; hücre bağlı bileşenden, okuma sırası L1–L7.",
+   "ogeler": [
+    {
+     "id": "moon-sickle-l1",
+     "ad": "Gatherer's Sickle"
+    },
+    {
+     "id": "moon-sickle-l2",
+     "ad": "Steel Sickle"
+    },
+    {
+     "id": "moon-sickle-l3",
+     "ad": "Thornmoon Sickle"
+    },
+    {
+     "id": "moon-sickle-l4",
+     "ad": "Grovewarden Sickle"
+    },
+    {
+     "id": "moon-sickle-l5",
+     "ad": "Harvestmoon Sickle"
+    },
+    {
+     "id": "moon-sickle-l6",
+     "ad": "Wildheart Sickle"
+    },
+    {
+     "id": "moon-sickle-l7",
+     "ad": "Sickle of the Turning Year"
+    }
+   ]
+  },
+  {
+   "dosya": "silah-pakt-kilici.jpg",
+   "kolon": 4,
+   "satir": 2,
+   "yerlesim": "bilesen",
+   "not": "Sınıf silahı ailesi (SILAH-AILELERI): yeşil zemin, 4 + 3 ortalı dizilim; hücre bağlı bileşenden, okuma sırası L1–L7.",
+   "ogeler": [
+    {
+     "id": "pact-blade-l1",
+     "ad": "Initiate's Pact Blade"
+    },
+    {
+     "id": "pact-blade-l2",
+     "ad": "Steel Pact Blade"
+    },
+    {
+     "id": "pact-blade-l3",
+     "ad": "Sigil Pact Blade"
+    },
+    {
+     "id": "pact-blade-l4",
+     "ad": "Whisper Pact Blade"
+    },
+    {
+     "id": "pact-blade-l5",
+     "ad": "Hexbound Pact Blade"
+    },
+    {
+     "id": "pact-blade-l6",
+     "ad": "Patron's Pact Blade"
+    },
+    {
+     "id": "pact-blade-l7",
+     "ad": "Blade of the Sealed Bargain"
+    }
+   ]
+  },
+  {
+   "dosya": "bumerang-ikonlari.jpg",
+   "kolon": 4,
+   "satir": 3,
+   "not": "IKONSUZ-11: düz Boomerang yalnız ilk hücre (ahşap, ip sargılı); 2–12 (çelik ve element bumerangları) oyunda kayıtsız, kesilmez.",
+   "ogeler": [
+    {
+     "id": "boomerang",
+     "ad": "Boomerang"
+    }
+   ]
+  },
+  {
    "dosya": "katalog-duzeltme-01.jpg",
    "kolon": 4,
    "satir": 4,
@@ -2810,6 +3266,36 @@
   ],
   "twins-of-night-and-day-day": [
    "twins-of-night-and-day-night"
+  ],
+  "ember-core": [
+   "primal-elemental-stone-fire"
+  ],
+  "frost-heart": [
+   "primal-elemental-stone-cold"
+  ],
+  "storm-spire": [
+   "primal-elemental-stone-lightning"
+  ],
+  "resonance-seal": [
+   "primal-elemental-stone-thunder"
+  ],
+  "dissolution-drop": [
+   "primal-elemental-stone-acid"
+  ],
+  "venom-essence": [
+   "primal-elemental-stone-poison"
+  ],
+  "blinding-sun-shard": [
+   "primal-elemental-stone-radiant"
+  ],
+  "sepulcher-orb": [
+   "primal-elemental-stone-necrotic"
+  ],
+  "whisper-crystal": [
+   "primal-elemental-stone-psychic"
+  ],
+  "void-fracture": [
+   "primal-elemental-stone-force"
   ]
  },
  "zeminMesru": {
