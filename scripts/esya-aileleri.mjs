@@ -57,7 +57,8 @@ function silahYuvasiSatiri(kademe, tur) {
 }
 
 // ——— Aile eşyaları ———
-const SILAH_ADI = { dart: 'Dart' };
+const SILAHLAR = JSON.parse(oku('data/weapons.json'));
+const SILAH_ADI = Object.fromEntries((Array.isArray(SILAHLAR) ? SILAHLAR : SILAHLAR.weapons).map((w) => [w.id, w.name]));
 function aileEsyalari(f) {
   return A.evreler.map((e) => {
     const ad = f.evreler[e.evre - 1];

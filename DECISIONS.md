@@ -2,6 +2,22 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## SILAH-AILELERI-3B: 11 sınıf silahı ailesi daha (2026-12-17; kural sürümü 154 (3a ile ortak), kayıt sürümü aynı; yalnız veri + bir satır)
+
+- `data/esya-aileleri.json`'a 11 aile (plan §5): Paladin `oath-greatsword` (Greatsword, Graze), Fighter `war-halberd` (Halberd, Cleave),
+  Barbarian `rage-flail` (Flail, Sap), Cleric `censer-mace` (Mace, Sap), Wizard `arcane-staff` (Quarterstaff, Topple; `silahOzelligi`
+  1d8 kuvvet INT + `silahFirlat` 60/120 döner), Sorcerer `eye-medallion` (Dart, Vex; 60/120 1d8 ışıltı CHA), Bard `war-fan` (Dagger,
+  Nick; 30/60 1d6 gürültü CHA), Monk `chakram` (Handaxe, Vex), Rogue `shadow-whip` (Whip, Slow), Druid `moon-sickle` (Sickle, Nick;
+  `silahFirlat` 20/60 döner), Warlock `pact-blade` (Rapier, Vex; `silahOzelligi` CHA + `silahFirlat` 30/60; `uyumKosul: pact-of-the-blade`,
+  plan karar 1). Üretici aynı (`node scripts/esya-aileleri.mjs`): 84 aile eşyası, dükkânda 72 satır (L7 yok).
+- **Varsayım (karar 7):** aile kimlikleri SRD silah kimlikleriyle karışmasın diye önekli (`oath-greatsword`, `war-halberd`…); 77 EN/TR ad
+  önerim (SD4: ad İngilizce, açıklama Türkçe), ikon sayfasındaki adlarla farklıysa yalnız veride düzeltilir (kimlik aynı kalır).
+- `silahFirlat` ilkellerine `silah: <taban>` yazıldı (yoksa ilkel karakterin bütün yakın dövüş silahlarına fırlatma ekler).
+- Büyü silahı (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) taşlıyken bağlı silahın hasar türü taşın türü; 154+ savaşta Pact of the Blade'in
+  tür seçeneği (`altDamageTypes`) de kalkar (`create.ts` `forced`, KANCA-122 `forceType` yolu).
+- Yetkinlik: 11 sınıf taban silahında SRD'den yetkin (test); Warlock Rapier'de yalnız pakt silahı olarak (Pact of the Blade).
+- İkonlar yok (84 + 10 izin listesinde); kesim görevi `harita/belgeler/SILAH-AILELERI-KESIM.md`. Denge ölçülmedi (kullanıcı kararı).
+
 ## SILAH-AILELERI-3A: yuvalı sınıf silahı aileleri altyapısı + 7 bumerang evresi (2026-12-17; kural sürümü 154, kayıt sürümü aynı)
 
 - **Kullanıcı kararı:** plan `harita/belgeler/BUMERANG-PLAN.md` (PR #85) geçerli; mekanik donması bu iş için kaldırıldı. Sınıf eşlemesi:
