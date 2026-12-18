@@ -2,6 +2,15 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## IKONSUZ-11: ikonsuz eşya kalmadı, çalgı adları onaylandı (2026-12-18; kural ve kayıt sürümü aynı, yalnız görünüm)
+
+- **İlkel Element Taşları (10):** Sv.3 kayıtlardır (Sv.1 Çatlak, Sv.2 Uyanmış ayrı kayıt ve ikonlu). Aynı elementin benzersiz Sv.3 mühür
+  taşının ikonunu paylaşırlar (`data/katalog-ikon-sayfalar.json` `ayniGorsel`, ör. `ember-core` → `primal-elemental-stone-fire`). Kullanıcı kabul etti.
+- **Düz `boomerang`:** `bumerang-ikonlari.jpg`'nin ilk hücresi (ahşap); diğer 11 çizimin oyunda kaydı yok, kesilmedi.
+- **Sonuç:** 920 oyun eşyasının hepsi ikonlu; `data/esya-ikonsuz-izin.json` `gruplar` boş (yeni ikonsuz eşya testi kırar).
+- **Çalgı adları (kullanıcı onayı):** Klavsen → Virjinal (`calgi-virjinal-<n>`), diğer 23 ad aynen. Çalgılar hâlâ oyun kaydına bağlı
+  değil. Tablo `harita/belgeler/YADIGAR-IKON.md`; YADIGAR-IKON'daki iki açık iş kapandı.
+
 ## YADIGAR-IKON: alt sınıf yadigârları görsel ve bilgi olarak bağlandı, kalan ikonlar kesildi (2026-12-18; kural ve kayıt sürümü aynı)
 
 - **Karar (kullanıcı):** yadigâr şimdilik yalnız ikon, Türkçe ad, 1–2 cümlelik tema metni ve "Bu eşyanın etkisi Serüven'de açılacak." notu.

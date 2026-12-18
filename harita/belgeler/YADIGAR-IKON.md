@@ -27,23 +27,51 @@ tembel parçada (≈41 kB), ana parçaya girmez (build: 457 kB / 500 kB).
 
 121 alt sınıfın hepsi tam bir kez eşlendi; eksik yok, çift yok (`src/ui/yadigar.test.tsx` denetler).
 
-## Ayrı işler (açık)
+## Ayrı işler (ikisi de kapandı)
 
-1. **İkonsuz 11 eşya:** 10 İlkel Element Taşı (`primal-elemental-stone-<tür>`) ve düz `boomerang`. Kesim adımları
-   `SILAH-AILELERI-KESIM.md`; o zamana dek `data/esya-ikonsuz-izin.json`'da kalırlar.
-2. **Çalgı adları:** ud/lavta ayrımı ve klavsen kullanıcı onayı bekliyor; ad değişirse kimlik (`calgi-<ad>-<n>`) oyuna bağlanmadan önce değişmeli.
+1. **İkonsuz 11 eşya: kapandı (IKONSUZ-11).** 10 İlkel Element Taşı (Sv.3) aynı elementin Sv.3 mühür taşı ikonunu kullanır
+   (`ayniGorsel`, kaynak `katalog-imza-03.jpg`); düz `boomerang` `bumerang-ikonlari.jpg`'nin ilk hücresinden. İkonsuz oyun eşyası 0.
+2. **Çalgı adları: onaylandı (kullanıcı, 2026-12-18).** Klavsen → Virjinal (`calgi-virjinal-<n>`), diğer 23 ad aynen; tablo aşağıda.
+
+## Çalgı adları (onaylı)
+
+Dosyalar `public/esya/calgi/` (96 px `kucuk/`), her çalgıda 1–3 görünüm.
+
+| Ad | İkon dosyaları |
+|---|---|
+| Lavta | `calgi-lavta-<1..3>.webp` |
+| Keman | `calgi-keman-<1..3>.webp` |
+| Tef | `calgi-tef-<1..3>.webp` |
+| Flüt | `calgi-flut-<1..3>.webp` |
+| Bağlama | `calgi-baglama-<1..3>.webp` |
+| Ud | `calgi-ud-<1..3>.webp` |
+| Duduk | `calgi-duduk-<1..3>.webp` |
+| Cembe | `calgi-cembe-<1..3>.webp` |
+| Arp | `calgi-arp-<1..3>.webp` |
+| Boru | `calgi-boru-<1..3>.webp` |
+| Gayda | `calgi-gayda-<1..3>.webp` |
+| Pan flüt | `calgi-pan-flut-<1..3>.webp` |
+| Sitar | `calgi-sitar-<1..3>.webp` |
+| Koto | `calgi-koto-<1..3>.webp` |
+| Didgeridoo | `calgi-didgeridoo-<1..3>.webp` |
+| Pikap | `calgi-pikap-<1..3>.webp` |
+| Gitar | `calgi-gitar-<1..3>.webp` |
+| Erhu | `calgi-erhu-<1..3>.webp` |
+| Balalayka | `calgi-balalayka-<1..3>.webp` |
+| Kalimba | `calgi-kalimba-<1..3>.webp` |
+| Virjinal | `calgi-virjinal-<1..3>.webp` |
+| Akordeon | `calgi-akordeon-<1..3>.webp` |
+| Çarklı viyola | `calgi-carkli-viyola-<1..3>.webp` |
+| Lir | `calgi-lir-<1..3>.webp` |
 
 ## Kullanıcı gözüne kalanlar (düzeltilmedi)
 
-- **Çalgı bağlantısı yok:** 72 çalgı ikonu hiçbir oyun kaydına bağlı değil. Adları çizimden ben koydum: lavta, keman, tef, flüt, bağlama, ud,
-  duduk, cembe, arp, boru, gayda, pan flüt, sitar, koto, didgeridoo, pikap, gitar, erhu, balalayka, kalimba, klavsen, akordeon, çarklı
-  viyola, lir. Emin olunamayanlar: ud/lavta ayrımı, klavsen.
+- **Çalgı bağlantısı yok:** 72 çalgı ikonu henüz hiçbir oyun kaydına bağlı değil.
 - **Keskin Ezgi Kılıcı** görev metninde yoktu, `yadigar-esleme.json` `ek` listesinde olduğu için kesildi ve ikinci eşya olarak bağlandı.
 - **Arp (üç görünüm):** teller yeşil zeminle karıştığı için kısmen silik.
 - **Serap asası:** bez şeritlerinde soluk yeşil ton var (çizimden mi, zeminden mi belirsiz).
 - **Tütsü Gürzü L6–L7:** duman uçları kısa kaldı.
 - **Kolye ve madalyonlarda** zincir/ip ham sayfanın üst kenarında kesik (varoluş, düdük, çekiç, birlik, güvercin).
-- **İkonu hâlâ olmayan 11 eşya:** 10 İlkel Element Taşı ve düz `boomerang` (ham klasörde kullanılmayan `bumerang-ikonlari.jpg` var).
 - **Kullanılmayan ham sayfa:** `silah-buyuk-kilic-eski.jpg`.
 - **Kusur taraması:** `scripts/katalog-ikon-kusur.mjs` serbest dizili (`yerlesim: "bilesen"`) silah sayfalarını ızgara hücresi gibi okuyup
   komşu silahı "parıltı" sayıyor; 84 ikon gözle denetlendi, temiz. `KATALOG-IKON-KUSUR.md` bu yüzden yenilenmedi; düzeltme sayfası üretme.

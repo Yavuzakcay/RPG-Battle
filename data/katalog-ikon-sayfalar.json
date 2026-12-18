@@ -2567,6 +2567,18 @@
    ]
   },
   {
+   "dosya": "bumerang-ikonlari.jpg",
+   "kolon": 4,
+   "satir": 3,
+   "not": "IKONSUZ-11: düz Boomerang yalnız ilk hücre (ahşap, ip sargılı); 2–12 (çelik ve element bumerangları) oyunda kayıtsız, kesilmez.",
+   "ogeler": [
+    {
+     "id": "boomerang",
+     "ad": "Boomerang"
+    }
+   ]
+  },
+  {
    "dosya": "katalog-duzeltme-01.jpg",
    "kolon": 4,
    "satir": 4,
@@ -3254,6 +3266,36 @@
   ],
   "twins-of-night-and-day-day": [
    "twins-of-night-and-day-night"
+  ],
+  "ember-core": [
+   "primal-elemental-stone-fire"
+  ],
+  "frost-heart": [
+   "primal-elemental-stone-cold"
+  ],
+  "storm-spire": [
+   "primal-elemental-stone-lightning"
+  ],
+  "resonance-seal": [
+   "primal-elemental-stone-thunder"
+  ],
+  "dissolution-drop": [
+   "primal-elemental-stone-acid"
+  ],
+  "venom-essence": [
+   "primal-elemental-stone-poison"
+  ],
+  "blinding-sun-shard": [
+   "primal-elemental-stone-radiant"
+  ],
+  "sepulcher-orb": [
+   "primal-elemental-stone-necrotic"
+  ],
+  "whisper-crystal": [
+   "primal-elemental-stone-psychic"
+  ],
+  "void-fracture": [
+   "primal-elemental-stone-force"
   ]
  },
  "zeminMesru": {
