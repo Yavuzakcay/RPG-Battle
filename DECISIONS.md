@@ -2,35 +2,37 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
-## PAKET-DUZELT-154: Wizard–Paradoks çoklu sınıf hataları (2026-12-17; kural sürümü 154, kayıt sürümü aynı)
+## PAKET-DUZELT-155: Wizard–Paradoks çoklu sınıf hataları (2026-12-17, birleştirmede 2026-12-18; kural sürümü 155, kayıt sürümü aynı)
 
+- **Sürüm numarası:** dalda 154 idi; SILAH-AILELERI 3a (#119) 154'ü önce aldığı için birleştirmede 155'e taşındı (sabit, ilkel
+  katmanı `s155`, veri, testler). 154 burada "eski davranış" demektir (SILAH-AILELERI dahil, bu düzeltmeler hariç).
 - **Kaynak:** Paradoks (Warlock) + Wizard çoklu sınıf incelemesi (yalnız rapor, ölçüm yok); kullanıcı kararıyla dört hata düzeltildi.
-  Hepsi kural sürümü 154'te (`src/battle/paket154Surum.ts` `PAKET154_VERSION`); 153 ve altı savaş/kayıt/replay eski davranışla.
-- **Sürüm katmanı `s154`:** paket ilkelinde isteğe bağlı `s154` nesnesi (aynı ilkelin alanları; `tur` ve iç içe katman yok, şema
-  doğrular). Savaş başında (`create.ts` `startBattle`, `paket/paket154.ts` `paket154`) 154+ savaşta ilkelin üstüne yazılır, altında
+  Hepsi kural sürümü 155'te (`src/battle/paket155Surum.ts` `PAKET155_VERSION`); 154 ve altı savaş/kayıt/replay eski davranışla.
+- **Sürüm katmanı `s155`:** paket ilkelinde isteğe bağlı `s155` nesnesi (aynı ilkelin alanları; `tur` ve iç içe katman yok, şema
+  doğrular). Savaş başında (`create.ts` `startBattle`, `paket/paket155.ts` `paket155`) 155+ savaşta ilkelin üstüne yazılır, altında
   atılır. Torba savaşçıda kopya olduğundan eski kayıtların replay'i değişmez; eski sürümle kurulan yeni savaş da eski davranışı görür.
-- **(1) Kehanet Öğretisi "Uzman Kahin":** 153 ve altında `buyuYuvasi` tetiği okula bakmadan her slotlu büyüde (Pact slotu dahil) ve
+- **(1) Kehanet Öğretisi "Uzman Kahin":** 154 ve altında `buyuYuvasi` tetiği okula bakmadan her slotlu büyüde (Pact slotu dahil) ve
   sınırsız, en yüksek uygun seviyede (dizi hep 9 elemanlı olduğundan fiilen hep 5.) yuva veriyordu: sınırsız 5. seviye yuva döngüsü.
-  154+: yalnız Divination büyüsünde (`yuvaGeriKazan.okul`), turda bir kez (`turdaBir`) ve harcanandan en az bir seviye düşük
+  155+: yalnız Divination büyüsünde (`yuvaGeriKazan.okul`), turda bir kez (`turdaBir`) ve harcanandan en az bir seviye düşük
   (`dusukSeviye`; 1. seviye slotla yuva yok ve turda bir hakkı yanmaz), en çok 5. seviye (SRD Expert Divination). ⚠ "Harcanmış bir
   yuva" denetimi yok: düşük seviyedeki yuva dolu olsa da eklenir (önceki yol gibi `slot_created`). Kart metni "Turda bir kez".
 - **(2) Paradoks "Zaman Durgunluğu" (`zamanDurdur`):** `time_stop` kalan ek turu yeniden yazdığı için ek turdaki eylemle yeniden
-  kullanılıp sonsuz zincirleniyordu (her ek turda bonus eylem ve hareket). 154+: zaman durmuşken (`state.timeStop` sahibi ya da ek
+  kullanılıp sonsuz zincirleniyordu (her ek turda bonus eylem ve hareket). 155+: zaman durmuşken (`state.timeStop` sahibi ya da ek
   turdayken `timeStopTurn`) ilkel reddedilir; sonraki gerçek turunda yeniden kullanılır. Yalnız paket ilkeli; SRD Time Stop büyüsü aynı.
 - **(3) Kehanet Öğretisi "Kader Mührü":** metin "uzun dinlenmede" derken kaynak tanımlı değildi; saklı zarlar her savaş başında dolu
   geliyordu. Yeni kaynak `kader-muhru` (uzun dinlenme; Wizard 1–13'te 2, 14'te 3 kullanım; sınıf kaynakları tablosunda
-  `pk-kehanet-ogretisi-kader-muhru`, savaş sonu karaktere yazılır). 154+: Kader Mührü ve Ulu Önsezi `zarMuhru` ilkelleri bu kaynağı
-  harcar (`s154.kaynak`); savaş başında kalan kullanım kadar zar saklanır (iki ilkel ortak bütçe), harcanan zar kaynağı düşürür.
-  Aynı düzeltmede 154+ saklı zar kimlikleri savaşçı başına sıralı: 153'te Ulu Önsezi'nin zarı Kader Mührü'nün ilk zarının kimliğini
-  (`pk-muhur:<id>:1`) ezdiğinden 14. seviyede 3 değil 2 zar vardı. Kaynak tanımı sürümsüz (153'te görünür ama harcanmaz).
+  `pk-kehanet-ogretisi-kader-muhru`, savaş sonu karaktere yazılır). 155+: Kader Mührü ve Ulu Önsezi `zarMuhru` ilkelleri bu kaynağı
+  harcar (`s155.kaynak`); savaş başında kalan kullanım kadar zar saklanır (iki ilkel ortak bütçe), harcanan zar kaynağı düşürür.
+  Aynı düzeltmede 155+ saklı zar kimlikleri savaşçı başına sıralı: 154'te Ulu Önsezi'nin zarı Kader Mührü'nün ilk zarının kimliğini
+  (`pk-muhur:<id>:1`) ezdiğinden 14. seviyede 3 değil 2 zar vardı. Kaynak tanımı sürümsüz (154'te görünür ama harcanmaz).
 - **(4) Çoklu sınıfta `$lvl`:** torbalar birleşirken (`bag.ts` `mergeBags`) alt sınıf kimliği ilk sınıfınki kaldığından `paketLevel`
   bütün paket özelliklerinde ilk sınıfın seviyesini okuyordu (Warlock 14 / Wizard 6'da Sığınak'ın 2×$lvl+INT'i 2×14+INT). Özellik
-  artık alt sınıfını taşır (`PaketOzellik.altSinif`, sürümsüz veri). 154+: savaş başında (`paket154.ts` `bagLevels154`) ilk alt
+  artık alt sınıfını taşır (`PaketOzellik.altSinif`, sürümsüz veri). 155+: savaş başında (`paket155.ts` `bagLevels155`) ilk alt
   sınıftan başka alt sınıfın ilkelleri kendi sınıf seviyesiyle (`classLevels`) çözülür: `$lvl`/`$lvl2`/`$lvlYari`, seviye tabloları,
-  uçuş eşiği (`ucusAt`), çağrının seviyesi (`seviye154`) ve çağırdığı paket yaratığının formülleri. Tek sınıflı savaşçıda ve ilk alt
+  uçuş eşiği (`ucusAt`), çağrının seviyesi (`seviye155`) ve çağırdığı paket yaratığının formülleri. Tek sınıflı savaşçıda ve ilk alt
   sınıfta hiçbir şey değişmez. ⚠ Kapsam dışı kalan: eşya özelliklerinin `$lvl`'i çoklu sınıfta ilk alt sınıfın seviyesi (eskisi gibi),
   ikinci alt sınıfın paket yaratığının canavar kimliği ilk alt sınıfın önekiyle (`paketMonsterId`; yalnız kimlik).
-- **Testler:** `src/battle/paket154.test.ts` (dört düzeltme, 153 ↔ 154, replay). Denge ölçümü yok (kullanıcı kararı). Hızlı regresyon
+- **Testler:** `src/battle/paket155.test.ts` (dört düzeltme, 154 ↔ 155, replay). Denge ölçümü yok (kullanıcı kararı). Hızlı regresyon
   `mc3Regresyon`, `kanca122Regresyon` yeşil. `src/battle/paket/pilot.test.ts` ("her ilkel en az bir kez kullanılmış") `birlesik`'te
   de kırmızı (pilot fikstüründe `bumerang` yok); bu görevle ilgisiz, dokunulmadı.
 
