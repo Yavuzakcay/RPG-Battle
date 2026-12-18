@@ -152,7 +152,7 @@ npm run dev            # geliştirme sunucusu
 npm test               # vitest (birim + arayüz testleri)
 npm run typecheck      # tsc --noEmit
 npm run build          # typecheck + vite build
-npm run check:harita   # her harita/varyant için gerçek tarayıcıda kara ekran kontrolü (Playwright)
+npm run check:harita   # her harita/varyant için gerçek tarayıcıda kara ekran kontrolü (Playwright); v1 kayıtları + derlenmiş v2 `izgara/*.harita.json` (satır `-v2-`; `-- --v1` ya da `-- --v2` yalnız biri; KARA-EKRAN-V2)
 npm run masumlar       # assets-ham/masumlar/*.jpg → public/masumlar/*.webp (masum jetonları)
 npm run dd-kitap       # Görev DD-Kitap: assets-ham/dungeondex/{kapak,cerceve-genis,cerceve-mobil}.jpg (macenta zemin) → public/dungeondex/*.webp (≤ 650 kB, kapak deri rengi `zemin`) + data/dungeondex-kitap.json (pencere, altıgen köşeleri, şeritler, toka, vitrin, sayfa, güvenli alan, menteşe)
 npm run logo           # assets-ham/logo/*.jpg → public/logo/*.webp (şeffaf logolar, açılış katmanları, zarsız kapalı logo gövde/kanat, kanat katlanma ölçüsü, logodaki zarın kutusu ve modeli), public/favicon.ico, public/ikon/, data/logo.json
