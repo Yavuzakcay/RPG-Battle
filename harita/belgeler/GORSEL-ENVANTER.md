@@ -9,7 +9,7 @@
 | Kategori | Kayıt | Var | Genel | Yedek | Kaynak (eşlemede) |
 |---|---|---|---|---|---|
 | Büyü | 339 | 190 | 40 | 109 | efekt 228, ikon 2, yedek 109 |
-| Eşya | 920 | 825 | 0 | 95 | ikon 825, yedek 95 |
+| Eşya | 920 | 909 | 0 | 11 | ikon 909, yedek 11 |
 | Canavar | 451 | 451 | 0 | 0 | jeton 451 |
 | Tür | 10 | 10 | 0 | 0 | jeton 10 |
 | Alt soy | 41 | 34 | 7 | 0 | jeton 41 |
@@ -24,9 +24,9 @@
 | Harita nesnesi | 34 | 34 | 0 | 0 | efekt 34 |
 | Büyü alanı (savaşta) | 36 | 36 | 0 | 0 | efekt 36 |
 | Zar teması | 80 | 80 | 0 | 0 | ikon 80 |
-| **Toplam** | **2135** | **1817** | **47** | **271** | |
+| **Toplam** | **2135** | **1901** | **47** | **187** | |
 
-Dungeondex denetimi: Dungeondex'in 1968 kaydının hepsi eşlemede, her `ref` çözülüyor (public/ dosyası ya da `yedekler` anahtarı): sorun 0. CSV 244 satır.
+Dungeondex denetimi: Dungeondex'in 1968 kaydının hepsi eşlemede, her `ref` çözülüyor (public/ dosyası ya da `yedekler` anahtarı): sorun 0. CSV 160 satır.
 
 ## Eksik ve düzeltilecek
 
@@ -891,7 +891,91 @@ Eşyanın hiçbir görseli yok: `src/ui/icons.tsx` yalnız ana menünün 10 SVG 
 | `esya/sacred-yataghan.webp` |  | 1 |
 | `esya/bukrek-fang.webp` |  | 1 |
 | `esya/bukrek-blade.webp` |  | 1 |
-| `yedek:esya-silah` | ⚔ | 85 |
+| `yedek:esya-silah` | ⚔ | 1 |
+| `esya/oath-greatsword-l1.webp` |  | 1 |
+| `esya/oath-greatsword-l2.webp` |  | 1 |
+| `esya/oath-greatsword-l3.webp` |  | 1 |
+| `esya/oath-greatsword-l4.webp` |  | 1 |
+| `esya/oath-greatsword-l5.webp` |  | 1 |
+| `esya/oath-greatsword-l6.webp` |  | 1 |
+| `esya/oath-greatsword-l7.webp` |  | 1 |
+| `esya/war-halberd-l1.webp` |  | 1 |
+| `esya/war-halberd-l2.webp` |  | 1 |
+| `esya/war-halberd-l3.webp` |  | 1 |
+| `esya/war-halberd-l4.webp` |  | 1 |
+| `esya/war-halberd-l5.webp` |  | 1 |
+| `esya/war-halberd-l6.webp` |  | 1 |
+| `esya/war-halberd-l7.webp` |  | 1 |
+| `esya/rage-flail-l1.webp` |  | 1 |
+| `esya/rage-flail-l2.webp` |  | 1 |
+| `esya/rage-flail-l3.webp` |  | 1 |
+| `esya/rage-flail-l4.webp` |  | 1 |
+| `esya/rage-flail-l5.webp` |  | 1 |
+| `esya/rage-flail-l6.webp` |  | 1 |
+| `esya/rage-flail-l7.webp` |  | 1 |
+| `esya/censer-mace-l1.webp` |  | 1 |
+| `esya/censer-mace-l2.webp` |  | 1 |
+| `esya/censer-mace-l3.webp` |  | 1 |
+| `esya/censer-mace-l4.webp` |  | 1 |
+| `esya/censer-mace-l5.webp` |  | 1 |
+| `esya/censer-mace-l6.webp` |  | 1 |
+| `esya/censer-mace-l7.webp` |  | 1 |
+| `esya/arcane-staff-l1.webp` |  | 1 |
+| `esya/arcane-staff-l2.webp` |  | 1 |
+| `esya/arcane-staff-l3.webp` |  | 1 |
+| `esya/arcane-staff-l4.webp` |  | 1 |
+| `esya/arcane-staff-l5.webp` |  | 1 |
+| `esya/arcane-staff-l6.webp` |  | 1 |
+| `esya/arcane-staff-l7.webp` |  | 1 |
+| `esya/eye-medallion-l1.webp` |  | 1 |
+| `esya/eye-medallion-l2.webp` |  | 1 |
+| `esya/eye-medallion-l3.webp` |  | 1 |
+| `esya/eye-medallion-l4.webp` |  | 1 |
+| `esya/eye-medallion-l5.webp` |  | 1 |
+| `esya/eye-medallion-l6.webp` |  | 1 |
+| `esya/eye-medallion-l7.webp` |  | 1 |
+| `esya/war-fan-l1.webp` |  | 1 |
+| `esya/war-fan-l2.webp` |  | 1 |
+| `esya/war-fan-l3.webp` |  | 1 |
+| `esya/war-fan-l4.webp` |  | 1 |
+| `esya/war-fan-l5.webp` |  | 1 |
+| `esya/war-fan-l6.webp` |  | 1 |
+| `esya/war-fan-l7.webp` |  | 1 |
+| `esya/boomerang-l1.webp` |  | 1 |
+| `esya/boomerang-l2.webp` |  | 1 |
+| `esya/boomerang-l3.webp` |  | 1 |
+| `esya/boomerang-l4.webp` |  | 1 |
+| `esya/boomerang-l5.webp` |  | 1 |
+| `esya/boomerang-l6.webp` |  | 1 |
+| `esya/boomerang-l7.webp` |  | 1 |
+| `esya/chakram-l1.webp` |  | 1 |
+| `esya/chakram-l2.webp` |  | 1 |
+| `esya/chakram-l3.webp` |  | 1 |
+| `esya/chakram-l4.webp` |  | 1 |
+| `esya/chakram-l5.webp` |  | 1 |
+| `esya/chakram-l6.webp` |  | 1 |
+| `esya/chakram-l7.webp` |  | 1 |
+| `esya/shadow-whip-l1.webp` |  | 1 |
+| `esya/shadow-whip-l2.webp` |  | 1 |
+| `esya/shadow-whip-l3.webp` |  | 1 |
+| `esya/shadow-whip-l4.webp` |  | 1 |
+| `esya/shadow-whip-l5.webp` |  | 1 |
+| `esya/shadow-whip-l6.webp` |  | 1 |
+| `esya/shadow-whip-l7.webp` |  | 1 |
+| `esya/moon-sickle-l1.webp` |  | 1 |
+| `esya/moon-sickle-l2.webp` |  | 1 |
+| `esya/moon-sickle-l3.webp` |  | 1 |
+| `esya/moon-sickle-l4.webp` |  | 1 |
+| `esya/moon-sickle-l5.webp` |  | 1 |
+| `esya/moon-sickle-l6.webp` |  | 1 |
+| `esya/moon-sickle-l7.webp` |  | 1 |
+| `esya/pact-blade-l1.webp` |  | 1 |
+| `esya/pact-blade-l2.webp` |  | 1 |
+| `esya/pact-blade-l3.webp` |  | 1 |
+| `esya/pact-blade-l4.webp` |  | 1 |
+| `esya/pact-blade-l5.webp` |  | 1 |
+| `esya/pact-blade-l6.webp` |  | 1 |
+| `esya/pact-blade-l7.webp` |  | 1 |
 | `yedek:esya-sihirli` | ✦ | 10 |
 | `esya/dagger.webp` |  | 1 |
 | `esya/handaxe.webp` |  | 1 |
