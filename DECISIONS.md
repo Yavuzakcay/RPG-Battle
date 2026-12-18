@@ -2,6 +2,20 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## KARA-EKRAN-V2: check:harita derlenmiş v2 haritaları da tarar (2026-12-18; kural ve kayıt sürümü aynı, yalnız betik)
+
+- **Neden:** `scripts/kara-ekran.mjs` haritaları yalnız `harita/<bolge>/*.json` (v1) dosyalarından listeliyordu; v1'i olmayan v2
+  haritalar (Ejder Mezarı, Kadim Açıklık, Büyük Mağara) hiç denenmiyordu (`-- orman-aciklik` → "Denenen 0").
+- **Ne:** v1 kayıtlarından sonra `harita/<bolge>/izgara/*.harita.json` da denenir; yükleyicinin `V2_FILES` seçimiyle aynı: dondurulmuş
+  `*.s<N>.harita.json` (`donmus`) ve `data/v2-harita.json` `kapali` hariç. Ölçüt aynı (görsel yüklenemedi, sayfa hatası, mutlak
+  parlaklık, görsele göre parlaklık oranı, boş piksel), bütün varyantlar; görsel karşılaştırması v2 varyantın kendi görseliyle.
+  Satır adı `<kimlik>-<varyant>-v2-telefon`. `-- --v1` / `-- --v2` yalnız birini dener; özet satırı v1/v2 varyant sayısını yazar.
+- **v1 satırları korundu:** yol, varyant ve karşılaştırılan görsel aynı. ⚠ Yeni savaş v2'si olan haritayı v2 hâliyle açtığından v1
+  satırı fiilen v2 sahnesini v1 görseliyle ölçüyor (eskiden de böyleydi; değiştirilmedi).
+- **Ölçüm (2026-12-18):** değişiklik öncesi v1 92/92; sonrası 166/166 (v1 92 aynı ad ve durumla, v2 43 harita / 74 varyant; v1'i
+  olmayan 3 harita / 4 varyant dahil). Görseli eksik ya da yolu bozuk v2 varyantı yok. Sahne parlaklığı koşudan koşuya oynar
+  (aynı betikle `orman-oduncu-kampi` gece 57 ve 98; rastgele yerleşim), ölçüt bu payla geçiyor.
+
 ## GITIGNORE-ALT-SINIF-KONTROL: yerel alt sınıf kontrol aracı depo dışı (2026-12-18; kural ve kayıt sürümü aynı, yalnız .gitignore)
 
 - `.gitignore`'a eklendi: `harita/belgeler/ALT-SINIF-KONTROL/`, `harita/belgeler/ALT-SINIF-ESYA-RAPOR.md`, `icerik-fighter-alt-sinif.jpg`,
