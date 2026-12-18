@@ -496,13 +496,21 @@
             {
               "tur": "isinlan",
               "tetik": "serbest",
-              "mesafeFt": 60
+              "mesafeFt": 60,
+              "s156": {
+                "tetik": "hasarAlinca",
+                "tepkiyle": true
+              }
             },
             {
               "tur": "gorunmezlik",
               "tetik": "eylem",
               "sure": 1,
-              "saldirincaBiter": true
+              "saldirincaBiter": true,
+              "s156": {
+                "tetik": "hasarAlinca",
+                "bagli": true
+              }
             },
             {
               "tur": "ucus",

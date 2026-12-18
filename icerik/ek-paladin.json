@@ -849,7 +849,10 @@
               "zaman": "turBasi",
               "etki": "hasar",
               "zar": "$cha",
-              "hasarTuru": "psychic"
+              "hasarTuru": "psychic",
+              "s156": {
+                "hedefDurum": "Frightened"
+              }
             }
           ]
         },
@@ -940,7 +943,10 @@
               "tur": "tepki",
               "olay": "dostaVuruldu",
               "etki": "yansit",
-              "oran": 1
+              "oran": 1,
+              "s156": {
+                "hasarTuru": "radiant"
+              }
             }
           ]
         },

@@ -141,6 +141,7 @@ import { steerableSummon, steerHexes } from './summons';
 import { steedActions } from './steed';
 import { IMZA_SPECS } from './imza';
 import { imzaHintCmds } from './imzaAi';
+import { hasImza } from './imzaCore';
 import { GAZE_KEY, SPIDER_KEY } from './karadul';
 import { candidatesFor, registerAction, type AiHelpers, type Candidate } from './ai/actions';
 import { bossItemRank, bossSpellRank, difficultyOf, evaluateCandidates, meleeMinded, pickByDifficulty, roleOf } from './ai/evaluate';
@@ -331,7 +332,7 @@ function byPriority(actor: Combatant, foes: Combatant[], state?: BattleState): C
   const runner = state && actor.side === 'enemies' && aiOn(state, 'aiCutRunner') ? objectiveRunner(state) : null;
   const key = (c: Combatant) => (runner?.id === c.id ? 0 : 1);
   // Kuyruk K54b (İnfazcı): hükümlü öne geçer (gizli saldırı fırsatı: yanında dost varsa daha da önde).
-  const verdict = (c: Combatant) => (actor.imza === 'imza_infazci' && c.effects?.some((e) => e.id === `imza:imza_infazci/verdict:${actor.id}`)
+  const verdict = (c: Combatant) => (hasImza(actor, 'imza_infazci') && c.effects?.some((e) => e.id === `imza:imza_infazci/verdict:${actor.id}`)
     ? (state && c.pos && Object.values(state.combatants).some((x) => x.id !== actor.id && x.side === actor.side && x.hp > 0 && x.pos && adjacentFt(distance(x.pos, c.pos as Offset), state)) ? 0 : 1) : 2);
   return [...foes].sort((a, b) => key(a) - key(b) || held(a) - held(b) || verdict(a) - verdict(b) || vexed(a) - vexed(b) || guard(a) - guard(b) || d(a) - d(b) || a.hp / a.maxHp - b.hp / b.maxHp);
 }
@@ -3449,7 +3450,7 @@ function burrowCommand65(state: BattleState, actor: Combatant, now: Command | nu
  */
 /** Görev KANCA-122 B3: Dalgıç dalışı (122+): derin suda yüzeyde, yüzme hızlı, 30 ft içinde suda bir düşman varken −5 ft. */
 function dalgicDive(state: BattleState, actor: Combatant): Command | null {
-  if (actor.imza !== 'imza_dalgic' || !kanca122On(state) || !actor.pos || !mapHasDeepWater(state)) return null;
+  if (!hasImza(actor, 'imza_dalgic') || !kanca122On(state) || !actor.pos || !mapHasDeepWater(state)) return null;
   if (!inWater(state, actor) || altitudeOf(actor) !== 0 || !hasSwimSpeed(actor, state)) return null;
   const pos = actor.pos;
   if (!foesOf(state, actor).some((f) => f.pos && inWater(state, f) && withinFt(distance(f.pos, pos), 30, state))) return null;
@@ -3899,7 +3900,7 @@ function aiHelpers(state: BattleState, actor: Combatant): AiHelpers {
       const keys: string[] = [];
       if (c.grapple?.by === actor.id) keys.push('yakalanan');
       if (actor.side === 'enemies' && aiOn(state, 'aiCutRunner') && objectiveRunner(state)?.id === c.id) keys.push('kosucu');
-      if (actor.imza === 'imza_infazci' && c.effects?.some((e) => e.id === `imza:imza_infazci/verdict:${actor.id}`)) keys.push('hukumlu');
+      if (hasImza(actor, 'imza_infazci') && c.effects?.some((e) => e.id === `imza:imza_infazci/verdict:${actor.id}`)) keys.push('hukumlu');
       if (actor.marks?.some((m) => m.kind === 'vex' && m.targetId === c.id)) keys.push('vex');
       const owner = actor.summon ? state.combatants[actor.summon.by] : undefined;
       if (owner?.pos && c.pos && adjacentFt(gap(state, owner, c), state)) keys.push('sahipKoruma');

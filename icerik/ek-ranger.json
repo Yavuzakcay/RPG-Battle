@@ -309,7 +309,10 @@
             {
               "tur": "isinlan",
               "tetik": "serbest",
-              "mesafeFt": 10
+              "mesafeFt": 10,
+              "s156": {
+                "turdaBir": true
+              }
             }
           ]
         },
@@ -441,7 +444,17 @@
             {
               "tur": "isinlan",
               "tetik": "serbest",
-              "mesafeFt": 30
+              "mesafeFt": 30,
+              "s156": {
+                "kapali": true
+              }
+            },
+            {
+              "tur": "tepki",
+              "olay": "hasarAlinca",
+              "etki": "yariya",
+              "sonraIsinlanFt": 30,
+              "surumMin": 156
             }
           ]
         }

@@ -360,7 +360,12 @@
        "yon": "it",
        "mesafeFt": 10,
        "boyutSiniri": "L",
-       "turdaBir": true
+       "turdaBir": true,
+       "s156": {
+        "tetik": "hasarVerince",
+        "olayTurleri": ["lightning"],
+        "hedef": "olaydaki"
+       }
       }
      ]
     },
@@ -623,6 +628,9 @@
        "kullanim": {
         "sayi": 1,
         "yenilenme": "uzun"
+       },
+       "s156": {
+        "kosul": ["kendiLos"]
        }
       }
      ]

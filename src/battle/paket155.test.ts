@@ -189,7 +189,8 @@ describe('Çoklu sınıf: $lvl her özelliğin kendi sınıfının seviyesi', ()
   const shelter = (r: Run) => r.c('A').paket?.ozellikler.find((f) => f.key.endsWith('/kalkan-aktarimi'))?.ilkeller[0];
 
   it('155: Warlock ilk sınıfken Sığınak (Wizard 6) 2×6+INT geçici can ve tepki azaltması', () => {
-    const r = begin([WL, WZ]);
+    // PAKET-DUZELT-156: 156+ Sihir Zırhı savaş başında değil Abjuration büyüsüyle; geçici can ölçümü 155'te.
+    const r = begin([WL, WZ], 155);
     expect(r.c('A').classLevels).toMatchObject({ paradoks: 14, 'siginak-ogretisi': 6 });
     expect(r.c('A').tempHp).toBe(2 * 6 + 2);
     expect(shelter(r)?.miktar).toBe('6+6+$int');
@@ -202,7 +203,7 @@ describe('Çoklu sınıf: $lvl her özelliğin kendi sınıfının seviyesi', ()
     same(r);
   });
   it('Wizard ilk sınıfken iki sürümde de 2×6+INT; tek sınıflı karakter değişmez', () => {
-    expect(begin([WZ, WL]).c('A').tempHp).toBe(2 * 6 + 2);
+    expect(begin([WZ, WL], 155).c('A').tempHp).toBe(2 * 6 + 2);
     expect(begin([WZ, WL], 154).c('A').tempHp).toBe(2 * 6 + 2);
     const solo = kitArena({ cls: 'wizard', sub: 'siginak-ogretisi', level: 6, scores: { int: 14 } });
     expect(solo.c('A').paket?.ozellikler.find((f) => f.key.endsWith('/kalkan-aktarimi'))?.ilkeller[0]?.miktar).toBe('$lvl+$lvl+$int');

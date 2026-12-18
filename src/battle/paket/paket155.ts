@@ -6,7 +6,10 @@
 import type { Combatant } from '../types';
 import type { Ilkel, PaketBag } from './bag';
 import { PAKET155_VERSION } from '../paket155Surum';
+import { PAKET156_VERSION } from '../paket156Surum';
 import { ucusAt } from '../flightPrim';
+import { classData } from '../../data';
+import { externalSubclasses } from '../../rules/subclasses';
 
 /** İlkelin 155 katmanı (155+ birleşir, altında atılır). Katmansız ilkel aynen döner. */
 export function ilkel155(p: Ilkel, rules: number): Ilkel {
@@ -16,13 +19,33 @@ export function ilkel155(p: Ilkel, rules: number): Ilkel {
   return (rules >= PAKET155_VERSION && typeof layer === 'object' && layer !== null ? { ...rest, ...(layer as Record<string, unknown>) } : rest) as Ilkel;
 }
 
-/** Torbadaki bütün ilkellere sürüm katmanı. */
-export function bag155(bag: PaketBag, rules: number): PaketBag {
-  if (!bag.ozellikler.some((f) => f.ilkeller.some((p) => p.s155 !== undefined))) return bag;
-  return { ...bag, ozellikler: bag.ozellikler.map((f) => (f.ilkeller.some((p) => p.s155 !== undefined) ? { ...f, ilkeller: f.ilkeller.map((p) => ilkel155(p, rules)) } : f)) };
+const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
+
+/**
+ * PAKET-DUZELT-156: ilkelin 156 katmanı ve sürüm alt sınırı. `surumMin: N` olan ilkel N'nin altındaki savaşta yok (bu sürümle
+ * gelen yeni ilkel); `s156` 156+ savaşta ilkelin üstüne yazılır, `s156.kapali: true` ilkeli 156+ savaştan çıkarır (yerini
+ * yeni ilkel alır), 155 ve altında katman atılır. Düşen ilkel `null`.
+ */
+export function ilkel156(p: Ilkel, rules: number): Ilkel | null {
+  if (typeof p.surumMin === 'number' && rules < p.surumMin) return null;
+  let q = p;
+  if (q.surumMin !== undefined) { const { surumMin: _m, ...rest } = q; q = rest as Ilkel; }
+  const layer = q.s156;
+  if (layer === undefined) return q;
+  const { s156: _s, ...rest } = q;
+  if (rules < PAKET156_VERSION || !isObj(layer)) return rest as Ilkel;
+  if (layer.kapali === true) return null;
+  return { ...rest, ...layer } as Ilkel;
 }
 
-const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
+const layered = (p: Ilkel): boolean => p.s155 !== undefined || p.s156 !== undefined || p.surumMin !== undefined;
+
+/** Torbadaki bütün ilkellere sürüm katmanları (155, 156; düşen ilkeller çıkar). */
+export function bag155(bag: PaketBag, rules: number): PaketBag {
+  if (!bag.ozellikler.some((f) => f.ilkeller.some(layered))) return bag;
+  return { ...bag, ozellikler: bag.ozellikler.map((f) => (f.ilkeller.some(layered)
+    ? { ...f, ilkeller: f.ilkeller.map((p) => ilkel156(ilkel155(p, rules), rules)).filter((p): p is Ilkel => p !== null) } : f)) };
+}
 /** Seviye tablosu (`{ "3": x, "11": y }`): bütün anahtarlar sayı (`core.ts` `byLevel` ile aynı okuma). */
 const isLevelTable = (v: Record<string, unknown>): boolean => { const k = Object.keys(v); return k.length > 0 && k.every((x) => /^\d+$/.test(x)); };
 
@@ -71,10 +94,47 @@ export function bagLevels155(c: Pick<Combatant, 'classLevels'>, bag: PaketBag): 
   return { ...bag, ozellikler, ...(bag.yaratiklar ? { yaratiklar } : {}) };
 }
 
-/** Savaş başı (`create.ts` `startBattle`): savaşçının paket torbası savaşın kural sürümüyle (katman, 155+ sınıf seviyeleri). */
+/** Alt sınıfın sınıfı (oyunun kendi alt sınıfları ve dış paketler). */
+const classOfSub = (sub: string | undefined): string | undefined =>
+  sub ? (classData.subclasses.find((s) => s.id === sub) ?? externalSubclasses().find((s) => s.id === sub))?.class : undefined;
+/** Kaynak başvurusu taşıyan alanlar (`{ id, maliyet }`). */
+const KAYNAK_ALANLARI = ['kaynak', 'yenile', 'ekKaynak', 'yedek'] as const;
+
+/**
+ * PAKET-DUZELT-156 (156+): çoklu sınıfta birden çok sınıfın verdiği kaynak sınıf başına ayrı havuz (`mcImpl.renames`:
+ * Cleric + Paladin'de `channelDivinity@cleric` / `channelDivinity@paladin`). Paket ilkelinin kaynak başvurusu (`kaynak`,
+ * `yenile`, `ekKaynak`, `yedek`) savaşçıda yoksa özelliğin alt sınıfının sınıfının havuzuna çevrilir. Tek sınıfta değişmez.
+ */
+export function bagPools156(c: Pick<Combatant, 'resources'>, bag: PaketBag): PaketBag {
+  const res = c.resources ?? {};
+  if (!Object.keys(res).some((k) => k.includes('@'))) return bag;
+  const fix = (p: Ilkel, cls: string): Ilkel => {
+    let out = p;
+    for (const k of KAYNAK_ALANLARI) {
+      const ref = out[k] as { id?: unknown } | undefined;
+      if (!isObj(ref) || typeof ref.id !== 'string' || ref.id in res) continue;
+      const to = `${ref.id}@${cls}`;
+      if (to in res) out = { ...out, [k]: { ...ref, id: to } } as Ilkel;
+    }
+    return out;
+  };
+  let changed = false;
+  const ozellikler = bag.ozellikler.map((f) => {
+    const cls = classOfSub(f.altSinif ?? bag.altSinif);
+    if (!cls) return f;
+    const ilkeller = f.ilkeller.map((p) => fix(p, cls));
+    if (ilkeller.every((p, i) => p === f.ilkeller[i])) return f;
+    changed = true;
+    return { ...f, ilkeller };
+  });
+  return changed ? { ...bag, ozellikler } : bag;
+}
+
+/** Savaş başı (`create.ts` `startBattle`): savaşçının paket torbası savaşın kural sürümüyle (katman, 155+ sınıf seviyeleri, 156+ sınıf havuzları). */
 export function paket155(c: Combatant, rules: number): Combatant {
   if (!c.paket) return c;
   let bag = bag155(c.paket, rules);
   if (rules >= PAKET155_VERSION) bag = bagLevels155(c, bag);
+  if (rules >= PAKET156_VERSION) bag = bagPools156(c, bag);
   return bag === c.paket ? c : { ...c, paket: bag };
 }

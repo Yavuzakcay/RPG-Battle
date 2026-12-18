@@ -10,7 +10,8 @@ import { resistImmunityEvent, resistImmunityId } from './auraCore';
 import data from '../../data/imza.json';
 import { gap64 } from './adjacency';
 import { damageProfile as profileOf, fail, finish, isTargetable, type CommandResult } from './common';
-import { byLevel, imzaId, imzaOn, imzaPasifler, isImza, imzaLevel } from './imzaCore';
+import { byLevel, imzaId, imzaOn, imzaPasifler, isImza, imzaLevel, imzaLevelOf, imzalarFrom, imzalarOf, imzaView } from './imzaCore';
+import { PAKET156_VERSION } from './paket156Surum';
 import { saveDice } from './effectDice';
 import { saveMode } from './durations';
 import { damageEffects } from './damage-effects';
@@ -125,6 +126,9 @@ export function withImza(state: BattleState): BattleState {
     if (!imzaOn(state, imzaOf(c))) { combatants[id] = { ...c, features: (c.features ?? []).filter((f) => !f.key.startsWith('imza:')) }; continue; }
     // Kuyruk K54: sürüm 25 öncesi savaşta yeni eylemler yok.
     const v = ruleVersion(state);
+    // PAKET-DUZELT-156 (156+): çoklu sınıfta ikinci imza alt sınıfının pasifleri de (kendi sınıf seviyesiyle).
+    const hepsi = v >= PAKET156_VERSION ? imzalarFrom(c) : undefined;
+    if (hepsi) c = { ...c, imzalar: hepsi };
     const old = v < K54_VERSION;
     const feats0 = c.features ?? [];
     const feats = feats0.filter((f) => specLive(IMZA_SPECS[f.key], v));
@@ -132,7 +136,7 @@ export function withImza(state: BattleState): BattleState {
     const adds: ActiveEffect[] = pasifler(c).filter((p) => typeof p.etki.name === 'string' && !(old && p.k54) && v >= (p.surumMin ?? 0))
       .map((p) => {
         const out: Record<string, unknown> = { ...p.etki, id: `imza:${p.sinif}/${p.ozellik}`, name: p.etki.name as string, sourceId: c.id };
-        resolveAuras(out, c, state);
+        resolveAuras(out, imzaView(c, p.sinif), state);
         // Görev KANCA-122 B3 (Dalgıç Basınca Alışkın): karanlık görüş yoksa 60 ft, varsa +30 ft.
         if (out.darkvisionPlus) { out.darkvision = darkvisionPlusFt(c, out.darkvisionPlus as { yoksa: number; varsa: number }); delete out.darkvisionPlus; }
         return out as unknown as ActiveEffect;
@@ -240,9 +244,11 @@ const needsEffect = (spec: ImzaSpec, actor: Combatant): boolean => {
   return !!k && !actor.effects?.some((e) => e.id === `${k}:${actor.id}`);
 };
 
-export function imzaProblem(state: BattleState, actor: Combatant, f: UsableFeature, targetId?: string, to?: Offset): string | null {
+export function imzaProblem(state: BattleState, actor0: Combatant, f: UsableFeature, targetId?: string, to?: Offset): string | null {
   const spec = IMZA_SPECS[f.key];
   if (!spec) return 'Bilinmeyen özellik.';
+  // PAKET-DUZELT-156: iki imza alt sınıfında eylem kendi alt sınıfının gözüyle (seviye belirteçleri).
+  const actor = imzaView(actor0, spec.sinif);
   if (!imzaOn(state, imzaOf(actor))) return `${f.name}: imza alt sınıf ev kuralı kapalı.`;
   if (isIncapacitated(actor.conditions)) return 'Incapacitated iken kullanılamaz.';
   if (spendOf(state, actor, spec) === 'none' && !(spec.param?.bedavaDevir && freeVerdict(state, actor))) return `${f.name}: kullanım kalmadı.`;
@@ -291,11 +297,12 @@ function resolveAuras(out: Record<string, unknown>, actor: Combatant, state: Hex
   });
 }
 
-export function executeImza(state: BattleState, actor: Combatant, f: UsableFeature, targetId: string | undefined, rng?: Rng, to?: Offset): CommandResult {
-  const why = imzaProblem(state, actor, f, targetId, to);
+export function executeImza(state: BattleState, actor0: Combatant, f: UsableFeature, targetId: string | undefined, rng?: Rng, to?: Offset): CommandResult {
+  const why = imzaProblem(state, actor0, f, targetId, to);
   if (why) return fail(why);
   if (!rng) return fail('Zar gerekli.');
   const spec = IMZA_SPECS[f.key] as ImzaSpec;
+  const actor = imzaView(actor0, spec.sinif);
   const targets = targetsOf(state, actor, spec, f.key, targetId) as Combatant[];
   const events: BattleEvent[] = [];
   // Kuyruk K54b: Hüküm devri (hükümlü düştü): kullanım harcanmaz, turda bir.
@@ -454,7 +461,7 @@ export function imzaHit(state: BattleState, actor: Combatant, target: Combatant,
   const out: ExtraDamage[] = [];
   const after: BattleEvent[] = [];
   const sneak = extras.find((x) => x.label === 'Sneak Attack');
-  const marked = target.effects?.some((e) => e.id === effectId(`imza:${sub}/verdict`, actor));
+  const marked = imzalarOf(actor).some((x) => target.effects?.some((e) => e.id === effectId(`imza:${x}/verdict`, actor)));
   if (sneak && marked) {
     const n = sneak.rolls.length;
     out.push({ label: 'Hüküm', rolls: [], raw: n, applied: adjustDamage(n, sneak.type, profileOf(target)).amount, type: sneak.type, note: null });
@@ -465,7 +472,7 @@ export function imzaHit(state: BattleState, actor: Combatant, target: Combatant,
       if (gain > 0) out.push({ label: 'İnfaz', rolls: [], raw: gain, applied: adjustDamage(gain, sneak.type, profileOf(target)).amount, type: sneak.type, note: null });
       const dealt = weaponRaw + [...extras, ...out].reduce((s, x) => s + x.applied, 0);
       const left = target.hp - dealt;
-      if (!isLegendary(target) && left > 0 && left < imzaLevel(actor) * 4) {
+      if (!isLegendary(target) && left > 0 && left < (actor.imzalar ? imzaLevelOf(actor, 'imza_infazci') : imzaLevel(actor)) * 4) {
         const dc = imzaDc(actor, ['dex']);
         const sv = resolveSave({ extra: saveDice(target, 'con'), modifier: target.saves.con, dc, mode: saveMode('normal', target, 'con', actor) }, rollTag(rng, { by: target.id }));
         if (!sv.success) out.push({ label: 'İnfaz (ölüm)', rolls: [], raw: left, applied: left, type: '', note: null });

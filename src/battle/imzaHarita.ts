@@ -18,7 +18,7 @@ import { teleportEvent } from './teleport';
 import { occupantAt, placeProblem, terrainAt } from './movement';
 import { trapHexes, vineHexes } from './maprules';
 import { registerTurnStart } from './turnHooks';
-import { imzaPasifler } from './imzaCore';
+import { hasImza, imzaPasifler } from './imzaCore';
 import { ruleVersion } from './ruleVersion';
 import { distance, hexKey, isInside, neighbors, withinRange, type Offset } from '../rules/hex';
 import type { Rng } from '../rules/dice';
@@ -135,7 +135,7 @@ function planEvents(state: BattleState, actor: Combatant, ally: Combatant, to: O
 
 registerTurnStart((state, id) => {
   const c = state.combatants[id];
-  if (!c?.pos || c.imza !== 'imza_harita' || ruleVersion(state) < HARITA_VERSION || c.traitTurns?.['imza:arazi']) return [];
+  if (!c?.pos || !hasImza(c, 'imza_harita') || ruleVersion(state) < HARITA_VERSION || c.traitTurns?.['imza:arazi']) return [];
   const prm = imzaPasifler(c).find((p) => p.ozellik === 'read-the-land')?.etki.araziOkuma as { yaricapFt: number } | undefined;
   if (!prm || !state.map) return [];
   const r = ftHex(prm.yaricapFt, state);

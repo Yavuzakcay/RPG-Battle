@@ -7,7 +7,7 @@
  *   `knowsWhere`); hükümlü yürüyüp uzaklaşınca tepki harcamadan hızın yarısı kadar peşinden (turda bir).
  * Saf.
  */
-import { imzaOn, imzaPasifler } from './imzaCore';
+import { hasImza, imzaOn, imzaPasifler } from './imzaCore';
 import { adjacentFt, hexToFt } from '../rules/hexScale';
 import { ruleVersion } from './ruleVersion';
 import { canReact, reactionUsed, strikeApi } from './reactions';
@@ -29,7 +29,7 @@ const MARK = (rogueId: string) => `imza:imza_infazci/verdict:${rogueId}`;
 /** Bu savaşçıyı hükümlü ilan etmiş mi. */
 export const condemnedBy = (t: Combatant, rogueId: string): boolean => !!t.effects?.some((e) => e.id === MARK(rogueId));
 function pasif(state: Pick<BattleState, 'kuralSurumu' | 'map'> & Partial<Pick<BattleState, 'houseRules'>>, r: Combatant | undefined, ozellik: string): Record<string, unknown> | null {
-  if (!r || r.imza !== 'imza_infazci' || ruleVersion(state) < INFAZ_VERSION || !imzaOn(state, r.imza)) return null;
+  if (!r || !hasImza(r, 'imza_infazci') || ruleVersion(state) < INFAZ_VERSION || !imzaOn(state, 'imza_infazci')) return null;
   return imzaPasifler(r).find((p) => p.ozellik === ozellik)?.etki ?? null;
 }
 

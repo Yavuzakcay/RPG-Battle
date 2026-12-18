@@ -139,7 +139,11 @@
             {
               "tur": "gecicCan",
               "tetik": "savasBasi",
-              "miktar": "$lvl+$lvl+$int"
+              "miktar": "$lvl+$lvl+$int",
+              "s156": {
+                "tetik": "buyuYuvasi",
+                "okul": "Abjuration"
+              }
             }
           ]
         },
@@ -1069,7 +1073,10 @@
               "tur": "gucDeposu",
               "olay": "buyuYuvasi",
               "zar": "1d6",
-              "enCok": 3
+              "enCok": 3,
+              "s156": {
+                "olay": "karsiBuyu"
+              }
             }
           ]
         },
@@ -1379,7 +1386,11 @@
             {
               "tur": "isinlan",
               "tetik": "serbest",
-              "mesafeFt": 30
+              "mesafeFt": 30,
+              "s156": {
+                "tetik": "hasarAlinca",
+                "tepkiyle": true
+              }
             },
             {
               "tur": "ucus",

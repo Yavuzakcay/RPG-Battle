@@ -68,6 +68,8 @@ import { lateSummonEvents } from '../monsterSetup';
 import { olayTaramasi, olayTuruOf, olayUygun, type Olay136 } from './p136';
 import { yakindaOn } from '../yakindaSurum';
 import { paket155On } from '../paket155Surum';
+import { paket156On } from '../paket156Surum';
+import { escapeHex } from './kacis';
 import { temizlikOn } from '../temizlikSurum';
 
 export { paketHex, paketTargeted, withPaket } from './core';
@@ -476,7 +478,8 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
     }
     case 'isinlan': {
       if (!state.map || !a.pos) return 'Işınlanma yalnızca haritalı savaşta.';
-      const to = c.to;
+      // PAKET-DUZELT-156 (156+): kendiliğinden tetikte (`hasarAlinca` tepkisi) varış, menzilde görülen ve düşmanlardan en uzak boş altıgen.
+      const to = c.to ?? (!c.manual && paket156On(state) ? escapeHex(state, a, ft(p, 'mesafeFt', a)) ?? undefined : undefined);
       if (!to) return 'Varış altıgenini seç.';
       const why = teleportProblem(state, a, to, { rangeFt: ft(p, 'mesafeFt', a), sight: val<boolean>(p, 'gorus') });
       if (why) return why;
@@ -1113,7 +1116,9 @@ registerAfterAttack((state, attackerId, targetId, info, rng) => {
       let dmg = Math.max(1, Math.floor(info.dealt * Number(val(p, 'oran') ?? 1)));
       const out: BattleEvent[] = [react];
       if (p.save) { const sv = saveEvent(applyEvents(state, [react]), { actor: g, feat, p, i, rng, manual: false }, attacker, null, '', false); out.push(sv.ev); if (sv.success) dmg = Math.floor(dmg / 2); }
-      if (dmg > 0) out.push(hitEffect(attacker, 'paket', name, { damage: String(dmg), damageType: info.damageType || 'force' }, rng));
+      // PAKET-DUZELT-156 (156+): ilkelde yazılı `hasarTuru` (Sulh Habercisi: Radiant) gelen hasarın türünün yerine.
+      const tur = paket156On(state) && typeof p.hasarTuru === 'string' ? p.hasarTuru : info.damageType || 'force';
+      if (dmg > 0) out.push(hitEffect(attacker, 'paket', name, { damage: String(dmg), damageType: tur }, rng));
       return out;
     }
   }
