@@ -82,7 +82,20 @@ try {
   }
   const [a, b] = oyuncular as [Page, Page];
   await gm.waitForFunction(() => document.querySelectorAll('[data-testid="party-chip"] input:checked').length === 2);
+  // Görev ODA-6b: özel mesaj aktarıcıda yalnız alıcıya (Ada) gider; Bora'nın cihazına hiç ulaşmaz.
+  await gm.locator('[data-testid="oda-mesaj-uye"]').first().click();
+  await gm.fill('[data-testid="oda-gm-mesaj"] input', 'Yalnız sana: kapı tuzaklı.');
+  await gm.locator('[data-testid="oda-gm-mesaj"] button.cta').click();
+  await a.waitForFunction(() => document.querySelector('[data-testid="oda-oyuncu-mesaj"]')?.textContent?.includes('kapı tuzaklı'));
+  await gm.waitForFunction(() => document.querySelector('[data-testid="oda-gm-mesaj"]')?.textContent?.includes('✓'));
+  await b.waitForTimeout(800);
+  if (await b.locator('text=kapı tuzaklı').count()) throw new Error('özel mesaj başka oyuncuya da ulaştı');
+  await gm.locator('[data-testid="oda-mesaj-uye"]').first().click();
+  adim('ODA-6b: özel mesaj yalnız Ada\'ya ulaştı (✓), Bora görmedi');
   // Zar modu "yalnızca oyuncular": oyuncu karakterlerinin zarları (inisiyatif) sahibinin cihazında istenir.
+  // Oda ayarları kapalı katta (ARAYUZ-SADE): önce aç.
+  const katli = gm.locator('details:has([role="radiogroup"][aria-label="Zar modu"])');
+  if (!(await katli.evaluate((d) => (d as HTMLDetailsElement).open))) await katli.locator('> summary').click();
   await gm.locator('[role="radiogroup"][aria-label="Zar modu"] button', { hasText: 'yalnızca oyuncu' }).click();
   await gm.click('[data-testid="map-start"]');
   let gmBekledi = false, uzakZar = 0;

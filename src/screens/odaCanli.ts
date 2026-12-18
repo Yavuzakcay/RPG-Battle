@@ -18,14 +18,16 @@ import { describeEvents } from '../ui/log';
 import { t } from '../i18n';
 import { MAX_PARTY } from '../app/limits';
 import { applyBattleResult } from '../app/partyStatus';
-import { loadRooms } from '../oda/store';
+import { loadRooms, saveRooms, updateOnlineCopy, updateRoom } from '../oda/store';
+import { asilKarakterYaz, canliGondericiAyarla } from '../oda/canliKarakter';
+import { ucYonluBirlestir } from '../room/karakter';
 import { kanonikJson } from '../room/hash';
 import type { SavedCharacter } from '../rules/builder';
 import type { UyeKarari } from '../room/protocol';
 import { rulesSummary, type Oda } from '../oda/model';
 import { sekmeBaglantisi } from '../room/adapters/broadcast';
 import { agBaglantisi, odaUrl } from '../room/adapters/websocket';
-import { OdaHost, type HostOlayi, type KayitliUye, type OdaBilgisi, type UzakKomut } from '../room/host';
+import { OdaHost, type DuzenlemeSonucu, type HostOlayi, type KayitliUye, type OdaBilgisi, type UzakKomut } from '../room/host';
 import { OdaIstemci, type IstemciOlayi } from '../room/client';
 import { guvenliRng, istemciIdUret, kodGecerli, kodUret } from '../room/code';
 import { yerelSurum } from '../room/surum';
@@ -147,7 +149,13 @@ export async function cevrimiciAc(o: Oda, onceki?: readonly KayitliUye[]): Promi
           if (!oda.parti.includes(kopya.id) && oda.parti.length >= MAX_PARTY) return { neden: 'dolu' };
           return null;
         },
-        olay: (e) => { if (aktif?.host === host) canliYaz(aktif); hostOlaylari.yay(e); },
+        karakterSorunlari: (k) => characterProblems(k),
+        olay: (e) => {
+          if (aktif?.host === host) canliYaz(aktif);
+          // Görev ODA-6a: lobi kapalıyken (GM sihirbazda ya da savaşta) kopyanın yeni hâli oda kaydına buradan yazılır.
+          if (e.tur === 'karakter_degisti' && !lobiAcik && aktif?.host === host) kopyaKaydet(aktif.odaId, e.kopya, e.rev);
+          hostOlaylari.yay(e);
+        },
       });
       try {
         await host.baslat();
@@ -166,6 +174,25 @@ export async function cevrimiciAc(o: Oda, onceki?: readonly KayitliUye[]): Promi
 }
 
 export const aktifHostTuru = (): TransportTuru | null => aktif?.tur ?? null;
+
+function kopyaKaydet(odaId: string, kopya: SavedCharacter, rev: number): void {
+  saveRooms(updateRoom(loadRooms(), odaId, (o) => updateOnlineCopy(o, kopya, rev)));
+}
+
+/**
+ * Görev ODA-6a: Game Master çevrimiçi kopyayı değiştirdi (sihirbaz, seviye, ilham, Alignment, dinlenme): host yeni
+ * sürümü sahibine yollar. Çevrimiçi host yoksa null (çağıran oda kaydını kendisi günceller).
+ */
+export function hostKopyaDuzenle(odaId: string, kopya: SavedCharacter): DuzenlemeSonucu | null {
+  return aktifHost(odaId)?.karakterDuzenle(kopya.id, kopya) ?? null;
+}
+
+/** Görev ODA-6a: sihirbazdan dönen kopya (lobi kapalıyken): host'a ve oda kaydına. */
+export function kopyaSihirbazdan(odaId: string, kopya: SavedCharacter): DuzenlemeSonucu | null {
+  const r = hostKopyaDuzenle(odaId, kopya);
+  if (r === null) kopyaKaydet(odaId, kopya, 0);
+  return r;
+}
 
 export async function cevrimiciKapat(): Promise<void> {
   const a = aktif;
@@ -292,7 +319,46 @@ function istemAc(p: RemotePrompt): void { acikIstemler.set(p.id, p); istemAbone.
 
 export const aktifIstemci = (): OdaIstemci | null => istemci;
 
+/** Görev ODA-6a: bildirimdeki alan adları (bilinmeyen alanlar sayıyla). */
+function alanMetni(alanlar: string[], once: SavedCharacter | undefined, sonra: SavedCharacter): string {
+  const C = t().odaCevrimici;
+  const parca: string[] = [];
+  let digeri = 0;
+  for (const a of alanlar) {
+    if (a === 'sheet.level') parca.push(C.fieldLevel(once?.sheet.level ?? 0, sonra.sheet.level));
+    else if (C.fieldNames[a]) parca.push(C.fieldNames[a] as string);
+    else digeri++;
+  }
+  if (digeri) parca.push(C.fieldOther(digeri));
+  return [...new Set(parca)].join(', ');
+}
+
+/** Görev ODA-6a: kopyanın odadaki yeni hâli asıl karaktere (gönderilmemiş yerel değişiklik korunur; çakışan alanda oda kazanır). */
+function kopyaGeldi(c: OdaIstemci, o: Extract<IstemciOlayi, { tur: 'karakter_degisti' }>): void {
+  const C = t().odaCevrimici;
+  const baskasi = o.kimden !== c.istemciId && o.alanlar.length > 0;
+  const bildirim = [
+    baskasi ? C.gmChanged(o.kopya.sheet.name, alanMetni(o.alanlar, o.onceki, o.kopya)) : '',
+    o.cakisan?.length ? C.conflict(alanMetni(o.cakisan, o.onceki, o.kopya)) : '',
+  ].filter(Boolean).join(' ');
+  asilKarakterYaz((list) => {
+    const ch = list.find((x) => x.id === o.karakterId);
+    if (!ch) return list;
+    // Önceki oda hâli bilinmiyorsa (sayfa yenilendi) odadaki hâl geçerli.
+    const yeni = o.onceki ? ucYonluBirlestir(o.onceki, o.kopya, ch).sonuc : o.kopya;
+    if (kanonikJson(yeni) === kanonikJson(ch)) return list;
+    c.gonderilen.set(ch.id, kanonikJson(yeni));
+    return list.map((x) => (x.id === ch.id ? yeni : x));
+  }, bildirim || undefined);
+}
+
+/** Görev ODA-6b: özel mesaj bildirimi (oyuncu cihazı; okunmamış sayısı istemcide). */
+const ozelAbone = dinleyiciler<void>();
+export const ozelAboneOl = (fn: () => void): (() => void) => ozelAbone.ekle(fn);
+
 function oturumGuncelle(c: OdaIstemci, o: IstemciOlayi): void {
+  if (o.tur === 'karakter_degisti') { kopyaGeldi(c, o); return; }
+  if (o.tur === 'ozel') { ozelAbone.yay(); return; }
   if (o.tur === 'karakter_sonuc') {
     if (!uygulananSonuclar.has(o.kimlik)) bekleyenSonuclar.set(o.kimlik, { kimlik: o.kimlik, karakterId: o.karakterId, durum: o.durum as SavedCharacter['status'] });
     return;
@@ -347,6 +413,11 @@ export async function kodlaKatil(p: { kod: string; ad: string; istemciId?: strin
     istemci = c;
     oturum = null;
     baglanti = 'bagli';
+    // Görev ODA-6a: oyuncunun kendi kaydı (sihirbaz, dinlenme…) odadaki kopyaya yama olarak gider; savaşta kâğıt kilitli.
+    canliGondericiAyarla((list) => {
+      if (istemci !== c || c.oda?.asama === 'savas' || c.oda?.asama === 'kurulum') return;
+      for (const ch of list) if (c.kopyalar.has(ch.id)) c.karakterDegistir(ch);
+    });
     return c;
   }
   throw new BaglantiHatasi('oda_yok');
@@ -356,6 +427,7 @@ export async function istemciAyril(): Promise<void> {
   const c = istemci;
   istemci = null;
   oturum = null;
+  canliGondericiAyarla(null);
   setViewerHpVis(null);
   if (yenidenZamani) clearTimeout(yenidenZamani);
   yenidenZamani = null;

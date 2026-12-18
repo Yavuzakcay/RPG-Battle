@@ -2,6 +2,37 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ODA-6: canlı karakter kâğıdı ve özel mesaj; ODA-7 internet planı (2026-12-18; kural sürümü 156, SAVE_VERSION 43, karakter kayıt sürümü 4 aynı)
+
+- **Kullanıcı kararları:** oda koduyla, hesapsız (Supabase/Google sonra); ODA-TASARIM §8'in 8 maddesinde belgenin önerisi (O3–O5'te
+  uygulanmıştı, doğrulandı); GM'in karakter değişikliği oyuncuya anında; GM belirli oyuncuya özel mesaj. Açık iki noktada öneri kabul:
+  öbür oyuncular kâğıdın yalnız özetini görür (ad, sınıf, seviye); oyuncu da çift yönlü düzenler, **aynı alanda GM kazanır**.
+- **Mimari:** savaş dışı ayrı hat; `BattleEvent`/reducer/kayıt değişmedi. Protokol 1 → 2 (`karakter_degistir`, `karakter_degisti`,
+  `ozel_mesaj`, `ozel_yanit`, `ozel_alindi`; `karakter_red` `eski`/`yetki`, `karakter_sonuc.rev`, `UyeOzeti.kartlar`). Farklı protokol
+  katılımda reddedilir (iki tarafı yenile).
+- **Çakışma kuralı:** host kopya başına sürüm + son 16 sürüm; oyuncu yaması eski tabandansa üç yönlü birleştirme (yol tabanlı; dizi tek
+  yaprak; çakışan yolda odadaki/GM hâli kazanır, oyuncuya "Game Master aynı alanı değiştirdi" bildirimi); taban 16'dan eskiyse `eski` +
+  güncel kopya, istemci yeniden kurar. Doğrulama göreli: oyuncunun yaması **yeni** `characterProblems` sorunu getirmemeli (GM'in seviye
+  artışı gibi bekleyen seçimler oyuncunun başka düzenlemesini kilitlemesin). GM düzenlemesi doğrulanmaz (yetkili taraf). Savaş ve kurulumda
+  kâğıt kilitli (iki taraf için).
+- **Tam kopya yayını:** sahibine yama değil tam kopya gider (kâğıt küçük; istemci eksik sürüm kurmaz); bildirim için değişen alan listesi.
+- **Oyuncu cihazı:** GM değişikliği sorusuz uygulanır, bildirim gösterilir (D&D Beyond gibi). Gönderilmemiş yerel değişiklik birleştirmeyle
+  korunur. Sayfa yenilenince önceki oda hâli bilinmez: odadaki hâl geçerli (⚠ bilinen sınır). Savaş sonucu (Karar 8) aynen sorulur; kopya da
+  sonucu taşır.
+- **Paket:** ana parçada yalnız `src/oda/canliKarakter.ts` kancası ve App'in birkaç satırı: aynı koşullarda derleme 453,67 → 454,51 kB
+  (+0,84 kB / 500). Mesaj ve kâğıt arayüzü tembel parçada (`OdaMesaj.tsx`, `odaCanli.ts`).
+- **Özel mesaj:** düz metin ≤ 500, oyuncu yanıtı dakikada ≤ 10 (host sayar), kopuğa dönünce; herkese = üye başına ayrı kayıt. Savaş
+  günlüğüne/kayda girmez; host bellekte üye başına son 50 (diriltmede yazışma gelmez ⚠).
+- **ODA-7 (yalnız plan, kod yok):** ODA-TASARIM §10. Öneri Cloudflare Workers + Durable Objects (saf `aktarici.ts` çekirdeği oda başına
+  bir DO'da; `wss`, Hibernation, $0–5/ay, bakım yok); yedek Fly.io + mevcut Node aktarıcı; Supabase Realtime mimariye uymuyor (sunucu
+  tarafında `kimden`/aday bağlantı/hız sınırı yok). İnternet odasında 8 karakterlik kod, GM anahtarı (aktarıcıda yalnız özeti), 24 saat
+  bekleme, katılım onayı açık; APK yalnız `wss` (şifresiz izin gerekmez), Play UGC için sustur/bildir. `RoomTransport` değişmez; yalnız
+  `TransportTuru`'na `'internet'` adı. **Kullanıcı seçimi bekliyor.**
+- **Doğrulama:** `src/room/oda6.test.ts` (11), `src/screens/oda6Canli.test.ts` (sekme, uçtan uca yapıştırıcı), oda testleri (`src/room`, `src/oda`) 69 yeşil;
+  tarayıcıda `node scripts/oda6-e2e.mjs` ve O1 `oda-sekme-e2e` yeşil; `oda-ag-e2e`'de ODA-6b adımı (yalnız alıcıya) yeşil, betiğin
+  kapalı katta kalan "Zar modu" adımı düzeltildi, O4 adımı yatay telefon düzeninde radyal menünün "Turu bitir" düğmesi ekran dışında
+  kaldığı için takılıyor (ODA-6'dan bağımsız, ayrı iş). `setup-ui.test.tsx` uyuyan ejderha listesi testi `birlesik`'te de kırmızı (önceden).
+
 ## IKONSUZ-11: ikonsuz eşya kalmadı, çalgı adları onaylandı (2026-12-18; kural ve kayıt sürümü aynı, yalnız görünüm)
 
 - **İlkel Element Taşları (10):** Sv.3 kayıtlardır (Sv.1 Çatlak, Sv.2 Uyanmış ayrı kayıt ve ikonlu). Aynı elementin benzersiz Sv.3 mühür
