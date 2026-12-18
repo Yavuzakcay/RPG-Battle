@@ -2,6 +2,29 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ODA-7: internet odası (Cloudflare Workers + Durable Objects) (2026-12-18; kural sürümü 156, SAVE_VERSION 43, karakter kayıt sürümü 4, oda protokolü 2 aynı)
+
+- **Kullanıcı kararları:** barındırma Cloudflare Workers + Durable Objects (Fly.io yedek, uygulanmadı); plandaki güvenlik tasarımı aynen
+  (8 karakter kod, GM anahtarı özeti, hız sınırı, wss zorunlu, GM kapanınca 24 saat); aktarıcı çekirdeği oda başına bir DO, `RoomTransport`
+  arayüzü aynı, yeni tür `'internet'`; sunucu ayrı klasörde (`oda-sunucu-cf/`, wrangler); hesap/anahtar/token depoya yazılmaz (sır yalnız
+  `wrangler secret`; bugün sır gerekmiyor, Worker adresi `.env.local`'da); Sustur + Bildir + katılım onayı (Play kullanıcı içeriği).
+- **Sunucu:** `oda-sunucu-cf/src/index.ts` çekirdek `src/room/aktarici.ts`'i aynen kullanır; çekirdeğe yalnız seçenekli kancalar eklendi
+  (kod deseni, `host_gitti` olayı, nabız, `baglantiDurumu`/`geriYukle`, `hostuDusur`), yerel ağ davranışı aynı. WebSocket Hibernation ile
+  boşta ücret yok; nabız nesneyi uyandırmadan yanıtlanır. Oyun durumu ve mesaj sunucuda saklanmaz; depoda yalnız GM anahtarının SHA-256
+  özeti, kodu ve yanlış deneme sayacı (alarmla silinir).
+- **Plandan farklar:** IP başına dakikada 60 bağlantı (planda 20: aynı evdeki oyuncular aynı IP'den yeniden bağlanırken takılmasın);
+  doğru GM anahtarıyla gelen yeni bağlantı eski host bağlantısını devralır (`degisti`); GM'in bağlantısı kopunca sayfa yenilenmeden aynı
+  kodla yeniden sahiplenir (`OdaHost.yenidenBaglan`, 4 sn × 150); Bildir sunucuya değil, `VITE_ODA_BILDIR` (mailto/https) adresine ya da
+  panoya gider ve gönderini susturur; üyeyi odadan atma eklenmedi (ayrı iş).
+- **Ana paket:** internet istemcisi tembel `odaCanli` parçasında; ana parça 457,86 → 457,88 kB (yalnız `App.tsx` `?oda=` deseni).
+- **Sınama:** `src/room/oda7.test.ts` (7), oda testleri 75/75; yerel `wrangler dev` üstünde `scripts/oda-cf-e2e.ts` (A1–A9, B1–B6) ve
+  `scripts/oda7-e2e.mjs` (iki tarayıcı bağlamı) geçti; `oda-sekme-e2e`, `oda6-e2e` geçti. Gerçek Cloudflare'e dağıtım ve hibernation dönüşü
+  kullanıcının hesabında sınanacak (`oda-sunucu-cf/README.md`).
+- **Ek düzeltme:** `src/i18n/strings.test.ts` PR 129'dan beri kırmızıydı (ODA-6a'nın bilerek boş `charRejected.eski`/`liveRejected.eski`
+  metinleri); izinli boş listeye eklendi.
+- **Ayrı görev (bu PR'a karışmadı):** yatay telefonda (844×390) savaş ekranının radyal menüsündeki "Turu bitir" düğmesi ekran dışında
+  kalıyor; `scripts/oda-ag-e2e.ts` O4 adımı bu yüzden duruyor. ODA işlerinden bağımsız, yalnız arayüz; ayrı küçük görev olarak yapılacak.
+
 ## ODA-6: canlı karakter kâğıdı ve özel mesaj; ODA-7 internet planı (2026-12-18; kural sürümü 156, SAVE_VERSION 43, karakter kayıt sürümü 4 aynı)
 
 - **Kullanıcı kararları:** oda koduyla, hesapsız (Supabase/Google sonra); ODA-TASARIM §8'in 8 maddesinde belgenin önerisi (O3–O5'te
