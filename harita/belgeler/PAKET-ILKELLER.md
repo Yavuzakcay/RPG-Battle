@@ -22,7 +22,7 @@ Ek paket alt sınıfının her özelliği `ilkeller` dizisi taşıyabilir: `"ilk
 | `cagir` | Paketin `yaratiklar` tanımından yaratık çağırır. | `eylem`, `bonus`, `savasBasi`, `sifirCan`, `oldurunce` | R3 çağırma (`summons.ts`): `summoned` olayı (yaratık olayın içinde, replay aynı), `summonCleanup` (0 HP, süre, sahip ölümü). |
 | `boyut` | Büyüme (Large/Huge): ek hasar zarı, jeton ölçeği. | `bonus`, `eylem`, `pasif` | Süren etki `size` (+1) ve `hitDie` (Enlarge yolu). |
 | `ucus` | Uçuş hızı. Kuyruk U1a (sürüm 61+) kademeleri: kalıcı (pasif), kısa süreli (bonus + `sureDakika` + `kullanim`), süzülme (`azamiIrtifaFt: 5` + `yeredegmez`), zorunlu inişli (`zorunluInis`); seviye eşiğinde parametre değişimi (`seviyeEsigi` + `esikSonrasi`). Sürüm 60 ve altında yalnız `hizFt` ve `sure`. | `pasif`, `bonus`, `eylem`, `savasBasi` | Süren etki `fly` (`flight.ts` `flySpeed`, `isAirborne`); U1a: `flightPrim.ts` `ucusAt`/`ucusBody` (etkide `flyCapFt`, `hover`, `pkGlide`), sınır `altitude.ts` `altitudeCapFt`, süzülme `flight.ts` `hovers`/`groundBound`, zorunlu iniş tur kancaları `glideTurnStartEvents`/`glideTurnEndEvents`, kullanım `content/paket.ts` örtük kaynak. |
-| `isinlan` | Kendini görülen boş altıgene ışınlar. | `bonus`, `eylem`, `serbest` | K53 tek ışınlanma girişi (`teleport.ts` `teleportEvent`, `motion.ts` `withArrival`). |
+| `isinlan` | Kendini görülen boş altıgene ışınlar. 155 `hasarAlinca` (`tepkiyle`): varış, menzilde görülen ve düşmanlardan en uzak boş altıgen. | `bonus`, `eylem`, `serbest`, `hasarAlinca` | K53 tek ışınlanma girişi (`teleport.ts` `teleportEvent`, `motion.ts` `withArrival`). |
 | `zorlaHareket` | İtme/çekme/yana kaydırma (isabette ya da eylemle). | `isabet`, `eylem`, `bonus`, `hasarVerince`, `kurtulunca`, `iyilestirince`, `durumVerince`, `dashYapinca`, `ziplayinca`, `yakinVuruldum`, `iskalandim`, `iyilesince`, `saldirmadanTurSonu`, `kurtulamadi`, `buyuVerince`, `uzaktanIskalandim`, `bicimeGirince`, `turSonu` | K53 tek zorla hareket girişi (`motion.ts` `forcedMove`: çarpma, düşme, zemin tetikleri). |
 | `olumdenDon` | 0 HP'ye düşecekken ayakta kalır. | `sifirCan` | Death Ward yolu (`damage-effects.ts` `deathWard` etkisi; kullanılınca kaynak harcanır, gerekirse `healed`). |
 | `ekSaldiri` | Ek silah saldırısı: kendin (bonus/öldürünce) ya da bir dostun (tepkisiyle); pasifte Saldırı eylemindeki saldırı sayısı. | `bonus`, `oldurunce`, `eylem`, `pasif`, `hasarVerince`, `kurtulunca`, `iyilestirince`, `durumVerince`, `dashYapinca`, `ziplayinca`, `yakinVuruldum`, `iskalandim`, `iyilesince`, `saldirmadanTurSonu`, `kurtulamadi`, `buyuVerince`, `uzaktanIskalandim`, `bicimeGirince`, `turSonu` | Kayıtlı saldırı yolu (`reactions.ts` `strikeApi`); dost: dostun tepkisi harcanır (`reactionUsed`), en zayıf düşmana. |
@@ -103,6 +103,8 @@ Ek paket alt sınıfının her özelliği `ilkeller` dizisi taşıyabilir: `"ilk
 | `kosul` | koşul listesi | hayır | — | Hepsi doğruysa çalışır: ofke, yarimCanAlti, zirhsiz, avantajli (isabet), dostBitisik (hedefe bitişik dost), konsantrasyon, buyuTurunda (bu tur büyü yaptın), seviyeliBuyuTurunda (bu tur slotlu büyü), hedefBuyuk (hedef senden büyük), bicim:<id>, isaretli:<id> (hedef bu işaretle işaretli), harita:<bölge> (savaş haritasının bölgesi); P9: flurryVurusu (bu tur Flurry of Blows kullanıldı), ilkTur (savaşın 1. turu); P11: zarYarisi (hedefe karşı `zarYarisi` kazanıldı); 110: yariCan (canın yarısı ya da altı), yarali, kalkansiz, hedefYariCan, hedefTamCan, kritik (isabet kritik), hedefOynamadi (savaşın 1. turunda hedef henüz oynamadı), hedefDurum:<A>/<B>, hedefTur:<a>/<b>, hedefBoyut:<boy> (en az); 122: kendiDurum:<A>/<B> (kendinde durumlardan biri), yutuldu (bir yaratığın midesindesin), hedefTutan (hedef seni tutuyor), hedefsiz bağlamda (pasif, düğme) dostBitisik = senin 5 ft içinde bilinci açık bir dost. |
 | `turdaBir` | true/false | hayır | `false` | Turda en çok bir kez (her savaşçının kendi turu sayılır). |
 | `s154` | nesne/liste (açıklamadaki biçim) | hayır | — | Sürüm katmanı: 154+ savaşta savaş başında ilkelin üstüne yazılan alanlar (aynı ilkelin alanları; `tur` ve iç içe katman yok); 153 ve altında atılır (`paket/paket154.ts`). |
+| `s155` | nesne/liste (açıklamadaki biçim) | hayır | — | Sürüm katmanı: 155+ savaşta savaş başında ilkelin üstüne yazılan alanlar (aynı ilkelin alanları; `tur` ve iç içe katman yok); `"kapali": true` ilkeli 155+ savaştan çıkarır (yerine `surumMin` ilkeli gelir); 154 ve altında atılır (`paket/paket154.ts`). |
+| `surumMin` | tamsayı | hayır | — | 155: ilkel yalnız bu kural sürümü ve üstündeki savaşta var (altında savaş başında çıkar; `s155.kapali` ilkelin yeni hâli). |
 | `bagli` | true/false | hayır | `false` | 136: aynı özelliğin bu tetikteki kaynaklı ilkeli bu olayda çalıştıysa çalışır; kendisi kaynak harcamaz (bir yükle birden çok etki). |
 | `tepkiyle` | true/false | hayır | `false` | 136 otomatik tetiklerde: tepki hakkı harcanır (yoksa çalışmaz; oyuncuya tepki sorusu). Aynı özelliğin `bagli` ilkelleri onunla çalışır. |
 | `olayTurleri` | hasar türü listesi | hayır | — | 136 `hasarVerince`/`yakinVuruldum`: yalnız bu hasar türleri. |
@@ -431,9 +433,9 @@ Uçuş hızı. Kuyruk U1a (sürüm 61+) kademeleri: kalıcı (pasif), kısa sür
 
 ## `isinlan`
 
-Kendini görülen boş altıgene ışınlar.
+Kendini görülen boş altıgene ışınlar. 155 `hasarAlinca` (`tepkiyle`): varış, menzilde görülen ve düşmanlardan en uzak boş altıgen.
 
-- Tetikler: `bonus`, `eylem`, `serbest` (varsayılan `bonus`).
+- Tetikler: `bonus`, `eylem`, `serbest`, `hasarAlinca` (varsayılan `bonus`).
 - Sistem ve kanca: K53 tek ışınlanma girişi (`teleport.ts` `teleportEvent`, `motion.ts` `withArrival`).
 
 | Alan | Tip | Zorunlu | Varsayılan | Açıklama |

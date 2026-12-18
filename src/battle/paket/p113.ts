@@ -38,6 +38,7 @@ import { askReaction } from '../../rules/reactionChoice';
 import { distance, isInside, type Offset } from '../../rules/hex';
 import type { Ability } from '../../rules/abilities';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant, DamageEffect, SpellZone } from '../types';
+import { escapeHex } from './kacis';
 import { alive, canPay, costOf, dcOf, flatNum, formul, resKey, usedKey, val, type Ilkel, type PaketOzellik } from './core';
 import { ftToHex, hexToFt, adjacentFt } from '../../rules/hexScale';
 import { yakindaOn } from '../yakindaSurum';
@@ -329,23 +330,6 @@ function damageFx(e: BattleEvent): { targetId: string; sourceId?: string; effect
   if (e.type === 'attack_resolved' || e.type === 'save_resolved') return { targetId: e.targetId, sourceId: e.actorId, effects: e.effects ?? [] };
   if (e.type === 'map_effect') return { targetId: e.targetId, effects: (e as { effects?: DamageEffect[] }).effects ?? [] };
   return null;
-}
-
-/** Görüş hattındaki `ft` içinde düşmanlardan en uzak boş altıgen (ışınlanma girişiyle denetlenir). */
-function escapeHex(state: BattleState, c: Combatant, feet: number): Offset | null {
-  if (!state.map || !c.pos) return null;
-  const size = { cols: state.map.tiles[0]?.length ?? 0, rows: state.map.tiles.length };
-  const r = Math.floor(ftToHex(feet, state));
-  const foes = foesOf(state, c).filter((f) => f.pos);
-  let best: { at: Offset; d: number } | null = null;
-  for (let row = c.pos.row - r - 1; row <= c.pos.row + r + 1; row++) for (let col = c.pos.col - r - 1; col <= c.pos.col + r + 1; col++) {
-    const at = { col, row };
-    if (!isInside(at, size) || distance(at, c.pos) > r || (col === c.pos.col && row === c.pos.row)) continue;
-    if (teleportProblem(state, c, at, { rangeFt: feet, sight: true })) continue;
-    const d = foes.length ? Math.min(...foes.map((f) => distance(at, f.pos as Offset))) : 0;
-    if (!best || d > best.d) best = { at, d };
-  }
-  return best?.at ?? null;
 }
 
 // ------------------------------------------------------------------ isabet: Kör Nokta Perdesi (banaIsabet + iskalat + save)

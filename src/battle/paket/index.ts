@@ -68,6 +68,8 @@ import { lateSummonEvents } from '../monsterSetup';
 import { olayTaramasi, olayTuruOf, olayUygun, type Olay136 } from './p136';
 import { yakindaOn } from '../yakindaSurum';
 import { paket154On } from '../paket154Surum';
+import { paket155On } from '../paket155Surum';
+import { escapeHex } from './kacis';
 import { temizlikOn } from '../temizlikSurum';
 
 export { paketHex, paketTargeted, withPaket } from './core';
@@ -476,7 +478,8 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
     }
     case 'isinlan': {
       if (!state.map || !a.pos) return 'Işınlanma yalnızca haritalı savaşta.';
-      const to = c.to;
+      // PAKET-DUZELT-155 (155+): kendiliğinden tetikte (`hasarAlinca` tepkisi) varış, menzilde görülen ve düşmanlardan en uzak boş altıgen.
+      const to = c.to ?? (!c.manual && paket155On(state) ? escapeHex(state, a, ft(p, 'mesafeFt', a)) ?? undefined : undefined);
       if (!to) return 'Varış altıgenini seç.';
       const why = teleportProblem(state, a, to, { rangeFt: ft(p, 'mesafeFt', a), sight: val<boolean>(p, 'gorus') });
       if (why) return why;

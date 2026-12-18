@@ -6,6 +6,7 @@
 import type { Combatant } from '../types';
 import type { Ilkel, PaketBag } from './bag';
 import { PAKET154_VERSION } from '../paket154Surum';
+import { PAKET155_VERSION } from '../paket155Surum';
 import { ucusAt } from '../flightPrim';
 
 /** İlkelin 154 katmanı (154+ birleşir, altında atılır). Katmansız ilkel aynen döner. */
@@ -16,13 +17,33 @@ export function ilkel154(p: Ilkel, rules: number): Ilkel {
   return (rules >= PAKET154_VERSION && typeof layer === 'object' && layer !== null ? { ...rest, ...(layer as Record<string, unknown>) } : rest) as Ilkel;
 }
 
-/** Torbadaki bütün ilkellere sürüm katmanı. */
-export function bag154(bag: PaketBag, rules: number): PaketBag {
-  if (!bag.ozellikler.some((f) => f.ilkeller.some((p) => p.s154 !== undefined))) return bag;
-  return { ...bag, ozellikler: bag.ozellikler.map((f) => (f.ilkeller.some((p) => p.s154 !== undefined) ? { ...f, ilkeller: f.ilkeller.map((p) => ilkel154(p, rules)) } : f)) };
+const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
+
+/**
+ * PAKET-DUZELT-155: ilkelin 155 katmanı ve sürüm alt sınırı. `surumMin: N` olan ilkel N'nin altındaki savaşta yok (bu sürümle
+ * gelen yeni ilkel); `s155` 155+ savaşta ilkelin üstüne yazılır, `s155.kapali: true` ilkeli 155+ savaştan çıkarır (yerini
+ * yeni ilkel alır), 154 ve altında katman atılır. Düşen ilkel `null`.
+ */
+export function ilkel155(p: Ilkel, rules: number): Ilkel | null {
+  if (typeof p.surumMin === 'number' && rules < p.surumMin) return null;
+  let q = p;
+  if (q.surumMin !== undefined) { const { surumMin: _m, ...rest } = q; q = rest as Ilkel; }
+  const layer = q.s155;
+  if (layer === undefined) return q;
+  const { s155: _s, ...rest } = q;
+  if (rules < PAKET155_VERSION || !isObj(layer)) return rest as Ilkel;
+  if (layer.kapali === true) return null;
+  return { ...rest, ...layer } as Ilkel;
 }
 
-const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
+const layered = (p: Ilkel): boolean => p.s154 !== undefined || p.s155 !== undefined || p.surumMin !== undefined;
+
+/** Torbadaki bütün ilkellere sürüm katmanları (154, 155; düşen ilkeller çıkar). */
+export function bag154(bag: PaketBag, rules: number): PaketBag {
+  if (!bag.ozellikler.some((f) => f.ilkeller.some(layered))) return bag;
+  return { ...bag, ozellikler: bag.ozellikler.map((f) => (f.ilkeller.some(layered)
+    ? { ...f, ilkeller: f.ilkeller.map((p) => ilkel155(ilkel154(p, rules), rules)).filter((p): p is Ilkel => p !== null) } : f)) };
+}
 /** Seviye tablosu (`{ "3": x, "11": y }`): bütün anahtarlar sayı (`core.ts` `byLevel` ile aynı okuma). */
 const isLevelTable = (v: Record<string, unknown>): boolean => { const k = Object.keys(v); return k.length > 0 && k.every((x) => /^\d+$/.test(x)); };
 

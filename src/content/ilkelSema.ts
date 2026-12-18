@@ -180,6 +180,9 @@ export const ORTAK_ALANLAR: Record<string, AlanSpec> = {
   turdaBir: B('Turda en çok bir kez (her savaşçının kendi turu sayılır).'),
   /** PAKET-DUZELT-154 */
   s154: { tip: 'nesne', not: 'Sürüm katmanı: 154+ savaşta savaş başında ilkelin üstüne yazılan alanlar (aynı ilkelin alanları; `tur` ve iç içe katman yok); 153 ve altında atılır (`paket/paket154.ts`).' },
+  /** PAKET-DUZELT-155 */
+  s155: { tip: 'nesne', not: 'Sürüm katmanı: 155+ savaşta savaş başında ilkelin üstüne yazılan alanlar (aynı ilkelin alanları; `tur` ve iç içe katman yok); `"kapali": true` ilkeli 155+ savaştan çıkarır (yerine `surumMin` ilkeli gelir); 154 ve altında atılır (`paket/paket154.ts`).' },
+  surumMin: N('155: ilkel yalnız bu kural sürümü ve üstündeki savaşta var (altında savaş başında çıkar; `s155.kapali` ilkelin yeni hâli).'),
   /** YAKINDA-SIFIR (136). */
   bagli: B('136: aynı özelliğin bu tetikteki kaynaklı ilkeli bu olayda çalıştıysa çalışır; kendisi kaynak harcamaz (bir yükle birden çok etki).'),
   tepkiyle: B('136 otomatik tetiklerde: tepki hakkı harcanır (yoksa çalışmaz; oyuncuya tepki sorusu). Aynı özelliğin `bagli` ilkelleri onunla çalışır.'),
@@ -368,7 +371,7 @@ export const ILKELLER: Record<string, IlkelSpec> = {
     ornek: { tur: 'ucus', id: 'suzul', tetik: 'bonus', hizCarpani: 1, sureDakika: 1, kullanim: { sayi: 1, yenilenme: 'uzun' }, azamiIrtifaFt: 5, yeredegmez: true },
   },
   isinlan: {
-    not: 'Kendini görülen boş altıgene ışınlar.', tetikler: ['bonus', 'eylem', 'serbest'],
+    not: 'Kendini görülen boş altıgene ışınlar. 155 `hasarAlinca` (`tepkiyle`): varış, menzilde görülen ve düşmanlardan en uzak boş altıgen.', tetikler: ['bonus', 'eylem', 'serbest', /** PAKET-DUZELT-155 */ 'hasarAlinca'],
     alanlar: { mesafeFt: N('En çok uzaklık (ft).', { zorunlu: true }), gorus: B('Varış görülmeli.', true) },
     sistem: 'K53 tek ışınlanma girişi (`teleport.ts` `teleportEvent`, `motion.ts` `withArrival`).',
     ornek: { tur: 'isinlan', tetik: 'bonus', mesafeFt: 30, kaynak: { id: 'golge-adimi', maliyet: 1 } },
@@ -1062,6 +1065,14 @@ export function ilkelErrors(list: unknown, path: string, ctx: { kaynaklar: Set<s
       if (k === 'tur' && !katman) continue;
       // PAKET-DUZELT-154: sürüm katmanı aynı ilkelin alanlarıyla doğrulanır (iç içe katman ve `tur` yok).
       if (k === 's154' && !katman) { if (isObj(v)) alanlar(v, `${at}.s154`, true); else out.push({ path: `${at}.${k}`, kod: 'ilkelDeger', alan: k }); continue; }
+      // PAKET-DUZELT-155: aynı biçimde; katmanda yalnız `kapali: true` ek alanı.
+      if (k === 's155' && !katman) {
+        if (!isObj(v) || (v.kapali !== undefined && v.kapali !== true)) { out.push({ path: `${at}.${k}`, kod: 'ilkelDeger', alan: k }); continue; }
+        const { kapali: _k, ...rest } = v;
+        alanlar(rest, `${at}.s155`, true);
+        continue;
+      }
+      if (katman && (k === 's155' || k === 'surumMin')) { out.push({ path: `${at}.${k}`, kod: 'ilkelAlan', alan: k }); continue; }
       const a = k === 'tur' || k === 's154' ? undefined : spec.alanlar[k] ?? ORTAK_ALANLAR[k];
       if (!a || (k === 'hedef' && !spec.hedefler)) { out.push({ path: `${at}.${k}`, kod: 'ilkelAlan', alan: k }); continue; }
       if (k === 'tetik') { if (!spec.tetikler.includes(v as Tetik)) out.push({ path: `${at}.${k}`, kod: 'ilkelDeger', alan: k }); continue; }
