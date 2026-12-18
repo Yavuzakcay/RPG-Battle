@@ -24859,6 +24859,12 @@
       "metin": "Savaş dışında 1. kademe soket yuvası taşıyan bir zırha (Hafif, Orta veya Ağır) takılır (bir zırhta en fazla 1 normal soket bulunur). Takılı olduğu sürece taşın türüne ait (ateş, soğuk, yıldırım, gürültü, asit, zehir, ışıltı, nekrotik, psişik veya kuvvet) aldığın her hasar 3 puan azalır (minimum 0). Üç adet aynı tür Seviye 1 taş demircide 1 adet Seviye 2 taşa birleştirilebilir.",
       "durum": "calisir",
       "not": "KATALOG-GUC-TAM D: yuvaya takılınca türüne sabit −3 (data/yuva-kurallari.json, src/rules/sockets.ts); gevşek taş etkisiz"
+     },
+     {
+      "ad": "Silah yuvasında",
+      "metin": "Sınıf silahı ailesinin L3 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki −3 azaltma işlemez; bunun yerine o silahın her isabetine +1d8 ateş hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da ateş türüne döner.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      }
     ],
     "riskler": "Direnç vermez; yüksek tekil patlamalarda yalnızca 3 puan keser. Zırh değiştirildiğinde taş demircide yeni zırha aktarılmalıdır.",
@@ -24887,6 +24893,12 @@
       "metin": "Savaş dışında 1. kademe soket yuvası taşıyan bir zırha (Hafif, Orta veya Ağır) takılır (bir zırhta en fazla 1 normal soket bulunur). Takılı olduğu sürece taşın türüne ait (ateş, soğuk, yıldırım, gürültü, asit, zehir, ışıltı, nekrotik, psişik veya kuvvet) aldığın her hasar 3 puan azalır (minimum 0). Üç adet aynı tür Seviye 1 taş demircide 1 adet Seviye 2 taşa birleştirilebilir.",
       "durum": "calisir",
       "not": "KATALOG-GUC-TAM D: yuvaya takılınca türüne sabit −3 (data/yuva-kurallari.json, src/rules/sockets.ts); gevşek taş etkisiz"
+     },
+     {
+      "ad": "Silah yuvasında",
+      "metin": "Sınıf silahı ailesinin L3 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki −3 azaltma işlemez; bunun yerine o silahın her isabetine +1d8 soğuk hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da soğuk türüne döner.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      }
     ],
     "riskler": "Direnç vermez; yüksek tekil patlamalarda yalnızca 3 puan keser. Zırh değiştirildiğinde taş demircide yeni zırha aktarılmalıdır.",
@@ -24915,6 +24927,12 @@
       "metin": "Savaş dışında 1. kademe soket yuvası taşıyan bir zırha (Hafif, Orta veya Ağır) takılır (bir zırhta en fazla 1 normal soket bulunur). Takılı olduğu sürece taşın türüne ait (ateş, soğuk, yıldırım, gürültü, asit, zehir, ışıltı, nekrotik, psişik veya kuvvet) aldığın her hasar 3 puan azalır (minimum 0). Üç adet aynı tür Seviye 1 taş demircide 1 adet Seviye 2 taşa birleştirilebilir.",
       "durum": "calisir",
       "not": "KATALOG-GUC-TAM D: yuvaya takılınca türüne sabit −3 (data/yuva-kurallari.json, src/rules/sockets.ts); gevşek taş etkisiz"
+     },
+     {
+      "ad": "Silah yuvasında",
+      "metin": "Sınıf silahı ailesinin L3 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki −3 azaltma işlemez; bunun yerine o silahın her isabetine +1d8 yıldırım hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da yıldırım türüne döner.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      }
     ],
     "riskler": "Direnç vermez; yüksek tekil patlamalarda yalnızca 3 puan keser. Zırh değiştirildiğinde taş demircide yeni zırha aktarılmalıdır.",
@@ -24943,6 +24961,12 @@
       "metin": "Savaş dışında 1. kademe soket yuvası taşıyan bir zırha (Hafif, Orta veya Ağır) takılır (bir zırhta en fazla 1 normal soket bulunur). Takılı olduğu sürece taşın türüne ait (ateş, soğuk, yıldırım, gürültü, asit, zehir, ışıltı, nekrotik, psişik veya kuvvet) aldığın her hasar 3 puan azalır (minimum 0). Üç adet aynı tür Seviye 1 taş demircide 1 adet Seviye 2 taşa birleştirilebilir.",
       "durum": "calisir",
       "not": "KATALOG-GUC-TAM D: yuvaya takılınca türüne sabit −3 (data/yuva-kurallari.json, src/rules/sockets.ts); gevşek taş etkisiz"
+     },
+     {
+      "ad": "Silah yuvasında",
+      "metin": "Sınıf silahı ailesinin L3 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki −3 azaltma işlemez; bunun yerine o silahın her isabetine +1d8 gürültü hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da gürültü türüne döner.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      }
     ],
     "riskler": "Direnç vermez; yüksek tekil patlamalarda yalnızca 3 puan keser. Zırh değiştirildiğinde taş demircide yeni zırha aktarılmalıdır.",
@@ -24971,6 +24995,12 @@
       "metin": "Savaş dışında 1. kademe soket yuvası taşıyan bir zırha (Hafif, Orta veya Ağır) takılır (bir zırhta en fazla 1 normal soket bulunur). Takılı olduğu sürece taşın türüne ait (ateş, soğuk, yıldırım, gürültü, asit, zehir, ışıltı, nekrotik, psişik veya kuvvet) aldığın her hasar 3 puan azalır (minimum 0). Üç adet aynı tür Seviye 1 taş demircide 1 adet Seviye 2 taşa birleştirilebilir.",
       "durum": "calisir",
       "not": "KATALOG-GUC-TAM D: yuvaya takılınca türüne sabit −3 (data/yuva-kurallari.json, src/rules/sockets.ts); gevşek taş etkisiz"
+     },
+     {
+      "ad": "Silah yuvasında",
+      "metin": "Sınıf silahı ailesinin L3 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki −3 azaltma işlemez; bunun yerine o silahın her isabetine +1d8 asit hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da asit türüne döner.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      }
     ],
     "riskler": "Direnç vermez; yüksek tekil patlamalarda yalnızca 3 puan keser. Zırh değiştirildiğinde taş demircide yeni zırha aktarılmalıdır.",
@@ -24999,6 +25029,12 @@
       "metin": "Savaş dışında 1. kademe soket yuvası taşıyan bir zırha (Hafif, Orta veya Ağır) takılır (bir zırhta en fazla 1 normal soket bulunur). Takılı olduğu sürece taşın türüne ait (ateş, soğuk, yıldırım, gürültü, asit, zehir, ışıltı, nekrotik, psişik veya kuvvet) aldığın her hasar 3 puan azalır (minimum 0). Üç adet aynı tür Seviye 1 taş demircide 1 adet Seviye 2 taşa birleştirilebilir.",
       "durum": "calisir",
       "not": "KATALOG-GUC-TAM D: yuvaya takılınca türüne sabit −3 (data/yuva-kurallari.json, src/rules/sockets.ts); gevşek taş etkisiz"
+     },
+     {
+      "ad": "Silah yuvasında",
+      "metin": "Sınıf silahı ailesinin L3 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki −3 azaltma işlemez; bunun yerine o silahın her isabetine +1d8 zehir hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da zehir türüne döner.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      }
     ],
     "riskler": "Direnç vermez; yüksek tekil patlamalarda yalnızca 3 puan keser. Zırh değiştirildiğinde taş demircide yeni zırha aktarılmalıdır.",
@@ -25027,6 +25063,12 @@
       "metin": "Savaş dışında 1. kademe soket yuvası taşıyan bir zırha (Hafif, Orta veya Ağır) takılır (bir zırhta en fazla 1 normal soket bulunur). Takılı olduğu sürece taşın türüne ait (ateş, soğuk, yıldırım, gürültü, asit, zehir, ışıltı, nekrotik, psişik veya kuvvet) aldığın her hasar 3 puan azalır (minimum 0). Üç adet aynı tür Seviye 1 taş demircide 1 adet Seviye 2 taşa birleştirilebilir.",
       "durum": "calisir",
       "not": "KATALOG-GUC-TAM D: yuvaya takılınca türüne sabit −3 (data/yuva-kurallari.json, src/rules/sockets.ts); gevşek taş etkisiz"
+     },
+     {
+      "ad": "Silah yuvasında",
+      "metin": "Sınıf silahı ailesinin L3 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki −3 azaltma işlemez; bunun yerine o silahın her isabetine +1d8 ışıltı hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da ışıltı türüne döner.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      }
     ],
     "riskler": "Direnç vermez; yüksek tekil patlamalarda yalnızca 3 puan keser. Zırh değiştirildiğinde taş demircide yeni zırha aktarılmalıdır.",
@@ -25055,6 +25097,12 @@
       "metin": "Savaş dışında 1. kademe soket yuvası taşıyan bir zırha (Hafif, Orta veya Ağır) takılır (bir zırhta en fazla 1 normal soket bulunur). Takılı olduğu sürece taşın türüne ait (ateş, soğuk, yıldırım, gürültü, asit, zehir, ışıltı, nekrotik, psişik veya kuvvet) aldığın her hasar 3 puan azalır (minimum 0). Üç adet aynı tür Seviye 1 taş demircide 1 adet Seviye 2 taşa birleştirilebilir.",
       "durum": "calisir",
       "not": "KATALOG-GUC-TAM D: yuvaya takılınca türüne sabit −3 (data/yuva-kurallari.json, src/rules/sockets.ts); gevşek taş etkisiz"
+     },
+     {
+      "ad": "Silah yuvasında",
+      "metin": "Sınıf silahı ailesinin L3 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki −3 azaltma işlemez; bunun yerine o silahın her isabetine +1d8 nekrotik hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da nekrotik türüne döner.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      }
     ],
     "riskler": "Direnç vermez; yüksek tekil patlamalarda yalnızca 3 puan keser. Zırh değiştirildiğinde taş demircide yeni zırha aktarılmalıdır.",
@@ -25083,6 +25131,12 @@
       "metin": "Savaş dışında 1. kademe soket yuvası taşıyan bir zırha (Hafif, Orta veya Ağır) takılır (bir zırhta en fazla 1 normal soket bulunur). Takılı olduğu sürece taşın türüne ait (ateş, soğuk, yıldırım, gürültü, asit, zehir, ışıltı, nekrotik, psişik veya kuvvet) aldığın her hasar 3 puan azalır (minimum 0). Üç adet aynı tür Seviye 1 taş demircide 1 adet Seviye 2 taşa birleştirilebilir.",
       "durum": "calisir",
       "not": "KATALOG-GUC-TAM D: yuvaya takılınca türüne sabit −3 (data/yuva-kurallari.json, src/rules/sockets.ts); gevşek taş etkisiz"
+     },
+     {
+      "ad": "Silah yuvasında",
+      "metin": "Sınıf silahı ailesinin L3 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki −3 azaltma işlemez; bunun yerine o silahın her isabetine +1d8 psişik hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da psişik türüne döner.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      }
     ],
     "riskler": "Direnç vermez; yüksek tekil patlamalarda yalnızca 3 puan keser. Zırh değiştirildiğinde taş demircide yeni zırha aktarılmalıdır.",
@@ -25111,6 +25165,12 @@
       "metin": "Savaş dışında 1. kademe soket yuvası taşıyan bir zırha (Hafif, Orta veya Ağır) takılır (bir zırhta en fazla 1 normal soket bulunur). Takılı olduğu sürece taşın türüne ait (ateş, soğuk, yıldırım, gürültü, asit, zehir, ışıltı, nekrotik, psişik veya kuvvet) aldığın her hasar 3 puan azalır (minimum 0). Üç adet aynı tür Seviye 1 taş demircide 1 adet Seviye 2 taşa birleştirilebilir.",
       "durum": "calisir",
       "not": "KATALOG-GUC-TAM D: yuvaya takılınca türüne sabit −3 (data/yuva-kurallari.json, src/rules/sockets.ts); gevşek taş etkisiz"
+     },
+     {
+      "ad": "Silah yuvasında",
+      "metin": "Sınıf silahı ailesinin L3 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki −3 azaltma işlemez; bunun yerine o silahın her isabetine +1d8 kuvvet hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da kuvvet türüne döner.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      }
     ],
     "riskler": "Direnç vermez; yüksek tekil patlamalarda yalnızca 3 puan keser. Zırh değiştirildiğinde taş demircide yeni zırha aktarılmalıdır.",
@@ -25156,6 +25216,12 @@
       "metin": "Savaş dışında 2. kademe soket yuvasına sahip Nadir veya Çok Nadir bir zırha takılır. Takılı olduğu sürece taşın türüne ait (10 element/düzlem türünden biri) hasarlara Direnç (yarı hasar) kazanırsın ve kendi turunda ilk kez bir silah saldırısıyla isabet ettiğinde +1d4 o türden ek hasar verirsin.",
       "durum": "calisir",
       "not": "KATALOG-GUC-TAM D: yuvaya (kademe 2) takılınca direnç ve turda bir silah isabetine +1d4 (paket ekHasar turdaBir); gevşek taş etkisiz"
+     },
+     {
+      "ad": "Silah yuvasında",
+      "metin": "Sınıf silahı ailesinin L5 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki direnç ve +1d4 işlemez; bunun yerine o silahın her isabetine +2d6 ateş hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da ateş türüne döner.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      }
     ],
     "riskler": "Sıradan veya Sıra Dışı (1. kademe soketli) zırhlara sığmaz; zaten aynı türe direnç veren bir eşyayla dirençler üst üste binmez.",
@@ -25201,6 +25267,12 @@
       "metin": "Savaş dışında 2. kademe soket yuvasına sahip Nadir veya Çok Nadir bir zırha takılır. Takılı olduğu sürece taşın türüne ait (10 element/düzlem türünden biri) hasarlara Direnç (yarı hasar) kazanırsın ve kendi turunda ilk kez bir silah saldırısıyla isabet ettiğinde +1d4 o türden ek hasar verirsin.",
       "durum": "calisir",
       "not": "KATALOG-GUC-TAM D: yuvaya (kademe 2) takılınca direnç ve turda bir silah isabetine +1d4 (paket ekHasar turdaBir); gevşek taş etkisiz"
+     },
+     {
+      "ad": "Silah yuvasında",
+      "metin": "Sınıf silahı ailesinin L5 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki direnç ve +1d4 işlemez; bunun yerine o silahın her isabetine +2d6 soğuk hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da soğuk türüne döner.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      }
     ],
     "riskler": "Sıradan veya Sıra Dışı (1. kademe soketli) zırhlara sığmaz; zaten aynı türe direnç veren bir eşyayla dirençler üst üste binmez.",
@@ -25246,6 +25318,12 @@
       "metin": "Savaş dışında 2. kademe soket yuvasına sahip Nadir veya Çok Nadir bir zırha takılır. Takılı olduğu sürece taşın türüne ait (10 element/düzlem türünden biri) hasarlara Direnç (yarı hasar) kazanırsın ve kendi turunda ilk kez bir silah saldırısıyla isabet ettiğinde +1d4 o türden ek hasar verirsin.",
       "durum": "calisir",
       "not": "KATALOG-GUC-TAM D: yuvaya (kademe 2) takılınca direnç ve turda bir silah isabetine +1d4 (paket ekHasar turdaBir); gevşek taş etkisiz"
+     },
+     {
+      "ad": "Silah yuvasında",
+      "metin": "Sınıf silahı ailesinin L5 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki direnç ve +1d4 işlemez; bunun yerine o silahın her isabetine +2d6 yıldırım hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da yıldırım türüne döner.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      }
     ],
     "riskler": "Sıradan veya Sıra Dışı (1. kademe soketli) zırhlara sığmaz; zaten aynı türe direnç veren bir eşyayla dirençler üst üste binmez.",
@@ -25291,6 +25369,12 @@
       "metin": "Savaş dışında 2. kademe soket yuvasına sahip Nadir veya Çok Nadir bir zırha takılır. Takılı olduğu sürece taşın türüne ait (10 element/düzlem türünden biri) hasarlara Direnç (yarı hasar) kazanırsın ve kendi turunda ilk kez bir silah saldırısıyla isabet ettiğinde +1d4 o türden ek hasar verirsin.",
       "durum": "calisir",
       "not": "KATALOG-GUC-TAM D: yuvaya (kademe 2) takılınca direnç ve turda bir silah isabetine +1d4 (paket ekHasar turdaBir); gevşek taş etkisiz"
+     },
+     {
+      "ad": "Silah yuvasında",
+      "metin": "Sınıf silahı ailesinin L5 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki direnç ve +1d4 işlemez; bunun yerine o silahın her isabetine +2d6 gürültü hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da gürültü türüne döner.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      }
     ],
     "riskler": "Sıradan veya Sıra Dışı (1. kademe soketli) zırhlara sığmaz; zaten aynı türe direnç veren bir eşyayla dirençler üst üste binmez.",
@@ -25336,6 +25420,12 @@
       "metin": "Savaş dışında 2. kademe soket yuvasına sahip Nadir veya Çok Nadir bir zırha takılır. Takılı olduğu sürece taşın türüne ait (10 element/düzlem türünden biri) hasarlara Direnç (yarı hasar) kazanırsın ve kendi turunda ilk kez bir silah saldırısıyla isabet ettiğinde +1d4 o türden ek hasar verirsin.",
       "durum": "calisir",
       "not": "KATALOG-GUC-TAM D: yuvaya (kademe 2) takılınca direnç ve turda bir silah isabetine +1d4 (paket ekHasar turdaBir); gevşek taş etkisiz"
+     },
+     {
+      "ad": "Silah yuvasında",
+      "metin": "Sınıf silahı ailesinin L5 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki direnç ve +1d4 işlemez; bunun yerine o silahın her isabetine +2d6 asit hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da asit türüne döner.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      }
     ],
     "riskler": "Sıradan veya Sıra Dışı (1. kademe soketli) zırhlara sığmaz; zaten aynı türe direnç veren bir eşyayla dirençler üst üste binmez.",
@@ -25381,6 +25471,12 @@
       "metin": "Savaş dışında 2. kademe soket yuvasına sahip Nadir veya Çok Nadir bir zırha takılır. Takılı olduğu sürece taşın türüne ait (10 element/düzlem türünden biri) hasarlara Direnç (yarı hasar) kazanırsın ve kendi turunda ilk kez bir silah saldırısıyla isabet ettiğinde +1d4 o türden ek hasar verirsin.",
       "durum": "calisir",
       "not": "KATALOG-GUC-TAM D: yuvaya (kademe 2) takılınca direnç ve turda bir silah isabetine +1d4 (paket ekHasar turdaBir); gevşek taş etkisiz"
+     },
+     {
+      "ad": "Silah yuvasında",
+      "metin": "Sınıf silahı ailesinin L5 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki direnç ve +1d4 işlemez; bunun yerine o silahın her isabetine +2d6 zehir hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da zehir türüne döner.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      }
     ],
     "riskler": "Sıradan veya Sıra Dışı (1. kademe soketli) zırhlara sığmaz; zaten aynı türe direnç veren bir eşyayla dirençler üst üste binmez.",
@@ -25426,6 +25522,12 @@
       "metin": "Savaş dışında 2. kademe soket yuvasına sahip Nadir veya Çok Nadir bir zırha takılır. Takılı olduğu sürece taşın türüne ait (10 element/düzlem türünden biri) hasarlara Direnç (yarı hasar) kazanırsın ve kendi turunda ilk kez bir silah saldırısıyla isabet ettiğinde +1d4 o türden ek hasar verirsin.",
       "durum": "calisir",
       "not": "KATALOG-GUC-TAM D: yuvaya (kademe 2) takılınca direnç ve turda bir silah isabetine +1d4 (paket ekHasar turdaBir); gevşek taş etkisiz"
+     },
+     {
+      "ad": "Silah yuvasında",
+      "metin": "Sınıf silahı ailesinin L5 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki direnç ve +1d4 işlemez; bunun yerine o silahın her isabetine +2d6 ışıltı hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da ışıltı türüne döner.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      }
     ],
     "riskler": "Sıradan veya Sıra Dışı (1. kademe soketli) zırhlara sığmaz; zaten aynı türe direnç veren bir eşyayla dirençler üst üste binmez.",
@@ -25471,6 +25573,12 @@
       "metin": "Savaş dışında 2. kademe soket yuvasına sahip Nadir veya Çok Nadir bir zırha takılır. Takılı olduğu sürece taşın türüne ait (10 element/düzlem türünden biri) hasarlara Direnç (yarı hasar) kazanırsın ve kendi turunda ilk kez bir silah saldırısıyla isabet ettiğinde +1d4 o türden ek hasar verirsin.",
       "durum": "calisir",
       "not": "KATALOG-GUC-TAM D: yuvaya (kademe 2) takılınca direnç ve turda bir silah isabetine +1d4 (paket ekHasar turdaBir); gevşek taş etkisiz"
+     },
+     {
+      "ad": "Silah yuvasında",
+      "metin": "Sınıf silahı ailesinin L5 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki direnç ve +1d4 işlemez; bunun yerine o silahın her isabetine +2d6 nekrotik hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da nekrotik türüne döner.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      }
     ],
     "riskler": "Sıradan veya Sıra Dışı (1. kademe soketli) zırhlara sığmaz; zaten aynı türe direnç veren bir eşyayla dirençler üst üste binmez.",
@@ -25516,6 +25624,12 @@
       "metin": "Savaş dışında 2. kademe soket yuvasına sahip Nadir veya Çok Nadir bir zırha takılır. Takılı olduğu sürece taşın türüne ait (10 element/düzlem türünden biri) hasarlara Direnç (yarı hasar) kazanırsın ve kendi turunda ilk kez bir silah saldırısıyla isabet ettiğinde +1d4 o türden ek hasar verirsin.",
       "durum": "calisir",
       "not": "KATALOG-GUC-TAM D: yuvaya (kademe 2) takılınca direnç ve turda bir silah isabetine +1d4 (paket ekHasar turdaBir); gevşek taş etkisiz"
+     },
+     {
+      "ad": "Silah yuvasında",
+      "metin": "Sınıf silahı ailesinin L5 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki direnç ve +1d4 işlemez; bunun yerine o silahın her isabetine +2d6 psişik hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da psişik türüne döner.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      }
     ],
     "riskler": "Sıradan veya Sıra Dışı (1. kademe soketli) zırhlara sığmaz; zaten aynı türe direnç veren bir eşyayla dirençler üst üste binmez.",
@@ -25561,6 +25675,12 @@
       "metin": "Savaş dışında 2. kademe soket yuvasına sahip Nadir veya Çok Nadir bir zırha takılır. Takılı olduğu sürece taşın türüne ait (10 element/düzlem türünden biri) hasarlara Direnç (yarı hasar) kazanırsın ve kendi turunda ilk kez bir silah saldırısıyla isabet ettiğinde +1d4 o türden ek hasar verirsin.",
       "durum": "calisir",
       "not": "KATALOG-GUC-TAM D: yuvaya (kademe 2) takılınca direnç ve turda bir silah isabetine +1d4 (paket ekHasar turdaBir); gevşek taş etkisiz"
+     },
+     {
+      "ad": "Silah yuvasında",
+      "metin": "Sınıf silahı ailesinin L5 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki direnç ve +1d4 işlemez; bunun yerine o silahın her isabetine +2d6 kuvvet hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da kuvvet türüne döner.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      }
     ],
     "riskler": "Sıradan veya Sıra Dışı (1. kademe soketli) zırhlara sığmaz; zaten aynı türe direnç veren bir eşyayla dirençler üst üste binmez.",
@@ -31180,6 +31300,865 @@
       }
      ]
     }
+   }
+  },
+  {
+   "id": "boomerang-l1",
+   "name": "Hunter's Boomerang",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Ranger'ların ustalık bumerangı: atıldığı turdan sonraki tur havada döner, bir sonraki turda yeniden atılmaya hazırdır; hiç yere düşmez. Evre yükseldikçe kanat sayısı, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 0.5,
+   "effects": {},
+   "aile": "boomerang",
+   "evre": 1,
+   "uyumSinif": [
+    "ranger"
+   ],
+   "katalog": {
+    "ref": "AILE#boomerang-l1",
+    "tr": "Avcı Bumerangı",
+    "nadirlik": "siradan",
+    "tur": "silah",
+    "yuva": "Basit silah (menzilli fırlatma)",
+    "uyumKosulu": "Ranger",
+    "fiyatGp": 10,
+    "taban": "dart",
+    "hasar": "1d8 ezici",
+    "ustalik": "Vex",
+    "silahOzellikleri": [
+     "Finesse",
+     "Thrown"
+    ],
+    "menzil": "20/60 ft (geri döner)",
+    "ozet": "Ranger'ların ustalık bumerangı: atıldığı turdan sonraki tur havada döner, bir sonraki turda yeniden atılmaya hazırdır; hiç yere düşmez. Evre yükseldikçe kanat sayısı, büyülü bonusu ve element taşı yuvası büyür. Evre 1/7 (2 kanat).",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Taban Dart: 1d8 ezici; Finesse, Thrown; menzil 20/60 ft (geri döner); ustalığı Vex.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dart` (data/esya-silah-bagi.json)."
+     },
+     {
+      "ad": "Geri Dönüş",
+      "metin": "Hasar 1d8 ezici (Dart'ın 1d4 delicisi yerine). Tur N atılır, N + 1 turunda havadadır (kullanılamaz), N + 2 turunda yeniden hazırdır. Aynı turda ikinci kez atılamaz; yere düşmez, sahibi bayılsa da elinde kalır.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` + `bumerang` ilkeli (bekleme 1)."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Ranger uyumlanabilir (çoklu sınıfta Ranger sınıfı yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Atıldıktan sonraki tur kullanılamaz (Extra Attack, Hazırla, fırsat saldırısı dahil); o tur başka silaha geçmek gerekir. Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 10 GP · Ağırlık: 0,5 lb",
+    "kimlerKullanamaz": "Ranger sınıfı olmayan karakter uyumlanamaz."
+   },
+   "paket": {
+    "s154": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Geri Dönüş",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "zar": "1d8",
+         "hasarTuru": "bludgeoning"
+        },
+        {
+         "tur": "bumerang",
+         "bekleme": 1
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "boomerang-l2",
+   "name": "Steel Boomerang",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Ranger'ların ustalık bumerangı: atıldığı turdan sonraki tur havada döner, bir sonraki turda yeniden atılmaya hazırdır; hiç yere düşmez. Evre yükseldikçe kanat sayısı, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 0.5,
+   "effects": {},
+   "bonus": {
+    "weapon": 1
+   },
+   "aile": "boomerang",
+   "evre": 2,
+   "uyumSinif": [
+    "ranger"
+   ],
+   "katalog": {
+    "ref": "AILE#boomerang-l2",
+    "tr": "Çelik Bumerang",
+    "nadirlik": "olagandisi",
+    "tur": "silah",
+    "yuva": "Basit silah (menzilli fırlatma)",
+    "uyumKosulu": "Ranger",
+    "fiyatGp": 400,
+    "taban": "dart",
+    "hasar": "1d8 ezici",
+    "ustalik": "Vex",
+    "silahOzellikleri": [
+     "Finesse",
+     "Thrown"
+    ],
+    "menzil": "20/60 ft (geri döner)",
+    "bonus": "+1",
+    "ozet": "Ranger'ların ustalık bumerangı: atıldığı turdan sonraki tur havada döner, bir sonraki turda yeniden atılmaya hazırdır; hiç yere düşmez. Evre yükseldikçe kanat sayısı, büyülü bonusu ve element taşı yuvası büyür. Evre 2/7 (2 kanat).",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Taban Dart: 1d8 ezici; Finesse, Thrown; menzil 20/60 ft (geri döner); ustalığı Vex. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dart` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Geri Dönüş",
+      "metin": "Hasar 1d8 ezici (Dart'ın 1d4 delicisi yerine). Tur N atılır, N + 1 turunda havadadır (kullanılamaz), N + 2 turunda yeniden hazırdır. Aynı turda ikinci kez atılamaz; yere düşmez, sahibi bayılsa da elinde kalır.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` + `bumerang` ilkeli (bekleme 1)."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Ranger uyumlanabilir (çoklu sınıfta Ranger sınıfı yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Atıldıktan sonraki tur kullanılamaz (Extra Attack, Hazırla, fırsat saldırısı dahil); o tur başka silaha geçmek gerekir. Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 400 GP · Ağırlık: 0,5 lb",
+    "kimlerKullanamaz": "Ranger sınıfı olmayan karakter uyumlanamaz."
+   },
+   "paket": {
+    "s154": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Geri Dönüş",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "zar": "1d8",
+         "hasarTuru": "bludgeoning"
+        },
+        {
+         "tur": "bumerang",
+         "bekleme": 1
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "boomerang-l3",
+   "name": "Tri-Wing Boomerang",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Ranger'ların ustalık bumerangı: atıldığı turdan sonraki tur havada döner, bir sonraki turda yeniden atılmaya hazırdır; hiç yere düşmez. Evre yükseldikçe kanat sayısı, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 0.5,
+   "effects": {},
+   "bonus": {
+    "weapon": 1
+   },
+   "aile": "boomerang",
+   "evre": 3,
+   "uyumSinif": [
+    "ranger"
+   ],
+   "katalog": {
+    "ref": "AILE#boomerang-l3",
+    "tr": "Üç Kanatlı Bumerang",
+    "nadirlik": "olagandisi",
+    "tur": "silah",
+    "yuva": "Basit silah (menzilli fırlatma)",
+    "uyumKosulu": "Ranger",
+    "fiyatGp": 450,
+    "taban": "dart",
+    "hasar": "1d8 ezici",
+    "ustalik": "Vex",
+    "silahOzellikleri": [
+     "Finesse",
+     "Thrown"
+    ],
+    "menzil": "20/60 ft (geri döner)",
+    "bonus": "+1",
+    "ozet": "Ranger'ların ustalık bumerangı: atıldığı turdan sonraki tur havada döner, bir sonraki turda yeniden atılmaya hazırdır; hiç yere düşmez. Evre yükseldikçe kanat sayısı, büyülü bonusu ve element taşı yuvası büyür. Evre 3/7 (3 kanat).",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Taban Dart: 1d8 ezici; Finesse, Thrown; menzil 20/60 ft (geri döner); ustalığı Vex. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dart` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Geri Dönüş",
+      "metin": "Hasar 1d8 ezici (Dart'ın 1d4 delicisi yerine). Tur N atılır, N + 1 turunda havadadır (kullanılamaz), N + 2 turunda yeniden hazırdır. Aynı turda ikinci kez atılamaz; yere düşmez, sahibi bayılsa da elinde kalır.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` + `bumerang` ilkeli (bekleme 1)."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş bu silahın isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8 (turda bir kez); kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `boomerang`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Ranger uyumlanabilir (çoklu sınıfta Ranger sınıfı yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Atıldıktan sonraki tur kullanılamaz (Extra Attack, Hazırla, fırsat saldırısı dahil); o tur başka silaha geçmek gerekir. Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 450 GP · Ağırlık: 0,5 lb",
+    "kimlerKullanamaz": "Ranger sınıfı olmayan karakter uyumlanamaz."
+   },
+   "paket": {
+    "s154": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Geri Dönüş",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "zar": "1d8",
+         "hasarTuru": "bludgeoning"
+        },
+        {
+         "tur": "bumerang",
+         "bekleme": 1
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "boomerang-l4",
+   "name": "Cross-Wing Boomerang",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Ranger'ların ustalık bumerangı: atıldığı turdan sonraki tur havada döner, bir sonraki turda yeniden atılmaya hazırdır; hiç yere düşmez. Evre yükseldikçe kanat sayısı, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 0.5,
+   "effects": {},
+   "bonus": {
+    "weapon": 1
+   },
+   "aile": "boomerang",
+   "evre": 4,
+   "uyumSinif": [
+    "ranger"
+   ],
+   "katalog": {
+    "ref": "AILE#boomerang-l4",
+    "tr": "Dört Kanatlı Bumerang",
+    "nadirlik": "olagandisi",
+    "tur": "silah",
+    "yuva": "Basit silah (menzilli fırlatma)",
+    "uyumKosulu": "Ranger",
+    "fiyatGp": 500,
+    "taban": "dart",
+    "hasar": "1d8 ezici",
+    "ustalik": "Vex",
+    "silahOzellikleri": [
+     "Finesse",
+     "Thrown"
+    ],
+    "menzil": "20/60 ft (geri döner)",
+    "bonus": "+1",
+    "ozet": "Ranger'ların ustalık bumerangı: atıldığı turdan sonraki tur havada döner, bir sonraki turda yeniden atılmaya hazırdır; hiç yere düşmez. Evre yükseldikçe kanat sayısı, büyülü bonusu ve element taşı yuvası büyür. Evre 4/7 (4 kanat).",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Taban Dart: 1d8 ezici; Finesse, Thrown; menzil 20/60 ft (geri döner); ustalığı Vex. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dart` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Geri Dönüş",
+      "metin": "Hasar 1d8 ezici (Dart'ın 1d4 delicisi yerine). Tur N atılır, N + 1 turunda havadadır (kullanılamaz), N + 2 turunda yeniden hazırdır. Aynı turda ikinci kez atılamaz; yere düşmez, sahibi bayılsa da elinde kalır.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` + `bumerang` ilkeli (bekleme 1)."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş bu silahın isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8 (turda bir kez); kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `boomerang`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Ranger uyumlanabilir (çoklu sınıfta Ranger sınıfı yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Atıldıktan sonraki tur kullanılamaz (Extra Attack, Hazırla, fırsat saldırısı dahil); o tur başka silaha geçmek gerekir. Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 500 GP · Ağırlık: 0,5 lb",
+    "kimlerKullanamaz": "Ranger sınıfı olmayan karakter uyumlanamaz."
+   },
+   "paket": {
+    "s154": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Geri Dönüş",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "zar": "1d8",
+         "hasarTuru": "bludgeoning"
+        },
+        {
+         "tur": "bumerang",
+         "bekleme": 1
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "boomerang-l5",
+   "name": "Star Boomerang",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Ranger'ların ustalık bumerangı: atıldığı turdan sonraki tur havada döner, bir sonraki turda yeniden atılmaya hazırdır; hiç yere düşmez. Evre yükseldikçe kanat sayısı, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 0.5,
+   "effects": {},
+   "bonus": {
+    "weapon": 2
+   },
+   "aile": "boomerang",
+   "evre": 5,
+   "uyumSinif": [
+    "ranger"
+   ],
+   "katalog": {
+    "ref": "AILE#boomerang-l5",
+    "tr": "Yıldız Bumerang",
+    "nadirlik": "nadir",
+    "tur": "silah",
+    "yuva": "Basit silah (menzilli fırlatma)",
+    "uyumKosulu": "Ranger",
+    "fiyatGp": 4000,
+    "taban": "dart",
+    "hasar": "1d8 ezici",
+    "ustalik": "Vex",
+    "silahOzellikleri": [
+     "Finesse",
+     "Thrown"
+    ],
+    "menzil": "20/60 ft (geri döner)",
+    "bonus": "+2",
+    "ozet": "Ranger'ların ustalık bumerangı: atıldığı turdan sonraki tur havada döner, bir sonraki turda yeniden atılmaya hazırdır; hiç yere düşmez. Evre yükseldikçe kanat sayısı, büyülü bonusu ve element taşı yuvası büyür. Evre 5/7 (5 kanat).",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Taban Dart: 1d8 ezici; Finesse, Thrown; menzil 20/60 ft (geri döner); ustalığı Vex. Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dart` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Geri Dönüş",
+      "metin": "Hasar 1d8 ezici (Dart'ın 1d4 delicisi yerine). Tur N atılır, N + 1 turunda havadadır (kullanılamaz), N + 2 turunda yeniden hazırdır. Aynı turda ikinci kez atılamaz; yere düşmez, sahibi bayılsa da elinde kalır.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` + `bumerang` ilkeli (bekleme 1)."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 ya da Sv.2 (Çatlak/Uyanmış Element Taşı). Taş bu silahın isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8 (turda bir kez); kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `boomerang`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Ranger uyumlanabilir (çoklu sınıfta Ranger sınıfı yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Atıldıktan sonraki tur kullanılamaz (Extra Attack, Hazırla, fırsat saldırısı dahil); o tur başka silaha geçmek gerekir. Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 4000 GP · Ağırlık: 0,5 lb",
+    "kimlerKullanamaz": "Ranger sınıfı olmayan karakter uyumlanamaz."
+   },
+   "paket": {
+    "s154": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Geri Dönüş",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "zar": "1d8",
+         "hasarTuru": "bludgeoning"
+        },
+        {
+         "tur": "bumerang",
+         "bekleme": 1
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "boomerang-l6",
+   "name": "Sixfold Boomerang",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Ranger'ların ustalık bumerangı: atıldığı turdan sonraki tur havada döner, bir sonraki turda yeniden atılmaya hazırdır; hiç yere düşmez. Evre yükseldikçe kanat sayısı, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 0.5,
+   "effects": {},
+   "bonus": {
+    "weapon": 2
+   },
+   "aile": "boomerang",
+   "evre": 6,
+   "uyumSinif": [
+    "ranger"
+   ],
+   "katalog": {
+    "ref": "AILE#boomerang-l6",
+    "tr": "Altı Kanatlı Bumerang",
+    "nadirlik": "nadir",
+    "tur": "silah",
+    "yuva": "Basit silah (menzilli fırlatma)",
+    "uyumKosulu": "Ranger",
+    "fiyatGp": 5000,
+    "taban": "dart",
+    "hasar": "1d8 ezici",
+    "ustalik": "Vex",
+    "silahOzellikleri": [
+     "Finesse",
+     "Thrown"
+    ],
+    "menzil": "20/60 ft (geri döner)",
+    "bonus": "+2",
+    "ozet": "Ranger'ların ustalık bumerangı: atıldığı turdan sonraki tur havada döner, bir sonraki turda yeniden atılmaya hazırdır; hiç yere düşmez. Evre yükseldikçe kanat sayısı, büyülü bonusu ve element taşı yuvası büyür. Evre 6/7 (6 kanat).",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Taban Dart: 1d8 ezici; Finesse, Thrown; menzil 20/60 ft (geri döner); ustalığı Vex. Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dart` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Geri Dönüş",
+      "metin": "Hasar 1d8 ezici (Dart'ın 1d4 delicisi yerine). Tur N atılır, N + 1 turunda havadadır (kullanılamaz), N + 2 turunda yeniden hazırdır. Aynı turda ikinci kez atılamaz; yere düşmez, sahibi bayılsa da elinde kalır.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` + `bumerang` ilkeli (bekleme 1)."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 ya da Sv.2 (Çatlak/Uyanmış Element Taşı). Taş bu silahın isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8 (turda bir kez); kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `boomerang`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Ranger uyumlanabilir (çoklu sınıfta Ranger sınıfı yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Atıldıktan sonraki tur kullanılamaz (Extra Attack, Hazırla, fırsat saldırısı dahil); o tur başka silaha geçmek gerekir. Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 5000 GP · Ağırlık: 0,5 lb",
+    "kimlerKullanamaz": "Ranger sınıfı olmayan karakter uyumlanamaz."
+   },
+   "paket": {
+    "s154": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Geri Dönüş",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "zar": "1d8",
+         "hasarTuru": "bludgeoning"
+        },
+        {
+         "tur": "bumerang",
+         "bekleme": 1
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "boomerang-l7",
+   "name": "Eightfold Tempest Boomerang",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Ranger'ların ustalık bumerangı: atıldığı turdan sonraki tur havada döner, bir sonraki turda yeniden atılmaya hazırdır; hiç yere düşmez. Evre yükseldikçe kanat sayısı, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 0.5,
+   "effects": {},
+   "bonus": {
+    "weapon": 3
+   },
+   "aile": "boomerang",
+   "evre": 7,
+   "uyumSinif": [
+    "ranger"
+   ],
+   "katalog": {
+    "ref": "AILE#boomerang-l7",
+    "tr": "Sekiz Kanatlı Fırtına Bumerangı",
+    "nadirlik": "efsanevi",
+    "tur": "silah",
+    "yuva": "Basit silah (menzilli fırlatma)",
+    "uyumKosulu": "Ranger",
+    "fiyatGp": null,
+    "taban": "dart",
+    "hasar": "1d8 ezici",
+    "ustalik": "Vex",
+    "silahOzellikleri": [
+     "Finesse",
+     "Thrown"
+    ],
+    "menzil": "20/60 ft (geri döner)",
+    "bonus": "+3",
+    "ozet": "Ranger'ların ustalık bumerangı: atıldığı turdan sonraki tur havada döner, bir sonraki turda yeniden atılmaya hazırdır; hiç yere düşmez. Evre yükseldikçe kanat sayısı, büyülü bonusu ve element taşı yuvası büyür. Evre 7/7 (8 kanat).",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Taban Dart: 1d8 ezici; Finesse, Thrown; menzil 20/60 ft (geri döner); ustalığı Vex. Saldırı ve hasar zarlarına +3 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dart` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Geri Dönüş",
+      "metin": "Hasar 1d8 ezici (Dart'ın 1d4 delicisi yerine). Tur N atılır, N + 1 turunda havadadır (kullanılamaz), N + 2 turunda yeniden hazırdır. Aynı turda ikinci kez atılamaz; yere düşmez, sahibi bayılsa da elinde kalır.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` + `bumerang` ilkeli (bekleme 1)."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1, Sv.2 ya da Sv.3 (İlkel Element Taşı). Taş bu silahın isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8 (turda bir kez); kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `boomerang`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Ranger uyumlanabilir (çoklu sınıfta Ranger sınıfı yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Atıldıktan sonraki tur kullanılamaz (Extra Attack, Hazırla, fırsat saldırısı dahil); o tur başka silaha geçmek gerekir. Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: satılmaz (yalnız Game Master ya da ganimet) · Ağırlık: 0,5 lb",
+    "kimlerKullanamaz": "Ranger sınıfı olmayan karakter uyumlanamaz."
+   },
+   "paket": {
+    "s154": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Geri Dönüş",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "zar": "1d8",
+         "hasarTuru": "bludgeoning"
+        },
+        {
+         "tur": "bumerang",
+         "bekleme": 1
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "primal-elemental-stone-fire",
+   "name": "Primal Elemental Stone (Fire)",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Sınıf silahının yedinci evresindeki yuvaya takılan Seviye 3 element taşı: ateş gücünü silahın isabetine yükler.",
+   "weight": 0.5,
+   "effects": {},
+   "katalog": {
+    "ref": "AILE#ilkel-fire",
+    "tr": "İlkel Element Taşı (Ateş)",
+    "nadirlik": "efsanevi",
+    "tur": "sihirli",
+    "yuva": "Seviye 3 taş (sınıf silahı L7 yuvası)",
+    "fiyatGp": null,
+    "ozet": "Mühür Ruhlarının özünden damıtılmış Seviye 3 element taşı. Hex'in zırhına kaynaşan benzersiz taşların aksine sınıf silahının yedinci evresine takılır ve çıkarılabilir.",
+    "ozellikler": [
+     {
+      "ad": "Silah yuvasında",
+      "metin": "Sınıf silahı ailesinin L7 evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine o silahın isabetine turda bir kez +2d8 ateş hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da ateş türüne döner.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
+     }
+    ],
+    "riskler": "Yalnız sınıf silahının L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, kalkana ve cübbeye takılmaz.",
+    "kimlerKullanamaz": "L7 sınıf silahı taşımayan karakter kullanamaz."
+   }
+  },
+  {
+   "id": "primal-elemental-stone-cold",
+   "name": "Primal Elemental Stone (Cold)",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Sınıf silahının yedinci evresindeki yuvaya takılan Seviye 3 element taşı: soğuk gücünü silahın isabetine yükler.",
+   "weight": 0.5,
+   "effects": {},
+   "katalog": {
+    "ref": "AILE#ilkel-cold",
+    "tr": "İlkel Element Taşı (Soğuk)",
+    "nadirlik": "efsanevi",
+    "tur": "sihirli",
+    "yuva": "Seviye 3 taş (sınıf silahı L7 yuvası)",
+    "fiyatGp": null,
+    "ozet": "Mühür Ruhlarının özünden damıtılmış Seviye 3 element taşı. Hex'in zırhına kaynaşan benzersiz taşların aksine sınıf silahının yedinci evresine takılır ve çıkarılabilir.",
+    "ozellikler": [
+     {
+      "ad": "Silah yuvasında",
+      "metin": "Sınıf silahı ailesinin L7 evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine o silahın isabetine turda bir kez +2d8 soğuk hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da soğuk türüne döner.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
+     }
+    ],
+    "riskler": "Yalnız sınıf silahının L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, kalkana ve cübbeye takılmaz.",
+    "kimlerKullanamaz": "L7 sınıf silahı taşımayan karakter kullanamaz."
+   }
+  },
+  {
+   "id": "primal-elemental-stone-lightning",
+   "name": "Primal Elemental Stone (Lightning)",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Sınıf silahının yedinci evresindeki yuvaya takılan Seviye 3 element taşı: yıldırım gücünü silahın isabetine yükler.",
+   "weight": 0.5,
+   "effects": {},
+   "katalog": {
+    "ref": "AILE#ilkel-lightning",
+    "tr": "İlkel Element Taşı (Yıldırım)",
+    "nadirlik": "efsanevi",
+    "tur": "sihirli",
+    "yuva": "Seviye 3 taş (sınıf silahı L7 yuvası)",
+    "fiyatGp": null,
+    "ozet": "Mühür Ruhlarının özünden damıtılmış Seviye 3 element taşı. Hex'in zırhına kaynaşan benzersiz taşların aksine sınıf silahının yedinci evresine takılır ve çıkarılabilir.",
+    "ozellikler": [
+     {
+      "ad": "Silah yuvasında",
+      "metin": "Sınıf silahı ailesinin L7 evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine o silahın isabetine turda bir kez +2d8 yıldırım hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da yıldırım türüne döner.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
+     }
+    ],
+    "riskler": "Yalnız sınıf silahının L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, kalkana ve cübbeye takılmaz.",
+    "kimlerKullanamaz": "L7 sınıf silahı taşımayan karakter kullanamaz."
+   }
+  },
+  {
+   "id": "primal-elemental-stone-thunder",
+   "name": "Primal Elemental Stone (Thunder)",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Sınıf silahının yedinci evresindeki yuvaya takılan Seviye 3 element taşı: gürültü gücünü silahın isabetine yükler.",
+   "weight": 0.5,
+   "effects": {},
+   "katalog": {
+    "ref": "AILE#ilkel-thunder",
+    "tr": "İlkel Element Taşı (Gürültü)",
+    "nadirlik": "efsanevi",
+    "tur": "sihirli",
+    "yuva": "Seviye 3 taş (sınıf silahı L7 yuvası)",
+    "fiyatGp": null,
+    "ozet": "Mühür Ruhlarının özünden damıtılmış Seviye 3 element taşı. Hex'in zırhına kaynaşan benzersiz taşların aksine sınıf silahının yedinci evresine takılır ve çıkarılabilir.",
+    "ozellikler": [
+     {
+      "ad": "Silah yuvasında",
+      "metin": "Sınıf silahı ailesinin L7 evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine o silahın isabetine turda bir kez +2d8 gürültü hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da gürültü türüne döner.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
+     }
+    ],
+    "riskler": "Yalnız sınıf silahının L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, kalkana ve cübbeye takılmaz.",
+    "kimlerKullanamaz": "L7 sınıf silahı taşımayan karakter kullanamaz."
+   }
+  },
+  {
+   "id": "primal-elemental-stone-acid",
+   "name": "Primal Elemental Stone (Acid)",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Sınıf silahının yedinci evresindeki yuvaya takılan Seviye 3 element taşı: asit gücünü silahın isabetine yükler.",
+   "weight": 0.5,
+   "effects": {},
+   "katalog": {
+    "ref": "AILE#ilkel-acid",
+    "tr": "İlkel Element Taşı (Asit)",
+    "nadirlik": "efsanevi",
+    "tur": "sihirli",
+    "yuva": "Seviye 3 taş (sınıf silahı L7 yuvası)",
+    "fiyatGp": null,
+    "ozet": "Mühür Ruhlarının özünden damıtılmış Seviye 3 element taşı. Hex'in zırhına kaynaşan benzersiz taşların aksine sınıf silahının yedinci evresine takılır ve çıkarılabilir.",
+    "ozellikler": [
+     {
+      "ad": "Silah yuvasında",
+      "metin": "Sınıf silahı ailesinin L7 evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine o silahın isabetine turda bir kez +2d8 asit hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da asit türüne döner.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
+     }
+    ],
+    "riskler": "Yalnız sınıf silahının L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, kalkana ve cübbeye takılmaz.",
+    "kimlerKullanamaz": "L7 sınıf silahı taşımayan karakter kullanamaz."
+   }
+  },
+  {
+   "id": "primal-elemental-stone-poison",
+   "name": "Primal Elemental Stone (Poison)",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Sınıf silahının yedinci evresindeki yuvaya takılan Seviye 3 element taşı: zehir gücünü silahın isabetine yükler.",
+   "weight": 0.5,
+   "effects": {},
+   "katalog": {
+    "ref": "AILE#ilkel-poison",
+    "tr": "İlkel Element Taşı (Zehir)",
+    "nadirlik": "efsanevi",
+    "tur": "sihirli",
+    "yuva": "Seviye 3 taş (sınıf silahı L7 yuvası)",
+    "fiyatGp": null,
+    "ozet": "Mühür Ruhlarının özünden damıtılmış Seviye 3 element taşı. Hex'in zırhına kaynaşan benzersiz taşların aksine sınıf silahının yedinci evresine takılır ve çıkarılabilir.",
+    "ozellikler": [
+     {
+      "ad": "Silah yuvasında",
+      "metin": "Sınıf silahı ailesinin L7 evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine o silahın isabetine turda bir kez +2d8 zehir hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da zehir türüne döner.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
+     }
+    ],
+    "riskler": "Yalnız sınıf silahının L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, kalkana ve cübbeye takılmaz.",
+    "kimlerKullanamaz": "L7 sınıf silahı taşımayan karakter kullanamaz."
+   }
+  },
+  {
+   "id": "primal-elemental-stone-radiant",
+   "name": "Primal Elemental Stone (Radiant)",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Sınıf silahının yedinci evresindeki yuvaya takılan Seviye 3 element taşı: ışıltı gücünü silahın isabetine yükler.",
+   "weight": 0.5,
+   "effects": {},
+   "katalog": {
+    "ref": "AILE#ilkel-radiant",
+    "tr": "İlkel Element Taşı (Işıltı)",
+    "nadirlik": "efsanevi",
+    "tur": "sihirli",
+    "yuva": "Seviye 3 taş (sınıf silahı L7 yuvası)",
+    "fiyatGp": null,
+    "ozet": "Mühür Ruhlarının özünden damıtılmış Seviye 3 element taşı. Hex'in zırhına kaynaşan benzersiz taşların aksine sınıf silahının yedinci evresine takılır ve çıkarılabilir.",
+    "ozellikler": [
+     {
+      "ad": "Silah yuvasında",
+      "metin": "Sınıf silahı ailesinin L7 evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine o silahın isabetine turda bir kez +2d8 ışıltı hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da ışıltı türüne döner.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
+     }
+    ],
+    "riskler": "Yalnız sınıf silahının L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, kalkana ve cübbeye takılmaz.",
+    "kimlerKullanamaz": "L7 sınıf silahı taşımayan karakter kullanamaz."
+   }
+  },
+  {
+   "id": "primal-elemental-stone-necrotic",
+   "name": "Primal Elemental Stone (Necrotic)",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Sınıf silahının yedinci evresindeki yuvaya takılan Seviye 3 element taşı: nekrotik gücünü silahın isabetine yükler.",
+   "weight": 0.5,
+   "effects": {},
+   "katalog": {
+    "ref": "AILE#ilkel-necrotic",
+    "tr": "İlkel Element Taşı (Nekrotik)",
+    "nadirlik": "efsanevi",
+    "tur": "sihirli",
+    "yuva": "Seviye 3 taş (sınıf silahı L7 yuvası)",
+    "fiyatGp": null,
+    "ozet": "Mühür Ruhlarının özünden damıtılmış Seviye 3 element taşı. Hex'in zırhına kaynaşan benzersiz taşların aksine sınıf silahının yedinci evresine takılır ve çıkarılabilir.",
+    "ozellikler": [
+     {
+      "ad": "Silah yuvasında",
+      "metin": "Sınıf silahı ailesinin L7 evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine o silahın isabetine turda bir kez +2d8 nekrotik hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da nekrotik türüne döner.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
+     }
+    ],
+    "riskler": "Yalnız sınıf silahının L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, kalkana ve cübbeye takılmaz.",
+    "kimlerKullanamaz": "L7 sınıf silahı taşımayan karakter kullanamaz."
+   }
+  },
+  {
+   "id": "primal-elemental-stone-psychic",
+   "name": "Primal Elemental Stone (Psychic)",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Sınıf silahının yedinci evresindeki yuvaya takılan Seviye 3 element taşı: psişik gücünü silahın isabetine yükler.",
+   "weight": 0.5,
+   "effects": {},
+   "katalog": {
+    "ref": "AILE#ilkel-psychic",
+    "tr": "İlkel Element Taşı (Psişik)",
+    "nadirlik": "efsanevi",
+    "tur": "sihirli",
+    "yuva": "Seviye 3 taş (sınıf silahı L7 yuvası)",
+    "fiyatGp": null,
+    "ozet": "Mühür Ruhlarının özünden damıtılmış Seviye 3 element taşı. Hex'in zırhına kaynaşan benzersiz taşların aksine sınıf silahının yedinci evresine takılır ve çıkarılabilir.",
+    "ozellikler": [
+     {
+      "ad": "Silah yuvasında",
+      "metin": "Sınıf silahı ailesinin L7 evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine o silahın isabetine turda bir kez +2d8 psişik hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da psişik türüne döner.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
+     }
+    ],
+    "riskler": "Yalnız sınıf silahının L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, kalkana ve cübbeye takılmaz.",
+    "kimlerKullanamaz": "L7 sınıf silahı taşımayan karakter kullanamaz."
+   }
+  },
+  {
+   "id": "primal-elemental-stone-force",
+   "name": "Primal Elemental Stone (Force)",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Sınıf silahının yedinci evresindeki yuvaya takılan Seviye 3 element taşı: kuvvet gücünü silahın isabetine yükler.",
+   "weight": 0.5,
+   "effects": {},
+   "katalog": {
+    "ref": "AILE#ilkel-force",
+    "tr": "İlkel Element Taşı (Kuvvet)",
+    "nadirlik": "efsanevi",
+    "tur": "sihirli",
+    "yuva": "Seviye 3 taş (sınıf silahı L7 yuvası)",
+    "fiyatGp": null,
+    "ozet": "Mühür Ruhlarının özünden damıtılmış Seviye 3 element taşı. Hex'in zırhına kaynaşan benzersiz taşların aksine sınıf silahının yedinci evresine takılır ve çıkarılabilir.",
+    "ozellikler": [
+     {
+      "ad": "Silah yuvasında",
+      "metin": "Sınıf silahı ailesinin L7 evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine o silahın isabetine turda bir kez +2d8 kuvvet hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da kuvvet türüne döner.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
+     }
+    ],
+    "riskler": "Yalnız sınıf silahının L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, kalkana ve cübbeye takılmaz.",
+    "kimlerKullanamaz": "L7 sınıf silahı taşımayan karakter kullanamaz."
    }
   }
  ]

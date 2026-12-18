@@ -14,6 +14,7 @@ import { KATALOG110_VERSION } from '../katalog110Surum';
 import { TEMIZLIK_VERSION } from '../temizlikSurum';
 import { YAKINDA_VERSION } from '../yakindaSurum';
 import { BUMERANG_VERSION } from '../bumerangSurum';
+import { SILAH_AILE_VERSION } from '../silahAileSurum';
 import type { CharacterSheet } from '../../rules/stats';
 
 export type Ilkel = Record<string, unknown> & { tur: string };
@@ -104,7 +105,9 @@ export function itemBag(names: string[], /** GECE-KATALOG-KALAN: savaşın kural
       /** Görev TEMIZLIK-DND D (137): aynı kimlikli s136 özelliğinin yerine geçer. */
       s137?: { ozellikler?: Array<{ id: string; ad: string; ilkeller: Ilkel[]; bag?: 'yok' | 'silahsiz'; yuva?: 'silah' | 'zirh' | 'tilsim' }> };
       /** Görev BUMERANG PR 1 (147): bumerang eşyalarının gücü (s136 biçimi; 146 ve altında yüklenmez, eşya taban silah gibi). */
-      s147?: { ozellikler?: Array<{ id: string; ad: string; ilkeller: Ilkel[]; bag?: 'yok' | 'silahsiz'; yuva?: 'silah' | 'zirh' | 'tilsim' }> } } } | undefined);
+      s147?: { ozellikler?: Array<{ id: string; ad: string; ilkeller: Ilkel[]; bag?: 'yok' | 'silahsiz'; yuva?: 'silah' | 'zirh' | 'tilsim' }> };
+      /** Görev SILAH-AILELERI (154): sınıf silahı ailesinin gücü (s136 biçimi; 153 ve altında yüklenmez, eşya taban silah + bonus gibi). */
+      s154?: { ozellikler?: Array<{ id: string; ad: string; ilkeller: Ilkel[]; bag?: 'yok' | 'silahsiz'; yuva?: 'silah' | 'zirh' | 'tilsim' }> } } } | undefined);
     // GECE-KATALOG-KALAN (kural sürümü 110): katalog kanca listesinin 2. turu `paket.s110` (109 ve altında yüklenmez).
     // Görev BOSS-ESYA-KANCA (113): `paket.s113` (ilkeller eşyanın özelliğine; `ozellikler` ayrı düğmeli özellikler, kaynaklar ortak).
     const s113 = ruleVersion >= BOSS_ESYA113_VERSION ? it?.paket?.s113 : undefined;
@@ -124,6 +127,7 @@ export function itemBag(names: string[], /** GECE-KATALOG-KALAN: savaşın kural
     const s137 = ruleVersion >= TEMIZLIK_VERSION ? it?.paket?.s137?.ozellikler ?? [] : [];
     const s136 = (ruleVersion >= YAKINDA_VERSION ? it?.paket?.s136?.ozellikler ?? [] : []).map((o) => s137.find((x) => x.id === o.id) ?? o)
       .concat(ruleVersion >= BUMERANG_VERSION ? it?.paket?.s147?.ozellikler ?? [] : [])
+      .concat(ruleVersion >= SILAH_AILE_VERSION ? it?.paket?.s154?.ozellikler ?? [] : [])
       .filter((o) => !o.yuva || o.yuva === (slot ?? 'tilsim'));
     if (!it || (!all.length && !s113?.ozellikler?.length && !s136.length)) continue;
     const ref = (id: string) => `${it.id}-${id}`;

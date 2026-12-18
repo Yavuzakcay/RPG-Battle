@@ -2,6 +2,38 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## SILAH-AILELERI-3A: yuvalı sınıf silahı aileleri altyapısı + 7 bumerang evresi (2026-12-17; kural sürümü 154, kayıt sürümü aynı)
+
+- **Kullanıcı kararı:** plan `harita/belgeler/BUMERANG-PLAN.md` (PR #85) geçerli; mekanik donması bu iş için kaldırıldı. Sınıf eşlemesi:
+  Barbarian Zincir, Bard Yelpaze, Cleric Tütsü Gürzü, Druid Orak, Fighter Teber, Monk Çakram, Paladin Büyük Kılıç, Ranger Bumerang,
+  Rogue Kırbaç, Sorcerer Göz Madalyonu, Warlock Pakt Kılıcı, Wizard Asa. İkonlar yuvasız; ışıma kodla; takılı taş taş ikonuyla.
+- **Veri:** tek kaynak `data/esya-aileleri.json` (elle) ← üretici `node scripts/esya-aileleri.mjs` (idempotent; dosyaların kendi
+  biçimini, `6.0` gibi sayıları korur). Üretilenler: `items-katalog.json` aile satırları (`aile`, `evre`, `uyumSinif`, `bonus.weapon`,
+  `paket.s154`), 10 İlkel Element Taşı, Çatlak/Uyanmış taşlarda "Silah yuvasında" satırı; `esya-silah-bagi.json` bağı; `yuva-kurallari.json`
+  `konak.aile` ve İlkel taş kayıtları (`ilkel: true`); `yerlesim.json` dükkân satırları (L1–L6; L7 satılmaz, plan karar 6);
+  `bosslar-muhur.json` Sv.3 Mühür Ruhlarına `ganimetEk`; `esya-ikonsuz-izin.json` grubu `silah-aileleri-154` (ikonu kesilen çıkar).
+- **Varsayım (plan §9 karar 7, kullanıcıya sorulmadı):** kimlik `<aile>-l<evre>` (`boomerang-l3`); plandaki `<aile>/<evre>` biçimi ikon
+  yolunu (`public/esya/<kimlik>.webp`) alt klasöre çevireceği için tire. Bumerang EN adları: Hunter's, Steel, Tri-Wing, Cross-Wing, Star,
+  Sixfold, Eightfold Tempest Boomerang (kanat sayısı evreyle 2, 2, 3, 4, 5, 6, 8). Düz `boomerang` (PR 1, Common, sınıfsız) aynen kalır;
+  aile L1 ayrı kayıt (Ranger'a uyumlu).
+- **Varsayım (karar 3):** Sv.3 taşın silah ek hasarı turda bir (öneri (b)); Sv.1/Sv.2 her isabette. **Varsayım (karar 5):** büyü
+  silahında taş takılıyken silahın kendi hasarı da taşın türüne döner (KANCA-122 `forceType`; 3a'da büyü silahı ailesi yok, 3b'de).
+- **Sınıfa kilit (sürümsüz):** `Item.uyumSinif`; `activeItemNames` uyum sayımından önce düşürür (karşılanmayan eşya uyum yuvası tutmaz,
+  etkisiz); çoklu sınıfta sınıflardan biri yeter; `uyumKosul: pact-of-the-blade` (3b). Oluşturucu: kilit, aynı aileden iki eşya, aynı
+  silaha iki aile eşyası sorun (`issues.itemClassLock`, `familyDup`, `familySameWeapon`). Dungeondex uyum satırı `katalog.uyumKosulu`.
+- **Yuva (sürümsüz kural, hasarı 154+):** aile konağı anahtarı aile kimliği, 1 yuva, kademe evreden (L1–2 yok, L3–4 1, L5–6 2, L7 3);
+  Sv.3'ü yalnız L7 aile konağı (İlkel taş) ve özel konak (benzersiz taş) alır; İlkel taş Hex'e girmez, benzersiz taş aileye girmez. Hex'in
+  çıktısı aynı (test). Silah yuvasındaki taşın savunma etkisi yok (−3, direnç, Sv.2 eşya kaydı ve +1d4 yok).
+- **Taş tek yerde (sürümsüz):** `socketedStones` bir taş kimliğini tek konakta sayar (kalıcı konak önce, sonra konak sırası); oluşturucu
+  başka konaktaki taşı listelemez. ⚠ Eski bir kâğıtta aynı taş iki konakta takılıysa ikincisi artık etkisiz.
+- **Ek hasar yolu (plan §4.4'ten sapma):** paket `ekHasar` yerine Hükümdar Vuruşu'nun yolu, bağlı silahın isabet eki (`itemHits`,
+  `bound` = aile eşyasının bağlı silahı; kritikte zar iki kat; Sv.3 `turdaBir: tas:<aile>`). Etki aynı, yeni kanca gerekmedi. Yalnız
+  154+ savaşta ve eşya etkinken (uyum, sınıf kilidi). 153 ve altında aile eşyası taban silah + büyülü bonus (`paket.s154` yüklenmez).
+- **Görünüm:** `src/ui/stoneGlow.ts` + `StoneGlowIcon.tsx` (taşın element rengi `esya-aileleri.json` `isima`, Sv.1/2/3 şiddeti, altında
+  yarı; efekt kapalı/hareketi azalt/taşsızken yok); oluşturucunun yuva panelinde aile silahı satırı. İkon manifestinde `altin` alanı
+  henüz yok (bileşen parametre alır).
+- **İkon:** 7 bumerang + 10 İlkel taş ikonsuz birleşir (izin listesi); kesim kullanıcıda yerelde (`npm run esya-ikon`), not
+  `harita/belgeler/SILAH-AILELERI-KESIM.md`.
 ## V2-HAM-GORSEL: v2 ham görseli uzantısız ve ölçekli (2026-12-17; kural ve kayıt sürümü aynı, yalnız betik)
 
 - **Kullanıcı onayı (PR #113 planı, "derleme betiği değişikliği de uygun"):** ızgara dosyasındaki görsel adı (`gorseller[].dosya`)

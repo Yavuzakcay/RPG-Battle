@@ -11,7 +11,7 @@ import { gemTamMonster } from './gemTamEski';
 import { gemTam2Monster } from './gemTam2Core';
 import { gemTam3Monster } from './gemTam3Core';
 import { withSakatlikMarks } from './sakatlik';
-import { socketParts } from '../rules/sockets';
+import { familySpellWeapon, socketParts, weaponSocketHits } from '../rules/sockets';
 import { BOSS_ESYA113_VERSION } from './bossEsya113Surum';
 import { MORA_DENGE_VERSION } from './moraDengeSurum';
 import { soulBondSetup } from './katalog109Ozel';
@@ -63,6 +63,7 @@ import { imzaFeatures, imzaId, isImza, withImza } from './imza';
 import { itemBag, itemSpells136, itemStat136, mergeBags, paketBag, weaponProps136, bumerangProps, type PaketBag, type WeaponProps136 } from './paket/bag';
 import { YAKINDA_VERSION } from './yakindaSurum';
 import { BUMERANG_VERSION } from './bumerangSurum';
+import { SILAH_AILE_VERSION } from './silahAileSurum';
 import { paketInitAdv, withPaket } from './paket/core';
 import { withMonsterTraits } from './monsterTraits';
 import { monsterPhase } from './phase';
@@ -236,11 +237,21 @@ function combatantFromSheetSide(
 function withSockets(sheet: CharacterSheet, c: Combatant): Combatant {
   if (!sheet.yuvalar) return c;
   const sk = socketParts(sheet);
-  if (!sk.effects.length && !sk.hits.length) return c;
+  // Görev SILAH-AILELERI (154+; plan §4.4): aile silah yuvasındaki taş bağlı silahın isabet eki (yalnız o silahla: `bound`, kritikte zar
+  // iki kat: `rollDice` critical; Sv.3 turda bir). Büyü silahında (`buyuSilahi`) silahın kendi hasarı da taşın türüne döner (KANCA-122
+  // `forceType`, savaş başında seçeneğe yazılır). Eşya etkin değilse (uyum sınırı, sınıf kilidi) ek yok. 153 ve altında ek yok.
+  const active = defaultRuleVersion() >= SILAH_AILE_VERSION ? new Set(activeItemNames(sheet)) : null;
+  const wh = active ? weaponSocketHits(sheet).filter((h) => active.has(h.itemName)).map((h) => {
+    const bound = boundWeaponId(sheet, h.itemName);
+    const spellW = items.find((i) => i.name === h.itemName && i.aile && familySpellWeapon(i.aile));
+    return { label: h.label, dice: h.dice, type: h.type, bound, ...(h.once ? { turdaBir: `tas:${h.family}` } : {}), ...(spellW ? { forceType: h.type } : {}) };
+  }) : [];
+  if (!sk.effects.length && !sk.hits.length && !wh.length) return c;
   // Görev BOSS-ESYA-KANCA (113): Hükümdar Vuruşu turda bir ve kaynaşmış taşların türünden seçilir (112 ve altı: her isabet, ilk taş).
   const hits = defaultRuleVersion() >= BOSS_ESYA113_VERSION ? sk.hits.map((h) => ({ ...h, turdaBir: `hukumdar:${h.label}`, ...(h.types.length > 1 ? { secim: h.types } : {}) })) : sk.hits;
+  const all = [...hits.map(({ types: _t, ...h }) => h), ...wh];
   return { ...c, effects: [...(c.effects ?? []), ...sk.effects.map((e) => ({ ...e, sourceId: c.id }) as unknown as ActiveEffect)],
-    ...(hits.length ? { itemHits: [...(c.itemHits ?? []), ...hits.map(({ types: _t, ...h }) => h)] } : {}) };
+    ...(all.length ? { itemHits: [...(c.itemHits ?? []), ...all] } : {}) };
 }
 
 function combatantFromSheet0(
