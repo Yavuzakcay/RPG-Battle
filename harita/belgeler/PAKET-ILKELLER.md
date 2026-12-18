@@ -43,7 +43,7 @@ Ek paket alt sınıfının her özelliği `ilkeller` dizisi taşıyabilir: `"ilk
 | `algi` | Algı: karanlık görüş, gerçek görüş (Truesight), görünmezi görme. | `pasif`, `bonus`, `eylem` | Süren etki `darkvision` (`darkvisionOf`), `pkTruesight` (`sight.ts` `senseSees`), `seeInvisible`. |
 | `cagirGuclendir` | Sahibin çağırdığı her yaratık (büyü ya da paket) geçici can, AC ve isabette ek zar kazanır. | `pasif` | Komut sonu: bu komutta çağrılan (`summoned` olayı) ve sahibi bu ilkeli taşıyan yaratığa süren etki (`ac`, `hitDie`, `pkMagic`) ve `temp_hp`. |
 | `ortakCan` | Dostları ortak can havuzuna bağlar (hasar havuzdan düşer). | `eylem`, `bonus` | Ortak can havuzu (`hpPool.ts`, `hp_pool_created`; A1). |
-| `yuvaGeriKazan` | Bir büyü yuvası geri kazanılır (en çok `enCokSeviye`; büyücünün en yüksek uygun seviyesinde). | `bonus`, `eylem`, `oldurunce`, `turBasi`, `buyuYuvasi` | `slot_created` olayı (Flexible Casting yolu). Hangi yuvanın harcandığı bilinmez: uygun en yüksek seviye (kısmi değil, sınır veride). |
+| `yuvaGeriKazan` | Bir büyü yuvası geri kazanılır (en çok `enCokSeviye`; büyücünün en yüksek uygun seviyesinde). | `bonus`, `eylem`, `oldurunce`, `turBasi`, `buyuYuvasi` | `slot_created` olayı (Flexible Casting yolu). Hangi yuvanın harcandığı bilinmez: uygun en yüksek seviye (kısmi değil, sınır veride). 155+ `buyuYuvasi` tetiğinde `okul` ve `dusukSeviye` harcanan slotun büyüsüne ve seviyesine bakar. |
 | `meydanOkuma` | Hedef senden başkasına saldırırken dezavantajlı. | `bonus`, `eylem`, `isabet` | Hedefte süren etki `tauntBy` (`divine.ts` `wardSources`). |
 | `saldirmadanSave` | Sana saldırmak isteyen önce kurtulma atar; başarısızsa başka hedef seçer ya da saldırı boşa gider. | `pasif`, `bonus`, `eylem` | Sanctuary yolu (süren etki `sanctuary`, olay `sanctuary_save`). |
 | `kaynakYenile` | Bir kaynaktan kullanım geri kazanılır. | `savasBasi`, `turBasi`, `oldurunce`, `isabet`, `bonus`, `dusmanOlayi` | `feature_used` olayı (kalan artar); üst sınır savaşçıdaki `paket.kaynakBas`. |
@@ -102,6 +102,7 @@ Ek paket alt sınıfının her özelliği `ilkeller` dizisi taşıyabilir: `"ilk
 | `kaynak` | kaynak başvurusu | hayır | — | Harcanan kaynak: `{ "id": "<kaynak ilkeli id ya da sınıf kaynağı (rage, focus, channelDivinity…)>", "maliyet": 1 }`. Düğmede yalnızca ilk kaynaklı ilkel harcar (düğme başına bir kez). |
 | `kosul` | koşul listesi | hayır | — | Hepsi doğruysa çalışır: ofke, yarimCanAlti, zirhsiz, avantajli (isabet), dostBitisik (hedefe bitişik dost), konsantrasyon, buyuTurunda (bu tur büyü yaptın), seviyeliBuyuTurunda (bu tur slotlu büyü), hedefBuyuk (hedef senden büyük), bicim:<id>, isaretli:<id> (hedef bu işaretle işaretli), harita:<bölge> (savaş haritasının bölgesi); P9: flurryVurusu (bu tur Flurry of Blows kullanıldı), ilkTur (savaşın 1. turu); P11: zarYarisi (hedefe karşı `zarYarisi` kazanıldı); 110: yariCan (canın yarısı ya da altı), yarali, kalkansiz, hedefYariCan, hedefTamCan, kritik (isabet kritik), hedefOynamadi (savaşın 1. turunda hedef henüz oynamadı), hedefDurum:<A>/<B>, hedefTur:<a>/<b>, hedefBoyut:<boy> (en az); 122: kendiDurum:<A>/<B> (kendinde durumlardan biri), yutuldu (bir yaratığın midesindesin), hedefTutan (hedef seni tutuyor), hedefsiz bağlamda (pasif, düğme) dostBitisik = senin 5 ft içinde bilinci açık bir dost. |
 | `turdaBir` | true/false | hayır | `false` | Turda en çok bir kez (her savaşçının kendi turu sayılır). |
+| `s155` | nesne/liste (açıklamadaki biçim) | hayır | — | Sürüm katmanı: 155+ savaşta savaş başında ilkelin üstüne yazılan alanlar (aynı ilkelin alanları; `tur` ve iç içe katman yok); 154 ve altında atılır (`paket/paket155.ts`). |
 | `bagli` | true/false | hayır | `false` | 136: aynı özelliğin bu tetikteki kaynaklı ilkeli bu olayda çalıştıysa çalışır; kendisi kaynak harcamaz (bir yükle birden çok etki). |
 | `tepkiyle` | true/false | hayır | `false` | 136 otomatik tetiklerde: tepki hakkı harcanır (yoksa çalışmaz; oyuncuya tepki sorusu). Aynı özelliğin `bagli` ilkelleri onunla çalışır. |
 | `olayTurleri` | hasar türü listesi | hayır | — | 136 `hasarVerince`/`yakinVuruldum`: yalnız bu hasar türleri. |
@@ -941,11 +942,13 @@ Dostları ortak can havuzuna bağlar (hasar havuzdan düşer).
 Bir büyü yuvası geri kazanılır (en çok `enCokSeviye`; büyücünün en yüksek uygun seviyesinde).
 
 - Tetikler: `bonus`, `eylem`, `oldurunce`, `turBasi`, `buyuYuvasi` (varsayılan `bonus`).
-- Sistem ve kanca: `slot_created` olayı (Flexible Casting yolu). Hangi yuvanın harcandığı bilinmez: uygun en yüksek seviye (kısmi değil, sınır veride).
+- Sistem ve kanca: `slot_created` olayı (Flexible Casting yolu). Hangi yuvanın harcandığı bilinmez: uygun en yüksek seviye (kısmi değil, sınır veride). 155+ `buyuYuvasi` tetiğinde `okul` ve `dusukSeviye` harcanan slotun büyüsüne ve seviyesine bakar.
 
 | Alan | Tip | Zorunlu | Varsayılan | Açıklama |
 |---|---|---|---|---|
 | `enCokSeviye` | tamsayı | hayır | `3` | Yuva seviyesi sınırı. |
+| `okul` | metin | hayır | — | 155 (`buyuYuvasi`): yalnız bu okulun (Divination…) slotlu büyüsünde. |
+| `dusukSeviye` | true/false | hayır | `false` | 155 (`buyuYuvasi`): geri gelen yuva harcanandan en az bir seviye düşük (1. seviye slotla hiç yok); `enCokSeviye` yine sınır. |
 
 Örnek:
 
