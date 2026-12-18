@@ -1,7 +1,7 @@
 # Sınıf silahı aileleri: ikon kesim görevi (kullanıcıda, yerelde)
 
 > **Durum (2026-12-18, YADIGAR-IKON):** 84 silah ikonu kesildi ve bağlandı (`data/katalog-ikon-sayfalar.json` `silah-*.jpg` sayfaları).
-> Kalan: 10 İlkel Element Taşı ve düz `boomerang`. Aşağıdaki adımlar onlar için geçerli.
+> 10 İlkel taş (Sv.3 mühür taşı ikonu) ve düz `boomerang` da bağlandı (IKONSUZ-11); bekleyen ikon yok, aşağısı kayıt içindir.
 
 Görev SILAH-AILELERI (PR 3a/3b). 12 aile × 7 evre = 84 ikon + 10 İlkel taş. Ham ikon sayfaları depoda değil, kullanıcının yerel diskinde; kesim bulutta yapılamadı. Aile eşyaları ve İlkel
 Element Taşları ikonsuz birleşti (`data/esya-ikonsuz-izin.json` grubu `silah-aileleri-154`; galeri testi bu listeyle geçer). İkonlarda yuva

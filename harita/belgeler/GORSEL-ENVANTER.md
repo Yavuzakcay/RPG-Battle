@@ -9,7 +9,7 @@
 | Kategori | Kayıt | Var | Genel | Yedek | Kaynak (eşlemede) |
 |---|---|---|---|---|---|
 | Büyü | 339 | 190 | 40 | 109 | efekt 228, ikon 2, yedek 109 |
-| Eşya | 920 | 909 | 0 | 11 | ikon 909, yedek 11 |
+| Eşya | 920 | 920 | 0 | 0 | ikon 920 |
 | Canavar | 451 | 451 | 0 | 0 | jeton 451 |
 | Tür | 10 | 10 | 0 | 0 | jeton 10 |
 | Alt soy | 41 | 34 | 7 | 0 | jeton 41 |
@@ -24,9 +24,9 @@
 | Harita nesnesi | 34 | 34 | 0 | 0 | efekt 34 |
 | Büyü alanı (savaşta) | 36 | 36 | 0 | 0 | efekt 36 |
 | Zar teması | 80 | 80 | 0 | 0 | ikon 80 |
-| **Toplam** | **2135** | **1901** | **47** | **187** | |
+| **Toplam** | **2135** | **1912** | **47** | **176** | |
 
-Dungeondex denetimi: Dungeondex'in 1968 kaydının hepsi eşlemede, her `ref` çözülüyor (public/ dosyası ya da `yedekler` anahtarı): sorun 0. CSV 160 satır.
+Dungeondex denetimi: Dungeondex'in 1968 kaydının hepsi eşlemede, her `ref` çözülüyor (public/ dosyası ya da `yedekler` anahtarı): sorun 0. CSV 149 satır.
 
 ## Eksik ve düzeltilecek
 
@@ -891,7 +891,7 @@ Eşyanın hiçbir görseli yok: `src/ui/icons.tsx` yalnız ana menünün 10 SVG 
 | `esya/sacred-yataghan.webp` |  | 1 |
 | `esya/bukrek-fang.webp` |  | 1 |
 | `esya/bukrek-blade.webp` |  | 1 |
-| `yedek:esya-silah` | ⚔ | 1 |
+| `esya/boomerang.webp` |  | 1 |
 | `esya/oath-greatsword-l1.webp` |  | 1 |
 | `esya/oath-greatsword-l2.webp` |  | 1 |
 | `esya/oath-greatsword-l3.webp` |  | 1 |
@@ -976,7 +976,16 @@ Eşyanın hiçbir görseli yok: `src/ui/icons.tsx` yalnız ana menünün 10 SVG 
 | `esya/pact-blade-l5.webp` |  | 1 |
 | `esya/pact-blade-l6.webp` |  | 1 |
 | `esya/pact-blade-l7.webp` |  | 1 |
-| `yedek:esya-sihirli` | ✦ | 10 |
+| `esya/primal-elemental-stone-fire.webp` |  | 1 |
+| `esya/primal-elemental-stone-cold.webp` |  | 1 |
+| `esya/primal-elemental-stone-lightning.webp` |  | 1 |
+| `esya/primal-elemental-stone-thunder.webp` |  | 1 |
+| `esya/primal-elemental-stone-acid.webp` |  | 1 |
+| `esya/primal-elemental-stone-poison.webp` |  | 1 |
+| `esya/primal-elemental-stone-radiant.webp` |  | 1 |
+| `esya/primal-elemental-stone-necrotic.webp` |  | 1 |
+| `esya/primal-elemental-stone-psychic.webp` |  | 1 |
+| `esya/primal-elemental-stone-force.webp` |  | 1 |
 | `esya/dagger.webp` |  | 1 |
 | `esya/handaxe.webp` |  | 1 |
 | `esya/javelin.webp` |  | 1 |

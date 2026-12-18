@@ -12,8 +12,8 @@ Manifest `data/esya-ikon-sayfalar.json`, ham sayfalar `assets-ham/esya/` (depo d
 ## Özet
 
 - İşlenen sayfa: 41 (yoksayılan: `zirh-donanim`, `duzeltme-1`, `pilot`, `glif-1`, `glif-2`).
-- Oyun eşya kaydı: 920 (sihirli 790 + donanım 80 + silah 38 + zırh 12); ikonlu **909**, ikonsuz **11**.
-- `public/esya/`: yalnız oyun kayıtları, 912 × 256 px + 912 × 96 px, toplam **17.4 MB** (256 px 14111 kB, 96 px 3692 kB). Ana parçaya girmez.
+- Oyun eşya kaydı: 920 (sihirli 790 + donanım 80 + silah 38 + zırh 12); ikonlu **920**, ikonsuz **0**.
+- `public/esya/`: yalnız oyun kayıtları, 923 × 256 px + 923 × 96 px, toplam **17.6 MB** (256 px 14277 kB, 96 px 3733 kB). Ana parçaya girmez.
 - Varyant eşlendi **15**, eşleşmeyen **64**, belirsiz **0**; SRD üst kimliği kopyası **11** kimlik → 42 kayıt; kayıtsız (yazılmadı) **89** (64 eşleşmeyen varyant + 25 diğer).
 - Ezilen hücre: 68. `ayniGorsel` uygulanamayan: potions-of-healing: kaynak kimliğin hücresi yok (potion-of-healing kopyalanmadı).
 - Tam despill (cam içi yeşil ton): `potion-of-healing`, `potion-of-greater-healing`, `potion-of-superior-healing`, `potion-of-supreme-healing`.
@@ -23,9 +23,9 @@ Manifest `data/esya-ikon-sayfalar.json`, ham sayfalar `assets-ham/esya/` (depo d
 - **varyant-1#4** potions-of-healing/supreme: şişenin arkasında silah sapı; şişeye bitişik, bileşen ya da kırpmayla ayrılmıyor — **çözüldü**: duzeltme-09#10 ezer
 - **donanim-05#3** spyglass: dürbünün arkasında balta ağzı; dürbüne bitişik, bileşen ya da kırpmayla ayrılmıyor — **çözüldü**: duzeltme-09#6 ezer
 
-## İkonu olmayan oyun kayıtları (11)
+## İkonu olmayan oyun kayıtları (0)
 
-- **sihirli** (11): `boomerang`, `primal-elemental-stone-fire`, `primal-elemental-stone-cold`, `primal-elemental-stone-lightning`, `primal-elemental-stone-thunder`, `primal-elemental-stone-acid`, `primal-elemental-stone-poison`, `primal-elemental-stone-radiant`, `primal-elemental-stone-necrotic`, `primal-elemental-stone-psychic`, `primal-elemental-stone-force`
+- **sihirli** (0): —
 - **donanım** (0): —
 - **silah** (0): —
 - **zırh** (0): —

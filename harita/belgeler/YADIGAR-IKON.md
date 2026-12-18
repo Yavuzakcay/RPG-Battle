@@ -29,8 +29,8 @@ tembel parçada (≈41 kB), ana parçaya girmez (build: 457 kB / 500 kB).
 
 ## Ayrı işler (açık)
 
-1. **İkonsuz 11 eşya:** 10 İlkel Element Taşı (`primal-elemental-stone-<tür>`) ve düz `boomerang`. Kesim adımları
-   `SILAH-AILELERI-KESIM.md`; o zamana dek `data/esya-ikonsuz-izin.json`'da kalırlar.
+1. **İkonsuz 11 eşya: kapandı (IKONSUZ-11).** 10 İlkel Element Taşı (Sv.3) aynı elementin Sv.3 mühür taşı ikonunu kullanır
+   (`ayniGorsel`, kaynak `katalog-imza-03.jpg`); düz `boomerang` `bumerang-ikonlari.jpg`'nin ilk hücresinden. İkonsuz oyun eşyası 0.
 2. **Çalgı adları:** ud/lavta ayrımı ve klavsen kullanıcı onayı bekliyor; ad değişirse kimlik (`calgi-<ad>-<n>`) oyuna bağlanmadan önce değişmeli.
 
 ## Kullanıcı gözüne kalanlar (düzeltilmedi)
@@ -43,7 +43,6 @@ tembel parçada (≈41 kB), ana parçaya girmez (build: 457 kB / 500 kB).
 - **Serap asası:** bez şeritlerinde soluk yeşil ton var (çizimden mi, zeminden mi belirsiz).
 - **Tütsü Gürzü L6–L7:** duman uçları kısa kaldı.
 - **Kolye ve madalyonlarda** zincir/ip ham sayfanın üst kenarında kesik (varoluş, düdük, çekiç, birlik, güvercin).
-- **İkonu hâlâ olmayan 11 eşya:** 10 İlkel Element Taşı ve düz `boomerang` (ham klasörde kullanılmayan `bumerang-ikonlari.jpg` var).
 - **Kullanılmayan ham sayfa:** `silah-buyuk-kilic-eski.jpg`.
 - **Kusur taraması:** `scripts/katalog-ikon-kusur.mjs` serbest dizili (`yerlesim: "bilesen"`) silah sayfalarını ızgara hücresi gibi okuyup
   komşu silahı "parıltı" sayıyor; 84 ikon gözle denetlendi, temiz. `KATALOG-IKON-KUSUR.md` bu yüzden yenilenmedi; düzeltme sayfası üretme.

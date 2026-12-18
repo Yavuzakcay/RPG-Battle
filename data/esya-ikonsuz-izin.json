@@ -1,20 +1,4 @@
 {
  "_aciklama": "Görsel galerisi testi (src/ui/galeri/galeri.test.tsx): ikonu henüz olmayan (Dungeondex eşlemesinde durum 'yedek') bilinen eşyalar. Bu listede olmayan hiçbir eşya ikonsuz olamaz (test kırılır). İkonu gelen eşya listeden çıkarılır; test listede kalıp ikon kazananı uyarıyla bildirir. KATALOG-1 birleşmesinden (bbbf1d62) beri.",
- "gruplar": {
-  "bumerang-147": [
-   "boomerang"
-  ],
-  "silah-aileleri-154": [
-   "primal-elemental-stone-fire",
-   "primal-elemental-stone-cold",
-   "primal-elemental-stone-lightning",
-   "primal-elemental-stone-thunder",
-   "primal-elemental-stone-acid",
-   "primal-elemental-stone-poison",
-   "primal-elemental-stone-radiant",
-   "primal-elemental-stone-necrotic",
-   "primal-elemental-stone-psychic",
-   "primal-elemental-stone-force"
-  ]
- }
+ "gruplar": {}
 }
