@@ -461,10 +461,18 @@ export const zarAboneOl = (fn: (o: Extract<IstemciOlayi, { tur: 'zar' | 'zar_red
 const sisAbone = dinleyiciler<void>();
 export const sisAboneOl = (fn: () => void): (() => void) => sisAbone.ekle(fn);
 
+/**
+ * Görev ODA-8e: oyuncu cihazında çizgiler değişti ya da işaret geldi (çizgiler `aktifIstemci()?.cizgiler`; GM cihazında
+ * `hostAbone` `cizim`/`isaret`).
+ */
+const cizimAbone = dinleyiciler<Extract<IstemciOlayi, { tur: 'cizim' | 'isaret' }>>();
+export const cizimAboneOl = (fn: (o: Extract<IstemciOlayi, { tur: 'cizim' | 'isaret' }>) => void): (() => void) => cizimAbone.ekle(fn);
+
 function oturumGuncelle(c: OdaIstemci, o: IstemciOlayi): void {
   if (o.tur === 'karakter_degisti') { kopyaGeldi(c, o); return; }
   if (o.tur === 'zar' || o.tur === 'zar_red') { zarAbone.yay(o); return; }
   if (o.tur === 'sis') { sisAbone.yay(); return; }
+  if (o.tur === 'cizim' || o.tur === 'isaret') { cizimAbone.yay(o); return; }
   if (o.tur === 'ozel') { ozelAbone.yay(); return; }
   if (o.tur === 'karakter_sonuc') {
     if (!uygulananSonuclar.has(o.kimlik)) bekleyenSonuclar.set(o.kimlik, { kimlik: o.kimlik, karakterId: o.karakterId, durum: o.durum as SavedCharacter['status'] });

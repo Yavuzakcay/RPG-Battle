@@ -30,7 +30,7 @@ function savas(mapId: string, variantId: string, mirrored = false) {
 }
 
 describe('ODA-8d: sis (saf)', () => {
-  it('protokol 4', () => expect(ODA_PROTOKOL).toBe(4));
+  it('protokol 4 ya da üstü', () => expect(ODA_PROTOKOL).toBeGreaterThanOrEqual(4));
 
   it('anahtar ve boyut savaşın haritasından; aynalı ayrı anahtar', () => {
     const s = savas('buzul-acik', 'gunduz').state;

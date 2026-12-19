@@ -9,15 +9,17 @@ import type { SavedCharacter } from '../rules/builder';
 import { yamaGecerli, type Yama } from './karakter';
 import { ZAR_ETIKET_AZAMI, ZAR_GORUNURLUKLER, ZAR_GUNLUK_AZAMI, ZAR_IFADE_AZAMI, ZAR_REDLER, zarKaydiMi, type ZarGorunurluk, type ZarKaydi, type ZarRedNedeni } from './masa/zar';
 import { SIS_ANAHTAR_AZAMI, dizinListesiMi, sisGorunumuMu, type SisGorunumu } from './masa/sis';
+import { CIZGI_HOST_AZAMI, CIZIM_KOORD_AZAMI, CIZIM_RENK_SAYISI, cizgiGirdisiMi, cizgiMi, isaretMi, silHedefiMi, type Cizgi, type CizgiGirdisi, type CizimSilHedefi, type Isaret } from './masa/cizim';
 import type { Rol } from './transport';
 
 /**
  * Protokol sürümü: mesaj biçimi değişince artar (katılımda eşit olmalı). 2: Görev ODA-6 (canlı karakter kâğıdı
  * `karakter_degistir`/`karakter_degisti`, özel mesaj `ozel_mesaj`/`ozel_yanit`/`ozel_alindi`). 3: Görev ODA-8c (ortak zar
  * günlüğü `zar_at`/`zar_kaydi`/`zar_gecmisi`/`zar_red`). 4: Görev ODA-8d (savaş sisi `sis_durum`/`sis_fark`; yalnız host →
- * oyuncu, yalnız açık altıgenler).
+ * oyuncu, yalnız açık altıgenler). 5: Görev ODA-8e (işaret `isaret`/`isaret_goster`, çizim `cizim_ekle`/`cizim_sil`/
+ * `cizim_durum`/`cizim_eklendi`/`cizim_silindi`).
  */
-export const ODA_PROTOKOL = 4;
+export const ODA_PROTOKOL = 5;
 /** Görev ODA-6b: özel mesajın azami uzunluğu (karakter). */
 export const OZEL_MESAJ_AZAMI = 500;
 /** Tek mesajın azami boyutu (JSON karakter sayısı); büyük `anlik` parçalanır. */
@@ -76,6 +78,12 @@ export type IstemciMesaji =
   /** Görev ODA-8c: masa zarı at (host atar; savaşa girmez). */
   | { t: 'zar_at'; istekId: string; ifade: string; gorunurluk: ZarGorunurluk; etiket?: string }
   | { t: 'zar_cevap'; istekId: string; degerler?: number[]; otomatik?: true }
+  /** Görev ODA-8e: haritada işaret (dünya koordinatı; kaydedilmez). */
+  | { t: 'isaret'; x: number; y: number; renk: number }
+  /** Görev ODA-8e: bitmiş çizgi (kimliği ve sahibini host verir). */
+  | { t: 'cizim_ekle'; cizgi: CizgiGirdisi }
+  /** Görev ODA-8e: çizgi sil (kimlik, `benimkiler`; `hepsi` yalnız Game Master'da, host'un kendi yöntemiyle). */
+  | { t: 'cizim_sil'; hedef: CizimSilHedefi }
   | { t: 'tepki_cevap'; istekId: string; cevap: unknown }
   | { t: 'yakala'; sonSeq: number }
   | { t: 'ayril' }
@@ -116,6 +124,15 @@ export type HostMesaji =
   | { t: 'sis_durum'; sis: SisGorunumu | null }
   /** Görev ODA-8d: aynı haritada açılan/kapanan altıgen dizinleri. */
   | { t: 'sis_fark'; haritaAnahtari: string; ac: number[]; kapa: number[] }
+  /** Görev ODA-8e: başka bir üyenin (ya da Game Master'ın) işareti. */
+  | { t: 'isaret_goster'; isaret: Isaret }
+  /**
+   * Görev ODA-8e: oynanan haritanın bütün çizgileri ve oyuncuların çizip işaretleyebilmesi (katılımda, harita
+   * değişince, ayar değişince; `haritaAnahtari` null: savaş yok).
+   */
+  | { t: 'cizim_durum'; haritaAnahtari: string | null; cizgiler: Cizgi[]; oyuncular: boolean }
+  | { t: 'cizim_eklendi'; cizgi: Cizgi }
+  | { t: 'cizim_silindi'; idler: string[] }
   | { t: 'komut_red'; istekId: string; neden: 'yetki' | 'gecersiz' | 'bekle' | 'izleyici'; hata?: string }
   | { t: 'zar_iste'; istekId: string; istek: unknown }
   | { t: 'tepki_sor'; istekId: string; istek: unknown; sureMs: number }
@@ -163,6 +180,15 @@ const DENETIM: Record<string, (m: Record<string, unknown>) => boolean> = {
   zar_gecmisi: (m) => arr(m.kayitlar) && m.kayitlar.length <= ZAR_GUNLUK_AZAMI && m.kayitlar.every(zarKaydiMi),
   sis_durum: (m) => m.sis === null || sisGorunumuMu(m.sis),
   sis_fark: (m) => str(m.haritaAnahtari) && (m.haritaAnahtari as string).length <= SIS_ANAHTAR_AZAMI && dizinListesiMi(m.ac) && dizinListesiMi(m.kapa),
+  isaret: (m) => int(m.x) && int(m.y) && Math.abs(m.x as number) <= CIZIM_KOORD_AZAMI && Math.abs(m.y as number) <= CIZIM_KOORD_AZAMI
+    && int(m.renk) && (m.renk as number) >= 0 && (m.renk as number) < CIZIM_RENK_SAYISI,
+  cizim_ekle: (m) => cizgiGirdisiMi(m.cizgi),
+  cizim_sil: (m) => silHedefiMi(m.hedef),
+  isaret_goster: (m) => isaretMi(m.isaret),
+  cizim_durum: (m) => (m.haritaAnahtari === null || (str(m.haritaAnahtari) && m.haritaAnahtari.length <= SIS_ANAHTAR_AZAMI))
+    && arr(m.cizgiler) && m.cizgiler.length <= CIZGI_HOST_AZAMI && m.cizgiler.every(cizgiMi) && typeof m.oyuncular === 'boolean',
+  cizim_eklendi: (m) => cizgiMi(m.cizgi),
+  cizim_silindi: (m) => strArr(m.idler) && m.idler.length <= CIZGI_HOST_AZAMI,
   zar_red: (m) => str(m.istekId) && ZAR_REDLER.includes(m.neden as ZarRedNedeni),
   zar_cevap: (m) => str(m.istekId) && (m.otomatik === true || (arr(m.degerler) && m.degerler.every(num))),
   tepki_cevap: (m) => str(m.istekId),
@@ -208,7 +234,7 @@ export function mesajMi(x: unknown, azami = MESAJ_AZAMI): x is OdaMesaji {
 
 /** İstemciden host'a gidebilecek tür mü (host yalnız bunları işler). */
 export const istemciMesajiMi = (m: OdaMesaji): m is IstemciMesaji =>
-  ['katil', 'karakter_gonder', 'karakter_geri_al', 'karakter_degistir', 'ozel_yanit', 'ozel_alindi', 'komut', 'zar_at', 'zar_cevap', 'tepki_cevap', 'yakala', 'ayril', 'nabiz'].includes(m.t);
+  ['katil', 'karakter_gonder', 'karakter_geri_al', 'karakter_degistir', 'ozel_yanit', 'ozel_alindi', 'komut', 'zar_at', 'isaret', 'cizim_ekle', 'cizim_sil', 'zar_cevap', 'tepki_cevap', 'yakala', 'ayril', 'nabiz'].includes(m.t);
 
 /** Büyük mesajı `azami` karakterlik parçalara böler (sığıyorsa tek öğe: mesajın kendisi). */
 export function parcala(m: OdaMesaji, kimlik: string, azami = MESAJ_AZAMI): OdaMesaji[] {
