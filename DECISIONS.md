@@ -2,6 +2,12 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## TEST-KATALOG-AILE: katalogA silah sayısında sınıf silahı aileleri (2026-12-19; kural sürümü 157, SAVE_VERSION 43 aynı)
+
+- **Belirti:** `src/battle/katalogA.test.ts` "125 silah" kırmızı: 209 silah sayıldı.
+- **Kök neden:** SILAH-AILELERI (PR 3a e45e5674, 3b 779561a0) `data/items-katalog.json`'a 84 aile silahı (`AILE#<aile>-l<evre>`, 12 aile × 7 evre) ekledi; test PDF kataloğunun 125 silahını sayarken yalnız `BOSS#` ve `OZGUN#`'yi dışlıyordu. Bayat test; veri ve mekanik doğru.
+- **Karar:** `AILE#` de PDF sayısının dışında (OZGUN# gibi), aile silahları ayrıca 84 sayılır. Her silahın listede olması, taban bağı ve güç kaydı denetimi aile silahlarında da çalışır ve geçer. Yalnız test değişti.
+
 ## TEST-PILOT-BUMERANG: pilot testinde bumerang ilkeli (2026-12-19; kural sürümü 157, SAVE_VERSION 43 aynı)
 
 - **Belirti:** `src/battle/paket/pilot.test.ts` "her ilkel en az bir kez kullanılmış" kırmızı: `ILKEL_ADLARI`'ndaki `bumerang` hiçbir kurgusal
