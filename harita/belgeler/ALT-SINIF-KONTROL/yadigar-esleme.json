@@ -1,0 +1,1440 @@
+{
+ "not": "Yadigâr → alt sınıf eşlemesi (yalnız kontrol sayfası için; oyun okumaz). Kayıt: sayfa + satir (1'den; evreli sayfada satırın en sağı = evre 3) ya da sayfa + hucre (tekil eşya sayfası: satır satır, soldan sağa 1'den), ya da dosya (depodaki hazır ikon, kökten yol). durum: kesin = kullanıcının eşlemesi (son: 2026-12-18 ikinci tur; 'mevcut kalır' / 'diğerleri aynı' denenler de kesin); tahmin = kullanıcının tahmini; claude = Claude'un tahmini. tahmin ve claude kontrol sayfasında turuncu '?' ile. Burada olmayan alt sınıf 'yok'. ek: yadigârın yanında ikinci eşya (Wizard asası 7. evre, Paladin ikinci eşyası, Paradoks asa + wand). Düzeltip yeniden çalıştır: python -X utf8 scripts/alt-sinif-kontrol.py",
+ "haric": {
+  "not": "Alt sınıfa ait olmayan sayfalar (eşlenmemiş satır şeridine girmez). Bard aletleri, yedek-b ve örnek asa 2026-12-18'de _to_delete/ klasörüne taşındı.",
+  "sayfalar": [
+   "yadigar-yedek-a.jpg"
+  ]
+ },
+ "eski_sayfalar": {
+  "not": "Yerine yenisi gelen sayfalar (şeride girmez).",
+  "sayfalar": {}
+ },
+ "ortak_sayfalar": {
+  "not": "Sınıfa bağlı olmayan karışık sayfalar: kullanılmayan hücreleri yedek.jpg'de. evre = 3 sütunlu evre sayfası (yalnız sağ sütun), tekil = her hücre bir eşya.",
+  "sayfalar": {
+   "yadigar-4a-imparator-hizir-ranger-disli-ejder-boncuk.jpg": "evre",
+   "yadigar-4c-alevbaz-paratoner-dunganga-ceren.jpg": "evre",
+   "yadigar-5a-kaos-hiddet-arzu-hatip.jpg": "tekil",
+   "yadigar-5b-coban-cuggul-suikastci-taktisyen-infazci.jpg": "tekil",
+   "wand-paradoks-sonic-3-adet.jpg": "tekil",
+   "wizard-asa-A-ilk-azap-aldatma-diriltme-harp-hattat-kehanet-keskin.png": "tekil",
+   "wizard-asa-A-duzeltme-hattat-aldatma-diriltme-harp.jpg": "tekil",
+   "wizard-asa-B-ilk-serap-sinak-simya-tezahur-uzay-zamanalti-harita.png": "tekil",
+   "wizard-asa-C-sinak-simya-zamanalti.jpg": "tekil",
+   "yadigar-paradoks-saat-3-secenek.jpg": "tekil",
+   "yadigar-dunganga-halhal-ceren-halhal-sepet.jpg": "tekil",
+   "yadigar-lanet-halhal-lanetli-hortlak-gulyabani.jpg": "tekil",
+   "yadigar-lanet-lanetli-hortlak-gulyabani-kargisci.jpg": "evre"
+  }
+ },
+ "tekil_sayfalar": {
+  "not": "Sınıf önekli ama evresiz tekil eşya sayfaları (hücre numarasıyla).",
+  "sayfalar": [
+   "yadigar-cleric-birlik-savas-yakamoz.jpg",
+   "yadigar-cleric-yasam-firtina-aydin-mezar.jpg",
+   "yadigar-druid-agac-adam-asa.jpg",
+   "yadigar-druid-cagri-uyku-karadul-element.jpg",
+   "yadigar-druid-curuyus-mantarli-agac-asa.jpg",
+   "yadigar-fighter-hissi-cift-imparator-gladyator.jpg",
+   "yadigar-monk-kitap-parsomen-v1.jpg",
+   "yadigar-paladin-yuzukler-pembe-zemin.jpg",
+   "yadigar-wizard-A-azap-aldatma-anka-diriltme-harp-hattat-kehanet-keskin.jpg",
+   "yadigar-wizard-B-serap-sinak-simya-tezahur-uzay-zamanalti-harita-kraken-gemi.jpg",
+   "yadigar-wizard-anka-tuylu-asa.jpg"
+  ]
+ },
+ "yedek": {
+  "not": "Kullanılmayan, silinmeyen eşyalar (eşlenmemiş şeritte ya da yedek.jpg'de etiketiyle).",
+  "satirlar": [
+   {
+    "sayfa": "yadigar-bard-esya-A-mehter-akrobat-lore-agit.jpg",
+    "satir": 1,
+    "not": "eski Mehter (çevgen), yerine C s1"
+   },
+   {
+    "sayfa": "yadigar-bard-esya-A-mehter-akrobat-lore-agit.jpg",
+    "satir": 2,
+    "not": "eski Akrobat (topuz), yerine C s2"
+   },
+   {
+    "sayfa": "yadigar-bard-esya-B-arzu-sair-hatip.jpg",
+    "satir": 1,
+    "not": "eski Arzu (ayna)"
+   },
+   {
+    "sayfa": "yadigar-bard-esya-B-arzu-sair-hatip.jpg",
+    "satir": 3,
+    "not": "eski Hatip (asa)"
+   },
+   {
+    "sayfa": "yadigar-barbarian-1.jpg",
+    "satir": 1,
+    "not": "eski? Kaos/Varis yerine geçti"
+   },
+   {
+    "sayfa": "yadigar-barbarian-1.jpg",
+    "satir": 3,
+    "not": "eski? Kaos/Varis yerine geçti"
+   },
+   {
+    "sayfa": "yadigar-barbarian-jeton-kaos-varis.jpg",
+    "satir": 1,
+    "not": "eski Kaos (kelepçe)"
+   },
+   {
+    "sayfa": "yadigar-cleric-1.jpg",
+    "satir": 1,
+    "not": "YEDEK"
+   },
+   {
+    "sayfa": "yadigar-cleric-1.jpg",
+    "satir": 2,
+    "not": "YEDEK"
+   },
+   {
+    "sayfa": "yadigar-cleric-1.jpg",
+    "satir": 4,
+    "not": "YEDEK"
+   },
+   {
+    "sayfa": "yadigar-druid-2-uyku-feza.jpg",
+    "satir": 1,
+    "not": "eski Uyku"
+   },
+   {
+    "sayfa": "yadigar-fighter-1.jpg",
+    "satir": 3,
+    "not": "eski Hissi Kablel (göz bandı)"
+   },
+   {
+    "sayfa": "yadigar-fighter-2.jpg",
+    "satir": 1,
+    "not": "eski Çift Dikiş (kemer)"
+   },
+   {
+    "sayfa": "yadigar-fighter-2.jpg",
+    "satir": 5,
+    "not": "eski Gladyatör (madalya)"
+   },
+   {
+    "sayfa": "yadigar-paladin-1-muhafiz-horn-baglilik-antik-biat-fetih.jpg",
+    "satir": 2,
+    "not": "eski Sadakat (yüzük)"
+   },
+   {
+    "sayfa": "yadigar-paladin-1-muhafiz-horn-baglilik-antik-biat-fetih.jpg",
+    "satir": 3,
+    "not": "eski Antik (dal asa)"
+   },
+   {
+    "sayfa": "yadigar-paladin-1-muhafiz-horn-baglilik-antik-biat-fetih.jpg",
+    "satir": 4,
+    "not": "eski Biat (kitap)"
+   },
+   {
+    "sayfa": "yadigar-ranger-2.jpg",
+    "satir": 1,
+    "not": "YEDEK: kovan"
+   },
+   {
+    "sayfa": "yadigar-ranger-2.jpg",
+    "satir": 4,
+    "not": "YEDEK: yumurta sepeti"
+   },
+   {
+    "sayfa": "yadigar-rogue-1-hirsiz-dedektif-illuzyonist-kamufle.jpg",
+    "satir": 4,
+    "not": "YEDEK: Kamufle pelerin"
+   },
+   {
+    "sayfa": "yadigar-wizard-2-hattat-kehanet-kilic-serap.jpg",
+    "satir": 1,
+    "not": "eski Hattat"
+   },
+   {
+    "sayfa": "yadigar-wizard-2-hattat-kehanet-kilic-serap.jpg",
+    "satir": 2,
+    "not": "eski Kehanet"
+   },
+   {
+    "sayfa": "yadigar-wizard-2-hattat-kehanet-kilic-serap.jpg",
+    "satir": 4,
+    "not": "eski Serap"
+   },
+   {
+    "sayfa": "yadigar-wizard-3-siginak-tezahur-zamanalti-harita-paradoks.jpg",
+    "satir": 1,
+    "not": "eski Sığınak (tablet)"
+   },
+   {
+    "sayfa": "yadigar-wizard-3-siginak-tezahur-zamanalti-harita-paradoks.jpg",
+    "satir": 2,
+    "not": "eski Tezahür (disk)"
+   },
+   {
+    "sayfa": "yadigar-wizard-3-siginak-tezahur-zamanalti-harita-paradoks.jpg",
+    "satir": 3,
+    "not": "eski Zamanaltı (kum saati)"
+   },
+   {
+    "sayfa": "yadigar-wizard-3-siginak-tezahur-zamanalti-harita-paradoks.jpg",
+    "satir": 4,
+    "not": "eski Harita (kutu)"
+   },
+   {
+    "sayfa": "yadigar-4a-imparator-hizir-ranger-disli-ejder-boncuk.jpg",
+    "satir": 1,
+    "not": "İmparator madalyonu"
+   },
+   {
+    "sayfa": "yadigar-4a-imparator-hizir-ranger-disli-ejder-boncuk.jpg",
+    "satir": 4,
+    "not": "ejder tespihi"
+   },
+   {
+    "sayfa": "wand-paradoks-sonic-3-adet.jpg",
+    "hucre": 1,
+    "not": "Paradoks wand 1 (yedek)"
+   },
+   {
+    "sayfa": "yadigar-wizard-3-siginak-tezahur-zamanalti-harita-paradoks.jpg",
+    "satir": 5,
+    "not": "eski Paradoks (cep saati)"
+   },
+   {
+    "sayfa": "yadigar-paradoks-saat-3-secenek.jpg",
+    "hucre": 1,
+    "not": "Paradoks seçenek 1 (bakır)"
+   },
+   {
+    "sayfa": "yadigar-paradoks-saat-3-secenek.jpg",
+    "hucre": 3,
+    "not": "Paradoks seçenek 3 (siyah)"
+   },
+   {
+    "sayfa": "yadigar-barbarian-2.jpg",
+    "satir": 3,
+    "not": "eski Heybet (kemik tasma)"
+   },
+   {
+    "sayfa": "yadigar-4c-alevbaz-paratoner-dunganga-ceren.jpg",
+    "satir": 3,
+    "not": "eski Dunganga (beşik)"
+   },
+   {
+    "sayfa": "yadigar-4c-alevbaz-paratoner-dunganga-ceren.jpg",
+    "satir": 4,
+    "not": "eski Ceren (saç örgüsü)"
+   },
+   {
+    "sayfa": "yadigar-lanet-lanetli-hortlak-gulyabani-kargisci.jpg",
+    "satir": 1,
+    "not": "eski Lanetli halhalı"
+   },
+   {
+    "sayfa": "yadigar-lanet-lanetli-hortlak-gulyabani-kargisci.jpg",
+    "satir": 2,
+    "not": "eski Hortlak halhalı"
+   },
+   {
+    "sayfa": "yadigar-lanet-lanetli-hortlak-gulyabani-kargisci.jpg",
+    "satir": 3,
+    "not": "eski Gulyabani halhalı"
+   }
+  ]
+ },
+ "esleme": {
+  "barbarian": {
+   "varis-yolu": {
+    "sayfa": "yadigar-yedek-a.jpg",
+    "satir": 1,
+    "durum": "kesin",
+    "nesne": "yuvarlak kalkan"
+   },
+   "imza_geride_kalan": {
+    "sayfa": "yadigar-barbarian-jeton-kaos-varis.jpg",
+    "satir": 2,
+    "durum": "kesin",
+    "nesne": "kurdeleli kemik halka"
+   },
+   "kaos-yolu": {
+    "sayfa": "yadigar-5a-kaos-hiddet-arzu-hatip.jpg",
+    "hucre": 1,
+    "durum": "kesin",
+    "nesne": "kaleydoskop"
+   },
+   "vahset-yolu": {
+    "sayfa": "yadigar-barbarian-2.jpg",
+    "satir": 2,
+    "durum": "kesin",
+    "nesne": "pençeli bileklik"
+   },
+   "element-yolu": {
+    "sayfa": "yadigar-barbarian-1.jpg",
+    "satir": 2,
+    "durum": "kesin",
+    "nesne": "kolluk"
+   },
+   "saman-yolu": {
+    "sayfa": "yadigar-barbarian-1.jpg",
+    "satir": 4,
+    "durum": "kesin",
+    "nesne": "totem muska"
+   },
+   "ilkelligin-yolu": {
+    "sayfa": "yadigar-barbarian-2.jpg",
+    "satir": 1,
+    "durum": "kesin",
+    "nesne": "diş kolye"
+   },
+   "heybet-yolu": {
+    "sayfa": "yadigar-5a-kaos-hiddet-arzu-hatip.jpg",
+    "hucre": 2,
+    "durum": "kesin",
+    "nesne": "boynuz kupa"
+   },
+   "path-of-the-berserker": {
+    "sayfa": "yadigar-barbarian-2.jpg",
+    "satir": 4,
+    "durum": "kesin",
+    "nesne": "ayı postu tasma"
+   }
+  },
+  "bard": {
+   "harp-koleji": {
+    "sayfa": "yadigar-bard-esya-C-mehter-tug-akrobat-hancer.jpg",
+    "satir": 1,
+    "durum": "kesin",
+    "nesne": "mehter tuğu"
+   },
+   "akrobat-koleji": {
+    "sayfa": "yadigar-bard-esya-C-mehter-tug-akrobat-hancer.jpg",
+    "satir": 2,
+    "durum": "kesin",
+    "nesne": "hançerli topuz"
+   },
+   "college-of-lore": {
+    "sayfa": "yadigar-bard-esya-A-mehter-akrobat-lore-agit.jpg",
+    "satir": 3,
+    "durum": "kesin",
+    "nesne": "kitap"
+   },
+   "agit-koleji": {
+    "sayfa": "yadigar-bard-esya-A-mehter-akrobat-lore-agit.jpg",
+    "satir": 4,
+    "durum": "kesin",
+    "nesne": "şişe"
+   },
+   "arzu-koleji": {
+    "sayfa": "yadigar-5a-kaos-hiddet-arzu-hatip.jpg",
+    "hucre": 3,
+    "durum": "kesin",
+    "nesne": "parfüm"
+   },
+   "imza_sair": {
+    "sayfa": "yadigar-bard-esya-B-arzu-sair-hatip.jpg",
+    "satir": 2,
+    "durum": "kesin",
+    "nesne": "kalem"
+   },
+   "hatip-koleji": {
+    "sayfa": "yadigar-5a-kaos-hiddet-arzu-hatip.jpg",
+    "hucre": 4,
+    "durum": "kesin",
+    "nesne": "mikrofon baston"
+   },
+   "islik-koleji": {
+    "sayfa": "yadigar-bard-2.jpg",
+    "satir": 3,
+    "durum": "kesin",
+    "nesne": "düdük kolye"
+   },
+   "varolus-koleji": {
+    "sayfa": "yadigar-bard-2.jpg",
+    "satir": 4,
+    "durum": "kesin",
+    "nesne": "maske kolye"
+   }
+  },
+  "cleric": {
+   "life-domain": {
+    "sayfa": "yadigar-cleric-yasam-firtina-aydin-mezar.jpg",
+    "hucre": 1,
+    "durum": "kesin",
+    "nesne": "eldiven"
+   },
+   "firtina-alani": {
+    "sayfa": "yadigar-cleric-yasam-firtina-aydin-mezar.jpg",
+    "hucre": 2,
+    "durum": "kesin",
+    "nesne": "zırhlı eldiven"
+   },
+   "aydin-alani": {
+    "sayfa": "yadigar-cleric-yasam-firtina-aydin-mezar.jpg",
+    "hucre": 3,
+    "durum": "kesin",
+    "nesne": "güneş tacı"
+   },
+   "mezar-alani": {
+    "sayfa": "yadigar-cleric-yasam-firtina-aydin-mezar.jpg",
+    "hucre": 4,
+    "durum": "kesin",
+    "nesne": "kafatası asa"
+   },
+   "imza_birlik": {
+    "sayfa": "yadigar-cleric-birlik-savas-yakamoz.jpg",
+    "hucre": 1,
+    "durum": "kesin",
+    "nesne": "halkalı kolye"
+   },
+   "savas-alani": {
+    "sayfa": "yadigar-cleric-birlik-savas-yakamoz.jpg",
+    "hucre": 2,
+    "durum": "kesin",
+    "nesne": "mavi altın kalkan"
+   },
+   "yakamoz-alani": {
+    "sayfa": "yadigar-cleric-birlik-savas-yakamoz.jpg",
+    "hucre": 3,
+    "durum": "kesin",
+    "nesne": "fener"
+   },
+   "demirci-alani": {
+    "sayfa": "yadigar-cleric-1.jpg",
+    "satir": 3,
+    "durum": "kesin",
+    "nesne": "çekiç kolye"
+   }
+  },
+  "druid": {
+   "cagri-cemberi": {
+    "sayfa": "yadigar-druid-cagri-uyku-karadul-element.jpg",
+    "hucre": 1,
+    "durum": "kesin",
+    "nesne": "boru"
+   },
+   "uyku-cemberi": {
+    "sayfa": "yadigar-druid-cagri-uyku-karadul-element.jpg",
+    "hucre": 2,
+    "durum": "kesin",
+    "nesne": "sarkaç"
+   },
+   "karadul-cemberi": {
+    "sayfa": "yadigar-druid-cagri-uyku-karadul-element.jpg",
+    "hucre": 3,
+    "durum": "kesin",
+    "nesne": "siyah parfüm"
+   },
+   "element-cemberi": {
+    "sayfa": "yadigar-druid-cagri-uyku-karadul-element.jpg",
+    "hucre": 4,
+    "durum": "kesin",
+    "nesne": "eldiven"
+   },
+   "circle-of-the-land": {
+    "sayfa": "yadigar-druid-agac-adam-asa.jpg",
+    "hucre": 1,
+    "durum": "kesin",
+    "nesne": "ağaç adam asa"
+   },
+   "curuyus-cemberi": {
+    "sayfa": "yadigar-druid-curuyus-mantarli-agac-asa.jpg",
+    "hucre": 1,
+    "durum": "kesin",
+    "nesne": "mantarlı ağaç asa"
+   },
+   "feza-cemberi": {
+    "sayfa": "yadigar-druid-2-uyku-feza.jpg",
+    "satir": 2,
+    "durum": "kesin",
+    "nesne": "usturlap"
+   },
+   "anka-cemberi": {
+    "dosya": "public/esya/phoenix-flame-torch.webp",
+    "durum": "kesin",
+    "nesne": "meşale (katalog: Phoenix Flame Torch)"
+   }
+  },
+  "fighter": {
+   "hissi-kablel": {
+    "sayfa": "yadigar-fighter-hissi-cift-imparator-gladyator.jpg",
+    "hucre": 1,
+    "durum": "kesin",
+    "nesne": "mor taşlar"
+   },
+   "cift-dikis": {
+    "sayfa": "yadigar-fighter-hissi-cift-imparator-gladyator.jpg",
+    "hucre": 2,
+    "durum": "kesin",
+    "nesne": "iki gözlü iğne"
+   },
+   "imza_imparator": {
+    "sayfa": "yadigar-fighter-hissi-cift-imparator-gladyator.jpg",
+    "hucre": 3,
+    "durum": "kesin",
+    "nesne": "güvercin kolye"
+   },
+   "champion": {
+    "sayfa": "yadigar-fighter-hissi-cift-imparator-gladyator.jpg",
+    "hucre": 4,
+    "durum": "kesin",
+    "nesne": "kırmızı kalkan"
+   },
+   "sahin-gozlu": {
+    "sayfa": "yadigar-fighter-1.jpg",
+    "satir": 1,
+    "durum": "kesin",
+    "nesne": "ok kılıfı"
+   },
+   "capkin-kavalye": {
+    "sayfa": "yadigar-fighter-1.jpg",
+    "satir": 2,
+    "durum": "kesin",
+    "nesne": "şapka"
+   },
+   "pehlivan": {
+    "sayfa": "yadigar-fighter-1.jpg",
+    "satir": 4,
+    "durum": "kesin",
+    "nesne": "matara"
+   },
+   "ninja": {
+    "sayfa": "yadigar-fighter-1.jpg",
+    "satir": 5,
+    "durum": "kesin",
+    "nesne": "maske-sargı"
+   },
+   "hokkabaz": {
+    "sayfa": "yadigar-fighter-2.jpg",
+    "satir": 2,
+    "durum": "kesin",
+    "nesne": "hançer çantası"
+   },
+   "sancaktar": {
+    "sayfa": "yadigar-fighter-2.jpg",
+    "satir": 3,
+    "durum": "kesin",
+    "nesne": "sancak"
+   },
+   "samuray": {
+    "sayfa": "yadigar-fighter-2.jpg",
+    "satir": 4,
+    "durum": "kesin",
+    "nesne": "börk"
+   }
+  },
+  "monk": {
+   "warrior-of-the-open-hand": {
+    "sayfa": "yadigar-monk-kitap-parsomen-v1.jpg",
+    "hucre": 1,
+    "durum": "kesin",
+    "nesne": "parşömen"
+   },
+   "astral-disiplini": {
+    "sayfa": "yadigar-monk-kitap-parsomen-v1.jpg",
+    "hucre": 2,
+    "durum": "kesin",
+    "nesne": "yıldızlı kitap"
+   },
+   "ayyaslik-disiplini": {
+    "sayfa": "yadigar-monk-kitap-parsomen-v1.jpg",
+    "hucre": 3,
+    "durum": "kesin",
+    "nesne": "parşömen"
+   },
+   "azizlik-disiplini": {
+    "sayfa": "yadigar-monk-kitap-parsomen-v1.jpg",
+    "hucre": 4,
+    "durum": "kesin",
+    "nesne": "parşömen"
+   },
+   "ejderha-disiplini": {
+    "sayfa": "yadigar-monk-kitap-parsomen-v1.jpg",
+    "hucre": 5,
+    "durum": "kesin",
+    "nesne": "pullu kitap"
+   },
+   "element-disiplini": {
+    "sayfa": "yadigar-monk-kitap-parsomen-v1.jpg",
+    "hucre": 6,
+    "durum": "kesin",
+    "nesne": "element kitabı"
+   },
+   "isik-disiplini": {
+    "sayfa": "yadigar-monk-kitap-parsomen-v1.jpg",
+    "hucre": 7,
+    "durum": "kesin",
+    "nesne": "ışık kitabı"
+   },
+   "karanlik-disiplini": {
+    "sayfa": "yadigar-monk-kitap-parsomen-v1.jpg",
+    "hucre": 8,
+    "durum": "kesin",
+    "nesne": "kara parşömen"
+   },
+   "keskinlik-disiplini": {
+    "sayfa": "yadigar-monk-kitap-parsomen-v1.jpg",
+    "hucre": 9,
+    "durum": "kesin",
+    "nesne": "çelik kitap"
+   },
+   "olumsuzluk-disiplini": {
+    "sayfa": "yadigar-monk-kitap-parsomen-v1.jpg",
+    "hucre": 10,
+    "durum": "kesin",
+    "nesne": "sargı parşömen"
+   },
+   "imza_bilge": {
+    "sayfa": "yadigar-monk-kitap-parsomen-v1.jpg",
+    "hucre": 11,
+    "durum": "kesin",
+    "nesne": "eski kitap"
+   }
+  },
+  "paladin": {
+   "oath-of-devotion": {
+    "sayfa": "yadigar-paladin-yuzukler-pembe-zemin.jpg",
+    "hucre": 1,
+    "durum": "kesin",
+    "nesne": "yüzük"
+   },
+   "antik-yemin": {
+    "sayfa": "yadigar-paladin-yuzukler-pembe-zemin.jpg",
+    "hucre": 2,
+    "durum": "kesin",
+    "nesne": "yüzük"
+   },
+   "asi-yemin-bozan": {
+    "sayfa": "yadigar-paladin-yuzukler-pembe-zemin.jpg",
+    "hucre": 3,
+    "durum": "kesin",
+    "nesne": "yüzük"
+   },
+   "biat-yemini": {
+    "sayfa": "yadigar-paladin-yuzukler-pembe-zemin.jpg",
+    "hucre": 4,
+    "durum": "kesin",
+    "nesne": "yüzük"
+   },
+   "fetih-yemini": {
+    "sayfa": "yadigar-paladin-yuzukler-pembe-zemin.jpg",
+    "hucre": 5,
+    "durum": "kesin",
+    "nesne": "yüzük"
+   },
+   "intikam-yemini": {
+    "sayfa": "yadigar-paladin-yuzukler-pembe-zemin.jpg",
+    "hucre": 6,
+    "durum": "kesin",
+    "nesne": "yüzük"
+   },
+   "kefaret-yemini": {
+    "sayfa": "yadigar-paladin-yuzukler-pembe-zemin.jpg",
+    "hucre": 7,
+    "durum": "kesin",
+    "nesne": "yüzük"
+   },
+   "muhafiz-yemini": {
+    "sayfa": "yadigar-paladin-yuzukler-pembe-zemin.jpg",
+    "hucre": 8,
+    "durum": "kesin",
+    "nesne": "yüzük"
+   },
+   "zafer-yemini": {
+    "sayfa": "yadigar-paladin-yuzukler-pembe-zemin.jpg",
+    "hucre": 9,
+    "durum": "kesin",
+    "nesne": "yüzük"
+   },
+   "imza_hizir": {
+    "sayfa": "yadigar-paladin-yuzukler-pembe-zemin.jpg",
+    "hucre": 10,
+    "durum": "kesin",
+    "nesne": "yüzük"
+   }
+  },
+  "ranger": {
+   "hunter": {
+    "sayfa": "yadigar-ranger-1-avci-avare-izci.jpg",
+    "satir": 1,
+    "durum": "kesin",
+    "nesne": "kapan"
+   },
+   "avare": {
+    "sayfa": "yadigar-ranger-1-avci-avare-izci.jpg",
+    "satir": 2,
+    "durum": "kesin",
+    "nesne": "pusula"
+   },
+   "izci": {
+    "sayfa": "yadigar-ranger-1-avci-avare-izci.jpg",
+    "satir": 3,
+    "durum": "kesin",
+    "nesne": "dürbün"
+   },
+   "ejder-muhafizi": {
+    "sayfa": "yadigar-ranger-3-ejder-pence-ari-dumanci.jpg",
+    "satir": 1,
+    "durum": "kesin",
+    "nesne": "pençe eldiven"
+   },
+   "kovanci": {
+    "sayfa": "yadigar-ranger-3-ejder-pence-ari-dumanci.jpg",
+    "satir": 2,
+    "durum": "kesin",
+    "nesne": "dumancı"
+   },
+   "seyyah": {
+    "sayfa": "yadigar-ranger-2.jpg",
+    "satir": 2,
+    "durum": "kesin",
+    "nesne": "çanta"
+   },
+   "imza_dalgic": {
+    "sayfa": "yadigar-ranger-2.jpg",
+    "satir": 3,
+    "durum": "kesin",
+    "nesne": "miğfer"
+   },
+   "coban": {
+    "sayfa": "yadigar-5b-coban-cuggul-suikastci-taktisyen-infazci.jpg",
+    "hucre": 1,
+    "durum": "kesin",
+    "nesne": "bastonlu çan"
+   },
+   "imza_ciftci": {
+    "sayfa": "yadigar-5b-coban-cuggul-suikastci-taktisyen-infazci.jpg",
+    "hucre": 2,
+    "durum": "kesin",
+    "nesne": "mantarlı asa"
+   },
+   "ibliskiran": {
+    "sayfa": "yadigar-4a-imparator-hizir-ranger-disli-ejder-boncuk.jpg",
+    "satir": 3,
+    "durum": "kesin",
+    "nesne": "dişli kolye"
+   }
+  },
+  "rogue": {
+   "thief": {
+    "sayfa": "yadigar-rogue-1-hirsiz-dedektif-illuzyonist-kamufle.jpg",
+    "satir": 1,
+    "durum": "kesin",
+    "nesne": "alet çantası"
+   },
+   "dedektif": {
+    "sayfa": "yadigar-rogue-1-hirsiz-dedektif-illuzyonist-kamufle.jpg",
+    "satir": 2,
+    "durum": "kesin",
+    "nesne": "büyüteç"
+   },
+   "illuzyonist": {
+    "sayfa": "yadigar-rogue-1-hirsiz-dedektif-illuzyonist-kamufle.jpg",
+    "satir": 3,
+    "durum": "kesin",
+    "nesne": "iskambil"
+   },
+   "kamufle": {
+    "sayfa": "yadigar-rogue-3-kamufle-boya.jpg",
+    "satir": 1,
+    "durum": "kesin",
+    "nesne": "boya"
+   },
+   "kasif": {
+    "sayfa": "yadigar-rogue-2-kasif-psisik-silahsor.jpg",
+    "satir": 1,
+    "durum": "kesin",
+    "nesne": "kancalı halat"
+   },
+   "psisik-hancerler-kirpi": {
+    "sayfa": "yadigar-rogue-2-kasif-psisik-silahsor.jpg",
+    "satir": 2,
+    "durum": "kesin",
+    "nesne": "kristal hançer"
+   },
+   "silahsor": {
+    "sayfa": "yadigar-rogue-2-kasif-psisik-silahsor.jpg",
+    "satir": 3,
+    "durum": "kesin",
+    "nesne": "eldiven"
+   },
+   "suikastci": {
+    "sayfa": "yadigar-5b-coban-cuggul-suikastci-taktisyen-infazci.jpg",
+    "hucre": 3,
+    "durum": "kesin",
+    "nesne": "bilek bıçağı"
+   },
+   "taktisyen": {
+    "sayfa": "yadigar-5b-coban-cuggul-suikastci-taktisyen-infazci.jpg",
+    "hucre": 4,
+    "durum": "kesin",
+    "nesne": "karga kafalı baston"
+   },
+   "imza_infazci": {
+    "sayfa": "yadigar-5b-coban-cuggul-suikastci-taktisyen-infazci.jpg",
+    "hucre": 5,
+    "durum": "kesin",
+    "nesne": "cellat maskesi"
+   }
+  },
+  "sorcerer": {
+   "alevbaz": {
+    "sayfa": "yadigar-4c-alevbaz-paratoner-dunganga-ceren.jpg",
+    "satir": 1,
+    "durum": "kesin",
+    "nesne": "alev kristali"
+   },
+   "paratoner": {
+    "sayfa": "yadigar-4c-alevbaz-paratoner-dunganga-ceren.jpg",
+    "satir": 2,
+    "durum": "kesin",
+    "nesne": "buz kristali"
+   },
+   "draconic-sorcery": {
+    "sayfa": "yadigar-sorcerer-astrolog-ejder-ilahi-otonom-titan.jpg",
+    "satir": 1,
+    "durum": "kesin",
+    "nesne": "pullu kadeh"
+   },
+   "ilahi-kan": {
+    "sayfa": "yadigar-sorcerer-astrolog-ejder-ilahi-otonom-titan.jpg",
+    "satir": 2,
+    "durum": "kesin",
+    "nesne": "güneşli yüzük"
+   },
+   "otonom-evren": {
+    "sayfa": "yadigar-sorcerer-astrolog-ejder-ilahi-otonom-titan.jpg",
+    "satir": 3,
+    "durum": "kesin",
+    "nesne": "çark küre"
+   },
+   "titan-kani": {
+    "sayfa": "yadigar-sorcerer-astrolog-ejder-ilahi-otonom-titan.jpg",
+    "satir": 4,
+    "durum": "kesin",
+    "nesne": "çekiç"
+   },
+   "lanetli": {
+    "sayfa": "yadigar-lanet-halhal-lanetli-hortlak-gulyabani.jpg",
+    "hucre": 1,
+    "durum": "kesin",
+    "nesne": "demir halka"
+   },
+   "imza_dunganga": {
+    "sayfa": "yadigar-dunganga-halhal-ceren-halhal-sepet.jpg",
+    "hucre": 1,
+    "durum": "kesin",
+    "nesne": "siyah örgü halhal"
+   },
+   "ceren-urperten": {
+    "sayfa": "yadigar-dunganga-halhal-ceren-halhal-sepet.jpg",
+    "hucre": 2,
+    "durum": "kesin",
+    "nesne": "beyaz çatlak halhal"
+   }
+  },
+  "warlock": {
+   "fiend-patron": {
+    "sayfa": "yadigar-warlock-sozlesme-cin-melek-muhterem-ruhsar.jpg",
+    "satir": 1,
+    "durum": "kesin",
+    "nesne": "sözleşme"
+   },
+   "cin": {
+    "sayfa": "yadigar-warlock-sozlesme-cin-melek-muhterem-ruhsar.jpg",
+    "satir": 2,
+    "durum": "kesin",
+    "nesne": ""
+   },
+   "melek": {
+    "sayfa": "yadigar-warlock-sozlesme-cin-melek-muhterem-ruhsar.jpg",
+    "satir": 3,
+    "durum": "kesin",
+    "nesne": ""
+   },
+   "muhterem": {
+    "sayfa": "yadigar-warlock-sozlesme-cin-melek-muhterem-ruhsar.jpg",
+    "satir": 4,
+    "durum": "kesin",
+    "nesne": ""
+   },
+   "ruhsar": {
+    "sayfa": "yadigar-warlock-sozlesme-cin-melek-muhterem-ruhsar.jpg",
+    "satir": 5,
+    "durum": "kesin",
+    "nesne": ""
+   },
+   "hortlak": {
+    "sayfa": "yadigar-lanet-halhal-lanetli-hortlak-gulyabani.jpg",
+    "hucre": 2,
+    "durum": "kesin",
+    "nesne": "taş-kil halka"
+   },
+   "gulyabani": {
+    "sayfa": "yadigar-lanet-halhal-lanetli-hortlak-gulyabani.jpg",
+    "hucre": 3,
+    "durum": "kesin",
+    "nesne": "kıllı halka"
+   },
+   "kargisci": {
+    "sayfa": "yadigar-lanet-lanetli-hortlak-gulyabani-kargisci.jpg",
+    "satir": 4,
+    "durum": "kesin",
+    "nesne": ""
+   },
+   "imza_astrolog": {
+    "sayfa": "yadigar-sorcerer-astrolog-ejder-ilahi-otonom-titan.jpg",
+    "satir": 5,
+    "durum": "kesin",
+    "nesne": "kristal küre"
+   },
+   "paradoks": {
+    "sayfa": "yadigar-paradoks-saat-3-secenek.jpg",
+    "hucre": 2,
+    "nesne": "pirinç kapaklı cep saati",
+    "durum": "kesin"
+   },
+   "kraken": {
+    "sayfa": "yadigar-wizard-B-serap-sinak-simya-tezahur-uzay-zamanalti-harita-kraken-gemi.jpg",
+    "hucre": 8,
+    "durum": "kesin",
+    "nesne": "gemi"
+   }
+  },
+  "wizard": {
+   "evoker": {
+    "sayfa": "yadigar-wizard-A-azap-aldatma-anka-diriltme-harp-hattat-kehanet-keskin.jpg",
+    "hucre": 1,
+    "durum": "kesin",
+    "nesne": "parşömen"
+   },
+   "aldatma-ogretisi": {
+    "sayfa": "yadigar-wizard-A-azap-aldatma-anka-diriltme-harp-hattat-kehanet-keskin.jpg",
+    "hucre": 2,
+    "durum": "kesin",
+    "nesne": "parşömen"
+   },
+   "anka-ogretisi": {
+    "sayfa": "yadigar-wizard-A-azap-aldatma-anka-diriltme-harp-hattat-kehanet-keskin.jpg",
+    "hucre": 3,
+    "durum": "kesin",
+    "nesne": "parşömen"
+   },
+   "diriltme-ogretisi": {
+    "sayfa": "yadigar-wizard-A-azap-aldatma-anka-diriltme-harp-hattat-kehanet-keskin.jpg",
+    "hucre": 4,
+    "durum": "kesin",
+    "nesne": "parşömen"
+   },
+   "harp-ogretisi": {
+    "sayfa": "yadigar-wizard-A-azap-aldatma-anka-diriltme-harp-hattat-kehanet-keskin.jpg",
+    "hucre": 5,
+    "durum": "kesin",
+    "nesne": "parşömen"
+   },
+   "hattat-ogretisi": {
+    "sayfa": "yadigar-wizard-A-azap-aldatma-anka-diriltme-harp-hattat-kehanet-keskin.jpg",
+    "hucre": 6,
+    "durum": "kesin",
+    "nesne": "parşömen"
+   },
+   "kehanet-ogretisi": {
+    "sayfa": "yadigar-wizard-A-azap-aldatma-anka-diriltme-harp-hattat-kehanet-keskin.jpg",
+    "hucre": 7,
+    "durum": "kesin",
+    "nesne": "parşömen"
+   },
+   "kilic-sarkisi-ogretisi": {
+    "sayfa": "yadigar-wizard-A-azap-aldatma-anka-diriltme-harp-hattat-kehanet-keskin.jpg",
+    "hucre": 8,
+    "durum": "kesin",
+    "nesne": "parşömen"
+   },
+   "serap-ogretisi": {
+    "sayfa": "yadigar-wizard-B-serap-sinak-simya-tezahur-uzay-zamanalti-harita-kraken-gemi.jpg",
+    "hucre": 1,
+    "durum": "kesin",
+    "nesne": "parşömen"
+   },
+   "siginak-ogretisi": {
+    "sayfa": "yadigar-wizard-B-serap-sinak-simya-tezahur-uzay-zamanalti-harita-kraken-gemi.jpg",
+    "hucre": 2,
+    "durum": "kesin",
+    "nesne": "parşömen"
+   },
+   "simya-ogretisi": {
+    "sayfa": "yadigar-wizard-B-serap-sinak-simya-tezahur-uzay-zamanalti-harita-kraken-gemi.jpg",
+    "hucre": 3,
+    "durum": "kesin",
+    "nesne": "parşömen"
+   },
+   "tezahur-ogretisi": {
+    "sayfa": "yadigar-wizard-B-serap-sinak-simya-tezahur-uzay-zamanalti-harita-kraken-gemi.jpg",
+    "hucre": 4,
+    "durum": "kesin",
+    "nesne": "parşömen"
+   },
+   "uzay-bukme-ogretisi": {
+    "sayfa": "yadigar-wizard-B-serap-sinak-simya-tezahur-uzay-zamanalti-harita-kraken-gemi.jpg",
+    "hucre": 5,
+    "durum": "kesin",
+    "nesne": "parşömen"
+   },
+   "zamanalti-ogretisi": {
+    "sayfa": "yadigar-wizard-B-serap-sinak-simya-tezahur-uzay-zamanalti-harita-kraken-gemi.jpg",
+    "hucre": 6,
+    "durum": "kesin",
+    "nesne": "parşömen"
+   },
+   "imza_harita": {
+    "sayfa": "yadigar-wizard-B-serap-sinak-simya-tezahur-uzay-zamanalti-harita-kraken-gemi.jpg",
+    "hucre": 7,
+    "durum": "kesin",
+    "nesne": "harita parşömeni"
+   }
+  }
+ },
+ "ek": {
+  "not": "Yadigârın yanındaki ikinci eşya(lar). baslik: kontrol sayfasındaki sütun adı.",
+  "baslik": {
+   "paladin": "2. eşya",
+   "warlock": "Asa / wand",
+   "wizard": "Asa (7. evre)",
+   "sorcerer": "2. eşya"
+  },
+  "esleme": {
+   "paladin": {
+    "imza_hizir": [
+     {
+      "sayfa": "yadigar-4a-imparator-hizir-ranger-disli-ejder-boncuk.jpg",
+      "satir": 2,
+      "durum": "kesin",
+      "nesne": "beyaz asa"
+     }
+    ],
+    "muhafiz-yemini": [
+     {
+      "sayfa": "yadigar-paladin-1-muhafiz-horn-baglilik-antik-biat-fetih.jpg",
+      "satir": 1,
+      "durum": "kesin",
+      "nesne": "boynuz"
+     }
+    ],
+    "fetih-yemini": [
+     {
+      "sayfa": "yadigar-paladin-1-muhafiz-horn-baglilik-antik-biat-fetih.jpg",
+      "satir": 5,
+      "durum": "kesin",
+      "nesne": "sancak"
+     }
+    ]
+   },
+   "warlock": {
+    "paradoks": [
+     {
+      "sayfa": "wand-paradoks-sonic-3-adet.jpg",
+      "hucre": 3,
+      "durum": "kesin",
+      "nesne": "asa"
+     },
+     {
+      "sayfa": "wand-paradoks-sonic-3-adet.jpg",
+      "hucre": 2,
+      "durum": "kesin",
+      "nesne": "wand"
+     }
+    ]
+   },
+   "wizard": {
+    "evoker": [
+     {
+      "sayfa": "wizard-asa-A-ilk-azap-aldatma-diriltme-harp-hattat-kehanet-keskin.png",
+      "hucre": 1,
+      "durum": "kesin",
+      "nesne": "asa"
+     }
+    ],
+    "kehanet-ogretisi": [
+     {
+      "sayfa": "wizard-asa-A-ilk-azap-aldatma-diriltme-harp-hattat-kehanet-keskin.png",
+      "hucre": 6,
+      "durum": "kesin",
+      "nesne": "asa"
+     }
+    ],
+    "kilic-sarkisi-ogretisi": [
+     {
+      "sayfa": "wizard-asa-A-ilk-azap-aldatma-diriltme-harp-hattat-kehanet-keskin.png",
+      "hucre": 7,
+      "durum": "kesin",
+      "nesne": "asa"
+     },
+     {
+      "sayfa": "yadigar-wizard-2-hattat-kehanet-kilic-serap.jpg",
+      "satir": 3,
+      "durum": "kesin",
+      "nesne": "kılıç (2. eşya)"
+     }
+    ],
+    "hattat-ogretisi": [
+     {
+      "sayfa": "wizard-asa-A-duzeltme-hattat-aldatma-diriltme-harp.jpg",
+      "hucre": 1,
+      "durum": "kesin",
+      "nesne": "asa"
+     }
+    ],
+    "aldatma-ogretisi": [
+     {
+      "sayfa": "wizard-asa-A-duzeltme-hattat-aldatma-diriltme-harp.jpg",
+      "hucre": 2,
+      "durum": "kesin",
+      "nesne": "asa"
+     }
+    ],
+    "diriltme-ogretisi": [
+     {
+      "sayfa": "wizard-asa-A-duzeltme-hattat-aldatma-diriltme-harp.jpg",
+      "hucre": 3,
+      "durum": "kesin",
+      "nesne": "asa"
+     }
+    ],
+    "harp-ogretisi": [
+     {
+      "sayfa": "wizard-asa-A-duzeltme-hattat-aldatma-diriltme-harp.jpg",
+      "hucre": 4,
+      "durum": "kesin",
+      "nesne": "asa"
+     }
+    ],
+    "serap-ogretisi": [
+     {
+      "sayfa": "wizard-asa-B-ilk-serap-sinak-simya-tezahur-uzay-zamanalti-harita.png",
+      "hucre": 1,
+      "durum": "kesin",
+      "nesne": "asa"
+     }
+    ],
+    "tezahur-ogretisi": [
+     {
+      "sayfa": "wizard-asa-B-ilk-serap-sinak-simya-tezahur-uzay-zamanalti-harita.png",
+      "hucre": 4,
+      "durum": "kesin",
+      "nesne": "asa"
+     }
+    ],
+    "uzay-bukme-ogretisi": [
+     {
+      "sayfa": "wizard-asa-B-ilk-serap-sinak-simya-tezahur-uzay-zamanalti-harita.png",
+      "hucre": 5,
+      "durum": "kesin",
+      "nesne": "asa"
+     }
+    ],
+    "imza_harita": [
+     {
+      "sayfa": "wizard-asa-B-ilk-serap-sinak-simya-tezahur-uzay-zamanalti-harita.png",
+      "hucre": 7,
+      "durum": "kesin",
+      "nesne": "asa"
+     }
+    ],
+    "siginak-ogretisi": [
+     {
+      "sayfa": "wizard-asa-C-sinak-simya-zamanalti.jpg",
+      "hucre": 1,
+      "durum": "kesin",
+      "nesne": "asa"
+     }
+    ],
+    "simya-ogretisi": [
+     {
+      "sayfa": "wizard-asa-C-sinak-simya-zamanalti.jpg",
+      "hucre": 2,
+      "durum": "kesin",
+      "nesne": "asa"
+     }
+    ],
+    "zamanalti-ogretisi": [
+     {
+      "sayfa": "wizard-asa-C-sinak-simya-zamanalti.jpg",
+      "hucre": 3,
+      "durum": "kesin",
+      "nesne": "asa"
+     }
+    ],
+    "anka-ogretisi": [
+     {
+      "sayfa": "yadigar-wizard-anka-tuylu-asa.jpg",
+      "hucre": 1,
+      "durum": "kesin",
+      "nesne": "tüylü asa"
+     }
+    ]
+   },
+   "sorcerer": {
+    "imza_dunganga": [
+     {
+      "sayfa": "yadigar-dunganga-halhal-ceren-halhal-sepet.jpg",
+      "hucre": 3,
+      "durum": "kesin",
+      "nesne": "hasır sepet"
+     }
+    ]
+   }
+  }
+ },
+ "adaylar": {
+  "not": "Kural (kullanıcı, 2026-12-18): bir alt sınıfın yadigârı, onu kapsayan aday hücreler arasından dosya tarihi EN YENİ sayfadan otomatik seçilir; `esleme` (elle yazılan liste) varsa ve otomatik seçimle çakışırsa elle olan kazanır. Aday = `esleme` hücresi + buradaki hücreler (eski çizimler, seçenekler). Birden fazla adayı olan satır kontrol sayfasında turuncu (yanlış olabilir). Barbarian-1 s1/s3 notu 'Kaos/Varis yerine geçti' hangisinin olduğunu söylemiyor: ikisine de aday.",
+  "esleme": {
+   "barbarian": {
+    "kaos-yolu": [
+     {
+      "sayfa": "yadigar-barbarian-jeton-kaos-varis.jpg",
+      "satir": 1
+     },
+     {
+      "sayfa": "yadigar-barbarian-1.jpg",
+      "satir": 1
+     },
+     {
+      "sayfa": "yadigar-barbarian-1.jpg",
+      "satir": 3
+     }
+    ],
+    "varis-yolu": [
+     {
+      "sayfa": "yadigar-barbarian-1.jpg",
+      "satir": 1
+     },
+     {
+      "sayfa": "yadigar-barbarian-1.jpg",
+      "satir": 3
+     }
+    ],
+    "heybet-yolu": [
+     {
+      "sayfa": "yadigar-barbarian-2.jpg",
+      "satir": 3
+     }
+    ]
+   },
+   "bard": {
+    "harp-koleji": [
+     {
+      "sayfa": "yadigar-bard-esya-A-mehter-akrobat-lore-agit.jpg",
+      "satir": 1
+     }
+    ],
+    "akrobat-koleji": [
+     {
+      "sayfa": "yadigar-bard-esya-A-mehter-akrobat-lore-agit.jpg",
+      "satir": 2
+     }
+    ],
+    "arzu-koleji": [
+     {
+      "sayfa": "yadigar-bard-esya-B-arzu-sair-hatip.jpg",
+      "satir": 1
+     }
+    ],
+    "hatip-koleji": [
+     {
+      "sayfa": "yadigar-bard-esya-B-arzu-sair-hatip.jpg",
+      "satir": 3
+     }
+    ]
+   },
+   "cleric": {},
+   "druid": {
+    "uyku-cemberi": [
+     {
+      "sayfa": "yadigar-druid-2-uyku-feza.jpg",
+      "satir": 1
+     }
+    ]
+   },
+   "fighter": {
+    "hissi-kablel": [
+     {
+      "sayfa": "yadigar-fighter-1.jpg",
+      "satir": 3
+     }
+    ],
+    "cift-dikis": [
+     {
+      "sayfa": "yadigar-fighter-2.jpg",
+      "satir": 1
+     }
+    ],
+    "champion": [
+     {
+      "sayfa": "yadigar-fighter-2.jpg",
+      "satir": 5
+     }
+    ],
+    "imza_imparator": [
+     {
+      "sayfa": "yadigar-4a-imparator-hizir-ranger-disli-ejder-boncuk.jpg",
+      "satir": 1
+     }
+    ]
+   },
+   "monk": {
+    "ejderha-disiplini": [
+     {
+      "sayfa": "yadigar-4a-imparator-hizir-ranger-disli-ejder-boncuk.jpg",
+      "satir": 4
+     }
+    ]
+   },
+   "paladin": {
+    "oath-of-devotion": [
+     {
+      "sayfa": "yadigar-paladin-1-muhafiz-horn-baglilik-antik-biat-fetih.jpg",
+      "satir": 2
+     }
+    ],
+    "antik-yemin": [
+     {
+      "sayfa": "yadigar-paladin-1-muhafiz-horn-baglilik-antik-biat-fetih.jpg",
+      "satir": 3
+     }
+    ],
+    "biat-yemini": [
+     {
+      "sayfa": "yadigar-paladin-1-muhafiz-horn-baglilik-antik-biat-fetih.jpg",
+      "satir": 4
+     }
+    ],
+    "imza_hizir": [
+     {
+      "sayfa": "yadigar-4a-imparator-hizir-ranger-disli-ejder-boncuk.jpg",
+      "satir": 2
+     }
+    ]
+   },
+   "ranger": {
+    "kovanci": [
+     {
+      "sayfa": "yadigar-ranger-2.jpg",
+      "satir": 1
+     }
+    ],
+    "ejder-muhafizi": [
+     {
+      "sayfa": "yadigar-ranger-2.jpg",
+      "satir": 4
+     }
+    ]
+   },
+   "rogue": {
+    "kamufle": [
+     {
+      "sayfa": "yadigar-rogue-1-hirsiz-dedektif-illuzyonist-kamufle.jpg",
+      "satir": 4
+     }
+    ]
+   },
+   "warlock": {
+    "paradoks": [
+     {
+      "sayfa": "yadigar-wizard-3-siginak-tezahur-zamanalti-harita-paradoks.jpg",
+      "satir": 5
+     },
+     {
+      "sayfa": "yadigar-paradoks-saat-3-secenek.jpg",
+      "hucre": 1
+     },
+     {
+      "sayfa": "yadigar-paradoks-saat-3-secenek.jpg",
+      "hucre": 3
+     }
+    ],
+    "hortlak": [
+     {
+      "sayfa": "yadigar-lanet-lanetli-hortlak-gulyabani-kargisci.jpg",
+      "satir": 2
+     }
+    ],
+    "gulyabani": [
+     {
+      "sayfa": "yadigar-lanet-lanetli-hortlak-gulyabani-kargisci.jpg",
+      "satir": 3
+     }
+    ]
+   },
+   "wizard": {
+    "hattat-ogretisi": [
+     {
+      "sayfa": "yadigar-wizard-2-hattat-kehanet-kilic-serap.jpg",
+      "satir": 1
+     }
+    ],
+    "kehanet-ogretisi": [
+     {
+      "sayfa": "yadigar-wizard-2-hattat-kehanet-kilic-serap.jpg",
+      "satir": 2
+     }
+    ],
+    "serap-ogretisi": [
+     {
+      "sayfa": "yadigar-wizard-2-hattat-kehanet-kilic-serap.jpg",
+      "satir": 4
+     }
+    ],
+    "siginak-ogretisi": [
+     {
+      "sayfa": "yadigar-wizard-3-siginak-tezahur-zamanalti-harita-paradoks.jpg",
+      "satir": 1
+     }
+    ],
+    "tezahur-ogretisi": [
+     {
+      "sayfa": "yadigar-wizard-3-siginak-tezahur-zamanalti-harita-paradoks.jpg",
+      "satir": 2
+     }
+    ],
+    "zamanalti-ogretisi": [
+     {
+      "sayfa": "yadigar-wizard-3-siginak-tezahur-zamanalti-harita-paradoks.jpg",
+      "satir": 3
+     }
+    ],
+    "imza_harita": [
+     {
+      "sayfa": "yadigar-wizard-3-siginak-tezahur-zamanalti-harita-paradoks.jpg",
+      "satir": 4
+     }
+    ]
+   },
+   "sorcerer": {
+    "imza_dunganga": [
+     {
+      "sayfa": "yadigar-4c-alevbaz-paratoner-dunganga-ceren.jpg",
+      "satir": 3
+     }
+    ],
+    "ceren-urperten": [
+     {
+      "sayfa": "yadigar-4c-alevbaz-paratoner-dunganga-ceren.jpg",
+      "satir": 4
+     }
+    ],
+    "lanetli": [
+     {
+      "sayfa": "yadigar-lanet-lanetli-hortlak-gulyabani-kargisci.jpg",
+      "satir": 1
+     }
+    ]
+   }
+  }
+ },
+ "yeniden_cizilecek": {
+  "not": "Yadigârı yeniden çizilecek alt sınıflar (kullanıcı, 2026-12-18): hücre \"yok · yenisi yapılacak\"; eski çizim `atilan` (yedeğe de girmez).",
+  "altSiniflar": {},
+  "atilan": []
+ }
+}

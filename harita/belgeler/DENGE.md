@@ -2,6 +2,99 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: GOVDE-YZ-157 (2026-12-18, kural sürümü 157) — çok altıgen gövdede YZ bitişikliği düzeltmesi, ayar yapılmadı
+
+Neden (DECISIONS.md GOVDE-YZ-157): yapay zekânın aday yer süzgeçleri düşmana bitişikliği çapa altıgeninden ölçüyordu. Çok altıgen açıkken
+(v2 haritalar, 3 ft) çapa hiçbir düşmana bitişik olamadığı için Multiattack'ı yerine geçen büyüye inmiş ejderha (DENGE-SIFIR yaklaşması)
+hiç yaklaşmıyor, her tur tek büyü (Acid Arrow / Guiding Bolt) atıyordu. 157'de gövdeden (`gap`). Ölçüm: aynı kod, `--kural-surumu 156|157`,
+100 tohum, `k18-fighter,k18-wizard`, hazırlıklı kol, Normal, iki partinin ortalaması (Fighter / Wizard aralığı).
+Hedefler (kullanıcı, 2026-12-18): renkli SRD Kadim %30–50; renkli SRD Yetişkin %50–65 **varsayım** (kesin hedef yok); diğer bosslar %45–65.
+
+| Satır | Gövde | 156 | 157 | Hedef | Not |
+|---|---|---|---|---|---|
+| Kara Kadim (Bataklık Kampı, 20. sv.) | açık | %97 (96/97) | **%52** (50/53) | %30–50 | hedefin 2 puan üstü |
+| Bronz Kadim (Ada, 20. sv.) | açık | %98 (97/98) | **%97** (96/97) | %30–50 | 157'de yakın dövüşe giriyor (tur başına 3 Rend); oran başka nedenle yüksek (nefes neredeyse yok) |
+| Kara Yetişkin (Bataklık Kampı, 13. sv.) | açık | %100 (99/100) | **%74** (73/74) | %50–65 varsayım | |
+| Bronz Yetişkin (Şehir Meydanı, 13. sv.) | kapalı (v1, 5 ft) | %73 (72/74) | %73 (72/74) | %50–65 varsayım | gövde kapalı: 157 = 156; zorla açınca yavrular yerleşmiyor |
+| Tarrasque ×1 (Kara Kadim senaryosu, 20. sv.) | açık | %2 (1/2) | %2 (1/2) | %45–65 | kontrol listesi, boss listesi değil; değişmedi |
+| Fire Giant ×4 (Kara Yetişkin senaryosu, 13. sv.) | açık | %100 | %100 | %45–65 | kontrol listesi; değişmedi |
+| Roc ×2 (Kara Yetişkin senaryosu, 13. sv.) | açık | %99 (98/99) | %99 (98/99) | %45–65 | kontrol listesi; değişmedi |
+
+Parti tarafı (3 ft haritada Medium da 3 altıgen): standart parti, 5. seviye, 100 tohum (`npm run sim:tek -- 100 <senaryo> --seviye 5 --kural-surumu N`).
+
+| Senaryo | Gövde | 156 | 157 |
+|---|---|---|---|
+| Çöl | açık (v2) | %93 | %94 |
+| Orman | açık (v2) | %93 | %93 |
+| Kale | kapalı (v1) | %34 | %34 |
+| Mağara | kapalı (v1) | %87 | %87 |
+
+Karar farkı (aynı durumda 156 ve 157 kararı farklı mı, oyun 157 ile; geçici sonda, commit edilmedi): Çöl parti 38/1701 (%2,2), düşman 0/1929;
+Orman 0/1576 ve 0/1419; Kale, Mağara 0 (v1); Kara Kadim boss (10 tohum) parti 15/469 (%3,2), düşman 29/373 (%7,8: Yetişkin'ler yerinde
+Acid Arrow yerine yürüyor).
+
+### Bug'lı ölçüm (GOVDE-YZ-157 öncesi, kural sürümü 152): Faz 1/2 boss satırları, saklandı
+
+Bu satırlar düzeltmeden önceki kodla ölçüldü; **gövde açık olanlar geçersiz** (157 ile yeniden ölçülecek, kilit bunlardan yazılmayacak).
+Gövde kapalı satırlar (v1 harita) hatadan etkilenmez. 100 tohum, iki parti ortalaması.
+
+| Satır | Zorluk | Sonuç | Fighter / Wizard | Harita | Gövde |
+|---|---|---|---|---|---|
+| Omegazar (Kadim) | Normal | %88 | 87/89 | orman-kemik-acikligi | açık |
+| Sigmazar (Kadim) | Normal | %0 | 0/0 | kasaba-demirci-tapinak | açık |
+| Omegazar (Kadim) | Kolay | %99 | 97/100 | orman-kemik-acikligi | açık |
+| Deltazar (Kadim) | Kolay | %78 | 77/79 | kasaba-lagim | kapalı |
+| Deltazar (Kadim) | Normal | %71 | 67/74 | col-sutun-harabesi | açık |
+| Alphazar (Kadim) | Normal | %100 | 100/100 | batak-adalar | açık |
+| Alphazar (Kadim) | Kolay | %100 | 100/100 | col-vaha | açık |
+| Sigmazar (Kadim) | Kolay | %7 | 6/8 | kasaba-demirci-tapinak | açık |
+| Kara ejderha (Kadim, SRD) | Normal | %97 | 96/97 | batak-kamp | açık |
+| Gammazar (Kadim) | Normal | %100 | 100/100 | dag-karakol | açık |
+| Kara ejderha (Kadim, SRD) | Kolay | %100 | 100/100 | batak-kamp | açık |
+| Mavi ejderha (Kadim, SRD) | Normal | %84 | 82/86 | col-ejder-mezari | açık |
+| Gammazar (Kadim) | Kolay | %100 | 100/100 | dag-karakol | açık |
+| Mavi ejderha (Kadim, SRD) | Kolay | %100 | 99/100 | col-ejder-mezari | açık |
+| Kızıl ejderha (Kadim, SRD) | Normal | %68 | 66/70 | lav-tapinagi | açık |
+| Yeşil ejderha (Kadim, SRD) | Kolay | %99 | 98/99 | orman-oduncu-kampi | açık |
+| Yeşil ejderha (Kadim, SRD) | Normal | %68 | 66/70 | orman-oduncu-kampi | açık |
+| Beyaz ejderha (Kadim, SRD) | Normal | %99 | 98/100 | buzul-acik | açık |
+| Kızıl ejderha (Kadim, SRD) | Kolay | %91 | 90/91 | lav-tapinagi | açık |
+| Beyaz ejderha (Kadim, SRD) | Kolay | %100 | 100/100 | buzul-acik | açık |
+| Pirinç ejderha (Kadim, SRD) | Kolay | %99 | 98/100 | col-ejder-mezari | açık |
+| Pirinç ejderha (Kadim, SRD) | Normal | %94 | 94/94 | col-ejder-mezari | açık |
+| Bronz ejderha (Kadim, SRD) | Normal | %98 | 97/98 | ada | açık |
+| Bronz ejderha (Kadim, SRD) | Kolay | %100 | 100/100 | ada | açık |
+| Altın ejderha (Yavru, SRD) | Normal | %81 | 77/85 | dag-kayalik | açık |
+| Bakır ejderha (Kadim, SRD) | Normal | %72 | 68/76 | dag-nobetci | açık |
+| Altın ejderha (Yavru, SRD) | Kolay | %87 | 83/91 | dag-kayalik | açık |
+| Bakır ejderha (Kadim, SRD) | Kolay | %86 | 85/87 | dag-nobetci | açık |
+| Altın ejderha (Genç, SRD) | Normal | %94 | 94/94 | col-sutun-harabesi | açık |
+| Altın ejderha (Genç, SRD) | Kolay | %94 | 94/94 | col-sutun-harabesi | açık |
+| Altın ejderha (Yetişkin, SRD) | Normal | %69 | 63/75 | orman-heykel-golu | açık |
+| Altın ejderha (Kadim, SRD) | Normal | %92 | 89/94 | col-ejder-mezari | açık |
+| Altın ejderha (Yetişkin, SRD) | Kolay | %69 | 63/75 | orman-heykel-golu | açık |
+| Altın ejderha (Kadim, SRD) | Kolay | %97 | 96/98 | col-ejder-mezari | açık |
+| Gümüş ejderha (Kadim, SRD) | Kolay | %100 | 100/100 | buzul-acik | açık |
+| Mavi ejderha (Yetişkin, SRD) | Normal | %97 | 97/97 | col | açık |
+| Gümüş ejderha (Kadim, SRD) | Normal | %92 | 92/92 | buzul-acik | açık |
+| Mavi ejderha (Yetişkin, SRD) | Kolay | %100 | 100/100 | col | açık |
+| Gonca-i Bükrek (Vaha, yavrularla) | Kolay | %89 | – | col-vaha | açık |
+| Gonca-i Bükrek (Vaha, yavrularla) | Normal | %76 | – | col-vaha | açık |
+| Sigmatiny (Yavru) | Kolay | %90 | 89/91 | kasaba-demirci-tapinak | açık |
+| Sigmatiny (Yavru) | Normal | %83 | 78/88 | kasaba-demirci-tapinak | açık |
+| Sigmanite (Yetişkin) | Normal | %11 | 8/13 | kasaba-demirci-tapinak | açık |
+| Sigmanair (Genç) | Normal | %48 | 47/49 | kasaba-demirci-tapinak | açık |
+| Omegatiny (Yavru) | Normal | %54 | 50/57 | orman-kemik-acikligi | açık |
+| Omegatiny (Yavru) | Kolay | %71 | 68/73 | orman-kemik-acikligi | açık |
+| Sigmanair (Genç) | Kolay | %83 | 81/84 | kasaba-demirci-tapinak | açık |
+| Omeganair (Genç) | Normal | %76 | 75/76 | orman-kemik-acikligi | açık |
+| Omeganair (Genç) | Kolay | %84 | 82/86 | orman-kemik-acikligi | açık |
+| Omeganite (Yetişkin) | Kolay | %100 | 100/100 | hapishane-iskele | kapalı |
+| Deltatiny (Yavru) | Normal | %65 | 62/68 | col-sutun-harabesi | açık |
+| Sigmanite (Yetişkin) | Kolay | %34 | 31/36 | kasaba-demirci-tapinak | açık |
+| Deltatiny (Yavru) | Kolay | %79 | 77/80 | col-sutun-harabesi | açık |
+| Omeganite (Yetişkin) | Normal | %84 | 84/84 | orman-kemik-acikligi | açık |
+
 ## Not: EJDER-MEZARI (2026-12-16, kural sürümü 148 değişmedi) — Çöl'ün Gargantuan Kadim satırları Ejder Mezarı'nda, düzeltme yapılmadı
 
 Kullanıcı kararı: ayar yok, öneri yok. Satırlar `col`'dan (v2 25×12, Gargantuan Huge'a kırpılıyordu) `col-ejder-mezari`'ya (v2 35×19, 3 ft, çok altıgen açık) bağlandı.

@@ -27,6 +27,44 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   en büyüğü 3,3 MB, ücretsiz plan sınırlarının içinde). `IZINLI_KOKENLER` isteğe bağlı kaldı: yerel ve APK kökenlerini de
   kapsamazsa onlarda internet odası açılmaz, her `wrangler deploy`'da yeniden verilmeli.
 
+## ALT-SINIF-KONTROL: yadigâr eşlemesi depoda (2026-12-19; kural ve kayıt sürümü aynı, yalnız belge ve betik)
+
+- **Kullanıcı kararı:** yerelde duran üç dosya depoya alındı: `harita/belgeler/ALT-SINIF-KONTROL/yadigar-esleme.json` (alt sınıf → ham sayfa
+  ve hücre), `scripts/alt-sinif-kontrol.py` (kontrol sayfası üretici), `harita/belgeler/ALT-SINIF-ESYA-RAPOR.md` (2026-12-18 incelemesi,
+  YADIGAR-IKON'dan önceki durum). Kontrol sayfaları, görseller ve listeler yerel kalır (`.gitignore`; depo herkese açık).
+- **Seçim kuralı:** bir alt sınıfın birden fazla çizimi varsa dosya tarihi en yeni sayfa seçilir, eşlemede elle yazılan kazanır. Birden fazla
+  adayı olan 33 satırı kullanıcı tek tek onayladı, değişiklik yok.
+- **Denetim:** eşleme `data/yadigar-ikon-sayfalar.json` kesim listesiyle birebir aynı (142 hücre); oyundaki ikonlar değişmedi. Yeniden kesim
+  `node scripts/alt-sinif-yadigar.mjs --esleme harita/belgeler/ALT-SINIF-KONTROL/yadigar-esleme.json`.
+- **Yerel kalan girdiler:** betik ham sayfaları (`assets-ham/`) ve `yoldas-esleme.json`'ı da okur; ikisi depoda yok, bu yüzden betik yalnız
+  kullanıcının bilgisayarında çalışır.
+
+## GOVDE-YZ-157: yapay zekâ aday yer bitişikliğini gövdeden ölçer (2026-12-18; kural sürümü 157, kayıt sürümü aynı)
+
+- **Neden (teşhis):** v2 haritalarda (3 ft) çok altıgen varsayılan açık. Yapay zekânın aday yer süzgeçleri düşmana bitişikliği yaratığın
+  çapa altıgeninden ölçüyordu (`distance(sp.to, f.pos)`); Gargantuan/Huge gövdede çapa hiçbir düşmana bitişik olamaz. DENGE-SIFIR (138)
+  yaklaşması hiç aday bulamadı: Multiattack'ı yerine geçen büyüye inmiş ejderha (Kara: Acid Arrow, Bronz: Guiding Bolt) yerinden
+  kıpırdamadan her tur tek büyü attı. Kara Kadim Normal %97 (gövde kapalı %11), hareket eden tur %1, bitişik parti üyesi 0. 135–137'deki
+  %100 aynı davranışın DENGE-SIFIR öncesi hâli (yaklaşma dalı yoktu); 138–144'te harita v1, gövde tek altıgen, dal çalışıyordu (%40).
+- **Ne:** `ai.ts` `gapFromSpot`/`gapYz` (157+ `body.ts` `gap`, 156 ve altı çapa–çapa): DENGE-SIFIR yaklaşması, YZ-DUZELT tekil
+  kapanma, K59 Usta yer değiştirme, imza `yzYaklas` (bitişik değil / 30 ft içi), K68b tırmanıp uzaklaşma, İnfazcı hükümlü sırası,
+  çağrının sahibine dönmesi ve gideceği yer, çadır tutuşturma (`gapAt`). Zaten gövdeden ölçenler değişmedi (`bossFlightMove` 152'den
+  beri, çağrı koruması, Usta/`nearImzaMove` "temas var mı", uyuyan ejderha "yakın dövüşte mi"). 20/30 ft menzil eşikleri (`wallCommand`,
+  `partyTent` görüş, `rangedThreat`, `dalgicDive`) ve uyuyan ejderha Algı menzili (motorla aynı ölçü) değişmedi; ayrı iş.
+- **Sürüm:** tek sabit `src/battle/govdeYzSurum.ts` `GOVDE_YZ_VERSION` = 157 (kullanıcı 155 dedi; 155/156 PAKET-DUZELT'e gitmişti).
+  Tek altıgenli iki yaratıkta `gap` = `distance`: çok altıgen kapalıyken 157 = 156 (Kale, Mağara karar farkı 0). Yeni olay/kayıt alanı yok.
+- **Ölçüm (100 tohum, 156 → 157, ayrıntı DENGE.md GOVDE-YZ-157):** Kara Kadim %97 → %52 (hedef %30–50), Kara Yetişkin %100 → %74
+  (hedef %50–65 varsayım), Bronz Kadim %98 → %97 (157'de yakın dövüşe giriyor; oran başka nedenle yüksek), Bronz Yetişkin %73 = %73
+  (v1, gövde kapalı), Tarrasque %2, Fire Giant ×4 %100, Roc ×2 %99 (kontrol listeleri, değişmedi). Parti: Çöl %93 → %94, Orman %93,
+  Kale %34, Mağara %87 aynı; parti kararlarının %2,2'si (Çöl) değişti. Ayar yapılmadı.
+- **Bronz Yetişkin %40 hareket / Kara Yetişkin %1 (156, Kadim Bronz satırında eşlikçi):** Ada haritasında ilk tur geçerli hamlesi
+  olmadığı için (şimdiki komut boş) büyü atabileceği yere yürüyor, sonra K73a ile 10 ft yükseliyor; Kara'nın bataklık haritasında ilk
+  turdan Acid Arrow hedefi olduğu için hiç yürümüyor; ikisi de yakın dövüşe girmiyordu. "Saldırı/tur" Guiding Bolt ve Acid Arrow'u büyü
+  saldırı zarı attıkları için sayıyor.
+- **Faz 2:** kalan satırlar durduruldu; biten 54 satır DENGE.md'de "bug'lı ölçüm" olarak gövde etiketiyle saklandı. Kilit, birleşmeden
+  sonra gövde açık satırlar (Normal 92 / Kolay 90) 157 ile yeniden ölçülerek yazılacak.
+- **Testler:** `src/battle/govdeYz157.test.ts`. `src/sim/yz114Regresyon.test.ts` (Mora 112/113 imzası, 3 test) birlesik'te de kırmızı,
+  bu değişiklikten değil.
 ## ODA-7: internet odası (Cloudflare Workers + Durable Objects) (2026-12-18; kural sürümü 156, SAVE_VERSION 43, karakter kayıt sürümü 4, oda protokolü 2 aynı)
 
 - **Kullanıcı kararları:** barındırma Cloudflare Workers + Durable Objects (Fly.io yedek, uygulanmadı); plandaki güvenlik tasarımı aynen

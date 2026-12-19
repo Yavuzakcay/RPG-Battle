@@ -41,11 +41,10 @@ harita/belgeler/ALT-SINIF-GORSEL-TABLOSU.yerel.md
 # Görev LAV-ANIM-1: lav önizlemesi için ham v2 görsellerinden üretilen görsel/maske (npm run lav-maske -- --kaynak <klasör>; yerel).
 public/_onizleme-lav/
 
-# Alt sınıf kontrolü (yerel araç ve çıktıları; commit edilmez).
-harita/belgeler/ALT-SINIF-KONTROL/
-harita/belgeler/ALT-SINIF-ESYA-RAPOR.md
+# Alt sınıf kontrolü: yalnız yadigâr eşlemesi (ve scripts/alt-sinif-kontrol.py, ALT-SINIF-ESYA-RAPOR.md) depoda; kontrol sayfaları, görseller ve listeler yerel.
+harita/belgeler/ALT-SINIF-KONTROL/*
+!harita/belgeler/ALT-SINIF-KONTROL/yadigar-esleme.json
 icerik-fighter-alt-sinif.jpg
-scripts/alt-sinif-kontrol.py
 
 # Görev ODA-7: internet oda aktarıcısının yerel durumu ve sırlar (depo herkese açık; sırlar yalnız `wrangler secret`).
 oda-sunucu-cf/.wrangler/
