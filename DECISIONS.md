@@ -20,6 +20,30 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Doğrulama:** `c7fbd522` üstünde 9 dosyanın hepsi ve o arada eklenen test dosyaları yeşil; motor, kural sürümü ve canavar verisi
   değişmedi.
 
+## ODA-8c: Ortak zar günlüğü (2026-12-19; kural sürümü 157, SAVE_VERSION 43, karakter kayıt sürümü 4 aynı; ODA_PROTOKOL 2 → 3)
+
+- **Ne:** odada serbest masa zarı: hızlı d4…d100, ifade (`1d20+5`, `4d6kh3`, `2d20kl1`, `1d20+3 adv`/`dis`), isteğe bağlı etiket
+  (≤ 60), herkese açık ya da "Yalnız Game Master". Lobide "🎲 Zar günlüğü" katı, savaş ekranında ✉'nin yanında 🎲 (kapalıyken gelen
+  zar sayısı); yeni zar var olan 2D/3D zar tepsisinde oynar (zar animasyonu ayarına uyar; yalnız görünüm).
+- **Zarı host atar** (`OdaHost.zarAt`, oyuncudan `zar_at`; `zarRng` uygulamada `guvenliRng` = `crypto.getRandomValues`). Oyuncu
+  sonucu değiştiremez; kayıt herkese aynı gider. Game Master'ın zarı da aynı yoldan (kimlik host'un `hostId`'si).
+- **Görünürlük host'ta süzülür (§11.0):** `herkes` herkese; `gm` yalnız atana ve Game Master'a (GM'in kendi gizli zarı hiç
+  gönderilmez). Katılan/dönen üyeye görebildiği geçmiş `zar_gecmisi`. Hata `zar_red` (`gecersiz`, `cok_zar`, `yuz`, `etiket`, `hiz`).
+- **Sınırlar:** en çok 20 zar (avantajda 2 sayılır), d2–d100, ek ±1000, ifade ≤ 40 karakter; avantaj/dezavantaj yalnız tek zarda
+  (`1d20+3 adv` = `2d20kh1+3`). Hız: üye başına saniyede 5 (§11.0 kovası). Çift gönderim (aynı `istekId`) bir kez atılır.
+- **Saklama:** host bellekte son 100, Game Master'ın canlı kaydına (`rpg-battle-oda-canli` `zarlar`) son 50: sayfa yenilenip oda
+  diriltilince günlük sürer (`oncekiZarlar`). İstemci son 100. Kayıtta isteğe bağlı `atilan` (sayılmayan zarlar; plana ek, gösterim).
+- **Savaşa girmez:** masa zarı hiçbir savaş komutuna, olaya, `replay`'e ve savaş kaydına girmez; savaşın `dice_rolled`'ı ayrı kalır.
+  Determinizm testine gerçek host + oyuncu (bellek hub'ı) eklendi: her komutta savaş yayını, oyuncunun açık ve GM'in gizli zarı;
+  olaylar, durum, `replay` açık/kapalı eşit, oyuncunun durumu host'unkiyle aynı, masa zarı savaş günlüğünde yok (tohum 7, 21).
+- **Protokol 3:** yeni mesaj türleri (`zar_at`, `zar_kaydi`, `zar_gecmisi`, `zar_red`). Aktarıcı mesaj türüne bakmaz (değişmedi);
+  `birlesik`'e merge'te YAYIN-OTO `ODA_PROTOKOL` değiştiği için önce aktarıcıyı yeniden yayınlar (kod aynı), sonra uygulamayı.
+  Eski (protokol 2) istemci katılımda "sürüm" reddi alır ve "Sayfayı yenile" görür (Karar 3).
+- **Ana parça:** 458,05 kB / 500 kB (+0,17 kB: `odaCanli` aboneliği); arayüz tembel `ZarGunlugu` ≈8,7 kB.
+- **Doğrulama:** typecheck; `src/room` (yeni `src/room/masa/zar.test.ts`), `src/i18n`, `src/screens/masa`, `od1-oda`,
+  `modulBaslatma`/`kancaYaprak` (142 test); build; `node scripts/oda8c-e2e.mjs --ekran` geçti (görüntü `docs/oda-8/zar-gunlugu.png`).
+  check:harita ve check:ses çalıştırılmadı (dokunulmadı); tam `npm test` çalıştırılmadı; bilinen kırmızılar (setup-ui, yz114)
+  dokunulmadı.
 ## TEST-PILOT-BUMERANG: pilot testinde bumerang ilkeli (2026-12-19; kural sürümü 157, SAVE_VERSION 43 aynı)
 
 - **Belirti:** `src/battle/paket/pilot.test.ts` "her ilkel en az bir kez kullanılmış" kırmızı: `ILKEL_ADLARI`'ndaki `bumerang` hiçbir kurgusal
