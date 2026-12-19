@@ -41,8 +41,11 @@ function eslemeden(m, es) {
   }
   if (hata.length) throw new Error(hata.join('\n'));
   const yeni = [...og].sort(([a], [b]) => (a < b ? -1 : 1)).map(([dosya, h]) => {
-    const [kolon, satir] = m.duzen[dosya];
-    return { dosya: KLASOR + dosya, kolon, satir, ogeler: Array.from({ length: Math.max(...h.keys()) }, (_, i) => (h.has(i + 1) ? { id: h.get(i + 1) } : null)) };
+    // `duzen` [kolon, satır, "bilesen", boş ızgara yerleri]: ızgaraya oturmayan sayfa (satır başına hücre sayısı farklı) nesne kutusuyla
+    // kesilir; boş yer sayfada nesne taşımaz, öğe listesine girmez. Hücre numarası eşlemede yine kolon × satır ızgarasından.
+    const [kolon, satir, yerlesim, bos = []] = m.duzen[dosya];
+    const no = Array.from({ length: yerlesim ? kolon * satir : Math.max(...h.keys()) }, (_, i) => i + 1).filter((i) => !bos.includes(i));
+    return { dosya: KLASOR + dosya, kolon, satir, ...(yerlesim ? { yerlesim } : {}), ogeler: no.map((i) => (h.has(i) ? { id: h.get(i) } : null)) };
   });
   return { ...m, sayfalar: [...yeni, ...m.sayfalar.filter((s) => !s.dosya.startsWith(KLASOR))] };
 }

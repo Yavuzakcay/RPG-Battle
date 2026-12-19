@@ -679,9 +679,10 @@ export async function sayfaIsle(dosyaYolu, sayfa, hepsiniTut, tamDespill = new S
   }
   const zemin = zeminRengi(data, W, H);
   const out = [];
-  // Görev IKON-KUCUK-TUR: serbest dizili sayfada hücre yerine nesne kutusu (bağlı bileşen; pay kutuya dahil, ek taşma payı yok).
+  // Görev IKON-KUCUK-TUR: serbest dizili sayfada hücre yerine nesne kutusu (bağlı bileşen; pay kutuya dahil, ek taşma payı yok);
+  // `null` öğe de sayfadaki bir nesnedir (kesilmez, sırası korunur; ASA-YENIDEN-RENK).
   const serbest = sayfa.yerlesim === 'bilesen';
-  const rects = serbest ? bilesenKutulari(data, W, H, sayfa.ogeler.filter((o) => o?.id).length, { zeminMi: zeminKipi(zemin) === 'macenta' ? isMagenta : yesilZemin }) : hucreler(W, H, sayfa);
+  const rects = serbest ? bilesenKutulari(data, W, H, sayfa.ogeler.length, { zeminMi: zeminKipi(zemin) === 'macenta' ? isMagenta : yesilZemin }) : hucreler(W, H, sayfa);
   for (let k = 0; k < rects.length && k < sayfa.ogeler.length; k++) {
     const o = sayfa.ogeler[k];
     if (!o?.id) { out.push({ hucre: k + 1, id: null }); continue; }

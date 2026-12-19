@@ -23,6 +23,8 @@
    "wizard-asa-B-ilk-serap-sinak-simya-tezahur-uzay-zamanalti-harita.png": "tekil",
    "wizard-asa-C-sinak-simya-zamanalti.jpg": "tekil",
    "wizard-asa-harita-pusula.jpg": "tekil",
+   "wizard-asalar-yeniden-renk.jpg": "tekil",
+   "uzay-bukme-asa-birlesik.jpg": "tekil",
    "yadigar-paradoks-saat-3-secenek.jpg": "tekil",
    "yadigar-dunganga-halhal-ceren-halhal-sepet.jpg": "tekil",
    "yadigar-lanet-halhal-lanetli-hortlak-gulyabani.jpg": "tekil",
@@ -247,6 +249,36 @@
     "sayfa": "wizard-asa-B-ilk-serap-sinak-simya-tezahur-uzay-zamanalti-harita.png",
     "hucre": 7,
     "not": "eski Harita asası (tomar + pusula, çekiç görünümlü), yerine wizard-asa-harita-pusula"
+   },
+   {
+    "sayfa": "wizard-asa-B-ilk-serap-sinak-simya-tezahur-uzay-zamanalti-harita.png",
+    "hucre": 1,
+    "not": "eski Serap asası, yerine wizard-asalar-yeniden-renk"
+   },
+   {
+    "sayfa": "wizard-asa-C-sinak-simya-zamanalti.jpg",
+    "hucre": 1,
+    "not": "eski Sığınak asası, yerine wizard-asalar-yeniden-renk"
+   },
+   {
+    "sayfa": "wizard-asa-B-ilk-serap-sinak-simya-tezahur-uzay-zamanalti-harita.png",
+    "hucre": 5,
+    "not": "eski Uzay Bükme asası, yerine uzay-bukme-asa-birlesik"
+   },
+   {
+    "sayfa": "wizard-asa-A-duzeltme-hattat-aldatma-diriltme-harp.jpg",
+    "hucre": 1,
+    "not": "eski Hattat asası, yerine wizard-asalar-yeniden-renk"
+   },
+   {
+    "sayfa": "wizard-asa-A-duzeltme-hattat-aldatma-diriltme-harp.jpg",
+    "hucre": 2,
+    "not": "eski Aldatma asası, yerine wizard-asalar-yeniden-renk"
+   },
+   {
+    "sayfa": "wizard-asalar-yeniden-renk.jpg",
+    "hucre": 3,
+    "not": "Uzay Bükme asasının ilk hâli, yerine uzay-bukme-asa-birlesik"
    }
   ]
  },
@@ -1085,16 +1117,16 @@
     ],
     "hattat-ogretisi": [
      {
-      "sayfa": "wizard-asa-A-duzeltme-hattat-aldatma-diriltme-harp.jpg",
-      "hucre": 1,
+      "sayfa": "wizard-asalar-yeniden-renk.jpg",
+      "hucre": 4,
       "durum": "kesin",
       "nesne": "asa"
      }
     ],
     "aldatma-ogretisi": [
      {
-      "sayfa": "wizard-asa-A-duzeltme-hattat-aldatma-diriltme-harp.jpg",
-      "hucre": 2,
+      "sayfa": "wizard-asalar-yeniden-renk.jpg",
+      "hucre": 6,
       "durum": "kesin",
       "nesne": "asa"
      }
@@ -1117,7 +1149,7 @@
     ],
     "serap-ogretisi": [
      {
-      "sayfa": "wizard-asa-B-ilk-serap-sinak-simya-tezahur-uzay-zamanalti-harita.png",
+      "sayfa": "wizard-asalar-yeniden-renk.jpg",
       "hucre": 1,
       "durum": "kesin",
       "nesne": "asa"
@@ -1133,8 +1165,8 @@
     ],
     "uzay-bukme-ogretisi": [
      {
-      "sayfa": "wizard-asa-B-ilk-serap-sinak-simya-tezahur-uzay-zamanalti-harita.png",
-      "hucre": 5,
+      "sayfa": "uzay-bukme-asa-birlesik.jpg",
+      "hucre": 1,
       "durum": "kesin",
       "nesne": "asa"
      }
@@ -1149,8 +1181,8 @@
     ],
     "siginak-ogretisi": [
      {
-      "sayfa": "wizard-asa-C-sinak-simya-zamanalti.jpg",
-      "hucre": 1,
+      "sayfa": "wizard-asalar-yeniden-renk.jpg",
+      "hucre": 2,
       "durum": "kesin",
       "nesne": "asa"
      }
