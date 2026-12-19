@@ -12,6 +12,7 @@
  * üç kademesi. Satır başına süre (sn) yazılır.
  *   npm run sim:boss -- 100 --boss wolfgang --partiler k18
  * Görev V2-KILIT: `--cok-altigen acik|kapali` çok altıgeni zorlar (yoksa haritanın varsayılanı).
+ * GEM-KILIT-158: `--ilk-tohum N` tohumları N'den başlatır (varsayılan 1; parçalı ölçüm birleştirilir: 1–50 + 51–100).
  */
 import { loadTrExtra } from '../i18n';
 import { loadClassData, loadMonsters } from '../data';
@@ -26,6 +27,7 @@ declare const process: { argv: string[] };
 const args = process.argv.slice(2).filter((a) => a !== '--');
 const opt = (n: string) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : undefined; };
 const runs = Number(args.find((a) => /^\d+$/.test(a)) ?? 200);
+const ilkTohum = Number(opt('--ilk-tohum') ?? 1);
 // Görev BOSS-ESYA-KANCA: `--kural-surumu N` (önce/sonra ölçümü; yoksa güncel).
 if (opt('--kural-surumu')) (await import('../battle/create')).setDefaultRuleVersion(Number(opt('--kural-surumu')));
 // DENGE-SIFIR: `--gem` aday kolları (yalnız bu sürecin bellekteki katmanı; paralel ölçümler birbirinin verisini bozmasın).
@@ -37,6 +39,8 @@ if (opt('--gem')) {
   GEM3.s140 = { ...GEM3.s140, ...aday };
   // OMEGA-DREN: 142+ savaşta `s142` en üstte.
   GEM3.s142 = { ...GEM3.s142, ...aday };
+  // GEM-KILIT-158: 158+ savaşta `s158` en üstte.
+  GEM3.s158 = { ...GEM3.s158, ...aday };
 }
 // Görev V2-KILIT: `--cok-altigen acik|kapali` çok altıgeni zorlar (yoksa haritanın varsayılanı: 3 ft haritada açık).
 if (opt('--cok-altigen')) setMultiHex(opt('--cok-altigen') === 'acik');
@@ -73,7 +77,7 @@ for (const b of list) {
       for (const p of parties) {
         setPartyKind(p);
         const t = Date.now();
-        const r = measure(s, runs, 1, lvl);
+        const r = measure(s, runs, ilkTohum, lvl);
         const pct = Math.round((100 * r.partyWins) / r.runs);
         pcts.push(pct);
         const extra = parties.length > 1 || b.element ? ` | ${p} | ${kol}` : '';
