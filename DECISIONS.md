@@ -2,6 +2,18 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ALT-SINIF-KONTROL: yadigâr eşlemesi depoda (2026-12-19; kural ve kayıt sürümü aynı, yalnız belge ve betik)
+
+- **Kullanıcı kararı:** yerelde duran üç dosya depoya alındı: `harita/belgeler/ALT-SINIF-KONTROL/yadigar-esleme.json` (alt sınıf → ham sayfa
+  ve hücre), `scripts/alt-sinif-kontrol.py` (kontrol sayfası üretici), `harita/belgeler/ALT-SINIF-ESYA-RAPOR.md` (2026-12-18 incelemesi,
+  YADIGAR-IKON'dan önceki durum). Kontrol sayfaları, görseller ve listeler yerel kalır (`.gitignore`; depo herkese açık).
+- **Seçim kuralı:** bir alt sınıfın birden fazla çizimi varsa dosya tarihi en yeni sayfa seçilir, eşlemede elle yazılan kazanır. Birden fazla
+  adayı olan 33 satırı kullanıcı tek tek onayladı, değişiklik yok.
+- **Denetim:** eşleme `data/yadigar-ikon-sayfalar.json` kesim listesiyle birebir aynı (142 hücre); oyundaki ikonlar değişmedi. Yeniden kesim
+  `node scripts/alt-sinif-yadigar.mjs --esleme harita/belgeler/ALT-SINIF-KONTROL/yadigar-esleme.json`.
+- **Yerel kalan girdiler:** betik ham sayfaları (`assets-ham/`) ve `yoldas-esleme.json`'ı da okur; ikisi depoda yok, bu yüzden betik yalnız
+  kullanıcının bilgisayarında çalışır.
+
 ## GOVDE-YZ-157: yapay zekâ aday yer bitişikliğini gövdeden ölçer (2026-12-18; kural sürümü 157, kayıt sürümü aynı)
 
 - **Neden (teşhis):** v2 haritalarda (3 ft) çok altıgen varsayılan açık. Yapay zekânın aday yer süzgeçleri düşmana bitişikliği yaratığın
