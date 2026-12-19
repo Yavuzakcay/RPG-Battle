@@ -7,6 +7,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { registerFixtureMap, UC_FT } from '../map/fixtures/ucFt';
 import { combatantFromMonster, startBattle } from './create';
 import { areaHarmlessTo, bestAim, pickArea } from './areaAttack';
+import { chooseCommand } from './ai';
 import { bodyFitProblem } from './movement';
 import { bodyOf } from './body';
 import { getMonster } from '../data';
@@ -139,5 +140,27 @@ describe('GOVDE-158', () => {
     expect(yeni?.allies).toBe(0);
     expect(yeni!.foes).toBeGreaterThanOrEqual(eski!.foes);
     expect(yeni!.foes).toBe(2);
+  });
+
+  it('yapay zekâ: Multiattack\'ı olan çok altıgenli canavar uzun erişimli tek saldırıda durmaz, Multiattack yerine yürür (157: Tail)', () => {
+    const sahneA = (v: number, multiHex = true): BattleState => {
+      const D0 = { ...combatantFromMonster(getMonster('alphadrake'), { id: 'D', kuralSurumu: v }), side: 'enemies' as const };
+      const st = startBattle('m158', 'd-z-zemin', [mk('A', { ownerId: 'p1' }), D0], () => 0.5, { map: { id: 'col' }, multiHex }).state;
+      const c = st.combatants;
+      // Nefes ve Tidal Surge harcanmış; kahramanın canı Tail'le düşmeyecek kadar (yoksa iki seçenek de eşit puan alır).
+      const D: Combatant = { ...(c.D as Combatant), pos: { col: 4, row: 5 }, rechargeUsed: (c.D as Combatant).attacks.map((_, i) => i) };
+      const A: Combatant = { ...(c.A as Combatant), pos: { col: multiHex ? 9 : 8, row: 5 }, hp: 300, maxHp: 300 };
+      return { ...st, kuralSurumu: v, status: 'active', order: ['D', 'A'], turnIndex: 0,
+        map: { ...(st.map as NonNullable<BattleState['map']>), tiles: Array.from({ length: 11 }, () => '.'.repeat(21)) }, combatants: { ...c, D, A } } as BattleState;
+    };
+    // Huge gövde (7 altıgen): 20 ft Tail kahramana yetişiyor, 15 ft Bite/Claw yetişmiyor.
+    const eski = chooseCommand(sahneA(157));
+    expect(eski.type === 'monster_attack' && eski.attackIndex).toBe(2);
+    const yeni = chooseCommand(sahneA(158));
+    expect(yeni.type).toBe('move');
+    if (yeni.type === 'move') expect(distance(yeni.to, { col: 9, row: 5 })).toBeLessThanOrEqual(2);
+    // Tek altıgenli gövdede 158 = 157 (yalnız çok altıgen).
+    const tek = chooseCommand(sahneA(158, false));
+    expect(tek.type === 'monster_attack' && tek.attackIndex).toBe(2);
   });
 });

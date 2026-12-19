@@ -96,7 +96,7 @@ import { dropTargets } from './drop';
 import { rageProblem, recklessProblem } from './rage';
 import { activeBuffs } from './divine';
 import { offhandProblem } from './offhand';
-import { kenarOnizleme, islandJumpProblem, moveCostFn, occupantAt, speedHexes, terrainAt } from './movement';
+import { bodyFitProblem, kenarOnizleme, islandJumpProblem, moveCostFn, occupantAt, speedHexes, terrainAt } from './movement';
 import { kenarDc, kenardaYurur, kenarPuani, kenarRiski, kenarsiz, kenarVerisi, kenarYeri } from './darKenar';
 import { bonusOptionsOf, freeCast } from './economy';
 import { areaHarmlessTo, bestAim, monsterAreaOf, pickArea } from './areaAttack';
@@ -134,7 +134,7 @@ import { resourceLeft, type AttackOption, type BattleState, type Combatant, type
 import { climbs, fliesOrHovers, flySpeed, groundBound, isAirborne } from './flight';
 import { altitudeCapFt, altitudeOf, climbCapFt, climbingAloft, wallHex } from './altitude';
 import { legendaryOf } from './boss';
-import { bodyAt, bodyOf, gap, gapAt, touchesHexes } from './body';
+import { bodyAt, bodyOf, gap, gapAt, isMultiHex, touchesHexes } from './body';
 import { whirlpoolCast, whirlpoolSize } from './girdap';
 import { footprintDistance } from '../rules/footprint';
 import { globalRule } from './ruleControl';
@@ -1600,6 +1600,7 @@ function airLowSpots(state: BattleState, actor: Combatant, ground: Spot[]): Spot
     const [col, row] = key.split(',').map(Number) as [number, number];
     const to = { col, row };
     if (terrainAt(state, to).movement === 'blocked' || !strike(to, ft) || occupantAt(state, to, actor.id, band)) continue;
+    if (govde158On(state) && isMultiHex(state, actor) && bodyFitProblem(state, { ...actor, altitudeFt: ft }, to, [actor.id])) continue;
     out.push({ to, cost, kind: 'move', toFt: ft });
   }
   return out;
@@ -1631,7 +1632,9 @@ function cruiseMove(state: BattleState, actor: Combatant, near: (h: Offset) => n
     spots.push({ to, cost, kind: 'move', toFt: ft });
   }
   spots.sort((a, b) => near(a.to) - near(b.to) || a.cost - b.cost);
-  return firstMove(state, actor, spots.slice(0, 6));
+  // Görev GOVDE-158 (158+): çok altıgenli gövdenin sığmadığı çapalar aday değil (eskiden en yakın altısı da reddedilince boş tur).
+  const fits = govde158On(state) && isMultiHex(state, actor) ? spots.filter((sp) => !bodyFitProblem(state, { ...actor, altitudeFt: ft }, sp.to, [actor.id])) : spots;
+  return firstMove(state, actor, fits.slice(0, 6));
 }
 
 /**
@@ -2529,7 +2532,13 @@ function decide(state: BattleState, actor: Combatant, end: Command): Command {
   const spellOnly = dengeSifirOn(state) && now?.type === 'multiattack' && canAct && !pcSide(actor) && !!actor.monsterId && !actor.civilian
     && !!actor.pos && (now.plan ?? []).length > 0 && (now.plan ?? []).every((st) => !!st.spell && !st.attack)
     && actor.movementUsed < speedHexes(actor, state);
-  if (spellOnly) {
+  // Görev GOVDE-158 (158+): çok altıgenli gövdeli, Multiattack'ı olan canavar temas yokken yalnız tek (uzun erişimli ya da menzilli)
+  // saldırı yapabiliyorsa aynı kuralla Multiattack'ı yapabileceği yere yürür (Alpha: 20 ft Tail erişiminde durup her tur tek Tail
+  // atıyordu). Tek altıgenli yaratık değişmez (158 = 157).
+  const multiYakin = !spellOnly && govde158On(state) && isMultiHex(state, actor) && !!now && now.type !== 'multiattack' && canAct && !pcSide(actor) && !!actor.monsterId
+    && !actor.civilian && !!actor.pos && !!actor.multiattack && actor.movementUsed < speedHexes(actor, state)
+    && !foesOf(state, actor).some((f) => f.pos && adjacentFt(gap(state, actor, f), state));
+  if (spellOnly || multiYakin) {
     const here = scoredCandidates(state, actor).scored[0]?.score ?? 0;
     const foes0 = foesOf(state, actor).filter((f) => f.pos);
     const spots = reachable(state, actor).filter((sp) => sp.kind === 'move' && risk(state, actor, sp.to) < 50
