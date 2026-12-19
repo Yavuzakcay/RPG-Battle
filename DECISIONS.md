@@ -2,6 +2,20 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ASA-YENIDEN-RENK: beş Wizard asasının yeni çizimi (2026-12-19; kural ve kayıt sürümü aynı, yalnız görünüm)
+
+- **Yeni ikonlar:** Serap, Sığınak, Hattat ve Aldatma Asası `alt-sinif-yadigar/wizard-asalar-yeniden-renk.jpg`'den; Uzay Bükme Asası tek asalık
+  düzeltilmiş `uzay-bukme-asa-birlesik.jpg`'den (ilk sayfadaki Uzay Bükme hücresi kullanılmaz). Kimlikler (`asa-wizard-<alt>`), alt sınıf
+  eşlemesi, adlar ve mekanik değişmedi.
+- **Yedek:** eski 10 webp yerelde `assets-ham/esya/_yedek-asa-yeniden-renk-2026-12-19/` (depo dışı); eski ham sayfalar da yerinde durur.
+- **Kesim düzeni:** sayfa ızgaraya oturmuyor (üstte 3, altta 2 hücre). `duzen` artık [kolon, satır, "bilesen", boş yerler] alır: asa, hücreyle
+  değil nesne kutusuyla kesilir, ayraç çizgisi kesime hiç girmez. Nesne kutusu kipinde `null` öğe de sayılır (kullanılmayan çizim sırayı
+  bozmaz); öbür nesne kutulu sayfalarda `null` yok, çıktıları aynı.
+- **Kenar temizliği:** ham çözünürlükte 5 asada kayıp nesne pikseli 0. Aldatma kurdelesinin 3 px'lik yarığı ham çizimde soluk sarı-yeşil;
+  yalnız bu kimlikte `boslukZorla` ile yeşili nötrlendi.
+- **Doğrulama:** typecheck ve build geçti (ana parça 460,34 kB / 500 kB); ilgili 5 test dosyası, 40 test geçti. `check:harita` ve `check:ses`:
+  dokunulmadı.
+
 ## ALT-AD-DENETIM: Çapkın Kavalye adı geri geldi, alt sınıf ad kayıtları eşitlendi (2026-12-19; kural sürümü, SAVE_VERSION ve karakter kayıt sürümü aynı)
 
 - **Bulgu:** "Hat Bekçisi" yazım hatası değil, 2026-11-21 telif temizliğinde (`77fe3e693`) 26 alt sınıf adıyla birlikte bilerek
