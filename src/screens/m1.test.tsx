@@ -43,4 +43,15 @@ describe('ana menü', () => {
     expect(savedBattleSummary(memStore('{ bozuk'))).toBeNull();
     expect(savedBattleSummary(memStore(null))).toBeNull();
   });
+  // KAYIT-41: açılamayan kayıtta devam kartı yerine uyarı + "Kaydı sil"; yeni sürümlü kayıtta yenile/güncelle önerisi.
+  it('açılamayan kayıt: devam kartı yok, uyarı ve Kaydı sil düğmesi', () => {
+    const html = renderToStaticMarkup(<Home onPlayer={() => {}} onGm={() => {}} onResume={() => {}} saveProblem={{ durum: 'yeni', surum: 99 }} onDeleteSave={() => {}} />);
+    expect(html).toContain('home-save-problem');
+    expect(html).toContain('Kayıtlı savaş açılamıyor');
+    expect(html).toContain('kayıt sürümü 99');
+    expect(html).toContain('Kaydı sil');
+    expect(html).not.toContain('data-testid="home-resume"');
+    const bozuk = renderToStaticMarkup(<Home onPlayer={() => {}} onGm={() => {}} saveProblem={{ durum: 'bozuk' }} onDeleteSave={() => {}} />);
+    expect(bozuk).toContain('Kayıt dosyası bozuk');
+  });
 });

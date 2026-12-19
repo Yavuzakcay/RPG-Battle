@@ -2,6 +2,32 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## KAYIT-41: "sürüm 41 desteklenmiyor" ve açılamayan kayıt uyarısı (2026-12-19; kural sürümü 157, SAVE_VERSION 43, karakter kayıt sürümü 4 aynı)
+
+- **Bulgu:** 41 hiçbir zaman yüklenebilen listeden düşmemiş. `birlesik` geçmişinde ve bütün uzak dallarda `LOADABLE_VERSIONS`
+  her sürümde 3'ten o günün `SAVE_VERSION`'ına kesintisiz; 41 (V2-HARITA-MEKANIK, 2026-12-13) eklendiği commit'ten beri listede,
+  42/43 geçişinde atlanmadı. Hata metni, kaydı yazan sürümden ESKİ bir sayfanın kayıtla karşılaşmasında çıkar: aynı tarayıcı
+  kökeninde 2026-12-13 öncesi bir derleme (önbellekteki eski sayfa, eski dalda açılmış geliştirme sunucusu ya da otomatik yayından
+  önce elle yüklenmiş eski yayın) 15.12'de 41 ile yazılmış kaydı okuyamaz. Bugünkü kod ve otomatik yayının bugünkü derlemesi
+  (YAYIN-OTO, PR #132 sonrası çalıştırma yeşil) bu kaydı açar: sayfa yenilenince devam eder.
+- **Düzeltme:** sabitler ana parçadaki `src/app/saveKey.ts`'te (`battleSave.ts` yeniden dışa aktarır); `LOADABLE_VERSIONS` elle
+  yazılmış liste değil, `3..SAVE_VERSION` aralığı (sürüm artınca eklemeyi unutmak mümkün değil; eski sürüm desteği bırakılırsa
+  bilinçli değişiklik gerekir). Kayıt bu sayfadan yeniyse hata metni bunu söyler ("bu uygulamadan yeni; uygulamayı güncelle").
+- **Giriş ekranı:** `savedBattleCheck` (motor yüklenmez, olaylar oynatılmaz) kaydı ayırır: `tamam` → "Kayıtlı savaşa devam et";
+  `yeni` (sayfadan yeni sürüm), `eski` (3'ten küçük), `bozuk` (JSON değil, günlük boş) ve tıklayınca oynatılamayan kayıt
+  (`oynatma`) → devam kartının yerinde uyarı + "Kaydı sil" (onay sorusuyla; `clearSavedBattle`). `yeni`de önce yenile/güncelle
+  önerilir (silmek veri kaybı). Ana parça 457,88 → 460,17 kB.
+- **Fikstürler:** 3–43 her sürüm için gerçek eski kayıt: `node scripts/kayit-fikstur.mjs` her sürümün `birlesik` ilk ebeveyn
+  zincirindeki son commit'inde (23, 26, 27, 29 yalnız birleşen dallarda: bütün geçmişten) geçici worktree açar ve
+  `scripts/kayit-fikstur-uret.ts`'i O COMMIT'İN KODUYLA çalıştırır (2 PC + 2 düşman, Çöl, 3. tura dek yapay zekâ); 41–43'te ayrıca v2
+  Uçurum Köprüsü (gündüz, kullanıcının kaydıyla aynı harita ve ızgara). 44 dosya, `tests/fixtures/kayit/`, gzip, toplam 192 kB.
+  Sürüm artınca `--surum N` ile yeni fikstür (tam git geçmişi gerekir).
+- **Test (`src/app/kayitSurumleri.test.ts`, 47):** liste kesintisiz ve her sürümün fikstürü var; her fikstür ön denetimden geçer,
+  açılır, bugünkü reducer'ın oynattığı durum (tur, sonuç, her savaşçının canı/yeri/durumları, olay sayısı) eski kodun ürettiği
+  özetle aynı, kural sürümü kayıttakiyle aynı (eski kayıt `kuralSurumu` yoksa yine yok: kural sürümü 1) ve bir sonraki yapay zekâ
+  komutu da o kural sürümünde kalır. Hepsi geçti; eski kayıtlarda bugünkü kodun durumu değiştirdiği bir sürüm çıkmadı.
+- **Doğrulama:** typecheck, ilgili testler (kayıt, ana menü, modül başlatma), build yeşil. Chromium: v41 Uçurum Köprüsü kaydı
+  "Uçurum Köprüsü · gündüz · 3. tur" kartıyla açıldı, savaş ekranı geldi; 44 sürümlü kayıtta uyarı + "Kaydı sil", silince kart kalktı.
 ## KIRMIZI-TEMIZLIK: birlesik'in tam test listesi ve kalan iki bayat test (2026-12-19; kural sürümü 157, SAVE_VERSION 43 aynı)
 
 - **Tam liste:** `df52ea0f` üstünde tam `npm test` (748 dosya, 2 iş parçacığı, 65 dk): 9 dosya, 14 test kırmızı. Kök nedenler:
