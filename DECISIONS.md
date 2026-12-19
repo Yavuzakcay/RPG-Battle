@@ -13,6 +13,47 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   etkilenmez. Kural sürümüne bağlamak yanlış olurdu (uzmanlık kâğıt verisi, kural değil).
 - **Karar:** altınlar yeniden üretilmedi (eski ağaçlardan alınmış kalır). `bossSignature` (`src/sim/bossEsya113Regresyon.test.ts`)
   `canEk` kalıbıyla kâğıdın `expertise` alanını süzer (altınlar uzmanlıksız kâğıtla alındı; Tarvok/Hex'te alan yok).
+## MORA-IMZA: Mora 112/113 imza testleri bayat imzaydı, kayma yok (2026-12-19; kural sürümü 157, SAVE_VERSION 43 aynı)
+
+- **Belirti:** `src/sim/bossEsya113Regresyon.test.ts` (112, tohum 7) ve `src/sim/yz114Regresyon.test.ts` (113, tohum 7 ve 8) Mora
+  satırlarında imza altından farklı; Tarvok ve Hex geçiyor.
+- **Kök neden (git bisect, yalnız `-t mora`):** iyi fd03b72a / 85cef349, kötü 6a47f40c; ilk kötü commit **33b967db** "BECERI-SRD: çok
+  sınıf ek beceri denetimi kendi becerilerle, fikstür düzeltmeleri" (2026-12-13). Kod değil veri: `data/kagit-dusmanlar.json`'da Mora'ya
+  Wizard Scholar uzmanlığı `expertise: ["arcana"]` eklendi (D12/D13'ün bulduğu gerçek eksik).
+- **Kayma yok, imza bayat:** (1) 112 testindeki replay eşitliği (`replay(events)` = son durum) kırmızıyken de geçiyordu; (2) bugünkü
+  ağaçta yalnız bu uzmanlık geri alınınca eski altınlar (8e30bb67; d223a014, 5518a34f) aynen geçiyor; (3) iki kâğıtla olay akışları
+  karşılaştırıldı: üç koşuda da olay sayısı aynı (197/193/197), tek fark `battle_started` olayındaki savaşçı kopyasının beceri alanı,
+  sonraki bütün olaylar birebir aynı. Uzmanlık bu kısa savaşta hiçbir zara girmiyor; imza olay JSON'unun tamamını özetlediği için değişti.
+- **Karar:** altınlar bugünkü ağaçtan tazelendi (112 Mora b04bf185; 113 Mora 7 → 7a3187aa, 8 → 318c745); her iki altın dosyasının
+  `_not`'una gerekçe eklendi. Kural sürümü, kayıt sürümü ve motor değişmedi; eski sürüm davranışı aynı olduğu için sürüm kapısı gerekmedi.
+
+## YAYIN-OTO: birlesik'e merge'te otomatik yayın (2026-12-19; kural sürümü 157, SAVE_VERSION 43, karakter kayıt sürümü 4, oda protokolü 2 aynı)
+
+- **İş akışı:** `.github/workflows/yayin.yml`, tetik yalnız `push` → `birlesik` ve elle (`workflow_dispatch`, yalnız `birlesik`
+  dalında, asıl depoda); `pull_request` tetiği yok, PR'lar yayınlamaz. Tek iş, sıralı adımlar: `npm ci` (oyun + aktarıcı) →
+  `npm run typecheck` → `npm run build` → Pages sınırları (20 000 dosya, 25 MiB; bugün 13 551 dosya, 277 MB) → aktarıcı tür
+  denetimi + `wrangler deploy --dry-run --metafile` → karar → gerekirse Worker → `/saglik` → Pages.
+- **Önce sunucu, sonra oyun:** aynı işte sıralı adımlar; Worker ya da sağlık denetimi başarısızsa Pages adımı çalışmaz. Aktarıcı
+  (`src/room/aktarici.ts`) `ODA_PROTOKOL`'e bakmaz (sürüm el sıkışması host ↔ istemci), bu yüzden yeni sunucu + eski oyun
+  geçişte çalışır; ters sıra (yeni oyun + eski sunucu) hiç oluşmaz.
+- **Aktarıcı kararı** (`scripts/yayin-degisim.mjs`): taban, bu iş akışının `birlesik`'teki son BAŞARILI çalıştırmasının commit'i
+  (`gh api …/runs?status=success`), `event.before` değil: yerine yenisi geçen bekleyen çalıştırma ya da yarıda kalan yayın
+  değişikliği kaybetmez, sonraki çalıştırma yeniden dener. Yayınlanır: taban yok/alınamıyor (güvenli taraf), `ODA_PROTOKOL`
+  değeri değişmiş, `oda-sunucu-cf/` altında değişiklik, ya da esbuild metafile'ındaki Worker girdisi (bugün `src/room/aktarici.ts`,
+  `protocol.ts`, `karakter.ts`, `hash.ts`) değişmiş. Elle çalıştırmada "sunucuyu da yayınla" zorlar.
+- **Bozmama:** derleme/denetim başarısızsa hiçbir şey yüklenmez; Worker ve Pages yüklemeleri bütün ya da hiç, önceki sürüm yerinde
+  kalır. `concurrency` tek yayın, çalışan yarıda kesilmez. Günlük Actions'ta açık; `::error::` satırları ve adım özeti
+  (`GITHUB_STEP_SUMMARY`). wrangler günlük dosyaları artefakt olarak yüklenmez (depo herkese açık; artefaktta sır maskelemesi yok).
+- **Sırlar:** `CLOUDFLARE_API_TOKEN` (yalnız Account · Workers Scripts · Edit + Account · Cloudflare Pages · Edit) ve
+  `CLOUDFLARE_ACCOUNT_ID` GitHub `yayin` ortamında, dağıtım dalı kuralı `birlesik` (başka dala itilen değiştirilmiş iş akışı
+  sırları göremez). Depoda yalnız ad; değer yok. İsteğe bağlı depo değişkenleri (sır değil): `PAGES_PROJE` (varsayılan
+  `dice-hex`), `IZINLI_KOKENLER` (her Worker yayınında yeniden verilir), `VITE_ODA_BILDIR`, `VITE_ODA_KOSULLAR`; `VITE_ODA_URL`
+  bilerek verilmez (boş değer interneti kapatırdı). Eylemler yalnız GitHub'ın kendi `checkout`/`setup-node`'u; wrangler
+  aktarıcının kilitli sürümünden (`oda-sunucu-cf/package-lock.json`), üçüncü taraf eylem yok.
+- **Kurulum adımları** kullanıcıda: `oda-sunucu-cf/README.md` §8 (token, ortam, sırlar, ilk elle çalıştırma). Doğrulama burada:
+  `actionlint` temiz, karar betiği geçmiş commit'lerde denendi (değişmemiş, `oda-sunucu-cf/`, `aktarici.ts`, protokol 1 → 2,
+  taban yok/alınamıyor), `npm run build` ve `wrangler deploy --dry-run` yeşil; gerçek Cloudflare yayını bulut ortamından
+  denenmedi (ağ izni yok), ilk çalıştırma kullanıcıda.
 ## ODA-8a: Game Master'ın masa özeti; ODA-8 planı onayı (2026-12-19; kural sürümü 157, SAVE_VERSION 43, karakter kayıt sürümü 4, ODA_PROTOKOL 2 aynı)
 
 - **Plan onayı (kullanıcı):** §11.15 sırası aynen, hiçbir madde çıkmıyor; bulut yedeği, paylaşım bağlantısı, kendi haritan en sonda;

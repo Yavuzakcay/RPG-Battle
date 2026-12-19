@@ -1,0 +1,164 @@
+# Görev YAYIN-OTO: birlesik'e her merge'te otomatik yayın.
+#   1) tür denetimi + derleme (başarısızsa hiçbir şey yayınlanmaz)
+#   2) oda aktarıcısı (oda-sunucu-cf, Cloudflare Worker) yalnız etkilendiyse ya da ODA_PROTOKOL değiştiyse: önce sunucu
+#   3) oyun: dist → Cloudflare Pages (dice-hex projesi, birlesik dalı = üretim)
+# PR'lar yayınlamaz (pull_request tetiği yok). Sırlar yalnız GitHub'da ("yayin" ortamı): CLOUDFLARE_API_TOKEN,
+# CLOUDFLARE_ACCOUNT_ID. Kurulum adımları: oda-sunucu-cf/README.md §8. Kararlar: DECISIONS.md YAYIN-OTO.
+name: Yayın (birlesik → Cloudflare)
+
+on:
+  push:
+    branches: [birlesik]
+  workflow_dispatch:
+    inputs:
+      sunucu:
+        description: "Oda aktarıcısını (Worker) değişmemiş olsa da yayınla"
+        type: boolean
+        default: false
+
+# Aynı anda tek yayın; çalışanı yarıda kesme (yarım yayın olmasın). Bekleyen eski çalıştırmanın yerini yenisi alır;
+# aktarıcı kararı "son başarılı yayından bu yana" baktığı için atlanan çalıştırmanın değişikliği kaybolmaz.
+concurrency:
+  group: yayin-birlesik
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  yayin:
+    name: Derle ve yayınla
+    # Yalnız asıl depoda ve yalnız birlesik dalında (elle çalıştırmada da).
+    if: github.repository == 'Yavuzakcay/RPG-Battle' && github.ref == 'refs/heads/birlesik'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment:
+      name: yayin
+      url: https://${{ vars.PAGES_PROJE || 'dice-hex' }}.pages.dev
+    env:
+      PAGES_PROJE: ${{ vars.PAGES_PROJE || 'dice-hex' }}
+      WRANGLER_SEND_METRICS: "false"
+      WRANGLER_HIDE_BANNER: "true"
+    steps:
+      - name: Depoyu al
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Node kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            oda-sunucu-cf/package-lock.json
+
+      - name: Bağımlılıklar (oyun)
+        run: npm ci --no-audit --no-fund
+
+      - name: Bağımlılıklar (oda aktarıcısı)
+        working-directory: oda-sunucu-cf
+        run: npm ci --no-audit --no-fund
+
+      - name: Tür denetimi
+        run: npm run typecheck
+
+      - name: Derleme
+        env:
+          # İsteğe bağlı depo değişkenleri (sır değil). VITE_ODA_URL bilerek verilmez: boş değer interneti kapatırdı,
+          # varsayılan adres data/oda-sunucu.json'da.
+          VITE_ODA_BILDIR: ${{ vars.VITE_ODA_BILDIR }}
+          VITE_ODA_KOSULLAR: ${{ vars.VITE_ODA_KOSULLAR }}
+        run: npm run build
+
+      - name: Pages sınırları (en çok 20 000 dosya, dosya başına 25 MiB)
+        run: |
+          adet=$(find dist -type f | wc -l)
+          echo "dist: $adet dosya, $(du -sh dist | cut -f1)"
+          buyuk=$(find dist -type f -size +25M)
+          if [ -n "$buyuk" ]; then echo "::error::25 MiB'tan büyük dosya: $buyuk"; exit 1; fi
+          if [ "$adet" -gt 20000 ]; then echo "::error::dist $adet dosya; Cloudflare Pages en çok 20 000 kabul eder"; exit 1; fi
+          if [ "$adet" -gt 18000 ]; then echo "::warning::dist $adet dosya; Pages sınırı 20 000'e yaklaşıyor"; fi
+
+      - name: Aktarıcı denetimi (tür + kuru paket)
+        working-directory: oda-sunucu-cf
+        run: |
+          npx tsc --noEmit
+          npx wrangler deploy --dry-run --outdir "$RUNNER_TEMP/worker-kuru" --metafile "$RUNNER_TEMP/worker-meta.json"
+
+      - name: Aktarıcı yayınlanmalı mı?
+        id: karar
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ZORLA: ${{ github.event_name == 'workflow_dispatch' && inputs.sunucu }}
+        run: |
+          # En son başarılı yayının commit'i (bu iş akışının birlesik'teki son başarılı çalıştırması).
+          once=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/yayin.yml/runs?branch=birlesik&status=success&per_page=1" \
+            --jq '.workflow_runs[0].head_sha // empty' || true)
+          echo "son başarılı yayın: ${once:-yok}"
+          ek=()
+          if [ "$ZORLA" = "true" ]; then ek+=(--zorla); fi
+          node scripts/yayin-degisim.mjs --once "$once" --sonra "$GITHUB_SHA" --girdiler "$RUNNER_TEMP/worker-meta.json" "${ek[@]}"
+
+      # Önce sunucu: başarısız olursa sonraki adımlar çalışmaz, oyun da yayınlanmaz (eski oyun + eski sunucu kalır).
+      - name: Oda aktarıcısını yayınla (Worker)
+        if: steps.karar.outputs.sunucu == 'true'
+        working-directory: oda-sunucu-cf
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          IZINLI_KOKENLER: ${{ vars.IZINLI_KOKENLER }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID sırrı yok ('yayin' ortamı ya da depo sırları; oda-sunucu-cf/README.md §8)"; exit 1
+          fi
+          ek=()
+          # IZINLI_KOKENLER her yayında yeniden verilmeli (verilmezse wrangler.toml'daki boş değer = herkese açık).
+          if [ -n "$IZINLI_KOKENLER" ]; then ek+=(--var "IZINLI_KOKENLER:$IZINLI_KOKENLER"); fi
+          npx wrangler deploy --message "birlesik ${GITHUB_SHA::8}" "${ek[@]}"
+
+      - name: Aktarıcı sağlık denetimi
+        if: steps.karar.outputs.sunucu == 'true'
+        run: |
+          url=$(node -e "const u=require('./data/oda-sunucu.json').internet; console.log(u.replace(/^wss:/,'https:').replace(/\/oda$/,'/saglik'))")
+          for i in 1 2 3 4 5; do
+            if curl -fsS --max-time 15 "$url"; then echo; exit 0; fi
+            sleep 6
+          done
+          echo "::error::$url yanıt vermedi"; exit 1
+
+      # Kökten çalışır (oda-sunucu-cf/wrangler.toml Worker'ın; Pages'e karışmasın), wrangler aktarıcının kilitli sürümü.
+      - name: Oyunu yayınla (Cloudflare Pages)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID sırrı yok ('yayin' ortamı ya da depo sırları; oda-sunucu-cf/README.md §8)"; exit 1
+          fi
+          oda-sunucu-cf/node_modules/.bin/wrangler pages deploy dist --project-name "$PAGES_PROJE" --branch birlesik \
+            --commit-hash "$GITHUB_SHA" --commit-message "birlesik ${GITHUB_SHA::8}" --commit-dirty=true
+
+      - name: Özet
+        if: always()
+        env:
+          SUNUCU: ${{ steps.karar.outputs.sunucu }}
+          PROTOKOL: ${{ steps.karar.outputs.protokol }}
+          NEDEN: ${{ steps.karar.outputs.neden }}
+          DURUM: ${{ job.status }}
+        run: |
+          {
+            echo "## Yayın: ${GITHUB_SHA::8} ($DURUM)"
+            echo
+            echo "- Aktarıcı (Worker): ${SUNUCU:-karar verilmedi} · ${NEDEN:-}"
+            if [ "$PROTOKOL" = "true" ]; then echo "- ODA_PROTOKOL değişti: önce sunucu, sonra oyun yayınlandı"; fi
+            echo "- Oyun: https://${PAGES_PROJE}.pages.dev"
+            if [ "$DURUM" != "success" ]; then
+              echo
+              echo "**Yayın tamamlanmadı.** Hatalı adımın günlüğüne bak. Cloudflare'deki önceki sürüm yerinde kalır"
+              echo "(Pages ve Worker yüklemeleri bütün ya da hiç). Düzeltip yeniden merge et ya da Actions'ta *Re-run jobs*."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
