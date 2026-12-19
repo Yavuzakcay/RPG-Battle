@@ -3,7 +3,8 @@
  * gövdenin her altıgeninden), sahibi kendi alanında değil; yapay zekâ hasar türüne bağışık, ek etkisiz dostu vurulan dost saymaz.
  * 157 ve altı ile tek altıgenli yaratık aynen.
  */
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
+import { registerFixtureMap, UC_FT } from '../map/fixtures/ucFt';
 import { combatantFromMonster, startBattle } from './create';
 import { areaHarmlessTo, bestAim, pickArea } from './areaAttack';
 import { bodyOf } from './body';
@@ -40,6 +41,17 @@ const ids = (s: BattleState, spec: AreaTargetSpec, aim: Offset | null) => {
   if ('ok' in p) throw new Error(p.error);
   return p;
 };
+
+beforeAll(() => registerFixtureMap());
+
+/** 3 ft fikstür haritası: Medium büyücü 3 altıgen kaplar (çok altıgen açık), önünde bir düşman. */
+function ince(kuralSurumu: number): BattleState {
+  const s = startBattle('a158i', 'yeralt-ma-ara', [mk('W', { ownerId: 'p1' }), { ...mk('E'), side: 'enemies' as const }], () => 0.5,
+    { kuralSurumu, map: { id: UC_FT.id, variantId: 'varsayilan' } } as never).state;
+  const W: Combatant = { ...(s.combatants.W as Combatant), pos: { col: 5, row: 5 } };
+  const E: Combatant = { ...(s.combatants.E as Combatant), pos: { col: 9, row: 5 } };
+  return { ...s, kuralSurumu, status: 'active', combatants: { ...s.combatants, W, E } } as BattleState;
+}
 
 describe('ALAN-CIKIS-158', () => {
   it('sürüm sabiti 158, güncel sürüm en az 158', () => {
@@ -84,6 +96,21 @@ describe('ALAN-CIKIS-158', () => {
     const b = ids(sahne(157, false), nefes(sahne(157, false)).spec, { col: 13, row: 5 });
     expect(a.hexes).toEqual(b.hexes);
     expect(a.reached.map((x) => x.c.id)).toEqual(b.reached.map((x) => x.c.id));
+  });
+
+  it('3 ft harita: Medium büyücü kendi konisinde değil (158), 157 ve altında gövdesi koniye değebilir', () => {
+    const cone: AreaTargetSpec = { shape: 'cone', sizeFt: 15, origin: 'self', targets: 'all' };
+    const yeni = ince(158);
+    expect(bodyOf(yeni, yeni.combatants.W as Combatant).length).toBe(3);
+    for (const aim of [{ col: 9, row: 5 }, { col: 5, row: 1 }, { col: 1, row: 5 }, { col: 5, row: 10 }, { col: 8, row: 2 }, { col: 2, row: 8 }]) {
+      const p = pickArea(yeni, yeni.combatants.W as Combatant, cone, 0, aim);
+      if ('ok' in p) throw new Error(p.error);
+      expect(p.reached.map((x) => x.c.id)).not.toContain('W');
+    }
+    const eski = ince(157);
+    const kendine = [{ col: 9, row: 5 }, { col: 5, row: 1 }, { col: 1, row: 5 }, { col: 5, row: 10 }, { col: 8, row: 2 }, { col: 2, row: 8 }]
+      .some((aim) => { const p = pickArea(eski, eski.combatants.W as Combatant, cone, 0, aim); return !('ok' in p) && p.reached.some((x) => x.c.id === 'W'); });
+    expect(kendine).toBe(true);
   });
 
   it('yapay zekâ: yıldırıma bağışık dost zararsız, ek etkili nefeste değil', () => {
