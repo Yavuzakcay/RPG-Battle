@@ -2,6 +2,15 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## TEST-PILOT-BUMERANG: pilot testinde bumerang ilkeli (2026-12-19; kural sürümü 157, SAVE_VERSION 43 aynı)
+
+- **Belirti:** `src/battle/paket/pilot.test.ts` "her ilkel en az bir kez kullanılmış" kırmızı: `ILKEL_ADLARI`'ndaki `bumerang` hiçbir kurgusal
+  fikstürde yok.
+- **Neden:** BUMERANG PR 1 (`9b40f4f2`, kural 147) ilkeli şemaya ekledi (`ilkelSema.test.ts` sayımı da güncellendi) ama kapsam fikstürü eklemedi.
+- **Düzeltme:** `tests/fixtures/paket-147.json` (tek kurgusal Ranger alt sınıfı, tek özellik `bumerang` `bekleme: 1`; `validatePack` temiz),
+  pilot testinin kapsam kümesine eklendi. `bumerang` savaşta yalnız eşya katmanından okunur (`create.ts` `bumerangProps(ib.bag)`); fikstür
+  yalnız şema kapsamı içindir, `paket-136.json`'daki `silahOzelligi` ile aynı kalıp. Motor ve veri değişmedi.
+
 ## REGRESYON-MORA-UZMANLIK: eski sürüm kâğıt boss imzaları (2026-12-19; kural sürümü 157, SAVE_VERSION 43 aynı)
 
 - **Belirti:** `src/sim/yz114Regresyon.test.ts` Mora'nın 112 (tohum 7) ve 113 (tohum 7, 8) kısa savaş imzalarında kırmızı; aynı
