@@ -70,7 +70,8 @@ Dosyalar `public/esya/calgi/` (96 px `kucuk/`), her çalgıda 1–3 görünüm.
 - **Keskin Ezgi Kılıcı** görev metninde yoktu, `yadigar-esleme.json` `ek` listesinde olduğu için kesildi ve ikinci eşya olarak bağlandı.
 - **Arp (üç görünüm):** teller yeşil zeminle karıştığı için kısmen silik.
 - **Serap asası:** bez şeritlerinde soluk yeşil ton var (çizimden mi, zeminden mi belirsiz).
-- **Tütsü Gürzü L6–L7:** duman uçları kısa kaldı.
+- **Tütsü Gürzü L6–L7 duman uçları: kapandı (IKON-HARITA-GURZ).** 7 evre dumansız `silah-tutsu-gurzu-v2.jpg`'den; eski sayfa okunmuyor.
+- **Harita Asası: değişti (IKON-HARITA-GURZ).** Pusula başlı tek asa (`wizard-asa-harita-pusula.jpg`); 96 px'te sap ince görünür.
 - **Kolye ve madalyonlarda** zincir/ip ham sayfanın üst kenarında kesik (varoluş, düdük, çekiç, birlik, güvercin).
 - **Kullanılmayan ham sayfa:** `silah-buyuk-kilic-eski.jpg`.
 - **Kusur taraması:** `scripts/katalog-ikon-kusur.mjs` serbest dizili (`yerlesim: "bilesen"`) silah sayfalarını ızgara hücresi gibi okuyup
