@@ -203,6 +203,8 @@ import { SoundPanel } from './ui/SoundPanel';
 const DiceTray = lazy(() => import('./ui/DiceTray'));
 // Görev ODA-6b: çevrimiçi odada özel mesaj düğmesi (Game Master ve oyuncu; yalnız odada yüklenir).
 const OdaMesajDugmesi = lazy(() => import('./screens/OdaMesaj').then((m) => ({ default: m.OdaMesajDugmesi })));
+/** Görev ODA-8a: Game Master'ın masa özeti (çevrimiçi odada, ≡ menüsünden). */
+const MasaOzetiPenceresi = lazy(() => import('./screens/masa/MasaOzeti').then((m) => ({ default: m.MasaOzetiPenceresi })));
 // Kuyruk MB6: havada inme irtifa seçici (yalnız bu kipte yüklenir).
 const DismountPicker = lazy(() => import('./ui/DismountPicker'));
 // Hareketli harita katmanı (Adım 10c, Görev M): ayrı parça, savaş ekranı açılınca yüklenir.
@@ -886,6 +888,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const [infoHex, setInfoHex] = useState<Offset | null>(null);
   const [logOpen, setLogOpen] = useState(false);
   const [optionsOpen, setOptionsOpen] = useState(false);
+  const [masaOzetAcik, setMasaOzetAcik] = useState(false);
   // Görev K13B: Game Master yüzey aracı (savaş ekranı).
   const [surfacePick, setSurfacePick] = useState<SurfacePick>('oil');
   // Görev S2: Game Master nesne aracı.
@@ -2921,6 +2924,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                 <small className="pop-head">{B.sade5.menuBattle}</small>
                 {active && <button onClick={() => { setShowZones((v) => !v); setOptionsOpen(false); }}>{t().view.zones(showZones)}</button>}
                 {active && <button onClick={() => { setHazardOn((v) => { try { localStorage.setItem('rpg-battle-tehlike', v ? '0' : '1'); } catch { /* yok */ } return !v; }); setOptionsOpen(false); }}>{t().view.hazard(hazardOn)}</button>}
+                {odaHost && odaId && <button data-testid="masa-ozet-menu" onClick={() => { setMasaOzetAcik((v) => !v); setOptionsOpen(false); }}>▤ {t().masaOzeti.open}</button>}
                 <button onClick={() => cyclePolicy('player')}>{t().reactions.policy.player(t().reactions.policy[policies.player])}</button>
                 <button onClick={() => cyclePolicy('enemy')}>{t().reactions.policy.enemy(t().reactions.policy[policies.enemy])}</button>
                 <small className="pop-head">{B.sade5.menuView}</small>
@@ -4161,7 +4165,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     </div>
   ) : kararBar;
   const mesajDugmesi = odaHost || props.watch
-    ? <Suspense fallback={null}><OdaMesajDugmesi gm={!props.watch} {...(odaId ? { odaId } : {})} /></Suspense>
+    ? <Suspense fallback={null}><OdaMesajDugmesi gm={!props.watch} {...(odaId ? { odaId } : {})} />
+      {odaHost && odaId && masaOzetAcik && <MasaOzetiPenceresi odaId={odaId} state={session.state} onClose={() => setMasaOzetAcik(false)} />}</Suspense>
     : null;
   if (!portrait) {
     return (
