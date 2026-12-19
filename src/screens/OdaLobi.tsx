@@ -4,7 +4,7 @@
  * savaşı izle). Bağlantı ve oda çekirdeği `src/room/` (saf), uygulama yapıştırıcısı `odaCanli.ts`. Tembel: yalnız oda
  * ekranlarıyla (`OdaScreens`) yüklenir.
  */
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { t } from '../i18n';
 import type { Oda } from '../oda/model';
 import { addOnlineCopy, clearOnlineCopies, removeOnlineCopy, updateOnlineCopy } from '../oda/store';
@@ -26,6 +26,9 @@ import {
 const davetBaglantisi = (kod: string): string | null =>
   /^https?:$/.test(location.protocol) ? `${location.origin}${location.pathname}?oda=${kod}` : null;
 /** Görev ODA-7: kullanım koşulları bağlantısı (build'deki `VITE_ODA_KOSULLAR`; yoksa yalnız kısa kural notu). */
+/** Görev ODA-8a: Game Master'ın masa özeti (tembel). */
+const MasaOzetiPanel = lazy(() => import('./masa/MasaOzeti').then((m) => ({ default: m.MasaOzetiPanel })));
+
 const kosullarAdresi = (): string | null => { const u = (import.meta.env.VITE_ODA_KOSULLAR as string | undefined)?.trim(); return u && /^https:\/\//.test(u) ? u : null; };
 function KuralNotu() {
   const C = t().odaCevrimici;
@@ -137,6 +140,12 @@ export function OdaCevrimiciPanel(props: { room: Oda; onChange: (fn: (o: Oda) =>
           </ul>
           {uyeler.length > 1 && (
             <details className="help-fold"><summary>✉ {C.msgAllTitle}</summary><GmHerkeseMesaj odaId={room.id} /></details>
+          )}
+          {/* Görev ODA-8a: masa özeti (HP, yuvalar, kaynaklar, durumlar, eşya). */}
+          {uyeler.some((u) => u.kopyalar.size > 0) && (
+            <details className="help-fold" data-testid="masa-ozet-ac"><summary>▤ {t().masaOzeti.open}</summary>
+              <Suspense fallback={null}><MasaOzetiPanel odaId={room.id} {...(props.onEditCopy && host?.asama !== 'savas' && host?.asama !== 'kurulum' ? { onEditCopy: props.onEditCopy } : {})} /></Suspense>
+            </details>
           )}
           <div className="set-btns"><button type="button" className="ghost" onClick={() => { void kapat(); }}>{C.close}</button></div>
         </>
