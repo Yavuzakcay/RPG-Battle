@@ -207,6 +207,10 @@ const OdaMesajDugmesi = lazy(() => import('./screens/OdaMesaj').then((m) => ({ d
 /** Görev ODA-8c: ortak zar günlüğü (🎲; çevrimiçi odada GM ve oyuncu). */
 const ZarGunluguDugmesi = lazy(() => import('./screens/masa/ZarGunlugu').then((m) => ({ default: m.ZarGunluguDugmesi })));
 const MasaOzetiPenceresi = lazy(() => import('./screens/masa/MasaOzeti').then((m) => ({ default: m.MasaOzetiPenceresi })));
+// Görev ODA-8d: savaş sisi (yalnız görünüm; tembel parça).
+const SisKatmani = lazy(() => import('./screens/masa/SisKatmani'));
+const SisKalemi = lazy(() => import('./screens/masa/SisKatmani').then((m) => ({ default: m.SisKalemi })));
+const SisPaneli = lazy(() => import('./screens/masa/SisKatmani').then((m) => ({ default: m.SisPaneli })));
 // Kuyruk MB6: havada inme irtifa seçici (yalnız bu kipte yüklenir).
 const DismountPicker = lazy(() => import('./ui/DismountPicker'));
 // Hareketli harita katmanı (Adım 10c, Görev M): ayrı parça, savaş ekranı açılınca yüklenir.
@@ -255,6 +259,7 @@ import { hideBlockReason, hideCover, hideZones, revealPuff, tokenView, viewerOf 
 import { setViewerHpVis } from './oda/active';
 import { useWakeLock } from './ui/wakeLock';
 import { IZLEYICI_GM, alanGorunur, gmTuzaklari, jetonGorunumu, nesneGorunumu, type Izleyici } from './room/view';
+import type { SisArac } from './screens/masa/SisKatmani';
 import { MoralBar } from './ui/MoralBar';
 import { DamageChip, GlyphBadges, GlyphText } from './ui/glyph/Glyph';
 import { glyphLabel } from './ui/glyph/glyphs';
@@ -891,6 +896,9 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const [logOpen, setLogOpen] = useState(false);
   const [optionsOpen, setOptionsOpen] = useState(false);
   const [masaOzetAcik, setMasaOzetAcik] = useState(false);
+  // Görev ODA-8d: savaş sisi. `sisArac`: Game Master'ın araç kutusu (null: kapalı); `sisli`: bu cihazda sisli altıgenler.
+  const [sisArac, setSisArac] = useState<SisArac | null>(null);
+  const [sisli, setSisli] = useState<Set<string> | null>(null);
   // Görev K13B: Game Master yüzey aracı (savaş ekranı).
   const [surfacePick, setSurfacePick] = useState<SurfacePick>('oil');
   // Görev S2: Game Master nesne aracı.
@@ -1031,6 +1039,12 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const [fxNow, setFxNow] = useState(0);
   // Görev E1: oynayan tek seferlik efektler (hedef jetonların durum döngüsü durur; ekran bütçesi paylaşılır).
   const [fxShotInfo, setFxShotInfo] = useState<{ targets: Set<string>; count: number; loopBudget: number }>(() => ({ targets: new Set(), count: 0, loopBudget: MAX_ANIMATED }));
+  // Görev ODA-8d: sis yalnız çevrimiçi odada (oyuncu cihazı ya da çevrimiçi host). Oyuncuda ve Game Master'ın "Oyuncu
+  // gözüyle" önizlemesinde gövdesi bütünüyle sisteki parti dışı yaratık (düşman, sivil) çizilmez; kendi tarafın her zaman.
+  const sisAcik = !!props.watch || (odaHost && !!odaId);
+  const sisGizler = !!sisli && sisli.size > 0 && (!!props.watch || !!sisArac?.onizle);
+  const sisteGizli = (c: Combatant): boolean =>
+    sisGizler && !!c.pos && !(c.side === 'party' && !c.civilian) && bodyOf(state, c).every((h) => sisli!.has(hexKey(h)));
   const fxGeo = useMemo(() => ({ hexCenter, tokenCenter: (c: Combatant) => tokenCenter(state, c), hexW: HEX_W, hexH: HEX_H }), [state]);
   useEffect(() => {
     if (!rotating) return;
@@ -1580,6 +1594,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
 
   const onHex = (h: Offset) => {
     if (longPressed.current) { longPressed.current = false; return; }
+    // Görev ODA-8d: sisin sakladığı yaratığın altıgeni dokunulmaz (kart/hedef açılmaz; kural değil, motor reddetmez).
+    if (sisGizler && Object.values(state.combatants).some((c) => sisteGizli(c) && bodyOf(state, c).some((b) => sameHex(b, h)))) return;
     // Görev S2: Game Master nesne yerleştirir/kaldırır (kurulumda da; zar yok).
     // Görev OD1C: bekleyen hedef için altıgen işaretle / nesne seç.
     // Kuyruk KQ5 GH1: dokunuşun sahibi tek aktif araç (`ui/mapTools.ts`); hedef aracı yüzey/nesne çubuğu açık olsa da önce gelir.
@@ -2484,6 +2500,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
             // Görünen jetonlar; ölçek boyut sınıfından (data/token-sizes.json), mekanik olarak tek altıgen.
             const shown = Object.values(state.combatants)
               .filter((c) => c.pos && c.life !== 'dead' && (c.hp > 0 || c.life !== 'alive' || c.regenPending))
+              .filter((c) => !sisteGizli(c))
               .map((c) => ({ c, view: iz ? jetonGorunumu(c, iz) : tokenView(state, c, showHidden) }))
               .filter((x) => x.view !== 'invisible')
               .map((x) => ({ ...x, id: x.c.id, pos: x.c.pos as Offset, y: hexCenter(x.c.pos as Offset).y, scale: readableScale(tokenScaleAt(x.c, state), readable) }));
@@ -2587,6 +2604,12 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
             const moteItems: Array<Omit<SwarmMote, 'animated'>> = [];
             return [
               ground,
+              // Görev ODA-8d: savaş sisi (zemin efektlerinin ve nesnelerin üstünde, jetonların altında; yalnız çevrimiçi odada).
+              sisAcik && state.map ? (
+                <Suspense key="masa-sis" fallback={null}>
+                  <SisKatmani {...(odaId ? { odaId } : {})} gm={!props.watch} durum={state} hexPoints={hexPoints} onSisli={setSisli} onizle={!!sisArac?.onizle} dunya={cam.world} />
+                </Suspense>
+              ) : null,
               beams,
               ...ordered.map(({ c, view, scale: scale0 }) => {
                 // Kuyruk K71c (sürüm 58+): havadaki jeton irtifasıyla orantılı yukarıda, yerde gölgesi; Hava görünümünde seçili
@@ -2777,7 +2800,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
           })()}
           {floats.map((fl) => {
             const c = state.combatants[fl.targetId];
-            if (!c?.pos) return null;
+            if (!c?.pos || sisteGizli(c)) return null;
             const p = hexCenter(c.pos);
             const top = p.y - TOKEN_R * Math.min(1.2 * 5 / (state.hexFeet ?? 5), tokenScaleAt(c, state));
             // Sprite (yüklendiyse, hareket azaltma kapalıysa) emojinin yerine geçer; sayı hep kalır.
@@ -2810,7 +2833,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
           </Suspense>
           {outcomes.map((m) => {
             const c = state.combatants[m.targetId];
-            if (!c?.pos) return null;
+            if (!c?.pos || sisteGizli(c)) return null;
             const p = hexCenter(c.pos);
             const top = p.y - TOKEN_R * Math.min(1.2 * 5 / (state.hexFeet ?? 5), tokenScaleAt(c, state)) - 30;
             return (
@@ -2833,12 +2856,18 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
               </g>
             );
           })}
+          {/* Görev ODA-8d: Game Master sisi düzenlerken dokunuşu yakalar (en üstte). */}
+          {!props.watch && odaHost && odaId && sisArac?.duzenle && sisli && (
+            <Suspense fallback={null}>
+              <SisKalemi odaId={odaId} durum={state} arac={sisArac} dunya={cam.world} hexCenter={hexCenter} hexPoints={hexPoints} />
+            </Suspense>
+          )}
         </svg>
         </WorldLayer>
         {artError && <div className="art-error" role="alert">{B.artError(artError)}</div>}
 
         <div className="hud">
-          {cam.big && <CameraHud cam={cam} state={state} alerts={alerts} />}
+          {cam.big && <CameraHud cam={cam} state={state} alerts={sisGizler ? alerts.filter((h) => !sisli!.has(hexKey(h))) : alerts} {...(sisGizler ? { sisli: sisli!, gizli: sisteGizli } : {})} />}
           {/* Kuyruk KQ5 NU1: tek Nesne paneli + nesne kartı + harita aracı anahtarı (Yaratık / Nesne / Yüzey / Hedef; yalnız biri etkin). */}
           {state.map && (setup || mode === 'gmObject' || mode === 'gmSurface') && (() => {
             const N = t().nu1;
@@ -2890,7 +2919,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
               if (!c || c.summon?.gone) return null;
               const out = c.life === 'dead' || (c.hp <= 0 && c.life === 'alive' && !c.regenPending);
               // Karşı tarafın gizli savaşçısı sıra şeridinde de belli olmasın.
-              if ((iz ? jetonGorunumu(c, iz) : tokenView(state, c, showHidden)) === 'invisible') {
+              // Görev ODA-8d: sisin sakladığı yaratık da.
+              if (sisteGizli(c) || (iz ? jetonGorunumu(c, iz) : tokenView(state, c, showHidden)) === 'invisible') {
                 return <span key={id} role="listitem" className="strip-item unknown" aria-label="Bilinmeyen">?</span>;
               }
               return (
@@ -2927,6 +2957,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                 {active && <button onClick={() => { setShowZones((v) => !v); setOptionsOpen(false); }}>{t().view.zones(showZones)}</button>}
                 {active && <button onClick={() => { setHazardOn((v) => { try { localStorage.setItem('rpg-battle-tehlike', v ? '0' : '1'); } catch { /* yok */ } return !v; }); setOptionsOpen(false); }}>{t().view.hazard(hazardOn)}</button>}
                 {odaHost && odaId && <button data-testid="masa-ozet-menu" onClick={() => { setMasaOzetAcik((v) => !v); setOptionsOpen(false); }}>▤ {t().masaOzeti.open}</button>}
+                {odaHost && odaId && <button data-testid="masa-sis-menu" onClick={() => { setSisArac((a) => (a ? null : { duzenle: true, mod: 'ac', sekil: 'firca', boy: 1, onizle: false })); setOptionsOpen(false); }}>☁ {t().masaSis.menu}</button>}
                 <button onClick={() => cyclePolicy('player')}>{t().reactions.policy.player(t().reactions.policy[policies.player])}</button>
                 <button onClick={() => cyclePolicy('enemy')}>{t().reactions.policy.enemy(t().reactions.policy[policies.enemy])}</button>
                 <small className="pop-head">{B.sade5.menuView}</small>
@@ -4169,7 +4200,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const mesajDugmesi = odaHost || props.watch
     ? <Suspense fallback={null}><OdaMesajDugmesi gm={!props.watch} {...(odaId ? { odaId } : {})} />
       <ZarGunluguDugmesi gm={!props.watch} {...(odaId ? { odaId } : {})} />
-      {odaHost && odaId && masaOzetAcik && <MasaOzetiPenceresi odaId={odaId} state={session.state} onClose={() => setMasaOzetAcik(false)} />}</Suspense>
+      {odaHost && odaId && masaOzetAcik && <MasaOzetiPenceresi odaId={odaId} state={session.state} onClose={() => setMasaOzetAcik(false)} />}
+      {odaHost && odaId && sisArac && <SisPaneli odaId={odaId} arac={sisArac} onArac={setSisArac} onClose={() => setSisArac(null)} />}</Suspense>
     : null;
   if (!portrait) {
     return (

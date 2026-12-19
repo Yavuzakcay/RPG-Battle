@@ -104,6 +104,41 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
     `canavar-yetenekleri.json` dosyalarında yalnız anahtar sırasını değiştirdi (içerik aynı), onlar alınmadı.
 - **Doğrulama:** `c7fbd522` üstünde 9 dosyanın hepsi ve o arada eklenen test dosyaları yeşil; motor, kural sürümü ve canavar verisi
   değişmedi.
+## ODA-8d: Savaş sisi (2026-12-19; kural sürümü (158), SAVE_VERSION 43, karakter kayıt sürümü 4 değişmedi; ODA_PROTOKOL 3 → 4)
+
+- **Ne:** Game Master çevrimiçi odada harita başına sis açar (≡ ▸ Sis): fırça 1/3/5 (altıgen yarıçapı 0/1/2), dikdörtgen, aç ya da
+  kapat, her yeri aç/kapat, "Oyuncu gözüyle önizle". Game Master sisi yarı saydam görür, oyuncu opak. Tek cihazda sis yok.
+- **Gönderilen veri (kullanıcı kararı):** oyuncu cihazına yalnız oynanan haritanın **açık altıgenleri** gider (`sis_durum`: anahtar,
+  boyut, açık bit dizisi; `sis_fark`: açılan/kapanan dizinler). Öbür haritaların sisleri ve kapalı bölgeye dair başka masa verisi
+  hiç gönderilmez; sis kapalıysa `sis_durum null`. İstemcinin sis görünümü kopunca bırakılır, dönüşte host'tan yeniden gelir.
+- **Yalnız görünüm, sınır (⚠ açık nokta):** yapay zekâ, görüş, hedefleme, Algı, alan önizlemesi sisi bilmez; motor hiçbir şeyi
+  reddetmez. Savaş olayları ve durumu O3'teki gibi ham gider (istemci kendi reducer'ıyla aynı durumu kurar; özet denetimi buna
+  bağlı); sisteki düşmanın konumu tarayıcı araçlarıyla okunabilir. Bunu kapatmak sıkı mod ister (oyuncuya kırpılmış durum/olay,
+  §8 madde 1): ayrı karar ve büyük iş; Game Master panelindeki not bunu söyler.
+- **Açık iş: sıkı mod (kullanıcı kararı, 2026-12-19):** şimdilik yapılmaz; **ileride, yayın öncesi değerlendirilecek.** Kapsamı:
+  oyuncuya kendi görebildiği kadar kırpılmış durum ve olay (sisteki/gizlenmiş düşman konumu, Game Master'a gizli tuzak, gizli
+  zar), özet denetiminin kırpılmış duruma göre yeniden kurulması. O zamana dek sis yalnız görünüm katmanıdır.
+- **Oyuncu ekranında gizlenen:** gövdesi bütünüyle sisteki parti dışı yaratığın (düşman, sivil) jetonu, hasar/sonuç yazıları, mini
+  harita noktası, sıra şeridindeki yüzü (gizlenen gibi "?"), olay okları; o altıgene dokunuş yok sayılır (kart/hedef açılmaz).
+  Partinin jetonları sisin içinde de görünür. Sis zemin efektlerinin (su, aura, duvar) ve nesnelerin üstünde, jetonların altında;
+  dünyanın tamamı maskeyle örtülür (ızgara dışındaki harita görseli kenarı dahil), mini haritada sisli altıgen koyu.
+- **Harita anahtarı:** `<kimlik>:<varyant>:<ızgara>` + aynalıysa `:m` (aynı altıgenin zemini başka). Savaş başka haritaya geçince
+  o haritanın sisi (varsa) gider, dönünce eskisi.
+- **Saklama:** plandaki `Oda.masa.sis` yerine Game Master'ın canlı kaydı (`rpg-battle-oda-canli` `sisler`; diriltmede
+  `oncekiSisler`): oda kaydı ve `ODA_SURUM` değişmedi, savaş kaydına girmez. Kayıtlı savaş aynı odada açılınca sis canlı kayıttan.
+- **Yer:** arayüz plandaki `src/ui/masa/` yerine öbür masa araçlarıyla `src/screens/masa/SisKatmani.tsx` (tembel ≈8,5 kB);
+  `MapCamera.tsx` `CameraHud`'a isteğe bağlı `sisli`/`gizli` (mini harita).
+- **Determinizm testi:** her komutta Game Master sisi açar, fırçayla açar/kapatır, ara ara her yeri açar/kapatır; olaylar, durum,
+  `replay` açık/kapalı eşit, oyuncunun sisi host'unkiyle aynı (tohum 7, 21).
+- **Protokol 4:** yeni host mesajları `sis_durum`, `sis_fark` (istemci mesajı yok: düzenleme yalnız Game Master cihazında; yardımcı GM
+  ODA-8g). YAYIN-OTO merge'te önce aktarıcıyı (kod aynı) sonra uygulamayı yayınlar.
+- **Determinizm testindeki sürüm sabiti:** birlesik'te kural sürümü GOVDE-158 (PR #145) ile 157 → 158 oldu, ama ODA-8 testi
+  "kural 157" diyordu (birlesik'te kırmızıydı). Sabit 158'e güncellendi; ODA-8d kural sürümüne dokunmaz.
+- **Ana parça:** ODA-8d 458,05 kB'yi değiştirmedi; birlesik ile eşitledikten sonra 460,34 kB / 500 kB (artış birlesik'teki işlerden).
+- **Doğrulama:** typecheck; `src/room` (yeni `src/room/masa/sis.test.ts`), `src/screens/masa` (yeni `sisKatmani.test.tsx`), `src/i18n`,
+  `od1-oda`, `dikeyYerlesim`, `modulBaslatma`/`kancaYaprak` (154 test; eşitlemeden sonra oda/masa/i18n kümesi 132 test yeniden); build; `node scripts/oda8d-e2e.mjs --ekran` geçti (görüntü
+  `docs/oda-8/sis.png`: GM solda, oyuncu sağda; birlesik ile eşitledikten sonra yeniden geçti); check:harita geçti (166 varyant: v1 92, v2 74; düşen 0). check:ses çalıştırılmadı (dokunulmadı); tam `npm test`
+  çalıştırılmadı.
 
 ## ODA-8c: Ortak zar günlüğü (2026-12-19; kural sürümü 157, SAVE_VERSION 43, karakter kayıt sürümü 4 aynı; ODA_PROTOKOL 2 → 3)
 

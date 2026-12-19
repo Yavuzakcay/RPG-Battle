@@ -83,7 +83,7 @@ async function masa(oncekiZarlar?: ZarKaydi[]) {
 
 describe('ODA-8c: zar günlüğü odada', () => {
   it('protokol 3; zar mesajları doğrulanır ve istemciden gidebilenler ayrı', () => {
-    expect(ODA_PROTOKOL).toBe(3);
+    expect(ODA_PROTOKOL).toBeGreaterThanOrEqual(3);
     expect(mesajMi({ t: 'zar_at', istekId: 'q', ifade: '1d20', gorunurluk: 'herkes' })).toBe(true);
     expect(mesajMi({ t: 'zar_at', istekId: 'q', ifade: '1d20', gorunurluk: 'gizli' })).toBe(false);
     expect(mesajMi({ t: 'zar_at', istekId: 'q', ifade: '1d20', gorunurluk: 'gm', etiket: 'x'.repeat(61) })).toBe(false);

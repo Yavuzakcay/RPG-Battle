@@ -810,6 +810,12 @@ export const TR_EXTRA = {
     newCount: (n: number): string => `${n} yeni zar`,
     close: 'Kapat',
   },
+  masaSis: {
+    title: 'Savaş sisi', menu: 'Sis', close: 'Kapat', enabled: 'Bu haritada sis açık',
+    mode: 'Araç', reveal: 'Aç', hide: 'Kapat', shape: 'Biçim', brush: (n: number) => `Fırça ${n}`, rect: 'Dikdörtgen',
+    edit: 'Haritaya dokununca değiştir', preview: 'Oyuncu gözüyle önizle', revealAll: 'Her yeri aç', hideAll: 'Her yeri kapat',
+    note: 'Yalnız görünüm: oyunculara yalnız açık alanlar gider. Kurallar (görüş, hedefleme, yapay zekâ) sisi bilmez; savaş olaylarındaki konumlar tarayıcı araçlarıyla okunabilir.',
+  },
   roomRules: {
     title: 'Oda kuralları', help: 'Oda kurarken seçilir. Her savaşta aynı kalır.',
     carry: 'Taşıma yükü', carryHelp: { off: 'Ağırlık gösterilir, sınır yok.', srd: 'Güç × 15 lb üstü taşınamaz.', tiered: 'Ağırlaştıkça yavaşlar.' } as Record<string, string>,

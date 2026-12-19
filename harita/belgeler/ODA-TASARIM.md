@@ -611,6 +611,18 @@ Oda kodu geçici kalır (24 saat); **kampanya** ayrı ve kalıcı: oyuncular, no
 
 ### 11.5 Savaş sisi (Faz C)
 
+**Uygulandı (ODA-8d, 2026-12-19):** saf `src/room/masa/sis.ts` (`haritaAnahtari` = `<kimlik>:<varyant>:<ızgara>[:m]`, aynalı ayrı;
+bit dizisi base64, `sisDegistir`, `fircaDizinleri`, `dikdortgenDizinleri`, `sisGorunumu`, `farkiUygula`), host `sisEtkin`/`sisAltigen`/
+`sisHepsi` (yalnız oynanan harita), protokol 4 `sis_durum`/`sis_fark` (yalnız host → üye). Kullanıcı kararı (2026-12-19): oyuncu
+cihazına sisin **yalnız açık altıgenleri** gider; Game Master'ın öbür haritalardaki sisleri ve kapalı bölgeye dair başka masa
+verisi gönderilmez. Savaş olayları O3'teki gibi ham gider (bu katman görünüm; sıkı mod ayrı karar, §8 madde 1). Sis kaydı
+`Oda.masa.sis` yerine Game Master'ın canlı kaydında (`rpg-battle-oda-canli` `sisler`; diriltmede sürer, `ODA_SURUM` aynı).
+Arayüz `src/screens/masa/SisKatmani.tsx` (tembel; §11.13 masa parçası): sis zemin efektlerinin ve nesnelerin üstünde, jetonların
+altında; dünyanın tamamı maskeyle örtülür (ızgara dışı görsel kenarı dahil). Oyuncuda ve "Oyuncu gözüyle" önizlemede gövdesi
+bütünüyle sisteki parti dışı yaratığın jetonu, hasar yazısı, mini harita noktası, sıra şeridi yüzü ("?") ve olay okları
+çizilmez; o altıgene dokunuş yok sayılır. Fırça 1/3/5 ve dikdörtgen; dokunarak düzenleme kamerayı kaydırmaz (düzenlemeyi kapatınca
+kamera aynen).
+
 GM'in açıp kapattığı alanlar; **yalnız görünüm**, oyuncunun görüş modelinden (`sightConditions`, karanlık, gece görüşü) ayrı.
 
 - **Veri:** `Sis { haritaAnahtari: '<kimlik>:<varyant>:<izgara>', acik: string (bit dizisi, base64; altıgen sırası haritanın ızgara

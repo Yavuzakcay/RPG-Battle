@@ -16,6 +16,7 @@ import type { OzelKayit } from './host';
 import { karakterFarki } from './karakter';
 import { mesajMi, OZEL_MESAJ_AZAMI, type HostMesaji, type IstemciMesaji, type OdaOzeti, type RedNedeni, type SurumBilgisi } from './protocol';
 import { gunlugeEkle, ZAR_GUNLUK_AZAMI, zarIfadesiCoz, etiketDuz, type ZarGorunurluk, type ZarKaydi, type ZarRedNedeni } from './masa/zar';
+import { farkiUygula, type SisGorunumu } from './masa/sis';
 import { dinleyiciler, type BaglantiDurumu, type Rol, type RoomTransport, type Zarf } from './transport';
 
 export type IstemciOlayi =
@@ -46,6 +47,8 @@ export type IstemciOlayi =
   /** Görev ODA-8c: masa zarı geldi (`yeni`: tek kayıt; geçmiş eşitlemesinde yok), ya da atış reddedildi. */
   | { tur: 'zar'; yeni?: ZarKaydi }
   | { tur: 'zar_red'; istekId: string; neden: ZarRedNedeni }
+  /** Görev ODA-8d: oynanan haritanın sisi değişti (`sis` alanında). */
+  | { tur: 'sis' }
   | { tur: 'baglanti'; d: BaglantiDurumu };
 
 export interface IstemciSecenek {
@@ -174,6 +177,9 @@ export class OdaIstemci {
   }
   okundu(): void { this.okunmamis = 0; }
 
+  /** Görev ODA-8d: oynanan haritanın sisi (yalnız açık altıgenler; null: sis yok). */
+  sis: SisGorunumu | null = null;
+
   /** Görev ODA-8c: masa zarı günlüğü (eskiden yeniye; yalnız görebildiklerin). */
   zarGunlugu: ZarKaydi[] = [];
   private zarSayaci = 0;
@@ -225,6 +231,8 @@ export class OdaIstemci {
     switch (m.t) {
       case 'kabul':
         this.anahtar = m.anahtar; this.rol = m.rol;
+        // Görev ODA-8d: sis host'tan yeniden gelir (kopukken kaldırılmış olabilir).
+        if (this.sis) { this.sis = null; this.ol.yay({ tur: 'sis' }); }
         this.ol.yay({ tur: 'kabul', anahtar: m.anahtar, rol: m.rol });
         return;
       case 'red': this.ol.yay({ tur: 'red', neden: m.neden, ...(m.ayrinti ? { ayrinti: m.ayrinti } : {}) }); return;
@@ -282,6 +290,12 @@ export class OdaIstemci {
         this.ol.yay({ tur: 'zar' });
         return;
       case 'zar_red': this.ol.yay({ tur: 'zar_red', istekId: m.istekId, neden: m.neden }); return;
+      case 'sis_durum': this.sis = m.sis; this.ol.yay({ tur: 'sis' }); return;
+      case 'sis_fark': {
+        const yeni = farkiUygula(this.sis, m.haritaAnahtari, m.ac, m.kapa);
+        if (yeni !== this.sis) { this.sis = yeni; this.ol.yay({ tur: 'sis' }); }
+        return;
+      }
       case 'uye_durumu': {
         // oda_durumu da gelir; burada yalnız üyenin bağlantısı/kararı anında güncellenir.
         const u = this.oda?.uyeler.find((x) => x.istemciId === m.istemciId);
