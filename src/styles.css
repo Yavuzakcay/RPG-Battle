@@ -815,12 +815,12 @@ header.brand .brand-title { font-family: Cinzel, "Cinzel Decorative", "Trajan Pr
   margin: -6px 0 0; color: var(--ink); text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35); }
 header.brand .brand-tools { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 4px; }
 
-/* Görev BASLIK-FONT: özgün başlık yazı tipi (Mahser Drakon, public/font/ ← python -X utf8 scripts/font-donustur.py) yalnız başlıklarda.
+/* Görev BASLIK-FONT: özgün başlık yazı tipi (Mahser Hex Drakon, public/font/ ← python -X utf8 scripts/font-donustur.py) yalnız başlıklarda.
    Tarayıcı dosyayı ancak bu aileyle çizilen bir öğe ekrana gelince indirir (JS ana parçasına girmez); swap: önce yedek serif,
    yüklenince değişir. Tek ağırlık (Regular): sahte kalın yok. Gövde metin, düğmeler, tablolar, günlük ve sayılar sistem fontunda kalır. */
-@font-face { font-family: "Mahser Drakon"; src: url("/font/MahserDrakon-Regular.woff2") format("woff2");
+@font-face { font-family: "Mahser Hex Drakon"; src: url("/font/MahserHexDrakon-Regular.woff2") format("woff2");
   font-weight: 400; font-style: normal; font-display: swap; }
-:root { --font-baslik: "Mahser Drakon", Cinzel, "Cormorant Garamond", Georgia, "Times New Roman", serif; }
+:root { --font-baslik: "Mahser Hex Drakon", Cinzel, "Cormorant Garamond", Georgia, "Times New Roman", serif; }
 header.brand .brand-title, main.app h1, main.app section.panel > h2, .home-card-text > strong,
 .wiz-card > h2, .wiz-character > h3, .seruven-head > strong, .dex-card > h2, .ddk-cstrip span, .ddk-plate strong {
   font-family: var(--font-baslik); font-weight: 400; font-synthesis: none; }

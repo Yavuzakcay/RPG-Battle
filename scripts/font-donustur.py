@@ -1,5 +1,5 @@
-# Görev BASLIK-FONT: başlık yazı tipi (Mahser Drakon) → public/font/ (woff2; brotli yoksa woff).
-# Kaynak: assets-ham/font/MahserDrakon-Regular.ttf (yoksa .woff; depo dışı ham) ya da --kaynak <dosya>; depoda yalnız woff2 kalır.
+# Görev BASLIK-FONT: başlık yazı tipi (Mahser Hex Drakon; eski Mahser Drakon iptal) → public/font/ (woff2; brotli yoksa woff).
+# Kaynak: assets-ham/font/MahserHexDrakon-Regular.ttf (yoksa .woff; depo dışı ham) ya da --kaynak <dosya>; depoda yalnız woff2 kalır.
 # Meta veri: name tablosunda Copyright (0) ve Designer (9) satırı TELIF olarak yazılır;
 # glifler ve diğer tablolar olduğu gibi kalır (fontTools kayıpsız yeniden paketler).
 # Türkçe denetimi: ç ğ ı i ö ş ü Ç Ğ İ Ö Ş Ü (+ â î û Â Î Û) fontun cmap'inde yoksa uyarır (tarayıcı o harfi yedek fonttan çizer).
@@ -12,10 +12,10 @@ import sys
 
 from fontTools.ttLib import TTFont
 
-AD = 'MahserDrakon-Regular'
+AD = 'MahserHexDrakon-Regular'
 KAYNAK_KLASOR = os.path.join('assets-ham', 'font')
 HEDEF_KLASOR = os.path.join('public', 'font')
-TELIF = 'Mahşer Drakon — Dice & Hex için ChatGPT (OpenAI) ile üretilmiş özgün yazı tipi'
+TELIF = 'Mahşer Hex Drakon — Dice & Hex için ChatGPT (OpenAI) ile üretilmiş özgün yazı tipi'
 YAZAR = TELIF
 TURKCE = 'çğıiöşüÇĞİÖŞÜâîûÂÎÛ'
 

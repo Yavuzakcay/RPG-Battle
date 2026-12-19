@@ -42,12 +42,12 @@ function Kolon(props: { lang: 'tr' | 'en' }) {
 function Sayfa() {
   const [durum, setDurum] = useState('bekliyor');
   useEffect(() => {
-    document.fonts.load('32px "Mahser Drakon"', 'çğıiöşüÇĞİÖŞÜ').then((f) => setDurum(f.length ? 'yuklendi' : 'yok'), () => setDurum('hata'));
+    document.fonts.load('32px "Mahser Hex Drakon"', 'çğıiöşüÇĞİÖŞÜ').then((f) => setDurum(f.length ? 'yuklendi' : 'yok'), () => setDurum('hata'));
   }, []);
   return (
     <div data-font={durum} style={{ display: 'flex', gap: 12, background: '#161e25', minHeight: '100vh' }}>
       <Kolon lang="tr" /><Kolon lang="en" />
-      <p style={{ position: 'fixed', right: 8, bottom: 4, margin: 0, color: '#97a8b4', fontSize: 12 }}>Mahser Drakon: {durum}</p>
+      <p style={{ position: 'fixed', right: 8, bottom: 4, margin: 0, color: '#97a8b4', fontSize: 12 }}>Mahser Hex Drakon: {durum}</p>
     </div>
   );
 }
