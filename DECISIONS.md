@@ -2,6 +2,18 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## REGRESYON-MORA-UZMANLIK: eski sürüm kâğıt boss imzaları (2026-12-19; kural sürümü 157, SAVE_VERSION 43 aynı)
+
+- **Belirti:** `src/sim/yz114Regresyon.test.ts` Mora'nın 112 (tohum 7) ve 113 (tohum 7, 8) kısa savaş imzalarında kırmızı; aynı
+  neden `yz119Regresyon`, `yz121Regresyon`, `bossAtolyeRegresyon` Mora satırlarını da kırıyordu (Tarvok, Hex, senaryolar yeşil).
+- **Bisect:** ilk kötü commit `33b967db` (BECERI-SRD fikstür düzeltmesi: Mora `data/kagit-dusmanlar.json` `expertise: ["arcana"]`,
+  Wizard Scholar). Öncesi `7984ea11` yeşil.
+- **Kanıt (veri düzeltmesi, davranış değil):** iki ağacın olay akışları (112/7, 113/7, 113/8) karşılaştırıldı; tek fark savaşçı
+  kopyasındaki `skills.arcana` 11 → 17. Zar, karar, olay sayısı aynı; eski kayıt/replay olayların kendi kopyasını kullandığı için
+  etkilenmez. Kural sürümüne bağlamak yanlış olurdu (uzmanlık kâğıt verisi, kural değil).
+- **Karar:** altınlar yeniden üretilmedi (eski ağaçlardan alınmış kalır). `bossSignature` (`src/sim/bossEsya113Regresyon.test.ts`)
+  `canEk` kalıbıyla kâğıdın `expertise` alanını süzer (altınlar uzmanlıksız kâğıtla alındı; Tarvok/Hex'te alan yok).
+
 ## ODA-8 planı: masa araçları (2026-12-19; plan, onay bekliyor; kural sürümü 157, SAVE_VERSION 43, karakter kayıt sürümü 4 aynı)
 
 - **Kapsam:** D&D Beyond kıyasından on masa aracı; plan `harita/belgeler/ODA-TASARIM.md` §11, kod yok.
