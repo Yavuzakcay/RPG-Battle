@@ -28,7 +28,7 @@
    "11": "Astrolog"
   },
   "sorcerer": {
-   "1": "Ejderha Büyücülüğü",
+   "1": "Pulkanat",
    "2": "Alevbaz",
    "3": "Ceren Ürperten",
    "4": "İlahi Kan",
@@ -46,11 +46,11 @@
    "5": "İlkelliğin",
    "6": "Kutsal Hiddet",
    "7": "Heybet",
-   "8": "Çılgın Savaşçı",
+   "8": "Berserker",
    "9": "Geride Kalanın"
   },
   "bard": {
-   "1": "Bilgi",
+   "1": "Kadim Bilgi",
    "2": "Ağıt",
    "3": "Akrobat",
    "4": "Arzu",
@@ -83,7 +83,7 @@
   },
   "fighter": {
    "1": "Şahin Gözlü",
-   "2": "Hat Bekçisi",
+   "2": "Çapkın Kavalye",
    "3": "Hissi Kablel",
    "4": "Pehlivan",
    "5": "Pehlivan (dev/büyüme hali)",
@@ -96,7 +96,7 @@
    "12": "Gladyatör (champion; ayrı sayfa gladiator-*.jpg, CC 2026-11-19)"
   },
   "monk": {
-   "1": "Açık El",
+   "1": "Sadelik",
    "2": "Yıldız Ruhu",
    "3": "Diyojen",
    "4": "Azizlik",
@@ -109,7 +109,7 @@
    "11": "Yaşlı Bilge"
   },
   "paladin": {
-   "1": "Bağlılık",
+   "1": "Sadakat",
    "2": "Antik",
    "3": "Asi",
    "4": "Biat",
