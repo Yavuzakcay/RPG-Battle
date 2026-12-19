@@ -211,6 +211,10 @@ const MasaOzetiPenceresi = lazy(() => import('./screens/masa/MasaOzeti').then((m
 const SisKatmani = lazy(() => import('./screens/masa/SisKatmani'));
 const SisKalemi = lazy(() => import('./screens/masa/SisKatmani').then((m) => ({ default: m.SisKalemi })));
 const SisPaneli = lazy(() => import('./screens/masa/SisKatmani').then((m) => ({ default: m.SisPaneli })));
+// Görev ODA-8e: işaret ve çizim (masa katmanı; tembel parça).
+const CizimKatmani = lazy(() => import('./screens/masa/CizimKatmani'));
+const CizimKalemi = lazy(() => import('./screens/masa/CizimKatmani').then((m) => ({ default: m.CizimKalemi })));
+const CizimPaneli = lazy(() => import('./screens/masa/CizimKatmani').then((m) => ({ default: m.CizimPaneli })));
 // Kuyruk MB6: havada inme irtifa seçici (yalnız bu kipte yüklenir).
 const DismountPicker = lazy(() => import('./ui/DismountPicker'));
 // Hareketli harita katmanı (Adım 10c, Görev M): ayrı parça, savaş ekranı açılınca yüklenir.
@@ -260,6 +264,7 @@ import { setViewerHpVis } from './oda/active';
 import { useWakeLock } from './ui/wakeLock';
 import { IZLEYICI_GM, alanGorunur, gmTuzaklari, jetonGorunumu, nesneGorunumu, type Izleyici } from './room/view';
 import type { SisArac } from './screens/masa/SisKatmani';
+import type { CizimArac } from './screens/masa/CizimKatmani';
 import { MoralBar } from './ui/MoralBar';
 import { DamageChip, GlyphBadges, GlyphText } from './ui/glyph/Glyph';
 import { glyphLabel } from './ui/glyph/glyphs';
@@ -899,6 +904,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   // Görev ODA-8d: savaş sisi. `sisArac`: Game Master'ın araç kutusu (null: kapalı); `sisli`: bu cihazda sisli altıgenler.
   const [sisArac, setSisArac] = useState<SisArac | null>(null);
   const [sisli, setSisli] = useState<Set<string> | null>(null);
+  // Görev ODA-8e: işaret ve çizim aracı (null: panel kapalı; çevrimiçi odada herkes).
+  const [cizimArac, setCizimArac] = useState<CizimArac | null>(null);
   // Görev K13B: Game Master yüzey aracı (savaş ekranı).
   const [surfacePick, setSurfacePick] = useState<SurfacePick>('oil');
   // Görev S2: Game Master nesne aracı.
@@ -2856,6 +2863,13 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
               </g>
             );
           })}
+          {/* Görev ODA-8e: çizgiler ve işaretler (jetonların üstünde), araç açıkken kalem dokunuşu yakalar. */}
+          {sisAcik && state.map && (
+            <Suspense fallback={null}>
+              <CizimKatmani {...(odaId ? { odaId } : {})} gm={!props.watch} durum={state} />
+              {cizimArac && !(sisArac?.duzenle && sisli) && <CizimKalemi {...(odaId ? { odaId } : {})} gm={!props.watch} arac={cizimArac} dunya={cam.world} />}
+            </Suspense>
+          )}
           {/* Görev ODA-8d: Game Master sisi düzenlerken dokunuşu yakalar (en üstte). */}
           {!props.watch && odaHost && odaId && sisArac?.duzenle && sisli && (
             <Suspense fallback={null}>
@@ -2957,7 +2971,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                 {active && <button onClick={() => { setShowZones((v) => !v); setOptionsOpen(false); }}>{t().view.zones(showZones)}</button>}
                 {active && <button onClick={() => { setHazardOn((v) => { try { localStorage.setItem('rpg-battle-tehlike', v ? '0' : '1'); } catch { /* yok */ } return !v; }); setOptionsOpen(false); }}>{t().view.hazard(hazardOn)}</button>}
                 {odaHost && odaId && <button data-testid="masa-ozet-menu" onClick={() => { setMasaOzetAcik((v) => !v); setOptionsOpen(false); }}>▤ {t().masaOzeti.open}</button>}
-                {odaHost && odaId && <button data-testid="masa-sis-menu" onClick={() => { setSisArac((a) => (a ? null : { duzenle: true, mod: 'ac', sekil: 'firca', boy: 1, onizle: false })); setOptionsOpen(false); }}>☁ {t().masaSis.menu}</button>}
+                {odaHost && odaId && <button data-testid="masa-sis-menu" onClick={() => { setSisArac((a) => (a ? null : { duzenle: true, mod: 'ac', sekil: 'firca', boy: 1, onizle: false })); setCizimArac(null); setOptionsOpen(false); }}>☁ {t().masaSis.menu}</button>}
+                {sisAcik && <button data-testid="masa-cizim-menu" onClick={() => { setCizimArac((a) => (a ? null : { mod: 'kalem', renk: 1, kalinlik: 1, omur: 'tur' })); setSisArac((a) => (a ? { ...a, duzenle: false } : a)); setOptionsOpen(false); }}>✎ {t().masaCizim.menu}</button>}
                 <button onClick={() => cyclePolicy('player')}>{t().reactions.policy.player(t().reactions.policy[policies.player])}</button>
                 <button onClick={() => cyclePolicy('enemy')}>{t().reactions.policy.enemy(t().reactions.policy[policies.enemy])}</button>
                 <small className="pop-head">{B.sade5.menuView}</small>
@@ -4201,7 +4216,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     ? <Suspense fallback={null}><OdaMesajDugmesi gm={!props.watch} {...(odaId ? { odaId } : {})} />
       <ZarGunluguDugmesi gm={!props.watch} {...(odaId ? { odaId } : {})} />
       {odaHost && odaId && masaOzetAcik && <MasaOzetiPenceresi odaId={odaId} state={session.state} onClose={() => setMasaOzetAcik(false)} />}
-      {odaHost && odaId && sisArac && <SisPaneli odaId={odaId} arac={sisArac} onArac={setSisArac} onClose={() => setSisArac(null)} />}</Suspense>
+      {odaHost && odaId && sisArac && <SisPaneli odaId={odaId} arac={sisArac} onArac={setSisArac} onClose={() => setSisArac(null)} />}
+      {cizimArac && <CizimPaneli {...(odaId ? { odaId } : {})} gm={!props.watch} arac={cizimArac} onArac={setCizimArac} onClose={() => setCizimArac(null)} />}</Suspense>
     : null;
   if (!portrait) {
     return (

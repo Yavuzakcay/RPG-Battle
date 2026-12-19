@@ -1985,3 +1985,17 @@ input[type="range"]:disabled { accent-color: var(--off); }
 .masa-sis-satir > button { min-height: 36px; }
 .masa-sis-satir > button[aria-pressed="true"] { outline: 2px solid var(--accent, #e0b04a); }
 .masa-sis-not { margin: 0; font-size: 0.8rem; opacity: 0.8; }
+/* Görev ODA-8e: işaret ve çizim (jetonların üstünde; dokunuşu yalnız kalem yakalar). */
+.masa-cizim, .masa-cizim-taslak { pointer-events: none; }
+.masa-cizim polyline, .masa-cizim-taslak { fill: none; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 2px rgb(0 0 0 / 0.7)); }
+.masa-cizim .omur-tur { stroke-dasharray: none; opacity: 0.92; }
+.masa-cizim-taslak { opacity: 0.7; }
+.masa-isaret .halka { fill: none; stroke: currentColor; stroke-width: 4; animation: masa-isaret 1s ease-out 3; transform-origin: center; }
+.masa-isaret .nokta { fill: currentColor; stroke: #000; stroke-width: 2; }
+.masa-isaret text { fill: #fff; font-size: 20px; font-weight: 700; text-anchor: middle; paint-order: stroke; stroke: #000; stroke-width: 4px; }
+@keyframes masa-isaret { from { transform: scale(0.4); opacity: 1; } to { transform: scale(2.2); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .masa-isaret .halka { animation: none; } }
+.masa-cizim-panel { position: fixed; top: 60px; right: 60px; z-index: 62; width: min(300px, calc(100vw - 76px)); display: grid; gap: 8px; padding: 10px 12px;
+  background: var(--panel, #1b2230); color: var(--ink, #eee); border: 1px solid rgb(255 255 255 / 0.15); border-radius: 10px; box-shadow: 0 6px 24px rgb(0 0 0 / 0.5); }
+.masa-cizim-palet { gap: 4px; }
+.masa-cizim-palet > button { width: 28px; min-width: 28px; height: 28px; min-height: 28px; padding: 0; border-radius: 50%; border: 2px solid rgb(0 0 0 / 0.5); }
