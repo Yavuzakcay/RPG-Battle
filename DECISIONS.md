@@ -2,6 +2,39 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ODA-8e: İşaret ve çizim (2026-12-19; kural sürümü (158), SAVE_VERSION 43, karakter kayıt sürümü 4 değişmedi; ODA_PROTOKOL 4 → 5)
+
+- **Ne:** çevrimiçi odada herkes (≡ ▸ Çizim) haritaya çizer, işaret koyar, kendi çizgisini siler; Game Master herkesinkini
+  siler, "Hepsini sil" ve "Oyuncular çizip işaretleyebilir" anahtarı onda. Kalem, işaret, silgi; 8 renk, 3 kalınlık; ömür "Sıra
+  değişince" ya da "Savaş bitince". Çizgiler jetonların üstünde; işaret 3 sn yanıp söner, çizenin adıyla. Tek cihazda yok.
+- **Protokol 5 (⚠ plandan sapma):** plan "aynı dalda ise 4" diyordu; 8d (protokol 4) ayrı PR'da yayınlandığı için yeni mesajlar
+  5'e çıkardı. Yeni istemci mesajları `isaret`, `cizim_ekle`, `cizim_sil`; host mesajları `isaret_goster`, `cizim_durum`,
+  `cizim_eklendi`, `cizim_silindi`. Sonraki dilimlerin protokol numaraları birer kayar (8f 6, 8g 7, 8j 8). YAYIN-OTO merge'te önce
+  aktarıcıyı (kod aynı) sonra uygulamayı yayınlar.
+- **Veri:** çizgi bitince tek mesaj (nokta nokta değil), 1 birime nicemli, en çok 200 nokta; host en çok 300 çizgi tutar (en
+  eskisi düşer), çizginin kimliğini ve sahibini host verir (üye başkasının kimliğiyle çizemez). Çizgi çizildiği haritanın
+  anahtarıyla tutulur (sisle aynı anahtar); oyuncuya yalnız oynanan haritanın çizgileri gider. Hız kovası (§11.0): işaret 2/sn,
+  çizgi 20/dk; Game Master'a sınır yok.
+- **Ömür:** `tur` çizgileri sıra (tur ya da sıradaki) değişince, hepsi savaş bitince ve yeni savaşta (kayıttan yükleme dahil)
+  silinir; bitmiş savaşa çizgi eklenmez. İşaret hiç saklanmaz. Çizimler savaşa, kayda ve Game Master'ın canlı kaydına girmez:
+  diriltilen odada çizgi yok.
+- **Denetim:** "Oyuncular çizebilir" host'ta tutulur (plandaki `masaAyar.cizim` yerine; oda kaydına girmez, varsayılan açık);
+  kapalıyken oyuncunun işareti ve çizgisi alınmaz, kalemi dokunuşu yakalamaz, kendi çizgisini panelden silebilir. İzleyici
+  çizmez. Sustur (§10.6) üyenin çizgilerini siler ve susturma sürdükçe işaret/çizgisini almaz; susturma kalkınca silinenler geri
+  gelmez (plandaki "saklar" silme olarak uygulandı).
+- **İşaret biçimi (⚠ plandan sapma):** plandaki "uzun basma ya da Alt+tık" yerine panelin İşaret aracı: savaşın dokunuşlarıyla
+  (seçim, hedef, kamera) çakışmasın diye. Araç kapalıyken harita aynen çalışır.
+- **Sis ile:** sis düzenlenirken kalem dokunuşu yakalamaz; ≡ ▸ Sis çizim aracını kapatır, ≡ ▸ Çizim sis düzenlemesini durdurur.
+  Çizgi sisin içinde de görünür (Game Master'ın çizgisi sisteki yeri işaret edebilir; yalnız çizgiyi gösterir).
+- **Yer:** arayüz plandaki `src/ui/masa/` yerine öbür masa araçlarıyla `src/screens/masa/CizimKatmani.tsx` (tembel ≈8,9 kB);
+  ana parça 460,34 kB / 500 kB (değişmedi).
+- **Determinizm testi:** her komutta oyuncu ve Game Master işaret koyar, çizer (`tur`/`savas`), ara ara siler; olaylar, durum,
+  `replay` açık/kapalı eşit, oyuncunun çizgileri host'unkiyle aynı, savaş olaylarında çizim yok (tohum 7, 21).
+- **Doğrulama:** typecheck; `src/room` (yeni `src/room/masa/cizim.test.ts`), `src/screens/masa` (yeni `cizimKatmani.test.tsx`),
+  `src/i18n`, `modulBaslatma`, `kancaYaprak`, `dikeyYerlesim` 22 dosya 145 test geçti; build geçti; `npm run check:harita` 166
+  varyant, düşen 0; tarayıcıda `node scripts/oda8e-e2e.mjs --ekran` geçti (ekran görüntüsü `docs/oda-8/cizim.png`, GM solda,
+  oyuncu sağda). Tam `npm test` ve `check:ses` çalıştırılmadı.
+
 ## ALT-AD-DENETIM: Çapkın Kavalye adı geri geldi, alt sınıf ad kayıtları eşitlendi (2026-12-19; kural sürümü, SAVE_VERSION ve karakter kayıt sürümü aynı)
 
 - **Bulgu:** "Hat Bekçisi" yazım hatası değil, 2026-11-21 telif temizliğinde (`77fe3e693`) 26 alt sınıf adıyla birlikte bilerek
