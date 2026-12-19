@@ -8,14 +8,16 @@ import type { BattleEvent, BattleState, Command } from '../battle/types';
 import type { SavedCharacter } from '../rules/builder';
 import { yamaGecerli, type Yama } from './karakter';
 import { ZAR_ETIKET_AZAMI, ZAR_GORUNURLUKLER, ZAR_GUNLUK_AZAMI, ZAR_IFADE_AZAMI, ZAR_REDLER, zarKaydiMi, type ZarGorunurluk, type ZarKaydi, type ZarRedNedeni } from './masa/zar';
+import { SIS_ANAHTAR_AZAMI, dizinListesiMi, sisGorunumuMu, type SisGorunumu } from './masa/sis';
 import type { Rol } from './transport';
 
 /**
  * Protokol sürümü: mesaj biçimi değişince artar (katılımda eşit olmalı). 2: Görev ODA-6 (canlı karakter kâğıdı
  * `karakter_degistir`/`karakter_degisti`, özel mesaj `ozel_mesaj`/`ozel_yanit`/`ozel_alindi`). 3: Görev ODA-8c (ortak zar
- * günlüğü `zar_at`/`zar_kaydi`/`zar_gecmisi`/`zar_red`).
+ * günlüğü `zar_at`/`zar_kaydi`/`zar_gecmisi`/`zar_red`). 4: Görev ODA-8d (savaş sisi `sis_durum`/`sis_fark`; yalnız host →
+ * oyuncu, yalnız açık altıgenler).
  */
-export const ODA_PROTOKOL = 3;
+export const ODA_PROTOKOL = 4;
 /** Görev ODA-6b: özel mesajın azami uzunluğu (karakter). */
 export const OZEL_MESAJ_AZAMI = 500;
 /** Tek mesajın azami boyutu (JSON karakter sayısı); büyük `anlik` parçalanır. */
@@ -110,6 +112,10 @@ export type HostMesaji =
   /** Görev ODA-8c: katılan/dönen üyeye görebildiği son zarlar (eskiden yeniye). */
   | { t: 'zar_gecmisi'; kayitlar: ZarKaydi[] }
   | { t: 'zar_red'; istekId: string; neden: ZarRedNedeni }
+  /** Görev ODA-8d: oynanan haritanın sisi (yalnız açık altıgenler; null: sis yok). Katılımda ve sis/harita değişince. */
+  | { t: 'sis_durum'; sis: SisGorunumu | null }
+  /** Görev ODA-8d: aynı haritada açılan/kapanan altıgen dizinleri. */
+  | { t: 'sis_fark'; haritaAnahtari: string; ac: number[]; kapa: number[] }
   | { t: 'komut_red'; istekId: string; neden: 'yetki' | 'gecersiz' | 'bekle' | 'izleyici'; hata?: string }
   | { t: 'zar_iste'; istekId: string; istek: unknown }
   | { t: 'tepki_sor'; istekId: string; istek: unknown; sureMs: number }
@@ -155,6 +161,8 @@ const DENETIM: Record<string, (m: Record<string, unknown>) => boolean> = {
     && ZAR_GORUNURLUKLER.includes(m.gorunurluk as ZarGorunurluk) && opt(m.etiket, (e): e is string => str(e) && e.length <= ZAR_ETIKET_AZAMI),
   zar_kaydi: (m) => zarKaydiMi(m.kayit),
   zar_gecmisi: (m) => arr(m.kayitlar) && m.kayitlar.length <= ZAR_GUNLUK_AZAMI && m.kayitlar.every(zarKaydiMi),
+  sis_durum: (m) => m.sis === null || sisGorunumuMu(m.sis),
+  sis_fark: (m) => str(m.haritaAnahtari) && (m.haritaAnahtari as string).length <= SIS_ANAHTAR_AZAMI && dizinListesiMi(m.ac) && dizinListesiMi(m.kapa),
   zar_red: (m) => str(m.istekId) && ZAR_REDLER.includes(m.neden as ZarRedNedeni),
   zar_cevap: (m) => str(m.istekId) && (m.otomatik === true || (arr(m.degerler) && m.degerler.every(num))),
   tepki_cevap: (m) => str(m.istekId),
