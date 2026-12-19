@@ -2,6 +2,13 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## TEST-TUTSAK-EJDERHA: setup-ui Volkan ejderha listesi (2026-12-19; kural sürümü 157, SAVE_VERSION 43 aynı)
+
+- **Belirti:** `src/screens/setup-ui.test.tsx` "uyuyan-ejderha seçilince ejderha …" kırmızı: liste beklenenden bir uzun (`tutsak-dragon`).
+- **Neden:** LAV-GOLU-153 (`25b4f54d`) Captive Dragon'u uyuyan ejderha varyantının seçilebilir listesine bilerek ekledi
+  (`harita/volkan/volkan-boss.json`, DECISIONS LAV-GOLU-153 "Captive Dragon"); test güncellenmemişti. Kod/veri değişmedi, yalnız beklenen
+  liste ve test adı güncellendi.
+
 ## REGRESYON-MORA-UZMANLIK: eski sürüm kâğıt boss imzaları (2026-12-19; kural sürümü 157, SAVE_VERSION 43 aynı)
 
 - **Belirti:** `src/sim/yz114Regresyon.test.ts` Mora'nın 112 (tohum 7) ve 113 (tohum 7, 8) kısa savaş imzalarında kırmızı; aynı
