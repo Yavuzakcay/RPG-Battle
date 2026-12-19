@@ -15,6 +15,7 @@ import { kanonikJson, ozet } from './hash';
 import type { OzelKayit } from './host';
 import { karakterFarki } from './karakter';
 import { mesajMi, OZEL_MESAJ_AZAMI, type HostMesaji, type IstemciMesaji, type OdaOzeti, type RedNedeni, type SurumBilgisi } from './protocol';
+import { gunlugeEkle, ZAR_GUNLUK_AZAMI, zarIfadesiCoz, etiketDuz, type ZarGorunurluk, type ZarKaydi, type ZarRedNedeni } from './masa/zar';
 import { dinleyiciler, type BaglantiDurumu, type Rol, type RoomTransport, type Zarf } from './transport';
 
 export type IstemciOlayi =
@@ -42,6 +43,9 @@ export type IstemciOlayi =
   | { tur: 'karakter_degisti'; karakterId: string; onceki?: SavedCharacter; kopya: SavedCharacter; rev: number; kimden: string; alanlar: string[]; cakisan?: string[] }
   /** Görev ODA-6b: Game Master'dan özel mesaj geldi. */
   | { tur: 'ozel'; kayit: OzelKayit }
+  /** Görev ODA-8c: masa zarı geldi (`yeni`: tek kayıt; geçmiş eşitlemesinde yok), ya da atış reddedildi. */
+  | { tur: 'zar'; yeni?: ZarKaydi }
+  | { tur: 'zar_red'; istekId: string; neden: ZarRedNedeni }
   | { tur: 'baglanti'; d: BaglantiDurumu };
 
 export interface IstemciSecenek {
@@ -170,6 +174,20 @@ export class OdaIstemci {
   }
   okundu(): void { this.okunmamis = 0; }
 
+  /** Görev ODA-8c: masa zarı günlüğü (eskiden yeniye; yalnız görebildiklerin). */
+  zarGunlugu: ZarKaydi[] = [];
+  private zarSayaci = 0;
+  /** Masa zarı at (host atar, sonuç `zar` olayıyla gelir). İfade/etiket bu cihazda da denetlenir: hatalıysa gönderilmez. */
+  zarAt(ifade: string, gorunurluk: ZarGorunurluk, etiket?: string): { istekId: string } | { hata: ZarRedNedeni } {
+    const z = zarIfadesiCoz(ifade);
+    if ('hata' in z) return z;
+    const e = etiketDuz(etiket);
+    if (typeof e === 'object') return e;
+    const istekId = `z${++this.zarSayaci}-${Date.now().toString(36)}`;
+    this.gonder({ t: 'zar_at', istekId, ifade: z.metin, gorunurluk, ...(e ? { etiket: e } : {}) });
+    return { istekId };
+  }
+
   /** Görev ODA-2: kendi karakterinin komutu (host yetkiyi denetler, olaylar yayınla gelir). İstek kimliği döner. */
   komutGonder(cmd: Command): string {
     const istekId = `${this.istemciId}-${++this.istekSayaci}`;
@@ -253,6 +271,17 @@ export class OdaIstemci {
         this.ol.yay({ tur: 'ozel', kayit });
         return;
       }
+      case 'zar_kaydi': {
+        if (this.zarGunlugu.some((x) => x.id === m.kayit.id)) { this.sayac.yinelenen++; return; }
+        this.zarGunlugu = gunlugeEkle(this.zarGunlugu, m.kayit);
+        this.ol.yay({ tur: 'zar', yeni: m.kayit });
+        return;
+      }
+      case 'zar_gecmisi':
+        this.zarGunlugu = m.kayitlar.slice(-ZAR_GUNLUK_AZAMI);
+        this.ol.yay({ tur: 'zar' });
+        return;
+      case 'zar_red': this.ol.yay({ tur: 'zar_red', istekId: m.istekId, neden: m.neden }); return;
       case 'uye_durumu': {
         // oda_durumu da gelir; burada yalnız üyenin bağlantısı/kararı anında güncellenir.
         const u = this.oda?.uyeler.find((x) => x.istemciId === m.istemciId);
