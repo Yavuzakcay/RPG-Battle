@@ -2,6 +2,31 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ODA-7 dağıtımı: varsayılan internet adresi, kapanış düzeltmesi, uyku/uyanma sınaması (2026-12-19; kural sürümü 156, SAVE_VERSION 43, karakter kayıt sürümü 4, oda protokolü 2 aynı)
+
+- **Kullanıcı kararı:** aktarıcı Cloudflare'e dağıtıldı (`wss://dice-hex-oda.dicehex.workers.dev/oda`); adres uygulamada herkese
+  açık varsayılan olur, `.env.local` ezer; hesap/token yok. Bulut ortamına ağ izni verilmedi; canlı sınamayı kullanıcı kendi
+  bilgisayarında koşar.
+- **Varsayılan adres:** `data/oda-sunucu.json` `internet` (yalnız adres ve not; test anahtar listesini denetler). Sıra
+  `internetSunucusu()`: yerel ayar `rpg-battle-oda-sunucu` (`kapali` = kapalı) → `VITE_ODA_URL` (tanımlı ama boşsa internet
+  kapalı) → varsayılan. Sonuç: Game Master oda açınca önce internet denenir, ulaşılamazsa yerel ağ/sekme (önceki sıra, adres
+  artık her build'de var). Testler gerçek sunucuya bağlanmaz: `src/test-setup.ts` `vi.stubEnv('VITE_ODA_URL', '')`; eski
+  tarayıcı betikleri (`oda-sekme-e2e`, `oda6-e2e`, `oda-ag-e2e`) `kapali` ayarıyla. Test `src/screens/odaSunucu.test.ts`.
+- **Sunucu düzeltmesi (yeniden dağıtım gerekir):** `webSocketClose` kapanış el sıkışmasını tamamlar (`ws.close`, 1005/1006 → 1000).
+  2025-09-01 uyumluluk tarihinde çalışma ortamı kendiliğinden yanıtlamıyor; istemcinin düzgün kapattığı bağlantıda `close`
+  olayı gecikiyor, `oda-cf-e2e` B5 (GM'in ağı koptu → yeniden sahiplenme) bu yüzden zaman aşımına düştü. Uyumluluk tarihi
+  değiştirilmedi (başka davranışları da değiştirir).
+- **Tanı çerçevesi:** `{"k":"tani"}` → `{k:'tani', dogum, geriYuklenen}` yalnız sorana (oda içeriği yok, çekirdeğe girmez).
+  Uzun boşluktan sonra `dogum` değiştiyse nesne uyumuş ve uyanmıştır. ⚠ Hız sınırının dışında; ucuz ve bilgi sızdırmaz sayıldı.
+- **Uyku/uyanma sonucu:** yerel `wrangler dev` (workerd) nesneyi gerçekten uyutuyor: `oda-cf-e2e --uyku 30` H adımı yeni örneği ve
+  2 geri yüklenen soketi gördü; uyanıştan sonra oyuncu → GM, GM → oyuncu ve yeni katılım çalıştı. Tarayıcı sınaması 40 sn
+  beklemeden sonra mesaj + ✓ aldı, bağlantı kopmadı. Canlı Cloudflare'de koşulmadı (bulut ortamının vekili WebSocket
+  yükseltmesini geçirmiyor); komutlar, beklenen çıktı ve 90 sn bekleme `oda-sunucu-cf/README.md` §5. Betiklere `--canli`
+  (`data/oda-sunucu.json` adresi) ve `--uyku <sn>` (canlıda 90) eklendi; canlıda hız sınırı adımı atlanır.
+- **Uygulama adresi:** Cloudflare Pages adımları README §6 (`wrangler pages project create`, `pages deploy ..\dist`; 13 500 dosya,
+  en büyüğü 3,3 MB, ücretsiz plan sınırlarının içinde). `IZINLI_KOKENLER` isteğe bağlı kaldı: yerel ve APK kökenlerini de
+  kapsamazsa onlarda internet odası açılmaz, her `wrangler deploy`'da yeniden verilmeli.
+
 ## ODA-7: internet odası (Cloudflare Workers + Durable Objects) (2026-12-18; kural sürümü 156, SAVE_VERSION 43, karakter kayıt sürümü 4, oda protokolü 2 aynı)
 
 - **Kullanıcı kararları:** barındırma Cloudflare Workers + Durable Objects (Fly.io yedek, uygulanmadı); plandaki güvenlik tasarımı aynen
