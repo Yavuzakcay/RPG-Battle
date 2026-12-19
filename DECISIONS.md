@@ -2,6 +2,21 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ODA-8 planı: masa araçları (2026-12-19; plan, onay bekliyor; kural sürümü 157, SAVE_VERSION 43, karakter kayıt sürümü 4 aynı)
+
+- **Kapsam:** D&D Beyond kıyasından on masa aracı; plan `harita/belgeler/ODA-TASARIM.md` §11, kod yok.
+- **Önerilen kararlar (onaya bağlı):** masa katmanı savaş durumuna, olaylara, replay'e ve savaş kaydına girmez; yetkili taraf GM
+  cihazı; "yalnız GM" verisi (gizli zar, GM notu) host'ta süzülür, hiç gönderilmez (sis O3 düzeyinde, yalnız görünüm). Ortak zarı
+  host atar. Kampanya önce GM cihazında (dışa aktarma), bulut yedeği isteğe bağlı ve açık rızayla Durable Object (kampanya başına
+  SQLite nesnesi); paylaşım bağlantısı D1'de, iptal edilebilir, 30 gün. Kimlik hesapsız cihaz anahtarı (GM anahtarı kalıbı, kurtarma
+  kodu), Google/Supabase sonra bağlantı olarak. Kendi haritan sunucuda saklanmaz (GM cihazı + odada parçalı aktarım), kayıt biçimi
+  `ozel:<özet>` kimliğiyle aynı.
+- **Sürümler:** `ODA_PROTOKOL` mesaj kümesini değiştiren her PR'da +1 (3…7); `ODA_SURUM` 2 aynı (isteğe bağlı alanlar), kampanya ayrı
+  anahtar ve `KAMPANYA_SURUM` 1.
+- **Sıra:** özet paneli → hazır karşılaşma → zar günlüğü → sis → işaret/çizim → kampanya + notlar → yardımcı GM → bulut yedeği →
+  paylaşım → kendi haritan. Düşürülebilir: kendi haritan, paylaşım bağlantısı, bulut yedeği.
+- **Açık:** bulut yedeği ve paylaşım bağlantısı için KVKK yurt dışına aktarım ve gizlilik metni avukat onayı; "engelle" Faz B'de.
+
 ## ODA-7 dağıtımı: varsayılan internet adresi, kapanış düzeltmesi, uyku/uyanma sınaması (2026-12-19; kural sürümü 156, SAVE_VERSION 43, karakter kayıt sürümü 4, oda protokolü 2 aynı)
 
 - **Kullanıcı kararı:** aktarıcı Cloudflare'e dağıtıldı (`wss://dice-hex-oda.dicehex.workers.dev/oda`); adres uygulamada herkese
