@@ -69,6 +69,11 @@ export interface IstemciSecenek {
   uyar?: (metin: string) => void;
   /** Görev ODA-4: yeniden bağlanmada yeni bağlantı (verilmezse `yenidenBaglan` çalışmaz). */
   yeniBaglanti?: () => RoomTransport;
+  /**
+   * Görev ODA-8f: bu cihazın kampanya sırrı (`kampanyaSirri(cihazSırrı, kampanyaId)`); verilmezse ya da null dönerse
+   * kampanyalı odaya kimliksiz (yeni oyuncu olarak) katılır.
+   */
+  kampanyaKaniti?: (kampanyaId: string) => string | null;
 }
 
 export class OdaIstemci {
@@ -77,6 +82,8 @@ export class OdaIstemci {
   anahtar: string | undefined;
   rol: Rol | null = null;
   oda: OdaOzeti | null = null;
+  /** Görev ODA-8f: oda bir kampanyaya bağlıysa kimliği (host `kampanya_sor` yolladı). */
+  kampanyaId: string | null = null;
   /** Savaş durumu (lobide null). */
   durum: BattleState | null = null;
   /** Yerel günlük: `taban` sıradan başlayan olaylar (tam günlükte taban 0). */
@@ -118,8 +125,8 @@ export class OdaIstemci {
    * Aynı bağlantı üstünden yeniden `katil` (anahtarla). Görev ODA-4: elinde savaş varsa `sonSeq` + `donem`: host aynı
    * dönemdeyse yalnız eksik olayları yollar.
    */
-  katilGonder(): void {
-    this.gonder({ t: 'katil', istemciId: this.istemciId, ad: this.s.ad, ...(this.anahtar ? { anahtar: this.anahtar } : {}), ...(this.durum ? { sonSeq: this.sonrakiSeq, donem: this.donem } : {}), ...this.s.surum });
+  katilGonder(kampanya?: { kampanyaId: string; kampanyaSir: string | null }): void {
+    this.gonder({ t: 'katil', istemciId: this.istemciId, ad: this.s.ad, ...(this.anahtar ? { anahtar: this.anahtar } : {}), ...(this.durum ? { sonSeq: this.sonrakiSeq, donem: this.donem } : {}), ...this.s.surum, ...(kampanya ?? {}) });
   }
 
   /**
@@ -258,6 +265,14 @@ export class OdaIstemci {
         return;
       case 'red': this.ol.yay({ tur: 'red', neden: m.neden, ...(m.ayrinti ? { ayrinti: m.ayrinti } : {}) }); return;
       case 'onay_bekle': this.ol.yay({ tur: 'onay_bekle' }); return;
+      case 'kampanya_sor': {
+        // Görev ODA-8f: aynı `katil` bu kampanyanın kanıtıyla yeniden (sırrın kendisi değil: cihaz sırrından türetilen kampanya sırrı).
+        this.kampanyaId = m.kampanyaId;
+        let sir: string | null = null;
+        try { sir = this.s.kampanyaKaniti?.(m.kampanyaId) ?? null; } catch { sir = null; }
+        this.katilGonder({ kampanyaId: m.kampanyaId, kampanyaSir: sir });
+        return;
+      }
       case 'oda_durumu': {
         const { t: _t, ...oda } = m;
         this.oda = oda;
