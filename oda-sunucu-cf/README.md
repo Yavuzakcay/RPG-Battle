@@ -226,7 +226,8 @@ npx wrangler pages deploy ..\dist --project-name dice-hex --branch birlesik
 "İnternet" yazmalı. Davet bağlantısı `https://dice-hex.pages.dev/?oda=ABCDEFGH` olarak çıkar; oyuncu açınca "Odaya
 katıl" ekranı kodla gelir.
 
-5. Oyun güncellenince 1. ve 3. adımı tekrarla.
+5. Oyun güncellenince 1. ve 3. adımı tekrarla. §8 kurulduktan sonra buna gerek yok: `birlesik`'e her merge kendiliğinden
+   yayınlar.
 
 İsteğe bağlı: aktarıcıyı yalnız kendi uygulama adresine açmak (`IZINLI_KOKENLER`). Dikkat: bu ayar başka kökenleri
 reddeder: yerel `npm run dev`, yerel ağ sunucusu ve APK'nın kökeni de listede olmalı, yoksa onlarda internet odası
@@ -254,3 +255,100 @@ npx wrangler deploy
 
 Durable Object sınıfı yeniden adlandırılırsa ya da silinirse `wrangler.toml`'a yeni bir `[[migrations]]` satırı gerekir;
 `OdaNesnesi` adı değişmedikçe gerekmez.
+
+## 8. Otomatik yayın (GitHub Actions; Görev YAYIN-OTO)
+
+`.github/workflows/yayin.yml`: `birlesik`'e her merge'te (ve Actions'tan elle) sırayla
+
+1. `npm run typecheck` + `npm run build` (başarısızsa hiçbir şey yayınlanmaz),
+2. aktarıcı yalnız etkilendiyse (`oda-sunucu-cf/` ya da Worker paketine giren `src/room/` dosyası son başarılı yayından bu
+   yana değiştiyse) veya `ODA_PROTOKOL` değiştiyse `wrangler deploy` + `/saglik` denetimi (önce sunucu),
+3. `dist` → Cloudflare Pages `dice-hex`, dal `birlesik` (üretim).
+
+PR'lar yayınlamaz. Bir adım başarısızsa sonrakiler çalışmaz; Cloudflare'deki önceki sürüm yerinde kalır (Worker ve Pages
+yüklemeleri bütün ya da hiç). Günlük: GitHub → **Actions** → **Yayın (birlesik → Cloudflare)** → çalıştırma; özet sayfanın
+altında. Sırlar yalnız GitHub'da, depoya hiçbir şey yazılmaz. **Bu adımları ilk merge'ten önce yap** (yoksa ilk çalıştırma
+"sır yok" diye durur; bir şey bozulmaz, sırları ekleyip *Re-run jobs* de).
+
+### 8.1 Cloudflare API token'ı (yalnız Workers ve Pages)
+
+1. Tarayıcıda <https://dash.cloudflare.com/profile/api-tokens> aç (ya da sağ üstte profil simgesi → **My Profile** → soldan
+   **API Tokens**).
+2. **Create Token** → en altta **Create Custom Token** → **Get started**.
+3. **Token name**: `dice-hex-github-yayin`.
+4. **Permissions** (ikinci satır için **+ Add more**):
+   - `Account` · `Workers Scripts` · `Edit`
+   - `Account` · `Cloudflare Pages` · `Edit`
+5. **Account Resources**: `Include` · kendi hesabın. **Client IP Address Filtering** boş. **TTL** istersen bitiş tarihi
+   (ör. bir yıl sonra; bitince yenisini oluşturup sırrı güncellersin).
+6. **Continue to summary** → **Create Token**. Token yalnız bir kez gösterilir: **Copy** ile kopyala, hiçbir dosyaya ya da
+   sohbete yapıştırma, doğrudan 8.3'te GitHub'a gir.
+7. Hesap kimliği (Account ID): panelde soldan **Workers & Pages** → sağ sütunda **Account ID** → kopyala. Ya da PowerShell:
+
+```powershell
+cd C:\Projeler\RPG-Battle\oda-sunucu-cf
+npx wrangler whoami
+```
+
+İlk yayında "Authentication error [code: 10000]" çıkarsa token'a üçüncü izin olarak `Account` · `Account Settings` · `Read`
+ekle (**API Tokens** → token'ın yanında **⋯** → **Edit**).
+
+### 8.2 Pages projesi var mı?
+
+```powershell
+cd C:\Projeler\RPG-Battle\oda-sunucu-cf
+npx wrangler pages project list
+```
+
+Listede `dice-hex` yoksa §6'nın 2. adımındaki `pages project create` komutunu çalıştır. Ad farklıysa (ör. `dice-hex-oyun`)
+8.4'te `PAGES_PROJE` değişkenine yaz.
+
+### 8.3 GitHub'da "yayin" ortamı ve sırlar
+
+1. <https://github.com/Yavuzakcay/RPG-Battle/settings/environments> → **New environment** → ad `yayin` → **Configure environment**.
+2. **Deployment branches and tags** → **No restriction** yerine **Selected branches and tags** → **Add deployment branch or tag
+   rule** → `birlesik` → **Add rule**. (Böylece sırlar yalnız `birlesik`'teki iş akışına açılır; başka dala itilen değiştirilmiş
+   bir iş akışı onları göremez.)
+3. Aynı sayfada **Environment secrets** → **Add environment secret**:
+   - Name `CLOUDFLARE_API_TOKEN`, Value: 8.1'deki token → **Add secret**
+   - Name `CLOUDFLARE_ACCOUNT_ID`, Value: hesap kimliği → **Add secret**
+
+PowerShell'le de olur ([GitHub CLI](https://cli.github.com/) kuruluysa; değer komut satırına yazılmaz, sorulur):
+
+```powershell
+gh auth login
+```
+
+```powershell
+gh secret set CLOUDFLARE_API_TOKEN --env yayin --repo Yavuzakcay/RPG-Battle
+```
+
+```powershell
+gh secret set CLOUDFLARE_ACCOUNT_ID --env yayin --repo Yavuzakcay/RPG-Battle
+```
+
+(Ortamı yine 1–2. adımlarla tarayıcıdan oluştur; dal kuralı CLI'da yok.)
+
+### 8.4 İsteğe bağlı değişkenler (sır değil)
+
+**Settings** → **Secrets and variables** → **Actions** → **Variables** sekmesi → **New repository variable**:
+
+- `PAGES_PROJE`: Pages proje adı `dice-hex` değilse.
+- `IZINLI_KOKENLER`: aktarıcıyı yalnız bu kökenlere açar (§6'daki uyarı geçerli); boşsa herkese açık.
+- `VITE_ODA_BILDIR`, `VITE_ODA_KOSULLAR`: §6'daki bildirim ve kullanım koşulları adresleri (`.env.local`'in Actions karşılığı).
+  `VITE_ODA_URL` verilmez; aktarıcı adresi `data/oda-sunucu.json`'dan.
+
+### 8.5 İlk çalıştırma ve denetim
+
+1. **Actions** sekmesi → soldan **Yayın (birlesik → Cloudflare)** → **Run workflow** → Branch `birlesik` → ilk seferde
+   **Oda aktarıcısını (Worker) değişmemiş olsa da yayınla** kutusunu işaretle → **Run workflow**.
+2. Çalıştırma yeşil biterse özet sayfasında aktarıcı kararı ve oyun adresi yazar. Denetim:
+
+```powershell
+(Invoke-WebRequest https://dice-hex-oda.dicehex.workers.dev/saglik).Content
+```
+
+Tarayıcıda `https://dice-hex.pages.dev` → **Oda kur** → oda → **Çevrimiçi aç**: kodun yanında "İnternet".
+
+3. Kırmızı biterse kırmızı adımı aç, günlüğün sonundaki `::error::` satırı nedeni söyler. Düzeltip yeniden merge et ya da
+   **Re-run jobs**. Token'ı yenilemek: 8.1'de yeni token → 8.3'te sırrın yanında kalem simgesi → yeni değer.
