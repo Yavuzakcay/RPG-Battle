@@ -188,6 +188,14 @@ export function PlateText(props: { name: string; tag?: string }) {
     if (!el || !box) return;
     const name = el.querySelector('strong') as HTMLElement | null, tag = el.querySelector('em') as HTMLElement | null;
     if (!name) return;
+    // Ölçüm DOM'u doğrudan değiştirir; sonuç önceki durumla aynıysa React yeniden yazmaz (ResizeObserver ve font yüklenince
+    // yeniden ölçümde iki satır/etiket kaybolurdu). Bu yüzden sonuç DOM'a da yazılır (BASLIK-FONT).
+    const done = (f: PlateFit) => {
+      el.style.fontSize = f.px ? `${f.px}px` : '';
+      el.dataset.tag = f.tag ? '1' : ''; el.dataset.lines = String(f.lines); el.dataset.cut = f.cut ? '1' : '';
+      el.classList.toggle('ddk-plate-cut', f.cut);
+      setFit(f);
+    };
     const run = () => {
       el.style.fontSize = '';
       el.dataset.lines = '1'; el.dataset.cut = ''; el.dataset.tag = '1';
@@ -206,10 +214,10 @@ export function PlateText(props: { name: string; tag?: string }) {
       for (const [withTag, lines] of tries) {
         // etiketle en çok PLATE_TAG_MIN_PX'e kadar küçülür; daha küçüğü gerekiyorsa etiket düşer, ad büyük kalır
         for (let px = max; px >= (withTag ? Math.max(PLATE_MIN_PX, PLATE_TAG_MIN_PX) : PLATE_MIN_PX); px -= 0.5) {
-          if (fits(px, withTag, lines)) { setFit({ px, tag: withTag, lines, cut: false }); return; }
+          if (fits(px, withTag, lines)) { done({ px, tag: withTag, lines, cut: false }); return; }
         }
       }
-      setFit({ px: PLATE_MIN_PX, tag: false, lines: 1, cut: true });
+      done({ px: PLATE_MIN_PX, tag: false, lines: 1, cut: true });
     };
     run();
     const ro = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(run);
