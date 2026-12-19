@@ -86,7 +86,7 @@ kez), `reachToHex` (gövdenin en yakın altıgeninden), `auraGap`; sığma `move
    değişirdi. Aura merkezi Large'da üçgenin köşesi (çapa).
 2. **Yarığa düşen gövde**: çapa en yakın yarık altıgenine iner; gövdenin geri kalanının sığması denetlenmez.
 3. **Uçuş bitişi**: havadaki büyük gövde indiğinde altındaki zemin (lav, yarık) yeniden denetlenmez.
-4. **Koni/çizgi çıkışı** büyük yaratıkta çapadan (gövde kenarından değil); gizlenme yeri, bataklık çapadan (bilerek tek altıgen).
+4. **Koni/çizgi çıkışı** kural sürümü 158'den beri (Görev ALAN-CIKIS-158) gövde kenarından, yayılım gövdeden, sahibi alanda değil; 157 ve altında çapadan. Gizlenme yeri, bataklık çapadan (bilerek tek altıgen).
 5. Serüven ve yolculuk savaşları bayrağı açmaz (yalnızca Game Master kurulumu); simülasyonda yok.
 6. Yeni taktik yok (K73): büyük yaratık için ayrı yaklaşma/çevreleme davranışı.
 
