@@ -2,6 +2,22 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## TEST-PILOT-BUMERANG: pilot testinde bumerang ilkeli (2026-12-19; kural sürümü 157, SAVE_VERSION 43 aynı)
+
+- **Belirti:** `src/battle/paket/pilot.test.ts` "her ilkel en az bir kez kullanılmış" kırmızı: `ILKEL_ADLARI`'ndaki `bumerang` hiçbir kurgusal
+  fikstürde yok.
+- **Neden:** BUMERANG PR 1 (`9b40f4f2`, kural 147) ilkeli şemaya ekledi (`ilkelSema.test.ts` sayımı da güncellendi) ama kapsam fikstürü eklemedi.
+- **Düzeltme:** `tests/fixtures/paket-147.json` (tek kurgusal Ranger alt sınıfı, tek özellik `bumerang` `bekleme: 1`; `validatePack` temiz),
+  pilot testinin kapsam kümesine eklendi. `bumerang` savaşta yalnız eşya katmanından okunur (`create.ts` `bumerangProps(ib.bag)`); fikstür
+  yalnız şema kapsamı içindir, `paket-136.json`'daki `silahOzelligi` ile aynı kalıp. Motor ve veri değişmedi.
+
+## TEST-TUTSAK-EJDERHA: setup-ui Volkan ejderha listesi (2026-12-19; kural sürümü 157, SAVE_VERSION 43 aynı)
+
+- **Belirti:** `src/screens/setup-ui.test.tsx` "uyuyan-ejderha seçilince ejderha …" kırmızı: liste beklenenden bir uzun (`tutsak-dragon`).
+- **Neden:** LAV-GOLU-153 (`25b4f54d`) Captive Dragon'u uyuyan ejderha varyantının seçilebilir listesine bilerek ekledi
+  (`harita/volkan/volkan-boss.json`, DECISIONS LAV-GOLU-153 "Captive Dragon"); test güncellenmemişti. Kod/veri değişmedi, yalnız beklenen
+  liste ve test adı güncellendi.
+
 ## BASLIK-FONT-DRACONIC: başlık yazı tipi ailesi Draconic (2026-12-19; kural ve kayıt sürümü aynı, yalnız görünüm)
 
 - **Değişim:** font ailesinin son adı "Draconic" (kullanıcı kararı). Mahşer Drakon (v1.005) ve taslak "Mahşer Hex Drakon" iptal; ikisi de
