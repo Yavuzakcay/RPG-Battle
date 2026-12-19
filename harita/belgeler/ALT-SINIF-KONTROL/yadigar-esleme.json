@@ -22,6 +22,7 @@
    "wizard-asa-A-duzeltme-hattat-aldatma-diriltme-harp.jpg": "tekil",
    "wizard-asa-B-ilk-serap-sinak-simya-tezahur-uzay-zamanalti-harita.png": "tekil",
    "wizard-asa-C-sinak-simya-zamanalti.jpg": "tekil",
+   "wizard-asa-harita-pusula.jpg": "tekil",
    "yadigar-paradoks-saat-3-secenek.jpg": "tekil",
    "yadigar-dunganga-halhal-ceren-halhal-sepet.jpg": "tekil",
    "yadigar-lanet-halhal-lanetli-hortlak-gulyabani.jpg": "tekil",
@@ -241,6 +242,11 @@
     "sayfa": "yadigar-lanet-lanetli-hortlak-gulyabani-kargisci.jpg",
     "satir": 3,
     "not": "eski Gulyabani halhalı"
+   },
+   {
+    "sayfa": "wizard-asa-B-ilk-serap-sinak-simya-tezahur-uzay-zamanalti-harita.png",
+    "hucre": 7,
+    "not": "eski Harita asası (tomar + pusula, çekiç görünümlü), yerine wizard-asa-harita-pusula"
    }
   ]
  },
@@ -1135,10 +1141,10 @@
     ],
     "imza_harita": [
      {
-      "sayfa": "wizard-asa-B-ilk-serap-sinak-simya-tezahur-uzay-zamanalti-harita.png",
-      "hucre": 7,
+      "sayfa": "wizard-asa-harita-pusula.jpg",
+      "hucre": 1,
       "durum": "kesin",
-      "nesne": "asa"
+      "nesne": "pusulalı asa"
      }
     ],
     "siginak-ogretisi": [

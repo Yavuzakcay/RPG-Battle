@@ -2,6 +2,109 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ALT-AD-DENETIM: Çapkın Kavalye adı geri geldi, alt sınıf ad kayıtları eşitlendi (2026-12-19; kural sürümü, SAVE_VERSION ve karakter kayıt sürümü aynı)
+
+- **Bulgu:** "Hat Bekçisi" yazım hatası değil, 2026-11-21 telif temizliğinde (`77fe3e693`) 26 alt sınıf adıyla birlikte bilerek
+  değişmişti; 2026-12-05 avukat onayı (ICERIK-DEPOYA) yeni adlarla olan paketi kapsıyor.
+- **Karar (kullanıcı, 2026-12-19):** yalnız `capkin-kavalye` "Çapkın Kavalye"ye döner; öbür adlar aynı kalır,
+  `harita/belgeler/ALT-AD-DENETIM.md` tablosunda (24 ad: 22 paket + `life-domain`, `oath-of-devotion`) kullanıcı kararına bekler.
+  Avukat onayı "Hat Bekçisi" adıyla verilmişti; bu ad değişikliği onaydan sonra.
+- **İngilizce ad:** "Line Keeper" yerine "Dashing Gallant" (temizlik öncesi İngilizce ad kayıtta yok; "Cavalier" yayıncı alt sınıf adı
+  olduğu için seçilmedi). Kullanıcı değiştirebilir.
+- **Eşitlenen kayıtlar:** `icerik-liste.txt` (capkin-kavalye; samuray "Ronin" → "Yeniçeri", KANCA-122'den kalmıştı),
+  `data/dungeondex-gorsel-esleme.json` `ad`, hücre etiketleri (`data/jeton-hucre-sirasi.json`, `scripts/toplu-kesim.py`; SRD
+  hücrelerinde Çılgın Savaşçı/Bilgi/Açık El/Bağlılık/Ejderha Büyücülüğü oyundaki adın kısa hâline; "İblis Hamisi" `ALT_AD` kararı
+  olduğu için kaldı), `PAKET-HATA-TARAMA.md`. Geçmiş DECISIONS girdileri yeniden yazılmadı.
+- **Değişmeyen:** kimlikler, özellik adları, mekanik, kayıtlar; eski karakterler kimlikle açılır.
+- **Doğrulama:** typecheck ve build geçti (ana parça 460,34 kB / 500 kB); `as2`, `gorselEsleme`, `wizardJeton`, `clericJeton` dahil
+  12 test dosyası 136 test geçti; `check:icerik` 12 paket, 0 hata.
+## IKON-HARITA-GURZ: pusulalı Harita Asası, dumansız Tütsü Gürzü (2026-12-19; kural ve kayıt sürümü aynı, yalnız görünüm)
+
+- **Harita Asası** (`asa-wizard-imza_harita`, Wizard 7. evre asası): yeni tek asa `alt-sinif-yadigar/wizard-asa-harita-pusula.jpg`. Eski
+  tomar + pergel çizimi (asa B sayfası, hücre 7) kesim listesinden çıktı, `yadigar-esleme.json`'da yedek olarak işaretli. Yadigâr olan
+  Harita Parşömeni ayrı eşyadır, değişmedi.
+- **Tütsü Gürzü** (`censer-mace-l1`…`l7`): yedisi de `silah-tutsu-gurzu-v2.jpg`'den. Sıra eskisiyle aynı (4 + 3, L1–L7), bu yüzden kimlikler
+  aynı kaldı; eski `silah-tutsu-gurzu.jpg` ham klasörde durur, okunmaz.
+- **İnce çizgiler:** ham çözünürlükte zemin tonu taşımayan hiçbir piksel silinmedi (8 ikonda kayıp 0). Asanın kıvrımındaki iki kapalı zemin
+  cebi (34 px) yalnız bu kimlikte `boslukZorla` ile temizlendi. Kesim betiği değişmedi.
+- **Kapsam:** 16 ikon dosyası (8 × 256 ve 96 px) değişti, diğer ikonlara dokunulmadı. Önce/sonra sayfası yerel (`ESYA-IKON-KONTROL/`, git dışı).
+
+## GOVDE-158: çok altıgen gövdede alan çıkışı, yüzücü sığması, iki yapay zekâ düzeltmesi (2026-12-19; kural sürümü 158, SAVE_VERSION 43 aynı)
+
+- **Neden (teşhis):**
+  - Bronz Kadim %97 ve nefesini neredeyse hiç kullanmaması. Recharge doğru çalışıyor: nefes 17 turun 17'sinde hazırdı. Kullanılmama
+    nedenleri: (a) yapay zekâ, çizgide yıldırıma bağışık bronz dostu (Genç/Yavru) olduğu için nişanı reddediyordu; (b) çizgi 37 altıgenlik
+    gövdenin ortasından (çapa) çıkıyor, ağaç ve yükseklik çoğu yönü kesiyordu (COKLU-ALTIGEN #4); (c) ejderha kendi nefes alanındaydı.
+    Kalan turlarda değerlendirici, dirençli ve Evasion'lı tek hedefe nefes yerine 3 Rend'i doğru seçiyordu.
+  - Gem ejderhalarının beşi de kendi nefesine kurtarma atıyordu (bağışık oldukları türde; zararsız ama yanlış).
+  - Alphazar (yüzücü, Gargantuan, gölde): `bodyFitProblem` derin suyu yüzücüye açmıyordu; yapay zekânın 19 aday yerinin hepsi eleniyor,
+    ejderha hiç yer değiştirmiyordu.
+  - Davranış teşhisi (Omega/Delta/Alpha/Gamma, tablo DENGE.md GOVDE-158): Deltazar uçarak yaklaşamıyor, %15 boş tur geçiriyordu.
+    Uçanın seyir yaklaşması (`cruiseMove`) en yakın 6 çapayı yalnız çapa altıgeniyle süzüyordu; Gargantuan gövde altısına da sığmayınca
+    hamle kalmıyordu (157'deki Alphazar kalıbı). Alpha, 20 ft Tail erişimine girince durup her tur tek Tail atıyor, Multiattack'a
+    (Bite + 2 Claw, 15 ft) yürümüyordu: canavar tarafında "daha iyi saldırı için yürü" yalnız Multiattack'ı büyüye inmiş canavarda
+    (DENGE-SIFIR) vardı. Omega iki evrede de davranış doğru (kazıp çıkıyor, %68–83 bitişik, 1,4–1,7 saldırı/tur); oran sayısal (ayar
+    işi). Gamma Kadim dag-karakol'da 37 altıgenlik gövdesiyle alt kenar cebinde bir altıgen bile kayamıyor (%0 hareket, %60 boş tur):
+    motor hatası değil, senaryo uygunluğu (ayar PR'ında k29-dag-kayalik'e taşınacak).
+- **Ne (158, tek sabit `src/battle/govde158Surum.ts`):**
+  - Kendinden çıkan alan (`areaAttack.ts` `selfAreaFromBody`): koni, çizgi, küp/küre nişan yönündeki gövde kenarı altıgeninden (görüş
+    ve siper de oradan), yayılım gövdenin her altıgeninden; gövde altıgenleri ve alanın sahibi alanda değil.
+  - Yapay zekâ: hasar türüne bağışık ve ek etkisiz dost vurulan dost sayılmaz (`areaHarmlessTo`).
+  - `bodyFitProblem` derin suyu yüzme hızı olana açar.
+  - Yapay zekâ (yalnız çok altıgenli gövde): `cruiseMove` ve `airLowSpots` gövdesi sığmayan çapayı aday saymaz; Multiattack'ı olan
+    canavar temas yokken tek saldırı yapabiliyorsa DENGE-SIFIR kuralıyla (en ucuz güvenli bitişik yerlerde puan ≥ şimdiki × oran + 1)
+    Multiattack'ı yapabileceği yere yürür.
+  - `data/gem-tam3.json` `s158` katmanı (158+ en üstte; şimdilik boş, ayar PR'ı dolduracak).
+- **Tek altıgen:** bütün değişiklikler çok altıgenli gövdeye bağlı; tek altıgenli yaratıkta 158 = 157. Tek altıgenli canavarda da
+  "uzun erişimli tek saldırıda durma" kalıbı olabilir; kapsam dışı bırakıldı (parti senaryolarını değiştirir, ayrı iş).
+- **Ölçüm:** Bronz Kadim %97 → %96 (nefes kullanılıyor; oran başka nedenle yüksek). Parti (standart, 5. seviye, 100 tohum):
+  Çöl %94 → %95, Orman %93 = %93. Gem satırları ayar PR'ında.
+- **Testler:** `src/battle/govde158.test.ts` (9), `src/battle/dengeSifir.test.ts` 158'i de kapsar.
+
+## KAYIT-41: "sürüm 41 desteklenmiyor" ve açılamayan kayıt uyarısı (2026-12-19; kural sürümü 157, SAVE_VERSION 43, karakter kayıt sürümü 4 aynı)
+
+- **Bulgu:** 41 hiçbir zaman yüklenebilen listeden düşmemiş. `birlesik` geçmişinde ve bütün uzak dallarda `LOADABLE_VERSIONS`
+  her sürümde 3'ten o günün `SAVE_VERSION`'ına kesintisiz; 41 (V2-HARITA-MEKANIK, 2026-12-13) eklendiği commit'ten beri listede,
+  42/43 geçişinde atlanmadı. Hata metni, kaydı yazan sürümden ESKİ bir sayfanın kayıtla karşılaşmasında çıkar: aynı tarayıcı
+  kökeninde 2026-12-13 öncesi bir derleme (önbellekteki eski sayfa, eski dalda açılmış geliştirme sunucusu ya da otomatik yayından
+  önce elle yüklenmiş eski yayın) 15.12'de 41 ile yazılmış kaydı okuyamaz. Bugünkü kod ve otomatik yayının bugünkü derlemesi
+  (YAYIN-OTO, PR #132 sonrası çalıştırma yeşil) bu kaydı açar: sayfa yenilenince devam eder.
+- **Düzeltme:** sabitler ana parçadaki `src/app/saveKey.ts`'te (`battleSave.ts` yeniden dışa aktarır); `LOADABLE_VERSIONS` elle
+  yazılmış liste değil, `3..SAVE_VERSION` aralığı (sürüm artınca eklemeyi unutmak mümkün değil; eski sürüm desteği bırakılırsa
+  bilinçli değişiklik gerekir). Kayıt bu sayfadan yeniyse hata metni bunu söyler ("bu uygulamadan yeni; uygulamayı güncelle").
+- **Giriş ekranı:** `savedBattleCheck` (motor yüklenmez, olaylar oynatılmaz) kaydı ayırır: `tamam` → "Kayıtlı savaşa devam et";
+  `yeni` (sayfadan yeni sürüm), `eski` (3'ten küçük), `bozuk` (JSON değil, günlük boş) ve tıklayınca oynatılamayan kayıt
+  (`oynatma`) → devam kartının yerinde uyarı + "Kaydı sil" (onay sorusuyla; `clearSavedBattle`). `yeni`de önce yenile/güncelle
+  önerilir (silmek veri kaybı). Ana parça 457,88 → 460,17 kB.
+- **Fikstürler:** 3–43 her sürüm için gerçek eski kayıt: `node scripts/kayit-fikstur.mjs` her sürümün `birlesik` ilk ebeveyn
+  zincirindeki son commit'inde (23, 26, 27, 29 yalnız birleşen dallarda: bütün geçmişten) geçici worktree açar ve
+  `scripts/kayit-fikstur-uret.ts`'i O COMMIT'İN KODUYLA çalıştırır (2 PC + 2 düşman, Çöl, 3. tura dek yapay zekâ); 41–43'te ayrıca v2
+  Uçurum Köprüsü (gündüz, kullanıcının kaydıyla aynı harita ve ızgara). 44 dosya, `tests/fixtures/kayit/`, gzip, toplam 192 kB.
+  Sürüm artınca `--surum N` ile yeni fikstür (tam git geçmişi gerekir).
+- **Test (`src/app/kayitSurumleri.test.ts`, 47):** liste kesintisiz ve her sürümün fikstürü var; her fikstür ön denetimden geçer,
+  açılır, bugünkü reducer'ın oynattığı durum (tur, sonuç, her savaşçının canı/yeri/durumları, olay sayısı) eski kodun ürettiği
+  özetle aynı, kural sürümü kayıttakiyle aynı (eski kayıt `kuralSurumu` yoksa yine yok: kural sürümü 1) ve bir sonraki yapay zekâ
+  komutu da o kural sürümünde kalır. Hepsi geçti; eski kayıtlarda bugünkü kodun durumu değiştirdiği bir sürüm çıkmadı.
+- **Doğrulama:** typecheck, ilgili testler (kayıt, ana menü, modül başlatma), build yeşil. Chromium: v41 Uçurum Köprüsü kaydı
+  "Uçurum Köprüsü · gündüz · 3. tur" kartıyla açıldı, savaş ekranı geldi; 44 sürümlü kayıtta uyarı + "Kaydı sil", silince kart kalktı.
+## KIRMIZI-TEMIZLIK: birlesik'in tam test listesi ve kalan iki bayat test (2026-12-19; kural sürümü 157, SAVE_VERSION 43 aynı)
+
+- **Tam liste:** `df52ea0f` üstünde tam `npm test` (748 dosya, 2 iş parçacığı, 65 dk): 9 dosya, 14 test kırmızı. Kök nedenler:
+  - `setup-ui.test.tsx` (1): bayat, LAV-GOLU-153 `tutsak-dragon`'u ekledi; birlesik'te TEST-TUTSAK-EJDERHA ile düzeldi.
+  - `paket/pilot.test.ts` (1): bayat, BUMERANG `bumerang` ilkeli fikstürsüz; TEST-PILOT-BUMERANG ile düzeldi.
+  - Mora imzaları (8 test: `bossEsya113Regresyon` 1, `yz114Regresyon` 3, `yz119Regresyon` 2, `yz121Regresyon` 2, `bossAtolyeRegresyon` 2;
+    112/113/118/120/121): kayma yok, veri farkı. BECERI-SRD (`33b967db`) Mora kâğıdına `expertise: arcana` ekledi; uzmanlıksız kâğıtla
+    bugünkü kod eski altınları aynen veriyor ve olay olay karşılaştırmada tek fark `battle_started`'daki Arcana (11 → 17), sonraki bütün
+    olaylar birebir aynı (git bisect yerine doğrudan ayırma: tek aday commit, tek veri alanı). Eski sürüm replay'i korunuyor.
+    REGRESYON-MORA-UZMANLIK ile aynı süzgeç birlesik'te; bu görev aynı sonuca bağımsız vardı.
+  - `katalogA.test.ts` (1): bayat. SILAH-AILELERI 84 sınıf silahı (`AILE#`) ekledi; PDF kataloğunun 125 silahı aynı. Test `OZGUN#` gibi
+    `AILE#`'i de saymıyor (bu görev).
+  - `fuzyon.test.ts` (1): bayat veri. KADIM-ACIKLIK `wolf`/`dire-wolf` ortamına `orman-aciklik` ekledi, füzyonlar yeniden üretilmemişti;
+    `npx vite-node scripts/fuzyon-canavarlar.ts` ile `tuskwolf` ve `owlwolf` ortamına eklendi (bu görev). Üretici açıklama ve
+    `canavar-yetenekleri.json` dosyalarında yalnız anahtar sırasını değiştirdi (içerik aynı), onlar alınmadı.
+- **Doğrulama:** `c7fbd522` üstünde 9 dosyanın hepsi ve o arada eklenen test dosyaları yeşil; motor, kural sürümü ve canavar verisi
+  değişmedi.
+
 ## ODA-8c: Ortak zar günlüğü (2026-12-19; kural sürümü 157, SAVE_VERSION 43, karakter kayıt sürümü 4 aynı; ODA_PROTOKOL 2 → 3)
 
 - **Ne:** odada serbest masa zarı: hızlı d4…d100, ifade (`1d20+5`, `4d6kh3`, `2d20kl1`, `1d20+3 adv`/`dis`), isteğe bağlı etiket

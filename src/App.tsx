@@ -1,9 +1,10 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { classDataLoaded, loadClassData, loadMonsters, monstersLoaded } from './data';
 import { loadWingData } from './ui/wingData';
 import { Home, PlayerScreen } from './screens/Screens';
 import { loadCharacters, newId, saveCharacters } from './app/storage';
-import { hasSavedBattle } from './app/saveKey';
+import { clearSavedBattle, savedBattleCheck } from './app/saveKey';
+import type { SaveProblem } from './screens/Screens';
 import { journeyEnabled } from './app/features';
 import type { BattleState } from './battle/types';
 import { applyBattleResult } from './app/partyStatus';
@@ -192,6 +193,11 @@ function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen)
   const [sheetFor, setSheetFor] = useState<SavedCharacter | null>(null);
   const home = () => setScreen({ name: 'home' });
   const [resumeError, setResumeError] = useState<string | null>(null);
+  // KAYIT-41: kayıtlı savaşın ön denetimi (motor yüklenmez); açılamayan kayıtta devam kartı yerine uyarı + sil.
+  const [saveTick, setSaveTick] = useState(0);
+  const saveCheck = useMemo(() => (screen.name === 'home' ? savedBattleCheck() : null), [screen.name, saveTick]);
+  const saveProblem: SaveProblem | null = resumeError ? { durum: 'oynatma', hata: resumeError }
+    : saveCheck && (saveCheck.durum === 'yeni' || saveCheck.durum === 'eski' || saveCheck.durum === 'bozuk') ? saveCheck : null;
   // Eski kayıt düzeltmeleri bildirimi (soy, slot). ALT-SINIF-KAPI-1: alt sınıfsız karaktere varsayılan alt sınıf atanmaz.
   const [subclassNotice, setSubclassNotice] = useState<string | null>(null);
   useEffect(() => {
@@ -238,9 +244,10 @@ function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen)
     case 'home':
       return <Home onPlayer={() => setScreen({ name: 'player' })} onGm={() => setScreen({ name: 'gm' })} onRoomCreate={() => setScreen({ name: 'oda' })} onRoomJoin={() => setScreen({ name: 'katil' })}
         onStatus={() => setScreen({ name: 'status' })} onSettings={() => setScreen({ name: 'settings' })} resumeError={resumeError}
+        saveProblem={saveProblem} onDeleteSave={() => { clearSavedBattle(); setResumeError(null); setSaveTick((n) => n + 1); }}
         {...(journeyEnabled() ? { onJourney: () => setScreen({ name: 'journey' }) } : {})}
         onSeruven={() => setScreen({ name: 'seruven' })} onDex={() => setScreen({ name: 'dex' })}
-        onResume={hasSavedBattle() ? () => {
+        onResume={saveCheck?.durum === 'tamam' ? () => {
           // Kayıt yükleme (olayları oynatan motor) ayrı parçada: giriş ekranı onu beklemez.
           void import('./app/battleSave').then(({ loadBattle }) => {
             const r = loadBattle();

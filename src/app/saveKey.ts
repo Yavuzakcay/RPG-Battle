@@ -1,6 +1,14 @@
 /** Kayıtlı savaşın depolama anahtarı ve var mı denetimi: savaş motorunu yüklemeden (giriş ekranı, ana parça). */
 export const SAVE_KEY = 'rpg-battle-save';
 
+/**
+ * Kayıt sürümü ve yüklenebilen sürümler (açıklamaları `battleSave.ts`'te). KAYIT-41: giriş ekranı kaydı motoru yüklemeden
+ * denetleyebilsin diye burada (ana parça); `battleSave.ts` yeniden dışa aktarır. Yüklenebilen liste 3'ten güncel sürüme
+ * kesintisiz olmalı (`src/app/kayitSurumleri.test.ts` denetler).
+ */
+export const SAVE_VERSION = 43;
+export const LOADABLE_VERSIONS: readonly number[] = Array.from({ length: SAVE_VERSION - 2 }, (_, i) => i + 3);
+
 type Store = Pick<Storage, 'getItem'>;
 const store = (): Store | null => {
   try { return typeof localStorage === 'undefined' ? null : localStorage; } catch { return null; }
@@ -26,4 +34,31 @@ export function savedBattleSummary(s: Store | null = store()): SaveSummary | nul
   } catch {
     return null;
   }
+}
+
+/**
+ * KAYIT-41: kayıtlı savaşın açılıp açılamayacağının ucuz ön denetimi (motor yüklenmez, olaylar oynatılmaz).
+ * `yeni`: kayıt bu uygulamadan yeni bir sürümle yazılmış (eski uygulama ya da önbellekteki eski sayfa); `eski`: artık
+ * yüklenmeyen sürüm; `bozuk`: JSON değil ya da olay günlüğü boş. Oynatma hatası yalnız yüklerken anlaşılır (`loadBattle`).
+ */
+export type SaveCheck = { durum: 'yok' } | { durum: 'tamam' } | { durum: 'yeni' | 'eski'; surum: number } | { durum: 'bozuk' };
+
+export function savedBattleCheck(s: Store | null = store()): SaveCheck {
+  let raw: string | null | undefined;
+  try { raw = s?.getItem(SAVE_KEY); } catch { return { durum: 'yok' }; }
+  if (!raw) return { durum: 'yok' };
+  let file: { version?: unknown; events?: unknown };
+  try { file = JSON.parse(raw) as typeof file; } catch { return { durum: 'bozuk' }; }
+  if (!file || typeof file !== 'object') return { durum: 'bozuk' };
+  const v = file.version;
+  if (typeof v !== 'number' || !Number.isInteger(v)) return { durum: 'bozuk' };
+  if (v > SAVE_VERSION) return { durum: 'yeni', surum: v };
+  if (!LOADABLE_VERSIONS.includes(v)) return { durum: 'eski', surum: v };
+  if (!Array.isArray(file.events) || file.events.length === 0) return { durum: 'bozuk' };
+  return { durum: 'tamam' };
+}
+
+/** KAYIT-41: kayıtlı savaşı siler (giriş ekranındaki "Kaydı sil"). */
+export function clearSavedBattle(s: Pick<Storage, 'removeItem'> | null = typeof localStorage === 'undefined' ? null : localStorage): boolean {
+  try { s?.removeItem(SAVE_KEY); return !!s; } catch { return false; }
 }

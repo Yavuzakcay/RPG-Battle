@@ -15,7 +15,7 @@ ek-monk.json | monk | azizlik-disiplini | Azizlik Disiplini
 ek-cleric.json | cleric | baris-alani | Barış Alanı
 ek-paladin.json | paladin | biat-yemini | Biat Töresi
 ek-druid.json | druid | cagri-cemberi | Çağrı Çemberi
-ek-fighter.json | fighter | capkin-kavalye | Hat Bekçisi
+ek-fighter.json | fighter | capkin-kavalye | Çapkın Kavalye
 ek-sorcerer.json | sorcerer | ceren-urperten | Ceren Ürperten
 ek-fighter.json | fighter | cift-dikis | Çift Dikiş
 ek-warlock.json | warlock | cin | Cin
@@ -75,7 +75,7 @@ ek-rogue.json | rogue | psisik-hancerler-kirpi | Psişik Kirpi
 ek-warlock.json | warlock | ruhsar | Ruhsar
 ek-fighter.json | fighter | sahin-gozlu | Şahin Gözlü
 ek-barbarian.json | barbarian | saman-yolu | Şaman Yolu
-ek-fighter.json | fighter | samuray | Ronin
+ek-fighter.json | fighter | samuray | Yeniçeri
 ek-fighter.json | fighter | sancaktar | Sancaktar
 ek-cleric.json | cleric | savas-alani | Savaş Manastırı
 ek-wizard.json | wizard | serap-ogretisi | Serap Öğretisi
