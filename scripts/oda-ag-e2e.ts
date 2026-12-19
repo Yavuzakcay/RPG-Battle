@@ -35,7 +35,7 @@ async function cihaz(ad: string, karakterler: unknown[], boyut = { width: 1280, 
   const ctx = await browser.newContext({ viewport: boyut });
   await ctx.addInitScript((k: string) => {
     try {
-      localStorage.setItem('rpg-battle-effects', 'off'); localStorage.setItem('rpg-battle-dice-anim', 'off'); localStorage.setItem('rpg-battle-acilis', 'off');
+      localStorage.setItem('rpg-battle-effects', 'off'); localStorage.setItem('rpg-battle-dice-anim', 'off'); localStorage.setItem('rpg-battle-acilis', 'off'); localStorage.setItem('rpg-battle-oda-sunucu', 'kapali');
       if (!localStorage.getItem('rpg-battle-characters')) localStorage.setItem('rpg-battle-characters', k);
     } catch { /* yok */ }
   }, JSON.stringify(karakterler));

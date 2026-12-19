@@ -477,3 +477,10 @@ Kullanıcı seçimi **B (Cloudflare Workers + Durable Objects)**; Fly.io yedek o
   `scripts/oda-cf-e2e.ts` yerel `wrangler dev` üstünde ham çerçeveler (A1–A9) + gerçek host/istemci (B1–B6); `scripts/oda7-e2e.mjs` iki
   tarayıcı bağlamı (internet odası, katılım onayı, mesaj, susturma, Bildir, GM sayfayı yeniler → oyuncu bekler → aynı kodla döner).
   Gerçek Cloudflare'de uyku (hibernation) dönüşü yerelde sınanamadı; geri kurulum birim testinde.
+- **Dağıtım ve varsayılan adres (2026-12-19):** aktarıcı `wss://dice-hex-oda.dicehex.workers.dev/oda` adresinde; uygulamada
+  varsayılan `data/oda-sunucu.json` (herkese açık, sır yok), `VITE_ODA_URL` ve yerel ayar ezer (boş/`kapali` = internet kapalı;
+  testlerde kapalı). Yerel `wrangler dev` (workerd) nesneyi gerçekten uyutuyor: `oda-cf-e2e.ts --uyku 30` H adımı, tanı
+  çerçevesi `{k:'tani'}` ile yeni örneği ve geri yüklenen 2 soketi gördü; mesajlar ve yeni katılım uyanıştan sonra çalıştı.
+  Aynı sınamada bulunan hata: istemci kapatınca nesne kapanış çerçevesini göndermiyordu (2025-09-01 uyumluluk tarihinde
+  kendiliğinden değil), istemcinin `close` olayı gecikiyordu; `webSocketClose` artık el sıkışmasını tamamlar. Canlı
+  sınama (`--canli`) bulut ortamından yapılamadı (vekil WebSocket yükseltmesini geçirmiyor); adımlar `oda-sunucu-cf/README.md` §5.
