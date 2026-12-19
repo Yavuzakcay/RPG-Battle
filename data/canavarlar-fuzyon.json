@@ -1635,7 +1635,8 @@
     "dag-kayalik",
     "dag-kopru",
     "dag-nobetci",
-    "orman-heykel-golu"
+    "orman-heykel-golu",
+    "orman-aciklik"
    ]
   },
   "finjaw": {
@@ -1828,7 +1829,8 @@
     "dag-kayalik",
     "dag-kopru",
     "dag-nobetci",
-    "orman-heykel-golu"
+    "orman-heykel-golu",
+    "orman-aciklik"
    ]
   },
   "skyelk": {
