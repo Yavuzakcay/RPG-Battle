@@ -18,6 +18,16 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Değişmeyen:** kimlikler, özellik adları, mekanik, kayıtlar; eski karakterler kimlikle açılır.
 - **Doğrulama:** typecheck ve build geçti (ana parça 460,34 kB / 500 kB); `as2`, `gorselEsleme`, `wizardJeton`, `clericJeton` dahil
   12 test dosyası 136 test geçti; `check:icerik` 12 paket, 0 hata.
+## IKON-HARITA-GURZ: pusulalı Harita Asası, dumansız Tütsü Gürzü (2026-12-19; kural ve kayıt sürümü aynı, yalnız görünüm)
+
+- **Harita Asası** (`asa-wizard-imza_harita`, Wizard 7. evre asası): yeni tek asa `alt-sinif-yadigar/wizard-asa-harita-pusula.jpg`. Eski
+  tomar + pergel çizimi (asa B sayfası, hücre 7) kesim listesinden çıktı, `yadigar-esleme.json`'da yedek olarak işaretli. Yadigâr olan
+  Harita Parşömeni ayrı eşyadır, değişmedi.
+- **Tütsü Gürzü** (`censer-mace-l1`…`l7`): yedisi de `silah-tutsu-gurzu-v2.jpg`'den. Sıra eskisiyle aynı (4 + 3, L1–L7), bu yüzden kimlikler
+  aynı kaldı; eski `silah-tutsu-gurzu.jpg` ham klasörde durur, okunmaz.
+- **İnce çizgiler:** ham çözünürlükte zemin tonu taşımayan hiçbir piksel silinmedi (8 ikonda kayıp 0). Asanın kıvrımındaki iki kapalı zemin
+  cebi (34 px) yalnız bu kimlikte `boslukZorla` ile temizlendi. Kesim betiği değişmedi.
+- **Kapsam:** 16 ikon dosyası (8 × 256 ve 96 px) değişti, diğer ikonlara dokunulmadı. Önce/sonra sayfası yerel (`ESYA-IKON-KONTROL/`, git dışı).
 
 ## GOVDE-158: çok altıgen gövdede alan çıkışı, yüzücü sığması, iki yapay zekâ düzeltmesi (2026-12-19; kural sürümü 158, SAVE_VERSION 43 aynı)
 
