@@ -1999,3 +1999,9 @@ input[type="range"]:disabled { accent-color: var(--off); }
   background: var(--panel, #1b2230); color: var(--ink, #eee); border: 1px solid rgb(255 255 255 / 0.15); border-radius: 10px; box-shadow: 0 6px 24px rgb(0 0 0 / 0.5); }
 .masa-cizim-palet { gap: 4px; }
 .masa-cizim-palet > button { width: 28px; min-width: 28px; height: 28px; min-height: 28px; padding: 0; border-radius: 50%; border: 2px solid rgb(0 0 0 / 0.5); }
+
+/* Görev ODA-8f: kampanya paneli ve cihaz kimliği. */
+.kampanya-panel h4 { margin: 0.8rem 0 0.3rem; }
+.kampanya-ad input { margin-left: 0.4rem; max-width: 18rem; }
+.kampanya-engelli { opacity: 0.6; }
+.kampanya-cihaz code, .kampanya-panel code { word-break: break-all; }
