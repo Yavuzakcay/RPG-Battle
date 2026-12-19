@@ -1,0 +1,27 @@
+# Görev ODA-7: Dice & Hex internet oda aktarıcısı (Cloudflare Worker + oda başına bir Durable Object).
+# Bu dosyada hesap kimliği, anahtar ya da token YOK (depo herkese açık). `wrangler login` tarayıcıdan oturum açar;
+# sır gerekirse yalnız `wrangler secret put <AD>` ile (bugün hiçbir sır gerekmiyor).
+name = "dice-hex-oda"
+main = "src/index.ts"
+compatibility_date = "2025-09-01"
+
+[vars]
+# Game Master bağlantısı koptuktan sonra kodun GM anahtarına ayrılı kaldığı süre (saat).
+BEKLEME_SAAT = "24"
+# İsteğe bağlı: virgülle ayrılmış izinli kökenler (ör. "https://oyun.example.com,https://localhost"). Boşsa hepsi.
+IZINLI_KOKENLER = ""
+
+[[durable_objects.bindings]]
+name = "ODA"
+class_name = "OdaNesnesi"
+
+# Ücretsiz planda Durable Object yalnız SQLite depolu sınıfla olur.
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["OdaNesnesi"]
+
+# Katılım hız sınırı: IP başına dakikada 60 bağlantı (oda kodu tahminini anlamsız kılar; aynı evden birkaç oyuncu sığar).
+[[ratelimits]]
+name = "KATILIM"
+namespace_id = "7001"
+simple = { limit = 60, period = 60 }

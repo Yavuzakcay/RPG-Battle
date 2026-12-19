@@ -153,6 +153,11 @@ export class OdaIstemci {
   /** Görev ODA-6b: Game Master'la yazışma (eskiden yeniye) ve okunmamış mesaj sayısı. */
   readonly ozelMesajlar: OzelKayit[] = [];
   okunmamis = 0;
+  /**
+   * Görev ODA-7 (Play kullanıcı içeriği): oyuncu Game Master'ın mesajlarını susturdu. Gelen mesaj yine alındı sayılır
+   * (GM'e susturulduğu belli olmaz) ama saklanmaz ve bildirilmez.
+   */
+  susturuldu = false;
   private yanitSayaci = 0;
   /** Game Master'a yanıt (yalnız GM görür). Metin boş ya da uzunsa false. */
   ozelYanit(metin: string): boolean {
@@ -240,7 +245,7 @@ export class OdaIstemci {
       }
       case 'ozel_mesaj': {
         this.gonder({ t: 'ozel_alindi', id: m.id });
-        if (this.ozelMesajlar.some((x) => x.id === m.id)) return;
+        if (this.susturuldu || this.ozelMesajlar.some((x) => x.id === m.id)) return;
         const kayit: OzelKayit = { id: m.id, yon: 'gm', metin: m.metin, zaman: m.zaman, ...(m.herkese ? { herkese: m.herkese } : {}) };
         this.ozelMesajlar.push(kayit);
         if (this.ozelMesajlar.length > 50) this.ozelMesajlar.shift();

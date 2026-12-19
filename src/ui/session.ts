@@ -30,6 +30,8 @@ export interface SessionWatch {
   viewer?(): import('../room/view').Izleyici;
   /** Görev ODA-4: bağlantı durumu (kopunca kendiliğinden yeniden bağlanır). */
   connection?(): 'bagli' | 'yeniden' | 'koptu';
+  /** Görev ODA-7: bağlantı satırının özel metni (ör. "Game Master bekleniyor"); yoksa genel metin. */
+  connectionNote?(): string | null;
 }
 
 export type RemotePrompt =
