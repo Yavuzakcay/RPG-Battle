@@ -36,6 +36,11 @@ export interface OlcumDosyasi {
    * aralık denetlenmez (aile sırası eski ölçümle denetlenir); ölçüm güncel ayarla kaydedilince listeden çıkarılmalı (test denetler).
    */
   bekliyor?: Record<string, string>;
+  /**
+   * GEM-KILIT-158 (kullanıcı çerçevesi 2026-12-19): taş ejderha Normal satırlarında `hedef.mucevher` yerine geçen gevşek aralık
+   * (evre → [alt, üst]; hedefin ±10 puan gevşetilmişi). Aralığa girmeyen satır `istisna`'da "yaklaşık, ayar bekliyor".
+   */
+  gevsek?: { not: string; mucevher: Record<string, [number, number]> };
   satirlar: Record<string, Partial<Record<Zorluk, Olcum>>>;
 }
 
@@ -69,6 +74,8 @@ export const ejderhaSatirlari = (rows: BossSatir[]): BossSatir[] => rows.filter(
 
 export function hedefAraligi(f: OlcumDosyasi, b: BossSatir, d: Zorluk): [number, number] {
   if (d === 'kolay') return f.hedef.kolay;
+  const g = b.mucevher ? f.gevsek?.mucevher[String(b.evre)] : undefined;
+  if (g) return g;
   const t = (b.mucevher ? f.hedef.mucevher : f.hedef.renkli)[String(b.evre)];
   if (!t) throw new Error(`${b.id}: evre ${b.evre} için hedef yok`);
   return t;
