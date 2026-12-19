@@ -13,6 +13,10 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   etkilenmez. Kural sürümüne bağlamak yanlış olurdu (uzmanlık kâğıt verisi, kural değil).
 - **Karar:** altınlar yeniden üretilmedi (eski ağaçlardan alınmış kalır). `bossSignature` (`src/sim/bossEsya113Regresyon.test.ts`)
   `canEk` kalıbıyla kâğıdın `expertise` alanını süzer (altınlar uzmanlıksız kâğıtla alındı; Tarvok/Hex'te alan yok).
+- **MORA-IMZA (#138) ile ilişki:** aynı kök nedeni bulan #138 önce birleşti ve altınları bugünkü ağaçtan tazeledi (Mora 112 b04bf185;
+  113 7a3187aa / 318c745). Kullanıcı kararıyla tek yaklaşım bu kayıttaki: altın değerleri #138 öncesine döndü (8e30bb67; d223a014 /
+  5518a34f), iki altın dosyasının `_not`'u süzgeci anlatır. Gerekçe: altınlar eski motor ağaçlarının kanıtı kalır; aynı veri
+  farkının `yz119`/`yz121`/`bossAtolye` altınlarını da kırması tek süzgeçle kapanır (#138 yalnız 112/113'ü tazelemişti).
 ## MORA-IMZA: Mora 112/113 imza testleri bayat imzaydı, kayma yok (2026-12-19; kural sürümü 157, SAVE_VERSION 43 aynı)
 
 - **Belirti:** `src/sim/bossEsya113Regresyon.test.ts` (112, tohum 7) ve `src/sim/yz114Regresyon.test.ts` (113, tohum 7 ve 8) Mora
@@ -26,6 +30,7 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   sonraki bütün olaylar birebir aynı. Uzmanlık bu kısa savaşta hiçbir zara girmiyor; imza olay JSON'unun tamamını özetlediği için değişti.
 - **Karar:** altınlar bugünkü ağaçtan tazelendi (112 Mora b04bf185; 113 Mora 7 → 7a3187aa, 8 → 318c745); her iki altın dosyasının
   `_not`'una gerekçe eklendi. Kural sürümü, kayıt sürümü ve motor değişmedi; eski sürüm davranışı aynı olduğu için sürüm kapısı gerekmedi.
+- **Sonra (REGRESYON-MORA-UZMANLIK, aynı gün):** altın tazelemesi geri alındı; altınlar yine eski ağaçlardan, fark `bossSignature`'da süzülür.
 
 ## YAYIN-OTO: birlesik'e merge'te otomatik yayın (2026-12-19; kural sürümü 157, SAVE_VERSION 43, karakter kayıt sürümü 4, oda protokolü 2 aynı)
 
