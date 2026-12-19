@@ -34,6 +34,48 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   Çöl %94 → %95, Orman %93 = %93. Gem satırları ayar PR'ında.
 - **Testler:** `src/battle/govde158.test.ts` (9), `src/battle/dengeSifir.test.ts` 158'i de kapsar.
 
+## KIRMIZI-TEMIZLIK: birlesik'in tam test listesi ve kalan iki bayat test (2026-12-19; kural sürümü 157, SAVE_VERSION 43 aynı)
+
+- **Tam liste:** `df52ea0f` üstünde tam `npm test` (748 dosya, 2 iş parçacığı, 65 dk): 9 dosya, 14 test kırmızı. Kök nedenler:
+  - `setup-ui.test.tsx` (1): bayat, LAV-GOLU-153 `tutsak-dragon`'u ekledi; birlesik'te TEST-TUTSAK-EJDERHA ile düzeldi.
+  - `paket/pilot.test.ts` (1): bayat, BUMERANG `bumerang` ilkeli fikstürsüz; TEST-PILOT-BUMERANG ile düzeldi.
+  - Mora imzaları (8 test: `bossEsya113Regresyon` 1, `yz114Regresyon` 3, `yz119Regresyon` 2, `yz121Regresyon` 2, `bossAtolyeRegresyon` 2;
+    112/113/118/120/121): kayma yok, veri farkı. BECERI-SRD (`33b967db`) Mora kâğıdına `expertise: arcana` ekledi; uzmanlıksız kâğıtla
+    bugünkü kod eski altınları aynen veriyor ve olay olay karşılaştırmada tek fark `battle_started`'daki Arcana (11 → 17), sonraki bütün
+    olaylar birebir aynı (git bisect yerine doğrudan ayırma: tek aday commit, tek veri alanı). Eski sürüm replay'i korunuyor.
+    REGRESYON-MORA-UZMANLIK ile aynı süzgeç birlesik'te; bu görev aynı sonuca bağımsız vardı.
+  - `katalogA.test.ts` (1): bayat. SILAH-AILELERI 84 sınıf silahı (`AILE#`) ekledi; PDF kataloğunun 125 silahı aynı. Test `OZGUN#` gibi
+    `AILE#`'i de saymıyor (bu görev).
+  - `fuzyon.test.ts` (1): bayat veri. KADIM-ACIKLIK `wolf`/`dire-wolf` ortamına `orman-aciklik` ekledi, füzyonlar yeniden üretilmemişti;
+    `npx vite-node scripts/fuzyon-canavarlar.ts` ile `tuskwolf` ve `owlwolf` ortamına eklendi (bu görev). Üretici açıklama ve
+    `canavar-yetenekleri.json` dosyalarında yalnız anahtar sırasını değiştirdi (içerik aynı), onlar alınmadı.
+- **Doğrulama:** `c7fbd522` üstünde 9 dosyanın hepsi ve o arada eklenen test dosyaları yeşil; motor, kural sürümü ve canavar verisi
+  değişmedi.
+
+## ODA-8c: Ortak zar günlüğü (2026-12-19; kural sürümü 157, SAVE_VERSION 43, karakter kayıt sürümü 4 aynı; ODA_PROTOKOL 2 → 3)
+
+- **Ne:** odada serbest masa zarı: hızlı d4…d100, ifade (`1d20+5`, `4d6kh3`, `2d20kl1`, `1d20+3 adv`/`dis`), isteğe bağlı etiket
+  (≤ 60), herkese açık ya da "Yalnız Game Master". Lobide "🎲 Zar günlüğü" katı, savaş ekranında ✉'nin yanında 🎲 (kapalıyken gelen
+  zar sayısı); yeni zar var olan 2D/3D zar tepsisinde oynar (zar animasyonu ayarına uyar; yalnız görünüm).
+- **Zarı host atar** (`OdaHost.zarAt`, oyuncudan `zar_at`; `zarRng` uygulamada `guvenliRng` = `crypto.getRandomValues`). Oyuncu
+  sonucu değiştiremez; kayıt herkese aynı gider. Game Master'ın zarı da aynı yoldan (kimlik host'un `hostId`'si).
+- **Görünürlük host'ta süzülür (§11.0):** `herkes` herkese; `gm` yalnız atana ve Game Master'a (GM'in kendi gizli zarı hiç
+  gönderilmez). Katılan/dönen üyeye görebildiği geçmiş `zar_gecmisi`. Hata `zar_red` (`gecersiz`, `cok_zar`, `yuz`, `etiket`, `hiz`).
+- **Sınırlar:** en çok 20 zar (avantajda 2 sayılır), d2–d100, ek ±1000, ifade ≤ 40 karakter; avantaj/dezavantaj yalnız tek zarda
+  (`1d20+3 adv` = `2d20kh1+3`). Hız: üye başına saniyede 5 (§11.0 kovası). Çift gönderim (aynı `istekId`) bir kez atılır.
+- **Saklama:** host bellekte son 100, Game Master'ın canlı kaydına (`rpg-battle-oda-canli` `zarlar`) son 50: sayfa yenilenip oda
+  diriltilince günlük sürer (`oncekiZarlar`). İstemci son 100. Kayıtta isteğe bağlı `atilan` (sayılmayan zarlar; plana ek, gösterim).
+- **Savaşa girmez:** masa zarı hiçbir savaş komutuna, olaya, `replay`'e ve savaş kaydına girmez; savaşın `dice_rolled`'ı ayrı kalır.
+  Determinizm testine gerçek host + oyuncu (bellek hub'ı) eklendi: her komutta savaş yayını, oyuncunun açık ve GM'in gizli zarı;
+  olaylar, durum, `replay` açık/kapalı eşit, oyuncunun durumu host'unkiyle aynı, masa zarı savaş günlüğünde yok (tohum 7, 21).
+- **Protokol 3:** yeni mesaj türleri (`zar_at`, `zar_kaydi`, `zar_gecmisi`, `zar_red`). Aktarıcı mesaj türüne bakmaz (değişmedi);
+  `birlesik`'e merge'te YAYIN-OTO `ODA_PROTOKOL` değiştiği için önce aktarıcıyı yeniden yayınlar (kod aynı), sonra uygulamayı.
+  Eski (protokol 2) istemci katılımda "sürüm" reddi alır ve "Sayfayı yenile" görür (Karar 3).
+- **Ana parça:** 458,05 kB / 500 kB (+0,17 kB: `odaCanli` aboneliği); arayüz tembel `ZarGunlugu` ≈8,7 kB.
+- **Doğrulama:** typecheck; `src/room` (yeni `src/room/masa/zar.test.ts`), `src/i18n`, `src/screens/masa`, `od1-oda`,
+  `modulBaslatma`/`kancaYaprak` (142 test); build; `node scripts/oda8c-e2e.mjs --ekran` geçti (görüntü `docs/oda-8/zar-gunlugu.png`).
+  check:harita ve check:ses çalıştırılmadı (dokunulmadı); tam `npm test` çalıştırılmadı; bilinen kırmızılar (setup-ui, yz114)
+  dokunulmadı.
 ## TEST-PILOT-BUMERANG: pilot testinde bumerang ilkeli (2026-12-19; kural sürümü 157, SAVE_VERSION 43 aynı)
 
 - **Belirti:** `src/battle/paket/pilot.test.ts` "her ilkel en az bir kez kullanılmış" kırmızı: `ILKEL_ADLARI`'ndaki `bumerang` hiçbir kurgusal

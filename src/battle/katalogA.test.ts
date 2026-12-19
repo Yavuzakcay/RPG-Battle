@@ -32,8 +32,8 @@ describe('KATALOG-1 A: silahlar', () => {
   it('125 silah, hepsi listede ve taban SRD silahına bağlı; her silahın en az bir gücü kayıtta', () => {
     // Görev KATALOG-1 B: imza silahları (BOSS#) B'de; A'nın 125 silahı katalog kaynaklı.
     const silah = kat.filter((x) => x.katalog.tur === 'silah');
-    // KESIM-VE-EKLEME C: özgün silahlar (OZGUN#) PDF kataloğunda yok, sayılmaz.
-    expect(silah.filter((x) => !x.katalog.ref.startsWith('BOSS#') && !x.katalog.ref.startsWith('OZGUN#'))).toHaveLength(125);
+    // KESIM-VE-EKLEME C: özgün silahlar (OZGUN#) ve SILAH-AILELERI'nin sınıf silahı aileleri (AILE#, 84) PDF kataloğunda yok, sayılmaz.
+    expect(silah.filter((x) => !/^(BOSS|OZGUN|AILE)#/.test(x.katalog.ref))).toHaveLength(125);
     for (const x of silah) {
       expect(items.some((i) => i.id === x.id), x.id).toBe(true);
       expect(boundWeaponName({ weapons: [{ name: 'Dagger' }] }, x.name) === null || x.katalog.taban === 'dagger', x.id).toBe(true);
