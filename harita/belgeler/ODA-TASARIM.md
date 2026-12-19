@@ -509,6 +509,12 @@ Durum: **plan, kod yok.** D&D Beyond kıyasında eksik kalan on masa aracı. Hep
 
 ### 11.1 GM özet paneli (Faz A)
 
+**Uygulandı (ODA-8a, 2026-12-19):** saf `src/room/masa/ozet.ts` (`masaOzeti`, `ozetSatiri`, `karakterSavascisi`; süren savaşta
+savaşçıdan, kurulumda ve bitmiş savaşta kopyadan), panel `src/screens/masa/MasaOzeti.tsx` (tembel ≈9 kB): lobide "▤ Masa özeti" katı
+(kopya varken; "Kopyayı düzenle" ODA-6a sihirbazına), savaş ekranında ≡ menüsünden pencere (yalnız GM host). Mesaj yok, `ODA_PROTOKOL` 2.
+Determinizm testi `src/room/masa/determinizm.test.ts` (ortak sürücü `masaSavas.ts`), uçtan uca `node scripts/oda8a-e2e.mjs [--ekran]`
+(`docs/oda-8/`). Plandan fark: satıra dokunmak yerine kartta "Kopyayı düzenle" düğmesi (savaşta yok, ODA-6a kuralı).
+
 Odadaki bütün oyuncu karakterlerinin tek tabloda: HP/geçici HP, AC, büyü yuvaları (ortak + Pact), kaynaklar (Rage, Focus, Channel
 Divinity…), durumlar, Exhaustion, konsantrasyon, sarf malzemesi ve eşya özeti, bağlı/kopuk.
 
