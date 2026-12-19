@@ -2,6 +2,201 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## TEST-PILOT-BUMERANG: pilot testinde bumerang ilkeli (2026-12-19; kural sürümü 157, SAVE_VERSION 43 aynı)
+
+- **Belirti:** `src/battle/paket/pilot.test.ts` "her ilkel en az bir kez kullanılmış" kırmızı: `ILKEL_ADLARI`'ndaki `bumerang` hiçbir kurgusal
+  fikstürde yok.
+- **Neden:** BUMERANG PR 1 (`9b40f4f2`, kural 147) ilkeli şemaya ekledi (`ilkelSema.test.ts` sayımı da güncellendi) ama kapsam fikstürü eklemedi.
+- **Düzeltme:** `tests/fixtures/paket-147.json` (tek kurgusal Ranger alt sınıfı, tek özellik `bumerang` `bekleme: 1`; `validatePack` temiz),
+  pilot testinin kapsam kümesine eklendi. `bumerang` savaşta yalnız eşya katmanından okunur (`create.ts` `bumerangProps(ib.bag)`); fikstür
+  yalnız şema kapsamı içindir, `paket-136.json`'daki `silahOzelligi` ile aynı kalıp. Motor ve veri değişmedi.
+
+## TEST-TUTSAK-EJDERHA: setup-ui Volkan ejderha listesi (2026-12-19; kural sürümü 157, SAVE_VERSION 43 aynı)
+
+- **Belirti:** `src/screens/setup-ui.test.tsx` "uyuyan-ejderha seçilince ejderha …" kırmızı: liste beklenenden bir uzun (`tutsak-dragon`).
+- **Neden:** LAV-GOLU-153 (`25b4f54d`) Captive Dragon'u uyuyan ejderha varyantının seçilebilir listesine bilerek ekledi
+  (`harita/volkan/volkan-boss.json`, DECISIONS LAV-GOLU-153 "Captive Dragon"); test güncellenmemişti. Kod/veri değişmedi, yalnız beklenen
+  liste ve test adı güncellendi.
+
+## BASLIK-FONT-DRACONIC: başlık yazı tipi ailesi Draconic (2026-12-19; kural ve kayıt sürümü aynı, yalnız görünüm)
+
+- **Değişim:** font ailesinin son adı "Draconic" (kullanıcı kararı). Mahşer Drakon (v1.005) ve taslak "Mahşer Hex Drakon" iptal; ikisi de
+  depodan silindi (yalnız git geçmişinde). Ham TTF'ler dal `font-agirlik`'ten alındı, woff2'ye çevrilip silindi. Depoda yalnız
+  `public/font/Draconic-Regular.woff2` (6,8 kB), `Draconic-SemiBold.woff2` (13,1 kB), `Draconic-Bold.woff2` (13,2 kB),
+  `DraconicText-Regular.woff2` (12,4 kB); hepsi 126 glif, Türkçe harfler tam. Üretim `python -X utf8 scripts/font-donustur.py
+  [--kaynak <ttf> ...]` (dört adı `assets-ham/font/` ya da `public/font/`'ta arar); Copyright (0) ve Designer (9): "Draconic — Dice & Hex
+  için ChatGPT (OpenAI) ile üretilmiş özgün yazı tipi".
+- **`@font-face`:** aile `Draconic` 400/600/700, aile `Draconic Text` 400; hepsi `font-display: swap`, kullanılan öğelerde
+  `font-synthesis: none` (sahte kalın/eğik yok). Yükleme kuralı BASLIK-FONT'taki gibi: dosya yalnız onu kullanan öğe çizilince iner,
+  ana parça 457,88 kB / 500 kB.
+- **Ağırlıklar tek değişkende (`--baslik-agirlik`):** 400 standart başlıklar (panel/ekran h2, Serüven başlığı, Dungeondex şerit ve plaka);
+  600 ana menü kart başlıkları, sihirbaz kartları, Dungeondex kartları; 700 logo altı "DICE & HEX" ve sayfa h1.
+- **Draconic Text:** yalnız ana menü kart açıklamaları (`.home-card-text > span`) ve Serüven/yolculuk/sefer anlatımları
+  (`.seruven-anlatim`: `SeruvenScreen`, `JourneyScreen`, `SeferMap`). `unicode-range` rakamları (U+0030–0039) dışarıda bırakır: Text'in
+  sıfırı eğik çizgili, rakamlar sistem fontunda. Sayılar, tablolar, günlük, zar/hasar ifadeleri ve düğmeler sistem fontunda kaldı.
+- **Logo altı başlık:** "DICE & HEX" masaüstünde de logonun tam altında ortalı (eskiden masaüstünde sola dayalıydı); harf aralığı kadar
+  `text-indent` ile optik ortalama, dar masaüstü başlığında taşmasın diye kap sorgusu (`min(40px, 14cqi)`). "&" turuncu (`--acc`).
+  Logo merkezi ile yazı merkezi farkı 390, 700×500, 900×640, 1024 ve 1280 genişlikte ≤ 0,6 px.
+- **"I" ve "İ":** ortadaki/üstteki elmas süs bilinçli tasarım, değişmeyecek (kullanıcı kararı).
+- **Doğrulama (Chromium):** `/onizleme-font.html` dört yüz yüklendi, ç ğ ı i ö ş ü Ç Ğ İ Ö Ş Ü â î û fontun kendi gliflerinden,
+  `lang="tr"` büyük harf "İSTANBUL IŞIĞI", EN "ISTANBUL LIGHT"; ana menüde başlık Draconic 700, kart başlıkları Draconic 600, açıklamalar
+  Draconic Text 400, düğmeler ve sürüm satırı Atkinson Hyperlegible. Dungeondex isim plakası: 12 kategorinin her birinde en uzun 4 ad,
+  TR/EN, 1280×800 ve 390×844 (192 plaka): taşan ya da plakadan çıkan yok; 390 px'te "Amulet of Proof against Detection and Location"
+  11 px'te de sığmaz ve tasarım gereği üç noktayla kesilir (tam ad `title`'da; önceki fontlarda da böyleydi).
+- **Plaka düzeltmesi (`src/dungeondex/book/Book.tsx` `PlateText`):** ölçüm DOM'u doğrudan değiştiriyordu; yeniden ölçümün sonucu
+  (ResizeObserver, font yüklenince `loadingdone`) önceki durumla aynıysa React DOM'u geri yazmıyor, iki satır ve kesik işareti
+  kayboluyordu. Sonuç artık DOM'a da yazılır (`done`).
+
+## ODA-8b: Hazır karşılaşma: tek tıkla yerleştir (2026-12-19; kural sürümü 157, SAVE_VERSION 43, karakter kayıt sürümü 4, ODA_PROTOKOL 2 aynı)
+
+- **Ne:** Game Master kurulumunun düşmanlar bölümünde "⚄ Hazır karşılaşma" katı: zorluk (SRD Düşük/Orta/Yüksek) → Üret → bölge,
+  düşman XP / bütçe ve liste → Yerleştir / Yenile. Var olan bölge karşılaşma üreteci (`regionEncounter`) aynen; yeni denge yok.
+- **Bölge:** haritanın `data/bolge-karsilasma.json` kaydı (`harita.mapId` eşleşir) varsa onun çarpanı; yoksa haritanın kendisi
+  (çarpan 1, ortam havuzu haritanın ortam listesi). Seviyeler partiden; parti boşsa yalnız ipucu.
+- **Gargantuan:** seçicinin bugünkü süzgeci (`gargantuanTooBig`, `gargantuanNoRoom`) üretecin `uygun`'u: hazır liste kurulumda
+  Gargantuan uyarısına düşmez; çok altıgen kapalıyken (5 ft haritada) serbest, motor zaten tek altıgen.
+- **Yerleştir:** seçili canavar adetlerini (`counts`) listeyle değiştirir; kâğıt düşmanlar (DUSMAN-KAGIT-1) kalır. Savaşa elle seçilen
+  listeyle aynı biçimde girer (plan canavar listesinin sırasıyla kurulur; test). Tohum yalnız arayüzde (`Math.random`, masum
+  yerleşimindeki gibi); zorluk değişince aynı tohumla yeniden üretilir, Yenile yeni tohum.
+- **Mesaj yok:** GM tarafı, çevrimdışı tek cihazda da çalışır; `ODA_PROTOKOL` 2. Ana parça aynı (457,88 kB; bölüm Game Master
+  parçasında).
+- **Determinizm testi:** 8b trafiği (her komutta üretim, kendi zarıyla) eklendi; olaylar, durum ve `replay` açık/kapalı eşit.
+- **Doğrulama:** typecheck, `src/room`, `src/i18n`, `src/ui/gm`, kurulum ekranı testleri, `modulBaslatma`/`kancaYaprak`, build;
+  `node scripts/oda8b-e2e.mjs --ekran` geçti (görüntü `docs/oda-8/hazir-karsilasma.png`). `src/screens/setup-ui.test.tsx`'in Volkan
+  ejderha listesi testi `birlesik`'te de kırmızı (LAV-GOLU-153'ün `tutsak-dragon`'u; bu işle ilgisiz, dokunulmadı). check:harita ve
+  check:ses çalıştırılmadı (dokunulmadı); tam `npm test` çalıştırılmadı.
+## REGRESYON-MORA-UZMANLIK: eski sürüm kâğıt boss imzaları (2026-12-19; kural sürümü 157, SAVE_VERSION 43 aynı)
+
+- **Belirti:** `src/sim/yz114Regresyon.test.ts` Mora'nın 112 (tohum 7) ve 113 (tohum 7, 8) kısa savaş imzalarında kırmızı; aynı
+  neden `yz119Regresyon`, `yz121Regresyon`, `bossAtolyeRegresyon` Mora satırlarını da kırıyordu (Tarvok, Hex, senaryolar yeşil).
+- **Bisect:** ilk kötü commit `33b967db` (BECERI-SRD fikstür düzeltmesi: Mora `data/kagit-dusmanlar.json` `expertise: ["arcana"]`,
+  Wizard Scholar). Öncesi `7984ea11` yeşil.
+- **Kanıt (veri düzeltmesi, davranış değil):** iki ağacın olay akışları (112/7, 113/7, 113/8) karşılaştırıldı; tek fark savaşçı
+  kopyasındaki `skills.arcana` 11 → 17. Zar, karar, olay sayısı aynı; eski kayıt/replay olayların kendi kopyasını kullandığı için
+  etkilenmez. Kural sürümüne bağlamak yanlış olurdu (uzmanlık kâğıt verisi, kural değil).
+- **Karar:** altınlar yeniden üretilmedi (eski ağaçlardan alınmış kalır). `bossSignature` (`src/sim/bossEsya113Regresyon.test.ts`)
+  `canEk` kalıbıyla kâğıdın `expertise` alanını süzer (altınlar uzmanlıksız kâğıtla alındı; Tarvok/Hex'te alan yok).
+- **MORA-IMZA (#138) ile ilişki:** aynı kök nedeni bulan #138 önce birleşti ve altınları bugünkü ağaçtan tazeledi (Mora 112 b04bf185;
+  113 7a3187aa / 318c745). Kullanıcı kararıyla tek yaklaşım bu kayıttaki: altın değerleri #138 öncesine döndü (8e30bb67; d223a014 /
+  5518a34f), iki altın dosyasının `_not`'u süzgeci anlatır. Gerekçe: altınlar eski motor ağaçlarının kanıtı kalır; aynı veri
+  farkının `yz119`/`yz121`/`bossAtolye` altınlarını da kırması tek süzgeçle kapanır (#138 yalnız 112/113'ü tazelemişti).
+## MORA-IMZA: Mora 112/113 imza testleri bayat imzaydı, kayma yok (2026-12-19; kural sürümü 157, SAVE_VERSION 43 aynı)
+
+- **Belirti:** `src/sim/bossEsya113Regresyon.test.ts` (112, tohum 7) ve `src/sim/yz114Regresyon.test.ts` (113, tohum 7 ve 8) Mora
+  satırlarında imza altından farklı; Tarvok ve Hex geçiyor.
+- **Kök neden (git bisect, yalnız `-t mora`):** iyi fd03b72a / 85cef349, kötü 6a47f40c; ilk kötü commit **33b967db** "BECERI-SRD: çok
+  sınıf ek beceri denetimi kendi becerilerle, fikstür düzeltmeleri" (2026-12-13). Kod değil veri: `data/kagit-dusmanlar.json`'da Mora'ya
+  Wizard Scholar uzmanlığı `expertise: ["arcana"]` eklendi (D12/D13'ün bulduğu gerçek eksik).
+- **Kayma yok, imza bayat:** (1) 112 testindeki replay eşitliği (`replay(events)` = son durum) kırmızıyken de geçiyordu; (2) bugünkü
+  ağaçta yalnız bu uzmanlık geri alınınca eski altınlar (8e30bb67; d223a014, 5518a34f) aynen geçiyor; (3) iki kâğıtla olay akışları
+  karşılaştırıldı: üç koşuda da olay sayısı aynı (197/193/197), tek fark `battle_started` olayındaki savaşçı kopyasının beceri alanı,
+  sonraki bütün olaylar birebir aynı. Uzmanlık bu kısa savaşta hiçbir zara girmiyor; imza olay JSON'unun tamamını özetlediği için değişti.
+- **Karar:** altınlar bugünkü ağaçtan tazelendi (112 Mora b04bf185; 113 Mora 7 → 7a3187aa, 8 → 318c745); her iki altın dosyasının
+  `_not`'una gerekçe eklendi. Kural sürümü, kayıt sürümü ve motor değişmedi; eski sürüm davranışı aynı olduğu için sürüm kapısı gerekmedi.
+- **Sonra (REGRESYON-MORA-UZMANLIK, aynı gün):** altın tazelemesi geri alındı; altınlar yine eski ağaçlardan, fark `bossSignature`'da süzülür.
+
+## YAYIN-OTO: birlesik'e merge'te otomatik yayın (2026-12-19; kural sürümü 157, SAVE_VERSION 43, karakter kayıt sürümü 4, oda protokolü 2 aynı)
+
+- **İş akışı:** `.github/workflows/yayin.yml`, tetik yalnız `push` → `birlesik` ve elle (`workflow_dispatch`, yalnız `birlesik`
+  dalında, asıl depoda); `pull_request` tetiği yok, PR'lar yayınlamaz. Tek iş, sıralı adımlar: `npm ci` (oyun + aktarıcı) →
+  `npm run typecheck` → `npm run build` → Pages sınırları (20 000 dosya, 25 MiB; bugün 13 551 dosya, 277 MB) → aktarıcı tür
+  denetimi + `wrangler deploy --dry-run --metafile` → karar → gerekirse Worker → `/saglik` → Pages.
+- **Önce sunucu, sonra oyun:** aynı işte sıralı adımlar; Worker ya da sağlık denetimi başarısızsa Pages adımı çalışmaz. Aktarıcı
+  (`src/room/aktarici.ts`) `ODA_PROTOKOL`'e bakmaz (sürüm el sıkışması host ↔ istemci), bu yüzden yeni sunucu + eski oyun
+  geçişte çalışır; ters sıra (yeni oyun + eski sunucu) hiç oluşmaz.
+- **Aktarıcı kararı** (`scripts/yayin-degisim.mjs`): taban, bu iş akışının `birlesik`'teki son BAŞARILI çalıştırmasının commit'i
+  (`gh api …/runs?status=success`), `event.before` değil: yerine yenisi geçen bekleyen çalıştırma ya da yarıda kalan yayın
+  değişikliği kaybetmez, sonraki çalıştırma yeniden dener. Yayınlanır: taban yok/alınamıyor (güvenli taraf), `ODA_PROTOKOL`
+  değeri değişmiş, `oda-sunucu-cf/` altında değişiklik, ya da esbuild metafile'ındaki Worker girdisi (bugün `src/room/aktarici.ts`,
+  `protocol.ts`, `karakter.ts`, `hash.ts`) değişmiş. Elle çalıştırmada "sunucuyu da yayınla" zorlar.
+- **Bozmama:** derleme/denetim başarısızsa hiçbir şey yüklenmez; Worker ve Pages yüklemeleri bütün ya da hiç, önceki sürüm yerinde
+  kalır. `concurrency` tek yayın, çalışan yarıda kesilmez. Günlük Actions'ta açık; `::error::` satırları ve adım özeti
+  (`GITHUB_STEP_SUMMARY`). wrangler günlük dosyaları artefakt olarak yüklenmez (depo herkese açık; artefaktta sır maskelemesi yok).
+- **Sırlar:** `CLOUDFLARE_API_TOKEN` (yalnız Account · Workers Scripts · Edit + Account · Cloudflare Pages · Edit) ve
+  `CLOUDFLARE_ACCOUNT_ID` GitHub `yayin` ortamında, dağıtım dalı kuralı `birlesik` (başka dala itilen değiştirilmiş iş akışı
+  sırları göremez). Depoda yalnız ad; değer yok. İsteğe bağlı depo değişkenleri (sır değil): `PAGES_PROJE` (varsayılan
+  `dice-hex`), `IZINLI_KOKENLER` (her Worker yayınında yeniden verilir), `VITE_ODA_BILDIR`, `VITE_ODA_KOSULLAR`; `VITE_ODA_URL`
+  bilerek verilmez (boş değer interneti kapatırdı). Eylemler yalnız GitHub'ın kendi `checkout`/`setup-node`'u; wrangler
+  aktarıcının kilitli sürümünden (`oda-sunucu-cf/package-lock.json`), üçüncü taraf eylem yok.
+- **Kurulum adımları** kullanıcıda: `oda-sunucu-cf/README.md` §8 (token, ortam, sırlar, ilk elle çalıştırma). Doğrulama burada:
+  `actionlint` temiz, karar betiği geçmiş commit'lerde denendi (değişmemiş, `oda-sunucu-cf/`, `aktarici.ts`, protokol 1 → 2,
+  taban yok/alınamıyor), `npm run build` ve `wrangler deploy --dry-run` yeşil; gerçek Cloudflare yayını bulut ortamından
+  denenmedi (ağ izni yok), ilk çalıştırma kullanıcıda.
+## ODA-8a: Game Master'ın masa özeti; ODA-8 planı onayı (2026-12-19; kural sürümü 157, SAVE_VERSION 43, karakter kayıt sürümü 4, ODA_PROTOKOL 2 aynı)
+
+- **Plan onayı (kullanıcı):** §11.15 sırası aynen, hiçbir madde çıkmıyor; bulut yedeği, paylaşım bağlantısı, kendi haritan en sonda;
+  kendi haritan ilk sürümde yalnız yerel; bulut yedeği ve paylaşım bağlantısı kapalı bayrakla (avukat/KVKK onayına dek). Her dilim ayrı
+  PR, determinizm testi her PR'da, ekran görüntüsü her dilimde; `ODA_PROTOKOL` yalnız yeni mesaj türünde artar. Ayrıntı ODA-TASARIM
+  §11.17.
+- **Doğrulanan iki iddia** (resmî belgeler, sitelerin kaynak depolarından; bulut ortamı siteleri açamadı): Supabase Free projeleri 7
+  günlük düşük etkinlikte duraklatılır (1 yıl geri açılır, ücretli planda yok); Durable Objects `jurisdiction("eu")` nesneyi yalnız AB'de
+  çalıştırır ve saklar, kimlik faturalama için AB dışında günlüğe yazılır, aynı ad başka yetki alanında başka kimliktir (sonradan
+  taşınmaz). Ek: gelen WebSocket iletisi 20:1 istek sayılır. Kaynaklar §11.17. Sonuç: bulut yedeği baştan AB ad alanında açılacak.
+- **8a:** saf `src/room/masa/ozet.ts`: süren savaşta (`status === 'active'`) karakterin savaşçısından (parti, sivil değil, `ownerId` =
+  karakter kimliği; `applyBattleResult` eşlemesi), kurulumda ve bitmiş savaşta ODA-6a kopyasından (`currentStatus`, `deriveStats`).
+  Savaşta yuva üst sınırı kâğıdın tablosu (yaratılan slot üstüne çıkarsa kalan sayı), kaynaklar kâğıdın en çok değerli kaynakları
+  (savaşa özgü iç sayaçlar gösterilmez), AC `effectiveAc`. Okunamayan kâğıt (eksik içerik) satırı atlanır.
+- **Arayüz:** lobide "▤ Masa özeti" katı (yalnız kopya varken), kartta "Kopyayı düzenle" (savaş ve kurulumda yok, ODA-6a kuralı; plandaki
+  "satıra dokun" yerine düğme). Savaş ekranında ≡ menüsünün Savaş grubunda, yalnız çevrimiçi GM host'ta; pencere ✉ panelinin altında
+  sağda. Dikkat vurgusu: ayakta değil, yarı canın altı, Exhaustion ya da durum. Oyuncu cihazında yok. Tembel parça ≈9 kB, ana parça
+  aynı (457,88 kB).
+- **Determinizm testi:** `src/room/masa/determinizm.test.ts` (iki tohum; olaylar, durum ve `replay` eşit; sürüm sabitleri), ortak
+  sürücü `masaSavas.ts`. Sonraki dilimler kendi trafiğini `masaTrafigi`'ne ekler.
+- **Uçtan uca:** `scripts/oda8a-e2e.mjs` (lobide iki satır ve vurgu, oyuncuda panel yok, savaşta "savaşta" değerleri); görüntüler
+  `docs/oda-8/`. Not: iki sekmeli betiklerde arka plandaki sekmenin görüntüsü için önce `bringToFront`.
+
+## ODA-8 planı: masa araçları (2026-12-19; plan, onay bekliyor; kural sürümü 157, SAVE_VERSION 43, karakter kayıt sürümü 4 aynı)
+
+- **Kapsam:** D&D Beyond kıyasından on masa aracı; plan `harita/belgeler/ODA-TASARIM.md` §11, kod yok.
+- **Önerilen kararlar (onaya bağlı):** masa katmanı savaş durumuna, olaylara, replay'e ve savaş kaydına girmez; yetkili taraf GM
+  cihazı; "yalnız GM" verisi (gizli zar, GM notu) host'ta süzülür, hiç gönderilmez (sis O3 düzeyinde, yalnız görünüm). Ortak zarı
+  host atar. Kampanya önce GM cihazında (dışa aktarma), bulut yedeği isteğe bağlı ve açık rızayla Durable Object (kampanya başına
+  SQLite nesnesi); paylaşım bağlantısı D1'de, iptal edilebilir, 30 gün. Kimlik hesapsız cihaz anahtarı (GM anahtarı kalıbı, kurtarma
+  kodu), Google/Supabase sonra bağlantı olarak. Kendi haritan sunucuda saklanmaz (GM cihazı + odada parçalı aktarım), kayıt biçimi
+  `ozel:<özet>` kimliğiyle aynı.
+- **Sürümler:** `ODA_PROTOKOL` mesaj kümesini değiştiren her PR'da +1 (3…7); `ODA_SURUM` 2 aynı (isteğe bağlı alanlar), kampanya ayrı
+  anahtar ve `KAMPANYA_SURUM` 1.
+- **Sıra:** özet paneli → hazır karşılaşma → zar günlüğü → sis → işaret/çizim → kampanya + notlar → yardımcı GM → bulut yedeği →
+  paylaşım → kendi haritan. Düşürülebilir: kendi haritan, paylaşım bağlantısı, bulut yedeği.
+- **Açık:** bulut yedeği ve paylaşım bağlantısı için KVKK yurt dışına aktarım ve gizlilik metni avukat onayı; "engelle" Faz B'de.
+
+## ODA-7 dağıtımı: varsayılan internet adresi, kapanış düzeltmesi, uyku/uyanma sınaması (2026-12-19; kural sürümü 156, SAVE_VERSION 43, karakter kayıt sürümü 4, oda protokolü 2 aynı)
+
+- **Kullanıcı kararı:** aktarıcı Cloudflare'e dağıtıldı (`wss://dice-hex-oda.dicehex.workers.dev/oda`); adres uygulamada herkese
+  açık varsayılan olur, `.env.local` ezer; hesap/token yok. Bulut ortamına ağ izni verilmedi; canlı sınamayı kullanıcı kendi
+  bilgisayarında koşar.
+- **Varsayılan adres:** `data/oda-sunucu.json` `internet` (yalnız adres ve not; test anahtar listesini denetler). Sıra
+  `internetSunucusu()`: yerel ayar `rpg-battle-oda-sunucu` (`kapali` = kapalı) → `VITE_ODA_URL` (tanımlı ama boşsa internet
+  kapalı) → varsayılan. Sonuç: Game Master oda açınca önce internet denenir, ulaşılamazsa yerel ağ/sekme (önceki sıra, adres
+  artık her build'de var). Testler gerçek sunucuya bağlanmaz: `src/test-setup.ts` `vi.stubEnv('VITE_ODA_URL', '')`; eski
+  tarayıcı betikleri (`oda-sekme-e2e`, `oda6-e2e`, `oda-ag-e2e`) `kapali` ayarıyla. Test `src/screens/odaSunucu.test.ts`.
+- **Sunucu düzeltmesi (yeniden dağıtım gerekir):** `webSocketClose` kapanış el sıkışmasını tamamlar (`ws.close`, 1005/1006 → 1000).
+  2025-09-01 uyumluluk tarihinde çalışma ortamı kendiliğinden yanıtlamıyor; istemcinin düzgün kapattığı bağlantıda `close`
+  olayı gecikiyor, `oda-cf-e2e` B5 (GM'in ağı koptu → yeniden sahiplenme) bu yüzden zaman aşımına düştü. Uyumluluk tarihi
+  değiştirilmedi (başka davranışları da değiştirir).
+- **Tanı çerçevesi:** `{"k":"tani"}` → `{k:'tani', dogum, geriYuklenen}` yalnız sorana (oda içeriği yok, çekirdeğe girmez).
+  Uzun boşluktan sonra `dogum` değiştiyse nesne uyumuş ve uyanmıştır. ⚠ Hız sınırının dışında; ucuz ve bilgi sızdırmaz sayıldı.
+- **Uyku/uyanma sonucu:** yerel `wrangler dev` (workerd) nesneyi gerçekten uyutuyor: `oda-cf-e2e --uyku 30` H adımı yeni örneği ve
+  2 geri yüklenen soketi gördü; uyanıştan sonra oyuncu → GM, GM → oyuncu ve yeni katılım çalıştı. Tarayıcı sınaması 40 sn
+  beklemeden sonra mesaj + ✓ aldı, bağlantı kopmadı. Canlı Cloudflare'de koşulmadı (bulut ortamının vekili WebSocket
+  yükseltmesini geçirmiyor); komutlar, beklenen çıktı ve 90 sn bekleme `oda-sunucu-cf/README.md` §5. Betiklere `--canli`
+  (`data/oda-sunucu.json` adresi) ve `--uyku <sn>` (canlıda 90) eklendi; canlıda hız sınırı adımı atlanır.
+- **Uygulama adresi:** Cloudflare Pages adımları README §6 (`wrangler pages project create`, `pages deploy ..\dist`; 13 500 dosya,
+  en büyüğü 3,3 MB, ücretsiz plan sınırlarının içinde). `IZINLI_KOKENLER` isteğe bağlı kaldı: yerel ve APK kökenlerini de
+  kapsamazsa onlarda internet odası açılmaz, her `wrangler deploy`'da yeniden verilmeli.
+
+## ALT-SINIF-KONTROL: yadigâr eşlemesi depoda (2026-12-19; kural ve kayıt sürümü aynı, yalnız belge ve betik)
+
+- **Kullanıcı kararı:** yerelde duran üç dosya depoya alındı: `harita/belgeler/ALT-SINIF-KONTROL/yadigar-esleme.json` (alt sınıf → ham sayfa
+  ve hücre), `scripts/alt-sinif-kontrol.py` (kontrol sayfası üretici), `harita/belgeler/ALT-SINIF-ESYA-RAPOR.md` (2026-12-18 incelemesi,
+  YADIGAR-IKON'dan önceki durum). Kontrol sayfaları, görseller ve listeler yerel kalır (`.gitignore`; depo herkese açık).
+- **Seçim kuralı:** bir alt sınıfın birden fazla çizimi varsa dosya tarihi en yeni sayfa seçilir, eşlemede elle yazılan kazanır. Birden fazla
+  adayı olan 33 satırı kullanıcı tek tek onayladı, değişiklik yok.
+- **Denetim:** eşleme `data/yadigar-ikon-sayfalar.json` kesim listesiyle birebir aynı (142 hücre); oyundaki ikonlar değişmedi. Yeniden kesim
+  `node scripts/alt-sinif-yadigar.mjs --esleme harita/belgeler/ALT-SINIF-KONTROL/yadigar-esleme.json`.
+- **Yerel kalan girdiler:** betik ham sayfaları (`assets-ham/`) ve `yoldas-esleme.json`'ı da okur; ikisi depoda yok, bu yüzden betik yalnız
+  kullanıcının bilgisayarında çalışır.
+
 ## GOVDE-YZ-157: yapay zekâ aday yer bitişikliğini gövdeden ölçer (2026-12-18; kural sürümü 157, kayıt sürümü aynı)
 
 - **Neden (teşhis):** v2 haritalarda (3 ft) çok altıgen varsayılan açık. Yapay zekânın aday yer süzgeçleri düşmana bitişikliği yaratığın
@@ -51,6 +246,8 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Ayrı görev (bu PR'a karışmadı):** yatay telefonda (844×390) savaş ekranının radyal menüsündeki "Turu bitir" düğmesi ekran dışında
   kalıyor; `scripts/oda-ag-e2e.ts` O4 adımı bu yüzden duruyor. ODA işlerinden bağımsız, yalnız arayüz; ayrı küçük görev olarak yapılacak.
 ## BASLIK-FONT: Mahşer Drakon başlık yazı tipi (2026-12-18; kural ve kayıt sürümü aynı, yalnız görünüm)
+
+> 2026-12-19: font ailesi Draconic ile değişti (BASLIK-FONT-DRACONIC; ara taslak Mahşer Hex Drakon iptal); başlık kapsamı ve yükleme kuralı geçerli.
 
 - **Dosya:** `public/font/MahserDrakon-Regular.woff2` (7,3 kB), final sürüm 1.005 (`MahserDrakon-Regular-v1.005.ttf`, 16,2 kB;
   2026-12-19'da 1.000'in yerine; ham TTF'ler depoda yok, yalnız git geçmişinde). Üretim

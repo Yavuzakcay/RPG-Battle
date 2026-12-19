@@ -87,6 +87,13 @@ export class OdaNesnesi extends DurableObject<Env> {
   private readonly soketler = new Map<string, { ws: WebSocket; s: AktariciSoket; kod: string; kaynak?: string }>();
   /** Mesajlar sırayla işlenir (GM anahtarı denetimi beklerken sıradakiler araya girmesin). */
   private sira: Promise<void> = Promise.resolve();
+  /**
+   * Tanı: bu bellek örneğinin kuruluş anı ve uykudan geri yüklenen soket sayısı. `{"k":"tani"}` çerçevesine yalnız
+   * soran bağlantıya döner (oda içeriği yok). Uzun boşluktan sonra `dogum` değiştiyse nesne uyumuş ve uyanmıştır
+   * (WebSocket Hibernation); `scripts/oda-cf-e2e.ts --uyku`.
+   */
+  private readonly dogum = Date.now();
+  private geriYuklenen = 0;
 
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
@@ -99,6 +106,7 @@ export class OdaNesnesi extends DurableObject<Env> {
       if (!ek) { try { ws.close(1011, 'ek yok'); } catch { /* kapalı */ } continue; }
       const s = this.soket(ws, ek.id, ek.kod, ek.kaynak);
       if (ek.k) this.core.geriYukle(s, ek.k); else this.core.baglandi(s);
+      this.geriYuklenen++;
     }
   }
 
@@ -115,11 +123,19 @@ export class OdaNesnesi extends DurableObject<Env> {
 
   async webSocketMessage(ws: WebSocket, veri: string | ArrayBuffer): Promise<void> {
     if (typeof veri !== 'string') return;
+    if (veri === '{"k":"tani"}') { try { ws.send(JSON.stringify({ k: 'tani', dogum: this.dogum, geriYuklenen: this.geriYuklenen })); } catch { /* kapalı */ } return; }
     this.sira = this.sira.then(() => this.isle(ws, veri)).catch(() => { /* tek mesajın hatası sırayı bozmasın */ });
     await this.sira;
   }
 
-  async webSocketClose(ws: WebSocket): Promise<void> { this.kapandi(ws); }
+  /**
+   * İstemci kapattı: kapanış el sıkışmasını tamamla (bu uyumluluk tarihinde çalışma ortamı kendiliğinden yanıtlamaz;
+   * yanıtsız kalan istemcinin `close` olayı gecikir, GM'in yeniden bağlanması beklerdi). 1005/1006 gönderilemez.
+   */
+  async webSocketClose(ws: WebSocket, kod: number): Promise<void> {
+    try { ws.close(kod === 1005 || kod === 1006 ? 1000 : kod, 'kapandi'); } catch { /* zaten kapalı */ }
+    this.kapandi(ws);
+  }
   async webSocketError(ws: WebSocket): Promise<void> { this.kapandi(ws); }
 
   /** Bekleme süresi doldu: host dönmediyse kod serbest. */

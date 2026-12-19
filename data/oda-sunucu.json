@@ -1,0 +1,4 @@
+{
+  "_not": "Görev ODA-7: internet odası aktarıcısının herkese açık varsayılan adresi (Cloudflare Worker). Sır değildir; hesap, anahtar ya da token buraya yazılmaz. Build'de VITE_ODA_URL (.env.local) ezer, boş değer interneti kapatır; tarayıcıda localStorage 'rpg-battle-oda-sunucu' ezer, 'kapali' kapatır.",
+  "internet": "wss://dice-hex-oda.dicehex.workers.dev/oda"
+}
