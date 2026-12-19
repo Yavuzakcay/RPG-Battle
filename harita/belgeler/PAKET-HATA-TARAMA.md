@@ -103,7 +103,7 @@ Kontrol edilip temiz çıkanlar: metinde "uzun/kısa dinlenme" geçen ve kaynağ
 |---|---|---|---|---|
 | Warlock / Paradoks (`paradoks`) | Zaman Durgunluğu (`zaman-durgunlugu`) | 14 | Ek tur (`time_stop`) | Evet (kod okumasına göre): ek turda eylem yenilenir, düğme kaynaksız, olay kalan turu yeniden yazar. |
 | Wizard / Kehanet Öğretisi (`kehanet-ogretisi`) | Uzman Kahin (`uzman-kahin`) | 6 | Her slotlu büyüde 5. seviye yuva | Evet: verilen yuvayla atılan büyü yeni yuva verir. Sayaç tablonun üstüne çıkabiliyor (`slot_created`, `extra` yok). |
-| Fighter / Hat Bekçisi (`capkin-kavalye`) | Gece Nöbeti (`uyanik-muhafiz`) | 18 | `tepkiHakki` `herTur`: her yaratığın turunda tepki | Kendini tetiklemez; tepki hakkını kullanan bütün özelliklerle (ör. `durdurucu-hat` hızı 0) çarpılır. Metinle uyumlu. |
+| Fighter / Çapkın Kavalye (`capkin-kavalye`) | Gece Nöbeti (`uyanik-muhafiz`) | 18 | `tepkiHakki` `herTur`: her yaratığın turunda tepki | Kendini tetiklemez; tepki hakkını kullanan bütün özelliklerle (ör. `durdurucu-hat` hızı 0) çarpılır. Metinle uyumlu. |
 | Wizard / Harp Öğretisi (`harp-ogretisi`) | Kudret Birikimi (`guc-deposu`) | 6 | Her slotlu büyüde güç (en çok 3) | Zincir yok, üst sınır var; tetik metindekinden geniş (Kalıp 2). |
 | Fighter / Yeniçeri (`samuray`) | Ulufe (`yorulmaz-ruh-hizli-hamle`) | 10 | Savaş başında Gülbank +1 (en çok 1) | Hayır. |
 | Fighter / Şahin Gözlü (`sahin-gozlu`) | Dolu Sadak (`tukenmez-sadak`) | 15 | Savaş başında `buyu-oku` +1 | Hayır. Not: `enCok` yok, üst sınır savaş başındaki değer (`kaynakBas`), bu yüzden kod okumasına göre hiç artış vermiyor (kalıp dışı gözlem). |
@@ -124,10 +124,10 @@ Kontrol edilip temiz çıkanlar: metinde "uzun/kısa dinlenme" geçen ve kaynağ
 | Ranger / Kovancı (`kovanci`) | Sürü Formu (`suru-formu`) | 15 | `serbest` 30 ft ışınlanma, sınırsız (metin: tepkiyle, hasar alınca). |
 | Ranger / Seyyah (`seyyah`) | Işınlanan Saldırı (`isinlanan-saldiri`) | 11 | `serbest` 10 ft ışınlanma, sınırsız. |
 | Warlock / Paradoks (`paradoks`) | Zaman Durgunluğu (`zaman-durgunlugu`) | 14 | Kaynaksız eylemle ek tur; ek turda yeniden (Kalıp 3). |
-| Fighter / Hat Bekçisi (`capkin-kavalye`) | Gece Nöbeti (`uyanik-muhafiz`) | 18 | Her yaratığın turunda bir tepki, kaynaksız (metinle uyumlu). |
+| Fighter / Çapkın Kavalye (`capkin-kavalye`) | Gece Nöbeti (`uyanik-muhafiz`) | 18 | Her yaratığın turunda bir tepki, kaynaksız (metinle uyumlu). |
 | Druid / Çağrı Çemberi (`cagri-cemberi`) | Vefalı Nöbetçiler (`sadik-muhafizlar`) | 14 | Her 0 cana düşüşte 4 koruyucu hayvan (10 tur); kaynak ve sınır yok. |
 
-Tepki harcamadan karşılık veren otomatik tetikli (`hasarAlinca`, `yakinVuruldum`, `iskalandim`…) bir paket ilkeli bulunmadı. `firsatSaldirisi` (Hat Bekçisi `durdurucu-hat`) tasarım gereği ayrı tepki harcamıyor; fırsat saldırısının tepkisine bağlı.
+Tepki harcamadan karşılık veren otomatik tetikli (`hasarAlinca`, `yakinVuruldum`, `iskalandim`…) bir paket ilkeli bulunmadı. `firsatSaldirisi` (Çapkın Kavalye `durdurucu-hat`) tasarım gereği ayrı tepki harcamıyor; fırsat saldırısının tepkisine bağlı.
 
 ## Kalıp 5: Çoklu sınıfta yanlış sınıfın seviyesini okuyabilecekler
 
