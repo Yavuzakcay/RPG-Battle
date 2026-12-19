@@ -2,6 +2,38 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## GOVDE-158: çok altıgen gövdede alan çıkışı, yüzücü sığması, iki yapay zekâ düzeltmesi (2026-12-19; kural sürümü 158, SAVE_VERSION 43 aynı)
+
+- **Neden (teşhis):**
+  - Bronz Kadim %97 ve nefesini neredeyse hiç kullanmaması. Recharge doğru çalışıyor: nefes 17 turun 17'sinde hazırdı. Kullanılmama
+    nedenleri: (a) yapay zekâ, çizgide yıldırıma bağışık bronz dostu (Genç/Yavru) olduğu için nişanı reddediyordu; (b) çizgi 37 altıgenlik
+    gövdenin ortasından (çapa) çıkıyor, ağaç ve yükseklik çoğu yönü kesiyordu (COKLU-ALTIGEN #4); (c) ejderha kendi nefes alanındaydı.
+    Kalan turlarda değerlendirici, dirençli ve Evasion'lı tek hedefe nefes yerine 3 Rend'i doğru seçiyordu.
+  - Gem ejderhalarının beşi de kendi nefesine kurtarma atıyordu (bağışık oldukları türde; zararsız ama yanlış).
+  - Alphazar (yüzücü, Gargantuan, gölde): `bodyFitProblem` derin suyu yüzücüye açmıyordu; yapay zekânın 19 aday yerinin hepsi eleniyor,
+    ejderha hiç yer değiştirmiyordu.
+  - Davranış teşhisi (Omega/Delta/Alpha/Gamma, tablo DENGE.md GOVDE-158): Deltazar uçarak yaklaşamıyor, %15 boş tur geçiriyordu.
+    Uçanın seyir yaklaşması (`cruiseMove`) en yakın 6 çapayı yalnız çapa altıgeniyle süzüyordu; Gargantuan gövde altısına da sığmayınca
+    hamle kalmıyordu (157'deki Alphazar kalıbı). Alpha, 20 ft Tail erişimine girince durup her tur tek Tail atıyor, Multiattack'a
+    (Bite + 2 Claw, 15 ft) yürümüyordu: canavar tarafında "daha iyi saldırı için yürü" yalnız Multiattack'ı büyüye inmiş canavarda
+    (DENGE-SIFIR) vardı. Omega iki evrede de davranış doğru (kazıp çıkıyor, %68–83 bitişik, 1,4–1,7 saldırı/tur); oran sayısal (ayar
+    işi). Gamma Kadim dag-karakol'da 37 altıgenlik gövdesiyle alt kenar cebinde bir altıgen bile kayamıyor (%0 hareket, %60 boş tur):
+    motor hatası değil, senaryo uygunluğu (ayar PR'ında k29-dag-kayalik'e taşınacak).
+- **Ne (158, tek sabit `src/battle/govde158Surum.ts`):**
+  - Kendinden çıkan alan (`areaAttack.ts` `selfAreaFromBody`): koni, çizgi, küp/küre nişan yönündeki gövde kenarı altıgeninden (görüş
+    ve siper de oradan), yayılım gövdenin her altıgeninden; gövde altıgenleri ve alanın sahibi alanda değil.
+  - Yapay zekâ: hasar türüne bağışık ve ek etkisiz dost vurulan dost sayılmaz (`areaHarmlessTo`).
+  - `bodyFitProblem` derin suyu yüzme hızı olana açar.
+  - Yapay zekâ (yalnız çok altıgenli gövde): `cruiseMove` ve `airLowSpots` gövdesi sığmayan çapayı aday saymaz; Multiattack'ı olan
+    canavar temas yokken tek saldırı yapabiliyorsa DENGE-SIFIR kuralıyla (en ucuz güvenli bitişik yerlerde puan ≥ şimdiki × oran + 1)
+    Multiattack'ı yapabileceği yere yürür.
+  - `data/gem-tam3.json` `s158` katmanı (158+ en üstte; şimdilik boş, ayar PR'ı dolduracak).
+- **Tek altıgen:** bütün değişiklikler çok altıgenli gövdeye bağlı; tek altıgenli yaratıkta 158 = 157. Tek altıgenli canavarda da
+  "uzun erişimli tek saldırıda durma" kalıbı olabilir; kapsam dışı bırakıldı (parti senaryolarını değiştirir, ayrı iş).
+- **Ölçüm:** Bronz Kadim %97 → %96 (nefes kullanılıyor; oran başka nedenle yüksek). Parti (standart, 5. seviye, 100 tohum):
+  Çöl %94 → %95, Orman %93 = %93. Gem satırları ayar PR'ında.
+- **Testler:** `src/battle/govde158.test.ts` (9), `src/battle/dengeSifir.test.ts` 158'i de kapsar.
+
 ## KAYIT-41: "sürüm 41 desteklenmiyor" ve açılamayan kayıt uyarısı (2026-12-19; kural sürümü 157, SAVE_VERSION 43, karakter kayıt sürümü 4 aynı)
 
 - **Bulgu:** 41 hiçbir zaman yüklenebilen listeden düşmemiş. `birlesik` geçmişinde ve bütün uzak dallarda `LOADABLE_VERSIONS`

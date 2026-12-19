@@ -2,6 +2,7 @@
  * Görev DENGE-SIFIR (kural sürümü 138): yalnız süregelen/gecikmeli hasar taşıyan etki değerlendiricide zayıflatma sayılmaz;
  * Multiattack'ı yalnız büyüye inmiş canavar önce yakın dövüşe yürür.
  */
+import { GOVDE158_VERSION } from './govde158Surum';
 import { afterEach, describe, expect, it } from 'vitest';
 import { effectWeight } from './ai/preview';
 import { DENGE_SIFIR_VERSION, dengeSifirOn } from './dengeSifirSurum';
@@ -74,8 +75,8 @@ describe('DENGE-SIFIR: taş ejderha denge katmanı 138 (`data/gem-tam3.json` `s1
     expect(hpAt('alphyr', DENGE_SIFIR_VERSION - 1)).toBe(Math.round(getMonster('alphyr').hp * 1.4));
   });
   // Görev GEM-IMZA-DOGRULA: 140 (s140 katmanı), OMEGA-DREN: 142 (s142) için de aynı sınırlar.
-  it.each([DENGE_SIFIR_VERSION, GEM_DOGRULA_VERSION, OMEGA_DREN_VERSION])('%i birleşik ayarda her kol ±%%25 (gerekçesiz) ve can sırası korunur', (V) => {
-    for (const id of Object.keys({ ...GEM3.s138, ...GEM3.s140, ...GEM3.s142 }).filter((k) => !k.startsWith('_'))) {
+  it.each([DENGE_SIFIR_VERSION, GEM_DOGRULA_VERSION, OMEGA_DREN_VERSION, GOVDE158_VERSION])('%i birleşik ayarda her kol ±%%25 (gerekçesiz) ve can sırası korunur', (V) => {
+    for (const id of Object.keys({ ...GEM3.s138, ...GEM3.s140, ...GEM3.s142, ...GEM3.s158 }).filter((k) => !k.startsWith('_'))) {
       // Yalnız o sürümde etkin katmanı olan kimlik (s142'deki Omegazar 140'ta katmansız).
       const a = gemAyarAt(id, V);
       if (!a) continue;

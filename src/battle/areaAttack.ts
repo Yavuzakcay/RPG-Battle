@@ -9,21 +9,22 @@
  */
 import { ruleVersion } from './ruleVersion';
 import { katalog109On } from './katalog109Surum';
-import { saveExtraEvents, saveExtraRolls } from './katalog109Hit';
+import { saveExtraEvents, saveExtraRolls, saveExtraTypes } from './katalog109Hit';
 import { isBurrowed } from './burrow';
 import { breathOf } from './breath';
-import { a2AreaDamage } from './ridersA2';
-import { bodyOf, reachToHex } from './body';
+import { a2AreaDamage, a2Of } from './ridersA2';
+import { bodyOf, isMultiHex, reachToHex } from './body';
+import { govde158On } from './govde158Surum';
 import { profileIn } from './zones';
 import { saveDamage } from './classTraits';
 import type { AreaSpec } from '../rules/area';
-import { areaHexes } from '../rules/area';
+import { areaHexes, center, stepToward } from '../rules/area';
 import type { AttackArea } from '../rules/areaParse';
 import { resolveSave } from '../rules/attack';
 import { autoFailsStrDexSave } from '../rules/conditions';
 import { adjustDamage, halfDamage } from '../rules/damage';
 import { rollDice, rollTag, type Rng } from '../rules/dice';
-import { distance, isInside, sameHex, type Offset } from '../rules/hex';
+import { distance, isInside, sameHex, withinRange, type Offset } from '../rules/hex';
 import { combineModes, environmentSources, invertMode } from '../rules/modes';
 import { getEnvironment } from '../data';
 import type { Cover } from '../map/terrain';
@@ -86,8 +87,10 @@ export function pickArea(state: BattleState, actor: Combatant, spec: AreaTargetS
     const wall = airFt ? null : sightBlockedBetween(state, actor.pos, aim, { from: actor });
     if (wall) return fail(`Nokta görülemiyor: arada ${wall} var.`);
   }
-  const origin = spec.origin === 'point' && aim ? aim : actor.pos;
-  const hexes = areaHexes(spec, actor.pos, aim, size, state);
+  // Görev GOVDE-158: çok altıgenli yaratığın kendinden çıkan alanı gövde kenarından (`selfAreaFromBody`).
+  const edge = spec.origin === 'self' && spec.shape !== 'wall' && govde158On(state) && isMultiHex(state, actor) ? selfAreaFromBody(state, actor, spec, aim, size) : null;
+  const origin = edge ? edge.origin : spec.origin === 'point' && aim ? aim : actor.pos;
+  const hexes = edge ? edge.hexes : areaHexes(spec, actor.pos, aim, size, state);
   // Görev A6: çok altıgenli yaratık gövdesinin bir altıgeni alandaysa etkilenir.
   // Görev V2-YZ-HIZ: altıgen kümesi (aynı sonuç, dizi taraması yerine).
   const inHexes = new Set(hexes.map((h) => (h.col + 1024) * 4096 + (h.row + 1024)));
@@ -96,16 +99,76 @@ export function pickArea(state: BattleState, actor: Combatant, spec: AreaTargetS
   // çağrıdaki yönler arasında hedef başına bir kez hesaplar (`lofMemo`; noktadan çıkan alanda kullanılmaz).
   const lofOf = (c: Combatant): LineOfFire => {
     if (spec.origin === 'point' || !lofMemo) return coverFrom(state, origin, c, [actor.id], spec.origin === 'point' ? (airFt ? airPoint(origin, airFt) : null) : actor);
-    let r = lofMemo.get(c.id);
-    if (!r) { r = coverFrom(state, origin, c, [actor.id], actor); lofMemo.set(c.id, r); }
+    // GOVDE-158: gövde kenarından çıkışta çıkış nişana bağlı: anahtar çıkış + hedef.
+    const key = edge ? `${origin.col},${origin.row}|${c.id}` : c.id;
+    let r = lofMemo.get(key);
+    if (!r) { r = coverFrom(state, origin, c, [actor.id], actor); lofMemo.set(key, r); }
     return r;
   };
   const reached = Object.values(state.combatants)
-    .filter((c) => isTargetable(c) && !isIntangible(c) && inArea(c) && (spec.targets === 'all' || c.side !== actor.side) && !isBurrowed(state, c))
+    .filter((c) => isTargetable(c) && !isIntangible(c) && inArea(c) && (spec.targets === 'all' || c.side !== actor.side) && !isBurrowed(state, c)
+      // Görev GOVDE-158: alanın sahibi kendinden çıkan alanında değil.
+      && !(edge && c.id === actor.id))
     .map((c) => ({ c, lof: lofOf(c) }))
     .filter((x) => !x.lof.blocked)
     .map((x) => ({ c: x.c, cover: x.lof.cover }));
   return { hexes, origin, reached };
+}
+
+/**
+ * Görev GOVDE-158: çok altıgenli yaratığın kendinden çıkan alanı (SRD 5.2.1: alan yaratığın kapladığı yerden çıkar).
+ * Yayılım gövdenin her altıgeninden ölçülür; koni, çizgi ve küp/küre nişan yönündeki kenar altıgeninden (çapadan nişana
+ * uzatılmış yönde gövdenin en uç altıgeni; eşitlikte eksene en yakın, sonra sabit sıra) aynı yönde çıkar. Gövdenin
+ * altıgenleri alanda değil. Nişan yalnızca yöndür (gövdenin içinde de olabilir; çapanın kendisi değil).
+ */
+function selfAreaFromBody(state: BattleState, actor: Combatant, spec: AreaTargetSpec, aim: Offset | null,
+  size: { cols: number; rows: number }): { origin: Offset; hexes: Offset[] } | null {
+  const anchor = actor.pos;
+  if (!anchor) return null;
+  const body = bodyOf(state, actor);
+  const keyOf = (h: Offset) => (h.col + 1024) * 4096 + (h.row + 1024);
+  const inBody = new Set(body.map(keyOf));
+  if (spec.shape === 'emanation') {
+    const r = Math.floor(ftToHex(spec.sizeFt, state));
+    const seen = new Set<number>();
+    const out: Offset[] = [];
+    for (const b of body) for (const h of withinRange(b, r, size)) {
+      const k = keyOf(h);
+      if (inBody.has(k) || seen.has(k)) continue;
+      seen.add(k);
+      out.push(h);
+    }
+    return { origin: anchor, hexes: out };
+  }
+  if (!aim || sameHex(aim, anchor)) return null;
+  const radius = Math.max(...body.map((b) => distance(anchor, b)));
+  const far = stepToward(anchor, aim, radius + Math.max(64, distance(anchor, aim)));
+  const a = center(anchor);
+  const f = center(far);
+  const len = Math.hypot(f.x - a.x, f.y - a.y) || 1;
+  const off = (h: Offset) => { const p = center(h); return Math.abs((f.x - a.x) * (a.y - p.y) - (a.x - p.x) * (f.y - a.y)) / len; };
+  let origin = anchor;
+  let best: [number, number] = [Infinity, Infinity];
+  for (const b of body) {
+    const score: [number, number] = [distance(b, far), off(b)];
+    if (score[0] < best[0] || (score[0] === best[0] && score[1] < best[1] - 1e-9)) { best = score; origin = b; }
+  }
+  const hexes = areaHexes(spec, origin, far, size, state).filter((h) => !inBody.has(keyOf(h)));
+  return { origin, hexes };
+}
+
+/**
+ * Görev GOVDE-158 (yapay zekâ): canavarın alan saldırısı bu dosta zarar vermez mi: alanın her hasar türüne bağışık ve
+ * saldırının hasar dışında ek etkisi (süreli etki, rider, A2 eki, imza nefesi eki, ikinci hasar türü) yok. Hasarsız alan zararsız sayılmaz.
+ */
+export function areaHarmlessTo(state: BattleState, actor: Combatant, index: number, c: Combatant): boolean {
+  const area = monsterAreaOf(actor, index, state);
+  if (!area?.save.damageDice || !area.save.damageType) return false;
+  const mid = formMonsterId(actor);
+  const name = area.save.label;
+  if (attackEffect(mid, name) || riderOf(mid, name, ruleVersion(state)) || a2Of(state, mid, name) || gemBreathTier(state, actor, name, 0) !== null) return false;
+  if (katalog109On(state) && saveExtraTypes(state, actor, name).length) return false;
+  return immuneToAll(profileIn(state, c, false, actor), [area.save.damageType], true);
 }
 
 /** Alanlı save etkisinin verisi (büyü dışı: canavar nefesi, Dragonborn, Draconic Spirit). */
@@ -257,14 +320,16 @@ export function executeMonsterArea(state: BattleState, actor: Combatant, index: 
  * yoksa en iyi skor (düşman − 2 × dost) ile döner (çağıran karar verir).
  */
 export function bestAim(state: BattleState, actor: Combatant, spec: AreaTargetSpec, rangeFt: number,
-  sees: (c: Combatant) => boolean = () => true, opts: { anyPoint?: boolean } = {}): { aim: Offset | null; foes: number; allies: number } | null {
+  sees: (c: Combatant) => boolean = () => true,
+  /** GOVDE-158: `harmless` alanın zarar vermediği dost (vurulan dost sayılmaz). */
+  opts: { anyPoint?: boolean; harmless?: (c: Combatant) => boolean } = {}): { aim: Offset | null; foes: number; allies: number } | null {
   if (!state.map || !actor.pos) return null;
   const size = sizeOf(state);
   const count = (pick: AreaPick) => {
     let foes = 0;
     let allies = 0;
     for (const { c } of pick.reached) {
-      if (c.side === actor.side || c.civilian) allies += c.id === actor.id ? 0 : 1;
+      if (c.side === actor.side || c.civilian) allies += c.id === actor.id || (opts.harmless && c.side === actor.side && opts.harmless(c)) ? 0 : 1;
       else if (c.hp > 0 && sees(c)) foes += 1;
     }
     return { foes, allies };
