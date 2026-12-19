@@ -99,8 +99,8 @@ describe('ODA-8: masa araçları savaşa dokunmaz', () => {
     expect(JSON.stringify(planParticipants(plan(hazir.enemies)))).toBe(JSON.stringify(planParticipants(plan(elle))));
   });
 
-  it('sürümler değişmedi (kural 157, kayıt 43, karakter kaydı 4)', () => {
-    expect(CURRENT_RULES).toBe(157);
+  it('sürümler değişmedi (kural 158, kayıt 43, karakter kaydı 4)', () => {
+    expect(CURRENT_RULES).toBe(158); // GOVDE-158 (PR #145) birlesik'te; masa araçları değiştirmez
     expect(SAVE_VERSION).toBe(43);
     expect(CHARACTER_SAVE_VERSION).toBe(4);
   });
