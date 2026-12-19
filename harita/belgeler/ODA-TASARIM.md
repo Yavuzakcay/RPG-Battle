@@ -2,6 +2,9 @@
 
 Durum: **tasarım** (2026-11-27). Bu görevde kod yazılmadı; mekanik, kural sürümü (108) ve kayıt sürümü (`SAVE_VERSION` 28) değişmedi.
 
+**ODA-8 planı (2026-12-19, onay bekliyor):** masa araçları (GM özet paneli, ortak zar günlüğü, kampanya, notlar, sis, işaret/çizim, hazır karşılaşma,
+paylaşım bağlantısı, kendi haritan, yardımcı GM); §11. Kural sürümü, kayıt sürümü ve karakter kayıt sürümü değişmez.
+
 **O1 uygulandı (Görev ODA-1, 2026-11-27):** `src/room/` çekirdeği, bellek ve sekme bağdaştırıcıları, GM "Çevrimiçi aç", oyuncu "Kodla katıl"
 + lobi, salt izleme; sürüm el sıkışması (Karar 3) ve oturum anahtarı O1'de. Belgeden farklar: canlı yapıştırıcı `src/room/canli.ts` yerine
 `src/screens/odaCanli.ts` (oturum/günlük metni ekran katmanında, `src/room/` i18n'e bile bağlı değil); `anlik`/`olaylar`/`ozet`'e `donem`
@@ -484,3 +487,303 @@ Kullanıcı seçimi **B (Cloudflare Workers + Durable Objects)**; Fly.io yedek o
   Aynı sınamada bulunan hata: istemci kapatınca nesne kapanış çerçevesini göndermiyordu (2025-09-01 uyumluluk tarihinde
   kendiliğinden değil), istemcinin `close` olayı gecikiyordu; `webSocketClose` artık el sıkışmasını tamamlar. Canlı
   sınama (`--canli`) bulut ortamından yapılamadı (vekil WebSocket yükseltmesini geçirmiyor); adımlar `oda-sunucu-cf/README.md` §5.
+
+## 11. ODA-8: masa araçları (plan, 2026-12-19; onay bekliyor)
+
+Durum: **plan, kod yok.** D&D Beyond kıyasında eksik kalan on masa aracı. Hepsi oda/masa katmanı, oyun kuralı değil:
+**kural sürümü (157), `SAVE_VERSION` (43), karakter kayıt sürümü (4) değişmez.** Değişen tek sözleşme oda protokolü (§11.12).
+
+### 11.0 Ortak ilkeler
+
+- **Masa katmanı savaştan ayrı.** Yeni veri (zar günlüğü, sis, işaret, çizim, not, kampanya) `BattleState`'e, olaylara, `replay`'e ve
+  savaş kaydına girmez. Savaş motoru (`src/battle`, `src/rules`) bu katmanı hiç içe aktarmaz; masa modülleri motoru yalnız okur.
+  Sınama: masa aracı açıkken ve kapalıyken aynı tohumla oynanan savaşın olay listesi ve özeti eşit (§11.14).
+- **Yetkili taraf yine GM cihazı** (`OdaHost`). Aktarıcı (yerel ağ ve Cloudflare) yükü açmaz; çoğu madde **sunucu değişikliği
+  istemez** (1, 2, 4'ün canlı kısmı, 5, 6, 7, 10). Sunucu isteyenler: 3'ün bulut yedeği ve 8 (§11.11).
+- **Gizli bilgi host'ta süzülür.** O3'ün görünüm süzgeci ham olayı herkese yollayıp çizimde gizliyordu; yeni masa verisinde
+  "yalnız GM" olan (gizli zar, GM notu, yardımcı GM dışında sis düzenleme) **hiç gönderilmez**. Sis bunun tek istisnası (§11.5).
+- **Saf çekirdek:** yeni modüller `src/room/masa/` altında (React, DOM, i18n yok; rastgelelik ve saat enjekte). Arayüz tembel parça
+  `src/screens/masa/` (§11.13).
+- **Hız sınırı:** host üye başına mesaj türüne göre kova (zar 5/sn, işaret 2/sn, çizim 20/dk, not 30/dk); aktarıcının bağlantı başına
+  60/sn kovası aynen.
+
+### 11.1 GM özet paneli (Faz A)
+
+Odadaki bütün oyuncu karakterlerinin tek tabloda: HP/geçici HP, AC, büyü yuvaları (ortak + Pact), kaynaklar (Rage, Focus, Channel
+Divinity…), durumlar, Exhaustion, konsantrasyon, sarf malzemesi ve eşya özeti, bağlı/kopuk.
+
+- **Veri modeli:** saf `masaOzeti(kopyalar, durum?) → OzetSatiri[]` (`src/room/masa/ozet.ts`). Savaş yokken kaynak ODA-6a kopyası
+  (`SavedCharacter` + `CharacterStatus`, karakter ekranının kullandığı türetmeyle); savaş sürerken o karakterin `Combatant`'ı (canlı HP,
+  durum, etki). Satır: `{ karakterId, ad, sahip, bagli, hp, hpMax, tempHp, ac, yuvalar, pact, kaynaklar, durumlar, exhaustion,
+  konsantrasyon, sarf, esyaSayisi }`.
+- **Mesaj: yok.** GM cihazında kopyalar ve savaş zaten var. Oyuncuya özet gösterilmez (kendi kâğıdı var).
+- **Arayüz:** GM'in oda lobisinde ve savaş ekranının ≡ menüsünde "Masa özeti" (çekmece/yan panel, dikey telefonda tam ekran
+  liste). Satıra dokununca kopya sihirbazı (`hostKopyaDuzenle`, ODA-6a) açılır.
+- **Boyut:** küçük. Risk: yok (veri zaten GM'de).
+
+### 11.2 Ortak zar günlüğü (Faz A)
+
+Oda düzeyinde serbest zar: "1d20+5", "4d6 en yükseği 3", avantaj/dezavantaj; herkese açık ya da **yalnız GM**.
+
+- **Kim atar:** **host atar** (`crypto.getRandomValues` ile; çekirdeğe `rng` enjekte). Oyuncu cihazı atıp sonucu yollasa
+  sonuç değiştirilebilir; host atınca kimse hile yapamaz ve sonuç herkese aynı gider. GM'in kendi zarı da aynı yoldan.
+- **Veri:** `ZarKaydi { id, zaman, kimden: { istemciId, ad }, ifade, zarlar: number[], toplam, gorunurluk: 'herkes' | 'gm',
+  etiket?: string (≤ 60) }`. İfade ayrıştırma `rules/dice.ts` `parseDice` üzerine ince sarmal (`NdM±K`, `kh/kl`, `adv/dis`; en çok
+  20 zar, d100'e dek). Host bellekte son **100** kaydı tutar; GM'in canlı kaydına (`rpg-battle-oda-canli`) son 50 yazılır (diriltme).
+- **Mesajlar:** istemci → host `zar_at { istekId, ifade, gorunurluk, etiket? }`; host → `zar_kaydi { kayit }` (herkese açıksa herkese;
+  `gm` ise yalnız GM'e ve atan oyuncuya: "GM'e gizli at" D&D Beyond'daki gibi atan da görür); katılan/geri dönen üyeye
+  `zar_gecmisi { kayitlar }` (süzülmüş). Hata `zar_red { istekId, neden }`.
+- **Savaş zarı ayrı kalır:** savaşın `dice_rolled` olayları savaş günlüğünde; masa günlüğü yalnız serbest zarı gösterir (isteğe
+  bağlı ileride "savaş zarlarını da göster" filtresi, yine çizimde). Masa zarı **hiçbir savaş komutuna girmez.**
+- **Arayüz:** savaş ekranında ve lobide 🎲 düğmesi (`OdaMesaj` gibi tembel): hızlı düğmeler (d4…d20, d100), ifade kutusu, açık/gizli
+  anahtarı, günlük listesi. Zar animasyonu var olan 2D/3D yoldan (yalnız görünüm).
+- **Boyut:** orta. Protokol +1.
+
+### 11.3 Kalıcı kampanya (Faz B)
+
+Oda kodu geçici kalır (24 saat); **kampanya** ayrı ve kalıcı: oyuncular, notlar, oturum geçmişi, son oturum, oda ayarları.
+
+- **Veri modeli** (`src/room/masa/kampanya.ts`, saf; ayrı depo anahtarı `rpg-battle-kampanya`, kendi `KAMPANYA_SURUM` 1; `ODA_SURUM`
+  değişmez, odaya yalnız isteğe bağlı `kampanyaId` alanı):
+  `Kampanya { id (128 bit), ad, olusturma, guncelleme, rev, gm: { cihazId, ad }, oyuncular: Array<{ oyuncuId, ad, karakterIdler,
+  ilkGorulme, sonGorulme }>, notlar: Not[] (§11.4), oturumlar: Array<{ id, basla, bitis?, odaKodu, savaslar: SavasOzeti[], ozet? }>,
+  ayarlar: OdaAyarlari, bulut?: { acik: true, sonEsitleme } }`.
+- **Akış:** GM "Kampanya" kartından oda açar → oda kampanyaya bağlanır (`Oda.kampanyaId`), oturum kaydı açılır. Bilinen oyuncu
+  cihazı (aynı `oyuncuId`) yeniden katılınca **katılım onayı kendiliğinden geçer** ve karakter kopyası son oturumdakinden sürer.
+  Oturum "Oturumu bitir" ile ya da oda kapanınca kapanır.
+- **Kimlik modeli (hesapsız, öneri):** cihaz başına bir kez üretilen **cihaz anahtarı** (128 bit rastgele sır, `localStorage`
+  `rpg-battle-cihaz`), görünen kimlik `cihazId = SHA-256(sır)`'ın ilk 80 biti (base32). Katılımda istemci `katil`'e `cihazId` + host'un
+  verdiği nonce'la `HMAC(sır, nonce)` koyar; host (ve buluttaki kampanya nesnesi) yalnız özet/kimlik saklar. GM anahtarıyla aynı kalıp
+  (§10.2), çalıştığı kanıtlı; anahtar çifti (WebCrypto P-256) gerekirse sonra. Cihaz kaybı = kimlik kaybı: Ayarlar'da **kurtarma
+  kodu** (sırrın metin/QR dökümü) ve "bu cihazdan kimliği taşı". İleride Google/Supabase girişi `cihazId`'yi hesaba bağlar (yeni
+  kimlik değil, bağlantı).
+- **Saklama seçenekleri:**
+
+  | Seçenek | Ne | Artı | Eksi | Maliyet |
+  |---|---|---|---|---|
+  | a. Yalnız GM cihazı | `localStorage` + JSON dışa/içe aktarma (`sheet/io.ts` kalıbı) | Sunucu yok, kişisel veri bizde değil, çevrimdışı | Tek cihaz; GM telefonu kaybolursa kampanya gider | 0 |
+  | b. **Durable Object (SQLite)**, kampanya başına nesne | Var olan Worker'a `KampanyaNesnesi`, `idFromName(kampanyaId)` | Aynı yığın ve dağıtım; nesne içinde güçlü tutarlılık; `deleteAll` ile anında silme; AB yetki alanı seçeneği | Kampanyalar arası sorgu yok (gerek de yok) | Ücretsiz katman yeter (aşağıda) |
+  | c. D1 (tek SQLite veritabanı) | Tablolar: kampanya, not, oturum | Sorgulanabilir, yedek/dışa aktarma kolay | Tek veritabanı yazma darboğazı; şema göçü | Ücretsiz katman yeter |
+  | d. Supabase (Postgres + giriş) | Ayrı hizmet | Google girişi hazır | İkinci sağlayıcı, ikinci gizlilik beyanı; ücretsiz projeler hareketsizlikte duraklatılır (doğrulanmalı) | 0 → ücretli kademe |
+
+  **Öneri:** B-1'de **a** (GM cihazı yetkili, dışa aktarma), B-3'te isteğe bağlı **b** ("Bulutta yedekle", varsayılan kapalı, açık
+  rıza). Kampanyayı bulutta tutmak oyuncu cihazlarına "son oturumdan devam"ı da verir; ama ilk adımda kişisel veriyi sunucuya
+  koymamak gizlilik yükünü (§11.12) sıfırlar. Supabase yalnız Google girişi istenince.
+- **Bulut yedeği (b) ayrıntısı:** HTTP uçları `PUT/GET/DELETE /kampanya/<id>` (WebSocket değil; GM cihazı 30 sn gecikmeli yazar), yetki
+  GM cihaz anahtarının özeti (ilk `PUT` sahiplenir), oyuncu yalnız kendi görebileceğini `GET /kampanya/<id>/oyuncu` ile ve kendi
+  `cihazId` kanıtıyla okur (GM notları hiç dönmez). Satırlar: meta 1, not başına 1, oturum başına 1 (SQLite satır sınırı içinde).
+  **12 ay** hareketsiz kampanya nesne alarmıyla silinir. Nesne AB yetki alanında açılabilir (Durable Objects "jurisdiction"; KVKK/GDPR
+  için seçenek, doğrulanmalı).
+- **Yük ve aylık maliyet tahmini (b):** varsayım 1000 aktif GM, ayda 4 oturum, oturum başına ≈150 satır yazımı → ≈600 bin satır/ay
+  ≈ 20 bin/gün; okuma bunun birkaç katı; depolama 1000 × ≈300 KB ≈ 0,3 GB. DO SQLite ücretsiz katmanı günde 5 milyon satır okuma,
+  100 bin satır yazma ve 5 GB depolama veriyor (Cloudflare DO fiyat sayfası) → **0 $**. ≈5000 aktif GM'de günlük yazma sınırına
+  yaklaşılır; o noktada Workers Paid (en az 5 $/ay) gerekir. D1'in ücretsiz katmanı da aynı büyüklükte (günde 5 M okuma, 100 bin
+  yazma, 5 GB); ücretli kademede aşım satır yazmada milyon başına 1 $, depolama GB-ay 0,75 $. Oda trafiği (zar, işaret, çizim) DO
+  istek kotasına sayılır; §11.0 hız sınırları bunu tavanlar, dağıtımdan sonra panodan ölçülür.
+- **Boyut:** B-1 yerel kampanya orta; B-3 bulut yedeği + kimlik + silme büyük.
+
+### 11.4 Kampanya notları ve oturum günlüğü (Faz B)
+
+- **Veri:** `Not { id, kampanyaId, yazar: { cihazId, ad }, gorunurluk: 'herkes' | 'gm' | 'kendime', baslik (≤ 120), metin (≤ 10 000,
+  düz metin + basit işaretleme), etiketler?, olusturma, guncelleme, rev }`. `kendime` notu yalnız yazarın cihazında kalır (hiç
+  gönderilmez). Oyuncu `herkes` notu yazabilir, GM bütün notları düzenler/siler.
+- **Mesajlar:** istemci → host `not_yaz { not, tabanRev }`, `not_sil { id }`; host → `not_degisti { not }` (görünürlüğe göre süzülür),
+  `not_silindi { id }`, katılımda `notlar { notlar }`, `not_red { id, neden: 'eski_rev' | 'yetki' | 'boyut' }`. Çakışma: aynı nottaki
+  eski `tabanRev` reddedilir, istemci yeniden açar (birleştirme yok; not tek kişinin metni), GM kazanır (ODA-6a kuralı).
+- **Oturum sonu özeti:** "Oturumu bitir"de saf `oturumOzeti(kampanya, oturum, savaslar, zarGunlugu)` taslak üretir: katılanlar,
+  oynanan savaşlar (harita, sonuç, tur sayısı, düşenler; `sonSavas` ve `battle_finished`'ten), seviye atlayanlar, öne çıkan zarlar
+  (doğal 20/1 sayısı, yalnız açık zarlardan). GM serbest metni ekler, `herkes` notu olarak yayınlanır (`oturum_ozeti { not }`).
+  Savaş kaydı okunur ama değiştirilmez.
+- **Boyut:** orta.
+
+### 11.5 Savaş sisi (Faz C)
+
+GM'in açıp kapattığı alanlar; **yalnız görünüm**, oyuncunun görüş modelinden (`sightConditions`, karanlık, gece görüşü) ayrı.
+
+- **Veri:** `Sis { haritaAnahtari: '<kimlik>:<varyant>:<izgara>', acik: string (bit dizisi, base64; altıgen sırası haritanın ızgara
+  dizini), etkin: boolean }`. 62×31'de 1922 altıgen ≈ 240 bayt. Odanın kaydında isteğe bağlı `Oda.masa.sis[haritaAnahtari]` (isteğe bağlı
+  alan; `ODA_SURUM` 2 aynı, eski okuyucu yok sayar). Savaş kaydına girmez; savaş kayıttan açılınca sis odadan okunur.
+- **Mesajlar:** host → oyuncular `sis_durum { sis }` (açılışta ve savaş başında), `sis_fark { haritaAnahtari, ac: number[], kapa:
+  number[] }`. GM'in fırça/dikdörtgen/altıgen seçimiyle açma-kapama yalnız GM'de (ve izinliyse yardımcı GM'de, §11.10).
+- **Kurala dokunmaz:** yapay zekâ, görüş hattı, hedefleme, Algı, alan önizlemesi sisi bilmez. Oyuncu cihazında sisli altıgenin
+  zemini, nesnesi ve düşman jetonu çizilmez; oyuncunun **kendi** jetonu ve dostları her zaman görünür. Sisli altıgendeki düşmana
+  hedefleme arayüzden yapılamaz (jeton çizilmiyor); motor reddetmez (kural değil).
+- **Gizlilik düzeyi:** ham olaylar O3'teki gibi oyuncuya gider; sis tarayıcı araçlarıyla aşılabilir (ev masası için yeterli; sıkı
+  mod §8 madde 1, ayrı karar). Bunu Ayarlar'daki açıklamada da söyle.
+- **Arayüz:** `src/ui/masa/SisKatmani.tsx` (tembel; harita görselinin ve jetonların üstünde, HUD'un altında, kamera dünya
+  koordinatında), GM'de "Oyuncu gözüyle önizle". Tek cihazda (çevrimiçi değil) sis yok.
+- **Boyut:** orta.
+
+### 11.6 İşaret (ping) ve çizim katmanı (Faz C)
+
+- **İşaret:** `isaret { at: { col, row } | { x, y } (dünya koordinatı), renk }` → herkese `isaret_goster { kimden, at, renk }`;
+  3 sn yaşar, kaydedilmez. Uzun basma ya da Alt+tık.
+- **Çizim:** `cizim_ekle { cizgi: { id, noktalar (dünya koordinatı, 1 px'e nicemlenmiş, en çok 200 nokta), renk (8'lik palet),
+  kalinlik (3 kademe), omur: 'tur' | 'savas' } }`, `cizim_sil { id | 'benimkiler' | 'hepsi' (yalnız GM) }`. Çizgi **bittiğinde** tek
+  mesaj (nokta nokta değil). Host bellekte en çok 300 çizgi; `tur` çizgileri tur değişiminde, hepsi savaş sonunda silinir.
+  Savaş günlüğüne ve kayda girmez.
+- **Denetim:** GM "Oyuncular çizebilir" anahtarı (`masaAyar.cizim`), Sustur (§10.6) susturulan üyenin işaret ve çizimlerini de
+  saklar, GM "Hepsini sil".
+- **Arayüz:** savaş ekranında kalem modu (≡ menüsü), SVG katmanı `src/ui/masa/CizimKatmani.tsx` (tembel, sisle aynı katman ailesi).
+- **Boyut:** orta.
+
+### 11.7 Hazır karşılaşma: tek tıkla yerleştir (Faz C)
+
+Var olan bölge karşılaşma üreteci (`src/journey/encounter.ts` `regionEncounter`) Game Master kurulumuna bağlanır.
+
+- **Akış:** kurulumda düşman adımında "Hazır karşılaşma": zorluk (`EncounterDifficulty`: low/moderate/high) → üret → liste önizlemesi
+  (XP, bütçe) → "Yerleştir" (var olan düşman listesi ve otomatik yerleşim) / "Yenile".
+- **Bölge:** seçili haritanın `REGIONS` kaydı varsa o; yoksa haritadan kurulur: `{ id: harita, harita: { mapId, variantId },
+  carpan: 1 }` (ortam listesi haritanın kendi ortamlarından). Seviyeler partiden; `uygun` = Gargantuan yer denetimi
+  (`gargantuanRoomAt`) ve multiHex kapalıyken büyük gövde kuralı (seçicinin bugünkü süzgeci).
+- **Kod:** saf `hazirKarsilasma(map, variant, levels, difficulty, rng)` (`src/app/hazirKarsilasma.ts`), arayüz `src/ui/gm/`. Mesaj yok
+  (GM tarafı); çevrimdışı tek cihazda da çalışır. Savaşa giren düşman listesi elle seçilenle aynı biçimde: kural ve kayıt aynı.
+- **Boyut:** küçük.
+
+### 11.8 Karakter paylaşım bağlantısı (Faz D)
+
+Salt okunur, iptal edilebilir bağlantı: "Bu karakterime bak".
+
+- **Seçenekler:** (i) bağlantının içinde sıkıştırılmış karakter (`#kart=…`): sunucusuz ama **iptal edilemez** (şartı karşılamıyor);
+  (ii) **sunucuda anlık görüntü + jeton**: iptal edilebilir. Öneri ii.
+- **Veri:** `Paylasim { jeton (128 bit, base32), sahipOzet (cihaz anahtarı özeti), kart (salt okunur görünüm: ad, tür/soy, sınıf/alt
+  sınıf/seviye, yetenekler, AC/HP, beceriler, büyüler, eşya adları, jeton görsel kimliği, isteğe bağlı hikâye), olusturma, bitis
+  (varsayılan 30 gün) }`; ≤ 64 KB. Oyuncu adı, oda, kampanya, not **girmez**.
+- **Saklama:** D1 tek tablo (`paylasim`), Worker uçları `POST /kart` (yarat), `GET /kart/<jeton>` (oku, önbellek 60 sn), `DELETE
+  /kart/<jeton>` (sahip kanıtıyla iptal), günlük Cron ile süresi dolanlar silinir. KV iptali dakikaya dek gecikir; D1 anında.
+- **Uygulama:** karakter ekranında "Paylaş" (bağlantı + "Bağlantıyı kaldır"), açılış adresi `?kart=<jeton>` → tembel salt okunur kart
+  ekranı (ana parçada yalnız adres denetimi). Kartta "Bildir" (§10.6 yolu).
+- **Alternatif (düşürülürse):** var olan dosyaya aktarma (`src/screens/sheet/io.ts`) zaten paylaşım sağlar; bağlantı yalnız kolaylık.
+- **Boyut:** orta.
+
+### 11.9 Kendi haritanı yükle (Faz D)
+
+- **Model:** dikdörtgen görsel + ızgara: `OzelHarita { kimlik: 'ozel:<sha256 ilk 16>', ad, gorsel (webp, ≤ 2048 px uzun kenar,
+  ≤ 1,5 MB), sutun, satir (5×5…62×31), hexFeet (5 | 3), kenar/ofset, zemin (varsayılan açık zemin `.`; GM fırçayla duvar/zorlu
+  arazi/su boyar), isiklar? }`. Var olan harita doğrulamasından (`maps.ts`) geçer; tavan, yükseklik, kural yok (sade harita).
+- **Saklama:** GM cihazında IndexedDB (Boss atölyesi görsel deposu kalıbı, `rpg-battle-ozel-harita`); çalışma anında kayıt
+  (`registerOzelHarita`, fikstür kaydının aynısı). Savaş kaydı yalnız var olan `map.id` alanında `ozel:<özet>` tutar: **kayıt biçimi
+  değişmez**; harita cihazda yoksa "Harita bu cihazda yok" uyarısı.
+- **Odada:** host oyunculara `harita_paylas { kimlik, tanim, gorsel (parçalı) }` yollar; `parcala` (§10.6) 300 000 karakterlik
+  parçalarla ≈ 7 parça. Oyuncu cihazı belleğe kaydeder, oda bitince siler. **Sunucuda saklanmaz** (aktarıcı yalnız geçirir).
+- **Politika riski:** yüklenen görsel başkalarına gösterilen kullanıcı içeriği (Play UGC, App Store 1.2): bildir/sustur/engelle var
+  (§10.6), kullanım koşullarına telif ve uygunsuz içerik maddesi eklenmeli. Sunucuda barındırmadığımız için telif bildirimi yükü
+  küçük; R2'de barındırma **önerilmez** (moderasyon ve telif sorumluluğu bize geçer).
+- **Boyut:** büyük (ızgara oturtma arayüzü, fırça, doğrulama, aktarım). **Düşürülebilir/ertelenebilir.**
+
+### 11.10 İkinci GM (yardımcı) (Faz D)
+
+- **Rol modeli:** `rol: 'gm' | 'yardimci' | 'oyuncu' | 'izleyici'` (odada `uyeRolleri: Record<istemciId, rol>`). Yetkili cihaz yine
+  tek: asıl GM'in host'u. Mesaj `rol_ver { istemciId, rol }` (yalnız asıl GM), `uye_durumu` rolü taşır.
+- **İzin tablosu** (`src/room/auth.ts` genişler):
+
+  | İş | Asıl GM | Yardımcı | Oyuncu |
+  |---|---|---|---|
+  | Düşman tarafı komutları (savaşçı başına atama `yonetim[combatantId]`) | ✓ | atananlar | — |
+  | Gizli görünüm (GM izleyicisi, gizli zar/not) | ✓ | ✓ | — |
+  | Sis, çizim silme, işaret | ✓ | ✓ | işaret/çizim |
+  | Not düzenleme (`gm` notları) | ✓ | ✓ | — |
+  | Karakter kopyası düzenleme, ayarlar, kurallar, katılım onayı, rol verme, savaşı bitirme, sonuç uygulama | ✓ | — | — |
+
+- **Çakışma kuralı:** bütün komutlar host'ta sıraya girer (`tabanSeq`); aynı savaşçıya iki komut gelirse ilki uygulanır, ikincisi
+  `komut_red` (bugünkü kural). Zar/tepki istemi savaşçının atandığı cihaza, atama yoksa asıl GM'e; asıl GM her istemi yanıtlayabilir
+  (O2'deki "GM yine karar verebilir"). Not/sis çakışmasında asıl GM kazanır.
+- **Risk:** gizli bilgi bir cihaza daha gider (yardımcıya gizli görünüm ham olarak gider: o da GM sayılır). Yardımcıya yalnız GM
+  izleyicisi süzgeci uygulanır; asıl GM rolü geri alabilir.
+- **Boyut:** orta–büyük.
+
+### 11.11 Sunucu değişiklikleri özeti
+
+| Madde | Aktarıcı (oda) | Yeni uç | Saklama |
+|---|---|---|---|
+| 1, 2, 4 (canlı), 5, 6, 7, 10 | değişmez (yük opak) | yok | GM cihazı |
+| 3 bulut yedeği | değişmez | `/kampanya/*` (HTTP) | DO SQLite (kampanya başına) |
+| 8 paylaşım | değişmez | `/kart/*` (HTTP) | D1 tek tablo |
+| 9 özel harita | değişmez (parçalı geçiş) | yok | GM cihazı (IndexedDB) |
+
+Yeni uçlar aynı Worker'da, `[[ratelimits]]` ile; depoda hesap kimliği/sır yok (D1 kimliği `wrangler.toml`'a yazılmaz, `wrangler d1
+create` çıktısı kullanıcının yerel dosyasına; README adımları PowerShell).
+
+### 11.12 Gizlilik, veri koruma, mağaza beyanları, sürümler
+
+- **Veri envanteri:** görünen ad (takma ad), cihaz kimliği (rastgele, kişiye bağlanmaz), oda kodu, mesaj/zar/işaret/çizim (geçici,
+  sunucuda tutulmaz), notlar ve kampanya (yalnız bulut yedeği açıksa sunucuda), paylaşım kartı (sunucuda, süreli), özel harita (sunucuda
+  yok). Konum, e-posta, telefon, reklam kimliği **yok**.
+- **KVKK/GDPR:** veri sorumlusu geliştirici; aydınlatma metni + gizlilik politikası (uygulama içinden ve mağaza sayfasından erişilir).
+  Hukuki dayanak: hizmetin sunulması (sözleşme) ve bulut yedeğinde **açık rıza** anahtarı. Saklama süreleri yazılı (kampanya 12 ay
+  hareketsizlik, kart 30 gün, oda 24 saat). **Yurt dışına aktarım:** Cloudflare yurt dışında; KVKK m. 9 (2024 değişikliği) standart
+  sözleşme/bildirim gerektirebilir → **avukat onayı** (ICERIK-DEPOYA'daki gibi) bulut yedeği ve paylaşım bağlantısı yayına girmeden.
+  Çocuklar: oyun 13+ (Play "Aileler" politikasına girmemek için hedef kitle beyanı); GDPR'de 13–16 rıza yaşı ülkeye göre.
+- **Uygulama içi silme hakkı:** Ayarlar ▸ "Verilerim": kampanyayı sil (yerel + bulut `deleteAll`, anında), paylaşım bağlantılarımı
+  kaldır, "Bu cihazın bütün bulut verisini sil" (cihaz anahtarına bağlı her şey) ve yerel sıfırlama. Hesap yok ama Play'in veri silme
+  sorusu için web'den silme isteği adresi (gizlilik politikasında) de verilir.
+- **Play "Veri güvenliği" formu:** toplanan: Uygulama etkinliği ▸ diğer kullanıcı içeriği (not, mesaj, çizim, harita), Uygulama
+  bilgileri ve performans yok; Cihaz veya diğer kimlikler (cihaz kimliği; yalnız bulut yedeği/paylaşım açıkken). Üçüncü tarafla
+  paylaşım: yok (diğer oyunculara gönderim kullanıcının başlattığı eylem). Aktarımda şifreleme: evet (yalnız `wss`/`https`, §10.3).
+  Silme isteği: evet. Zorunlu değil: bulut yedeği isteğe bağlı.
+- **Apple gizlilik etiketleri:** "Kullanıcı İçeriği (Oyun İçeriği, Diğer)" ve "Tanımlayıcılar (Kullanıcı Kimliği)": kullanıcıya bağlı,
+  izleme için değil; "İzleme yok".
+- **Mağaza politikasına değenler:** 2 (açık zar metni etiketi, düşük), 4 (paylaşılan not: UGC), 6 (çizim: UGC), 8 (herkese açık
+  bağlantı: UGC + kişisel veri), 9 (görsel yükleme: UGC, en yüksek), 3-b (sunucuda kişisel veri: Veri güvenliği formu değişir).
+  Bildir/sustur (§10.6) hepsini kapsayacak biçimde genişler; "engelle" (bir cihaz kimliğini kampanyadan kalıcı çıkarma) Faz B'de
+  eklenmeli (Apple 1.2 "kullanıcıyı engelleme" ister). 1, 5, 7, 10 politikaya değmez.
+- **Sürümler:** kural sürümü 157, `SAVE_VERSION` 43, karakter kayıt sürümü 4 **aynı**. `ODA_PROTOKOL` mesaj kümesini değiştiren her PR'da
+  +1 (2 → 3 zar günlüğü, → 4 sis/işaret/çizim, → 5 not/kampanya, → 6 rol); katılımda build eşitliği zaten zorunlu, sayı sözleşmenin
+  kaydı. `ODA_SURUM` 2 aynı (yalnız isteğe bağlı alanlar: `kampanyaId`, `masa`); kampanya kendi `KAMPANYA_SURUM` 1'iyle ayrı anahtarda.
+  Canlı kayıt `rpg-battle-oda-canli`'ya isteğe bağlı `zarlar`.
+
+### 11.13 Paket boyutu
+
+Ana parça bugün ≈458 kB / 500 kB. Bütün masa arayüzü tembel parçalarda: `odaMasa` (özet paneli, zar günlüğü, not), `masaKatman` (sis,
+çizim, işaret; savaş ekranı yalnız çevrimiçi odadayken yükler), `kampanya`, `kartSalt` (paylaşım görünümü), `ozelHarita`. Çekirdek
+`src/room/masa/` yalnız `odaCanli` parçasına girer. Ana parçaya giren: `?kart=` adres denetimi ve kampanya kartı girişi (≈1 kB). Her
+PR'da `scripts/paket-siniri.mjs` ölçümü raporda.
+
+### 11.14 Test planı
+
+- **Saf birim testleri** (`src/room/masa/*.test.ts`): özet satırları (kopya ve savaştaki savaşçı), zar ifadesi ayrıştırma ve sınırlar,
+  sis bit dizisi aç/kapa ve ızgara anahtarı, çizim nicemleme/sınırlar, not rev çakışması, oturum özeti, kampanya göçü, izin tablosu.
+- **Bellek hub'ında tümleşik testler** (ODA-6 kalıbı, `src/room/oda8.test.ts`): gizli zar ve GM notu **hiçbir oyuncuya gitmiyor**
+  (gönderilen bütün zarflar taranır), susturulan üyenin çizimi saklanıyor, yardımcı GM'in yetki sınırları, yeniden katılımda geçmiş.
+- **Değişmezlik testi:** aynı tohumla bir savaş masa araçları açık (zar, sis, çizim, not trafiğiyle) ve kapalı oynanır; olay listesi,
+  `ozet` hash'i ve `replay` sonucu eşit; `CURRENT_RULES`, `SAVE_VERSION`, `CHARACTER_SAVE_VERSION` değerleri sabit.
+- **Sunucu:** `scripts/oda-cf-e2e.ts`'e kampanya ve kart adımları (yerel `wrangler dev`: yetkisiz yazma reddi, silme sonrası 404, kart
+  iptali anında); canlıda `--canli`.
+- **Tarayıcı:** `scripts/oda8-e2e.mjs` iki bağlam (zar, sis, işaret, not, oturum özeti) ve arayüz değişen her PR'da tek ekran görüntüsü.
+- Hafif doğrulama modu: typecheck, ilgili testler, build, `modulBaslatma` + `kancaYaprak`; `check:harita` yalnız savaş çizimine
+  katman ekleyen PR'larda (C5, C6, D9).
+
+### 11.15 PR dilimleri ve öneri sırası
+
+| Sıra | PR | Madde | Boyut | Protokol | Sunucu |
+|---|---|---|---|---|---|
+| 1 | ODA-8a | 1 GM özet paneli | küçük | — | — |
+| 2 | ODA-8b | 7 Hazır karşılaşma | küçük | — | — |
+| 3 | ODA-8c | 2 Ortak zar günlüğü | orta | 3 | — |
+| 4 | ODA-8d | 5 Sis (masa katmanı altyapısı) | orta | 4 | — |
+| 5 | ODA-8e | 6 İşaret + çizim | orta | 4 (aynı dalda ise) | — |
+| 6 | ODA-8f | 3 Kampanya (yerel) + cihaz kimliği + 4 notlar/oturum özeti | orta–büyük (iki PR'a bölünebilir) | 5 | — |
+| 7 | ODA-8g | 10 Yardımcı GM | orta–büyük | 6 | — |
+| 8 | ODA-8h | 3-b Bulut yedeği + "Verilerim" + gizlilik metni | büyük | — | DO |
+| 9 | ODA-8i | 8 Paylaşım bağlantısı | orta | — | D1 |
+| 10 | ODA-8j | 9 Kendi haritan | büyük | 7 | — |
+
+- **Neden bu sıra:** sunucusuz ve politikaya değmeyen, oyun masasına en çok katkı verenler önce (1, 7, 2, 5, 6); kampanya kimlik ve
+  not modelini kurar, yardımcı GM onun rol alanını kullanır; sunucuda kişisel veri tutan işler (8h, 8i) avukat onayından sonra.
+- **Düşürülebilir:** 9 (en büyük iş, en yüksek mağaza riski; yerine hazır harita kütüphanesi zaten geniş), 8 (dosyaya aktarma
+  aynı işi görür), 3-b (yerel kampanya + dışa aktarma ev masası için yeter). 10 küçük masalarda gereksiz olabilir.
+
+### 11.16 Riskler
+
+1. **Gizli bilgi sızması:** yeni "yalnız GM" verisi host'ta süzülmezse bütün oyunculara gider. Önlem: süzgeç tek fonksiyonda
+   (`masaHedefleri(mesaj, uyeler)`), tümleşik testte bütün zarflar taranır.
+2. **Sisin aşılabilmesi:** ham olaylar oyuncuya gittiği sürece tarayıcı araçlarıyla okunur (O3 düzeyi). Sıkı mod ayrı karar.
+3. **DO istek maliyeti:** çizim/işaret trafiği istek kotasını tüketebilir; hız sınırları ve "çizgi başına tek mesaj" tavan koyar,
+   dağıtımdan sonra ölçülür.
+4. **Kimlik kaybı:** cihaz anahtarı silinirse oyuncu kampanyada "yeni kişi" olur; kurtarma kodu ve GM'in elle eşlemesi ("bu oyuncu
+   eskisidir") önlem.
+5. **Hukuk:** yurt dışına aktarım ve çocuk kitlesi; bulut ve paylaşım yayına avukat onayıyla girer.
+6. **Mağaza incelemesi:** UGC maddeleri (4, 6, 8, 9) bildir/sustur/engelle ve kullanım koşulları olmadan reddedilebilir.
+7. **Özel harita ve kayıt:** `ozel:` kimlikli savaş kaydı haritası olmayan cihazda açılamaz (biçim aynı, içerik eksik); açık uyarı.
+8. **Bakım yükü:** her yeni masa katmanı savaş ekranının çizim sırasına girer; katmanlar tek kapsayıcıda (`MasaKatmanlari`), savaş
+   kodu yalnız bir yerde çağırır.
