@@ -2,6 +2,12 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## FUZYON-ORTAM-ACIKLIK: füzyon ortamlarına Kadim Açıklık (2026-12-19; kural sürümü 157, SAVE_VERSION 43 aynı)
+
+- **Belirti:** `src/data/fuzyon.test.ts` "ortam iki ebeveynin birleşimi" kırmızı (tuskwolf: `orman-aciklik` eksik).
+- **Kök neden:** KADIM-ACIKLIK (037cf436) `data/monster-ortamlari.json`'da Wolf, Dire Wolf, Goblin Warrior, Giant Spider… ortamına `orman-aciklik` ekledi; füzyon kayıtlarının ortamı üreticiyle (`scripts/fuzyon-canavarlar.ts`) ebeveynlerden türetilir, yeniden çalıştırılmamıştı.
+- **Karar:** üretici yeniden çalıştırıldı; Wolf ebeveynli Tuskwolf ve Owlwolf'un ortamına `orman-aciklik` eklendi (Game Master seçicisinde Kadim Açıklık'ta da çıkarlar). Üretici `canavar-yetenekleri.json` ve canavar açıklamalarında yalnız kayıt sırasını değiştirdi (içerik aynı); o dosyalar alınmadı. Yalnız veri; mekanik ve sürüm aynı.
+
 ## TEST-PILOT-BUMERANG: pilot testinde bumerang ilkeli (2026-12-19; kural sürümü 157, SAVE_VERSION 43 aynı)
 
 - **Belirti:** `src/battle/paket/pilot.test.ts` "her ilkel en az bir kez kullanılmış" kırmızı: `ILKEL_ADLARI`'ndaki `bumerang` hiçbir kurgusal
