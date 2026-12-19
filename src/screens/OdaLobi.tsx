@@ -27,6 +27,8 @@ const davetBaglantisi = (kod: string): string | null =>
   /^https?:$/.test(location.protocol) ? `${location.origin}${location.pathname}?oda=${kod}` : null;
 /** Görev ODA-7: kullanım koşulları bağlantısı (build'deki `VITE_ODA_KOSULLAR`; yoksa yalnız kısa kural notu). */
 /** Görev ODA-8a: Game Master'ın masa özeti (tembel). */
+/** Görev ODA-8c: ortak zar günlüğü (lobide kat; yeni zar tepside oynar). */
+const ZarGunluguPanel = lazy(() => import('./masa/ZarGunlugu').then((m) => ({ default: m.ZarGunluguPanel })));
 const MasaOzetiPanel = lazy(() => import('./masa/MasaOzeti').then((m) => ({ default: m.MasaOzetiPanel })));
 
 const kosullarAdresi = (): string | null => { const u = (import.meta.env.VITE_ODA_KOSULLAR as string | undefined)?.trim(); return u && /^https:\/\//.test(u) ? u : null; };
@@ -147,6 +149,9 @@ export function OdaCevrimiciPanel(props: { room: Oda; onChange: (fn: (o: Oda) =>
               <Suspense fallback={null}><MasaOzetiPanel odaId={room.id} {...(props.onEditCopy && host?.asama !== 'savas' && host?.asama !== 'kurulum' ? { onEditCopy: props.onEditCopy } : {})} /></Suspense>
             </details>
           )}
+          <details className="help-fold" data-testid="masa-zar-kat"><summary>🎲 {t().masaZar.open}</summary>
+            <Suspense fallback={null}><ZarGunluguPanel odaId={room.id} gm tepsi /></Suspense>
+          </details>
           <div className="set-btns"><button type="button" className="ghost" onClick={() => { void kapat(); }}>{C.close}</button></div>
         </>
       )}
@@ -285,6 +290,9 @@ export function OdaKodlaKatil(props: { characters: SavedCharacter[]; onWatch: (w
       </ul>
       {gonderilen.size > 0 && <p className="mute">{C.live}</p>}
       <OyuncuMesajKutusu />
+      <details className="help-fold" data-testid="masa-zar-kat"><summary>🎲 {t().masaZar.open}</summary>
+        <Suspense fallback={null}><ZarGunluguPanel gm={false} tepsi /></Suspense>
+      </details>
       <div className="set-btns">
         {c.durum && <button type="button" className="cta" data-testid="oda-izle" onClick={() => props.onWatch(izleme)}>{C.watch}</button>}
         <button type="button" className="ghost" onClick={() => { void istemciAyril().then(() => { setC(null); setHata(null); }); }}>{C.leave}</button>
