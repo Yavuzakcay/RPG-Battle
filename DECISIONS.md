@@ -28,6 +28,23 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   komutu da o kural sürümünde kalır. Hepsi geçti; eski kayıtlarda bugünkü kodun durumu değiştirdiği bir sürüm çıkmadı.
 - **Doğrulama:** typecheck, ilgili testler (kayıt, ana menü, modül başlatma), build yeşil. Chromium: v41 Uçurum Köprüsü kaydı
   "Uçurum Köprüsü · gündüz · 3. tur" kartıyla açıldı, savaş ekranı geldi; 44 sürümlü kayıtta uyarı + "Kaydı sil", silince kart kalktı.
+## KIRMIZI-TEMIZLIK: birlesik'in tam test listesi ve kalan iki bayat test (2026-12-19; kural sürümü 157, SAVE_VERSION 43 aynı)
+
+- **Tam liste:** `df52ea0f` üstünde tam `npm test` (748 dosya, 2 iş parçacığı, 65 dk): 9 dosya, 14 test kırmızı. Kök nedenler:
+  - `setup-ui.test.tsx` (1): bayat, LAV-GOLU-153 `tutsak-dragon`'u ekledi; birlesik'te TEST-TUTSAK-EJDERHA ile düzeldi.
+  - `paket/pilot.test.ts` (1): bayat, BUMERANG `bumerang` ilkeli fikstürsüz; TEST-PILOT-BUMERANG ile düzeldi.
+  - Mora imzaları (8 test: `bossEsya113Regresyon` 1, `yz114Regresyon` 3, `yz119Regresyon` 2, `yz121Regresyon` 2, `bossAtolyeRegresyon` 2;
+    112/113/118/120/121): kayma yok, veri farkı. BECERI-SRD (`33b967db`) Mora kâğıdına `expertise: arcana` ekledi; uzmanlıksız kâğıtla
+    bugünkü kod eski altınları aynen veriyor ve olay olay karşılaştırmada tek fark `battle_started`'daki Arcana (11 → 17), sonraki bütün
+    olaylar birebir aynı (git bisect yerine doğrudan ayırma: tek aday commit, tek veri alanı). Eski sürüm replay'i korunuyor.
+    REGRESYON-MORA-UZMANLIK ile aynı süzgeç birlesik'te; bu görev aynı sonuca bağımsız vardı.
+  - `katalogA.test.ts` (1): bayat. SILAH-AILELERI 84 sınıf silahı (`AILE#`) ekledi; PDF kataloğunun 125 silahı aynı. Test `OZGUN#` gibi
+    `AILE#`'i de saymıyor (bu görev).
+  - `fuzyon.test.ts` (1): bayat veri. KADIM-ACIKLIK `wolf`/`dire-wolf` ortamına `orman-aciklik` ekledi, füzyonlar yeniden üretilmemişti;
+    `npx vite-node scripts/fuzyon-canavarlar.ts` ile `tuskwolf` ve `owlwolf` ortamına eklendi (bu görev). Üretici açıklama ve
+    `canavar-yetenekleri.json` dosyalarında yalnız anahtar sırasını değiştirdi (içerik aynı), onlar alınmadı.
+- **Doğrulama:** `c7fbd522` üstünde 9 dosyanın hepsi ve o arada eklenen test dosyaları yeşil; motor, kural sürümü ve canavar verisi
+  değişmedi.
 
 ## ODA-8c: Ortak zar günlüğü (2026-12-19; kural sürümü 157, SAVE_VERSION 43, karakter kayıt sürümü 4 aynı; ODA_PROTOKOL 2 → 3)
 
