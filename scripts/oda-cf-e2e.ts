@@ -9,7 +9,11 @@
  *
  * Çalıştırma (PowerShell):  npx vite-node scripts/oda-cf-e2e.ts
  * Hazır bir aktarıcıya karşı:  npx vite-node scripts/oda-cf-e2e.ts -- --url ws://127.0.0.1:8787/oda
- * (Dağıtılmış aktarıcıda hız sınırı adımı atlanır: `--hiz-yok`.)
+ * Canlı (dağıtılmış) aktarıcı, `data/oda-sunucu.json` adresi:  npx vite-node scripts/oda-cf-e2e.ts -- --canli
+ * (Dağıtılmış aktarıcıda hız sınırı adımı atlanır.) `--uyku <sn>` (canlıda varsayılan 90, yerelde 0): H adımı, GM ile
+ * oyuncu bağlıyken yalnız nabız (Cloudflare'in kendiliğinden yanıtı, nesneyi uyandırmaz) giderek beklenir; sonra mesajlar
+ * iki yönde ve yeni oyuncu katılımı geri yüklenen bağlantılarla denenir; `{k:'tani'}` yanıtındaki `dogum` değiştiyse
+ * nesne gerçekten uyumuş ve uyanmıştır.
  */
 import { spawn, type ChildProcess } from 'node:child_process';
 import { loadClassData, loadMonsters, getMonster } from '../src/data';
@@ -39,7 +43,9 @@ function dogru(x: unknown, ad: string): void { if (!x) throw new Error(`başarı
 
 // ---- aktarıcı ----
 let wrangler: ChildProcess | null = null;
-let URL_ODA = arg('--url');
+const canli = process.argv.includes('--canli');
+let URL_ODA = arg('--url') ?? (canli ? (await import('../data/oda-sunucu.json')).default.internet : undefined);
+const UYKU_SN = Number(arg('--uyku') ?? (canli ? 90 : 0));
 if (!URL_ODA) {
   const port = 8700 + Math.floor(Math.random() * 90);
   wrangler = spawn('npx', ['wrangler', 'dev', '--port', String(port), '--ip', '127.0.0.1'], { cwd: 'oda-sunucu-cf', stdio: ['ignore', 'pipe', 'pipe'], detached: true, env: { ...process.env, WRANGLER_SEND_METRICS: 'false' } });
@@ -131,6 +137,53 @@ try {
   adim('A8 geçersiz kod reddi; 10 yanlış GM anahtarı → kod 10 dk kilitli (doğru anahtar da)');
   hB.ws.close();
   for (const w of acik) { try { w.close(); } catch { /* yok */ } }
+
+  // ---- H) uyku ve uyanma (WebSocket Hibernation) ----
+  if (UYKU_SN > 0) {
+    const kodH = internetKodUret(rng), AH = gmAnahtariUret(rng);
+    const hH = await hostKatil(kodH, AH, 'gmH'); acik.push(hH.ws);
+    const pH = await oyuncuKatil(kodH, 'PH'); acik.push(pH.ws);
+    dogru(geldi(hH, 'bagli') && geldi(pH, 'bagli'), 'H: GM ve oyuncu bağlı');
+    yolla(pH, { k: 'z', m: { t: 'katil', istemciId: 'PH', ad: 'H' } });
+    await bekle(() => hH.gelen.some((f) => f.k === 'z'), 'H: katil zarfı');
+    const bagH = (hH.gelen.find((f) => f.k === 'z')!.z as { bag?: string }).bag;
+    yolla(hH, { k: 'z', kime: 'PH', bag: bagH, m: { t: 'kabul', anahtar: 'y' } });
+    await bekle(() => pH.gelen.some((f) => f.k === 'z'), 'H: kabul');
+    const tani = async (h: Ham): Promise<{ dogum: number; geriYuklenen: number } | null> => {
+      const once = h.gelen.length; yolla(h, { k: 'tani' });
+      try { await bekle(() => h.gelen.slice(once).some((f) => f.k === 'tani'), 'tani', 5_000); } catch { return null; }
+      return h.gelen.slice(once).find((f) => f.k === 'tani') as unknown as { dogum: number; geriYuklenen: number };
+    };
+    const t0 = await tani(hH);
+    adim(`H1 GM + oyuncu bağlı; tanı: ${t0 ? `nesne ${new Date(t0.dogum).toISOString()} kuruldu` : 'yanıt yok (sunucu tanısız sürüm)'}; ${UYKU_SN} sn yalnız nabızla bekleniyor`);
+    const pingSay = (h: Ham) => h.gelen.filter((f) => f.k === 'pp').length;
+    const ppOnce = pingSay(pH) + pingSay(hH);
+    for (let gecen = 0; gecen < UYKU_SN; gecen += 25) {
+      await uyku(Math.min(25, UYKU_SN - gecen) * 1000);
+      for (const h of [hH, pH]) if (!h.kapandi) yolla(h, { k: 'p' });
+    }
+    await uyku(1500);
+    dogru(!hH.kapandi && !pH.kapandi, 'H: beklerken bağlantılar açık kaldı');
+    const pp = pingSay(pH) + pingSay(hH) - ppOnce;
+    // Uyanma: önce oyuncudan GM'e, sonra GM'den oyuncuya; kimden aktarıcının geri yüklediği kimlikten gelmeli.
+    const hOnce = hH.gelen.length, pOnce = pH.gelen.length;
+    yolla(pH, { k: 'z', m: { t: 'yanit', metin: 'uyandin mi' } });
+    await bekle(() => hH.gelen.slice(hOnce).some((f) => f.k === 'z'), 'H: oyuncu → GM (uyku sonrası)', 15_000);
+    const zU = hH.gelen.slice(hOnce).find((f) => f.k === 'z')!.z as { kimden: string };
+    dogru(zU.kimden === 'PH', `H: kimden geri yüklendi (${zU.kimden})`);
+    yolla(hH, { k: 'z', kime: 'PH', m: { t: 'mesaj', metin: 'evet' } });
+    await bekle(() => pH.gelen.slice(pOnce).some((f) => f.k === 'z'), 'H: GM → oyuncu (uyku sonrası)', 15_000);
+    const pYeni = await oyuncuKatil(kodH, 'PY'); acik.push(pYeni.ws);
+    dogru(geldi(pYeni, 'bagli'), 'H: uyku sonrası yeni oyuncu odayı buldu');
+    yolla(pYeni, { k: 'z', m: { t: 'katil', istemciId: 'PY', ad: 'Y' } });
+    await bekle(() => hH.gelen.slice(hOnce).filter((f) => f.k === 'z').length >= 2, 'H: yeni oyuncunun zarfı GM\'e');
+    const t1 = await tani(hH);
+    const uyudu = t0 && t1 ? t1.dogum !== t0.dogum : null;
+    adim(`H2 ${UYKU_SN} sn sonra (nabız yanıtı ${pp}): oyuncu ↔ GM mesajı ve yeni katılım geri yüklenen bağlantılarla çalıştı`);
+    adim(`H3 uyku: ${uyudu === null ? 'tanı yok, doğrudan gözlenemedi' : uyudu ? `EVET, nesne uyudu ve uyandı (yeni örnek ${new Date(t1!.dogum).toISOString()}, ${t1!.geriYuklenen} soket geri yüklendi)` : 'hayır, nesne bellekte kaldı (bu sürede uyumadı)'}`);
+    yolla(hH, { k: 'ayril' });
+    for (const h of [pH, pYeni]) { try { h.ws.close(); } catch { /* yok */ } }
+  }
 
   // ---- B) gerçek host + istemciler ----
   const SURUM: SurumBilgisi = { protokol: 2, uygulama: 'oda7-e2e', kuralSurumu: 156 };

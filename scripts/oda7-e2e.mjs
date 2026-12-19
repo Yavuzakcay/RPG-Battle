@@ -7,24 +7,34 @@
  * ekran görüntüsü `docs/oda-7/internet-oda.png` (`--ekran`).
  *
  * Çalıştırma (PowerShell):  node scripts/oda7-e2e.mjs --ekran   (Chromium yolu gerekirse $env:PW_CHROMIUM)
+ * Canlı (dağıtılmış) aktarıcıyla, `data/oda-sunucu.json` adresi:  node scripts/oda7-e2e.mjs --canli
+ * (başka adres: --url wss://…/oda). `--uyku <sn>` (canlıda varsayılan 90, yerelde 0): ilk mesajdan sonra yalnız
+ * uygulamanın nabzı giderken beklenir, sonra iki yönde mesaj: Durable Object uyuyup uyandıktan sonra oda çalışıyor mu.
  */
 import { chromium } from 'playwright';
 import { createServer } from 'vite';
 import { spawn } from 'node:child_process';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 
 const ekran = process.argv.includes('--ekran');
 const adim = (s) => console.log(`· ${s}`);
-const PORT = 8800 + Math.floor(Math.random() * 90);
-const wrangler = spawn('npx', ['wrangler', 'dev', '--port', String(PORT), '--ip', '127.0.0.1'], { cwd: 'oda-sunucu-cf', stdio: ['ignore', 'pipe', 'pipe'], detached: true, env: { ...process.env, WRANGLER_SEND_METRICS: 'false' } });
-await new Promise((r, j) => {
-  const t = setTimeout(() => j(new Error('wrangler dev açılmadı')), 90_000);
-  const oku = (d) => { if (String(d).includes('Ready on')) { clearTimeout(t); r(); } };
-  wrangler.stdout.on('data', oku); wrangler.stderr.on('data', oku);
-  wrangler.on('exit', () => j(new Error('wrangler dev kapandı')));
-});
-const ODA_URL = `ws://127.0.0.1:${PORT}/oda`;
-adim(`wrangler dev: ${ODA_URL}`);
+const arg = (ad) => { const i = process.argv.indexOf(ad); return i > 0 ? process.argv[i + 1] : undefined; };
+const canli = process.argv.includes('--canli') || !!arg('--url');
+const UYKU_SN = Number(arg('--uyku') ?? (canli ? 90 : 0));
+let wrangler = null;
+let ODA_URL = arg('--url') ?? (canli ? JSON.parse(readFileSync('data/oda-sunucu.json', 'utf8')).internet : null);
+if (!ODA_URL) {
+  const PORT = 8800 + Math.floor(Math.random() * 90);
+  wrangler = spawn('npx', ['wrangler', 'dev', '--port', String(PORT), '--ip', '127.0.0.1'], { cwd: 'oda-sunucu-cf', stdio: ['ignore', 'pipe', 'pipe'], detached: true, env: { ...process.env, WRANGLER_SEND_METRICS: 'false' } });
+  await new Promise((r, j) => {
+    const t = setTimeout(() => j(new Error('wrangler dev açılmadı')), 90_000);
+    const oku = (d) => { if (String(d).includes('Ready on')) { clearTimeout(t); r(); } };
+    wrangler.stdout.on('data', oku); wrangler.stderr.on('data', oku);
+    wrangler.on('exit', () => j(new Error('wrangler dev kapandı')));
+  });
+  ODA_URL = `ws://127.0.0.1:${PORT}/oda`;
+}
+adim(`${wrangler ? 'wrangler dev' : 'canlı aktarıcı'}: ${ODA_URL}`);
 const server = await createServer({
   server: { port: 0, host: '127.0.0.1' }, logLevel: 'error',
   optimizeDeps: { entries: ['index.html', 'src/**/*.{ts,tsx}', '!src/**/*.test.{ts,tsx}', '!src/test-setup.ts'] },
@@ -85,10 +95,21 @@ try {
   await metinVar(oy, '[data-testid="oda-oyuncu-mesaj"]', 'Kuzey kapısı');
   await metinVar(gm, '[data-testid="oda-gm-mesaj"]', '✓');
   adim('özel mesaj internet aktarıcısından geçti (✓)');
+  if (UYKU_SN > 0) {
+    adim(`${UYKU_SN} sn hiçbir şey yapılmadan bekleniyor (yalnız uygulamanın nabzı; Durable Object bu arada uyuyabilir)`);
+    await gm.waitForTimeout(UYKU_SN * 1000);
+    await gm.fill('[data-testid="oda-gm-mesaj"] input', 'Uyandın mı?');
+    await gm.locator('[data-testid="oda-gm-mesaj"] button.cta').click();
+    await metinVar(oy, '[data-testid="oda-oyuncu-mesaj"]', 'Uyandın mı?', 20_000);
+    await gm.waitForFunction(() => document.querySelector('[data-testid="oda-gm-mesaj"] li:last-child')?.textContent?.includes('✓'), null, { timeout: 20_000 });
+    if (await oy.evaluate(() => !!document.querySelector('[data-testid="oda-baglanti"]'))) throw new Error('beklemeden sonra oyuncu bağlantısı koptu');
+    adim(`beklemeden sonra GM → oyuncu mesajı ve ✓ geldi; bağlantılar koptu mu: hayır`);
+  }
   await oy.click('[data-testid="oda-sustur"]');
+  const gmLi = await gm.locator('[data-testid="oda-gm-mesaj"] li').count();
   await gm.fill('[data-testid="oda-gm-mesaj"] input', 'Bunu görmemeli.');
   await gm.locator('[data-testid="oda-gm-mesaj"] button.cta').click();
-  await gm.waitForFunction(() => document.querySelectorAll('[data-testid="oda-gm-mesaj"] li').length === 2 && document.querySelector('[data-testid="oda-gm-mesaj"] li:last-child')?.textContent?.includes('✓'));
+  await gm.waitForFunction((n) => document.querySelectorAll('[data-testid="oda-gm-mesaj"] li').length === n + 1 && document.querySelector('[data-testid="oda-gm-mesaj"] li:last-child')?.textContent?.includes('✓'), gmLi);
   if (await oy.evaluate(() => document.querySelector('[data-testid="oda-oyuncu-mesaj"]')?.textContent?.includes('görmemeli'))) throw new Error('susturulan mesaj göründü');
   await oy.click('[data-testid="oda-bildir"]');
   await oy.waitForSelector('.oda-guvenlik [role="status"]');
@@ -110,7 +131,7 @@ try {
   await gm.waitForFunction(async () => { const m = await import('/src/screens/odaCanli.ts'); const h = m.aktifHost(); return !!h && [...h.uyeler.values()].some((u) => u.bagli); }, null, { timeout: 30_000 });
   adim('oda aynı kodla geri açıldı (GM anahtarı), oyuncu kendiliğinden döndü');
   if (hatalar.length) throw new Error(hatalar[0]);
-  console.log('tamam: ODA-7 internet odası (wrangler dev)');
+  console.log(`tamam: ODA-7 internet odası (${wrangler ? 'wrangler dev' : 'canlı aktarıcı'})`);
   sonuc = 0;
 } catch (e) {
   console.error(`HATA: ${String(e?.message ?? e).split('\n')[0]}`);
@@ -118,6 +139,6 @@ try {
 } finally {
   await browser.close();
   await server.close();
-  try { process.kill(-wrangler.pid); } catch { /* kapalı */ }
+  if (wrangler) { try { process.kill(-wrangler.pid); } catch { /* kapalı */ } }
 }
 process.exit(sonuc);
