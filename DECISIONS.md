@@ -4,7 +4,8 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
 ## BASLIK-FONT: Mahşer Drakon başlık yazı tipi (2026-12-18; kural ve kayıt sürümü aynı, yalnız görünüm)
 
-- **Dosya:** `public/font/MahserDrakon-Regular.woff2` (7,3 kB; ham TTF 16,2 kB depoda yok, yalnız git geçmişinde). Üretim
+- **Dosya:** `public/font/MahserDrakon-Regular.woff2` (7,3 kB), final sürüm 1.005 (`MahserDrakon-Regular-v1.005.ttf`, 16,2 kB;
+  2026-12-19'da 1.000'in yerine; ham TTF'ler depoda yok, yalnız git geçmişinde). Üretim
   `python -X utf8 scripts/font-donustur.py [--kaynak <ttf>]` (fontTools, kayıpsız; gerek `pip install fonttools brotli`; kaynak varsayılanı
   depo dışı `assets-ham/font/`). Meta veri: name tablosu Copyright (0) ve Designer (9) "Mahşer Drakon — Dice & Hex için ChatGPT (OpenAI)
   ile üretilmiş özgün yazı tipi"; Mac (mac_roman) kayıtlarında ş/ı harf karşılığıyla (s/i), Windows kayıtlarında tam metin. Aile adı
@@ -15,7 +16,7 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   düğmeler (ikincil menü düğmeleri dahil), tablolar, günlük ve sayılar sistem fontunda. Tek ağırlık: başlıklarda `font-weight: 400`,
   `font-synthesis: none` (sahte kalın yok).
 - **Yükleme:** `@font-face` `font-display: swap`; tarayıcı dosyayı yalnız bu aileyle çizilen öğe ekrana gelince indirir, JS ana parçasına
-  girmez (457,01 kB / 500 kB). Dungeondex isim plakası font yüklenince yeniden sığdırılır (`document.fonts` `loadingdone`).
+  girmez (457,86 kB / 500 kB). Dungeondex isim plakası font yüklenince yeniden sığdırılır (`document.fonts` `loadingdone`).
 - **Doğrulama:** gerçek tarayıcıda `/onizleme-font.html` (yalnız geliştirme; TR/EN gerçek başlık sınıfları): font yüklendi, ç ğ ı i ö ş ü
   Ç Ğ İ Ö Ş Ü â î û fontun kendi gliflerinden (cmap'te tam), `lang="tr"` büyük harfte i → İ. Ana ekranda başlıklar Mahser Drakon,
   açıklamalar Atkinson Hyperlegible.
