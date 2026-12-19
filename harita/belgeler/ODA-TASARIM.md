@@ -2,7 +2,7 @@
 
 Durum: **tasarım** (2026-11-27). Bu görevde kod yazılmadı; mekanik, kural sürümü (108) ve kayıt sürümü (`SAVE_VERSION` 28) değişmedi.
 
-**ODA-8 planı (2026-12-19, onay bekliyor):** masa araçları (GM özet paneli, ortak zar günlüğü, kampanya, notlar, sis, işaret/çizim, hazır karşılaşma,
+**ODA-8 planı (2026-12-19, onaylandı; kararlar §11.17):** masa araçları (GM özet paneli, ortak zar günlüğü, kampanya, notlar, sis, işaret/çizim, hazır karşılaşma,
 paylaşım bağlantısı, kendi haritan, yardımcı GM); §11. Kural sürümü, kayıt sürümü ve karakter kayıt sürümü değişmez.
 
 **O1 uygulandı (Görev ODA-1, 2026-11-27):** `src/room/` çekirdeği, bellek ve sekme bağdaştırıcıları, GM "Çevrimiçi aç", oyuncu "Kodla katıl"
@@ -488,7 +488,7 @@ Kullanıcı seçimi **B (Cloudflare Workers + Durable Objects)**; Fly.io yedek o
   kendiliğinden değil), istemcinin `close` olayı gecikiyordu; `webSocketClose` artık el sıkışmasını tamamlar. Canlı
   sınama (`--canli`) bulut ortamından yapılamadı (vekil WebSocket yükseltmesini geçirmiyor); adımlar `oda-sunucu-cf/README.md` §5.
 
-## 11. ODA-8: masa araçları (plan, 2026-12-19; onay bekliyor)
+## 11. ODA-8: masa araçları (plan onaylandı 2026-12-19; §11.17)
 
 Durum: **plan, kod yok.** D&D Beyond kıyasında eksik kalan on masa aracı. Hepsi oda/masa katmanı, oyun kuralı değil:
 **kural sürümü (157), `SAVE_VERSION` (43), karakter kayıt sürümü (4) değişmez.** Değişen tek sözleşme oda protokolü (§11.12).
@@ -564,7 +564,7 @@ Oda kodu geçici kalır (24 saat); **kampanya** ayrı ve kalıcı: oyuncular, no
   | a. Yalnız GM cihazı | `localStorage` + JSON dışa/içe aktarma (`sheet/io.ts` kalıbı) | Sunucu yok, kişisel veri bizde değil, çevrimdışı | Tek cihaz; GM telefonu kaybolursa kampanya gider | 0 |
   | b. **Durable Object (SQLite)**, kampanya başına nesne | Var olan Worker'a `KampanyaNesnesi`, `idFromName(kampanyaId)` | Aynı yığın ve dağıtım; nesne içinde güçlü tutarlılık; `deleteAll` ile anında silme; AB yetki alanı seçeneği | Kampanyalar arası sorgu yok (gerek de yok) | Ücretsiz katman yeter (aşağıda) |
   | c. D1 (tek SQLite veritabanı) | Tablolar: kampanya, not, oturum | Sorgulanabilir, yedek/dışa aktarma kolay | Tek veritabanı yazma darboğazı; şema göçü | Ücretsiz katman yeter |
-  | d. Supabase (Postgres + giriş) | Ayrı hizmet | Google girişi hazır | İkinci sağlayıcı, ikinci gizlilik beyanı; ücretsiz projeler hareketsizlikte duraklatılır (doğrulanmalı) | 0 → ücretli kademe |
+  | d. Supabase (Postgres + giriş) | Ayrı hizmet | Google girişi hazır | İkinci sağlayıcı, ikinci gizlilik beyanı; ücretsiz (Free) projeler 7 günlük düşük etkinlikte duraklatılır, 1 yıl içinde geri açılabilir; ücretli planda duraklatma yok (§11.17 kaynak 1) | 0 → ücretli kademe |
 
   **Öneri:** B-1'de **a** (GM cihazı yetkili, dışa aktarma), B-3'te isteğe bağlı **b** ("Bulutta yedekle", varsayılan kapalı, açık
   rıza). Kampanyayı bulutta tutmak oyuncu cihazlarına "son oturumdan devam"ı da verir; ama ilk adımda kişisel veriyi sunucuya
@@ -572,14 +572,14 @@ Oda kodu geçici kalır (24 saat); **kampanya** ayrı ve kalıcı: oyuncular, no
 - **Bulut yedeği (b) ayrıntısı:** HTTP uçları `PUT/GET/DELETE /kampanya/<id>` (WebSocket değil; GM cihazı 30 sn gecikmeli yazar), yetki
   GM cihaz anahtarının özeti (ilk `PUT` sahiplenir), oyuncu yalnız kendi görebileceğini `GET /kampanya/<id>/oyuncu` ile ve kendi
   `cihazId` kanıtıyla okur (GM notları hiç dönmez). Satırlar: meta 1, not başına 1, oturum başına 1 (SQLite satır sınırı içinde).
-  **12 ay** hareketsiz kampanya nesne alarmıyla silinir. Nesne AB yetki alanında açılabilir (Durable Objects "jurisdiction"; KVKK/GDPR
-  için seçenek, doğrulanmalı).
+  **12 ay** hareketsiz kampanya nesne alarmıyla silinir. Nesne AB yetki alanında açılabilir (Durable Objects "jurisdiction", doğrulandı:
+  §11.17 kaynak 2; ad aynı olsa da yetki alanı başka kimlik verir, sonradan taşınmaz: AB seçilecekse baştan).
 - **Yük ve aylık maliyet tahmini (b):** varsayım 1000 aktif GM, ayda 4 oturum, oturum başına ≈150 satır yazımı → ≈600 bin satır/ay
   ≈ 20 bin/gün; okuma bunun birkaç katı; depolama 1000 × ≈300 KB ≈ 0,3 GB. DO SQLite ücretsiz katmanı günde 5 milyon satır okuma,
   100 bin satır yazma ve 5 GB depolama veriyor (Cloudflare DO fiyat sayfası) → **0 $**. ≈5000 aktif GM'de günlük yazma sınırına
   yaklaşılır; o noktada Workers Paid (en az 5 $/ay) gerekir. D1'in ücretsiz katmanı da aynı büyüklükte (günde 5 M okuma, 100 bin
   yazma, 5 GB); ücretli kademede aşım satır yazmada milyon başına 1 $, depolama GB-ay 0,75 $. Oda trafiği (zar, işaret, çizim) DO
-  istek kotasına sayılır; §11.0 hız sınırları bunu tavanlar, dağıtımdan sonra panodan ölçülür.
+  istek kotasına sayılır (gelen WebSocket iletisi 20:1 oranla istek sayılır; §11.17 kaynak 3); §11.0 hız sınırları bunu tavanlar, dağıtımdan sonra panodan ölçülür.
 - **Boyut:** B-1 yerel kampanya orta; B-3 bulut yedeği + kimlik + silme büyük.
 
 ### 11.4 Kampanya notları ve oturum günlüğü (Faz B)
@@ -787,3 +787,44 @@ PR'da `scripts/paket-siniri.mjs` ölçümü raporda.
 7. **Özel harita ve kayıt:** `ozel:` kimlikli savaş kaydı haritası olmayan cihazda açılamaz (biçim aynı, içerik eksik); açık uyarı.
 8. **Bakım yükü:** her yeni masa katmanı savaş ekranının çizim sırasına girer; katmanlar tek kapsayıcıda (`MasaKatmanlari`), savaş
    kodu yalnız bir yerde çağırır.
+
+### 11.17 Onay, kararlar ve doğrulanan kaynaklar (2026-12-19)
+
+**Kullanıcı kararları:**
+
+- Plan onaylandı; sıra §11.15'teki gibi. **Hiçbir madde çıkarılmıyor.** Bulut yedeği (8h), paylaşım bağlantısı (8i) ve kendi haritan
+  (8j) en sonda.
+- **Kendi haritan** ilk sürümde yalnız yerel (GM cihazı + odada geçici aktarım); sunucuya yükleme yok.
+- **Bulut yedeği ve paylaşım bağlantısı** kodlanabilir ama **kapalı bayrakla** gelir (`src/app/features.ts`, varsayılan kapalı); avukat/KVKK
+  onayına dek açılmaz.
+- Her dilim ayrı PR: küçük commit'ler, DECISIONS son commit, `birlesik` ile eşit, onay beklenir. Her PR'da savaş determinizm testi
+  (`src/room/masa/determinizm.test.ts`: masa araçları açık/kapalı aynı olaylar, durum ve replay; dilim kendi trafiğini ekler) çalışır,
+  her dilimde ekran görüntüsü verilir.
+- `ODA_PROTOKOL` yalnız yeni mesaj türü ekleyen PR'da artar (8a ve 8b mesaj eklemez: 2 kalır).
+
+**Doğrulanan kaynaklar** (resmî belgeler; bulut ortamı belge sitelerine erişemediği için sitelerin kaynak depolarından okundu,
+2026-12-19):
+
+1. **Supabase ücretsiz proje duraklatma:** "Supabase pauses Free Plan projects that show low activity over a 7-day period to save
+   server resources." · "Projects under a paid plan cannot be paused and are not subject to automatic pausing for inactivity." ·
+   "You can restore a paused project for up to 1 year after it was paused". Etkinlik ölçütü: "A Free plan project is considered
+   inactive if it does not receive sufficient user database activity over the past week"; duraklatmadan yaklaşık bir hafta önce uyarı
+   e-postası. Kaynak: https://supabase.com/docs/guides/platform/free-project-pausing (depo:
+   `supabase/supabase` `apps/docs/content/guides/platform/free-project-pausing.mdx`). Fiyat sayfasındaki not: "Free projects are paused
+   after 1 week of inactivity." (`packages/shared-data/plans.ts`, https://supabase.com/pricing). **Sonuç:** Supabase'e geçilirse ya
+   ücretli plan ya da düzenli etkinlik gerekir; plan önerisi (önce DO) değişmez.
+2. **Durable Objects AB'de tutma (jurisdiction):** "Jurisdictions are used to create Durable Objects that only run and store data
+   within a region to comply with local regulations such as the GDPR or FedRAMP." Kullanım: `env.MY_DURABLE_OBJECT.jurisdiction("eu")`
+   (önerilen; `newUniqueId({ jurisdiction: "eu" })` de olur), desteklenen yerler `eu`, `us`, `fedramp`. Sınırlar: "Workers may still
+   access Durable Objects constrained to a jurisdiction from anywhere in the world. The jurisdiction constraint only controls where the
+   Durable Object itself runs and persists data." · "A DurableObjectId will be logged outside of the specified jurisdiction for billing
+   and debugging purposes." · "It is possible to have the same name represent different IDs in different jurisdictions."
+   Kaynak: https://developers.cloudflare.com/durable-objects/reference/data-location/ (depo: `cloudflare/cloudflare-docs`
+   `src/content/docs/durable-objects/reference/data-location.mdx`). **Sonuç:** bulut yedeği (8h) kampanya nesnelerini baştan
+   `jurisdiction("eu")` ad alanında açar (sonradan taşıma yok); nesne kimliğinin AB dışında günlüğe yazıldığı gizlilik metninde söylenir.
+   Kimlik rastgele kampanya kimliğinden türediği için kişisel veri içermez. Oda aktarıcısı (ODA-7) yetki alanı kısıtsız kalır (içerik
+   saklamaz).
+3. **WebSocket istek sayımı:** fiyat sayfası örneklerinde gelen WebSocket iletileri "20 for WebSocket message billing ratio" ile
+   istek sayılır (ör. "72 million requests / 20"); hibernation süre ücretini düşürür. Kaynak:
+   https://developers.cloudflare.com/durable-objects/platform/pricing/ (depo: `src/content/docs/durable-objects/platform/pricing.mdx`).
+
