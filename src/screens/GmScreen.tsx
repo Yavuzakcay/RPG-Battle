@@ -47,6 +47,7 @@ import { Fold } from '../ui/settings/SegRow';
 import { MapRulesPanel } from '../ui/gm/MapRulesPanel';
 import type { RuleParams } from '../battle/ruleControl';
 import { GoalsPanel } from '../ui/gm/GoalsPanel';
+import { HazirKarsilasma } from '../ui/gm/HazirKarsilasma';
 import { GroupsPanel, type GroupChoice } from '../ui/gm/GroupsPanel';
 import { goalsFromData } from '../battle/goals';
 import { SEFERLER } from '../journey/sefer';
@@ -535,6 +536,11 @@ export function GmScreen(props: {
             </label>
           </div>
           <p className="mute monster-scope">{allMonsters ? G.scopeAll(all.length) : G.scopeMap(map.name, pool.length)}</p>
+          {/* Görev ODA-8b: hazır karşılaşma (bölge üreteci); Yerleştir canavar adetlerini değiştirir, kâğıt düşmanlar kalır. */}
+          <HazirKarsilasma map={{ id: map.id, variantId: variant.id, ...(map.size ? { size: map.size } : {}), ...(map.hexFeet ? { hexFeet: map.hexFeet } : {}) }}
+            mapName={map.name} levels={plan.party.map((p) => p.sheet.level)} multiHex={multiHex}
+            monster={(id) => { const m = all.find((x) => x.id === id); return m ? { name: m.name, cr: String(m.cr) } : undefined; }}
+            onPlace={(enemies) => setCounts(enemies)} />
           {/* ARAYUZ-SADE-3: seçilen düşmanlar üstte; kademeler katlı (arama ya da kademe süzgeci varken açık). */}
           <div className="monster-list">
             {picked.length > 0 && <h3 className="monster-picked">{L.oda.pickedFoes(picked.length)}</h3>}
