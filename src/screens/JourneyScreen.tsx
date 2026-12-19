@@ -83,7 +83,7 @@ export function JourneyScreen(props: {
         )}
         {/* Kuyruk 21 D3: düğüm anlatımı (olay, yol ayrımı). Ödül sahnesi kendi anlatımını gösterir. */}
         {seferNode?.anlatim && stop?.kind !== 'reward' && !(stop?.kind === 'battle' && stop.reward && state.result === 'won') && (
-          <section className="panel sefer-anlatim"><p>{en ? seferNode.anlatim.en : seferNode.anlatim.tr}</p></section>
+          <section className="panel sefer-anlatim"><p className="seruven-anlatim">{en ? seferNode.anlatim.en : seferNode.anlatim.tr}</p></section>
         )}
         {!sefer && <ol className="journey-stops">
           {state.route.stops.map((s, i) => (

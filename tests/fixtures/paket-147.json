@@ -1,0 +1,45 @@
+{
+ "format": "rpg-battle-icerik",
+ "version": 1,
+ "id": "b147-ilkeller",
+ "name": {
+  "tr": "BUMERANG ilkeli (kurgusal)",
+  "en": "BUMERANG primitive (fictional)"
+ },
+ "author": "Test",
+ "subclasses": [
+  {
+   "id": "bumerang-sinayici",
+   "class": "ranger",
+   "name": {
+    "tr": "Bumerang Sınayıcı",
+    "en": "Boomerang Tester"
+   },
+   "role": {
+    "tr": "Kurgusal sınayıcı (test)",
+    "en": "Fictional tester (test)"
+   },
+   "features": [
+    {
+     "id": "donen-atis",
+     "level": 3,
+     "name": {
+      "tr": "Dönen Atış",
+      "en": "donen-atis"
+     },
+     "description": {
+      "tr": "Kurgusal test özelliği.",
+      "en": "Fictional test feature."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "bumerang",
+       "bekleme": 1
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
