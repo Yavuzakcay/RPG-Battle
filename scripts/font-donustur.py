@@ -1,10 +1,12 @@
-# Görev BASLIK-FONT: başlık yazı tipi (Mahser Drakon) → public/font/ (woff2; brotli yoksa woff).
-# Kaynak: assets-ham/font/MahserDrakon-Regular.ttf (yoksa .woff; depo dışı ham) ya da --kaynak <dosya>; depoda yalnız woff2 kalır.
+# Görev BASLIK-FONT: başlık yazı tipleri (Draconic ailesi; eski taslak yazı tipleri iptal) → public/font/ (woff2; brotli yoksa woff).
+# Dosyalar: Draconic-Regular, Draconic-SemiBold, Draconic-Bold ("Draconic" 400/600/700) ve DraconicText-Regular ("Draconic Text" 400).
+# Kaynak: her ad için assets-ham/font/ ya da public/font/ altında <ad>.ttf (.otf, .woff); ya da --kaynak <dosya ...> (çıktı adı dosyanın adı).
+# Depoda yalnız woff2 kalır; ham TTF'ler ayrıca silinir.
 # Meta veri: name tablosunda Copyright (0) ve Designer (9) satırı TELIF olarak yazılır;
 # glifler ve diğer tablolar olduğu gibi kalır (fontTools kayıpsız yeniden paketler).
 # Türkçe denetimi: ç ğ ı i ö ş ü Ç Ğ İ Ö Ş Ü (+ â î û Â Î Û) fontun cmap'inde yoksa uyarır (tarayıcı o harfi yedek fonttan çizer).
 # Gerek: pip install fonttools brotli
-# Çalıştırma: python -X utf8 scripts/font-donustur.py [--kaynak <dosya>] [--kuru]
+# Çalıştırma: python -X utf8 scripts/font-donustur.py [--kaynak <dosya ...>] [--kuru]
 import argparse
 import io
 import os
@@ -12,21 +14,20 @@ import sys
 
 from fontTools.ttLib import TTFont
 
-AD = 'MahserDrakon-Regular'
-KAYNAK_KLASOR = os.path.join('assets-ham', 'font')
+ADLAR = ('Draconic-Regular', 'Draconic-SemiBold', 'Draconic-Bold', 'DraconicText-Regular')
+KAYNAK_KLASORLER = (os.path.join('assets-ham', 'font'), os.path.join('public', 'font'))
 HEDEF_KLASOR = os.path.join('public', 'font')
-TELIF = 'Mahşer Drakon — Dice & Hex için ChatGPT (OpenAI) ile üretilmiş özgün yazı tipi'
+TELIF = 'Draconic — Dice & Hex için ChatGPT (OpenAI) ile üretilmiş özgün yazı tipi'
 YAZAR = TELIF
 TURKCE = 'çğıiöşüÇĞİÖŞÜâîûÂÎÛ'
 
 
-def kaynak_bul(acik):
-    if acik:
-        return acik
-    for uzanti in ('.ttf', '.otf', '.woff2', '.woff'):
-        yol = os.path.join(KAYNAK_KLASOR, AD + uzanti)
-        if os.path.exists(yol):
-            return yol
+def kaynak_bul(ad):
+    for klasor in KAYNAK_KLASORLER:
+        for uzanti in ('.ttf', '.otf', '.woff'):
+            yol = os.path.join(klasor, ad + uzanti)
+            if os.path.exists(yol):
+                return yol
     return None
 
 
@@ -48,21 +49,16 @@ def meta_yaz(font):
             yaz(1, 0, 0)
 
 
-def main():
-    p = argparse.ArgumentParser()
-    p.add_argument('--kaynak')
-    p.add_argument('--kuru', action='store_true', help='yalnız rapor, dosya yazmaz')
-    a = p.parse_args()
-    yol = kaynak_bul(a.kaynak)
-    if not yol:
-        print(f'font-donustur: {KAYNAK_KLASOR}/{AD}.ttf|.woff yok.', file=sys.stderr)
-        return 1
+def donustur(yol, kuru):
+    ad = os.path.splitext(os.path.basename(yol))[0]
     font = TTFont(yol)
     cmap = font.getBestCmap() or {}
     eksik = [c for c in TURKCE if ord(c) not in cmap]
     aile = font['name'].getDebugName(1)
-    print(f'kaynak: {yol} ({os.path.getsize(yol)} B), aile: {aile}, glif: {len(font.getGlyphOrder())}')
-    print('Türkçe harfler: ' + ('tamam' if not eksik else 'EKSİK ' + ' '.join(eksik)))
+    agirlik = font['OS/2'].usWeightClass if 'OS/2' in font else '?'
+    print(f'kaynak: {yol} ({os.path.getsize(yol)} B), aile: {aile}, ağırlık: {agirlik}, glif: {len(font.getGlyphOrder())}, '
+          f'sürüm: {font["head"].fontRevision:.3f}')
+    print('  Türkçe harfler: ' + ('tamam' if not eksik else 'EKSİK ' + ' '.join(eksik)))
     meta_yaz(font)
     try:
         import brotli  # noqa: F401
@@ -71,7 +67,7 @@ def main():
         bicim = 'woff'
         print('uyarı: brotli yok (pip install brotli), woff yazılıyor', file=sys.stderr)
     font.flavor = bicim
-    hedef = os.path.join(HEDEF_KLASOR, f'{AD}.{bicim}')
+    hedef = os.path.join(HEDEF_KLASOR, f'{ad}.{bicim}')
     tampon = io.BytesIO()
     font.save(tampon)
     veri = tampon.getvalue()
@@ -79,15 +75,27 @@ def main():
     geri = TTFont(io.BytesIO(veri))
     assert geri['name'].getDebugName(0) == TELIF, 'telif satırı yazılamadı'
     assert len(geri.getGlyphOrder()) == len(font.getGlyphOrder()), 'glif sayısı değişti'
-    print(f'hedef: {hedef} ({len(veri)} B)')
-    if a.kuru:
-        return 0
+    print(f'  hedef: {hedef} ({len(veri)} B)')
+    if kuru:
+        return
     os.makedirs(HEDEF_KLASOR, exist_ok=True)
     with open(hedef, 'wb') as f:
         f.write(veri)
-    eski = os.path.join(HEDEF_KLASOR, f'{AD}.{"woff" if bicim == "woff2" else "woff2"}')
-    if os.path.exists(eski):
-        print(f'not: eski {eski} duruyor (CSS {bicim} okur)')
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument('--kaynak', nargs='+')
+    p.add_argument('--kuru', action='store_true', help='yalnız rapor, dosya yazmaz')
+    a = p.parse_args()
+    yollar = a.kaynak or [kaynak_bul(ad) for ad in ADLAR]
+    eksik = [ad for ad, yol in zip(ADLAR, yollar) if not yol] if not a.kaynak else []
+    if eksik:
+        print('font-donustur: bulunamadı: ' + ', '.join(f'{ad}.ttf' for ad in eksik)
+              + f' ({" ya da ".join(KAYNAK_KLASORLER)})', file=sys.stderr)
+        return 1
+    for yol in yollar:
+        donustur(yol, a.kuru)
     return 0
 
 

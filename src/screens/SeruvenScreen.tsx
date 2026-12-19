@@ -495,7 +495,7 @@ function NodeCard(props: { state: SeruvenState; page: SeruvenPage; node: Seruven
         : <>{node.yerlesim && <p>{S.soonNote}</p>}{node.yerlesim && props.gm && <p className="mute">{S.soonGm}</p>}</>}
       {stop?.reward && <p>{S.reward(stop.reward.gold, stop.reward.potions)}</p>}
       {stop?.potions ? <p>{S.potionHint(stop.potions)}</p> : null}
-      {seferNode?.anlatim && <p>{en ? seferNode.anlatim.en : seferNode.anlatim.tr}</p>}
+      {seferNode?.anlatim && <p className="seruven-anlatim">{en ? seferNode.anlatim.en : seferNode.anlatim.tr}</p>}
       {here && <LinkActions state={state} run={props.run} onBattle={props.onBattle} />}
       {/* Kuyruk 32: Mielikki Gölü'nden Heykel Mağarası'na (keşif bayrağıyla açılan düğüm). */}
       {here && page.nodes.filter((x) => x.bayrak && x.requires.includes(node.id) && nodeVisible(state, x)).map((x) => (

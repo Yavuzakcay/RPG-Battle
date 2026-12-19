@@ -108,7 +108,7 @@ export function RewardScene(props: { sefer: Sefer; node: SeferNode; claimed: boo
     <section className="panel reward-scene" style={{ backgroundImage: `${bg}radial-gradient(ellipse at 50% 70%, #8a5a1a 0%, #3a2410 55%, #120a05 100%)` }}>
       <div className="reward-card">
         <h2>{en ? node.name.en : node.name.tr}</h2>
-        <p>{node.anlatim ? (en ? node.anlatim.en : node.anlatim.tr) : S.rewardIntro}</p>
+        <p className="seruven-anlatim">{node.anlatim ? (en ? node.anlatim.en : node.anlatim.tr) : S.rewardIntro}</p>
         {!empty && <ul>
           {reward.gold > 0 && <li>🪙 {J.gold(reward.gold)}</li>}
           {reward.potions > 0 && <li>🧪 {J.potions(reward.potions)}</li>}
