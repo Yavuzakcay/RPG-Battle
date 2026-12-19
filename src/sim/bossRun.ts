@@ -41,6 +41,8 @@ if (opt('--gem')) {
   GEM3.s142 = { ...GEM3.s142, ...aday };
   // GEM-KILIT-158: 158+ savaşta `s158` en üstte.
   GEM3.s158 = { ...GEM3.s158, ...aday };
+  // SIGMA-GORUNMEZ: 159+ savaşta `s159` en üstte.
+  GEM3.s159 = { ...GEM3.s159, ...aday };
 }
 // Görev V2-KILIT: `--cok-altigen acik|kapali` çok altıgeni zorlar (yoksa haritanın varsayılanı: 3 ft haritada açık).
 if (opt('--cok-altigen')) setMultiHex(opt('--cok-altigen') === 'acik');

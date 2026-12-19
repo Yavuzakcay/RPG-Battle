@@ -11,6 +11,7 @@ import { gemTam3On } from './gemTam3Surum';
 import { dalisSpec } from './dalisCore';
 import { gemDogrulaOn } from './gemDogrulaSurum';
 import { omegaYutOn } from './omegaYutSurum';
+import { sigmaGorunmezOn } from './sigmaGorunmezSurum';
 import { GEM2, gem2Of } from './gemTam2Core';
 import type { BattleState, Combatant } from './types';
 
@@ -92,9 +93,11 @@ export const gemDeltaYari = (state: Pick<BattleState, 'kuralSurumu'>, c: Combata
 
 /**
  * 131+: Sigma görünmez ve yeri açığa çıkmamış mı (görme denetimi ayrı: `range.ts` `canSeeTarget`; See Invisibility,
- * Truesight, Blindsight, Faerie Fire görür).
+ * Truesight, Blindsight, Faerie Fire görür). Görev SIGMA-GORUNMEZ (159+): yok; SRD 5.2.1 Invisible yeri gizlemez, yer yalnız Hide
+ * ile gizlenir (`sigmaGorunmezSurum.ts`).
  */
 export const gemSigmaGizli = (state: Pick<BattleState, 'kuralSurumu'>, c: Combatant): boolean => {
+  if (sigmaGorunmezOn(state)) return false;
   const s = gemSpec(state, c);
   return !!s?.konumGizli && c.conditions.includes('Invisible') && !!c.effects?.some((e) => e.id === gemFxId('gorunmez', c.id))
     && !c.effects?.some((e) => e.id === gemFx131('acik', c.id));

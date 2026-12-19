@@ -29,6 +29,7 @@ import { gemDengeOn } from './gemDengeSurum';
 import { flySpeed, isAirborne } from './flight';
 import { gemFx131, gemFxId, gemImzaName, gemSpec, GEM_IMZA_ID, type GemImzaSpec } from './gemImzaCore';
 import { gemImzaOn } from './gemImzaSurum';
+import { sigmaGorunmezOn } from './sigmaGorunmezSurum';
 import { applyEvents } from './reduce';
 import { registerCommandEnd } from './turnHooks';
 // Görev GEM-TAM Faz 1 (132): Omega düşen rakip ve Alfa bağı kancaları (yan etkili içe aktarma).
@@ -209,8 +210,8 @@ function dengeEvents(before: BattleState, cur: BattleState, events: BattleEvent[
   const id = actorOf(cmd);
   const a = id ? cur.combatants[id] : undefined;
   const spec = a ? gemSpec(cur, a) : undefined;
-  // Sigma: görünmezken saldırdı ya da nefes verdi → yeri açık.
-  if (a && spec?.konumGizli && hasFx(a, gemFxId('gorunmez', a.id)) && !hasFx(a, gemFx131('acik', a.id)) && events.some((e) => offensive(e, a.id))) {
+  // Sigma: görünmezken saldırdı ya da nefes verdi → yeri açık. SIGMA-GORUNMEZ (159+): yer zaten gizli değil (işaret yok).
+  if (a && spec?.konumGizli && !sigmaGorunmezOn(cur) && hasFx(a, gemFxId('gorunmez', a.id)) && !hasFx(a, gemFx131('acik', a.id)) && events.some((e) => offensive(e, a.id))) {
     out.push(marker(cur, a, 'acik', 'Yeri açık', '👁'));
   }
   // Delta: kendi alçalması (havadan yere) dalış işareti; işaretliyken ilk yakın dövüş isabeti.
