@@ -33,6 +33,9 @@ export function bossSignature(sheet: CharacterSheet, seed: number, version: numb
   // Görev DENGE-DUZELT-2: Mora'nın veriye yazılan can eki (`bossProfili.canEk`, 118+ okunur) motor regresyonu değil, veri farkı;
   // altın imzalar can ekisiz kâğıtla alındı, karşılaştırma da onunla.
   if (sheet.bossProfili?.canEk) { const { canEk: _c, ...bp } = sheet.bossProfili; sheet = { ...sheet, bossProfili: bp }; }
+  // Görev BECERI-SRD: kâğıda sonradan yazılan uzmanlık (Mora'nın Wizard Scholar `arcana`ı) veri düzeltmesi; olay akışında tek fark
+  // savaşçı kopyasındaki beceri bonusu (`skills.arcana` 11 → 17), zar/karar aynı. Altın imzalar uzmanlıksız kâğıtla alındı.
+  if (sheet.expertise) { const { expertise: _x, ...rest } = sheet; sheet = rest; }
   const heroes = partyAt(20, 'standart');
   const session = createMapBattle(planParticipants({ party: heroes.map((s, i) => ({ id: `k${i + 1}`, sheet: s })), enemies: [],
     sheetEnemies: [{ id: 'b', sheet }], mapId: 'col', variantId: 'gunduz' }), { mapId: 'col', variantId: 'gunduz' }, seededRng(seed));
