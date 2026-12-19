@@ -2,6 +2,29 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ODA-8a: Game Master'ın masa özeti; ODA-8 planı onayı (2026-12-19; kural sürümü 157, SAVE_VERSION 43, karakter kayıt sürümü 4, ODA_PROTOKOL 2 aynı)
+
+- **Plan onayı (kullanıcı):** §11.15 sırası aynen, hiçbir madde çıkmıyor; bulut yedeği, paylaşım bağlantısı, kendi haritan en sonda;
+  kendi haritan ilk sürümde yalnız yerel; bulut yedeği ve paylaşım bağlantısı kapalı bayrakla (avukat/KVKK onayına dek). Her dilim ayrı
+  PR, determinizm testi her PR'da, ekran görüntüsü her dilimde; `ODA_PROTOKOL` yalnız yeni mesaj türünde artar. Ayrıntı ODA-TASARIM
+  §11.17.
+- **Doğrulanan iki iddia** (resmî belgeler, sitelerin kaynak depolarından; bulut ortamı siteleri açamadı): Supabase Free projeleri 7
+  günlük düşük etkinlikte duraklatılır (1 yıl geri açılır, ücretli planda yok); Durable Objects `jurisdiction("eu")` nesneyi yalnız AB'de
+  çalıştırır ve saklar, kimlik faturalama için AB dışında günlüğe yazılır, aynı ad başka yetki alanında başka kimliktir (sonradan
+  taşınmaz). Ek: gelen WebSocket iletisi 20:1 istek sayılır. Kaynaklar §11.17. Sonuç: bulut yedeği baştan AB ad alanında açılacak.
+- **8a:** saf `src/room/masa/ozet.ts`: süren savaşta (`status === 'active'`) karakterin savaşçısından (parti, sivil değil, `ownerId` =
+  karakter kimliği; `applyBattleResult` eşlemesi), kurulumda ve bitmiş savaşta ODA-6a kopyasından (`currentStatus`, `deriveStats`).
+  Savaşta yuva üst sınırı kâğıdın tablosu (yaratılan slot üstüne çıkarsa kalan sayı), kaynaklar kâğıdın en çok değerli kaynakları
+  (savaşa özgü iç sayaçlar gösterilmez), AC `effectiveAc`. Okunamayan kâğıt (eksik içerik) satırı atlanır.
+- **Arayüz:** lobide "▤ Masa özeti" katı (yalnız kopya varken), kartta "Kopyayı düzenle" (savaş ve kurulumda yok, ODA-6a kuralı; plandaki
+  "satıra dokun" yerine düğme). Savaş ekranında ≡ menüsünün Savaş grubunda, yalnız çevrimiçi GM host'ta; pencere ✉ panelinin altında
+  sağda. Dikkat vurgusu: ayakta değil, yarı canın altı, Exhaustion ya da durum. Oyuncu cihazında yok. Tembel parça ≈9 kB, ana parça
+  aynı (457,88 kB).
+- **Determinizm testi:** `src/room/masa/determinizm.test.ts` (iki tohum; olaylar, durum ve `replay` eşit; sürüm sabitleri), ortak
+  sürücü `masaSavas.ts`. Sonraki dilimler kendi trafiğini `masaTrafigi`'ne ekler.
+- **Uçtan uca:** `scripts/oda8a-e2e.mjs` (lobide iki satır ve vurgu, oyuncuda panel yok, savaşta "savaşta" değerleri); görüntüler
+  `docs/oda-8/`. Not: iki sekmeli betiklerde arka plandaki sekmenin görüntüsü için önce `bringToFront`.
+
 ## ODA-8 planı: masa araçları (2026-12-19; plan, onay bekliyor; kural sürümü 157, SAVE_VERSION 43, karakter kayıt sürümü 4 aynı)
 
 - **Kapsam:** D&D Beyond kıyasından on masa aracı; plan `harita/belgeler/ODA-TASARIM.md` §11, kod yok.
