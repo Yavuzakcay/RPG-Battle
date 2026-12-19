@@ -2,6 +2,32 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: GOVDE-158 (2026-12-19, kural sürümü 158) — çok altıgen gövdede alan çıkışı, yüzücü sığması ve iki YZ düzeltmesi, ayar yapılmadı
+
+Ayrıntı DECISIONS.md GOVDE-158. Ayar yapılmadı; gem satırlarının 158 ölçümü ve ayarı ayrı (kilit) PR'da.
+
+**Kontrol ölçümleri (100 tohum, Normal):**
+
+| Satır | 157 | 158 | Not |
+|---|---|---|---|
+| Bronz Kadim (k18-fighter / k18-wizard, hazırlıklı) | %97 | %96 / %96 | Nefes artık kullanılıyor (3 tohumda hazır 31 turun 4'ü); oran başka nedenle yüksek |
+| Çöl, standart 5. seviye | %94 | %95 | YZ düzeltmelerinden sonra |
+| Orman, standart 5. seviye | %93 | %93 | YZ düzeltmelerinden sonra |
+
+**Gem ejderhası davranış teşhisi (k18-fighter, Normal, 4 tohum, 158; değerler YZ düzeltmesinden önce → sonra, ilk sütunda 157'nin 100 tohumluk ortalaması):**
+
+| Satır | Parti kazanma 157 | Hareket eden tur | Tur başı bitişik | Saldırı/tur | Nefes/tur | İmza/tur | Boş tur | Bulgu |
+|---|---|---|---|---|---|---|---|---|
+| omegadrake | %83 | %67 | %83 | 1,71 | 0,25 | 0,67 (32 kazı) | %0 | Davranış doğru; sayısal olarak zayıf |
+| omegawyrm | %88 | %82 | %68 | 1,36 | 0,28 | 0,52 (26 kazı) | %4 | Davranış doğru; sayısal olarak zayıf |
+| alphadrake | %91 | %55 → %49 | %0 → %6 | 0,24 → 0,60 | 0,48 → 0,43 | — | %0 | Tail erişiminde durup Multiattack'a yaklaşmıyordu |
+| alphawyrm | %100 | %45 → %47 | %0 → %0 | 0,14 → 0,23 | 0,62 → 0,60 | — | %3 | Aynı; göldeki Gargantuan kıyıdaki partiye ulaşamıyor (harita) |
+| deltadrake | %67 | %27 → %26 | %14 → %0 | 0,73 → 1,38 | 0,41 → 0,28 | 0,88 → 0,98 | %0 | Saldırı arttı |
+| deltawyrm | %71 | %44 → %45 | %6 → %10 | 0,80 → 1,09 | 0,33 → 0,38 | 0,61 → 0,76 | %15 → %0 | Seyir yaklaşması gövdeye sığmayan çapalarda tükeniyordu |
+| gammawyrm | %100 | %0 → %24 | %0 → %21 | 0,34 → 0,86 | 0,09 → 0,36 | 0,20 → 0,17 | %60 → %7 | Harita: dag-karakol cebinde kıpırdayamıyor; sağ sütun k29-dag-kayalik |
+
+Alpha'da imza/tur 0 hata değil: Alpha'nın bonus eylemli imzası yok (Tidal Surge ve dalış).
+
 ## Not: GOVDE-YZ-157 (2026-12-18, kural sürümü 157) — çok altıgen gövdede YZ bitişikliği düzeltmesi, ayar yapılmadı
 
 Neden (DECISIONS.md GOVDE-YZ-157): yapay zekânın aday yer süzgeçleri düşmana bitişikliği çapa altıgeninden ölçüyordu. Çok altıgen açıkken

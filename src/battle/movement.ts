@@ -1,4 +1,5 @@
 /** Haritalı savaş: yerleştirme, savaşı başlatma ve yürüme. */
+import { govde158On } from './govde158Surum';
 import { kalan100On } from './kalan100Surum';
 import { karar101On } from './karar101Surum';
 import { sinif97On } from './sinif97Surum';
@@ -170,7 +171,7 @@ function cageCrossed(state: BattleState, a: Offset, b: Offset): boolean {
   return false;
 }
 
-export function bodyFitProblem(state: BattleState, c: Pick<Combatant, 'id' | 'name' | 'size'> & { altitudeFt?: number }, at: Offset, ignore: readonly string[] = []): string | null {
+export function bodyFitProblem(state: BattleState, c: Pick<Combatant, 'id' | 'name' | 'size'> & { altitudeFt?: number; swimFt?: number }, at: Offset, ignore: readonly string[] = []): string | null {
   if (!isMultiHex53(state, c)) return null;
   // Kuyruk K73c (sürüm 64+): kat döşemesini aşan gövde yerleştirilemez: gövdenin bandını bir döşeme kesiyorsa ya da gövde bir
   // döşemede duruyorken ayak izinin bir altıgeninde o döşeme yoksa (yarısı boşlukta).
@@ -183,8 +184,10 @@ export function bodyFitProblem(state: BattleState, c: Pick<Combatant, 'id' | 'na
       if (onFloor && !floorsAt(state, h).includes(alt)) return `${c.name}: gövde ${hexLabel(at)} çapasında döşemenin kenarından taşıyor (${hexLabel(h)}).`;
     }
   }
+  // Görev GOVDE-158: derin su yüzücü yaratığa açık (kurulum yerleştirmesiyle ve yürüyüşle aynı; KQ6-8). 157 ve altında herkese kapalı.
+  const swimmer = govde158On(state) ? c : undefined;
   for (const h of bodyAt(state, c, at)) {
-    const why = placeProblem(state, h);
+    const why = placeProblem(state, h, swimmer);
     if (why) return `${c.name}: gövde ${hexLabel(at)} çapasına sığmıyor (${why})`;
     // Kuyruk K71c (sürüm 58+): gövdenin bandı (havadaki büyük gövde yerdekinin üstüne sığar).
     const other = occupantAt(state, h, c.id, cellsOn(state) ? bandOf(c) : undefined);
