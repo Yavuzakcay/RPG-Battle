@@ -1188,6 +1188,13 @@ body:has(.home-screen) .menu-bg-shade { display: none; }
 /* Görev M1 düzeltmeleri: kart başlık rengi, sürüm satırı. */
 .home2 .home-card strong { color: var(--g-ink); }
 .home2 .home-card.resume strong { color: #1b130b; }
+/* KAYIT-41: açılamayan kayıt: devam kartının yerinde uyarı + "Kaydı sil" (tıklanmaz kart, ayrı düğme). */
+.home2 .home-card.resume.save-problem { background: var(--panel, #fff); border-color: #c0392b; color: inherit; flex-wrap: wrap; cursor: default; }
+.home2 .home-card.resume.save-problem strong { color: #c0392b; }
+.home2 .home-card.resume.save-problem .home-card-text { flex: 1 1 200px; }
+.home2 .home-card.resume.save-problem .home-card-text > span { color: inherit; opacity: 0.85; }
+.home2 .home-card.resume.save-problem .home-icon { background: #c0392b; color: #fff; }
+.home2 .save-problem-delete { margin-left: auto; min-height: 44px; }
 .home2 .home-chip-text::first-letter { text-transform: uppercase; }
 .menu-screen .home2 > .home2-version { display: none; background: none; padding: 0; }
 @media (min-width: 900px) and (min-height: 620px) {
