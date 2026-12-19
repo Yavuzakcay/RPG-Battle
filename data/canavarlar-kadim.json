@@ -4089,7 +4089,7 @@
    "type": "dragon",
    "alignment": "Lawful Neutral",
    "conditionImmunities": [],
-   "hpZar": "33d20 + 323",
+   "hpZar": "41d20 + 406",
    "diller": [
     "Draconic"
    ]
@@ -4098,7 +4098,7 @@
    "type": "dragon",
    "alignment": "Chaotic Neutral",
    "conditionImmunities": [],
-   "hpZar": "16d8 + 79",
+   "hpZar": "14d8 + 71",
    "diller": [
     "Draconic"
    ],
@@ -4120,7 +4120,7 @@
    "type": "dragon",
    "alignment": "Chaotic Neutral",
    "conditionImmunities": [],
-   "hpZar": "22d12 + 193",
+   "hpZar": "30d12 + 267",
    "diller": [
     "Draconic"
    ],
@@ -4132,7 +4132,7 @@
    "type": "dragon",
    "alignment": "Chaotic Neutral",
    "conditionImmunities": [],
-   "hpZar": "30d20 + 298",
+   "hpZar": "37d20 + 378",
    "diller": [
     "Draconic"
    ],
@@ -4144,7 +4144,7 @@
    "type": "dragon",
    "alignment": "Lawful Neutral",
    "conditionImmunities": [],
-   "hpZar": "23d8 + 66",
+   "hpZar": "19d8 + 57",
    "diller": [
     "Draconic"
    ],
@@ -4247,7 +4247,7 @@
    "type": "dragon",
    "alignment": "True Neutral",
    "conditionImmunities": [],
-   "hpZar": "27d20 + 240",
+   "hpZar": "39d20 + 358",
    "diller": [
     "Draconic"
    ]
