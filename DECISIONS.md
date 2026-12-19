@@ -2,6 +2,24 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## BASLIK-FONT-HEX: başlık yazı tipi Mahşer Hex Drakon (2026-12-19; kural ve kayıt sürümü aynı, yalnız görünüm)
+
+- **Değişim:** başlık fontu Mahşer Drakon (v1.005) iptal, yerine Mahşer Hex Drakon (dal `font-hex`, ham TTF 15,1 kB). Depoda yalnız
+  `public/font/MahserHexDrakon-Regular.woff2` (6,8 kB, Version 1.000, 126 glif, bütün tablolar); eski woff2 ve ham TTF'ler silindi
+  (yalnız git geçmişinde). Üretim aynı betik: `python -X utf8 scripts/font-donustur.py [--kaynak <ttf>]` (varsayılan ad
+  `MahserHexDrakon-Regular`); Copyright (0) ve Designer (9): "Mahşer Hex Drakon — Dice & Hex için ChatGPT (OpenAI) ile üretilmiş özgün
+  yazı tipi". Aile adı "Mahser Hex Drakon"; `@font-face` ve `--font-baslik` buna çevrildi, başlık sınıfları ve yükleme aynı
+  (BASLIK-FONT girdisi), ana parça 457,88 kB / 500 kB.
+- **"I" ve "İ":** ortadaki/üstteki elmas süs bilinçli tasarım, değişmeyecek (kullanıcı kararı).
+- **Doğrulama (Chromium):** `/onizleme-font.html` TR/EN: font yüklendi, ç ğ ı i ö ş ü Ç Ğ İ Ö Ş Ü â î û fontun kendi gliflerinden,
+  `lang="tr"` büyük harf "İSTANBUL IŞIĞI", EN "ISTANBUL LIGHT"; ana ekranda başlıklar yeni fontta, açıklamalar Atkinson Hyperlegible.
+  Dungeondex isim plakası: 12 kategorinin her birinde en uzun 4 ad, TR/EN, 1280×800 ve 390×844 (192 plaka): taşan ya da plakadan
+  çıkan yok. Yeni font eskisinden ≈%0,6 dar; 390 px'te "Amulet of Proof against Detection and Location" 11 px'te de sığmaz ve
+  tasarım gereği üç noktayla kesilir (tam ad `title`'da; eski fontta da böyleydi).
+- **Plaka düzeltmesi (`src/dungeondex/book/Book.tsx` `PlateText`):** ölçüm DOM'u doğrudan değiştiriyordu; yeniden ölçümün sonucu
+  (ResizeObserver, font yüklenince `loadingdone`) önceki durumla aynıysa React DOM'u geri yazmıyor, iki satır ve kesik işareti
+  kayboluyordu. Sonuç artık DOM'a da yazılır (`done`).
+
 ## ODA-7: internet odası (Cloudflare Workers + Durable Objects) (2026-12-18; kural sürümü 156, SAVE_VERSION 43, karakter kayıt sürümü 4, oda protokolü 2 aynı)
 
 - **Kullanıcı kararları:** barındırma Cloudflare Workers + Durable Objects (Fly.io yedek, uygulanmadı); plandaki güvenlik tasarımı aynen
@@ -25,6 +43,8 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Ayrı görev (bu PR'a karışmadı):** yatay telefonda (844×390) savaş ekranının radyal menüsündeki "Turu bitir" düğmesi ekran dışında
   kalıyor; `scripts/oda-ag-e2e.ts` O4 adımı bu yüzden duruyor. ODA işlerinden bağımsız, yalnız arayüz; ayrı küçük görev olarak yapılacak.
 ## BASLIK-FONT: Mahşer Drakon başlık yazı tipi (2026-12-18; kural ve kayıt sürümü aynı, yalnız görünüm)
+
+> 2026-12-19: font Mahşer Hex Drakon ile değişti (BASLIK-FONT-HEX); başlık kapsamı ve yükleme kuralı geçerli.
 
 - **Dosya:** `public/font/MahserDrakon-Regular.woff2` (7,3 kB), final sürüm 1.005 (`MahserDrakon-Regular-v1.005.ttf`, 16,2 kB;
   2026-12-19'da 1.000'in yerine; ham TTF'ler depoda yok, yalnız git geçmişinde). Üretim
