@@ -635,6 +635,13 @@ GM'in açıp kapattığı alanlar; **yalnız görünüm**, oyuncunun görüş mo
 
 ### 11.7 Hazır karşılaşma: tek tıkla yerleştir (Faz C)
 
+**Uygulandı (ODA-8b, 2026-12-19):** saf `src/app/hazirKarsilasma.ts` (`hazirBolge`, `hazirUygun`, `hazirKarsilasma`),
+arayüz `src/ui/gm/HazirKarsilasma.tsx` (kurulumun düşmanlar bölümünde "⚄ Hazır karşılaşma" katı: Düşük/Orta/Yüksek → Üret →
+bölge, XP/bütçe ve liste → Yerleştir / Yenile; zorluk değişince aynı tohumla yeniden üretilir). Yerleştir seçili canavar
+adetlerini değiştirir, kâğıt düşmanlar kalır. Mesaj yok, `ODA_PROTOKOL` 2; kural/kayıt sürümü aynı. Determinizm testi 8b trafiği
+(her komutta üretim, kendi zarıyla) ve "hazır liste = elle liste" denetimi; uçtan uca `node scripts/oda8b-e2e.mjs [--ekran]`,
+görüntü `docs/oda-8/hazir-karsilasma.png`. Plandan fark yok.
+
 Var olan bölge karşılaşma üreteci (`src/journey/encounter.ts` `regionEncounter`) Game Master kurulumuna bağlanır.
 
 - **Akış:** kurulumda düşman adımında "Hazır karşılaşma": zorluk (`EncounterDifficulty`: low/moderate/high) → üret → liste önizlemesi

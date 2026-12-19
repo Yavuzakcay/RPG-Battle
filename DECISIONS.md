@@ -2,6 +2,24 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ODA-8b: Hazır karşılaşma: tek tıkla yerleştir (2026-12-19; kural sürümü 157, SAVE_VERSION 43, karakter kayıt sürümü 4, ODA_PROTOKOL 2 aynı)
+
+- **Ne:** Game Master kurulumunun düşmanlar bölümünde "⚄ Hazır karşılaşma" katı: zorluk (SRD Düşük/Orta/Yüksek) → Üret → bölge,
+  düşman XP / bütçe ve liste → Yerleştir / Yenile. Var olan bölge karşılaşma üreteci (`regionEncounter`) aynen; yeni denge yok.
+- **Bölge:** haritanın `data/bolge-karsilasma.json` kaydı (`harita.mapId` eşleşir) varsa onun çarpanı; yoksa haritanın kendisi
+  (çarpan 1, ortam havuzu haritanın ortam listesi). Seviyeler partiden; parti boşsa yalnız ipucu.
+- **Gargantuan:** seçicinin bugünkü süzgeci (`gargantuanTooBig`, `gargantuanNoRoom`) üretecin `uygun`'u: hazır liste kurulumda
+  Gargantuan uyarısına düşmez; çok altıgen kapalıyken (5 ft haritada) serbest, motor zaten tek altıgen.
+- **Yerleştir:** seçili canavar adetlerini (`counts`) listeyle değiştirir; kâğıt düşmanlar (DUSMAN-KAGIT-1) kalır. Savaşa elle seçilen
+  listeyle aynı biçimde girer (plan canavar listesinin sırasıyla kurulur; test). Tohum yalnız arayüzde (`Math.random`, masum
+  yerleşimindeki gibi); zorluk değişince aynı tohumla yeniden üretilir, Yenile yeni tohum.
+- **Mesaj yok:** GM tarafı, çevrimdışı tek cihazda da çalışır; `ODA_PROTOKOL` 2. Ana parça aynı (457,88 kB; bölüm Game Master
+  parçasında).
+- **Determinizm testi:** 8b trafiği (her komutta üretim, kendi zarıyla) eklendi; olaylar, durum ve `replay` açık/kapalı eşit.
+- **Doğrulama:** typecheck, `src/room`, `src/i18n`, `src/ui/gm`, kurulum ekranı testleri, `modulBaslatma`/`kancaYaprak`, build;
+  `node scripts/oda8b-e2e.mjs --ekran` geçti (görüntü `docs/oda-8/hazir-karsilasma.png`). `src/screens/setup-ui.test.tsx`'in Volkan
+  ejderha listesi testi `birlesik`'te de kırmızı (LAV-GOLU-153'ün `tutsak-dragon`'u; bu işle ilgisiz, dokunulmadı). check:harita ve
+  check:ses çalıştırılmadı (dokunulmadı); tam `npm test` çalıştırılmadı.
 ## REGRESYON-MORA-UZMANLIK: eski sürüm kâğıt boss imzaları (2026-12-19; kural sürümü 157, SAVE_VERSION 43 aynı)
 
 - **Belirti:** `src/sim/yz114Regresyon.test.ts` Mora'nın 112 (tohum 7) ve 113 (tohum 7, 8) kısa savaş imzalarında kırmızı; aynı
