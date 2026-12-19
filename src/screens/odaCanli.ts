@@ -36,16 +36,23 @@ import { yerelSurum } from '../room/surum';
 import { olaylariSuz, type Izleyici } from '../room/view';
 import { HP_VIS, setViewerHpVis, type HpVis } from '../oda/active';
 import { BaglantiHatasi, dinleyiciler, type RoomTransport, type TransportTuru } from '../room/transport';
+import odaSunucuVeri from '../../data/oda-sunucu.json';
 
 const agAdresi = (): string | null =>
   typeof location !== 'undefined' && /^https?:$/.test(location.protocol) ? odaUrl(location) : null;
 
-/** Görev ODA-7: internet aktarıcısı adresini (geliştirme/test) değiştiren yerel ayar; yoksa build'deki `VITE_ODA_URL`. */
+/** Görev ODA-7: internet aktarıcısı adresini (geliştirme/test) değiştiren yerel ayar; `kapali` interneti kapatır. */
 export const ODA_SUNUCU_KEY = 'rpg-battle-oda-sunucu';
-/** Görev ODA-7: internet aktarıcısının adresi (`wss://…/oda`); ayarlı değilse ya da şifresizse null. */
+/**
+ * Görev ODA-7: internet aktarıcısının adresi (`wss://…/oda`); kapalıysa ya da şifresizse null. Sıra: yerel ayar
+ * (`ODA_SUNUCU_KEY`), build'deki `VITE_ODA_URL` (`.env.local`; tanımlı ama boşsa internet kapalı), herkese açık varsayılan
+ * `data/oda-sunucu.json` (sır değil; hesap/anahtar yok).
+ */
 export function internetSunucusu(): string | null {
-  let ham = (import.meta.env.VITE_ODA_URL as string | undefined) ?? null;
+  const env = import.meta.env.VITE_ODA_URL as string | undefined;
+  let ham: string | null = env !== undefined ? env : odaSunucuVeri.internet;
   try { ham = localStorage.getItem(ODA_SUNUCU_KEY) || ham; } catch { /* depolama yok */ }
+  if (!ham || ham.trim() === 'kapali') return null;
   return internetAdresi(ham);
 }
 
