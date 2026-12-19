@@ -115,6 +115,9 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   reddetmez. Savaş olayları ve durumu O3'teki gibi ham gider (istemci kendi reducer'ıyla aynı durumu kurar; özet denetimi buna
   bağlı); sisteki düşmanın konumu tarayıcı araçlarıyla okunabilir. Bunu kapatmak sıkı mod ister (oyuncuya kırpılmış durum/olay,
   §8 madde 1): ayrı karar ve büyük iş; Game Master panelindeki not bunu söyler.
+- **Açık iş: sıkı mod (kullanıcı kararı, 2026-12-19):** şimdilik yapılmaz; **ileride, yayın öncesi değerlendirilecek.** Kapsamı:
+  oyuncuya kendi görebildiği kadar kırpılmış durum ve olay (sisteki/gizlenmiş düşman konumu, Game Master'a gizli tuzak, gizli
+  zar), özet denetiminin kırpılmış duruma göre yeniden kurulması. O zamana dek sis yalnız görünüm katmanıdır.
 - **Oyuncu ekranında gizlenen:** gövdesi bütünüyle sisteki parti dışı yaratığın (düşman, sivil) jetonu, hasar/sonuç yazıları, mini
   harita noktası, sıra şeridindeki yüzü (gizlenen gibi "?"), olay okları; o altıgene dokunuş yok sayılır (kart/hedef açılmaz).
   Partinin jetonları sisin içinde de görünür. Sis zemin efektlerinin (su, aura, duvar) ve nesnelerin üstünde, jetonların altında;
