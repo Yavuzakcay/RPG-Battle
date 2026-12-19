@@ -3,9 +3,10 @@
  * yapıştırıcısı (bileşen yok; `src/room/` saf çekirdeğini oturum/günlük metniyle ve savaş ekranıyla birleştirir).
  * Ekranlar (`src/screens/OdaLobi.tsx`), savaş ekranı (tembel `import()`) ve uygulama kökü buradan kullanır.
  *
- * Bağlantı türü tek yerde seçilir (`baglantiSec`): sayfa http(s) ile açıldıysa önce yerel ağ aktarıcısı (aynı kökenin
- * `/oda` yolu: `npm run oda-sunucu` ya da geliştirme sunucusu), bağlanamazsa aynı tarayıcının sekmeleri. İlk çalışan
- * tür sayfa boyunca kullanılır. Yerel oda kaydı `src/oda/` aynen; çevrimiçi parti girdileri (`Oda.cevrimici`) ekran
+ * Bağlantı türü tek yerde seçilir (`baglantiSec`): internet aktarıcısı ayarlıysa (Görev ODA-7, `VITE_ODA_URL`) önce o
+ * (8 karakter kod, GM anahtarı), sonra sayfa http(s) ile açıldıysa yerel ağ aktarıcısı (aynı kökenin `/oda` yolu:
+ * `npm run oda-sunucu` ya da geliştirme sunucusu), bağlanamazsa aynı tarayıcının sekmeleri. İlk çalışan tür sayfa
+ * boyunca kullanılır; oyuncunun türü kodun biçiminden (8 karakter = internet). Yerel oda kaydı `src/oda/` aynen; çevrimiçi parti girdileri (`Oda.cevrimici`) ekran
  * tarafında `addOnlineCopy`/`removeOnlineCopy` ile yazılır.
  */
 import type { BattleEvent, BattleState, Command } from '../battle/types';
@@ -27,9 +28,10 @@ import type { UyeKarari } from '../room/protocol';
 import { rulesSummary, type Oda } from '../oda/model';
 import { sekmeBaglantisi } from '../room/adapters/broadcast';
 import { agBaglantisi, odaUrl } from '../room/adapters/websocket';
+import { internetAdresi, internetBaglantisi } from '../room/adapters/internet';
 import { OdaHost, type DuzenlemeSonucu, type HostOlayi, type KayitliUye, type OdaBilgisi, type UzakKomut } from '../room/host';
 import { OdaIstemci, type IstemciOlayi } from '../room/client';
-import { guvenliRng, istemciIdUret, kodGecerli, kodUret } from '../room/code';
+import { gmAnahtariUret, guvenliRng, internetKodMu, internetKodUret, istemciIdUret, kodGecerli, kodUret } from '../room/code';
 import { yerelSurum } from '../room/surum';
 import { olaylariSuz, type Izleyici } from '../room/view';
 import { HP_VIS, setViewerHpVis, type HpVis } from '../oda/active';
@@ -38,9 +40,23 @@ import { BaglantiHatasi, dinleyiciler, type RoomTransport, type TransportTuru } 
 const agAdresi = (): string | null =>
   typeof location !== 'undefined' && /^https?:$/.test(location.protocol) ? odaUrl(location) : null;
 
-/** Bağlantı türü seçimi (O2: yerel ağ ya da sekme; O5 supabase). */
-export function baglantiSec(tur: TransportTuru): RoomTransport {
+/** Görev ODA-7: internet aktarıcısı adresini (geliştirme/test) değiştiren yerel ayar; yoksa build'deki `VITE_ODA_URL`. */
+export const ODA_SUNUCU_KEY = 'rpg-battle-oda-sunucu';
+/** Görev ODA-7: internet aktarıcısının adresi (`wss://…/oda`); ayarlı değilse ya da şifresizse null. */
+export function internetSunucusu(): string | null {
+  let ham = (import.meta.env.VITE_ODA_URL as string | undefined) ?? null;
+  try { ham = localStorage.getItem(ODA_SUNUCU_KEY) || ham; } catch { /* depolama yok */ }
+  return internetAdresi(ham);
+}
+
+/** Bağlantı türü seçimi (O2: yerel ağ ya da sekme; O7 internet, host'ta GM anahtarıyla). */
+export function baglantiSec(tur: TransportTuru, gmAnahtari?: string): RoomTransport {
   if (tur === 'sekme') return sekmeBaglantisi();
+  if (tur === 'internet') {
+    const u = internetSunucusu();
+    if (!u) throw new BaglantiHatasi('kapali');
+    return internetBaglantisi({ url: u, ...(gmAnahtari ? { gmAnahtari } : {}) });
+  }
   const url = agAdresi();
   if (tur === 'yerel-ag' && url) return agBaglantisi({ url, baglanmaMs: 2000 });
   throw new BaglantiHatasi('kapali');
@@ -48,7 +64,15 @@ export function baglantiSec(tur: TransportTuru): RoomTransport {
 
 /** Sayfa boyunca çalışan bağlantı türü (ilk başarılı bağlantıda seçilir). */
 let secilen: TransportTuru | null = null;
-const denenecek = (): TransportTuru[] => (secilen ? [secilen] : agAdresi() ? ['yerel-ag', 'sekme'] : ['sekme']);
+const yerelTurler = (): TransportTuru[] => (agAdresi() ? ['yerel-ag', 'sekme'] : ['sekme']);
+/** Host için denenecek türler; oyuncu için koda göre (8 karakter yalnız internet, 6 hane yerel). */
+const denenecek = (kod?: string): TransportTuru[] => {
+  if (kod !== undefined) {
+    if (internetKodMu(kod)) return internetSunucusu() ? ['internet'] : [];
+    return secilen && secilen !== 'internet' ? [secilen] : yerelTurler();
+  }
+  return secilen ? [secilen] : [...(internetSunucusu() ? ['internet' as const] : []), ...yerelTurler()];
+};
 export const baglantiTuru = (): TransportTuru | null => secilen;
 
 export const odaBilgisi = (o: Oda): OdaBilgisi => ({
@@ -57,7 +81,7 @@ export const odaBilgisi = (o: Oda): OdaBilgisi => ({
 
 // ---- host (GM sekmesi) ----
 
-interface AktifHost { odaId: string; host: OdaHost; tur: TransportTuru }
+interface AktifHost { odaId: string; host: OdaHost; tur: TransportTuru; /** Görev ODA-7: internet odasında kodu ayıran GM anahtarı. */ gmAnahtar?: string }
 let aktif: AktifHost | null = null;
 let odaAnlik: Oda | null = null;
 /** Lobi ekranı açık mı (kapalıyken karakter kopyası kabul edilmez: oda kaydına yazacak ekran yok). */
@@ -74,10 +98,10 @@ export function hostOdaGuncelle(o: Oda, acik: boolean): void {
   if (aktif?.odaId === o.id) aktif.host.odaAyarla(odaBilgisi(o));
 }
 
-// ---- Görev ODA-5 (madde 7): katılım onayı (sayfa başına; yerel ağda varsayılan kapalı) ----
+// ---- Görev ODA-5 (madde 7): katılım onayı (sayfa başına; yerel ağda varsayılan kapalı, ODA-7 internette açık) ----
 
-let onayAcik = false;
-export const katilimOnayi = (): boolean => aktif?.host.katilimOnayi ?? onayAcik;
+let onayAcik: boolean | null = null;
+export const katilimOnayi = (): boolean => aktif?.host.katilimOnayi ?? onayAcik ?? !!internetSunucusu();
 export function katilimOnayiAyarla(acik: boolean): void { onayAcik = acik; aktif?.host.katilimOnayiAyarla(acik); hostOlaylari.yay({ tur: 'katilim' }); }
 
 /** Görev ODA-5 (madde 6): oda sunucusunun yerel ağ adresleri (katılım adresi); sunucu yoksa boş. */
@@ -94,14 +118,14 @@ export async function katilimAdresleri(kod: string): Promise<string[]> {
 // ---- Görev ODA-4: host'u diriltme (sayfa yenilenince aynı kod, aynı üyeler ve anahtarlar) ----
 
 const CANLI_KEY = 'rpg-battle-oda-canli';
-interface CanliKayit { odaId: string; kod: string; uyeler: Array<Omit<KayitliUye, 'kopyalar'> & { kopyalar: string[] }> }
+interface CanliKayit { odaId: string; kod: string; uyeler: Array<Omit<KayitliUye, 'kopyalar'> & { kopyalar: string[] }>; /** Görev ODA-7. */ gmAnahtar?: string }
 function canliOku(): CanliKayit | null {
   try { const v = JSON.parse(localStorage.getItem(CANLI_KEY) ?? 'null') as CanliKayit | null; return v && typeof v.odaId === 'string' && kodGecerli(v.kod) && Array.isArray(v.uyeler) ? v : null; } catch { return null; }
 }
 function canliYaz(h: AktifHost | null): void {
   try {
     if (!h) { localStorage.removeItem(CANLI_KEY); return; }
-    const k: CanliKayit = { odaId: h.odaId, kod: h.host.kod, uyeler: h.host.kayitliUyeler().map((u) => ({ ...u, kopyalar: u.kopyalar.map((x) => x.id) })) };
+    const k: CanliKayit = { odaId: h.odaId, kod: h.host.kod, uyeler: h.host.kayitliUyeler().map((u) => ({ ...u, kopyalar: u.kopyalar.map((x) => x.id) })), ...(h.gmAnahtar ? { gmAnahtar: h.gmAnahtar } : {}) };
     localStorage.setItem(CANLI_KEY, JSON.stringify(k));
   } catch { /* depolama yok: diriltme olmaz */ }
 }
@@ -132,16 +156,21 @@ export async function cevrimiciAc(o: Oda, onceki?: readonly KayitliUye[]): Promi
   odaAnlik = o;
   const rng = guvenliRng();
   const surum = yerelSurum();
-  const adaylar = [...(kodGecerli(o.kod) ? [o.kod] : []), ...Array.from({ length: 5 }, () => kodUret(rng))];
+  // Görev ODA-7: aynı odanın önceki GM anahtarı (sayfa yenilendi) ya da yeni anahtar; kod yalnız bu anahtara ayrılı.
+  const onceki7 = canliOku();
+  const gmAnahtar = onceki7?.odaId === o.id && onceki7.gmAnahtar ? onceki7.gmAnahtar : gmAnahtariUret(rng);
   for (const tur of denenecek()) {
+    const internet = tur === 'internet';
+    const uygun = internet ? internetKodMu(o.kod) : kodGecerli(o.kod) && !internetKodMu(o.kod);
+    const adaylar = [...(uygun ? [o.kod] : []), ...Array.from({ length: 5 }, () => (internet ? internetKodUret(rng) : kodUret(rng)))];
     for (const kod of adaylar) {
       const host = new OdaHost({
-        transport: baglantiSec(tur), kod, hostId: `gm-${istemciIdUret(rng)}`, surum, rng, oda: odaBilgisi(o),
+        transport: baglantiSec(tur, internet ? gmAnahtar : undefined), kod, hostId: `gm-${istemciIdUret(rng)}`, surum, rng, oda: odaBilgisi(o),
         // Diriltilen host'un dönemi öncekininkiyle çakışmasın (eski istemci eksik-olay yoluna girmesin).
         donemTabani: Math.floor(rng() * 1e9),
         ...(onceki && kod === o.kod ? { oncekiUyeler: onceki } : {}),
         sonuc: (kopya: SavedCharacter, st: BattleState) => applyBattleResult([kopya], st)[0]?.status ?? null,
-        katilimOnayi: onayAcik,
+        katilimOnayi: onayAcik ?? internet,
         karakterKabul: (_id, kopya) => {
           const oda = odaAnlik;
           if (!lobiAcik || !oda) return { neden: 'kilitli' };
@@ -152,6 +181,8 @@ export async function cevrimiciAc(o: Oda, onceki?: readonly KayitliUye[]): Promi
         karakterSorunlari: (k) => characterProblems(k),
         olay: (e) => {
           if (aktif?.host === host) canliYaz(aktif);
+          // Görev ODA-7: GM'in kendi bağlantısı koptu (ağ değişti): aynı kodla kendiliğinden yeniden sahiplenir.
+          if (e.tur === 'koptu' && aktif?.host === host) hostKoptu(aktif, e.neden);
           // Görev ODA-6a: lobi kapalıyken (GM sihirbazda ya da savaşta) kopyanın yeni hâli oda kaydına buradan yazılır.
           if (e.tur === 'karakter_degisti' && !lobiAcik && aktif?.host === host) kopyaKaydet(aktif.odaId, e.kopya, e.rev);
           hostOlaylari.yay(e);
@@ -159,7 +190,8 @@ export async function cevrimiciAc(o: Oda, onceki?: readonly KayitliUye[]): Promi
       });
       try {
         await host.baslat();
-        aktif = { odaId: o.id, host, tur };
+        aktif = { odaId: o.id, host, tur, ...(internet ? { gmAnahtar } : {}) };
+        hostBagi = 'bagli';
         canliYaz(aktif);
         secilen = tur;
         hostOlaylari.yay({ tur: 'uyeler' });
@@ -174,6 +206,39 @@ export async function cevrimiciAc(o: Oda, onceki?: readonly KayitliUye[]): Promi
 }
 
 export const aktifHostTuru = (): TransportTuru | null => aktif?.tur ?? null;
+
+// ---- Görev ODA-7: GM'in bağlantısı koptu ----
+
+/** GM cihazının aktarıcıyla bağı: `yeniden` kendiliğinden deneniyor, `devredildi` kod başka bir sekmede/cihazda açıldı. */
+export type HostBagi = 'bagli' | 'yeniden' | 'koptu' | 'devredildi';
+let hostBagi: HostBagi = 'bagli';
+export const hostBaglantisi = (): HostBagi => hostBagi;
+/** 4 sn arayla en çok 10 dakika (internet odası; kod bu sürede ve sonra 24 saat GM anahtarına ayrılı). */
+const HOST_YENIDEN_MS = 4000, HOST_YENIDEN_DENEME = 150;
+
+function hostKoptu(a: AktifHost, neden: string): void {
+  if (neden === 'degisti') { hostBagi = 'devredildi'; hostOlaylari.yay({ tur: 'uyeler' }); return; }
+  if (hostBagi === 'yeniden') return;
+  hostBagi = 'yeniden';
+  hostOlaylari.yay({ tur: 'uyeler' });
+  const dene = (n: number): void => {
+    setTimeout(() => {
+      if (aktif !== a) return;
+      let t: RoomTransport;
+      try { t = baglantiSec(a.tur, a.gmAnahtar); } catch { hostBagi = 'koptu'; hostOlaylari.yay({ tur: 'uyeler' }); return; }
+      void a.host.yenidenBaglan(t).then(() => {
+        if (aktif !== a) return;
+        hostBagi = 'bagli';
+        hostOlaylari.yay({ tur: 'uyeler' });
+      }, () => {
+        if (aktif !== a) return;
+        if (n + 1 >= HOST_YENIDEN_DENEME) { hostBagi = 'koptu'; hostOlaylari.yay({ tur: 'uyeler' }); return; }
+        dene(n + 1);
+      });
+    }, HOST_YENIDEN_MS);
+  };
+  dene(0);
+}
 
 function kopyaKaydet(odaId: string, kopya: SavedCharacter, rev: number): void {
   saveRooms(updateRoom(loadRooms(), odaId, (o) => updateOnlineCopy(o, kopya, rev)));
@@ -197,6 +262,7 @@ export function kopyaSihirbazdan(odaId: string, kopya: SavedCharacter): Duzenlem
 export async function cevrimiciKapat(): Promise<void> {
   const a = aktif;
   aktif = null;
+  hostBagi = 'bagli';
   canliYaz(null);
   if (a) await a.host.kapat('gm');
   hostOlaylari.yay({ tur: 'uyeler' });
@@ -274,10 +340,15 @@ let baglanti: IstemciBaglantisi = 'bagli';
 let yenidenZamani: ReturnType<typeof setTimeout> | null = null;
 /**
  * Yeniden bağlanma: 4 sn arayla en çok 3 dakika (Game Master sayfayı yeniliyor olabilir). Aralık aktarıcının katılım hız
- * sınırının (dakikada 20) altında kalır.
+ * sınırının (dakikada 20) altında kalır. Görev ODA-7: internet odasında GM 24 saat beklenir: 8 sn arayla 3 dakika, sonra
+ * 30 sn arayla (aynı evdeki birkaç oyuncu IP başına dakikada 60 katılım sınırının altında kalır).
  */
 const YENIDEN_MS = 4000, YENIDEN_DENEME = 45;
+const INTERNET_ILK_MS = 8000, INTERNET_ILK_DENEME = 22, INTERNET_SONRA_MS = 30_000, INTERNET_DENEME = 22 + 2880;
 export const istemciBaglantisi = (): IstemciBaglantisi => baglanti;
+/** Görev ODA-7: bağlantı Game Master'ın kopmasıyla gitti (oyuncu GM'i bekliyor). */
+let gmYok = false;
+export const gmBekleniyor = (): boolean => gmYok && baglanti === 'yeniden';
 function baglantiAyarla(b: IstemciBaglantisi): void {
   if (baglanti === b) return;
   baglanti = b;
@@ -285,12 +356,14 @@ function baglantiAyarla(b: IstemciBaglantisi): void {
 }
 function yenidenBaslat(c: OdaIstemci, deneme = 0): void {
   if (istemci !== c) return;
-  if (deneme >= YENIDEN_DENEME) { baglantiAyarla('koptu'); return; }
+  const internet = secilen === 'internet';
+  if (deneme >= (internet ? INTERNET_DENEME : YENIDEN_DENEME)) { baglantiAyarla('koptu'); return; }
   baglantiAyarla('yeniden');
+  const ms = !internet ? YENIDEN_MS : deneme < INTERNET_ILK_DENEME ? INTERNET_ILK_MS : INTERNET_SONRA_MS;
   yenidenZamani = setTimeout(() => {
     yenidenZamani = null;
-    void c.yenidenBaglan().then((ok) => { if (istemci !== c) return; if (ok) baglantiAyarla('bagli'); else yenidenBaslat(c, deneme + 1); });
-  }, YENIDEN_MS);
+    void c.yenidenBaglan().then((ok) => { if (istemci !== c) return; if (ok) { gmYok = false; baglantiAyarla('bagli'); } else yenidenBaslat(c, deneme + 1); });
+  }, ms);
 }
 
 // ---- Görev ODA-4 (madde 8): savaş sonucu ----
@@ -364,11 +437,12 @@ function oturumGuncelle(c: OdaIstemci, o: IstemciOlayi): void {
     return;
   }
   if (o.tur === 'baglanti') {
-    if (o.d.tur === 'koptu' && o.d.neden !== 'degisti' && istemci === c && !yenidenZamani) yenidenBaslat(c);
+    if (o.d.tur === 'koptu' && o.d.neden === 'host') gmYok = true;
+    if (o.d.tur === 'koptu' && o.d.neden !== 'degisti' && o.d.neden !== 'hiz' && istemci === c && !yenidenZamani) yenidenBaslat(c);
     return;
   }
   if (o.tur === 'kapandi') { if (yenidenZamani) clearTimeout(yenidenZamani); yenidenZamani = null; baglantiAyarla('koptu'); return; }
-  if (o.tur === 'kabul') baglantiAyarla('bagli');
+  if (o.tur === 'kabul') { gmYok = false; baglantiAyarla('bagli'); }
   if (o.tur === 'komut_red' && oturum) {
     const C = t().odaCevrimici;
     oturum = { ...oturum, error: o.hata && o.neden === 'gecersiz' ? o.hata : C.cmdRejected[o.neden] ?? o.neden };
@@ -396,7 +470,7 @@ function oturumGuncelle(c: OdaIstemci, o: IstemciOlayi): void {
 export async function kodlaKatil(p: { kod: string; ad: string; istemciId?: string; anahtar?: string }): Promise<OdaIstemci> {
   if (istemci) await istemciAyril();
   const istemciId = p.istemciId ?? istemciIdUret(guvenliRng());
-  for (const tur of denenecek()) {
+  for (const tur of denenecek(p.kod)) {
     const c = new OdaIstemci({
       transport: baglantiSec(tur), kod: p.kod, istemciId, ad: p.ad, surum: yerelSurum(), yeniBaglanti: () => baglantiSec(tur),
       ...(p.anahtar ? { anahtar: p.anahtar } : {}),
@@ -432,6 +506,7 @@ export async function istemciAyril(): Promise<void> {
   if (yenidenZamani) clearTimeout(yenidenZamani);
   yenidenZamani = null;
   baglanti = 'bagli';
+  gmYok = false;
   acikIstemler.clear();
   if (c) await c.ayril();
 }
@@ -459,4 +534,5 @@ export const izleme: SessionWatch = {
   prompts: (fn) => { for (const p of [...acikIstemler.values()]) fn(p); return istemAbone.ekle(fn); },
   viewer: () => (istemci ? izleyiciOf(istemci) : { tur: 'izleyici' }),
   connection: () => baglanti,
+  connectionNote: () => (gmBekleniyor() ? t().odaCevrimici.gmWaiting : null),
 };

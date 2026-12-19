@@ -14,12 +14,24 @@ import type { RemotePrompt, SessionWatch } from '../ui/session';
 import { DicePrompt } from '../ui/DicePrompt';
 import { sheetClassLevel } from '../ui/classLabel';
 import { BaglantiHatasi } from '../room/transport';
-import { kodGecerli, kodTemizle } from '../room/code';
+import { internetKodMu, kodGecerli, kodGoster, kodTemizle } from '../room/code';
 import type { OdaIstemci } from '../room/client';
 import {
   aktifHost, aktifHostTuru, aktifIstemci, cevrimiciAc, cevrimiciKapat, diriltilebilir, hostAbone, hostDirilt, hostOdaGuncelle, istemciAyril, izleme, kodlaKatil,
   savasSonuclari, sonucKapat, sonucSorusuz, sonucUygula, istemciBaglantisi, katilimAdresleri, katilimOnayi, katilimOnayiAyarla,
+  gmBekleniyor, hostBaglantisi, internetSunucusu,
 } from './odaCanli';
+
+/** Görev ODA-7: internet odası davet bağlantısı (uygulama http(s)'ten açıldıysa: bu sayfa + `?oda=<kod>`). */
+const davetBaglantisi = (kod: string): string | null =>
+  /^https?:$/.test(location.protocol) ? `${location.origin}${location.pathname}?oda=${kod}` : null;
+/** Görev ODA-7: kullanım koşulları bağlantısı (build'deki `VITE_ODA_KOSULLAR`; yoksa yalnız kısa kural notu). */
+const kosullarAdresi = (): string | null => { const u = (import.meta.env.VITE_ODA_KOSULLAR as string | undefined)?.trim(); return u && /^https:\/\//.test(u) ? u : null; };
+function KuralNotu() {
+  const C = t().odaCevrimici;
+  const u = kosullarAdresi();
+  return <p className="mute oda-kural-notu">{C.rulesNote}{u && <> <a href={u} target="_blank" rel="noopener noreferrer">{C.terms}</a></>}</p>;
+}
 
 const useYenile = (): (() => void) => { const [, set] = useState(0); return () => set((n) => n + 1); };
 
@@ -70,6 +82,8 @@ export function OdaCevrimiciPanel(props: { room: Oda; onChange: (fn: (o: Oda) =>
   const kod = host?.kod ?? '';
   useEffect(() => { if (kod && tur === 'yerel-ag') void katilimAdresleri(kod).then(setAdresler); else setAdresler([]); }, [kod, tur]);
   const istekler = host?.katilimIstekleri() ?? [];
+  const bag = host ? hostBaglantisi() : 'bagli';
+  const davet = host && tur === 'internet' ? davetBaglantisi(host.kod) : null;
   return (
     <section className="panel oda-cevrimici" data-testid="oda-cevrimici">
       <h2>{C.title}</h2>
@@ -79,7 +93,11 @@ export function OdaCevrimiciPanel(props: { room: Oda; onChange: (fn: (o: Oda) =>
       {hata && <p className="oda-error" role="alert">{hata}</p>}
       {host && (
         <>
-          <p className="oda-kod">{C.code}: <strong data-testid="oda-kod">{host.kod}</strong> <small className="mute">{C.stage[host.asama] ?? host.asama}{tur ? ` · ${C.transport[tur] ?? tur}` : ''}</small></p>
+          <p className="oda-kod">{C.code}: <strong data-testid="oda-kod" data-kod={host.kod}>{kodGoster(host.kod)}</strong> <small className="mute">{C.stage[host.asama] ?? host.asama}{tur ? ` · ${C.transport[tur] ?? tur}` : ''}</small></p>
+          {bag !== 'bagli' && <p className="oda-error" role="status" data-testid="oda-host-bag">{bag === 'yeniden' ? C.hostReconnecting : bag === 'devredildi' ? C.hostTakenOver : C.hostLost}</p>}
+          {tur === 'internet' && <p className="mute">{C.internetNote}</p>}
+          {davet && <p className="mute oda-adres" data-testid="oda-davet">{C.inviteLink} <code>{davet}</code></p>}
+          {tur === 'internet' && <KuralNotu />}
           {adresler.length > 0 && <p className="mute oda-adres" data-testid="oda-adres">{C.joinUrl} {adresler.map((a) => <code key={a}>{a}</code>)}</p>}
           {tur === 'sekme' && /^https?:$/.test(location.protocol) && <p className="mute">{C.notServer}</p>}
           <label className="oda-onay"><input type="checkbox" checked={katilimOnayi()} onChange={(e: { target: { checked: boolean } }) => { katilimOnayiAyarla(e.target.checked); yenile(); }} /> {C.approvalToggle}</label>
@@ -104,7 +122,7 @@ export function OdaCevrimiciPanel(props: { room: Oda; onChange: (fn: (o: Oda) =>
               const okunmamis = host?.okunmamis(u.istemciId) ?? 0;
               return (
                 <li key={u.istemciId} className="oda-card oda-uye">
-                  <div className="oda-card-text"><strong>{u.ad}</strong> <small className="mute">{u.bagli ? C.online : C.offline}{u.rol === 'izleyici' ? ` · ${C.watcher}` : ''} · {C.copies(u.kopyalar.size)}</small></div>
+                  <div className="oda-card-text"><strong>{u.ad}</strong> <small className="mute">{u.bagli ? C.online : C.offline}{u.rol === 'izleyici' ? ` · ${C.watcher}` : ''} · {C.copies(u.kopyalar.size)}{host?.susturulan.has(u.istemciId) ? ` · ${C.mute}` : ''}</small></div>
                   {[...u.kopyalar.values()].map((k) => (
                     <span key={k.id} className="chip on">{k.sheet.name} <small>({sheetClassLevel(k.sheet)} · {C.copyBadge})</small>
                       {props.onEditCopy && <button type="button" className="ghost oda-kopya-duzenle" data-testid="oda-kopya-duzenle" disabled={host?.asama === 'savas' || host?.asama === 'kurulum'} onClick={() => props.onEditCopy?.(k)}>✎ {C.editCopy}</button>}
@@ -157,7 +175,8 @@ export function OdaKodlaKatil(props: { characters: SavedCharacter[]; onWatch: (w
     // Görev ODA-6a: `eski` (taban eskidi) kendiliğinden düzelir; geçersiz canlı değişiklikte ilk sorun da yazılır.
     if (o.tur === 'karakter_red' && o.neden !== 'eski') setHata(`${C.charRejected[o.neden] ?? o.neden}${o.neden === 'gecersiz' && o.ayrinti && o.ayrinti !== 'kimlik' ? ` ${o.ayrinti}` : ''}`);
     if (o.tur === 'kapandi') setHata(C.closed);
-    if (o.tur === 'baglanti' && o.d.tur === 'koptu') setHata(C.reconnecting);
+    // Görev ODA-7: kopma satırı (yeniden bağlanılıyor / Game Master bekleniyor) bağlantı durumundan çizilir; hata değil.
+    if (o.tur === 'baglanti' && o.d.tur === 'koptu' && o.d.neden === 'hiz') setHata(C.rateLimited);
     if (o.tur === 'kabul') { setHata(null); setBilgi(null); }
     if (o.tur === 'onay_bekle') setBilgi(C.approvalWait);
     // Savaş başlayınca (yeni anlık) izlemeye geç.
@@ -167,6 +186,7 @@ export function OdaKodlaKatil(props: { characters: SavedCharacter[]; onWatch: (w
   const katil = async () => {
     const k = kodTemizle(kod);
     if (!kodGecerli(k)) { setHata(C.badCode); return; }
+    if (internetKodMu(k) && !internetSunucusu()) { setHata(C.noInternet); return; }
     setBekliyor(true); setHata(null);
     try {
       const kim = kimlikOku();
@@ -197,11 +217,12 @@ export function OdaKodlaKatil(props: { characters: SavedCharacter[]; onWatch: (w
         <h2>{C.joinTitle}</h2>
         <p className="mute">{C.joinHelp}</p>
         <div className="oda-name">
-          <label>{C.code} <input value={kod} inputMode="numeric" maxLength={7} aria-label={C.code} data-testid="oda-kod-gir" onChange={(e: { target: { value: string } }) => setKod(e.target.value)} /></label>
+          <label>{C.code} <input value={kod} maxLength={10} autoCapitalize="characters" autoComplete="off" spellCheck={false} aria-label={C.code} data-testid="oda-kod-gir" onChange={(e: { target: { value: string } }) => setKod(e.target.value)} /></label>
           <label>{C.yourName} <input value={ad} maxLength={40} placeholder={C.namePlaceholder} aria-label={C.yourName} onChange={(e: { target: { value: string } }) => setAd(e.target.value)} /></label>
           <button type="button" className="cta" data-testid="oda-katil" disabled={bekliyor} onClick={() => { void katil(); }}>{bekliyor ? C.joining : C.join}</button>
         </div>
         {hata && <p className="oda-error" role="alert">{hata}</p>}
+        <KuralNotu />
       </section>
     );
   }
@@ -217,10 +238,10 @@ export function OdaKodlaKatil(props: { characters: SavedCharacter[]; onWatch: (w
     <section className="panel oda-lobi" data-testid="oda-lobi">
       {zarIstemi && <DicePrompt key={zarIstemi.id} request={zarIstemi.request} whoName={null} note={C.remoteFrom}
         onEnter={(v) => cevapla(v)} onAuto={() => cevapla(null)} onCancel={() => cevapla(null)} />}
-      <h2>{oda?.ad ?? C.connecting} <small className="mute">{C.connected(c.kod)}{oda ? ` · ${C.stage[oda.asama] ?? oda.asama}` : ''}</small></h2>
+      <h2>{oda?.ad ?? C.connecting} <small className="mute">{C.connected(kodGoster(c.kod))}{oda ? ` · ${C.stage[oda.asama] ?? oda.asama}` : ''}</small></h2>
       {oda && <p className="mute">{O.lineGm(oda.gmAdi)}</p>}
       {hata && <p className="oda-error" role="alert">{hata}{hata.startsWith(C.rejected.surum ?? '\u0000') && <> <button type="button" className="ghost" onClick={() => location.reload()}>{C.reload}</button></>}</p>}
-      {!hata && baglanti !== 'bagli' && <p className="oda-error" role="status">{baglanti === 'yeniden' ? C.reconnecting : C.reconnectFailed}</p>}
+      {!hata && baglanti !== 'bagli' && <p className="oda-error" role="status" data-testid="oda-baglanti">{baglanti === 'yeniden' ? (gmBekleniyor() ? C.gmWaiting : C.reconnecting) : C.reconnectFailed}</p>}
       {bilgi && <p className="mute" role="status" data-testid="oda-sonuc-bilgi">{bilgi}</p>}
       {sorulacak.map(({ r, ch }) => (
         <div key={r.kimlik} className="oda-card oda-sonuc" data-testid="oda-sonuc-sor">

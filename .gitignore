@@ -46,3 +46,10 @@ harita/belgeler/ALT-SINIF-KONTROL/
 harita/belgeler/ALT-SINIF-ESYA-RAPOR.md
 icerik-fighter-alt-sinif.jpg
 scripts/alt-sinif-kontrol.py
+
+# Görev ODA-7: internet oda aktarıcısının yerel durumu ve sırlar (depo herkese açık; sırlar yalnız `wrangler secret`).
+oda-sunucu-cf/.wrangler/
+.dev.vars
+.dev.vars.*
+.env.local
+.env.*.local

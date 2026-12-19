@@ -23,8 +23,8 @@ describe('dil dosyası', () => {
     expect(shape(STRINGS.en)).toEqual(shape(STRINGS.tr));
     const empty = (o: unknown, p: string): string[] => typeof o === 'string' ? (o === '' ? [p] : [])
       : typeof o === 'object' && o !== null ? Object.entries(o).flatMap(([k, v]) => empty(v, `${p}.${k}`)) : [];
-    // Bilerek boş: koşulsuz mod eki ve "ayakta" durum etiketi.
-    const allowed = ['.log.mode.normal', '.battle.summary.status.ayakta'];
+    // Bilerek boş: koşulsuz mod eki, "ayakta" durum etiketi ve ODA-6a'nın sessiz `eski` reddi (taban eskidi; kendiliğinden düzelir).
+    const allowed = ['.log.mode.normal', '.battle.summary.status.ayakta', '.odaCevrimici.charRejected.eski', '.odaCevrimici.liveRejected.eski'];
     expect(empty(STRINGS.tr, '').filter((p) => !allowed.includes(p))).toEqual([]);
     expect(empty(STRINGS.en, '').filter((p) => !allowed.includes(p))).toEqual([]);
   });

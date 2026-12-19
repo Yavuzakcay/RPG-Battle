@@ -78,6 +78,8 @@ export type HostOlayi =
   | { tur: 'katilim' }
   /** Görev ODA-6a: kopya değişti (GM, oyuncu ya da savaş sonucu); oda kaydına yazılır. */
   | { tur: 'karakter_degisti'; istemciId: string; kopya: SavedCharacter; rev: number; kimden: string }
+  /** Görev ODA-7: host'un kendi bağlantısı koptu (`degisti`: aynı kodu başka bir cihaz/sekme GM anahtarıyla aldı). */
+  | { tur: 'koptu'; neden: string }
   /** Görev ODA-6b: özel mesaj geldi ya da ulaştı. */
   | { tur: 'mesaj'; istemciId: string };
 
@@ -134,7 +136,7 @@ export class OdaHost {
   private readonly istemler = new Map<string, AcikIstem & { coz: (x: unknown) => void; zaman?: ReturnType<typeof setTimeout>; istek: DiceRequest | ReactionRequest }>();
   private istemSayaci = 0;
   private readonly yetkisiz = new Map<string, number>();
-  private readonly s: HostSecenek;
+  private s: HostSecenek;
   private log: BattleEvent[] = [];
   private durumu: BattleState | null = null;
   private donem: number;
@@ -157,6 +159,8 @@ export class OdaHost {
   private readonly okunmadi = new Map<string, number>();
   private readonly yanitZamani = new Map<string, number[]>();
   private ozelSayaci = 0;
+  /** Görev ODA-7 (Play kullanıcı içeriği): GM'in susturduğu üyeler (özel yanıtları alınmaz). */
+  readonly susturulan = new Set<string>();
 
   constructor(s: HostSecenek) {
     this.s = s;
@@ -430,6 +434,25 @@ export class OdaHost {
     await this.s.transport.ayril();
   }
 
+  /**
+   * Görev ODA-7: host'un bağlantısı koptu (ağ değişti): aynı kod, üyeler, savaş ve mesajlarla yeni bağlantı üstünden kodu
+   * yeniden sahiplenir (internette GM anahtarıyla). Üyeler kopuk sayılır; anahtarlarıyla dönüp eksik olayları alırlar.
+   */
+  async yenidenBaglan(transport: RoomTransport): Promise<void> {
+    if (this.kapali) return;
+    this.cozucu.splice(0).forEach((f) => f());
+    this.s = { ...this.s, transport };
+    for (const u of this.uyeler.values()) u.bagli = false;
+    await this.baslat();
+    this.durumYay();
+  }
+
+  /** Görev ODA-7: üyeyi sustur (yanıtları alınmaz, okunmamışa sayılmaz) ya da susturmayı kaldır. */
+  sustur(istemciId: string, acik: boolean): void {
+    if (acik) { this.susturulan.add(istemciId); this.okunmadi.delete(istemciId); } else this.susturulan.delete(istemciId);
+    this.s.olay?.({ tur: 'mesaj', istemciId });
+  }
+
   /** Görev ODA-5: onay bekleyen katılımlar. */
   katilimIstekleri(): Array<{ istemciId: string; ad: string }> {
     return [...this.bekleyenKatilim.entries()].map(([istemciId, x]) => ({ istemciId, ad: x.ad }));
@@ -514,6 +537,7 @@ export class OdaHost {
   }
 
   private ozelYanitAl(u: HostUye, id: string, metin: string): void {
+    if (this.susturulan.has(u.istemciId)) return;
     const simdi = (this.s.simdi ?? Date.now)();
     const z = (this.yanitZamani.get(u.istemciId) ?? []).filter((x) => simdi - x < 60_000);
     if (z.length >= OZEL_YANIT_DAKIKA || this.mesajlar(u.istemciId).some((x) => x.id === id)) { this.bozuk++; return; }
@@ -543,6 +567,7 @@ export class OdaHost {
   }
 
   private baglanti(d: BaglantiDurumu): void {
+    if (d.tur === 'koptu' && !this.kapali) { this.s.olay?.({ tur: 'koptu', neden: d.neden }); return; }
     if (d.tur !== 'uye_gitti') return;
     const u = this.uyeler.get(d.istemciId);
     if (!u || !u.bagli) return;

@@ -9,7 +9,7 @@ export type Rol = 'host' | 'oyuncu' | 'izleyici';
 export interface Uye { istemciId: string; rol: Rol }
 
 export interface Zarf {
-  /** 6 haneli oda kodu. */
+  /** Oda kodu (yerel 6 hane, internet 8 karakter). */
   oda: string;
   /** Gönderen istemciId (bağdaştırıcı doldurur; istemcinin mesaj içinde yazdığına güvenilmez). */
   kimden: string;
@@ -28,7 +28,8 @@ export type BaglantiDurumu =
   | { tur: 'uye_geldi'; uye: Uye } | { tur: 'uye_gitti'; istemciId: string }
   | { tur: 'kod_dolu' } | { tur: 'oda_yok' } | { tur: 'hiz' };
 
-export type TransportTuru = 'bellek' | 'sekme' | 'yerel-ag' | 'supabase';
+/** Görev ODA-7: `internet` = barındırılan aktarıcı (`oda-sunucu-cf/`, Cloudflare Durable Object; `wss://`). */
+export type TransportTuru = 'bellek' | 'sekme' | 'yerel-ag' | 'internet' | 'supabase';
 
 export interface RoomTransport {
   readonly tur: TransportTuru;
