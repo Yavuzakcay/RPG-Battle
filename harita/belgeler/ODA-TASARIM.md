@@ -652,6 +652,21 @@ GM'in açıp kapattığı alanlar; **yalnız görünüm**, oyuncunun görüş mo
 - **Arayüz:** savaş ekranında kalem modu (≡ menüsü), SVG katmanı `src/ui/masa/CizimKatmani.tsx` (tembel, sisle aynı katman ailesi).
 - **Boyut:** orta.
 
+**Uygulandı (ODA-8e, 2026-12-19):** saf `src/room/masa/cizim.ts` (`nicemle` 1 birim + en çok 200 nokta, doğrulayıcılar,
+`kovaGec`, `cizgiEkle` en çok 300, `cizgiSil` yetkisiyle, silgi `enYakinCizgi`, `siraAnahtari`); host (`isaretKoy`, `cizimEkle`,
+`cizimSil`, `cizimOyuncularAyarla`, `cizimler`) çizgi kimliğini ve sahibini kendisi verir, çizgiyi çizildiği haritanın anahtarıyla
+tutar (sisle aynı `haritaAnahtari`), oyuncuya yalnız oynanan haritanınkiler gider. İstemci mesajları `isaret`, `cizim_ekle`,
+`cizim_sil`; host mesajları `isaret_goster`, `cizim_durum`, `cizim_eklendi`, `cizim_silindi`: **`ODA_PROTOKOL` 4 → 5** (8d ayrı
+PR'da yayınlandığı için "aynı dalda ise 4" koşulu tutmadı; sonraki dilimlerin protokol numaraları birer kayar: 8f 6, 8g 7, 8j 8).
+`tur` çizgileri sıra (tur + sıradaki) değişince, hepsi savaş bitince ve yeni savaşta silinir; bitmiş savaşa çizgi eklenmez.
+"Oyuncular çizebilir" (host'ta, varsayılan açık; plandaki `masaAyar.cizim` yerine, oda kaydına girmez) kapalıyken oyuncunun
+işareti ve çizgisi alınmaz, kendi çizgisini silebilir; izleyici çizmez; susturulan üyenin çizgileri silinir, susturma sürdükçe
+işaret/çizgisi alınmaz (kaldırınca eskiler geri gelmez). Canlı kayda girmez (diriltilen odada çizgi yok). Arayüz
+`src/screens/masa/CizimKatmani.tsx` (plandaki `src/ui/masa/` yerine öbür masa araçlarıyla; tembel ≈8,9 kB): jetonların üstünde
+çizgiler ve 3 sn işaret, ≡ ▸ Çizim paneli (kalem, işaret, silgi; 8 renk, 3 kalınlık, "Sıra değişince"/"Savaş bitince", benimkileri/
+hepsini sil). İşaret "Alt+tık / uzun basma" yerine panelin İşaret aracıyla (savaşın dokunuşlarıyla çakışmasın). Determinizm testi
+8e trafiği (iki taraftan işaret, çizgi, silme) ile; uçtan uca `node scripts/oda8e-e2e.mjs [--ekran]`.
+
 ### 11.7 Hazır karşılaşma: tek tıkla yerleştir (Faz C)
 
 **Uygulandı (ODA-8b, 2026-12-19):** saf `src/app/hazirKarsilasma.ts` (`hazirBolge`, `hazirUygun`, `hazirKarsilasma`),
