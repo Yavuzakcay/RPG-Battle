@@ -1963,3 +1963,18 @@ input[type="range"]:disabled { accent-color: var(--off); }
 .masa-zar-zarlar > i, .masa-zar-zarlar > s { font-style: normal; min-width: 1.6em; padding: 0 4px; text-align: center; border-radius: 4px; border: 1px solid var(--line, #666); }
 .masa-zar-zarlar > s { opacity: 0.5; }
 .masa-zar-toplam { font-size: 1.1rem; }
+/* Görev ODA-8d: savaş sisi (oyuncuda opak; Game Master'da yarı saydam, düzenlemek için). */
+.masa-sis { pointer-events: none; }
+.masa-sis > rect { fill: #0b0d12; }
+.masa-sis.gm > rect { fill: rgb(12 16 26 / 0.55); }
+.masa-sis-secim { pointer-events: none; }
+.masa-sis-secim polygon { fill: rgb(255 255 255 / 0.18); stroke: #fff; stroke-width: 1.5; stroke-dasharray: 4 3; }
+.masa-sis-secim.kapa polygon { fill: rgb(0 0 0 / 0.35); }
+.masa-sis-panel { position: fixed; top: 60px; left: 8px; z-index: 62; width: min(300px, calc(100vw - 16px)); display: grid; gap: 8px; padding: 10px 12px;
+  border-radius: 12px; background: var(--panel); color: var(--ink); box-shadow: 0 4px 18px rgb(0 0 0 / 0.45); }
+.masa-sis-baslik { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.masa-sis-kapat { min-width: 36px; min-height: 36px; }
+.masa-sis-satir { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.masa-sis-satir > button { min-height: 36px; }
+.masa-sis-satir > button[aria-pressed="true"] { outline: 2px solid var(--accent, #e0b04a); }
+.masa-sis-not { margin: 0; font-size: 0.8rem; opacity: 0.8; }
