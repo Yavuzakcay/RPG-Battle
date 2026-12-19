@@ -2,6 +2,23 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ALT-AD-DENETIM: Çapkın Kavalye adı geri geldi, alt sınıf ad kayıtları eşitlendi (2026-12-19; kural sürümü, SAVE_VERSION ve karakter kayıt sürümü aynı)
+
+- **Bulgu:** "Hat Bekçisi" yazım hatası değil, 2026-11-21 telif temizliğinde (`77fe3e693`) 26 alt sınıf adıyla birlikte bilerek
+  değişmişti; 2026-12-05 avukat onayı (ICERIK-DEPOYA) yeni adlarla olan paketi kapsıyor.
+- **Karar (kullanıcı, 2026-12-19):** yalnız `capkin-kavalye` "Çapkın Kavalye"ye döner; öbür adlar aynı kalır,
+  `harita/belgeler/ALT-AD-DENETIM.md` tablosunda (24 ad: 22 paket + `life-domain`, `oath-of-devotion`) kullanıcı kararına bekler.
+  Avukat onayı "Hat Bekçisi" adıyla verilmişti; bu ad değişikliği onaydan sonra.
+- **İngilizce ad:** "Line Keeper" yerine "Dashing Gallant" (temizlik öncesi İngilizce ad kayıtta yok; "Cavalier" yayıncı alt sınıf adı
+  olduğu için seçilmedi). Kullanıcı değiştirebilir.
+- **Eşitlenen kayıtlar:** `icerik-liste.txt` (capkin-kavalye; samuray "Ronin" → "Yeniçeri", KANCA-122'den kalmıştı),
+  `data/dungeondex-gorsel-esleme.json` `ad`, hücre etiketleri (`data/jeton-hucre-sirasi.json`, `scripts/toplu-kesim.py`; SRD
+  hücrelerinde Çılgın Savaşçı/Bilgi/Açık El/Bağlılık/Ejderha Büyücülüğü oyundaki adın kısa hâline; "İblis Hamisi" `ALT_AD` kararı
+  olduğu için kaldı), `PAKET-HATA-TARAMA.md`. Geçmiş DECISIONS girdileri yeniden yazılmadı.
+- **Değişmeyen:** kimlikler, özellik adları, mekanik, kayıtlar; eski karakterler kimlikle açılır.
+- **Doğrulama:** typecheck ve build geçti (ana parça 460,34 kB / 500 kB); `as2`, `gorselEsleme`, `wizardJeton`, `clericJeton` dahil
+  12 test dosyası 136 test geçti; `check:icerik` 12 paket, 0 hata.
+
 ## GOVDE-158: çok altıgen gövdede alan çıkışı, yüzücü sığması, iki yapay zekâ düzeltmesi (2026-12-19; kural sürümü 158, SAVE_VERSION 43 aynı)
 
 - **Neden (teşhis):**
