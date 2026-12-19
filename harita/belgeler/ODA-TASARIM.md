@@ -529,6 +529,13 @@ Divinity…), durumlar, Exhaustion, konsantrasyon, sarf malzemesi ve eşya özet
 
 ### 11.2 Ortak zar günlüğü (Faz A)
 
+**Uygulandı (ODA-8c, 2026-12-19):** saf `src/room/masa/zar.ts` (`zarIfadesiCoz`, `zarAt`, `zarKaydiOlustur`, `zarGorur`, `zarHizi`,
+`zarKaydiMi`), host `OdaHost.zarAt`/`zarGunlugu`/`zarKayitlari` (`zarRng`, diriltmede `oncekiZarlar`), istemci `OdaIstemci.zarAt`/`zarGunlugu`,
+arayüz `src/screens/masa/ZarGunlugu.tsx` (tembel ≈9 kB; lobide "🎲 Zar günlüğü" katı, savaş ekranında ✉'nin yanında 🎲, kapalıyken gelen
+zar sayısı). Protokol 2 → 3. Plandan farklar: kayıtta isteğe bağlı `atilan` (sayılmayan zarların sırası, yalnız gösterim); avantaj/dezavantaj
+yalnız tek zarda (`1d20+3 adv` = `2d20kh1+3`), `avantaj`/`dezavantaj` yazımı da; ek ±1000; hatalı ifade istemcide de denetlenir (gönderilmez).
+Determinizm testine gerçek host + oyuncu trafiği (her komutta savaş yayını, açık ve gizli zar), uçtan uca `node scripts/oda8c-e2e.mjs [--ekran]`.
+
 Oda düzeyinde serbest zar: "1d20+5", "4d6 en yükseği 3", avantaj/dezavantaj; herkese açık ya da **yalnız GM**.
 
 - **Kim atar:** **host atar** (`crypto.getRandomValues` ile; çekirdeğe `rng` enjekte). Oyuncu cihazı atıp sonucu yollasa
