@@ -2,20 +2,31 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
-## BASLIK-FONT-HEX: başlık yazı tipi Mahşer Hex Drakon (2026-12-19; kural ve kayıt sürümü aynı, yalnız görünüm)
+## BASLIK-FONT-DRACONIC: başlık yazı tipi ailesi Draconic (2026-12-19; kural ve kayıt sürümü aynı, yalnız görünüm)
 
-- **Değişim:** başlık fontu Mahşer Drakon (v1.005) iptal, yerine Mahşer Hex Drakon (dal `font-hex`, ham TTF 15,1 kB). Depoda yalnız
-  `public/font/MahserHexDrakon-Regular.woff2` (6,8 kB, Version 1.000, 126 glif, bütün tablolar); eski woff2 ve ham TTF'ler silindi
-  (yalnız git geçmişinde). Üretim aynı betik: `python -X utf8 scripts/font-donustur.py [--kaynak <ttf>]` (varsayılan ad
-  `MahserHexDrakon-Regular`); Copyright (0) ve Designer (9): "Mahşer Hex Drakon — Dice & Hex için ChatGPT (OpenAI) ile üretilmiş özgün
-  yazı tipi". Aile adı "Mahser Hex Drakon"; `@font-face` ve `--font-baslik` buna çevrildi, başlık sınıfları ve yükleme aynı
-  (BASLIK-FONT girdisi), ana parça 457,88 kB / 500 kB.
+- **Değişim:** font ailesinin son adı "Draconic" (kullanıcı kararı). Mahşer Drakon (v1.005) ve taslak "Mahşer Hex Drakon" iptal; ikisi de
+  depodan silindi (yalnız git geçmişinde). Ham TTF'ler dal `font-agirlik`'ten alındı, woff2'ye çevrilip silindi. Depoda yalnız
+  `public/font/Draconic-Regular.woff2` (6,8 kB), `Draconic-SemiBold.woff2` (13,1 kB), `Draconic-Bold.woff2` (13,2 kB),
+  `DraconicText-Regular.woff2` (12,4 kB); hepsi 126 glif, Türkçe harfler tam. Üretim `python -X utf8 scripts/font-donustur.py
+  [--kaynak <ttf> ...]` (dört adı `assets-ham/font/` ya da `public/font/`'ta arar); Copyright (0) ve Designer (9): "Draconic — Dice & Hex
+  için ChatGPT (OpenAI) ile üretilmiş özgün yazı tipi".
+- **`@font-face`:** aile `Draconic` 400/600/700, aile `Draconic Text` 400; hepsi `font-display: swap`, kullanılan öğelerde
+  `font-synthesis: none` (sahte kalın/eğik yok). Yükleme kuralı BASLIK-FONT'taki gibi: dosya yalnız onu kullanan öğe çizilince iner,
+  ana parça 457,88 kB / 500 kB.
+- **Ağırlıklar tek değişkende (`--baslik-agirlik`):** 400 standart başlıklar (panel/ekran h2, Serüven başlığı, Dungeondex şerit ve plaka);
+  600 ana menü kart başlıkları, sihirbaz kartları, Dungeondex kartları; 700 logo altı "DICE & HEX" ve sayfa h1.
+- **Draconic Text:** yalnız ana menü kart açıklamaları (`.home-card-text > span`) ve Serüven/yolculuk/sefer anlatımları
+  (`.seruven-anlatim`: `SeruvenScreen`, `JourneyScreen`, `SeferMap`). `unicode-range` rakamları (U+0030–0039) dışarıda bırakır: Text'in
+  sıfırı eğik çizgili, rakamlar sistem fontunda. Sayılar, tablolar, günlük, zar/hasar ifadeleri ve düğmeler sistem fontunda kaldı.
+- **Logo altı başlık:** "DICE & HEX" masaüstünde de logonun tam altında ortalı (eskiden masaüstünde sola dayalıydı); harf aralığı kadar
+  `text-indent` ile optik ortalama, dar masaüstü başlığında taşmasın diye kap sorgusu (`min(40px, 14cqi)`). "&" turuncu (`--acc`).
+  Logo merkezi ile yazı merkezi farkı 390, 700×500, 900×640, 1024 ve 1280 genişlikte ≤ 0,6 px.
 - **"I" ve "İ":** ortadaki/üstteki elmas süs bilinçli tasarım, değişmeyecek (kullanıcı kararı).
-- **Doğrulama (Chromium):** `/onizleme-font.html` TR/EN: font yüklendi, ç ğ ı i ö ş ü Ç Ğ İ Ö Ş Ü â î û fontun kendi gliflerinden,
-  `lang="tr"` büyük harf "İSTANBUL IŞIĞI", EN "ISTANBUL LIGHT"; ana ekranda başlıklar yeni fontta, açıklamalar Atkinson Hyperlegible.
-  Dungeondex isim plakası: 12 kategorinin her birinde en uzun 4 ad, TR/EN, 1280×800 ve 390×844 (192 plaka): taşan ya da plakadan
-  çıkan yok. Yeni font eskisinden ≈%0,6 dar; 390 px'te "Amulet of Proof against Detection and Location" 11 px'te de sığmaz ve
-  tasarım gereği üç noktayla kesilir (tam ad `title`'da; eski fontta da böyleydi).
+- **Doğrulama (Chromium):** `/onizleme-font.html` dört yüz yüklendi, ç ğ ı i ö ş ü Ç Ğ İ Ö Ş Ü â î û fontun kendi gliflerinden,
+  `lang="tr"` büyük harf "İSTANBUL IŞIĞI", EN "ISTANBUL LIGHT"; ana menüde başlık Draconic 700, kart başlıkları Draconic 600, açıklamalar
+  Draconic Text 400, düğmeler ve sürüm satırı Atkinson Hyperlegible. Dungeondex isim plakası: 12 kategorinin her birinde en uzun 4 ad,
+  TR/EN, 1280×800 ve 390×844 (192 plaka): taşan ya da plakadan çıkan yok; 390 px'te "Amulet of Proof against Detection and Location"
+  11 px'te de sığmaz ve tasarım gereği üç noktayla kesilir (tam ad `title`'da; önceki fontlarda da böyleydi).
 - **Plaka düzeltmesi (`src/dungeondex/book/Book.tsx` `PlateText`):** ölçüm DOM'u doğrudan değiştiriyordu; yeniden ölçümün sonucu
   (ResizeObserver, font yüklenince `loadingdone`) önceki durumla aynıysa React DOM'u geri yazmıyor, iki satır ve kesik işareti
   kayboluyordu. Sonuç artık DOM'a da yazılır (`done`).
@@ -44,7 +55,7 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   kalıyor; `scripts/oda-ag-e2e.ts` O4 adımı bu yüzden duruyor. ODA işlerinden bağımsız, yalnız arayüz; ayrı küçük görev olarak yapılacak.
 ## BASLIK-FONT: Mahşer Drakon başlık yazı tipi (2026-12-18; kural ve kayıt sürümü aynı, yalnız görünüm)
 
-> 2026-12-19: font Mahşer Hex Drakon ile değişti (BASLIK-FONT-HEX); başlık kapsamı ve yükleme kuralı geçerli.
+> 2026-12-19: font ailesi Draconic ile değişti (BASLIK-FONT-DRACONIC; ara taslak Mahşer Hex Drakon iptal); başlık kapsamı ve yükleme kuralı geçerli.
 
 - **Dosya:** `public/font/MahserDrakon-Regular.woff2` (7,3 kB), final sürüm 1.005 (`MahserDrakon-Regular-v1.005.ttf`, 16,2 kB;
   2026-12-19'da 1.000'in yerine; ham TTF'ler depoda yok, yalnız git geçmişinde). Üretim
