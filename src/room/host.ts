@@ -23,6 +23,7 @@ import { kanonikJson, ozet } from './hash';
 import { karakterFarki, ucYonluBirlestir, yamaAlanlari, yamaUygula, type Yama } from './karakter';
 import { istemciMesajiMi, mesajMi, OZEL_MESAJ_AZAMI, type Asama, type HostMesaji, type IstemciMesaji, type OdaOzeti, type SurumBilgisi, type UyeKarari, type UyeOzeti } from './protocol';
 import { surumUyusmazligi } from './surum';
+import { gunlugeEkle, ZAR_CANLI_AZAMI, zarGorur, zarHizi, zarKaydiOlustur, type ZarGorunurluk, type ZarKaydi, type ZarRedNedeni } from './masa/zar';
 import type { BaglantiDurumu, Rol, RoomTransport, Zarf } from './transport';
 
 /** Oda ayarlarının yayına giden kısmı (aşama ve üyeler host'tan). */
@@ -81,7 +82,9 @@ export type HostOlayi =
   /** Görev ODA-7: host'un kendi bağlantısı koptu (`degisti`: aynı kodu başka bir cihaz/sekme GM anahtarıyla aldı). */
   | { tur: 'koptu'; neden: string }
   /** Görev ODA-6b: özel mesaj geldi ya da ulaştı. */
-  | { tur: 'mesaj'; istemciId: string };
+  | { tur: 'mesaj'; istemciId: string }
+  /** Görev ODA-8c: masa zarı atıldı (Game Master'ın canlı kaydına da yazılır). */
+  | { tur: 'zar'; kayit: ZarKaydi };
 
 export interface HostSecenek {
   transport: RoomTransport;
@@ -116,6 +119,10 @@ export interface HostSecenek {
   karakterSorunlari?: (kopya: SavedCharacter) => string[];
   /** Görev ODA-6b: saat (ms; mesaj zamanı ve yanıt sınırı). Varsayılan `Date.now`. */
   simdi?: () => number;
+  /** Görev ODA-8c: masa zarının rastgeleliği (uygulamada `guvenliRng`); verilmezse `rng`. */
+  zarRng?: Rng;
+  /** Görev ODA-8c: diriltilen odanın masa zarları (canlı kayıttan; eskiden yeniye). */
+  oncekiZarlar?: readonly ZarKaydi[];
 }
 
 const asamaOf = (s: BattleState | null): Asama =>
@@ -161,6 +168,10 @@ export class OdaHost {
   private ozelSayaci = 0;
   /** Görev ODA-7 (Play kullanıcı içeriği): GM'in susturduğu üyeler (özel yanıtları alınmaz). */
   readonly susturulan = new Set<string>();
+  /** Görev ODA-8c: masa zarı günlüğü (son 100; Game Master hepsini görür), üye başına atış zamanları. */
+  private zarlar: ZarKaydi[] = [];
+  private readonly zarZamani = new Map<string, number[]>();
+  private zarSayaci = 0;
 
   constructor(s: HostSecenek) {
     this.s = s;
@@ -168,6 +179,7 @@ export class OdaHost {
     this.oda = s.oda;
     this.donem = s.donemTabani ?? 0;
     this.katilimOnayi = s.katilimOnayi ?? false;
+    this.zarlar = [...(s.oncekiZarlar ?? [])];
     for (const u of s.oncekiUyeler ?? []) {
       this.uyeler.set(u.istemciId, { istemciId: u.istemciId, ad: u.ad, anahtar: u.anahtar, rol: u.rol, bagli: false, kopyalar: new Map(u.kopyalar.map((k) => [k.id, k])) });
       for (const k of u.kopyalar) this.surumBaslat(k, u.revler?.[k.id] ?? 0);
@@ -228,6 +240,8 @@ export class OdaHost {
     }
   }
 
+  /** Görev ODA-8c: host'un kendi istemci kimliği (Game Master'ın masa zarı bununla atılır). */
+  get kimlik(): string { return this.s.hostId; }
   get asama(): Asama { return asamaOf(this.durumu); }
   get seq(): number { return this.log.length; }
   get durum(): BattleState | null { return this.durumu; }
@@ -416,6 +430,41 @@ export class OdaHost {
     if (u.bagli) this.ozelYolla(istemciId, k);
     this.s.olay?.({ tur: 'mesaj', istemciId });
     return k;
+  }
+
+  // ---- Görev ODA-8c: ortak zar günlüğü ----
+
+  /** Masa zarları (eskiden yeniye; Game Master hepsini görür). */
+  zarGunlugu(): readonly ZarKaydi[] { return this.zarlar; }
+  /** Diriltme için son {@link ZAR_CANLI_AZAMI} kayıt. */
+  zarKayitlari(): ZarKaydi[] { return this.zarlar.slice(-ZAR_CANLI_AZAMI); }
+
+  /** Game Master'ın kendi masa zarı (`gm`: yalnız kendisi görür). Hata nedeni ya da kayıt. */
+  zarAt(ifade: string, gorunurluk: ZarGorunurluk, etiket?: string): ZarKaydi | { hata: ZarRedNedeni } {
+    return this.zarKaydet({ istemciId: this.s.hostId, ad: this.oda.gmAdi }, `gm${++this.zarSayaci}`, ifade, gorunurluk, etiket);
+  }
+
+  private zarKaydet(kimden: { istemciId: string; ad: string }, istekId: string, ifade: string, gorunurluk: ZarGorunurluk, etiket?: string): ZarKaydi | { hata: ZarRedNedeni } {
+    const simdi = (this.s.simdi ?? Date.now)();
+    const id = `${kimden.istemciId}/${istekId}/${this.donem}`;
+    const eski = this.zarlar.find((x) => x.id === id);
+    if (eski) return eski; // çift gönderim: bir kez atılır
+    const kova = zarHizi(this.zarZamani.get(kimden.istemciId) ?? [], simdi);
+    if (!kova) return { hata: 'hiz' };
+    const k = zarKaydiOlustur({ id, zaman: new Date(simdi).toISOString(), kimden, ifade, gorunurluk, ...(etiket !== undefined ? { etiket } : {}) }, this.s.zarRng ?? this.s.rng);
+    if ('hata' in k) return k;
+    this.zarZamani.set(kimden.istemciId, kova);
+    this.zarlar = gunlugeEkle(this.zarlar, k);
+    if (k.gorunurluk === 'herkes') this.gonder({ t: 'zar_kaydi', kayit: k });
+    else if (k.kimden.istemciId !== this.s.hostId) this.gonder({ t: 'zar_kaydi', kayit: k }, k.kimden.istemciId);
+    this.s.olay?.({ tur: 'zar', kayit: k });
+    return k;
+  }
+
+  /** Üyenin görebildiği zarlar (katılımda `zar_gecmisi`). */
+  private zarGecmisiYolla(istemciId: string): void {
+    const kayitlar = this.zarlar.filter((k) => zarGorur(k, istemciId, false));
+    if (kayitlar.length) this.gonder({ t: 'zar_gecmisi', kayitlar }, istemciId);
   }
 
   /** Herkese (her üyeye ayrı kayıt; okundu bilgisi kişi başına). */
@@ -608,6 +657,11 @@ export class OdaHost {
       case 'komut': this.komutAl(u, m.istekId, m.cmd); return;
       case 'karakter_degistir': this.karakterDegistirAl(u, m.karakterId, m.tabanRev, m.yama); return;
       case 'ozel_yanit': this.ozelYanitAl(u, m.id, m.metin); return;
+      case 'zar_at': {
+        const r = this.zarKaydet({ istemciId: u.istemciId, ad: u.ad }, m.istekId, m.ifade, m.gorunurluk, m.etiket);
+        if ('hata' in r) this.gonder({ t: 'zar_red', istekId: m.istekId, neden: r.hata }, u.istemciId);
+        return;
+      }
       case 'ozel_alindi': {
         const k = this.mesajlar(u.istemciId).find((x) => x.id === m.id && x.yon === 'gm');
         if (k && !k.alindi) { k.alindi = true; this.s.olay?.({ tur: 'mesaj', istemciId: u.istemciId }); }
@@ -693,6 +747,8 @@ export class OdaHost {
     if (eski) for (const id of u.kopyalar.keys()) this.kopyaYolla(u, id, 'oda', []);
     // Görev ODA-6b: ulaşmamış özel mesajlar.
     for (const k of this.mesajlar(kimden)) if (k.yon === 'gm' && !k.alindi) this.ozelYolla(kimden, k);
+    // Görev ODA-8c: görebildiği masa zarları.
+    this.zarGecmisiYolla(kimden);
   }
 
   private karakterAl(u: HostUye, kopya: SavedCharacter): void {

@@ -7,13 +7,15 @@
 import type { BattleEvent, BattleState, Command } from '../battle/types';
 import type { SavedCharacter } from '../rules/builder';
 import { yamaGecerli, type Yama } from './karakter';
+import { ZAR_ETIKET_AZAMI, ZAR_GORUNURLUKLER, ZAR_GUNLUK_AZAMI, ZAR_IFADE_AZAMI, ZAR_REDLER, zarKaydiMi, type ZarGorunurluk, type ZarKaydi, type ZarRedNedeni } from './masa/zar';
 import type { Rol } from './transport';
 
 /**
  * Protokol sürümü: mesaj biçimi değişince artar (katılımda eşit olmalı). 2: Görev ODA-6 (canlı karakter kâğıdı
- * `karakter_degistir`/`karakter_degisti`, özel mesaj `ozel_mesaj`/`ozel_yanit`/`ozel_alindi`).
+ * `karakter_degistir`/`karakter_degisti`, özel mesaj `ozel_mesaj`/`ozel_yanit`/`ozel_alindi`). 3: Görev ODA-8c (ortak zar
+ * günlüğü `zar_at`/`zar_kaydi`/`zar_gecmisi`/`zar_red`).
  */
-export const ODA_PROTOKOL = 2;
+export const ODA_PROTOKOL = 3;
 /** Görev ODA-6b: özel mesajın azami uzunluğu (karakter). */
 export const OZEL_MESAJ_AZAMI = 500;
 /** Tek mesajın azami boyutu (JSON karakter sayısı); büyük `anlik` parçalanır. */
@@ -69,6 +71,8 @@ export type IstemciMesaji =
   /** Görev ODA-6b: özel mesaj bu cihaza ulaştı. */
   | { t: 'ozel_alindi'; id: string }
   | { t: 'komut'; istekId: string; cmd: Command; tabanSeq: number }
+  /** Görev ODA-8c: masa zarı at (host atar; savaşa girmez). */
+  | { t: 'zar_at'; istekId: string; ifade: string; gorunurluk: ZarGorunurluk; etiket?: string }
   | { t: 'zar_cevap'; istekId: string; degerler?: number[]; otomatik?: true }
   | { t: 'tepki_cevap'; istekId: string; cevap: unknown }
   | { t: 'yakala'; sonSeq: number }
@@ -101,6 +105,11 @@ export type HostMesaji =
   | { t: 'karakter_degisti'; karakterId: string; rev: number; kopya: SavedCharacter; kimden: string; alanlar: string[]; cakisan?: string[] }
   /** Görev ODA-6b: Game Master'ın özel mesajı (yalnız alıcıya; `herkese`: herkese gönderilenin kopyası). */
   | { t: 'ozel_mesaj'; id: string; metin: string; zaman: string; herkese?: true }
+  /** Görev ODA-8c: yeni masa zarı (herkese açıksa herkese; `gm` ise yalnız atana, Game Master host'ta). */
+  | { t: 'zar_kaydi'; kayit: ZarKaydi }
+  /** Görev ODA-8c: katılan/dönen üyeye görebildiği son zarlar (eskiden yeniye). */
+  | { t: 'zar_gecmisi'; kayitlar: ZarKaydi[] }
+  | { t: 'zar_red'; istekId: string; neden: ZarRedNedeni }
   | { t: 'komut_red'; istekId: string; neden: 'yetki' | 'gecersiz' | 'bekle' | 'izleyici'; hata?: string }
   | { t: 'zar_iste'; istekId: string; istek: unknown }
   | { t: 'tepki_sor'; istekId: string; istek: unknown; sureMs: number }
@@ -142,6 +151,11 @@ const DENETIM: Record<string, (m: Record<string, unknown>) => boolean> = {
   ozel_yanit: (m) => str(m.id) && metin(m.metin),
   ozel_alindi: (m) => str(m.id),
   komut: (m) => str(m.istekId) && obj(m.cmd) && str(m.cmd.type) && int(m.tabanSeq),
+  zar_at: (m) => str(m.istekId) && m.istekId.length <= 64 && str(m.ifade) && m.ifade.length <= ZAR_IFADE_AZAMI
+    && ZAR_GORUNURLUKLER.includes(m.gorunurluk as ZarGorunurluk) && opt(m.etiket, (e): e is string => str(e) && e.length <= ZAR_ETIKET_AZAMI),
+  zar_kaydi: (m) => zarKaydiMi(m.kayit),
+  zar_gecmisi: (m) => arr(m.kayitlar) && m.kayitlar.length <= ZAR_GUNLUK_AZAMI && m.kayitlar.every(zarKaydiMi),
+  zar_red: (m) => str(m.istekId) && ZAR_REDLER.includes(m.neden as ZarRedNedeni),
   zar_cevap: (m) => str(m.istekId) && (m.otomatik === true || (arr(m.degerler) && m.degerler.every(num))),
   tepki_cevap: (m) => str(m.istekId),
   yakala: (m) => int(m.sonSeq) && (m.sonSeq as number) >= -1,
@@ -186,7 +200,7 @@ export function mesajMi(x: unknown, azami = MESAJ_AZAMI): x is OdaMesaji {
 
 /** İstemciden host'a gidebilecek tür mü (host yalnız bunları işler). */
 export const istemciMesajiMi = (m: OdaMesaji): m is IstemciMesaji =>
-  ['katil', 'karakter_gonder', 'karakter_geri_al', 'karakter_degistir', 'ozel_yanit', 'ozel_alindi', 'komut', 'zar_cevap', 'tepki_cevap', 'yakala', 'ayril', 'nabiz'].includes(m.t);
+  ['katil', 'karakter_gonder', 'karakter_geri_al', 'karakter_degistir', 'ozel_yanit', 'ozel_alindi', 'komut', 'zar_at', 'zar_cevap', 'tepki_cevap', 'yakala', 'ayril', 'nabiz'].includes(m.t);
 
 /** Büyük mesajı `azami` karakterlik parçalara böler (sığıyorsa tek öğe: mesajın kendisi). */
 export function parcala(m: OdaMesaji, kimlik: string, azami = MESAJ_AZAMI): OdaMesaji[] {

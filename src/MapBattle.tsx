@@ -204,6 +204,8 @@ const DiceTray = lazy(() => import('./ui/DiceTray'));
 // Görev ODA-6b: çevrimiçi odada özel mesaj düğmesi (Game Master ve oyuncu; yalnız odada yüklenir).
 const OdaMesajDugmesi = lazy(() => import('./screens/OdaMesaj').then((m) => ({ default: m.OdaMesajDugmesi })));
 /** Görev ODA-8a: Game Master'ın masa özeti (çevrimiçi odada, ≡ menüsünden). */
+/** Görev ODA-8c: ortak zar günlüğü (🎲; çevrimiçi odada GM ve oyuncu). */
+const ZarGunluguDugmesi = lazy(() => import('./screens/masa/ZarGunlugu').then((m) => ({ default: m.ZarGunluguDugmesi })));
 const MasaOzetiPenceresi = lazy(() => import('./screens/masa/MasaOzeti').then((m) => ({ default: m.MasaOzetiPenceresi })));
 // Kuyruk MB6: havada inme irtifa seçici (yalnız bu kipte yüklenir).
 const DismountPicker = lazy(() => import('./ui/DismountPicker'));
@@ -4166,6 +4168,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   ) : kararBar;
   const mesajDugmesi = odaHost || props.watch
     ? <Suspense fallback={null}><OdaMesajDugmesi gm={!props.watch} {...(odaId ? { odaId } : {})} />
+      <ZarGunluguDugmesi gm={!props.watch} {...(odaId ? { odaId } : {})} />
       {odaHost && odaId && masaOzetAcik && <MasaOzetiPenceresi odaId={odaId} state={session.state} onClose={() => setMasaOzetAcik(false)} />}</Suspense>
     : null;
   if (!portrait) {
