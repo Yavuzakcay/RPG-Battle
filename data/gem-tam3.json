@@ -118,5 +118,15 @@
  "s142": {
   "_aciklama": "Görev OMEGA-DREN (kural sürümü 142+): `ayar`, `s138` ve `s140` üstüne yazılan alanlar (`gemAyarAt`; 141 ve altı aynen). Omegazar Crimson Smoke'unun can düşüşü (`drainMax`) alan yolunda bağlanınca Normal %18 → %12, Kolay %70 → %56 (100 tohum, iki parti). Kullanıcı kararıyla tek küçük ayar turu: hasar 0,9 (can düşüşü alınan hasar kadar olduğundan hasar kolu) → Normal %23 (aralıkta), Kolay %65 (hedef altı, istisna; ikinci tur yok). Kol ±%25 içinde (test `src/battle/dengeSifir.test.ts`).",
   "omegawyrm": {"hasar": 0.9}
+ },
+ "s158": {
+  "_aciklama": "Görev GEM-KILIT-158 (kural sürümü 158+): `ayar`, `s138`, `s140` ve `s142` üstüne yazılan alanlar (`gemAyarAt`; 157 ve altı aynen). GOVDE-158 (çok altıgen gövde, iki yapay zekâ düzeltmesi) sonrası tek ayar turu (kullanıcı çerçevesi 2026-12-19: gevşek aralık, yalnız Normal, tek tur): aday 50 tohum, iki parti; aralığa giren ya da aralığa yaklaşan aday tutuldu, uzaklaşan (Sigmanair, Sigmanite, Sigmazar, Alphanite) eski değerde kaldı. Ölçümler `harita/belgeler/DENGE.md` GEM-KILIT-158. Her kol ±%25 içinde, can sırası korunur (test `src/battle/dengeSifir.test.ts`).",
+  "deltlet": {"can": 0.8, "hasar": 0.8, "isabet": -1, "dc": -1, "ac": -2},
+  "omeglet": {"can": 0.75, "hasar": 0.75, "isabet": -2, "dc": -3, "ac": -2},
+  "gammyr": {"can": 0.9, "hasar": 1.2, "isabet": 3, "dc": 3, "ac": 2},
+  "omegadrake": {"can": 1.1, "hasar": 1.1, "isabet": 1, "dc": 1},
+  "omegawyrm": {"can": 1.25, "hasar": 1.25, "isabet": 3, "dc": 3, "ac": 2},
+  "gammawyrm": {"can": 1.1, "hasar": 1.1, "isabet": 1, "dc": 1, "ac": 0},
+  "alphawyrm": {"can": 1.25, "hasar": 1.25, "isabet": 3, "dc": 3, "ac": 3}
  }
 }
