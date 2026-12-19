@@ -17,27 +17,60 @@ import { hazirKarsilasma } from '../../app/hazirKarsilasma';
 import { seededRng } from '../../rules/dice';
 import { monsters } from '../../data';
 import { planParticipants } from '../../app/setup';
+import { seeded } from '../../sim/balance';
+import { bellekHub } from '../adapters/memory';
+import { OdaHost } from '../host';
+import { OdaIstemci } from '../client';
+import { ODA_PROTOKOL } from '../protocol';
+import { ozet } from '../hash';
 
 /**
  * ODA-8 dilimlerinin savaş sırasındaki masa trafiği. 8a: özet paneli her komutta yeniden hesaplanır. 8b: Game Master
- * kurulumda hazır karşılaşma üretir ve yeniler (kendi zarıyla; savaşın zarına dokunmamalı).
+ * kurulumda hazır karşılaşma üretir ve yeniler (kendi zarıyla; savaşın zarına dokunmamalı). 8c: bellek hub'ında gerçek
+ * host + oyuncu; her komuttan sonra savaş yayını, oyuncunun açık zarı ve Game Master'ın gizli zarı (`zar_at`, `zar_kaydi`).
  */
-function masaTrafigi(kopyalar: readonly SavedCharacter[]): (s: Session) => void {
+function masaTrafigi(kopyalar: readonly SavedCharacter[], oda?: Oda8c): (s: Session) => void {
   let yenile = 0;
   return (s) => {
     masaOzeti([{ istemciId: 'A', ad: 'Ada', bagli: true, kopyalar }], s.state);
     if (s.state.map) hazirKarsilasma({ id: s.state.map.id, variantId: s.state.map.variantId }, kopyalar.map((c) => c.sheet.level), 'high', seededRng(++yenile), { multiHex: true });
+    if (oda) {
+      oda.host.yayinla(s.events);
+      oda.a.zarAt(yenile % 2 ? '1d20+3 adv' : '4d6kh3', 'herkes', 'Masa');
+      oda.host.zarAt('1d100', 'gm');
+      oda.hub.bosalt();
+    }
   };
 }
 
+type Oda8c = Awaited<ReturnType<typeof oda8c>>;
+/** 8c: masa zarı trafiği için host + oyuncu (zarın kendi Rng'si, saat her atışta 1 sn ilerler: hız kovası dolmasın). */
+async function oda8c() {
+  const hub = bellekHub();
+  const surum = { protokol: ODA_PROTOKOL, uygulama: 'masa-det', kuralSurumu: CURRENT_RULES };
+  let ms = Date.parse('2026-12-19T10:00:00Z');
+  const host = new OdaHost({ transport: hub.baglanti(), kod: '818181', hostId: 'gm', surum, rng: seeded(2), zarRng: seeded(99), simdi: () => (ms += 1000),
+    oda: { ad: 'Det', gmAdi: 'Usta', kurallarOzeti: [], hpGorunurluk: 'tam', zarModu: 'auto', yzKarakterler: [] } });
+  await host.baslat();
+  const a = new OdaIstemci({ transport: hub.baglanti(), kod: '818181', istemciId: 'A', ad: 'Ada', surum });
+  await a.baglan(); hub.bosalt();
+  return { hub, host, a };
+}
+
 describe('ODA-8: masa araçları savaşa dokunmaz', () => {
-  it.each([7, 21])('tohum %i: açık/kapalı aynı olaylar, durum ve replay', (tohum) => {
+  it.each([7, 21])('tohum %i: açık/kapalı aynı olaylar, durum ve replay', async (tohum) => {
     const kopyalar = demoCharacters();
     const kapali = masaSavasi(kopyalar, () => {}, 60, tohum);
-    const acik = masaSavasi(kopyalar, masaTrafigi(kopyalar), 60, tohum);
+    const oda = await oda8c();
+    const acik = masaSavasi(kopyalar, masaTrafigi(kopyalar, oda), 60, tohum);
     expect(JSON.stringify(acik.events)).toBe(JSON.stringify(kapali.events));
     expect(JSON.stringify(acik.state)).toBe(JSON.stringify(kapali.state));
     expect(JSON.stringify(replay(acik.events))).toBe(JSON.stringify(kapali.state));
+    // 8c: zar trafiği aktı; oyuncunun durumu host'unkiyle aynı, masa zarı savaş günlüğüne girmedi.
+    expect(oda.a.durum && ozet(oda.a.durum)).toBe(ozet(kapali.state));
+    expect(oda.host.zarGunlugu().length).toBeGreaterThan(50);
+    expect(oda.a.zarGunlugu.every((k) => k.gorunurluk === 'herkes')).toBe(true);
+    expect(acik.events.some((e) => JSON.stringify(e).includes('Masa'))).toBe(false);
   });
 
   it('8b: hazır karşılaşma savaşa elle seçilen listeyle aynı girer', () => {

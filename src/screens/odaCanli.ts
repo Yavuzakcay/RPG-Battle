@@ -34,6 +34,7 @@ import { OdaIstemci, type IstemciOlayi } from '../room/client';
 import { gmAnahtariUret, guvenliRng, internetKodMu, internetKodUret, istemciIdUret, kodGecerli, kodUret } from '../room/code';
 import { yerelSurum } from '../room/surum';
 import { olaylariSuz, type Izleyici } from '../room/view';
+import { zarKaydiMi, type ZarKaydi } from '../room/masa/zar';
 import { HP_VIS, setViewerHpVis, type HpVis } from '../oda/active';
 import { BaglantiHatasi, dinleyiciler, type RoomTransport, type TransportTuru } from '../room/transport';
 import odaSunucuVeri from '../../data/oda-sunucu.json';
@@ -125,7 +126,11 @@ export async function katilimAdresleri(kod: string): Promise<string[]> {
 // ---- Görev ODA-4: host'u diriltme (sayfa yenilenince aynı kod, aynı üyeler ve anahtarlar) ----
 
 const CANLI_KEY = 'rpg-battle-oda-canli';
-interface CanliKayit { odaId: string; kod: string; uyeler: Array<Omit<KayitliUye, 'kopyalar'> & { kopyalar: string[] }>; /** Görev ODA-7. */ gmAnahtar?: string }
+interface CanliKayit {
+  odaId: string; kod: string; uyeler: Array<Omit<KayitliUye, 'kopyalar'> & { kopyalar: string[] }>; /** Görev ODA-7. */ gmAnahtar?: string;
+  /** Görev ODA-8c: masa zarının son 50 kaydı (diriltmede günlük sürer). */
+  zarlar?: ZarKaydi[];
+}
 function canliOku(): CanliKayit | null {
   try { const v = JSON.parse(localStorage.getItem(CANLI_KEY) ?? 'null') as CanliKayit | null; return v && typeof v.odaId === 'string' && kodGecerli(v.kod) && Array.isArray(v.uyeler) ? v : null; } catch { return null; }
 }
@@ -133,6 +138,8 @@ function canliYaz(h: AktifHost | null): void {
   try {
     if (!h) { localStorage.removeItem(CANLI_KEY); return; }
     const k: CanliKayit = { odaId: h.odaId, kod: h.host.kod, uyeler: h.host.kayitliUyeler().map((u) => ({ ...u, kopyalar: u.kopyalar.map((x) => x.id) })), ...(h.gmAnahtar ? { gmAnahtar: h.gmAnahtar } : {}) };
+    const zarlar = h.host.zarKayitlari();
+    if (zarlar.length) k.zarlar = zarlar;
     localStorage.setItem(CANLI_KEY, JSON.stringify(k));
   } catch { /* depolama yok: diriltme olmaz */ }
 }
@@ -176,6 +183,9 @@ export async function cevrimiciAc(o: Oda, onceki?: readonly KayitliUye[]): Promi
         // Diriltilen host'un dönemi öncekininkiyle çakışmasın (eski istemci eksik-olay yoluna girmesin).
         donemTabani: Math.floor(rng() * 1e9),
         ...(onceki && kod === o.kod ? { oncekiUyeler: onceki } : {}),
+        // Görev ODA-8c: diriltilen odanın masa zarları; zarı host atar (kriptografik Rng).
+        ...(onceki && kod === o.kod && onceki7?.odaId === o.id && Array.isArray(onceki7.zarlar) ? { oncekiZarlar: onceki7.zarlar.filter(zarKaydiMi) } : {}),
+        zarRng: rng,
         sonuc: (kopya: SavedCharacter, st: BattleState) => applyBattleResult([kopya], st)[0]?.status ?? null,
         katilimOnayi: onayAcik ?? internet,
         karakterKabul: (_id, kopya) => {
@@ -436,8 +446,13 @@ function kopyaGeldi(c: OdaIstemci, o: Extract<IstemciOlayi, { tur: 'karakter_deg
 const ozelAbone = dinleyiciler<void>();
 export const ozelAboneOl = (fn: () => void): (() => void) => ozelAbone.ekle(fn);
 
+/** Görev ODA-8c: masa zarı bildirimi (oyuncu cihazı: yeni kayıt, geçmiş ya da ret; GM cihazında `hostAbone` `zar`). */
+const zarAbone = dinleyiciler<Extract<IstemciOlayi, { tur: 'zar' | 'zar_red' }>>();
+export const zarAboneOl = (fn: (o: Extract<IstemciOlayi, { tur: 'zar' | 'zar_red' }>) => void): (() => void) => zarAbone.ekle(fn);
+
 function oturumGuncelle(c: OdaIstemci, o: IstemciOlayi): void {
   if (o.tur === 'karakter_degisti') { kopyaGeldi(c, o); return; }
+  if (o.tur === 'zar' || o.tur === 'zar_red') { zarAbone.yay(o); return; }
   if (o.tur === 'ozel') { ozelAbone.yay(); return; }
   if (o.tur === 'karakter_sonuc') {
     if (!uygulananSonuclar.has(o.kimlik)) bekleyenSonuclar.set(o.kimlik, { kimlik: o.kimlik, karakterId: o.karakterId, durum: o.durum as SavedCharacter['status'] });
