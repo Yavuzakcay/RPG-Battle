@@ -2,6 +2,13 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## TEST-TUTSAK-EJDERHA: setup-ui Volkan ejderha listesi (2026-12-19; kural sürümü 157, SAVE_VERSION 43 aynı)
+
+- **Belirti:** `src/screens/setup-ui.test.tsx` "uyuyan-ejderha seçilince ejderha …" kırmızı: liste beklenenden bir uzun (`tutsak-dragon`).
+- **Neden:** LAV-GOLU-153 (`25b4f54d`) Captive Dragon'u uyuyan ejderha varyantının seçilebilir listesine bilerek ekledi
+  (`harita/volkan/volkan-boss.json`, DECISIONS LAV-GOLU-153 "Captive Dragon"); test güncellenmemişti. Kod/veri değişmedi, yalnız beklenen
+  liste ve test adı güncellendi.
+
 ## BASLIK-FONT-DRACONIC: başlık yazı tipi ailesi Draconic (2026-12-19; kural ve kayıt sürümü aynı, yalnız görünüm)
 
 - **Değişim:** font ailesinin son adı "Draconic" (kullanıcı kararı). Mahşer Drakon (v1.005) ve taslak "Mahşer Hex Drakon" iptal; ikisi de
