@@ -13,6 +13,8 @@ export const IconMoon = ({ size = 24 }: P) => svg(size, <path d="M19.5 14.5A7.5 
 export const IconAuto = ({ size = 24 }: P) => svg(size, <><circle cx="12" cy="12" r="8" /><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none" /></>);
 /** Odaya katıl (ANA-MENU-SADELESTIR): açık kapı çerçevesine giren ok (Karakterlerim'in kişi simgesinden ayrı). */
 export const IconDoorEnter = ({ size = 24 }: P) => svg(size, <><path d="M13 3.5h6.5v17H13" /><path d="M3.5 12h11" /><path d="M11 8.2l3.8 3.8-3.8 3.8" /></>);
+/** KAYIT-41: uyarı (açılamayan kayıt): üçgen ve ünlem. */
+export const IconWarning = ({ size = 24 }: P) => svg(size, <><path d="M12 3.5l9 16H3z" /><path d="M12 10v4.5" /><circle cx="12" cy="17.2" r="0.6" /></>);
 /** Dungeondex: açık kitap. */
 export const IconBook = ({ size = 24 }: P) => svg(size, <><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z" /><path d="M12 6.5v13" /></>);
 export const IconSound = ({ size = 24 }: P) => svg(size, <><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" /><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" /></>);

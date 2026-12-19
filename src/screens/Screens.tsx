@@ -26,8 +26,8 @@ import { MAX_PARTY } from '../app/limits';
 import { CharacterFigure } from '../ui/Avatar';
 import { useTheme } from '../ui/theme';
 import { SoundPanel } from '../ui/SoundPanel';
-import { IconAuto, IconBook, IconDoorEnter, IconGear, IconHexDie, IconMoon, IconPlay, IconSound, IconSun, IconUser } from '../ui/icons';
-import { savedBattleSummary, type SaveSummary } from '../app/saveKey';
+import { IconAuto, IconBook, IconDoorEnter, IconGear, IconHexDie, IconMoon, IconPlay, IconWarning, IconSound, IconSun, IconUser } from '../ui/icons';
+import { SAVE_VERSION, savedBattleSummary, type SaveSummary } from '../app/saveKey';
 import { version as appVersion } from '../../package.json';
 import { LANGS, setLang, t, useLang } from '../i18n';
 import { APP_NAME } from '../app/appName';
@@ -68,6 +68,17 @@ function resumeLine(sum: SaveSummary | null, mapName: string | undefined, lang: 
   return [mapName ?? sum.mapId ?? '', phase, H.round(sum.round), when].filter(Boolean).join(' · ');
 }
 
+/** KAYIT-41: açılamayan kayıt (giriş ekranı uyarısı); `oynatma`: sürüm uygun ama olaylar oynatılamadı (yükleme hatası). */
+export type SaveProblem = { durum: 'yeni' | 'eski'; surum: number } | { durum: 'bozuk' } | { durum: 'oynatma'; hata: string };
+
+function saveProblemText(p: SaveProblem): string {
+  const H = t().home;
+  if (p.durum === 'yeni') return H.saveNewer(p.surum, SAVE_VERSION);
+  if (p.durum === 'eski') return H.saveOld(p.surum);
+  if (p.durum === 'oynatma') return p.hata;
+  return H.saveBroken;
+}
+
 /** Ana menü teması: çip (masaüstü) ya da yuvarlak simge düğmesi (mobil); Otomatik → Açık → Koyu. */
 function HomeTheme() {
   const [choice, cycle] = useTheme();
@@ -98,7 +109,7 @@ function HomeSound() {
  * cam panel (kayıtlı savaş, Oyuncu, Game Master, Ayarlar; Kuyruk 18 H10: Durum düğmesi kaldırıldı); dar ekranda üst çubuk ve alta yapışık panel. Arka
  * plan görseline karartma ya da filtre konmaz; okunabilirlik cam panel ve metin gölgesiyle.
  */
-export function Home(props: { onPlayer: () => void; /** Hızlı savaş (Görev OD1: eski Game Master kurulumu, sade; ANA-MENU-SADELESTIR: menüde kart yok, yalnız `onRoomCreate` verilmezse Oda kur kartı buna gider). */ onGm: () => void; /** Oda kur (Game Master); yoksa onGm. */ onRoomCreate?: () => void; onRoomJoin?: () => void; /** Kuyruk 18 H10: giriş ekranında Durum düğmesi yok (kullanılmaz). */ onStatus?: () => void; onSettings?: () => void; onResume?: () => void; onJourney?: () => void; onSeruven?: () => void; /** Dungeondex (tembel ekran). */ onDex?: () => void; resumeError?: string | null }) {
+export function Home(props: { onPlayer: () => void; /** Hızlı savaş (Görev OD1: eski Game Master kurulumu, sade; ANA-MENU-SADELESTIR: menüde kart yok, yalnız `onRoomCreate` verilmezse Oda kur kartı buna gider). */ onGm: () => void; /** Oda kur (Game Master); yoksa onGm. */ onRoomCreate?: () => void; onRoomJoin?: () => void; /** Kuyruk 18 H10: giriş ekranında Durum düğmesi yok (kullanılmaz). */ onStatus?: () => void; onSettings?: () => void; onResume?: () => void; onJourney?: () => void; onSeruven?: () => void; /** Dungeondex (tembel ekran). */ onDex?: () => void; resumeError?: string | null; /** KAYIT-41: açılamayan kayıt: devam kartı yerine uyarı + sil. */ saveProblem?: SaveProblem | null; onDeleteSave?: () => void }) {
   const lang = useLang();
   const L = t();
   const H = L.home;
@@ -123,7 +134,17 @@ export function Home(props: { onPlayer: () => void; /** Hızlı savaş (Görev O
           </h1>
         </header>
         <nav className="home2-panel" aria-label={H.actions}>
-          {props.onResume && (
+          {props.saveProblem && (
+            <div className="home-card resume save-problem" role="alert" data-testid="home-save-problem">
+              <span className="home-icon"><IconWarning size={26} /></span>
+              <span className="home-card-text"><strong>{H.saveProblem}</strong><span className="save-problem-text">{saveProblemText(props.saveProblem)}</span></span>
+              {props.onDeleteSave && (
+                <button type="button" className="ghost save-problem-delete" data-testid="home-save-delete"
+                  onClick={() => { if (window.confirm(H.saveDeleteConfirm)) props.onDeleteSave?.(); }}>{H.saveDelete}</button>
+              )}
+            </div>
+          )}
+          {props.onResume && !props.saveProblem && (
             <button type="button" className="home-card resume" data-testid="home-resume" onClick={props.onResume}>
               <span className="home-icon"><IconPlay size={26} /></span>
               <span className="home-card-text"><strong>{H.resume}</strong>{summary && <span>{resumeLine(summary, mapName, lang)}</span>}</span>
@@ -164,7 +185,7 @@ export function Home(props: { onPlayer: () => void; /** Hızlı savaş (Görev O
             {props.onDex && <button type="button" className="home-sec" data-testid="home-dex" onClick={props.onDex} title={H.dexDesc}><IconBook size={20} />{H.dex}</button>}
             {props.onSettings && <button type="button" className="home-sec" onClick={props.onSettings}><IconGear size={20} />{H.settings}</button>}
           </div>
-          {props.resumeError && <p className="error">{props.resumeError}</p>}
+          {props.resumeError && !props.saveProblem && <p className="error">{props.resumeError}</p>}
         </nav>
         <p className="home2-version">{H.version(appVersion.split('.').slice(0, 2).join('.'))}</p>
       </main>
