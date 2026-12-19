@@ -20,6 +20,19 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   `node scripts/oda8b-e2e.mjs --ekran` geçti (görüntü `docs/oda-8/hazir-karsilasma.png`). `src/screens/setup-ui.test.tsx`'in Volkan
   ejderha listesi testi `birlesik`'te de kırmızı (LAV-GOLU-153'ün `tutsak-dragon`'u; bu işle ilgisiz, dokunulmadı). check:harita ve
   check:ses çalıştırılmadı (dokunulmadı); tam `npm test` çalıştırılmadı.
+## MORA-IMZA: Mora 112/113 imza testleri bayat imzaydı, kayma yok (2026-12-19; kural sürümü 157, SAVE_VERSION 43 aynı)
+
+- **Belirti:** `src/sim/bossEsya113Regresyon.test.ts` (112, tohum 7) ve `src/sim/yz114Regresyon.test.ts` (113, tohum 7 ve 8) Mora
+  satırlarında imza altından farklı; Tarvok ve Hex geçiyor.
+- **Kök neden (git bisect, yalnız `-t mora`):** iyi fd03b72a / 85cef349, kötü 6a47f40c; ilk kötü commit **33b967db** "BECERI-SRD: çok
+  sınıf ek beceri denetimi kendi becerilerle, fikstür düzeltmeleri" (2026-12-13). Kod değil veri: `data/kagit-dusmanlar.json`'da Mora'ya
+  Wizard Scholar uzmanlığı `expertise: ["arcana"]` eklendi (D12/D13'ün bulduğu gerçek eksik).
+- **Kayma yok, imza bayat:** (1) 112 testindeki replay eşitliği (`replay(events)` = son durum) kırmızıyken de geçiyordu; (2) bugünkü
+  ağaçta yalnız bu uzmanlık geri alınınca eski altınlar (8e30bb67; d223a014, 5518a34f) aynen geçiyor; (3) iki kâğıtla olay akışları
+  karşılaştırıldı: üç koşuda da olay sayısı aynı (197/193/197), tek fark `battle_started` olayındaki savaşçı kopyasının beceri alanı,
+  sonraki bütün olaylar birebir aynı. Uzmanlık bu kısa savaşta hiçbir zara girmiyor; imza olay JSON'unun tamamını özetlediği için değişti.
+- **Karar:** altınlar bugünkü ağaçtan tazelendi (112 Mora b04bf185; 113 Mora 7 → 7a3187aa, 8 → 318c745); her iki altın dosyasının
+  `_not`'una gerekçe eklendi. Kural sürümü, kayıt sürümü ve motor değişmedi; eski sürüm davranışı aynı olduğu için sürüm kapısı gerekmedi.
 
 ## YAYIN-OTO: birlesik'e merge'te otomatik yayın (2026-12-19; kural sürümü 157, SAVE_VERSION 43, karakter kayıt sürümü 4, oda protokolü 2 aynı)
 
