@@ -14,7 +14,7 @@ import { isBurrowed } from './burrow';
 import { breathOf } from './breath';
 import { a2AreaDamage, a2Of } from './ridersA2';
 import { bodyOf, isMultiHex, reachToHex } from './body';
-import { alanCikisOn } from './alanCikisSurum';
+import { govde158On } from './govde158Surum';
 import { profileIn } from './zones';
 import { saveDamage } from './classTraits';
 import type { AreaSpec } from '../rules/area';
@@ -87,8 +87,8 @@ export function pickArea(state: BattleState, actor: Combatant, spec: AreaTargetS
     const wall = airFt ? null : sightBlockedBetween(state, actor.pos, aim, { from: actor });
     if (wall) return fail(`Nokta görülemiyor: arada ${wall} var.`);
   }
-  // Görev ALAN-CIKIS-158: çok altıgenli yaratığın kendinden çıkan alanı gövde kenarından (`selfAreaFromBody`).
-  const edge = spec.origin === 'self' && spec.shape !== 'wall' && alanCikisOn(state) && isMultiHex(state, actor) ? selfAreaFromBody(state, actor, spec, aim, size) : null;
+  // Görev GOVDE-158: çok altıgenli yaratığın kendinden çıkan alanı gövde kenarından (`selfAreaFromBody`).
+  const edge = spec.origin === 'self' && spec.shape !== 'wall' && govde158On(state) && isMultiHex(state, actor) ? selfAreaFromBody(state, actor, spec, aim, size) : null;
   const origin = edge ? edge.origin : spec.origin === 'point' && aim ? aim : actor.pos;
   const hexes = edge ? edge.hexes : areaHexes(spec, actor.pos, aim, size, state);
   // Görev A6: çok altıgenli yaratık gövdesinin bir altıgeni alandaysa etkilenir.
@@ -99,7 +99,7 @@ export function pickArea(state: BattleState, actor: Combatant, spec: AreaTargetS
   // çağrıdaki yönler arasında hedef başına bir kez hesaplar (`lofMemo`; noktadan çıkan alanda kullanılmaz).
   const lofOf = (c: Combatant): LineOfFire => {
     if (spec.origin === 'point' || !lofMemo) return coverFrom(state, origin, c, [actor.id], spec.origin === 'point' ? (airFt ? airPoint(origin, airFt) : null) : actor);
-    // ALAN-CIKIS-158: gövde kenarından çıkışta çıkış nişana bağlı: anahtar çıkış + hedef.
+    // GOVDE-158: gövde kenarından çıkışta çıkış nişana bağlı: anahtar çıkış + hedef.
     const key = edge ? `${origin.col},${origin.row}|${c.id}` : c.id;
     let r = lofMemo.get(key);
     if (!r) { r = coverFrom(state, origin, c, [actor.id], actor); lofMemo.set(key, r); }
@@ -107,7 +107,7 @@ export function pickArea(state: BattleState, actor: Combatant, spec: AreaTargetS
   };
   const reached = Object.values(state.combatants)
     .filter((c) => isTargetable(c) && !isIntangible(c) && inArea(c) && (spec.targets === 'all' || c.side !== actor.side) && !isBurrowed(state, c)
-      // Görev ALAN-CIKIS-158: alanın sahibi kendinden çıkan alanında değil.
+      // Görev GOVDE-158: alanın sahibi kendinden çıkan alanında değil.
       && !(edge && c.id === actor.id))
     .map((c) => ({ c, lof: lofOf(c) }))
     .filter((x) => !x.lof.blocked)
@@ -116,7 +116,7 @@ export function pickArea(state: BattleState, actor: Combatant, spec: AreaTargetS
 }
 
 /**
- * Görev ALAN-CIKIS-158: çok altıgenli yaratığın kendinden çıkan alanı (SRD 5.2.1: alan yaratığın kapladığı yerden çıkar).
+ * Görev GOVDE-158: çok altıgenli yaratığın kendinden çıkan alanı (SRD 5.2.1: alan yaratığın kapladığı yerden çıkar).
  * Yayılım gövdenin her altıgeninden ölçülür; koni, çizgi ve küp/küre nişan yönündeki kenar altıgeninden (çapadan nişana
  * uzatılmış yönde gövdenin en uç altıgeni; eşitlikte eksene en yakın, sonra sabit sıra) aynı yönde çıkar. Gövdenin
  * altıgenleri alanda değil. Nişan yalnızca yöndür (gövdenin içinde de olabilir; çapanın kendisi değil).
@@ -158,7 +158,7 @@ function selfAreaFromBody(state: BattleState, actor: Combatant, spec: AreaTarget
 }
 
 /**
- * Görev ALAN-CIKIS-158 (yapay zekâ): canavarın alan saldırısı bu dosta zarar vermez mi: alanın her hasar türüne bağışık ve
+ * Görev GOVDE-158 (yapay zekâ): canavarın alan saldırısı bu dosta zarar vermez mi: alanın her hasar türüne bağışık ve
  * saldırının hasar dışında ek etkisi (süreli etki, rider, A2 eki, imza nefesi eki, ikinci hasar türü) yok. Hasarsız alan zararsız sayılmaz.
  */
 export function areaHarmlessTo(state: BattleState, actor: Combatant, index: number, c: Combatant): boolean {
@@ -321,7 +321,7 @@ export function executeMonsterArea(state: BattleState, actor: Combatant, index: 
  */
 export function bestAim(state: BattleState, actor: Combatant, spec: AreaTargetSpec, rangeFt: number,
   sees: (c: Combatant) => boolean = () => true,
-  /** ALAN-CIKIS-158: `harmless` alanın zarar vermediği dost (vurulan dost sayılmaz). */
+  /** GOVDE-158: `harmless` alanın zarar vermediği dost (vurulan dost sayılmaz). */
   opts: { anyPoint?: boolean; harmless?: (c: Combatant) => boolean } = {}): { aim: Offset | null; foes: number; allies: number } | null {
   if (!state.map || !actor.pos) return null;
   const size = sizeOf(state);

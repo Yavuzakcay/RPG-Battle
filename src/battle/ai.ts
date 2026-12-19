@@ -100,7 +100,7 @@ import { kenarOnizleme, islandJumpProblem, moveCostFn, occupantAt, speedHexes, t
 import { kenarDc, kenardaYurur, kenarPuani, kenarRiski, kenarsiz, kenarVerisi, kenarYeri } from './darKenar';
 import { bonusOptionsOf, freeCast } from './economy';
 import { areaHarmlessTo, bestAim, monsterAreaOf, pickArea } from './areaAttack';
-import { alanCikisOn } from './alanCikisSurum';
+import { govde158On } from './govde158Surum';
 import { multiSpecOf, multiTotal } from './monsters';
 import { abilitiesOf, abilityReady } from './monsterAbilities';
 import { checkReach as reachOk, monsterAttackReach as atkReach } from './range';
@@ -1311,8 +1311,8 @@ function areaAttack(state: BattleState, actor: Combatant): Command | null {
     const area = monsterAreaOf(actor, i, state)?.spec ?? a.area;
     const reach = Math.floor(ftToHex(area.sizeFt, state)) + Math.floor(ftToHex(area.rangeFt ?? 0, state)) + 1;
     if (!foes.some((f) => f.pos && gap(state, f, actor) <= reach)) continue;
-    // Görev ALAN-CIKIS-158: alanın zarar vermediği dost (hasar türüne bağışık, ek etkisiz) vurulan dost sayılmaz.
-    const best = bestAim(state, actor, area, area.rangeFt ?? 0, (c) => visible.has(c.id), alanCikisOn(state) ? { harmless: (c) => areaHarmlessTo(state, actor, i, c) } : {});
+    // Görev GOVDE-158: alanın zarar vermediği dost (hasar türüne bağışık, ek etkisiz) vurulan dost sayılmaz.
+    const best = bestAim(state, actor, area, area.rangeFt ?? 0, (c) => visible.has(c.id), govde158On(state) ? { harmless: (c) => areaHarmlessTo(state, actor, i, c) } : {});
     // Görev ALPHAZAR-HAREKET-SETI (127+): işaretli canavarın nefesi konide en az `nefesEnAzHedef` düşmanda (yoksa yakın dövüş).
     const minFoes = a.recharge !== undefined ? dalisSpec(state, actor)?.nefesEnAzHedef ?? 1 : 2;
     if (!best || best.allies > 0 || best.foes < minFoes) continue;

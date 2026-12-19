@@ -1,5 +1,5 @@
 /**
- * Görev ALAN-CIKIS-158 (kural sürümü 158): çok altıgenli yaratığın kendinden çıkan alanı gövdeden (kenar altıgeni, yayılım
+ * Görev GOVDE-158 (kural sürümü 158): çok altıgenli yaratığın kendinden çıkan alanı gövdeden (kenar altıgeni, yayılım
  * gövdenin her altıgeninden), sahibi kendi alanında değil; yapay zekâ hasar türüne bağışık, ek etkisiz dostu vurulan dost saymaz.
  * 157 ve altı ile tek altıgenli yaratık aynen.
  */
@@ -7,10 +7,11 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { registerFixtureMap, UC_FT } from '../map/fixtures/ucFt';
 import { combatantFromMonster, startBattle } from './create';
 import { areaHarmlessTo, bestAim, pickArea } from './areaAttack';
+import { bodyFitProblem } from './movement';
 import { bodyOf } from './body';
 import { getMonster } from '../data';
 import { mk } from './fixtures';
-import { ALAN_CIKIS_VERSION, alanCikisOn } from './alanCikisSurum';
+import { GOVDE158_VERSION, govde158On } from './govde158Surum';
 import { CURRENT_RULES } from './ruleVersion';
 import { distance, type Offset } from '../rules/hex';
 import type { AreaTargetSpec } from './areaAttack';
@@ -53,12 +54,12 @@ function ince(kuralSurumu: number): BattleState {
   return { ...s, kuralSurumu, status: 'active', combatants: { ...s.combatants, W, E } } as BattleState;
 }
 
-describe('ALAN-CIKIS-158', () => {
+describe('GOVDE-158', () => {
   it('sürüm sabiti 158, güncel sürüm en az 158', () => {
-    expect(ALAN_CIKIS_VERSION).toBe(158);
-    expect(CURRENT_RULES).toBeGreaterThanOrEqual(ALAN_CIKIS_VERSION);
-    expect(alanCikisOn({ kuralSurumu: 157 })).toBe(false);
-    expect(alanCikisOn({ kuralSurumu: 158 })).toBe(true);
+    expect(GOVDE158_VERSION).toBe(158);
+    expect(CURRENT_RULES).toBeGreaterThanOrEqual(GOVDE158_VERSION);
+    expect(govde158On({ kuralSurumu: 157 })).toBe(false);
+    expect(govde158On({ kuralSurumu: 158 })).toBe(true);
   });
 
   it('158: nefes gövde kenarından çıkar, sahibi ve gövdesi alanda değil', () => {
@@ -111,6 +112,16 @@ describe('ALAN-CIKIS-158', () => {
     const kendine = [{ col: 9, row: 5 }, { col: 5, row: 1 }, { col: 1, row: 5 }, { col: 5, row: 10 }, { col: 8, row: 2 }, { col: 2, row: 8 }]
       .some((aim) => { const p = pickArea(eski, eski.combatants.W as Combatant, cone, 0, aim); return !('ok' in p) && p.reached.some((x) => x.c.id === 'W'); });
     expect(kendine).toBe(true);
+  });
+
+  it('yüzücü gövde: derin su 158\'de sığar, 157\'de sığmaz; yüzmeyen 158\'de de sığmaz', () => {
+    const gol = (v: number) => { const s = sahne(v); return { ...s, map: { ...s.map!, tiles: s.map!.tiles.map((r) => 'w'.repeat(r.length)) } } as BattleState; };
+    const D = gol(158).combatants.D as Combatant;
+    const yuzen = { ...D, swimFt: 40 };
+    const to = { col: 5, row: 5 };
+    expect(bodyFitProblem(gol(158), yuzen, to)).toBeNull();
+    expect(bodyFitProblem(gol(157), yuzen, to)).not.toBeNull();
+    expect(bodyFitProblem(gol(158), { ...D, swimFt: 0 }, to)).not.toBeNull();
   });
 
   it('yapay zekâ: yıldırıma bağışık dost zararsız, ek etkili nefeste değil', () => {

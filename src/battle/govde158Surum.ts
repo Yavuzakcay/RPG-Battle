@@ -1,5 +1,5 @@
 /**
- * Görev ALAN-CIKIS-158 (kural sürümü 158; DECISIONS.md ALAN-CIKIS-158): çok altıgenli yaratığın kendinden çıkan alanı
+ * Görev GOVDE-158 (kural sürümü 158; DECISIONS.md GOVDE-158): çok altıgenli gövde düzeltmeleri. (1) Kendinden çıkan alanı
  * (canavar nefesi, Dragonborn nefesi, `origin: 'self'` büyüler) SRD 5.2.1'e göre yaratığın kapladığı yerden çıkar:
  * - koni, çizgi, küp/küre gövdenin nişan yönündeki kenar altıgeninden çıkar (eskiden çapadan, yani gövdenin ortasından:
  *   görüş/siper ortadan ölçülüyor, boyun bir kısmı gövdenin içinde kalıyordu); gövdenin altıgenleri alana girmez;
@@ -8,10 +8,13 @@
  * Yapay zekâ (aynı sürüm): canavar alan saldırısının nişanında, alanın hasar türüne bağışık ve ek etkisi (süreli etki,
  * rider, imza nefesi eki, ikinci hasar türü) olmayan dost "vurulan dost" sayılmaz (Bronz ejderhalar yıldırıma bağışık:
  * eskiden yanındaki bronz dostu yüzünden Lightning Breath hiç kullanılmıyordu).
+ * (2) Gövde sığma denetimi (`movement.ts` `bodyFitProblem`: yapay zekânın aday yerleri, ışınlanma/atlama/çağırma varışı) derin suyu
+ * yüzme hızı olan yaratığa açar (kurulum yerleştirmesi ve yürüyüş zaten açıyordu, KQ6-8): göldeki yüzücü Gargantuan'ın (Alphazar)
+ * bütün aday yerleri eleniyor, hiç yer değiştirmiyordu.
  * Tek altıgenli yaratıkta (çok altıgen kapalı, 5 ft haritada Medium ve altı) 158 = 157. 157 ve altı aynen. Tek sabit.
  */
 import type { BattleState } from './types';
 import { ruleVersion } from './ruleVersion';
 
-export const ALAN_CIKIS_VERSION = 158;
-export const alanCikisOn = (s: Pick<BattleState, 'kuralSurumu'> | undefined): boolean => !!s && ruleVersion(s) >= ALAN_CIKIS_VERSION;
+export const GOVDE158_VERSION = 158;
+export const govde158On = (s: Pick<BattleState, 'kuralSurumu'> | undefined): boolean => !!s && ruleVersion(s) >= GOVDE158_VERSION;

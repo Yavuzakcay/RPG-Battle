@@ -18,7 +18,7 @@ export function saveExtraRolls(state: BattleState, actor: Combatant, attackName:
   return parts.map((p) => { const r = rollDice(p.dice, rollTag(rng, { kind: 'damage', by: actor.id })); return { type: p.type, total: r.total, rolls: r.rolls }; });
 }
 
-/** ALAN-CIKIS-158: canavar alan saldırısının ikinci hasar türleri (zar atmadan). */
+/** GOVDE-158: canavar alan saldırısının ikinci hasar türleri (zar atmadan). */
 export function saveExtraTypes(state: BattleState, actor: Combatant, attackName: string): string[] {
   return (gucOf(state, formMonsterId(actor))?.saveEk?.[attackName] ?? []).map((p) => p.type);
 }
