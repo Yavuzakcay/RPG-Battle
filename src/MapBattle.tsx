@@ -206,6 +206,7 @@ const OdaMesajDugmesi = lazy(() => import('./screens/OdaMesaj').then((m) => ({ d
 /** Görev ODA-8a: Game Master'ın masa özeti (çevrimiçi odada, ≡ menüsünden). */
 /** Görev ODA-8c: ortak zar günlüğü (🎲; çevrimiçi odada GM ve oyuncu). */
 const ZarGunluguDugmesi = lazy(() => import('./screens/masa/ZarGunlugu').then((m) => ({ default: m.ZarGunluguDugmesi })));
+const NotDefteriDugmesi = lazy(() => import('./screens/masa/NotDefteri').then((m) => ({ default: m.NotDefteriDugmesi })));
 const MasaOzetiPenceresi = lazy(() => import('./screens/masa/MasaOzeti').then((m) => ({ default: m.MasaOzetiPenceresi })));
 // Görev ODA-8d: savaş sisi (yalnız görünüm; tembel parça).
 const SisKatmani = lazy(() => import('./screens/masa/SisKatmani'));
@@ -4215,6 +4216,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const mesajDugmesi = odaHost || props.watch
     ? <Suspense fallback={null}><OdaMesajDugmesi gm={!props.watch} {...(odaId ? { odaId } : {})} />
       <ZarGunluguDugmesi gm={!props.watch} {...(odaId ? { odaId } : {})} />
+      <NotDefteriDugmesi gm={!props.watch} {...(odaId ? { odaId } : {})} />
       {odaHost && odaId && masaOzetAcik && <MasaOzetiPenceresi odaId={odaId} state={session.state} onClose={() => setMasaOzetAcik(false)} />}
       {odaHost && odaId && sisArac && <SisPaneli odaId={odaId} arac={sisArac} onArac={setSisArac} onClose={() => setSisArac(null)} />}
       {cizimArac && <CizimPaneli {...(odaId ? { odaId } : {})} gm={!props.watch} arac={cizimArac} onArac={setCizimArac} onClose={() => setCizimArac(null)} />}</Suspense>

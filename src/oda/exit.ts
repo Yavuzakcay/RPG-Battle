@@ -12,5 +12,7 @@ export function roomBattleExit(roomId: string, final: BattleState | null | undef
   saveRooms(updateRoom(loadRooms(), roomId, (o) => unlockRoom(o, son)));
   // Görev ODA-8f: kampanyalı odada biten savaş açık oturuma yazılır.
   const kid = loadRooms().find((o) => o.id === roomId)?.kampanyaId;
-  if (kid) kampanyaGuncelle(kid, (k) => savasEkle(k, { zaman: son.zaman, harita: son.harita, sonuc, tur: final.round ?? 0 }, son.zaman));
+  // Görev ODA-8f-2: savaş sonunda 0 HP'de ya da ölü parti üyeleri (oturum özeti; çağrılan yaratıklar sayılmaz).
+  const dusenler = Object.values(final.combatants ?? {}).filter((c) => c.side === 'party' && !c.summon && (c.life !== 'alive' || c.hp <= 0)).map((c) => c.name).slice(0, 12);
+  if (kid) kampanyaGuncelle(kid, (k) => savasEkle(k, { zaman: son.zaman, harita: son.harita, sonuc, tur: final.round ?? 0, ...(dusenler.length ? { dusenler } : {}) }, son.zaman));
 }

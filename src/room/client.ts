@@ -18,6 +18,7 @@ import { mesajMi, OZEL_MESAJ_AZAMI, type HostMesaji, type IstemciMesaji, type Od
 import { gunlugeEkle, ZAR_GUNLUK_AZAMI, zarIfadesiCoz, etiketDuz, type ZarGorunurluk, type ZarKaydi, type ZarRedNedeni } from './masa/zar';
 import { farkiUygula, type SisGorunumu } from './masa/sis';
 import { cizgiGirdisiMi, type Cizgi, type CizgiGirdisi, type CizimSilHedefi, type Isaret } from './masa/cizim';
+import { notGirdisiMi, type Not, type NotGirdisi, type NotRedNedeni } from './masa/notlar';
 import { dinleyiciler, type BaglantiDurumu, type Rol, type RoomTransport, type Zarf } from './transport';
 
 export type IstemciOlayi =
@@ -53,6 +54,12 @@ export type IstemciOlayi =
   /** Görev ODA-8e: çizgiler ya da "oyuncular çizebilir" değişti; işaret geldi. */
   | { tur: 'cizim' }
   | { tur: 'isaret'; isaret: Isaret }
+  /**
+   * Görev ODA-8f-2: kampanya notları değişti (`notlar` alanında). `istekId`: bu cihazın isteği kabul edildi (`id`: yazılan
+   * ya da silinen not); `red`: reddedildi.
+   */
+  | { tur: 'not'; istekId?: string; id?: string }
+  | { tur: 'not_red'; istekId: string; neden: NotRedNedeni }
   | { tur: 'baglanti'; d: BaglantiDurumu };
 
 export interface IstemciSecenek {
@@ -206,6 +213,35 @@ export class OdaIstemci {
   /** Kendi çizgini (kimlik) ya da bütün çizgilerini (`benimkiler`) sil. */
   cizimSil(hedef: CizimSilHedefi): void { this.gonder({ t: 'cizim_sil', hedef }); }
 
+  /** Görev ODA-8f-2: bu cihazın görünen adı (kendi notlarında). */
+  get ad(): string { return this.s.ad; }
+
+  /** Görev ODA-8f-2: odanın kampanya notları (yalnız `herkes`; null: kampanyasız oda ya da henüz gelmedi). */
+  notlar: Not[] | null = null;
+  private notSayaci = 0;
+  private readonly notIstekleri = new Set<string>();
+  /** Not yaz (kimliksiz girdi: yeni). Oyuncu yalnız `herkes` notu gönderir; `kendime` cihazda kalır (çağıran saklar). */
+  notYaz(not: NotGirdisi, tabanRev?: number): { istekId: string } | { hata: NotRedNedeni } {
+    if (!notGirdisiMi(not) || (!not.baslik.trim() && !not.metin.trim())) return { hata: 'gecersiz' };
+    if (not.gorunurluk !== 'herkes') return { hata: 'yetki' };
+    const istekId = this.notIstegi();
+    this.gonder({ t: 'not_yaz', istekId, not, ...(tabanRev !== undefined ? { tabanRev } : {}) });
+    return { istekId };
+  }
+  notSil(id: string): { istekId: string } {
+    const istekId = this.notIstegi();
+    this.gonder({ t: 'not_sil', istekId, id });
+    return { istekId };
+  }
+  private notIstegi(): string {
+    const id = `n${++this.notSayaci}-${Date.now().toString(36)}-${this.istemciId}`.slice(0, 64);
+    this.notIstekleri.add(id);
+    return id;
+  }
+  private notIstegiMi(istekId: string | undefined): string | undefined {
+    return istekId && this.notIstekleri.delete(istekId) ? istekId : undefined;
+  }
+
   /** Görev ODA-8c: masa zarı günlüğü (eskiden yeniye; yalnız görebildiklerin). */
   zarGunlugu: ZarKaydi[] = [];
   private zarSayaci = 0;
@@ -326,6 +362,28 @@ export class OdaIstemci {
         this.ol.yay({ tur: 'zar' });
         return;
       case 'zar_red': this.ol.yay({ tur: 'zar_red', istekId: m.istekId, neden: m.neden }); return;
+      case 'notlar':
+        this.notlar = m.notlar ? [...m.notlar] : null;
+        this.ol.yay({ tur: 'not' });
+        return;
+      case 'not_degisti': {
+        const liste = this.notlar ?? [];
+        const i = liste.findIndex((n) => n.id === m.not.id);
+        if (i >= 0 && liste[i]!.rev >= m.not.rev) { this.sayac.yinelenen++; return; }
+        this.notlar = i >= 0 ? liste.map((n, j) => (j === i ? m.not : n)) : [...liste, m.not];
+        const istekId = this.notIstegiMi(m.istekId);
+        this.ol.yay({ tur: 'not', ...(istekId ? { istekId } : {}), id: m.not.id });
+        return;
+      }
+      case 'not_silindi': {
+        if (this.notlar) this.notlar = this.notlar.filter((n) => n.id !== m.id);
+        const istekId = this.notIstegiMi(m.istekId);
+        this.ol.yay({ tur: 'not', ...(istekId ? { istekId } : {}), id: m.id });
+        return;
+      }
+      case 'not_red':
+        if (this.notIstegiMi(m.istekId)) this.ol.yay({ tur: 'not_red', istekId: m.istekId, neden: m.neden });
+        return;
       case 'cizim_durum':
         this.cizimHaritasi = m.haritaAnahtari; this.cizgiler = [...m.cizgiler]; this.cizimAcik = m.oyuncular;
         this.ol.yay({ tur: 'cizim' });
