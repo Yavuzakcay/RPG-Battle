@@ -1,5 +1,5 @@
 {
- "_not": "Görev KESIM-VE-EKLEME A2: yeni yaratıkların taban kayıtları (35; kaynak belge harita/belgeler/YENI-CANAVARLAR-TASARIM.md). `node scripts/yeni-canavarlar.mjs` üretir, elle düzenlenmez. `canavarlar`: Monster biçimi (`kaynak: yeni-1`, `imza: bekliyor`); `loadMonsters` `katalogMonsters` dizisine ekler, Game Master seçicisinde ve Dungeondex'te görünür. `yer`: tema (grup) ve ortam (harita kimlikleri). `dex`: Dungeondex yan tablosu (tür, kazma). `adlar`: TR/EN ad. `ozellikler`: Dungeondex özellik/eylem listesi. `gorunumler`: Dungeondex vitrin görünümleri (`savas`: savaşta kullanılan). `giris`: boss giriş kartı görseli. `taban`: CR eğrisi değerleri ve rol (2. görevin imza özellikleri DC'yi buradan alır).",
+ "_not": "Görev KESIM-VE-EKLEME A2: yeni yaratıkların taban kayıtları (35; kaynak belge harita/belgeler/YENI-CANAVARLAR-TASARIM.md). `node scripts/yeni-canavarlar.mjs` üretir, elle düzenlenmez. `canavarlar`: Monster biçimi (`kaynak: yeni-1`, `imza: bekliyor`); `loadMonsters` `katalogMonsters` dizisine ekler, Game Master seçicisinde ve Dungeondex'te görünür. `yer`: tema (grup) ve ortam (harita kimlikleri). `dex`: Dungeondex yan tablosu (tür, kazma). `adlar`: TR/EN ad. `ozellikler`: Dungeondex özellik/eylem listesi. `gorunumler`: Dungeondex vitrin görünümleri (`savas`: savaşta kullanılan). `giris`: boss giriş kartı görseli. `ebeveyn`: füzyon sayılan kayıtlar (FUZYON-EK-4; yalnız etiket ve hikâye) ve ebeveyn adları. `taban`: CR eğrisi değerleri ve rol (2. görevin imza özellikleri DC'yi buradan alır).",
  "canavarlar": [
   {
    "id": "scarecrow",
@@ -4406,12 +4406,12 @@
    "en": "A huge white-furred hunter of the glaciers. Its gaze freezes the blood, and it calmly carries whoever stands frozen back to its cave."
   },
   "quill-pard": {
-   "tr": "Sırtı ok gibi dikenlerle kaplı bir dağ kaplanı. Sürüyle avlanır; dikenlerini savurduğunda kaya yamacı ok yağmuruna döner.",
-   "en": "A mountain tiger whose back bristles with arrow-like quills. It hunts in packs, and when it flings its quills the rocky slope becomes a rain of arrows."
+   "tr": "Sırtı ok gibi dikenlerle kaplı bir dağ kaplanı. Sürüyle avlanır; dikenlerini savurduğunda kaya yamacı ok yağmuruna döner. İki yaratığın füzyonu, Kara Malek'in deneylerinden.",
+   "en": "A mountain tiger whose back bristles with arrow-like quills. It hunts in packs, and when it flings its quills the rocky slope becomes a rain of arrows. A fusion of two creatures, one of Kara Malek's experiments."
   },
   "lake-horse": {
-   "tr": "Göl kıyısında duran uysal, eyersiz bir at. Sırtına binen bir daha inemez; at hiç acele etmeden suya yürür ve gölün dibine iner.",
-   "en": "A gentle, saddleless horse standing on the lakeshore. Whoever climbs onto its back can never get down again; the horse walks unhurried into the water and down to the bottom of the lake."
+   "tr": "Göl kıyısında duran uysal, eyersiz bir at. Sırtına binen bir daha inemez; at hiç acele etmeden suya yürür ve gölün dibine iner. İki yaratığın füzyonu, Kara Malek'in deneylerinden.",
+   "en": "A gentle, saddleless horse standing on the lakeshore. Whoever climbs onto its back can never get down again; the horse walks unhurried into the water and down to the bottom of the lake. A fusion of two creatures, one of Kara Malek's experiments."
   },
   "bone-serpent": {
    "tr": "Mezar dehlizlerinde kıvrılan, kemikten örülmüş bir yılan. Duvardaki kemik yığınlarından ayırt edilmez; ancak ısırdığında fark edilir.",
@@ -4422,8 +4422,8 @@
    "en": "A hatchling of the giant worm beneath the desert; its head has not yet opened. It listens for tremors under the sand and seizes whoever stands above from below."
   },
   "ice-lurker": {
-   "tr": "Donmuş göllerin altında bekleyen yaratık. Buzun üstünde yürüyenin gölgesini izler; buz çatladığında kurbanı karanlık suya çeker.",
-   "en": "A creature waiting beneath frozen lakes. It follows the shadows of those who walk on the ice, and when the ice cracks it drags its prey into the dark water."
+   "tr": "Donmuş göllerin altında bekleyen yaratık. Buzun üstünde yürüyenin gölgesini izler; buz çatladığında kurbanı karanlık suya çeker. İki yaratığın füzyonu, Kara Malek'in deneylerinden.",
+   "en": "A creature waiting beneath frozen lakes. It follows the shadows of those who walk on the ice, and when the ice cracks it drags its prey into the dark water. A fusion of two creatures, one of Kara Malek's experiments."
   },
   "ash-reptile": {
    "tr": "Lav kenarlarında sürüyle dolaşan kül rengi sürüngen. Ağzında kor taşır; tehdit edildiğinde kızgın kül püskürtür.",
@@ -4474,8 +4474,8 @@
    "en": "A noble or king who was once Mora's enemy. Now it waits bound to its throne in the library beneath the desert, driving off uninvited readers with its wail. It bears Mora's mark: a violet light, a written cloth and a brass pendulum."
   },
   "zulmet": {
-   "tr": "Işığı söndüren karanlık. Yaklaştıkça meşaleler kısılır, büyülü ışıklar titrer; tam karanlıkta onu hiçbir göz bulamaz.",
-   "en": "A darkness that snuffs out light. As it draws near, torches dim and magical lights flicker; in total darkness no eye can find it."
+   "tr": "Işığı söndüren karanlık. Yaklaştıkça meşaleler kısılır, büyülü ışıklar titrer; tam karanlıkta onu hiçbir göz bulamaz. İki yaratığın füzyonu, Kara Malek'in deneylerinden.",
+   "en": "A darkness that snuffs out light. As it draws near, torches dim and magical lights flicker; in total darkness no eye can find it. A fusion of two creatures, one of Kara Malek's experiments."
   },
   "hullworm": {
    "tr": "Batık gemilerin omurgasında yaşayan dev kurt. Taşıdığı kiriş en son yediği gemiden kalmadır ve onu silah gibi savurur.",
@@ -4529,6 +4529,48 @@
    "tr": "Çölün altındaki dev solucan. Halk adını anmaktan çekinir; kum dalga gibi kabardığında çöl köyleri ışıklarını söndürür. Başı açtığında bir çiçek gibi açılır.",
    "en": "The giant worm beneath the desert. People are wary of speaking its name; when the sand swells like a wave, the desert villages put out their lights. When its head opens, it blooms like a flower."
   }
+ },
+ "ebeveyn": {
+  "quill-pard": [
+   {
+    "tr": "Tiger",
+    "en": "Tiger"
+   },
+   {
+    "tr": "Kirpi",
+    "en": "Hedgehog"
+   }
+  ],
+  "lake-horse": [
+   {
+    "tr": "Riding Horse",
+    "en": "Riding Horse"
+   },
+   {
+    "tr": "Yılan balığı",
+    "en": "Eel"
+   }
+  ],
+  "ice-lurker": [
+   {
+    "tr": "Giant Toad",
+    "en": "Giant Toad"
+   },
+   {
+    "tr": "Balık",
+    "en": "Fish"
+   }
+  ],
+  "zulmet": [
+   {
+    "tr": "Fener balığı",
+    "en": "Anglerfish"
+   },
+   {
+    "tr": "Maymun",
+    "en": "Monkey"
+   }
+  ]
  },
  "taban": {
   "scarecrow": {

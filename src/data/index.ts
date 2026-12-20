@@ -53,6 +53,13 @@ export const muhurMonsters = (): Monster[] => katalogMonsters.filter((m) => m.ka
 /** Görev KESIM-VE-EKLEME: yeni yaratıklar (`data/canavarlar-yeni.json`, `scripts/yeni-canavarlar.mjs`) ve füzyon hayvanlar (`data/canavarlar-fuzyon.json`). */
 export const YENI_KAYNAK = 'yeni-1';
 export const FUZYON_KAYNAK = 'fuzyon';
+/**
+ * Görev FUZYON-EK-4: füzyon sayılan yeni yaratıklar (`data/canavarlar-yeni.json` `ebeveyn`; `loadMonsters` doldurur). Yalnız görünüm:
+ * kaydın `kaynak`ı, türü ve statları aynı; motor ve biçim havuzu (`battle/fuzyonBicim.ts`) `FUZYON_KAYNAK`'a bakar, bunu okumaz.
+ */
+export const fuzyonEk = new Set<string>();
+/** Game Master seçicisinin "Füzyon" katı ve Dungeondex'in Füzyon sekmesi için tek işaret: füzyon hayvanlar + `fuzyonEk`. */
+export const isFusionMonster = (m: Monster): boolean => m.kaynak === FUZYON_KAYNAK || fuzyonEk.has(m.id);
 export const yeniMonsters = (): Monster[] => katalogMonsters.filter((m) => m.kaynak === YENI_KAYNAK);
 export const fuzyonMonsters = (): Monster[] => katalogMonsters.filter((m) => m.kaynak === FUZYON_KAYNAK);
 /** Game Master düşman seçicisinde SRD listesinin yanında görünen katalog canavarları (yeni yaratıklar ve füzyonlar). */
@@ -91,8 +98,9 @@ export function loadMonsters(): Promise<Monster[]> {
     if (katalogMonsters.length === 0) {
       // Görev KESIM-VE-EKLEME: yeni yaratıklar (`kaynak: yeni-1`) da aynı dizide; grup ve ortamları `katalogEnvs`'e.
       // Füzyon hayvanlar (`kaynak: fuzyon`, `data/canavarlar-fuzyon.json`) da; grupları "Füzyon".
-      type Ek = { canavarlar: Monster[]; yer: Record<string, { tema: string; ortam: string[] }>; giris?: Record<string, string> };
+      type Ek = { canavarlar: Monster[]; yer: Record<string, { tema: string; ortam: string[] }>; giris?: Record<string, string>; ebeveyn?: Record<string, unknown> };
       const ekler = [yn.default as unknown as Ek, fz.default as unknown as Ek];
+      for (const id of Object.keys(ekler[0]!.ebeveyn ?? {})) fuzyonEk.add(id);
       const list = [...(k.default as unknown as { canavarlar: Monster[] }).canavarlar, ...(kd.default as unknown as { canavarlar: Monster[] }).canavarlar,
         ...ekler.flatMap((e) => e.canavarlar)];
       katalogMonsters.push(...list);

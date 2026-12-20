@@ -8,7 +8,7 @@
 // Görseller: data/yeni-canavar-gorsel.json (scripts/yeni-canavar-gorsel.mjs keser).
 import fs from 'node:fs';
 import { AYAR, egri } from './lib/boss-egri.mjs';
-import { ANLATI } from './lib/yeni-anlati.mjs';
+import { ANLATI, FUZYON_EK, FUZYON_EK_NOT } from './lib/yeni-anlati.mjs';
 import { EN_TUR, P, aciklamaYaz, avg, belgeBolumu, damageText, efsaneviYaz, featKey, mod, profOf, slug, spaced, TR_TUR, zarYaz } from './lib/katalog-cikti.mjs';
 import { IMZA } from './lib/yeni-imza.mjs';
 
@@ -374,8 +374,10 @@ const MONSTER_KEYS = ['id', 'name', 'size', 'ac', 'hp', 'speed', 'fly', 'swim', 
   'packTactics', 'faz2', 'ozel', 'attacks', 'traits', 'resistances', 'immunities', 'vulnerabilities', 'unsupported', 'creatureType', 'kaynak', 'riders', 'imza'];
 const pick = (o, keys) => Object.fromEntries(keys.filter((k) => o[k] !== undefined).map((k) => [k, o[k]]));
 
+const anlatiOf = (id) => (FUZYON_EK[id] ? { tr: `${ANLATI[id].tr} ${FUZYON_EK_NOT.tr}`, en: `${ANLATI[id].en} ${FUZYON_EK_NOT.en}` } : ANLATI[id]);
+
 const out = {
-  _not: 'Görev KESIM-VE-EKLEME A2: yeni yaratıkların taban kayıtları (35; kaynak belge harita/belgeler/YENI-CANAVARLAR-TASARIM.md). `node scripts/yeni-canavarlar.mjs` üretir, elle düzenlenmez. `canavarlar`: Monster biçimi (`kaynak: yeni-1`, `imza: bekliyor`); `loadMonsters` `katalogMonsters` dizisine ekler, Game Master seçicisinde ve Dungeondex\'te görünür. `yer`: tema (grup) ve ortam (harita kimlikleri). `dex`: Dungeondex yan tablosu (tür, kazma). `adlar`: TR/EN ad. `ozellikler`: Dungeondex özellik/eylem listesi. `gorunumler`: Dungeondex vitrin görünümleri (`savas`: savaşta kullanılan). `giris`: boss giriş kartı görseli. `taban`: CR eğrisi değerleri ve rol (2. görevin imza özellikleri DC\'yi buradan alır).',
+  _not: 'Görev KESIM-VE-EKLEME A2: yeni yaratıkların taban kayıtları (35; kaynak belge harita/belgeler/YENI-CANAVARLAR-TASARIM.md). `node scripts/yeni-canavarlar.mjs` üretir, elle düzenlenmez. `canavarlar`: Monster biçimi (`kaynak: yeni-1`, `imza: bekliyor`); `loadMonsters` `katalogMonsters` dizisine ekler, Game Master seçicisinde ve Dungeondex\'te görünür. `yer`: tema (grup) ve ortam (harita kimlikleri). `dex`: Dungeondex yan tablosu (tür, kazma). `adlar`: TR/EN ad. `ozellikler`: Dungeondex özellik/eylem listesi. `gorunumler`: Dungeondex vitrin görünümleri (`savas`: savaşta kullanılan). `giris`: boss giriş kartı görseli. `ebeveyn`: füzyon sayılan kayıtlar (FUZYON-EK-4; yalnız etiket ve hikâye) ve ebeveyn adları. `taban`: CR eğrisi değerleri ve rol (2. görevin imza özellikleri DC\'yi buradan alır).',
   canavarlar: DEFS.map((d) => pick(d.rec, MONSTER_KEYS)),
   yer: Object.fromEntries(DEFS.map((d) => [d.y.id, { tema: d.y.tema, ortam: d.y.ortam }])),
   dex: Object.fromEntries(DEFS.map((d) => [d.y.id, d.dex])),
@@ -384,7 +386,10 @@ const out = {
   gorunumler,
   giris,
   // ANLATI-VE-MEKANIK 6: anlatı metni (Dungeondex kartının açıklaması; tek kaynak scripts/lib/yeni-anlati.mjs).
-  anlati: Object.fromEntries(DEFS.map((d) => [d.y.id, ANLATI[d.y.id]])),
+  // FUZYON-EK-4: füzyon sayılanlarda sonuna köken cümlesi.
+  anlati: Object.fromEntries(DEFS.map((d) => [d.y.id, anlatiOf(d.y.id)])),
+  // FUZYON-EK-4: füzyon sayılan kayıtlar ve ebeveynleri (yalnız görünüm ve hikâye; `kaynak`, tür ve statlar aynı).
+  ebeveyn: Object.fromEntries(DEFS.filter((d) => FUZYON_EK[d.y.id]).map((d) => [d.y.id, FUZYON_EK[d.y.id]])),
   taban: Object.fromEntries(DEFS.map((d) => [d.y.id, { cr: d.y.cr, rol: d.y.rol, ...d.T, turGercek: d.turHasar, ...(d.lr ? { lr: d.lr } : {}) }])),
   // YAKINDA-SIFIR Tur 7: yaklaşık uygulanan imza özellikleri (özellik adı → neden; `src/data/gostermelik.ts` envanterde `kismi`).
   kismi: Object.fromEntries(DEFS.filter((d) => d.kismi).map((d) => [d.y.id, d.kismi])),

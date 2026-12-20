@@ -2,6 +2,22 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## FUZYON-EK-4: dört yaratık daha füzyon sayılır (2026-12-20; kural sürümü ve kayıt sürümü değişmedi)
+
+- **Ne (kullanıcı kararı):** Dikenli Kaplan (`quill-pard`, Thorned Tiger: Tiger + kirpi), Göl Atı (`lake-horse`: Riding Horse + yılan
+  balığı), Buz Altı Kapanı (`ice-lurker`: Giant Toad + balık) ve Zulmet (`zulmet`: fener balığı + maymun) füzyon; hikâyede Kara
+  Malek'in deneyleri. Yürüyen Koru, Bone Keeper ve Boynuzlu Avcı normal canavar kalır.
+- **Yalnız etiket ve hikâye:** `kaynak` (`yeni-1`), tür (Beast değil), stat, CR, ortam ve grup aynı. İşaret `data/canavarlar-yeni.json`
+  `ebeveyn` (kaynak `scripts/lib/yeni-anlati.mjs` `FUZYON_EK`; elle düzenlenmez), çalışma anında `fuzyonEk` ve tek sorgu
+  `isFusionMonster` (`src/data/index.ts`). Motor bunu okumaz: Wild Shape/Polymorph havuzu `kaynak: fuzyon` + `data/fuzyon-bicim.json`'a
+  bakar, dördü havuzda değil.
+- **Görünen yerler:** Game Master seçicisinin "Füzyon" katı (kademelerden çıkar; satırda "Füzyon · <grup>") ve Dungeondex'in Füzyon
+  sekmesi (26 → 30; ilk etiket "Füzyon", "Ebeveynler" satırı). Anlatının sonuna TR/EN köken cümlesi.
+- **"Dikenli Pars":** ikinci kayıt yok; ad KESIM-VE-EKLEME sonrasında zaten "Dikenli Kaplan / Thorned Tiger" olmuştu, birleştirme gerekmedi.
+- **Yorum ⚠:** kullanıcının "yılanbalığı/balık" seçeneğinden yılan balığı (Eel) yazıldı; EN karşılıkları Hedgehog, Fish, Anglerfish, Monkey.
+- **Kanıt:** önce/sonra karşılaştırmada dosyanın yalnız `_not`, `anlati` (dört kayıt) ve `ebeveyn` alanları farklı. Test
+  `src/data/yeniCanavarlar.test.ts` "FUZYON-EK-4"; ekran `docs/sabah/fuzyon-ek-4/fuzyon.png`.
+
 ## ODA-8f-2: kampanya notları ve oturum özeti (2026-12-20; ODA_PROTOKOL 6 → 7; kural sürümü 158, SAVE_VERSION 43, karakter kayıt sürümü 4 ve KAMPANYA_SURUM 1 değişmedi)
 
 - **Ne:** plan `harita/belgeler/ODA-TASARIM.md` §11.4. Notlar kampanyada (Game Master cihazı), host oturum boyunca yetkili;
