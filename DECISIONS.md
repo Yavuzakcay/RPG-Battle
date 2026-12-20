@@ -19,8 +19,8 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   notları güncellendi (kayıtlı değerler eski); `omegadrake > omegawyrm` kalktı.
 - **Sıra farkı:** Fighter sırası çoğu satırda yüksek; en büyük fark 12 puan (Alphanair 49 / 61, burada Wizard yüksek), Sigmanite 11
   (38 / 27), Sigmazar 4 (49 / 45).
-- **Açık:** Sigmazar'ın katı hedefi için önceki ayarla A arasında bir ara değer; z>0 üç satırın kilit ölçümü; Omegatiny dışındaki
-  Genç Omega (%37) bu turun kapsamı dışında. Kullanıcı kararı bekliyor.
+- **Açık:** Sigmazar'ın katı hedefi için önceki ayarla A arasında bir ara değer; z>0 üç satırın kilit ölçümü; Genç
+  Omega satırı (omegyr %37) bu turun kapsamı dışında. Kullanıcı kararı bekliyor.
 
 ## SIGMA-GORUNMEZ: Sigma hattının görünmezliği SRD 5.2.1 Invisible/Hide kurallarına göre (2026-12-20; kural sürümü 158 → 159, SAVE_VERSION 43 aynı)
 
