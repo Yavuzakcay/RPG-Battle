@@ -2,6 +2,28 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ARKA-PLAN-YENILE: menü arka planlarının dört sahnesi yeni (2026-12-20; yalnız görünüm; mekanik, kural sürümü ve kayıt sürümü değişmedi)
+
+- **Ne (kullanıcı kararı):** `public/acilis/` içindeki 12 dosya aynı adlarla değişti; seçim kuralı (yön × tema) ve `MenuBackground.tsx` aynı.
+
+  | Aile | Ekran, tema | Eski sahne | Yeni sahne |
+  |---|---|---|---|
+  | `acilis-pc-light` | yatay, açık | gök harabesi 960×540 | Orion Yamaçları 1280×720 |
+  | `acilis-pc-dark` | yatay, koyu | orman açıklığı 960×540 | Umay Gölü 1280×720 |
+  | `acilis-mobil-light` | dikey, açık | taht salonu 648×1080 | taht salonu 720×1280 |
+  | `acilis-mobil-dark` | dikey, koyu | zindan portalı 540×960 | volkan portalı 720×1280 |
+
+- **Dosyalar:** hepsi 8 sn, hazır döngü; `assets-ham/acilis-yeni/`'den aynen kopyalandı. `npm run acilis` artık çalıştırılmaz (ikinci çapraz
+  geçiş uygular, eski ham videolarla üstüne yazar). Eskiler yerelde `assets-ham/_yedek-acilis-2026-12-20/` içinde ve git geçmişinde.
+  `public/acilis/` 3,01 → 4,19 MB.
+- **Boyut/süre bağı yok:** `object-fit: cover`; kodda ve veride eski çözünürlüklere bağlı değer bulunmadı (`data/acilis-ekrani.json` logo
+  açılışınındır).
+- **Okunurluk:** paneller dört sahnede de okunuyor, karartma katmanı değişmedi. Tek düzeltme: ana menüde başlık ve sürüm satırı iki temada
+  da açık renk + koyu gölge (açık temanın koyu yazısı yeni taht salonunda kayboluyordu).
+- **Poster davranışı (gerçek Edge'de denendi):** hareketi azalt ve yükleme hatasında yalnız poster. Gizli sekme için kodda ayrı kural yok
+  (önceden de yoktu); dokunulmadı.
+- **Kanıt:** typecheck, 63 ilgili test, build (ana parça 460,44 kB / 500). Ekran `docs/sabah/arka-plan-yenile/menu.webp`.
+
 ## GEM-SIRA-DUZELT: taş ejderhanın 7 Normal satırı katı hedefe, tek tur (2026-12-20; kural sürümü 159 ve SAVE_VERSION 43 aynı)
 
 - **Karar (kullanıcı, 2026-12-20):** takas yok, her satır yalnız kendi evresinin katı hedefine (Genç %50–65, Yetişkin %30–50, Kadim
