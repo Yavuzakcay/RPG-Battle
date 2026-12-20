@@ -2,6 +2,20 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## APK-ONCESI: APK öncesi eksik listesi ve CEKIRDEK-3 planı (2026-12-20; yalnız belge, kural ve kayıt sürümü aynı)
+
+- **Belge:** `harita/belgeler/APK-ONCESI.md`: APK'yı doğrudan engelleyen 7 madde (Android kabuğu, simge/manifest, ≈266 MB varlık,
+  yalnız `localStorage`, telefonda YZ süresi, çekirdekte dile bağlı sıralama, mağaza metinleri), test/denge, görsel, harita, EN,
+  kısmi özellik, kullanıcı kararı bekleyenler ve APK sonrasına kalanlar. DURUM-2026-11-20'nin bayat engelleri (`icerik/` APK'da
+  yok, Dungeondex ekranı yok) düzeltildi.
+- **Kullanıcı kararı:** listenin 6. maddesi (CEKIRDEK-AYRIM adım 3) önce, ayrı görev olarak; plan `harita/belgeler/CEKIRDEK-3-PLAN.md`,
+  onay bekliyor.
+- **Bulgu:** odada oyuncu cihazı savaşı yeniden hesaplamaz; host'un olaylarını yalnız reducer'la uygular (`room/client.ts`), her 20
+  yayında özet denetimi ayrışmayı tam anlıkla onarır. Motordaki 28 `localeCompare` olay üreten ya da YZ işlevlerinde, reducer
+  zincirinde yok; dile bağlı sıralama bugün cihazlar arası ayrışma üretmez. Asıl risk test/sim altınlarının makineler arası
+  (`tr-TR` ↔ `en-US`) tekrarlanabilirliği. `Math.random` varsayılanlarına yalnız 2 test dayanıyor (geçici `tsc` ölçümü, geri alındı).
+  `CEKIRDEK-AYRIM.md` §8'e yönlendirme satırı eklendi.
+
 ## ASA-YENIDEN-RENK: beş Wizard asasının yeni çizimi (2026-12-19; kural ve kayıt sürümü aynı, yalnız görünüm)
 
 - **Yeni ikonlar:** Serap, Sığınak, Hattat ve Aldatma Asası `alt-sinif-yadigar/wizard-asalar-yeniden-renk.jpg`'den; Uzay Bükme Asası tek asalık
