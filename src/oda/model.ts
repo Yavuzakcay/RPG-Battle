@@ -79,6 +79,8 @@ export interface Oda {
   sonSavas?: SonSavas;
   /** Görev ODA-1: çevrimiçi parti girdileri (kimlikleri `parti`'de de durur). */
   cevrimici: CevrimiciGirdi[];
+  /** Görev ODA-8f: bağlı kampanya (`rpg-battle-kampanya`; isteğe bağlı alan, `ODA_SURUM` aynı). */
+  kampanyaId?: string;
 }
 
 /** Oda kurallarının varsayılanı: cihazın o anki genel değerleri (çağıran verir; model saf kalır). */
@@ -134,6 +136,7 @@ export function normalizeRoom(raw: unknown): Oda | null {
       ...(a.hedefler === null ? { hedefler: null } : normalizeDraft(a.hedefler) ? { hedefler: normalizeDraft(a.hedefler) as GoalsDraft } : {}),
     },
     parti, kilit, cevrimici: cevrimiciOf(r.cevrimici),
+    ...(typeof r.kampanyaId === 'string' && /^[0-9a-f]{32}$/.test(r.kampanyaId) ? { kampanyaId: r.kampanyaId } : {}),
     ...(son && typeof son.zaman === 'string' ? { sonSavas: { zaman: son.zaman, harita: typeof son.harita === 'string' ? son.harita : '', sonuc: pick(son.sonuc, ['zafer', 'yenilgi', 'bitmedi'] as const, 'bitmedi') } } : {}),
   };
 }

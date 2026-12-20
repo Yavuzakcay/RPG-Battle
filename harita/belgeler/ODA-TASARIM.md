@@ -554,6 +554,20 @@ Oda düzeyinde serbest zar: "1d20+5", "4d6 en yükseği 3", avantaj/dezavantaj; 
 
 ### 11.3 Kalıcı kampanya (Faz B)
 
+**Uygulandı (ODA-8f-1, 2026-12-19; notlar ve oturum özeti 8f-2'de):** saf `src/room/masa/kampanya.ts` (`Kampanya`, `KAMPANYA_SURUM` 1,
+oyuncu/oturum/savaş özeti, engel, göç `kampanyaNormal`, dosya `kampanyaDosyasi`/`kampanyaDosyasiOku`, host görünümü `hostKampanyasi`) ve
+`src/room/masa/cihaz.ts` (saf JS SHA-256/HMAC: yerel ağ http'de `crypto.subtle` yok; cihaz sırrı 128 bit, kampanya sırrı
+`HMAC(cihazSırrı, "dice-hex/kampanya/"+id)`'nin ilk 128 biti, oyuncu kimliği onun SHA-256 özetinin ilk 80 biti, kurtarma kodu); depo
+`src/oda/kampanyaStore.ts` (`rpg-battle-kampanya`, `rpg-battle-cihaz`), odada isteğe bağlı `kampanyaId`. Protokol 5 → 6: kampanyalı
+odada yeni üyeye host `kampanya_sor` yollar, oyuncu `katil`'i `kampanyaId` + `kampanyaSir` ile yeniden yollar (aktarıcı adaydan yalnız
+`katil` geçirir; aktarıcı değişmedi). Bilinen oyuncu katılım onayı açıkken de onaysız girer, son oturumdaki kopyaları kaldığı yerden
+sürer; aynı oyuncunun kopuk eski üyeliği yeni bağlantıya geçer (kopyalar, rol, karar, mesajlar, istemler); engelli oyuncu `red{onay}`.
+Oturum oda çevrimiçi açılınca başlar, kapanınca biter; biten savaş açık oturuma (`oda/exit.ts`). Arayüz tembel
+`src/screens/masa/KampanyaPaneli.tsx` (Game Master: "📜 Kampanya" katı; oyuncu: "🔑 Cihaz kimliği"). Plandan farklar: (1) "HMAC(sır,
+nonce)" doğrulanamaz (host sırrı bilmez), yerine kampanyaya özel sır + özeti (Game Master anahtarı kalıbı); (2) oda ayarları kampanyaya
+kopyalanmaz, odada kalır; (3) "engelle" (Apple 1.2) bu dilimde; (4) reddedilen oyuncu artık kendiliğinden yeniden bağlanıp isteği
+tekrarlamaz (ODA-5'ten kalan hata). Uçtan uca `node scripts/oda8f-e2e.mjs [--ekran]` (`docs/oda-8/kampanya.png`).
+
 Oda kodu geçici kalır (24 saat); **kampanya** ayrı ve kalıcı: oyuncular, notlar, oturum geçmişi, son oturum, oda ayarları.
 
 - **Veri modeli** (`src/room/masa/kampanya.ts`, saf; ayrı depo anahtarı `rpg-battle-kampanya`, kendi `KAMPANYA_SURUM` 1; `ODA_SURUM`
@@ -809,7 +823,7 @@ PR'da `scripts/paket-siniri.mjs` ölçümü raporda.
 | 3 | ODA-8c | 2 Ortak zar günlüğü | orta | 3 | — |
 | 4 | ODA-8d | 5 Sis (masa katmanı altyapısı) | orta | 4 | — |
 | 5 | ODA-8e | 6 İşaret + çizim | orta | 4 (aynı dalda ise) | — |
-| 6 | ODA-8f | 3 Kampanya (yerel) + cihaz kimliği + 4 notlar/oturum özeti | orta–büyük (iki PR'a bölünebilir) | 5 | — |
+| 6 | ODA-8f | 3 Kampanya (yerel) + cihaz kimliği + 4 notlar/oturum özeti | orta–büyük (iki PR'a bölünebilir; bölündü: 8f-1 kampanya + kimlik, 8f-2 notlar + oturum özeti) | 5 (gerçekleşen: 8f-1 6, 8f-2 7) | — |
 | 7 | ODA-8g | 10 Yardımcı GM | orta–büyük | 6 | — |
 | 8 | ODA-8h | 3-b Bulut yedeği + "Verilerim" + gizlilik metni | büyük | — | DO |
 | 9 | ODA-8i | 8 Paylaşım bağlantısı | orta | — | D1 |

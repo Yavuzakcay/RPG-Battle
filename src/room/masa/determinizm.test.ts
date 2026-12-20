@@ -24,13 +24,17 @@ import { OdaIstemci } from '../client';
 import { ODA_PROTOKOL } from '../protocol';
 import { ozet } from '../hash';
 import { acikDizinler, fircaDizinleri } from './sis';
+import { kampanyaSirri, oyuncuKimligi } from './cihaz';
+import { hostKampanyasi, oyuncuGordu, yeniKampanya } from './kampanya';
 
 /**
  * ODA-8 dilimlerinin savaş sırasındaki masa trafiği. 8a: özet paneli her komutta yeniden hesaplanır. 8b: Game Master
  * kurulumda hazır karşılaşma üretir ve yeniler (kendi zarıyla; savaşın zarına dokunmamalı). 8c: bellek hub'ında gerçek
  * host + oyuncu; her komuttan sonra savaş yayını, oyuncunun açık zarı ve Game Master'ın gizli zarı (`zar_at`, `zar_kaydi`).
  * 8d: Game Master'ın sisi (`sis_durum`, `sis_fark`): aç, fırçayla aç/kapat, her yeri aç/kapat. 8e: oyuncu ve Game
- * Master işaret koyar ve çizer (`isaret`, `cizim_ekle`, `cizim_sil`; `tur` ve `savas` ömürlü), ara ara siler.
+ * Master işaret koyar ve çizer (`isaret`, `cizim_ekle`, `cizim_sil`; `tur` ve `savas` ömürlü), ara ara siler. 8f: oda bir
+ * kampanyaya bağlı, katılım onayı açık; bilinen ikinci cihaz ara ara kopup yeni kimlikle döner (`kampanya_sor`, kanıtlı
+ * `katil`, eski üyeliği devralır).
  */
 function masaTrafigi(kopyalar: readonly SavedCharacter[], oda?: Oda8c): (s: Session) => void {
   let yenile = 0;
@@ -58,6 +62,14 @@ function masaTrafigi(kopyalar: readonly SavedCharacter[], oda?: Oda8c): (s: Sess
         if (yenile % 9 === 0) oda.a.cizimSil('benimkiler');
         if (yenile % 30 === 0) oda.host.cizimSil('hepsi');
       }
+      // 8f: kampanyanın ikinci cihazı (B) kopar, yeni istemci kimliğiyle döner ve eski üyeliğini devralır.
+      if (yenile % 12 === 0) {
+        oda.hub.kopar(oda.b.istemciId); oda.hub.bosalt();
+        oda.b = oda.yeniB(++oda.devralma);
+        // Savaş döngüsü senkron: bağlantı kaydı (bellek hub'ında senkron) + `katil` burada; `baglan`'ın kendi `katil`'i sonra gelir (zararsız).
+        void oda.b.baglan();
+        oda.b.katilGonder();
+      }
       oda.hub.bosalt();
     }
   };
@@ -69,12 +81,19 @@ async function oda8c() {
   const hub = bellekHub();
   const surum = { protokol: ODA_PROTOKOL, uygulama: 'masa-det', kuralSurumu: CURRENT_RULES };
   let ms = Date.parse('2026-12-19T10:00:00Z');
+  // 8f: kampanya; A ve B cihazları bilinen oyuncu, katılım onayı açık.
+  const kid = 'd'.repeat(32), sirA = 'a'.repeat(32), sirB = 'b'.repeat(32);
+  let k = yeniKampanya(kid, 'Det', 'oda', { cihazId: '', ad: 'Usta' }, '2026-12-19T10:00:00.000Z');
+  for (const [sir, ad] of [[sirA, 'Ada'], [sirB, 'Bora']] as const) k = oyuncuGordu(k, oyuncuKimligi(kampanyaSirri(sir, kid)), ad, '2026-12-19T10:00:00.000Z');
   const host = new OdaHost({ transport: hub.baglanti(), kod: '818181', hostId: 'gm', surum, rng: seeded(2), zarRng: seeded(99), simdi: () => (ms += 1000),
-    oda: { ad: 'Det', gmAdi: 'Usta', kurallarOzeti: [], hpGorunurluk: 'tam', zarModu: 'auto', yzKarakterler: [] } });
+    oda: { ad: 'Det', gmAdi: 'Usta', kurallarOzeti: [], hpGorunurluk: 'tam', zarModu: 'auto', yzKarakterler: [] }, katilimOnayi: true, kampanya: hostKampanyasi(k) });
   await host.baslat();
-  const a = new OdaIstemci({ transport: hub.baglanti(), kod: '818181', istemciId: 'A', ad: 'Ada', surum });
+  const a = new OdaIstemci({ transport: hub.baglanti(), kod: '818181', istemciId: 'A', ad: 'Ada', surum, kampanyaKaniti: (id) => kampanyaSirri(sirA, id) });
   await a.baglan(); hub.bosalt();
-  return { hub, host, a, cizildi: 0 };
+  const yeniB = (n: number) => new OdaIstemci({ transport: hub.baglanti(), kod: '818181', istemciId: `B${n}`, ad: 'Bora', surum, kampanyaKaniti: (id) => kampanyaSirri(sirB, id) });
+  const b = yeniB(0);
+  await b.baglan(); hub.bosalt();
+  return { hub, host, a, b, yeniB, devralma: 0, oyuncuB: oyuncuKimligi(kampanyaSirri(sirB, kid)), cizildi: 0 };
 }
 
 describe('ODA-8: masa araçları savaşa dokunmaz', () => {
@@ -100,6 +119,12 @@ describe('ODA-8: masa araçları savaşa dokunmaz', () => {
     expect(oda.cizildi).toBeGreaterThan(30);
     expect(oda.a.cizgiler.map((c) => c.id)).toEqual(oda.host.cizimler().map((c) => c.id));
     expect(JSON.stringify(acik.events)).not.toContain('noktalar');
+    // 8f: kampanya trafiği aktı; B her dönüşte onaysız girdi ve tek üyelikte kaldı, kimlik savaşa girmedi.
+    expect(oda.devralma).toBeGreaterThan(3);
+    expect(oda.host.katilimIstekleri()).toEqual([]);
+    expect([...oda.host.uyeler.values()].filter((u) => u.oyuncuId === oda.oyuncuB).map((u) => u.istemciId)).toEqual([oda.b.istemciId]);
+    expect(oda.b.durum && ozet(oda.b.durum)).toBe(ozet(kapali.state));
+    expect(JSON.stringify(acik.events)).not.toContain(oda.oyuncuB);
   });
 
   it('8b: hazır karşılaşma savaşa elle seçilen listeyle aynı girer', () => {
