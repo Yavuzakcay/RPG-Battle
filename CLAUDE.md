@@ -174,7 +174,7 @@ npm run harita-referans # geniş haritaların Gemini referansları: harita/<bolg
 npm run soy-maske-ice  # yapay zekâ ham maskeleri: assets/soy-maske-ham/<jeton>.png|jpg → assets/soy-maske-el/ (--esik N, --zorla, jeton adları; docs/soy-maske-yz.md)
 npm run soy-incele     # maske inceleme sayfası docs/sabah/soy-inceleme/index.html + çizim şablonları (Görev K21; kılavuz docs/soy-maske-el.md)
 npm run son-video      # assets-ham/son-videolar/ → public/son/ (savaş sonu başlık videoları: mp4 kopya + VP9 webm yedeği + poster; ffmpeg)
-npm run acilis         # assets-ham/acilis/*.mp4 → public/acilis/ (çapraz geçişli döngü: mp4 + webm + poster; ffmpeg)
+npm run acilis         # assets-ham/acilis/*.mp4 → public/acilis/ (çapraz geçişli döngü: mp4 + webm + poster; ffmpeg; ARKA-PLAN-YENILE'den beri ÇALIŞTIRMA: şu anki dosyalar hazır döngü, `assets-ham/acilis-yeni/`'den aynen kopyalandı, betik eski ham videolarla üstlerine yazar)
 npm run kita           # Kuyruk 31: harita/kita/*.jpg|png → public/kita/<ad>.webp (Serüven kıta sayfaları; tembel)
 npm run seruven-dugum -- <sayfa> <düğüm> <x> <y>  # Serüven düğüm koordinatı (0–1) data/seruven.json'a
 npm run sehir-gorunum  # Kuyruk 44: assets-ham/yerlesim/ (kirpilmis/*-2337.jpg + dugumler*.json, beyaz-sehir/) → public/yerlesim/<id>.webp + data/sehir-gorunum.json (--kuru: yalnızca rapor)
