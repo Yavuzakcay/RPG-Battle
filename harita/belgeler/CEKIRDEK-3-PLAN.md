@@ -1,5 +1,7 @@
 # CEKIRDEK-3: çekirdekte dile bağlı sıralama ve varsayılan `Math.random` (plan, 2026-12-20)
 
+**Uygulandı (2026-12-20, CEKIRDEK-3):** 33 çağrı `cmpCode`'a geçti, 7 imzada `rng` zorunlu, kilit testi `src/data/cekirdekBelirlenim.test.ts`. Önce/sonra kanıtı aynı (matris regresyonu, 4 regresyon, 44 kayıt fikstürü, TR ve EN dille; dil testi 18 imza). İki çağrı kaldı (§4). Aşağısı planın kendisi.
+
 Yalnız plan; kod değişmedi. APK öncesi listesinin 6. maddesi (`APK-ONCESI.md`). Önceki plan `CEKIRDEK-AYRIM.md` §8 (2026-12-12):
 bu belge onu bugünkü koda göre günceller ve riskin gerçekte ne olduğunu yazar. Taban `origin/birlesik` `5502b3307`.
 
@@ -103,3 +105,24 @@ DECISIONS girdisi son commit'te; `CLAUDE.md` "Mimari kurallar" "Rng enjeksiyonu"
 1. Plan bu kapsamla yapılsın mı (adım 1–4)? Risk oda açısından düşük çıktı; asıl kazanç testlerin makineden bağımsız olması ve
    gelecekteki `rng` unutmalarının derleyicide yakalanması.
 2. Adım 2'de bir çağrıda sıra farkı çıkarsa: kural sürümü 159'a bağlamak mı, olduğu gibi bırakmak mı? Önerim: o durumda sana sorayım.
+
+## 4. Uygulama sonucu (2026-12-20)
+
+- **Geçen çağrılar (33):** `src/battle` 27, `src/rules/advancement.ts`, `src/map/maps.ts` 2, `src/map/izgara/veri.ts`,
+  `src/content/store.ts`, `src/content/paketDurum.ts` (hikâye tablosu). Eşdeğerlik `src/rules/order.test.ts`: savaşçı kimlikleri
+  (`pc*`, `foe*`, `masum*`, çağrı, takviye, kemik, zombi, yetenekle çağrı, yolculuk `<canavar>-<n>`), harita ve ızgara kimlikleri,
+  yuva türleri, hasar türleri, içerik paket yolları ve paket alt sınıf anahtarlarında `cmpCode`, `Intl.Collator('tr')` ve
+  `Intl.Collator('en')` her ikilide aynı sırayı verir.
+- **Kalan iki çağrı (sıra farkı, karar bekliyor):**
+  1. `battle/imza122.ts` zıpkın sırası: anahtar `turnKey` ("tur:sıra"). Kod biriminde "10:1" < "1:5", dil karşılaştırmasında
+     "1:5" < "10:1" (dil, iki nokta üst üsteyi rakamdan önce koyar). 10. turdan sonra zıpkınların sırası değişirdi. Dile göre (tr/en)
+     fark yok; fark yalnız kod birimiyle. Seçenek: olduğu gibi bırakmak ya da sayısal karşılaştırma (tur, sıra) ile kural sürümüne
+     bağlamak.
+  2. `content/paketDurum.ts` "en sık 5 ilkel" eşitliği: camelCase ilkel adları ("buyuluVurus" / "buyuVer", "olumdenDon" /
+     "olumZari"). Yalnız `PAKET-DURUM.md` belgesinin sırası; oyuna etkisi yok.
+- **Kanıt (önce = sonra):** `matrisRegresyon` (82/83 imzaları), `govde158`, `kanca122Regresyon`, `yz114Regresyon`,
+  `bossEsya113Regresyon`, `kayitSurumleri` (44 fikstür): 79/79, varsayılan dil (en-US) ve `LANG=tr_TR.UTF-8`. Dil testi
+  `node scripts/cekirdek3-dil.mjs`: 4 senaryo × 2 parti × 3 tohum, 3 kâğıt boss, 11./15. seviye 7 senaryo (18 imza) tr = en,
+  önce = sonra; oyun süresince `localeCompare`'in her çağrısı tr/en/kod birimi sırasıyla karşılaştırıldı, fark yok.
+- **Not:** dil testinin savaşlarında değişiklikten önce `localeCompare` yalnız 9 kez çağrıldı (kâğıt boss ve üst seviye yolları);
+  çağrıların çoğu nadir yollarda (imza, paket, in olayı, yapay zekânın özel kararları). Bu yolların kanıtı anahtar kümesi testidir.
