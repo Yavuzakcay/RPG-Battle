@@ -1113,14 +1113,15 @@ body:has(.home-screen) .menu-bg-shade { display: none; }
   --acc: #ef8a32; --acc2: #7fd0cb;
   --g-bg: rgba(16, 22, 28, 0.74); --g-line: rgba(255, 255, 255, 0.16); --g-ink: #f4f2ed; --g-mute: #c8d0d5;
   --g-chip: rgba(16, 22, 28, 0.58); --g-card: rgba(255, 255, 255, 0.06); --g-title: #fbf8f1;
-  --g-shadow: 0 2px 4px rgba(0, 0, 0, 0.75), 0 0 18px rgba(0, 0, 0, 0.55);
+  /* Arka planın üstündeki başlık ve sürüm iki temada da açık renk + koyu gölge (ARKA-PLAN-YENILE: açık temanın sahneleri de orta/koyu tonlu). */
+  --g-shadow: 0 1px 3px rgba(0, 0, 0, 0.9), 0 2px 10px rgba(0, 0, 0, 0.7), 0 0 22px rgba(0, 0, 0, 0.55);
 }
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) .home2 { --g-bg: rgba(250, 248, 244, 0.82); --g-line: rgba(20, 30, 40, 0.16); --g-ink: #1a2027; --g-mute: #3d4852;
-    --g-chip: rgba(250, 248, 244, 0.72); --g-card: rgba(20, 30, 40, 0.05); --g-title: #1a2027; --g-shadow: 0 1px 2px rgba(255, 255, 255, 0.9), 0 0 16px rgba(255, 255, 255, 0.75); }
+    --g-chip: rgba(250, 248, 244, 0.72); --g-card: rgba(20, 30, 40, 0.05); }
 }
 :root[data-theme="light"] .home2 { --g-bg: rgba(250, 248, 244, 0.82); --g-line: rgba(20, 30, 40, 0.16); --g-ink: #1a2027; --g-mute: #3d4852;
-  --g-chip: rgba(250, 248, 244, 0.72); --g-card: rgba(20, 30, 40, 0.05); --g-title: #1a2027; --g-shadow: 0 1px 2px rgba(255, 255, 255, 0.9), 0 0 16px rgba(255, 255, 255, 0.75); }
+  --g-chip: rgba(250, 248, 244, 0.72); --g-card: rgba(20, 30, 40, 0.05); }
 .menu-screen .app.home2 { max-width: none; margin: 0; padding: 0; min-height: 100vh; min-height: 100dvh; position: relative; overflow-x: hidden;
   display: flex; flex-direction: column; color: var(--g-ink); }
 .home2 button { font: inherit; color: inherit; }
@@ -1142,7 +1143,9 @@ body:has(.home-screen) .menu-bg-shade { display: none; }
 /* Görev BASLIK-FONT: "DICE & HEX" logonun tam altında ortalı; harf aralığı son harften sonra da boşluk bıraktığından aynı değerde
    text-indent yazıyı görsel olarak ortalar. */
 .home2-brand .brand-title { font-size: 34px; letter-spacing: 0.15em; text-indent: 0.15em; margin: 0; text-transform: uppercase; color: var(--g-title); text-shadow: var(--g-shadow); }
-.home2-brand .brand-title .amp { color: var(--acc); }
+/* Genel başlık ve `.home > p` kuralları tema mürekkebini (--ink) yazar; arka plan üstündeki iki metinde sahne rengi geçerli. */
+.menu-screen .home2 header.brand.home2-brand .brand-title, .menu-screen .home2 > p.home2-version { color: var(--g-title); }
+.menu-screen .home2 header.brand.home2-brand .brand-title .amp { color: var(--acc); }
 /* Cam panel */
 .home2-panel { margin: auto 12px calc(env(safe-area-inset-bottom, 0px) + 24px); padding: 14px; display: grid; gap: 10px; border-radius: 22px;
   background: var(--g-bg); border: 1px solid var(--g-line); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
