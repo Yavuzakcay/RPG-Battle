@@ -2,6 +2,26 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## GEM-SIRA-DUZELT: taş ejderhanın 7 Normal satırı katı hedefe, tek tur (2026-12-20; kural sürümü 159 ve SAVE_VERSION 43 aynı)
+
+- **Karar (kullanıcı, 2026-12-20):** takas yok, her satır yalnız kendi evresinin katı hedefine (Genç %50–65, Yetişkin %30–50, Kadim
+  %20–30) ayarlanır; yalnız Alphanair, Deltanite, Omeganite, Sigmanite, Deltazar, Sigmazar, Gammazar. Yalnız `data/gem-tam3.json`
+  `s158`/`s159` ayar çarpanları; canavar verisi, Alphanair'in Gladiator binicisi ve Alphatiny değişmez. Normal, 100 tohum, en çok 2
+  aday, tek tur; Sigma iki üye sırasının (`k18-fighter`/`k18-wizard`) ortalamasıyla; can sırası testi yeşil.
+- **Seçim kuralı:** katı hedefe giren aday; giren yoksa hedefe en yakın; ikisi de uzaklaşırsa eski değer. İki aday da hedefteyse
+  (Deltanite %33 / %33) daha küçük değişiklik.
+- **Sonuç (DENGE.md GEM-SIRA-DUZELT):** katı hedefte Alphanair %55 (B), Deltanite %33 (A), Omeganite %41 (B), Sigmanite %33 (A);
+  hedefin 1 puan altında Deltazar %19 (A) ve Gammazar %19 (A); Sigmazar %47 (A; önce %2, B %80), yaklaşık: satır çok duyarlı, hedef
+  önceki ayarla A arasında kalıyor, A bir puan daha yakın olduğu için tutuldu. İkinci tur yapılmadı.
+- **Kilit:** tur sınırına takılan tohumu olan Alphanair (z2), Deltazar (z3), Gammazar (z1) yeni ölçümüyle kilide yazılmadı (kilit z0
+  ister); eski kayıtları durur, `bekliyor` notunda yeni ölçüm. Sigmazar `istisna` (yaklaşık). Aile sırası: `omegyr > omegadrake`
+  (Genç %37 bu turun dışında) ve `sigmadrake > sigmawyrm` (%33 ≤ %47) yeni istisna; `alphyr > alphadrake` ve `deltadrake > deltawyrm`
+  notları güncellendi (kayıtlı değerler eski); `omegadrake > omegawyrm` kalktı.
+- **Sıra farkı:** Fighter sırası çoğu satırda yüksek; en büyük fark 12 puan (Alphanair 49 / 61, burada Wizard yüksek), Sigmanite 11
+  (38 / 27), Sigmazar 4 (49 / 45).
+- **Açık:** Sigmazar'ın katı hedefi için önceki ayarla A arasında bir ara değer; z>0 üç satırın kilit ölçümü; Omegatiny dışındaki
+  Genç Omega (%37) bu turun kapsamı dışında. Kullanıcı kararı bekliyor.
+
 ## SIGMA-GORUNMEZ: Sigma hattının görünmezliği SRD 5.2.1 Invisible/Hide kurallarına göre (2026-12-20; kural sürümü 158 → 159, SAVE_VERSION 43 aynı)
 
 - **Karar (kullanıcı, 2026-12-20):** Sigma hattındaki (Sigmatiny/nair/nite/zar) Kristal Görünmezlik SRD 5.2.1 görünmezlik kurallarına
